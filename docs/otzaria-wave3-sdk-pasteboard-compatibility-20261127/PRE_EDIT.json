@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "time": "2026-11-27T12:04:47.275646+00:00",
+  "owner_authorization": "Current explicit27November Otzaria Wave3 completion, source corrections and signatures/build/upload authorization, plus original AGENTS standing19November authorization. No new owner attestation or product acceptance is claimed.",
+  "scope": "UPSTREAM_OWNED single API-call compatibility correction",
+  "base": "1be970356c655bcef3688ddf1d129d5029bbc533",
+  "isolated_branch": "codex/otzaria-wave3-sdk-pasteboard-fix-20261127",
+  "original_source_checkout": "/Users/m1/builds/otzaria-wave1-sdk-20261127/source",
+  "original_source_changed": false,
+  "path": "Anytype/Sources/ServiceLayer/Block/Pastboard/PasteboardHelper.swift",
+  "before_bytes": 6258,
+  "before_sha256": "1edd18bf419c01fb88f72dcbca367e3417b2b8993394d1d0a3190dcb685b7eb0",
+  "before_git_blob": "995df1ccf9a3131919d89bb398bed38594cb47f8",
+  "after_bytes": 6271,
+  "after_sha256": "0eee42f7036e43d74d82088b2bd21696dc3b248f4430e4c9dfc887bbbc1a60d9",
+  "exact_old_call": "PropertyListSerialization.propertyList(from: data, format: nil)",
+  "exact_new_call": "PropertyListSerialization.propertyList(from: data, options: [], format: nil)",
+  "upstream": {
+    "repo": "anyproto/anytype-swift",
+    "fresh_develop": "d857b23ea540be33d6faab4f7a7a1a260ab578c1",
+    "blob": "995df1ccf9a3131919d89bb398bed38594cb47f8",
+    "file_byte_identical": true,
+    "actual_merge_base": "d5650321577a209505a3277c8437b7608cff1cb9",
+    "graph_proof_sha256": "36773db7263b89fb52d61d524b79b8bbce93e61772e58550bd7d497d577cdb78",
+    "graph_proof_location": "/home/ubuntu/.codex/artifacts/otzaria-wave3-sdk-pasteboard-fix-20261127/GRAPH_PROOF.json",
+    "graph_method": "Exact23missing commit objects from the original shallow SDK checkout, plus301 known commits and original full-mirror parents, in a separate bare graph; original shallow checkout unchanged"
+  },
+  "why_original_edit": "The original compiled PasteboardHelper call omits a parameter required by the installed SDK27 declaration. An external wrapper cannot make this existing compilation unit typecheck without copying/replacing its original code or changing the framework/build inputs.",
+  "behavior": "Explicit empty ReadOptions; existing original pasteboard reads, nil/error handling, array conversion and all other methods remain byte-identical.",
+  "actual_failure": "local-ad6e0a4b-ca9a-4d64-91ea-8d1c1c843ee7 original framework exit65, sole compiler diagnostic missingoptions; retained original packet6acd6fa09f46c4b3037c84654266618be5605137eea0ad3fa3158453039993c5",
+  "validation": "Exact upstream/source/diff verification now; full original fresh SDK compilation, binary/source/publicAPI/consumer/runtime gates remain NOT_RUN for this correction. No duplicate surrogate test or qualification cache promotion.",
+  "rollback": "Reverse only this exact original API-call hunk in an isolated checkout; retain appended provenance and actual historical failures. No data/schema mutation.",
+  "frozen_scopes_unchanged": [
+    "Heart",
+    "protobuf",
+    "generated files",
+    "middleware",
+    "SDK versions",
+    "dependencies",
+    "original drivers/gates"
+  ],
+  "exception_register_prefix_sha256": "98b73e4a1d0728b301b70534bcaf7f182871939fdee8e07a0925f8e4a395cc9d"
+}
