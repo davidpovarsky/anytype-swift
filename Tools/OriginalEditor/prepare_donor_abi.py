@@ -13,6 +13,36 @@ from import_abi_input import LIB, exact_file
 from local_execution import require, sha
 
 
+
+def staging_lib_files(donor, policy, original):
+    """Use only digest-bound original receipts; final verification remains mandatory."""
+    if "lib_files" in original:
+        return original["lib_files"]
+    require(original.get("schema") == "otzaria.original-saved-body-retained-abi/1"
+            and original.get("consumer_source_sha") == policy["source_sha"],
+            "The original ABI reference has no admitted file inventory")
+    row = policy["receipts"]["debug_qualification"]
+    path = donor / row["path"]
+    require(path.is_file() and not path.is_symlink() and path.resolve() == path
+            and path.is_relative_to(donor / "build") and sha(path) == row["sha256"],
+            "Original Debug qualification bytes differ before native staging")
+    qualification = json.loads(path.read_bytes())
+    installation = qualification.get("heart", {})
+    require(qualification.get("status") == "ACTUAL_ORIGINAL_FRAMEWORK_EXTERNAL_IMPORT_LINK_RESOURCES_PASS"
+            and qualification.get("phase") == "COMPLETE"
+            and qualification.get("source_sha") == policy["source_sha"]
+            and installation.get("schema") == original["schema"]
+            and installation.get("status") == "PASS"
+            and installation.get("app_source_sha") == policy["source_sha"]
+            and installation.get("receipt_sha256") == policy["receipts"]["abi"]["sha256"]
+            and installation.get("full_sdk_accepted") is False
+            and installation.get("editor_ui_accepted") is False
+            and isinstance(installation.get("lib_files"), list)
+            and bool(installation["lib_files"]),
+            "Original Debug receipt does not bind the retained native ABI inventory")
+    return installation["lib_files"]
+
+
 def prepare(root, donor, evidence):
     root, donor, evidence = root.resolve(), donor.resolve(), evidence.resolve()
     require(root != donor and evidence.is_relative_to(root / "build")
@@ -22,9 +52,10 @@ def prepare(root, donor, evidence):
     require(sha(original_abi) == policy["receipts"]["abi"]["sha256"],
             "Original native ABI receipt bytes differ before staging")
     original = json.loads(original_abi.read_bytes())
+    lib_files = staging_lib_files(donor, policy, original)
     evidence.mkdir(parents=True)
     copied = []
-    for row in original["lib_files"]:
+    for row in lib_files:
         require(row["path"].startswith(LIB + "/"), "Unreviewed donor library member")
         source = exact_file(donor, row)
         destination = root / row["path"]
@@ -52,7 +83,7 @@ def prepare(root, donor, evidence):
     summary = {"status": "PASS_EXACT_NATIVE_ABI_REUSE_ONLY_NEW_SDK_NOT_YET_ACCEPTED",
                "source_sha": before["head_sha"], "reference": str(receipt),
                "reference_sha256": sha(receipt), "original_source_sha": policy["source_sha"],
-               "copied_member_count": len(copied), "verified_lib_members": len(original["lib_files"]),
+               "copied_member_count": len(copied), "verified_lib_members": len(lib_files),
                "native_tests_rerun": False, "new_sdk_acceptance_granted": False}
     (evidence / "RESULT.json").write_text(json.dumps(summary, sort_keys=True, indent=2) + "\n")
     print(json.dumps(summary))
