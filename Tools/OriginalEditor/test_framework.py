@@ -42,6 +42,7 @@ class OriginalProjectPreservation(unittest.TestCase):
         proof = verify_project(CANDIDATE, BASELINE, PROFILE)
         self.assertEqual(proof['original_objects'], 298)
         self.assertEqual(proof['original_package_products'], 44)
+        self.assertEqual(proof['framework_package_products'], 45)
         self.assertTrue(proof['whole_project_inverse_exact'])
 
     def test_shared_collections_change_stays_exact_after_reviewed_adoption(self):

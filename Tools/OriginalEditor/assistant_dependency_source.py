@@ -11,6 +11,8 @@ import subprocess
 OWNER = "ae86bf287a9df4fee32ea4c1a76c6eb78cadbb01"
 BASE = "f145d6205b3ca7c8eb947779c6a1fa130246b93b"
 HANLIN = "9bcdecfc829d446a773a78b249e894e204b1bcaa"
+OWNERSHIP_REVIEWED = "4b06226c8cca4c3ae22e705a2cb486816259f5b6"
+OWNERSHIP_PATH = "Tools/OriginalEditor/SharedRuntime/verify_framework_ownership.py"
 ROUTE = "Tools/Hanlin/assistant_component_route.json"
 PIN = "Tools/Hanlin/source.json"
 LOCK = "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
@@ -62,7 +64,8 @@ def observe(root, binding):
     root = Path(root).resolve()
     expected = git(root, "show", OWNER + ":" + ROUTE)
     require(binding == {"path": ROUTE, "sha256": hashlib.sha256(expected).hexdigest(),
-                        "owner_source": OWNER, "hanlin_source": HANLIN},
+                        "owner_source": OWNER, "hanlin_source": HANLIN,
+                        "ownership_review_source": OWNERSHIP_REVIEWED},
             "Unreviewed original assistant source binding")
     subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor", OWNER, "HEAD"],
                    check=True, timeout=60)
@@ -72,11 +75,12 @@ def observe(root, binding):
         require(path.is_file() and not path.is_symlink() and path.resolve() == path,
                 "Missing or aliased original assistant source: " + name)
         data = path.read_bytes()
-        require(data == git(root, "show", OWNER + ":" + name)
+        owner = OWNERSHIP_REVIEWED if name == OWNERSHIP_PATH else OWNER
+        require(data == git(root, "show", owner + ":" + name)
                 and git(root, "hash-object", "--", name).strip()
                     == git(root, "rev-parse", "HEAD:" + name).strip(),
                 "Original assistant source differs from reviewed owner: " + name)
-        observed[name] = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+        observed[name] = {"source": owner, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
     route = json.loads(expected)
     require(route["schemaVersion"] == 1
             and route["hanlinSourceRevision"] == HANLIN
