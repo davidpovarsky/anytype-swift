@@ -44,6 +44,8 @@ class OriginalDriverFlowControls(unittest.TestCase):
                        'original_trees': {'EXPLICIT_SOURCE_BOUNDARY_DOUBLE': 'b' * 40}}
         self.environment = {'GITHUB_SHA': self.before['head_sha'], 'GITHUB_RUN_ID': '900001',
                             'GITHUB_RUN_ATTEMPT': '1'}
+        # The source boundary double carries the same explicit producer identity.
+        self.before['execution_identity'] = driver.current_identity(self.environment)
         self.preflight = {'status': 'PREFLIGHT_PASS_UI_NOT_RUN', 'source_sha': self.before['head_sha'],
                           'run_id': '900001', 'run_attempt': '1', 'selected': {'ipad': {
                               'udid': self.udid, 'name': 'Pinkha-UI27-900001-ipad'}}}
