@@ -1,0 +1,292 @@
+{
+  "schema": "pinkha-queue-ram-retirement-observed-atime-successor-source-proof-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_OR_EXECUTED",
+  "repository": "davidpovarsky/anytype-swift",
+  "original": {
+    "gitBlob": "d70e78d52327dad8c3d840d14d49c7df0d7e20c6",
+    "bytes": 147199,
+    "sha256": "a7c25ceb91c0d2cd2b0795d2294c54386b3415d649e75a5ad0b484447ed0a1b9",
+    "actualOutcome": "FAIL_BEFORE_OWNED_OUTPUT_OR_RETIREMENT",
+    "actualRaw": {
+      "gitBlob": "a90d9364440f2b84d3b5df30bb6aae88f6a57854",
+      "bytes": 482,
+      "sha256": "372d0a6469be8d9eddb3e5d5a96990c28bab686380d3bc5ac9d7e3e5ff9e66c8"
+    },
+    "job": "job_861a34666f79"
+  },
+  "successor": {
+    "gitBlob": "cd7a07b1b244b53d7945c052c20de42ce940b589",
+    "bytes": 177233,
+    "sha256": "72573ef9b1be3237cbacca3191323817346ca6a7a8ffc365634dad0185d78687",
+    "outputRoot": "/var/lib/pinkha-w1-files-queue-ram-retirement-20261128-attempt2"
+  },
+  "originalObservation": {
+    "blob": "ee4d3f3c994e561f5582bb237fb0e89b0505e3c1",
+    "bytes": 69144,
+    "sha256": "fe1da9fb924daca3fbbb338a4ccb9555de552d8e1e19b1822ab01a23f7d911fb"
+  },
+  "diagnostic": {
+    "blob": "4b989a61e33c5ab140f22781aa8099f9cc92cfb6",
+    "bytes": 16298,
+    "sha256": "9cd741a3493cbf4365f9a5904046dc8b0ea29371742b1696b98883286777661b"
+  },
+  "exactChanges": {
+    "count": 8,
+    "packetReplacement": {
+      "label": "new exclusive output and two exact observed input records",
+      "beforeBytes": 105755,
+      "beforeSHA256": "bed59941d8f22b6d3d00c8d025d141c302f34c95b958d8ad612148f0bfd4295c",
+      "afterBytes": 131940,
+      "afterSHA256": "d9e683e0feb89d464b6c822a0caba7232d4b48ead74501cc59506009b90687c8",
+      "beforeExtraction": "The unique complete PACKET_RAW assignment in the whole original source.",
+      "afterExtraction": "The unique complete PACKET_RAW assignment in the whole successor source.",
+      "changedExistingKeys": [
+        "protocol",
+        "outputRoot"
+      ],
+      "addedKeys": [
+        "metadataDiagnostic",
+        "priorZeroEffectFailure",
+        "exactObservedAtimeTransitions",
+        "observedAtimePolicy"
+      ],
+      "allOther17PacketKeysUnchanged": true,
+      "rawObservationAndCensusStringsByteUnchanged": true
+    },
+    "sevenRemainingLiteralEdits": [
+      {
+        "label": "pure exact observed-atime admission",
+        "before": "def protected_root():\n",
+        "after": "CURRENT_ROOT_IDENTITIES={}\ndef admit_observed_root_access_times():\n    for key in (\"metadataDiagnostic\",\"priorZeroEffectFailure\"):\n        value=PACKET[key];raw=value[\"raw\"].encode()\n        need(len(raw)==value[\"bytes\"] and hashlib.sha256(raw).hexdigest()==value[\"sha256\"],\"exact retained baseline evidence \"+key)\n    diagnosis=json.loads(PACKET[\"metadataDiagnostic\"][\"raw\"]);failure=json.loads(PACKET[\"priorZeroEffectFailure\"][\"raw\"])\n    need(failure[\"status\"]==\"FAIL_QUEUE_RAM_FOUR_TARGET_RETIREMENT\" and failure[\"retiredFiles\"]==0 and failure[\"retiredDirectories\"]==0 and failure[\"retiredOriginalAllocatedBytes\"]==0 and failure[\"receipt\"] is None and failure[\"terminalReceiptQualified\"] is False and failure[\"children\"]==0 and failure[\"completionErrors\"]==[],\"preserved zero-effect failure\")\n    need(failure[\"errors\"]==[{\"message\":\"original ROOT identity/byte history remains exact\",\"type\":\"RuntimeError\",\"where\":\"main\"}],\"exact original failed assertion\")\n    need(diagnosis[\"status\"]==\"PASS_BOUNDED_DIAGNOSTIC_NO_ACTION\" and diagnosis[\"errors\"]==[] and diagnosis[\"all41BytesAndHashesMatch\"] is True and diagnosis[\"onlyAccessTimeDifferences\"] is True,\"complete actual metadata-only diagnostic\")\n    need(diagnosis[\"writes\"]==0 and diagnosis[\"retirements\"]==0 and diagnosis[\"children\"]==0 and diagnosis[\"failedAttemptOutput\"]=={\"present\":False},\"diagnostic has no effects and preserved absent output\")\n    need(diagnosis[\"originalObservationSHA256\"]==PACKET[\"rootObservation\"][\"sha256\"] and diagnosis[\"identityFields\"]==[\"device\",\"inode\",\"mode\",\"uid\",\"gid\",\"nlink\",\"size\",\"atimeNS\",\"mtimeNS\",\"ctimeNS\"],\"exact original identity schema\")\n    old={r[\"relativePath\"]:r for r in OBSERVATION[\"files\"]}\n    rows=diagnosis[\"observations\"];need(len(rows)==41 and len({r[\"relativePath\"] for r in rows})==41 and {r[\"relativePath\"] for r in rows}==set(old),\"all and only41 exact original leaves\")\n    identities={};transitions=[];expected_mismatches=[]\n    for row in rows:\n        prior=old[row[\"relativePath\"]];value=row[\"identityExact\"]\n        need(len(value)==10 and all(isinstance(v,str) and str(int(v))==v for v in value),\"canonical exact diagnostic integer strings\")\n        current=[int(v) for v in value]\n        need(row[\"bytes\"]==prior[\"bytes\"] and row[\"sha256\"]==prior[\"sha256\"] and row[\"stableBeforeAfterRead\"] is True,\"whole-file bytes and read stability unchanged\")\n        need(all(current[i]==prior[\"identity\"][i] for i in range(10) if i!=7),\"every non-access-time identity field unchanged\")\n        if current[7]!=prior[\"identity\"][7]:\n            transition={\"path\":prior[\"path\"],\"old\":str(prior[\"identity\"][7]),\"observed\":str(current[7])};transitions.append(transition)\n            expected_mismatches.append({\"path\":prior[\"path\"],\"fields\":[{\"field\":\"atimeNS\",\"expected\":transition[\"old\"],\"observed\":transition[\"observed\"]}]})\n        identities[prior[\"path\"]]=current\n    need(len(transitions)==17 and transitions==PACKET[\"exactObservedAtimeTransitions\"] and expected_mismatches==diagnosis[\"mismatches\"],\"only17 explicitly pinned observed atime transitions\")\n    return identities\ndef protected_root():\n"
+      },
+      {
+        "label": "all41 full identities use exact diagnostic baseline",
+        "before": "if \"identity\" in spec:need(historical_file_identity(now)==spec[\"identity\"],\"original ROOT identity/byte history remains exact\")",
+        "after": "if \"identity\" in spec:need(historical_file_identity(now)==CURRENT_ROOT_IDENTITIES[spec[\"path\"]],\"ROOT full identity differs from exact diagnostic baseline: \"+spec[\"path\"])"
+      },
+      {
+        "label": "admit immutable observed transition before current reads",
+        "before": "    need(mount_ns()==PACKET[\"exactParentMountNamespace\"],\"same ordinary parent mount namespace\")",
+        "after": "    CURRENT_ROOT_IDENTITIES=admit_observed_root_access_times()\n    need(mount_ns()==PACKET[\"exactParentMountNamespace\"],\"same ordinary parent mount namespace\")"
+      },
+      {
+        "label": "two additive immutable evidence outputs",
+        "before": "ALLOWED_OUTPUTS={\"executed-controller.py\",\"census-before.raw.json\",\"qualification-observation.raw.json\",\"manifest.jsonl\",\"protected-before.json\",\"current-use-before.json\",\"current-use-final-admission.json\",\"proof-before-retirement.json\",\"journal.jsonl\",\"survivors.jsonl\",\"receipt.json\",\"failure.json\"}",
+        "after": "ALLOWED_OUTPUTS={\"executed-controller.py\",\"census-before.raw.json\",\"qualification-observation.raw.json\",\"manifest.jsonl\",\"protected-before.json\",\"current-use-before.json\",\"current-use-final-admission.json\",\"proof-before-retirement.json\",\"journal.jsonl\",\"survivors.jsonl\",\"receipt.json\",\"failure.json\",\"diagnostic-current-root.raw.json\",\"prior-zero-effect-failure.raw.json\"}"
+      },
+      {
+        "label": "retain both raw baselines and zero-effect failure",
+        "before": "    write_new(\"qualification-observation.raw.json\",PACKET[\"rootObservation\"][\"raw\"].encode())",
+        "after": "    write_new(\"qualification-observation.raw.json\",PACKET[\"rootObservation\"][\"raw\"].encode())\n    write_new(\"diagnostic-current-root.raw.json\",PACKET[\"metadataDiagnostic\"][\"raw\"].encode())\n    write_new(\"prior-zero-effect-failure.raw.json\",PACKET[\"priorZeroEffectFailure\"][\"raw\"].encode())"
+      },
+      {
+        "label": "receipt binds prior failure and current identity evidence",
+        "before": "RESULT={\"schema\":\"pinkha-queue-ram-four-target-retirement-v1\",\"status\":\"RUNNING\",\"startedAtUTC\":START_UTC,\"outputNamespaceCreated\":False,\"retiredFiles\":0,\"retiredDirectories\":0,\"retiredOriginalAllocatedBytes\":0,\"errors\":[],\"completionErrors\":[],\"children\":0,\"compilerNativeAccountInvocations\":0,\"originalCacheWrites\":0,\"candidateUpperWrites\":0,\"automaticRetry\":False,\"protectedCandidatePath\":TARGETS[PACKET[\"protectIndex\"]][\"path\"],\"namespaceOwnershipContract\":PACKET[\"namespaceContract\"],\"resourcePolicy\":LIMITS,\"inputProofs\":{\"census\":{k:v for k,v in PACKET[\"census\"].items() if k!=\"raw\"},\"rootObservation\":{k:v for k,v in PACKET[\"rootObservation\"].items() if k!=\"raw\"}}}",
+        "after": "RESULT={\"schema\":\"pinkha-queue-ram-four-target-retirement-v1\",\"status\":\"RUNNING\",\"startedAtUTC\":START_UTC,\"outputNamespaceCreated\":False,\"retiredFiles\":0,\"retiredDirectories\":0,\"retiredOriginalAllocatedBytes\":0,\"errors\":[],\"completionErrors\":[],\"children\":0,\"compilerNativeAccountInvocations\":0,\"originalCacheWrites\":0,\"candidateUpperWrites\":0,\"automaticRetry\":False,\"protectedCandidatePath\":TARGETS[PACKET[\"protectIndex\"]][\"path\"],\"namespaceOwnershipContract\":PACKET[\"namespaceContract\"],\"resourcePolicy\":LIMITS,\"inputProofs\":{\"census\":{k:v for k,v in PACKET[\"census\"].items() if k!=\"raw\"},\"rootObservation\":{k:v for k,v in PACKET[\"rootObservation\"].items() if k!=\"raw\"},\"metadataDiagnostic\":{k:v for k,v in PACKET[\"metadataDiagnostic\"].items() if k!=\"raw\"},\"priorZeroEffectFailure\":{k:v for k,v in PACKET[\"priorZeroEffectFailure\"].items() if k!=\"raw\"}}}"
+      },
+      {
+        "label": "proof names exact observed baseline",
+        "before": "    proof={\"schema\":\"pinkha-queue-ram-fsynced-preretirement-proof-v1\",\"status\":\"ADMITTED_EXACT_FOUR_TARGETS_BEFORE_FIRST_EFFECT\",\"controller\":SELF_INFO,\"retireRoots\":retire_roots,\"protectedCandidate\":TARGETS[PACKET[\"protectIndex\"]],\"originalRetirementFiles\":PACKET[\"expectedRetiredFiles\"],\"originalRetirementDirectories\":PACKET[\"expectedRetiredDirectories\"],\"originalRetirementAllocation\":PACKET[\"expectedRetiredAllocatedBytes\"],\"sixRetainedProofCopyJoins\":PACKET[\"copies\"],\"immutableArtifacts\":dict(ARTIFACTS),\"allRoot42FilesAnd11DirectoriesProtected\":True,\"candidateFullManifestMatchesActualCensus\":True,\"twoCurrentUseAndMountCensusesEmpty\":True,\"originalParentNamespace\":PACKET[\"exactParentMountNamespace\"],\"namespaceContract\":PACKET[\"namespaceContract\"],\"noFutureCacheReuseGrant\":True}",
+        "after": "    proof={\"schema\":\"pinkha-queue-ram-fsynced-preretirement-proof-v1\",\"status\":\"ADMITTED_EXACT_FOUR_TARGETS_BEFORE_FIRST_EFFECT\",\"controller\":SELF_INFO,\"retireRoots\":retire_roots,\"protectedCandidate\":TARGETS[PACKET[\"protectIndex\"]],\"originalRetirementFiles\":PACKET[\"expectedRetiredFiles\"],\"originalRetirementDirectories\":PACKET[\"expectedRetiredDirectories\"],\"originalRetirementAllocation\":PACKET[\"expectedRetiredAllocatedBytes\"],\"sixRetainedProofCopyJoins\":PACKET[\"copies\"],\"immutableArtifacts\":dict(ARTIFACTS),\"allRoot42FilesAnd11DirectoriesProtected\":True,\"candidateFullManifestMatchesActualCensus\":True,\"twoCurrentUseAndMountCensusesEmpty\":True,\"originalParentNamespace\":PACKET[\"exactParentMountNamespace\"],\"namespaceContract\":PACKET[\"namespaceContract\"],\"noFutureCacheReuseGrant\":True,\"exactObservedAtimeTransitions\":PACKET[\"exactObservedAtimeTransitions\"],\"currentRootIdentityBaselineSHA256\":PACKET[\"metadataDiagnostic\"][\"sha256\"],\"noTimestampRestorationOrIgnoredMetadata\":True}"
+      }
+    ],
+    "forwardAndInverse": "Starting from the exact original, replace its unique complete PACKET_RAW assignment with the exact successor assignment, then apply the seven listed literal edits in order, each exactly once. This produces every successor byte. Reverse the seven edits in reverse order and restore the original complete PACKET_RAW assignment to recover every original byte.",
+    "actualInMemoryWholeForwardEqual": true,
+    "actualInMemoryWholeInverseEqual": true
+  },
+  "pureEvidenceJoin": {
+    "all41CurrentExactIntegerIdentitiesJoined": true,
+    "all41WholeBytesAndHashesMatch": true,
+    "exact17AtimeOnlyTransitions": [
+      {
+        "path": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/build-mount-baseline.json",
+        "old": "1795880020514120053",
+        "observed": "1795883548048549652"
+      },
+      {
+        "path": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/build-mount-candidate.json",
+        "old": "1795880089608501391",
+        "observed": "1795883548049549657"
+      },
+      {
+        "path": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/commands/build-baseline/original.log",
+        "old": "1795880020464119778",
+        "observed": "1795883548481552162"
+      },
+      {
+        "path": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/commands/build-baseline/result.json",
+        "old": "1795880083759469033",
+        "observed": "1795883548481552162"
+      },
+      {
+        "path": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/commands/build-candidate/original.log",
+        "old": "1795880089556501103",
+        "observed": "1795883548483552174"
+      },
+      {
+        "path": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/commands/build-candidate/result.json",
+        "old": "1795880157094875692",
+        "observed": "1795883548482552168"
+      },
+      {
+        "path": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/commands/candidate-ten-controls/original.log",
+        "old": "1795880157691879011",
+        "observed": "1795883281027000533"
+      },
+      {
+        "path": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/commands/candidate-ten-controls/result.json",
+        "old": "1795880158000880729",
+        "observed": "1795883460371041183"
+      },
+      {
+        "path": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/commands/original-negative-control/original.log",
+        "old": "1795880084193471433",
+        "observed": "1795883281026000528"
+      },
+      {
+        "path": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/commands/original-negative-control/result.json",
+        "old": "1795880089484500705",
+        "observed": "1795883460370041177"
+      },
+      {
+        "path": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/compiled-inputs/baseline-compilation.json",
+        "old": "1795880084134471107",
+        "observed": "1795883460373041194"
+      },
+      {
+        "path": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/compiled-inputs/baseline-testmain.go",
+        "old": "1795880083957470128",
+        "observed": "1795883548050549663"
+      },
+      {
+        "path": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/compiled-inputs/candidate-compilation.json",
+        "old": "1795880157480877838",
+        "observed": "1795883460372041188"
+      },
+      {
+        "path": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/compiled-inputs/candidate-testmain.go",
+        "old": "1795880157294876804",
+        "observed": "1795883548050549663"
+      },
+      {
+        "path": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/controller.py",
+        "old": "1795880020407134305",
+        "observed": "1795883548055549692"
+      },
+      {
+        "path": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/result.json",
+        "old": "1795880158803885193",
+        "observed": "1795883548051549669"
+      },
+      {
+        "path": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/terminal-candidate.json",
+        "old": "1795880158916885821",
+        "observed": "1795883460373041194"
+      }
+    ],
+    "nonAtimeFieldsUnchanged": true,
+    "originalRootRawPreservedByteForByte": true,
+    "unchangedPacketKeys": [
+      "root",
+      "ram",
+      "census",
+      "rootObservation",
+      "composite",
+      "sourceInputManifest",
+      "copies",
+      "retireIndexes",
+      "protectIndex",
+      "expectedRetiredFiles",
+      "expectedRetiredDirectories",
+      "expectedRetiredAllocatedBytes",
+      "expectedProtectedAllocatedBytes",
+      "exactParentMountNamespace",
+      "limits",
+      "namespaceContract",
+      "warmReuse"
+    ],
+    "wholeForward": true,
+    "wholeInverse": true,
+    "pythonNotParsedOrExecutedByThisCheck": true,
+    "inMemoryDiagnostic": "Initial V8 comparison used object insertion order and refused before artifact creation. Canonical key comparison matches Python dictionary equality; all raw bytes and candidate source unchanged."
+  },
+  "declarations": {
+    "unchanged": [
+      "stop_flag",
+      "need",
+      "guard",
+      "ident",
+      "owner",
+      "exact_strings",
+      "open_dir",
+      "xattrs",
+      "read_fixed",
+      "walk",
+      "mount_ns",
+      "proc_read",
+      "process_birth",
+      "current_use",
+      "canonical",
+      "inventory",
+      "historical_file_identity",
+      "attrs_at",
+      "parent_rows",
+      "free_memory",
+      "resources",
+      "read_self",
+      "output_usage",
+      "output_room",
+      "create_output",
+      "write_all",
+      "create_file",
+      "write_new",
+      "json_write",
+      "journal",
+      "exact_directory",
+      "open_action_parent",
+      "remove_one",
+      "final_parent_closure",
+      "close_journal",
+      "JOURNAL_DIGEST_AFTER",
+      "record_error"
+    ],
+    "changed": [
+      "protected_root"
+    ],
+    "added": [
+      "admit_observed_root_access_times"
+    ]
+  },
+  "preservedPolicy": {
+    "fourExactRetireTargets": true,
+    "protectedCandidateUpper": true,
+    "all42RootFilesAnd11Directories": true,
+    "originalSourceManifest": true,
+    "sixRetainedTestmainImportcfgCopies": true,
+    "twoFreshCurrentUseAndMountCensuses": true,
+    "allPerLeafOwnershipAndDurableJournalsUnchanged": true,
+    "fullPartialStateFinalAuditUnchanged": true,
+    "mainFinalCPUAddressSpaceDiskOutputAndProcessLimitsUnchanged": true,
+    "retiredAllocationBytes": 498147328,
+    "retiredFiles": 5748,
+    "retiredDirectories": 842,
+    "noAutomaticRetry": true,
+    "noTimestampRestoration": true,
+    "noReaderAttribution": true,
+    "noAccountNativeCompilerCloudOperation": true,
+    "noFutureCacheReuseAdmission": true
+  },
+  "outputPolicy": {
+    "previousAllowlistEntries": 12,
+    "newAllowlistEntries": 14,
+    "unchangedEntryCap": 16,
+    "addedImmutableRawEvidence": [
+      "diagnostic-current-root.raw.json",
+      "prior-zero-effect-failure.raw.json"
+    ],
+    "receiptAndPreRetirementProofBindDiagnostic": true,
+    "originalFailureNeverRelabeled": true,
+    "primaryReceiptAloneStillInsufficientForAcceptance": true
+  },
+  "limits": "The exact current diagnostic is a fixed observation. Any subsequent change, including atime, fails admission. Cooperative exclusive namespace ownership remains required; no atomic exclusion against administrator renames, mounts or newly opened unrelated readers is claimed. Source review and pure integer correspondence establish no retirement outcome."
+}

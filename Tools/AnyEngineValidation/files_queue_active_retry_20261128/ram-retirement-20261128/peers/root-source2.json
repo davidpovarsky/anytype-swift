@@ -1,0 +1,40 @@
+{
+  "schema": "pinkha-root-queue-ram-retirement2-source-review-v1",
+  "status": "CLEAR_SOURCE_DELTA_FOR_ONE_GUARDED_ACTION",
+  "source": {
+    "gitBlob": "cd7a07b1b244b53d7945c052c20de42ce940b589",
+    "bytes": 177233,
+    "sha256": "72573ef9b1be3237cbacca3191323817346ca6a7a8ffc365634dad0185d78687"
+  },
+  "priorSource": {
+    "gitBlob": "d70e78d52327dad8c3d840d14d49c7df0d7e20c6",
+    "wholeExecutableBodyPreviouslyRead": true
+  },
+  "derivation": "c0b9384e0496a35d9bd196397c541e5e1498b333",
+  "actualInMemoryChecks": {
+    "eightExactEditsForwardAndInverse": true,
+    "seventeenExistingPacketKeysWholeEqual": true,
+    "rawOriginalObservationAndCensusUnchanged": true,
+    "rawDiagnosticMatchesWholeGitReadback": true,
+    "rawFailureMatchesGitBlob": true,
+    "all41WholePayloadAndNonAtimeIdentityJoins": true,
+    "all17AtimeTransitionsExactDecimalStrings": true
+  },
+  "newSourceRead": "Pure current identity admission; every current identity field remains mandatory; zero-effect failure and both original/current raw observations persisted before effects.",
+  "unchangedScope": {
+    "files": 5748,
+    "directories": 842,
+    "originalAllocatedBytes": 498147328,
+    "protectedCandidateAllocatedBytes": 161349632,
+    "originalRoot42Files": true,
+    "sixProofCopies": true,
+    "perLeafFsyncJournalAndFullSurvivorAudit": true,
+    "resourceBudgets": true
+  },
+  "execution": {
+    "astCheck": false,
+    "retirement": false,
+    "testsOrNative": false
+  },
+  "limitations": "No reader attribution is inferred. Every new metadata or current-use difference must still fail. This review preserves the earlier zero-effect failure and is not a retirement result."
+}
