@@ -1,0 +1,264 @@
+{
+  "schema": "pinkha-e-native-structural-component-source-carrier-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_NOT_COMPILED_NOT_RUN",
+  "repository": "davidpovarsky/anytype-swift",
+  "ownedBranch": "codex/chatgpt-wave15-e-structural-go-source-20261128",
+  "parentCommit": "6057c26f6eb0fbd1ba499f2233fdba15ec439917",
+  "parentTree": "91df833ef3130658f1127df09ae2986117c8c8e2",
+  "prefix": "Tools/AnyEngineValidation/native_structural_component_20261128",
+  "package": {
+    "importPath": "github.com/anyproto/any-sync-sdk/internal/structural",
+    "modulePath": ".runtime-artifacts/sdk-source",
+    "newPackageOnly": true,
+    "currentPackageAbsentInBothMaps": true,
+    "files": [
+      {
+        "key": "types",
+        "path": ".runtime-artifacts/sdk-source/internal/structural/types.go",
+        "gitBlob": "3870b86e2a26699b715f3bc0b4c997ea3b41d700",
+        "bytes": 8796,
+        "sha256": "43fd61f1f36a72cb972281b12c95984a05b9f10b80518ce56c8213dc071d87a5"
+      },
+      {
+        "key": "decode",
+        "path": ".runtime-artifacts/sdk-source/internal/structural/decode.go",
+        "gitBlob": "6fc4c20d7c3259b619d70b4a5e03161568598840",
+        "bytes": 10394,
+        "sha256": "dd44e020be71dead2243b882cb9d153329e8db0cf38633f05ba7878fda9fab82"
+      },
+      {
+        "key": "reduce",
+        "path": ".runtime-artifacts/sdk-source/internal/structural/reduce.go",
+        "gitBlob": "19b21519d203754df4bf202485db6f7f3fb39819",
+        "bytes": 22640,
+        "sha256": "57d0d3c94aa95941f2bb7db53e04f5b85f408f4813c6a1e4c10b6db468302851"
+      },
+      {
+        "key": "tests",
+        "path": ".runtime-artifacts/sdk-source/internal/structural/reduce_test.go",
+        "gitBlob": "caaeea5ee787784f2e885dbdc00d95ef559a6537",
+        "bytes": 26656,
+        "sha256": "1808e2d077f044a9d198564306c4ae4bf4790f2afaf85eee1f7379642d8561a0"
+      }
+    ],
+    "sourceBytes": 68486
+  },
+  "selection": {
+    "parents": [
+      "TestNativeEnvelopeAndBirthVector",
+      "TestAtomicGuardFailurePublishesNoPartialEffect",
+      "TestConcurrentEditVetoIsDeliveryInvariant",
+      "TestConcurrentStructuralConflictAndDisjointCommute",
+      "TestRejectedBirthCannotBeEdited",
+      "TestInverseRedoKeepsMarkerAndUsesFreshNativeIDs",
+      "TestInversePreservesUnrelatedFieldAndRefusesChangedField",
+      "TestPermanentDeleteConcurrentAndCausalRules",
+      "TestLegacyEpochConflictsNeverMutateProjection",
+      "TestMissingAncestryPendingAndParentRecovery",
+      "TestImmutableCIDAndPeerLocalVersionIndependence",
+      "TestForeignMarkerAndIncompleteMoveRefuse",
+      "TestBoundsAndCheckpointRefuseWithoutTruncation",
+      "TestCanonicalPayloadAndOwnedInverseBytes",
+      "TestCycleAndCausalWriterWitnessRefuse"
+    ],
+    "parentCount": 15,
+    "childCount": 0,
+    "methodsRun": 0,
+    "regexp": "^(TestNativeEnvelopeAndBirthVector|TestAtomicGuardFailurePublishesNoPartialEffect|TestConcurrentEditVetoIsDeliveryInvariant|TestConcurrentStructuralConflictAndDisjointCommute|TestRejectedBirthCannotBeEdited|TestInverseRedoKeepsMarkerAndUsesFreshNativeIDs|TestInversePreservesUnrelatedFieldAndRefusesChangedField|TestPermanentDeleteConcurrentAndCausalRules|TestLegacyEpochConflictsNeverMutateProjection|TestMissingAncestryPendingAndParentRecovery|TestImmutableCIDAndPeerLocalVersionIndependence|TestForeignMarkerAndIncompleteMoveRefuse|TestBoundsAndCheckpointRefuseWithoutTruncation|TestCanonicalPayloadAndOwnedInverseBytes|TestCycleAndCausalWriterWitnessRefuse)$",
+    "oldTestsSelected": 0,
+    "mandatoryNoSkip": true
+  },
+  "dependencyBoundary": {
+    "modulePath": ".runtime-artifacts/sdk-source",
+    "directImports": [
+      "github.com/anyproto/any-store/v2/anyenc",
+      "github.com/anyproto/any-sync-sdk/internal/crdt"
+    ],
+    "originalCRDTRows": 19,
+    "originalCRDTSourceBytes": 219766,
+    "allOriginalRowsRemainExact": true,
+    "fullTransitiveCompilerClosureObserved": false,
+    "rootOwnsActualAdmission": true
+  },
+  "payloadCount": 21,
+  "payloadBytes": 253047,
+  "artifacts": [
+    {
+      "path": "Tools/AnyEngineValidation/native_structural_component_20261128/overlay/sdk/internal/structural/types.go",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3870b86e2a26699b715f3bc0b4c997ea3b41d700",
+      "bytes": 8796,
+      "sha256": "43fd61f1f36a72cb972281b12c95984a05b9f10b80518ce56c8213dc071d87a5"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/native_structural_component_20261128/history/draft1/internal/structural/types.go",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3870b86e2a26699b715f3bc0b4c997ea3b41d700",
+      "bytes": 8796,
+      "sha256": "43fd61f1f36a72cb972281b12c95984a05b9f10b80518ce56c8213dc071d87a5"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/native_structural_component_20261128/overlay/sdk/internal/structural/decode.go",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6fc4c20d7c3259b619d70b4a5e03161568598840",
+      "bytes": 10394,
+      "sha256": "dd44e020be71dead2243b882cb9d153329e8db0cf38633f05ba7878fda9fab82"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/native_structural_component_20261128/history/draft1/internal/structural/decode.go",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6fc4c20d7c3259b619d70b4a5e03161568598840",
+      "bytes": 10394,
+      "sha256": "dd44e020be71dead2243b882cb9d153329e8db0cf38633f05ba7878fda9fab82"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/native_structural_component_20261128/overlay/sdk/internal/structural/reduce.go",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19b21519d203754df4bf202485db6f7f3fb39819",
+      "bytes": 22640,
+      "sha256": "57d0d3c94aa95941f2bb7db53e04f5b85f408f4813c6a1e4c10b6db468302851"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/native_structural_component_20261128/history/draft1/internal/structural/reduce.go",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe684251791127385b7b18811af8e35850a1c45a",
+      "bytes": 21789,
+      "sha256": "8ccc39befcf114de3ca988650c632362ed493d59229c7ce16e224942f9febfbe"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/native_structural_component_20261128/overlay/sdk/internal/structural/reduce_test.go",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "caaeea5ee787784f2e885dbdc00d95ef559a6537",
+      "bytes": 26656,
+      "sha256": "1808e2d077f044a9d198564306c4ae4bf4790f2afaf85eee1f7379642d8561a0"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/native_structural_component_20261128/history/draft1/internal/structural/reduce_test.go",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6f84a422b9a4a79a117eec1afdc8b1a813ab16d",
+      "bytes": 23254,
+      "sha256": "6daf6eb271530cf200a1f4061a810d718f9830cd37a070885c91a2daf3c7bf17"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/native_structural_component_20261128/CONTRACT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45c7283f1d4052abc1684df89287d10f4472d9b9",
+      "bytes": 17335,
+      "sha256": "c029175f54f406655852145a66171c9432e67e9c0cbb5ab2bd21533e7c9d3040"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/native_structural_component_20261128/history/CONTRACT.draft1.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "15f073ebe3ec8199bcece1931e11fc8710926cce",
+      "bytes": 16239,
+      "sha256": "36f62c2f71b7f6b7cd1b109a20828d436893aa8c0868c1de9af29cca72f9a363"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/native_structural_component_20261128/reviews/one_inverse_successor.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e1baade8f6b65619a605a6b36bb1212da2b694ea",
+      "bytes": 20443,
+      "sha256": "7772bc15bd0e6659fc05d4bcb2927783063a5a38f96d97b656c0171064ca493d"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/native_structural_component_20261128/reviews/root_source_peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1160f271cfc2726077ce004bfec22f4ac122e1b",
+      "bytes": 1567,
+      "sha256": "bc0f254e7ff57c31a911b3ef36b0846b45f69842d87e9f1425dcbe41d1269063"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/native_structural_component_20261128/dependencies/go.mod",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2dd9afb0f2a67133ea9a43e7e2c2308be5ceb2c2",
+      "bytes": 6001,
+      "sha256": "c1b547a1f77dc3382e074d64b2247e8a71d83d2905f9f8e989facabf2e90f825"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/native_structural_component_20261128/dependencies/go.sum",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "93c6a433637e588002dd249209b37f8ce27f5d4d",
+      "bytes": 34431,
+      "sha256": "1056c0d902304995ac2d2acb16a361996b644ff93f322dcabcc1b101c361d052"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/native_structural_component_20261128/witnesses/native/version.go",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b094cb264f08bbded98fe986f9d840e39238fd39",
+      "bytes": 3569,
+      "sha256": "715882bcd7cc836084f8f6d3b965163f392d9d37f1fe8eece68e4b6861e8e92c"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/native_structural_component_20261128/witnesses/native/idderive.go",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78b82c58e5cab59af279f4f16afd68f709cbba13",
+      "bytes": 729,
+      "sha256": "aa077941cdfa8d59d8f2bf46777a953286dff09dae85540ed702dfe445f8727c"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/native_structural_component_20261128/witnesses/type_read_observer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "085bc34fb302c4a7c332b305bbfb48e531d94ba8",
+      "bytes": 3830,
+      "sha256": "fb5792440ad90b632f596826b452dd24041054599b1ec0fa6adb9f422e354dce"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/native_structural_component_20261128/witnesses/type_read_actual.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b5703d1365e85255dcacb57e582f8ec9a5763bf",
+      "bytes": 5519,
+      "sha256": "79e61b22513a2a478034d3a5c7a4003811126d08955ed68c5f5a6b068049e3d5"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/native_structural_component_20261128/diffs/reduce.go.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7c7986aec329d4bddc09f74f8ecbab55457936c",
+      "bytes": 2420,
+      "sha256": "9e14ab3620f932fb393eec7f74231ac48ba58e6f2ec2fab393220f9766b7d998"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/native_structural_component_20261128/diffs/reduce_test.go.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5e703930e5a32c5ef9069533bb04b77072d0d65",
+      "bytes": 3846,
+      "sha256": "eae01a7604dd3ce63f045fbb68658357c622b17518cc612eaaa97336d994bcad"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/native_structural_component_20261128/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f8235accf569275049adfb317840d284109856b0",
+      "bytes": 4399,
+      "sha256": "5e9f522833d1f752abf0ac4efcf3272813ed4510bf64c81cecf22805f37266e1"
+    }
+  ],
+  "preservation": {
+    "completeDraft1": true,
+    "earlierPurePrototypeInParent": true,
+    "allParentPathsUnchanged": true,
+    "native64MapsUnchanged": true,
+    "activationDisabled": true,
+    "actualGoOrNativeTests": 0
+  },
+  "verificationBoundary": "Creation is followed by whole-blob readback, complete prefix membership and removal of only this prefix to reconstruct the exact parent tree. The later observed publication proof is a separate evidence child; this manifest does not claim that observation in advance."
+}

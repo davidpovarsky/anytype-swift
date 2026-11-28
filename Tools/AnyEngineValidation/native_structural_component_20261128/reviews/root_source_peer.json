@@ -1,0 +1,34 @@
+{
+  "schema": "pinkha-root-structural-v2-source-review-v1",
+  "scope": "Whole previous four-file source reading plus whole v2 narrow literal/fixture review",
+  "result": "SOURCE_CLEAR_FOR_BOUNDED_ACTUAL_COMPONENT_ADMISSION",
+  "contract": "45c7283f1d4052abc1684df89287d10f4472d9b9",
+  "sourceCorrection": "e1baade8f6b65619a605a6b36bb1212da2b694ea",
+  "actualComparisons": [
+    {
+      "label": "reduce",
+      "edits": 4,
+      "forward": true,
+      "inverse": true,
+      "currentSHA": "57d0d3c94aa95941f2bb7db53e04f5b85f408f4813c6a1e4c10b6db468302851"
+    },
+    {
+      "label": "tests",
+      "edits": 1,
+      "forward": true,
+      "inverse": true,
+      "currentSHA": "1808e2d077f044a9d198564306c4ae4bf4790f2afaf85eee1f7379642d8561a0"
+    }
+  ],
+  "unchanged": {
+    "types": "3870b86e2a26699b715f3bc0b4c997ea3b41d700",
+    "decode": "6fc4c20d7c3259b619d70b4a5e03161568598840"
+  },
+  "testsRead": 15,
+  "testsRun": 0,
+  "reviewedCorrection": "Checkpoint active origin uniqueness; one applied inverse per exact target receipt; restore admission against all post-consumption active origins; sequential/concurrent/all-six-orders/idempotent-CID/later-retirement replay/current-receipt/checkpoint controls.",
+  "runtimeAcceptance": false,
+  "activationAuthorized": false,
+  "nativeHistoryAuthority": false,
+  "limitations": "A bounded reducer using actual CRDT envelopes and record IDs. Native authentication, current writer authority, durable receipt/transaction integration, editor topology/Unicode and incremental checkpoint integration remain obligations."
+}
