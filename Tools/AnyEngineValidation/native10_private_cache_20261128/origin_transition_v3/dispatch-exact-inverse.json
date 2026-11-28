@@ -1,0 +1,68 @@
+{
+  "schema": "pinkha-root-origin-transition-dispatch-exact-delta-v1",
+  "before": {
+    "gitBlob": "5b877a329363f3c4a6f2e6a569ead703c8b3fa08",
+    "bytes": 3468,
+    "sha256": "c8401718b420d342c328896d6f99bdb304eb0dc4bec009a6ec61c712f40b68f8"
+  },
+  "after": {
+    "gitBlob": "45fe47e72fcbfbc89db5d667af6d73987d66a702",
+    "bytes": 3725,
+    "sha256": "440a55b51c4b77b779a945c542453f4349b4ef3c8f742506476ae75557a3eca6"
+  },
+  "edits": [
+    {
+      "before": "--isolated-origin-v2-once",
+      "after": "--isolated-origin-v3-once",
+      "occurrences": 1
+    },
+    {
+      "before": "qualify_plain_cache_origin_v2.py",
+      "after": "qualify_plain_cache_origin_transition.py",
+      "occurrences": 2
+    },
+    {
+      "before": "pinkha-w1-plain-cache-origin-v2-20261128-attempt1",
+      "after": "pinkha-w1-plain-cache-origin-v2-20261128-attempt2",
+      "occurrences": 1
+    },
+    {
+      "before": "pinkha-native10-origin-caller-source-installation-v1",
+      "after": "pinkha-native10-origin-transition-source-installation-v1",
+      "occurrences": 1
+    },
+    {
+      "before": "PASS_EXACT_ORIGIN_CALLER_CONTROLS_INSTALLED_NOT_EXECUTED",
+      "after": "PASS_EXACT_ORIGIN_TRANSITION_CONTROLS_INSTALLED_NOT_EXECUTED",
+      "occurrences": 1
+    },
+    {
+      "before": "need(not os.path.lexists(OUTPUT),\"one fresh output; prior partial artifacts may not be reused\")",
+      "after": "need(not os.path.lexists(OUTPUT) and not os.path.lexists(PREP/\"cache-origin-admission.json\"),\"one fresh output and origin receipt; prior partial artifacts may not be reused\")",
+      "occurrences": 1
+    },
+    {
+      "before": "(\"qualify_plain_cache_origin_transition.py\",\"plain_cache_origin_pipe.py\",\"plain_cache_origin.py\",\"cache-atime-observation.json\")",
+      "after": "(\"qualify_plain_cache_origin_transition.py\",\"plain_cache_origin_transition_pipe.py\",\"plain_cache_origin_transition.py\",\"cache-observer-directory-transition.json\",\"qualify_plain_cache_origin_v2.py\",\"plain_cache_origin_pipe.py\",\"plain_cache_origin.py\",\"cache-atime-observation.json\")",
+      "occurrences": 1
+    },
+    {
+      "before": "\"only four reviewed installed controls\"",
+      "after": "\"only eight reviewed installed controls\"",
+      "occurrences": 1
+    },
+    {
+      "before": "len(target_raw)==15597",
+      "after": "len(target_raw)==15806",
+      "occurrences": 1
+    },
+    {
+      "before": "7255a947c162274f9bd730fd5b5b672eeff90bcd09d6144caa419dbd633083a6",
+      "after": "2a8dcb8c7cb4ea1514585ac68f3233f901652a15f44414ef071c2bc5e425d2b2",
+      "occurrences": 1
+    }
+  ],
+  "wholeForwardAndInverseExact": true,
+  "unchangedEntry": "Same-PID isolated -I -B, no optimization, bounded original installation argument, no-wait five-second exact whole-source/full-ten-field read, held caller bytes execution.",
+  "scope": "New marker, caller name/pin, installation schema/status, explicit eight controls, fresh attempt2 output and absent future receipt. No runtime performed by this proof."
+}

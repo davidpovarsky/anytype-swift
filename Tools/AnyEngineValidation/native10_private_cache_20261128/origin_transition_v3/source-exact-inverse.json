@@ -1,0 +1,700 @@
+{
+  "schema": "pinkha-origin-explicit-observer-directory-transition-source-inverse-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_NOT_INSTALLED_NOT_EXECUTED",
+  "repository": "davidpovarsky/anytype-swift",
+  "scope": "A separately pinned exact observer-directory atime transition; no omitted metadata field, live substitution, cache admission, retry, or attribution of cause.",
+  "predecessorFailure": {
+    "job": "job_aa72055c13c4",
+    "qualification": {
+      "gitBlob": "883fe6c5babb5bca7eabc11879c2028ba32153d3",
+      "bytes": 4989,
+      "sha256": "5194c0ee785eca58ab5c1b3c377be53a7bd2db9f13d01377cbf5849f4d9dcc6f"
+    },
+    "childStdout": {
+      "gitBlob": "49f1986ad50194e7fff900e6a68e763900b2bc77",
+      "bytes": 312,
+      "sha256": "7ac2160a41af8677d48e55fcf7aee413c641f22c027bc224411ea756539ba8ea"
+    },
+    "stage": "_load_controls refused exact observer directory before reader.walk; no cache byte hashing or cache metadata walk.",
+    "cause": "Not established."
+  },
+  "inputs": {
+    "originalSummary": {
+      "gitBlob": "9f5ea2bf56f818aaa7d185570995883b2c4c6419",
+      "bytes": 1898,
+      "sha256": "05ed6145a9ecbfd9d022fa8c063290aa64f38c395bcb749ad6e5c8c9c46faeb3",
+      "path": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/cache-atime-observation.json",
+      "retention": "Exact provider-delivered bytes without final LF; no reserialization."
+    },
+    "directoryDiagnostic": {
+      "gitBlob": "4ce33eec68d2f329e3a857453811faaec8dc2ae5",
+      "bytes": 516,
+      "sha256": "da1474ad8d79312b4b1a61600bfeccd65715751ab59db767cbcceb7a47483d70",
+      "newPath": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/cache-observer-directory-transition.json",
+      "rawOriginalUTF8": "{\"actual\":[2064,1100801,16832,0,0,2,4096,1795902755712976710,1795902704101675939,1795902704101675939],\"cacheBytesRead\":0,\"differences\":[{\"after\":1795902755712976710,\"before\":1795902704096675910,\"field\":\"atimeNS\"}],\"directoryListings\":0,\"expected\":[2064,1100801,16832,0,0,2,4096,1795902704096675910,1795902704101675939,1795902704101675939],\"path\":\"/mnt/development/projects/evidence/pinkha-w1-native10-cache-atime-observation-20261128-attempt2\",\"schema\":\"pinkha-origin-observer-directory-mismatch-read-v1\",\"writes\":0}",
+      "decimalIntegerHandling": "Raw bytes retained. Python strict JSON decoder preserves full integer precision; this source proof does not reserialize the diagnostic."
+    }
+  },
+  "transitions": [
+    {
+      "role": "library",
+      "before": {
+        "gitBlob": "07eba14d5fc8d4108c69304593604a144353ad06",
+        "bytes": 51644,
+        "sha256": "a899847c2a91c0a4b8a3b9f22dfabf65876ad986d8ed36f81097562eeecac711",
+        "path": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/plain_cache_origin.py"
+      },
+      "after": {
+        "gitBlob": "02bf55dfaac52466c5e3585c984d7ec4353862a2",
+        "bytes": 58310,
+        "sha256": "d708b3bfadaf7e301805dc909aab93e13d8cae6025f7f69f46c9bf6a04d68294",
+        "path": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/plain_cache_origin_transition.py"
+      },
+      "edits": [
+        {
+          "label": "new exclusive library path",
+          "before": "LIBRARY_PATH = PREP + \"/plain_cache_origin.py\"",
+          "after": "LIBRARY_PATH = PREP + \"/plain_cache_origin_transition.py\"",
+          "occurrences": 1
+        },
+        {
+          "label": "fixed raw observation and transition pins",
+          "before": "OBSERVER_SHA = \"2babe434e291dedc8ae1a2d8e5582721067fe6805c4bfa206a26bd421017c390\"\n",
+          "after": "OBSERVER_SHA = \"2babe434e291dedc8ae1a2d8e5582721067fe6805c4bfa206a26bd421017c390\"\nOBSERVATION_SUMMARY_PIN = {\"path\": OBSERVATION_SUMMARY, \"bytes\": 1898,\n    \"sha256\": \"05ed6145a9ecbfd9d022fa8c063290aa64f38c395bcb749ad6e5c8c9c46faeb3\"}\nOBSERVER_DIRECTORY_TRANSITION = PREP + \"/cache-observer-directory-transition.json\"\nOBSERVER_DIRECTORY_TRANSITION_PIN = {\"path\": OBSERVER_DIRECTORY_TRANSITION, \"bytes\": 516,\n    \"sha256\": \"da1474ad8d79312b4b1a61600bfeccd65715751ab59db767cbcceb7a47483d70\"}\nOBSERVER_DIRECTORY_TRANSITION_SCHEMA = \"pinkha-origin-observer-directory-mismatch-read-v1\"\n",
+          "occurrences": 1
+        },
+        {
+          "label": "distinct current origin protocol",
+          "before": "ORIGIN_SCHEMA = \"pinkha-new-plain-go-cache-origin-admission-v2\"\nORIGIN_PASS = \"PASS_READONLY_PLAIN_COPY_BYTE_AND_EXACT_METADATA_ADMISSION_V2\"",
+          "after": "ORIGIN_SCHEMA = \"pinkha-new-plain-go-cache-origin-admission-v3\"\nORIGIN_PASS = \"PASS_READONLY_PLAIN_COPY_BYTE_AND_EXACT_METADATA_ADMISSION_V3\"",
+          "occurrences": 1
+        },
+        {
+          "label": "exact new source member",
+          "before": "st = os.stat(\"plain_cache_origin.py\", dir_fd=parent, follow_symlinks=False)",
+          "after": "st = os.stat(\"plain_cache_origin_transition.py\", dir_fd=parent, follow_symlinks=False)",
+          "occurrences": 1
+        },
+        {
+          "label": "closed added public input role",
+          "before": "                          OBSERVER_SOURCE, ORIGIN_RECEIPT), \"one closed public input role\")",
+          "after": "                          OBSERVER_SOURCE, OBSERVER_DIRECTORY_TRANSITION, ORIGIN_RECEIPT),\n                 \"one closed public input role\")",
+          "occurrences": 1
+        },
+        {
+          "label": "strict two-name NOATIME observer recheck",
+          "before": "    def check_observer_directory(expected):\n        fd = physical_directory(OBSERVATION)\n        try:\n            st = os.fstat(fd)\n            need(ident(st) == _identity(expected) and st.st_dev == ROOT_DEVICE and\n                 st.st_uid == st.st_gid == 0 and stat.S_IMODE(st.st_mode) == 0o700,\n                 \"exact final observer-owned directory\")\n        finally:\n            close(fd)\n",
+          "after": "    def check_observer_directory(expected, observer_source, metadata_map):\n        expected = _identity(expected)\n        records = {\"observer.py\": observer_source, \"metadata-transitions.json\": metadata_map}\n        for name, record in records.items():\n            guard()\n            need(type(record) is dict and set(record) == {\"path\", \"bytes\", \"sha256\", \"identity\"} and\n                 record[\"path\"] == OBSERVATION + \"/\" + name,\n                 \"exact two original observer control records\")\n            _pin(_pin_only(record), OBSERVATION + \"/\" + name, MAP_CAP - 1)\n            _identity(record[\"identity\"])\n        fd = physical_directory(OBSERVATION)\n        try:\n            st = os.fstat(fd)\n            need(ident(st) == expected and st.st_dev == ROOT_DEVICE and\n                 st.st_uid == st.st_gid == 0 and stat.S_IMODE(st.st_mode) == 0o700,\n                 \"exact explicitly admitted observer-owned directory\")\n            names = set()\n            with os.scandir(fd) as entries:\n                for entry in entries:\n                    guard()\n                    need(len(names) < 2 and entry.name in records and entry.name not in names,\n                         \"only the two exact original observer names may exist\")\n                    need(ident(entry.stat(follow_symlinks=False)) == records[entry.name][\"identity\"],\n                         \"all ten original observer member fields remain exact\")\n                    names.add(entry.name)\n            need(names == set(records), \"complete closed original observer directory\")\n            for name, record in records.items():\n                guard()\n                _, actual = read_pin(_pin_only(record), record[\"path\"], MAP_CAP - 1,\n                                     record[\"identity\"])\n                need(actual == record and\n                     ident(os.stat(name, dir_fd=fd, follow_symlinks=False)) == record[\"identity\"],\n                     \"whole original observer control hash and anchored member remain exact\")\n            need(ident(os.fstat(fd)) == expected,\n                 \"all ten observer directory fields exact after NOATIME names and control reads\")\n            current = physical_directory(OBSERVATION)\n            try:\n                need(ident(os.fstat(current)) == expected,\n                     \"same exact observer directory still occupies the fixed pathname\")\n            finally:\n                close(current)\n        finally:\n            close(fd)\n",
+          "occurrences": 1
+        },
+        {
+          "label": "explicit bounded diagnostic validation",
+          "before": "def _load_controls(reader, observation_pin, map_pin, source_pin=None):\n",
+          "after": "def _observer_directory_transition(reader, transition_pin, observation):\n    transition_pin = _pin(transition_pin, OBSERVER_DIRECTORY_TRANSITION, SUMMARY_CAP)\n    need(transition_pin == OBSERVER_DIRECTORY_TRANSITION_PIN,\n         \"exact separately retained original directory diagnostic is mandatory\")\n    raw, record = reader.read_pin(transition_pin, OBSERVER_DIRECTORY_TRANSITION, SUMMARY_CAP)\n    diagnostic = _strict_json(raw)\n    need(type(diagnostic) is dict and set(diagnostic) == {\n        \"actual\", \"cacheBytesRead\", \"differences\", \"directoryListings\", \"expected\",\n        \"path\", \"schema\", \"writes\"} and\n        diagnostic[\"schema\"] == OBSERVER_DIRECTORY_TRANSITION_SCHEMA and\n        diagnostic[\"path\"] == OBSERVATION, \"closed original directory diagnostic\")\n    for key in (\"cacheBytesRead\", \"directoryListings\", \"writes\"):\n        need(type(diagnostic[key]) is int and diagnostic[key] == 0,\n             \"original diagnostic is only the retained exact lstat observation\")\n    old = _identity(diagnostic[\"expected\"])\n    current = _identity(diagnostic[\"actual\"])\n    need(old == _identity(observation[\"ownedDirectoryIdentity\"]) and\n         _nine(current) == _nine(old) and current[7] != old[7],\n         \"original summary and all nine original directory fields remain exact\")\n    differences = diagnostic[\"differences\"]\n    need(type(differences) is list and len(differences) == 1 and\n         type(differences[0]) is dict and set(differences[0]) == {\"after\", \"before\", \"field\"} and\n         type(differences[0][\"before\"]) is int and type(differences[0][\"after\"]) is int and\n         differences[0] == {\"before\": old[7], \"after\": current[7], \"field\": \"atimeNS\"},\n         \"only the precise separately observed directory atime transition is admitted\")\n    validation = {\n        \"path\": OBSERVATION, \"originalIdentity\": list(old), \"currentIdentity\": list(current),\n        \"changedFields\": [\"atime_ns\"], \"allNineOriginalFieldsExact\": True,\n        \"allCurrentTenFieldsRequired\": True, \"unlistedAtimeChangesAllowed\": False,\n        \"causeEstablished\": False, \"originalObservationSummaryRewritten\": False,\n        \"closedObserverNames\": [\"metadata-transitions.json\", \"observer.py\"],\n        \"bothOriginalControlsWholeHashRequired\": True,\n    }\n    return record, validation\n\n\ndef _load_controls(reader, observation_pin, map_pin, directory_transition_pin, source_pin=None):\n",
+          "occurrences": 1
+        },
+        {
+          "label": "pin literal original received summary",
+          "before": "    raw, observation_record = reader.read_pin(\n        observation_pin, OBSERVATION_SUMMARY, SUMMARY_CAP)\n",
+          "after": "    observation_pin = _pin(observation_pin, OBSERVATION_SUMMARY, SUMMARY_CAP)\n    need(observation_pin == OBSERVATION_SUMMARY_PIN,\n         \"exact original provider-delivered summary bytes including its absent final LF\")\n    raw, observation_record = reader.read_pin(\n        observation_pin, OBSERVATION_SUMMARY, SUMMARY_CAP)\n",
+          "occurrences": 1
+        },
+        {
+          "label": "load explicit observer transition and retain old summary",
+          "before": "    reader.check_observer_directory(observation[\"ownedDirectoryIdentity\"])\n    reader.check_controls()\n    return {\n        \"librarySource\": library, \"custody\": custody_record,\n        \"observationSummary\": observation_record, \"metadataMap\": map_record,\n        \"observerSource\": observer_record,\n        \"observerDirectoryIdentity\": list(observation[\"ownedDirectoryIdentity\"]),\n        \"transitionValidation\": transition_validation, \"selected\": selected,\n    }\n",
+          "after": "    directory_transition, directory_validation = _observer_directory_transition(\n        reader, directory_transition_pin, observation)\n    reader.check_observer_directory(directory_validation[\"currentIdentity\"], observer_record, map_record)\n    reader.check_controls()\n    return {\n        \"librarySource\": library, \"custody\": custody_record,\n        \"observationSummary\": observation_record, \"metadataMap\": map_record,\n        \"observerSource\": observer_record, \"observerDirectoryTransition\": directory_transition,\n        \"observerDirectoryIdentity\": list(directory_validation[\"currentIdentity\"]),\n        \"observerDirectoryTransitionValidation\": directory_validation,\n        \"transitionValidation\": transition_validation, \"selected\": selected,\n    }\n",
+          "occurrences": 1
+        },
+        {
+          "label": "standalone transition argument",
+          "before": "def _byte_admit(observation_pin, map_pin, checkpoint):\n    reader = _make_reader(checkpoint)\n    try:\n        controls = _load_controls(reader, observation_pin, map_pin)\n",
+          "after": "def _byte_admit(observation_pin, map_pin, directory_transition_pin, checkpoint):\n    reader = _make_reader(checkpoint)\n    try:\n        controls = _load_controls(reader, observation_pin, map_pin, directory_transition_pin)\n",
+          "occurrences": 1
+        },
+        {
+          "label": "final standalone observer controls",
+          "before": "        reader.check_observer_directory(controls[\"observerDirectoryIdentity\"])\n",
+          "after": "        reader.check_observer_directory(controls[\"observerDirectoryIdentity\"],\n                                        controls[\"observerSource\"], controls[\"metadataMap\"])\n",
+          "occurrences": 1
+        },
+        {
+          "label": "closed v3 receipt fields",
+          "before": "    \"observerSource\", \"observerDirectoryIdentity\", \"transitionValidation\", \"limits\",\n",
+          "after": "    \"observerSource\", \"observerDirectoryIdentity\", \"observerDirectoryTransition\",\n    \"observerDirectoryTransitionValidation\", \"transitionValidation\", \"limits\",\n",
+          "occurrences": 1
+        },
+        {
+          "label": "six mandatory control roles",
+          "before": "_CONTROL_KEYS = (\"librarySource\", \"custody\", \"observationSummary\", \"metadataMap\", \"observerSource\")",
+          "after": "_CONTROL_KEYS = (\"librarySource\", \"custody\", \"observationSummary\", \"metadataMap\",\n                 \"observerSource\", \"observerDirectoryTransition\")",
+          "occurrences": 1
+        },
+        {
+          "label": "v3 prior successful byte receipt",
+          "before": "\"an exact successful current-v2 byte admission receipt is mandatory\"",
+          "after": "\"an exact successful current-v3 byte admission receipt is mandatory\"",
+          "occurrences": 1
+        },
+        {
+          "label": "whole receipt transition correspondence",
+          "before": "    for key in _CONTROL_KEYS + (\"observerDirectoryIdentity\", \"transitionValidation\"):\n",
+          "after": "    for key in _CONTROL_KEYS + (\"observerDirectoryIdentity\", \"observerDirectoryTransitionValidation\",\n                                \"transitionValidation\"):\n",
+          "occurrences": 1
+        },
+        {
+          "label": "constructor required transition input record",
+          "before": "            for key in (\"observationSummary\", \"metadataMap\"):\n",
+          "after": "            for key in (\"observationSummary\", \"metadataMap\", \"observerDirectoryTransition\"):\n",
+          "occurrences": 1
+        },
+        {
+          "label": "constructor loads exact transition",
+          "before": "            controls = _load_controls(reader, _pin_only(receipt[\"observationSummary\"]),\n                                      _pin_only(receipt[\"metadataMap\"]), library_source_pin)\n",
+          "after": "            controls = _load_controls(reader, _pin_only(receipt[\"observationSummary\"]),\n                                      _pin_only(receipt[\"metadataMap\"]),\n                                      _pin_only(receipt[\"observerDirectoryTransition\"]), library_source_pin)\n",
+          "occurrences": 1
+        },
+        {
+          "label": "retain transition separately in reuse",
+          "before": "            self._observer_directory = list(controls[\"observerDirectoryIdentity\"])\n",
+          "after": "            self._observer_directory = list(controls[\"observerDirectoryIdentity\"])\n            self._observer_transition = copy.deepcopy(controls[\"observerDirectoryTransitionValidation\"])\n",
+          "occurrences": 1
+        },
+        {
+          "label": "reuse observer whole-control gates",
+          "before": "            reader.check_observer_directory(self._observer_directory)\n",
+          "after": "            reader.check_observer_directory(self._observer_directory,\n                                            self._input_pins[\"observerSource\"], self._input_pins[\"metadataMap\"])\n",
+          "occurrences": 2
+        },
+        {
+          "label": "distinct reuse summary schema",
+          "before": "\"schema\": \"pinkha-fixed-plain-cache-origin-reuse-v1\", \"status\": status,",
+          "after": "\"schema\": \"pinkha-fixed-plain-cache-origin-reuse-v2\", \"status\": status,",
+          "occurrences": 1
+        },
+        {
+          "label": "reuse retains explicit diagnostic transition",
+          "before": "            \"transitionValidation\": copy.deepcopy(self._transition),\n",
+          "after": "            \"transitionValidation\": copy.deepcopy(self._transition),\n            \"observerDirectoryTransitionValidation\": copy.deepcopy(self._observer_transition),\n",
+          "occurrences": 1
+        },
+        {
+          "label": "closed mandatory standalone three-pin CLI",
+          "before": "        need(len(argv) == 8 and argv[::2] == [\n            \"--observation-bytes\", \"--observation-sha256\",\n            \"--metadata-map-bytes\", \"--metadata-map-sha256\"],\n            \"both exact future public input pins are mandatory\")\n        for index in (1, 5):\n",
+          "after": "        need(len(argv) == 12 and argv[::2] == [\n            \"--observation-bytes\", \"--observation-sha256\",\n            \"--metadata-map-bytes\", \"--metadata-map-sha256\",\n            \"--observer-directory-transition-bytes\", \"--observer-directory-transition-sha256\"],\n            \"all three exact public input pins are mandatory\")\n        for index in (1, 5, 9):\n",
+          "occurrences": 1
+        },
+        {
+          "label": "call byte admission with diagnostic pin",
+          "before": "        result = _byte_admit(observation_pin, map_pin, checkpoint)\n",
+          "after": "        directory_transition_pin = _pin(\n            {\"path\": OBSERVER_DIRECTORY_TRANSITION, \"bytes\": int(argv[9]), \"sha256\": argv[11]},\n            OBSERVER_DIRECTORY_TRANSITION, SUMMARY_CAP)\n        result = _byte_admit(observation_pin, map_pin, directory_transition_pin, checkpoint)\n",
+          "occurrences": 1
+        }
+      ],
+      "completeForwardInverseExact": true
+    },
+    {
+      "role": "wrapper",
+      "before": {
+        "gitBlob": "3cfd9822be783aa1391af6cf9e60bcffbdcfca97",
+        "bytes": 16777,
+        "sha256": "e6938b1ce2eff9359348dcfebab272520b376c2ea7123d9db41d33c29309efcf",
+        "path": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/plain_cache_origin_pipe.py"
+      },
+      "after": {
+        "gitBlob": "ffc3a1ff2bdb3c04cf8301b018e42a3f58968546",
+        "bytes": 17143,
+        "sha256": "4e43c092049a671ec3649118fc54a5fd263259ebdc4db93a2eed49909383789f",
+        "path": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/plain_cache_origin_transition_pipe.py"
+      },
+      "edits": [
+        {
+          "label": "exclusive library basename",
+          "before": "plain_cache_origin.py",
+          "after": "plain_cache_origin_transition.py",
+          "occurrences": 2
+        },
+        {
+          "label": "exclusive wrapper basename",
+          "before": "plain_cache_origin_pipe.py",
+          "after": "plain_cache_origin_transition_pipe.py",
+          "occurrences": 2
+        },
+        {
+          "label": "exclusive caller basename",
+          "before": "qualify_plain_cache_origin_v2.py",
+          "after": "qualify_plain_cache_origin_transition.py",
+          "occurrences": 1
+        },
+        {
+          "label": "fresh output attempt",
+          "before": "pinkha-w1-plain-cache-origin-v2-20261128-attempt1",
+          "after": "pinkha-w1-plain-cache-origin-v2-20261128-attempt2",
+          "occurrences": 1
+        },
+        {
+          "label": "frozen current library bytes and hash",
+          "before": "51644, \"a899847c2a91c0a4b8a3b9f22dfabf65876ad986d8ed36f81097562eeecac711\"",
+          "after": "58310, \"d708b3bfadaf7e301805dc909aab93e13d8cae6025f7f69f46c9bf6a04d68294\"",
+          "occurrences": 1
+        },
+        {
+          "label": "fixed raw diagnostic input",
+          "before": "    \"observation\": (PREP + \"/cache-atime-observation.json\", 1898, \"05ed6145a9ecbfd9d022fa8c063290aa64f38c395bcb749ad6e5c8c9c46faeb3\"),\n",
+          "after": "    \"observation\": (PREP + \"/cache-atime-observation.json\", 1898, \"05ed6145a9ecbfd9d022fa8c063290aa64f38c395bcb749ad6e5c8c9c46faeb3\"),\n    \"observerDirectoryTransition\": (PREP + \"/cache-observer-directory-transition.json\", 516, \"da1474ad8d79312b4b1a61600bfeccd65715751ab59db767cbcceb7a47483d70\"),\n",
+          "occurrences": 1
+        },
+        {
+          "label": "mandatory exact diagnostic CLI",
+          "before": "            \"--metadata-map-bytes\",\"286973\",\"--metadata-map-sha256\",PINS[\"metadataMap\"][2]])",
+          "after": "            \"--metadata-map-bytes\",\"286973\",\"--metadata-map-sha256\",PINS[\"metadataMap\"][2],\n            \"--observer-directory-transition-bytes\",\"516\",\n            \"--observer-directory-transition-sha256\",PINS[\"observerDirectoryTransition\"][2]])",
+          "occurrences": 1
+        },
+        {
+          "label": "current v3 schema",
+          "before": "pinkha-new-plain-go-cache-origin-admission-v2",
+          "after": "pinkha-new-plain-go-cache-origin-admission-v3",
+          "occurrences": 1
+        },
+        {
+          "label": "current v3 successful byte result",
+          "before": "PASS_READONLY_PLAIN_COPY_BYTE_AND_EXACT_METADATA_ADMISSION_V2",
+          "after": "PASS_READONLY_PLAIN_COPY_BYTE_AND_EXACT_METADATA_ADMISSION_V3",
+          "occurrences": 1
+        }
+      ],
+      "completeForwardInverseExact": true
+    },
+    {
+      "role": "caller",
+      "before": {
+        "gitBlob": "55e590f87c664cade34a0943f1d13e09419cace1",
+        "bytes": 15597,
+        "sha256": "7255a947c162274f9bd730fd5b5b672eeff90bcd09d6144caa419dbd633083a6",
+        "path": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/qualify_plain_cache_origin_v2.py"
+      },
+      "after": {
+        "gitBlob": "bbe77fe10f39172c63276a13c0b47a4b69765015",
+        "bytes": 15806,
+        "sha256": "2a8dcb8c7cb4ea1514585ac68f3233f901652a15f44414ef071c2bc5e425d2b2",
+        "path": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/qualify_plain_cache_origin_transition.py"
+      },
+      "edits": [
+        {
+          "label": "current protocol documentation",
+          "before": "fixed plain-cache v2 byte admission",
+          "after": "fixed plain-cache v3 byte admission",
+          "occurrences": 1
+        },
+        {
+          "label": "exclusive caller basename",
+          "before": "qualify_plain_cache_origin_v2.py",
+          "after": "qualify_plain_cache_origin_transition.py",
+          "occurrences": 1
+        },
+        {
+          "label": "exclusive pipe basename",
+          "before": "plain_cache_origin_pipe.py",
+          "after": "plain_cache_origin_transition_pipe.py",
+          "occurrences": 1
+        },
+        {
+          "label": "exact successor wrapper pin",
+          "before": "WRAPPER_BYTES = 16777\nWRAPPER_SHA = \"e6938b1ce2eff9359348dcfebab272520b376c2ea7123d9db41d33c29309efcf\"",
+          "after": "WRAPPER_BYTES = 17143\nWRAPPER_SHA = \"4e43c092049a671ec3649118fc54a5fd263259ebdc4db93a2eed49909383789f\"",
+          "occurrences": 1
+        },
+        {
+          "label": "fresh output attempt",
+          "before": "pinkha-w1-plain-cache-origin-v2-20261128-attempt1",
+          "after": "pinkha-w1-plain-cache-origin-v2-20261128-attempt2",
+          "occurrences": 1
+        },
+        {
+          "label": "distinct caller receipt schema",
+          "before": "pinkha-fixed-origin-v2-owned-caller-v1",
+          "after": "pinkha-fixed-origin-v3-owned-caller-v1",
+          "occurrences": 1
+        },
+        {
+          "label": "current v3 byte schema",
+          "before": "pinkha-new-plain-go-cache-origin-admission-v2",
+          "after": "pinkha-new-plain-go-cache-origin-admission-v3",
+          "occurrences": 1
+        },
+        {
+          "label": "current v3 successful byte result",
+          "before": "PASS_READONLY_PLAIN_COPY_BYTE_AND_EXACT_METADATA_ADMISSION_V2",
+          "after": "PASS_READONLY_PLAIN_COPY_BYTE_AND_EXACT_METADATA_ADMISSION_V3",
+          "occurrences": 1
+        },
+        {
+          "label": "join mandatory raw diagnostic control",
+          "before": "                            (\"metadataMap\",\"metadataMap\"),(\"observerSource\",\"observer\"),(\"custody\",\"custody\")):\n",
+          "after": "                            (\"metadataMap\",\"metadataMap\"),(\"observerSource\",\"observer\"),(\"custody\",\"custody\"),\n                            (\"observerDirectoryTransition\",\"observerDirectoryTransition\")):\n",
+          "occurrences": 1
+        },
+        {
+          "label": "retain separate explicit transition qualification",
+          "before": "            actualOriginCounts=origin[\"counts\"],inputsBeforeAfterExact=True,\n",
+          "after": "            actualOriginCounts=origin[\"counts\"],inputsBeforeAfterExact=True,\n            observerDirectoryTransitionValidation=origin[\"observerDirectoryTransitionValidation\"],\n",
+          "occurrences": 1
+        }
+      ],
+      "completeForwardInverseExact": true
+    }
+  ],
+  "exactUnchangedFunctions": {
+    "library": [
+      {
+        "name": "need",
+        "indent": 0,
+        "bytes": 74,
+        "sha256": "b428c3500258012e9d357fe01d5a6468db63954ff4a15d8ccf521dedeb7a1331"
+      },
+      {
+        "name": "ident",
+        "indent": 0,
+        "bytes": 168,
+        "sha256": "0c14b3b051d6f9a5fed58a357debd11ca1f6fc6115ceb678eed837f29ddfff08"
+      },
+      {
+        "name": "canonical",
+        "indent": 0,
+        "bytes": 134,
+        "sha256": "858284426778f47a8967d514c2b00c34e3180abc05dc4a4938f0cf65c587cbf5"
+      },
+      {
+        "name": "safe_relative",
+        "indent": 0,
+        "bytes": 305,
+        "sha256": "dae21db5bebe3554451a2e91380319706a49db604c49ecbf25f0cffcedb6e724"
+      },
+      {
+        "name": "_strict_json",
+        "indent": 0,
+        "bytes": 427,
+        "sha256": "fd3b6a0b1c697839c541f4c684b657b62bd89be3564f2e771950237e189620aa"
+      },
+      {
+        "name": "_sha",
+        "indent": 0,
+        "bytes": 100,
+        "sha256": "ee4a1fc36c5a62075f75a14d9398375fcf243cc1c98ed76a87c87abfe60b0630"
+      },
+      {
+        "name": "_identity",
+        "indent": 0,
+        "bytes": 175,
+        "sha256": "ab820bde03e63ed42fdd76bd6168b777c35c7c001a91ca990d66a31596a6d995"
+      },
+      {
+        "name": "_pin",
+        "indent": 0,
+        "bytes": 437,
+        "sha256": "d098e8a35f7f5a27797186bc2ae0dd8b89abe0c025ed5e1d9b8069d8ebd2aaa2"
+      },
+      {
+        "name": "_pin_only",
+        "indent": 0,
+        "bytes": 93,
+        "sha256": "47c08ff738209c0f173a204f1bdc9681ac57c581603405da9b24977b6049a4ed"
+      },
+      {
+        "name": "_nine",
+        "indent": 0,
+        "bytes": 61,
+        "sha256": "4b262a2dcdfddac315e6f3418078efabf2f8ae5375849f4ce6bd8bb3fda92d31"
+      },
+      {
+        "name": "_finite_number",
+        "indent": 0,
+        "bytes": 89,
+        "sha256": "16db45ae7b5e0f008a3d99ede741a002a8ec6250591fb4d31d969ac7a4928f81"
+      },
+      {
+        "name": "guard",
+        "indent": 4,
+        "bytes": 321,
+        "sha256": "b8f58cdd15cda502c54de10ddc5d95aaa06275e4fc6e7b9c7425a588c498c930"
+      },
+      {
+        "name": "acquired",
+        "indent": 4,
+        "bytes": 280,
+        "sha256": "c333f52f7ad40f8010cc1bdf74456ebb8bd330ef9eab1fd6095635e933643cfb"
+      },
+      {
+        "name": "close",
+        "indent": 4,
+        "bytes": 93,
+        "sha256": "f7ac61e61785ebc72446802f200beb64d5669cb643289afabf0ba7bd82eb12cb"
+      },
+      {
+        "name": "physical_directory",
+        "indent": 4,
+        "bytes": 634,
+        "sha256": "0ffd7ee10bcc624182a026e9794b3b794cc0831e6457799caa8e7b555bdb407b"
+      },
+      {
+        "name": "read_pin",
+        "indent": 4,
+        "bytes": 1833,
+        "sha256": "5fcb6025a68f8f1854810d5d0900923dae18064c163da49e63e02cb828fad9b8"
+      },
+      {
+        "name": "whole_custody",
+        "indent": 4,
+        "bytes": 134,
+        "sha256": "fa3f8a13544706008da8429f784974b723d3c7322aebb4877f367ff60dac7b3c"
+      },
+      {
+        "name": "check_controls",
+        "indent": 4,
+        "bytes": 295,
+        "sha256": "90b4b09692e83eef1b8d3798d5ce994bc9848f6aafc355f660273cb77f485721"
+      },
+      {
+        "name": "close_all",
+        "indent": 4,
+        "bytes": 314,
+        "sha256": "2b64f604a14411e72f5eb088af6ba973cd6c36b60d8d3bfaf761411d328085a8"
+      },
+      {
+        "name": "select_entries",
+        "indent": 4,
+        "bytes": 3856,
+        "sha256": "cd7bf1a80baca40c0365a459dacc0a372b442f236f23a01368ca2586e245ac83"
+      },
+      {
+        "name": "xattrs",
+        "indent": 4,
+        "bytes": 569,
+        "sha256": "09df66b72b4f0542c53fab1652180d02b2f7c9e68daee8147e545e8078d3cd1b"
+      },
+      {
+        "name": "walk",
+        "indent": 4,
+        "bytes": 5578,
+        "sha256": "1437c8de45a34dcc70d7bbbde1634b98b97284c954e1e7cff3e114e9d4cdf8bd"
+      },
+      {
+        "name": "_transition_rows",
+        "indent": 0,
+        "bytes": 2985,
+        "sha256": "35cae1df752fc26bf1bbd348c54ddacb0d3edbb3bbcf97d270c34b504dedadff"
+      },
+      {
+        "name": "_root_material",
+        "indent": 0,
+        "bytes": 163,
+        "sha256": "ca855db325bdfa21be20e3481b33274a5ab2561dee5b416f5a981eae461a7c7c"
+      },
+      {
+        "name": "_union_summary",
+        "indent": 0,
+        "bytes": 1173,
+        "sha256": "155ce4d17d3c71de523e6243dd6c9b1e0e40139f490994cd3e60c73cb5cabf05"
+      }
+    ],
+    "wrapper": [
+      {
+        "name": "need",
+        "indent": 0,
+        "bytes": 66,
+        "sha256": "a35b28f9ebb7fb4043aded3f46070679c7e9c7a829468c433adcc9d178f0b9e0"
+      },
+      {
+        "name": "canonical",
+        "indent": 0,
+        "bytes": 132,
+        "sha256": "892608b7454402a2229e8062b780862e6392353787341e11f0a734e8ab8f4537"
+      },
+      {
+        "name": "identity",
+        "indent": 0,
+        "bytes": 163,
+        "sha256": "f83c839d96ddf80178752e155b45f1c173c7a068a9df96665bf38ec0c61e36a3"
+      },
+      {
+        "name": "strict_json",
+        "indent": 0,
+        "bytes": 371,
+        "sha256": "b9a31efcc3f02dba380747d45969a4c4aa68e894c6a43831b20a2825678a9ded"
+      },
+      {
+        "name": "physical_directory",
+        "indent": 0,
+        "bytes": 460,
+        "sha256": "1ad8462d709fdac49ea007b078401c6febff45cb08641c7cae75a4a219267e5b"
+      },
+      {
+        "name": "read_file",
+        "indent": 0,
+        "bytes": 1468,
+        "sha256": "c2c45f75821ee743211464e959578f396c6309000edc1bf7a0a08c893d1bacd0"
+      },
+      {
+        "name": "check_records",
+        "indent": 0,
+        "bytes": 604,
+        "sha256": "9b54a30c9e946e0c3e335b546f213f195645a4400dfabb54e63220a3d5a4c37b"
+      },
+      {
+        "name": "input_records",
+        "indent": 0,
+        "bytes": 539,
+        "sha256": "2bc6107a89b00e00a94cfc37da7289fdf597314126e0c940eef8181da4090cab"
+      },
+      {
+        "name": "owned_directory",
+        "indent": 0,
+        "bytes": 402,
+        "sha256": "50e5a787a59f2bc1555d4f891b30b3d20bbfbaba4f8c7b9c35f6fffe69111488"
+      },
+      {
+        "name": "retain",
+        "indent": 0,
+        "bytes": 1340,
+        "sha256": "a3cef4f3889c4a6b58cfcd385c1266cc0a2f2525961a36016a45f3bffce41dee"
+      },
+      {
+        "name": "proc_record",
+        "indent": 0,
+        "bytes": 406,
+        "sha256": "33ec87f36063c41b9daead504a09a8a4d8d463a9c48b16c47dde9ec22f5ddb4b"
+      },
+      {
+        "name": "child_setup",
+        "indent": 0,
+        "bytes": 363,
+        "sha256": "fd6ccefe7fa7cfb631e16d447bcffc6091dac094da62197ff63b7548c7d9803c"
+      },
+      {
+        "name": "launch_argv",
+        "indent": 0,
+        "bytes": 108,
+        "sha256": "985c0e7360b562b23d08be44166fa4ab6ed574caa3d7713d251a9581879db4f6"
+      }
+    ],
+    "caller": [
+      {
+        "name": "need",
+        "indent": 0,
+        "bytes": 65,
+        "sha256": "57d0177b613d40fdd8f01cdb9efdf1af96ac3be3bf5bdb66a7db9bfe450727b3"
+      },
+      {
+        "name": "canonical",
+        "indent": 0,
+        "bytes": 128,
+        "sha256": "7322fe0781434a406a442653aae47d2c89e61def70d603bd0ec6d21d9c2f9840"
+      },
+      {
+        "name": "identity",
+        "indent": 0,
+        "bytes": 163,
+        "sha256": "f83c839d96ddf80178752e155b45f1c173c7a068a9df96665bf38ec0c61e36a3"
+      },
+      {
+        "name": "bootstrap",
+        "indent": 0,
+        "bytes": 1218,
+        "sha256": "9a4b182b7bf3616616ed1ff96cf9ef82021dd96eb2d7f298387feaa42beded70"
+      },
+      {
+        "name": "tick",
+        "indent": 4,
+        "bytes": 123,
+        "sha256": "76b7f22719c4457305e0fd8d7985a0a57be44a7a6b493b6b21030e8fac569949"
+      },
+      {
+        "name": "retention_tick",
+        "indent": 4,
+        "bytes": 138,
+        "sha256": "af5313fca09c27d622fb8ec2fa789b616ee7746918a1651fa1b4d4364febb88d"
+      },
+      {
+        "name": "output_scope",
+        "indent": 4,
+        "bytes": 2589,
+        "sha256": "ee219f26948faed13cf8501bac26fc0d75272a3759c920f64dd6e0da0ad3dc43"
+      },
+      {
+        "name": "observe",
+        "indent": 4,
+        "bytes": 267,
+        "sha256": "5c764d8fbc0114a734c93480578a37acac9ebf1e242a2968c083cb2711564abf"
+      },
+      {
+        "name": "save",
+        "indent": 4,
+        "bytes": 96,
+        "sha256": "7cd495f014233ce3a128b5d00cd0bd34180e30ace8d1e61548c9623566fff939"
+      },
+      {
+        "name": "digest",
+        "indent": 4,
+        "bytes": 98,
+        "sha256": "7fffcf22c33de2c8d7944d9d91412834ebfed42b894b23e6263495a960149b4e"
+      }
+    ]
+  },
+  "metadataContract": {
+    "oldDirectoryNineFields": "All fields except atime_ns equal original observer summary and exact diagnostic expected tuple.",
+    "currentDirectoryTenFields": "Every field equals separately pinned diagnostic actual tuple at each check.",
+    "atime": "One exact old->current change only; unlisted transitions refused.",
+    "closedNames": [
+      "metadata-transitions.json",
+      "observer.py"
+    ],
+    "memberCheck": "Both original full bytes/SHA and all ten metadata fields rechecked via NOATIME with held-directory and final fixed-path joins.",
+    "cacheTransitions": "Original all6513 CUSTODY/map join and explicit771 transitions unchanged."
+  },
+  "preservedLimits": {
+    "byteAdmissionWallSeconds": 45,
+    "byteAdmissionAddressSpace": 268435456,
+    "byteAdmissionEntriesPerPass": 8000,
+    "expectedEntries": 6513,
+    "wholeFiles": 5742,
+    "wholeBytes": 347876210,
+    "stdoutBytes": 32768,
+    "stderrBytes": 8192,
+    "childFileWriteBytes": 0,
+    "childCoreBytes": 0,
+    "childCPU": [
+      40,
+      45
+    ],
+    "wrapperWallSeconds": 48,
+    "f9CommandSeconds": 50,
+    "callerObservationSeconds": 60,
+    "callerFailureRetentionSeconds": 85,
+    "ownedEvidenceAllocatedBytes": 262144
+  },
+  "unchangedInstalledFiles": [
+    "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/plain_cache_origin.py",
+    "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/plain_cache_origin_pipe.py",
+    "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/qualify_plain_cache_origin_v2.py",
+    "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/cache-atime-observation.json"
+  ],
+  "fixedFutureOriginReceipt": {
+    "path": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/cache-origin-admission.json",
+    "state": "Absent and never created as of source task; only Root may separately install exact qualified future stdout."
+  },
+  "freshEvidence": "/mnt/development/projects/evidence/pinkha-w1-plain-cache-origin-v2-20261128-attempt2",
+  "actualQualification": {
+    "newSourceParsed": false,
+    "newSourceInstalled": false,
+    "newSourceExecuted": false,
+    "byteAdmissionAccepted": false,
+    "automaticRerun": false,
+    "compilerOrNativeRelease": false
+  },
+  "validation": {
+    "allWholeInverses": true,
+    "editRecords": 42,
+    "literalOccurrences": 45,
+    "libraryFitsUnchangedLoader65536": true,
+    "wholeGitReadbacks": true
+  }
+}
