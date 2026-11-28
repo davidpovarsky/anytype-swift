@@ -1,0 +1,622 @@
+{
+  "argv": [
+    "/mnt/development/toolchains/go1.27.4/go/bin/go",
+    "test",
+    "-c",
+    "-p=1",
+    "-x",
+    "-work",
+    "-o",
+    "/var/lib/pinkha-w1-structural-component-20261128-attempt1/binaries/baseline.test",
+    "./internal/structural"
+  ],
+  "binary": "/var/lib/pinkha-w1-structural-component-20261128-attempt1/binaries/baseline.test",
+  "cacheGrowthPolicy": "Copy-up, including metadata-triggered full-file copies, consumes the caller's real whole-output/RAM budget. No zero-growth or cache-hit guarantee.",
+  "cacheLower": "/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127",
+  "cacheLowerLayers": [
+    "/run/pinkha-w1-files-queue-component-20261128-attempt1/cache-upper/candidate",
+    "/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127"
+  ],
+  "cacheRetainedUpper": "/run/pinkha-w1-files-queue-component-20261128-attempt1/cache-upper/candidate",
+  "cacheView": "/var/lib/pinkha-w1-structural-component-20261128-attempt1/cache-view",
+  "canonicalGoRootPathPreserved": true,
+  "canonicalModulePathPreserved": true,
+  "cwd": "/var/lib/pinkha-w1-structural-component-20261128-attempt1/baseline",
+  "freshPhaseUpperAndWork": true,
+  "generalFilesystemSandboxClaim": false,
+  "goBuildExecutionClaim": false,
+  "goRoot": "/mnt/development/toolchains/go1.27.4/go",
+  "isolatedNamespace": {
+    "device": 4,
+    "inode": 4026534366
+  },
+  "moduleRoot": "/root/go/pkg/mod",
+  "namespaceChangedBeforeMount": true,
+  "noChildBeforeExec": true,
+  "noCleanupOrDeletion": true,
+  "originalNamespace": {
+    "device": 4,
+    "inode": 4026531832
+  },
+  "originalSourceDescriptorsCloseOnExec": true,
+  "overlaySpecialEntryPolicy": "Kernel whiteout/opaque/work metadata is allowed only in these owned overlay roles; caller must census and account for it. This is not permission for arbitrary special files in other output directories.",
+  "overlaySpecialEntryScope": [
+    "/run/pinkha-w1-structural-component-20261128-attempt1/cache-upper/baseline",
+    "/run/pinkha-w1-structural-component-20261128-attempt1/cache-work/baseline"
+  ],
+  "ownedDirectoriesBefore": {
+    "/run/pinkha-w1-structural-component-20261128-attempt1": {
+      "atimeNS": 1795887721697497920,
+      "blocks": 0,
+      "ctimeNS": 1795887717822659843,
+      "device": 28,
+      "gid": 0,
+      "inode": 3044325,
+      "mode": 16832,
+      "mtimeNS": 1795887717822659843,
+      "nlink": 5,
+      "size": 100,
+      "uid": 0
+    },
+    "/run/pinkha-w1-structural-component-20261128-attempt1/cache-upper/baseline": {
+      "atimeNS": 1795887721697497920,
+      "blocks": 0,
+      "ctimeNS": 1795887717822799804,
+      "device": 28,
+      "gid": 0,
+      "inode": 3044329,
+      "mode": 16832,
+      "mtimeNS": 1795887717822728683,
+      "nlink": 2,
+      "size": 40,
+      "uid": 0
+    },
+    "/run/pinkha-w1-structural-component-20261128-attempt1/cache-work/baseline": {
+      "atimeNS": 1795887721697497920,
+      "blocks": 0,
+      "ctimeNS": 1795887717822940484,
+      "device": 28,
+      "gid": 0,
+      "inode": 3044331,
+      "mode": 16832,
+      "mtimeNS": 1795887717822872484,
+      "nlink": 2,
+      "size": 40,
+      "uid": 0
+    },
+    "/run/pinkha-w1-structural-component-20261128-attempt1/work": {
+      "atimeNS": 1795887721978499530,
+      "blocks": 0,
+      "ctimeNS": 1795887721933499272,
+      "device": 28,
+      "gid": 0,
+      "inode": 3044328,
+      "mode": 16832,
+      "mtimeNS": 1795887721933499272,
+      "nlink": 3,
+      "size": 60,
+      "uid": 0
+    },
+    "/var/lib/pinkha-w1-structural-component-20261128-attempt1": {
+      "atimeNS": 1795887721938920343,
+      "blocks": 8,
+      "ctimeNS": 1795887721756498258,
+      "device": 2049,
+      "gid": 0,
+      "inode": 2885662,
+      "mode": 16832,
+      "mtimeNS": 1795887721756498258,
+      "nlink": 8,
+      "size": 4096,
+      "uid": 0
+    },
+    "/var/lib/pinkha-w1-structural-component-20261128-attempt1/baseline": {
+      "atimeNS": 1795887721687497863,
+      "blocks": 8,
+      "ctimeNS": 1795887719697486463,
+      "device": 2049,
+      "gid": 0,
+      "inode": 2887301,
+      "mode": 16832,
+      "mtimeNS": 1795887719697486463,
+      "nlink": 12,
+      "size": 4096,
+      "uid": 0
+    },
+    "/var/lib/pinkha-w1-structural-component-20261128-attempt1/binaries": {
+      "atimeNS": 1795887724273512678,
+      "blocks": 8,
+      "ctimeNS": 1795887724235716341,
+      "device": 2049,
+      "gid": 0,
+      "inode": 2887304,
+      "mode": 16832,
+      "mtimeNS": 1795887724235716341,
+      "nlink": 2,
+      "size": 4096,
+      "uid": 0
+    },
+    "/var/lib/pinkha-w1-structural-component-20261128-attempt1/cache-view": {
+      "atimeNS": 1795887721678497811,
+      "blocks": 8,
+      "ctimeNS": 1795887717581939544,
+      "device": 2049,
+      "gid": 0,
+      "inode": 2887303,
+      "mode": 16832,
+      "mtimeNS": 1795887717581474341,
+      "nlink": 2,
+      "size": 4096,
+      "uid": 0
+    }
+  },
+  "parentMustVerifyNamespaceAndUnchangedInputsAfterGroupClosure": true,
+  "parentNamespaceUnchangedClaim": false,
+  "parentNamespaceVerification": "required independently after owned group closure",
+  "parentOwnsClosedRemainingEnvironment": true,
+  "phase": "baseline",
+  "propagationMadePrivateRecursively": true,
+  "receipt": "/var/lib/pinkha-w1-structural-component-20261128-attempt1/build-mount-baseline.json",
+  "receiptMaximumBytes": 32768,
+  "requiredEnvironment": {
+    "GOCACHE": "/var/lib/pinkha-w1-structural-component-20261128-attempt1/cache-view",
+    "GOMODCACHE": "/root/go/pkg/mod",
+    "GOROOT": "/mnt/development/toolchains/go1.27.4/go",
+    "GOTMPDIR": "/run/pinkha-w1-structural-component-20261128-attempt1/work",
+    "TMPDIR": "/run/pinkha-w1-structural-component-20261128-attempt1/work"
+  },
+  "root": "/var/lib/pinkha-w1-structural-component-20261128-attempt1",
+  "runRoot": "/run/pinkha-w1-structural-component-20261128-attempt1",
+  "schema": "pinkha-structural-build-readonly-dependencies-overlay-v1",
+  "sourceContainingMountsBefore": {
+    "cacheLower": {
+      "fileSystemType": "ext4",
+      "majorMinor": "8:16",
+      "mountID": 481,
+      "mountPoint": "/mnt/development",
+      "mountSource": "/dev/sdb",
+      "optionalFields": [
+        "shared:729"
+      ],
+      "options": [
+        "relatime",
+        "rw"
+      ],
+      "parentID": 35,
+      "raw": "481 35 8:16 / /mnt/development rw,relatime shared:729 - ext4 /dev/sdb rw,stripe=256",
+      "root": "/",
+      "superOptions": [
+        "rw",
+        "stripe=256"
+      ]
+    },
+    "cacheRetainedUpper": {
+      "fileSystemType": "tmpfs",
+      "majorMinor": "0:28",
+      "mountID": 32,
+      "mountPoint": "/run",
+      "mountSource": "tmpfs",
+      "optionalFields": [
+        "shared:5"
+      ],
+      "options": [
+        "nodev",
+        "noexec",
+        "nosuid",
+        "relatime",
+        "rw"
+      ],
+      "parentID": 35,
+      "raw": "32 35 0:28 / /run rw,nosuid,nodev,noexec,relatime shared:5 - tmpfs tmpfs rw,size=1221360k,mode=755,inode64",
+      "root": "/",
+      "superOptions": [
+        "inode64",
+        "mode=755",
+        "rw",
+        "size=1221360k"
+      ]
+    },
+    "goRoot": {
+      "fileSystemType": "ext4",
+      "majorMinor": "8:16",
+      "mountID": 481,
+      "mountPoint": "/mnt/development",
+      "mountSource": "/dev/sdb",
+      "optionalFields": [
+        "shared:729"
+      ],
+      "options": [
+        "relatime",
+        "rw"
+      ],
+      "parentID": 35,
+      "raw": "481 35 8:16 / /mnt/development rw,relatime shared:729 - ext4 /dev/sdb rw,stripe=256",
+      "root": "/",
+      "superOptions": [
+        "rw",
+        "stripe=256"
+      ]
+    },
+    "module": {
+      "fileSystemType": "ext4",
+      "majorMinor": "8:1",
+      "mountID": 35,
+      "mountPoint": "/",
+      "mountSource": "/dev/sda1",
+      "optionalFields": [
+        "shared:1"
+      ],
+      "options": [
+        "relatime",
+        "rw"
+      ],
+      "parentID": 2,
+      "raw": "35 2 8:1 / / rw,relatime shared:1 - ext4 /dev/sda1 rw,discard,errors=remount-ro,commit=30",
+      "root": "/",
+      "superOptions": [
+        "commit=30",
+        "discard",
+        "errors=remount-ro",
+        "rw"
+      ]
+    }
+  },
+  "sourceRootMetadataUnchangedBeforeExec": true,
+  "stage": "verified-preexec",
+  "status": "READY_READONLY_DEPENDENCIES_PRIVATE_CACHE_NOT_GO_BUILD",
+  "testExecutionClaim": false,
+  "upper": "/run/pinkha-w1-structural-component-20261128-attempt1/cache-upper/baseline",
+  "upperAndWorkFilesystem": "tmpfs",
+  "verifiedCacheOverlay": {
+    "lower": "/run/pinkha-w1-files-queue-component-20261128-attempt1/cache-upper/candidate:/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127",
+    "lowerLayers": [
+      "/run/pinkha-w1-files-queue-component-20261128-attempt1/cache-upper/candidate",
+      "/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127"
+    ],
+    "mount": {
+      "fileSystemType": "overlay",
+      "majorMinor": "0:74",
+      "mountID": 3537,
+      "mountPoint": "/var/lib/pinkha-w1-structural-component-20261128-attempt1/cache-view",
+      "mountSource": "overlay",
+      "optionalFields": [],
+      "options": [
+        "noatime",
+        "nodev",
+        "noexec",
+        "nosuid",
+        "rw"
+      ],
+      "parentID": 389,
+      "raw": "3537 389 0:74 / /var/lib/pinkha-w1-structural-component-20261128-attempt1/cache-view rw,nosuid,nodev,noexec,noatime - overlay overlay rw,lowerdir=/run/pinkha-w1-files-queue-component-20261128-attempt1/cache-upper/candidate:/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127,upperdir=/run/pinkha-w1-structural-component-20261128-attempt1/cache-upper/baseline,workdir=/run/pinkha-w1-structural-component-20261128-attempt1/cache-work/baseline,redirect_dir=nofollow,uuid=on,nouserxattr",
+      "root": "/",
+      "superOptions": [
+        "lowerdir=/run/pinkha-w1-files-queue-component-20261128-attempt1/cache-upper/candidate:/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127",
+        "nouserxattr",
+        "redirect_dir=nofollow",
+        "rw",
+        "upperdir=/run/pinkha-w1-structural-component-20261128-attempt1/cache-upper/baseline",
+        "uuid=on",
+        "workdir=/run/pinkha-w1-structural-component-20261128-attempt1/cache-work/baseline"
+      ]
+    },
+    "requestedOptions": "lowerdir=/run/pinkha-w1-files-queue-component-20261128-attempt1/cache-upper/candidate:/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127,upperdir=/run/pinkha-w1-structural-component-20261128-attempt1/cache-upper/baseline,workdir=/run/pinkha-w1-structural-component-20261128-attempt1/cache-work/baseline,index=off,metacopy=off,redirect_dir=nofollow",
+    "requiredMountOptions": [
+      "noatime",
+      "nodev",
+      "noexec",
+      "nosuid",
+      "rw"
+    ],
+    "stReadonly": false,
+    "upper": "/run/pinkha-w1-structural-component-20261128-attempt1/cache-upper/baseline",
+    "view": {
+      "atimeNS": 1795887721697497920,
+      "blocks": 0,
+      "ctimeNS": 1795887724709515175,
+      "device": 74,
+      "gid": 0,
+      "inode": 3044329,
+      "mode": 16832,
+      "mtimeNS": 1795887717822728683,
+      "nlink": 1,
+      "size": 40,
+      "uid": 0
+    },
+    "work": "/run/pinkha-w1-structural-component-20261128-attempt1/cache-work/baseline"
+  },
+  "verifiedReadOnlySources": {
+    "cacheLower": {
+      "after": {
+        "atimeNS": 1795872106358239135,
+        "blocks": 8,
+        "ctimeNS": 1795742664737542215,
+        "device": 2064,
+        "gid": 0,
+        "inode": 168240,
+        "mode": 16832,
+        "mtimeNS": 1795736179677171638,
+        "nlink": 258,
+        "size": 4096,
+        "uid": 0
+      },
+      "before": {
+        "atimeNS": 1795872106358239135,
+        "blocks": 8,
+        "ctimeNS": 1795742664737542215,
+        "device": 2064,
+        "gid": 0,
+        "inode": 168240,
+        "mode": 16832,
+        "mtimeNS": 1795736179677171638,
+        "nlink": 258,
+        "size": 4096,
+        "uid": 0
+      },
+      "executable": false,
+      "expectedIdentity": [
+        2064,
+        168240,
+        16832,
+        0,
+        0
+      ],
+      "mount": {
+        "fileSystemType": "ext4",
+        "majorMinor": "8:16",
+        "mountID": 3458,
+        "mountPoint": "/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127",
+        "mountSource": "/dev/sdb",
+        "optionalFields": [],
+        "options": [
+          "noatime",
+          "nodev",
+          "noexec",
+          "nosuid",
+          "ro"
+        ],
+        "parentID": 906,
+        "raw": "3458 906 8:16 /projects/caches/pinkha-w1-t2-go-cache-20261127 /mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127 ro,nosuid,nodev,noexec,noatime - ext4 /dev/sdb rw,stripe=256",
+        "root": "/projects/caches/pinkha-w1-t2-go-cache-20261127",
+        "superOptions": [
+          "rw",
+          "stripe=256"
+        ]
+      },
+      "path": "/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127",
+      "requiredOptions": [
+        "noatime",
+        "nodev",
+        "noexec",
+        "nosuid",
+        "ro"
+      ],
+      "stReadonly": true
+    },
+    "cacheRetainedUpper": {
+      "after": {
+        "atimeNS": 1795880157015875253,
+        "blocks": 0,
+        "ctimeNS": 1795880156908874658,
+        "device": 28,
+        "gid": 0,
+        "inode": 2997207,
+        "mode": 16832,
+        "mtimeNS": 1795880090579506764,
+        "nlink": 258,
+        "size": 5180,
+        "uid": 0
+      },
+      "before": {
+        "atimeNS": 1795880157015875253,
+        "blocks": 0,
+        "ctimeNS": 1795880156908874658,
+        "device": 28,
+        "gid": 0,
+        "inode": 2997207,
+        "mode": 16832,
+        "mtimeNS": 1795880090579506764,
+        "nlink": 258,
+        "size": 5180,
+        "uid": 0
+      },
+      "executable": false,
+      "expectedIdentity": [
+        28,
+        2997207,
+        16832,
+        0,
+        0
+      ],
+      "mount": {
+        "fileSystemType": "tmpfs",
+        "majorMinor": "0:28",
+        "mountID": 3464,
+        "mountPoint": "/run/pinkha-w1-files-queue-component-20261128-attempt1/cache-upper/candidate",
+        "mountSource": "tmpfs",
+        "optionalFields": [],
+        "options": [
+          "noatime",
+          "nodev",
+          "noexec",
+          "nosuid",
+          "ro"
+        ],
+        "parentID": 414,
+        "raw": "3464 414 0:28 /pinkha-w1-files-queue-component-20261128-attempt1/cache-upper/candidate /run/pinkha-w1-files-queue-component-20261128-attempt1/cache-upper/candidate ro,nosuid,nodev,noexec,noatime - tmpfs tmpfs rw,size=1221360k,mode=755,inode64",
+        "root": "/pinkha-w1-files-queue-component-20261128-attempt1/cache-upper/candidate",
+        "superOptions": [
+          "inode64",
+          "mode=755",
+          "rw",
+          "size=1221360k"
+        ]
+      },
+      "path": "/run/pinkha-w1-files-queue-component-20261128-attempt1/cache-upper/candidate",
+      "requiredOptions": [
+        "noatime",
+        "nodev",
+        "noexec",
+        "nosuid",
+        "ro"
+      ],
+      "stReadonly": true
+    },
+    "goRoot": {
+      "after": {
+        "atimeNS": 1795884590445630176,
+        "blocks": 8,
+        "ctimeNS": 1795390909220736411,
+        "device": 2064,
+        "gid": 1002,
+        "inode": 4718596,
+        "mode": 17917,
+        "mtimeNS": 1793651780000000000,
+        "nlink": 10,
+        "size": 4096,
+        "uid": 1001
+      },
+      "before": {
+        "atimeNS": 1795884590445630176,
+        "blocks": 8,
+        "ctimeNS": 1795390909220736411,
+        "device": 2064,
+        "gid": 1002,
+        "inode": 4718596,
+        "mode": 17917,
+        "mtimeNS": 1793651780000000000,
+        "nlink": 10,
+        "size": 4096,
+        "uid": 1001
+      },
+      "executable": true,
+      "expectedIdentity": [
+        2064,
+        4718596,
+        17917,
+        1001,
+        1002
+      ],
+      "mount": {
+        "fileSystemType": "ext4",
+        "majorMinor": "8:16",
+        "mountID": 3466,
+        "mountPoint": "/mnt/development/toolchains/go1.27.4/go",
+        "mountSource": "/dev/sdb",
+        "optionalFields": [],
+        "options": [
+          "noatime",
+          "nodev",
+          "nosuid",
+          "ro"
+        ],
+        "parentID": 906,
+        "raw": "3466 906 8:16 /toolchains/go1.27.4/go /mnt/development/toolchains/go1.27.4/go ro,nosuid,nodev,noatime - ext4 /dev/sdb rw,stripe=256",
+        "root": "/toolchains/go1.27.4/go",
+        "superOptions": [
+          "rw",
+          "stripe=256"
+        ]
+      },
+      "path": "/mnt/development/toolchains/go1.27.4/go",
+      "requiredOptions": [
+        "noatime",
+        "nodev",
+        "nosuid",
+        "ro"
+      ],
+      "stReadonly": true
+    },
+    "module": {
+      "after": {
+        "atimeNS": 1795884809414902523,
+        "blocks": 8,
+        "ctimeNS": 1795741380497714492,
+        "device": 2049,
+        "gid": 0,
+        "inode": 529231,
+        "mode": 16877,
+        "mtimeNS": 1795741380497714492,
+        "nlink": 21,
+        "size": 4096,
+        "uid": 0
+      },
+      "before": {
+        "atimeNS": 1795884809414902523,
+        "blocks": 8,
+        "ctimeNS": 1795741380497714492,
+        "device": 2049,
+        "gid": 0,
+        "inode": 529231,
+        "mode": 16877,
+        "mtimeNS": 1795741380497714492,
+        "nlink": 21,
+        "size": 4096,
+        "uid": 0
+      },
+      "executable": false,
+      "expectedIdentity": [
+        2049,
+        529231,
+        16877,
+        0,
+        0
+      ],
+      "mount": {
+        "fileSystemType": "ext4",
+        "majorMinor": "8:1",
+        "mountID": 3427,
+        "mountPoint": "/root/go/pkg/mod",
+        "mountSource": "/dev/sda1",
+        "optionalFields": [],
+        "options": [
+          "noatime",
+          "nodev",
+          "noexec",
+          "nosuid",
+          "ro"
+        ],
+        "parentID": 389,
+        "raw": "3427 389 8:1 /root/go/pkg/mod /root/go/pkg/mod ro,nosuid,nodev,noexec,noatime - ext4 /dev/sda1 rw,discard,errors=remount-ro,commit=30",
+        "root": "/root/go/pkg/mod",
+        "superOptions": [
+          "commit=30",
+          "discard",
+          "errors=remount-ro",
+          "rw"
+        ]
+      },
+      "path": "/root/go/pkg/mod",
+      "requiredOptions": [
+        "noatime",
+        "nodev",
+        "noexec",
+        "nosuid",
+        "ro"
+      ],
+      "stReadonly": true
+    }
+  },
+  "warmCacheAliasFollowed": false,
+  "work": "/run/pinkha-w1-structural-component-20261128-attempt1/cache-work/baseline",
+  "wrapperDeadlineSeconds": 10.0,
+  "wrapperElapsedSecondsBeforeReceipt": 0.006531557068228722,
+  "wrapperSource": {
+    "bytes": 27531,
+    "metadata": {
+      "atimeNS": 1795887721721498058,
+      "blocks": 56,
+      "ctimeNS": 1795887721661497714,
+      "device": 2049,
+      "gid": 0,
+      "inode": 2888931,
+      "mode": 33152,
+      "mtimeNS": 1795887721661497714,
+      "nlink": 1,
+      "size": 27531,
+      "uid": 0
+    },
+    "path": "/var/lib/pinkha-w1-structural-component-20261128-attempt1/structural_build_readonly.py",
+    "sha256": "aa39986416882f6b5ba04da3c86558d23e43504d3cd7d30d78a23c37c4616e6d"
+  }
+}

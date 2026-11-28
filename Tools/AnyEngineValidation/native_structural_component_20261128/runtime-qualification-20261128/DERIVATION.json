@@ -1,0 +1,500 @@
+{
+  "schema": "pinkha-structural-component-derivation-v1",
+  "scope": "source derivation only; actual build and all15 controls NOT_RUN",
+  "controller": {
+    "gitBlob": "9310d6c72308be6675df95f3eb42dd17fb69e187",
+    "bytes": 380156,
+    "sha256": "487462e527148e1f63bd7d0f370fb903927ff7d0fbecc6d0538984edeb2896ba"
+  },
+  "controllerDonor": {
+    "gitBlob": "dc1a562dd21cdcc3208ea51f0c422a53c8c6d359",
+    "bytes": 396693,
+    "sha256": "c1e97e7d01a362cbd2f0666432a4e8c424b49aced8f4a010634630febb632be1"
+  },
+  "sourcePacket": {
+    "gitBlob": "e9c3c1ad67c0d90325e1fb19be47f9de49e762e7",
+    "bytes": 246773,
+    "sha256": "11778799b13f30dc474a491b0a5fb9083be56193bde78797fa06c2a48969a082"
+  },
+  "wrapper": {
+    "gitBlob": "db27f026327ab6067fac035af029ed234ee11a2a",
+    "bytes": 27531,
+    "sha256": "aa39986416882f6b5ba04da3c86558d23e43504d3cd7d30d78a23c37c4616e6d"
+  },
+  "wrapperDonor": {
+    "gitBlob": "2ac43f9502d77c5c546a2a02017a7199f8ea5386",
+    "bytes": 27181,
+    "sha256": "ba6150fc516a8c5cefcf471355a99b52b019ace70fd823bcf740c11dd7e29533"
+  },
+  "controllerEdits": [
+    {
+      "index": 0,
+      "kind": "exact whole PACKET_RAW source line replacement",
+      "count": 1,
+      "before": {
+        "bytes": 352265,
+        "sha256": "1e14f0ba1ae66de86abeeb3a679e6a1742a1d729913250b8cc13465a8ad25d2d"
+      },
+      "after": {
+        "bytes": 329077,
+        "sha256": "5567fd1fcd65bc29dd872ad6b2b822dd194f25547a007f3e3fd562a67cf5766f"
+      },
+      "reconstruction": "Read the unique PACKET_RAW=base64.b64decode(...) full line from each exact pinned controller; include that literal line as before/after."
+    },
+    {
+      "index": 1,
+      "before": "PACKET_SHA=\"b9b7843b59d5a5a8df583085c5fd64cdc14eaa226f8536b356a891d765b5697e\"",
+      "after": "PACKET_SHA=\"11778799b13f30dc474a491b0a5fb9083be56193bde78797fa06c2a48969a082\"",
+      "count": 1
+    },
+    {
+      "index": 2,
+      "before": "ROOT=Path(\"/var/lib/pinkha-w1-files-queue-component-20261128-attempt1\")",
+      "after": "ROOT=Path(\"/var/lib/pinkha-w1-structural-component-20261128-attempt1\")",
+      "count": 1
+    },
+    {
+      "index": 3,
+      "before": "RAM=Path(\"/run/pinkha-w1-files-queue-component-20261128-attempt1\")",
+      "after": "RAM=Path(\"/run/pinkha-w1-structural-component-20261128-attempt1\")",
+      "count": 1
+    },
+    {
+      "index": 4,
+      "before": "META=Path(\"/mnt/development/projects/evidence/pinkha-w1-files-queue-component-20261128-metadata1\")",
+      "after": "META=Path(\"/var/lib/pinkha-w1-structural-component-20261128-metadata1\")",
+      "count": 1
+    },
+    {
+      "index": 5,
+      "before": "SOURCE_INPUTS=Path(\"/var/lib/pinkha-w1-files-queue-component-20261128-inputs1/source-inputs.json\")\nSOURCE_BYTES=1142387\nSOURCE_SHA=\"44e569defe3fc7e96efc3fbdc22778147484e4fdf3547d809bc43a7ab3785192\"",
+      "after": "SOURCE_INPUTS=Path(\"/var/lib/pinkha-w1-structural-component-20261128-inputs2/source-inputs.json\")\nSOURCE_BYTES=1404041\nSOURCE_SHA=\"875c8a05f3b887d9e2f3fa5aa41e7a98196e637838862cb680bfa8ee9f5adfdb\"",
+      "count": 1
+    },
+    {
+      "index": 6,
+      "before": "LOWER=Path(\"/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127\")",
+      "after": "LOWER=Path(\"/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127\")\nRETAINED=Path(\"/run/pinkha-w1-files-queue-component-20261128-attempt1/cache-upper/candidate\")\nLOWER_STACK=str(RETAINED)+\":\"+str(LOWER)\nTARGET_IMPORT=\"github.com/anyproto/any-sync-sdk/internal/structural\"",
+      "count": 1
+    },
+    {
+      "index": 7,
+      "before": "RAM_INITIAL=1073741824",
+      "after": "RAM_INITIAL=939524096",
+      "count": 1
+    },
+    {
+      "index": 8,
+      "before": "RAM_CAP=671088640",
+      "after": "RAM_CAP=536870912",
+      "count": 1
+    },
+    {
+      "index": 9,
+      "before": "manifest=None\nphase=\"initialization\"",
+      "after": "manifest=None\nheaders=None\nadmission_inputs=[]\ncache_before={}\nphase=\"initialization\"",
+      "count": 1
+    },
+    {
+      "index": 10,
+      "before": "pinkha-files-queue-focused-ten-component-v1",
+      "after": "pinkha-structural-focused-fifteen-component-v1",
+      "count": 1
+    },
+    {
+      "index": 11,
+      "before": "queue controller",
+      "after": "structural controller",
+      "count": 2
+    },
+    {
+      "index": 12,
+      "before": "queue component interrupted",
+      "after": "structural component interrupted",
+      "count": 1
+    },
+    {
+      "index": 13,
+      "before": "def validate_source_path(path):\n allowed=(path.is_relative_to(GO_ROOT/\"src\") or path.is_relative_to(GO_ROOT/\"pkg/include\") or path.is_relative_to(MODULE) or path.is_relative_to(META/\"candidate\") or path.is_relative_to(META/\"cache\"))\n sdk=Path(\"/mnt/development/projects/evidence/pinkha-w1-fresh-files-open-20261127/attempt7/source/.runtime-artifacts/sdk-source/internal/files/status\")\n exact={GO_ROOT/\"bin/go\",*(GO_ROOT/\"pkg/tool/linux_arm64\"/x for x in (\"compile\",\"link\",\"asm\",\"cgo\",\"vet\")),*(Path(\"/usr/bin\")/x for x in (\"aarch64-linux-gnu-gcc-13\",\"aarch64-linux-gnu-g++-13\",\"aarch64-linux-gnu-ar\")),sdk/\"queue.go\",sdk/\"queue_test.go\"}\n need(allowed or path in exact,\"closed source/tool input path\")\ndef audit_sources(label):\n check_time();need(manifest[\"sourceCount\"]==1820 and len(manifest[\"sources\"])==1820 and manifest[\"sourceBytes\"]==89923332,\"exact observed source cohort\")\n total=0;seen=set();metadata_digest=hashlib.sha256()\n for source in manifest[\"sources\"]:\n  check_time();path=Path(source[\"path\"]);validate_source_path(path)\n  need(source[\"path\"] not in seen and 0<=source[\"bytes\"]<=33554432,\"unique bounded source\");seen.add(source[\"path\"])\n  current,_=file_read(path,source[\"bytes\"],source[\"sha256\"])\n  # Only the three system compiler executables may acquire a new read atime.\n  # GOROOT and module sources are noatime read-only during both builds.\n  allow_atime=path.parent==Path(\"/usr/bin\") and \"pinned-build-tool\" in source[\"roles\"]\n  need(compare_identity(source[\"identity\"],current[\"identity\"],allow_atime),\"observed original source metadata changed: \"+str(path))\n  total+=source[\"bytes\"]\n  metadata_digest.update((json.dumps(current,sort_keys=True,separators=(\",\",\":\"))+\"\\n\").encode())\n need(total==89923332,\"whole source cohort bytes\")\n for row in manifest[\"directoryPins\"]:\n  path=Path(row[\"path\"])\n  if path==Path(\"/run\"):continue\n  need(path.resolve()==path and namespace_identity(path.lstat())==row[\"identity\"],\"input source root identity\")\n return {\"label\":label,\"files\":len(seen),\"bytes\":total,\"manifestSHA256\":SOURCE_SHA,\"actualObservationSHA256\":metadata_digest.hexdigest(),\"strictDataIdentities\":True,\"systemCompilerAccessTimeOnlyException\":True}\n",
+      "after": "def validate_source_path(path):\n allowed=(path.is_relative_to(GO_ROOT/\"src\") or path.is_relative_to(GO_ROOT/\"pkg/include\") or path.is_relative_to(MODULE) or path.is_relative_to(META/\"candidate\") or path.is_relative_to(META/\"cache\"))\n exact={GO_ROOT/\"bin/go\",GO_ROOT/\"VERSION\",*(GO_ROOT/\"pkg/tool/linux_arm64\"/x for x in (\"asm\",\"cgo\",\"compile\",\"cover\",\"fix\",\"link\",\"preprofile\",\"vet\"))}\n need((allowed or path in exact) and path.resolve()==path,\"closed physical source/tool input path\")\ndef raw_proof(spec):\n raw=spec[\"raw\"].encode(\"utf-8\")\n need(len(raw)==spec[\"bytes\"] and hashlib.sha256(raw).hexdigest()==spec[\"sha256\"],\"exact raw admission proof\")\n return json.loads(raw)\ndef qualify_admission():\n global headers\n closure=raw_proof(packet[\"qualifiedClosure\"])\n need(closure[\"status\"]==\"PASS_STRUCTURAL_ACTUAL_INPUT_CLOSURE\" and closure[\"terminalReceiptQualified\"] and closure[\"errors\"]==[] and closure[\"children\"]==0 and closure[\"testInvocations\"]==0 and closure[\"nativeInvocations\"]==0,\"actual source-closure qualification\")\n need(closure[\"sourceCount\"]==2064 and closure[\"sourceBytes\"]==105011210 and closure[\"metadataPackages\"]==192 and closure[\"moduleCount\"]==13,\"exact actual source-closure cohort\")\n need(closure[\"manifest\"][\"path\"]==str(SOURCE_INPUTS) and closure[\"manifest\"][\"bytes\"]==SOURCE_BYTES and closure[\"manifest\"][\"sha256\"]==SOURCE_SHA,\"exact actual manifest join\")\n spec=closure[\"receipt\"];observation,raw=file_read(spec[\"path\"],spec[\"bytes\"],spec[\"sha256\"],True);admission_inputs.append(observation)\n receipt=json.loads(raw)\n need(receipt[\"status\"]==\"PROVISIONAL_NO_ACCEPTANCE\" and receipt[\"computedOutcome\"]==\"PASS_STRUCTURAL_ACTUAL_INPUT_CLOSURE\" and receipt[\"sourceAuditAfterQualified\"] and receipt[\"errors\"]==[],\"retained source closure receipt\")\n retired=raw_proof(packet[\"retainedCache\"][\"qualifiedStdout\"])\n need(retired[\"status\"]==\"PASS_QUEUE_RAM_FOUR_TARGET_RETIREMENT_KEEP_CANDIDATE_CACHE\" and retired[\"terminalReceiptQualified\"] and retired[\"candidateUpperUnchanged\"] and retired[\"sixRetainedCopyJoinsUnchanged\"] and retired[\"errors\"]==[] and retired[\"completionErrors\"]==[] and retired[\"pendingEffect\"] is None,\"actual retained cache qualification\")\n spec=packet[\"retainedCache\"][\"receipt\"]\n need(all(retired[\"receipt\"][k]==spec[k] for k in (\"path\",\"bytes\",\"sha256\")),\"exact retained cache receipt join\")\n observation,raw=file_read(spec[\"path\"],spec[\"bytes\"],spec[\"sha256\"],True);admission_inputs.append(observation);receipt=json.loads(raw)\n need(receipt[\"status\"]==\"RETIREMENT_RECEIPT_CANDIDATE_REQUIRES_EXACT_QUALIFIED_STDOUT\" and receipt[\"computedOutcome\"]==retired[\"status\"] and receipt[\"candidateUpperUnchanged\"] and receipt[\"protectedRootEvidenceAndInputManifestUnchanged\"] and receipt[\"survivingRetirableEntries\"]==0 and receipt[\"errors\"]==[] and receipt[\"completionErrors\"]==[],\"retained receipt scope remains exact\")\n need(receipt[\"protectedCandidatePath\"]==str(RETAINED) and receipt[\"retainedCandidateAllocationBytes\"]==161349632,\"exact retained cache path and allocation\")\n need(packet[\"retainedCache\"][\"orderedLayers\"]==[str(RETAINED),str(LOWER)],\"candidate upper plus original lower in exact order\")\n expected={str(LOWER):[2064,168240,16832,0,0],str(RETAINED):[28,2997207,16832,0,0]}\n need({x[\"path\"]:x[\"identity\"] for x in packet[\"retainedCache\"][\"sourcePaths\"]}==expected,\"two exact cache source pins\")\n for path,wanted in expected.items():\n  p=Path(path);need(p.resolve()==p and namespace_identity(p.lstat())==wanted,\"same physical cache source root\")\n  cache_before[path]=identity(p.lstat())\n headers=raw_proof(packet[\"headerObservation\"])\n need(headers[\"status\"]==\"PASS_COMPILATION_INPUTS_AND_HEADERS_READ_ONLY\" and headers[\"writes\"]==0 and headers[\"children\"]==0 and headers[\"existingHeaderRows\"]==[],\"actual supplemental Go include observation\")\n need(len(headers[\"headers\"])==5 and {Path(x[\"path\"]).name for x in headers[\"headers\"]}=={\"asm_amd64.h\",\"asm_ppc64x.h\",\"asm_riscv64.h\",\"funcdata.h\",\"textflag.h\"},\"exact five Go assembly headers\")\n need(all(Path(x[\"path\"]).parent==GO_ROOT/\"pkg/include\" for x in headers[\"headers\"]),\"fixed supplemental header directory\")\n result[\"admissionProofsQualified\"]=True\n result[\"cacheRootsBefore\"]=dict(cache_before)\n result[\"supplementalHeaderCount\"]=5\ndef audit_sources(label):\n check_time();need(manifest[\"sourceCount\"]==2064 and len(manifest[\"sources\"])==2064 and manifest[\"sourceBytes\"]==105011210,\"exact observed source cohort\")\n total=0;seen=set();metadata_digest=hashlib.sha256()\n for source in manifest[\"sources\"]:\n  check_time();path=Path(source[\"path\"]);validate_source_path(path)\n  need(source[\"path\"] not in seen and 0<=source[\"bytes\"]<=33554432,\"unique bounded source\");seen.add(source[\"path\"])\n  current,_=file_read(path,source[\"bytes\"],source[\"sha256\"])\n  need(compare_identity(source[\"identity\"],current[\"identity\"],False),\"observed original source metadata changed: \"+str(path))\n  total+=source[\"bytes\"]\n  metadata_digest.update((json.dumps(current,sort_keys=True,separators=(\",\",\":\"))+\"\\n\").encode())\n need(total==105011210,\"whole source cohort bytes\")\n need(headers is not None,\"supplemental headers admitted\")\n for source in headers[\"headers\"]:\n  check_time();path=Path(source[\"path\"]);validate_source_path(path)\n  need(str(path) not in seen,\"supplemental header distinct from metadata source set\");seen.add(str(path))\n  current,_=file_read(path,source[\"bytes\"],source[\"sha256\"])\n  need([str(x) for x in current[\"identity\"]]==source[\"identityExact\"],\"exact supplemental header identity\")\n  total+=source[\"bytes\"];metadata_digest.update((json.dumps(current,sort_keys=True,separators=(\",\",\":\"))+\"\\n\").encode())\n hdir=headers[\"headerDirectory\"];p=Path(hdir[\"path\"])\n need(p==GO_ROOT/\"pkg/include\" and p.resolve()==p and [str(x) for x in identity(p.lstat())]==hdir[\"identityExact\"],\"exact include directory metadata\")\n for row in manifest[\"directoryPins\"]:\n  path=Path(row[\"path\"])\n  need(path.resolve()==path and namespace_identity(path.lstat())==row[\"identity\"],\"input source root identity\")\n for path,before in cache_before.items():\n  p=Path(path);need(p.resolve()==p and identity(p.lstat())==before,\"original read-only cache root metadata unchanged\")\n for before in admission_inputs:\n  current,_=file_read(before[\"path\"],before[\"bytes\"],before[\"sha256\"])\n  need(current[\"identity\"]==before[\"identity\"],\"retained admission proof metadata unchanged\")\n need(len(seen)==2069 and total==105017980,\"all2064 observed plus5 header inputs\")\n return {\"label\":label,\"files\":len(seen),\"bytes\":total,\"manifestSHA256\":SOURCE_SHA,\"actualObservationSHA256\":metadata_digest.hexdigest(),\"strictDataIdentities\":True,\"supplementalGoHeaders\":5,\"cacheRootMetadataUnchanged\":True,\"cacheContentIndependentQualification\":False}\n\n",
+      "count": 1
+    },
+    {
+      "index": 14,
+      "before": "for path in (ROOT/\"cache-view\",GO_ROOT,MODULE,LOWER,ROOT,RAM):",
+      "after": "for path in (ROOT/\"cache-view\",GO_ROOT,MODULE,LOWER,RETAINED,ROOT,RAM):",
+      "count": 1
+    },
+    {
+      "index": 15,
+      "before": "pinkha-queue-build-readonly-dependencies-overlay-v1",
+      "after": "pinkha-structural-build-readonly-dependencies-overlay-v1",
+      "count": 1
+    },
+    {
+      "index": 16,
+      "before": "argv=[str(GO_ROOT/\"bin/go\"),\"test\",\"-c\",\"-p=1\",\"-x\",\"-work\",\"-o\",str(ROOT/\"binaries\"/(build_phase+\".test\")),\"queue.go\",\"queue_test.go\",\"queue_retry_generation_test.go\"]",
+      "after": "argv=[str(GO_ROOT/\"bin/go\"),\"test\",\"-c\",\"-p=1\",\"-x\",\"-work\",\"-o\",str(ROOT/\"binaries\"/(build_phase+\".test\")),\"./internal/structural\"]",
+      "count": 1
+    },
+    {
+      "index": 17,
+      "before": "\"cacheLower\":str(LOWER),\"goRoot\":str(GO_ROOT)",
+      "after": "\"cacheLower\":str(LOWER),\"cacheRetainedUpper\":str(RETAINED),\"cacheLowerLayers\":[str(RETAINED),str(LOWER)],\"goRoot\":str(GO_ROOT)",
+      "count": 1
+    },
+    {
+      "index": 18,
+      "before": "queue_build_readonly.py",
+      "after": "structural_build_readonly.py",
+      "count": 4
+    },
+    {
+      "index": 19,
+      "before": "admitted={x[\"path\"]:x[\"identity\"] for x in manifest[\"directoryPins\"]}",
+      "after": "admitted={x[\"path\"]:x[\"identity\"] for x in manifest[\"directoryPins\"]}\n admitted.update({x[\"path\"]:x[\"identity\"] for x in packet[\"retainedCache\"][\"sourcePaths\"]})",
+      "count": 1
+    },
+    {
+      "index": 20,
+      "before": "roles={\"module\":(MODULE,False),\"cacheLower\":(LOWER,False),\"goRoot\":(GO_ROOT,True)}",
+      "after": "roles={\"module\":(MODULE,False),\"cacheLower\":(LOWER,False),\"cacheRetainedUpper\":(RETAINED,False),\"goRoot\":(GO_ROOT,True)}",
+      "count": 1
+    },
+    {
+      "index": 21,
+      "before": "\"three exact read-only source roles\"",
+      "after": "\"four exact read-only source roles\"",
+      "count": 1
+    },
+    {
+      "index": 22,
+      "before": "need(cache.get(\"lower\")==str(LOWER) and cache.get(\"upper\")==str(upper) and cache.get(\"work\")==str(work) and cache.get(\"stReadonly\") is False,\"fixed private cache overlay paths\")",
+      "after": "need(cache.get(\"lower\")==LOWER_STACK and cache.get(\"lowerLayers\")==[str(RETAINED),str(LOWER)] and cache.get(\"upper\")==str(upper) and cache.get(\"work\")==str(work) and cache.get(\"stReadonly\") is False,\"fixed private cache overlay paths\")",
+      "count": 1
+    },
+    {
+      "index": 23,
+      "before": "options=\"lowerdir=\"+str(LOWER)+\",upperdir=\"+str(upper)+\",workdir=\"+str(work)+\",index=off,metacopy=off,redirect_dir=nofollow\"",
+      "after": "options=\"lowerdir=\"+LOWER_STACK+\",upperdir=\"+str(upper)+\",workdir=\"+str(work)+\",index=off,metacopy=off,redirect_dir=nofollow\"",
+      "count": 1
+    },
+    {
+      "index": 24,
+      "before": "for k,v in ((\"lowerdir\",str(LOWER)),(\"upperdir\",str(upper)),(\"workdir\",str(work))):",
+      "after": "for k,v in ((\"lowerdir\",LOWER_STACK),(\"upperdir\",str(upper)),(\"workdir\",str(work))):",
+      "count": 1
+    },
+    {
+      "index": 25,
+      "before": "expected_main={str(ROOT/build_phase/name) for name in (\"queue.go\",\"queue_test.go\",\"queue_retry_generation_test.go\")}",
+      "after": "expected_main={str(ROOT/build_phase/\"internal/structural\"/name) for name in (\"types.go\",\"decode.go\",\"reduce.go\",\"reduce_test.go\")}",
+      "count": 1
+    },
+    {
+      "index": 26,
+      "before": "if name==\"command-line-arguments\":\n   need(len(sources)==3 and {str(x) for x in sources}==expected_main,\"actual complete queue/test compile source set\")",
+      "after": "if name==TARGET_IMPORT:\n   need(len(sources)==4 and {str(x) for x in sources}==expected_main,\"actual complete structural production/test compile source set\")",
+      "count": 1
+    },
+    {
+      "index": 27,
+      "before": "declared=packet[\"selection\"][\"newParents\"]+packet[\"selection\"][\"affectedOldParents\"]+packet[\"selection\"][\"excludedOldMethods\"]\n   need(len(entries)==20 and all(a==b for a,b in entries) and len({a for a,b in entries})==20 and {a for a,b in entries}==set(declared),\"actual twenty registered test callbacks\")",
+      "after": "declared=packet[\"selection\"][\"parents\"]\n   need(len(entries)==15 and all(a==b for a,b in entries) and len({a for a,b in entries})==15 and {a for a,b in entries}==set(declared),\"actual fifteen registered test callbacks\")",
+      "count": 1
+    },
+    {
+      "index": 28,
+      "before": "'_test \"command-line-arguments\"' in generated",
+      "after": "('_test \"'+TARGET_IMPORT+'\"') in generated",
+      "count": 1
+    },
+    {
+      "index": 29,
+      "before": "item[\"metadataReferenceSHA256\"]=\"9c89ab47bfedaa6097b3c796df7259c48d9a41ddbaa2dc0a1535cae5b947a3d5\"\n   item[\"matchesMetadataReference\"]=item[\"sha256\"]==item[\"metadataReferenceSHA256\"]",
+      "after": "item[\"metadataReferenceSHA256\"]=\"b3d9f5aa3dfefe04d798902af056443e5d8706c8806b802da8e8a9a65380ca0a\"\n   item[\"matchesMetadataReference\"]=item[\"sha256\"]==item[\"metadataReferenceSHA256\"]\n   need(item[\"matchesMetadataReference\"],\"generated actual test main exactly matches observed metadata\")",
+      "count": 1
+    },
+    {
+      "index": 30,
+      "before": "if name in (\"command-line-arguments\",\"main\"):",
+      "after": "if name in (TARGET_IMPORT,\"main\"):",
+      "count": 1
+    },
+    {
+      "index": 31,
+      "before": "\"test-main\" if name==\"main\" else \"queue\"",
+      "after": "\"test-main\" if name==\"main\" else \"structural\"",
+      "count": 2
+    },
+    {
+      "index": 32,
+      "before": "{\"queue\",\"test-main\"}",
+      "after": "{\"structural\",\"test-main\"}",
+      "count": 1
+    },
+    {
+      "index": 33,
+      "before": "pinkha-go-queue-actual-compile-inputs-v1",
+      "after": "pinkha-go-structural-actual-compile-inputs-v1",
+      "count": 1
+    },
+    {
+      "index": 34,
+      "before": "\"compiledDeclaredTestMethods\":20",
+      "after": "\"compiledDeclaredTestMethods\":15",
+      "count": 2
+    },
+    {
+      "index": 35,
+      "before": "\"sourceFiles\":3",
+      "after": "\"sourceFiles\":4",
+      "count": 1
+    },
+    {
+      "index": 36,
+      "before": "def run_negative(binary,env):\n global phase\n phase=\"original-negative-control\"\n method=\"TestQueueKickDuringLimitedAttemptKeepsRetryDue\"\n argv=[binary[\"path\"],\"-test.v\",\"-test.count=1\",\"-test.timeout=30s\",\"-test.run=^\"+method+\"$\"]\n began_wall=time.time();before_count=len(result[\"commands\"]);observed_exception=None\n try:\n  owner[\"run\"](ROOT/\"commands\"/phase,argv,ROOT/\"baseline\",env,40,observe,save,digest,result[\"commands\"],result[\"statistics\"])\n except RuntimeError as exc:\n  observed_exception={\"type\":type(exc).__name__,\"message\":str(exc)}\n ended_wall=time.time()\n need(len(result[\"commands\"])==before_count+1,\"one negative control invocation\")\n row=result[\"commands\"][-1]\n need(observed_exception is not None and observed_exception[\"message\"]==\"owned command did not finish normally: \"+phase and closed_exit(row,1),\"only exact normal exit1 may qualify the negative control\")\n log=ROOT/\"commands\"/phase/\"original.log\";raw=read_closed_log(log,row)\n text,starts,outcomes=test_events(raw)\n need(starts==[method] and outcomes==[(\"FAIL\",method)],\"one exact baseline test failure and no other selected events\")\n need(len(re.findall(r\"^FAIL\\s*$\",text,re.M))==1 and not re.search(r\"^(?:PASS|SKIP)\\s*$\",text,re.M),\"actual baseline failure summary\")\n need(\"panic:\" not in text and \"close isolated retry DB:\" not in text and \"test timed out\" not in text,\"no unrelated panic/cleanup/global-timeout failure\")\n match=re.findall(r\"next controlled attempt did not enter; pending=true job=\\{Kind:durable SpaceId:sp FileId:file Attempts:1 NextAt:(.*?) LastErr:filestatus: storage limit exceeded Limited:true\\} err=<nil>\",text)\n need(len(match)==1,\"exact overwritten acknowledged retry state\")\n parked=datetime.datetime.strptime(match[0],\"%Y-%m-%d %H:%M:%S %z %Z\").timestamp()\n need(parked>=ended_wall+500 and parked<=began_wall+660,\"actual retained ten-minute quota backoff\")\n after,_=file_read(binary[\"path\"],binary[\"bytes\"],binary[\"sha256\"])\n need(compare_identity(binary[\"identity\"],after[\"identity\"],True),\"original test executable unchanged\")\n result[\"negativeControl\"]={\"qualified\":True,\"expectedExitCode\":1,\"originalExitPreserved\":row[\"exitCode\"],\"method\":method,\"starts\":1,\"fails\":1,\"exactFailure\":\"accepted retry overwritten by older ErrLimited backoff\",\"observedNextAt\":match[0],\"secondsUntilParkedAtTestEnd\":parked-ended_wall,\"originalFrameworkFailurePreserved\":True,\"rawLog\":{\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()},\"caughtOwnerException\":observed_exception}\n result[\"negativeControlQualified\"]=True\n",
+      "after": "def run_negative(binary,env):\n global phase\n phase=\"original-negative-control\"\n method=packet[\"selection\"][\"negativeMethod\"]\n need(method==\"TestInverseRedoKeepsMarkerAndUsesFreshNativeIDs\",\"exact original inverse negative control\")\n argv=[binary[\"path\"],\"-test.v\",\"-test.count=1\",\"-test.timeout=30s\",\"-test.run=^\"+method+\"$\"]\n before_count=len(result[\"commands\"]);observed_exception=None\n try:\n  owner[\"run\"](ROOT/\"commands\"/phase,argv,ROOT/\"baseline\",env,40,observe,save,digest,result[\"commands\"],result[\"statistics\"])\n except RuntimeError as exc:\n  observed_exception={\"type\":type(exc).__name__,\"message\":str(exc)}\n need(len(result[\"commands\"])==before_count+1,\"one negative control invocation\")\n row=result[\"commands\"][-1]\n need(observed_exception is not None and observed_exception[\"message\"]==\"owned command did not finish normally: \"+phase and closed_exit(row,1),\"only exact normal exit1 may qualify original negative\")\n log=ROOT/\"commands\"/phase/\"original.log\";raw=read_closed_log(log,row)\n text,starts,outcomes=test_events(raw)\n need(starts==[method] and outcomes==[(\"FAIL\",method)],\"one exact baseline test failure and no other selected events\")\n need(len(re.findall(r\"^FAIL\\s*$\",text,re.M))==1 and not re.search(r\"^(?:PASS|SKIP)\\s*$\",text,re.M),\"actual baseline failure summary\")\n need(\"panic:\" not in text and \"test timed out\" not in text,\"no unrelated panic/global-timeout failure\")\n expected='z-second-restore outcome = structural.Outcome{ChangeID:\"z-second-restore\", Status:\"applied-provisionally\", Code:\"\"}, want conflict/inverse-does-not-match-receipt'\n need(text.count(expected)==1,\"exact original repeated inverse wrongly applied\")\n after,_=file_read(binary[\"path\"],binary[\"bytes\"],binary[\"sha256\"])\n need(compare_identity(binary[\"identity\"],after[\"identity\"],True),\"original test executable unchanged\")\n result[\"negativeControl\"]={\"qualified\":True,\"expectedExitCode\":1,\"originalExitPreserved\":row[\"exitCode\"],\"method\":method,\"starts\":1,\"fails\":1,\"exactFailure\":expected,\"originalFrameworkFailurePreserved\":True,\"rawLog\":{\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()},\"caughtOwnerException\":observed_exception}\n result[\"negativeControlQualified\"]=True\n\n",
+      "count": 1
+    },
+    {
+      "index": 37,
+      "before": "candidate-ten-controls",
+      "after": "candidate-fifteen-controls",
+      "count": 1
+    },
+    {
+      "index": 38,
+      "before": "methods=packet[\"selection\"][\"newParents\"]+packet[\"selection\"][\"affectedOldParents\"]\n need(len(methods)==len(set(methods))==10,\"exact ten-method selection\")",
+      "after": "methods=packet[\"selection\"][\"parents\"]\n need(len(methods)==len(set(methods))==15,\"exact fifteen-method selection\")",
+      "count": 1
+    },
+    {
+      "index": 39,
+      "before": "need(len(starts)==10 and len(set(starts))==10 and set(starts)==set(methods),\"all ten unique selected starts and no extra starts\")",
+      "after": "need(len(starts)==15 and len(set(starts))==15 and set(starts)==set(methods),\"all fifteen unique selected starts and no extra starts\")",
+      "count": 1
+    },
+    {
+      "index": 40,
+      "before": "need(len(outcomes)==10 and all(x[0]==\"PASS\" for x in outcomes) and {x[1] for x in outcomes}==set(methods),\"all ten exact passes; no skip or failure\")",
+      "after": "need(len(outcomes)==15 and all(x[0]==\"PASS\" for x in outcomes) and {x[1] for x in outcomes}==set(methods),\"all fifteen exact passes; no skip or failure\")",
+      "count": 1
+    },
+    {
+      "index": 41,
+      "before": "\"uniqueStarts\":10,\"uniquePasses\":10",
+      "after": "\"uniqueStarts\":15,\"uniquePasses\":15",
+      "count": 1
+    },
+    {
+      "index": 42,
+      "before": "result[\"candidateMethodsPassed\"]=10",
+      "after": "result[\"candidateMethodsPassed\"]=15",
+      "count": 1
+    },
+    {
+      "index": 43,
+      "before": "need(packet[\"schema\"]==\"pinkha-go-queue-focused-component-inputs-v1\" and len(packet[\"files\"])==10,\"closed two-variant source packet\")",
+      "after": "need(packet[\"schema\"]==\"pinkha-go-structural-fifteen-component-inputs-v1\" and len(packet[\"files\"])==8,\"closed two-variant structural source packet\")",
+      "count": 1
+    },
+    {
+      "index": 44,
+      "before": "need(packet[\"buildWrapper\"][\"gitBlob\"]==\"2ac43f9502d77c5c546a2a02017a7199f8ea5386\",\"reviewed build wrapper\")",
+      "after": "need(packet[\"buildWrapper\"][\"gitBlob\"]==\"db27f026327ab6067fac035af029ed234ee11a2a\",\"reviewed four-source two-layer build wrapper\")",
+      "count": 1
+    },
+    {
+      "index": 45,
+      "before": "need(manifest[\"schema\"]==\"pinkha-go-queue-observed-input-closure-v1\" and manifest[\"metadataPackages\"]==291 and manifest[\"moduleCount\"]==16,\"actual dependency source closure\")",
+      "after": "need(manifest[\"schema\"]==\"pinkha-go-structural-observed-input-closure-v1\" and manifest[\"metadataPackages\"]==192 and manifest[\"moduleCount\"]==13 and manifest[\"packagesWithCgo\"]==[],\"actual dependency source closure\")",
+      "count": 1
+    },
+    {
+      "index": 46,
+      "before": "\"sourceFiles\":1820,\"sourceBytes\":89923332,\"metadataPackages\":291",
+      "after": "\"sourceFiles\":2064,\"sourceBytes\":105011210,\"metadataPackages\":192,\"supplementalHeaders\":5",
+      "count": 1
+    },
+    {
+      "index": 47,
+      "before": "result[\"sourceInputAuditBefore\"]=audit_sources(\"before\");result[\"sourceInputAuditBeforeQualified\"]=True",
+      "after": "qualify_admission()\n result[\"sourceInputAuditBefore\"]=audit_sources(\"before\");result[\"sourceInputAuditBeforeQualified\"]=True",
+      "count": 1
+    },
+    {
+      "index": 48,
+      "before": "need(len(source_by_path)==10,\"ten unique variant files\")\n before=base64.b64decode(source_by_path[\"baseline/queue.go\"][\"base64\"],validate=True)\n after=base64.b64decode(source_by_path[\"candidate/queue.go\"][\"base64\"],validate=True)",
+      "after": "need(len(source_by_path)==8,\"eight unique variant files\")\n expected_paths={phase+\"/internal/structural/\"+name for phase in (\"baseline\",\"candidate\") for name in (\"types.go\",\"decode.go\",\"reduce.go\",\"reduce_test.go\")}\n need(set(source_by_path)==expected_paths,\"exact structural variants\")\n for name in (\"types.go\",\"decode.go\",\"reduce_test.go\"):\n  a=source_by_path[\"baseline/internal/structural/\"+name];b=source_by_path[\"candidate/internal/structural/\"+name]\n  need(all(a[k]==b[k] for k in (\"bytes\",\"sha256\",\"base64\")),\"shared variant source wholly unchanged\")\n before=base64.b64decode(source_by_path[\"baseline/internal/structural/reduce.go\"][\"base64\"],validate=True)\n after=base64.b64decode(source_by_path[\"candidate/internal/structural/reduce.go\"][\"base64\"],validate=True)",
+      "count": 1
+    },
+    {
+      "index": 49,
+      "before": "one exact queue import block",
+      "after": "one exact reducer import block",
+      "count": 1
+    },
+    {
+      "index": 50,
+      "before": "for name in (\"baseline\",\"candidate\",\"cache-view\",\"binaries\",\"commands\",\"compiled-inputs\"):private_directory(ROOT/name)",
+      "after": "for name in (\"baseline\",\"candidate\",\"cache-view\",\"binaries\",\"commands\",\"compiled-inputs\"):private_directory(ROOT/name)\n need(len(manifest[\"sdkFiles\"])==754 and len({x[\"relativePath\"] for x in manifest[\"sdkFiles\"]})==754,\"exact copied SDK754 context\")\n directories=set()\n for spec in manifest[\"sdkFiles\"]:\n  relative=Path(spec[\"relativePath\"])\n  need(not relative.is_absolute() and all(x not in (\"\",\".\",\"..\") for x in relative.parts),\"canonical staged SDK member\")\n  need(spec[\"sourcePath\"]==str(META/\"candidate\"/relative),\"source context from actual metadata candidate\")\n  for build_phase in (\"baseline\",\"candidate\"):\n   parent=Path(build_phase)/relative.parent\n   while parent!=Path(build_phase):directories.add(str(parent));parent=parent.parent\n need(len(directories)<=1024,\"bounded source context directories\")\n for name in sorted(directories,key=lambda p:(len(Path(p).parts),p)):private_directory(ROOT/name)",
+      "count": 1
+    },
+    {
+      "index": 51,
+      "before": " for entry in packet[\"files\"]:\n  relative=Path(entry[\"path\"]);need(len(relative.parts)==2 and relative.parts[0] in {\"baseline\",\"candidate\"} and relative.parts[1] in {\"queue.go\",\"queue_test.go\",\"queue_retry_generation_test.go\",\"go.mod\",\"go.sum\"},\"closed staged source path\")\n  raw=base64.b64decode(entry[\"base64\"],validate=True)\n  need(len(raw)==entry[\"bytes\"] and hashlib.sha256(raw).hexdigest()==entry[\"sha256\"],\"exact staged source bytes\")\n  write_new(ROOT/relative,raw);observation,_=file_read(ROOT/relative,entry[\"bytes\"],entry[\"sha256\"]);staged.append((entry,observation))\n",
+      "after": " for build_phase in (\"baseline\",\"candidate\"):\n  for spec in manifest[\"sdkFiles\"]:\n   relative=Path(build_phase)/spec[\"relativePath\"];override=source_by_path.get(str(relative))\n   if override is not None:\n    body=base64.b64decode(override[\"base64\"],validate=True);wanted=override\n    if build_phase==\"candidate\":need(override[\"bytes\"]==spec[\"bytes\"] and override[\"sha256\"]==spec[\"sha256\"],\"candidate override matches actual source closure\")\n   else:\n    wanted={\"path\":str(relative),\"bytes\":spec[\"bytes\"],\"sha256\":spec[\"sha256\"]}\n    _,body=file_read(spec[\"sourcePath\"],spec[\"bytes\"],spec[\"sha256\"],True)\n   need(len(body)==wanted[\"bytes\"] and hashlib.sha256(body).hexdigest()==wanted[\"sha256\"],\"exact staged source bytes\")\n   entry={\"path\":str(relative),\"bytes\":wanted[\"bytes\"],\"sha256\":wanted[\"sha256\"]}\n   write_new(ROOT/relative,body);observation,_=file_read(ROOT/relative,entry[\"bytes\"],entry[\"sha256\"]);staged.append((entry,observation))\n\n",
+      "count": 1
+    },
+    {
+      "index": 52,
+      "before": "need(len(wrapper)==27181 and hashlib.sha256(wrapper).hexdigest()==\"ba6150fc516a8c5cefcf471355a99b52b019ace70fd823bcf740c11dd7e29533\",\"exact reviewed build wrapper bytes\")",
+      "after": "need(len(wrapper)==27531 and hashlib.sha256(wrapper).hexdigest()==\"aa39986416882f6b5ba04da3c86558d23e43504d3cd7d30d78a23c37c4616e6d\",\"exact reviewed build wrapper bytes\")",
+      "count": 1
+    },
+    {
+      "index": 53,
+      "before": "first=run_build(\"baseline\",env)\n run_negative(first,env)\n second=run_build(\"candidate\",env)\n run_candidate(second,env)",
+      "after": "first=run_build(\"candidate\",env)\n run_candidate(first,env)\n second=run_build(\"baseline\",env)\n run_negative(second,env)",
+      "count": 1
+    },
+    {
+      "index": 54,
+      "before": "result[\"stagedInputAuditQualified\"]=len(staged)==10",
+      "after": "result[\"stagedInputAuditQualified\"]=len(staged)==1508",
+      "count": 1
+    },
+    {
+      "index": 55,
+      "before": "expected_codes=[0,1,0,0]",
+      "after": "expected_codes=[0,0,0,1]",
+      "count": 1
+    },
+    {
+      "index": 56,
+      "before": "result[\"buildsQualified\"]==2 and result[\"negativeControlQualified\"] and result[\"candidateMethodsPassed\"]==10",
+      "after": "result[\"buildsQualified\"]==2 and result[\"negativeControlQualified\"] and result[\"candidateMethodsPassed\"]==15 and result.get(\"admissionProofsQualified\",False)",
+      "count": 1
+    },
+    {
+      "index": 57,
+      "before": "PASS_QUEUE_RETRY_TEN_AND_ORIGINAL_NEGATIVE_CONTROL",
+      "after": "PASS_STRUCTURAL_FIFTEEN_AND_ORIGINAL_INVERSE_NEGATIVE_CONTROL",
+      "count": 2
+    },
+    {
+      "index": 58,
+      "before": "FAIL_QUEUE_FOCUSED_COMPONENT",
+      "after": "FAIL_STRUCTURAL_FOCUSED_COMPONENT",
+      "count": 4
+    },
+    {
+      "index": 59,
+      "before": "pinkha-queue-component-terminal-candidate-v1",
+      "after": "pinkha-structural-component-terminal-candidate-v1",
+      "count": 1
+    }
+  ],
+  "wrapperEdits": [
+    {
+      "before": "ROOT = \"/var/lib/pinkha-w1-files-queue-component-20261128-attempt1\"",
+      "after": "ROOT = \"/var/lib/pinkha-w1-structural-component-20261128-attempt1\""
+    },
+    {
+      "before": "RUNROOT = \"/run/pinkha-w1-files-queue-component-20261128-attempt1\"",
+      "after": "RUNROOT = \"/run/pinkha-w1-structural-component-20261128-attempt1\""
+    },
+    {
+      "before": "LOWER = \"/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127\"",
+      "after": "LOWER = \"/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127\"\nRETAINED = \"/run/pinkha-w1-files-queue-component-20261128-attempt1/cache-upper/candidate\"\nLOWER_STACK = RETAINED + \":\" + LOWER"
+    },
+    {
+      "before": "WRAPPER_NAME = \"queue_build_readonly.py\"",
+      "after": "WRAPPER_NAME = \"structural_build_readonly.py\""
+    },
+    {
+      "before": "LOWER_IDENTITY = (2064, 168240, 16832, 0, 0)",
+      "after": "LOWER_IDENTITY = (2064, 168240, 16832, 0, 0)\nRETAINED_IDENTITY = (28, 2997207, 16832, 0, 0)"
+    },
+    {
+      "before": "\"schema\": \"pinkha-queue-build-readonly-dependencies-overlay-v1\"",
+      "after": "\"schema\": \"pinkha-structural-build-readonly-dependencies-overlay-v1\""
+    },
+    {
+      "before": "    \"cacheLower\": LOWER, \"goRoot\": GOROOT, \"cacheView\": VIEW,",
+      "after": "    \"cacheLower\": LOWER, \"cacheRetainedUpper\": RETAINED,\n    \"cacheLowerLayers\": [RETAINED, LOWER], \"goRoot\": GOROOT, \"cacheView\": VIEW,"
+    },
+    {
+      "before": "        (\"cacheLower\", LOWER, LOWER_IDENTITY, False),",
+      "after": "        (\"cacheLower\", LOWER, LOWER_IDENTITY, False),\n        (\"cacheRetainedUpper\", RETAINED, RETAINED_IDENTITY, False),"
+    },
+    {
+      "before": "return \"lowerdir=\" + LOWER + \",upperdir=\" + upper + \",workdir=\" + work + \\",
+      "after": "return \"lowerdir=\" + LOWER_STACK + \",upperdir=\" + upper + \",workdir=\" + work + \\"
+    },
+    {
+      "before": "require(options.get(\"lowerdir\") == LOWER and options.get(\"upperdir\") == upper and",
+      "after": "require(options.get(\"lowerdir\") == LOWER_STACK and options.get(\"upperdir\") == upper and"
+    },
+    {
+      "before": "\"stReadonly\": False, \"lower\": LOWER, \"upper\": upper, \"work\": work,",
+      "after": "\"stReadonly\": False, \"lower\": LOWER_STACK, \"lowerLayers\": [RETAINED, LOWER],\n            \"upper\": upper, \"work\": work,"
+    },
+    {
+      "before": "            \"queue.go\", \"queue_test.go\", \"queue_retry_generation_test.go\"]",
+      "after": "            \"./internal/structural\"]"
+    },
+    {
+      "before": "    # Prove all three roots read-only BEFORE the writable overlay is requested.",
+      "after": "    # Prove all four roots read-only BEFORE the writable overlay is requested."
+    }
+  ],
+  "fullForwardAndInverseVerified": true,
+  "controllerEditCount": 60,
+  "wrapperEditCount": 13,
+  "unchangedOwnerHelperSHA256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56",
+  "admission": "actual structural metadata job_dbdefe1ea501; source closure job_82bff4a10101; exact5 supplemental headers; actual queue RAM retirement job_ed224a7e5396",
+  "runContract": {
+    "candidate": 15,
+    "baseline": 1,
+    "expectedNormalExitCodes": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "negativeMethod": "TestInverseRedoKeepsMarkerAndUsesFreshNativeIDs",
+    "noSkip": true,
+    "packetSourceFiles": 8,
+    "stagedSDKFiles": 1508,
+    "sourceAuditFiles": 2069,
+    "sourceAuditBytes": 105017980,
+    "actualTestsNow": "NOT_RUN",
+    "nativeEngineInvocations": 0
+  },
+  "resourceProfile": {
+    "rootInitial": 1207959552,
+    "rootLive": 1073741824,
+    "rootCap": 134217728,
+    "ramInitial": 939524096,
+    "ramLive": 402653184,
+    "ramCap": 536870912,
+    "memoryInitial": 3758096384,
+    "memoryLive": 2147483648,
+    "sampledGroupRSSCap": 805306368,
+    "mainSeconds": 600,
+    "finalSeconds": 30,
+    "absoluteSeconds": 660,
+    "goBuildSeconds": 210,
+    "negativeSeconds": 40,
+    "candidateSeconds": 100,
+    "justification": "Observed192 packages/13modules/noCgo, reused two exact read-only cache layers, two small changed target compilations. Cap RAM growth at512MiB plus384MiB live reserve. All native/Files gates remain unchanged."
+  },
+  "limitations": [
+    "bounded reducer component using actual native CRDT types; no real account/nativeCLI/auth/RPC/editor integration certification",
+    "two cache lower layers are exact owned paths; independent content qualification of whole merged cache is not claimed",
+    "system libraries and every Go runtime dependency are not claimed hermetically audited",
+    "all earlier failed receipts retained; unchanged accepted queue and migration/network cohorts not replayed"
+  ]
+}

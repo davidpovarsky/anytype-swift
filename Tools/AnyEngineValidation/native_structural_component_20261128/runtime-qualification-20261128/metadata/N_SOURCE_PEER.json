@@ -1,0 +1,104 @@
+{
+  "schema": "pinkha-n-structural-metadata-source-peer-v1",
+  "status": "CLEAR_SOURCE_ONLY_CONTROLLER_NOT_EXECUTED_BY_REVIEWER",
+  "repository": "davidpovarsky/anytype-swift",
+  "reviewer": "N network/Files",
+  "inputs": {
+    "controller": {
+      "gitBlob": "14bc922e949a5fa44c80b55ef6aa187e4e0302f8",
+      "bytes": 569645,
+      "sha256": "312fef7b1e57950550a79a4bcdfaf2b6f2f2a87e052751228544eb34353a5ad4"
+    },
+    "derivation": {
+      "gitBlob": "0f584d25ec181e96217bc03723d4173e5c209031",
+      "bytes": 12858,
+      "sha256": "756e261947cf9da79f4efb44058679e3e695fe9fcc65d080aaaf02ef47103998"
+    },
+    "actualDonor": {
+      "gitBlob": "5b12f4255e314364be6070b5463984c23c5288f5",
+      "bytes": 363766,
+      "sha256": "69b44e055e98609860ff0456ce7208f3454a8ec5f5c8af7f2da79554a4004d57"
+    },
+    "packet": {
+      "gitBlob": "2f26883fb81ab862d0c1fcd6c20942db019b6e32",
+      "bytes": 404641,
+      "sha256": "1bca07070f3eb7656db81f0ec99199450a192f84c0a1e9243f513de92197595a"
+    },
+    "wrapper": {
+      "gitBlob": "1dd179a7bbe70e8c6caff65382acf3b8d5f08de3",
+      "bytes": 17796,
+      "sha256": "7cd2cd56a0c72448c476128a09de87c7e7dd326589ce1f30ffc405a12ded99da"
+    },
+    "baseMap": {
+      "gitBlob": "1bb7c086f3d28a8e7c2aedee26656a2ba40b71b3",
+      "bytes": 369957,
+      "sha256": "3552d6f65350c1eba2e9763c7f9a9daa64ada0335f64020ad585fff4a0e286e4"
+    }
+  },
+  "wholeSourceAndLiteralChecks": {
+    "controllerAndDerivationWholeGitSHA1SHA256Bytes": true,
+    "all30075ExecutableBodyBytesRead": true,
+    "all22LiteralEditsIndependentlyAppliedAndReversed": true,
+    "wholeDonorExactAfterInverse": true,
+    "wrapperThreeLiteralEditsIndependentlyApplied": true,
+    "unchangedOwnedCommandHelper9527F9de": true,
+    "all750OriginalSDKRowsJoinWhole3552MapWithExactModes": true,
+    "originalSDKBytes": 6824536,
+    "originalGoToolRows3ExactDonor": true,
+    "fourWholeAddedSourceBodiesJoinDeclaredGitSHA256AndBytes": true,
+    "correctedV2ContractWholePin": true
+  },
+  "sourceAdditions": [
+    {
+      "path": "candidate/internal/structural/types.go",
+      "gitBlob": "3870b86e2a26699b715f3bc0b4c997ea3b41d700",
+      "bytes": 8796,
+      "sha256": "43fd61f1f36a72cb972281b12c95984a05b9f10b80518ce56c8213dc071d87a5"
+    },
+    {
+      "path": "candidate/internal/structural/decode.go",
+      "gitBlob": "6fc4c20d7c3259b619d70b4a5e03161568598840",
+      "bytes": 10394,
+      "sha256": "dd44e020be71dead2243b882cb9d153329e8db0cf38633f05ba7878fda9fab82"
+    },
+    {
+      "path": "candidate/internal/structural/reduce.go",
+      "gitBlob": "19b21519d203754df4bf202485db6f7f3fb39819",
+      "bytes": 22640,
+      "sha256": "57d0d3c94aa95941f2bb7db53e04f5b85f408f4813c6a1e4c10b6db468302851"
+    },
+    {
+      "path": "candidate/internal/structural/reduce_test.go",
+      "gitBlob": "caaeea5ee787784f2e885dbdc00d95ef559a6537",
+      "bytes": 26656,
+      "sha256": "1808e2d077f044a9d198564306c4ae4bf4790f2afaf85eee1f7379642d8561a0"
+    }
+  ],
+  "correctedContract": {
+    "gitBlobSHA": "45c7283f1d4052abc1684df89287d10f4472d9b9",
+    "bytes": 17335,
+    "sha256": "c029175f54f406655852145a66171c9432e67e9c0cbb5ab2bd21533e7c9d3040"
+  },
+  "scopeChecks": [
+    "Fresh /var/lib/pinkha-w1-structural-component-20261128-metadata1 owns all new staged/output bytes. Canonical original SDK and DEV toolchain are read-only inputs; no original source replacement or native-map mutation is requested.",
+    "750 unique original SDK files are copied exactly, followed by only four absent internal/structural additions. Exact original go.mod/go.sum remain in the copied SDK; no download or module-edit fallback is allowed.",
+    "The f9-owned child runs the fixed private read-only module-cache wrapper, then go list -deps -test -json ./internal/structural. Parent checks source/view identity, private mount flags, namespace separation, source metadata and normal positive process-group closure.",
+    "The observed real module target must have exactly types.go/decode.go/reduce.go plus reduce_test.go, with no target cgo, external-test or ignored extra source files. The future fifteen selectors are metadata only here; no test is executed.",
+    "Final audits require all753 original rows,754 staged source rows and5 controls; access-time exceptions remain the existing explicit tool/staged/control policy while original SDK source metadata is strict.",
+    "Bounded ROOT namespace64MiB includes final-reserve accounting; initial ROOT1GiB+64MiB/live1GiB, memory2GiB/live1GiB, sampled groupRSS512MiB, main90/final30/absolute150 remain a distinct data-only metadata profile. No original native or Files admission guard changes.",
+    "Primary result stays provisional. Successful classification additionally requires exact retained terminal candidate, qualified stdout, normal f9 exit and final source/namespace/resource checks. Failure paths preserve outputs with no retry or cleanup."
+  ],
+  "limitations": [
+    "This review does not execute, import or parse the Python controller, invoke Go, touch Oracle, read accounts, mount anything or spend cloud quota.",
+    "This metadata profile discovers the actual dependency graph. It does not establish the later complete dependency source closure, compile/link acceptance, fifteen-test acceptance or native structural integration.",
+    "The read-only mount claim is specific to the admitted GOMODCACHE view, not a general filesystem sandbox.",
+    "The source review reuses the actual donor's owner/lifecycle architecture and closes the exact new delta; it is not new empirical qualification of every inherited failure path.",
+    "Root's separate AST observation and any future actual metadata receipt are independently attributed; the reviewer has not promoted them to test/native acceptance."
+  ],
+  "diagnostics": {
+    "oneDisplayCallIncludedOversizedEmbeddedBase64AndWasTruncated": true,
+    "wholeSourceRemainedInV8AndWasIndependentlyHashJoined": true,
+    "noSourceOrExecutionEffectFromDisplay": true
+  },
+  "concreteBlockers": []
+}

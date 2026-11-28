@@ -1,0 +1,198 @@
+{
+  "schema": "pinkha-root-structural-go-metadata-controller-derivation-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_NOT_EXECUTED",
+  "purpose": "Get actual Go dependency metadata for corrected structural v2 against complete original SDK source; not a test or native run.",
+  "originalController": {
+    "gitBlob": "5b12f4255e314364be6070b5463984c23c5288f5",
+    "bytes": 363766,
+    "sha256": "69b44e055e98609860ff0456ce7208f3454a8ec5f5c8af7f2da79554a4004d57"
+  },
+  "derived": [
+    {
+      "label": "wrapper",
+      "sha": "1dd179a7bbe70e8c6caff65382acf3b8d5f08de3",
+      "bytes": 17796,
+      "sha256": "7cd2cd56a0c72448c476128a09de87c7e7dd326589ce1f30ffc405a12ded99da"
+    },
+    {
+      "label": "packet",
+      "sha": "2f26883fb81ab862d0c1fcd6c20942db019b6e32",
+      "bytes": 404641,
+      "sha256": "1bca07070f3eb7656db81f0ec99199450a192f84c0a1e9243f513de92197595a"
+    },
+    {
+      "label": "controller",
+      "sha": "14bc922e949a5fa44c80b55ef6aa187e4e0302f8",
+      "bytes": 569645,
+      "sha256": "312fef7b1e57950550a79a4bcdfaf2b6f2f2a87e052751228544eb34353a5ad4"
+    }
+  ],
+  "exactLiteralEdits": [
+    {
+      "index": 0,
+      "payloadEdit": true,
+      "beforeBytes": 337169,
+      "beforeSHA": "85bc630bbdfa234388bdf4be67b7a6f88d3c29575a847e791d6df3a3d73a24f0",
+      "afterBytes": 539569,
+      "afterSHA": "807572a93c6a872b5de146f8fc3dad58b1e4dd147e9ca02c0a6dd92312ae1a96"
+    },
+    {
+      "index": 1,
+      "payloadEdit": true,
+      "beforeBytes": 77,
+      "beforeSHA": "9e2b4e30701472541c562d51f780d8e7c443ef95dcb01b5d80d95f906e9c9faa",
+      "afterBytes": 77,
+      "afterSHA": "79d5ed12fd9a06089097c67e462c77ba8bd646375cfc45fc7f5c45caeaf6f5ce"
+    },
+    {
+      "index": 2,
+      "before": "ROOT=Path(\"/mnt/development/projects/evidence/pinkha-w1-files-queue-component-20261128-metadata1\")",
+      "after": "ROOT=Path(\"/var/lib/pinkha-w1-structural-component-20261128-metadata1\")"
+    },
+    {
+      "index": 3,
+      "before": "ROOT_RESERVE=1073741824\nDEV_INITIAL=805306368\nDEV_RESERVE=536870912\nMEM_INITIAL=3221225472\nMEM_RESERVE=1073741824\nNAMESPACE_LIMIT=33554432",
+      "after": "ROOT_RESERVE=1073741824\nROOT_INITIAL=1140850688\nMEM_INITIAL=2147483648\nMEM_RESERVE=1073741824\nNAMESPACE_LIMIT=67108864"
+    },
+    {
+      "index": 4,
+      "before": "MAIN_SECONDS=75\nFINAL_SECONDS=15\nABSOLUTE_SECONDS=110",
+      "after": "MAIN_SECONDS=90\nFINAL_SECONDS=30\nABSOLUTE_SECONDS=150"
+    },
+    {
+      "index": 5,
+      "before": "\"schema\":\"pinkha-files-queue-dependency-metadata-observation-v3\"",
+      "after": "\"schema\":\"pinkha-structural-dependency-metadata-observation-v1\""
+    },
+    {
+      "index": 6,
+      "before": " check_time();path=Path(path)\n fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC)",
+      "after": " check_time();path=Path(path)\n need(path.is_absolute() and path.resolve(strict=True)==path,\"physical canonical input path\")\n fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC)"
+    },
+    {
+      "index": 7,
+      "before": " need(r[\"rootFreeBytes\"]>=ROOT_RESERVE,\"ROOT reserve\")\n need(r[\"developmentFreeBytes\"]>=(DEV_INITIAL if initial else DEV_RESERVE),\"DEV reserve\")",
+      "after": " need(r[\"rootFreeBytes\"]>=(ROOT_INITIAL if initial else ROOT_RESERVE),\"ROOT metadata reserve plus bounded new output\")\n # This separate metadata component writes only its fresh ROOT namespace.\n # DEV is observed but never charged; all original native/Files gates remain unchanged."
+    },
+    {
+      "index": 8,
+      "before": "item.get(\"schema\")==\"pinkha-queue-metadata-readonly-module-view-v1\"",
+      "after": "item.get(\"schema\")==\"pinkha-structural-metadata-readonly-module-view-v1\""
+    },
+    {
+      "index": 9,
+      "before": "expected_argv=[packet[\"goRoot\"]+\"/bin/go\",\"list\",\"-deps\",\"-test\",\"-json\",\"queue.go\",\"queue_test.go\",\"queue_retry_generation_test.go\"]",
+      "after": "expected_argv=[packet[\"goRoot\"]+\"/bin/go\",\"list\",\"-deps\",\"-test\",\"-json\",\"./internal/structural\"]"
+    },
+    {
+      "index": 10,
+      "before": " need(packet[\"schema\"]==\"pinkha-files-queue-dependency-metadata-inputs-v2\" and len(packet[\"files\"])==10 and len(packet[\"originals\"])==5,\"closed metadata packet\")",
+      "after": " need(packet[\"schema\"]==\"pinkha-structural-dependency-metadata-inputs-v1\" and len(packet[\"files\"])==4 and len(packet[\"originals\"])==753,\"closed structural metadata packet\")\n sdk_rows=[r for r in packet[\"originals\"] if \"relativePath\" in r]\n need(len(sdk_rows)==750 and sum(r[\"bytes\"] for r in sdk_rows)==6824536,\"complete750 original SDK slice\")\n need(len({r[\"relativePath\"] for r in sdk_rows})==750,\"unique original SDK paths\")\n sdk_root=Path(packet[\"sdkRoot\"])\n need(sdk_root.is_absolute() and sdk_root.resolve(strict=True)==sdk_root,\"physical original SDK root\")\n for r in sdk_rows:\n  relative=Path(r[\"relativePath\"])\n  need(not relative.is_absolute() and all(p not in (\"\",\".\",\"..\") for p in relative.parts) and str(sdk_root/relative)==r[\"path\"],\"closed original SDK source path\")\n  need(not r[\"relativePath\"].startswith(\"internal/structural/\"),\"structural addition absent original map\")\n source_contract=packet[\"sourceContract\"];contract_raw=source_contract[\"raw\"].encode(\"utf-8\")\n need(len(contract_raw)==source_contract[\"bytes\"] and hashlib.sha256(contract_raw).hexdigest()==source_contract[\"sha256\"],\"exact corrected structural contract\")"
+    },
+    {
+      "index": 11,
+      "before": " need(s.st_size<=524288,\"controller source size\")",
+      "after": " need(s.st_size<=1048576,\"controller source size\")"
+    },
+    {
+      "index": 12,
+      "before": "  observation,_=file_read(row[\"path\"],row[\"bytes\"],row[\"sha256\"])\n  originals.append((row,observation))",
+      "after": "  observation,_=file_read(row[\"path\"],row[\"bytes\"],row[\"sha256\"])\n  if \"mode\" in row:need(stat.S_IMODE(observation[\"identity\"][2])==row[\"mode\"],\"original SDK file mode\")\n  originals.append((row,observation))"
+    },
+    {
+      "index": 13,
+      "before": " for name in [\"baseline\",\"candidate\",\"cache\",\"work\",\"commands\",\"module-cache-view\"]:private_directory(ROOT/name)",
+      "after": " for name in [\"candidate\",\"cache\",\"work\",\"commands\",\"module-cache-view\"]:private_directory(ROOT/name)\n source_directories={\"candidate/internal\",\"candidate/internal/structural\"}\n for row in sdk_rows:\n  parent=Path(\"candidate\")/Path(row[\"relativePath\"]).parent\n  while parent!=Path(\"candidate\"):\n   source_directories.add(str(parent));parent=parent.parent\n need(len(source_directories)<=512,\"bounded exact SDK source directory set\")\n for name in sorted(source_directories,key=lambda p:(len(Path(p).parts),p)):private_directory(ROOT/name)"
+    },
+    {
+      "index": 14,
+      "before": " write_new(ROOT/\"controller.py\",self_bytes);write_new(ROOT/\"source-packet.json\",PACKET_RAW)\n for row in packet[\"files\"]:",
+      "after": " write_new(ROOT/\"controller.py\",self_bytes);write_new(ROOT/\"source-packet.json\",PACKET_RAW)\n original_by_path={row[\"path\"]:before for row,before in originals}\n for row in sdk_rows:\n  observation,raw=file_read(row[\"path\"],row[\"bytes\"],row[\"sha256\"],True)\n  need(observation==original_by_path[row[\"path\"]],\"original source identity unchanged during exact copy\")\n  staged_row={\"path\":\"candidate/\"+row[\"relativePath\"],\"bytes\":row[\"bytes\"],\"sha256\":row[\"sha256\"],\"sourcePath\":row[\"path\"]}\n  path=ROOT/staged_row[\"path\"];write_new(path,raw)\n  after,_=file_read(path,row[\"bytes\"],row[\"sha256\"]);staged.append((staged_row,after))\n result[\"originalSDKFilesCopied\"]=750\n result[\"originalSDKBytesCopied\"]=6824536\n for row in packet[\"files\"]:"
+    },
+    {
+      "index": 15,
+      "before": "relative=Path(row[\"path\"]);need(len(relative.parts)==2 and relative.parts[0] in {\"baseline\",\"candidate\"} and relative.parts[1] in {\"queue.go\",\"queue_test.go\",\"queue_retry_generation_test.go\",\"go.mod\",\"go.sum\"},\"closed staged path\")",
+      "after": "relative=Path(row[\"path\"]);need(len(relative.parts)==4 and relative.parts[:3]==(\"candidate\",\"internal\",\"structural\") and relative.parts[3] in {\"types.go\",\"decode.go\",\"reduce.go\",\"reduce_test.go\"},\"closed structural staged path\")"
+    },
+    {
+      "index": 16,
+      "before": "  controls.append(observation)\n exec(compile(helper,\"owned_commands.py\",\"exec\"),owner)",
+      "after": "  controls.append(observation)\n source_audit=save(ROOT/\"source-inputs-before.json\",{\"schema\":\"pinkha-structural-metadata-exact-source-audit-v1\",\"originals\":[before for row,before in originals],\"staged\":[before for row,before in staged],\"nativeSourceMap\":packet[\"sourceMap\"],\"correctedContract\":{k:v for k,v in packet[\"sourceContract\"].items() if k!=\"raw\"},\"selectedParents\":packet[\"selection\"][\"parents\"],\"allOtherSDKTestsUnselected\":True,\"compilationOrTestAcceptance\":False})\n observation,_=file_read(source_audit[\"path\"],source_audit[\"bytes\"],source_audit[\"sha256\"])\n controls.append(observation);result[\"sourceInputBefore\"]=observation\n exec(compile(helper,\"owned_commands.py\",\"exec\"),owner)"
+    },
+    {
+      "index": 17,
+      "before": "  if m:modules[(m.get(\"Path\"),m.get(\"Version\"))]=m\n summary=",
+      "after": "  if m:modules[(m.get(\"Path\"),m.get(\"Version\"))]=m\n target_import=\"github.com/anyproto/any-sync-sdk/internal/structural\"\n target=[p for p in packages if p.get(\"ImportPath\")==target_import and not p.get(\"ForTest\")]\n need(len(target)==1 and target[0].get(\"Dir\")==str(ROOT/\"candidate/internal/structural\"),\"exact real module target\")\n need(set(target[0].get(\"GoFiles\",[]))=={\"types.go\",\"decode.go\",\"reduce.go\"} and target[0].get(\"TestGoFiles\")==[\"reduce_test.go\"],\"exact3 production plus1 test target\")\n need(not target[0].get(\"XTestGoFiles\") and not target[0].get(\"CgoFiles\") and not target[0].get(\"IgnoredGoFiles\"),\"no extra target files\")\n summary="
+    },
+    {
+      "index": 18,
+      "before": "str(p.get(\"ImportPath\",\"\")).startswith(\"command-line-arguments\")",
+      "after": "str(p.get(\"ImportPath\",\"\")).startswith(\"github.com/anyproto/any-sync-sdk/\")"
+    },
+    {
+      "index": 19,
+      "before": "result[\"originalInputAuditQualified\"]=len(originals)==5",
+      "after": "result[\"originalInputAuditQualified\"]=len(originals)==753"
+    },
+    {
+      "index": 20,
+      "before": "result[\"stagedInputAuditQualified\"]=len(staged)==10",
+      "after": "result[\"stagedInputAuditQualified\"]=len(staged)==754"
+    },
+    {
+      "index": 21,
+      "before": "result[\"controlInputAuditQualified\"]=len(controls)==4",
+      "after": "result[\"controlInputAuditQualified\"]=len(controls)==5"
+    }
+  ],
+  "wrapperEdits": [
+    [
+      "ROOT = \"/mnt/development/projects/evidence/pinkha-w1-files-queue-component-20261128-metadata1\"",
+      "ROOT = \"/var/lib/pinkha-w1-structural-component-20261128-metadata1\""
+    ],
+    [
+      "ARGV = (GO, \"list\", \"-deps\", \"-test\", \"-json\",\n        \"queue.go\", \"queue_test.go\", \"queue_retry_generation_test.go\")",
+      "ARGV = (GO, \"list\", \"-deps\", \"-test\", \"-json\", \"./internal/structural\")"
+    ],
+    [
+      "\"pinkha-queue-metadata-readonly-module-view-v1\"",
+      "\"pinkha-structural-metadata-readonly-module-view-v1\""
+    ]
+  ],
+  "wholeForwardAndInverseChecked": true,
+  "sourceSelection": {
+    "originalSDKFiles": 750,
+    "originalSDKBytes": 6824536,
+    "newGoFiles": 4,
+    "newGoBytes": 68486,
+    "originalToolFiles": 3,
+    "target": "./internal/structural",
+    "testsExecuted": 0
+  },
+  "resourceProfile": {
+    "scope": "New data-only Go dependency metadata component, no account or native process",
+    "rootAdmission": 1140850688,
+    "rootLive": 1073741824,
+    "maximumNamespaceBytes": 67108864,
+    "noDevelopmentWrites": true,
+    "maximumGroupRSSBytes": 536870912,
+    "goListSeconds": 45,
+    "mainSeconds": 90,
+    "finalSeconds": 30,
+    "absoluteSeconds": 150
+  },
+  "scope": [
+    "Fresh private ROOT directory only; no DEV or original source writes",
+    "Unchanged f9 process group owner",
+    "Exact private read-only module bind, no nested mounts, parent namespace checked after closure",
+    "Go local1.27.4 with offline module fetching and exact original go.mod/go.sum",
+    "Whole original/copied/control source audit before and after",
+    "Preserve every failed output; no retry or cleanup in this controller"
+  ],
+  "notClaimed": [
+    "Transitive source closure before actual Go list",
+    "Compilation or selected15 test acceptance",
+    "Any native process/account/current authority/API activation",
+    "Reduction of native Files resource requirements"
+  ]
+}
