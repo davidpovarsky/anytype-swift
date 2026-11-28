@@ -57,13 +57,6 @@ def run(*args, cwd=None, input=None):
 def rejects(name, operation, message):
     guard()
     try:
-        initial_head = run('git','-C',str(ROOT),'rev-parse','HEAD')
-        assert not run('git','-C',str(ROOT),'status','--porcelain','--untracked-files=all')
-        pinned_paths = ['Tools/OriginalEditor/wave1_source.py',wave1_source.RELATIVE,
-                        'Tools/OriginalEditor/wave3_pasteboard_source.py',successor.SUCCESSOR_RELATIVE,
-                        'Tools/OriginalEditor/native_files_source.py','Tools/OriginalEditor/framework_profile.json',
-                        'Tools/OriginalEditor/Wave3/run_source_integrity_controls.py']
-        source_hashes = {name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in pinned_paths}
         operation()
     except ValueError as error:
         assert message in str(error), (name,str(error))
@@ -87,6 +80,13 @@ def main():
               'status':'RUNNING','started':datetime.datetime.now(datetime.timezone.utc).isoformat(),
               'compilerRuns':0,'nativeRuns':0,'sdkAcceptanceGranted':False}
     try:
+        initial_head = run('git','-C',str(ROOT),'rev-parse','HEAD')
+        assert not run('git','-C',str(ROOT),'status','--porcelain','--untracked-files=all')
+        pinned_paths = ['Tools/OriginalEditor/wave1_source.py',wave1_source.RELATIVE,
+                        'Tools/OriginalEditor/wave3_pasteboard_source.py',successor.SUCCESSOR_RELATIVE,
+                        'Tools/OriginalEditor/native_files_source.py','Tools/OriginalEditor/framework_profile.json',
+                        'Tools/OriginalEditor/Wave3/run_source_integrity_controls.py']
+        source_hashes = {name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in pinned_paths}
         profile = json.loads((ROOT/'Tools/OriginalEditor/framework_profile.json').read_text())
         wave1_binding = profile['wave1_product_source_adoption']
         binding = profile['wave3_pasteboard_source_adoption']
