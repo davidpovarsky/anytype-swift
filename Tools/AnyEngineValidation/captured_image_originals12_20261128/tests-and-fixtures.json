@@ -1,0 +1,111 @@
+{
+  "schema": "pinkha-captured-image-projection-controls-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_NOT_COMPILED_NOT_RUN",
+  "testSource": {
+    "path": "Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeCapturedImageProjectionTests.swift",
+    "gitBlobSHA": "1cb1167ad187e9fe009c24474d1d51628231457d",
+    "bytes": 63164,
+    "sha256": "f75d94e4bc5168114bcba667ac6183f8471426bbc471636d86af46d33036147f"
+  },
+  "selectedMethods": [
+    "NativeCapturedImageProjectionTests.testOriginalPathWinsOverLargestRenditionAndHeadSummary",
+    "NativeCapturedImageProjectionTests.testHeadAndCaptureOrdersJoinByPathAndPropertyRepeatsRemainOrdered",
+    "NativeCapturedImageProjectionTests.testEqualResizePayloadContentAndEncryptionValuesAreAllowedAcrossDistinctPaths",
+    "NativeCapturedImageProjectionTests.testVariantCensusOriginalFlagAndSourceMetadataCannotBeInvented",
+    "NativeCapturedImageProjectionTests.testParallelMetadataMillsWidthsAndPathKeysMustCorrespondExactly",
+    "NativeCapturedImageProjectionTests.testSelfIconAndActualRawFileBlockIndexAreRequired",
+    "NativeCapturedImageProjectionTests.testUnknownImageShapeFallbackAndSharedDocumentOwnershipStayRefused",
+    "NativeCapturedImageProjectionTests.testGenericIntentsStayUnchangedWhenImageRenditionsAreAdded",
+    "NativeCapturedImageProjectionTests.testImageTargetTypeRestrictionIsNotPromotedByOriginalPayloadSupport",
+    "NativeCapturedImageProjectionTests.testOptionsAndPositiveWidthsAreBoundObservationsNotDecodedMetadata",
+    "NativeCapturedImageProjectionTests.testCompleteSyntheticBundlePreservesAllRenditionsAndOneOriginalItem",
+    "NativeCapturedImageProjectionTests.testColdArchiveReconstructsAllImageBytesAndStillRejectsMissingSelfIcon"
+  ],
+  "selectedCount": 12,
+  "scope": {
+    "detachedMethods": 10,
+    "syntheticPublicBundleArchiveMethods": 2,
+    "retainedOriginalPrivateInputs": 0,
+    "actualImageCapture": 0,
+    "nativeDestinationEffects": 0,
+    "sourceOrLeaseAuthority": 0
+  },
+  "production": {
+    "helper": {
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartNativeCapturedImageProjection.swift",
+      "gitBlobSHA": "55f4f3b84d258bea12c2d66d1dbb5683a097da7e",
+      "bytes": 18174,
+      "sha256": "61ab82a11986300b3d31c26677108651a9f4477b7e60a0da7b34ca0a7b3030de"
+    },
+    "filePlan": {
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartNativeCapturedFilePlan.swift",
+      "gitBlobSHA": "b246a82d3b26d0060944204cb8aeb4e82b5f9fc1",
+      "bytes": 36658,
+      "sha256": "375092ff772010aeffb638a02c0ecce18d92497a8b86c442019d3e2030b92ea0"
+    },
+    "proof": {
+      "gitBlobSHA": "b326a576b4ccd1e50fed7634ae50c9ccd94e77df",
+      "bytes": 10277,
+      "sha256": "e409cfd2b4fe53e91d3f76f6aa203cd17d00d8b2776584de08d013d3f0564fa9"
+    }
+  },
+  "genericFixture": {
+    "sourceGitBlobSHA": "9a0823bccc115795e3006baa8f16451a73fb0471",
+    "sourceBytes": 30532,
+    "blockBytes": 16882,
+    "blockSHA256": "a433dc24b978f834553592a9d67379249d6f7e606637162f345183cbb888f846",
+    "wholeUnchanged": true,
+    "oldEightMethodsSelected": false
+  },
+  "publicBundleFixture": {
+    "sourceGitBlobSHA": "8a02b19051ce32cad1fa355fb19b94bff0039019",
+    "beforeBytes": 9682,
+    "beforeSHA256": "2cd6171ed45e574378baa8ba59da94bfa18a865b9ad2fbaeecb9bddc4ed43422",
+    "afterBytes": 10112,
+    "afterSHA256": "c53b0457735f9d37ab78a9d2ae0b97b98d63a8d4299b09ceb40c022815a3e445",
+    "literalEdits": [
+      {
+        "before": "private struct CapturedFileBundleFixture {",
+        "after": "private struct CapturedImageBundleFixture {"
+      },
+      {
+        "before": "    init(raw: FilePlanFixture, references supplied: [AnyJSON]? = nil) throws {",
+        "after": "    init(raw: ImagePlanFixture, references supplied: [AnyJSON]? = nil) throws {"
+      },
+      {
+        "before": "        let records = raw.definitions + raw.owners + raw.heads",
+        "after": "        let records = raw.base.definitions + raw.base.owners + raw.base.heads"
+      },
+      {
+        "before": "        for variant in raw.variants {\n            let payload = Data(repeating: 0x41, count: variant.payloadBytes)\n            let metadata = Data(\"synthetic-native-metadata\".utf8)\n            guard AnyContentDigest.sha256(payload) == variant.payloadSHA256,\n                  AnyContentDigest.sha256(metadata) == variant.metadataSHA256 else {\n                throw FilePlanFixture.FixtureError.invalid\n            }\n            members[variant.payloadPath] = payload; members[variant.metadataPath] = metadata\n            payloadBytes += payload.count; metadataBytes += metadata.count\n            files.append(.object([\"FileID\": .string(variant.fileID), \"Variants\": .array([variant.raw])]))\n        }",
+        "after": "        let grouped = Dictionary(grouping: raw.base.variants, by: \\.fileID)\n        for fileID in grouped.keys.sorted() {\n            let variants = try XCTUnwrap(grouped[fileID]).sorted { $0.path < $1.path }\n            for variant in variants {\n                let byte: UInt8 = variant.path == \"/0/exif/\" ? 0x7b :\n                    raw.equalResizePayloads ? 0x50 : UInt8(variant.payloadBytes)\n                let payload = Data(repeating: byte, count: variant.payloadBytes)\n                let metadata = Data((\"opaque-synthetic-fileinfo:\" + variant.path).utf8)\n                guard AnyContentDigest.sha256(payload) == variant.payloadSHA256,\n                      AnyContentDigest.sha256(metadata) == variant.metadataSHA256 else {\n                    throw FilePlanFixture.FixtureError.invalid\n                }\n                members[variant.payloadPath] = payload; members[variant.metadataPath] = metadata\n                payloadBytes += payload.count; metadataBytes += metadata.count\n            }\n            files.append(.object([\"FileID\": .string(fileID), \"Variants\": .array(variants.map(\\.raw))]))\n        }"
+      },
+      {
+        "before": "        let references = try supplied ?? raw.nativeReferenceRows()",
+        "after": "        let references = try supplied ?? raw.references()"
+      }
+    ],
+    "wholeForwardInverse": true
+  },
+  "unchangedPageConstructor": {
+    "sourceGitBlobSHA": "8a02b19051ce32cad1fa355fb19b94bff0039019",
+    "bytes": 4747,
+    "sha256": "85c194b7eb88f5f742548182e2b32742d4e10548f0122e52fa263dcc4725aa4a",
+    "wholeUnchanged": true,
+    "oldFiveMethodsSelected": false
+  },
+  "newFixtureScope": "Explicit synthetic descriptors, PB identities, native receipt claims, arbitrary bounded payload bytes and metadata. Constructor fields/raw indices/role correspondences follow pinned source; no bytes are represented as a real native image or decoder result.",
+  "constructorJoins": [
+    "Original SourceRecord decoder and Catalog agree on native Type=528, relation=521, file head=533 and owner=16.",
+    "Image type key image/layout8 matches current helper; raw generated file block type2 and iconImage self row are explicit.",
+    "Default JPEG fixture separates original64B/1200 width from larger rendition128B/1920 and head summary; it does not select original by size.",
+    "PNG alias fixture holds three resize payload/hash/content values and all path encryption-key values equal while paths remain unique.",
+    "Copied current Page constructor corrects canonical name/description and Page/header restrictions; image head name relation link is separately updated to the same canonical format.",
+    "Public bundle groups four variants into one FileID, counts all payload/metadata bytes, and uses complete source-head/witness/member rows.",
+    "Archive constructor/restorer use the same v2 captured evidence; no RecoveredDefinitions or fake historical recovery is created.",
+    "Opaque options/widths have one explicit retained-observation control and no protobuf equality assertion.",
+    "XCTest throwing autoclosure arguments carry explicit try; old source helpers are not reexecuted here."
+  ],
+  "originalV1Obligation": "The original zero-file v1 archive/plan regression remains a separate mandatory retained obligation in the frozen captured-file13 source. This image12 cohort reads no original private bytes and does not claim that runtime regression.",
+  "futureExecution": "A fresh complete graph and actual runner admission are required. All12 selected methods must start/pass with zero skips; no compiler/native permission or runtime acceptance is granted by this source packet."
+}

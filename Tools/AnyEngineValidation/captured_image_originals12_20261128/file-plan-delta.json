@@ -1,0 +1,135 @@
+{
+  "schema": "pinkha-captured-image-projection-source-delta-v1",
+  "status": "SOURCE_DRAFT_NOT_PARSED_NOT_COMPILED_NOT_RUN",
+  "predecessor": {
+    "gitBlobSHA": "f0dda7ea6242a660b0762c036aa6ef79e47799f8",
+    "bytes": 34601,
+    "sha256": "95f73f2edbd5cca0750da499cb5a8028bfeb676228b6f0cac732f439542b2e78",
+    "sourceCommit": "9d3942980a799328dbb5580fac7540ec45f0aa9b"
+  },
+  "sourceRows": [
+    {
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartNativeCapturedImageProjection.swift",
+      "gitBlobSHA": "ff2b16221b8d8628873b9cdf8c3f6a0c54142d4e",
+      "bytes": 17890,
+      "sha256": "b8665b0797d829c39a03616e537aac9d1127bd61a4a3eb6d8e679f63fa14459f"
+    },
+    {
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartNativeCapturedFilePlan.swift",
+      "gitBlobSHA": "b246a82d3b26d0060944204cb8aeb4e82b5f9fc1",
+      "bytes": 36658,
+      "sha256": "375092ff772010aeffb638a02c0ecce18d92497a8b86c442019d3e2030b92ea0"
+    }
+  ],
+  "contract": {
+    "gitBlobSHA": "9e730846ff0375767f791e01a4c8aeee17019684",
+    "bytes": 13006,
+    "sha256": "3963117e871b582d214ee8b3b750458ec4bbf5190e033e3ee77aa88337d0bab9"
+  },
+  "literalEdits": [
+    {
+      "before": "        var variantByID: [Data: Variant] = [:], payloadNames = Set<String>(), total = 0\n        for variant in variants {\n            try Self.validate(variant)\n            guard variantByID.updateValue(variant, forKey: Data(variant.fileID.utf8)) == nil,\n                  payloadNames.insert(variant.fileID).inserted else {\n                throw AnyHeartNativeCapturedFilePlanError.invalidVariant(variant.fileID)\n            }\n            guard variant.payloadBytes <= AnyHeartNativePreservationArchive.maximumBytes - total else {\n                throw AnyHeartNativeCapturedFilePlanError.limit\n            }\n            total += variant.payloadBytes\n        }",
+      "after": "        var grouped: [Data: [Variant]] = [:], payloadNames = Set<String>(), total = 0\n        for variant in variants {\n            try Self.validateVariantMetadata(variant,\n                expectedPath: variant.path, expectedOriginal: variant.original)\n            let key = Data(variant.fileID.utf8)\n            if grouped[key] == nil {\n                guard payloadNames.insert(variant.fileID).inserted else {\n                    throw AnyHeartNativeCapturedFilePlanError.invalidVariant(variant.fileID)\n                }\n            }\n            grouped[key, default: []].append(variant)\n            guard variant.payloadBytes <= AnyHeartNativePreservationArchive.maximumBytes - total else {\n                throw AnyHeartNativeCapturedFilePlanError.limit\n            }\n            total += variant.payloadBytes\n        }\n        var variantByID: [Data: Variant] = [:], imageGroups: [Data: [Variant]] = [:]\n        for (key, rows) in grouped {\n            if rows.count == 1 {\n                try Self.validateVariantMetadata(rows[0])\n                variantByID[key] = rows[0]\n            } else {\n                variantByID[key] = try AnyHeartNativeCapturedImageProjection.variants(rows)\n                imageGroups[key] = rows\n            }\n        }",
+      "reason": "Group each root's complete variants while preserving one /0/ generic validation and the aggregate byte bound."
+    },
+    {
+      "before": "            let dependencies = try Self.validateHead(snapshot, variant: variant, catalog: catalog)",
+      "after": "            let dependencies: [String]\n            if let imageVariants = imageGroups[Data(payload.utf8)] {\n                dependencies = try AnyHeartNativeCapturedImageProjection.head(snapshot,\n                    variants: imageVariants, catalog: catalog)\n            } else {\n                dependencies = try Self.validateHead(snapshot, variant: variant, catalog: catalog)\n            }",
+      "reason": "Select exact image head projection only after four-variant admission."
+    },
+    {
+      "before": "            expected.append(.init(owner: snapshot.sourceObjectID, field: \"fileInfo.fileId\",\n                target: snapshot.sourceObjectID, payload: payload))",
+      "after": "            expected.append(.init(owner: snapshot.sourceObjectID, field: \"fileInfo.fileId\",\n                target: snapshot.sourceObjectID, payload: payload))\n            if imageGroups[Data(payload.utf8)] != nil {\n                expected.append(.init(owner: snapshot.sourceObjectID, field: \"details.iconImage[0]\",\n                    target: snapshot.sourceObjectID, payload: payload))\n            }",
+      "reason": "Require the native generated image self-icon detail reference."
+    },
+    {
+      "before": "        guard heads.count == variants.count else { throw AnyHeartNativeCapturedFilePlanError.incompleteReferences }",
+      "after": "        guard heads.count == grouped.count else { throw AnyHeartNativeCapturedFilePlanError.incompleteReferences }",
+      "reason": "Every variant root must have exactly one admitted head; four renditions do not imply four heads."
+    },
+    {
+      "before": "                Self.contract, sourceSpaceID, captureManifestSHA256, head.sourceObjectID,\n                payload, variant.path, owner.snapshot.sourceObjectID,",
+      "after": "                imageGroups[Data(payload.utf8)] == nil ? Self.contract : AnyHeartNativeCapturedImageProjection.contract,\n                sourceSpaceID, captureManifestSHA256, head.sourceObjectID,\n                payload, variant.path, owner.snapshot.sourceObjectID,",
+      "reason": "Give image-original file intents an explicit image contract while generic identity bytes stay unchanged."
+    },
+    {
+      "before": "        let material: AnyJSON = .object([",
+      "after": "        var material: AnyJSON = .object([",
+      "reason": "Permit the image-only closed material extension."
+    },
+    {
+      "before": "        self.sourceAccountID = sourceAccountID; self.sourceSpaceID = sourceSpaceID",
+      "after": "        if !imageGroups.isEmpty {\n            let retained = imageGroups.values.flatMap { $0 }.sorted {\n                if !Self.same($0.fileID, $1.fileID) { return Self.less($0.fileID, $1.fileID) }\n                return Self.less($0.path, $1.path)\n            }\n            var fields = material.object!\n            fields[\"imageProjection\"] = .object([\n                \"contract\": .string(AnyHeartNativeCapturedImageProjection.contract),\n                \"retainedVariants\": .array(retained.map {\n                    .object([\"sourcePayloadID\": .string($0.fileID), \"variant\": $0.raw])\n                }),\n            ])\n            material = .object(fields)\n        }\n        self.sourceAccountID = sourceAccountID; self.sourceSpaceID = sourceSpaceID",
+      "reason": "Commit every image rendition identity without adding any field to generic/zero-image material."
+    },
+    {
+      "before": "    private static func validate(_ variant: Variant) throws {",
+      "after": "    static func validateVariantMetadata(_ variant: Variant, expectedPath: String = \"/0/\",\n                                        expectedOriginal: Bool = true) throws {",
+      "reason": "Reuse the existing exact variant byte/member checks for the finite image paths."
+    },
+    {
+      "before": "              same(variant.path, \"/0/\"), variant.original,",
+      "after": "              same(variant.path, expectedPath), variant.original == expectedOriginal,",
+      "reason": "The caller still closes the allowed path/flag census; generic defaults remain /0/ and true."
+    },
+    {
+      "before": "\"MIME\": .string(variant.mime), \"NativeOriginalPath\": .bool(true),",
+      "after": "\"MIME\": .string(variant.mime), \"NativeOriginalPath\": .bool(expectedOriginal),",
+      "reason": "Preserve literal raw metadata correspondence for non-original retained variants."
+    }
+  ],
+  "forwardAndWholeInverse": true,
+  "unchangedBlocks": [
+    {
+      "name": "public bundle entry",
+      "bytes": 1815,
+      "sha256": "01f5c8478685fe219035a63dbe73990e4c189de1289bc8748a7630bda4078db2",
+      "wholeEqual": true
+    },
+    {
+      "name": "require and current value",
+      "bytes": 1459,
+      "sha256": "c66f122b9ba81eb773927cd6019874f55b4451d6451a892339f2921ebe649a16",
+      "wholeEqual": true
+    },
+    {
+      "name": "generic head and helpers",
+      "bytes": 13258,
+      "sha256": "1f4552227f8d40181642f34dbaa3a15f63bf38b33191cc043104a44eae8d256e",
+      "wholeEqual": true
+    }
+  ],
+  "helperDerivation": "Closed image fields/template derive from exact native 8ac constructors. Shared generic head logic is retained untouched; the new helper does not use a destination client, source session, lease, journal or mutable storage.",
+  "supplementaryPrimary": {
+    "path": "evidence/relation-key-constant-read.json",
+    "gitBlobSHA": "667e6ff9b6c6faa633f6651d6d66dad9461beff3",
+    "bytes": 2940,
+    "sha256": "48f77f1e69dbab4e6c13e621d64ee3e728204442036a800e3c6a0e80be2e93c8"
+  },
+  "initialUnpublishedHelperSelfCorrections": [
+    {
+      "before": "expectedChildren.map({ Data($1.utf8) })",
+      "after": "expectedChildren.map({ Data($0.utf8) })",
+      "reason": "Self-review: single-argument map uses $0."
+    },
+    {
+      "before": "same(path, \"/0/exif/\") ? width == 0 : width > 0 else",
+      "after": "(same(path, \"/0/exif/\") ? width == 0 : width > 0) else",
+      "reason": "Make ternary guard grouping explicit."
+    },
+    {
+      "before": "case .integer: break",
+      "after": "case .integer(_): break",
+      "reason": "Make ignored associated value explicit."
+    }
+  ],
+  "genericMaterial": "No imageProjection field is emitted when no image group exists; generic sourceKey retains original contract and input ordering.",
+  "imageMaterial": "Additional closed imageProjection field binds all four exact raw variant declarations; only /0/original/ produces a prepared-file item, using existing unchanged producer/storage dispatch.",
+  "limitations": [
+    "Focused tests are in construction, not executed.",
+    "No current source graph or run grant.",
+    "No real nonempty image capture or native upload has been accepted.",
+    "Image Type restrictions and active Page/Bookmark precedence remain unchanged.",
+    "Published 135/13 remains immutable."
+  ]
+}

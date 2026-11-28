@@ -1,0 +1,213 @@
+{
+  "schema": "pinkha-e-image12-fixture-constructor-source-peer-v1",
+  "status": "SOURCE_CLEAR_IN_BOUNDED_FIXTURE_CONSTRUCTOR_COVERAGE_SCOPE",
+  "reviewer": "E /root/cutover",
+  "dateUTC": "2026-11-28",
+  "repository": "davidpovarsky/anytype-swift",
+  "inputs": {
+    "tests": {
+      "gitBlobSHA": "1cb1167ad187e9fe009c24474d1d51628231457d",
+      "bytes": 63164,
+      "sha256": "f75d94e4bc5168114bcba667ac6183f8471426bbc471636d86af46d33036147f"
+    },
+    "imageProjection": {
+      "gitBlobSHA": "55f4f3b84d258bea12c2d66d1dbb5683a097da7e",
+      "bytes": 18174,
+      "sha256": "61ab82a11986300b3d31c26677108651a9f4477b7e60a0da7b34ca0a7b3030de"
+    },
+    "filePlan": {
+      "gitBlobSHA": "b246a82d3b26d0060944204cb8aeb4e82b5f9fc1",
+      "bytes": 36658,
+      "sha256": "375092ff772010aeffb638a02c0ecce18d92497a8b86c442019d3e2030b92ea0"
+    },
+    "testProof": {
+      "gitBlobSHA": "dc62d2692e78ace6a4a940a477f8a0229e5357e3",
+      "bytes": 8406,
+      "sha256": "6698c23ec25e368c0fcd6ff7237365005fe047e23d7af3e5bb08751e97a92235"
+    },
+    "productionDelta": {
+      "gitBlobSHA": "b326a576b4ccd1e50fed7634ae50c9ccd94e77df",
+      "bytes": 10277,
+      "sha256": "e409cfd2b4fe53e91d3f76f6aa203cd17d00d8b2776584de08d013d3f0564fa9"
+    },
+    "graph": {
+      "gitBlobSHA": "04c27d22c7d0e8f7b7243be94b0fd4eee114dce2",
+      "bytes": 228887,
+      "sha256": "473878542f36a640b732aaca17c492572fa2c547796209dff50397646defe1cf"
+    },
+    "priorGenericTests": {
+      "gitBlobSHA": "9a0823bccc115795e3006baa8f16451a73fb0471",
+      "bytes": 30532,
+      "sha256": "1b554624e30628ff6756b23ebef06bc52ca92894a42435d5312d16415a86cf73"
+    },
+    "priorIntegrationTests": {
+      "gitBlobSHA": "8a02b19051ce32cad1fa355fb19b94bff0039019",
+      "bytes": 66525,
+      "sha256": "5c840036c455e4952e797c771816eb507d816fac68563d416f11f8145e6d444c"
+    }
+  },
+  "scope": {
+    "wholeBodiesRead": [
+      "Complete 63,164-byte image test file, including all twelve methods and all fixtures.",
+      "Complete 18,174-byte image projection helper and exact ten-splice FilePlan successor/inverse to the previously reviewed 34,601-byte generic FilePlan.",
+      "Complete SnapshotView and SpaceBundle constructor bodies, Catalog construction and issue/identity resolution, plus the held prior generic and integration fixture source."
+    ],
+    "specificConstructorSources": {
+      "snapshotView": {
+        "gitBlobSHA": "1f982529a3d058a536d66247a28956fd4829a152",
+        "bytes": 12396,
+        "sha256": "8128c8e00ff10f4904ea1bf1638741a0de1d68565b8a2e30f9a8b5c97ebfc0d0",
+        "path": "Modules/PinkhaAnyIntegration/Sources/PinkhaAnyIntegration/AnyHeartNativeSnapshotView.swift"
+      },
+      "spaceBundle": {
+        "gitBlobSHA": "cb510177ce69cc1cc5a50475d5c1eddbb91bf6ec",
+        "bytes": 23124,
+        "sha256": "9f7aa90550b3ab54cd86928a5c254b6f4af13762e14ce80fb62199f444879977",
+        "path": "Modules/PinkhaAnyIntegration/Sources/PinkhaAnyIntegration/AnyHeartNativeSpaceBundle.swift"
+      },
+      "definitionCatalog": {
+        "gitBlobSHA": "5977b6d5ed7ad32bb66aea734e7598f172d800ce",
+        "bytes": 23399,
+        "sha256": "437131d2f7095af0a450e7c695aa9c9bed13ea290f576d49870c5224b60a3965",
+        "path": "Modules/PinkhaAnyIntegration/Sources/PinkhaAnyIntegration/AnyHeartNativeDefinitionCatalog.swift"
+      }
+    },
+    "priorJoins": "The unchanged current Page, content, archive and source-preservation APIs retain the previously reviewed captured-file13 joins. This record does not repeat or replace Root's independent whole production/graph review.",
+    "separateRootReview": {
+      "gitBlobSHA": "f0fba4e096b10aabc92d67bbee671970ba6ce3ef",
+      "bytes": 5707,
+      "sha256": "651f1872f047bed355f258a9039328b73506c5ae16d4d1912bc740cc1b70f711"
+    },
+    "notClaimed": [
+      "No new complete current-App source equivalence.",
+      "No compiler, Swift parser, component test, native image capture, native decoder, upload, destination operation, account, lease or authority execution.",
+      "No new rendition/thumbnail-provider or functional destination Image Type capability."
+    ]
+  },
+  "literalChecks": {
+    "genericFixture": {
+      "wholeEqual": true,
+      "bytes": 16882,
+      "sha256": "a433dc24b978f834553592a9d67379249d6f7e606637162f345183cbb888f846",
+      "proofMatch": true,
+      "oldEightMethodsSelected": false
+    },
+    "publicBundleFixture": {
+      "forward": true,
+      "before": {
+        "bytes": 9682,
+        "sha256": "2cd6171ed45e574378baa8ba59da94bfa18a865b9ad2fbaeecb9bddc4ed43422"
+      },
+      "after": {
+        "bytes": 10112,
+        "sha256": "c53b0457735f9d37ab78a9d2ae0b97b98d63a8d4299b09ceb40c022815a3e445"
+      },
+      "beforeProof": true,
+      "afterProof": true,
+      "literalEdits": 5,
+      "meaning": "Only fixture name/input type, raw base record access, complete four-variant per-file grouping and reference function change. Whole forward and inverse exact."
+    },
+    "pageConstructor": {
+      "wholeEqual": true,
+      "bytes": 4747,
+      "sha256": "85c194b7eb88f5f742548182e2b32742d4e10548f0122e52fa263dcc4725aa4a",
+      "proofMatch": true,
+      "oldFiveMethodsSelected": false
+    },
+    "filePlan": {
+      "inverseBytes": 34601,
+      "inverseSHA256": "95f73f2edbd5cca0750da499cb5a8028bfeb676228b6f0cac732f439542b2e78",
+      "exactTenEdits": true
+    },
+    "selection": {
+      "methodCount": 12,
+      "declaredMethods": [
+        "NativeCapturedImageProjectionTests.testOriginalPathWinsOverLargestRenditionAndHeadSummary",
+        "NativeCapturedImageProjectionTests.testHeadAndCaptureOrdersJoinByPathAndPropertyRepeatsRemainOrdered",
+        "NativeCapturedImageProjectionTests.testEqualResizePayloadContentAndEncryptionValuesAreAllowedAcrossDistinctPaths",
+        "NativeCapturedImageProjectionTests.testVariantCensusOriginalFlagAndSourceMetadataCannotBeInvented",
+        "NativeCapturedImageProjectionTests.testParallelMetadataMillsWidthsAndPathKeysMustCorrespondExactly",
+        "NativeCapturedImageProjectionTests.testSelfIconAndActualRawFileBlockIndexAreRequired",
+        "NativeCapturedImageProjectionTests.testUnknownImageShapeFallbackAndSharedDocumentOwnershipStayRefused",
+        "NativeCapturedImageProjectionTests.testGenericIntentsStayUnchangedWhenImageRenditionsAreAdded",
+        "NativeCapturedImageProjectionTests.testImageTargetTypeRestrictionIsNotPromotedByOriginalPayloadSupport",
+        "NativeCapturedImageProjectionTests.testOptionsAndPositiveWidthsAreBoundObservationsNotDecodedMetadata",
+        "NativeCapturedImageProjectionTests.testCompleteSyntheticBundlePreservesAllRenditionsAndOneOriginalItem",
+        "NativeCapturedImageProjectionTests.testColdArchiveReconstructsAllImageBytesAndStillRejectsMissingSelfIcon"
+      ],
+      "sourceToTestProofExact": true,
+      "graphClassAndMethodExact": true,
+      "separatorDistinction": "Proof uses Class.method and graph runner selectors use Class/method; the exact class/method pairs and order join after this explicit formatting conversion."
+    },
+    "helperPinExtraction": "Block pins include their final newline. An initial no-final-newline extraction had the expected one-byte difference; the complete helper pins above independently match the exact proof. No source bytes changed."
+  },
+  "findings": [
+    {
+      "area": "Positive detached construction",
+      "conclusion": "The fixture's admitted ASCII scope, complete lowercase digest fields, native 521 relation / 528 Type / 533 file head / 16 Page roles, matching relation keys, null defaults, and unique definition identities satisfy the actual SnapshotView and Catalog constructors. Internal detached catalog construction is a fixture boundary, not capture authority."
+    },
+    {
+      "area": "Generated image head",
+      "conclusion": "The explicit image Type uses ot-image/layout8. The synthetic head has the supported generated root/header/title/featured/file/info/relation shape, type2 image file block, exact file head versus payload identity, valid parallel detail arrays, and per-path FileInfo keys. The positive original member is selected by /0/original/ and NativeOriginalPath, not head summary, maximum byte count, width, or array position."
+    },
+    {
+      "area": "Actual raw block-array index",
+      "conclusion": "SnapshotView preserves the original block array while computing depthFirstIDs separately. The index permutation control moves the file block in that raw array without changing hierarchy order. The expected reference derives from the actual array index. Missing self-icon, stale block index and the legacy reference flag are compared at the intended complete-reference boundary."
+    },
+    {
+      "area": "Equal-value aliases across paths",
+      "conclusion": "The PNG alias control keeps three resize payload/content/native-checksum values and all encryption-key values equal while four path identities remain distinct. Actual SpaceBundle uniqueness is by FileID and variant path, not by payload hash/content/key value. Metadata member names and payload member names remain path-bound and distinct. The projection joins by path and does not invent a uniqueness restriction on equal values."
+    },
+    {
+      "area": "Variant and parallel-array refusals",
+      "conclusion": "Missing, duplicate, extra or wrongly flagged variants and inconsistent source checksum/Exif MIME reach invalidVariant. IDs, mills, keys, widths and duplicate encryption-path cases reach their explicit unsupportedHead layers. SnapshotView's constructor checks do not preempt these cases by deeply interpreting FileInfo metadata."
+    },
+    {
+      "area": "Unknown shape and ownership refusals",
+      "conclusion": "The unknown head field, fallback indexing state, image kind, shared document ownership and unsupported WebP cases retain their typed boundaries. They do not become acceptance merely because payload bytes are available."
+    },
+    {
+      "area": "Schema and ordinary-file behavior",
+      "conclusion": "The mixed generic-file control preserves generic sourceKey, item, source reference and payload hash. The existing Image target-Type restriction remains native-file-type-restriction-not-qualified in DefinitionPlan; the pure original transfer plan does not grant Type enforcement or destination writes."
+    },
+    {
+      "area": "Opaque options and width scope",
+      "conclusion": "Changing a retained native options string and a positive resize width leaves the original transfer payload item/hash unchanged but changes the source view and plan content hash. This is a consistency/binding observation only. The fixture does not decode native FileInfo protobuf, compare decoded widths, prove image orientation, or represent arbitrary payload bytes as genuine JPEG/PNG."
+    },
+    {
+      "area": "Complete public synthetic Bundle",
+      "conclusion": "The two integration controls apply the exact previously reviewed current Page constructor, including canonical Name/description and Page/header restrictions, and separately update the image head's name relation link. The bundle groups all four variants under one FileID, supplies every payload and metadata member, and counts all bytes and native receipt rows consistently. SpaceBundle validates all declared members and inventory; no nonempty historical recovery object is fabricated."
+    },
+    {
+      "area": "Preservation and role ordering",
+      "conclusion": "The synthetic public preservation plan retains image head/schema and all rendition evidence while emitting one generic original-file transfer. Shared canonical name remains active for the Page. Owner creation precedes file transfer, which precedes property update; no editable file-head object is substituted. Complete source-head coverage is compared against the actual synthetic StoreContext census. permitsWholeSourceAdmission and allImportedTypesUsable remain false."
+    },
+    {
+      "area": "Cold archive reconstruction",
+      "conclusion": "The archive control reconstructs every verified member, exact archive bytes, and canonical plan/content hash through the same current captured-evidence APIs. Removing only the icon reference still gives a structurally valid outer bundle with a consistent reference count, then fails the preservation reference-completeness check as intended. No saved checkpoint, current lease, native receipt or completion is fabricated."
+    }
+  ],
+  "acceptance": {
+    "verdict": "No concrete source-level constructor, fixture or coverage blocker in the requested scope.",
+    "cohort": {
+      "detached": 10,
+      "syntheticPublicBundleArchive": 2,
+      "total": 12,
+      "oldGenericMethods": 0,
+      "oldIntegrationMethods": 0
+    },
+    "futureRun": "All twelve selected methods require a fresh complete graph/runner admission and actual starts/passes with zero skips. No test credit is conferred here.",
+    "originalV1": "The retained original zero-file v1 regression remains the separately mandatory captured-file13 obligation; image12 does not read original private inputs or claim that runtime regression."
+  },
+  "actions": {
+    "gitReadAndInMemorySourceComparison": true,
+    "newPeerBlobOnly": true,
+    "oracleRead": false,
+    "oracleWrite": false,
+    "sourceEdit": false,
+    "parse": false,
+    "compile": false,
+    "test": false,
+    "native": false
+  }
+}

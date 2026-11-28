@@ -155,17 +155,31 @@ public struct AnyHeartNativeCapturedFilePlan: Sendable {
                 throw AnyHeartNativeCapturedFilePlanError.sourceBinding
             }
         }
-        var variantByID: [Data: Variant] = [:], payloadNames = Set<String>(), total = 0
+        var grouped: [Data: [Variant]] = [:], payloadNames = Set<String>(), total = 0
         for variant in variants {
-            try Self.validate(variant)
-            guard variantByID.updateValue(variant, forKey: Data(variant.fileID.utf8)) == nil,
-                  payloadNames.insert(variant.fileID).inserted else {
-                throw AnyHeartNativeCapturedFilePlanError.invalidVariant(variant.fileID)
+            try Self.validateVariantMetadata(variant,
+                expectedPath: variant.path, expectedOriginal: variant.original)
+            let key = Data(variant.fileID.utf8)
+            if grouped[key] == nil {
+                guard payloadNames.insert(variant.fileID).inserted else {
+                    throw AnyHeartNativeCapturedFilePlanError.invalidVariant(variant.fileID)
+                }
             }
+            grouped[key, default: []].append(variant)
             guard variant.payloadBytes <= AnyHeartNativePreservationArchive.maximumBytes - total else {
                 throw AnyHeartNativeCapturedFilePlanError.limit
             }
             total += variant.payloadBytes
+        }
+        var variantByID: [Data: Variant] = [:], imageGroups: [Data: [Variant]] = [:]
+        for (key, rows) in grouped {
+            if rows.count == 1 {
+                try Self.validateVariantMetadata(rows[0])
+                variantByID[key] = rows[0]
+            } else {
+                variantByID[key] = try AnyHeartNativeCapturedImageProjection.variants(rows)
+                imageGroups[key] = rows
+            }
         }
         var heads: [Data: AnyHeartNativeSnapshotView] = [:], headPayloads: [Data: String] = [:]
         var schemaIDs = Set<Data>(), expected: [ReferenceRow] = []
@@ -182,7 +196,13 @@ public struct AnyHeartNativeCapturedFilePlan: Sendable {
                   let variant = variantByID[Data(payload.utf8)] else {
                 throw AnyHeartNativeCapturedFilePlanError.unsupportedHead(snapshot.sourceObjectID, "fileInfo")
             }
-            let dependencies = try Self.validateHead(snapshot, variant: variant, catalog: catalog)
+            let dependencies: [String]
+            if let imageVariants = imageGroups[Data(payload.utf8)] {
+                dependencies = try AnyHeartNativeCapturedImageProjection.head(snapshot,
+                    variants: imageVariants, catalog: catalog)
+            } else {
+                dependencies = try Self.validateHead(snapshot, variant: variant, catalog: catalog)
+            }
             guard headPayloads.updateValue(snapshot.sourceObjectID, forKey: Data(payload.utf8)) == nil else {
                 throw AnyHeartNativeCapturedFilePlanError.ambiguousOwner(payload)
             }
@@ -190,13 +210,17 @@ public struct AnyHeartNativeCapturedFilePlan: Sendable {
             schemaIDs.formUnion(dependencies.map { Data($0.utf8) })
             expected.append(.init(owner: snapshot.sourceObjectID, field: "fileInfo.fileId",
                 target: snapshot.sourceObjectID, payload: payload))
+            if imageGroups[Data(payload.utf8)] != nil {
+                expected.append(.init(owner: snapshot.sourceObjectID, field: "details.iconImage[0]",
+                    target: snapshot.sourceObjectID, payload: payload))
+            }
             guard let index = snapshot.blocks.firstIndex(where: { Self.same($0.id, "file") }) else {
                 throw AnyHeartNativeCapturedFilePlanError.unsupportedHead(snapshot.sourceObjectID, "file block")
             }
             expected.append(.init(owner: snapshot.sourceObjectID, field: "blocks[\(index)](file).file.targetObjectId",
                 target: snapshot.sourceObjectID, payload: payload))
         }
-        guard heads.count == variants.count else { throw AnyHeartNativeCapturedFilePlanError.incompleteReferences }
+        guard heads.count == grouped.count else { throw AnyHeartNativeCapturedFilePlanError.incompleteReferences }
         var uses: [Use] = [], referring: [Data: Set<Data>] = [:]
         for owner in owners.sorted(by: { Self.less($0.snapshot.sourceObjectID, $1.snapshot.sourceObjectID) }) {
             let snapshot = owner.snapshot
@@ -238,7 +262,8 @@ public struct AnyHeartNativeCapturedFilePlan: Sendable {
                 throw AnyHeartNativeCapturedFilePlanError.ambiguousOwner(head.sourceObjectID)
             }
             let sourceKey = "heart-captured-file:" + AnyContentDigest.sha256(AnyPreparedMigrationPlanBinding.material([
-                Self.contract, sourceSpaceID, captureManifestSHA256, head.sourceObjectID,
+                imageGroups[Data(payload.utf8)] == nil ? Self.contract : AnyHeartNativeCapturedImageProjection.contract,
+                sourceSpaceID, captureManifestSHA256, head.sourceObjectID,
                 payload, variant.path, owner.snapshot.sourceObjectID,
             ]))
             entries.append(.init(sourceHeadID: head.sourceObjectID, sourceHeadSnapshotSHA256: head.snapshotSHA256,
@@ -269,7 +294,7 @@ public struct AnyHeartNativeCapturedFilePlan: Sendable {
             throw AnyHeartNativeCapturedFilePlanError.incompleteReferences
         }
         let schema = schemaIDs.map { String(decoding: $0, as: UTF8.self) }.sorted(by: Self.less)
-        let material: AnyJSON = .object([
+        var material: AnyJSON = .object([
             "contract": .string(Self.contract), "sourceAccountID": .string(sourceAccountID),
             "sourceSpaceID": .string(sourceSpaceID), "captureManifestSHA256": .string(captureManifestSHA256),
             "sourceWitnessSHA256": .string(sourceWitnessSHA256), "catalogSHA256": .string(catalog.contentSHA256),
@@ -284,6 +309,20 @@ public struct AnyHeartNativeCapturedFilePlan: Sendable {
             ]) }),
             "fileSchemaObjectIDs": .array(schema.map(AnyJSON.string)), "references": .array(expectedRows),
         ])
+        if !imageGroups.isEmpty {
+            let retained = imageGroups.values.flatMap { $0 }.sorted {
+                if !Self.same($0.fileID, $1.fileID) { return Self.less($0.fileID, $1.fileID) }
+                return Self.less($0.path, $1.path)
+            }
+            var fields = material.object!
+            fields["imageProjection"] = .object([
+                "contract": .string(AnyHeartNativeCapturedImageProjection.contract),
+                "retainedVariants": .array(retained.map {
+                    .object(["sourcePayloadID": .string($0.fileID), "variant": $0.raw])
+                }),
+            ])
+            material = .object(fields)
+        }
         self.sourceAccountID = sourceAccountID; self.sourceSpaceID = sourceSpaceID
         self.captureManifestSHA256 = captureManifestSHA256; self.sourceWitnessSHA256 = sourceWitnessSHA256
         catalogSHA256 = catalog.contentSHA256; self.entries = entries; self.uses = uses
@@ -314,12 +353,13 @@ public struct AnyHeartNativeCapturedFilePlan: Sendable {
         })
     }
 
-    private static func validate(_ variant: Variant) throws {
+    static func validateVariantMetadata(_ variant: Variant, expectedPath: String = "/0/",
+                                        expectedOriginal: Bool = true) throws {
         let hash = AnyContentDigest.sha256(Data((variant.fileID + "\0" + variant.path).utf8))
         let expectedPayload = AnyContentDigest.sha256(Data(variant.fileID.utf8)) + "/" + hash + ".payload"
         let expectedMetadata = "metadata-" + hash + ".pb"
         guard identity(variant.fileID), identity(variant.contentID), identity(variant.metadataID),
-              same(variant.path, "/0/"), variant.original,
+              same(variant.path, expectedPath), variant.original == expectedOriginal,
               variant.name.utf8.count <= 1024, variant.mime.utf8.count <= 255,
               !variant.name.utf8.contains(0), !variant.mime.utf8.contains(0),
               variant.payloadBytes >= 0, variant.payloadBytes <= AnyHeartNativePreservationArchive.maximumBytes,
@@ -337,7 +377,7 @@ public struct AnyHeartNativeCapturedFilePlan: Sendable {
         }
         let expected: AnyJSON = .object([
             "Path": .string(variant.path), "ContentID": .string(variant.contentID), "MetadataID": .string(variant.metadataID),
-            "Name": .string(variant.name), "MIME": .string(variant.mime), "NativeOriginalPath": .bool(true),
+            "Name": .string(variant.name), "MIME": .string(variant.mime), "NativeOriginalPath": .bool(expectedOriginal),
             "NativeChecksum": variant.raw["NativeChecksum"]!, "SourceChecksum": variant.raw["SourceChecksum"]!,
             "UploadChecksumMatches": variant.raw["UploadChecksumMatches"]!,
             "Payload": .object(["Path": .string(expectedPayload), "SHA256": .string(variant.payloadSHA256),
