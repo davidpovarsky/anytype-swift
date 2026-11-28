@@ -1,0 +1,7 @@
+# Exact pasteboard source adoption
+
+The original source admission rejected the reviewed d609 source before compilation because its historical Wave 1 document admits product trees at 7e03. The sole later product change is the explicit empty PropertyListSerialization options argument in PasteboardHelper.swift. This adoption recognizes exactly that existing change, its direct parent, full before/after product trees, actual Git blobs and complete file bytes.
+
+The historical Wave 1 validator and document remain unchanged. The new downstream validator reuses its complete historical observation checks, with the current-tree comparison bound only to the independently verified d609 successor. The mechanical copy has a complete inverse recorded in SOURCE_PROVENANCE.json. The existing native-file source chain selects this explicit successor only when the committed profile names its fixed document digest. The original route without a successor continues to call the unchanged Wave 1 validator.
+
+No product source, resource, generated code, native middleware, SDK execution driver, authorization mechanism or runtime acceptance criterion changes here. Original full framework, binary consumer, English/Hebrew observations, ABI, source restoration and ownership checks remain required. The failed source-admission execution local-7aadd08b-dd85-42d0-980f-e52df87c04ca is retained separately; this source adoption grants no execution credit.

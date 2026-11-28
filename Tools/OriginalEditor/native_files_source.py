@@ -198,7 +198,14 @@ def observe(root, profile, historical_trees):
     focus_binding = profile.get("saved_body_focus_source_adoption")
     require(runtime_binding or not focus_binding, "Saved-body focus requires the original annotation runtime")
     from wave1_source import observe as observe_wave1, historical_bytes
-    wave1 = observe_wave1(root, profile.get("wave1_product_source_adoption"))
+    successor_binding = profile.get("wave3_pasteboard_source_adoption")
+    successor = None
+    if successor_binding is None:
+        wave1 = observe_wave1(root, profile.get("wave1_product_source_adoption"))
+    else:
+        from wave3_pasteboard_source import observe as observe_pasteboard_successor
+        wave1, successor = observe_pasteboard_successor(
+            root, profile.get("wave1_product_source_adoption"), successor_binding)
     runtime = (observe_current_runtime(root, runtime_binding, reviewed, focus_binding, wave1)
                if runtime_binding else None)
     current = runtime["reviewed_product_trees"] if runtime else reviewed
@@ -206,6 +213,10 @@ def observe(root, profile, historical_trees):
         require(current == wave1["base_product_trees"],
                 "Wave 1 continuation does not follow the admitted original product")
         current = wave1["reviewed_product_trees"]
+    if successor:
+        require(current == successor["base_product_trees"],
+                "Wave 3 pasteboard successor does not follow the admitted Wave 1 product")
+        current = successor["reviewed_product_trees"]
     require({key: git(root, "rev-parse", "HEAD:" + key) for key in products} == current,
             "Current product source differs from reviewed native-file facade")
     for row in rows:
@@ -226,7 +237,9 @@ def observe(root, profile, historical_trees):
             "changed_files": rows,
             "all_changed_paths": sorted(set(FILES)
                 | (set(runtime["all_changed_paths"]) if runtime else set())
-                | (set(wave1["all_changed_paths"]) if wave1 else set())),
+                | (set(wave1["all_changed_paths"]) if wave1 else set())
+                | (set(successor["all_changed_paths"]) if successor else set())),
             **({"wave1_product": wave1} if wave1 else {}),
+            **({"wave3_pasteboard_product": successor} if successor else {}),
             "native_acceptance_reused_by_this_document": False,
             "sdk_compiler_and_runtime_acceptance": "NOT_GRANTED_BY_SOURCE_OBSERVATION"}

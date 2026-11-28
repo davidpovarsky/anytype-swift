@@ -1,0 +1,60 @@
+{
+  "SDKProductSource": "d6090c03b9ac4e5760941e34f4c04478db4ae59f",
+  "historicalObserveCopy": {
+    "afterSHA256": "89f2b17b42390c236f0ad00873f39209746e9a58ffbe677c37c2982110636156",
+    "beforeSHA256": "c353a892541e27da6adab622d5636314cb6879a2140507f50b20c9668b6ea4b6",
+    "changesOnly": [
+      {
+        "after": "def _observe_wave1_after_exact_successor(",
+        "before": "def observe("
+      },
+      {
+        "after": "    require({p: git(root, \"rev-parse\", \"HEAD:\" + p) for p in PRODUCTS}\n            == {p: git(root, \"rev-parse\", SUCCESSOR_SOURCE + \":\" + p) for p in PRODUCTS},\n            \"Current product tree differs from the exact registered Wave 3 successor\")",
+        "before": "    require({p: git(root, \"rev-parse\", \"HEAD:\" + p) for p in PRODUCTS} == after,\n            \"Current product tree differs from the exact Wave 1 continuation\")"
+      }
+    ],
+    "wholeInverseExact": true
+  },
+  "immediateParent": "1be970356c655bcef3688ddf1d129d5029bbc533",
+  "nativeFilesSourceEdits": [
+    {
+      "after": "    successor_binding = profile.get(\"wave3_pasteboard_source_adoption\")\n    successor = None\n    if successor_binding is None:\n        wave1 = observe_wave1(root, profile.get(\"wave1_product_source_adoption\"))\n    else:\n        from wave3_pasteboard_source import observe as observe_pasteboard_successor\n        wave1, successor = observe_pasteboard_successor(\n            root, profile.get(\"wave1_product_source_adoption\"), successor_binding)\n",
+      "before": "    wave1 = observe_wave1(root, profile.get(\"wave1_product_source_adoption\"))\n"
+    },
+    {
+      "after": "        current = wave1[\"reviewed_product_trees\"]\n    if successor:\n        require(current == successor[\"base_product_trees\"],\n                \"Wave 3 pasteboard successor does not follow the admitted Wave 1 product\")\n        current = successor[\"reviewed_product_trees\"]\n",
+      "before": "        current = wave1[\"reviewed_product_trees\"]\n"
+    },
+    {
+      "after": "                | (set(wave1[\"all_changed_paths\"]) if wave1 else set())\n                | (set(successor[\"all_changed_paths\"]) if successor else set())),\n",
+      "before": "                | (set(wave1[\"all_changed_paths\"]) if wave1 else set())),\n"
+    },
+    {
+      "after": "            **({\"wave1_product\": wave1} if wave1 else {}),\n            **({\"wave3_pasteboard_product\": successor} if successor else {}),\n",
+      "before": "            **({\"wave1_product\": wave1} if wave1 else {}),\n"
+    }
+  ],
+  "nativeFilesWholeInverseExact": true,
+  "onlyProductDelta": {
+    "after_blob": "e7d115cd681318953bc669a436b72a730114f7ea",
+    "after_bytes": 6271,
+    "after_sha256": "0eee42f7036e43d74d82088b2bd21696dc3b248f4430e4c9dfc887bbbc1a60d9",
+    "before_blob": "995df1ccf9a3131919d89bb398bed38594cb47f8",
+    "before_bytes": 6258,
+    "before_sha256": "1edd18bf419c01fb88f72dcbca367e3417b2b8993394d1d0a3190dcb685b7eb0",
+    "path": "Anytype/Sources/ServiceLayer/Block/Pastboard/PasteboardHelper.swift",
+    "status": "M"
+  },
+  "originalFrameworkDriverAnd17GuardFilesModified": false,
+  "originalWave1Document": {
+    "modified": false,
+    "sha256": "1f62c61544863cec38562745c81061a9b923b3e0bdb3f1e1137fd9c8d108b534"
+  },
+  "originalWave1Validator": {
+    "modified": false,
+    "sha256": "eeeeca52f20a1bf57f019072bdad2b840c4bcd83a7b36f40324554e4b1c12f32"
+  },
+  "schema": "otzaria.exact-pasteboard-successor-source/1",
+  "sourceAdoptionDoesNotGrantRuntimeAcceptance": true,
+  "upstreamDevelop": "d857b23ea540be33d6faab4f7a7a1a260ab578c1"
+}
