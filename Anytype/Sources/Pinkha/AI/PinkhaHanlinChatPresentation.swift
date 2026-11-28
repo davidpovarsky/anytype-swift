@@ -23,12 +23,15 @@ extension PinkhaHanlinChatPresentation {
         if saveFixture != nil {
             host = try PinkhaHanlinReadWriteHost.makeForSaveMessageAcceptance(presenter: presenter, routeOwner: routeOwner,
                 conversationID: conversationID, locale: locale)
-        } else {
+        } else if preparation != nil {
             host = try PinkhaHanlinReadWriteHost.make(presenter: presenter, routeOwner: routeOwner,
+                conversationID: conversationID, locale: locale)
+        } else {
+            host = try PinkhaHanlinReadWriteHost.makeForSavingMessages(presenter: presenter, routeOwner: routeOwner,
                 conversationID: conversationID, locale: locale)
         }
         #else
-        let host = try PinkhaHanlinReadWriteHost.make(presenter: presenter, routeOwner: routeOwner,
+        let host = try PinkhaHanlinReadWriteHost.makeForSavingMessages(presenter: presenter, routeOwner: routeOwner,
             conversationID: conversationID, locale: locale)
         #endif
         let hooks = PinkhaHanlinPresentationHooks(

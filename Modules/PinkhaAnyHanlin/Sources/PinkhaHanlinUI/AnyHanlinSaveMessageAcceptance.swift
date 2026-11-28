@@ -58,6 +58,11 @@ extension AnyHanlinPresentation {
                 }))
         }
         #endif
+        if let creation {
+            return try presentForSavingMessages(from: presenter, native: native,
+                documents: documents, client: client, sourceOwner: sourceOwner,
+                conversationID: conversationID, locale: locale, creation: creation)
+        }
         return try present(from: presenter, native: native, documents: documents,
             sourceOwner: sourceOwner, conversationID: conversationID, locale: locale, creation: creation)
     }
