@@ -1,0 +1,182 @@
+{
+  "schema": "pinkha-n-native64-union-selection-module-source-delta-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_NOT_RUN",
+  "before": {
+    "gitBlob": "75fb81270ea1b1b8ed3351d92705abf37a128f95",
+    "bytes": 61551,
+    "sha256": "f1d8aca33fa94477e96bf8e4f8773daa8b93a9752cd9658ca8ab6d93f086bf59"
+  },
+  "after": {
+    "gitBlob": "2aa78d9f66a54d75706a0adb51e5ce8e3d008e57",
+    "bytes": 66727,
+    "sha256": "bf96850adc8f52c1efea07200ccf8ee15699196dfbdf1ba77f570ae70bfd7ccb"
+  },
+  "literalEdits": [
+    {
+      "name": "add exact union final-map join",
+      "before": "\n\ndef run_selected(source, source_before, driver, python, offline, environment, *,",
+      "after": "\n\nUNION_FINAL_MAPS = json.loads(\"{\\\"nativeProduction\\\":{\\\"bytes\\\":374407,\\\"sha256\\\":\\\"bd57710a631eaa201572b408f2e378f4c3136a104c7906b2a33ad008a3d06805\\\",\\\"files\\\":1656},\\\"nativeQualification\\\":{\\\"bytes\\\":377878,\\\"sha256\\\":\\\"6e15091ff57b069006aaf983ff71d4518ccdc9fc798208e075ad888cbfda9f29\\\",\\\"files\\\":1670},\\\"sdkProduction\\\":{\\\"bytes\\\":149267,\\\"sha256\\\":\\\"8896376521f890f91caee0698942bf0d343e8cfa4d84fe8e00c829cd8171d39d\\\",\\\"files\\\":761},\\\"sdkQualification\\\":{\\\"bytes\\\":150411,\\\"sha256\\\":\\\"bc4781e842fa18669fbcde2e09b59debeb2ff77d2b019ee2e22e8adac15b0307\\\",\\\"files\\\":766}}\")\nPUBLISHED_UNION_MAPS = json.loads(\"{\\\"nativeProduction\\\":{\\\"bytes\\\":374407,\\\"sha256\\\":\\\"bd57710a631eaa201572b408f2e378f4c3136a104c7906b2a33ad008a3d06805\\\",\\\"files\\\":1656},\\\"nativeQualification\\\":{\\\"bytes\\\":377878,\\\"sha256\\\":\\\"9170a3c1e61d68241aa72019c327751703323d2003da90c1f47e1aa67ebb9ac9\\\",\\\"files\\\":1670},\\\"sdkProduction\\\":{\\\"bytes\\\":149267,\\\"sha256\\\":\\\"8896376521f890f91caee0698942bf0d343e8cfa4d84fe8e00c829cd8171d39d\\\",\\\"files\\\":761},\\\"sdkQualification\\\":{\\\"bytes\\\":150411,\\\"sha256\\\":\\\"e82e95ddb4bc66303e5d0be3183dc4ad55bc8d4b1dc654116c164546254aad5c\\\",\\\"files\\\":766}}\")\n\n\ndef union_source_maps(result):\n    \"\"\"Join current union source without adding any C16 or queue test execution.\"\"\"\n    queue_source_maps(result)\n    proof = result.get('renditionUnionSourceAdmission', {})\n    correction = result.get('renditionQualificationCorrection', {})\n    require(proof.get('protocol') == 'pinkha-native64-queue-rendition16-frozen-union-admission-v1' and\n            proof.get('sourceCommit') == 'f0be6b439d369055138441d446a29600d13c7e49' and\n            proof.get('evidenceCommit') == '53523ab734903fa8c284b697bcebf63b07fe1c84' and\n            proof.get('sourceOnlyWasNotAnExecution') is True and\n            proof.get('completeUnionDeltaForwardAndInverse') is True and\n            proof.get('fullSDKProjections') is True and\n            proof.get('productionFiles') == 1656 and proof.get('qualificationFiles') == 1670 and\n            proof.get('sdkProductionFiles') == 761 and proof.get('sdkQualificationFiles') == 766 and\n            proof.get('effectiveOverlayPaths') == 45 and\n            proof.get('newProductionActions') == 11 and proof.get('newQualificationActions') == 15 and\n            proof.get('boundEngineTestHelperDeduplicated') is True and\n            proof.get('preservedNative64Events') == 64 and proof.get('C16ParentCount') == 16 and\n            proof.get('queueMethodsRequestedAgain') == 0 and proof.get('noRuntimeOrCacheRelease') is True,\n            'complete published union source, not new C16 or queue acceptance')\n    for name, wanted in PUBLISHED_UNION_MAPS.items():\n        actual = proof['maps'][name]\n        require({key: actual[key] for key in ('bytes', 'sha256')} ==\n                    {key: wanted[key] for key in ('bytes', 'sha256')} and\n                actual['sourceFiles'] == wanted['files'],\n                'exact published predecessor union map '+name)\n    require(correction.get('schema') == 'pinkha-c-native16-qualification-correction-admission-v1' and\n            correction.get('originalPublishedUnionUnchanged') is True and\n            correction.get('changedQualificationPath') ==\n                '.runtime-artifacts/sdk-source/internal/migrationintent/rendition_test.go' and\n            correction.get('wholeSourceForwardAndInverse') is True and\n            correction.get('wholeNativeAndSDKMapInverse') is True and\n            correction.get('productionMapUnchanged') is True and\n            correction.get('sourceFiles') == 1670 and correction.get('sdkSourceFiles') == 766 and\n            correction.get('productionFiles') == 1656 and correction.get('sdkProductionFiles') == 761 and\n            correction.get('selectedParents') == 16 and correction.get('selectedChildren') == 101 and\n            correction.get('selectedEvents') == 117 and correction.get('newEventsExecutedByAdmission') == 0,\n            'separate exact C qualification-only cleanup, with zero new executions')\n    for asset, name in (\n        ('maps/native-qualification-source.json', 'nativeQualification'),\n        ('maps/sdk-qualification-source.json', 'sdkQualification')):\n        require({key: correction['assets'][asset][key] for key in ('bytes', 'sha256')} ==\n                    {key: UNION_FINAL_MAPS[name][key] for key in ('bytes', 'sha256')},\n                'exact separately corrected C qualification map '+name)\n    separate = result.get('preparedRenditionQualification', {})\n    require(separate == {\n        'status': 'NOT_RUN_SEPARATE_C16_QUALIFICATION_REQUIRED',\n        'sourceSelectionSHA256': '89470b880535d80cecbf637abd9e302ec053e17a864b1b88929b3ddbe284b867',\n        'parents': 16, 'children': 101, 'events': 117,\n        'parentsSelectedByThisController': 0, 'eventsExecutedByThisController': 0,\n        'new64CountIncludesC16': False, 'runtimeAcceptanceInferredFromCompilation': False},\n        'C16 remains a separate unexecuted cohort even when its source compiles')\n    return UNION_FINAL_MAPS\n\n\ndef run_selected(source, source_before, driver, python, offline, environment, *,",
+      "occurrences": 1
+    },
+    {
+      "name": "three selected/final source joins",
+      "before": "    final_maps = queue_source_maps(result)\n",
+      "after": "    final_maps = union_source_maps(result)\n",
+      "occurrences": 3
+    },
+    {
+      "name": "boot map report",
+      "before": "'complete physical1658-source map before each boot selection'",
+      "after": "'complete physical1670-source map before each boot selection'",
+      "occurrences": 1
+    },
+    {
+      "name": "broker SDK report",
+      "before": "'exact physical SDK cwd and complete final SDK758 source projection'",
+      "after": "'exact physical SDK cwd and complete final SDK766 source projection'",
+      "occurrences": 1
+    },
+    {
+      "name": "broker map report",
+      "before": "'complete final1658-source map before broker selection'",
+      "after": "'complete final1670-source map before broker selection'",
+      "occurrences": 1
+    },
+    {
+      "name": "four final product-map counts",
+      "before": "result['nativeProductBuilds'] == 1 and result['sourceFiles'] == 1658 and\n            result['productionFiles'] == 1648 and\n            result['sdkSourceFiles'] == 758 and result['sdkProductionFiles'] == 755 and",
+      "after": "result['nativeProductBuilds'] == 1 and result['sourceFiles'] == 1670 and\n            result['productionFiles'] == 1656 and\n            result['sdkSourceFiles'] == 766 and result['sdkProductionFiles'] == 761 and",
+      "occurrences": 1
+    },
+    {
+      "name": "current source lineage and separate C16 header",
+      "before": "The exact preserved N24 attempt1 donor is c83aa7aa, not the unavailable current\nattempt2. This extension does not make that donor executable or current.\n",
+      "after": "The historical boot/broker derivation retains N24 attempt1 c83aa7aa. The\ncurrent N owner separately admits recovered attempt2 06c1 and its be5d successor.\nThe complete rendition union and its explicit test-only cleanup are source\ninputs; the separate C16 cohort is not selected or qualified by these functions.\n",
+      "occurrences": 1
+    }
+  ],
+  "wholeForwardAndInverseExact": true,
+  "unchangedCompleteFunctionBlocks": [
+    {
+      "name": "require",
+      "sha256": "8b14f7d5eb0d9a9cafc6d1aaa990a73bad9c261d2c3c97d6713ed7fa789c829b"
+    },
+    {
+      "name": "canonical",
+      "sha256": "8587af5e5302b9355bab976e717caa18a53b05ca3b2e80d42a6d95d2d7c5510c"
+    },
+    {
+      "name": "closed_relative",
+      "sha256": "d8c8dd6ccc23042305c2a1439ffde9f29865bb95b0fdd67397366947e77a5016"
+    },
+    {
+      "name": "projected_sdk",
+      "sha256": "63d27dcc03530d66e62dd5d5984a9ef3b7e2cfa50473ff67f00f09174617dc17"
+    },
+    {
+      "name": "validate_map",
+      "sha256": "d7165ada8c97e41cdc42007014df853ef13274daef4bdda11fd3282f47de2a25"
+    },
+    {
+      "name": "apply_actions",
+      "sha256": "535c8d723a74823a78dfe055eb5364bc0ef6704f36683fda0e0077befbf51894"
+    },
+    {
+      "name": "_admit_boot_composition",
+      "sha256": "bff6ce4c6e526663cee1e286c1c5b604a7c1423e9e9e5c1570723e79de79e8fd"
+    },
+    {
+      "name": "admit_composition",
+      "sha256": "d2d16cfbbe2c628c436e0a0aee59d6bfab8e89e0d60e2f0b794ef047bb2f5692"
+    },
+    {
+      "name": "queue_source_maps",
+      "sha256": "b30c184da08a8a6323f3b7d32df9f8a2189231cb457ac6f6a661d35362aad7e3"
+    }
+  ],
+  "changedFunctionBlocks": [
+    "run_selected",
+    "run_broker_selected",
+    "finalize_combined"
+  ],
+  "newFunction": "union_source_maps",
+  "maps": {
+    "nativeProduction": {
+      "bytes": 374407,
+      "sha256": "bd57710a631eaa201572b408f2e378f4c3136a104c7906b2a33ad008a3d06805",
+      "files": 1656
+    },
+    "nativeQualification": {
+      "bytes": 377878,
+      "sha256": "6e15091ff57b069006aaf983ff71d4518ccdc9fc798208e075ad888cbfda9f29",
+      "files": 1670
+    },
+    "sdkProduction": {
+      "bytes": 149267,
+      "sha256": "8896376521f890f91caee0698942bf0d343e8cfa4d84fe8e00c829cd8171d39d",
+      "files": 761
+    },
+    "sdkQualification": {
+      "bytes": 150411,
+      "sha256": "bc4781e842fa18669fbcde2e09b59debeb2ff77d2b019ee2e22e8adac15b0307",
+      "files": 766
+    }
+  },
+  "publishedUnionMaps": {
+    "nativeProduction": {
+      "bytes": 374407,
+      "sha256": "bd57710a631eaa201572b408f2e378f4c3136a104c7906b2a33ad008a3d06805",
+      "files": 1656
+    },
+    "nativeQualification": {
+      "bytes": 377878,
+      "sha256": "9170a3c1e61d68241aa72019c327751703323d2003da90c1f47e1aa67ebb9ac9",
+      "files": 1670
+    },
+    "sdkProduction": {
+      "bytes": 149267,
+      "sha256": "8896376521f890f91caee0698942bf0d343e8cfa4d84fe8e00c829cd8171d39d",
+      "files": 761
+    },
+    "sdkQualification": {
+      "bytes": 150411,
+      "sha256": "e82e95ddb4bc66303e5d0be3183dc4ad55bc8d4b1dc654116c164546254aad5c",
+      "files": 766
+    }
+  },
+  "sourceModules": {
+    "union": {
+      "gitBlob": "382be147ec5fcbd2550dd1ac7d982dcedd73b24e",
+      "bytes": 34788,
+      "sha256": "d164e16467bc6d5a54a44a1576bf73f5f080a35a56bf6e4426969bf1fa77844f"
+    },
+    "correction": {
+      "gitBlob": "8f7c69271e7ec05e9a14390d6a596669b33a6c9d",
+      "bytes": 10578,
+      "sha256": "d824e13d9a264db99dce2670b09f251ca05dffff19c7e1f1388c4bb070b7c2e0"
+    }
+  },
+  "scope": {
+    "native64Parents": 31,
+    "native64Children": 33,
+    "native64Events": 64,
+    "newRenditionParentsSelected": 0,
+    "newRenditionEventsExecuted": 0,
+    "retainedQueueMethodsReexecuted": 0,
+    "selectedCommandsUnchanged": 4,
+    "ownerCommandsUnchanged": 10,
+    "oneProductBuild": true,
+    "cacheAndRuntimeReleaseUnchanged": true
+  },
+  "limitations": [
+    "Full maps and fixed prior admission records are source checks; actual root/data/toolchain/resource/cache/owned process and event acceptance remain caller responsibilities.",
+    "The C16 selection is admitted as a source declaration for the corrected qualification map; this module never executes or accepts C16's16parents101children117events.",
+    "Current owner main is being derived separately from preservedbe5d; installed donor and historical E records remain unchanged."
+  ],
+  "preliminaryProofDiagnostic": {
+    "preservedGitBlob": "18aa31d00ce1f9c0880e3ceb41ecd1c985ad0cc5",
+    "bytes": 11968,
+    "sha256": "7e5e21cee7a6769015d4d0d67c9e885e8afdf783973de0177f92f35e59450821",
+    "reason": "Initial V8 helper grouped newly inserted module constants with the preceding queue_source_maps declaration span and labeled that span changed. Corrected function-only spans stop at the next nonblank unindented line; the original queue_source_maps function itself is whole-byte unchanged. No source or runtime change."
+  }
+}

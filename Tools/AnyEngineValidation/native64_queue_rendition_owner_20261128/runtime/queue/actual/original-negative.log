@@ -1,0 +1,5 @@
+=== RUN   TestQueueKickDuringLimitedAttemptKeepsRetryDue
+2026-11-28T15:34:44.211Z	INFO	sdk.files.status	job attempt failed	{"job": "durable/sp/file", "attempts": 1, "limited": true, "error": "filestatus: storage limit exceeded"}
+    queue_retry_generation_test.go:162: next controlled attempt did not enter; pending=true job={Kind:durable SpaceId:sp FileId:file Attempts:1 NextAt:2026-11-28 15:44:44 +0000 UTC LastErr:filestatus: storage limit exceeded Limited:true} err=<nil>
+--- FAIL: TestQueueKickDuringLimitedAttemptKeepsRetryDue (5.00s)
+FAIL

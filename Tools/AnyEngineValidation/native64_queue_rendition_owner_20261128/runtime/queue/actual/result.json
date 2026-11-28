@@ -1,0 +1,436 @@
+{
+  "allFourCommandsQualified": true,
+  "builds": [
+    {
+      "compilation": {
+        "binary": {
+          "bytes": 12874974,
+          "identity": [
+            2049,
+            2885697,
+            33216,
+            0,
+            0,
+            1,
+            12874974,
+            1795880083606973789,
+            1795880083613468225,
+            1795880083613468225
+          ],
+          "path": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/binaries/baseline.test",
+          "sha256": "5f9ab4d72c7b0de23cbaeae4e7eb5fe9b425ff2bb5b7f36843202d0ac922b61d"
+        },
+        "compiledDeclaredTestMethods": 20,
+        "goGeneratedTestMainSHA256": "9c89ab47bfedaa6097b3c796df7259c48d9a41ddbaa2dc0a1535cae5b947a3d5",
+        "phase": "baseline",
+        "proof": {
+          "bytes": 4625,
+          "path": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/compiled-inputs/baseline-compilation.json",
+          "sha256": "3030cab5598e279238b570aea152bc4ed5dda1940f81bc5cb56ab399cc2f88cf"
+        },
+        "sourceFiles": 3,
+        "work": "/run/pinkha-w1-files-queue-component-20261128-attempt1/work/go-build1641546532"
+      },
+      "mount": {
+        "actualGoBuildOutcomeSeparate": true,
+        "isolatedNamespace": {
+          "device": 4,
+          "inode": 4026534366
+        },
+        "originalNamespace": {
+          "device": 4,
+          "inode": 4026531832
+        },
+        "overlayScope": [
+          "/run/pinkha-w1-files-queue-component-20261128-attempt1/cache-upper/baseline",
+          "/run/pinkha-w1-files-queue-component-20261128-attempt1/cache-work/baseline"
+        ],
+        "phase": "baseline",
+        "readOnlyRoots": [
+          "/root/go/pkg/mod",
+          "/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127",
+          "/mnt/development/toolchains/go1.27.4/go"
+        ],
+        "receipt": {
+          "bytes": 15721,
+          "identity": [
+            2049,
+            2885696,
+            33152,
+            0,
+            0,
+            1,
+            15721,
+            1795880020514120053,
+            1795880020515047338,
+            1795880020515047338
+          ],
+          "path": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/build-mount-baseline.json",
+          "sha256": "371f65dde220c7f0f69efd25bc9c5144cb2a97e20da36a3b3752c56ebca157d6"
+        },
+        "zeroDevelopmentWritesRequested": true
+      }
+    },
+    {
+      "compilation": {
+        "binary": {
+          "bytes": 12876054,
+          "identity": [
+            2049,
+            2885658,
+            33216,
+            0,
+            0,
+            1,
+            12876054,
+            1795880156902850385,
+            1795880156907874653,
+            1795880156907874653
+          ],
+          "path": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/binaries/candidate.test",
+          "sha256": "1a9113ac623d96d3f21e189cd288f3eeff603486c1557808cf6c5f7b6b1bc201"
+        },
+        "compiledDeclaredTestMethods": 20,
+        "goGeneratedTestMainSHA256": "9c89ab47bfedaa6097b3c796df7259c48d9a41ddbaa2dc0a1535cae5b947a3d5",
+        "phase": "candidate",
+        "proof": {
+          "bytes": 4635,
+          "path": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/compiled-inputs/candidate-compilation.json",
+          "sha256": "96d79fbd918e6b7adb8bb3bb6222772e5c6c13e24b7b729e8e1325e1f9f1fc3d"
+        },
+        "sourceFiles": 3,
+        "work": "/run/pinkha-w1-files-queue-component-20261128-attempt1/work/go-build4275427059"
+      },
+      "mount": {
+        "actualGoBuildOutcomeSeparate": true,
+        "isolatedNamespace": {
+          "device": 4,
+          "inode": 4026534366
+        },
+        "originalNamespace": {
+          "device": 4,
+          "inode": 4026531832
+        },
+        "overlayScope": [
+          "/run/pinkha-w1-files-queue-component-20261128-attempt1/cache-upper/candidate",
+          "/run/pinkha-w1-files-queue-component-20261128-attempt1/cache-work/candidate"
+        ],
+        "phase": "candidate",
+        "readOnlyRoots": [
+          "/root/go/pkg/mod",
+          "/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127",
+          "/mnt/development/toolchains/go1.27.4/go"
+        ],
+        "receipt": {
+          "bytes": 15740,
+          "identity": [
+            2049,
+            2885710,
+            33152,
+            0,
+            0,
+            1,
+            15740,
+            1795880089608501391,
+            1795880089609251875,
+            1795880089609251875
+          ],
+          "path": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/build-mount-candidate.json",
+          "sha256": "bc56a401c998a0f61e7d9874e93c10f4e371f30c8cf60bc5e7097852db6dc4f0"
+        },
+        "zeroDevelopmentWritesRequested": true
+      }
+    }
+  ],
+  "buildsQualified": 2,
+  "candidateMethodsPassed": 10,
+  "candidateTests": {
+    "failures": 0,
+    "methods": [
+      "TestQueueKickDuringLimitedAttemptKeepsRetryDue",
+      "TestQueueEnqueueDuringFailureKeepsRetryDue",
+      "TestQueueActiveRetryRequestsCoalesce",
+      "TestQueueRemovedAttemptCannotSettleReplacement",
+      "TestQueueAcknowledgedRetrySurvivesReopen",
+      "TestQueueRetryDuringSuccessCompletesOnce",
+      "TestQueueBackoffAndManualKick",
+      "TestQueueLimited",
+      "TestQueueRemoveCancelsRunningJob",
+      "TestQueueRunnerNilAfterJobContextEndedKeepsJob"
+    ],
+    "oldUnaffectedMethodsSelected": 0,
+    "qualified": true,
+    "rawLog": {
+      "bytes": 2038,
+      "sha256": "9b6b10e56dc1a921dea32e8eebbeed67136a85d3a78633c3de7b1548eed1a950"
+    },
+    "skips": 0,
+    "sourceTestFilesWhollyPreserved": true,
+    "uniquePasses": 10,
+    "uniqueStarts": 10
+  },
+  "commands": [
+    {
+      "absenceObservedAtSeconds": 63.234466277994215,
+      "argv": [
+        "/usr/bin/python3",
+        "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/queue_build_readonly.py",
+        "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1",
+        "baseline"
+      ],
+      "cleanupErrors": [],
+      "cwd": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/baseline",
+      "exitCode": 0,
+      "forcedCleanup": false,
+      "logSHA256": "28ad5e8f3296e840551c03bffe91c24c226715e22f77b41e552bb39a073e5257",
+      "maximumRamAllocatedBytes": 329736192,
+      "maximumRamEntries": 4693,
+      "maximumRootAllocatedBytes": 16695296,
+      "maximumRootEntries": 27,
+      "maximumSampledGroupRSSBytes": 294289408,
+      "pgid": 1060164,
+      "pid": 1060164,
+      "processGroupAbsent": true,
+      "seconds": 63.23446795810014,
+      "signals": [],
+      "stopReason": null,
+      "unreapedLeaderDuringGroupCleanup": true
+    },
+    {
+      "absenceObservedAtSeconds": 5.290964072570205,
+      "argv": [
+        "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/binaries/baseline.test",
+        "-test.v",
+        "-test.count=1",
+        "-test.timeout=30s",
+        "-test.run=^TestQueueKickDuringLimitedAttemptKeepsRetryDue$"
+      ],
+      "cleanupErrors": [],
+      "cwd": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/baseline",
+      "exitCode": 1,
+      "forcedCleanup": false,
+      "logSHA256": "663724f03314d50a06d67868b30be25842750563a49272e9705295e78cb44a22",
+      "maximumRamAllocatedBytes": 329814016,
+      "maximumRamEntries": 4698,
+      "maximumRootAllocatedBytes": 16732160,
+      "maximumRootEntries": 35,
+      "maximumSampledGroupRSSBytes": 294289408,
+      "pgid": 1065661,
+      "pid": 1065661,
+      "processGroupAbsent": true,
+      "seconds": 5.2909655924886465,
+      "signals": [],
+      "stopReason": null,
+      "unreapedLeaderDuringGroupCleanup": true
+    },
+    {
+      "absenceObservedAtSeconds": 67.47993762232363,
+      "argv": [
+        "/usr/bin/python3",
+        "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/queue_build_readonly.py",
+        "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1",
+        "candidate"
+      ],
+      "cleanupErrors": [],
+      "cwd": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/candidate",
+      "exitCode": 0,
+      "forcedCleanup": false,
+      "logSHA256": "780a0a31b5932dd79c3448c1864987db6f2c192f3875e3d47b5385b1f149f339",
+      "maximumRamAllocatedBytes": 659496960,
+      "maximumRamEntries": 9378,
+      "maximumRootAllocatedBytes": 31375360,
+      "maximumRootEntries": 41,
+      "maximumSampledGroupRSSBytes": 298045440,
+      "pgid": 1065880,
+      "pid": 1065880,
+      "processGroupAbsent": true,
+      "seconds": 67.47993878275156,
+      "signals": [],
+      "stopReason": null,
+      "unreapedLeaderDuringGroupCleanup": true
+    },
+    {
+      "absenceObservedAtSeconds": 0.40238959714770317,
+      "argv": [
+        "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/binaries/candidate.test",
+        "-test.v",
+        "-test.count=1",
+        "-test.timeout=90s",
+        "-test.run=^(TestQueueKickDuringLimitedAttemptKeepsRetryDue|TestQueueEnqueueDuringFailureKeepsRetryDue|TestQueueActiveRetryRequestsCoalesce|TestQueueRemovedAttemptCannotSettleReplacement|TestQueueAcknowledgedRetrySurvivesReopen|TestQueueRetryDuringSuccessCompletesOnce|TestQueueBackoffAndManualKick|TestQueueLimited|TestQueueRemoveCancelsRunningJob|TestQueueRunnerNilAfterJobContextEndedKeepsJob)$"
+      ],
+      "cleanupErrors": [],
+      "cwd": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/candidate",
+      "exitCode": 0,
+      "forcedCleanup": false,
+      "logSHA256": "9b6b10e56dc1a921dea32e8eebbeed67136a85d3a78633c3de7b1548eed1a950",
+      "maximumRamAllocatedBytes": 659496960,
+      "maximumRamEntries": 9379,
+      "maximumRootAllocatedBytes": 31416320,
+      "maximumRootEntries": 49,
+      "maximumSampledGroupRSSBytes": 298045440,
+      "pgid": 1071782,
+      "pid": 1071782,
+      "processGroupAbsent": true,
+      "seconds": 0.4023909168317914,
+      "signals": [],
+      "stopReason": null,
+      "unreapedLeaderDuringGroupCleanup": true
+    }
+  ],
+  "computedOutcome": "PASS_QUEUE_RETRY_TEN_AND_ORIGINAL_NEGATIVE_CONTROL",
+  "controlInputAuditQualified": true,
+  "controller": {
+    "bytes": 396693,
+    "sha256": "c1e97e7d01a362cbd2f0666432a4e8c424b49aced8f4a010634630febb632be1"
+  },
+  "controllerCPUSecondsAtMainEnd": 34.432145,
+  "controllerCPUSoftSignalAtMainEnd": false,
+  "developmentWritesRequested": false,
+  "endedAtUTC": "2026-11-28T15:35:58.804434+00:00",
+  "environment": {
+    "AR": "/usr/bin/aarch64-linux-gnu-ar",
+    "CC": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "CGO_ENABLED": "1",
+    "CXX": "/usr/bin/aarch64-linux-gnu-g++-13",
+    "GOARCH": "arm64",
+    "GOCACHE": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/cache-view",
+    "GOENV": "off",
+    "GOFLAGS": "-mod=readonly",
+    "GOMAXPROCS": "2",
+    "GOMEMLIMIT": "512MiB",
+    "GOMODCACHE": "/root/go/pkg/mod",
+    "GOOS": "linux",
+    "GOPROXY": "off",
+    "GOROOT": "/mnt/development/toolchains/go1.27.4/go",
+    "GOSUMDB": "off",
+    "GOTMPDIR": "/run/pinkha-w1-files-queue-component-20261128-attempt1/work",
+    "GOTOOLCHAIN": "local",
+    "GOWORK": "off",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "PATH": "/mnt/development/toolchains/go1.27.4/go/bin:/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/run/pinkha-w1-files-queue-component-20261128-attempt1/work",
+    "TZ": "UTC"
+  },
+  "errors": [],
+  "externalNetworkOperationsRequested": false,
+  "namespaceBeforeReceipts": {
+    "ram": {
+      "allocatedBytes": 659496960,
+      "entries": 9378,
+      "includesFinalReceipts": false,
+      "overlayWhiteouts": 0
+    },
+    "root": {
+      "allocatedBytes": 31420416,
+      "entries": 50,
+      "includesFinalReceipts": false,
+      "overlayWhiteouts": 0
+    }
+  },
+  "namespaceCreated": true,
+  "namespaceCreatedIdentity": [
+    2049,
+    2885671,
+    16832,
+    0,
+    0
+  ],
+  "nativeEngineInvocations": 0,
+  "negativeControl": {
+    "caughtOwnerException": {
+      "message": "owned command did not finish normally: original-negative-control",
+      "type": "RuntimeError"
+    },
+    "exactFailure": "accepted retry overwritten by older ErrLimited backoff",
+    "expectedExitCode": 1,
+    "fails": 1,
+    "method": "TestQueueKickDuringLimitedAttemptKeepsRetryDue",
+    "observedNextAt": "2026-11-28 15:44:44 +0000 UTC",
+    "originalExitPreserved": 1,
+    "originalFrameworkFailurePreserved": true,
+    "qualified": true,
+    "rawLog": {
+      "bytes": 547,
+      "sha256": "663724f03314d50a06d67868b30be25842750563a49272e9705295e78cb44a22"
+    },
+    "secondsUntilParkedAtTestEnd": 594.512277841568,
+    "starts": 1
+  },
+  "negativeControlQualified": true,
+  "originalNativeResourceGatesUnchanged": true,
+  "output": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1",
+  "parentMountNamespaceAfter": {
+    "device": 4,
+    "inode": 4026531832
+  },
+  "parentMountNamespaceBefore": {
+    "device": 4,
+    "inode": 4026531832
+  },
+  "ramNamespaceCreated": true,
+  "ramNamespaceCreatedIdentity": [
+    28,
+    2997202,
+    16832,
+    0,
+    0
+  ],
+  "ramOutput": "/run/pinkha-w1-files-queue-component-20261128-attempt1",
+  "resourcesAfter": {
+    "MemAvailableBytes": 3468976128,
+    "developmentFreeBytesObservedOnly": 415514624,
+    "ramFreeBytes": 560312320,
+    "rootFreeBytes": 1217974272
+  },
+  "resourcesBefore": {
+    "MemAvailableBytes": 4192653312,
+    "developmentFreeBytesObservedOnly": 415997952,
+    "ramFreeBytes": 1219809280,
+    "rootFreeBytes": 1249972224
+  },
+  "retainedAccountAccess": false,
+  "schema": "pinkha-files-queue-focused-ten-component-v1",
+  "seconds": 140.39680245611817,
+  "sourceInputAuditAfter": {
+    "actualObservationSHA256": "485f2ab80dd9311efde698950d73df178f5008fd636aa9800a1e158c4c4d27ad",
+    "bytes": 89923332,
+    "files": 1820,
+    "label": "after",
+    "manifestSHA256": "44e569defe3fc7e96efc3fbdc22778147484e4fdf3547d809bc43a7ab3785192",
+    "strictDataIdentities": true,
+    "systemCompilerAccessTimeOnlyException": true
+  },
+  "sourceInputAuditAfterQualified": true,
+  "sourceInputAuditBefore": {
+    "actualObservationSHA256": "485f2ab80dd9311efde698950d73df178f5008fd636aa9800a1e158c4c4d27ad",
+    "bytes": 89923332,
+    "files": 1820,
+    "label": "before",
+    "manifestSHA256": "44e569defe3fc7e96efc3fbdc22778147484e4fdf3547d809bc43a7ab3785192",
+    "strictDataIdentities": true,
+    "systemCompilerAccessTimeOnlyException": true
+  },
+  "sourceInputAuditBeforeQualified": true,
+  "sourceManifest": {
+    "bytes": 1142387,
+    "metadataPackages": 291,
+    "path": "/var/lib/pinkha-w1-files-queue-component-20261128-inputs1/source-inputs.json",
+    "sha256": "44e569defe3fc7e96efc3fbdc22778147484e4fdf3547d809bc43a7ab3785192",
+    "sourceBytes": 89923332,
+    "sourceFiles": 1820
+  },
+  "sourcePacketSHA256": "b9b7843b59d5a5a8df583085c5fd64cdc14eaa226f8536b356a891d765b5697e",
+  "stagedInputAuditQualified": true,
+  "startedAtUTC": "2026-11-28T15:33:38.408854+00:00",
+  "statistics": {
+    "maximumRamAllocatedBytes": 659496960,
+    "maximumRamEntries": 9379,
+    "maximumRootAllocatedBytes": 31420416,
+    "maximumRootEntries": 50,
+    "maximumSampledGroupRSSBytes": 298045440
+  },
+  "status": "PROVISIONAL_NO_ACCEPTANCE",
+  "terminalReceiptQualified": false
+}

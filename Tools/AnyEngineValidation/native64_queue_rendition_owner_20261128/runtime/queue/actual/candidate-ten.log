@@ -1,0 +1,27 @@
+=== RUN   TestQueueBackoffAndManualKick
+2026-11-28T15:35:57.747Z	INFO	sdk.files.status	job attempt failed	{"job": "durable/sp1/f1", "attempts": 1, "limited": false, "error": "transient"}
+--- PASS: TestQueueBackoffAndManualKick (0.01s)
+=== RUN   TestQueueLimited
+2026-11-28T15:35:57.759Z	INFO	sdk.files.status	job attempt failed	{"job": "durable/sp1/f1", "attempts": 1, "limited": true, "error": "filestatus: storage limit exceeded: f1"}
+--- PASS: TestQueueLimited (0.01s)
+=== RUN   TestQueueRemoveCancelsRunningJob
+--- PASS: TestQueueRemoveCancelsRunningJob (0.00s)
+=== RUN   TestQueueRunnerNilAfterJobContextEndedKeepsJob
+2026-11-28T15:35:57.766Z	INFO	sdk.files.status	job attempt failed	{"job": "durable/sp1/f1", "attempts": 1, "limited": false, "error": "context canceled"}
+--- PASS: TestQueueRunnerNilAfterJobContextEndedKeepsJob (0.01s)
+=== RUN   TestQueueKickDuringLimitedAttemptKeepsRetryDue
+2026-11-28T15:35:57.772Z	INFO	sdk.files.status	job attempt failed	{"job": "durable/sp/file", "attempts": 1, "limited": true, "error": "filestatus: storage limit exceeded"}
+--- PASS: TestQueueKickDuringLimitedAttemptKeepsRetryDue (0.01s)
+=== RUN   TestQueueEnqueueDuringFailureKeepsRetryDue
+2026-11-28T15:35:57.779Z	INFO	sdk.files.status	job attempt failed	{"job": "durable/sp/file", "attempts": 1, "limited": false, "error": "transient controlled failure"}
+--- PASS: TestQueueEnqueueDuringFailureKeepsRetryDue (0.01s)
+=== RUN   TestQueueActiveRetryRequestsCoalesce
+2026-11-28T15:35:57.785Z	INFO	sdk.files.status	job attempt failed	{"job": "durable/sp/file", "attempts": 1, "limited": true, "error": "filestatus: storage limit exceeded"}
+--- PASS: TestQueueActiveRetryRequestsCoalesce (0.01s)
+=== RUN   TestQueueRemovedAttemptCannotSettleReplacement
+--- PASS: TestQueueRemovedAttemptCannotSettleReplacement (0.01s)
+=== RUN   TestQueueAcknowledgedRetrySurvivesReopen
+--- PASS: TestQueueAcknowledgedRetrySurvivesReopen (0.01s)
+=== RUN   TestQueueRetryDuringSuccessCompletesOnce
+--- PASS: TestQueueRetryDuringSuccessCompletesOnce (0.01s)
+PASS

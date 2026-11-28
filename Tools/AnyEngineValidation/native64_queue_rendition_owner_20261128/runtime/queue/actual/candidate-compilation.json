@@ -1,0 +1,151 @@
+{
+  "binary": {
+    "bytes": 12876054,
+    "identity": [
+      2049,
+      2885658,
+      33216,
+      0,
+      0,
+      1,
+      12876054,
+      1795880156902850385,
+      1795880156907874653,
+      1795880156907874653
+    ],
+    "path": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/binaries/candidate.test",
+    "sha256": "1a9113ac623d96d3f21e189cd288f3eeff603486c1557808cf6c5f7b6b1bc201"
+  },
+  "compiledDeclaredTestMethods": 20,
+  "compilerLog": {
+    "bytes": 1730355,
+    "sha256": "780a0a31b5932dd79c3448c1864987db6f2c192f3875e3d47b5385b1f149f339"
+  },
+  "executedTestMethodsByThisStep": 0,
+  "generatedTestCompiler": {
+    "argv": [
+      "/mnt/development/toolchains/go1.27.4/go/pkg/tool/linux_arm64/compile",
+      "-o",
+      "$WORK/b001/_pkg_.a",
+      "-trimpath",
+      "$WORK/b001=>",
+      "-p",
+      "main",
+      "-lang=go1.27",
+      "-complete",
+      "-buildid",
+      "PNx2Fq3yC9F8WxbfmFE-/PNx2Fq3yC9F8WxbfmFE-",
+      "-goversion",
+      "go1.27.4",
+      "-c=2",
+      "-nolocalimports",
+      "-importcfg",
+      "$WORK/b001/importcfg",
+      "-pack",
+      "$WORK/b001/_testmain.go"
+    ],
+    "cwd": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/candidate",
+    "retainedCopy": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/compiled-inputs/candidate-testmain.go",
+    "source": {
+      "bytes": 2191,
+      "identity": [
+        28,
+        3003034,
+        33152,
+        0,
+        0,
+        1,
+        2191,
+        1795880148202826279,
+        1795880092320516399,
+        1795880092320516399
+      ],
+      "matchesMetadataReference": true,
+      "metadataReferenceSHA256": "9c89ab47bfedaa6097b3c796df7259c48d9a41ddbaa2dc0a1535cae5b947a3d5",
+      "path": "/run/pinkha-w1-files-queue-component-20261128-attempt1/work/go-build4275427059/b001/_testmain.go",
+      "sha256": "9c89ab47bfedaa6097b3c796df7259c48d9a41ddbaa2dc0a1535cae5b947a3d5"
+    }
+  },
+  "goOwnsDependencyCacheSelection": true,
+  "importConfigurations": [
+    {
+      "original": {
+        "bytes": 2448,
+        "identity": [
+          28,
+          3005958,
+          33152,
+          0,
+          0,
+          1,
+          2448,
+          1795880147907824640,
+          1795880147904824623,
+          1795880147904824623
+        ],
+        "path": "/run/pinkha-w1-files-queue-component-20261128-attempt1/work/go-build4275427059/b132/importcfg",
+        "sha256": "5ad3ccdb0617214699fd49b14b70df0518ad91546a87ece2a3314e576c049581"
+      },
+      "retainedCopy": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/compiled-inputs/candidate-queue-importcfg.txt",
+      "role": "queue"
+    },
+    {
+      "original": {
+        "bytes": 716,
+        "identity": [
+          28,
+          3005967,
+          33152,
+          0,
+          0,
+          1,
+          716,
+          1795880148205826295,
+          1795880148202826279,
+          1795880148202826279
+        ],
+        "path": "/run/pinkha-w1-files-queue-component-20261128-attempt1/work/go-build4275427059/b001/importcfg",
+        "sha256": "fdc0527e9822ce76393989373896a9d5b1ce0cb0806848d726f3814c86ccc8c5"
+      },
+      "retainedCopy": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/compiled-inputs/candidate-test-main-importcfg.txt",
+      "role": "test-main"
+    }
+  ],
+  "mainCompiler": {
+    "argv": [
+      "/mnt/development/toolchains/go1.27.4/go/pkg/tool/linux_arm64/compile",
+      "-o",
+      "$WORK/b132/_pkg_.a",
+      "-trimpath",
+      "$WORK/b132=>",
+      "-p",
+      "command-line-arguments",
+      "-lang=go1.27",
+      "-complete",
+      "-buildid",
+      "VvfOQfQMlqf9dx00fYZW/VvfOQfQMlqf9dx00fYZW",
+      "-goversion",
+      "go1.27.4",
+      "-c=2",
+      "-nolocalimports",
+      "-importcfg",
+      "$WORK/b132/importcfg",
+      "-pack",
+      "./queue.go",
+      "./queue_test.go",
+      "./queue_retry_generation_test.go"
+    ],
+    "cwd": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/candidate",
+    "sources": [
+      "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/candidate/queue.go",
+      "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/candidate/queue_test.go",
+      "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1/candidate/queue_retry_generation_test.go"
+    ]
+  },
+  "originalTestsWhollyUnchanged": true,
+  "phase": "candidate",
+  "schema": "pinkha-go-queue-actual-compile-inputs-v1",
+  "sourceManifestSHA256": "44e569defe3fc7e96efc3fbdc22778147484e4fdf3547d809bc43a7ab3785192",
+  "warmCacheContentIndependentlyQualified": false,
+  "work": "/run/pinkha-w1-files-queue-component-20261128-attempt1/work/go-build4275427059"
+}
