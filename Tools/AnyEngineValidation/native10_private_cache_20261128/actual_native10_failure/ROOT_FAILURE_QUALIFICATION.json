@@ -1,0 +1,325 @@
+{
+  "schema": "pinkha-native10-actual-failure-qualification-v1",
+  "scope": "Actual failure, retained fixed artifacts and allocation diagnosis only; no new native test acceptance.",
+  "job": {
+    "id": "job_ca11912e067d",
+    "status": "failed",
+    "exitCode": 1,
+    "seconds": 280.1,
+    "originalTool": {
+      "gitBlob": "8aab1ef21d360d9264c0fa6aa3d4545ee7325fdc",
+      "bytes": 10934,
+      "sha256": "5f4b5afd3d85adf85098ceba06e8624a80613f4681a3ee6353255d4dd9c8ff48"
+    }
+  },
+  "installedSources": {
+    "gitBlob": "7bb5905e23b32f41aa25350007d3cf41eaa8dc1f",
+    "bytes": 7507,
+    "sha256": "610f8b332688840cbdf729986b85a6e69c0f2193724fa654698b7d71c744cfea"
+  },
+  "actualDispatch": {
+    "gitBlob": "667f2e9663f925a366879d27c2cead76d8b3f4af",
+    "bytes": 751,
+    "sha256": "f10fef9f4af7e115a1331819d769eb69012553ec750a73f7ad2f75e29838c731"
+  },
+  "sourcePackageCommit": "9078adf96622456c23ac4d86c49a678b07734d76",
+  "failure": "owned native product and compiler temporary allocation cap",
+  "originalCapBytes": 838860800,
+  "originalUnitApplication": {
+    "absenceObservedAtSeconds": 210.7388511924073,
+    "argv": [
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/readonly_go_cache.py",
+      "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/runtime-attempt10/cache-requests/00-unit-application.json",
+      "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/runtime-attempt10/cache-receipts/00-unit-application.json"
+    ],
+    "cleanupErrors": [],
+    "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt2/source/heart",
+    "exitCode": -15,
+    "forcedCleanup": true,
+    "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "originalError": {
+      "message": "owned native product and compiler temporary allocation cap",
+      "type": "RuntimeError"
+    },
+    "pgid": 2328932,
+    "pid": 2328932,
+    "processGroupAbsent": true,
+    "seconds": 210.73885319195688,
+    "signals": [
+      15
+    ],
+    "stopReason": "owned native product and compiler temporary allocation cap",
+    "unreapedLeaderDuringGroupCleanup": true
+  },
+  "phaseCount": 1,
+  "newTestEventCredit": 0,
+  "completedTestPhases": 0,
+  "reasonNoNewCredit": "Only unit-application began, its log SHA256 is the empty-byte hash, it was terminated after resource violation and has no normal successful closure.",
+  "originalReceipt": {
+    "path": "receipt.json",
+    "gitBlob": "0967ef424bce6791893e9a57bb952f80fd536e93",
+    "bytes": 3,
+    "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "body": "{}\n",
+    "qualified": false
+  },
+  "terminalGate": null,
+  "allOriginalOwnedGroupsPositivelyAbsent": true,
+  "originalLogsPublished": false,
+  "originalFailureRetained": true,
+  "artifacts": [
+    {
+      "path": "terminal-failure.json",
+      "gitBlob": "ad1ae38ea61c8134c5fa67a4301b408af5083bf1",
+      "bytes": 348,
+      "sha256": "d3206f596b0997c7e7bfab42aa6d02ed28ed744832f783ed4ed8c8a4466a22c0"
+    },
+    {
+      "path": "receipt.json",
+      "gitBlob": "0967ef424bce6791893e9a57bb952f80fd536e93",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "path": "commands/unit-application/started.json",
+      "gitBlob": "0a1217740b5b6ebd9233072448e0b99daa9d465b",
+      "bytes": 606,
+      "sha256": "9242f60eb10d33e38465b3070ed4e2d9cbd9d5ff75beb85edc0df80985b7cbe8"
+    },
+    {
+      "path": "commands/unit-application/result.json",
+      "gitBlob": "e672848d46d3b5740ed5ee097ef27f2db5925090",
+      "bytes": 1138,
+      "sha256": "9ca9b54b517c7f9a69ee68747ad8c9de83fa201eece4af93ba6ea24dbae3e7eb"
+    },
+    {
+      "gitBlob": "e4e77bd283e6f0509cd96b0829471fdf76c415ce",
+      "bytes": 4441,
+      "sha256": "34a87c7dc429c0597bb04181cd25047ce47ea66d7b2d0397e89f0d4db24b52e5",
+      "path": "cache-requests/00-unit-application.json"
+    },
+    {
+      "gitBlob": "5022f5b185892a266c6bb8c9fd634af9045dd000",
+      "bytes": 22895,
+      "sha256": "10a6c5e3b14b466a5b182292a85e5b9936c917cb5a143a0d7d1557e668c5a345",
+      "path": "cache-receipts/00-unit-application.json"
+    }
+  ],
+  "observation": {
+    "source": {
+      "gitBlob": "de961b40a3a2d3c9c3cd7a03837dfc085d62e2cc",
+      "bytes": 7525,
+      "sha256": "841ae77654a0362a549010111b540b8facac6bee609d6f6aa6333344008afabd"
+    },
+    "tool": {
+      "gitBlob": "d70730ebbf258c1645eb158c2a097584586bc8fc",
+      "bytes": 12662,
+      "sha256": "c2ff00af554b834befef83f3e106b0b7762c10bcd291e82243abd9b7726f43a1"
+    },
+    "stdout": {
+      "gitBlob": "c91d295124e128bc7304c5fddac173ba10f56944",
+      "bytes": 11676,
+      "sha256": "2eeb7305c364f47713260e668ad2a91b2662c60e44a7db8b962fa22e59fb2ac9"
+    },
+    "seconds": 0.45,
+    "allocation": {
+      "allDirectoryMetadataUnchanged": true,
+      "directoriesVerifiedUnchanged": 643,
+      "entries": 5994,
+      "groupTotals": {
+        ".": {
+          "allocatedBytes": 888594432,
+          "chargedBytes": 888750952,
+          "directories": 642,
+          "entries": 5994,
+          "files": 5352,
+          "logicalBytes": 870328889,
+          "other": 0
+        },
+        "binaries": {
+          "allocatedBytes": 4096,
+          "chargedBytes": 4096,
+          "directories": 1,
+          "entries": 1,
+          "files": 0,
+          "logicalBytes": 4096,
+          "other": 0
+        },
+        "cache-upper": {
+          "allocatedBytes": 501964800,
+          "chargedBytes": 501964800,
+          "directories": 257,
+          "entries": 4749,
+          "files": 4492,
+          "logicalBytes": 485741460,
+          "other": 0
+        },
+        "cache-view": {
+          "allocatedBytes": 4096,
+          "chargedBytes": 4096,
+          "directories": 1,
+          "entries": 1,
+          "files": 0,
+          "logicalBytes": 4096,
+          "other": 0
+        },
+        "cache-work": {
+          "allocatedBytes": 8192,
+          "chargedBytes": 8192,
+          "directories": 2,
+          "entries": 2,
+          "files": 0,
+          "logicalBytes": 8192,
+          "other": 0
+        },
+        "temporary": {
+          "allocatedBytes": 386613248,
+          "chargedBytes": 386769768,
+          "directories": 381,
+          "entries": 1241,
+          "files": 860,
+          "logicalBytes": 384571045,
+          "other": 0
+        },
+        "temporary/go-build3853087846": {
+          "allocatedBytes": 386609152,
+          "chargedBytes": 386765672,
+          "directories": 380,
+          "entries": 1240,
+          "files": 860,
+          "logicalBytes": 384566949,
+          "other": 0
+        }
+      },
+      "largestFiles": [
+        {
+          "chargedBytes": 118874112,
+          "links": 1,
+          "logicalBytes": 118868820,
+          "path": "cache-upper/48/48a2b84301ba793c797d00b3a4cb37152b586ae668012d6d41a6995d28776e41-d"
+        },
+        {
+          "chargedBytes": 118874112,
+          "links": 1,
+          "logicalBytes": 118868820,
+          "path": "temporary/go-build3853087846/b624/_pkg_.a"
+        },
+        {
+          "chargedBytes": 18735104,
+          "links": 1,
+          "logicalBytes": 18730958,
+          "path": "cache-upper/f7/f7236fc54f4e53791fa4eab5aef63f784d5348155435ce19247a03b4c057e629-d"
+        },
+        {
+          "chargedBytes": 18735104,
+          "links": 1,
+          "logicalBytes": 18730958,
+          "path": "temporary/go-build3853087846/b360/_pkg_.a"
+        },
+        {
+          "chargedBytes": 13078528,
+          "links": 1,
+          "logicalBytes": 13070896,
+          "path": "cache-upper/65/65afbb078840e4da6af457612269855d23256ffb6f4736c5ac390068f47ca67e-d"
+        },
+        {
+          "chargedBytes": 13078528,
+          "links": 1,
+          "logicalBytes": 13070896,
+          "path": "temporary/go-build3853087846/b625/_pkg_.a"
+        },
+        {
+          "chargedBytes": 12701696,
+          "links": 1,
+          "logicalBytes": 12694902,
+          "path": "cache-upper/a6/a6851ffff54167f9931e68096d3061cff6fdf6917f6ba946ac109a59d4055c00-d"
+        },
+        {
+          "chargedBytes": 12316672,
+          "links": 1,
+          "logicalBytes": 12309054,
+          "path": "cache-upper/b1/b1462723813f7d6341a8172ca73970b5048d5473446cd5d7f82e954d3f62aef3-d"
+        },
+        {
+          "chargedBytes": 12316672,
+          "links": 1,
+          "logicalBytes": 12309054,
+          "path": "temporary/go-build3853087846/b348/_pkg_.a"
+        },
+        {
+          "chargedBytes": 8540160,
+          "links": 1,
+          "logicalBytes": 8533174,
+          "path": "cache-upper/dc/dcb2b8b3ab3412b8ecc96c8de2490d8654c23684c5fd70dd900d467c62beb197-d"
+        },
+        {
+          "chargedBytes": 8540160,
+          "links": 1,
+          "logicalBytes": 8533174,
+          "path": "temporary/go-build3853087846/b388/_pkg_.a"
+        },
+        {
+          "chargedBytes": 6307840,
+          "links": 1,
+          "logicalBytes": 6302152,
+          "path": "cache-upper/f4/f4abb2e4bd8d0f1ac3f3ca5a7f28eb825f38ef6715d1466c30d98526121d39e6-d"
+        }
+      ],
+      "payloadBytesRead": 0,
+      "specialEntriesFirst24": [],
+      "specialTotal": 0,
+      "sourceEquivalentBuildTotal": {
+        "chargedBytes": 888755048,
+        "entries": 5995,
+        "rootChargedBytes": 4096,
+        "descendantChargedBytes": 888750952,
+        "method": "Original bounded_walk includes the BUILD root; the observation groups enumerate descendants. cache-upper totals already include their root."
+      }
+    },
+    "scope": "Post-closure metadata-only live observation, not a reconstructed runtime peak."
+  },
+  "initialObservationFailure": {
+    "source": {
+      "gitBlob": "916fac4b6ebc70d5e509688840dfff11787cf06e",
+      "bytes": 7386,
+      "sha256": "b8640cc81ababc100d71706d624f1a50e68d6f563f4be84e067f7831036c50e3"
+    },
+    "tool": {
+      "gitBlob": "f4ba0a81f6160a450a12dbbf66bea5f91690919e",
+      "bytes": 1326,
+      "sha256": "2a059cc744b36693e063e780932c3185bffa5a0a28c2d14016373fdb2c29b6eb"
+    },
+    "stdout": {
+      "gitBlob": "1620be68f1d46af046af0fa8c782073d31ec78f3",
+      "bytes": 866,
+      "sha256": "3f78d5762fcd1c7ee7499dba8e68ab75d82f97777e77fe70a1a1aed5bb145dcb"
+    },
+    "error": "Observer incorrectly required every ancestor UID=0; stopped before any artifact read or build traversal. Successor retains owned-root UID constraint and stable identity for existing ancestors."
+  },
+  "requestReadyObservation": {
+    "source": {
+      "gitBlob": "e1213d3a665371454453fa36d7762e4710ec0402",
+      "bytes": 7429,
+      "sha256": "c05bcff89c0cf66e8cfef92d94e24bc5757e51042240c800d46b658b1e22660e"
+    },
+    "tool": {
+      "gitBlob": "d3235c825b182e97a3c9d819f02dc9e25b2e875a",
+      "bytes": 40198,
+      "sha256": "7e5220a5ac6e95edc3e5b8fb843e31dea5d2b4b653a31c958435399057d8e556"
+    },
+    "stdout": {
+      "gitBlob": "0f317e985836f9abfdb480dcf48dd3a9137e56d8",
+      "bytes": 39684,
+      "sha256": "006e17f5c1b5424a1319f9cb6bdf23b6caff5ca72c62fc71fca1acba38079e7d"
+    },
+    "seconds": 0.06
+  },
+  "allEvidenceAndBuildFilesPreserved": true,
+  "oldAcceptedOriginNotReplayed": true,
+  "native11Status": "Source preparation only, independent failed-cache admission and new owned roots required.",
+  "retained20TestCreditFromOriginalEvidenceOnly": true,
+  "swift23Native64C16StillUnrun": true
+}

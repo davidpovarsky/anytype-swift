@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_b05af4f9fb3e4714926eab2ea536fd36/w1_native10_failure_fixed_observation.py", line 94, in <module>
+    rfd=directory(ROOT);bfd=directory(BUILD)
+        ^^^^^^^^^^^^^^^
+  File "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_b05af4f9fb3e4714926eab2ea536fd36/w1_native10_failure_fixed_observation.py", line 22, in directory
+    if not stat.S_ISDIR(s.st_mode) or s.st_uid!=0: raise RuntimeError('directory ownership '+accum)
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: directory ownership /mnt/development
