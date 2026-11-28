@@ -1,0 +1,83 @@
+{
+  "schema": "pinkha-e-native9-dispatch3-actual-outcome-v1",
+  "status": "ACTUAL_MEMORY_REFUSAL_BEFORE_NATIVE_ENTRY_NO_RUNTIME_CREDIT",
+  "job": "job_49a7d7140b62",
+  "startedAtUTC": "2026-11-28T19:22:53.713952+00:00",
+  "finishedAtUTC": "2026-11-28T19:22:53.802805+00:00",
+  "durationSeconds": 0.09,
+  "exitCode": 1,
+  "source": {
+    "gitBlob": "a9125864fec0f2b49ecef360b2da7ddecbd138cc",
+    "bytes": 20053,
+    "sha256": "6391b0df64e5d177926fb26fcdb7f444beca864d4de08c0ceaf0b1380c73d01e"
+  },
+  "plan": {
+    "gitBlob": "742017bc60acf5efe99a8738c3b7b95ac95a64e5",
+    "sha256": "7b67629f5fa2dae7f26de9aa9f0a8ca0fc5b02e4a3156d15b0361a351dc31b55"
+  },
+  "release": {
+    "gitBlob": "5a1762343892bcb04f7b628ab7f5da56a00eb236",
+    "sha256": "ce1904a504f65cc00fe540ecd9a95629665b08d5edd0523582e066adba81ec98",
+    "count": 1,
+    "consumed": true
+  },
+  "raw": {
+    "terminal": {
+      "gitBlob": "55e479781fdc1bc7d65371d668e2058d230f966c",
+      "bytes": 3597,
+      "sha256": "e54f1461f277a5dfcc8fed0b6f55188748f1b89fd35478d279596828829927ff"
+    },
+    "tool": {
+      "gitBlob": "be8c1d6e7cc8e0f51a593e40ce45090494edae66",
+      "bytes": 4311,
+      "sha256": "d793fede7e96681273bd708edffab7812f54215a63f859f1a46710c72173d1cd"
+    },
+    "nanosecondIntegers": "Preserved only in verbatim raw JSON strings; this summary does not reserialize the full metadata."
+  },
+  "passedChecks": [
+    "Complete custody and retirement receipt hashes, exact physical owners, status/count/isolation fields.",
+    "Both retired RAM roots absent.",
+    "Exact installed f4e native source, full metadata unchanged.",
+    "Exact T2 cache directory owner, metadata only.",
+    "All four future runtime/build paths absent.",
+    "Original ROOT and DEV free-space floors."
+  ],
+  "failedCheck": {
+    "name": "original memory floor plus 128 MiB immediate dispatcher reserve",
+    "memAvailableBytes": 2931937280,
+    "requiredMemoryBytes": 3355443200,
+    "shortfallBytes": 423505920,
+    "originalFloorBytes": 3221225472,
+    "originalFloorShortfallBytes": 289288192,
+    "originalReserveBytes": 134217728
+  },
+  "resourceChange": {
+    "rootEvidenceCommit": "0f15d072ca95aa191932fd3d0d43863a5f13a4f2",
+    "custodySHA256": "175a9df7229080d73826061235ad72ae737f812c768ad16eed179f508d05dcd1",
+    "retirementSHA256": "8c6d04df0d32e76b867dc6d7272352079cd4f285d0904cebdc7d0b7c0fe2eaa9",
+    "retiredFiles": 5822,
+    "retiredDirectories": 1135,
+    "retiredAllocatedFileBytes": 390639616,
+    "copiedDestination": "Standalone byte custody; not a restored overlay or admitted compiler cache."
+  },
+  "effects": {
+    "nativeControllerEntered": false,
+    "newRuntimeOutput": false,
+    "newBuildOutput": false,
+    "dispatcherChildren": 0,
+    "compilers": 0,
+    "newTestMethods": 0,
+    "nativeCommands": 0,
+    "swift23Executed": false,
+    "NCacheRelease": false
+  },
+  "preservation": {
+    "priorEvidenceTip": "492e58fd79c6ec6705d1c345bcabee30d68424c0",
+    "bothEarlierRefusalsUnchanged": true,
+    "qualifiedSourceInstallationUnchanged": true,
+    "nativeF4EUnchanged": true,
+    "swift6E3AUnchanged": true,
+    "acceptedCohortsReplayed": false
+  },
+  "remaining": "No automatic retry. Native117 remains unqualified for this continuation, Swift23 remains NOT_RUN, and N native64 cannot consume a missing prerequisite receipt. A new explicit release and fresh original admission would be required for any later invocation."
+}
