@@ -70,10 +70,12 @@ public actor AnyDestinationMigrationExecutor {
     /// The journal parent must be a private application-owned existing folder.
     /// `verifySource` below is supplied by the native captured-source adapter;
     /// it must recheck that exact capture's current authorization/checkpoint.
-    public init(client: AnyHTTPClient, journalDirectory: URL) {
+    public init(client: AnyHTTPClient, journalDirectory: URL,
+                nativeBinding: AnyNativeAccountRunBinding? = nil) {
         self.journalDirectory = journalDirectory
         factory = { plan, authorize in
-            try await AnyDestinationNativeClients.open(client: client, plan: plan, authorize: authorize)
+            try await AnyDestinationNativeClients.open(client: client, plan: plan,
+                nativeBinding: nativeBinding, authorize: authorize)
         }
         checkpointHook = { _ in }
     }
@@ -159,7 +161,8 @@ public actor AnyDestinationMigrationExecutor {
                         dataset: AnyPreparedImmutableRecordIntent.ownedDataset(ownerTypeID: owner, key: key), authorize: operationAdmit)
                 } else { immutableSchema = nil }
                 let intent = try AnyDestinationNativeIntent.make(resolved, binding: plan.binding,
-                    sourceKey: item.sourceKey, sequence: sequence, inlineContent: content, immutableSchema: immutableSchema)
+                    sourceKey: item.sourceKey, sequence: sequence, inlineContent: content, immutableSchema: immutableSchema,
+                    renditionOriginal: Self.renditionOriginal(for: resolved, index: index, entries: entries, plan: plan))
                 entry = .init(index: index, sourceKey: item.sourceKey,
                     itemSHA256: AnyContentDigest.sha256(try AnyDestinationMigrationJournal.encoded(item)),
                     resolvedOperation: resolvedBytes, expectedApplySequence: sequence, inlineContent: content,
@@ -170,7 +173,7 @@ public actor AnyDestinationMigrationExecutor {
                 try journal.save(entry)
                 try await checkpointHook(index)
             }
-            let intent = try Self.intent(entry, plan: plan)
+            let intent = try Self.intent(entry, plan: plan, entries: entries)
             if let previous = entry.receipts.last { try Self.requireNonterminal(previous, sourceKey: item.sourceKey) }
             let prepared: AnyJSON
             do {
@@ -179,7 +182,10 @@ public actor AnyDestinationMigrationExecutor {
                 // Only a native 404 with no prior native receipt permits initial
                 // preparation. Network/auth/corruption errors are never absence.
                 let payload: URL?
-                if case .file = intent { payload = try await payloads(item.sourceKey) } else { payload = nil }
+                switch intent {
+                case .file, .rendition: payload = try await payloads(item.sourceKey)
+                default: payload = nil
+                }
                 prepared = try await driver.prepare(intent, payload: payload, authorize: operationAdmit)
             }
             try Self.record(prepared, in: &entry, intent: intent, journal: journal)
@@ -206,7 +212,7 @@ public actor AnyDestinationMigrationExecutor {
         // This is a sequence of current native reads, not an atomic Space view.
         for index in entries.indices {
             var entry = entries[index]
-            let intent = try Self.intent(entry, plan: plan)
+            let intent = try Self.intent(entry, plan: plan, entries: entries)
             let current = try await driver.status(intent, authorize: operationAdmit)
             try Self.record(current, in: &entry, intent: intent, journal: journal)
             try Self.requireNonterminal(current, sourceKey: entry.sourceKey)
@@ -217,7 +223,7 @@ public actor AnyDestinationMigrationExecutor {
         try await operationAdmit()
         return .init(binding: plan.binding, source: plan.source, mappings: ordered,
                      totalItems: plan.items.count, allItemsReconciled: true,
-                     verificationIntents: try entries.map { try Self.intent($0, plan: plan) })
+                     verificationIntents: try entries.map { try Self.intent($0, plan: plan, entries: entries) })
     }
 
 
@@ -235,6 +241,7 @@ public actor AnyDestinationMigrationExecutor {
         var byKey: [Data: AnyDestinationMigrationMapping] = [:]
         var mappings: [AnyDestinationMigrationMapping] = []
         var intents: [AnyDestinationNativeIntent] = []
+        var entries: [AnyDestinationJournalEntry] = []
         var propertyGroups = Set<Data>()
         var creationProperties: [Data: AnyJSON] = [:]
         for (index, item) in plan.items.enumerated() {
@@ -253,7 +260,7 @@ public actor AnyDestinationMigrationExecutor {
                 try Self.requireDisjointCreationFields(object: object, owner: owner, patch: patch,
                                                        properties: creationProperties)
             }
-            let intent = try Self.intent(entry, plan: plan)
+            let intent = try Self.intent(entry, plan: plan, entries: entries)
             for pair in zip(entry.receipts, entry.receipts.dropFirst()) {
                 try Self.compare(pair.0, pair.1, sourceKey: item.sourceKey)
             }
@@ -261,7 +268,7 @@ public actor AnyDestinationMigrationExecutor {
             guard byKey.updateValue(mapping, forKey: Data(item.sourceKey.utf8)) == nil else {
                 throw AnyDestinationMigrationError.journalCorrupt
             }
-            mappings.append(mapping); intents.append(intent)
+            mappings.append(mapping); intents.append(intent); entries.append(entry)
             if case .object(_, _, .literal(let values)) = resolved {
                 creationProperties[Data(mapping.objectID.utf8)] = values
             }
@@ -274,14 +281,42 @@ public actor AnyDestinationMigrationExecutor {
     }
 
     private static func intent(_ entry: AnyDestinationJournalEntry,
-                               plan: AnyDestinationMigrationPlan) throws -> AnyDestinationNativeIntent {
+                               plan: AnyDestinationMigrationPlan,
+                               entries: [AnyDestinationJournalEntry]) throws -> AnyDestinationNativeIntent {
         let operation = try JSONDecoder().decode(AnyDestinationMigrationOperation.self, from: entry.resolvedOperation)
         let value = try AnyDestinationNativeIntent.make(operation, binding: plan.binding, sourceKey: entry.sourceKey,
-            sequence: entry.expectedApplySequence, inlineContent: entry.inlineContent, immutableSchema: entry.immutableRecordSchema)
+            sequence: entry.expectedApplySequence, inlineContent: entry.inlineContent, immutableSchema: entry.immutableRecordSchema,
+            renditionOriginal: renditionOriginal(for: operation, index: entry.index, entries: entries, plan: plan))
         guard value.identity.id == entry.intentID, value.identity.spec == entry.specBytes,
               value.identity.sha == entry.specSHA256 else { throw AnyDestinationMigrationError.journalCorrupt }
         for receipt in entry.receipts { try value.validateReceipt(receipt) }
         return value
+    }
+
+    /// Reconstruct only the exact earlier original-file operation. Historical
+    /// receipt facts provide immutable provenance; the native rendition route
+    /// separately rechecks current owner, original row, ACL and tag uniqueness.
+    private static func renditionOriginal(for operation: AnyDestinationMigrationOperation, index: Int,
+        entries: [AnyDestinationJournalEntry], plan: AnyDestinationMigrationPlan) throws -> AnyPreparedRenditionOriginal? {
+        guard case .rendition(_, let originalKey, _, _, _, _, _) = operation else { return nil }
+        let matching = entries.filter { $0.sourceKey.utf8.elementsEqual(originalKey.utf8) }
+        guard matching.count == 1, let entry = matching.first, entry.index < index,
+              plan.items.indices.contains(entry.index),
+              plan.items[entry.index].sourceKey.utf8.elementsEqual(originalKey.utf8),
+              case .file = plan.items[entry.index].operation,
+              let receipt = entry.receipts.last else {
+            throw AnyDestinationMigrationError.journalCorrupt
+        }
+        // A rendition cannot be an ancestor, so this recursive call has no
+        // rendition dependency and cannot follow an unbounded journal chain.
+        let original = try intent(entry, plan: plan, entries: [])
+        switch original {
+        case .inlineFile(let value):
+            return try .init(AnyPreparedInlineFileReceipt(receipt, intent: value))
+        case .file(let value):
+            return try .init(AnyPreparedFileReceipt(receipt, intent: value))
+        default: throw AnyDestinationMigrationError.journalCorrupt
+        }
     }
 
     private static func resolve(_ reference: AnyDestinationReference,
@@ -319,7 +354,7 @@ public actor AnyDestinationMigrationExecutor {
 
     private static func isComplete(_ value: AnyJSON) -> Bool {
         value["stage"]?.string == "complete" && value["outcome"]?.string == "committed" &&
-        (value["kind"]?.string != "file" || value["localFileComplete"]?.bool == true)
+        (!["file", AnyPreparedRenditionIntent.kind].contains(value["kind"]?.string ?? "") || value["localFileComplete"]?.bool == true)
     }
     private static func requireNonterminal(_ value: AnyJSON, sourceKey: String) throws {
         guard let outcome = value["outcome"]?.string else { throw AnyDestinationMigrationError.journalCorrupt }
@@ -333,7 +368,8 @@ public actor AnyDestinationMigrationExecutor {
             guard let a = old[key]?.string else { return true }
             return new[key]?.string.map { Data($0.utf8) } == Data(a.utf8)
         }
-        guard ["intentId", "fingerprint", "objectId", "fileId", "rootCid", "ownerObjectId", "specSHA256"].allSatisfy(same) else {
+        guard ["intentId", "fingerprint", "objectId", "fileId", "rootCid", "ownerObjectId", "specSHA256",
+               "originalIntentId", "originalFileId", "variant", "renditionContract"].allSatisfy(same) else {
             throw AnyDestinationMigrationError.changedIdentity(sourceKey)
         }
         if let previous = old["recordIds"]?.array, !previous.isEmpty {
@@ -350,7 +386,8 @@ public actor AnyDestinationMigrationExecutor {
         let order: [String: Int] = ["root-prepared": 0, "root-committed": 1, "bootstrap-prepared": 2,
             "block-prepared": 0, "definition-root-prepared": 0, "definition-root-committed": 1,
             "definition-bootstrap-prepared": 2, "definition-property-prepared": 0, "definition-part-prepared": 0,
-            "properties-prepared": 0, "immutable-record-prepared": 0, "file-prepared": 0, "file-root-committed": 1, "file-row-committed": 2, "complete": 3]
+            "properties-prepared": 0, "immutable-record-prepared": 0,
+            "rendition-prepared": 0, "rendition-row-committed": 1, "file-prepared": 0, "file-root-committed": 1, "file-row-committed": 2, "complete": 3]
         // Preserve a terminal native outcome even when deletion projects it to
         // a pre-commit stage. It still halts immediately and cannot be revived.
         if new["outcome"]?.string == "prepared" || new["outcome"]?.string == "committed" {

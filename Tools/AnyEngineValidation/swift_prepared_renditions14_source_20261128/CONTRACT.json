@@ -1,0 +1,451 @@
+{
+  "schema": "pinkha-c-swift-prepared-renditions14-contract-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_NOT_COMPILED_NOT_RUN",
+  "graph": {
+    "path": "SOURCE_GRAPH.json",
+    "gitBlob": "4472878e889cb1db60a87ae0945fd60a16c4e5ad",
+    "bytes": 343155,
+    "sha256": "42c9f964c02a160fab3ccee6702fcb62d53bd1fb369628db40e6a35cf76a5620"
+  },
+  "selection": {
+    "path": "METHOD_SELECTION.json",
+    "gitBlob": "89c4b38a46f19a5d5a2c8408429f051043c8eb75",
+    "bytes": 11339,
+    "sha256": "677814f8f9bc932c674ef534c256ada481ea38f6fca2a92037a837faa60dad24"
+  },
+  "basis": {
+    "image136": {
+      "gitBlob": "04c27d22c7d0e8f7b7243be94b0fd4eee114dce2",
+      "bytes": 228887,
+      "sha256": "473878542f36a640b732aaca17c492572fa2c547796209dff50397646defe1cf",
+      "sourceEvidenceTip": "844c26bda4252cf7d4d2603eab4fc21567fec89c",
+      "path": "Tools/AnyEngineValidation/captured_image_originals12_20261128/SOURCE_GRAPH.json",
+      "wholeByteReadback": true,
+      "retainedParsedObjectEquality": true
+    },
+    "currentApplicationCommit": "110974b4ac1a29b9a3076af7f71df2220520c4b5",
+    "currentApplicationTree": "7bfa6442915dbad386acac96dcb105e080119b6f",
+    "currentApplicationProvenanceStory": "1220968730576448",
+    "nativeSourceCommit": "6f235ad6aa3a5225769be3a3d42c041c651cbba3",
+    "nativeEvidenceTip": "61514a9e59fd15520176326fafcc184f73e191ba",
+    "scope": "Fresh opt-in rendition plan only; original-only APIs and published old graphs stay independently qualified/unqualified as their actual evidence states."
+  },
+  "purpose": "Connect the separately proposed same-plan native prepared-rendition API to Swift immutable intents, exact journal recovery, captured-image planning, verifier census, producer lifetime and cold-context routing.",
+  "sourceScope": {
+    "productionFiles": 16,
+    "newProductionFiles": 3,
+    "replacedProductionFiles": 13,
+    "productionBytes": 379816,
+    "testFiles": 2,
+    "newSelectedMethods": 14,
+    "oldImageMethodsExcluded": 12,
+    "completeGraphFiles": 140,
+    "completeGraphBytes": 1915204,
+    "production": [
+      {
+        "name": "AnyNativePreparedRenditionMigration.swift",
+        "gitBlob": "e535b66203e907524db53b9fd51512c48254ee0c",
+        "bytes": 20201,
+        "sha256": "0597a09f749ae19debe1c63574874eb42936c1a12d585f90f4de33eef3c83de4",
+        "before": null
+      },
+      {
+        "name": "AnyNativeAccountRunBinding.swift",
+        "gitBlob": "a362548e6f4f05de21d55eb7ad7bd2e9657167ba",
+        "bytes": 5894,
+        "sha256": "feaa72f272b371e802146f7972e0df160432d517e00103e58018b722f34ef621",
+        "before": {
+          "path": "Modules/PinkhaAnyEngine/Sources/PinkhaAnyEngine/AnyNativeAccountRunBinding.swift",
+          "gitBlob": "4619be7db274b9157415e87941680d5c7af7eda1",
+          "bytes": 4716,
+          "sha256": "cdf064530bda6f738545e6025dbb1e53cfad9d2739c10f20b4f1c581fb2fadaa",
+          "currentCommit": "110974b4ac1a29b9a3076af7f71df2220520c4b5"
+        }
+      },
+      {
+        "name": "AnyHTTPClient.swift",
+        "gitBlob": "1a7d67ceec8857f56461b55d51f05a227a366ced",
+        "bytes": 34758,
+        "sha256": "950cb9d1f6eed968d67df8edccc0b97f1c85a2318cadd760208a02e5054ff8d3",
+        "before": {
+          "path": "Modules/PinkhaAnyEngine/Sources/PinkhaAnyEngine/AnyHTTPClient.swift",
+          "gitBlob": "cff52bce9d04dfa2611ee0a3de6349c660a233b6",
+          "bytes": 30415,
+          "sha256": "256b97b27f0806e7355bd8e8478983bc64e5688f3e69678efdaf04ecaf86505f",
+          "currentCommit": "110974b4ac1a29b9a3076af7f71df2220520c4b5"
+        }
+      },
+      {
+        "name": "AnyDestinationMigrationPlan.swift",
+        "gitBlob": "9e87561d858931d6cf9ee99fd7213c15949dd41f",
+        "bytes": 43626,
+        "sha256": "92adf623edea3edb6e53a6f237c068f9dd39b64a69816537e6615dbe4f389026",
+        "before": {
+          "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyDestinationMigrationPlan.swift",
+          "gitBlob": "df49d5572d0a91a68a48bee7f88882703ad2ad5c",
+          "bytes": 41312,
+          "sha256": "878a1d994dbbfd98de0f4b1a6ac4fbd9cfd3ea369b66d659e5e0b6667ba8d59e",
+          "currentCommit": "110974b4ac1a29b9a3076af7f71df2220520c4b5"
+        }
+      },
+      {
+        "name": "AnyDestinationNativeMigration.swift",
+        "gitBlob": "524a9839c2f273064932ab09f4cfff059fe0f458",
+        "bytes": 27948,
+        "sha256": "7c8828f186699b8a2f6a2a5cc13f13f12575558ed1aec18f86c7f7d458236c27",
+        "before": {
+          "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyDestinationNativeMigration.swift",
+          "gitBlob": "f4f23e111468ca494ae661019610463247161df5",
+          "bytes": 24363,
+          "sha256": "b47533f131f3919336c9667d80be1911aedcd131544b5e73ee8910f100d18850",
+          "currentCommit": "110974b4ac1a29b9a3076af7f71df2220520c4b5"
+        }
+      },
+      {
+        "name": "AnyDestinationMigrationExecutor.swift",
+        "gitBlob": "3cfb8d2c447f296fef9b563a9be21b083b78be79",
+        "bytes": 27500,
+        "sha256": "65a27d9588215022fb924c4482c94f2a15033093ab0e8fefb7650beb473becf3",
+        "before": {
+          "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyDestinationMigrationExecutor.swift",
+          "gitBlob": "aeca8507f67581edb57d315fe43322c6946edc0d",
+          "bytes": 25038,
+          "sha256": "37a827abab7f8458ff0274bc0cc99a65ba62ea6068e7498d025be7fee1fee8dd",
+          "currentCommit": "110974b4ac1a29b9a3076af7f71df2220520c4b5"
+        }
+      },
+      {
+        "name": "AnyDestinationMigrationVerifier.swift",
+        "gitBlob": "4221e6239288d53ab890d2aff18e6ac5f77a0ee3",
+        "bytes": 39606,
+        "sha256": "fc78c5a5fb3438ae085a1a02fced9805e962c74a49ed89c8625b1fdb63f10505",
+        "before": {
+          "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyDestinationMigrationVerifier.swift",
+          "gitBlob": "b83d7cbd0fc8eca43a08fb0085544f621cee3ece",
+          "bytes": 38447,
+          "sha256": "e258557056b1cc699026c08ace93250248dfc626cc29c853ce39eb3cbf4576a9",
+          "currentCommit": "110974b4ac1a29b9a3076af7f71df2220520c4b5"
+        }
+      },
+      {
+        "name": "AnyHeartNativeCapturedRenditionPlan.swift",
+        "gitBlob": "5e52a7e759c76a126f2a7c5199bbe977899a76c2",
+        "bytes": 7060,
+        "sha256": "f0868139d0583d904614bfee4197a9b460c01829b239d998fc045ac1ee9c5357",
+        "before": null
+      },
+      {
+        "name": "AnyHeartNativeContentComposition.swift",
+        "gitBlob": "f5797121099a707f53c00db019c20379884f8d5e",
+        "bytes": 8346,
+        "sha256": "cf9d1fa98dc77f370de8ec022f00d95053b489aab6100cee5ea4cf487ab05b2b",
+        "before": {
+          "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartNativeContentComposition.swift",
+          "gitBlob": "d055442bcf7c9d245916ad83cb251f90ea1e0d6f",
+          "bytes": 7525,
+          "sha256": "14f75ebf5ff69f842708fb13746e4e1273863432d36426cc98be31cee98cf8ed",
+          "currentCommit": "110974b4ac1a29b9a3076af7f71df2220520c4b5"
+        }
+      },
+      {
+        "name": "AnyHeartNativeSourcePreservation.swift",
+        "gitBlob": "bd9a9bb51b7e70ae868ddffd22dbef79ede5062d",
+        "bytes": 21480,
+        "sha256": "3350994854486a07c06e7c19735dac9969f888eed0133fe446a918852ad0ab87",
+        "before": {
+          "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartNativeSourcePreservation.swift",
+          "gitBlob": "75858128d74918f826bdc48bad478a7bd2260e3c",
+          "bytes": 21048,
+          "sha256": "16223ae2abbe31cfddc39b08246ea4d398fd1e80acee1dba0fd574c4b6ddf738",
+          "currentCommit": "110974b4ac1a29b9a3076af7f71df2220520c4b5"
+        }
+      },
+      {
+        "name": "AnyNativeImportedContextReference.swift",
+        "gitBlob": "acd6aa989227f8e737ed9ee556be2a1ccf81ecdc",
+        "bytes": 14019,
+        "sha256": "798762dfcadc252509119f85f369dad975a145b2dafba5809881fa28c6f76efb",
+        "before": {
+          "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeImportedContextReference.swift",
+          "gitBlob": "dc6e21e129a02cf75ff6b1bd0598dedaac1d9267",
+          "bytes": 12903,
+          "sha256": "5594056fd2e8a5e08a02bd670f0f534187eab0ca7722c9c6cbedcf474bc929cd",
+          "currentCommit": "110974b4ac1a29b9a3076af7f71df2220520c4b5"
+        }
+      },
+      {
+        "name": "AnyNativeImportedRenditions.swift",
+        "gitBlob": "1093648660d874339344fef9c28aa26b23393b05",
+        "bytes": 5616,
+        "sha256": "cfbff7e169a72cde4d16e8fba81c2eb0bc190bc901a7bbe2c256c84ceaa7ab7f",
+        "before": null
+      },
+      {
+        "name": "AnyNativeImportedContextOwner.swift",
+        "gitBlob": "52850da380fe61494b037a0d3e7b1f0892fd9937",
+        "bytes": 39628,
+        "sha256": "41162f6c4336bf9fe9dc9cb8d1fba8adb9bad5a7d4dd13ce8871a9077cf8fec4",
+        "before": {
+          "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyNativeImportedContextOwner.swift",
+          "gitBlob": "8b412c87c407a022c728ace30954775479e53f38",
+          "bytes": 36792,
+          "sha256": "1e8fc76310e4a34d93ab72491a003e652c0b8792e723f519a53c8c6356ae4623",
+          "currentCommit": "110974b4ac1a29b9a3076af7f71df2220520c4b5"
+        }
+      },
+      {
+        "name": "AnyHeartMigrationPrivateStorage.swift",
+        "gitBlob": "1342c3ea1a57ec5980889998bfe8d72b7061597b",
+        "bytes": 24642,
+        "sha256": "1f485980dae304ff3d42cb709dff4998722c704fe12471c3db77b48c16e47e00",
+        "before": {
+          "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartMigrationPrivateStorage.swift",
+          "gitBlob": "d5073dd9d94684e75fb9af6d1468a83db9c552df",
+          "bytes": 22086,
+          "sha256": "a14e246e185042ff728b7bc4bb976aab903a265587f48e35415fd89fa97a0daf",
+          "currentCommit": "110974b4ac1a29b9a3076af7f71df2220520c4b5"
+        }
+      },
+      {
+        "name": "AnyHeartNativeMigrationProducer.swift",
+        "gitBlob": "7b5889c8b4ab61cb0fb7fcb3b64208daf77a62e7",
+        "bytes": 38121,
+        "sha256": "14114de087b6948ed7f8f49469af9235bf02ef74958cc6b858f8ca6606f231ad",
+        "before": {
+          "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartNativeMigrationProducer.swift",
+          "gitBlob": "31ba7704def9c2f9c48cfff1e117c2606f2dc1c5",
+          "bytes": 35693,
+          "sha256": "8f6f987b099beab83a615482955d9b473a803fba09d48b3c83ce6d6b279ab482",
+          "currentCommit": "110974b4ac1a29b9a3076af7f71df2220520c4b5"
+        }
+      },
+      {
+        "name": "AnyHeartNativeOrdinaryPropertyCompletionPlan.swift",
+        "gitBlob": "742514a5377d800a1b5d672f62a65977240b9a2a",
+        "bytes": 21371,
+        "sha256": "6d5d11a539d567c4552fbe6f1f6c2b855bb8e8c1ea01c61cd11058a9dd1c97a8",
+        "before": {
+          "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartNativeOrdinaryPropertyCompletionPlan.swift",
+          "gitBlob": "c238cb671f83ddcc81d9b150175b3a160ec181f6",
+          "bytes": 21263,
+          "sha256": "13ba01cc3beaa236495ab72496b3f91c9529070aae416c65a5b15ad1ae440858",
+          "currentCommit": "110974b4ac1a29b9a3076af7f71df2220520c4b5"
+        }
+      }
+    ],
+    "tests": [
+      {
+        "path": "Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativePreparedRenditionTests.swift",
+        "gitBlob": "3d8e4c8da7178d0c61946f964de9126cb009e19a",
+        "bytes": 30125,
+        "sha256": "7739fcf3e683f3505c2da47bb9befdb75d55999da81f24a9bed482225090d754",
+        "selectedMethods": [
+          "NativePreparedRenditionTests/testOriginalReceiptRequiresCompleteSamePlanOwnerAndExactSourceIdentity",
+          "NativePreparedRenditionTests/testCanonicalRenditionSpecRetainsOpaqueTagMimeAndZeroByteDigest",
+          "NativePreparedRenditionTests/testRenditionReceiptBindsCarrierOriginalTagTierAndCompletion",
+          "NativePreparedRenditionTests/testPlanRejectsForwardVariantAncestorForeignOwnerAndDuplicateTag",
+          "NativePreparedRenditionTests/testLostPrepareAcknowledgmentReconcilesWithoutSecondBody",
+          "NativePreparedRenditionTests/testAmbiguityAndUnrelated404NeverPermitRenditionBody",
+          "NativePreparedRenditionTests/testJournalResumeAndColdReadRebuildOriginalProvenanceAndRejectTampering",
+          "NativePreparedRenditionTests/testV3LocatorRequiresRenditionDigestAndExcludesLegacyOppositeFields",
+          "NativePreparedRenditionTests/testBoundRouteHeadersAcknowledgmentAndExplicitZeroByteCopy"
+        ],
+        "status": "SOURCE_ONLY_NOT_PARSED_NOT_COMPILED_NOT_RUN"
+      },
+      {
+        "path": "Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeCapturedImageProjectionTests.swift",
+        "gitBlob": "c47bb886b2c0fb3d297d9c84f92dc88c3e49a483",
+        "bytes": 76949,
+        "sha256": "412b48ddf700d68b5c0249de9588ebf382f7cd9f9be00e4345faa66e50cde699",
+        "selectedMethods": [
+          "NativeCapturedRenditionPlanTests/testVerifiedCaptureBindsThreeExplicitPathsToOneOriginalAndOwner",
+          "NativeCapturedRenditionPlanTests/testOptInChangesFreshPlanWithoutChangingExistingOriginalItems",
+          "NativeCapturedRenditionPlanTests/testGenericAndZeroFileOptInPreservePlanBytesWithoutNewRenditionContract",
+          "NativeCapturedRenditionPlanTests/testEqualPayloadAssociationsStayDistinctAndExifRemainsOpaque",
+          "NativeCapturedRenditionPlanTests/testColdArchiveReconstructsOptInGraphAndRetainsOriginalClosureRefusals"
+        ],
+        "excludedMethods": [
+          "NativeCapturedImageProjectionTests/testOriginalPathWinsOverLargestRenditionAndHeadSummary",
+          "NativeCapturedImageProjectionTests/testHeadAndCaptureOrdersJoinByPathAndPropertyRepeatsRemainOrdered",
+          "NativeCapturedImageProjectionTests/testEqualResizePayloadContentAndEncryptionValuesAreAllowedAcrossDistinctPaths",
+          "NativeCapturedImageProjectionTests/testVariantCensusOriginalFlagAndSourceMetadataCannotBeInvented",
+          "NativeCapturedImageProjectionTests/testParallelMetadataMillsWidthsAndPathKeysMustCorrespondExactly",
+          "NativeCapturedImageProjectionTests/testSelfIconAndActualRawFileBlockIndexAreRequired",
+          "NativeCapturedImageProjectionTests/testUnknownImageShapeFallbackAndSharedDocumentOwnershipStayRefused",
+          "NativeCapturedImageProjectionTests/testGenericIntentsStayUnchangedWhenImageRenditionsAreAdded",
+          "NativeCapturedImageProjectionTests/testImageTargetTypeRestrictionIsNotPromotedByOriginalPayloadSupport",
+          "NativeCapturedImageProjectionTests/testOptionsAndPositiveWidthsAreBoundObservationsNotDecodedMetadata",
+          "NativeCapturedImageProjectionTests/testCompleteSyntheticBundlePreservesAllRenditionsAndOneOriginalItem",
+          "NativeCapturedImageProjectionTests/testColdArchiveReconstructsAllImageBytesAndStillRejectsMissingSelfIcon"
+        ],
+        "before": {
+          "gitBlob": "1cb1167ad187e9fe009c24474d1d51628231457d",
+          "bytes": 63164,
+          "sha256": "f75d94e4bc5168114bcba667ac6183f8471426bbc471636d86af46d33036147f"
+        },
+        "derivation": "Append only: entire old 63,164-byte file is byte-identical; remove the appended new five-method class to recover it exactly.",
+        "status": "SOURCE_ONLY_NOT_PARSED_NOT_COMPILED_NOT_RUN"
+      }
+    ]
+  },
+  "oldBehavior": {
+    "originalOnlyEntryPoints": [
+      "AnyHeartNativeMigrationProducer.execute(_:inDestination:)",
+      "AnyHeartNativeMigrationProducer.executeWithOrdinaryProperties(_:inDestination:)"
+    ],
+    "entryPointBodies": "Exact whole method bodies retained; new explicit opt-in route shares existing ownership and authorization code.",
+    "oldPlanBytes": "The opt-in defaults to false. Optional absent fields remain omitted. Generic and zero-file captures produce no rendition projection. Source correspondence and focused controls are prepared; no new runtime byte-compatibility result is claimed.",
+    "journal": "Existing AnyDestinationMigrationJournal source and wire encoding unchanged; exact original typed receipts are reconstructed from earlier committed entries.",
+    "unchangedFileProjection": "Published generic/image FilePlan and ImageProjection remain unchanged.",
+    "history": "Published generic13, image12, native16 and all prior acceptance receipts keep their original scopes."
+  },
+  "originalProvenance": {
+    "admitted": "Only a complete, current AnyPreparedInlineFileReceipt or a complete AnyPreparedFileReceipt with local content adoption can construct AnyPreparedRenditionOriginal.",
+    "binding": [
+      "account",
+      "Space",
+      "store",
+      "planID",
+      "planSHA256",
+      "sourceKey",
+      "intentID",
+      "specSHA256",
+      "fingerprint",
+      "carrier objectID",
+      "ownerObjectID",
+      "fileID"
+    ],
+    "order": "The original file operation must be an earlier operation in the same immutable plan with the same source object and destination owner. A rendition cannot parent another rendition.",
+    "exclusions": [
+      "loose file ID adoption",
+      "cross-plan original reuse",
+      "modified or obsolete original receipt",
+      "forward reference",
+      "duplicate original/tag within plan",
+      "arbitrary external owner"
+    ]
+  },
+  "renditionIdentity": {
+    "kind": "fileRenditionV1",
+    "tags": [
+      "pinkha-heart-v1-large",
+      "pinkha-heart-v1-small",
+      "pinkha-heart-v1-exif"
+    ],
+    "sourceAssociations": "Distinct verified native source paths remain distinct even when payload/content/key values alias. Original path is chosen by exact source witness, never largest width.",
+    "sealedContent": "Exact captured member bytes, size, MIME and SHA256 are included in immutable source material and native spec. EXIF bytes remain opaque, including a misleading image MIME.",
+    "bounds": "Native prepared-rendition spec <=8KiB, request metadata <=16KiB, bytes0...512MiB; preserved capture/archive admission remains subject to its existing bounds.",
+    "headMetadata": "Source file-head/options/width observations remain retained and bound by the captured source. No new protobuf options decoder or inferred dimensions/EXIF semantics."
+  },
+  "nativeClient": {
+    "routes": [
+      "GET /v1/spaces/{space}/pinkha/migration/rendition/capabilities",
+      "GET /v1/spaces/{space}/pinkha/migration/intents/{intent}/rendition",
+      "PUT /v1/spaces/{space}/pinkha/migration/intents/{intent}/rendition/prepare",
+      "POST /v1/spaces/{space}/pinkha/migration/intents/{intent}/rendition/commit"
+    ],
+    "runBinding": "Use one admitted AnyNativeAccountRunBinding and require captured-engine response acknowledgment; source/native run/lease checks retain their sequential observation limits.",
+    "recovery": "Only the exact unprepared intent response permits one new body. Lost prepare/commit acknowledgment escapes as uncertainty and is reconciled by exact status before any subsequent body. Ambiguity and unrelated404 fail closed.",
+    "progress": "Immutable receipt identity and strict stage advancement are checked; no ordinary Attach fallback, silent capability downgrade or first-match tag adoption.",
+    "privateCopy": "The new rendition body explicitly permits zero bytes. Existing full-file copy callers retain their default4096-byte minimum.",
+    "responseAcceptanceLimit": "The 65,536-byte JSON response check is a post-receive acceptance limit. No hard in-flight URLSession memory ceiling is claimed.",
+    "copyScope": "The unchanged copy helper is exact size/hash staging. The new zero-byte allowance adds no filesystem race-hardening claim; existing private producer storage retains its independently reviewed scope."
+  },
+  "producer": {
+    "entryPoint": "AnyHeartNativeMigrationProducer.executeWithRenditionsAndOrdinaryProperties(_:inDestination:)",
+    "result": "Existing AnyHeartNativeOrdinaryMigrationCompletion containing actual preservation/content completion, explicit Ordinary14 partition, optional supplemental checkpoint and the three encoded routing locators.",
+    "freshPlan": "Caller supplies a fresh actual plan identity for this complete opt-in graph before effects. Existing original-only completed plans are not appended to or rebound.",
+    "lifetime": "The existing source owner remains live through the complete presentation-owned destination operation. One captured destination run spans preservation/renditions and the finite ordinary stage; cancellation, native cleanup and final journal/storage checks remain owned.",
+    "ordinaryBoundary": "The strict fourteen-property capability remains finite. Exact current original definitions can be reused with immutable provenance; all-present input has no synthetic second plan/checkpoint.",
+    "storage": "Verified captured members are materialized through the existing private EXCL/readback/fsync path and retained namespace owner; no new path or caller-provided payload trust."
+  },
+  "coldReference": {
+    "version": "pinkha-native-imported-context-v3",
+    "newRequiredField": "capturedRenditionSHA256",
+    "legacy": "Closed v1/v2 key sets exclude the new field; old constructors and absent-field encoding remain intact.",
+    "reopen": "Reconstruct exact captured plan and earlier original receipts from the complete checkpoint, then observe current same-run/native receipt/lease state before and after consumers without migration replay.",
+    "directory": "AnyNativeImportedRenditionDirectory is historical routing evidence only. It exposes exact original/file/owner/tag/source correspondence, grantsNativeAuthority=false and providesImageType=false.",
+    "appPersistence": "W3 must persist exact returned locators/journal parents under its real owner and revalidate that owner before delivery. A final actor hop is not a global atomic remote observation."
+  },
+  "verification": {
+    "files": "Require exact variant and variantOf, MIME/size/plaintext digest and current receipt identity. Owner file census includes originals plus all planned rendition IDs.",
+    "nativeEnumerationPrimary": {
+      "path": "native-evidence/file-list-source-join.json",
+      "gitBlob": "73ed1ae2ce5283cc7ecf6a617a406a756818d508",
+      "bytes": 2116,
+      "sha256": "928fa6bb2f77aa67529d11b5e8182eb6b13fae305042ab28f3da208a2ca804de"
+    },
+    "scope": "The primary source join establishes ListRows enumeration, not a current account/remote completeness or runtime result."
+  },
+  "sourceReviews": {
+    "rootCore": {
+      "gitBlob": "649e948ccbb0683ecbc1998a022f74192600f1a9",
+      "bytes": 16643,
+      "sha256": "ab9daa9500ffe6ecebb8d40df86423aad36c2875ad076df311e8128aa05e977f",
+      "scope": "Root: thirteen core Host bodies, eleven complete preimage inverses against 110974, two new core files, and six primary API/file-list dependencies; source review only."
+    },
+    "typedClient": {
+      "gitBlob": "bbd3a20d4d306c0384f1395f9133ea48d3f440be",
+      "bytes": 8009,
+      "sha256": "c226cd7dd7f0361c96d5eed959aca13d2e93f651bf8b0960f4d45579b9848c2a",
+      "scope": "E: typed original provenance, closed spec/receipt, native wire and stage/status joins; source-only CLEAR."
+    },
+    "nineSyntheticControls": {
+      "gitBlob": "c6277f279f1b0220c3ca882a7b393aaea9a19264",
+      "bytes": 10733,
+      "sha256": "b449c3887c69f456bf7ba20180a3f9d314083d60c0f8e3402ccfeb72a1ab7a6a",
+      "scope": "E: all nine current methods/helpers, typed constructor/refusal/journal/v3/copy joins and exact two-draft correction inverse; source-only CLEAR.",
+      "coverageLimit": "No direct two-POST commit advancement or cancellation race test is claimed."
+    },
+    "transport": {
+      "gitBlob": "b0e81983c47208dcaf9cccda164699cdb3817a18",
+      "bytes": 4734,
+      "sha256": "9495026bd4622aac3cd275f261738a09f92888eaa4a3ede31564b6ae47d5faa8",
+      "scope": "N: exact account/run route guard and HTTP transport bodies, four literal inverse edits and current native route correspondence; source-only CLEAR."
+    },
+    "fiveCaptureControls": {
+      "gitBlob": "c303818628efd03c725acceb43ac479754b9dba7",
+      "bytes": 8693,
+      "sha256": "bf096050194f1047dcea79e20196311f5cfd23bf49b00681089bc9d63fdd878f",
+      "scope": "N: complete five appended methods, reused fixture constructor/writer, exact current helper/composition/preservation and plan/archive/file-closure joins; source-only CLEAR."
+    }
+  },
+  "qualification": {
+    "swift14": "All14 methods mandatory exactly once; old12 excluded; failures/skips/missing/extra events fail the cohort. No original182 or prior component replay.",
+    "native16": {
+      "sourceCommit": "6f235ad6aa3a5225769be3a3d42c041c651cbba3",
+      "evidenceTip": "61514a9e59fd15520176326fafcc184f73e191ba",
+      "qualificationMapGitBlob": "38fcd8c65e1707d955eed5fae00e17d4c2ba0280",
+      "qualificationMapBytes": 375672,
+      "qualificationMapSHA256": "8c8fbea7fd2dd2741e62dc8c07832d659f354c2219b49843b2443af1a787269d",
+      "currentNative64IncludesRenditions": false,
+      "requiredBeforeLiveUse": "Separately qualify native16 and explicitly compose its same-plan SDK API, guard, four captured-engine routes and exact queue source with the current native producer; derive and admit the actual source map/product. Do not adopt an earlier Apple framework as if it contained these routes.",
+      "componentFourteenNativeRequirement": "None: these fourteen selected methods use explicit synthetic DTO/transport/capture fixtures and a disposable Swift journal. A component PASS would not satisfy the native16 or Apple framework dependency."
+    },
+    "currentApp": "Source preimages are exact selected110974 bodies. Later App intake must compare whole bytes and compose explicitly; no App edit or framework adoption is performed here.",
+    "macPlatformBinding": {
+      "path": "MAC_PLATFORM_BINDING.json",
+      "gitBlob": "8b800e4018b6c795a24f29595d82a8fd9fb489fe",
+      "bytes": 8346,
+      "sha256": "267c8ff701aaf613093cececb3c06574380da8d0f1cc7e7f5a4181fb7a1e851f",
+      "role": "explicit-data-only-Mac-package-and-observation-binding"
+    },
+    "macPackage": {
+      "path": "platform/Package.swift",
+      "gitBlob": "716561ab1171d4bb0377f99091b5cb120caa7b90",
+      "bytes": 1171,
+      "sha256": "d2d3575ea203142442475e3428f53a8b7c14c7f2364666dacc1c0b009c48f0a4",
+      "role": "unexecuted-Mac-package-derived-by-three-literal-edits"
+    },
+    "platformScope": "Actual W3 package/observations now bound without modifying any140 source/binding row or14 selection. The Mac data-only package supersedes the historical Linux packaging example. All compilation/runtime gates remain unrun."
+  },
+  "remainsUnsupported": [
+    "Functional destination Image Type/layout/provider",
+    "Native thumbnail/rendition presentation and image target-Type enforcement",
+    "Unqualified source head/variant shapes, legacy/shared ownership outside the frozen file closure",
+    "Cloud upload/custody or quota guarantees",
+    "Decrypted full source-history reconstruction",
+    "Current live source/Any coexistence and App user-flow acceptance"
+  ],
+  "permissions": "No compiler, test, native/account action, source-map activation, runtime release, App edit or final integration ref update was performed or authorized by this packet."
+}

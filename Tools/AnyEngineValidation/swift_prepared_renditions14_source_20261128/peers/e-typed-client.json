@@ -1,0 +1,111 @@
+{
+  "schema": "pinkha-e-typed-prepared-rendition-source-peer-v1",
+  "status": "SOURCE_ONLY_CLEAR_IN_REQUESTED_TYPED_RECEIPT_STAGE_SCOPE",
+  "reviewer": "E /root/cutover",
+  "inputs": [
+    {
+      "key": "root_e_c_swift_rendition_source",
+      "gitBlob": "e535b66203e907524db53b9fd51512c48254ee0c",
+      "bytes": 20201,
+      "sha256": "0597a09f749ae19debe1c63574874eb42936c1a12d585f90f4de33eef3c83de4"
+    },
+    {
+      "key": "root_e_c_swift_rendition_proof",
+      "gitBlob": "fc4f5adc3c0d68710382f5e0972f32b2a708fe84",
+      "bytes": 9061,
+      "sha256": "300e4e09baab74e027d3f616c8c88d67879601d72530223d4e46a66bc4bbed1f"
+    },
+    {
+      "key": "root_e_c_swift_rendition_original_file",
+      "gitBlob": "992c14c959150684ebce6ac5416579b511f03ed1",
+      "bytes": 15234,
+      "sha256": "16b230914002ef5700397e6596671ee201852d6bb962e63a519521f3b2d15009"
+    },
+    {
+      "key": "root_e_c_swift_rendition_original_inline",
+      "gitBlob": "3ec61b5cf2a2a525751185bfefe5c1fadf3bde5f",
+      "bytes": 13543,
+      "sha256": "4c134d514014b021bfd346ca93fe11f2cbc4af12ee6c263e9b42276e0065591f"
+    },
+    {
+      "key": "root_e_c_swift_rendition_native_handler",
+      "gitBlob": "b4c60743d8c8987d91456aba05999d7c789e4cbc",
+      "bytes": 7952,
+      "sha256": "09be6d954b0c596233238f9ab0ea8683d786de647730fbf5491a873b46f2b4b9"
+    },
+    {
+      "key": "root_e_c_swift_rendition_native_dto",
+      "gitBlob": "dccb28626d96ae32a5cbe7b6a636fd6a0c420619",
+      "bytes": 1623,
+      "sha256": "7e36c8699a07554568db03dc5f261ce644469ccc42d1c8d4f3ed4f59f779c360"
+    },
+    {
+      "key": "root_e_c_swift_rendition_native_space",
+      "gitBlob": "3840667d520b6d65143321e2c0eb27cae10f265c",
+      "bytes": 2541,
+      "sha256": "6231d5644061e829b2581451e8dced1450dafd8bd98ed35299ab3764a978bd97"
+    },
+    {
+      "key": "root_e_c_swift_rendition_native_adapter",
+      "gitBlob": "ab90fe8740242e96e5e401ec34bb95adb0f1fb65",
+      "bytes": 11572,
+      "sha256": "98de4c1520b7961aac66d27acd762aef2e15395215269f613d580235adbcb3b4"
+    },
+    {
+      "key": "root_e_c_swift_rendition_native_store",
+      "gitBlob": "ab2c5b88fc818336245cafe5139124c4d093c7c4",
+      "bytes": 8139,
+      "sha256": "adf0e89e8d1273bf8fe27cedbd9020c8f5f32f917a1d44fd87ae202982ed7ac8"
+    },
+    {
+      "key": "root_e_c_swift_rendition_native_ledger",
+      "gitBlob": "8d51ba18050cad598eb7d2a280f323248f36d8ad",
+      "bytes": 15621,
+      "sha256": "49dc75deb3b864670f26f698fb5ba10d73d244b9ae2a934a1f07b65332fd0e45"
+    }
+  ],
+  "scope": "Whole new Swift typed rendition body; exact unchanged full/inline original receipt constructors and completion predicates; native result DTO, bound final handler capabilities/body shape, current Files adapter/state-stage mapping and same-plan original specification. This does not repeat the separate signed-guard/native4 review or certify the HTTP transport owner's implementation.",
+  "findings": [
+    {
+      "boundary": "Original authority",
+      "finding": "The only public original constructors accept AnyPreparedInlineFileReceipt or AnyPreparedFileReceipt and require their complete/current predicate; full also requires localFileComplete. Exact inherited initializers, stages and kinds were read. The value copies immutable binding, intent, fingerprint, file/source/spec/owner/carrier identity and is explicitly not a lease/authority. There is no loose-native-ID or Codable-authority constructor."
+    },
+    {
+      "boundary": "Same-plan identity",
+      "finding": "New intent compares account/Space/store/plan/planSHA and owner with exact UTF-8, refuses the original source key, and embeds the entire native original tuple. Canonical sorted specification bytes and SHA remain part of intent equality and deterministic intent material. This binds the requested original; native current-row checks remain authoritative."
+    },
+    {
+      "boundary": "Finite specification",
+      "finding": "Size is 0...512 MiB with exact 4095/4096 tier split. Variant is nonempty, not original, at most128 UTF-8 bytes, and rejects ASCII controls/DEL; name/mime bounds and NUL refusal match native metadata. Exact content SHA is required. The full sorted specification is at most8 KiB and encoded preparation metadata at most16 KiB. No MIME/image Type/dimension inference is introduced."
+    },
+    {
+      "boundary": "Capabilities",
+      "finding": "Swift requires both exact contracts, exact account/Space, nonempty bounded storeID, preparedRendition1, 512MiB maximum,4095 inline maximum, samePlanOriginalOnly and observedUniqueTag true, networkVerified false and imageType0. Whole final handler b4c607 and DTO dccb were read and join those exact fields/values. Old/missing capabilities refuse."
+    },
+    {
+      "boundary": "Receipt",
+      "finding": "Every binding/source/spec/original intent+file/tag/content/size/tier/network field is checked. objectID must equal the typed original carrier; the new fileID must differ from original. recordIds is exactly the one new ID. Full-tier rootCid is required; inline rootCid is absent, matching native omitempty, and inline cannot claim the full-tier rowCommitted stage. IDs are validated by existing ASCII ID rules; digests remain exact."
+    },
+    {
+      "boundary": "Stage/outcome join",
+      "finding": "Native space DTO, store state and Files adapter map prepared to rendition-prepared; inline committed to complete; full committed row to rendition-row-committed until actual local adoption, then complete. Swift allows only that ordering. localFileComplete is exactly complete+committed, including false for deleted/modified/obsolete outcomes. networkVerified is always false and is never promoted to cross-device durability or global uniqueness."
+    },
+    {
+      "boundary": "Reconciliation and ACK",
+      "finding": "prepare checks current capabilities/store then performs exact intent status first; only HTTP404 pinkha.migration_not_found permits one new upload. All other transport, capability, parser, identity and ambiguity failures propagate. No awaited check separates an acknowledged upload from typed receipt delivery. commit first re-reads status, requires the same immutable identity and non-regressing stage, returns an already complete current result without another POST, and permits at most two strictly advancing commits. Terminal deleted/modified/obsolete outcomes refuse. A lost/uncertain reply is not automatically replayed; a later call reconciles the same intent via status."
+    },
+    {
+      "boundary": "Current authority",
+      "finding": "The actor checks workspace/store and routes through the captured native account/run and caller authorization callback. Actual current same-plan original and observed tag uniqueness are revalidated by native adapter/store rather than conferred by the Swift provenance value. This source join does not replace the later native authority/lease/ACL proof."
+    }
+  ],
+  "noConcreteBlockerFound": true,
+  "limitations": [
+    "New Swift source has not been parsed, imported, typechecked, compiled or executed by this review. Native rendition routes and the proposed Swift nine-control selection remain unrun here.",
+    "Whole original File/Inline files were fetched/hash-bound; this review reread their complete intent and receipt/completion spans, not a new independent audit of every inherited transport function.",
+    "The separate N bound-HTTP/streaming transport peer is not reproduced or promoted. Exact native stage/DTO observations are source joins, not a running-server capability observation.",
+    "This lower client does not by itself deliver capture-plan, executor/journal, cold restore, App lifetime, image rendering, or full migration behavior.",
+    "An observed unique tag is not global uniqueness; synchronized duplicates must still cause native status/commit refusal. No ordinary Attach/Open fallback is added.",
+    "No Oracle, Mac, compiler, test, native account, cache, source-map or runtime operation was performed for this peer."
+  ]
+}

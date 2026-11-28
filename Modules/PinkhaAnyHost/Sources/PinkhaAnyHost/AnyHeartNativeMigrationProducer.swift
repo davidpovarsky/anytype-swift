@@ -169,6 +169,31 @@ public actor AnyHeartNativeMigrationProducer {
         }
     }
 
+    /// Explicit fresh-plan route: original attachments plus the three sealed
+    /// source renditions, followed by the finite Ordinary14 completion. Supply
+    /// a new plan identity; this cannot append renditions to an old completed
+    /// original-only plan. Empty/generic captures retain their original plan
+    /// bytes. Image Type and automatic rendition rendering remain separate.
+    public func executeWithRenditionsAndOrdinaryProperties(
+        _ request: AnyHeartNativeMigrationRequest,
+        inDestination: @escaping OrdinaryDestinationOperation
+    ) async throws -> AnyHeartNativeOrdinaryMigrationCompletion {
+        try await withOwnedOperation { ticket in
+            do {
+                let returned = try await inDestination { client, session, lease in
+                    try await self.produceOrdinary(request, client: client, session: session,
+                                                  lease: lease, ticket: ticket, includeCapturedRenditions: true)
+                }
+                // Only synchronous storage/two-journal checks follow the
+                // destination owner's last awaited validation and delivery fence.
+                return try await self.finishOrdinary(returned, ticket: ticket)
+            } catch {
+                await self.discardOrdinary(ticket: ticket)
+                throw error
+            }
+        }
+    }
+
     /// Invalidate synchronously before any suspension. Original native cleanup
     /// never awaits the producer, so revalidate failure cannot form a join cycle.
     /// A native close error remains retryable and blocks caller ownership transfer.
@@ -242,7 +267,8 @@ public actor AnyHeartNativeMigrationProducer {
 
     private func produce(_ request: AnyHeartNativeMigrationRequest, client: AnyHTTPClient,
                          session: AnyApplicationSession, lease: AnyHostLease,
-                         ticket: UUID, requiredDestinationRun: AnyNativeAccountRunBinding? = nil
+                         ticket: UUID, requiredDestinationRun: AnyNativeAccountRunBinding? = nil,
+                         includeCapturedRenditions: Bool = false
     ) async throws -> AnyHeartNativeMigrationCompletion {
         try requireActive(ticket)
         guard Self.same(request.workspace, lease.workspace), Self.same(session.workspace, lease.workspace),
@@ -269,7 +295,8 @@ public actor AnyHeartNativeMigrationProducer {
         }
         let archive = try AnyHeartNativePreservationArchive(capturedBundle: captured.bundle,
             memberData: captured.capturedMemberData)
-        let preservation = try AnyHeartNativeSourcePreservation(capturedBundle: captured.bundle, archive: archive)
+        let preservation = try AnyHeartNativeSourcePreservation(capturedBundle: captured.bundle,
+            archive: archive, includeCapturedRenditions: includeCapturedRenditions)
         let plan = try preservation.preservationPlan(workspace: request.workspace,
             storeID: request.storeID, planID: request.planID)
         try plan.requireExecutable()
@@ -287,10 +314,20 @@ public actor AnyHeartNativeMigrationProducer {
             journalParent: request.journalParent, payloadParent: request.payloadParent,
             planBinding: plan.binding)
         let payload = try storage.materialize(archive)
-        let attachmentPayloads: [Data: URL]
+        var attachmentPayloads: [Data: URL]
         if let files = preservation.currentContent.capturedFiles {
             attachmentPayloads = try storage.materializeCapturedFiles(files, captured: captured)
         } else { attachmentPayloads = [:] }
+        if let renditions = preservation.currentContent.capturedRenditions {
+            let supplied = try storage.materializeCapturedRenditions(renditions, captured: captured)
+            for (key, value) in supplied {
+                guard attachmentPayloads.updateValue(value, forKey: key) == nil else {
+                    throw AnyHeartNativeMigrationProducerError.privateStorage
+                }
+            }
+        }
+        // Capture a value snapshot for the Sendable execution closure.
+        let admittedPayloads = attachmentPayloads
         try requireActive(ticket)
 
         let sourceKey = preservation.archiveItemSourceKey
@@ -304,15 +341,17 @@ public actor AnyHeartNativeMigrationProducer {
             try storage.validate()
             try await self.requireCurrentTicket(ticket)
         }
-        let executor = AnyDestinationMigrationExecutor(client: client, journalDirectory: request.journalParent)
+        let executor = AnyDestinationMigrationExecutor(client: client, journalDirectory: request.journalParent,
+            nativeBinding: includeCapturedRenditions ? run : nil)
         let progress = try await executor.execute(plan: plan, payloads: { key in
             if Data(key.utf8) == Data(sourceKey.utf8) { return payload }
-            guard let attachment = attachmentPayloads[Data(key.utf8)] else {
+            guard let attachment = admittedPayloads[Data(key.utf8)] else {
                 throw AnyDestinationMigrationError.payloadMismatch(key)
             }
             return attachment
         }, verifySource: verify, authorize: authorize)
-        let verification = try await AnyDestinationMigrationVerifier(client: client).verify(
+        let verification = try await AnyDestinationMigrationVerifier(client: client,
+            nativeBinding: includeCapturedRenditions ? run : nil).verify(
             plan: plan, progress: progress, verifySource: verify, authorize: authorize)
         var checkpoint = try AnyDestinationMigrationExecutor.readCompletedCheckpoint(
             journalDirectory: request.journalParent, binding: plan.binding)
@@ -343,7 +382,8 @@ public actor AnyHeartNativeMigrationProducer {
 
     private func produceOrdinary(
         _ request: AnyHeartNativeMigrationRequest, client: AnyHTTPClient,
-        session: AnyApplicationSession, lease: AnyHostLease, ticket: UUID
+        session: AnyApplicationSession, lease: AnyHostLease, ticket: UUID,
+        includeCapturedRenditions: Bool = false
     ) async throws -> AnyHeartNativeOrdinaryMigrationCompletion {
         try requireCurrentTicket(ticket)
         guard ordinaryPending == nil else { throw AnyHeartNativeMigrationProducerError.busy }
@@ -364,7 +404,8 @@ public actor AnyHeartNativeMigrationProducer {
         try await destination.validate()
         try requireCurrentTicket(ticket)
         let preservation = try await produce(request, client: client, session: session,
-            lease: lease, ticket: ticket, requiredDestinationRun: run)
+            lease: lease, ticket: ticket, requiredDestinationRun: run,
+            includeCapturedRenditions: includeCapturedRenditions)
         let stage = try AnyHeartNativeOrdinaryExecutionStage(bundle: review.bundle,
             preservationReference: preservation.preservationReference,
             checkpoint: preservation.checkpoint)
@@ -405,7 +446,7 @@ public actor AnyHeartNativeMigrationProducer {
         try await stage.completion.observeDefinitions(
             sourceObjectIDs: stage.completion.partition.reusedSourceObjectIDs,
             directory: stage.completion.preservationDirectory,
-            client: client, lease: lease, authorize: authorize)
+            client: client, lease: lease, nativeBinding: includeCapturedRenditions ? run : nil, authorize: authorize)
         var checkpoint: AnyDestinationSavedCheckpoint?
         let verification: AnyDestinationContentVerification?
         if let plan = stage.completion.missingPlan {
@@ -432,7 +473,8 @@ public actor AnyHeartNativeMigrationProducer {
         try await verifySource(stage.preservation.plan.source, ticket: ticket)
         try await stage.completion.observeDefinitions(
             sourceObjectIDs: stage.completion.sourceRelations.map(\.objectID),
-            directory: directory, client: client, lease: lease, authorize: authorize)
+            directory: directory, client: client, lease: lease,
+            nativeBinding: includeCapturedRenditions ? run : nil, authorize: authorize)
         try await authorize()
         if let plan = stage.completion.missingPlan {
             let saved = try AnyDestinationMigrationExecutor.readCompletedCheckpoint(

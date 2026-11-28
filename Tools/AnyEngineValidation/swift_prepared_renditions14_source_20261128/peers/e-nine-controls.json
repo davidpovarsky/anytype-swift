@@ -1,0 +1,168 @@
+{
+  "schema": "pinkha-e-swift-rendition-nine-fixture-source-peer-v1",
+  "status": "SOURCE_ONLY_CLEAR_NINE_FIXTURE_AND_TYPED_ASSERTION_SCOPE",
+  "reviewer": "E /root/cutover",
+  "inputs": [
+    {
+      "gitBlob": "3d8e4c8da7178d0c61946f964de9126cb009e19a",
+      "bytes": 30125,
+      "sha256": "7739fcf3e683f3505c2da47bb9befdb75d55999da81f24a9bed482225090d754",
+      "key": "root_e_c_swift_rendition_tests9"
+    },
+    {
+      "gitBlob": "29fedef284b61745fced87bb4bf15f95190b80fc",
+      "bytes": 10211,
+      "sha256": "5dc966a402883d14bfbbcf3994f10085e307db85c267c50a33344a50b522d7c6",
+      "key": "root_e_c_swift_rendition_test_proof9"
+    },
+    {
+      "gitBlob": "e535b66203e907524db53b9fd51512c48254ee0c",
+      "bytes": 20201,
+      "sha256": "0597a09f749ae19debe1c63574874eb42936c1a12d585f90f4de33eef3c83de4",
+      "key": "root_e_c_swift_rendition_source"
+    },
+    {
+      "gitBlob": "9e87561d858931d6cf9ee99fd7213c15949dd41f",
+      "bytes": 43626,
+      "sha256": "92adf623edea3edb6e53a6f237c068f9dd39b64a69816537e6615dbe4f389026",
+      "key": "root_e_c_swift_rendition_plan"
+    },
+    {
+      "gitBlob": "3cfb8d2c447f296fef9b563a9be21b083b78be79",
+      "bytes": 27500,
+      "sha256": "65a27d9588215022fb924c4482c94f2a15033093ab0e8fefb7650beb473becf3",
+      "key": "root_e_c_swift_rendition_executor"
+    },
+    {
+      "gitBlob": "524a9839c2f273064932ab09f4cfff059fe0f458",
+      "bytes": 27948,
+      "sha256": "7c8828f186699b8a2f6a2a5cc13f13f12575558ed1aec18f86c7f7d458236c27",
+      "key": "root_e_c_swift_rendition_native_intent"
+    },
+    {
+      "gitBlob": "d95816cab15a4134c3d073fbca72f11c8bf6fdf1",
+      "bytes": 21624,
+      "sha256": "f0846218cf0ceb933271ff87985eca590e11edaf8fb429a3ed2381cc7b70d6db",
+      "key": "root_e_c_swift_rendition_journal"
+    },
+    {
+      "gitBlob": "acd6aa989227f8e737ed9ee556be2a1ccf81ecdc",
+      "bytes": 14019,
+      "sha256": "798762dfcadc252509119f85f369dad975a145b2dafba5809881fa28c6f76efb",
+      "key": "root_e_c_swift_rendition_locator"
+    },
+    {
+      "gitBlob": "992c14c959150684ebce6ac5416579b511f03ed1",
+      "bytes": 15234,
+      "sha256": "16b230914002ef5700397e6596671ee201852d6bb962e63a519521f3b2d15009",
+      "key": "root_e_c_swift_rendition_original_file"
+    },
+    {
+      "gitBlob": "3ec61b5cf2a2a525751185bfefe5c1fadf3bde5f",
+      "bytes": 13543,
+      "sha256": "4c134d514014b021bfd346ca93fe11f2cbc4af12ee6c263e9b42276e0065591f",
+      "key": "root_e_c_swift_rendition_original_inline"
+    },
+    {
+      "gitBlob": "26b793734836aa8783bb4b0e9ba375828809bd53",
+      "bytes": 18794,
+      "sha256": "e8c0e084b0a18a7c4892529054f9b9d393d8cdd72d357aef4d330ea2a4ae059d",
+      "key": "root_e_c_swift_rendition_original_generic"
+    },
+    {
+      "gitBlob": "a362548e6f4f05de21d55eb7ad7bd2e9657167ba",
+      "bytes": 5894,
+      "sha256": "feaa72f272b371e802146f7972e0df160432d517e00103e58018b722f34ef621",
+      "key": "root_e_c_swift_rendition_runbinding"
+    },
+    {
+      "gitBlob": "1a7d67ceec8857f56461b55d51f05a227a366ced",
+      "bytes": 34758,
+      "sha256": "950cb9d1f6eed968d67df8edccc0b97f1c85a2318cadd760208a02e5054ff8d3",
+      "key": "root_e_c_swift_rendition_http"
+    },
+    {
+      "gitBlob": "4472878e889cb1db60a87ae0945fd60a16c4e5ad",
+      "bytes": 343155,
+      "sha256": "42c9f964c02a160fab3ccee6702fcb62d53bd1fb369628db40e6a35cf76a5620",
+      "key": "root_e_c_swift_rendition_graph140"
+    },
+    {
+      "gitBlob": "89c4b38a46f19a5d5a2c8408429f051043c8eb75",
+      "bytes": 11339,
+      "sha256": "677814f8f9bc932c674ef534c256ada481ea38f6fca2a92037a837faa60dad24",
+      "key": "root_e_c_swift_rendition_selection9"
+    }
+  ],
+  "methods": [
+    "testOriginalReceiptRequiresCompleteSamePlanOwnerAndExactSourceIdentity",
+    "testCanonicalRenditionSpecRetainsOpaqueTagMimeAndZeroByteDigest",
+    "testRenditionReceiptBindsCarrierOriginalTagTierAndCompletion",
+    "testPlanRejectsForwardVariantAncestorForeignOwnerAndDuplicateTag",
+    "testLostPrepareAcknowledgmentReconcilesWithoutSecondBody",
+    "testAmbiguityAndUnrelated404NeverPermitRenditionBody",
+    "testJournalResumeAndColdReadRebuildOriginalProvenanceAndRejectTampering",
+    "testV3LocatorRequiresRenditionDigestAndExcludesLegacyOppositeFields",
+    "testBoundRouteHeadersAcknowledgmentAndExplicitZeroByteCopy"
+  ],
+  "scope": "Read the complete30,125-byte nine-method file, all fixture/actor bodies, and the exact constructor/refusal/dispatch/journal/codec/copy spans it calls. This is not a second full production/140-file review or a review of the separate five appended capture-plan controls.",
+  "mechanical": {
+    "exactNineMethodGroup": true,
+    "wholeTestPin": true,
+    "typedTwoEditInverseToPreservedUnpublishedDraft": {
+      "bytes": 28728,
+      "sha256": "462e2ec40da1ca5b79046b0575e7a9dcc2af3e7d78efd0fb5c3f5615ac0c98be"
+    },
+    "oldDraftNotExecuted": true,
+    "selectedWholeSuiteCount": 14,
+    "reviewedSubsetCount": 9,
+    "otherFiveNotReviewedHere": true
+  },
+  "controls": [
+    {
+      "method": "testOriginalReceiptRequiresCompleteSamePlanOwnerAndExactSourceIdentity",
+      "join": "Synthetic inline and full receipts satisfy actual original parsers first. The incomplete inline stage/outcome and full row-before-local-adoption fixtures are valid typed receipts that then reach incompleteCommit in the new original constructor. Current same-plan receipts establish the positive path; changed plan hash, owner and equal source key reach invalidBinding."
+    },
+    {
+      "method": "testCanonicalRenditionSpecRetainsOpaqueTagMimeAndZeroByteDigest",
+      "join": "Zero-byte digest and sorted AnyJSON specification match the existing journal encoder. Intent material uses exact account/Space/store/plan/source/kind. Changed variant changes specSHA without changing deterministic intentID, exposing the native immutable-intent collision rather than generating a new identity. Empty/original/control/oversized tags are refused by the actual constructor."
+    },
+    {
+      "method": "testRenditionReceiptBindsCarrierOriginalTagTierAndCompletion",
+      "join": "0,4095,4096 use the actual typed tier split and conditional rootCid shape. All positive IDs are valid nonempty ASCII. Each original intent/file, carrier, tag, tier, local-completion and network flag mutation reaches mismatchedReceipt; valid prepared state is incomplete and impossible prepared+complete is refused."
+    },
+    {
+      "method": "testPlanRejectsForwardVariantAncestorForeignOwnerAndDuplicateTag",
+      "join": "The synthetic plan's object→inline original→rendition order satisfies the original source, coverage, mapped-owner and phase constraints. Original lookup/tag guards run before shared shape validation, producing the asserted original-owner-or-tag error for missing/self/variant ancestors and duplicate tags; a native foreign owner reaches the distinct same-plan-owner refusal."
+    },
+    {
+      "method": "testLostPrepareAcknowledgmentReconcilesWithoutSecondBody",
+      "join": "The finite transport actor saves one synthetic completion then throws writeUncertain. A second prepare reads status and returns that same typed receipt; bodyCalls must remain1. The fixed URL is never opened by this injected transport. This is a client reconciliation control, not a lost native ACK observation."
+    },
+    {
+      "method": "testAmbiguityAndUnrelated404NeverPermitRenditionBody",
+      "join": "The injected409 ambiguity and unrelated404 propagate through the exact typed prepare catch boundary; bodyCalls stays0. Only the separately named migration_not_found absence is allowed to dispatch a body."
+    },
+    {
+      "method": "testJournalResumeAndColdReadRebuildOriginalProvenanceAndRejectTampering",
+      "join": "The disposable0700 parent/0400 zero payload, original f084 journal and current3cfb executor operate together. All driver responses are first validated by the actual native-intent receipt parser. First rendition prepare stores a synthetic completed row then loses ACK; second execution reconstructs the same original from prior typed receipts, preserving exactly one prepare per kind. Cold read has no driver calls. Tampering the original fingerprint recomputes the journal envelope, remains a parseable original receipt, then changes reconstructed rendition specification and deterministically reaches journalCorrupt against the saved spec. No live authority or current-native-state credit is inferred."
+    },
+    {
+      "method": "testV3LocatorRequiresRenditionDigestAndExcludesLegacyOppositeFields",
+      "join": "The positive v3 DTO includes the exact closed field set, explicit captured-complete evidence, digest and archive bounds. Missing/null rendition digest, wrong recovered-evidence field and v2-with-new-field are refused. Removing the v3 field yields exact closed v2 sorted bytes. This is a locator codec test, not a completed migration checkpoint or authority grant."
+    },
+    {
+      "method": "testBoundRouteHeadersAcknowledgmentAndExplicitZeroByteCopy",
+      "join": "Actual bound-route predicate accepts exactly the four rendition shapes; original-file PUT and wrong-method shapes refuse. Synthetic headers validate exact account/run ACK and changed run yields writeUncertain. No request is sent. The real file-copy helper first refuses zero bytes under unchanged default4096 minimum, then copies an actual empty400 fixture only with explicit minimum0 and exact empty SHA."
+    }
+  ],
+  "fixtureLifetime": "Every async call is directly awaited; the fixtures create no unjoined Task or native process. Executor journal objects are scoped to each execution/read, so their existing deinit unlock/close occurs before the next open. Disposable test roots are removed only on method exit after awaited work; no current App/native lifetime is manufactured.",
+  "remainingCoverage": [
+    "None of these nine methods has been parsed, compiled or run in this review.",
+    "The transport fixtures do not test actual server current-writer/ACL/tag-convergence behavior, real upload bytes, or native signed preparation. Native4/signed-guard/HTTP16 and future native qualification remain separate.",
+    "The nine-method file does not directly exercise the full client's two-POST commit advancement or actor cancellation races; its stage-parser and reconciliation assertions must not be reported as those runtime tests.",
+    "The full140-source graph and separate five capture-plan controls remain Root/C's scope. The selector's exact14/no-skip/old12 exclusions were observed, not executed.",
+    "Production ordinary-file routes/default4096 copy behavior remain unchanged. No Oracle, Mac, compiler, native account, cache or source-map operation occurred."
+  ],
+  "noConcreteSourceBlockerFound": true
+}

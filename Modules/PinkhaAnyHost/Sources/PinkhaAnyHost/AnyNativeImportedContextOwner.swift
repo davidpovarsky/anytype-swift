@@ -35,6 +35,8 @@ public struct AnyNativeImportedContext: Sendable {
     public let content: AnyNativeImportedContentContext?
     /// A separate completed supplement, admitted through current native reads.
     public let ordinaryProperties: AnyNativeImportedOrdinaryPropertyContext?
+    /// Present only for the explicit v3 same-plan rendition checkpoint.
+    public let renditions: AnyNativeImportedRenditionDirectory?
     public var originalHistoryReconstructed: Bool { false }
     public var permitsMigrationReplay: Bool { false }
     public var qualifiesWholeSourceBehavior: Bool { false }
@@ -51,14 +53,17 @@ public actor AnyNativeImportedContextOwner {
     private let client: AnyHTTPClient
     private let context: AnyNativeImportedContext
     private let ordinaryJournalDirectory: URL?
+    private let renditionJournalDirectory: URL?
     private var closed = false
     private var calls: [UUID: @Sendable () -> Void] = [:]
     private var drainWaiters: [CheckedContinuation<Void, Never>] = []
 
     private init(session: AnyApplicationSession, client: AnyHTTPClient,
-                 context: AnyNativeImportedContext, ordinaryJournalDirectory: URL? = nil) {
+                 context: AnyNativeImportedContext, ordinaryJournalDirectory: URL? = nil,
+                 renditionJournalDirectory: URL? = nil) {
         self.session = session; self.client = client; self.context = context
         self.ordinaryJournalDirectory = ordinaryJournalDirectory
+        self.renditionJournalDirectory = renditionJournalDirectory
         workspace = context.workspace; generation = context.generation
     }
 
@@ -163,10 +168,12 @@ public actor AnyNativeImportedContextOwner {
             let reopened = try AnyHeartNativePreservationArchive(restoring: bytes, expected: expected)
             let restored = try AnyHeartNativePreservationArchive.restore(bytes, expected: expected)
             let preservation = try AnyHeartNativeSourcePreservation(bundle: restored.bundle,
-                definitionEvidence: restored.definitionEvidence, archive: reopened)
+                definitionEvidence: restored.definitionEvidence, archive: reopened,
+                includeCapturedRenditions: reference.includesCapturedRenditions)
             let exactPlan = try preservation.preservationPlan(workspace: reference.binding.workspace,
                 storeID: reference.binding.storeID, planID: reference.binding.planID)
             guard exactPlan.canonicalBytes == checkpoint.plan.canonicalBytes,
+                  preservation.currentContent.capturedRenditions?.contentSHA256 == reference.capturedRenditionSHA256,
                   Data(preservation.archiveItemSourceKey.utf8) == Data(reference.archiveSourceKey.utf8) else {
                 throw AnyNativeImportedContextError.changedCheckpoint
             }
@@ -236,6 +243,12 @@ public actor AnyNativeImportedContextOwner {
                 }
                 content = value
             } else { content = nil }
+            let renditions: AnyNativeImportedRenditionDirectory?
+            if let sourcePlan = preservation.currentContent.capturedRenditions {
+                let directory = try AnyNativeImportedRenditionDirectory(plan: sourcePlan, checkpoint: checkpoint)
+                try await admission.validateRenditions(directory, journalDirectory: journalDirectory)
+                renditions = directory
+            } else { renditions = nil }
             let after = try await archive.currentReceipt(admission)
             guard try AnyHostCanonical.bytes(before, maximumBytes: 65_536) ==
                 AnyHostCanonical.bytes(after, maximumBytes: 65_536) else {
@@ -247,7 +260,7 @@ public actor AnyNativeImportedContextOwner {
                 engineBinding: run, savedPlan: checkpoint.plan, mappings: checkpoint.mappings,
                 sourceCatalog: catalog, definitionDirectory: definitions, catalogDirectory: directory,
                 typeReferences: references, observedCatalogRecordCount: directory.entries.count,
-                content: content, ordinaryProperties: ordinary)
+                content: content, ordinaryProperties: ordinary, renditions: renditions)
         }
         // The original session performs its last asynchronous run check before
         // this separate delivery observation. The final shared journal read and
@@ -279,7 +292,8 @@ public actor AnyNativeImportedContextOwner {
             // supplement is a distinct checkpoint. These are sequential local
             // delivery observations, not an atomic pair or whole-Space proof.
             return AnyNativeImportedContextOwner(session: session, client: client, context: context,
-                ordinaryJournalDirectory: ordinaryJournalDirectory)
+                ordinaryJournalDirectory: ordinaryJournalDirectory,
+                renditionJournalDirectory: context.renditions == nil ? nil : journalDirectory)
         }
     }
 
@@ -291,6 +305,7 @@ public actor AnyNativeImportedContextOwner {
         try requireActive()
         let id = UUID(), session = self.session, client = self.client, captured = context
         let ordinaryJournal = ordinaryJournalDirectory
+        let renditionJournal = renditionJournalDirectory
         let task = Task<Value, Error> {
             try await session.perform { lease in
                 guard lease.generation == captured.generation,
@@ -309,7 +324,15 @@ public actor AnyNativeImportedContextOwner {
                     try await admission.validateOrdinary(ordinary, definitions: captured.definitionDirectory,
                         journalDirectory: ordinaryJournal)
                 }
+                if let renditions = captured.renditions {
+                    guard let renditionJournal else { throw AnyNativeImportedContextError.changedCheckpoint }
+                    try await admission.validateRenditions(renditions, journalDirectory: renditionJournal)
+                }
                 let value = try await operation(captured, lease)
+                if let renditions = captured.renditions {
+                    guard let renditionJournal else { throw AnyNativeImportedContextError.changedCheckpoint }
+                    try await admission.validateRenditions(renditions, journalDirectory: renditionJournal)
+                }
                 if let ordinary = captured.ordinaryProperties {
                     guard let ordinaryJournal else {
                         throw AnyNativeImportedOrdinaryPropertyContextError.missingCheckpoint
@@ -328,6 +351,11 @@ public actor AnyNativeImportedContextOwner {
             let value = try await task.value
             try requireActive()
             let delivered = try await session.deliverImportedContextObservation {
+                if let renditions = captured.renditions {
+                    guard let renditionJournal else { throw AnyNativeImportedContextError.changedCheckpoint }
+                    try renditions.requireCheckpoint(AnyDestinationMigrationExecutor.readCompletedCheckpoint(
+                        journalDirectory: renditionJournal, binding: renditions.savedPlan.binding))
+                }
                 if let ordinary = captured.ordinaryProperties {
                     guard let ordinaryJournal else {
                         throw AnyNativeImportedOrdinaryPropertyContextError.missingCheckpoint
@@ -455,6 +483,18 @@ private struct AnyImportedContextAdmission: Sendable {
         return value
     }
 
+    func validateRenditions(_ directory: AnyNativeImportedRenditionDirectory,
+                            journalDirectory: URL) async throws {
+        try await validate()
+        try directory.requireCheckpoint(AnyDestinationMigrationExecutor.readCompletedCheckpoint(
+            journalDirectory: journalDirectory, binding: directory.savedPlan.binding))
+        try await directory.observe(client: client, lease: lease, run: binding,
+            authorize: { try await validate() })
+        try directory.requireCheckpoint(AnyDestinationMigrationExecutor.readCompletedCheckpoint(
+            journalDirectory: journalDirectory, binding: directory.savedPlan.binding))
+        try await validate()
+    }
+
     func validateOrdinary(_ ordinary: AnyNativeImportedOrdinaryPropertyContext,
                           definitions: AnyNativeImportedDefinitionDirectory,
                           journalDirectory: URL) async throws {
@@ -478,7 +518,7 @@ private struct AnyImportedContextAdmission: Sendable {
             journalDirectory: journalDirectory, binding: ordinary.savedPlan.binding)
         try ordinary.requireCheckpoint(before)
         let driver = try await AnyDestinationNativeClients.open(client: client, plan: ordinary.savedPlan,
-            authorize: { try await validate() })
+            nativeBinding: binding, authorize: { try await validate() })
         let reader = try AnyNativeImportedDefinitionStore(client: client, workspace: lease.workspace)
         try await ordinary.observe(using: driver, authorize: { try await validate() }) { sourceID in
             let expectedBinding = try ordinary.expectedCreationBinding(sourceObjectID: sourceID)

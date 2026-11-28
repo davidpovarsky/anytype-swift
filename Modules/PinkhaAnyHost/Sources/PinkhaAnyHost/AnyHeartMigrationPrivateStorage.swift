@@ -148,6 +148,48 @@ final class AnyHeartMigrationPrivateStorage: @unchecked Sendable {
         return payloads
     }
 
+    /// The same admitted private owner stores each sealed rendition under its
+    /// exact source key. Equal payload bytes at distinct native paths stay
+    /// distinct intents; no original or capture member is overwritten.
+    func materializeCapturedRenditions(_ plan: AnyHeartNativeCapturedRenditionPlan,
+                                      captured: AnyHeartNativeCapturedPreservationSource) throws -> [Data: URL] {
+        let bundle = captured.bundle
+        guard plan.sourceAccountID.utf8.elementsEqual(bundle.sourceAccountID.utf8),
+              plan.sourceSpaceID.utf8.elementsEqual(bundle.sourceSpaceID.utf8),
+              plan.captureManifestSHA256 == bundle.manifestSHA256,
+              plan.sourceWitnessSHA256 == bundle.sourceWitnessSHA256 else {
+            throw AnyHeartNativeMigrationProducerError.privateStorage
+        }
+        var result: [Data: URL] = [:]
+        for entry in plan.entries {
+            try Task.checkCancellation()
+            let rows = bundle.fileVariants.filter {
+                $0.fileID.utf8.elementsEqual(entry.sourcePayloadID.utf8) &&
+                $0.variantPath.utf8.elementsEqual(entry.role.sourcePath.utf8)
+            }
+            guard rows.count == 1, let row = rows.first, !row.isNativeOriginal,
+                  row.payload.path.utf8.elementsEqual(entry.payloadPath.utf8),
+                  row.payload.sha256 == entry.payloadSHA256,
+                  Int64(row.payload.byteCount) == entry.size,
+                  row.metadata.path.utf8.elementsEqual(entry.metadataPath.utf8),
+                  row.metadata.sha256 == entry.metadataSHA256,
+                  try AnyDestinationMigrationJournal.encoded(row.raw) ==
+                    AnyDestinationMigrationJournal.encoded(entry.capturedMetadata),
+                  row.name.utf8.elementsEqual(entry.name.utf8), row.mimeType.utf8.elementsEqual(entry.mime.utf8),
+                  result[Data(entry.sourceKey.utf8)] == nil else {
+                throw AnyHeartNativeMigrationProducerError.privateStorage
+            }
+            let bytes = try captured.capturedMemberData(row.payload)
+            let suffix = AnyContentDigest.sha256(AnyPreparedMigrationPlanBinding.material([
+                AnyHeartNativeCapturedRenditionPlan.contract, plan.contentSHA256, entry.sourceKey
+            ]))
+            result[Data(entry.sourceKey.utf8)] = try materialize(bytes: bytes,
+                expectedSHA256: entry.payloadSHA256, name: "captured-rendition-" + suffix + ".payload")
+        }
+        try validate()
+        return result
+    }
+
     /// Both archive and attachment bytes use the same exclusive creation,
     /// verified reuse, retained-FD durability and replacement-detection path.
     private func materialize(bytes: Data, expectedSHA256: String, name: String) throws -> URL {

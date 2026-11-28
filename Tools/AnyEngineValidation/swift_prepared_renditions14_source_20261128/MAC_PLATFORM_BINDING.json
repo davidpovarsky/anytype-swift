@@ -1,0 +1,172 @@
+{
+  "schema": "pinkha-c-swift-rendition14-mac-platform-binding-v1",
+  "status": "SOURCE_AND_RETAINED_OBSERVATION_BINDING_ONLY_NOT_COMPILED_NOT_RUN",
+  "authoritativeStory": "1220969476338080",
+  "sourceGraph": {
+    "path": "SOURCE_GRAPH.json",
+    "gitBlob": "4472878e889cb1db60a87ae0945fd60a16c4e5ad",
+    "bytes": 343155,
+    "sha256": "42c9f964c02a160fab3ccee6702fcb62d53bd1fb369628db40e6a35cf76a5620"
+  },
+  "sourceGraphUnchanged": true,
+  "sourceRowsChanged": 0,
+  "selectedMethodChanges": 0,
+  "derivedPackage": {
+    "path": "platform/Package.swift",
+    "gitBlob": "716561ab1171d4bb0377f99091b5cb120caa7b90",
+    "bytes": 1171,
+    "sha256": "d2d3575ea203142442475e3428f53a8b7c14c7f2364666dacc1c0b009c48f0a4",
+    "role": "unexecuted-Mac-package-derived-by-three-literal-edits"
+  },
+  "originalPackage": {
+    "path": "platform/originals/Package.swift",
+    "gitBlob": "2166050729c11782358f3645535fdca76a94ce7c",
+    "bytes": 1428,
+    "sha256": "155de6ef1f365917130afd6730d0a31a82febc62e38b77a43dec772e0df628a5",
+    "role": "exact-observed-W3-package"
+  },
+  "literalEdits": [
+    {
+      "before": "name: \"Store6OrdinaryPartitionProof\"",
+      "after": "name: \"PreparedRenditionContractProof\"",
+      "count": 1
+    },
+    {
+      "before": "        .target(name: \"MigrationSelectionStoreComponent\", dependencies: [\"PinkhaAnyEngine\", \"PinkhaAnyIntegration\", \"PinkhaAnyHost\"], swiftSettings: [.define(\"PINKHA_DUAL_ENGINE_RUNTIME\"), .swiftLanguageMode(.v6)]),\n",
+      "after": "",
+      "count": 1
+    },
+    {
+      "before": ".testTarget(name: \"MigrationSelectionStoreComponentTests\", dependencies: [\"MigrationSelectionStoreComponent\", \"PinkhaAnyEngine\", \"PinkhaAnyIntegration\", \"PinkhaAnyHost\"]",
+      "after": ".testTarget(name: \"PreparedRenditionContractTests\", dependencies: [\"PinkhaAnyEngine\", \"PinkhaAnyIntegration\", \"PinkhaAnyHost\"]",
+      "count": 1
+    }
+  ],
+  "inversePolicy": "Apply the three edits in order. Reverse in reverse order, reinserting the removed complete target line immediately before the restored old test-target line. Whole before/after equality was independently checked by the preparation code.",
+  "packageIdentityChecks": {
+    "wholeForwardInverse": true,
+    "fiveProductionTargetLinesByteIdentical": true,
+    "swiftToolsVersion": "6.1",
+    "macOSMinimum": "14",
+    "projectLanguage": "Swift6",
+    "localDependency": "../../inputs/dependencies/swift-crypto",
+    "directCryptoProductTargets": [
+      "PinkhaAnyEngine",
+      "PinkhaAnyHost"
+    ],
+    "testTarget": "PreparedRenditionContractTests",
+    "testRuntimeDefinePreserved": "PINKHA_DUAL_ENGINE_RUNTIME",
+    "extraAppStoreTargetRemoved": true,
+    "newUnsafeCompilerFlags": [],
+    "newLinkerFlags": []
+  },
+  "observations": {
+    "path": "platform/originals/original-compiler-observations.json",
+    "gitBlob": "b56709c4ac88751a1b3372daab26a67b20fa0319",
+    "bytes": 17954,
+    "sha256": "cb8b0548635f2d22740a78f27ea0695328f7f84e75286d6ca1a4988a2a66cb8c",
+    "role": "exact-original-failed-run-observations"
+  },
+  "cryptoFileList": {
+    "path": "platform/originals/Crypto.SwiftFileList",
+    "gitBlob": "990a73bb777853f1a9bd5d4f6dcebc8e2cc3480a",
+    "bytes": 11038,
+    "sha256": "c00d29a456a154cdfa28f6099943427fa9d0ba8fe06fbf8504747f3595337b2e",
+    "role": "exact-original-eighty-line-Crypto-file-list",
+    "lines": 80
+  },
+  "originalCompilerLog": {
+    "path": "/mnt/development/projects/evidence/pinkha-w3-current50-store6-c15-captured-image-component-20261128-prepared1/actual-current50-mac1/commands/2-store6-partition-swift/original.log",
+    "bytes": 277605,
+    "sha256": "be584ad63d7032e5eee83416de88657d74a14a2bac55f67ad6d1ec40b7c6b154",
+    "lineCount": 2118,
+    "wholeHashRead": true,
+    "wholeTextPublished": false,
+    "selectedLines": [
+      394,
+      539,
+      958,
+      962,
+      1965
+    ],
+    "excerptContainer": {
+      "path": "platform/actual-four-control-read.raw.json",
+      "gitBlob": "446f2bc5107c3b1b22a321f1893d5436c48da253",
+      "bytes": 51715,
+      "sha256": "bdf1ceff34b5df9b460c0c16383acfa2f9885a19012ba4cb6720e9de8f7ec056",
+      "role": "verbatim-new-read-only-result-with-original-full-nanoseconds"
+    }
+  },
+  "observedPlatform": {
+    "cryptoSwiftc": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "cryptoTarget": "arm64-apple-macos12.0",
+    "cryptoLanguage": "Swift5",
+    "cryptoDefines": [
+      "SWIFT_PACKAGE",
+      "DEBUG",
+      "SWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE",
+      "CRYPTO_IN_SWIFTPM",
+      "Xcode"
+    ],
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "cryptoRelocationTarget": "arm64-apple-macos12.0",
+    "testBundleLinkTarget": "arm64-apple-macos14.0",
+    "linuxLibstdcxxPresentInFiveObservedLines": false
+  },
+  "actualNewRead": {
+    "job": "415d917a86b54baf8802b32db477c277",
+    "returncode": 0,
+    "toolSeconds": 0.04,
+    "fullInputBytes": 308025,
+    "status": "PASS_FOUR_EXACT_PUBLIC_W3_MAC_SOURCE_CONTROLS_READ_ONLY",
+    "verbatimReceipt": {
+      "path": "platform/actual-four-control-read.raw.json",
+      "gitBlob": "446f2bc5107c3b1b22a321f1893d5436c48da253",
+      "bytes": 51715,
+      "sha256": "bdf1ceff34b5df9b460c0c16383acfa2f9885a19012ba4cb6720e9de8f7ec056",
+      "role": "verbatim-new-read-only-result-with-original-full-nanoseconds"
+    },
+    "reader": {
+      "path": "platform/read-controls.py",
+      "gitBlob": "b5b1bc104c1dfffa2b5ea07f29bd8542e0f8e1ba",
+      "bytes": 4086,
+      "sha256": "5f50d71c7021132288122492d9d615e64ac720b7dc03035f1a001a681f168d83",
+      "role": "executed-read-only-literal-SHA-successor"
+    },
+    "scope": "Exactly four known public controls. O_NOATIME/O_NOFOLLOW and before/after physical identity gates. No project writes, compiler, native, account or Mac operation."
+  },
+  "retainedFailure": {
+    "receipt": {
+      "path": "platform/history/first-read-failure.json",
+      "gitBlob": "1bf8ca0b7059f55cbd807fe562d6028cbb7e72c3",
+      "bytes": 1061,
+      "sha256": "5921b375efd7b564c0828952c03a4b917e4e6f969e12863b2af804b7f93cb1ea",
+      "role": "retained-exact-pin-refusal"
+    },
+    "reader": {
+      "path": "platform/history/read-controls.first.py",
+      "gitBlob": "ceb1b19a8a3af1b427b0344cf9c7723ba9b08c9e",
+      "bytes": 4088,
+      "sha256": "0b3f7459abca57d8da1f886224f82f1cdd5c71cb8f4e082870acd1e9c9334b35",
+      "role": "unaccepted-first-reader-malformed-SHA"
+    },
+    "correction": {
+      "path": "platform/sha-pin-correction.json",
+      "gitBlob": "c5f10f31f3f8de74e1b2cb96c44c7dd9a93e30ad",
+      "bytes": 440,
+      "sha256": "eb6e0b8a839e0a50a44c1ba92dbe910d3a396df1e4a6da44e326efe119edfbda",
+      "role": "single-literal-authoritative-pin-correction"
+    },
+    "scope": "First execution refused the supplied malformed FileList SHA. It returned no source text. Earlier inputs may have been read. The 66-character pin was not silently truncated; Root reread the authoritative story, then one literal was corrected."
+  },
+  "precedence": "For the Mac package only, this explicit local Crypto product dependency replaces the frozen graph's historical Linux C3 compiler/link-flag packaging example. No source/binding row, source mode, method selection, native map, resource gate or acceptance claim changes.",
+  "limits": [
+    "Original compiler observations are from a failed current50 run: 49 raw passes do not qualify that cohort; no compilerProof or product whole-hash is reconstructed here.",
+    "Retained FileList paths and old compiler output paths are provenance, not fresh physical input/product admission or permission to reuse a product.",
+    "The supplied SwiftPM invocation is a new unexecuted handoff template, not a claim that the old Xcode driver lines are the same invocation.",
+    "W3 owns the existing Mac lifecycle, exact local Crypto source/dependency closure, actual toolchain admission, fresh owned output paths, resource limits and current50 owner closure.",
+    "These retained controls do not by themselves qualify the full local Crypto checkout or the new 140-source compilation.",
+    "No Linux -lstdc++ or C3 binary link tuple is substituted into the Mac package.",
+    "Native16 source composition and native/Apple runtime qualification remain independent."
+  ]
+}

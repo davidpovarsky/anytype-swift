@@ -161,6 +161,79 @@ public struct AnyHTTPClient: Sendable, CustomStringConvertible, CustomDebugStrin
         return .init(binding: binding, response: response)
     }
 
+    /// Read or commit one exact prepared-rendition intent against a retained
+    /// native run. A successful mutation ACK returns before another await so
+    /// the executor can journal it. GET delivery rechecks the same run/lease.
+    public func requestMigrationRenditionJSON(
+        method: String, path: [String], body: AnyJSON? = nil,
+        binding: AnyNativeAccountRunBinding,
+        authorize: @escaping @Sendable () async throws -> Void
+    ) async throws -> AnyJSON {
+        guard AnyNativeAccountRunBinding.isRenditionRoute(method: method, path: path),
+              (method == "GET" && body == nil) || (method == "POST" && body != nil) else {
+            throw AnyEngineError.invalidOperation("prepared rendition JSON route")
+        }
+        try await requireNativeAccountRun(binding)
+        try await authorize(); try Task.checkCancellation()
+        let response = try await rawResponse(method: method, path: path, body: body,
+            maximumResponseBytes: 65_536, nativeBinding: binding)
+        if method == "GET" {
+            try await requireNativeAccountRun(binding)
+            try await authorize(); try Task.checkCancellation()
+        }
+        return response.body
+    }
+
+    /// Copy, hash and stream exact rendition bytes, including a zero-byte or
+    /// inline rendition, through the captured-engine prepare route. The private
+    /// copy remains owned until upload returns; uncertain writes escape once.
+    public func prepareMigrationRenditionJSON(
+        path: [String], metadata: AnyJSON, fileURL: URL, size: Int64,
+        contentSHA256: String, binding: AnyNativeAccountRunBinding,
+        authorize: @escaping @Sendable () async throws -> Void
+    ) async throws -> AnyJSON {
+        guard AnyNativeAccountRunBinding.isRenditionRoute(method: "PUT", path: path),
+              (0...Int64(512 << 20)).contains(size), contentSHA256.utf8.count == 64,
+              contentSHA256.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) }) else {
+            throw AnyEngineError.invalidOperation("prepared rendition body bounds")
+        }
+        let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
+        let header = try encoder.encode(metadata).base64EncodedString()
+        guard header.utf8.count <= 16 << 10 else { throw AnyEngineError.readLimit }
+        try await requireNativeAccountRun(binding)
+        try await authorize(); try Task.checkCancellation()
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(
+            "pinkha-rendition-" + UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false,
+            attributes: [.posixPermissions: 0o700])
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let copy = directory.appendingPathComponent("payload")
+        try Self.copyVerifiedMigrationFile(from: fileURL, to: copy, size: size,
+            digest: contentSHA256, minimumBytes: 0)
+        try await requireNativeAccountRun(binding)
+        try await authorize(); try Task.checkCancellation()
+        var request = try makeRequest(method: "PUT", path: path, body: nil)
+        binding.apply(to: &request)
+        request.timeoutInterval = 120
+        request.setValue("application/octet-stream", forHTTPHeaderField: "Content-Type")
+        request.setValue(String(size), forHTTPHeaderField: "Content-Length")
+        request.setValue(header, forHTTPHeaderField: "X-Pinkha-Migration")
+        let data: Data
+        let response: URLResponse
+        do { (data, response) = try await session.upload(for: request, fromFile: copy) }
+        catch { throw AnyEngineError.writeUncertain }
+        guard let http = response as? HTTPURLResponse, data.count <= 65_536 else {
+            throw AnyEngineError.writeUncertain
+        }
+        if !(200..<300).contains(http.statusCode) {
+            return try Self.decodeResponse(status: http.statusCode, data: data)
+        }
+        do {
+            try binding.requireResponse(http)
+            return try Self.decodeResponse(status: http.statusCode, data: data)
+        } catch { throw AnyEngineError.writeUncertain }
+    }
+
     /// Stream a verified private copy to the separate prepared-file route.
     /// Neither the source file nor its complete bytes are retained in memory.
     /// A transport failure can have committed native preparation: callers must
@@ -208,9 +281,11 @@ public struct AnyHTTPClient: Sendable, CustomStringConvertible, CustomDebugStrin
         return result
     }
 
-    static func copyVerifiedMigrationFile(from source: URL, to destination: URL, size: Int64, digest: String) throws {
+    static func copyVerifiedMigrationFile(from source: URL, to destination: URL, size: Int64, digest: String,
+                                          minimumBytes: Int64 = 4096) throws {
         guard source.isFileURL, destination.isFileURL,
-              (4096...Int64(512 << 20)).contains(size) else { throw AnyEngineError.invalidOperation("prepared file bounds") }
+              (minimumBytes == 0 || minimumBytes == 4096),
+              (minimumBytes...Int64(512 << 20)).contains(size) else { throw AnyEngineError.invalidOperation("prepared file bounds") }
         let attributes = try source.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey])
         guard attributes.isRegularFile == true, attributes.isSymbolicLink != true,
               attributes.fileSize == Int(size) else { throw AnyEngineError.invalidOperation("prepared file source changed") }

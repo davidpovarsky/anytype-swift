@@ -82,9 +82,29 @@ public struct AnyNativeAccountRunBinding: Equatable, Sendable,
         let localProperty = method == "POST" && path.count == 9
             && Array(path.prefix(4)) == ["v1", "pinkha", "bound", "spaces"]
             && path[5] == "properties" && path[7] == "set" && path[8] == "any"
-        guard settings || localProperty else {
+        guard settings || localProperty || isRenditionRoute(method: method, path: path) else {
             throw AnyEngineError.invalidOperation("native bound mutation route")
         }
+    }
+
+    /// The four prepared-rendition endpoints are independently gated by the
+    /// same captured-engine middleware. No original-file endpoint is admitted
+    /// by this predicate and no ordinary Attach fallback is permitted.
+    static func isRenditionRoute(method: String, path: [String]) -> Bool {
+        guard path.allSatisfy({ !$0.isEmpty && $0 != "." && $0 != ".."
+            && !$0.utf8.contains(0) }), path.count >= 7,
+            Array(path.prefix(2)) == ["v1", "spaces"],
+            Array(path[3...4]) == ["pinkha", "migration"] else { return false }
+        if method == "GET", path.count == 7,
+           Array(path[5...6]) == ["rendition", "capabilities"] { return true }
+        guard (8...9).contains(path.count), path[5] == "intents", path[7] == "rendition",
+              path[6].utf8.count == 64,
+              path[6].utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) }) else {
+            return false
+        }
+        if path.count == 8 { return method == "GET" }
+        return (method == "PUT" && path[8] == "prepare")
+            || (method == "POST" && path[8] == "commit")
     }
 
     private static func validIdentity(_ value: String) -> Bool {

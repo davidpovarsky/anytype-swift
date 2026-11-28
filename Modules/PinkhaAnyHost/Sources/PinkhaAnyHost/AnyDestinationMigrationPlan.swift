@@ -164,6 +164,12 @@ public enum AnyDestinationMigrationOperation: Codable, Equatable, Sendable {
     /// byte count and plaintext digest. All variants require separate items.
     case file(owner: AnyDestinationReference, name: String, mime: String,
               size: Int64, contentSHA256: String)
+    /// A new intent anchored to an earlier original-file operation in this
+    /// exact plan. Its signed original identity is reconstructed from that
+    /// operation's journaled typed receipt, never supplied as a loose ID.
+    case rendition(owner: AnyDestinationReference, originalSourceKey: String,
+                   variant: String, name: String, mime: String,
+                   size: Int64, contentSHA256: String)
     /// One SET group per object/owner. The original revision is read and
     /// durably recorded by the executor before the first preparation request.
     case propertyUpdate(object: AnyDestinationReference, owner: AnyDestinationReference,
@@ -179,7 +185,7 @@ public enum AnyDestinationMigrationOperation: Codable, Equatable, Sendable {
         case .typeDefinition, .collectionDefinition, .propertyDefinition, .partDefinition: 0
         case .object: 1
         case .editorBlock, .anchoredEditorBlock: 2
-        case .file: 3
+        case .file, .rendition: 3
         case .propertyUpdate: 4
         case .immutableRecord: 5
         }
@@ -193,6 +199,7 @@ public enum AnyDestinationMigrationOperation: Codable, Equatable, Sendable {
         case .object: "object"
         case .editorBlock, .anchoredEditorBlock: "editorBlock"
         case .file(_, _, _, let size, _): size < 4096 ? "inlineFile" : "file"
+        case .rendition: AnyPreparedRenditionIntent.kind
         case .propertyUpdate: "propertyUpdate"
         case .immutableRecord: "immutableRecord"
         }
@@ -346,6 +353,7 @@ public struct AnyDestinationMigrationPlan: Codable, Sendable {
         var keys: [Data: Int] = [:]
         var lastPhase = 0
         var propertyGroups = Set<Data>()
+        var renditionTags = Set<Data>()
         for (index, item) in items.enumerated() {
             guard AnyPreparedMigrationPlanBinding.validOpaque(item.sourceKey, maximum: 4096),
                   sourceIDs.contains(Data(item.sourceObjectID.utf8)),
@@ -395,6 +403,16 @@ public struct AnyDestinationMigrationPlan: Codable, Sendable {
                 try mappedOwner(owner, kinds: ["typeDefinition"])
             case .editorBlock(let owner, _, _, _, _, _, _), .file(let owner, _, _, _, _):
                 try mappedOwner(owner, kinds: ["object"])
+            case .rendition(let owner, let originalKey, let tag, _, _, _, _):
+                try mappedOwner(owner, kinds: ["object"])
+                guard let originalIndex = keys[Data(originalKey.utf8)], originalIndex < index,
+                      case .file(let originalOwner, _, _, _, _) = items[originalIndex].operation,
+                      try AnyDestinationMigrationJournal.encoded(owner) ==
+                        AnyDestinationMigrationJournal.encoded(originalOwner),
+                      item.sourceObjectID.utf8.elementsEqual(items[originalIndex].sourceObjectID.utf8),
+                      renditionTags.insert(AnyPreparedMigrationPlanBinding.material([originalKey, tag])).inserted else {
+                    throw AnyDestinationMigrationError.invalidPlan("rendition original owner or tag")
+                }
             case .anchoredEditorBlock(let owner, _, _, let text, _, _, _):
                 try mappedOwner(owner, kinds: ["object"])
                 guard case .mapped(let key, .objectID, .rawID) = owner,
@@ -615,7 +633,7 @@ extension AnyDestinationMigrationOperation {
         case .editorBlock(let owner, _, _, _, let style, let parent, _),
              .anchoredEditorBlock(let owner, _, _, _, let style, let parent, _):
             try visit(owner); if let parent { try visit(parent) }; try style.references(visit)
-        case .file(let owner, _, _, _, _): try visit(owner)
+        case .file(let owner, _, _, _, _), .rendition(let owner, _, _, _, _, _, _): try visit(owner)
         case .propertyUpdate(let object, let owner, let patch):
             try visit(object); try visit(owner); try patch.references(visit)
         case .immutableRecord(let object, let owner, _, let values):
@@ -673,6 +691,19 @@ extension AnyDestinationMigrationOperation {
             }
             _ = try AnyPreparedFileIntent(binding: binding, sourceKey: sourceKey, ownerObjectID: resolve(owner),
                 name: name, mime: mime, size: max(4096, size), contentSHA256: digest)
+        case .rendition(let owner, let originalKey, let variant, let name, let mime, let size, let digest):
+            guard AnyDestinationPlanChecks.identity(originalKey),
+                  !sourceKey.utf8.elementsEqual(originalKey.utf8),
+                  AnyPreparedRenditionIntent.validVariant(variant),
+                  (0...AnyPreparedRenditionIntent.maximumBytes).contains(size),
+                  AnyDestinationPlanChecks.digest(digest) else {
+                throw AnyDestinationMigrationError.invalidPlan("rendition bounds")
+            }
+            // Validate the shared metadata grammar without manufacturing a
+            // native original receipt during pure plan construction.
+            _ = try AnyPreparedFileIntent(binding: binding, sourceKey: sourceKey,
+                ownerObjectID: resolve(owner), name: name, mime: mime,
+                size: max(4096, size), contentSHA256: digest)
         case .immutableRecord(let object, let owner, let key, let values):
             _ = try AnyPreparedImmutableRecordIntent.ownedDataset(ownerTypeID: resolve(owner), key: key)
             guard AnyEditorBlock.validID(try resolve(object)), let fields = try values.resolved(resolve).object,

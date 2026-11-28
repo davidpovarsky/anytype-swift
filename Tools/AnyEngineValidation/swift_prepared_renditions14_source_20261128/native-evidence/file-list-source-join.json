@@ -1,0 +1,39 @@
+{
+  "schema": "pinkha-c-rendition-file-census-primary-join-v1",
+  "status": "SOURCE_READ_ONLY_NO_NATIVE_OR_COMPILER",
+  "source": {
+    "path": ".runtime-artifacts/sdk-source/internal/spaceimpl/payloads.go",
+    "gitBlob": "326dbe202f2725ab5edacbd4a0b6239327100fcc",
+    "bytes": 25875,
+    "sha256": "1a595a9cfd2b493cebf8e5d82bb66aa7110f22390167896809ac59bc7ed12fc1",
+    "sourceMode": 384,
+    "readJob": "7da311f94955440bb8790553cd141233"
+  },
+  "actualSourceReadReceipt": {
+    "gitBlob": "4cb57559df8a128d6b31df7e4c04f86e58cc7c52",
+    "bytes": 10576,
+    "sha256": "3bef9e71e0573d5e0716140ae273cf107db7f986bf42b32e60fe8cb2b5bb41f7"
+  },
+  "rawNanosecondIntegers": "Retained verbatim in receipt text; not re-serialized through JavaScript numbers.",
+  "toolJob": "7da311f94955440bb8790553cd141233",
+  "actualDurationSeconds": 0.05,
+  "returnCode": 0,
+  "previousTransportFailure": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/sentinelx.sentinel_script_run`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+      }
+    ],
+    "isError": true
+  },
+  "previousToolExecutionStatus": "No job ID or stdout returned; not credited or asserted never executed.",
+  "localDecodeFailure": "exec_command had no usable execution environment; no program ran. A bounded pure JS zlib/DEFLATE inverse then recovered all25,875bytes and checked Adler32 plus exact source SHA256.",
+  "wholeSourceGitReadback": true,
+  "semanticJoin": {
+    "payloads": "ListRows calls readRowsIn for the existing owner carrier; readRowsIn queries every live payload dataset row, checks deleted owners where requested, unseals each and appends all without a variant exclusion.",
+    "sdkFiles": "filesAPI.List calls ListRows and rowToInfo preserves Enc.Variant and VariantOf.",
+    "http": "fileList maps every returned row through fileInfoToAPI, preserving variant fields.",
+    "limit": "This establishes source enumeration behavior. It does not establish current account read authority, remote completeness, uploaded byte availability or actual native execution."
+  }
+}

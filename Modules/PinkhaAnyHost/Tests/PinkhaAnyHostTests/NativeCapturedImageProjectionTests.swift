@@ -989,3 +989,204 @@ private extension ImagePlanFixture {
         }
     }
 }
+
+
+/// New opt-in rendition controls. The preceding twelve image-original methods
+/// and their fixture bodies are retained as compile-only dependencies for this
+/// selection. Every bundle here is explicitly synthetic; no method creates a
+/// native account/lease, saved native completion, Image Type or thumbnail UI.
+final class NativeCapturedRenditionPlanTests: XCTestCase {
+    func testVerifiedCaptureBindsThreeExplicitPathsToOneOriginalAndOwner() throws {
+        var raw = try ImagePlanFixture()
+        try raw.useCurrentPageConstructor()
+        let fixture = try CapturedImageBundleFixture(raw: raw)
+        let current = try AnyHeartNativeContentComposition(bundle: fixture.bundle, includeCapturedRenditions: true)
+        let files = try XCTUnwrap(current.capturedFiles)
+        let rendition = try XCTUnwrap(current.capturedRenditions)
+        let original = try XCTUnwrap(files.entries.first)
+        XCTAssertEqual(files.entries.count, 1)
+        XCTAssertEqual(rendition.entries.map { $0.role.rawValue }, ["large", "small", "exif"])
+        XCTAssertEqual(Set(rendition.entries.map(\.sourceKey)).count, 3)
+        XCTAssertEqual(rendition.originalFilePlanSHA256, files.contentSHA256)
+        XCTAssertFalse(rendition.grantsNativeAuthority)
+        XCTAssertFalse(rendition.providesImageType)
+        for entry in rendition.entries {
+            let source = try XCTUnwrap(fixture.bundle.fileVariants.first {
+                $0.variantPath == entry.role.sourcePath
+            })
+            XCTAssertEqual(entry.originalSourceKey, original.sourceKey)
+            XCTAssertEqual(entry.ownerSourceKey, original.ownerSourceKey)
+            XCTAssertEqual(entry.sourceOwnerID, original.sourceOwnerID)
+            XCTAssertEqual(entry.sourceHeadID, ImagePlanFixture.headID)
+            XCTAssertEqual(entry.sourcePayloadID, ImagePlanFixture.payloadID)
+            XCTAssertEqual(entry.payloadPath, source.payload.path)
+            XCTAssertEqual(entry.payloadSHA256, source.payload.sha256)
+            XCTAssertEqual(entry.metadataPath, source.metadata.path)
+            XCTAssertEqual(entry.metadataSHA256, source.metadata.sha256)
+            XCTAssertEqual(entry.capturedMetadata, source.raw)
+            XCTAssertEqual(entry.size, Int64(source.payload.byteCount))
+            XCTAssertEqual(AnyContentDigest.sha256(try XCTUnwrap(fixture.members[entry.payloadPath])),
+                           entry.payloadSHA256)
+            guard case .rendition(let owner, let originalKey, let tag, let name, let mime, let size, let digest)
+                    = entry.item.operation else { return XCTFail("Expected typed rendition operation") }
+            XCTAssertEqual(owner, .mapped(sourceKey: original.ownerSourceKey, slot: .objectID, encoding: .rawID))
+            XCTAssertEqual(originalKey, original.sourceKey)
+            XCTAssertEqual(tag, entry.role.nativeTag)
+            XCTAssertEqual(name, source.name); XCTAssertEqual(mime, source.mimeType)
+            XCTAssertEqual(size, entry.size); XCTAssertEqual(digest, entry.payloadSHA256)
+        }
+
+        var otherRaw = try ImagePlanFixture(equalResizePayloads: true)
+        try otherRaw.useCurrentPageConstructor()
+        let other = try CapturedImageBundleFixture(raw: otherRaw)
+        let otherContent = try AnyHeartNativeContentComposition(bundle: other.bundle)
+        let catalog = try AnyHeartNativeDefinitionCatalog(bundle: fixture.bundle)
+        let selection = try AnyHeartNativeContentSelection(bundle: fixture.bundle, catalog: catalog)
+        XCTAssertThrowsError(try AnyHeartNativeCapturedRenditionPlan(bundle: fixture.bundle, catalog: catalog,
+            selection: selection, originalFiles: XCTUnwrap(otherContent.capturedFiles))) {
+            XCTAssertEqual($0 as? AnyHeartNativeCapturedFilePlanError, .sourceBinding)
+        }
+    }
+
+    func testOptInChangesFreshPlanWithoutChangingExistingOriginalItems() throws {
+        var raw = try ImagePlanFixture()
+        try raw.useCurrentPageConstructor()
+        let fixture = try CapturedImageBundleFixture(raw: raw)
+        let defaults = try AnyHeartNativeSourcePreservation(capturedBundle: fixture.bundle, archive: fixture.archive)
+        let explicitOriginalOnly = try AnyHeartNativeSourcePreservation(capturedBundle: fixture.bundle,
+            archive: fixture.archive, includeCapturedRenditions: false)
+        let opted = try AnyHeartNativeSourcePreservation(capturedBundle: fixture.bundle,
+            archive: fixture.archive, includeCapturedRenditions: true)
+        let oldPlan = try fixture.plan(defaults), explicitPlan = try fixture.plan(explicitOriginalOnly)
+        let newPlan = try fixture.plan(opted)
+        try oldPlan.requireExecutable(); try newPlan.requireExecutable()
+        XCTAssertEqual(oldPlan.canonicalBytes, explicitPlan.canonicalBytes)
+        XCTAssertNil(defaults.currentContent.capturedRenditions)
+        XCTAssertEqual(newPlan.items.count, oldPlan.items.count + 3)
+        XCTAssertEqual(newPlan.items.filter { $0.operation.kind != AnyPreparedRenditionIntent.kind }, oldPlan.items)
+        XCTAssertEqual(newPlan.source.sourceObjectIDs, oldPlan.source.sourceObjectIDs)
+        XCTAssertNotEqual(newPlan.canonicalBytes, oldPlan.canonicalBytes)
+        XCTAssertNotEqual(newPlan.binding.planSHA256, oldPlan.binding.planSHA256)
+        XCTAssertEqual(opted.archive.bytes, defaults.archive.bytes)
+        XCTAssertEqual(opted.retainedFileHeadIDs, defaults.retainedFileHeadIDs)
+        XCTAssertEqual(opted.retainedFileSchemaIDs, defaults.retainedFileSchemaIDs)
+        XCTAssertFalse(opted.allImportedTypesUsable)
+        let rendition = try XCTUnwrap(opted.currentContent.capturedRenditions)
+        for entry in rendition.entries {
+            let originalIndex = try XCTUnwrap(newPlan.items.firstIndex { $0.sourceKey == entry.originalSourceKey })
+            let renditionIndex = try XCTUnwrap(newPlan.items.firstIndex { $0.sourceKey == entry.sourceKey })
+            XCTAssertLessThan(originalIndex, renditionIndex)
+            guard case .file = newPlan.items[originalIndex].operation else {
+                return XCTFail("Rendition ancestry must remain an original file operation")
+            }
+        }
+        // The test deliberately holds the same planID to demonstrate the
+        // immutable plan hash changes. Product use must supply a fresh planID;
+        // no existing journal or native intent is adopted by this assertion.
+    }
+
+    func testGenericAndZeroFileOptInPreservePlanBytesWithoutNewRenditionContract() throws {
+        let generic = try Self.genericBundle()
+        var noFiles = try ImagePlanFixture()
+        try noFiles.useCurrentPageConstructor()
+        noFiles.base.heads = []; noFiles.base.variants = []
+        try noFiles.base.owners[0].setDetail("attachment", .array([]))
+        let empty = try CapturedImageBundleFixture(raw: noFiles, references: [])
+        for fixture in [generic, empty] {
+            let original = try AnyHeartNativeSourcePreservation(capturedBundle: fixture.bundle, archive: fixture.archive)
+            let optIn = try AnyHeartNativeSourcePreservation(capturedBundle: fixture.bundle,
+                archive: fixture.archive, includeCapturedRenditions: true)
+            XCTAssertNil(original.currentContent.capturedRenditions)
+            XCTAssertNil(optIn.currentContent.capturedRenditions)
+            XCTAssertEqual(optIn.currentContent.contentSHA256, original.currentContent.contentSHA256)
+            XCTAssertEqual(optIn.contentSHA256, original.contentSHA256)
+            XCTAssertEqual(try fixture.plan(optIn).canonicalBytes, try fixture.plan(original).canonicalBytes)
+            XCTAssertFalse(optIn.items.contains { $0.operation.kind == AnyPreparedRenditionIntent.kind })
+            XCTAssertEqual(optIn.archive.bytes, original.archive.bytes)
+        }
+        XCTAssertEqual(generic.bundle.fileVariants.count, 1)
+        XCTAssertTrue(empty.bundle.fileVariants.isEmpty)
+        XCTAssertTrue(empty.bundle.fileReferences.isEmpty)
+        // This is a current synthetic no-op byte invariant. It is not a rerun
+        // or a reserialization claim about the retained original v1 archive.
+    }
+
+    func testEqualPayloadAssociationsStayDistinctAndExifRemainsOpaque() throws {
+        var raw = try ImagePlanFixture(equalResizePayloads: true, sharedKeys: true)
+        try raw.useCurrentPageConstructor()
+        let fixture = try CapturedImageBundleFixture(raw: raw)
+        let current = try AnyHeartNativeContentComposition(bundle: fixture.bundle, includeCapturedRenditions: true)
+        let rendition = try XCTUnwrap(current.capturedRenditions)
+        let large = try XCTUnwrap(rendition.entries.first { $0.role == .large })
+        let small = try XCTUnwrap(rendition.entries.first { $0.role == .small })
+        let exif = try XCTUnwrap(rendition.entries.first { $0.role == .exif })
+        XCTAssertEqual(large.payloadSHA256, small.payloadSHA256)
+        XCTAssertEqual(large.capturedMetadata["ContentID"], small.capturedMetadata["ContentID"])
+        XCTAssertNotEqual(large.sourceKey, small.sourceKey)
+        XCTAssertNotEqual(large.payloadPath, small.payloadPath)
+        XCTAssertNotEqual(large.role.nativeTag, small.role.nativeTag)
+        XCTAssertEqual(rendition.entries.count, 3)
+        XCTAssertEqual(exif.role.sourcePath, "/0/exif/")
+        XCTAssertEqual(exif.mime, "image/jpeg")
+        XCTAssertEqual(try XCTUnwrap(fixture.members[exif.payloadPath]), Data(repeating: 0x7b, count: 23))
+        XCTAssertEqual(exif.capturedMetadata["MIME"], .string("image/jpeg"))
+        XCTAssertFalse(rendition.providesImageType,
+            "The native source MIME label does not decode EXIF or prove thumbnail rendering")
+    }
+
+    func testColdArchiveReconstructsOptInGraphAndRetainsOriginalClosureRefusals() throws {
+        var raw = try ImagePlanFixture()
+        try raw.useCurrentPageConstructor()
+        let fixture = try CapturedImageBundleFixture(raw: raw)
+        let initial = try AnyHeartNativeSourcePreservation(capturedBundle: fixture.bundle,
+            archive: fixture.archive, includeCapturedRenditions: true)
+        let initialPlan = try fixture.plan(initial)
+        let restored = try AnyHeartNativePreservationArchive.restore(fixture.archive.bytes, expected: fixture.archive.binding)
+        let archive = try AnyHeartNativePreservationArchive(capturedBundle: restored.bundle,
+            memberData: restored.capturedMemberData)
+        let cold = try AnyHeartNativeSourcePreservation(bundle: restored.bundle, definitionEvidence: restored.definitionEvidence,
+            archive: archive, includeCapturedRenditions: true)
+        let oldMode = try AnyHeartNativeSourcePreservation(capturedBundle: restored.bundle, archive: archive)
+        XCTAssertEqual(archive.bytes, fixture.archive.bytes)
+        XCTAssertEqual(try fixture.plan(cold).canonicalBytes, initialPlan.canonicalBytes)
+        XCTAssertNotEqual(try fixture.plan(oldMode).canonicalBytes, initialPlan.canonicalBytes)
+        XCTAssertEqual(cold.currentContent.capturedRenditions?.contentSHA256,
+                       initial.currentContent.capturedRenditions?.contentSHA256)
+        let rendition = try XCTUnwrap(cold.currentContent.capturedRenditions)
+        for entry in rendition.entries {
+            let descriptor = try XCTUnwrap(restored.bundle.verifiedMembers.first { $0.path == entry.payloadPath })
+            XCTAssertEqual(try restored.capturedMemberData(descriptor), fixture.members[entry.payloadPath])
+        }
+        let missingSelf = try raw.references().filter { $0["Field"] != .string("details.iconImage[0]") }
+        let incomplete = try CapturedImageBundleFixture(raw: raw, references: missingSelf)
+        XCTAssertTrue(incomplete.bundle.issues.isEmpty)
+        XCTAssertThrowsError(try AnyHeartNativeSourcePreservation(capturedBundle: incomplete.bundle,
+            archive: incomplete.archive, includeCapturedRenditions: true)) {
+            XCTAssertEqual($0 as? AnyHeartNativeCapturedFilePlanError, .incompleteReferences)
+        }
+        // This is archive + plan reconstruction from synthetic capture bytes.
+        // The separate v3 codec and disposable-journal tests cover their own
+        // seams; no real native-completed cold context is invented here.
+    }
+
+    private static func genericBundle() throws -> CapturedImageBundleFixture {
+        // The unchanged image-bundle test writer emits byteCount repeated
+        // byteCount times. 65 therefore matches the generic fixture's 0x41
+        // payload without changing that retained writer. Its opaque metadata
+        // declaration is adapted explicitly and hash-checked by both readers.
+        var generic = try FilePlanFixture.currentDocument(sizes: [65])
+        let original = try XCTUnwrap(generic.variants.first)
+        let metadata = Data(("opaque-synthetic-fileinfo:" + original.path).utf8)
+        var row = try XCTUnwrap(original.raw.object)
+        row["Metadata"] = .object(["Path": .string(original.metadataPath),
+            "SHA256": .string(AnyContentDigest.sha256(metadata)), "Bytes": .integer(Int64(metadata.count))])
+        generic.variants = [.init(fileID: original.fileID, path: original.path, contentID: original.contentID,
+            metadataID: original.metadataID, name: original.name, mime: original.mime, original: original.original,
+            payloadPath: original.payloadPath, payloadSHA256: original.payloadSHA256, payloadBytes: original.payloadBytes,
+            metadataPath: original.metadataPath, metadataSHA256: AnyContentDigest.sha256(metadata),
+            metadataBytes: metadata.count, raw: .object(row))]
+        var wrapper = try ImagePlanFixture()
+        wrapper.base = generic
+        return try CapturedImageBundleFixture(raw: wrapper, references: generic.nativeReferenceRows())
+    }
+}

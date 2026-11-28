@@ -1,0 +1,137 @@
+{
+  "schema": "pinkha-c-swift-rendition14-test-source-proof-v1",
+  "status": "PURE_SOURCE_COMPARISON_NOT_SWIFT_PARSE_OR_EXECUTION",
+  "currentFiles": [
+    {
+      "path": "Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativePreparedRenditionTests.swift",
+      "gitBlob": "3d8e4c8da7178d0c61946f964de9126cb009e19a",
+      "bytes": 30125,
+      "sha256": "7739fcf3e683f3505c2da47bb9befdb75d55999da81f24a9bed482225090d754",
+      "selectedMethods": [
+        "NativePreparedRenditionTests/testOriginalReceiptRequiresCompleteSamePlanOwnerAndExactSourceIdentity",
+        "NativePreparedRenditionTests/testCanonicalRenditionSpecRetainsOpaqueTagMimeAndZeroByteDigest",
+        "NativePreparedRenditionTests/testRenditionReceiptBindsCarrierOriginalTagTierAndCompletion",
+        "NativePreparedRenditionTests/testPlanRejectsForwardVariantAncestorForeignOwnerAndDuplicateTag",
+        "NativePreparedRenditionTests/testLostPrepareAcknowledgmentReconcilesWithoutSecondBody",
+        "NativePreparedRenditionTests/testAmbiguityAndUnrelated404NeverPermitRenditionBody",
+        "NativePreparedRenditionTests/testJournalResumeAndColdReadRebuildOriginalProvenanceAndRejectTampering",
+        "NativePreparedRenditionTests/testV3LocatorRequiresRenditionDigestAndExcludesLegacyOppositeFields",
+        "NativePreparedRenditionTests/testBoundRouteHeadersAcknowledgmentAndExplicitZeroByteCopy"
+      ],
+      "status": "SOURCE_ONLY_NOT_PARSED_NOT_COMPILED_NOT_RUN"
+    },
+    {
+      "path": "Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeCapturedImageProjectionTests.swift",
+      "gitBlob": "c47bb886b2c0fb3d297d9c84f92dc88c3e49a483",
+      "bytes": 76949,
+      "sha256": "412b48ddf700d68b5c0249de9588ebf382f7cd9f9be00e4345faa66e50cde699",
+      "selectedMethods": [
+        "NativeCapturedRenditionPlanTests/testVerifiedCaptureBindsThreeExplicitPathsToOneOriginalAndOwner",
+        "NativeCapturedRenditionPlanTests/testOptInChangesFreshPlanWithoutChangingExistingOriginalItems",
+        "NativeCapturedRenditionPlanTests/testGenericAndZeroFileOptInPreservePlanBytesWithoutNewRenditionContract",
+        "NativeCapturedRenditionPlanTests/testEqualPayloadAssociationsStayDistinctAndExifRemainsOpaque",
+        "NativeCapturedRenditionPlanTests/testColdArchiveReconstructsOptInGraphAndRetainsOriginalClosureRefusals"
+      ],
+      "excludedMethods": [
+        "NativeCapturedImageProjectionTests/testOriginalPathWinsOverLargestRenditionAndHeadSummary",
+        "NativeCapturedImageProjectionTests/testHeadAndCaptureOrdersJoinByPathAndPropertyRepeatsRemainOrdered",
+        "NativeCapturedImageProjectionTests/testEqualResizePayloadContentAndEncryptionValuesAreAllowedAcrossDistinctPaths",
+        "NativeCapturedImageProjectionTests/testVariantCensusOriginalFlagAndSourceMetadataCannotBeInvented",
+        "NativeCapturedImageProjectionTests/testParallelMetadataMillsWidthsAndPathKeysMustCorrespondExactly",
+        "NativeCapturedImageProjectionTests/testSelfIconAndActualRawFileBlockIndexAreRequired",
+        "NativeCapturedImageProjectionTests/testUnknownImageShapeFallbackAndSharedDocumentOwnershipStayRefused",
+        "NativeCapturedImageProjectionTests/testGenericIntentsStayUnchangedWhenImageRenditionsAreAdded",
+        "NativeCapturedImageProjectionTests/testImageTargetTypeRestrictionIsNotPromotedByOriginalPayloadSupport",
+        "NativeCapturedImageProjectionTests/testOptionsAndPositiveWidthsAreBoundObservationsNotDecodedMetadata",
+        "NativeCapturedImageProjectionTests/testCompleteSyntheticBundlePreservesAllRenditionsAndOneOriginalItem",
+        "NativeCapturedImageProjectionTests/testColdArchiveReconstructsAllImageBytesAndStillRejectsMissingSelfIcon"
+      ],
+      "before": {
+        "gitBlob": "1cb1167ad187e9fe009c24474d1d51628231457d",
+        "bytes": 63164,
+        "sha256": "f75d94e4bc5168114bcba667ac6183f8471426bbc471636d86af46d33036147f"
+      },
+      "derivation": "Append only: entire old 63,164-byte file is byte-identical; remove the appended new five-method class to recover it exactly.",
+      "status": "SOURCE_ONLY_NOT_PARSED_NOT_COMPILED_NOT_RUN"
+    }
+  ],
+  "typedEarlierUnpublishedDraft": {
+    "bytes": 28728,
+    "sha256": "462e2ec40da1ca5b79046b0575e7a9dcc2af3e7d78efd0fb5c3f5615ac0c98be",
+    "qualification": "Preserved source predecessor only; no execution/acceptance."
+  },
+  "typedDraftCorrectionEdits": [
+    {
+      "before": "XCTAssertEqual(try AnyNativeImportedContextReference.decode(value.encoded()).encoded(), value.encoded())",
+      "after": "XCTAssertEqual(try AnyNativeImportedContextReference.decode(value.encoded()).encoded(), try value.encoded())"
+    },
+    {
+      "before": "        let foreign = try AnyPreparedMigrationPlanBinding(workspace: fixture.binding.workspace,",
+      "after": "        let full = try AnyPreparedFileIntent(binding: fixture.binding, sourceKey: \"full-original\",\n            ownerObjectID: \"owner\", name: \"capture.jpg\", mime: \"image/jpeg\", size: 4096,\n            contentSHA256: AnyContentDigest.sha256(Data(repeating: 0x41, count: 4096)))\n        var fullWire = RenditionContractFixture.base(full.binding, key: full.sourceKey, id: full.intentID,\n            sha: full.specSHA256, kind: \"file\", object: \"full-carrier\", file: \"full-original-file\")\n        fullWire[\"ownerObjectId\"] = .string(full.ownerObjectID)\n        fullWire[\"contentSHA256\"] = .string(full.contentSHA256); fullWire[\"size\"] = .integer(full.size)\n        fullWire[\"rootCid\"] = .string(\"full-root\"); fullWire[\"localFileComplete\"] = .bool(true)\n        fullWire[\"networkVerified\"] = .bool(false)\n        let fullOriginal = try AnyPreparedRenditionOriginal(AnyPreparedFileReceipt(.object(fullWire), intent: full))\n        XCTAssertEqual(fullOriginal.kind, \"file\")\n        XCTAssertEqual(fullOriginal.objectID, \"full-carrier\")\n        fullWire[\"stage\"] = .string(\"file-row-committed\"); fullWire[\"localFileComplete\"] = .bool(false)\n        let pendingAdoption = try AnyPreparedFileReceipt(.object(fullWire), intent: full)\n        XCTAssertThrowsError(try AnyPreparedRenditionOriginal(pendingAdoption)) {\n            XCTAssertEqual($0 as? AnyPreparedMigrationError, .incompleteCommit)\n        }\n        let foreign = try AnyPreparedMigrationPlanBinding(workspace: fixture.binding.workspace,"
+    }
+  ],
+  "captureWholePrefix": {
+    "gitBlob": "1cb1167ad187e9fe009c24474d1d51628231457d",
+    "bytes": 63164,
+    "sha256": "f75d94e4bc5168114bcba667ac6183f8471426bbc471636d86af46d33036147f",
+    "exactWholePrefix": true,
+    "currentCommit": "110974b4ac1a29b9a3076af7f71df2220520c4b5"
+  },
+  "captureAppend": {
+    "bytes": 13785,
+    "sha256": "8fe98957680dc35d1203eca08a5bf8d6c9705c09b607e656353b69d49857e583",
+    "wholePrefixInverse": true
+  },
+  "actualDeclaredMethods": {
+    "typed": [
+      "testOriginalReceiptRequiresCompleteSamePlanOwnerAndExactSourceIdentity",
+      "testCanonicalRenditionSpecRetainsOpaqueTagMimeAndZeroByteDigest",
+      "testRenditionReceiptBindsCarrierOriginalTagTierAndCompletion",
+      "testPlanRejectsForwardVariantAncestorForeignOwnerAndDuplicateTag",
+      "testLostPrepareAcknowledgmentReconcilesWithoutSecondBody",
+      "testAmbiguityAndUnrelated404NeverPermitRenditionBody",
+      "testJournalResumeAndColdReadRebuildOriginalProvenanceAndRejectTampering",
+      "testV3LocatorRequiresRenditionDigestAndExcludesLegacyOppositeFields",
+      "testBoundRouteHeadersAcknowledgmentAndExplicitZeroByteCopy"
+    ],
+    "newCapture": [
+      "testVerifiedCaptureBindsThreeExplicitPathsToOneOriginalAndOwner",
+      "testOptInChangesFreshPlanWithoutChangingExistingOriginalItems",
+      "testGenericAndZeroFileOptInPreservePlanBytesWithoutNewRenditionContract",
+      "testEqualPayloadAssociationsStayDistinctAndExifRemainsOpaque",
+      "testColdArchiveReconstructsOptInGraphAndRetainsOriginalClosureRefusals"
+    ],
+    "oldCaptureExcluded": [
+      "testOriginalPathWinsOverLargestRenditionAndHeadSummary",
+      "testHeadAndCaptureOrdersJoinByPathAndPropertyRepeatsRemainOrdered",
+      "testEqualResizePayloadContentAndEncryptionValuesAreAllowedAcrossDistinctPaths",
+      "testVariantCensusOriginalFlagAndSourceMetadataCannotBeInvented",
+      "testParallelMetadataMillsWidthsAndPathKeysMustCorrespondExactly",
+      "testSelfIconAndActualRawFileBlockIndexAreRequired",
+      "testUnknownImageShapeFallbackAndSharedDocumentOwnershipStayRefused",
+      "testGenericIntentsStayUnchangedWhenImageRenditionsAreAdded",
+      "testImageTargetTypeRestrictionIsNotPromotedByOriginalPayloadSupport",
+      "testOptionsAndPositiveWidthsAreBoundObservationsNotDecodedMetadata",
+      "testCompleteSyntheticBundlePreservesAllRenditionsAndOneOriginalItem",
+      "testColdArchiveReconstructsAllImageBytesAndStillRejectsMissingSelfIcon"
+    ]
+  },
+  "selectionCount": 14,
+  "excludedCount": 12,
+  "sourceCheckedOnly": true,
+  "fixtureLimits": {
+    "allFourteenMandatory": true,
+    "noSkip": true,
+    "priorImageTwelveExcluded": true,
+    "originalPrivateFixturesRequired": false,
+    "sources": "Explicitly synthetic capture/member/protobuf identities and typed receipt/transport fixtures; one disposable private journal and zero-byte staging helper.",
+    "scope": "No native Completion, live source session, account, remote bytes or mounted App is fabricated; five capture tests do not substitute for a current native cold-owner proof.",
+    "oldV1": "Existing v1 literals/constructors and archive bytes remain unchanged; this selection does not replay retained original182 or claim a new original-v1 reserialization result."
+  },
+  "coverageLimitations": [
+    "The synthetic journal tests use the real existing Swift journal codec and disposable private files, but do not execute native prepared-file/rendition effects.",
+    "The capture controls admit explicit synthetic public Bundle/Archive values; they do not establish a genuine nonempty Heart image capture.",
+    "The pure route header/cancellation controls and transport fixtures do not substitute for actual native bound HTTP or current application lease tests.",
+    "No original-v1 private fixture, old182 migration, original12 image control, cloud/account or mounted App execution is selected."
+  ]
+}

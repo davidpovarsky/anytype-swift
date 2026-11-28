@@ -40,7 +40,10 @@ public struct AnyDestinationContentVerification: Codable, Sendable {
 
 public struct AnyDestinationMigrationVerifier: Sendable {
     private let client: AnyHTTPClient
-    public init(client: AnyHTTPClient) { self.client = client }
+    private let nativeBinding: AnyNativeAccountRunBinding?
+    public init(client: AnyHTTPClient, nativeBinding: AnyNativeAccountRunBinding? = nil) {
+        self.client = client; self.nativeBinding = nativeBinding
+    }
 
     /// The caller must retain the original capture authority. A reconciled
     /// journal is necessary but insufficient: definitions, properties, bodies,
@@ -66,7 +69,8 @@ public struct AnyDestinationMigrationVerifier: Sendable {
         try await admit()
         // Reopen the exact advertised contracts/store, including canonical
         // property admission. A new process cannot silently substitute a store.
-        let driver = try await AnyDestinationNativeClients.open(client: client, plan: plan, authorize: admit)
+        let driver = try await AnyDestinationNativeClients.open(client: client, plan: plan,
+            nativeBinding: nativeBinding, authorize: admit)
         if let namespace = plan.importedPropertyNamespace {
             try await namespace.observe(using: driver, authorize: admit)
         }
@@ -413,14 +417,28 @@ public struct AnyDestinationMigrationVerifier: Sendable {
             }
         }
         for (index, operation) in resolved.enumerated() {
-            guard case .file(let owner, let name, let mime, let size, let digest) = operation else { continue }
+            let owner: AnyDestinationReference, name: String, mime: String, digest: String
+            let size: Int64, variant: String, variantOf: String
+            switch operation {
+            case .file(let o, let n, let m, let s, let d):
+                owner = o; name = n; mime = m; size = s; digest = d
+                variant = ""; variantOf = ""
+            case .rendition(let o, let key, let tag, let n, let m, let s, let d):
+                guard let original = mappings[Data(key.utf8)], let originalID = original.fileID,
+                      original.kind == "file" || original.kind == "inlineFile" else {
+                    throw AnyDestinationContentVerificationError.invalidProgress
+                }
+                owner = o; name = n; mime = m; size = s; digest = d
+                variant = tag; variantOf = originalID
+            default: continue
+            }
             let item = plan.items[index], mapping = progress.mappings[index]
             guard let fileID = mapping.fileID else { throw AnyDestinationContentVerificationError.invalidProgress }
             let ownerID = try Self.native(owner), path = ["files", fileID]
             let before = try await read(path)
             let expected = AnyJSON.object(["fileId": .string(fileID), "objectId": .string(ownerID),
                 "name": .string(name), "mime": .string(mime), "size": .integer(size), "inline": .bool(size < 4096),
-                "variant": .string(""), "variantOf": .string("")])
+                "variant": .string(variant), "variantOf": .string(variantOf)])
             try Self.equal(AnyDestinationContentProjection.file(before), expected, item.sourceKey, "file metadata")
             let content = try await client.readFileContentDigest(spaceID: plan.binding.workspace.spaceID,
                 fileID: fileID, size: size, mime: mime, authorize: admit)
@@ -444,9 +462,13 @@ public struct AnyDestinationMigrationVerifier: Sendable {
         for (owner, index) in objectIndexes {
             let id = progress.mappings[index].objectID
             let files = resolved.indices.compactMap { fileIndex -> String? in
-                if case .file(let ref, _, _, _, _) = resolved[fileIndex],
-                   (try? Self.native(ref)).map({ Data($0.utf8) }) == owner { return progress.mappings[fileIndex].fileID }
-                return nil
+                let ref: AnyDestinationReference
+                switch resolved[fileIndex] {
+                case .file(let value, _, _, _, _), .rendition(let value, _, _, _, _, _, _): ref = value
+                default: return nil
+                }
+                return (try? Self.native(ref)).map({ Data($0.utf8) }) == owner
+                    ? progress.mappings[fileIndex].fileID : nil
             }
             let listing = try await read(["files"], query: ["objectId": id, "limit": String(files.count + 1)])
             let actual = try Self.array(listing["files"], id, "file census")

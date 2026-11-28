@@ -302,6 +302,7 @@ public struct AnyHeartNativeOrdinaryPropertyCompletionPlan: Sendable {
     func observeDefinitions(sourceObjectIDs: [String],
                             directory: AnyNativeImportedDefinitionDirectory,
                             client: AnyHTTPClient, lease: AnyHostLease,
+                            nativeBinding: AnyNativeAccountRunBinding? = nil,
                             authorize: @escaping AnyDestinationAuthorization) async throws {
         let selected = Set(sourceRelations.map { Data($0.objectID.utf8) })
         guard sourceObjectIDs.allSatisfy({ selected.contains(Data($0.utf8)) }),
@@ -311,7 +312,7 @@ public struct AnyHeartNativeOrdinaryPropertyCompletionPlan: Sendable {
         }
         try await authorize()
         let driver = try await AnyDestinationNativeClients.open(client: client,
-            plan: preservation.plan, authorize: authorize)
+            plan: preservation.plan, nativeBinding: nativeBinding, authorize: authorize)
         try await namespace.observe(using: driver, authorize: authorize)
         let reader = try AnyNativeImportedDefinitionStore(client: client, workspace: lease.workspace)
         for sourceID in sourceObjectIDs {

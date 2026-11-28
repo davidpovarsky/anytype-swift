@@ -50,12 +50,17 @@ public struct AnyHeartNativeSourcePreservation: Sendable {
     /// Only a complete directly captured descriptor census can use this route.
     /// It does not construct or relax the historical recovery envelope.
     public init(capturedBundle bundle: AnyHeartNativeSpaceBundle,
-                archive: AnyHeartNativePreservationArchive) throws {
-        try self.init(bundle: bundle, definitionEvidence: .capturedComplete, archive: archive)
+                archive: AnyHeartNativePreservationArchive,
+                includeCapturedRenditions: Bool = false) throws {
+        try self.init(bundle: bundle, definitionEvidence: .capturedComplete, archive: archive,
+            includeCapturedRenditions: includeCapturedRenditions)
     }
 
     public init(bundle: AnyHeartNativeSpaceBundle, definitionEvidence: AnyHeartNativeDefinitionEvidence,
-                archive: AnyHeartNativePreservationArchive) throws {
+                archive: AnyHeartNativePreservationArchive, includeCapturedRenditions: Bool = false) throws {
+        guard !includeCapturedRenditions || definitionEvidence.kind == .capturedComplete else {
+            throw AnyDestinationMigrationError.invalidPlan("renditions require direct capture")
+        }
         let catalog = try definitionEvidence.catalog(bundle: bundle)
         let expectedArchive: AnyHeartNativePreservationArchive.Binding
         switch definitionEvidence {
@@ -82,7 +87,8 @@ public struct AnyHeartNativeSourcePreservation: Sendable {
               decoded.recoveredDefinitions?.manifestBytes == recovery?.manifestBytes else {
             throw AnyDestinationMigrationError.changedSource
         }
-        let current = try AnyHeartNativeContentComposition(bundle: bundle)
+        let current = try AnyHeartNativeContentComposition(bundle: bundle,
+            includeCapturedRenditions: includeCapturedRenditions)
         _ = try current.definitions.admittedSchemaItems()
         for page in current.pages { _ = try page.admittedSelectedItems(current.selection) }
         let activeIDs = Set(current.selection.executedSourceObjectIDs.map { Data($0.utf8) })

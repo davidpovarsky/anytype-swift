@@ -11,6 +11,8 @@ public struct AnyHeartNativeContentComposition: Sendable {
     public let definitions: AnyHeartNativeDefinitionPlan
     /// nil preserves the original zero-file composition and encoded material.
     public let capturedFiles: AnyHeartNativeCapturedFilePlan?
+    /// nil preserves every original/generic/zero-file composition byte.
+    public let capturedRenditions: AnyHeartNativeCapturedRenditionPlan?
     public let pages: [AnyHeartNativePageComposition]
     public let bookmarks: [AnyHeartNativeBookmarkComposition]
     public let items: [AnyDestinationMigrationItem]
@@ -18,13 +20,19 @@ public struct AnyHeartNativeContentComposition: Sendable {
     public let contentSHA256: String
     public var permitsWholeSourceAdmission: Bool { false }
 
-    public init(bundle: AnyHeartNativeSpaceBundle) throws {
+    public init(bundle: AnyHeartNativeSpaceBundle, includeCapturedRenditions: Bool = false) throws {
         let catalog = try AnyHeartNativeDefinitionCatalog(bundle: bundle)
         let selection = try AnyHeartNativeContentSelection(bundle: bundle, catalog: catalog)
         let definitions = try AnyHeartNativeDefinitionPlan(catalog: catalog, contentSelection: selection)
         let capturedFiles: AnyHeartNativeCapturedFilePlan?
         if bundle.fileVariants.isEmpty && bundle.fileReferences.isEmpty { capturedFiles = nil }
         else { capturedFiles = try .init(bundle: bundle, catalog: catalog, selection: selection) }
+        let capturedRenditions: AnyHeartNativeCapturedRenditionPlan?
+        if includeCapturedRenditions, let capturedFiles {
+            let value = try AnyHeartNativeCapturedRenditionPlan(bundle: bundle, catalog: catalog,
+                selection: selection, originalFiles: capturedFiles)
+            capturedRenditions = value.entries.isEmpty ? nil : value
+        } else { capturedRenditions = nil }
         let objects = selection.objects.map {
             AnyHeartNativeDefinitionPlan.ObjectBinding(sourceObjectID: $0.sourceObjectID,
                 destinationSourceKey: AnyHeartNativePageComposition.objectSourceKey(
@@ -54,6 +62,7 @@ public struct AnyHeartNativeContentComposition: Sendable {
         // within a phase retains schema dependencies and parser-owned body
         // hierarchy. The plan still rejects every unresolved earlier owner.
         let unsorted = definitions.schemaItems + objectItems + (capturedFiles?.entries.map(\.item) ?? [])
+            + (capturedRenditions?.entries.map(\.item) ?? [])
         let items = unsorted.enumerated().sorted {
             let lhs = $0.element.operation.phase, rhs = $1.element.operation.phase
             return lhs == rhs ? $0.offset < $1.offset : lhs < rhs
@@ -80,6 +89,7 @@ public struct AnyHeartNativeContentComposition: Sendable {
             let pageSHA256: [String]
             let bookmarkSHA256: [String]?
             let capturedFileSHA256: String?
+            let capturedRenditionSHA256: String?
             let items: [AnyDestinationMigrationItem]
             let coverage: [AnyDestinationCoverage]
         }
@@ -93,10 +103,11 @@ public struct AnyHeartNativeContentComposition: Sendable {
             retainedWholeSourceIssues: selection.retainedWholeSourceIssues, pageSHA256: pages.map(\.contentSHA256),
             bookmarkSHA256: bookmarks.isEmpty ? nil : bookmarks.map(\.contentSHA256),
             capturedFileSHA256: capturedFiles?.contentSHA256,
+            capturedRenditionSHA256: capturedRenditions?.contentSHA256,
             items: items, coverage: coverage))
         try AnyTorahSourceJSONGuard.validateRoundTrip(original: bytes, encoded: bytes)
         self.bundle = bundle; self.selection = selection; self.definitions = definitions
-        self.capturedFiles = capturedFiles
+        self.capturedFiles = capturedFiles; self.capturedRenditions = capturedRenditions
         self.pages = pages; self.bookmarks = bookmarks; self.items = items; self.coverage = coverage
         contentSHA256 = AnyContentDigest.sha256(bytes)
     }

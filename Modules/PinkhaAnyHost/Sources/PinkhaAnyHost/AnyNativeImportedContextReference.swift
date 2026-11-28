@@ -16,6 +16,7 @@ public enum AnyNativeImportedContextError: Error, Equatable, Sendable {
 public struct AnyNativeImportedContextReference: Codable, Sendable {
     public static let version = "pinkha-native-imported-context-v1"
     public static let capturedVersion = "pinkha-native-imported-context-v2"
+    public static let renditionVersion = "pinkha-native-imported-context-v3"
     public static let maximumBytes = 32 * 1024 * 1024
     public let contract: String
     public let destinationNetworkID: String
@@ -32,6 +33,9 @@ public struct AnyNativeImportedContextReference: Codable, Sendable {
     public let recoveredManifestSHA256: String?
     /// Absent in the unchanged v1 locator; exactly captured-complete in v2.
     public let definitionEvidence: String?
+    /// Required only in v3; absent from both byte-preserved earlier locators.
+    public let capturedRenditionSHA256: String?
+    public var includesCapturedRenditions: Bool { contract.utf8.elementsEqual(Self.renditionVersion.utf8) }
     public let archiveSourceKey: String
     public let archiveSHA256: String
     public let archiveBytes: Int64
@@ -81,7 +85,9 @@ public struct AnyNativeImportedContextReference: Codable, Sendable {
         _ = try AnyNativeImportedDefinitionDirectory(plan: plan, mappings: mappings,
             supplementalCanonicalDefinitions: supplementalCanonicalDefinitions)
         _ = try AnyNativeImportedCatalogDirectory(plan: plan, mappings: mappings)
-        contract = preservation.definitionEvidence.kind == .recoveredOriginal ? Self.version : Self.capturedVersion
+        capturedRenditionSHA256 = preservation.currentContent.capturedRenditions?.contentSHA256
+        contract = capturedRenditionSHA256 != nil ? Self.renditionVersion :
+            (preservation.definitionEvidence.kind == .recoveredOriginal ? Self.version : Self.capturedVersion)
         definitionEvidence = preservation.definitionEvidence.kind == .capturedComplete
             ? AnyHeartNativeDefinitionEvidence.Kind.capturedComplete.rawValue : nil
         destinationNetworkID = networkID
@@ -127,7 +133,7 @@ public struct AnyNativeImportedContextReference: Codable, Sendable {
                 captureManifestSHA256: captureManifestSHA256, sourceWitnessSHA256: sourceWitnessSHA256,
                 recoveredManifestSHA256: recoveredManifestSHA256)
         }
-        guard Data(contract.utf8) == Data(Self.capturedVersion.utf8),
+        guard (Data(contract.utf8) == Data(Self.capturedVersion.utf8) || includesCapturedRenditions),
               definitionEvidence == AnyHeartNativeDefinitionEvidence.Kind.capturedComplete.rawValue,
               recoveredManifestSHA256 == nil else { throw AnyNativeImportedContextError.invalidReference }
         return try .init(expectedAccountID: sourceAccountID, expectedSpaceID: sourceSpaceID,
@@ -135,7 +141,8 @@ public struct AnyNativeImportedContextReference: Codable, Sendable {
     }
 
     private func validate() throws {
-        guard [Self.version, Self.capturedVersion].contains(where: { Data($0.utf8) == Data(contract.utf8) }),
+        guard [Self.version, Self.capturedVersion, Self.renditionVersion].contains(where: { Data($0.utf8) == Data(contract.utf8) }),
+              (includesCapturedRenditions ? capturedRenditionSHA256.map(AnyDestinationPlanChecks.digest) == true : capturedRenditionSHA256 == nil),
               AnyPreparedMigrationPlanBinding.validOpaque(destinationNetworkID, maximum: 4096),
               AnyPreparedMigrationPlanBinding.validOpaque(archiveSourceKey, maximum: 4096),
               [checkpointSHA256, archiveSHA256].allSatisfy(AnyDestinationPlanChecks.digest),
@@ -160,7 +167,7 @@ public struct AnyNativeImportedContextReference: Codable, Sendable {
         case contract, destinationNetworkID, destinationAccountID, destinationSpaceID
         case storeID, planID, planSHA256, checkpointSHA256
         case sourceAccountID, sourceSpaceID, captureManifestSHA256, sourceWitnessSHA256, recoveredManifestSHA256
-        case definitionEvidence
+        case definitionEvidence, capturedRenditionSHA256
         case archiveSourceKey, archiveSHA256, archiveBytes, supplementalCanonicalDefinitions
     }
 
@@ -170,8 +177,10 @@ public struct AnyNativeImportedContextReference: Codable, Sendable {
         contract = try c.decode(String.self, forKey: .contract)
         let expectedKeys: Set<String>
         if Data(contract.utf8) == Data(Self.version.utf8) {
-            expectedKeys = Set(CodingKeys.allCases.map(\.rawValue)).subtracting(["definitionEvidence"])
+            expectedKeys = Set(CodingKeys.allCases.map(\.rawValue)).subtracting(["definitionEvidence", "capturedRenditionSHA256"])
         } else if Data(contract.utf8) == Data(Self.capturedVersion.utf8) {
+            expectedKeys = Set(CodingKeys.allCases.map(\.rawValue)).subtracting(["recoveredManifestSHA256", "capturedRenditionSHA256"])
+        } else if Data(contract.utf8) == Data(Self.renditionVersion.utf8) {
             expectedKeys = Set(CodingKeys.allCases.map(\.rawValue)).subtracting(["recoveredManifestSHA256"])
         } else { throw AnyNativeImportedContextError.invalidReference }
         guard Set(all.allKeys.map(\.stringValue)) == expectedKeys else {
@@ -195,6 +204,8 @@ public struct AnyNativeImportedContextReference: Codable, Sendable {
             recoveredManifestSHA256 = nil
             definitionEvidence = try c.decode(String.self, forKey: .definitionEvidence)
         }
+        capturedRenditionSHA256 = Data(contract.utf8) == Data(Self.renditionVersion.utf8)
+            ? try c.decode(String.self, forKey: .capturedRenditionSHA256) : nil
         archiveSourceKey = try c.decode(String.self, forKey: .archiveSourceKey)
         archiveSHA256 = try c.decode(String.self, forKey: .archiveSHA256)
         archiveBytes = try c.decode(Int64.self, forKey: .archiveBytes)

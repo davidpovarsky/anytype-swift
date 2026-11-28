@@ -9,6 +9,7 @@ enum AnyDestinationNativeIntent: Sendable {
     case object(AnyPreparedMigrationIntent)
     case inlineFile(AnyPreparedInlineFileIntent)
     case file(AnyPreparedFileIntent)
+    case rendition(AnyPreparedRenditionIntent)
     case properties(AnyPreparedPropertyUpdateIntent)
     case immutableRecord(AnyPreparedImmutableRecordIntent)
 
@@ -18,6 +19,7 @@ enum AnyDestinationNativeIntent: Sendable {
         case .object(let i): (i.intentID, i.specBytes, i.specSHA256)
         case .inlineFile(let i): (i.intentID, i.specBytes, i.specSHA256)
         case .file(let i): (i.intentID, i.specBytes, i.specSHA256)
+        case .rendition(let i): (i.intentID, i.specBytes, i.specSHA256)
         case .properties(let i): (i.intentID, i.specBytes, i.specSHA256)
         case .immutableRecord(let i): (i.intentID, i.specBytes, i.specSHA256)
         }
@@ -29,6 +31,7 @@ enum AnyDestinationNativeIntent: Sendable {
         case .object(let i): _ = try AnyPreparedMigrationReceipt(value, intent: i)
         case .inlineFile(let i): _ = try AnyPreparedInlineFileReceipt(value, intent: i)
         case .file(let i): _ = try AnyPreparedFileReceipt(value, intent: i)
+        case .rendition(let i): _ = try AnyPreparedRenditionReceipt(value, intent: i)
         case .properties(let i): _ = try AnyPreparedPropertyUpdateReceipt(value, intent: i)
         case .immutableRecord(let i): _ = try AnyPreparedImmutableRecordReceipt(value, intent: i)
         }
@@ -36,7 +39,8 @@ enum AnyDestinationNativeIntent: Sendable {
 
     static func make(_ operation: AnyDestinationMigrationOperation, binding: AnyPreparedMigrationPlanBinding,
                      sourceKey: String, sequence: Int64?, inlineContent: Data?,
-                     immutableSchema: AnyPreparedImmutableRecordSchema? = nil) throws -> Self {
+                     immutableSchema: AnyPreparedImmutableRecordSchema? = nil,
+                     renditionOriginal: AnyPreparedRenditionOriginal? = nil) throws -> Self {
         func id(_ reference: AnyDestinationReference) throws -> String {
             guard case .native(let value) = reference else { throw AnyDestinationMigrationError.journalCorrupt }
             return value
@@ -47,7 +51,8 @@ enum AnyDestinationNativeIntent: Sendable {
         }
         guard (operation.kind == "propertyUpdate") == (sequence != nil),
               (operation.kind == "inlineFile") == (inlineContent != nil),
-              (operation.kind == "immutableRecord") == (immutableSchema != nil) else {
+              (operation.kind == "immutableRecord") == (immutableSchema != nil),
+              (operation.kind == AnyPreparedRenditionIntent.kind) == (renditionOriginal != nil) else {
             throw AnyDestinationMigrationError.journalCorrupt
         }
         switch operation {
@@ -84,6 +89,14 @@ enum AnyDestinationNativeIntent: Sendable {
                                              name: name, mime: mime, content: data))
             }
             return .file(try .init(binding: binding, sourceKey: sourceKey, ownerObjectID: id(owner),
+                name: name, mime: mime, size: size, contentSHA256: digest))
+        case .rendition(let owner, let originalKey, let variant, let name, let mime, let size, let digest):
+            guard let original = renditionOriginal,
+                  originalKey.utf8.elementsEqual(original.sourceKey.utf8) else {
+                throw AnyDestinationMigrationError.journalCorrupt
+            }
+            return .rendition(try .init(binding: binding, sourceKey: sourceKey,
+                original: original, ownerObjectID: id(owner), variant: variant,
                 name: name, mime: mime, size: size, contentSHA256: digest))
         case .immutableRecord(let object, let owner, let key, let value):
             guard let schema = immutableSchema, let values = try json(value).object,
@@ -135,10 +148,12 @@ struct AnyDestinationNativeClients: AnyDestinationNativeDriving {
     let objects: AnyNativePreparedMigration?
     let inlineFiles: AnyNativePreparedInlineFileMigration?
     let files: AnyNativePreparedFileMigration?
+    let renditions: AnyNativePreparedRenditionMigration?
     let properties: AnyNativePreparedPropertyUpdate?
     let immutableRecords: AnyNativePreparedImmutableRecord?
 
     static func open(client: AnyHTTPClient, plan: AnyDestinationMigrationPlan,
+                     nativeBinding: AnyNativeAccountRunBinding? = nil,
                      authorize: @escaping AnyDestinationAuthorization) async throws -> Self {
         let binding = plan.binding, workspace = binding.workspace
         guard Data(client.expectedAccountID.utf8) == Data(workspace.accountID.utf8) else { throw AnyHostError.wrongWorkspace }
@@ -147,6 +162,7 @@ struct AnyDestinationNativeClients: AnyDestinationNativeDriving {
         var objects: AnyNativePreparedMigration?
         var inlineFiles: AnyNativePreparedInlineFileMigration?
         var files: AnyNativePreparedFileMigration?
+        var renditions: AnyNativePreparedRenditionMigration?
         var properties: AnyNativePreparedPropertyUpdate?
         var immutableRecords: AnyNativePreparedImmutableRecord?
         func store(_ value: String) throws {
@@ -172,6 +188,14 @@ struct AnyDestinationNativeClients: AnyDestinationNativeDriving {
             let value = try await AnyNativePreparedFileMigration.open(client: client, workspace: workspace, authorize: authorize)
             try store(value.capabilities.storeID); files = value
         }
+        if kinds.contains(AnyPreparedRenditionIntent.kind) {
+            guard let nativeBinding else {
+                throw AnyDestinationMigrationError.unsupportedCapability("captured rendition account/run")
+            }
+            let value = try await AnyNativePreparedRenditionMigration.open(client: client,
+                workspace: workspace, nativeBinding: nativeBinding, authorize: authorize)
+            try store(value.capabilities.storeID); renditions = value
+        }
         if kinds.contains("propertyUpdate") {
             let value = try await AnyNativePreparedPropertyUpdate.open(client: client, workspace: workspace, authorize: authorize)
             try store(value.capabilities.storeID); properties = value
@@ -183,7 +207,8 @@ struct AnyDestinationNativeClients: AnyDestinationNativeDriving {
         try await AnyDestinationDefinitionChecks.admitCanonicalProperties(plan.coverage, client: client,
             workspace: workspace, authorize: authorize)
         return .init(client: client, workspace: workspace, definitions: definitions, objects: objects,
-                     inlineFiles: inlineFiles, files: files, properties: properties, immutableRecords: immutableRecords)
+                     inlineFiles: inlineFiles, files: files, renditions: renditions,
+                     properties: properties, immutableRecords: immutableRecords)
     }
 
     private func require<T>(_ value: T?) throws -> T {
@@ -196,6 +221,7 @@ struct AnyDestinationNativeClients: AnyDestinationNativeDriving {
         case .object(let i): return Self.wire(try await require(objects).status(i, authorize: authorize))
         case .inlineFile(let i): return Self.wire(try await require(inlineFiles).status(i, authorize: authorize))
         case .file(let i): return Self.wire(try await require(files).status(i, authorize: authorize))
+        case .rendition(let i): return Self.wire(try await require(renditions).status(i, authorize: authorize))
         case .properties(let i): return Self.wire(try await require(properties).status(i, authorize: authorize))
         case .immutableRecord(let i): return Self.wire(try await require(immutableRecords).status(i, authorize: authorize))
         }
@@ -208,6 +234,9 @@ struct AnyDestinationNativeClients: AnyDestinationNativeDriving {
         case .file(let i):
             guard let payload else { throw AnyDestinationMigrationError.payloadMismatch(i.sourceKey) }
             return Self.wire(try await require(files).prepare(i, fileURL: payload, authorize: authorize))
+        case .rendition(let i):
+            guard let payload else { throw AnyDestinationMigrationError.payloadMismatch(i.sourceKey) }
+            return Self.wire(try await require(renditions).prepare(i, fileURL: payload, authorize: authorize))
         case .properties(let i): return Self.wire(try await require(properties).prepare(i, authorize: authorize))
         case .immutableRecord(let i): return Self.wire(try await require(immutableRecords).prepare(i, authorize: authorize))
         }
@@ -219,6 +248,7 @@ struct AnyDestinationNativeClients: AnyDestinationNativeDriving {
         case .object(let i): return Self.wire(try await require(objects).commit(.init(receipt, intent: i), authorize: authorize))
         case .inlineFile(let i): return Self.wire(try await require(inlineFiles).commit(.init(receipt, intent: i), authorize: authorize))
         case .file(let i): return Self.wire(try await require(files).commit(.init(receipt, intent: i), authorize: authorize))
+        case .rendition(let i): return Self.wire(try await require(renditions).commit(.init(receipt, intent: i), authorize: authorize))
         case .properties(let i): return Self.wire(try await require(properties).commit(.init(receipt, intent: i), authorize: authorize))
         case .immutableRecord(let i): return Self.wire(try await require(immutableRecords).commit(.init(receipt, intent: i), authorize: authorize))
         }
@@ -303,6 +333,22 @@ struct AnyDestinationNativeClients: AnyDestinationNativeDriving {
         v["contentSHA256"] = .string(i.contentSHA256); v["size"] = .integer(Int64(i.size))
         return .object(v)
     }
+    static func wire(_ r: AnyPreparedRenditionReceipt) -> AnyJSON {
+        let i = r.intent
+        var v = base(contract: AnyNativePreparedRenditionMigration.contract, binding: i.binding,
+            sourceKey: i.sourceKey, kind: AnyPreparedRenditionIntent.kind,
+            intentID: i.intentID, specSHA256: i.specSHA256,
+            fingerprint: r.fingerprint, stage: r.stage.rawValue, outcome: r.outcome.rawValue,
+            objectID: r.objectID, changeID: r.changeID, recordIDs: r.recordIDs)
+        v["renditionContract"] = .string(AnyNativePreparedRenditionMigration.renditionContract)
+        v["ownerObjectId"] = .string(i.ownerObjectID); v["fileId"] = .string(r.fileID)
+        v["originalIntentId"] = .string(i.original.intentID); v["originalFileId"] = .string(i.original.fileID)
+        v["variant"] = .string(i.variant); v["contentSHA256"] = .string(i.contentSHA256)
+        v["size"] = .integer(i.size); v["inline"] = .bool(r.inline)
+        v["localFileComplete"] = .bool(r.localFileComplete); v["networkVerified"] = .bool(false)
+        if let rootCID = r.rootCID { v["rootCid"] = .string(rootCID) }
+        return .object(v)
+    }
     static func wire(_ r: AnyPreparedFileReceipt) -> AnyJSON {
         let i = r.intent
         var v = base(contract: AnyNativePreparedFileMigration.contract, binding: i.binding,
@@ -348,6 +394,9 @@ extension AnyDestinationMigrationOperation {
                 style: try json(style), parent: try parent.map(id), position: position)
         case .file(let owner, let name, let mime, let size, let digest):
             return .file(owner: try id(owner), name: name, mime: mime, size: size, contentSHA256: digest)
+        case .rendition(let owner, let originalKey, let variant, let name, let mime, let size, let digest):
+            return .rendition(owner: try id(owner), originalSourceKey: originalKey,
+                variant: variant, name: name, mime: mime, size: size, contentSHA256: digest)
         case .propertyUpdate(let object, let owner, let patch):
             return .propertyUpdate(object: try id(object), owner: try id(owner), patch: try json(patch))
         case .immutableRecord(let object, let owner, let key, let values):
