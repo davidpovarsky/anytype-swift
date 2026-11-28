@@ -1,0 +1,139 @@
+{
+  "schema": "pinkha-root-origin-v2-actual-failure-qualification-v1",
+  "status": "FAIL_ORIGIN_BYTE_ADMISSION_ORIGINAL_FAILURE_PRESERVED",
+  "sourceCommit": "e8730c04f87c96591ccee3cf58cf4e6b57a0dbb0",
+  "job": {
+    "id": "job_aa72055c13c4",
+    "type": "job_result",
+    "source": "script_run@host_299cf75f6b338ecd",
+    "tool": "script_run",
+    "host": "host_299cf75f6b338ecd",
+    "status": "failed",
+    "exitCode": 1,
+    "timeoutSeconds": 100,
+    "durationSeconds": 2.35,
+    "startedAt": "2026-11-28T22:23:19.658325+00:00",
+    "finishedAt": "2026-11-28T22:23:22.011032+00:00",
+    "outputTruncated": false
+  },
+  "ownedClosure": {
+    "originalGroup": 2167673,
+    "originalChild": 2167675,
+    "groupAbsent": true,
+    "forcedCleanup": false,
+    "signals": [],
+    "cleanupErrors": [],
+    "childExitCode": 1,
+    "childReaped": true,
+    "pipeEOF": {
+      "stdout": true,
+      "stderr": true
+    },
+    "stdoutBytes": 312,
+    "stderrBytes": 0,
+    "childMaximumRSSBytes": 44290048,
+    "allocatedBytesAfterFinalReceipt": 36864
+  },
+  "failure": {
+    "libraryMessage": "exact final observer-owned directory",
+    "outerMessage": "owned command did not finish normally: command",
+    "originReceiptProduced": false,
+    "stage": "_load_controls observer-directory gate before standalone cache walk/hash",
+    "goInvocations": 0,
+    "mounts": 0,
+    "cacheWrites": 0,
+    "cachePayloadByteAdmissionNotCompleted": true
+  },
+  "diagnostic": {
+    "onlyChangedField": "atimeNS",
+    "originalAtimeNS": "1795902704096675910",
+    "observedAtimeNS": "1795902755712976710",
+    "otherNineIdentityFieldsExact": true,
+    "cause": "Not established. No attribution to a specific reader is claimed.",
+    "writes": 0,
+    "directoryListings": 0,
+    "cachePayloadReads": 0,
+    "originalObserverSummaryNotRewritten": true
+  },
+  "acceptance": {
+    "accepted": false,
+    "noAutomaticRetry": true,
+    "allOriginalAssertionsRetained": true,
+    "failedOutputNameConsumed": true,
+    "pending": "Separately source-reviewed explicit transition receipt with full old nine/current ten identity gates; no atime omission or blind live-metadata substitution."
+  },
+  "artifacts": [
+    {
+      "path": "actual_origin1/original-tool.json",
+      "bytes": 993,
+      "sha256": "5b4096449eae45c40c53c1cd24e98982de7a5fdcfe7e55b6250fc634536a5407",
+      "gitBlob": "b227e10378f99f7ad0f2cbc81cca648abf72b1b9"
+    },
+    {
+      "path": "actual_origin1/readback-tool.json",
+      "bytes": 20662,
+      "sha256": "18f5161cf9b378c62863e93c235f8c12db1cc71fac55977924f832520df2df66",
+      "gitBlob": "a282dd26a08e8c7abb865cf8aff44444e89fb2ab"
+    },
+    {
+      "path": "actual_origin1/result.json",
+      "bytes": 2399,
+      "sha256": "4abf32dbdeaa698eedc29aafb5b87e7854b791f23d7ef66b64ef3b84e448a432",
+      "gitBlob": "05259846e043b41451624b0da0175278c4e0abdc"
+    },
+    {
+      "path": "actual_origin1/command/started.json",
+      "bytes": 1712,
+      "sha256": "73caaf90210e267cb959cca78983206b7e45873435efb0bda1aba09ebafe83c9",
+      "gitBlob": "61740163eb5a4b06c736841404e8db7f7b33a47e"
+    },
+    {
+      "path": "actual_origin1/command/result.json",
+      "bytes": 2008,
+      "sha256": "33f5c55fb3f246da2ac898efe0cd68a6e26321f226149ed4afe651fe95999695",
+      "gitBlob": "4a90a88296a65618459d000d8df9e55f39ffab3b"
+    },
+    {
+      "path": "actual_origin1/command/original.log",
+      "bytes": 346,
+      "sha256": "46738af883b4cc955e0eada13d16597a314142c99589c55abb07934544948523",
+      "gitBlob": "04439711f2691fe462e47973b4ad2083ab24403e"
+    },
+    {
+      "path": "actual_origin1/command/child-result.json",
+      "bytes": 6398,
+      "sha256": "da6585a9c5ff2cd5c6276d2bc6dee4a46169f729bc8be891b8e27bc8c79279fa",
+      "gitBlob": "054ddb604a8c49eb7eb105b2a201507124d6ab99"
+    },
+    {
+      "path": "actual_origin1/command/origin-stdout.json",
+      "bytes": 312,
+      "sha256": "7ac2160a41af8677d48e55fcf7aee413c641f22c027bc224411ea756539ba8ea",
+      "gitBlob": "49f1986ad50194e7fff900e6a68e763900b2bc77"
+    },
+    {
+      "path": "actual_origin1/command/origin-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "actual_origin1/directory-diagnostic-tool.json",
+      "bytes": 2778,
+      "sha256": "3835d543bcd2bea93217865e0cec099cbf7b25c7e409b578faa5b91d8d3ca3b2",
+      "gitBlob": "8bb8f80088b0fef4bc2ec5eccc7405a45fcdf5c3"
+    },
+    {
+      "path": "actual_origin1/directory-diagnostic-original-stdout.json",
+      "bytes": 516,
+      "sha256": "da1474ad8d79312b4b1a61600bfeccd65715751ab59db767cbcceb7a47483d70",
+      "gitBlob": "4ce33eec68d2f329e3a857453811faaec8dc2ae5"
+    },
+    {
+      "path": "actual_origin1/read_original_failure.py",
+      "bytes": 2705,
+      "sha256": "fb83853aa62efe1f3c1bfe7dacb97752a6d28eb4da99345297519fde31706988",
+      "gitBlob": "3cf2b49946a7d5c5d9dd2ec34cae3971880970e6"
+    }
+  ]
+}
