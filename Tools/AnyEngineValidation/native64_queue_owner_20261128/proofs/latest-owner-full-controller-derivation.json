@@ -1,0 +1,308 @@
+{
+  "protocol": "pinkha-current-owner-native64-queue-controller-derivation-v2",
+  "sourceOnly": true,
+  "donor": {
+    "blob": "e32b1c3cb1a4f1f67a4cc4cc2e0e34a9077020eb",
+    "bytes": 42012,
+    "sha256": "06c1e5e1c6107c333f1dfed7ccc633ba42aba4953b8d856161a78865ee07f2ef"
+  },
+  "preservedEReferenceGraft": {
+    "blob": "3807069afe88da4b6d3a56a375feb633c57016ee",
+    "edits": [
+      {
+        "after": "    parser.add_argument('--root-cache-release-confirmed', action='store_true', required=True)\n    parser.add_argument('--embedded-extension-plan-sha256', required=True)\n",
+        "before": "    parser.add_argument('--root-cache-release-confirmed', action='store_true', required=True)\n",
+        "label": "explicit-extension-plan-caller-pin",
+        "referenceLine": 231
+      },
+      {
+        "after": "    for value in (args.self_sha256, args.e_native_receipt_sha256, args.e_swift_receipt_sha256,\n                  args.embedded_extension_plan_sha256):",
+        "before": "    for value in (args.self_sha256, args.e_native_receipt_sha256, args.e_swift_receipt_sha256):",
+        "label": "validate-all-caller-pins",
+        "referenceLine": 234
+      },
+      {
+        "after": "        'protocol': 'pinkha-bound-http-native24-embedded33-broker7-qualification-v1', 'status': 'RUNNING',",
+        "before": "        'protocol': 'pinkha-bound-http-native24-qualification-v1', 'status': 'RUNNING',",
+        "label": "separate-composite-receipt-protocol",
+        "referenceLine": 253
+      },
+      {
+        "after": "        'retainedC13Runtime18TestMethodsReexecuted': 0, 'retainedPrivateAccountInputs': 0, 'privateRecordExports': 0,\n        'affectedExistingEmbeddedParentSelections': 4, 'affectedExistingBrokerParentSelections': 3,",
+        "before": "        'priorTestMethodsReexecuted': 0, 'retainedPrivateAccountInputs': 0, 'privateRecordExports': 0,",
+        "label": "scope-old-cohort-count",
+        "referenceLine": 255
+      },
+      {
+        "after": "        'newRequiredEvents': {'originalUnrunBoundObligations': 17, 'addedTypedACLErrorObligations': 7,\n            'embeddedBootLifecycleSelectedEvents': 33, 'brokerCancellationSelectedEvents': 7, 'total': 64},",
+        "before": "        'newRequiredEvents': {'originalUnrunBoundObligations': 17, 'addedTypedACLErrorObligations': 7, 'total': 24},",
+        "label": "separate-obligation-counts",
+        "referenceLine": 258
+      },
+      {
+        "after": "            'estimateBasis': 'Actual Runtime18 owned peak265449472B and cache growth276299776B. Combined64 source/test/product peak on the separately released E cache is unmeasured; the original caps and deadline still stop the run.'}}",
+        "before": "            'estimateBasis': 'Actual Runtime18 owned peak265449472B and cache growth276299776B. New24 source/test/product peak on the separately released E cache is unmeasured.'}}",
+        "label": "honest-unmeasured-composite-resource-scope",
+        "referenceLine": 275
+      },
+      {
+        "after": "        admitted_source = inputs.admit_sources(plan, pin, require, normal, identity,\n                                                source_inventory, checkpoint, parse_events, result)\n        extension_root = HERE/'embedded-boot-lifecycle'\n        extension_plan_raw = pin(extension_root/'EXTENSION_PLAN.json',\n                                 args.embedded_extension_plan_sha256, 128*1024, mode=0o600)\n        extension_plan = json.loads(extension_plan_raw)\n        require(extension_plan['protocol'] == 'pinkha-embedded-boot-lifecycle-broker-extension-plan-v1' and\n                extension_plan['status'] == 'SOURCE_ONLY_REQUIRES_N_OWNER_ADOPTION_AND_REVIEW' and\n                extension_plan['module'] == {'file': 'embedded_boot_lifecycle_broker.py', 'bytes': 59090,\n                    'sha256': 'fa34191fa1dccfdeea8e6cd3b81370dd994c37d57ff84b79cc4f71aff323a3e7', 'mode': 0o600} and\n                extension_plan['scope']['extensionEvents'] == 33 and\n                extension_plan['scope']['brokerEvents'] == 7 and\n                extension_plan['scope']['combinedEvents'] == 64 and\n                extension_plan['scope']['combinedOwnedCommands'] == 10,\n                'explicit caller-pinned source-only extension proposal, not a runtime grant')\n        extension_raw = pin(extension_root/'embedded_boot_lifecycle_broker.py',\n                            'fa34191fa1dccfdeea8e6cd3b81370dd994c37d57ff84b79cc4f71aff323a3e7', 64*1024, mode=0o600)\n        require(len(extension_raw) == 59090, 'complete exact import-only extension source')\n        extension = types.ModuleType('embedded_boot_lifecycle_broker')\n        exec(compile(extension_raw, str(extension_root/'embedded_boot_lifecycle_broker.py'), 'exec'), extension.__dict__)\n        admitted_source = extension.admit_composition(admitted_source, extension_root, pin, identity, result)\n        result['embeddedExtensionPlan'] = {'path': str(extension_root/'EXTENSION_PLAN.json'),\n                                          **identity(extension_plan_raw)}\n        result['embeddedExtensionModule'] = {'path': str(extension_root/'embedded_boot_lifecycle_broker.py'),\n                                            **identity(extension_raw)}\n        prior = admitted_source['prior']",
+        "before": "        admitted_source = inputs.admit_sources(plan, pin, require, normal, identity,\n                                                source_inventory, checkpoint, parse_events, result)\n        prior = admitted_source['prior']",
+        "label": "import-pinned-extension-after-original-cache-and-source-admission",
+        "referenceLine": 461
+      },
+      {
+        "after": "        result['mutations'].append({'operation': 'compose-new-1657-public-source', 'state': 'dispatching'})",
+        "before": "        result['mutations'].append({'operation': 'compose-new-1649-public-source', 'state': 'dispatching'})",
+        "label": "explicit-new-full-source-composition",
+        "referenceLine": 494
+      },
+      {
+        "after": "        result['sourceFiles'], result['sdkSourceFiles'] = 1657, 757\n        result['productionFiles'], result['sdkProductionFiles'] = 1648, 755\n        result['sourceComposition'] = {'baseFiles': 1638, 'baseSDKFiles': 750,\n            'productionChanges': 21, 'productionAdditions': 10, 'productionReplacements': 11,\n            'newTestFiles': 9, 'qualifiedFiles': 1657, 'qualifiedSDKFiles': 757,\n            'oldC13OrRuntime18MethodsReexecuted': 0, 'affectedExistingEmbeddedParentsSelected': 4,\n            'affectedExistingBrokerParentsSelected': 3}\n        original_n24_manifest = admitted_source['originalN24Manifest']\n        result['wireContract'] = original_n24_manifest['wire']\n        result['localBuiltin'] = original_n24_manifest['localBuiltin']\n        result['typedACLConsumedRecordContract'] = original_n24_manifest['aclConsumedRecordContract']",
+        "before": "        result['sourceFiles'], result['sdkSourceFiles'] = 1649, 756\n        result['productionFiles'], result['sdkProductionFiles'] = 1645, 755\n        result['sourceComposition'] = {'baseFiles': 1638, 'baseSDKFiles': 750,\n            'productionChanges': 16, 'productionAdditions': 7, 'productionReplacements': 9,\n            'newTestFiles': 4, 'qualifiedFiles': 1649, 'qualifiedSDKFiles': 756,\n            'oldC13OrRuntime18MethodsReexecuted': 0}\n        result['wireContract'] = manifest['wire']\n        result['localBuiltin'] = manifest['localBuiltin']\n        result['typedACLConsumedRecordContract'] = manifest['aclConsumedRecordContract']",
+        "label": "exact-composite-counts-and-preserved-n24-contract",
+        "referenceLine": 521
+      },
+      {
+        "after": "        result['actualFreshOSDenialVerified'] = True\n        result['controllerReadFreshPrivatePayloads'] = False\n        extension.run_selected(source, source_before, driver, python, OFFLINE, environment,\n            command=command, source_inventory=source_inventory, checkpoint=checkpoint,\n            frozen=frozen, identity=identity, parse_events=parse_events, normal=normal,\n            result=result, save=save)\n        extension.run_broker_selected(source, source_before, driver, python, OFFLINE, environment,\n            command=command, source_inventory=source_inventory, checkpoint=checkpoint,\n            frozen=frozen, identity=identity, parse_events=parse_events, normal=normal,\n            result=result, save=save)\n        require(fixture_directories() == plan['fixtureMethodDirectories'],\n                'same four declared immediate N24 fixture directory names after extension')\n        binary = output/'any'",
+        "before": "        result['actualFreshOSDenialVerified'] = True\n        result['controllerReadFreshPrivatePayloads'] = False\n        binary = output/'any'",
+        "label": "three-boot-and-one-broker-command-before-sole-native-build",
+        "referenceLine": 625
+      },
+      {
+        "after": "        result['standaloneAnySDKProducerNotEmbeddedHeart'] = True\n        extension.finalize_combined(result, normal)\n        result['status'] = 'PASS_NATIVE64_N24_EMBEDDED_BOOT_LIFECYCLE_AND_BROKER_ONE_STANDALONE_PRODUCT_NOT_APPLE'",
+        "before": "        result['standaloneAnySDKProducerNotEmbeddedHeart'] = True\n        result['status'] = 'PASS_NATIVE24_BOUND_HTTP_AND_TYPED_ACL_ERRORS_ONE_STANDALONE_PRODUCT'",
+        "label": "separate-composite-pass-after-exact-evidence-join",
+        "referenceLine": 654
+      },
+      {
+        "after": "                require(len(result['processes']) == 10 and all(normal(row) for row in result['processes']) and\n                        result['allOwnedGroupsPositivelyAbsent'] is True and\n                        all(value is True for value in result['finalIntegrity'].values()) and\n                        result['nativeProductBuilds'] == 1 and result['errors'] == result['completionErrors'] == [] and\n                        result['actualMethods']['runs'] == result['actualMethods']['passes'] == 24 and\n                        result['embeddedBootLifecycle']['actualRuns'] ==\n                            result['embeddedBootLifecycle']['actualPasses'] == 33 and\n                        result['brokerCancellation']['actualRuns'] ==\n                            result['brokerCancellation']['actualPasses'] == 7 and\n                        result['combinedActualMethods']['runs'] == result['combinedActualMethods']['passes'] == 64,\n                        'ten normal owned commands, separate24+33+7 events and complete source/product finalization')",
+        "before": "                require(len(result['processes']) == 6 and all(normal(row) for row in result['processes']) and\n                        result['allOwnedGroupsPositivelyAbsent'] is True and\n                        all(value is True for value in result['finalIntegrity'].values()) and\n                        result['nativeProductBuilds'] == 1 and result['errors'] == result['completionErrors'] == [] and\n                        result['actualMethods']['runs'] == result['actualMethods']['passes'] == 24,\n                        'six normal owned commands,24 exact events and complete source/product finalization')",
+        "label": "outer-finalization-binds-composite-without-weakening-old24",
+        "referenceLine": 693
+      },
+      {
+        "after": "            'newRunPassEvents': result.get('combinedActualMethods'),\n            'n24Events': result.get('actualMethods'),\n            'embeddedEvents': result.get('embeddedBootLifecycle'),\n            'brokerEvents': result.get('brokerCancellation'), 'errors': result['errors'],",
+        "before": "            'newRunPassEvents': result.get('actualMethods'), 'errors': result['errors'],",
+        "label": "terminal-separate-and-combined-counts",
+        "referenceLine": 724
+      }
+    ],
+    "appliedToLatestWholeFunctionIdenticalDonor": true
+  },
+  "ownerEdits": [
+    {
+      "label": "current-owner-scope-documentation",
+      "before": "\"\"\"Qualify24 new bound-HTTP/ACL-error events and one standalone Any native product.\n\nCompose exact Runtime18 source with16 production changes and four new test files.\nRetain C13 and Runtime18 acceptance as historical evidence without replay. All\nnew tests run under the qualified OS outbound denial helper and f9de ownership.\nFresh handler fixtures use local synthetic identities, never retained accounts.\nThe E cache requires actual Native117, subsequent Swift23 and Root's explicit\nrelease. The current fixed release candidate has failed and cannot admit a run.\nNo cloud/quota call, legacy ACL mutation fence, dynamic-owner atomicity, Apple\nbinding, or live CLI HTTP account proof is inferred from this qualification.\n\"\"\"",
+      "after": "\"\"\"Qualify64 exact bound-HTTP/ACL/boot/lifecycle/broker events and one Any product.\n\nAdopt the actual latest N24 attempt2, the reviewed import-only64 extension and\nthe exact accepted queue implementation plus its compile-only control file.\nHistorical queue10 remains separate retained component evidence, without replay.\nAll new tests use the original OS denial and f9de owner. Retained accounts are\nnever opened. Original resource/deadline/closure gates are unchanged.\n\nThe exact E Native97+retained20 -> Linux Swift23 receipts and Root's explicit\nexclusive cache release are mandatory before source copying or compiler work.\nCurrent E readiness is blocked by a missing cache; no alternate is inferred.\nNo cloud quota, pending upload, live CLI account, generated Apple ABI or App\nacceptance is established by this source adoption or its future Linux run.\n\"\"\"",
+      "count": 1
+    },
+    {
+      "label": "fresh-owner-preparation",
+      "before": "PREPARATION = Path('/mnt/development/projects/evidence/pinkha-n-bound-http-native24-preparation-20261128-attempt2')",
+      "after": "PREPARATION = Path('/mnt/development/projects/evidence/pinkha-n-native64-queue-preparation-20261128-attempt1')",
+      "count": 1
+    },
+    {
+      "label": "fresh-owner-output",
+      "before": "OUTPUT = Path('/mnt/development/projects/evidence/pinkha-w1-fresh-files-open-20261127/attempt8')",
+      "after": "OUTPUT = Path('/mnt/development/projects/evidence/pinkha-w1-fresh-files-open-20261127/native64-queue-attempt1')",
+      "count": 1
+    },
+    {
+      "label": "owner-plan-hash",
+      "before": "PLAN_SHA = '22d2218dd632b471f1076b31823b25cefcdeaa07b269b433b6898992084eeb25'",
+      "after": "PLAN_SHA = 'd66b666fbdf086ed87b1b4135ea17e49f2903eeb1dc8325764930c3fcc8e6acc'\nOWNER_CONTROLS = json.loads(\"{\\\"latestN24\\\":{\\\"preparation\\\":\\\"/mnt/development/projects/evidence/pinkha-n-bound-http-native24-preparation-20261128-attempt2\\\",\\\"controller\\\":{\\\"file\\\":\\\"preserved/latest-native24-controller.py\\\",\\\"bytes\\\":42012,\\\"sha256\\\":\\\"06c1e5e1c6107c333f1dfed7ccc633ba42aba4953b8d856161a78865ee07f2ef\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"e32b1c3cb1a4f1f67a4cc4cc2e0e34a9077020eb\\\"},\\\"plan\\\":{\\\"file\\\":\\\"N24_SOURCE_PLAN.json\\\",\\\"bytes\\\":14424,\\\"sha256\\\":\\\"22d2218dd632b471f1076b31823b25cefcdeaa07b269b433b6898992084eeb25\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"1cb4be7f60a3a50ef447eb09d5c698b2fb23d980\\\"},\\\"inputs\\\":{\\\"file\\\":\\\"native24_inputs.py\\\",\\\"bytes\\\":29199,\\\"sha256\\\":\\\"10b1fd36cc0eb12a541e581a2a5824119e3ed56622a243b9a314065f3d8c0221\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"a7f029a30a71699554c1fdc83e0e66f8c10c8b2b\\\"},\\\"pureSchemaPass\\\":{\\\"file\\\":\\\"preserved/latest-public-source-schema-pass.json\\\",\\\"bytes\\\":10574,\\\"sha256\\\":\\\"da8ded3c7c626d78412b9e2e755bee4eef26f28ad55507f49b397b3431d24762\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"05f8eb5cf79815426cee6749d71adaf0c8e9e5ad\\\"},\\\"priorSchemaFailure\\\":{\\\"file\\\":\\\"preserved/latest-predecessor-schema-failure.json\\\",\\\"bytes\\\":4548,\\\"sha256\\\":\\\"f10ff3b2f15a6328935ffab120f1aec77f65b1e87325fe47514d7f53f4cf4b9c\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"4c6602f75d23edbb810ffdd1cb9bfdebf39bca96\\\"}},\\\"selectedModule\\\":{\\\"file\\\":\\\"native64_selected.py\\\",\\\"bytes\\\":61551,\\\"sha256\\\":\\\"f1d8aca33fa94477e96bf8e4f8773daa8b93a9752cd9658ca8ab6d93f086bf59\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"75fb81270ea1b1b8ed3351d92705abf37a128f95\\\"},\\\"queueAdmission\\\":{\\\"file\\\":\\\"accepted_queue_inputs.py\\\",\\\"bytes\\\":23274,\\\"sha256\\\":\\\"df80c40bc6265b99719505cb80454fc1d17a139a433415aee619a00e7ac15f4e\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"f0f5b2e7ec9f631846813453354992fcda3b2a0d\\\"},\\\"releaseAdmission\\\":{\\\"file\\\":\\\"native64_release.py\\\",\\\"bytes\\\":11764,\\\"sha256\\\":\\\"d2222daffd0c17e310d285722b4c590f913133a01e7d45ea76ecb5e94f638321\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"3510d834e23ce349dea3c866a3fe66a78c7a32dd\\\"},\\\"preservedEProposal\\\":{\\\"sourceCommit\\\":\\\"6505b207db326987a9b2c40bbde415fdf7a79bf8\\\",\\\"plan\\\":{\\\"file\\\":\\\"embedded-boot-lifecycle/EXTENSION_PLAN.json\\\",\\\"bytes\\\":22812,\\\"sha256\\\":\\\"39fadf98c561b8ed6c1fb2919e5414c11410d17a79f2c2d34bfb280a1a06e616\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"e9a356ddac28bad459e8955b67c260d20664e1cb\\\"},\\\"module\\\":{\\\"file\\\":\\\"preserved/embedded_boot_lifecycle_broker.py\\\",\\\"bytes\\\":59090,\\\"sha256\\\":\\\"fa34191fa1dccfdeea8e6cd3b81370dd994c37d57ff84b79cc4f71aff323a3e7\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"75776a4daa118407342b328eb6fcfd8b84ebdc2b\\\"},\\\"referenceGraft\\\":{\\\"file\\\":\\\"preserved/REFERENCE_GRAFT.json\\\",\\\"bytes\\\":13903,\\\"sha256\\\":\\\"44f92549a112c828756808a29e1dc9d09128013c5f38fac221a65458ae023d38\\\",\\\"gitBlob\\\":\\\"3807069afe88da4b6d3a56a375feb633c57016ee\\\",\\\"mode\\\":384},\\\"originallyUsedOlderDonor\\\":true,\\\"currentAdoptionUsesLatestRecoveredDonor\\\":true}}\")",
+      "count": 1
+    },
+    {
+      "label": "exclusive-new-output-name",
+      "before": "OUTPUT.name == 'attempt8'",
+      "after": "OUTPUT.name == 'native64-queue-attempt1'",
+      "count": 1
+    },
+    {
+      "label": "owner-receipt-protocol",
+      "before": "'protocol': 'pinkha-bound-http-native24-embedded33-broker7-qualification-v1'",
+      "after": "'protocol': 'pinkha-native64-accepted-queue-owner-qualification-v1'",
+      "count": 1
+    },
+    {
+      "label": "owner-plan-and-original-subplan",
+      "before": "        plan = json.loads(pin(HERE/'QUALIFICATION_PLAN.json', PLAN_SHA))\n        require(plan['protocol']",
+      "after": "        owner_plan_raw = pin(HERE/'QUALIFICATION_PLAN.json', PLAN_SHA, 128*1024, mode=0o600)\n        owner_plan = json.loads(owner_plan_raw)\n        require(owner_plan['protocol'] == 'pinkha-native64-accepted-queue-owner-qualification-plan-v1' and\n                owner_plan['status'] == 'SOURCE_ONLY_OWNER_ADOPTED_NOT_RUN' and\n                owner_plan['preparation'] == str(HERE) and owner_plan['output'] == str(output) and\n                owner_plan['ownedCommands'] == 10 and owner_plan['oneNativeProductBuild'] is True and\n                owner_plan['selection']['events'] == 64 and owner_plan['selection']['unchanged'] is True and\n                owner_plan['retainedQueue']['actualPasses'] == 10 and\n                owner_plan['retainedQueue']['reexecutedMethods'] == 0 and\n                owner_plan['retainedQueue']['new64EventCountIncludesQueue'] is False and\n                all(owner_plan[key] == value for key, value in OWNER_CONTROLS.items()),\n                'exact current N-owned64 plus accepted queue source plan; no runtime grant inferred')\n        result['ownerAdoptionPlan'] = dict(path=str(HERE/'QUALIFICATION_PLAN.json'), **identity(owner_plan_raw))\n        n24_row = OWNER_CONTROLS['latestN24']['plan']\n        n24_raw = pin(HERE/n24_row['file'], n24_row['sha256'], n24_row['bytes'], mode=0o600)\n        require(identity(n24_raw) == {key: n24_row[key] for key in ('bytes', 'sha256')},\n                'entire actual latest N24 plan preserved as the original scoped subplan')\n        plan = json.loads(n24_raw)\n        require(plan['protocol']",
+      "count": 1
+    },
+    {
+      "label": "bind-original-subplan-location",
+      "before": "plan['status'] == 'SOURCE_ONLY_NOT_RUN' and plan['preparation'] == str(HERE) and\n                plan['output'] == str(output) and plan['ownedCommands'] == 6 and",
+      "after": "plan['status'] == 'SOURCE_ONLY_NOT_RUN' and\n                plan['preparation'] == '/mnt/development/projects/evidence/pinkha-n-bound-http-native24-preparation-20261128-attempt2' and\n                plan['output'] == '/mnt/development/projects/evidence/pinkha-w1-fresh-files-open-20261127/attempt8' and\n                plan['ownedCommands'] == 6 and",
+      "count": 1
+    },
+    {
+      "label": "new-explicit-cache-contract",
+      "before": "        require(plan['ECache']['path'] == str(CACHE) and\n                plan['ECache']['archivedNCacheUsedOrRestored'] is False and\n                plan['ECache']['requiresRootExplicitOwnershipRelease'] is True and",
+      "after": "        require(owner_plan['ECache']['path'] == str(CACHE) and\n                owner_plan['ECache']['archivedNCacheUsedOrRestored'] is False and\n                owner_plan['ECache']['requiresRootExplicitOwnershipRelease'] is True and",
+      "count": 1
+    },
+    {
+      "label": "exact-current-release-helper",
+      "before": "        inputs.admit_e_cache_release(plan, args.e_native_receipt_sha256, args.e_swift_receipt_sha256,\n                                     pin, require, normal, identity, result)",
+      "after": "        release_row = OWNER_CONTROLS['releaseAdmission']\n        release_raw = pin(HERE/release_row['file'], release_row['sha256'], release_row['bytes'], mode=0o600)\n        require(identity(release_raw) == {key: release_row[key] for key in ('bytes', 'sha256')},\n                'exact source-reviewed current E97/Swift23 release helper')\n        release = types.ModuleType('native64_release')\n        exec(compile(release_raw, str(HERE/release_row['file']), 'exec'), release.__dict__)\n        release.admit(owner_plan['ECache'], args.e_native_receipt_sha256, args.e_swift_receipt_sha256,\n                      args.root_cache_release_confirmed, pin, require, normal, identity, result)",
+      "count": 1
+    },
+    {
+      "label": "current-owner-extension-and-accepted-queue",
+      "before": "        admitted_source = inputs.admit_sources(plan, pin, require, normal, identity,\n                                                source_inventory, checkpoint, parse_events, result)\n        extension_root = HERE/'embedded-boot-lifecycle'\n        extension_plan_raw = pin(extension_root/'EXTENSION_PLAN.json',\n                                 args.embedded_extension_plan_sha256, 128*1024, mode=0o600)\n        extension_plan = json.loads(extension_plan_raw)\n        require(extension_plan['protocol'] == 'pinkha-embedded-boot-lifecycle-broker-extension-plan-v1' and\n                extension_plan['status'] == 'SOURCE_ONLY_REQUIRES_N_OWNER_ADOPTION_AND_REVIEW' and\n                extension_plan['module'] == {'file': 'embedded_boot_lifecycle_broker.py', 'bytes': 59090,\n                    'sha256': 'fa34191fa1dccfdeea8e6cd3b81370dd994c37d57ff84b79cc4f71aff323a3e7', 'mode': 0o600} and\n                extension_plan['scope']['extensionEvents'] == 33 and\n                extension_plan['scope']['brokerEvents'] == 7 and\n                extension_plan['scope']['combinedEvents'] == 64 and\n                extension_plan['scope']['combinedOwnedCommands'] == 10,\n                'explicit caller-pinned source-only extension proposal, not a runtime grant')\n        extension_raw = pin(extension_root/'embedded_boot_lifecycle_broker.py',\n                            'fa34191fa1dccfdeea8e6cd3b81370dd994c37d57ff84b79cc4f71aff323a3e7', 64*1024, mode=0o600)\n        require(len(extension_raw) == 59090, 'complete exact import-only extension source')\n        extension = types.ModuleType('embedded_boot_lifecycle_broker')\n        exec(compile(extension_raw, str(extension_root/'embedded_boot_lifecycle_broker.py'), 'exec'), extension.__dict__)\n        admitted_source = extension.admit_composition(admitted_source, extension_root, pin, identity, result)\n        result['embeddedExtensionPlan'] = {'path': str(extension_root/'EXTENSION_PLAN.json'),\n                                          **identity(extension_plan_raw)}\n        result['embeddedExtensionModule'] = {'path': str(extension_root/'embedded_boot_lifecycle_broker.py'),\n                                            **identity(extension_raw)}\n        prior = admitted_source['prior']",
+      "after": "        admitted_source = inputs.admit_sources(plan, pin, require, normal, identity,\n                                                source_inventory, checkpoint, parse_events, result)\n        extension_root = HERE/'embedded-boot-lifecycle'\n        proposal = OWNER_CONTROLS['preservedEProposal']\n        require(args.embedded_extension_plan_sha256 == proposal['plan']['sha256'],\n                'caller names the exact preserved64 extension plan')\n        extension_plan_raw = pin(extension_root/'EXTENSION_PLAN.json',\n                                 args.embedded_extension_plan_sha256, 128*1024, mode=0o600)\n        extension_plan = json.loads(extension_plan_raw)\n        require(identity(extension_plan_raw) == {key: proposal['plan'][key] for key in ('bytes', 'sha256')} and\n                extension_plan['protocol'] == 'pinkha-embedded-boot-lifecycle-broker-extension-plan-v1' and\n                extension_plan['status'] == 'SOURCE_ONLY_REQUIRES_N_OWNER_ADOPTION_AND_REVIEW' and\n                extension_plan['module'] == {'file': 'embedded_boot_lifecycle_broker.py', 'bytes': 59090,\n                    'sha256': 'fa34191fa1dccfdeea8e6cd3b81370dd994c37d57ff84b79cc4f71aff323a3e7', 'mode': 0o600} and\n                extension_plan['scope']['extensionEvents'] == 33 and\n                extension_plan['scope']['brokerEvents'] == 7 and extension_plan['scope']['combinedEvents'] == 64 and\n                extension_plan['scope']['combinedOwnedCommands'] == 10,\n                'preserved exact64 proposal remains historical source evidence')\n        for retained in (OWNER_CONTROLS['latestN24']['controller'], OWNER_CONTROLS['latestN24']['pureSchemaPass'],\n                         OWNER_CONTROLS['latestN24']['priorSchemaFailure'], proposal['module']):\n            retained_raw = pin(HERE/retained['file'], retained['sha256'], retained['bytes'], mode=0o600)\n            require(identity(retained_raw) == {key: retained[key] for key in ('bytes', 'sha256')},\n                    'whole current predecessor and preserved source-only history')\n        selected_row = OWNER_CONTROLS['selectedModule']\n        extension_raw = pin(HERE/selected_row['file'], selected_row['sha256'], selected_row['bytes'], mode=0o600)\n        require(identity(extension_raw) == {key: selected_row[key] for key in ('bytes', 'sha256')},\n                'complete exact N-adopted import-only64 source module')\n        extension = types.ModuleType('native64_selected')\n        exec(compile(extension_raw, str(HERE/selected_row['file']), 'exec'), extension.__dict__)\n        admitted_source = extension.admit_composition(admitted_source, extension_root, pin, identity, result)\n        queue_row = OWNER_CONTROLS['queueAdmission']\n        queue_raw = pin(HERE/queue_row['file'], queue_row['sha256'], queue_row['bytes'], mode=0o600)\n        require(identity(queue_raw) == {key: queue_row[key] for key in ('bytes', 'sha256')},\n                'complete exact retained-queue proof and two-action composition module')\n        queue_inputs = types.ModuleType('accepted_queue_inputs')\n        exec(compile(queue_raw, str(HERE/queue_row['file']), 'exec'), queue_inputs.__dict__)\n        admitted_source = queue_inputs.admit_composition(admitted_source, HERE/'queue', pin, identity, result)\n        result['embeddedExtensionPlan'] = dict(path=str(extension_root/'EXTENSION_PLAN.json'),\n                                               **identity(extension_plan_raw))\n        result['embeddedExtensionModule'] = dict(path=str(HERE/selected_row['file']), **identity(extension_raw))\n        result['queueAdmissionModule'] = dict(path=str(HERE/queue_row['file']), **identity(queue_raw))\n        result['latestN24SourceAdmissionPreserved'] = True\n        prior = admitted_source['prior']",
+      "count": 1
+    },
+    {
+      "label": "final-composition-mutation-label",
+      "before": "'compose-new-1657-public-source'",
+      "after": "'compose-new-1658-public-source-with-accepted-queue'",
+      "count": 1
+    },
+    {
+      "label": "final-qualified-source-count",
+      "before": "result['sourceFiles'], result['sdkSourceFiles'] = 1657, 757",
+      "after": "result['sourceFiles'], result['sdkSourceFiles'] = 1658, 758",
+      "count": 1
+    },
+    {
+      "label": "final-source-overlay-counts",
+      "before": "            'productionChanges': 21, 'productionAdditions': 10, 'productionReplacements': 11,\n            'newTestFiles': 9, 'qualifiedFiles': 1657, 'qualifiedSDKFiles': 757,",
+      "after": "            'productionChanges': 22, 'productionAdditions': 10, 'productionReplacements': 12,\n            'newTestFiles': 10, 'qualifiedFiles': 1658, 'qualifiedSDKFiles': 758,\n            'acceptedQueueSourceActions': 2, 'retainedQueueMethodsReexecuted': 0,",
+      "count": 1
+    },
+    {
+      "label": "qualified-current-product-status",
+      "before": "'PASS_NATIVE64_N24_EMBEDDED_BOOT_LIFECYCLE_AND_BROKER_ONE_STANDALONE_PRODUCT_NOT_APPLE'",
+      "after": "'PASS_NATIVE64_WITH_ACCEPTED_QUEUE_SOURCE_ONE_STANDALONE_PRODUCT_NOT_APPLE'",
+      "count": 1
+    },
+    {
+      "label": "owner-failure-status",
+      "before": "'FAIL_NATIVE24_QUALIFICATION_PRESERVED'",
+      "after": "'FAIL_NATIVE64_QUEUE_OWNER_QUALIFICATION_PRESERVED'",
+      "count": 6
+    },
+    {
+      "label": "outer-final-check-retained-queue",
+      "before": "                        result['combinedActualMethods']['runs'] == result['combinedActualMethods']['passes'] == 64,\n                        'ten normal owned commands, separate24+33+7 events and complete source/product finalization')",
+      "after": "                        result['combinedActualMethods']['runs'] == result['combinedActualMethods']['passes'] == 64 and\n                        result['retainedQueueComponent']['actualPasses'] == 10 and\n                        result['retainedQueueComponent']['reexecutedMethods'] == 0 and\n                        result['queueSourceAdmission']['queueMethodsSelectedAgain'] == 0,\n                        'ten normal owned commands, new24+33+7, retained queue10 and complete source/product finalization')",
+      "count": 1
+    },
+    {
+      "label": "terminal-separate-retained-queue",
+      "before": "            'brokerEvents': result.get('brokerCancellation'), 'errors': result['errors'],",
+      "after": "            'brokerEvents': result.get('brokerCancellation'),\n            'retainedQueueComponent': result.get('retainedQueueComponent'), 'errors': result['errors'],",
+      "count": 1
+    }
+  ],
+  "final": {
+    "gitBlob": "be5dffe09558353c0cbdc8bf350d32d789d8686e",
+    "bytes": 53466,
+    "sha256": "886ce148ac5ad24267b234edca38cd4c8e3feb26e4eb0f51886b2ff6750e5f76"
+  },
+  "wholeForwardAndInverse": true,
+  "unchangedNonMainFunctions": true,
+  "unchangedNumericResourceAndOwnerPolicy": true,
+  "unchangedNewSelection64": true,
+  "retainedQueue10Replayed": false,
+  "executionAuthorized": false,
+  "unchangedDeclarations": {
+    "method": "Complete literal function blocks, not a claimed Python AST execution",
+    "topLevelNames": [
+      "require",
+      "identity",
+      "physical",
+      "stat_identity",
+      "frozen",
+      "relative",
+      "sync_directory",
+      "exclusive",
+      "source_inventory",
+      "allocation",
+      "normal",
+      "parse_events"
+    ],
+    "nestedMainNames": [
+      "save_json",
+      "save",
+      "checkpoint",
+      "cache_identity",
+      "guard",
+      "observe",
+      "pin",
+      "mkdir_owned",
+      "command",
+      "validate_inputs",
+      "fixture_directories",
+      "interrupted"
+    ],
+    "allWholeTextEqual": true
+  },
+  "sourceOnlyPredecessor": {
+    "gitBlob": "97bf9b7e43b610c7bcfa735d4fbb6bf3ab1ab3b0",
+    "bytes": 53342,
+    "sha256": "7285e48e930e670ee56740a683049a4f57efd31659044d59f695f045b16d06b5"
+  },
+  "explicitCacheSuccessorEdits": [
+    {
+      "label": "retained-source-wording",
+      "before": "the exact accepted queue implementation plus its compile-only control file.",
+      "after": "the exact accepted queue implementation plus its retained qualification test source.",
+      "count": 1
+    },
+    {
+      "label": "explicit-current-cache-origin-wording",
+      "before": "Current E readiness is blocked by a missing cache; no alternate is inferred.",
+      "after": "E's new T2 cache origin is explicit; the historical absent path is not restored.",
+      "count": 1
+    },
+    {
+      "label": "additive-preparation",
+      "before": "PREPARATION = Path('/mnt/development/projects/evidence/pinkha-n-native64-queue-preparation-20261128-attempt1')",
+      "after": "PREPARATION = Path('/mnt/development/projects/evidence/pinkha-n-native64-queue-preparation-20261128-attempt2')",
+      "count": 1
+    },
+    {
+      "label": "additive-output",
+      "before": "OUTPUT = Path('/mnt/development/projects/evidence/pinkha-w1-fresh-files-open-20261127/native64-queue-attempt1')",
+      "after": "OUTPUT = Path('/mnt/development/projects/evidence/pinkha-w1-fresh-files-open-20261127/native64-queue-attempt2')",
+      "count": 1
+    },
+    {
+      "label": "additive-output-identity",
+      "before": "OUTPUT.name == 'native64-queue-attempt1'",
+      "after": "OUTPUT.name == 'native64-queue-attempt2'",
+      "count": 1
+    },
+    {
+      "label": "explicit-T2-cache-path",
+      "before": "CACHE = Path('/mnt/development/projects/evidence/page154-final-validation-20261125/heart-cutover-native-store/attempt1/cache')",
+      "after": "CACHE = Path('/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127')",
+      "count": 1
+    },
+    {
+      "label": "successor-plan-pin",
+      "before": "PLAN_SHA = 'd66b666fbdf086ed87b1b4135ea17e49f2903eeb1dc8325764930c3fcc8e6acc'",
+      "after": "PLAN_SHA = '257c8fe3959d01cccab845f3f9e0c708bf9b1535b64df1b8757c84b7d2513627'",
+      "count": 1
+    },
+    {
+      "label": "successor-release-helper-pin",
+      "before": "OWNER_CONTROLS = json.loads(\"{\\\"latestN24\\\":{\\\"preparation\\\":\\\"/mnt/development/projects/evidence/pinkha-n-bound-http-native24-preparation-20261128-attempt2\\\",\\\"controller\\\":{\\\"file\\\":\\\"preserved/latest-native24-controller.py\\\",\\\"bytes\\\":42012,\\\"sha256\\\":\\\"06c1e5e1c6107c333f1dfed7ccc633ba42aba4953b8d856161a78865ee07f2ef\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"e32b1c3cb1a4f1f67a4cc4cc2e0e34a9077020eb\\\"},\\\"plan\\\":{\\\"file\\\":\\\"N24_SOURCE_PLAN.json\\\",\\\"bytes\\\":14424,\\\"sha256\\\":\\\"22d2218dd632b471f1076b31823b25cefcdeaa07b269b433b6898992084eeb25\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"1cb4be7f60a3a50ef447eb09d5c698b2fb23d980\\\"},\\\"inputs\\\":{\\\"file\\\":\\\"native24_inputs.py\\\",\\\"bytes\\\":29199,\\\"sha256\\\":\\\"10b1fd36cc0eb12a541e581a2a5824119e3ed56622a243b9a314065f3d8c0221\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"a7f029a30a71699554c1fdc83e0e66f8c10c8b2b\\\"},\\\"pureSchemaPass\\\":{\\\"file\\\":\\\"preserved/latest-public-source-schema-pass.json\\\",\\\"bytes\\\":10574,\\\"sha256\\\":\\\"da8ded3c7c626d78412b9e2e755bee4eef26f28ad55507f49b397b3431d24762\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"05f8eb5cf79815426cee6749d71adaf0c8e9e5ad\\\"},\\\"priorSchemaFailure\\\":{\\\"file\\\":\\\"preserved/latest-predecessor-schema-failure.json\\\",\\\"bytes\\\":4548,\\\"sha256\\\":\\\"f10ff3b2f15a6328935ffab120f1aec77f65b1e87325fe47514d7f53f4cf4b9c\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"4c6602f75d23edbb810ffdd1cb9bfdebf39bca96\\\"}},\\\"selectedModule\\\":{\\\"file\\\":\\\"native64_selected.py\\\",\\\"bytes\\\":61551,\\\"sha256\\\":\\\"f1d8aca33fa94477e96bf8e4f8773daa8b93a9752cd9658ca8ab6d93f086bf59\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"75fb81270ea1b1b8ed3351d92705abf37a128f95\\\"},\\\"queueAdmission\\\":{\\\"file\\\":\\\"accepted_queue_inputs.py\\\",\\\"bytes\\\":23274,\\\"sha256\\\":\\\"df80c40bc6265b99719505cb80454fc1d17a139a433415aee619a00e7ac15f4e\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"f0f5b2e7ec9f631846813453354992fcda3b2a0d\\\"},\\\"releaseAdmission\\\":{\\\"file\\\":\\\"native64_release.py\\\",\\\"bytes\\\":11764,\\\"sha256\\\":\\\"d2222daffd0c17e310d285722b4c590f913133a01e7d45ea76ecb5e94f638321\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"3510d834e23ce349dea3c866a3fe66a78c7a32dd\\\"},\\\"preservedEProposal\\\":{\\\"sourceCommit\\\":\\\"6505b207db326987a9b2c40bbde415fdf7a79bf8\\\",\\\"plan\\\":{\\\"file\\\":\\\"embedded-boot-lifecycle/EXTENSION_PLAN.json\\\",\\\"bytes\\\":22812,\\\"sha256\\\":\\\"39fadf98c561b8ed6c1fb2919e5414c11410d17a79f2c2d34bfb280a1a06e616\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"e9a356ddac28bad459e8955b67c260d20664e1cb\\\"},\\\"module\\\":{\\\"file\\\":\\\"preserved/embedded_boot_lifecycle_broker.py\\\",\\\"bytes\\\":59090,\\\"sha256\\\":\\\"fa34191fa1dccfdeea8e6cd3b81370dd994c37d57ff84b79cc4f71aff323a3e7\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"75776a4daa118407342b328eb6fcfd8b84ebdc2b\\\"},\\\"referenceGraft\\\":{\\\"file\\\":\\\"preserved/REFERENCE_GRAFT.json\\\",\\\"bytes\\\":13903,\\\"sha256\\\":\\\"44f92549a112c828756808a29e1dc9d09128013c5f38fac221a65458ae023d38\\\",\\\"gitBlob\\\":\\\"3807069afe88da4b6d3a56a375feb633c57016ee\\\",\\\"mode\\\":384},\\\"originallyUsedOlderDonor\\\":true,\\\"currentAdoptionUsesLatestRecoveredDonor\\\":true}}\")",
+      "after": "OWNER_CONTROLS = json.loads(\"{\\\"latestN24\\\":{\\\"preparation\\\":\\\"/mnt/development/projects/evidence/pinkha-n-bound-http-native24-preparation-20261128-attempt2\\\",\\\"controller\\\":{\\\"file\\\":\\\"preserved/latest-native24-controller.py\\\",\\\"bytes\\\":42012,\\\"sha256\\\":\\\"06c1e5e1c6107c333f1dfed7ccc633ba42aba4953b8d856161a78865ee07f2ef\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"e32b1c3cb1a4f1f67a4cc4cc2e0e34a9077020eb\\\"},\\\"plan\\\":{\\\"file\\\":\\\"N24_SOURCE_PLAN.json\\\",\\\"bytes\\\":14424,\\\"sha256\\\":\\\"22d2218dd632b471f1076b31823b25cefcdeaa07b269b433b6898992084eeb25\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"1cb4be7f60a3a50ef447eb09d5c698b2fb23d980\\\"},\\\"inputs\\\":{\\\"file\\\":\\\"native24_inputs.py\\\",\\\"bytes\\\":29199,\\\"sha256\\\":\\\"10b1fd36cc0eb12a541e581a2a5824119e3ed56622a243b9a314065f3d8c0221\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"a7f029a30a71699554c1fdc83e0e66f8c10c8b2b\\\"},\\\"pureSchemaPass\\\":{\\\"file\\\":\\\"preserved/latest-public-source-schema-pass.json\\\",\\\"bytes\\\":10574,\\\"sha256\\\":\\\"da8ded3c7c626d78412b9e2e755bee4eef26f28ad55507f49b397b3431d24762\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"05f8eb5cf79815426cee6749d71adaf0c8e9e5ad\\\"},\\\"priorSchemaFailure\\\":{\\\"file\\\":\\\"preserved/latest-predecessor-schema-failure.json\\\",\\\"bytes\\\":4548,\\\"sha256\\\":\\\"f10ff3b2f15a6328935ffab120f1aec77f65b1e87325fe47514d7f53f4cf4b9c\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"4c6602f75d23edbb810ffdd1cb9bfdebf39bca96\\\"}},\\\"selectedModule\\\":{\\\"file\\\":\\\"native64_selected.py\\\",\\\"bytes\\\":61551,\\\"sha256\\\":\\\"f1d8aca33fa94477e96bf8e4f8773daa8b93a9752cd9658ca8ab6d93f086bf59\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"75fb81270ea1b1b8ed3351d92705abf37a128f95\\\"},\\\"queueAdmission\\\":{\\\"file\\\":\\\"accepted_queue_inputs.py\\\",\\\"bytes\\\":23274,\\\"sha256\\\":\\\"df80c40bc6265b99719505cb80454fc1d17a139a433415aee619a00e7ac15f4e\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"f0f5b2e7ec9f631846813453354992fcda3b2a0d\\\"},\\\"releaseAdmission\\\":{\\\"file\\\":\\\"native64_release.py\\\",\\\"bytes\\\":13574,\\\"sha256\\\":\\\"e87d4efa98bb2a5dd2c139e71ecaa12bc743d5c011e9a0d9de46995d6f7db9f7\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"cbf0cb0d2ab6ef2bd50d92eec031dd24a6ad0d42\\\"},\\\"preservedEProposal\\\":{\\\"sourceCommit\\\":\\\"6505b207db326987a9b2c40bbde415fdf7a79bf8\\\",\\\"plan\\\":{\\\"file\\\":\\\"embedded-boot-lifecycle/EXTENSION_PLAN.json\\\",\\\"bytes\\\":22812,\\\"sha256\\\":\\\"39fadf98c561b8ed6c1fb2919e5414c11410d17a79f2c2d34bfb280a1a06e616\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"e9a356ddac28bad459e8955b67c260d20664e1cb\\\"},\\\"module\\\":{\\\"file\\\":\\\"preserved/embedded_boot_lifecycle_broker.py\\\",\\\"bytes\\\":59090,\\\"sha256\\\":\\\"fa34191fa1dccfdeea8e6cd3b81370dd994c37d57ff84b79cc4f71aff323a3e7\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"75776a4daa118407342b328eb6fcfd8b84ebdc2b\\\"},\\\"referenceGraft\\\":{\\\"file\\\":\\\"preserved/REFERENCE_GRAFT.json\\\",\\\"bytes\\\":13903,\\\"sha256\\\":\\\"44f92549a112c828756808a29e1dc9d09128013c5f38fac221a65458ae023d38\\\",\\\"gitBlob\\\":\\\"3807069afe88da4b6d3a56a375feb633c57016ee\\\",\\\"mode\\\":384},\\\"originallyUsedOlderDonor\\\":true,\\\"currentAdoptionUsesLatestRecoveredDonor\\\":true}}\")",
+      "count": 1
+    },
+    {
+      "label": "fresh-N-owner-join-before-allocation",
+      "before": "        released = physical(CACHE, True)\n        cache_anchor = cache_identity()\n        cache_before = allocation(CACHE, mutable=True)\n",
+      "after": "        released = physical(CACHE, True)\n        cache_anchor = cache_identity()\n        require(list(cache_anchor) == owner_plan['ECache']['physicalOwner'],\n                'fresh N cache baseline matches the exact qualified E T2 owner')\n        cache_before = allocation(CACHE, mutable=True)\n",
+      "count": 1
+    }
+  ],
+  "wholeLatestN24ForwardAndInverse": true
+}

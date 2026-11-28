@@ -1,0 +1,81 @@
+{
+  "protocol": "C_INDEPENDENT_NATIVE64_QUEUE_MAP_PEER_V1",
+  "status": "CLEAR_FINITE_MAP_DELTA_ONLY_NOT_EXECUTED",
+  "reviewer": "C migration",
+  "repository": "davidpovarsky/anytype-swift",
+  "inputs": {
+    "nativeProduction": "4387f42b1e4787bc7683c8cfc6e4892dac87ec30",
+    "nativeQualification": "19bc28422f3983224048cb6ed88187bb1aeda5a9",
+    "sdkProduction": "77642a14d39cec2e797bb1fc16dbf0e76aab4bf6",
+    "sdkQualification": "cd0baedf2d9094024ca06376c09830687100229b",
+    "adoption": "6421785dcadb0f88d2fffba41e808719a878864a",
+    "queue": "bb51b481a41a4b4bf36443a804debb08686a3919",
+    "newTest": "6f14e1470313235163e52293721b3b01290a0933"
+  },
+  "performed": [
+    "Fetched each whole immutable map and adoption document through Git; exact source queue/test bodies were fetched solely to verify byte length and SHA256, not semantically reviewed.",
+    "Validated exact base serialization, row/mode beforeimages, sole replacement and qualification-only absent-path addition.",
+    "Rebuilt all four prospective maps using declared canonical serialization; all whole-byte sizes and SHA256s equal ADOPTION_MAP.",
+    "Independently removed the added test and restored the original queue row; each complete reverse serialization equals its original input bytes.",
+    "Original queue_test.go row/mode remains exactly pinned in every applicable map; no undeclared row or mode changes."
+  ],
+  "checks": [
+    {
+      "name": "nativeProduction",
+      "beforeFiles": 1648,
+      "afterFiles": 1648,
+      "bytes": 372320,
+      "sha256": "c948a53320f45cbfebb942c119256a92d323104bae0ec9578011b39953d1e8d6",
+      "changedRows": [
+        ".runtime-artifacts/sdk-source/internal/files/status/queue.go"
+      ],
+      "wholeInverse": true,
+      "retainedQueueTestsExact": true
+    },
+    {
+      "name": "nativeQualification",
+      "beforeFiles": 1657,
+      "afterFiles": 1658,
+      "bytes": 374737,
+      "sha256": "4a31ca1a1179347edb5eb45c2b2784b96312c1d44808ba117edbd0b0e32a628e",
+      "changedRows": [
+        ".runtime-artifacts/sdk-source/internal/files/status/queue.go",
+        ".runtime-artifacts/sdk-source/internal/files/status/queue_retry_generation_test.go"
+      ],
+      "wholeInverse": true,
+      "retainedQueueTestsExact": true
+    },
+    {
+      "name": "sdkProduction",
+      "beforeFiles": 755,
+      "afterFiles": 755,
+      "bytes": 148000,
+      "sha256": "7cac078bba4b77c7cfff2403ca2f146b662e8c5644644ac68d6efd9bc3995ca9",
+      "changedRows": [
+        "internal/files/status/queue.go"
+      ],
+      "wholeInverse": true,
+      "retainedQueueTestsExact": true
+    },
+    {
+      "name": "sdkQualification",
+      "beforeFiles": 757,
+      "afterFiles": 758,
+      "bytes": 148696,
+      "sha256": "434a3cff65edaeb48944ef5328621a131068f36be73326c825cccfbbed72a9ce",
+      "changedRows": [
+        "internal/files/status/queue.go",
+        "internal/files/status/queue_retry_generation_test.go"
+      ],
+      "wholeInverse": true,
+      "retainedQueueTestsExact": true
+    }
+  ],
+  "selectionBoundary": "This map change does not itself add a new native64 selector or confer queue10/native64 runtime credit. The native64 selection body was outside this map-only request and was not independently reread; its unchanged attribution remains owner-provided.",
+  "notPerformed": [
+    "No Oracle/host/source-cache access.",
+    "No source edits, compiler, tests, native process, account or payload access.",
+    "No semantic review of queue implementation, runtime controller, authority or capacity.",
+    "No runtime map activation."
+  ]
+}

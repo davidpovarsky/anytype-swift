@@ -1,0 +1,468 @@
+{
+  "protocol": "pinkha-n-native64-queue-explicit-t2-cache-successor-v2",
+  "status": "SOURCE_ONLY_NOT_INSTALLED_NOT_PARSED_NOT_EXECUTED",
+  "precedingOwnerDraft": {
+    "controller": {
+      "gitBlob": "97bf9b7e43b610c7bcfa735d4fbb6bf3ab1ab3b0",
+      "bytes": 53342,
+      "sha256": "7285e48e930e670ee56740a683049a4f57efd31659044d59f695f045b16d06b5"
+    },
+    "plan": {
+      "gitBlob": "d941a267298cbd0989b11439c382f08723ede893",
+      "bytes": 15382,
+      "sha256": "d66b666fbdf086ed87b1b4135ea17e49f2903eeb1dc8325764930c3fcc8e6acc"
+    },
+    "release": {
+      "gitBlob": "3510d834e23ce349dea3c866a3fe66a78c7a32dd",
+      "bytes": 11764,
+      "sha256": "d2222daffd0c17e310d285722b4c590f913133a01e7d45ea76ecb5e94f638321"
+    },
+    "preservedUnchanged": true
+  },
+  "currentOwner": {
+    "controller": {
+      "gitBlob": "be5dffe09558353c0cbdc8bf350d32d789d8686e",
+      "bytes": 53466,
+      "sha256": "886ce148ac5ad24267b234edca38cd4c8e3feb26e4eb0f51886b2ff6750e5f76"
+    },
+    "plan": {
+      "gitBlob": "97286f164f47179f1471d063494bdd10b34e91c3",
+      "bytes": 18276,
+      "sha256": "257c8fe3959d01cccab845f3f9e0c708bf9b1535b64df1b8757c84b7d2513627"
+    },
+    "release": {
+      "gitBlob": "cbf0cb0d2ab6ef2bd50d92eec031dd24a6ad0d42",
+      "bytes": 13574,
+      "sha256": "e87d4efa98bb2a5dd2c139e71ecaa12bc743d5c011e9a0d9de46995d6f7db9f7"
+    },
+    "paths": {
+      "preparation": "/mnt/development/projects/evidence/pinkha-n-native64-queue-preparation-20261128-attempt2",
+      "output": "/mnt/development/projects/evidence/pinkha-w1-fresh-files-open-20261127/native64-queue-attempt2"
+    }
+  },
+  "cause": "Explicit Root-owned E cache-location successor plus closure of the strict64MiB and source-header wording findings; no historical cache relocation is inferred.",
+  "ESourceSuccessor": {
+    "proof": {
+      "gitBlob": "d8bab38c31c913ce202de6382bd47988e6c53ba8",
+      "bytes": 17812,
+      "sha256": "49614a8841d54a3e8cfb16419b7aabdff7501c2e7b8c72dfa924667ba7f1eb2a"
+    },
+    "native": {
+      "gitBlob": "236ebbcef32c07b5a81c4d19265dd768c228080a",
+      "bytes": 184363,
+      "sha256": "f4e0c02dbba932e6e1f48eb64318546ab6dcf47c590b7f2cf04b96ee1a938cc3"
+    },
+    "swift": {
+      "gitBlob": "c836734d6126c2414aa081b644899ddfcb5db7d6",
+      "bytes": 108780,
+      "sha256": "6e3a2d2c55cf3476c594401e2591a5ed0022e6c523d72e73da1fe644eab22d31"
+    },
+    "independentlyAppliedAndReversed": [
+      {
+        "name": "native",
+        "edits": 17,
+        "wholeForwardAndInverse": true
+      },
+      {
+        "name": "swift",
+        "edits": 12,
+        "wholeForwardAndInverse": true
+      }
+    ],
+    "sourcePeer": {
+      "gitBlob": "b3415f84205ea977ef46012b45a82a3b274048dd",
+      "bytes": 8125,
+      "sha256": "248441de5da98fc20a212d6a344e0da7b6b3cdee2c99eda85c5af1bd5a4d3ed0"
+    }
+  },
+  "controllerEdits": [
+    {
+      "label": "retained-source-wording",
+      "before": "the exact accepted queue implementation plus its compile-only control file.",
+      "after": "the exact accepted queue implementation plus its retained qualification test source.",
+      "count": 1
+    },
+    {
+      "label": "explicit-current-cache-origin-wording",
+      "before": "Current E readiness is blocked by a missing cache; no alternate is inferred.",
+      "after": "E's new T2 cache origin is explicit; the historical absent path is not restored.",
+      "count": 1
+    },
+    {
+      "label": "additive-preparation",
+      "before": "PREPARATION = Path('/mnt/development/projects/evidence/pinkha-n-native64-queue-preparation-20261128-attempt1')",
+      "after": "PREPARATION = Path('/mnt/development/projects/evidence/pinkha-n-native64-queue-preparation-20261128-attempt2')",
+      "count": 1
+    },
+    {
+      "label": "additive-output",
+      "before": "OUTPUT = Path('/mnt/development/projects/evidence/pinkha-w1-fresh-files-open-20261127/native64-queue-attempt1')",
+      "after": "OUTPUT = Path('/mnt/development/projects/evidence/pinkha-w1-fresh-files-open-20261127/native64-queue-attempt2')",
+      "count": 1
+    },
+    {
+      "label": "additive-output-identity",
+      "before": "OUTPUT.name == 'native64-queue-attempt1'",
+      "after": "OUTPUT.name == 'native64-queue-attempt2'",
+      "count": 1
+    },
+    {
+      "label": "explicit-T2-cache-path",
+      "before": "CACHE = Path('/mnt/development/projects/evidence/page154-final-validation-20261125/heart-cutover-native-store/attempt1/cache')",
+      "after": "CACHE = Path('/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127')",
+      "count": 1
+    },
+    {
+      "label": "successor-plan-pin",
+      "before": "PLAN_SHA = 'd66b666fbdf086ed87b1b4135ea17e49f2903eeb1dc8325764930c3fcc8e6acc'",
+      "after": "PLAN_SHA = '257c8fe3959d01cccab845f3f9e0c708bf9b1535b64df1b8757c84b7d2513627'",
+      "count": 1
+    },
+    {
+      "label": "successor-release-helper-pin",
+      "before": "OWNER_CONTROLS = json.loads(\"{\\\"latestN24\\\":{\\\"preparation\\\":\\\"/mnt/development/projects/evidence/pinkha-n-bound-http-native24-preparation-20261128-attempt2\\\",\\\"controller\\\":{\\\"file\\\":\\\"preserved/latest-native24-controller.py\\\",\\\"bytes\\\":42012,\\\"sha256\\\":\\\"06c1e5e1c6107c333f1dfed7ccc633ba42aba4953b8d856161a78865ee07f2ef\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"e32b1c3cb1a4f1f67a4cc4cc2e0e34a9077020eb\\\"},\\\"plan\\\":{\\\"file\\\":\\\"N24_SOURCE_PLAN.json\\\",\\\"bytes\\\":14424,\\\"sha256\\\":\\\"22d2218dd632b471f1076b31823b25cefcdeaa07b269b433b6898992084eeb25\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"1cb4be7f60a3a50ef447eb09d5c698b2fb23d980\\\"},\\\"inputs\\\":{\\\"file\\\":\\\"native24_inputs.py\\\",\\\"bytes\\\":29199,\\\"sha256\\\":\\\"10b1fd36cc0eb12a541e581a2a5824119e3ed56622a243b9a314065f3d8c0221\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"a7f029a30a71699554c1fdc83e0e66f8c10c8b2b\\\"},\\\"pureSchemaPass\\\":{\\\"file\\\":\\\"preserved/latest-public-source-schema-pass.json\\\",\\\"bytes\\\":10574,\\\"sha256\\\":\\\"da8ded3c7c626d78412b9e2e755bee4eef26f28ad55507f49b397b3431d24762\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"05f8eb5cf79815426cee6749d71adaf0c8e9e5ad\\\"},\\\"priorSchemaFailure\\\":{\\\"file\\\":\\\"preserved/latest-predecessor-schema-failure.json\\\",\\\"bytes\\\":4548,\\\"sha256\\\":\\\"f10ff3b2f15a6328935ffab120f1aec77f65b1e87325fe47514d7f53f4cf4b9c\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"4c6602f75d23edbb810ffdd1cb9bfdebf39bca96\\\"}},\\\"selectedModule\\\":{\\\"file\\\":\\\"native64_selected.py\\\",\\\"bytes\\\":61551,\\\"sha256\\\":\\\"f1d8aca33fa94477e96bf8e4f8773daa8b93a9752cd9658ca8ab6d93f086bf59\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"75fb81270ea1b1b8ed3351d92705abf37a128f95\\\"},\\\"queueAdmission\\\":{\\\"file\\\":\\\"accepted_queue_inputs.py\\\",\\\"bytes\\\":23274,\\\"sha256\\\":\\\"df80c40bc6265b99719505cb80454fc1d17a139a433415aee619a00e7ac15f4e\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"f0f5b2e7ec9f631846813453354992fcda3b2a0d\\\"},\\\"releaseAdmission\\\":{\\\"file\\\":\\\"native64_release.py\\\",\\\"bytes\\\":11764,\\\"sha256\\\":\\\"d2222daffd0c17e310d285722b4c590f913133a01e7d45ea76ecb5e94f638321\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"3510d834e23ce349dea3c866a3fe66a78c7a32dd\\\"},\\\"preservedEProposal\\\":{\\\"sourceCommit\\\":\\\"6505b207db326987a9b2c40bbde415fdf7a79bf8\\\",\\\"plan\\\":{\\\"file\\\":\\\"embedded-boot-lifecycle/EXTENSION_PLAN.json\\\",\\\"bytes\\\":22812,\\\"sha256\\\":\\\"39fadf98c561b8ed6c1fb2919e5414c11410d17a79f2c2d34bfb280a1a06e616\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"e9a356ddac28bad459e8955b67c260d20664e1cb\\\"},\\\"module\\\":{\\\"file\\\":\\\"preserved/embedded_boot_lifecycle_broker.py\\\",\\\"bytes\\\":59090,\\\"sha256\\\":\\\"fa34191fa1dccfdeea8e6cd3b81370dd994c37d57ff84b79cc4f71aff323a3e7\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"75776a4daa118407342b328eb6fcfd8b84ebdc2b\\\"},\\\"referenceGraft\\\":{\\\"file\\\":\\\"preserved/REFERENCE_GRAFT.json\\\",\\\"bytes\\\":13903,\\\"sha256\\\":\\\"44f92549a112c828756808a29e1dc9d09128013c5f38fac221a65458ae023d38\\\",\\\"gitBlob\\\":\\\"3807069afe88da4b6d3a56a375feb633c57016ee\\\",\\\"mode\\\":384},\\\"originallyUsedOlderDonor\\\":true,\\\"currentAdoptionUsesLatestRecoveredDonor\\\":true}}\")",
+      "after": "OWNER_CONTROLS = json.loads(\"{\\\"latestN24\\\":{\\\"preparation\\\":\\\"/mnt/development/projects/evidence/pinkha-n-bound-http-native24-preparation-20261128-attempt2\\\",\\\"controller\\\":{\\\"file\\\":\\\"preserved/latest-native24-controller.py\\\",\\\"bytes\\\":42012,\\\"sha256\\\":\\\"06c1e5e1c6107c333f1dfed7ccc633ba42aba4953b8d856161a78865ee07f2ef\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"e32b1c3cb1a4f1f67a4cc4cc2e0e34a9077020eb\\\"},\\\"plan\\\":{\\\"file\\\":\\\"N24_SOURCE_PLAN.json\\\",\\\"bytes\\\":14424,\\\"sha256\\\":\\\"22d2218dd632b471f1076b31823b25cefcdeaa07b269b433b6898992084eeb25\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"1cb4be7f60a3a50ef447eb09d5c698b2fb23d980\\\"},\\\"inputs\\\":{\\\"file\\\":\\\"native24_inputs.py\\\",\\\"bytes\\\":29199,\\\"sha256\\\":\\\"10b1fd36cc0eb12a541e581a2a5824119e3ed56622a243b9a314065f3d8c0221\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"a7f029a30a71699554c1fdc83e0e66f8c10c8b2b\\\"},\\\"pureSchemaPass\\\":{\\\"file\\\":\\\"preserved/latest-public-source-schema-pass.json\\\",\\\"bytes\\\":10574,\\\"sha256\\\":\\\"da8ded3c7c626d78412b9e2e755bee4eef26f28ad55507f49b397b3431d24762\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"05f8eb5cf79815426cee6749d71adaf0c8e9e5ad\\\"},\\\"priorSchemaFailure\\\":{\\\"file\\\":\\\"preserved/latest-predecessor-schema-failure.json\\\",\\\"bytes\\\":4548,\\\"sha256\\\":\\\"f10ff3b2f15a6328935ffab120f1aec77f65b1e87325fe47514d7f53f4cf4b9c\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"4c6602f75d23edbb810ffdd1cb9bfdebf39bca96\\\"}},\\\"selectedModule\\\":{\\\"file\\\":\\\"native64_selected.py\\\",\\\"bytes\\\":61551,\\\"sha256\\\":\\\"f1d8aca33fa94477e96bf8e4f8773daa8b93a9752cd9658ca8ab6d93f086bf59\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"75fb81270ea1b1b8ed3351d92705abf37a128f95\\\"},\\\"queueAdmission\\\":{\\\"file\\\":\\\"accepted_queue_inputs.py\\\",\\\"bytes\\\":23274,\\\"sha256\\\":\\\"df80c40bc6265b99719505cb80454fc1d17a139a433415aee619a00e7ac15f4e\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"f0f5b2e7ec9f631846813453354992fcda3b2a0d\\\"},\\\"releaseAdmission\\\":{\\\"file\\\":\\\"native64_release.py\\\",\\\"bytes\\\":13574,\\\"sha256\\\":\\\"e87d4efa98bb2a5dd2c139e71ecaa12bc743d5c011e9a0d9de46995d6f7db9f7\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"cbf0cb0d2ab6ef2bd50d92eec031dd24a6ad0d42\\\"},\\\"preservedEProposal\\\":{\\\"sourceCommit\\\":\\\"6505b207db326987a9b2c40bbde415fdf7a79bf8\\\",\\\"plan\\\":{\\\"file\\\":\\\"embedded-boot-lifecycle/EXTENSION_PLAN.json\\\",\\\"bytes\\\":22812,\\\"sha256\\\":\\\"39fadf98c561b8ed6c1fb2919e5414c11410d17a79f2c2d34bfb280a1a06e616\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"e9a356ddac28bad459e8955b67c260d20664e1cb\\\"},\\\"module\\\":{\\\"file\\\":\\\"preserved/embedded_boot_lifecycle_broker.py\\\",\\\"bytes\\\":59090,\\\"sha256\\\":\\\"fa34191fa1dccfdeea8e6cd3b81370dd994c37d57ff84b79cc4f71aff323a3e7\\\",\\\"mode\\\":384,\\\"gitBlob\\\":\\\"75776a4daa118407342b328eb6fcfd8b84ebdc2b\\\"},\\\"referenceGraft\\\":{\\\"file\\\":\\\"preserved/REFERENCE_GRAFT.json\\\",\\\"bytes\\\":13903,\\\"sha256\\\":\\\"44f92549a112c828756808a29e1dc9d09128013c5f38fac221a65458ae023d38\\\",\\\"gitBlob\\\":\\\"3807069afe88da4b6d3a56a375feb633c57016ee\\\",\\\"mode\\\":384},\\\"originallyUsedOlderDonor\\\":true,\\\"currentAdoptionUsesLatestRecoveredDonor\\\":true}}\")",
+      "count": 1
+    },
+    {
+      "label": "fresh-N-owner-join-before-allocation",
+      "before": "        released = physical(CACHE, True)\n        cache_anchor = cache_identity()\n        cache_before = allocation(CACHE, mutable=True)\n",
+      "after": "        released = physical(CACHE, True)\n        cache_anchor = cache_identity()\n        require(list(cache_anchor) == owner_plan['ECache']['physicalOwner'],\n                'fresh N cache baseline matches the exact qualified E T2 owner')\n        cache_before = allocation(CACHE, mutable=True)\n",
+      "count": 1
+    }
+  ],
+  "releaseHelperEdits": [
+    {
+      "label": "explicit-new-cache-origin-documentation",
+      "before": "identity/allocation baseline only after this helper returns.\n",
+      "after": "identity/allocation baseline only after this helper returns. The T2 cache is an\nexplicit new mutable origin, not a relocation of the absent historical E cache.\n"
+    },
+    {
+      "label": "new-exact-E-producer-receipt-and-cache-tuple",
+      "before": "EXPECTED = json.loads(\"{\\\"path\\\":\\\"/mnt/development/projects/evidence/page154-final-validation-20261125/heart-cutover-native-store/attempt1/cache\\\",\\\"physicalNotAlias\\\":true,\\\"archivedNCacheUsedOrRestored\\\":false,\\\"requiresRootExplicitOwnershipRelease\\\":true,\\\"requiresActualNative117ThenSwift23\\\":true,\\\"nativeReceiptPath\\\":\\\"/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/runtime-attempt8/receipt.json\\\",\\\"swiftReceiptPath\\\":\\\"/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/swift-attempt1/receipt.json\\\",\\\"nativeSource\\\":{\\\"path\\\":\\\"/mnt/development/projects/evidence/pinkha-e-native97-continuation-preparation-20261128-attempt1/qualify_native97.py\\\",\\\"bytes\\\":182019,\\\"sha256\\\":\\\"deb9a931e5dc8548d01faa599e0e7094ccf47492cea463efc6fc191bf208de78\\\"},\\\"swiftSource\\\":{\\\"path\\\":\\\"/mnt/development/projects/evidence/pinkha-e-swift23-native97-preparation-20261128-attempt1/qualify_swift23.py\\\",\\\"bytes\\\":107878,\\\"sha256\\\":\\\"37c35db62539362c5043d89afbcbdd473b2c231570a80aa4c8ba5b144ca4df8a\\\"},\\\"futureActualReceiptSHA256MustBeSuppliedByCaller\\\":true,\\\"newPhysicalMetadataAndAllocationBaselineRequired\\\":true,\\\"sourcePreparationState\\\":\\\"E97_PLUS_RETAINED20_AND_SWIFT23_NOT_RUN_NO_CACHE_RELEASE\\\",\\\"historicalNative7FailurePreserved\\\":\\\"9d0be45f5088d76f7c959d38eb9b69e4e6318453e86eabf1d26fc973def7c41e\\\",\\\"newNativeEvents\\\":97,\\\"retainedNativeEvents\\\":20,\\\"actualNativeTotalRequired\\\":117,\\\"actualSwiftMethodsRequired\\\":23}\")",
+      "after": "EXPECTED = json.loads(\"{\\\"path\\\":\\\"/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127\\\",\\\"physicalNotAlias\\\":true,\\\"archivedNCacheUsedOrRestored\\\":false,\\\"requiresRootExplicitOwnershipRelease\\\":true,\\\"requiresActualNative117ThenSwift23\\\":true,\\\"nativeReceiptPath\\\":\\\"/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/runtime-attempt9/receipt.json\\\",\\\"swiftReceiptPath\\\":\\\"/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/swift-attempt2/receipt.json\\\",\\\"nativeSource\\\":{\\\"path\\\":\\\"/mnt/development/projects/evidence/pinkha-e-native97-t2cache-preparation-20261128-attempt1/qualify_native97.py\\\",\\\"bytes\\\":184363,\\\"sha256\\\":\\\"f4e0c02dbba932e6e1f48eb64318546ab6dcf47c590b7f2cf04b96ee1a938cc3\\\"},\\\"swiftSource\\\":{\\\"path\\\":\\\"/mnt/development/projects/evidence/pinkha-e-swift23-native97-t2cache-preparation-20261128-attempt1/qualify_swift23.py\\\",\\\"bytes\\\":108780,\\\"sha256\\\":\\\"6e3a2d2c55cf3476c594401e2591a5ed0022e6c523d72e73da1fe644eab22d31\\\"},\\\"futureActualReceiptSHA256MustBeSuppliedByCaller\\\":true,\\\"newPhysicalMetadataAndAllocationBaselineRequired\\\":true,\\\"sourcePreparationState\\\":\\\"E97_PLUS_RETAINED20_AND_SWIFT23_T2_CACHE_SUCCESSORS_NOT_RUN_NO_CACHE_RELEASE\\\",\\\"historicalNative7FailurePreserved\\\":\\\"9d0be45f5088d76f7c959d38eb9b69e4e6318453e86eabf1d26fc973def7c41e\\\",\\\"newNativeEvents\\\":97,\\\"retainedNativeEvents\\\":20,\\\"actualNativeTotalRequired\\\":117,\\\"actualSwiftMethodsRequired\\\":23,\\\"physicalOwner\\\":[2064,168240,16832,0,0],\\\"historicalMetadataCachePath\\\":\\\"/mnt/development/projects/evidence/page154-final-validation-20261125/heart-cutover-native-store/attempt1/cache\\\",\\\"buildCacheOrigin\\\":{\\\"schema\\\":\\\"pinkha-e-explicit-shared-go-cache-origin-v1\\\",\\\"path\\\":\\\"/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127\\\",\\\"physicalOwner\\\":[2064,168240,16832,0,0],\\\"previousConfiguredPath\\\":\\\"/mnt/development/projects/evidence/page154-final-validation-20261125/heart-cutover-native-store/attempt1/cache\\\",\\\"priorMetadataCachePath\\\":\\\"/mnt/development/projects/evidence/page154-final-validation-20261125/heart-cutover-native-store/attempt1/cache\\\",\\\"previousPathAbsenceObservation\\\":{\\\"gitBlob\\\":\\\"15ab179afda32ee058c3d73475555522dc2a6396\\\",\\\"bytes\\\":21504,\\\"sha256\\\":\\\"f1f910b691ad15fd844fa8b76962aa3c9f1d87c8e5af121d33e61c7cac5bae58\\\"},\\\"previousCachePathCreatedByThisController\\\":false,\\\"oldCacheRelocationClaim\\\":false,\\\"sharedMutableCache\\\":true,\\\"freshAllocationBaselineRequired\\\":true,\\\"wholeCacheContentQualification\\\":false,\\\"cacheHitAssumed\\\":false}}\")"
+    },
+    {
+      "label": "current-build-versus-historical-toolchain-cache-and-owner",
+      "before": "            native['environment']['GOCACHE'] == EXPECTED['path'] and\n            native['goToolchain']['actualEnvironment']['GOCACHE'] == EXPECTED['path'] and\n",
+      "after": "            native['environment']['GOCACHE'] == EXPECTED['path'] and\n            native['overlayBuildEnvironment']['GOCACHE'] == EXPECTED['path'] and\n            native['goToolchain']['actualEnvironment']['GOCACHE'] == EXPECTED['historicalMetadataCachePath'] and\n            native['buildCacheOrigin'] == EXPECTED['buildCacheOrigin'] and\n            native['buildCacheOwnerUnchanged'] is True and\n            native['buildCacheOrigin']['physicalOwner'] == EXPECTED['physicalOwner'] and\n"
+    },
+    {
+      "label": "strict-producer-cache-growth-upper-bound",
+      "before": "            0 <= native['sampledSharedCacheGrowthPeakBytes'] <= 64*MIB,\n            'actual current E controller and exact physical cache path with its unchanged64MiB growth policy')",
+      "after": "            0 <= native['sampledSharedCacheGrowthPeakBytes'] < 64*MIB,\n            'actual current E controller, explicit cache owner and strict original64MiB growth policy')"
+    },
+    {
+      "label": "swift-exact-native-cache-origin-join",
+      "before": "    require(swift['immutableInputManifest'][swift_source['path']] ==\n                {key: swift_source[key] for key in ('bytes', 'sha256')},\n            'actual exact executing Swift release controller')",
+      "after": "    require(swift['immutableInputManifest'][swift_source['path']] ==\n                {key: swift_source[key] for key in ('bytes', 'sha256')} and\n            swift['nativeBuildCacheOrigin'] == EXPECTED['buildCacheOrigin'],\n            'actual exact executing Swift release controller and the same explicit native cache origin')"
+    },
+    {
+      "label": "versioned-explicit-origin-admission-result",
+      "before": "        'protocol': 'pinkha-native97-plus-retained20-and-swift23-cache-release-admission-v1',",
+      "after": "        'protocol': 'pinkha-native97-plus-retained20-and-swift23-t2-cache-release-admission-v2',"
+    },
+    {
+      "label": "five-field-E-owner-proof-versus-new-N-baseline",
+      "before": "        'physicalCache': EXPECTED['path'], 'newNBaselineRequired': True,\n        'noReusableDirectoryIdentityClaimedByE': True,",
+      "after": "        'physicalCache': EXPECTED['path'], 'newNBaselineRequired': True,\n        'qualifiedECacheOwner': EXPECTED['physicalOwner'],\n        'buildCacheOrigin': EXPECTED['buildCacheOrigin'],\n        'historicalMetadataCachePath': EXPECTED['historicalMetadataCachePath'],\n        'fullReusableNanosecondCacheBaselineClaimedByE': False,"
+    }
+  ],
+  "planFieldEdits": [
+    {
+      "key": "preparation",
+      "beforePresent": true,
+      "before": "/mnt/development/projects/evidence/pinkha-n-native64-queue-preparation-20261128-attempt1",
+      "after": "/mnt/development/projects/evidence/pinkha-n-native64-queue-preparation-20261128-attempt2"
+    },
+    {
+      "key": "output",
+      "beforePresent": true,
+      "before": "/mnt/development/projects/evidence/pinkha-w1-fresh-files-open-20261127/native64-queue-attempt1",
+      "after": "/mnt/development/projects/evidence/pinkha-w1-fresh-files-open-20261127/native64-queue-attempt2"
+    },
+    {
+      "key": "releaseAdmission",
+      "beforePresent": true,
+      "before": {
+        "file": "native64_release.py",
+        "bytes": 11764,
+        "sha256": "d2222daffd0c17e310d285722b4c590f913133a01e7d45ea76ecb5e94f638321",
+        "mode": 384,
+        "gitBlob": "3510d834e23ce349dea3c866a3fe66a78c7a32dd"
+      },
+      "after": {
+        "file": "native64_release.py",
+        "bytes": 13574,
+        "sha256": "e87d4efa98bb2a5dd2c139e71ecaa12bc743d5c011e9a0d9de46995d6f7db9f7",
+        "mode": 384,
+        "gitBlob": "cbf0cb0d2ab6ef2bd50d92eec031dd24a6ad0d42"
+      }
+    },
+    {
+      "key": "ECache",
+      "beforePresent": true,
+      "before": {
+        "path": "/mnt/development/projects/evidence/page154-final-validation-20261125/heart-cutover-native-store/attempt1/cache",
+        "physicalNotAlias": true,
+        "archivedNCacheUsedOrRestored": false,
+        "requiresRootExplicitOwnershipRelease": true,
+        "requiresActualNative117ThenSwift23": true,
+        "nativeReceiptPath": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/runtime-attempt8/receipt.json",
+        "swiftReceiptPath": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/swift-attempt1/receipt.json",
+        "nativeSource": {
+          "path": "/mnt/development/projects/evidence/pinkha-e-native97-continuation-preparation-20261128-attempt1/qualify_native97.py",
+          "bytes": 182019,
+          "sha256": "deb9a931e5dc8548d01faa599e0e7094ccf47492cea463efc6fc191bf208de78"
+        },
+        "swiftSource": {
+          "path": "/mnt/development/projects/evidence/pinkha-e-swift23-native97-preparation-20261128-attempt1/qualify_swift23.py",
+          "bytes": 107878,
+          "sha256": "37c35db62539362c5043d89afbcbdd473b2c231570a80aa4c8ba5b144ca4df8a"
+        },
+        "futureActualReceiptSHA256MustBeSuppliedByCaller": true,
+        "newPhysicalMetadataAndAllocationBaselineRequired": true,
+        "sourcePreparationState": "E97_PLUS_RETAINED20_AND_SWIFT23_NOT_RUN_NO_CACHE_RELEASE",
+        "historicalNative7FailurePreserved": "9d0be45f5088d76f7c959d38eb9b69e4e6318453e86eabf1d26fc973def7c41e",
+        "newNativeEvents": 97,
+        "retainedNativeEvents": 20,
+        "actualNativeTotalRequired": 117,
+        "actualSwiftMethodsRequired": 23
+      },
+      "after": {
+        "path": "/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127",
+        "physicalNotAlias": true,
+        "archivedNCacheUsedOrRestored": false,
+        "requiresRootExplicitOwnershipRelease": true,
+        "requiresActualNative117ThenSwift23": true,
+        "nativeReceiptPath": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/runtime-attempt9/receipt.json",
+        "swiftReceiptPath": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/swift-attempt2/receipt.json",
+        "nativeSource": {
+          "path": "/mnt/development/projects/evidence/pinkha-e-native97-t2cache-preparation-20261128-attempt1/qualify_native97.py",
+          "bytes": 184363,
+          "sha256": "f4e0c02dbba932e6e1f48eb64318546ab6dcf47c590b7f2cf04b96ee1a938cc3"
+        },
+        "swiftSource": {
+          "path": "/mnt/development/projects/evidence/pinkha-e-swift23-native97-t2cache-preparation-20261128-attempt1/qualify_swift23.py",
+          "bytes": 108780,
+          "sha256": "6e3a2d2c55cf3476c594401e2591a5ed0022e6c523d72e73da1fe644eab22d31"
+        },
+        "futureActualReceiptSHA256MustBeSuppliedByCaller": true,
+        "newPhysicalMetadataAndAllocationBaselineRequired": true,
+        "sourcePreparationState": "E97_PLUS_RETAINED20_AND_SWIFT23_T2_CACHE_SUCCESSORS_NOT_RUN_NO_CACHE_RELEASE",
+        "historicalNative7FailurePreserved": "9d0be45f5088d76f7c959d38eb9b69e4e6318453e86eabf1d26fc973def7c41e",
+        "newNativeEvents": 97,
+        "retainedNativeEvents": 20,
+        "actualNativeTotalRequired": 117,
+        "actualSwiftMethodsRequired": 23,
+        "physicalOwner": [
+          2064,
+          168240,
+          16832,
+          0,
+          0
+        ],
+        "historicalMetadataCachePath": "/mnt/development/projects/evidence/page154-final-validation-20261125/heart-cutover-native-store/attempt1/cache",
+        "buildCacheOrigin": {
+          "schema": "pinkha-e-explicit-shared-go-cache-origin-v1",
+          "path": "/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127",
+          "physicalOwner": [
+            2064,
+            168240,
+            16832,
+            0,
+            0
+          ],
+          "previousConfiguredPath": "/mnt/development/projects/evidence/page154-final-validation-20261125/heart-cutover-native-store/attempt1/cache",
+          "priorMetadataCachePath": "/mnt/development/projects/evidence/page154-final-validation-20261125/heart-cutover-native-store/attempt1/cache",
+          "previousPathAbsenceObservation": {
+            "gitBlob": "15ab179afda32ee058c3d73475555522dc2a6396",
+            "bytes": 21504,
+            "sha256": "f1f910b691ad15fd844fa8b76962aa3c9f1d87c8e5af121d33e61c7cac5bae58"
+          },
+          "previousCachePathCreatedByThisController": false,
+          "oldCacheRelocationClaim": false,
+          "sharedMutableCache": true,
+          "freshAllocationBaselineRequired": true,
+          "wholeCacheContentQualification": false,
+          "cacheHitAssumed": false
+        }
+      }
+    },
+    {
+      "key": "executionPrerequisites",
+      "beforePresent": true,
+      "before": [
+        "Exact adopted source/controller and installer review plus physical readback.",
+        "Actual accepted E Native97+retained20 runtime8 receipt under the exact reviewed E controller.",
+        "Actual Linux Swift23 receipt binding that exact native receipt and full input closure.",
+        "Root's explicit exclusive cache ownership release; no receipt status implies ownership.",
+        "The exact E cache path must physically exist and receive N's fresh identity/allocation baseline.",
+        "Original fresh N root/development/memory admission and live output/cache/time/process gates.",
+        "Separate exact Root dispatch grant; source adoption and this plan do not dispatch."
+      ],
+      "after": [
+        "Exact adopted source/controller and installer review plus physical readback.",
+        "Actual accepted E Native97+retained20 runtime9 receipt under the exact f4e0 T2-cache controller.",
+        "Actual Linux Swift23 swift-attempt2 receipt under the exact 6e3a controller binding that native receipt and full input closure.",
+        "Root's explicit exclusive cache ownership release; no receipt status implies ownership.",
+        "The explicit physical T2 cache owner must match E's actual final five-field owner, then receive N's own fresh identity/allocation baseline.",
+        "Original fresh N root/development/memory admission and live output/cache/time/process gates.",
+        "Separate exact Root dispatch grant; source adoption and this plan do not dispatch."
+      ]
+    },
+    {
+      "key": "knownCurrentUnmetInputs",
+      "beforePresent": true,
+      "before": {
+        "EActualNative117": false,
+        "EActualSwift23": false,
+        "rootCacheRelease": false,
+        "exactECache": "ABSENT_IN_E_READONLY_READINESS_OBSERVATION",
+        "cacheObservation": {
+          "gitBlob": "15ab179afda32ee058c3d73475555522dc2a6396",
+          "bytes": 21504,
+          "sha256": "f1f910b691ad15fd844fa8b76962aa3c9f1d87c8e5af121d33e61c7cac5bae58"
+        },
+        "statement": "This is a dated source-preparation fact, not a future substituted gate or inferred current capacity.",
+        "readinessHandoff": {
+          "gitBlob": "5e30c119d374d0eb090f8b084f77be565d621594",
+          "bytes": 10017,
+          "sha256": "27b16d503c2d6b467347862b2bf138d94c6cfb536e3f4e2c9da592240653749c"
+        }
+      },
+      "after": {
+        "EActualNative117": false,
+        "EActualSwift23": false,
+        "rootCacheRelease": false,
+        "exactECache": "EXPLICIT_NEW_T2_ORIGIN_REQUIRES_ACTUAL_E_SUCCESSORS_THEN_FRESH_N_ADMISSION",
+        "historicalAbsentCacheObservation": {
+          "gitBlob": "15ab179afda32ee058c3d73475555522dc2a6396",
+          "bytes": 21504,
+          "sha256": "f1f910b691ad15fd844fa8b76962aa3c9f1d87c8e5af121d33e61c7cac5bae58"
+        },
+        "cacheLocationSuccessor": {
+          "gitBlob": "d8bab38c31c913ce202de6382bd47988e6c53ba8",
+          "bytes": 17812,
+          "sha256": "49614a8841d54a3e8cfb16419b7aabdff7501c2e7b8c72dfa924667ba7f1eb2a"
+        },
+        "sourcePreparationPhysicalObservation": {
+          "job": "job_6dfc50124d55487ca90dfc19cebab5da",
+          "rawBytes": 1717,
+          "sha256": "fee3ba18908319c7b0800791cab695c3f07cf6c57a21a56c9ffbd472056b980b",
+          "observedUTC": "2026-11-28T18:26:52Z",
+          "freeRootBytes": 3854450688,
+          "freeDevelopmentBytes": 8534429696,
+          "memAvailableBytes": 3132334080,
+          "minimumNativeMemoryBytes": 3221225472,
+          "nativeAdmissionGranted": false,
+          "allSixFreshNamespacesAbsent": true
+        },
+        "statement": "The source packet contains no future actual Native97/Swift23 receipt or Root cache release. The dated physical observation is not a dispatch resource admission. No relocation lineage, cache hit, whole-cache qualification or sufficient current capacity is inferred."
+      }
+    },
+    {
+      "key": "preservedSourceOnlyPredecessor",
+      "beforePresent": false,
+      "before": null,
+      "after": {
+        "controller": {
+          "gitBlob": "97bf9b7e43b610c7bcfa735d4fbb6bf3ab1ab3b0",
+          "bytes": 53342,
+          "sha256": "7285e48e930e670ee56740a683049a4f57efd31659044d59f695f045b16d06b5"
+        },
+        "plan": {
+          "gitBlob": "d941a267298cbd0989b11439c382f08723ede893",
+          "bytes": 15382,
+          "sha256": "d66b666fbdf086ed87b1b4135ea17e49f2903eeb1dc8325764930c3fcc8e6acc"
+        },
+        "releaseHelper": {
+          "gitBlob": "3510d834e23ce349dea3c866a3fe66a78c7a32dd",
+          "bytes": 11764,
+          "sha256": "d2222daffd0c17e310d285722b4c590f913133a01e7d45ea76ecb5e94f638321"
+        },
+        "executed": false,
+        "correction": "Explicit newly selected T2 cache with native9/Swift2 controller and receipt pins; exact strict <64 MiB E growth check; original source/test/resource policy retained."
+      }
+    }
+  ],
+  "planWholeByteInverse": true,
+  "controllerWholeByteInverse": true,
+  "releaseHelperWholeByteInverse": true,
+  "unchangedControllerDeclarations": {
+    "method": "Complete literal function blocks; no Python execution or AST claim",
+    "topLevel": [
+      "require",
+      "identity",
+      "physical",
+      "stat_identity",
+      "frozen",
+      "relative",
+      "sync_directory",
+      "exclusive",
+      "source_inventory",
+      "allocation",
+      "normal",
+      "parse_events"
+    ],
+    "nestedMain": [
+      "save_json",
+      "save",
+      "checkpoint",
+      "cache_identity",
+      "guard",
+      "observe",
+      "pin",
+      "mkdir_owned",
+      "command",
+      "validate_inputs",
+      "fixture_directories",
+      "interrupted"
+    ],
+    "allWholeTextEqual": true
+  },
+  "unchangedPlanKeys": [
+    "protocol",
+    "status",
+    "sourceOwner",
+    "runtimeReleaseOwner",
+    "latestN24",
+    "originalScopedN24Counts",
+    "selectedModule",
+    "queueAdmission",
+    "preservedEProposal",
+    "exactSourceMaps",
+    "sourceComposition",
+    "selection",
+    "retainedQueue",
+    "ownedCommands",
+    "oneNativeProductBuild",
+    "retainedPrivateAccountInputs",
+    "nativeCLIAccountProcesses",
+    "cloudQuotaOrUploadCalls",
+    "generatedAppleABIQualified",
+    "sourceABIPresentButNotGeneratedOrAccepted",
+    "resources",
+    "scope"
+  ],
+  "cacheContract": {
+    "currentEnvironmentAndOverlayUseNewT2": true,
+    "historicalGoToolchainActualEnvironmentRetained": true,
+    "exactBuildCacheOriginAndFinalOwnerRequired": true,
+    "strictECacheGrowthLessThan67108864": true,
+    "freshNPhysicalOwnerAndAllocationBaselineRequired": true,
+    "noWholeCacheQualification": true,
+    "noCacheHitAssumed": true,
+    "RootOwnershipReleaseStillRequired": true
+  },
+  "boundaries": {
+    "selectedEvents64Unchanged": true,
+    "retainedQueue10Reexecuted": false,
+    "numericResourceAndProcessOwnerPolicyChanged": false,
+    "structuralOrRenditionSourceIncluded": false,
+    "AppleABIQualified": false,
+    "cloudAcceptance": false,
+    "futureEReceiptsProvided": false,
+    "executionAuthorized": false
+  }
+}

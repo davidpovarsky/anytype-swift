@@ -1,0 +1,285 @@
+{
+  "schema": "pinkha-root-native64-owner-controller-composition-peer-v1",
+  "status": "PASS_BOUNDED_SOURCE_REVIEW_NOT_INSTALLATION_OR_EXECUTION",
+  "reviewer": "W1 root",
+  "inputs": [
+    {
+      "name": "current-donor",
+      "gitBlob": "e32b1c3cb1a4f1f67a4cc4cc2e0e34a9077020eb",
+      "bytes": 42012,
+      "sha256": "06c1e5e1c6107c333f1dfed7ccc633ba42aba4953b8d856161a78865ee07f2ef",
+      "wholeRead": true
+    },
+    {
+      "name": "owner-main1",
+      "gitBlob": "97bf9b7e43b610c7bcfa735d4fbb6bf3ab1ab3b0",
+      "bytes": 53342,
+      "sha256": "7285e48e930e670ee56740a683049a4f57efd31659044d59f695f045b16d06b5",
+      "wholeRead": true
+    },
+    {
+      "name": "main2",
+      "gitBlob": "be5dffe09558353c0cbdc8bf350d32d789d8686e",
+      "bytes": 53466,
+      "sha256": "886ce148ac5ad24267b234edca38cd4c8e3feb26e4eb0f51886b2ff6750e5f76",
+      "wholeRead": true
+    },
+    {
+      "name": "plan2",
+      "gitBlob": "97286f164f47179f1471d063494bdd10b34e91c3",
+      "bytes": 18276,
+      "sha256": "257c8fe3959d01cccab845f3f9e0c708bf9b1535b64df1b8757c84b7d2513627",
+      "wholeRead": true
+    },
+    {
+      "name": "release2",
+      "gitBlob": "cbf0cb0d2ab6ef2bd50d92eec031dd24a6ad0d42",
+      "bytes": 13574,
+      "sha256": "e87d4efa98bb2a5dd2c139e71ecaa12bc743d5c011e9a0d9de46995d6f7db9f7",
+      "wholeRead": true
+    },
+    {
+      "name": "successor-proof",
+      "gitBlob": "fae3559e894b0032402291b2e8b9b0fc385167e0",
+      "bytes": 32710,
+      "sha256": "d775859cd010b02f9e5786304265a49db64e0cca228d5e95f56e3deecca7523c",
+      "wholeRead": true
+    },
+    {
+      "name": "full-derivation",
+      "gitBlob": "b423cec91a5e1e04053e4ff572cc0e3aadbab561",
+      "bytes": 41789,
+      "sha256": "267086d491ce0a2b3517af4749b4786e39c098b40e2d0660e07eae3b790f7889",
+      "wholeRead": true
+    }
+  ],
+  "fullControllerInverse": {
+    "latestDonor": "06c1e5e1c6107c333f1dfed7ccc633ba42aba4953b8d856161a78865ee07f2ef",
+    "referenceGraftEdits": 13,
+    "ownerEdits": 18,
+    "successorEdits": 9,
+    "wholeForwardEqual": true,
+    "wholeReverseEqual": true,
+    "functions": [
+      {
+        "name": "require",
+        "indent": 0,
+        "bytes": 82,
+        "sha256": "38ad9d5b50be85439928ad1d2e69734961c31e0ac4840c0eff7f80003b4cebb5",
+        "wholeEqual": true
+      },
+      {
+        "name": "identity",
+        "indent": 0,
+        "bytes": 92,
+        "sha256": "576b2884f218c3077b628b0d44033e6d6150cdd915fc36a178033e9aba6a06f3",
+        "wholeEqual": true
+      },
+      {
+        "name": "physical",
+        "indent": 0,
+        "bytes": 313,
+        "sha256": "6240d7d7a1b998874df096f3289069d0e7e96dadd0d83d97641b5b5b21c6fd2f",
+        "wholeEqual": true
+      },
+      {
+        "name": "stat_identity",
+        "indent": 0,
+        "bytes": 242,
+        "sha256": "6ec5a9595f60289e0955c8a4941ea578bb0b8cd7461d219cb6512c3ab7146b4a",
+        "wholeEqual": true
+      },
+      {
+        "name": "frozen",
+        "indent": 0,
+        "bytes": 753,
+        "sha256": "3a2acd1ef17b847a66ee064fa5783286f01ade91b0d577eeefd5fc419f00b4c0",
+        "wholeEqual": true
+      },
+      {
+        "name": "relative",
+        "indent": 0,
+        "bytes": 224,
+        "sha256": "d96e615ef91a96bfea31d384d9e630a15b2c09cd112b0b85dd6fe90e38938513",
+        "wholeEqual": true
+      },
+      {
+        "name": "sync_directory",
+        "indent": 0,
+        "bytes": 173,
+        "sha256": "5ab3cace5f73daf4d1c492e0b46be580ecaa386e9615d1968405fed3e8ec97be",
+        "wholeEqual": true
+      },
+      {
+        "name": "exclusive",
+        "indent": 0,
+        "bytes": 450,
+        "sha256": "a40a02720a30a7f9ade286d27fc54728f741a43f3274bf779e0f10044a6efb49",
+        "wholeEqual": true
+      },
+      {
+        "name": "source_inventory",
+        "indent": 0,
+        "bytes": 1103,
+        "sha256": "76316fec5fb04503824337eebdbd407786c4f884bd077404ff10870f3b25236f",
+        "wholeEqual": true
+      },
+      {
+        "name": "allocation",
+        "indent": 0,
+        "bytes": 1549,
+        "sha256": "54c966b9011da843a6fd8908d0df90a157da14701790b2ac905b9ed253300999",
+        "wholeEqual": true
+      },
+      {
+        "name": "normal",
+        "indent": 0,
+        "bytes": 201,
+        "sha256": "710b9c2f17276e9b7916c08edd9364b82db763c582d86e88b8b1838b72475ecd",
+        "wholeEqual": true
+      },
+      {
+        "name": "parse_events",
+        "indent": 0,
+        "bytes": 1634,
+        "sha256": "bc8db86765df1cd7c47ac6384432967c07a5befb3fc1313ac833ed504ebfc30b",
+        "wholeEqual": true
+      },
+      {
+        "name": "save_json",
+        "indent": 4,
+        "bytes": 460,
+        "sha256": "761345cd9f610eba05985e0e0abd83824df13334d2512fa776737c6efd62125f",
+        "wholeEqual": true
+      },
+      {
+        "name": "save",
+        "indent": 4,
+        "bytes": 177,
+        "sha256": "4c088b21d1d8b5753d9636d63671a88c57c54064e03b7f502c6876cf94e54fea",
+        "wholeEqual": true
+      },
+      {
+        "name": "checkpoint",
+        "indent": 4,
+        "bytes": 840,
+        "sha256": "afd5657906bbb76e4a82b5b2e894cb49e8d67f7adff309eb421093165fda03c1",
+        "wholeEqual": true
+      },
+      {
+        "name": "cache_identity",
+        "indent": 4,
+        "bytes": 144,
+        "sha256": "524d6a88b375500a93cd3d4baee78fb6f02641fba0ae995dc1b9a7017dd249f5",
+        "wholeEqual": true
+      },
+      {
+        "name": "guard",
+        "indent": 4,
+        "bytes": 1090,
+        "sha256": "79ab555697949b967141d6c9765aae4732ab98ede2a4e2643f4b9f4bc37ead7b",
+        "wholeEqual": true
+      },
+      {
+        "name": "observe",
+        "indent": 4,
+        "bytes": 170,
+        "sha256": "2b279567a48d514512fb1190b15c5aa6499056fc542ae621f17eed214014ac7d",
+        "wholeEqual": true
+      },
+      {
+        "name": "pin",
+        "indent": 4,
+        "bytes": 497,
+        "sha256": "765c5c182161c48c6f787e3ea90b6686f42d2eafcdd880b3783bc8022abfac0e",
+        "wholeEqual": true
+      },
+      {
+        "name": "mkdir_owned",
+        "indent": 4,
+        "bytes": 661,
+        "sha256": "4c2d5e3f43d02c957f3086884a4bccc40a627af3957a6fcf6ef7db91615bf795",
+        "wholeEqual": true
+      },
+      {
+        "name": "command",
+        "indent": 4,
+        "bytes": 783,
+        "sha256": "ca32d7785cf174429f932cad271262fc1a47c6b4de7bce38c6c87afc18782eea",
+        "wholeEqual": true
+      },
+      {
+        "name": "validate_inputs",
+        "indent": 4,
+        "bytes": 374,
+        "sha256": "f781a05f11097fd4f1fe502775c5632873690fa1d95f41fb1699775647d92586",
+        "wholeEqual": true
+      },
+      {
+        "name": "fixture_directories",
+        "indent": 4,
+        "bytes": 683,
+        "sha256": "593e8da5e46a55fd502d0d824c616db2fc397dcf395d21b69fb12f424b2751e3",
+        "wholeEqual": true
+      },
+      {
+        "name": "interrupted",
+        "indent": 4,
+        "bytes": 124,
+        "sha256": "a20115b72404ef5e2bc26373f09c6c9f4db2d12ad0dfcfd300261396f5911e9c",
+        "wholeEqual": true
+      }
+    ]
+  },
+  "findings": [
+    "Independent forward application and complete reverse of13 reference graft edits,18 owner edits and9 explicit cache successor edits return the exact actual latest N24 attempt2 body06c1. Repeated literals are checked at their declared counts; no undeclared main-body or helper change remains.",
+    "All12 top-level and12 nested owner/resource/input/event/process functions are literal-identical to the actual latest N24 controller. The command function's nested persist body is contained in that full block.",
+    "The new owner plan is exactly pinned; the original N24 plan is separately preserved with its original preparation/output/counts, rather than silently relabeled. The original source helper remains exact. The historical source-schema failure and later pure-source PASS are separate inputs.",
+    "The original24 new events,33 embedded lifecycle events and7 broker events remain separately parsed and jointly required as64. Original queue10 acceptance is separately admitted without selecting its status package or replaying those methods; it is not counted among64.",
+    "Source composition admits the exact reviewed extension and two-action accepted queue delta before copying any source. The final1658/SDK758 qualification and1648/SDK755 production counts, complete source inventories and one product build remain explicit.",
+    "Each extension import is bounded by an exact whole hash and length. The original f9 owned-process helper, five actual lifecycle controls and OS EPERM-denial proof remain required. Every actual test command still uses the original OS denial wrapper.",
+    "The precise E Native97+retained20 thenSwift23 release helper is called before cache access, source copying or compilation. Caller hashes and a separate Root ownership grant are mandatory; no PASS label itself creates ownership.",
+    "The final main uses the explicit T2 path and compares its fresh five-field identity to the E origin before its independent allocation baseline. Historical source/cache observations are not overwritten. The declared cache difference does not assume a hit or whole-cache content qualification.",
+    "Native source/toolchain identities, GOTOOLCHAIN=local, GOPROXY/GOSUMDB off, fixed two workers and1GiB Go memory budget remain exact. Numeric resource gates and deadlines remain the original N24 policy.",
+    "Final acceptance additionally requires ten normal groups, positive absence, complete final integrity, exactly one native product, separate24/33/7 event counts, and separately retained queue10 with zero replay.",
+    "No code, assertion, permission, identity guard or test selection change was made by this peer."
+  ],
+  "resourcePolicy": {
+    "rootFloorBytes": 2147483648,
+    "developmentFloorBytes": 536870912,
+    "rootAdmissionReserveBytes": 33554432,
+    "developmentAdmissionReserveBytes": 1207959552,
+    "ownedOutputCapBytes": 671088640,
+    "observedSharedCacheGrowthCapBytes": 536870912,
+    "mainSeconds": 900,
+    "finalSeconds": 90,
+    "outerSeconds": 1050,
+    "goMemoryLimit": "1GiB",
+    "goWorkers": 2,
+    "memoryAdmissionBytes": 3221225472,
+    "allocationCensusMinimumIntervalSeconds": 1,
+    "originalLogsCapBytes": 16777216,
+    "estimateOnlyNotMeasuredNewPeak": true,
+    "estimateBasis": "Numeric limits are unchanged from current N24 attempt2. The combined64 plus accepted queue source/product peak on the separately released exact E cache is unmeasured. The original limits stop the run; no cache-hit or capacity sufficiency is assumed."
+  },
+  "scope": {
+    "runtimeControllerMainAndIntegrationReviewed": true,
+    "native64ExtensionAndSourceMapPeer": "E1e7629e5eb42639a25b7e5c38aa573086916e6a9 and C d13ee9c338ef88af357d34171dbf73dc7eeb7967 are separate source peers",
+    "finalReleaseHelperPeer": "E is independently reviewing the explicit cbf0 successor; this note does not substitute for that focused helper review",
+    "whole113ArtifactClosureIndependentlyRehashedByRoot": false,
+    "sourceInstallation": false,
+    "astParsing": false,
+    "compilerInvocations": 0,
+    "nativeInvocations": 0,
+    "cacheAccesses": 0,
+    "accountActions": 0,
+    "executionGrant": false,
+    "appleABI": false,
+    "cloudUpload": false
+  },
+  "remaining": [
+    "Finish E's exact release-helper peer and prepare/publish the owned source carrier and bounded source-only installer.",
+    "Perform actual physical input/readback and original fresh gates after accepted Native117 andSwift23; Root must explicitly release the shared cache and exact dispatch.",
+    "Retain all original failures and stop on any source, identity, resource or test failure."
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "protocol": "pinkha-e-native64-owner-adoption-source-peer-v1",
+  "dateUTC": "2026-11-28",
+  "reviewer": "E / cutover",
+  "status": "EXTENSION_AND_COMPLETE_MAP_INVERSES_SOURCE_CLEAR_RELEASE_HELPER_CORRECTION_REQUIRED",
+  "scope": {
+    "reviewed": "Whole import-only release helper, complete queue-composed extension and exact 11 literal edits, complete four native/SDK source maps and their exact inverse/projection joins.",
+    "notReviewed": "Current N owner main 97bf9b7e43b610c7bcfa735d4fbb6bf3ab1ab3b0, any forthcoming T2-cache successor, actual future receipts, or current physical cache/runtime admission.",
+    "execution": "No Python import/parse/execution, Go/Swift compiler, test, native/account, Oracle/cache/mount/staging or process action."
+  },
+  "inputs": {
+    "releaseHelper": {
+      "gitBlob": "3510d834e23ce349dea3c866a3fe66a78c7a32dd",
+      "bytes": 11764,
+      "sha256": "d2222daffd0c17e310d285722b4c590f913133a01e7d45ea76ecb5e94f638321"
+    },
+    "extension": {
+      "gitBlob": "75fb81270ea1b1b8ed3351d92705abf37a128f95",
+      "bytes": 61551,
+      "sha256": "f1d8aca33fa94477e96bf8e4f8773daa8b93a9752cd9658ca8ab6d93f086bf59"
+    },
+    "previousExtension": {
+      "gitBlob": "75776a4daa118407342b328eb6fcfd8b84ebdc2b",
+      "bytes": 59090,
+      "sha256": "fa34191fa1dccfdeea8e6cd3b81370dd994c37d57ff84b79cc4f71aff323a3e7"
+    },
+    "literalDelta": {
+      "gitBlob": "6a2a25e1464220d7825ebbd0817628c19817d980",
+      "bytes": 7306,
+      "sha256": "868a3b6a9fdf9ce57a7c954ee259b09d97d75d708ba3bc351599cdf112670aef"
+    },
+    "queueMapDerivation": {
+      "gitBlob": "3950aedd306d78bb1bf3f7ca28346218befe2a37",
+      "bytes": 3393,
+      "sha256": "d5a16410de2365528a9ead8e18c78b8f8cb82d8c96b4674279d01ad2cd82901f"
+    },
+    "nativeController": {
+      "gitBlob": "c5b1e220755177a283012b16753eb27c41765f41",
+      "bytes": 182019,
+      "sha256": "deb9a931e5dc8548d01faa599e0e7094ccf47492cea463efc6fc191bf208de78"
+    },
+    "swiftController": {
+      "gitBlob": "931c8383dc409e33cda36e3251c6ce1abc06cb1e",
+      "bytes": 107878,
+      "sha256": "37c35db62539362c5043d89afbcbdd473b2c231570a80aa4c8ba5b144ca4df8a"
+    },
+    "currentPrerequisiteHandoff": {
+      "gitBlob": "5e30c119d374d0eb090f8b084f77be565d621594",
+      "bytes": 10017,
+      "sha256": "27b16d503c2d6b467347862b2bf138d94c6cfb536e3f4e2c9da592240653749c"
+    }
+  },
+  "independentChecks": {
+    "exactExtensionForwardAndInverse": {
+      "sourceOnly": true,
+      "forward": true,
+      "inverse": true,
+      "editCount": 11
+    },
+    "completeDeclarationComparison": {
+      "unchanged": [
+        "require",
+        "canonical",
+        "closed_relative",
+        "projected_sdk",
+        "validate_map",
+        "apply_actions",
+        "_admit_boot_composition",
+        "admit_composition"
+      ],
+      "changed": [
+        "run_selected",
+        "run_broker_selected",
+        "finalize_combined"
+      ],
+      "new": [
+        "queue_source_maps"
+      ]
+    },
+    "completeMapInverseAndProjection": {
+      "checks": [
+        {
+          "name": "nativeProduction",
+          "fullInverse": true,
+          "before": {
+            "bytes": 372320,
+            "sha256": "437ded56616ae2c342076aaad30e8bf56c0a6d5e2033a9146de1676985027c66"
+          },
+          "after": {
+            "bytes": 372320,
+            "sha256": "c948a53320f45cbfebb942c119256a92d323104bae0ec9578011b39953d1e8d6"
+          },
+          "files": 1648
+        },
+        {
+          "name": "nativeQualification",
+          "fullInverse": true,
+          "before": {
+            "bytes": 374439,
+            "sha256": "0b581b558f1750e62aeb3eb5aa1370fcced7aff03d2613085406ca7a05db4d14"
+          },
+          "after": {
+            "bytes": 374737,
+            "sha256": "4a31ca1a1179347edb5eb45c2b2784b96312c1d44808ba117edbd0b0e32a628e"
+          },
+          "files": 1658
+        },
+        {
+          "name": "sdkProduction",
+          "fullInverse": true,
+          "before": {
+            "bytes": 148000,
+            "sha256": "95f841431592083020a4ec0d3283f475e4cdb0b45dbe8c3b3ad44b24be75f096"
+          },
+          "after": {
+            "bytes": 148000,
+            "sha256": "7cac078bba4b77c7cfff2403ca2f146b662e8c5644644ac68d6efd9bc3995ca9"
+          },
+          "files": 755
+        },
+        {
+          "name": "sdkQualification",
+          "fullInverse": true,
+          "before": {
+            "bytes": 148458,
+            "sha256": "0f9600abbc7bc4ebab349e4e49704471f0f6f5bafc5cf34c2350dee4006fa5de"
+          },
+          "after": {
+            "bytes": 148696,
+            "sha256": "434a3cff65edaeb48944ef5328621a131068f36be73326c825cccfbbed72a9ce"
+          },
+          "files": 758
+        }
+      ],
+      "wholeSDKProjections": true,
+      "allModuleMapConstantsExact": true,
+      "sourceOnly": true
+    },
+    "maps": {
+      "nativeProduction": {
+        "gitBlob": "d7dcd890b9e5abeca73a0de673090fe4cbca5f7a",
+        "bytes": 372320,
+        "sha256": "c948a53320f45cbfebb942c119256a92d323104bae0ec9578011b39953d1e8d6"
+      },
+      "nativeQualification": {
+        "gitBlob": "8c97b62cd0069465d4a3edfa3ce658f71fee30a6",
+        "bytes": 374737,
+        "sha256": "4a31ca1a1179347edb5eb45c2b2784b96312c1d44808ba117edbd0b0e32a628e"
+      },
+      "sdkProduction": {
+        "gitBlob": "1b06748e5da2e1698ffc695cb0e4e16a99b56147",
+        "bytes": 148000,
+        "sha256": "7cac078bba4b77c7cfff2403ca2f146b662e8c5644644ac68d6efd9bc3995ca9"
+      },
+      "sdkQualification": {
+        "gitBlob": "138d9360dc8715a487624119f3d768d737c5650d",
+        "bytes": 148696,
+        "sha256": "434a3cff65edaeb48944ef5328621a131068f36be73326c825cccfbbed72a9ce"
+      }
+    }
+  },
+  "sourceFindings": [
+    "The original admission through the 1,657-file graph is unchanged. The separate queue_source_maps admission records the independently qualified queue source and requires the new 1,658-file qualification graph before the existing phases.",
+    "The existing 64-event selections, command arguments, owner callback, process/log/event joins, resource handling and phase ordering remain unchanged. Boot phases remain 4–6, broker phase 7, sole native build 8 and module metadata phase 9.",
+    "The queue changes are exactly one production queue.go replacement and one qualification-only queue test addition. Reversing them reproduces all four previous whole-map bytes and hashes. Both complete SDK maps equal the corresponding native SDK projections.",
+    "The separate retained queue component has ten actual passing controls and one actual negative control; the extension requires zero queue method re-execution and does not count those retained controls as new native64 events.",
+    "The release helper matches the original deb9/37c receipt shapes: 97 new plus 20 retained native events, 16 new normally closed commands plus three separately attributed retained command rows, all mandatory source/custody flags, and the exact 23 Linux Swift methods bound to the actual native receipt.",
+    "The helper requires caller-pinned actual receipt hashes and explicit Root ownership release. It makes no present physical cache-identity claim; the caller must take a fresh baseline."
+  ],
+  "correction": {
+    "id": "E-N64-RELEASE-STRICT-CACHE-GROWTH-01",
+    "state": "ACCEPTED_BY_N_AWAITING_EXPLICIT_SUCCESSOR",
+    "exactOldExpression": "0 <= native['sampledSharedCacheGrowthPeakBytes'] <= 64*MIB",
+    "requiredExpression": "0 <= native['sampledSharedCacheGrowthPeakBytes'] < 64*MIB",
+    "reason": "The original deb9 controller refuses growth >= 64 MiB. Equality must not become acceptable in its release consumer.",
+    "preservation": "3510d834e23ce349dea3c866a3fe66a78c7a32dd remains preserved. No source edit was performed by this review.",
+    "nextReview": "Root is deriving separately named native runtime-attempt9 / Swift-attempt2 controllers using a newly admitted T2 warm-cache origin. The new source/path/identity/receipt pins and strict inequality require an explicit successor review; this note does not pre-clear them."
+  },
+  "actualPrerequisiteBoundary": {
+    "originalECache": "Absent in the bounded actual prerequisite observation; no positive relocation lineage establishes it as the T2 cache.",
+    "native97Runtime8": "NOT_RUN",
+    "swift23Attempt1": "NOT_RUN",
+    "oldRuntime7": "Aggregate FAIL preserved. Its recorded 807120305-byte limit violation was owned build allocation, not RSS. Sixteen anystorage events were separately retained and are excluded from deb9's new execution selection.",
+    "actualNative64Release": false
+  },
+  "limitations": [
+    "This is a source/interface review, not runtime qualification or a cache-use grant.",
+    "The new main/caller must bind the reviewed callbacks, fresh physical cache admission, plan, immutable controls and real receipt hashes; those joins are outside this note.",
+    "The T2 cache is a different admitted warm-cache origin, not a restored missing E cache. No hit/reuse outcome is inferred.",
+    "All native97/Swift23/native64 resource and runtime gates remain separate and unsatisfied until actual authorized runs close."
+  ]
+}
