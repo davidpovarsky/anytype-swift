@@ -1,0 +1,116 @@
+{
+  "schema": "pinkha-native64-source-installation-qualification-v1",
+  "status": "PASS_SOURCE_INSTALLATION54_AND_PYTHON_AST5_NOT_NATIVE",
+  "sourceCommit": "c5a05c8c92d3d41808d95f5c716df938c760339e",
+  "parentEvidenceCommit": "b837f41ab0dd1598a970290b7095c0e5352d5155",
+  "preparationRoot": "/mnt/development/projects/evidence/pinkha-n-native64-queue-preparation-20261128-attempt2",
+  "actualInvocation": {
+    "scriptPath": "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_75303744d44b42f0907564b97cdd0793/install_native64_source_packet.py",
+    "interpreter": "python3",
+    "arguments": [
+      "f946aea31e995676ea3ed4748e9633ab861b6211decdbdf59cd2b3c914f3c911"
+    ],
+    "returncode": 0,
+    "reportedDurationSeconds": 0.7,
+    "stdoutElapsedSeconds": 0.616566177457571
+  },
+  "installer": {
+    "gitBlob": "24fe94cf0792eb29339f66eadb27bdd10adb972b",
+    "bytes": 630092,
+    "sha256": "f946aea31e995676ea3ed4748e9633ab861b6211decdbdf59cd2b3c914f3c911"
+  },
+  "receipt": {
+    "gitBlob": "86e2775848af2ca930bca60d485138812d890e64",
+    "bytes": 16153,
+    "sha256": "e2ad8ec5f47e06e902925bd73b49850550d27b993874b7bd80c958fef9fcc3ac",
+    "rawStatus": "PROVISIONAL_SOURCE_ONLY_NO_RUNTIME_ACCEPTANCE"
+  },
+  "qualifiedStdout": {
+    "gitBlob": "838226c1fe8515261e17168ed9e74a0a74ec7100",
+    "sha256": "5053d672ad77802970072f83064e913e04dfe90d00c47671f05264161f4974f4",
+    "status": "PASS_SOURCE_INSTALLATION54_AND_PYTHON_AST5_NOT_NATIVE"
+  },
+  "exactClosure": {
+    "installedFiles": 54,
+    "installedFileBytes": 3481944,
+    "allDeclaredPathByteHashGitBlobModeRowsEqual": true,
+    "allCompletedSourcesUnchanged": true,
+    "syntaxOnlyBodies": {
+      "accepted_queue_inputs.py": {
+        "nodes": 3034,
+        "sha256": "df80c40bc6265b99719505cb80454fc1d17a139a433415aee619a00e7ac15f4e",
+        "status": "AST_PARSE_ONLY",
+        "targetImportedOrExecuted": false
+      },
+      "native24_inputs.py": {
+        "nodes": 3331,
+        "sha256": "10b1fd36cc0eb12a541e581a2a5824119e3ed56622a243b9a314065f3d8c0221",
+        "status": "AST_PARSE_ONLY",
+        "targetImportedOrExecuted": false
+      },
+      "native64_release.py": {
+        "nodes": 1249,
+        "sha256": "e87d4efa98bb2a5dd2c139e71ecaa12bc743d5c011e9a0d9de46995d6f7db9f7",
+        "status": "AST_PARSE_ONLY",
+        "targetImportedOrExecuted": false
+      },
+      "native64_selected.py": {
+        "nodes": 6477,
+        "sha256": "f1d8aca33fa94477e96bf8e4f8773daa8b93a9752cd9658ca8ab6d93f086bf59",
+        "status": "AST_PARSE_ONLY",
+        "targetImportedOrExecuted": false
+      },
+      "qualify_native64_queue.py": {
+        "nodes": 8415,
+        "sha256": "886ce148ac5ad24267b234edca38cd4c8e3feb26e4eb0f51886b2ff6750e5f76",
+        "status": "AST_PARSE_ONLY",
+        "targetImportedOrExecuted": false
+      }
+    },
+    "namespaceBeforeReceipt": {
+      "allocatedBytes": 3731456,
+      "directoryCount": 32,
+      "fileCount": 54
+    }
+  },
+  "resourceObservations": {
+    "admission": {
+      "developmentFreeBytes": 8401403904,
+      "rootFreeBytes": 3836030976
+    },
+    "memoryAvailableBefore": 3048550400,
+    "freeBeforeReceipt": {
+      "developmentFreeBytes": 8397672448,
+      "rootFreeBytes": 3836030976
+    },
+    "mainCPUSeconds": 0.483801
+  },
+  "sideEffects": {
+    "ownedOutput": true,
+    "sourceFilesWritten": 54,
+    "sourceReceiptWritten": true,
+    "targetImportsOrExecution": false,
+    "compilerProcesses": 0,
+    "nativeProcesses": 0,
+    "testMethodsRun": 0,
+    "accountsOpened": 0,
+    "cacheAccess": false,
+    "children": [],
+    "signals": [],
+    "errors": [],
+    "completionErrors": []
+  },
+  "remaining": {
+    "native64Events": "NOT_RUN",
+    "EPrerequisites": "No qualified Native97/runtime9 or Swift23/attempt2 receipt exists in this installation evidence; original release gates remain required.",
+    "cacheGrant": false,
+    "AppleABI": "NOT_QUALIFIED",
+    "cloudAcceptance": "NOT_CLAIMED",
+    "renditionUnion": "Separate source proposal; absent from this installed controller"
+  },
+  "retention": {
+    "rawReceiptAndReadbackMetadata": "Verbatim byte strings retained; no nanosecond integer regeneration through JavaScript.",
+    "historicalCarrier": "Original source-only publication and NOT_INSTALLED snapshot remain unchanged; this additive evidence records the later installation.",
+    "localTransportDiagnostic": "Preserved in local/data-only-checks.json; initial local failure did not execute the installer."
+  }
+}

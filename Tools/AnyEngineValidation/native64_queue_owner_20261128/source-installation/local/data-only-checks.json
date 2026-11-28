@@ -1,0 +1,33 @@
+{
+  "schema": "pinkha-native64-source-installer-local-data-check-v1",
+  "scope": "Local Python AST and packet data only; no installer/target import or execution; no Oracle/compiler/native",
+  "initialLocalTransportFailure": {
+    "chunk_id": "9dbb84",
+    "wall_time_seconds": 0.000049282,
+    "exit_code": 1,
+    "original_token_count": 23,
+    "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\nAssertionError\n"
+  },
+  "exactExtraNewlineCorrection": {
+    "chunk_id": "5d29cb",
+    "wall_time_seconds": 0.000047565,
+    "exit_code": 0,
+    "original_token_count": 95,
+    "output": "{\"OracleAccess\": false, \"correction\": \"remove only the extra final newline introduced by local patch transport\", \"exactSourceBytes\": 629921, \"exactSourceSHA256\": \"b32ff0b2e3a174cbc85f1d25ed4a3be853ccd8bb0ffea6ca08bed7d512e765bb\", \"installerExecuted\": false, \"priorLocalTransport\": {\"bytes\": 629922, \"sha256\": \"77953cb2839e3847a7a6edb5de2f3389a1cf25362efa8f939a43f5c894fcae8c\"}}\n"
+  },
+  "wholePacketReconstructionAndAST5": {
+    "chunk_id": "4400e2",
+    "wall_time_seconds": 0.006614589,
+    "exit_code": 0,
+    "original_token_count": 170,
+    "output": "{\"OracleAccess\": false, \"activePythonAST\": {\"accepted_queue_inputs.py\": 3034, \"native24_inputs.py\": 3331, \"native64_release.py\": 1249, \"native64_selected.py\": 6477, \"qualify_native64_queue.py\": 8415}, \"compilerOrNativeProcesses\": 0, \"elapsedSeconds\": 0.08846497100057604, \"fileBytes\": 3481944, \"files\": 54, \"installerBytes\": 629921, \"installerImportedOrExecuted\": false, \"installerSHA256\": \"b32ff0b2e3a174cbc85f1d25ed4a3be853ccd8bb0ffea6ca08bed7d512e765bb\", \"packetBytes\": 1326504, \"packetSHA256\": \"0a20026a137dca160d64308db1b0f84dd26903921c38999945d9e2151841d22b\", \"python\": \"3.12.14\", \"status\": \"PASS_LOCAL_SYNTAX_AND_EXACT_PACKET_DATA_ONLY\", \"targetImportsOrExecution\": false}\n"
+  },
+  "finalInstallerOnlyAST": {
+    "chunk_id": "442483",
+    "wall_time_seconds": 0.000044953,
+    "exit_code": 0,
+    "original_token_count": 82,
+    "output": "{\"OracleAccess\": false, \"bytes\": 630092, \"installerImportedOrExecuted\": false, \"nodes\": 3580, \"packetUnchangedFromPriorWholeReconstruction\": true, \"python\": \"3.12.14\", \"sha256\": \"f946aea31e995676ea3ed4748e9633ab861b6211decdbdf59cd2b3c914f3c911\", \"status\": \"PASS_LOCAL_FINAL_INSTALLER_AST_ONLY\", \"targetBodiesReparsed\": false}\n"
+  },
+  "diagnostic": "The first local hash guard stopped before parsing or decompression because patch transport appended one newline. Only that extra newline was removed under exact hash guards. The final executed installer has its separate final SHA and AST record; target packet bytes stayed unchanged."
+}
