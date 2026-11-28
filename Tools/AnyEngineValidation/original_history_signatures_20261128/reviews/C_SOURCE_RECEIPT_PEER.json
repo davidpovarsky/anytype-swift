@@ -1,0 +1,249 @@
+{
+  "schema": "pinkha-c-original315-cid161-verifier-source-peer-v1",
+  "reviewer": "C migration owner",
+  "status": "CLEAR_SCOPED_SOURCE_AND_ACTUAL_PUBLIC_RECEIPT_JOIN_NO_REVIEWER_REEXECUTION",
+  "inputs": [
+    {
+      "name": "current",
+      "gitBlob": "fd177700e2321c90fcf3bdfa435804a815bf1be1",
+      "bytes": 22746,
+      "sha256": "ba0b7caff823159ca15dbd9ca4343023c2e442be68a21d8b939cee7374a37465"
+    },
+    {
+      "name": "predecessor",
+      "gitBlob": "c9be727c6ae5b4ce59a2c678b36e7ccecb41625f",
+      "bytes": 22747,
+      "sha256": "944e0763e3a90c36c4cddb1db0352963892d7dc07dbd4ad337a5f42efb1e153b"
+    },
+    {
+      "name": "actual",
+      "gitBlob": "fe0bee00e139cd0fee4675bc5b3edff186c687db",
+      "bytes": 147853,
+      "sha256": "5f47878a605e705fcb282d99b6e97a8f57e28f57467f14efbef75834d4cace03"
+    }
+  ],
+  "wholeNativeDefiningBodies": [
+    {
+      "path": "commonspace/object/tree/objecttree/changebuilder.go",
+      "gitBlob": "8f7e540b68cf5f91e9f2fbe298b7d316cc4beb62",
+      "bytes": 12291,
+      "sha256": "b473107b7a6c514cae9034f4b9593698e312e9c1b553860304a3177f20d8a57b"
+    },
+    {
+      "path": "commonspace/object/tree/treechangeproto/protos/treechange.proto",
+      "gitBlob": "f8e57becbd140a1207183cc75d348524efcc6d10",
+      "bytes": 5086,
+      "sha256": "44deb4d3419da6b1b6edc6bb3d461f703695a0705c44bfd92f07927aa55b717c"
+    },
+    {
+      "path": "util/cidutil/cid.go",
+      "gitBlob": "cfd445771561ebaf9191af32c8c225597c0bf18c",
+      "bytes": 541,
+      "sha256": "f55f72aae92e914672a695d9894edbaa42e9bbfd8cabe390fb321c9991b0d7ec"
+    },
+    {
+      "path": "util/crypto/decode.go",
+      "gitBlob": "30f60183a81755242c207117be1085c59c217b8e",
+      "bytes": 1458,
+      "sha256": "6e3c2e8172ea8690d33ddb6b6728ebb13defccce3bfdb88b23f65e266d1770eb"
+    },
+    {
+      "path": "util/crypto/ed25519.go",
+      "gitBlob": "1099616f2eb25a821977cd9d9f289953931c4c55",
+      "bytes": 7211,
+      "sha256": "ab36da0ffbfbc31450cbcf52408cb55ee5fb0bc4c97e8bee604ea5b74d70ecfd"
+    },
+    {
+      "path": "util/crypto/key.go",
+      "gitBlob": "935ca58b0fa0df2d51de5f807b2c3cb6db00ea3d",
+      "bytes": 2261,
+      "sha256": "54c38e3337023bfef567f4841b794469a81806a7cf1b1f24d0b263f1cd28adb3"
+    },
+    {
+      "path": "util/crypto/keystorage.go",
+      "gitBlob": "f51704165126f2b4b7b1fc3068477efa970ba6a9",
+      "bytes": 1022,
+      "sha256": "b1f782b6a0f614ea8a6245522fe57402e2746d58c37604747f931e153b0f58b9"
+    },
+    {
+      "path": "util/crypto/cryptoproto/crypto.pb.go",
+      "gitBlob": "01f1e5eeecab6421e541957f39ad7b621fbe6b78",
+      "bytes": 5009,
+      "sha256": "0646f73d93f96515b10299f7feb7b5ba43d5d015b55f9ac63979b95793bfbcc4"
+    },
+    {
+      "path": "util/crypto/cryptoproto/crypto_vtproto.pb.go",
+      "gitBlob": "fc7c29c9965611594ad7cb66c916535ace70d72b",
+      "bytes": 3987,
+      "sha256": "23a6a8f53e82456e0a3264bb30808649a5a140c16c2adc7b6c6062ad6bafc9cd"
+    }
+  ],
+  "reviewedScope": "Complete corrected verifier source, complete two-line predecessor inverse, exact nine public defining native source bodies, the public actual receipt's whole bytes and finite row/control/source identity joins. No private witness/account/archive or original history replay was opened or executed by this reviewer.",
+  "correction": {
+    "diff": [
+      {
+        "line": 7,
+        "before": "OUT=Path('/mnt/development/projects/evidence/pinkha-w1-original-history-signatures-20261128-attempt1')",
+        "after": "OUT=Path('/mnt/development/projects/evidence/pinkha-w1-original-history-signatures-20261128-attempt2')"
+      },
+      {
+        "line": 256,
+        "before": "  ('d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a','','e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e0652249015555fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b'),",
+        "after": "  ('d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a','','e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e065224901555fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b'),"
+      }
+    ],
+    "wholeForwardInverse": true,
+    "allOtherLinesIdentical": true,
+    "currentVectorShapes": [
+      {
+        "publicBytes": 32,
+        "messageBytes": 0,
+        "signatureBytes": 64
+      },
+      {
+        "publicBytes": 32,
+        "messageBytes": 1,
+        "signatureBytes": 64
+      }
+    ]
+  },
+  "nativeJoins": [
+    {
+      "boundary": "Envelope and root routing",
+      "sources": [
+        "commonspace/object/tree/treechangeproto/protos/treechange.proto",
+        "commonspace/object/tree/objecttree/changebuilder.go"
+      ],
+      "finding": "RawTreeChange payload/signature are fields1/2. RootChange identity/derived are6/8; TreeChange identity/read-key are7/5. Native changeBuilder chooses the root payload through its exact root identity, computes CID from the complete raw envelope and verifies the signature over the original raw payload."
+    },
+    {
+      "boundary": "Derived roots",
+      "sources": [
+        "commonspace/object/tree/objecttree/changebuilder.go"
+      ],
+      "finding": "BuildDerivedRoot emits IsDerived with no signing identity or signature. Native Unmarshall skips signature verification only for derived changes. The independent verifier is stricter for this exact retained subset: a derived row must also be a root and have neither signature nor identity protobuf. Its result does not credit these154 rows a signature."
+    },
+    {
+      "boundary": "CID",
+      "sources": [
+        "util/cidutil/cid.go"
+      ],
+      "finding": "NewCidFromBytes and VerifyCid use SHA2-256 with the default digest length, CIDv1 and DagCbor. The verifier's fixed version/codec/hash/length prefix and lower-case base32 encode the same factory for the admitted315 rows, without reserializing the signed payload or raw envelope."
+    },
+    {
+      "boundary": "Public key and message",
+      "sources": [
+        "util/crypto/keystorage.go",
+        "util/crypto/ed25519.go",
+        "util/crypto/key.go"
+      ],
+      "finding": "KeyStorage routes Identity through UnmarshalEd25519PublicKeyProto. Native type must be Ed25519Public and data length32; native construction additionally validates the Edwards point. Native Sign/Verify apply Ed25519 to the raw message bytes. The new proof uses cryptography's Ed25519 verification over the exact raw payload under the payload-declared key; it does not invoke native point-admission or claim general native-decoder equivalence."
+    },
+    {
+      "boundary": "Proto3 default and strict refusals",
+      "sources": [
+        "util/crypto/cryptoproto/crypto.pb.go",
+        "util/crypto/cryptoproto/crypto_vtproto.pb.go"
+      ],
+      "finding": "Key.Type is field1 and Ed25519Public is numeric zero, omitted by native MarshalVT at the default. Data is field2. The verifier's absent-type default0 is correct. Its singleton/unknown-field checks deliberately refuse ambiguous duplicate/unknown encodings; this is a closed independent corpus validator, not an assertion that native UnmarshalVT has identical duplicate/unknown-field behavior."
+    },
+    {
+      "boundary": "Encrypted payload boundary",
+      "sources": [
+        "commonspace/object/tree/objecttree/changebuilder.go"
+      ],
+      "finding": "The native builder encrypts ChangesData before signing the marshalled TreeChange. Verifying that signed envelope does not decrypt the body, recover a read key or validate snapshot semantics. The result retains those exclusions."
+    }
+  ],
+  "provenance": {
+    "originalSyncCommit": "c005bd6cde8d8f8a6007c35f06894f3d89f9f07c",
+    "nineWholeBodiesBytes": 38866,
+    "allNineActualOriginalManifestAndInputRowsExact": true,
+    "sourceMemberEqualityOnly": "The nine bodies are joined to the original source manifest and actual13-input receipt; this is not a new native executable/full-source-tree admission.",
+    "inheritedDecoder": "All verifier bytes other than the two explicit lines are identical to the supplied predecessor. The inherited bounded decoder is not reexecuted or represented as a new native history implementation.",
+    "availabilityCorrection": "Seven supplied original native Git object IDs initially returned404 in anytype-swift. Root staged its already-held exact public bodies at those same IDs; all nine are now fetched and independently hash/size matched. This was a source-locator availability correction, not a changed source or hash mismatch."
+  },
+  "acceptanceTrace": [
+    "Exact manifest/witness sizes and SHA values, typed framing, sorted unique collections/row IDs, full six-collection477-row coverage and exact315 changes are required before row verification.",
+    "Each change joins its anyenc row ID, stored ID, tree membership, raw envelope CID and the raw payload/signature routing. No permissive catch converts a bad row to a skipped success.",
+    "Every ordinary signed row requires a singleton public key protobuf of type0/data32 and a64-byte signature; verification exceptions fail the whole run.",
+    "The derived branch requires root status plus absent signature and identity. Whole roots==157 trees and exact161 signed/154 derived counts account for every row.",
+    "All315 independently decoded header records must equal the retained header list as complete ordered dictionaries. The old header-only receipt and false independentSignatureVerification value remain unchanged.",
+    "Per-record corruption controls must raise their expected failure classes. All per-record counters, both RFC positives and four RFC negatives are compared to a closed expected dictionary.",
+    "All13 registered immutable source/evidence inputs are rehashed and have full physical metadata checked before the new result is emitted. This review consumes their public receipt and does not duplicate that physical read."
+  ],
+  "RFC8032": {
+    "primaryURL": "https://www.rfc-editor.org/rfc/rfc8032#section-7.1",
+    "primaryReadRef": "turn293664249view1",
+    "tests": [
+      1,
+      2
+    ],
+    "wholePublicKeyMessageSignatureLiteralsMatchPrimary": true,
+    "sizes": [
+      {
+        "publicKeyBytes": 32,
+        "messageBytes": 0,
+        "signatureBytes": 64
+      },
+      {
+        "publicKeyBytes": 32,
+        "messageBytes": 1,
+        "signatureBytes": 64
+      }
+    ],
+    "predecessorMalformedFixture": "The first signature had one extra hex digit; its failed pre-corpus run remains separate. Only the exact primary literal and fresh output attempt path changed.",
+    "noPrivateCorpusMaterial": "Only the public RFC key/message/signature test vectors were compared; no private key is consumed by this verifier."
+  },
+  "actualReceiptCorrespondence": {
+    "status": "PASS_PURE_RECEIPT_AND_PUBLIC_VECTOR_JOIN",
+    "rawReceiptHashAdmitted": true,
+    "rowProofs": 315,
+    "uniqueChangeHashes": 315,
+    "signedRowProofs": 161,
+    "unsignedDerivedProofs": 154,
+    "distinctDeclaredPublicKeyHashes": 1,
+    "allCIDProofFlagsTrue": true,
+    "derivedRowsDoNotClaimSignature": true,
+    "RFC8032PublicVectorsMatchPrimary": true,
+    "rfcURL": "https://www.rfc-editor.org/rfc/rfc8032#section-7.1",
+    "rfcSourceRef": "turn293664249view1",
+    "cryptographicVerifierExecutedByReviewer": false,
+    "privateWitnessOpenedByReviewer": false,
+    "actualJobAsReportedByRoot": "job_eed887755857",
+    "rawReceipt": "fe0bee00e139cd0fee4675bc5b3edff186c687db",
+    "declaredStatus": "PASS_ORIGINAL315_CIDS_AND161_PUBLIC_SIGNATURES",
+    "reportedCounts": {
+      "CIDRows": 315,
+      "signedRows": 161,
+      "signedOrdinaryRoots": 3,
+      "signedNonRoots": 158,
+      "unsignedDerivedRoots": 154
+    },
+    "actualControllerSHA256": "ba0b7caff823159ca15dbd9ca4343023c2e442be68a21d8b939cee7374a37465",
+    "reportedNegativeControls": {
+      "keyProtoDuplicateData": 161,
+      "keyProtoWrongType": 161,
+      "rfc8032Negative": 4,
+      "rfc8032Positive": 2,
+      "signedPayloadCorruption": 161,
+      "storedRawCIDCorruption": 315,
+      "storedSignatureCorruption": 161,
+      "truncatedSignature": 161,
+      "wrongDeclaredPublicKey": 161
+    },
+    "nativeBuilds": 0,
+    "nativeTests": 0,
+    "children": 0,
+    "independentReviewerCryptographicReplay": false
+  },
+  "findings": [],
+  "limits": [
+    "Signature validity is only under each payload's declared public key. It does not establish current or historical ACL authorization, membership, writer authority or account ownership.",
+    "No decrypted156 snapshot semantics, read-key recovery, historical replay/convergence, native history reader or source admission is claimed.",
+    "The unsigned154 derived roots receive CID/header correspondence only, never signature credit.",
+    "The original header receipt and failed RFC predecessor stay immutable; the actual new result is a separate bounded offline proof.",
+    "The reviewer ran only pure text/JSON/hash/inverse comparisons and public Git/RFC reads. No Python verifier, cryptography corpus replay, Oracle source read, compiler, native, private witness, account or archive action was performed.",
+    "This source clearance does not replace Root's actual process/physical-custody receipt or broaden its scope."
+  ]
+}

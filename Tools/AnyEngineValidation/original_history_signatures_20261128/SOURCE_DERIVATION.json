@@ -1,0 +1,52 @@
+{
+  "schema": "pinkha-original-public-signature-source-derivation-v1",
+  "status": "PASS_EXACT_TWO_LITERAL_FORWARD_AND_INVERSE_SOURCE_ONLY",
+  "before": {
+    "gitBlob": "c9be727c6ae5b4ce59a2c678b36e7ccecb41625f",
+    "bytes": 22747,
+    "sha256": "944e0763e3a90c36c4cddb1db0352963892d7dc07dbd4ad337a5f42efb1e153b"
+  },
+  "after": {
+    "gitBlob": "fd177700e2321c90fcf3bdfa435804a815bf1be1",
+    "bytes": 22746,
+    "sha256": "ba0b7caff823159ca15dbd9ca4343023c2e442be68a21d8b939cee7374a37465"
+  },
+  "edits": [
+    {
+      "oldText": "e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e0652249015555fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b",
+      "newText": "e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e065224901555fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b"
+    },
+    {
+      "oldText": "pinkha-w1-original-history-signatures-20261128-attempt1",
+      "newText": "pinkha-w1-original-history-signatures-20261128-attempt2"
+    }
+  ],
+  "wholeForwardExact": true,
+  "wholeInverseExact": true,
+  "changes": [
+    "Fix one duplicated hex digit in public RFC8032 Ed25519 test1 signature against the primary RFC.",
+    "Use a new absent attempt2 output path; preserve actual failed attempt1 and its notification."
+  ],
+  "unchanged": [
+    "All original315 row/CID matching and161 signature verification assertions.",
+    "All nine public original-source joins,13 immutable input comparisons and metadata gates.",
+    "All memory, time, resource, nofollow/noatime and output constraints.",
+    "All declared negative controls and pure bounded wire decoder."
+  ],
+  "actualFirstJob": "job_38733ab6df03",
+  "firstFailure": {
+    "type": "ValueError",
+    "message": "non-hexadecimal number found in fromhex() arg at position 129",
+    "originalCorpusVerified": false,
+    "outputsCreated": false
+  },
+  "actualSecondJob": "job_eed887755857",
+  "actualReceipt": {
+    "gitBlob": "fe0bee00e139cd0fee4675bc5b3edff186c687db",
+    "bytes": 147853,
+    "sha256": "5f47878a605e705fcb282d99b6e97a8f57e28f57467f14efbef75834d4cace03"
+  },
+  "publicRFCSource": "https://www.rfc-editor.org/rfc/rfc8032#section-7.1",
+  "scope": "This derivation is source-only. Actual verification is established separately by the unchanged full result.json and actual tool notification.",
+  "noRetestForPublication": true
+}
