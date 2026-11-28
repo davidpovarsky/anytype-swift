@@ -1,0 +1,267 @@
+{
+  "schema": "pinkha-e-native9-actual-cache-allocation-failure-v1",
+  "status": "ACTUAL_NATIVE_FAILURE_NO_NEW_QUALIFIED_TEST_EVENTS_SWIFT_NOT_RUN",
+  "execution": {
+    "jobID": "job_c40dbe18daae",
+    "ingress": "sentinel_script_run / Python3; same-PID -I/-B bootstrap",
+    "startedUTC": "2026-11-28T20:03:56.352149+00:00",
+    "completedUTC": "2026-11-28T20:05:45.207180+00:00",
+    "outerSeconds": 108.86,
+    "exitCode": 1,
+    "nativeControllerSeconds": 88.459
+  },
+  "provenance": {
+    "receipt": {
+      "gitBlob": "22f8b7bdf54f029ba3ef31748046c473e2592be8",
+      "bytes": 321992,
+      "sha256": "856fb3189a176103577c1ffb341c5e7196b4bb106e2cbbd6b2d718b320695e85"
+    },
+    "controller": {
+      "gitBlob": "236ebbcef32c07b5a81c4d19265dd768c228080a",
+      "bytes": 184363,
+      "sha256": "f4e0c02dbba932e6e1f48eb64318546ab6dcf47c590b7f2cf04b96ee1a938cc3"
+    },
+    "readiness": {
+      "gitBlob": "32209734499fb814f71b401cc0455656a2dcd309",
+      "bytes": 43972,
+      "sha256": "55c929d50a39415326b1916df3090ad61eb24f90870a3b8586e40c9422de4f99"
+    },
+    "grant": {
+      "gitBlob": "e9b7c6c1f656e86bb85c34e1329a48c0b2625e2b",
+      "bytes": 3581,
+      "sha256": "a5bb1718fa3539782b8e9c6e847ba594b82a3ded9553580b7d9259bf6f02d913"
+    }
+  },
+  "readiness": {
+    "sampleMemAvailableBytes": [
+      3269021696,
+      3321245696,
+      3415375872,
+      3413508096,
+      3413790720
+    ],
+    "thresholdBytes": 3355443200,
+    "qualifyingConsecutive": 3,
+    "dispatcherPrecheckMemAvailableBytes": 3414360064,
+    "nativeEntered": true
+  },
+  "commands": [
+    {
+      "absenceObservedAtSeconds": 41.35150786116719,
+      "argv": [
+        "/mnt/development/toolchains/go1.27.4/go/bin/go",
+        "test",
+        "-json",
+        "-count=1",
+        "-timeout=540s",
+        "-run=^(TestPinkhaAccountRunRotatesSameAppAndRejectsOldBinding|TestPinkhaAccountRunPendingRetirementCannotRepublish|TestPinkhaAccountRunSupersessionAndClosePreserveOnlyNewestPending|TestPinkhaAccountRunFailedActivationStaysRetiredUntilExplicitSuccess|TestPinkhaAccountSelectionCaptureClaimsOnlyItsOriginalInvocation|TestPinkhaAccountSelectionLateFailureRetiresOnlyItsOwnActivation|TestPinkhaAccountRunAdmittedLeaseDrainsBeforeReplacement|TestPinkhaAccountRunRejectsMalformedCancelledAndUnpublishedBindings|TestPinkhaAppLeaseExcludesStopAndReleasesOnce|TestPinkhaAppLeaseRejectsCancelledContextWithoutLock|TestService_AccountSelect|TestService_AccountStop|TestService_AccountStopRemoveData|TestStartFailure)$",
+        "-vet=off",
+        "-mod=readonly",
+        "-p",
+        "1",
+        "-tags=",
+        "-overlay=/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/runtime-attempt9/source-overlay.json",
+        "-exec=/usr/bin/python3.12 -B /mnt/development/projects/evidence/pinkha-e-mock-dependency-20261127/empty-kv-prepared1/go_unit_exec.py",
+        "./core/application"
+      ],
+      "cleanupErrors": [],
+      "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt2/source/heart",
+      "exitCode": -15,
+      "forcedCleanup": true,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalError": {
+        "message": "shared reproducible Go cache growth allocation cap",
+        "type": "RuntimeError"
+      },
+      "pgid": 1828415,
+      "pid": 1828415,
+      "processGroupAbsent": true,
+      "seconds": 41.35150982066989,
+      "signals": [
+        15
+      ],
+      "stopReason": "shared reproducible Go cache growth allocation cap",
+      "unreapedLeaderDuringGroupCleanup": true
+    }
+  ],
+  "phaseResources": {
+    "unit-application": {
+      "activeCompilerTemporaryDeletion": false,
+      "buildBeforeBytes": 8192,
+      "buildCapBytes": 838860800,
+      "buildLastObservedBytes": 63782912,
+      "buildPeakBytes": 63782912,
+      "cacheGrowthCapBytesFromFreshBaseline": 67108864,
+      "cacheHitAssumed": false,
+      "evidenceBeforeBytes": 831488,
+      "evidenceLastObservedBytes": 843776,
+      "evidencePeakBytes": 843776,
+      "normalClosureObserved": false,
+      "ownedCommandsRecorded": 1,
+      "sharedCacheGrowthBeforeBytes": 0,
+      "sharedCacheGrowthLastObservedBytes": 78188544,
+      "sharedCacheGrowthPeakBytes": 78188544
+    }
+  },
+  "actualTestEventEvidence": {
+    "current": {},
+    "temporaryUnitExecutions": {},
+    "newBinaries": {},
+    "newRunEventsObserved": 0,
+    "newPassEventsObserved": 0,
+    "noTestOrNative117PassClaim": true,
+    "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "retainedEvents": {
+      "unit-anystorage": {
+        "passCount": 16,
+        "runCount": 16,
+        "failures": 0,
+        "skips": 0
+      },
+      "unit-torahops": {
+        "passCount": 4,
+        "runCount": 4,
+        "failures": 0,
+        "skips": 0
+      }
+    },
+    "retainedEventsReplayed": false,
+    "fullTarget": {
+      "new": 97,
+      "retained": 20,
+      "total": 117
+    }
+  },
+  "cache": {
+    "path": "/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127",
+    "owner": [
+      2064,
+      168240,
+      16832,
+      0,
+      0
+    ],
+    "sharedMutableOrigin": true,
+    "freshAllocatedBaselineBytes": 2351104,
+    "strictGrowthCapBytes": 67108864,
+    "commandLastAndPeakGrowthBytes": 78188544,
+    "aggregateSampledGrowthPeakBytes": 78200832,
+    "derivedSampledPeakAllocatedBytes": 80551936,
+    "derivedPeakIsFinalCacheCensus": false,
+    "newEntryCountAndNames": "NOT_RECORDED_BY_ORIGINAL_RUNNER",
+    "completeBeforeAfterEntryInventory": false,
+    "noWarmCacheCorrectnessOrHitClaim": true
+  },
+  "resources": {
+    "policy": {
+      "additionalCacheCapChangeFromSeventhBytes": -469762048,
+      "buildCapChangeFromSeventhBytes": 33554432,
+      "cacheHitOrSufficiencyAssumed": false,
+      "controllerSeconds": 2400,
+      "developmentAdmissionBytes": 1577058304,
+      "developmentLiveFloorBytes": 536870912,
+      "finalVerificationSeconds": 90,
+      "freshCacheBaselineRequired": true,
+      "minimumAdmissionMemAvailableBytes": 3221225472,
+      "observedSeventhCacheGrowthBytes": 503439360,
+      "observedSeventhFailedBuildPeakBytes": 807120305,
+      "ownedBuildCapBytes": 838860800,
+      "ownedEvidenceCapBytes": 134217728,
+      "rootAdmissionBytes": 2281701376,
+      "rootLiveFloorBytes": 2147483648,
+      "sharedCacheGrowthCapBytes": 67108864
+    },
+    "initialOutputMemAvailableBytes": 3410763776,
+    "admissionMemAvailableBytes": 4038979584,
+    "minimumObservedMemAvailableBytes": 3256688640,
+    "sampledBuildPeakBytes": 63782912,
+    "sampledEvidencePeakBytes": 847872,
+    "initialOutputAdmission": {
+      "/": 3776962560,
+      "/mnt/development": 7641755648
+    },
+    "minimumFreeBytes": {
+      "/": 3776540672,
+      "/mnt/development": 7496503296
+    },
+    "freeAfter": {
+      "/": 3776540672,
+      "/mnt/development": 7496503296
+    }
+  },
+  "closure": {
+    "allOwnedGroupsPositivelyAbsent": true,
+    "forcedCleanup": true,
+    "signal": 15,
+    "cleanupErrors": [],
+    "inputAdmissionRows": 423,
+    "finalAuditFlags": {
+      "historicalBinaryCustodyInputsUnchanged": "ABSENT",
+      "allRecordedInputsUnchanged": "ABSENT",
+      "buildCacheOwnerUnchanged": "ABSENT",
+      "completeAdmittedPublicModuleUnchanged": "ABSENT",
+      "completeOriginalProducerSourceUnchanged": "ABSENT",
+      "completePreviousProducerSourceUnchanged": "ABSENT",
+      "completeClipboardProducerSourceUnchanged": "ABSENT",
+      "completeNativeSourceUnchanged": "ABSENT",
+      "completeEffectiveOverlaySourceUnchanged": "ABSENT",
+      "secretLogScanPassed": "ABSENT"
+    },
+    "reason": "The final historical-custody callback invokes the same resource guard before input-after verification; its cache-cap refusal prevents those completion flags. Their absence is not success or proof of mutation.",
+    "errors": [
+      {
+        "message": "shared reproducible Go cache growth allocation cap",
+        "type": "RuntimeError"
+      }
+    ],
+    "completionErrors": [
+      {
+        "message": "shared reproducible Go cache growth allocation cap",
+        "type": "RuntimeError"
+      }
+    ]
+  },
+  "outputCustody": {
+    "runtimePath": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/runtime-attempt9",
+    "buildPath": "/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt9-20261127",
+    "runtime9NameConsumed": true,
+    "build9NameConsumed": true,
+    "allOriginalOutputsPreserved": true,
+    "swiftAttempt2": "NOT_RUN",
+    "nativeRetryAuthorized": false,
+    "N64CacheRelease": false
+  },
+  "receiptRecovery": {
+    "firstObserver": "Refused parent mode before reading because the actual private directory is inherited SGID2700, not assumed0700.",
+    "secondObserver": "Read exact receipt with stable NOATIME identity but returned transport was middle-truncated and invalid JSON; preserved as transport evidence only.",
+    "sliceRecovery": "Five fixed 65,536-byte slices, each emitted only after whole321992-byte/fullSHA/stableNOATIME verification. All five raw integer identity arrays matched; concatenation exactly restores856fb receipt. Raw receipt retained without JSON re-encoding.",
+    "metadataRaw": {
+      "identityRaw": "\"identity\": [2064, 1062245, 33152, 0, 1002, 1, 321992, 1795896345163688081, 1795896345164967929, 1795896345167688104]",
+      "parentRaw": "\"parentIdentity\": [2064, 1061692, 17856, 0, 1002, 4, 4096, 1795896303723487025, 1795896345167688104, 1795896345167688104]"
+    },
+    "sourceOrCacheMutation": false,
+    "processChildren": 0
+  },
+  "measuredSeams": {
+    "nativeSource": "236ebb/f4e0 whole source remains unchanged",
+    "sourceLineRanges": {
+      "cacheOrigin": "120-146",
+      "allocationCensus": "270-287",
+      "resourceObserve": "527-564",
+      "ownedCommand": "570-591",
+      "outputReservation": "629-680",
+      "cacheBaselineEnvironment": "1307-1343",
+      "historicalEnvironmentJoins": "1526,1531,1616",
+      "completionAudit": "2028-2069"
+    },
+    "currentAllocationFormula": "sum(max(st_size,st_blocks*512)) over descendants; root not included; maximum200000 entries; no cache name/hash ledger",
+    "potentialDonor": {
+      "gitBlob": "2ac43f9502d77c5c546a2a02017a7199f8ea5386",
+      "bytes": 27181,
+      "sha256": "ba6150fc516a8c5cefcf471355a99b52b019ace70fd823bcf740c11dd7e29533",
+      "scope": "Actual queue single-lower private overlay wrapper. A Native successor still requires adaptation and review; the separate db27 double-lower stack includes a retired physical queue upper."
+    },
+    "resourceFix": "Root owns source design. No new overlay/cap/cache modification or retry is implemented by this evidence record."
+  },
+  "priorFailuresPreserved": true
+}

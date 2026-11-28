@@ -1,0 +1,75 @@
+{
+  "schema": "pinkha-root-native9-readiness5-distinct-grant-v1",
+  "status": "ONE_NEW_BOUNDED_GRANT_AFTER_FRESH_POSITIVE_MEMORY_OBSERVATION",
+  "source": {
+    "gitBlob": "32209734499fb814f71b401cc0455656a2dcd309",
+    "bytes": 43972,
+    "sha256": "55c929d50a39415326b1916df3090ad61eb24f90870a3b8586e40c9422de4f99"
+  },
+  "sourceUnchanged": true,
+  "previousSourceReview": {
+    "root": "cdfc194c4aeeb8875431f4bb989fd74cc6dfd25e",
+    "N": "aa6b7334037aa23194807950e293d47998b0dd51"
+  },
+  "previousConsumedGrant": "cdfc194c4aeeb8875431f4bb989fd74cc6dfd25e",
+  "previousActual": {
+    "job": "job_1fd754b0c46c",
+    "publication": "9738bea472c36a9e9c704465d2dfdef9e89c072d",
+    "tool": "15d7ecef2bbf851bfee6c396a61101ea02ec7823",
+    "stdout": "96966f1fc6efa8b55c0cfefeb72c4b22532386e5",
+    "terminal": "a7480155b5352dfa1468d720f2e4340515ebea9f",
+    "rootWholeReadbackAnd122RowJoin": true,
+    "samples": 120,
+    "onlyQualifyingSample": 22,
+    "dispatcherInvocationCount": 0,
+    "noRuntimeBuildCacheOutput": true,
+    "remainsFailure": true
+  },
+  "newObservation": {
+    "gitBlob": "7a4f9691734b7616484c9a4a3d00db72e3e13012",
+    "bytes": 12540,
+    "sha256": "6ddc708f142362653c80b2648b3393b6fc8324330bf7f39779ff99f96822830a",
+    "observedUTC": "2026-11-28T20:00:39Z",
+    "MemAvailableBefore": 3431301120,
+    "MemAvailableAfter": 3431301120,
+    "required": 3355443200,
+    "positiveObservationalHeadroom": 75857920,
+    "qualification": "A new positive instantaneous observation only, not future admission or three consecutive samples. No process ownership or permission to stop is inferred.",
+    "readOnly": true,
+    "processSignals": 0,
+    "serviceChanges": 0
+  },
+  "reason": "The previous fixed window ended with zero dispatcher entry. A later independent finite host observation is above the unchanged immediate reserve. Permit one separate fixed window to re-admit the same reviewed source under its unchanged three-sample policy; no automatic restart loop and no threshold reduction.",
+  "grant": {
+    "owner": "E cutover agent",
+    "invocations": 1,
+    "tool": "sentinel_script_run",
+    "hostID": "host_299cf75f6b338ecd",
+    "linkID": "link_6b037fa8537081919acb0c7a2cb11e3e",
+    "interpreter": "python3",
+    "filename": "native9_readiness_dispatch5.py",
+    "cwd": "/mnt/development/projects",
+    "args": [],
+    "background": true,
+    "timeout": 3160,
+    "cleanup": true,
+    "notify_telegram": false,
+    "exactContent": {
+      "gitBlob": "32209734499fb814f71b401cc0455656a2dcd309",
+      "bytes": 43972,
+      "sha256": "55c929d50a39415326b1916df3090ad61eb24f90870a3b8586e40c9422de4f99"
+    },
+    "preconditions": "Root/C/N no active Oracle job; no concurrent compiler or cache writer. E exclusively owns readiness and any subsequently admitted original native lifecycle.",
+    "entryPolicy": "Same322097 code, same600seconds/120samples/threeconsecutive3355443200; one a912 entrymaximum. On any failure no automatic restart.",
+    "cache": "Exclusive T2 cache ownership for this admitted original native lifecycle only.",
+    "success": "After terminal closure independently recover complete native receipt and per-command/group evidence. Swift23/N64/C16/Apple require their own actual prerequisite admissions.",
+    "preservePreviousFailure": "Retain the complete120sample failure and this distinct new observational basis alongside the unchanged executed source.",
+    "noOtherRelease": true
+  },
+  "effects": {
+    "sourceEdits": 0,
+    "resourceGatesChanged": 0,
+    "foreignProcessOrServiceAction": 0,
+    "acceptedTestsRerun": 0
+  }
+}
