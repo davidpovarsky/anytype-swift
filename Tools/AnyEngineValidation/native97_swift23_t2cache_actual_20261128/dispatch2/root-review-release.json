@@ -1,0 +1,37 @@
+{
+  "schema": "pinkha-root-native9-dispatch2-source-release-v1",
+  "status": "PASS_SOURCE_REVIEW_ONE_CONDITIONAL_DISPATCH_RELEASE",
+  "dispatcher": {
+    "gitBlob": "e8533b2f786ff3ec10612ee1bf6821966d76db1a",
+    "bytes": 8916,
+    "sha256": "e703adee3921e0d6da7f50b3484d6d84c37560c2badd45d99aff978afe0572f9"
+  },
+  "plan": {
+    "gitBlob": "795d75c141326b85168646e0e3a44f08abf8d8b2",
+    "bytes": 7173,
+    "sha256": "44efdcb546d2a216f9c605e781077cb6bc577dc70d681ab52f5e59fda0f777fe"
+  },
+  "reviewer": "W1 root",
+  "review": [
+    "Whole dispatcher and source plan independently read and hashed. The original terminal258B and full job768B embedded strings independently reproduce exact original hashes.",
+    "The original invocation is a preserved zero-output native-gate FAIL, not a completed cohort. Fresh physical-parent/lstat absence of all four runtime/build outputs is independently required; a stale status alone cannot permit output-name reuse.",
+    "Exact source184363B/f4e0 is read with NOFOLLOW/NOATIME and full before/after metadata. Root-owned0600 regular single-link source and exact T2 five-field owner remain required.",
+    "Original strict root/development admission thresholds remain unchanged. A final bounded MemAvailable read immediately before same-process exec must satisfy original3GiB plus an extra128MiB dispatcher reserve.",
+    "There is one fixed argv, one target compile/exec, no retry loop, no subprocess, no target import or namespace creation in the dispatcher. Failure before exec emits a separate observation and exits.",
+    "The flushed PRECHECK status is expressly pending native result and cannot qualify Native117 or release cache ownership. The unchanged f4e runner still owns all real full-source/custody/native/resource/final-closure checks.",
+    "Root and N/C are temporarily holding new Oracle source jobs to narrow this admission window; no unrelated service stop or memory/evidence deletion is authorized."
+  ],
+  "release": {
+    "owner": "W1 E",
+    "count": 1,
+    "originalNativeControllerUnchanged": true,
+    "root": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/runtime-attempt9",
+    "outerSeconds": 2550,
+    "retryOnFailure": false,
+    "swift23OnlyIfNative117FullyQualified": true,
+    "swiftRoot": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/swift-attempt2",
+    "n64OrCacheRelease": false,
+    "apple": false
+  },
+  "runtimePerformedByReview": false
+}

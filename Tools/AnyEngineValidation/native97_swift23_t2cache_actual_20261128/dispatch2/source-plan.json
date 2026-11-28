@@ -1,0 +1,117 @@
+{
+  "schema": "pinkha-e-native9-separate-dispatch2-source-plan-v1",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "source": {
+    "gitBlob": "e8533b2f786ff3ec10612ee1bf6821966d76db1a",
+    "bytes": 8916,
+    "sha256": "e703adee3921e0d6da7f50b3484d6d84c37560c2badd45d99aff978afe0572f9"
+  },
+  "unchangedNativeSource": {
+    "gitBlob": "236ebbcef32c07b5a81c4d19265dd768c228080a",
+    "bytes": 184363,
+    "sha256": "f4e0c02dbba932e6e1f48eb64318546ab6dcf47c590b7f2cf04b96ee1a938cc3",
+    "installed": "/mnt/development/projects/evidence/pinkha-e-native97-t2cache-preparation-20261128-attempt1/qualify_native97.py"
+  },
+  "unchangedSwiftSource": {
+    "gitBlob": "c836734d6126c2414aa081b644899ddfcb5db7d6",
+    "bytes": 108780,
+    "sha256": "6e3a2d2c55cf3476c594401e2591a5ed0022e6c523d72e73da1fe644eab22d31",
+    "executed": false
+  },
+  "prior": {
+    "job": "job_4e81a5045987",
+    "terminal": {
+      "raw": "{\"status\": \"FAIL\", \"receipt\": null, \"errors\": [{\"type\": \"RuntimeError\", \"message\": \"unchanged memory admission before output creation\"}], \"completionErrors\": [], \"ownedOutputCreated\": false, \"ownedBuildCreated\": false, \"allOwnedGroupsPositivelyAbsent\": true}",
+      "bytes": 258,
+      "sha256": "2a0db371de2a9ea162e5af77f6694fe3c221cd22b4c0346d88bff198b8faa948",
+      "gitBlob": "603e4f644869d5dc5fff0cde3c56203dff2596f6",
+      "wholeReadback": true
+    },
+    "tool": {
+      "raw": "{\"ok\":true,\"job\":{\"id\":\"job_4e81a5045987\",\"type\":\"job_result\",\"source\":\"exec@host_299cf75f6b338ecd\",\"severity\":\"warning\",\"tool\":\"exec\",\"host\":\"host_299cf75f6b338ecd\",\"status\":\"failed\",\"exit_code\":1,\"created_at\":1795891377.1607294,\"started_at\":\"2026-11-28T18:42:57.260337+00:00\",\"finished_at\":\"2026-11-28T18:42:57.380089+00:00\",\"duration_s\":0.12,\"error\":null,\"output_truncated\":false,\"timeout_s\":2550,\"read\":false,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"{\\\"status\\\": \\\"FAIL\\\", \\\"receipt\\\": null, \\\"errors\\\": [{\\\"type\\\": \\\"RuntimeError\\\", \\\"message\\\": \\\"unchanged memory admission before output creation\\\"}], \\\"completionErrors\\\": [], \\\"ownedOutputCreated\\\": false, \\\"ownedBuildCreated\\\": false, \\\"allOwnedGroupsPositivelyAbsent\\\": true}\"}}",
+      "bytes": 768,
+      "sha256": "b3add96848265fa7a3a506dbdac4e1f7012e36668607f359423ad0cbf3a2a31b",
+      "gitBlob": "be43d66dcc6568c4fe3ffef6463bf03110382d71",
+      "wholeReadback": true
+    },
+    "dispatcher": {
+      "gitBlob": "75da925c1aed8a45ccd0e41b4d64a570f7d27f42",
+      "sha256": "d0b8dc31ce938cda4142a2df02d3639175a61711741c73d342318f4c423b89c9"
+    }
+  },
+  "preparation": {
+    "sourceOnlyActualGit": "2f1a18709f840aa97198bced1d0851c54c6a21c2",
+    "sourcePreparationGit": "321e15a93ad95466a285e2a9a1b2574883389e83",
+    "priorFreshPreflightGit": "cb79c434d9274cf0a5a8f5d01fa3cde188cd2d58",
+    "noReuseOfEarlierResourcePass": true
+  },
+  "dispatchPolicy": {
+    "sameProcess": true,
+    "newChildCreatedByDispatcher": false,
+    "sourceRead": "184,363 exact whole bytes via O_NOFOLLOW | O_NOATIME; exact regular root-owned 0600 single-link source, complete before/after metadata including nanoseconds",
+    "paths": [
+      "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/runtime-attempt9",
+      "/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt9-20261127",
+      "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/swift-attempt2",
+      "/mnt/development/projects/caches/pinkha-e-final-engine-swift-attempt2-20261127"
+    ],
+    "absence": "Each exact path lstat must raise FileNotFoundError; every physical parent must be a real directory. Any existing path or other error refuses. Prior zero-output terminal alone does not establish current absence.",
+    "cache": {
+      "path": "/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127",
+      "owner": [
+        2064,
+        168240,
+        16832,
+        0,
+        0
+      ],
+      "metadataOnly": true,
+      "notRestoredHistoricalECache": true
+    },
+    "resources": {
+      "rootStrictlyAboveBytes": 2281701376,
+      "developmentStrictlyAboveBytes": 1577058304,
+      "originalInitialMemoryAtLeastBytes": 3221225472,
+      "additionalImmediateMemoryReserveBytes": 134217728,
+      "combinedMemoryAtLeastBytes": 3355443200
+    },
+    "ordering": "Exact prior failure hashes/schema, installed source, cache owner, absent paths and disk floors precede final bounded /proc/meminfo read; reserve pass immediately precedes a small flushed precheck JSON and the same unchanged compile/exec line. No separate permission/tool wait or target import intervenes.",
+    "bounds": "Finite one-source read and named metadata only, /proc/meminfo at most 16,385 bytes with 16 KiB ceiling; refusal if pre-entry elapsed >=10s. This elapsed check is not a per-system-call hard timeout; outer unchanged 2550s governs the whole future native job.",
+    "noRetryLoop": true,
+    "noNamesCreatedByDispatcher": true,
+    "noControllerMutation": true,
+    "argv": [
+      "/mnt/development/projects/evidence/pinkha-e-native97-t2cache-preparation-20261128-attempt1/qualify_native97.py",
+      "--root",
+      "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/runtime-attempt9",
+      "--source-receipt",
+      "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt4/receipt.json",
+      "--source-receipt-sha",
+      "e876995e703a76c7efa64da988f589e5403fd5d8d9f8ea025f54ceda42235b7a",
+      "--module-receipt-sha",
+      "2b27161c3da95b8a03cd7c77232eeb8504ffde1c2e3c131c39b866baf2a9cc20",
+      "--historical-custody-sha",
+      "3fc3a93c7bcb799b11618f77af13c5c56d81c7f74a04afc67f208bda02c84f38",
+      "--source-completion-sha",
+      "7dabe2c823d4c5f07884ff84dc98b5cb86c6b22f239369d3867e24b22073309c"
+    ],
+    "outerSeconds": 2550,
+    "failure": "One source/gate refusal emits distinct dispatch2 FAIL without target execution. Once entered, original native runner owns all checks/effects/receipts and its original result is retained without wrapper promotion.",
+    "successMeaning": "PASS_DISPATCH2_PRECHECK_NATIVE_RESULT_PENDING is only a pre-entry observation; it is never Native117 qualification or Swift/N cache release.",
+    "futureGrant": "Root source review then one new explicit dispatch release required; historical dispatch1 grant is consumed."
+  },
+  "derivationChecks": {
+    "sameExactArgvLine": true,
+    "sameSourceSHA": true,
+    "priorTerminalExact": true,
+    "priorToolExact": true,
+    "sameFourAbsentPaths": true,
+    "noRetryLoop": true,
+    "targetExecOnlyOnce": true
+  },
+  "limitations": [
+    "No dispatcher AST/target import/compiler/test/native execution has occurred at this source checkpoint.",
+    "A 128 MiB reserve reduces the observed temporal gap but cannot guarantee future memory availability; unchanged native admission remains authoritative and may refuse again.",
+    "All original full source/custody/generation/selection/strict resource caps and final group/audit gates remain inside unchanged f4e0/6e3a. No accepted cohort replay or automatic retry."
+  ]
+}

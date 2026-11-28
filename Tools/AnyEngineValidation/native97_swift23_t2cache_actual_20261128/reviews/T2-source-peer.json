@@ -1,0 +1,203 @@
+{
+  "schema": "pinkha-e-t2-cache-native97-swift23-source-peer-v1",
+  "status": "SOURCE_CLEAR_NOT_INSTALLED_PARSED_OR_EXECUTED_BY_THIS_REVIEW",
+  "reviewer": "E / cutover",
+  "inputs": {
+    "native": {
+      "gitBlob": "236ebbcef32c07b5a81c4d19265dd768c228080a",
+      "bytes": 184363,
+      "sha256": "f4e0c02dbba932e6e1f48eb64318546ab6dcf47c590b7f2cf04b96ee1a938cc3"
+    },
+    "swift": {
+      "gitBlob": "c836734d6126c2414aa081b644899ddfcb5db7d6",
+      "bytes": 108780,
+      "sha256": "6e3a2d2c55cf3476c594401e2591a5ed0022e6c523d72e73da1fe644eab22d31"
+    },
+    "derivation": {
+      "gitBlob": "d8bab38c31c913ce202de6382bd47988e6c53ba8",
+      "bytes": 17812,
+      "sha256": "49614a8841d54a3e8cfb16419b7aabdff7501c2e7b8c72dfa924667ba7f1eb2a"
+    },
+    "nativeBefore": {
+      "gitBlob": "c5b1e220755177a283012b16753eb27c41765f41",
+      "bytes": 182019,
+      "sha256": "deb9a931e5dc8548d01faa599e0e7094ccf47492cea463efc6fc191bf208de78"
+    },
+    "swiftBefore": {
+      "gitBlob": "931c8383dc409e33cda36e3251c6ce1abc06cb1e",
+      "bytes": 107878,
+      "sha256": "37c35db62539362c5043d89afbcbdd473b2c231570a80aa4c8ba5b144ca4df8a"
+    }
+  },
+  "exactInverse": {
+    "sourceOnly": true,
+    "checks": [
+      {
+        "name": "native97",
+        "edits": 17,
+        "forwardExact": true,
+        "inverseExact": true,
+        "before": {
+          "bytes": 182019,
+          "sha256": "deb9a931e5dc8548d01faa599e0e7094ccf47492cea463efc6fc191bf208de78"
+        },
+        "after": {
+          "bytes": 184363,
+          "sha256": "f4e0c02dbba932e6e1f48eb64318546ab6dcf47c590b7f2cf04b96ee1a938cc3"
+        },
+        "counts": [
+          {
+            "label": "explicit-new-cache-origin-doc",
+            "occurrences": 1
+          },
+          {
+            "label": "new-cache-path-and-explicit-origin-constants",
+            "occurrences": 1
+          },
+          {
+            "label": "strict-current-cache-owner",
+            "occurrences": 1
+          },
+          {
+            "label": "fresh-native-output9",
+            "occurrences": 1
+          },
+          {
+            "label": "cache-owner-checked-at-every-resource-observation",
+            "occurrences": 1
+          },
+          {
+            "label": "cache-origin-admitted-before-output",
+            "occurrences": 1
+          },
+          {
+            "label": "fresh-baseline-on-explicit-origin",
+            "occurrences": 1
+          },
+          {
+            "label": "current-environment-explicit-cache-override",
+            "occurrences": 1
+          },
+          {
+            "label": "environment-claim-exact-scope",
+            "occurrences": 1
+          },
+          {
+            "label": "preserve-actual-historical-cache-metadata",
+            "occurrences": 1
+          },
+          {
+            "label": "fifth-overlay-exact-cache-override",
+            "occurrences": 1
+          },
+          {
+            "label": "sixth-overlay-exact-cache-override",
+            "occurrences": 1
+          },
+          {
+            "label": "fifth-environment-claim",
+            "occurrences": 1
+          },
+          {
+            "label": "sixth-environment-claim",
+            "occurrences": 1
+          },
+          {
+            "label": "seventh-overlay-exact-cache-override",
+            "occurrences": 1
+          },
+          {
+            "label": "seventh-environment-claim",
+            "occurrences": 1
+          },
+          {
+            "label": "final-cache-owner-positive-check",
+            "occurrences": 1
+          }
+        ]
+      },
+      {
+        "name": "swift23",
+        "edits": 12,
+        "forwardExact": true,
+        "inverseExact": true,
+        "before": {
+          "bytes": 107878,
+          "sha256": "37c35db62539362c5043d89afbcbdd473b2c231570a80aa4c8ba5b144ca4df8a"
+        },
+        "after": {
+          "bytes": 108780,
+          "sha256": "6e3a2d2c55cf3476c594401e2591a5ed0022e6c523d72e73da1fe644eab22d31"
+        },
+        "counts": [
+          {
+            "label": "swift-cache-successor-doc",
+            "occurrences": 1
+          },
+          {
+            "label": "exact-native-successor-source-pin",
+            "occurrences": 1
+          },
+          {
+            "label": "exact-native-successor-source-location",
+            "occurrences": 1
+          },
+          {
+            "label": "fresh-swift-output2",
+            "occurrences": 1
+          },
+          {
+            "label": "fresh-native-receipt9",
+            "occurrences": 1
+          },
+          {
+            "label": "verify-native-cache-origin-without-rewriting-historical-metadata",
+            "occurrences": 1
+          },
+          {
+            "label": "first-exact-native-build9",
+            "occurrences": 1
+          },
+          {
+            "label": "verify-seventh-new-cache-override",
+            "occurrences": 1
+          },
+          {
+            "label": "seventh-swift-environment-claim",
+            "occurrences": 1
+          },
+          {
+            "label": "second-exact-native-build9",
+            "occurrences": 1
+          },
+          {
+            "label": "verify-fifth-new-cache-override",
+            "occurrences": 1
+          },
+          {
+            "label": "fifth-swift-environment-claim",
+            "occurrences": 1
+          }
+        ]
+      }
+    ]
+  },
+  "findings": [
+    "All 17 native and 12 Swift literal splices independently apply exactly once and reverse the complete successors to the exact deb9 and 37c whole bodies. No undeclared source change remains.",
+    "Native runtime-attempt9 derives its own runtime9 build directory. Swift-attempt2 derives its own build2 directory and consumes only the actual runtime9 receipt and exact f4e0 controller. The absent original E cache and old output namespaces are not created or rewritten.",
+    "The selected T2 cache is explicitly a different shared mutable origin. The new physical owner tuple is checked before output creation, again before its fresh allocation baseline, at every resource observation and during final input verification.",
+    "Current command environment and overlay environment explicitly use the selected T2 GOCACHE. Historical goToolchain.actualEnvironment remains the original metadata observation with the old GOCACHE. All retained producer comparisons permit exactly this declared cache override and existing new output paths.",
+    "Swift joins the exact new cache origin, native owner-unchanged flag, current environment and separate original metadata. It does not relabel historical cache observations as current executions.",
+    "All original Go source manifests, module/toolchain/custody checks, selected command arguments and exact event/account ownership remain unchanged. The unchanged selector excludes torahops and anystorage: 97 new events and 20 separately retained events constitute 117 aggregate obligations.",
+    "All original resource bounds remain unchanged, including strict native build <800 MiB, evidence <128 MiB, fresh cache growth <64 MiB and initial MemAvailable >=3 GiB. No cache hit or sufficiency is assumed.",
+    "The existing owned-process, interrupt, setup, full final source audit and receipt-finalization bodies remain applicable. A cache identity failure cannot qualify a PASS receipt."
+  ],
+  "currentLimitations": {
+    "actualPhysicalObservation": "Root's recorded bounded 18:26:52 observation is retained in the source derivation; E has not repeated that observation in this review.",
+    "currentResourceGrant": false,
+    "installationAuthorization": "Root separately authorized exact source-only installation and AST parsing into the two absent preparation directories after this peer.",
+    "nativeExecution": "Requires separate Root release and the original fresh gates; this note is not a launch or a release.",
+    "swiftExecution": "Requires genuine qualified Native117 runtime9 evidence plus separate prescribed continuation admission.",
+    "native64ReleaseConsumer": "Must explicitly advance to the new controller/path/origin/receipt contract and retain strict cache growth <64 MiB; old3510 is not promoted."
+  }
+}
