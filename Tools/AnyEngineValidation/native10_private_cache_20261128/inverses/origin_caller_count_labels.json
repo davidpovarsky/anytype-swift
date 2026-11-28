@@ -1,0 +1,35 @@
+{
+  "schema": "pinkha-fixed-origin-caller-count-label-correction-v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "finding": "The prior initial counts were declarations made before launch. They must not appear to be actual child creation observations on pre-launch failures.",
+  "before": {
+    "gitBlob": "db5c498dd933d1d081ca72f0ee32ce465309d165",
+    "bytes": 15492,
+    "sha256": "0539ae632251ddb055cec309720da9e9739ee269ff64de1093c7ebf4b3fe9efd"
+  },
+  "after": {
+    "gitBlob": "55e590f87c664cade34a0943f1d13e09419cace1",
+    "bytes": 15597,
+    "sha256": "7255a947c162274f9bd730fd5b5b672eeff90bcd09d6144caa419dbd633083a6"
+  },
+  "literalEdits": [
+    {
+      "label": "declarations are not creation observations",
+      "before": "\"ownedOutputCreated\":False,\"ownedGroupCommands\":1,\"byteAdmissionChildren\":1,\"goInvocations\":0,",
+      "after": "\"ownedOutputCreated\":False,\"declaredOwnedGroupCommands\":1,\"declaredByteAdmissionChildren\":1,\"goInvocations\":0,"
+    },
+    {
+      "label": "actual counts only after full child join",
+      "before": "             log_result[\"childResult\"] == artifacts[\"child-result.json\"],\"exact retained pipe artifact identities\")\n        need(origin.get(\"schema\")",
+      "after": "             log_result[\"childResult\"] == artifacts[\"child-result.json\"],\"exact retained pipe artifact identities\")\n        outcome.update(actualOwnedGroupCommands=len(rows),actualByteAdmissionChildren=1)\n        need(origin.get(\"schema\")"
+    }
+  ],
+  "wholeForwardAndReverseExact": true,
+  "allPriorPredicatesCapsProcessAndIOLogicUnchanged": true,
+  "actualCounts": "Recorded only after the normal f9 group, child PID/group/argv/exit/EOF/source and exact retained pipe artifact joins have all passed. A later origin-body refusal retains those truthful counts; a pre-launch failure has only declared counts.",
+  "wrapperUnchanged": {
+    "gitBlob": "3cfd9822be783aa1391af6cf9e60bcffbdcfca97",
+    "bytes": 16777,
+    "sha256": "e6938b1ce2eff9359348dcfebab272520b376c2ea7123d9db41d33c29309efcf"
+  }
+}

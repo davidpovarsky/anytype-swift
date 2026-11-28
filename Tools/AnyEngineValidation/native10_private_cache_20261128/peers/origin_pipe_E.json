@@ -1,0 +1,119 @@
+{
+  "boundedValues": {
+    "childASBytes": 268435456,
+    "childCPUHardSeconds": 45,
+    "childCPUSoftSeconds": 40,
+    "childCoreBytes": 0,
+    "childProcesses": 1,
+    "childRegularFileWriteBytes": 0,
+    "childResultBytes": 32768,
+    "childSessionCreation": false,
+    "libraryWallSeconds": 45,
+    "outerF9TimeoutSeconds": 50,
+    "parentFailureRetentionSeconds": 85,
+    "parentObservationSeconds": 60,
+    "stderrBytes": 8192,
+    "stdoutBytes": 32768,
+    "wrapperCleanupEachSignalSeconds": 2,
+    "wrapperObservationSeconds": 48
+  },
+  "execution": {
+    "cacheRead": false,
+    "cacheWritten": false,
+    "compiler": false,
+    "imported": false,
+    "native": false,
+    "parsed": false,
+    "run": false,
+    "sourceInstalled": false
+  },
+  "findings": [
+    {
+      "area": "Launch and exact ownership",
+      "conclusion": "Wrapper requires PID=PGID=SID at fixed -I/-B entry. TERM/INT/ALRM are masked around Popen and its assigned handle; only then restored. The child uses start_new_session=False, stdin=/dev/null, close_fds=True and two fresh pipes. Before observation it joins actual PPID, PGID and SID to the wrapper. It never claims creation before the handle exists."
+    },
+    {
+      "area": "Pipe and result completeness",
+      "conclusion": "Both descriptors are nonblocking and selector reads are4096 bytes. Retained stdout<=32768 and stderr<=8192; observed counts are independent, and overflow fails rather than discarding excess into a success. EOF closes/unregisters each stream. Normal success requires both EOFs, exact exit0 and empty stderr, then closed JSON schema/status plus final original input identities. Parent independently joins exact retained stdout/stderr lengths, digests and completeness flags."
+    },
+    {
+      "area": "Unreaped-child and cleanup sequence",
+      "conclusion": "Normal and cleanup exit observations use waitid(P_PID,WEXITED|WNOHANG|WNOWAIT), not a reaping poll. Exact wait4 supplies the terminal status/rusage and sets Popen.returncode. No later signal is sent after childReaped. Failure cleanup checks the still-owned child before TERM, waits up to2s, then KILL/up to2s. ChildProcessError or unresolved exit is a failure; it does not authorize signalling a reused ID. The outer unchanged f9 retains group/session cleanup, residual census and positive absence."
+    },
+    {
+      "area": "Original owner interface",
+      "conclusion": "Current caller invokes unchanged f9.run(folder,argv,cwd,env,50,observe,save,digest,rows). It requires exactly one original row, normal exit0, positive processGroupAbsent, no forcedCleanup/signals/cleanupErrors/stopReason/retentionError and unreapedLeaderDuringGroupCleanup=true. Wrapper and nested-child identifiers must match that exact leader/group, original started/result/log records and fixed argv. E has not replaced Root's full caller qualification."
+    },
+    {
+      "area": "Source-byte launch",
+      "conclusion": "The exact1275-byte loader admits only the fixed wrapper or library path, exact declared bytes/SHA, private regular single-linked source and all ten before/after fields. It opens with O_NOFOLLOW/O_NOATIME/O_CLOEXEC, closes in finally before compile, restores original __file__/argv semantics and executes within the same selected interpreter. -I/-B and zero optimization prevent environment-driven code/bytecode variation. Source pinning is not an installed compiler qualification."
+    },
+    {
+      "area": "Fixed input descriptors",
+      "conclusion": "The main wrapper walks fixed parent components with directory NOFOLLOW/NOATIME descriptors, hashes each bounded file to EOF and compares both open descriptor and pathname identities. check_records requires every retained field unchanged. Exact current Python executable is also whole-read/hash captured. Neither E nor this source review supplies a new current physical identity or inferred allowed atime transition."
+    },
+    {
+      "area": "Resource/time boundary",
+      "conclusion": "Child limits are AS256MiB, CPU40/45s, CORE0 and FSIZE0, with original library45s. Wrapper observation has48s real timer and monotonic tick. On exit it cancels that timer, cleans the owned child and retains bounded artifacts; this final retention is time-bounded by outer f9/caller, not a claimed additional wrapper alarm. Caller50s f9/60s normal observation/85s failure retention remain distinct. A delayed or incomplete wrapper cannot become accepted merely by writing a provisional PASS artifact."
+    },
+    {
+      "area": "Persistence and failures",
+      "conclusion": "Closed output names use exclusive0600 creation, file/parent fsync and complete byte readback. Captured child stdout is retained verbatim, not reconstructed JSON. Normal result still requires outer caller qualified stdout and normal result. Signal, cleanup, source mismatch, JSON/cap/EOF or retention failures remain unsuccessful; partial artifacts are not overwritten/deleted. The wrapper does not prove the parent’s total allocation/resource admission by itself."
+    }
+  ],
+  "inputs": {
+    "caller": {
+      "bytes": 15597,
+      "gitBlob": "55e590f87c664cade34a0943f1d13e09419cace1",
+      "sha256": "7255a947c162274f9bd730fd5b5b672eeff90bcd09d6144caa419dbd633083a6"
+    },
+    "contract": {
+      "bytes": 12194,
+      "gitBlob": "f775c7fe01e9632b1fce8c1ee25084be66a78e4d",
+      "sha256": "320f8653155aaa383f2b68058498f6bfd9dc302c1a7995ad0cb1ebb3ac7f3c42"
+    },
+    "originalProcessOwner": {
+      "bytes": 9527,
+      "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+      "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+    },
+    "sourceLoader": {
+      "bytes": 1275,
+      "sha256": "83875396fb2f5b7f45f435670ec554afa473047bdc638127186fb12262c927fb"
+    },
+    "wrapper": {
+      "bytes": 16777,
+      "gitBlob": "3cfd9822be783aa1391af6cf9e60bcffbdcfca97",
+      "sha256": "e6938b1ce2eff9359348dcfebab272520b376c2ea7123d9db41d33c29309efcf"
+    }
+  },
+  "limitations": [
+    "No E Python AST/import/execution, host read, account, cache, mount, compiler, test or native action.",
+    "No byte-admission replay or independent certification of the5742 cache files, actual6513-entry inventory,347876210 bytes or reported metadata transition observations.",
+    "No complete library algorithm/origin-policy audit is claimed by this wrapper peer; Root's library review and actual full input admission remain required.",
+    "No standalone wrapper PASS or retained artifact can authorize cache reuse or Native10; full parent result/stdout, original group closure and later workload admission are separate.",
+    "Sampled or logical limits are not unobserved allocator/RSS/IO peak guarantees. OS-level stuck IO and unresolved group closure must remain failures under the owner protocol.",
+    "The current schema/source reads use exact original bytes; this record contains no reserialized raw nanosecond evidence."
+  ],
+  "reviewer": "E cutover",
+  "schema": "pinkha-e-plain-cache-origin-pipe-scoped-peer-v1",
+  "scope": [
+    "Single fixed byte-admission child within the original f9-owned process group/session.",
+    "Bounded stdout/stderr capture, EOF and unreaped ownership, exact reaping and failure cleanup.",
+    "Fixed isolated NOATIME source loader, source descriptors and output retention boundary.",
+    "Only the caller joins necessary to establish the outer lifecycle; Root retains full caller/library/origin/resource review."
+  ],
+  "sourceJoins": {
+    "allFourWholeBytesSHA256Joined": true,
+    "callerPinsExactWrapper": true,
+    "controlsRoot": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1",
+    "loaderWholeEqualContract": true,
+    "noProcessPollWaitCommunicate": true,
+    "onlyOnePopen": true,
+    "originalF9Unchanged": true,
+    "plannedChildCountIsNotActualCountBeforeLaunch": true,
+    "scopeRoot": "/mnt/development/projects/evidence/pinkha-w1-plain-cache-origin-v2-20261128-attempt1",
+    "wrapperWholeRead": true
+  },
+  "status": "CLEAR_SCOPED_SOURCE_CHILD_PIPE_LIFETIME_NOT_EXECUTED"
+}

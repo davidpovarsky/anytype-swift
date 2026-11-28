@@ -1,0 +1,1657 @@
+{
+  "schema": "pinkha-native10-private-cache-wrapper-source-derivation-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_OR_EXECUTED",
+  "before": {
+    "gitBlob": "2ac43f9502d77c5c546a2a02017a7199f8ea5386",
+    "bytes": 27181,
+    "sha256": "ba6150fc516a8c5cefcf471355a99b52b019ace70fd823bcf740c11dd7e29533"
+  },
+  "after": {
+    "gitBlob": "462251127f628bea096ba803fce9c3694f90aa2f",
+    "bytes": 54188,
+    "sha256": "fdf32709c55237bcd8da5475ad1c8f97ad88514d579613052605bf1c4bd1dddf"
+  },
+  "lineCoordinates": "zero-based split by LF; every before/after array retains exact text and final empty line",
+  "wholeForwardExact": true,
+  "wholeInverseExact": true,
+  "editCount": 62,
+  "edits": [
+    {
+      "beforeStartLine": 1,
+      "beforeLines": [
+        "\"\"\"Mount fixed read-only dependencies and one private cache overlay, then exec."
+      ],
+      "afterStartLine": 1,
+      "afterLines": [
+        "\"\"\"One child-only private cache overlay for the fixed Native97 attempt10."
+      ]
+    },
+    {
+      "beforeStartLine": 3,
+      "beforeLines": [
+        "No process-group owner is introduced. The parent's existing f9 owner admits",
+        "all source/tool inputs, controls resource/output limits, and proves shutdown.",
+        "READY means only that the pre-exec mount boundary passed. It is not a Go build,",
+        "test, cache-content, current-account, or native acceptance result."
+      ],
+      "afterStartLine": 3,
+      "afterLines": [
+        "The parent owns source/origin qualification, resource accounting and each f9",
+        "process group. This wrapper preserves that PID, mounts only fixed read-only",
+        "inputs plus the owned overlay, durably attests the exact request, and execs Go.",
+        "READY is a pre-exec mount/identity record, never native or test acceptance."
+      ]
+    },
+    {
+      "beforeStartLine": 12,
+      "beforeLines": [],
+      "afterStartLine": 12,
+      "afterLines": [
+        "import re"
+      ]
+    },
+    {
+      "beforeStartLine": 17,
+      "beforeLines": [
+        "ROOT = \"/var/lib/pinkha-w1-files-queue-component-20261128-attempt1\"",
+        "RUNROOT = \"/run/pinkha-w1-files-queue-component-20261128-attempt1\""
+      ],
+      "afterStartLine": 18,
+      "afterLines": [
+        "BASE = \"/mnt/development/projects/evidence/pinkha-e-final-engine-20261127\"",
+        "ROOT = BASE + \"/runtime-attempt10\"",
+        "BUILD = \"/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt10-20261127\"",
+        "PREP = \"/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1\"",
+        "SELF = PREP + \"/readonly_go_cache.py\"",
+        "UNIT_SHIM = PREP + \"/go_unit_exec_cache_v2.py\""
+      ]
+    },
+    {
+      "beforeStartLine": 20,
+      "beforeLines": [
+        "LOWER = \"/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127\""
+      ],
+      "afterStartLine": 25,
+      "afterLines": [
+        "T2 = \"/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127\"",
+        "CUSTODY = \"/mnt/development/projects/evidence/pinkha-w1-generated-ram-custody-20261128-attempt2\""
+      ]
+    },
+    {
+      "beforeStartLine": 23,
+      "beforeLines": [
+        "VIEW = ROOT + \"/cache-view\"",
+        "TEMP = RUNROOT + \"/work\"",
+        "WRAPPER_NAME = \"queue_build_readonly.py\"",
+        "SELF = ROOT + \"/\" + WRAPPER_NAME"
+      ],
+      "afterStartLine": 29,
+      "afterLines": [
+        "GO_SHA = \"59c65090beeda377c09007eb8fae1c6aadf0a7b551e65ee13d461092d29e8005\"",
+        "OFFLINE = \"/mnt/development/projects/evidence/pinkha-e-engine-retained-root-relocation-20261127/retained/current8ac/rpc-core-attempt5/private/crash/offline-exec.py\"",
+        "OFFLINE_SHA = \"cc8e57648682fddfe497eda2b5c21147558c84ac6a707d4869df057fe23260b8\"",
+        "VIEW, UPPER, WORK = BUILD + \"/cache-view\", BUILD + \"/cache-upper\", BUILD + \"/cache-work\"",
+        "TEMP = BUILD + \"/temporary\"",
+        "REQUEST_DIR, RECEIPT_DIR = ROOT + \"/cache-requests\", ROOT + \"/cache-receipts\""
+      ]
+    },
+    {
+      "beforeStartLine": 28,
+      "beforeLines": [
+        "LOWER_IDENTITY = (2064, 168240, 16832, 0, 0)",
+        "# Exact directory identity from the parent's bounded source-closure observation.",
+        "# Its setgid, non-root owner is preserved; the self-bind does not chmod/chown it."
+      ],
+      "afterStartLine": 36,
+      "afterLines": []
+    },
+    {
+      "beforeStartLine": 32,
+      "beforeLines": [
+        "ROOT_DEVICE = 2049",
+        "RUN_DEVICE = 28",
+        "PHASES = frozenset((\"baseline\", \"candidate\"))"
+      ],
+      "afterStartLine": 37,
+      "afterLines": [
+        "LOWER_SPECS = (",
+        "    (\"t2\", T2, (2064, 168240, 16832, 0, 0)),",
+        "    (\"queue-candidate\", CUSTODY + \"/queue-candidate\", (2064, 1055931, 16832, 0, 0)),",
+        "    (\"structural-candidate\", CUSTODY + \"/structural/cache-upper/candidate\", (2064, 964797, 16832, 0, 0)),",
+        "    (\"structural-baseline\", CUSTODY + \"/structural/cache-upper/baseline\", (2064, 964796, 16832, 0, 0)),",
+        ")",
+        "LOWER_PATHS = tuple(item[1] for item in LOWER_SPECS)",
+        "LOWER_OPTION = \":\".join(LOWER_PATHS)",
+        "COMMANDS = json.loads(\"[{\\\"index\\\":0,\\\"label\\\":\\\"unit-application\\\",\\\"kind\\\":\\\"unit\\\",\\\"cwd\\\":\\\"/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt2/source/heart\\\",\\\"package\\\":\\\"./core/application\\\",\\\"methods\\\":[\\\"TestPinkhaAccountRunRotatesSameAppAndRejectsOldBinding\\\",\\\"TestPinkhaAccountRunPendingRetirementCannotRepublish\\\",\\\"TestPinkhaAccountRunSupersessionAndClosePreserveOnlyNewestPending\\\",\\\"TestPinkhaAccountRunFailedActivationStaysRetiredUntilExplicitSuccess\\\",\\\"TestPinkhaAccountSelectionCaptureClaimsOnlyItsOriginalInvocation\\\",\\\"TestPinkhaAccountSelectionLateFailureRetiresOnlyItsOwnActivation\\\",\\\"TestPinkhaAccountRunAdmittedLeaseDrainsBeforeReplacement\\\",\\\"TestPinkhaAccountRunRejectsMalformedCancelledAndUnpublishedBindings\\\",\\\"TestPinkhaAppLeaseExcludesStopAndReleasesOnce\\\",\\\"TestPinkhaAppLeaseRejectsCancelledContextWithoutLock\\\",\\\"TestService_AccountSelect\\\",\\\"TestService_AccountStop\\\",\\\"TestService_AccountStopRemoveData\\\",\\\"TestStartFailure\\\"]},{\\\"index\\\":1,\\\"label\\\":\\\"unit-clipboard\\\",\\\"kind\\\":\\\"unit\\\",\\\"cwd\\\":\\\"/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt2/source/heart\\\",\\\"package\\\":\\\"./core/block/editor/clipboard\\\",\\\"methods\\\":[\\\"TestPinkhaClipboard_TransportModelsDetachReservedMarks\\\",\\\"TestPinkhaClipboard_CopyDetachesFullPartialAndMultipleRanges\\\",\\\"TestPinkhaClipboard_CutUndoRedoPreservesOriginalIdentity\\\",\\\"TestPinkhaClipboard_PasteAnyStripsSuppliedAnchorsWithoutChangingSource\\\",\\\"TestPinkhaClipboard_PasteMalformedTextAndMarksUsesOriginalSanitizer\\\",\\\"TestPinkhaClipboard_PasteHTMLStripsReservedHrefKeepsOrdinaryLink\\\",\\\"TestPinkhaClipboard_CodeHTMLRoundTripPreservesLiteralText\\\"]},{\\\"index\\\":2,\\\"label\\\":\\\"unit-core\\\",\\\"kind\\\":\\\"unit\\\",\\\"cwd\\\":\\\"/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt2/source/heart\\\",\\\"package\\\":\\\"./core\\\",\\\"methods\\\":[\\\"TestPinkhaTorahSpaceIndexWireRequestRefusesInvalidAndVersionedInput\\\",\\\"TestPinkhaTorahSpaceIndexWireRoundTripAndIncompleteProjection\\\",\\\"TestPinkhaTorahSpaceIndexWireRejectsUncorrelatedOrContradictorySnapshot\\\",\\\"TestPinkhaTorahSpaceIndexWireWithholdsAllSnapshotAfterJoinedAuthorityError\\\",\\\"TestPinkhaNativeRequestIdentityBindsScopeOperationAndExactBytes\\\",\\\"TestPinkhaNativeRunWireRefusesBeforeOriginalInvocation\\\",\\\"TestPinkhaNativeRunWireErrorNeverPublishesNativePrivateText\\\"]},{\\\"index\\\":3,\\\"label\\\":\\\"unit-indexer\\\",\\\"kind\\\":\\\"unit\\\",\\\"cwd\\\":\\\"/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt2/source/heart\\\",\\\"package\\\":\\\"./core/indexer\\\",\\\"methods\\\":[\\\"TestPinkhaIndexerEveryTransactionFailureSettlesAcceptedTasks\\\",\\\"TestPinkhaIndexerPerTaskFailureDoesNotPoisonCommittedNeighbor\\\",\\\"TestPinkhaIndexerCanceledCallerCannotBlockTransactionWorker\\\"]},{\\\"index\\\":4,\\\"label\\\":\\\"unit-service\\\",\\\"kind\\\":\\\"unit\\\",\\\"cwd\\\":\\\"/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt2/source/heart\\\",\\\"package\\\":\\\"./clientlibrary/service\\\",\\\"methods\\\":[\\\"TestPinkhaTorahSpaceIndexGeneratedByteBoundary\\\",\\\"TestPinkhaNativeRunOriginalGeneratedByteBoundaryRefusesBeforeInvoke\\\"]},{\\\"index\\\":5,\\\"label\\\":\\\"unit-spaceindex\\\",\\\"kind\\\":\\\"unit\\\",\\\"cwd\\\":\\\"/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt2/source/heart\\\",\\\"package\\\":\\\"./pkg/lib/localstore/objectstore/spaceindex\\\",\\\"methods\\\":[\\\"TestPinkhaNativeMetadataHeadsAndAdmissionShareTheOriginalTransaction\\\",\\\"TestPinkhaTerminalAdmissionRequiresOriginalTombstoneAndPreservesDeletionAudit\\\",\\\"TestPinkhaCollectionBoundNeverSucceedsWithPrefix\\\"]},{\\\"index\\\":6,\\\"label\\\":\\\"unit-spaceloader\\\",\\\"kind\\\":\\\"unit\\\",\\\"cwd\\\":\\\"/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt2/source/heart\\\",\\\"package\\\":\\\"./space/internal/components/spaceloader\\\",\\\"methods\\\":[\\\"TestPinkhaReadinessLoadedFenceDoesNotStartOrWait\\\",\\\"TestPinkhaReadinessLoadedFenceBusyAndRetirement\\\",\\\"TestPinkhaReadinessCloseDuringNativeLoading\\\"]},{\\\"index\\\":7,\\\"label\\\":\\\"compile-core-acceptance\\\",\\\"kind\\\":\\\"build\\\",\\\"cwd\\\":\\\"/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt2/source/heart\\\",\\\"package\\\":\\\"./core\\\",\\\"binary\\\":\\\"core-acceptance.test\\\"},{\\\"index\\\":8,\\\"label\\\":\\\"compile-service-acceptance\\\",\\\"kind\\\":\\\"build\\\",\\\"cwd\\\":\\\"/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt2/source/heart\\\",\\\"package\\\":\\\"./clientlibrary/service\\\",\\\"binary\\\":\\\"service-acceptance.test\\\"},{\\\"index\\\":9,\\\"label\\\":\\\"fullspace-prepare\\\",\\\"kind\\\":\\\"native\\\",\\\"cwd\\\":\\\"/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt4/source/heart\\\",\\\"methods\\\":[\\\"TestPinkhaTorahSpaceIndexActualNativeTransitions\\\"],\\\"binary\\\":\\\"core-acceptance.test\\\"},{\\\"index\\\":10,\\\"label\\\":\\\"fullspace-cold\\\",\\\"kind\\\":\\\"native\\\",\\\"cwd\\\":\\\"/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt4/source/heart\\\",\\\"methods\\\":[\\\"TestPinkhaTorahSpaceIndexActualColdProcess\\\"],\\\"binary\\\":\\\"core-acceptance.test\\\"},{\\\"index\\\":11,\\\"label\\\":\\\"fullspace-read-wire\\\",\\\"kind\\\":\\\"native\\\",\\\"cwd\\\":\\\"/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt4/source/heart\\\",\\\"methods\\\":[\\\"TestPinkhaTorahSpaceIndexActualGeneratedRPCAndByteColdSnapshot\\\"],\\\"binary\\\":\\\"service-acceptance.test\\\"},{\\\"index\\\":12,\\\"label\\\":\\\"fullspace-failed-index-wire\\\",\\\"kind\\\":\\\"native\\\",\\\"cwd\\\":\\\"/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt4/source/heart\\\",\\\"methods\\\":[\\\"TestPinkhaTorahCutoverGeneratedRPCAndByteRetainIndexFailure\\\"],\\\"binary\\\":\\\"service-acceptance.test\\\"},{\\\"index\\\":13,\\\"label\\\":\\\"native-run-prepare\\\",\\\"kind\\\":\\\"native\\\",\\\"cwd\\\":\\\"/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt4/source/heart\\\",\\\"methods\\\":[\\\"TestPinkhaNativeRunActualQueuedWriteActivationAndDrain\\\"],\\\"binary\\\":\\\"core-acceptance.test\\\"},{\\\"index\\\":14,\\\"label\\\":\\\"native-run-cold\\\",\\\"kind\\\":\\\"native\\\",\\\"cwd\\\":\\\"/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt4/source/heart\\\",\\\"methods\\\":[\\\"TestPinkhaNativeRunActualColdProcessRejectsPreviousBindings\\\"],\\\"binary\\\":\\\"core-acceptance.test\\\"},{\\\"index\\\":15,\\\"label\\\":\\\"native-run-byte-copy\\\",\\\"kind\\\":\\\"native\\\",\\\"cwd\\\":\\\"/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt4/source/heart\\\",\\\"methods\\\":[\\\"TestPinkhaNativeRunActualGeneratedBytesColdCopy\\\"],\\\"binary\\\":\\\"service-acceptance.test\\\"}]\")",
+        "TAGS = \"pinkha_loaded_account_witness,pinkha_cutover_acceptance,pinkha_torah_index_acceptance,pinkha_native_run_acceptance\"",
+        "REQUEST_SCHEMA = \"pinkha-native97-private-cache-request-v1\"",
+        "READY_SCHEMA = \"pinkha-native97-private-cache-ready-v1\"",
+        "READY_STATUS = \"READY_PRIVATE_READONLY_CACHE_BEFORE_GO_EXEC_NOT_NATIVE_ACCEPTANCE\"",
+        "REQUEST_CAP = 64 * 1024",
+        "RECEIPT_CAP = 64 * 1024",
+        "MOUNTINFO_CAP = 1024 * 1024"
+      ]
+    },
+    {
+      "beforeStartLine": 36,
+      "beforeLines": [
+        "RECEIPT_CAP = 32 * 1024",
+        "MOUNTINFO_CAP = 1024 * 1024"
+      ],
+      "afterStartLine": 54,
+      "afterLines": [
+        "ROOT_FLOOR, DEV_FLOOR = 2 * 1024**3, 512 * 1024**2",
+        "BUILD_CAP, EVIDENCE_CAP, SHARED_GROWTH_CAP = 800 * 1024**2, 128 * 1024**2, 64 * 1024**2",
+        "POST_ENV_KEYS = (",
+        "    \"PINKHA_GO_CACHE_REQUEST\", \"PINKHA_GO_CACHE_REQUEST_SHA256\",",
+        "    \"PINKHA_GO_CACHE_READY_RECEIPT\", \"PINKHA_GO_CACHE_READY_BYTES\",",
+        "    \"PINKHA_GO_CACHE_READY_SHA256\",",
+        ")"
+      ]
+    },
+    {
+      "beforeStartLine": 45,
+      "beforeLines": [
+        ""
+      ],
+      "afterStartLine": 68,
+      "afterLines": []
+    },
+    {
+      "beforeStartLine": 50,
+      "beforeLines": [],
+      "afterStartLine": 72,
+      "afterLines": [
+        "controls = []"
+      ]
+    },
+    {
+      "beforeStartLine": 55,
+      "beforeLines": [
+        "    \"schema\": \"pinkha-queue-build-readonly-dependencies-overlay-v1\",",
+        "    \"root\": ROOT, \"runRoot\": RUNROOT, \"moduleRoot\": MODULE,",
+        "    \"cacheLower\": LOWER, \"goRoot\": GOROOT, \"cacheView\": VIEW,",
+        "    \"wrapperDeadlineSeconds\": WRAPPER_SECONDS,",
+        "    \"receiptMaximumBytes\": RECEIPT_CAP,",
+        "    \"goBuildExecutionClaim\": False,",
+        "    \"testExecutionClaim\": False,"
+      ],
+      "afterStartLine": 78,
+      "afterLines": [
+        "    \"schema\": READY_SCHEMA, \"root\": ROOT, \"buildRoot\": BUILD,",
+        "    \"wrapperDeadlineSeconds\": WRAPPER_SECONDS, \"receiptMaximumBytes\": RECEIPT_CAP,",
+        "    \"goBuildExecutionClaim\": False, \"testExecutionClaim\": False,",
+        "    \"nativeAcceptanceClaim\": False, \"generalFilesystemSandboxClaim\": False,",
+        "    \"cacheHitOrBuildFitClaim\": False, \"wholeSharedCacheContentClaim\": False,"
+      ]
+    },
+    {
+      "beforeStartLine": 63,
+      "beforeLines": [
+        "    \"generalFilesystemSandboxClaim\": False,",
+        "    \"parentNamespaceVerification\": \"required independently after owned group closure\","
+      ],
+      "afterStartLine": 84,
+      "afterLines": [
+        "    \"parentNamespaceVerification\": \"required independently after positively closed f9 group\","
+      ]
+    },
+    {
+      "beforeStartLine": 189,
+      "beforeLines": [
+        "def record_wrapper_source():",
+        "    guard()",
+        "    fd = os.open(WRAPPER_NAME,",
+        "                 os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC | os.O_NOATIME,",
+        "                 dir_fd=root_fd)",
+        "    try:",
+        "        before = os.fstat(fd)",
+        "        require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and",
+        "                before.st_uid == os.geteuid() and",
+        "                not (stat.S_IMODE(before.st_mode) & 0o022) and",
+        "                0 < before.st_size <= 64 * 1024, \"bounded owned wrapper source\")",
+        "        parts, count = [], 0",
+        "        while count <= before.st_size:",
+        "            guard()",
+        "            part = os.read(fd, min(65536, before.st_size + 1 - count))",
+        "            if not part:",
+        "                break",
+        "            parts.append(part)",
+        "            count += len(part)",
+        "        after = os.fstat(fd)",
+        "        require(count == before.st_size and directory_details(after) == directory_details(before),",
+        "                \"wrapper source exact-size stable read\")",
+        "        return {\"path\": SELF, \"bytes\": count,",
+        "                \"sha256\": hashlib.sha256(b\"\".join(parts)).hexdigest(),",
+        "                \"metadata\": directory_details(after)}",
+        "    finally:",
+        "        os.close(fd)",
+        "",
+        ""
+      ],
+      "afterStartLine": 209,
+      "afterLines": []
+    },
+    {
+      "beforeStartLine": 226,
+      "beforeLines": [
+        ""
+      ],
+      "afterStartLine": 217,
+      "afterLines": []
+    },
+    {
+      "beforeStartLine": 233,
+      "beforeLines": [
+        ""
+      ],
+      "afterStartLine": 223,
+      "afterLines": []
+    },
+    {
+      "beforeStartLine": 238,
+      "beforeLines": [
+        ""
+      ],
+      "afterStartLine": 227,
+      "afterLines": []
+    },
+    {
+      "beforeStartLine": 243,
+      "beforeLines": [
+        ""
+      ],
+      "afterStartLine": 231,
+      "afterLines": []
+    },
+    {
+      "beforeStartLine": 248,
+      "beforeLines": [
+        "",
+        "def source_roles():",
+        "    require(GOROOT_IDENTITY is not None, \"actual GOROOT identity must be pinned before execution\")",
+        "    return (",
+        "        (\"module\", MODULE, MODULE_IDENTITY, False),",
+        "        (\"cacheLower\", LOWER, LOWER_IDENTITY, False),",
+        "        (\"goRoot\", GOROOT, GOROOT_IDENTITY, True),",
+        "    )",
+        "",
+        ""
+      ],
+      "afterStartLine": 235,
+      "afterLines": []
+    },
+    {
+      "beforeStartLine": 303,
+      "beforeLines": [],
+      "afterStartLine": 280,
+      "afterLines": [
+        "def syscall_ok(result, name):",
+        "    if result != 0:",
+        "        code = ctypes.get_errno()",
+        "        raise OSError(code, name + \": \" + os.strerror(code))"
+      ]
+    },
+    {
+      "beforeStartLine": 304,
+      "beforeLines": [],
+      "afterStartLine": 285,
+      "afterLines": [
+        "",
+        "def canonical(value):",
+        "    return (json.dumps(value, sort_keys=True, separators=(\",\", \":\"), ensure_ascii=True) + \"\\n\").encode(\"ascii\")",
+        "",
+        "def closed_absolute(value):",
+        "    return (type(value) is str and 1 < len(value) <= 4096 and value.startswith(\"/\") and",
+        "            all(part not in (\"\", \".\", \"..\") for part in value[1:].split(\"/\")) and",
+        "            all(32 <= ord(ch) < 127 and ch not in \"\\\\,:\\t\\r\\n\" for ch in value))",
+        "",
+        "def unique_object(pairs):",
+        "    result = {}",
+        "    for key, value in pairs:",
+        "        require(key not in result, \"duplicate JSON key\")",
+        "        result[key] = value",
+        "    return result",
+        "",
+        "def parse_control(raw):",
+        "    def no_constant(value):",
+        "        raise ValueError(\"non-finite JSON constant: \" + value)",
+        "    return json.loads(raw.decode(\"utf-8\", \"strict\"), object_pairs_hook=unique_object,",
+        "                      parse_constant=no_constant)",
+        "",
+        "def pin_shape(pin, maximum):",
+        "    require(type(pin) is dict and set(pin) == {\"path\", \"bytes\", \"sha256\"} and",
+        "            closed_absolute(pin[\"path\"]) and type(pin[\"bytes\"]) is int and",
+        "            0 < pin[\"bytes\"] <= maximum and type(pin[\"sha256\"]) is str and",
+        "            re.fullmatch(\"[0-9a-f]{64}\", pin[\"sha256\"]) is not None,",
+        "            \"one bounded exact parent-admitted file pin\")",
+        "",
+        "def read_file(path, maximum, pin=None, private=False):",
+        "    guard()",
+        "    require(closed_absolute(path), \"closed physical file path\")",
+        "    parent, name = path.rsplit(\"/\", 1)",
+        "    directory = open_directory(parent)",
+        "    fd = None",
+        "    old = signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGTERM, signal.SIGINT, signal.SIGALRM})",
+        "    try:",
+        "        try:",
+        "            fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC | os.O_NOATIME, dir_fd=directory)",
+        "            fds.append(fd)",
+        "        finally:",
+        "            signal.pthread_sigmask(signal.SIG_SETMASK, old)",
+        "    finally:",
+        "        os.close(directory)",
+        "    before = os.fstat(fd)",
+        "    require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and",
+        "            0 < before.st_size <= maximum and not (stat.S_IMODE(before.st_mode) & 0o022),",
+        "            \"bounded independent regular input: \" + path)",
+        "    if private:",
+        "        require(before.st_uid == os.geteuid() == 0 and stat.S_IMODE(before.st_mode) == 0o600,",
+        "                \"private parent-owned control: \" + path)",
+        "    if pin is not None:",
+        "        pin_shape(pin, maximum)",
+        "        require(pin[\"path\"] == path and pin[\"bytes\"] == before.st_size, \"exact pinned path and size\")",
+        "    chunks, total = [], 0",
+        "    digest = hashlib.sha256()",
+        "    while total <= before.st_size:",
+        "        guard()",
+        "        data = os.read(fd, min(262144, before.st_size + 1 - total))",
+        "        if not data:",
+        "            break",
+        "        total += len(data)",
+        "        digest.update(data)",
+        "        chunks.append(data)",
+        "    after = os.fstat(fd)",
+        "    require(total == before.st_size and directory_details(after) == directory_details(before),",
+        "            \"whole stable NOATIME input: \" + path)",
+        "    value = {\"path\": path, \"bytes\": total, \"sha256\": digest.hexdigest(), \"metadata\": directory_details(after)}",
+        "    if pin is not None:",
+        "        require(value[\"sha256\"] == pin[\"sha256\"], \"exact pinned input SHA256\")",
+        "    controls.append({\"fd\": fd, \"path\": path, \"metadata\": directory_details(after)})",
+        "    return b\"\".join(chunks), value, fd",
+        "",
+        "def current_owner():",
+        "    guard()",
+        "    fd = os.open(\"/proc/%d/stat\" % os.getpid(), os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW)",
+        "    try:",
+        "        data = os.read(fd, 8193)",
+        "        require(len(data) <= 8192, \"bounded current-process identity\")",
+        "    finally:",
+        "        os.close(fd)",
+        "    text = data.decode(\"ascii\", \"strict\")",
+        "    close = text.rfind(\")\")",
+        "    require(close > 0, \"current process stat shape\")",
+        "    fields = text[close + 2:].split()",
+        "    require(len(fields) >= 20, \"complete current process stat identity\")",
+        "    pid = int(text[:text.index(\"(\")].strip())",
+        "    row = {\"pid\": pid, \"pgid\": int(fields[2]), \"sid\": int(fields[3]), \"startTicks\": int(fields[19])}",
+        "    require(row[\"pid\"] == os.getpid() == os.getpgid(0) == os.getsid(0) ==",
+        "            row[\"pgid\"] == row[\"sid\"] and row[\"startTicks\"] > 0,",
+        "            \"same f9-owned process-group and session leader\")",
+        "    return row",
+        "",
+        "def standard_descriptors(label):",
+        "    inp, out, err = (os.fstat(i) for i in (0, 1, 2))",
+        "    require(stat.S_ISCHR(inp.st_mode) and inp.st_rdev == os.makedev(1, 3), \"f9 stdin is DEVNULL\")",
+        "    require(stat.S_ISREG(out.st_mode) and stat.S_ISREG(err.st_mode) and",
+        "            (out.st_dev, out.st_ino) == (err.st_dev, err.st_ino) and",
+        "            out.st_uid == err.st_uid == 0 and out.st_nlink == err.st_nlink == 1,",
+        "            \"f9 stdout/stderr share one owned regular log\")",
+        "    path = ROOT + \"/commands/\" + label + \"/original.log\"",
+        "    require(os.readlink(\"/proc/%d/fd/1\" % os.getpid()) == path and",
+        "            os.readlink(\"/proc/%d/fd/2\" % os.getpid()) == path, \"exact current f9 log descriptors\")",
+        "    return {\"stdin\": \"DEVNULL\", \"stdoutAndStderr\": path,",
+        "            \"logDevice\": out.st_dev, \"logInode\": out.st_ino,",
+        "            \"additionalOriginalInputDescriptorsTransferred\": False}",
+        "",
+        "def file_name(command):",
+        "    return \"%02d-%s.json\" % (command[\"index\"], command[\"label\"])",
+        "",
+        "def source_roles():",
+        "    return ((\"module\", MODULE, MODULE_IDENTITY, False),",
+        "            (\"goRoot\", GOROOT, GOROOT_IDENTITY, True)) + tuple(",
+        "                (\"cacheLower-\" + name, path, owner, False) for name, path, owner in LOWER_SPECS)",
+        "",
+        "def logical_argv(command, request):",
+        "    python = request[\"python\"][\"path\"]",
+        "    if command[\"kind\"] == \"unit\":",
+        "        selector = \"^(\" + \"|\".join(command[\"methods\"]) + \")$\"",
+        "        return [GO, \"test\", \"-json\", \"-count=1\", \"-timeout=540s\", \"-run=\" + selector,",
+        "                \"-vet=off\", \"-mod=readonly\", \"-p\", \"1\", \"-tags=\",",
+        "                \"-overlay=\" + ROOT + \"/source-overlay.json\",",
+        "                \"-exec=\" + python + \" -B \" + UNIT_SHIM, command[\"package\"]]",
+        "    if command[\"kind\"] == \"build\":",
+        "        return [GO, \"test\", \"-c\", \"-mod=readonly\", \"-p\", \"1\", \"-tags=\" + TAGS,",
+        "                \"-overlay=\" + ROOT + \"/source-overlay.json\",",
+        "                \"-o\", BUILD + \"/binaries/\" + command[\"binary\"], command[\"package\"]]",
+        "    selector = \"^(\" + \"|\".join(command[\"methods\"]) + \")$\"",
+        "    return [GO, \"tool\", \"test2json\", \"-t\", \"-p\", \"final-engine-\" + command[\"label\"],",
+        "            request[\"unshare\"][\"path\"], \"--net\", \"--\", python, \"-B\", OFFLINE,",
+        "            BUILD + \"/binaries/\" + command[\"binary\"],",
+        "            \"-test.v\", \"-test.count=1\", \"-test.timeout=540s\", \"-test.run=\" + selector]",
+        "",
+        "def validate_environment(command, request):",
+        "    environment = dict(os.environ)",
+        "    require(len(environment) <= 256 and len(canonical(environment)) <= 128 * 1024,",
+        "            \"bounded inherited environment\")",
+        "    require(hashlib.sha256(canonical(environment)).hexdigest() == request[\"environmentSHA256\"],",
+        "            \"entire original parent environment hash\")",
+        "    require(all(key not in environment for key in POST_ENV_KEYS), \"post-READY keys are absent before activation\")",
+        "    physical_source = BASE + (\"/source-attempt4/source\" if command[\"kind\"] == \"native\" else \"/source-attempt2/source\")",
+        "    expected = {",
+        "        \"GOMODCACHE\": MODULE, \"GOROOT\": GOROOT, \"GOCACHE\": VIEW,",
+        "        \"GOTMPDIR\": TEMP, \"TMPDIR\": TEMP, \"GOPROXY\": \"off\", \"GOSUMDB\": \"off\",",
+        "        \"GOTOOLCHAIN\": \"local\", \"GOENV\": \"off\", \"GOMAXPROCS\": \"2\", \"GOMEMLIMIT\": \"2GiB\",",
+        "        \"CGO_ENABLED\": \"1\", \"GOFLAGS\": \"\", \"GOEXPERIMENT\": \"\",",
+        "        \"GOWORK\": physical_source + \"/go.work\",",
+        "        \"CGO_LDFLAGS\": \"-L\" + physical_source + \"/heart/deps/libs/linux-arm64-musl\",",
+        "        \"PINKHA_NATIVE_RUN_PYTHON\": request[\"python\"][\"path\"],",
+        "        \"PINKHA_NATIVE_RUN_UNSHARE\": request[\"unshare\"][\"path\"],",
+        "    }",
+        "    if command[\"kind\"] == \"unit\":",
+        "        expected[\"PINKHA_UNIT_EXEC_SHA256\"] = request[\"unitShim\"][\"sha256\"]",
+        "        expected[\"PINKHA_UNIT_GO\"] = GO",
+        "        expected[\"PINKHA_UNIT_BUILD_ROOT\"] = BUILD",
+        "        expected[\"PINKHA_UNIT_OWNER_RECORD\"] = ROOT + \"/commands/\" + command[\"label\"] + \"/started.json\"",
+        "        expected[\"PINKHA_UNIT_BUILD_CWD\"] = command[\"cwd\"]",
+        "        expected[\"PINKHA_UNIT_TEST_SELECTOR\"] = \"^(\" + \"|\".join(command[\"methods\"]) + \")$\"",
+        "        expected[\"PINKHA_UNIT_OFFLINE_RUNNER\"] = OFFLINE",
+        "        expected[\"PINKHA_UNIT_PACKAGE_CWD\"] = command[\"cwd\"] + \"/\" + command[\"package\"].removeprefix(\"./\")",
+        "        expected[\"PINKHA_UNIT_RECEIPT_ROOT\"] = ROOT + \"/private/unit-executions\"",
+        "    for key, value in expected.items():",
+        "        require(environment.get(key) == value, \"exact original/declarative environment \" + key)",
+        "    require(not environment.get(\"GOCACHEPROG\"), \"no external Go cache program\")",
+        "    require(not any(k.startswith((\"LD_\", \"DYLD_\")) for k in environment),",
+        "            \"no inherited dynamic-loader override\")",
+        "    return environment, expected",
+        "",
+        "def validate_request(request, request_path, receipt_path):",
+        "    keys = {\"schema\", \"commandIndex\", \"label\", \"originalGoArgv\", \"cwd\", \"cwdIdentity\", \"environmentSHA256\",",
+        "            \"driver\", \"python\", \"unshare\", \"unitShim\", \"wrapperSource\", \"parentMountNamespace\",",
+        "            \"ownedDirectoryIdentities\", \"cacheOrigin\", \"previous\", \"receipt\", \"reservation\"}",
+        "    require(type(request) is dict and set(request) == keys and request[\"schema\"] == REQUEST_SCHEMA,",
+        "            \"closed Native10 request schema\")",
+        "    index = request[\"commandIndex\"]",
+        "    require(type(index) is int and 0 <= index < len(COMMANDS), \"one of sixteen declared command indices\")",
+        "    command = COMMANDS[index]",
+        "    require(request[\"label\"] == command[\"label\"] and request[\"cwd\"] == command[\"cwd\"],",
+        "            \"fixed logical label and source cwd\")",
+        "    name = file_name(command)",
+        "    require(request_path == REQUEST_DIR + \"/\" + name and receipt_path == RECEIPT_DIR + \"/\" + name,",
+        "            \"fixed one-use request and READY receipt locators\")",
+        "    require(type(request[\"cwdIdentity\"]) is list and len(request[\"cwdIdentity\"]) == 5 and",
+        "            all(type(v) is int for v in request[\"cwdIdentity\"]), \"actual parent-admitted cwd identity\")",
+        "    require(type(request[\"environmentSHA256\"]) is str and",
+        "            re.fullmatch(\"[0-9a-f]{64}\", request[\"environmentSHA256\"]), \"entire parent environment SHA256\")",
+        "    for key in (\"driver\", \"python\", \"unshare\"):",
+        "        pin_shape(request[key], 256 * 1024 * 1024)",
+        "    pin_shape(request[\"unitShim\"], 64 * 1024)",
+        "    pin_shape(request[\"wrapperSource\"], 96 * 1024)",
+        "    require(request[\"driver\"][\"path\"] == GO and request[\"driver\"][\"sha256\"] == GO_SHA,",
+        "            \"original exact Go driver\")",
+        "    require(request[\"python\"][\"path\"] == sys.executable and",
+        "            re.fullmatch(\"[A-Za-z0-9_./+-]+\", request[\"python\"][\"path\"]), \"same admitted Python interpreter\")",
+        "    require(request[\"unshare\"][\"path\"].rsplit(\"/\", 1)[1] == \"unshare\", \"admitted original unshare tool\")",
+        "    require(request[\"unitShim\"][\"path\"] == UNIT_SHIM and request[\"wrapperSource\"][\"path\"] == SELF,",
+        "            \"fixed explicit new wrapper and v2 unit shim\")",
+        "    require(request[\"originalGoArgv\"] == logical_argv(command, request), \"complete declared logical Go argv\")",
+        "    require(sum(len(arg) for arg in request[\"originalGoArgv\"]) <= 16384, \"bounded exact original argv\")",
+        "    wanted_receipt = {\"path\": receipt_path, \"schema\": READY_SCHEMA, \"maximumBytes\": RECEIPT_CAP,",
+        "                      \"postEnvironmentKeys\": list(POST_ENV_KEYS)}",
+        "    require(request[\"receipt\"] == wanted_receipt, \"non-circular exact READY receipt/pin export contract\")",
+        "    parent_namespace = request[\"parentMountNamespace\"]",
+        "    require(type(parent_namespace) is dict and set(parent_namespace) == {\"device\", \"inode\"} and",
+        "            all(type(v) is int and v > 0 for v in parent_namespace.values()), \"exact parent mount namespace\")",
+        "    pin_shape(request[\"cacheOrigin\"], 8 * 1024 * 1024)",
+        "    require(request[\"cacheOrigin\"][\"path\"].startswith(\"/mnt/development/projects/evidence/\"),",
+        "            \"parent-qualified public cache origin receipt\")",
+        "    limits = request[\"reservation\"]",
+        "    require(type(limits) is dict and set(limits) == {",
+        "        \"requestBytes\", \"receiptBytes\", \"evidenceAllocatedBeforeRequestBytes\", \"evidenceCapBytes\",",
+        "        \"buildCapBytes\", \"sharedCacheGrowthCapBytes\", \"rootLiveFloorBytes\", \"developmentLiveFloorBytes\"},",
+        "        \"closed parent reservation fields\")",
+        "    require(limits[\"requestBytes\"] == REQUEST_CAP and limits[\"receiptBytes\"] == RECEIPT_CAP and",
+        "            limits[\"evidenceCapBytes\"] == EVIDENCE_CAP and limits[\"buildCapBytes\"] == BUILD_CAP and",
+        "            limits[\"sharedCacheGrowthCapBytes\"] == SHARED_GROWTH_CAP and",
+        "            limits[\"rootLiveFloorBytes\"] == ROOT_FLOOR and limits[\"developmentLiveFloorBytes\"] == DEV_FLOOR and",
+        "            type(limits[\"evidenceAllocatedBeforeRequestBytes\"]) is int and",
+        "            0 <= limits[\"evidenceAllocatedBeforeRequestBytes\"] < EVIDENCE_CAP - REQUEST_CAP - RECEIPT_CAP,",
+        "            \"same native limits and explicit per-request/receipt reserve\")",
+        "    paths = (ROOT, BUILD, REQUEST_DIR, RECEIPT_DIR, VIEW, UPPER, WORK, TEMP, BUILD + \"/binaries\")",
+        "    values = request[\"ownedDirectoryIdentities\"]",
+        "    require(type(values) is dict and set(values) == set(paths), \"all and only fixed owned directory identities\")",
+        "    for path, value in values.items():",
+        "        require(type(value) is list and len(value) == 5 and all(type(x) is int for x in value) and",
+        "                value[0] == 2064 and value[3] == 0 and stat.S_ISDIR(value[2]) and",
+        "                not (stat.S_IMODE(value[2]) & 0o077), \"actual private fixed development directory \" + path)",
+        "    return command",
+        "",
+        "def previous_closed(request, command):",
+        "    previous = request[\"previous\"]",
+        "    if command[\"index\"] == 0:",
+        "        require(previous is None, \"first command has no previous owner\")",
+        "        return {\"firstCommand\": True, \"previousOwnedGroupProbed\": False}",
+        "    require(type(previous) is dict and set(previous) == {\"request\", \"ready\", \"result\"},",
+        "            \"three exact prior normal-closure pins\")",
+        "    old_command = COMMANDS[command[\"index\"] - 1]",
+        "    name = file_name(old_command)",
+        "    expected_paths = {\"request\": REQUEST_DIR + \"/\" + name, \"ready\": RECEIPT_DIR + \"/\" + name,",
+        "                      \"result\": ROOT + \"/commands/\" + old_command[\"label\"] + \"/result.json\"}",
+        "    objects, pins = {}, {}",
+        "    for key in (\"request\", \"ready\", \"result\"):",
+        "        pin_shape(previous[key], RECEIPT_CAP)",
+        "        require(previous[key][\"path\"] == expected_paths[key], \"fixed immediate predecessor \" + key)",
+        "        raw, actual, _ = read_file(expected_paths[key], RECEIPT_CAP, previous[key], private=True)",
+        "        objects[key], pins[key] = parse_control(raw), actual",
+        "    prior_request, ready, result = objects[\"request\"], objects[\"ready\"], objects[\"result\"]",
+        "    require(prior_request[\"schema\"] == REQUEST_SCHEMA and",
+        "            prior_request[\"commandIndex\"] == command[\"index\"] - 1 and",
+        "            prior_request[\"label\"] == old_command[\"label\"] and",
+        "            prior_request[\"wrapperSource\"] == request[\"wrapperSource\"] and",
+        "            prior_request[\"cacheOrigin\"] == request[\"cacheOrigin\"] and",
+        "            prior_request[\"ownedDirectoryIdentities\"] == request[\"ownedDirectoryIdentities\"],",
+        "            \"same declared source/origin/owned-root sequence\")",
+        "    wrapper_argv = [prior_request[\"python\"][\"path\"], \"-I\", \"-B\", SELF,",
+        "                    expected_paths[\"request\"], expected_paths[\"ready\"]]",
+        "    require(result[\"argv\"] == wrapper_argv and result[\"cwd\"] == old_command[\"cwd\"] and",
+        "            result[\"exitCode\"] == 0 and result[\"processGroupAbsent\"] is True and",
+        "            result[\"forcedCleanup\"] is False and result[\"cleanupErrors\"] == [] and",
+        "            result[\"signals\"] == [] and result[\"stopReason\"] is None and",
+        "            not result.get(\"retentionError\") and not result.get(\"originalError\"),",
+        "            \"prior f9 command normally ended and positively absent before upper reuse\")",
+        "    require(ready[\"schema\"] == READY_SCHEMA and ready[\"status\"] == READY_STATUS and",
+        "            ready[\"commandIndex\"] == command[\"index\"] - 1 and ready[\"label\"] == old_command[\"label\"] and",
+        "            ready[\"request\"][\"sha256\"] == previous[\"request\"][\"sha256\"] and",
+        "            ready[\"request\"][\"bytes\"] == previous[\"request\"][\"bytes\"] and",
+        "            ready[\"originalGoArgv\"] == prior_request[\"originalGoArgv\"] == logical_argv(old_command, prior_request) and",
+        "            ready[\"selfOwner\"][\"pid\"] == ready[\"selfOwner\"][\"pgid\"] == ready[\"selfOwner\"][\"sid\"] ==",
+        "            result[\"pid\"] == result[\"pgid\"] and ready[\"execCountAtReceipt\"] == 0,",
+        "            \"prior READY/request/original-argv/PID correspondence\")",
+        "    return {\"firstCommand\": False, \"previousCommandIndex\": old_command[\"index\"],",
+        "            \"previousLabel\": old_command[\"label\"], \"inputs\": pins,",
+        "            \"normalPositiveAbsenceFromQualifiedF9Result\": True,",
+        "            \"previousOwnedGroupProbed\": False}",
+        ""
+      ]
+    },
+    {
+      "beforeStartLine": 305,
+      "beforeLines": [
+        "    # Fixed owned directories, never caller-provided mount option strings.",
+        "    # Disable optional cross-layer indexing/metadata/redirect behavior. An",
+        "    # unsupported option fails closed; no retry with reduced options occurs.",
+        "    return \"lowerdir=\" + LOWER + \",upperdir=\" + upper + \",workdir=\" + work + \\",
+        "        \",index=off,metacopy=off,redirect_dir=nofollow\""
+      ],
+      "afterStartLine": 561,
+      "afterLines": [
+        "    return \"lowerdir=\" + LOWER_OPTION + \",upperdir=\" + upper + \",workdir=\" + work +         \",index=off,metacopy=off,redirect_dir=nofollow\"",
+        "",
+        "def disk_reserve(required=0):",
+        "    guard()",
+        "    root_free = os.statvfs(\"/\")",
+        "    development_free = os.fstatvfs(root_fd)",
+        "    root_bytes = root_free.f_bavail * root_free.f_frsize",
+        "    development_bytes = development_free.f_bavail * development_free.f_frsize",
+        "    require(root_bytes > ROOT_FLOOR and development_bytes > DEV_FLOOR + required,",
+        "            \"unchanged live disk floors plus bounded receipt allocation\")",
+        "    return {\"rootAvailableBytes\": root_bytes, \"developmentAvailableBytes\": development_bytes,",
+        "            \"additionalReceiptReserveBytes\": required}",
+        "",
+        "def final_control_identity_check():",
+        "    for item in controls:",
+        "        guard()",
+        "        require(directory_details(os.fstat(item[\"fd\"])) == item[\"metadata\"],",
+        "                \"every held original/control file metadata remains exact: \" + item[\"path\"])"
+      ]
+    },
+    {
+      "beforeStartLine": 311,
+      "beforeLines": [],
+      "afterStartLine": 580,
+      "afterLines": [
+        "def write_ready():",
+        "    global receipt_created, receipt_durable",
+        "    guard()",
+        "    require(root_fd is not None and not receipt_created, \"one exclusive READY receipt\")",
+        "    record[\"status\"] = READY_STATUS",
+        "    record[\"stage\"] = stage",
+        "    record[\"wrapperElapsedSecondsBeforeReceipt\"] = time.monotonic() - started",
+        "    record[\"receiptReservation\"] = {\"maximumBytes\": RECEIPT_CAP,",
+        "                                    \"parentMustRecountAfterReadbackAndGroupClosure\": True}",
+        "    payload = canonical(record)",
+        "    require(len(payload) <= RECEIPT_CAP, \"reserved bounded READY receipt\")",
+        "    before_free = disk_reserve(RECEIPT_CAP)",
+        "    masked = {signal.SIGTERM, signal.SIGINT, signal.SIGALRM}",
+        "    old = signal.pthread_sigmask(signal.SIG_BLOCK, masked)",
+        "    fd = None",
+        "    try:",
+        "        try:",
+        "            fd = os.open(RECEIPT, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC,",
+        "                         0o600, dir_fd=root_fd)",
+        "            receipt_created = True",
+        "        finally:",
+        "            signal.pthread_sigmask(signal.SIG_SETMASK, old)",
+        "        before = os.fstat(fd)",
+        "        require(stat.S_ISREG(before.st_mode) and before.st_uid == 0 and before.st_nlink == 1 and",
+        "                stat.S_IMODE(before.st_mode) == 0o600, \"private independent READY file\")",
+        "        remaining = memoryview(payload)",
+        "        while remaining:",
+        "            guard()",
+        "            count = os.write(fd, remaining)",
+        "            require(count > 0, \"READY write progress\")",
+        "            remaining = remaining[count:]",
+        "        guard()",
+        "        os.fsync(fd)",
+        "        after = os.fstat(fd)",
+        "        require(identity(after) == identity(before) and after.st_nlink == 1 and after.st_size == len(payload),",
+        "                \"same complete READY output\")",
+        "        os.fsync(root_fd)",
+        "    finally:",
+        "        if fd is not None:",
+        "            os.close(fd)",
+        "    path = RECEIPT_DIR + \"/\" + RECEIPT",
+        "    expected = {\"path\": path, \"bytes\": len(payload), \"sha256\": hashlib.sha256(payload).hexdigest()}",
+        "    raw, pin, _ = read_file(path, RECEIPT_CAP, expected, private=True)",
+        "    require(raw == payload, \"complete durable READY readback\")",
+        "    disk_reserve(0)",
+        "    receipt_durable = True",
+        "    return {\"path\": path, \"bytes\": len(payload), \"sha256\": pin[\"sha256\"]}"
+      ]
+    },
+    {
+      "beforeStartLine": 335,
+      "beforeLines": [
+        "    require(options.get(\"lowerdir\") == LOWER and options.get(\"upperdir\") == upper and"
+      ],
+      "afterStartLine": 651,
+      "afterLines": [
+        "    require(options.get(\"lowerdir\") == LOWER_OPTION and options.get(\"upperdir\") == upper and"
+      ]
+    },
+    {
+      "beforeStartLine": 357,
+      "beforeLines": [
+        "        require(row[\"fileSystemType\"] == \"tmpfs\" and private_mount(row),",
+        "                \"upper/work remain on private tmpfs mount\")"
+      ],
+      "afterStartLine": 673,
+      "afterLines": [
+        "        initial = owned[path][\"containingMountBefore\"]",
+        "        require(row[\"fileSystemType\"] == initial[\"fileSystemType\"] and",
+        "                row[\"majorMinor\"] == initial[\"majorMinor\"] and",
+        "                row[\"mountPoint\"] == initial[\"mountPoint\"] and private_mount(row),",
+        "                \"upper/work remain on the same admitted private development mount\")"
+      ]
+    },
+    {
+      "beforeStartLine": 360,
+      "beforeLines": [
+        "            \"stReadonly\": False, \"lower\": LOWER, \"upper\": upper, \"work\": work,"
+      ],
+      "afterStartLine": 679,
+      "afterLines": [
+        "            \"stReadonly\": False, \"lowers\": list(LOWER_PATHS), \"upper\": upper, \"work\": work,"
+      ]
+    },
+    {
+      "beforeStartLine": 365,
+      "beforeLines": [
+        "def validate_environment(phase):",
+        "    expected = {",
+        "        \"GOMODCACHE\": MODULE, \"GOROOT\": GOROOT, \"GOCACHE\": VIEW,",
+        "        \"GOTMPDIR\": TEMP, \"TMPDIR\": TEMP,",
+        "    }",
+        "    for key, value in expected.items():",
+        "        require(os.environ.get(key) == value, \"exact \" + key)",
+        "    require(not os.environ.get(\"GOCACHEPROG\"), \"no external cache program\")",
+        "    require(os.getcwd() == ROOT + \"/\" + phase, \"exact phase cwd\")",
+        "    return expected",
+        "",
+        "",
+        "def write_receipt(status):",
+        "    global receipt_created, receipt_durable"
+      ],
+      "afterStartLine": 684,
+      "afterLines": [
+        "def net_namespace():"
+      ]
+    },
+    {
+      "beforeStartLine": 380,
+      "beforeLines": [
+        "    require(root_fd is not None and not receipt_created, \"one owned receipt\")",
+        "    record[\"status\"] = status",
+        "    record[\"stage\"] = stage",
+        "    record[\"wrapperElapsedSecondsBeforeReceipt\"] = time.monotonic() - started",
+        "    payload = (json.dumps(record, sort_keys=True, indent=2, ensure_ascii=True) + \"\\n\").encode(\"ascii\")",
+        "    require(len(payload) <= RECEIPT_CAP, \"bounded receipt\")",
+        "    # Mask termination across first exclusive ownership acquisition. The caller",
+        "    # still owns whole-group deadlines and preserves any incomplete receipt.",
+        "    masked = {signal.SIGTERM, signal.SIGINT, signal.SIGALRM}",
+        "    previous_mask = signal.pthread_sigmask(signal.SIG_BLOCK, masked)",
+        "    fd = None"
+      ],
+      "afterStartLine": 686,
+      "afterLines": [
+        "    fd = os.open(\"/proc/%d/ns/net\" % os.getpid(), os.O_RDONLY | os.O_CLOEXEC)"
+      ]
+    },
+    {
+      "beforeStartLine": 392,
+      "beforeLines": [
+        "        try:",
+        "            fd = os.open(RECEIPT, os.O_WRONLY | os.O_CREAT | os.O_EXCL |",
+        "                         os.O_NOFOLLOW | os.O_CLOEXEC, 0o600, dir_fd=root_fd)",
+        "            receipt_created = True",
+        "        finally:",
+        "            signal.pthread_sigmask(signal.SIG_SETMASK, previous_mask)",
+        "        before = os.fstat(fd)",
+        "        require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and",
+        "                before.st_uid == os.geteuid() and stat.S_IMODE(before.st_mode) == 0o600,",
+        "                \"private single-link receipt\")",
+        "        view = memoryview(payload)",
+        "        while view:",
+        "            guard()",
+        "            count = os.write(fd, view)",
+        "            require(count > 0, \"receipt progress\")",
+        "            view = view[count:]",
+        "        guard()",
+        "        os.fsync(fd)",
+        "        after = os.fstat(fd)",
+        "        require(identity(after) == identity(before) and after.st_nlink == 1 and",
+        "                after.st_size == len(payload), \"complete same receipt descriptor\")",
+        "        guard()",
+        "        os.fsync(root_fd)",
+        "        receipt_durable = True"
+      ],
+      "afterStartLine": 688,
+      "afterLines": [
+        "        st = os.fstat(fd)",
+        "        return {\"device\": st.st_dev, \"inode\": st.st_ino}"
+      ]
+    },
+    {
+      "beforeStartLine": 417,
+      "beforeLines": [
+        "        if fd is not None:",
+        "            os.close(fd)"
+      ],
+      "afterStartLine": 691,
+      "afterLines": [
+        "        os.close(fd)"
+      ]
+    },
+    {
+      "beforeStartLine": 420,
+      "beforeLines": [
+        "def syscall_ok(result, name):",
+        "    if result != 0:",
+        "        code = ctypes.get_errno()",
+        "        raise OSError(code, name + \": \" + os.strerror(code))",
+        "",
+        ""
+      ],
+      "afterStartLine": 693,
+      "afterLines": []
+    },
+    {
+      "beforeStartLine": 428,
+      "beforeLines": [
+        "    require(len(sys.argv) == 3 and sys.argv[1] == ROOT and sys.argv[2] in PHASES,",
+        "            \"exact ROOT and one fixed phase\")",
+        "    require(os.path.abspath(__file__) == SELF, \"fixed build wrapper source path\")",
+        "    phase = sys.argv[2]",
+        "    cwd = ROOT + \"/\" + phase",
+        "    upper = RUNROOT + \"/cache-upper/\" + phase",
+        "    work = RUNROOT + \"/cache-work/\" + phase",
+        "    binary = ROOT + \"/binaries/\" + phase + \".test\"",
+        "    RECEIPT = \"build-mount-\" + phase + \".json\"",
+        "    argv = [GO, \"test\", \"-c\", \"-p=1\", \"-x\", \"-work\", \"-o\", binary,",
+        "            \"queue.go\", \"queue_test.go\", \"queue_retry_generation_test.go\"]",
+        "    record.update({\"phase\": phase, \"cwd\": cwd, \"argv\": argv, \"binary\": binary,",
+        "                   \"receipt\": ROOT + \"/\" + RECEIPT, \"upper\": upper, \"work\": work,",
+        "                   \"requiredEnvironment\": validate_environment(phase)})"
+      ],
+      "afterStartLine": 695,
+      "afterLines": [
+        "    require(not sys.flags.optimize and sys.flags.isolated and sys.dont_write_bytecode,",
+        "            \"same isolated unoptimized no-bytecode Python entry\")",
+        "    require(os.geteuid() == 0 and os.uname().nodename == \"torah-social\" and",
+        "            os.uname().machine == \"aarch64\", \"same admitted Oracle root/architecture\")",
+        "    require(len(sys.argv) == 3 and os.path.abspath(__file__) == SELF, \"fixed wrapper/request/receipt interface\")",
+        "    request_path, receipt_path = sys.argv[1:3]",
+        "    require(closed_absolute(request_path) and request_path.startswith(REQUEST_DIR + \"/\") and",
+        "            \"/\" not in request_path[len(REQUEST_DIR) + 1:] and",
+        "            closed_absolute(receipt_path) and receipt_path.startswith(RECEIPT_DIR + \"/\") and",
+        "            \"/\" not in receipt_path[len(RECEIPT_DIR) + 1:], \"bounded fixed control locators\")",
+        "    raw_request, request_pin, _ = read_file(request_path, REQUEST_CAP, private=True)",
+        "    request = parse_control(raw_request)",
+        "    command = validate_request(request, request_path, receipt_path)",
+        "    RECEIPT = file_name(command)",
+        "    environment, required_environment = validate_environment(command, request)",
+        "    owner = current_owner()",
+        "    stdio = standard_descriptors(command[\"label\"])",
+        "    original_namespace = namespace()",
+        "    original_net = net_namespace()",
+        "    require(original_namespace == request[\"parentMountNamespace\"], \"exact parent mount namespace before unshare\")",
+        "    require(environment[\"PINKHA_CUTOVER_PARENT_NET_NAMESPACE\"] == \"net:[%d]\" % original_net[\"inode\"],",
+        "            \"original unchanged parent network namespace\")",
+        "    cwd_fd, cwd_stat = keep_directory(command[\"cwd\"])",
+        "    require(identity(cwd_stat) == tuple(request[\"cwdIdentity\"]) and",
+        "            identity(os.stat(\".\", follow_symlinks=False)) == identity(cwd_stat) and",
+        "            os.getcwd() == command[\"cwd\"], \"actual original physical current working directory\")",
+        "    wrapper_bytes, wrapper_pin, _ = read_file(SELF, 96 * 1024, request[\"wrapperSource\"])",
+        "    driver_bytes, driver_pin, driver_fd = read_file(GO, 256 * 1024 * 1024, request[\"driver\"])",
+        "    require(driver_bytes[:4] == b\"\\x7fELF\" and os.fstat(driver_fd).st_mode & 0o111,",
+        "            \"original executable ELF Go driver\")",
+        "    python_bytes, python_pin, _ = read_file(request[\"python\"][\"path\"], 256 * 1024 * 1024, request[\"python\"])",
+        "    unshare_bytes, unshare_pin, _ = read_file(request[\"unshare\"][\"path\"], 256 * 1024 * 1024, request[\"unshare\"])",
+        "    shim_bytes, shim_pin, _ = read_file(UNIT_SHIM, 64 * 1024, request[\"unitShim\"])",
+        "    offline_bytes, offline_pin, _ = read_file(OFFLINE, 64 * 1024)",
+        "    require(offline_pin[\"sha256\"] == OFFLINE_SHA, \"unchanged original network-isolation helper\")",
+        "    previous = previous_closed(request, command)"
+      ]
+    },
+    {
+      "beforeStartLine": 443,
+      "beforeLines": [
+        "    for path in (ROOT, RUNROOT, cwd, VIEW, ROOT + \"/binaries\", TEMP, upper, work):"
+      ],
+      "afterStartLine": 732,
+      "afterLines": [
+        "    for path, expected in request[\"ownedDirectoryIdentities\"].items():"
+      ]
+    },
+    {
+      "beforeStartLine": 445,
+      "beforeLines": [],
+      "afterStartLine": 734,
+      "afterLines": [
+        "        require(identity(st) == tuple(expected), \"actual parent-owned output directory \" + path)"
+      ]
+    },
+    {
+      "beforeStartLine": 446,
+      "beforeLines": [
+        "        if path == ROOT:"
+      ],
+      "afterStartLine": 736,
+      "afterLines": [
+        "        if path == RECEIPT_DIR:"
+      ]
+    },
+    {
+      "beforeStartLine": 448,
+      "beforeLines": [
+        "    require_absent(RECEIPT, root_fd, \"one immutable phase receipt\")",
+        "    require_absent(phase + \".test\", owned[ROOT + \"/binaries\"][\"fd\"], \"one new phase binary\")",
+        "    record[\"wrapperSource\"] = record_wrapper_source()",
+        "    require(identity(os.stat(\".\", follow_symlinks=False)) == owned[cwd][\"identity\"],",
+        "            \"phase cwd descriptor identity\")",
+        "    require(len({(entry[\"identity\"][0], entry[\"identity\"][1]) for entry in owned.values()}) == len(owned),"
+      ],
+      "afterStartLine": 738,
+      "afterLines": [
+        "    require_absent(RECEIPT, root_fd, \"one immutable command READY\")",
+        "    require(len({(v[\"identity\"][0], v[\"identity\"][1]) for v in owned.values()}) == len(owned),"
+      ]
+    },
+    {
+      "beforeStartLine": 455,
+      "beforeLines": [
+        "    for path in (VIEW, upper, work):",
+        "        require_empty(owned[path][\"fd\"], \"fresh \" + path)",
+        "    require(all(owned[path][\"identity\"][0] == ROOT_DEVICE",
+        "                for path in (ROOT, cwd, VIEW, ROOT + \"/binaries\")),",
+        "            \"all persistent output directories are on the admitted ROOT device\")",
+        "    require(owned[RUNROOT][\"identity\"][0] == RUN_DEVICE,",
+        "            \"new RAM output is on the admitted run tmpfs device\")",
+        "    require(owned[upper][\"identity\"][0] == owned[work][\"identity\"][0] ==",
+        "            owned[RUNROOT][\"identity\"][0] == owned[TEMP][\"identity\"][0],",
+        "            \"upper/work and temporary output on same owned RAM filesystem\")"
+      ],
+      "afterStartLine": 741,
+      "afterLines": [
+        "    require_empty(owned[VIEW][\"fd\"], \"underlying unmounted cache-view directory\")",
+        "    if command[\"index\"] == 0:",
+        "        require_empty(owned[UPPER][\"fd\"], \"fresh first-command upper\")",
+        "        require_empty(owned[WORK][\"fd\"], \"fresh first-command work\")"
+      ]
+    },
+    {
+      "beforeStartLine": 466,
+      "beforeLines": [
+        "    for path in (ROOT, RUNROOT):",
+        "        unmounted_exact_subtree(initial_mounts, path, \"owned root\")",
+        "    require(containing_mount(initial_mounts, RUNROOT)[\"fileSystemType\"] == \"tmpfs\",",
+        "            \"RUNROOT is an existing tmpfs directory\")"
+      ],
+      "afterStartLine": 746,
+      "afterLines": [
+        "    for path in (ROOT, BUILD):",
+        "        unmounted_exact_subtree(initial_mounts, path, \"owned root before child namespace\")",
+        "    for path in (UPPER, WORK):",
+        "        owned[path][\"containingMountBefore\"] = containing_mount(initial_mounts, path)"
+      ]
+    },
+    {
+      "beforeStartLine": 472,
+      "beforeLines": [
+        "        for owned_root in (ROOT, RUNROOT):",
+        "            require(not below(path, owned_root) and not below(owned_root, path),",
+        "                    \"read-only input and owned output roots are disjoint\")",
+        "        unmounted_exact_subtree(initial_mounts, path, \"fixed source\")"
+      ],
+      "afterStartLine": 752,
+      "afterLines": [
+        "        for output_root in (ROOT, BUILD):",
+        "            require(not below(path, output_root) and not below(output_root, path),",
+        "                    \"closed read-only input and owned output disjointness\")",
+        "        unmounted_exact_subtree(initial_mounts, path, \"fixed physical source\")"
+      ]
+    },
+    {
+      "beforeStartLine": 477,
+      "beforeLines": [
+        "        require(identity(st) == expected, \"exact admitted \" + name + \" directory\")",
+        "        require(not os.get_inheritable(fd), \"source descriptor is close-on-exec\")",
+        "        admitted.append({",
+        "            \"name\": name, \"path\": path, \"expectedIdentity\": expected,",
+        "            \"executable\": executable, \"fd\": fd,",
+        "            \"beforeDetails\": directory_details(st),",
+        "            \"containingMountBefore\": containing_mount(initial_mounts, path),",
+        "        })",
+        "    require(len({(entry[\"expectedIdentity\"][0], entry[\"expectedIdentity\"][1])",
+        "                 for entry in admitted}) == len(admitted), \"distinct physical source roots\")",
+        "    record[\"ownedDirectoriesBefore\"] = {path: entry[\"details\"] for path, entry in owned.items()}",
+        "    record[\"sourceContainingMountsBefore\"] = {",
+        "        entry[\"name\"]: entry[\"containingMountBefore\"] for entry in admitted}",
+        "    original_namespace = namespace()",
+        "    record[\"originalNamespace\"] = original_namespace"
+      ],
+      "afterStartLine": 757,
+      "afterLines": [
+        "        require(identity(st) == expected and not os.get_inheritable(fd),",
+        "                \"exact fixed physical input owner and close-on-exec descriptor\")",
+        "        admitted.append({\"name\": name, \"path\": path, \"expectedIdentity\": expected,",
+        "                         \"executable\": executable, \"fd\": fd,",
+        "                         \"beforeDetails\": directory_details(st),",
+        "                         \"containingMountBefore\": containing_mount(initial_mounts, path)})",
+        "    require(len({(x[\"expectedIdentity\"][0], x[\"expectedIdentity\"][1]) for x in admitted}) == len(admitted),",
+        "            \"no aliased fixed source roots\")",
+        "    require(not any((x[\"expectedIdentity\"][0], x[\"expectedIdentity\"][1]) ==",
+        "                    (y[\"identity\"][0], y[\"identity\"][1]) for x in admitted for y in owned.values()),",
+        "            \"no source/output physical alias\")",
+        "    record.update({",
+        "        \"commandIndex\": command[\"index\"], \"label\": command[\"label\"], \"cwd\": command[\"cwd\"],",
+        "        \"cwdIdentity\": list(identity(cwd_stat)), \"originalGoArgv\": request[\"originalGoArgv\"],",
+        "        \"request\": request_pin, \"wrapperSource\": wrapper_pin, \"driver\": driver_pin,",
+        "        \"python\": python_pin, \"unshare\": unshare_pin, \"unitShim\": shim_pin, \"offlineHelper\": offline_pin,",
+        "        \"selfOwner\": owner, \"execCountAtReceipt\": 0,",
+        "        \"originalNamespace\": original_namespace, \"originalNetNamespace\": original_net,",
+        "        \"receiptPath\": receipt_path, \"standardDescriptors\": stdio,",
+        "        \"environmentBeforePostReceiptAdditionsSHA256\": request[\"environmentSHA256\"],",
+        "        \"requiredEnvironment\": required_environment, \"postReceiptEnvironmentKeys\": list(POST_ENV_KEYS),",
+        "        \"previousNormalClosedCommand\": previous, \"parentReservation\": request[\"reservation\"],",
+        "        \"parentQualifiedCacheOriginReceipt\": request[\"cacheOrigin\"],",
+        "        \"plainCopyContentAdmissionOwnedByParent\": True,",
+        "        \"plainCopyContentHashesReexecutedByWrapper\": False,",
+        "        \"lowerPrecedence\": list(LOWER_PATHS),",
+        "        \"plainCopiesAreNewOriginsNotRestoredOverlayHandles\": True,",
+        "        \"originalCopyXattrsAppliedByThisWrapper\": False,",
+        "        \"ownedDirectoryIdentities\": request[\"ownedDirectoryIdentities\"],",
+        "    })"
+      ]
+    },
+    {
+      "beforeStartLine": 502,
+      "beforeLines": [
+        "    require(child_namespace != original_namespace, \"new mount namespace before any mount\")"
+      ],
+      "afterStartLine": 797,
+      "afterLines": [
+        "    require(child_namespace != original_namespace and net_namespace() == original_net,",
+        "            \"new mount namespace only; original network namespace retained\")"
+      ]
+    },
+    {
+      "beforeStartLine": 506,
+      "beforeLines": [
+        "    syscall_ok(libc.mount(None, b\"/\", None, MS_REC | MS_PRIVATE, None),",
+        "               \"mount(MS_REC|MS_PRIVATE)\")",
+        "    for path, entry in owned.items():",
+        "        same_path_directory(path, entry[\"identity\"])",
+        "    for entry in admitted:"
+      ],
+      "afterStartLine": 802,
+      "afterLines": [
+        "    syscall_ok(libc.mount(None, b\"/\", None, MS_REC | MS_PRIVATE, None), \"mount(MS_REC|MS_PRIVATE)\")",
+        "    for path, value in owned.items():",
+        "        same_path_directory(path, value[\"identity\"])",
+        "    for item in admitted:"
+      ]
+    },
+    {
+      "beforeStartLine": 512,
+      "beforeLines": [
+        "        name, path = entry[\"name\"], entry[\"path\"]",
+        "        same_path_directory(path, entry[\"expectedIdentity\"])",
+        "        stage = \"self-bind-\" + name"
+      ],
+      "afterStartLine": 807,
+      "afterLines": [
+        "        path = item[\"path\"]",
+        "        same_path_directory(path, item[\"expectedIdentity\"])",
+        "        stage = \"self-bind-\" + item[\"name\"]"
+      ]
+    },
+    {
+      "beforeStartLine": 516,
+      "beforeLines": [
+        "                   \"private exact source self-bind: \" + name)"
+      ],
+      "afterStartLine": 811,
+      "afterLines": [
+        "                   \"private exact source self-bind\")"
+      ]
+    },
+    {
+      "beforeStartLine": 518,
+      "beforeLines": [
+        "        if not entry[\"executable\"]:"
+      ],
+      "afterStartLine": 813,
+      "afterLines": [
+        "        if not item[\"executable\"]:"
+      ]
+    },
+    {
+      "beforeStartLine": 520,
+      "beforeLines": [
+        "        stage = \"readonly-remount-\" + name"
+      ],
+      "afterStartLine": 815,
+      "afterLines": [
+        "        stage = \"readonly-remount-\" + item[\"name\"]"
+      ]
+    },
+    {
+      "beforeStartLine": 522,
+      "beforeLines": [
+        "        syscall_ok(libc.mount(None, path.encode(\"ascii\"), None, flags, None),",
+        "                   \"role-specific read-only self-bind: \" + name)",
+        "    # Prove all three roots read-only BEFORE the writable overlay is requested."
+      ],
+      "afterStartLine": 817,
+      "afterLines": [
+        "        syscall_ok(libc.mount(None, path.encode(\"ascii\"), None, flags, None), \"role-specific readonly remount\")"
+      ]
+    },
+    {
+      "beforeStartLine": 526,
+      "beforeLines": [
+        "    for path in (VIEW, upper, work):"
+      ],
+      "afterStartLine": 819,
+      "afterLines": [
+        "    for path in (VIEW, UPPER, WORK):"
+      ]
+    },
+    {
+      "beforeStartLine": 528,
+      "beforeLines": [
+        "        require_empty(owned[path][\"fd\"], \"fresh pre-overlay \" + path)"
+      ],
+      "afterStartLine": 821,
+      "afterLines": [
+        "    require_empty(owned[VIEW][\"fd\"], \"still-empty underlying cache view\")",
+        "    if command[\"index\"] == 0:",
+        "        require_empty(owned[UPPER][\"fd\"], \"still-fresh first upper\")",
+        "        require_empty(owned[WORK][\"fd\"], \"still-fresh first work\")"
+      ]
+    },
+    {
+      "beforeStartLine": 530,
+      "beforeLines": [
+        "    data = overlay_options(upper, work).encode(\"ascii\")",
+        "    require(len(data) <= 4096, \"bounded fixed overlay option data\")"
+      ],
+      "afterStartLine": 826,
+      "afterLines": [
+        "    data = overlay_options(UPPER, WORK).encode(\"ascii\")",
+        "    require(len(data) <= 4096, \"closed bounded exact overlay options\")"
+      ]
+    },
+    {
+      "beforeStartLine": 535,
+      "beforeLines": [
+        "                         ctypes.c_char_p(data)), \"private cache overlay\")"
+      ],
+      "afterStartLine": 831,
+      "afterLines": [
+        "                         ctypes.c_char_p(data)), \"private exact ordered cache overlay\")"
+      ]
+    },
+    {
+      "beforeStartLine": 538,
+      "beforeLines": [
+        "    verified_cache = verify_overlay(upper, work, owned, rows)",
+        "    stage = \"verified-preexec\""
+      ],
+      "afterStartLine": 834,
+      "afterLines": [
+        "    verified_cache = verify_overlay(UPPER, WORK, owned, rows)",
+        "    stage = \"verified-before-ready\""
+      ]
+    },
+    {
+      "beforeStartLine": 541,
+      "beforeLines": [
+        "        \"verifiedReadOnlySources\": verified_sources,",
+        "        \"verifiedCacheOverlay\": verified_cache,",
+        "        \"namespaceChangedBeforeMount\": True,",
+        "        \"propagationMadePrivateRecursively\": True,",
+        "        \"canonicalModulePathPreserved\": True,",
+        "        \"canonicalGoRootPathPreserved\": True,",
+        "        \"warmCacheAliasFollowed\": False,",
+        "        \"sourceRootMetadataUnchangedBeforeExec\": True,",
+        "        \"freshPhaseUpperAndWork\": True,",
+        "        \"upperAndWorkFilesystem\": \"tmpfs\",",
+        "        \"overlaySpecialEntryScope\": [upper, work],",
+        "        \"overlaySpecialEntryPolicy\": \"Kernel whiteout/opaque/work metadata is allowed only in these owned overlay roles; caller must census and account for it. This is not permission for arbitrary special files in other output directories.\",",
+        "        \"cacheGrowthPolicy\": \"Copy-up, including metadata-triggered full-file copies, consumes the caller's real whole-output/RAM budget. No zero-growth or cache-hit guarantee.\",",
+        "        \"originalSourceDescriptorsCloseOnExec\": True,",
+        "        \"noChildBeforeExec\": True,",
+        "        \"noCleanupOrDeletion\": True,",
+        "        \"parentOwnsClosedRemainingEnvironment\": True,",
+        "        \"parentMustVerifyNamespaceAndUnchangedInputsAfterGroupClosure\": True,"
+      ],
+      "afterStartLine": 837,
+      "afterLines": [
+        "        \"verifiedReadOnlySources\": verified_sources, \"verifiedCacheOverlay\": verified_cache,",
+        "        \"namespaceChangedBeforeMount\": True, \"propagationMadePrivateRecursively\": True,",
+        "        \"canonicalModulePathPreserved\": True, \"canonicalGoRootPathPreserved\": True,",
+        "        \"sharedT2CacheReadOnly\": True, \"sourceRootMetadataUnchangedBeforeExec\": True,",
+        "        \"upperReuseRequiresImmediatePriorPositiveGroupClosure\": True,",
+        "        \"firstCommandUpperAndWorkEmpty\": command[\"index\"] == 0,",
+        "        \"overlaySpecialEntryScope\": [UPPER, WORK],",
+        "        \"overlaySpecialEntryPolicy\": \"Only kernel overlay whiteout/opaque/work entries in these two owned roles; parent counts all allocation and retains partial failure.\",",
+        "        \"privateUpperChargedToUnchangedBuildCapBytes\": BUILD_CAP,",
+        "        \"sharedCacheGrowthCapUnchangedBytes\": SHARED_GROWTH_CAP,",
+        "        \"originalSourceDescriptorsClosedBeforeExec\": True,",
+        "        \"noChildBeforeSoleExec\": True, \"noCleanupDeletionOrFallback\": True,",
+        "        \"parentMustPostReadbackRecountAndVerifyInputsAfterPositiveGroupClosure\": True,"
+      ]
+    },
+    {
+      "beforeStartLine": 560,
+      "beforeLines": [],
+      "afterStartLine": 851,
+      "afterLines": [
+        "    final_control_identity_check()",
+        "    ready_pin = write_ready()"
+      ]
+    },
+    {
+      "beforeStartLine": 561,
+      "beforeLines": [
+        "    write_receipt(\"READY_READONLY_DEPENDENCIES_PRIVATE_CACHE_NOT_GO_BUILD\")",
+        "    # READY is necessary but insufficient. A failure here or at exec retains",
+        "    # READY together with a nonzero command result; the parent must reject it.",
+        "    rows_after_receipt = mountinfo()",
+        "    second_sources = verify_source_mounts(admitted, child_namespace, rows_after_receipt)",
+        "    second_cache = verify_overlay(upper, work, owned, rows_after_receipt)",
+        "    require(second_sources == verified_sources and second_cache == verified_cache,",
+        "            \"same exact sources and overlay after durable receipt\")",
+        "    require(receipt_durable, \"durable pre-exec phase receipt\")"
+      ],
+      "afterStartLine": 854,
+      "afterLines": [
+        "    after_rows = mountinfo()",
+        "    require(verify_source_mounts(admitted, child_namespace, after_rows) == verified_sources and",
+        "            verify_overlay(UPPER, WORK, owned, after_rows) == verified_cache,",
+        "            \"same exact read-only inputs and overlay after durable READY\")",
+        "    require(current_owner() == owner and net_namespace() == original_net and",
+        "            os.getcwd() == command[\"cwd\"] and namespace() == child_namespace,",
+        "            \"same live owner/mount/network/cwd through handoff\")",
+        "    final_control_identity_check()",
+        "    require(hashlib.sha256(canonical(dict(os.environ))).hexdigest() == request[\"environmentSHA256\"],",
+        "            \"entire original environment still exact at handoff\")",
+        "    require(receipt_durable, \"durable READY before sole Go exec\")",
+        "    require(directory_details(os.stat(GO, follow_symlinks=False)) == driver_pin[\"metadata\"],",
+        "            \"same pinned Go pathname on the admitted read-only noatime GOROOT bind\")",
+        "    environment.update({",
+        "        POST_ENV_KEYS[0]: request_path, POST_ENV_KEYS[1]: request_pin[\"sha256\"],",
+        "        POST_ENV_KEYS[2]: receipt_path, POST_ENV_KEYS[3]: str(ready_pin[\"bytes\"]),",
+        "        POST_ENV_KEYS[4]: ready_pin[\"sha256\"],",
+        "    })",
+        "    require(set(environment) - set(os.environ) == set(POST_ENV_KEYS), \"only five declared post-READY environment additions\")",
+        "    disk_reserve(0)"
+      ]
+    },
+    {
+      "beforeStartLine": 571,
+      "beforeLines": [
+        "    # No descriptor opened on an original writable mount is transferred to Go."
+      ],
+      "afterStartLine": 875,
+      "afterLines": []
+    },
+    {
+      "beforeStartLine": 576,
+      "beforeLines": [],
+      "afterStartLine": 879,
+      "afterLines": [
+        "    # Resolve Go through the newly verified RO/noatime canonical GOROOT bind,",
+        "    # never through an original-mount descriptor. The sole exec preserves",
+        "    # this f9 leader PID/startTicks and the exact logical argv."
+      ]
+    },
+    {
+      "beforeStartLine": 578,
+      "beforeLines": [
+        "    os.execve(GO, argv, dict(os.environ))"
+      ],
+      "afterStartLine": 884,
+      "afterLines": [
+        "    os.execve(GO, request[\"originalGoArgv\"], environment)"
+      ]
+    },
+    {
+      "beforeStartLine": 580,
+      "beforeLines": [
+        ""
+      ],
+      "afterStartLine": 886,
+      "afterLines": []
+    },
+    {
+      "beforeStartLine": 587,
+      "beforeLines": [
+        "    failure = {",
+        "        \"status\": \"READONLY_BUILD_WRAPPER_FAILED\",",
+        "        \"stage\": stage, \"errorType\": type(exc).__name__,",
+        "        \"error\": str(exc)[:1024], \"receiptCreated\": receipt_created,",
+        "        \"receiptDurable\": receipt_durable,",
+        "        \"elapsedSeconds\": time.monotonic() - started,",
+        "        \"goBuildExecutionClaim\": False, \"testExecutionClaim\": False,",
+        "    }",
+        "    if root_fd is not None and not receipt_created and time.monotonic() < deadline:",
+        "        try:",
+        "            record[\"failure\"] = failure",
+        "            write_receipt(\"FAIL_READONLY_DEPENDENCIES_PRIVATE_CACHE_NOT_GO_EXECUTED\")",
+        "        except BaseException as receipt_error:",
+        "            failure[\"receiptError\"] = (type(receipt_error).__name__ + \": \" + str(receipt_error))[:512]"
+      ],
+      "afterStartLine": 892,
+      "afterLines": []
+    },
+    {
+      "beforeStartLine": 607,
+      "beforeLines": [
+        "    # Preserve every owned directory, receipt and kernel overlay artifact.",
+        "    # No unmount, path cleanup, global mount change or fallback is attempted.",
+        "    sys.stderr.write(json.dumps(failure, sort_keys=True) + \"\\n\")"
+      ],
+      "afterStartLine": 898,
+      "afterLines": [
+        "    failure = {\"schema\": READY_SCHEMA, \"status\": \"FAIL_PRIVATE_CACHE_WRAPPER\",",
+        "               \"stage\": stage, \"errorType\": type(exc).__name__, \"error\": str(exc)[:1536],",
+        "               \"receiptCreated\": receipt_created, \"receiptDurable\": receipt_durable,",
+        "               \"elapsedSeconds\": time.monotonic() - started,",
+        "               \"goExecSucceededClaim\": False, \"nativeAcceptanceClaim\": False,",
+        "               \"cleanupOrInputMutationAttempted\": False}",
+        "    sys.stderr.write(json.dumps(failure, sort_keys=True, separators=(\",\", \":\")) + \"\\n\")"
+      ]
+    },
+    {
+      "beforeStartLine": 611,
+      "beforeLines": [
+        "    sys.exit(1)"
+      ],
+      "afterStartLine": 906,
+      "afterLines": [
+        "    sys.exit(78)"
+      ]
+    }
+  ],
+  "retainedFunctions": [
+    {
+      "name": "require",
+      "bytes": 91,
+      "sha256": "01ead212f2d2d8e5ff5888ace6d7b135a95e36bc19bff5231a515f0d30faa9d6",
+      "wholeBodyIdentical": true
+    },
+    {
+      "name": "guard",
+      "bytes": 113,
+      "sha256": "dcd8a5382684a48575d0801948cbb9cc5bc09280cde7e38c6cffae8a2115bfcf",
+      "wholeBodyIdentical": true
+    },
+    {
+      "name": "alarm_handler",
+      "bytes": 92,
+      "sha256": "7d598b65f7dd4aebc6f656e0217e1d4b5b257af379275257d512d8fd0947af8c",
+      "wholeBodyIdentical": true
+    },
+    {
+      "name": "identity",
+      "bytes": 86,
+      "sha256": "378a7a70cfacef6572a996871e15cd5a2e3be2b628e1d758550882db032eee05",
+      "wholeBodyIdentical": true
+    },
+    {
+      "name": "directory_details",
+      "bytes": 330,
+      "sha256": "a4c8e999bf4b715171cc8d6e245803cfb347d7b6d5436580df88361c90dd6ef3",
+      "wholeBodyIdentical": true
+    },
+    {
+      "name": "open_directory",
+      "bytes": 596,
+      "sha256": "ca409867d0002e87578b78ce1912b4f3dfc6db89c797ffdfe7826c90d2f5bfe4",
+      "wholeBodyIdentical": true
+    },
+    {
+      "name": "keep_directory",
+      "bytes": 292,
+      "sha256": "bc20ec2bc143e939c5825e5d1fcc0774073cece5b58d6ae332828c1926b20445",
+      "wholeBodyIdentical": true
+    },
+    {
+      "name": "same_path_directory",
+      "bytes": 248,
+      "sha256": "96c475e9577bb88114b0f800a1eed55bc213574175c6ae01194434ab4725298c",
+      "wholeBodyIdentical": true
+    },
+    {
+      "name": "namespace",
+      "bytes": 311,
+      "sha256": "3b4091ef76053d8f9a1fee57222905ddfef46615368354814bf7996abfbc465c",
+      "wholeBodyIdentical": true
+    },
+    {
+      "name": "unescape_mount_field",
+      "bytes": 295,
+      "sha256": "42828f3b333ca3da6011338214eb3d9cf76853c8635b2e7dcf368cbd9688cc6a",
+      "wholeBodyIdentical": true
+    },
+    {
+      "name": "mountinfo",
+      "bytes": 1438,
+      "sha256": "fea9864b36ac895d4e77b51e2405f4480c5a6122d4242ab7e829bd9882f36765",
+      "wholeBodyIdentical": true
+    },
+    {
+      "name": "below",
+      "bytes": 96,
+      "sha256": "31a55c9bea2d994fe12c026554856dc8d949cfa83cd2b43d6143ebf517b3b300",
+      "wholeBodyIdentical": true
+    },
+    {
+      "name": "containing_mount",
+      "bytes": 233,
+      "sha256": "a63f6ac23db63574a113f198bfa61a449415507189fa0af317b6b43adb471eb4",
+      "wholeBodyIdentical": true
+    },
+    {
+      "name": "require_absent",
+      "bytes": 233,
+      "sha256": "c19b1513b39f00506d896e56fd764e295177ec92b23b0f44eec7caf0ca8a1a2b",
+      "wholeBodyIdentical": true
+    },
+    {
+      "name": "require_empty",
+      "bytes": 165,
+      "sha256": "d40d1247ea5f319131fa18f6577f8e49b3e71b73eec7cb6c369406a43b0ace09",
+      "wholeBodyIdentical": true
+    },
+    {
+      "name": "unmounted_exact_subtree",
+      "bytes": 172,
+      "sha256": "da4341f40ab4ea4f5c86273e1de1dd3042f1c908e79f0573ad13eb5ea3da596c",
+      "wholeBodyIdentical": true
+    },
+    {
+      "name": "private_mount",
+      "bytes": 158,
+      "sha256": "c0514866a9cc3c0396e51dee04937039cb120fefa466b21dccca386e7d49bfcf",
+      "wholeBodyIdentical": true
+    },
+    {
+      "name": "expected_bind_root",
+      "bytes": 183,
+      "sha256": "ffbbf07bde3e01744514f8d10d6d15ef989b9337d475c566054c76b3d9f6b3ff",
+      "wholeBodyIdentical": true
+    },
+    {
+      "name": "verify_source_mounts",
+      "bytes": 2358,
+      "sha256": "cdc0c132652946f409ca049956755aa36ad050f67e588ba8ccde4cbd26063d93",
+      "wholeBodyIdentical": true
+    },
+    {
+      "name": "syscall_ok",
+      "bytes": 145,
+      "sha256": "7647105d1ad3760f97fd699e2e0dee0be9ee72e7c2e1195917e95e3a4f16e66e",
+      "wholeBodyIdentical": true
+    }
+  ],
+  "logicalCommandBasis": {
+    "commands": [
+      {
+        "index": 0,
+        "label": "unit-application",
+        "kind": "unit",
+        "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt2/source/heart",
+        "package": "./core/application",
+        "methods": [
+          "TestPinkhaAccountRunRotatesSameAppAndRejectsOldBinding",
+          "TestPinkhaAccountRunPendingRetirementCannotRepublish",
+          "TestPinkhaAccountRunSupersessionAndClosePreserveOnlyNewestPending",
+          "TestPinkhaAccountRunFailedActivationStaysRetiredUntilExplicitSuccess",
+          "TestPinkhaAccountSelectionCaptureClaimsOnlyItsOriginalInvocation",
+          "TestPinkhaAccountSelectionLateFailureRetiresOnlyItsOwnActivation",
+          "TestPinkhaAccountRunAdmittedLeaseDrainsBeforeReplacement",
+          "TestPinkhaAccountRunRejectsMalformedCancelledAndUnpublishedBindings",
+          "TestPinkhaAppLeaseExcludesStopAndReleasesOnce",
+          "TestPinkhaAppLeaseRejectsCancelledContextWithoutLock",
+          "TestService_AccountSelect",
+          "TestService_AccountStop",
+          "TestService_AccountStopRemoveData",
+          "TestStartFailure"
+        ]
+      },
+      {
+        "index": 1,
+        "label": "unit-clipboard",
+        "kind": "unit",
+        "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt2/source/heart",
+        "package": "./core/block/editor/clipboard",
+        "methods": [
+          "TestPinkhaClipboard_TransportModelsDetachReservedMarks",
+          "TestPinkhaClipboard_CopyDetachesFullPartialAndMultipleRanges",
+          "TestPinkhaClipboard_CutUndoRedoPreservesOriginalIdentity",
+          "TestPinkhaClipboard_PasteAnyStripsSuppliedAnchorsWithoutChangingSource",
+          "TestPinkhaClipboard_PasteMalformedTextAndMarksUsesOriginalSanitizer",
+          "TestPinkhaClipboard_PasteHTMLStripsReservedHrefKeepsOrdinaryLink",
+          "TestPinkhaClipboard_CodeHTMLRoundTripPreservesLiteralText"
+        ]
+      },
+      {
+        "index": 2,
+        "label": "unit-core",
+        "kind": "unit",
+        "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt2/source/heart",
+        "package": "./core",
+        "methods": [
+          "TestPinkhaTorahSpaceIndexWireRequestRefusesInvalidAndVersionedInput",
+          "TestPinkhaTorahSpaceIndexWireRoundTripAndIncompleteProjection",
+          "TestPinkhaTorahSpaceIndexWireRejectsUncorrelatedOrContradictorySnapshot",
+          "TestPinkhaTorahSpaceIndexWireWithholdsAllSnapshotAfterJoinedAuthorityError",
+          "TestPinkhaNativeRequestIdentityBindsScopeOperationAndExactBytes",
+          "TestPinkhaNativeRunWireRefusesBeforeOriginalInvocation",
+          "TestPinkhaNativeRunWireErrorNeverPublishesNativePrivateText"
+        ]
+      },
+      {
+        "index": 3,
+        "label": "unit-indexer",
+        "kind": "unit",
+        "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt2/source/heart",
+        "package": "./core/indexer",
+        "methods": [
+          "TestPinkhaIndexerEveryTransactionFailureSettlesAcceptedTasks",
+          "TestPinkhaIndexerPerTaskFailureDoesNotPoisonCommittedNeighbor",
+          "TestPinkhaIndexerCanceledCallerCannotBlockTransactionWorker"
+        ]
+      },
+      {
+        "index": 4,
+        "label": "unit-service",
+        "kind": "unit",
+        "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt2/source/heart",
+        "package": "./clientlibrary/service",
+        "methods": [
+          "TestPinkhaTorahSpaceIndexGeneratedByteBoundary",
+          "TestPinkhaNativeRunOriginalGeneratedByteBoundaryRefusesBeforeInvoke"
+        ]
+      },
+      {
+        "index": 5,
+        "label": "unit-spaceindex",
+        "kind": "unit",
+        "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt2/source/heart",
+        "package": "./pkg/lib/localstore/objectstore/spaceindex",
+        "methods": [
+          "TestPinkhaNativeMetadataHeadsAndAdmissionShareTheOriginalTransaction",
+          "TestPinkhaTerminalAdmissionRequiresOriginalTombstoneAndPreservesDeletionAudit",
+          "TestPinkhaCollectionBoundNeverSucceedsWithPrefix"
+        ]
+      },
+      {
+        "index": 6,
+        "label": "unit-spaceloader",
+        "kind": "unit",
+        "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt2/source/heart",
+        "package": "./space/internal/components/spaceloader",
+        "methods": [
+          "TestPinkhaReadinessLoadedFenceDoesNotStartOrWait",
+          "TestPinkhaReadinessLoadedFenceBusyAndRetirement",
+          "TestPinkhaReadinessCloseDuringNativeLoading"
+        ]
+      },
+      {
+        "index": 7,
+        "label": "compile-core-acceptance",
+        "kind": "build",
+        "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt2/source/heart",
+        "package": "./core",
+        "binary": "core-acceptance.test"
+      },
+      {
+        "index": 8,
+        "label": "compile-service-acceptance",
+        "kind": "build",
+        "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt2/source/heart",
+        "package": "./clientlibrary/service",
+        "binary": "service-acceptance.test"
+      },
+      {
+        "index": 9,
+        "label": "fullspace-prepare",
+        "kind": "native",
+        "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt4/source/heart",
+        "methods": [
+          "TestPinkhaTorahSpaceIndexActualNativeTransitions"
+        ],
+        "binary": "core-acceptance.test"
+      },
+      {
+        "index": 10,
+        "label": "fullspace-cold",
+        "kind": "native",
+        "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt4/source/heart",
+        "methods": [
+          "TestPinkhaTorahSpaceIndexActualColdProcess"
+        ],
+        "binary": "core-acceptance.test"
+      },
+      {
+        "index": 11,
+        "label": "fullspace-read-wire",
+        "kind": "native",
+        "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt4/source/heart",
+        "methods": [
+          "TestPinkhaTorahSpaceIndexActualGeneratedRPCAndByteColdSnapshot"
+        ],
+        "binary": "service-acceptance.test"
+      },
+      {
+        "index": 12,
+        "label": "fullspace-failed-index-wire",
+        "kind": "native",
+        "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt4/source/heart",
+        "methods": [
+          "TestPinkhaTorahCutoverGeneratedRPCAndByteRetainIndexFailure"
+        ],
+        "binary": "service-acceptance.test"
+      },
+      {
+        "index": 13,
+        "label": "native-run-prepare",
+        "kind": "native",
+        "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt4/source/heart",
+        "methods": [
+          "TestPinkhaNativeRunActualQueuedWriteActivationAndDrain"
+        ],
+        "binary": "core-acceptance.test"
+      },
+      {
+        "index": 14,
+        "label": "native-run-cold",
+        "kind": "native",
+        "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt4/source/heart",
+        "methods": [
+          "TestPinkhaNativeRunActualColdProcessRejectsPreviousBindings"
+        ],
+        "binary": "core-acceptance.test"
+      },
+      {
+        "index": 15,
+        "label": "native-run-byte-copy",
+        "kind": "native",
+        "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt4/source/heart",
+        "methods": [
+          "TestPinkhaNativeRunActualGeneratedBytesColdCopy"
+        ],
+        "binary": "service-acceptance.test"
+      }
+    ],
+    "source": {
+      "gitBlob": "236ebbcef32c07b5a81c4d19265dd768c228080a",
+      "sha256": "f4e0c02dbba932e6e1f48eb64318546ab6dcf47c590b7f2cf04b96ee1a938cc3"
+    },
+    "literalInputs": [
+      {
+        "line": "UNIT_METHODS = {'anystorage': ('./space/spacecore/storage/anystorage', ['TestPinkhaNativeRootPreservesSignedAndUnsignedDerivedIdentity', 'TestPinkhaNativeRootRefusesRehashedForgeryAndNoncanonicalDerivedWrapper']), 'application': ('./core/application', ['TestPinkhaAccountRunRotatesSameAppAndRejectsOldBinding', 'TestPinkhaAccountRunPendingRetirementCannotRepublish', 'TestPinkhaAccountRunSupersessionAndClosePreserveOnlyNewestPending', 'TestPinkhaAccountRunFailedActivationStaysRetiredUntilExplicitSuccess', 'TestPinkhaAccountSelectionCaptureClaimsOnlyItsOriginalInvocation', 'TestPinkhaAccountSelectionLateFailureRetiresOnlyItsOwnActivation', 'TestPinkhaAccountRunAdmittedLeaseDrainsBeforeReplacement', 'TestPinkhaAccountRunRejectsMalformedCancelledAndUnpublishedBindings', 'TestPinkhaAppLeaseExcludesStopAndReleasesOnce', 'TestPinkhaAppLeaseRejectsCancelledContextWithoutLock', 'TestService_AccountSelect', 'TestService_AccountStop', 'TestService_AccountStopRemoveData', 'TestStartFailure']), 'clipboard': ('./core/block/editor/clipboard', ['TestPinkhaClipboard_TransportModelsDetachReservedMarks', 'TestPinkhaClipboard_CopyDetachesFullPartialAndMultipleRanges', 'TestPinkhaClipboard_CutUndoRedoPreservesOriginalIdentity', 'TestPinkhaClipboard_PasteAnyStripsSuppliedAnchorsWithoutChangingSource', 'TestPinkhaClipboard_PasteMalformedTextAndMarksUsesOriginalSanitizer', 'TestPinkhaClipboard_PasteHTMLStripsReservedHrefKeepsOrdinaryLink', 'TestPinkhaClipboard_CodeHTMLRoundTripPreservesLiteralText']), 'core': ('./core', ['TestPinkhaTorahSpaceIndexWireRequestRefusesInvalidAndVersionedInput', 'TestPinkhaTorahSpaceIndexWireRoundTripAndIncompleteProjection', 'TestPinkhaTorahSpaceIndexWireRejectsUncorrelatedOrContradictorySnapshot', 'TestPinkhaTorahSpaceIndexWireWithholdsAllSnapshotAfterJoinedAuthorityError', 'TestPinkhaNativeRequestIdentityBindsScopeOperationAndExactBytes', 'TestPinkhaNativeRunWireRefusesBeforeOriginalInvocation', 'TestPinkhaNativeRunWireErrorNeverPublishesNativePrivateText']), 'indexer': ('./core/indexer', ['TestPinkhaIndexerEveryTransactionFailureSettlesAcceptedTasks', 'TestPinkhaIndexerPerTaskFailureDoesNotPoisonCommittedNeighbor', 'TestPinkhaIndexerCanceledCallerCannotBlockTransactionWorker']), 'service': ('./clientlibrary/service', ['TestPinkhaTorahSpaceIndexGeneratedByteBoundary', 'TestPinkhaNativeRunOriginalGeneratedByteBoundaryRefusesBeforeInvoke']), 'spaceindex': ('./pkg/lib/localstore/objectstore/spaceindex', ['TestPinkhaNativeMetadataHeadsAndAdmissionShareTheOriginalTransaction', 'TestPinkhaTerminalAdmissionRequiresOriginalTombstoneAndPreservesDeletionAudit', 'TestPinkhaCollectionBoundNeverSucceedsWithPrefix']), 'spaceloader': ('./space/internal/components/spaceloader', ['TestPinkhaReadinessLoadedFenceDoesNotStartOrWait', 'TestPinkhaReadinessLoadedFenceBusyAndRetirement', 'TestPinkhaReadinessCloseDuringNativeLoading']), 'torahops': ('./core/block/editor/torahops', ['TestCutoverNativeCommittedBeginRetainsReceiptAfterIndexFailure', 'TestCutoverNativeCommittedImportRetainsReceiptAfterIndexFailure', 'TestCutoverNativeCommittedAssociationRetainsReceiptAfterIndexFailure', 'TestNativeReadinessCurrentACLWithholdsCallbackAfterRealRevocation'])}",
+        "sha256": "28ef75e864a4ff39d877beb01dab2048c1a52a54225ce39d2a9abd6e5a418f05"
+      },
+      {
+        "line": "FULLSPACE_NATIVE_METHODS = {'prepare': 'TestPinkhaTorahSpaceIndexActualNativeTransitions', 'cold': 'TestPinkhaTorahSpaceIndexActualColdProcess', 'read-wire': 'TestPinkhaTorahSpaceIndexActualGeneratedRPCAndByteColdSnapshot', 'failed-index-wire': 'TestPinkhaTorahCutoverGeneratedRPCAndByteRetainIndexFailure'}",
+        "sha256": "97ff68cba480befe2e8a9c91d6f879fecc7f94575cc5389fea6c76319ba7cd1f"
+      },
+      {
+        "line": "NATIVE_RUN_METHODS = {'prepare': 'TestPinkhaNativeRunActualQueuedWriteActivationAndDrain', 'cold': 'TestPinkhaNativeRunActualColdProcessRejectsPreviousBindings', 'byte-copy': 'TestPinkhaNativeRunActualGeneratedBytesColdCopy'}",
+        "sha256": "a56bc7b67a4080033fb9a21419a17687258a0602b8aa80bc9096a022e464325d"
+      }
+    ]
+  },
+  "parentOwnedObligations": [
+    "Actual new plain cache-copy byte/current-metadata admission remains mandatory and unfinished at this source checkpoint.",
+    "Root owns the original source/toolchain/fixture/test/resource gates and the new strict unit shim.",
+    "The wrapper never treats READY as a native/test/cache-fit result."
+  ],
+  "unpublishedDraftCorrection": "Before this first source freeze, descriptor exec was replaced with canonical GO-path exec after verifying its RO/noatime bind; no original-mount file descriptor is transferred."
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "pinkha-root-fixed-origin-v2-caller-source-peer-v1",
+  "status": "SOURCE_CALLER_REVIEW_CLEAR_NO_EXECUTION_GRANT_YET",
+  "dateUTC": "2026-11-28 22:13:48 UTC",
+  "inputs": {
+    "caller": {
+      "gitBlob": "55e590f87c664cade34a0943f1d13e09419cace1",
+      "bytes": 15597,
+      "sha256": "7255a947c162274f9bd730fd5b5b672eeff90bcd09d6144caa419dbd633083a6"
+    },
+    "wrapper": {
+      "gitBlob": "3cfd9822be783aa1391af6cf9e60bcffbdcfca97",
+      "bytes": 16777,
+      "sha256": "e6938b1ce2eff9359348dcfebab272520b376c2ea7123d9db41d33c29309efcf"
+    },
+    "contract": {
+      "gitBlob": "f775c7fe01e9632b1fce8c1ee25084be66a78e4d",
+      "bytes": 12194,
+      "sha256": "320f8653155aaa383f2b68058498f6bfd9dc302c1a7995ad0cb1ebb3ac7f3c42"
+    },
+    "twoEditInverse": {
+      "gitBlob": "0b68c2ce3725ebd544dc9eb50a61a1d95290cb83",
+      "bytes": 2054,
+      "sha256": "3aa9e85b9a6b4d30f5f606d4785b41c3d5733252d20c7eceecf097e44614d215"
+    },
+    "originalF9": {
+      "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+      "bytes": 9527,
+      "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+    },
+    "library": {
+      "gitBlob": "07eba14d5fc8d4108c69304593604a144353ad06",
+      "bytes": 51644,
+      "sha256": "a899847c2a91c0a4b8a3b9f22dfabf65876ad986d8ed36f81097562eeecac711"
+    },
+    "libraryPeer": {
+      "gitBlob": "5555d26fc6d683a8a7b5ef0537563cf357d38312",
+      "bytes": 6082,
+      "sha256": "123ef0cede018ac89ec500ccbe7a2d6b56b6376728f0be3da67ee84d1da1f521"
+    }
+  },
+  "independentReview": {
+    "wholeCurrentCallerRead": true,
+    "wholeWrapperRead": true,
+    "wholeTwoEditForwardInverse": true,
+    "originalF9FolderConversionAndSaveDigestObserveInterfacesRead": true,
+    "noParseOrImportOrChildExecution": true
+  },
+  "findings": [
+    "The caller pins and imports exact source bytes without atime writes. The unchanged f9 accepts the supplied string folder by converting it to Path internally. Its original started/result/log ownership and cleanup logic are preserved.",
+    "One f9 group runs the exact pipe wrapper; the library child remains inside it. Actual normal exit, positive full-group absence, no forced cleanup/signals/cleanup/retention errors, original complete logs, full child group/argv/exit/EOF and source joins precede acceptance.",
+    "The child keeps the exact original45s/256MiB/CPU40+45/FSIZE0/CORE0 limits. Bounded pipes avoid changing that file-write policy. The wrapper retains original stdout bytes and no private payload; only declared public source/control records and metadata enter receipts.",
+    "The complete evidence root has a closed2-member top-level and six-member command scope, bounded file sizes and256KiB allocation. Exclusive0600 files and0700 root ownership, full readback, directory sync, encoded final receipt reservation and post-write allocation/input checks precede qualified stdout.",
+    "Normal observation60s and original f9 cleanup plus bounded retention85s are distinct. A failed or late finalization cannot qualify an earlier PASS artifact; Root must still require the original normal tool result and exact qualified final stdout.",
+    "The count-label correction renames initial fields to declared counts and records actual1+1 only after all normal child/group/artifact joins. Its complete two-edit inverse recovers the previous caller; all original predicates and I/O/process logic are unchanged."
+  ],
+  "limitations": [
+    "E independently reviews the pipe's direct-child signaling/WNOWAIT/EOF/NOATIME implementation before Root's separate concrete runtime grant.",
+    "The library and actual observer summary were staged, but these caller/wrapper sources have not yet been installed or executed at this review point.",
+    "No current byte proof, compiler/cache release, Native117, Swift23,N64,C16 or Apple acceptance follows from this review."
+  ],
+  "actualOriginRequirements": {
+    "metadataEntriesPerPass": 6513,
+    "wholeFileHashes": 5742,
+    "wholeFileBytes": 347876210,
+    "exactOriginalStdoutRequired": true,
+    "noCopiedPayloadEmitted": true,
+    "noCacheMutationOrMount": true
+  }
+}

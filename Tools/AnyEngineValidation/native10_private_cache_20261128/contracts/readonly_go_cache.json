@@ -1,0 +1,168 @@
+{
+  "schema": "pinkha-native10-private-cache-wrapper-caller-contract-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_NOT_EXECUTED",
+  "source": {
+    "gitBlob": "462251127f628bea096ba803fce9c3694f90aa2f",
+    "bytes": 54188,
+    "sha256": "fdf32709c55237bcd8da5475ad1c8f97ad88514d579613052605bf1c4bd1dddf"
+  },
+  "derivationBasis": {
+    "gitBlob": "2ac43f9502d77c5c546a2a02017a7199f8ea5386",
+    "bytes": 27181,
+    "sha256": "ba6150fc516a8c5cefcf471355a99b52b019ace70fd823bcf740c11dd7e29533"
+  },
+  "sourcePath": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/readonly_go_cache.py",
+  "unitShimPath": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/go_unit_exec_cache_v2.py",
+  "runtimeRoot": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/runtime-attempt10",
+  "buildRoot": "/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt10-20261127",
+  "f9Argv": [
+    "<freshly parent-admitted same Python>",
+    "-I",
+    "-B",
+    "<sourcePath>",
+    "<runtimeRoot>/cache-requests/<two-digit-index>-<label>.json",
+    "<runtimeRoot>/cache-receipts/<two-digit-index>-<label>.json"
+  ],
+  "request": {
+    "schema": "pinkha-native97-private-cache-request-v1",
+    "fieldNames": [
+      "schema",
+      "commandIndex",
+      "label",
+      "originalGoArgv",
+      "cwd",
+      "cwdIdentity",
+      "environmentSHA256",
+      "driver",
+      "python",
+      "unshare",
+      "unitShim",
+      "wrapperSource",
+      "parentMountNamespace",
+      "ownedDirectoryIdentities",
+      "cacheOrigin",
+      "previous",
+      "receipt",
+      "reservation"
+    ],
+    "filePinShape": {
+      "path": "absolute physical caller-admitted path",
+      "bytes": "positive exact integer",
+      "sha256": "64 lowercase hexadecimal"
+    },
+    "environmentSHA256": "SHA256 of complete original environment serialized by Python json.dumps(sort_keys=True,separators=(',', ':'),ensure_ascii=True)+'\\n'. No environment values outside the required public subset are retained in READY.",
+    "originalGoArgv": "Exact closed command table from f4e; only the explicit new v2 unit-shim path and attempt10 output/overlay/cache locations differ.",
+    "previous": "null only index0; otherwise request/ready/result pins for index-1. Positive normal f9 result, exact prior READY/request/PID/source/origin correspondence required; no old PID probe.",
+    "receipt": {
+      "schema": "pinkha-native97-private-cache-ready-v1",
+      "maximumBytes": 65536,
+      "path": "fixed matching command receipt",
+      "postEnvironmentKeys": [
+        "PINKHA_GO_CACHE_REQUEST",
+        "PINKHA_GO_CACHE_REQUEST_SHA256",
+        "PINKHA_GO_CACHE_READY_RECEIPT",
+        "PINKHA_GO_CACHE_READY_BYTES",
+        "PINKHA_GO_CACHE_READY_SHA256"
+      ]
+    },
+    "reservation": {
+      "requestBytes": 65536,
+      "receiptBytes": 65536,
+      "evidenceCapBytes": 134217728,
+      "buildCapBytes": 838860800,
+      "sharedCacheGrowthCapBytes": 67108864,
+      "rootLiveFloorBytes": 2147483648,
+      "developmentLiveFloorBytes": 536870912,
+      "evidenceAllocatedBeforeRequestBytes": "actual parent census, strictly below evidence cap minus both reserved control maxima"
+    },
+    "cacheOrigin": "Mandatory path/bytes/SHA binding of the parent's actually qualified new-origin receipt. The wrapper does not independently hash the 5742 copied cache files and cannot promote the failed metadata observations.",
+    "ownedDirectories": "Exact private dev2064 five-tuples for ROOT,BUILD,requests,receipts,cache-view,cache-upper,cache-work,temporary,binaries."
+  },
+  "ready": {
+    "schema": "pinkha-native97-private-cache-ready-v1",
+    "status": "READY_PRIVATE_READONLY_CACHE_BEFORE_GO_EXEC_NOT_NATIVE_ACCEPTANCE",
+    "fieldsForUnitShim": [
+      "commandIndex",
+      "label",
+      "cwd",
+      "originalGoArgv",
+      "request",
+      "wrapperSource",
+      "driver",
+      "selfOwner",
+      "originalNamespace",
+      "isolatedNamespace",
+      "originalNetNamespace",
+      "execCountAtReceipt"
+    ],
+    "selfOwnerFields": [
+      "pid",
+      "pgid",
+      "sid",
+      "startTicks"
+    ],
+    "pinTransport": "The five absent-before environment keys are populated only after exclusive write, file+directory fsync and complete READY byte readback. READY's own future SHA is not embedded inside itself or the request.",
+    "shimRequiredJoins": [
+      "Whole request and READY SHA/bytes vs the five exec environment keys.",
+      "Actual f9 started argv equals the six-element Python wrapper argv.",
+      "Live Go ancestor PID/startTicks == READY.selfOwner; /proc cmdline equals originalGoArgv; /proc exe full pin equals admitted driver.",
+      "Owner and shim mount namespace equal READY.isolatedNamespace before the unchanged original net-unshare.",
+      "Original network namespace remains unchanged by this mount-only wrapper."
+    ]
+  },
+  "mountPolicy": {
+    "scope": "Child mount namespace only; no host/parent mount change, no shell, no cleanup or fallback.",
+    "originalModule": "/root/go/pkg/mod",
+    "originalGoRoot": "/mnt/development/toolchains/go1.27.4/go",
+    "roleFlags": {
+      "moduleAndCacheLowers": [
+        "ro",
+        "nosuid",
+        "nodev",
+        "noexec",
+        "noatime"
+      ],
+      "goRoot": [
+        "ro",
+        "nosuid",
+        "nodev",
+        "noatime"
+      ],
+      "mergedCache": [
+        "rw",
+        "nosuid",
+        "nodev",
+        "noexec",
+        "noatime"
+      ]
+    },
+    "lowerPrecedence": [
+      "/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127",
+      "/mnt/development/projects/evidence/pinkha-w1-generated-ram-custody-20261128-attempt2/queue-candidate",
+      "/mnt/development/projects/evidence/pinkha-w1-generated-ram-custody-20261128-attempt2/structural/cache-upper/candidate",
+      "/mnt/development/projects/evidence/pinkha-w1-generated-ram-custody-20261128-attempt2/structural/cache-upper/baseline"
+    ],
+    "overlayOptions": [
+      "index=off",
+      "metacopy=off",
+      "redirect_dir=nofollow"
+    ],
+    "firstCommand": "upper/work/view empty; every later command requires same roots and previous normal positive group closure. Underlying view remains empty in the parent.",
+    "specialOutputRole": "Kernel whiteout/opaque/work metadata only in owned upper/work; parent counts all of its allocation under the unchanged800MiB build budget.",
+    "sourceDescriptors": "No original read/write directory/file descriptor transfers to Go; sole exec resolves the freshly verified canonical RO/noatime GOROOT path.",
+    "noSandboxClaim": "This is a mount boundary for fixed tool/cache paths and a reviewed cooperative workload, not a general filesystem sandbox or defense against a concurrent host administrator."
+  },
+  "qualificationBoundaries": {
+    "wrapperSetupSeconds": 10,
+    "requestMaximumBytes": 65536,
+    "readyMaximumBytes": 65536,
+    "sameNativeLimits": true,
+    "noActualNewCacheOriginAdmission": true,
+    "noOriginalSourceOrNativeGateRelaxation": true,
+    "cacheHitAssumed": false,
+    "buildFitGuaranteed": false,
+    "oldOverlayIdentityOrXattrRestorationClaim": false,
+    "runtimeRelease": "Root only after full new-origin bytes/current identities, source/shim/main peers, all original native gates and exclusive ownership.",
+    "finalization": "Parent must preserve failed/partial artifacts, count post-write allocations, whole-read receipts and source, enforce all live floors, and prove every owned group positively absent before acceptance."
+  }
+}

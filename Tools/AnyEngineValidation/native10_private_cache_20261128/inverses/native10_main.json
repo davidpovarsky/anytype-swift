@@ -1,0 +1,220 @@
+{
+  "schema": "pinkha-root-native10-exact-main-derivative-v1",
+  "status": "SOURCE_CANDIDATE_UNPARSED_UNRUN",
+  "before": {
+    "gitBlob": "236ebbcef32c07b5a81c4d19265dd768c228080a",
+    "bytes": 184363,
+    "sha256": "f4e0c02dbba932e6e1f48eb64318546ab6dcf47c590b7f2cf04b96ee1a938cc3"
+  },
+  "after": {
+    "gitBlob": "aff1e7b66e34b224dd23748db16da0cd71937976",
+    "bytes": 192559,
+    "sha256": "4b5230ffa3566b5a54188f5309442ba934c3e5ad90754114db69ccb6b8c18e25"
+  },
+  "editEncoding": "Apply each unique exact literal in listed order. Inverse reverses edits; full before/after bytes compared.",
+  "edits": [
+    {
+      "label": "explicit Native10 continuation scope",
+      "before": "No old accepted core40/RPC5/E17 suites or retained external accounts are used.\nThis successor selects the existing physical T2 shared cache as a new origin;\nit does not restore the absent historical E cache or claim a cache hit.\n",
+      "after": "No old accepted core40/RPC5/E17 suites or retained external accounts are used.\nThis successor uses the reviewed child-only private-cache overlay, explicit new\nplain-copy origin proof and v2 live-Go unit ownership protocol. The T2 lower is\nread-only; all private output stays inside the original build/evidence caps.\nNeither old overlay restoration nor cache hit/build fit is inferred. A primary\nreceipt is provisional until the final terminal/readback/resource gate closes.\n"
+    },
+    {
+      "label": "fixed new control paths and reviewed source pins",
+      "before": "MIB = 1024**2\n",
+      "after": "MIB = 1024**2\nCACHE_PREPARATION = Path('/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1')\nCACHE_SUPPORT = CACHE_PREPARATION/'native10_cache_parent.py'\nCACHE_SUPPORT_SHA = 'acd0d2fcdfed645beb2e71fe1c4dd1a68941b50897421322465fb41ff03cffc8'\nCACHE_ORIGIN_LIBRARY = CACHE_PREPARATION/'plain_cache_origin.py'\nCACHE_ORIGIN_LIBRARY_SHA = 'REQUIRED_EXACT_C_LIBRARY_SHA_BEFORE_PUBLICATION'\nCACHE_ORIGIN_RECEIPT = CACHE_PREPARATION/'cache-origin-admission.json'\nCACHE_UNIT_EXEC = CACHE_PREPARATION/'go_unit_exec_cache_v2.py'\nCACHE_UNIT_EXEC_SHA = '9006f2faae659048256d7379642bdb22abfb905c2ca6385004050c6609e9d9e4'\nCACHE_WRAPPER = CACHE_PREPARATION/'readonly_go_cache.py'\nCACHE_WRAPPER_SHA = 'fdf32709c55237bcd8da5475ad1c8f97ad88514d579613052605bf1c4bd1dddf'\nCACHE_VIEW = Path('/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt10-20261127/cache-view')\n_cache_support = None\n"
+    },
+    {
+      "label": "single explicit parent helper ownership",
+      "before": "def main():\n    if sys.flags.optimize:",
+      "after": "def main():\n    global _cache_support\n    if sys.flags.optimize:"
+    },
+    {
+      "label": "mandatory actual new-origin receipt pins, no default",
+      "before": "    parser.add_argument('--source-completion-sha', required=True)\n",
+      "after": "    parser.add_argument('--source-completion-sha', required=True)\n    parser.add_argument('--plain-cache-origin-bytes', required=True, type=int)\n    parser.add_argument('--plain-cache-origin-sha', required=True)\n"
+    },
+    {
+      "label": "fresh runtime10 and closed actual-origin arguments",
+      "before": "    require(args.root == PARENT/'runtime-attempt9', 'one exact exclusive retained20 continuation with the new T2 cache origin')",
+      "after": "    require(args.root == PARENT/'runtime-attempt10', 'one exact exclusive retained20 continuation with explicit private-cache origin')\n    require(0 < args.plain_cache_origin_bytes <= 32768 and re.fullmatch('[0-9a-f]{64}', args.plain_cache_origin_sha),\n            'mandatory bounded exact actual new-origin receipt, never source-only or fallback')"
+    },
+    {
+      "label": "same original combined/final deadline accounting",
+      "before": "    began = time.monotonic()\n    result = ",
+      "after": "    began = time.monotonic()\n    lifecycle_deadline = [began+2400]\n    final_started = None\n    terminal_gate = None\n    result = "
+    },
+    {
+      "label": "cheap original deadline plus throttled unchanged resource guard for finite cache-origin passes",
+      "before": "    active_command_label = None\n\n    def keep",
+      "after": "    active_command_label = None\n    cache_origin, cache_owner = None, None\n    origin_guard_at = [0.0]\n\n    def lifecycle_checkpoint():\n        require(time.monotonic() < lifecycle_deadline[0], 'same bounded native/final lifecycle deadline')\n\n    def origin_checkpoint():\n        lifecycle_checkpoint()\n        if time.monotonic()-origin_guard_at[0] >= 1:\n            guard(final=final_started is not None)\n            origin_guard_at[0] = time.monotonic()\n\n    def keep"
+    },
+    {
+      "label": "pinned import-safe origin and parent controls before creating any new native output",
+      "before": "        result['buildCacheOrigin'] = dict(CACHE_ORIGIN)\n",
+      "after": "        result['buildCacheOrigin'] = dict(CACHE_ORIGIN)\n        support_pin = {'path': str(CACHE_SUPPORT), **keep(CACHE_SUPPORT, CACHE_SUPPORT_SHA)}\n        support_spec = importlib.util.spec_from_file_location('native10_cache_parent', CACHE_SUPPORT)\n        _cache_support = importlib.util.module_from_spec(support_spec)\n        support_spec.loader.exec_module(_cache_support)\n        _cache_support.configure_checkpoint(lifecycle_checkpoint)\n        require(_cache_support.ROOT == root and _cache_support.BUILD == build and\n                _cache_support.BUILD_CAP == BUILD_CAP and _cache_support.EVIDENCE_CAP == EVIDENCE_CAP and\n                _cache_support.SHARED_GROWTH_CAP == CACHE_GROWTH_CAP and\n                _cache_support.ROOT_FLOOR == ROOT_FLOOR and _cache_support.DEV_FLOOR == DEV_FLOOR,\n                'exact source-pinned parent helper and every unchanged resource limit')\n        origin_library_pin = {'path': str(CACHE_ORIGIN_LIBRARY), **keep(CACHE_ORIGIN_LIBRARY, CACHE_ORIGIN_LIBRARY_SHA)}\n        origin_spec = importlib.util.spec_from_file_location('native10_plain_cache_origin', CACHE_ORIGIN_LIBRARY)\n        origin_module = importlib.util.module_from_spec(origin_spec)\n        origin_spec.loader.exec_module(origin_module)\n        origin_receipt_pin = {'path': str(CACHE_ORIGIN_RECEIPT), 'bytes': args.plain_cache_origin_bytes,\n                              'sha256': args.plain_cache_origin_sha}\n        cache_origin = origin_module.PlainCacheOrigin(origin_receipt_pin, origin_library_pin, origin_checkpoint)\n        for item in cache_origin.input_pins:\n            require(keep(Path(item['path']), item['sha256']) == {key: item[key] for key in ('bytes', 'sha256')},\n                    'every exact independently qualified new-origin public input')\n        result['plainCacheOrigin'] = cache_origin.summary()\n        result['privateCacheParentControl'] = support_pin\n        result['privateCacheOriginControl'] = origin_library_pin\n        result['privateCacheOriginReceipt'] = origin_receipt_pin\n"
+    },
+    {
+      "label": "incremental bounded nofollow allocation census including owned overlay work/whiteouts",
+      "before": "def allocated(folder, transient=False, maximum_entries=200000):\n    physical(folder, True)\n    total, count = 0, 0\n    for directory, directories, files in os.walk(folder, followlinks=False):\n        for name in directories+files:\n            path = Path(directory)/name\n            try:\n                info = path.lstat()\n            except FileNotFoundError:\n                if transient is True or (callable(transient) and transient(path)):\n                    continue\n                raise\n            require(stat.S_ISDIR(info.st_mode) or stat.S_ISREG(info.st_mode),\n                    'unexpected alias or special output: '+str(path))\n            total += max(info.st_size, info.st_blocks*512)\n            count += 1\n            require(count <= maximum_entries, 'bounded output shape')\n    return total\n\n\n",
+      "after": "def allocated(folder, transient=False, maximum_entries=200000):\n    require(_cache_support is not None, 'source-pinned bounded allocation helper loaded')\n    return _cache_support.allocated(folder, transient, maximum_entries)\n\n\n"
+    },
+    {
+      "label": "source census discovers incrementally while preserving exact4952 map",
+      "before": "def source_inventory(source):\n    physical(source, True)\n    result = {}\n    for directory, directories, files in os.walk(source, followlinks=False):\n        for name in directories:\n            physical(Path(directory)/name, True)\n        for name in files:\n            path = Path(directory)/name\n            result[path.relative_to(source).as_posix()] = row(path)\n            require(len(result) <= 4952, 'unadmitted additional native source')\n    require(len(result) == 4952, 'complete exact native source required')\n    return result\n\n\n",
+      "after": "def source_inventory(source):\n    physical(source, True)\n    result = {}\n    require(_cache_support is not None, 'bounded original source census helper')\n    for path, info in _cache_support.regular_files(source, 4952, 200000):\n        result[path.relative_to(source).as_posix()] = row(path)\n        require(len(result) <= 4952, 'unadmitted additional native source')\n    require(len(result) == 4952, 'complete exact native source required')\n    return result\n\n\n"
+    },
+    {
+      "label": "module census discovers incrementally while preserving181 files and439735 bytes",
+      "before": "def module_inventory():\n    physical(MODULE_ROOT, True)\n    result = {}\n    for directory, dirs, files in os.walk(MODULE_ROOT, followlinks=False):\n        for name in dirs:\n            physical(Path(directory)/name, True)\n        for name in files:\n            path = Path(directory)/name\n            info = physical(path)\n            require(info.st_nlink == 1, 'admitted public module files remain independent')\n            result[path.relative_to(MODULE_ROOT).as_posix()] = dict(row(path),\n                mode=stat.S_IMODE(info.st_mode), uid=info.st_uid, gid=info.st_gid, mtimeNS=info.st_mtime_ns)\n            require(path.lstat() == info and len(result) <= 181, 'stable closed public module inventory')\n    require(len(result) == 181 and sum(value['bytes'] for value in result.values()) == 439735,\n            'exact single acquired public module only')\n    return result\n\n\n",
+      "after": "def module_inventory():\n    physical(MODULE_ROOT, True)\n    result = {}\n    require(_cache_support is not None, 'bounded original module census helper')\n    for path, info in _cache_support.regular_files(MODULE_ROOT, 181, 200000):\n        require(info.st_nlink == 1, 'admitted public module files remain independent')\n        result[path.relative_to(MODULE_ROOT).as_posix()] = dict(row(path),\n            mode=stat.S_IMODE(info.st_mode), uid=info.st_uid, gid=info.st_gid, mtimeNS=info.st_mtime_ns)\n        require(path.lstat() == info and len(result) <= 181, 'stable closed public module inventory')\n    require(len(result) == 181 and sum(value['bytes'] for value in result.values()) == 439735,\n            'exact single acquired public module only')\n    return result\n\n\n"
+    },
+    {
+      "label": "fresh fixture census remains20000 files/64MiB with bounded discovery",
+      "before": "    def fresh_copy_inventory(folder):\n        physical(folder, True)\n        values = {}\n        for directory, directories, files in os.walk(folder, followlinks=False):\n            for name in directories:\n                physical(Path(directory)/name, True)\n            for name in files:\n                path = Path(directory)/name; info = physical(path)\n                require(info.st_nlink == 1, 'fresh fixture copy admits only independent regular files')\n                values[path.relative_to(folder).as_posix()] = dict(row(path), mode=stat.S_IMODE(info.st_mode),\n                    uid=info.st_uid, gid=info.st_gid, mtimeNS=info.st_mtime_ns)\n                require(len(values) <= 20000, 'bounded fresh synthetic account copy')\n        require(sum(value['bytes'] for value in values.values()) <= 64*MIB, 'bounded newly created account bytes')\n        return values\n\n",
+      "after": "    def fresh_copy_inventory(folder):\n        physical(folder, True)\n        values = {}\n        require(_cache_support is not None, 'bounded original fresh-account copy census helper')\n        for path, info in _cache_support.regular_files(folder, 20000, 200000):\n            require(info.st_nlink == 1, 'fresh fixture copy admits only independent regular files')\n            values[path.relative_to(folder).as_posix()] = dict(row(path), mode=stat.S_IMODE(info.st_mode),\n                uid=info.st_uid, gid=info.st_gid, mtimeNS=info.st_mtime_ns)\n            require(len(values) <= 20000, 'bounded fresh synthetic account copy')\n        require(sum(value['bytes'] for value in values.values()) <= 64*MIB, 'bounded newly created account bytes')\n        return values\n\n"
+    },
+    {
+      "label": "account new private compiler-cache mutations only in exact owned roles",
+      "before": "        build_bytes = allocated(build, transient=lambda path: path.is_relative_to(build/'temporary')) if owned_build else 0",
+      "after": "        build_bytes = allocated(build, transient=lambda path: any(path.is_relative_to(role) for role in\n            (build/'temporary', build/'cache-upper', build/'cache-work'))) if owned_build else 0"
+    },
+    {
+      "label": "same f9 lifetime with exact wrapper request and mandatory normal READY closure",
+      "before": "            log, _ = owned.run(root/'commands'/label, argv, source/'heart' if cwd is None else cwd, env, seconds,\n                               observe, save, lambda path: row(path)['sha256'], result['commands'])",
+      "after": "            require(cache_owner is not None, 'actual separately admitted private-cache parent owner')\n            command_cwd = source/'heart' if cwd is None else cwd\n            wrapped_argv = cache_owner.prepare(label, argv, command_cwd, env)\n            log, actual_command_row = owned.run(root/'commands'/label, wrapped_argv, command_cwd, env, seconds,\n                               observe, save, lambda path: row(path)['sha256'], result['commands'])\n            cache_owner.finish(label, actual_command_row)"
+    },
+    {
+      "label": "explicit private merged cache environment",
+      "before": "GOENV='off', GOMAXPROCS='2', GOMEMLIMIT='2GiB', GOCACHE=str(CACHE), GOMODCACHE='/root/go/pkg/mod',",
+      "after": "GOENV='off', GOMAXPROCS='2', GOMEMLIMIT='2GiB', GOCACHE=str(CACHE_VIEW), GOMODCACHE='/root/go/pkg/mod',"
+    },
+    {
+      "label": "declare new private cache location in original environment comparison",
+      "before": "location_changes = {'GOCACHE': str(CACHE),",
+      "after": "location_changes = {'GOCACHE': str(CACHE_VIEW),"
+    },
+    {
+      "label": "same fifth source environment except declared private cache",
+      "before": "recorded_build_environment == dict(fifth['overlayBuildEnvironment'], GOCACHE=str(CACHE),",
+      "after": "recorded_build_environment == dict(fifth['overlayBuildEnvironment'], GOCACHE=str(CACHE_VIEW),"
+    },
+    {
+      "label": "same sixth source environment except declared private cache",
+      "before": "recorded_build_environment == dict(sixth['overlayBuildEnvironment'], GOCACHE=str(CACHE),",
+      "after": "recorded_build_environment == dict(sixth['overlayBuildEnvironment'], GOCACHE=str(CACHE_VIEW),"
+    },
+    {
+      "label": "same seventh source environment except declared private cache",
+      "before": "                GOCACHE=str(CACHE), GOTMPDIR=str(build/'temporary'), TMPDIR=str(build/'temporary'),",
+      "after": "                GOCACHE=str(CACHE_VIEW), GOTMPDIR=str(build/'temporary'), TMPDIR=str(build/'temporary'),"
+    },
+    {
+      "label": "bind peer-reviewed exact import-safe C origin source",
+      "before": "CACHE_ORIGIN_LIBRARY_SHA = 'REQUIRED_EXACT_C_LIBRARY_SHA_BEFORE_PUBLICATION'",
+      "after": "CACHE_ORIGIN_LIBRARY_SHA = 'a899847c2a91c0a4b8a3b9f22dfabf65876ad986d8ed36f81097562eeecac711'"
+    },
+    {
+      "label": "consume closed copied origin records by role values",
+      "before": "        for item in cache_origin.input_pins:\n",
+      "after": "        for item in cache_origin.input_pins.values():\n"
+    },
+    {
+      "label": "preserve actual admitted origin-source atime by importing exact NOATIME bytes",
+      "before": "        origin_spec.loader.exec_module(origin_module)\n",
+      "after": "        origin_raw, origin_loaded = _cache_support.read_control(CACHE_ORIGIN_LIBRARY, 131072, origin_library_pin)\n        exec(compile(origin_raw, str(CACHE_ORIGIN_LIBRARY), 'exec'), origin_module.__dict__)\n"
+    },
+    {
+      "label": "track only completed paired origin admission",
+      "before": "    cache_origin, cache_owner = None, None\n",
+      "after": "    cache_origin, cache_owner = None, None\n    cache_origin_before = False\n"
+    },
+    {
+      "label": "require current complete copied-origin metadata before creating private cache roles",
+      "before": "        unit_exec_root = root/'private/unit-executions'\n",
+      "after": "        origin_checkpoint()\n        result['plainCacheOriginBeforeCommands'] = cache_origin.verify_before()\n        cache_origin_before = True\n        cache_tools = {\n            'driver': {'path': str(GO), **keep(GO, GO_SHA)},\n            'python': {'path': environment['PINKHA_NATIVE_RUN_PYTHON'],\n                       **keep(Path(environment['PINKHA_NATIVE_RUN_PYTHON']))},\n            'unshare': {'path': environment['PINKHA_NATIVE_RUN_UNSHARE'],\n                        **keep(Path(environment['PINKHA_NATIVE_RUN_UNSHARE']))},\n            'unitShim': {'path': str(CACHE_UNIT_EXEC), **keep(CACHE_UNIT_EXEC, CACHE_UNIT_EXEC_SHA)},\n            'wrapperSource': {'path': str(CACHE_WRAPPER), **keep(CACHE_WRAPPER, CACHE_WRAPPER_SHA)}}\n        cache_owner = _cache_support.PrivateCacheOwner(origin_receipt_pin, cache_tools, guard, keep)\n        result['privateCacheTools'] = cache_tools\n        result['privateCacheCommands'] = cache_owner.audit\n        result['privateCacheScope'] = {'buildCapBytes': BUILD_CAP, 'evidenceCapBytes': EVIDENCE_CAP,\n            'sharedCacheGrowthCapBytes': CACHE_GROWTH_CAP, 'priorNative9FailureUnchanged': True,\n            'cacheHitOrBuildFitClaim': False, 'oldUnitV1AndTwentyRetainedEventsReinterpreted': False}\n        unit_exec_root = root/'private/unit-executions'\n"
+    },
+    {
+      "label": "new unit environment pins explicit v2 only",
+      "before": "                PINKHA_UNIT_EXEC_SHA256=UNIT_EXEC_SHA, PINKHA_UNIT_BUILD_ROOT=str(build),\n",
+      "after": "                PINKHA_UNIT_EXEC_SHA256=CACHE_UNIT_EXEC_SHA, PINKHA_UNIT_BUILD_ROOT=str(build),\n"
+    },
+    {
+      "label": "explicit new unit shim command while preserving original Go selector",
+      "before": "            exec_command = ' '.join([environment['PINKHA_NATIVE_RUN_PYTHON'], '-B', str(KV_PACKAGE/'go_unit_exec.py')])\n            require(all(re.fullmatch(r'[A-Za-z0-9_./+-]+', item) is not None for item in\n                    [environment['PINKHA_NATIVE_RUN_PYTHON'], str(KV_PACKAGE/'go_unit_exec.py')]), 'fixed safe Go -exec words')\n",
+      "after": "            exec_command = ' '.join([environment['PINKHA_NATIVE_RUN_PYTHON'], '-B', str(CACHE_UNIT_EXEC)])\n            require(all(re.fullmatch(r'[A-Za-z0-9_./+-]+', item) is not None for item in\n                    [environment['PINKHA_NATIVE_RUN_PYTHON'], str(CACHE_UNIT_EXEC)]), 'fixed safe Go -exec words')\n"
+    },
+    {
+      "label": "preserve all existing current-unit owner predicates under explicit new protocol",
+      "before": "            require(execution['protocol'] == 'pinkha-go-temporary-unit-exec-v1' and execution['phase'] == label and\n                    execution['shimSHA256'] == UNIT_EXEC_SHA and execution['controllerOwnedGroup'] is True and\n",
+      "after": "            require(execution['protocol'] == 'pinkha-go-temporary-unit-exec-private-cache-v2' and execution['phase'] == label and\n                    execution['shimSHA256'] == CACHE_UNIT_EXEC_SHA and execution['controllerOwnedGroup'] is True and\n"
+    },
+    {
+      "label": "join current unit proof to actual live-owner request READY and normal f9 result",
+      "before": "                    'actual temporary unit executable belonged to the same owned Go command')\n",
+      "after": "                    'actual temporary unit executable belonged to the same owned Go command')\n            cache_owner.qualify_unit(execution, label)\n"
+    },
+    {
+      "label": "charge new final work to same original90-second and2490-second boundaries",
+      "before": "        final_started = time.monotonic()\n        try:\n",
+      "after": "        final_started = time.monotonic()\n        lifecycle_deadline[0] = min(began+2490, final_started+90)\n        try:\n"
+    },
+    {
+      "label": "mandatory final complete origin pair and16 normal private-cache boundaries",
+      "before": "        if result['errors'] or result['completionErrors']:\n            result['status'] = 'FAIL'\n        result['immutableInputManifest'] = immutable\n",
+      "after": "        try:\n            if cache_owner is not None:\n                if result['status'].startswith('PASS_') and not result['errors'] and not result['completionErrors']:\n                    result['privateCacheFinal'] = cache_owner.verify_final()\n                else:\n                    cache_owner.check_parent()\n                    result['privateCacheParentClosureAfterFailure'] = True\n                result['privateCacheCommands'] = cache_owner.audit\n        except BaseException as error:\n            result['completionErrors'].append({'type': type(error).__name__,\n                'message': 'private cache closure: '+str(error)})\n        try:\n            if cache_origin_before:\n                result['plainCacheOriginAfterCommands'] = cache_origin.verify_after()\n            if cache_origin is not None:\n                result['plainCacheOrigin'] = cache_origin.summary()\n            if result['status'].startswith('PASS_'):\n                require(cache_origin_before and result['plainCacheOrigin']['completedPairs'] == 1 and\n                        result['plainCacheOrigin']['completeMetadataPasses'] == 2 and\n                        result['plainCacheOrigin']['beforeAwaitingAfter'] is False and\n                        result['plainCacheOrigin']['failed'] is False and\n                        result['privateCacheFinal']['commands'] == 16 and\n                        result['privateCacheFinal']['unitV2Owners'] == 7,\n                        'actual complete origin pair and all new cache/owner boundaries')\n        except BaseException as error:\n            result['completionErrors'].append({'type': type(error).__name__,\n                'message': 'plain cache origin closure: '+str(error)})\n        if result['errors'] or result['completionErrors']:\n            result['status'] = 'FAIL'\n        result['immutableInputManifest'] = immutable\n"
+    },
+    {
+      "label": "qualified provisional primary terminal and original stdout after post-write resource closure",
+      "before": "        if owned_root:\n            try:\n                save(root/'receipt.json', result)\n                receipt_retained = True\n            except BaseException as error:\n                result['completionErrors'].append({'type': type(error).__name__, 'message': 'receipt retention: '+str(error)})\n                result['status'] = 'FAIL'\n    print(json.dumps({'status': result['status'], 'receipt': str(root/'receipt.json') if receipt_retained else None,\n        'errors': result['errors'], 'completionErrors': result['completionErrors'],\n        'ownedOutputCreated': owned_root, 'ownedBuildCreated': owned_build,\n        'allOwnedGroupsPositivelyAbsent': result['allOwnedGroupsPositivelyAbsent']}))\n    return 0 if result['status'].startswith('PASS_') else 1\n",
+      "after": "        if owned_root:\n            try:\n                require(_cache_support is not None, 'reviewed terminal retention helper available')\n                terminal_gate = _cache_support.persist_final(result, save, guard, lifecycle_checkpoint)\n                receipt_retained = True\n            except BaseException as error:\n                result['completionErrors'].append({'type': type(error).__name__,\n                    'message': 'qualified terminal retention: '+str(error)})\n                result['status'] = 'FAIL'\n                terminal_gate = None\n                if _cache_support is not None:\n                    try:\n                        result['terminalRetentionFailure'] = _cache_support.retain_terminal_failure(\n                            error, {'candidatePath': str(root/'receipt.json'), 'qualified': False},\n                            lifecycle_checkpoint)\n                    except BaseException as secondary:\n                        result['completionErrors'].append({'type': type(secondary).__name__,\n                            'message': 'bounded terminal failure retention: '+str(secondary)})\n    final_status = terminal_gate['status'] if terminal_gate is not None else 'FAIL'\n    summary = {'schema': 'pinkha-native117-private-cache-qualified-controller-stdout-v1',\n        'status': final_status, 'receipt': str(root/'receipt.json') if receipt_retained else None,\n        'errors': result['errors'], 'completionErrors': result['completionErrors'],\n        'ownedOutputCreated': owned_root, 'ownedBuildCreated': owned_build,\n        'allOwnedGroupsPositivelyAbsent': result['allOwnedGroupsPositivelyAbsent'],\n        'terminalGate': terminal_gate, 'primaryReceiptAloneIsAcceptance': False,\n        'terminalRetentionFailure': result.get('terminalRetentionFailure')}\n    summary_raw = json.dumps(summary, sort_keys=True, allow_nan=False)\n    require(len(summary_raw.encode()) <= 65536, 'bounded complete final controller stdout')\n    print(summary_raw, flush=True)\n    return 0 if final_status.startswith('PASS_') and terminal_gate['terminalReceiptQualified'] is True else 1\n"
+    }
+  ],
+  "wholeInverse": {
+    "rules": 31,
+    "wholeForwardInverse": true,
+    "beforeBytes": 184363,
+    "afterBytes": 192559
+  },
+  "unchangedRuntimeGates": {
+    "sourcePhysicalFiles": 4952,
+    "sourceEffectiveFiles": 4954,
+    "newEvents": 97,
+    "retainedEvents": 20,
+    "totalEvents": 117,
+    "newUnitEvents": 90,
+    "actualOwnedCommands": 16,
+    "newUnitCommands": 7,
+    "newBuildCommands": 2,
+    "newNativeCommands": 7,
+    "buildCapBytes": 838860800,
+    "evidenceCapBytes": 134217728,
+    "sharedCacheGrowthCapBytes": 67108864,
+    "mainSeconds": 2400,
+    "finalSeconds": 90,
+    "outerSeconds": 2550,
+    "rootLiveFloorBytes": 2147483648,
+    "developmentLiveFloorBytes": 536870912,
+    "minimumAdmissionMemAvailableBytes": 3221225472
+  },
+  "newBoundaries": {
+    "newFixedRuntime": "runtime-attempt10",
+    "privateCacheOwner": "da804469cfc49e3d54e029f8b72ab8e83dd6dc3c",
+    "exactCOrigin": "07eba14d5fc8d4108c69304593604a144353ad06",
+    "wrapper": "462251127f628bea096ba803fce9c3694f90aa2f",
+    "newUnitShim": "3d3cf5c33360d4873ddc46bf6c040fbc39723d6c",
+    "oldV1Unchanged": true,
+    "old20EvidenceNotReinterpreted": true,
+    "actualOriginReceiptMandatory": true,
+    "originLibraryImportFromNoAtimeBytes": true,
+    "fullBeforeAfterMetadataPair": true,
+    "all16NormalPrivateCacheBoundaries": true,
+    "all7V2Owners": true,
+    "primaryIsProvisional": true,
+    "terminalAndQualifiedActualOriginalStdoutMandatory": true
+  },
+  "limits": [
+    "Not parsed, installed, imported or run; no Native10/Swift/N64/C16 release.",
+    "Actual successful byte-admission receipt is still required. Source-level pin placeholders are gone; runtime byte/SHA values remain mandatory exact arguments.",
+    "Current main source requires independent peer review and full installed control/dispatch closure before any compiler execution."
+  ]
+}

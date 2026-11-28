@@ -1,0 +1,259 @@
+{
+  "schema": "pinkha-n-independent-native10-main-source-interface-peer-v1",
+  "date": "2026-11-28",
+  "reviewer": "N / network_files",
+  "verdict": "SOURCE_CLEAR_WITH_ACTUAL_ORIGIN_AND_RUNTIME_ADMISSION_PENDING",
+  "repository": "davidpovarsky/anytype-swift",
+  "scope": "Finite independent source review of the 31-edit Native10 main derivative, its actual caller wiring to the separately reviewed parent support, fixed wrapper/v2 unit protocol and strict plain-origin API. Whole source and inverse were read back; all changed literals and relevant admission/command/finalization callsites were inspected. This does not reexecute or reinterpret earlier native evidence.",
+  "inputs": {
+    "main": {
+      "gitBlob": "aff1e7b66e34b224dd23748db16da0cd71937976",
+      "bytes": 192559,
+      "sha256": "4b5230ffa3566b5a54188f5309442ba934c3e5ad90754114db69ccb6b8c18e25"
+    },
+    "literalInverse": {
+      "gitBlob": "395121298b938df20e378a975518cd1e2fea7066",
+      "bytes": 28092,
+      "sha256": "eb773a873e2e3ef09adfd16c9a1405fb368ccd2cf1549d1eb9fc30b82ae739ee"
+    },
+    "originalT2Native97": {
+      "gitBlob": "236ebbcef32c07b5a81c4d19265dd768c228080a",
+      "bytes": 184363,
+      "sha256": "f4e0c02dbba932e6e1f48eb64318546ab6dcf47c590b7f2cf04b96ee1a938cc3"
+    },
+    "parentSupport": {
+      "gitBlob": "da804469cfc49e3d54e029f8b72ab8e83dd6dc3c",
+      "bytes": 49888,
+      "sha256": "acd0d2fcdfed645beb2e71fe1c4dd1a68941b50897421322465fb41ff03cffc8"
+    },
+    "strictOrigin": {
+      "gitBlob": "07eba14d5fc8d4108c69304593604a144353ad06",
+      "bytes": 51644,
+      "sha256": "a899847c2a91c0a4b8a3b9f22dfabf65876ad986d8ed36f81097562eeecac711"
+    },
+    "wrapper": {
+      "gitBlob": "462251127f628bea096ba803fce9c3694f90aa2f",
+      "bytes": 54188,
+      "sha256": "fdf32709c55237bcd8da5475ad1c8f97ad88514d579613052605bf1c4bd1dddf"
+    },
+    "unitV2": {
+      "gitBlob": "3d3cf5c33360d4873ddc46bf6c040fbc39723d6c",
+      "bytes": 23585,
+      "sha256": "9006f2faae659048256d7379642bdb22abfb905c2ca6385004050c6609e9d9e4"
+    },
+    "priorNParentPeer": {
+      "gitBlob": "5d6550e787144e68c0a6c423065de73b1b85fe2c",
+      "bytes": 6489,
+      "sha256": "b1d11aeddbb49d57b85e72e638be66c3dc18e367b6ed97b91440d6bb70f5f78b"
+    },
+    "priorNWrapperShimPeer": {
+      "gitBlob": "6cfa09f98174645c00491f85d9c1b9df47ae1e82",
+      "bytes": 4678,
+      "sha256": "e3a2b0cd557d9c34c58d9b8c1967b558af479b60ee595b0ff6c32ccc6c686ad4"
+    }
+  },
+  "independentChecks": {
+    "wholeGitAndSHAReadback": true,
+    "forward31UniqueLiteralEditsEqualWholeMain": true,
+    "reverse31UniqueLiteralEditsEqualWholeOriginal": true,
+    "topLevelDeclarations": {
+      "unchanged": [
+        "require",
+        "physical",
+        "current_cache_owner",
+        "row",
+        "read_json",
+        "save",
+        "memory_available",
+        "normal_commands",
+        "test_events",
+        "ready_result",
+        "public_bytes",
+        "unaffected_torahops_graph"
+      ],
+      "changed": [
+        "allocated",
+        "source_inventory",
+        "module_inventory",
+        "main"
+      ]
+    },
+    "completeMainCommandTable": {
+      "derivedFrom": "Actual UNIT_METHODS/NATIVE_RUN_METHODS/FULLSPACE_NATIVE_METHODS literals, current unit/build loops and seven native_test callsites; inspected logical argument constructors.",
+      "matchesEveryParentSupportCommandObject": true,
+      "matchesPreviouslyJoinedWrapperCommandTable": true,
+      "total": 16,
+      "unit": 7,
+      "acceptanceBuilds": 2,
+      "native": 7,
+      "order": [
+        {
+          "index": 0,
+          "label": "unit-application",
+          "kind": "unit",
+          "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt2/source/heart"
+        },
+        {
+          "index": 1,
+          "label": "unit-clipboard",
+          "kind": "unit",
+          "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt2/source/heart"
+        },
+        {
+          "index": 2,
+          "label": "unit-core",
+          "kind": "unit",
+          "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt2/source/heart"
+        },
+        {
+          "index": 3,
+          "label": "unit-indexer",
+          "kind": "unit",
+          "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt2/source/heart"
+        },
+        {
+          "index": 4,
+          "label": "unit-service",
+          "kind": "unit",
+          "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt2/source/heart"
+        },
+        {
+          "index": 5,
+          "label": "unit-spaceindex",
+          "kind": "unit",
+          "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt2/source/heart"
+        },
+        {
+          "index": 6,
+          "label": "unit-spaceloader",
+          "kind": "unit",
+          "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt2/source/heart"
+        },
+        {
+          "index": 7,
+          "label": "compile-core-acceptance",
+          "kind": "build",
+          "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt2/source/heart"
+        },
+        {
+          "index": 8,
+          "label": "compile-service-acceptance",
+          "kind": "build",
+          "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt2/source/heart"
+        },
+        {
+          "index": 9,
+          "label": "fullspace-prepare",
+          "kind": "native",
+          "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt4/source/heart"
+        },
+        {
+          "index": 10,
+          "label": "fullspace-cold",
+          "kind": "native",
+          "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt4/source/heart"
+        },
+        {
+          "index": 11,
+          "label": "fullspace-read-wire",
+          "kind": "native",
+          "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt4/source/heart"
+        },
+        {
+          "index": 12,
+          "label": "fullspace-failed-index-wire",
+          "kind": "native",
+          "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt4/source/heart"
+        },
+        {
+          "index": 13,
+          "label": "native-run-prepare",
+          "kind": "native",
+          "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt4/source/heart"
+        },
+        {
+          "index": 14,
+          "label": "native-run-cold",
+          "kind": "native",
+          "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt4/source/heart"
+        },
+        {
+          "index": 15,
+          "label": "native-run-byte-copy",
+          "kind": "native",
+          "cwd": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/source-attempt4/source/heart"
+        }
+      ],
+      "extraGoMetadataOrAcceptedTestReplayAdded": false
+    },
+    "fixedScopes": {
+      "physicalSourceFiles": 4952,
+      "effectiveSourceFiles": 4954,
+      "newEvents": 97,
+      "retainedEvents": 20,
+      "totalEvents": 117,
+      "unitNewEvents": 90,
+      "parentMethods": 56,
+      "children": 61,
+      "retainedV1Reinterpreted": false,
+      "buildCapBytes": 838860800,
+      "evidenceCapBytes": 134217728,
+      "sharedCacheGrowthStrictlyLessThanBytes": 67108864,
+      "rootAdmissionBytes": 2281701376,
+      "developmentAdmissionBytes": 1577058304,
+      "rootLiveFloorBytes": 2147483648,
+      "developmentLiveFloorBytes": 536870912,
+      "memoryAdmissionBytes": 3221225472,
+      "mainSeconds": 2400,
+      "finalSeconds": 90,
+      "combinedFinalDeadlineSeconds": 2490
+    }
+  },
+  "findings": [],
+  "reviewedBoundaries": [
+    {
+      "area": "Explicit source/origin admission",
+      "finding": "Main pins the exact support, C origin, wrapper and v2 source hashes. The origin receipt has mandatory caller-supplied bytes 1..32768 and canonical SHA256 at its one fixed preparation path, with no source-only/default receipt fallback. The C source executes only from whole NOATIME bytes after pin validation. Its actual PlainCacheOrigin constructor and input_pins mapping match the caller's .values() consumption."
+    },
+    {
+      "area": "Paired complete copied-origin checks",
+      "finding": "verify_before succeeds before PrivateCacheOwner is created or any Go command is launched. The success flag is set only after return. Finalization attempts verify_after whenever that flag was set, including after a command failure. PASS requires exactly one completed pair, two complete metadata passes, no active unmatched before, failed=false and all 16/7 parent owner checks. The C module's underlying byte proof remains a separately qualified prerequisite; this review grants no actual origin admission."
+    },
+    {
+      "area": "f9 ownership and sequential cache reuse",
+      "finding": "The existing f9 helper pin, installation, one-command ownership, resource callback, signal handling and group draining remain unchanged. Main calls parent.prepare with the exact logical argv/cwd/environment, passes its exact six-element Python wrapper argv to f9 and calls finish only after f9 returns. Failed or forced commands cannot acquire a normal cache boundary; no next upper reuse follows an unqualified command. Final group/event cardinality and all original normal-closure conditions remain."
+    },
+    {
+      "area": "Current v2 and retained V1",
+      "finding": "All seven current unit commands use the exact new shim path/SHA and unchanged Go selectors, overlay, packages and flags. Main retains the original controller-owned process, temporary executable, namespace, PID and source assertions and adds the parent qualify_unit join. That join binds request/READY/start/final rows, same PID/startTicks, exact original logical Go command, actual started six argv, whole live Go executable and namespace identities. Historical retained anystorage V1 evidence and the original twenty retained events remain byte-for-byte under their old predicates, with no old PID probe or current-v2 reinterpretation."
+    },
+    {
+      "area": "Ordinary executable atime and read-only driver",
+      "finding": "Parent source permits only cross-time atime differences for the exact ordinarily executed Python/unshare/script control roles, retaining whole hashes and every non-atime metadata field and recording no reader attribution. The driver on read-only/noatime GOROOT remains full eleven-field equal. Main still performs the original final whole-byte audit and source inventories; its C import avoids advancing the C source's strict atime metadata."
+    },
+    {
+      "area": "Original resource and source policy",
+      "finding": "Fresh output absence, initial/fresh memory and disk gates, original 800/128/64 MiB budgets and strict shared-growth comparison remain. New upper/work/view allocations are counted under the owned build cap. Delegated enumeration counts entries during discovery, rejects unadmitted types/aliases and limits explicit whiteouts to the declared owned upper/work roles. All original physical source4, previous source1/2/3, effective overlay4954, module181/439735B, historical custody, generated account-copy and secret-log closure assertions remain."
+    },
+    {
+      "area": "Final deadline and receipt qualification",
+      "finding": "Main switches the shared lifecycle callback to min(began+2490, final_started+90). New parent and C work remain in this same final window. Primary status is deliberately provisional. persist_final reserves the encoded primary/terminal/failure allocation, uses original durable save, checks whole readback and fresh post-write resources, then returns a separate terminal gate. Main reports success only from that gate, with terminalReceiptQualified=true. Any primary, terminal, readback/resource/deadline or failure-retention exception produces FAIL/unqualified stdout; a retained PASS-looking primary is not accepted."
+    },
+    {
+      "area": "Current history boundary",
+      "finding": "The seven original failed receipts and retained twenty source-qualified events retain their original predicates. Native9 remains an externally retained failed attempt and is not counted as acceptance or replayed by this source. A fresh Native10 dispatch still needs the original failure/control/origin/installed-source/resource and exclusive-owner admission."
+    }
+  ],
+  "limits": [
+    "No Python syntax parse, import, controller execution, Go compiler/test, native/account/HTTP/cloud operation, host read or cache/mount mutation was performed for this peer.",
+    "All native97/117, Swift23, N64/C16, Apple ABI and full Files/T2 acceptance remain outside this source clearance. Cache hit, working-set fit and a complete shared-cache content closure are not claimed.",
+    "The actual strict plain-copy byte-admission receipt and its exact original successful producer outcome were not supplied to this review. They must be independently qualified and bound before runtime.",
+    "The complete frozen parent module and wrapper/shim interoperability were reviewed in the separately pinned N peers. The current C origin inspection closes its caller API and metadata-pair contract; Root retains the full C library peer.",
+    "A future consumer must retain the exact original primary and terminal raw statuses and independently qualify the original successful, nontruncated controller stdout/job envelope; neither primary nor terminal alone grants success.",
+    "No source edits, branch/ref changes or runtime release are implied by this unreferenced peer blob."
+  ],
+  "orchestrationDiagnostic": {
+    "error": "One V8 text-inspection cell had an incomplete local const declaration and failed parsing before evaluation.",
+    "effects": "No tools or target source ran in that failed cell; corrected text inspection only. This was not a Python/controller syntax result."
+  }
+}

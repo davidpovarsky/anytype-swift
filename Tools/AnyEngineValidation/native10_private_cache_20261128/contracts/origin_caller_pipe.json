@@ -1,0 +1,187 @@
+{
+  "schema": "pinkha-c-fixed-origin-v2-pipe-caller-contract-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_IMPORTED_INSTALLED_OR_RUN",
+  "sources": {
+    "caller": {
+      "gitBlob": "55e590f87c664cade34a0943f1d13e09419cace1",
+      "bytes": 15597,
+      "sha256": "7255a947c162274f9bd730fd5b5b672eeff90bcd09d6144caa419dbd633083a6"
+    },
+    "pipeWrapper": {
+      "gitBlob": "3cfd9822be783aa1391af6cf9e60bcffbdcfca97",
+      "bytes": 16777,
+      "sha256": "e6938b1ce2eff9359348dcfebab272520b376c2ea7123d9db41d33c29309efcf"
+    },
+    "unchangedRunner": {
+      "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+      "bytes": 9527,
+      "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+    },
+    "unchangedLibrary": {
+      "path": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/plain_cache_origin.py",
+      "gitBlob": "07eba14d5fc8d4108c69304593604a144353ad06",
+      "bytes": 51644,
+      "sha256": "a899847c2a91c0a4b8a3b9f22dfabf65876ad986d8ed36f81097562eeecac711"
+    }
+  },
+  "rootLibraryPeer": {
+    "gitBlob": "5555d26fc6d683a8a7b5ef0537563cf357d38312",
+    "bytes": 6082,
+    "sha256": "123ef0cede018ac89ec500ccbe7a2d6b56b6376728f0be3da67ee84d1da1f521"
+  },
+  "fixedControls": {
+    "caller": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/qualify_plain_cache_origin_v2.py",
+    "pipe": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/plain_cache_origin_pipe.py",
+    "runner": "/mnt/development/projects/worktrees/anytype-cutover-final-20261127/Tools/TorahNativeOperations/legacy_cutover/owned_swift_commands.py",
+    "actualInputs": {
+      "library": {
+        "path": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/plain_cache_origin.py",
+        "gitBlob": "07eba14d5fc8d4108c69304593604a144353ad06",
+        "bytes": 51644,
+        "sha256": "a899847c2a91c0a4b8a3b9f22dfabf65876ad986d8ed36f81097562eeecac711"
+      },
+      "observation": {
+        "path": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/cache-atime-observation.json",
+        "gitBlob": "9f5ea2bf56f818aaa7d185570995883b2c4c6419",
+        "bytes": 1898,
+        "sha256": "05ed6145a9ecbfd9d022fa8c063290aa64f38c395bcb749ad6e5c8c9c46faeb3",
+        "transport": "Exact provider-delivered body; final LF was stripped by provider and is not reintroduced."
+      },
+      "metadataMap": {
+        "path": "/mnt/development/projects/evidence/pinkha-w1-native10-cache-atime-observation-20261128-attempt2/metadata-transitions.json",
+        "gitBlob": "822098c248d5795501b1eba7302468cc4bc34ecc",
+        "bytes": 286973,
+        "sha256": "1706c41d128a866ef58dd3a292091e83ac5d471f999a7508c19e6b524a3a4425"
+      },
+      "observer": {
+        "path": "/mnt/development/projects/evidence/pinkha-w1-native10-cache-atime-observation-20261128-attempt2/observer.py",
+        "bytes": 11367,
+        "sha256": "2babe434e291dedc8ae1a2d8e5582721067fe6805c4bfa206a26bd421017c390"
+      },
+      "custody": {
+        "path": "/mnt/development/projects/evidence/pinkha-w1-generated-ram-custody-20261128-attempt2/CUSTODY.json",
+        "bytes": 4038483,
+        "sha256": "175a9df7229080d73826061235ad72ae737f812c768ad16eed179f508d05dcd1"
+      },
+      "runner": {
+        "path": "/mnt/development/projects/worktrees/anytype-cutover-final-20261127/Tools/TorahNativeOperations/legacy_cutover/owned_swift_commands.py",
+        "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+        "bytes": 9527,
+        "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+      }
+    }
+  },
+  "actualInputProvenance": {
+    "observerJob": "script_job_d657dc3a0bca42e1851292a43b88469a",
+    "reportedNormalExit": 0,
+    "reportedDurationSeconds": 0.67,
+    "reportedUTC": "2026-11-28T21:51:44Z",
+    "source": "Root supplied the exact whole-Git-read-back success summary and map after the fixed observer run; C has not rerun the observer.",
+    "summaryTransport": "The provider removed the canonical final LF. The exact delivered1898-byte body/SHA05ed is the fixed summary input. No reserialization, numeric conversion or LF addition is allowed.",
+    "map": "Root wholly read286973 bytes through twelve bounded chunks with complete SHA/metadata checks. The caller binds that exact whole pin."
+  },
+  "topology": {
+    "outer": "Root loads the exact caller from NOATIME bytes with fixed __file__ and argv=[CALLER], under Python -I -B; Root pins the caller source before that invocation.",
+    "command": "Unchanged f9.run creates exactly one new owned process group/session containing the fixed pipe wrapper.",
+    "nested": "The wrapper launches exactly one unchanged 07eba byte-admission child in the same group. No new session, network namespace, mount, Go, cache write, old root read or test selection.",
+    "sourceLoader": {
+      "bytes": 1275,
+      "sha256": "83875396fb2f5b7f45f435670ec554afa473047bdc638127186fb12262c927fb",
+      "body": "import os,sys,stat,hashlib\np,n,h=sys.argv[1:4]\nassert p in (\"/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/plain_cache_origin.py\",\"/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/plain_cache_origin_pipe.py\")\nassert n.isdecimal() and str(int(n))==n and 0<int(n)<=65536 and len(h)==64 and all(c in \"0123456789abcdef\" for c in h)\nfd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC)\ndef identity(s): return (s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_nlink,s.st_size,s.st_atime_ns,s.st_mtime_ns,s.st_ctime_ns)\ntry:\n s=os.fstat(fd); before=identity(s)\n assert stat.S_ISREG(s.st_mode) and s.st_uid==0 and s.st_nlink==1 and stat.S_IMODE(s.st_mode)==0o600 and s.st_size==int(n)\n parts=[]; count=0\n while count<=int(n):\n  b=os.read(fd,min(65536,int(n)+1-count))\n  if not b: break\n  parts.append(b); count+=len(b)\n raw=b\"\".join(parts)\n assert count==int(n) and hashlib.sha256(raw).hexdigest()==h and identity(os.fstat(fd))==before and identity(os.stat(p,follow_symlinks=False))==before\nfinally: os.close(fd)\nsys.argv=[p]+sys.argv[4:]\nscope={\"__name__\":\"__main__\",\"__file__\":p,\"__builtins__\":__builtins__}\nexec(compile(raw,p,\"exec\",dont_inherit=True),scope,scope)\n",
+      "purpose": "Avoid source atime updates from ordinary script open. Exact body, size/hash and all ten before/after source fields are checked before compile; __file__/argv are the original fixed script values. Only fixed wrapper/library paths are admitted.",
+      "childTail": [
+        "--observation-bytes",
+        "1898",
+        "--observation-sha256",
+        "05ed6145a9ecbfd9d022fa8c063290aa64f38c395bcb749ad6e5c8c9c46faeb3",
+        "--metadata-map-bytes",
+        "286973",
+        "--metadata-map-sha256",
+        "1706c41d128a866ef58dd3a292091e83ac5d471f999a7508c19e6b524a3a4425"
+      ]
+    }
+  },
+  "limits": {
+    "originalChild": {
+      "wallSeconds": 45,
+      "addressSpaceBytes": 268435456,
+      "cpuSoftSeconds": 40,
+      "cpuHardSeconds": 45,
+      "fileWriteBytes": 0,
+      "coreBytes": 0,
+      "fileEntries": 6513,
+      "fileHashes": 5742,
+      "fileBytes": 347876210
+    },
+    "pipe": {
+      "observationSeconds": 48,
+      "stdoutBytes": 32768,
+      "stderrBytes": 8192,
+      "childResultBytes": 32768,
+      "cleanup": "Own unreaped child only: TERM2s then KILL2s, exact wait4. Unresolved child remains a failure for the outer unchanged f9 group cleanup."
+    },
+    "caller": {
+      "observationSeconds": 60,
+      "f9TimeoutSeconds": 50,
+      "completeEvidenceAllocatedBytes": 262144,
+      "terminalReceiptBytes": 32768,
+      "addressSpaceBytes": 268435456,
+      "cpuSoftSeconds": 60,
+      "cpuHardSeconds": 65,
+      "fileWriteLimit": 65536,
+      "coreBytes": 0,
+      "failureRetentionDeadlineSeconds": 85,
+      "qualification": "60s is the normal observation deadline. Original f9 bounded owned cleanup is preserved after a failure; the caller does not turn its observation timer into a forced successful cleanup. Root's outer dispatch must leave that cleanup allowance."
+    }
+  },
+  "ownershipAndAcceptance": [
+    "The pipe child has stdin=/dev/null and stdout/stderr=PIPE, close_fds=True. Its preexec sets CORE0,FSIZE0,AS256MiB,CPU40/45 and the unchanged library reasserts its limits. The child never writes a regular logfile through stdout/stderr.",
+    "Capture is incremental with32KiB stdout and8KiB stderr hard retained-byte bounds. EOF, WNOWAIT child exit and exact wait4 reaping are required; rusage is retained for that exact child. Any cap, signal, cleanup, parse or source mismatch refuses acceptance.",
+    "The wrapper never uses killpg and never signals a reaped child. The original f9 owns group/session creation, termination, residual census, unreaped-leader cleanup and positive final group absence. Its source is unchanged and wholly hash-admitted.",
+    "The caller compares f9 started.json/result.json/original.log with the actual returned row, wrapper PID/group/session and exact argv; joins exact stdout/stderr/child-result bytes and metadata; requires one normal command with no signals/forced cleanup/retention errors.",
+    "The caller joins the child's complete library/summary/map/observer/CUSTODY physical pins, exact6513/5742/347876210 counts and required origin booleans. It does not replay the cache-byte walk.",
+    "Every public input is hashed before use and all ten metadata fields are checked at command observation/final closure. The exact current Python executable is whole-hash observed and the wrapper joins the same record; this is a current runtime/source observation, not a new toolchain or compiler qualification.",
+    "New output names are closed and enumerated incrementally. Each retained artifact is exclusive0600 with file/parent fsync and whole readback. Complete output allocation is capped; terminal encoded bytes have a conservative staging reservation and final allocation/source checks before qualified stdout.",
+    "An artifact saying PASS is insufficient without the caller's final qualified stdout and normal process result. A persistence/post-save failure returns FAIL_FINAL_QUALIFICATION with retainedCandidateNotQualified, preserving artifacts without claiming success.",
+    "Initial declaredOwnedGroupCommands and declaredByteAdmissionChildren are policy counts. Actual counts are recorded only after the complete child/group/artifact join, preserving truthful pre-launch failure evidence."
+  ],
+  "output": {
+    "root": "/mnt/development/projects/evidence/pinkha-w1-plain-cache-origin-v2-20261128-attempt1",
+    "requireAbsent": true,
+    "rootMode": "0700",
+    "fileMode": "0600",
+    "artifacts": [
+      "command/started.json",
+      "command/original.log",
+      "command/result.json",
+      "command/origin-stdout.json",
+      "command/origin-stderr.log",
+      "command/child-result.json",
+      "result.json"
+    ],
+    "originStdout": "Exact bytes captured from the unchanged child, retained without reserialization. Root may install those qualified exact bytes at fixed PREP/cache-origin-admission.json in a separate owned step; this caller does not write PREP.",
+    "failure": "Partial output remains owned and explicitly unqualified; no existing output is overwritten or deleted."
+  },
+  "installation": {
+    "owner": "Root only",
+    "newFilesOnly": [
+      "plain_cache_origin_pipe.py",
+      "qualify_plain_cache_origin_v2.py"
+    ],
+    "alreadyStagedLibraryAndSummary": "Keep exact07eba and actual1898-byte summary unchanged; do not restage or overwrite them.",
+    "noActivationFromSource": true
+  },
+  "remaining": {
+    "rootCallerAndPipeSourceReview": true,
+    "sourceParsing": false,
+    "installation": false,
+    "actualByteAdmission": false,
+    "actualOriginReceiptPin": false,
+    "cacheOrNativeRelease": false
+  },
+  "sourceCorrection": {
+    "gitBlob": "0b68c2ce3725ebd544dc9eb50a61a1d95290cb83",
+    "bytes": 2054,
+    "sha256": "3aa9e85b9a6b4d30f5f606d4785b41c3d5733252d20c7eceecf097e44614d215"
+  }
+}
