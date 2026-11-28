@@ -1,0 +1,139 @@
+{
+  "schema": "pinkha-native10-exclusive-control-installation-source-contract-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_OR_EXECUTED",
+  "installer": {
+    "gitBlob": "1817b23f66be0883a758bf2a3e74573cdc4014a8",
+    "bytes": 558995,
+    "sha256": "794ee0d9ad4cf98c7d8b2a24b968b720a77ff9190e364f4a6c178d0414c49e0c"
+  },
+  "fixedPreparationDirectory": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1",
+  "preparationOwner": [
+    2064,
+    1101866,
+    16832,
+    0,
+    0
+  ],
+  "originalInstallation": {
+    "gitBlob": "e63cf66aaedec8a85e544a8849fd56d8845e8b49",
+    "bytes": 3366,
+    "sha256": "db4d2ba5bb80fbbb3d6f0567a4592b06293c0e93a33077244cd185c1d2727480",
+    "sourceProducer": "961bffb00873d0f6778da6e2d35624683c8323d8"
+  },
+  "actualOrigin": {
+    "path": "/mnt/development/projects/evidence/pinkha-w1-plain-cache-origin-v2-20261128-attempt2/command/origin-stdout.json",
+    "gitBlob": "38f4d09f6bc5d294cbbe56b61026310cd5f0054e",
+    "bytes": 13982,
+    "sha256": "b3024bc30c2fc46d2bcf8c9697a31695df1cbbd68e21fc56eacdca3b2be46505",
+    "schema": "pinkha-new-plain-go-cache-origin-admission-v3",
+    "status": "PASS_READONLY_PLAIN_COPY_BYTE_AND_EXACT_METADATA_ADMISSION_V3"
+  },
+  "invocation": {
+    "argv": [
+      "<exact Python>",
+      "-I",
+      "-B",
+      "<this installer source>",
+      "<unmodified 3366-byte actual installation stdout>",
+      "--origin-bytes",
+      "13982",
+      "--origin-sha256",
+      "b3024bc30c2fc46d2bcf8c9697a31695df1cbbd68e21fc56eacdca3b2be46505"
+    ],
+    "bootstrap": "One same-PID isolated -I -B exec only if not already isolated; no subprocess. Five complete sources are embedded, not transported in argv.",
+    "originJobAuthority": "Root must independently qualify the actual original origin job and all whole outputs before release. The installer pins the exact already-observed bytes but does not synthesize or independently grant job acceptance."
+  },
+  "sourceInputs": {
+    "qualify_native97.py": {
+      "bytes": 192570,
+      "sha256": "a3e1f62bad743a05cb0ca072d6b72dad4764c82061eceacf10712011136bbe88",
+      "gitBlob": "1db9ee187432d8be3a52b0abe3736dd864af44c1"
+    },
+    "native10_cache_parent.py": {
+      "bytes": 49888,
+      "sha256": "acd0d2fcdfed645beb2e71fe1c4dd1a68941b50897421322465fb41ff03cffc8",
+      "gitBlob": "da804469cfc49e3d54e029f8b72ab8e83dd6dc3c"
+    },
+    "readonly_go_cache.py": {
+      "bytes": 54188,
+      "sha256": "fdf32709c55237bcd8da5475ad1c8f97ad88514d579613052605bf1c4bd1dddf",
+      "gitBlob": "462251127f628bea096ba803fce9c3694f90aa2f"
+    },
+    "go_unit_exec_cache_v2.py": {
+      "bytes": 23585,
+      "sha256": "9006f2faae659048256d7379642bdb22abfb905c2ca6385004050c6609e9d9e4",
+      "gitBlob": "3d3cf5c33360d4873ddc46bf6c040fbc39723d6c"
+    },
+    "native10_qualified_readonly.py": {
+      "bytes": 81909,
+      "sha256": "0952a76041320d8f00688d10b327b9ba1b2b37329b9d767de5726ade8dce00b8",
+      "gitBlob": "a201a234916660e026ebcf4163fb2d2bc78a32e0"
+    }
+  },
+  "embeddedSourceBytes": 402140,
+  "outputScope": {
+    "newSourceNames": [
+      "qualify_native97.py",
+      "native10_cache_parent.py",
+      "readonly_go_cache.py",
+      "go_unit_exec_cache_v2.py",
+      "native10_qualified_readonly.py"
+    ],
+    "additionalNewFile": "cache-origin-admission.json",
+    "totalNewFiles": 6,
+    "totalPreservedFiles": 8,
+    "exactFinalFileCount": 14,
+    "createMode": "Exclusive O_CREAT|O_EXCL, O_NOFOLLOW, 0600, fchown root:root/fchmod only on new owned fds; existing directory owner unchanged.",
+    "originCopy": "Unmodified original raw bytes copied; never JSON-reserialized.",
+    "failure": "No rollback, unlink, erase, alternate target or automatic retry. Partial exclusively owned source files remain present and preclude silent reuse."
+  },
+  "inputIntegrity": {
+    "paths": "Fixed physical no-symlink ancestor walk, retained descriptor/path identity joins; at most32 anchored directories/48 tracked fds.",
+    "originalControls": "Complete eight-role raw installation schema, exact original full SHA256 and ten-field identity before/after, including nanoseconds as original Python integers.",
+    "receiptSource": "Fixed source path/bytes/SHA/Git, private root-owned single-link regular file, full ten-field identity stable across initial/final NOATIME read.",
+    "closedCensus": "Incremental scandir admission checks deadline/count/name before collecting each name; exact8 before/exact14 after, no recursion.",
+    "newFiles": "Fsync every file and directory, complete byte/Git readback, final second full readback/ten-field join."
+  },
+  "validation": {
+    "sourceOnly": "All five decoded sources compile(..., dont_inherit=True) in memory before any writes. No installed source imports, exec, compiler, Go, child, mount, cache-payload/account read or runtime claim.",
+    "beforeWrites": "All embedded length/SHA/Git hashes, original8 full reads, exact origin raw pin and v3 record,6 output absences,4 Native10/Swift3 output/build absences and closed8 directory must pass.",
+    "afterWrites": "Exact14 names,8 preserved full identities/hashes,6 new full identities/hashes,original origin-source identity/hash,physical ancestors and4 target absences must pass."
+  },
+  "limits": {
+    "innerWallSeconds": 20,
+    "requiredOuterSeconds": 30,
+    "addressSpaceBytes": 402653184,
+    "cpuSoftHardSeconds": [
+      15,
+      15
+    ],
+    "fileSizeSoftHardBytes": [
+      262144,
+      262144
+    ],
+    "coreBytes": 0,
+    "stdoutBytes": 16384,
+    "failureStderrBytes": 4096,
+    "originalInstallationRawBytes": 3366,
+    "maximumOriginalArgumentBytes": 8192
+  },
+  "signalAndRetention": {
+    "ownedDescriptors": "New fd acquisition and registration, plus each new filename attribution, occur under a brief ALRM/INT/TERM/XCPU mask. All fds close in a single outer finally before completion stdout; pending signals cannot skip registration.",
+    "outputQualification": "Success stdout remains under the20-second alarm through flush and post-flush deadline. Caller must additionally require original successful, nontruncated job exit0 and exact whole stdout. Printed status alone is insufficient."
+  },
+  "runtimePathsMustRemainAbsent": [
+    "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/runtime-attempt10",
+    "/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt10-20261127",
+    "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/swift-attempt3",
+    "/mnt/development/projects/caches/pinkha-e-final-engine-swift-attempt3-20261127"
+  ],
+  "producerAndConsumerLimits": "The origin receipt's recorded6513 entries/5742 files/347876210 bytes are preserved historical evidence, not rescanned here. Native117/Swift23/N64/C16 gates, original provisional statuses and later original-job qualification remain untouched.",
+  "authorValidation": {
+    "pureV8WholeSourcePins": true,
+    "allFiveDecodedSourcesGitSHAAndSHA256Joined": true,
+    "pythonParse": false,
+    "pythonImport": false,
+    "installerExecution": false,
+    "hostCalls": false
+  }
+}
