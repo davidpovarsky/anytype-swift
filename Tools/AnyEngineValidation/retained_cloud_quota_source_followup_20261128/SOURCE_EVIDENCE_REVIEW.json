@@ -1,0 +1,278 @@
+{
+  "schema": "pinkha-n-retained-cloud-quota-source-evidence-followup-v1",
+  "status": "SOURCE_EVIDENCE_TRACE_COMPLETE_CURRENT_QUOTA_NOT_OBSERVED",
+  "repository": "davidpovarsky/anytype-swift",
+  "reviewedBoundary": "Existing client quota/refresh/redeem behavior and exact retained public receipts only. No provider-side configuration, credential, account-store content or live network response was read.",
+  "sourceAttribution": {
+    "currentBaseMap": {
+      "blob": "1bb7c086f3d28a8e7c2aedee26656a2ba40b71b3",
+      "bytes": 369957,
+      "sha256": "3552d6f65350c1eba2e9763c7f9a9daa64ada0335f64020ad585fff4a0e286e4"
+    },
+    "currentFinalProductionMap": {
+      "blob": "4387f42b1e4787bc7683c8cfc6e4892dac87ec30",
+      "bytes": 372320,
+      "sha256": "437ded56616ae2c342076aaad30e8bf56c0a6d5e2033a9146de1676985027c66"
+    },
+    "fiveReadBodiesUnchangedInBothMaps": true,
+    "sourceMode": 384,
+    "currentQualifiedBinary": {
+      "path": "/mnt/development/projects/evidence/pinkha-w1-fresh-files-open-20261127/attempt7/any",
+      "bytes": 78294169,
+      "sha256": "84a4432a0f6b330444dc35f1cf024d95fe9eea1e4e8eb3e2dfb1b99dcb24e974",
+      "mode": 448
+    },
+    "historicalQuotaProducer": {
+      "binarySHA256": "1dc1803c656da2215760477dadd26bf0e829b6ee592e337db6fa0295a6ed9636",
+      "sourceFiles": 1594,
+      "sourceManifestSHA256": "12ad65cd178aa31b6aa5761d42507d8618f1d3d4865a627548af2036c0a40a6c"
+    },
+    "historicalProducerNotSilentlyEquatedToCurrent84a": true
+  },
+  "newlyRetainedWholeInputs": [
+    {
+      "role": "current-source",
+      "path": "internal/api/account.go",
+      "bytes": 3524,
+      "sha256": "60e9ee6c80ff1fb8fc3bb12a2896a704f2369467973a14c447badde34c80a366",
+      "mode": 384,
+      "blob": "10e8d92dcf4e153a444bb8456ddd95e3fc9f6d7b",
+      "wholeReadback": true
+    },
+    {
+      "role": "current-source",
+      "path": ".runtime-artifacts/sdk-source/internal/anysyncx/app.go",
+      "bytes": 41920,
+      "sha256": "c2cb2d1e6c353a84895fb3095902813086d509fe6e99cb6a23be264853c0361e",
+      "mode": 384,
+      "blob": "5a88c58a1ee0d6edf80465c6c151e5c03e741145",
+      "wholeReadback": true
+    },
+    {
+      "role": "current-source",
+      "path": ".runtime-artifacts/sdk-source/sdk.go",
+      "bytes": 69248,
+      "sha256": "66b7414d7371697cca0867f29e13ded9afe781a1571c2b8c75fd5269d4f20097",
+      "mode": 384,
+      "blob": "576049dfff473679ea3cfc7d966f318493e0c44f",
+      "wholeReadback": true
+    },
+    {
+      "role": "current-source",
+      "path": "internal/server/handlers_access.go",
+      "bytes": 6088,
+      "sha256": "eebd06f20f4f7ae01cc63dd18fe44f20857443a7212c5ed196190d70528de97a",
+      "mode": 384,
+      "blob": "b1f9598be8c71552a10eb02e0346af66786d69d0",
+      "wholeReadback": true
+    },
+    {
+      "role": "current-source",
+      "path": "internal/config/access_prod.go",
+      "bytes": 894,
+      "sha256": "b181c04a6046cb4b8de84c63366d2382a38bc2a6f877a168320d0cd8ff842051",
+      "mode": 384,
+      "blob": "17b3cf377a3926648e62e413c796a175ce767d7b",
+      "wholeReadback": true
+    },
+    {
+      "role": "historical-public-evidence-read",
+      "path": "six-public-quota-history-files.raw.json",
+      "blob": "1311c49985552cade3b4f650efcbbdf97b310918",
+      "bytes": 24718,
+      "sha256": "825881fd1e89948ca236a74905c75c8da59eb278d86e642927f09f9c7086f7b4",
+      "wholeReadback": true
+    },
+    {
+      "role": "existing-unrun-observer",
+      "path": "observe_retained_cloud_quota.py",
+      "blob": "6e67a50ff6ac34e6f63275703da2fd24d368c269",
+      "bytes": 44159,
+      "sha256": "5f5cb79e5bb303a18b55cb1c04b2b049af0075ce7f119d2a69674b6c13b88692",
+      "wholeReadback": true
+    },
+    {
+      "role": "existing-unrun-plan",
+      "path": "QUOTA_OBSERVATION_PLAN.json",
+      "blob": "4ec900dbf8bb878eb0e19ce3c69b23bc75946a89",
+      "bytes": 8525,
+      "sha256": "b231fa2f6fc13261e352bb525a693e2a00a36f8c08dd566e175af7876646689d",
+      "wholeReadback": true
+    }
+  ],
+  "alreadyPublishedCurrentDependencies": [
+    {
+      "path": ".runtime-artifacts/sdk-source/account_limits.go",
+      "blob": "a2fcb8f414ccaf3b40f871d9a4d860b61a8c7ea7",
+      "bytes": 10461,
+      "sha256": "994379ebb48ec98a43b88955a0231fa24138b31e973dbd24f0335b9b3ac4fde1"
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/files/broker/broker.go",
+      "blob": "5b83d54c9abd93132636e4b864c302a7279ab6e2",
+      "bytes": 12108,
+      "sha256": "25de187fc12f7e8a9e1aa89c420a47e2bbc9aac021740e0257f79c63245e4f34"
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/files/upload/upload.go",
+      "blob": "940f712178960175906735636d8165a3820cf62c",
+      "bytes": 18094,
+      "sha256": "fcfa9625b854fe94c118cb8a75ff9814582c33f568d4d37a81e2dae2e643b668"
+    }
+  ],
+  "historicalObservations": {
+    "primary": {
+      "path": "/var/lib/pinkha-w1-cloud-filesv2-20261127/account-limits-read1/result.json",
+      "bytes": 11640,
+      "sha256": "aa61aadca348b2c89bc0321f6239a299c4d2fb3d62014366e1c4b707defef100"
+    },
+    "status": "OBSERVED_CLOUD_ACCOUNT_LIMITS_NO_EXPLICIT_RETRY",
+    "allOwnedGroupsAbsent": true,
+    "nativeExitCode": 0,
+    "rawLimits": {
+      "sharedSpaces": {
+        "fetchedAt": "2026-11-27T05:42:46.340108716Z",
+        "limit": 3
+      },
+      "storage": {
+        "fetchedAt": "2026-11-27T05:42:45.579472201Z",
+        "limitBytes": 0,
+        "usageBytes": 21070
+      }
+    },
+    "healthStartedAt": "2026-11-27T05:42:44.729461569Z",
+    "storageFetchedAfterThatHealthStartNS": "850010632",
+    "timestampInterpretation": "The retained storage fetchedAt is after that run's health.startedAt, not an older pre-start timestamp. It is historical evidence, not today's response or independent proof of provider policy.",
+    "healthAccountMemberAndPlanIdentitiesEqual": true,
+    "memberPermission": "owner",
+    "memberStatus": "active",
+    "retainedNodeconfNetworkMatchesHealth": true,
+    "retainedConfigHasNamedNodeconf": true,
+    "retainedConfigAccessSectionPresent": false,
+    "retainedConfigQuotaOverridePresent": false,
+    "p2pEnabled": false,
+    "durableSmallLogicalBytes": [
+      8192,
+      12420
+    ],
+    "durableSmallLogicalBytesSum": 20612,
+    "accountUsageReportedBytes": 21070,
+    "noAssumptionThatUsageEqualsPlaintextSum": true,
+    "pendingLogicalBytes": [
+      49363,
+      8388608
+    ],
+    "pendingLogicalBytesSum": 8437971,
+    "bothPendingStatuses": {
+      "state": "limited",
+      "attempts": 1,
+      "cached": true
+    },
+    "originalFourFileCloudCustodyAccepted": false,
+    "cloudQuotaRecoveryAccepted": false,
+    "observationAccountCreates": 0,
+    "observationFileCreates": 0,
+    "observationFileRetryCalls": 0,
+    "observationInviteCalls": 0,
+    "inviteCallsZeroDoesNotProveLifetimeNeverRedeemed": true
+  },
+  "currentSourceConclusions": [
+    {
+      "claim": "A returned zero limit is present data, separate from unavailable/cached state.",
+      "basis": "AccountStorageLimits uses uint64 limitBytes/usageBytes without public omitempty. networkLimits.storage uses SpaceQuota on the account tech space, requires hasAccountPool, and returns AccountLimitBytes/AccountUsageBytes. Nonzero usage21070 satisfies the current account-pool predicate even with limit0."
+    },
+    {
+      "claim": "Missing or misrouted live broker responses are not intentionally manufactured into a successful empty answer.",
+      "basis": "askQuota matches the requested space, rejects Ok-with-nil quota and non-Ok outcomes; networkLimits rejects no pool view. Transport/lookup errors leave the previous cached answer or no answer through limitsPart; they do not create a fresh zero answer."
+    },
+    {
+      "claim": "Quota refresh already exists through AccountAPI.Limits and GET /v1/account/limits.",
+      "basis": "Current implementation keys cache by network/account, has one in-flight fetch per part, starts stale fetches no more often than10s, waits up to5s, bounds each fetch at30s and preserves fetchedAt. A device-loaded value has curAt zero and is eligible for a fresh fetch; the response may still be cached/absent. No force-grant or unconditional registration operation appears in this inspected AccountAPI."
+    },
+    {
+      "claim": "A separate provider redemption route exists, requiring an actual caller-supplied access code.",
+      "basis": "accountRedeemAccessCode validates nonempty normalized code, configured redeem URL and account signing key. redeemAccessCode signs purpose any-invite/redeem, OwnerAnyId, code and timestamp and posts to the provider /redeem with15s HTTP timeout. Provider refusals map to typed access.* errors. There is no local quota assignment or Limits/cache invalidation in this handler."
+    },
+    {
+      "claim": "The retained explicit-nodeconf configuration is not an opt-in to the documented embedded-production invite default.",
+      "basis": "access_prod.go fills ProdRedeemUrl only when UsesEmbeddedNodeconf is true; its explicit contract says named nodeconf requires named invite service. The exact retained config has nodeconfPath and no Access section. This is a source/config contract conclusion, not an observed live409 response; the load/helper call site was not expanded in this finite trace."
+    },
+    {
+      "claim": "Provider success text is not current quota proof.",
+      "basis": "The relay accepts HTTP200/202 only with JSON and nonempty Status, then returns the provider response. It does not itself verify a fresh numeric grant, propagation or successful upload. Public DTO documents accepted/already_redeemed; the implementation does not make the grant local."
+    }
+  ],
+  "causeAssessment": {
+    "configuredZeroGrantProved": false,
+    "currentQuotaProved": false,
+    "missingRegistrationProved": false,
+    "staleAccountOrMembershipMismatchObserved": false,
+    "parserFaultObserved": false,
+    "providerConfigurationOrGrantLedgerInspected": false,
+    "conclusion": "The historical public answer is numerically zero with nonzero usage and a post-start fetchedAt, under matching retained account/network/owner identities. No concrete client parser or identity defect is evidenced. The available client code cannot distinguish provider grant policy, external registration state or provider-side fallback causes without new authoritative provider evidence."
+  },
+  "nextAdmissibleOperation": {
+    "controller": {
+      "path": "/mnt/development/projects/evidence/pinkha-n-retained-cloud-quota-preparation-20261128-attempt1/observe_retained_cloud_quota.py",
+      "blob": "6e67a50ff6ac34e6f63275703da2fd24d368c269",
+      "bytes": 44159,
+      "sha256": "5f5cb79e5bb303a18b55cb1c04b2b049af0075ce7f119d2a69674b6c13b88692"
+    },
+    "plan": {
+      "blob": "4ec900dbf8bb878eb0e19ce3c69b23bc75946a89",
+      "bytes": 8525,
+      "sha256": "b231fa2f6fc13261e352bb525a693e2a00a36f8c08dd566e175af7876646689d"
+    },
+    "status": "NOT_RUN_CAPACITY_HELD",
+    "oneNativeStartup": true,
+    "oneLimitsGET": true,
+    "explicitDomainMutations": 0,
+    "mayResumeExistingAuthorizedUploadJobs": true,
+    "noAutomaticResend": true,
+    "requiresExactAccountNetworkMemberFourFileAndTwoJobJoins": true,
+    "requiredFreeBytes": {
+      "ROOT": 2281701376,
+      "DEV": 570425344
+    },
+    "asOfClosedQueueQualification": {
+      "ROOT": 1217953792,
+      "DEV": 415514624,
+      "ROOTAdmissionDeficit": 1063747584,
+      "DEVAdmissionDeficit": 154910720,
+      "runFinishedAtUTC": "2026-11-28T15:35:59.058912+00:00",
+      "observationTiming": "Controller after-final-receipts resource observation from the run ending at runFinishedAtUTC; not an independently timestamped later measurement."
+    },
+    "resourceObservationIsNotFreshAdmission": true,
+    "classificationRequired": [
+      "fresh storage response within new startup/request interval",
+      "older cached storage answer",
+      "storage unavailable/absent"
+    ],
+    "reportedCapacityComparisonIsNotUploadOrCloudAcceptance": true
+  },
+  "externalBoundary": {
+    "existingValidOwnerAccessCodeAvailableInAdmittedEvidence": false,
+    "providerQuotaGrantReceiptAvailable": false,
+    "codeDiscoveryOrGuessingAllowed": false,
+    "configOrQuotaPermissionChangePerformed": false,
+    "ifFreshZeroPersists": "Require provider-issued valid owner grant/code or authoritative provider correction. Any redemption/configuration change needs its own exact operation/source/identity admission; do not make quota locally positive or treat authorization to use existing allocation as a credential."
+  },
+  "queueCorrectionAttribution": {
+    "actualEvidenceCommit": "edc7e9846192dadb1c1ebcdc5fd44c8f2eb8c0ce",
+    "tenCandidateMethodsPassed": true,
+    "sourceCorrectionExplainsLostAcknowledgedRetryNotHistoricalZeroGrant": true,
+    "activeNative84aRebuiltWithQueueChange": false
+  },
+  "actions": {
+    "newNativeOrAccountInvocations": 0,
+    "HTTPOrCloudOperations": 0,
+    "redemptions": 0,
+    "quotaPermissionChanges": 0,
+    "privatePayloadReads": 0,
+    "broadScans": 0,
+    "compilerOrTests": 0,
+    "projectSourceOrCacheMutations": 0,
+    "readonlyPublicEvidenceFiles": 6,
+    "readonlyMappedSourceBodies": 5
+  }
+}
