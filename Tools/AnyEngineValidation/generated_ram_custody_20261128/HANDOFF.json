@@ -1,0 +1,122 @@
+{
+  "schema": "pinkha-w1-generated-ram-custody-handoff-v1",
+  "status": "ACTUAL_GENERATED_ONLY_CUSTODY_AND_RETIREMENT_QUALIFIED",
+  "purpose": "Recover generated tmpfs allocation without discarding unique evidence or changing native acceptance gates.",
+  "copyJob": "job_5aa366fa380b",
+  "retirementJob": "job_457fc252b5cf",
+  "copySeconds": 24.8,
+  "retirementSeconds": 11.61,
+  "custody": {
+    "path": "/mnt/development/projects/evidence/pinkha-w1-generated-ram-custody-20261128-attempt2/CUSTODY.json",
+    "bytes": 4038483,
+    "sha256": "175a9df7229080d73826061235ad72ae737f812c768ad16eed179f508d05dcd1",
+    "directoryOwner": [
+      2064,
+      964791,
+      16832,
+      0,
+      0
+    ]
+  },
+  "retirement": {
+    "path": "/mnt/development/projects/evidence/pinkha-w1-generated-ram-retirement-20261128-attempt1/result.json",
+    "bytes": 1463248,
+    "sha256": "8c6d04df0d32e76b867dc6d7272352079cd4f285d0904cebdc7d0b7c0fe2eaa9",
+    "directoryOwner": [
+      2064,
+      970400,
+      16832,
+      0,
+      0
+    ]
+  },
+  "exactCohort": {
+    "files": 5822,
+    "directoriesIncludingRoots": 1135,
+    "logicalBytes": 370100158,
+    "originalAllocatedFileBytes": 390639616,
+    "overlayXattrObjects": 3858,
+    "overlayXattrBytes": 126750,
+    "overlayXattrCounts": {
+      "trusted.overlay.impure": 515,
+      "trusted.overlay.origin": 3855,
+      "trusted.overlay.uuid": 3
+    }
+  },
+  "allBytesCopiedAndIndependentlyReverified": true,
+  "originalSourceFullMetadataAndXattrsCaptured": true,
+  "custodyCopiesRetainModeOwnerAtimeMtime": true,
+  "newDeviceInodeCtimeExplicitlyRecorded": true,
+  "sourceOverlayXattrsVerbatimInManifestNotAppliedToNewCopies": true,
+  "custodyIsStandaloneBytePreservationNotAnAdmittedOverlayOrCompilerCache": true,
+  "retiredRAMRoots": [
+    {
+      "path": "/run/pinkha-w1-structural-component-20261128-attempt1",
+      "formerOwner": [
+        28,
+        3044325,
+        16832,
+        0,
+        0
+      ]
+    },
+    {
+      "path": "/run/pinkha-w1-files-queue-component-20261128-attempt1/cache-upper/candidate",
+      "formerOwner": [
+        28,
+        2997207,
+        16832,
+        0,
+        0
+      ]
+    }
+  ],
+  "bothOriginalRootsPositivelyAbsent": true,
+  "independentReceiptReadbackAtUTC": "2026-11-28T19:18:01Z",
+  "scope": {
+    "historicalRuntimeReceiptsModified": false,
+    "accountDataTouched": false,
+    "sharedT2CacheTouched": false,
+    "nativeInvocations": 0,
+    "compilerInvocations": 0,
+    "signalsSent": 0,
+    "childInvocations": 0,
+    "retainedComponentTestsReexecuted": 0
+  },
+  "memoryObservationAtRetirementCompletionUTC": "2026-11-28T19:14:44Z",
+  "memoryBefore": {
+    "MemAvailable": 3193647104,
+    "MemFree": 767647744,
+    "Shmem": 2385424384,
+    "SwapFree": 4096
+  },
+  "memoryAfter": {
+    "MemAvailable": 3647410176,
+    "MemFree": 1070428160,
+    "Shmem": 1994780672,
+    "SwapFree": 4096
+  },
+  "freshNativeAdmissionStillRequired": true,
+  "noEOrNRuntimeGrantInferred": true,
+  "originalFailure": {
+    "job": "job_c42933f97959",
+    "status": "FAIL_GENERATED_RAM_CUSTODY_NO_SOURCE_RETIREMENT",
+    "reason": "Unreviewed directory overlay xattrs",
+    "destinationCreated": false,
+    "sourceMutations": 0,
+    "retainedUnchanged": true
+  },
+  "sourceReview": {
+    "reviewer": "E cutover",
+    "scope": "Narrow exact two-root deletion/custody and handled-interruption source boundary; not actual-runtime or full resource certification",
+    "copySource": "75cf4bde27750f6e5aa329197db52eaa14acbe6b",
+    "retirementSource": "d525a1bc8fe87fe035159974c12e48ffea6b93b8",
+    "findingClosed": "Block handled termination across successful unlink/rmdir and immediate effect attribution. Derive partial membership and explicitly leave failure custody unqualified.",
+    "earlyInitializationAlreadyPresentOnLine16": true
+  },
+  "consumerClearance": {
+    "N": "No current or scheduled consumer of old queue candidate upper",
+    "E": "No active consumer; Native97/Swift23 use separate direct T2 cache",
+    "historicalWrappers": "Historical paths retained in original receipts. Old structural wrapper must not be replayed after retirement without explicit new-origin admission."
+  }
+}

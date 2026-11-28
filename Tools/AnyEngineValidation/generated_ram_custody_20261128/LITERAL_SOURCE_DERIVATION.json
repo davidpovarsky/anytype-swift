@@ -1,0 +1,96 @@
+{
+  "copy1ToCopy2": {
+    "originalGit": "3dcec17dcf3d36c2d0df5e4ece48516efbfffe07",
+    "successorGit": "75cf4bde27750f6e5aa329197db52eaa14acbe6b",
+    "wholeInverseVerified": true,
+    "edits": [
+      {
+        "oldText": "import os, stat, json, hashlib, time, resource, sys",
+        "newText": "import os, stat, json, hashlib, time, resource, sys, base64"
+      },
+      {
+        "oldText": "pinkha-w1-generated-ram-custody-20261128-attempt1",
+        "newText": "pinkha-w1-generated-ram-custody-20261128-attempt2"
+      },
+      {
+        "oldText": "'schema':'pinkha-generated-ram-byte-custody-v1'",
+        "newText": "'schema':'pinkha-generated-ram-byte-custody-v2'"
+      },
+      {
+        "oldText": "def scan(root,expected_owner):",
+        "newText": "def xattrs(p):\n values=[]\n for name in sorted(os.listxattr(p,follow_symlinks=False)):\n  need(name in ('trusted.overlay.impure','trusted.overlay.origin','trusted.overlay.uuid'),'unreviewed source xattr '+name)\n  raw=os.getxattr(p,name,follow_symlinks=False)\n  need(len(raw)<=65536,'bounded xattr bytes')\n  values.append({'name':name,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'base64':base64.b64encode(raw).decode('ascii')})\n return values\ndef scan(root,expected_owner):"
+      },
+      {
+        "oldText": "need(not os.listxattr(p,follow_symlinks=False),'unexpected directory xattrs')",
+        "newText": "attrs=xattrs(p)"
+      },
+      {
+        "oldText": "rows.append({'relativePath':rel,'kind':'directory','identity':ident(before),'names':names})",
+        "newText": "rows.append({'relativePath':rel,'kind':'directory','identity':ident(before),'names':names,'xattrs':attrs})"
+      },
+      {
+        "oldText": "need(not os.listxattr(q,follow_symlinks=False),'unexpected file xattrs')",
+        "newText": "attrs_file=xattrs(q)"
+      },
+      {
+        "oldText": "rows.append({'relativePath':qr,'kind':'file','identity':ident(s),'allocatedBytes':s.st_blocks*512})",
+        "newText": "rows.append({'relativePath':qr,'kind':'file','identity':ident(s),'allocatedBytes':s.st_blocks*512,'xattrs':attrs_file})"
+      },
+      {
+        "oldText": "need(sum(s['allocatedFileBytes'] for s in SPECS)+8*1024**2<CAP,'destination capacity')",
+        "newText": "attr_counts={}; attr_bytes=0; attr_objects=0\n for _,rows in inventories:\n  for row in rows:\n   if row['xattrs']: attr_objects+=1\n   for attr in row['xattrs']:\n    attr_counts[attr['name']]=attr_counts.get(attr['name'],0)+1\n    attr_bytes+=attr['bytes']\n need(attr_counts=={'trusted.overlay.impure':515,'trusted.overlay.origin':3855,'trusted.overlay.uuid':3} and attr_bytes==126750 and attr_objects==3858,'closed actual source xattr cohort')\n need(sum(s['allocatedFileBytes'] for s in SPECS)+12*1024**2<CAP,'destination capacity')"
+      },
+      {
+        "oldText": "need(row['destinationIdentity']==actual['identity'],'destination final metadata unchanged')",
+        "newText": "need(row['destinationIdentity']==actual['identity'] and actual['xattrs']==[],'destination final metadata unchanged and no applied overlay state')"
+      },
+      {
+        "oldText": "'newDeviceInodeCtimeExplicitlyDistinct':True,",
+        "newText": "'newDeviceInodeCtimeExplicitlyDistinct':True,'sourceXattrsPreservedVerbatimInManifest':True,'sourceXattrCounts':attr_counts,'sourceXattrBytes':attr_bytes,'sourceXattrObjects':attr_objects,'destinationOverlayXattrsApplied':False,'destinationIsStandaloneByteCustodyNotOverlayRestore':True,"
+      }
+    ]
+  },
+  "retirementDraftToActual": {
+    "originalGit": "d985f47df393a3b118a766c9fdf7154aefda321f",
+    "successorGit": "d525a1bc8fe87fe035159974c12e48ffea6b93b8",
+    "wholeInverseVerified": true,
+    "edits": [
+      {
+        "oldText": "import os, stat, json, hashlib, base64, time, sys, resource",
+        "newText": "import os, stat, json, hashlib, base64, time, sys, resource, signal"
+      },
+      {
+        "oldText": "removed_files=[]; removed_directories=[]; journal_fd=None; out_created=False",
+        "newText": "removed_files=[]; removed_directories=[]; rows_all=[]; journal_fd=None; out_created=False"
+      },
+      {
+        "oldText": "def memory():",
+        "newText": "def interrupted(signum,frame):\n raise RuntimeError('handled termination '+str(signum))\ndef attributed_effect(operation,path,inventory,record):\n # Block handled termination only across the successful syscall and effect attribution.\n prior=signal.pthread_sigmask(signal.SIG_BLOCK,{signal.SIGINT,signal.SIGTERM,signal.SIGHUP})\n try:\n  operation(path)\n  inventory.append(record)\n finally:\n  signal.pthread_sigmask(signal.SIG_SETMASK,prior)\ndef partial_membership():\n attributed={(x['cohort'],x['relativePath']) for x in removed_files+removed_directories}\n counts={'absentAttributed':0,'absentUnattributed':0,'presentOriginalInode':0,'presentChangedInode':0,'observationErrors':0}\n for cohort,row in rows_all:\n  p=Path(cohort['source'])/row['relativePath']\n  try:\n   s=p.lstat()\n   counts['presentOriginalInode' if ident(s)[:2]==row['identity'][:2] else 'presentChangedInode']+=1\n  except FileNotFoundError:\n   counts['absentAttributed' if (cohort['name'],row['relativePath']) in attributed else 'absentUnattributed']+=1\n  except OSError:\n   counts['observationErrors']+=1\n return counts\ndef memory():"
+      },
+      {
+        "oldText": "need(os.geteuid()==0 and os.uname().nodename=='torah-social','authorized Oracle host')",
+        "newText": "need(os.geteuid()==0 and os.uname().nodename=='torah-social','authorized Oracle host')\n for sig in (signal.SIGINT,signal.SIGTERM,signal.SIGHUP): signal.signal(sig,interrupted)"
+      },
+      {
+        "oldText": "  os.unlink(src)\n  try:src.lstat()\n  except FileNotFoundError:pass\n  else:raise RuntimeError('unlinked source must be absent')\n  removed_files.append({'cohort':cohort['name'],'relativePath':row['relativePath'],'sha256':row['sha256'],'originalIdentity':row['identity'][:2]})",
+        "newText": "  attributed_effect(os.unlink,src,removed_files,{'cohort':cohort['name'],'relativePath':row['relativePath'],'sha256':row['sha256'],'originalIdentity':row['identity'][:2]})\n  try:src.lstat()\n  except FileNotFoundError:pass\n  else:raise RuntimeError('unlinked source must be absent')"
+      },
+      {
+        "oldText": "   os.rmdir(src)\n   removed_directories.append({'cohort':cohort['name'],'relativePath':row['relativePath'],'originalIdentity':row['identity'][:2]})",
+        "newText": "   attributed_effect(os.rmdir,src,removed_directories,{'cohort':cohort['name'],'relativePath':row['relativePath'],'originalIdentity':row['identity'][:2]})"
+      },
+      {
+        "oldText": "except BaseException as exc:\n if journal_fd is not None:",
+        "newText": "except BaseException as exc:\n partial=partial_membership()\n if journal_fd is not None:"
+      },
+      {
+        "oldText": "'retiredDirectories':len(removed_directories)},True)\n  finally:os.close(journal_fd)",
+        "newText": "'retiredDirectories':len(removed_directories),'partialMembership':partial,'partialRetirementQualified':False},True)\n  finally:os.close(journal_fd)"
+      },
+      {
+        "oldText": "'custodyPath':str(MANIFEST),'custodyRetained':True},sort_keys=True))",
+        "newText": "'custodyPath':str(MANIFEST),'partialMembership':partial,'partialRetirementQualified':False,'custodyFinalVerificationOnFailure':False,'custodyRetentionNotRequalifiedOnFailure':True},sort_keys=True))"
+      }
+    ]
+  }
+}
