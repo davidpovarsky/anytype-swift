@@ -166,3 +166,57 @@ def observe(root, wave1_binding, binding):
                  "native_acceptance_reused_by_this_document": False,
                  "sdk_compiler_and_runtime_acceptance": "NOT_GRANTED_BY_SOURCE_OBSERVATION"}
     return wave1, successor
+
+
+
+COMPOSED_SCHEMA = 'anytype.original-wave1-pasteboard-composed-source/1'
+
+
+def compose_observations(root, historical, successor):
+    """Join already admitted records without changing either historical segment.
+
+    The original native donor reader consumes the current source projection in
+    ``wave1_product``. Give that projection its own schema and both complete
+    records, while independently checking their exact Git trees and path union.
+    This function grants no ABI, compiler, runtime or resource acceptance.
+    """
+    root = Path(root).resolve()
+    before = {p: git(root, 'rev-parse', BASE + ':' + p) for p in PRODUCTS}
+    middle = {p: git(root, 'rev-parse', REVIEWED + ':' + p) for p in PRODUCTS}
+    after = {p: git(root, 'rev-parse', SUCCESSOR_SOURCE + ':' + p) for p in PRODUCTS}
+    expected_historical = {
+        'schema': SCHEMA, 'base_source': BASE, 'reviewed_source': REVIEWED,
+        'adoption_sha256': WAVE1_DOCUMENT_SHA256, 'base_product_trees': before,
+        'reviewed_product_trees': middle, 'all_changed_paths': list(FILES),
+        'native_acceptance_reused_by_this_document': False,
+        'sdk_compiler_and_runtime_acceptance': 'NOT_GRANTED_BY_SOURCE_OBSERVATION'}
+    expected_successor = {
+        'schema': SUCCESSOR_SCHEMA, 'base_source': REVIEWED,
+        'immediate_parent': SUCCESSOR_PARENT, 'reviewed_source': SUCCESSOR_SOURCE,
+        'adoption_sha256': SUCCESSOR_DOCUMENT_SHA256, 'base_product_trees': middle,
+        'reviewed_product_trees': after, 'all_changed_paths': [EXACT_FILE['path']],
+        'native_acceptance_reused_by_this_document': False,
+        'sdk_compiler_and_runtime_acceptance': 'NOT_GRANTED_BY_SOURCE_OBSERVATION'}
+    require(historical == expected_historical,
+            'Composed source has a different historical Wave 1 record')
+    require(successor == expected_successor,
+            'Composed source has a different exact pasteboard successor record')
+    require(EXACT_FILE['path'] not in FILES,
+            'Composed source segments overlap an original Wave 1 path')
+    paths = sorted([*FILES, EXACT_FILE['path']])
+    require(git(root, 'diff', '--name-status', BASE, SUCCESSOR_SOURCE,
+                '--', *PRODUCTS).splitlines()
+            == [('A' if name in ADDED else 'M') + '\t' + name for name in paths],
+            'Composed source path union differs from the actual complete Git delta')
+    require({p: git(root, 'rev-parse', 'HEAD:' + p) for p in PRODUCTS} == after,
+            'Composed source current product trees differ from the exact successor')
+    return {
+        'schema': COMPOSED_SCHEMA, 'base_source': BASE,
+        'reviewed_source': SUCCESSOR_SOURCE, 'base_product_trees': before,
+        'reviewed_product_trees': after, 'all_changed_paths': paths,
+        'adoption_chain': [
+            {'path': RELATIVE, 'sha256': WAVE1_DOCUMENT_SHA256},
+            {'path': SUCCESSOR_RELATIVE, 'sha256': SUCCESSOR_DOCUMENT_SHA256}],
+        'segments': json.loads(json.dumps([historical, successor])),
+        'native_acceptance_reused_by_this_document': False,
+        'sdk_compiler_and_runtime_acceptance': 'NOT_GRANTED_BY_SOURCE_OBSERVATION'}

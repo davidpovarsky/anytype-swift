@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Real Git controls for the exact source successor; no SDK/runtime credit."""
 import argparse
+import ast
 import copy
 import datetime
 import hashlib
@@ -65,6 +66,29 @@ def rejects(name, operation, message):
         raise AssertionError('Unreviewed source was admitted: '+name)
 
 
+
+
+def original_donor_source_predicate():
+    """Execute the exact unchanged production source predicate in isolation."""
+    path = ROOT/'Tools/OriginalEditor/donor_abi_input.py'
+    raw = path.read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == '7f0e2bf498facabfd28a5e889c5a8476fe340a79e5c3538af989c7be1da11aff'
+    tree = ast.parse(raw)
+    verify = next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name == 'verify')
+    matches = [n for n in verify.body if isinstance(n,ast.If) and n.body
+               and isinstance(n.body[0],ast.Assign)
+               and any(isinstance(t,ast.Name) and t.id == 'wave1' for t in n.body[0].targets)]
+    assert len(matches) == 1
+    node = matches[0]
+    predicate_bytes = ast.get_source_segment(raw.decode(),node).encode()
+    wrapper = ast.parse('def check(root,current_source,reviewed_swift,donor_sha):\n    pass\n')
+    wrapper.body[0].body = [copy.deepcopy(node)]
+    from local_execution import require, git
+    namespace = {'require':require,'git':git,'WAVE1_DONOR':wave1_source.BASE}
+    exec(compile(ast.fix_missing_locations(wrapper),str(path),'exec'),namespace)
+    return namespace['check'], hashlib.sha256(predicate_bytes).hexdigest()
+
+
 def main():
     global output
     parser = argparse.ArgumentParser()
@@ -85,7 +109,8 @@ def main():
         pinned_paths = ['Tools/OriginalEditor/wave1_source.py',wave1_source.RELATIVE,
                         'Tools/OriginalEditor/wave3_pasteboard_source.py',successor.SUCCESSOR_RELATIVE,
                         'Tools/OriginalEditor/native_files_source.py','Tools/OriginalEditor/framework_profile.json',
-                        'Tools/OriginalEditor/Wave3/run_source_integrity_controls.py']
+                        'Tools/OriginalEditor/Wave3/run_source_integrity_controls.py',
+                        'Tools/OriginalEditor/donor_abi_input.py','Tools/OriginalEditor/Wave1/abi_donor_75a98ba.json']
         source_hashes = {name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in pinned_paths}
         profile = json.loads((ROOT/'Tools/OriginalEditor/framework_profile.json').read_text())
         wave1_binding = profile['wave1_product_source_adoption']
@@ -99,10 +124,63 @@ def main():
         historical = {p:run('git','-C',str(ROOT),'rev-parse',native_files_source.BASE+':'+p) for p in wave1_source.PRODUCTS}
         combined = native_files_source.observe(ROOT,profile,historical)
         assert combined['reviewed_product_trees'] == current['reviewed_product_trees']
-        assert combined['wave1_product']['reviewed_source'] == wave1_source.REVIEWED
+        composed = combined['wave1_product']
+        assert composed['schema'] == successor.COMPOSED_SCHEMA
+        assert composed['reviewed_source'] == successor.SUCCESSOR_SOURCE
+        assert combined['historical_wave1_product'] == baseline
+        assert composed['segments'] == [baseline,current]
+        assert composed['base_source'] == baseline['base_source']
+        assert composed['base_product_trees'] == baseline['base_product_trees']
+        assert composed['reviewed_product_trees'] == current['reviewed_product_trees']
+        assert composed['all_changed_paths'] == sorted(baseline['all_changed_paths']+current['all_changed_paths'])
         assert combined['wave3_pasteboard_product'] == current
         assert successor.EXACT_FILE['path'] in combined['all_changed_paths']
         results.append({'control':'real_native_file_source_chain_carries_exact_successor','status':'PASS'})
+
+        predicate, predicate_digest = original_donor_source_predicate()
+        policy_path = ROOT/'Tools/OriginalEditor/Wave1/abi_donor_75a98ba.json'
+        policy_raw = policy_path.read_bytes()
+        assert hashlib.sha256(policy_raw).hexdigest() == 'dce7e7b72e6417c99a8d23a68010258735be21cfac41aa3e0c6cc80765f7671f'
+        policy = json.loads(policy_raw)
+        def check_projection(projection):
+            native = copy.deepcopy(combined); native['wave1_product'] = projection
+            current_source = {'annotation_exchange':{'miniapps':{'lifecycle_batch':{'native_files':native}}}}
+            predicate(ROOT,current_source,policy['reviewed_swift_inputs'],policy['source_sha'])
+        rejects('original_donor_predicate_red_on_historical_only_projection',
+                lambda:check_projection(baseline),
+                'Native reuse has an unreviewed application/PinkhaKit Swift delta: Anytype/Sources')
+        check_projection(composed)
+        results.append({'control':'original_unchanged_donor_predicate_accepts_exact_composed_current_source',
+                        'status':'PASS','originalPredicateSHA256':predicate_digest,
+                        'originalDriverSHA256':source_hashes['Tools/OriginalEditor/donor_abi_input.py']})
+        for segment_name,segment,error in [('historical',baseline,'historical Wave 1 record'),
+                                          ('successor',current,'exact pasteboard successor record')]:
+            changes = [('schema','unreviewed/9'),('base_source','0'*40),('reviewed_source','0'*40),
+                       ('adoption_sha256','0'*64),('native_acceptance_reused_by_this_document',True),
+                       ('sdk_compiler_and_runtime_acceptance','ACCEPTED'),
+                       ('all_changed_paths',segment['all_changed_paths']+['Anytype/Sources/Extra.swift'])]
+            for key,value in changes:
+                changed = copy.deepcopy(segment); changed[key] = value
+                left,right = (changed,current) if segment_name == 'historical' else (baseline,changed)
+                rejects('composition_'+segment_name+'_wrong_'+key,
+                        lambda left=left,right=right:successor.compose_observations(ROOT,left,right),error)
+            for key in ('base_product_trees','reviewed_product_trees'):
+                changed = copy.deepcopy(segment); changed[key]['Anytype/Sources'] = '0'*40
+                left,right = (changed,current) if segment_name == 'historical' else (baseline,changed)
+                rejects('composition_'+segment_name+'_wrong_'+key,
+                        lambda left=left,right=right:successor.compose_observations(ROOT,left,right),error)
+        changed = copy.deepcopy(composed); changed['reviewed_product_trees']['Anytype/Sources'] = '0'*40
+        rejects('original_donor_predicate_refuses_wrong_composed_current_tree',
+                lambda:check_projection(changed),
+                'Native reuse has an unreviewed application/PinkhaKit Swift delta: Anytype/Sources')
+        changed = copy.deepcopy(composed); changed['all_changed_paths'].append('Modules/Unreviewed.json')
+        rejects('original_donor_predicate_refuses_non_swift_composed_delta',
+                lambda:check_projection(changed),
+                'Native reuse has an unreviewed application/PinkhaKit Swift delta: Modules')
+        changed = copy.deepcopy(composed); changed['native_acceptance_reused_by_this_document'] = True
+        rejects('original_donor_predicate_refuses_composed_native_acceptance_claim',
+                lambda:check_projection(changed),
+                'Wave 1 native reuse requires exact separately admitted current product source')
         rejects('historical_wave1_validator_still_refuses_new_product',
                 lambda:wave1_source.observe(ROOT,wave1_binding),
                 'Current product tree differs from the exact Wave 1 continuation')

@@ -229,6 +229,10 @@ def observe(root, profile, historical_trees):
                 and observed_blob == row["after_blob"]
                 and len(data) == row["bytes"] and hashlib.sha256(data).hexdigest() == row["sha256"],
                 "Current native-file facade bytes differ: " + row["path"])
+    wave1_current = wave1
+    if successor:
+        from wave3_pasteboard_source import compose_observations
+        wave1_current = compose_observations(root, wave1, successor)
     return {"schema": value["schema"], "status": "EXACT_ORIGINAL_NATIVE_FILES_SWIFT_SOURCE_OBSERVED",
             "base_source": BASE, "reviewed_source": REVIEWED,
             "adoption_sha256": binding["sha256"], "reviewed_product_trees": current,
@@ -239,7 +243,8 @@ def observe(root, profile, historical_trees):
                 | (set(runtime["all_changed_paths"]) if runtime else set())
                 | (set(wave1["all_changed_paths"]) if wave1 else set())
                 | (set(successor["all_changed_paths"]) if successor else set())),
-            **({"wave1_product": wave1} if wave1 else {}),
+            **({"wave1_product": wave1_current} if wave1_current else {}),
+            **({"historical_wave1_product": wave1} if successor else {}),
             **({"wave3_pasteboard_product": successor} if successor else {}),
             "native_acceptance_reused_by_this_document": False,
             "sdk_compiler_and_runtime_acceptance": "NOT_GRANTED_BY_SOURCE_OBSERVATION"}
