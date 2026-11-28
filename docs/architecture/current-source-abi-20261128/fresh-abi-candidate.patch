@@ -1,0 +1,33 @@
+--- original/Tools/OriginalEditor/build_local_import_abi.py
++++ candidate/Tools/OriginalEditor/build_current_import_abi.py
+@@ -164,7 +164,10 @@
+             and native['source_module_link_stability'] == 'PASS' and native['owned_command_groups_drained'],
+             'The complete actual native union must pass before any ABI build')
+     native_tree = native['native_source_tree']
+-    require(git(heart, 'write-tree') == native_tree and not git(heart, 'diff', '--name-only'),
++    native_commit = git(heart, 'rev-parse', 'HEAD')
++    require(native.get('native_source_commit') == native_commit
++            and git(heart, 'rev-parse', 'HEAD^{tree}') == native_tree
++            and git(heart, 'write-tree') == native_tree and not git(heart, 'diff', '--name-only'),
+             'Materialized original Heart source differs from qualified union')
+     require(not (root / LIB).exists() and not (heart / 'dist/ios/Lib.xcframework').exists(),
+             'Refusing existing ABI products')
+@@ -266,7 +269,7 @@
+     framework = heart / 'dist/ios/Lib.xcframework'; framework.parent.mkdir(parents=True, exist_ok=True)
+     marker = 'otzaria-original-import-rpc-' + native_tree
+     ldflags = ('-X github.com/anyproto/anytype-heart/util/vcs.GitSummary=' + marker
+-               + ' -X github.com/anyproto/anytype-heart/util/vcs.GitCommit=d98420b1113536afd08cde6de9a5816f6d27ffff')
++               + ' -X github.com/anyproto/anytype-heart/util/vcs.GitCommit=' + native_commit)
+     launch = pinned.prepare(root, heart, work, evidence, env, modules,
+                             Path(args.go_root).resolve(), sdk_context, ldflags, commands.deadline)
+     ordinary_path = env['PATH']
+@@ -346,7 +349,8 @@
+     product = work / 'DerivedData/Build/Products/Debug-iphonesimulator/ImportABIProbe.app/ImportABIProbe'
+     require(product.is_file(), 'Actual generated Invocation consumer not linked')
+     commands.require('linked-libraries', ['xcrun', 'otool', '-L', str(product)], root, 60)
+-    require(git(heart, 'write-tree') == native_tree and not git(heart, 'diff', '--name-only')
++    require(git(heart, 'rev-parse', 'HEAD') == native_commit
++            and git(heart, 'write-tree') == native_tree and not git(heart, 'diff', '--name-only')
+             and original.source_inventory(heart, ['deps/libs']) == link_inputs, 'Original ABI source/link inputs changed')
+     write(evidence / 'MOBILE_SOURCE_STABILITY.json', mobile.recheck(compiler_inputs, row))
+     require(original.source_inventory(root, swift_scopes) == swift_inputs

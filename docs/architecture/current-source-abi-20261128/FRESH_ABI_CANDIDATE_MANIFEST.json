@@ -1,0 +1,30 @@
+{
+  "actualCompilerRuns": 0,
+  "actualNativeTests": 0,
+  "bytes": 27921,
+  "diffSHA256": "90c363c499793717682d0e2f90ee26a6475638e6d5f410bc8a9572eedb779e5b",
+  "edits": [
+    {
+      "after": "    native_tree = native['native_source_tree']\n    native_commit = git(heart, 'rev-parse', 'HEAD')\n    require(native.get('native_source_commit') == native_commit\n            and git(heart, 'rev-parse', 'HEAD^{tree}') == native_tree\n            and git(heart, 'write-tree') == native_tree and not git(heart, 'diff', '--name-only'),\n",
+      "before": "    native_tree = native['native_source_tree']\n    require(git(heart, 'write-tree') == native_tree and not git(heart, 'diff', '--name-only'),\n"
+    },
+    {
+      "after": "               + ' -X github.com/anyproto/anytype-heart/util/vcs.GitCommit=' + native_commit)\n",
+      "before": "               + ' -X github.com/anyproto/anytype-heart/util/vcs.GitCommit=d98420b1113536afd08cde6de9a5816f6d27ffff')\n"
+    },
+    {
+      "after": "    require(git(heart, 'rev-parse', 'HEAD') == native_commit\n            and git(heart, 'write-tree') == native_tree and not git(heart, 'diff', '--name-only')\n            and original.source_inventory(heart, ['deps/libs']) == link_inputs, 'Original ABI source/link inputs changed')\n",
+      "before": "    require(git(heart, 'write-tree') == native_tree and not git(heart, 'diff', '--name-only')\n            and original.source_inventory(heart, ['deps/libs']) == link_inputs, 'Original ABI source/link inputs changed')\n"
+    }
+  ],
+  "exactInverseToOriginal": true,
+  "historicalPolicyAndEvidenceUnchanged": true,
+  "newPath": "Tools/OriginalEditor/build_current_import_abi.py",
+  "newSHA256": "06576a83237fd41d2d1333b4baa0573b2f9dd6fa32dc8ad740faeef0a14ba691",
+  "original17SDKDriverBodiesUnchanged": true,
+  "originalGenericBuilderUnchanged": true,
+  "originalPath": "Tools/OriginalEditor/build_local_import_abi.py",
+  "originalSHA256": "45f0c5dcb7296319b20fecf23f7a070344a795cf4e1749660f493ab17fd958bc",
+  "schema": "otzaria.fresh-current-abi-builder-proposal/1",
+  "sourceOnlyProposal": true
+}
