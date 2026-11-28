@@ -1,0 +1,319 @@
+{
+  "schema": "pinkha-structural-native-projection-transaction-source-v1",
+  "status": "SOURCE_DRAFT_NOT_PARSED_NOT_COMPILED_NOT_RUN_NOT_ACTIVATED",
+  "repository": "davidpovarsky/anytype-swift",
+  "files": [
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/crdt/structural_projection.go",
+      "gitBlob": "ef7097b3ad0b2eb33a251c9133d2711c171ea845",
+      "bytes": 22008,
+      "sha256": "65e0c38f40da39c39c698cecff8072f9f56693bacf1021e0a2ad4d85ae87ca9c",
+      "wholeReadback": true
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/structural/native_projection.go",
+      "gitBlob": "4f7f061ea57846cf799d424682ac12939fb12423",
+      "bytes": 4062,
+      "sha256": "5982147b44722fee17f973799ad4b29563460fe3a1e9a4a28d628a1d1056bb10",
+      "wholeReadback": true
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/crdt/structural_projection_test.go",
+      "gitBlob": "fad889795d3d342f0bd04c46ca4fd97bc040ed2d",
+      "bytes": 13132,
+      "sha256": "ec25a9e121d6a0176498a8fac73809ef10d1ea2b098b965d2412f97a825d44a2",
+      "wholeReadback": true
+    }
+  ],
+  "unchangedReducer": {
+    "sourceCommit": "b638f5fa5c87360f08fe2ddabef70910c301b9df",
+    "evidenceCommit": "7676ac9c145e374c3eaec6608b3008bd3b1033a4",
+    "contractBlob": "45c7283f1d4052abc1684df89287d10f4472d9b9",
+    "allFourBodiesUnchanged": true,
+    "oldSelectedParents": 15,
+    "newSelectionIsSeparate": true
+  },
+  "newSelection": {
+    "package": "github.com/anyproto/any-sync-sdk/internal/crdt",
+    "methods": [
+      "TestStructuralProjectionAtomicCellsAndColdRead",
+      "TestStructuralProjectionWriteFailureRollsBackWholeBatch",
+      "TestStructuralProjectionCASAndLostACK",
+      "TestStructuralProjectionClosedInputAndCorruptionRefusal",
+      "TestStructuralProjectionLeavesOrdinaryTombstonesUntouched"
+    ],
+    "methodCount": 5,
+    "subtests": 0,
+    "run": false
+  },
+  "implementation": {
+    "actualDatabaseBoundary": "Controller.CommitStructuralProjection uses actual any-store DB.WriteTx, rejects every ambient transaction via TxFromContext, owns and validates the complete finite cell batch before opening its outer transaction.",
+    "transactionMembers": [
+      "exact previous manifest CAS",
+      "all changed derived row/lineage/outcome/receipt/permanent/checkpoint cells",
+      "removal of superseded derived cells only",
+      "complete canonical manifest and native frontier/input-ID sets",
+      "original Controller PersistMeta replay watermarks"
+    ],
+    "commitOrder": "Validate all inputs; read complete prior state under writer; exact lost-ACK observation or CAS; require newer local trigger and nonshrinking input set at same checkpoint; dirty cell writes; metadata; complete in-transaction reread; cancellation/eviction check; outer Commit; in-memory mirrors. Any error before successful commit returns no completion; rollback is deferred while the transaction is open.",
+    "exactLostACK": "Same complete manifest and retained trigger replay position produce an idempotent observation without allocating a new apply sequence or replaying a signed change.",
+    "ordinaryCRDT": "No existing Controller declaration or ApplyChangeWithResult/handler/tombstone implementation changes. New collection is not registered as a public dataset. Its internal name is not authorization.",
+    "localSequence": "AddSeq checks are local replay-position safety only. They are never used for replicated conflict ordering or global acceptance. The Object must have processed every earlier replay item before calling this boundary.",
+    "builder": "BuildNativeProjectionBatch reruns the frozen bounded Project and encodes its actual complete rows, binding targets, outcomes, permanent IDs and exact internally produced inverse receipts; it does not trust a caller-mutated Projection."
+  },
+  "limits": {
+    "cells": 8192,
+    "cellBytes": 1048576,
+    "totalAccountedCellsBytes": 33554432,
+    "headBytes": 4194304,
+    "frontierIDs": 32,
+    "inputIDs": 4352,
+    "idsUTF8Bytes": 1024,
+    "bindingMarkerBytes": 2800
+  },
+  "sourceDependencies": {
+    "sdkModule": "github.com/anyproto/any-sync-sdk",
+    "goModule": {
+      "gitBlob": "2dd9afb0f2a67133ea9a43e7e2c2308be5ceb2c2",
+      "bytes": 6001,
+      "sha256": "c1b547a1f77dc3382e074d64b2247e8a71d83d2905f9f8e989facabf2e90f825"
+    },
+    "originalCRDTNonTestRows": [
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/apply.go",
+        "bytes": 18208,
+        "sha256": "7384c1ae73e0016b01b4e74e430f7092a30b4a07249edb97f873e39c885363f3",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/applyseq.go",
+        "bytes": 3335,
+        "sha256": "b1d59e38b4ea3deafd45b3d20707d07f520edba940d88a42616f4c834726f5fd",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/controller.go",
+        "bytes": 78938,
+        "sha256": "db36be69bbeb90e1aabf3ba54df9367aa35d15d0fa24493aa303a98847037363",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/controller_copy.go",
+        "bytes": 1298,
+        "sha256": "f0bd81ccb6d96728955240b4c08194e2b2ef53ff94986c46adb6dbf75a5372f6",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/doc.go",
+        "bytes": 301,
+        "sha256": "cf9bd2b4b6cb32ba5130e0cbc3adc19a14460339c295e410249cf64df37f289e",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/handler.go",
+        "bytes": 15183,
+        "sha256": "1165b764a56d61df9999a0182385493af56145664bd9b7d45bc020a19e0a675a",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/idderive.go",
+        "bytes": 729,
+        "sha256": "aa077941cdfa8d59d8f2bf46777a953286dff09dae85540ed702dfe445f8727c",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/localguard.go",
+        "bytes": 5481,
+        "sha256": "3a2b10c4c63d673c446d12c9cc6cb478a93fe56e69a785da6775e4a0f404c8b4",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/meta.go",
+        "bytes": 22971,
+        "sha256": "edc5288b18925437cf20ee9b2e7d074451ece4eade012f1becf47c4955bc8d3f",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/objectprecondition.go",
+        "bytes": 1033,
+        "sha256": "c428721ee14eb4fcc6beef49f5717d0b7c57caac833cd8ac90d1145c7544e730",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/op.go",
+        "bytes": 10245,
+        "sha256": "fd12a85594b8698c33123d8638341802b9268d6ef8737ae6fd6cc2b13a1524ed",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/precondition.go",
+        "bytes": 2268,
+        "sha256": "b640a45c318a8002cda3e08eaee8abc4f02cfce908b2f595cb8cb3331beed96d",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/readtracking.go",
+        "bytes": 5842,
+        "sha256": "f673c73aa87f8921732a00c340c931fccb86eab27bbc08b07ea9fec835f3292e",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/reindex.go",
+        "bytes": 10309,
+        "sha256": "008b3b9ae3d032db07acfb60083339a618fe1c825492e2a8f28876120405ec84",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/schemahandler.go",
+        "bytes": 20897,
+        "sha256": "5689947d8b918cf40cb68addd01731f4ee366de4ec3d00c7953bde6cd8863210",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/traces.go",
+        "bytes": 2883,
+        "sha256": "2afcc6fc4e91f73d8a071c01338d8af3d1568c205a72e1abf56e68329bf8a62a",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/validate.go",
+        "bytes": 3146,
+        "sha256": "6748b4acd21249c10c0eef0c208ca46e3c7ad3ab29fd3b58c8d43a77df0ea989",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/version.go",
+        "bytes": 3569,
+        "sha256": "715882bcd7cc836084f8f6d3b965163f392d9d37f1fe8eece68e4b6861e8e92c",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/versions.go",
+        "bytes": 13130,
+        "sha256": "56005a96fba33c821458e797528704db96f2c5d40fa8cd640b3921162453a033",
+        "mode": 384,
+        "base3552Identical": true
+      }
+    ],
+    "additionalImports": [
+      "bytes",
+      "context",
+      "crypto/sha256",
+      "encoding/base64",
+      "encoding/hex",
+      "encoding/json",
+      "errors",
+      "fmt",
+      "sort",
+      "strings",
+      "unicode/utf8",
+      "path/filepath",
+      "testing",
+      "github.com/anyproto/any-store/v2",
+      "github.com/anyproto/any-store/v2/anyenc",
+      "github.com/anyproto/any-sync-sdk/internal/schema"
+    ],
+    "moduleGraphExecution": "No go list/build/test on these new files. Root's previous reducer-only physical closure is not silently promoted to this source set."
+  },
+  "primaryAPILookup": {
+    "module": "github.com/anyproto/any-store/v2",
+    "version": "v2.5.0",
+    "tagObject": "e0d5a8da9056289b05065870a8437cce705411d8",
+    "resolvedCommit": "ae3a6a7ffb6b8ffe036f1f5ae0ab1079ac20c3b3",
+    "bodies": [
+      {
+        "repository": "anyproto/any-store",
+        "commit": "ae3a6a7ffb6b8ffe036f1f5ae0ab1079ac20c3b3",
+        "path": "db.go",
+        "gitBlob": "0628ede5583f6ed4827a3453f57b20266c05b9ce",
+        "bytes": 86950,
+        "sha256": "5d202c443db3d3c75da7cf6de206f49c70af0d8724b7cd28975397e29208c4ad"
+      },
+      {
+        "repository": "anyproto/any-store",
+        "commit": "ae3a6a7ffb6b8ffe036f1f5ae0ab1079ac20c3b3",
+        "path": "collection.go",
+        "gitBlob": "6b014e88758a697846263a5dee6efb10e9acff45",
+        "bytes": 61537,
+        "sha256": "983f0fd88fb1946bf69f273c1ff15f250fb664b43f93a8352817b1f3197b0e21"
+      },
+      {
+        "repository": "anyproto/any-store",
+        "commit": "ae3a6a7ffb6b8ffe036f1f5ae0ab1079ac20c3b3",
+        "path": "tx.go",
+        "gitBlob": "c2611c33160192c06bd54343ac0d4f0fe5d0cc53",
+        "bytes": 33954,
+        "sha256": "d8b6662f33b7a9542a1465e1f9201314a6a0e20671574ae35ef3f0efeb58be81"
+      },
+      {
+        "repository": "anyproto/any-store",
+        "commit": "ae3a6a7ffb6b8ffe036f1f5ae0ab1079ac20c3b3",
+        "path": "context.go",
+        "gitBlob": "4d5d57b5f8178ef45d6972f8fd0e701d6f5bc940",
+        "bytes": 918,
+        "sha256": "df6d827d4c9c1865bfc80cbac1b4100eaa3bd344c24b88fb15689b2167e62f7f"
+      }
+    ],
+    "apiFacts": [
+      "WriteTx starts a savepoint under an ambient writer, which this boundary explicitly refuses.",
+      "Collection/OpenCollection participate in the transaction's view; new schema creation and cell changes share that transaction.",
+      "ReadTx.Commit closes its read snapshot; WriteTx.Rollback is used only while Done is false.",
+      "Collection.Count/FindId/UpsertOne/DeleteId use the passed transaction context.",
+      "Controller-owned handle caching uses the existing collMu/collsReleased/CloseOwnedCollections lifetime."
+    ],
+    "qualificationLimit": "These are exact official-tag primary source API reads, not an independent hash audit of installed module bytes or a runtime result."
+  },
+  "testLimits": {
+    "realDB": true,
+    "realOriginalController": true,
+    "syntheticChangeLabels": true,
+    "nativeSignatures": false,
+    "ACLAuthority": false,
+    "verifiedCheckpoint": false,
+    "topologyUnicode": false,
+    "nativeRun": false,
+    "corePurpose": "Five storage controls use real any-store rollback/commit/read/reopen. Synthetic Change labels deliberately test this internal data-storage boundary and are not native envelope fixtures."
+  },
+  "requiredNativeIntegration": {
+    "stillOpen": [
+      "actual Object-owned complete bounded signed causal-window extraction, including interleaved non-editor ancestors without modifying their native PrevIds",
+      "actual activation/checkpoint verification against the exact signed causal prefix and prior editor state",
+      "native tree/current-writer/ACL/encrypted prepared append and durable multi-record uncertain-result journal",
+      "Object replay dispatch into this transaction with complete prefix/watermark ordering",
+      "typed read/status admission that matches actual current native frontier and refuses pending/unavailable structural projection",
+      "real editor Unicode/mark/fragment/topology semantics, canonical native identity/lineage bindings and all-record prevalidation",
+      "feature/version gates for supported current APIs and deterministic handling of offline old writers"
+    ],
+    "activation": false,
+    "publicAPIChanged": false,
+    "oldNativeMapsChanged": false,
+    "additionalRuntimePermission": false,
+    "caveat": "This is a concrete native database bridge, not a completed structural capability. It cannot establish authority from its public Go data fields. Missing projection and unsupported compaction/rebuild refuse; no automatic same-ID resurrection or ordinary tombstone rewrite."
+  },
+  "selfAudit": {
+    "beforeFreeze": [
+      "Changed detached permanent-tombstone fixture to give its unrelated fresh row its own logical origin; no fixture implies restoring a permanently deleted lineage.",
+      "Added complete-input-set monotonicity and local replay-position refusals, with explicit cases in the CAS parent.",
+      "A V8 read-only display cell first failed syntax before evaluating; corrected display only. No Go parser, compiler, runtime, repository branch or system mutation occurred."
+    ],
+    "originalDraftsPreservedInSession": true
+  }
+}

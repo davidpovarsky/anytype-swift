@@ -1,0 +1,343 @@
+{
+  "allOriginalResourceNumbersUnchanged": true,
+  "constructionObservations": [
+    {
+      "failure": "Canonicalizer returned an object; fixed serialization before hashing. No tool, file or runtime effect.",
+      "operation": "pure V8 map derivation"
+    },
+    {
+      "failure": "Literal required incorrect indentation for the original copy loop; refused before output creation. No tool, file or runtime effect.",
+      "operation": "pure V8 source splice derivation"
+    }
+  ],
+  "controller": {
+    "bytes": 1005202,
+    "gitBlob": "f6493707a05fd99f09a43ad2a85e794b4a9d629c",
+    "sha256": "a5220481fcd21b55a1fd4d7dea8e9f221e5013a6594e49f1244e57b1680e7374"
+  },
+  "controllerTransformation": {
+    "completeWholeInverseToDonor": true,
+    "packetBase64Line": {
+      "afterLine": {
+        "bytes": 969091,
+        "sha256": "4ed7d412b20d2438f802f462959effd6b27b3c559e8c635bbe25f849039f3232"
+      },
+      "beforeLine": {
+        "bytes": 539569,
+        "sha256": "807572a93c6a872b5de146f8fc3dad58b1e4dd147e9ca02c0a6dd92312ae1a96"
+      },
+      "exactForwardAndInverse": true,
+      "method": "Replace the unique PACKET_RAW assignment with PACKET_RAW=base64.b64decode(JSON-quoted canonical base64 of the exact new packet bytes). The old assignment is reconstructed from the old packet by the same rule."
+    },
+    "remaining16LiteralEdits": [
+      {
+        "after": "PACKET_SHA=\"709e57d6b0b35a72ac7ba0d026c3ba5712f4494ad4b7355f86afc0eb8e8330bd\"",
+        "before": "PACKET_SHA=\"1bca07070f3eb7656db81f0ec99199450a192f84c0a1e9243f513de92197595a\"",
+        "label": "packet pin"
+      },
+      {
+        "after": "ROOT=Path(\"/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1\")",
+        "before": "ROOT=Path(\"/var/lib/pinkha-w1-structural-component-20261128-metadata1\")",
+        "label": "new owned namespace"
+      },
+      {
+        "after": "\"schema\":\"pinkha-structural-integration22-dependency-metadata-observation-v1\"",
+        "before": "\"schema\":\"pinkha-structural-dependency-metadata-observation-v1\"",
+        "label": "observation schema"
+      },
+      {
+        "after": "item.get(\"schema\")==\"pinkha-structural-integration22-metadata-readonly-module-view-v1\"",
+        "before": "item.get(\"schema\")==\"pinkha-structural-metadata-readonly-module-view-v1\"",
+        "label": "wrapper schema"
+      },
+      {
+        "after": "expected_argv=[packet[\"goRoot\"]+\"/bin/go\",\"list\",\"-deps\",\"-test\",\"-json\",\"./internal/crdt\",\"./internal/structural\",\"./internal/object\"]",
+        "before": "expected_argv=[packet[\"goRoot\"]+\"/bin/go\",\"list\",\"-deps\",\"-test\",\"-json\",\"./internal/structural\"]",
+        "label": "three-package actual argv"
+      },
+      {
+        "after": "need(packet[\"schema\"]==\"pinkha-structural-integration22-dependency-metadata-inputs-v1\" and len(packet[\"files\"])==21 and len(packet[\"originals\"])==753,\"closed integration22 metadata packet\")",
+        "before": "need(packet[\"schema\"]==\"pinkha-structural-dependency-metadata-inputs-v1\" and len(packet[\"files\"])==4 and len(packet[\"originals\"])==753,\"closed structural metadata packet\")",
+        "label": "closed input packet"
+      },
+      {
+        "after": " need(len(contract_raw)==source_contract[\"bytes\"] and hashlib.sha256(contract_raw).hexdigest()==source_contract[\"sha256\"],\"exact integration22 source contract\")\n composition=packet[\"sourceComposition\"]\n need(composition[\"originalFiles\"]==750 and composition[\"copiedOriginalFiles\"]==746 and composition[\"suppliedFiles\"]==21 and composition[\"stagedFiles\"]==767 and composition[\"stagedBytes\"]==6994125 and composition[\"stageMode\"]==0o600 and composition[\"legacySeedIncluded\"] is False,\"fixed source composition counts and boundary\")\n need(len(composition[\"basisActions\"])==9 and len(composition[\"componentRows\"])==12,\"finite source actions\")\n payload_by_path={}\n for row in packet[\"files\"]:\n  relative=Path(row[\"path\"])\n  need(not relative.is_absolute() and len(relative.parts)>=3 and relative.parts[0]==\"candidate\" and all(part not in (\"\",\".\",\"..\") for part in relative.parts),\"safe supplied source path\")\n  need(row[\"path\"] not in payload_by_path,\"unique supplied source path\")\n  payload_by_path[row[\"path\"]]=row\n final_source_map={\"files\":{row[\"relativePath\"]:{\"bytes\":row[\"bytes\"],\"sha256\":row[\"sha256\"]} for row in sdk_rows},\"modes\":{row[\"relativePath\"]:row[\"mode\"] for row in sdk_rows}}\n replaced_original_paths=set()\n supplied_paths=set()\n for action in composition[\"basisActions\"]:\n  check_time();relative=action[\"path\"];before=action[\"before\"];after=action[\"after\"]\n  current=final_source_map[\"files\"].get(relative)\n  actual_before=None if current is None else {**current,\"mode\":final_source_map[\"modes\"][relative]}\n  need(actual_before==before and action[\"operation\"]==(\"add\" if before is None else \"replace\"),\"whole declared current-basis beforeimage\")\n  if before is not None:replaced_original_paths.add(relative)\n  need(relative not in supplied_paths,\"distinct basis addition\");supplied_paths.add(relative)\n  payload=payload_by_path.get(\"candidate/\"+relative)\n  need(payload is not None and payload[\"bytes\"]==after[\"bytes\"] and payload[\"sha256\"]==after[\"sha256\"] and payload[\"sourceMode\"]==after[\"mode\"] and payload[\"gitBlobSHA\"]==after[\"gitBlob\"],\"basis body exact declared payload\")\n  final_source_map[\"files\"][relative]={\"bytes\":after[\"bytes\"],\"sha256\":after[\"sha256\"]}\n  final_source_map[\"modes\"][relative]=after[\"mode\"]\n basis_raw=(json.dumps(final_source_map,sort_keys=True,indent=2)+\"\\n\").encode(\"utf-8\")\n need(len(final_source_map[\"files\"])==755 and len(basis_raw)==composition[\"basisMap\"][\"bytes\"] and hashlib.sha256(basis_raw).hexdigest()==composition[\"basisMap\"][\"sha256\"],\"whole current SDK755 composition\")\n for row in composition[\"componentRows\"]:\n  check_time();relative=row[\"path\"]\n  need(relative not in final_source_map[\"files\"] and relative not in supplied_paths,\"new component path absent beforeimage\")\n  supplied_paths.add(relative);payload=payload_by_path.get(\"candidate/\"+relative)\n  need(payload is not None and payload[\"bytes\"]==row[\"bytes\"] and payload[\"sha256\"]==row[\"sha256\"] and payload[\"sourceMode\"]==row[\"sourceMode\"] and payload[\"gitBlobSHA\"]==row[\"gitBlob\"],\"component body exact declared payload\")\n  final_source_map[\"files\"][relative]={\"bytes\":row[\"bytes\"],\"sha256\":row[\"sha256\"]}\n  final_source_map[\"modes\"][relative]=row[\"sourceMode\"]\n final_source_map_raw=(json.dumps(final_source_map,sort_keys=True,indent=2)+\"\\n\").encode(\"utf-8\")\n need(len(replaced_original_paths)==4 and len(supplied_paths)==21 and set(payload_by_path)=={\"candidate/\"+path for path in supplied_paths},\"closed replacements and supplied path set\")\n need(len(final_source_map[\"files\"])==767 and sum(row[\"bytes\"] for row in final_source_map[\"files\"].values())==6994125 and len(final_source_map_raw)==composition[\"finalMap\"][\"bytes\"] and hashlib.sha256(final_source_map_raw).hexdigest()==composition[\"finalMap\"][\"sha256\"],\"whole final SDK767 source map\")\n need(json.loads(contract_raw)[\"selection\"]==packet[\"selection\"] and packet[\"selection\"][\"parentCount\"]==14 and packet[\"selection\"][\"childCount\"]==8 and packet[\"selection\"][\"oldTestsSelected\"]==0 and packet[\"selection\"][\"legacySeed6Included\"] is False,\"exact new-only component selection\")\n need([row[\"relative\"] for row in packet[\"targetPackages\"]]==[\"internal/crdt\",\"internal/structural\",\"internal/object\"],\"three fixed real package targets\")\n result[\"sourceCompositionQualified\"]=True\n result[\"finalSourceMap\"]={**composition[\"finalMap\"],\"files\":767,\"bytesOfSources\":6994125}\n result[\"selectedParentCount\"]=14;result[\"selectedChildCount\"]=8;result[\"acceptedReducer15Rerun\"]=False",
+        "before": " need(len(contract_raw)==source_contract[\"bytes\"] and hashlib.sha256(contract_raw).hexdigest()==source_contract[\"sha256\"],\"exact corrected structural contract\")",
+        "label": "whole755 and767 admission before owned staging"
+      },
+      {
+        "after": " for row in sdk_rows:\n  if row[\"relativePath\"] in replaced_original_paths:continue\n  observation,raw=file_read(row[\"path\"],row[\"bytes\"],row[\"sha256\"],True)",
+        "before": " for row in sdk_rows:\n  observation,raw=file_read(row[\"path\"],row[\"bytes\"],row[\"sha256\"],True)",
+        "label": "copy only unchanged physical originals"
+      },
+      {
+        "after": " need(len(staged)==746 and sum(row[\"bytes\"] for row,before in staged)==6739949,\"exact unchanged original copy set\")\n result[\"originalSDKFilesCopied\"]=746\n result[\"originalSDKBytesCopied\"]=6739949",
+        "before": " result[\"originalSDKFilesCopied\"]=750\n result[\"originalSDKBytesCopied\"]=6824536",
+        "label": "copied original count"
+      },
+      {
+        "after": "  relative=Path(row[\"path\"]);need(row[\"path\"] in payload_by_path and relative.parts[0]==\"candidate\" and all(part not in (\"\",\".\",\"..\") for part in relative.parts),\"closed supplied staged path\")",
+        "before": "  relative=Path(row[\"path\"]);need(len(relative.parts)==4 and relative.parts[:3]==(\"candidate\",\"internal\",\"structural\") and relative.parts[3] in {\"types.go\",\"decode.go\",\"reduce.go\",\"reduce_test.go\"},\"closed structural staged path\")",
+        "label": "21 closed payload paths"
+      },
+      {
+        "after": " need(len(staged)==767 and {row[\"path\"] for row,before in staged}=={\"candidate/\"+path for path in final_source_map[\"files\"]} and sum(row[\"bytes\"] for row,before in staged)==6994125,\"complete staged source graph\")\n helper=base64.b64decode(packet[\"ownerHelper\"][\"base64\"],validate=True)",
+        "before": " helper=base64.b64decode(packet[\"ownerHelper\"][\"base64\"],validate=True)",
+        "label": "complete staged source equality"
+      },
+      {
+        "after": "\"schema\":\"pinkha-structural-integration22-metadata-exact-source-audit-v1\"",
+        "before": "\"schema\":\"pinkha-structural-metadata-exact-source-audit-v1\"",
+        "label": "source audit schema"
+      },
+      {
+        "after": "\"nativeSourceMap\":packet[\"sourceMap\"],\"currentSDK755Map\":composition[\"basisMap\"],\"finalSDK767Map\":composition[\"finalMap\"],\"correctedContract\"",
+        "before": "\"nativeSourceMap\":packet[\"sourceMap\"],\"correctedContract\"",
+        "label": "audit complete map pins"
+      },
+      {
+        "after": " qualified_targets=[]\n for declared in packet[\"targetPackages\"]:\n  check_time();relative=declared[\"relative\"];target_import=declared[\"importPath\"]\n  need(target_import==\"github.com/anyproto/any-sync-sdk/\"+relative,\"actual module import path\")\n  target=[p for p in packages if p.get(\"ImportPath\")==target_import and not p.get(\"ForTest\")]\n  need(len(target)==1 and target[0].get(\"Dir\")==str(ROOT/\"candidate\"/relative),\"exact real package target\")\n  target=target[0]\n  declared_go={Path(path).name for path in final_source_map[\"files\"] if str(Path(path).parent)==relative and path.endswith(\".go\")}\n  selected_categories={name:target.get(name,[]) for name in (\"GoFiles\",\"TestGoFiles\",\"XTestGoFiles\",\"IgnoredGoFiles\")}\n  all_names=[name for names in selected_categories.values() for name in names]\n  need(all(isinstance(name,str) and Path(name).name==name for name in all_names) and len(all_names)==len(set(all_names)) and set(all_names)==declared_go,\"complete declared Go source membership\")\n  need(not target.get(\"CgoFiles\") and not target.get(\"InvalidGoFiles\"),\"no unadmitted target Cgo or invalid source\")\n  added_here=[row[\"path\"] for row in composition[\"componentRows\"] if str(Path(row[\"path\"]).parent)==relative]\n  need(all(Path(path).name in target.get(\"TestGoFiles\" if path.endswith(\"_test.go\") else \"GoFiles\",[]) for path in added_here),\"every new whole component body selected by actual Go metadata\")\n  qualified_targets.append({\"importPath\":target_import,\"dir\":target[\"Dir\"],**selected_categories,\"selectedParentsForLaterComponentOnly\":declared[\"selectedParents\"],\"selectedChildrenForLaterComponentOnly\":declared[\"selectedChildren\"],\"testExecutionClaim\":False})\n result[\"qualifiedTargets\"]=qualified_targets",
+        "before": " target_import=\"github.com/anyproto/any-sync-sdk/internal/structural\"\n target=[p for p in packages if p.get(\"ImportPath\")==target_import and not p.get(\"ForTest\")]\n need(len(target)==1 and target[0].get(\"Dir\")==str(ROOT/\"candidate/internal/structural\"),\"exact real module target\")\n need(set(target[0].get(\"GoFiles\",[]))=={\"types.go\",\"decode.go\",\"reduce.go\"} and target[0].get(\"TestGoFiles\")==[\"reduce_test.go\"],\"exact3 production plus1 test target\")\n need(not target[0].get(\"XTestGoFiles\") and not target[0].get(\"CgoFiles\") and not target[0].get(\"IgnoredGoFiles\"),\"no extra target files\")",
+        "label": "three full actual target source joins"
+      },
+      {
+        "after": "\"sourceCompilationOrTestAcceptance\":False,\"qualifiedTargets\":qualified_targets,\"finalSourceMap\":result[\"finalSourceMap\"]}\n save(ROOT/\"dependency-summary.json\",summary)",
+        "before": "\"sourceCompilationOrTestAcceptance\":False}\n save(ROOT/\"dependency-summary.json\",summary)",
+        "label": "summary fixed package joins"
+      },
+      {
+        "after": "result[\"stagedInputAuditQualified\"]=len(staged)==767",
+        "before": "result[\"stagedInputAuditQualified\"]=len(staged)==754",
+        "label": "final staged count"
+      }
+    ],
+    "totalEdits": 17
+  },
+  "donorController": {
+    "bytes": 569645,
+    "gitBlob": "14bc922e949a5fa44c80b55ef6aa187e4e0302f8",
+    "sha256": "312fef7b1e57950550a79a4bcdfaf2b6f2f2a87e052751228544eb34353a5ad4"
+  },
+  "donorPacket": {
+    "bytes": 404641,
+    "gitBlob": "2f26883fb81ab862d0c1fcd6c20942db019b6e32",
+    "sha256": "1bca07070f3eb7656db81f0ec99199450a192f84c0a1e9243f513de92197595a"
+  },
+  "donorWrapper": {
+    "bytes": 17796,
+    "gitBlob": "1dd179a7bbe70e8c6caff65382acf3b8d5f08de3",
+    "sha256": "7cd2cd56a0c72448c476128a09de87c7e7dd326589ce1f30ffc405a12ded99da"
+  },
+  "exactUnchangedPacketFields": [
+    "originals",
+    "ownerHelper",
+    "goRoot",
+    "moduleCache",
+    "sdkRoot",
+    "sdkFiles",
+    "sdkBytes",
+    "sourceOnlyCompilerAndTestsNotReleased",
+    "originalNativeResourceGatesUnchanged"
+  ],
+  "fullSourceJoin": {
+    "basisInverse": {
+      "bytes": 148000,
+      "gitBlob": "1b06748e5da2e1698ffc695cb0e4e16a99b56147",
+      "sha256": "7cac078bba4b77c7cfff2403ca2f146b662e8c5644644ac68d6efd9bc3995ca9"
+    },
+    "contract": {
+      "bytes": 21182,
+      "gitBlob": "1d9b47b79b58c469d2d52661e48a8fb50eabeca5",
+      "sha256": "42310e16769b68f5e2a05b2f76684f1b14f1f775ab7c49ae3418bdcb260a3d51"
+    },
+    "finalMap": {
+      "bytes": 150507,
+      "gitBlob": "6b64864818c623d97894eaae4c03ac6c711c0646",
+      "sha256": "91b4183ed71158524901845de91d4f171bfe5306ad85d5735d1f7807c79ca9e1"
+    },
+    "originalFilesAdmitted": 750,
+    "originalFilesCopied": 746,
+    "sdk750To755To767": true,
+    "selection": {
+      "bytes": 6936,
+      "gitBlob": "550e96a3dab7c560f8ca77197aa17154fd5914c2",
+      "sha256": "50a08bae5c899dd1f77d68f6df046ab93ea31b655719454b74d8959161004adf"
+    },
+    "stagedFullBodies": 767,
+    "stagedLogicalBytes": 6994125,
+    "suppliedFullBodies": 21,
+    "toolInputs": 3
+  },
+  "onlyChangedOriginalFunction": "qualify_module_view: exact new schema and three-package argv. All other controller changes are constants or main admission/source staging/metadata membership joins.",
+  "packet": {
+    "bytes": 726795,
+    "gitBlob": "fca1e3a6743844ea6f13c6529d012a5c0b9cab6a",
+    "sha256": "709e57d6b0b35a72ac7ba0d026c3ba5712f4494ad4b7355f86afc0eb8e8330bd"
+  },
+  "packetChanges": [
+    "schema",
+    "sourceMap",
+    "files",
+    "sourceContract",
+    "selection",
+    "readonlyWrapper",
+    "moduleCacheReadOnlyView",
+    "resourceProfile",
+    "sourceComposition",
+    "targetPackages"
+  ],
+  "repository": "davidpovarsky/anytype-swift",
+  "schema": "pinkha-structural-integration22-metadata-source-derivation-v1",
+  "scope": "This is an exact source proposal. No source staging, Go list, Python AST/import, compilation, test, native account access, shared cache use or execution admission occurred while deriving it. The actual dependency closure still has to come from the future separately admitted metadata run.",
+  "status": "SOURCE_DERIVED_NOT_PYTHON_PARSED_IMPORTED_OR_EXECUTED",
+  "unchangedControllerFunctions": [
+    {
+      "bytes": 67,
+      "name": "need",
+      "sha256": "ebacae2b6eb65e8a4cdc23188610f4cb940a2519e359f1610612d3c178d4d514"
+    },
+    {
+      "bytes": 79,
+      "name": "check_time",
+      "sha256": "74486751f5df6f9cfc73e88279f5c4bf9a94f336d4bc93f5a974b95d11f414a3"
+    },
+    {
+      "bytes": 109,
+      "name": "interrupted",
+      "sha256": "5ea15c50840bfe3980b3d48251c2ca079beccd7cade1e6d8bd9567bbb97face2"
+    },
+    {
+      "bytes": 135,
+      "name": "identity",
+      "sha256": "3575fa8297a5adeb6055b71291abfa8a255aa9f8af3f827487a3103a497bd07b"
+    },
+    {
+      "bytes": 82,
+      "name": "namespace_identity",
+      "sha256": "3a774ef1bf5f86814a9c496f2a4773da18d9f42b86eb056e25a25c63942bf371"
+    },
+    {
+      "bytes": 960,
+      "name": "file_read",
+      "sha256": "332205d1d3c38fc49ebd7069d636088eb86ca667bde52370289031f2b931c711"
+    },
+    {
+      "bytes": 164,
+      "name": "sync_directory",
+      "sha256": "0e2630b55500e66f44a080916782703034bd88bec199903bfc1a0730962b3c5d"
+    },
+    {
+      "bytes": 1080,
+      "name": "private_directory",
+      "sha256": "14872753f4b91e642be71a3af938f59b983fa1631b13beba530e1073ac4bb733"
+    },
+    {
+      "bytes": 467,
+      "name": "write_new",
+      "sha256": "b699a05754e40936f564c8b10503ed613a311aadaf0a8dbb5ac0fbc53d2ec614"
+    },
+    {
+      "bytes": 211,
+      "name": "save",
+      "sha256": "653ab687c7cb3116f4cdbba1151d009b6b5bc43ad7aa7b11518dc9ae6ff2a64e"
+    },
+    {
+      "bytes": 1232,
+      "name": "save_final",
+      "sha256": "7e06e4f05030abb72370710def1273e7e2697af2f303b8d538d9051048b5a0a9"
+    },
+    {
+      "bytes": 194,
+      "name": "digest",
+      "sha256": "e4160345fd5239c4594d7e46c09fac978bfe625352fd8203827b35ee4da92ad8"
+    },
+    {
+      "bytes": 402,
+      "name": "resources",
+      "sha256": "1335f154bb26addab51469ed8cf5920818bf2e2340721c427ad767b44cc98b7b"
+    },
+    {
+      "bytes": 407,
+      "name": "enforce_floors",
+      "sha256": "fe757d203454dcda0fa6e52d7b6ec99ee164c9fb47dc1c096135b11beeb72846"
+    },
+    {
+      "bytes": 1846,
+      "name": "census",
+      "sha256": "2ec46500d0ff45f09e1583eeb03beebd06fdbc38b8fca066f9883173f850ffe0"
+    },
+    {
+      "bytes": 931,
+      "name": "group_rss",
+      "sha256": "a4dbcf6ef265c78b19400575dd83202670a136a0795d97be4c9989e183ab0434"
+    },
+    {
+      "bytes": 209,
+      "name": "observe",
+      "sha256": "4f90a2d7d88d0ecacc37d2c053d8fbc21cd847bd6a24e94b5b0b90a359e6e838"
+    },
+    {
+      "bytes": 197,
+      "name": "mount_namespace",
+      "sha256": "3bdd73c15dab3069eac6798214ea00a08c6b251eb2593b9548a68d39c32ca92e"
+    },
+    {
+      "bytes": 128,
+      "name": "compare_identity",
+      "sha256": "a9da4e437e65240053bcd207cee9720353677475861a72906e7a8f6c7b8bd904"
+    },
+    {
+      "bytes": 105,
+      "name": "remember",
+      "sha256": "6ab63f000b1952b6036b2dc8ae0acd7a51d01a274aba12c9f14a35be9c0d95a4"
+    },
+    {
+      "bytes": 292,
+      "name": "closed_success",
+      "sha256": "83a085091a3a7bd45bcd8110404fbc78f179e15278f6e88ee22eefa8969ad518"
+    }
+  ],
+  "wrapper": {
+    "bytes": 17855,
+    "gitBlob": "e424ab985bce120c90b8025ef2bc1b93efc9d1d0",
+    "sha256": "e81da87ee5430c52950f9bc7a67674d8fa23849a0bff3adabada85869cd19dff"
+  },
+  "wrapperTransformation": {
+    "allFunctionsUnchanged": [
+      "require",
+      "guard",
+      "alarm_handler",
+      "identity",
+      "directory_details",
+      "open_directory",
+      "keep_directory",
+      "record_wrapper_source",
+      "same_path_directory",
+      "namespace",
+      "unescape_mount_field",
+      "mountinfo",
+      "below",
+      "containing_mount",
+      "expected_bind_root",
+      "verify_view",
+      "write_receipt",
+      "syscall_ok",
+      "main"
+    ],
+    "completeWholeInverseToDonor": true,
+    "literalEdits": [
+      {
+        "after": "ROOT = \"/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1\"",
+        "before": "ROOT = \"/var/lib/pinkha-w1-structural-component-20261128-metadata1\""
+      },
+      {
+        "after": "ARGV = (GO, \"list\", \"-deps\", \"-test\", \"-json\", \"./internal/crdt\", \"./internal/structural\", \"./internal/object\")",
+        "before": "ARGV = (GO, \"list\", \"-deps\", \"-test\", \"-json\", \"./internal/structural\")"
+      },
+      {
+        "after": "\"schema\": \"pinkha-structural-integration22-metadata-readonly-module-view-v1\"",
+        "before": "\"schema\": \"pinkha-structural-metadata-readonly-module-view-v1\""
+      }
+    ]
+  }
+}

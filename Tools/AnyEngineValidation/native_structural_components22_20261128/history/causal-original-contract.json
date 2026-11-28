@@ -1,0 +1,235 @@
+{
+  "schema": "pinkha-e-native-object-causal-capture-source-contract-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_NOT_COMPILED_NOT_RUN",
+  "repository": "davidpovarsky/anytype-swift",
+  "currentNativeMapsUnchanged": true,
+  "sources": [
+    {
+      "gitBlob": "bc0a859bca9c2d87e554771bc82327aba1cb0a43",
+      "bytes": 11997,
+      "sha256": "049b4e270499fc3bda80d257bf8c515f1a40fe2916b4b35276fc26bd31fb20c6",
+      "path": ".runtime-artifacts/sdk-source/internal/structural/native_window.go"
+    },
+    {
+      "gitBlob": "e4972f3b094a656037f474aa12aeba883d9ac8af",
+      "bytes": 17466,
+      "sha256": "0741cb641f340d8c01ef28d52b7d743441b1d6f0752661d61f7ebf2e23f9e619",
+      "path": ".runtime-artifacts/sdk-source/internal/object/structural_history.go"
+    },
+    {
+      "gitBlob": "426f312f9b6695e76b6d475982021b9e9a12b25c",
+      "bytes": 9640,
+      "sha256": "b43c4c89a1e487c41e3f85f620643f7620b96255b8cce77b9e54a6d3e0fd19b6",
+      "path": ".runtime-artifacts/sdk-source/internal/structural/native_window_test.go"
+    }
+  ],
+  "sourceDerivation": {
+    "gitBlob": "748335c48e269801c4c75f85321055d8fef2435d",
+    "bytes": 32347,
+    "sha256": "34d8ab2f2eba410e9304f31a2768460073560bdac74667ce9aa3ff9bbae32b17"
+  },
+  "dependencySlices": {
+    "frozenReducerV2": [
+      {
+        "gitBlob": "3870b86e2a26699b715f3bc0b4c997ea3b41d700",
+        "bytes": 8796,
+        "sha256": "43fd61f1f36a72cb972281b12c95984a05b9f10b80518ce56c8213dc071d87a5",
+        "path": ".runtime-artifacts/sdk-source/internal/structural/types.go"
+      },
+      {
+        "gitBlob": "6fc4c20d7c3259b619d70b4a5e03161568598840",
+        "bytes": 10394,
+        "sha256": "dd44e020be71dead2243b882cb9d153329e8db0cf38633f05ba7878fda9fab82",
+        "path": ".runtime-artifacts/sdk-source/internal/structural/decode.go"
+      },
+      {
+        "gitBlob": "19b21519d203754df4bf202485db6f7f3fb39819",
+        "bytes": 22640,
+        "sha256": "57d0d3c94aa95941f2bb7db53e04f5b85f408f4813c6a1e4c10b6db468302851",
+        "path": ".runtime-artifacts/sdk-source/internal/structural/reduce.go"
+      },
+      {
+        "gitBlob": "caaeea5ee787784f2e885dbdc00d95ef559a6537",
+        "bytes": 26656,
+        "sha256": "1808e2d077f044a9d198564306c4ae4bf4790f2afaf85eee1f7379642d8561a0",
+        "path": ".runtime-artifacts/sdk-source/internal/structural/reduce_test.go"
+      }
+    ],
+    "separateProjectionTransaction": [
+      {
+        "gitBlob": "ef7097b3ad0b2eb33a251c9133d2711c171ea845",
+        "bytes": 22008,
+        "sha256": "65e0c38f40da39c39c698cecff8072f9f56693bacf1021e0a2ad4d85ae87ca9c",
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/structural_projection.go"
+      },
+      {
+        "gitBlob": "4f7f061ea57846cf799d424682ac12939fb12423",
+        "bytes": 4062,
+        "sha256": "5982147b44722fee17f973799ad4b29563460fe3a1e9a4a28d628a1d1056bb10",
+        "path": ".runtime-artifacts/sdk-source/internal/structural/native_projection.go"
+      }
+    ],
+    "separateProjectionTransactionContract": {
+      "gitBlob": "557b2afb0d7de8cafe558e67bc4382bfe9a89204",
+      "bytes": 14490,
+      "sha256": "4a7e74f91efc69c6c52bd448e9bff11956ae08b7059a173b8ec141e25a05e616"
+    },
+    "currentObject": {
+      "gitBlob": "4c5e92ee7cb9b6eb2ca2dda583605f47aec070c2",
+      "bytes": 51719,
+      "sha256": "b64ed050a02e495da5d2836635217c87a8bca59b33304c93e4a047180017d178",
+      "path": ".runtime-artifacts/sdk-source/internal/object/object.go"
+    },
+    "controller": {
+      "gitBlob": "ddc16a87d06fde66d68cc48399a25ce48656b9be",
+      "bytes": 78938,
+      "sha256": "db36be69bbeb90e1aabf3ba54df9367aa35d15d0fa24493aa303a98847037363",
+      "path": ".runtime-artifacts/sdk-source/internal/crdt/controller.go"
+    },
+    "actualFourHistoryRead": {
+      "observer": {
+        "gitBlob": "5ef41409667825d5739fcbe410a37d9ce35d5e71",
+        "bytes": 5050,
+        "sha256": "4d7b45f4c125cfbaf5ce35bca23666249ab9390cdc9ccc67a7dbc7a252be0b02"
+      },
+      "originalStdout": {
+        "gitBlob": "e026f0ea1f282a06dfe585fc8c70fc23af96648c",
+        "bytes": 44769,
+        "sha256": "0558e004861a2d4bf8ff69a12686572ec63b5d925670dd6596a1753ebed3f7df"
+      },
+      "result": "PASS_EXACT_FOUR_PUBLIC_NATIVE_HISTORY_SOURCES_READ_ONLY",
+      "sourceBytes": 39213,
+      "noChildrenOrWrites": true,
+      "files": [
+        {
+          "gitBlob": "6cc5f5493be2f9fa1dc6ea4cf2a723c71d089679",
+          "bytes": 14306,
+          "sha256": "bdec4f3574d938ef5261cce052308790a73d15b857e88ad40658d35608967f0a",
+          "path": ".runtime-artifacts/sdk-source/internal/history/replay.go"
+        },
+        {
+          "gitBlob": "f19c754cb423557de367c6130d53bd1b55a134c1",
+          "bytes": 7672,
+          "sha256": "861875c4a4f48780209080fc2fbf4839ed48af45d7d7f9ef3bc8a0a2add877d4",
+          "path": ".runtime-artifacts/sdk-source/internal/history/record.go"
+        },
+        {
+          "gitBlob": "5e181b6b4cb696ba18cd8d2b435784019244e392",
+          "bytes": 2396,
+          "sha256": "3d0ce0f75c5aef50f82872dbbe8ba0f0dd6ae353bb00787e2d161775923620c5",
+          "path": ".runtime-artifacts/sdk-source/internal/history/envelope.go"
+        },
+        {
+          "gitBlob": "833b1171824a5f20b6070999a51d7500b424be01",
+          "bytes": 14839,
+          "sha256": "cad7a359a21005e56a273c2599a483351b37f6d287fc766389ee849459780374",
+          "path": ".runtime-artifacts/sdk-source/internal/spaceimpl/history.go"
+        }
+      ],
+      "metadata": "Exact original integer/ns metadata stays in the original stdout bytes. It is not normalized or reconstructed by this contract."
+    },
+    "exactNativeDependency": {
+      "repository": "anyproto/any-sync",
+      "moduleVersion": "v0.13.8",
+      "annotatedTag": "3e5991d928a2a5ead0fcac5bad1806cad4786070",
+      "commit": "5d71ccad5db77997df2d2426011ebae4e7600d98",
+      "sources": [
+        {
+          "gitBlob": "ba524ac0f5dcf5d97a3048ff7d05b94f730f8dad",
+          "bytes": 1909,
+          "sha256": "3b40b66779f670bee021d04810c8b23a131306075fee683f5eac90ef5faec5ee",
+          "path": "commonspace/object/tree/objecttree/change.go"
+        },
+        {
+          "gitBlob": "8f7e540b68cf5f91e9f2fbe298b7d316cc4beb62",
+          "bytes": 12291,
+          "sha256": "b473107b7a6c514cae9034f4b9593698e312e9c1b553860304a3177f20d8a57b",
+          "path": "commonspace/object/tree/objecttree/changebuilder.go"
+        },
+        {
+          "gitBlob": "665e216847a94942a48260f59e3f734721bf03e3",
+          "bytes": 25152,
+          "sha256": "8e439c2a300e0cf089e59eb3cf9bb2e10a9a0fd80e37d6288f91902a69544766",
+          "path": "commonspace/object/tree/objecttree/objecttree.go"
+        },
+        {
+          "gitBlob": "550289c524dc2ae67c52dbe2fcb39d9141a3ee98",
+          "bytes": 13067,
+          "sha256": "2f53235a74ab3f23dcc5166124205080c9c98f86bcc54382a6c870cd201300f9",
+          "path": "commonspace/object/tree/objecttree/storage.go"
+        },
+        {
+          "gitBlob": "5463c3a14b3e4091919512cc917537ba4dedbf3b",
+          "bytes": 8732,
+          "sha256": "a1a25b06da6c89587c8392177f254c10f68b5be8ddf2ee9e0c4bee6f5e8e6ab4"
+        }
+      ],
+      "provenanceLimit": "Whole official tagged bodies fetched. Relevant API/implementation sections were read. This does not replace the separately required installed Go module closure admission."
+    }
+  },
+  "currentNativeCapture": {
+    "api": "(*object.Object).CaptureStructuralHistory(ctx, activationCID, limits)",
+    "owner": "The existing Object's actual tree mutex, held through native storage/ACL access, complete closure and final head check; no second reentrant mutex or coroutine is introduced.",
+    "scope": "Exact actual SpaceId/tree.Id/controller.ObjectId and fixed registered nonshared/nonkeyed editor_blocks on an encrypted object.",
+    "recordSource": "Actual tree.Header plus each stored raw change reached from the exact current native heads. Every record must also be in the same admitted live tree. Pruned native ancestors refuse rather than substituting a historical snapshot or omitted node.",
+    "crypto": "Existing NewChangeBuilder(crypto.NewKeyStorage(), exactHeader).Unmarshall(raw, true) verifies raw CID and embedded public signature. Only the original derived root may have no signature. Historical PermissionsAtRecord, ACL predecessor monotonicity and the existing read key/decrypt primitive are used; no new crypto or private-key export.",
+    "envelope": "Actual native PreviousIds, CID, public signer, ACLHead, ReadKey, DataType, snapshot fields and timestamp join stored/attached envelopes. Storage.Id plus exact attached/root closure supplies ownership because changeFromDoc omits TreeId.",
+    "payload": "Ciphertext and decrypted bytes are owned. One private codec per retained editor node prevents arena reuse. An editor DataType must decode as editor_blocks; a foreign DataType cannot conceal an editor_blocks body.",
+    "ancestors": "The selected activation CID must exist in the exact complete head closure. Its complete ancestor set is computed from those native parents. This identifies a cut, not a qualified feature-activation payload.",
+    "boundedness": {
+      "maximumNodes": 4352,
+      "maximumParents": 32,
+      "maximumRawChangeBytes": 1048576,
+      "maximumRetainedChargedBytes": 8388608,
+      "lowerableOnly": true,
+      "limits": "Bounds apply to retained input/decrypted data. The existing Storage.Get's transient allocation and mutex wait are not claimed to have a new measured peak/wall bound."
+    },
+    "ordering": "Stable causal CID order and immutable raw/decrypted hashes. Peer-local OrderId/AddSeq are retained only as local observation metadata and are excluded from digest and replicated decisions.",
+    "persistence": "No writes or old handler replay in capture. Snapshot is data and loses any relevance after mutation/frontier movement. Future prepare must recapture under the same owner."
+  },
+  "causalAdapter": {
+    "api": "structural.ProjectNativeWindow and BuildNativeCausalProjectionBatch",
+    "joins": "Every editor node's CID/signer/ACL/DataType/ordered parents joins its real crdt.Change. Every foreign node retains exact parents and two immutable payload digests, with no invented editor change.",
+    "closedInput": "Missing ancestors, duplicate supplied CIDs, forged node/editor joins, unknown declared heads or a nonmatching entire frontier refuse the whole result. Native capture supplies unique nodes; original Project's duplicate-event behavior is unchanged.",
+    "behavior": "The exact v2 fold retains atomic group rejection, concurrent-edit veto, permanent tombstones, exact semantic lineage and inverse receipts. Foreign nodes are causal edges only and produce no editor outcomes.",
+    "transaction": "Full native input vector includes covered prefix and foreign node IDs, not only editor changes. Durable batch encoding comes only from a freshly recomputed result; no mutable caller Projection is accepted.",
+    "currentRead": "Provisional complete frontier only. Neither this adapter nor storage transaction grants current-reader certification."
+  },
+  "selectedControls": {
+    "package": "github.com/anyproto/any-sync-sdk/internal/structural",
+    "parents": [
+      "TestNativeCausalWindowKeepsForeignParentIdentity",
+      "TestNativeCausalWindowRejectsIncompleteOrForgedJoins",
+      "TestNativeCausalWindowConcurrentEditorBehindForeignNode",
+      "TestNativeCausalWindowPermanentDeleteBehindForeignNode",
+      "TestNativeCausalWindowCannotInventActivationAncestry",
+      "TestNativeCausalWindowTransactionInputClosureAndBounds"
+    ],
+    "children": [],
+    "expectedEventCount": 6,
+    "actual": "NOT_RUN",
+    "compileOnlyHelper": {
+      "gitBlob": "caaeea5ee787784f2e885dbdc00d95ef559a6537",
+      "bytes": 26656,
+      "sha256": "1808e2d077f044a9d198564306c4ae4bf4790f2afaf85eee1f7379642d8561a0",
+      "path": ".runtime-artifacts/sdk-source/internal/structural/reduce_test.go"
+    },
+    "excluded": "All fifteen old reducer test methods and the five separate DB transaction test methods are outside this six-method selection. New native Object code is not exercised by these detached fixtures.",
+    "fixtures": "Explicit synthetic node DATA and fixture digest strings; no real signatures, ACL membership, account, native tree, private key, current lease, completion or storage transaction is fabricated.",
+    "cases": [
+      "Foreign ancestor preserved with unchanged parent vector; old Project remains Pending without it.",
+      "Incomplete/forged scope/creator/parent/digest/head joins and duplicate supplied IDs refuse at intended layers.",
+      "Concurrent editor behind a different dataset vetoes the entire structural group in all six input permutations.",
+      "Permanent ordinary delete behind a different dataset wins without partial merge, in all six permutations.",
+      "Pre-activation foreign branch cannot manufacture epoch causality or admit an unsupported old writer.",
+      "Encoded durable batch retains every native input, exact current head and one genuine fold receipt; foreign nodes count toward the unchanged event bound."
+    ]
+  },
+  "openIntegration": [
+    "No native activation wire grammar/checkpoint-row verification is implemented by this slice. History.BuildView's non-verifiable/skip behavior is not treated as structural authority.",
+    "The activation checkpoint still needs exact old native record/topology/Unicode/marker validation and stable CID writer normalization. The bounded initial native scan refuses pruned or oversized histories; verified incremental/checkpoint compaction remains required.",
+    "Prepared signed multi-record identity, durable uncertain-reply status, actual native append, replay dispatch, current-writer checks at commit, editor state validation and API/read-version refusal remain separate unimplemented hooks.",
+    "No existing object.go, native map, handler registration, ordinary CRDT/tombstone API or current runtime capability changes. The current fifteen-method actual component qualification does not consume these new files.",
+    "The current Object dependency is the explicit prospective native64 b64e body. A future full native build must declare its complete source composition; this contract does not claim equivalence to Root's historical Runtime18 component graph."
+  ]
+}

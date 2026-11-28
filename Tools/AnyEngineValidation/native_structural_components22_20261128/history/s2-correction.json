@@ -1,0 +1,145 @@
+{
+  "schema": "pinkha-e-structural-capture-predecode-bound-successor-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_COMPILED_OR_RUN",
+  "preservedBefore": "e4972f3b094a656037f474aa12aeba883d9ac8af",
+  "beforeSHA256": "0741cb641f340d8c01ef28d52b7d743441b1d6f0752661d61f7ebf2e23f9e619",
+  "after": {
+    "gitBlob": "828f82ee5ee33292eb915dcd05b0a88315892a8e",
+    "bytes": 17772,
+    "sha256": "0c99eea31d44b4803022be0acdb0c25c559517d37235e468e1e697ea174523f1"
+  },
+  "edits": [
+    {
+      "before": "// decrypted payload, not to an unmeasured transient allocation inside Get.\n",
+      "after": "// decrypted payload and codec byte buffers, not to an unmeasured transient\n// allocation inside Get or a claimed peak bound for parsed Value objects.\n// RawChangeBytes also caps each decoded S2 document before codec allocation.\n"
+    },
+    {
+      "before": "\t\tif err != nil { return StructuralHistorySnapshot{}, err }\n\t\ttotal += len(plain)+len(ch.Id)+len(ch.AclHeadId)+len(ch.DataType)+512\n",
+      "after": "\t\tif err != nil { return StructuralHistorySnapshot{}, err }\n\t\tcodecBytes, err := structuralHistoryPayloadCharge(plain, limits.RawChangeBytes)\n\t\tif err != nil { return StructuralHistorySnapshot{}, err }\n\t\ttotal += len(plain)+codecBytes+len(ch.Id)+len(ch.AclHeadId)+len(ch.DataType)+512\n"
+    }
+  ],
+  "inverse": {
+    "completeExactBeforeimage": true,
+    "exactTwoLiteralSplices": true
+  },
+  "added": [
+    {
+      "bytes": 1694,
+      "sha256": "50a1f871d7f6efbf140c6c34252efa7f96664dc37a5a7638bfcea5d3d30e68aa",
+      "path": ".runtime-artifacts/sdk-source/internal/object/structural_payload_bound.go",
+      "status": "SOURCE_ONLY_NOT_PARSED_COMPILED_OR_RUN",
+      "gitBlob": "a2a8e09ea7b6b7a3b9d7ba9d6b8bb16df8ca7ee1",
+      "wholeReadback": true
+    },
+    {
+      "bytes": 4424,
+      "sha256": "202150a87f3e066cea4269271620ec203a2dccec999472ecf4edaaeae5a557e4",
+      "path": ".runtime-artifacts/sdk-source/internal/object/structural_payload_bound_test.go",
+      "status": "SOURCE_ONLY_NOT_PARSED_COMPILED_OR_RUN",
+      "selection": {
+        "parents": [
+          "TestStructuralHistoryDecodeBoundUsesActualNativeCodec",
+          "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec"
+        ],
+        "children": [
+          "TestStructuralHistoryDecodeBoundUsesActualNativeCodec/plain",
+          "TestStructuralHistoryDecodeBoundUsesActualNativeCodec/compressed",
+          "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/oversized-decoded",
+          "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/malformed-s2-header",
+          "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/truncated-outer-header",
+          "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/outer-length-mismatch",
+          "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/outer-trailing-byte",
+          "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/encoded-size-over-cap"
+        ]
+      },
+      "gitBlob": "400bf609f4e15e600c2f99b2e50e09a60a2ec373",
+      "wholeReadback": true
+    }
+  ],
+  "finding": "Original e497 validated raw/decrypted byte counts but called Codec.Decode before bounding anyenc S2 expansion. Exact anyenc v2.5.0 parser permits decoded size up to 1 GiB. The original per-record capture bound was not a codec expansion admission.",
+  "remedy": "Before Codec.Decode, validate complete whole-document S2 framing and use the exact existing s2.DecodedLen header parser without decoding. Refuse encoded or decoded document above original RawChangeBytes. Charge parser encoded copy and S2 decoded byte buffer to existing TotalBytes before invoking Codec.Decode. No original cap increased.",
+  "behavior": "Only capture-specific predecode refusal and accounting change. Ordinary Codec, anyenc, S2 implementation, original reducer15, transactional projection, six causal adapter tests, native maps and activation remain unchanged.",
+  "foreignPolicy": "The same input bound applies to opaque foreign records before attempted codec classification. Malformed or unsupported compressed prefix refuses the bounded capture; it is not silently skipped or certified.",
+  "primarySources": [
+    {
+      "key": "root_e_structural_anystore_anyenc_parser.go",
+      "repository": "anyproto/any-store",
+      "commit": "ae3a6a7ffb6b8ffe036f1f5ae0ab1079ac20c3b3",
+      "path": "anyenc/parser.go",
+      "bytes": 16096,
+      "sha256": "573d198546f0c2f28058e6d872e23dee11b6dd054192ca8375287f0376f26680",
+      "gitBlob": "70f349231824e25ca49b7899ab326e54de032aee",
+      "url": null
+    },
+    {
+      "key": "root_e_structural_anystore_anyenc_type.go",
+      "repository": "anyproto/any-store",
+      "commit": "ae3a6a7ffb6b8ffe036f1f5ae0ab1079ac20c3b3",
+      "path": "anyenc/type.go",
+      "bytes": 3039,
+      "sha256": "2373e46f6a9064007aa1636a43969f22e6f122a849af6e108c2322af702e9b90",
+      "gitBlob": "c61c72c82077075500716d4422067332f1b619b4",
+      "url": null
+    },
+    {
+      "key": "root_e_structural_anystore_anyenc_value",
+      "repository": "anyproto/any-store",
+      "commit": "ae3a6a7ffb6b8ffe036f1f5ae0ab1079ac20c3b3",
+      "path": "anyenc/value.go",
+      "bytes": 15213,
+      "sha256": "2ead392d20ad1c2260795d37121100f1fc9876c872efc84c058393b8b0939922",
+      "gitBlob": null,
+      "url": "https://api.github.com/repos/anyproto/any-store/contents/anyenc/value.go?ref=ae3a6a7ffb6b8ffe036f1f5ae0ab1079ac20c3b3"
+    },
+    {
+      "key": "root_e_structural_s2_decode",
+      "repository": "klauspost/compress",
+      "commit": "b946d41b75cee10ea255ced85179e5224748a023",
+      "path": "s2/decode.go",
+      "bytes": 12107,
+      "sha256": "2114d63fb2fa99d94599ca838c1d63c7a11060512d1808e67e2e248e6edde1be",
+      "gitBlob": null,
+      "url": "https://api.github.com/repos/klauspost/compress/contents/s2/decode.go?ref=v1.20.3"
+    }
+  ],
+  "primaryDependency": "any-store v2.5.0 go.mod at exact ae3a6a7 declares klauspost/compress v1.20.3; exact tag resolves b946d41. Existing runtime/installed full module admission remains a future actual build gate.",
+  "selectedTests": {
+    "parents": [
+      "TestStructuralHistoryDecodeBoundUsesActualNativeCodec",
+      "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec"
+    ],
+    "children": [
+      "TestStructuralHistoryDecodeBoundUsesActualNativeCodec/plain",
+      "TestStructuralHistoryDecodeBoundUsesActualNativeCodec/compressed",
+      "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/oversized-decoded",
+      "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/malformed-s2-header",
+      "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/truncated-outer-header",
+      "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/outer-length-mismatch",
+      "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/outer-trailing-byte",
+      "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/encoded-size-over-cap"
+    ],
+    "parentsCount": 2,
+    "childCount": 8,
+    "eventCount": 10,
+    "allNotRun": true,
+    "oldTestsSelected": false
+  },
+  "testCoverage": [
+    "Actual native Codec.Encode plain and compressed small fixtures, exact decode roundtrip and unchanged caller bytes.",
+    "Decoded-size lower limit refuses highly compressible valid native fixture before codec invocation.",
+    "Tiny header-only oversized S2 claim refuses without attempting decompression; no large allocation is made by the fixture.",
+    "Malformed S2, truncated/mismatched/trailing outer frames and encoded-length bounds refuse at the intended predecode layer."
+  ],
+  "limitations": [
+    "No signature/ACL/Object capture/Account/native current-authority integration test is claimed.",
+    "Codec buffer byte charges are not a measured overall RSS/peak allocation guarantee for parsed Value objects or Storage.Get internals.",
+    "Initial bounded full history scan still refuses pruned/oversized history; activation seed, prepared append/replay/read certification and native feature activation remain unimplemented.",
+    "No source graph, runtime controller, installed package, caches or compiler modified."
+  ],
+  "priorContract": {
+    "gitBlob": "a58a492018f4472514a1ba5d0d44d50ec1d15967",
+    "bytes": 14291,
+    "sha256": "b4a431fc01d18b7813de47fd3ad1b5e2090e4d80bd1f7c719f50fa7b92c82955"
+  },
+  "fullBeforeimage": "package object\n\nimport (\n\t\"bytes\"\n\t\"context\"\n\t\"crypto/sha256\"\n\t\"encoding/hex\"\n\t\"encoding/json\"\n\t\"errors\"\n\t\"fmt\"\n\t\"sort\"\n\t\"strings\"\n\t\"unicode/utf8\"\n\n\t\"github.com/anyproto/any-sync/commonspace/object/tree/objecttree\"\n\t\"github.com/anyproto/any-sync/util/crypto\"\n\n\t\"github.com/anyproto/any-sync-sdk/internal/crdt\"\n\t\"github.com/anyproto/any-sync-sdk/internal/structural\"\n)\n\nvar (\n\tErrStructuralHistory = errors.New(\"object: invalid structural native history\")\n\tErrStructuralHistoryTruncated = errors.New(\"object: structural native history is not fully available\")\n\tErrStructuralHistoryBound = errors.New(\"object: structural native history exceeds bounded checkpoint window\")\n)\n\n// StructuralHistoryLimits are upper bounds for this initial closed-tree\n// capture. They may be lowered, never enlarged. Storage.Get itself is an\n// existing native API; the byte bound applies to retained/copied input and\n// decrypted payload, not to an unmeasured transient allocation inside Get.\ntype StructuralHistoryLimits struct {\n\tNodes, Parents, RawChangeBytes, TotalBytes int\n}\n\nfunc DefaultStructuralHistoryLimits() StructuralHistoryLimits {\n\treturn StructuralHistoryLimits{Nodes:4352, Parents:32, RawChangeBytes:1048576, TotalBytes:8388608}\n}\n\nfunc (l StructuralHistoryLimits) valid() bool {\n\td := DefaultStructuralHistoryLimits()\n\treturn l.Nodes > 0 && l.Nodes <= d.Nodes && l.Parents > 0 && l.Parents <= d.Parents &&\n\t\tl.RawChangeBytes > 0 && l.RawChangeBytes <= d.RawChangeBytes &&\n\t\tl.TotalBytes > 0 && l.TotalBytes <= d.TotalBytes\n}\n\n// StructuralHistoryRecord contains owned bytes from the actual native store.\n// LocalVersion/AddSeq are local observation metadata only. Neither participates\n// in the causal CID order or stable digest. Root is the exact original header;\n// only it may be an unsigned native derived root.\ntype StructuralHistoryRecord struct {\n\tNode structural.NativeCausalNode\n\tRaw, Decrypted []byte\n\tLocalVersion crdt.VersionId\n\tAddSeq uint64\n\tTimestamp int64\n\tRoot, DerivedRoot bool\n}\n\n// StructuralHistorySnapshot is immutable-by-convention DATA, not an authority\n// token. It proves nothing after its caller mutates it or after the tree moves.\n// Native prepare/commit must recapture under the same Object/tree ownership and\n// compare the complete frontier/digest. The checkpoint's editor rows, Unicode,\n// topology, semantic markers and activation grammar are not certified here.\ntype StructuralHistorySnapshot struct {\n\tScope structural.Scope\n\tActivation string\n\tAncestors, Frontier []string\n\tRecords []StructuralHistoryRecord\n\tSHA256 string\n}\n\n// CaptureStructuralHistory reads one real native object's complete bounded\n// causal closure under its existing tree lock. It makes no change, invokes no\n// old projection, and introduces no new key or cryptographic algorithm.\n// Historical ACL permission and the actual native read key are checked for\n// each non-root envelope; current writer authority remains a separate prepare\n// and commit obligation.\n//\n// A snapshot-pruned ancestor is a typed refusal. This initial implementation\n// never treats a snapshot header, unknown dataset, or skipped decode as a\n// complete editor checkpoint. A later verified checkpoint adapter must replace\n// this bounded initial scan before long histories can be activated.\nfunc (o *Object) CaptureStructuralHistory(ctx context.Context, activation string,\n\tlimits StructuralHistoryLimits) (StructuralHistorySnapshot, error) {\n\tif o.tree == nil { return StructuralHistorySnapshot{}, ErrTreeNotSet }\n\to.tree.Lock()\n\tdefer o.tree.Unlock()\n\treturn o.captureStructuralHistoryLocked(ctx, o.tree, activation, limits)\n}\n\nfunc (o *Object) captureStructuralHistoryLocked(ctx context.Context, tree objecttree.ObjectTree,\n\tactivation string, limits StructuralHistoryLimits) (StructuralHistorySnapshot, error) {\n\tif err := ctx.Err(); err != nil { return StructuralHistorySnapshot{}, err }\n\tif o.closed { return StructuralHistorySnapshot{}, ErrClosed }\n\tif o.deleted { return StructuralHistorySnapshot{}, ErrDeleted }\n\tif tree == nil || tree != o.tree || o.ctrl == nil || tree.Id() != o.ctrl.ObjectId() ||\n\t\t!structuralHistoryID(o.spaceId) || !structuralHistoryID(tree.Id()) ||\n\t\t!structuralHistoryID(activation) || !limits.valid() {\n\t\treturn StructuralHistorySnapshot{}, ErrStructuralHistory\n\t}\n\t// This candidate is for the existing encrypted editor dataset. It does not\n\t// reinterpret a plaintext object or silently install a handler.\n\tif o.plaintextSpecFor(tree) != nil || !o.ctrl.HasDataset(\"editor_blocks\") ||\n\t\to.ctrl.IsShared(\"editor_blocks\") || o.ctrl.IsKeyed(\"editor_blocks\") {\n\t\treturn StructuralHistorySnapshot{}, ErrStructuralHistory\n\t}\n\tif tree.Storage() == nil || tree.Storage().Id() != tree.Id() {\n\t\treturn StructuralHistorySnapshot{}, ErrStructuralHistory\n\t}\n\theadIDs := append([]string(nil), tree.Heads()...)\n\tif len(headIDs) == 0 || len(headIDs) > limits.Parents {\n\t\treturn StructuralHistorySnapshot{}, ErrStructuralHistoryBound\n\t}\n\tif !structuralHistoryUnique(headIDs) { return StructuralHistorySnapshot{}, ErrStructuralHistory }\n\tsort.Strings(headIDs)\n\tstoredHeads, err := tree.Storage().Heads(ctx)\n\tif err != nil { return StructuralHistorySnapshot{}, err }\n\tif !structuralHistorySameSet(headIDs, storedHeads) {\n\t\treturn StructuralHistorySnapshot{}, ErrStructuralHistory\n\t}\n\theader := tree.Header()\n\tif header == nil || header.Id != tree.Id() || len(header.RawChange) == 0 ||\n\t\tlen(header.RawChange) > limits.RawChangeBytes {\n\t\treturn StructuralHistorySnapshot{}, ErrStructuralHistory\n\t}\n\theaderCopy := *header\n\theaderCopy.RawChange = bytes.Clone(header.RawChange)\n\tkeys := crypto.NewKeyStorage()\n\tbuilder := objecttree.NewChangeBuilder(keys, &headerCopy)\n\troot, err := builder.Unmarshall(&headerCopy, true)\n\tif err != nil { return StructuralHistorySnapshot{}, fmt.Errorf(\"%w: root: %w\", ErrStructuralHistory, err) }\n\trootPayload, err := objecttree.UnmarshallRoot(&headerCopy)\n\tif err != nil || rootPayload.SpaceId != o.spaceId || root.Id != tree.Id() ||\n\t\troot.IsDerived != tree.IsDerived() {\n\t\treturn StructuralHistorySnapshot{}, ErrStructuralHistory\n\t}\n\trootAttached, err := tree.GetChange(root.Id)\n\tif err != nil || rootAttached == nil || !sameStructuralEnvelope(root, rootAttached) {\n\t\treturn StructuralHistorySnapshot{}, ErrStructuralHistoryTruncated\n\t}\n\n\tacl := tree.AclList()\n\tif acl == nil { return StructuralHistorySnapshot{}, ErrStructuralHistory }\n\tacl.RLock()\n\tdefer acl.RUnlock()\n\taclState := acl.AclState()\n\tif aclState == nil { return StructuralHistorySnapshot{}, ErrStructuralHistory }\n\tif !root.IsDerived {\n\t\tif root.Identity == nil || len(root.Signature) == 0 { return StructuralHistorySnapshot{}, ErrStructuralHistory }\n\t\tperms, err := aclState.PermissionsAtRecord(root.AclHeadId, root.Identity)\n\t\tif err != nil { return StructuralHistorySnapshot{}, err }\n\t\tif !perms.CanWrite() { return StructuralHistorySnapshot{}, ErrStructuralHistory }\n\t}\n\trecords := make(map[string]StructuralHistoryRecord)\n\tnative := make(map[string]*objecttree.Change)\n\ttotal := len(headerCopy.RawChange)\n\tif total > limits.TotalBytes { return StructuralHistorySnapshot{}, ErrStructuralHistoryBound }\n\trootNode := structural.NativeCausalNode{\n\t\tChangeID:root.Id, ACLHeadID:root.AclHeadId, DataType:root.DataType,\n\t\tRawSHA256:structuralHistoryDigest(headerCopy.RawChange),\n\t\tPayloadSHA256:structuralHistoryDigest(root.Data),\n\t}\n\tif root.Identity != nil { rootNode.Creator = root.Identity.Account() }\n\trecords[root.Id] = StructuralHistoryRecord{\n\t\tNode:rootNode, Raw:headerCopy.RawChange, Timestamp:root.Timestamp,\n\t\tRoot:true, DerivedRoot:root.IsDerived,\n\t}\n\tnative[root.Id] = root\n\tqueue := append([]string(nil), headIDs...)\n\tfor len(queue) != 0 {\n\t\tif err := ctx.Err(); err != nil { return StructuralHistorySnapshot{}, err }\n\t\tid := queue[len(queue)-1]\n\t\tqueue = queue[:len(queue)-1]\n\t\tif _, found := records[id]; found { continue }\n\t\tif !structuralHistoryID(id) { return StructuralHistorySnapshot{}, ErrStructuralHistory }\n\t\tif len(records) >= limits.Nodes { return StructuralHistorySnapshot{}, ErrStructuralHistoryBound }\n\t\tattached, err := tree.GetChange(id)\n\t\tif err != nil || attached == nil {\n\t\t\treturn StructuralHistorySnapshot{}, fmt.Errorf(\"%w: %s\", ErrStructuralHistoryTruncated, id)\n\t\t}\n\t\tstored, err := tree.Storage().Get(ctx, id)\n\t\tif err != nil { return StructuralHistorySnapshot{}, fmt.Errorf(\"%w: %w\", ErrStructuralHistoryTruncated, err) }\n\t\t// Storage.Get's actual changeFromDoc omits TreeId. Ownership is joined\n\t\t// through Storage.Id, the attached native change and complete root ancestry.\n\t\tif stored.Id != id || len(stored.RawChange) == 0 ||\n\t\t\tlen(stored.RawChange) > limits.RawChangeBytes || stored.OrderId == \"\" {\n\t\t\treturn StructuralHistorySnapshot{}, ErrStructuralHistory\n\t\t}\n\t\ttotal += len(stored.RawChange)\n\t\tif total > limits.TotalBytes { return StructuralHistorySnapshot{}, ErrStructuralHistoryBound }\n\t\townedRaw := bytes.Clone(stored.RawChange)\n\t\trawEnvelope := stored.RawTreeChangeWithId()\n\t\trawEnvelope.RawChange = ownedRaw\n\t\t// Keep a distinct builder's decoded buffers for each retained node.\n\t\tnodeBuilder := objecttree.NewChangeBuilder(keys, &headerCopy)\n\t\tch, err := nodeBuilder.Unmarshall(rawEnvelope, true)\n\t\tif err != nil { return StructuralHistorySnapshot{}, fmt.Errorf(\"%w: envelope %s: %w\", ErrStructuralHistory, id, err) }\n\t\tif ch.Id != id || ch.IsDerived || ch.Identity == nil || len(ch.Signature) == 0 ||\n\t\t\t!sameStructuralEnvelope(ch, attached) ||\n\t\t\t!sameStructuralHistoryIDs(ch.PreviousIds, stored.PrevIds) ||\n\t\t\tlen(ch.PreviousIds) == 0 || len(ch.PreviousIds) > limits.Parents ||\n\t\t\t!structuralHistoryUnique(ch.PreviousIds) || ch.ReadKeyId == \"\" ||\n\t\t\t!structuralHistoryID(ch.AclHeadId) || !structuralHistoryID(ch.Identity.Account()) ||\n\t\t\t(ch.DataType != \"\" && !structuralHistoryID(ch.DataType)) {\n\t\t\treturn StructuralHistorySnapshot{}, ErrStructuralHistory\n\t\t}\n\t\tfor _, parent := range ch.PreviousIds {\n\t\t\tif parent == id { return StructuralHistorySnapshot{}, ErrStructuralHistory }\n\t\t}\n\t\tperms, err := aclState.PermissionsAtRecord(ch.AclHeadId, ch.Identity)\n\t\tif err != nil { return StructuralHistorySnapshot{}, err }\n\t\tif !perms.CanWrite() { return StructuralHistorySnapshot{}, ErrStructuralHistory }\n\t\tkey, exists := aclState.Keys()[ch.ReadKeyId]\n\t\tif !exists || key.ReadKey == nil { return StructuralHistorySnapshot{}, ErrStructuralHistory }\n\t\tplain, err := key.ReadKey.DecryptReuse(nil, ch.Data)\n\t\tif err != nil { return StructuralHistorySnapshot{}, err }\n\t\ttotal += len(plain)+len(ch.Id)+len(ch.AclHeadId)+len(ch.DataType)+512\n\t\tfor _, parent := range ch.PreviousIds { total += len(parent)+32 }\n\t\tif total > limits.TotalBytes { return StructuralHistorySnapshot{}, ErrStructuralHistoryBound }\n\t\tnode := structural.NativeCausalNode{\n\t\t\tChangeID:ch.Id, Creator:ch.Identity.Account(), ACLHeadID:ch.AclHeadId, DataType:ch.DataType,\n\t\t\tRawSHA256:structuralHistoryDigest(ownedRaw), PayloadSHA256:structuralHistoryDigest(plain),\n\t\t\tParents:append([]string(nil),ch.PreviousIds...),\n\t\t}\n\t\t// A distinct codec owns each retained decoded arena. It is never reused\n\t\t// while a node still refers to its anyenc operation payloads.\n\t\tcodec := NewCodec()\n\t\tdecoded, decodeErr := codec.Decode(plain)\n\t\tif ch.DataType == \"editor_blocks\" {\n\t\t\tif decodeErr != nil || decoded.Dataset != ch.DataType || decoded.Local || decoded.Injected {\n\t\t\t\treturn StructuralHistorySnapshot{}, ErrStructuralHistory\n\t\t\t}\n\t\t\tdecoded.SpaceId, decoded.ObjectId, decoded.ChangeId = o.spaceId, tree.Id(), ch.Id\n\t\t\tdecoded.Creator, decoded.ACLHeadId = ch.Identity.Account(), ch.AclHeadId\n\t\t\tdecoded.PrevIds = append([]string(nil),ch.PreviousIds...)\n\t\t\tdecoded.VersionId, decoded.AddSeq, decoded.Timestamp = crdt.VersionId(strings.Clone(stored.OrderId)),stored.AddSeq,ch.Timestamp\n\t\t\tdecoded.ObjectCreatedAt = root.Timestamp\n\t\t\tif root.Identity != nil { decoded.ObjectAuthor = root.Identity.Account() }\n\t\t\tnode.Editor = &decoded\n\t\t} else if decodeErr == nil && decoded.Dataset == \"editor_blocks\" {\n\t\t\t// Signed DataType cannot conceal an editor body as a transparent node.\n\t\t\treturn StructuralHistorySnapshot{}, ErrStructuralHistory\n\t\t}\n\t\trecords[id] = StructuralHistoryRecord{\n\t\t\tNode:node,Raw:ownedRaw,Decrypted:plain,LocalVersion:crdt.VersionId(strings.Clone(stored.OrderId)),\n\t\t\tAddSeq:stored.AddSeq,Timestamp:ch.Timestamp,\n\t\t}\n\t\tnative[id] = ch\n\t\tqueue = append(queue,ch.PreviousIds...)\n\t}\n\tif _, found := records[activation]; !found { return StructuralHistorySnapshot{}, ErrStructuralHistoryTruncated }\n\t// Recheck the native ACL-edge monotonicity used by the existing tree\n\t// validator. Local AddSeq/OrderId do not decide ancestry or winner order.\n\tfor id, ch := range native {\n\t\tif id == root.Id { continue }\n\t\tfor _, parentID := range ch.PreviousIds {\n\t\t\tparent, found := native[parentID]\n\t\t\tif !found { return StructuralHistorySnapshot{}, ErrStructuralHistoryTruncated }\n\t\t\tif parent.IsDerived || parent.AclHeadId == ch.AclHeadId { continue }\n\t\t\tafter, err := acl.IsAfter(ch.AclHeadId,parent.AclHeadId)\n\t\t\tif err != nil { return StructuralHistorySnapshot{}, err }\n\t\t\tif !after { return StructuralHistorySnapshot{}, ErrStructuralHistory }\n\t\t}\n\t}\n\torder, err := structuralHistoryOrder(records, root.Id)\n\tif err != nil { return StructuralHistorySnapshot{}, err }\n\tcovered := map[string]bool{}\n\tqueue = []string{activation}\n\tfor len(queue) != 0 {\n\t\tid := queue[len(queue)-1]\n\t\tqueue = queue[:len(queue)-1]\n\t\tif covered[id] { continue }\n\t\trecord, found := records[id]\n\t\tif !found { return StructuralHistorySnapshot{}, ErrStructuralHistoryTruncated }\n\t\tcovered[id] = true\n\t\tqueue = append(queue,record.Node.Parents...)\n\t}\n\tif !covered[root.Id] { return StructuralHistorySnapshot{}, ErrStructuralHistory }\n\tsnapshot := StructuralHistorySnapshot{\n\t\tScope:structural.Scope{SpaceID:o.spaceId,ObjectID:tree.Id(),Dataset:\"editor_blocks\"},\n\t\tActivation:activation, Frontier:headIDs,\n\t}\n\tfor id := range covered { snapshot.Ancestors = append(snapshot.Ancestors,id) }\n\tsort.Strings(snapshot.Ancestors)\n\tfor _, id := range order { snapshot.Records = append(snapshot.Records,records[id]) }\n\tdigestInput := struct {\n\t\tScope structural.Scope; Activation string; Ancestors,Frontier []string\n\t\tNodes []structural.NativeCausalNode\n\t}{Scope:snapshot.Scope,Activation:activation,Ancestors:snapshot.Ancestors,Frontier:headIDs}\n\tfor _, record := range snapshot.Records {\n\t\tnode := record.Node\n\t\tnode.Editor = nil // raw/decrypted hashes bind payload; local VersionId is not a global identity.\n\t\tdigestInput.Nodes = append(digestInput.Nodes,node)\n\t}\n\trawDigest, err := json.Marshal(digestInput)\n\tif err != nil { return StructuralHistorySnapshot{}, err }\n\tif len(rawDigest) > limits.TotalBytes-total { return StructuralHistorySnapshot{}, ErrStructuralHistoryBound }\n\tsnapshot.SHA256 = structuralHistoryDigest(rawDigest)\n\tif err := ctx.Err(); err != nil { return StructuralHistorySnapshot{}, err }\n\tif o.closed || o.deleted || tree != o.tree || !structuralHistorySameSet(headIDs,tree.Heads()) {\n\t\treturn StructuralHistorySnapshot{}, ErrStructuralHistory\n\t}\n\treturn snapshot,nil\n}\n\nfunc structuralHistoryOrder(records map[string]StructuralHistoryRecord, root string) ([]string,error) {\n\tdegree := make(map[string]int,len(records))\n\tchildren := make(map[string][]string,len(records))\n\tfor id, record := range records {\n\t\tdegree[id] = len(record.Node.Parents)\n\t\tif id != root && degree[id] == 0 { return nil,ErrStructuralHistory }\n\t\tfor _, parent := range record.Node.Parents {\n\t\t\tif _, exists := records[parent]; !exists { return nil,ErrStructuralHistoryTruncated }\n\t\t\tchildren[parent] = append(children[parent],id)\n\t\t}\n\t}\n\tqueue := []string{root}\n\tvar order []string\n\tfor len(queue) != 0 {\n\t\tid := queue[0]; queue = queue[1:]\n\t\torder = append(order,id)\n\t\tfor _, child := range children[id] {\n\t\t\tdegree[child]--\n\t\t\tif degree[child] == 0 { queue = append(queue,child); sort.Strings(queue) }\n\t\t}\n\t}\n\tif len(order) != len(records) { return nil,ErrStructuralHistory }\n\treturn order,nil\n}\n\nfunc structuralHistoryID(s string) bool {\n\treturn s != \"\" && len(s) <= 1024 && utf8.ValidString(s) && !strings.ContainsRune(s,0)\n}\n\nfunc structuralHistoryUnique(ids []string) bool {\n\tseen := map[string]bool{}\n\tfor _, id := range ids {\n\t\tif !structuralHistoryID(id) || seen[id] { return false }\n\t\tseen[id] = true\n\t}\n\treturn true\n}\n\nfunc sameStructuralHistoryIDs(a,b []string) bool {\n\tif len(a) != len(b) { return false }\n\tfor i := range a { if a[i] != b[i] { return false } }\n\treturn true\n}\n\nfunc structuralHistorySameSet(a,b []string) bool {\n\tif !structuralHistoryUnique(a) || !structuralHistoryUnique(b) { return false }\n\taa,bb := append([]string(nil),a...),append([]string(nil),b...)\n\tsort.Strings(aa);sort.Strings(bb)\n\treturn sameStructuralHistoryIDs(aa,bb)\n}\n\nfunc structuralHistoryDigest(raw []byte) string {\n\tdigest := sha256.Sum256(raw)\n\treturn hex.EncodeToString(digest[:])\n}\n\nfunc sameStructuralEnvelope(a,b *objecttree.Change) bool {\n\tif a == nil || b == nil || a.Id != b.Id || a.AclHeadId != b.AclHeadId ||\n\t\ta.ReadKeyId != b.ReadKeyId || a.SnapshotId != b.SnapshotId || a.Timestamp != b.Timestamp ||\n\t\ta.DataType != b.DataType || a.IsSnapshot != b.IsSnapshot || a.IsDerived != b.IsDerived ||\n\t\ta.ParentId != b.ParentId || !sameStructuralHistoryIDs(a.PreviousIds,b.PreviousIds) ||\n\t\t!bytes.Equal(a.Signature,b.Signature) { return false }\n\tif a.Identity == nil || b.Identity == nil { return a.Identity == nil && b.Identity == nil }\n\taa,err := a.Identity.Marshall()\n\tif err != nil { return false }\n\tbb,err := b.Identity.Marshall()\n\treturn err == nil && bytes.Equal(aa,bb)\n}\n"
+}

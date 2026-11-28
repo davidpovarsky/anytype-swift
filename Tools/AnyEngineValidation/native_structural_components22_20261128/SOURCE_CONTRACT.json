@@ -1,0 +1,481 @@
+{
+  "addedFiles": [
+    {
+      "bytes": 8796,
+      "gitBlob": "3870b86e2a26699b715f3bc0b4c997ea3b41d700",
+      "mode": 384,
+      "path": "internal/structural/types.go",
+      "role": "reducer-production",
+      "sha256": "43fd61f1f36a72cb972281b12c95984a05b9f10b80518ce56c8213dc071d87a5"
+    },
+    {
+      "bytes": 10394,
+      "gitBlob": "6fc4c20d7c3259b619d70b4a5e03161568598840",
+      "mode": 384,
+      "path": "internal/structural/decode.go",
+      "role": "reducer-production",
+      "sha256": "dd44e020be71dead2243b882cb9d153329e8db0cf38633f05ba7878fda9fab82"
+    },
+    {
+      "bytes": 22640,
+      "gitBlob": "19b21519d203754df4bf202485db6f7f3fb39819",
+      "mode": 384,
+      "path": "internal/structural/reduce.go",
+      "role": "reducer-production",
+      "sha256": "57d0d3c94aa95941f2bb7db53e04f5b85f408f4813c6a1e4c10b6db468302851"
+    },
+    {
+      "bytes": 26656,
+      "gitBlob": "caaeea5ee787784f2e885dbdc00d95ef559a6537",
+      "mode": 384,
+      "path": "internal/structural/reduce_test.go",
+      "role": "compile-only-helper-tests",
+      "sha256": "1808e2d077f044a9d198564306c4ae4bf4790f2afaf85eee1f7379642d8561a0"
+    },
+    {
+      "bytes": 22387,
+      "gitBlob": "02e43b3049251df2f71694280baec6ade3e9026d",
+      "mode": 384,
+      "path": "internal/crdt/structural_projection.go",
+      "role": "transaction-production",
+      "sha256": "9dfc58ecc6c31b0a2fc205ee2998684b0cb27f193f13fe00ca17729b46853e16"
+    },
+    {
+      "bytes": 4062,
+      "gitBlob": "f969bdb65f34798c3fc66ee7de9bebaebff003b4",
+      "mode": 384,
+      "path": "internal/structural/native_projection.go",
+      "role": "transaction-production",
+      "sha256": "22034df541c13851c376677c3b4ed30b9add668dadd7503e505010819db0bced"
+    },
+    {
+      "bytes": 15624,
+      "gitBlob": "a0ab698e8534d8c8ec39d02e68059853576ff1ac",
+      "mode": 384,
+      "path": "internal/crdt/structural_projection_test.go",
+      "role": "transaction-six",
+      "sha256": "09f6ec3d0dfd1e02c4d0b5646a7805d6638bc43440d7e4239834ee4b38566b97"
+    },
+    {
+      "bytes": 11997,
+      "gitBlob": "bc0a859bca9c2d87e554771bc82327aba1cb0a43",
+      "mode": 384,
+      "path": "internal/structural/native_window.go",
+      "role": "causal-production",
+      "sha256": "049b4e270499fc3bda80d257bf8c515f1a40fe2916b4b35276fc26bd31fb20c6"
+    },
+    {
+      "bytes": 9640,
+      "gitBlob": "426f312f9b6695e76b6d475982021b9e9a12b25c",
+      "mode": 384,
+      "path": "internal/structural/native_window_test.go",
+      "role": "causal-six",
+      "sha256": "b43c4c89a1e487c41e3f85f620643f7620b96255b8cce77b9e54a6d3e0fd19b6"
+    },
+    {
+      "bytes": 17772,
+      "gitBlob": "828f82ee5ee33292eb915dcd05b0a88315892a8e",
+      "mode": 384,
+      "path": "internal/object/structural_history.go",
+      "role": "object-capture-production",
+      "sha256": "0c99eea31d44b4803022be0acdb0c25c559517d37235e468e1e697ea174523f1"
+    },
+    {
+      "bytes": 1694,
+      "gitBlob": "a2a8e09ea7b6b7a3b9d7ba9d6b8bb16df8ca7ee1",
+      "mode": 384,
+      "path": "internal/object/structural_payload_bound.go",
+      "role": "s2-production",
+      "sha256": "50a1f871d7f6efbf140c6c34252efa7f96664dc37a5a7638bfcea5d3d30e68aa"
+    },
+    {
+      "bytes": 4424,
+      "gitBlob": "400bf609f4e15e600c2f99b2e50e09a60a2ec373",
+      "mode": 384,
+      "path": "internal/object/structural_payload_bound_test.go",
+      "role": "s2-two-plus-eight",
+      "sha256": "202150a87f3e066cea4269271620ec203a2dccec999472ecf4edaaeae5a557e4"
+    }
+  ],
+  "currentBasisActions": [
+    {
+      "after": {
+        "bytes": 12218,
+        "gitBlob": "49c06cd901fc33faca11fa2483c925dfc4898572",
+        "mode": 384,
+        "sha256": "fe698597e58d3cd2aa4ce99bf00f59cbf101ce81c4b00f77d3539d483fc9ea9d"
+      },
+      "before": {
+        "bytes": 12108,
+        "mode": 384,
+        "sha256": "25de187fc12f7e8a9e1aa89c420a47e2bbc9aac021740e0257f79c63245e4f34"
+      },
+      "operation": "replace",
+      "origin": {
+        "commit": "dae5c971f61eda51e497df21a974b1c7fad29184",
+        "ordinal": 30,
+        "path": "Tools/AnyEngineValidation/native_quota_broker_cancellation_20261128/overlay/any/.runtime-artifacts/sdk-source/internal/files/broker/broker.go",
+        "stage": "quota-broker-cancellation"
+      },
+      "path": "internal/files/broker/broker.go"
+    },
+    {
+      "after": {
+        "bytes": 16661,
+        "gitBlob": "bb51b481a41a4b4bf36443a804debb08686a3919",
+        "mode": 384,
+        "sha256": "1cd616f5a0b6b99c4ea1e39197a971787e69ff9cf73f25206a53405884a16378"
+      },
+      "before": {
+        "bytes": 15094,
+        "mode": 384,
+        "sha256": "eecc2056e398e2ce31ffa017ca377f5a88b5e34fd650bfc8c677d946f303ce8c"
+      },
+      "operation": "replace",
+      "origin": {
+        "ordinal": 32,
+        "stage": "accepted-queue-retry"
+      },
+      "path": "internal/files/status/queue.go"
+    },
+    {
+      "after": {
+        "bytes": 1590,
+        "gitBlob": "392678e31051ce53b90fb482e0bb7d009d1d4b70",
+        "mode": 420,
+        "sha256": "d71192dbad136c29c5035ace40e37804d1f1977ea578625f455d0101549629b2"
+      },
+      "before": null,
+      "operation": "add",
+      "origin": {
+        "commit": "94fd763d459210b496557894628333d466abae73",
+        "ordinal": 1,
+        "path": "Tools/AnyEngineValidation/native_bound_http_source_20261128/overlay/any/.runtime-artifacts/sdk-source/internal/object/checked_local_write.go",
+        "stage": "n24-bound-http-acl"
+      },
+      "path": "internal/object/checked_local_write.go"
+    },
+    {
+      "after": {
+        "bytes": 51719,
+        "gitBlob": "4c5e92ee7cb9b6eb2ca2dda583605f47aec070c2",
+        "mode": 384,
+        "sha256": "b64ed050a02e495da5d2836635217c87a8bca59b33304c93e4a047180017d178"
+      },
+      "before": {
+        "bytes": 50727,
+        "mode": 384,
+        "sha256": "eef8857406a3bff8d16f08050e6f1fba42123386ba116113ae8b37db369700df"
+      },
+      "operation": "replace",
+      "origin": {
+        "commit": "94fd763d459210b496557894628333d466abae73",
+        "ordinal": 2,
+        "path": "Tools/AnyEngineValidation/native_bound_http_source_20261128/overlay/any/.runtime-artifacts/sdk-source/internal/object/object.go",
+        "stage": "n24-bound-http-acl"
+      },
+      "path": "internal/object/object.go"
+    },
+    {
+      "after": {
+        "bytes": 4756,
+        "gitBlob": "2747486d3885aed2664ffdf7907f29a51032c1fe",
+        "mode": 420,
+        "sha256": "3c7903fa05332c62bf2abae3ac8966fe96f706031c573c2390c077da950e7050"
+      },
+      "before": null,
+      "operation": "add",
+      "origin": {
+        "commit": "94fd763d459210b496557894628333d466abae73",
+        "ordinal": 3,
+        "path": "Tools/AnyEngineValidation/native_bound_http_source_20261128/overlay/any/.runtime-artifacts/sdk-source/internal/spaceimpl/current_reader_mutations.go",
+        "stage": "n24-bound-http-acl"
+      },
+      "path": "internal/spaceimpl/current_reader_mutations.go"
+    },
+    {
+      "after": {
+        "bytes": 1953,
+        "gitBlob": "81da39de8c2b735e9866f831ef05949b9980a5e3",
+        "mode": 420,
+        "sha256": "589714c060dc13322b950ff2635883de1013ae42ef584760b3388a254d039c7a"
+      },
+      "before": null,
+      "operation": "add",
+      "origin": {
+        "commit": "94fd763d459210b496557894628333d466abae73",
+        "ordinal": 4,
+        "path": "Tools/AnyEngineValidation/native_bound_http_source_20261128/overlay/any/.runtime-artifacts/sdk-source/internal/techspace/settings_current_reader.go",
+        "stage": "n24-bound-http-acl"
+      },
+      "path": "internal/techspace/settings_current_reader.go"
+    },
+    {
+      "after": {
+        "bytes": 6692,
+        "gitBlob": "316ae272af120e100be2ec7f73f76992c98f95ab",
+        "mode": 384,
+        "sha256": "b6657fa57bae98576494d3c114fa8e815d30385f42f207903108a57a7ae0e372"
+      },
+      "before": {
+        "bytes": 6658,
+        "mode": 384,
+        "sha256": "61996ad1ca4a66ecd47895f088c01fb4f5e44fd23862ad584e4ee99f4e2fe654"
+      },
+      "operation": "replace",
+      "origin": {
+        "commit": "94fd763d459210b496557894628333d466abae73",
+        "ordinal": 5,
+        "path": "Tools/AnyEngineValidation/native_bound_http_source_20261128/overlay/any/.runtime-artifacts/sdk-source/internal/types/any/any.go",
+        "stage": "n24-bound-http-acl"
+      },
+      "path": "internal/types/any/any.go"
+    },
+    {
+      "after": {
+        "bytes": 1081,
+        "gitBlob": "ae9ce3285e452ec7254ffc4b22a0fa2b030e6cf8",
+        "mode": 420,
+        "sha256": "b911488174254dbcba6d116cb1289e1bd4d36cac60cb5b1eb1187a42799521b2"
+      },
+      "before": null,
+      "operation": "add",
+      "origin": {
+        "commit": "94fd763d459210b496557894628333d466abae73",
+        "ordinal": 6,
+        "path": "Tools/AnyEngineValidation/native_bound_http_source_20261128/overlay/any/.runtime-artifacts/sdk-source/internal/types/any/pinkha_last_opened.go",
+        "stage": "n24-bound-http-acl"
+      },
+      "path": "internal/types/any/pinkha_last_opened.go"
+    },
+    {
+      "after": {
+        "bytes": 1420,
+        "gitBlob": "63a2f19c6708129ce20231f5d1625a06c31a3c69",
+        "mode": 420,
+        "sha256": "598aeb712109e45eeb536f78d6633ce6756451a5a0989473a2826ee903b42af4"
+      },
+      "before": null,
+      "operation": "add",
+      "origin": {
+        "commit": "94fd763d459210b496557894628333d466abae73",
+        "ordinal": 7,
+        "path": "Tools/AnyEngineValidation/native_bound_http_source_20261128/overlay/any/.runtime-artifacts/sdk-source/space/current_reader_mutations.go",
+        "stage": "n24-bound-http-acl"
+      },
+      "path": "space/current_reader_mutations.go"
+    }
+  ],
+  "finalMap": {
+    "adds": 12,
+    "bytes": 150507,
+    "files": 767,
+    "newProduction": 8,
+    "newTests": 4,
+    "sha256": "91b4183ed71158524901845de91d4f171bfe5306ad85d5735d1f7807c79ca9e1",
+    "sourceBytes": 6994125,
+    "sourceModes": "Original prospective modes retained; owned staged copies are private0600."
+  },
+  "inverse": {
+    "all755ExistingRowsUnchangedInFinal": true,
+    "removeExactlyThe12AddedPathsRestoresWholeSDK755": true,
+    "reverseNineCurrentBasisActionsRestoresWholeSDK750Projection": true
+  },
+  "limitations": [
+    "Go metadata discovery is not compilation, execution or actual source/API qualification.",
+    "All inherited package test sources remain available to normal Go resolution; only the named new selectors can be scheduled by a later separately reviewed test controller.",
+    "The four-file legacy-seed companion and its six parents/ten children are not included in this767 graph.",
+    "Object history capture is compiled as actual package source if a later compile is admitted; the two S2 tests exercise the native codec boundary only, not authenticated capture or activation.",
+    "No change to Native117, Swift23, N64, C16, Apple, account, ACL, current-writer, capacity or source-admission gates."
+  ],
+  "metadataOnlyPreparation": {
+    "command": "go list -deps -test -json ./internal/crdt ./internal/structural ./internal/object",
+    "donorActualJob": "job_dbdefe1ea501",
+    "donorController": {
+      "bytes": 569645,
+      "gitBlob": "14bc922e949a5fa44c80b55ef6aa187e4e0302f8",
+      "sha256": "312fef7b1e57950550a79a4bcdfaf2b6f2f2a87e052751228544eb34353a5ad4"
+    },
+    "freshPrivateCache": true,
+    "liveNamespaceAbsenceNotYetObserved": true,
+    "newRoot": "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1",
+    "noNativeAccountProcess": true,
+    "retiredRAMAccess": false,
+    "sharedT2Access": false,
+    "sourceStageNotYetPerformed": true,
+    "testsRun": 0
+  },
+  "oldEvidence": {
+    "reducer15": {
+      "evidenceCommit": "36e36a44e04925019cc7837c0f821cfb5d68b94c",
+      "qualification": "Previously qualified actual 15 plus exact v1 inverse-negative are retained separately. None of those 15 selectors is scheduled in this cohort.",
+      "sourceCommit": "eecb7b1fb9cf61d4da7d3c67e5b057d1b7185933"
+    }
+  },
+  "originalPhysicalAdmission": {
+    "all753BeforeAndAfter": true,
+    "bytes": 6824536,
+    "copyUnreplacedFiles": 746,
+    "files": 750,
+    "map": {
+      "bytes": 369957,
+      "gitBlobSHA": "1bb7c086f3d28a8e7c2aedee26656a2ba40b71b3",
+      "selection": "all750 SDK source files from exact native3552 map",
+      "sha256": "3552d6f65350c1eba2e9763c7f9a9daa64ada0335f64020ad585fff4a0e286e4"
+    },
+    "sdkRoot": "/mnt/development/projects/evidence/pinkha-w1-fresh-files-open-20261127/attempt7/source/.runtime-artifacts/sdk-source",
+    "sourceMutation": false,
+    "toolFiles": 3
+  },
+  "reviews": {
+    "causal6": {
+      "bytes": 8611,
+      "gitBlob": "d9c2179e4cac5a29a19f0e4d4e58afd93dcf444e",
+      "sha256": "a356b72d69d4b8394cfeb5f89b1239886a4edfb15029b810af7c42e5ce06c6c0"
+    },
+    "s2": {
+      "bytes": 9146,
+      "gitBlob": "1a04adc44f0597865e7bd987b4798879ad1ccaec",
+      "sha256": "d644afe59ef60432d154f3103b5db0886f534848b3956b3e53d8ba3717198987"
+    },
+    "transaction6": {
+      "bytes": 14266,
+      "gitBlob": "5fe8ac37ec09a78de501e267a763b358f1b68a1b",
+      "sha256": "f692c3a19dee66e21d4cff4c080d487a488df8749c73c5fc775831727a9c4ba7"
+    }
+  },
+  "schema": "pinkha-structural-integration22-source-contract-v1",
+  "scope": "Actual unchanged SDK755 source context plus reviewed transaction6, causal6 and S2 controls. No component result, native activation, current-writer or account-authority claim.",
+  "selection": {
+    "childCount": 8,
+    "children": [
+      "TestStructuralHistoryDecodeBoundUsesActualNativeCodec/plain",
+      "TestStructuralHistoryDecodeBoundUsesActualNativeCodec/compressed",
+      "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/oversized-decoded",
+      "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/malformed-s2-header",
+      "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/truncated-outer-header",
+      "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/outer-length-mismatch",
+      "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/outer-trailing-byte",
+      "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/encoded-size-over-cap"
+    ],
+    "eventCount": 22,
+    "excludedReducer15": {
+      "parents": [
+        "TestNativeEnvelopeAndBirthVector",
+        "TestAtomicGuardFailurePublishesNoPartialEffect",
+        "TestConcurrentEditVetoIsDeliveryInvariant",
+        "TestConcurrentStructuralConflictAndDisjointCommute",
+        "TestRejectedBirthCannotBeEdited",
+        "TestInverseRedoKeepsMarkerAndUsesFreshNativeIDs",
+        "TestInversePreservesUnrelatedFieldAndRefusesChangedField",
+        "TestPermanentDeleteConcurrentAndCausalRules",
+        "TestLegacyEpochConflictsNeverMutateProjection",
+        "TestMissingAncestryPendingAndParentRecovery",
+        "TestImmutableCIDAndPeerLocalVersionIndependence",
+        "TestForeignMarkerAndIncompleteMoveRefuse",
+        "TestBoundsAndCheckpointRefuseWithoutTruncation",
+        "TestCanonicalPayloadAndOwnedInverseBytes",
+        "TestCycleAndCausalWriterWitnessRefuse"
+      ],
+      "role": "Compile helper definitions only; no old selector, benchmark or example is scheduled",
+      "source": "internal/structural/reduce_test.go"
+    },
+    "groups": [
+      {
+        "childCount": 0,
+        "children": [],
+        "eventCount": 6,
+        "package": "github.com/anyproto/any-sync-sdk/internal/crdt",
+        "parentCount": 6,
+        "parents": [
+          "TestStructuralProjectionAtomicCellsAndColdRead",
+          "TestStructuralProjectionWriteFailureRollsBackWholeBatch",
+          "TestStructuralProjectionCASAndLostACK",
+          "TestStructuralProjectionClosedInputAndCorruptionRefusal",
+          "TestStructuralProjectionLeavesOrdinaryTombstonesUntouched",
+          "TestStructuralProjectionInputLimitAndOwnedCanonicalIDs"
+        ],
+        "runRegexp": "^(TestStructuralProjectionAtomicCellsAndColdRead|TestStructuralProjectionWriteFailureRollsBackWholeBatch|TestStructuralProjectionCASAndLostACK|TestStructuralProjectionClosedInputAndCorruptionRefusal|TestStructuralProjectionLeavesOrdinaryTombstonesUntouched|TestStructuralProjectionInputLimitAndOwnedCanonicalIDs)$",
+        "source": "internal/crdt/structural_projection_test.go"
+      },
+      {
+        "childCount": 0,
+        "children": [],
+        "eventCount": 6,
+        "package": "github.com/anyproto/any-sync-sdk/internal/structural",
+        "parentCount": 6,
+        "parents": [
+          "TestNativeCausalWindowKeepsForeignParentIdentity",
+          "TestNativeCausalWindowRejectsIncompleteOrForgedJoins",
+          "TestNativeCausalWindowConcurrentEditorBehindForeignNode",
+          "TestNativeCausalWindowPermanentDeleteBehindForeignNode",
+          "TestNativeCausalWindowCannotInventActivationAncestry",
+          "TestNativeCausalWindowTransactionInputClosureAndBounds"
+        ],
+        "runRegexp": "^(TestNativeCausalWindowKeepsForeignParentIdentity|TestNativeCausalWindowRejectsIncompleteOrForgedJoins|TestNativeCausalWindowConcurrentEditorBehindForeignNode|TestNativeCausalWindowPermanentDeleteBehindForeignNode|TestNativeCausalWindowCannotInventActivationAncestry|TestNativeCausalWindowTransactionInputClosureAndBounds)$",
+        "source": "internal/structural/native_window_test.go"
+      },
+      {
+        "childCount": 8,
+        "children": [
+          "TestStructuralHistoryDecodeBoundUsesActualNativeCodec/plain",
+          "TestStructuralHistoryDecodeBoundUsesActualNativeCodec/compressed",
+          "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/oversized-decoded",
+          "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/malformed-s2-header",
+          "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/truncated-outer-header",
+          "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/outer-length-mismatch",
+          "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/outer-trailing-byte",
+          "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/encoded-size-over-cap"
+        ],
+        "eventCount": 10,
+        "package": "github.com/anyproto/any-sync-sdk/internal/object",
+        "parentCount": 2,
+        "parents": [
+          "TestStructuralHistoryDecodeBoundUsesActualNativeCodec",
+          "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec"
+        ],
+        "runRegexp": "^(TestStructuralHistoryDecodeBoundUsesActualNativeCodec|TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec)$",
+        "source": "internal/object/structural_payload_bound_test.go"
+      }
+    ],
+    "legacySeed6Included": false,
+    "mandatoryNoSkip": true,
+    "methodsRun": 0,
+    "nativeActivationClaim": false,
+    "oldTestsSelected": 0,
+    "parentCount": 14,
+    "parents": [
+      "TestStructuralProjectionAtomicCellsAndColdRead",
+      "TestStructuralProjectionWriteFailureRollsBackWholeBatch",
+      "TestStructuralProjectionCASAndLostACK",
+      "TestStructuralProjectionClosedInputAndCorruptionRefusal",
+      "TestStructuralProjectionLeavesOrdinaryTombstonesUntouched",
+      "TestStructuralProjectionInputLimitAndOwnedCanonicalIDs",
+      "TestNativeCausalWindowKeepsForeignParentIdentity",
+      "TestNativeCausalWindowRejectsIncompleteOrForgedJoins",
+      "TestNativeCausalWindowConcurrentEditorBehindForeignNode",
+      "TestNativeCausalWindowPermanentDeleteBehindForeignNode",
+      "TestNativeCausalWindowCannotInventActivationAncestry",
+      "TestNativeCausalWindowTransactionInputClosureAndBounds",
+      "TestStructuralHistoryDecodeBoundUsesActualNativeCodec",
+      "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec"
+    ],
+    "regexp": "^(TestStructuralProjectionAtomicCellsAndColdRead|TestStructuralProjectionWriteFailureRollsBackWholeBatch|TestStructuralProjectionCASAndLostACK|TestStructuralProjectionClosedInputAndCorruptionRefusal|TestStructuralProjectionLeavesOrdinaryTombstonesUntouched|TestStructuralProjectionInputLimitAndOwnedCanonicalIDs|TestNativeCausalWindowKeepsForeignParentIdentity|TestNativeCausalWindowRejectsIncompleteOrForgedJoins|TestNativeCausalWindowConcurrentEditorBehindForeignNode|TestNativeCausalWindowPermanentDeleteBehindForeignNode|TestNativeCausalWindowCannotInventActivationAncestry|TestNativeCausalWindowTransactionInputClosureAndBounds|TestStructuralHistoryDecodeBoundUsesActualNativeCodec|TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec)$",
+    "schema": "pinkha-structural-integration22-selection-v1",
+    "status": "SOURCE_ONLY_ALL_SELECTED_NOT_RUN"
+  },
+  "sourceBasis": {
+    "bytes": 148000,
+    "fileCount": 755,
+    "gitBlob": "1b06748e5da2e1698ffc695cb0e4e16a99b56147",
+    "originsProof": {
+      "adoptedActions": "Only the first 33 actions that define N64 plus the explicit accepted queue delta; no later C16 rendition actions.",
+      "bytes": 102110,
+      "gitBlob": "ea9ea09b610b21879ad25755d41899ba1e2964d9",
+      "sha256": "5be4630fe110a62472868541764c2137113559a49b71b7dc6d7e08574e8e8268"
+    },
+    "repository": "davidpovarsky/anytype-swift",
+    "sha256": "7cac078bba4b77c7cfff2403ca2f146b662e8c5644644ac68d6efd9bc3995ca9"
+  },
+  "status": "SOURCE_ONLY_NOT_PARSED_COMPILED_OR_EXECUTED"
+}
