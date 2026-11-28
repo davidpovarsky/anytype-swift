@@ -90,9 +90,9 @@ final class NativeOrdinaryMigrationProducerTests: XCTestCase, @unchecked Sendabl
         XCTAssertEqual(selected.sourceObjectIDs.count, 14)
         XCTAssertEqual(observed.sourceObjectIDs.count, 17)
         XCTAssertEqual(try AnyDestinationMigrationJournal.encoded(observed),
-                       AnyDestinationMigrationJournal.encoded(complete))
+                       try AnyDestinationMigrationJournal.encoded(complete))
         XCTAssertNotEqual(try AnyDestinationMigrationJournal.encoded(observed),
-                          AnyDestinationMigrationJournal.encoded(selected))
+                          try AnyDestinationMigrationJournal.encoded(selected))
         XCTAssertEqual(observed.semanticPlanSHA256, complete.semanticPlanSHA256)
         XCTAssertNotEqual(observed.semanticPlanSHA256, selected.semanticPlanSHA256)
         XCTAssertNil(observed.definitionManifestBytes)
@@ -191,7 +191,7 @@ final class NativeOrdinaryMigrationProducerTests: XCTestCase, @unchecked Sendabl
                           try replacing(expected, intents: foreign.intents)] {
             XCTAssertEqual(candidate.plan.canonicalBytes, expected.plan.canonicalBytes)
             XCTAssertEqual(try AnyDestinationMigrationJournal.encoded(candidate.mappings),
-                           AnyDestinationMigrationJournal.encoded(expected.mappings))
+                           try AnyDestinationMigrationJournal.encoded(expected.mappings))
             XCTAssertEqual(candidate.checkpointSHA256, expected.checkpointSHA256)
             XCTAssertThrowsError(try AnyHeartNativeOrdinaryExecutionStage.requireSameCheckpoint(
                 candidate, expected: expected, referenceSHA256: expected.checkpointSHA256)) {

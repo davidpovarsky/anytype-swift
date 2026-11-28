@@ -433,7 +433,7 @@ final class NativeOrdinaryPropertyPartitionTests: XCTestCase, @unchecked Sendabl
                 XCTAssertTrue($0 is CancellationError)
             }
         }
-        await task.value
+        try await task.value
     }
 
     private struct Retained {
