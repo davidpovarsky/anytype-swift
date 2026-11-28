@@ -154,8 +154,14 @@ struct PinkhaHanlinMessageActivity {
         // An annotation on another ordered text part has no offset in this row.
         // Never infer proximity or translate offsets across parts.
         var anchors = citationAnchorsByText[text] ?? []
-        anchors += HanlinCitationProjection.explicitSourceLinkAnchors(text: text, sources: sources)
-        return HanlinCitationProjection.make(text: text, messageID: messageID, sources: sources, anchors: anchors)
+        // Only the consumer's recorded successful finish admits a final
+        // trailing claim. A .finished event alone, Stop, errors, and inactive
+        // visibility do not.
+        let isComplete = ended && run?.status == .completed
+        anchors += HanlinCitationProjection.explicitSourceLinkAnchors(
+            text: text, sources: sources, isComplete: isComplete)
+        return HanlinCitationProjection.make(text: text, messageID: messageID,
+            sources: sources, anchors: anchors, isComplete: isComplete)
     }
 
     private mutating func retain(_ value: String) throws {

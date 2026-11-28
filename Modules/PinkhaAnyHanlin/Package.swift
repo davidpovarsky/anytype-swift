@@ -26,7 +26,7 @@ let package = Package(
         .package(url: "https://github.com/swiftlang/swift-markdown.git",
                  revision: "25cb61d3482054b09ae76ca4f281b1bfe7fe5a43"),
         .package(url: "https://github.com/davidpovarsky/hanlin-streaming-markdown",
-                 revision: "5cbb4b6c950051f98f02a0b0ae56756f5174a9b8")
+                 revision: "33b9b65bd58200cc64eee382efb30cd0ae68eb83")
     ],
     targets: [
         .target(name: "PinkhaHanlinCore", dependencies: [
