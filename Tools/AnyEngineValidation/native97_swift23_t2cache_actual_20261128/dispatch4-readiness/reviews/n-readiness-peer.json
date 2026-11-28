@@ -1,0 +1,157 @@
+{
+  "schema": "pinkha-n-native9-readiness-scoped-source-peer-v1",
+  "status": "CLEAR_SCOPED_SOURCE_REVIEW_NOT_EXECUTED",
+  "scope": [
+    "same-PID isolation bootstrap",
+    "bounded metadata sampling and consecutive admission",
+    "waiting alarm and handoff",
+    "one dispatcher entry with no retry",
+    "diagnostic byte limits and original budget separation"
+  ],
+  "inputs": {
+    "originalCoordinator": {
+      "blob": "1eae03bd0f29fbfbac0e44b1bd443e203c8ee4c9",
+      "bytes": 43891,
+      "sha256": "57abcb9ff693e458a61b798f7672449a6397d349dea4b2b621a4f24f72424b55"
+    },
+    "originalPlan": {
+      "blob": "6eb389a54e958d7e6582ab9126d2a98efa9bdd08",
+      "bytes": 6432,
+      "sha256": "e4038844ae131a7835479c3fbddc739892a17e9710b8da13b5cba0cda9f290ef"
+    },
+    "dispatcher": {
+      "bytes": 20053,
+      "sha256": "6391b0df64e5d177926fb26fcdb7f444beca864d4de08c0ceaf0b1380c73d01e",
+      "blob": "a9125864fec0f2b49ecef360b2da7ddecbd138cc"
+    },
+    "thirdTerminal": {
+      "bytes": 3597,
+      "sha256": "e54f1461f277a5dfcc8fed0b6f55188748f1b89fd35478d279596828829927ff",
+      "blob": "55e479781fdc1bc7d65371d668e2058d230f966c"
+    },
+    "thirdTool": {
+      "bytes": 4311,
+      "sha256": "d793fede7e96681273bd708edffab7812f54215a63f859f1a46710c72173d1cd",
+      "blob": "be8c1d6e7cc8e0f51a593e40ce45090494edae66"
+    }
+  },
+  "independentlyVerified": {
+    "coordinatorWholeSourceRead": true,
+    "planWholeRead": true,
+    "allThreeEmbeddedRawStringsByteEqualPublishedBlobs": true,
+    "allInputUTF8BytesGitSHA1AndSHA256Exact": true,
+    "toolOutputEqualsTerminalRaw": true,
+    "sourceOnlyNoPythonParseOrImportOrExecution": true,
+    "currentSuccessorWholeBytesJoined": true,
+    "twoLiteralWholeForwardAndInverse": true,
+    "allFiveEmbeddedAssignmentsUnchanged": true
+  },
+  "finding": {
+    "id": "READY_WRITE_OUTSIDE_WAIT_DEADLINE",
+    "before": "restore_alarm() precedes final READY emit/flush, and no monotonic deadline check follows that I/O before exec.",
+    "consequence": "A delayed final readiness write can hand off after the readiness budget, consuming the outer-time margin intended for the unchanged native lifecycle.",
+    "correctionRequested": "Keep the readiness alarm active through final READY emission, check the monotonic deadline afterward, and restore the original alarm only at the handoff boundary.",
+    "observedRuntimeFailure": false,
+    "unchangedDispatcherOrNativeChangeRequired": false,
+    "resolution": "CORRECTED_IN_PRESERVED_SOURCE_SUCCESSOR",
+    "correctedCallOrder": [
+      "emit READY with the original readiness alarm still installed",
+      "require monotonic time less than the same waiting deadline",
+      "cancel timer and restore original SIGALRM handler",
+      "one exec outside the readiness exception handler"
+    ],
+    "wholeTwoLiteralForwardAndInverse": true
+  },
+  "verifiedUnchangedBoundaries": {
+    "requiredMemoryBytes": 3355443200,
+    "originalFloorBytes": 3221225472,
+    "additionalReserveBytes": 134217728,
+    "intervalSeconds": 5,
+    "maxSamples": 120,
+    "waitingSeconds": 600,
+    "consecutiveRequired": 3,
+    "stdoutLimitBytes": 65536,
+    "terminalReserveBytes": 8192,
+    "nativeSeconds": 2400,
+    "nativeFinalizationSeconds": 90,
+    "proposedOuterSeconds": 3160,
+    "coordinatorForks": 0,
+    "coordinatorRuntimeBuildCacheWrites": 0,
+    "dispatcherCallsAtMost": 1
+  },
+  "limitations": [
+    "No current MemAvailable, source identity, cache ownership, namespace absence, native admission, or tool timeout acceptance is established by this source review.",
+    "No transport overhead improvement or future memory stability is established by three samples.",
+    "The unchanged dispatcher independently rechecks physical source, custody, selected cache owner, absence, disk and final memory gates.",
+    "READY reports invocationCount zero and armed state only; no native entry, PASS, Swift23, Native64, cache or Apple release is inferred.",
+    "Raw historical strings are retained verbatim; no nanosecond integers are regenerated through V8.",
+    "The full original native lifecycle/custody review is Root/E-owned and is not duplicated or re-qualified by this bounded coordinator peer. Only the dispatcher final handoff and relevant interface are re-read here.",
+    "Actual script_run support for the proposed 3160-second timeout, actual readiness observations, current admission, dispatcher entry and terminal native closure remain unobserved by N.",
+    "A failure terminal can preserve an earlier armed READY row; only the terminal status and subsequent dispatcher/native evidence establish what happened. An armed row is never native acceptance."
+  ],
+  "current": {
+    "coordinator": {
+      "blob": "32209734499fb814f71b401cc0455656a2dcd309",
+      "bytes": 43972,
+      "sha256": "55c929d50a39415326b1916df3090ad61eb24f90870a3b8586e40c9422de4f99"
+    },
+    "correctionProof": {
+      "blob": "6f13af24aede4b61ef250363ce82f123e7cfa78b",
+      "bytes": 2614,
+      "sha256": "3f24e5e04837562fec75e8b67b68815fc7c872fe6fba4275d18c9f342ca768fd"
+    },
+    "planBasis": {
+      "blob": "6eb389a54e958d7e6582ab9126d2a98efa9bdd08",
+      "bytes": 6432,
+      "sha256": "e4038844ae131a7835479c3fbddc739892a17e9710b8da13b5cba0cda9f290ef"
+    },
+    "planSourcePinSupersededOnly": true
+  },
+  "review": [
+    {
+      "area": "Bootstrap",
+      "conclusion": "The initial transport interpreter is replaced once through os.execv of the already selected absolute interpreter with -I/-B and the fixed marker. Unexpected arguments or a second non-isolated bootstrap refuse. This is a same-PID replacement, not a child process; no shell or subprocess bridge is introduced."
+    },
+    {
+      "area": "Historical inputs",
+      "conclusion": "The exact published dispatcher and two third-refusal bodies were independently fetched, length/SHA256/Git-SHA1 joined, and compared to the complete embedded strings. The original tool output equals the complete terminal body. The refusal retains the actual memory value 2931937280 and zero-entry fields, not a new current admission."
+    },
+    {
+      "area": "Metadata reads",
+      "conclusion": "Only /proc/meminfo is sampled while waiting. The no-follow, close-on-exec descriptor is closed in finally; the entire read is bounded to 16384 plus one overflow byte. Exactly one decimal MemAvailable kB row and bounded integer value are required. A failed or malformed sample fails the coordinator; it is not skipped."
+    },
+    {
+      "area": "Sample loop",
+      "conclusion": "There are at most 120 samples, the first may be immediate, and later sample starts are scheduled at least five seconds after the preceding start. Each below-floor value resets the consecutive counter. Three consecutive values must be at least 3355443200 bytes. Monotonic checks surround waits and reads, with the same 600-second real-time alarm. No catch-up burst or indefinite readiness loop is present."
+    },
+    {
+      "area": "Ready-to-entry deadline",
+      "conclusion": "Current 322097 keeps the alarm through compilation of the fixed dispatcher as code data, READY formatting/write/flush, and the subsequent explicit deadline check. It then restores the original handler and cancels the timer before the sole handoff. The preserved 1eae source canceled too early; it remains unexecuted history."
+    },
+    {
+      "area": "One-entry interface",
+      "conclusion": "The coordinator has one dispatcher exec outside its readiness catch. A dispatcher refusal, native failure or native success propagates directly and does not restart waiting. The unchanged dispatcher independently repeats source, custody, cache owner, output absence, disk and final memory gates before native entry. READY itself truthfully reports invocationCount zero and only an armed handoff."
+    },
+    {
+      "area": "Output and time accounting",
+      "conclusion": "Progress records are bounded to 4096 bytes, terminal records to 8192 bytes, and coordinator stdout to 65536 bytes with an 8192-byte terminal reserve. These are coordinator byte bounds, not an assertion of native output limits or transport delivery. The current successful handoff path keeps final readiness I/O under its alarm. The original native 2400-second main and 90-second finalization limits remain separate; proposed outer timeout 3160 includes the waiting allowance and margin."
+    },
+    {
+      "area": "Original policy preservation",
+      "conclusion": "The two-splice whole inverse restores 1eae. Dispatcher, both historical raw strings, expected absence list and custody provenance assignments are byte-identical. The source changes no native controller, threshold, source selection, cache growth allowance, custody policy, runtime output path, or Swift23 continuation."
+    }
+  ],
+  "effects": {
+    "githubBlobReads": true,
+    "gitV8StringAndHashChecks": true,
+    "pythonAST": false,
+    "controllerImport": false,
+    "controllerExecution": false,
+    "oracleCalls": false,
+    "compilerCalls": false,
+    "nativeCalls": false,
+    "accountAccess": false,
+    "cacheReadOrWrite": false,
+    "sourceInstallation": false
+  }
+}

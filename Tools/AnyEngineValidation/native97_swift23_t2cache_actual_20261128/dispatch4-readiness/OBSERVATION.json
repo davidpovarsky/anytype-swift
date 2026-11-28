@@ -1,0 +1,79 @@
+{
+  "schema": "pinkha-e-native9-readiness4-observation-v1",
+  "status": "ACTUAL_FAIL_READINESS_BEFORE_DISPATCHER_NO_NATIVE_OR_SWIFT_CREDIT",
+  "parentEvidence": "bca8cd966e2af01d4b98fc08fb44362968663125",
+  "source": {
+    "gitBlob": "32209734499fb814f71b401cc0455656a2dcd309",
+    "bytes": 43972,
+    "sha256": "55c929d50a39415326b1916df3090ad61eb24f90870a3b8586e40c9422de4f99"
+  },
+  "actual": {
+    "jobId": "job_1fd754b0c46c",
+    "startedAt": "2026-11-28T19:44:20.359007+00:00",
+    "finishedAt": "2026-11-28T19:54:15.466415+00:00",
+    "durationSeconds": 595.11,
+    "exitCode": 1,
+    "sampleCount": 120,
+    "minimumMemoryBytes": 2292543488,
+    "maximumMemoryBytes": 3456741376,
+    "lastMemoryBytes": 2758721536,
+    "requiredMemoryBytes": 3355443200,
+    "qualifyingSamples": [
+      {
+        "sample": 22,
+        "memory": 3456741376
+      }
+    ],
+    "maximumConsecutiveQualified": 1,
+    "requiredConsecutive": 3,
+    "dispatcherInvocationCount": 0,
+    "nativeResult": "NOT_ENTERED_BY_COORDINATOR"
+  },
+  "rawEvidence": [
+    {
+      "path": "actual/original-tool.json",
+      "key": "root_e_native9_readiness_actual_tool_raw",
+      "git": "15d7ecef2bbf851bfee6c396a61101ea02ec7823",
+      "bytes": 29870,
+      "sha256": "0a262153dd1c27f507bbc317e8ca9d0848479b9a371fd187994141f809ff6a48"
+    },
+    {
+      "path": "actual/original-stdout.jsonl",
+      "key": "root_e_native9_readiness_actual_stdout",
+      "git": "96966f1fc6efa8b55c0cfefeb72c4b22532386e5",
+      "bytes": 27189,
+      "sha256": "22fa1b2be6af52b54383fe251ad1dbd1bb04a2464acf0642af1b29d1a3021c0c"
+    },
+    {
+      "path": "actual/terminal-extracted.json",
+      "key": "root_e_native9_readiness_actual_terminal",
+      "git": "a7480155b5352dfa1468d720f2e4340515ebea9f",
+      "bytes": 1882,
+      "sha256": "52053f50421fcb9818de96b7b8097ffa4bb4547d31c7f5656591475541aeb8af"
+    }
+  ],
+  "evidenceDerivation": "Original tool text and complete stdout are verbatim. terminal-extracted.json is the final stdout line without the line separator; no re-encoding of original numeric metadata. The summary is derived in memory from all 120 sample rows and joined to the terminal's min/max/last/count fields.",
+  "effects": {
+    "coordinatorReportedChildren": 0,
+    "coordinatorReportedRuntimeBuildOrCacheOutputs": false,
+    "samePIDIsolationBootstrapUsed": true,
+    "scriptRunTemporaryIngressSeparate": true,
+    "noPostHocHostProbe": true,
+    "noRetry": true
+  },
+  "history": {
+    "priorThreeActualRefusalsUnchanged": true,
+    "preservedDraft1Unexecuted": true,
+    "deadlineFindingAndCorrectionRetained": true,
+    "custodyIsStandaloneBytePreservationNotAdmittedCompilerCache": true,
+    "allOriginalNativeAndSwiftGatesUnchanged": true
+  },
+  "limitations": [
+    "This is a bounded readiness refusal, not a native admission or completed test.",
+    "No Native117, Swift23, native64, C16 or Apple result is granted by this observation.",
+    "Source peers and historical plan retain their original source-only wording; this later record adds the actual observation without altering them.",
+    "Only one sample qualified; a maximum above the threshold is not three consecutive admissions.",
+    "Runtime/build-output absence is the coordinator's source-bound zero-entry declaration, not a new independent host census."
+  ],
+  "next": "Continue real activation source and separately scoped component preparation; no automatic readiness or native retry."
+}

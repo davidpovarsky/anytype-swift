@@ -1,0 +1,99 @@
+{
+  "schema": "pinkha-w1-root-native9-readiness-source-peer-v1",
+  "status": "CLEAR_CORRECTED_SOURCE_AND_ONE_BOUNDED_EXECUTION_GRANT",
+  "source": {
+    "gitBlob": "32209734499fb814f71b401cc0455656a2dcd309",
+    "bytes": 43972,
+    "sha256": "55c929d50a39415326b1916df3090ad61eb24f90870a3b8586e40c9422de4f99"
+  },
+  "plan": {
+    "gitBlob": "6eb389a54e958d7e6582ab9126d2a98efa9bdd08",
+    "bytes": 6432,
+    "sha256": "e4038844ae131a7835479c3fbddc739892a17e9710b8da13b5cba0cda9f290ef",
+    "sourcePinSupersededBy": "32209734499fb814f71b401cc0455656a2dcd309"
+  },
+  "wholeSourceRead": true,
+  "wholePlanRead": true,
+  "exactEmbedded": [
+    {
+      "name": "DISPATCHER_RAW",
+      "bytes": 20053,
+      "sha256": "6391b0df64e5d177926fb26fcdb7f444beca864d4de08c0ceaf0b1380c73d01e",
+      "gitBlob": "a9125864fec0f2b49ecef360b2da7ddecbd138cc"
+    },
+    {
+      "name": "THIRD_TERMINAL_RAW",
+      "bytes": 3597,
+      "sha256": "e54f1461f277a5dfcc8fed0b6f55188748f1b89fd35478d279596828829927ff",
+      "gitBlob": "55e479781fdc1bc7d65371d668e2058d230f966c"
+    },
+    {
+      "name": "THIRD_TOOL_RAW",
+      "bytes": 4311,
+      "sha256": "d793fede7e96681273bd708edffab7812f54215a63f859f1a46710c72173d1cd",
+      "gitBlob": "be8c1d6e7cc8e0f51a593e40ce45090494edae66"
+    }
+  ],
+  "dispatcherWholeEqualHeldPriorSource": true,
+  "checks": [
+    "One optional os.execv same-PID isolation bootstrap. The second nonisolated attempt has argv2 and refuses; no subprocess fork or shell interpolation.",
+    "Only standard-library imports and finite embedded-byte checks before readiness. No physical original source/account/cache access in the wait loop.",
+    "Full bounded /proc/meminfo read <=16384 with one overflow probe, exact unique nonnegative bounded MemAvailable kB field.",
+    "At most120 samples, spacing at least5seconds from prior sample start, hard600second real-time alarm and monotonic deadline, no catchup burst.",
+    "Three consecutive samples >=3355443200; any belowfloor resets consecutive count; missing/malformed input fails.",
+    "Existing real-time timer refuses. OriginalSIGALRM handler restored and timer canceled before native handoff; no native limit/handler replaced.",
+    "65536 coordinator stdout cap with8192 terminal reserve; compact one row per actualsample. No filesystem log or runtime/build/cache output.",
+    "Exact a912 dispatcher compiled only after readiness and executed once outside readiness catch. Failure propagates, no target retries.",
+    "READY explicitly records invocationCount0 and gates stillpending. Original dispatcher independently rereads physical source/resources/ownership/outputabsence/disks/finalmemory before originalnative controller.",
+    "Native2400+90 finalization budgets untouched; coordinator600 and proposedouter3160 separate. Actual server3160acceptance stillunobserved."
+  ],
+  "scopeLimits": [
+    "Source review only; no Python parse, bootstrap, readiness sample, dispatcher or native execution by reviewer.",
+    "No measured or asserted memory advantage for script_run versus exec transport.",
+    "Allthree original actual refusals remain failures. Custody/retirement evidence does not itself admit currentmemory or newcompiler cache.",
+    "No Swift23/N64/C16/Apple release or acceptance."
+  ],
+  "originalSourceUnexecuted": {
+    "gitBlob": "1eae03bd0f29fbfbac0e44b1bd443e203c8ee4c9",
+    "bytes": 43891,
+    "sha256": "57abcb9ff693e458a61b798f7672449a6397d349dea4b2b621a4f24f72424b55"
+  },
+  "correction": {
+    "gitBlob": "6f13af24aede4b61ef250363ce82f123e7cfa78b",
+    "bytes": 2614,
+    "sha256": "3f24e5e04837562fec75e8b67b68815fc7c872fe6fba4275d18c9f342ca768fd",
+    "wholeTwoLiteralForwardInverse": true,
+    "finding": "Retain original readiness alarm through final READY emit/flush, recheck deadline, then restore immediately before one unchanged dispatcher entry."
+  },
+  "nPeer": {
+    "status": "CLEAR_FINAL_CORRECTED_SOURCE",
+    "reviewer": "N network/files owner",
+    "message": "Final scoped readiness peer is CLEAR for 32209734499fb814f71b401cc0455656a2dcd309 / 43,972 B / 55c929d50a39415326b1916df3090ad61eb24f90870a3b8586e40c9422de4f99. Independently applied/reversed both exact edits; READY flush remains under alarm and post-flush deadline precedes restoration. All five embedded assignments, including separately fetched a912 and both raw refusal records, are byte-identical. No N parse or execution.",
+    "formalBlobFollows": true
+  },
+  "grant": {
+    "owner": "E cutover agent",
+    "invocations": 1,
+    "tool": "sentinel_script_run",
+    "hostID": "host_299cf75f6b338ecd",
+    "linkID": "link_6b037fa8537081919acb0c7a2cb11e3e",
+    "interpreter": "python3",
+    "filename": "native9_readiness_dispatch4.py",
+    "cwd": "/mnt/development/projects",
+    "args": [],
+    "background": true,
+    "timeout": 3160,
+    "cleanup": true,
+    "notify_telegram": false,
+    "exactContent": {
+      "gitBlob": "32209734499fb814f71b401cc0455656a2dcd309",
+      "bytes": 43972,
+      "sha256": "55c929d50a39415326b1916df3090ad61eb24f90870a3b8586e40c9422de4f99"
+    },
+    "preconditions": "No concurrent compiler or cache writer. Root/C/N confirmed no active Oracle job and remain Git/source-only during readiness/native ownership.",
+    "entryPolicy": "At most one unchanged a912 entry after three readiness samples and fresh original admission. No automatic retry on any transport/readiness/dispatcher/native failure. Keep every original raw result.",
+    "cache": "Exclusive T2 cache ownership for this admitted original native lifecycle only.",
+    "success": "After terminal closure independently recover complete native receipt and per-command/group evidence. Swift23/N64/C16/Apple require their own actual prerequisite admissions."
+  },
+  "rootComparatorDiagnostic": "Initial Root comparator used a different diagnostic-message literal and returnedfalse; corrected comparator consumes the actual retained two literals. No source/execution change."
+}

@@ -1,0 +1,146 @@
+{
+  "schema": "pinkha-e-native9-bounded-readiness-source-plan-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_NOT_EXECUTED_NO_RELEASE",
+  "source": {
+    "bytes": 43891,
+    "sha256": "57abcb9ff693e458a61b798f7672449a6397d349dea4b2b621a4f24f72424b55"
+  },
+  "ingress": {
+    "tool": "sentinel_script_run",
+    "interpreter": "python3",
+    "filename": "native9_readiness_dispatch4.py",
+    "background": true,
+    "timeout": 3160,
+    "notify_telegram": false,
+    "cleanup": true,
+    "args": [],
+    "cwd": "/mnt/development/projects",
+    "bootstrap": "If needed, os.execv(sys.executable, [sys.executable, '-I', '-B', absolute __file__, '--isolated-readiness-once']) replaces the same PID once. A second non-isolated bootstrap attempt or unexpected argv refuses. No shell/base64 or child trampoline is introduced.",
+    "transportTemporaryScript": "Created and cleaned by script_run, separate from runtime/build/cache/evidence outputs.",
+    "argumentSupport": "Tool schema accepts numeric timeout; actual server acceptance of 3160 has not been observed and no launch is requested by this plan.",
+    "overhead": "No transport-overhead or memory improvement is claimed."
+  },
+  "immutableDispatcher": {
+    "gitBlob": "a9125864fec0f2b49ecef360b2da7ddecbd138cc",
+    "bytes": 20053,
+    "sha256": "6391b0df64e5d177926fb26fcdb7f444beca864d4de08c0ceaf0b1380c73d01e",
+    "wholeEmbeddedBytesExact": true,
+    "behaviorChanged": false,
+    "oldNativeController": {
+      "gitBlob": "236ebbcef32c07b5a81c4d19265dd768c228080a",
+      "bytes": 184363,
+      "sha256": "f4e0c02dbba932e6e1f48eb64318546ab6dcf47c590b7f2cf04b96ee1a938cc3"
+    },
+    "sourcePublication": "8a05d0495fdbf9c928139b2fe25702a871999da9",
+    "sameProcessEntry": true,
+    "compiledOnlyAfterReadiness": true,
+    "oneExecOutsideReadinessCatch": true,
+    "noLoopOrCatchAroundDispatcher": true,
+    "finalDispatcherSampleRetained": true
+  },
+  "historicalBindings": {
+    "thirdTerminal": {
+      "gitBlob": "55e479781fdc1bc7d65371d668e2058d230f966c",
+      "bytes": 3597,
+      "sha256": "e54f1461f277a5dfcc8fed0b6f55188748f1b89fd35478d279596828829927ff"
+    },
+    "thirdTool": {
+      "gitBlob": "be8c1d6e7cc8e0f51a593e40ce45090494edae66",
+      "bytes": 4311,
+      "sha256": "d793fede7e96681273bd708edffab7812f54215a63f859f1a46710c72173d1cd"
+    },
+    "rawStringsEmbeddedVerbatim": true,
+    "toolToTerminalExactJoin": true,
+    "allThreePriorFailuresPreserved": true,
+    "priorPublication": "bca8cd966e2af01d4b98fc08fb44362968663125",
+    "resourceEvidenceCommit": "0f15d072ca95aa191932fd3d0d43863a5f13a4f2",
+    "resources": [
+      {
+        "kind": "custody",
+        "path": "/mnt/development/projects/evidence/pinkha-w1-generated-ram-custody-20261128-attempt2/CUSTODY.json",
+        "bytes": 4038483,
+        "sha256": "175a9df7229080d73826061235ad72ae737f812c768ad16eed179f508d05dcd1",
+        "owner": [
+          2064,
+          964791,
+          16832,
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "retirement",
+        "path": "/mnt/development/projects/evidence/pinkha-w1-generated-ram-retirement-20261128-attempt1/result.json",
+        "bytes": 1463248,
+        "sha256": "8c6d04df0d32e76b867dc6d7272352079cd4f285d0904cebdc7d0b7c0fe2eaa9",
+        "owner": [
+          2064,
+          970400,
+          16832,
+          0,
+          0
+        ]
+      }
+    ],
+    "currentResourceChecks": "Only the unchanged dispatcher reads and re-admits current physical source/custody/retirement/cache and absence gates after waiting. The coordinator validates historical raw provenance before waiting and does not treat it as current admission."
+  },
+  "readiness": {
+    "procPath": "/proc/meminfo",
+    "singleReadLimit": 16384,
+    "probeOverflowByte": 1,
+    "noFollow": true,
+    "originalMemoryFloorBytes": 3221225472,
+    "additionalReserveBytes": 134217728,
+    "requiredBytes": 3355443200,
+    "intervalSeconds": 5,
+    "maximumSamples": 120,
+    "maximumWaitingSeconds": 600,
+    "consecutiveRequired": 3,
+    "consecutiveResetOnAnyBelowFloor": true,
+    "missingMalformedReadFails": true,
+    "sampledNotGuaranteedFuture": true,
+    "hardWaitingAlarm": "One real-time alarm applies only during readiness. Refuse an existing timer; restore original alarm handler and cancel timer before handoff. No resource limit or signal handler is installed into native.",
+    "noCatchUpBursts": true,
+    "successMeaning": "A READY record arms one entry but reports invocationCount=0 before handoff. Only subsequent actual unchanged dispatcher/native output can establish entry/outcome.",
+    "exhaustion": "Structured FAIL, exit1, zero dispatcher invocations; no loop/retry/output."
+  },
+  "diagnostics": {
+    "stdoutLimitBytes": 65536,
+    "terminalReserveBytes": 8192,
+    "progressRecordCapBytes": 4096,
+    "terminalRecordCapBytes": 8192,
+    "oneCompactRowPerActualSample": true,
+    "noDiskLog": true,
+    "waitingTerminalIncludesMinMaxLastCountAndConsecutive": true,
+    "nativeOutputPolicyUnchanged": true
+  },
+  "budgets": {
+    "coordinatorWaitingSeconds": 600,
+    "nativeControllerSeconds": 2400,
+    "nativeFinalizationSeconds": 90,
+    "outerProposedSeconds": 3160,
+    "noNativeBudgetConsumedByWaiting": true,
+    "allOriginalNativeCapsAndFloorsUnchanged": true
+  },
+  "effects": {
+    "childrenCreatedByCoordinator": 0,
+    "bootstrapSamePID": true,
+    "runtimeBuildCacheOutputCreatedByCoordinator": false,
+    "cacheReadOrMutationDuringWaiting": false,
+    "accountOrNativeDuringWaiting": false,
+    "sourceImportsBeforeAdmission": "Only standard-library coordinator modules; no dispatcher execution, native import or compiler during waiting.",
+    "historicalArtifactMutation": false
+  },
+  "outcomeRules": {
+    "dispatcherRefusal": "Propagates directly. One invocation consumed; do not restart readiness or dispatcher.",
+    "nativeFailure": "Original exact source owns closure. No retry.",
+    "nativePass": "Must independently read/qualify complete actual Native117 receipt before any conditional Swift23 continuation.",
+    "swift23": "Still NOT_RUN and conditional; no coordinator code invokes it.",
+    "native64CacheApple": "No release."
+  },
+  "review": {
+    "Root": "Whole source/policy review required before a distinct execution grant.",
+    "N": "Scoped waiting/one-entry/same-PID/alarm/diagnostic interface peer requested.",
+    "syntax": "No Python parse/import/exec has occurred for this candidate."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "pinkha-e-native9-readiness-ready-deadline-correction-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_NOT_EXECUTED_NO_RELEASE",
+  "before": {
+    "gitBlob": "1eae03bd0f29fbfbac0e44b1bd443e203c8ee4c9",
+    "bytes": 43891,
+    "sha256": "57abcb9ff693e458a61b798f7672449a6397d349dea4b2b621a4f24f72424b55"
+  },
+  "after": {
+    "bytes": 43972,
+    "sha256": "55c929d50a39415326b1916df3090ad61eb24f90870a3b8586e40c9422de4f99"
+  },
+  "finding": {
+    "reviewer": "N, accepted Root",
+    "description": "The prior source restored/cancelled its waiting alarm before READY output. A blocked READY flush could hand off after the waiting budget without a final deadline check.",
+    "priorExecuted": false
+  },
+  "correction": "Keep the original 600-second waiting alarm through READY emit/flush; check monotonic deadline afterward, then cancel/restore at the immediate handoff boundary. A delayed emit may leave an armed READY record, but any failure still reports no dispatcher invocation and exits; only subsequent a912 output establishes entry.",
+  "literalEdits": [
+    {
+      "old": "    restore_alarm()\n    report[\"status\"] = \"READINESS_SATISFIED_DISPATCHER_RESULT_PENDING\"",
+      "new": "    report[\"status\"] = \"READINESS_SATISFIED_DISPATCHER_RESULT_PENDING\""
+    },
+    {
+      "old": "    emit(report, terminal=True)\nexcept BaseException as error:",
+      "new": "    emit(report, terminal=True)\n    require(time.monotonic() < deadline, \"readiness deadline after READY flush\")\n    restore_alarm()\nexcept BaseException as error:"
+    }
+  ],
+  "fullForwardInverse": true,
+  "embeddedDispatcherExact": {
+    "gitBlob": "a9125864fec0f2b49ecef360b2da7ddecbd138cc",
+    "bytes": 20053,
+    "sha256": "6391b0df64e5d177926fb26fcdb7f444beca864d4de08c0ceaf0b1380c73d01e"
+  },
+  "unchanged": [
+    "same-PID -I/-B bootstrap",
+    "all embedded actual raw records and hash/zero-effect/provenance joins",
+    "5-second spacing, 120 samples, three consecutive 3355443200-byte observations",
+    "all own record/output byte limits",
+    "original a912 dispatcher body and final resource admission",
+    "one dispatcher exec outside readiness catch",
+    "original native source/caps/2400+90 and outer3160 proposal"
+  ],
+  "planBasis": {
+    "gitBlob": "6eb389a54e958d7e6582ab9126d2a98efa9bdd08",
+    "bytes": 6432,
+    "sha256": "e4038844ae131a7835479c3fbddc739892a17e9710b8da13b5cba0cda9f290ef",
+    "sourcePinSupersededOnly": true
+  },
+  "boundary": "No runtime has run. The earlier source and plan remain immutable history; exact after source plus this correction proof are the current review tuple."
+}
