@@ -1,0 +1,273 @@
+{
+  "schema": "pinkha-e-explicit-t2-cache-location-successor-source-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_NOT_INSTALLED_NOT_EXECUTED",
+  "reason": "The exact prior E cache path is positively absent. Select the existing independently identified T2 shared mutable Go cache as a new origin, without inventing relocation lineage or changing source, test selection, resource gates, or historical acceptance.",
+  "cacheOrigin": {
+    "schema": "pinkha-e-explicit-shared-go-cache-origin-v1",
+    "path": "/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127",
+    "physicalOwner": [
+      2064,
+      168240,
+      16832,
+      0,
+      0
+    ],
+    "previousConfiguredPath": "/mnt/development/projects/evidence/page154-final-validation-20261125/heart-cutover-native-store/attempt1/cache",
+    "priorMetadataCachePath": "/mnt/development/projects/evidence/page154-final-validation-20261125/heart-cutover-native-store/attempt1/cache",
+    "previousPathAbsenceObservation": {
+      "gitBlob": "15ab179afda32ee058c3d73475555522dc2a6396",
+      "bytes": 21504,
+      "sha256": "f1f910b691ad15fd844fa8b76962aa3c9f1d87c8e5af121d33e61c7cac5bae58"
+    },
+    "previousCachePathCreatedByThisController": false,
+    "oldCacheRelocationClaim": false,
+    "sharedMutableCache": true,
+    "freshAllocationBaselineRequired": true,
+    "wholeCacheContentQualification": false,
+    "cacheHitAssumed": false
+  },
+  "ownershipCoordination": {
+    "rootOwner": "W1 root",
+    "nativeAndSwiftExecutionOwner": "W1 E",
+    "networkOwnerReportedNoActiveCacheConsumer": true,
+    "rootNoActiveCompiler": true,
+    "network64ReleaseRemainsDependentOnActualNative117AndSwift23": true,
+    "previousComponentCacheReadsTerminal": true,
+    "wholeCacheContentQualification": false
+  },
+  "physicalObservation": {
+    "job": "job_6dfc50124d55487ca90dfc19cebab5da",
+    "rawBytes": 1717,
+    "sha256": "fee3ba18908319c7b0800791cab695c3f07cf6c57a21a56c9ffbd472056b980b",
+    "observedUTC": "2026-11-28T18:26:52Z",
+    "freeRootBytes": 3854450688,
+    "freeDevelopmentBytes": 8534429696,
+    "memAvailableBytes": 3132334080,
+    "minimumNativeMemoryBytes": 3221225472,
+    "nativeAdmissionGranted": false,
+    "allSixFreshNamespacesAbsent": true
+  },
+  "successors": [
+    {
+      "name": "native97",
+      "predecessor": {
+        "gitBlob": "c5b1e220755177a283012b16753eb27c41765f41",
+        "bytes": 182019,
+        "sha256": "deb9a931e5dc8548d01faa599e0e7094ccf47492cea463efc6fc191bf208de78"
+      },
+      "successor": {
+        "path": "/mnt/development/projects/evidence/pinkha-e-native97-t2cache-preparation-20261128-attempt1/qualify_native97.py",
+        "gitBlob": "236ebbcef32c07b5a81c4d19265dd768c228080a",
+        "bytes": 184363,
+        "sha256": "f4e0c02dbba932e6e1f48eb64318546ab6dcf47c590b7f2cf04b96ee1a938cc3"
+      },
+      "edits": [
+        {
+          "label": "explicit-new-cache-origin-doc",
+          "before": "No old accepted core40/RPC5/E17 suites or retained external accounts are used.\n",
+          "after": "No old accepted core40/RPC5/E17 suites or retained external accounts are used.\nThis successor selects the existing physical T2 shared cache as a new origin;\nit does not restore the absent historical E cache or claim a cache hit.\n"
+        },
+        {
+          "label": "new-cache-path-and-explicit-origin-constants",
+          "before": "CACHE = Path('/mnt/development/projects/evidence/page154-final-validation-20261125/heart-cutover-native-store/attempt1/cache')\n",
+          "after": "HISTORICAL_CACHE = Path('/mnt/development/projects/evidence/page154-final-validation-20261125/heart-cutover-native-store/attempt1/cache')\nCACHE = Path('/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127')\nCACHE_IDENTITY = (2064, 168240, 16832, 0, 0)\nCACHE_ORIGIN = {\n    \"schema\": \"pinkha-e-explicit-shared-go-cache-origin-v1\",\n    \"path\": \"/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127\",\n    \"physicalOwner\": [\n        2064,\n        168240,\n        16832,\n        0,\n        0\n    ],\n    \"previousConfiguredPath\": \"/mnt/development/projects/evidence/page154-final-validation-20261125/heart-cutover-native-store/attempt1/cache\",\n    \"priorMetadataCachePath\": \"/mnt/development/projects/evidence/page154-final-validation-20261125/heart-cutover-native-store/attempt1/cache\",\n    \"previousPathAbsenceObservation\": {\n        \"gitBlob\": \"15ab179afda32ee058c3d73475555522dc2a6396\",\n        \"bytes\": 21504,\n        \"sha256\": \"f1f910b691ad15fd844fa8b76962aa3c9f1d87c8e5af121d33e61c7cac5bae58\"\n    },\n    \"previousCachePathCreatedByThisController\": False,\n    \"oldCacheRelocationClaim\": False,\n    \"sharedMutableCache\": True,\n    \"freshAllocationBaselineRequired\": True,\n    \"wholeCacheContentQualification\": False,\n    \"cacheHitAssumed\": False\n}\n"
+        },
+        {
+          "label": "strict-current-cache-owner",
+          "before": "\n\ndef row(path):\n",
+          "after": "\n\ndef current_cache_owner():\n    info = physical(CACHE, True)\n    identity = (info.st_dev, info.st_ino, info.st_mode, info.st_uid, info.st_gid)\n    require(identity == CACHE_IDENTITY, 'exact independently selected physical T2 cache owner')\n    return list(identity)\n\n\ndef row(path):\n"
+        },
+        {
+          "label": "fresh-native-output9",
+          "before": "require(args.root == PARENT/'runtime-attempt8', 'one exact exclusive retained20 continuation output')",
+          "after": "require(args.root == PARENT/'runtime-attempt9', 'one exact exclusive retained20 continuation with the new T2 cache origin')"
+        },
+        {
+          "label": "cache-owner-checked-at-every-resource-observation",
+          "before": "    def observe(final=False):\n        nonlocal shared_cache_sample, shared_cache_sample_at\n",
+          "after": "    def observe(final=False):\n        nonlocal shared_cache_sample, shared_cache_sample_at\n        current_cache_owner()\n"
+        },
+        {
+          "label": "cache-origin-admitted-before-output",
+          "before": "    try:\n        keep(Path(__file__))\n",
+          "after": "    try:\n        keep(Path(__file__))\n        require(current_cache_owner() == CACHE_ORIGIN['physicalOwner'], 'new cache origin before output creation')\n        result['buildCacheOrigin'] = dict(CACHE_ORIGIN)\n"
+        },
+        {
+          "label": "fresh-baseline-on-explicit-origin",
+          "before": "        physical(CACHE, True)\n        cache_before = allocated(CACHE, transient=False)\n",
+          "after": "        require(current_cache_owner() == result['buildCacheOrigin']['physicalOwner'], 'same cache owner before fresh allocation baseline')\n        cache_before = allocated(CACHE, transient=False)\n"
+        },
+        {
+          "label": "current-environment-explicit-cache-override",
+          "before": "        location_changes = {'GOTMPDIR': str(build/'temporary'), 'TMPDIR': str(build/'temporary'),\n",
+          "after": "        location_changes = {'GOCACHE': str(CACHE), 'GOTMPDIR': str(build/'temporary'), 'TMPDIR': str(build/'temporary'),\n"
+        },
+        {
+          "label": "environment-claim-exact-scope",
+          "before": "'identical original environment except three output paths and two qualified source-copy locators'",
+          "after": "'identical original environment except the declared new cache origin, three output paths and two qualified source-copy locators'"
+        },
+        {
+          "label": "preserve-actual-historical-cache-metadata",
+          "before": "                observed['GOCACHE'] == str(CACHE) and observed['GOMODCACHE'] == '/root/go/pkg/mod' and\n",
+          "after": "                observed['GOCACHE'] == str(HISTORICAL_CACHE) and observed['GOMODCACHE'] == '/root/go/pkg/mod' and\n"
+        },
+        {
+          "label": "fifth-overlay-exact-cache-override",
+          "before": "dict(fifth['overlayBuildEnvironment'], GOTMPDIR=str(build/'temporary'),",
+          "after": "dict(fifth['overlayBuildEnvironment'], GOCACHE=str(CACHE), GOTMPDIR=str(build/'temporary'),"
+        },
+        {
+          "label": "sixth-overlay-exact-cache-override",
+          "before": "dict(sixth['overlayBuildEnvironment'], GOTMPDIR=str(build/'temporary'),",
+          "after": "dict(sixth['overlayBuildEnvironment'], GOCACHE=str(CACHE), GOTMPDIR=str(build/'temporary'),"
+        },
+        {
+          "label": "fifth-environment-claim",
+          "before": "'same source2 build locators and verified original tools except new owned output paths'",
+          "after": "'same source2 build locators and verified original tools except the declared cache origin and new owned output paths'"
+        },
+        {
+          "label": "sixth-environment-claim",
+          "before": "'actual retained graph toolchain/environment equivalent apart from new owned outputs'",
+          "after": "'actual retained graph toolchain/environment equivalent apart from the declared cache origin and new owned outputs'"
+        },
+        {
+          "label": "seventh-overlay-exact-cache-override",
+          "before": "        require(recorded_build_environment == dict(seventh['overlayBuildEnvironment'],\n                GOTMPDIR=str(build/'temporary'), TMPDIR=str(build/'temporary'),\n",
+          "after": "        require(recorded_build_environment == dict(seventh['overlayBuildEnvironment'],\n                GOCACHE=str(CACHE), GOTMPDIR=str(build/'temporary'), TMPDIR=str(build/'temporary'),\n"
+        },
+        {
+          "label": "seventh-environment-claim",
+          "before": "'exact original anystorage build environment apart from declared new owned output roots'",
+          "after": "'exact original anystorage build environment apart from the declared cache origin and new owned output roots'"
+        },
+        {
+          "label": "final-cache-owner-positive-check",
+          "before": "            result['allRecordedInputsUnchanged'] = True\n",
+          "after": "            result['allRecordedInputsUnchanged'] = True\n            if 'buildCacheOrigin' in result:\n                require(current_cache_owner() == result['buildCacheOrigin']['physicalOwner'], 'same selected cache owner at final verification')\n                result['buildCacheOwnerUnchanged'] = True\n"
+        }
+      ],
+      "wholeInverseEqual": true
+    },
+    {
+      "name": "swift23",
+      "predecessor": {
+        "gitBlob": "931c8383dc409e33cda36e3251c6ce1abc06cb1e",
+        "bytes": 107878,
+        "sha256": "37c35db62539362c5043d89afbcbdd473b2c231570a80aa4c8ba5b144ca4df8a"
+      },
+      "successor": {
+        "path": "/mnt/development/projects/evidence/pinkha-e-swift23-native97-t2cache-preparation-20261128-attempt1/qualify_swift23.py",
+        "gitBlob": "c836734d6126c2414aa081b644899ddfcb5db7d6",
+        "bytes": 108780,
+        "sha256": "6e3a2d2c55cf3476c594401e2591a5ed0022e6c523d72e73da1fe644eab22d31"
+      },
+      "edits": [
+        {
+          "label": "swift-cache-successor-doc",
+          "before": "and original E5/17 remains a separate acceptance. No Apple/native account runs.\n",
+          "after": "and original E5/17 remains a separate acceptance. No Apple/native account runs.\nThis successor consumes only the explicit T2-cache Native97 producer and its\nfresh runtime9 receipt; historical E-cache observations remain unchanged.\n"
+        },
+        {
+          "label": "exact-native-successor-source-pin",
+          "before": "NATIVE_QUALIFIER_SHA = 'deb9a931e5dc8548d01faa599e0e7094ccf47492cea463efc6fc191bf208de78'",
+          "after": "NATIVE_QUALIFIER_SHA = 'f4e0c02dbba932e6e1f48eb64318546ab6dcf47c590b7f2cf04b96ee1a938cc3'"
+        },
+        {
+          "label": "exact-native-successor-source-location",
+          "before": "NATIVE_CONTINUATION = Path('/mnt/development/projects/evidence/pinkha-e-native97-continuation-preparation-20261128-attempt1/qualify_native97.py')",
+          "after": "NATIVE_CONTINUATION = Path('/mnt/development/projects/evidence/pinkha-e-native97-t2cache-preparation-20261128-attempt1/qualify_native97.py')"
+        },
+        {
+          "label": "fresh-swift-output2",
+          "before": "    require(args.root.parent == PARENT and re.fullmatch(r'swift-attempt[1-9][0-9]{0,2}', args.root.name),\n            'exclusive fixed Swift qualification output')",
+          "after": "    require(args.root == PARENT/'swift-attempt2',\n            'exclusive fixed Swift qualification output for the explicit new native cache origin')"
+        },
+        {
+          "label": "fresh-native-receipt9",
+          "before": "require(args.native_receipt == PARENT/'runtime-attempt8/receipt.json' and",
+          "after": "require(args.native_receipt == PARENT/'runtime-attempt9/receipt.json' and"
+        },
+        {
+          "label": "verify-native-cache-origin-without-rewriting-historical-metadata",
+          "before": "                'exact source-reviewed Native117 producer')\n",
+          "after": "                'exact source-reviewed Native117 producer')\n        require(native['buildCacheOrigin'] == native_proof.CACHE_ORIGIN and\n                native['buildCacheOwnerUnchanged'] is True and\n                native['buildCacheOrigin']['physicalOwner'] == list(native_proof.CACHE_IDENTITY) and\n                native['environment']['GOCACHE'] == str(native_proof.CACHE) and\n                native['goToolchain']['actualEnvironment']['GOCACHE'] == str(native_proof.HISTORICAL_CACHE),\n                'actual native run uses the explicit new cache origin and preserves the separate historical metadata')\n        result['nativeBuildCacheOrigin'] = native['buildCacheOrigin']\n"
+        },
+        {
+          "label": "first-exact-native-build9",
+          "before": "continuation_build_root = Path('/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt8-20261127')",
+          "after": "continuation_build_root = Path('/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt9-20261127')"
+        },
+        {
+          "label": "verify-seventh-new-cache-override",
+          "before": "        require(native['buildRoot'] == str(continuation_build_root) and\n                native['overlayBuildEnvironment'] == dict(seventh_native['overlayBuildEnvironment'],\n",
+          "after": "        require(native['buildRoot'] == str(continuation_build_root) and\n                native['overlayBuildEnvironment'] == dict(seventh_native['overlayBuildEnvironment'],\n                    GOCACHE=str(native_proof.CACHE),\n"
+        },
+        {
+          "label": "seventh-swift-environment-claim",
+          "before": "'only declared new owned output roots differ in the effective compiler environment'",
+          "after": "'only the declared cache origin and new owned output roots differ in the effective compiler environment'"
+        },
+        {
+          "label": "second-exact-native-build9",
+          "before": "native_build = Path('/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt8-20261127')",
+          "after": "native_build = Path('/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt9-20261127')"
+        },
+        {
+          "label": "verify-fifth-new-cache-override",
+          "before": "        require(native['buildRoot'] == str(native_build) and\n                native['overlayBuildEnvironment'] == dict(fifth_native['overlayBuildEnvironment'],\n",
+          "after": "        require(native['buildRoot'] == str(native_build) and\n                native['overlayBuildEnvironment'] == dict(fifth_native['overlayBuildEnvironment'],\n                    GOCACHE=str(native_proof.CACHE),\n"
+        },
+        {
+          "label": "fifth-swift-environment-claim",
+          "before": "'only the three owned native output paths differ in the selected Go build environment'",
+          "after": "'only the declared cache origin and three owned native output paths differ in the selected Go build environment'"
+        }
+      ],
+      "wholeInverseEqual": true
+    }
+  ],
+  "freshNamespaces": {
+    "nativePrep": "/mnt/development/projects/evidence/pinkha-e-native97-t2cache-preparation-20261128-attempt1",
+    "swiftPrep": "/mnt/development/projects/evidence/pinkha-e-swift23-native97-t2cache-preparation-20261128-attempt1",
+    "nativeRoot": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/runtime-attempt9",
+    "swiftRoot": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/swift-attempt2",
+    "cache": "/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127"
+  },
+  "unchangedNativePolicy": {
+    "newEvents": 97,
+    "retainedAnystorage": 16,
+    "retainedTorahops": 4,
+    "commands": 16,
+    "rootAdmissionStrictlyGreaterThan": 2281701376,
+    "developmentAdmissionStrictlyGreaterThan": 1577058304,
+    "rootLiveFloor": 2147483648,
+    "developmentLiveFloor": 536870912,
+    "initialMemoryMinimum": 3221225472,
+    "buildCapStrictlyLessThan": 838860800,
+    "evidenceCapStrictlyLessThan": 134217728,
+    "sharedCacheFreshGrowthCapStrictlyLessThan": 67108864,
+    "controllerSeconds": 2400,
+    "finalVerificationSeconds": 90
+  },
+  "unchangedSwiftPolicy": {
+    "methods": 23,
+    "rootAdmissionStrictlyGreaterThan": 2281701376,
+    "developmentAdmissionStrictlyGreaterThan": 1006632960,
+    "buildCapStrictlyLessThan": 402653184,
+    "evidenceCapStrictlyLessThan": 67108864,
+    "commandSeconds": 900,
+    "controllerSeconds": 1200,
+    "finalVerificationSeconds": 90
+  },
+  "historicalFacts": {
+    "allSevenFailedAttemptsPreserved": true,
+    "oldCacheAbsentObservationPreserved": true,
+    "oldRuntime8AndSwift1Untouched": true,
+    "originalToolchainMetadataNotRewritten": true,
+    "newCacheIsNotHistoricalCache": true,
+    "cacheHitsOrSufficiencyAssumed": false
+  },
+  "acceptance": false
+}
