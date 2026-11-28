@@ -1,0 +1,303 @@
+{
+  "schema": "pinkha-e-structural-legacy-boundary-source-closure-v1",
+  "status": "SOURCE_FINDING_NO_ENFORCEABLE_LEGACY_DENIAL_IDENTIFIED_IN_REVIEWED_SEAMS",
+  "scope": "Finite public source-only continuation; no compiler/native/account/cache/project mutation and no native capability granted.",
+  "repository": "davidpovarsky/anytype-swift",
+  "baseline": {
+    "gitBlob": "1bb7c086f3d28a8e7c2aedee26656a2ba40b71b3",
+    "bytes": 369957,
+    "sha256": "3552d6f65350c1eba2e9763c7f9a9daa64ada0335f64020ad585fff4a0e286e4"
+  },
+  "currentProduction": {
+    "gitBlob": "4387f42b1e4787bc7683c8cfc6e4892dac87ec30",
+    "bytes": 372320,
+    "sha256": "437ded56616ae2c342076aaad30e8bf56c0a6d5e2033a9146de1676985027c66"
+  },
+  "originalWitness": {
+    "gitBlob": "2a72aacd15c1c2d47320d539404854aee1c930ec",
+    "bytes": 409477,
+    "sha256": "863e844f82cd2d5f02396b8f9d69acb6aafe0f64e8ae4f34c5c3029ace2a40c0"
+  },
+  "priorScopedNReview": {
+    "gitBlob": "71db51704aa3cc4dfaaf2366198e215b7806bbfc",
+    "bytes": 12427,
+    "sha256": "83ba9fd08d6d277ecbc91fd2a478bac62232b47f25e6df86e31eb6684f5991b1"
+  },
+  "physicalSourceRoot": "/mnt/development/projects/evidence/pinkha-w1-fresh-files-open-20261127/attempt7/source",
+  "sourceBodies": [
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/spaceimpl/query.go",
+      "gitBlob": "fa28812ab5d78d4eb0066ad93062ada3285bea38",
+      "bytes": 29095,
+      "sha256": "c00bc0341f41f99f4bb6ae548c135676ef994c1ba342af76b7022547a4fbecc0",
+      "mode": 384
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/space/query.go",
+      "gitBlob": "46b1f3b9cc281b4b1fc87606bd81e5d9ab0a3a8b",
+      "bytes": 6774,
+      "sha256": "141d6f38254f231ea07cdc0135c7bacf8a38fbf8e6b6deeb8d4b896a1a1dd6d5",
+      "mode": 384
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/types/modules.go",
+      "gitBlob": "75f6b84cc70ba6c3180ca4f1b6f7fd530619c719",
+      "bytes": 4344,
+      "sha256": "4042e01d4419b52a1b6e562c681dcc4eea796d26bee81336b1c9a52f78c727b6",
+      "mode": 384
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/types/registry.go",
+      "gitBlob": "cc9887269d300a1f848e337570cd58cd6d11999a",
+      "bytes": 2302,
+      "sha256": "32cc007149b03f3552e09288d27029ec1a4e1905a95e50f5a84a0bc394140e5b",
+      "mode": 384
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/schema/dataset.go",
+      "gitBlob": "de4368e26482b238278b83cd0c624e599d00ea23",
+      "bytes": 17370,
+      "sha256": "b465bd938ed06a556ccd50d039fc59626d21c1291e4681781be03a8d791e8f1b",
+      "mode": 384
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/spaceobjects/native_part_policy.go",
+      "gitBlob": "7734a062d004aaeae821c0da0f1e7b0aa9f4e764",
+      "bytes": 1447,
+      "sha256": "c6f8bb9654a911ed5d70cc7ade01d9082d03e3d92e52dced5bbb9e28a73b121f",
+      "mode": 384
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/spaceobjects/native_definition_policy.go",
+      "gitBlob": "557203df5fb2aa431fb11cc158281e13097b3328",
+      "bytes": 3033,
+      "sha256": "fb5e3b50d9ecd7286d1f91e590cd5da6446e2ae25d8363fca0b5143efed6af7c",
+      "mode": 384
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/spaceobjects/store.go",
+      "gitBlob": "c33f86ba18a47e1fe9c5cdacbca55ee93c039497",
+      "bytes": 141449,
+      "sha256": "8a05a490df571b13f1159ce6fd80b1329eb188cd7ebb94c3ae27cecdd6537c17",
+      "mode": 384
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/spaceobjects/readmaterialize.go",
+      "gitBlob": "16a5d69e519be5e6fd7ca6c5862077f6de4cdf17",
+      "bytes": 8302,
+      "sha256": "1318e099881b3ad6579f85907b698ce863b944e3441e33f67c1e707ee5ebdefc",
+      "mode": 384
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/spaceobjects/native_definitions.go",
+      "gitBlob": "ffcb716ad592d7e2b8a8c92b9cdb7903e24f0d4d",
+      "bytes": 9910,
+      "sha256": "2e74ff9361d1b93103f0794582959183014c02e791ed5debd7620ecb5fa72a8a",
+      "mode": 384
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/spaceobjects/localguard.go",
+      "gitBlob": "11e17d6d97c4e12b1193c5aa070024bf97a4b558",
+      "bytes": 11556,
+      "sha256": "e4f1baad8fb823264059add3e62f5b1147c4c43c17b9adbdd8aab29afe403d1a",
+      "mode": 384
+    }
+  ],
+  "sourceTotal": {
+    "files": 11,
+    "bytes": 235582,
+    "allModes": 384,
+    "allRowsByteAndModeEqualBetweenBaseAndCurrent": true
+  },
+  "observations": [
+    {
+      "scope": "read9",
+      "observer": {
+        "gitBlob": "acc2097b37ef308fb8c4735e9192ec24e37dcae4",
+        "bytes": 4309,
+        "sha256": "5af99aac0cff3d668b6f7c1ddedcd56f4cc367d8108941954e14457f04ca573e"
+      },
+      "verbatimRaw": {
+        "gitBlob": "82a32f4cf257f68357f4c4ecbc0e395ea55b9e58",
+        "bytes": 65909,
+        "sha256": "d867814bb50f4ac8454e0440a5fff1e9602e76ab7f531a08194dd84e884e2085"
+      },
+      "status": "PASS_PINNED_PUBLIC_SOURCE_READ_ONLY"
+    },
+    {
+      "scope": "read10",
+      "observer": {
+        "gitBlob": "d2e1579cc8f2321113f67712f2a1fe0794cb412c",
+        "bytes": 3866,
+        "sha256": "120885b5fa313b27d474a0607f7f6beee174463c89de0618f436f58ff90dcef5"
+      },
+      "verbatimRaw": {
+        "gitBlob": "4ab601864bbd29497822b76c5e68e70f9408e3c0",
+        "bytes": 5955,
+        "sha256": "e0f7aeaf5ed4905bea1d0bc7734021de876c7778a82a0500c34194861c97b4f1"
+      },
+      "status": "PASS_PINNED_PUBLIC_SOURCE_READ_ONLY"
+    },
+    {
+      "scope": "read12",
+      "observer": {
+        "gitBlob": "8285eaa19258afd0842230f43c168b44b864908e",
+        "bytes": 3680,
+        "sha256": "4fcb54165c7508092c358be878b6efaa09138f925dce88898caf895b1ffe854c"
+      },
+      "verbatimRaw": {
+        "gitBlob": "8e25bdceb9fed1718af88113492cd0d877bcedff",
+        "bytes": 9768,
+        "sha256": "5b66870e2efcb576150004f57f7bfe55dc5df03a4564b2d62c2a9ab8889e24a1"
+      },
+      "status": "PASS_PINNED_PUBLIC_SOURCE_READ_ONLY"
+    },
+    {
+      "scope": "read13",
+      "observer": {
+        "gitBlob": "c1487733391985df2ce2fb69aaacdccb66d4a530",
+        "bytes": 3675,
+        "sha256": "6d34da64be01e7dd1a5f04ddbd87bf03e100ad12b49375a3c0b68d60bf929ab9"
+      },
+      "verbatimRaw": {
+        "gitBlob": "952e3ef74bfceba34f4dbc58f493954659de5d54",
+        "bytes": 11727,
+        "sha256": "f6fe51d2e66ebf02af78c17f2fd10177b8759b39ad8a0734c650dcb6dd13ddc6"
+      },
+      "status": "PASS_PINNED_PUBLIC_SOURCE_READ_ONLY"
+    },
+    {
+      "scope": "read14",
+      "observer": {
+        "gitBlob": "b5765398ae78864329f2f19a044de034192ddfb6",
+        "bytes": 3667,
+        "sha256": "cd97a53ed0bd0b7f736d5991d2309c97ded85452af87153bc8c6040505119214"
+      },
+      "verbatimRaw": {
+        "gitBlob": "eb83cc516c79461f33cd7488b03c51c59f577210",
+        "bytes": 13285,
+        "sha256": "bfcd567998309abac25900652ce77923e9aa9a6897a24b1be1608c1035bb2ada"
+      },
+      "status": "PASS_PINNED_PUBLIC_SOURCE_READ_ONLY"
+    }
+  ],
+  "storeBodyRecovery": {
+    "initialObserver": {
+      "gitBlob": "34bdf68cf1119ba8121054dadee18e57760035f3",
+      "bytes": 3660,
+      "sha256": "362560ddd1454c91814d0b9a419e8edb7043d7f1d26cc81b6fe5b098464a3fea"
+    },
+    "preservedTruncatedRaw": {
+      "gitBlob": "41973b97e19efaa8d40b73e6838e940859314e06",
+      "bytes": 116952,
+      "sha256": "1eb08e74de212984351839f8a7daa6213ecc8c5a05f82d20eb2f8f61a88a1097"
+    },
+    "initialTransportClaim": "Child exited zero but the tool response was truncated; this response alone did not supply complete source and was retained as a transport failure.",
+    "recovery": [
+      {
+        "observer": {
+          "gitBlob": "b5ded98bd6916302c318064e766d526161c38122",
+          "bytes": 4015,
+          "sha256": "38409293cfea7632fa6e139f070f22b6bb6a3ec6ed6d134b98818b12bad5a5f8"
+        },
+        "verbatimRaw": {
+          "gitBlob": "939942aa8013e3cf447c5c493ed5830e42b3c6cb",
+          "bytes": 75579,
+          "sha256": "8056eecae620a2c35dd983bcd993617feecde1a7a4070aedf1652bdb2ed30079"
+        }
+      },
+      {
+        "observer": {
+          "gitBlob": "3f3e152cff4fa167a9689700f43dc4415cdf5332",
+          "bytes": 4015,
+          "sha256": "0385b3b19371d23976f7ec611d7a81c0cc06345d1eccf16199b74513e31fb6fc"
+        },
+        "verbatimRaw": {
+          "gitBlob": "b8353dc0535f614b676b16f6aecb8afec24d7a19",
+          "bytes": 75278,
+          "sha256": "d2bf68f9b33e7a2732f49c97f9f4fc317d76059e28b5654d798ee70b4b1e1975"
+        }
+      }
+    ],
+    "recoveryMethod": "Each bounded recovery observation read/hash-verified the complete 141449-byte file with the same exact raw integer metadata identity. Only its declared half was returned. Concatenation reconstituted the complete pinned bytes; nanosecond integers were not round-tripped through JavaScript as exact observations.",
+    "completeBody": {
+      "path": ".runtime-artifacts/sdk-source/internal/spaceobjects/store.go",
+      "gitBlob": "c33f86ba18a47e1fe9c5cdacbca55ee93c039497",
+      "bytes": 141449,
+      "sha256": "8a05a490df571b13f1159ce6fd80b1329eb188cd7ebb94c3ae27cecdd6537c17",
+      "mode": 384
+    }
+  },
+  "findings": [
+    {
+      "id": "installed-registration-only",
+      "path": ".runtime-artifacts/sdk-source/internal/spaceobjects/localguard.go",
+      "lines": "320-334",
+      "fact": "RequiresNativeDatasetRead loops only installed canonicalRegs, returning the GuardedHandler type assertion for an exact dataset match and false for unknown datasets.",
+      "consequence": "A new dataset name or handler registered only in a new binary does not make this old binary return ErrNativeReadRequired for that dataset."
+    },
+    {
+      "id": "history-root-seed-only",
+      "path": ".runtime-artifacts/sdk-source/internal/spaceobjects/localguard.go",
+      "lines": "336-373",
+      "fact": "RefuseNativeCarrierHistory compares a derived tree root seed against installed GuardedHandler seeds; no guards or no matching seed returns nil.",
+      "consequence": "New unknown root-seed naming does not prove typed history denial by this existing path."
+    },
+    {
+      "id": "crypto-is-not-feature-denial",
+      "path": ".runtime-artifacts/sdk-source/internal/spaceobjects/localguard.go",
+      "lines": "125-200",
+      "fact": "guardedTreeBuilder preserves cryptographic/historical ACL verification and decodes the inner change. At 187-190 an unknown inner dataset has no guard and returns nil. The observation does not claim any arbitrary malformed encoding would be admitted.",
+      "consequence": "A new inner dataset is not itself a lower tree-open or wire-version refusal."
+    },
+    {
+      "id": "account-not-binary-authority",
+      "path": ".runtime-artifacts/sdk-source/internal/spaceobjects/localguard.go",
+      "lines": "214-299",
+      "fact": "NativeReadSnapshot locks declared trees, current ACL and a read transaction; ACL permissions are checked for the store signing public key. The source does not compare an executable version.",
+      "consequence": "A version string or the same account key cannot be treated as proof that an older executable is excluded from this boundary."
+    },
+    {
+      "id": "unknown-query-empty",
+      "path": ".runtime-artifacts/sdk-source/internal/spaceimpl/query.go",
+      "lines": "344-385,738-816",
+      "fact": "For an unknown unmaterialized dataset that passes the registered-native gate, collection's nil/nil contract yields Count zero, an empty iterator, One ErrNotFound, or an empty Snapshot. Native-required registered datasets return the separate typed error.",
+      "consequence": "Empty data success is distinct from unsupported-protocol refusal. This is a concrete read path, not a claim about every possible public route."
+    },
+    {
+      "id": "canonical-registration",
+      "path": ".runtime-artifacts/sdk-source/internal/spaceobjects/store.go",
+      "lines": "625-662,1774-1803,3222-3265",
+      "fact": "Canonical registrations are constructed from cfg.Modules, while EnsureDatasetRegistered returns for an unknown catalog dataset. Existing unknown datasets are not converted into a global object-open refusal here.",
+      "consequence": "An unknown module can remain absent from a resident or reconstructed controller without a negotiated runtime floor."
+    },
+    {
+      "id": "unknown-module-definition",
+      "path": ".runtime-artifacts/sdk-source/internal/types/modules.go",
+      "lines": "49-60,94-114",
+      "fact": "NewModules consists of built-in records plus caller-supplied modules. Collection returns ErrUnknownModule for an unknown module, and the file documents invalid/unregistered definition behavior.",
+      "consequence": "Definition validation failure is not equivalent to blanket generic-query/object-open denial."
+    }
+  ],
+  "rejectedShortcuts": [
+    "Do not reuse ordinary editor storage with an unrecognized soft-delete field.",
+    "Do not clear ordinary permanent tombstones or recreate a deleted block under the same ID.",
+    "Do not treat DataVersion being nonempty, a new dataset name, or a new feature flag as legacy enforcement.",
+    "Do not substitute local apply/add order or one local guarded batch for convergent whole-group replay.",
+    "Do not infer all old engines are excluded merely because new HTTP routes check a capability."
+  ],
+  "remainingActivationRequirement": {
+    "status": "UNSATISFIED",
+    "requirement": "Before enabling a new structural store/object, identify and qualify either an existing lower format/open/authorization boundary that actually rejects every admitted unsupported engine, or a separately enforceable participant/key/runtime admission regime that excludes those engines before they can open, read, export, write or replay the protected state.",
+    "sameKeyCaveat": "This review does not identify a mechanism for distinguishing two executable versions that possess the same already-authorized account key.",
+    "negativeScope": "No global impossibility theorem, ACL/key change, participant removal, format migration or source implementation is claimed or authorized.",
+    "runtimeCasesRequired": [
+      "old actual generic Query/Count/Iter/Snapshot/Subscribe",
+      "old aggregate/history/export routes",
+      "old Modify/Delete and inbound replay",
+      "new supported native reads/writes",
+      "same-key old-runtime admission",
+      "cold open and restore on supported and unsupported products"
+    ]
+  }
+}

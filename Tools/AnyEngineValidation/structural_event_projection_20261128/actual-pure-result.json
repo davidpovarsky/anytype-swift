@@ -1,0 +1,59 @@
+{
+  "value": {
+    "status": "PASS_PURE_ABSTRACT_MODEL_CONTROLS_ONLY",
+    "cases": [
+      "late ordinary insertion rejects the entire previously visible merge",
+      "dependent edit to rejected split-created identity is explicitly rejected",
+      "overlapping concurrent structural groups have one deterministic winner",
+      "disjoint structural groups and independent ordinary edits commute",
+      "four mixed events converge through every intermediate delivery prefix",
+      "permanent tombstone absorbs a later higher-version ordinary edit",
+      "delete before structural application refuses the whole group",
+      "hard delete after merge prevents inverse restoration of the same ID",
+      "merge inverse and redo preserve exact IDs and unrelated newer fields",
+      "split inverse and redo reuse the original CID-derived identity",
+      "affected later text edit refuses inverse without partial membership restore",
+      "forged inverse effects or ID vectors refuse",
+      "invalid last effect leaves every earlier effect unapplied",
+      "native whole-group version gate cannot leave a partial effect",
+      "unknown unrelated fields survive forward inverse and redo",
+      "ordinary active-field LWW result remains version-based",
+      "missing causal input is not qualified as current projection",
+      "uncertain duplicate receipt does not mint another identity",
+      "cold reconstruction uses retained event bytes not prior projection",
+      "ordinary local-head appends avoid full history replay and unrelated row writes"
+    ],
+    "caseCount": 20,
+    "assertions": 429,
+    "deliveryOrders": 82,
+    "limitations": [
+      "Not the native CRDT codec, native ACL, storage or signature implementation.",
+      "Model field language supports representative set/retire/restore/create/delete only, not all AnyEnc operations.",
+      "No native process, compiler, project source mutation or runtime gate release.",
+      "Full-history fold is a bounded reference oracle; production checkpointed dependency replay remains a separate implementation requirement."
+    ]
+  },
+  "model": {
+    "bytes": 13102,
+    "sha256": "ba1f4893afa84b05293a596bc4c3d687792b80b245dfeb1ac156ec3f7a806f99"
+  },
+  "tests": {
+    "bytes": 13633,
+    "sha256": "be8f4eb1efd5c1abfe3ddd2f6a4514811dd4aa89161a4d4a64c21568039a167f"
+  },
+  "execution": "Pure V8 functions only; no external process",
+  "preservedInitialFailure": {
+    "type": "Error",
+    "message": "ordinary local-head appends avoid full history replay and unrelated row writes: one dirty row per ordinary edit",
+    "stack": "Error: one dirty row per ordinary edit\n    at ok (eval at <anonymous> (exec_main.mjs:195:32), <anonymous>:5:57)\n    at eq (eval at <anonymous> (exec_main.mjs:195:32), <anonymous>:6:26)\n    at eval (eval at <anonymous> (exec_main.mjs:195:32), <anonymous>:182:2)\n    at test (eval at <anonymous> (exec_main.mjs:195:32), <anonymous>:7:30)\n    at eval (eval at <anonymous> (exec_main.mjs:195:32), <anonymous>:178:1)\n    at exec_main.mjs:195:46",
+    "model": {
+      "bytes": 13102,
+      "sha256": "ba1f4893afa84b05293a596bc4c3d687792b80b245dfeb1ac156ec3f7a806f99"
+    },
+    "tests": {
+      "bytes": 13501,
+      "sha256": "de1907606d992fed736339ea316150c9e5c582e927a9a469b07c17172f409bf4"
+    },
+    "execution": "Pure V8 only"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "pinkha-e-structural-pure-model-fixture-correction-v1",
+  "status": "EXACT_TWO_CHANGE_FIXTURE_ONLY_INVERSE",
+  "model": {
+    "gitBlob": "55a7310cbf42eaa93d8775c1367177ff98fee506",
+    "bytes": 13102,
+    "sha256": "ba1f4893afa84b05293a596bc4c3d687792b80b245dfeb1ac156ec3f7a806f99"
+  },
+  "before": {
+    "gitBlob": "ca39acc5d963c0fd9c6e27e1bae56d85569085b7",
+    "bytes": 13501,
+    "sha256": "de1907606d992fed736339ea316150c9e5c582e927a9a469b07c17172f409bf4"
+  },
+  "after": {
+    "gitBlob": "cff998a93a51d0006dbaa34c0729e526b7f61f6c",
+    "bytes": 13633,
+    "sha256": "be8f4eb1efd5c1abfe3ddd2f6a4514811dd4aa89161a4d4a64c21568039a167f"
+  },
+  "edits": [
+    {
+      "before": "String(100+i).padStart(6,\"0\")",
+      "after": "String(100000+i).padStart(6,\"0\")"
+    },
+    {
+      "before": "",
+      "after": " eq(p.value().rows.find(x=>x.id===\"A\").fields.text,\"value999\",\"positive fixture actually enters the newer-field update branch\");\n",
+      "location": "immediately before existing unrelated-row assertion"
+    }
+  ],
+  "fullForwardEqual": true,
+  "fullInverseEqual": true,
+  "unchangedModel": true,
+  "actualInitialFailure": "f74522f03e8c19710ea16491e8e8ad5e9d15b762",
+  "actualSuccessorResult": "72c59cc2b52e2345cff545c1b0917cabe8dcd233",
+  "limitation": "Pure V8 abstract model only; no native/Go/Swift/runtime claim."
+}
