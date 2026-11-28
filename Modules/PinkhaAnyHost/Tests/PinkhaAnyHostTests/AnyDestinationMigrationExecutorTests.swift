@@ -439,6 +439,8 @@ private actor DestinationFixtureDriver: AnyDestinationNativeDriving {
         var extra: [String: AnyJSON] = [:]
         let fresh = "destination-\(number)"
         switch intent {
+        case .rendition:
+            throw AnyEngineError.invalidOperation("rendition is outside the destination fixture")
         case .definition(let i):
             binding = i.binding; sourceKey = i.sourceKey; contract = AnyNativePreparedDefinitionMigration.contract; kind = i.kind.rawValue
             object = i.expectedOwnerID ?? fresh
