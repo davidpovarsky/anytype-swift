@@ -1,0 +1,9 @@
+{
+  "status": "FAIL_PUBLIC_CONTROL_PIN_BEFORE_SOURCE_ADMISSION",
+  "job": "885920f883d14377ba10661ff9fcd729",
+  "returncode": 1,
+  "duration": 0.17,
+  "verbatimOutput": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_885920f883d14377ba10661ff9fcd729/read_swift_rendition_w3_public_controls.py\", line 45, in <module>\n    rows = [read_exact(item) for item in items]\n            ^^^^^^^^^^^^^^^^\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_885920f883d14377ba10661ff9fcd729/read_swift_rendition_w3_public_controls.py\", line 27, in read_exact\n    assert len(data) == item[\"bytes\"] and hashlib.sha256(data).hexdigest() == item[\"sha256\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+  "readerSHA256": "0b3f7459abca57d8da1f886224f82f1cdd5c71cb8f4e082870acd1e9c9334b35",
+  "scope": "Exactly four Root-supplied public control paths; no compiler/native/Mac/account operations; input texts not returned or admitted."
+}

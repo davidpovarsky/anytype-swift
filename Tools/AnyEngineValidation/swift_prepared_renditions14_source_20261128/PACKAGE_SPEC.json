@@ -1,0 +1,108 @@
+{
+  "schema": "pinkha-c-swift-rendition14-package-spec-v2-macos",
+  "status": "SOURCE_ONLY_PACKAGE_NOT_PARSED_NOT_INSTALLED_NOT_COMPILED",
+  "package": {
+    "path": "platform/Package.swift",
+    "gitBlob": "716561ab1171d4bb0377f99091b5cb120caa7b90",
+    "bytes": 1171,
+    "sha256": "d2d3575ea203142442475e3428f53a8b7c14c7f2364666dacc1c0b009c48f0a4",
+    "role": "unexecuted-Mac-package-derived-by-three-literal-edits"
+  },
+  "sourceGraph": {
+    "path": "SOURCE_GRAPH.json",
+    "gitBlob": "4472878e889cb1db60a87ae0945fd60a16c4e5ad",
+    "bytes": 343155,
+    "sha256": "42c9f964c02a160fab3ccee6702fcb62d53bd1fb369628db40e6a35cf76a5620"
+  },
+  "wholeSourceGraphUnchanged": true,
+  "swiftToolsVersion": "6.1",
+  "swiftLanguageMode": "v6",
+  "minimumMacOS": "14",
+  "packageName": "PreparedRenditionContractProof",
+  "targets": [
+    {
+      "target": "TorahInspectorCore",
+      "projectDependencies": []
+    },
+    {
+      "target": "PinkhaKit",
+      "projectDependencies": [
+        "TorahInspectorCore"
+      ]
+    },
+    {
+      "target": "PinkhaAnyEngine",
+      "projectDependencies": [],
+      "packageProducts": [
+        {
+          "name": "Crypto",
+          "package": "swift-crypto"
+        }
+      ]
+    },
+    {
+      "target": "PinkhaAnyIntegration",
+      "projectDependencies": [
+        "PinkhaKit",
+        "PinkhaAnyEngine"
+      ]
+    },
+    {
+      "target": "PinkhaAnyHost",
+      "projectDependencies": [
+        "PinkhaAnyEngine",
+        "PinkhaAnyIntegration"
+      ],
+      "packageProducts": [
+        {
+          "name": "Crypto",
+          "package": "swift-crypto"
+        }
+      ]
+    },
+    {
+      "target": "PreparedRenditionContractTests",
+      "kind": "test",
+      "projectDependencies": [
+        "PinkhaAnyEngine",
+        "PinkhaAnyIntegration",
+        "PinkhaAnyHost"
+      ],
+      "defines": [
+        "PINKHA_DUAL_ENGINE_RUNTIME"
+      ]
+    }
+  ],
+  "targetSourceCounts": {
+    "PinkhaAnyEngine": 17,
+    "PinkhaAnyHost": 74,
+    "PinkhaAnyIntegration": 24,
+    "PinkhaKit": 15,
+    "TorahInspectorCore": 8,
+    "PreparedRenditionContractTests": 2
+  },
+  "localPackageDependency": "../../inputs/dependencies/swift-crypto",
+  "explicitPlatformBinding": {
+    "path": "MAC_PLATFORM_BINDING.json",
+    "gitBlob": "8b800e4018b6c795a24f29595d82a8fd9fb489fe",
+    "bytes": 8346,
+    "sha256": "267c8ff701aaf613093cececb3c06574380da8d0f1cc7e7f5a4181fb7a1e851f",
+    "role": "explicit-data-only-Mac-package-and-observation-binding"
+  },
+  "predecessor": {
+    "path": "history/PACKAGE_SPEC.platform-pending.json",
+    "gitBlob": "3c620e701e25aa85eb1f96cee92837a4dca706ba",
+    "bytes": 2952,
+    "sha256": "6b890706b21c4c66d91c83e6b0d66ac4fb71f343c653a239c8b9dbde39c71909"
+  },
+  "declarationPolicy": "The exact checked-in platform/Package.swift is derived from the actual W3 Package with three literal edits. All five original project target declarations are unchanged. It supplies Crypto as the original local package products; it adds no unsafe compiler flags or manual linker flags.",
+  "freshAdmission": "W3 must bind the actual Swift driver/toolchain, the complete local Crypto input closure and generated Package before any new component run. The four retained original observations are provenance, not a reusable qualified compiler product.",
+  "platformPrecedence": "For Mac, use this exact package and MAC_PLATFORM_BINDING.json. The frozen SOURCE_GRAPH historical Linux C3 link example is not a Mac link instruction. Its source rows and source modes remain unchanged.",
+  "closure": "Exactly140 project/test source files from SOURCE_GRAPH, five project targets and one test target. No MigrationSelectionStoreComponent/App source. Crypto is a separately admitted external package. Eight TorahInspectorCore rows retain exact prior source hashes/modes.",
+  "noAcceptance": [
+    "No parse/typecheck/build/test execution",
+    "No old49/1 product qualification",
+    "No current native64 rendition route claim",
+    "No App/framework adoption"
+  ]
+}

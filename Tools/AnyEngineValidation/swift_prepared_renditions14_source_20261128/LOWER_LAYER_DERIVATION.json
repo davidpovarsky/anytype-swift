@@ -1,0 +1,74 @@
+{
+  "schema": "C_SWIFT_RENDITION_LOWER_SOURCE_DRAFT1",
+  "status": "NOT_PARSED_NOT_COMPILED_NOT_RUN_INTEGRATION_IN_PROGRESS",
+  "base": "110974b4ac1a29b9a3076af7f71df2220520c4b5",
+  "nativeSource": "6f235ad6aa3a5225769be3a3d42c041c651cbba3",
+  "sources": [
+    {
+      "name": "AnyNativePreparedRenditionMigration.swift",
+      "gitBlob": "e535b66203e907524db53b9fd51512c48254ee0c",
+      "bytes": 20201,
+      "sha256": "0597a09f749ae19debe1c63574874eb42936c1a12d585f90f4de33eef3c83de4",
+      "before": null
+    },
+    {
+      "name": "AnyNativeAccountRunBinding.swift",
+      "gitBlob": "a362548e6f4f05de21d55eb7ad7bd2e9657167ba",
+      "bytes": 5894,
+      "sha256": "feaa72f272b371e802146f7972e0df160432d517e00103e58018b722f34ef621",
+      "before": {
+        "path": "Modules/PinkhaAnyEngine/Sources/PinkhaAnyEngine/AnyNativeAccountRunBinding.swift",
+        "gitBlob": "4619be7db274b9157415e87941680d5c7af7eda1",
+        "bytes": 4716,
+        "sha256": "cdf064530bda6f738545e6025dbb1e53cfad9d2739c10f20b4f1c581fb2fadaa",
+        "currentCommit": "110974b4ac1a29b9a3076af7f71df2220520c4b5"
+      }
+    },
+    {
+      "name": "AnyHTTPClient.swift",
+      "gitBlob": "1a7d67ceec8857f56461b55d51f05a227a366ced",
+      "bytes": 34758,
+      "sha256": "950cb9d1f6eed968d67df8edccc0b97f1c85a2318cadd760208a02e5054ff8d3",
+      "before": {
+        "path": "Modules/PinkhaAnyEngine/Sources/PinkhaAnyEngine/AnyHTTPClient.swift",
+        "gitBlob": "cff52bce9d04dfa2611ee0a3de6349c660a233b6",
+        "bytes": 30415,
+        "sha256": "256b97b27f0806e7355bd8e8478983bc64e5688f3e69678efdaf04ecaf86505f",
+        "currentCommit": "110974b4ac1a29b9a3076af7f71df2220520c4b5"
+      }
+    }
+  ],
+  "edits": [
+    {
+      "name": "AnyNativeAccountRunBinding.swift",
+      "edits": [
+        {
+          "before": "        guard settings || localProperty else {",
+          "after": "        guard settings || localProperty || isRenditionRoute(method: method, path: path) else {"
+        },
+        {
+          "before": "    private static func validIdentity(_ value: String) -> Bool {",
+          "after": "    /// The four prepared-rendition endpoints are independently gated by the\n    /// same captured-engine middleware. No original-file endpoint is admitted\n    /// by this predicate and no ordinary Attach fallback is permitted.\n    static func isRenditionRoute(method: String, path: [String]) -> Bool {\n        guard path.allSatisfy({ !$0.isEmpty && $0 != \".\" && $0 != \"..\"\n            && !$0.utf8.contains(0) }), path.count >= 7,\n            Array(path.prefix(2)) == [\"v1\", \"spaces\"],\n            Array(path[3...4]) == [\"pinkha\", \"migration\"] else { return false }\n        if method == \"GET\", path.count == 7,\n           Array(path[5...6]) == [\"rendition\", \"capabilities\"] { return true }\n        guard (8...9).contains(path.count), path[5] == \"intents\", path[7] == \"rendition\",\n              path[6].utf8.count == 64,\n              path[6].utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) }) else {\n            return false\n        }\n        if path.count == 8 { return method == \"GET\" }\n        return (method == \"PUT\" && path[8] == \"prepare\")\n            || (method == \"POST\" && path[8] == \"commit\")\n    }\n\n    private static func validIdentity(_ value: String) -> Bool {"
+        }
+      ]
+    },
+    {
+      "name": "AnyHTTPClient.swift",
+      "edits": [
+        {
+          "before": "    /// Stream a verified private copy to the separate prepared-file route.",
+          "after": "    /// Read or commit one exact prepared-rendition intent against a retained\n    /// native run. A successful mutation ACK returns before another await so\n    /// the executor can journal it. GET delivery rechecks the same run/lease.\n    public func requestMigrationRenditionJSON(\n        method: String, path: [String], body: AnyJSON? = nil,\n        binding: AnyNativeAccountRunBinding,\n        authorize: @escaping @Sendable () async throws -> Void\n    ) async throws -> AnyJSON {\n        guard AnyNativeAccountRunBinding.isRenditionRoute(method: method, path: path),\n              (method == \"GET\" && body == nil) || (method == \"POST\" && body != nil) else {\n            throw AnyEngineError.invalidOperation(\"prepared rendition JSON route\")\n        }\n        try await requireNativeAccountRun(binding)\n        try await authorize(); try Task.checkCancellation()\n        let response = try await rawResponse(method: method, path: path, body: body,\n            maximumResponseBytes: 65_536, nativeBinding: binding)\n        if method == \"GET\" {\n            try await requireNativeAccountRun(binding)\n            try await authorize(); try Task.checkCancellation()\n        }\n        return response.body\n    }\n\n    /// Copy, hash and stream exact rendition bytes, including a zero-byte or\n    /// inline rendition, through the captured-engine prepare route. The private\n    /// copy remains owned until upload returns; uncertain writes escape once.\n    public func prepareMigrationRenditionJSON(\n        path: [String], metadata: AnyJSON, fileURL: URL, size: Int64,\n        contentSHA256: String, binding: AnyNativeAccountRunBinding,\n        authorize: @escaping @Sendable () async throws -> Void\n    ) async throws -> AnyJSON {\n        guard AnyNativeAccountRunBinding.isRenditionRoute(method: \"PUT\", path: path),\n              (0...Int64(512 << 20)).contains(size), contentSHA256.utf8.count == 64,\n              contentSHA256.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) }) else {\n            throw AnyEngineError.invalidOperation(\"prepared rendition body bounds\")\n        }\n        let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]\n        let header = try encoder.encode(metadata).base64EncodedString()\n        guard header.utf8.count <= 16 << 10 else { throw AnyEngineError.readLimit }\n        try await requireNativeAccountRun(binding)\n        try await authorize(); try Task.checkCancellation()\n        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(\n            \"pinkha-rendition-\" + UUID().uuidString, isDirectory: true)\n        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false,\n            attributes: [.posixPermissions: 0o700])\n        defer { try? FileManager.default.removeItem(at: directory) }\n        let copy = directory.appendingPathComponent(\"payload\")\n        try Self.copyVerifiedMigrationFile(from: fileURL, to: copy, size: size,\n            digest: contentSHA256, minimumBytes: 0)\n        try await requireNativeAccountRun(binding)\n        try await authorize(); try Task.checkCancellation()\n        var request = try makeRequest(method: \"PUT\", path: path, body: nil)\n        binding.apply(to: &request)\n        request.timeoutInterval = 120\n        request.setValue(\"application/octet-stream\", forHTTPHeaderField: \"Content-Type\")\n        request.setValue(String(size), forHTTPHeaderField: \"Content-Length\")\n        request.setValue(header, forHTTPHeaderField: \"X-Pinkha-Migration\")\n        let data: Data\n        let response: URLResponse\n        do { (data, response) = try await session.upload(for: request, fromFile: copy) }\n        catch { throw AnyEngineError.writeUncertain }\n        guard let http = response as? HTTPURLResponse, data.count <= 65_536 else {\n            throw AnyEngineError.writeUncertain\n        }\n        if !(200..<300).contains(http.statusCode) {\n            return try Self.decodeResponse(status: http.statusCode, data: data)\n        }\n        do {\n            try binding.requireResponse(http)\n            return try Self.decodeResponse(status: http.statusCode, data: data)\n        } catch { throw AnyEngineError.writeUncertain }\n    }\n\n    /// Stream a verified private copy to the separate prepared-file route."
+        },
+        {
+          "before": "    static func copyVerifiedMigrationFile(from source: URL, to destination: URL, size: Int64, digest: String) throws {\n        guard source.isFileURL, destination.isFileURL,\n              (4096...Int64(512 << 20)).contains(size)",
+          "after": "    static func copyVerifiedMigrationFile(from source: URL, to destination: URL, size: Int64, digest: String,\n                                          minimumBytes: Int64 = 4096) throws {\n        guard source.isFileURL, destination.isFileURL,\n              (minimumBytes == 0 || minimumBytes == 4096),\n              (minimumBytes...Int64(512 << 20)).contains(size)"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Fresh-plan integration, prior original-intent derivation, executable caller and cold attribution are being implemented separately; these three files alone do not claim a working migration.",
+    "No native16 or Swift test acceptance.",
+    "Existing original-file routes remain unchanged, and the private-copy helper retains minimum4096 for every existing call; only the new bound route supplies0."
+  ]
+}

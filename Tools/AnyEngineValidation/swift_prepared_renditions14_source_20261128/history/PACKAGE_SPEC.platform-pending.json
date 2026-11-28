@@ -1,0 +1,76 @@
+{
+  "schema": "pinkha-c-swift-rendition14-package-spec-v1",
+  "status": "DATA_ONLY_NO_PACKAGE_INSTALLED",
+  "swiftToolsVersion": "6.0",
+  "swiftLanguageMode": "v6",
+  "packageName": "PreparedRenditionContractProof",
+  "targets": [
+    {
+      "target": "TorahInspectorCore",
+      "dependencies": []
+    },
+    {
+      "target": "PinkhaKit",
+      "dependencies": [
+        "TorahInspectorCore"
+      ]
+    },
+    {
+      "target": "PinkhaAnyEngine",
+      "dependencies": []
+    },
+    {
+      "target": "PinkhaAnyIntegration",
+      "dependencies": [
+        "PinkhaKit",
+        "PinkhaAnyEngine"
+      ]
+    },
+    {
+      "target": "PinkhaAnyHost",
+      "dependencies": [
+        "PinkhaAnyEngine",
+        "PinkhaAnyIntegration"
+      ]
+    },
+    {
+      "target": "PreparedRenditionContractTests",
+      "dependencies": [
+        "PinkhaAnyEngine",
+        "PinkhaAnyIntegration",
+        "PinkhaAnyHost"
+      ],
+      "kind": "test"
+    }
+  ],
+  "wholeSourceGraph": {
+    "path": "SOURCE_GRAPH.json",
+    "gitBlob": "4472878e889cb1db60a87ae0945fd60a16c4e5ad",
+    "bytes": 343155,
+    "sha256": "42c9f964c02a160fab3ccee6702fcb62d53bd1fb369628db40e6a35cf76a5620"
+  },
+  "targetSourceCounts": {
+    "PinkhaAnyEngine": 17,
+    "PinkhaAnyHost": 74,
+    "PinkhaAnyIntegration": 24,
+    "PinkhaKit": 15,
+    "TorahInspectorCore": 8,
+    "PreparedRenditionContractTests": 2
+  },
+  "platformInputs": {
+    "compilerFlags": "Exactly the separately admitted W3 Mac Crypto/compiler flags, applied to every production and test target.",
+    "linkFlags": "Exactly the separately admitted W3 Mac Crypto/link object and platform-library flags, applied to PreparedRenditionContractTests.",
+    "macLocator": "Pending W3 response to HQ51 story1220969475641903; this packet deliberately does not substitute a Linux platform link flag.",
+    "linuxDonor": {
+      "gitBlob": "25cd83239a9bbd179d645ea358029f399b0addc7",
+      "bytes": 44501,
+      "sha256": "b9d7e0748231ba9f34362f68508f27958abd6922eb5ea5e68cb01d093ca8d5e7",
+      "policy": "Its package_text module topology, Swift6 and explicit command shape are reused as source evidence. Its links+['-lstdc++'] is Linux-only provenance, not a Mac command instruction."
+    }
+  },
+  "declarationTemplate": {
+    "production": ".target(name: NAME, dependencies: PROJECT_DEPENDENCIES, swiftSettings: [.swiftLanguageMode(.v6), .unsafeFlags(QUALIFIED_PLATFORM_COMPILER_FLAGS)])",
+    "test": ".testTarget(name: \"PreparedRenditionContractTests\", dependencies: [\"PinkhaAnyEngine\", \"PinkhaAnyIntegration\", \"PinkhaAnyHost\"], swiftSettings: [.swiftLanguageMode(.v6), .unsafeFlags(QUALIFIED_PLATFORM_COMPILER_FLAGS)], linkerSettings: [.unsafeFlags(QUALIFIED_PLATFORM_LINK_FLAGS)])"
+  },
+  "closure": "The graph contains all project Swift sources used by this package; no prebuilt project Swift module replaces them. Exact C3 Crypto inputs may be reused under owner admission without mutating shared caches."
+}

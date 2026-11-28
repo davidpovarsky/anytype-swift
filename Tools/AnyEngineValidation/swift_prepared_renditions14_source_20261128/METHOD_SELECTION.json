@@ -1,0 +1,135 @@
+{
+  "schema": "pinkha-c-swift-rendition14-method-selection-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_NOT_COMPILED_NOT_RUN",
+  "testTarget": "PreparedRenditionContractTests",
+  "selectedCount": 14,
+  "groups": [
+    {
+      "class": "NativePreparedRenditionTests",
+      "methods": [
+        "testOriginalReceiptRequiresCompleteSamePlanOwnerAndExactSourceIdentity",
+        "testCanonicalRenditionSpecRetainsOpaqueTagMimeAndZeroByteDigest",
+        "testRenditionReceiptBindsCarrierOriginalTagTierAndCompletion",
+        "testPlanRejectsForwardVariantAncestorForeignOwnerAndDuplicateTag",
+        "testLostPrepareAcknowledgmentReconcilesWithoutSecondBody",
+        "testAmbiguityAndUnrelated404NeverPermitRenditionBody",
+        "testJournalResumeAndColdReadRebuildOriginalProvenanceAndRejectTampering",
+        "testV3LocatorRequiresRenditionDigestAndExcludesLegacyOppositeFields",
+        "testBoundRouteHeadersAcknowledgmentAndExplicitZeroByteCopy"
+      ],
+      "source": {
+        "path": "Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativePreparedRenditionTests.swift",
+        "gitBlob": "3d8e4c8da7178d0c61946f964de9126cb009e19a",
+        "bytes": 30125,
+        "sha256": "7739fcf3e683f3505c2da47bb9befdb75d55999da81f24a9bed482225090d754",
+        "selectedMethods": [
+          "NativePreparedRenditionTests/testOriginalReceiptRequiresCompleteSamePlanOwnerAndExactSourceIdentity",
+          "NativePreparedRenditionTests/testCanonicalRenditionSpecRetainsOpaqueTagMimeAndZeroByteDigest",
+          "NativePreparedRenditionTests/testRenditionReceiptBindsCarrierOriginalTagTierAndCompletion",
+          "NativePreparedRenditionTests/testPlanRejectsForwardVariantAncestorForeignOwnerAndDuplicateTag",
+          "NativePreparedRenditionTests/testLostPrepareAcknowledgmentReconcilesWithoutSecondBody",
+          "NativePreparedRenditionTests/testAmbiguityAndUnrelated404NeverPermitRenditionBody",
+          "NativePreparedRenditionTests/testJournalResumeAndColdReadRebuildOriginalProvenanceAndRejectTampering",
+          "NativePreparedRenditionTests/testV3LocatorRequiresRenditionDigestAndExcludesLegacyOppositeFields",
+          "NativePreparedRenditionTests/testBoundRouteHeadersAcknowledgmentAndExplicitZeroByteCopy"
+        ],
+        "status": "SOURCE_ONLY_NOT_PARSED_NOT_COMPILED_NOT_RUN"
+      }
+    },
+    {
+      "class": "NativeCapturedRenditionPlanTests",
+      "methods": [
+        "testVerifiedCaptureBindsThreeExplicitPathsToOneOriginalAndOwner",
+        "testOptInChangesFreshPlanWithoutChangingExistingOriginalItems",
+        "testGenericAndZeroFileOptInPreservePlanBytesWithoutNewRenditionContract",
+        "testEqualPayloadAssociationsStayDistinctAndExifRemainsOpaque",
+        "testColdArchiveReconstructsOptInGraphAndRetainsOriginalClosureRefusals"
+      ],
+      "source": {
+        "path": "Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeCapturedImageProjectionTests.swift",
+        "gitBlob": "c47bb886b2c0fb3d297d9c84f92dc88c3e49a483",
+        "bytes": 76949,
+        "sha256": "412b48ddf700d68b5c0249de9588ebf382f7cd9f9be00e4345faa66e50cde699",
+        "selectedMethods": [
+          "NativeCapturedRenditionPlanTests/testVerifiedCaptureBindsThreeExplicitPathsToOneOriginalAndOwner",
+          "NativeCapturedRenditionPlanTests/testOptInChangesFreshPlanWithoutChangingExistingOriginalItems",
+          "NativeCapturedRenditionPlanTests/testGenericAndZeroFileOptInPreservePlanBytesWithoutNewRenditionContract",
+          "NativeCapturedRenditionPlanTests/testEqualPayloadAssociationsStayDistinctAndExifRemainsOpaque",
+          "NativeCapturedRenditionPlanTests/testColdArchiveReconstructsOptInGraphAndRetainsOriginalClosureRefusals"
+        ],
+        "excludedMethods": [
+          "NativeCapturedImageProjectionTests/testOriginalPathWinsOverLargestRenditionAndHeadSummary",
+          "NativeCapturedImageProjectionTests/testHeadAndCaptureOrdersJoinByPathAndPropertyRepeatsRemainOrdered",
+          "NativeCapturedImageProjectionTests/testEqualResizePayloadContentAndEncryptionValuesAreAllowedAcrossDistinctPaths",
+          "NativeCapturedImageProjectionTests/testVariantCensusOriginalFlagAndSourceMetadataCannotBeInvented",
+          "NativeCapturedImageProjectionTests/testParallelMetadataMillsWidthsAndPathKeysMustCorrespondExactly",
+          "NativeCapturedImageProjectionTests/testSelfIconAndActualRawFileBlockIndexAreRequired",
+          "NativeCapturedImageProjectionTests/testUnknownImageShapeFallbackAndSharedDocumentOwnershipStayRefused",
+          "NativeCapturedImageProjectionTests/testGenericIntentsStayUnchangedWhenImageRenditionsAreAdded",
+          "NativeCapturedImageProjectionTests/testImageTargetTypeRestrictionIsNotPromotedByOriginalPayloadSupport",
+          "NativeCapturedImageProjectionTests/testOptionsAndPositiveWidthsAreBoundObservationsNotDecodedMetadata",
+          "NativeCapturedImageProjectionTests/testCompleteSyntheticBundlePreservesAllRenditionsAndOneOriginalItem",
+          "NativeCapturedImageProjectionTests/testColdArchiveReconstructsAllImageBytesAndStillRejectsMissingSelfIcon"
+        ],
+        "before": {
+          "gitBlob": "1cb1167ad187e9fe009c24474d1d51628231457d",
+          "bytes": 63164,
+          "sha256": "f75d94e4bc5168114bcba667ac6183f8471426bbc471636d86af46d33036147f"
+        },
+        "derivation": "Append only: entire old 63,164-byte file is byte-identical; remove the appended new five-method class to recover it exactly.",
+        "status": "SOURCE_ONLY_NOT_PARSED_NOT_COMPILED_NOT_RUN"
+      }
+    }
+  ],
+  "swiftPMFilter": "^(?:PreparedRenditionContractTests\\.)?(?:NativePreparedRenditionTests[./](?:testOriginalReceiptRequiresCompleteSamePlanOwnerAndExactSourceIdentity|testCanonicalRenditionSpecRetainsOpaqueTagMimeAndZeroByteDigest|testRenditionReceiptBindsCarrierOriginalTagTierAndCompletion|testPlanRejectsForwardVariantAncestorForeignOwnerAndDuplicateTag|testLostPrepareAcknowledgmentReconcilesWithoutSecondBody|testAmbiguityAndUnrelated404NeverPermitRenditionBody|testJournalResumeAndColdReadRebuildOriginalProvenanceAndRejectTampering|testV3LocatorRequiresRenditionDigestAndExcludesLegacyOppositeFields|testBoundRouteHeadersAcknowledgmentAndExplicitZeroByteCopy)|NativeCapturedRenditionPlanTests[./](?:testVerifiedCaptureBindsThreeExplicitPathsToOneOriginalAndOwner|testOptInChangesFreshPlanWithoutChangingExistingOriginalItems|testGenericAndZeroFileOptInPreservePlanBytesWithoutNewRenditionContract|testEqualPayloadAssociationsStayDistinctAndExifRemainsOpaque|testColdArchiveReconstructsOptInGraphAndRetainsOriginalClosureRefusals))$",
+  "selectedIdentifiers": [
+    "NativePreparedRenditionTests/testOriginalReceiptRequiresCompleteSamePlanOwnerAndExactSourceIdentity",
+    "NativePreparedRenditionTests/testCanonicalRenditionSpecRetainsOpaqueTagMimeAndZeroByteDigest",
+    "NativePreparedRenditionTests/testRenditionReceiptBindsCarrierOriginalTagTierAndCompletion",
+    "NativePreparedRenditionTests/testPlanRejectsForwardVariantAncestorForeignOwnerAndDuplicateTag",
+    "NativePreparedRenditionTests/testLostPrepareAcknowledgmentReconcilesWithoutSecondBody",
+    "NativePreparedRenditionTests/testAmbiguityAndUnrelated404NeverPermitRenditionBody",
+    "NativePreparedRenditionTests/testJournalResumeAndColdReadRebuildOriginalProvenanceAndRejectTampering",
+    "NativePreparedRenditionTests/testV3LocatorRequiresRenditionDigestAndExcludesLegacyOppositeFields",
+    "NativePreparedRenditionTests/testBoundRouteHeadersAcknowledgmentAndExplicitZeroByteCopy",
+    "NativeCapturedRenditionPlanTests/testVerifiedCaptureBindsThreeExplicitPathsToOneOriginalAndOwner",
+    "NativeCapturedRenditionPlanTests/testOptInChangesFreshPlanWithoutChangingExistingOriginalItems",
+    "NativeCapturedRenditionPlanTests/testGenericAndZeroFileOptInPreservePlanBytesWithoutNewRenditionContract",
+    "NativeCapturedRenditionPlanTests/testEqualPayloadAssociationsStayDistinctAndExifRemainsOpaque",
+    "NativeCapturedRenditionPlanTests/testColdArchiveReconstructsOptInGraphAndRetainsOriginalClosureRefusals"
+  ],
+  "expectedXCTestEvents": [
+    "NativePreparedRenditionTests.testOriginalReceiptRequiresCompleteSamePlanOwnerAndExactSourceIdentity",
+    "NativePreparedRenditionTests.testCanonicalRenditionSpecRetainsOpaqueTagMimeAndZeroByteDigest",
+    "NativePreparedRenditionTests.testRenditionReceiptBindsCarrierOriginalTagTierAndCompletion",
+    "NativePreparedRenditionTests.testPlanRejectsForwardVariantAncestorForeignOwnerAndDuplicateTag",
+    "NativePreparedRenditionTests.testLostPrepareAcknowledgmentReconcilesWithoutSecondBody",
+    "NativePreparedRenditionTests.testAmbiguityAndUnrelated404NeverPermitRenditionBody",
+    "NativePreparedRenditionTests.testJournalResumeAndColdReadRebuildOriginalProvenanceAndRejectTampering",
+    "NativePreparedRenditionTests.testV3LocatorRequiresRenditionDigestAndExcludesLegacyOppositeFields",
+    "NativePreparedRenditionTests.testBoundRouteHeadersAcknowledgmentAndExplicitZeroByteCopy",
+    "NativeCapturedRenditionPlanTests.testVerifiedCaptureBindsThreeExplicitPathsToOneOriginalAndOwner",
+    "NativeCapturedRenditionPlanTests.testOptInChangesFreshPlanWithoutChangingExistingOriginalItems",
+    "NativeCapturedRenditionPlanTests.testGenericAndZeroFileOptInPreservePlanBytesWithoutNewRenditionContract",
+    "NativeCapturedRenditionPlanTests.testEqualPayloadAssociationsStayDistinctAndExifRemainsOpaque",
+    "NativeCapturedRenditionPlanTests.testColdArchiveReconstructsOptInGraphAndRetainsOriginalClosureRefusals"
+  ],
+  "excludedIdentifiers": [
+    "NativeCapturedImageProjectionTests/testOriginalPathWinsOverLargestRenditionAndHeadSummary",
+    "NativeCapturedImageProjectionTests/testHeadAndCaptureOrdersJoinByPathAndPropertyRepeatsRemainOrdered",
+    "NativeCapturedImageProjectionTests/testEqualResizePayloadContentAndEncryptionValuesAreAllowedAcrossDistinctPaths",
+    "NativeCapturedImageProjectionTests/testVariantCensusOriginalFlagAndSourceMetadataCannotBeInvented",
+    "NativeCapturedImageProjectionTests/testParallelMetadataMillsWidthsAndPathKeysMustCorrespondExactly",
+    "NativeCapturedImageProjectionTests/testSelfIconAndActualRawFileBlockIndexAreRequired",
+    "NativeCapturedImageProjectionTests/testUnknownImageShapeFallbackAndSharedDocumentOwnershipStayRefused",
+    "NativeCapturedImageProjectionTests/testGenericIntentsStayUnchangedWhenImageRenditionsAreAdded",
+    "NativeCapturedImageProjectionTests/testImageTargetTypeRestrictionIsNotPromotedByOriginalPayloadSupport",
+    "NativeCapturedImageProjectionTests/testOptionsAndPositiveWidthsAreBoundObservationsNotDecodedMetadata",
+    "NativeCapturedImageProjectionTests/testCompleteSyntheticBundlePreservesAllRenditionsAndOneOriginalItem",
+    "NativeCapturedImageProjectionTests/testColdArchiveReconstructsAllImageBytesAndStillRejectsMissingSelfIcon"
+  ],
+  "expectedExcludedStarts": 0,
+  "mandatoryNoSkip": true,
+  "oldHelperRationale": "The complete old image12 file remains an unchanged prefix and supplies ImagePlanFixture, FilePlanFixture and CapturedImageBundleFixture to the appended five controls. The twelve old methods are not selected or replayed.",
+  "eventAcceptance": "Require exactly14 starts and14 passes, exactly once for every selected identifier, zero failures/skips/missing/extra/old starts, successful process status and positively closed process ownership. No partial fourteen-method PASS."
+}
