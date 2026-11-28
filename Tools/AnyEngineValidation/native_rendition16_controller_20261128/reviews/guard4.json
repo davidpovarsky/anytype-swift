@@ -1,0 +1,172 @@
+{
+  "schema": "pinkha-n-c16-rendition-guard4-fixture-source-peer-v1",
+  "status": "CLEAR_SCOPED_CONSTRUCTOR_REFUSAL_SOURCE_REVIEW_NOT_EXECUTED",
+  "repository": "davidpovarsky/anytype-swift",
+  "inputs": [
+    {
+      "blob": "afbfb52db5d9115c2ecc76830d76e889b390a3df",
+      "bytes": 10590,
+      "sha256": "07f0ed75f9cfd628bb59ed59e6e4900080ce199006d976c9b204b2ddfe0c515d",
+      "path": ".runtime-artifacts/sdk-source/internal/commitguard/prepared_rendition_test.go",
+      "mode": 384
+    },
+    {
+      "blob": "2fe0dd83cfd67e7e3272e08f6f784ec4ff1061f3",
+      "bytes": 7254,
+      "sha256": "db4b6ad8d4ae43b9cf478e9c57abcc15e7e7aa045ce876b115a932c1f4fc6b28",
+      "path": ".runtime-artifacts/sdk-source/internal/commitguard/prepared_rendition.go",
+      "mode": 384
+    },
+    {
+      "blob": "90a30bcdb34dc713332fd3fbdc5853e3daea313f",
+      "bytes": 11328,
+      "sha256": "e55f754e839707e8b03493bb6e8fdabc5e788743895b06feb365902b75bab990",
+      "path": ".runtime-artifacts/sdk-source/internal/commitguard/guard.go",
+      "mode": 384
+    },
+    {
+      "blob": "3185b1b86b6db0dd6a5883ade967cd3641e8d312",
+      "bytes": 8601,
+      "sha256": "6d1b9477a7709c1166edc882e4e05529dc3470dc8d5bd02d3b660acbe5036109",
+      "path": ".runtime-artifacts/sdk-source/internal/commitguard/prepared_inline_file_test.go",
+      "mode": 384
+    },
+    {
+      "blob": "b44d334d5367366ad544664b911f1c60ad7ec9b1",
+      "bytes": 9324,
+      "sha256": "8e202c50fbc92f40a60512b2e204102f6fd11250ea2a376993681db73e63e01f",
+      "path": ".runtime-artifacts/sdk-source/internal/commitguard/guard_test.go",
+      "mode": 384
+    },
+    {
+      "blob": "87498741572e4b77500164abf3dfb9a77f113838",
+      "bytes": 6779,
+      "sha256": "d9a7dba0f3c6121a11a29a1bd32a45fb8884de1940719b517e03854f3249a925",
+      "path": ".runtime-artifacts/sdk-source/internal/commitguard/prepared_test.go",
+      "mode": 384
+    },
+    {
+      "blob": "25aed0d0e7a3943458bc986deea7b86cbc3d30dd",
+      "bytes": 8302,
+      "sha256": "d5cb4dff66a9d71e1f57593c1e696a0033b3b3da99388da22daabbb27aa59618",
+      "path": ".runtime-artifacts/sdk-source/internal/commitguard/prepared_inline_file.go",
+      "mode": 384
+    },
+    {
+      "blob": "4024de2feebec5e9045778e133e8a80ec64221d7",
+      "bytes": 6290,
+      "sha256": "13c4429c666d2450b6a1a544afec6a8b535549655437ca46fd5609e18ee16a1c",
+      "path": ".runtime-artifacts/sdk-source/internal/commitguard/prepared.go",
+      "mode": 384
+    }
+  ],
+  "sourceMap": {
+    "gitBlob": "8eec06322c734b760e5e5c1e956b24217e69f92e",
+    "bytes": 377878,
+    "sha256": "9170a3c1e61d68241aa72019c327751703323d2003da90c1f47e1aa67ebb9ac9",
+    "sourceFiles": 1670
+  },
+  "selection": {
+    "parents": [
+      "TestPreparedRenditionGuardInlineAndFullDurableStorage",
+      "TestPreparedRenditionGuardRejectsMetadataAndTokenConfusion",
+      "TestPreparedRenditionGuardCurrentACLAndCancellationAtStorage",
+      "TestPreparedRenditionGuardLostAckKnownHistoryStillRequiresWriter"
+    ],
+    "subcases": {
+      "TestPreparedRenditionGuardInlineAndFullDurableStorage": [
+        "inline-exif",
+        "full-large"
+      ],
+      "TestPreparedRenditionGuardRejectsMetadataAndTokenConfusion": [
+        "wrong-variant",
+        "wrong-original",
+        "missing-ancestry",
+        "wrong-name",
+        "wrong-mime",
+        "wrong-hash",
+        "wrong-bytes",
+        "mixed-tier",
+        "not-sealed",
+        "extra-cleartext",
+        "wrong-owner",
+        "wrong-size",
+        "wrong-dataset",
+        "encrypted",
+        "changed-reserved-payload",
+        "ordinary-token",
+        "original-inline-token",
+        "missing-deferred"
+      ],
+      "TestPreparedRenditionGuardCurrentACLAndCancellationAtStorage": [
+        "head-advance",
+        "rekey",
+        "revoked-writer",
+        "cancelled"
+      ],
+      "TestPreparedRenditionGuardLostAckKnownHistoryStillRequiresWriter": []
+    },
+    "counts": {
+      "parents": 4,
+      "children": 24,
+      "events": 28
+    },
+    "allNotRun": true
+  },
+  "findings": [],
+  "wholeReadAndCorrespondence": {
+    "completeNewTestBody": true,
+    "completeRenditionGuardAndCurrentCommonGuardBodies": true,
+    "completeThreeFixtureHelperBodies": true,
+    "completeOriginalInlineAndPreparedBodies": true,
+    "allInputsUTF8LengthSHA256GitSHA1Joined": true,
+    "allOriginalDependencyRowsAndModesJoinedToFrozenUnion": true,
+    "originalHelperMethodsSelectedAgain": false
+  },
+  "checks": [
+    {
+      "area": "Fixture construction",
+      "conclusion": "newFixture creates disposable real keys, native ACL storage and anystore state. Its cleanup closes trees before the DB and t.TempDir cleanup. inlineGuardTree creates the existing deterministic plaintext payload carrier for the actual fixture Space/owner, enables the real deferred updater, holds its lock and registers unlock/close. The new controls reuse these exact helpers without changing them."
+    },
+    {
+      "area": "Signed and sealed body",
+      "conclusion": "renditionGuardBytes derives the actual current ACL read key, seals EncPayload metadata, constructs the exact payloads anyenc wire fields and obtains signed native bytes through tree.PrepareChange. The inline EXIF fixture intentionally keeps opaque JSON-like bytes with image/jpeg metadata. The full-tier case uses a syntactically valid synthetic CID and key; the test does not upload or independently possess the content DAG behind that CID."
+    },
+    {
+      "area": "Successful storage ordering",
+      "conclusion": "Both positive children use PreparedRenditionContext and the real native AddRawChangesWithUpdater path. The observing storage checks ACL lock ownership before and after the underlying AddAll. The updater reads back the exact envelope and requires guard.committed, then the test checks one write/one callback, released ACL lock, exact variant/original metadata, and refusal under the unchanged original inline parser."
+    },
+    {
+      "area": "Metadata and token refusals",
+      "conclusion": "All eighteen explicit modes retain a valid baseline constructor, then alter only the named metadata, wire, encryption, reserved payload or mode. inlineEnvelope closes author/root/type/timestamp/payload correspondence; renditionPayloadLocked checks exact sealed fields and tier-specific shape; original inlinePayloadLocked rejects variant fields. Ordinary tokens and missing deferred state are rejected by the exact addPreparedRaw guard before durable storage. Each child requires an error and no stored envelope. These are non-nil-error assertions, not eighteen distinct typed error claims."
+    },
+    {
+      "area": "Current ACL and cancellation",
+      "conclusion": "The four children first prepare a valid guarded envelope, then advance the ACL, rotate keys by removing another writer, revoke the writer, or cancel the current context. The assertions target the exact ErrNativeACLChanged, list.ErrInsufficientPermissions or context.Canceled branches and require unchanged tree heads, no guard.committed witness and no durable envelope."
+    },
+    {
+      "area": "Lost acknowledgment",
+      "conclusion": "The unchanged lostPreparedAckStorage commits through the real underlying AddAll before returning its injected error. The new test retains that error, verifies exact stored envelope bytes and nonzero local AddSeq, permits the known history check while Writer authority remains, and requires typed insufficient-permission refusal after removal. This is storage/ACK-loss injection, not an abrupt process-crash or network acceptance test."
+    },
+    {
+      "area": "Selection",
+      "conclusion": "Exactly four new top-level methods and twenty-four named child cases are present: 2 positive tier children, 18 metadata/token refusal children and 4 current ACL/cancellation children. Their future required total is 28 test events. The fourth parent has no child cases. The separate C16 controller must require every selected terminal and refuse FAIL/SKIP/missing/extra-selected events; no execution evidence is supplied here."
+    }
+  ],
+  "limits": [
+    "This peer does not repeat Root's complete rendition production or service review.",
+    "The guard fixture's original file identifier is private synthetic metadata. Actual original-row liveness, same-plan ledger identity, observed tag uniqueness and synchronized duplicate refusal belong to separate service/native4 controls.",
+    "The full-tier root is metadata-only; there is no content availability, cloud upload, retained account, current App or Apple ABI acceptance.",
+    "Original helper test bodies are compile dependencies only in this new cohort and are not selected for replay.",
+    "No Go parse, formatting, typecheck, compile, test or native run occurred, and no Oracle or other host was accessed."
+  ],
+  "effects": {
+    "gitOnly": true,
+    "sourceEdits": 0,
+    "hostCalls": 0,
+    "compilerCalls": 0,
+    "testCalls": 0,
+    "nativeCalls": 0,
+    "accountAccess": 0
+  }
+}

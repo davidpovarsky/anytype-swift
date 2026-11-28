@@ -1,0 +1,188 @@
+{
+  "schema": "pinkha-n-c16-rendition-ledger4-fixture-source-peer-v1",
+  "status": "CLEAR_SCOPED_CONSTRUCTOR_REFUSAL_DURABILITY_SOURCE_REVIEW_NOT_EXECUTED",
+  "repository": "davidpovarsky/anytype-swift",
+  "currentTest": {
+    "blob": "a893fa0d590adb3a119f9503e32d98a9e9a50b67",
+    "bytes": 10477,
+    "sha256": "6bd0fc13f8e130823479cb6e81097a58ac6320042d8232135d79d5c437005bcc",
+    "path": ".runtime-artifacts/sdk-source/internal/migrationintent/rendition_test.go",
+    "mode": 384
+  },
+  "preservedTest": {
+    "blob": "508f90840de6eb17daabbf5a1b6d11b3aa5dd4d9",
+    "bytes": 10457,
+    "sha256": "6ba8070ead5e322d8ed4239bdefd6d7c9fae79d5ef3d3dc9d0a1ee6f79f6e52f",
+    "path": ".runtime-artifacts/sdk-source/internal/migrationintent/rendition_test.go",
+    "mode": 384
+  },
+  "correctionProof": {
+    "blob": "4221dd5b4721f021a4676b2c452cc464849c5bb1",
+    "bytes": 1932,
+    "sha256": "e526b640a010e789a92bf5b4d84357c6a4dadafe83d25e194064e4ea99d3b0ba"
+  },
+  "production": {
+    "blob": "8d51ba18050cad598eb7d2a280f323248f36d8ad",
+    "bytes": 15621,
+    "sha256": "49dc75deb3b864670f26f698fb5ba10d73d244b9ae2a934a1f07b65332fd0e45",
+    "path": ".runtime-artifacts/sdk-source/internal/migrationintent/rendition.go",
+    "mode": 384
+  },
+  "dependencies": [
+    {
+      "blob": "a269d26bd0b60fc8c8f7e15dc4f4c45305d645c1",
+      "bytes": 8704,
+      "sha256": "364981062bac5c8e8ec9367cad80ea751c9dd997b262a94f82d33c559d90863e",
+      "path": ".runtime-artifacts/sdk-source/internal/migrationintent/store_test.go",
+      "mode": 384
+    },
+    {
+      "blob": "06ac9ddc614311023c0cef882788cb200c27d0f9",
+      "bytes": 14014,
+      "sha256": "5bfecfd33940b932907f6208398009bfd1ba90e597402c84467187384e4dda15",
+      "path": ".runtime-artifacts/sdk-source/internal/migrationintent/store.go",
+      "mode": 384
+    },
+    {
+      "blob": "be45a630afb7206ce4c9bf05cd3050a1ed2c5036",
+      "bytes": 5536,
+      "sha256": "31072f04507163e06277893a7fe893ed51b81a3fef9696fac903c2b813fb00c3",
+      "path": ".runtime-artifacts/sdk-source/internal/migrationintent/inline_file.go",
+      "mode": 384
+    },
+    {
+      "blob": "da0cfaa9ed44188923fa82cd8814b2fa363a47b7",
+      "bytes": 1016,
+      "sha256": "23b611a4a407a9b2fb0db3a2056580881d386a01f2131f072bb60561d11770af",
+      "path": ".runtime-artifacts/sdk-source/internal/migrationintent/file_payload.go",
+      "mode": 384
+    }
+  ],
+  "otherRead": {
+    "fileLedger": {
+      "blob": "a3c57b54ebb5d67501b2cd4c04af36f020c582a9",
+      "bytes": 8001,
+      "sha256": "da86fe4aff406aac7d9bbe9ab773e2ca4e618c0a1a2eca3963b4db444e87c964"
+    },
+    "officialCloseAPI": {
+      "blob": "0628ede5583f6ed4827a3453f57b20266c05b9ce",
+      "bytes": 86950,
+      "sha256": "5d202c443db3d3c75da7cf6de206f49c70af0d8724b7cd28975397e29208c4ad",
+      "repository": "anyproto/any-store",
+      "tagCommit": "ae3a6a7ffb6b8ffe036f1f5ae0ab1079ac20c3b3",
+      "scope": "Whole body fetched/hash-joined; only the concrete Close and related API span is relied on. This is an official tagged API source join, not new installed-module qualification."
+    }
+  },
+  "originalMap": {
+    "gitBlob": "8eec06322c734b760e5e5c1e956b24217e69f92e",
+    "bytes": 377878,
+    "sha256": "9170a3c1e61d68241aa72019c327751703323d2003da90c1f47e1aa67ebb9ac9",
+    "files": 1670,
+    "currentTestReplacementRequiresSeparateQualificationDelta": true
+  },
+  "finding": {
+    "id": "FIRST_DB_FAILURE_PATH_CLOSE",
+    "original": "The first openTestStore return in the restart subtest was not registered for close before assertions. openTestStore registers no cleanup.",
+    "correction": "a893 registers defer db.Close() immediately after that first successful open. Go evaluates the receiver at defer registration, so it retains the first handle through later reassignment. Explicit checked close, reopen and the second handle's defer remain exact.",
+    "wholeUniqueLiteralForwardInverse": true,
+    "originalAssertionsAndSelectorsUnchanged": true,
+    "secondaryCloseAPI": "The read official anystore v2.5.0 db.Close uses closed.CompareAndSwap and returns ErrDBIsClosed on a second call; the ignored deferred repeat does not reopen or close the replacement handle.",
+    "observedRuntimeFailure": false,
+    "resolution": "CORRECTED_IN_NEW_QUALIFICATION_ONLY_TEST_SOURCE"
+  },
+  "selection": {
+    "parents": [
+      "TestPreparedRenditionLedgerLostAckRestartKeepsFirstKeyAndEnvelope",
+      "TestPreparedRenditionLedgerRejectsForeignOriginalAndSamePlanDrift",
+      "TestPreparedRenditionLedgerTagClaimIsLocalAndImmutable",
+      "TestPreparedRenditionLedgerEveryRetryRequiresDurabilityBarrier"
+    ],
+    "children": {
+      "TestPreparedRenditionLedgerLostAckRestartKeepsFirstKeyAndEnvelope": [
+        "bytes-0",
+        "bytes-4095",
+        "bytes-4096"
+      ],
+      "TestPreparedRenditionLedgerRejectsForeignOriginalAndSamePlanDrift": [
+        "account",
+        "space",
+        "store",
+        "plan",
+        "plan-hash",
+        "owner",
+        "file",
+        "source",
+        "source-digest",
+        "fingerprint",
+        "self-intent",
+        "rendition-parent"
+      ],
+      "TestPreparedRenditionLedgerTagClaimIsLocalAndImmutable": [],
+      "TestPreparedRenditionLedgerEveryRetryRequiresDurabilityBarrier": []
+    },
+    "counts": {
+      "parents": 4,
+      "children": 15,
+      "events": 19
+    },
+    "oldMethodsSelected": 0,
+    "allNotRun": true
+  },
+  "checks": [
+    {
+      "area": "Original constructor",
+      "conclusion": "The original inline file uses the exact Store identity, valid 64-hex plan/intent bindings, matching JSON spec/sourceSpec and fingerprint, one record ID, two distinct owner/carrier dependency rows and nonempty opaque envelope/payload/root values. ReserveInlineFile validates and durably stores this private ledger fixture. Opaque envelope bytes are deliberate; no signature or native append is simulated by the ledger control."
+    },
+    {
+      "area": "Rendition constructor and tier boundary",
+      "conclusion": "The new binding retains account/Space/store/plan and names the exact prior kind/intent/fingerprint/file/source-key/spec digest. Bodies 0 and 4095 use inline bytes and no key. Body 4096 reserves the first 32-byte key and supplies a canonical generated synthetic CID plus exact size, lowercase SHA256, intent and fingerprint. The newly read 1016-byte FilePayload.Validate definition confirms those required fields and InlineMaxSize through 512 MiB limits. The synthetic full-tier root does not establish a payload DAG or upload."
+    },
+    {
+      "area": "Lost acknowledgment and restart",
+      "conclusion": "The three size children retain the first draft and envelope, close and reopen the actual isolated anystore DB, require unchanged private store identity, and compare the recovered draft/key and first envelope despite proposing different raw bytes/change ID. The source establishes a meaningful graceful-reopen/lost-reply control, not an abrupt process crash or transport test."
+    },
+    {
+      "area": "Typed original identity refusal",
+      "conclusion": "The twelve children mutate one field at a time and call the real LoadRenditionOriginal. Account/Space/store mismatch and self-intent/rendition-parent fail with ErrScope; valid but different plan, plan hash, owner, file, original source key, source digest or fingerprint fail with ErrCollision. The unchanged positive original joins afterward and no rendition draft is present. The shallow copied values here contain only value/string fields, so mutations do not poison the baseline."
+    },
+    {
+      "area": "Local tag reservation",
+      "conclusion": "The first same-owner/original/tag claim is retained. A different logical intent for that same tag must fail and leave its draft absent; that rolled-back intent can subsequently name a distinct tag. Retrying the first intent returns the same draft. The test expressly makes no cross-device uniqueness or ACL claim."
+    },
+    {
+      "area": "Repeated durability barriers",
+      "conclusion": "failingCheckpointDB overrides only Flush and increments a counter. Both first and retried draft reservations, then first and retried complete reservations, must report their exact durability errors even though logical rows are readable. Counter assertions require two and four failed barriers. The ordinary Store on the same DB must subsequently accept the retained exact values and pass EnsureDurable. Readable logical state is never treated as append admission."
+    }
+  ],
+  "independentlyVerified": {
+    "wholeNewAndOldTestBodies": true,
+    "wholeNewLedgerAndInlineBodies": true,
+    "exactStoreConstructorBindingPersistenceAndDurabilitySpans": true,
+    "wholeFilePayloadDefinition": true,
+    "allInputUTF8LengthSHA256GitSHA1Joined": true,
+    "originalDependenciesAndModesJoinedToFrozenUnion": true,
+    "oneLineWholeInverse": true
+  },
+  "reportedRootSourceRead": {
+    "definitionGit": "da0cfaa9ed44188923fa82cd8814b2fa363a47b7",
+    "rootReadPacketGit": "1a717a3d193d8821dfda5c1c90db8fe6749639de",
+    "packetBytes": 162417,
+    "packetSHA256": "dadc66d6a1d905c19a7947b743f549ae0ee7fb54e00ee8889cfa20102884939c",
+    "NReadOnlyTheWholeDefinitionBlob": true,
+    "NDidNotRequalifyWholeRootReadPacket": true
+  },
+  "limits": [
+    "The published native16 and union source/maps are unchanged. Future C16 preparation must explicitly apply the one-file test correction and bind its complete qualification-map inverse.",
+    "No new product authority, live original/carrier liveness, signed native bytes, synchronized duplicate-tag behavior, current lease, external service, cloud or App acceptance is established by these private-ledger fixtures.",
+    "The real native4, guard4 and HTTP4 groups remain separately attributed.",
+    "No Go parser, formatter, compiler, test, native, Oracle or account operation was run by N."
+  ],
+  "effects": {
+    "gitOnly": true,
+    "productionChanges": 0,
+    "hostCalls": 0,
+    "compilerCalls": 0,
+    "testCalls": 0,
+    "nativeCalls": 0
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "pinkha-c-rendition-ledger-close-registration-correction-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_NOT_COMPILED_NOT_RUN",
+  "path": ".runtime-artifacts/sdk-source/internal/migrationintent/rendition_test.go",
+  "before": {
+    "gitBlob": "508f90840de6eb17daabbf5a1b6d11b3aa5dd4d9",
+    "bytes": 10457,
+    "sha256": "6ba8070ead5e322d8ed4239bdefd6d7c9fae79d5ef3d3dc9d0a1ee6f79f6e52f"
+  },
+  "after": {
+    "bytes": 10477,
+    "sha256": "6bd0fc13f8e130823479cb6e81097a58ac6320042d8232135d79d5c437005bcc",
+    "gitBlob": "a893fa0d590adb3a119f9503e32d98a9e9a50b67"
+  },
+  "edits": [
+    {
+      "before": "\t\t\tdb, s := openTestStore(t, path)\n\t\t\toriginal := renditionLedgerOriginal(t, s)",
+      "after": "\t\t\tdb, s := openTestStore(t, path)\n\t\t\tdefer db.Close()\n\t\t\toriginal := renditionLedgerOriginal(t, s)",
+      "occurrences": 1
+    }
+  ],
+  "scope": "Register captured first database close immediately after open; retain checked explicit close, reopen, second defer, all assertions and names. No production change or run.",
+  "finding": "N source review found the first openTestStore database had no registered close before assertions; openTestStore itself registers no cleanup. A failed require could retain an open DB through TempDir cleanup.",
+  "preserved": {
+    "publishedNative16Source": "6f235ad6aa3a5225769be3a3d42c041c651cbba3",
+    "publishedUnionSource": "f0be6b439d369055138441d446a29600d13c7e49",
+    "originalTestUnchanged": true
+  },
+  "selection": {
+    "sameFourParentNames": true,
+    "unchangedAllAssertions": true,
+    "methodsSelectedAdded": 0
+  },
+  "checks": {
+    "uniqueLiteralEdit": true,
+    "wholeForwardExact": true,
+    "wholeInverseExact": true,
+    "wholeReadbackExact": true
+  },
+  "scopeLimit": "This source-only test successor will be an explicit qualification-map delta on the separate C16 controller. No published union map or installed N64 selection is modified."
+}

@@ -1,0 +1,155 @@
+{
+  "schema": "pinkha-e-rendition-native4-constructor-coverage-source-peer-v1",
+  "verdict": "SOURCE_CLEAR_IN_REQUESTED_CONSTRUCTOR_AND_COVERAGE_SCOPE",
+  "repository": "davidpovarsky/anytype-swift",
+  "inputs": [
+    {
+      "name": "tests",
+      "gitBlob": "ed3d299092a1cb41637d662b789266526f8b292e",
+      "bytes": 23114,
+      "sha256": "b953fcf9b14ce8f78600379c00f5202064ee9e1d8f8324bcae1590d21a73384b"
+    },
+    {
+      "name": "space",
+      "gitBlob": "3840667d520b6d65143321e2c0eb27cae10f265c",
+      "bytes": 2541,
+      "sha256": "6231d5644061e829b2581451e8dced1450dafd8bd98ed35299ab3764a978bd97"
+    },
+    {
+      "name": "adapter",
+      "gitBlob": "ab90fe8740242e96e5e401ec34bb95adb0f1fb65",
+      "bytes": 11572,
+      "sha256": "98de4c1520b7961aac66d27acd762aef2e15395215269f613d580235adbcb3b4"
+    },
+    {
+      "name": "ledger",
+      "gitBlob": "8d51ba18050cad598eb7d2a280f323248f36d8ad",
+      "bytes": 15621,
+      "sha256": "49dc75deb3b864670f26f698fb5ba10d73d244b9ae2a934a1f07b65332fd0e45"
+    }
+  ],
+  "unchangedHelpers": [
+    {
+      "path": "internal/pinkha/migrationnative/native_test.go",
+      "gitBlob": "720c361593380b1adcaf558fe204f46076b71d9f",
+      "bytes": 10830,
+      "sha256": "539c78e9c135d944f49e03782bb43da169297d41fcf3b74da43d1189410c5721",
+      "mode": 384,
+      "base3552AndCurrent437d": true
+    },
+    {
+      "path": "internal/pinkha/migrationnative/peer_test.go",
+      "gitBlob": "91eb432a26572378ad69c46e51754635e36d4600",
+      "bytes": 8353,
+      "sha256": "322236568ac674855cd02623213241b1cab8d4bbf033648ba731ef2ca4849ed0",
+      "mode": 384,
+      "base3552AndCurrent437d": true
+    },
+    {
+      "path": "internal/pinkha/migrationnative/inline_file_test.go",
+      "gitBlob": "c6a2ebd824be21b428c0ff129100529f2a358bc2",
+      "bytes": 15460,
+      "sha256": "c9dfa9f627515313985e21ac654693a66d2d6402a0b7a2760ff0f378a590ec30",
+      "mode": 384,
+      "base3552AndCurrent437d": true
+    },
+    {
+      "path": "internal/pinkha/migrationnative/file_test.go",
+      "gitBlob": "5f1005bb3af32a8232e4ab413add7e6459c2d0b8",
+      "bytes": 11445,
+      "sha256": "c6c01205838b9cab9cfaab69ed90693fbd759d8fba9edd5d5b3cdc6b974c1adc",
+      "mode": 384,
+      "base3552AndCurrent437d": true
+    }
+  ],
+  "selected": {
+    "parents": [
+      "TestPreparedRenditionNativeSamePlanRestartAndExactVariantReadback",
+      "TestPreparedRenditionNativeOriginalBindingBodyAndPendingOwnerRefusals",
+      "TestPreparedRenditionNativeTagReservationAndObservedAmbiguity",
+      "TestPreparedRenditionNativePeerIntroducedDuplicateRefusesCompletion"
+    ],
+    "parentCount": 4,
+    "childNames": [
+      "fingerprint",
+      "source-digest",
+      "source-key",
+      "file-id",
+      "owner",
+      "plan",
+      "plan-hash",
+      "store",
+      "rendition-as-original",
+      "original-tag"
+    ],
+    "children": 10,
+    "expectedGoEvents": 14,
+    "run": false,
+    "oldHelperFileMethodsSelected": false,
+    "oldCrashChildSelected": false
+  },
+  "review": {
+    "constructorJoins": [
+      "The original nativeConfig installs actual Any Page/DataView Types, Editor/Chat/claims modules and default SDK Files. New sources invoke actual anysyncsdk.Open, Space creation, native current-writer owner creation, existing PreparedFile/PreparedInlineFile APIs and the new actual Files service.",
+      "newSeeds uses an actual Ed25519 account/device pair. The peer control uses the same account and a second independently generated device key, distinct temporary stores and real P2P transports. The inherited driver changes discovery only; actual handshake, Space synchronization and incoming signed head/materialized rows are asserted.",
+      "nativeInput serializes the supplied source spec, SHA-256 binds those source bytes and a deterministic source-key intent, and uses actual native MigrationCapabilities.StoreID. commitOf retains the exact contract/store/plan/intent/fingerprint tuple.",
+      "The new original/rendition fixture values satisfy current spec constructors: original Kind comes from the actual original receipt; nonempty actual native owner/file IDs; SHA-256 tuples; non-original tags; bounded UTF-8 names and opaque MIME/body semantics.",
+      "The first control's original is exactly 4096 bytes (full tier); renditions are 8192 bytes (full tier), 4095 bytes (inline) and a small opaque EXIF-like JSON byte array. It does not claim image decoding, semantic image Type creation or remote durability."
+    ],
+    "coverage": [
+      {
+        "method": "TestPreparedRenditionNativeSamePlanRestartAndExactVariantReadback",
+        "findings": "Creates and commits an exact full-tier original, prepares three sibling tags with exact same-plan original identity and deterministic carrier, proves no row at preparation, closes/reopens actual SDK after the first prepare and again after all completions. Lost-ACK retries assert exact receipt fields, current status, direct file and original+variant plaintext bytes/SHA, final four-file census, and unchanged original receipt. Graceful reopen coverage only; no new abrupt process-crash claim."
+      },
+      {
+        "method": "TestPreparedRenditionNativeOriginalBindingBodyAndPendingOwnerRefusals",
+        "findings": "Ten subcases reach their intended typed refusal. Original fingerprint/source digest/source key/file ID/owner/plan/hash collisions reach LoadRenditionOriginal; invalid original kind/tag stop at Validate; foreign store stops at journal Check. All verify no body read and no completed intent. Separate bad-body draft/retry collision checks, changed-owner pending commit, cancelled call and deleted-original pending commit observe no new rendition row or original resurrection."
+      },
+      {
+        "method": "TestPreparedRenditionNativeTagReservationAndObservedAmbiguity",
+        "findings": "Same local original+tag reservation refuses a different intent before body reads; equal rendition bytes under distinct explicit tags remain admissible. An unchanged ordinary Attach creates a different sibling with the same tag; status, commit and known-prepare each refuse ErrMigrationRenditionAmbiguous. Only an explicit ordinary Delete resolves ambiguity, after which the exact original prepared completion returns and the active-file census is three."
+      },
+      {
+        "method": "TestPreparedRenditionNativePeerIntroducedDuplicateRefusesCompletion",
+        "findings": "Two actual SDK/device stores first prove exact ordinary original/rendition arrival, and prove B has no A private original intent. B's ordinary Attach then introduces a distinct duplicate tag. A explicitly waits until that row arrives through native SyncHeads/Get before requiring the same typed ambiguity error from status/commit/known-prepare. A's original selected row remains intact. Local peer status is asserted on both SDKs and NetworkPeers remains zero."
+      }
+    ],
+    "sourceSpecQuestion": {
+      "question": "Test2 mutates native spec after nativeInput captured SourceSpec; would that fail an earlier inconsistent-spec gate?",
+      "resolution": "No blocker in the exact current code. The Files adapter checks input.SpecSHA256 == Digest(input.SourceSpec). RenditionFingerprint binds native Spec and SourceSpec separately, as intended by the source-preservation contract, and does not demand byte equality of those two encodings. The unchanged original SourceSpec remains valid; original-ledger identity errors are reached as asserted.",
+      "noFixtureOrProductionChangeRequested": true
+    },
+    "actualNativeStateJoins": [
+      "Previously reviewed ab2c Store path joins original private ledger to exact deterministic carrier and original current signed row under actual owner/carrier locking; found original must be committed.",
+      "MigrationRenditionState turns current-owner or original invalidation into the explicit obsolete outcome while preserving no append, matching pending-owner/deletion assertions.",
+      "Previously reviewed 95f63 Object path requires exact signed rendition CID/raw and unchanged native field origins, then scans current carrier rows for duplicate Variant/VariantOf rather than relying on ordinary first-match Open.",
+      "Private tag reservation is explicitly local. The peer test demonstrates a later synchronized duplicate can invalidate completion; neither the tests nor source claim global cross-device uniqueness."
+    ]
+  },
+  "provenance": {
+    "previousSignedGuardPeer": {
+      "gitBlob": "2ecf2a1af9ff531c327f0bf2b89242877a3d694d",
+      "bytes": 7186,
+      "sha256": "b97de8d38769ecfa9a77c5280681e4eb5080e4ac1eb97cb85b5167d49ce71538"
+    },
+    "storeRevisited": "ab2c5b88fc818336245cafe5139124c4d093c7c4",
+    "objectRevisited": "95f63a3cff9cac821623d4ec96dc19e6f01071e9",
+    "testdataMapOnly": {
+      "path": "internal/pinkha/migrationnative/testdata/local.yml",
+      "bytes": 1137,
+      "sha256": "a3fe3c21144c2c82afa03b58014752c6bca6e5a9f3e69a1bc1b2b38415434756",
+      "mode": 384,
+      "wholeBodyReadInThisPeer": false
+    },
+    "outputTruncation": "One combined helper display was truncated in the middle of the old inline test file; the relevant unchanged inlineSpec constructor was separately displayed completely. No full old-test-body review is claimed or needed for their exclusion."
+  },
+  "limits": [
+    "This is source-only constructor/API/assertion coverage, not Go parsing, compilation, test execution, native admission, network operation or a runtime resource grant.",
+    "The original tests in the four helper files are compile-only dependencies for this cohort; the exact four anchored parents and ten named subcases are the proposed selection.",
+    "The two SDK peers and signed operations are real code paths in the candidate test source; they have not run in this review.",
+    "Public YAML fixture has only its exact map identity here; eventual controller must admit its complete bytes and real runtime/network policy. No fresh external-service or live-network absence claim.",
+    "SDK shutdown and complete process-group closure remain eventual runtime-controller obligations. This peer does not promote ignored inherited cleanup returns into a positively observed drain.",
+    "The separate four signed-guard test file is not covered here.",
+    "No broad production requalification; C and Root retain service/transitive native integration responsibility."
+  ]
+}

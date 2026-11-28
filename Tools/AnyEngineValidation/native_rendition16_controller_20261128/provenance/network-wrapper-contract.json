@@ -1,0 +1,1795 @@
+{
+  "schema": "pinkha-n-c16-loopback-wrapper-source-contract-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_INSTALLED_OR_EXECUTED",
+  "repository": "davidpovarsky/anytype-swift",
+  "source": {
+    "basename": "native_loopback_only.py",
+    "gitBlob": "e53c119f0438c5d39cddd3fbf5fdf93b25b1050f",
+    "bytes": 34205,
+    "sha256": "7a856daff7923e7f1b2e39610620b1a6f1e2d7c44e95c6df83ec82fdbbebabd1",
+    "wholeReadback": true
+  },
+  "caller": {
+    "owner": "Separate C16 controller; unchanged f9 lifecycle/process owner",
+    "ownerSource": {
+      "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+      "bytes": 9527,
+      "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+    },
+    "parentDriverAuthority": "Already whole-admitted actual Runtime18 f832 goToolchain.driver, freshly pinned by parent before this command. Parent supplies all three exact values; no guessed tool hash or optional fallback.",
+    "invocation": "pinned-python -I -B native_loopback_only.py --driver-bytes <known_go.driver.bytes> --driver-sha256 <known_go.driver.sha256> --receipt <fixed OUTPUT>/native-loopback-policy.json --exec <known_go.driver.path> <fixed native4 Go test tail>",
+    "requiredDriverFields": [
+      "path",
+      "bytes",
+      "sha256"
+    ],
+    "f9StandardFDs": "DEVNULL stdin; same newly owned folder/original.log for stdout and stderr; start_new_session=True. All inherited descriptors above2 close before namespace setup."
+  },
+  "fixedScope": {
+    "output": "/mnt/development/projects/evidence/pinkha-w1-fresh-files-open-20261127/native-rendition16-attempt1",
+    "cwd": "OUTPUT/source",
+    "tmpdir": "OUTPUT/fixtures",
+    "gotmpdir": "OUTPUT/temporary",
+    "gocache": "/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127",
+    "gomodcache": "/root/go/pkg/mod",
+    "package": "github.com/anyproto/any/internal/pinkha/migrationnative",
+    "goTail": [
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "2",
+      "-parallel=1",
+      "-timeout=420s",
+      "-run",
+      "^(TestPreparedRenditionNativeOriginalBindingBodyAndPendingOwnerRefusals|TestPreparedRenditionNativePeerIntroducedDuplicateRefusesCompletion|TestPreparedRenditionNativeSamePlanRestartAndExactVariantReadback|TestPreparedRenditionNativeTagReservationAndObservedAmbiguity)$",
+      "github.com/anyproto/any/internal/pinkha/migrationnative"
+    ],
+    "noShell": true,
+    "noOtherTestSelection": true,
+    "parentGates": "All original source/resource/native/E117/Swift23/cache-release gates remain mandatory. The wrapper is no release or current cache-use grant."
+  },
+  "implementation": {
+    "setup": "Same owned child PID/PGID/session. Single-thread check; create only CLONE_NEWNET, compare its new dev/inode and all seven observed namespace identities, require exactly ifindex1/lo, raise only lo.",
+    "topology": "Read only the new task's route/address metadata. Require no external device/gateway/non-loopback routable prefix. IPv6 kernel unreachable sentinel routes may remain only with RTF_REJECT. Retain raw before/after route tables; compare exact semantic topology separately from changing route-use counters.",
+    "credentials": "Set no_new_privs, clear ambient capabilities, lock securebits0xEF, drop every supported capability bounding bit in the bounded 64-bit ABI, capset all effective/permitted/inheritable to zero, verify all five capability sets zero from current proc status.",
+    "syscalls": "Pinned libseccomp2.5.5/aarch64; fail on an unknown syscall/rule/attribute/load. New filter count must increase exactly1. Block namespace reentry/creation, privileged mount paths, ptrace/process_vm/pidfd_getfd, bpf, io_uring, capability resetting and process-group escape. clone3 returns ENOSYS for ordinary clone fallback; clone namespace bits are denied.",
+    "socketPolicy": "Only IPv4/IPv6 stream/datagram TCP/UDP and NETLINK_ROUTE metadata sockets are constructible. All other families, raw IP and every socketpair call are denied. In particular, a UNIX datagram pair cannot provide a reconnect path to a host pathname.",
+    "networkAdministration": "After capability removal and namespace/filter restrictions, the child cannot create an external device/route or return to a prior namespace through its allowed APIs. The parent owns cooperative fixture isolation; no resistance to an independent privileged host administrator is claimed.",
+    "inputPins": "NOFOLLOW physical path walk, NOATIME streaming hash and complete before/after identity for required driver. Retain its read-only CLOEXEC ELF descriptor, recheck it and fd-exec it exactly once. The policy library is separately pinned by the previously admitted full SHA; its explicit load atime observations are retained without restoration.",
+    "fdCleanup": "Every acquired raw descriptor/socket is latched while setup signals are masked; outer cleanup owns it even if unmask raises. The EXCL receipt writer covers acquisition, unmask, write and fsync with the same outer finally. Close all non-driver descriptors before exec; executable fd is CLOEXEC.",
+    "output": "Only one fixed new0600 policy receipt under the retained, rechecked private OUTPUT directory. EXCL prevents replacement; file and parent fsync are checked. Partial receipt/failure log remains. No cleanup/deletion or source/cache/account write is performed by the Python policy helper.",
+    "timeAndFailure": "10-second setup alarm plus monotonic checks cover setup, controls and durable receipt. The exact caller f9 command timeout/resource/group finalization remains the enclosing lifetime bound, including any interrupted cleanup/exec failure. Missing privilege, namespace feature, IPv6 support, library feature or any failed control refuses before Go exec. No retry/fallback mode.",
+    "stdout": "No policy preamble; successful exec hands stdout/stderr directly to Go JSON logging. Policy refusal writes at most2049 diagnostic bytes to the same owned stderr log and exits78."
+  },
+  "plannedControls": {
+    "positive": [
+      {
+        "family": 2,
+        "address": "127.0.0.1",
+        "tcpRoundTrip": true,
+        "udpReceived": true
+      },
+      {
+        "family": 10,
+        "address": "::1",
+        "tcpRoundTrip": true,
+        "udpReceived": true
+      }
+    ],
+    "negative": [
+      {
+        "control": "non-loopback-tcp-2",
+        "errno": 101
+      },
+      {
+        "control": "non-loopback-udp-2",
+        "errno": 101
+      },
+      {
+        "control": "non-loopback-tcp-10",
+        "errno": 101
+      },
+      {
+        "control": "non-loopback-udp-10",
+        "errno": 101
+      },
+      {
+        "control": "socket-unix",
+        "errno": 1
+      },
+      {
+        "control": "socket-packet",
+        "errno": 1
+      },
+      {
+        "control": "socket-vsock",
+        "errno": 1
+      },
+      {
+        "control": "socket-raw-ipv4",
+        "errno": 1
+      },
+      {
+        "control": "socketpair-invalid-result-pointer",
+        "errno": 1
+      },
+      {
+        "control": "setns-invalid-fd",
+        "errno": 1
+      },
+      {
+        "control": "unshare-zero",
+        "errno": 1
+      },
+      {
+        "control": "clone3-invalid-arguments",
+        "errno": 38
+      },
+      {
+        "control": "io_uring_setup-invalid-arguments",
+        "errno": 1
+      },
+      {
+        "control": "pidfd_getfd-invalid-arguments",
+        "errno": 1
+      }
+    ],
+    "negativeCount": 14,
+    "egressAddresses": [
+      "198.51.100.1:9",
+      "[2001:db8::1]:9"
+    ],
+    "egressPrecondition": "Negative route attempts happen only after fresh-only-lo topology checks, all-capability removal and filter activation. No packet route to the parent/external network is provisioned.",
+    "actualRun": false
+  },
+  "receipt": {
+    "filename": "native-loopback-policy.json",
+    "schema": "pinkha-c16-native-loopback-policy-v1",
+    "status": "POLICY_ARMED_BEFORE_EXEC_NOT_RUNTIME_ACCEPTANCE",
+    "maximumBytes": 32768,
+    "execCountAtReceipt": 0,
+    "requiredParentChecks": [
+      "Source bytes/hash and mandatory driver CLI tuple exactly equal already-admitted f832 values; receipt driver path/bytes/SHA and argv match those same values.",
+      "Receipt is a new owned regular0600 one-link file at the exact path, read whole/stably with integers preserved.",
+      "All fourteen exact negative names/errno/passed values and both positive family rows occur exactly; no skipped/extra substitute control.",
+      "Only network namespace identity changes within the recorded namespace comparisons; before netns matches caller's expected inherited netns. All caps zero, no_new_privs1, securebits239, new filter count exactly one greater.",
+      "Only-lo/gateway-free topology passes before and after; raw route counters are retained, not restored or treated as topology.",
+      "Rule count109 and rule hash equal the exact source contract; librarySHA equals3d128123...; no inherited network/namespace descriptor.",
+      "Caller obtains actual normal exit and positive group absence, then whole test/event/source/resource/fixture/cache closure. The pre-exec receipt alone cannot qualify a Go execution or C16 acceptance."
+    ]
+  },
+  "ruleManifest": {
+    "canonicalEncoding": "UTF-8 json.dumps(rules, sort_keys=True, separators=(',', ':')), no newline",
+    "count": 109,
+    "bytes": 6876,
+    "sha256": "fd40bf0af597b39519f87243ca03767475e873e608354bb8058bd67a65c8b4a3",
+    "rows": [
+      {
+        "syscall": "setns",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "unshare",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "mount",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "umount2",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "move_mount",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "open_tree",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "fsopen",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "fsconfig",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "fsmount",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "fspick",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "mount_setattr",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "ptrace",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "process_vm_readv",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "process_vm_writev",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "pidfd_getfd",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "open_by_handle_at",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "bpf",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "io_uring_setup",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "io_uring_enter",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "io_uring_register",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "capset",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "setsid",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "setpgid",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "clone3",
+        "errno": 38,
+        "comparisons": []
+      },
+      {
+        "syscall": "clone",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            7,
+            128,
+            128
+          ]
+        ]
+      },
+      {
+        "syscall": "clone",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            7,
+            131072,
+            131072
+          ]
+        ]
+      },
+      {
+        "syscall": "clone",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            7,
+            33554432,
+            33554432
+          ]
+        ]
+      },
+      {
+        "syscall": "clone",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            7,
+            67108864,
+            67108864
+          ]
+        ]
+      },
+      {
+        "syscall": "clone",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            7,
+            134217728,
+            134217728
+          ]
+        ]
+      },
+      {
+        "syscall": "clone",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            7,
+            268435456,
+            268435456
+          ]
+        ]
+      },
+      {
+        "syscall": "clone",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            7,
+            536870912,
+            536870912
+          ]
+        ]
+      },
+      {
+        "syscall": "clone",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            7,
+            1073741824,
+            1073741824
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            3,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            4,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            5,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            6,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            7,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            8,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            9,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            11,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            12,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            13,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            14,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            15,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            5,
+            17,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            1,
+            7,
+            15,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            1,
+            7,
+            15,
+            3
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            1,
+            7,
+            15,
+            4
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            1,
+            7,
+            15,
+            5
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            1,
+            7,
+            15,
+            6
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            1,
+            7,
+            15,
+            7
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            1,
+            7,
+            15,
+            8
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            1,
+            7,
+            15,
+            9
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            1,
+            7,
+            15,
+            10
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            1,
+            7,
+            15,
+            11
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            1,
+            7,
+            15,
+            12
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            1,
+            7,
+            15,
+            13
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            1,
+            7,
+            15,
+            14
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            1,
+            7,
+            15,
+            15
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            2,
+            4,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            2,
+            4,
+            2,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            2,
+            4,
+            3,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            2,
+            4,
+            4,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            2,
+            4,
+            5,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            2,
+            4,
+            7,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            2,
+            4,
+            8,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            2,
+            4,
+            9,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            2,
+            4,
+            10,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            2,
+            4,
+            11,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            2,
+            4,
+            12,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            2,
+            4,
+            13,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            2,
+            4,
+            14,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            2,
+            4,
+            15,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            2,
+            4,
+            16,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            2,
+            0
+          ],
+          [
+            2,
+            5,
+            18,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            1,
+            7,
+            15,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            1,
+            7,
+            15,
+            3
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            1,
+            7,
+            15,
+            4
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            1,
+            7,
+            15,
+            5
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            1,
+            7,
+            15,
+            6
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            1,
+            7,
+            15,
+            7
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            1,
+            7,
+            15,
+            8
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            1,
+            7,
+            15,
+            9
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            1,
+            7,
+            15,
+            10
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            1,
+            7,
+            15,
+            11
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            1,
+            7,
+            15,
+            12
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            1,
+            7,
+            15,
+            13
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            1,
+            7,
+            15,
+            14
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            1,
+            7,
+            15,
+            15
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            2,
+            4,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            2,
+            4,
+            2,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            2,
+            4,
+            3,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            2,
+            4,
+            4,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            2,
+            4,
+            5,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            2,
+            4,
+            7,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            2,
+            4,
+            8,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            2,
+            4,
+            9,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            2,
+            4,
+            10,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            2,
+            4,
+            11,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            2,
+            4,
+            12,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            2,
+            4,
+            13,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            2,
+            4,
+            14,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            2,
+            4,
+            15,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            2,
+            4,
+            16,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            10,
+            0
+          ],
+          [
+            2,
+            5,
+            18,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            4,
+            16,
+            0
+          ],
+          [
+            2,
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "syscall": "socketpair",
+        "errno": 1,
+        "comparisons": []
+      }
+    ]
+  },
+  "fixtureSources": [
+    {
+      "path": "internal/pinkha/migrationnative/native_test.go",
+      "gitBlob": "720c361593380b1adcaf558fe204f46076b71d9f",
+      "bytes": 10830,
+      "sha256": "539c78e9c135d944f49e03782bb43da169297d41fcf3b74da43d1189410c5721"
+    },
+    {
+      "path": "internal/pinkha/migrationnative/peer_test.go",
+      "gitBlob": "91eb432a26572378ad69c46e51754635e36d4600",
+      "bytes": 8353,
+      "sha256": "322236568ac674855cd02623213241b1cab8d4bbf033648ba731ef2ca4849ed0"
+    },
+    {
+      "path": "internal/pinkha/migrationnative/rendition_test.go",
+      "gitBlob": "ed3d299092a1cb41637d662b789266526f8b292e",
+      "bytes": 23114,
+      "sha256": "b953fcf9b14ce8f78600379c00f5202064ee9e1d8f8324bcae1590d21a73384b"
+    }
+  ],
+  "primarySourceJoins": [
+    {
+      "key": "seccomp_header",
+      "url": "https://raw.githubusercontent.com/seccomp/libseccomp/v2.5.5/include/seccomp.h.in",
+      "bytes": 25571,
+      "sha256": "b09c74515147beab1d6e59a07aca84053b2c12a01cc724dd0802c54e26c28a17",
+      "computedGitBlob": "ef4c6e4d09c5fd945ffa798cbad049c9db5a2745",
+      "claim": "Whole primary text read as source; constants/ABI only. No installed kernel-header identity asserted."
+    },
+    {
+      "key": "linux_securebits",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/include/uapi/linux/securebits.h",
+      "bytes": 2719,
+      "sha256": "25a7f7acb44f17118787fd0ed33d0ffb6371853a6ab745f5852db8d770acef00",
+      "computedGitBlob": "d6d98877ff1a93d5aa3fd15b6b611123fbbe58c5",
+      "claim": "Whole primary text read as source; constants/ABI only. No installed kernel-header identity asserted."
+    },
+    {
+      "key": "linux_capabilities",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/include/uapi/linux/capability.h",
+      "bytes": 13578,
+      "sha256": "ee832adca0d6db0866ddbf1dd3426c5a0df63901bf255bde77e4d8305cf5b5e0",
+      "computedGitBlob": "5bb9060986974726025eaabee24a0b720ff94657",
+      "claim": "Whole primary text read as source; constants/ABI only. No installed kernel-header identity asserted."
+    },
+    {
+      "key": "linux_if",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/include/uapi/linux/if.h",
+      "bytes": 11015,
+      "sha256": "7fb6b621b61c3e9794dfe0a3295df700c04ddaf2d2aaab4753a2426646a7b307",
+      "computedGitBlob": "797ba2c1562af285cb0d21afc93128f46002846d",
+      "claim": "Whole primary text read as source; constants/ABI only. No installed kernel-header identity asserted."
+    },
+    {
+      "key": "linux_route",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/include/uapi/linux/ipv6_route.h",
+      "bytes": 1923,
+      "sha256": "99c6a6699a60879445f20a6037f0db734deb9ffb968f4d78f36f9658d01be963",
+      "computedGitBlob": "593800a18799d9ea74e4f54df0222d2d628f6f2c",
+      "claim": "Whole primary text read as source; constants/ABI only. No installed kernel-header identity asserted."
+    },
+    {
+      "key": "linux_route4",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/include/uapi/linux/route.h",
+      "bytes": 2392,
+      "sha256": "26101b575b648585c1a6f34e20eca000e6ae4c869e632b987e9e3f9345b13eab",
+      "computedGitBlob": "a0de9a7331a297735fbfd0cee4acf4d18853e435",
+      "claim": "Whole primary text read as source; constants/ABI only. No installed kernel-header identity asserted."
+    },
+    {
+      "key": "linux_prctl",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/include/uapi/linux/prctl.h",
+      "bytes": 10671,
+      "sha256": "6feff68eef81225d5885ed3dd6e0644b6ec4881591e219041fcec87a67040e42",
+      "computedGitBlob": "370ed14b1ae0928ce23312ac8a882db89a78dfdc",
+      "claim": "Whole primary text read as source; constants/ABI only. No installed kernel-header identity asserted."
+    },
+    {
+      "key": "linux_sched",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/include/uapi/linux/sched.h",
+      "bytes": 6281,
+      "sha256": "1a4a3cef927a5b620add2879da2d469df4ebce135e033d8fff5264c010de535c",
+      "computedGitBlob": "3bac0a8ceab26ee78c37b425a76115aa21c20c06",
+      "claim": "Whole primary text read as source; constants/ABI only. No installed kernel-header identity asserted."
+    },
+    {
+      "key": "linux_sockios",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/include/uapi/linux/sockios.h",
+      "bytes": 6846,
+      "sha256": "69c8cd1427d631cd4950536c189ef4737fd9b6dd6c3833c628551dea55f6b240",
+      "computedGitBlob": "7d1bccbbef781f2c0064b568ee22dba135b5b87e",
+      "claim": "Whole primary text read as source; constants/ABI only. No installed kernel-header identity asserted."
+    }
+  ],
+  "interfaceDocumentation": [
+    "https://man7.org/linux/man-pages/man7/network_namespaces.7.html",
+    "https://man7.org/linux/man-pages/man2/unshare.2.html",
+    "https://man7.org/linux/man-pages/man7/capabilities.7.html",
+    "https://man7.org/linux/man-pages/man2/PR_SET_NO_NEW_PRIVS.2const.html",
+    "https://man7.org/linux/man-pages/man2/PR_CAPBSET_DROP.2const.html",
+    "https://man7.org/linux/man-pages/man2/seccomp.2.html",
+    "https://man7.org/linux/man-pages/man7/netdevice.7.html"
+  ],
+  "prepublicationSourceCorrections": [
+    "Corrected fixed CLI length19 before publishing.",
+    "Positive TCP reads accumulate exact bytes instead of assuming one recv returns all3.",
+    "Route-use counters are retained raw while stable topology is compared; no timestamp/metadata restoration.",
+    "Closed AF_UNIX datagram socketpair reconnect bypass by denying socketpair entirely.",
+    "Tightened standard FDs to the actual unchanged f9 owner shape.",
+    "Only unpublished in-memory drafts changed; no Python parse/import/runtime or source installation occurred."
+  ],
+  "effects": {
+    "gitBlobsOnly": true,
+    "hostCalls": 0,
+    "parserCalls": 0,
+    "compilerCalls": 0,
+    "goCalls": 0,
+    "nativeCalls": 0,
+    "accountCalls": 0
+  },
+  "limits": [
+    "No filesystem sandbox, host-administrator defense, cloud acceptance, current native engine, or App acceptance claim.",
+    "The four C16 native parents and every parent/child event still require actual current source/toolchain/fixture/result qualification.",
+    "Existing deny-all network helper remains unchanged for the other C16 groups. No legacy N64 or accepted queue methods are selected by this wrapper.",
+    "Native9 cache-growth failure remains a failure and releases neither E nor N/C runtime."
+  ]
+}
