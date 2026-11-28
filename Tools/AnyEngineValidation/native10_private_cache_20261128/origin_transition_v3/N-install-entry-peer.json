@@ -1,0 +1,143 @@
+{
+  "schema": "pinkha-n-origin-v3-installation-and-entry-source-peer-v1",
+  "reviewer": "N/network_files",
+  "repository": "davidpovarsky/anytype-swift",
+  "status": "CLEAR_SCOPED_SOURCE_ONLY_NO_INSTALLATION_OR_RUNTIME_GRANTED",
+  "inputs": {
+    "installer": {
+      "gitBlob": "961bffb00873d0f6778da6e2d35624683c8323d8",
+      "bytes": 7930,
+      "sha256": "2438c56b8529f01800b9c09e82106b16d2630a65c108a183e3624ee3317b3831"
+    },
+    "transport": {
+      "gitBlob": "45fe47e72fcbfbc89db5d667af6d73987d66a702",
+      "bytes": 3725,
+      "sha256": "440a55b51c4b77b779a945c542453f4349b4ef3c8f742506476ae75557a3eca6"
+    },
+    "preservedTransport": {
+      "gitBlob": "5b877a329363f3c4a6f2e6a569ead703c8b3fa08",
+      "bytes": 3468,
+      "sha256": "c8401718b420d342c328896d6f99bdb304eb0dc4bec009a6ec61c712f40b68f8"
+    },
+    "sourcePublication": "dab199082686652ced7f2d5c54bd888661f01140",
+    "prefix": "native10_private_cache_20261128/origin_transition_v3"
+  },
+  "exactChecks": {
+    "wholeSourcesRead": true,
+    "allGitIdentitiesAndWholeSHA256Joined": true,
+    "transportLiteralEdits": [
+      {
+        "before": "MARKER=\"--isolated-origin-v2-once\"",
+        "after": "MARKER=\"--isolated-origin-v3-once\""
+      },
+      {
+        "before": "TARGET=PREP/\"qualify_plain_cache_origin_v2.py\"",
+        "after": "TARGET=PREP/\"qualify_plain_cache_origin_transition.py\""
+      },
+      {
+        "before": "OUTPUT=Path(\"/mnt/development/projects/evidence/pinkha-w1-plain-cache-origin-v2-20261128-attempt1\")",
+        "after": "OUTPUT=Path(\"/mnt/development/projects/evidence/pinkha-w1-plain-cache-origin-v2-20261128-attempt2\")"
+      },
+      {
+        "before": "pinkha-native10-origin-caller-source-installation-v1",
+        "after": "pinkha-native10-origin-transition-source-installation-v1"
+      },
+      {
+        "before": "PASS_EXACT_ORIGIN_CALLER_CONTROLS_INSTALLED_NOT_EXECUTED",
+        "after": "PASS_EXACT_ORIGIN_TRANSITION_CONTROLS_INSTALLED_NOT_EXECUTED"
+      },
+      {
+        "before": "need(not os.path.lexists(OUTPUT),",
+        "after": "need(not os.path.lexists(OUTPUT) and not os.path.lexists(PREP/\"cache-origin-admission.json\"),"
+      },
+      {
+        "before": "\"one fresh output; prior partial artifacts may not be reused\"",
+        "after": "\"one fresh output and origin receipt; prior partial artifacts may not be reused\""
+      },
+      {
+        "before": "need(set(expected)=={str(PREP/n) for n in (\"qualify_plain_cache_origin_v2.py\",\"plain_cache_origin_pipe.py\",\"plain_cache_origin.py\",\"cache-atime-observation.json\")},\"only four reviewed installed controls\")",
+        "after": "need(set(expected)=={str(PREP/n) for n in (\"qualify_plain_cache_origin_transition.py\",\"plain_cache_origin_transition_pipe.py\",\"plain_cache_origin_transition.py\",\"cache-observer-directory-transition.json\",\"qualify_plain_cache_origin_v2.py\",\"plain_cache_origin_pipe.py\",\"plain_cache_origin.py\",\"cache-atime-observation.json\")},\"only eight reviewed installed controls\")"
+      },
+      {
+        "before": "len(target_raw)==15597",
+        "after": "len(target_raw)==15806"
+      },
+      {
+        "before": "7255a947c162274f9bd730fd5b5b672eeff90bcd09d6144caa419dbd633083a6",
+        "after": "2a8dcb8c7cb4ea1514585ac68f3233f901652a15f44414ef071c2bc5e425d2b2"
+      }
+    ],
+    "transportForwardWholeEquality": true,
+    "transportInverseWholeEquality": true,
+    "newSourceFiles": {
+      "plain_cache_origin_transition.py": {
+        "bytes": 58310,
+        "sha256": "d708b3bfadaf7e301805dc909aab93e13d8cae6025f7f69f46c9bf6a04d68294",
+        "gitBlob": "02bf55dfaac52466c5e3585c984d7ec4353862a2"
+      },
+      "plain_cache_origin_transition_pipe.py": {
+        "bytes": 17143,
+        "sha256": "4e43c092049a671ec3649118fc54a5fd263259ebdc4db93a2eed49909383789f",
+        "gitBlob": "ffc3a1ff2bdb3c04cf8301b018e42a3f58968546"
+      },
+      "qualify_plain_cache_origin_transition.py": {
+        "bytes": 15806,
+        "sha256": "2a8dcb8c7cb4ea1514585ac68f3233f901652a15f44414ef071c2bc5e425d2b2",
+        "gitBlob": "bbe77fe10f39172c63276a13c0b47a4b69765015"
+      },
+      "cache-observer-directory-transition.json": {
+        "bytes": 516,
+        "sha256": "da1474ad8d79312b4b1a61600bfeccd65715751ab59db767cbcceb7a47483d70",
+        "gitBlob": "4ce33eec68d2f329e3a857453811faaec8dc2ae5"
+      }
+    },
+    "totalNewSourceBytes": 91775,
+    "threePythonSourceBodiesCompiledOnlyByProposedInstaller": true,
+    "currentNoPythonParseOrExecution": true
+  },
+  "findings": [
+    {
+      "topic": "Fixed predecessor and new source admission",
+      "result": "CLEAR",
+      "detail": "Installer requires the exact1855-byte original installation raw SHA afcf7f65daa0fd33c6917178054c8b272a8b975342925d95b402086b2fc1ab0b, its successful source-only schema, exact physical PREP owner2064/1101866/0700/root:root, and absence of attempt2 plus cache-origin-admission.json. The fixed four-row payload has exact name/size/SHA/Git membership and whole decoded Git hashes. All91775 bytes are known new controls; no arbitrary path or payload is executed."
+    },
+    {
+      "topic": "Preserved original inputs and exclusive creation",
+      "result": "CLEAR",
+      "detail": "The opened NOFOLLOW/NOATIME preparation directory must initially contain exactly the four original controls. All original root:root0600 single-link file hashes and complete ten-field identities are joined before writes. Only four fixed new names are O_EXCL-created,0600-set, completely written and fsynced. The directory is fsynced, all four new files read back, all four originals re-read against their complete old identities, and final membership must be exactly eight. No overwrite, deletion, timestamp restoration, cache read or output-attempt creation exists."
+    },
+    {
+      "topic": "Failure and descriptor boundary",
+      "result": "CLEAR_WITH_EXPLICIT_LIMIT",
+      "detail": "Every file read/write has a closing finally, with the enclosing directory closed in the main finally. Any failed predicate or signal prevents successful completion; a partial newly created source file is preserved and blocks reusing that name. The installer does not implement a rollback or partial-installation receipt. Root must retain the original job result and not promote a printed success from a failed/nonzero/truncated job. The two direct directory listings are bounded by the installed15-second alarm and256MiB AS limit, not an incremental entry counter; they inspect only the already fixed private preparation directory, without recursion."
+    },
+    {
+      "topic": "Syntax-only and finite source preparation",
+      "result": "CLEAR",
+      "detail": "Exactly three .py bodies pass built-in compile(...,exec,dont_inherit=True) without eval/exec/import. The516-byte diagnostic remains exact data. Limits are15-second alarm,10-second CPU,256MiB AS,64KiB per-file FSIZE andzero core. Largest new file58310 is below65536; the declared payload123257 is below128000. This proposed parse is not a Go/Swift/native compile and was not run by this peer."
+    },
+    {
+      "topic": "Single current v3 caller handoff",
+      "result": "CLEAR",
+      "detail": "The isolated same-PID transport retains the original bootstrap, five-second elapsed-success source gate and single exec(compile()) outside a retry loop. It checks the actual installation schema, full ten-field identity and whole hash of all eight declared sources, current output/receipt absence, and exact15806-byte caller SHA2a8dcb8c. Only argv[0]=the fixed current caller is passed. The changed marker, current source/output names, installation schema/status, eight-source set, added receipt absence and caller pin are all ten declared reversible edits."
+    },
+    {
+      "topic": "Unchanged runtime ownership",
+      "result": "CLEAR",
+      "detail": "The transport does not modify the separately reviewed caller/f9 process topology, per-command limits or origin library. Root's caller100-second outer policy and actual original tool qualification remain external. The transport's elapsed<5 assertion is not an independent hard blocking-I/O timeout. No original Native9/Native10/N64/Swift/C16 acceptance or cache release follows from source preparation."
+    }
+  ],
+  "limits": {
+    "hostActions": 0,
+    "sourceInstallation": 0,
+    "pythonParses": 0,
+    "producerImports": 0,
+    "producerExecutions": 0,
+    "compilerInvocations": 0,
+    "nativeInvocations": 0,
+    "cacheActions": 0,
+    "originalInstallationRawIndependentlyReread": false,
+    "actualFileExistenceOrMetadataClaim": false
+  },
+  "conclusion": "No concrete blocker in the fixed source installation/transport slice. Preserve original sources and actual failed origin1. Only a separately granted Root execution with complete original tool result may establish installation or origin success."
+}

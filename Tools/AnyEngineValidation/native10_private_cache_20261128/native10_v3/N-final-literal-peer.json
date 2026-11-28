@@ -1,0 +1,254 @@
+{
+  "schema": "pinkha-n-native10-v3-final-transport-literal-peer-v1",
+  "repository": "davidpovarsky/anytype-swift",
+  "reviewer": "N/network_files",
+  "status": "CLEAR_NARROW_SOURCE_ONLY_NO_RUNTIME_OR_GRANT",
+  "basis": {
+    "priorNMainPeer": {
+      "gitBlob": "e789bc1ccf41fabf204dcc04ca7e4562fa030bb9",
+      "bytes": 14191,
+      "sha256": "7fc07cd1a7f074843cd23540816bd60293a840f0dca18fa2d5a02fef9083347f"
+    },
+    "priorETransportPeer": {
+      "gitBlob": "9c42ce5b5a66d2ddfd8cd79acab0a2acbf30bbdf",
+      "bytes": 9626,
+      "sha256": "0e882d3942039c0dbe1f1b412a2c8dd146ebfc296f4a49e4604b6bd4f17f24d0"
+    },
+    "newOriginLibrary": {
+      "path": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/plain_cache_origin_transition.py",
+      "gitBlob": "02bf55dfaac52466c5e3585c984d7ec4353862a2",
+      "bytes": 58310,
+      "sha256": "d708b3bfadaf7e301805dc909aab93e13d8cae6025f7f69f46c9bf6a04d68294"
+    },
+    "originContract": {
+      "gitBlob": "e4c556fe3313615df88cadd749b1b19fb273c3dc",
+      "bytes": 12826,
+      "sha256": "bd0a8a9bbadfab3cb60b712621f7694b7b876bc8a972f64cd26c911c3d47f631"
+    }
+  },
+  "comparisons": [
+    {
+      "part": "main",
+      "before": {
+        "gitBlob": "aff1e7b66e34b224dd23748db16da0cd71937976",
+        "bytes": 192559,
+        "sha256": "4b5230ffa3566b5a54188f5309442ba934c3e5ad90754114db69ccb6b8c18e25"
+      },
+      "after": {
+        "gitBlob": "1db9ee187432d8be3a52b0abe3736dd864af44c1",
+        "bytes": 192570,
+        "sha256": "a3e1f62bad743a05cb0ca072d6b72dad4764c82061eceacf10712011136bbe88"
+      },
+      "wholeForwardExact": true,
+      "wholeInverseExact": true,
+      "totalLines": 2242,
+      "changedLines": 2,
+      "allOtherLinesByteExact": true,
+      "unchangedFunctions": [
+        "require",
+        "physical",
+        "current_cache_owner",
+        "row",
+        "read_json",
+        "save",
+        "allocated",
+        "memory_available",
+        "source_inventory",
+        "module_inventory",
+        "normal_commands",
+        "test_events",
+        "ready_result",
+        "public_bytes",
+        "unaffected_torahops_graph",
+        "main"
+      ],
+      "edits": [
+        {
+          "line": 38,
+          "before": "CACHE_ORIGIN_LIBRARY = CACHE_PREPARATION/'plain_cache_origin.py'\n",
+          "after": "CACHE_ORIGIN_LIBRARY = CACHE_PREPARATION/'plain_cache_origin_transition.py'\n"
+        },
+        {
+          "line": 39,
+          "before": "CACHE_ORIGIN_LIBRARY_SHA = 'a899847c2a91c0a4b8a3b9f22dfabf65876ad986d8ed36f81097562eeecac711'\n",
+          "after": "CACHE_ORIGIN_LIBRARY_SHA = 'd708b3bfadaf7e301805dc909aab93e13d8cae6025f7f69f46c9bf6a04d68294'\n"
+        }
+      ]
+    },
+    {
+      "part": "dispatcher",
+      "before": {
+        "gitBlob": "59764bd33b26b339004d4d2667094233d9e264e6",
+        "bytes": 23098,
+        "sha256": "5fe379c122ce27c4a1c1712219489494863f8e6605e1118b39e5f6a2cd9d2eb0"
+      },
+      "after": {
+        "gitBlob": "c7db34580eb3f3c674cfe2773c1decf5ad20272c",
+        "bytes": 23098,
+        "sha256": "bd88d128165a898258347871df87badbee201665161cbcf745bc7963d0d6f89c"
+      },
+      "wholeForwardExact": true,
+      "wholeInverseExact": true,
+      "totalLines": 181,
+      "changedLines": 4,
+      "allOtherLinesByteExact": true,
+      "unchangedFunctions": [
+        "require",
+        "identity",
+        "physical_parents",
+        "read_resource"
+      ],
+      "edits": [
+        {
+          "line": 14,
+          "before": "NATIVE_SOURCE_BYTES=192559\n",
+          "after": "NATIVE_SOURCE_BYTES=192570\n"
+        },
+        {
+          "line": 15,
+          "before": "NATIVE_SOURCE_SHA256=\"4b5230ffa3566b5a54188f5309442ba934c3e5ad90754114db69ccb6b8c18e25\"\n",
+          "after": "NATIVE_SOURCE_SHA256=\"a3e1f62bad743a05cb0ca072d6b72dad4764c82061eceacf10712011136bbe88\"\n"
+        },
+        {
+          "line": 18,
+          "before": "ORIGIN_SCHEMA=\"pinkha-new-plain-go-cache-origin-admission-v2\"\n",
+          "after": "ORIGIN_SCHEMA=\"pinkha-new-plain-go-cache-origin-admission-v3\"\n"
+        },
+        {
+          "line": 19,
+          "before": "ORIGIN_PASS=\"PASS_READONLY_PLAIN_COPY_BYTE_AND_EXACT_METADATA_ADMISSION_V2\"\n",
+          "after": "ORIGIN_PASS=\"PASS_READONLY_PLAIN_COPY_BYTE_AND_EXACT_METADATA_ADMISSION_V3\"\n"
+        }
+      ]
+    },
+    {
+      "part": "readiness",
+      "before": {
+        "gitBlob": "b9ca40d02b81bf4cefcf5c8cb38eb419f81993a9",
+        "bytes": 47865,
+        "sha256": "e6da58b532bee4143c674399f1891bcdcb7f2cb6428b380d87c27870f6198ac4"
+      },
+      "after": {
+        "gitBlob": "cc3a38532ad60313fc158e90b263d999ec3f9a5b",
+        "bytes": 47865,
+        "sha256": "a08f73cb77211e3aab5bef353e4d2dd4c0c0d04cd024063a362ffb237b45d57a"
+      },
+      "wholeForwardExact": true,
+      "wholeInverseExact": true,
+      "totalLines": 267,
+      "changedLines": 3,
+      "allOtherLinesByteExact": true,
+      "unchangedFunctions": [
+        "require",
+        "emit",
+        "check_raw",
+        "memory_available",
+        "alarm_expired",
+        "restore_alarm"
+      ],
+      "edits": [
+        {
+          "line": 32,
+          "derivation": "DISPATCHER_RAW line contains the complete quoted predecessor/successor dispatcher; decode equals each whole exact Git body.",
+          "beforeLine": {
+            "bytes": 25008,
+            "sha256": "ec48cd06495c576efe9300b1c56eb68a95aace4fad5e5deff361f61d560c870a"
+          },
+          "afterLine": {
+            "bytes": 25008,
+            "sha256": "1bd8f19710e94ff7670982bf71486ff21ad222e7c95b2afa619834b2951ddae3"
+          }
+        },
+        {
+          "line": 38,
+          "before": "DISPATCHER_SHA256 = \"5fe379c122ce27c4a1c1712219489494863f8e6605e1118b39e5f6a2cd9d2eb0\"\n",
+          "after": "DISPATCHER_SHA256 = \"bd88d128165a898258347871df87badbee201665161cbcf745bc7963d0d6f89c\"\n"
+        },
+        {
+          "line": 190,
+          "before": "    report[\"exactDispatcherSource\"] = {\"gitBlob\": \"59764bd33b26b339004d4d2667094233d9e264e6\", \"bytes\": DISPATCHER_BYTES, \"sha256\": DISPATCHER_SHA256}\n",
+          "after": "    report[\"exactDispatcherSource\"] = {\"gitBlob\": \"c7db34580eb3f3c674cfe2773c1decf5ad20272c\", \"bytes\": DISPATCHER_BYTES, \"sha256\": DISPATCHER_SHA256}\n"
+        }
+      ]
+    }
+  ],
+  "embeddedDispatchersWholeEqual": {
+    "Before": {
+      "gitBlob": "59764bd33b26b339004d4d2667094233d9e264e6",
+      "bytes": 23098,
+      "sha256": "5fe379c122ce27c4a1c1712219489494863f8e6605e1118b39e5f6a2cd9d2eb0"
+    },
+    "After": {
+      "gitBlob": "c7db34580eb3f3c674cfe2773c1decf5ad20272c",
+      "bytes": 23098,
+      "sha256": "bd88d128165a898258347871df87badbee201665161cbcf745bc7963d0d6f89c"
+    }
+  },
+  "allSixOriginalFailureAndToolBodiesPreserved": {
+    "PRIOR_TERMINAL_RAW": {
+      "bytes": 258,
+      "sha256": "2a0db371de2a9ea162e5af77f6694fe3c221cd22b4c0346d88bff198b8faa948",
+      "unchanged": true
+    },
+    "PRIOR_TOOL_RAW": {
+      "bytes": 768,
+      "sha256": "b3add96848265fa7a3a506dbdac4e1f7012e36668607f359423ad0cbf3a2a31b",
+      "unchanged": true
+    },
+    "PRIOR2_TERMINAL_RAW": {
+      "bytes": 1716,
+      "sha256": "fc03a1ef54962ad974b6b8d702837d4ce36cb9df1eaecb8fa6aa1b7bb468652d",
+      "unchanged": true
+    },
+    "PRIOR2_TOOL_RAW": {
+      "bytes": 2306,
+      "sha256": "c71edf43224a95dacb567c5610cdf926e7b8176a4419c156fccb2063a8283750",
+      "unchanged": true
+    },
+    "THIRD_TERMINAL_RAW": {
+      "bytes": 3597,
+      "sha256": "e54f1461f277a5dfcc8fed0b6f55188748f1b89fd35478d279596828829927ff",
+      "unchanged": true
+    },
+    "THIRD_TOOL_RAW": {
+      "bytes": 4311,
+      "sha256": "d793fede7e96681273bd708edffab7812f54215a63f859f1a46710c72173d1cd",
+      "unchanged": true
+    }
+  },
+  "findings": [
+    {
+      "result": "CLEAR",
+      "topic": "Only the current v3 library and main/transport pins advance",
+      "detail": "Main changes only CACHE_ORIGIN_LIBRARY basename and its exact source SHA. Every main function and every other source byte is unchanged from the prior N-reviewed aff1. Dispatcher changes only Native main bytes/SHA and exact origin v2-to-v3 schema/PASS literals. Readiness changes only the whole embedded dispatcher, its SHA constant and exactDispatcherSource Git ID. The complete nine whole-line changes apply/reverse exactly; no additional source rewrite exists."
+    },
+    {
+      "result": "CLEAR",
+      "topic": "Exact current source and original origin semantics remain joined",
+      "detail": "Current main bytes192570/SHAa3e1 match dispatcher. Current dispatcher bytes23098/SHAbd88 match readiness constant, exactDispatcherSource and complete embedded body. Dispatcher still requires the separately actual caller-supplied origin byte count/SHA, all6513 current metadata rows and5742 hashes/347876210 bytes, and records pending producer/current-metadata revalidation. The v3 library is source-pinned in main; seven input roles and reuse-v2 stay handled by that separately reviewed producer API. No successful origin or Native10 receipt is inferred."
+    },
+    {
+      "result": "CLEAR",
+      "topic": "Original thresholds, invocation and lifecycle unchanged",
+      "detail": "All four dispatcher helpers, six readiness helpers and16 main functions are byte-identical. The unchanged same-PID isolated bootstrap, three consecutive3355443200 admissions,5-second interval,120-sample/600-second bound,65536-byte readiness output/8192 terminal reserve, post-READY-flush deadline and one exec outside the catch remain literal. Dispatcher still uses strict ROOT>2281701376 and DEV>1577058304, exact T2 owner and fresh runtime10/Swift3 absences. Native original800MiB/128MiB/strict64MiB and2400+90s gates are untouched."
+    },
+    {
+      "result": "CLEAR",
+      "topic": "History and grant boundaries",
+      "detail": "The six original memory-refusal/tool strings are preserved byte-exact, including lossless embedded integer tokens. Native9 actual cache-growth failure remains a separate failure with no zero-effect reinterpretation. No grant, accepted117 test selection, f9 owner, source manifest, account fixture, unit-v2 assertion or future consumer gate is modified. Source installation, actual origin admission, original successful job/terminal qualification and an explicit Root runtime grant remain separate."
+    }
+  ],
+  "limitations": {
+    "currentPythonParse": false,
+    "currentSourceImport": false,
+    "hostCalls": 0,
+    "installation": 0,
+    "cacheActions": 0,
+    "compilerInvocations": 0,
+    "nativeInvocations": 0,
+    "actualFreshResourceOrOriginClaim": false,
+    "actualJobOrReceiptAcceptance": false,
+    "wholeOriginalImplementationRepeer": false
+  },
+  "currentExternalObservation": "Root separately reported an agent_offline rejection before the proposed v3 installation job. This source peer performs no host retry and establishes no installation result."
+}

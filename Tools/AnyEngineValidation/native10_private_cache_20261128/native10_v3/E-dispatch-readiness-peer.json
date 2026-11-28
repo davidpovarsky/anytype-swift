@@ -1,0 +1,169 @@
+{
+  "exactChecks": {
+    "comparisons": [
+      {
+        "after": "59764bd33b26b339004d4d2667094233d9e264e6",
+        "before": "a9125864fec0f2b49ecef360b2da7ddecbd138cc",
+        "edits": 15,
+        "forwardExact": true,
+        "inverseExact": true,
+        "part": "dispatcher"
+      },
+      {
+        "after": "b9ca40d02b81bf4cefcf5c8cb38eb419f81993a9",
+        "before": "32209734499fb814f71b401cc0455656a2dcd309",
+        "edits": 10,
+        "forwardExact": true,
+        "inverseExact": true,
+        "part": "readiness"
+      }
+    ],
+    "currentStatus": "PROVISIONAL_SOURCE_FLOW_ONLY_AWAIT_MAIN_ORIGIN_SUCCESSOR",
+    "embeddedDispatcherWholeEqual": true,
+    "records": {
+      "PRIOR2_TERMINAL_RAW": {
+        "bytes": 1716,
+        "gitBlob": "05594b56fd93c7a0c5f6e080fcf10b523b7da266",
+        "sha256": "fc03a1ef54962ad974b6b8d702837d4ce36cb9df1eaecb8fa6aa1b7bb468652d"
+      },
+      "PRIOR2_TOOL_RAW": {
+        "bytes": 2306,
+        "gitBlob": "ade1abcee022aeb88a5953120d329cd9d3f2b767",
+        "sha256": "c71edf43224a95dacb567c5610cdf926e7b8176a4419c156fccb2063a8283750"
+      },
+      "PRIOR_TERMINAL_RAW": {
+        "bytes": 258,
+        "gitBlob": "603e4f644869d5dc5fff0cde3c56203dff2596f6",
+        "sha256": "2a0db371de2a9ea162e5af77f6694fe3c221cd22b4c0346d88bff198b8faa948"
+      },
+      "PRIOR_TOOL_RAW": {
+        "bytes": 768,
+        "gitBlob": "be43d66dcc6568c4fe3ffef6463bf03110382d71",
+        "sha256": "b3add96848265fa7a3a506dbdac4e1f7012e36668607f359423ad0cbf3a2a31b"
+      },
+      "THIRD_TERMINAL_RAW": {
+        "bytes": 3597,
+        "gitBlob": "55e479781fdc1bc7d65371d668e2058d230f966c",
+        "sha256": "e54f1461f277a5dfcc8fed0b6f55188748f1b89fd35478d279596828829927ff"
+      },
+      "THIRD_TOOL_RAW": {
+        "bytes": 4311,
+        "gitBlob": "be8c1d6e7cc8e0f51a593e40ce45090494edae66",
+        "sha256": "d793fede7e96681273bd708edffab7812f54215a63f859f1a46710c72173d1cd"
+      }
+    },
+    "sameFuncs": {
+      "dispatcher": [
+        "require",
+        "identity",
+        "physical_parents",
+        "read_resource"
+      ],
+      "readiness": [
+        "require",
+        "emit",
+        "check_raw",
+        "memory_available",
+        "alarm_expired",
+        "restore_alarm"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "detail": "The nonisolated entry accepts exactly four original-origin arguments and performs one os.execv of the same sys.executable with -I -B plus one bootstrap marker. A second nonisolated marker entry has the wrong argument count and refuses. The isolated continuation validates the exact byte-count and SHA option positions, a canonical decimal byte count in 1...32768 and a lowercase 64-hex digest, rejects optimization, then strips only its own marker. No child is forked; no runtime, build or cache output is created by these two sources.",
+      "result": "CLEAR",
+      "topic": "Same-process bootstrap and exact invocation"
+    },
+    {
+      "detail": "Dispatcher requires the fixed prepared directory owner [2064,1101866,16832,0,0], physical directory parents, a root-owned regular 0600 single-link origin receipt, exact caller-supplied bytes and SHA256, and all ten file identity fields stable across NOATIME reading. It requires the v2 schema/PASS literal, all 6513 metadata entries, all 5742 whole-file hashes totalling 347876210 bytes, the six explicit success flags, and the zero mutation/child/restoration assertions. It records librarySource but explicitly leaves producer and current metadata revalidation to Native10. The caller pin and exact native source are mandatory; this flow does not manufacture an origin result.",
+      "result": "CLEAR_PROVISIONAL_BINDING",
+      "topic": "Whole origin input before native entry"
+    },
+    {
+      "detail": "The whole root-owned regular 0600 single-link source is admitted at 192559 bytes / 4b5230ffa3566b5a54188f5309442ba934c3e5ad90754114db69ccb6b8c18e25. The native argv retains source4 e876995e, module2b27161c, custody3fc3a93c and completion7dabe2c8; changes the own source/runtime paths to Native10 and appends only --plain-cache-origin-bytes N --plain-cache-origin-sha SHA. Complete provenance/current controls/resource and selected-test admission are owned by the separately reviewed native main, not requalified here.",
+      "result": "CLEAR_PROVISIONAL_BINDING",
+      "topic": "Exact current native source and arguments"
+    },
+    {
+      "detail": "The unchanged helper reads at most 16385 /proc/meminfo bytes to enforce the 16384-byte bound, validates one MemAvailable row, and requires three consecutive samples at or above 3355443200 bytes. It resets on a low sample, has no catch-up burst, starts samples at least five seconds apart, allows at most120 and has a 600-second SIGALRM plus monotonic deadline. READY is emitted with the alarm installed, then the deadline is checked before restoring it. JSON lines are individually bounded and charged against 65536 total bytes with an8192 terminal reserve. The sole dispatcher exec is outside the readiness catch, so a dispatcher/native failure propagates without retry.",
+      "result": "CLEAR",
+      "topic": "Readiness lifecycle and bounded output"
+    },
+    {
+      "detail": "Dispatcher preserves the original T2 five-field directory identity, exact historical custody and retirement records and their joins, and absence of both retired /run roots. It separately checks only the four fresh runtime10/build10/Swift3/build3 paths; consumed Native9 paths remain the historical comparison vector only. Original ROOT/DEV floors and final MemAvailable >=3GiB+128MiB stay literal. The successful precheck records elapsed preparation <10 seconds, prints its precheck and executes the exact source once. The <10-second assertion is an elapsed-success check, not a new independent hard I/O timer; the native controller repeats its own resource gate and the outer3160 deadline still owns transport lifetime.",
+      "result": "CLEAR_WITH_ORIGINAL_BOUNDARY",
+      "topic": "Fresh final admission and handoff"
+    },
+    {
+      "detail": "All six original embedded memory-refusal/tool bodies remain byte-identical to the donors and the three tool outputs equal their corresponding terminal bytes exactly. The actual Native9 job_c40dbe18daae cache-growth failure has its own immutable receipt locator and zeroEffectClaim=false; it is not relabeled a zero-effect memory refusal. Readiness and dispatcher success labels explicitly mean only precheck/readiness satisfied with downstream result pending. No PASS_NATIVE117, Swift23, N64 or cache release is created by this peer.",
+      "result": "CLEAR",
+      "topic": "Preserved failures and truthful pending states"
+    }
+  ],
+  "inputs": {
+    "dispatcher": {
+      "bytes": 23098,
+      "gitBlob": "59764bd33b26b339004d4d2667094233d9e264e6",
+      "sha256": "5fe379c122ce27c4a1c1712219489494863f8e6605e1118b39e5f6a2cd9d2eb0"
+    },
+    "dispatcherDonor": {
+      "bytes": 20053,
+      "gitBlob": "a9125864fec0f2b49ecef360b2da7ddecbd138cc",
+      "sha256": "6391b0df64e5d177926fb26fcdb7f444beca864d4de08c0ceaf0b1380c73d01e"
+    },
+    "literalDerivation": {
+      "bytes": 69378,
+      "gitBlob": "1ef09a9419b46f97a71b0ee18355ec8a98a09fbc",
+      "sha256": "e7ac1fd128bf5ea437de5de21325afa9eeb1d2ec500a8c22a7fb218562fa74bf"
+    },
+    "readiness": {
+      "bytes": 47865,
+      "gitBlob": "b9ca40d02b81bf4cefcf5c8cb38eb419f81993a9",
+      "sha256": "e6da58b532bee4143c674399f1891bcdcb7f2cb6428b380d87c27870f6198ac4"
+    },
+    "readinessDonor": {
+      "bytes": 43972,
+      "gitBlob": "32209734499fb814f71b401cc0455656a2dcd309",
+      "sha256": "55c929d50a39415326b1916df3090ad61eb24f90870a3b8586e40c9422de4f99"
+    }
+  },
+  "pending": [
+    "C's observer-directory atime correction is expected to change the origin producer schema/status and Native10 main pin. Those final literal rebindings and the embedded-dispatcher rehash require a narrow exact successor review; this draft is not a dispatch grant.",
+    "The actual new origin receipt, its exact original byte count/SHA and successful byte/current-metadata admission do not exist by virtue of this source peer.",
+    "Root owns complete Native10 controller, six current control bindings, source/custody/cache/resource admission and all test/runtime acceptance. This peer does not independently re-audit that main.",
+    "Physical installation, syntax observation, fresh namespace/resource admission and a distinct execution grant remain separate. None was performed here."
+  ],
+  "repository": "davidpovarsky/anytype-swift",
+  "reviewer": "E/cutover",
+  "schema": "pinkha-e-native10-transport-provisional-flow-peer-v1",
+  "scope": {
+    "allLiteralForwardAndInverseEditsIndependentlyApplied": true,
+    "cacheActions": 0,
+    "compilerInvocations": 0,
+    "embeddedDispatcherWholeByteEquality": true,
+    "hostCallsInThisPeer": 0,
+    "nativeInvocations": 0,
+    "pythonParsed": false,
+    "sourceOrOutputInstallation": false,
+    "targetExecuted": false,
+    "targetImported": false,
+    "wholeDispatcherAndReadinessRead": true
+  },
+  "status": "CLEAR_SCOPED_SOURCE_FLOW_ONLY_PENDING_ORIGIN_AND_MAIN_PIN_SUCCESSOR",
+  "unchangedPolicies": {
+    "automaticRetries": 0,
+    "consecutiveSamples": 3,
+    "developmentFloorExclusiveBytes": 1577058304,
+    "dispatcherReserveBytes": 134217728,
+    "maximumReadinessSamples": 120,
+    "nativeMemoryFloorBytes": 3221225472,
+    "outerSeconds": 3160,
+    "readinessOutputBytes": 65536,
+    "readinessSeconds": 600,
+    "readinessTerminalReserve": 8192,
+    "requiredBytes": 3355443200,
+    "rootFloorExclusiveBytes": 2281701376,
+    "sampleIntervalSeconds": 5
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "schema": "pinkha-root-native10-readonly-adapter-peer-v1",
+  "status": "CLEAR_SCOPED_READONLY_SOURCE_NOT_PARSED_OR_EXECUTED",
+  "repository": "davidpovarsky/anytype-swift",
+  "reviewer": "Root/W1",
+  "inputs": {
+    "adapter": {
+      "gitBlob": "a201a234916660e026ebcf4163fb2d2bc78a32e0",
+      "bytes": 81909,
+      "sha256": "0952a76041320d8f00688d10b327b9ba1b2b37329b9d767de5726ade8dce00b8"
+    },
+    "contract": {
+      "gitBlob": "0660372193a827af54404520e78c6b185ce8a955",
+      "bytes": 31165,
+      "sha256": "b0f87d55e96c0daab2bf1db594508a8903df97fe17847d07722e4f60cac5ad3f"
+    },
+    "parentSupport": {
+      "gitBlob": "da804469cfc49e3d54e029f8b72ab8e83dd6dc3c",
+      "bytes": 49888,
+      "sha256": "acd0d2fcdfed645beb2e71fe1c4dd1a68941b50897421322465fb41ff03cffc8"
+    },
+    "main": {
+      "gitBlob": "1db9ee187432d8be3a52b0abe3736dd864af44c1",
+      "bytes": 192570,
+      "sha256": "a3e1f62bad743a05cb0ca072d6b72dad4764c82061eceacf10712011136bbe88"
+    },
+    "originLibrary": {
+      "gitBlob": "02bf55dfaac52466c5e3585c984d7ec4353862a2",
+      "bytes": 58310,
+      "sha256": "d708b3bfadaf7e301805dc909aab93e13d8cae6025f7f69f46c9bf6a04d68294"
+    },
+    "dispatcher": {
+      "gitBlob": "c7db34580eb3f3c674cfe2773c1decf5ad20272c",
+      "bytes": 23098,
+      "sha256": "bd88d128165a898258347871df87badbee201665161cbcf745bc7963d0d6f89c"
+    },
+    "readiness": {
+      "gitBlob": "cc3a38532ad60313fc158e90b263d999ec3f9a5b",
+      "bytes": 47865,
+      "sha256": "a08f73cb77211e3aab5bef353e4d2dd4c0c0d04cd024063a362ffb237b45d57a"
+    }
+  },
+  "independentSourceChecks": {
+    "helpers": [
+      {
+        "name": "normally_closed",
+        "bytes": 344,
+        "sha256": "0fb526d87e953f1b5a776a059dc707e047ccc20f104bf1a3b85be9d5ec54aef3",
+        "separatingBlankLinesExcluded": true
+      },
+      {
+        "name": "logical_argv",
+        "bytes": 1050,
+        "sha256": "1f4a61440808abef9ef80e887bbd48c4ea4d3c1cb7fa7514b14f17dae6c09747",
+        "separatingBlankLinesExcluded": true
+      },
+      {
+        "name": "public_environment_keys",
+        "bytes": 696,
+        "sha256": "3a31eb5765c42acd6b44706475d50f52145be2d49b7835e9aadf188731ac1d45",
+        "separatingBlankLinesExcluded": true
+      },
+      {
+        "name": "private_mount",
+        "bytes": 155,
+        "sha256": "6a6e2dc4f9b71488f05dd2163d7d635ff0866a6b5b2d99f303c4b6aabbfd0a83",
+        "separatingBlankLinesExcluded": true
+      }
+    ],
+    "commandLiteral": {
+      "bytes": 6457,
+      "sha256": "71d475f12c8969841544ed2feb8195138a8df4b90c3506e5eac0007aeb99f4e1"
+    }
+  },
+  "review": [
+    "Read the complete source and all qualification functions. Whole Git/SHA/byte identities independently match the frozen source and contract.",
+    "The API accepts four exact fixed artifact pins, explicit original job ID/timeout and independently pinned main/origin/dispatcher source expectations plus a mandatory lifecycle checkpoint. There is no artifact discovery or fallback.",
+    "Original notifications_get must be an exact successful nontruncated zero-exit job envelope with the fixed host,3160-second timeout, ordered readiness samples and one last unique qualified Native117 stdout record. The original read flag is informational and not used as acceptance.",
+    "The original primary and terminal retain provisional status. The output returns a separate qualifiedOutcome and exact verifiedLogicalCommands; it does not rewrite native.status or reinterpret historical receipts.",
+    "The reader uses anchored no-follow/no-atime descriptor traversal, closed descriptor ownership and signal-masked descriptor registration/closure. It bounds elapsed time, each read, aggregate bytes, artifacts and descriptors; finishes with whole hashes and all eleven metadata fields rechecked for every94selected files.",
+    "Exactly four top-level inputs,five sources,64 request/READY/started/result journals,seven unit-v2 receipts and14 namespace proofs are selected. It reads no command log payload, executable, cache payload, current process or account data.",
+    "The sixteen command vectors are independently exact against parent support. Every six-argument wrapper invocation is joined to its original logical Go argv, exact request/READY and original f9 result. Owner identities, normal closure, namespace isolation, mount roles, private upper reuse and resource bounds are retained.",
+    "Recorded mount and owner data is validated without probing historical PIDs or entering namespaces. The new v2 unit path requires its original live-owner attestation; historical v1 evidence receives no new authority.",
+    "Origin schema v3,seven control roles,6513entries/5742files/347876210bytes and one complete before/after metadata pair remain required. The consumer does not replay source cache bytes or construct its producer owner.",
+    "The consumer must retain its independent complete source,event,account,runtime and release checks. No Swift,Native64,FilesV2,app or release result is implied by this source review."
+  ],
+  "limits": {
+    "wallSeconds": 60,
+    "perFileSeconds": 5,
+    "totalReadBytes": 67108864,
+    "artifactCap": 96,
+    "exactArtifacts": 94,
+    "descriptorCap": 64,
+    "wholeReadPassesPerArtifact": 2
+  },
+  "effects": {
+    "hostCalls": 0,
+    "targetImports": 0,
+    "targetExecution": 0,
+    "pythonParse": 0,
+    "children": 0,
+    "writes": 0,
+    "cachePayloadBytesRead": 0
+  },
+  "remaining": [
+    "Actual syntax parsing on Oracle.",
+    "Actual successful origin-v3 and Native10 original job/primary/terminal artifacts.",
+    "Consumer integration and actual Swift23 downstream run."
+  ]
+}

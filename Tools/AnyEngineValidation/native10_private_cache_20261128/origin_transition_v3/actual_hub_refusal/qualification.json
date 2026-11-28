@@ -1,0 +1,43 @@
+{
+  "schema": "pinkha-root-origin-transition-install-hub-refusal-v1",
+  "status": "HUB_AGENT_OFFLINE_NO_JOB_ACCEPTED_NO_INSTALLATION_CLAIM",
+  "attemptedInstaller": {
+    "gitBlob": "961bffb00873d0f6778da6e2d35624683c8323d8",
+    "bytes": 7930,
+    "sha256": "2438c56b8529f01800b9c09e82106b16d2630a65c108a183e3624ee3317b3831"
+  },
+  "publishedSourceCommit": "dab199082686652ced7f2d5c54bd888661f01140",
+  "originalTool": {
+    "gitBlob": "b6ae12646241d2308a331a47bc08782c96ce422d",
+    "bytes": 356,
+    "sha256": "4157d9f6820fee4f83b4843238db399dfb387e428ae1ea15689387a08e7db19b"
+  },
+  "originalError": "agent_offline",
+  "hubRequestID": "hreq_59ac1b97904042bd",
+  "hostInventory": {
+    "gitBlob": "22dcebcaa459d4dd020b71e790c64708945c9674",
+    "bytes": 688,
+    "sha256": "37b9a21e33ee2b3dcf4ecca46a56a505e00a057ae99bd94ff5fdfb426d4a1e93"
+  },
+  "lastDisconnectUTC": "2026-11-28T23:04:19.965758+00:00",
+  "disconnectReason": "connection_lost",
+  "enrollmentIntact": true,
+  "bridge": {
+    "method": "Existing verified torah-social SSH alias from the connected Windows Sentinel host, BatchMode=yes, StrictHostKeyChecking=yes, ConnectTimeout=8.",
+    "originalTool": {
+      "gitBlob": "7a234bc9dc11af89cbe437a7fd45b5406b07a3b7",
+      "bytes": 118,
+      "sha256": "e16879154f7d53b7c2263145117fb760b3b180f52dc681c6e933796bd4e95024"
+    },
+    "returncode": 1,
+    "result": "Connection timed out; no remote host identity obtained."
+  },
+  "acceptedHostJob": null,
+  "sourceInstallationSucceeded": false,
+  "originByteAdmissionRunStarted": false,
+  "nativeRunStarted": false,
+  "automaticRetryPerformed": false,
+  "credentialsOrHostKeysChanged": false,
+  "servicesChanged": false,
+  "gate": "Require a fresh successful Oracle connection and exact original source/pending-output prechecks before one actual installation dispatch. The rejected hub call creates no successful runtime evidence."
+}
