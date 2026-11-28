@@ -1,0 +1,207 @@
+{
+  "schema": "pinkha-retained-quota-actual-independent-readback-v1",
+  "status": "PASS_ACTUAL_RETAINED_QUOTA_OBSERVATION_FRESH_ZERO_GRANT_NOT_CLOUD_RECOVERY",
+  "job": {
+    "id": "job_2e0dd3b7de43",
+    "startedAt": "2026-11-28T17:49:43.715171+00:00",
+    "finishedAt": "2026-11-28T17:49:51.799631+00:00",
+    "seconds": 8.08,
+    "exitCode": 0,
+    "outputTruncated": false
+  },
+  "controller": {
+    "gitBlob": "6e67a50ff6ac34e6f63275703da2fd24d368c269",
+    "bytes": 44159,
+    "sha256": "5f5cb79e5bb303a18b55cb1c04b2b049af0075ce7f119d2a69674b6c13b88692"
+  },
+  "plan": {
+    "gitBlob": "4ec900dbf8bb878eb0e19ce3c69b23bc75946a89",
+    "bytes": 8525,
+    "sha256": "b231fa2f6fc13261e352bb525a693e2a00a36f8c08dd566e175af7876646689d"
+  },
+  "bootstrap": {
+    "path": "/mnt/development/projects/evidence/pinkha-n-retained-cloud-quota-preparation-20261128-attempt1/dispatch_quota.py",
+    "bytes": 6390,
+    "sha256": "a1a488f1ab59e258fb15710131f84d3ae6ce22e8ffbb4f4cf9aa5ae4c097ae7d"
+  },
+  "primary": {
+    "path": "/mnt/development/projects/evidence/pinkha-n-retained-cloud-quota-20261128-attempt1/result.json",
+    "bytes": 22296,
+    "sha256": "0389f0112ffe998a0daad677011def6171f456d91a52c8b58c870905b40eff72",
+    "rawIntegersPreservedVerbatim": true
+  },
+  "actual": {
+    "nativeStarts": 1,
+    "limitsGETs": 1,
+    "HTTPAttempts": 17,
+    "initialReadinessFailures": 4,
+    "completeResponses": 13,
+    "completeResponseBytes": 4305,
+    "ownedGroups": 1,
+    "normalExit": 0,
+    "positiveAbsence": true,
+    "forcedCleanup": false,
+    "ownerCleanupSignals": [],
+    "gracefulServiceSignal": {
+      "signal": 15,
+      "leaderUnreaped": true
+    },
+    "errors": [],
+    "completionErrors": []
+  },
+  "source": {
+    "files": 1638,
+    "sdkFiles": 750,
+    "native": {
+      "path": "/mnt/development/projects/evidence/pinkha-w1-fresh-files-open-20261127/attempt7/any",
+      "bytes": 78294169,
+      "sha256": "84a4432a0f6b330444dc35f1cf024d95fe9eea1e4e8eb3e2dfb1b99dcb24e974",
+      "mode": 448
+    },
+    "audits": {
+      "publicInputsUnchanged": true,
+      "completeNativeSourceUnchanged": true,
+      "nativeProductUnchanged": true,
+      "originalAccountDirectoryIdentityUnchanged": true,
+      "responsesUnchanged": true
+    },
+    "newSourceOrQueueAdoption": false
+  },
+  "quota": {
+    "storage": {
+      "limitBytes": 0,
+      "usageBytes": 21070,
+      "fetchedAt": "2026-11-28T17:49:48.30434928Z"
+    },
+    "sharedSpaces": {
+      "limit": 3,
+      "fetchedAt": "2026-11-28T17:49:48.347664061Z"
+    },
+    "storageClassification": "FRESH_FILE_NODE_ACCOUNT_POOL",
+    "nativeStartedWallNS": "1795888186004783610",
+    "storageFetchedAtNS": "1795888188304349280",
+    "sharedSpacesFetchedAtNS": "1795888188347664061",
+    "responseCompletedWallNS": "1795888188348388025",
+    "storageAgeAtResponseNS": "44038745",
+    "reportedRemainingBytes": 0
+  },
+  "files": [
+    {
+      "cached": true,
+      "durable": false,
+      "fileId": "AXSnqoZ52w3",
+      "inline": false,
+      "name": "cloud-large.bin",
+      "objectId": "bafyreid5n5gg366h3lsqdolu5wi6hffwtqfyhzb53ylneh626bnapnzj6q",
+      "rootCid": "bafybeid64idpxoh2g52tt6yzjlxqg7m3fytcxy3iscj7umu7ccurd2sk6u",
+      "size": 8388608
+    },
+    {
+      "cached": true,
+      "durable": true,
+      "fileId": "BEaHYwGfZiM",
+      "inline": false,
+      "name": "cloud-binary.bin",
+      "objectId": "bafyreid5n5gg366h3lsqdolu5wi6hffwtqfyhzb53ylneh626bnapnzj6q",
+      "rootCid": "bafybeibfvxnwxvg6mufc4lksm4t544hwm3233ph3asn4lgdhjjifmj567i",
+      "size": 8192
+    },
+    {
+      "cached": true,
+      "durable": false,
+      "fileId": "YhnuHkqoHza",
+      "inline": false,
+      "mime": "image/png",
+      "name": "cloud-original.png",
+      "objectId": "bafyreid5n5gg366h3lsqdolu5wi6hffwtqfyhzb53ylneh626bnapnzj6q",
+      "rootCid": "bafybeic6eoyyki3ui7kldlkel2efjuv2isx5qc47clybrjrbsvmtub3nt4",
+      "size": 49363
+    },
+    {
+      "cached": true,
+      "durable": true,
+      "fileId": "ahKeFKn7uta",
+      "inline": false,
+      "mime": "image/png",
+      "name": "cloud-thumb.png",
+      "objectId": "bafyreid5n5gg366h3lsqdolu5wi6hffwtqfyhzb53ylneh626bnapnzj6q",
+      "rootCid": "bafybeighhcuudwqvbo36hmty4mrfdkp4cuuvzn3ddzspi7vjt7klnugg7e",
+      "size": 12420,
+      "variant": "thumb",
+      "variantOf": "YhnuHkqoHza"
+    }
+  ],
+  "jobs": {
+    "before": {
+      "AXSnqoZ52w3": {
+        "attempts": 1,
+        "cached": true,
+        "fileId": "AXSnqoZ52w3",
+        "lastErr": "filestatus: storage limit exceeded: AXSnqoZ52w3",
+        "objectId": "bafyreid5n5gg366h3lsqdolu5wi6hffwtqfyhzb53ylneh626bnapnzj6q",
+        "state": "limited"
+      },
+      "YhnuHkqoHza": {
+        "cached": true,
+        "fileId": "YhnuHkqoHza",
+        "lastErr": "filestatus: storage limit exceeded: YhnuHkqoHza",
+        "objectId": "bafyreid5n5gg366h3lsqdolu5wi6hffwtqfyhzb53ylneh626bnapnzj6q",
+        "state": "limited"
+      }
+    },
+    "after": {
+      "AXSnqoZ52w3": {
+        "attempts": 1,
+        "cached": true,
+        "fileId": "AXSnqoZ52w3",
+        "lastErr": "filestatus: storage limit exceeded: AXSnqoZ52w3",
+        "objectId": "bafyreid5n5gg366h3lsqdolu5wi6hffwtqfyhzb53ylneh626bnapnzj6q",
+        "state": "limited"
+      },
+      "YhnuHkqoHza": {
+        "attempts": 1,
+        "cached": true,
+        "fileId": "YhnuHkqoHza",
+        "lastErr": "filestatus: storage limit exceeded: YhnuHkqoHza",
+        "objectId": "bafyreid5n5gg366h3lsqdolu5wi6hffwtqfyhzb53ylneh626bnapnzj6q",
+        "state": "limited"
+      }
+    },
+    "preStartupStateObserved": false,
+    "startupMayResetOrResume": true,
+    "originalPendingLogicalBytes": 8437971
+  },
+  "capacity": {
+    "atControllerCompletion": {
+      "development": 7065096192,
+      "root": 2962661376
+    },
+    "onlyThatObservation": true,
+    "nativeGuardsUnchanged": true
+  },
+  "conclusion": {
+    "staleQuotaExplanationForThisAnswer": false,
+    "newGrantOrRedeem": false,
+    "payment": false,
+    "permissionChange": false,
+    "cloudRecoveryAccepted": false,
+    "remaining": "The same retained account received a freshly fetched zero storage grant with usage21070. Both original49,363/8,388,608-byte jobs remain limited and non-durable. A provider-issued valid grant/access code or authoritative provider correction remains required before another quota experiment is justified; no local manufactured quota or repeated GET."
+  },
+  "limits": [
+    "This proves one current quota observation and public file/job state, not a new download/hash/custody proof.",
+    "The pre/post job observations both occur after native startup; no attribution of every intermediate transition.",
+    "The native84a/source1638/SDK750 product remains distinct from unadopted native64 and the isolated actual queue component fix.",
+    "No new controller HTTP upload/retry/redemption/account creation, cloud purchase, native compiler or old test replay."
+  ],
+  "diagnostics": [
+    {
+      "status": "PURE_HASH_HELPER_ALIAS_ERROR_NO_HOST_ACTION",
+      "reason": "The held Git-SHA1 helper closes over utf8Bytes; the local alias u did not satisfy that lexical name. Corrected before any host/source/controller action.",
+      "nativeRuns": 0
+    },
+    {
+      "scope": "V8-only proposed response read plan; failed before any host call",
+      "message": "expected17 complete responses from17 attempts; read actual closure before fixing the plan"
+    }
+  ]
+}

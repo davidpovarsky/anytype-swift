@@ -1,0 +1,87 @@
+{
+  "actualHTTP4ControllerDonor": {
+    "bytes": 41423,
+    "path": "/mnt/development/projects/evidence/pinkha-n-runtime-state-http-source-20261127-attempt1/verify_runtime_state_http.py",
+    "sha256": "a7f0fbe8067946d35865be61d3c35a1b82fe3e1b85df6f06040c758273c4a18d"
+  },
+  "bootstrap": {
+    "bytes": 6390,
+    "sha256": "a1a488f1ab59e258fb15710131f84d3ae6ce22e8ffbb4f4cf9aa5ae4c097ae7d"
+  },
+  "bootstrapDonor": {
+    "bytes": 5293,
+    "path": "/mnt/development/projects/evidence/pinkha-e-bookmark-native-custody-preparation-20261128-attempt2/dispatch_measurement.py",
+    "sha256": "02ac84bcddb20fd76c4c50c939623afdcc501b136b0cef25c1aa81e82704d06a"
+  },
+  "newController": {
+    "bytes": 44159,
+    "sha256": "5f5cb79e5bb303a18b55cb1c04b2b049af0075ce7f119d2a69674b6c13b88692"
+  },
+  "newOrAdaptedControllerTopLevelFunctions": [
+    "require",
+    "identity",
+    "signature",
+    "physical_directory",
+    "public_read",
+    "public_hash",
+    "object_json",
+    "fsync_dir",
+    "timestamp_ns",
+    "unsigned",
+    "normal",
+    "main"
+  ],
+  "newOrAdaptedMainNestedFunctions": [
+    "save_json",
+    "save",
+    "measure_output",
+    "guard",
+    "pin",
+    "read_spec",
+    "validate_source_map",
+    "inventory_source",
+    "no_competing_account_process",
+    "save_command",
+    "preserve_response",
+    "interrupted"
+  ],
+  "scope": {
+    "accountPayloadReads": 0,
+    "compilerInvocations": 0,
+    "nativeInvocations": 0,
+    "runtimeAcceptance": "NOT_RUN",
+    "sourcePayloadReads": 0,
+    "testInvocations": 0
+  },
+  "semanticChanges": [
+    "A new one-account quota observation replaces the two-account runtime GET qualification; no unchanged-main claim.",
+    "All first output creation is TERM/INT-masked inside the receipt-producing try; only latched owned output may receive terminal evidence.",
+    "Public input reads use complete nanosecond identity, nlink1 and initial-size+1; native hashing streams without retaining the executable in memory.",
+    "Complete 1638/SDK750 current source byte/mode map is admitted before source leaves; old C13 physical binary/compiler cache is not consumed.",
+    "Active native deadline bounds every resource/identity/hash callback and each complete HTTP request; cleared only after the owner helper returns through closure.",
+    "One limits-dispatch latch is persisted before dispatch; malformed or uncertain response cannot trigger another quota request.",
+    "Every complete response is retained before status/type checks; initial health retries are separately bounded.",
+    "Storage freshness uses integer nanosecond timestamps and exact raw strings, distinguishing older cached and absent from a fresh file-node account-pool answer.",
+    "Original account/network/member and four file CID/variant identities are fixed; queued job state/cache/durable changes are observations and startup may resume old uploads.",
+    "Whole output allocation includes directories; source/config/product and response integrity are rechecked in the bounded final audit.",
+    "Only executable atime may advance through ordinary kernel exec access; exact bytes/inode/mode/owner/size/non-access timestamps are retained and before/final atime is recorded."
+  ],
+  "status": "SOURCE_ONLY_DERIVATION_NOT_RUNTIME",
+  "unchangedBootstrapFunctions": [
+    "free",
+    "read",
+    "require"
+  ],
+  "unchangedControllerTopLevelFunctions": [],
+  "unchangedExternalOwnershipModule": {
+    "actualControlReceiptSHA256": "040ffa3fcf93094369e24928732aeba9eb10fdb673db76ab7540a887748aa27d",
+    "bytes": 9527,
+    "path": "/mnt/development/projects/evidence/pinkha-n-runtime-state-http-source-20261127-attempt1/owned_swift_commands.py",
+    "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+  },
+  "unchangedExtractedAbsoluteHTTPDeadline": {
+    "actualControlReceiptSHA256": "0a2da3fdb8c1d962a0e6d74e750292dc934ff5c826c0b025bb38702717394db6",
+    "bytes": 1745,
+    "sha256": "b92bf5edfce867716532a89c17880cbc6cafe3afe1b97b8e81647c497103be81"
+  }
+}
