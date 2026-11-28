@@ -1,0 +1,291 @@
+{
+  "schema": "pinkha-c-peer-original-root-acl-and-stored-frontiers-v1",
+  "reviewer": "C migration owner /root/migration",
+  "status": "CLEAR_BOUNDED_SOURCE_REVIEW_NOT_EXECUTED",
+  "target": {
+    "gitBlob": "0a67083a5a031b364428788c0fbdc507b8697c48",
+    "bytes": 36100,
+    "sha256": "a27e4bec124212538fa9dff4db211b36c7385877e51e27b362e86c06478d71a6"
+  },
+  "predecessor": {
+    "gitBlob": "e681386a4a082d8a1bfa969214a5a69c17ebd8c6",
+    "bytes": 35805,
+    "sha256": "b230269c7c537cf9874351d4de23564f28979ea1b3dbe12e38ce99d6e6882206",
+    "executed": false
+  },
+  "correctionProof": {
+    "gitBlob": "95b01d7c780e460f54af7c96fa4fc7d4df37a4b8",
+    "bytes": 2667,
+    "sha256": "6e39223e85690e811df6014b24665a470563bb1193aa2098c7938a5f5b5f4350",
+    "literalEdits": 2,
+    "independentWholeForwardAndInverse": true,
+    "scope": [
+      "Actual retained missingPredecessorEdges field is an empty array, not numeric zero.",
+      "Current cryptography/OpenSSL must equal the exact previously accepted implementation runtime; old CID/signature controls are not invoked."
+    ]
+  },
+  "sourcePackets": [
+    {
+      "gitBlob": "1a717a3d193d8821dfda5c1c90db8fe6749639de",
+      "bytes": 162417,
+      "sha256": "dadc66d6a1d905c19a7947b743f549ae0ee7fb54e00ee8889cfa20102884939c",
+      "scope": "Ten whole public original-sync bodies; auxiliary SDK file_payload body is outside this review."
+    },
+    {
+      "gitBlob": "882c5538e252b7449c913506411919f116a52c39",
+      "bytes": 64887,
+      "sha256": "5197fc85cd0f1bb45d5c975d5adc1b8071d16e5459ae88190983c7968682cf6a",
+      "scope": "Five whole public original-sync bodies and Root's retained witness field observation."
+    }
+  ],
+  "inheritedSignaturePeer": {
+    "gitBlob": "f0f6c2737be443e8d8a3286f52ae3de2505a78e9",
+    "bytes": 13147,
+    "sha256": "ca2c665dc653323e7c52a6e9979cab652bf59ac36b9188294e04dc85e587d2ab",
+    "retainedActualReceiptGit": "fe0bee00e139cd0fee4675bc5b3edff186c687db",
+    "retainedActualReceiptSHA256": "5f47878a605e705fcb282d99b6e97a8f57e28f57467f14efbef75834d4cace03",
+    "reuseOnly": true
+  },
+  "sourceCorrespondence": {
+    "rows": 24,
+    "bytes": 226690,
+    "distinctPaths": 24,
+    "exactSourceLiteralEqualsNinePriorPlusFifteenNewRows": true,
+    "wholeNewBodyHashesVerified": 15,
+    "newBodyBytes": 187824,
+    "originalSyncCommit": "c005bd6cde8d8f8a6007c35f06894f3d89f9f07c",
+    "runtimeGate": "Each of the24 defining bodies must freshly match the exact original59826-row column manifest and the retained current physical source before use, then the complete input audit repeats after the new checks."
+  },
+  "reviewedNewBodies": [
+    {
+      "path": "commonspace/object/acl/list/storage.go",
+      "bytes": 7333,
+      "sha256": "99a45d282bed2fb5c6f817f350f4e31f20f2b7246c7846835c20b2b8282a32ef",
+      "originalGitBlob": "2266cdfba35d6bd6e6a74d2a939c693b6d426a99"
+    },
+    {
+      "path": "commonspace/object/acl/list/aclrecordbuilder.go",
+      "bytes": 39667,
+      "sha256": "e8ba4a5b35427a4aee24c099cbb814b6dcfdd41e7ba5aa4479b48148f3f5c98b",
+      "originalGitBlob": "02a0044bb82e43c7c0ea56aa2fe5a42011fe0f81"
+    },
+    {
+      "path": "commonspace/object/acl/list/aclstate.go",
+      "bytes": 35836,
+      "sha256": "6d68659ebb05e49fa851b015d30efe53ef31fe52501350b86bff398ad5f846de",
+      "originalGitBlob": "e827a112d5c8a9d1c2d38cdeaae041c5d5498fcf"
+    },
+    {
+      "path": "commonspace/object/acl/list/validator.go",
+      "bytes": 20656,
+      "sha256": "1a5240567026c3a55f62652cb812e3fc17c7a2081d0f1ddcc9afd6c5d8dafd75",
+      "originalGitBlob": "715675081f8d9510abe8f1a5783fb8c598d4c788"
+    },
+    {
+      "path": "commonspace/object/acl/recordverifier/recordverifier.go",
+      "bytes": 1592,
+      "sha256": "80dae314e4d130d6fc28fd833cdaf31d69ae8179077ef2db7721010c466b944a",
+      "originalGitBlob": "4c4ca94201cf0e20dfb4c94ce61f91663bb5f68b"
+    },
+    {
+      "path": "commonspace/spacestorage/spacestorage.go",
+      "bytes": 7098,
+      "sha256": "497140b1291e08d06c7a60c0962a1d07c81a1bbc1dabf52908f49185391928e1",
+      "originalGitBlob": "995996653b8c5ad6972083fc4cafbd6a025a5aea"
+    },
+    {
+      "path": "commonspace/object/tree/objecttree/objecttreevalidator.go",
+      "bytes": 8732,
+      "sha256": "a1a25b06da6c89587c8392177f254c10f68b5be8ddf2ee9e0c4bee6f5e8e6ab4",
+      "originalGitBlob": "5463c3a14b3e4091919512cc917537ba4dedbf3b"
+    },
+    {
+      "path": "commonspace/headsync/headstorage/headstorage.go",
+      "bytes": 7304,
+      "sha256": "c3ffa64b2f81a284f40c37a541ad7cdfbe8e2e71a106a6ea126c3af9ee70d694",
+      "originalGitBlob": "fb2e52085d867704aadceb2557bd1120bac00d1b"
+    },
+    {
+      "path": "commonspace/headsync/statestorage/statestorage.go",
+      "bytes": 4427,
+      "sha256": "2b387d0497694c64479c9513d734c912a07b779a2fe5d59b49f11a7477611588",
+      "originalGitBlob": "286dfba84e6a73c44500d3e2019cab3d83aa81a0"
+    },
+    {
+      "path": "commonspace/object/acl/aclrecordproto/protos/aclrecord.proto",
+      "bytes": 6191,
+      "sha256": "2da5f7021b1886b0b2645c28b53619d1213758b1da0af9436cc051fa623b515d",
+      "originalGitBlob": "a24c947bf018044aea2984719f27f154d1e005be"
+    },
+    {
+      "path": "commonspace/spacepayloads/payloads.go",
+      "bytes": 21135,
+      "sha256": "bf8c37a93f81a32b483d07752c48228291dbaed4dbc0646c783844b7181069e4",
+      "originalGitBlob": "a3d7d1563c5aaf33f8952628323b5dca66983d3a"
+    },
+    {
+      "path": "commonspace/spacesyncproto/protos/spacesync.proto",
+      "bytes": 8486,
+      "sha256": "a62c71f3383cd7091668aeb682b3930d7854dec34fd09572e4630cf3ef096df1",
+      "originalGitBlob": "39347994550b9d5a6039f0ae24754f8246d02b4f"
+    },
+    {
+      "path": "commonspace/object/acl/list/list.go",
+      "bytes": 12602,
+      "sha256": "7a44abd9184d1b05191c1955989c7eb45026ec664acab2811635b230d543cc2c",
+      "originalGitBlob": "47363fe89660c85ae0af86089719c929bcbd68df"
+    },
+    {
+      "path": "commonspace/object/acl/list/models.go",
+      "bytes": 3938,
+      "sha256": "977bc8b5783ba6ee4c17c5685f7bb5a64d0e541a8c5eb5b8f28e21a0f2824860",
+      "originalGitBlob": "7c91235f4ca8d3cb626aad22d7a6c208a2443fd8"
+    },
+    {
+      "path": "consensus/consensusproto/protos/consensus.proto",
+      "bytes": 2827,
+      "sha256": "bc321c7eb64cc2b2de776a6c6ac2298aad6f92b4e65323c17dcafd448f9521d6",
+      "originalGitBlob": "0b1ffc0029c265336cc7acff709e02f4498cceb1"
+    }
+  ],
+  "inheritedBodies": [
+    {
+      "path": "commonspace/object/tree/objecttree/changebuilder.go",
+      "gitBlob": "8f7e540b68cf5f91e9f2fbe298b7d316cc4beb62",
+      "bytes": 12291,
+      "sha256": "b473107b7a6c514cae9034f4b9593698e312e9c1b553860304a3177f20d8a57b"
+    },
+    {
+      "path": "commonspace/object/tree/treechangeproto/protos/treechange.proto",
+      "gitBlob": "f8e57becbd140a1207183cc75d348524efcc6d10",
+      "bytes": 5086,
+      "sha256": "44deb4d3419da6b1b6edc6bb3d461f703695a0705c44bfd92f07927aa55b717c"
+    },
+    {
+      "path": "util/cidutil/cid.go",
+      "gitBlob": "cfd445771561ebaf9191af32c8c225597c0bf18c",
+      "bytes": 541,
+      "sha256": "f55f72aae92e914672a695d9894edbaa42e9bbfd8cabe390fb321c9991b0d7ec"
+    },
+    {
+      "path": "util/crypto/decode.go",
+      "gitBlob": "30f60183a81755242c207117be1085c59c217b8e",
+      "bytes": 1458,
+      "sha256": "6e3c2e8172ea8690d33ddb6b6728ebb13defccce3bfdb88b23f65e266d1770eb"
+    },
+    {
+      "path": "util/crypto/ed25519.go",
+      "gitBlob": "1099616f2eb25a821977cd9d9f289953931c4c55",
+      "bytes": 7211,
+      "sha256": "ab36da0ffbfbc31450cbcf52408cb55ee5fb0bc4c97e8bee604ea5b74d70ecfd"
+    },
+    {
+      "path": "util/crypto/key.go",
+      "gitBlob": "935ca58b0fa0df2d51de5f807b2c3cb6db00ea3d",
+      "bytes": 2261,
+      "sha256": "54c38e3337023bfef567f4841b794469a81806a7cf1b1f24d0b263f1cd28adb3"
+    },
+    {
+      "path": "util/crypto/keystorage.go",
+      "gitBlob": "f51704165126f2b4b7b1fc3068477efa970ba6a9",
+      "bytes": 1022,
+      "sha256": "b1f782b6a0f614ea8a6245522fe57402e2746d58c37604747f931e153b0f58b9"
+    },
+    {
+      "path": "util/crypto/cryptoproto/crypto.pb.go",
+      "gitBlob": "01f1e5eeecab6421e541957f39ad7b621fbe6b78",
+      "bytes": 5009,
+      "sha256": "0646f73d93f96515b10299f7feb7b5ba43d5d015b55f9ac63979b95793bfbcc4"
+    },
+    {
+      "path": "util/crypto/cryptoproto/crypto_vtproto.pb.go",
+      "gitBlob": "fc7c29c9965611594ad7cb66c916535ace70d72b",
+      "bytes": 3987,
+      "sha256": "23a6a8f53e82456e0a3264bb30808649a5a140c16c2adc7b6c6062ad6bafc9cd"
+    }
+  ],
+  "reviewScope": "Entire current Python verifier source and exact two-splice predecessor inverse; all fifteen new public bodies whole-hash checked, with semantic reading of their defining root/state/storage/permission/header/protobuf branches; exact TreeChange schema and changebuilder routing re-read from public Git. The prior nine-source cryptographic implementation peer is retained rather than rerunning its corpus.",
+  "nativeJoins": [
+    {
+      "source": "spacepayloads/payloads.go ValidateSpaceHeader/validateCreateSpaceAclPayload/validateCreateSpaceSettingsPayload; spacesync.proto; consensus.proto",
+      "finding": "The space ID is the signed raw-header CID plus base36 replication suffix. The owner verifies the header payload; the ACL CID and owner signature bind its actual payload; the master key signs the raw owner public key. V1 requires exact embedded ACL/settings envelopes, while V0 checks both explicit Space IDs. Settings CID/signature are reused from the accepted exact-row proof, and its ACL/owner fields are joined here."
+    },
+    {
+      "source": "acl/list/aclrecordbuilder.go UnmarshallWithId/verifyRaw/BuildRoot",
+      "finding": "A root record uses AclRoot.Identity and raw Payload signature/CID rather than an acceptor signature. The new verifier restricts the corpus to one root with empty predecessor and refuses acceptor fields, so a later consensus record cannot be silently treated as a root."
+    },
+    {
+      "source": "acl/list/aclstate.go applyRoot/PermissionsAtRecord/closestPermissions; list.go HasHead/isAfterNoCheck; models.go and aclrecord.proto",
+      "finding": "A non-one-to-one root creates exactly the active Owner entry at the root record, with a root permission change. With exactly one authenticated ACL record and stored head=root, requiring the exact writer key and exact referenced root reproduces this finite permissions-at-record case. Native write permissions are Owner1/Admin2/Writer3; Reader4/Guest5/None0 refuse."
+    },
+    {
+      "source": "objecttreevalidator.go validateChange",
+      "finding": "Native derived changes are exempt from writer authorization. Signed changes must have write permission at their referenced ACL record; later changes require ACL monotonicity relative to predecessors. With the admitted single-root ACL, exact equality or a derived predecessor is the closed supported case. Native read-key and content validation remain explicitly unperformed."
+    },
+    {
+      "source": "statestorage.go; headstorage.go; acl/list/storage.go; spacestorage.go",
+      "finding": "The state fields id/e/a/s mean Space/header/ACL/settings. ACL raw rows use id/r/p/o/sz; the ACL head comes from heads[id].h. Tree heads use h and common snapshot s. Exact row IDs, one ACL root/head, complete six-collection framing,477 rows,315 changes and157 tree identities are all checked. Numeric ACL cells are retained as exact opaque bytes and are not an authority or ordering substitute."
+    },
+    {
+      "source": "treechange.proto and changebuilder.go",
+      "finding": "Root and nonroot field numbers, parent arrays, ACL IDs, writer key, derived flag and snapshot flag agree. Every reused signature/header row binds the same raw change bytes and stored row hash/tree route. The315 proof key sets are equal and unique; derived154 retain their unsigned mode while161 signed records retain exact accepted key/signature hashes."
+    }
+  ],
+  "frontierReasoning": [
+    "Each tree has one designated root, only nonroots have finite unique predecessors, and every predecessor is a member of that same complete retained tree.",
+    "DFS from every declared stored head rejects cycles and must cover every member. Stored heads must equal exactly the nodes with no retained child, so nonmaximal, missing, duplicated, cross-tree or uncovered frontiers refuse.",
+    "The stored common-snapshot ID must be a member that is a root or marked snapshot and must occur in every head's ancestry. This does not compute the newest eligible common snapshot or validate individual encrypted snapshot contents.",
+    "All157 frontier proofs cover exactly315 changes. The159 stored head rows comprise157 trees, one authenticated ACL head and one explicitly opaque non-tree head; the latter obtains no semantic authority."
+  ],
+  "negativeControls": {
+    "count": 18,
+    "names": [
+      "unknownACLHead",
+      "foreignWriter",
+      "readerCannotWrite",
+      "guestCannotWrite",
+      "noPermissionsCannotWrite",
+      "spaceIDMismatch",
+      "rawHeaderTamper",
+      "rawACLTamper",
+      "missingPredecessor",
+      "crossTreePredecessor",
+      "cyclicPredecessor",
+      "missingStoredHead",
+      "duplicateStoredHead",
+      "nonMaximalOrUncoveredStoredHead",
+      "foreignCommonSnapshot",
+      "aclOwnerSignatureTamper",
+      "headerOwnerSignatureTamper",
+      "masterIdentityBindingTamper"
+    ],
+    "assertionTrace": [
+      "Unknown ACL, foreign writer and Reader/Guest/None fail exact referenced-record/identity/permission admission.",
+      "Space-ID mismatch, raw-header tamper and raw-ACL tamper fail the new header/ACL bindings. Separate direct signature corruptions exercise owner-header, owner-ACL and master-owner verification predicates.",
+      "Missing, cross-tree and cyclic predecessor mutations target the complete same-tree DAG. Missing/duplicated/nonmaximal stored heads and a foreign common snapshot target distinct frontier requirements."
+    ],
+    "coverage": "Source inspection only. The positive corpus and these18 controls have not been executed by C; actual outcomes belong to Root's separately owned invocation."
+  },
+  "decoderReuse": {
+    "bytes": 4129,
+    "sha256": "8ac2ee47a67b347b6ab5e31e6c13d6eaa0eafe9ae62070623acc1e3fa49ce3d8",
+    "sameAsPriorSignatureVerifier": true,
+    "byteScope": "Identical complete sha/Framed/anyenc/protobuf/single function block after excluding separator whitespace, positively present in the exact previously reviewed fd177 signature verifier. No imported old main or old signature/RFC loops.",
+    "assertionsEnabled": "The new program explicitly rejects optimized Python and requires __debug__."
+  },
+  "ioAndFailureBoundary": [
+    "All original inputs are fixed size/hash bounded regular single-link files, opened NOFOLLOW/NOATIME with before/descriptor/after full metadata equality. Inputs are rehashed after all new proof checks.",
+    "There are no subprocess/network/account/private-key/archive operations. CPU45/50s, wall60s, address space384MiB, file4MiB and disk floors remain explicit; actual resource admission is Root-owned.",
+    "The fresh output directory is created only after every proof/control/final input audit. New files use EXCL and fsync, and the directory is fsynced. A later persistence error is terminal failure and may leave owned partial outputs; no successful receipt may be inferred from file presence without Root's normal exit/full output qualification."
+  ],
+  "findings": [],
+  "limits": [
+    "This is source clearance, not execution or a new accepted original-data result.",
+    "Authority is for the exact original captured single-root ACL and its signed records; no current account/remote membership, later ACL records or one-to-one space semantics are admitted.",
+    "The154 unsigned derived roots are never credited as signed or writer-authorized.",
+    "The three new signature checks describe three binding types; tamper controls may revisit those new bindings. The prior315 CID/161 signature corpus and RFC controls are not rerun.",
+    "No private key recovery, read-key availability, decryption,156 snapshot semantics, native history activation, content validation or original182 operation replay is claimed.",
+    "The frontier proof establishes complete retained DAG/maximal stored heads and ancestor membership of the stored snapshot. It is not native convergence, causal/content semantic replay or newest-common-snapshot selection.",
+    "C performed public Git reads plus pure JSON/text/hash/inverse comparisons only; no Oracle, Python execution, compiler, native account, witness payload read or runtime change."
+  ]
+}

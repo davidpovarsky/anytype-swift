@@ -1,0 +1,30 @@
+{
+  "schema": "pinkha-original-acl-preflight-two-correction-v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "before": {
+    "gitBlob": "e681386a4a082d8a1bfa969214a5a69c17ebd8c6",
+    "bytes": 35805,
+    "sha256": "b230269c7c537cf9874351d4de23564f28979ea1b3dbe12e38ce99d6e6882206"
+  },
+  "after": {
+    "gitBlob": "0a67083a5a031b364428788c0fbdc507b8697c48",
+    "bytes": 36100,
+    "sha256": "a27e4bec124212538fa9dff4db211b36c7385877e51e27b362e86c06478d71a6"
+  },
+  "changes": [
+    {
+      "before": "retained['missingPredecessorEdges']==0",
+      "after": "retained['missingPredecessorEdges']==[]"
+    },
+    {
+      "before": " authority=verify_space_and_acl(space,raw_header,acl_id,raw_acl,settings_id,nodes[settings_id]['raw'])",
+      "after": " import cryptography\n from cryptography.hazmat.backends import default_backend\n need(cryptography.__version__==signatures['cryptoRuntime']['cryptography'] and default_backend().openssl_version_text()==signatures['cryptoRuntime']['openssl'],'same retained public crypto implementation runtime')\n authority=verify_space_and_acl(space,raw_header,acl_id,raw_acl,settings_id,nodes[settings_id]['raw'])"
+    }
+  ],
+  "wholeInverse": true,
+  "originalDataChanged": false,
+  "originalControlCount": 18,
+  "retainedHeaderScopeChanged": false,
+  "reason": "Fresh exact original header has missingPredecessorEdges as an empty list, not count0. All157 observed stored tree snapshots are typed59B IDs; each has one head. Add strict actual crypto implementation equality to retained signature proof; no old cryptographic checks rerun.",
+  "actualObservationRawTool": "{\"ok\":true,\"interpreter\":\"python3\",\"sudo\":false,\"cwd\":null,\"cleanup\":true,\"command\":[\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_c75810eaf40b4ce2a912487d399eccb1/script.py\"],\"output\":\"{\\\"allFullMetadataUnchanged\\\": true, \\\"cryptography\\\": \\\"41.0.7\\\", \\\"missingPredecessorEdges\\\": [], \\\"missingPredecessorEdgesType\\\": \\\"list\\\", \\\"noOriginalCryptoOrTopologyRerun\\\": true, \\\"noOutputs\\\": true, \\\"openssl\\\": \\\"OpenSSL 3.0.13 30 Jan 2024\\\", \\\"otherHeadShapes\\\": [{\\\"fields\\\": [\\\"id\\\", \\\"h\\\"], \\\"idBytes\\\": 59, \\\"idSHA256\\\": \\\"c9f95dd822848b1bf4f20566dd2aa6da2341d75bd0d5213c58cb6c69ce7492ab\\\"}, {\\\"fields\\\": [\\\"id\\\", \\\"h\\\"], \\\"idBytes\\\": 59, \\\"idSHA256\\\": \\\"517521a145b9e14f942da9a9bb902e779a129bca2d0c43916f6a7e6ff6020b21\\\"}], \\\"schema\\\": \\\"pinkha-original-acl-proof-contract-preflight-observation-v1\\\", \\\"snapshotFieldShapes\\\": [[true, 3, 59]], \\\"treeHeadCounts\\\": [1]}\",\"duration\":0.25,\"returncode\":0}"
+}
