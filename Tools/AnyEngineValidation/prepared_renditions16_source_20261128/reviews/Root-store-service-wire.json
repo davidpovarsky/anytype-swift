@@ -1,0 +1,147 @@
+{
+  "schema": "pinkha-c-rendition-root-store-service-peer-v1",
+  "status": "SOURCE_CLEAR_IN_STATED_SCOPE_NOT_COMPILED_NOT_RUN",
+  "reviewer": "W1 root",
+  "scope": "Full Store/service/public/wire review with whole exact called ledger/object/signed/current-owner/staging/adoption/query helpers; not full source-map inversion or compilation",
+  "pins": [
+    {
+      "role": "Store",
+      "gitBlob": "ab2c5b88fc818336245cafe5139124c4d093c7c4",
+      "bytes": 8139,
+      "sha256": "adf0e89e8d1273bf8fe27cedbd9020c8f5f32f917a1d44fd87ae202982ed7ac8",
+      "wholeBodyRead": true
+    },
+    {
+      "role": "service",
+      "gitBlob": "ab90fe8740242e96e5e401ec34bb95adb0f1fb65",
+      "bytes": 11572,
+      "sha256": "98de4c1520b7961aac66d27acd762aef2e15395215269f613d580235adbcb3b4",
+      "wholeBodyRead": true
+    },
+    {
+      "role": "public",
+      "gitBlob": "3840667d520b6d65143321e2c0eb27cae10f265c",
+      "bytes": 2541,
+      "sha256": "6231d5644061e829b2581451e8dced1450dafd8bd98ed35299ab3764a978bd97",
+      "wholeBodyRead": true
+    },
+    {
+      "role": "wire",
+      "gitBlob": "dccb28626d96ae32a5cbe7b6a636fd6a0c420619",
+      "bytes": 1623,
+      "sha256": "7e36c8699a07554568db03dc5f261ce644469ccc42d1c8d4f3ed4f59f779c360",
+      "wholeBodyRead": true
+    },
+    {
+      "role": "ledger",
+      "gitBlob": "8d51ba18050cad598eb7d2a280f323248f36d8ad",
+      "bytes": 15621,
+      "sha256": "49dc75deb3b864670f26f698fb5ba10d73d244b9ae2a934a1f07b65332fd0e45",
+      "wholeBodyRead": true
+    },
+    {
+      "role": "object",
+      "gitBlob": "95f63a3cff9cac821623d4ec96dc19e6f01071e9",
+      "bytes": 12671,
+      "sha256": "8814ee33063ef191b2ef9ae73ec1fdb1b3bfdf0c5660a7c5d190f1a20fc61116",
+      "wholeBodyRead": true
+    },
+    {
+      "role": "signedguard",
+      "gitBlob": "2fe0dd83cfd67e7e3272e08f6f784ec4ff1061f3",
+      "bytes": 7254,
+      "sha256": "db4b6ad8d4ae43b9cf478e9c57abcc15e7e7aa045ce876b115a932c1f4fc6b28",
+      "wholeBodyRead": true
+    },
+    {
+      "role": "inlineobjects",
+      "gitBlob": "3c8782abe2dca0be645e70136529dc00208a1c59",
+      "bytes": 8513,
+      "sha256": "66725d902f31d49f10b2666fc135ecb427edf969e714481963dcc40d09c72eb0",
+      "wholeBodyRead": true
+    },
+    {
+      "role": "query",
+      "gitBlob": "17e5f72adf0e486cf95f9bc26e1d3b7f7f47ae12",
+      "bytes": 5481,
+      "sha256": "3a2b10c4c63d673c446d12c9cc6cb478a93fe56e69a785da6775e4a0f404c8b4",
+      "wholeBodyRead": true
+    },
+    {
+      "role": "filesadopt",
+      "gitBlob": "ab3b84b347329d2215d1a15390e220aca21700a3",
+      "bytes": 6996,
+      "sha256": "5c462dab0b59813991358b2215be76261e0996e35d090c68c94233f7ef4128db",
+      "wholeBodyRead": true
+    },
+    {
+      "role": "storepin",
+      "gitBlob": "0e71d9532a122ff9866cce5ec9338bc378ba1091",
+      "bytes": 5909,
+      "sha256": "b2f8399ea157b5f51bdf836b52285ad5c2628f0a8c30d3320da6c0cf42203e91",
+      "wholeBodyRead": true
+    },
+    {
+      "role": "journal",
+      "gitBlob": "cda1e27adfe66d62943078ab9122de774ebbadd1",
+      "bytes": 6794,
+      "sha256": "2b9f4edc4c1874c4b36eabfbb477146801d2b0d0d09679f033b6f48740f1134a",
+      "wholeBodyRead": true
+    },
+    {
+      "role": "contract",
+      "gitBlob": "804356bc7c0c5c6aa419257cc992315c5623e9ff",
+      "bytes": 13610,
+      "sha256": "caa4fb01328beb783a51cbed50d9765dd89e443636ed5753a3f645544a5eec15",
+      "wholeBodyRead": true
+    }
+  ],
+  "findings": [],
+  "conclusions": [
+    {
+      "topic": "Destination and original identity",
+      "evidence": "Service takes actual private-journal AccountID/SpaceID; StoreID is checked by journal, and original lookup joins exact account/space/store/plan/hash/owner/kind/intent/sourceKey/specHash/fingerprint/fileID. Original signed row is separately checked under existing native owner/carrier locks. An arbitrary known fileID is insufficient."
+    },
+    {
+      "topic": "Writer and same live owner",
+      "evidence": "MigrationJournal calls actual CheckMigrationWriter; existing withInlineFileObjects repeats current writer and native owner entry before/after loading/locking, checks current owner tree and row, and requires the same existing payload carrier. No missing-root creation path is present in rendition Store."
+    },
+    {
+      "topic": "Body and durable draft",
+      "evidence": "Spec/provenance/fingerprint plus original local/native/tag gates run before the body; draft reserves tag/key before stream. Inline reads are bounded size+1 with exact size/hash. Full tier reuses existing reserved-key CAR staging/whole local verify/flush. Current original/native gates repeat after streaming; cancellation is propagated."
+    },
+    {
+      "topic": "Exact replay and immutable signed effect",
+      "evidence": "Known prepare joins old binding/fingerprint and returns its observed state without consuming body or allocating another signed row. Full draft and final journal records check complete SourceSpec/spec and retain original key; signed CID/record IDs and dependencies are verified by called object helpers. Commit flushes the journal, verifies full bytes and then attempts exact guarded append."
+    },
+    {
+      "topic": "Observed duplicate tags",
+      "evidence": "Actual current carrier GuardQuery is object-scoped and uses10001 sentinel for10000 bound; rows are decrypted and compared by exact originalID/tag, with allowed exact rowID only. Synchronized second rows refuse rather than choose first. This proves local observed uniqueness only, never global remote uniqueness."
+    },
+    {
+      "topic": "Receipts and local completion",
+      "evidence": "Only exact committed current row can become complete. Full local adoption is within current owner/carrier/tag checks and followed by another native observation. Deleted/modified/obsolete states are not LocalFileComplete; inline FileStatus dispatch occurs after migration unlock. NetworkVerified remains false."
+    },
+    {
+      "topic": "Public contracts",
+      "evidence": "Three additive typed service methods and bounded HTTP wire pointer fields expose metadata/body and immutable receipts; no caller ACL/private-key/signed-envelope/rootCID acceptance. ImageType remains0; legacy original-file APIs and canonical bytes are unchanged by these additive bodies."
+    }
+  ],
+  "limitations": [
+    "No Go parser/compiler/test/native account/HTTP invocation performed by this review; all16 top-level methods NOT_RUN.",
+    "The proposed1660-row native map and three existing-file inverses are outside this root peer; independent C/N/E scope proofs are separate.",
+    "Swift rendition intent/client/plan, destination Image Type/provider and schema target enforcement, actual nonempty Heart capture and cloud durability/quota acceptance remain open.",
+    "Offloaded full originals, cross-plan original reuse, more than10000 carrier rows and global cross-device uniqueness remain outside this finite contract.",
+    "Context-aware io.Reader wrappers check cancellation around reads; this source does not establish interruptibility of an arbitrary caller reader blocked inside Read."
+  ],
+  "acceptanceFlags": {
+    "sourceClear": true,
+    "goFormatted": false,
+    "compiled": false,
+    "testsRun": 0,
+    "nativeAccepted": false,
+    "networkAccepted": false,
+    "fullMigrationAccepted": false
+  },
+  "sourceContractSHA256": "caa4fb01328beb783a51cbed50d9765dd89e443636ed5753a3f645544a5eec15"
+}

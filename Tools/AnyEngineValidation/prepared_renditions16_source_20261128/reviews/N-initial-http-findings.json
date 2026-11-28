@@ -1,0 +1,101 @@
+{
+  "schema": "pinkha-rendition-http-first-draft-source-findings-v1",
+  "status": "CHANGES_REQUIRED_SOURCE_ONLY_NOT_COMPILED_OR_RUN",
+  "repository": "davidpovarsky/anytype-swift",
+  "inputs": [
+    {
+      "role": "handler",
+      "gitBlob": "21e88534621ef899c7047a3a513e40b5bfdef41e",
+      "bytes": 7935,
+      "sha256": "10855043089869a00f4857ae2d177f1ad64135ecd680fc755b2f5d67b758284d",
+      "wholeReadback": true
+    },
+    {
+      "role": "wire",
+      "gitBlob": "dccb28626d96ae32a5cbe7b6a636fd6a0c420619",
+      "bytes": 1623,
+      "sha256": "7e36c8699a07554568db03dc5f261ce644469ccc42d1c8d4f3ed4f59f779c360",
+      "wholeReadback": true
+    },
+    {
+      "role": "routes",
+      "gitBlob": "ca4227cebbfb2424766e43c3fbbe82c43a0e3bd7",
+      "bytes": 12678,
+      "sha256": "d9e1d72698b3563d9150fb94082792d293c933b321c7c5377a03223ddd1fa602",
+      "wholeReadback": true
+    },
+    {
+      "role": "routes_before",
+      "gitBlob": "2ccbdb15dcec66326ac644a225a3ecd61314b0ce",
+      "bytes": 12555,
+      "sha256": "339f7e0ac87b1a49cc0ac351661c0071be228cdff3c8d9d07f396150c1948af2",
+      "wholeReadback": true
+    },
+    {
+      "role": "strict",
+      "gitBlob": "fc3b048221aedcbc8bcd019a0e4c02f2d7d92210",
+      "bytes": 10682,
+      "sha256": "f6f0c31778978bef54bd2c1945bc2b9c1b73f692db3a149d514a2b8ce57f016d",
+      "wholeReadback": true
+    },
+    {
+      "role": "binding",
+      "gitBlob": "422f2428e57f9434342f6458435224d79e2bec57",
+      "bytes": 9246,
+      "sha256": "ae881af5bc244d6814e06b18f2c0e5a03d231479641f0ed29adb31f34e2b777c",
+      "wholeReadback": true
+    }
+  ],
+  "routeInverse": {
+    "before": "2ccbdb15dcec66326ac644a225a3ecd61314b0ce",
+    "after": "ca4227cebbfb2424766e43c3fbbe82c43a0e3bd7",
+    "insertions": [
+      {
+        "literal": ", \"/v1/spaces/:spaceId/pinkha/migration/intents/:intentId/rendition/prepare\"",
+        "location": "isRawBodyRoute case list"
+      },
+      {
+        "literal": "\tregisterPinkhaMigrationRenditionRoutes(v1, d)\n",
+        "location": "immediately after registerPinkhaRoutes(v1, d)"
+      }
+    ],
+    "wholeInverse": true,
+    "allOriginalRoutesAndMiddlewareByteUnchanged": true
+  },
+  "findings": [
+    {
+      "id": "R1",
+      "severity": "required-contract-correction",
+      "title": "New paths do not use expected account/run and captured-engine admission",
+      "source": "engineBindingRoute in422f; registration and middleware order inca4227; new handlers in21e885",
+      "observation": "The four new rendition paths are absent from engineBindingRoute. They therefore enter the original legacy gate and resolveSpace path, not admitEngineBinding/boundRequestEngine. Registration after techSpaceRouteGuard also leaves a mutable process-global SDK guard ahead of the handler.",
+      "requiredCorrection": "Register only these new routes before the legacy tech-space guard, add their exact paths to the bound predicate and use prepareBoundSpace's captured SDK/current-reader check. Preserve every original route and existing binding implementation. Do not claim expected-account/run or captured-engine semantics for preserved21e885/ca4227.",
+      "scope": "This is a source-contract finding, not an observed unauthorized effect. Native store/plan checks may independently refuse mismatches; they do not establish the HTTP binding claim."
+    },
+    {
+      "id": "R2",
+      "severity": "required-error-precedence-correction",
+      "title": "Prepare's content-error branch bypasses cancellation-first mapping",
+      "source": "pinkhaMigrationRenditionPrepare and renditionError in21e885",
+      "observation": "For an already-canceled request context and an error satisfying ErrMigrationFileContent, Prepare writes400 request.invalid_field directly. It never reaches renditionError, whose first action is to route context cancellation through migrationError.",
+      "requiredCorrection": "Check request cancellation before the direct content-error mapping, preserving the ordinary content mismatch400 and typed ambiguity409 behavior. Add a focused canceled-context/content-error control.",
+      "scope": "No runtime occurrence is claimed."
+    }
+  ],
+  "clearJoins": [
+    "Two exact source insertions restore whole2ccb routes on inverse; all original route/middleware bodies remain byte-identical.",
+    "The unchanged strict decoder checks raw UTF-8, prepared numbers, bounded recursive duplicate keys, trailing data and exact reflected field names at every nested pointer-struct depth. The Original struct is closed recursively; unknown/case-alias/null/missing required nested fields cannot silently become an admitted Original.",
+    "The metadata header is one bounded canonical base64 value; its decoded source spec is canonical base64, capped8KiB, hash-bound and strictly typed. No metadata parse consumes the binary body.",
+    "Explicit original kind, canonical digests, bounded UTF-8/no-NUL identifiers, non-original bounded variant, size/ContentLength and binary Content-Type are checked before the native body handoff.",
+    "Capabilities explicitly expose same-plan original behavior, networkVerified=false and imageType=0. No cloud or Image-Type acceptance is asserted by this review."
+  ],
+  "excluded": [
+    "Unseen future successor",
+    "Native rendition implementation and authority",
+    "Current physical SDK/account or HTTP execution",
+    "New HTTP/native tests",
+    "Compiler or source-map activation",
+    "resolveSpace definition not read; successor is intended to remove this legacy dependency"
+  ],
+  "producerResponse": "C accepted both findings and the required pre-legacy-tech-guard registration, preserving all three old bodies. New exact successor is pending independent review."
+}

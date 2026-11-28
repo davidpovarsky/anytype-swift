@@ -1,0 +1,166 @@
+{
+  "schema": "pinkha-prepared-rendition-source-history-v1",
+  "status": "ALL_PREDECESSORS_SOURCE_ONLY_UNCONSUMED",
+  "initialFindings": {
+    "httpPeer": "5e9baabf23baac3760858db68512d7df08e4d488",
+    "boundEngine": "Initial new paths were outside the captured-engine allowlist and used the legacy gate; corrected in current handler/routes/engine-binding.",
+    "cancellation": "Initial prepare handled content mismatch before cancellation; corrected to the same cancellation-first mapping."
+  },
+  "selfReviewEdits": [
+    {
+      "name": "service-local-adoption-order",
+      "beforeKey": "spaceimpl_source_draft1",
+      "afterKey": "spaceimpl_source_draft2",
+      "edits": [
+        {
+          "before": "\tlocalComplete := e.Staged == nil\n\tif e.Staged != nil {\n\t\tif f.s.parent.files == nil {\n\t\t\treturn space.MigrationRenditionReceipt{}, errors.New(\"prepared rendition: files not configured\")\n\t\t}\n\t\tvar err error\n\t\tlocalComplete, err = f.s.parent.files.MigrationFileAdopted(ctx, f.s.id, e.RecordIDs[0], *e.Staged)\n\t\tif err != nil {\n\t\t\treturn space.MigrationRenditionReceipt{}, err\n\t\t}\n\t}\n\tstage, outcome, err := f.s.store.MigrationRenditionState(ctx, journal, e, false)\n\tif err != nil {\n\t\treturn renditionReceipt(e, stage, outcome), err\n\t}\n\tif localComplete && outcome == \"committed\" {\n\t\tstage = \"complete\"\n\t}\n\treturn renditionReceipt(e, stage, outcome), ctx.Err()\n",
+          "after": "\tstage, outcome, err := f.s.store.MigrationRenditionState(ctx, journal, e, false)\n\tif err != nil || outcome != \"committed\" {\n\t\treturn renditionReceipt(e, stage, outcome), err\n\t}\n\tlocalComplete := e.Staged == nil\n\tif e.Staged != nil {\n\t\tif f.s.parent.files == nil {\n\t\t\treturn space.MigrationRenditionReceipt{}, errors.New(\"prepared rendition: files not configured\")\n\t\t}\n\t\tlocalComplete, err = f.s.parent.files.MigrationFileAdopted(ctx, f.s.id, e.RecordIDs[0], *e.Staged)\n\t\tif err != nil {\n\t\t\treturn space.MigrationRenditionReceipt{}, err\n\t\t}\n\t\t// As in the original full-file path, a not-yet-committed file never\n\t\t// enters local adoption lookup. Re-observe after this local read.\n\t\tstage, outcome, err = f.s.store.MigrationRenditionState(ctx, journal, e, false)\n\t\tif err != nil {\n\t\t\treturn renditionReceipt(e, stage, outcome), err\n\t\t}\n\t}\n\tif localComplete && outcome == \"committed\" {\n\t\tstage = \"complete\"\n\t}\n\treturn renditionReceipt(e, stage, outcome), ctx.Err()\n",
+          "reason": "Avoid adoption lookup before the exact variant row is committed; repeat native original/tag after full local lookup."
+        }
+      ],
+      "before": {
+        "bytes": 11267,
+        "sha256": "8c7a0f7a3597df94e15caa8f45a3f9df9718ccce8cc7129da43bc1acbe728cd0"
+      },
+      "after": {
+        "bytes": 11572,
+        "sha256": "98de4c1520b7961aac66d27acd762aef2e15395215269f613d580235adbcb3b4"
+      },
+      "completeForwardExact": true,
+      "completeLiteralInverseExact": true,
+      "fullBeforeimageRetained": true,
+      "inverseMethod": "Reverse recorded exact source offsets and complete before/after splices; whole beforeimage equality required.",
+      "exactSplices": [
+        {
+          "offset": 3275,
+          "before": "\tlocalComplete := e.Staged == nil\n\tif e.Staged != nil {\n\t\tif f.s.parent.files == nil {\n\t\t\treturn space.MigrationRenditionReceipt{}, errors.New(\"prepared rendition: files not configured\")\n\t\t}\n\t\tvar err error\n\t\tlocalComplete, err = f.s.parent.files.MigrationFileAdopted(ctx, f.s.id, e.RecordIDs[0], *e.Staged)\n\t\tif err != nil {\n\t\t\treturn space.MigrationRenditionReceipt{}, err\n\t\t}\n\t}\n\tstage, outcome, err := f.s.store.MigrationRenditionState(ctx, journal, e, false)\n\tif err != nil {\n\t\treturn renditionReceipt(e, stage, outcome), err\n\t}\n\tif localComplete && outcome == \"committed\" {\n\t\tstage = \"complete\"\n\t}\n\treturn renditionReceipt(e, stage, outcome), ctx.Err()\n",
+          "after": "\tstage, outcome, err := f.s.store.MigrationRenditionState(ctx, journal, e, false)\n\tif err != nil || outcome != \"committed\" {\n\t\treturn renditionReceipt(e, stage, outcome), err\n\t}\n\tlocalComplete := e.Staged == nil\n\tif e.Staged != nil {\n\t\tif f.s.parent.files == nil {\n\t\t\treturn space.MigrationRenditionReceipt{}, errors.New(\"prepared rendition: files not configured\")\n\t\t}\n\t\tlocalComplete, err = f.s.parent.files.MigrationFileAdopted(ctx, f.s.id, e.RecordIDs[0], *e.Staged)\n\t\tif err != nil {\n\t\t\treturn space.MigrationRenditionReceipt{}, err\n\t\t}\n\t\t// As in the original full-file path, a not-yet-committed file never\n\t\t// enters local adoption lookup. Re-observe after this local read.\n\t\tstage, outcome, err = f.s.store.MigrationRenditionState(ctx, journal, e, false)\n\t\tif err != nil {\n\t\t\treturn renditionReceipt(e, stage, outcome), err\n\t\t}\n\t}\n\tif localComplete && outcome == \"committed\" {\n\t\tstage = \"complete\"\n\t}\n\treturn renditionReceipt(e, stage, outcome), ctx.Err()\n"
+        }
+      ]
+    },
+    {
+      "name": "ledger-test-case-names",
+      "beforeKey": "ledger_tests_source_draft1",
+      "afterKey": "ledger_tests_source_draft2",
+      "edits": [
+        {
+          "before": "\t\"errors\"\n",
+          "after": "\t\"fmt\"\n"
+        },
+        {
+          "before": "t.Run(string(rune('a'+size%26)),",
+          "after": "t.Run(fmt.Sprintf(\"bytes-%d\", size),"
+        },
+        {
+          "before": "\trequire.False(t, errors.Is(err, ErrRenditionAmbiguous), \"ledger durability is separate from observed native ambiguity\")\n",
+          "after": ""
+        }
+      ],
+      "before": {
+        "bytes": 10577,
+        "sha256": "55d005a32b07aba10c871d32ca77f8ed755153c4e69dfc2c27f328e23b38b702"
+      },
+      "after": {
+        "bytes": 10457,
+        "sha256": "6ba8070ead5e322d8ed4239bdefd6d7c9fae79d5ef3d3dc9d0a1ee6f79f6e52f"
+      },
+      "completeForwardExact": true,
+      "completeLiteralInverseExact": true,
+      "fullBeforeimageRetained": true,
+      "inverseMethod": "Reverse recorded exact source offsets and complete before/after splices; whole beforeimage equality required.",
+      "exactSplices": [
+        {
+          "offset": 71,
+          "before": "\t\"errors\"\n",
+          "after": "\t\"fmt\"\n"
+        },
+        {
+          "offset": 3969,
+          "before": "t.Run(string(rune('a'+size%26)),",
+          "after": "t.Run(fmt.Sprintf(\"bytes-%d\", size),"
+        },
+        {
+          "offset": 10455,
+          "before": "\trequire.False(t, errors.Is(err, ErrRenditionAmbiguous), \"ledger durability is separate from observed native ambiguity\")\n",
+          "after": ""
+        }
+      ]
+    },
+    {
+      "name": "HTTP-test-context-compatibility",
+      "beforeKey": "http_tests_source_draft1",
+      "afterKey": "http_tests_source_draft2",
+      "edits": [
+        {
+          "before": "\t\"bytes\"\n",
+          "after": "\t\"bytes\"\n\t\"context\"\n"
+        },
+        {
+          "before": "\t\"testing\"\n",
+          "after": "\t\"testing\"\n\t\"time\"\n"
+        },
+        {
+          "before": "\tctx := t.Context()\n",
+          "after": "\tctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)\n\tdefer cancel()\n"
+        }
+      ],
+      "before": {
+        "bytes": 13693,
+        "sha256": "ca411091a4be9fa4180705a9f3e7f0a970e90c2cdb445fc5c117aa9a678ec877"
+      },
+      "after": {
+        "bytes": 13782,
+        "sha256": "1cfd5df574ffac11cd1f2ec8f853c9946179147f78735e7cc870c90da24071bb"
+      },
+      "completeForwardExact": true,
+      "completeLiteralInverseExact": true,
+      "fullBeforeimageRetained": true,
+      "inverseMethod": "Reverse recorded exact source offsets and complete before/after splices; whole beforeimage equality required.",
+      "exactSplices": [
+        {
+          "offset": 25,
+          "before": "\t\"bytes\"\n",
+          "after": "\t\"bytes\"\n\t\"context\"\n"
+        },
+        {
+          "offset": 164,
+          "before": "\t\"testing\"\n",
+          "after": "\t\"testing\"\n\t\"time\"\n"
+        },
+        {
+          "offset": 6701,
+          "before": "\tctx := t.Context()\n",
+          "after": "\tctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)\n\tdefer cancel()\n"
+        }
+      ]
+    }
+  ],
+  "productionInverses": {
+    "guard": {
+      "gitBlob": "f1dd4fd9189ef3067fa7b53a922de8dace97761f",
+      "bytes": 3417,
+      "sha256": "4160dce9970574e14f945efb0b7252d2307c121f86ec189f2db5c151b4ac9720"
+    },
+    "http": {
+      "gitBlob": "1c2a7ec12d22de25123c9eda5c1179d1745d4680",
+      "bytes": 19972,
+      "sha256": "f325fb498e04ab6e2f97b7f0e757c3c1e3b35f09c29f785306c48d7f94680f66"
+    }
+  },
+  "unconsumedMapCorrection": {
+    "path": "history/compile-helper-correction.json",
+    "gitBlob": "c80fe6c67d1ea7cd8b904213413e67004063dbe2",
+    "bytes": 11242,
+    "sha256": "e38f4e003c78e26f304ae1d3b998593dd9883fd6b1e09e95a6593e3b60af4fa8"
+  },
+  "purePreparationFailure": {
+    "status": "FAILED_PURE_SOURCE_JOIN_BEFORE_OUTPUT",
+    "error": "Undefined baseline row while joining a source-context inventory; inventory/README outputs were not written. Exact missing row is being identified; no source/map/native/compiler action."
+  },
+  "peerLimits": {
+    "ledgerFourControls": "C whole-source self-review only; N independent control review queued at publication. Production ledger peer is separate.",
+    "guardFourControls": "C whole-source self-review only; E independent control review queued at publication. Production signed guard peer is separate.",
+    "nativeFourControls": "E independent constructor/API source review a665; not executed.",
+    "httpFourControls": "N independent current bound HTTP/fixture source review a06e; not executed."
+  }
+}

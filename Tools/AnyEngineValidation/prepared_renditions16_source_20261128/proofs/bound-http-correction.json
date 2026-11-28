@@ -1,0 +1,252 @@
+{
+  "schema": "pinkha-c-prepared-rendition-bound-http-correction-v1",
+  "status": "SOURCE_ONLY_NOT_FORMATTED_NOT_PARSED_NOT_COMPILED_NOT_RUN",
+  "repository": "davidpovarsky/anytype-swift",
+  "findings": {
+    "peer": {
+      "gitBlob": "5e9baabf23baac3760858db68512d7df08e4d488",
+      "bytes": 5710,
+      "sha256": "45b588660c6e318f2c6ffc666412ca21dc2269261996bccfdc9ae50929873585"
+    },
+    "firstDraftRetained": true,
+    "boundEngine": "Four initial endpoints were absent from engineBindingRoute and used the legacy gate/global Space lookup. The successor uses existing expected account/run generation admission and current native Reader through prepareBoundSpace.",
+    "cancellation": "The first Prepare-specific content-error branch preceded renditionError cancellation precedence. The common rendition mapper now handles that error after checking the original request context."
+  },
+  "sources": [
+    {
+      "path": "internal/server/handlers_pinkha_migration_rendition.go",
+      "gitBlob": "b4c60743d8c8987d91456aba05999d7c789e4cbc",
+      "bytes": 7952,
+      "sha256": "09be6d954b0c596233238f9ab0ea8683d786de647730fbf5491a873b46f2b4b9",
+      "before": {
+        "gitBlob": "21e88534621ef899c7047a3a513e40b5bfdef41e",
+        "bytes": 7935,
+        "sha256": "10855043089869a00f4857ae2d177f1ad64135ecd680fc755b2f5d67b758284d"
+      }
+    },
+    {
+      "path": "internal/server/engine_binding.go",
+      "gitBlob": "0add285f6cc29aebda015a8f3f50264e2f1ab544",
+      "bytes": 9536,
+      "sha256": "7ba54c7dc2addb5901dd27cfe2b22b7c7e9a28bd870c5e8dbe85d9f8b746cb04",
+      "before": {
+        "gitBlob": "422f2428e57f9434342f6458435224d79e2bec57",
+        "bytes": 9246,
+        "sha256": "ae881af5bc244d6814e06b18f2c0e5a03d231479641f0ed29adb31f34e2b777c"
+      }
+    },
+    {
+      "path": "internal/server/routes.go",
+      "gitBlob": "773a9e32faaa318010e30b37242c3f5407ed8c14",
+      "bytes": 12678,
+      "sha256": "457295694b8aee9454444dd7bc89a38d73b04abeba2a8fa1b7413560811357b2",
+      "before": {
+        "gitBlob": "ca4227cebbfb2424766e43c3fbbe82c43a0e3bd7",
+        "bytes": 12678,
+        "sha256": "d9e1d72698b3563d9150fb94082792d293c933b321c7c5377a03223ddd1fa602"
+      }
+    },
+    {
+      "path": "internal/server/handlers_pinkha_migration_rendition_test.go",
+      "gitBlob": "fc8ff5ba0a4c3274225a9ad4c98668b440239b6c",
+      "bytes": 20792,
+      "sha256": "35bd24c5b6713f2d2f9fab2a31bcf62562edc1e05c014be735b3212a4ce08272",
+      "before": {
+        "gitBlob": "3dbfe0f038845a9a23553043c767c595fe5138af",
+        "bytes": 13782,
+        "sha256": "1cfd5df574ffac11cd1f2ec8f853c9946179147f78735e7cc870c90da24071bb"
+      }
+    }
+  ],
+  "productionLiteralEdits": [
+    {
+      "kind": "handler",
+      "key": "c_prepared_rendition_handler_source_draft2",
+      "path": "internal/server/handlers_pinkha_migration_rendition.go",
+      "oldGit": "21e88534621ef899c7047a3a513e40b5bfdef41e",
+      "edits": [
+        {
+          "label": "all four handlers use captured engine and current native Reader",
+          "count": 4,
+          "before": "sp, response, done := d.resolveSpace(c)",
+          "after": "sp, response, done := d.prepareBoundSpace(c)"
+        },
+        {
+          "label": "content mismatch follows the existing cancellation-first branch",
+          "before": "\tif errors.Is(err, space.ErrMigrationRenditionAmbiguous) {",
+          "after": "\tif errors.Is(err, space.ErrMigrationFileContent) {\n\t\treturn writeError(c, http.StatusBadRequest, \"request.invalid_field\", \"rendition content length or SHA-256 differs\", nil)\n\t}\n\tif errors.Is(err, space.ErrMigrationRenditionAmbiguous) {"
+        },
+        {
+          "label": "Prepare uses the same cancellation-first error mapper",
+          "before": "\tresult, err := native.PrepareMigrationRendition(c.Request().Context(), input, spec, c.Request().Body)\n\tif err != nil {\n\t\tif errors.Is(err, space.ErrMigrationFileContent) {\n\t\t\treturn writeError(c, http.StatusBadRequest, \"request.invalid_field\", \"rendition content length or SHA-256 differs\", nil)\n\t\t}\n\t\treturn renditionError(c, err)\n\t}",
+          "after": "\tresult, err := native.PrepareMigrationRendition(c.Request().Context(), input, spec, c.Request().Body)\n\tif err != nil {\n\t\treturn renditionError(c, err)\n\t}"
+        }
+      ],
+      "current": {
+        "bytes": 7952,
+        "sha256": "09be6d954b0c596233238f9ab0ea8683d786de647730fbf5491a873b46f2b4b9"
+      },
+      "before": {
+        "gitBlob": "21e88534621ef899c7047a3a513e40b5bfdef41e",
+        "bytes": 7935,
+        "sha256": "10855043089869a00f4857ae2d177f1ad64135ecd680fc755b2f5d67b758284d"
+      }
+    },
+    {
+      "kind": "engine_binding",
+      "key": "c_prepared_rendition_engine_binding_source_draft1",
+      "path": "internal/server/engine_binding.go",
+      "oldGit": "422f2428e57f9434342f6458435224d79e2bec57",
+      "edits": [
+        {
+          "label": "four exact prepared-rendition route templates require the original expected-account/run guard",
+          "before": "\t\t\"/v1/pinkha/bound/spaces/:spaceId/properties/:objectId/set/:typeId\":",
+          "after": "\t\t\"/v1/pinkha/bound/spaces/:spaceId/properties/:objectId/set/:typeId\",\n\t\t\"/v1/spaces/:spaceId/pinkha/migration/rendition/capabilities\",\n\t\t\"/v1/spaces/:spaceId/pinkha/migration/intents/:intentId/rendition/prepare\",\n\t\t\"/v1/spaces/:spaceId/pinkha/migration/intents/:intentId/rendition\",\n\t\t\"/v1/spaces/:spaceId/pinkha/migration/intents/:intentId/rendition/commit\":"
+        }
+      ],
+      "current": {
+        "bytes": 9536,
+        "sha256": "7ba54c7dc2addb5901dd27cfe2b22b7c7e9a28bd870c5e8dbe85d9f8b746cb04"
+      },
+      "before": {
+        "gitBlob": "422f2428e57f9434342f6458435224d79e2bec57",
+        "bytes": 9246,
+        "sha256": "ae881af5bc244d6814e06b18f2c0e5a03d231479641f0ed29adb31f34e2b777c"
+      }
+    },
+    {
+      "kind": "routes",
+      "key": "c_prepared_rendition_routes_source_draft2",
+      "path": "internal/server/routes.go",
+      "oldGit": "ca4227cebbfb2424766e43c3fbbe82c43a0e3bd7",
+      "edits": [
+        {
+          "label": "remove initial legacy-gate position",
+          "before": "\tregisterPinkhaRoutes(v1, d)\n\tregisterPinkhaMigrationRenditionRoutes(v1, d)",
+          "after": "\tregisterPinkhaRoutes(v1, d)"
+        },
+        {
+          "label": "register new bound routes before process-global tech-space middleware",
+          "before": "\tregisterEngineBindingRoutes(v1, d)\n",
+          "after": "\tregisterEngineBindingRoutes(v1, d)\n\tregisterPinkhaMigrationRenditionRoutes(v1, d)\n"
+        }
+      ],
+      "current": {
+        "bytes": 12678,
+        "sha256": "457295694b8aee9454444dd7bc89a38d73b04abeba2a8fa1b7413560811357b2"
+      },
+      "before": {
+        "gitBlob": "ca4227cebbfb2424766e43c3fbbe82c43a0e3bd7",
+        "bytes": 12678,
+        "sha256": "d9e1d72698b3563d9150fb94082792d293c933b321c7c5377a03223ddd1fa602"
+      }
+    }
+  ],
+  "testLiteralEdits": [
+    {
+      "label": "new pure route fixture uses unchanged default server configuration",
+      "before": "\t\"github.com/anyproto/any/internal/api\"\n",
+      "after": "\t\"github.com/anyproto/any/internal/api\"\n\t\"github.com/anyproto/any/internal/config\"\n",
+      "count": 1
+    },
+    {
+      "label": "all real rendition requests supply and verify the original captured binding",
+      "before": "func TestPreparedRenditionHTTPNativeReceiptAndAmbiguity(t *testing.T) {",
+      "after": "\nfunc renditionHTTPBoundJSON(t *testing.T, handler http.Handler, eng *engine, method, path, body string) *httptest.ResponseRecorder {\n\tt.Helper()\n\tresponse := doJSONH(t, handler, method, path, body, map[string]string{\n\t\tapi.ExpectedAccountHeader: eng.account,\n\t\tapi.ExpectedRunHeader: eng.runID,\n\t})\n\trequire.Equal(t, api.EngineBindingContract, response.Header().Get(api.BindingContractHeader))\n\trequire.Equal(t, eng.account, response.Header().Get(api.BoundAccountHeader))\n\trequire.Equal(t, eng.runID, response.Header().Get(api.BoundRunHeader))\n\treturn response\n}\n\nfunc TestPreparedRenditionHTTPNativeReceiptAndAmbiguity(t *testing.T) {",
+      "count": 1
+    },
+    {
+      "label": "complete the exact real legacy fixture's captured-engine publication without changing it",
+      "before": "\t_, router, sp, owner, capability := inlineHTTPFixture(t)\n",
+      "after": "\td, router, sp, owner, capability := inlineHTTPFixture(t)\n\t// The unchanged fixture builds a real engine but predates explicit HTTP\n\t// binding publication. Finish that hand-built boot with its actual SDK,\n\t// account and pinned network, one fresh run token, and a drained old gate.\n\teng := d.eng\n\trequire.NotNil(t, eng)\n\trequire.Same(t, d.sdk, eng.sdk)\n\trequire.Equal(t, capability.AccountID, eng.account)\n\trequire.NotEmpty(t, d.networkId)\n\trequire.Empty(t, eng.runID)\n\teng.networkID = d.networkId\n\tvar err error\n\teng.runID, err = mintControlToken()\n\trequire.NoError(t, err)\n\trequire.True(t, validExpectedAccount(eng.account))\n\trequire.True(t, validExpectedRun(eng.runID))\n\trequireBoundTestClosed(t, d.gate.close())\n\td.gate.resetForEngine(eng)\n",
+      "count": 1
+    },
+    {
+      "label": "positive capabilities request uses captured SDK even if mutable process-global pointer is absent",
+      "before": "\tresponse := doJSON(t, router, http.MethodGet, base+\"/rendition/capabilities\", \"\")\n",
+      "after": "\t// A stale process-global SDK must not be consulted by either route\n\t// middleware or the handler: only the admitted engine supplies it.\n\tresponse := func() *httptest.ResponseRecorder {\n\t\tglobal := d.sdk\n\t\td.sdk = nil\n\t\tdefer func() { d.sdk = global }()\n\t\treturn renditionHTTPBoundJSON(t, router, eng, http.MethodGet, base+\"/rendition/capabilities\", \"\")\n\t}()\n",
+      "count": 1
+    },
+    {
+      "label": "raw Prepare streams retain explicit expected and returned binding",
+      "before": "\t\trequest.Header.Set(api.MigrationFileMetadataHeader, renditionHTTPHeader(t, capability.StoreID, source, raw))\n\t\tresult := httptest.NewRecorder()\n\t\trouter.ServeHTTP(result, request)\n\t\treturn result\n",
+      "after": "\t\trequest.Header.Set(api.MigrationFileMetadataHeader, renditionHTTPHeader(t, capability.StoreID, source, raw))\n\t\trequest.Header.Set(api.ExpectedAccountHeader, eng.account)\n\t\trequest.Header.Set(api.ExpectedRunHeader, eng.runID)\n\t\tresult := httptest.NewRecorder()\n\t\trouter.ServeHTTP(result, request)\n\t\trequire.Equal(t, api.EngineBindingContract, result.Header().Get(api.BindingContractHeader))\n\t\trequire.Equal(t, eng.account, result.Header().Get(api.BoundAccountHeader))\n\t\trequire.Equal(t, eng.runID, result.Header().Get(api.BoundRunHeader))\n\t\treturn result\n",
+      "count": 1
+    },
+    {
+      "label": "status after refused prepare",
+      "before": "missing := doJSON(t, router, http.MethodGet, base+",
+      "after": "missing := renditionHTTPBoundJSON(t, router, eng, http.MethodGet, base+",
+      "count": 1
+    },
+    {
+      "label": "native commit",
+      "before": "completedResponse := doJSON(t, router, http.MethodPost, base+",
+      "after": "completedResponse := renditionHTTPBoundJSON(t, router, eng, http.MethodPost, base+",
+      "count": 1
+    },
+    {
+      "label": "ambiguous status",
+      "before": "ambiguous := doJSON(t, router, http.MethodGet, base+",
+      "after": "ambiguous := renditionHTTPBoundJSON(t, router, eng, http.MethodGet, base+",
+      "count": 1
+    },
+    {
+      "label": "ambiguous commit",
+      "before": "ambiguous = doJSON(t, router, http.MethodPost, base+",
+      "after": "ambiguous = renditionHTTPBoundJSON(t, router, eng, http.MethodPost, base+",
+      "count": 1
+    }
+  ],
+  "testAppend": "\nfunc TestPreparedRenditionHTTPExpectedBindingRoutesRejectBeforeBody(t *testing.T) {\n\tfirst := newBoundGateTestEngine(t, \"AAAA\")\n\td := &deps{cfg: config.Defaults()}\n\td.gate.resetForEngine(first)\n\tt.Cleanup(func() { requireBoundTestClosed(t, d.gate.close()) })\n\trouter := buildEcho(d)\n\tstaleRun := strings.Repeat(\"0\", 64)\n\tif staleRun == first.runID { staleRun = strings.Repeat(\"1\", 64) }\n\troutes := []struct { method, path, contentType string }{\n\t\t{http.MethodGet, \"/v1/spaces/unresolved/pinkha/migration/rendition/capabilities\", echo.MIMEApplicationJSON},\n\t\t{http.MethodPut, \"/v1/spaces/unresolved/pinkha/migration/intents/intent/rendition/prepare\", \"application/octet-stream\"},\n\t\t{http.MethodGet, \"/v1/spaces/unresolved/pinkha/migration/intents/intent/rendition\", echo.MIMEApplicationJSON},\n\t\t{http.MethodPost, \"/v1/spaces/unresolved/pinkha/migration/intents/intent/rendition/commit\", echo.MIMEApplicationJSON},\n\t}\n\tfor _, route := range routes {\n\t\tfor _, test := range []struct {\n\t\t\tname string\n\t\t\taccounts, runs []string\n\t\t\tstatus int\n\t\t\tcode string\n\t\t}{\n\t\t\t{\"missing\", nil, nil, http.StatusBadRequest, \"request.invalid_binding\"},\n\t\t\t{\"duplicate-account\", []string{first.account, first.account}, []string{first.runID}, http.StatusBadRequest, \"request.invalid_binding\"},\n\t\t\t{\"duplicate-run\", []string{first.account}, []string{first.runID, first.runID}, http.StatusBadRequest, \"request.invalid_binding\"},\n\t\t\t{\"foreign-account\", []string{\"BBBB\"}, []string{first.runID}, http.StatusConflict, \"auth.binding_mismatch\"},\n\t\t\t{\"stale-run\", []string{first.account}, []string{staleRun}, http.StatusConflict, \"auth.binding_mismatch\"},\n\t\t} {\n\t\t\tt.Run(route.method+route.path+\"/\"+test.name, func(t *testing.T) {\n\t\t\t\treader := &renditionHTTPCountingReader{reader: strings.NewReader(\"{\")}\n\t\t\t\trequest := httptest.NewRequest(route.method, route.path, reader)\n\t\t\t\trequest.ContentLength = 1\n\t\t\t\trequest.Header.Set(echo.HeaderContentType, route.contentType)\n\t\t\t\tfor _, value := range test.accounts { request.Header.Add(api.ExpectedAccountHeader, value) }\n\t\t\t\tfor _, value := range test.runs { request.Header.Add(api.ExpectedRunHeader, value) }\n\t\t\t\tresponse := httptest.NewRecorder()\n\t\t\t\trouter.ServeHTTP(response, request)\n\t\t\t\trequire.Equal(t, test.status, response.Code, response.Body.String())\n\t\t\t\trequire.Equal(t, test.code, boundTestErrorCode(t, response.Body.Bytes()))\n\t\t\t\trequire.Empty(t, response.Header().Get(api.BoundRunHeader))\n\t\t\t\trequire.Zero(t, reader.calls, \"the new route must refuse its binding before parsing a body or resolving any SDK\")\n\t\t\t})\n\t\t}\n\t}\n\trequireBoundTestClosed(t, d.gate.close())\n\tfor _, route := range routes {\n\t\treader := &renditionHTTPCountingReader{reader: strings.NewReader(\"{\")}\n\t\trequest := httptest.NewRequest(route.method, route.path, reader)\n\t\trequest.ContentLength = 1\n\t\trequest.Header.Set(echo.HeaderContentType, route.contentType)\n\t\trequest.Header.Set(api.ExpectedAccountHeader, first.account)\n\t\trequest.Header.Set(api.ExpectedRunHeader, first.runID)\n\t\tresponse := httptest.NewRecorder()\n\t\trouter.ServeHTTP(response, request)\n\t\trequire.Equal(t, http.StatusUnauthorized, response.Code, response.Body.String())\n\t\trequire.Equal(t, \"auth.required\", boundTestErrorCode(t, response.Body.Bytes()))\n\t\trequire.Zero(t, reader.calls)\n\t}\n}\n\nfunc TestPreparedRenditionHTTPCancellationPrecedesContentAndAmbiguity(t *testing.T) {\n\tfor _, test := range []struct {\n\t\tname string\n\t\terr error\n\t\tstatus int\n\t\tcode string\n\t}{\n\t\t{\"content\", space.ErrMigrationFileContent, http.StatusBadRequest, \"request.invalid_field\"},\n\t\t{\"ambiguous\", space.ErrMigrationRenditionAmbiguous, http.StatusConflict, \"pinkha.migration_rendition_ambiguous\"},\n\t} {\n\t\tfor _, state := range []string{\"live\", \"cancelled\", \"deadline\"} {\n\t\t\tt.Run(test.name+\"/\"+state, func(t *testing.T) {\n\t\t\t\tctx := context.Background()\n\t\t\t\tcancel := func() {}\n\t\t\t\tswitch state {\n\t\t\t\tcase \"cancelled\":\n\t\t\t\t\tctx, cancel = context.WithCancel(ctx)\n\t\t\t\t\tcancel()\n\t\t\t\t\trequire.ErrorIs(t, ctx.Err(), context.Canceled)\n\t\t\t\tcase \"deadline\":\n\t\t\t\t\tctx, cancel = context.WithDeadline(ctx, time.Now().Add(-time.Second))\n\t\t\t\t\trequire.ErrorIs(t, ctx.Err(), context.DeadlineExceeded)\n\t\t\t\t}\n\t\t\t\tdefer cancel()\n\t\t\t\treader := &renditionHTTPCountingReader{reader: strings.NewReader(\"never read on error response\")}\n\t\t\t\trequest := httptest.NewRequest(http.MethodPut, \"/rendition/prepare\", reader).WithContext(ctx)\n\t\t\t\tresponse := httptest.NewRecorder()\n\t\t\t\tc := echo.New().NewContext(request, response)\n\t\t\t\trequire.NoError(t, renditionError(c, test.err))\n\t\t\t\tif state == \"live\" {\n\t\t\t\t\trequire.Equal(t, test.status, response.Code, response.Body.String())\n\t\t\t\t\trequire.Equal(t, test.code, boundTestErrorCode(t, response.Body.Bytes()))\n\t\t\t\t} else {\n\t\t\t\t\trequire.Equal(t, http.StatusServiceUnavailable, response.Code, response.Body.String())\n\t\t\t\t\trequire.Equal(t, \"server.unavailable\", boundTestErrorCode(t, response.Body.Bytes()))\n\t\t\t\t\trequire.Contains(t, response.Body.String(), \"request cancelled\")\n\t\t\t\t}\n\t\t\t\trequire.Zero(t, reader.calls)\n\t\t\t})\n\t\t}\n\t}\n}\n",
+  "wholeForwardInverseChecked": true,
+  "unchangedOriginals": [
+    {
+      "path": "internal/server/handlers_common.go",
+      "gitBlob": "7228cdf39d8d2f9110126a7fcd9c3ad8e77171c0",
+      "bytes": 23790,
+      "sha256": "f7313af6f34f425d8bcdf5811d3d89cfd4d5f4759daed0443c5538f0cb837431"
+    },
+    {
+      "path": "internal/server/handlers_pinkha_migration.go",
+      "bytes": 10682,
+      "sha256": "f6f0c31778978bef54bd2c1945bc2b9c1b73f692db3a149d514a2b8ce57f016d",
+      "mode": 384,
+      "gitBlob": "fc3b048221aedcbc8bcd019a0e4c02f2d7d92210",
+      "source3552EqualsCurrent64": true
+    },
+    {
+      "path": "internal/server/engine_binding_test.go",
+      "gitBlob": "a1ef226390cb016e9650fa027f5456402e511114",
+      "bytes": 11342,
+      "sha256": "c75c8e751a907c350c67f1d9ebc92ef86ad839f79a7295e25c6f492380a0309d"
+    }
+  ],
+  "tests": {
+    "priorTwoNamesPreserved": true,
+    "metadataMethodBodyUnchanged": true,
+    "newSelected": [
+      "TestPreparedRenditionHTTPExpectedBindingRoutesRejectBeforeBody",
+      "TestPreparedRenditionHTTPCancellationPrecedesContentAndAmbiguity"
+    ],
+    "httpSelectedTotal": 4,
+    "totalProposedCohort": 16,
+    "noOldMethodsSelected": true,
+    "actualResults": "NOT_RUN",
+    "realFixture": "The existing inlineHTTPFixture's real engine/account/SDK/pinned network is retained; the new test publishes one freshly minted run and drains the initial legacy gate before explicit bound requests. No fake successful native receipt or caller-supplied engine pointer is admitted by production.",
+    "positiveGlobalPointerCheck": "Only the test temporarily nils mutable d.sdk around the capabilities request; the captured engine owns the actual SDK and must resolve the Space and current native Reader. The pointer is restored by defer.",
+    "inheritedHelperLimit": "newBoundGateTestEngine/boundTestErrorCode/requireBoundTestClosed are existing source helpers only; their old N24 methods are not selected or credited."
+  },
+  "limits": [
+    "Existing engine-generation and native current-reader mechanisms are reused, not newly proven at runtime.",
+    "No SDK/native source change from this HTTP correction; previous SDK guard/ledger peers retain their exact scopes.",
+    "No atomic cross-device uniqueness, current Image Type, cloud delivery, or actual Heart nonempty capture claim.",
+    "No active source-map, compiler, account, server or native execution."
+  ],
+  "preparationDiagnostic": {
+    "status": "FAIL_PURE_INVERSE_PREPARATION_ONLY",
+    "reason": "The first draft inverse used a common error block as its anchor; its after text appeared in multiple handlers. No source body or blob was written. Corrected exact splice includes the unique PrepareMigrationRendition call.",
+    "compiler": 0,
+    "native": 0
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "schema": "pinkha-c-prepared-rendition16-contract-v1",
+  "status": "SOURCE_CANDIDATE_NOT_FORMATTED_NOT_PARSED_NOT_COMPILED_NOT_RUN",
+  "capability": "pinkha-native-prepared-rendition-v1",
+  "purpose": "Prepare and durably reconcile one explicitly tagged native sibling rendition of an exact currently committed prepared original, using existing Any sealed Variant/VariantOf payloads and ordinary readers.",
+  "sourceScope": {
+    "productionFiles": 11,
+    "newProductionFiles": 8,
+    "existingProductionChanges": 3,
+    "newTestFiles": 4,
+    "newSelectedTopLevelMethods": 16,
+    "mode": "additive owned source carrier only",
+    "unchangedSwiftGraphs": [
+      "captured generic file135/13",
+      "captured image original136/12"
+    ],
+    "frozenNativeSourceBase": "native64 1648-row source map437ded",
+    "prospectiveNativeRows": 1661,
+    "actualRuntimeProduct": null,
+    "retainedCompileOnlyTestFiles": 1,
+    "composedChangedSourceFiles": 16,
+    "authoredSourceFiles": 15
+  },
+  "originalAdmission": {
+    "acceptedKinds": [
+      "file",
+      "inlineFile"
+    ],
+    "requiredSameBinding": [
+      "accountID",
+      "spaceID",
+      "storeID",
+      "planID",
+      "planSHA256",
+      "ownerObjectID"
+    ],
+    "requiredImmutableOriginal": [
+      "kind",
+      "intentID",
+      "fingerprint",
+      "sourceKey",
+      "sourceSpecSHA256",
+      "fileID"
+    ],
+    "nativeChecks": [
+      "Derive the original deterministic payloads carrier from the native Space and owner; require its exact native root identity and original signed header.",
+      "Use the unchanged actual live owner/carrier lock protocol, current native Writer/ACL/read-key checks and original file/inline signed-row parsers.",
+      "Require original outcome committed; deleted, modified, missing, foreign or rendition-as-original refuses. Full-tier original additionally requires its exact verified local adoption; offloaded originals are explicitly outside this finite route."
+    ],
+    "identityDistinction": "ownerObjectID is the native owner; receipt objectID is its payloads carrier; fileID is one actual payload row. None of them is inferred from a Heart source file-head ID. Source keys remain immutable caller provenance, not authority.",
+    "noCrossPlan": "Original reuse across a different plan, plan hash, account, Space or store is rejected even if a caller knows a live file ID.",
+    "scopeLimits": "The original and tag are observed under actual local native locks. No uninterrupted remote ACL or cross-device uniqueness promise is made."
+  },
+  "renditionAdmission": {
+    "metadata": "Explicit exact UTF-8 tag, name and opaque MIME; bounded size0...512MiB and canonical SHA-256. Tag is nonempty, <=128UTF8 bytes, contains no ASCII controls and is not the exact reserved original tag. Equal payloads under distinct tags are allowed.",
+    "sourceRenditions": "The intended migration caller may submit large, small and EXIF tags for the captured original. Bytes are never decoded/sniffed or selected by dimensions. EXIF-like JSON bytes may keep captured image MIME.",
+    "inline": "Sizes0...4095 use unchanged inline sealed content semantics; exact bytes/size/hash are verified.",
+    "full": "Sizes4096...512MiB use existing reserved-key native CAR staging, complete local verification, native append, and exact local adoption; no new upload provider.",
+    "closedWire": "HTTP receives only SourceSpec/metadata and a byte stream. It does not accept caller signed payloads, read/encryption keys, root CIDs or raw native envelopes."
+  },
+  "durableOwnership": {
+    "draft": "The first durable private draft reserves complete original/owner/tag/plan/intent provenance and the full-tier random key. Later proposals keep that exact durable draft.",
+    "final": "The first durable signed native envelope, CID, record ID, ACL/read-key, native dependencies and sealed metadata are immutable; lost-ACK prepare/commit/status reconciles the existing intent.",
+    "barriers": "Draft and final private reservations must pass full durability checkpoints before native append admission, including retries. A logical entry retained after a failed checkpoint is not a successful preparation.",
+    "originalAuthority": "The private ledger stores opaque bytes; its proof is not a substitute for the actual current signed original/carrier/Writer checks.",
+    "localTag": "A private local tag reservation rejects a second local intent for the same owner/original/tag. It does not prevent another device from publishing an ordinary sibling.",
+    "observedAmbiguity": "Every status/commit and known-prepare result scans current active native rows under the carrier lock. Multiple rows with the same exact original/tag return ErrMigrationRenditionAmbiguous. No ordinary first-match selection is promoted into completion.",
+    "scanBound": "A bounded native scan permits10000 rows with a10001 sentinel; inability to establish the complete bounded row set refuses. Unknown or undecryptable examined rows fail closed.",
+    "knownChanges": "Exact CID/raw/field-origin comparisons distinguish committed, deleted, modified and obsolete states. A pending owner/head or ACL change does not allocate a replacement native entity."
+  },
+  "http": {
+    "expectedBinding": "All four new endpoint templates use the unchanged expected-account/run engine-generation admission. They register before the process-global tech-space guard and resolve only through prepareBoundSpace on the captured engine, including its tech-space exclusion and current native Reader check.",
+    "acknowledgement": "Existing binding-contract/account/run response headers identify the engine that actually admitted the request. An old request cannot retarget a later global SDK pointer; ordinary unchanged endpoint behavior remains separate.",
+    "routes": [
+      [
+        "GET",
+        "/v1/spaces/:spaceId/pinkha/migration/rendition/capabilities"
+      ],
+      [
+        "PUT",
+        "/v1/spaces/:spaceId/pinkha/migration/intents/:intentId/rendition/prepare"
+      ],
+      [
+        "GET",
+        "/v1/spaces/:spaceId/pinkha/migration/intents/:intentId/rendition"
+      ],
+      [
+        "POST",
+        "/v1/spaces/:spaceId/pinkha/migration/intents/:intentId/rendition/commit"
+      ]
+    ],
+    "body": "Prepare is an explicitly declared raw streaming route. Canonical bounded metadata/header JSON, exact nested keys, SourceSpec hash and Content-Length are checked before caller bytes. SDK original/tag admission also precedes body reads and repeats after streaming.",
+    "errors": "The current request context wins over content mismatch and ambiguity. Live content mismatch maps400; live ambiguity maps409; canceled/deadline context maps unchanged server.unavailable503.",
+    "capabilities": "RenditionContract and preparedRendition1 are explicit; samePlanOriginalOnly/observedUniqueTag true. ImageType0 and NetworkVerifiedfalse remain honest.",
+    "ordinaryRouteCompatibility": "The existing original-file/inline-file prepared HTTP routes retain their old behavior; this candidate adds no implicit expected-run qualification for those routes."
+  },
+  "receipt": {
+    "success": "A complete receipt requires the exact committed native rendition row, current exact original and one observed tag row. Full tier additionally requires verified local adoption; inline bytes are included in the signed native material.",
+    "notSuccess": "Prepared, obsolete, committed_deleted or committed_modified is not a new successful complete rendition. Ambiguity is a typed error. NetworkVerified is always false.",
+    "stability": "Full-tier cache inspection is followed by another current native original/tag observation. These are sequential observations, not atomic global delivery.",
+    "consumer": "Existing ordinary Files.Get/Open can read an unambiguous rendition by native Variant/VariantOf. The prepared receipt itself requires the stricter exact native intent path."
+  },
+  "testScope": {
+    "topLevelMethods": 16,
+    "ledger": 4,
+    "signedGuard": 4,
+    "realNative": 4,
+    "boundHTTP": 4,
+    "nativeSubtestEvents": "Four native parents plus10 refusal children; no unselected original helper test.",
+    "mandatory": "All selected top-level methods and emitted children must finish PASS with no skip or missing outcome, in a separately admitted controller. This source candidate does not prescribe lower resource floors or reuse unqualified products.",
+    "separateClaims": "Private opaque-envelope controls, signed guard controls, actual disposable native SDK controls and HTTP controls remain distinct in attribution.",
+    "compileOnlyDependency": {
+      "path": "internal/server/engine_binding_test.go",
+      "gitBlob": "a1ef226390cb016e9650fa027f5456402e511114",
+      "bytes": 11342,
+      "sha256": "c75c8e751a907c350c67f1d9ebc92ef86ad839f79a7295e25c6f492380a0309d",
+      "nativeMode": 420,
+      "kind": "compile-only-test-dependency",
+      "action": "add",
+      "before": null,
+      "selectedTopLevelMethods": [],
+      "excludedTopLevelMethods": [
+        "TestBoundEngineGateRejectsABAAndDrainsOriginalGeneration",
+        "TestBoundEngineAdmissionPreservesOriginalOutcomeAfterRetirement",
+        "TestBoundEngineHeadersFailBeforeDispatchAndBindingIsExplicit",
+        "TestBoundEngineRequestAvoidsAuthMutexAndUsesCapturedCancellation"
+      ],
+      "originalCarrierCommit": "94fd763d459210b496557894628333d466abae73",
+      "originalCarrierPath": "Tools/AnyEngineValidation/native_bound_http_source_20261128/overlay/any/internal/server/engine_binding_test.go",
+      "usedHelpers": [
+        "newBoundGateTestEngine",
+        "boundTestErrorCode",
+        "requireBoundTestClosed"
+      ]
+    }
+  },
+  "remainingFunctionalWork": [
+    "Go source formatting/syntax/typechecking and actual16-method qualification are pending.",
+    "Actual server/SDK build and native profile composition/activation require separately reviewed exact source and runtime evidence.",
+    "The Swift migration executor currently has the published original-only image attachment plan. A separate typed rendition intent/client/plan extension must connect this new SDK primitive; this packet does not silently change those graphs.",
+    "Functional destination Image Type, schema target enforcement and a renderer/provider for thumbnails or source renditions are not implemented by this packet.",
+    "A genuine nonempty Heart image capture has not been run through this adapter; synthetic native files do not establish that acceptance.",
+    "Cloud replication/quota/progress/network completeness are outside local prepared/adopted receipts.",
+    "Cross-plan original adoption, offloaded full originals, unlimited carrier scans and arbitrary legacy file-head shapes remain rejected."
+  ],
+  "permissions": "No source installation, compiler, native execution, account reads, shared cache mutation, active source-map replacement or final App ref is authorized by this carrier.",
+  "sourcePins": [
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/migrationintent/rendition.go",
+      "gitBlob": "8d51ba18050cad598eb7d2a280f323248f36d8ad",
+      "bytes": 15621,
+      "sha256": "49dc75deb3b864670f26f698fb5ba10d73d244b9ae2a934a1f07b65332fd0e45"
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/space/migration_rendition.go",
+      "gitBlob": "3840667d520b6d65143321e2c0eb27cae10f265c",
+      "bytes": 2541,
+      "sha256": "6231d5644061e829b2581451e8dced1450dafd8bd98ed35299ab3764a978bd97"
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/commitguard/prepared_rendition.go",
+      "gitBlob": "2fe0dd83cfd67e7e3272e08f6f784ec4ff1061f3",
+      "bytes": 7254,
+      "sha256": "db4b6ad8d4ae43b9cf478e9c57abcc15e7e7aa045ce876b115a932c1f4fc6b28"
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/commitguard/guard.go",
+      "gitBlob": "90a30bcdb34dc713332fd3fbdc5853e3daea313f",
+      "bytes": 11328,
+      "sha256": "e55f754e839707e8b03493bb6e8fdabc5e788743895b06feb365902b75bab990"
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/object/migration_rendition.go",
+      "gitBlob": "95f63a3cff9cac821623d4ec96dc19e6f01071e9",
+      "bytes": 12671,
+      "sha256": "8814ee33063ef191b2ef9ae73ec1fdb1b3bfdf0c5660a7c5d190f1a20fc61116"
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/spaceobjects/migration_rendition.go",
+      "gitBlob": "ab2c5b88fc818336245cafe5139124c4d093c7c4",
+      "bytes": 8139,
+      "sha256": "adf0e89e8d1273bf8fe27cedbd9020c8f5f32f917a1d44fd87ae202982ed7ac8"
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/spaceimpl/migration_rendition.go",
+      "gitBlob": "ab90fe8740242e96e5e401ec34bb95adb0f1fb65",
+      "bytes": 11572,
+      "sha256": "98de4c1520b7961aac66d27acd762aef2e15395215269f613d580235adbcb3b4"
+    },
+    {
+      "path": "internal/api/pinkha_migration_rendition.go",
+      "gitBlob": "dccb28626d96ae32a5cbe7b6a636fd6a0c420619",
+      "bytes": 1623,
+      "sha256": "7e36c8699a07554568db03dc5f261ce644469ccc42d1c8d4f3ed4f59f779c360"
+    },
+    {
+      "path": "internal/server/handlers_pinkha_migration_rendition.go",
+      "gitBlob": "b4c60743d8c8987d91456aba05999d7c789e4cbc",
+      "bytes": 7952,
+      "sha256": "09be6d954b0c596233238f9ab0ea8683d786de647730fbf5491a873b46f2b4b9"
+    },
+    {
+      "path": "internal/server/routes.go",
+      "gitBlob": "773a9e32faaa318010e30b37242c3f5407ed8c14",
+      "bytes": 12678,
+      "sha256": "457295694b8aee9454444dd7bc89a38d73b04abeba2a8fa1b7413560811357b2"
+    },
+    {
+      "path": "internal/server/engine_binding.go",
+      "gitBlob": "0add285f6cc29aebda015a8f3f50264e2f1ab544",
+      "bytes": 9536,
+      "sha256": "7ba54c7dc2addb5901dd27cfe2b22b7c7e9a28bd870c5e8dbe85d9f8b746cb04"
+    },
+    {
+      "path": "internal/pinkha/migrationnative/rendition_test.go",
+      "gitBlob": "ed3d299092a1cb41637d662b789266526f8b292e",
+      "bytes": 23114,
+      "sha256": "b953fcf9b14ce8f78600379c00f5202064ee9e1d8f8324bcae1590d21a73384b"
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/migrationintent/rendition_test.go",
+      "gitBlob": "508f90840de6eb17daabbf5a1b6d11b3aa5dd4d9",
+      "bytes": 10457,
+      "sha256": "6ba8070ead5e322d8ed4239bdefd6d7c9fae79d5ef3d3dc9d0a1ee6f79f6e52f"
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/commitguard/prepared_rendition_test.go",
+      "gitBlob": "afbfb52db5d9115c2ecc76830d76e889b390a3df",
+      "bytes": 10590,
+      "sha256": "07f0ed75f9cfd628bb59ed59e6e4900080ce199006d976c9b204b2ddfe0c515d"
+    },
+    {
+      "path": "internal/server/handlers_pinkha_migration_rendition_test.go",
+      "gitBlob": "fc8ff5ba0a4c3274225a9ad4c98668b440239b6c",
+      "bytes": 20792,
+      "sha256": "35bd24c5b6713f2d2f9fab2a31bcf62562edc1e05c014be735b3212a4ce08272"
+    },
+    {
+      "path": "internal/server/engine_binding_test.go",
+      "gitBlob": "a1ef226390cb016e9650fa027f5456402e511114",
+      "bytes": 11342,
+      "sha256": "c75c8e751a907c350c67f1d9ebc92ef86ad839f79a7295e25c6f492380a0309d",
+      "role": "unchanged compile-only dependency; four old tests excluded"
+    }
+  ]
+}

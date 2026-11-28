@@ -1,0 +1,107 @@
+{
+  "schema": "pinkha-c-prepared-rendition16-method-selection-v1",
+  "status": "SOURCE_ONLY_16_TOP_LEVEL_METHODS_NOT_RUN",
+  "topLevelCount": 16,
+  "groups": [
+    {
+      "kind": "private-ledger",
+      "root": ".runtime-artifacts/sdk-source",
+      "package": "./internal/migrationintent",
+      "path": ".runtime-artifacts/sdk-source/internal/migrationintent/rendition_test.go",
+      "source": {
+        "gitBlob": "508f90840de6eb17daabbf5a1b6d11b3aa5dd4d9",
+        "bytes": 10457,
+        "sha256": "6ba8070ead5e322d8ed4239bdefd6d7c9fae79d5ef3d3dc9d0a1ee6f79f6e52f"
+      },
+      "selectedTopLevelMethods": [
+        "TestPreparedRenditionLedgerLostAckRestartKeepsFirstKeyAndEnvelope",
+        "TestPreparedRenditionLedgerRejectsForeignOriginalAndSamePlanDrift",
+        "TestPreparedRenditionLedgerTagClaimIsLocalAndImmutable",
+        "TestPreparedRenditionLedgerEveryRetryRequiresDurabilityBarrier"
+      ],
+      "runRegex": "^(TestPreparedRenditionLedgerLostAckRestartKeepsFirstKeyAndEnvelope|TestPreparedRenditionLedgerRejectsForeignOriginalAndSamePlanDrift|TestPreparedRenditionLedgerTagClaimIsLocalAndImmutable|TestPreparedRenditionLedgerEveryRetryRequiresDurabilityBarrier)$"
+    },
+    {
+      "kind": "signed-native-guard",
+      "root": ".runtime-artifacts/sdk-source",
+      "package": "./internal/commitguard",
+      "path": ".runtime-artifacts/sdk-source/internal/commitguard/prepared_rendition_test.go",
+      "source": {
+        "gitBlob": "afbfb52db5d9115c2ecc76830d76e889b390a3df",
+        "bytes": 10590,
+        "sha256": "07f0ed75f9cfd628bb59ed59e6e4900080ce199006d976c9b204b2ddfe0c515d"
+      },
+      "selectedTopLevelMethods": [
+        "TestPreparedRenditionGuardInlineAndFullDurableStorage",
+        "TestPreparedRenditionGuardRejectsMetadataAndTokenConfusion",
+        "TestPreparedRenditionGuardCurrentACLAndCancellationAtStorage",
+        "TestPreparedRenditionGuardLostAckKnownHistoryStillRequiresWriter"
+      ],
+      "runRegex": "^(TestPreparedRenditionGuardInlineAndFullDurableStorage|TestPreparedRenditionGuardRejectsMetadataAndTokenConfusion|TestPreparedRenditionGuardCurrentACLAndCancellationAtStorage|TestPreparedRenditionGuardLostAckKnownHistoryStillRequiresWriter)$"
+    },
+    {
+      "kind": "real-native-and-peer",
+      "root": ".",
+      "package": "./internal/pinkha/migrationnative",
+      "path": "internal/pinkha/migrationnative/rendition_test.go",
+      "source": {
+        "gitBlob": "ed3d299092a1cb41637d662b789266526f8b292e",
+        "bytes": 23114,
+        "sha256": "b953fcf9b14ce8f78600379c00f5202064ee9e1d8f8324bcae1590d21a73384b"
+      },
+      "selectedTopLevelMethods": [
+        "TestPreparedRenditionNativeSamePlanRestartAndExactVariantReadback",
+        "TestPreparedRenditionNativeOriginalBindingBodyAndPendingOwnerRefusals",
+        "TestPreparedRenditionNativeTagReservationAndObservedAmbiguity",
+        "TestPreparedRenditionNativePeerIntroducedDuplicateRefusesCompletion"
+      ],
+      "runRegex": "^(TestPreparedRenditionNativeSamePlanRestartAndExactVariantReadback|TestPreparedRenditionNativeOriginalBindingBodyAndPendingOwnerRefusals|TestPreparedRenditionNativeTagReservationAndObservedAmbiguity|TestPreparedRenditionNativePeerIntroducedDuplicateRefusesCompletion)$"
+    },
+    {
+      "kind": "bound-http",
+      "root": ".",
+      "package": "./internal/server",
+      "path": "internal/server/handlers_pinkha_migration_rendition_test.go",
+      "source": {
+        "gitBlob": "fc8ff5ba0a4c3274225a9ad4c98668b440239b6c",
+        "bytes": 20792,
+        "sha256": "35bd24c5b6713f2d2f9fab2a31bcf62562edc1e05c014be735b3212a4ce08272"
+      },
+      "selectedTopLevelMethods": [
+        "TestPreparedRenditionHTTPStrictMetadataBeforeAnyBodyRead",
+        "TestPreparedRenditionHTTPNativeReceiptAndAmbiguity",
+        "TestPreparedRenditionHTTPExpectedBindingRoutesRejectBeforeBody",
+        "TestPreparedRenditionHTTPCancellationPrecedesContentAndAmbiguity"
+      ],
+      "runRegex": "^(TestPreparedRenditionHTTPStrictMetadataBeforeAnyBodyRead|TestPreparedRenditionHTTPNativeReceiptAndAmbiguity|TestPreparedRenditionHTTPExpectedBindingRoutesRejectBeforeBody|TestPreparedRenditionHTTPCancellationPrecedesContentAndAmbiguity)$"
+    }
+  ],
+  "oldMethodsSelected": [],
+  "mandatoryNoSkip": true,
+  "childEvents": "Subtests are required under their selected parents; 16 is a top-level method count, not total Go event count. Native4 includes 10 named refusal children (14 events). Controller must observe every selected parent and every emitted child terminal, no FAIL/SKIP or missing parent.",
+  "fixtureRequirements": {
+    "publicLocalNodeConf": {
+      "path": "internal/pinkha/migrationnative/testdata/local.yml",
+      "bytes": 1137,
+      "sha256": "a3fe3c21144c2c82afa03b58014752c6bca6e5a9f3e69a1bc1b2b38415434756",
+      "originalOrRetainedAccount": false
+    },
+    "serverStaging": "Only a controller-owned exact copy of that public fixture may satisfy staging.yml; the new HTTP native fixture first compares its bytes. An inherited Skip is a cohort failure, never acceptance.",
+    "peer": "The fourth native method needs two disposable SDK/device stores and the unchanged loopback discovery helper. Future runtime admission must explicitly allow that finite local transport while preventing external services; no remote/cloud claim.",
+    "storage": "All SDK/database/cache/fixture roots must be new and controller-owned. No retained account, shared compiler cache mutation or source-map activation is authorized by this selection.",
+    "termination": "Controller owns each process and must require normal terminal exit and positively absent process groups; method output alone does not qualify the cohort."
+  },
+  "testClaims": {
+    "ledger": "Private-ledger identity and real anystore durability/reopen, opaque envelope fixtures; no native signature/ACL.",
+    "guard": "Actual signed payload and current ACL native AddAll guard; full-tier content CID fixture is metadata-only, not uploaded bytes.",
+    "native": "Actual SDK original+rendition prepared services, local full and inline byte readback, graceful restart, immutable retry, current original/owner, native observed duplicate refusal, two real local SDK/device synchronization.",
+    "http": "Strict typed wire metadata; actual native inline response and variant readback with bound account/run; all four route binding refusal before body reads; cancellation precedence."
+  },
+  "excludedClaims": [
+    "No old accepted test replay or selection.",
+    "No abrupt process-crash recovery qualification from graceful close/reopen.",
+    "No functional destination Image Type, thumbnail renderer, source image inference or target-Type enforcement.",
+    "No current original Heart nonempty capture or cloud completion.",
+    "No Go formatting/parse/typecheck/build/native execution from source review."
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "pinkha-prepared-rendition-native-guard-source-delta-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_NOT_COMPILED_NOT_RUN",
+  "original": {
+    "gitBlob": "d446c7a573bc79e588fc53bcfdff22025d3730ba",
+    "bytes": 10669,
+    "sha256": "7c1599c8af423ed00661f6f0eb02d429f6313fdf50c1770e1b9546140a00a258"
+  },
+  "successor": {
+    "gitBlob": "90a30bcdb34dc713332fd3fbdc5853e3daea313f",
+    "bytes": 11328,
+    "sha256": "e55f754e839707e8b03493bb6e8fdabc5e788743895b06feb365902b75bab990"
+  },
+  "newSignedGuard": {
+    "key": "c_prepared_rendition_guard_source_draft1",
+    "path": ".runtime-artifacts/sdk-source/internal/commitguard/prepared_rendition.go",
+    "gitBlob": "2fe0dd83cfd67e7e3272e08f6f784ec4ff1061f3",
+    "bytes": 7254,
+    "sha256": "db4b6ad8d4ae43b9cf478e9c57abcc15e7e7aa045ce876b115a932c1f4fc6b28"
+  },
+  "newObject": {
+    "key": "c_prepared_rendition_object_source_draft1",
+    "path": ".runtime-artifacts/sdk-source/internal/object/migration_rendition.go",
+    "gitBlob": "95f63a3cff9cac821623d4ec96dc19e6f01071e9",
+    "bytes": 12671,
+    "sha256": "8814ee33063ef191b2ef9ae73ec1fdb1b3bfdf0c5660a7c5d190f1a20fc61116"
+  },
+  "edits": [
+    {
+      "before": "\tfile *FileEnvelope\n",
+      "after": "\tfile *FileEnvelope\n\t// Renditions have a separate strict parser; original modes stay closed.\n\trendition *RenditionEnvelope\n"
+    },
+    {
+      "before": "\tif guard.inlineFile != nil && guard.file != nil {\n",
+      "after": "\tif (guard.inlineFile != nil && guard.file != nil) ||\n\t\t(guard.rendition != nil && (guard.inlineFile != nil || guard.file != nil)) {\n"
+    },
+    {
+      "before": "\tif guard.inlineFile == nil && guard.file == nil {\n",
+      "after": "\tif guard.inlineFile == nil && guard.file == nil && guard.rendition == nil {\n"
+    },
+    {
+      "before": "\t} else {\n\t\tif guard.preparedRaw == nil {\n\t\t\treturn ErrNativeCommitGuard\n\t\t}\n\t\tif _, err = inlineEnvelope(s.header, actual.RawTreeChangeWithId(), guard.author, guard.file.InlineFileEnvelope); err != nil {\n\t\t\treturn err\n\t\t}\n\t}\n",
+      "after": "\t} else if guard.file != nil {\n\t\tif guard.preparedRaw == nil {\n\t\t\treturn ErrNativeCommitGuard\n\t\t}\n\t\tif _, err = inlineEnvelope(s.header, actual.RawTreeChangeWithId(), guard.author, guard.file.InlineFileEnvelope); err != nil {\n\t\t\treturn err\n\t\t}\n\t} else {\n\t\tif guard.preparedRaw == nil {\n\t\t\treturn ErrNativeCommitGuard\n\t\t}\n\t\tif _, err = inlineEnvelope(s.header, actual.RawTreeChangeWithId(), guard.author, guard.rendition.InlineFileEnvelope); err != nil {\n\t\t\treturn err\n\t\t}\n\t}\n"
+    },
+    {
+      "before": "\tif guard.file != nil {\n\t\treadKeyID = guard.file.ReadKeyID\n\t}\n",
+      "after": "\tif guard.file != nil {\n\t\treadKeyID = guard.file.ReadKeyID\n\t}\n\tif guard.rendition != nil {\n\t\treadKeyID = guard.rendition.ReadKeyID\n\t}\n"
+    },
+    {
+      "before": "\tif err = s.Storage.AddAll(ctx, changes, heads, snapshot); err != nil {\n",
+      "after": "\tif guard.rendition != nil {\n\t\tif _, err = renditionPayloadLocked(s.acl, *guard.rendition); err != nil {\n\t\t\treturn err\n\t\t}\n\t}\n\tif err = s.Storage.AddAll(ctx, changes, heads, snapshot); err != nil {\n"
+    }
+  ],
+  "wholeForwardAndInverse": true,
+  "scope": "Only new native-private rendition guard dispatch; ordinary original file and inline modes stay unchanged. No SDK source map installation or runtime."
+}

@@ -1,0 +1,128 @@
+{
+  "schema": "pinkha-e-prepared-rendition-native-boundary-peer-v1",
+  "status": "SOURCE_CLEAR_IN_REQUESTED_SCOPE_NOT_PARSED_NOT_COMPILED_NOT_RUN",
+  "scope": "Signed payload binding, exact current-row reconciliation and duplicate-tag ambiguity for the frozen first rendition adapter; not a whole service/body-staging/API qualification.",
+  "reviewer": "E / cutover",
+  "inputs": [
+    {
+      "name": "object",
+      "gitBlob": "95f63a3cff9cac821623d4ec96dc19e6f01071e9",
+      "bytes": 12671,
+      "sha256": "8814ee33063ef191b2ef9ae73ec1fdb1b3bfdf0c5660a7c5d190f1a20fc61116",
+      "wholeBodyRead": true
+    },
+    {
+      "name": "prepared",
+      "gitBlob": "2fe0dd83cfd67e7e3272e08f6f784ec4ff1061f3",
+      "bytes": 7254,
+      "sha256": "db4b6ad8d4ae43b9cf478e9c57abcc15e7e7aa045ce876b115a932c1f4fc6b28",
+      "wholeBodyRead": true
+    },
+    {
+      "name": "guard",
+      "gitBlob": "90a30bcdb34dc713332fd3fbdc5853e3daea313f",
+      "bytes": 11328,
+      "sha256": "e55f754e839707e8b03493bb6e8fdabc5e788743895b06feb365902b75bab990",
+      "wholeBodyRead": true
+    },
+    {
+      "name": "guard_before",
+      "gitBlob": "d446c7a573bc79e588fc53bcfdff22025d3730ba",
+      "bytes": 10669,
+      "sha256": "7c1599c8af423ed00661f6f0eb02d429f6313fdf50c1770e1b9546140a00a258",
+      "wholeBodyRead": true
+    },
+    {
+      "name": "inverse",
+      "gitBlob": "f1dd4fd9189ef3067fa7b53a922de8dace97761f",
+      "bytes": 3417,
+      "sha256": "4160dce9970574e14f945efb0b7252d2307c121f86ec189f2db5c151b4ac9720",
+      "wholeBodyRead": true
+    },
+    {
+      "name": "store",
+      "gitBlob": "ab2c5b88fc818336245cafe5139124c4d093c7c4",
+      "bytes": 8139,
+      "sha256": "adf0e89e8d1273bf8fe27cedbd9020c8f5f32f917a1d44fd87ae202982ed7ac8",
+      "wholeBodyRead": true
+    },
+    {
+      "name": "inline_guard",
+      "gitBlob": "25aed0d0e7a3943458bc986deea7b86cbc3d30dd",
+      "bytes": 8302,
+      "sha256": "d5cb4dff66a9d71e1f57593c1e696a0033b3b3da99388da22daabbb27aa59618",
+      "wholeBodyRead": true
+    },
+    {
+      "name": "file_original",
+      "gitBlob": "93e3e52be10646a9c65032068c9de8aeae9eadeb",
+      "bytes": 7826,
+      "sha256": "c1f6374801e3ea5208ebc6f0e849df2ee30401403fb9ce309f71a971f949d8e3",
+      "wholeBodyRead": true
+    },
+    {
+      "name": "inline_original",
+      "gitBlob": "7f969f6cff0d6fe545a335bd491ce3ddcf6d5959",
+      "bytes": 7240,
+      "sha256": "646634e33ba08ec08ab5728ffe058fc4b7569d55203f7f022fef252204edd213",
+      "wholeBodyRead": true
+    },
+    {
+      "name": "localguard",
+      "gitBlob": "17e5f72adf0e486cf95f9bc26e1d3b7f7f47ae12",
+      "bytes": 5481,
+      "sha256": "3a2b10c4c63d673c446d12c9cc6cb478a93fe56e69a785da6775e4a0f404c8b4",
+      "wholeBodyRead": true
+    }
+  ],
+  "literalInverse": {
+    "forwardExact": true,
+    "reverseExact": true,
+    "edits": 6
+  },
+  "findings": [
+    {
+      "area": "Native envelope",
+      "conclusion": "The inherited inlineEnvelope independently derives the exact payloads root from Space and owner, verifies the actual native signature, author, nonderived/nonsnapshot shape, plaintext carrier data type, snapshot root and timestamp, then compares signed Data to the exact reserved payload. New rendition code does not substitute a caller hash or an unbound boolean for those checks."
+    },
+    {
+      "area": "Strict separate parser",
+      "conclusion": "The new parser closes wire, record, op, row and enc keys. One upsert/one OpSet is required. The 4096-byte boundary selects original native inline/full tiers; inline bytes and SHA are checked, while full-tier root CID/key/size/hash must match the native staged metadata. Variant and VariantOf must equal the immutable rendition spec, and the ordinary original parsers remain unchanged and reject either field."
+    },
+    {
+      "area": "Current authority",
+      "conclusion": "Prepare/context and final native storage AddAll recheck current writer permission, ACL head and current read key under the native ACL lock. Known historical signed CIDs may use their retained read key, but current writer permission is still required. The six exact original-guard edits forward and reverse to the whole beforeimage, preserving ordinary encrypted/inline/full modes."
+    },
+    {
+      "area": "Preparation and uncertain reply",
+      "conclusion": "The Object reconciles a stored exact CID/raw before considering an append, requires a positive native AddSeq, checks the exact ID vector and distinct original/rendition IDs, and compares current core-field bytes and native field/id origins. Unseen preparations require exact carrier heads, native ValidateChange/PreValidateLocal, absent generated row and no current matching tag. Commit uses exact reserved raw bytes through PreparedRenditionContext, then real replay and status; a storage/replay error is retained with applyGap, without generating a replacement."
+    },
+    {
+      "area": "Materialized ambiguity",
+      "conclusion": "CheckRenditionTagLocked uses the actual bounded carrier-scoped GuardQuery (10001 sentinel for maximum10000), checks every active row owner, requires a usable retained read key and valid sealed metadata, and rejects any second current matching original/tag. A known reserved row is accepted only when it is the sole match. Missing key/malformed row/error refuses, never becomes absent. Tombstones are deliberately excluded from current active-tag uniqueness."
+    },
+    {
+      "area": "Caller join",
+      "conclusion": "The supplied Store body obtains the original from the private ledger, verifies the deterministic same-owner carrier root, invokes the existing withInlineFileObjects lifetime, checks the original still reports committed, and only then performs tag/admission/prepare/status/adoption. This peer read the new Store caller and both original Object parsers; it does not requalify the transitive existing withInlineFileObjects implementation or the new ledger/service/body-stream route."
+    },
+    {
+      "area": "Status limitations",
+      "conclusion": "The guard/parser verifies full-tier signed root/key/hash metadata, not remote file availability or content by fetching/decrypting the blob. Those remain in the staged-file/service/adoption proof. No image decode or MIME-content inference is made. An observed synchronized duplicate tag makes current completion refuse; this local locked check is not a global future uniqueness guarantee against later concurrent history."
+    }
+  ],
+  "noNewBlocker": true,
+  "requiredSeparateQualification": [
+    "Whole new immutable rendition ledger/spec/fingerprint and service/API/body-stream closure, including no caller-supplied signed raw or native proof.",
+    "Actual existing live owner/carrier lock and current owner authority integration, plus storage adoption/remote content controls.",
+    "Meaningful native compile/tests of signature/payload tamper, ACL/key change, current-field rewrite, ambiguous synchronized tags, lost acknowledgement and restart.",
+    "No runtime capability or SDK map promotion from this source review."
+  ],
+  "actions": {
+    "oracleReads": 0,
+    "oracleWrites": 0,
+    "compiler": 0,
+    "native": 0,
+    "tests": 0,
+    "sourceEdits": 0
+  }
+}

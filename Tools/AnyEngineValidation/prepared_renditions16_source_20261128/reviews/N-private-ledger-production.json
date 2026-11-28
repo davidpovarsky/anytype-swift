@@ -1,0 +1,85 @@
+{
+  "schema": "pinkha-network-private-rendition-ledger-source-peer-v1",
+  "status": "CLEAR_SCOPED_SOURCE_REVIEW_NOT_COMPILED_OR_RUN",
+  "repository": "davidpovarsky/anytype-swift",
+  "inputs": [
+    {
+      "role": "rendition",
+      "gitBlob": "8d51ba18050cad598eb7d2a280f323248f36d8ad",
+      "bytes": 15621,
+      "sha256": "49dc75deb3b864670f26f698fb5ba10d73d244b9ae2a934a1f07b65332fd0e45",
+      "wholeReadback": true
+    },
+    {
+      "role": "store",
+      "gitBlob": "06ac9ddc614311023c0cef882788cb200c27d0f9",
+      "bytes": 14014,
+      "sha256": "5bfecfd33940b932907f6208398009bfd1ba90e597402c84467187384e4dda15",
+      "wholeReadback": true
+    },
+    {
+      "role": "file",
+      "gitBlob": "a3c57b54ebb5d67501b2cd4c04af36f020c582a9",
+      "bytes": 8001,
+      "sha256": "da86fe4aff406aac7d9bbe9ab773e2ca4e618c0a1a2eca3963b4db444e87c964",
+      "wholeReadback": true
+    },
+    {
+      "role": "inline",
+      "gitBlob": "be45a630afb7206ce4c9bf05cd3050a1ed2c5036",
+      "bytes": 5536,
+      "sha256": "31072f04507163e06277893a7fe893ed51b81a3fef9696fac903c2b813fb00c3",
+      "wholeReadback": true
+    }
+  ],
+  "requestedScope": "Private migrationintent ledger same-plan/original binding, local tag reservation, draft/final persistence and exact original record reference.",
+  "completeBodiesRead": 4,
+  "findings": [],
+  "verified": [
+    {
+      "boundary": "Store namespace",
+      "detail": "The existing Store opens one private collection derived from SpaceID and then checks immutable account/Space/store generation. Every new fingerprint and loaded entry applies Store.Check; the tag key can omit those fields because its collection is already scoped and its stored claim includes the complete Binding."
+    },
+    {
+      "boundary": "Original reference and same plan",
+      "detail": "LoadRenditionOriginal loads only FileKind or InlineFileKind, refuses the same intent ID, and joins accountID, spaceID, storeID, planID and planSHA256, exact owner, original kind, intent ID, source key, fingerprint, source-spec SHA256 and the sole original record ID. The new rendition has its own intent/source identity; no same-intent or cross-plan original reuse is admitted."
+    },
+    {
+      "boundary": "Distinct protocol and keys",
+      "detail": "RenditionContract/Kind and two separate stages leave original File/InlineFile fingerprints and ledger keys unchanged. The new fingerprint includes both contracts, every binding field, kind and exact native/source-spec digests, each length-prefixed."
+    },
+    {
+      "boundary": "Local tag claim",
+      "detail": "The length-prefixed owner/original-file-ID/variant key is inserted within the same DB transaction as plan, intent/entity and draft/final entries. Readback compares the entire claim including new Binding and fingerprint. A conflicting local owner/original/tag claim returns collision rather than allocating a second draft under another intent."
+    },
+    {
+      "boundary": "Draft and tier",
+      "detail": "The full tier reserves a 32-byte random key before native staging; inline requires no key. Retrying an identical draft returns the first stored key, not newly generated losing bytes. Size equal to InlineMaxSize follows the full tier. Validation binds both spec buffers and source digest."
+    },
+    {
+      "boundary": "Final entry and replay",
+      "detail": "Final reservation joins the durable draft binding/fingerprint/spec/source-spec and full-tier encryption key, validates size/hash/tier, requires a sole new record ID distinct from original ID, and returns the first stored final preparation on an exact retry. It never replaces the stored first signed bytes with a later candidate."
+    },
+    {
+      "boundary": "Durability and failure",
+      "detail": "Both reservations commit the private transaction then require existing EnsureDurable full checkpoint before returning success. Errors including checkpoint failure authorize no append. Existing immutable read/load and native reconciliation contracts remain necessary after uncertain acknowledgement; no mutable completion receipt is introduced."
+    },
+    {
+      "boundary": "Validation",
+      "detail": "Original reference hashes are canonical lowercase 64-hex; bounded original identifiers and source key are valid UTF-8 without NUL. Explicit variant refuses empty/original/control characters and is bounded; content/name/MIME validation preserves opaque captured content semantics without sniffing or relabeling EXIF as JSON."
+    }
+  ],
+  "limitations": [
+    "This peer does not establish native authorization, current Writer/ACL/read-key state, owner/carrier lock order, original signed-row liveness or content-tree identity. RootRaw, Raw and Payload are opaque to this ledger. The native caller must separately verify original signed row and deterministic carrier under the current locks before prepare/status/commit, as the source explicitly states.",
+    "A local private tag claim is not cross-device uniqueness. Synchronized multiple live rows for an original/tag must still cause the planned status/commit ambiguity refusal; the new ErrRenditionAmbiguous declaration alone does not implement that native scan.",
+    "Load of a prepared original proves ledger identity, not that its native append completed. Current native history must establish the original live row before a rendition is admitted.",
+    "No new service/HTTP/commitguard implementation or tests were read by this bounded peer. No source-map adoption, API activation, formatter, compiler, test, account, native or cloud operation was performed.",
+    "The additional prepared file path retains all existing original File/InlineFile and ordinary Attach/Open contracts. This review confers no file migration, image-type behavior, cloud quota or full Files acceptance."
+  ],
+  "suggestedMeaningfulControls": [
+    "Refuse each independently changed account/Space/store/plan/planSHA, original intent/source/fingerprint/spec/file ID and owner before draft insertion.",
+    "Concurrent exact retry keeps first random full-tier key; conflicting local owner/original/tag under another new intent refuses and rolls back.",
+    "Crash/reopen and durability refusal preserve first draft/final bytes; identical retry never returns a replacement signed envelope.",
+    "Native layer separately refuses missing/deleted original row and synchronized duplicate tags; private-ledger success alone is insufficient."
+  ]
+}
