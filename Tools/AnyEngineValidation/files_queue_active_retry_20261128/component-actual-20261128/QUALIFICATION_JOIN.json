@@ -1,0 +1,166 @@
+{
+  "schema": "pinkha-n-queue-actual-component-publication-join-v1",
+  "status": "ACTUAL_COMPONENT_EVIDENCE_JOINED",
+  "repository": "davidpovarsky/anytype-swift",
+  "expectedOwnedParent": "fef1e4211482df8d5c63da210b09773c78a8fae9",
+  "sourceCommit": "bdc80e1ef8c4715ee215ebe48d9bb6502478fbe1",
+  "branch": "codex/chatgpt-wave15-w1-files-queue-retry-20261128",
+  "rootHandoff": {
+    "gitBlob": "5b912c5852c93fe60f2bb2beea251bfbd2f2bf0f",
+    "bytes": 5932,
+    "sha256": "230a5c7db92f2359d7e5f5e08ef65c27d95dc89f18ef0a7962f1a9f6d847385e"
+  },
+  "actualJob": {
+    "id": "job_734d6e7b9b41",
+    "startedAtUTC": "2026-11-28T15:33:38.349050+00:00",
+    "finishedAtUTC": "2026-11-28T15:35:59.058912+00:00",
+    "seconds": 140.71,
+    "exitCode": 0
+  },
+  "qualification": {
+    "status": "PASS_QUEUE_RETRY_TEN_AND_ORIGINAL_NEGATIVE_CONTROL",
+    "qualifiedStdout": {
+      "path": "qualified-stdout.json",
+      "gitBlob": "d32c610a6e9438801a5b38bde862bd368b06d409",
+      "bytes": 5752,
+      "sha256": "206e560a110127df6b370747992dc820c3d8d4e6753ce0a4543f2ed5863da1e4"
+    },
+    "rootComposite": {
+      "path": "root-composite-qualification.json",
+      "gitBlob": "c6fd6d419925a84302dc9d0e35e907cc0f1295ba",
+      "bytes": 12019,
+      "sha256": "9133d3220e1d59b06ccd741f4a1b77d66824c7630005b66f5b785d11a2dd7ada"
+    },
+    "primaryStatusPreserved": "PROVISIONAL_NO_ACCEPTANCE",
+    "terminalCandidateStatusPreserved": "QUALIFICATION_CANDIDATE_NO_STANDALONE_ACCEPTANCE",
+    "primaryAndCandidateHaveNoStandaloneAcceptance": true
+  },
+  "actualCommands": [
+    {
+      "role": "baseline-build",
+      "exitCode": 0
+    },
+    {
+      "role": "original-negative-control",
+      "exitCode": 1
+    },
+    {
+      "role": "candidate-build",
+      "exitCode": 0
+    },
+    {
+      "role": "candidate-ten-controls",
+      "exitCode": 0
+    }
+  ],
+  "testSelection": {
+    "newParents": [
+      "TestQueueKickDuringLimitedAttemptKeepsRetryDue",
+      "TestQueueEnqueueDuringFailureKeepsRetryDue",
+      "TestQueueActiveRetryRequestsCoalesce",
+      "TestQueueRemovedAttemptCannotSettleReplacement",
+      "TestQueueAcknowledgedRetrySurvivesReopen",
+      "TestQueueRetryDuringSuccessCompletesOnce"
+    ],
+    "affectedOldParents": [
+      "TestQueueBackoffAndManualKick",
+      "TestQueueLimited",
+      "TestQueueRemoveCancelsRunningJob",
+      "TestQueueRunnerNilAfterJobContextEndedKeepsJob"
+    ],
+    "excludedOldParents": [
+      "TestQueueRunSuccess",
+      "TestQueuePersistsAcrossRestart",
+      "TestQueueListSpaceAndRemove",
+      "TestEnqueueDelayedSchedulesFuture",
+      "TestEnqueueDelayedKeepsExistingSchedule",
+      "TestQueueRestartResetsBackoff",
+      "TestQueueRestartRestartsBackoff",
+      "TestQueueRestartKeepsDelayedSchedule",
+      "TestQueueNoFileNodes",
+      "TestQueueRunsJobsConcurrently"
+    ],
+    "compiledParentMethods": 20,
+    "selectedCandidateParents": 10,
+    "actualCandidateStarts": 10,
+    "actualCandidatePasses": 10,
+    "actualCandidateFailures": 0,
+    "actualCandidateSkips": 0,
+    "baselineOnlyMethod": "TestQueueKickDuringLimitedAttemptKeepsRetryDue",
+    "baselineObservedAttempts": 1,
+    "baselineObservedLimited": true,
+    "baselineObservedNextAt": "2026-11-28 15:44:44 +0000 UTC",
+    "baselineFailurePreserved": true,
+    "oldTestFileWhollyUnchanged": true
+  },
+  "joins": {
+    "allFourOwnedGroupsPositivelyAbsent": true,
+    "noSignalsOrForcedCleanup": true,
+    "rawTestEventsMatchExactSelectedUnion": true,
+    "genuineGeneratedTestMainHas20ExactNameCallbackBindings": true,
+    "oneQueueAndOneTestMainImportcfgRetainedPerBuild": true,
+    "allEightEmbeddedRawTextsMatchStandaloneArtifactBlobs": true,
+    "all41RetainedFileByteHashRowsEqualRootComposite": true,
+    "sourceManifestBeforeAfterQualified": true,
+    "allTenStagedAndFiveControlsQualified": true,
+    "bothBinaryHashesQualified": true,
+    "parentMountNamespaceBeforeAfterEqual": true,
+    "noReviewerCompilerOrTestExecution": true
+  },
+  "retainedOriginals": {
+    "root": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1",
+    "files": 41,
+    "directories": 11,
+    "totalFileBytes": 31286987,
+    "observation": {
+      "path": "root-retained-observation.json",
+      "gitBlob": "ee4d3f3c994e561f5582bb237fb0e89b0505e3c1",
+      "bytes": 69144,
+      "sha256": "fe1da9fb924daca3fbbb338a4ccb9555de552d8e1e19b1822ab01a23f7d911fb"
+    },
+    "largeArtifactsRemainAtExactOriginalPaths": true,
+    "largeArtifactPaths": [
+      "commands/build-baseline/original.log",
+      "commands/build-candidate/original.log",
+      "binaries/baseline.test",
+      "binaries/candidate.test",
+      "source-inputs.json",
+      "compiled-inputs/baseline-queue-importcfg.txt",
+      "compiled-inputs/baseline-test-main-importcfg.txt",
+      "compiled-inputs/candidate-queue-importcfg.txt",
+      "compiled-inputs/candidate-test-main-importcfg.txt"
+    ],
+    "sourceInputManifestOriginal": {
+      "path": "/var/lib/pinkha-w1-files-queue-component-20261128-inputs1/source-inputs.json",
+      "bytes": 1142387,
+      "sha256": "44e569defe3fc7e96efc3fbdc22778147484e4fdf3547d809bc43a7ab3785192",
+      "files": 1820,
+      "totalFileBytes": 89923332
+    }
+  },
+  "observationsAtQualification": {
+    "rootOutputAllocatedBytes": 31440896,
+    "ramOutputAllocatedBytes": 659496960,
+    "maximumSampledGroupRSSBytes": 298045440,
+    "rootFreeBytes": 1217953792,
+    "ramFreeBytes": 560312320,
+    "developmentFreeBytesObservedOnly": 415514624,
+    "MemAvailableBytes": 3468742656
+  },
+  "acceptanceLimits": [
+    "Actual isolated explicit-file Go queue component with real temporary AnyStore database and a controlled fake Runner.",
+    "Orderly database close/reopen; no abrupt process-crash proof.",
+    "No retained account or native engine was invoked; no external network operation was requested.",
+    "No current cloud quota, grant, pending-upload completion, cloud partial resume, native64/ABI or App acceptance.",
+    "Warm-cache content selection remains Go's responsibility; this is not a general filesystem sandbox or complete hermetic toolchain closure claim.",
+    "No deletion, relocation or RAM intermediate cleanup is part of this publication."
+  ],
+  "preserved": {
+    "allPriorSourceTestAndMapBytes": true,
+    "originalMetadataOnlyMilestoneRemainsHistoricallyTestsZero": true,
+    "unrunControllers1Through3": true,
+    "rawNanosecondIntegerStringsAndProvisionalStatuses": true,
+    "originalNativeAndFilesResourceGates": true,
+    "otherBranches": true
+  }
+}
