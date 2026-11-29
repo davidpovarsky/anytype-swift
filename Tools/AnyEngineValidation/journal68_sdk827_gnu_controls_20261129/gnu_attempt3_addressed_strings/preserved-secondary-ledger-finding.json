@@ -1,0 +1,82 @@
+{
+  "schema": "pinkha.w1.gnu-attempt2.partial-admission-audit-source-finding.v1",
+  "status": "CONCRETE_SECONDARY_LEDGER_OWNERSHIP_DEFECT",
+  "scope": "Only failed physical-leaf admission versus final metadata audit in exact core3bc111/supervisor849f29; ELF parsing and primary refusal remain C-owned.",
+  "reviewed": [
+    {
+      "role": "core",
+      "gitBlob": "3bc111154f7dd679409d54c0b8c74684df1e6ac8",
+      "bytes": 35452,
+      "sha256": "e2adad447dd2dd2f0ed65a0e5e191e02af6a9c9ac3703f487e396659f899b7d3",
+      "wholeReadBack": true
+    },
+    {
+      "role": "supervisor",
+      "gitBlob": "849f29cfa45f14956f41d554b7ac42db30f8244e",
+      "bytes": 83443,
+      "sha256": "95da122958950ddc0b297ae40f5adbdbf0a27a7cf2a142eaa73d291fcbd580d4",
+      "wholeReadBack": true
+    },
+    {
+      "role": "actual retained partial",
+      "gitBlob": "79c825bf6e1650b3d3d82e808f7b6331e06c3717",
+      "bytes": 48941,
+      "sha256": "ed77b816aea6e97720147f3f1b5c0f667782d54395a019ee03fbee0a66946012",
+      "wholeReadBack": true
+    }
+  ],
+  "actualWitness": {
+    "alias": true,
+    "admittedFile": false,
+    "namespace": false,
+    "originalError": {
+      "message": "GNU finite inputs: finite complete dynamic string table",
+      "stage": "fixed-GNU-actions",
+      "type": "RuntimeError"
+    },
+    "finalKeyError": true,
+    "inputAudit": false,
+    "postWriteInputAudit": false,
+    "attempts": 4,
+    "allAttemptExitZero": true,
+    "admittedFileCount": 27
+  },
+  "sourceTrace": [
+    {
+      "source": "core",
+      "span": "resolve_open 235–301",
+      "finding": "At successful physical open/name join, the requested-to-physical alias is installed at line 294, before returning the FD to any caller. This represents path resolution, not complete byte/ELF admission."
+    },
+    {
+      "source": "core",
+      "span": "admit 401–465",
+      "finding": "For a new executable leaf, whole-byte reading precedes elf_metadata at line 436. An ELF refusal exits through the descriptor-closing finally before the complete file record is installed at line 461. The already-recorded alias remains."
+    },
+    {
+      "source": "core",
+      "span": "audit 516–560",
+      "finding": "The alias loop considers a target a directory only if it is in namespaces and absent from files. Otherwise line 530 indexes self.files[expected]. A resolved regular leaf whose admission failed belongs to neither collection, so the actual cc1 alias necessarily reaches the missing key."
+    },
+    {
+      "source": "supervisor",
+      "span": "observe_commands 1198–1228",
+      "finding": "The actual fourth action is recorded by run_action before its cc1 stdout is resolved/admitted. The initial error therefore occurs after a successful driver action and before its parsed tool admission."
+    },
+    {
+      "source": "supervisor",
+      "span": "complete_observation 1403–1491",
+      "finding": "The first inputs.audit failure is appended to finalErrors while preserving the primary error. The partial summary retains the orphan alias. After persisting that provisional observation, line 1468 repeats inputs.audit without a local failure wrapper, so the same unresolved ownership defect can abort terminal construction. This last consequence is a source conclusion, not an independently observed Python stack trace."
+    }
+  ],
+  "correctionObligations": [
+    "Preserve the original dynamic-string-table refusal and the original failed attempt; this finding does not relax the ELF grammar.",
+    "Separate a physically resolved/observed leaf from a fully admitted file. Only completed whole-byte, ELF, expected-pin, and final metadata/name joins may authorize reuse or executable admission.",
+    "Make final metadata auditing defined for every retained alias, including a leaf whose admission failed. Preserve the actual metadata witness or explicitly record the failed attempted resolution; do not fabricate an admitted record or silently discard the path.",
+    "Keep namespace and symlink observations from failed paths in their existing audit scope.",
+    "Keep post-write and terminal qualification failure-safe: partial failure evidence must remain unqualified, with the original error retained and no success inferred from successful individual driver actions.",
+    "A source successor must update any consumer schema that changes and preserve exact predecessor/inverse evidence; there is no host rerun grant in this report."
+  ],
+  "unaffected": "The prior path/role/mount source peer e81e8f0fb7a46c1d55acdf85d2ea63611540b165 remains historical and narrowly scoped. Actual GNU overall acceptance is false.",
+  "method": "Whole Git byte/SHA/Git joins and literal source inspection plus a pure V8 check of the already-retained original JSON. No Python import/execution, source edit, host call, executable launch, or payload reread.",
+  "runtimeCredit": false
+}

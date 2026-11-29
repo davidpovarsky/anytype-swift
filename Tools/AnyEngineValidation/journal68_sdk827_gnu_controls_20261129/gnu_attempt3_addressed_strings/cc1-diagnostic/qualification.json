@@ -1,0 +1,116 @@
+{
+  "schema": "pinkha-root-cc1-header-diagnostic-qualification-v1",
+  "status": "EXACT_HEADER_DIAGNOSTIC_ONLY_NO_ELF_ADMISSION",
+  "originalSeconds": 0.06,
+  "originalExitCode": 0,
+  "observedPath": "/usr/libexec/gcc/aarch64-linux-gnu/13/cc1",
+  "observedFull11": [
+    "2049",
+    "533225",
+    "33261",
+    "0",
+    "0",
+    "1",
+    "26761448",
+    "52280",
+    "1795880060365339748",
+    "1766091591000000000",
+    "1795391110832928891"
+  ],
+  "rangeBytes": 1200,
+  "ranges": [
+    {
+      "bytes": 64,
+      "label": "ELF64 header",
+      "offset": 0,
+      "sha256": "d6c24c1dfcae36b061ca373ca69963a38e8b1a696cba816e15caf9b5934e103d"
+    },
+    {
+      "bytes": 560,
+      "label": "ELF64 program headers",
+      "offset": 64,
+      "sha256": "5c25fb90f34e75162d66af2b1a41d16cf079ced5ee825475a03ad97ed5574f44"
+    },
+    {
+      "bytes": 576,
+      "label": "PT_DYNAMIC",
+      "offset": 26606384,
+      "sha256": "125b15dd7b63edd6336de893bf36a33ffaf77d7f5e65121fb4662c943dcbd646"
+    }
+  ],
+  "wholeRangeByteAndSHAJoined": true,
+  "dynamicSelectors": {
+    "5": [
+      5113560
+    ],
+    "10": [
+      1293706
+    ]
+  },
+  "neededStringOffsets": [
+    8400,
+    8413,
+    8425,
+    8438,
+    8451,
+    8461,
+    8474,
+    8484
+  ],
+  "originalPredicateConjuncts": {
+    "DT_STRSZAtMost1048576": false,
+    "oneDT_STRSZ": true,
+    "oneDT_STRTAB": true,
+    "positiveDT_STRSZ": true
+  },
+  "completeFileBackedExtent": [
+    {
+      "fileOffset": 919256,
+      "loadFileBytes": 26581723,
+      "loadFileOffset": 0,
+      "loadVirtualAddress": 4194304,
+      "tableBytes": 1293706
+    }
+  ],
+  "meaning": "The actually reported cc1 has one valid nonzero DT_STRSZ=1293706, so the original1048576-size conjunct is the precise observed refusal. This diagnostic reads1200 bytes of ELF headers/PT_DYNAMIC only, not string bytes or whole payload. It neither increases that bound nor qualifies a replacement parser.",
+  "safety": {
+    "NOFOLLOW": true,
+    "NOATIME": true,
+    "allFDsClosed": true,
+    "unchangedFull11": true,
+    "maxRangeBytes": 65536,
+    "maxAggregateRangeBytes": 65536,
+    "cpuSeconds": [
+      3,
+      4
+    ],
+    "addressSpaceBytes": 134217728,
+    "fileDescriptors": 32,
+    "fileWriteLimit": 0,
+    "deadlineSeconds": 10,
+    "children": 0,
+    "targetWrites": 0,
+    "payloadAdmission": false,
+    "loaderOrCompilerOrTests": 0
+  },
+  "originals": [
+    {
+      "path": "cc1_dynamic_header_diagnostic.py",
+      "gitBlob": "937f8daaac18f53cd9b7f9743152065ed11431c6",
+      "bytes": 5593,
+      "sha256": "0aac01cb5afc3bda61b34a324e4574321b5e231242950784a3d84429449b23e9"
+    },
+    {
+      "path": "original-diagnostic-tool.json",
+      "gitBlob": "0e598f2cb93012007c597b95a851eff040b73893",
+      "bytes": 4840,
+      "sha256": "18f8bb52ab4db9721b2072143744796e8c4167978aa5fa0f656c696e068a616f"
+    },
+    {
+      "path": "original-diagnostic-stdout.json",
+      "gitBlob": "e1fb0233c9e4e55792fde155ee0ecf7e94b36759",
+      "bytes": 4111,
+      "sha256": "616b9b66b47d2f5ccc164a31ff59ba5372553a732a5d4662a65b23d903d82a9f"
+    }
+  ]
+}

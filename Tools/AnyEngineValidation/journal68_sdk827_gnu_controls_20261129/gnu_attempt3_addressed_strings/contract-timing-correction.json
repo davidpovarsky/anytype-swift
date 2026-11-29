@@ -1,0 +1,26 @@
+{
+  "schema": "pinkha-c-gnu-attempt3-contract-timing-literal-correction-v1",
+  "status": "METADATA_ONLY_SOURCE_UNCHANGED_NOT_EXECUTED",
+  "from": {
+    "gitBlob": "afd332d781d603e14cb7bc84e6bb7ab148fc7ea0",
+    "bytes": 8371,
+    "sha256": "0d3b7af24f4f71a4ec70054135230b376afd375a603d1ae8e649680a76f38991"
+  },
+  "to": {
+    "gitBlob": "a68409e0eaf097c133ff1923a62584ee089a2539",
+    "bytes": 8371,
+    "sha256": "2a8696517ed12ad37205b8ea6c1a5225babc669204fa0dd1b3ab68daed1dde3a"
+  },
+  "edit": {
+    "before": "\"parentTotalSeconds\": 70",
+    "after": "\"parentTotalSeconds\": 75"
+  },
+  "definingSource": {
+    "gitBlob": "1dde006ed985e8527ac42e1b6d2edec2f6f823ca",
+    "bytes": 53465,
+    "sha256": "e801b954bcd9a5d2838163717d573782e3a4cf50608a684ecfa02212aad655b9"
+  },
+  "exactLiteral": "DEADLINE, WORK_END = START+75, START+60",
+  "reason": "Correct a draft contract transcription to the unchanged actual parent75-second bound. No runtime limit or source changes.",
+  "fullInverse": true
+}
