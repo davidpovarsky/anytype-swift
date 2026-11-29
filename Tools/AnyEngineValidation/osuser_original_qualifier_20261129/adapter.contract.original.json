@@ -1,0 +1,185 @@
+{
+  "schema": "pinkha-native56-osuser-f9-adapter-contract-v1",
+  "status": "CONCRETE_SERIAL_SOURCE_FROZEN_QUALIFIER_PIN_UNBOUND_NOT_PARSED_NOT_RUN",
+  "source": {
+    "gitBlob": "0aac1502d0263fb9467520f94cd4814e558ac1e3",
+    "bytes": 26391,
+    "sha256": "618b5a05a223f0fa36a13125892c7b4bb85c63ca318acbbdd6c90b173ca02e84"
+  },
+  "preservedInitial": {
+    "gitBlob": "6b4dac3bd312bf48ece800ee7ed685085226593a",
+    "bytes": 25522,
+    "sha256": "66f280fbdbe0d0227a526f13431f36f2629bee8c7337f50de66a2dae2dd0c281"
+  },
+  "derivation": {
+    "gitBlob": "bfe58eebabd01b8349d3a3198a6828e38418cb57",
+    "bytes": 3716,
+    "sha256": "18c7d674543388e5432466729c5468f7040de442b1010bfea01c37ef2d75a508"
+  },
+  "pendingSourceBinding": {
+    "literal": "QUALIFIER_PIN = None",
+    "effect": "Constructor refuses before any action until the exact separately reviewed received-original qualifier pin is bound in source. No callsite accepts a guessed future qualifier or receipt."
+  },
+  "dependencies": {
+    "resourceLane": {
+      "gitBlob": "c5f88072cf574f593e9792d1b80c13fca3f1a09a",
+      "bytes": 54097,
+      "sha256": "5867b4b5b46303075b8e1731f6448fc6f995a85253402074554fafb9fd5ad8d4"
+    },
+    "resourceLaneContract": {
+      "gitBlob": "c73d771eafac347f0818f1d903da50f1ac605592",
+      "bytes": 6168,
+      "sha256": "47c8a8791eb9cf9c54b74a81a69030471af5ec58b16f1a43471e0af02d205dd1"
+    },
+    "resourceLanePeer": {
+      "gitBlob": "bf905f9277f5a3ed0b327414ee0457f679a3469c",
+      "bytes": 7186,
+      "sha256": "9e70cea92a7cb883cabfc15a88b9aaf9aa0ac46bc39ecd06ff249ccf65a4c5ac"
+    },
+    "currentInputs": {
+      "gitBlob": "0ebfbe55efef2c82a0c057bf955dc0b4895f4047",
+      "bytes": 36783,
+      "sha256": "7a9103ecf224a886dd27210461b0b7eca1dbda6b8a1e10ed791be00805b4f099"
+    },
+    "currentInputContract": {
+      "gitBlob": "39875421f1443ed6f52b4795b808cb82e2b2c5df",
+      "bytes": 14803,
+      "sha256": "83af71b9f50c608486ad535d2c3131a57cb7d613d0e799abf2d1cde384ba28a3"
+    },
+    "feeder": {
+      "gitBlob": "71326fa243acd53e4dd8da0581ccc97291874156",
+      "bytes": 120867,
+      "sha256": "d900323c1a914c3a26c661f225e66b8f1b3febfbbeb96698a0243209f62dfa00"
+    },
+    "feederContract": {
+      "gitBlob": "e81af7e94bac10395a7a8086a23e2ff3f9a1af7f",
+      "bytes": 11142,
+      "sha256": "92f7666685b3544e2489d9c6622804ac67524918554496f62ea0d614f209d93d"
+    },
+    "feederSourcePeer": {
+      "gitBlob": "d9d283e95f54ac0308d0b8b3c38ca6990ac37dcd",
+      "bytes": 8208,
+      "sha256": "b7aa4f4cbc30e81b09eb6701ba20cbe9a6362e83173145014edbdc7e6c68f280"
+    },
+    "collector": {
+      "gitBlob": "6e56d8a4824b84cb8947411c0e11b9009b629ee2",
+      "bytes": 10378,
+      "sha256": "6d36bc2e8b917adcfbc3dde8e6f33767b2eec3670fd14206e3d66969000a8cfe"
+    },
+    "collectorSourcePeer": {
+      "gitBlob": "f6eeffa0fbd29050df9cc3fe4d952cbf095a1f6c",
+      "bytes": 19398,
+      "sha256": "1d45f85a9d5a469e9c5377b092b67da692331bce0b5b53ae61c221bd18aaf454"
+    },
+    "packet": {
+      "gitBlob": "ef82f7002839ca84a3e958e465fb3037b477e702",
+      "bytes": 37630,
+      "sha256": "78c07f0b298d47396016087a48c14299f90d62171bdea36d55e0ac76457be6a5"
+    },
+    "f9": {
+      "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+      "bytes": 9527,
+      "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+    },
+    "policy": {
+      "gitBlob": "f85bdf2f1166488a48a21e61bf50193a51ee87fe",
+      "bytes": 36759,
+      "sha256": "771781166fa9a4be787043f5452f0fdb76db373211e6eb521c76fefb28bf590a"
+    },
+    "existingGNU5": {
+      "gitBlob": "668dd3c9423042b995710378c418afc0d50c9395",
+      "bytes": 54139,
+      "sha256": "4583aec5479a51d5f5409931b7f1d0fe3856786af99d2aade1d109a623ceffee"
+    }
+  },
+  "constructor": {
+    "signature": "Native56OsUserAdapter(resources, inputs, collector, f9, qualify_owned_original, packet_raw, environment, loaded_source_pins, checkpoint, dependency_processes)",
+    "physicalPrerequisites": "Same already-admitted Native56RuntimeResources in OWNED phase with complete source staging, actual held output FD, empty os/user resource lane, exact common borrowed root, same original main deadline and the same checkpoint object as Native56OsUserInputs.",
+    "modulePrerequisites": "The aggregate's actual whole readback map must exactly equal all seven SOURCE_PINS plus the separately bound qualifier. The caller loads those exact namespaces and constructs these exact resource/input objects; this component is not an arbitrary public plugin or caller-supplied runtime authority.",
+    "environment": "Exact closed literal copied from the fixed feeder, equal as a whole dict; no merge or inheritance from os.environ.",
+    "parentSignals": "No parent ITIMER_REAL and no raising SIGALRM handler at or during the original f9 Popen ownership window. f9's TERM/INT ownership remains byte-identical.",
+    "dependencyProcesses": "The same concrete owner's separate initially empty list. It retains only the seven original f9 rows here; the original four native process/event rows remain separate."
+  },
+  "methods": {
+    "observe_dependency": "Five positional arguments (actionID, argv, stdin_raw, output_limit, timeout); exact callback required by Root's observe_seven. It runs only the next fixed action once.",
+    "collect": "One invocation only. Re-derives the exact two source preambles from the input reader's retained raw bodies, invokes the exact seven-action collector, verifies every returned original and re-parsed dependency rule, audits all input and original receipts, returns plain JSON with zero native event credit.",
+    "audit_retained": "Final complete original/raw/full11 and current-input recheck after all seven. May run during OWNED or FINALIZING, but does not extend this reader/adapter's original main deadline.",
+    "summary": "Owned plain metadata copies of partial/completed records and original process rows; preserves failures and never grants runtime acceptance."
+  },
+  "concreteOrder": [
+    "Require complete source stage, same original deadline, empty next lane and enough remaining main time for the fixed five-second action.",
+    "Reserve the separate bounded resource lane before any request write or f9 mkdir, then obtain the actual current-input before frame.",
+    "Observe only current self PID, the seven namespace dev/inode identities and current Seccomp_filters using bounded status bytes. No unrelated process or source discovery.",
+    "Build and exclusively retain the exact request using before-frame control pins/full11, exact six-token f9 prefix and actual output owner. Derive request digest-bearing argv from its real retained bytes.",
+    "Rejoin the entire absolute output path to its held FD, preserving mutable parent/output directory timestamps; reject aliases and owner replacement.",
+    "Call unchanged e2155 f9.run once. Its initial observe occurs after exclusive folder creation and before log open/Popen; the adapter registers that actual directory owner and rejoins it on each observe.",
+    "The separate fixed feeder performs the already-reviewed same-PID fd exec after exact stdin/driver/policy checks. Parent f9 argv remains Python plus feeder, while GCC argv remains a separate action field.",
+    "Join the actual returned row by object identity to the separate process ledger, normal group closure and exact argv/cwd/log path; then independently equal it to retained result/start/log bytes.",
+    "Parse the whole original combined log with Root's exact dependency parser, then pass the reported unique paths to the actual input reader's after method.",
+    "Call exactly qualify_owned_original(action, original) with owned copies. Require a dict, then let the resource writer enforce plain finite bounded JSON; never serialize raw byte objects as JSON.",
+    "Retain the plain qualification, preserve all five original physical files, and advance the action index only after complete retention. No retries or deletion are implemented."
+  ],
+  "originalReturnedShape": {
+    "status": "EXACT_REQUIRED_INTERFACE_FOR_NEXT_CONCRETE_ADAPTER_NOT_YET_AN_EXECUTED_RESULT",
+    "exactKeys": [
+      "schema",
+      "actionID",
+      "argv",
+      "cwd",
+      "packetPin",
+      "feederPin",
+      "f9Pin",
+      "originalF9Argv",
+      "request",
+      "started",
+      "result",
+      "mapping",
+      "log",
+      "inputChecks",
+      "runtimeAuthority"
+    ],
+    "schema": "pinkha-native56-osuser-owned-original-v1",
+    "argv": "Exact GCC action argv for Root collector; originalF9Argv remains the full actual Python/feeder vector.",
+    "originalBodies": "request, started, result, mapping and log each contain exactly {raw, pin, custody}. raw is the complete bytes; pin contains exactly {gitBlob, bytes, sha256}; custody keeps separate actual path/full11 metadata.",
+    "inputChecks": "Exactly {before, after}; complete current-input observations from the separately frozen physical owner, never a callback that merely asserts acceptance.",
+    "runtimeAuthority": false,
+    "qualification": "Root's separate source-pinned final qualifier must join all exact fields to original parent raw envelopes, same PID/PGID mapping, normal original result, stream pins, current source/tool/GNU observations, and the final physical owner. The pure collector's parse result alone is insufficient."
+  },
+  "finalQualifierAPI": {
+    "exactSignature": "qualify_owned_original(action, original)",
+    "action": "Exact entire ef82 action; no selected-field approximation.",
+    "original": "Exact returned shape: five {raw,pin,custody} originals plus inputChecks.before/after. All original pin values are canonical three-field Git/bytes/SHA.",
+    "plainJSONReturn": "Retained without synthesizing process fields. Root's frozen qualifier will validate the original f9 envelopes, complete preexec mapping and exact input schema; its pin is currently absent and therefore blocking.",
+    "independentAdapterJoin": "Retained result must equal the actual object returned by f9.run; started pid/argv/cwd and original combined log digest must independently match. No fabricated startTicks."
+  },
+  "bounds": {
+    "actions": 7,
+    "perActionWallSeconds": 5,
+    "perActionCombinedLogBytes": 131072,
+    "totalCombinedLogBytes": 917504,
+    "requestStartResultAndMappingBytesEach": 32768,
+    "perActionQualificationBytes": 1048576,
+    "selfStatusBytesPerAction": 65536,
+    "namespacesPerAction": 7,
+    "originalGlobalCaps": "All current c5f880 admission/floor/output/cache/900+90/final-retention bounds remain unchanged. The adapter creates no separate allowance and calls the same resource guard.",
+    "finalDeadlineLimit": "This adapter and current input reader remain limited by the original main deadline, even when their final recheck is invoked in the resource owner's FINALIZING phase. No additional final-time allowance is silently created."
+  },
+  "failures": [
+    "Any action or collect exception permanently sets this adapter failed. Original files and process ledger remain in place for the aggregate's separate failure retention.",
+    "A failure before child creation retains the reserved/request state without inventing a process row.",
+    "f9 owns any begun process's cleanup, unreaped leader lifetime, positive group absence and original result retention. This adapter never sends signals, probes old PIDs, spawns a second helper, or deletes partial output.",
+    "No raising ALRM is permitted across f9's ownership boundary. Current-input/resource FD operations preserve their own reviewed signal masks.",
+    "An absent qualifier pin, missing successful GNU5 original/pair, missing cache release/current inputs or resource admission keeps execution blocked."
+  ],
+  "oneGNUObject": "Only the existing input reader is used. Neither adapter nor reader constructs or verifies another GNU5 object; one shared verify_before/verify_after pair and one 64MiB GNU control-reader budget remain aggregate-owned.",
+  "sourceEvidenceScope": {
+    "hostCalls": 0,
+    "pythonParsingOrImport": false,
+    "gnuActionsExecuted": 0,
+    "goCommandsExecuted": 0,
+    "native56EventsRun": 0,
+    "generatedCOrHeaderBodyAcceptance": false,
+    "kernelExecTrace": false,
+    "completeAggregateOwner": false
+  }
+}

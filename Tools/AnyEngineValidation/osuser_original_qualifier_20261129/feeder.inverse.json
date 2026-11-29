@@ -1,0 +1,459 @@
+{
+  "schema": "pinkha-native56-osuser-fixed-exec-source-proof-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_OR_EXECUTED",
+  "current": {
+    "gitBlob": "71326fa243acd53e4dd8da0581ccc97291874156",
+    "bytes": 120867,
+    "sha256": "d900323c1a914c3a26c661f225e66b8f1b3febfbbeb96698a0243209f62dfa00"
+  },
+  "embedded": {
+    "POLICY": {
+      "gitBlob": "f85bdf2f1166488a48a21e61bf50193a51ee87fe",
+      "bytes": 36759,
+      "sha256": "771781166fa9a4be787043f5452f0fdb76db373211e6eb521c76fefb28bf590a",
+      "wholeBytesEqual": true,
+      "base64Canonical": true
+    },
+    "PACKET": {
+      "gitBlob": "ef82f7002839ca84a3e958e465fb3037b477e702",
+      "bytes": 37630,
+      "sha256": "78c07f0b298d47396016087a48c14299f90d62171bdea36d55e0ac76457be6a5",
+      "wholeBytesEqual": true,
+      "base64Canonical": true
+    }
+  },
+  "originalF9": {
+    "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+    "bytes": 9527,
+    "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+  },
+  "construction": "New fixed-input feeder; complete original policy and seven-action packet embedded verbatim. No donor process-owning main is executed.",
+  "preservedSelfReviewChains": [
+    {
+      "before": {
+        "gitBlob": "aabc13b21ce25bb102e7ba6ec40bcd607ba5a90d",
+        "bytes": 119708,
+        "sha256": "f7db90940ee359af8522e1a9d213f912ccbbefc75f20d4965c3005d9caf7b471"
+      },
+      "after": {
+        "gitBlob": "3ceeb8c54a3a1d5dc745621254e3673af0399305",
+        "bytes": 120020,
+        "sha256": "8b013bbc881bbb05d5266ef9e8a9558d640c2fafda97fc97326d34dfaa36cc33"
+      },
+      "rules": [
+        {
+          "label": "join actual exact packet schema",
+          "before": "packet[\"schema\"] == \"pinkha-native56-osuser-dependency-delta-packet-v1\"",
+          "after": "packet[\"schema\"] == \"pinkha-native56-osuser-seven-dependency-actions-v1\"",
+          "count": 1,
+          "observedOccurrences": 1
+        },
+        {
+          "label": "close actual parent filter-count type",
+          "before": "             type(request[\"callerPID\"]) is int and request[\"callerPID\"] == os.getppid(),\n",
+          "after": "             type(request[\"callerPID\"]) is int and request[\"callerPID\"] == os.getppid() and\n             type(request[\"callerSeccompFilters\"]) is int and\n             0 <= request[\"callerSeccompFilters\"] <= 64,\n",
+          "count": 1,
+          "observedOccurrences": 1
+        },
+        {
+          "label": "retain original parent argv as a mapping to be independently joined, not a sys.executable spelling inference",
+          "before": "        actual_f9_argv = [sys.executable, \"-I\", \"-B\", str(SELF), *sys.argv[1:]]\n        need(request[\"f9Argv\"] == actual_f9_argv, \"original Python-plus-feeder argv stays distinct from GCC\")\n",
+          "after": "        actual_f9_argv = [\"/usr/bin/python3\", \"-I\", \"-B\", str(SELF), *sys.argv[1:]]\n        need(request[\"f9Argv\"] == actual_f9_argv,\n             \"fixed requested Python-plus-feeder argv must later join the raw original f9 rows\")\n",
+          "count": 1,
+          "observedOccurrences": 1
+        },
+        {
+          "label": "retain direct child argv observations without promoting them to original parent evidence",
+          "before": "            \"originalF9Argv\": actual_f9_argv, \"gccArgv\": list(action[\"argv\"]),\n",
+          "after": "            \"originalF9Argv\": actual_f9_argv, \"gccArgv\": list(action[\"argv\"]),\n            \"observedPythonExecutable\": sys.executable, \"observedSysArgv\": list(sys.argv),\n            \"originalF9ArgvRequiresParentRawJoin\": True,\n",
+          "count": 1,
+          "observedOccurrences": 1
+        }
+      ],
+      "wholeForwardEqual": true,
+      "wholeInverseEqual": true
+    },
+    {
+      "before": {
+        "gitBlob": "3ceeb8c54a3a1d5dc745621254e3673af0399305",
+        "bytes": 120020,
+        "sha256": "8b013bbc881bbb05d5266ef9e8a9558d640c2fafda97fc97326d34dfaa36cc33"
+      },
+      "after": {
+        "gitBlob": "98c597b968f617c629dab5f25c353b53b50eca1f",
+        "bytes": 120046,
+        "sha256": "fad1a14cb1bfc285354edd95de3d9c00785948542792bc776c6154bdf6ce2c99"
+      },
+      "rules": [
+        {
+          "label": "avoid an impossible self-hash inside the request argv",
+          "before": "                 \"schema\", \"actionID\", \"packetPin\", \"feederPin\", \"policyPin\", \"f9Argv\",\n",
+          "after": "                 \"schema\", \"actionID\", \"packetPin\", \"feederPin\", \"policyPin\", \"f9ArgvPrefix\",\n",
+          "count": 1,
+          "observedOccurrences": 1
+        },
+        {
+          "label": "bind the fixed invocation prefix; derive full hash-bearing argv only after request receipt",
+          "before": "        need(request[\"f9Argv\"] == actual_f9_argv,\n             \"fixed requested Python-plus-feeder argv must later join the raw original f9 rows\")\n",
+          "after": "        need(request[\"f9ArgvPrefix\"] == actual_f9_argv[:6],\n             \"fixed Python-plus-feeder prefix; full digest-bearing argv joins raw original f9 rows later\")\n",
+          "count": 1,
+          "observedOccurrences": 1
+        }
+      ],
+      "wholeForwardEqual": true,
+      "wholeInverseEqual": true
+    },
+    {
+      "before": {
+        "gitBlob": "98c597b968f617c629dab5f25c353b53b50eca1f",
+        "bytes": 120046,
+        "sha256": "fad1a14cb1bfc285354edd95de3d9c00785948542792bc776c6154bdf6ce2c99"
+      },
+      "after": {
+        "gitBlob": "71326fa243acd53e4dd8da0581ccc97291874156",
+        "bytes": 120867,
+        "sha256": "d900323c1a914c3a26c661f225e66b8f1b3febfbbeb96698a0243209f62dfa00"
+      },
+      "rules": [
+        {
+          "label": "explicit actual current CWD full11 in request",
+          "before": "                 \"gccArgv\", \"stdinPin\", \"cwd\", \"environment\", \"driver\", \"library\",\n",
+          "after": "                 \"gccArgv\", \"stdinPin\", \"cwd\", \"cwdMetadata11\", \"environment\", \"driver\", \"library\",\n",
+          "count": 1,
+          "observedOccurrences": 1
+        },
+        {
+          "label": "join actual process cwd to named pinned physical directory",
+          "before": "        driver_expected = metadata_shape(request[\"driver\"][\"metadata11\"])\n",
+          "after": "        cwd_expected = metadata_shape(request[\"cwdMetadata11\"])\n        cwd_fd = policy.physical_open(CWD, os.O_RDONLY | os.O_DIRECTORY | os.O_NOATIME)\n        need(stat.S_ISDIR(os.fstat(cwd_fd).st_mode) and\n             full11(os.fstat(cwd_fd)) == cwd_expected == full11(os.stat(\".\", follow_symlinks=False)),\n             \"actual f9 CWD and current named public source directory are identical\")\n        driver_expected = metadata_shape(request[\"driver\"][\"metadata11\"])\n",
+          "count": 1,
+          "observedOccurrences": 1
+        },
+        {
+          "label": "include the held source-directory descriptor in the exact closure",
+          "before": "        expected_fds = {0, 1, 2, driver_fd, library_fd, output_fd}\n        need(set(policy.self_fds()) == expected_fds and\n             all(not os.get_inheritable(fd) for fd in (driver_fd, library_fd, output_fd)),\n",
+          "after": "        expected_fds = {0, 1, 2, driver_fd, library_fd, output_fd, cwd_fd}\n        need(set(policy.self_fds()) == expected_fds and\n             all(not os.get_inheritable(fd) for fd in (driver_fd, library_fd, output_fd, cwd_fd)),\n",
+          "count": 1,
+          "observedOccurrences": 1
+        },
+        {
+          "label": "retain directory witness separately from whole file pins",
+          "before": "            \"cwd\": CWD, \"environment\": EXPECTED_ENVIRONMENT, \"stdinPin\": action[\"stdin\"],\n",
+          "after": "            \"cwd\": CWD, \"cwdMetadata11\": cwd_expected,\n            \"environment\": EXPECTED_ENVIRONMENT, \"stdinPin\": action[\"stdin\"],\n",
+          "count": 1,
+          "observedOccurrences": 1
+        },
+        {
+          "label": "rejoin named and actual CWD before fd closure and same-PID exec",
+          "before": "        policy.write_receipt(output_fd, output_owner, record)\n        policy.close_fds(keep=(driver_fd,))\n",
+          "after": "        policy.write_receipt(output_fd, output_owner, record)\n        named_cwd = policy.physical_open(CWD, os.O_RDONLY | os.O_DIRECTORY | os.O_NOATIME)\n        need(full11(os.fstat(named_cwd)) == full11(os.fstat(cwd_fd)) == cwd_expected ==\n             full11(os.stat(\".\", follow_symlinks=False)),\n             \"exact named and actual CWD remain joined through final setup\")\n        policy.close_fd(named_cwd)\n        policy.close_fds(keep=(driver_fd,))\n",
+          "count": 1,
+          "observedOccurrences": 1
+        }
+      ],
+      "wholeForwardEqual": true,
+      "wholeInverseEqual": true
+    }
+  ],
+  "scopeCorrections": [
+    "The first successor joins the actual packet schema and precise parent request, recording observed Python spelling separately from the original parent argv.",
+    "The second successor removes a request-hash self-reference: request stores the six-token f9 argv prefix; the complete digest-bearing argv is derived from the actual CLI and must independently join retained original f9 started/result.",
+    "The third successor adds the actual current cwd full11 and joins its held descriptor, named path and process '.' both before setup and before exec."
+  ],
+  "currentDefinitions": [
+    {
+      "name": "need",
+      "line": 54
+    },
+    {
+      "name": "full11",
+      "line": 59
+    },
+    {
+      "name": "pin3",
+      "line": 65
+    },
+    {
+      "name": "unique",
+      "line": 70
+    },
+    {
+      "name": "parse",
+      "line": 78
+    },
+    {
+      "name": "metadata_shape",
+      "line": 83
+    },
+    {
+      "name": "fixed_source",
+      "line": 91
+    },
+    {
+      "name": "read_private",
+      "line": 96
+    },
+    {
+      "name": "lower_limit",
+      "line": 125
+    },
+    {
+      "name": "main",
+      "line": 136
+    }
+  ],
+  "fixedActions": [
+    {
+      "index": 0,
+      "actionID": "cgo_lookup_cgo.go-default",
+      "stdin": {
+        "gitBlob": "20e05a6194c836943cd93d3b004a1da0e4511470",
+        "bytes": 1821,
+        "sha256": "2ec3bacb16cafc2038374ad91f76bad140f3c273bd2a021bec5bc470c724befd"
+      },
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-O2",
+        "-g",
+        "-fno-stack-protector",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_osuser_gnu_00",
+        "-x",
+        "c",
+        "-"
+      ],
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/os/user",
+      "limits": {
+        "timeoutSeconds": 5,
+        "combinedOutputBytes": 131072
+      }
+    },
+    {
+      "index": 1,
+      "actionID": "cgo_lookup_cgo.go-unoptimized",
+      "stdin": {
+        "gitBlob": "20e05a6194c836943cd93d3b004a1da0e4511470",
+        "bytes": 1821,
+        "sha256": "2ec3bacb16cafc2038374ad91f76bad140f3c273bd2a021bec5bc470c724befd"
+      },
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-w",
+        "-Wno-error",
+        "-gdwarf-2",
+        "-g",
+        "-fno-stack-protector",
+        "-fno-lto",
+        "-O0",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_osuser_gnu_01",
+        "-x",
+        "c",
+        "-"
+      ],
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/os/user",
+      "limits": {
+        "timeoutSeconds": 5,
+        "combinedOutputBytes": 131072
+      }
+    },
+    {
+      "index": 2,
+      "actionID": "cgo_lookup_cgo.go-wrapper-headers",
+      "stdin": {
+        "gitBlob": "de7f5653a9518bb9c0af7c96544f378473ff0b2d",
+        "bytes": 3039,
+        "sha256": "d48691d920ffe300869413aea8ac111e3b2955bf74e5acba1c34feb26f2ade3b"
+      },
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/os/user",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-fno-stack-protector",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_osuser_gnu_02",
+        "-x",
+        "c",
+        "-"
+      ],
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/os/user",
+      "limits": {
+        "timeoutSeconds": 5,
+        "combinedOutputBytes": 131072
+      }
+    },
+    {
+      "index": 3,
+      "actionID": "getgrouplist_unix.go-default",
+      "stdin": {
+        "gitBlob": "82efba71b1eeed36ba0fc75c700457051108446b",
+        "bytes": 830,
+        "sha256": "f7971189f084e52fea0a171b5987bea2c82d3d0e2f57e465c4d85b005a81e038"
+      },
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-O2",
+        "-g",
+        "-fno-stack-protector",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_osuser_gnu_03",
+        "-x",
+        "c",
+        "-"
+      ],
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/os/user",
+      "limits": {
+        "timeoutSeconds": 5,
+        "combinedOutputBytes": 131072
+      }
+    },
+    {
+      "index": 4,
+      "actionID": "getgrouplist_unix.go-unoptimized",
+      "stdin": {
+        "gitBlob": "82efba71b1eeed36ba0fc75c700457051108446b",
+        "bytes": 830,
+        "sha256": "f7971189f084e52fea0a171b5987bea2c82d3d0e2f57e465c4d85b005a81e038"
+      },
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-w",
+        "-Wno-error",
+        "-gdwarf-2",
+        "-g",
+        "-fno-stack-protector",
+        "-fno-lto",
+        "-O0",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_osuser_gnu_04",
+        "-x",
+        "c",
+        "-"
+      ],
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/os/user",
+      "limits": {
+        "timeoutSeconds": 5,
+        "combinedOutputBytes": 131072
+      }
+    },
+    {
+      "index": 5,
+      "actionID": "getgrouplist_unix.go-wrapper-headers",
+      "stdin": {
+        "gitBlob": "15805f5c87948ee5ced73881fd35b1f153ee80dd",
+        "bytes": 2048,
+        "sha256": "7b1e3b03e7bd3a4824bcc1a0a7c8bac0aca6373daa6a7b18000c9803f7dd0385"
+      },
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/os/user",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-fno-stack-protector",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_osuser_gnu_05",
+        "-x",
+        "c",
+        "-"
+      ],
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/os/user",
+      "limits": {
+        "timeoutSeconds": 5,
+        "combinedOutputBytes": 131072
+      }
+    },
+    {
+      "index": 6,
+      "actionID": "osuser-common-export-headers",
+      "stdin": {
+        "gitBlob": "7772358c31b95679224b4847981a7ae31ceba1d9",
+        "bytes": 1733,
+        "sha256": "087b5d0de844cbe8aedc6d5ccc736800b48171586d7858761fdb64c692510fbc"
+      },
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/os/user",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-fno-stack-protector",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_osuser_gnu_06",
+        "-x",
+        "c",
+        "-"
+      ],
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/os/user",
+      "limits": {
+        "timeoutSeconds": 5,
+        "combinedOutputBytes": 131072
+      }
+    }
+  ],
+  "totals": {
+    "actions": 7,
+    "stdinBytes": 12122,
+    "perActionWallSeconds": 5,
+    "perActionCombinedLogBytes": 131072,
+    "allSevenCombinedLogBytes": 917504,
+    "maximumStdinBytes": 4096,
+    "maximumRequestBytes": 32768,
+    "maximumMappingReceiptBytes": 32768
+  },
+  "exactCurrentSourceReadBack": true,
+  "noClaim": [
+    "Python syntax or import",
+    "actual f9 or GCC invocation",
+    "successful GNU5",
+    "current input or cache release",
+    "native56 methods",
+    "generated cgo C/header authority"
+  ],
+  "ownerObligations": [
+    "The actual owner pins the complete feeder, Python and current inputs and passes only the closed literal environment.",
+    "The owner reserves the explicit seven receipt/log directories under the unchanged global resource policy and serial schedule.",
+    "The same-PID mapping is pre-exec evidence only. Require the complete original f9 started/result/combined log, normal exit, positive group absence, exact raw bytes/pins and current post-checks.",
+    "All four native command IDs and 24-parent/32-child selections are unchanged and separate from these seven dependency observations.",
+    "The three original authority domains remain separate: shared GNU5 observation, os/user seven observations, and actual generated build outputs."
+  ]
+}

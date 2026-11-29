@@ -1,0 +1,180 @@
+{
+  "schema": "pinkha-osuser-qualifier-empty-route-representation-inverse-v1",
+  "status": "SOURCE_CORRECTION_NOT_EXECUTED",
+  "before": {
+    "gitBlob": "6cbd01b6b3106f9397b26b47f0db6946fae6677e",
+    "bytes": 50472,
+    "sha256": "4e55b87910b8775ac851514496728436dbd9d4a7f14b41e0cd1b5ecee542ba8c"
+  },
+  "after": {
+    "gitBlob": "a62b8e6d726ff193f3126d0ed428e5043ddf6044",
+    "bytes": 50550,
+    "sha256": "f49d95e580464caa580e5046af8b2f307ffa124c42036b8992bfc25dda029f1f"
+  },
+  "finding": "E's independent peer found an ungrounded additional header-presence constraint. The exact fixed producer f85 network_snapshot accepts empty ipv4RoutesRaw; a prior namespace diagnostic had observed that representation but did not establish a current feeder execution.",
+  "rule": {
+    "before": "    require(v4lines and v4lines[0].split() ==\n            [\"Iface\", \"Destination\", \"Gateway\", \"Flags\", \"RefCnt\", \"Use\",\n             \"Metric\", \"Mask\", \"MTU\", \"Window\", \"IRTT\"],\n            \"whole original IPv4 route header\")",
+    "after": "    require(value[\"ipv4RoutesRaw\"] == \"\" or\n            (v4lines and v4lines[0].split() ==\n             [\"Iface\", \"Destination\", \"Gateway\", \"Flags\", \"RefCnt\", \"Use\",\n              \"Metric\", \"Mask\", \"MTU\", \"Window\", \"IRTT\"]),\n            \"whole original IPv4 route header or exact empty representation\")",
+    "count": 1
+  },
+  "wholeForwardExact": true,
+  "wholeReverseExact": true,
+  "changedFunction": {
+    "name": "topology",
+    "before": "def topology(value):\n    closed(value, (\"interfaces\", \"flags\", \"ipv4RoutesRaw\", \"ipv6RoutesRaw\",\n                   \"ipv6Addresses\", \"stableTopology\"), \"complete original network observation\")\n    same(value[\"interfaces\"], [[1, \"lo\"]], \"exact one loopback device\")\n    flags = integer(value[\"flags\"], 0, 65535, \"loopback flags\")\n    require(flags & 1 and flags & 8, \"only loopback is up\")\n    for key in (\"ipv4RoutesRaw\", \"ipv6RoutesRaw\", \"ipv6Addresses\"):\n        require(type(value[key]) is str and len(value[key].encode(\"utf-8\")) <= 32768,\n                \"bounded original route/address text\")\n    v4lines = value[\"ipv4RoutesRaw\"].splitlines()\n    require(v4lines and v4lines[0].split() ==\n            [\"Iface\", \"Destination\", \"Gateway\", \"Flags\", \"RefCnt\", \"Use\",\n             \"Metric\", \"Mask\", \"MTU\", \"Window\", \"IRTT\"],\n            \"whole original IPv4 route header\")\n    stable_v4, stable_v6 = [], []\n    for line in v4lines[1:]:\n        fields = line.split()\n        require(len(fields) == 11 and fields[0] == \"lo\" and int(fields[2], 16) == 0,\n                \"no non-loopback IPv4 route or gateway\")\n        destination = ipaddress.IPv4Address(int(fields[1], 16).to_bytes(4, \"little\"))\n        mask = ipaddress.IPv4Address(int(fields[7], 16).to_bytes(4, \"little\"))\n        route = ipaddress.IPv4Network((str(destination), str(mask)), strict=False)\n        require(route.subnet_of(ipaddress.IPv4Network(\"127.0.0.0/8\")),\n                \"IPv4 routes are wholly loopback\")\n        stable_v4.append([fields[i] for i in (0, 1, 2, 3, 6, 7, 8, 9, 10)])\n    for line in value[\"ipv6RoutesRaw\"].splitlines():\n        fields = line.split()\n        require(len(fields) == 10 and fields[9] == \"lo\" and\n                int(fields[2], 16) == int(fields[3], 16) == int(fields[4], 16) == 0,\n                \"no IPv6 source-specific route or gateway\")\n        destination, prefix, route_flags = int(fields[0], 16), int(fields[1], 16), int(fields[8], 16)\n        require((destination == 1 and prefix == 128) or\n                (destination == 0 and prefix == 0 and route_flags & 0x200),\n                \"only IPv6 loopback or original unreachable sentinel\")\n        stable_v6.append([fields[i] for i in (0, 1, 2, 3, 4, 5, 8, 9)])\n    for line in value[\"ipv6Addresses\"].splitlines():\n        fields = line.split()\n        require(len(fields) == 6 and int(fields[0], 16) == 1 and\n                fields[5] == \"lo\" and int(fields[2], 16) == 128,\n                \"only IPv6 loopback address\")\n    same(value[\"stableTopology\"],\n         {\"ipv4\":sorted(stable_v4), \"ipv6\":sorted(stable_v6),\n          \"ipv6Addresses\":sorted(value[\"ipv6Addresses\"].splitlines())},\n         \"stable topology re-derived from complete original text\")\n\n",
+    "after": "def topology(value):\n    closed(value, (\"interfaces\", \"flags\", \"ipv4RoutesRaw\", \"ipv6RoutesRaw\",\n                   \"ipv6Addresses\", \"stableTopology\"), \"complete original network observation\")\n    same(value[\"interfaces\"], [[1, \"lo\"]], \"exact one loopback device\")\n    flags = integer(value[\"flags\"], 0, 65535, \"loopback flags\")\n    require(flags & 1 and flags & 8, \"only loopback is up\")\n    for key in (\"ipv4RoutesRaw\", \"ipv6RoutesRaw\", \"ipv6Addresses\"):\n        require(type(value[key]) is str and len(value[key].encode(\"utf-8\")) <= 32768,\n                \"bounded original route/address text\")\n    v4lines = value[\"ipv4RoutesRaw\"].splitlines()\n    require(value[\"ipv4RoutesRaw\"] == \"\" or\n            (v4lines and v4lines[0].split() ==\n             [\"Iface\", \"Destination\", \"Gateway\", \"Flags\", \"RefCnt\", \"Use\",\n              \"Metric\", \"Mask\", \"MTU\", \"Window\", \"IRTT\"]),\n            \"whole original IPv4 route header or exact empty representation\")\n    stable_v4, stable_v6 = [], []\n    for line in v4lines[1:]:\n        fields = line.split()\n        require(len(fields) == 11 and fields[0] == \"lo\" and int(fields[2], 16) == 0,\n                \"no non-loopback IPv4 route or gateway\")\n        destination = ipaddress.IPv4Address(int(fields[1], 16).to_bytes(4, \"little\"))\n        mask = ipaddress.IPv4Address(int(fields[7], 16).to_bytes(4, \"little\"))\n        route = ipaddress.IPv4Network((str(destination), str(mask)), strict=False)\n        require(route.subnet_of(ipaddress.IPv4Network(\"127.0.0.0/8\")),\n                \"IPv4 routes are wholly loopback\")\n        stable_v4.append([fields[i] for i in (0, 1, 2, 3, 6, 7, 8, 9, 10)])\n    for line in value[\"ipv6RoutesRaw\"].splitlines():\n        fields = line.split()\n        require(len(fields) == 10 and fields[9] == \"lo\" and\n                int(fields[2], 16) == int(fields[3], 16) == int(fields[4], 16) == 0,\n                \"no IPv6 source-specific route or gateway\")\n        destination, prefix, route_flags = int(fields[0], 16), int(fields[1], 16), int(fields[8], 16)\n        require((destination == 1 and prefix == 128) or\n                (destination == 0 and prefix == 0 and route_flags & 0x200),\n                \"only IPv6 loopback or original unreachable sentinel\")\n        stable_v6.append([fields[i] for i in (0, 1, 2, 3, 4, 5, 8, 9)])\n    for line in value[\"ipv6Addresses\"].splitlines():\n        fields = line.split()\n        require(len(fields) == 6 and int(fields[0], 16) == 1 and\n                fields[5] == \"lo\" and int(fields[2], 16) == 128,\n                \"only IPv6 loopback address\")\n    same(value[\"stableTopology\"],\n         {\"ipv4\":sorted(stable_v4), \"ipv6\":sorted(stable_v6),\n          \"ipv6Addresses\":sorted(value[\"ipv6Addresses\"].splitlines())},\n         \"stable topology re-derived from complete original text\")\n\n"
+  },
+  "all29OtherFunctionsUnchanged": [
+    {
+      "name": "require",
+      "bytes": 115,
+      "sha256": "e05c24ab26183f189f76dc6051eada53f8e73fea5fd66401838270bbd7a6f30a"
+    },
+    {
+      "name": "pin",
+      "bytes": 250,
+      "sha256": "aeab9b7168f05a3231b945e02ea9cb7840448ee4cb00788f8aea10ef3b44be2f"
+    },
+    {
+      "name": "unique",
+      "bytes": 168,
+      "sha256": "db93df101534deaf62375ea8680f56f2ab0fa165295a726c1da6635c40c89a17"
+    },
+    {
+      "name": "nonfinite",
+      "bytes": 105,
+      "sha256": "cc620532d7da5459718e6af51d1c12b78f3d353177f22bcc6f2f5833102fe17e"
+    },
+    {
+      "name": "parse_dependency_log",
+      "bytes": 3073,
+      "sha256": "aab89a65c4305f29e37407f5b9e7f9843e371cef96bd1abf9bd4867415f5d41d"
+    },
+    {
+      "name": "closed",
+      "bytes": 156,
+      "sha256": "f7168c9e2cc305e2a4021617404ee78e012d4c3eecc8d7ffa9d952bcde8d7a89"
+    },
+    {
+      "name": "integer",
+      "bytes": 177,
+      "sha256": "9bfed7287bc030fbad121ed32902c57bb5ec4e4cc2e1f807be264045d8066fd5"
+    },
+    {
+      "name": "finite",
+      "bytes": 185,
+      "sha256": "2e8b68c5352acac96ebabea1f5dd66e2288d3fcb8b1d4ef299954cbabfda56d7"
+    },
+    {
+      "name": "bounded_json",
+      "bytes": 1194,
+      "sha256": "0b59a045529cbe7f035ba5dfe4971ad3ac9bd792a51743c83fe91d22cf79f987"
+    },
+    {
+      "name": "canonical",
+      "bytes": 278,
+      "sha256": "3da4c070e030ae5d24053836c139709c8cbd2659ae78f26873925d4e5c57ab71"
+    },
+    {
+      "name": "same",
+      "bytes": 115,
+      "sha256": "7f54e20996f9f0dd57a4b47b90d6755e06aaa7674b23404a1163e6f4925194d8"
+    },
+    {
+      "name": "digest",
+      "bytes": 199,
+      "sha256": "50ddee1621b79bc2fc7d4359ffe0166fe4cb23d174d5f0d1d463d905b2670ce7"
+    },
+    {
+      "name": "byte_pin",
+      "bytes": 335,
+      "sha256": "1c163658938afc16a5d20f5030344a39e25587945bf24a9f0e03b793f8556699"
+    },
+    {
+      "name": "metadata",
+      "bytes": 290,
+      "sha256": "4a3e87c15b2f73cc13b3849834ef8e6d84451bf0b9778cf25c79a4d32885acce"
+    },
+    {
+      "name": "regular_metadata",
+      "bytes": 448,
+      "sha256": "2f9ed8640690bfa00129e8dc2df5610b7c7eb8a7e2cc5ac9490a222f29b7b933"
+    },
+    {
+      "name": "absolute",
+      "bytes": 372,
+      "sha256": "57c2c4c195443462ce8defd025c098ceb454f3232c52d66e8a07b059a2b68695"
+    },
+    {
+      "name": "header_path",
+      "bytes": 189,
+      "sha256": "9593218e2879e3719268823a5f0d0eb9d80f8f0d18ca07341f8cb5c93c474936"
+    },
+    {
+      "name": "lineage",
+      "bytes": 771,
+      "sha256": "b4d3f5db7ee7ec6a41709f143bf788704570717ed82b966ec814915d49f2168b"
+    },
+    {
+      "name": "original_body",
+      "bytes": 1100,
+      "sha256": "ee8728802326105e66de20b5fdbe8acc18b2b9a3c11db23b80c78ff8fb54063b"
+    },
+    {
+      "name": "gnu_frame",
+      "bytes": 970,
+      "sha256": "94afb6d49dd16a3ebd0081a50a9fa4d6497ab8bf4e3a8be84d565d99812ba7e5"
+    },
+    {
+      "name": "control_file",
+      "bytes": 414,
+      "sha256": "9a6bcf8ed4fbc4e0b160a4da586b97fa6aabf554808d9c168a6dd9c678baf83d"
+    },
+    {
+      "name": "controls",
+      "bytes": 1673,
+      "sha256": "8f72edd8d04cc008a2181569795cd333a20f79478d70d68da7e00594e5cfbb89"
+    },
+    {
+      "name": "header_frame",
+      "bytes": 5754,
+      "sha256": "c9ad8dd53de172e9ef812f65accd3d3f048ad291b286ae329eacec3e005b7680"
+    },
+    {
+      "name": "input_frames",
+      "bytes": 2112,
+      "sha256": "ea678acd7e99b2fb97c559a0e1357b714a342cafcc0b6a3f7ece261896428223"
+    },
+    {
+      "name": "namespaces",
+      "bytes": 355,
+      "sha256": "b6e015d1be2d1fea2e3262a7527d8318fdb09ae705ca4495bbb179ba512f1402"
+    },
+    {
+      "name": "child_limits",
+      "bytes": 1132,
+      "sha256": "31b3b6511d9de7562f35e29f5e691d81c2ebd02645e204ed81ac315af6dc99b5"
+    },
+    {
+      "name": "driver_library",
+      "bytes": 1165,
+      "sha256": "0d188679b4c7a3197e004e47e7f16bbbc4179a61e903da889d26378abb2b1b86"
+    },
+    {
+      "name": "mapping_checks",
+      "bytes": 8425,
+      "sha256": "e7d06745b8f0e70ed863d1ed39720e0eb4949ac08fe2397a825e458f547dec91"
+    },
+    {
+      "name": "qualify_owned_original",
+      "bytes": 9330,
+      "sha256": "74ab2c491711282262a21be03cb47a26128048addf19393cefc6f8c65d36f679"
+    }
+  ],
+  "policyPreserved": [
+    "Only exact empty text or exact header with existing route-row checks is accepted.",
+    "All loopback destination/gateway/namespace/positive/negative controls remain mandatory.",
+    "Complete original bytes/full11/action/argv/GNU-pair/header authority gates are unchanged.",
+    "No new actual feeder/GNU/native observation is asserted."
+  ]
+}

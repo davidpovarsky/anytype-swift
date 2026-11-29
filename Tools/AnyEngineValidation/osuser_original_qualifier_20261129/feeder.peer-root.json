@@ -1,0 +1,149 @@
+{
+  "schema": "pinkha-w1-root-osuser-fixed-stdin-feeder-source-review-v1",
+  "status": "SOURCE_REVIEW_CLEAR_ORIGINAL_EXECUTION_AND_INPUT_QUALIFIER_PENDING",
+  "reviewer": "W1 Root",
+  "reviewDateUTC": "2026-11-29",
+  "source": {
+    "gitBlob": "71326fa243acd53e4dd8da0581ccc97291874156",
+    "bytes": 120867,
+    "sha256": "d900323c1a914c3a26c661f225e66b8f1b3febfbbeb96698a0243209f62dfa00"
+  },
+  "contract": {
+    "gitBlob": "e81af7e94bac10395a7a8086a23e2ff3f9a1af7f",
+    "bytes": 11142,
+    "sha256": "92f7666685b3544e2489d9c6622804ac67524918554496f62ea0d614f209d93d"
+  },
+  "derivation": {
+    "gitBlob": "142f32ccd1b8203845da6e5de757b076e89dd99a",
+    "bytes": 16924,
+    "sha256": "0bb19c28831da0c3ee0dd5dfd0d93eb42d011c4a499888bbb2201f57bb0373b7"
+  },
+  "embedded": {
+    "POLICY": {
+      "gitBlob": "f85bdf2f1166488a48a21e61bf50193a51ee87fe",
+      "bytes": 36759,
+      "sha256": "771781166fa9a4be787043f5452f0fdb76db373211e6eb521c76fefb28bf590a",
+      "canonicalBase64": true,
+      "completeRawEqual": true
+    },
+    "PACKET": {
+      "gitBlob": "ef82f7002839ca84a3e958e465fb3037b477e702",
+      "bytes": 37630,
+      "sha256": "78c07f0b298d47396016087a48c14299f90d62171bdea36d55e0ac76457be6a5",
+      "canonicalBase64": true,
+      "completeRawEqual": true
+    }
+  },
+  "readScope": "All ten new source definitions and complete fixed constants were read. The complete original f85 policy body was joined verbatim; its original main guard and the exact inherited-descriptor, physical-source, namespace, capability, network, seccomp, receipt and fd-exec controls used by the feeder were read. This is a source review, not a Python parse or execution.",
+  "selfReviewChain": [
+    {
+      "before": {
+        "gitBlob": "aabc13b21ce25bb102e7ba6ec40bcd607ba5a90d",
+        "bytes": 119708,
+        "sha256": "f7db90940ee359af8522e1a9d213f912ccbbefc75f20d4965c3005d9caf7b471"
+      },
+      "after": {
+        "gitBlob": "3ceeb8c54a3a1d5dc745621254e3673af0399305",
+        "bytes": 120020,
+        "sha256": "8b013bbc881bbb05d5266ef9e8a9558d640c2fafda97fc97326d34dfaa36cc33"
+      },
+      "rules": 4,
+      "completeForward": true,
+      "completeReverse": true
+    },
+    {
+      "before": {
+        "gitBlob": "3ceeb8c54a3a1d5dc745621254e3673af0399305",
+        "bytes": 120020,
+        "sha256": "8b013bbc881bbb05d5266ef9e8a9558d640c2fafda97fc97326d34dfaa36cc33"
+      },
+      "after": {
+        "gitBlob": "98c597b968f617c629dab5f25c353b53b50eca1f",
+        "bytes": 120046,
+        "sha256": "fad1a14cb1bfc285354edd95de3d9c00785948542792bc776c6154bdf6ce2c99"
+      },
+      "rules": 2,
+      "completeForward": true,
+      "completeReverse": true
+    },
+    {
+      "before": {
+        "gitBlob": "98c597b968f617c629dab5f25c353b53b50eca1f",
+        "bytes": 120046,
+        "sha256": "fad1a14cb1bfc285354edd95de3d9c00785948542792bc776c6154bdf6ce2c99"
+      },
+      "after": {
+        "gitBlob": "71326fa243acd53e4dd8da0581ccc97291874156",
+        "bytes": 120867,
+        "sha256": "d900323c1a914c3a26c661f225e66b8f1b3febfbbeb96698a0243209f62dfa00"
+      },
+      "rules": 5,
+      "completeForward": true,
+      "completeReverse": true
+    }
+  ],
+  "selfReviewFindingsPreserved": [
+    "Exact seven-action packet schema was corrected; original child-observed Python spelling remains distinct from original parent argv.",
+    "The request stores only the fixed six-token argv prefix, preventing a request self-hash cycle. The complete digest-bearing original invocation must join actual f9 started/result rows.",
+    "The current physical source CWD full11 is bound to a held descriptor, named directory and actual process dot before setup and again before exec."
+  ],
+  "executionDesign": {
+    "actor": "The unchanged f9 process owner launches one isolated Python leader. The feeder creates no child, shell or subprocess; it prepares stdin and fd-execs the admitted GNU driver in the same PID.",
+    "input": "Only the selected pinned public os/user preamble enters an anonymous memfd. Whole readback, offset zero and all four immutable seals precede the sole fd0 replacement. No generated cgo C/header file is fabricated.",
+    "sourceAuthority": "The exact request/feeder and current driver/library inputs are whole read through physical paths and joined to actual full11 metadata. The CWD and output owner have separate actual identity checks. Every request/control shape is closed and bounded.",
+    "argv": "Original /usr/bin/python3 -I -B plus feeder/action/request pin arguments remain the original f9 argv. The selected GCC argv is a separate exact packet field. observedPythonExecutable does not rewrite either.",
+    "preExecOnly": "The exclusive mapping is emitted before exec and states execCountAtReceipt=0 and runtimeAcceptance=false. A mapping alone proves no GNU execution. Complete actual original started/result/log, positive normal group closure, exact dependency parse and final current inputs are separate mandatory obligations.",
+    "samePIDProofLimit": "The fixed source has one successful continuation from mapping to fd-exec. A later qualified successful original result can support that control-flow inference; neither the mapping nor this source review is a kernel execution trace."
+  },
+  "isolation": {
+    "closedEnvironment": true,
+    "originalPolicyUnchanged": true,
+    "namespace": "Only a fresh network namespace is permitted; all other inherited namespace identities must stay exact. Loopback topology is validated before and after controls.",
+    "network": "Two positive loopback round trips and fourteen named negative controls retain their exact outcomes. Unsupported network families, raw sockets, namespace changes, descriptor escape, io_uring and clone3 cases remain explicit.",
+    "capabilities": "All supported capability numbers are dropped, unsupported handling stays explicit, securebits239 and NoNewPrivs1 are required.",
+    "seccomp": {
+      "rules": 109,
+      "sha256": "fd40bf0af597b39519f87243ca03767475e873e608354bb8058bd67a65c8b4a3",
+      "filters": "exact inherited caller count plus one"
+    },
+    "descriptors": "Original stdin/devnull and the actual combined log descriptors are observed before fd0 replacement. The final actual descriptor set contains only stdio and the exact CLOEXEC GNU driver; the held CWD and all other setup descriptors are closed.",
+    "limits": {
+      "actions": 7,
+      "totalStdinBytes": 12122,
+      "perActionSeconds": 5,
+      "perActionCombinedLogBytes": 131072,
+      "totalCombinedLogBytes": 917504,
+      "stdinBytes": 4096,
+      "requestBytes": 32768,
+      "mappingBytes": 32768,
+      "cpu": [
+        4,
+        5
+      ],
+      "addressSpaceBytes": 536870912,
+      "descriptors": 64,
+      "fileSizeBytes": 131072,
+      "coreBytes": 0,
+      "onlyLowerInherited": true
+    }
+  },
+  "remainingOwnerContracts": [
+    "Use exactly one already-qualified GNU5 consumer and its single active before/after pair across the owner; seven observations must not create seven 64MiB budgets.",
+    "Supply the complete current owner-input frame schema and Root received-original qualifier before execution. Driver/library/feeder/CWD/public source inputs must join actual prior and final authority.",
+    "Discovering a header after a dependency observation permits exact later physical admission; it cannot retroactively identify the bytes consumed by the completed earlier process. Distinguish shared GNU5 rows from newly first-hashed headers.",
+    "Original f9 does not provide startTicks; no such field is invented. Parent/leader PID, PGID/SID, exact actual argv and whole original receipt custody remain explicit.",
+    "Seven bounded dependency observations remain separate from the unchanged four native command IDs and 24-parent/32-child event acceptance.",
+    "Original Native117 plus LinuxSwift23 and separate Root mutable-cache release, current source closure and unchanged resource floors remain mandatory."
+  ],
+  "acceptance": {
+    "sourceReview": true,
+    "syntaxExecution": false,
+    "hostExecution": false,
+    "GNU5": false,
+    "osuserSeven": false,
+    "generatedOutputs": false,
+    "Native56": false,
+    "cacheRelease": false,
+    "globalOwnerReady": false
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "pinkha-osuser-pure-qualifier-unit-contract-v1",
+  "status": "READY_FOR_ONE_BOUNDED_PURE_UNIT_INVOCATION_NOT_EXECUTED",
+  "worker": {
+    "gitBlob": "857d0a56583715525cfdfbd256c66bd50375581b",
+    "bytes": 476794,
+    "sha256": "8bc66a9b3a17653ec7f315b36a348fcd3c3bdfd0e96c34a3bc8761c5d0506704"
+  },
+  "subject": {
+    "gitBlob": "6cbd01b6b3106f9397b26b47f0db6946fae6677e",
+    "bytes": 50472,
+    "sha256": "4e55b87910b8775ac851514496728436dbd9d4a7f14b41e0cd1b5ecee542ba8c"
+  },
+  "fixtures": {
+    "gitBlob": "e4f25a86677a8ff02fcf6da5240d4fa5d5b241c2",
+    "bytes": 295333,
+    "sha256": "28d6a71584eab237cb590d5d1e0c7fff7c4f5fcc4ce15edab803d23cdb81093b"
+  },
+  "logic": {
+    "gitBlob": "1b94ee00f0b1f70211c890303fc90d06f712f005",
+    "bytes": 14524,
+    "sha256": "cf4ab8540bd33be66cb4ab833010ae7d939238fe00b9d52bdbcaa3d76d83184e"
+  },
+  "scope": "Synthetic positive/tamper unit cases for one pure qualifier. No field in the simulated envelopes is a real PID, file/device, GNU job, privilege/network observation or Native56 test receipt. The synthetic paths are names only and are never opened.",
+  "expected": {
+    "positive": 8,
+    "negative": 26,
+    "total": 34,
+    "success": "PASS_PURE_QUALIFIER_SYNTHETIC_UNIT34_ONLY"
+  },
+  "positiveCases": "All7complete original actions with2logical aliases/one physical post-probe witness, plus one existingGNU2-fieldbyte-ledger witness with no new payload read.",
+  "negativeCases": [
+    "whole-action-argv-tamper",
+    "whole-action-provenance-tamper",
+    "raw-log-byte-pin-tamper",
+    "retained-file-identity-rebound",
+    "wrong-parent-f9-argv",
+    "mismatched-original-pid",
+    "forced-cleanup-is-not-success",
+    "unproved-group-absence",
+    "fabricated-startTicks-field",
+    "mismatched-original-log-digest",
+    "no-fresh-child-network-namespace",
+    "capability-retained",
+    "negative-network-control-permitted",
+    "stdin-unsealed",
+    "raised-child-fd-limit",
+    "unknown-mapping-field",
+    "boolean-GNU-pair-counter",
+    "different-GNU-original-after",
+    "retroactive-consumed-byte-claim",
+    "two-aliases-conflicting-byte-witness",
+    "fresh-header-payload-count-mismatch",
+    "source-full11-changed",
+    "control-lineage-rebound",
+    "dependency-outside-allowed-roots",
+    "diagnostic-hidden-in-combined-log",
+    "duplicate-original-JSON-key"
+  ],
+  "fixedPolicy": {
+    "workSeconds": 8,
+    "absoluteSeconds": 10,
+    "providerTimeoutSeconds": 15,
+    "processLifetimeCPUSeconds": 8,
+    "addressSpaceBytes": 268435456,
+    "coreBytes": 0,
+    "decodedPayloadBytesMax": 393216,
+    "subjectBytesMax": 65536,
+    "fixtureBytesMax": 327680,
+    "stdoutBytesMax": 24576
+  },
+  "mechanics": "Whole source and fixture byte/SHA256/Git pins precede loading the one reviewed pure module. Its fixed standard-library imports and declarations run; tests call its pure API on copies of explicit synthetic data. No arbitrary module, command, host pathname or user input is executed. Each negative checks its specific refusal message to avoid an unrelated early failure masquerading as coverage.",
+  "originalEvidenceRequired": "Actual original tool normal exit0, error-null/no timeout/nontruncated, complete single JSON, exact subject/fixture pins,8positive+26negative+34unique ordered rows, unchanged limit readbacks and false runtime flags. Preserve any failure; no accepted native suite is replayed.",
+  "sourcePeer": "Independent E review of the qualifier remains a separate source check. This unit run never binds the actual f9 adapter or grants real engine/runtime execution.",
+  "rss": "Process-lifetime ru_maxrss only; no fresh-worker/incremental/available-memory claim.",
+  "notASTWorker": "This is a separately declared pure unit witness that executes the one pure subject. It is not the AST-only worker and changes none of that worker's promises or any original engine resource gate."
+}

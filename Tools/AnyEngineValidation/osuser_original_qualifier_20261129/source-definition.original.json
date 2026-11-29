@@ -1,0 +1,497 @@
+{
+  "schema": "pinkha-native56-osuser-original-qualifier-source-definition-v1",
+  "status": "NEW_PURE_SOURCE_FROZEN_NOT_PARSED_NOT_RUN",
+  "source": {
+    "gitBlob": "6cbd01b6b3106f9397b26b47f0db6946fae6677e",
+    "bytes": 50472,
+    "sha256": "4e55b87910b8775ac851514496728436dbd9d4a7f14b41e0cd1b5ecee542ba8c"
+  },
+  "api": "qualify_owned_original(action, original)",
+  "newSource": true,
+  "predecessorFunctionReuse": {
+    "source": {
+      "gitBlob": "6e56d8a4824b84cb8947411c0e11b9009b629ee2",
+      "bytes": 10378,
+      "sha256": "6d36bc2e8b917adcfbc3dde8e6f33767b2eec3670fd14206e3d66969000a8cfe"
+    },
+    "functions": [
+      {
+        "name": "require",
+        "originalBytes": 115,
+        "originalSHA256": "e05c24ab26183f189f76dc6051eada53f8e73fea5fd66401838270bbd7a6f30a",
+        "wholeOriginalBlockOccursExactlyOnce": true,
+        "currentDefiningCodeExact": true,
+        "additionalTrailingSeparatorLF": 0
+      },
+      {
+        "name": "pin",
+        "originalBytes": 250,
+        "originalSHA256": "aeab9b7168f05a3231b945e02ea9cb7840448ee4cb00788f8aea10ef3b44be2f",
+        "wholeOriginalBlockOccursExactlyOnce": true,
+        "currentDefiningCodeExact": true,
+        "additionalTrailingSeparatorLF": 0
+      },
+      {
+        "name": "unique",
+        "originalBytes": 168,
+        "originalSHA256": "db93df101534deaf62375ea8680f56f2ab0fa165295a726c1da6635c40c89a17",
+        "wholeOriginalBlockOccursExactlyOnce": true,
+        "currentDefiningCodeExact": true,
+        "additionalTrailingSeparatorLF": 0
+      },
+      {
+        "name": "nonfinite",
+        "originalBytes": 105,
+        "originalSHA256": "cc620532d7da5459718e6af51d1c12b78f3d353177f22bcc6f2f5833102fe17e",
+        "wholeOriginalBlockOccursExactlyOnce": true,
+        "currentDefiningCodeExact": true,
+        "additionalTrailingSeparatorLF": 0
+      },
+      {
+        "name": "parse_dependency_log",
+        "originalBytes": 3072,
+        "originalSHA256": "fd5bf4edd9aca6ad805945114caaf86fb8450885990f94f33ffa3c97bb065fd4",
+        "wholeOriginalBlockOccursExactlyOnce": true,
+        "currentDefiningCodeExact": true,
+        "additionalTrailingSeparatorLF": 1
+      }
+    ],
+    "rule": "Each complete original helper block occurs exactly once; defining code is identical. The final copied parse function has one additional blank line separating it from the new helpers, recorded above."
+  },
+  "exactActions": {
+    "packet": {
+      "gitBlob": "ef82f7002839ca84a3e958e465fb3037b477e702",
+      "bytes": 37630,
+      "sha256": "78c07f0b298d47396016087a48c14299f90d62171bdea36d55e0ac76457be6a5"
+    },
+    "canonicalization": "json.dumps(action,sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode('ascii')",
+    "allSevenASCII": true,
+    "rows": [
+      {
+        "index": 0,
+        "actionID": "cgo_lookup_cgo.go-default",
+        "canonicalSHA256": "83f7d0cd8e261fdd3892bf7c332dc3ee213e45b445bfad3028b775a7e8d7c077",
+        "stdin": {
+          "gitBlob": "20e05a6194c836943cd93d3b004a1da0e4511470",
+          "bytes": 1821,
+          "sha256": "2ec3bacb16cafc2038374ad91f76bad140f3c273bd2a021bec5bc470c724befd"
+        },
+        "argv": [
+          "/usr/bin/aarch64-linux-gnu-gcc-13",
+          "-O2",
+          "-g",
+          "-fno-stack-protector",
+          "-M",
+          "-E",
+          "-MF",
+          "-",
+          "-MT",
+          "pinkha_osuser_gnu_00",
+          "-x",
+          "c",
+          "-"
+        ],
+        "target": "pinkha_osuser_gnu_00",
+        "cwd": "/mnt/development/toolchains/go1.27.4/go/src/os/user"
+      },
+      {
+        "index": 1,
+        "actionID": "cgo_lookup_cgo.go-unoptimized",
+        "canonicalSHA256": "46b9c35313daa4d61881ca1aee6bd1f692ba02b3373f9bf0e01676d7ef58b565",
+        "stdin": {
+          "gitBlob": "20e05a6194c836943cd93d3b004a1da0e4511470",
+          "bytes": 1821,
+          "sha256": "2ec3bacb16cafc2038374ad91f76bad140f3c273bd2a021bec5bc470c724befd"
+        },
+        "argv": [
+          "/usr/bin/aarch64-linux-gnu-gcc-13",
+          "-w",
+          "-Wno-error",
+          "-gdwarf-2",
+          "-g",
+          "-fno-stack-protector",
+          "-fno-lto",
+          "-O0",
+          "-M",
+          "-E",
+          "-MF",
+          "-",
+          "-MT",
+          "pinkha_osuser_gnu_01",
+          "-x",
+          "c",
+          "-"
+        ],
+        "target": "pinkha_osuser_gnu_01",
+        "cwd": "/mnt/development/toolchains/go1.27.4/go/src/os/user"
+      },
+      {
+        "index": 2,
+        "actionID": "cgo_lookup_cgo.go-wrapper-headers",
+        "canonicalSHA256": "9cf551a1ae974dcf3f14422ee61227bb83f2068338499820c539cf907da6908f",
+        "stdin": {
+          "gitBlob": "de7f5653a9518bb9c0af7c96544f378473ff0b2d",
+          "bytes": 3039,
+          "sha256": "d48691d920ffe300869413aea8ac111e3b2955bf74e5acba1c34feb26f2ade3b"
+        },
+        "argv": [
+          "/usr/bin/aarch64-linux-gnu-gcc-13",
+          "-I",
+          "/mnt/development/toolchains/go1.27.4/go/src/os/user",
+          "-fPIC",
+          "-pthread",
+          "-fmessage-length=0",
+          "-O2",
+          "-g",
+          "-fno-stack-protector",
+          "-M",
+          "-E",
+          "-MF",
+          "-",
+          "-MT",
+          "pinkha_osuser_gnu_02",
+          "-x",
+          "c",
+          "-"
+        ],
+        "target": "pinkha_osuser_gnu_02",
+        "cwd": "/mnt/development/toolchains/go1.27.4/go/src/os/user"
+      },
+      {
+        "index": 3,
+        "actionID": "getgrouplist_unix.go-default",
+        "canonicalSHA256": "5c5f2f53dc3132f3e022dc00064c02c823a0fdcc6b01499a97e4a330dd3de647",
+        "stdin": {
+          "gitBlob": "82efba71b1eeed36ba0fc75c700457051108446b",
+          "bytes": 830,
+          "sha256": "f7971189f084e52fea0a171b5987bea2c82d3d0e2f57e465c4d85b005a81e038"
+        },
+        "argv": [
+          "/usr/bin/aarch64-linux-gnu-gcc-13",
+          "-O2",
+          "-g",
+          "-fno-stack-protector",
+          "-M",
+          "-E",
+          "-MF",
+          "-",
+          "-MT",
+          "pinkha_osuser_gnu_03",
+          "-x",
+          "c",
+          "-"
+        ],
+        "target": "pinkha_osuser_gnu_03",
+        "cwd": "/mnt/development/toolchains/go1.27.4/go/src/os/user"
+      },
+      {
+        "index": 4,
+        "actionID": "getgrouplist_unix.go-unoptimized",
+        "canonicalSHA256": "ebff5ac2519a84dc82dcca6d5d3f0e5516e700b97ea09ffd12ec712b88b63e3c",
+        "stdin": {
+          "gitBlob": "82efba71b1eeed36ba0fc75c700457051108446b",
+          "bytes": 830,
+          "sha256": "f7971189f084e52fea0a171b5987bea2c82d3d0e2f57e465c4d85b005a81e038"
+        },
+        "argv": [
+          "/usr/bin/aarch64-linux-gnu-gcc-13",
+          "-w",
+          "-Wno-error",
+          "-gdwarf-2",
+          "-g",
+          "-fno-stack-protector",
+          "-fno-lto",
+          "-O0",
+          "-M",
+          "-E",
+          "-MF",
+          "-",
+          "-MT",
+          "pinkha_osuser_gnu_04",
+          "-x",
+          "c",
+          "-"
+        ],
+        "target": "pinkha_osuser_gnu_04",
+        "cwd": "/mnt/development/toolchains/go1.27.4/go/src/os/user"
+      },
+      {
+        "index": 5,
+        "actionID": "getgrouplist_unix.go-wrapper-headers",
+        "canonicalSHA256": "ffd0e96503bf2e7410d1b72f6c493a43b307f8af715d8b32bff78b791c4d533e",
+        "stdin": {
+          "gitBlob": "15805f5c87948ee5ced73881fd35b1f153ee80dd",
+          "bytes": 2048,
+          "sha256": "7b1e3b03e7bd3a4824bcc1a0a7c8bac0aca6373daa6a7b18000c9803f7dd0385"
+        },
+        "argv": [
+          "/usr/bin/aarch64-linux-gnu-gcc-13",
+          "-I",
+          "/mnt/development/toolchains/go1.27.4/go/src/os/user",
+          "-fPIC",
+          "-pthread",
+          "-fmessage-length=0",
+          "-O2",
+          "-g",
+          "-fno-stack-protector",
+          "-M",
+          "-E",
+          "-MF",
+          "-",
+          "-MT",
+          "pinkha_osuser_gnu_05",
+          "-x",
+          "c",
+          "-"
+        ],
+        "target": "pinkha_osuser_gnu_05",
+        "cwd": "/mnt/development/toolchains/go1.27.4/go/src/os/user"
+      },
+      {
+        "index": 6,
+        "actionID": "osuser-common-export-headers",
+        "canonicalSHA256": "1aa5b072bc82283f46c60ffd27e2d44363a2fc491cc53df48c884420d607d93a",
+        "stdin": {
+          "gitBlob": "7772358c31b95679224b4847981a7ae31ceba1d9",
+          "bytes": 1733,
+          "sha256": "087b5d0de844cbe8aedc6d5ccc736800b48171586d7858761fdb64c692510fbc"
+        },
+        "argv": [
+          "/usr/bin/aarch64-linux-gnu-gcc-13",
+          "-I",
+          "/mnt/development/toolchains/go1.27.4/go/src/os/user",
+          "-fPIC",
+          "-pthread",
+          "-fmessage-length=0",
+          "-O2",
+          "-g",
+          "-fno-stack-protector",
+          "-M",
+          "-E",
+          "-MF",
+          "-",
+          "-MT",
+          "pinkha_osuser_gnu_06",
+          "-x",
+          "c",
+          "-"
+        ],
+        "target": "pinkha_osuser_gnu_06",
+        "cwd": "/mnt/development/toolchains/go1.27.4/go/src/os/user"
+      }
+    ],
+    "completeActionAcceptedOnlyByWholeCanonicalHash": true
+  },
+  "currentSourceAuthority": {
+    "originalQualifier": {
+      "gitBlob": "907f3efadbe88ae7e38bcc081642d959ad4bfa1f",
+      "bytes": 3757,
+      "sha256": "f6454f047ea0abe7c8b6e7bc507f62187947dd2dd21b0bd97228319b07ffd852"
+    },
+    "reader": {
+      "gitBlob": "0ebfbe55efef2c82a0c057bf955dc0b4895f4047",
+      "bytes": 36783,
+      "sha256": "7a9103ecf224a886dd27210461b0b7eca1dbda6b8a1e10ed791be00805b4f099"
+    },
+    "readerContract": {
+      "gitBlob": "39875421f1443ed6f52b4795b808cb82e2b2c5df",
+      "bytes": 14803,
+      "sha256": "83af71b9f50c608486ad535d2c3131a57cb7d613d0e799abf2d1cde384ba28a3"
+    },
+    "readerPeer": {
+      "gitBlob": "05da55eb613a43f35b69c11ea99b7e0f7d5dfcdf",
+      "bytes": 15187,
+      "sha256": "d921c101d415a4856b5da9ef474aa878be0e9358e94aca9d8b0568103bcab490"
+    }
+  },
+  "definingFunctions": [
+    {
+      "name": "require",
+      "bytes": 115,
+      "sha256": "e05c24ab26183f189f76dc6051eada53f8e73fea5fd66401838270bbd7a6f30a",
+      "body": "def require(value, message):\n    if not value:\n        raise RuntimeError(\"os/user dependency delta: \" + message)\n\n"
+    },
+    {
+      "name": "pin",
+      "bytes": 250,
+      "sha256": "aeab9b7168f05a3231b945e02ea9cb7840448ee4cb00788f8aea10ef3b44be2f",
+      "body": "def pin(raw):\n    require(type(raw) is bytes, \"original bytes required\")\n    return {\"gitBlob\":hashlib.sha1(b\"blob \" + str(len(raw)).encode(\"ascii\") + b\"\\0\" + raw).hexdigest(),\n            \"bytes\":len(raw), \"sha256\":hashlib.sha256(raw).hexdigest()}\n\n"
+    },
+    {
+      "name": "unique",
+      "bytes": 168,
+      "sha256": "db93df101534deaf62375ea8680f56f2ab0fa165295a726c1da6635c40c89a17",
+      "body": "def unique(pairs):\n    result = {}\n    for key, value in pairs:\n        require(key not in result, \"duplicate JSON key\")\n        result[key] = value\n    return result\n\n"
+    },
+    {
+      "name": "nonfinite",
+      "bytes": 105,
+      "sha256": "cc620532d7da5459718e6af51d1c12b78f3d353177f22bcc6f2f5833102fe17e",
+      "body": "def nonfinite(value):\n    raise RuntimeError(\"os/user dependency delta: nonfinite JSON value \" + value)\n\n"
+    },
+    {
+      "name": "parse_dependency_log",
+      "bytes": 3073,
+      "sha256": "aab89a65c4305f29e37407f5b9e7f9843e371cef96bd1abf9bd4867415f5d41d",
+      "body": "def parse_dependency_log(raw, action):\n    \"\"\"Parse the single original combined f9 log; diagnostics cannot be hidden.\"\"\"\n    require(type(raw) is bytes and 0 < len(raw) <= 131072,\n            \"bounded nonempty original combined output\")\n    require(type(action) is dict and action.get(\"cwd\") == CWD\n            and action.get(\"target\") in {\"pinkha_osuser_gnu_%02d\" % i for i in range(7)},\n            \"fixed os/user dependency context\")\n    target = action[\"target\"]\n    text = raw.decode(\"utf-8\", \"strict\")\n    require(\"\\x00\" not in text and \"\\r\" not in text, \"ordinary complete dependency text\")\n    text = text.replace(\"\\\\\\n\", \"\").strip()\n    require(\"\\n\" not in text and text.startswith(target + \":\"),\n            \"one complete exact-target dependency rule, no diagnostics\")\n    rhs = text[len(target)+1:]\n    tokens, current, cursor = [], [], 0\n    while cursor < len(rhs):\n        char = rhs[cursor]\n        if char in \" \\t\":\n            if current:\n                tokens.append(\"\".join(current))\n                current = []\n                require(len(tokens) <= 1025, \"finite dependency token count\")\n            cursor += 1\n        elif char == \"\\\\\":\n            require(cursor+1 < len(rhs) and rhs[cursor+1] in \" \\t#:$\\\\\",\n                    \"complete bounded make escape\")\n            current.append(rhs[cursor+1])\n            cursor += 2\n        elif char == \"$\":\n            require(cursor+1 < len(rhs) and rhs[cursor+1] == \"$\",\n                    \"no make variable expansion\")\n            current.append(\"$\")\n            cursor += 2\n        else:\n            require(char not in \":#\" and 32 <= ord(char) != 127,\n                    \"no second rule, comment or control\")\n            current.append(char)\n            cursor += 1\n        require(len(current) <= 4096, \"finite dependency path token\")\n    if current:\n        tokens.append(\"\".join(current))\n    require(len(tokens) <= 1025, \"finite complete dependency rule\")\n    paths, markers = [], []\n    for token in tokens:\n        if token in (\"-\", \"<stdin>\"):\n            markers.append(token)\n            require(len(markers) <= 1, \"at most one stdin marker\")\n            continue\n        require(\"\\\\\" not in token and \"\\x00\" not in token\n                and not token.startswith(\"//\")\n                and len(token.encode(\"utf-8\")) <= 4096, \"ordinary bounded dependency path\")\n        path = posixpath.normpath(token if token.startswith(\"/\") else posixpath.join(CWD, token))\n        require(path.startswith(\"/\") and not path.startswith(\"//\")\n                and len(path.split(\"/\"))-1 <= 32\n                and any(path.startswith(root + \"/\") for root in HEADER_ROOTS),\n                \"only reported headers inside exact public include roots\")\n        if path not in paths:\n            paths.append(path)\n    require(0 < len(paths) <= 1024, \"nonempty finite reported system header closure\")\n    return {\"target\":target, \"cwd\":CWD, \"paths\":paths, \"stdinMarkers\":markers,\n            \"combinedOriginalLog\":pin(raw), \"reportedDependenciesOnly\":True,\n            \"retroactiveConsumedByteClaim\":False}\n\n\n"
+    },
+    {
+      "name": "closed",
+      "bytes": 156,
+      "sha256": "f7168c9e2cc305e2a4021617404ee78e012d4c3eecc8d7ffa9d952bcde8d7a89",
+      "body": "def closed(value, keys, label):\n    require(type(value) is dict and set(value) == set(keys),\n            label + \": exact object fields\")\n    return value\n\n"
+    },
+    {
+      "name": "integer",
+      "bytes": 177,
+      "sha256": "9bfed7287bc030fbad121ed32902c57bb5ec4e4cc2e1f807be264045d8066fd5",
+      "body": "def integer(value, minimum, maximum, label):\n    require(type(value) is int and minimum <= value <= maximum,\n            label + \": bounded original integer\")\n    return value\n\n"
+    },
+    {
+      "name": "finite",
+      "bytes": 185,
+      "sha256": "2e8b68c5352acac96ebabea1f5dd66e2288d3fcb8b1d4ef299954cbabfda56d7",
+      "body": "def finite(value, label):\n    require(type(value) in (int, float) and math.isfinite(value) and value >= 0,\n            label + \": nonnegative finite original number\")\n    return value\n\n"
+    },
+    {
+      "name": "bounded_json",
+      "bytes": 1194,
+      "sha256": "0b59a045529cbe7f035ba5dfe4971ad3ac9bd792a51743c83fe91d22cf79f987",
+      "body": "def bounded_json(value):\n    \"\"\"Finite plain data only, before canonical hashing or comparison.\"\"\"\n    pending = [(value, 0)]\n    count = 0\n    while pending:\n        item, depth = pending.pop()\n        count += 1\n        require(count <= 131072 and depth <= 32, \"finite JSON item/depth budget\")\n        if type(item) is dict:\n            require(len(item) <= 8192 and all(type(k) is str and len(k) <= 4096 for k in item),\n                    \"bounded JSON object/string keys\")\n            pending.extend((v, depth + 1) for v in item.values())\n        elif type(item) is list:\n            require(len(item) <= 8192, \"bounded JSON array\")\n            pending.extend((v, depth + 1) for v in item)\n        elif type(item) is str:\n            require(len(item.encode(\"utf-8\", \"strict\")) <= 131072, \"bounded JSON string\")\n        elif item is None or type(item) is bool:\n            pass\n        elif type(item) is int:\n            require(len(str(abs(item))) <= 30, \"bounded original integer digits\")\n        elif type(item) is float:\n            require(math.isfinite(item), \"finite original float\")\n        else:\n            raise RuntimeError(\"os/user qualifier: no non-JSON authority values\")\n\n"
+    },
+    {
+      "name": "canonical",
+      "bytes": 278,
+      "sha256": "3da4c070e030ae5d24053836c139709c8cbd2659ae78f26873925d4e5c57ab71",
+      "body": "def canonical(value):\n    bounded_json(value)\n    raw = json.dumps(value, sort_keys=True, separators=(\",\", \":\"),\n                     ensure_ascii=True, allow_nan=False).encode(\"ascii\")\n    require(len(raw) <= 4 * 1048576, \"bounded complete canonical evidence\")\n    return raw\n\n"
+    },
+    {
+      "name": "same",
+      "bytes": 115,
+      "sha256": "7f54e20996f9f0dd57a4b47b90d6755e06aaa7674b23404a1163e6f4925194d8",
+      "body": "def same(left, right, label):\n    require(canonical(left) == canonical(right), label + \": whole exact data join\")\n\n"
+    },
+    {
+      "name": "digest",
+      "bytes": 199,
+      "sha256": "50ddee1621b79bc2fc7d4359ffe0166fe4cb23d174d5f0d1d463d905b2670ce7",
+      "body": "def digest(value, length, label):\n    require(type(value) is str and len(value) == length and\n            all(c in \"0123456789abcdef\" for c in value), label + \": canonical digest\")\n    return value\n\n"
+    },
+    {
+      "name": "byte_pin",
+      "bytes": 335,
+      "sha256": "1c163658938afc16a5d20f5030344a39e25587945bf24a9f0e03b793f8556699",
+      "body": "def byte_pin(value, maximum, git=True):\n    closed(value, (\"gitBlob\", \"bytes\", \"sha256\") if git else (\"bytes\", \"sha256\"),\n           \"byte identity\")\n    integer(value[\"bytes\"], 0, maximum, \"byte identity length\")\n    digest(value[\"sha256\"], 64, \"SHA256\")\n    if git:\n        digest(value[\"gitBlob\"], 40, \"Git blob\")\n    return value\n\n"
+    },
+    {
+      "name": "metadata",
+      "bytes": 290,
+      "sha256": "4a3e87c15b2f73cc13b3849834ef8e6d84451bf0b9778cf25c79a4d32885acce",
+      "body": "def metadata(value):\n    require(type(value) is list and len(value) == 11 and\n            all(type(v) is str and v.isascii() and v.isdecimal() and\n                str(int(v)) == v and len(v) <= 30 for v in value),\n            \"complete canonical full11 metadata strings\")\n    return value\n\n"
+    },
+    {
+      "name": "regular_metadata",
+      "bytes": 448,
+      "sha256": "2f9ed8640690bfa00129e8dc2df5610b7c7eb8a7e2cc5ac9490a222f29b7b933",
+      "body": "def regular_metadata(value, byte_count, private=False):\n    metadata(value)\n    mode = int(value[2])\n    require(mode & 0o170000 == 0o100000 and int(value[5]) == 1 and\n            int(value[6]) == byte_count and not (mode & 0o6022),\n            \"single-link ordinary input and complete size\")\n    if private:\n        require(mode == 0o100600 and value[3:5] == [\"0\", \"0\"],\n                \"exact private root-owned mode0600 retained/control file\")\n\n"
+    },
+    {
+      "name": "absolute",
+      "bytes": 372,
+      "sha256": "57c2c4c195443462ce8defd025c098ceb454f3232c52d66e8a07b059a2b68695",
+      "body": "def absolute(value):\n    require(type(value) is str and 0 < len(value.encode(\"utf-8\")) <= 4096 and\n            value.startswith(\"/\") and not value.startswith(\"//\") and\n            posixpath.normpath(value) == value and \"\\0\" not in value and\n            \"\\\\\" not in value and len(value.split(\"/\")) - 1 <= 32,\n            \"finite canonical absolute path\")\n    return value\n\n"
+    },
+    {
+      "name": "header_path",
+      "bytes": 189,
+      "sha256": "9593218e2879e3719268823a5f0d0eb9d80f8f0d18ca07341f8cb5c93c474936",
+      "body": "def header_path(value):\n    absolute(value)\n    require(any(value.startswith(root + \"/\") for root in HEADER_ROOTS),\n            \"explicit public include-root membership\")\n    return value\n\n"
+    },
+    {
+      "name": "lineage",
+      "bytes": 771,
+      "sha256": "b4d3f5db7ee7ec6a41709f143bf788704570717ed82b966ec814915d49f2168b",
+      "body": "def lineage(value, path, directory=False):\n    require(type(value) is list and 1 <= len(value) <= 33,\n            \"complete finite physical directory lineage\")\n    parts = absolute(path).split(\"/\")[1:]\n    expected = [\"/\"]\n    for index in range(len(parts) if directory else len(parts) - 1):\n        expected.append(\"/\" + \"/\".join(parts[:index + 1]))\n    require(len(value) == len(expected), \"complete direct control directory chain\")\n    for row, name in zip(value, expected):\n        closed(row, (\"path\", \"metadata11\"), \"lineage row\")\n        require(row[\"path\"] == name, \"exact root-to-parent physical lineage\")\n        metadata(row[\"metadata11\"])\n        require(int(row[\"metadata11\"][2]) & 0o170000 == 0o040000,\n                \"actual directory in input lineage\")\n\n"
+    },
+    {
+      "name": "original_body",
+      "bytes": 1100,
+      "sha256": "ee8728802326105e66de20b5fdbe8acc18b2b9a3c11db23b80c78ff8fb54063b",
+      "body": "def original_body(item, path, maximum, parse=True):\n    closed(item, (\"raw\", \"pin\", \"custody\"), \"whole original\")\n    raw = item[\"raw\"]\n    require(type(raw) is bytes and 0 < len(raw) <= maximum, \"bounded whole original bytes\")\n    byte_pin(item[\"pin\"], maximum)\n    same(item[\"pin\"], pin(raw), \"whole original byte hash\")\n    custody = closed(item[\"custody\"],\n        (\"path\", \"gitBlob\", \"bytes\", \"sha256\", \"before\", \"opened\", \"after\", \"named\"),\n        \"original physical custody\")\n    require(custody[\"path\"] == path, \"one exact original physical path\")\n    same({k: custody[k] for k in (\"gitBlob\", \"bytes\", \"sha256\")}, item[\"pin\"],\n         \"separate custody byte identity\")\n    for key in (\"before\", \"opened\", \"after\", \"named\"):\n        regular_metadata(custody[key], len(raw), private=True)\n        same(custody[key], custody[\"before\"], \"complete unchanged before/open/after/name\")\n    if not parse:\n        return raw\n    result = json.loads(raw.decode(\"utf-8\", \"strict\"),\n                        object_pairs_hook=unique, parse_constant=nonfinite)\n    bounded_json(result)\n    return result\n\n"
+    },
+    {
+      "name": "gnu_frame",
+      "bytes": 970,
+      "sha256": "94afb6d49dd16a3ebd0081a50a9fa4d6497ab8bf4e3a8be84d565d99812ba7e5",
+      "body": "def gnu_frame(value):\n    closed(value, (\"consumerPin\", \"qualifiedOriginalSHA256\", \"inputPinsSHA256\",\n                   \"completedPairs\", \"awaitingAfter\", \"failed\",\n                   \"controlReadBytes\", \"controlReadLimitBytes\"), \"existing GNU pair\")\n    same(value[\"consumerPin\"], PINS[\"consumer\"], \"exact source-pinned existing GNU5 consumer\")\n    digest(value[\"qualifiedOriginalSHA256\"], 64, \"successful original canonical hash\")\n    digest(value[\"inputPinsSHA256\"], 64, \"GNU complete input canonical hash\")\n    require(type(value[\"completedPairs\"]) is int and value[\"completedPairs\"] == 0 and\n            value[\"awaitingAfter\"] is True and value[\"failed\"] is False and\n            type(value[\"controlReadLimitBytes\"]) is int and\n            value[\"controlReadLimitBytes\"] == 64 * 1048576,\n            \"one already-active aggregate-owned GNU pair and unchanged single budget\")\n    integer(value[\"controlReadBytes\"], 0, 64 * 1048576, \"cumulative GNU control bytes\")\n\n"
+    },
+    {
+      "name": "control_file",
+      "bytes": 414,
+      "sha256": "9a6bcf8ed4fbc4e0b160a4da586b97fa6aabf554808d9c168a6dd9c678baf83d",
+      "body": "def control_file(row, path, authority, maximum, git=True, private=False):\n    closed(row, (\"path\", \"pin\", \"metadata11\", \"lineage\", \"authority\"), \"current control\")\n    require(row[\"path\"] == path and row[\"authority\"] == authority, \"exact control authority\")\n    byte_pin(row[\"pin\"], maximum, git=git)\n    regular_metadata(row[\"metadata11\"], row[\"pin\"][\"bytes\"], private=private)\n    lineage(row[\"lineage\"], path)\n\n"
+    },
+    {
+      "name": "controls",
+      "bytes": 1673,
+      "sha256": "8f72edd8d04cc008a2181569795cd333a20f79478d70d68da7e00594e5cfbb89",
+      "body": "def controls(value):\n    closed(value, (\"driver\", \"library\", \"feeder\", \"cwd\", \"sources\"), \"current controls\")\n    control_file(value[\"driver\"], CC, \"GNU5_SUCCESSFUL_ORIGINAL_BYTE_LEDGER\",\n                 128 * 1048576, git=False)\n    control_file(value[\"library\"], LIBRARY, \"EXACT_POLICY_HASH_CURRENT_WHOLE_READ\",\n                 8 * 1048576)\n    require(value[\"library\"][\"pin\"][\"sha256\"] == LIBRARY_SHA256,\n            \"actual policy library's exact original hash\")\n    control_file(value[\"feeder\"], FEEDER, \"EXACT_INSTALLED_FEEDER_CURRENT_WHOLE_READ\",\n                 262144, private=True)\n    same(value[\"feeder\"][\"pin\"], PINS[\"feeder\"], \"whole installed feeder source\")\n    cwd = closed(value[\"cwd\"], (\"path\", \"metadata11\", \"lineage\", \"authority\"), \"current cwd\")\n    require(cwd[\"path\"] == CWD and cwd[\"authority\"] == \"ROOT907F_ORIGINAL_CWD_FULL11\",\n            \"exact original public source cwd\")\n    same(metadata(cwd[\"metadata11\"]), ORIGINAL_CWD_METADATA11, \"original current cwd full11\")\n    lineage(cwd[\"lineage\"], CWD, directory=True)\n    same(cwd[\"lineage\"][-1][\"metadata11\"], cwd[\"metadata11\"], \"cwd leaf in full chain\")\n    require(type(value[\"sources\"]) is list and len(value[\"sources\"]) == 2,\n            \"only the two exact Go source authorities\")\n    for row, expected in zip(value[\"sources\"], SOURCE_ROWS):\n        control_file(row, expected[\"path\"], \"ROOT907F_EXACT_ORIGINAL_SOURCE\", 8192)\n        same(row[\"pin\"], expected[\"pin\"], \"complete original Go source pin\")\n        same(row[\"metadata11\"], expected[\"metadata11\"], \"complete original Go source metadata\")\n        same(row[\"lineage\"], cwd[\"lineage\"], \"source uses actual original cwd chain\")\n\n"
+    },
+    {
+      "name": "header_frame",
+      "bytes": 5754,
+      "sha256": "c9ad8dd53de172e9ef812f65accd3d3f048ad291b286ae329eacec3e005b7680",
+      "body": "def header_frame(value, phase, index):\n    closed(value, (\"schema\", \"phase\", \"reportedPaths\", \"rows\", \"firstPhysicalAdmissionsThisAction\",\n        \"totalUniquePhysicalHeaders\", \"totalLogicalHeaderPaths\", \"payloadBytesReadThisAction\",\n        \"totalFreshHeaderPayloadBytesRead\", \"freshHeaderReadLimitBytes\", \"metadataAudit\",\n        \"newHeadersFirstWholeReadOnlyAfterReportingProbe\", \"retroactiveConsumedByteClaim\"),\n        \"reported-header frame\")\n    require(value[\"schema\"] == \"pinkha-native56-osuser-reported-headers-v1\" and\n            value[\"phase\"] == phase and value[\"newHeadersFirstWholeReadOnlyAfterReportingProbe\"] is True\n            and value[\"retroactiveConsumedByteClaim\"] is False and\n            type(value[\"freshHeaderReadLimitBytes\"]) is int and\n            value[\"freshHeaderReadLimitBytes\"] == 16 * 1048576,\n            \"honest post-probe-only new-byte authority and unchanged cap\")\n    for key in (\"totalUniquePhysicalHeaders\", \"totalLogicalHeaderPaths\"):\n        integer(value[key], 0, 1024, key)\n    for key in (\"payloadBytesReadThisAction\", \"totalFreshHeaderPayloadBytesRead\"):\n        integer(value[key], 0, 16 * 1048576, key)\n    require(value[\"totalUniquePhysicalHeaders\"] <= value[\"totalLogicalHeaderPaths\"],\n            \"each physical header has at least one logical alias\")\n    for key in (\"reportedPaths\", \"rows\", \"firstPhysicalAdmissionsThisAction\"):\n        require(type(value[key]) is list and len(value[key]) <= 1024, \"finite header arrays\")\n    for key in (\"reportedPaths\", \"firstPhysicalAdmissionsThisAction\"):\n        for path in value[key]:\n            header_path(path)\n        require(len(set(value[key])) == len(value[key]), \"unique ordered reported/admitted names\")\n    audit = closed(value[\"metadataAudit\"],\n        (\"logicalPaths\", \"physicalHeaders\", \"allCurrentMetadataRechecked\", \"payloadBytesReread\"),\n        \"current header metadata audit\")\n    same(audit, {\"logicalPaths\":value[\"totalLogicalHeaderPaths\"],\n                 \"physicalHeaders\":value[\"totalUniquePhysicalHeaders\"],\n                 \"allCurrentMetadataRechecked\":True, \"payloadBytesReread\":0},\n         \"complete current header-set metadata recheck\")\n    if phase == \"before\":\n        require(value[\"reportedPaths\"] == value[\"rows\"] ==\n                value[\"firstPhysicalAdmissionsThisAction\"] == [] and\n                value[\"payloadBytesReadThisAction\"] == 0,\n                \"no fresh dependency claim before the reporting probe\")\n        if index == 0:\n            require(value[\"totalUniquePhysicalHeaders\"] == value[\"totalLogicalHeaderPaths\"] ==\n                    value[\"totalFreshHeaderPayloadBytesRead\"] == 0,\n                    \"first action begins with no os/user header admissions\")\n        return\n    require(0 < len(value[\"rows\"]) == len(value[\"reportedPaths\"]),\n            \"one complete row for every reported logical header\")\n    physical_rows = {}\n    for path, row in zip(value[\"reportedPaths\"], value[\"rows\"]):\n        closed(row, (\"logicalPath\", \"physicalPath\", \"pin\", \"metadata11\", \"byteAuthority\",\n            \"firstByteAdmissionAfterActionID\", \"logicalAliasFirstObservedAfterActionID\",\n            \"sharedGNU5BytesQualifiedBeforeOwner\", \"retroactiveConsumedByteClaim\"),\n            \"one reported header witness\")\n        require(row[\"logicalPath\"] == path and row[\"retroactiveConsumedByteClaim\"] is False,\n                \"exact logical order and no retrospective byte claim\")\n        header_path(row[\"physicalPath\"])\n        require(row[\"logicalAliasFirstObservedAfterActionID\"] in ACTION_IDS[:index + 1],\n                \"alias first observation occurs no later than this action\")\n        shared = row[\"sharedGNU5BytesQualifiedBeforeOwner\"]\n        require(type(shared) is bool, \"literal shared GNU authority flag\")\n        byte_pin(row[\"pin\"], 1048576, git=not shared)\n        regular_metadata(row[\"metadata11\"], row[\"pin\"][\"bytes\"])\n        if shared:\n            require(row[\"byteAuthority\"] == \"GNU5_SUCCESSFUL_ORIGINAL_BYTE_LEDGER\" and\n                    row[\"firstByteAdmissionAfterActionID\"] is None,\n                    \"existing GNU bytes retain only their actual prior ledger authority\")\n        else:\n            require(row[\"byteAuthority\"] == \"FIRST_WHOLE_ADMISSION_AFTER_REPORTING_PROBE\" and\n                    row[\"firstByteAdmissionAfterActionID\"] in ACTION_IDS[:index + 1],\n                    \"new whole bytes first admitted after their actual reporting probe\")\n        identity = {k: row[k] for k in (\"physicalPath\", \"pin\", \"metadata11\", \"byteAuthority\",\n                    \"firstByteAdmissionAfterActionID\", \"sharedGNU5BytesQualifiedBeforeOwner\")}\n        if row[\"physicalPath\"] in physical_rows:\n            same(identity, physical_rows[row[\"physicalPath\"]], \"aliases share one physical byte witness\")\n        else:\n            physical_rows[row[\"physicalPath\"]] = identity\n    added = value[\"firstPhysicalAdmissionsThisAction\"]\n    require(all(path in physical_rows for path in added) and\n            [path for path in physical_rows if path in added] == added,\n            \"first physical admissions are unique reported witnesses in their original order\")\n    fresh = {path: row for path, row in physical_rows.items()\n             if not row[\"sharedGNU5BytesQualifiedBeforeOwner\"] and\n             row[\"firstByteAdmissionAfterActionID\"] == ACTION_IDS[index]}\n    require(all(path in added for path in fresh) and\n            all(physical_rows[path][\"sharedGNU5BytesQualifiedBeforeOwner\"] or path in fresh\n                for path in added), \"new physical identities preserve exact first-byte timing\")\n    require(sum(row[\"pin\"][\"bytes\"] for row in fresh.values()) == value[\"payloadBytesReadThisAction\"],\n            \"one fresh whole read per newly admitted non-shared physical header\")\n\n"
+    },
+    {
+      "name": "input_frames",
+      "bytes": 2112,
+      "sha256": "ea678acd7e99b2fb97c559a0e1357b714a342cafcc0b6a3f7ece261896428223",
+      "body": "def input_frames(value, action, parsed):\n    closed(value, (\"before\", \"after\"), \"before and after current inputs\")\n    index = action[\"index\"]\n    for phase in (\"before\", \"after\"):\n        frame = closed(value[phase],\n            (\"schema\", \"phase\", \"actionID\", \"actionIndex\", \"gnuPair\", \"controls\", \"headers\"),\n            \"current input frame\")\n        require(frame[\"schema\"] == \"pinkha-native56-osuser-current-input-check-v1\" and\n                frame[\"phase\"] == phase and frame[\"actionID\"] == action[\"actionId\"] and\n                type(frame[\"actionIndex\"]) is int and frame[\"actionIndex\"] == index,\n                \"actual frame belongs to this exact fixed action\")\n        gnu_frame(frame[\"gnuPair\"])\n        controls(frame[\"controls\"])\n        header_frame(frame[\"headers\"], phase, index)\n    before, after = value[\"before\"], value[\"after\"]\n    same(before[\"controls\"], after[\"controls\"], \"all exact control bytes and current lineages before/after\")\n    for key in (\"consumerPin\", \"qualifiedOriginalSHA256\", \"inputPinsSHA256\",\n                \"completedPairs\", \"awaitingAfter\", \"failed\", \"controlReadLimitBytes\"):\n        same(before[\"gnuPair\"][key], after[\"gnuPair\"][key], \"same aggregate-owned GNU original/pair\")\n    require(after[\"gnuPair\"][\"controlReadBytes\"] >= before[\"gnuPair\"][\"controlReadBytes\"],\n            \"same cumulative GNU reader budget never resets\")\n    hb, ha = before[\"headers\"], after[\"headers\"]\n    same(ha[\"reportedPaths\"], parsed[\"paths\"], \"actual whole original dependency rule\")\n    require(ha[\"totalUniquePhysicalHeaders\"] - hb[\"totalUniquePhysicalHeaders\"] ==\n            len(ha[\"firstPhysicalAdmissionsThisAction\"]) and\n            ha[\"totalLogicalHeaderPaths\"] - hb[\"totalLogicalHeaderPaths\"] ==\n            sum(row[\"logicalAliasFirstObservedAfterActionID\"] == action[\"actionId\"]\n                for row in ha[\"rows\"]) and\n            ha[\"totalFreshHeaderPayloadBytesRead\"] - hb[\"totalFreshHeaderPayloadBytesRead\"] ==\n            ha[\"payloadBytesReadThisAction\"],\n            \"monotonic physical/logical/whole-payload cumulative counters\")\n    return before[\"controls\"]\n\n"
+    },
+    {
+      "name": "namespaces",
+      "bytes": 355,
+      "sha256": "b6e015d1be2d1fea2e3262a7527d8318fdb09ae705ca4495bbb179ba512f1402",
+      "body": "def namespaces(value):\n    closed(value, (\"net\", \"user\", \"mnt\", \"pid\", \"ipc\", \"uts\", \"cgroup\"),\n           \"seven actual namespace identities\")\n    for pair in value.values():\n        require(type(pair) is list and len(pair) == 2, \"namespace dev/inode pair\")\n        for item in pair:\n            integer(item, 1, 2**64 - 1, \"actual namespace identity\")\n\n"
+    },
+    {
+      "name": "topology",
+      "bytes": 2714,
+      "sha256": "c206bab210d1539353bb70fcecbed16f5b07b5227a9c2839f163203592dc4514",
+      "body": "def topology(value):\n    closed(value, (\"interfaces\", \"flags\", \"ipv4RoutesRaw\", \"ipv6RoutesRaw\",\n                   \"ipv6Addresses\", \"stableTopology\"), \"complete original network observation\")\n    same(value[\"interfaces\"], [[1, \"lo\"]], \"exact one loopback device\")\n    flags = integer(value[\"flags\"], 0, 65535, \"loopback flags\")\n    require(flags & 1 and flags & 8, \"only loopback is up\")\n    for key in (\"ipv4RoutesRaw\", \"ipv6RoutesRaw\", \"ipv6Addresses\"):\n        require(type(value[key]) is str and len(value[key].encode(\"utf-8\")) <= 32768,\n                \"bounded original route/address text\")\n    v4lines = value[\"ipv4RoutesRaw\"].splitlines()\n    require(v4lines and v4lines[0].split() ==\n            [\"Iface\", \"Destination\", \"Gateway\", \"Flags\", \"RefCnt\", \"Use\",\n             \"Metric\", \"Mask\", \"MTU\", \"Window\", \"IRTT\"],\n            \"whole original IPv4 route header\")\n    stable_v4, stable_v6 = [], []\n    for line in v4lines[1:]:\n        fields = line.split()\n        require(len(fields) == 11 and fields[0] == \"lo\" and int(fields[2], 16) == 0,\n                \"no non-loopback IPv4 route or gateway\")\n        destination = ipaddress.IPv4Address(int(fields[1], 16).to_bytes(4, \"little\"))\n        mask = ipaddress.IPv4Address(int(fields[7], 16).to_bytes(4, \"little\"))\n        route = ipaddress.IPv4Network((str(destination), str(mask)), strict=False)\n        require(route.subnet_of(ipaddress.IPv4Network(\"127.0.0.0/8\")),\n                \"IPv4 routes are wholly loopback\")\n        stable_v4.append([fields[i] for i in (0, 1, 2, 3, 6, 7, 8, 9, 10)])\n    for line in value[\"ipv6RoutesRaw\"].splitlines():\n        fields = line.split()\n        require(len(fields) == 10 and fields[9] == \"lo\" and\n                int(fields[2], 16) == int(fields[3], 16) == int(fields[4], 16) == 0,\n                \"no IPv6 source-specific route or gateway\")\n        destination, prefix, route_flags = int(fields[0], 16), int(fields[1], 16), int(fields[8], 16)\n        require((destination == 1 and prefix == 128) or\n                (destination == 0 and prefix == 0 and route_flags & 0x200),\n                \"only IPv6 loopback or original unreachable sentinel\")\n        stable_v6.append([fields[i] for i in (0, 1, 2, 3, 4, 5, 8, 9)])\n    for line in value[\"ipv6Addresses\"].splitlines():\n        fields = line.split()\n        require(len(fields) == 6 and int(fields[0], 16) == 1 and\n                fields[5] == \"lo\" and int(fields[2], 16) == 128,\n                \"only IPv6 loopback address\")\n    same(value[\"stableTopology\"],\n         {\"ipv4\":sorted(stable_v4), \"ipv6\":sorted(stable_v6),\n          \"ipv6Addresses\":sorted(value[\"ipv6Addresses\"].splitlines())},\n         \"stable topology re-derived from complete original text\")\n\n"
+    },
+    {
+      "name": "child_limits",
+      "bytes": 1132,
+      "sha256": "31b3b6511d9de7562f35e29f5e691d81c2ebd02645e204ed81ac315af6dc99b5",
+      "body": "def child_limits(value):\n    closed(value, (\"cpu\", \"addressSpace\", \"descriptors\", \"fileSize\", \"core\"),\n           \"exact child resource classes\")\n    for key, limits in {\"cpu\":(4, 5), \"addressSpace\":(512 * 1048576, 512 * 1048576),\n                        \"descriptors\":(64, 64), \"fileSize\":(131072, 131072),\n                        \"core\":(0, 0)}.items():\n        row = closed(value[key], (\"before\", \"after\"), \"original resource limit transition\")\n        require(type(row[\"before\"]) is list and len(row[\"before\"]) == 2 and\n                type(row[\"after\"]) is list and len(row[\"after\"]) == 2,\n                \"actual soft/hard limit pairs\")\n        for item in row[\"before\"]:\n            integer(item, -1, 2**64 - 1, \"inherited resource limit\")\n        expected = [bound if old == -1 else min(bound, old)\n                    for old, bound in zip(row[\"before\"], limits)]\n        same(row[\"after\"], expected, \"limits are lowered exactly, never raised\")\n        require(0 <= expected[0] <= expected[1] and\n                (expected[0] > 0 or limits[0] == 0),\n                \"unchanged positive admission and zero core allowance\")\n\n"
+    },
+    {
+      "name": "driver_library",
+      "bytes": 1165,
+      "sha256": "0d188679b4c7a3197e004e47e7f16bbbc4179a61e903da889d26378abb2b1b86",
+      "body": "def driver_library(row, expected, library=False):\n    closed(row, (\"path\", \"bytes\", \"sha256\", \"identity\", \"atimeNSBeforeLoad\",\n                \"atimeNSAfterLoad\") if library else\n                (\"path\", \"bytes\", \"sha256\", \"identity\", \"atimeNSBeforeLoad\"),\n                \"actual feeder tool descriptor witness\")\n    require(row[\"path\"] == expected[\"path\"], \"exact descriptor tool path\")\n    same({\"bytes\":row[\"bytes\"], \"sha256\":row[\"sha256\"]},\n         {k:expected[\"pin\"][k] for k in (\"bytes\", \"sha256\")},\n         \"whole actual tool bytes match original current input witness\")\n    full = expected[\"metadata11\"]\n    wanted = [int(full[i]) for i in (0, 1, 2, 3, 4, 5, 6, 9, 10)]\n    same(row[\"identity\"], wanted, \"actual descriptor data identity maps to exact full11\")\n    require(type(row[\"atimeNSBeforeLoad\"]) is int and\n            row[\"atimeNSBeforeLoad\"] == int(full[8]),\n            \"actual before-load atime from the same original full11\")\n    if library:\n        require(type(row[\"atimeNSAfterLoad\"]) is int and\n                row[\"atimeNSAfterLoad\"] == int(full[8]),\n                \"exact library atime retained through load and current after audit\")\n\n"
+    },
+    {
+      "name": "mapping_checks",
+      "bytes": 8425,
+      "sha256": "e7d06745b8f0e70ed863d1ed39720e0eb4949ac08fe2397a825e458f547dec91",
+      "body": "def mapping_checks(mapping, request, original, action, current, result):\n    closed(mapping, MAPPING_KEYS, \"complete pre-exec mapping\")\n    require(mapping[\"schema\"] == \"pinkha-native56-osuser-fixed-exec-v1\" and\n            mapping[\"status\"] == \"PRE_EXEC_ONLY_REQUIRES_ORIGINAL_F9_AND_FINAL_CURRENT_INPUTS\"\n            and mapping[\"actionID\"] == action[\"actionId\"] and\n            type(mapping[\"actionIndex\"]) is int and mapping[\"actionIndex\"] == action[\"index\"],\n            \"exact original fixed-action mapping\")\n    for key in (\"packetPin\", \"policyPin\", \"feederPin\"):\n        same(mapping[key], request[key], \"same source-pinned request/mapping\")\n    same(mapping[\"requestPin\"], original[\"request\"][\"pin\"], \"actual original request byte identity\")\n    same(metadata(mapping[\"requestMetadata11\"]), original[\"request\"][\"custody\"][\"before\"],\n         \"same original request full11 through feeder and final read\")\n    same(metadata(mapping[\"feederMetadata11\"]), current[\"feeder\"][\"metadata11\"],\n         \"same installed exact feeder full11\")\n    for key, wanted in (\n        (\"originalF9Argv\", original[\"originalF9Argv\"]), (\"gccArgv\", action[\"argv\"]),\n        (\"cwd\", CWD), (\"cwdMetadata11\", current[\"cwd\"][\"metadata11\"]),\n        (\"environment\", EXPECTED_ENVIRONMENT), (\"stdinPin\", action[\"stdin\"]),\n        (\"outputOwner5\", request[\"outputOwner5\"])):\n        same(mapping[key], wanted, \"exact mapped \" + key)\n    absolute(mapping[\"observedPythonExecutable\"])\n    same(mapping[\"observedSysArgv\"], original[\"originalF9Argv\"][3:],\n         \"actual observed feeder argv joins complete original f9 argv\")\n    require(mapping[\"originalF9ArgvRequiresParentRawJoin\"] is True and\n            mapping[\"stdinIsAnonymousSealedMemory\"] is True and\n            type(mapping[\"stdinSeals\"]) is int and mapping[\"stdinSeals\"] == 15 and\n            type(mapping[\"stdinOffset\"]) is int and mapping[\"stdinOffset\"] == 0,\n            \"exact immutable anonymous stdin, fully rewound\")\n    for key in (\"pid\", \"pgid\", \"sid\"):\n        integer(mapping[key], 1, 2**31 - 1, \"actual original feeder \" + key)\n        require(mapping[key] == result[\"pid\"], \"same f9-owned leader, process group and session\")\n    integer(mapping[\"parentPID\"], 1, 2**31 - 1, \"actual feeder parent\")\n    require(mapping[\"parentPID\"] == request[\"callerPID\"] and\n            mapping[\"parentPID\"] != mapping[\"pid\"], \"exact request owner is actual feeder parent\")\n    driver_library(mapping[\"driverFromRequiredParentPin\"], current[\"driver\"])\n    driver_library(mapping[\"policyLibrary\"], current[\"library\"], library=True)\n    same(metadata(mapping[\"driverFull11BeforeExec\"]), current[\"driver\"][\"metadata11\"],\n         \"whole original driver full11 immediately before exec\")\n    namespaces(mapping[\"beforeNamespaces\"])\n    namespaces(mapping[\"afterNamespaces\"])\n    same(mapping[\"beforeNamespaces\"], request[\"callerNamespaces\"], \"actual caller namespace inheritance\")\n    require(mapping[\"onlyNetworkNamespaceChanged\"] is True and\n            mapping[\"afterNamespaces\"][\"net\"] != mapping[\"beforeNamespaces\"][\"net\"] and\n            all(mapping[\"afterNamespaces\"][name] == mapping[\"beforeNamespaces\"][name]\n                for name in mapping[\"beforeNamespaces\"] if name != \"net\"),\n            \"only the one owned child's network namespace changes\")\n    inherited = closed(mapping[\"inheritedDescriptors\"],\n        (\"observedDescriptorCount\", \"closedAboveStderr\", \"remaining\",\n         \"noInheritedNetworkOrNamespaceDescriptors\"), \"actual inherited descriptors\")\n    integer(inherited[\"observedDescriptorCount\"], 3, 64, \"observed descriptor count\")\n    integer(inherited[\"closedAboveStderr\"], 0, 61, \"closed inherited extra descriptors\")\n    require(inherited[\"closedAboveStderr\"] == inherited[\"observedDescriptorCount\"] - 3 and\n            inherited[\"noInheritedNetworkOrNamespaceDescriptors\"] is True and\n            type(inherited[\"remaining\"]) is list and len(inherited[\"remaining\"]) == 3,\n            \"only three original standard descriptors remain\")\n    for fd, row in enumerate(inherited[\"remaining\"]):\n        closed(row, (\"fd\", \"mode\", \"target\"), \"actual inherited standard descriptor\")\n        require(type(row[\"fd\"]) is int and row[\"fd\"] == fd, \"exact stdio order\")\n        integer(row[\"mode\"], 0, 65535, \"actual stdio mode\")\n        if fd == 0:\n            require(row[\"mode\"] & 0o170000 == 0o020000 and row[\"target\"] == \"/dev/null\",\n                    \"original f9 stdin before sealed-memory replacement\")\n        else:\n            require(row[\"target\"] == original[\"log\"][\"custody\"][\"path\"] and\n                    row[\"mode\"] == int(original[\"log\"][\"custody\"][\"before\"][2]),\n                    \"stdout and stderr map to this exact original combined log\")\n    for key in (\"networkBeforeControls\", \"networkAfterControls\"):\n        topology(mapping[key])\n    for key in (\"interfaces\", \"flags\", \"stableTopology\"):\n        same(mapping[\"networkBeforeControls\"][key], mapping[\"networkAfterControls\"][key],\n             \"unchanged constrained topology through actual policy controls\")\n    caps = mapping[\"capabilityNumbersDropped\"]\n    require(type(caps) is list and 1 <= len(caps) <= 64,\n            \"complete bounded supported capability enumeration\")\n    same(caps, list(range(len(caps))), \"contiguous actual supported capabilities all dropped\")\n    require(type(mapping[\"securebits\"]) is int and mapping[\"securebits\"] == 239,\n            \"irreversible original securebits policy\")\n    status = closed(mapping[\"restrictedStatus\"],\n        (\"CapInh\", \"CapPrm\", \"CapEff\", \"CapBnd\", \"CapAmb\", \"NoNewPrivs\", \"Seccomp\",\n         \"Seccomp_filters\"), \"actual restricted process status\")\n    for key in (\"CapInh\", \"CapPrm\", \"CapEff\", \"CapBnd\", \"CapAmb\"):\n        require(type(status[key]) is str and 0 < len(status[key]) <= 64 and\n                all(c in \"0123456789abcdefABCDEF\" for c in status[key]) and\n                int(status[key], 16) == 0, \"all actual capability sets remain zero\")\n    require(status[\"NoNewPrivs\"] == \"1\" and status[\"Seccomp\"] == \"2\" and\n            status[\"Seccomp_filters\"] == str(request[\"callerSeccompFilters\"] + 1),\n            \"one genuinely armed inherited filter and no privilege gain\")\n    same(mapping[\"positiveLoopbackControls\"],\n         [{\"family\":2, \"tcpRoundTrip\":True, \"udpReceived\":True},\n          {\"family\":10, \"tcpRoundTrip\":True, \"udpReceived\":True}],\n         \"actual IPv4 and IPv6 loopback transport controls\")\n    negative_names = [\n        (\"non-loopback-tcp-2\", 101), (\"non-loopback-udp-2\", 101),\n        (\"non-loopback-tcp-10\", 101), (\"non-loopback-udp-10\", 101),\n        (\"socket-unix\", 1), (\"socket-packet\", 1), (\"socket-vsock\", 1),\n        (\"socket-raw-ipv4\", 1), (\"socketpair-invalid-result-pointer\", 1),\n        (\"setns-invalid-fd\", 1), (\"unshare-zero\", 1),\n        (\"clone3-invalid-arguments\", 38), (\"io_uring_setup-invalid-arguments\", 1),\n        (\"pidfd_getfd-invalid-arguments\", 1)]\n    same(mapping[\"negativeControls\"],\n         [{\"control\":name, \"errno\":number, \"passed\":True} for name, number in negative_names],\n         \"all fourteen exact original negative controls\")\n    require(type(mapping[\"syscallRuleCount\"]) is int and mapping[\"syscallRuleCount\"] == 109 and\n            mapping[\"syscallRulesSHA256\"] ==\n            \"fd40bf0af597b39519f87243ca03767475e873e608354bb8058bd67a65c8b4a3\",\n            \"whole fixed syscall-rule identity\")\n    same(mapping[\"deniedSyscalls\"], DENIED_SYSCALLS, \"unchanged syscall deny vector\")\n    same(mapping[\"namespaceCloneBitsDenied\"],\n         [128, 131072, 33554432, 67108864, 134217728, 268435456, 536870912, 1073741824],\n         \"unchanged namespace clone restrictions\")\n    require(mapping[\"samePIDFdExec\"] is True and\n            type(mapping[\"additionalChildrenCreatedByFeeder\"]) is int and\n            mapping[\"additionalChildrenCreatedByFeeder\"] == 0 and\n            type(mapping[\"combinedOriginalLogLimitBytes\"]) is int and\n            mapping[\"combinedOriginalLogLimitBytes\"] == 131072 and\n            type(mapping[\"execCountAtReceipt\"]) is int and mapping[\"execCountAtReceipt\"] == 0 and\n            mapping[\"runtimeAcceptance\"] is False and\n            mapping[\"generatedCOrHeaderAcceptance\"] is False,\n            \"pre-exec-only mapping retains its exact limited authority\")\n    require(finite(mapping[\"setupSecondsBeforeReceipt\"], \"actual feeder setup duration\") <= 5,\n            \"original five-second setup deadline\")\n    child_limits(mapping[\"childLimits\"])\n\n"
+    },
+    {
+      "name": "qualify_owned_original",
+      "bytes": 9330,
+      "sha256": "74ab2c491711282262a21be03cb47a26128048addf19393cefc6f8c65d36f679",
+      "body": "def qualify_owned_original(action, original):\n    \"\"\"Join one real owned observation; no process, filesystem or live PID access.\"\"\"\n    require(type(action) is dict and type(action.get(\"index\")) is int and\n            0 <= action[\"index\"] < 7, \"one exact action index\")\n    index = action[\"index\"]\n    require(hashlib.sha256(canonical(action)).hexdigest() == ACTION_SHA256[index] and\n            action[\"actionId\"] == ACTION_IDS[index], \"whole immutable action declaration\")\n    same(pin(action[\"stdinUTF8\"].encode(\"utf-8\")), action[\"stdin\"], \"entire fixed public stdin\")\n    closed(original, (\"schema\", \"actionID\", \"argv\", \"cwd\", \"packetPin\", \"feederPin\", \"f9Pin\",\n        \"originalF9Argv\", \"request\", \"started\", \"result\", \"mapping\", \"log\",\n        \"inputChecks\", \"runtimeAuthority\"), \"complete original owner envelope\")\n    require(original[\"schema\"] == \"pinkha-native56-osuser-owned-original-v1\" and\n            original[\"actionID\"] == action[\"actionId\"] and original[\"cwd\"] == CWD and\n            original[\"runtimeAuthority\"] is False, \"exact observation with no runtime authority\")\n    same(original[\"argv\"], action[\"argv\"], \"separate exact GCC action vector\")\n    for field, source in ((\"packetPin\", \"packet\"), (\"feederPin\", \"feeder\"), (\"f9Pin\", \"f9\")):\n        same(original[field], PINS[source], \"whole source-pinned original declaration\")\n    folder = OUTPUT + \"/osuser-observation-%d\" % index\n    names = {\"request\":OUTPUT + \"/osuser-request-%d.json\" % index,\n             \"mapping\":OUTPUT + \"/osuser-exec-%d.json\" % index,\n             \"started\":folder + \"/started.json\", \"result\":folder + \"/result.json\",\n             \"log\":folder + \"/original.log\"}\n    decoded = {}\n    file_ids = []\n    for key, path in names.items():\n        decoded[key] = original_body(original[key], path, 131072 if key == \"log\" else 32768,\n                                     parse=key != \"log\")\n        file_ids.append(tuple(original[key][\"custody\"][\"before\"][:2]))\n    require(len(set(file_ids)) == 5, \"five distinct single-link original artifacts\")\n    request, started, result, mapping = (decoded[k] for k in (\"request\", \"started\", \"result\", \"mapping\"))\n    rp = original[\"request\"][\"pin\"]\n    argv = [\"/usr/bin/python3\", \"-I\", \"-B\", FEEDER, \"--action\", action[\"actionId\"],\n            \"--request-bytes\", str(rp[\"bytes\"]), \"--request-sha256\", rp[\"sha256\"],\n            \"--request-git\", rp[\"gitBlob\"]]\n    same(original[\"originalF9Argv\"], argv, \"exact full original digest-bearing f9 invocation\")\n    closed(request, (\"schema\", \"actionID\", \"packetPin\", \"feederPin\", \"policyPin\",\n        \"f9ArgvPrefix\", \"gccArgv\", \"stdinPin\", \"cwd\", \"cwdMetadata11\", \"environment\",\n        \"driver\", \"library\", \"outputOwner5\", \"callerPID\", \"callerNamespaces\",\n        \"callerSeccompFilters\"), \"exact original fixed-exec request\")\n    require(request[\"schema\"] == \"pinkha-native56-osuser-fixed-exec-request-v1\" and\n            request[\"actionID\"] == action[\"actionId\"] and request[\"cwd\"] == CWD,\n            \"actual retained request belongs to this action\")\n    for key, wanted in ((\"packetPin\", PINS[\"packet\"]), (\"feederPin\", PINS[\"feeder\"]),\n                        (\"policyPin\", PINS[\"policy\"]), (\"f9ArgvPrefix\", argv[:6]),\n                        (\"gccArgv\", action[\"argv\"]), (\"stdinPin\", action[\"stdin\"]),\n                        (\"environment\", EXPECTED_ENVIRONMENT)):\n        same(request[key], wanted, \"complete exact request \" + key)\n    integer(request[\"callerPID\"], 1, 2**31 - 1, \"actual requesting parent\")\n    integer(request[\"callerSeccompFilters\"], 0, 64, \"actual inherited filter count\")\n    namespaces(request[\"callerNamespaces\"])\n    owner = request[\"outputOwner5\"]\n    require(type(owner) is list and len(owner) == 5 and\n            all(type(v) is str and v.isascii() and v.isdecimal() and\n                str(int(v)) == v and len(v) <= 30 for v in owner),\n            \"actual canonical five-field output owner\")\n    require(int(owner[0]) > 0 and int(owner[1]) > 0 and owner[2:] == [\"16832\", \"0\", \"0\"] and\n            all(original[key][\"custody\"][\"before\"][0] == owner[0] for key in names),\n            \"all original files belong to the actual private output device\")\n    closed(started, (\"pid\", \"argv\", \"cwd\", \"at\"), \"entire original f9 start envelope\")\n    closed(result, (\"argv\", \"cwd\", \"exitCode\", \"stopReason\", \"processGroupAbsent\",\n        \"forcedCleanup\", \"signals\", \"cleanupErrors\", \"unreapedLeaderDuringGroupCleanup\",\n        \"pid\", \"pgid\", \"absenceObservedAtSeconds\", \"seconds\", \"logSHA256\"),\n        \"entire normal original f9 result\")\n    for row in (started, result):\n        same(row[\"argv\"], argv, \"complete original f9 argv\")\n        require(row[\"cwd\"] == CWD, \"original cwd\")\n        integer(row[\"pid\"], 1, 2**31 - 1, \"original child identity\")\n    integer(result[\"pgid\"], 1, 2**31 - 1, \"original owned process group\")\n    require(started[\"pid\"] == result[\"pid\"] == result[\"pgid\"] and\n            type(result[\"exitCode\"]) is int and result[\"exitCode\"] == 0 and\n            result[\"stopReason\"] is None and result[\"processGroupAbsent\"] is True and\n            result[\"forcedCleanup\"] is False and result[\"signals\"] == [] and\n            result[\"cleanupErrors\"] == [] and result[\"unreapedLeaderDuringGroupCleanup\"] is True,\n            \"one actual normally reaped child and positively absent group with no cleanup failure\")\n    require(finite(started[\"at\"], \"original wall-clock start\") > 0 and\n            finite(result[\"absenceObservedAtSeconds\"], \"original absence observation\") <=\n            finite(result[\"seconds\"], \"original full f9 lifetime\"),\n            \"original timing fields retained without invented start ticks\")\n    require(result[\"logSHA256\"] == original[\"log\"][\"pin\"][\"sha256\"],\n            \"original f9 digest joins complete original combined output\")\n    parsed = parse_dependency_log(decoded[\"log\"], action)\n    current = input_frames(original[\"inputChecks\"], action, parsed)\n    same(metadata(request[\"cwdMetadata11\"]), current[\"cwd\"][\"metadata11\"],\n         \"same actual before/current CWD\")\n    for key in (\"driver\", \"library\"):\n        row = closed(request[key], (\"path\", \"bytes\", \"sha256\", \"metadata11\"), \"requested tool\")\n        same(row, {\"path\":current[key][\"path\"], \"bytes\":current[key][\"pin\"][\"bytes\"],\n                   \"sha256\":current[key][\"pin\"][\"sha256\"],\n                   \"metadata11\":current[key][\"metadata11\"]},\n             \"actual request binds the complete currently admitted tool\")\n    mapping_checks(mapping, request, original, action, current, result)\n    frames = original[\"inputChecks\"]\n    report = {\n        \"schema\":\"pinkha-native56-osuser-owned-original-qualification-v1\",\n        \"status\":\"QUALIFIED_OWNED_DEPENDENCY_OBSERVATION_ONLY\",\n        \"actionID\":action[\"actionId\"], \"actionIndex\":index,\n        \"actionCanonicalSHA256\":ACTION_SHA256[index],\n        \"sourcePins\":PINS,\n        \"originals\":{key:{\"pin\":original[key][\"pin\"], \"custody\":original[key][\"custody\"]}\n                     for key in names},\n        \"originalF9Argv\":argv, \"gccArgv\":action[\"argv\"], \"cwd\":CWD,\n        \"originalStarted\":started, \"originalResult\":result,\n        \"samePIDPreExecMappingJoined\":True, \"kernelExecTrace\":False,\n        \"executionInterpretation\":\"Normal zero-exit f9 plus the exact feeder's sole successful fd-exec path and matching dependency output substantiate this observation. The mapping itself was written before exec and is not a kernel exec trace.\",\n        \"currentInputFramePins\":{phase:pin(canonical(frames[phase])) for phase in (\"before\", \"after\")},\n        \"currentControls\":current,\n        \"gnuPairBefore\":frames[\"before\"][\"gnuPair\"],\n        \"gnuPairAfter\":frames[\"after\"][\"gnuPair\"],\n        \"dependencyRule\":parsed,\n        \"headerWitnessSummary\":{\n            \"reportedLogicalHeaders\":len(parsed[\"paths\"]),\n            \"totalLogicalHeaderPaths\":frames[\"after\"][\"headers\"][\"totalLogicalHeaderPaths\"],\n            \"totalUniquePhysicalHeaders\":frames[\"after\"][\"headers\"][\"totalUniquePhysicalHeaders\"],\n            \"payloadBytesReadThisAction\":frames[\"after\"][\"headers\"][\"payloadBytesReadThisAction\"],\n            \"totalFreshHeaderPayloadBytesRead\":frames[\"after\"][\"headers\"][\"totalFreshHeaderPayloadBytesRead\"],\n            \"freshHeaderReadLimitBytes\":16777216,\n            \"newHeadersFirstWholeReadOnlyAfterReportingProbe\":True,\n            \"retroactiveConsumedByteClaim\":False},\n        \"actualPolicyControls\":{\"positive\":2, \"negative\":14, \"syscallRules\":109,\n            \"onlyNetworkNamespaceChanged\":True, \"capabilitySetsZero\":True,\n            \"childLimits\":mapping[\"childLimits\"]},\n        \"timeBoundary\":\"The unchanged original f9 run receives timeout=5 and the feeder has its original five-second setup timer. Original normal absence/reap timing is retained; no invented seconds<=5 replacement is used.\",\n        \"remainingAuthority\":{\n            \"sameConcreteAggregateAndSuccessfulGNU5OriginalRequired\":True,\n            \"oneAggregatePairMustStillClose\":True,\n            \"allSevenFinalOriginalAndInputAuditsRequired\":True,\n            \"generatedCOrHeaderBodyAcceptance\":False,\n            \"compilerOrTestAcceptance\":False,\n            \"native56Events\":0, \"runtimeAuthority\":False}}\n    raw = canonical(report)\n    require(len(raw) <= 1048576, \"whole plain qualification fits the original separate lane\")\n    return json.loads(raw.decode(\"ascii\"))\n"
+    }
+  ],
+  "truthBoundary": [
+    "Source definition does not imply an actual original observation exists.",
+    "Pre-exec mapping joins unchanged f9 source, actual normal original result and dependency log; no kernel exec trace is fabricated.",
+    "Every new header byte first read after its probe retains false retroactiveConsumedByteClaim.",
+    "One successful GNU consumer, original qualification and input hashes must be supplied by the aggregate; this pure function does not instantiate, query or reset it.",
+    "All seven originals/inputs and aggregate after-pair still require final audits.",
+    "No generated-C body, compiler, test, Native56, FilesV2 or release acceptance."
+  ]
+}

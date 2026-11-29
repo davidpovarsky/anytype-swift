@@ -1,0 +1,255 @@
+{
+  "schema": "pinkha-native56-osuser-fixed-stdin-adapter-contract-v1",
+  "status": "FEEDER_SOURCE_FROZEN_ADAPTER_RESOURCE_WIRING_PENDING_NOT_PARSED_NOT_RUN",
+  "source": {
+    "gitBlob": "71326fa243acd53e4dd8da0581ccc97291874156",
+    "bytes": 120867,
+    "sha256": "d900323c1a914c3a26c661f225e66b8f1b3febfbbeb96698a0243209f62dfa00"
+  },
+  "derivation": {
+    "gitBlob": "142f32ccd1b8203845da6e5de757b076e89dd99a",
+    "bytes": 16924,
+    "sha256": "0bb19c28831da0c3ee0dd5dfd0d93eb42d011c4a499888bbb2201f57bb0373b7"
+  },
+  "dependencies": {
+    "packet": {
+      "gitBlob": "ef82f7002839ca84a3e958e465fb3037b477e702",
+      "bytes": 37630,
+      "sha256": "78c07f0b298d47396016087a48c14299f90d62171bdea36d55e0ac76457be6a5"
+    },
+    "policy": {
+      "gitBlob": "f85bdf2f1166488a48a21e61bf50193a51ee87fe",
+      "bytes": 36759,
+      "sha256": "771781166fa9a4be787043f5452f0fdb76db373211e6eb521c76fefb28bf590a"
+    },
+    "f9": {
+      "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+      "bytes": 9527,
+      "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+    },
+    "collector": {
+      "gitBlob": "6e56d8a4824b84cb8947411c0e11b9009b629ee2",
+      "bytes": 10378,
+      "sha256": "6d36bc2e8b917adcfbc3dde8e6f33767b2eec3670fd14206e3d66969000a8cfe"
+    },
+    "resourceDonor": {
+      "gitBlob": "3717aad6bcafe9331c93e00b7a8a3c7f9529ebb8",
+      "bytes": 42440,
+      "sha256": "662aa3f87832b1241b7757052de7c586da273fc99e0071e93c5d40bdeee34966"
+    }
+  },
+  "scope": "Exactly seven dependency-preprocessor actions already frozen by Root. This component launches no child. The separately owned original f9 call launches Python; this source supplies fixed sealed stdin and executes the qualified GCC descriptor in that same PID.",
+  "paths": {
+    "output": "/mnt/development/projects/evidence/pinkha-w1-structural-native56-20261129-runtime1",
+    "feeder": "/mnt/development/projects/evidence/pinkha-w1-structural-native56-20261129-preparation1/native56_osuser_feeder.py",
+    "cwd": "/mnt/development/toolchains/go1.27.4/go/src/os/user",
+    "driver": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "policyLibrary": "/usr/lib/aarch64-linux-gnu/libseccomp.so.2.5.5",
+    "requests": [
+      "osuser-request-0.json",
+      "osuser-request-1.json",
+      "osuser-request-2.json",
+      "osuser-request-3.json",
+      "osuser-request-4.json",
+      "osuser-request-5.json",
+      "osuser-request-6.json"
+    ],
+    "mappings": [
+      "osuser-exec-0.json",
+      "osuser-exec-1.json",
+      "osuser-exec-2.json",
+      "osuser-exec-3.json",
+      "osuser-exec-4.json",
+      "osuser-exec-5.json",
+      "osuser-exec-6.json"
+    ],
+    "originalF9Folders": [
+      "osuser-observation-0",
+      "osuser-observation-1",
+      "osuser-observation-2",
+      "osuser-observation-3",
+      "osuser-observation-4",
+      "osuser-observation-5",
+      "osuser-observation-6"
+    ]
+  },
+  "commandInterface": {
+    "actualF9Argv": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "<exact feeder path>",
+      "--action",
+      "<exact actionID>",
+      "--request-bytes",
+      "<canonical request raw byte count>",
+      "--request-sha256",
+      "<exact request SHA256>",
+      "--request-git",
+      "<exact request Git blob>"
+    ],
+    "actionArgv": "The exact argv vector of the selected action in ef82; never substituted into original started/result.",
+    "interpreterSpelling": "observedPythonExecutable and observedSysArgv are retained separately. Original f9 argv is qualified from the actual parent raw records; sys.executable spelling is not used to rewrite it.",
+    "adapterCallback": "observe_dependency(actionID, argv, stdin_raw, output_limit, timeout)",
+    "actorSeparation": "f9 owns one Python/GCC leader and any GNU descendants; feeder performs no fork, spawn, subprocess call or shell invocation."
+  },
+  "request": {
+    "schema": "pinkha-native56-osuser-fixed-exec-request-v1",
+    "exactKeys": [
+      "schema",
+      "actionID",
+      "packetPin",
+      "feederPin",
+      "policyPin",
+      "f9ArgvPrefix",
+      "gccArgv",
+      "stdinPin",
+      "cwd",
+      "cwdMetadata11",
+      "environment",
+      "driver",
+      "library",
+      "outputOwner5",
+      "callerPID",
+      "callerNamespaces",
+      "callerSeccompFilters"
+    ],
+    "fixedPins": "packetPin/policyPin/feederPin are canonical three-field whole source pins. The feeder's own bytes are read back from its exact installed private path.",
+    "f9ArgvPrefix": "Six exact fixed prefix tokens through actionID; excludes this request's own digest arguments, avoiding a self-hash cycle.",
+    "driverAndLibraryRows": "Exactly {path, bytes, sha256, metadata11}, supplied only from the actual current owner admission, then freshly whole-read by the feeder.",
+    "cwdMetadata11": "Actual canonical 11 decimal strings. Named physical cwd descriptor and process '.' must match before setup and after receipt creation.",
+    "currentOwnerFields": "outputOwner5 is five canonical actual strings; callerPID and callerSeccompFilters are actual integers; callerNamespaces must equal the inherited child namespace observations.",
+    "encoding": "Owner encodes once as bounded canonical UTF-8 JSON and retains the exact bytes before deriving the original f9 digest-bearing argv.",
+    "maxBytes": 32768,
+    "physicalFile": "Root-owned mode0600, one hardlink, NOFOLLOW/NOATIME whole source bytes and before/open/after/named full11; exclusive write in the actual owned output."
+  },
+  "mappingReceipt": {
+    "schema": "pinkha-native56-osuser-fixed-exec-v1",
+    "status": "PRE_EXEC_ONLY_REQUIRES_ORIGINAL_F9_AND_FINAL_CURRENT_INPUTS",
+    "exactKeys": [
+      "schema",
+      "status",
+      "actionID",
+      "actionIndex",
+      "packetPin",
+      "policyPin",
+      "feederPin",
+      "requestPin",
+      "requestMetadata11",
+      "feederMetadata11",
+      "originalF9Argv",
+      "gccArgv",
+      "observedPythonExecutable",
+      "observedSysArgv",
+      "originalF9ArgvRequiresParentRawJoin",
+      "cwd",
+      "cwdMetadata11",
+      "environment",
+      "stdinPin",
+      "stdinSeals",
+      "stdinOffset",
+      "stdinIsAnonymousSealedMemory",
+      "pid",
+      "parentPID",
+      "pgid",
+      "sid",
+      "driverFromRequiredParentPin",
+      "driverFull11BeforeExec",
+      "policyLibrary",
+      "outputOwner5",
+      "beforeNamespaces",
+      "afterNamespaces",
+      "onlyNetworkNamespaceChanged",
+      "inheritedDescriptors",
+      "networkBeforeControls",
+      "networkAfterControls",
+      "capabilityNumbersDropped",
+      "securebits",
+      "restrictedStatus",
+      "positiveLoopbackControls",
+      "negativeControls",
+      "syscallRuleCount",
+      "syscallRulesSHA256",
+      "deniedSyscalls",
+      "namespaceCloneBitsDenied",
+      "samePIDFdExec",
+      "additionalChildrenCreatedByFeeder",
+      "setupSecondsBeforeReceipt",
+      "childLimits",
+      "combinedOriginalLogLimitBytes",
+      "execCountAtReceipt",
+      "runtimeAcceptance",
+      "generatedCOrHeaderAcceptance"
+    ],
+    "proofLimits": "Created exclusively immediately before fd exec. It says execCountAtReceipt=0 and runtimeAcceptance=false. Normal original f9 result plus exact dependency log and current inputs are required independently.",
+    "stdin": "Exact packet public preamble is written to a sealed anonymous memfd, whole-read back, all four immutable seals checked, then duplicated to fd0 at offset0. No disk source or generated C file is fabricated.",
+    "policy": "Complete f85 policy source is embedded verbatim; its original 109 rules, 2 positive and 14 negative cases, exact seccomp library, capability drop and namespace constraints remain exact.",
+    "originalDescriptors": "Actual inherited stdin/devnull and shared stdout/stderr original.log descriptors are retained before the sole fd0 replacement.",
+    "noInventedProcessFields": "No startTicks are invented for the original f9 API, which does not provide them.",
+    "maxBytes": 32768
+  },
+  "adapterReturnedShape": {
+    "status": "EXACT_REQUIRED_INTERFACE_FOR_NEXT_CONCRETE_ADAPTER_NOT_YET_AN_EXECUTED_RESULT",
+    "exactKeys": [
+      "schema",
+      "actionID",
+      "argv",
+      "cwd",
+      "packetPin",
+      "feederPin",
+      "f9Pin",
+      "originalF9Argv",
+      "request",
+      "started",
+      "result",
+      "mapping",
+      "log",
+      "inputChecks",
+      "runtimeAuthority"
+    ],
+    "schema": "pinkha-native56-osuser-owned-original-v1",
+    "argv": "Exact GCC action argv for Root collector; originalF9Argv remains the full actual Python/feeder vector.",
+    "originalBodies": "request, started, result, mapping and log each contain exactly {raw, pin, custody}. raw is the complete bytes; pin contains exactly {gitBlob, bytes, sha256}; custody keeps separate actual path/full11 metadata.",
+    "inputChecks": "Exactly {before, after}; complete current-input observations from the separately frozen physical owner, never a callback that merely asserts acceptance.",
+    "runtimeAuthority": false,
+    "qualification": "Root's separate source-pinned final qualifier must join all exact fields to original parent raw envelopes, same PID/PGID mapping, normal original result, stream pins, current source/tool/GNU observations, and the final physical owner. The pure collector's parse result alone is insufficient."
+  },
+  "bounds": {
+    "actions": 7,
+    "totalStdinBytes": 12122,
+    "maxStdinBytes": 4096,
+    "wallSecondsPerAction": 5,
+    "combinedOriginalLogBytesPerAction": 131072,
+    "combinedOriginalLogBytesAllActions": 917504,
+    "requestBytes": 32768,
+    "mappingBytes": 32768,
+    "sourceBytes": 120867,
+    "childCPU": [
+      4,
+      5
+    ],
+    "childAddressSpaceBytes": 536870912,
+    "childDescriptors": 64,
+    "childFileSizeBytes": 131072,
+    "childCoreBytes": 0,
+    "childLimitsOnlyLowerInherited": true,
+    "originalGlobalBudgetsUnchanged": {
+      "rootFloorBytes": 2147483648,
+      "rootReserveBytes": 33554432,
+      "developmentFloorBytes": 536870912,
+      "ownedOutputBytes": 671088640,
+      "cacheGrowthBytes": 536870912,
+      "mainSeconds": 900,
+      "finalSeconds": 90,
+      "outerSeconds": 1050
+    },
+    "resourceExtension": "Seven explicit metadata directories and their exact request/mapping/f9 receipt names use a distinct finite counter within original global caps. Four native command/event rows remain unchanged. Resource successor and complete inverse must be frozen separately before any owner execution."
+  },
+  "remainingAcceptance": [
+    "Actual successful GNU5 original job and complete paired consumer668dd current-input qualification are absent.",
+    "Native117/Swift23/T2 Root release, exact full model/current source/tool acquisition and original capacity admission remain required.",
+    "Full physical native56 owner, concrete os/user adapter/resource extension and final generated C/header auditor are not claimed complete by this feeder.",
+    "No Python parse/import, GCC/Go/native/test execution or current capability adoption has occurred.",
+    "The original metadata-only records and prior failed transport/preparation jobs retain their exact statuses."
+  ]
+}

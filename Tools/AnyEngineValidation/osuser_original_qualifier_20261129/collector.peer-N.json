@@ -1,0 +1,536 @@
+{
+  "schema": "pinkha-n-independent-osuser-pure-dependency-helper-peer-v1",
+  "status": "SOURCE_CLEAR_IN_FINITE_PURE_HELPER_SCOPE",
+  "reviewer": "N /root/network_files",
+  "exactInputs": {
+    "helper": {
+      "gitBlob": "6e56d8a4824b84cb8947411c0e11b9009b629ee2",
+      "bytes": 10378,
+      "sha256": "6d36bc2e8b917adcfbc3dde8e6f33767b2eec3670fd14206e3d66969000a8cfe"
+    },
+    "packet": {
+      "gitBlob": "ef82f7002839ca84a3e958e465fb3037b477e702",
+      "bytes": 37630,
+      "sha256": "78c07f0b298d47396016087a48c14299f90d62171bdea36d55e0ac76457be6a5"
+    },
+    "originalGoSourceBodies": [
+      {
+        "path": "/mnt/development/toolchains/go1.27.4/go/src/os/user/cgo_lookup_cgo.go",
+        "gitBlob": "4f78dcad23dbd9ff547a1e759a34c771e8a1b59b",
+        "bytes": 3526,
+        "sha256": "9ed2800b5271dcaa260b4d335dc0b65c45c3ac7a3dc359ce69126f660a19035f"
+      },
+      {
+        "path": "/mnt/development/toolchains/go1.27.4/go/src/os/user/getgrouplist_unix.go",
+        "gitBlob": "9b033b89815e31f9226a6715b6a75efbcd7c175f",
+        "bytes": 601,
+        "sha256": "c3270991ecea12944ee46ce9633f7df85b7181dcd1e0bf1a7f2213c877e8f674"
+      }
+    ]
+  },
+  "scope": {
+    "wholePacketAndSourcePreambleValidation": true,
+    "singleDependencyRuleParser": true,
+    "sevenFixedAdapterCalls": true,
+    "sourceEdits": false,
+    "pythonParseOrExecution": false,
+    "hostCalls": false,
+    "gnuExecution": false,
+    "actualF9Qualification": false,
+    "currentPhysicalInputQualification": false,
+    "compilerOrTestAcceptance": false
+  },
+  "finding": null,
+  "method": [
+    "Fetched and independently joined complete UTF-8 bytes, byte counts, SHA256 and Git blob IDs for the helper, fixed packet and the two original os/user Go files.",
+    "Read every helper function and the complete fixed packet. No imports or execution of those Python sources occurred.",
+    "Independently reconstructed both source comment byte ranges, literal/cleaned bytes and exact directive blanking from the full original Go bodies using pure V8 string/byte operations.",
+    "Independently reconstructed all seven declared stdin bodies and all seven argv arrays; complete body hashes and aggregate counts match the packet."
+  ],
+  "completeHelperFunctions": [
+    {
+      "name": "require",
+      "bytes": 115,
+      "sha256": "e05c24ab26183f189f76dc6051eada53f8e73fea5fd66401838270bbd7a6f30a"
+    },
+    {
+      "name": "pin",
+      "bytes": 250,
+      "sha256": "aeab9b7168f05a3231b945e02ea9cb7840448ee4cb00788f8aea10ef3b44be2f"
+    },
+    {
+      "name": "unique",
+      "bytes": 168,
+      "sha256": "db93df101534deaf62375ea8680f56f2ab0fa165295a726c1da6635c40c89a17"
+    },
+    {
+      "name": "nonfinite",
+      "bytes": 105,
+      "sha256": "cc620532d7da5459718e6af51d1c12b78f3d353177f22bcc6f2f5833102fe17e"
+    },
+    {
+      "name": "load_packet",
+      "bytes": 1732,
+      "sha256": "de962b27d5eb56ef3e7684a209204108f384042888a6e269019ccf9474a0b1be"
+    },
+    {
+      "name": "qualify_source_bodies",
+      "bytes": 2216,
+      "sha256": "64314f20bddc19e43fd6f6960238bc32529768434d85c3cef8689a820821a6ca"
+    },
+    {
+      "name": "parse_dependency_log",
+      "bytes": 3072,
+      "sha256": "fd5bf4edd9aca6ad805945114caaf86fb8450885990f94f33ffa3c97bb065fd4"
+    },
+    {
+      "name": "observe_seven",
+      "bytes": 1565,
+      "sha256": "24bfc168102c79b3d54c19e2323fd943a46af04239fac402c2876a161c48997f"
+    }
+  ],
+  "packetValidation": {
+    "wholePinBeforeDecode": true,
+    "strictUTF8": true,
+    "duplicateJSONKeysRefused": true,
+    "nonfiniteJSONConstantsRefused": true,
+    "fixedSchema": "pinkha-native56-osuser-seven-dependency-actions-v1",
+    "fixedStatus": "SOURCE_ONLY_NOT_EXECUTED",
+    "contexts": [
+      "sdk-object34",
+      "any-migrationnative3"
+    ],
+    "fixedActions": 7,
+    "uniqueActionIDs": true,
+    "defaultCFlags": [
+      "-O2",
+      "-g"
+    ],
+    "cgoFlags": {
+      "CgoCFLAGS": [
+        "-fno-stack-protector"
+      ],
+      "CgoCPPFLAGS": [],
+      "CgoCXXFLAGS": [],
+      "CgoFFLAGS": [],
+      "CgoLDFLAGS": [],
+      "CgoPkgConfig": []
+    },
+    "wholePacketClosure": "The complete exact packet pin is required before parsing or traversing action data. The semantic field checks supplement that fixed-byte closure; this is not a general schema accepting arbitrary replacement packets.",
+    "sourceQualificationEntry": "qualify_source_bodies independently requires the exact two-key source dictionary and whole pinned original bytes. observe_seven does not itself invoke this entry, so the concrete caller must join it and independently qualify current source lifetime."
+  },
+  "sourcePreambleJoins": [
+    {
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/os/user/cgo_lookup_cgo.go",
+      "source": {
+        "gitBlob": "4f78dcad23dbd9ff547a1e759a34c771e8a1b59b",
+        "bytes": 3526,
+        "sha256": "9ed2800b5271dcaa260b4d335dc0b65c45c3ac7a3dc359ce69126f660a19035f"
+      },
+      "commentByteRange": [
+        259,
+        1534
+      ],
+      "comment": {
+        "gitBlob": "002fc5665d6ab822c6f5f47abdb23775215e50d2",
+        "bytes": 1275,
+        "sha256": "af8a7351ff900711955f92767a6ea9c4f48b3358ca89d86f037b613ef35102e8"
+      },
+      "cleaned": {
+        "gitBlob": "533e99fea5e5a8185457fe29b489540d00240888",
+        "bytes": 1195,
+        "sha256": "64c7f30ec0ee163719de114d57e0e4bc21be039e288d6cfc922a63671d42445c"
+      },
+      "directiveLinesBlanked": [
+        {
+          "line": 1,
+          "original": "#cgo solaris CFLAGS: -D_POSIX_PTHREAD_SEMANTICS"
+        },
+        {
+          "line": 2,
+          "original": "#cgo CFLAGS: -fno-stack-protector"
+        }
+      ],
+      "oneImportC": true,
+      "immediatelyPrecedingComment": true
+    },
+    {
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/os/user/getgrouplist_unix.go",
+      "source": {
+        "gitBlob": "9b033b89815e31f9226a6715b6a75efbcd7c175f",
+        "bytes": 601,
+        "sha256": "c3270991ecea12944ee46ce9633f7df85b7181dcd1e0bf1a7f2213c877e8f674"
+      },
+      "commentByteRange": [
+        244,
+        448
+      ],
+      "comment": {
+        "gitBlob": "495a3cc77db09291a8d3c824ca091f7eea75f2ef",
+        "bytes": 204,
+        "sha256": "f2bdd3f39f61dbe7f4de7f84f3f89684ac16d8a5ac7c154d7b4cb53c769a80be"
+      },
+      "cleaned": {
+        "gitBlob": "495a3cc77db09291a8d3c824ca091f7eea75f2ef",
+        "bytes": 204,
+        "sha256": "f2bdd3f39f61dbe7f4de7f84f3f89684ac16d8a5ac7c154d7b4cb53c769a80be"
+      },
+      "directiveLinesBlanked": [],
+      "oneImportC": true,
+      "immediatelyPrecedingComment": true
+    }
+  ],
+  "constantWholePins": {
+    "builtinProlog": {
+      "gitBlob": "3bb5aeb4e881f9865b2d7edd3d5ff110bdc45ec6",
+      "bytes": 624,
+      "sha256": "f2c712b1139b5a4eaf3e12982add64717028ecb628d06aea94b3d9c313dd0be1"
+    },
+    "gccProlog": {
+      "gitBlob": "1c185b382f54c4cebc2f2106f4c8a57222e77078",
+      "bytes": 1217,
+      "sha256": "3f69fa6daa901ebd49f4e622159d442558506d3b8672d0acf3a2902b65a0f722"
+    },
+    "builtinExportProlog": {
+      "gitBlob": "a610dd433b3a4dce9871e6392efa4ea0a4120638",
+      "bytes": 321,
+      "sha256": "2d7194a9ef9a02c77b87f2ee4ac02af7464a624e6030c57df423722b16d26ecb"
+    },
+    "gccExportHeaderProlog": {
+      "gitBlob": "2ea60f0fb7348757f5a3d9611a360d2180d2a969",
+      "bytes": 1388,
+      "sha256": "705736f42447e1dc8673f4ebf3483b5ee84b84805d093e8f4e5eb67cd128d690"
+    },
+    "gccExportHeaderEpilog": {
+      "gitBlob": "ca8de5b3be1fd955dd0b3e293c882f220e934095",
+      "bytes": 29,
+      "sha256": "5039f5d70658332cce57450d703b2872aefe272200ff46643412167790a0a326"
+    }
+  },
+  "stdinComposition": {
+    "sourceDefault": "builtinProlog + LF + exact cleanedPreamble + LF",
+    "diagnostic": "Same exact default preamble bytes; only the declared diagnostic preprocessing argv changes.",
+    "wrapperHeaders": "Source default bytes + gccProlog + LF.",
+    "commonExport": "'#include <stdlib.h>\\n' + builtinExportProlog + LF + gccExportHeaderProlog.replaceAll('GOINTBITS','64') + LF + gccExportHeaderEpilog + LF",
+    "allSevenExact": true,
+    "aggregateStdinBytes": 12122,
+    "qualificationLimit": "These are declared header-discovery projections. They do not reproduce or qualify the actual generated Cgo C/H/Go files, generated functions, sanitizer bodies, objects, ABI or link result."
+  },
+  "fixedAdapterActions": [
+    {
+      "index": 0,
+      "actionId": "cgo_lookup_cgo.go-default",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-O2",
+        "-g",
+        "-fno-stack-protector",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_osuser_gnu_00",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_osuser_gnu_00",
+      "stdin": {
+        "gitBlob": "20e05a6194c836943cd93d3b004a1da0e4511470",
+        "bytes": 1821,
+        "sha256": "2ec3bacb16cafc2038374ad91f76bad140f3c273bd2a021bec5bc470c724befd"
+      },
+      "limits": {
+        "timeoutSeconds": 5,
+        "combinedOutputBytes": 131072
+      },
+      "independentCompositionExact": true,
+      "argvAndDeclaredContextExact": true
+    },
+    {
+      "index": 1,
+      "actionId": "cgo_lookup_cgo.go-unoptimized",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-w",
+        "-Wno-error",
+        "-gdwarf-2",
+        "-g",
+        "-fno-stack-protector",
+        "-fno-lto",
+        "-O0",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_osuser_gnu_01",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_osuser_gnu_01",
+      "stdin": {
+        "gitBlob": "20e05a6194c836943cd93d3b004a1da0e4511470",
+        "bytes": 1821,
+        "sha256": "2ec3bacb16cafc2038374ad91f76bad140f3c273bd2a021bec5bc470c724befd"
+      },
+      "limits": {
+        "timeoutSeconds": 5,
+        "combinedOutputBytes": 131072
+      },
+      "independentCompositionExact": true,
+      "argvAndDeclaredContextExact": true
+    },
+    {
+      "index": 2,
+      "actionId": "cgo_lookup_cgo.go-wrapper-headers",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/os/user",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-fno-stack-protector",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_osuser_gnu_02",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_osuser_gnu_02",
+      "stdin": {
+        "gitBlob": "de7f5653a9518bb9c0af7c96544f378473ff0b2d",
+        "bytes": 3039,
+        "sha256": "d48691d920ffe300869413aea8ac111e3b2955bf74e5acba1c34feb26f2ade3b"
+      },
+      "limits": {
+        "timeoutSeconds": 5,
+        "combinedOutputBytes": 131072
+      },
+      "independentCompositionExact": true,
+      "argvAndDeclaredContextExact": true
+    },
+    {
+      "index": 3,
+      "actionId": "getgrouplist_unix.go-default",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-O2",
+        "-g",
+        "-fno-stack-protector",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_osuser_gnu_03",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_osuser_gnu_03",
+      "stdin": {
+        "gitBlob": "82efba71b1eeed36ba0fc75c700457051108446b",
+        "bytes": 830,
+        "sha256": "f7971189f084e52fea0a171b5987bea2c82d3d0e2f57e465c4d85b005a81e038"
+      },
+      "limits": {
+        "timeoutSeconds": 5,
+        "combinedOutputBytes": 131072
+      },
+      "independentCompositionExact": true,
+      "argvAndDeclaredContextExact": true
+    },
+    {
+      "index": 4,
+      "actionId": "getgrouplist_unix.go-unoptimized",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-w",
+        "-Wno-error",
+        "-gdwarf-2",
+        "-g",
+        "-fno-stack-protector",
+        "-fno-lto",
+        "-O0",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_osuser_gnu_04",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_osuser_gnu_04",
+      "stdin": {
+        "gitBlob": "82efba71b1eeed36ba0fc75c700457051108446b",
+        "bytes": 830,
+        "sha256": "f7971189f084e52fea0a171b5987bea2c82d3d0e2f57e465c4d85b005a81e038"
+      },
+      "limits": {
+        "timeoutSeconds": 5,
+        "combinedOutputBytes": 131072
+      },
+      "independentCompositionExact": true,
+      "argvAndDeclaredContextExact": true
+    },
+    {
+      "index": 5,
+      "actionId": "getgrouplist_unix.go-wrapper-headers",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/os/user",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-fno-stack-protector",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_osuser_gnu_05",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_osuser_gnu_05",
+      "stdin": {
+        "gitBlob": "15805f5c87948ee5ced73881fd35b1f153ee80dd",
+        "bytes": 2048,
+        "sha256": "7b1e3b03e7bd3a4824bcc1a0a7c8bac0aca6373daa6a7b18000c9803f7dd0385"
+      },
+      "limits": {
+        "timeoutSeconds": 5,
+        "combinedOutputBytes": 131072
+      },
+      "independentCompositionExact": true,
+      "argvAndDeclaredContextExact": true
+    },
+    {
+      "index": 6,
+      "actionId": "osuser-common-export-headers",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/os/user",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-fno-stack-protector",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_osuser_gnu_06",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_osuser_gnu_06",
+      "stdin": {
+        "gitBlob": "7772358c31b95679224b4847981a7ae31ceba1d9",
+        "bytes": 1733,
+        "sha256": "087b5d0de844cbe8aedc6d5ccc736800b48171586d7858761fdb64c692510fbc"
+      },
+      "limits": {
+        "timeoutSeconds": 5,
+        "combinedOutputBytes": 131072
+      },
+      "independentCompositionExact": true,
+      "argvAndDeclaredContextExact": true
+    }
+  ],
+  "parserReview": {
+    "entry": "parse_dependency_log(raw, action)",
+    "input": "Exact bytes, nonempty and at most131072; strict UTF-8 decoding. NUL and CR refuse.",
+    "rule": "Backslash-LF continuations are removed, surrounding whitespace is trimmed, then exactly one remaining line must begin with the exact selected target and colon. Any additional uncontinued line or wrong target refuses.",
+    "lexer": "Whitespace separates tokens; only the explicitly listed Make escapes are decoded. Dollar must occur as doubled $$; ordinary unescaped colon/hash/control characters and incomplete escapes refuse. This is a bounded dependency-report lexer, not a Make interpreter.",
+    "bounds": {
+      "rawBytes": 131072,
+      "dependencyTokens": 1025,
+      "decodedTokenCharacters": 4096,
+      "decodedPathUTF8Bytes": 4096,
+      "normalizedPathComponents": 32,
+      "uniqueHeaderPaths": 1024,
+      "stdinMarkers": 1
+    },
+    "paths": "At most one '-' or '<stdin>' marker is separated. Other tokens resolve from the exact os/user CWD through posixpath.normpath, reject backslash/NUL/double-leading-slash, and must be proper descendants of one of the three fixed public include roots. Duplicate normalized paths are retained once in first-seen order.",
+    "roots": [
+      "/usr/include",
+      "/usr/lib/gcc/aarch64-linux-gnu/13",
+      "/usr/libexec/gcc/aarch64-linux-gnu/13"
+    ],
+    "result": "The returned rule binds the complete original combined log pin and explicitly says reportedDependenciesOnly=true and retroactiveConsumedByteClaim=false.",
+    "directFunctionLimit": "A standalone caller can provide an action with an allowed target/CWD. Only observe_seven's freshly loaded whole-pinned packet supplies the reviewed fixed action sequence; the parser result alone is not an original command or current input admission."
+  },
+  "adapterReview": {
+    "sequence": "Exactly seven serial calls in fixed packet order.",
+    "arguments": "Each call receives the fixed action ID, a new list copy of the exact argv, immutable UTF-8 stdin bytes,131072 output cap and5-second timeout. The helper starts no process itself.",
+    "returnedMapping": "Each adapter return must be a dictionary with matching actionID/argv/CWD and a bytes-valued combined log whose supplied pin equals the independently computed whole pin.",
+    "outputBounds": {
+      "perActionBytes": 131072,
+      "sevenCombinedBytes": 917504,
+      "perActionSecondsPassedToOwner": 5,
+      "declaredSevenActionSeconds": 35
+    },
+    "outcome": "Returns collected originals and parsed dependencies only, with requiresConcreteOwnerF9AndCurrentInputQualification=true, sharedGNUSuccessInferred=false, actualGeneratedInputQualification=false and compilerOrTestAcceptance=false.",
+    "mandatoryOwnerObligations": [
+      "Exact successful original f9 process/group/stream/exit/timeout evidence for every concrete action; a merely supplied mapping is insufficient.",
+      "Current admitted GCC/driver/loader/header/source bytes and full identity/lifetime checks, including both original os/user sources.",
+      "The fixed feeder's same-PID stdin/argv/CWD mapping, real combined original log and retained input custody.",
+      "Whole admission of each additional reported header under the declared finite byte/path bounds.",
+      "Later actual generated Cgo, compile/ABI/link/input evidence and exact native model contexts; no native56 or journal acceptance transfers."
+    ]
+  },
+  "inheritedReferencesNotRequalified": {
+    "originalSourceQualification": {
+      "gitBlob": "907f3efadbe88ae7e38bcc081642d959ad4bfa1f",
+      "bytes": 3757,
+      "sha256": "f6454f047ea0abe7c8b6e7bc507f62187947dd2dd21b0bd97228319b07ffd852"
+    },
+    "definingGoSources": {
+      "exec": {
+        "gitBlob": "a1647e56a4a681919fa8acf37dea1bce56371c6b",
+        "bytes": 116116,
+        "sha256": "2fb323edc6a7643afd74aa757b01e528f6da4857de5984e8e1e66c461b29b534"
+      },
+      "gcc": {
+        "key": "c_journal68_go_cgo_gcc",
+        "gitBlob": "b8b8d6baec65543f239ccacf88d4ec8919a80ebb",
+        "bytes": 100926,
+        "sha256": "ddb5b7cd1679b327e45968fe163315811fefddd3e5f748b980f1e874e876bb24"
+      },
+      "out": {
+        "key": "c_journal68_go_cgo_out",
+        "gitBlob": "17900c7159bc962328b9162df44a95d148b3af6a",
+        "bytes": 64142,
+        "sha256": "28d13fe56f2bf5449d51b59f276f4458d83b8abe33df64ce0cbf3b4669c51eb4"
+      }
+    },
+    "sharedPacket": {
+      "gitBlob": "3ae427536cdb2de7d72bde27047cfb2973c958e3",
+      "bytes": 152926,
+      "sha256": "263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1"
+    },
+    "note": "These packet references are retained for attribution. This peer does not duplicate their complete controller, primary Go generator or GNU5 physical/runtime reviews."
+  },
+  "conclusion": "No concrete source defect found in the requested fixed packet/preamble/parser/adapter slice. The helper remains incapable of independently granting original-command, current-input, generated-source or compiler/test acceptance."
+}

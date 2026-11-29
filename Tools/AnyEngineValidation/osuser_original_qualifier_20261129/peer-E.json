@@ -1,0 +1,590 @@
+{
+  "schema": "pinkha-native56-osuser-original-qualifier-E-source-peer-v1",
+  "reviewer": "E /root/cutover",
+  "status": "SOURCE_CLEAR_AFTER_ONE_RETAINED_REPRESENTATION_CORRECTION",
+  "subject": {
+    "gitBlob": "a62b8e6d726ff193f3126d0ed428e5043ddf6044",
+    "bytes": 50550,
+    "sha256": "f49d95e580464caa580e5046af8b2f307ffa124c42036b8992bfc25dda029f1f"
+  },
+  "contract": {
+    "gitBlob": "52da758644e9cf2cbe768122f9fef185f63b7958",
+    "bytes": 5782,
+    "sha256": "8ffd856cd671a970e3d8502d3aa3545728ad35c1afadd342177cd03ef486bac6"
+  },
+  "originalSubject": {
+    "gitBlob": "6cbd01b6b3106f9397b26b47f0db6946fae6677e",
+    "bytes": 50472,
+    "sha256": "4e55b87910b8775ac851514496728436dbd9d4a7f14b41e0cd1b5ecee542ba8c"
+  },
+  "originalDefinitionProof": {
+    "gitBlob": "082ba1397c170e1a8f557295c18970382363d226",
+    "bytes": 61929,
+    "sha256": "cec13da6692bd6cd1ac271f4b2be748ee29e7351452d4bc989ad8a71b05f348e"
+  },
+  "originalFinding": {
+    "gitBlob": "02aaef0175e788239826a6fd123b3dafa6385386",
+    "bytes": 13785,
+    "sha256": "0e5ee7c2e1d9159b3a14236944ddc546a3e472bfd181f3c178872b257edaa548"
+  },
+  "correctiveInverse": {
+    "gitBlob": "b1e2e8147c3813d8c1d01e445aebb472dc165349",
+    "bytes": 11962,
+    "sha256": "8af5d9b2ef95d6bd300d880e62395f3df40264da4d998f5f77b962c73b46b638"
+  },
+  "scope": "Pure qualify_owned_original(action, original), all thirty complete source definitions, top-level constants and exact output schema, joined to actual frozen collector, f9, feeder, current-input reader and physical adapter callsites.",
+  "wholeJoins": [
+    {
+      "name": "packet",
+      "gitBlob": "ef82f7002839ca84a3e958e465fb3037b477e702",
+      "bytes": 37630,
+      "sha256": "78c07f0b298d47396016087a48c14299f90d62171bdea36d55e0ac76457be6a5"
+    },
+    {
+      "name": "collector",
+      "gitBlob": "6e56d8a4824b84cb8947411c0e11b9009b629ee2",
+      "bytes": 10378,
+      "sha256": "6d36bc2e8b917adcfbc3dde8e6f33767b2eec3670fd14206e3d66969000a8cfe"
+    },
+    {
+      "name": "feeder",
+      "gitBlob": "71326fa243acd53e4dd8da0581ccc97291874156",
+      "bytes": 120867,
+      "sha256": "d900323c1a914c3a26c661f225e66b8f1b3febfbbeb96698a0243209f62dfa00"
+    },
+    {
+      "name": "policy",
+      "gitBlob": "f85bdf2f1166488a48a21e61bf50193a51ee87fe",
+      "bytes": 36759,
+      "sha256": "771781166fa9a4be787043f5452f0fdb76db373211e6eb521c76fefb28bf590a"
+    },
+    {
+      "name": "f9",
+      "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+      "bytes": 9527,
+      "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+    },
+    {
+      "name": "inputReader",
+      "gitBlob": "0ebfbe55efef2c82a0c057bf955dc0b4895f4047",
+      "bytes": 36783,
+      "sha256": "7a9103ecf224a886dd27210461b0b7eca1dbda6b8a1e10ed791be00805b4f099"
+    },
+    {
+      "name": "inputContract",
+      "gitBlob": "39875421f1443ed6f52b4795b808cb82e2b2c5df",
+      "bytes": 14803,
+      "sha256": "83af71b9f50c608486ad535d2c3131a57cb7d613d0e799abf2d1cde384ba28a3"
+    },
+    {
+      "name": "inputReaderPeer",
+      "gitBlob": "05da55eb613a43f35b69c11ea99b7e0f7d5dfcdf",
+      "bytes": 15187,
+      "sha256": "d921c101d415a4856b5da9ef474aa878be0e9358e94aca9d8b0568103bcab490"
+    },
+    {
+      "name": "adapter",
+      "gitBlob": "0aac1502d0263fb9467520f94cd4814e558ac1e3",
+      "bytes": 26391,
+      "sha256": "618b5a05a223f0fa36a13125892c7b4bb85c63ca318acbbdd6c90b173ca02e84"
+    },
+    {
+      "name": "adapterContract",
+      "gitBlob": "64ed998fb7d506ad1b9c2022a9c7a9172a4b62e2",
+      "bytes": 12227,
+      "sha256": "27c3b9f26655891f0f67d45323e0769d7da8edf1720b3fc0df44b0907460b41e"
+    },
+    {
+      "name": "adapterRootPeer",
+      "gitBlob": "0afde9e29662d3f3418062adf6bdd0fde632ab98",
+      "bytes": 8653,
+      "sha256": "27dcfdce1977280b9c109f79a469356175f87d76f49f8b1bf874176c9be9ca1c"
+    },
+    {
+      "name": "resources",
+      "gitBlob": "c5f88072cf574f593e9792d1b80c13fca3f1a09a",
+      "bytes": 54097,
+      "sha256": "5867b4b5b46303075b8e1731f6448fc6f995a85253402074554fafb9fd5ad8d4"
+    },
+    {
+      "name": "resourceRootPeer",
+      "gitBlob": "bf905f9277f5a3ed0b327414ee0457f679a3469c",
+      "bytes": 7186,
+      "sha256": "9e70cea92a7cb883cabfc15a88b9aaf9aa0ac46bc39ecd06ff249ccf65a4c5ac"
+    },
+    {
+      "name": "GNUConsumer",
+      "gitBlob": "668dd3c9423042b995710378c418afc0d50c9395",
+      "bytes": 54139,
+      "sha256": "4583aec5479a51d5f5409931b7f1d0fe3856786af99d2aade1d109a623ceffee"
+    },
+    {
+      "name": "originalOsUserSources",
+      "gitBlob": "907f3efadbe88ae7e38bcc081642d959ad4bfa1f",
+      "bytes": 3757,
+      "sha256": "f6454f047ea0abe7c8b6e7bc507f62187947dd2dd21b0bd97228319b07ffd852"
+    }
+  ],
+  "mechanical": {
+    "originalDefinitionAndHelperChecks": {
+      "definitions": [
+        {
+          "name": "require",
+          "bytes": 115,
+          "sha256": "e05c24ab26183f189f76dc6051eada53f8e73fea5fd66401838270bbd7a6f30a",
+          "wholeExact": true
+        },
+        {
+          "name": "pin",
+          "bytes": 250,
+          "sha256": "aeab9b7168f05a3231b945e02ea9cb7840448ee4cb00788f8aea10ef3b44be2f",
+          "wholeExact": true
+        },
+        {
+          "name": "unique",
+          "bytes": 168,
+          "sha256": "db93df101534deaf62375ea8680f56f2ab0fa165295a726c1da6635c40c89a17",
+          "wholeExact": true
+        },
+        {
+          "name": "nonfinite",
+          "bytes": 105,
+          "sha256": "cc620532d7da5459718e6af51d1c12b78f3d353177f22bcc6f2f5833102fe17e",
+          "wholeExact": true
+        },
+        {
+          "name": "parse_dependency_log",
+          "bytes": 3073,
+          "sha256": "aab89a65c4305f29e37407f5b9e7f9843e371cef96bd1abf9bd4867415f5d41d",
+          "wholeExact": true
+        },
+        {
+          "name": "closed",
+          "bytes": 156,
+          "sha256": "f7168c9e2cc305e2a4021617404ee78e012d4c3eecc8d7ffa9d952bcde8d7a89",
+          "wholeExact": true
+        },
+        {
+          "name": "integer",
+          "bytes": 177,
+          "sha256": "9bfed7287bc030fbad121ed32902c57bb5ec4e4cc2e1f807be264045d8066fd5",
+          "wholeExact": true
+        },
+        {
+          "name": "finite",
+          "bytes": 185,
+          "sha256": "2e8b68c5352acac96ebabea1f5dd66e2288d3fcb8b1d4ef299954cbabfda56d7",
+          "wholeExact": true
+        },
+        {
+          "name": "bounded_json",
+          "bytes": 1194,
+          "sha256": "0b59a045529cbe7f035ba5dfe4971ad3ac9bd792a51743c83fe91d22cf79f987",
+          "wholeExact": true
+        },
+        {
+          "name": "canonical",
+          "bytes": 278,
+          "sha256": "3da4c070e030ae5d24053836c139709c8cbd2659ae78f26873925d4e5c57ab71",
+          "wholeExact": true
+        },
+        {
+          "name": "same",
+          "bytes": 115,
+          "sha256": "7f54e20996f9f0dd57a4b47b90d6755e06aaa7674b23404a1163e6f4925194d8",
+          "wholeExact": true
+        },
+        {
+          "name": "digest",
+          "bytes": 199,
+          "sha256": "50ddee1621b79bc2fc7d4359ffe0166fe4cb23d174d5f0d1d463d905b2670ce7",
+          "wholeExact": true
+        },
+        {
+          "name": "byte_pin",
+          "bytes": 335,
+          "sha256": "1c163658938afc16a5d20f5030344a39e25587945bf24a9f0e03b793f8556699",
+          "wholeExact": true
+        },
+        {
+          "name": "metadata",
+          "bytes": 290,
+          "sha256": "4a3e87c15b2f73cc13b3849834ef8e6d84451bf0b9778cf25c79a4d32885acce",
+          "wholeExact": true
+        },
+        {
+          "name": "regular_metadata",
+          "bytes": 448,
+          "sha256": "2f9ed8640690bfa00129e8dc2df5610b7c7eb8a7e2cc5ac9490a222f29b7b933",
+          "wholeExact": true
+        },
+        {
+          "name": "absolute",
+          "bytes": 372,
+          "sha256": "57c2c4c195443462ce8defd025c098ceb454f3232c52d66e8a07b059a2b68695",
+          "wholeExact": true
+        },
+        {
+          "name": "header_path",
+          "bytes": 189,
+          "sha256": "9593218e2879e3719268823a5f0d0eb9d80f8f0d18ca07341f8cb5c93c474936",
+          "wholeExact": true
+        },
+        {
+          "name": "lineage",
+          "bytes": 771,
+          "sha256": "b4d3f5db7ee7ec6a41709f143bf788704570717ed82b966ec814915d49f2168b",
+          "wholeExact": true
+        },
+        {
+          "name": "original_body",
+          "bytes": 1100,
+          "sha256": "ee8728802326105e66de20b5fdbe8acc18b2b9a3c11db23b80c78ff8fb54063b",
+          "wholeExact": true
+        },
+        {
+          "name": "gnu_frame",
+          "bytes": 970,
+          "sha256": "94afb6d49dd16a3ebd0081a50a9fa4d6497ab8bf4e3a8be84d565d99812ba7e5",
+          "wholeExact": true
+        },
+        {
+          "name": "control_file",
+          "bytes": 414,
+          "sha256": "9a6bcf8ed4fbc4e0b160a4da586b97fa6aabf554808d9c168a6dd9c678baf83d",
+          "wholeExact": true
+        },
+        {
+          "name": "controls",
+          "bytes": 1673,
+          "sha256": "8f72edd8d04cc008a2181569795cd333a20f79478d70d68da7e00594e5cfbb89",
+          "wholeExact": true
+        },
+        {
+          "name": "header_frame",
+          "bytes": 5754,
+          "sha256": "c9ad8dd53de172e9ef812f65accd3d3f048ad291b286ae329eacec3e005b7680",
+          "wholeExact": true
+        },
+        {
+          "name": "input_frames",
+          "bytes": 2112,
+          "sha256": "ea678acd7e99b2fb97c559a0e1357b714a342cafcc0b6a3f7ece261896428223",
+          "wholeExact": true
+        },
+        {
+          "name": "namespaces",
+          "bytes": 355,
+          "sha256": "b6e015d1be2d1fea2e3262a7527d8318fdb09ae705ca4495bbb179ba512f1402",
+          "wholeExact": true
+        },
+        {
+          "name": "topology",
+          "bytes": 2714,
+          "sha256": "c206bab210d1539353bb70fcecbed16f5b07b5227a9c2839f163203592dc4514",
+          "wholeExact": true
+        },
+        {
+          "name": "child_limits",
+          "bytes": 1132,
+          "sha256": "31b3b6511d9de7562f35e29f5e691d81c2ebd02645e204ed81ac315af6dc99b5",
+          "wholeExact": true
+        },
+        {
+          "name": "driver_library",
+          "bytes": 1165,
+          "sha256": "0d188679b4c7a3197e004e47e7f16bbbc4179a61e903da889d26378abb2b1b86",
+          "wholeExact": true
+        },
+        {
+          "name": "mapping_checks",
+          "bytes": 8425,
+          "sha256": "e7d06745b8f0e70ed863d1ed39720e0eb4949ac08fe2397a825e458f547dec91",
+          "wholeExact": true
+        },
+        {
+          "name": "qualify_owned_original",
+          "bytes": 9330,
+          "sha256": "74ab2c491711282262a21be03cb47a26128048addf19393cefc6f8c65d36f679",
+          "wholeExact": true
+        }
+      ],
+      "reused": [
+        {
+          "name": "require",
+          "wholeExact": true,
+          "extraSeparatorLF": 0
+        },
+        {
+          "name": "pin",
+          "wholeExact": true,
+          "extraSeparatorLF": 0
+        },
+        {
+          "name": "unique",
+          "wholeExact": true,
+          "extraSeparatorLF": 0
+        },
+        {
+          "name": "nonfinite",
+          "wholeExact": true,
+          "extraSeparatorLF": 0
+        },
+        {
+          "name": "parse_dependency_log",
+          "wholeExact": true,
+          "extraSeparatorLF": 1
+        }
+      ],
+      "actionHashes": [
+        {
+          "index": 0,
+          "actionID": "cgo_lookup_cgo.go-default",
+          "canonicalSHA256": "83f7d0cd8e261fdd3892bf7c332dc3ee213e45b445bfad3028b775a7e8d7c077",
+          "stdinWholePinExact": true
+        },
+        {
+          "index": 1,
+          "actionID": "cgo_lookup_cgo.go-unoptimized",
+          "canonicalSHA256": "46b9c35313daa4d61881ca1aee6bd1f692ba02b3373f9bf0e01676d7ef58b565",
+          "stdinWholePinExact": true
+        },
+        {
+          "index": 2,
+          "actionID": "cgo_lookup_cgo.go-wrapper-headers",
+          "canonicalSHA256": "9cf551a1ae974dcf3f14422ee61227bb83f2068338499820c539cf907da6908f",
+          "stdinWholePinExact": true
+        },
+        {
+          "index": 3,
+          "actionID": "getgrouplist_unix.go-default",
+          "canonicalSHA256": "5c5f2f53dc3132f3e022dc00064c02c823a0fdcc6b01499a97e4a330dd3de647",
+          "stdinWholePinExact": true
+        },
+        {
+          "index": 4,
+          "actionID": "getgrouplist_unix.go-unoptimized",
+          "canonicalSHA256": "ebff5ac2519a84dc82dcca6d5d3f0e5516e700b97ea09ffd12ec712b88b63e3c",
+          "stdinWholePinExact": true
+        },
+        {
+          "index": 5,
+          "actionID": "getgrouplist_unix.go-wrapper-headers",
+          "canonicalSHA256": "ffd0e96503bf2e7410d1b72f6c493a43b307f8af715d8b32bff78b791c4d533e",
+          "stdinWholePinExact": true
+        },
+        {
+          "index": 6,
+          "actionID": "osuser-common-export-headers",
+          "canonicalSHA256": "1aa5b072bc82283f46c60ffd27e2d44363a2fc491cc53df48c884420d607d93a",
+          "stdinWholePinExact": true
+        }
+      ],
+      "mappingFields": 53,
+      "allMappingNamesUnique": true
+    },
+    "wholeOneLiteralForwardExact": true,
+    "wholeOneLiteralReverseExact": true,
+    "changedFunctionOnly": "topology",
+    "unchangedFunctionCount": 29,
+    "unchangedFunctionPins": [
+      {
+        "name": "require",
+        "bytes": 115,
+        "sha256": "e05c24ab26183f189f76dc6051eada53f8e73fea5fd66401838270bbd7a6f30a"
+      },
+      {
+        "name": "pin",
+        "bytes": 250,
+        "sha256": "aeab9b7168f05a3231b945e02ea9cb7840448ee4cb00788f8aea10ef3b44be2f"
+      },
+      {
+        "name": "unique",
+        "bytes": 168,
+        "sha256": "db93df101534deaf62375ea8680f56f2ab0fa165295a726c1da6635c40c89a17"
+      },
+      {
+        "name": "nonfinite",
+        "bytes": 105,
+        "sha256": "cc620532d7da5459718e6af51d1c12b78f3d353177f22bcc6f2f5833102fe17e"
+      },
+      {
+        "name": "parse_dependency_log",
+        "bytes": 3073,
+        "sha256": "aab89a65c4305f29e37407f5b9e7f9843e371cef96bd1abf9bd4867415f5d41d"
+      },
+      {
+        "name": "closed",
+        "bytes": 156,
+        "sha256": "f7168c9e2cc305e2a4021617404ee78e012d4c3eecc8d7ffa9d952bcde8d7a89"
+      },
+      {
+        "name": "integer",
+        "bytes": 177,
+        "sha256": "9bfed7287bc030fbad121ed32902c57bb5ec4e4cc2e1f807be264045d8066fd5"
+      },
+      {
+        "name": "finite",
+        "bytes": 185,
+        "sha256": "2e8b68c5352acac96ebabea1f5dd66e2288d3fcb8b1d4ef299954cbabfda56d7"
+      },
+      {
+        "name": "bounded_json",
+        "bytes": 1194,
+        "sha256": "0b59a045529cbe7f035ba5dfe4971ad3ac9bd792a51743c83fe91d22cf79f987"
+      },
+      {
+        "name": "canonical",
+        "bytes": 278,
+        "sha256": "3da4c070e030ae5d24053836c139709c8cbd2659ae78f26873925d4e5c57ab71"
+      },
+      {
+        "name": "same",
+        "bytes": 115,
+        "sha256": "7f54e20996f9f0dd57a4b47b90d6755e06aaa7674b23404a1163e6f4925194d8"
+      },
+      {
+        "name": "digest",
+        "bytes": 199,
+        "sha256": "50ddee1621b79bc2fc7d4359ffe0166fe4cb23d174d5f0d1d463d905b2670ce7"
+      },
+      {
+        "name": "byte_pin",
+        "bytes": 335,
+        "sha256": "1c163658938afc16a5d20f5030344a39e25587945bf24a9f0e03b793f8556699"
+      },
+      {
+        "name": "metadata",
+        "bytes": 290,
+        "sha256": "4a3e87c15b2f73cc13b3849834ef8e6d84451bf0b9778cf25c79a4d32885acce"
+      },
+      {
+        "name": "regular_metadata",
+        "bytes": 448,
+        "sha256": "2f9ed8640690bfa00129e8dc2df5610b7c7eb8a7e2cc5ac9490a222f29b7b933"
+      },
+      {
+        "name": "absolute",
+        "bytes": 372,
+        "sha256": "57c2c4c195443462ce8defd025c098ceb454f3232c52d66e8a07b059a2b68695"
+      },
+      {
+        "name": "header_path",
+        "bytes": 189,
+        "sha256": "9593218e2879e3719268823a5f0d0eb9d80f8f0d18ca07341f8cb5c93c474936"
+      },
+      {
+        "name": "lineage",
+        "bytes": 771,
+        "sha256": "b4d3f5db7ee7ec6a41709f143bf788704570717ed82b966ec814915d49f2168b"
+      },
+      {
+        "name": "original_body",
+        "bytes": 1100,
+        "sha256": "ee8728802326105e66de20b5fdbe8acc18b2b9a3c11db23b80c78ff8fb54063b"
+      },
+      {
+        "name": "gnu_frame",
+        "bytes": 970,
+        "sha256": "94afb6d49dd16a3ebd0081a50a9fa4d6497ab8bf4e3a8be84d565d99812ba7e5"
+      },
+      {
+        "name": "control_file",
+        "bytes": 414,
+        "sha256": "9a6bcf8ed4fbc4e0b160a4da586b97fa6aabf554808d9c168a6dd9c678baf83d"
+      },
+      {
+        "name": "controls",
+        "bytes": 1673,
+        "sha256": "8f72edd8d04cc008a2181569795cd333a20f79478d70d68da7e00594e5cfbb89"
+      },
+      {
+        "name": "header_frame",
+        "bytes": 5754,
+        "sha256": "c9ad8dd53de172e9ef812f65accd3d3f048ad291b286ae329eacec3e005b7680"
+      },
+      {
+        "name": "input_frames",
+        "bytes": 2112,
+        "sha256": "ea678acd7e99b2fb97c559a0e1357b714a342cafcc0b6a3f7ece261896428223"
+      },
+      {
+        "name": "namespaces",
+        "bytes": 355,
+        "sha256": "b6e015d1be2d1fea2e3262a7527d8318fdb09ae705ca4495bbb179ba512f1402"
+      },
+      {
+        "name": "child_limits",
+        "bytes": 1132,
+        "sha256": "31b3b6511d9de7562f35e29f5e691d81c2ebd02645e204ed81ac315af6dc99b5"
+      },
+      {
+        "name": "driver_library",
+        "bytes": 1165,
+        "sha256": "0d188679b4c7a3197e004e47e7f16bbbc4179a61e903da889d26378abb2b1b86"
+      },
+      {
+        "name": "mapping_checks",
+        "bytes": 8425,
+        "sha256": "e7d06745b8f0e70ed863d1ed39720e0eb4949ac08fe2397a825e458f547dec91"
+      },
+      {
+        "name": "qualify_owned_original",
+        "bytes": 9330,
+        "sha256": "74ab2c491711282262a21be03cb47a26128048addf19393cefc6f8c65d36f679"
+      }
+    ],
+    "correctedTopologyBytes": 2792,
+    "correctedTopologySHA256": "62d891174bb805ffe28c8111876f84bd0c5bf86ad681b3af5ccb9af7b2da243b"
+  },
+  "completeReadFindings": [
+    {
+      "boundary": "Exact actions and plain-data ownership",
+      "result": "Each complete ef82 action is canonical-hashed, including provenance, preamble, stdin whole pin, flags, context and order. All seven canonical digests and stdin pins were independently reconstructed in V8 using ASCII sorted-key JSON. Plain JSON limits and canonical comparisons reject non-JSON values, duplicate raw keys, nonfinite input and additional closed-object fields. The returned report is decoded from a complete bounded canonical serialization, so mutable source constants and supplied dictionaries do not escape by reference."
+    },
+    {
+      "boundary": "Five genuine retained originals",
+      "result": "Request, started, result, mapping and combined log use their exact action-specific paths. Each raw body joins complete Git/bytes/SHA and before/open/after/named canonical full11 with regular root-owned single-link mode0600, exact size and distinct device/inode. Request pin reconstructs the complete twelve-token original f9 argv. The separate GCC argv remains exact and never substitutes for the Python feeder's original argv."
+    },
+    {
+      "boundary": "Actual f9 lifecycle representation",
+      "result": "The defining e2155 run body was read. Normal started has exactly pid/argv/cwd/at, and a normal result has the closed fourteen-key set used here. Exit zero, no stop, positive group absence, no forced cleanup/signals/errors and the unreaped-leader cleanup invariant are mandatory. The qualifier does not invent startTicks or probe a historical PID. The 0aac adapter separately joins the actual returned row to the exact retained result before invoking this pure qualifier, which remains a required caller boundary."
+    },
+    {
+      "boundary": "Fixed same-PID feeder mapping",
+      "result": "The complete 71326 main and defining f85 identity, hash_file, namespace/status, network, descriptor, loopback and negative-control functions were joined. All fifty-three mapping names are unique and closed. Nine observed sys.argv tokens equal the actual twelve-token parent vector after interpreter flags. Request caller PID/namespaces/filter count, same child PID/PGID/SID, output owner, driver full11/byte pin, library identity/atime, anonymous sealed stdin, exact environment and source pins join. Mapping remains pre-exec execCountAtReceipt=0; normal f9 plus the frozen feeder's sole successful fd-exec path and matching log support only the limited observation, not a kernel exec trace."
+    },
+    {
+      "boundary": "Network/privilege representation correction",
+      "result": "Original 6cbd required a nonempty IPv4 header that the fixed producer did not require. Finding02aa preserves it. Current a62b accepts exactly empty raw text or the exact header, with every former row, loopback subnet, gateway, IPv6/address, interface/flag and stable-topology check intact. Both two-positive/fourteen-negative controls, seven namespace identities with only net changing, capabilities zero, securebits239, one additional seccomp filter, 109 exact rules and denied clone/syscall vector remain unchanged. The old fresh-namespace lo-down observation is not relabeled as a feeder execution."
+    },
+    {
+      "boundary": "Current inputs and one GNU pair",
+      "result": "The exact 398754/0ebf before/after frames were read. Driver's original GNU ledger pin is deliberately two-field; new feeder/library/Go source whole pins are three-field. Source/cwd identities match actual907f authorities. Every control full11 and actual directory lineage is compared before/after. Exactly one already-active GNU5 pair, fixed consumer, whole original/input hashes and monotonic cumulative read count under the same64MiB allowance are retained. The qualifier neither constructs nor closes that pair; successful original GNU5 admission and final after-pair are aggregate obligations."
+    },
+    {
+      "boundary": "Honest reported-header evidence",
+      "result": "The complete original combined f9 log is parsed by the unchanged reviewed dependency parser. Ordered reported paths equal all after rows; each alias shares its exact physical pin/full11/authority. Fresh first-byte and logical-alias action IDs are ordered; new unique physical count, logical count and read-byte deltas reconcile to the actual after frame, including shared GNU headers with no new payload read. Empty before arrays and first-action zero counters remain exact. Post-probe first whole reads are never presented as pre-probe consumed-byte proof or generated-header body acceptance."
+    },
+    {
+      "boundary": "Resource/output/timing limits",
+      "result": "The actual feeder lower_limit implementation matches the original inherited soft/hard transitions. CPU4/5, AS512MiB, FD64, FSIZE131072 and zero core never raise an inherited limit. Source self_fds/proc bound and all original raw-body/JSON/header/output limits are retained. Normal f9 timing includes actual positive absence/reaping and is not replaced with an invented total seconds<=5 assertion. Qualification must fit the same1MiB action lane; aggregate resource/source/output/cache/final audit gates remain separate."
+    }
+  ],
+  "conclusion": "No remaining concrete source finding in this bounded qualifier/caller-correspondence scope after the exact one-literal correction.",
+  "remaining": [
+    "Bind only the corrected source pin into the adapter with an exact one-literal inverse; original0aac/None remains historical.",
+    "Keep all37 planned synthetic cases and any AST-only syntax result separate from actual observation/GNU/native acceptance.",
+    "Complete the aggregate physical owner, actual controls/source/tool admission, cache release and original resource gates.",
+    "One genuine successful GNU5 original plus its single before/after pair and all seven actual os/user original/current-input/final retention checks remain absent and mandatory.",
+    "Actual generated Cgo .c/.h/.go body qualification, current assembly include proof and all56 native behavior events remain separate."
+  ],
+  "execution": {
+    "hostCalls": 0,
+    "pythonParseOrExecution": 0,
+    "compilerOrTestInvocations": 0,
+    "sourceMutationsByReviewer": 0,
+    "nativeEvents": 0,
+    "actualGNU5Inferred": false
+  }
+}

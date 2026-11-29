@@ -1,0 +1,51 @@
+{
+  "schema": "pinkha-native56-osuser-f9-adapter-source-derivation-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_OR_RUN",
+  "predecessor": {
+    "gitBlob": "6b4dac3bd312bf48ece800ee7ed685085226593a",
+    "bytes": 25522,
+    "sha256": "66f280fbdbe0d0227a526f13431f36f2629bee8c7337f50de66a2dae2dd0c281"
+  },
+  "current": {
+    "gitBlob": "0aac1502d0263fb9467520f94cd4814e558ac1e3",
+    "bytes": 26391,
+    "sha256": "618b5a05a223f0fa36a13125892c7b4bb85c63ca318acbbdd6c90b173ca02e84"
+  },
+  "rules": [
+    {
+      "label": "require the exact pure preamble qualifier API before effects",
+      "before": "             callable(collector.observe_seven) and callable(f9.run),",
+      "after": "             callable(collector.observe_seven) and callable(collector.qualify_source_bodies) and\n             callable(f9.run),",
+      "count": 1
+    },
+    {
+      "label": "explicit final recheck may run during existing FINALIZING phase, without extending the reader main deadline",
+      "before": "    def check(self):\n        need(not self.failed and time.monotonic() < self.deadline and\n             self.resources.phase == \"OWNED\" and",
+      "after": "    def check(self, *, final=False):\n        need(type(final) is bool and not self.failed and time.monotonic() < self.deadline and\n             self.resources.phase in ((\"OWNED\", \"FINALIZING\") if final else (\"OWNED\",)) and",
+      "count": 1
+    },
+    {
+      "label": "bind the actual f9-created observation directory before Popen and on each observe callback",
+      "before": "                self.anchor_output()\n                if time.monotonic() >= min(action_deadline, self.deadline):",
+      "after": "                self.anchor_output()\n                # f9 creates this directory before its first observe callback,\n                # which is before log open and Popen. Preserve that actual owner\n                # now; every later receipt read joins it through the resources.\n                directory = self.resources.open_directory(\n                    self.resources.output_fd, folder.name, remember=True)\n                try:\n                    need(metadata11(os.fstat(directory))[:5] ==\n                         self.resources.directories[folder.name][:5],\n                         \"same actually created observation directory before and after the child\")\n                finally:\n                    self.resources.close_fd(directory)\n                if time.monotonic() >= min(action_deadline, self.deadline):",
+      "count": 1
+    },
+    {
+      "label": "use only the explicit final-mode guard for final retained audits",
+      "before": "        self.check()\n        inputs = self.inputs.audit()\n        originals = self.resources.audit_osuser_retained()\n        self.anchor_output()\n        self.check()\n        return {\"schema\": \"pinkha-native56-osuser-owner-retention-recheck-v1\",",
+      "after": "        self.check(final=True)\n        inputs = self.inputs.audit()\n        originals = self.resources.audit_osuser_retained()\n        self.anchor_output()\n        self.check(final=True)\n        return {\"schema\": \"pinkha-native56-osuser-owner-retention-recheck-v1\",",
+      "count": 1
+    }
+  ],
+  "exactWholeForward": true,
+  "exactWholeInverse": true,
+  "mechanicalFacts": {
+    "pythonF9RunCallsites": 1,
+    "qualifierCallsites": 1,
+    "sourceQualifierPinRemainsNone": true,
+    "noSubprocessImport": true,
+    "noExecForkOrShellCalls": true,
+    "oneSevenActionCollectorCallsite": 1
+  },
+  "note": "The adapter reuses the whole original e2155 f9 module through the actual source-loaded owner binding. This derivation is literal source work only, not Python parsing or an observed command."
+}

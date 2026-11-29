@@ -1,0 +1,300 @@
+{
+  "schema": "pinkha-native56-seven-observation-resource-inverse-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_NOT_RUN",
+  "before": {
+    "gitBlob": "3717aad6bcafe9331c93e00b7a8a3c7f9529ebb8",
+    "bytes": 42440,
+    "sha256": "662aa3f87832b1241b7757052de7c586da273fc99e0071e93c5d40bdeee34966"
+  },
+  "after": {
+    "gitBlob": "c5f88072cf574f593e9792d1b80c13fca3f1a09a",
+    "bytes": 54097,
+    "sha256": "5867b4b5b46303075b8e1731f6448fc6f995a85253402074554fafb9fd5ad8d4"
+  },
+  "rules": [
+    {
+      "label": "separate finite seven-action names and per-file limits",
+      "before": "PRIVATE_SUBDIRECTORIES = frozenset(('source', 'fixtures', 'temporary'))\n",
+      "after": "PRIVATE_SUBDIRECTORIES = frozenset(('source', 'fixtures', 'temporary'))\nOSUSER_ACTION_IDS = (\"cgo_lookup_cgo.go-default\", \"cgo_lookup_cgo.go-unoptimized\", \"cgo_lookup_cgo.go-wrapper-headers\", \"getgrouplist_unix.go-default\", \"getgrouplist_unix.go-unoptimized\", \"getgrouplist_unix.go-wrapper-headers\", \"osuser-common-export-headers\")\nOSUSER_FOLDERS = tuple('osuser-observation-%d' % i for i in range(7))\nOSUSER_LOG_CAP, OSUSER_SMALL_CAP, OSUSER_QUALIFICATION_CAP = 131072, 32768, MIB\nOSUSER_OWNER_RECEIPT_ATTEMPTS = 28  # Seven request/start/result/qualification sets.\n",
+      "count": 1
+    },
+    {
+      "label": "closed observation path classification before all reads or writes",
+      "before": "\ndef normal_owned_row(row):\n",
+      "after": "\ndef osuser_path(relative_name):\n    for index, folder in enumerate(OSUSER_FOLDERS):\n        if relative_name == 'osuser-request-%d.json' % index:\n            return index, 'request', OSUSER_SMALL_CAP\n        if relative_name == 'osuser-exec-%d.json' % index:\n            return index, 'mapping', OSUSER_SMALL_CAP\n        if relative_name.startswith(folder + '/'):\n            leaf = relative_name[len(folder) + 1:]\n            if leaf == 'original.log':\n                return index, 'log', OSUSER_LOG_CAP\n            if leaf in ('started.json', 'result.json'):\n                return index, leaf[:-5], OSUSER_SMALL_CAP\n            if leaf == 'qualification.json':\n                return index, 'qualification', OSUSER_QUALIFICATION_CAP\n    return None\n\n\ndef normal_owned_row(row):\n",
+      "count": 1
+    },
+    {
+      "label": "separate action state and receipt counter",
+      "before": "        self.census_count, self.retention_attempts = 0, 0\n",
+      "after": "        self.census_count, self.retention_attempts = 0, 0\n        self.osuser_receipt_attempts, self.osuser_actions = 0, []\n        self.active_osuser = None\n",
+      "count": 1
+    },
+    {
+      "label": "apply smaller osuser log limit during unchanged allocation census",
+      "before": "                    if name == 'original.log':\n                        need(st.st_size <= LOG_CAP, 'original sixteen MiB log cap')\n",
+      "after": "                    if name == 'original.log':\n                        cap = (OSUSER_LOG_CAP if root_fd == self.output_fd and\n                               relative_name in OSUSER_FOLDERS else LOG_CAP)\n                        need(st.st_size <= cap, 'fixed native or os/user original log cap')\n",
+      "count": 1
+    },
+    {
+      "label": "finite receipt paths add only explicit seven metadata sets",
+      "before": "             (len(parts) == 2 and parts[0] in COMMAND_IDS and\n              parts[1] in COMMAND_RECEIPTS),\n             'closed fixed owner/f9 receipt path')\n",
+      "after": "             (len(parts) == 2 and parts[0] in COMMAND_IDS and\n              parts[1] in COMMAND_RECEIPTS) or\n             (osuser_path(relative_name) is not None and\n              osuser_path(relative_name)[1] != 'log'),\n             'closed fixed owner/native-f9/osuser receipt path')\n",
+      "count": 1
+    },
+    {
+      "label": "bounded read joins observation original logs and smaller declared caps",
+      "before": "        need((len(parts) == 2 and parts[0] in COMMAND_IDS and\n              parts[1] == 'original.log') or self.receipt_name(relative_name),\n             'only original f9 log or closed owner receipt payload')\n",
+      "after": "        observation = osuser_path(relative_name)\n        need((len(parts) == 2 and parts[0] in COMMAND_IDS and\n              parts[1] == 'original.log') or\n             (observation is not None and observation[1] == 'log') or\n             self.receipt_name(relative_name),\n             'only original f9 log or closed owner receipt payload')\n        if observation is not None:\n            need(maximum <= observation[2], 'fixed smaller os/user payload read cap')\n",
+      "count": 1
+    },
+    {
+      "label": "original native receipt attempts unchanged; distinct observation counter",
+      "before": "        need(self.retention_attempts < 24, 'bounded owner and four-command receipt attempts')\n        self.retention_attempts += 1\n",
+      "after": "        observation = osuser_path(relative_name)\n        if observation is None:\n            need(self.retention_attempts < 24, 'bounded owner and four-command receipt attempts')\n            self.retention_attempts += 1\n        else:\n            index, kind, cap = observation\n            need(kind not in ('log', 'mapping') and maximum <= cap and\n                 self.phase == 'OWNED' and self.source_stage_completed and\n                 self.active_osuser == index and\n                 self.osuser_receipt_attempts < OSUSER_OWNER_RECEIPT_ATTEMPTS,\n                 'serial fixed os/user owner receipt; child mapping cannot be fabricated')\n            self.osuser_receipt_attempts += 1\n",
+      "count": 1
+    },
+    {
+      "label": "concrete seven-action resource API before unchanged fixture metadata",
+      "before": "    def fixture_directories(self):\n",
+      "after": "\n    def begin_osuser_action(self, index):\n        need(type(index) is int and 0 <= index < 7 and\n             self.phase == 'OWNED' and self.source_stage_completed and\n             self.active_osuser is None and len(self.osuser_actions) == index and\n             all(row['state'] == 'RETAINED_ORIGINALS_NOT_RUNTIME_ACCEPTANCE'\n                 for row in self.osuser_actions),\n             'one serial os/user action after complete source staging')\n        for name in (OSUSER_FOLDERS[index], 'osuser-request-%d.json' % index,\n                     'osuser-exec-%d.json' % index):\n            try:\n                os.stat(name, dir_fd=self.output_fd, follow_symlinks=False)\n            except FileNotFoundError:\n                pass\n            else:\n                raise RuntimeError('native56 retained resources: os/user output already exists')\n        block = self.allocation_unit()\n        maximum = OSUSER_LOG_CAP + 4 * OSUSER_SMALL_CAP + OSUSER_QUALIFICATION_CAP\n        # Reserve each finite raw file plus directory/rounding overhead before\n        # request creation or the original f9 mkdir/open. This is observation,\n        # not an atomic quota; all subsequent operations keep the global guard.\n        prospective = maximum + 16 * block\n        reserved = self.reserve(prospective)\n        row = {'index': index, 'actionID': OSUSER_ACTION_IDS[index],\n               'folder': str(OUTPUT / OSUSER_FOLDERS[index]),\n               'state': 'RESERVED', 'reservedAdditionalBytes': prospective,\n               'resourcesBeforeAction': reserved,\n               'nativeTestCommand': False, 'runtimeAcceptance': False}\n        self.osuser_actions.append(row)\n        self.active_osuser = index\n        return {'folder': row['folder'], 'reservedAdditionalBytes': prospective,\n                'resources': reserved}\n\n    def write_osuser_request(self, index, value):\n        need(type(index) is int and 0 <= index < 7 and\n             self.active_osuser == index and self.osuser_actions[index]['state'] == 'RESERVED' and\n             type(value) is dict and\n             value.get('schema') == 'pinkha-native56-osuser-fixed-exec-request-v1' and\n             value.get('actionID') == OSUSER_ACTION_IDS[index],\n             'one actual exact-action feeder request')\n        record = self.write_json('osuser-request-%d.json' % index, value, OSUSER_SMALL_CAP)\n        self.osuser_actions[index]['state'] = 'REQUEST_RETAINED'\n        self.osuser_actions[index]['request'] = dict(record['physical'])\n        return record\n\n    def persist_osuser(self, path, value):\n        path = Path(path)\n        need(self.active_osuser is not None and\n             path.parent == OUTPUT / OSUSER_FOLDERS[self.active_osuser] and\n             path.name in ('started.json', 'result.json') and\n             self.osuser_actions[self.active_osuser]['state'] == 'REQUEST_RETAINED',\n             'preserve only original current os/user f9 start/result, including failure')\n        return self.write_json(str(path.relative_to(OUTPUT)), value, OSUSER_SMALL_CAP)\n\n    def read_osuser_log(self, path):\n        path = Path(path)\n        need(path.parent.parent == OUTPUT and path.parent.name in OSUSER_FOLDERS and\n             path.name == 'original.log', 'one of seven exact original os/user logs')\n        index = OSUSER_FOLDERS.index(path.parent.name)\n        need(index < len(self.osuser_actions), 'log belongs to an actually reserved action')\n        self.guard(force=True)\n        raw, physical = self.read_owned_file(str(path.relative_to(OUTPUT)), OSUSER_LOG_CAP)\n        self.guard(force=True)\n        return raw, physical\n\n    def read_osuser_originals(self, index):\n        need(type(index) is int and 0 <= index < len(self.osuser_actions),\n             'actual reserved observation index')\n        folder = OSUSER_FOLDERS[index]\n        names = {\n            'request': ('osuser-request-%d.json' % index, OSUSER_SMALL_CAP),\n            'mapping': ('osuser-exec-%d.json' % index, OSUSER_SMALL_CAP),\n            'started': (folder + '/started.json', OSUSER_SMALL_CAP),\n            'result': (folder + '/result.json', OSUSER_SMALL_CAP),\n            'log': (folder + '/original.log', OSUSER_LOG_CAP)}\n        result = {}\n        self.guard(force=True)\n        for key, (relative_name, cap) in names.items():\n            raw, custody = self.read_owned_file(relative_name, cap)\n            result[key] = {'raw': raw, 'pin': whole_pin(raw), 'custody': custody}\n        self.guard(force=True)\n        return result\n\n    def retain_osuser_evidence(self, index, process_row, value):\n        need(type(index) is int and self.active_osuser == index and\n             self.osuser_actions[index]['state'] == 'REQUEST_RETAINED' and\n             normal_owned_row(process_row) and type(value) is dict,\n             'retain one normally closed observation with separately qualified evidence')\n        originals = self.read_osuser_originals(index)\n        started = json.loads(originals['started']['raw'])\n        result = json.loads(originals['result']['raw'])\n        need(result == process_row and type(started) is dict and\n             started.get('pid') == result.get('pid') == result.get('pgid') and\n             started.get('argv') == result.get('argv') and\n             started.get('cwd') == result.get('cwd') and\n             result.get('logSHA256') == originals['log']['pin']['sha256'],\n             'whole actual original f9 start/result/log join, never synthetic process rows')\n        retained = self.write_json(OSUSER_FOLDERS[index] + '/qualification.json',\n                                   value, OSUSER_QUALIFICATION_CAP)\n        row = self.osuser_actions[index]\n        row['state'] = 'RETAINED_ORIGINALS_NOT_RUNTIME_ACCEPTANCE'\n        row['originalPins'] = {key: dict(item['custody']) for key, item in originals.items()}\n        row['qualification'] = dict(retained['physical'])\n        row['resourcesAfterAction'] = self.guard(force=True)\n        self.active_osuser = None\n        return retained\n\n    def audit_osuser_retained(self):\n        need(self.active_osuser is None and len(self.osuser_actions) == 7 and\n             all(row['state'] == 'RETAINED_ORIGINALS_NOT_RUNTIME_ACCEPTANCE'\n                 for row in self.osuser_actions),\n             'all seven distinct observations closed before final retention')\n        for row in self.osuser_actions:\n            originals = self.read_osuser_originals(row['index'])\n            for key, item in originals.items():\n                prior = row['originalPins'][key]\n                need(item['pin'] == {name: prior[name] for name in\n                                    ('gitBlob', 'bytes', 'sha256')} and\n                     item['custody']['before'] == item['custody']['opened'] ==\n                     item['custody']['after'] == item['custody']['named'] ==\n                     prior['after'],\n                     'complete retained original os/user bytes and same full11')\n            name = OSUSER_FOLDERS[row['index']] + '/qualification.json'\n            raw, now = self.read_owned_file(name, OSUSER_QUALIFICATION_CAP)\n            prior = row['qualification']\n            need(whole_pin(raw) == {key: prior[key] for key in\n                                   ('gitBlob', 'bytes', 'sha256')} and\n                 now['before'] == now['opened'] == now['after'] == now['named'] ==\n                 prior['after'], 'same complete original observation qualification')\n        return {'observations': 7, 'allOriginalBodiesRetainedAndUnchanged': True,\n                'nativeTestCommandsOrEventsCounted': 0, 'runtimeAcceptance': False}\n\n    def fixture_directories(self):\n",
+      "count": 1
+    },
+    {
+      "label": "final provisional receipts require retained observation audits",
+      "before": "        self.finalized = True\n        primary = self.write_json('result.json', provisional)\n",
+      "after": "        observation_check_before = self.audit_osuser_retained()\n        self.finalized = True\n        primary = self.write_json('result.json', provisional)\n",
+      "count": 1
+    },
+    {
+      "label": "final seven original observations are checked after both provisional writes",
+      "before": "        final_source_input_check()\n        resource_check = self.guard(force=True)\n",
+      "after": "        final_source_input_check()\n        observation_check_after = self.audit_osuser_retained()\n        resource_check = self.guard(force=True)\n",
+      "count": 1
+    },
+    {
+      "label": "final retention exposes separate observation custody only",
+      "before": "                'originalSuccessfulJobStillRequired': True,\n                'standaloneRuntimeAcceptance': False}\n",
+      "after": "                'osuserOriginalsBeforeWrites': observation_check_before,\n                'osuserOriginalsAfterWrites': observation_check_after,\n                'originalSuccessfulJobStillRequired': True,\n                'standaloneRuntimeAcceptance': False}\n",
+      "count": 1
+    },
+    {
+      "label": "failure API takes a distinct bounded observation ledger",
+      "before": "    def failure_retention(self, error, phase, processes):\n",
+      "after": "    def failure_retention(self, error, phase, processes, dependency_processes=None):\n",
+      "count": 1
+    },
+    {
+      "label": "validate separate current observations without altering four native rows",
+      "before": "        need(all(type(row) is dict for row in processes), 'actual current f9 rows only')\n",
+      "after": "        need(all(type(row) is dict for row in processes), 'actual current f9 rows only')\n        dependency_processes = [] if dependency_processes is None else dependency_processes\n        need(type(dependency_processes) is list and len(dependency_processes) <= 7 and\n             all(type(row) is dict for row in dependency_processes),\n             'separate seven actual os/user f9 rows, no native event count expansion')\n        dependency_started = [row for row in dependency_processes if 'pid' in row]\n        all_started = [row for row in processes + dependency_processes if 'pid' in row]\n",
+      "count": 1
+    },
+    {
+      "label": "failure explicitly distinguishes native and osuser owned groups",
+      "before": "                   'noOwnedGroupStarted': not any('pid' in row for row in processes),\n",
+      "after": "                   'noOwnedGroupStarted': not any('pid' in row for row in processes),\n                   'originalCountFieldsCoverFourNativeCommandsOnly': True,\n                   'osuserGroupsRecorded': len(dependency_processes),\n                   'osuserGroupsStarted': len(dependency_started),\n                   'allCurrentStartedGroupsPositivelyAbsent': bool(all_started) and all(\n                       row.get('processGroupAbsent') is True for row in all_started),\n                   'noCurrentGroupStarted': not all_started,\n",
+      "count": 1
+    },
+    {
+      "label": "resource observations keep independent bounded action counter and states",
+      "before": "                'receiptAttempts': self.retention_attempts,\n",
+      "after": "                'receiptAttempts': self.retention_attempts,\n                'osuserReceiptAttempts': self.osuser_receipt_attempts,\n                'osuserActionStates': [{'index': row['index'], 'actionID': row['actionID'],\n                                        'state': row['state']} for row in self.osuser_actions],\n                'osuserActiveIndex': self.active_osuser,\n                'osuserRowsCountAsNativeTestEvents': False,\n",
+      "count": 1
+    }
+  ],
+  "wholeForwardEqual": true,
+  "wholeInverseEqual": true,
+  "definitionMap": {
+    "unchanged": [
+      {
+        "name": "need",
+        "sha256": "7c9971ac2daa5716a4362883d8c2c601f1e25bbafe9e5833b48325d88bfff187",
+        "bytes": 115
+      },
+      {
+        "name": "full11",
+        "sha256": "edc73dc7afc643c0d67c39bba546aea8609dc6b64cc9f84326544639aa3281af",
+        "bytes": 207
+      },
+      {
+        "name": "owner5",
+        "sha256": "8cff2ef34d2f6de20de407a254fc7ead8c7452510ea9e4608a09d0f0b71b338b",
+        "bytes": 43
+      },
+      {
+        "name": "whole_pin",
+        "sha256": "5c109d0dd16be125f009dc07234d51a4a5f61c43b13dec409a8e216cbe379286",
+        "bytes": 235
+      },
+      {
+        "name": "regular_private",
+        "sha256": "8250d7cb71e132e2a77d91598ccc54cf7746fd7d675815b9c7b5ce231e2dd7ef",
+        "bytes": 215
+      },
+      {
+        "name": "directory_private",
+        "sha256": "f15db062277e6f359c88884c29037ca50a66bf87f87aa9ebbee9a6bca055b2d7",
+        "bytes": 179
+      },
+      {
+        "name": "canonical_identity",
+        "sha256": "b6c67e07b863f6fe087c7d5547ffc282ed292f650dfbcbbe48dada0afd05aeff",
+        "bytes": 250
+      },
+      {
+        "name": "canonical_relative",
+        "sha256": "5421675729c0a8d34ab5a898703224d9c95bf0539cdd12fcb7e142f49fbaafeb",
+        "bytes": 371
+      },
+      {
+        "name": "normal_owned_row",
+        "sha256": "0982981baa7cfaa3bfadd323c61c05a5c1376f56afcf774624e2c18bd1d22dc9",
+        "bytes": 944
+      },
+      {
+        "name": "check_deadline",
+        "sha256": "7318ef90cd72c750e33258947f7220f842d02bef53f7d763ca5af1a22eb2f586",
+        "bytes": 253
+      },
+      {
+        "name": "check_roots",
+        "sha256": "81ef86f2182251d70a241a9a5fccab112b6c109b10dc0c86ae65f9699a2c9364",
+        "bytes": 1092
+      },
+      {
+        "name": "acquire",
+        "sha256": "519e9e91425ca22b54db0fbfeca7f17661523b1e7e27e97ada6bf289cf86949d",
+        "bytes": 575
+      },
+      {
+        "name": "close_fd",
+        "sha256": "22b36f121a823c114e5ff5b3d47616fa34f5461a1997ad1ea01975ee99fbdd3e",
+        "bytes": 426
+      },
+      {
+        "name": "open_directory",
+        "sha256": "dc64fd40b56a9e8bc0e0a0a54ae31fd42945fbd81789d4dcbd2fff0b65a713b2",
+        "bytes": 1931
+      },
+      {
+        "name": "memory_available",
+        "sha256": "e953750c78b0dbdcebe7f1d1f198db9ecf3b867961b05ae48168955fb0cbca83",
+        "bytes": 1323
+      },
+      {
+        "name": "filesystem_free",
+        "sha256": "e8d9eed3c273483533e299fec2d5b7821abe23b8be64fd91c25bbd6d477a714c",
+        "bytes": 338
+      },
+      {
+        "name": "guard",
+        "sha256": "30d93665e8f6d2efd6177ab784db41f16e10f54ca180eeae2bfba433f64edd9a",
+        "bytes": 2537
+      },
+      {
+        "name": "admit",
+        "sha256": "f90ff6e8a57e1143407f1a2cc076ccfdf3718f7ec3c90bfc4e37daf1935474d4",
+        "bytes": 844
+      },
+      {
+        "name": "begin_source_stage",
+        "sha256": "20a1a0e9fdfca036e2a39ec9ab1736ed12a854b24ef8519954f4496153eee67a",
+        "bytes": 582
+      },
+      {
+        "name": "finish_source_stage",
+        "sha256": "a1dffdb53f9f389fef69573d379bc772eb5c3cfdece929aea19a380ab591b7bb",
+        "bytes": 686
+      },
+      {
+        "name": "reserve",
+        "sha256": "8cbf1dc45de2715be4cb9a9f345b4370882b291d7d979d5c2e837ccc685935ce",
+        "bytes": 1646
+      },
+      {
+        "name": "create_output",
+        "sha256": "fbedd8d9c8f26b7d694f56a752f3fc69a97dee980874b70d6a6e87442ec8a624",
+        "bytes": 1693
+      },
+      {
+        "name": "create_private_directory",
+        "sha256": "f83ac76b1a9ab77966f335d133e6ff25abd01bf14716fcb08ec053616a4733e8",
+        "bytes": 861
+      },
+      {
+        "name": "allocation_unit",
+        "sha256": "ffe972bf02576c5cb073b0aef438509858340cc05c71cf213453783367f9188b",
+        "bytes": 303
+      },
+      {
+        "name": "encode_json",
+        "sha256": "3ee1152a33afd3ffedf2f273214af9f701e40f92242af5bbf78bd966f3065ff3",
+        "bytes": 2116
+      },
+      {
+        "name": "persist_command",
+        "sha256": "25d67b2cbcb2441a31f0b4d90ae6682844c00ccd8ad141c4604960d30710f4fb",
+        "bytes": 340
+      },
+      {
+        "name": "read_original_log",
+        "sha256": "cd0d8170d1cc16c30f443b036727513a1180312b6a2f403362d17c2dda2ec32b",
+        "bytes": 438
+      },
+      {
+        "name": "fixture_directories",
+        "sha256": "d961e2b9afaf3d5f9622bf02a10950425c4e6ddc533574f3b2232185ba6f9672",
+        "bytes": 816
+      },
+      {
+        "name": "enter_finalization",
+        "sha256": "68709146527926642944fc528eb472ba18c5f369505b59689dd82813fff3cee1",
+        "bytes": 404
+      },
+      {
+        "name": "close",
+        "sha256": "d3031c6f25c14dc6ec11886dca653cc4d76add61e3b5f5585450abeb394cbfbb",
+        "bytes": 787
+      }
+    ],
+    "changed": [
+      "__init__",
+      "allocation",
+      "receipt_name",
+      "read_owned_file",
+      "write_json",
+      "retain_command_evidence",
+      "final_retention",
+      "failure_retention",
+      "observations"
+    ],
+    "added": [
+      "osuser_path",
+      "begin_osuser_action",
+      "write_osuser_request",
+      "persist_osuser",
+      "read_osuser_log",
+      "read_osuser_originals",
+      "retain_osuser_evidence",
+      "audit_osuser_retained"
+    ]
+  },
+  "unchangedOriginalDeclarations": [
+    "MIB, GIB = 1024 * 1024, 1024 * 1024 * 1024",
+    "OUTPUT = Path('/mnt/development/projects/evidence/pinkha-w1-structural-native56-20261129-runtime1')",
+    "CACHE = Path('/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127')",
+    "ROOT_FLOOR, DEV_FLOOR = 2 * GIB, 512 * MIB",
+    "ROOT_RESERVE, OUTPUT_CAP, CACHE_CAP = 32 * MIB, 640 * MIB, 512 * MIB",
+    "MAIN_SECONDS, FINAL_SECONDS, OUTER_SECONDS = 900, 90, 1050",
+    "LOG_CAP, RECEIPT_CAP = 16 * MIB, 8 * MIB",
+    "MAX_COMPONENT_FDS, MAX_CENSUS_ENTRIES, CENSUS_SECONDS = 6, 100000, 8",
+    "OWNED_SIGNALS = {signal.SIGALRM, signal.SIGTERM, signal.SIGINT}",
+    "COMMAND_IDS = ('sdk-object34', 'sdk-crdt13', 'any-editor6', 'any-migrationnative3')",
+    "TOP_RECEIPTS = frozenset((",
+    "COMMAND_RECEIPTS = frozenset(('started.json', 'result.json', 'qualification.json'))",
+    "PRIVATE_SUBDIRECTORIES = frozenset(('source', 'fixtures', 'temporary'))"
+  ],
+  "finiteChange": "Seven exact os/user observation folders and request/mapping names; 28 separate owner writes. Mapping files are child-only, with no owner synthesis path. Four native IDs and their 24-attempt counter are unchanged.",
+  "remaining": "Aggregate owner/current source and GNU5/Root osuser qualifier/Native117/Swift23/T2 release/current capacity gates remain mandatory."
+}

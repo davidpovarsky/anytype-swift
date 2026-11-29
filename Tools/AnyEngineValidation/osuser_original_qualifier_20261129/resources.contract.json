@@ -1,0 +1,128 @@
+{
+  "schema": "pinkha-native56-seven-observation-resource-contract-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_NOT_RUN",
+  "source": {
+    "gitBlob": "c5f88072cf574f593e9792d1b80c13fca3f1a09a",
+    "bytes": 54097,
+    "sha256": "5867b4b5b46303075b8e1731f6448fc6f995a85253402074554fafb9fd5ad8d4"
+  },
+  "inverse": {
+    "gitBlob": "ed764e6304bc8318b3aa726be0b58cc4b8a8aa7e",
+    "bytes": 24136,
+    "sha256": "913b72fe846c268f056b2e0682da5e961e5c3b81589efa686d0d2d74a99bb417"
+  },
+  "donor": {
+    "gitBlob": "3717aad6bcafe9331c93e00b7a8a3c7f9529ebb8",
+    "bytes": 42440,
+    "sha256": "662aa3f87832b1241b7757052de7c586da273fc99e0071e93c5d40bdeee34966"
+  },
+  "fixedActionPacket": {
+    "gitBlob": "ef82f7002839ca84a3e958e465fb3037b477e702",
+    "bytes": 37630,
+    "sha256": "78c07f0b298d47396016087a48c14299f90d62171bdea36d55e0ac76457be6a5"
+  },
+  "unchanged": {
+    "nativeCommandIDs": [
+      "sdk-object34",
+      "sdk-crdt13",
+      "any-editor6",
+      "any-migrationnative3"
+    ],
+    "nativeParents": 24,
+    "nativeChildren": 32,
+    "nativeOwnerReceiptAttempts": 24,
+    "rootFloorBytes": 2147483648,
+    "rootAdmissionReserveBytes": 33554432,
+    "developmentFloorBytes": 536870912,
+    "ownedOutputCapBytes": 671088640,
+    "cacheGrowthCapBytes": 536870912,
+    "mainSeconds": 900,
+    "finalSeconds": 90,
+    "outerSeconds": 1050,
+    "nativeOriginalLogBytes": 16777216,
+    "originalReceiptCapBytes": 8388608,
+    "metadataCensusEntries": 100000,
+    "metadataCensusSeconds": 8,
+    "componentFDs": 6,
+    "signalsMaskedAtFDAndCreationBookkeeping": [
+      "SIGALRM",
+      "SIGTERM",
+      "SIGINT"
+    ],
+    "fixtureAndCachePayloadReads": 0,
+    "sourceStageSerialReservation": "Original begin/finish-source-phase and cumulative reservation bodies unchanged."
+  },
+  "added": {
+    "actions": 7,
+    "ownerReceiptAttempts": 28,
+    "folderNames": [
+      "osuser-observation-0",
+      "osuser-observation-1",
+      "osuser-observation-2",
+      "osuser-observation-3",
+      "osuser-observation-4",
+      "osuser-observation-5",
+      "osuser-observation-6"
+    ],
+    "requestNames": [
+      "osuser-request-0.json",
+      "osuser-request-1.json",
+      "osuser-request-2.json",
+      "osuser-request-3.json",
+      "osuser-request-4.json",
+      "osuser-request-5.json",
+      "osuser-request-6.json"
+    ],
+    "childMappingNames": [
+      "osuser-exec-0.json",
+      "osuser-exec-1.json",
+      "osuser-exec-2.json",
+      "osuser-exec-3.json",
+      "osuser-exec-4.json",
+      "osuser-exec-5.json",
+      "osuser-exec-6.json"
+    ],
+    "originalF9Files": [
+      "started.json",
+      "original.log",
+      "result.json"
+    ],
+    "qualificationFile": "qualification.json",
+    "caps": {
+      "originalLog": 131072,
+      "request": 32768,
+      "childMapping": 32768,
+      "started": 32768,
+      "result": 32768,
+      "qualification": 1048576
+    },
+    "prospectiveReservation": "Before request creation or f9 mkdir, reserve 131072 + 4*32768 + 1048576 + 16*actualAllocationUnit bytes under the existing global guard; later writes/readback/censuses retain all original gates.",
+    "noExtraGlobalAllocation": true,
+    "noNewAdmissionOrClockReset": true
+  },
+  "methods": {
+    "begin_osuser_action": "(index) requires source_stage_completed, OWNED phase, the exact next index and no active prior action; all prior original sets must be retained. All three names must be absent.",
+    "write_osuser_request": "(index,value) retains the exact current request through original exclusive/fsync/whole-readback write_json, then marks only REQUEST_RETAINED.",
+    "persist_osuser": "(path,value) is the save callback for original f9, restricted to current started/result, preserving failure rows as well as success.",
+    "read_osuser_log": "(path) returns exact complete bytes and separate physical custody at 131072-byte cap; it never synthesizes stdout/stderr.",
+    "read_osuser_originals": "(index) returns request/mapping/started/result/log, each exactly {raw,pin,custody}; pin is only {gitBlob,bytes,sha256}. All five files are whole-read through actual output dir_fd chains.",
+    "retain_osuser_evidence": "(index,process_row,value) independently joins retained start/result/log and normal actual f9 row, then retains the separately qualified supplied evidence. It marks RETAINED_ORIGINALS_NOT_RUNTIME_ACCEPTANCE and closes the serial slot.",
+    "audit_osuser_retained": "() requires all seven closed sets; rereads all five raw originals plus qualification and joins complete pins and prior full11. Called both before and after final provisional owner receipts.",
+    "failure_retention": "Existing first three arguments remain; optional dependency_processes is a separate list of at most seven actual f9 rows. Original four-native row counts are explicitly labeled; additional all-current-group fields distinguish both populations."
+  },
+  "authority": {
+    "childMappingCannotBeWrittenByOwner": true,
+    "ownerHasNoSpawnFunction": true,
+    "retainedReceiptIsStandaloneRuntimeAcceptance": false,
+    "requiredFinalQualifier": "Root's separate source-pinned os/user original-f9/feeder/current-input qualifier must run in the concrete adapter before retain_osuser_evidence.",
+    "sharedGNU5": "The aggregate owns one GNU5Observation and one before/after pair. This resource module creates no GNU reader or additional GNU control-read budget.",
+    "beforeFirstF9": "Concrete owner must preserve closed literal environment, current full anchors, all source/model/control/tool/GNU/cache/release admission, complete source stage and exclusive serial schedule.",
+    "afterLastF9": "Complete current input/source/generated-build/native-event qualification remains in the aggregate owner; final resource receipts remain explicitly provisional.",
+    "noCurrentExecution": "GNU5 successful original, Native117/Swift23/T2 release and unchanged live capacity are absent. No host, parse, compiler or test action performed."
+  },
+  "derivation": {
+    "literalRules": 15,
+    "wholeForwardAndInverse": true,
+    "priorRootPeerScope": "Original 3717 source/resource peer remains historical; no automatic extension to these new methods."
+  }
+}

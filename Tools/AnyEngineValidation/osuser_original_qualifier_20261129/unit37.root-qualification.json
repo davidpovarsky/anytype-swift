@@ -1,0 +1,158 @@
+{
+  "schema": "pinkha-osuser-pure-unit37-root-qualification-v1",
+  "status": "QUALIFIED_ACTUAL_PURE_UNIT37_PASS_NO_ENGINE_RUNTIME_CREDIT",
+  "worker": {
+    "gitBlob": "503de481216d2e5da1acb597cc3bc6bb19f404c2",
+    "bytes": 477796,
+    "sha256": "845cfdf737d9c650e488222bdf3ecd993388ae78ee22f51cc9dc13934f5611cf"
+  },
+  "contract": {
+    "gitBlob": "b4473bac2744a98dfe5908fb5212bf9d3a2b726e",
+    "bytes": 4861,
+    "sha256": "d54215528eeac552a2925e49d597345a1d9e1286fb857bc9b86283dc149478dd"
+  },
+  "subject": {
+    "gitBlob": "a62b8e6d726ff193f3126d0ed428e5043ddf6044",
+    "bytes": 50550,
+    "sha256": "f49d95e580464caa580e5046af8b2f307ffa124c42036b8992bfc25dda029f1f"
+  },
+  "fixtures": {
+    "gitBlob": "e4f25a86677a8ff02fcf6da5240d4fa5d5b241c2",
+    "bytes": 295333,
+    "sha256": "28d6a71584eab237cb590d5d1e0c7fff7c4f5fcc4ce15edab803d23cdb81093b"
+  },
+  "originalProvider": {
+    "gitBlob": "bbf2c821d9342782c22d29febbbd80b554ed7681",
+    "bytes": 10482,
+    "sha256": "817555b01899aa818e6bf8aea06d538c6334b9c4242539be0e3d9c7f1739da4a"
+  },
+  "originalStdout": {
+    "gitBlob": "99a2991a119f89c8a990fdcf87f741e6d1203bf9",
+    "bytes": 9081,
+    "sha256": "9b5c5e28a960524d8b2d94b5224f1068a1468cb66bce6b149fe47d3ff2d11789"
+  },
+  "observed": {
+    "providerOK": true,
+    "providerExitCode": 0,
+    "providerDurationSeconds": 0.28,
+    "workerElapsedSeconds": 0.22446835692971945,
+    "interpreter": "python3",
+    "cwd": "/mnt/development/projects",
+    "cleanup": true,
+    "providerFields": [
+      "ok",
+      "interpreter",
+      "sudo",
+      "cwd",
+      "cleanup",
+      "command",
+      "output",
+      "duration",
+      "returncode",
+      "_notice"
+    ],
+    "explicitErrorTimeoutTruncationFieldsReturned": false,
+    "completeOutputQualification": "The actual synchronous provider reports ok=true/returncode0 and the entire single JSON output contains all37ordered case rows with exact source/fixture pins. This surface returns no explicit error, timeout or truncated fields; none is invented as null/false. Completeness is verified from the entire bounded expected report.",
+    "positiveCases": 9,
+    "negativeCases": 28,
+    "completeCaseNames": [
+      "exact-action-0-with-two-aliases-one-post-probe-byte-witness",
+      "exact-action-1-with-two-aliases-one-post-probe-byte-witness",
+      "exact-action-2-with-two-aliases-one-post-probe-byte-witness",
+      "exact-action-3-with-two-aliases-one-post-probe-byte-witness",
+      "exact-action-4-with-two-aliases-one-post-probe-byte-witness",
+      "exact-action-5-with-two-aliases-one-post-probe-byte-witness",
+      "exact-action-6-with-two-aliases-one-post-probe-byte-witness",
+      "existing-GNU-header-authority-no-new-payload-read",
+      "exact-empty-IPv4-route-representation",
+      "whole-action-argv-tamper",
+      "whole-action-provenance-tamper",
+      "raw-log-byte-pin-tamper",
+      "retained-file-identity-rebound",
+      "wrong-parent-f9-argv",
+      "mismatched-original-pid",
+      "forced-cleanup-is-not-success",
+      "unproved-group-absence",
+      "fabricated-startTicks-field",
+      "mismatched-original-log-digest",
+      "no-fresh-child-network-namespace",
+      "capability-retained",
+      "negative-network-control-permitted",
+      "stdin-unsealed",
+      "raised-child-fd-limit",
+      "unknown-mapping-field",
+      "boolean-GNU-pair-counter",
+      "different-GNU-original-after",
+      "retroactive-consumed-byte-claim",
+      "two-aliases-conflicting-byte-witness",
+      "fresh-header-payload-count-mismatch",
+      "source-full11-changed",
+      "control-lineage-rebound",
+      "dependency-outside-allowed-roots",
+      "diagnostic-hidden-in-combined-log",
+      "duplicate-original-JSON-key",
+      "malformed-IPv4-route-header",
+      "non-loopback-IPv4-destination"
+    ],
+    "actualLimits": {
+      "AS": {
+        "after": [
+          268435456,
+          268435456
+        ],
+        "before": [
+          -1,
+          -1
+        ]
+      },
+      "CPU": {
+        "after": [
+          8,
+          8
+        ],
+        "before": [
+          -1,
+          -1
+        ]
+      },
+      "absoluteSeconds": 10,
+      "core": {
+        "after": [
+          0,
+          0
+        ],
+        "before": [
+          0,
+          -1
+        ]
+      },
+      "receivedPayloadBytes": 393216,
+      "stdoutBytes": 24576,
+      "workSeconds": 8
+    },
+    "processLifetimeUsage": {
+      "maxRSSKiB": 64480,
+      "scope": "Original process-lifetime high-water; not a fresh-worker or incremental peak.",
+      "systemCPUSeconds": 0.019167,
+      "userCPUSeconds": 0.23793299999999998
+    }
+  },
+  "truthBoundary": {
+    "fixturesSynthetic": true,
+    "realGNUObservations": 0,
+    "realNativeTestEvents": 0,
+    "childProcessesRequestedByWorker": 0,
+    "networkRequestedByWorker": false,
+    "targetFileReadsOrWritesRequestedByWorker": false,
+    "sourceInstalled": false,
+    "runtimeAcceptance": false,
+    "stdlibInterpreterIOExcludedFromNoTargetIOClaim": true
+  },
+  "testMeaning": "Actual pure Python qualifier execution on fixed simulated protocol witnesses: all7action shapes plus alias/header-authority/empty-route positives, and28specific malformed or altered input cases. Each negative had to fail at its intended explicit refusal boundary. This proves validator behavior under these cases, not that the simulated operating-system/process/GNU facts occurred.",
+  "remaining": [
+    "Independent source peer and actual adapter binding",
+    "Actual current resource/tool/cache/GNU original and one pair",
+    "Seven actual owned dependency observations and all final current-input/original audits",
+    "All remaining native/journal/Heart engine acceptance"
+  ]
+}

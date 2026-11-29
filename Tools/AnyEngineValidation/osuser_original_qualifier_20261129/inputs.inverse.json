@@ -1,0 +1,109 @@
+{
+  "schema": "pinkha-native56-osuser-current-input-source-derivation-v1",
+  "status": "SOURCE_ONLY_LITERAL_FORWARD_AND_INVERSE_CLOSED_NO_PARSE_OR_EXECUTION",
+  "predecessor": {
+    "gitBlob": "877452c9f7d029754284e82c8680eecbb818f172",
+    "bytes": 35117,
+    "sha256": "d2b4122c260b31fb0bf3c6de00549a4068828ccb55d5beb2bdf6661fe358de9f"
+  },
+  "current": {
+    "gitBlob": "0ebfbe55efef2c82a0c057bf955dc0b4895f4047",
+    "bytes": 36783,
+    "sha256": "7a9103ecf224a886dd27210461b0b7eca1dbda6b8a1e10ed791be00805b4f099"
+  },
+  "rules": [
+    {
+      "label": "join existing GNU namespace, symlink and logical-alias authority before first current walk",
+      "count": 1,
+      "before": "        self.gnu_files = self.gnu.files\n        need(type(self.gnu_files) is dict and CC in self.gnu_files,\n",
+      "after": "        self.gnu_files = self.gnu.files\n        existing_ledger = self.gnu.input_ledger\n        need(type(existing_ledger) is dict and\n             all(type(existing_ledger.get(key)) is list for key in\n                 ('namespaces', 'symlinks', 'logicalAliases')),\n             'actual successful GNU5 current namespace/link/alias ledger')\n        for row in existing_ledger['namespaces']:\n            need(set(row) == {'path', 'metadata11'}, 'closed shared namespace row')\n            self.namespace(absolute(row['path']), identity(row['metadata11']))\n        for row in existing_ledger['symlinks']:\n            need(set(row) == {'path', 'metadata11', 'targetBase64'} and\n                 row['path'] not in self.links and len(self.links) < MAX_LINKS,\n                 'unique bounded shared current symlink row')\n            absolute(row['path'])\n            identity(row['metadata11'])\n            self.links[row['path']] = copy.deepcopy(row)\n        self.gnu_aliases = {}\n        for row in existing_ledger['logicalAliases']:\n            need(set(row) == {'path', 'physicalPath'} and\n                 row['path'] not in self.gnu_aliases and len(self.gnu_aliases) < 4096,\n                 'unique bounded shared logical-to-physical row')\n            self.gnu_aliases[absolute(row['path'])] = absolute(row['physicalPath'])\n        need(type(self.gnu_files) is dict and CC in self.gnu_files,\n"
+    },
+    {
+      "label": "each shared logical header route remains its original successful physical route",
+      "count": 1,
+      "before": "                if last:\n                    result = {\"requestedPath\": requested, \"physicalPath\": path,\n",
+      "after": "                if last:\n                    if header and requested in self.gnu_aliases:\n                        need(path == self.gnu_aliases[requested],\n                             'same qualified GNU5 logical-to-physical header mapping')\n                    result = {\"requestedPath\": requested, \"physicalPath\": path,\n"
+    },
+    {
+      "label": "initial input failure is permanent for this one owner reader",
+      "count": 1,
+      "before": "    def prepare(self):\n        need(not self._prepared and self.active is None and self.completed == 0,\n",
+      "after": "    def prepare(self):\n        try:\n            return self._prepare_once()\n        except BaseException:\n            self.failed = True\n            raise\n\n    def _prepare_once(self):\n        need(not self._prepared and self.active is None and self.completed == 0,\n"
+    },
+    {
+      "label": "validate path element types before unique-set construction",
+      "count": 1,
+      "before": "                 type(reported_paths) is list and 0 < len(reported_paths) <= MAX_HEADERS and\n                 len(set(reported_paths)) == len(reported_paths) and\n                 all(type(path) is str for path in reported_paths),\n",
+      "after": "                 type(reported_paths) is list and 0 < len(reported_paths) <= MAX_HEADERS and\n                 all(type(path) is str for path in reported_paths) and\n                 len(set(reported_paths)) == len(reported_paths),\n"
+    }
+  ],
+  "exactWholeForward": true,
+  "exactWholeInverse": true,
+  "supportingPhysicalDriverShape": {
+    "capsulePin": "56eca29b0cacbbfb490ca477eaa597439211d696",
+    "observationPin": {
+      "gitBlob": "4c883632e3f5f1a51e10faad59a94ef7f3f6257d",
+      "bytes": 124711,
+      "sha256": "43fa4ab45a1687461175c3b69932a8ef676c1b79561e70362499df1d0153d1d6"
+    },
+    "driver": {
+      "beforeOpenAfterFinalFull11Equal": true,
+      "bytes": 990040,
+      "elf": {
+        "class": 64,
+        "declaredDynamicStrings": {},
+        "dynamicStringTable": {
+          "addressedRangeBytes": 556,
+          "addressedRanges": 2,
+          "declaredBytes": 1652,
+          "fileOffset": 4632
+        },
+        "dynamicStringsAreNotFilesystemDiscovery": true,
+        "endianness": "little",
+        "interpreter": "/lib/ld-linux-aarch64.so.1",
+        "machine": 183,
+        "neededNames": [
+          "libc.so.6",
+          "ld-linux-aarch64.so.1"
+        ],
+        "programHeaders": 10,
+        "type": 2
+      },
+      "first16BytesBase64": "f0VMRgIBAQMAAAAAAAAAAA==",
+      "metadata11": [
+        "2049",
+        "102372",
+        "33261",
+        "0",
+        "0",
+        "1",
+        "990040",
+        "1936",
+        "1795936966811148621",
+        "1766091591000000000",
+        "1795391112788940428"
+      ],
+      "path": "/usr/bin/aarch64-linux-gnu-gcc-13",
+      "requestedPaths": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13"
+      ],
+      "roles": [
+        "driver"
+      ],
+      "sha256": "a20520ee21543f243d40636a9181a142c45ecd989de31ab86b99a8ea5ada870d",
+      "wholeBytesHashed": true
+    }
+  },
+  "driverEvidenceScope": "The retained failed GNU3 observation establishes the exact existing physical driver-row shape only. Runtime authority still requires the one successful GNU5Observation original and its current before/after pair; no failed observation is admitted as success.",
+  "reviewedConcreteBoundaries": [
+    "No subprocess, writable open, file creation, directory enumeration, or fresh GNU consumer is present.",
+    "One borrowed anchored root, source-pinned existing GNU object, fixed feeder/library/two Go bodies/CWD, and only explicit reported header paths are consumed.",
+    "Prospective descriptor/count/requested-read bounds precede each corresponding operation; returned bytes are charged to one base allowance or one cumulative new-header allowance.",
+    "Owned FD acquire/register and close/remove mask ALRM/TERM/INT without disabling the caller deadline; failure is permanent for the current reader.",
+    "Each payload/current-metadata result joins the actual descriptor chain and final named chain; known GNU namespaces/links/aliases are seeded and checked.",
+    "New header bytes are first read after the reporting probe and are never labeled as pre-probe consumed bytes.",
+    "The class neither starts nor closes a GNU verification pair and does not reset its 64MiB reader allowance."
+  ],
+  "noRuntimeOrMetadataReplay": true,
+  "noHostAction": true
+}

@@ -1,0 +1,585 @@
+{
+  "schema": "pinkha-native56-osuser-seven-dependency-actions-v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "handoff": {
+    "gitBlob": "eaa2635da0f7faecfbc2afe9cf12c7c0f8d49076",
+    "bytes": 13352,
+    "sha256": "a46c42b028503e1f55d711afea40655e397ebbe1fdacb001e09af5e5e6eb9501"
+  },
+  "originalSourceQualification": {
+    "gitBlob": "907f3efadbe88ae7e38bcc081642d959ad4bfa1f",
+    "bytes": 3757,
+    "sha256": "f6454f047ea0abe7c8b6e7bc507f62187947dd2dd21b0bd97228319b07ffd852"
+  },
+  "sharedPacket": {
+    "gitBlob": "3ae427536cdb2de7d72bde27047cfb2973c958e3",
+    "bytes": 152926,
+    "sha256": "263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1"
+  },
+  "definingGoSources": {
+    "exec": {
+      "gitBlob": "a1647e56a4a681919fa8acf37dea1bce56371c6b",
+      "bytes": 116116,
+      "sha256": "2fb323edc6a7643afd74aa757b01e528f6da4857de5984e8e1e66c461b29b534"
+    },
+    "gcc": {
+      "key": "c_journal68_go_cgo_gcc",
+      "gitBlob": "b8b8d6baec65543f239ccacf88d4ec8919a80ebb",
+      "bytes": 100926,
+      "sha256": "ddb5b7cd1679b327e45968fe163315811fefddd3e5f748b980f1e874e876bb24"
+    },
+    "out": {
+      "key": "c_journal68_go_cgo_out",
+      "gitBlob": "17900c7159bc962328b9162df44a95d148b3af6a",
+      "bytes": 64142,
+      "sha256": "28d13fe56f2bf5449d51b59f276f4458d83b8abe33df64ce0cbf3b4669c51eb4"
+    }
+  },
+  "platform": {
+    "goVersion": "go1.27.4",
+    "GOOS": "linux",
+    "GOARCH": "arm64",
+    "CGO_ENABLED": "1",
+    "configuredCC": "/usr/bin/aarch64-linux-gnu-gcc-13"
+  },
+  "contexts": [
+    "sdk-object34",
+    "any-migrationnative3"
+  ],
+  "canonicalMetadataSHA256": "72071b14fad3da7397f2ec185935d1be99963f7a8f5e792b20ebab07f8e71b57",
+  "canonicalRecordSHA256": "10761b2614444be44809d39333088cd87355d3eb16d97c266e153927c2053c29",
+  "cgoFlags": {
+    "CgoCFLAGS": [
+      "-fno-stack-protector"
+    ],
+    "CgoCPPFLAGS": [],
+    "CgoCXXFLAGS": [],
+    "CgoFFLAGS": [],
+    "CgoLDFLAGS": [],
+    "CgoPkgConfig": []
+  },
+  "defaultCFlags": [
+    "-O2",
+    "-g"
+  ],
+  "preambles": [
+    {
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/os/user/cgo_lookup_cgo.go",
+      "source": {
+        "gitBlob": "4f78dcad23dbd9ff547a1e759a34c771e8a1b59b",
+        "bytes": 3526,
+        "sha256": "9ed2800b5271dcaa260b4d335dc0b65c45c3ac7a3dc359ce69126f660a19035f"
+      },
+      "fullMetadata11": [
+        "2064",
+        "4729586",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "3526",
+        "8",
+        "1795915070726389306",
+        "1793651780000000000",
+        "1795390907741457233"
+      ],
+      "buildConstraint": "cgo && !osusergo && unix && !android && !darwin",
+      "commentByteRange": [
+        259,
+        1534
+      ],
+      "literalComment": "\n#cgo solaris CFLAGS: -D_POSIX_PTHREAD_SEMANTICS\n#cgo CFLAGS: -fno-stack-protector\n#include <unistd.h>\n#include <sys/types.h>\n#include <pwd.h>\n#include <grp.h>\n#include <stdlib.h>\n#include <string.h>\n\nstatic struct passwd mygetpwuid_r(int uid, char *buf, size_t buflen, int *found, int *perr) {\n\tstruct passwd pwd;\n\tstruct passwd *result;\n\tmemset (&pwd, 0, sizeof(pwd));\n\t*perr = getpwuid_r(uid, &pwd, buf, buflen, &result);\n\t*found = result != NULL;\n\treturn pwd;\n}\n\nstatic struct passwd mygetpwnam_r(const char *name, char *buf, size_t buflen, int *found, int *perr) {\n\tstruct passwd pwd;\n\tstruct passwd *result;\n\tmemset(&pwd, 0, sizeof(pwd));\n\t*perr = getpwnam_r(name, &pwd, buf, buflen, &result);\n\t*found = result != NULL;\n\treturn pwd;\n}\n\nstatic struct group mygetgrgid_r(int gid, char *buf, size_t buflen, int *found, int *perr) {\n\tstruct group grp;\n\tstruct group *result;\n\tmemset(&grp, 0, sizeof(grp));\n\t*perr = getgrgid_r(gid, &grp, buf, buflen, &result);\n\t*found = result != NULL;\n\treturn grp;\n}\n\nstatic struct group mygetgrnam_r(const char *name, char *buf, size_t buflen, int *found, int *perr) {\n\tstruct group grp;\n\tstruct group *result;\n\tmemset(&grp, 0, sizeof(grp));\n\t*perr = getgrnam_r(name, &grp, buf, buflen, &result);\n\t*found = result != NULL;\n\treturn grp;\n}\n",
+      "comment": {
+        "gitBlob": "002fc5665d6ab822c6f5f47abdb23775215e50d2",
+        "bytes": 1275,
+        "sha256": "af8a7351ff900711955f92767a6ea9c4f48b3358ca89d86f037b613ef35102e8"
+      },
+      "directiveLinesBlanked": [
+        {
+          "line": 1,
+          "original": "#cgo solaris CFLAGS: -D_POSIX_PTHREAD_SEMANTICS"
+        },
+        {
+          "line": 2,
+          "original": "#cgo CFLAGS: -fno-stack-protector"
+        }
+      ],
+      "cleanedPreamble": "\n\n\n#include <unistd.h>\n#include <sys/types.h>\n#include <pwd.h>\n#include <grp.h>\n#include <stdlib.h>\n#include <string.h>\n\nstatic struct passwd mygetpwuid_r(int uid, char *buf, size_t buflen, int *found, int *perr) {\n\tstruct passwd pwd;\n\tstruct passwd *result;\n\tmemset (&pwd, 0, sizeof(pwd));\n\t*perr = getpwuid_r(uid, &pwd, buf, buflen, &result);\n\t*found = result != NULL;\n\treturn pwd;\n}\n\nstatic struct passwd mygetpwnam_r(const char *name, char *buf, size_t buflen, int *found, int *perr) {\n\tstruct passwd pwd;\n\tstruct passwd *result;\n\tmemset(&pwd, 0, sizeof(pwd));\n\t*perr = getpwnam_r(name, &pwd, buf, buflen, &result);\n\t*found = result != NULL;\n\treturn pwd;\n}\n\nstatic struct group mygetgrgid_r(int gid, char *buf, size_t buflen, int *found, int *perr) {\n\tstruct group grp;\n\tstruct group *result;\n\tmemset(&grp, 0, sizeof(grp));\n\t*perr = getgrgid_r(gid, &grp, buf, buflen, &result);\n\t*found = result != NULL;\n\treturn grp;\n}\n\nstatic struct group mygetgrnam_r(const char *name, char *buf, size_t buflen, int *found, int *perr) {\n\tstruct group grp;\n\tstruct group *result;\n\tmemset(&grp, 0, sizeof(grp));\n\t*perr = getgrnam_r(name, &grp, buf, buflen, &result);\n\t*found = result != NULL;\n\treturn grp;\n}\n",
+      "cleaned": {
+        "gitBlob": "533e99fea5e5a8185457fe29b489540d00240888",
+        "bytes": 1195,
+        "sha256": "64c7f30ec0ee163719de114d57e0e4bc21be039e288d6cfc922a63671d42445c"
+      }
+    },
+    {
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/os/user/getgrouplist_unix.go",
+      "source": {
+        "gitBlob": "9b033b89815e31f9226a6715b6a75efbcd7c175f",
+        "bytes": 601,
+        "sha256": "c3270991ecea12944ee46ce9633f7df85b7181dcd1e0bf1a7f2213c877e8f674"
+      },
+      "fullMetadata11": [
+        "2064",
+        "4729592",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "601",
+        "8",
+        "1795915070732389343",
+        "1793651780000000000",
+        "1795390907742501560"
+      ],
+      "buildConstraint": "cgo && !osusergo && unix && !android && !aix && !darwin",
+      "commentByteRange": [
+        244,
+        448
+      ],
+      "literalComment": "\n#include <unistd.h>\n#include <sys/types.h>\n#include <grp.h>\n\nstatic int mygetgrouplist(const char* user, gid_t group, gid_t* groups, int* ngroups) {\n\treturn getgrouplist(user, group, groups, ngroups);\n}\n",
+      "comment": {
+        "gitBlob": "495a3cc77db09291a8d3c824ca091f7eea75f2ef",
+        "bytes": 204,
+        "sha256": "f2bdd3f39f61dbe7f4de7f84f3f89684ac16d8a5ac7c154d7b4cb53c769a80be"
+      },
+      "directiveLinesBlanked": [],
+      "cleanedPreamble": "\n#include <unistd.h>\n#include <sys/types.h>\n#include <grp.h>\n\nstatic int mygetgrouplist(const char* user, gid_t group, gid_t* groups, int* ngroups) {\n\treturn getgrouplist(user, group, groups, ngroups);\n}\n",
+      "cleaned": {
+        "gitBlob": "495a3cc77db09291a8d3c824ca091f7eea75f2ef",
+        "bytes": 204,
+        "sha256": "f2bdd3f39f61dbe7f4de7f84f3f89684ac16d8a5ac7c154d7b4cb53c769a80be"
+      }
+    }
+  ],
+  "constants": {
+    "builtinProlog": {
+      "gitBlob": "3bb5aeb4e881f9865b2d7edd3d5ff110bdc45ec6",
+      "bytes": 624,
+      "sha256": "f2c712b1139b5a4eaf3e12982add64717028ecb628d06aea94b3d9c313dd0be1",
+      "text": "\n#line 1 \"cgo-builtin-prolog\"\n#include <stddef.h>\n\n/* Define intgo when compiling with GCC.  */\ntypedef ptrdiff_t intgo;\n\n#define GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; intgo n; } _GoString_;\ntypedef struct { char *p; intgo n; intgo c; } _GoBytes_;\n_GoString_ GoString(char *p);\n_GoString_ GoStringN(char *p, int l);\n_GoBytes_ GoBytes(void *p, int n);\nchar *CString(_GoString_);\nvoid *CBytes(_GoBytes_);\nvoid *_CMalloc(size_t);\n\n__attribute__ ((unused))\nstatic size_t _GoStringLen(_GoString_ s) { return (size_t)s.n; }\n\n__attribute__ ((unused))\nstatic const char *_GoStringPtr(_GoString_ s) { return s.p; }\n"
+    },
+    "gccProlog": {
+      "gitBlob": "1c185b382f54c4cebc2f2106f4c8a57222e77078",
+      "bytes": 1217,
+      "sha256": "3f69fa6daa901ebd49f4e622159d442558506d3b8672d0acf3a2902b65a0f722",
+      "text": "\n#line 1 \"cgo-gcc-prolog\"\n/*\n  If x and y are not equal, the type will be invalid\n  (have a negative array count) and an inscrutable error will come\n  out of the compiler and hopefully mention \"name\".\n*/\n#define __cgo_compile_assert_eq(x, y, name) typedef char name[(x-y)*(x-y)*-2UL+1UL];\n\n/* Check at compile time that the sizes we use match our expectations. */\n#define __cgo_size_assert(t, n) __cgo_compile_assert_eq(sizeof(t), (size_t)n, _cgo_sizeof_##t##_is_not_##n)\n\n__cgo_size_assert(char, 1)\n__cgo_size_assert(short, 2)\n__cgo_size_assert(int, 4)\ntypedef long long __cgo_long_long;\n__cgo_size_assert(__cgo_long_long, 8)\n__cgo_size_assert(float, 4)\n__cgo_size_assert(double, 8)\n\nextern char* _cgo_topofstack(void);\n\n/*\n  We use packed structs, but they are always aligned.\n  The pragmas and address-of-packed-member are only recognized as warning\n  groups in clang 4.0+, so ignore unknown pragmas first.\n*/\n#pragma GCC diagnostic ignored \"-Wunknown-pragmas\"\n#pragma GCC diagnostic ignored \"-Wpragmas\"\n#pragma GCC diagnostic ignored \"-Waddress-of-packed-member\"\n#pragma GCC diagnostic ignored \"-Wunknown-warning-option\"\n#pragma GCC diagnostic ignored \"-Wunaligned-access\"\n\n#include <errno.h>\n#include <string.h>\n"
+    },
+    "builtinExportProlog": {
+      "gitBlob": "a610dd433b3a4dce9871e6392efa4ea0a4120638",
+      "bytes": 321,
+      "sha256": "2d7194a9ef9a02c77b87f2ee4ac02af7464a624e6030c57df423722b16d26ecb",
+      "text": "\n#line 1 \"cgo-builtin-export-prolog\"\n\n#include <stddef.h>\n\n#ifndef GO_CGO_EXPORT_PROLOGUE_H\n#define GO_CGO_EXPORT_PROLOGUE_H\n\n#ifndef GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; ptrdiff_t n; } _GoString_;\nextern size_t _GoStringLen(_GoString_ s);\nextern const char *_GoStringPtr(_GoString_ s);\n#endif\n\n#endif\n"
+    },
+    "gccExportHeaderProlog": {
+      "gitBlob": "2ea60f0fb7348757f5a3d9611a360d2180d2a969",
+      "bytes": 1388,
+      "sha256": "705736f42447e1dc8673f4ebf3483b5ee84b84805d093e8f4e5eb67cd128d690",
+      "text": "\n/* Start of boilerplate cgo prologue.  */\n#line 1 \"cgo-gcc-export-header-prolog\"\n\n#ifndef GO_CGO_PROLOGUE_H\n#define GO_CGO_PROLOGUE_H\n\ntypedef signed char GoInt8;\ntypedef unsigned char GoUint8;\ntypedef short GoInt16;\ntypedef unsigned short GoUint16;\ntypedef int GoInt32;\ntypedef unsigned int GoUint32;\ntypedef long long GoInt64;\ntypedef unsigned long long GoUint64;\ntypedef GoIntGOINTBITS GoInt;\ntypedef GoUintGOINTBITS GoUint;\ntypedef size_t GoUintptr;\ntypedef float GoFloat32;\ntypedef double GoFloat64;\n#ifdef _MSC_VER\n#if !defined(__cplusplus) || _MSVC_LANG <= 201402L\n#include <complex.h>\ntypedef _Fcomplex GoComplex64;\ntypedef _Dcomplex GoComplex128;\n#else\n#include <complex>\ntypedef std::complex<float> GoComplex64;\ntypedef std::complex<double> GoComplex128;\n#endif\n#else\ntypedef float _Complex GoComplex64;\ntypedef double _Complex GoComplex128;\n#endif\n\n/*\n  static assertion to make sure the file is being used on architecture\n  at least with matching size of GoInt.\n*/\ntypedef char _check_for_GOINTBITS_bit_pointer_matching_GoInt[sizeof(void*)==GOINTBITS/8 ? 1:-1];\n\n#ifndef GO_CGO_GOSTRING_TYPEDEF\ntypedef _GoString_ GoString;\n#endif\ntypedef void *GoMap;\ntypedef void *GoChan;\ntypedef struct { void *t; void *v; } GoInterface;\ntypedef struct { void *data; GoInt len; GoInt cap; } GoSlice;\n\n#endif\n\n/* End of boilerplate cgo prologue.  */\n\n#ifdef __cplusplus\nextern \"C\" {\n#endif\n"
+    },
+    "gccExportHeaderEpilog": {
+      "gitBlob": "ca8de5b3be1fd955dd0b3e293c882f220e934095",
+      "bytes": 29,
+      "sha256": "5039f5d70658332cce57450d703b2872aefe272200ff46643412167790a0a326",
+      "text": "\n#ifdef __cplusplus\n}\n#endif\n"
+    }
+  },
+  "actions": [
+    {
+      "index": 0,
+      "actionId": "cgo_lookup_cgo.go-default",
+      "kind": "dependency-preprocessor",
+      "package": "os/user",
+      "context": "Declared default preprocessing flags; header discovery only.",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/os/user",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-O2",
+        "-g",
+        "-fno-stack-protector",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_osuser_gnu_00",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_osuser_gnu_00",
+      "stdinUTF8": "\n#line 1 \"cgo-builtin-prolog\"\n#include <stddef.h>\n\n/* Define intgo when compiling with GCC.  */\ntypedef ptrdiff_t intgo;\n\n#define GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; intgo n; } _GoString_;\ntypedef struct { char *p; intgo n; intgo c; } _GoBytes_;\n_GoString_ GoString(char *p);\n_GoString_ GoStringN(char *p, int l);\n_GoBytes_ GoBytes(void *p, int n);\nchar *CString(_GoString_);\nvoid *CBytes(_GoBytes_);\nvoid *_CMalloc(size_t);\n\n__attribute__ ((unused))\nstatic size_t _GoStringLen(_GoString_ s) { return (size_t)s.n; }\n\n__attribute__ ((unused))\nstatic const char *_GoStringPtr(_GoString_ s) { return s.p; }\n\n\n\n\n#include <unistd.h>\n#include <sys/types.h>\n#include <pwd.h>\n#include <grp.h>\n#include <stdlib.h>\n#include <string.h>\n\nstatic struct passwd mygetpwuid_r(int uid, char *buf, size_t buflen, int *found, int *perr) {\n\tstruct passwd pwd;\n\tstruct passwd *result;\n\tmemset (&pwd, 0, sizeof(pwd));\n\t*perr = getpwuid_r(uid, &pwd, buf, buflen, &result);\n\t*found = result != NULL;\n\treturn pwd;\n}\n\nstatic struct passwd mygetpwnam_r(const char *name, char *buf, size_t buflen, int *found, int *perr) {\n\tstruct passwd pwd;\n\tstruct passwd *result;\n\tmemset(&pwd, 0, sizeof(pwd));\n\t*perr = getpwnam_r(name, &pwd, buf, buflen, &result);\n\t*found = result != NULL;\n\treturn pwd;\n}\n\nstatic struct group mygetgrgid_r(int gid, char *buf, size_t buflen, int *found, int *perr) {\n\tstruct group grp;\n\tstruct group *result;\n\tmemset(&grp, 0, sizeof(grp));\n\t*perr = getgrgid_r(gid, &grp, buf, buflen, &result);\n\t*found = result != NULL;\n\treturn grp;\n}\n\nstatic struct group mygetgrnam_r(const char *name, char *buf, size_t buflen, int *found, int *perr) {\n\tstruct group grp;\n\tstruct group *result;\n\tmemset(&grp, 0, sizeof(grp));\n\t*perr = getgrnam_r(name, &grp, buf, buflen, &result);\n\t*found = result != NULL;\n\treturn grp;\n}\n\n",
+      "stdin": {
+        "gitBlob": "20e05a6194c836943cd93d3b004a1da0e4511470",
+        "bytes": 1821,
+        "sha256": "2ec3bacb16cafc2038374ad91f76bad140f3c273bd2a021bec5bc470c724befd"
+      },
+      "limits": {
+        "timeoutSeconds": 5,
+        "combinedOutputBytes": 131072
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/os/user/cgo_lookup_cgo.go",
+        "sourcePin": {
+          "gitBlob": "4f78dcad23dbd9ff547a1e759a34c771e8a1b59b",
+          "bytes": 3526,
+          "sha256": "9ed2800b5271dcaa260b4d335dc0b65c45c3ac7a3dc359ce69126f660a19035f"
+        },
+        "preambleIndex": 0,
+        "exactGeneratedCgoOutput": false,
+        "definingFunctions": [
+          "ProcessCgoDirectives",
+          "loadDefines",
+          "gccDefines"
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "actionId": "cgo_lookup_cgo.go-unoptimized",
+      "kind": "dependency-preprocessor",
+      "package": "os/user",
+      "context": "Error-diagnostic preprocessor context with -O0 and no LTO; no object/DWARF output.",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/os/user",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-w",
+        "-Wno-error",
+        "-gdwarf-2",
+        "-g",
+        "-fno-stack-protector",
+        "-fno-lto",
+        "-O0",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_osuser_gnu_01",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_osuser_gnu_01",
+      "stdinUTF8": "\n#line 1 \"cgo-builtin-prolog\"\n#include <stddef.h>\n\n/* Define intgo when compiling with GCC.  */\ntypedef ptrdiff_t intgo;\n\n#define GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; intgo n; } _GoString_;\ntypedef struct { char *p; intgo n; intgo c; } _GoBytes_;\n_GoString_ GoString(char *p);\n_GoString_ GoStringN(char *p, int l);\n_GoBytes_ GoBytes(void *p, int n);\nchar *CString(_GoString_);\nvoid *CBytes(_GoBytes_);\nvoid *_CMalloc(size_t);\n\n__attribute__ ((unused))\nstatic size_t _GoStringLen(_GoString_ s) { return (size_t)s.n; }\n\n__attribute__ ((unused))\nstatic const char *_GoStringPtr(_GoString_ s) { return s.p; }\n\n\n\n\n#include <unistd.h>\n#include <sys/types.h>\n#include <pwd.h>\n#include <grp.h>\n#include <stdlib.h>\n#include <string.h>\n\nstatic struct passwd mygetpwuid_r(int uid, char *buf, size_t buflen, int *found, int *perr) {\n\tstruct passwd pwd;\n\tstruct passwd *result;\n\tmemset (&pwd, 0, sizeof(pwd));\n\t*perr = getpwuid_r(uid, &pwd, buf, buflen, &result);\n\t*found = result != NULL;\n\treturn pwd;\n}\n\nstatic struct passwd mygetpwnam_r(const char *name, char *buf, size_t buflen, int *found, int *perr) {\n\tstruct passwd pwd;\n\tstruct passwd *result;\n\tmemset(&pwd, 0, sizeof(pwd));\n\t*perr = getpwnam_r(name, &pwd, buf, buflen, &result);\n\t*found = result != NULL;\n\treturn pwd;\n}\n\nstatic struct group mygetgrgid_r(int gid, char *buf, size_t buflen, int *found, int *perr) {\n\tstruct group grp;\n\tstruct group *result;\n\tmemset(&grp, 0, sizeof(grp));\n\t*perr = getgrgid_r(gid, &grp, buf, buflen, &result);\n\t*found = result != NULL;\n\treturn grp;\n}\n\nstatic struct group mygetgrnam_r(const char *name, char *buf, size_t buflen, int *found, int *perr) {\n\tstruct group grp;\n\tstruct group *result;\n\tmemset(&grp, 0, sizeof(grp));\n\t*perr = getgrnam_r(name, &grp, buf, buflen, &result);\n\t*found = result != NULL;\n\treturn grp;\n}\n\n",
+      "stdin": {
+        "gitBlob": "20e05a6194c836943cd93d3b004a1da0e4511470",
+        "bytes": 1821,
+        "sha256": "2ec3bacb16cafc2038374ad91f76bad140f3c273bd2a021bec5bc470c724befd"
+      },
+      "limits": {
+        "timeoutSeconds": 5,
+        "combinedOutputBytes": 131072
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/os/user/cgo_lookup_cgo.go",
+        "sourcePin": {
+          "gitBlob": "4f78dcad23dbd9ff547a1e759a34c771e8a1b59b",
+          "bytes": 3526,
+          "sha256": "9ed2800b5271dcaa260b4d335dc0b65c45c3ac7a3dc359ce69126f660a19035f"
+        },
+        "preambleIndex": 0,
+        "exactGeneratedCgoOutput": false,
+        "definingFunctions": [
+          "gccCmd",
+          "gccErrors"
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "actionId": "cgo_lookup_cgo.go-wrapper-headers",
+      "kind": "dependency-preprocessor",
+      "package": "os/user",
+      "context": "Original preamble followed by actual gccProlog; header projection, not generated file reproduction.",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/os/user",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/os/user",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-fno-stack-protector",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_osuser_gnu_02",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_osuser_gnu_02",
+      "stdinUTF8": "\n#line 1 \"cgo-builtin-prolog\"\n#include <stddef.h>\n\n/* Define intgo when compiling with GCC.  */\ntypedef ptrdiff_t intgo;\n\n#define GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; intgo n; } _GoString_;\ntypedef struct { char *p; intgo n; intgo c; } _GoBytes_;\n_GoString_ GoString(char *p);\n_GoString_ GoStringN(char *p, int l);\n_GoBytes_ GoBytes(void *p, int n);\nchar *CString(_GoString_);\nvoid *CBytes(_GoBytes_);\nvoid *_CMalloc(size_t);\n\n__attribute__ ((unused))\nstatic size_t _GoStringLen(_GoString_ s) { return (size_t)s.n; }\n\n__attribute__ ((unused))\nstatic const char *_GoStringPtr(_GoString_ s) { return s.p; }\n\n\n\n\n#include <unistd.h>\n#include <sys/types.h>\n#include <pwd.h>\n#include <grp.h>\n#include <stdlib.h>\n#include <string.h>\n\nstatic struct passwd mygetpwuid_r(int uid, char *buf, size_t buflen, int *found, int *perr) {\n\tstruct passwd pwd;\n\tstruct passwd *result;\n\tmemset (&pwd, 0, sizeof(pwd));\n\t*perr = getpwuid_r(uid, &pwd, buf, buflen, &result);\n\t*found = result != NULL;\n\treturn pwd;\n}\n\nstatic struct passwd mygetpwnam_r(const char *name, char *buf, size_t buflen, int *found, int *perr) {\n\tstruct passwd pwd;\n\tstruct passwd *result;\n\tmemset(&pwd, 0, sizeof(pwd));\n\t*perr = getpwnam_r(name, &pwd, buf, buflen, &result);\n\t*found = result != NULL;\n\treturn pwd;\n}\n\nstatic struct group mygetgrgid_r(int gid, char *buf, size_t buflen, int *found, int *perr) {\n\tstruct group grp;\n\tstruct group *result;\n\tmemset(&grp, 0, sizeof(grp));\n\t*perr = getgrgid_r(gid, &grp, buf, buflen, &result);\n\t*found = result != NULL;\n\treturn grp;\n}\n\nstatic struct group mygetgrnam_r(const char *name, char *buf, size_t buflen, int *found, int *perr) {\n\tstruct group grp;\n\tstruct group *result;\n\tmemset(&grp, 0, sizeof(grp));\n\t*perr = getgrnam_r(name, &grp, buf, buflen, &result);\n\t*found = result != NULL;\n\treturn grp;\n}\n\n\n#line 1 \"cgo-gcc-prolog\"\n/*\n  If x and y are not equal, the type will be invalid\n  (have a negative array count) and an inscrutable error will come\n  out of the compiler and hopefully mention \"name\".\n*/\n#define __cgo_compile_assert_eq(x, y, name) typedef char name[(x-y)*(x-y)*-2UL+1UL];\n\n/* Check at compile time that the sizes we use match our expectations. */\n#define __cgo_size_assert(t, n) __cgo_compile_assert_eq(sizeof(t), (size_t)n, _cgo_sizeof_##t##_is_not_##n)\n\n__cgo_size_assert(char, 1)\n__cgo_size_assert(short, 2)\n__cgo_size_assert(int, 4)\ntypedef long long __cgo_long_long;\n__cgo_size_assert(__cgo_long_long, 8)\n__cgo_size_assert(float, 4)\n__cgo_size_assert(double, 8)\n\nextern char* _cgo_topofstack(void);\n\n/*\n  We use packed structs, but they are always aligned.\n  The pragmas and address-of-packed-member are only recognized as warning\n  groups in clang 4.0+, so ignore unknown pragmas first.\n*/\n#pragma GCC diagnostic ignored \"-Wunknown-pragmas\"\n#pragma GCC diagnostic ignored \"-Wpragmas\"\n#pragma GCC diagnostic ignored \"-Waddress-of-packed-member\"\n#pragma GCC diagnostic ignored \"-Wunknown-warning-option\"\n#pragma GCC diagnostic ignored \"-Wunaligned-access\"\n\n#include <errno.h>\n#include <string.h>\n\n",
+      "stdin": {
+        "gitBlob": "de7f5653a9518bb9c0af7c96544f378473ff0b2d",
+        "bytes": 3039,
+        "sha256": "d48691d920ffe300869413aea8ac111e3b2955bf74e5acba1c34feb26f2ade3b"
+      },
+      "limits": {
+        "timeoutSeconds": 5,
+        "combinedOutputBytes": 131072
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/os/user/cgo_lookup_cgo.go",
+        "sourcePin": {
+          "gitBlob": "4f78dcad23dbd9ff547a1e759a34c771e8a1b59b",
+          "bytes": 3526,
+          "sha256": "9ed2800b5271dcaa260b4d335dc0b65c45c3ac7a3dc359ce69126f660a19035f"
+        },
+        "preambleIndex": 0,
+        "exactGeneratedCgoOutput": false,
+        "definingFunctions": [
+          "writeOutput",
+          "compilerCmd",
+          "CFlags"
+        ],
+        "omitsGeneratedFunctionsAndSanitizerBodies": true
+      }
+    },
+    {
+      "index": 3,
+      "actionId": "getgrouplist_unix.go-default",
+      "kind": "dependency-preprocessor",
+      "package": "os/user",
+      "context": "Declared default preprocessing flags; header discovery only.",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/os/user",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-O2",
+        "-g",
+        "-fno-stack-protector",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_osuser_gnu_03",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_osuser_gnu_03",
+      "stdinUTF8": "\n#line 1 \"cgo-builtin-prolog\"\n#include <stddef.h>\n\n/* Define intgo when compiling with GCC.  */\ntypedef ptrdiff_t intgo;\n\n#define GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; intgo n; } _GoString_;\ntypedef struct { char *p; intgo n; intgo c; } _GoBytes_;\n_GoString_ GoString(char *p);\n_GoString_ GoStringN(char *p, int l);\n_GoBytes_ GoBytes(void *p, int n);\nchar *CString(_GoString_);\nvoid *CBytes(_GoBytes_);\nvoid *_CMalloc(size_t);\n\n__attribute__ ((unused))\nstatic size_t _GoStringLen(_GoString_ s) { return (size_t)s.n; }\n\n__attribute__ ((unused))\nstatic const char *_GoStringPtr(_GoString_ s) { return s.p; }\n\n\n#include <unistd.h>\n#include <sys/types.h>\n#include <grp.h>\n\nstatic int mygetgrouplist(const char* user, gid_t group, gid_t* groups, int* ngroups) {\n\treturn getgrouplist(user, group, groups, ngroups);\n}\n\n",
+      "stdin": {
+        "gitBlob": "82efba71b1eeed36ba0fc75c700457051108446b",
+        "bytes": 830,
+        "sha256": "f7971189f084e52fea0a171b5987bea2c82d3d0e2f57e465c4d85b005a81e038"
+      },
+      "limits": {
+        "timeoutSeconds": 5,
+        "combinedOutputBytes": 131072
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/os/user/getgrouplist_unix.go",
+        "sourcePin": {
+          "gitBlob": "9b033b89815e31f9226a6715b6a75efbcd7c175f",
+          "bytes": 601,
+          "sha256": "c3270991ecea12944ee46ce9633f7df85b7181dcd1e0bf1a7f2213c877e8f674"
+        },
+        "preambleIndex": 1,
+        "exactGeneratedCgoOutput": false,
+        "definingFunctions": [
+          "ProcessCgoDirectives",
+          "loadDefines",
+          "gccDefines"
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "actionId": "getgrouplist_unix.go-unoptimized",
+      "kind": "dependency-preprocessor",
+      "package": "os/user",
+      "context": "Error-diagnostic preprocessor context with -O0 and no LTO; no object/DWARF output.",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/os/user",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-w",
+        "-Wno-error",
+        "-gdwarf-2",
+        "-g",
+        "-fno-stack-protector",
+        "-fno-lto",
+        "-O0",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_osuser_gnu_04",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_osuser_gnu_04",
+      "stdinUTF8": "\n#line 1 \"cgo-builtin-prolog\"\n#include <stddef.h>\n\n/* Define intgo when compiling with GCC.  */\ntypedef ptrdiff_t intgo;\n\n#define GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; intgo n; } _GoString_;\ntypedef struct { char *p; intgo n; intgo c; } _GoBytes_;\n_GoString_ GoString(char *p);\n_GoString_ GoStringN(char *p, int l);\n_GoBytes_ GoBytes(void *p, int n);\nchar *CString(_GoString_);\nvoid *CBytes(_GoBytes_);\nvoid *_CMalloc(size_t);\n\n__attribute__ ((unused))\nstatic size_t _GoStringLen(_GoString_ s) { return (size_t)s.n; }\n\n__attribute__ ((unused))\nstatic const char *_GoStringPtr(_GoString_ s) { return s.p; }\n\n\n#include <unistd.h>\n#include <sys/types.h>\n#include <grp.h>\n\nstatic int mygetgrouplist(const char* user, gid_t group, gid_t* groups, int* ngroups) {\n\treturn getgrouplist(user, group, groups, ngroups);\n}\n\n",
+      "stdin": {
+        "gitBlob": "82efba71b1eeed36ba0fc75c700457051108446b",
+        "bytes": 830,
+        "sha256": "f7971189f084e52fea0a171b5987bea2c82d3d0e2f57e465c4d85b005a81e038"
+      },
+      "limits": {
+        "timeoutSeconds": 5,
+        "combinedOutputBytes": 131072
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/os/user/getgrouplist_unix.go",
+        "sourcePin": {
+          "gitBlob": "9b033b89815e31f9226a6715b6a75efbcd7c175f",
+          "bytes": 601,
+          "sha256": "c3270991ecea12944ee46ce9633f7df85b7181dcd1e0bf1a7f2213c877e8f674"
+        },
+        "preambleIndex": 1,
+        "exactGeneratedCgoOutput": false,
+        "definingFunctions": [
+          "gccCmd",
+          "gccErrors"
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "actionId": "getgrouplist_unix.go-wrapper-headers",
+      "kind": "dependency-preprocessor",
+      "package": "os/user",
+      "context": "Original preamble followed by actual gccProlog; header projection, not generated file reproduction.",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/os/user",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/os/user",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-fno-stack-protector",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_osuser_gnu_05",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_osuser_gnu_05",
+      "stdinUTF8": "\n#line 1 \"cgo-builtin-prolog\"\n#include <stddef.h>\n\n/* Define intgo when compiling with GCC.  */\ntypedef ptrdiff_t intgo;\n\n#define GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; intgo n; } _GoString_;\ntypedef struct { char *p; intgo n; intgo c; } _GoBytes_;\n_GoString_ GoString(char *p);\n_GoString_ GoStringN(char *p, int l);\n_GoBytes_ GoBytes(void *p, int n);\nchar *CString(_GoString_);\nvoid *CBytes(_GoBytes_);\nvoid *_CMalloc(size_t);\n\n__attribute__ ((unused))\nstatic size_t _GoStringLen(_GoString_ s) { return (size_t)s.n; }\n\n__attribute__ ((unused))\nstatic const char *_GoStringPtr(_GoString_ s) { return s.p; }\n\n\n#include <unistd.h>\n#include <sys/types.h>\n#include <grp.h>\n\nstatic int mygetgrouplist(const char* user, gid_t group, gid_t* groups, int* ngroups) {\n\treturn getgrouplist(user, group, groups, ngroups);\n}\n\n\n#line 1 \"cgo-gcc-prolog\"\n/*\n  If x and y are not equal, the type will be invalid\n  (have a negative array count) and an inscrutable error will come\n  out of the compiler and hopefully mention \"name\".\n*/\n#define __cgo_compile_assert_eq(x, y, name) typedef char name[(x-y)*(x-y)*-2UL+1UL];\n\n/* Check at compile time that the sizes we use match our expectations. */\n#define __cgo_size_assert(t, n) __cgo_compile_assert_eq(sizeof(t), (size_t)n, _cgo_sizeof_##t##_is_not_##n)\n\n__cgo_size_assert(char, 1)\n__cgo_size_assert(short, 2)\n__cgo_size_assert(int, 4)\ntypedef long long __cgo_long_long;\n__cgo_size_assert(__cgo_long_long, 8)\n__cgo_size_assert(float, 4)\n__cgo_size_assert(double, 8)\n\nextern char* _cgo_topofstack(void);\n\n/*\n  We use packed structs, but they are always aligned.\n  The pragmas and address-of-packed-member are only recognized as warning\n  groups in clang 4.0+, so ignore unknown pragmas first.\n*/\n#pragma GCC diagnostic ignored \"-Wunknown-pragmas\"\n#pragma GCC diagnostic ignored \"-Wpragmas\"\n#pragma GCC diagnostic ignored \"-Waddress-of-packed-member\"\n#pragma GCC diagnostic ignored \"-Wunknown-warning-option\"\n#pragma GCC diagnostic ignored \"-Wunaligned-access\"\n\n#include <errno.h>\n#include <string.h>\n\n",
+      "stdin": {
+        "gitBlob": "15805f5c87948ee5ced73881fd35b1f153ee80dd",
+        "bytes": 2048,
+        "sha256": "7b1e3b03e7bd3a4824bcc1a0a7c8bac0aca6373daa6a7b18000c9803f7dd0385"
+      },
+      "limits": {
+        "timeoutSeconds": 5,
+        "combinedOutputBytes": 131072
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/os/user/getgrouplist_unix.go",
+        "sourcePin": {
+          "gitBlob": "9b033b89815e31f9226a6715b6a75efbcd7c175f",
+          "bytes": 601,
+          "sha256": "c3270991ecea12944ee46ce9633f7df85b7181dcd1e0bf1a7f2213c877e8f674"
+        },
+        "preambleIndex": 1,
+        "exactGeneratedCgoOutput": false,
+        "definingFunctions": [
+          "writeOutput",
+          "compilerCmd",
+          "CFlags"
+        ],
+        "omitsGeneratedFunctionsAndSanitizerBodies": true
+      }
+    },
+    {
+      "index": 6,
+      "actionId": "osuser-common-export-headers",
+      "kind": "dependency-preprocessor",
+      "package": "os/user",
+      "context": "Common export/main header prefix; original preambles are separately represented.",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/os/user",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/os/user",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-fno-stack-protector",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_osuser_gnu_06",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_osuser_gnu_06",
+      "stdinUTF8": "#include <stdlib.h>\n\n#line 1 \"cgo-builtin-export-prolog\"\n\n#include <stddef.h>\n\n#ifndef GO_CGO_EXPORT_PROLOGUE_H\n#define GO_CGO_EXPORT_PROLOGUE_H\n\n#ifndef GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; ptrdiff_t n; } _GoString_;\nextern size_t _GoStringLen(_GoString_ s);\nextern const char *_GoStringPtr(_GoString_ s);\n#endif\n\n#endif\n\n\n/* Start of boilerplate cgo prologue.  */\n#line 1 \"cgo-gcc-export-header-prolog\"\n\n#ifndef GO_CGO_PROLOGUE_H\n#define GO_CGO_PROLOGUE_H\n\ntypedef signed char GoInt8;\ntypedef unsigned char GoUint8;\ntypedef short GoInt16;\ntypedef unsigned short GoUint16;\ntypedef int GoInt32;\ntypedef unsigned int GoUint32;\ntypedef long long GoInt64;\ntypedef unsigned long long GoUint64;\ntypedef GoInt64 GoInt;\ntypedef GoUint64 GoUint;\ntypedef size_t GoUintptr;\ntypedef float GoFloat32;\ntypedef double GoFloat64;\n#ifdef _MSC_VER\n#if !defined(__cplusplus) || _MSVC_LANG <= 201402L\n#include <complex.h>\ntypedef _Fcomplex GoComplex64;\ntypedef _Dcomplex GoComplex128;\n#else\n#include <complex>\ntypedef std::complex<float> GoComplex64;\ntypedef std::complex<double> GoComplex128;\n#endif\n#else\ntypedef float _Complex GoComplex64;\ntypedef double _Complex GoComplex128;\n#endif\n\n/*\n  static assertion to make sure the file is being used on architecture\n  at least with matching size of GoInt.\n*/\ntypedef char _check_for_64_bit_pointer_matching_GoInt[sizeof(void*)==64/8 ? 1:-1];\n\n#ifndef GO_CGO_GOSTRING_TYPEDEF\ntypedef _GoString_ GoString;\n#endif\ntypedef void *GoMap;\ntypedef void *GoChan;\ntypedef struct { void *t; void *v; } GoInterface;\ntypedef struct { void *data; GoInt len; GoInt cap; } GoSlice;\n\n#endif\n\n/* End of boilerplate cgo prologue.  */\n\n#ifdef __cplusplus\nextern \"C\" {\n#endif\n\n\n#ifdef __cplusplus\n}\n#endif\n\n",
+      "stdin": {
+        "gitBlob": "7772358c31b95679224b4847981a7ae31ceba1d9",
+        "bytes": 1733,
+        "sha256": "087b5d0de844cbe8aedc6d5ccc736800b48171586d7858761fdb64c692510fbc"
+      },
+      "limits": {
+        "timeoutSeconds": 5,
+        "combinedOutputBytes": 131072
+      },
+      "provenance": {
+        "definingFunctions": [
+          "writeDefs",
+          "writeExports",
+          "writeExportHeader",
+          "gccExportHeaderProlog"
+        ],
+        "GOINTBITS": 64,
+        "exactGeneratedCgoOutput": false,
+        "packagePreambleNotSynthesized": true
+      }
+    }
+  ],
+  "limits": {
+    "serialActions": 7,
+    "maximumActionSeconds": 5,
+    "maximumCombinedOutputPerAction": 131072,
+    "maximumCombinedOutputAllActions": 917504,
+    "maximumStdinPerAction": 4096,
+    "maximumHeaders": 1024,
+    "maximumHeaderBytes": 1048576,
+    "maximumAllHeaderBytes": 16777216,
+    "maximumPublicPathBytes": 4096,
+    "maximumPathComponents": 32
+  },
+  "requirements": {
+    "sharedGNU": "Only the distinct GNU5 v2 consumer after successful original retained19 plus34 continuation; no historical7df acceptance.",
+    "currentInputs": "Physical GNU closure must be re-bound under the concrete native owner before these actions; two exact original source bodies/full11 re-bound once. Additional reported headers are admitted whole under that same owner.",
+    "adapter": "observe_dependency(action_id, argv, stdin_bytes, output_limit, timeout) is implemented by E's admitted serial f9 group owner; fixed seven records only. Original process/stream/input lineage is required, not caller assertions.",
+    "generatedInputs": "These seven observations do not qualify actual generated cgo C/H/Go, object compilation, ABI or linking. The same concrete native build owner must later retain and qualify its actual generated inputs under sdk-object34/any-migrationnative3 identities."
+  },
+  "scope": {
+    "hostActions": 0,
+    "gnuExecutions": 0,
+    "sourceRereads": 0,
+    "sharedDriverOrLoaderReplays": 0,
+    "netRuntimeSourceOrActionReplays": 0,
+    "testEvents": 0,
+    "declaredOsuserTestsSelected": 0,
+    "buildPermission": false
+  }
+}

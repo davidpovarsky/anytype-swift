@@ -1,0 +1,299 @@
+{
+  "schema": "pinkha-native56-osuser-qualifier-source-finding-v1",
+  "status": "CORRECTION_REQUIRED_BEFORE_SCOPED_SOURCE_CLEARANCE",
+  "scope": "One pure original-envelope qualifier/source representation mismatch; no host, Python, compiler, GNU or native execution.",
+  "subject": {
+    "gitBlob": "6cbd01b6b3106f9397b26b47f0db6946fae6677e",
+    "bytes": 50472,
+    "sha256": "4e55b87910b8775ac851514496728436dbd9d4a7f14b41e0cd1b5ecee542ba8c"
+  },
+  "subjectContract": {
+    "gitBlob": "fdb9423a067be83528c7b36a445ce4861b09bd7d",
+    "bytes": 5280,
+    "sha256": "2b3109612b32b19dc4148b10ad7370a5b9ee8a2a32ed351fb14e8b6b6b628759"
+  },
+  "definingFeeder": {
+    "gitBlob": "71326fa243acd53e4dd8da0581ccc97291874156",
+    "bytes": 120867,
+    "sha256": "d900323c1a914c3a26c661f225e66b8f1b3febfbbeb96698a0243209f62dfa00"
+  },
+  "definingPolicy": {
+    "gitBlob": "f85bdf2f1166488a48a21e61bf50193a51ee87fe",
+    "bytes": 36759,
+    "sha256": "771781166fa9a4be787043f5452f0fdb76db373211e6eb521c76fefb28bf590a"
+  },
+  "wholeProducerFunction": {
+    "name": "network_snapshot",
+    "bytes": 2587,
+    "sha256": "70e5435f98879c01432159701dd98e946ed2e198ac8c2ba0ebe17cd39a247431",
+    "body": "def network_snapshot():\n    require(socket.if_nameindex() == [(1, 'lo')], 'fresh namespace has exactly loopback')\n    control = owned_socket(socket.AF_INET, socket.SOCK_DGRAM)\n    buffer = bytearray(struct.pack('16sH22x', b'lo', 0))\n    require(len(buffer) == 40 and struct.calcsize('P') == 8, '64-bit Linux ifreq layout')\n    fcntl.ioctl(control.fileno(), 0x8913, buffer, True)  # SIOCGIFFLAGS\n    flags = struct.unpack_from('H', buffer, 16)[0]\n    require(flags & 1 and flags & 8, 'loopback is up and is a loopback device')\n    control.close()\n    stable_v4, stable_v6 = [], []\n    v4 = proc_read('/proc/self/net/route')\n    for line in v4.splitlines()[1:]:\n        fields = line.split()\n        require(len(fields) == 11 and fields[0] == 'lo' and int(fields[2], 16) == 0,\n                'IPv4 routes are local and have no gateway')\n        destination = ipaddress.IPv4Address(int(fields[1], 16).to_bytes(4, 'little'))\n        mask = ipaddress.IPv4Address(int(fields[7], 16).to_bytes(4, 'little'))\n        route = ipaddress.IPv4Network((str(destination), str(mask)), strict=False)\n        require(route.subnet_of(ipaddress.IPv4Network('127.0.0.0/8')),\n                'no non-loopback IPv4 route')\n        stable_v4.append([fields[i] for i in (0, 1, 2, 3, 6, 7, 8, 9, 10)])\n    v6 = proc_read('/proc/self/net/ipv6_route')\n    for line in v6.splitlines():\n        fields = line.split()\n        require(len(fields) == 10 and fields[9] == 'lo' and\n                int(fields[2], 16) == int(fields[3], 16) == int(fields[4], 16) == 0,\n                'IPv6 routes are local, without source-specific route or gateway')\n        destination, prefix, route_flags = int(fields[0], 16), int(fields[1], 16), int(fields[8], 16)\n        require((destination == 1 and prefix == 128) or\n                (destination == 0 and prefix == 0 and route_flags & 0x200),\n                'only IPv6 loopback or kernel unreachable sentinel route')\n        stable_v6.append([fields[i] for i in (0, 1, 2, 3, 4, 5, 8, 9)])\n    addresses = proc_read('/proc/self/net/if_inet6')\n    for line in addresses.splitlines():\n        fields = line.split()\n        require(len(fields) == 6 and int(fields[0], 16) == 1 and fields[5] == 'lo' and\n                int(fields[2], 16) == 128, 'only the IPv6 loopback address')\n    return {'interfaces': [[1, 'lo']], 'flags': flags,\n            'ipv4RoutesRaw': v4, 'ipv6RoutesRaw': v6, 'ipv6Addresses': addresses,\n            'stableTopology': {'ipv4': sorted(stable_v4), 'ipv6': sorted(stable_v6),\n                               'ipv6Addresses': sorted(addresses.splitlines())}}\n"
+  },
+  "exactFindingBlock": "    v4lines = value[\"ipv4RoutesRaw\"].splitlines()\n    require(v4lines and v4lines[0].split() ==\n            [\"Iface\", \"Destination\", \"Gateway\", \"Flags\", \"RefCnt\", \"Use\",\n             \"Metric\", \"Mask\", \"MTU\", \"Window\", \"IRTT\"],\n            \"whole original IPv4 route header\")",
+  "finding": "The fixed producer obtains ipv4RoutesRaw from proc_read and validates every data row from v4.splitlines()[1:], without a nonempty-header requirement. Empty raw text yields no route rows and can be returned with the unchanged loopback interface, flags, IPv6/addresses and complete positive/negative policy controls. The qualifier introduces a new nonempty first-line requirement and would reject that exact producer representation.",
+  "observationBoundary": "Root previously observed exact empty /proc/self/net/route text in a fresh Oracle namespace. That separate diagnostic had loopback down, is not this feeder execution, and is not used to claim an actual os/user failure or a completed loopback run. The finding is grounded in the whole source mismatch alone.",
+  "requiredCorrection": "Preserve this subject and change only the IPv4 representation predicate to accept exactly empty raw text OR the exact complete header followed by the existing complete loopback-only route validation. Preserve all current row, interface, flag, stable topology, namespace, capability, syscall-rule, two-positive/fourteen-negative, original f9/current-input and GNU pair checks.",
+  "refusedAlternatives": [
+    "No arbitrary header or non-loopback route waiver.",
+    "No changing the fixed producer, resource caps or original failed/unsupported evidence.",
+    "No inference that a mapping receipt alone proves exec."
+  ],
+  "independentlyClosedSoFar": {
+    "definitions": [
+      {
+        "name": "require",
+        "bytes": 115,
+        "sha256": "e05c24ab26183f189f76dc6051eada53f8e73fea5fd66401838270bbd7a6f30a",
+        "wholeExact": true
+      },
+      {
+        "name": "pin",
+        "bytes": 250,
+        "sha256": "aeab9b7168f05a3231b945e02ea9cb7840448ee4cb00788f8aea10ef3b44be2f",
+        "wholeExact": true
+      },
+      {
+        "name": "unique",
+        "bytes": 168,
+        "sha256": "db93df101534deaf62375ea8680f56f2ab0fa165295a726c1da6635c40c89a17",
+        "wholeExact": true
+      },
+      {
+        "name": "nonfinite",
+        "bytes": 105,
+        "sha256": "cc620532d7da5459718e6af51d1c12b78f3d353177f22bcc6f2f5833102fe17e",
+        "wholeExact": true
+      },
+      {
+        "name": "parse_dependency_log",
+        "bytes": 3073,
+        "sha256": "aab89a65c4305f29e37407f5b9e7f9843e371cef96bd1abf9bd4867415f5d41d",
+        "wholeExact": true
+      },
+      {
+        "name": "closed",
+        "bytes": 156,
+        "sha256": "f7168c9e2cc305e2a4021617404ee78e012d4c3eecc8d7ffa9d952bcde8d7a89",
+        "wholeExact": true
+      },
+      {
+        "name": "integer",
+        "bytes": 177,
+        "sha256": "9bfed7287bc030fbad121ed32902c57bb5ec4e4cc2e1f807be264045d8066fd5",
+        "wholeExact": true
+      },
+      {
+        "name": "finite",
+        "bytes": 185,
+        "sha256": "2e8b68c5352acac96ebabea1f5dd66e2288d3fcb8b1d4ef299954cbabfda56d7",
+        "wholeExact": true
+      },
+      {
+        "name": "bounded_json",
+        "bytes": 1194,
+        "sha256": "0b59a045529cbe7f035ba5dfe4971ad3ac9bd792a51743c83fe91d22cf79f987",
+        "wholeExact": true
+      },
+      {
+        "name": "canonical",
+        "bytes": 278,
+        "sha256": "3da4c070e030ae5d24053836c139709c8cbd2659ae78f26873925d4e5c57ab71",
+        "wholeExact": true
+      },
+      {
+        "name": "same",
+        "bytes": 115,
+        "sha256": "7f54e20996f9f0dd57a4b47b90d6755e06aaa7674b23404a1163e6f4925194d8",
+        "wholeExact": true
+      },
+      {
+        "name": "digest",
+        "bytes": 199,
+        "sha256": "50ddee1621b79bc2fc7d4359ffe0166fe4cb23d174d5f0d1d463d905b2670ce7",
+        "wholeExact": true
+      },
+      {
+        "name": "byte_pin",
+        "bytes": 335,
+        "sha256": "1c163658938afc16a5d20f5030344a39e25587945bf24a9f0e03b793f8556699",
+        "wholeExact": true
+      },
+      {
+        "name": "metadata",
+        "bytes": 290,
+        "sha256": "4a3e87c15b2f73cc13b3849834ef8e6d84451bf0b9778cf25c79a4d32885acce",
+        "wholeExact": true
+      },
+      {
+        "name": "regular_metadata",
+        "bytes": 448,
+        "sha256": "2f9ed8640690bfa00129e8dc2df5610b7c7eb8a7e2cc5ac9490a222f29b7b933",
+        "wholeExact": true
+      },
+      {
+        "name": "absolute",
+        "bytes": 372,
+        "sha256": "57c2c4c195443462ce8defd025c098ceb454f3232c52d66e8a07b059a2b68695",
+        "wholeExact": true
+      },
+      {
+        "name": "header_path",
+        "bytes": 189,
+        "sha256": "9593218e2879e3719268823a5f0d0eb9d80f8f0d18ca07341f8cb5c93c474936",
+        "wholeExact": true
+      },
+      {
+        "name": "lineage",
+        "bytes": 771,
+        "sha256": "b4d3f5db7ee7ec6a41709f143bf788704570717ed82b966ec814915d49f2168b",
+        "wholeExact": true
+      },
+      {
+        "name": "original_body",
+        "bytes": 1100,
+        "sha256": "ee8728802326105e66de20b5fdbe8acc18b2b9a3c11db23b80c78ff8fb54063b",
+        "wholeExact": true
+      },
+      {
+        "name": "gnu_frame",
+        "bytes": 970,
+        "sha256": "94afb6d49dd16a3ebd0081a50a9fa4d6497ab8bf4e3a8be84d565d99812ba7e5",
+        "wholeExact": true
+      },
+      {
+        "name": "control_file",
+        "bytes": 414,
+        "sha256": "9a6bcf8ed4fbc4e0b160a4da586b97fa6aabf554808d9c168a6dd9c678baf83d",
+        "wholeExact": true
+      },
+      {
+        "name": "controls",
+        "bytes": 1673,
+        "sha256": "8f72edd8d04cc008a2181569795cd333a20f79478d70d68da7e00594e5cfbb89",
+        "wholeExact": true
+      },
+      {
+        "name": "header_frame",
+        "bytes": 5754,
+        "sha256": "c9ad8dd53de172e9ef812f65accd3d3f048ad291b286ae329eacec3e005b7680",
+        "wholeExact": true
+      },
+      {
+        "name": "input_frames",
+        "bytes": 2112,
+        "sha256": "ea678acd7e99b2fb97c559a0e1357b714a342cafcc0b6a3f7ece261896428223",
+        "wholeExact": true
+      },
+      {
+        "name": "namespaces",
+        "bytes": 355,
+        "sha256": "b6e015d1be2d1fea2e3262a7527d8318fdb09ae705ca4495bbb179ba512f1402",
+        "wholeExact": true
+      },
+      {
+        "name": "topology",
+        "bytes": 2714,
+        "sha256": "c206bab210d1539353bb70fcecbed16f5b07b5227a9c2839f163203592dc4514",
+        "wholeExact": true
+      },
+      {
+        "name": "child_limits",
+        "bytes": 1132,
+        "sha256": "31b3b6511d9de7562f35e29f5e691d81c2ebd02645e204ed81ac315af6dc99b5",
+        "wholeExact": true
+      },
+      {
+        "name": "driver_library",
+        "bytes": 1165,
+        "sha256": "0d188679b4c7a3197e004e47e7f16bbbc4179a61e903da889d26378abb2b1b86",
+        "wholeExact": true
+      },
+      {
+        "name": "mapping_checks",
+        "bytes": 8425,
+        "sha256": "e7d06745b8f0e70ed863d1ed39720e0eb4949ac08fe2397a825e458f547dec91",
+        "wholeExact": true
+      },
+      {
+        "name": "qualify_owned_original",
+        "bytes": 9330,
+        "sha256": "74ab2c491711282262a21be03cb47a26128048addf19393cefc6f8c65d36f679",
+        "wholeExact": true
+      }
+    ],
+    "reused": [
+      {
+        "name": "require",
+        "wholeExact": true,
+        "extraSeparatorLF": 0
+      },
+      {
+        "name": "pin",
+        "wholeExact": true,
+        "extraSeparatorLF": 0
+      },
+      {
+        "name": "unique",
+        "wholeExact": true,
+        "extraSeparatorLF": 0
+      },
+      {
+        "name": "nonfinite",
+        "wholeExact": true,
+        "extraSeparatorLF": 0
+      },
+      {
+        "name": "parse_dependency_log",
+        "wholeExact": true,
+        "extraSeparatorLF": 1
+      }
+    ],
+    "actionHashes": [
+      {
+        "index": 0,
+        "actionID": "cgo_lookup_cgo.go-default",
+        "canonicalSHA256": "83f7d0cd8e261fdd3892bf7c332dc3ee213e45b445bfad3028b775a7e8d7c077",
+        "stdinWholePinExact": true
+      },
+      {
+        "index": 1,
+        "actionID": "cgo_lookup_cgo.go-unoptimized",
+        "canonicalSHA256": "46b9c35313daa4d61881ca1aee6bd1f692ba02b3373f9bf0e01676d7ef58b565",
+        "stdinWholePinExact": true
+      },
+      {
+        "index": 2,
+        "actionID": "cgo_lookup_cgo.go-wrapper-headers",
+        "canonicalSHA256": "9cf551a1ae974dcf3f14422ee61227bb83f2068338499820c539cf907da6908f",
+        "stdinWholePinExact": true
+      },
+      {
+        "index": 3,
+        "actionID": "getgrouplist_unix.go-default",
+        "canonicalSHA256": "5c5f2f53dc3132f3e022dc00064c02c823a0fdcc6b01499a97e4a330dd3de647",
+        "stdinWholePinExact": true
+      },
+      {
+        "index": 4,
+        "actionID": "getgrouplist_unix.go-unoptimized",
+        "canonicalSHA256": "ebff5ac2519a84dc82dcca6d5d3f0e5516e700b97ea09ffd12ec712b88b63e3c",
+        "stdinWholePinExact": true
+      },
+      {
+        "index": 5,
+        "actionID": "getgrouplist_unix.go-wrapper-headers",
+        "canonicalSHA256": "ffd0e96503bf2e7410d1b72f6c493a43b307f8af715d8b32bff78b791c4d533e",
+        "stdinWholePinExact": true
+      },
+      {
+        "index": 6,
+        "actionID": "osuser-common-export-headers",
+        "canonicalSHA256": "1aa5b072bc82283f46c60ffd27e2d44363a2fc491cc53df48c884420d607d93a",
+        "stdinWholePinExact": true
+      }
+    ],
+    "mappingFields": 53,
+    "allMappingNamesUnique": true
+  },
+  "sourceReviewProgress": "The complete 770-line subject, all thirty definition bodies and the actual feeder/f9/current-input callsite shapes have been read. No other concrete finding has been identified in this scoped review; final peer will bind the narrow successor/inverse.",
+  "rootResponse": "Root accepted the finding and will preserve 6cbd, freeze a one-literal successor and explicit empty-positive/malformed-header-negative synthetic cases. Its pending synthetic unit has not run."
+}
