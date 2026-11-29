@@ -1,0 +1,128 @@
+{
+  "schema": "pinkha-causal6-sdk827-source-evidence-publication-receipt-v1",
+  "status": "SOURCE_COMMIT_AND_COMPLETE_CARRIER_CLOSURE_VERIFIED",
+  "repository": "davidpovarsky/anytype-swift",
+  "branch": "codex/chatgpt-wave15-w1-causal6-sdk827-20261129",
+  "prefix": "Tools/AnyEngineValidation/causal6_sdk827_20261129",
+  "base": {
+    "commit": "29cb57e166f862a3c8761c221a6f084af1b441a8",
+    "tree": "7769fcb6cfbf575c8008d6c102992254d8fc0b20"
+  },
+  "source": {
+    "commit": "876a6259bd90453cbf44458e8b75ae2c3bc8605b",
+    "tree": "449bca38ffe8769cde5e6bc463c4afe7b006363b",
+    "soleParent": "29cb57e166f862a3c8761c221a6f084af1b441a8",
+    "ownedSubtree": "fb1bf26bb173a965826e00c3795de126456c728b",
+    "files": 111,
+    "bytes": 16520950
+  },
+  "manifest": {
+    "gitBlob": "d0ec38c9e370e0effef56b164e727de1f64ade29",
+    "bytes": 33866,
+    "sha256": "50ba3b91efb7d831760b6121be1e4e4d7b5ae499c35e067cd735e444aec31126"
+  },
+  "inventories": {
+    "nSource": {
+      "gitBlob": "bc636c466f63c6e9735b343e5a09dc00c8978790",
+      "bytes": 13948,
+      "sha256": "ac1065fe57ac690bde59d958e393533457a16c8dd79b8c9c1386005c02c5c147"
+    },
+    "rootCaptureAndInstallation": {
+      "gitBlob": "11c8800f290b2dfdccaf8662c022aa7c2d1ffe8e",
+      "bytes": 11367,
+      "sha256": "49ebd53a33cd47782bd89d5f172fed8bbab1ef9565da8835601bb295b4bf88b3"
+    },
+    "rootFailureAndDiagnostic": {
+      "gitBlob": "4ecd44919b6cabed0064c8c0ec65059614715c20",
+      "bytes": 5118,
+      "sha256": "1135b702f2659f1fbd79c73f04600bb7acf634cafe72dbea69f69c0d6e7f0bcd"
+    }
+  },
+  "verification": {
+    "everyFileWholeBytesSHA256AndGitBlob": true,
+    "exactOwnedTreeLeafSet": true,
+    "allModes": "100644",
+    "rootTreeIndependentlyReconstructed": true,
+    "finiteAncestorTrees": [
+      {
+        "path": "",
+        "sha": "7769fcb6cfbf575c8008d6c102992254d8fc0b20",
+        "entries": 41
+      },
+      {
+        "path": "Tools",
+        "sha": "a21a024691998a41a5205ecd56b10b62fb7db7c0",
+        "entries": 20
+      },
+      {
+        "path": "Tools/AnyEngineValidation",
+        "sha": "43748f64d83330a185f593ae3d81fa60d43bde05",
+        "entries": 72
+      }
+    ],
+    "completeParentTreeInverse": {
+      "operation": "Construct an unreferenced tree removing only the new owned prefix from the source tree.",
+      "inputTree": "449bca38ffe8769cde5e6bc463c4afe7b006363b",
+      "removedPrefix": "Tools/AnyEngineValidation/causal6_sdk827_20261129",
+      "resultTree": "7769fcb6cfbf575c8008d6c102992254d8fc0b20",
+      "allPriorLeavesUnchanged": true,
+      "activeFilesystemDeletion": false
+    },
+    "sourceCommitWholeReadback": true,
+    "sourceSoleParentExact": true,
+    "newBranchWas404BeforeCreation": true,
+    "newBranchCreatedAtExactBaseAndReadBack": true
+  },
+  "actualOutcome": {
+    "captureStatus": "QUALIFIED",
+    "installationStatus": "QUALIFIED",
+    "firstRuntime": {
+      "job": "job_897341344440",
+      "status": "failed",
+      "exitCode": 1,
+      "durationSeconds": 0.72,
+      "outputTruncated": false,
+      "childExitCode": 78,
+      "childGroup": 3790619,
+      "childNormallyClosed": true,
+      "allOwnedGroupsPositivelyAbsent": true,
+      "signals": [],
+      "cleanupErrors": [],
+      "goExecReached": false,
+      "observedTestRunEvents": 0,
+      "observedTestPassEvents": 0,
+      "primary": null,
+      "terminalCandidate": null,
+      "qualifiedBehavior": false
+    },
+    "separateDiagnostic": {
+      "zeroByteIPv4RouteObserved": true,
+      "loopbackDown": true,
+      "noUsableRouteObserved": true,
+      "originalRuntimeRouteBytesRecovered": false,
+      "correctedSourceIncluded": false
+    }
+  },
+  "limits": {
+    "publisherHostActions": 0,
+    "compilerInvocationsByPublisher": 0,
+    "activeSDKMapAdoptions": 0,
+    "sourceRewrites": 0,
+    "cacheMutations": 0,
+    "retries": 0,
+    "priorEvidenceUnmodified": true,
+    "noAdditionalCohortAcceptance": true
+  },
+  "evidenceChildPolicy": {
+    "soleParent": "876a6259bd90453cbf44458e8b75ae2c3bc8605b",
+    "addOnly": "Tools/AnyEngineValidation/causal6_sdk827_20261129/PUBLICATION_RECEIPT.json",
+    "allSourceCommitLeavesExact": true,
+    "completeInverseRequired": true
+  },
+  "refUpdatePolicy": {
+    "force": false,
+    "expectedSHA": "29cb57e166f862a3c8761c221a6f084af1b441a8",
+    "target": "The sole evidence child, after whole tree/commit/inverse readback.",
+    "finalReadback": "Recorded separately after the leased non-force update; this receipt makes no future ref-success claim."
+  }
+}
