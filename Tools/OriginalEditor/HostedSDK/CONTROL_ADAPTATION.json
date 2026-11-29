@@ -1,0 +1,295 @@
+{
+  "schema": "otzaria.hosted-sdk-control-adaptation/1",
+  "original_base": "c8ebfb37bf153e15f02d1d8f6e399e2cb5d8496a",
+  "native_product_changes": false,
+  "original_validation_removals": false,
+  "hosted_branch": "codex/otzaria-wave1-sdk-shared-deps-20261129",
+  "files": {
+    "Tools/OriginalEditor/hosted_framework_profile.py": {
+      "original_path": "Tools/OriginalEditor/framework_profile.py",
+      "original_sha256": "6e95cefb4f88e4e2ca7df1dd0201cad46b7e83069b5966aa535145761e128aff",
+      "adapted_sha256": "efd13658da77b049c55fc990c97150f8239629fa5f4480d09cb6544ce4e7cdf2",
+      "edits": [
+        {
+          "before": "BRANCH = 'codex/otzaria-original-editor-complete-framework-20261123'",
+          "after": "BRANCH = 'codex/otzaria-original-editor-complete-framework-20261123'\nHOSTED_BRANCH = 'codex/otzaria-wave1-sdk-shared-deps-20261129'\nHOSTED_WORKFLOW = '.github/workflows/otzaria-current-original-sdk.yml'"
+        },
+        {
+          "before": "            and environment.get('GITHUB_REF') == 'refs/heads/' + BRANCH\n            and environment.get('GITHUB_WORKFLOW_REF') == REPOSITORY + '/.github/workflows/pinkha-original-editor-framework.yml@refs/heads/' + BRANCH",
+          "after": "            and environment.get('GITHUB_REF') == 'refs/heads/' + HOSTED_BRANCH\n            and environment.get('GITHUB_WORKFLOW_REF') == REPOSITORY + '/' + HOSTED_WORKFLOW + '@refs/heads/' + HOSTED_BRANCH\n            and environment.get('RUNNER_ENVIRONMENT') == 'github-hosted'"
+        },
+        {
+          "before": "        require(git(root, 'branch', '--show-current') == BRANCH, 'Wrong actual framework checkout branch')",
+          "after": "        require(git(root, 'branch', '--show-current') == HOSTED_BRANCH, 'Wrong actual hosted framework checkout branch')"
+        },
+        {
+          "before": "    generated_source = verify_generated_source(root, profile)",
+          "after": "    from hosted_shared_torah_source import observe as observe_shared_source\n    generated_source, assistant_dependencies, shared_torah_adoption = observe_shared_source(root, profile)"
+        },
+        {
+          "before": "    from assistant_dependency_source import observe as observe_assistant_dependencies\n    assistant_dependencies = observe_assistant_dependencies(\n        root, profile['assistant_capability_dependency_adoption'])",
+          "after": "    require(shared_torah_adoption['sdk_acceptance'] is False\n            and shared_torah_adoption['unchanged_package_pins'] == 66,\n            'Explicit shared dependency source observation is incomplete or overstates native scope')"
+        },
+        {
+          "before": "                         '.github/workflows/pinkha-original-editor-framework.yml'])]",
+          "after": "                         '.github/workflows/pinkha-original-editor-framework.yml', HOSTED_WORKFLOW])]"
+        }
+      ]
+    },
+    "Tools/OriginalEditor/run_hosted_framework_acceptance.py": {
+      "original_path": "Tools/OriginalEditor/run_framework_acceptance.py",
+      "original_sha256": "51944452de1d5fa6ca6d6fc9a9f89097ab7c15445763d2b2d7251a198d21b8b4",
+      "adapted_sha256": "22c3f4fb1b8f88961240e3800627c1df14739b2b7d5b26accf06c6d6a44a653c",
+      "edits": [
+        {
+          "before": "from framework_profile import BRANCH, TARGET, blob, git, read_manifest, sha256, source_observation",
+          "after": "from hosted_framework_profile import BRANCH, TARGET, blob, git, read_manifest, sha256, source_observation"
+        },
+        {
+          "before": "from framework_consumer_retention import retain_built_consumer",
+          "after": "from hosted_framework_consumer_retention import retain_built_consumer"
+        },
+        {
+          "before": "    if args.import_abi_receipt:\n        from import_abi_input import verify as verify_import_abi\n        require(before['execution_identity']['producer_kind'] == 'local-mac',\n                'The local Import ABI route requires genuine local producer identity')",
+          "after": "    require(args.import_abi_receipt, 'The hosted SDK requires its explicit complete original native donor')\n    if args.import_abi_receipt:\n        from hosted_native_sdk_input import verify as verify_import_abi\n        require(before['execution_identity']['producer_kind'] == 'github-actions',\n                'The hosted SDK requires genuine current GitHub producer identity')"
+        },
+        {
+          "before": "str(root / 'Tools/OriginalEditor/collect_compiler_symbolgraphs.py')",
+          "after": "str(root / 'Tools/OriginalEditor/collect_hosted_compiler_symbolgraphs.py')"
+        }
+      ]
+    },
+    "Tools/OriginalEditor/collect_hosted_compiler_symbolgraphs.py": {
+      "original_path": "Tools/OriginalEditor/collect_compiler_symbolgraphs.py",
+      "original_sha256": "d66203067d958de3bb27842cc091cb390a0bf50a04a768c640627de860717398",
+      "adapted_sha256": "a52a93e2367ad01c39aa47466578f62711184772962d6b526c9a61323c6d6132",
+      "edits": [
+        {
+          "before": "from framework_profile import TARGET, sha256, source_observation",
+          "after": "from hosted_framework_profile import TARGET, sha256, source_observation"
+        }
+      ]
+    },
+    "Tools/OriginalEditor/hosted_framework_consumer_retention.py": {
+      "original_path": "Tools/OriginalEditor/framework_consumer_retention.py",
+      "original_sha256": "f2da91deab5cec05ff298476fb778150f4b132beb077219dddfb0955b104a937",
+      "adapted_sha256": "939e6786d5aa24c5de1eca4e1ebf9b76ceee9892c328276bf3d1cbfe23cbcd47",
+      "edits": [
+        {
+          "before": "from framework_profile import BRANCH, REPOSITORY, sha256",
+          "after": "from hosted_framework_profile import HOSTED_BRANCH as BRANCH, REPOSITORY, sha256"
+        },
+        {
+          "before": "'workflow_path': '.github/workflows/pinkha-original-editor-framework.yml'",
+          "after": "'workflow_path': '.github/workflows/otzaria-current-original-sdk.yml'"
+        }
+      ]
+    },
+    "Tools/OriginalEditor/hosted_prepare_reviewed_macro.py": {
+      "original_path": "Tools/OriginalEditor/prepare_reviewed_macro.py",
+      "original_sha256": "e756f385eb130f5de6a679f90f20f4f7644791fb242d0a90be6e1c6c242b5760",
+      "adapted_sha256": "44643fb2a6b3a5fff56123ea0b5e6afc5bb522721c51f8643c24e63f75308493",
+      "edits": [
+        {
+          "before": "    from framework_profile import BRANCH, REPOSITORY, git",
+          "after": "    from hosted_framework_profile import HOSTED_BRANCH as BRANCH, REPOSITORY, git"
+        }
+      ]
+    },
+    "Tools/OriginalEditor/HostedSDK/verify_hosted_framework_ownership.py": {
+      "original_path": "Tools/OriginalEditor/SharedRuntime/verify_framework_ownership.py",
+      "original_sha256": "e235c753c4b898017d74c37f7386a3251d9f0221062552d69540b1b72a9139c1",
+      "adapted_sha256": "d3603c153106fe6a0888f9dd3898a50496cc5daf52856346cd73dcd1c46bc15d",
+      "edits": [
+        {
+          "before": "from framework_profile import source_observation, sha256, blob",
+          "after": "from hosted_framework_profile import source_observation, sha256, blob"
+        },
+        {
+          "before": "from run_framework_acceptance import command, write",
+          "after": "from run_hosted_framework_acceptance import command, write"
+        }
+      ]
+    },
+    "Tools/OriginalEditor/HostedRelease/run_release.py": {
+      "original_path": "Tools/OriginalEditor/DeviceRelease/run_release.py",
+      "original_sha256": "4c15b5e8c8bfb2a32540fd3bb2166bbc3388bc3096dcef693a96bb916eae435b",
+      "adapted_sha256": "530e288eb582818e4c904a373c35de8cb602d386d64eb3f6749153aeb19600f7",
+      "edits": [
+        {
+          "before": "    from framework_profile import TARGET",
+          "after": "    from hosted_framework_profile import TARGET"
+        },
+        {
+          "before": "    from framework_profile import read_manifest, source_observation",
+          "after": "    from hosted_framework_profile import read_manifest, source_observation"
+        },
+        {
+          "before": "            from framework_profile import source_observation",
+          "after": "            from hosted_framework_profile import source_observation"
+        },
+        {
+          "before": "    from import_abi_input import verify as verify_abi",
+          "after": "    from hosted_native_sdk_input import verify as verify_abi"
+        },
+        {
+          "before": "    os.environ.update({key: original_environment[key] for key in ['OTZARIA_LOCAL_EXECUTION', 'OTZARIA_LOCAL_EXECUTION_SHA256']})",
+          "after": "    require(original_environment == dict(os.environ) and not os.environ.get('OTZARIA_LOCAL_EXECUTION'),\n            'Hosted Release must retain its actual current workflow environment')"
+        },
+        {
+          "before": "'status': 'QUALIFIED_LOCAL_RELEASE_SDK_INPUT_REQUIRES_COMMITTED_ADMISSION'",
+          "after": "'status': 'QUALIFIED_HOSTED_RELEASE_SDK_INPUT_REQUIRES_COMMITTED_ADMISSION'"
+        },
+        {
+          "before": "'schema': 'otzaria.original-editor.production-input/1', 'producer_kind': 'local-mac'",
+          "after": "'schema': 'otzaria.original-editor.production-input/1', 'producer_kind': 'github-actions'"
+        },
+        {
+          "before": "'local_execution_sha256': digest(descriptor), 'archive_path':",
+          "after": "'hosted_execution_sha256': digest(descriptor), 'archive_path':"
+        },
+        {
+          "before": "'local_receipts': {k:",
+          "after": "'hosted_receipts': {k:"
+        },
+        {
+          "before": "digest(descriptor) == receipt['execution_identity']['local_execution_sha256']",
+          "after": "digest(descriptor) == receipt['execution_identity']['hosted_execution_sha256']"
+        }
+      ]
+    },
+    "Tools/OriginalEditor/HostedRelease/collect_release_graphs.py": {
+      "original_path": "Tools/OriginalEditor/DeviceRelease/collect_release_graphs.py",
+      "original_sha256": "1e907c266f68fa6c03b857b356df34f1acd6a9e08f38682df7d2a2898836ca8f",
+      "adapted_sha256": "b923760ac50d21beb9a4545963e48837afa1a395ea75929e441c3d615c6280f5",
+      "edits": [
+        {
+          "before": "from framework_profile import TARGET, sha256, source_observation",
+          "after": "from hosted_framework_profile import TARGET, sha256, source_observation"
+        }
+      ]
+    },
+    "Tools/OriginalEditor/HostedRelease/release_consumer_project.py": {
+      "original_path": "Tools/OriginalEditor/DeviceRelease/release_consumer_project.py",
+      "original_sha256": "43d3fdb8e93c6cbd3e4daf92ce914133555a72e3a4d88905a10dc68210f0906d",
+      "adapted_sha256": "5ba557c2c8f95500f3fab133668cc533308d80c47c6f43dd1b6bbd3b31618ec8",
+      "edits": [
+        {
+          "before": "            'SWIFT_STRICT_CONCURRENCY': 'complete', 'TARGETED_DEVICE_FAMILY': '1,2',",
+          "after": "            'SWIFT_STRICT_CONCURRENCY': 'complete', 'TARGETED_DEVICE_FAMILY': '1,2',\n            'SWIFT_OBJC_INTEROP_MODE': 'objcxx',\n            'CLANG_CXX_LANGUAGE_STANDARD': 'gnu++20', 'CLANG_CXX_LIBRARY': 'libc++',"
+        }
+      ]
+    },
+    "Tools/OriginalEditor/HostedRelease/release_ownership.py": {
+      "original_path": "Tools/OriginalEditor/DeviceRelease/release_ownership.py",
+      "original_sha256": "a843afe2e0715fd3d6be1fbf3c412be9bd8a7b4fd1847aab5e6ba2f562efa996",
+      "adapted_sha256": "4f6026b3dd621ca5983ae43e1f2ef1b4901d8f2d9aa9bf572666beca0a0620d5",
+      "edits": [
+        {
+          "before": "from framework_profile import source_observation, sha256",
+          "after": "from hosted_framework_profile import source_observation, sha256"
+        },
+        {
+          "before": "from verify_framework_ownership import (RUNTIME, EDITOR, HOST_PRODUCTS, verify_definitions,",
+          "after": "from verify_framework_ownership import (RUNTIME, EDITOR, HOST_PRODUCTS, DEPENDENCY_MODULE_OWNERS, verify_definitions,"
+        },
+        {
+          "before": "    for module in HOST_PRODUCTS:",
+          "after": "    for module in [*HOST_PRODUCTS, *DEPENDENCY_MODULE_OWNERS]:"
+        },
+        {
+          "before": "        shared_host_products=HOST_PRODUCTS, shared_module_declarations=modules,",
+          "after": "        shared_host_products=HOST_PRODUCTS, shared_module_declarations=modules,\n        shared_dependency_module_owners=DEPENDENCY_MODULE_OWNERS,"
+        },
+        {
+          "before": "        hanlin_package_files=hanlin['files'],",
+          "after": "        hanlin_package_files=hanlin['files'],\n        hanlin_assistant_capabilities=hanlin.get('assistantCapabilities'),\n        hanlin_original_native_inputs=hanlin.get('nativeInputs'),"
+        }
+      ]
+    },
+    "Tools/OriginalEditor/HostedRelease/release_surface.py": {
+      "original_path": "Tools/OriginalEditor/DeviceRelease/release_surface.py",
+      "original_sha256": "5ab6234bb51e0e462d5ecebcf20f4a20df0e6ee16798ad73259fc66e17abd6d9",
+      "adapted_sha256": "e2f9afa1b415c35dc91e35365485c348b86d4f3c42ac218d8a2f694389e921bb",
+      "edits": [
+        {
+          "before": "public API89 and absent Debug SPI22",
+          "after": "current public API276 and absent Debug SPI22"
+        },
+        {
+          "before": "len(host_contract.get('facades', {})) == 7",
+          "after": "len(host_contract.get('facades', {})) == 10"
+        },
+        {
+          "before": "len(required) == 89 and len(debug_required) == 22 and len(reviewed_facades) == 6",
+          "after": "len(required) == 276 and len(debug_required) == 22 and len(reviewed_facades) == 9"
+        }
+      ]
+    },
+    "Tools/OriginalEditor/HostedRelease/release_clang.py": {
+      "original_path": "Tools/OriginalEditor/DeviceRelease/release_clang.py",
+      "original_sha256": "6a485676150bc9300a071d6da5e524fe36a394753fcb1ff33c267ddd1ee6656b",
+      "adapted_sha256": "6a485676150bc9300a071d6da5e524fe36a394753fcb1ff33c267ddd1ee6656b",
+      "edits": []
+    },
+    "Tools/OriginalEditor/HostedRelease/release_process.py": {
+      "original_path": "Tools/OriginalEditor/DeviceRelease/release_process.py",
+      "original_sha256": "26cd7d8d713d5c84c21a5b35afca3d5c7bd00dab796cc13a5a9510457162d503",
+      "adapted_sha256": "26cd7d8d713d5c84c21a5b35afca3d5c7bd00dab796cc13a5a9510457162d503",
+      "edits": []
+    },
+    "Tools/OriginalEditor/HostedRelease/release_signing.py": {
+      "original_path": "Tools/OriginalEditor/DeviceRelease/release_signing.py",
+      "original_sha256": "8225c25377750d9b8f369fe005efb2c4da94323e0378d4c911cf194ecfe59cd1",
+      "adapted_sha256": "8225c25377750d9b8f369fe005efb2c4da94323e0378d4c911cf194ecfe59cd1",
+      "edits": []
+    },
+    "Tools/OriginalEditor/HostedRelease/release_symbols.py": {
+      "original_path": "Tools/OriginalEditor/DeviceRelease/release_symbols.py",
+      "original_sha256": "980a969633a98d93d51c572dc55b99d5dd2155fd144b9b1c4a8ada2ff049d4b2",
+      "adapted_sha256": "980a969633a98d93d51c572dc55b99d5dd2155fd144b9b1c4a8ada2ff049d4b2",
+      "edits": []
+    },
+    "Tools/OriginalEditor/HostedRelease/release_contract.py": {
+      "original_path": "Tools/OriginalEditor/DeviceRelease/release_contract.py",
+      "original_sha256": "0c951e1725525d347dd7398b7e8f9714c95d16000c762c14bb5f1a030314b884",
+      "adapted_sha256": "5433584caef568f4d4206cb572fa64aa44923e646fc28eaa708a45c87978e1cc",
+      "edits": [
+        {
+          "before": "\"\"\"Separate provenance for Release builds of an already qualified SDK source.\n\nThe old source/ABI owner is retained verbatim. A new Release identity describes\nonly this external controller and the actual new compiler invocation.\n\"\"\"\nfrom datetime import datetime, timezone\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport platform\nimport re\nimport subprocess\nimport sys\nimport uuid\n\nSOURCE = '34b8a7c5ddb34e9287acdb5c189849eeac8cff86'\nREPOSITORY = 'davidpovarsky/anytype-swift'\nSCHEMA = 'otzaria.original-editor.release-execution/1'\nCONFIGURATION = 'Release-Anytype'\nSIMULATOR_PASS = 'ACTUAL_ORIGINAL_FRAMEWORK_EXTERNAL_IMPORT_LINK_RESOURCES_PASS'\nDEVICE_PASS = 'ACTUAL_ORIGINAL_RELEASE_DEVICE_BUILD_LINK_API_PLATFORM_PASS'\nCONTROL_PREFIX = 'Tools/OriginalEditor/DeviceRelease/'\n\n\ndef require(value, message):\n    if not value:\n        raise RuntimeError(message)\n\n\ndef digest(path):\n    path = Path(path)\n    require(path.is_file() and not path.is_symlink(), 'Missing or aliased receipt/control file')\n    return hashlib.sha256(path.read_bytes()).hexdigest()\n\n\ndef timestamp():\n    return datetime.now(timezone.utc).isoformat()\n\n\ndef git(root, *args):\n    return subprocess.check_output(['git', '-C', str(root), *args], text=True).strip()\n\n\ndef write(path, value):\n    path = Path(path)\n    path.parent.mkdir(parents=True, exist_ok=True)\n    with path.open('w') as stream:\n        json.dump(value, stream, indent=2, sort_keys=True)\n        stream.write('\\n')\n\n\ndef controller_observation(root):\n    root = Path(root).resolve(strict=True)\n    require(not git(root, 'diff', '--name-only', 'HEAD'), 'Controller has uncommitted changes')\n    changed = git(root, 'diff', '--name-only', SOURCE, 'HEAD').splitlines()\n    require(changed and all(p.startswith(CONTROL_PREFIX) for p in changed),\n            'External controller must change only its isolated DeviceRelease files')\n    files = git(root, 'ls-files', '--', CONTROL_PREFIX).splitlines()\n    require(files and not git(root, 'ls-files', '--others', '--', CONTROL_PREFIX),\n            'Untracked external controller inputs')\n    observed = {}\n    for name in files:\n        path = root / name\n        raw = path.read_bytes()\n        require(path.is_file() and not path.is_symlink()\n                and git(root, 'hash-object', '--', name) == git(root, 'rev-parse', 'HEAD:' + name),\n                'External controller differs from its committed source')\n        observed[name] = {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}\n    return {'sha': git(root, 'rev-parse', 'HEAD'), 'tree': git(root, 'rev-parse', 'HEAD^{tree}'),\n            'root': str(root), 'files': observed}\n\n\ndef verify_original_helpers(root, control_root):\n    records = json.loads((control_root / CONTROL_PREFIX / 'REUSED_ORIGINAL_CONTROLS.json').read_text())\n    for item in records.values():\n        require(digest(root / item['original_path']) == item['original_sha256'],\n                'A reused original helper changed after the reviewed Release adaptation: ' + item['original_path'])\n    return records\n\n\ndef validate_execution(value, root, control, platform_name):\n    require(platform_name in {'iphoneos', 'iphonesimulator'}\n            and value.get('schema') == SCHEMA and value.get('repository') == REPOSITORY\n            and re.fullmatch(r'[a-f0-9]{40}', value.get('source_sha', ''))\n            and value.get('source_sha') == git(root, 'rev-parse', 'HEAD') and value.get('root') == str(root)\n            and value.get('source_tree') == git(root, 'rev-parse', 'HEAD^{tree}')\n            and value.get('control_sha') == control['sha']\n            and value.get('control_tree') == control['tree']\n            and value.get('control_root') == control['root']\n            and value.get('control_files') == control['files']\n            and value.get('platform') == platform_name\n            and value.get('configuration') == CONFIGURATION\n            and value.get('host', {}).get('system') == 'Darwin'\n            and value.get('host', {}).get('architecture') == 'arm64'\n            and value['host'].get('hostname')\n            and value.get('acceptance') == 'PROVENANCE_ONLY_NOT_ACCEPTANCE',\n            'Actual Release source/control/platform provenance differs')\n    run = value.get('execution_id', '')\n    require(run.startswith('local-') and str(uuid.UUID(run[6:])) == run[6:],\n            'Release identity must be a genuine local execution UUID')\n\n\ndef identity(value, path):\n    return {'producer_kind': 'local-mac', 'source_sha': value['source_sha'],\n            'run_id': value['execution_id'], 'run_attempt': '1',\n            'local_execution_sha256': digest(path), 'local_execution': value}\n\n\ndef admit_original_owner(root, abi_execution, abi_execution_sha256, abi_source_before,\n                         abi_receipt, abi_sha256, simulator_qualification,\n                         simulator_qualification_sha256, source_sha):\n    from framework_profile import source_observation\n    from import_abi_input import verify\n    paths = list(map(Path, [abi_execution, abi_source_before, abi_receipt, simulator_qualification]))\n    require(all(p.is_absolute() and p.is_relative_to(root / 'build') and not p.is_symlink()\n                for p in paths), 'ABI/SDK receipts must stay in their actual original build owner')\n    require(digest(abi_execution) == abi_execution_sha256,\n            'Original ABI execution bytes differ')\n    original = json.loads(Path(abi_execution).read_text())\n    require(original.get('schema') == 'otzaria.original-editor.local-execution/1'\n            and original.get('source_sha') == source_sha and original.get('root') == str(root)\n            and git(root, 'rev-parse', 'HEAD') == source_sha,\n            'Release must compile the same actual SDK root and commit as the ABI producer')\n    environment = dict(os.environ)\n    require(not any(environment.get(k) for k in ['GITHUB_SHA', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT']),\n            'A local Release execution cannot borrow GitHub identities')\n    environment.update(OTZARIA_LOCAL_EXECUTION=str(abi_execution),\n                       OTZARIA_LOCAL_EXECUTION_SHA256=abi_execution_sha256)\n    # Existing observation deliberately keeps the old owner. Do not substitute\n    # the Release UUID into these bytes or the original ABI receipt.\n    before = json.loads(Path(abi_source_before).read_text())\n    require(before == source_observation(root, environment),\n            'Current source closure differs from the qualified ABI owner')\n    admitted = verify(root, Path(abi_receipt), abi_sha256, before)\n    require(digest(simulator_qualification) == simulator_qualification_sha256,\n            'Retained Debug Simulator qualification bytes differ')\n    q = json.loads(Path(simulator_qualification).read_text())\n    require(q.get('status') == SIMULATOR_PASS and q.get('phase') == 'COMPLETE'\n            and q.get('source_sha') == source_sha\n            and q.get('execution_identity') == before['execution_identity']\n            and q.get('heart') == admitted\n            and q.get('shared_runtime_ownership', {}).get('status') == 'PASS_OBSERVED_SINGLE_SHARED_IMPLEMENTATIONS'\n            and len(q.get('verified_runtime_observations', [])) == 2\n            and {v.get('language') for v in q['verified_runtime_observations']} == {'en', 'he'},\n            'Release requires the actual complete original Debug SDK qualification')\n    return before, admitted, environment\n\n\ndef current_build_context(before, execution, descriptor):\n    require(before['head_sha'] == execution['source_sha'], 'Release/source closure mismatch')\n    # This is explicitly a new compiler context, never a replacement source\n    # observation or a claim that the old ABI belonged to this execution.\n    context = dict(before)\n    context.update(status='RELEASE_COMPILER_CONTEXT_SOURCE_FACTS_UNCHANGED',\n                   run_id=execution['execution_id'], run_attempt='1',\n                   execution_identity=identity(execution, descriptor),\n                   original_source_observation_sha256=hashlib.sha256(\n                       (json.dumps(before, indent=2, sort_keys=True) + '\\n').encode()).hexdigest())\n    return context\n\n\ndef create_execution(root, control, evidence, work, platform_name, argv, source_sha):\n    require(platform.system() == 'Darwin' and platform.machine() == 'arm64'\n            and sys.version_info >= (3, 12), 'Actual Apple silicon/Python 3.12+ required')\n    require(not evidence.exists() and not work.exists()\n            and evidence.is_relative_to(root / 'build') and work.is_relative_to(root / 'build')\n            and not evidence.is_relative_to(work) and not work.is_relative_to(evidence),\n            'Release evidence and work must be fresh, disjoint owned build directories')\n    value = {'schema': SCHEMA, 'repository': REPOSITORY,\n             'execution_id': 'local-' + str(uuid.uuid4()), 'source_sha': source_sha,\n             'source_tree': git(root, 'rev-parse', 'HEAD^{tree}'), 'root': str(root),\n             'control_sha': control['sha'], 'control_tree': control['tree'],\n             'control_root': control['root'], 'control_files': control['files'],\n             'configuration': CONFIGURATION, 'platform': platform_name,\n             'architectures': ['arm64'], 'host': {'system': platform.system(),\n                 'architecture': platform.machine(), 'hostname': platform.node()},\n             'evidence_root': str(evidence), 'work_root': str(work),\n             'controller_argv': argv, 'started_at': timestamp(),\n             'owner': 'ChatGPT/native_import', 'acceptance': 'PROVENANCE_ONLY_NOT_ACCEPTANCE'}\n    validate_execution(value, root, control, platform_name)\n    evidence.mkdir(parents=True)\n    path = evidence / 'release-execution.json'\n    write(path, value)\n    return value, path\n",
+          "after": "\"\"\"Actual hosted Release job provenance after this run's qualified Debug SDK.\n\nAll three jobs compile one immutable SDK checkout. The Debug source observation\nkeeps its original bytes; each Release compiler has a separate job/platform\ndescriptor. No local UUID, machine identity or historical run is impersonated.\n\"\"\"\nfrom datetime import datetime, timezone\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport platform\nimport re\nimport subprocess\nimport sys\n\nSOURCE = 'c8ebfb37bf153e15f02d1d8f6e399e2cb5d8496a'\nREPOSITORY = 'davidpovarsky/anytype-swift'\nSCHEMA = 'otzaria.original-editor.hosted-release-execution/1'\nCONFIGURATION = 'Release-Anytype'\nSIMULATOR_PASS = 'ACTUAL_ORIGINAL_FRAMEWORK_EXTERNAL_IMPORT_LINK_RESOURCES_PASS'\nDEVICE_PASS = 'ACTUAL_ORIGINAL_RELEASE_DEVICE_BUILD_LINK_API_PLATFORM_PASS'\nCONTROL_PREFIX = 'Tools/OriginalEditor/HostedRelease/'\nBRANCH = 'codex/otzaria-wave1-sdk-shared-deps-20261129'\nWORKFLOW = '.github/workflows/otzaria-current-original-sdk.yml'\n\n\ndef require(value, message):\n    if not value:\n        raise RuntimeError(message)\n\n\ndef digest(path):\n    path = Path(path)\n    require(path.is_file() and not path.is_symlink(), 'Missing or aliased receipt/control file')\n    return hashlib.sha256(path.read_bytes()).hexdigest()\n\n\ndef timestamp():\n    return datetime.now(timezone.utc).isoformat()\n\n\ndef git(root, *args):\n    return subprocess.check_output(['git', '-C', str(root), *args], text=True).strip()\n\n\ndef write(path, value):\n    path = Path(path)\n    path.parent.mkdir(parents=True, exist_ok=True)\n    path.write_text(json.dumps(value, indent=2, sort_keys=True) + '\\n')\n\n\ndef controller_observation(root):\n    root = Path(root).resolve(strict=True)\n    require(not git(root, 'diff', '--name-only', 'HEAD')\n            and git(root, 'rev-parse', 'HEAD') == os.environ.get('GITHUB_SHA')\n            and os.environ.get('GITHUB_REF') == 'refs/heads/' + BRANCH,\n            'Hosted Release controller must be its actual clean immutable SDK source')\n    files = git(root, 'ls-files', '--', CONTROL_PREFIX).splitlines()\n    require(files and not git(root, 'ls-files', '--others', '--', CONTROL_PREFIX),\n            'Untracked hosted Release controller inputs')\n    observed = {}\n    for name in files:\n        path = root / name\n        require(path.is_file() and not path.is_symlink()\n                and git(root, 'hash-object', '--', name) == git(root, 'rev-parse', 'HEAD:' + name),\n                'Hosted Release controller differs from committed source')\n        raw = path.read_bytes()\n        observed[name] = {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}\n    return {'sha': git(root, 'rev-parse', 'HEAD'), 'tree': git(root, 'rev-parse', 'HEAD^{tree}'),\n            'root': str(root), 'files': observed}\n\n\ndef verify_original_helpers(root, control_root):\n    records = json.loads((control_root / CONTROL_PREFIX / 'REUSED_ORIGINAL_CONTROLS.json').read_text())\n    for item in records.values():\n        require(digest(root / item['original_path']) == item['original_sha256']\n                and (root / item['original_path']).read_bytes() == subprocess.check_output(\n                    ['git', '-C', str(root), 'show', SOURCE + ':' + item['original_path']]),\n                'A current reused original helper differs from its exact reviewed source: ' + item['original_path'])\n    return records\n\n\ndef validate_execution(value, root, control, platform_name):\n    require(platform_name in {'iphoneos', 'iphonesimulator'}\n            and value.get('schema') == SCHEMA and value.get('repository') == REPOSITORY\n            and value.get('source_sha') == git(root, 'rev-parse', 'HEAD') == os.environ.get('GITHUB_SHA')\n            and value.get('root') == str(root) and value.get('source_tree') == git(root, 'rev-parse', 'HEAD^{tree}')\n            and value.get('control_sha') == control['sha'] and value.get('control_tree') == control['tree']\n            and value.get('control_root') == control['root'] and value.get('control_files') == control['files']\n            and value.get('platform') == platform_name and value.get('configuration') == CONFIGURATION\n            and value.get('host') == {'system': platform.system(), 'architecture': platform.machine(), 'hostname': platform.node()}\n            and value['host']['system'] == 'Darwin' and value['host']['architecture'] == 'arm64'\n            and value.get('acceptance') == 'PROVENANCE_ONLY_NOT_ACCEPTANCE',\n            'Actual hosted Release source/control/platform/machine provenance differs')\n    require(re.fullmatch(r'[1-9][0-9]*', value.get('execution_id', ''))\n            and value['execution_id'] == os.environ.get('GITHUB_RUN_ID')\n            and os.environ.get('GITHUB_REPOSITORY') == REPOSITORY\n            and os.environ.get('GITHUB_REF') == 'refs/heads/' + BRANCH\n            and os.environ.get('GITHUB_WORKFLOW_REF') == REPOSITORY + '/' + WORKFLOW + '@refs/heads/' + BRANCH\n            and os.environ.get('GITHUB_JOB') == 'original-editor-release'\n            and os.environ.get('GITHUB_RUN_ATTEMPT') == '1'\n            and os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted'\n            and not os.environ.get('OTZARIA_LOCAL_EXECUTION'), 'Release must have its own actual hosted job context')\n    context_path = Path(os.environ['OTZARIA_HOSTED_RELEASE_JOB_CONTEXT'])\n    require(context_path.is_relative_to(root / 'build') and digest(context_path) == os.environ['OTZARIA_HOSTED_RELEASE_JOB_CONTEXT_SHA256'],\n            'Release job context changed after authenticated API observation')\n    context = json.loads(context_path.read_bytes())\n    job = context['job']\n    require(context['source_sha'] == value['source_sha'] and context['run_id'] == int(value['execution_id'])\n            and context['platform'] == platform_name and context['workflow_path'] == WORKFLOW\n            and job['id'] == value['github_job_id'] and job['run_id'] == int(value['execution_id'])\n            and job['name'] == value['github_job_name'] == 'original-editor-release-' + platform_name\n            and job['runner_id'] > 0 and job['runner_group_name'] == 'GitHub Actions' and 'xcode-27' in job['labels'],\n            'Actual Release job/platform identity differs')\n\n\ndef identity(value, path):\n    return {'producer_kind': 'github-actions', 'source_sha': value['source_sha'],\n            'run_id': value['execution_id'], 'run_attempt': '1',\n            'github_job_id': value['github_job_id'], 'github_job_name': value['github_job_name'],\n            'hosted_execution_sha256': digest(path), 'hosted_execution': value}\n\n\ndef admit_original_owner(root, abi_execution, abi_execution_sha256, abi_source_before,\n                         abi_receipt, abi_sha256, simulator_qualification,\n                         simulator_qualification_sha256, source_sha):\n    from hosted_framework_profile import source_observation\n    from hosted_native_sdk_input import verify\n    paths = list(map(Path, [abi_execution, abi_source_before, abi_receipt, simulator_qualification]))\n    require(all(p.is_absolute() and p.is_relative_to(root / 'build') and not p.is_symlink() for p in paths),\n            'Actual Debug/native receipts must stay in this owned original SDK checkout')\n    require(digest(abi_execution) == abi_execution_sha256, 'Authenticated Debug SDK job context differs')\n    original = json.loads(Path(abi_execution).read_bytes())\n    require(original['schema'] == 'otzaria.actual-hosted-debug-sdk-producer/1'\n            and original['source_sha'] == source_sha == git(root, 'rev-parse', 'HEAD') == os.environ['GITHUB_SHA']\n            and original['run_id'] == int(os.environ['GITHUB_RUN_ID']) and original['run_attempt'] == 1\n            and original['job']['name'] == 'original-editor-framework'\n            and original['job']['run_id'] == original['run_id']\n            and original['job']['status'] == 'completed' and original['job']['conclusion'] == 'success'\n            and original['packet_status'] == 'PASS_ORIGINAL_DEBUG_SDK'\n            and original['source_before_sha256'] == digest(abi_source_before)\n            and original['qualification_sha256'] == simulator_qualification_sha256,\n            'Release requires the actual completed Debug job of this same immutable SDK workflow')\n    require(not os.environ.get('OTZARIA_LOCAL_EXECUTION'), 'Hosted Release cannot borrow a local execution')\n    before = json.loads(Path(abi_source_before).read_bytes())\n    # The actual workflow source/run are shared; the compiler/job descriptors are separate.\n    require(before == source_observation(root), 'Current source differs from the actual qualified Debug SDK source')\n    admitted = verify(root, Path(abi_receipt), abi_sha256, before)\n    require(digest(simulator_qualification) == simulator_qualification_sha256,\n            'Retained actual Debug qualification bytes differ')\n    qualification = json.loads(Path(simulator_qualification).read_bytes())\n    require(qualification.get('status') == SIMULATOR_PASS and qualification.get('phase') == 'COMPLETE'\n            and qualification.get('source_sha') == source_sha\n            and qualification.get('execution_identity') == before['execution_identity']\n            and qualification.get('heart') == admitted\n            and qualification.get('shared_runtime_ownership', {}).get('status') == 'PASS_OBSERVED_SINGLE_SHARED_IMPLEMENTATIONS'\n            and len(qualification.get('verified_runtime_observations', [])) == 2\n            and {v.get('language') for v in qualification['verified_runtime_observations']} == {'en', 'he'},\n            'Actual full original Debug SDK prerequisite is incomplete')\n    return before, admitted, dict(os.environ)\n\n\ndef current_build_context(before, execution, descriptor):\n    require(before['head_sha'] == execution['source_sha'], 'Release/source closure mismatch')\n    context = dict(before)\n    context.update(status='RELEASE_COMPILER_CONTEXT_SOURCE_FACTS_UNCHANGED',\n                   run_id=execution['execution_id'], run_attempt='1',\n                   execution_identity=identity(execution, descriptor),\n                   original_source_observation_sha256=hashlib.sha256(\n                       (json.dumps(before, indent=2, sort_keys=True) + '\\n').encode()).hexdigest())\n    return context\n\n\ndef create_execution(root, control, evidence, work, platform_name, argv, source_sha):\n    require(platform.system() == 'Darwin' and platform.machine() == 'arm64' and sys.version_info >= (3, 12),\n            'Actual Apple silicon/Python 3.12+ required')\n    require(not evidence.exists() and not work.exists()\n            and evidence.is_relative_to(root / 'build') and work.is_relative_to(root / 'build')\n            and not evidence.is_relative_to(work) and not work.is_relative_to(evidence),\n            'Release evidence and work must be fresh disjoint owned directories')\n    context = json.loads(Path(os.environ['OTZARIA_HOSTED_RELEASE_JOB_CONTEXT']).read_bytes())\n    value = {'schema': SCHEMA, 'repository': REPOSITORY, 'execution_id': os.environ['GITHUB_RUN_ID'],\n             'source_sha': source_sha, 'source_tree': git(root, 'rev-parse', 'HEAD^{tree}'), 'root': str(root),\n             'control_sha': control['sha'], 'control_tree': control['tree'], 'control_root': control['root'],\n             'control_files': control['files'], 'configuration': CONFIGURATION, 'platform': platform_name,\n             'github_job_id': context['job']['id'], 'github_job_name': context['job']['name'],\n             'architectures': ['arm64'], 'host': {'system': platform.system(), 'architecture': platform.machine(),\n                                                'hostname': platform.node()},\n             'evidence_root': str(evidence), 'work_root': str(work), 'controller_argv': argv,\n             'started_at': timestamp(), 'owner': 'ChatGPT/builtin-wave1', 'acceptance': 'PROVENANCE_ONLY_NOT_ACCEPTANCE'}\n    validate_execution(value, root, control, platform_name)\n    evidence.mkdir(parents=True)\n    path = evidence / 'release-execution.json'\n    write(path, value)\n    return value, path\n"
+        }
+      ]
+    },
+    "Tools/OriginalEditor/HostedRelease/REUSED_ORIGINAL_CONTROLS.json": {
+      "original_path": "Tools/OriginalEditor/DeviceRelease/REUSED_ORIGINAL_CONTROLS.json",
+      "original_sha256": "8e28ff23f42c5cb051969cada48b8c956b740135e3bdbc464a0c54ba9399b8c9",
+      "adapted_sha256": "4a13d227badc306755ff8c0357a93676db4cafb6cfdf9d1941e6d36272349c82",
+      "edits": [
+        {
+          "before": "{\n  \"collect_release_graphs.py\": {\n    \"changes\": [\n      \"Require actual Release-Anytype optimized compiler definitions without DEBUG\",\n      \"Validate new Release compiler context separately from unchanged original ABI source observation\",\n      \"Accept exactly iphoneos or iphonesimulator and corresponding arm64 compiler/output paths\",\n      \"Retain all original full graph, temporal, source, command and hash checks\"\n    ],\n    \"original_path\": \"Tools/OriginalEditor/collect_compiler_symbolgraphs.py\",\n    \"original_sha256\": \"a436473c899de218068d68474203b8a0e33ed13eec0a67bb9e6a7067de0e720b\",\n    \"original_source_sha\": \"34b8a7c5ddb34e9287acdb5c189849eeac8cff86\"\n  },\n  \"release_clang.py\": {\n    \"changes\": [\n      \"Explicit actual Release configuration/platform and new controller compiler identity\",\n      \"Preserve exact original package declarations, relocation and refusal checks\"\n    ],\n    \"original_path\": \"Tools/OriginalEditor/clang_product_closure.py\",\n    \"original_sha256\": \"059da9673a29e77b8ce281952409dc0e067b1d461401381f2309cab3957641b1\",\n    \"original_source_sha\": \"34b8a7c5ddb34e9287acdb5c189849eeac8cff86\"\n  },\n  \"release_consumer_project.py\": {\n    \"changes\": [\n      \"External Release consumer with original binary-only Clang/resource closure\",\n      \"Production probe imports ordinary public API only\",\n      \"Device unsigned compile/link; Simulator own ad-hoc signature and actual resource runs\",\n      \"Append the exact public local annotation compile-only probe; resource runtime remains the unchanged original probe\"\n    ],\n    \"original_path\": \"Tools/OriginalEditor/framework_products.py\",\n    \"original_sha256\": \"a6ad902ed89d73a3935229a51b7e6a331c7fb401100918acd3c72acab26278c2\",\n    \"original_source_sha\": \"34b8a7c5ddb34e9287acdb5c189849eeac8cff86\"\n  },\n  \"release_ownership.py\": {\n    \"changes\": [\n      \"Preserve actual single-implementation definitions, dependency sources, runtime loads and module declarations\",\n      \"Bind observations to current Release compiler identity while retaining original ABI source facts\",\n      \"Inspect actual Release consumer path and permit device compile evidence without resource runtime credit\",\n      \"Pass the exact original producer checkout path to the retained Git object resolver without recreating the quarantined producer path\"\n    ],\n    \"original_path\": \"Tools/OriginalEditor/SharedRuntime/verify_framework_ownership.py\",\n    \"original_sha256\": \"7b95b4c34d282402645d28741c6a87fd0fc368a9d06f7d7745388b83a02b3544\",\n    \"original_source_sha\": \"34b8a7c5ddb34e9287acdb5c189849eeac8cff86\"\n  },\n  \"release_signing.py\": {\n    \"changes\": [\n      \"Reuse unchanged exact Amplitude FAT Simulator executable preservation function only for its original artifact\",\n      \"New generated arm64 comparison separately validates actual device or Simulator identity and exact signature-only changes\"\n    ],\n    \"original_path\": \"Tools/OriginalEditor/amplitude_simulator_signing.py\",\n    \"original_sha256\": \"ea222037b349d6266ea6a7a8fba43e155b0eefb4afa9295bf2508e11837744f9\",\n    \"original_source_sha\": \"34b8a7c5ddb34e9287acdb5c189849eeac8cff86\"\n  },\n  \"release_surface.py\": {\n    \"changes\": [\n      \"Preserve original unowned source/constructor/editor/writer refusals\",\n      \"Require all 89 production declarations and absence of all 22 Debug qualification declarations\",\n      \"Reject every own SPI symbol across the unfiltered compiler graphs\"\n    ],\n    \"original_path\": \"Tools/OriginalEditor/framework_products.py\",\n    \"original_sha256\": \"a6ad902ed89d73a3935229a51b7e6a331c7fb401100918acd3c72acab26278c2\",\n    \"original_source_sha\": \"34b8a7c5ddb34e9287acdb5c189849eeac8cff86\"\n  }\n}\n",
+          "after": "{\n  \"collect_release_graphs.py\": {\n    \"changes\": [\n      \"Require actual Release-Anytype optimized compiler definitions without DEBUG\",\n      \"Validate new Release compiler context separately from unchanged original ABI source observation\",\n      \"Accept exactly iphoneos or iphonesimulator and corresponding arm64 compiler/output paths\",\n      \"Retain all original full graph, temporal, source, command and hash checks\"\n    ],\n    \"original_path\": \"Tools/OriginalEditor/collect_compiler_symbolgraphs.py\",\n    \"original_sha256\": \"d66203067d958de3bb27842cc091cb390a0bf50a04a768c640627de860717398\",\n    \"original_source_sha\": \"c8ebfb37bf153e15f02d1d8f6e399e2cb5d8496a\",\n    \"historical_original_sha256\": \"a436473c899de218068d68474203b8a0e33ed13eec0a67bb9e6a7067de0e720b\",\n    \"historical_original_source_sha\": \"34b8a7c5ddb34e9287acdb5c189849eeac8cff86\",\n    \"current_source_adoption\": \"Current original source retained; new Release checks include its C++/276-public/Logging ownership closure.\"\n  },\n  \"release_clang.py\": {\n    \"changes\": [\n      \"Explicit actual Release configuration/platform and new controller compiler identity\",\n      \"Preserve exact original package declarations, relocation and refusal checks\"\n    ],\n    \"original_path\": \"Tools/OriginalEditor/clang_product_closure.py\",\n    \"original_sha256\": \"059da9673a29e77b8ce281952409dc0e067b1d461401381f2309cab3957641b1\",\n    \"original_source_sha\": \"c8ebfb37bf153e15f02d1d8f6e399e2cb5d8496a\",\n    \"historical_original_sha256\": \"059da9673a29e77b8ce281952409dc0e067b1d461401381f2309cab3957641b1\",\n    \"historical_original_source_sha\": \"34b8a7c5ddb34e9287acdb5c189849eeac8cff86\",\n    \"current_source_adoption\": \"Current original source retained; new Release checks include its C++/276-public/Logging ownership closure.\"\n  },\n  \"release_consumer_project.py\": {\n    \"changes\": [\n      \"External Release consumer with original binary-only Clang/resource closure\",\n      \"Production probe imports ordinary public API only\",\n      \"Device unsigned compile/link; Simulator own ad-hoc signature and actual resource runs\",\n      \"Append the exact public local annotation compile-only probe; resource runtime remains the unchanged original probe\"\n    ],\n    \"original_path\": \"Tools/OriginalEditor/framework_products.py\",\n    \"original_sha256\": \"8dc9ffa797323ae69ee00bc22953442df582641e7fd2237712e944962264b1de\",\n    \"original_source_sha\": \"c8ebfb37bf153e15f02d1d8f6e399e2cb5d8496a\",\n    \"historical_original_sha256\": \"a6ad902ed89d73a3935229a51b7e6a331c7fb401100918acd3c72acab26278c2\",\n    \"historical_original_source_sha\": \"34b8a7c5ddb34e9287acdb5c189849eeac8cff86\",\n    \"current_source_adoption\": \"Current original source retained; new Release checks include its C++/276-public/Logging ownership closure.\"\n  },\n  \"release_ownership.py\": {\n    \"changes\": [\n      \"Preserve actual single-implementation definitions, dependency sources, runtime loads and module declarations\",\n      \"Bind observations to current Release compiler identity while retaining original ABI source facts\",\n      \"Inspect actual Release consumer path and permit device compile evidence without resource runtime credit\",\n      \"Pass the exact original producer checkout path to the retained Git object resolver without recreating the quarantined producer path\"\n    ],\n    \"original_path\": \"Tools/OriginalEditor/SharedRuntime/verify_framework_ownership.py\",\n    \"original_sha256\": \"e235c753c4b898017d74c37f7386a3251d9f0221062552d69540b1b72a9139c1\",\n    \"original_source_sha\": \"c8ebfb37bf153e15f02d1d8f6e399e2cb5d8496a\",\n    \"historical_original_sha256\": \"7b95b4c34d282402645d28741c6a87fd0fc368a9d06f7d7745388b83a02b3544\",\n    \"historical_original_source_sha\": \"34b8a7c5ddb34e9287acdb5c189849eeac8cff86\",\n    \"current_source_adoption\": \"Current original source retained; new Release checks include its C++/276-public/Logging ownership closure.\"\n  },\n  \"release_signing.py\": {\n    \"changes\": [\n      \"Reuse unchanged exact Amplitude FAT Simulator executable preservation function only for its original artifact\",\n      \"New generated arm64 comparison separately validates actual device or Simulator identity and exact signature-only changes\"\n    ],\n    \"original_path\": \"Tools/OriginalEditor/amplitude_simulator_signing.py\",\n    \"original_sha256\": \"ea222037b349d6266ea6a7a8fba43e155b0eefb4afa9295bf2508e11837744f9\",\n    \"original_source_sha\": \"c8ebfb37bf153e15f02d1d8f6e399e2cb5d8496a\",\n    \"historical_original_sha256\": \"ea222037b349d6266ea6a7a8fba43e155b0eefb4afa9295bf2508e11837744f9\",\n    \"historical_original_source_sha\": \"34b8a7c5ddb34e9287acdb5c189849eeac8cff86\",\n    \"current_source_adoption\": \"Current original source retained; new Release checks include its C++/276-public/Logging ownership closure.\"\n  },\n  \"release_surface.py\": {\n    \"changes\": [\n      \"Preserve original unowned source/constructor/editor/writer refusals\",\n      \"Require all 89 production declarations and absence of all 22 Debug qualification declarations\",\n      \"Reject every own SPI symbol across the unfiltered compiler graphs\"\n    ],\n    \"original_path\": \"Tools/OriginalEditor/framework_products.py\",\n    \"original_sha256\": \"8dc9ffa797323ae69ee00bc22953442df582641e7fd2237712e944962264b1de\",\n    \"original_source_sha\": \"c8ebfb37bf153e15f02d1d8f6e399e2cb5d8496a\",\n    \"historical_original_sha256\": \"a6ad902ed89d73a3935229a51b7e6a331c7fb401100918acd3c72acab26278c2\",\n    \"historical_original_source_sha\": \"34b8a7c5ddb34e9287acdb5c189849eeac8cff86\",\n    \"current_source_adoption\": \"Current original source retained; new Release checks include its C++/276-public/Logging ownership closure.\"\n  }\n}\n"
+        }
+      ]
+    }
+  },
+  "current_release_control_adoption": {
+    "historical_source": "34b8a7c5ddb34e9287acdb5c189849eeac8cff86",
+    "current_original_source": "c8ebfb37bf153e15f02d1d8f6e399e2cb5d8496a",
+    "production_declarations_required": 276,
+    "debug_only_declarations_required_absent": 22,
+    "public_facades": 9,
+    "debug_only_facades": 1,
+    "cpp_interoperability": [
+      "SWIFT_OBJC_INTEROP_MODE=objcxx",
+      "CLANG_CXX_LANGUAGE_STANDARD=gnu++20",
+      "CLANG_CXX_LIBRARY=libc++"
+    ],
+    "shared_dependency_module_owners": {
+      "Logging": "Logger"
+    },
+    "AI_Hanlin_is_original_shared_host_product": true,
+    "native_product_source_changed": false,
+    "original_debug_controls_removed": false
+  }
+}
