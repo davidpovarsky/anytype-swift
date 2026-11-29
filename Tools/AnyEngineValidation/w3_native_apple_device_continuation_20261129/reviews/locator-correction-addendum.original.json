@@ -1,0 +1,154 @@
+{
+  "schema": "native-device-independent-locator-correction-addendum-v1",
+  "status": "CLOSED_SOURCE_DATA_ONLY",
+  "basePeer": {
+    "path": "/tmp/pinkha-native64-published-controls-evidence-20261129-1/native-device-continuation-independent-peer1/handoff.json",
+    "bytes": 994,
+    "sha256": "3d5f015424b176d567aecd0e842e88e868c429400d7980238c38ed02d9a36913"
+  },
+  "baseReview": {
+    "path": "/tmp/pinkha-native64-published-controls-evidence-20261129-1/native-device-continuation-independent-peer1/independent-review.json",
+    "bytes": 7072,
+    "sha256": "f7c4376d90424316fb73c26c86669ee20080ec7e86bffe832a976207e3201189"
+  },
+  "finalHandoff": {
+    "path": "/tmp/pinkha-native64-published-controls-evidence-20261129-1/native-device-continuation-prepared1/final1/handoff.json",
+    "bytes": 6407,
+    "sha256": "339c0f4365371e5b82cc064e4020cf319ad6d35a0811732feff60228f3b7b29d"
+  },
+  "proof": {
+    "status": "PASS_ONLY_INFORMATIONAL_STATIC_LOCATOR_AND_REFERENCE_FOLLOWERS",
+    "rows": [
+      {
+        "before": {
+          "path": "/tmp/pinkha-native64-published-controls-evidence-20261129-1/native-device-continuation-prepared1/static-transfer.ready-false.json",
+          "bytes": 29013,
+          "sha256": "b1c1673e48f335167c3269eff2ff5839461a1cb6b7120b735ec952742d2f473d"
+        },
+        "after": {
+          "path": "/tmp/pinkha-native64-published-controls-evidence-20261129-1/native-device-continuation-prepared1/final1/static-transfer.ready-false.json",
+          "bytes": 29031,
+          "sha256": "989d79bb714af2ad9660fbebd548bd7f7d60b9f87521370a0359fa3bd88bbbfe"
+        },
+        "changes": [
+          [
+            "/rows/34/canonicalSource",
+            "/workspace/scratch/ae335eba85e3/native-current-preparation-continuation-prepared1/after/closed-preparation-products.original.json",
+            "/tmp/pinkha-native64-published-controls-evidence-20261129-1/native-device-continuation-prepared1/after/simulator-preparation-products.original.json"
+          ]
+        ]
+      },
+      {
+        "before": {
+          "path": "/tmp/pinkha-native64-published-controls-evidence-20261129-1/native-device-continuation-prepared1/execution-recipe.ready-false.json",
+          "bytes": 6744,
+          "sha256": "93ec7aadfefca4e59ebb8e8f03de89d01d599f577e43457c38390e99fb028f89"
+        },
+        "after": {
+          "path": "/tmp/pinkha-native64-published-controls-evidence-20261129-1/native-device-continuation-prepared1/final1/execution-recipe.ready-false.json",
+          "bytes": 6751,
+          "sha256": "d0bb9e0e46fd75207329560fc9bb66867255b804603c7649c18d6dc623bfceb4"
+        },
+        "changes": [
+          [
+            "/staticTransfer/bytes",
+            29013,
+            29031
+          ],
+          [
+            "/staticTransfer/path",
+            "/tmp/pinkha-native64-published-controls-evidence-20261129-1/native-device-continuation-prepared1/static-transfer.ready-false.json",
+            "/tmp/pinkha-native64-published-controls-evidence-20261129-1/native-device-continuation-prepared1/final1/static-transfer.ready-false.json"
+          ],
+          [
+            "/staticTransfer/sha256",
+            "b1c1673e48f335167c3269eff2ff5839461a1cb6b7120b735ec952742d2f473d",
+            "989d79bb714af2ad9660fbebd548bd7f7d60b9f87521370a0359fa3bd88bbbfe"
+          ]
+        ]
+      },
+      {
+        "before": {
+          "path": "/tmp/pinkha-native64-published-controls-evidence-20261129-1/native-device-continuation-prepared1/handoff.json",
+          "bytes": 5840,
+          "sha256": "5be5be5279a3ece9cbf5f1310c96cea8326fd32826ea74835d5803659e53aa90"
+        },
+        "after": {
+          "path": "/tmp/pinkha-native64-published-controls-evidence-20261129-1/native-device-continuation-prepared1/final1/handoff.json",
+          "bytes": 6407,
+          "sha256": "339c0f4365371e5b82cc064e4020cf319ad6d35a0811732feff60228f3b7b29d"
+        },
+        "changes": [
+          [
+            "/descriptorCorrection",
+            null,
+            {
+              "bytes": 78241,
+              "path": "/tmp/pinkha-native64-published-controls-evidence-20261129-1/native-device-continuation-prepared1/final1/descriptor-followers-full-preimages.json",
+              "sha256": "81da9ec821b059527f6954e1d989b005121fd11e8464724090d895b79de5a844"
+            }
+          ],
+          [
+            "/priorImmutableHandoff",
+            null,
+            {
+              "bytes": 5840,
+              "path": "/tmp/pinkha-native64-published-controls-evidence-20261129-1/native-device-continuation-prepared1/handoff.json",
+              "sha256": "5be5be5279a3ece9cbf5f1310c96cea8326fd32826ea74835d5803659e53aa90"
+            }
+          ],
+          [
+            "/recipe/bytes",
+            6744,
+            6751
+          ],
+          [
+            "/recipe/path",
+            "/tmp/pinkha-native64-published-controls-evidence-20261129-1/native-device-continuation-prepared1/execution-recipe.ready-false.json",
+            "/tmp/pinkha-native64-published-controls-evidence-20261129-1/native-device-continuation-prepared1/final1/execution-recipe.ready-false.json"
+          ],
+          [
+            "/recipe/sha256",
+            "93ec7aadfefca4e59ebb8e8f03de89d01d599f577e43457c38390e99fb028f89",
+            "d0bb9e0e46fd75207329560fc9bb66867255b804603c7649c18d6dc623bfceb4"
+          ],
+          [
+            "/staticTransfer/bytes",
+            29013,
+            29031
+          ],
+          [
+            "/staticTransfer/path",
+            "/tmp/pinkha-native64-published-controls-evidence-20261129-1/native-device-continuation-prepared1/static-transfer.ready-false.json",
+            "/tmp/pinkha-native64-published-controls-evidence-20261129-1/native-device-continuation-prepared1/final1/static-transfer.ready-false.json"
+          ],
+          [
+            "/staticTransfer/sha256",
+            "b1c1673e48f335167c3269eff2ff5839461a1cb6b7120b735ec952742d2f473d",
+            "989d79bb714af2ad9660fbebd548bd7f7d60b9f87521370a0359fa3bd88bbbfe"
+          ]
+        ]
+      }
+    ],
+    "preimageRef": {
+      "path": "/tmp/pinkha-native64-published-controls-evidence-20261129-1/native-device-continuation-prepared1/final1/descriptor-followers-full-preimages.json",
+      "bytes": 78241,
+      "sha256": "81da9ec821b059527f6954e1d989b005121fd11e8464724090d895b79de5a844"
+    },
+    "preimageType": "dict",
+    "preimageKeys": [
+      "candidateImports",
+      "macCalls",
+      "operation",
+      "pairs",
+      "schema",
+      "sourceManifestAndAllCodeUnchanged",
+      "staticActionsModesHashesTargetsAndCountsUnchanged",
+      "status"
+    ],
+    "preimageFirstKeys": null,
+    "preimageCount": 8
+  },
+  "conclusion": "Only the informational Oracle canonicalSource changed; actual Mac copy path/action/identity/mode and all code, five inactive plans, 40 rows and byte totals are exact. Both complete before/after pairs are independently verified. No current device/product or execution acceptance.",
+  "runtimeInvocations": 0
+}
