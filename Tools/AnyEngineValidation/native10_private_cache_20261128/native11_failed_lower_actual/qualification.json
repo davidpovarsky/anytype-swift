@@ -1,0 +1,181 @@
+{
+  "schema": "pinkha-native10-failed-lower-actual-custody-v1",
+  "status": "DIRECT_ADMISSION_FAILED_RETAINED_PLAIN_COPY_NOT_EXECUTED",
+  "repository": "davidpovarsky/anytype-swift",
+  "sourcePublication": "92e5e86d36fa5fad3732c2d1a1f3dfb7748adfb7",
+  "files": [
+    {
+      "name": "source-installation-source.py",
+      "git": "1ee8eec271e6da6d7a28d27cf4107c24a9da6692",
+      "bytes": 99415,
+      "sha256": "d17eb52560364af0f56b5575d0ecfa7e06ccd66fbdb144a766afc84ea0e04f3d"
+    },
+    {
+      "name": "source-installation-tool.txt",
+      "git": "dd81b4d71a2b0d3a5168f273c79421df4694c0d0",
+      "bytes": 3236,
+      "sha256": "f8a907090eed691a12cf51b6244a6acd6c0d2860226f4fc29de6acd4108e94e3"
+    },
+    {
+      "name": "source-installation-stdout.json",
+      "git": "1ed0967f16a387e7576ef495b890c18bbcaeea82",
+      "bytes": 2424,
+      "sha256": "0d530125004b769c63c1adcea33c2cd87bd03457250f53a1770591f6309e4b22"
+    },
+    {
+      "name": "original-failed-admission-job.json",
+      "git": "774973cdfdcac54329bc5ae3051de6453f601e5d",
+      "bytes": 1603,
+      "sha256": "004ea0bd9160112c779b8a5f89ea61b42b3ac0e8951fa993ecf71b1dbd64ed7e"
+    },
+    {
+      "name": "original-failed-admission-dispatch.json",
+      "git": "9d263284962f57daf06dfc12c63e558b8e4e7070",
+      "bytes": 751,
+      "sha256": "b561ede50987efbdabc002b31c147d33076cf259cab04acd32ae7df822c18ec4"
+    },
+    {
+      "name": "root-xattr-observer.py",
+      "git": "e09fca495d011bc1c20cdb7cebca3f9daf73c0a5",
+      "bytes": 2485,
+      "sha256": "62fd10c0bb5e14102183c447a555321b24e8aa0317946ac367070df57491e1ae"
+    },
+    {
+      "name": "root-xattr-tool.json",
+      "git": "6b9534e77645b02ed5ead4539f81a6d689cf7731",
+      "bytes": 1171,
+      "sha256": "81188bd8c60c2c9df976c1787aaa5625dc03ba1c98936b7dbe0c8287f7ae0925"
+    },
+    {
+      "name": "root-xattr-stdout.json",
+      "git": "819b25574805defe8d13e0d210e261adf07c498f",
+      "bytes": 729,
+      "sha256": "02d20f7d0d049546a137613434a60e61ab8e11e3dcd71de1f6c527dae67a270c"
+    },
+    {
+      "name": "preflight-unrun-first-source.py",
+      "git": "a496249ab2bc95a4d1e506bdfa2d003e422a5828",
+      "bytes": 6407,
+      "sha256": "c3b8e7943609b7cb92997f2557cc52c13e0bd1720404e253ffa9c56ecff7e148"
+    },
+    {
+      "name": "preflight-source.py",
+      "git": "bf8bf5967550b8a60c405f1a9e427b0a0141b60b",
+      "bytes": 6760,
+      "sha256": "18f53d42ab33f5b49cad8d2bda8ebaa5b268b327ed86ad59e20ff46de6185727"
+    },
+    {
+      "name": "preflight-tool.json",
+      "git": "cfe3452821406609736f46621bbc0d7ebf8b55b6",
+      "bytes": 4869,
+      "sha256": "c427a6fe3c96e7409c06671656b3a091b4553a917920b74ed5016d8d95a8a12d"
+    },
+    {
+      "name": "preflight-stdout.json",
+      "git": "5116e4e6d975c913e6dd7397a9e031dc7f3f8203",
+      "bytes": 4189,
+      "sha256": "9abd144c345fd8cbb5f59f7ff3d72cb0c6d8a4d012ad9cdd3df3a98f7346b2b4"
+    }
+  ],
+  "scope": {
+    "native10OriginalRemainsFailed": true,
+    "native11Executed": false,
+    "plainCopyExecuted": false,
+    "originalCacheMutation": false,
+    "cachePayloadBytesRead": 0,
+    "newNativeOrTestCredit": false,
+    "acceptedOriginV3Replayed": false
+  },
+  "sourceInstallation": {
+    "durationSeconds": 0.1,
+    "exitCode": 0,
+    "exclusiveFiles": 2,
+    "prior15ControlsUnchanged": true,
+    "preparationNamesAfter": 17
+  },
+  "directAdmission": {
+    "job": "job_133748ef4791",
+    "durationSeconds": 0.11,
+    "exitCode": 1,
+    "status": "failed",
+    "createdArtifacts": [],
+    "reason": "this finite lower admits no overlay/security/ACL or other xattrs"
+  },
+  "fixedRootObservation": {
+    "durationSeconds": 0.04,
+    "exitCode": 0,
+    "scope": "Only exact retained lower root metadata and xattrs; no children or payload"
+  },
+  "finitePreflight": {
+    "durationSeconds": 0.74,
+    "exitCode": 0,
+    "entries": 4749,
+    "files": 4492,
+    "directories": 257,
+    "censusCanonicalBytes": 1425074,
+    "censusSHA256": "cca349f6349dafa6be46b23eb0d66262976ece94177ae0aeb3ae9119954c6e2a",
+    "bothFull11NamesAndXattrScansExact": true,
+    "exactAttributePatterns": 1463,
+    "emittedExamplesOnly": true,
+    "attributeNameGroups": [
+      {
+        "entries": 3287,
+        "names": []
+      },
+      {
+        "entries": 254,
+        "names": [
+          "trusted.overlay.impure",
+          "trusted.overlay.origin"
+        ]
+      },
+      {
+        "entries": 1,
+        "names": [
+          "trusted.overlay.impure",
+          "trusted.overlay.uuid"
+        ]
+      },
+      {
+        "entries": 1207,
+        "names": [
+          "trusted.overlay.origin"
+        ]
+      }
+    ],
+    "chargedBytes": 501964800,
+    "logicalAllEntryBytes": 485741460
+  },
+  "candidate": {
+    "path": "/var/lib/pinkha-e-failed-native10-plain-copy-20261129-attempt1",
+    "absentAtPreflight": true,
+    "parentOwner": [
+      2049,
+      83657,
+      16877,
+      0,
+      0
+    ],
+    "newOwnerUnknown": true,
+    "rootFreeBytesAtPreflight": 2857697280,
+    "developmentFreeBytesAtPreflight": 1666572288,
+    "unchangedRootNativeAdmission": 2281701376,
+    "unchangedDevelopmentNativeAdmission": 1577058304,
+    "projectedRootMarginAfterObservedChargedCopy": 74031104,
+    "projectedDevelopmentMarginWithoutCopy": 89513984,
+    "actualCopyMustRecheckResources": true
+  },
+  "limitations": [
+    "No successful lower-admission envelope exists; the actual failed original job must never satisfy it.",
+    "The complete metadata census was compared in the finite observer and retained by canonical digest; only exact attr name groups and bounded value examples are emitted. The copy producer must reconstruct and join the complete exact census using Python integer nanoseconds before mutation.",
+    "Original cache remains OverlayFS upper bytes with original origin/impure/uuid xattrs. A future ordinary byte-copy is new custody, not restoration of overlay semantics or an asserted compiler cache hit.",
+    "Resource projections are observations, not allocation reservations; concurrent changes can refuse execution.",
+    "No source/library import, Go/compiler/native invocation or accepted evidence replay occurred in the observers."
+  ],
+  "firstObserverDraft": {
+    "executed": false,
+    "change": "Bound complete xattr-name groups and emit8 exact-value examples plus full-pattern digest instead of requiring<=32 distinct exact value patterns; native acceptance controls unchanged."
+  },
+  "rawToolEnvelopeFormat": "The installation raw .txt retains its original JSON first line plus SentinelX continuity annotation as a second line. Qualification parses only that original JSON line and checks its output string byte-for-byte against retained stdout; the full raw original text is preserved.",
+  "originalToolOutputStringsExactlyJoinRetainedStdout": true
+}
