@@ -1,0 +1,215 @@
+{
+  "schema": "pinkha-E-gnu4-metadata-role-physical-alias-source-finding-v1",
+  "status": "CORRECTION_REQUIRED_BEFORE_SCOPED_CLEARANCE",
+  "reviewed": {
+    "core": {
+      "gitBlob": "a2351dca5a2158402cd31bab6c1dcb722b1aa22e",
+      "bytes": 60348,
+      "sha256": "62f43d4600a9e555ba1ea205021fa25f4e5033ea49d44b375dc17906190d62ad"
+    },
+    "supervisor": {
+      "gitBlob": "1e89fe3392b352c44b2ec6beeb68445465d2b213",
+      "bytes": 86660,
+      "sha256": "38dbf8345bf07ca8ae075d05d214c30549357cd27ee4d5f43503982fc919d019"
+    },
+    "parent": {
+      "gitBlob": "e702d3fd64f2e6ea3c3f7438b7291a37236e3680",
+      "bytes": 60201,
+      "sha256": "184ae96ae1d3638887cca92a0f30319be4c4926cf303769cff2f7c45d2865d5d"
+    },
+    "contract": {
+      "gitBlob": "9a2a7381cc5e8bae691fbee9d4ecd21c51e12aef",
+      "bytes": 19020,
+      "sha256": "baf010b6ea690bf13346c4c6fb7ac1dccc570d6b31743f1d1d2e98ebb9f4b854"
+    },
+    "inverse": {
+      "gitBlob": "7eca99ad241ea47e4988936bdeab5b9a62c099dd",
+      "bytes": 125924,
+      "sha256": "da31bfb6068adf5c9d37e3d5b4cc210f7a49936bd87d73922465df92e68457e2"
+    },
+    "capsule": {
+      "gitBlob": "56eca29b0cacbbfb490ca477eaa597439211d696",
+      "bytes": 205280,
+      "sha256": "baf551078c91df350acc807e89dbc641334725c8976fee33b81106213731c263"
+    }
+  },
+  "finding": {
+    "kind": "source/declared-boundary mismatch; no actual path mutation or runtime observation",
+    "intended": "For gcc-link-plugin-metadata and gcc-lto-wrapper-metadata, both requested and resolved physical paths equal the exact role-specific libexec leaf.",
+    "observed": "admit() checks requested == GCC_METADATA_PATHS[role]. _reserve_role() checks resolved physical equality only if beneath(physical,GCC_PROGRAM_ROOT). Parent Claims.admit repeats that conditional.",
+    "counterexample": "An exact requested /usr/libexec/gcc/aarch64-linux-gnu/13/liblto_plugin.so symlink resolving into an otherwise permitted /usr/lib path passes the current physical conditional, despite the stated exact-physical-leaf boundary. This is a source counterexample, not a claim that this symlink exists.",
+    "requiredCorrection": "Before any payload/ELF read, require physical == GCC_METADATA_PATHS[role] unconditionally for either metadata-only role; mirror that condition in the independent parent Claims reader. Keep all previous program/ELF/path/caps and original19/new34 separation."
+  },
+  "alreadyCompleted": {
+    "wholeOriginalBodies": [
+      {
+        "name": "original-runtime-dispatch.json",
+        "gitBlob": "0f478a7e8204e6153ab9b72583533425a20c62bc",
+        "bytes": 751,
+        "sha256": "90b17236626e18a9f8e56f36ce8ea0765d89ee6e92a1ab774e5544a8a6364c22"
+      },
+      {
+        "name": "original-runtime-job.json",
+        "gitBlob": "12225be3e72fbc0782a01ef57513b60c6fee1019",
+        "bytes": 3431,
+        "sha256": "c26b95cafa45afbb2fba8c2982f285dbfc965ca323771a6f6974298899306eb8"
+      },
+      {
+        "name": "original-runtime-stdout.json",
+        "gitBlob": "d0d0cb99396fbb4465dca48bfc5e26001b195d1a",
+        "bytes": 2772,
+        "sha256": "6af75503a131e2d8a2b35520f35dd3a9865f2178829fb4b64d30b05f6a15985e"
+      },
+      {
+        "name": "request.json",
+        "gitBlob": "00b8602e1aed3067b4f424912464bb824077a307",
+        "bytes": 3211,
+        "sha256": "a08e0b6068c372dc3c5d5eba02d6d2827d7832140aaaeacb5ba87ac3c5412c9d"
+      },
+      {
+        "name": "started.json",
+        "gitBlob": "211bb09756c8f160fc535c8484cd77bf5efb3202",
+        "bytes": 1686,
+        "sha256": "a78bb2e32ec0a66931582b7fd0adbb00439f3faa307375999dd3794b3d1df0a5"
+      },
+      {
+        "name": "result.json",
+        "gitBlob": "455e7cef9588f58d9d284b02a24bfe1ec07b00c2",
+        "bytes": 1982,
+        "sha256": "bb55cf7a2dff1a04bcba562b7e89930587b25e519166bc250bf0836ca732c689"
+      },
+      {
+        "name": "supervisor-original.log",
+        "gitBlob": "e0f8f82c2e4ff369427a39518b8d50293693b496",
+        "bytes": 1647,
+        "sha256": "b4597b4341bda9305fcd02b6e673069dbcf65e67ca19953e9b1889201849d16a"
+      },
+      {
+        "name": "boundary-ready.json",
+        "gitBlob": "4dbef62f4d24b0a638246b7135915b2abbcd9abd",
+        "bytes": 12754,
+        "sha256": "69df47a5843b9619c07bee7761a3816265f5f41fb11cc2c7098f05a4a85f5a29"
+      },
+      {
+        "name": "gnu-observation.json",
+        "gitBlob": "4c883632e3f5f1a51e10faad59a94ef7f3f6257d",
+        "bytes": 124711,
+        "sha256": "43fa4ab45a1687461175c3b69932a8ef676c1b79561e70362499df1d0153d1d6"
+      },
+      {
+        "name": "root-actual-failure-qualification.json",
+        "gitBlob": "e87ddc51118582490b676eb864cbc2657f3b401b",
+        "bytes": 32513,
+        "sha256": "e6100d497669046dca979143de45ee6a5529a8e5b8caaad5d188bd4278a343c8"
+      }
+    ],
+    "fullLiteralInverses": [
+      {
+        "role": "core",
+        "rules": 10,
+        "occurrences": 10,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "prior": {
+          "gitBlob": "11cc37d78b152405679679292c117179e6e84b36",
+          "bytes": 38954,
+          "sha256": "a488d010edc4a3c17abb0a9ea0b94deb8401f5617bc3413304d1f9355305c70a"
+        },
+        "current": {
+          "gitBlob": "a2351dca5a2158402cd31bab6c1dcb722b1aa22e",
+          "bytes": 60348,
+          "sha256": "62f43d4600a9e555ba1ea205021fa25f4e5033ea49d44b375dc17906190d62ad"
+        }
+      },
+      {
+        "role": "supervisor",
+        "rules": 25,
+        "occurrences": 26,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "prior": {
+          "gitBlob": "fac21fafad2f2b6c27896bfb36d379563e3bbf49",
+          "bytes": 83570,
+          "sha256": "b87800b4eed34025e05ddc74bf6ee86396052e0ddc1f3cb7c1e1307d7e76145c"
+        },
+        "current": {
+          "gitBlob": "1e89fe3392b352c44b2ec6beeb68445465d2b213",
+          "bytes": 86660,
+          "sha256": "38dbf8345bf07ca8ae075d05d214c30549357cd27ee4d5f43503982fc919d019"
+        }
+      },
+      {
+        "role": "parent",
+        "rules": 27,
+        "occurrences": 29,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "prior": {
+          "gitBlob": "1dde006ed985e8527ac42e1b6d2edec2f6f823ca",
+          "bytes": 53465,
+          "sha256": "e801b954bcd9a5d2838163717d573782e3a4cf50608a684ecfa02212aad655b9"
+        },
+        "current": {
+          "gitBlob": "e702d3fd64f2e6ea3c3f7438b7291a37236e3680",
+          "bytes": 60201,
+          "sha256": "184ae96ae1d3638887cca92a0f30319be4c4926cf303769cff2f7c45d2865d5d"
+        }
+      }
+    ],
+    "unchangedFunctions": [
+      {
+        "role": "core",
+        "unchangedFunctions": 14,
+        "allWholeFunctionsExact": true
+      },
+      {
+        "role": "supervisor",
+        "unchangedFunctions": 67,
+        "allWholeFunctionsExact": true
+      },
+      {
+        "role": "parent",
+        "unchangedFunctions": 24,
+        "allWholeFunctionsExact": true
+      }
+    ],
+    "retainedData": {
+      "ledgerHash": "c1b754bed2df0febcbe3710fd677809966b9cc5d141fe9a15b33988a51f9d7db",
+      "files": 50,
+      "namespaces": 23,
+      "symlinks": 16,
+      "aliases": 77,
+      "unadmittedLeaves": 0,
+      "categoryCounts": {
+        "source": 23,
+        "tool": 21,
+        "header": 0,
+        "link": 6
+      },
+      "categoryBytes": {
+        "source": 44029,
+        "tool": 48436624,
+        "header": 0,
+        "link": 3218893
+      },
+      "priorPayloadAndELFReadBytes": 62996828,
+      "retainedActions": 19,
+      "exactOutputBytes": 8941,
+      "retainedAllNormalClosed": true
+    }
+  },
+  "sourceScope": "Complete new prefix qualifier/restorer, old19/new34 observe_commands, role-specific dry_run_files/parent pure reparse and final retained-row/full11/read-accounting joins read. Prior unchanged namespace/pipe/process/finalization peers remain only their original scope. Root owns entry/installer and actual dispatch.",
+  "actual": {
+    "hostReads": 0,
+    "PythonParseOrExecution": 0,
+    "newGNUInvocations": 0,
+    "oldGNUReplay": 0,
+    "currentRuntimeAcceptance": false
+  },
+  "preservedOriginalJob": {
+    "id": "job_dcccb60fd76d",
+    "status": "failed",
+    "exitCode": 1
+  },
+  "author": "E /root/cutover"
+}
