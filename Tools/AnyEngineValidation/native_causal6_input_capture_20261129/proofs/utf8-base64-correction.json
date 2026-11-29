@@ -1,0 +1,57 @@
+{
+  "schema": "pinkha-causal6-capture-utf8-byte-base64-correction-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_OR_EXECUTED",
+  "before": {
+    "gitBlob": "e8f0f4fb1aba6798caf0d94e9afd0c7198831cec",
+    "bytes": 966308,
+    "sha256": "3a8656dc84e44257a28eee7797e0e92067ff615ac2cc5ca5fb81bc7fa7b6f650"
+  },
+  "after": {
+    "gitBlob": "d03172cfb7119e5621685b320fc576806435d309",
+    "bytes": 966308,
+    "sha256": "076dede1de8bcafd0faa9a746ee5af13974a86d1dc77cb1bb2529c5f6da1a5f7"
+  },
+  "packet": {
+    "gitBlob": "60d64497d24f7301cf7111eaef8c8a8d0d277c19",
+    "bytes": 702987,
+    "sha256": "9d9e17fecb3e0029de7606212547d57c6ba7191234cd53f74791b39146d84f60"
+  },
+  "preservedThreeEditProof": {
+    "gitBlob": "b63ca6151033b7dbc8acf21218be9315c9a1673c",
+    "bytes": 2554,
+    "sha256": "022d356b2e57d17952840acd236689187a46315b85863ebac82efdf0c23665c4"
+  },
+  "finding": "Root independently decoded the old literal and found a mostly-NUL byte array. H.b64encode expects UTF-8 bytes; passing a JavaScript string performs numeric coercion. No host execution occurred.",
+  "exactEdit": {
+    "kind": "one_complete_line",
+    "prefix": "PACKET_B64 = ",
+    "beforeLineBytes": 937331,
+    "beforeLineSHA256": "a89c24f0ca2a666bd471cad0085ecadbaad267c0cfa7c1a713fd061f1ec9735c",
+    "afterLineBytes": 937331,
+    "afterLineSHA256": "5c53365d20c45ac5939182cd91431e37b727a375a9734ff802c6108cf3ecad18",
+    "construction": "H.b64encode(H.utf8(the exact complete60d644 packet string))",
+    "inverse": "Replace the one complete current packet line by the one complete packet line fetched from the exact whole before source."
+  },
+  "independentDecode": {
+    "algorithm": "separate standard alphabet/24-bit decoder to ordinary integer Array; complete byte-by-byte equality to UTF-8 packet bytes",
+    "bytes": 702987,
+    "sha256": "9d9e17fecb3e0029de7606212547d57c6ba7191234cd53f74791b39146d84f60",
+    "utf8StringRoundtripExact": true,
+    "gitBlob": "60d64497d24f7301cf7111eaef8c8a8d0d277c19"
+  },
+  "oldDecoded": {
+    "bytes": 702987,
+    "sha256": "81d8031c3460e8495e0f88d57d03d8fc6b2fd7cfe01d7e618888a155d0e6f0b1",
+    "nulBytes": 644989
+  },
+  "diagnostic": "An initial independent decoder returned Uint8Array; this SHA helper accepts ordinary Array or strings, so its hash check failed before publication. The byte-for-byte decode had passed. The decoder now returns ordinary Array. No source or host operation was performed by the failed check.",
+  "unchanged": {
+    "allExecutableBodyBytes": true,
+    "allOtherLines": true,
+    "allLimits": true,
+    "allPaths": true,
+    "allSelectionAndAdmissionGates": true
+  },
+  "wholeForwardAndInverseExact": true,
+  "noHostCalls": true
+}

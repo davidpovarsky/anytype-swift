@@ -1,0 +1,40 @@
+{
+  "schema": "pinkha-causal6-capture-draft-narrow-source-corrections-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_OR_EXECUTED",
+  "before": {
+    "gitBlob": "104f93a214a9d96033f3cdd898d820bb09dc36cd",
+    "bytes": 965781,
+    "sha256": "ccbdd2dc43ecd8d5f3cf991780db7d7c58251d697f0ddcff9c0b376c71469a1a"
+  },
+  "after": {
+    "gitBlob": "e8f0f4fb1aba6798caf0d94e9afd0c7198831cec",
+    "bytes": 966308,
+    "sha256": "3a8656dc84e44257a28eee7797e0e92067ff615ac2cc5ca5fb81bc7fa7b6f650"
+  },
+  "edits": [
+    {
+      "label": "Do not skip nested includes in a declared but unparsed file",
+      "before": "                if candidate in INCLUDE_TEXT and candidate not in seen:\n                    pending.append(candidate)\n",
+      "after": "                need(candidate in INCLUDE_TEXT, \"included input has bounded captured include text\")\n                if candidate not in seen:\n                    pending.append(candidate)\n"
+    },
+    {
+      "label": "Check remaining ROOT reservation before every actual receipt write",
+      "before": "        while offset < len(raw):\n            check_time()\n            written = os.write(fd, raw[offset:offset + 65536])\n",
+      "after": "        while offset < len(raw):\n            check_time()\n            remaining = ((len(raw) - offset + 4095) // 4096) * 4096\n            live = source_resources()\n            need(live[\"rootFreeBytes\"] >= P[\"limits\"][\"rootLiveBytes\"] + remaining + reserve + P[\"limits\"][\"parentDirectoryReserveBytes\"], \"remaining receipt bytes reserved before each write\")\n            written = os.write(fd, raw[offset:offset + 65536])\n"
+    },
+    {
+      "label": "Close self-source and descriptor obligations before qualified stdout",
+      "before": "    after_resources = source_resources()\n    check_time()\n    emit({\"schema\": \"pinkha-causal6-source-tool-capture-qualified-stdout-v1\",\n",
+      "after": "    after_resources = source_resources()\n    need(identity(metadata(self_path)) == own_meta, \"executed source final full metadata\")\n    need(not FDS, \"all owned input and output descriptors closed\")\n    check_time()\n    emit({\"schema\": \"pinkha-causal6-source-tool-capture-qualified-stdout-v1\",\n"
+    }
+  ],
+  "wholeForwardAndInverseExact": true,
+  "packetUnchanged": {
+    "gitBlob": "60d64497d24f7301cf7111eaef8c8a8d0d277c19",
+    "bytes": 702987,
+    "sha256": "9d9e17fecb3e0029de7606212547d57c6ba7191234cd53f74791b39146d84f60"
+  },
+  "sourceOrInputScopeChanged": false,
+  "numericLimitsChanged": false,
+  "noHostActions": true
+}

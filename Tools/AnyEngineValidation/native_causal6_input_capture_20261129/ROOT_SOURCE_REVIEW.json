@@ -1,0 +1,150 @@
+{
+  "schema": "pinkha-root-causal6-capture-source-review-v1",
+  "status": "SOURCE_CLEAR_NOT_PARSED_NOT_EXECUTED_INPUTS_NOT_ADMITTED",
+  "dateUTC": "2026-11-29",
+  "repository": "davidpovarsky/anytype-swift",
+  "reviewer": "W1 Root",
+  "source": {
+    "gitBlob": "d03172cfb7119e5621685b320fc576806435d309",
+    "bytes": 966308,
+    "sha256": "076dede1de8bcafd0faa9a746ee5af13974a86d1dc77cb1bb2529c5f6da1a5f7"
+  },
+  "packet": {
+    "gitBlob": "60d64497d24f7301cf7111eaef8c8a8d0d277c19",
+    "bytes": 702987,
+    "sha256": "9d9e17fecb3e0029de7606212547d57c6ba7191234cd53f74791b39146d84f60"
+  },
+  "wholeBodyRead": true,
+  "independentDataJoin": {
+    "fixedRows": 2092,
+    "uniqueSources": 2074,
+    "sdkWhole787PinsExact": true,
+    "sourceClosure1323Exact": true,
+    "sixToolsExactPaths": true,
+    "knownThreeToolsPinsExact": true,
+    "twelveModulePathsAndReportedSumsExact": true,
+    "roles": {
+      "go-tool": 6,
+      "goroot": 948,
+      "module-metadata": 12,
+      "module": 339,
+      "sdk-composition": 787
+    },
+    "declaredAssemblyCount": 60,
+    "soleHeaderDirectory": "/mnt/development/toolchains/go1.27.4/go/pkg/include",
+    "optionalCount": 5,
+    "unexpectedPaths": 0
+  },
+  "threeGuardEditsWholeForwardAndInverse": true,
+  "encodingProof": {
+    "onlyChangedLine": 3,
+    "wholeForwardAndInverse": true,
+    "decodedBytes": 702987,
+    "decodedSHA256": "9d9e17fecb3e0029de7606212547d57c6ba7191234cd53f74791b39146d84f60",
+    "decodedGitBlob": "60d64497d24f7301cf7111eaef8c8a8d0d277c19",
+    "exactCanonicalBase64": true,
+    "oldDefectDecodedSHA256": "81d8031c3460e8495e0f88d57d03d8fc6b2fd7cfe01d7e618888a155d0e6f0b1",
+    "noHostExecution": true
+  },
+  "proposalSuccessorDiff": [
+    {
+      "path": "proposal.proposedRuntime.env.HOME",
+      "before": "/mnt/development/projects/caches/pinkha-w1-causal6-component-20261129-attempt1/home"
+    },
+    {
+      "path": "proposal.proposedRuntime.homePolicy",
+      "after": "Do not set or repurpose HOME. The caller retains its existing HOME only if required; task-owned GOCACHE/GOTMPDIR/GOPATH/XDG_CACHE_HOME/XDG_CONFIG_HOME with GOENV=off contain generated Go state. No HOME override is part of the child environment."
+    }
+  ],
+  "reviewedBoundaries": [
+    "All executable lines of the original capture checkpoint were read. The three subsequent guard edits were independently applied and inverted exactly. The final encoding successor differs from that guarded source only at the one complete PACKET_B64 line.",
+    "The complete decoded packet equals the independently fetched 702,987-byte Git60d644 artifact, with exact SHA256, Git identity and canonical base64. Root found the predecessor's numeric-coercion/NUL encoding defect before any host execution; both defective predecessors and the correction proof are preserved.",
+    "The exact 2,092 fixed paths comprise the union of all 787 current SDK composition files and 1,323 direct source descriptions (2,074 unique source files), plus six fixed Go tools and twelve fixed module .mod paths. Every SDK declaration joins the existing 787 map's mode, byte length and SHA256. This is declaration equality, not a new physical byte admission.",
+    "Only the five explicitly optional support paths and at most 32 immediate ordinary .h files in the declared GOROOT/pkg/include directory can extend the fixed list. The sixty declared assembly sources and recursively referenced captured include texts must remain within the bounded declared input set; unknown or escaping includes refuse.",
+    "The directory walker uses absolute canonical path components and NOFOLLOW/NOATIME directory FDs, records physical parent owners and fixed SDK/module root identities, and opens only declared ordinary single-link files. Complete streamed byte counts/hashes and full eleven-field before/open/end/path/final metadata joins are mandatory.",
+    "The corrected nested-include guard cannot silently skip a captured but unparsed include candidate. Generated go_asm.h is explicitly an owned future build output, not a captured input or compiled-source claim.",
+    "The source admits bounded bytes before reads, checks the 45-second deadline, CPU/AS/FD/file/core limits and live memory/ROOT floors, and starts no child, compiler, network operation or cache mutation.",
+    "Only an exclusive private output root and source-inputs.json/terminal-candidate.json may be created. Encoded receipt allocations plus terminal/parent reserve are checked before effects and before each actual write. Outputs are fsynced, read back whole, charged and rechecked before the final stdout.",
+    "Primary and terminal objects remain provisional. The final raw stdout, actual successful nontruncated original tool/job outcome, exact retained output bytes/identities and current executed source identity are required together. A partial or failed run cannot acquire capture acceptance.",
+    "The actual temporary executing source is self-joined by length, SHA256, Git blob identity and unchanged full metadata, with all owned descriptors closed before qualified stdout. This temporary transport file is not represented as a stable future test input.",
+    "Physical Go source/tool/support bytes, Python/runtime control dependencies, actual compiler/importcfg/testmain identity and six test outcomes are not granted by this source review. Reported GoModSum strings are not relabelled as complete module-directory hashes, and no hermetic resolver-I/O claim is made."
+  ],
+  "executionInterface": {
+    "interpreter": "python3",
+    "filename": "capture_causal6_sources.py",
+    "outerSeconds": 60,
+    "args": [
+      "--source-bytes",
+      "966308",
+      "--source-sha256",
+      "076dede1de8bcafd0faa9a746ee5af13974a86d1dc77cb1bb2529c5f6da1a5f7",
+      "--source-git-blob",
+      "d03172cfb7119e5621685b320fc576806435d309"
+    ],
+    "fixedOutput": "/var/lib/pinkha-w1-causal6-component-20261129-inputs1",
+    "initialRootFreeBytes": 1077936128,
+    "liveRootFreeBytes": 1073741824,
+    "initialMemoryAvailableBytes": 2147483648,
+    "liveMemoryAvailableBytes": 1073741824,
+    "ownedOutputCapBytes": 4194304
+  },
+  "actualState": {
+    "captureInvocations": 0,
+    "compilerInvocations": 0,
+    "testInvocations": 0,
+    "inputsAdmitted": false,
+    "testGrant": false,
+    "originalReducer15Rerun": false,
+    "fullNativeGatesUnchanged": true
+  },
+  "separateCacheCensus": {
+    "source": "b602909f31152a8ae6c92502cb2b29d7ac9cefc2",
+    "originalTool": {
+      "gitBlob": "1c2f7823b96c9a650f8a291d3682f04e6e3eabb1",
+      "bytes": 1564,
+      "sha256": "9ffcb59f93cd6d5b79318b722b553054d684996b54648fbee23f7cceab0970e9"
+    },
+    "originalStdout": {
+      "gitBlob": "5ad3e162a30edf1d8a513660b779662de6747f46",
+      "bytes": 909,
+      "sha256": "08a461155330067a33627d9e4d4b652e74dc8bdab7b89afe5002dc1df164478d"
+    },
+    "actualSeconds": 0.08,
+    "exitCode": 1,
+    "result": "Initial ROOT floor refusal before either cache opened",
+    "rootFreeBytes": 1036636160,
+    "developmentFreeBytes": 1019777024,
+    "cachePayloadBytesRead": 0,
+    "filesWritten": 0,
+    "children": 0,
+    "archive": false,
+    "deletion": false,
+    "retry": false,
+    "sourceReviewScope": "Root read the entire fixed-path census body. This actual refusal supplies no cache owner/size or reclaim credit."
+  },
+  "separateCurrentWriterDiagnostic": {
+    "source": "051e393469f427aa2320256faa74f25f1210f084",
+    "originalTool": "b039e1f3451b2eeeb38963c7fce13a084b1f0bf8",
+    "originalStdout": "7ee5df26caaf8dff8483f12db8181b60ef100d6c",
+    "actualSeconds": 2.1,
+    "exitCode": 0,
+    "windowUTC": [
+      "2026-11-29T02:21:35.456408+00:00",
+      "2026-11-29T02:21:37.513746+00:00"
+    ],
+    "purpose": "Separate current /proc I/O-counter observation; no application/user file content, arguments, environment, cache namespace, file-descriptor links or deletion.",
+    "sameLifetimeWriteBytesDelta": 32768,
+    "postRootFreeBytes": 1033261056,
+    "postDevelopmentFreeBytes": 981041152,
+    "postTmpfsFreeBytes": 1062260736,
+    "historicalCauseAttributed": false,
+    "noCensusOrTestAcceptance": true
+  },
+  "limits": [
+    "Source/metadata review is not execution. The corrected capture has never been invoked, and current observed ROOT space is below its unchanged initial and live floors.",
+    "The earlier successful SDK787 metadata job and 764439 publication remain accepted only in their original scope; they do not admit the new tool/source closure or compiler.",
+    "The six selected component fixtures are detached causal-window data controls. Neither their eventual PASS nor this source review can replace Native11, Swift4, C16, N64, account, cloud, signed tree, storage transaction, semantic activation or Apple acceptance.",
+    "ac14 is the preserved DEV proposal. The separate tmpfs proposal and lossless-cache custody policy are source designs only; no runtime controller, archive, cleanup or fit is certified here."
+  ],
+  "decision": "No remaining source blocker in the finite read-only capture after the retained encoding correction. Physical input capture and every downstream execution remain held; preserve all original failures and gates."
+}
