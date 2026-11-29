@@ -1,0 +1,1680 @@
+{
+  "schema": "pinkha-structural-editor-native-source-publication-v1",
+  "status": "SOURCE_PREFIX_PUBLISHED_AND_VERIFIED_RECEIPT_CHILD_TO_FOLLOW",
+  "repository": "davidpovarsky/anytype-swift",
+  "ownership": "E /root/cutover; N /root/network_files owns this one delegated publication",
+  "branch": "codex/chatgpt-wave15-w1-structural-editor-native-source-20261129",
+  "prefix": "Tools/AnyEngineValidation/native_structural_editor_native_20261129",
+  "parentCommit": "1b24435e918ff23c82dc7afa878dc17511056d68",
+  "parentTree": "34f85c779a56cdc6910e0082bd390d3337e66f11",
+  "sourceCommit": "f92e9a718daf89e14e2f722cfa78cbd9e9f50764",
+  "sourceTree": "e9921f8402d5ac8074672d129d8ea33da436590e",
+  "sourceSoleParentVerified": true,
+  "originalSpecification": {
+    "gitBlob": "f7453676bb41fa29f5d7f76b0708cbbe4ef01812",
+    "bytes": 32302,
+    "sha256": "11d6a782577c263efeb12aafc1aeab7ea7fd81d6bc6765c81d17b7a800a834a8"
+  },
+  "originalDeclaredMembers": {
+    "files": 85,
+    "bytes": 1417296,
+    "allWholeBodiesFreshlyFetchedAndHashed": true
+  },
+  "completeSourcePrefix": {
+    "files": 87,
+    "bytes": 1452535
+  },
+  "wholeReadbackManifest": [
+    {
+      "bytes": 20680,
+      "gitBlob": "856dc9097c90c3121cb660592bea0f7dd491c62e",
+      "mode": "100644",
+      "path": "CONTRACT.json",
+      "roles": [
+        "evidence-or-defining"
+      ],
+      "sha256": "6c84e55e2ff5299e28fe31d07413f5e55a1c83edd2364a9814131af7f072fa99"
+    },
+    {
+      "bytes": 29033,
+      "gitBlob": "152c747d83d989c13867248a611d871815b1cf0c",
+      "mode": "100644",
+      "path": "DERIVATION.json",
+      "roles": [
+        "evidence-or-defining"
+      ],
+      "sha256": "c3653ac5d8f4c69116418229293da8a473f5c193de2b8858b05f468bb27b4c45"
+    },
+    {
+      "bytes": 5663,
+      "gitBlob": "fff02472bba4d7c7bdd0abe7218edd77fa15c8e9",
+      "mode": "100644",
+      "path": "SELECTION_NATIVE27.json",
+      "roles": [
+        "evidence-or-defining"
+      ],
+      "sha256": "53d63912027a965a21ac580888767bb1f6d5292d3e4d3903b8736916007378b4"
+    },
+    {
+      "bytes": 52856,
+      "gitBlob": "8b569b1a0993d2c902ad27fcba8786f8b3147ed2",
+      "mode": "100644",
+      "path": "beforeimages/object-sdk787.go",
+      "roles": [
+        "Object-hook-beforeimage",
+        "native-derivation-preservation"
+      ],
+      "sha256": "899d7d7de2a5cca24aee22a9add24d4c680c8d5d76551434a44536e20d95d406"
+    },
+    {
+      "bytes": 12291,
+      "gitBlob": "8f7e540b68cf5f91e9f2fbe298b7d316cc4beb62",
+      "mode": "100644",
+      "path": "dependencies/any-sync/changebuilder.go",
+      "roles": [
+        "native-defining-source"
+      ],
+      "sha256": "b473107b7a6c514cae9034f4b9593698e312e9c1b553860304a3177f20d8a57b"
+    },
+    {
+      "bytes": 5086,
+      "gitBlob": "f8e57becbd140a1207183cc75d348524efcc6d10",
+      "mode": "100644",
+      "path": "dependencies/any-sync/treechange.proto",
+      "roles": [
+        "native-defining-source"
+      ],
+      "sha256": "44deb4d3419da6b1b6edc6bb3d461f703695a0705c44bfd92f07927aa55b717c"
+    },
+    {
+      "bytes": 14840,
+      "gitBlob": "6a96b130c4458104882385c97c00cf02c053c02c",
+      "mode": "100644",
+      "path": "dependencies/any/internal/editor/api.go",
+      "roles": [
+        "actual-ANY-defining-source"
+      ],
+      "sha256": "8e6a1d170e07fe4aee50598f0884353cd10046606ea1996d93e8f765b901cf3d"
+    },
+    {
+      "bytes": 7731,
+      "gitBlob": "0c47b4077e8402a28006279e0ace964a9e251433",
+      "mode": "100644",
+      "path": "dependencies/any/internal/editor/blocks.go",
+      "roles": [
+        "defining-source"
+      ],
+      "sha256": "598969f260645641a9daf5dd482de97b3da8c1609ec5dc584c1150d388b286d5"
+    },
+    {
+      "bytes": 9440,
+      "gitBlob": "c5aeaf2e795930275679c9758ea844772052ae5f",
+      "mode": "100644",
+      "path": "dependencies/any/internal/editor/handler.go",
+      "roles": [
+        "actual-ANY-defining-source"
+      ],
+      "sha256": "0b37d586c59644d146ec0e1587b0b13273b29edd0b20f0852cb3b22a12d53d02"
+    },
+    {
+      "bytes": 26519,
+      "gitBlob": "d7de81a82f0a85fac4b1d429fff867f12a513054",
+      "mode": "100644",
+      "path": "dependencies/sdk/handler/handler.go",
+      "roles": [
+        "defining-source"
+      ],
+      "sha256": "7aa17384d70552897cebdc01fd39a6cb2c2b230b15929ea6bb73f43ac5ce77d4"
+    },
+    {
+      "bytes": 10669,
+      "gitBlob": "d446c7a573bc79e588fc53bcfdff22025d3730ba",
+      "mode": "100644",
+      "path": "dependencies/sdk/internal/commitguard/guard.go",
+      "roles": [
+        "native-defining-source"
+      ],
+      "sha256": "7c1599c8af423ed00661f6f0eb02d429f6313fdf50c1770e1b9546140a00a258"
+    },
+    {
+      "bytes": 6290,
+      "gitBlob": "4024de2feebec5e9045778e133e8a80ec64221d7",
+      "mode": "100644",
+      "path": "dependencies/sdk/internal/commitguard/prepared.go",
+      "roles": [
+        "native-defining-source"
+      ],
+      "sha256": "13c4429c666d2450b6a1a544afec6a8b535549655437ca46fd5609e18ee16a1c"
+    },
+    {
+      "bytes": 22387,
+      "gitBlob": "02e43b3049251df2f71694280baec6ade3e9026d",
+      "mode": "100644",
+      "path": "dependencies/sdk/internal/crdt/structural_projection.go",
+      "roles": [
+        "defining-source"
+      ],
+      "sha256": "9dfc58ecc6c31b0a2fc205ee2998684b0cb27f193f13fe00ca17729b46853e16"
+    },
+    {
+      "bytes": 10078,
+      "gitBlob": "d03305bbc5f2e7e8b69db364f2f5758d365ab709",
+      "mode": "100644",
+      "path": "dependencies/sdk/internal/migrationintent/structural_activation.go",
+      "roles": [
+        "defining-source"
+      ],
+      "sha256": "992f2cc9f6744eacf2e40f361beb5b990eba24bc79858d3ef908528e01c07449"
+    },
+    {
+      "bytes": 13041,
+      "gitBlob": "172b4b6bd5574430ff3a232ed1d13cf1aff5a4a0",
+      "mode": "100644",
+      "path": "dependencies/sdk/internal/migrationintent/structural_activation_test.go",
+      "roles": [
+        "defining-source"
+      ],
+      "sha256": "19611c740c4ffa94c063084923596baf0787c70db7e69b1d5a4139cb6f877be9"
+    },
+    {
+      "bytes": 1122,
+      "gitBlob": "694078688e63bcef15f99fc4e1bf26416db1531c",
+      "mode": "100644",
+      "path": "dependencies/sdk/internal/object/localguard.go",
+      "roles": [
+        "defining-source"
+      ],
+      "sha256": "6bcdc5f5bd3ed92490691ad71090bad8d7a616bc451a3124323218f8072861d3"
+    },
+    {
+      "bytes": 19626,
+      "gitBlob": "631f208e48265cfbfc2677126f8b03c76f302bf4",
+      "mode": "100644",
+      "path": "dependencies/sdk/internal/object/structural_activation_native_test.go",
+      "roles": [
+        "defining-source"
+      ],
+      "sha256": "746ccf150f731ffe40ab4723a2c6bfa8d373485f2edf69815361b1100c2c248b"
+    },
+    {
+      "bytes": 13642,
+      "gitBlob": "cf657513333a8a2037e94294e8cae8ee118941bf",
+      "mode": "100644",
+      "path": "dependencies/sdk/internal/object/structural_activation_prefix.go",
+      "roles": [
+        "defining-source"
+      ],
+      "sha256": "3cb3527fd76cc8749ff6a85b6d714eeb458561bfcdb27f228b01649b9da1b88d"
+    },
+    {
+      "bytes": 26321,
+      "gitBlob": "37eff67f5bd6eff1c91dd663865301860f39248d",
+      "mode": "100644",
+      "path": "dependencies/sdk/internal/object/structural_activation_record.go",
+      "roles": [
+        "defining-source"
+      ],
+      "sha256": "b1329c2fdd18e62ff49b47fd98a15af9d12f737549dac9f05cea38e7c6ffb018"
+    },
+    {
+      "bytes": 12237,
+      "gitBlob": "b9f372db06361baf5c811a1878de9a125091e269",
+      "mode": "100644",
+      "path": "dependencies/sdk/internal/object/structural_activation_replay_test.go",
+      "roles": [
+        "defining-source"
+      ],
+      "sha256": "332b158c4f2481f806c4f723fd4dfb46cc66965391c3ddaf7265c117899d442a"
+    },
+    {
+      "bytes": 9688,
+      "gitBlob": "5bf9aff9a8e63ccb17d17650d5fcdd206a249c03",
+      "mode": "100644",
+      "path": "dependencies/sdk/internal/object/structural_editor_inline.go",
+      "roles": [
+        "defining-source"
+      ],
+      "sha256": "bac10dc670194aa2758f7dba04aafa9e5b94f30f679f471433235ba82590afd4"
+    },
+    {
+      "bytes": 4883,
+      "gitBlob": "6f6763f19f7cf822aaa91820d1d30cf89c8a5346",
+      "mode": "100644",
+      "path": "dependencies/sdk/internal/object/structural_editor_lifecycle.go",
+      "roles": [
+        "defining-source"
+      ],
+      "sha256": "0fc765460b98e2fb91547c77c91088e7e6a333d315aa0ab4eec3747d636d0340"
+    },
+    {
+      "bytes": 12458,
+      "gitBlob": "080f03ca6950732dc9c0de08459fccace847257e",
+      "mode": "100644",
+      "path": "dependencies/sdk/internal/object/structural_editor_materialize.go",
+      "roles": [
+        "defining-source"
+      ],
+      "sha256": "deb2c8cbaf549fb541e4e8399305b11ad3bfd7f9dbab7ae58fccc6c7bf10123c"
+    },
+    {
+      "bytes": 11371,
+      "gitBlob": "fc53f3d691ff7d75a1f5fceaa2824f5d3d33dd48",
+      "mode": "100644",
+      "path": "dependencies/sdk/internal/object/structural_editor_seed.go",
+      "roles": [
+        "defining-source"
+      ],
+      "sha256": "aea242289fe20416d7f537972ddbbec6c73b7f4088f20cba5fa21380d38d9c1e"
+    },
+    {
+      "bytes": 1694,
+      "gitBlob": "a2a8e09ea7b6b7a3b9d7ba9d6b8bb16df8ca7ee1",
+      "mode": "100644",
+      "path": "dependencies/sdk/internal/object/structural_payload_bound.go",
+      "roles": [
+        "defining-source"
+      ],
+      "sha256": "50a1f871d7f6efbf140c6c34252efa7f96664dc37a5a7638bfcea5d3d30e68aa"
+    },
+    {
+      "bytes": 20684,
+      "gitBlob": "6b3a4f4cfeb9761a55bea5fd056eb33b991019b0",
+      "mode": "100644",
+      "path": "dependencies/sdk/internal/object/structural_projection_seed_cells.go",
+      "roles": [
+        "defining-source"
+      ],
+      "sha256": "726f0543a820f884f790b720cbe653d26c57f7531cad54a80620e012371bf0bf"
+    },
+    {
+      "bytes": 6228,
+      "gitBlob": "d3281d02887ca9951af7cc8ffb32a739f57f717b",
+      "mode": "100644",
+      "path": "dependencies/sdk/internal/object/wire.go",
+      "roles": [
+        "defining-source"
+      ],
+      "sha256": "0291cb807c76a559de0262bbd0e2b88db7689e30286acef9a289f6d8f2c9ae84"
+    },
+    {
+      "bytes": 141449,
+      "gitBlob": "c33f86ba18a47e1fe9c5cdacbca55ee93c039497",
+      "mode": "100644",
+      "path": "dependencies/sdk/internal/spaceobjects/store.go",
+      "roles": [
+        "evidence-or-defining"
+      ],
+      "sha256": "8a05a490df571b13f1159ce6fd80b1329eb188cd7ebb94c3ae27cecdd6537c17"
+    },
+    {
+      "bytes": 11639,
+      "gitBlob": "f4ab595b6fc0a220ebce56d836fa341f027bf048",
+      "mode": "100644",
+      "path": "dependencies/sdk/internal/structural/editor_lifecycle.go",
+      "roles": [
+        "defining-source"
+      ],
+      "sha256": "8e16378c647ccacd5d6114f07f732d3c49f1ae0a2f709f4790567d291a812c7a"
+    },
+    {
+      "bytes": 12144,
+      "gitBlob": "7e2122bae350e307fc1c34566c618860b9b06e1f",
+      "mode": "100644",
+      "path": "findings/ROOT_NATIVE.json",
+      "roles": [
+        "evidence-or-defining",
+        "source-peer",
+        "native-derivation-preservation"
+      ],
+      "sha256": "e668309e69f708845abf7e89de22f04ede22ad49176b46a4ce877f8e7558be4d"
+    },
+    {
+      "bytes": 5503,
+      "gitBlob": "ff741ec87af0affa972cb2d4a74847de1148a452",
+      "mode": "100644",
+      "path": "numeric/CONTRACT.json",
+      "roles": [
+        "evidence-or-defining"
+      ],
+      "sha256": "c59d105f858cca65753ff9f41b38473d136908d13e5832974d846121a469f01d"
+    },
+    {
+      "bytes": 16550,
+      "gitBlob": "554551f59b4083ffa827ea7448db255aa3085f15",
+      "mode": "100644",
+      "path": "peers/N_SNAPSHOT.json",
+      "roles": [
+        "evidence-or-defining",
+        "source-peer",
+        "native-derivation-preservation"
+      ],
+      "sha256": "3aeec4365c100d755aa27b09a012c097e627a250fe1bad64c652cdd4949234d1"
+    },
+    {
+      "bytes": 21049,
+      "gitBlob": "bcb704f41a02d75cd35a3d07e873fe43df5b331f",
+      "mode": "100644",
+      "path": "peers/ROOT_NATIVE_FINAL.json",
+      "roles": [
+        "Root-final-native-peer"
+      ],
+      "sha256": "3368c70da9a9a290acb80b99edca4271d8c703eef4d1875bc41a584b6937f649"
+    },
+    {
+      "bytes": 11934,
+      "gitBlob": "e4cdf89ac76485c16c5da33ff52edc358de42ea4",
+      "mode": "100644",
+      "path": "peers/numericRootFinal.json",
+      "roles": [
+        "source-peer"
+      ],
+      "sha256": "bec371ea4e8948e3a88c4ad29ef4f34a3e4088b813668852042974fce0a4e28d"
+    },
+    {
+      "bytes": 6345,
+      "gitBlob": "61bc5b705a045cb1e21a804eefc93a10c36aec9a",
+      "mode": "100644",
+      "path": "peers/numericRootFinding.json",
+      "roles": [
+        "source-peer"
+      ],
+      "sha256": "71838b31b72cb69f0d967ed1fd2f7f94da949a3ec42d81b856cfecbff9303d2d"
+    },
+    {
+      "bytes": 14532,
+      "gitBlob": "0b74179aff6a33ba99d222194267def4bf8b5743",
+      "mode": "100644",
+      "path": "peers/originalRefreshN.json",
+      "roles": [
+        "source-peer"
+      ],
+      "sha256": "46ea9e64b54b0e6d586d2213f65195c2d1b303c35fa575f07d19341265856f24"
+    },
+    {
+      "bytes": 26639,
+      "gitBlob": "38d82cb5b2c5cf3799bea04905aa0bcac56572ae",
+      "mode": "100644",
+      "path": "peers/v2CodecObjectC.json",
+      "roles": [
+        "source-peer"
+      ],
+      "sha256": "ed5dcc91493515846429cd38cd0d90c665b9ed3bd9c162be3a695622fc0f25fd"
+    },
+    {
+      "bytes": 10422,
+      "gitBlob": "1d37fdc05dad07bccdfbf7a9c3e54b67234854fe",
+      "mode": "100644",
+      "path": "peers/v2FoldN.json",
+      "roles": [
+        "source-peer"
+      ],
+      "sha256": "085c3c0eb5cc5e6b061947685c84dc95d98c6e0e727606204220a88e46750ac9"
+    },
+    {
+      "bytes": 17416,
+      "gitBlob": "9d38f598f8e631739ff651d7f0d5c673fa7089a3",
+      "mode": "100644",
+      "path": "preserved/CONTRACT-before-snapshot.json",
+      "roles": [
+        "evidence-or-defining"
+      ],
+      "sha256": "394a8a0f1436e8100d46f1d07aba62e0c0dc2817f54dd4f0e7862340fc20124d"
+    },
+    {
+      "bytes": 16547,
+      "gitBlob": "13ea66d496a80a891cef889ffa3bf9c9dc448002",
+      "mode": "100644",
+      "path": "preserved/CONTRACT-original-native.json",
+      "roles": [
+        "preserved-contract",
+        "native-derivation-preservation"
+      ],
+      "sha256": "9f3feb5c8c03b6cc18751da997b78864b3245c5f4daf4ef911fb9fbbf5d7ec58"
+    },
+    {
+      "bytes": 25936,
+      "gitBlob": "8640993d4608789ed720b9d676b78a9d6917c2ad",
+      "mode": "100644",
+      "path": "preserved/DERIVATION-before-snapshot.json",
+      "roles": [
+        "evidence-or-defining",
+        "native-derivation-preservation"
+      ],
+      "sha256": "c2058ff6d84664247701e539c479363d297de4206ed3986d4c45505f276f3738"
+    },
+    {
+      "bytes": 18431,
+      "gitBlob": "13c479a256b9140f6f96c4f696feaf9fce9193be",
+      "mode": "100644",
+      "path": "preserved/DERIVATION-original-native.json",
+      "roles": [
+        "preserved-derivation",
+        "native-derivation-preservation"
+      ],
+      "sha256": "ddaf8a5f58780c37db090a5b01ba0f0c0b1af960345edbe730265acebd100f77"
+    },
+    {
+      "bytes": 18298,
+      "gitBlob": "5c17a7afe23a6fe3fe801213b46d37dc4c85e466",
+      "mode": "100644",
+      "path": "preserved/by-git/5c17a7afe23a6fe3fe801213b46d37dc4c85e466.txt",
+      "roles": [
+        "beforeimage",
+        "native-derivation-preservation"
+      ],
+      "sha256": "40fd8a58426f4f4f987470e2f0da4b1faca20564d37d3a728727d86dc484f80f"
+    },
+    {
+      "bytes": 4016,
+      "gitBlob": "5eb2475eb0b384fce1b5cd87a4dcd9b746d62c20",
+      "mode": "100644",
+      "path": "preserved/by-git/5eb2475eb0b384fce1b5cd87a4dcd9b746d62c20.txt",
+      "roles": [
+        "beforeimage",
+        "preserved-predecessor",
+        "native-derivation-preservation"
+      ],
+      "sha256": "ade248c332b6cfb5ea8e41ecc4f37a4431f27c445f7bb347716585715e9888b9"
+    },
+    {
+      "bytes": 16710,
+      "gitBlob": "71e9f9f25a6802c7f99a9dcd8b44aa3e11ba4dd3",
+      "mode": "100644",
+      "path": "preserved/by-git/71e9f9f25a6802c7f99a9dcd8b44aa3e11ba4dd3.txt",
+      "roles": [
+        "preserved-predecessor",
+        "native-derivation-preservation"
+      ],
+      "sha256": "d1d5ca9491779624df8fddfa496afece92a77d6b29235603c927c29241e410ce"
+    },
+    {
+      "bytes": 13079,
+      "gitBlob": "7c1011fedc4bc8583780cf80be152cd9502cc274",
+      "mode": "100644",
+      "path": "preserved/by-git/7c1011fedc4bc8583780cf80be152cd9502cc274.txt",
+      "roles": [
+        "beforeimage",
+        "preserved-predecessor",
+        "native-derivation-preservation"
+      ],
+      "sha256": "498a2574c322a9a05ed7330bcdc8d2637506b1d4a93e17de07aa9531086fac4d"
+    },
+    {
+      "bytes": 16836,
+      "gitBlob": "92e0610af44da6a3c63edc6696e78c3595c11bfc",
+      "mode": "100644",
+      "path": "preserved/by-git/92e0610af44da6a3c63edc6696e78c3595c11bfc.txt",
+      "roles": [
+        "native-derivation-preservation"
+      ],
+      "sha256": "d5f8a5670dd68abab4475d941468b8e70da4f45772b78e1767bf620ee8af236d"
+    },
+    {
+      "bytes": 54010,
+      "gitBlob": "9d84aee7b096be28356b07744921778567603f1d",
+      "mode": "100644",
+      "path": "preserved/by-git/9d84aee7b096be28356b07744921778567603f1d.txt",
+      "roles": [
+        "beforeimage",
+        "preserved-predecessor",
+        "native-derivation-preservation"
+      ],
+      "sha256": "2ce5888fe28640fce3b7d555860140d038c3952bbba30ef23a84368aa7a3e5d8"
+    },
+    {
+      "bytes": 6657,
+      "gitBlob": "a4f06f7dee6c20d7c0963eabe9527f1e92abdd0b",
+      "mode": "100644",
+      "path": "preserved/by-git/a4f06f7dee6c20d7c0963eabe9527f1e92abdd0b.txt",
+      "roles": [
+        "beforeimage",
+        "preserved-predecessor",
+        "native-derivation-preservation"
+      ],
+      "sha256": "2711171b4d539d3e46418224c7fade85a9be03d849541b1c1109fe12e97194df"
+    },
+    {
+      "bytes": 18594,
+      "gitBlob": "aeca37fd7e4b2afeb7f5b8ad6c046d391b820b14",
+      "mode": "100644",
+      "path": "preserved/by-git/aeca37fd7e4b2afeb7f5b8ad6c046d391b820b14.txt",
+      "roles": [
+        "chained-intermediate",
+        "beforeimage",
+        "native-derivation-preservation"
+      ],
+      "sha256": "0a61fdff7b84ee411dd375d765d859c8175656ad28c7fa4b72c4899602154569"
+    },
+    {
+      "bytes": 16017,
+      "gitBlob": "c033fd7b8c5721146b70cc6dee2a3656492b71c2",
+      "mode": "100644",
+      "path": "preserved/by-git/c033fd7b8c5721146b70cc6dee2a3656492b71c2.txt",
+      "roles": [
+        "native-derivation-preservation"
+      ],
+      "sha256": "86fe9fa79c799791627786a28707bc43ff6bb3a253ca0fcf6704d0cde64407c2"
+    },
+    {
+      "bytes": 19019,
+      "gitBlob": "df4835dcc24be5861792b4876e8113a24aa7b525",
+      "mode": "100644",
+      "path": "preserved/by-git/df4835dcc24be5861792b4876e8113a24aa7b525.txt",
+      "roles": [
+        "beforeimage",
+        "native-derivation-preservation"
+      ],
+      "sha256": "0d512a188ee7d810199579e217c98e915c9e94271050472f822e15f6b6b81168"
+    },
+    {
+      "bytes": 16960,
+      "gitBlob": "eddcebec807f50a350e79605a163406cdf3fa54e",
+      "mode": "100644",
+      "path": "preserved/by-git/eddcebec807f50a350e79605a163406cdf3fa54e.txt",
+      "roles": [
+        "beforeimage",
+        "native-derivation-preservation"
+      ],
+      "sha256": "7fb9c33261a8f5bb3397d8364ec975cdc495b7e1e3f8e69752fdbacacf93e227"
+    },
+    {
+      "bytes": 15810,
+      "gitBlob": "a383ed3808b7c048c6a6dcd6ac8fa3b55fab35b7",
+      "mode": "100644",
+      "path": "snapshot/CONTRACT.json",
+      "roles": [
+        "evidence-or-defining",
+        "native-derivation-preservation"
+      ],
+      "sha256": "889b02e2f3cd6cf7689fc8e65e39b9f1b5bb917739a2b0ede4fbb1faa0a8b6f7"
+    },
+    {
+      "bytes": 1108,
+      "gitBlob": "fa86a3103f2f0707bebab9fdb559fb6bfce830d6",
+      "mode": "100644",
+      "path": "snapshot/SELECTION.json",
+      "roles": [
+        "evidence-or-defining",
+        "native-derivation-preservation"
+      ],
+      "sha256": "ebf52eaaf42759fa38901f2fa6c33ce2cf239a8160e9e55a51a22449e590800b"
+    },
+    {
+      "bytes": 5734,
+      "gitBlob": "42e9cda5f2b1b036609a5fb3c8dd5f1a70e9718a",
+      "mode": "100644",
+      "path": "snapshot/record.json",
+      "roles": [
+        "native-primary-source-provenance"
+      ],
+      "sha256": "a69fa4dc4869786afe562b47ea9c6665a8fd469f1da79601048f07c29bae22ad"
+    },
+    {
+      "bytes": 9205,
+      "gitBlob": "c38ecbe1083ee03b96e93b8ab52cc158a8564031",
+      "mode": "100644",
+      "path": "snapshot/retentionNote.json",
+      "roles": [
+        "native-primary-source-provenance"
+      ],
+      "sha256": "8211f2c29ade9bd1a2ca6980d796f1188f8b8a548c046bac622256b6dd4feaca"
+    },
+    {
+      "bytes": 3062,
+      "gitBlob": "edd4a197bb8621a4d4838fc12c7a14dc337e4c51",
+      "mode": "100644",
+      "path": "source-captures/any-blocks-observer.py",
+      "roles": [
+        "actual-public-source-capture"
+      ],
+      "sha256": "300f7f6292f5b758e8e87769292733e1c7bf54fd6ac791b9726e49a5bdff4710"
+    },
+    {
+      "bytes": 10990,
+      "gitBlob": "3a7b6c5222fc112eb45b09e7a19f6264965b8796",
+      "mode": "100644",
+      "path": "source-captures/any-blocks-stdout.json",
+      "roles": [
+        "actual-public-source-capture"
+      ],
+      "sha256": "4e7babfc1f68dbd322023790ade1c75a6e2d136a6ed8e10c4abaf5e9a79643d1"
+    },
+    {
+      "bytes": 11417,
+      "gitBlob": "fd70ac7cb06e9d8b9027642f0c3f611f37a826ec",
+      "mode": "100644",
+      "path": "source-captures/any-blocks-tool.json",
+      "roles": [
+        "actual-public-source-capture"
+      ],
+      "sha256": "be9adc0fb25fc026e21474de25907cc2e875aa946b9b8426eb8f5c3232b98548"
+    },
+    {
+      "bytes": 3556,
+      "gitBlob": "fab3317708887c243ed7a32b378ea41b228f30e9",
+      "mode": "100644",
+      "path": "source-captures/any-handler-api-observer.py",
+      "roles": [
+        "actual-public-source-capture"
+      ],
+      "sha256": "6f7d264f543b6a261f737be6a90614ed6d3292a10de809119fda2e2cb6fac6cd"
+    },
+    {
+      "bytes": 33611,
+      "gitBlob": "0447994e7fedf1b81a50fd1cb7932ca856e54d52",
+      "mode": "100644",
+      "path": "source-captures/any-handler-api-stdout.json",
+      "roles": [
+        "actual-public-source-capture"
+      ],
+      "sha256": "a1c32283dab3286225401a30f2a4e67cdf6bea9f59a51560740a4fcf77bf4e58"
+    },
+    {
+      "bytes": 34207,
+      "gitBlob": "f93418ca5eee8f064f44802da49a33b0a2ed96f2",
+      "mode": "100644",
+      "path": "source-captures/any-handler-api-tool.json",
+      "roles": [
+        "actual-public-source-capture"
+      ],
+      "sha256": "90e215285db2cf907badf2a1325b0bf76fa946a3d02487fb66ed47342853646d"
+    },
+    {
+      "bytes": 4402,
+      "gitBlob": "7c4c2e365ba6f4b11ac9abdec94d8b80b9302e76",
+      "mode": "100644",
+      "path": "source-captures/object-guard-observer.py",
+      "roles": [
+        "actual-public-source-capture"
+      ],
+      "sha256": "1d807be01b5ba4640556d24f069643ce0c8715648596f77b0cbfe964ee733954"
+    },
+    {
+      "bytes": 8816,
+      "gitBlob": "daf4eeeee9db0af588c1d22ca11e727d063f1295",
+      "mode": "100644",
+      "path": "source-captures/object-guard-stdout.json",
+      "roles": [
+        "actual-public-source-capture"
+      ],
+      "sha256": "0f755c9849351f30aebafe3396d2ee63b43295d5cfb60cc64b5436c2b8ff8730"
+    },
+    {
+      "bytes": 10443,
+      "gitBlob": "bebedf948e4fa31db08bbe992dfb2bb7064bf70b",
+      "mode": "100644",
+      "path": "source-captures/object-guard-tool.json",
+      "roles": [
+        "actual-public-source-capture"
+      ],
+      "sha256": "46a193ab8a2ec74cdf1f8c0f474ed76b573658712eadbe7792d50da1a4090487"
+    },
+    {
+      "bytes": 4480,
+      "gitBlob": "d8c96afa1ad64626e35dd569661726848c173d53",
+      "mode": "100644",
+      "path": "source-captures/sdk-handler-observer.py",
+      "roles": [
+        "actual-public-source-capture"
+      ],
+      "sha256": "01d2e0eada0cfce41036b2fad97f565ef0280ab094556307473977f9e49832ec"
+    },
+    {
+      "bytes": 41839,
+      "gitBlob": "1a3d1ad2029acf85e2a520b46029817e2cb3e6ff",
+      "mode": "100644",
+      "path": "source-captures/sdk-handler-stdout.json",
+      "roles": [
+        "actual-public-source-capture"
+      ],
+      "sha256": "de08edd930121f02f7f8623355cd7fd8e633e178055dcf3b0a61bb70d069e798"
+    },
+    {
+      "bytes": 43326,
+      "gitBlob": "aa25b20661a7c33a54f32f31f018607fa433e1ee",
+      "mode": "100644",
+      "path": "source-captures/sdk-handler-tool.json",
+      "roles": [
+        "actual-public-source-capture"
+      ],
+      "sha256": "0691697ecf01273830fd0b79470fd6482dd1b50cb82ed216365c3f7e6e4c3d65"
+    },
+    {
+      "bytes": 718,
+      "gitBlob": "ecfa374805deae7e45e01a59cbfc155cbce0a87f",
+      "mode": "100644",
+      "path": "source/any/internal/editor/structural_legacy_replay.go",
+      "roles": [
+        "current-production",
+        "preserved-predecessor",
+        "native-derivation-preservation"
+      ],
+      "sha256": "20e6848a4eaae5e89504a18b290d4238c5a4cd4fe95333e30a080f4f97c89ad9"
+    },
+    {
+      "bytes": 2312,
+      "gitBlob": "a6610c91aea1a4b69f52f4b3dc1bfc9a3d19ce13",
+      "mode": "100644",
+      "path": "source/any/internal/editor/structural_legacy_replay_test.go",
+      "roles": [
+        "current-test",
+        "preserved-predecessor",
+        "native-derivation-preservation"
+      ],
+      "sha256": "652115ca6327441179e3aee490ad9b0a3e1b465a8bc0091ffbcddc62addbb981"
+    },
+    {
+      "bytes": 8457,
+      "gitBlob": "6ddaab62dd75674ea91a149c4d24382d4ff7025c",
+      "mode": "100644",
+      "path": "source/sdk/internal/crdt/structural_editor_projection.go",
+      "roles": [
+        "current-production"
+      ],
+      "sha256": "aa8d2037b2a2131978416440e950f38dafd50c806c8a81f98b47a3c3cb49bd37"
+    },
+    {
+      "bytes": 7339,
+      "gitBlob": "d3ba96a020d682f93c8910a8b42164db57dc6a0e",
+      "mode": "100644",
+      "path": "source/sdk/internal/crdt/structural_editor_projection_replay.go",
+      "roles": [
+        "current-production"
+      ],
+      "sha256": "5f8a68d292ab19ea930a7e5820ac235eebb465dc82e37e04d08f82cf61f57bf0"
+    },
+    {
+      "bytes": 12929,
+      "gitBlob": "b17e10a8e9658526246ebc5157af65c89c512e3c",
+      "mode": "100644",
+      "path": "source/sdk/internal/crdt/structural_editor_projection_replay_test.go",
+      "roles": [
+        "current-numeric-test"
+      ],
+      "sha256": "e9f174ad040ad7ca79254eec7764cc2c56357347e847b2c417087ed658a8eeff"
+    },
+    {
+      "bytes": 54201,
+      "gitBlob": "c31aae637201dff01acd89eb13dac7498261ae9f",
+      "mode": "100644",
+      "path": "source/sdk/internal/object/object.go",
+      "roles": [
+        "current-production",
+        "chained-intermediate",
+        "native-derivation-preservation"
+      ],
+      "sha256": "76c0e8c3d5b9141a494a3124e00a79896adf2fbaf3394d9d6f6b863b3ac1b98b"
+    },
+    {
+      "bytes": 13734,
+      "gitBlob": "69b03145f15b2b62f16d401ba95b4863eec7c0f2",
+      "mode": "100644",
+      "path": "source/sdk/internal/object/structural_editor_epoch.go",
+      "roles": [
+        "current-production",
+        "chained-intermediate",
+        "native-derivation-preservation"
+      ],
+      "sha256": "b00d5cdd30d50625c388e4adc6bc6ab78f6bfec200913a26d9cb0d31a9a07ea5"
+    },
+    {
+      "bytes": 15007,
+      "gitBlob": "18e473048cd5dc1504bb5b937badc38b5ea2f9e0",
+      "mode": "100644",
+      "path": "source/sdk/internal/object/structural_editor_epoch_prepared.go",
+      "roles": [
+        "current-production",
+        "preserved-predecessor",
+        "native-derivation-preservation"
+      ],
+      "sha256": "f33dc57c9d7ad19ac284c1daeeae123eeba5918312296ae4df564aff242eecbd"
+    },
+    {
+      "bytes": 17107,
+      "gitBlob": "f8240455a5baaef40895360e87474a189e31bdbe",
+      "mode": "100644",
+      "path": "source/sdk/internal/object/structural_editor_epoch_test.go",
+      "roles": [
+        "current-test",
+        "native-derivation-preservation"
+      ],
+      "sha256": "3caff04ed6f883edf13ecfb59a3a5b19c4c8e9e839c3dc9b2c27b4484d0c66ff"
+    },
+    {
+      "bytes": 17497,
+      "gitBlob": "de0446c99d5f10ff83472f978c14a2d13946ea9f",
+      "mode": "100644",
+      "path": "source/sdk/internal/object/structural_editor_group_replay_test.go",
+      "roles": [
+        "current-test",
+        "native-derivation-preservation"
+      ],
+      "sha256": "9da3a5e9f49d552cc073aa6b43fa8725d78a47ce240c0281d4d32e98dcc0a9e8"
+    },
+    {
+      "bytes": 10822,
+      "gitBlob": "95f5a79d374a8f203cbd79712eed7adb34384f0d",
+      "mode": "100644",
+      "path": "source/sdk/internal/object/structural_editor_projection.go",
+      "roles": [
+        "current-production",
+        "preserved-predecessor",
+        "native-derivation-preservation"
+      ],
+      "sha256": "7ac30a359b097414b5082d717ce436dca3e1d8c29b3a90039352feb3f9a76c89"
+    },
+    {
+      "bytes": 6807,
+      "gitBlob": "00a67412ccf250fc50c0ba27553728403fe3d076",
+      "mode": "100644",
+      "path": "source/sdk/internal/object/structural_editor_replay.go",
+      "roles": [
+        "current-production",
+        "chained-intermediate",
+        "native-derivation-preservation"
+      ],
+      "sha256": "361334c6af83588fec0effa52dbf5e8fa83e7f5dfe2bd0075be28625d78e6b49"
+    },
+    {
+      "bytes": 21711,
+      "gitBlob": "db93a2c764141c3e26409f12db19d1df3d7779a3",
+      "mode": "100644",
+      "path": "source/sdk/internal/object/structural_editor_snapshot_test.go",
+      "roles": [
+        "current-test",
+        "native-derivation-preservation"
+      ],
+      "sha256": "c005702366455fdbfeca25b1bb58817abfff2d28e98f6a7528fb2a6cb9efd439"
+    },
+    {
+      "bytes": 19047,
+      "gitBlob": "b8cda7a88387668be3a126c84064eb39220a054f",
+      "mode": "100644",
+      "path": "source/sdk/internal/object/structural_history.go",
+      "roles": [
+        "current-production",
+        "native-derivation-preservation"
+      ],
+      "sha256": "a1abd9d80dae0b741170aad3c57d7ac8ba16c7b5a5e17617759bc2f4dd5dcfde"
+    },
+    {
+      "bytes": 19178,
+      "gitBlob": "1b6e1a38c0b9ac38ed50e380e373226bed2ce41d",
+      "mode": "100644",
+      "path": "source/sdk/internal/structural/editor_lifecycle_fold.go",
+      "roles": [
+        "current-production",
+        "chained-intermediate",
+        "native-derivation-preservation"
+      ],
+      "sha256": "c712b04380f316f915be5d0ae40a2a22d401146371f01eff702a956ac24a41e5"
+    },
+    {
+      "bytes": 5134,
+      "gitBlob": "e030f01cc754f3b08c3138e27d41bf21bcedfb26",
+      "mode": "100644",
+      "path": "source/sdk/internal/structural/editor_lifecycle_projection.go",
+      "roles": [
+        "current-production",
+        "chained-intermediate",
+        "native-derivation-preservation"
+      ],
+      "sha256": "4bbf7198e805d369c2dcb9106d5c6c883f37227871262bbcff93638c8fbbf088"
+    },
+    {
+      "path": "SPEC.json",
+      "mode": "100644",
+      "roles": [
+        "publication-specification"
+      ],
+      "gitBlob": "f7453676bb41fa29f5d7f76b0708cbbe4ef01812",
+      "bytes": 32302,
+      "sha256": "11d6a782577c263efeb12aafc1aeab7ea7fd81d6bc6765c81d17b7a800a834a8"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "roles": [
+        "publication-scope"
+      ],
+      "gitBlob": "bc5d1da8cfe04b7bfed1c0333f6f22609014e3fd",
+      "bytes": 2937,
+      "sha256": "cd7461e74e022bf29a72bd08bddcf10a95e2c3a75ffb75e5bae56a5dabb491b4"
+    }
+  ],
+  "completeSourceMembership": {
+    "exact": true,
+    "files": [
+      {
+        "path": "beforeimages/object-sdk787.go",
+        "mode": "100644",
+        "gitBlob": "8b569b1a0993d2c902ad27fcba8786f8b3147ed2",
+        "bytes": 52856
+      },
+      {
+        "path": "CONTRACT.json",
+        "mode": "100644",
+        "gitBlob": "856dc9097c90c3121cb660592bea0f7dd491c62e",
+        "bytes": 20680
+      },
+      {
+        "path": "dependencies/any-sync/changebuilder.go",
+        "mode": "100644",
+        "gitBlob": "8f7e540b68cf5f91e9f2fbe298b7d316cc4beb62",
+        "bytes": 12291
+      },
+      {
+        "path": "dependencies/any-sync/treechange.proto",
+        "mode": "100644",
+        "gitBlob": "f8e57becbd140a1207183cc75d348524efcc6d10",
+        "bytes": 5086
+      },
+      {
+        "path": "dependencies/any/internal/editor/api.go",
+        "mode": "100644",
+        "gitBlob": "6a96b130c4458104882385c97c00cf02c053c02c",
+        "bytes": 14840
+      },
+      {
+        "path": "dependencies/any/internal/editor/blocks.go",
+        "mode": "100644",
+        "gitBlob": "0c47b4077e8402a28006279e0ace964a9e251433",
+        "bytes": 7731
+      },
+      {
+        "path": "dependencies/any/internal/editor/handler.go",
+        "mode": "100644",
+        "gitBlob": "c5aeaf2e795930275679c9758ea844772052ae5f",
+        "bytes": 9440
+      },
+      {
+        "path": "dependencies/sdk/handler/handler.go",
+        "mode": "100644",
+        "gitBlob": "d7de81a82f0a85fac4b1d429fff867f12a513054",
+        "bytes": 26519
+      },
+      {
+        "path": "dependencies/sdk/internal/commitguard/guard.go",
+        "mode": "100644",
+        "gitBlob": "d446c7a573bc79e588fc53bcfdff22025d3730ba",
+        "bytes": 10669
+      },
+      {
+        "path": "dependencies/sdk/internal/commitguard/prepared.go",
+        "mode": "100644",
+        "gitBlob": "4024de2feebec5e9045778e133e8a80ec64221d7",
+        "bytes": 6290
+      },
+      {
+        "path": "dependencies/sdk/internal/crdt/structural_projection.go",
+        "mode": "100644",
+        "gitBlob": "02e43b3049251df2f71694280baec6ade3e9026d",
+        "bytes": 22387
+      },
+      {
+        "path": "dependencies/sdk/internal/migrationintent/structural_activation_test.go",
+        "mode": "100644",
+        "gitBlob": "172b4b6bd5574430ff3a232ed1d13cf1aff5a4a0",
+        "bytes": 13041
+      },
+      {
+        "path": "dependencies/sdk/internal/migrationintent/structural_activation.go",
+        "mode": "100644",
+        "gitBlob": "d03305bbc5f2e7e8b69db364f2f5758d365ab709",
+        "bytes": 10078
+      },
+      {
+        "path": "dependencies/sdk/internal/object/localguard.go",
+        "mode": "100644",
+        "gitBlob": "694078688e63bcef15f99fc4e1bf26416db1531c",
+        "bytes": 1122
+      },
+      {
+        "path": "dependencies/sdk/internal/object/structural_activation_native_test.go",
+        "mode": "100644",
+        "gitBlob": "631f208e48265cfbfc2677126f8b03c76f302bf4",
+        "bytes": 19626
+      },
+      {
+        "path": "dependencies/sdk/internal/object/structural_activation_prefix.go",
+        "mode": "100644",
+        "gitBlob": "cf657513333a8a2037e94294e8cae8ee118941bf",
+        "bytes": 13642
+      },
+      {
+        "path": "dependencies/sdk/internal/object/structural_activation_record.go",
+        "mode": "100644",
+        "gitBlob": "37eff67f5bd6eff1c91dd663865301860f39248d",
+        "bytes": 26321
+      },
+      {
+        "path": "dependencies/sdk/internal/object/structural_activation_replay_test.go",
+        "mode": "100644",
+        "gitBlob": "b9f372db06361baf5c811a1878de9a125091e269",
+        "bytes": 12237
+      },
+      {
+        "path": "dependencies/sdk/internal/object/structural_editor_inline.go",
+        "mode": "100644",
+        "gitBlob": "5bf9aff9a8e63ccb17d17650d5fcdd206a249c03",
+        "bytes": 9688
+      },
+      {
+        "path": "dependencies/sdk/internal/object/structural_editor_lifecycle.go",
+        "mode": "100644",
+        "gitBlob": "6f6763f19f7cf822aaa91820d1d30cf89c8a5346",
+        "bytes": 4883
+      },
+      {
+        "path": "dependencies/sdk/internal/object/structural_editor_materialize.go",
+        "mode": "100644",
+        "gitBlob": "080f03ca6950732dc9c0de08459fccace847257e",
+        "bytes": 12458
+      },
+      {
+        "path": "dependencies/sdk/internal/object/structural_editor_seed.go",
+        "mode": "100644",
+        "gitBlob": "fc53f3d691ff7d75a1f5fceaa2824f5d3d33dd48",
+        "bytes": 11371
+      },
+      {
+        "path": "dependencies/sdk/internal/object/structural_payload_bound.go",
+        "mode": "100644",
+        "gitBlob": "a2a8e09ea7b6b7a3b9d7ba9d6b8bb16df8ca7ee1",
+        "bytes": 1694
+      },
+      {
+        "path": "dependencies/sdk/internal/object/structural_projection_seed_cells.go",
+        "mode": "100644",
+        "gitBlob": "6b3a4f4cfeb9761a55bea5fd056eb33b991019b0",
+        "bytes": 20684
+      },
+      {
+        "path": "dependencies/sdk/internal/object/wire.go",
+        "mode": "100644",
+        "gitBlob": "d3281d02887ca9951af7cc8ffb32a739f57f717b",
+        "bytes": 6228
+      },
+      {
+        "path": "dependencies/sdk/internal/spaceobjects/store.go",
+        "mode": "100644",
+        "gitBlob": "c33f86ba18a47e1fe9c5cdacbca55ee93c039497",
+        "bytes": 141449
+      },
+      {
+        "path": "dependencies/sdk/internal/structural/editor_lifecycle.go",
+        "mode": "100644",
+        "gitBlob": "f4ab595b6fc0a220ebce56d836fa341f027bf048",
+        "bytes": 11639
+      },
+      {
+        "path": "DERIVATION.json",
+        "mode": "100644",
+        "gitBlob": "152c747d83d989c13867248a611d871815b1cf0c",
+        "bytes": 29033
+      },
+      {
+        "path": "findings/ROOT_NATIVE.json",
+        "mode": "100644",
+        "gitBlob": "7e2122bae350e307fc1c34566c618860b9b06e1f",
+        "bytes": 12144
+      },
+      {
+        "path": "numeric/CONTRACT.json",
+        "mode": "100644",
+        "gitBlob": "ff741ec87af0affa972cb2d4a74847de1148a452",
+        "bytes": 5503
+      },
+      {
+        "path": "peers/N_SNAPSHOT.json",
+        "mode": "100644",
+        "gitBlob": "554551f59b4083ffa827ea7448db255aa3085f15",
+        "bytes": 16550
+      },
+      {
+        "path": "peers/numericRootFinal.json",
+        "mode": "100644",
+        "gitBlob": "e4cdf89ac76485c16c5da33ff52edc358de42ea4",
+        "bytes": 11934
+      },
+      {
+        "path": "peers/numericRootFinding.json",
+        "mode": "100644",
+        "gitBlob": "61bc5b705a045cb1e21a804eefc93a10c36aec9a",
+        "bytes": 6345
+      },
+      {
+        "path": "peers/originalRefreshN.json",
+        "mode": "100644",
+        "gitBlob": "0b74179aff6a33ba99d222194267def4bf8b5743",
+        "bytes": 14532
+      },
+      {
+        "path": "peers/ROOT_NATIVE_FINAL.json",
+        "mode": "100644",
+        "gitBlob": "bcb704f41a02d75cd35a3d07e873fe43df5b331f",
+        "bytes": 21049
+      },
+      {
+        "path": "peers/v2CodecObjectC.json",
+        "mode": "100644",
+        "gitBlob": "38d82cb5b2c5cf3799bea04905aa0bcac56572ae",
+        "bytes": 26639
+      },
+      {
+        "path": "peers/v2FoldN.json",
+        "mode": "100644",
+        "gitBlob": "1d37fdc05dad07bccdfbf7a9c3e54b67234854fe",
+        "bytes": 10422
+      },
+      {
+        "path": "preserved/by-git/5c17a7afe23a6fe3fe801213b46d37dc4c85e466.txt",
+        "mode": "100644",
+        "gitBlob": "5c17a7afe23a6fe3fe801213b46d37dc4c85e466",
+        "bytes": 18298
+      },
+      {
+        "path": "preserved/by-git/5eb2475eb0b384fce1b5cd87a4dcd9b746d62c20.txt",
+        "mode": "100644",
+        "gitBlob": "5eb2475eb0b384fce1b5cd87a4dcd9b746d62c20",
+        "bytes": 4016
+      },
+      {
+        "path": "preserved/by-git/71e9f9f25a6802c7f99a9dcd8b44aa3e11ba4dd3.txt",
+        "mode": "100644",
+        "gitBlob": "71e9f9f25a6802c7f99a9dcd8b44aa3e11ba4dd3",
+        "bytes": 16710
+      },
+      {
+        "path": "preserved/by-git/7c1011fedc4bc8583780cf80be152cd9502cc274.txt",
+        "mode": "100644",
+        "gitBlob": "7c1011fedc4bc8583780cf80be152cd9502cc274",
+        "bytes": 13079
+      },
+      {
+        "path": "preserved/by-git/92e0610af44da6a3c63edc6696e78c3595c11bfc.txt",
+        "mode": "100644",
+        "gitBlob": "92e0610af44da6a3c63edc6696e78c3595c11bfc",
+        "bytes": 16836
+      },
+      {
+        "path": "preserved/by-git/9d84aee7b096be28356b07744921778567603f1d.txt",
+        "mode": "100644",
+        "gitBlob": "9d84aee7b096be28356b07744921778567603f1d",
+        "bytes": 54010
+      },
+      {
+        "path": "preserved/by-git/a4f06f7dee6c20d7c0963eabe9527f1e92abdd0b.txt",
+        "mode": "100644",
+        "gitBlob": "a4f06f7dee6c20d7c0963eabe9527f1e92abdd0b",
+        "bytes": 6657
+      },
+      {
+        "path": "preserved/by-git/aeca37fd7e4b2afeb7f5b8ad6c046d391b820b14.txt",
+        "mode": "100644",
+        "gitBlob": "aeca37fd7e4b2afeb7f5b8ad6c046d391b820b14",
+        "bytes": 18594
+      },
+      {
+        "path": "preserved/by-git/c033fd7b8c5721146b70cc6dee2a3656492b71c2.txt",
+        "mode": "100644",
+        "gitBlob": "c033fd7b8c5721146b70cc6dee2a3656492b71c2",
+        "bytes": 16017
+      },
+      {
+        "path": "preserved/by-git/df4835dcc24be5861792b4876e8113a24aa7b525.txt",
+        "mode": "100644",
+        "gitBlob": "df4835dcc24be5861792b4876e8113a24aa7b525",
+        "bytes": 19019
+      },
+      {
+        "path": "preserved/by-git/eddcebec807f50a350e79605a163406cdf3fa54e.txt",
+        "mode": "100644",
+        "gitBlob": "eddcebec807f50a350e79605a163406cdf3fa54e",
+        "bytes": 16960
+      },
+      {
+        "path": "preserved/CONTRACT-before-snapshot.json",
+        "mode": "100644",
+        "gitBlob": "9d38f598f8e631739ff651d7f0d5c673fa7089a3",
+        "bytes": 17416
+      },
+      {
+        "path": "preserved/CONTRACT-original-native.json",
+        "mode": "100644",
+        "gitBlob": "13ea66d496a80a891cef889ffa3bf9c9dc448002",
+        "bytes": 16547
+      },
+      {
+        "path": "preserved/DERIVATION-before-snapshot.json",
+        "mode": "100644",
+        "gitBlob": "8640993d4608789ed720b9d676b78a9d6917c2ad",
+        "bytes": 25936
+      },
+      {
+        "path": "preserved/DERIVATION-original-native.json",
+        "mode": "100644",
+        "gitBlob": "13c479a256b9140f6f96c4f696feaf9fce9193be",
+        "bytes": 18431
+      },
+      {
+        "path": "README.md",
+        "mode": "100644",
+        "gitBlob": "bc5d1da8cfe04b7bfed1c0333f6f22609014e3fd",
+        "bytes": 2937
+      },
+      {
+        "path": "SELECTION_NATIVE27.json",
+        "mode": "100644",
+        "gitBlob": "fff02472bba4d7c7bdd0abe7218edd77fa15c8e9",
+        "bytes": 5663
+      },
+      {
+        "path": "snapshot/CONTRACT.json",
+        "mode": "100644",
+        "gitBlob": "a383ed3808b7c048c6a6dcd6ac8fa3b55fab35b7",
+        "bytes": 15810
+      },
+      {
+        "path": "snapshot/record.json",
+        "mode": "100644",
+        "gitBlob": "42e9cda5f2b1b036609a5fb3c8dd5f1a70e9718a",
+        "bytes": 5734
+      },
+      {
+        "path": "snapshot/retentionNote.json",
+        "mode": "100644",
+        "gitBlob": "c38ecbe1083ee03b96e93b8ab52cc158a8564031",
+        "bytes": 9205
+      },
+      {
+        "path": "snapshot/SELECTION.json",
+        "mode": "100644",
+        "gitBlob": "fa86a3103f2f0707bebab9fdb559fb6bfce830d6",
+        "bytes": 1108
+      },
+      {
+        "path": "source-captures/any-blocks-observer.py",
+        "mode": "100644",
+        "gitBlob": "edd4a197bb8621a4d4838fc12c7a14dc337e4c51",
+        "bytes": 3062
+      },
+      {
+        "path": "source-captures/any-blocks-stdout.json",
+        "mode": "100644",
+        "gitBlob": "3a7b6c5222fc112eb45b09e7a19f6264965b8796",
+        "bytes": 10990
+      },
+      {
+        "path": "source-captures/any-blocks-tool.json",
+        "mode": "100644",
+        "gitBlob": "fd70ac7cb06e9d8b9027642f0c3f611f37a826ec",
+        "bytes": 11417
+      },
+      {
+        "path": "source-captures/any-handler-api-observer.py",
+        "mode": "100644",
+        "gitBlob": "fab3317708887c243ed7a32b378ea41b228f30e9",
+        "bytes": 3556
+      },
+      {
+        "path": "source-captures/any-handler-api-stdout.json",
+        "mode": "100644",
+        "gitBlob": "0447994e7fedf1b81a50fd1cb7932ca856e54d52",
+        "bytes": 33611
+      },
+      {
+        "path": "source-captures/any-handler-api-tool.json",
+        "mode": "100644",
+        "gitBlob": "f93418ca5eee8f064f44802da49a33b0a2ed96f2",
+        "bytes": 34207
+      },
+      {
+        "path": "source-captures/object-guard-observer.py",
+        "mode": "100644",
+        "gitBlob": "7c4c2e365ba6f4b11ac9abdec94d8b80b9302e76",
+        "bytes": 4402
+      },
+      {
+        "path": "source-captures/object-guard-stdout.json",
+        "mode": "100644",
+        "gitBlob": "daf4eeeee9db0af588c1d22ca11e727d063f1295",
+        "bytes": 8816
+      },
+      {
+        "path": "source-captures/object-guard-tool.json",
+        "mode": "100644",
+        "gitBlob": "bebedf948e4fa31db08bbe992dfb2bb7064bf70b",
+        "bytes": 10443
+      },
+      {
+        "path": "source-captures/sdk-handler-observer.py",
+        "mode": "100644",
+        "gitBlob": "d8c96afa1ad64626e35dd569661726848c173d53",
+        "bytes": 4480
+      },
+      {
+        "path": "source-captures/sdk-handler-stdout.json",
+        "mode": "100644",
+        "gitBlob": "1a3d1ad2029acf85e2a520b46029817e2cb3e6ff",
+        "bytes": 41839
+      },
+      {
+        "path": "source-captures/sdk-handler-tool.json",
+        "mode": "100644",
+        "gitBlob": "aa25b20661a7c33a54f32f31f018607fa433e1ee",
+        "bytes": 43326
+      },
+      {
+        "path": "source/any/internal/editor/structural_legacy_replay_test.go",
+        "mode": "100644",
+        "gitBlob": "a6610c91aea1a4b69f52f4b3dc1bfc9a3d19ce13",
+        "bytes": 2312
+      },
+      {
+        "path": "source/any/internal/editor/structural_legacy_replay.go",
+        "mode": "100644",
+        "gitBlob": "ecfa374805deae7e45e01a59cbfc155cbce0a87f",
+        "bytes": 718
+      },
+      {
+        "path": "source/sdk/internal/crdt/structural_editor_projection_replay_test.go",
+        "mode": "100644",
+        "gitBlob": "b17e10a8e9658526246ebc5157af65c89c512e3c",
+        "bytes": 12929
+      },
+      {
+        "path": "source/sdk/internal/crdt/structural_editor_projection_replay.go",
+        "mode": "100644",
+        "gitBlob": "d3ba96a020d682f93c8910a8b42164db57dc6a0e",
+        "bytes": 7339
+      },
+      {
+        "path": "source/sdk/internal/crdt/structural_editor_projection.go",
+        "mode": "100644",
+        "gitBlob": "6ddaab62dd75674ea91a149c4d24382d4ff7025c",
+        "bytes": 8457
+      },
+      {
+        "path": "source/sdk/internal/object/object.go",
+        "mode": "100644",
+        "gitBlob": "c31aae637201dff01acd89eb13dac7498261ae9f",
+        "bytes": 54201
+      },
+      {
+        "path": "source/sdk/internal/object/structural_editor_epoch_prepared.go",
+        "mode": "100644",
+        "gitBlob": "18e473048cd5dc1504bb5b937badc38b5ea2f9e0",
+        "bytes": 15007
+      },
+      {
+        "path": "source/sdk/internal/object/structural_editor_epoch_test.go",
+        "mode": "100644",
+        "gitBlob": "f8240455a5baaef40895360e87474a189e31bdbe",
+        "bytes": 17107
+      },
+      {
+        "path": "source/sdk/internal/object/structural_editor_epoch.go",
+        "mode": "100644",
+        "gitBlob": "69b03145f15b2b62f16d401ba95b4863eec7c0f2",
+        "bytes": 13734
+      },
+      {
+        "path": "source/sdk/internal/object/structural_editor_group_replay_test.go",
+        "mode": "100644",
+        "gitBlob": "de0446c99d5f10ff83472f978c14a2d13946ea9f",
+        "bytes": 17497
+      },
+      {
+        "path": "source/sdk/internal/object/structural_editor_projection.go",
+        "mode": "100644",
+        "gitBlob": "95f5a79d374a8f203cbd79712eed7adb34384f0d",
+        "bytes": 10822
+      },
+      {
+        "path": "source/sdk/internal/object/structural_editor_replay.go",
+        "mode": "100644",
+        "gitBlob": "00a67412ccf250fc50c0ba27553728403fe3d076",
+        "bytes": 6807
+      },
+      {
+        "path": "source/sdk/internal/object/structural_editor_snapshot_test.go",
+        "mode": "100644",
+        "gitBlob": "db93a2c764141c3e26409f12db19d1df3d7779a3",
+        "bytes": 21711
+      },
+      {
+        "path": "source/sdk/internal/object/structural_history.go",
+        "mode": "100644",
+        "gitBlob": "b8cda7a88387668be3a126c84064eb39220a054f",
+        "bytes": 19047
+      },
+      {
+        "path": "source/sdk/internal/structural/editor_lifecycle_fold.go",
+        "mode": "100644",
+        "gitBlob": "1b6e1a38c0b9ac38ed50e380e373226bed2ce41d",
+        "bytes": 19178
+      },
+      {
+        "path": "source/sdk/internal/structural/editor_lifecycle_projection.go",
+        "mode": "100644",
+        "gitBlob": "e030f01cc754f3b08c3138e27d41bf21bcedfb26",
+        "bytes": 5134
+      },
+      {
+        "path": "SPEC.json",
+        "mode": "100644",
+        "gitBlob": "f7453676bb41fa29f5d7f76b0708cbbe4ef01812",
+        "bytes": 32302
+      }
+    ],
+    "bytes": 1452535
+  },
+  "fullParentTreeInverse": {
+    "sourceTree": "e9921f8402d5ac8074672d129d8ea33da436590e",
+    "restored": "34f85c779a56cdc6910e0082bd390d3337e66f11",
+    "exact": true
+  },
+  "sourceRefReadback": {
+    "ref": "refs/heads/codex/chatgpt-wave15-w1-structural-editor-native-source-20261129",
+    "node_id": "REF_kwDOTOG_cdoAS3JlZnMvaGVhZHMvY29kZXgvY2hhdGdwdC13YXZlMTUtdzEtc3RydWN0dXJhbC1lZGl0b3ItbmF0aXZlLXNvdXJjZS0yMDI2MTEyOQ",
+    "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/refs/heads/codex/chatgpt-wave15-w1-structural-editor-native-source-20261129",
+    "object": {
+      "sha": "f92e9a718daf89e14e2f722cfa78cbd9e9f50764",
+      "type": "commit",
+      "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/commits/f92e9a718daf89e14e2f722cfa78cbd9e9f50764"
+    }
+  },
+  "sourcePublication": {
+    "branchCreatedAt": "1b24435e918ff23c82dc7afa878dc17511056d68",
+    "expectedOldHead": "1b24435e918ff23c82dc7afa878dc17511056d68",
+    "force": false,
+    "observedNewHead": "f92e9a718daf89e14e2f722cfa78cbd9e9f50764"
+  },
+  "currentSourceAndSeparateSyntaxJoins": {
+    "currentFiles": 16,
+    "production": 11,
+    "tests": 5,
+    "currentBytes": 232000,
+    "allSixteenMatchSeparateSyntaxInputPins": true,
+    "joins": [
+      {
+        "carrierPath": "source/any/internal/editor/structural_legacy_replay.go",
+        "logicalPath": "internal/editor/structural_legacy_replay.go",
+        "gitBlob": "ecfa374805deae7e45e01a59cbfc155cbce0a87f",
+        "bytes": 718,
+        "sha256": "20e6848a4eaae5e89504a18b290d4238c5a4cd4fe95333e30a080f4f97c89ad9"
+      },
+      {
+        "carrierPath": "source/any/internal/editor/structural_legacy_replay_test.go",
+        "logicalPath": "internal/editor/structural_legacy_replay_test.go",
+        "gitBlob": "a6610c91aea1a4b69f52f4b3dc1bfc9a3d19ce13",
+        "bytes": 2312,
+        "sha256": "652115ca6327441179e3aee490ad9b0a3e1b465a8bc0091ffbcddc62addbb981"
+      },
+      {
+        "carrierPath": "source/sdk/internal/crdt/structural_editor_projection.go",
+        "logicalPath": "internal/crdt/structural_editor_projection.go",
+        "gitBlob": "6ddaab62dd75674ea91a149c4d24382d4ff7025c",
+        "bytes": 8457,
+        "sha256": "aa8d2037b2a2131978416440e950f38dafd50c806c8a81f98b47a3c3cb49bd37"
+      },
+      {
+        "carrierPath": "source/sdk/internal/crdt/structural_editor_projection_replay.go",
+        "logicalPath": "internal/crdt/structural_editor_projection_replay.go",
+        "gitBlob": "d3ba96a020d682f93c8910a8b42164db57dc6a0e",
+        "bytes": 7339,
+        "sha256": "5f8a68d292ab19ea930a7e5820ac235eebb465dc82e37e04d08f82cf61f57bf0"
+      },
+      {
+        "carrierPath": "source/sdk/internal/crdt/structural_editor_projection_replay_test.go",
+        "logicalPath": "internal/crdt/structural_editor_projection_replay_test.go",
+        "gitBlob": "b17e10a8e9658526246ebc5157af65c89c512e3c",
+        "bytes": 12929,
+        "sha256": "e9f174ad040ad7ca79254eec7764cc2c56357347e847b2c417087ed658a8eeff"
+      },
+      {
+        "carrierPath": "source/sdk/internal/object/object.go",
+        "logicalPath": "internal/object/object.go",
+        "gitBlob": "c31aae637201dff01acd89eb13dac7498261ae9f",
+        "bytes": 54201,
+        "sha256": "76c0e8c3d5b9141a494a3124e00a79896adf2fbaf3394d9d6f6b863b3ac1b98b"
+      },
+      {
+        "carrierPath": "source/sdk/internal/object/structural_editor_epoch.go",
+        "logicalPath": "internal/object/structural_editor_epoch.go",
+        "gitBlob": "69b03145f15b2b62f16d401ba95b4863eec7c0f2",
+        "bytes": 13734,
+        "sha256": "b00d5cdd30d50625c388e4adc6bc6ab78f6bfec200913a26d9cb0d31a9a07ea5"
+      },
+      {
+        "carrierPath": "source/sdk/internal/object/structural_editor_epoch_prepared.go",
+        "logicalPath": "internal/object/structural_editor_epoch_prepared.go",
+        "gitBlob": "18e473048cd5dc1504bb5b937badc38b5ea2f9e0",
+        "bytes": 15007,
+        "sha256": "f33dc57c9d7ad19ac284c1daeeae123eeba5918312296ae4df564aff242eecbd"
+      },
+      {
+        "carrierPath": "source/sdk/internal/object/structural_editor_epoch_test.go",
+        "logicalPath": "internal/object/structural_editor_epoch_test.go",
+        "gitBlob": "f8240455a5baaef40895360e87474a189e31bdbe",
+        "bytes": 17107,
+        "sha256": "3caff04ed6f883edf13ecfb59a3a5b19c4c8e9e839c3dc9b2c27b4484d0c66ff"
+      },
+      {
+        "carrierPath": "source/sdk/internal/object/structural_editor_group_replay_test.go",
+        "logicalPath": "internal/object/structural_editor_group_replay_test.go",
+        "gitBlob": "de0446c99d5f10ff83472f978c14a2d13946ea9f",
+        "bytes": 17497,
+        "sha256": "9da3a5e9f49d552cc073aa6b43fa8725d78a47ce240c0281d4d32e98dcc0a9e8"
+      },
+      {
+        "carrierPath": "source/sdk/internal/object/structural_editor_projection.go",
+        "logicalPath": "internal/object/structural_editor_projection.go",
+        "gitBlob": "95f5a79d374a8f203cbd79712eed7adb34384f0d",
+        "bytes": 10822,
+        "sha256": "7ac30a359b097414b5082d717ce436dca3e1d8c29b3a90039352feb3f9a76c89"
+      },
+      {
+        "carrierPath": "source/sdk/internal/object/structural_editor_replay.go",
+        "logicalPath": "internal/object/structural_editor_replay.go",
+        "gitBlob": "00a67412ccf250fc50c0ba27553728403fe3d076",
+        "bytes": 6807,
+        "sha256": "361334c6af83588fec0effa52dbf5e8fa83e7f5dfe2bd0075be28625d78e6b49"
+      },
+      {
+        "carrierPath": "source/sdk/internal/object/structural_editor_snapshot_test.go",
+        "logicalPath": "internal/object/structural_editor_snapshot_test.go",
+        "gitBlob": "db93a2c764141c3e26409f12db19d1df3d7779a3",
+        "bytes": 21711,
+        "sha256": "c005702366455fdbfeca25b1bb58817abfff2d28e98f6a7528fb2a6cb9efd439"
+      },
+      {
+        "carrierPath": "source/sdk/internal/object/structural_history.go",
+        "logicalPath": "internal/object/structural_history.go",
+        "gitBlob": "b8cda7a88387668be3a126c84064eb39220a054f",
+        "bytes": 19047,
+        "sha256": "a1abd9d80dae0b741170aad3c57d7ac8ba16c7b5a5e17617759bc2f4dd5dcfde"
+      },
+      {
+        "carrierPath": "source/sdk/internal/structural/editor_lifecycle_fold.go",
+        "logicalPath": "internal/structural/editor_lifecycle_fold.go",
+        "gitBlob": "1b6e1a38c0b9ac38ed50e380e373226bed2ce41d",
+        "bytes": 19178,
+        "sha256": "c712b04380f316f915be5d0ae40a2a22d401146371f01eff702a956ac24a41e5"
+      },
+      {
+        "carrierPath": "source/sdk/internal/structural/editor_lifecycle_projection.go",
+        "logicalPath": "internal/structural/editor_lifecycle_projection.go",
+        "gitBlob": "e030f01cc754f3b08c3138e27d41bf21bcedfb26",
+        "bytes": 5134,
+        "sha256": "4bbf7198e805d369c2dcb9106d5c6c883f37227871262bbcff93638c8fbbf088"
+      }
+    ],
+    "publicSourceCaptureArtifacts": 12,
+    "rootPeerPath": "peers/ROOT_NATIVE_FINAL.json",
+    "separateGroupAndStoreExcluded": true,
+    "syntaxEvidence": "7bfbbb05536fd68676844600c17e60d13303ce3a",
+    "syntaxQualification": {
+      "gitBlob": "727615be660d8e2cbd2de162cace3d14fe38fbda",
+      "bytes": 42198,
+      "sha256": "8f927f6b0399549b8f6378fd9fc6f1f64c10f6155f8a7d21003a8db140d62481"
+    }
+  },
+  "rootPeer": {
+    "bytes": 21049,
+    "gitBlob": "bcb704f41a02d75cd35a3d07e873fe43df5b331f",
+    "sha256": "3368c70da9a9a290acb80b99edca4271d8c703eef4d1875bc41a584b6937f649"
+  },
+  "validationScope": {
+    "ANYClone6": {
+      "children": 5,
+      "parents": 1,
+      "status": "NOT_RUN"
+    },
+    "SpaceHTTPUICapability": false,
+    "Store": "Separate evolving source implementation, intentionally excluded.",
+    "acceptedOld15Replayed": false,
+    "activeMapChanged": false,
+    "fullANYColdReplay": false,
+    "native27": {
+      "children": 14,
+      "parents": 13,
+      "status": "NOT_RUN"
+    },
+    "numeric13": {
+      "children": 8,
+      "parents": 5,
+      "status": "NOT_RUN"
+    },
+    "preparedGROUP": "Separate evolving source checkpoint, intentionally excluded from this carrier."
+  },
+  "receiptChild": {
+    "path": "PUBLICATION.json",
+    "onlyNewLeaf": true,
+    "soleParentMustEqualSource": true,
+    "leasedExpectedHeadMustEqualSource": true,
+    "force": false,
+    "finalCommitAndRef": "Recorded in the separate closed handoff after the evidence-child commit/ref readback."
+  },
+  "preservation": {
+    "all85OriginalBodiesVerbatim": true,
+    "all12OriginalPublicSourceCaptureArtifactsVerbatim": true,
+    "completeParentAndSiblingsUnchanged": true,
+    "noActiveSDKOrANYBodyChanged": true,
+    "noCurrentSourceMapChanged": true,
+    "noFormattedOutputAdopted": true,
+    "noGROUPOrStoreSourceIncluded": true,
+    "exactHistoricalFindingsAndScopedPeersPreserved": true
+  },
+  "limits": {
+    "publicationHostCalls": 0,
+    "publicationLocalProcesses": 0,
+    "parserCompilerTestOrFormattingReplay": 0,
+    "allNative27ANY6Numeric13BehaviorEvents": "NOT_RUN",
+    "currentFeatureCapability": false,
+    "actualNativeAuthority": false,
+    "fullANYColdReplay": false,
+    "runtimeOrResourceRelease": false
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "allMandatory": true,
+  "allNOT_RUN": true,
+  "children": 14,
+  "cohorts": {
+    "epoch": {
+      "childCount": 10,
+      "children": [
+        {
+          "names": [
+            "changed-before-prepare",
+            "changed-after-prepare",
+            "old-operation-id",
+            "root-is-not-seed"
+          ],
+          "parent": "TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar"
+        },
+        {
+          "names": [
+            "epoch-control",
+            "versioned-group"
+          ],
+          "parent": "TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes"
+        },
+        {
+          "names": [
+            "author",
+            "seed-checkpoint",
+            "foreign-data-type",
+            "competing-epoch"
+          ],
+          "parent": "TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch"
+        }
+      ],
+      "parentCount": 6,
+      "parents": [
+        "TestStructuralEditorEpochSignedReservationAndCurrentProjection",
+        "TestStructuralEditorEpochLostAppendReplyRetainsFirstEnvelope",
+        "TestStructuralEditorEpochColdReaderUsesHistoricalAuthority",
+        "TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar",
+        "TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes",
+        "TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch"
+      ],
+      "totalEvents": 16
+    },
+    "groupReplay": {
+      "childCount": 4,
+      "children": [
+        {
+          "names": [
+            "legacy-header",
+            "foreign-header",
+            "wrong-grammar",
+            "wrong-epoch"
+          ],
+          "parent": "TestStructuralEditorNativeHeaderBodyAndEpochMustAgree"
+        }
+      ],
+      "parentCount": 5,
+      "parents": [
+        "TestStructuralEditorNativeGroupsKeepSemanticLineageThroughInverse",
+        "TestStructuralEditorNativeSemanticVetoRejectsWholeSignedGroup",
+        "TestStructuralEditorNativeHeaderBodyAndEpochMustAgree",
+        "TestStructuralEditorNativeCompressedGroupRefusesBeforeCodec",
+        "TestStructuralEditorNativePermanentDeleteStillWins"
+      ],
+      "totalEvents": 9
+    },
+    "snapshot": {
+      "childCount": 0,
+      "children": [],
+      "parentCount": 2,
+      "parents": [
+        "TestStructuralEditorNativeSnapshotGroupEnvelopeIsRefused",
+        "TestStructuralEditorNativeGroupNonrootSnapshotBaseIsRefused"
+      ],
+      "sourceSelection": {
+        "bytes": 1108,
+        "gitBlob": "fa86a3103f2f0707bebab9fdb559fb6bfce830d6",
+        "sha256": "ebf52eaaf42759fa38901f2fa6c33ce2cf239a8160e9e55a51a22449e590800b"
+      },
+      "totalEvents": 2
+    }
+  },
+  "excludesANYCloneAndNumericTransactionCohorts": true,
+  "goRunFilter": "^(TestStructuralEditorEpochSignedReservationAndCurrentProjection|TestStructuralEditorEpochLostAppendReplyRetainsFirstEnvelope|TestStructuralEditorEpochColdReaderUsesHistoricalAuthority|TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar|TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes|TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch|TestStructuralEditorNativeGroupsKeepSemanticLineageThroughInverse|TestStructuralEditorNativeSemanticVetoRejectsWholeSignedGroup|TestStructuralEditorNativeHeaderBodyAndEpochMustAgree|TestStructuralEditorNativeCompressedGroupRefusesBeforeCodec|TestStructuralEditorNativePermanentDeleteStillWins|TestStructuralEditorNativeSnapshotGroupEnvelopeIsRefused|TestStructuralEditorNativeGroupNonrootSnapshotBaseIsRefused)$",
+  "noParallel": true,
+  "noSkip": true,
+  "oldMethodSelection": [],
+  "package": "github.com/anyproto/any-sync-sdk/internal/object",
+  "parents": [
+    "TestStructuralEditorEpochSignedReservationAndCurrentProjection",
+    "TestStructuralEditorEpochLostAppendReplyRetainsFirstEnvelope",
+    "TestStructuralEditorEpochColdReaderUsesHistoricalAuthority",
+    "TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar",
+    "TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes",
+    "TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch",
+    "TestStructuralEditorNativeGroupsKeepSemanticLineageThroughInverse",
+    "TestStructuralEditorNativeSemanticVetoRejectsWholeSignedGroup",
+    "TestStructuralEditorNativeHeaderBodyAndEpochMustAgree",
+    "TestStructuralEditorNativeCompressedGroupRefusesBeforeCodec",
+    "TestStructuralEditorNativePermanentDeleteStillWins",
+    "TestStructuralEditorNativeSnapshotGroupEnvelopeIsRefused",
+    "TestStructuralEditorNativeGroupNonrootSnapshotBaseIsRefused"
+  ],
+  "schema": "pinkha-structural-editor-native-epoch-replay-selection-v3",
+  "separateCohorts": "ANY clone six events, numeric transaction thirteen events and prepared-GROUP producer controls are separate; no accepted prior cohort is selected.",
+  "sources": [
+    {
+      "bytes": 17107,
+      "gitBlob": "f8240455a5baaef40895360e87474a189e31bdbe",
+      "path": "internal/object/structural_editor_epoch_test.go",
+      "sha256": "3caff04ed6f883edf13ecfb59a3a5b19c4c8e9e839c3dc9b2c27b4484d0c66ff"
+    },
+    {
+      "bytes": 17497,
+      "gitBlob": "de0446c99d5f10ff83472f978c14a2d13946ea9f",
+      "path": "internal/object/structural_editor_group_replay_test.go",
+      "sha256": "9da3a5e9f49d552cc073aa6b43fa8725d78a47ce240c0281d4d32e98dcc0a9e8"
+    },
+    {
+      "bytes": 21711,
+      "gitBlob": "db93a2c764141c3e26409f12db19d1df3d7779a3",
+      "path": "internal/object/structural_editor_snapshot_test.go",
+      "sha256": "c005702366455fdbfeca25b1bb58817abfff2d28e98f6a7528fb2a6cb9efd439"
+    }
+  ],
+  "status": "ALL_27_NATIVE_EVENTS_NOT_RUN",
+  "totalEvents": 27
+}

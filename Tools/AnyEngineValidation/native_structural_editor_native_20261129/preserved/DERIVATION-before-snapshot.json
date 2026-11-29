@@ -1,0 +1,397 @@
+{
+  "chains": [
+    {
+      "after": {
+        "bytes": 5134,
+        "gitBlob": "e030f01cc754f3b08c3138e27d41bf21bcedfb26",
+        "sha256": "4bbf7198e805d369c2dcb9106d5c6c883f37227871262bbcff93638c8fbbf088"
+      },
+      "before": {
+        "bytes": 4016,
+        "gitBlob": "5eb2475eb0b384fce1b5cd87a4dcd9b746d62c20",
+        "sha256": "ade248c332b6cfb5ea8e41ecc4f37a4431f27c445f7bb347716585715e9888b9"
+      },
+      "edits": [
+        {
+          "after": "// One fixed signed native DataType recognizes NEW v2 group payloads before\n// a Codec allocation. Dataset remains editor_blocks; the complete verified\n// envelope/body/epoch join is still required. This does not register a feature.\nconst EditorLifecycleNativeDataType = \"pinkha_structural_editor_group_v2\"\n\n// ValidateEditorLifecycleNativeChange validates DATA after the caller's native\n// signature/historical-ACL/header capture. It cannot create that authority.\n// Decode owns its canonical group JSON; no caller's group/payload is aliased.\nfunc ValidateEditorLifecycleNativeChange(scope Scope,epoch,nativeDataType string,\n\tchange crdt.Change,limits Limits) (Group,error) {\n\tif !limits.valid() || !validScope(scope) || !validID(epoch) ||\n\t\tnativeDataType!=EditorLifecycleNativeDataType ||\n\t\tchange.Dataset!=scope.Dataset || change.DataVersion!=EditorLifecycleDataVersion {\n\t\treturn Group{},ErrScope\n\t}\n\tdecoded,_,err:=decodeEditorLifecycle(scope,change,limits)\n\tif err!=nil { return Group{},err }\n\tif decoded.group==nil || decoded.group.Epoch!=epoch { return Group{},ErrInvalidGroup }\n\treturn *decoded.group,nil\n}\n\n// BuildEditorLifecycleProjectionBatch recomputes the versioned complete native\n",
+          "before": "// BuildEditorLifecycleProjectionBatch recomputes the versioned complete native\n"
+        }
+      ],
+      "key": "root_e_lifecycle_projection_batch",
+      "path": "internal/structural/editor_lifecycle_projection.go",
+      "wholeForward": true,
+      "wholeInverse": true
+    },
+    {
+      "after": {
+        "bytes": 19178,
+        "gitBlob": "1b6e1a38c0b9ac38ed50e380e373226bed2ce41d",
+        "sha256": "c712b04380f316f915be5d0ae40a2a22d401146371f01eff702a956ac24a41e5"
+      },
+      "before": {
+        "bytes": 19019,
+        "gitBlob": "df4835dcc24be5861792b4876e8113a24aa7b525",
+        "sha256": "0d512a188ee7d810199579e217c98e915c9e94271050472f822e15f6b6b81168"
+      },
+      "edits": [
+        {
+          "after": "\t\tif node.DataType == base.Scope.Dataset || node.DataType == EditorLifecycleNativeDataType {\n\t\t\tif node.Editor == nil { return bad(ErrInput) }\n\t\t\tch := *node.Editor\n\t\t\tif ch.ChangeId != node.ChangeID || ch.Creator != node.Creator || ch.ACLHeadId != node.ACLHeadID ||\n\t\t\t\tch.Dataset != base.Scope.Dataset || !sameNativeOrderedIDs(ch.PrevIds, node.Parents) ||\n\t\t\t\t(node.DataType == EditorLifecycleNativeDataType && ch.DataVersion != EditorLifecycleDataVersion) {\n",
+          "before": "\t\tif node.DataType == base.Scope.Dataset {\n\t\t\tif node.Editor == nil { return bad(ErrInput) }\n\t\t\tch := *node.Editor\n\t\t\tif ch.ChangeId != node.ChangeID || ch.Creator != node.Creator || ch.ACLHeadId != node.ACLHeadID ||\n\t\t\t\tch.Dataset != node.DataType || !sameNativeOrderedIDs(ch.PrevIds, node.Parents) {\n"
+        }
+      ],
+      "key": "root_e_editor_lifecycle_fold_native_type",
+      "path": "internal/structural/editor_lifecycle_fold.go",
+      "wholeForward": true,
+      "wholeInverse": true
+    },
+    {
+      "after": {
+        "bytes": 18594,
+        "gitBlob": "aeca37fd7e4b2afeb7f5b8ad6c046d391b820b14",
+        "sha256": "0a61fdff7b84ee411dd375d765d859c8175656ad28c7fa4b72c4899602154569"
+      },
+      "before": {
+        "bytes": 18298,
+        "gitBlob": "5c17a7afe23a6fe3fe801213b46d37dc4c85e466",
+        "sha256": "40fd8a58426f4f4f987470e2f0da4b1faca20564d37d3a728727d86dc484f80f"
+      },
+      "edits": [
+        {
+          "after": "\t\tif ch.DataType == \"editor_blocks\" || ch.DataType == structural.EditorLifecycleNativeDataType {\n\t\t\tif decodeErr != nil || decoded.Dataset != \"editor_blocks\" || decoded.Local || decoded.Injected ||\n\t\t\t\t(ch.DataType == structural.EditorLifecycleNativeDataType && decoded.DataVersion != structural.EditorLifecycleDataVersion) ||\n\t\t\t\t(ch.DataType == \"editor_blocks\" && decoded.DataVersion == structural.EditorLifecycleDataVersion) {\n",
+          "before": "\t\tif ch.DataType == \"editor_blocks\" {\n\t\t\tif decodeErr != nil || decoded.Dataset != ch.DataType || decoded.Local || decoded.Injected {\n"
+        }
+      ],
+      "key": "root_e_lifecycle_native_history",
+      "path": "internal/object/structural_history.go",
+      "wholeForward": true,
+      "wholeInverse": true
+    },
+    {
+      "after": {
+        "bytes": 13734,
+        "gitBlob": "69b03145f15b2b62f16d401ba95b4863eec7c0f2",
+        "sha256": "b00d5cdd30d50625c388e4adc6bc6ab78f6bfec200913a26d9cb0d31a9a07ea5"
+      },
+      "before": {
+        "bytes": 13079,
+        "gitBlob": "7c1011fedc4bc8583780cf80be152cd9502cc274",
+        "sha256": "498a2574c322a9a05ed7330bcdc8d2637506b1d4a93e17de07aa9531086fac4d"
+      },
+      "edits": [
+        {
+          "after": "\t// Full-history/current-view admission joins every new signed group header,\n\t// logical dataset, closed v2 grammar and THIS exact signed epoch. No caller\n\t// checkpoint, wrong-header v2 body or group for a different epoch is reused.\n\tfor _,record:=range prefix.history.Records {\n\t\tif record.Node.DataType!=structural.EditorLifecycleNativeDataType { continue }\n\t\tif record.Node.Editor==nil { return nil,ErrStructuralEditorEpoch }\n\t\tif _,groupErr:=structural.ValidateEditorLifecycleNativeChange(manifest.Scope,epochCID,\n\t\t\trecord.Node.DataType,*record.Node.Editor,limits);groupErr!=nil {\n\t\t\treturn nil,errors.Join(ErrStructuralEditorEpoch,groupErr)\n\t\t}\n\t}\n\tancestors,err:=structuralEditorEpochAncestors(prefix.history,epochCID,manifest.SeedActivationCID)\n",
+          "before": "\tancestors,err:=structuralEditorEpochAncestors(prefix.history,epochCID,manifest.SeedActivationCID)\n"
+        }
+      ],
+      "key": "root_e_lifecycle_native_epoch",
+      "path": "internal/object/structural_editor_epoch.go",
+      "wholeForward": true,
+      "wholeInverse": true
+    },
+    {
+      "after": {
+        "bytes": 6807,
+        "gitBlob": "00a67412ccf250fc50c0ba27553728403fe3d076",
+        "sha256": "361334c6af83588fec0effa52dbf5e8fa83e7f5dfe2bd0075be28625d78e6b49"
+      },
+      "before": {
+        "bytes": 6657,
+        "gitBlob": "a4f06f7dee6c20d7c0963eabe9527f1e92abdd0b",
+        "sha256": "2711171b4d539d3e46418224c7fade85a9be03d849541b1c1109fe12e97194df"
+      },
+      "edits": [
+        {
+          "after": "// and each NEW v2 group are recognized from fixed signed DataTypes BEFORE\n// ordinary decode. The independently bounded full capture joins DataType,\n// Dataset, v2 grammar, exact epoch, CID, signature, historical ACL and payload.\n// A decoded v2 body under another header is a typed refusal, never a route.",
+          "before": "// is recognized from its native DataType BEFORE ordinary decode. A group is\n// recognized from decoded DataVersion then independently rejoined to its native\n// DataType, CID, original signature, historical author/ACL, parents and payload."
+        },
+        {
+          "after": "\tgroup:=item.dataType==structural.EditorLifecycleNativeDataType\n\twrongHeader:=decoded!=nil && decoded.DataVersion==structural.EditorLifecycleDataVersion && !group\n\tif wrongHeader { return true,ErrStructuralEditorReplay }\n\tif !control && !group { return false,nil }",
+          "before": "\tgroup:=decoded!=nil && decoded.DataVersion==structural.EditorLifecycleDataVersion\n\tif !control && !group { return false,nil }"
+        },
+        {
+          "after": "\tif err:=ctx.Err();err!=nil { return true,err }",
+          "before": "\tif group && (item.dataType!=\"editor_blocks\" || decoded.Dataset!=\"editor_blocks\") {\n\t\treturn true,ErrStructuralEditorReplay\n\t}\n\tif err:=ctx.Err();err!=nil { return true,err }"
+        },
+        {
+          "after": "\tdataset:=StructuralEditorEpochDataset\n\tif group { dataset=\"editor_blocks\" }\n\tchange:=crdt.Change{\n\t\tSpaceId:o.spaceId,ObjectId:tree.Id(),Dataset:dataset,DataVersion:version,",
+          "before": "\tchange:=crdt.Change{\n\t\tSpaceId:o.spaceId,ObjectId:tree.Id(),Dataset:item.dataType,DataVersion:version,"
+        }
+      ],
+      "key": "root_e_lifecycle_native_replay",
+      "path": "internal/object/structural_editor_replay.go",
+      "wholeForward": true,
+      "wholeInverse": true
+    },
+    {
+      "after": {
+        "bytes": 54201,
+        "gitBlob": "c31aae637201dff01acd89eb13dac7498261ae9f",
+        "sha256": "76c0e8c3d5b9141a494a3124e00a79896adf2fbaf3394d9d6f6b863b3ac1b98b"
+      },
+      "before": {
+        "bytes": 54010,
+        "gitBlob": "9d84aee7b096be28356b07744921778567603f1d",
+        "sha256": "2ce5888fe28640fce3b7d555860140d038c3952bbba30ef23a84368aa7a3e5d8"
+      },
+      "edits": [
+        {
+          "after": "if ch.DataType == migrationintent.StructuralActivationDataset || ch.DataType == StructuralEditorEpochDataset || ch.DataType == structural.EditorLifecycleNativeDataType {",
+          "before": "if ch.DataType == migrationintent.StructuralActivationDataset || ch.DataType == StructuralEditorEpochDataset {"
+        },
+        {
+          "after": "\t\t\tif ch.DataType==StructuralEditorEpochDataset { limit=structuralEditorEpochPayloadBytes }\n\t\t\tif ch.DataType==structural.EditorLifecycleNativeDataType { limit=1<<20 }",
+          "before": "\t\t\tif ch.DataType==StructuralEditorEpochDataset { limit=structuralEditorEpochPayloadBytes }"
+        },
+        {
+          "after": "\"github.com/anyproto/any-sync-sdk/internal/migrationintent\"\n\t\"github.com/anyproto/any-sync-sdk/internal/structural\"",
+          "before": "\"github.com/anyproto/any-sync-sdk/internal/migrationintent\""
+        }
+      ],
+      "key": "root_e_lifecycle_object_dispatch",
+      "path": "internal/object/object.go",
+      "wholeForward": true,
+      "wholeInverse": true
+    }
+  ],
+  "epochTestAssertionCorrection": {
+    "after": "require.Equal(t, entry.ChangeID, retained.ChangeID)\n\trequire.Equal(t, entry.Fingerprint, retained.Fingerprint)\n\trequire.Equal(t, entry.RawSHA256, retained.RawSHA256)\n\trequire.True(t, bytes.Equal(entry.Raw, retained.Raw))\n\trequire.True(t, bytes.Equal(entry.Payload, retained.Payload))",
+    "before": "require.Equal(t, entry, retained)",
+    "exactInverse": true,
+    "new": {
+      "bytes": 16960,
+      "gitBlob": "eddcebec807f50a350e79605a163406cdf3fa54e",
+      "sha256": "7fb9c33261a8f5bb3397d8364ec975cdc495b7e1e3f8e69752fdbacacf93e227"
+    },
+    "old": {
+      "bytes": 16710,
+      "gitBlob": "71e9f9f25a6802c7f99a9dcd8b44aa3e11ba4dd3",
+      "sha256": "d1d5ca9491779624df8fddfa496afece92a77d6b29235603c927c29241e410ce"
+    }
+  },
+  "fixtureCorrections": {
+    "epochFullImmutableEquality": {
+      "edits": [
+        {
+          "after": "\t\"errors\"\n\t\"reflect\"\n\t\"testing\"",
+          "before": "\t\"errors\"\n\t\"testing\""
+        },
+        {
+          "after": "\trequire.True(t, reflect.DeepEqual(entry, retained),\n\t\t\"every immutable reservation field, including exact first envelope, must match\")\n\trequire.Equal(t, entry.ChangeID, retained.ChangeID)",
+          "before": "\trequire.Equal(t, entry.ChangeID, retained.ChangeID)"
+        }
+      ],
+      "new": {
+        "bytes": 17107,
+        "gitBlob": "f8240455a5baaef40895360e87474a189e31bdbe",
+        "sha256": "3caff04ed6f883edf13ecfb59a3a5b19c4c8e9e839c3dc9b2c27b4484d0c66ff"
+      },
+      "old": {
+        "bytes": 16960,
+        "gitBlob": "eddcebec807f50a350e79605a163406cdf3fa54e",
+        "sha256": "7fb9c33261a8f5bb3397d8364ec975cdc495b7e1e3f8e69752fdbacacf93e227"
+      },
+      "purpose": "Full immutable pointer-target struct equality without serializing the complete prepared envelope on failure; exact envelope assertions retained.",
+      "wholeInverse": true
+    },
+    "exactPermanentLineageAndNoLease": {
+      "after": {
+        "bytes": 17497,
+        "gitBlob": "de0446c99d5f10ff83472f978c14a2d13946ea9f",
+        "sha256": "9da3a5e9f49d552cc073aa6b43fa8725d78a47ce240c0281d4d32e98dcc0a9e8"
+      },
+      "before": {
+        "bytes": 16836,
+        "gitBlob": "92e0610af44da6a3c63edc6696e78c3595c11bfc",
+        "sha256": "d5f8a5670dd68abab4475d941468b8e70da4f45772b78e1767bf620ee8af236d"
+      },
+      "edits": [
+        {
+          "after": "\t_, captured := editorGroupNativeData(t, f, stored.ChangeID)\n\tcapturedRow := structuralMaterializeRow(t, captured.fold.Checked.Projection.Rows, f.seedRecordID)\n\tundo, err := structural.InverseEditorLifecycle(captured.fold, capturedID, structural.Undo)",
+          "before": "\t_, captured := editorGroupNativeData(t, f, stored.ChangeID)\n\tundo, err := structural.InverseEditorLifecycle(captured.fold, capturedID, structural.Undo)"
+        },
+        {
+          "after": "\trequire.True(t, view.Provisional)\n\trequire.False(t, view.CurrentWriterLeaseGranted)\n\trequire.Equal(t, []StructuralEditorProjectionLineage{{\n\t\tID: capturedRow.ID, OriginID: capturedRow.OriginID,\n\t\tBirthCID: capturedRow.BirthCID, StateWriter: capturedRow.StateWriter,\n\t\tActive: false, PermanentlyDeleted: true,\n\t}}, view.Lineage)\n\tdeletedLineage := append([]StructuralEditorProjectionLineage(nil), view.Lineage...)\n\trequire.Empty(t, view.Blocks, \"deleting the only block leaves valid empty topology\")",
+          "before": "\trequire.True(t, view.Provisional)\n\trequire.Empty(t, view.Blocks, \"deleting the only block leaves valid empty topology\")"
+        },
+        {
+          "after": "\trequire.NotNil(t, view)\n\trequire.False(t, view.CurrentWriterLeaseGranted)\n\trequire.Equal(t, deletedLineage, view.Lineage)\n\trequire.Empty(t, view.Blocks)\n\trequire.Contains(t, view.UnavailableMarkers, marker)\n\trequire.NotContains(t, view.RetiredMarkers, marker)\n\trequire.Len(t, view.Bindings, 1)\n\trequire.Equal(t, marker, view.Bindings[0].Marker)\n\trequire.Equal(t, capturedID, view.Bindings[0].Writer)\n\trequire.Equal(t, []string{f.seedRecordID}, view.Bindings[0].Targets)\n}\n",
+          "before": "\trequire.NotNil(t, view)\n\trequire.Empty(t, view.Blocks)\n\trequire.Contains(t, view.UnavailableMarkers, marker)\n\trequire.NotContains(t, view.RetiredMarkers, marker)\n\trequire.Equal(t, capturedID, view.Bindings[0].Writer)\n\trequire.Equal(t, []string{f.seedRecordID}, view.Bindings[0].Targets)\n}\n"
+        }
+      ],
+      "executed": false,
+      "productionUnchanged": true,
+      "wholeInverse": true
+    },
+    "executionObserved": false,
+    "findings": [
+      "The predecessor scalar/envelope comparison did not assert every PreparedStructuralActivation field. The successor restores complete struct equality via reflect.DeepEqual, asserted as a boolean to avoid printing a complete prepared envelope.",
+      "The predecessor permanent-delete fixture incorrectly expected every unavailable semantic marker to invalidate an otherwise empty valid document. Existing applyPermanent keeps binding identity and lineage; materialization/binding agreement permits valid empty topology. The successor asserts that behavior plus exact unavailable/not-retired marker state and permanent inverse rejection; production is unchanged."
+    ],
+    "permanentViewScope": {
+      "after": {
+        "bytes": 16836,
+        "gitBlob": "92e0610af44da6a3c63edc6696e78c3595c11bfc",
+        "sha256": "d5f8a5670dd68abab4475d941468b8e70da4f45772b78e1767bf620ee8af236d"
+      },
+      "before": {
+        "bytes": 16017,
+        "gitBlob": "c033fd7b8c5721146b70cc6dee2a3656492b71c2",
+        "sha256": "86fe9fa79c799791627786a28707bc43ff6bb3a253ca0fcf6704d0cde64407c2"
+      },
+      "edits": [
+        {
+          "after": "\trequire.NoError(t, err)\n\trequire.NotNil(t, view)\n\trequire.True(t, view.CurrentSignedFrontierVerified)\n\trequire.True(t, view.Provisional)\n\trequire.Empty(t, view.Blocks, \"deleting the only block leaves valid empty topology\")\n\trequire.Contains(t, view.UnavailableMarkers, marker)\n\trequire.NotContains(t, view.RetiredMarkers, marker,\n\t\t\"ordinary deletion is not an authorized semantic retirement\")\n\trequire.Len(t, view.Bindings, 1)\n\trequire.Equal(t, marker, view.Bindings[0].Marker)\n\trequire.Equal(t, capturedID, view.Bindings[0].Writer)\n\trequire.Equal(t, []string{f.seedRecordID}, view.Bindings[0].Targets,\n\t\t\"the unavailable association retains its exact historical target\")\n\t_, afterDelete := editorGroupNativeData(t, f, stored.ChangeID)\n\trequire.True(t, afterDelete.fold.Checked.FinalStateAccepted)",
+          "before": "\trequire.ErrorIs(t, err, ErrStructuralEditorViewUnavailable)\n\trequire.Nil(t, view)\n\t_, afterDelete := editorGroupNativeData(t, f, stored.ChangeID)\n\trequire.False(t, afterDelete.fold.Checked.FinalStateAccepted)"
+        },
+        {
+          "after": "\trequire.True(t, refused.fold.Checked.FinalStateAccepted)",
+          "before": "\trequire.False(t, refused.fold.Checked.FinalStateAccepted)"
+        },
+        {
+          "after": "\trequire.NoError(t, err)\n\trequire.NotNil(t, view)\n\trequire.Empty(t, view.Blocks)\n\trequire.Contains(t, view.UnavailableMarkers, marker)\n\trequire.NotContains(t, view.RetiredMarkers, marker)\n\trequire.Equal(t, capturedID, view.Bindings[0].Writer)\n\trequire.Equal(t, []string{f.seedRecordID}, view.Bindings[0].Targets)\n}\n",
+          "before": "\trequire.ErrorIs(t, err, ErrStructuralEditorViewUnavailable)\n\trequire.Nil(t, view)\n}\n"
+        }
+      ],
+      "executed": false,
+      "finding": "Source review found incorrect fixture expectation: valid empty document remains accepted while its permanent-deleted target is explicitly unavailable, not retired.",
+      "productionUnchanged": true,
+      "wholeInverse": true
+    },
+    "productionUnchanged": true,
+    "selectionUnchanged": true,
+    "supersedesEpochTestAssertionCorrection": true
+  },
+  "nativeAuthority": false,
+  "originalObjectHook": {
+    "basis": {
+      "bytes": 52856,
+      "gitBlob": "8b569b1a0993d2c902ad27fcba8786f8b3147ed2",
+      "path": "internal/object/object.go",
+      "sha256": "899d7d7de2a5cca24aee22a9add24d4c680c8d5d76551434a44536e20d95d406"
+    },
+    "edits": [
+      {
+        "after": "func (o *Object) applyDecodedLocked(ctx context.Context, ch crdt.Change) (crdt.ApplyResult, error) {\n\tif err:=structuralEditorRejectGeneric(ch);err!=nil { return crdt.ApplyResult{},err }",
+        "before": "func (o *Object) applyDecodedLocked(ctx context.Context, ch crdt.Change) (crdt.ApplyResult, error) {"
+      },
+      {
+        "after": "func (o *Object) localWriteIf(ctx context.Context, ch crdt.Change, ifUnchangedSince, ifObjectUnchangedSince *uint64, requireCurrentWriter bool, localChecks ...LocalReadCheck) (WriteResult, error) {\n\tif err:=structuralEditorRejectGeneric(ch);err!=nil { return WriteResult{},err }",
+        "before": "func (o *Object) localWriteIf(ctx context.Context, ch crdt.Change, ifUnchangedSince, ifObjectUnchangedSince *uint64, requireCurrentWriter bool, localChecks ...LocalReadCheck) (WriteResult, error) {"
+      },
+      {
+        "after": "func (o *Object) localSet(ctx context.Context, ch crdt.Change, check LocalReadCheck) (WriteResult, error) {\n\tif err:=structuralEditorRejectGeneric(ch);err!=nil { return WriteResult{},err }",
+        "before": "func (o *Object) localSet(ctx context.Context, ch crdt.Change, check LocalReadCheck) (WriteResult, error) {"
+      },
+      {
+        "after": "func (o *Object) InjectedSet(ctx context.Context, ch crdt.Change) (WriteResult, error) {\n\tif err:=structuralEditorRejectGeneric(ch);err!=nil { return WriteResult{},err }",
+        "before": "func (o *Object) InjectedSet(ctx context.Context, ch crdt.Change) (WriteResult, error) {"
+      },
+      {
+        "after": "\t\tif ch.DataType == migrationintent.StructuralActivationDataset || ch.DataType == StructuralEditorEpochDataset {\n\t\t\tlimit:=migrationintent.StructuralActivationPayloadBytes\n\t\t\tif ch.DataType==StructuralEditorEpochDataset { limit=structuralEditorEpochPayloadBytes }\n\t\t\tif len(decrypted) == 0 || len(decrypted) > limit {",
+        "before": "\t\tif ch.DataType == migrationintent.StructuralActivationDataset {\n\t\t\tif len(decrypted) == 0 || len(decrypted) > migrationintent.StructuralActivationPayloadBytes {"
+      },
+      {
+        "after": "\tapply := func(item *replayItem) {\n\t\tif handled,err:=o.replayStructuralEditorLocked(ctx,tree,item,nil);handled {\n\t\t\tif err!=nil { fatalErr=structuralEditorReplayError(item.changeId,err) }\n\t\t\treturn\n\t\t}\n\t\tif handled, err := o.replayStructuralActivationRecordLocked(ctx, tree, item); handled {",
+        "before": "\tapply := func(item *replayItem) {\n\t\tif handled, err := o.replayStructuralActivationRecordLocked(ctx, tree, item); handled {"
+      },
+      {
+        "after": "\t\tif handled,err:=o.replayStructuralEditorLocked(ctx,tree,item,&decoded);handled {\n\t\t\tif err!=nil { fatalErr=structuralEditorReplayError(item.changeId,err) }\n\t\t\treturn\n\t\t}\n\t\tif decoded.Dataset==StructuralEditorEpochDataset || decoded.DataVersion==StructuralEditorEpochContract {\n\t\t\tfatalErr=structuralEditorReplayError(item.changeId,ErrStructuralEditorReplay)\n\t\t\treturn\n\t\t}\n\t\tif decoded.Dataset == migrationintent.StructuralActivationDataset {",
+        "before": "\t\tif decoded.Dataset == migrationintent.StructuralActivationDataset {"
+      },
+      {
+        "after": "\t\t\tdecodedLimit:=1<<20\n\t\t\tif ch.DataType==StructuralEditorEpochDataset { decodedLimit=structuralEditorEpochPayloadBytes }\n\t\t\tif _, err := structuralHistoryPayloadCharge(decrypted, decodedLimit); err != nil {",
+        "before": "\t\t\tif _, err := structuralHistoryPayloadCharge(decrypted, 1<<20); err != nil {"
+      }
+    ]
+  },
+  "originalObjectHookAfter": {
+    "bytes": 54010,
+    "gitBlob": "9d84aee7b096be28356b07744921778567603f1d",
+    "sha256": "2ce5888fe28640fce3b7d555860140d038c3952bbba30ef23a84368aa7a3e5d8"
+  },
+  "originalObjectHookWholeForwardAndInverse": true,
+  "parseCompileOrRuntime": false,
+  "predecessorContract": {
+    "bytes": 16547,
+    "gitBlob": "13ea66d496a80a891cef889ffa3bf9c9dc448002",
+    "sha256": "9f3feb5c8c03b6cc18751da997b78864b3245c5f4daf4ef911fb9fbbf5d7ec58"
+  },
+  "predecessorDerivation": {
+    "bytes": 18431,
+    "gitBlob": "13c479a256b9140f6f96c4f696feaf9fce9193be",
+    "sha256": "ddaf8a5f58780c37db090a5b01ba0f0c0b1af960345edbe730265acebd100f77"
+  },
+  "predecessorsPreserved": [
+    {
+      "bytes": 4016,
+      "gitBlob": "5eb2475eb0b384fce1b5cd87a4dcd9b746d62c20",
+      "key": "root_e_lifecycle_projection_batch",
+      "path": "internal/structural/editor_lifecycle_projection.go",
+      "sha256": "ade248c332b6cfb5ea8e41ecc4f37a4431f27c445f7bb347716585715e9888b9"
+    },
+    {
+      "bytes": 13079,
+      "gitBlob": "7c1011fedc4bc8583780cf80be152cd9502cc274",
+      "key": "root_e_lifecycle_native_epoch",
+      "path": "internal/object/structural_editor_epoch.go",
+      "sha256": "498a2574c322a9a05ed7330bcdc8d2637506b1d4a93e17de07aa9531086fac4d"
+    },
+    {
+      "bytes": 15007,
+      "gitBlob": "18e473048cd5dc1504bb5b937badc38b5ea2f9e0",
+      "key": "root_e_lifecycle_native_epoch_prepared",
+      "path": "internal/object/structural_editor_epoch_prepared.go",
+      "sha256": "f33dc57c9d7ad19ac284c1daeeae123eeba5918312296ae4df564aff242eecbd"
+    },
+    {
+      "bytes": 10822,
+      "gitBlob": "95f5a79d374a8f203cbd79712eed7adb34384f0d",
+      "key": "root_e_lifecycle_native_view",
+      "path": "internal/object/structural_editor_projection.go",
+      "sha256": "7ac30a359b097414b5082d717ce436dca3e1d8c29b3a90039352feb3f9a76c89"
+    },
+    {
+      "bytes": 6657,
+      "gitBlob": "a4f06f7dee6c20d7c0963eabe9527f1e92abdd0b",
+      "key": "root_e_lifecycle_native_replay",
+      "path": "internal/object/structural_editor_replay.go",
+      "sha256": "2711171b4d539d3e46418224c7fade85a9be03d849541b1c1109fe12e97194df"
+    },
+    {
+      "bytes": 54010,
+      "gitBlob": "9d84aee7b096be28356b07744921778567603f1d",
+      "key": "root_e_lifecycle_object_dispatch",
+      "path": "internal/object/object.go",
+      "sha256": "2ce5888fe28640fce3b7d555860140d038c3952bbba30ef23a84368aa7a3e5d8"
+    },
+    {
+      "bytes": 16710,
+      "gitBlob": "71e9f9f25a6802c7f99a9dcd8b44aa3e11ba4dd3",
+      "key": "root_e_lifecycle_native_epoch_tests",
+      "path": "internal/object/structural_editor_epoch_test.go",
+      "sha256": "d1d5ca9491779624df8fddfa496afece92a77d6b29235603c927c29241e410ce"
+    },
+    {
+      "bytes": 718,
+      "gitBlob": "ecfa374805deae7e45e01a59cbfc155cbce0a87f",
+      "key": "root_e_any_editor_replay_clone",
+      "path": "internal/editor/structural_legacy_replay.go",
+      "sha256": "20e6848a4eaae5e89504a18b290d4238c5a4cd4fe95333e30a080f4f97c89ad9"
+    },
+    {
+      "bytes": 2312,
+      "gitBlob": "a6610c91aea1a4b69f52f4b3dc1bfc9a3d19ce13",
+      "key": "root_e_any_editor_replay_clone_tests",
+      "path": "internal/editor/structural_legacy_replay_test.go",
+      "sha256": "652115ca6327441179e3aee490ad9b0a3e1b465a8bc0091ffbcddc62addbb981"
+    }
+  ],
+  "schema": "pinkha-v2-signed-group-native-datatype-and-fixture-source-delta-v2",
+  "scope": [
+    "One fixed native group DataType before new-group Codec allocation; strict complete header/dataset/grammar/epoch joins.",
+    "Pure v2 predecessor files remain durable; actual native fold successor adds only the explicit new header path.",
+    "Existing legacy header decoding remains unchanged; this is not a new global bound on all ordinary/foreign Codec inputs.",
+    "Original generic v1 operations and permanent tombstones retain their original methods; only reserved new contract/version routes are refused by generic APIs."
+  ],
+  "status": "SOURCE_ONLY_NOT_PARSED_COMPILED_OR_RUN"
+}

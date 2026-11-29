@@ -1,0 +1,122 @@
+{
+  "assertions": [
+    "Refresh transaction and read bodies are unchanged from48d68 and do not advance replay; the shared lifecycle-only counter helper is strengthened to the exact domain in6dda. This separate replay function explicitly advances one actual trigger.",
+    "The surviving-head fixture is deliberately injected cached DATA with future local positions, not a native-history/authority mock or actual reindex claim.",
+    "Metadata fault occurs after real transactional UpsertId; head position-race fault occurs after cell writes. Both must roll back cells/removals/head/ordinary metadata.",
+    "Current Object tree lock and real signed historical trigger are caller obligations; source-only review does not qualify those.",
+    "Cold read is actual disposable DB close/reopen; no original cohort methods are selected.",
+    "No active SDK map or native/API capability registration is changed.",
+    "All supplied/allocated progress counters in the new lifecycle APIs must be within min(2^53,Go MaxInt), inclusive; unchanged allocator gaps remain permitted.",
+    "Actual DB fixture reaches allocator seed2^53-1 -> success2^53 with full LoadMeta round-trip; next2^53+1 refuses after changed cell writes and rolls back all cells/head/meta/mirrors.",
+    "Two real DB close/reopen fixtures seed exactly representable historical2^53+2 and require refusal without normalization by both new APIs.",
+    "The two new domain parents require the declared64-bit component target; no32-bit build/run claim is made.",
+    "The signed-only MaxInt64 draft and both prior source-finding reports remain preserved, not accepted or executed."
+  ],
+  "definingSources": [
+    {
+      "bytes": 22387,
+      "gitBlob": "02e43b3049251df2f71694280baec6ade3e9026d",
+      "path": "internal/crdt/structural_projection.go",
+      "sha256": "9dfc58ecc6c31b0a2fc205ee2998684b0cb27f193f13fe00ca17729b46853e16"
+    },
+    {
+      "bytes": 15624,
+      "gitBlob": "a0ab698e8534d8c8ec39d02e68059853576ff1ac",
+      "path": "internal/crdt/structural_projection_test.go",
+      "sha256": "09f6ec3d0dfd1e02c4d0b5646a7805d6638bc43440d7e4239834ee4b38566b97"
+    },
+    {
+      "bytes": 7670,
+      "gitBlob": "9a6a11497b5ea9d71d3a3c1ffeb7b30a1644d750",
+      "path": "internal/crdt/structural_activation_replay_test.go",
+      "sha256": "4f417482954c6cb89ceee09297e8fda91dae97d7e40c9ebbafe299fe8b029051"
+    },
+    {
+      "bytes": 8457,
+      "gitBlob": "6ddaab62dd75674ea91a149c4d24382d4ff7025c",
+      "path": "internal/crdt/structural_editor_projection.go",
+      "sha256": "aa8d2037b2a2131978416440e950f38dafd50c806c8a81f98b47a3c3cb49bd37"
+    },
+    {
+      "bytes": 9365,
+      "gitBlob": "d9acface85278d1dae464f18bf813944f852354c",
+      "path": "internal/crdt/structural_editor_projection_test.go",
+      "sha256": "1a598e8f38951302ba4aed186e0eaccf4951dbe53fbe948ef575585e263983c5"
+    },
+    {
+      "bytes": 3335,
+      "gitBlob": "3a8b567592c31355fe447a913b86596c3568f802",
+      "sha256": "b1d59e38b4ea3deafd45b3d20707d07f520edba940d88a42616f4c834726f5fd"
+    }
+  ],
+  "originalDerivation": {
+    "bytes": 7685,
+    "gitBlob": "998d7c95a8f55650f897c9575dfc0663329a72ee",
+    "sha256": "af7d36ee754423dfbfca8773e04b0356ee5af596b39bc07fe364bfb776a48e93"
+  },
+  "production": {
+    "bytes": 7339,
+    "gitBlob": "d3ba96a020d682f93c8910a8b42164db57dc6a0e",
+    "path": "internal/crdt/structural_editor_projection_replay.go",
+    "sha256": "5f8a68d292ab19ea930a7e5820ac235eebb465dc82e37e04d08f82cf61f57bf0"
+  },
+  "proof": {
+    "bytes": 12440,
+    "gitBlob": "14659699f9f3d9486fb5a89831b14beaa2e37eff",
+    "sha256": "2ddc0374dfd9aeec870e52d1439e58b856184ea893b6277056508fe064b8f1bc"
+  },
+  "schema": "pinkha-editor-lifecycle-replay-transaction-contract-v2-exact-counter",
+  "selection": {
+    "allMandatory": true,
+    "allNOT_RUN": true,
+    "childCount": 8,
+    "children": [
+      {
+        "names": [
+          "metadata-after-write",
+          "position-moved-after-cells"
+        ],
+        "parent": "TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata"
+      },
+      {
+        "names": [
+          "stale-position",
+          "unknown-trigger",
+          "bad-parent",
+          "ambient-write"
+        ],
+        "parent": "TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger"
+      },
+      {
+        "names": [
+          "add-seq",
+          "apply-seq"
+        ],
+        "parent": "TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain"
+      }
+    ],
+    "oldMethodsSelected": [],
+    "parentCount": 5,
+    "parents": [
+      "TestEditorReplayProjectionCannotAdoptReadAheadCachePosition",
+      "TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata",
+      "TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger",
+      "TestEditorReplayProjectionExactFloat64MetadataBoundary",
+      "TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain"
+    ],
+    "totalFutureEvents": 13
+  },
+  "sharedRefresh": {
+    "bytes": 8457,
+    "gitBlob": "6ddaab62dd75674ea91a149c4d24382d4ff7025c",
+    "path": "internal/crdt/structural_editor_projection.go",
+    "sha256": "aa8d2037b2a2131978416440e950f38dafd50c806c8a81f98b47a3c3cb49bd37"
+  },
+  "status": "SOURCE_ONLY_NOT_PARSED_COMPILED_OR_RUN",
+  "tests": {
+    "bytes": 12929,
+    "gitBlob": "b17e10a8e9658526246ebc5157af65c89c512e3c",
+    "path": "internal/crdt/structural_editor_projection_replay_test.go",
+    "sha256": "e9f174ad040ad7ca79254eec7764cc2c56357347e847b2c417087ed658a8eeff"
+  }
+}

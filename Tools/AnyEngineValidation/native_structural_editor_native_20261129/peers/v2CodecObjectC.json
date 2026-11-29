@@ -1,0 +1,415 @@
+{
+  "schema": "pinkha-c-independent-editor-lifecycle-v2-codec-object-fixture-peer-v1",
+  "status": "SOURCE_CLEAR_SCOPED_NOT_PARSED_COMPILED_OR_RUN",
+  "reviewer": "C /root/migration",
+  "owner": "E /root/cutover",
+  "date": "2026-11-29",
+  "scope": {
+    "wholeNewBodies": "Read the complete 270-line versioned codec, 104-line private Object agreement/entry and 356-line test file. Read the complete source contract and derivation metadata. These are detached source additions; no production source was edited by the reviewer.",
+    "codec": "Distinct v2 version/event/birth grammar, exact native payload record shape, closed canonical JSON decode, immutable group/row grammar, absent/active/retired transition syntax and unchanged native envelope/data bounds.",
+    "object": "Private materialization/binding agreement and explicit versioned fold call. Active fragments, retired absence, ordinary permanent-delete distinction and refusal-before-result boundaries.",
+    "fixtures": "All eight actual parent declarations and ten child cases, inherited constructor/record/guard helpers, current decoder and intended typed refusal ordering. Native physical-ID restoration is joined to original ResolveRecordIds, not a guessed stable physical ID.",
+    "notThisPeer": "N independently owns full fold ordering/transition/receipt/inverse/budget review. This peer reads the fold interfaces and paths needed to trace the actual fixtures but does not replace N's complete fold proof. Native authentication, old-binary compatibility, current Object authority, projection publication, parser/compiler and execution remain outside scope."
+  },
+  "targets": {
+    "codec": {
+      "bytes": 11639,
+      "gitBlob": "f4ab595b6fc0a220ebce56d836fa341f027bf048",
+      "path": "internal/structural/editor_lifecycle.go",
+      "sha256": "8e16378c647ccacd5d6114f07f732d3c49f1ae0a2f709f4790567d291a812c7a"
+    },
+    "object": {
+      "bytes": 4883,
+      "gitBlob": "6f6763f19f7cf822aaa91820d1d30cf89c8a5346",
+      "path": "internal/object/structural_editor_lifecycle.go",
+      "sha256": "0fc765460b98e2fb91547c77c91088e7e6a333d315aa0ab4eec3747d636d0340"
+    },
+    "tests": {
+      "bytes": 23560,
+      "gitBlob": "80491b17b61a2f06c68cdea2281b0d808f2abe70",
+      "path": "internal/object/structural_editor_lifecycle_test.go",
+      "sha256": "7e59490fa28a5ca8d4b009c6bb0f212ba756f78ea14d39b72542da3799e3ad31"
+    },
+    "contract": {
+      "gitBlob": "c4c2d272ac742b3320c935b3881077fa2280c4d2",
+      "bytes": 12960,
+      "sha256": "532810206a21f9680823ef5a86eb698e04bd9f2637ec7a498353f1da1429c2d3"
+    },
+    "derivation": {
+      "bytes": 15309,
+      "gitBlob": "2a8d4a7019666014dc97b1a77f1398a17a4630b4",
+      "sha256": "22bfd12605bedc452af99ce8ff5fc9a56258e6e68ed5d5fd6faadc69340d744a"
+    }
+  },
+  "wholeBodyIdentityChecks": "Every fetched body listed here was verified for whole UTF-8 byte length, SHA256 and Git blob SHA before use. Exact byte splices were performed in V8 on strings only; no Go or Python source was parsed, imported, built or executed.",
+  "definingInputs": {
+    "unchanged": [
+      {
+        "bytes": 8796,
+        "gitBlob": "3870b86e2a26699b715f3bc0b4c997ea3b41d700",
+        "path": "internal/structural/types.go",
+        "sha256": "43fd61f1f36a72cb972281b12c95984a05b9f10b80518ce56c8213dc071d87a5"
+      },
+      {
+        "bytes": 10394,
+        "gitBlob": "6fc4c20d7c3259b619d70b4a5e03161568598840",
+        "path": "internal/structural/decode.go",
+        "sha256": "dd44e020be71dead2243b882cb9d153329e8db0cf38633f05ba7878fda9fab82"
+      },
+      {
+        "bytes": 22640,
+        "gitBlob": "19b21519d203754df4bf202485db6f7f3fb39819",
+        "path": "internal/structural/reduce.go",
+        "sha256": "57d0d3c94aa95941f2bb7db53e04f5b85f408f4813c6a1e4c10b6db468302851"
+      },
+      {
+        "bytes": 11997,
+        "gitBlob": "bc0a859bca9c2d87e554771bc82327aba1cb0a43",
+        "path": "internal/structural/native_window.go",
+        "sha256": "049b4e270499fc3bda80d257bf8c515f1a40fe2916b4b35276fc26bd31fb20c6"
+      },
+      {
+        "bytes": 8586,
+        "gitBlob": "8bcada3f99759a8163e2e06ec0c53e2ad3a319e6",
+        "path": "internal/structural/native_checked.go",
+        "sha256": "cef8abb3cb557616602bc87a12348af3fd723e68bba8ed24d8022606af04ea0e"
+      },
+      {
+        "bytes": 5333,
+        "gitBlob": "56579c857bdda18db945a8046151ffc83e949aaa",
+        "path": "internal/object/structural_editor_checked.go",
+        "sha256": "b55905113e0464fbb9aafd60809a07c6f2f135df4bbf1a85307abc2caf1892a3"
+      },
+      {
+        "bytes": 11371,
+        "gitBlob": "fc53f3d691ff7d75a1f5fceaa2824f5d3d33dd48",
+        "path": "internal/object/structural_editor_seed.go",
+        "sha256": "aea242289fe20416d7f537972ddbbec6c73b7f4088f20cba5fa21380d38d9c1e"
+      },
+      {
+        "bytes": 12458,
+        "gitBlob": "080f03ca6950732dc9c0de08459fccace847257e",
+        "path": "internal/object/structural_editor_materialize.go",
+        "sha256": "deb2c8cbaf549fb541e4e8399305b11ad3bfd7f9dbab7ae58fccc6c7bf10123c"
+      }
+    ],
+    "fixtureFiles": [
+      {
+        "bytes": 12752,
+        "gitBlob": "dd6dc7f95db54276d3d936a19cf7026cebb81c61",
+        "path": "internal/object/structural_editor_seed_test.go",
+        "sha256": "b74b0113bea10bc5a30248f98bf118e4c6258c28a0db3525d3d80eeebf7d282e"
+      },
+      {
+        "bytes": 12454,
+        "gitBlob": "b61973408721913fa4ec7a01ef4643baca3327d0",
+        "path": "internal/object/structural_editor_materialize_test.go",
+        "sha256": "3293b819ba877cbab5b3c95440e1389ff5803bbaaba2b4e7a7c43fcd907e1faf"
+      },
+      {
+        "bytes": 16272,
+        "gitBlob": "8ee0b31e6b03c731fcd1ebaa1e7ebfbb8e191f5e",
+        "path": "internal/object/structural_editor_checked_test.go",
+        "sha256": "d7e155dfd9dc9a029b3987bfeac6bb4c0caefdb9015c7dde5c82e5619fd02e42"
+      },
+      {
+        "bytes": 17240,
+        "gitBlob": "8c37b11d831534308ad8688b1045595e3de8c84a",
+        "path": "internal/object/structural_activation_prefix_test.go",
+        "sha256": "60534692e227739e1c2cc752fe739426d9fd01c7194d8f68926790cdf1bee448"
+      }
+    ],
+    "nativePayloadCodec": {
+      "path": "internal/object/wire.go",
+      "key": "wire",
+      "gitBlob": "d3281d02887ca9951af7cc8ffb32a739f57f717b",
+      "bytes": 6228,
+      "sha256": "0291cb807c76a559de0262bbd0e2b88db7689e30286acef9a289f6d8f2c9ae84",
+      "readScope": "Complete 211-line body read. NewCodec returns a fresh Codec. Encode immediately marshals copied dataset/version/traces/record/operation structure with MarshalCompressed. Cross-arena payload pointers are consumed during that call. It does not encode ChangeID/SpaceID/ObjectID/VersionID/AddSeq or confer native authority."
+    },
+    "recordIdentity": {
+      "path": "internal/crdt/controller.go",
+      "key": "controller",
+      "gitBlob": "ddc16a87d06fde66d68cc48399a25ce48656b9be",
+      "bytes": 78938,
+      "sha256": "db36be69bbeb90e1aabf3ba54df9367aa35d15d0fa24493aa303a98847037363",
+      "readScope": "Whole source hash joined; defining ResolveRecordIds/resolveRecordIds lines 1623-1663 read. Empty IDs require Upsert and a ChangeId; IDs use original DeriveRecordId and ordered :index suffix. Tests call this real public function for both Undo births."
+    },
+    "currentFold": {
+      "bytes": 19019,
+      "gitBlob": "df4835dcc24be5861792b4876e8113a24aa7b525",
+      "path": "internal/structural/editor_lifecycle_fold.go",
+      "sha256": "0d512a188ee7d810199579e217c98e915c9e94271050472f822e15f6b6b81168"
+    }
+  },
+  "independentInverse": {
+    "functionUnit": "Complete function bytes from the func declaration through its closing-brace LF; no whitespace normalization.",
+    "checks": [
+      {
+        "role": "codec",
+        "name": "EncodeEditorLifecycleRecords",
+        "originalBytes": 921,
+        "currentBytes": 981,
+        "rules": 4,
+        "occurrences": 4,
+        "forward": true,
+        "inverse": true
+      },
+      {
+        "role": "codec",
+        "name": "decodeEditorLifecycle",
+        "originalBytes": 4250,
+        "currentBytes": 4325,
+        "rules": 5,
+        "occurrences": 5,
+        "forward": true,
+        "inverse": true
+      },
+      {
+        "role": "codec",
+        "name": "validateEditorLifecycleGroup",
+        "originalBytes": 3937,
+        "currentBytes": 4452,
+        "rules": 2,
+        "occurrences": 2,
+        "forward": true,
+        "inverse": true
+      },
+      {
+        "role": "object",
+        "name": "structuralEditorLifecycleBindingAgreement",
+        "originalBytes": 2065,
+        "currentBytes": 2047,
+        "rules": 2,
+        "occurrences": 2,
+        "forward": true,
+        "inverse": true
+      },
+      {
+        "role": "object",
+        "name": "structuralProjectNativeEditorLifecycleData",
+        "originalBytes": 1334,
+        "currentBytes": 1458,
+        "rules": 5,
+        "occurrences": 6,
+        "forward": true,
+        "inverse": true
+      }
+    ],
+    "totals": {
+      "functions": 5,
+      "rules": 18,
+      "occurrences": 19
+    },
+    "results": "Every declared original/current function size and SHA was independently checked. Each forward splice exactly reconstructs the current function; each reverse splice restores the complete original. Codec rules total 11/11; Object rules total 7/8. The rest of each new file's declarations/imports/comments were read directly.",
+    "v1Status": "Original Group/Move structures, v1 version/field names and original files remain unchanged. This proves this candidate's literal derivation, not adoption into a current native graph."
+  },
+  "codecFindings": [
+    {
+      "id": "VERSIONED_RECORD_GRAMMAR",
+      "result": "CLEAR",
+      "evidence": "EditorLifecycleDataVersion is pinkha-structural-editor-v2; payload field names are structuralEditorEventV2 and structuralEditorBirthV2. Encode uses the original Group and Move types and real crdt.RecordChange values. Each immutable record has empty ID, Upsert true and one OpSet at its exact one-component field. Decoder requires exactly 1+len(Births) records and byte-equal repeated birth JSON.",
+      "limits": "This distinct string and field grammar does not register a dataset, sign an activation, negotiate old writers or enable a native capability."
+    },
+    {
+      "id": "CLOSED_CANONICAL_BODY",
+      "result": "CLEAR",
+      "evidence": "The unchanged nativeString helper requires the exact record/operation/string shape and clones the bounded body. Decoder rejects unknown JSON fields, requires EOF after the first value, re-marshals Group and requires whole-byte equality. This retains duplicate/alternate-encoding rejection. Group and birth sizes, parent/record/trace counts and conservative pre-marshalling content charge are unchanged.",
+      "coverage": "The new four grammar children deliberately bypass the public encoder for their decoder assertions; they still use actual nativeString and JSON/Group decoding. They do not call the general original Codec.Decode on serialized binary or exercise a signed-envelope capture."
+    },
+    {
+      "id": "EXPLICIT_LIFECYCLE_SYNTAX",
+      "result": "CLEAR",
+      "evidence": "Before and After cannot both be empty. BeforeWriter empty requires Before empty, After nonempty and Kind Structural; actual table absence is a subsequent fold predicate. Nonempty BeforeWriter must be a valid ID. Empty Before with a retained writer is allowed only for Undo/Redo. Undo/Redo still require valid InverseOf; exact receipt equivalence is enforced later by the fold.",
+      "notClaimed": "Syntactically valid detached Group data is not an applied receipt or authorized change. Encoder does not decide current binding absence or receipt ownership."
+    },
+    {
+      "id": "UNCHANGED_ROW_AND_SCOPE_REFUSALS",
+      "result": "CLEAR",
+      "evidence": "Exact markerBelongs spelling/scope and duplicate-marker checks remain. Complete original guard, writes, consumes, births and target-selector grammar is unchanged outside the one declared lifecycle block. Same-row Write+Consume still rejects in the codec; consuming a row still requires a whole guard. Current IDs remain real ResolveRecordIds output, and no local VersionId/AddSeq is introduced as replicated order.",
+      "versionBoundary": "A foreign DataVersion is handled by the inherited legacy branch: non-delete writes are unsupported and ordinary permanent deletes retain their existing semantics. This is source behavior of the pure component, not proof that an old deployed binary enforces an activation barrier."
+    }
+  ],
+  "objectFindings": [
+    {
+      "id": "RETIRED_CONTENT_AGREEMENT",
+      "result": "CLEAR",
+      "evidence": "Object agreement differs from v1 only by its name and allowing zero Targets in a versioned binding. It retains required data-only materialization flags, row uniqueness, target presence/uniqueness, exact active target order and complete observed-marker consumption. A zero-target binding agrees only when no fragment remains. An inactive ordinary structural row is refused unless an explicit Move removed it; the distinct ordinary permanent-delete exception is unchanged.",
+      "callPrecondition": "The private validator receives complete table rows produced by the versioned fold, whose checkpoint/group admission validates marker identity and writer provenance. The agreement helper does not itself authorize a caller-provided table."
+    },
+    {
+      "id": "COMPLETE_TENTATIVE_VIEW",
+      "result": "CLEAR",
+      "evidence": "The private entry validates the exact owned seed/flags/limits, passes an explicit EditorLifecycleCheckpoint version, clears its final pointer at every validation, and materializes then checks binding agreement as one callback. A failed final fold state returns ErrStructuralEditorViewUnavailable with data-only fold retention. Successful results always keep requiresCurrentNativeAdmission and requiresWholeGroupAndNativeAdmission true.",
+      "notClaimed": "No current Object lock, signed manifest selection, Controller transaction, native-reader receipt, route or activation is installed by these new files."
+    }
+  ],
+  "fixtureConstruction": {
+    "base": "structuralLifecycleFixture delegates to the exact inherited structuralEditorFixtureBuild. The helper constructs real isolated any-store DB and original Controller with a detached stateless DefaultHandler clone, dynamic editor schema, actual ordinary CRDT row replay and real canonical seed normalization. It supplies nonempty positions a/b, canonical in-scope marker spelling, known type/text/nav and preserved future style/binary/NUL data. The actual constructor reaches the versioned planner with valid rows.",
+    "lifetime": "The inherited activationPrefixFixtureObject registers Controller CloseOwnedCollections and DB.Close cleanup immediately after successful setup; partial Controller construction closes the DB. This peer does not execute those operations.",
+    "payload": "structuralLifecycleNode encodes real Group records; unchecked malformed fixtures directly marshal their Group into the exact v2 event string, explicitly disallow births, and still go through the actual current decoder. It builds a complete parent chain, dataset, detached creator/ACL labels and a nonempty peer-local VersionId, then uses original NewCodec.Encode to compute payload bytes/hash. Envelope raw hashes are hashes of explicit detached labels, not signature proof.",
+    "permanentDelete": "structuralCheckedDeleteNode is the exact inherited ordinary editor_blocks-v1 OpDelete helper. The new test updates both Node.Parents and Editor.PrevIds and re-encodes its payload digest after changing ancestry; no stale parent join masks the intended permanent-delete refusal.",
+    "fieldGuards": "structuralMaterializeGuard clones every current field and sorts names; field names/values come from actual structuralSeedCellName and CanonicalStructuralSeedValue. The unrelated-style test guards the entire actual current row and mutates an existing real style/future leaf.",
+    "originalIDs": "Both fresh-ID assertions call the original ResolveRecordIds on the actual new inverse Change, require two native records, reject the old physical row and previous restored ID, and compare binding targets to the actual new second-record ID.",
+    "authority": "Authors, ACLs, raw envelopes and the private activation label are explicitly synthetic. No signature/current ACL/writer/native append/public capture/lease or production editor handler is established by these fixtures."
+  },
+  "selectedControls": [
+    {
+      "name": "TestStructuralEditorLifecycleCaptureRetireAndExactInverse",
+      "sourceTrace": "Unmarked original row -> explicit capture -> exact capture Undo -> retained zero-target writer/identity -> exact Redo -> explicit retirement -> syntactically valid absent-style recapture of the same retired marker -> Precondition conflict with unchanged row/binding -> exact retirement inverse succeeds through that rejected event's ancestry.",
+      "assertedOutcome": "Applied capture/redo/retire/restore; ordinary recapture Conflict/Precondition. Undo preserves marker spelling and original text; retirement retains its causal writer rather than erasing table identity."
+    },
+    {
+      "name": "TestStructuralEditorLifecycleUndoUsesFreshNativePhysicalIDs",
+      "sourceTrace": "Marked seed row is wholly guarded, consumed and explicitly retired. Each inverse creates a native Birth with RestoreOf and actual second-record ID. Redo consumes the first restored row, next Undo derives a distinct physical ID, and reusing the first old inverse is rejected by the receipt chain.",
+      "assertedOutcome": "Fresh OriginID remains row; marker points at actual fresh ID. Repeated inverse produces Conflict/InvalidInverse, not duplicate restoration."
+    },
+    {
+      "name": "TestStructuralEditorLifecycleDecoderKeepsClosedGrammarAndRowGuards",
+      "sourceTrace": "The same otherwise-valid retire fixture is independently mutated into ordinary reactivation, a foreign marker, a Before/After empty transition and same-row Write+Consume. Public encoder rejects each with ErrInvalidGroup. The unchecked native record bypasses that encoder and reaches the same typed decoder refusal; no birth omission or upstream constructor failure is used as a substitute.",
+      "children": [
+        "ordinary-reactivation",
+        "foreign-marker",
+        "empty-transition",
+        "write-and-consume"
+      ]
+    },
+    {
+      "name": "TestStructuralEditorLifecycleConcurrentCapturesChooseOneWholeIdentity",
+      "sourceTrace": "Two different valid plain rows with distinct document positions capture the same marker concurrently. Distinct IDs a-/z- and one common activation parent are supplied in both delivery orders with the same two-head frontier. Exact current rows/bindings/outcomes must match, left capture applies and right capture conflicts, with the losing original right row byte/field state preserved.",
+      "assertedOutcome": "One whole capture identity and no text effect from the losing group."
+    },
+    {
+      "name": "TestStructuralEditorLifecycleRequiresMatchingSemanticEffects",
+      "sourceTrace": "Retire-visible-marker uses a marked row and no text write; create-without-text uses an unmarked row and only a new binding; both reach complete semantic agreement rejection. Consume-without-transition keeps a live binding and reaches the earlier consumed-target precondition. Exact row and full normalized binding vectors must remain unchanged.",
+      "children": [
+        "retire-visible-marker",
+        "create-without-text",
+        "consume-without-transition"
+      ],
+      "typedOutcomes": [
+        "Conflict/SemanticProjection",
+        "Conflict/SemanticProjection",
+        "Conflict/Precondition"
+      ]
+    },
+    {
+      "name": "TestStructuralEditorLifecyclePreservesPermanentAndCapacityBarriers",
+      "sourceTrace": "Ordinary permanent delete is inserted between a real applied consume/retire and its exact restoration; the restoration reaches Conflict/Permanent and cannot restore a block. A second marker ending in the valid alternate UUID hex digit 6 is introduced after retaining one retired marker under Bindings=1; the new operation reaches ErrLimit. A wrapper with the old v1 checkpoint Version directly reaches ErrInvalidCheckpoint.",
+      "children": [
+        "permanent-delete-refuses-restore",
+        "retired-identities-count-toward-limit",
+        "checkpoint-version"
+      ]
+    },
+    {
+      "name": "TestStructuralEditorLifecycleEnvelopeVersionDoesNotUpgradeOldProtocol",
+      "sourceTrace": "Actual v2 capture data reaches the unchanged v1 pure reducer and produces Unsupported with no binding. Then only the dataVersion is relabeled as v1 and its payload digest is refreshed; the new v2 fold still produces Unsupported and retains original text/no binding.",
+      "notClaimed": "This checks source version discrimination only; no old-runtime projection/write compatibility, rollout or native feature gate is qualified."
+    },
+    {
+      "name": "TestStructuralEditorLifecycleInverseNeverRestoresUnrelatedNewerFields",
+      "sourceTrace": "A real capture is followed by a v2 ordinary Edit of the existing style/future leaf. The original capture inverse contains the earlier complete-row guard; after the newer writer it reaches Conflict/Precondition, preserving the new bytes/writer and active binding.",
+      "assertedOutcome": "No restoration of unrelated newer content and no stale implicit retirement."
+    }
+  ],
+  "selection": {
+    "parents": [
+      "TestStructuralEditorLifecycleCaptureRetireAndExactInverse",
+      "TestStructuralEditorLifecycleUndoUsesFreshNativePhysicalIDs",
+      "TestStructuralEditorLifecycleDecoderKeepsClosedGrammarAndRowGuards",
+      "TestStructuralEditorLifecycleConcurrentCapturesChooseOneWholeIdentity",
+      "TestStructuralEditorLifecycleRequiresMatchingSemanticEffects",
+      "TestStructuralEditorLifecyclePreservesPermanentAndCapacityBarriers",
+      "TestStructuralEditorLifecycleEnvelopeVersionDoesNotUpgradeOldProtocol",
+      "TestStructuralEditorLifecycleInverseNeverRestoresUnrelatedNewerFields"
+    ],
+    "children": [
+      {
+        "parent": "TestStructuralEditorLifecycleDecoderKeepsClosedGrammarAndRowGuards",
+        "names": [
+          "ordinary-reactivation",
+          "foreign-marker",
+          "empty-transition",
+          "write-and-consume"
+        ]
+      },
+      {
+        "parent": "TestStructuralEditorLifecycleRequiresMatchingSemanticEffects",
+        "names": [
+          "retire-visible-marker",
+          "create-without-text",
+          "consume-without-transition"
+        ]
+      },
+      {
+        "parent": "TestStructuralEditorLifecyclePreservesPermanentAndCapacityBarriers",
+        "names": [
+          "permanent-delete-refuses-restore",
+          "retired-identities-count-toward-limit",
+          "checkpoint-version"
+        ]
+      }
+    ],
+    "counts": {
+      "parents": 8,
+      "children": 10
+    },
+    "forbidden": {
+      "parallel": false,
+      "skip": false,
+      "testMain": false,
+      "init": false
+    }
+  },
+  "preservedTestDraft": {
+    "original": {
+      "bytes": 23523,
+      "gitBlob": "c947af88417dfa13a2794cb547ae6e33202d956a",
+      "path": "internal/object/structural_editor_lifecycle_test.go",
+      "sha256": "9a8fe449d9d6bc8b3b3690110455eb694cb514540401429313c14414a26682a0"
+    },
+    "current": {
+      "bytes": 23560,
+      "gitBlob": "80491b17b61a2f06c68cdea2281b0d808f2abe70",
+      "path": "internal/object/structural_editor_lifecycle_test.go",
+      "sha256": "7e59490fa28a5ca8d4b009c6bb0f212ba756f78ea14d39b72542da3799e3ad31"
+    },
+    "exactCorrection": {
+      "after": "!reflect.DeepEqual(got.fold.Checked.Projection.Bindings,append([]structural.Binding(nil),base.Bindings...))",
+      "before": "!reflect.DeepEqual(got.fold.Checked.Projection.Bindings,base.Bindings)",
+      "count": 1,
+      "scope": "Test-only equality normalizes the two zero-length slice representations; every element remains compared exactly. Actual seeded no-marker bindings are nonnil empty, while the fold emits nil when no bindings exist. No runtime failure or production change."
+    },
+    "independentlyForwardAndInverse": true,
+    "interpretation": "One test equality normalizes only nil versus empty zero-length slice representation. Complete element identity remains compared. It was a source correction before any execution and is not a runtime failure."
+  },
+  "inheritedEvidence": {
+    "seedCellPeer": {
+      "gitBlob": "0483de33b62b3d392a7e1ac19c17f2e251998dac",
+      "bytes": 17040,
+      "sha256": "f6f4521cdf96aadf8d23cf0d24c226f4c53971df19d4b4943be1de1fa1187c4a"
+    },
+    "semanticSeedPeer": {
+      "gitBlob": "4e21a1817aa1bf9ea3b305db1a2457e48f77c96e",
+      "bytes": 21656,
+      "sha256": "e5218917028b2e2ad95089a16257b7dc9b5eeb9bd895691e74eb58cb9d3e5f9e"
+    },
+    "materializerPeer": {
+      "gitBlob": "851e8b2c2d191a96e333a7c88150d707af7b9e56",
+      "bytes": 22522,
+      "sha256": "6bdd709f4b658da641393626a1a3012e1082ef16aa4e544abc51acf7a3d74778"
+    },
+    "scope": "Prior exact constructor and materializer source reviews are retained, not new execution credit. This review re-read the relevant helper definitions and current whole new bodies; it does not repeat unrelated old tests."
+  },
+  "findings": [],
+  "remainingQualification": [
+    "All eight parents and ten children remain NOT_RUN. No syntax parse, Go typecheck, build, import or runtime execution occurred.",
+    "The selected new cases do not independently add every malformed JSON/unknown-key/birth-byte/control case; inherited unchanged decoder code was independently byte-joined, not granted fresh runtime credit.",
+    "Whole v2 native source graph/dependency admission, signed activation version selection, verified current history/seed/frontier and atomic projection plus binding publication remain required.",
+    "Native current-reader/owner/ACL guarantees, replica delivery, old-runtime exclusion and W2 live editor/keyboard behavior are not supplied by this isolated data path.",
+    "Retired identities and consumed rows remain finite history; no compaction or long-lived incremental performance behavior is established.",
+    "Root/N/E runtime and integration ownership remain unchanged; no account, map, service, cache, source-host or current product was touched."
+  ],
+  "conclusion": "CLEAR within codec, private Object agreement and actual fixture/API/refusal scope. No production or test edit was requested. This source peer supplies no runtime, native-authority or activation acceptance."
+}

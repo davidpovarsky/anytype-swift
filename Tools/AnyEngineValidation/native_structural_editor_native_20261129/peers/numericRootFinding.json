@@ -1,0 +1,186 @@
+{
+  "schema": "pinkha-root-advancing-editor-transaction-initial-peer-finding-v1",
+  "status": "CORRECTION_REQUIRED_BEFORE_ACCEPTANCE",
+  "production": {
+    "gitBlob": "fdd8c83219ec1bd9e3be56cb8612fe7474f88369",
+    "bytes": 7288,
+    "sha256": "81a07dd5de84e2b22582553ddcf53a4a5c1b91d5370e07424823646e9efea7d8"
+  },
+  "tests": {
+    "gitBlob": "795cf9a7023a57af28fa917a4ab90a111bfc41e4",
+    "bytes": 7336,
+    "sha256": "75fc55003b2a615220d0fde20a189516ba298c1e622f3c8a0fc6b0a28021c9a9"
+  },
+  "inverse": {
+    "completeDonorFoundExactlyOnce": true,
+    "reverse": [
+      {
+        "edit": 10,
+        "occurrences": 1
+      },
+      {
+        "edit": 9,
+        "occurrences": 1
+      },
+      {
+        "edit": 8,
+        "occurrences": 1
+      },
+      {
+        "edit": 7,
+        "occurrences": 1
+      },
+      {
+        "edit": 6,
+        "occurrences": 1
+      },
+      {
+        "edit": 5,
+        "occurrences": 1
+      },
+      {
+        "edit": 4,
+        "occurrences": 1
+      },
+      {
+        "edit": 3,
+        "occurrences": 1
+      },
+      {
+        "edit": 2,
+        "occurrences": 1
+      },
+      {
+        "edit": 1,
+        "occurrences": 1
+      }
+    ],
+    "forward": [
+      {
+        "edit": 1,
+        "occurrences": 1
+      },
+      {
+        "edit": 2,
+        "occurrences": 1
+      },
+      {
+        "edit": 3,
+        "occurrences": 1
+      },
+      {
+        "edit": 4,
+        "occurrences": 1
+      },
+      {
+        "edit": 5,
+        "occurrences": 1
+      },
+      {
+        "edit": 6,
+        "occurrences": 1
+      },
+      {
+        "edit": 7,
+        "occurrences": 1
+      },
+      {
+        "edit": 8,
+        "occurrences": 1
+      },
+      {
+        "edit": 9,
+        "occurrences": 1
+      },
+      {
+        "edit": 10,
+        "occurrences": 1
+      }
+    ],
+    "originalFunction": {
+      "bytes": 6534,
+      "sha256": "0fcd2acbbfbb92214cb4e7b5abf03703da9bd2b5378065ffe0c66191ce48487d"
+    },
+    "successorFunction": {
+      "bytes": 6248,
+      "sha256": "ef01ed148cc339d74737c3a245e2b7b97dd283c7ac0952da12af79ceef973e00"
+    },
+    "wholeSuccessorRebuilt": true,
+    "noGoParseOrExecution": true
+  },
+  "reviewed": "Whole new production/tests/contract/inverse; exact called projection preparation/readback, fixture construction, faults, allocator and original metadata persistence. This is not a complete re-review of unrelated inherited test methods.",
+  "finding": {
+    "id": "exact-native-progress-number-domain",
+    "initial": "Returned uint64 allocator seq had only lower-bound check; supplied position/trigger were limited to MaxInt64 but not to exact persistence precision.",
+    "originalAllocator": {
+      "gitBlob": "3a8b567592c31355fe447a913b86596c3568f802",
+      "bytes": 3335,
+      "sha256": "b1d59e38b4ea3deafd45b3d20707d07f520edba940d88a42616f4c834726f5fd",
+      "behavior": "Next increments uint64 last under mutex; gaps after rollback are explicitly valid."
+    },
+    "originalMetadata": {
+      "gitBlob": "321fa4ef796759197d03988ec4adac9e9a361613",
+      "bytes": 22971,
+      "sha256": "edc5288b18925437cf20ee9b2e7d074451ece4eade012f1becf47c4955bc8d3f",
+      "behavior": "persistMeta casts both counters to int, then stores NewNumberInt; LoadMeta obtains GetInt and converts to uint64."
+    },
+    "sourceCodecFinding": {
+      "gitBlob": "41ff330d3e8cced49b5c2ae4144d00acbdadbad9",
+      "bytes": 5599,
+      "sha256": "09556b37ff0fe150a3a793ae015330f981b4cc3e5c7df1a2e83a11c6b84b093f"
+    },
+    "primarySources": [
+      {
+        "name": "arena.go",
+        "gitBlob": "8a94b236450638adc96d6592c19c1c4f22f2b47d",
+        "bytes": 5167,
+        "sha256": "9deaa796978eb6ec133101e1b03ff4fba8528367afa0ed944c5e8b8a02fab6a0",
+        "repository": "anyproto/any-store",
+        "path": "anyenc/arena.go",
+        "commit": "ae3a6a7ffb6b8ffe036f1f5ae0ab1079ac20c3b3",
+        "evidenceRepository": "davidpovarsky/anytype-swift"
+      },
+      {
+        "name": "value.go",
+        "gitBlob": "ff15d277f4667577516fc00eec140d3c5f39227f",
+        "bytes": 15213,
+        "sha256": "2ead392d20ad1c2260795d37121100f1fc9876c872efc84c058393b8b0939922",
+        "repository": "anyproto/any-store",
+        "path": "anyenc/value.go",
+        "commit": "ae3a6a7ffb6b8ffe036f1f5ae0ab1079ac20c3b3",
+        "evidenceRepository": "davidpovarsky/anytype-swift"
+      },
+      {
+        "name": "number.go",
+        "gitBlob": "1e07606eee4f1789639bd7284d5915b92348b76b",
+        "bytes": 1550,
+        "sha256": "72fb553408cc54d3737223c9e5ee202c6dc3bf99a60ca7b819f0212c09f5d7db",
+        "repository": "anyproto/any-store",
+        "path": "anyenc/number.go",
+        "commit": "ae3a6a7ffb6b8ffe036f1f5ae0ab1079ac20c3b3",
+        "evidenceRepository": "davidpovarsky/anytype-swift"
+      },
+      {
+        "name": "parser.go",
+        "gitBlob": "70f349231824e25ca49b7899ab326e54de032aee",
+        "bytes": 16096,
+        "sha256": "573d198546f0c2f28058e6d872e23dee11b6dd054192ca8375287f0376f26680",
+        "repository": "anyproto/any-store",
+        "path": "anyenc/parser.go",
+        "commit": "ae3a6a7ffb6b8ffe036f1f5ae0ab1079ac20c3b3",
+        "evidenceRepository": "davidpovarsky/anytype-swift"
+      }
+    ],
+    "exactDomain": "min(uint64(1)<<53,uint64(^uint(0)>>1)), inclusive",
+    "unsafeExample": "On64-bit Go, allocator seeded at2^53 returns2^53+1, which cannot survive uint64→int→float64→int→uint64 exactly.",
+    "requiredFix": "New lifecycle-only supplied AddSeq/ApplySeq, replay-trigger AddSeq and allocated ApplySeq must remain in the declared exact persistence domain; guard before persistent/mirror updates. Preserve original allocator/global/v1 routes.",
+    "meaningfulFixture": "Use actual Controller/DB and original allocator: admit exact boundary, reject next advancement, and assert complete private cells/head, original metadata and in-memory mirrors are unchanged after refusal. All tests remain unrun."
+  },
+  "sourceOnly": true,
+  "hostCallsForPeer": 0,
+  "goParses": 0,
+  "testsRun": 0,
+  "installedModuleByteClaim": false,
+  "otherReview": "No other concrete issue found in the scoped whole advancing function. Signed current-frontier/historical writer/Object lock and native deletion remain separate caller obligations. Both production modes keep Provisional true and do not write ordinary rows.",
+  "reviewedBy": "Root"
+}

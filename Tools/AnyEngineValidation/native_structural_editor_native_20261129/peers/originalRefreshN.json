@@ -1,0 +1,231 @@
+{
+  "schema": "pinkha-n-editor-lifecycle-refresh-transaction-source-peer-v1",
+  "status": "CLEAR_SCOPED_SOURCE_ONLY_ALL12_EVENTS_NOT_RUN",
+  "reviewer": "N /root/network_files",
+  "requestedBy": "Root; implementation owned by E /root/cutover",
+  "repository": "davidpovarsky/anytype-swift",
+  "inputs": {
+    "prod": {
+      "gitBlob": "48d68e053d8868a20b80022c1628afd8890c2bab",
+      "bytes": 7935,
+      "sha256": "96272d02faecfe12c43fb94bfcdaccbb07c5ed502403e892afda022b1161a21d"
+    },
+    "tests": {
+      "gitBlob": "d9acface85278d1dae464f18bf813944f852354c",
+      "bytes": 9365,
+      "sha256": "1a598e8f38951302ba4aed186e0eaccf4951dbe53fbe948ef575585e263983c5"
+    },
+    "contract": {
+      "gitBlob": "75a2912d8a095c272a8fd4177cb8a2b9f105952d",
+      "bytes": 3948,
+      "sha256": "a0dbc06d27abf327e713919bc808cd205b36fcd7314993f864fe6639aeaab6ea"
+    },
+    "base": {
+      "gitBlob": "02e43b3049251df2f71694280baec6ade3e9026d",
+      "bytes": 22387,
+      "sha256": "9dfc58ecc6c31b0a2fc205ee2998684b0cb27f193f13fe00ca17729b46853e16"
+    },
+    "fixture": {
+      "gitBlob": "a0ab698e8534d8c8ec39d02e68059853576ff1ac",
+      "bytes": 15624,
+      "sha256": "09f6ec3d0dfd1e02c4d0b5646a7805d6638bc43440d7e4239834ee4b38566b97"
+    },
+    "controller": {
+      "gitBlob": "ddc16a87d06fde66d68cc48399a25ce48656b9be",
+      "bytes": 78938,
+      "sha256": "db36be69bbeb90e1aabf3ba54df9367aa35d15d0fa24493aa303a98847037363"
+    },
+    "meta": {
+      "gitBlob": "321fa4ef796759197d03988ec4adac9e9a361613",
+      "bytes": 22971,
+      "sha256": "edc5288b18925437cf20ee9b2e7d074451ece4eade012f1becf47c4955bc8d3f"
+    },
+    "applyseq": {
+      "gitBlob": "3a8b567592c31355fe447a913b86596c3568f802",
+      "bytes": 3335,
+      "sha256": "b1d59e38b4ea3deafd45b3d20707d07f520edba940d88a42616f4c834726f5fd"
+    },
+    "reusedFoldPeer": {
+      "gitBlob": "1d37fdc05dad07bccdfbf7a9c3e54b67234854fe",
+      "bytes": 10422,
+      "sha256": "085c3c0eb5cc5e6b061947685c84dc95d98c6e0e727606204220a88e46750ac9"
+    }
+  },
+  "reviewedNewFiles": {
+    "production": "internal/crdt/structural_editor_projection.go",
+    "tests": "internal/crdt/structural_editor_projection_test.go",
+    "productionWholeBodyRead": true,
+    "testsWholeBodyRead": true,
+    "contractWholeBodyRead": true,
+    "everyInputWholeByteSHA256GitBlobLengthJoined": true,
+    "unchangedDependencies": "02e43 bounded storage helpers and a0ab fixture construction reused; actual original Controller/meta/applyseq bodies were joined only at the called constructor, transaction, watermark and collection-lifetime boundaries.",
+    "noOriginalFileEdits": true
+  },
+  "scope": {
+    "included": [
+      "Private derived collection identity and scope validation",
+      "Whole transaction, expected-manifest CAS and lost-ACK behavior",
+      "Complete input retention and explicit epoch/checkpoint refusal",
+      "Exact local AddSeq/ApplySeq fences without replay progress mutation",
+      "Bounded ownership and collection lifetime",
+      "Four real-DB parent/eight-child fixture paths and exact selector accounting"
+    ],
+    "reusedFold": "Existing N v2 fold peer1d37fdc05dad07bccdfbf7a9c3e54b67234854fe retained as its separate whole-transition/permanent-delete semantic review; not rerun or duplicated here.",
+    "excluded": [
+      "Object signed-history/epoch/current-frontier and historical writer admission",
+      "Ordinary replay acknowledgment and future watermark-advancing transaction",
+      "Native authority, current projection certification, public route activation",
+      "Current source-map/installed dependency byte admission",
+      "Compiler, Go parser, test execution, allocation/RSS measurement",
+      "Host, cloud, quota, account and cache operations"
+    ],
+    "hostCalls": 0,
+    "compilerCalls": 0,
+    "testsExecuted": 0,
+    "productionSourceChanges": 0
+  },
+  "findings": [],
+  "transactionReview": [
+    {
+      "claim": "Only the separate private editor collection is written.",
+      "basis": "Collection name hashes [EditorLifecycleProjectionStoreContract,spaceID,objectID] into _pinkha_editor_lifecycle_. It differs from _pinkha_structural_ v1 and ordinary dataset collections. Scope rejects missing controller/DB/meta, invalid IDs, released handles, unregistered/shared/keyed datasets and any ambient transaction."
+    },
+    {
+      "claim": "Validation and ownership precede the writer and new membership map.",
+      "basis": "structuralProjectionScope and prepareStructuralProjection run before WriteTx; the latter admits complete body/count/JSON/key/input/frontier/checkpoint bounds and owns body bytes/canonical ID slices. New inputs map is built only from owned head.Manifest.NativeInputIDs."
+    },
+    {
+      "claim": "All changes, removals, head and complete readback commit atomically.",
+      "basis": "One owned outer WriteTx; every cell UpsertOne/DeleteId and head UpsertOne receives tx.Context(). Deferred rollback remains active unless tx.Done. Any error returns nil result; rollback errors join the failure. Final readStructuralProjection verifies complete collection count, body hashes, canonical full manifest and exact stored positions before commit."
+    },
+    {
+      "claim": "Different state uses exact full-manifest CAS; exact same state tolerates a lost ACK.",
+      "basis": "If current head differs from prepared SHA, current hash must equal expectedSHA256. Equal full state may proceed despite the caller's preceding expected hash; the manifest already binds all cells, NativeInputIDs, NativeFrontier, epoch and checkpoint. Existing position ahead of supplied actual position is refused."
+    },
+    {
+      "claim": "At the same checkpoint inputs cannot disappear and the epoch/checkpoint cannot change implicitly.",
+      "basis": "Every previous NativeInputID must remain in the prepared owned set. Epoch and CheckpointSHA256 must equal the previous batch. Full preparation requires epoch/frontier membership and canonical IDs. A new frontier may replace old leaves in a full batch; native graph/ancestry correctness is the separate caller's obligation."
+    },
+    {
+      "claim": "Refresh does not advance ordinary replay progress.",
+      "basis": "The new production body has no call to PersistMeta, ApplySeqAllocator.Next, ApplyChange or CommitStructuralProjection, and no assignment to Controller maxAddSeq/maxApplySeq. It only records the supplied current local pair in its private head. Exact pair is checked before preparation, after writer acquisition and immediately before commit. Original Controller ApplyChange and meta load/persist were separately joined to establish what normal watermark advancement does."
+    },
+    {
+      "claim": "The position fence is local stale-work protection, not replicated ordering authority.",
+      "basis": "Both numbers are bounded to signed64 range and must equal current Controller values. Correct use still requires the Object native tree lock throughout capture/refresh. An uncoordinated race after the last comparison is not promised away; the fixture deliberately injects a move before the final comparison to verify refusal."
+    },
+    {
+      "claim": "Reads remain provisional data and ordinary permanent deletion is untouched.",
+      "basis": "Read uses one owned ReadTx/OpenCollection, refuses absent/empty or corrupt data and revalidates scope. The returned snapshot's Provisional flag remains true. This source never reads/writes ordinary record tombstones or the native signed history. Derived permanent cells are opaque storage data; their semantics/current validity still come from the independently reviewed fold and Object caller."
+    },
+    {
+      "claim": "Collection and copied-result lifetimes join the existing owner.",
+      "basis": "Handle is registered under a distinct NUL-prefixed controller key while collMu is held and only before collsReleased. Existing CloseOwnedCollections closes per-object handles under the established Object close/lock discipline. Readback returns owned body and ID slices, and ReadTx finalization errors clear result."
+    }
+  ],
+  "bounds": {
+    "sourceOnly": true,
+    "documentCount": 8192,
+    "documentBytes": 1048576,
+    "totalBodyAccountingBytes": 33554432,
+    "headBytes": 4194304,
+    "nativeInputIDs": 4352,
+    "frontierIDs": 32,
+    "inheritance": "All these are exact02e43 constants, unchanged by the new file.",
+    "storageRead": "FindId materialization occurs inside any-store; the inherited helper bounds its additional clone before copying. This is not a measured process-memory guarantee."
+  },
+  "fixtureReview": [
+    {
+      "parent": "TestEditorProjectionRefreshDoesNotAdvanceOrdinaryReplay",
+      "controls": [
+        "Real anystore + original Controller/ordinary ApplyChange commit AddSeq7",
+        "Refresh retains exact local position and ordinary row; old v1 collection stays absent",
+        "Mutate caller batch and returned body, then verify persisted body remains owned",
+        "Close all owned collections and DB, reopen same DB, verify private manifest and original persisted replay position"
+      ],
+      "limits": "Fixture has no wired nonzero apply-sequence allocator; static source/API review establishes the absence of allocator/PersistMeta calls. It is not signed native input or activation proof."
+    },
+    {
+      "parent": "TestEditorProjectionRefreshRollsBackAllCellsAndFinalPositionRace",
+      "children": [
+        "TestEditorProjectionRefreshRollsBackAllCellsAndFinalPositionRace/head-write-failure",
+        "TestEditorProjectionRefreshRollsBackAllCellsAndFinalPositionRace/position-moved-before-commit"
+      ],
+      "controls": [
+        "Inject actual head-write failure after changed/new cells and removal processing",
+        "Inject maxAddSeq move at head write to exercise final position refusal",
+        "Require nil result and exact typed failure",
+        "Restore only the deliberately injected local counter, then complete old manifest/body readback and absence of new row"
+      ],
+      "removalCoverage": "projectionBatch(one) -> projectionBatch(two) changes outcome key, so the transaction removes the old outcome cell. Complete old-head readback would fail if that removal escaped rollback.",
+      "limits": "The manually restored counter belongs to the injected lock-violation fixture; production does not roll back another operation's native position."
+    },
+    {
+      "parent": "TestEditorProjectionRefreshExactCASAndLostAcknowledgement",
+      "children": [
+        "TestEditorProjectionRefreshExactCASAndLostAcknowledgement/stale-manifest",
+        "TestEditorProjectionRefreshExactCASAndLostAcknowledgement/forgotten-input",
+        "TestEditorProjectionRefreshExactCASAndLostAcknowledgement/different-checkpoint"
+      ],
+      "controls": [
+        "Initial and second complete state",
+        "Exact second batch with previous expected SHA simulates lost ACK",
+        "Different manifest with stale expected SHA refuses",
+        "Forgotten old native input refuses",
+        "Changed checkpoint body+matching new checkpoint hash still refuses epoch/checkpoint substitution",
+        "Real later ordinary AddSeq11 makes old supplied position stale",
+        "Same complete manifest may be refreshed at exact later local position without advancing it"
+      ]
+    },
+    {
+      "parent": "TestEditorProjectionRefreshPrevalidationAndAmbientTransactions",
+      "children": [
+        "TestEditorProjectionRefreshPrevalidationAndAmbientTransactions/input-cap",
+        "TestEditorProjectionRefreshPrevalidationAndAmbientTransactions/malformed-last-cell",
+        "TestEditorProjectionRefreshPrevalidationAndAmbientTransactions/foreign-scope"
+      ],
+      "controls": [
+        "Input count4353 refused before writer/membership allocation",
+        "Malformed last JSON cell refused before effects",
+        "Foreign space refused",
+        "Absent/empty projection is not fabricated as success",
+        "Both refresh and read reject an ambient WriteTx; original transaction can be rolled back",
+        "Canceled context returns cancellation and no progress change"
+      ]
+    }
+  ],
+  "selection": {
+    "parents": [
+      "TestEditorProjectionRefreshDoesNotAdvanceOrdinaryReplay",
+      "TestEditorProjectionRefreshRollsBackAllCellsAndFinalPositionRace",
+      "TestEditorProjectionRefreshExactCASAndLostAcknowledgement",
+      "TestEditorProjectionRefreshPrevalidationAndAmbientTransactions"
+    ],
+    "children": [
+      "TestEditorProjectionRefreshRollsBackAllCellsAndFinalPositionRace/head-write-failure",
+      "TestEditorProjectionRefreshRollsBackAllCellsAndFinalPositionRace/position-moved-before-commit",
+      "TestEditorProjectionRefreshExactCASAndLostAcknowledgement/stale-manifest",
+      "TestEditorProjectionRefreshExactCASAndLostAcknowledgement/forgotten-input",
+      "TestEditorProjectionRefreshExactCASAndLostAcknowledgement/different-checkpoint",
+      "TestEditorProjectionRefreshPrevalidationAndAmbientTransactions/input-cap",
+      "TestEditorProjectionRefreshPrevalidationAndAmbientTransactions/malformed-last-cell",
+      "TestEditorProjectionRefreshPrevalidationAndAmbientTransactions/foreign-scope"
+    ],
+    "eventCount": 12,
+    "exactParentRegex": "^(TestEditorProjectionRefreshDoesNotAdvanceOrdinaryReplay|TestEditorProjectionRefreshRollsBackAllCellsAndFinalPositionRace|TestEditorProjectionRefreshExactCASAndLostAcknowledgement|TestEditorProjectionRefreshPrevalidationAndAmbientTransactions)$",
+    "oldFixtureParentsExcluded": 6,
+    "oldMethodsSelected": 0,
+    "defaultTestBodiesUnchanged": true,
+    "noSkipOrParallelCallsInNewBody": true,
+    "actualRunStatus": "NOT_RUN",
+    "noMergedEventCreditWithOtherCohorts": true
+  },
+  "declaredLimits": [
+    "No active/native frontier or authorization certificate is created by this private transaction alone.",
+    "The signed current-frontier/epoch caller remains a separately reviewed implementation boundary.",
+    "No new direct permanent-delete runtime control is claimed from these12 events; isolation from ordinary tombstones is source-checked and v2 fold semantics are reused under their original scope.",
+    "Data fixtures use detached Change labels, not authentic signed envelopes.",
+    "No syntax parse, compiler, package test, host operation, current resource observation or runtime release occurred."
+  ],
+  "disposition": "Clear for exact48d68/d9acf/75a29 in this finite transaction/fixture scope. No source correction requested. Preserve all original gates and all12 NOT_RUN statuses."
+}

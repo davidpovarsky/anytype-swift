@@ -1,0 +1,130 @@
+{
+  "schema": "pinkha-anysync-v0138-snapshot-primary-provenance-v1",
+  "status": "PRIMARY_TAG_SOURCE_RETAINED_NO_INSTALLED_MODULE_OR_RUNTIME_CLAIM",
+  "repository": "anyproto/any-sync",
+  "tag": "v0.13.8",
+  "annotatedTag": "3e5991d928a2a5ead0fcac5bad1806cad4786070",
+  "commit": "5d71ccad5db77997df2d2426011ebae4e7600d98",
+  "tagSignature": {
+    "verified": false,
+    "reason": "unsigned",
+    "claim": "Tag resolution was observed from the primary GitHub API; no signed-tag verification is claimed."
+  },
+  "moduleContextSuppliedByRoot": {
+    "module": "github.com/anyproto/any-sync",
+    "version": "v0.13.8",
+    "sum": "h1:VVcAX/8VHwIB3D3mEaO0v3ojyixrYvaGI1nwgLja3zc=",
+    "goModSum": "h1:d56Pxkt2zaK8K9SAEf8KkhBwJx/a6mEGeRY6h717x0w=",
+    "retainedMetadataBlob": "709decad6e0f1bdaf0d395cd1a7dd8b61f152deb",
+    "independentlyRecomputedModuleZipHash": false
+  },
+  "rawPrimaryMetadata": [
+    {
+      "name": "tagRaw",
+      "url": "https://api.github.com/repos/anyproto/any-sync/git/ref/tags/v0.13.8",
+      "gitBlob": "a39ed67a5781baed876f14e762ae0d7e17b1a5be",
+      "bytes": 333,
+      "sha256": "fa76a05dddedc482ae26d27ba5b550faf5dc61337b2797d945859a634058ced0"
+    },
+    {
+      "name": "tagObjectRaw",
+      "url": "https://api.github.com/repos/anyproto/any-sync/git/tags/3e5991d928a2a5ead0fcac5bad1806cad4786070",
+      "gitBlob": "598dae8dd5ede9b2f009774f55b7843b9ed62598",
+      "bytes": 664,
+      "sha256": "0af630a6fdbb1179d14be306afb36705840431af786b11eea057c83c475e758e"
+    },
+    {
+      "name": "objecttreeDirectoryRaw",
+      "url": "https://api.github.com/repos/anyproto/any-sync/contents/commonspace/object/tree/objecttree?ref=5d71ccad5db77997df2d2426011ebae4e7600d98",
+      "gitBlob": "acdee7588581a4359d6fe0d3ede393fde1d98d59",
+      "bytes": 37115,
+      "sha256": "c7a128fff3266a365d367ae9d2c2d09ec6c869b6b67f78cb2529c6eba89ee595"
+    },
+    {
+      "name": "protoDirectoryRaw",
+      "url": "https://api.github.com/repos/anyproto/any-sync/contents/commonspace/object/tree/treechangeproto?ref=5d71ccad5db77997df2d2426011ebae4e7600d98",
+      "gitBlob": "48ae6e1ab52861889017b95498aeced460ace877",
+      "bytes": 5767,
+      "sha256": "a30395e9553ed4a51936ee627ef3b5f710bd66da7272967879b89a3cf3dba342"
+    },
+    {
+      "name": "protoProtosDirectoryRaw",
+      "url": "https://api.github.com/repos/anyproto/any-sync/contents/commonspace/object/tree/treechangeproto/protos?ref=5d71ccad5db77997df2d2426011ebae4e7600d98",
+      "gitBlob": "a89e64fadee2a184c2c31dc9f98a95b25e921477",
+      "bytes": 1241,
+      "sha256": "99c4b9ecb48674c6706b39911fc0774ad65de87f3df490c8c09e368a49342f3c"
+    }
+  ],
+  "newDefiningWholeSources": [
+    {
+      "path": "commonspace/object/tree/objecttree/signablecontent.go",
+      "gitBlob": "5e671856e8089c7069f81d105bad2aa1e54dd092",
+      "bytes": 705,
+      "sha256": "a76d6bfbb300a6689b2d5c13f4eea22d45cdae63f13c262fe2c26e6fc20b4f0f"
+    },
+    {
+      "path": "commonspace/object/tree/objecttree/change.go",
+      "gitBlob": "ba524ac0f5dcf5d97a3048ff7d05b94f730f8dad",
+      "bytes": 1909,
+      "sha256": "3b40b66779f670bee021d04810c8b23a131306075fee683f5eac90ef5faec5ee"
+    },
+    {
+      "path": "commonspace/object/tree/objecttree/objecttree.go",
+      "gitBlob": "665e216847a94942a48260f59e3f734721bf03e3",
+      "bytes": 25152,
+      "sha256": "8e439c2a300e0cf089e59eb3cf9bb2e10a9a0fd80e37d6288f91902a69544766"
+    },
+    {
+      "path": "commonspace/object/tree/objecttree/flusher.go",
+      "gitBlob": "d4ab7b9bf1c6a3b08fe9b82de00f8e0592898c25",
+      "bytes": 901,
+      "sha256": "046fead561fb454e862eddc513cb4e6f1622e3f78e8e8aad818e46bf838a49e3"
+    },
+    {
+      "path": "commonspace/object/tree/objecttree/treereduce.go",
+      "gitBlob": "e494c1c323a2c37b9a42cef8f6b2f6730eaf874f",
+      "bytes": 4407,
+      "sha256": "a7fc5c7499820715165ee55cfcaaa67b2da1dc8082cdf6b04704dae89691bc92"
+    },
+    {
+      "path": "commonspace/object/tree/objecttree/tree.go",
+      "gitBlob": "8c80b852fcc2b3caf503321caa224a708fe5be49",
+      "bytes": 14282,
+      "sha256": "7ff12f8e82ea6b8d9c85c7a86d20e9956a9dd1d69734a71b4510d9aba53acd56"
+    }
+  ],
+  "reusedWholeSources": [
+    {
+      "path": "commonspace/object/tree/objecttree/changebuilder.go",
+      "gitBlob": "8f7e540b68cf5f91e9f2fbe298b7d316cc4beb62",
+      "bytes": 12291,
+      "sha256": "b473107b7a6c514cae9034f4b9593698e312e9c1b553860304a3177f20d8a57b",
+      "primaryDirectoryRowExact": true
+    },
+    {
+      "path": "commonspace/object/tree/treechangeproto/protos/treechange.proto",
+      "gitBlob": "f8e57becbd140a1207183cc75d348524efcc6d10",
+      "bytes": 5086,
+      "sha256": "44deb4d3419da6b1b6edc6bb3d461f703695a0705c44bfd92f07927aa55b717c",
+      "primaryDirectoryRowExact": true
+    }
+  ],
+  "sdkGuard": {
+    "path": "internal/commitguard/guard.go",
+    "gitBlob": "d446c7a573bc79e588fc53bcfdff22025d3730ba",
+    "bytes": 10669,
+    "sha256": "7c1599c8af423ed00661f6f0eb02d429f6313fdf50c1770e1b9546140a00a258",
+    "provenance": "Previously retained SDK body supplied by C/E; not an any-sync upstream file."
+  },
+  "newCapture": {
+    "gitBlob": "b8cda7a88387668be3a126c84064eb39220a054f",
+    "bytes": 19047,
+    "sha256": "a1abd9d80dae0b741170aad3c57d7ac8ba16c7b5a5e17617759bc2f4dd5dcfde",
+    "reviewScope": "Only placement of new v2 IsSnapshot/nonroot SnapshotId gate relative to prior root/attached/storage/envelope checks."
+  },
+  "allNewBodiesWholeReadBackInCarrierRepository": true,
+  "hostCalls": 0,
+  "compilerOrTests": 0,
+  "installedBytesObserved": false,
+  "scope": "Finite exact primary definitions and reduction helpers needed for a signed incoming snapshot fixture. No repository scan, host read, module download, mutation of E/C source or native authority review."
+}

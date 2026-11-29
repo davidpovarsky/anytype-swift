@@ -1,0 +1,96 @@
+{
+  "schema": "pinkha-causal6-first-input-capture-actual-result-v1",
+  "status": "FAIL_RESOURCE_ADMISSION_BEFORE_PAYLOAD_OR_OUTPUT",
+  "executor": "Root / Oracle SentinelX",
+  "date": "2026-11-29",
+  "originalTool": {
+    "gitBlob": "41dcc9d7bede9c86ac94fc519d2f93e3761c1aa3",
+    "bytes": 1125,
+    "sha256": "88cc43d0e398bfc9ca6d1048cb619cdaa6a67b1d9d594863d11effeb81a5e5ff"
+  },
+  "originalStdout": {
+    "gitBlob": "0476179ed509a3c1d0db8f7c599f5109a63f0195",
+    "bytes": 488,
+    "sha256": "d87379b55604dc983cf8188ee1eac859572d8e8b629d1dba39e8e283161ffd9d"
+  },
+  "exactSource": {
+    "gitBlob": "d03172cfb7119e5621685b320fc576806435d309",
+    "bytes": 966308,
+    "sha256": "076dede1de8bcafd0faa9a746ee5af13974a86d1dc77cb1bb2529c5f6da1a5f7"
+  },
+  "exactExecutionInterface": {
+    "interpreter": "python3",
+    "filename": "capture_causal6_sources.py",
+    "outerSeconds": 60,
+    "args": [
+      "--source-bytes",
+      "966308",
+      "--source-sha256",
+      "076dede1de8bcafd0faa9a746ee5af13974a86d1dc77cb1bb2529c5f6da1a5f7",
+      "--source-git-blob",
+      "d03172cfb7119e5621685b320fc576806435d309"
+    ],
+    "fixedOutput": "/var/lib/pinkha-w1-causal6-component-20261129-inputs1",
+    "initialRootFreeBytes": 1077936128,
+    "liveRootFreeBytes": 1073741824,
+    "initialMemoryAvailableBytes": 2147483648,
+    "liveMemoryAvailableBytes": 1073741824,
+    "ownedOutputCapBytes": 4194304
+  },
+  "unchangedPacket": {
+    "gitBlob": "60d64497d24f7301cf7111eaef8c8a8d0d277c19",
+    "bytes": 702987,
+    "sha256": "9d9e17fecb3e0029de7606212547d57c6ba7191234cd53f74791b39146d84f60"
+  },
+  "sourceCarrier": "3cfcd6574b78d6aa57c976410abe7fef73fbd66c",
+  "originalSourcePeer": {
+    "gitBlob": "ca6c740f3a948a4df17d6ab65035816795e959dd",
+    "bytes": 9155,
+    "sha256": "090e8a220c81443162e8ac8fd93a67a9ff8956996b075543069858880416c09e"
+  },
+  "originalMappingPeer": {
+    "gitBlob": "6464729a05b7ff2041a8b0e08a0c3a27f7124bf9",
+    "bytes": 14529,
+    "sha256": "a9b741df4d4bde1dab2cb4390618ba4fa001576ed978058bc2828730b44c2d4a"
+  },
+  "actual": {
+    "ok": false,
+    "returncode": 1,
+    "durationSeconds": 0.08,
+    "output": {
+      "cacheMutation": false,
+      "childrenStarted": 0,
+      "compilerInvocations": 0,
+      "created": [],
+      "failure": "RuntimeError: ROOT floor plus bounded capture retention reservation",
+      "futureTestGrant": false,
+      "observedInputs": 0,
+      "outputOwned": false,
+      "payloadBytesRead": 0,
+      "phaseOrPath": "self-source admission",
+      "primary": null,
+      "schema": "pinkha-causal6-source-tool-capture-qualified-stdout-v1",
+      "seconds": 0.012445753440260887,
+      "status": "FAIL_UNQUALIFIED_READONLY_CAPTURE",
+      "terminalCandidate": null,
+      "testMethodsExecuted": 0
+    }
+  },
+  "precondition": {
+    "latestSeparateEarlierRead": "C two-file comparison62accbb8584bda647589898a42520aea4a7d4097 recorded ROOT1083420672/DEV980668416 at its end. These are earlier observations, not values observed by the failed capture.",
+    "unchangedInitialROOT": 1077936128,
+    "unchangedLiveROOT": 1073741824,
+    "liveGuardNeverWaived": true,
+    "actualRefusalResourceOperands": "Not emitted by this original failure body; no exact current ROOT/DEV value is invented.",
+    "sourceStaging": "SentinelX created and cleaned only its declared temporary966308-byte controller. The controller read its own source for self-identity, then refused before fixed input payload reads or owned output creation."
+  },
+  "interpretation": [
+    "This is the FIRST invocation of d03172, not a repeat of an accepted source capture or a package test.",
+    "Fresh ROOT admission refused. Zero fixed source/tool payloads observed, zero output files/directories, zero children/compiler/test methods/cache mutations.",
+    "The separate prior two-cache census and all its failures remain distinct.",
+    "The fifteen accepted reducer methods and existing SDK787 metadata proof were not rerun. Six new component methods remain NOT_RUN.",
+    "No compiler permission, source-byte admission, fixed output owner, native/runtime or feature acceptance follows.",
+    "Original stdout and original tool response are retained literally; no automatic retry or cleanup was performed."
+  ],
+  "future": "A later source-capture attempt requires a genuinely changed resource precondition with sufficient current headroom; every original capture/input/retention guard remains mandatory. Native11/Swift4/C16/N64/tmpfs proposals stay separate."
+}
