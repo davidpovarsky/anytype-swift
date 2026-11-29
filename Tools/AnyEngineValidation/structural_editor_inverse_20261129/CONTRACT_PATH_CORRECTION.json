@@ -1,0 +1,66 @@
+{
+  "after": {
+    "bytes": 28530,
+    "gitBlob": "d7e4af432666924ba2d8b63c5948a4d8efc168d1",
+    "sha256": "b697da78df7214aca82944825ec8e7aa20f4fd3cad0dca5f6dd1c8f034db5436"
+  },
+  "before": {
+    "bytes": 28531,
+    "gitBlob": "f242c7a9525a897dfef8cc1582cd304a5f2f0449",
+    "sha256": "8f1be393eecdd09fb9558b952f844451cea0afc0e3a57af8defca49b7e680228"
+  },
+  "edits": [
+    {
+      "after": "internal/structural/editor_lifecycle_fold.go",
+      "before": "internal/structural/editor_lifecycle.go",
+      "gitBlob": "1b6e1a38c0b9ac38ed50e380e373226bed2ce41d"
+    },
+    {
+      "after": "internal/structural/editor_lifecycle.go",
+      "before": "internal/structural/editor_lifecycle_codec.go",
+      "gitBlob": "f4ab595b6fc0a220ebce56d836fa341f027bf048"
+    }
+  ],
+  "reason": "Whole held source metadata supplies the exact defining filenames: v2 fold is editor_lifecycle_fold.go and closed codec is editor_lifecycle.go. Initial contract used guessed labels; no source body, hash, selector, assertion or scope changed.",
+  "schema": "pinkha-structural-editor-inverse-contract-path-precision-v1",
+  "sourceFilesUnchanged": [
+    {
+      "bytes": 4318,
+      "gitBlob": "12bace18f203cefd62d767160bea54eea1691dcf",
+      "path": "internal/object/structural_editor_inverse.go",
+      "sha256": "8537ec91e885813432d09b28871c91a8b2cb9bcf4674a6cb64834138c1ab2689"
+    },
+    {
+      "bytes": 4334,
+      "gitBlob": "585b49760e579837ee4da442e81fbdc483714629",
+      "path": "internal/spaceobjects/structural_editor_inverse.go",
+      "sha256": "4796f0cde9fdd81450ae7b2e731e397512addb4309a38a361a4ec51019999733"
+    },
+    {
+      "bytes": 2544,
+      "gitBlob": "38ed38c3b80a351f3f6ba05320b0ab48340eb49d",
+      "path": "space/structural_editor_inverse.go",
+      "sha256": "5d0f7da67dccc697b14865dd328a2ee3cbe614557945bf199010f7aaa20acb21"
+    },
+    {
+      "bytes": 4789,
+      "gitBlob": "4ef1e7b730b2b5a38bc74d7d9a8fd9a285cb9055",
+      "path": "internal/spaceimpl/structural_editor_inverse.go",
+      "sha256": "7b82de9057212293ede572d6af92c8dc2d53c1815e85dfa5e3d7e8d2bf316975"
+    },
+    {
+      "bytes": 6939,
+      "gitBlob": "b32ab188b5e9a3056a77a01cd567bef747d60e90",
+      "path": "internal/object/structural_editor_inverse_test.go",
+      "sha256": "334d5ca1c9f971034904b83c80d27355ba0850d7be1300bfdafbf61cdfc23260"
+    },
+    {
+      "bytes": 15976,
+      "gitBlob": "fd89339a59b57aa62979fa624b5b732f2bd0f653",
+      "path": "internal/pinkha/migrationnative/structural_editor_inverse_test.go",
+      "sha256": "6b2f5642698d9e2dc8308a0a77f1c7bcd3863ece3def9eccae38530ff029ba34"
+    }
+  ],
+  "status": "METADATA_ONLY_SOURCE_AND_TESTS_UNCHANGED",
+  "wholeInverse": true
+}

@@ -1,0 +1,96 @@
+{
+  "files": [
+    {
+      "bytes": 4318,
+      "gitBlob": "12bace18f203cefd62d767160bea54eea1691dcf",
+      "path": "internal/object/structural_editor_inverse.go",
+      "sha256": "8537ec91e885813432d09b28871c91a8b2cb9bcf4674a6cb64834138c1ab2689"
+    },
+    {
+      "bytes": 4334,
+      "gitBlob": "585b49760e579837ee4da442e81fbdc483714629",
+      "path": "internal/spaceobjects/structural_editor_inverse.go",
+      "sha256": "4796f0cde9fdd81450ae7b2e731e397512addb4309a38a361a4ec51019999733"
+    },
+    {
+      "bytes": 2544,
+      "gitBlob": "38ed38c3b80a351f3f6ba05320b0ab48340eb49d",
+      "path": "space/structural_editor_inverse.go",
+      "sha256": "5d0f7da67dccc697b14865dd328a2ee3cbe614557945bf199010f7aaa20acb21"
+    },
+    {
+      "bytes": 4789,
+      "gitBlob": "4ef1e7b730b2b5a38bc74d7d9a8fd9a285cb9055",
+      "path": "internal/spaceimpl/structural_editor_inverse.go",
+      "sha256": "7b82de9057212293ede572d6af92c8dc2d53c1815e85dfa5e3d7e8d2bf316975"
+    },
+    {
+      "bytes": 6939,
+      "gitBlob": "b32ab188b5e9a3056a77a01cd567bef747d60e90",
+      "path": "internal/object/structural_editor_inverse_test.go",
+      "sha256": "334d5ca1c9f971034904b83c80d27355ba0850d7be1300bfdafbf61cdfc23260"
+    },
+    {
+      "bytes": 15976,
+      "gitBlob": "fd89339a59b57aa62979fa624b5b732f2bd0f653",
+      "path": "internal/pinkha/migrationnative/structural_editor_inverse_test.go",
+      "sha256": "6b2f5642698d9e2dc8308a0a77f1c7bcd3863ece3def9eccae38530ff029ba34"
+    }
+  ],
+  "inheritance": {
+    "currentView": "Unchanged signed epoch/history/native batch/materializer/current position/frontier gates.",
+    "durablePreparation": "No new native append route: returned full input is submitted unchanged to the existing prepared GROUP producer and private journal.",
+    "inverse": "Unchanged structural.InverseEditorLifecycle -> Inverse -> exact original receipt, before/after cells, bindings and RestoreOf lineage."
+  },
+  "newFilesOnly": true,
+  "preservedANYTestDraft": {
+    "after": {
+      "bytes": 15976,
+      "gitBlob": "fd89339a59b57aa62979fa624b5b732f2bd0f653",
+      "sha256": "6b2f5642698d9e2dc8308a0a77f1c7bcd3863ece3def9eccae38530ff029ba34"
+    },
+    "before": {
+      "bytes": 15266,
+      "gitBlob": "67a82b158dbe2b4e5d86037847038e6923b2e2b2",
+      "sha256": "431530c82d35fdbebbfb6d33322aca717d210a184e29f0e7ede88d97ed67f872"
+    },
+    "edit": {
+      "after": "\trequire.True(t,retained.NativeRecordObserved)\n\trequire.Equal(t,active.NativeFrontier,f.read().NativeFrontier)\n\n\t// Even a fresh operation ID cannot invert an already-consumed receipt\n\t// for a second time. Historical derivation grants no new admission.\n\tduplicate:=structuralStoreCaptureInverse(t,f,first.ChangeID,\"engine-built-undo-again\",space.StructuralEditorUndo)\n\tvalue,err:=f.api.PrepareStructuralEditorGroup(f.ctx,duplicate.Input)\n\trequire.ErrorIs(t,err,space.ErrStructuralEditorRejected)\n\trequire.Nil(t,value)\n\tvar duplicateConflict *space.StructuralEditorConflict\n\trequire.True(t,errors.As(err,&duplicateConflict))\n\trequire.Equal(t,\"inverse-does-not-match-receipt\",duplicateConflict.Code)\n\tstructuralStoreInverseNoReservation(t,f,duplicate.Input)\n\trequire.Equal(t,active.NativeFrontier,f.read().NativeFrontier)\n}\n\nfunc TestStructuralEditorInverseServiceKeepsReceiptGuardsAndPreservesNewerField",
+      "before": "\trequire.True(t,retained.NativeRecordObserved)\n\trequire.Equal(t,active.NativeFrontier,f.read().NativeFrontier)\n}\n\nfunc TestStructuralEditorInverseServiceKeepsReceiptGuardsAndPreservesNewerField"
+    },
+    "reason": "Add explicit receipt-consumption negative under a fresh operation after actual Undo/Redo; existing source and assertions remain exact.",
+    "wholeInverse": true
+  },
+  "preservedPublicDraft": {
+    "after": {
+      "bytes": 2544,
+      "gitBlob": "38ed38c3b80a351f3f6ba05320b0ab48340eb49d",
+      "sha256": "5d0f7da67dccc697b14865dd328a2ee3cbe614557945bf199010f7aaa20acb21"
+    },
+    "before": {
+      "bytes": 2421,
+      "gitBlob": "aeb2edd44aedb1a5bdd0f5c8bf5445c8cf7b7d14",
+      "sha256": "a85733c8d26258ca2cfb9e0b478bbd3011c735a3e86d7dbea857e5f8bc1cdb4e"
+    },
+    "edits": [
+      {
+        "after": "\t\"context\"\n\t\"errors\"\n\n",
+        "before": "\t\"context\"\n\n"
+      },
+      {
+        "after": "type StructuralEditorInverseKind = structural.Kind\n\nvar ErrStructuralEditorInverseUnavailable = errors.New(\"space: retained structural editor inverse unavailable\")\n",
+        "before": "type StructuralEditorInverseKind = structural.Kind\n"
+      },
+      {
+        "after": "// set is unchanged. Inverse-source readers need no local journal or signer;",
+        "before": "// set is unchanged. Raw historical readers need no local journal or signer;"
+      }
+    ],
+    "wholeInverse": true
+  },
+  "priorProductOrSourceCandidateFilesChanged": false,
+  "schema": "pinkha-structural-editor-inverse-additive-source-lineage-v1",
+  "source9CurrentBodiesUnchanged": true,
+  "status": "SOURCE_ONLY_NOT_PARSED_COMPILED_OR_RUN",
+  "wholeSixFileByteReadbacks": true
+}
