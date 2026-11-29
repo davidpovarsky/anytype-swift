@@ -1,0 +1,798 @@
+{
+  "schema": "pinkha-native64-native11-swift4-original-job-prerequisite-inverse-v1",
+  "status": "COMPLETE_SOURCE_CANDIDATE_NOT_PARSED_INSTALLED_EXECUTED",
+  "before": {
+    "gitBlob": "6e9bf281c525dd68103421bfd934ea72ade760ba",
+    "bytes": 62948,
+    "sha256": "523c8f0deaa02d8b2d3c2b86bdc296dd1d4509aeceae6915400bf92c461b57ab"
+  },
+  "after": {
+    "gitBlob": "0e609e7045f91c7341f725d0c07e87b42a8777cc",
+    "bytes": 71416,
+    "sha256": "af749c1199adb4dae3007fb07d1330f60c1e404c4173510545dcaf5e7bcfb65c"
+  },
+  "planBefore": {
+    "gitBlob": "cabe81867a0b1894b4dab8731284360cd32f4bd8",
+    "bytes": 27083,
+    "sha256": "04c1edf2dad94a416b28ee7e5dfe1a150126fcfea59ebad233bcaebb30d78cdc"
+  },
+  "planAfter": {
+    "gitBlob": "0b411cb7ef8bb2349a9791fa5161dace5cff768f",
+    "bytes": 38516,
+    "sha256": "d9688f5758dc9663b3da35e25c18670f5ef9553211aed5d270d83140c7295523"
+  },
+  "sharedRelease": {
+    "source": {
+      "gitBlob": "0bf7b2b14ee4a2816a08d79848511602793a328f",
+      "bytes": 29068,
+      "sha256": "c57d37febde29593f0bf0c6e2d262c8309fa71cfcb7c286b3c971e9c32ad5855"
+    },
+    "proof": {
+      "gitBlob": "b977210b5394affe544203306ce9353d3fc5519a",
+      "bytes": 25088,
+      "sha256": "49dab811ece8459c850a121f347aa7d4d11ec3f8ecce4310213bb006da4b7c9e"
+    },
+    "contract": {
+      "gitBlob": "5f6d5ea7289a9b60f892ac4f88cd835cf9395580",
+      "bytes": 17436,
+      "sha256": "5310c3e07e45329f268187eff628fbd011461895f4eefb07ec26d0b5b4eb8392"
+    },
+    "wholeReadbacksExact": true
+  },
+  "edits": [
+    {
+      "label": "current shared original-job prerequisite description",
+      "before": "mandatory. The preserved Native9 FAIL cannot satisfy the unchanged release\nhelper; its future Native10-dependent successor requires explicit review.",
+      "after": "mandatory. Native11/Swift4 require independently pinned original successful\njobs and qualified terminal records; their provisional primaries stay exact.",
+      "count": 1
+    },
+    {
+      "label": "pin current additive plan",
+      "before": "PLAN_SHA = '04c1edf2dad94a416b28ee7e5dfe1a150126fcfea59ebad233bcaebb30d78cdc'",
+      "after": "PLAN_SHA = 'd9688f5758dc9663b3da35e25c18670f5ef9553211aed5d270d83140c7295523'",
+      "count": 1
+    },
+    {
+      "label": "exact shared eleven-field qualified metadata representation",
+      "before": "def frozen(path, maximum=4*MIB):",
+      "after": "def qualified_metadata(info):\n    return {'device': info.st_dev, 'inode': info.st_ino, 'mode': info.st_mode,\n            'uid': info.st_uid, 'gid': info.st_gid, 'nlink': info.st_nlink,\n            'size': info.st_size, 'blocks': info.st_blocks, 'atimeNS': info.st_atime_ns,\n            'mtimeNS': info.st_mtime_ns, 'ctimeNS': info.st_ctime_ns}\n\n\ndef frozen(path, maximum=4*MIB):",
+      "count": 1
+    },
+    {
+      "label": "all independent current original-job and copied-lower CLI pins",
+      "before": "    parser = argparse.ArgumentParser(description=__doc__)\n    parser.add_argument('--self-sha256', required=True)\n    parser.add_argument('--e-native-receipt-sha256', required=True)\n    parser.add_argument('--e-swift-receipt-sha256', required=True)\n    parser.add_argument('--root-cache-release-confirmed', action='store_true', required=True)\n    parser.add_argument('--embedded-extension-plan-sha256', required=True)\n    args = parser.parse_args()\n    for value in (args.self_sha256, args.e_native_receipt_sha256, args.e_swift_receipt_sha256,\n                  args.embedded_extension_plan_sha256):\n        require(re.fullmatch(r'[0-9a-f]{64}', value), 'exact caller-supplied SHA256 required')\n",
+      "after": "    parser = argparse.ArgumentParser(description=__doc__)\n    parser.add_argument('--self-sha256', required=True)\n    parser.add_argument('--e-native-receipt-sha256', required=True)\n    parser.add_argument('--e-swift-receipt-sha256', required=True)\n    parser.add_argument('--e-native-receipt-bytes', type=int, required=True)\n    parser.add_argument('--e-native-terminal-sha256', required=True)\n    parser.add_argument('--e-native-terminal-bytes', type=int, required=True)\n    parser.add_argument('--e-native-job-sha256', required=True)\n    parser.add_argument('--e-native-job-bytes', type=int, required=True)\n    parser.add_argument('--e-native-job-id', required=True)\n    parser.add_argument('--plain-cache-origin-sha256', required=True)\n    parser.add_argument('--plain-cache-origin-bytes', type=int, required=True)\n    parser.add_argument('--failed-native10-lower-receipt-sha256', required=True)\n    parser.add_argument('--failed-native10-lower-receipt-bytes', type=int, required=True)\n    parser.add_argument('--failed-native10-lower-manifest-sha256', required=True)\n    parser.add_argument('--failed-native10-lower-manifest-bytes', type=int, required=True)\n    parser.add_argument('--e-swift-receipt-bytes', type=int, required=True)\n    parser.add_argument('--e-swift-terminal-sha256', required=True)\n    parser.add_argument('--e-swift-terminal-bytes', type=int, required=True)\n    parser.add_argument('--e-swift-job-sha256', required=True)\n    parser.add_argument('--e-swift-job-bytes', type=int, required=True)\n    parser.add_argument('--e-swift-job-id', required=True)\n    parser.add_argument('--root-cache-release-confirmed', action='store_true', required=True)\n    parser.add_argument('--embedded-extension-plan-sha256', required=True)\n    args = parser.parse_args()\n    for value in (args.self_sha256, args.e_native_receipt_sha256, args.e_swift_receipt_sha256,\n                  args.embedded_extension_plan_sha256, args.e_native_terminal_sha256,\n                  args.e_native_job_sha256, args.plain_cache_origin_sha256,\n                  args.e_swift_terminal_sha256, args.e_swift_job_sha256,\n                  args.failed_native10_lower_receipt_sha256, args.failed_native10_lower_manifest_sha256):\n        require(re.fullmatch(r'[0-9a-f]{64}', value), 'exact caller-supplied SHA256 required')\n    for value, maximum in ((args.e_native_receipt_bytes, 8*MIB),\n                           (args.e_native_terminal_bytes, 65536), (args.e_native_job_bytes, 262144),\n                           (args.plain_cache_origin_bytes, 32768), (args.e_swift_receipt_bytes, 8*MIB),\n                           (args.e_swift_terminal_bytes, 65536), (args.e_swift_job_bytes, 262144),\n                           (args.failed_native10_lower_receipt_bytes, 32768),\n                           (args.failed_native10_lower_manifest_bytes, 4*MIB)):\n        require(type(value) is int and 0 < value <= maximum, 'bounded exact original artifact size')\n    for job_id in (args.e_native_job_id, args.e_swift_job_id):\n        require(type(job_id) is str and re.fullmatch(r'[A-Za-z0-9_-]{1,128}', job_id),\n                'independently supplied actual original job identifier')\n",
+      "count": 1
+    },
+    {
+      "label": "exclusive new current main basename",
+      "before": "    require(identity(own_raw)['sha256'] == args.self_sha256, 'actual executing controller before any mutation')",
+      "after": "    require(own.name == 'qualify_native64_native11.py' and\n            identity(own_raw)['sha256'] == args.self_sha256, 'actual additive controller before any mutation')",
+      "count": 1
+    },
+    {
+      "label": "retain qualified controls for the final audit",
+      "before": "    base_before = source_before = None\n",
+      "after": "    base_before = source_before = None\n    qualified_control_metadata = {}\n",
+      "count": 1
+    },
+    {
+      "label": "exact complete108 whole-byte/full-metadata final audit",
+      "before": "    def validate_inputs():\n        for name, wanted in admitted.items():\n            checkpoint()\n            member = Path(name)\n            require(identity(frozen(member, wanted['maximum'])) == wanted['identity'], 'admitted bytes changed')\n            require(stat.S_IMODE(physical(member).st_mode) == wanted['mode'], 'admitted original mode changed')\n        return True\n\n",
+      "after": "    def validate_inputs():\n        require(not qualified_control_metadata or\n                (len(qualified_control_metadata) == 108 and set(qualified_control_metadata).issubset(admitted)),\n                'complete retained qualified-control membership before final audit')\n        for name, wanted in admitted.items():\n            checkpoint()\n            member = Path(name)\n            require(identity(frozen(member, wanted['maximum'])) == wanted['identity'], 'admitted bytes changed')\n            require(stat.S_IMODE(physical(member).st_mode) == wanted['mode'], 'admitted original mode changed')\n            if name in qualified_control_metadata:\n                require(qualified_metadata(physical(member)) == qualified_control_metadata[name],\n                        'all eleven original qualified-control metadata fields unchanged')\n        result['qualifiedOriginalControlsWholeBytesAndMetadataUnchanged'] = len(qualified_control_metadata) == 108\n        return True\n\n",
+      "count": 1
+    },
+    {
+      "label": "exclusive new plan pathname",
+      "before": "HERE/'QUALIFICATION_PLAN.json'",
+      "after": "HERE/'QUALIFICATION_NATIVE11_PLAN.json'",
+      "count": 2
+    },
+    {
+      "label": "current owner plan protocol",
+      "before": "owner_plan['protocol'] == 'pinkha-native64-queue-rendition-union-owner-plan-v1'",
+      "after": "owner_plan['protocol'] == 'pinkha-native64-native11-swift4-union-owner-plan-v2'",
+      "count": 1
+    },
+    {
+      "label": "preserve historical helper and admit one exact current shared108 helper",
+      "before": "        release_row = OWNER_CONTROLS['releaseAdmission']\n        release_raw = pin(HERE/release_row['file'], release_row['sha256'], release_row['bytes'], mode=0o600)\n        require(identity(release_raw) == {key: release_row[key] for key in ('bytes', 'sha256')},\n                'exact source-reviewed current E97/Swift23 release helper')\n        release = types.ModuleType('native64_release')\n        exec(compile(release_raw, str(HERE/release_row['file']), 'exec'), release.__dict__)\n        release.admit(owner_plan['ECache'], args.e_native_receipt_sha256, args.e_swift_receipt_sha256,\n                      args.root_cache_release_confirmed, pin, require, normal, identity, result)\n",
+      "after": "        historical_release_row = OWNER_CONTROLS['releaseAdmission']\n        historical_release_raw = pin(HERE/historical_release_row['file'], historical_release_row['sha256'],\n                                     historical_release_row['bytes'], mode=0o600)\n        require(identity(historical_release_raw) ==\n                    {key: historical_release_row[key] for key in ('bytes', 'sha256')},\n                'exact prior release helper retained as history, not invoked for current release')\n        result['historicalReleaseAdmission'] = dict(\n            path=str(HERE/historical_release_row['file']), **identity(historical_release_raw))\n        release_row = owner_plan['qualifiedReleaseAdmission']\n        release_raw = pin(HERE/release_row['file'], release_row['sha256'], release_row['bytes'], mode=0o600)\n        require(identity(release_raw) == {key: release_row[key] for key in ('bytes', 'sha256')} and\n                hashlib.sha1(b'blob '+str(len(release_raw)).encode('ascii')+b'\\0'+release_raw).hexdigest() ==\n                    release_row['gitBlob'],\n                'whole shared Native11/Swift4 original-job release helper')\n        release = types.ModuleType('native11_swift4_release')\n        release.__file__ = str(HERE/release_row['file'])\n        exec(compile(release_raw, release.__file__, 'exec', dont_inherit=True), release.__dict__)\n        require(release.EXPECTED == owner_plan['ECache'] and\n                owner_plan['qualifiedReleasePolicy']['readonlyControlMetadataCount'] == 108 and\n                owner_plan['ECache']['path'] == str(CACHE) and\n                owner_plan['ECache']['archivedNCacheUsedOrRestored'] is False and\n                owner_plan['ECache']['requiresRootExplicitOwnershipRelease'] is True,\n                'exact current policy retains the original physical cache and separate Root grant')\n        current_policy = owner_plan['ECache']\n        qualified_inputs = {\n            'native': {\n                'primary': {'path': current_policy['nativeReceiptPath'],\n                    'bytes': args.e_native_receipt_bytes, 'sha256': args.e_native_receipt_sha256},\n                'terminal': {'path': current_policy['nativeTerminalPath'],\n                    'bytes': args.e_native_terminal_bytes, 'sha256': args.e_native_terminal_sha256},\n                'originalJob': {'path': current_policy['nativeOriginalJobPath'],\n                    'bytes': args.e_native_job_bytes, 'sha256': args.e_native_job_sha256},\n                'origin': {'path': current_policy['plainCacheOriginPath'],\n                    'bytes': args.plain_cache_origin_bytes, 'sha256': args.plain_cache_origin_sha256},\n                'failedLowerReceipt': {'path': current_policy['nativeFailedLowerReceiptPath'],\n                    'bytes': args.failed_native10_lower_receipt_bytes,\n                    'sha256': args.failed_native10_lower_receipt_sha256},\n                'failedLowerManifest': {'path': current_policy['nativeFailedLowerManifestPath'],\n                    'bytes': args.failed_native10_lower_manifest_bytes,\n                    'sha256': args.failed_native10_lower_manifest_sha256},\n                'expectedJob': {'id': args.e_native_job_id, 'timeoutSeconds': 3160,\n                    'dispatcherSource': current_policy['nativeDispatcherSource'],\n                    'sourceControls': {'main': current_policy['nativeSource'],\n                                       'originLibrary': current_policy['nativeOriginLibrarySource'],\n                                       'failedLowerLibrary': current_policy['nativeFailedLowerLibrarySource']}}},\n            'swift': {\n                'primary': {'path': current_policy['swiftReceiptPath'],\n                    'bytes': args.e_swift_receipt_bytes, 'sha256': args.e_swift_receipt_sha256},\n                'terminal': {'path': current_policy['swiftTerminalPath'],\n                    'bytes': args.e_swift_terminal_bytes, 'sha256': args.e_swift_terminal_sha256},\n                'originalJob': {'path': current_policy['swiftOriginalJobPath'],\n                    'bytes': args.e_swift_job_bytes, 'sha256': args.e_swift_job_sha256},\n                'expectedJob': {'id': args.e_swift_job_id, 'timeoutSeconds': 1350,\n                               'controllerSource': current_policy['swiftSource']}}}\n        def readonly_checkpoint():\n            checkpoint()\n        qualified_control_metadata = release.admit(\n            current_policy, args.e_native_receipt_sha256, args.e_swift_receipt_sha256,\n            args.root_cache_release_confirmed, pin, require, normal, identity, result,\n            qualified_inputs=qualified_inputs, checkpoint=readonly_checkpoint)\n        require(type(qualified_control_metadata) is dict and len(qualified_control_metadata) == 108 and\n                set(qualified_control_metadata).issubset(admitted),\n                'all104 native and4 Swift qualified controls retained for final immutable audit')\n        for name, wanted_metadata in qualified_control_metadata.items():\n            checkpoint()\n            require(qualified_metadata(physical(Path(name))) == wanted_metadata,\n                    'each qualified original control begins with its exact eleven-field metadata')\n        result['qualifiedOriginalControlCount'] = len(qualified_control_metadata)\n        result['qualifiedReleaseAdmission'] = dict(\n            path=str(HERE/release_row['file']), **identity(release_raw))\n",
+      "count": 1
+    },
+    {
+      "label": "all108 controls required by terminal acceptance",
+      "before": "                        all(value is True for value in result['finalIntegrity'].values()) and\n",
+      "after": "                        all(value is True for value in result['finalIntegrity'].values()) and\n                        len(qualified_control_metadata) == result['qualifiedOriginalControlCount'] == 108 and\n                        result['qualifiedOriginalControlsWholeBytesAndMetadataUnchanged'] is True and\n",
+      "count": 1
+    }
+  ],
+  "planFieldEdits": [
+    {
+      "key": "protocol",
+      "oldPresent": true,
+      "before": "pinkha-native64-queue-rendition-union-owner-plan-v1",
+      "after": "pinkha-native64-native11-swift4-union-owner-plan-v2"
+    },
+    {
+      "key": "ECache",
+      "oldPresent": true,
+      "before": {
+        "path": "/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127",
+        "physicalNotAlias": true,
+        "archivedNCacheUsedOrRestored": false,
+        "requiresRootExplicitOwnershipRelease": true,
+        "requiresActualNative117ThenSwift23": true,
+        "nativeReceiptPath": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/runtime-attempt9/receipt.json",
+        "swiftReceiptPath": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/swift-attempt2/receipt.json",
+        "nativeSource": {
+          "path": "/mnt/development/projects/evidence/pinkha-e-native97-t2cache-preparation-20261128-attempt1/qualify_native97.py",
+          "bytes": 184363,
+          "sha256": "f4e0c02dbba932e6e1f48eb64318546ab6dcf47c590b7f2cf04b96ee1a938cc3"
+        },
+        "swiftSource": {
+          "path": "/mnt/development/projects/evidence/pinkha-e-swift23-native97-t2cache-preparation-20261128-attempt1/qualify_swift23.py",
+          "bytes": 108780,
+          "sha256": "6e3a2d2c55cf3476c594401e2591a5ed0022e6c523d72e73da1fe644eab22d31"
+        },
+        "futureActualReceiptSHA256MustBeSuppliedByCaller": true,
+        "newPhysicalMetadataAndAllocationBaselineRequired": true,
+        "sourcePreparationState": "E97_PLUS_RETAINED20_AND_SWIFT23_T2_CACHE_SUCCESSORS_NOT_RUN_NO_CACHE_RELEASE",
+        "historicalNative7FailurePreserved": "9d0be45f5088d76f7c959d38eb9b69e4e6318453e86eabf1d26fc973def7c41e",
+        "newNativeEvents": 97,
+        "retainedNativeEvents": 20,
+        "actualNativeTotalRequired": 117,
+        "actualSwiftMethodsRequired": 23,
+        "physicalOwner": [
+          2064,
+          168240,
+          16832,
+          0,
+          0
+        ],
+        "historicalMetadataCachePath": "/mnt/development/projects/evidence/page154-final-validation-20261125/heart-cutover-native-store/attempt1/cache",
+        "buildCacheOrigin": {
+          "schema": "pinkha-e-explicit-shared-go-cache-origin-v1",
+          "path": "/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127",
+          "physicalOwner": [
+            2064,
+            168240,
+            16832,
+            0,
+            0
+          ],
+          "previousConfiguredPath": "/mnt/development/projects/evidence/page154-final-validation-20261125/heart-cutover-native-store/attempt1/cache",
+          "priorMetadataCachePath": "/mnt/development/projects/evidence/page154-final-validation-20261125/heart-cutover-native-store/attempt1/cache",
+          "previousPathAbsenceObservation": {
+            "gitBlob": "15ab179afda32ee058c3d73475555522dc2a6396",
+            "bytes": 21504,
+            "sha256": "f1f910b691ad15fd844fa8b76962aa3c9f1d87c8e5af121d33e61c7cac5bae58"
+          },
+          "previousCachePathCreatedByThisController": false,
+          "oldCacheRelocationClaim": false,
+          "sharedMutableCache": true,
+          "freshAllocationBaselineRequired": true,
+          "wholeCacheContentQualification": false,
+          "cacheHitAssumed": false
+        }
+      },
+      "after": {
+        "path": "/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127",
+        "physicalNotAlias": true,
+        "archivedNCacheUsedOrRestored": false,
+        "requiresRootExplicitOwnershipRelease": true,
+        "requiresActualNative117ThenSwift23": true,
+        "nativeReceiptPath": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/runtime-attempt11/receipt.json",
+        "swiftReceiptPath": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/swift-attempt4/receipt.json",
+        "nativeSource": {
+          "path": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/qualify_native117_native11.py",
+          "gitBlob": "e08629dae72da48b189d1572708ee03227af1587",
+          "bytes": 199348,
+          "sha256": "4744b8f607794b414a10b6f77475fc8ac7b9dddd07ba197a5cc8cf9689c5bad2"
+        },
+        "swiftSource": {
+          "path": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/qualify_swift23_native11.py",
+          "gitBlob": "253bbb53b3f9207097919d8d15dc326f906a44f0",
+          "bytes": 133081,
+          "sha256": "a1391ece2d1dbecbdc09f98a9dd4517a15edb074a3150aff6f1cfce5f12644d9"
+        },
+        "futureActualReceiptSHA256MustBeSuppliedByCaller": true,
+        "newPhysicalMetadataAndAllocationBaselineRequired": true,
+        "sourcePreparationState": "FROZEN_NATIVE11_ORDINARY_COPY_AND_SWIFT4_ORIGINAL_JOB_QUALIFIERS_NO_RUNTIME_OR_CACHE_RELEASE",
+        "historicalNative7FailurePreserved": "9d0be45f5088d76f7c959d38eb9b69e4e6318453e86eabf1d26fc973def7c41e",
+        "newNativeEvents": 97,
+        "retainedNativeEvents": 20,
+        "actualNativeTotalRequired": 117,
+        "actualSwiftMethodsRequired": 23,
+        "physicalOwner": [
+          2064,
+          168240,
+          16832,
+          0,
+          0
+        ],
+        "historicalMetadataCachePath": "/mnt/development/projects/evidence/page154-final-validation-20261125/heart-cutover-native-store/attempt1/cache",
+        "buildCacheOrigin": {
+          "schema": "pinkha-e-explicit-shared-go-cache-origin-v1",
+          "path": "/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127",
+          "physicalOwner": [
+            2064,
+            168240,
+            16832,
+            0,
+            0
+          ],
+          "previousConfiguredPath": "/mnt/development/projects/evidence/page154-final-validation-20261125/heart-cutover-native-store/attempt1/cache",
+          "priorMetadataCachePath": "/mnt/development/projects/evidence/page154-final-validation-20261125/heart-cutover-native-store/attempt1/cache",
+          "previousPathAbsenceObservation": {
+            "gitBlob": "15ab179afda32ee058c3d73475555522dc2a6396",
+            "bytes": 21504,
+            "sha256": "f1f910b691ad15fd844fa8b76962aa3c9f1d87c8e5af121d33e61c7cac5bae58"
+          },
+          "previousCachePathCreatedByThisController": false,
+          "oldCacheRelocationClaim": false,
+          "sharedMutableCache": true,
+          "freshAllocationBaselineRequired": true,
+          "wholeCacheContentQualification": false,
+          "cacheHitAssumed": false
+        },
+        "nativeTerminalPath": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/runtime-attempt11/terminal-candidate.json",
+        "nativeOriginalJobPath": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/native11-original-job.json",
+        "plainCacheOriginPath": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/cache-origin-admission.json",
+        "swiftTerminalPath": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/swift-attempt4/terminal-candidate.json",
+        "swiftOriginalJobPath": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/swift4-original-job.json",
+        "nativeCacheView": "/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt11-20261127/cache-view",
+        "nativeOriginLibrarySource": {
+          "path": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/plain_cache_origin_transition.py",
+          "bytes": 58310,
+          "sha256": "d708b3bfadaf7e301805dc909aab93e13d8cae6025f7f69f46c9bf6a04d68294",
+          "gitBlob": "02bf55dfaac52466c5e3585c984d7ec4353862a2"
+        },
+        "nativeDispatcherSource": {
+          "gitBlob": "ba137dd48c63774020e3b14b2e20fff2e6430407",
+          "bytes": 28461,
+          "sha256": "ba0cb3111677ff7d723719fede05ce73247138a1eb6681c4a1f7f46c5a8bcd57"
+        },
+        "nativeQualifierSource": {
+          "path": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/native11_qualified_readonly.py",
+          "gitBlob": "ee544dd90d23d1c40f4d38ca4ecd55d7fa0004f8",
+          "bytes": 127122,
+          "sha256": "644624d301cb6ccc1eebf96b402d563ffdfe9298b7e2ad5dad26b1c207574d08"
+        },
+        "swiftQualifierSource": {
+          "path": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/swift4_qualified_readonly.py",
+          "bytes": 22655,
+          "sha256": "d14c89a0ab4a5822b2718787a184947244a117fa26d9af901a3e354ff7e8d660",
+          "gitBlob": "3205f6b7122156cb81b280ecac18104e1c4e9629"
+        },
+        "originalQualifiedJobsRequired": true,
+        "originalProvisionalPrimariesMustRemainUntouched": true,
+        "readonlyControlCount": 108,
+        "nativeCacheRole": "Recorded private overlay over independently qualified failed-Native10 ordinary ROOT-filesystem copy, read-only original T2 and three previously qualified ordinary-copy lowers; no transfer of that overlay to the consumer.",
+        "consumerCacheRole": "Only the unchanged physical T2 root, after explicit Root ownership release and a fresh consumer identity/allocation baseline. No copied lower or Native11 overlay is implicitly admitted.",
+        "nativeFailedLowerLibrarySource": {
+          "path": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/failed_native10_plain_lower.py",
+          "gitBlob": "b3d816109a8fa756146eab91c021591069416af6",
+          "bytes": 80106,
+          "sha256": "03227fbc43d307ba13f99ce5aa5162373a5130a35dbdf579f33c2581c0bb8461"
+        },
+        "nativeFailedLowerReceiptPath": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/failed-native10-plain-lower-admission.json",
+        "nativeFailedLowerManifestPath": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/failed-native10-plain-lower-manifest.json",
+        "nativeFailedLowerRoot": "/var/lib/pinkha-e-failed-native10-plain-copy-20261129-attempt1",
+        "nativeFailedLowerOriginalRoot": "/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt10-20261127/cache-upper",
+        "nativeFailedLowerOriginalOwner": [
+          2064,
+          185102,
+          16832,
+          0,
+          0
+        ],
+        "nativeFailedLowerSourceCensus": {
+          "bytes": 1425074,
+          "sha256": "cca349f6349dafa6be46b23eb0d66262976ece94177ae0aeb3ae9119954c6e2a"
+        },
+        "nativeCurrentControlCount": 104,
+        "swiftCurrentControlCount": 4
+      }
+    },
+    {
+      "key": "executionPrerequisites",
+      "oldPresent": true,
+      "before": [
+        "Whole current N64 union controller/module/plan/assets source peer and future exact physical installation readback.",
+        "Explicit separately reviewed release-helper and plan successor for Root's final Native10/private-cache and corresponding Swift producer schema, without changing native acceptance gates.",
+        "Actual accepted E97+retained20=117 receipt and required Linux Swift23 receipt with complete source/custody/final closure; preserved Native9 failure is rejected.",
+        "Root's separate explicit exclusive cache ownership release plus exact current physical cache identity and fresh N allocation baseline.",
+        "Original fresh root/development/memory admission and all live output/cache/time/owned-process limits.",
+        "Separate Root one-shot runtime grant; this source carrier creates no job.",
+        "C16's16+101 events require its separate qualified controller and receipt; this N64 run never substitutes its64 events or compiled source for C16 acceptance."
+      ],
+      "after": [
+        "Whole exact current N64 main/plan/shared release source review and exclusive additive physical preparation/readback; preserve all original90 preparation files.",
+        "Actual successful separately qualified ordinary ROOT-filesystem copied-lower admission, exact manifest and all ten current controls; preserve the original Native10 failed source, full census and xattrs as history.",
+        "Actual original succeeded/zero/nontruncated Native11 job, untouched provisional primary, terminal candidate and final qualified stdout with all117 obligations,16 logical command owners,7 unit-v2 joins and complete source/custody closure.",
+        "Actual original succeeded/zero/nontruncated Swift4 job, untouched provisional primary and exact final terminal/stdout qualification, joining the same Native11 outcome and all23 original Linux methods/source obligations.",
+        "Root's separate explicit exclusive T2 cache ownership release, exact current physical owner and a fresh N64 allocation baseline. No copied lower or Native11 private overlay is transferred.",
+        "Original fresh ROOT/DEV/memory admission and all unchanged live output/cache/time/owned-process limits; the new prerequisite audits do not raise budgets.",
+        "Separate Root one-shot runtime grant; this source plan creates no job or new account.",
+        "C16's16 parents/101 children require its separate current controller and actual receipt. This N64 run never promotes64 events or compilation into C16 acceptance."
+      ]
+    },
+    {
+      "key": "knownCurrentUnmetInputs",
+      "oldPresent": true,
+      "before": {
+        "EActualNative117": false,
+        "EActualSwift23": false,
+        "rootCacheRelease": false,
+        "exactECache": "EXPLICIT_NEW_T2_ORIGIN_REQUIRES_ACTUAL_E_SUCCESSORS_THEN_FRESH_N_ADMISSION",
+        "historicalAbsentCacheObservation": {
+          "gitBlob": "15ab179afda32ee058c3d73475555522dc2a6396",
+          "bytes": 21504,
+          "sha256": "f1f910b691ad15fd844fa8b76962aa3c9f1d87c8e5af121d33e61c7cac5bae58"
+        },
+        "cacheLocationSuccessor": {
+          "gitBlob": "d8bab38c31c913ce202de6382bd47988e6c53ba8",
+          "bytes": 17812,
+          "sha256": "49614a8841d54a3e8cfb16419b7aabdff7501c2e7b8c72dfa924667ba7f1eb2a"
+        },
+        "sourcePreparationPhysicalObservation": {
+          "job": "job_6dfc50124d55487ca90dfc19cebab5da",
+          "rawBytes": 1717,
+          "sha256": "fee3ba18908319c7b0800791cab695c3f07cf6c57a21a56c9ffbd472056b980b",
+          "observedUTC": "2026-11-28T18:26:52Z",
+          "freeRootBytes": 3854450688,
+          "freeDevelopmentBytes": 8534429696,
+          "memAvailableBytes": 3132334080,
+          "minimumNativeMemoryBytes": 3221225472,
+          "nativeAdmissionGranted": false,
+          "allSixFreshNamespacesAbsent": true
+        },
+        "statement": "The dated older physical observation and historical ECache.sourcePreparationState are preserved provenance. Current Native9 is FAIL, Swift2 unrun, Root release absent, and no Native10 successor or current capacity is inferred.",
+        "native9Actual": "FAILED_SHARED_CACHE_GROWTH_CAP_NO_NEW_EVENTS",
+        "native10ReleaseSchemaSuccessor": "PENDING_EXACT_REVIEWED_PRODUCER_PINS",
+        "hostAvailability": "Root/W3 report Oracle connection_lost at2026-11-28T21:00:01.981404Z; no N retry or recovery."
+      },
+      "after": {
+        "EActualNative117": false,
+        "EActualSwift23": false,
+        "rootCacheRelease": false,
+        "ordinaryCopyByteAdmission": false,
+        "actualDestinationOwner": null,
+        "currentNative11AndSwift4Inputs": "Independent actual primary/terminal/original-job/copy pins must be supplied; no successful values are synthesized.",
+        "native10Actual": "Preserved original800MiB product/compiler-temporary allocation FAIL; zero qualifying Native11 credit.",
+        "ordinaryCopySourcePreparation": "Prior source installer refused unchanged ROOT/DEV floors before first write; successful copy/current inode are not inferred.",
+        "originalSourcePhysicalObservationsRetainedIn": "preservedQualifiedReleaseBasis.knownCurrentUnmetInputs",
+        "currentCapacityAdmission": false,
+        "automaticRetryOrRetargetingPermitted": false
+      }
+    },
+    {
+      "key": "currentEPrerequisiteState",
+      "oldPresent": true,
+      "before": {
+        "status": "PRESERVED_NATIVE9_FAIL_NO_SWIFT2_OR_CACHE_RELEASE",
+        "exactReleaseAdmissionRemains": {
+          "file": "native64_release.py",
+          "bytes": 13574,
+          "sha256": "e87d4efa98bb2a5dd2c139e71ecaa12bc743d5c011e9a0d9de46995d6f7db9f7",
+          "mode": 384,
+          "gitBlob": "cbf0cb0d2ab6ef2bd50d92eec031dd24a6ad0d42"
+        },
+        "exactECacheBasisObjectUnchanged": true,
+        "oldSourcePreparationStateIsHistoricalAtFreezeNotCurrentAcceptance": true,
+        "native9Receipt": {
+          "gitBlob": "22f8b7bdf54f029ba3ef31748046c473e2592be8",
+          "bytes": 321992,
+          "sha256": "856fb3189a176103577c1ffb341c5e7196b4bb106e2cbbd6b2d718b320695e85",
+          "path": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/runtime-attempt9/receipt.json"
+        },
+        "failedStage": "First application build stopped by unchanged strict64MiB shared-cache growth guard; no new test events or qualified binary; final input/custody/source audits incomplete.",
+        "native10PrivateCacheSuccessor": "ROOT_OWNED_SOURCE_PREPARATION_PENDING_EXACT_MAIN_SWIFT_RELEASE_ADMISSION_PINS",
+        "automaticRetargetingPermitted": false,
+        "effect": "This source successor still refuses the preserved failed Native9 receipt. Before any execution, an explicit separately reviewed dependent release-helper/plan successor must bind the actual qualified Native10/Swift receipts and Root's exclusive ownership grant. A CLI hash or adequate capacity cannot override that prerequisite."
+      },
+      "after": {
+        "status": "NATIVE11_ORDINARY_COPY_AND_SWIFT4_SHARED_SOURCE_FROZEN_NO_ACTUAL_RELEASE",
+        "sharedHelper": {
+          "gitBlob": "0bf7b2b14ee4a2816a08d79848511602793a328f",
+          "bytes": 29068,
+          "sha256": "c57d37febde29593f0bf0c6e2d262c8309fa71cfcb7c286b3c971e9c32ad5855"
+        },
+        "sharedContract": {
+          "gitBlob": "5f6d5ea7289a9b60f892ac4f88cd835cf9395580",
+          "bytes": 17436,
+          "sha256": "5310c3e07e45329f268187eff628fbd011461895f4eefb07ec26d0b5b4eb8392"
+        },
+        "nativeControlCount": 104,
+        "swiftControlCount": 4,
+        "returnedMetadataCount": 108,
+        "originalProvisionalPrimariesUntouched": true,
+        "originalNative117AndLinuxSwift23PredicatesUnchanged": true,
+        "native10FailurePreserved": true,
+        "noCacheOwnershipInferred": true,
+        "actualCopyNativeSwiftPinsAbsent": true
+      }
+    },
+    {
+      "key": "qualifiedReleaseAdmission",
+      "oldPresent": false,
+      "before": null,
+      "after": {
+        "file": "native11_swift4_release.py",
+        "gitBlob": "0bf7b2b14ee4a2816a08d79848511602793a328f",
+        "bytes": 29068,
+        "sha256": "c57d37febde29593f0bf0c6e2d262c8309fa71cfcb7c286b3c971e9c32ad5855",
+        "mode": 384
+      }
+    },
+    {
+      "key": "qualifiedReleasePolicy",
+      "oldPresent": false,
+      "before": null,
+      "after": {
+        "originalProvisionalPrimariesUntouched": true,
+        "independentActualPinsRequired": true,
+        "originalNativeJobTimeoutSeconds": 3160,
+        "originalSwiftJobTimeoutSeconds": 1350,
+        "readonlyControlMetadataCount": 108,
+        "nativeCurrentControlCount": 104,
+        "swiftCurrentControlCount": 4,
+        "allElevenFieldsAndWholeHashesFinal": true,
+        "separateRootOwnershipGrantRequired": true,
+        "noProducerImportOrOwnerConstructionInQualifiers": true,
+        "newMainFilename": "qualify_native64_native11.py",
+        "newPlanFilename": "QUALIFICATION_NATIVE11_PLAN.json",
+        "originalOutputAndPreparationUnchanged": true,
+        "oldN64AndQueueSelectionsUnchanged": true,
+        "separateC16EventsSelected": 0,
+        "ordinaryCopyPinsIndependentlySupplied": true,
+        "originalFailedNative10NotAccepted": true,
+        "sharedSourceReusableByC16WithoutModification": true
+      }
+    },
+    {
+      "key": "preservedQualifiedReleaseBasis",
+      "oldPresent": false,
+      "before": null,
+      "after": {
+        "sourceCommit": "5d0bdb81032c79a8c84a9c011b1ecb49fce336aa",
+        "evidenceCommit": "f542d1af7e067ae4c897119ee2350bd509486bac",
+        "controller": {
+          "gitBlob": "6e9bf281c525dd68103421bfd934ea72ade760ba",
+          "bytes": 62948,
+          "sha256": "523c8f0deaa02d8b2d3c2b86bdc296dd1d4509aeceae6915400bf92c461b57ab"
+        },
+        "plan": {
+          "gitBlob": "cabe81867a0b1894b4dab8731284360cd32f4bd8",
+          "bytes": 27083,
+          "sha256": "04c1edf2dad94a416b28ee7e5dfe1a150126fcfea59ebad233bcaebb30d78cdc"
+        },
+        "releaseAdmission": {
+          "file": "native64_release.py",
+          "bytes": 13574,
+          "sha256": "e87d4efa98bb2a5dd2c139e71ecaa12bc743d5c011e9a0d9de46995d6f7db9f7",
+          "mode": 384,
+          "gitBlob": "cbf0cb0d2ab6ef2bd50d92eec031dd24a6ad0d42"
+        },
+        "ECache": {
+          "path": "/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127",
+          "physicalNotAlias": true,
+          "archivedNCacheUsedOrRestored": false,
+          "requiresRootExplicitOwnershipRelease": true,
+          "requiresActualNative117ThenSwift23": true,
+          "nativeReceiptPath": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/runtime-attempt9/receipt.json",
+          "swiftReceiptPath": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/swift-attempt2/receipt.json",
+          "nativeSource": {
+            "path": "/mnt/development/projects/evidence/pinkha-e-native97-t2cache-preparation-20261128-attempt1/qualify_native97.py",
+            "bytes": 184363,
+            "sha256": "f4e0c02dbba932e6e1f48eb64318546ab6dcf47c590b7f2cf04b96ee1a938cc3"
+          },
+          "swiftSource": {
+            "path": "/mnt/development/projects/evidence/pinkha-e-swift23-native97-t2cache-preparation-20261128-attempt1/qualify_swift23.py",
+            "bytes": 108780,
+            "sha256": "6e3a2d2c55cf3476c594401e2591a5ed0022e6c523d72e73da1fe644eab22d31"
+          },
+          "futureActualReceiptSHA256MustBeSuppliedByCaller": true,
+          "newPhysicalMetadataAndAllocationBaselineRequired": true,
+          "sourcePreparationState": "E97_PLUS_RETAINED20_AND_SWIFT23_T2_CACHE_SUCCESSORS_NOT_RUN_NO_CACHE_RELEASE",
+          "historicalNative7FailurePreserved": "9d0be45f5088d76f7c959d38eb9b69e4e6318453e86eabf1d26fc973def7c41e",
+          "newNativeEvents": 97,
+          "retainedNativeEvents": 20,
+          "actualNativeTotalRequired": 117,
+          "actualSwiftMethodsRequired": 23,
+          "physicalOwner": [
+            2064,
+            168240,
+            16832,
+            0,
+            0
+          ],
+          "historicalMetadataCachePath": "/mnt/development/projects/evidence/page154-final-validation-20261125/heart-cutover-native-store/attempt1/cache",
+          "buildCacheOrigin": {
+            "schema": "pinkha-e-explicit-shared-go-cache-origin-v1",
+            "path": "/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127",
+            "physicalOwner": [
+              2064,
+              168240,
+              16832,
+              0,
+              0
+            ],
+            "previousConfiguredPath": "/mnt/development/projects/evidence/page154-final-validation-20261125/heart-cutover-native-store/attempt1/cache",
+            "priorMetadataCachePath": "/mnt/development/projects/evidence/page154-final-validation-20261125/heart-cutover-native-store/attempt1/cache",
+            "previousPathAbsenceObservation": {
+              "gitBlob": "15ab179afda32ee058c3d73475555522dc2a6396",
+              "bytes": 21504,
+              "sha256": "f1f910b691ad15fd844fa8b76962aa3c9f1d87c8e5af121d33e61c7cac5bae58"
+            },
+            "previousCachePathCreatedByThisController": false,
+            "oldCacheRelocationClaim": false,
+            "sharedMutableCache": true,
+            "freshAllocationBaselineRequired": true,
+            "wholeCacheContentQualification": false,
+            "cacheHitAssumed": false
+          }
+        },
+        "knownCurrentUnmetInputs": {
+          "EActualNative117": false,
+          "EActualSwift23": false,
+          "rootCacheRelease": false,
+          "exactECache": "EXPLICIT_NEW_T2_ORIGIN_REQUIRES_ACTUAL_E_SUCCESSORS_THEN_FRESH_N_ADMISSION",
+          "historicalAbsentCacheObservation": {
+            "gitBlob": "15ab179afda32ee058c3d73475555522dc2a6396",
+            "bytes": 21504,
+            "sha256": "f1f910b691ad15fd844fa8b76962aa3c9f1d87c8e5af121d33e61c7cac5bae58"
+          },
+          "cacheLocationSuccessor": {
+            "gitBlob": "d8bab38c31c913ce202de6382bd47988e6c53ba8",
+            "bytes": 17812,
+            "sha256": "49614a8841d54a3e8cfb16419b7aabdff7501c2e7b8c72dfa924667ba7f1eb2a"
+          },
+          "sourcePreparationPhysicalObservation": {
+            "job": "job_6dfc50124d55487ca90dfc19cebab5da",
+            "rawBytes": 1717,
+            "sha256": "fee3ba18908319c7b0800791cab695c3f07cf6c57a21a56c9ffbd472056b980b",
+            "observedUTC": "2026-11-28T18:26:52Z",
+            "freeRootBytes": 3854450688,
+            "freeDevelopmentBytes": 8534429696,
+            "memAvailableBytes": 3132334080,
+            "minimumNativeMemoryBytes": 3221225472,
+            "nativeAdmissionGranted": false,
+            "allSixFreshNamespacesAbsent": true
+          },
+          "statement": "The dated older physical observation and historical ECache.sourcePreparationState are preserved provenance. Current Native9 is FAIL, Swift2 unrun, Root release absent, and no Native10 successor or current capacity is inferred.",
+          "native9Actual": "FAILED_SHARED_CACHE_GROWTH_CAP_NO_NEW_EVENTS",
+          "native10ReleaseSchemaSuccessor": "PENDING_EXACT_REVIEWED_PRODUCER_PINS",
+          "hostAvailability": "Root/W3 report Oracle connection_lost at2026-11-28T21:00:01.981404Z; no N retry or recovery."
+        },
+        "currentEPrerequisiteState": {
+          "status": "PRESERVED_NATIVE9_FAIL_NO_SWIFT2_OR_CACHE_RELEASE",
+          "exactReleaseAdmissionRemains": {
+            "file": "native64_release.py",
+            "bytes": 13574,
+            "sha256": "e87d4efa98bb2a5dd2c139e71ecaa12bc743d5c011e9a0d9de46995d6f7db9f7",
+            "mode": 384,
+            "gitBlob": "cbf0cb0d2ab6ef2bd50d92eec031dd24a6ad0d42"
+          },
+          "exactECacheBasisObjectUnchanged": true,
+          "oldSourcePreparationStateIsHistoricalAtFreezeNotCurrentAcceptance": true,
+          "native9Receipt": {
+            "gitBlob": "22f8b7bdf54f029ba3ef31748046c473e2592be8",
+            "bytes": 321992,
+            "sha256": "856fb3189a176103577c1ffb341c5e7196b4bb106e2cbbd6b2d718b320695e85",
+            "path": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/runtime-attempt9/receipt.json"
+          },
+          "failedStage": "First application build stopped by unchanged strict64MiB shared-cache growth guard; no new test events or qualified binary; final input/custody/source audits incomplete.",
+          "native10PrivateCacheSuccessor": "ROOT_OWNED_SOURCE_PREPARATION_PENDING_EXACT_MAIN_SWIFT_RELEASE_ADMISSION_PINS",
+          "automaticRetargetingPermitted": false,
+          "effect": "This source successor still refuses the preserved failed Native9 receipt. Before any execution, an explicit separately reviewed dependent release-helper/plan successor must bind the actual qualified Native10/Swift receipts and Root's exclusive ownership grant. A CLI hash or adequate capacity cannot override that prerequisite."
+        },
+        "originalOwnerAndInstalledControlsModified": false,
+        "originalRuntimeStatusesRewritten": false
+      }
+    }
+  ],
+  "wholeMainForwardAndInverseExact": true,
+  "wholePlanForwardAndInverseExact": true,
+  "mainRules": 11,
+  "mainOccurrences": 12,
+  "planFieldRules": 8,
+  "unchangedExistingCompleteFunctions": [
+    {
+      "name": "0:require",
+      "bytes": 82,
+      "sha256": "38ad9d5b50be85439928ad1d2e69734961c31e0ac4840c0eff7f80003b4cebb5"
+    },
+    {
+      "name": "0:identity",
+      "bytes": 92,
+      "sha256": "576b2884f218c3077b628b0d44033e6d6150cdd915fc36a178033e9aba6a06f3"
+    },
+    {
+      "name": "0:physical",
+      "bytes": 313,
+      "sha256": "6240d7d7a1b998874df096f3289069d0e7e96dadd0d83d97641b5b5b21c6fd2f"
+    },
+    {
+      "name": "0:stat_identity",
+      "bytes": 242,
+      "sha256": "6ec5a9595f60289e0955c8a4941ea578bb0b8cd7461d219cb6512c3ab7146b4a"
+    },
+    {
+      "name": "0:frozen",
+      "bytes": 753,
+      "sha256": "3a2acd1ef17b847a66ee064fa5783286f01ade91b0d577eeefd5fc419f00b4c0"
+    },
+    {
+      "name": "0:relative",
+      "bytes": 224,
+      "sha256": "d96e615ef91a96bfea31d384d9e630a15b2c09cd112b0b85dd6fe90e38938513"
+    },
+    {
+      "name": "0:sync_directory",
+      "bytes": 173,
+      "sha256": "5ab3cace5f73daf4d1c492e0b46be580ecaa386e9615d1968405fed3e8ec97be"
+    },
+    {
+      "name": "0:exclusive",
+      "bytes": 450,
+      "sha256": "a40a02720a30a7f9ade286d27fc54728f741a43f3274bf779e0f10044a6efb49"
+    },
+    {
+      "name": "0:source_inventory",
+      "bytes": 1293,
+      "sha256": "3e4f752c943552d6eb75e1034186f2cc1da086d71adbb75393f3186f0b941b6f"
+    },
+    {
+      "name": "0:allocation",
+      "bytes": 1845,
+      "sha256": "d82fb243afe49d3e77f6afe0c50e7e9b9d5a8890e98906506e9024fc9cacb64e"
+    },
+    {
+      "name": "0:normal",
+      "bytes": 201,
+      "sha256": "710b9c2f17276e9b7916c08edd9364b82db763c582d86e88b8b1838b72475ecd"
+    },
+    {
+      "name": "0:parse_events",
+      "bytes": 1634,
+      "sha256": "bc8db86765df1cd7c47ac6384432967c07a5befb3fc1313ac833ed504ebfc30b"
+    },
+    {
+      "name": "4:save_json",
+      "bytes": 460,
+      "sha256": "761345cd9f610eba05985e0e0abd83824df13334d2512fa776737c6efd62125f"
+    },
+    {
+      "name": "4:save",
+      "bytes": 177,
+      "sha256": "4c088b21d1d8b5753d9636d63671a88c57c54064e03b7f502c6876cf94e54fea"
+    },
+    {
+      "name": "4:checkpoint",
+      "bytes": 840,
+      "sha256": "afd5657906bbb76e4a82b5b2e894cb49e8d67f7adff309eb421093165fda03c1"
+    },
+    {
+      "name": "4:cache_identity",
+      "bytes": 144,
+      "sha256": "524d6a88b375500a93cd3d4baee78fb6f02641fba0ae995dc1b9a7017dd249f5"
+    },
+    {
+      "name": "4:guard",
+      "bytes": 1090,
+      "sha256": "79ab555697949b967141d6c9765aae4732ab98ede2a4e2643f4b9f4bc37ead7b"
+    },
+    {
+      "name": "4:observe",
+      "bytes": 170,
+      "sha256": "2b279567a48d514512fb1190b15c5aa6499056fc542ae621f17eed214014ac7d"
+    },
+    {
+      "name": "4:pin",
+      "bytes": 497,
+      "sha256": "765c5c182161c48c6f787e3ea90b6686f42d2eafcdd880b3783bc8022abfac0e"
+    },
+    {
+      "name": "4:mkdir_owned",
+      "bytes": 661,
+      "sha256": "4c2d5e3f43d02c957f3086884a4bccc40a627af3957a6fcf6ef7db91615bf795"
+    },
+    {
+      "name": "4:command",
+      "bytes": 783,
+      "sha256": "ca32d7785cf174429f932cad271262fc1a47c6b4de7bce38c6c87afc18782eea"
+    },
+    {
+      "name": "8:persist",
+      "bytes": 230,
+      "sha256": "3ef171bcfde036f5419613fe2a7972aa6eb38c43ddc8399e2d8ba562a0dd10d5"
+    },
+    {
+      "name": "4:terminal_resources",
+      "bytes": 2183,
+      "sha256": "7392eb00629a2ed1440c95251ebaac79e4ac3fabb5fff23ffee116d2eac9d340"
+    },
+    {
+      "name": "4:persist_terminal",
+      "bytes": 1508,
+      "sha256": "0a7cfcee544367029dd6b4a7631ef41a1f5e5ff3bb160b3a44381b282ae7cc1d"
+    },
+    {
+      "name": "4:terminal_failure",
+      "bytes": 1950,
+      "sha256": "542e1b6d67eb6a4b6226769a76f949a00c238347bf5e02e207363e1d7546c7f8"
+    },
+    {
+      "name": "4:fixture_directories",
+      "bytes": 885,
+      "sha256": "393561bc5e895928b427dd6166182826fee6859f47eb161bc56a3e0a026a611d"
+    },
+    {
+      "name": "4:interrupted",
+      "bytes": 124,
+      "sha256": "a20115b72404ef5e2bc26373f09c6c9f4db2d12ad0dfcfd300261396f5911e9c"
+    }
+  ],
+  "unchangedWholeConstants": [
+    "OWNER_CONTROLS",
+    "GROUPS",
+    "SUBCASES",
+    "ROOT_FLOOR / DEV_FLOOR",
+    "OUTPUT_CAP / CACHE_CAP / LOG_CAP",
+    "MAIN_SECONDS / FINAL_SECONDS"
+  ],
+  "exactC16FunctionReuse": {
+    "source": {
+      "gitBlob": "3481001e631e6ddf1013452492cddc35211e904b",
+      "bytes": 117343,
+      "sha256": "871ff45b481b256105edcf9252db54bc345a71a6114f10c9293b4a0f9098774d"
+    },
+    "functions": [
+      "qualified_metadata",
+      "validate_inputs"
+    ],
+    "peer": {
+      "gitBlob": "6c94a452236ed484f23705fd46519422f07c31a4",
+      "bytes": 4791,
+      "sha256": "f04d4a48a136a6b335e6ee2887fbf2198e4c5588263084624851dee694e8f2ec"
+    },
+    "releaseBlockAdaptation": [
+      "Use HERE for the retained N64 historical helper instead of C's DONOR.",
+      "Use the one N64 owner_plan rather than C run_plan.",
+      "Remove the resulting redundant self-equality of physicalOwner; exact shared EXPECTED and existing fresh physical-owner predicate remain."
+    ]
+  },
+  "preserved": {
+    "native64Events": 64,
+    "native64Parents": 31,
+    "native64Children": 33,
+    "ownedCommands": 10,
+    "productBuilds": 1,
+    "acceptedQueue10RetainedOnly": true,
+    "C16EventsSelected": 0,
+    "allSourceMapsAndSelections": true,
+    "allOriginalResourcesAndDeadlines": true,
+    "allF9AndNormalClosureBodies": true,
+    "allTerminalPersistenceBodies": true,
+    "oldN64AndInstalledPredecessorsImmutable": true,
+    "all90PreparationMembersUnchanged": true
+  },
+  "newContract": {
+    "actualNative117AndSwift23OriginalJobsRequired": true,
+    "copyReceiptAndManifestIndependent": true,
+    "qualifiedControlMetadataCount": 108,
+    "all108OriginalFullMetadataFinal": true,
+    "oldCbF0HistoryOnly": true,
+    "explicitRootReleaseAndFreshT2Baseline": true,
+    "copiedLowerOrOverlayOwnershipTransferred": false
+  },
+  "analysisDiagnostic": {
+    "scope": "V8 source-only",
+    "failure": "structuredClone is not exposed in this isolate; stopped before any write or host action.",
+    "resolution": "Use validated JSON-value clone only for source policy object with no unsafe integers. Preserve whole original plan bytes for inverse."
+  },
+  "noHostAction": true,
+  "noParserCompilerRuntime": true
+}
