@@ -1,0 +1,53 @@
+{
+  "schema": "pinkha-root-old767-archive-refusal-qualification-v1",
+  "source": {
+    "gitBlob": "2a8d13e8cc2d62c748c5f76b3f082e2fd0ef58a1",
+    "bytes": 68302,
+    "sha256": "d418c10726a8dfa45ff717697a572b8b744c7d6b67f945e5fab3691b6b00c9b3"
+  },
+  "originalTool": {
+    "gitBlob": "ab3a16c2ad743550af3fb54132aa75111a27b0ac",
+    "bytes": 2091,
+    "sha256": "3126aa44233bf76bbd1277befb9151ff08cf41f95478a550bf173a9b9059b13c"
+  },
+  "originalStdout": {
+    "gitBlob": "69ca21788e7ab537e19b65250edfd291ede3cdec",
+    "bytes": 1529,
+    "sha256": "14a2e551fef804e35b8c5ee220ecd073cbf1e4fcdf108bae8f6b432e452581b9"
+  },
+  "originalJob": "script_job_f159d28d4f1346c4afced4b29af24fe3",
+  "durationSeconds": 0.15,
+  "returncode": 1,
+  "status": "FAIL_BEFORE_PAYLOAD_OR_OUTPUT_NO_ARCHIVE_CUSTODY",
+  "error": {
+    "message": "old767 consumer admission: positive current process start ticks",
+    "type": "RuntimeError"
+  },
+  "effects": {
+    "payloadFilesOpened": 0,
+    "payloadBytesRead": 0,
+    "createdArtifacts": [],
+    "bytesWritten": 0,
+    "children": 0,
+    "sourceMutation": false,
+    "retiredFiles": 0,
+    "allOwnedDescriptorsClosed": true
+  },
+  "actualResourceSamples": [
+    {
+      "development": 890425344,
+      "root": 1178906624
+    },
+    {
+      "development": 890425344,
+      "root": 1178906624
+    }
+  ],
+  "capacityDecision": "Fresh actual ROOT1178906624 exceeds unchanged SDK827 installer gate1142173696. Preserve all caches; archive and retirement are paused as unnecessary for current metadata preparation. Retry exact installer only under its own unchanged fresh resource admission.",
+  "limitations": [
+    "The consumer helper's positive start-tick assumption refused actual process observation. No assertion changed and no process identity inferred.",
+    "Source review does not imply runtime success; no archive/candidate was created or qualified.",
+    "Observed free space is not attributed to any cache retirement."
+  ],
+  "retirementAuthorized": false
+}
