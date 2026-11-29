@@ -1,0 +1,90 @@
+{
+  "schema": "pinkha-network-files-t2-invocation-cancellation-acceptance-delta-v1",
+  "status": "PASS_EXACT_PRODUCTION_HELPER_EIGHT_CONTROLS",
+  "priorMatrix": {
+    "gitBlob": "0ccc112fed5ab2d12a5a604558cead926c8a133b",
+    "bytes": 16065,
+    "sha256": "749348ae68324d96a106619fa87d939268859067f2174aea9057af45ef59d915"
+  },
+  "scope": "Append only the new exact helper component result; every other prior network/Files/T2 row retains its own original status and prerequisites.",
+  "sourceCommit": "03a7e1b5d4183221b4ba55e17856097b4e7c1da8",
+  "production": {
+    "gitBlob": "38360897fff22c11cc36efc91ae5eaf5279fe8fa",
+    "bytes": 3606,
+    "sha256": "139e03ef7e5b3b1068cfd547c024774193a071d38fbc4217f978c43eabe80ac0"
+  },
+  "fixture": {
+    "gitBlob": "5728a42e18e80d418443f2a04acca8ee7327e3c2",
+    "bytes": 19730,
+    "sha256": "020ec8dd6a0afd485197232980a1d6688e73adc27c7d386788e8d90f3bbe224c"
+  },
+  "rootQualification": {
+    "gitBlob": "aa2dc697197d829a7acf62f330f9c18f1314ae6a",
+    "bytes": 9975,
+    "sha256": "e9ef713980d1b2ed9ad8bb04f8c599851bb61003049ff0924803dfc65f32a98c"
+  },
+  "originalJob": {
+    "id": "job_277169a14465",
+    "status": "succeeded",
+    "exitCode": 0,
+    "seconds": 6.91,
+    "start": "2026-11-29T13:57:55.851333+00:00",
+    "end": "2026-11-29T13:58:02.763698+00:00",
+    "error": null,
+    "truncated": false,
+    "outerSeconds": 240
+  },
+  "actualControlNames": [
+    "alreadyCancelledCallerDoesNotStartOperation",
+    "cancellationBeforeContinuationInstallationIsRemembered",
+    "cancellationBetweenContinuationAndTaskInstallationIsRemembered",
+    "admittedOperationIsCancelledCooperatively",
+    "successBeforeLateCancellationWins",
+    "failureBeforeLateCancellationWins",
+    "concurrentCompletionAndCancellationResumeExactlyOnce",
+    "publicSuccessAndOriginalErrorArePreserved"
+  ],
+  "concurrentIterations": 8,
+  "requiredGroups": [
+    "version",
+    "compile",
+    "run"
+  ],
+  "allGroupsNormallyClosed": true,
+  "sourceAndBinaryWholeBeforeAfter": true,
+  "allOwnedFDsClosed": true,
+  "observedRSSAndAllocation": {
+    "sampledOwnedGroupRSSBytes": 79597568,
+    "observedOwnedAllocationBytes": 18145280,
+    "finalResources": {
+      "availableMemoryBytes": 3554926592,
+      "minimumFreeBytes": {
+        "development": 660631552,
+        "root": 1327489024
+      },
+      "observedOwnedBytes": 18145280,
+      "sampledOwnedGroupRSSBytes": 0
+    },
+    "unchangedSmallComponentCaps": true,
+    "nativePoliciesNotModified": true
+  },
+  "originalFailedJobsRetained": [
+    {
+      "job": "job_dcba15b3fbfb",
+      "status": "FAIL"
+    },
+    {
+      "job": "job_3ab10c9666cf",
+      "status": "FAIL"
+    }
+  ],
+  "noRetestNeededForUnchangedExactHelperSource": true,
+  "notAcceptedByThisRow": [
+    "native Account.Select or the historical T2-L storage incident",
+    "current Heart WAL preservation behavior",
+    "full application, package, Apple or device behavior",
+    "Swift23, Native56, Native117, N64 or migration cohorts",
+    "independent-account cloud/file quota or missing wallet keys"
+  ],
+  "integration": "W3 may compose the exact source overlay with its normal retained map/provenance process; no active source map or W3 branch is changed by this publication."
+}

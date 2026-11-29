@@ -1,0 +1,75 @@
+{
+  "schema": "pinkha-swift8-exclusive-output-ownership-correction-v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "predecessor": {
+    "gitBlob": "e5c22a2cef2a51af84aaf266b27337cadfd5871e",
+    "bytes": 67250,
+    "sha256": "c5286c38632d99b91d766cf37eb80a014251f53eab36b2554965a8acf50e3b31"
+  },
+  "successor": {
+    "gitBlob": "099891b97d9d4099a77cb63d04ae253614fc542a",
+    "bytes": 68567,
+    "sha256": "7d9476c6218f6b121a18366cb75b828f684d0776c3df05cf021bfe26c0a525f5"
+  },
+  "actualBasis": {
+    "job": "job_dcba15b3fbfb",
+    "durationSeconds": 0.08,
+    "exitCode": 1,
+    "originalJob": {
+      "label": "original-job",
+      "gitBlob": "102c08f0204a58de516a45909a9ec9e5850834a3",
+      "bytes": 3722,
+      "sha256": "ae964b9dc0fc2abe074f114f8452adb56626bb134577eacabacad5ae12e5311d"
+    },
+    "stdout": {
+      "label": "final-stdout",
+      "gitBlob": "a9e3e48560d557501ea643377dad052b40da022d",
+      "bytes": 3006,
+      "sha256": "53847058bf2e1aac076054d34647630926c50cd695ce35c1dd882ab455080b9e"
+    },
+    "originalCommandRows": 0,
+    "error": "Swift8 component: private retained file mode",
+    "owner": [
+      "2064",
+      "1485192",
+      "17856",
+      "0",
+      "1002"
+    ],
+    "retainedNoAtimeReadback": {
+      "exitCode": 0,
+      "durationSeconds": 0.06,
+      "payloadBytes": 7076,
+      "helperWholeEqual": true,
+      "primaryGit": "44a8fc34d253e1611fe54ea4a43abeaddefad2a1"
+    }
+  },
+  "rules": [
+    {
+      "label": "fresh-output-only",
+      "before": "pinkha-w1-rpc-cancellation-swift-20261129-attempt1",
+      "after": "pinkha-w1-rpc-cancellation-swift-20261129-attempt2",
+      "occurrences": 1
+    },
+    {
+      "label": "require-existing-effective-root-group",
+      "before": "         os.getuid() == os.geteuid() == 0, \"fixed Oracle controller\")",
+      "after": "         os.getuid() == os.geteuid() == os.getegid() == 0, \"fixed Oracle controller\")",
+      "occurrences": 1
+    },
+    {
+      "label": "initialize-only-new-owned-root-before-children",
+      "before": "            os.mkdir(OUT.name, 0o700, dir_fd=parent)\n            OUTPUT_OWNED = True\n            CREATED.append(str(OUT))\n            FINAL[\"outputOwner\"] = meta(os.stat(OUT.name, dir_fd=parent, follow_symlinks=False))[:5]\n",
+      "after": "            os.mkdir(OUT.name, 0o700, dir_fd=parent)\n            OUTPUT_OWNED = True\n            CREATED.append(str(OUT))\n            new_root = acquire(OUT.name, DIRECTORY_FLAGS, parent=parent)\n            try:\n                inherited = meta(os.fstat(new_root))\n                need(stat.S_ISDIR(int(inherited[2])) and inherited[3] == \"0\" and\n                     inherited == meta(os.stat(OUT.name, dir_fd=parent, follow_symlinks=False)),\n                     \"same exclusively created output before ownership initialization\")\n                # A shared DEV parent may carry setgid. Normalize only this\n                # freshly created, descriptor-owned task root before any child.\n                os.fchown(new_root, 0, 0)\n                os.fchmod(new_root, 0o700)\n                os.fsync(new_root)\n                initialized = meta(os.fstat(new_root))\n                need(initialized[:2] == inherited[:2] and initialized[3:5] == [\"0\", \"0\"] and\n                     stat.S_IMODE(int(initialized[2])) == 0o700 and\n                     initialized == meta(os.stat(OUT.name, dir_fd=parent, follow_symlinks=False)),\n                     \"same new private root:root0700 output before creating children\")\n                FINAL[\"outputOwner\"] = initialized[:5]\n                FINAL[\"outputOwnershipInitialization\"] = {\n                    \"inheritedMetadata11\":inherited, \"initializedMetadata11\":initialized,\n                    \"onlyNewExclusiveOutputChanged\":True}\n            finally:\n                close(new_root)\n",
+      "occurrences": 1
+    }
+  ],
+  "wholeForwardAndReverse": true,
+  "unchanged": [
+    "All existing file ownership/permission assertions.",
+    "Both production/test sources and exact f9.",
+    "Every resource, time, file, RSS, source, tool and result gate.",
+    "Original attempt1 directory/source/result and failed original job."
+  ],
+  "scope": "Only the new exclusive descriptor-owned attempt2 task root is fchown0:0/fchmod0700 before any child directory or source creation; both metadata vectors retained. No parent, previous artifact, user data, repository or cache is changed."
+}

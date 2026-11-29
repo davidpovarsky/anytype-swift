@@ -1,0 +1,186 @@
+{
+  "schema": "pinkha-c-independent-swift-cancellation-async-cooperative-fixture-peer-v1",
+  "status": "SOURCE_CLEAR_SCOPED_NOT_RUNTIME_ACCEPTANCE",
+  "scope": "Only the new private one-waiter CancellationAsyncGate and six expression changes in admittedOperationIsCancelledCooperatively. Exact production383608 and previously reviewed other seven controls are reused, not reimplemented or rerun.",
+  "reviewer": "C /root/migration",
+  "productionOwner": "N /root/network_files",
+  "runtimeOwner": "Root",
+  "sources": {
+    "unchangedProduction": {
+      "gitBlob": "38360897fff22c11cc36efc91ae5eaf5279fe8fa",
+      "bytes": 3606,
+      "sha256": "139e03ef7e5b3b1068cfd547c024774193a071d38fbc4217f978c43eabe80ac0"
+    },
+    "originalTest": {
+      "gitBlob": "86e51c8434209bcd241cd5d1d6fecd4abc4daa68",
+      "bytes": 18075,
+      "sha256": "c72712bf249376f3cc1ca024593ed1530378ddf9c0e2d022e31a99a4d037dd83"
+    },
+    "currentTest": {
+      "gitBlob": "5728a42e18e80d418443f2a04acca8ee7327e3c2",
+      "bytes": 19730,
+      "sha256": "020ec8dd6a0afd485197232980a1d6688e73adc27c7d386788e8d90f3bbe224c"
+    },
+    "newGate": {
+      "gitBlob": "26123d40d791e2dd7bdbce395dc06c352c026573",
+      "bytes": 1622,
+      "sha256": "1786f54aee7619c49f8a65a6329a17a335804ffe48e2a350807239a98fab3119"
+    },
+    "fullInverse": {
+      "gitBlob": "134247c00bd9c2c505411c61718d5a07bac045f6",
+      "bytes": 9765,
+      "sha256": "03254b03b8169896b9a3cb73338b031b2ecad57de75673cc784d477c29b27e2f"
+    },
+    "contract": {
+      "gitBlob": "05e5ec0d50607267acb18af4a1ada4106178e638",
+      "bytes": 8851,
+      "sha256": "d2090ba347c0cdd29b3e9bad1054cdb3270c8fae03bd4687d55a3081ef0b7585"
+    }
+  },
+  "priorProductionAndEightControlSourcePeer": {
+    "gitBlob": "0040e650216b0a52bef221a5c0b9b4116358d836",
+    "bytes": 10538,
+    "sha256": "634fc756fd4e06bc740fe79bd09ad4c0744d8b8437a435099debacbb7774b36e"
+  },
+  "historicalOriginalLog": {
+    "pin": {
+      "gitBlob": "205830065f6ffe28140b40164ba1eba933b3888e",
+      "bytes": 857,
+      "sha256": "14501203d1696b0a33a181e2b8cb7e9d96d55564d4bfeda3faf5192da92157c9"
+    },
+    "wholeGitBytesSHAJoined": true,
+    "exactRows": [
+      {
+        "name": "alreadyCancelledCallerDoesNotStartOperation",
+        "status": "PASS"
+      },
+      {
+        "name": "cancellationBeforeContinuationInstallationIsRemembered",
+        "status": "PASS"
+      },
+      {
+        "name": "cancellationBetweenContinuationAndTaskInstallationIsRemembered",
+        "status": "PASS"
+      },
+      {
+        "error": "The operation must actually reach admission",
+        "name": "admittedOperationIsCancelledCooperatively",
+        "status": "FAIL"
+      },
+      {
+        "name": "successBeforeLateCancellationWins",
+        "status": "PASS"
+      },
+      {
+        "name": "failureBeforeLateCancellationWins",
+        "status": "PASS"
+      },
+      {
+        "name": "concurrentCompletionAndCancellationResumeExactlyOnce",
+        "status": "PASS"
+      },
+      {
+        "name": "publicSuccessAndOriginalErrorArePreserved",
+        "status": "PASS"
+      }
+    ],
+    "originalAggregateStatus": "FAIL",
+    "qualificationLimit": "This peer joins the exact already-retained result log. Root owns its original whole process/compiler/result qualification; the log alone is not a corrected runtime result or a complete scheduler diagnosis."
+  },
+  "independentWholeChecks": {
+    "wholeForwardExact": true,
+    "wholeReverseExact": true,
+    "twoRules": 2,
+    "exactSixExpressionChanges": true,
+    "sixCompleteAssertionLinesExact": true,
+    "allOtherSourceBytesExact": true,
+    "wholeHelperOccursOnce": true,
+    "wholeProductionExact": true,
+    "unchangedParentNames": true,
+    "helperBodyIncludingTrailingNewlinesExact": true,
+    "unchangedPackageAndStandaloneBindings": true,
+    "noSourceEditsOrSwiftParseCompileRunByC": true,
+    "fullForwardAndReverseAppliedIndependently": true
+  },
+  "exactDelta": {
+    "rule1": "Insert the exact whole1,622-byte helper before InvocationCancellationCases.",
+    "rule2": "Only launch/entered/release constructors become CancellationAsyncGate and their three waits gain await.",
+    "originalAndCurrentTotalTwoSourceBytes": [
+      21681,
+      23336
+    ],
+    "productionBytes": 3606,
+    "testBytes": 19730,
+    "unchangedAssertions": [
+      "        try cancellationCheck(installed.read(), \"The caller continuation must be installed\")",
+      "        try cancellationCheck(reachedAdmission && observed.launched && observed.admitted, \"The operation must actually reach admission\")",
+      "        try cancellationCheck(cancellationWon && result == .cancelled, \"Cancellation must complete the waiting caller\")",
+      "        try cancellationCheck(observed.released && observed.cancelled, \"The admitted worker must observe cancellation and finish within its gate\")",
+      "        try cancellationCheck(!observed.completed, \"The worker's later success must not complete the caller twice\")",
+      "        try cancellationCheck(!box.beginOperation(), \"The same box must never admit another operation\")"
+    ],
+    "unchangedJoins": [
+      "let result = await caller.value",
+      "release.open()",
+      "await worker.value"
+    ],
+    "sameParents": [
+      "alreadyCancelledCallerDoesNotStartOperation",
+      "cancellationBeforeContinuationInstallationIsRemembered",
+      "cancellationBetweenContinuationAndTaskInstallationIsRemembered",
+      "admittedOperationIsCancelledCooperatively",
+      "successBeforeLateCancellationWins",
+      "failureBeforeLateCancellationWins",
+      "concurrentCompletionAndCancellationResumeExactlyOnce",
+      "publicSuccessAndOriginalErrorArePreserved"
+    ],
+    "children": 0,
+    "concurrentIterations": 8
+  },
+  "stateReview": [
+    {
+      "case": "Open before waiter registration",
+      "reason": "resolve(true) stores outcome under NSLock even without a waiter. A later wait reads that outcome under the same lock and resumes its own continuation after unlocking; it does not schedule or retain the unused local deadline."
+    },
+    {
+      "case": "Waiter registration before open/deadline",
+      "reason": "waiter and timeout are installed together while the outcome is nil. The continuation callback itself is synchronous; awaiting the checked continuation suspends the task instead of blocking a cooperative executor thread."
+    },
+    {
+      "case": "Open wins after registration but before timer submission",
+      "reason": "The first resolver stores outcome and detaches both waiter and deadline while locked. Cancellation and resume occur after unlock. Later submission of the already-cancelled work item cannot take the nil-outcome branch or resume the continuation a second time."
+    },
+    {
+      "case": "Deadline wins",
+      "reason": "The same resolve(false) path owns the single terminal outcome and detaches state. A later open is inert. The test records false for the wait and its mandatory assertions still reject missing admission or release."
+    },
+    {
+      "case": "Open races deadline",
+      "reason": "Both use the same NSLock and guard outcome == nil. Exactly the first lock-protected transition captures the waiter; all subsequent resolvers return without callback."
+    },
+    {
+      "case": "Second concurrent waiter",
+      "reason": "The helper explicitly preconditions waiter == nil while outcome is unresolved. Each of the three fresh gates is awaited once by this fixed case; no unsupported multiple-waiter use is introduced."
+    },
+    {
+      "case": "Task cancellation while waiting",
+      "reason": "No cancellation handler opens the gate. The admitted worker still needs an explicit release or the independently scheduled false deadline, then is joined. Cancellation never substitutes for released == true."
+    }
+  ],
+  "cooperativeControlReachability": [
+    "The caller installs its continuation, attaches the actual worker handle, then opens launch.",
+    "The worker awaits launch, calls the real box.beginOperation, stores both facts, and opens entered.",
+    "The test awaits entered before cancelAndFail; the mandatory reachedAdmission/launched/admitted assertion is unchanged.",
+    "After the waiting caller returns, the test explicitly opens release and awaits the real worker value.",
+    "The worker samples Task.isCancelled and attempts its late success only after its release wait. All existing cancellation/no-second-completion/no-second-admission assertions remain exact."
+  ],
+  "boundaryQualifications": {
+    "deadline": "The Dispatch deadline is scheduled for .now()+5 seconds on the global queue. This is not a hard realtime guarantee of callback execution at exactly five seconds. The existing external runtime wall/resource owner remains mandatory.",
+    "taskValue": "The unchanged caller.value and worker.value joins still depend on the production continuation and task reaching completion; this source peer does not replace the external deadline.",
+    "nativeWork": "No forced native RPC interruption or actual native-work stopping guarantee is introduced.",
+    "selectedRuntime": "The current standalone runner still names all eight existing controls exactly. This source peer does not authorize a runtime replay or transfer Root's original seven individual results to a new aggregate.",
+    "inheritedLimits": "No assertion, selection, duration, production transition, native/account behavior or external runtime limit is weakened."
+  },
+  "findings": [],
+  "conclusion": "The narrow async scheduling correction is source-clear. It removes the synchronous blocking waits only from the failed cooperative case while preserving every required observation and join. Actual corrected execution remains Root-owned and NOT_RUN at this freeze."
+}

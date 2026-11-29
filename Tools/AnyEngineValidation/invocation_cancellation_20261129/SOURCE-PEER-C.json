@@ -1,0 +1,189 @@
+{
+  "schema": "pinkha-c-independent-invocation-cancellation-source-peer-v1",
+  "status": "SOURCE_CLEAR_SCOPED_NOT_COMPILED_OR_RUN_BY_REVIEWER",
+  "repository": "davidpovarsky/anytype-swift",
+  "source": {
+    "gitBlob": "38360897fff22c11cc36efc91ae5eaf5279fe8fa",
+    "bytes": 3606,
+    "sha256": "139e03ef7e5b3b1068cfd547c024774193a071d38fbc4217f978c43eabe80ac0"
+  },
+  "tests": {
+    "gitBlob": "86e51c8434209bcd241cd5d1d6fecd4abc4daa68",
+    "bytes": 18075,
+    "sha256": "c72712bf249376f3cc1ca024593ed1530378ddf9c0e2d022e31a99a4d037dd83"
+  },
+  "original": {
+    "gitBlob": "aecea43732aabf3b42dc6b74e86bfccd632c273f",
+    "bytes": 1658,
+    "sha256": "269f64eee36fa594015c1a68c8074f4a2d7cfe201bbbd97241b3e6a91da5ee69"
+  },
+  "contract": {
+    "gitBlob": "9c87586663465e01893bb34c62a9dec3c95f729d",
+    "bytes": 7566,
+    "sha256": "e68bcd7dd6a7ea13fd1565e9828cd6f263ae49e042e4661392623168940edb4d"
+  },
+  "inverse": {
+    "gitBlob": "4d7d5fa03e7a5f8e4d3737ed2e009b52aa7c9d4d",
+    "bytes": 7417,
+    "sha256": "7d5de3195467b8fe16a38cc6a6d2ef1d5088ea193050e607a26e8ab9a1a48f0a"
+  },
+  "adjacentWholeReadSources": {
+    "invocation": {
+      "gitBlob": "edc1e5ea79a2153068d80f8b7df1d7b906621e64",
+      "bytes": 6233,
+      "sha256": "bff284fa8a6c02ad95f39aea0da28660567f47625ec351dcec1d0dce8255836e"
+    },
+    "dispatchBindingAndCompletion": {
+      "gitBlob": "7f6862925605de7a15220f6c44dbf4d6d884113d",
+      "bytes": 3025,
+      "sha256": "e304f05ed114342795dbc3a603490311142d63f9a6a156bdcdafd68743e710cb"
+    }
+  },
+  "reviewScope": [
+    "whole new helper state transitions and public call placement",
+    "sticky cancellation before continuation or task registration",
+    "late task cancellation and completion-before-task-attachment race",
+    "one locked operation admission and terminal ownership",
+    "all eight finite source controls and eight synchronized completion/cancellation races",
+    "unchanged adjacent native RPC and completion semantics"
+  ],
+  "independentChecks": {
+    "wholeGitByteSHAJoins": true,
+    "fiveLiteralRulesForwardExact": true,
+    "fiveLiteralRulesReverseExact": true,
+    "publicGenericSendableSignatureExact": true,
+    "exactEightControlBodies": [
+      "alreadyCancelledCallerDoesNotStartOperation",
+      "cancellationBeforeContinuationInstallationIsRemembered",
+      "cancellationBetweenContinuationAndTaskInstallationIsRemembered",
+      "admittedOperationIsCancelledCooperatively",
+      "successBeforeLateCancellationWins",
+      "failureBeforeLateCancellationWins",
+      "concurrentCompletionAndCancellationResumeExactlyOnce",
+      "publicSuccessAndOriginalErrorArePreserved"
+    ],
+    "packageTestNamesExact": [
+      "alreadyCancelledCallerDoesNotStartOperation",
+      "cancellationBeforeContinuationInstallationIsRemembered",
+      "cancellationBetweenContinuationAndTaskInstallationIsRemembered",
+      "admittedOperationIsCancelledCooperatively",
+      "successBeforeLateCancellationWins",
+      "failureBeforeLateCancellationWins",
+      "concurrentCompletionAndCancellationResumeExactlyOnce",
+      "publicSuccessAndOriginalErrorArePreserved"
+    ],
+    "standaloneNamesAndFunctionReferencesExact": [
+      [
+        "alreadyCancelledCallerDoesNotStartOperation",
+        "alreadyCancelledCallerDoesNotStartOperation"
+      ],
+      [
+        "cancellationBeforeContinuationInstallationIsRemembered",
+        "cancellationBeforeContinuationInstallationIsRemembered"
+      ],
+      [
+        "cancellationBetweenContinuationAndTaskInstallationIsRemembered",
+        "cancellationBetweenContinuationAndTaskInstallationIsRemembered"
+      ],
+      [
+        "admittedOperationIsCancelledCooperatively",
+        "admittedOperationIsCancelledCooperatively"
+      ],
+      [
+        "successBeforeLateCancellationWins",
+        "successBeforeLateCancellationWins"
+      ],
+      [
+        "failureBeforeLateCancellationWins",
+        "failureBeforeLateCancellationWins"
+      ],
+      [
+        "concurrentCompletionAndCancellationResumeExactlyOnce",
+        "concurrentCompletionAndCancellationResumeExactlyOnce"
+      ],
+      [
+        "publicSuccessAndOriginalErrorArePreserved",
+        "publicSuccessAndOriginalErrorArePreserved"
+      ]
+    ],
+    "noNestedChildSelectors": true,
+    "concurrentLoopLiteral": "0..<8",
+    "noSourceEditsOrSwiftParserCompilerExecution": true
+  },
+  "stateModel": {
+    "initial": "continuation=nil,task=nil,cancelled=false,completed=false,operationStarted=false; every read/write of these fields belongs to the same NSLock",
+    "preCancelled": "cancelAndFail marks cancelled and completed even when no continuation/task exists. A later setContinuation resumes that newly supplied continuation with CancellationError after unlocking and returnsfalse. The public wrapper's guard returns before creating a Task.",
+    "registeredButNotStarted": "Cancellation after accepted continuation owns it and marks sticky terminal state. beginOperation refuses after this transition. A concurrently late setTask sees cancelled and cancels its supplied handle outside the lock.",
+    "admission": "beginOperation tests installed continuation, !completed, !cancelled and !operationStarted in one synchronous critical section and sets operationStarted only once. Cancellation after this point is cooperative; it does not prove work stopped.",
+    "taskAttachmentOrdering": [
+      "If setTask owns the lock first, cancellation captures its stored handle and cancels it outside the lock.",
+      "If cancellation owns the lock first, setTask does not retain the completed handle and cancels it afterward.",
+      "If success/failure owns the lock before setTask, the completed task is not retained; late cancellation is inert."
+    ],
+    "terminal": "takeContinuation success/error and cancelAndFail serialize on completed. Exactly one valid terminal transition detaches the only continuation. All later terminal attempts returnfalse. Continuation resume and Task.cancel occur after unlocking.",
+    "publicResultRace": "Success or original error that wins the lock before cancellation remains the caller's result. Cancellation that wins first retains CancellationError despite later worker completion.",
+    "lockSafety": "All box methods touching state are synchronous, with no await while locked. Every non-precondition branch unlocks. The single-continuation precondition protects invalid repeated installation; the public wrapper installs once."
+  },
+  "controls": [
+    {
+      "name": "alreadyCancelledCallerDoesNotStartOperation",
+      "reachability": "A detached caller explicitly cancels itself before invoking the public helper. The test requires CancellationError and an operation counter of zero."
+    },
+    {
+      "name": "cancellationBeforeContinuationInstallationIsRemembered",
+      "reachability": "Direct cancellation before registration is deterministic. A fallback return on erroneous acceptance makes the old lost-cancellation schedule fail without an infinite fake; late begin/resume/cancel are checked inert."
+    },
+    {
+      "name": "cancellationBetweenContinuationAndTaskInstallationIsRemembered",
+      "reachability": "A gated detached worker exists before the continuation. Cancellation occurs between the two registrations; the late attached task must observe its own cancellation and must not admit the operation. The worker is released and joined."
+    },
+    {
+      "name": "admittedOperationIsCancelledCooperatively",
+      "reachability": "Launch/entered/release gates prove the worker actually crossed beginOperation. Cancellation completes the caller; the admitted operation is separately released/joined and observes cancellation. Its later result and a second admission are refused."
+    },
+    {
+      "name": "successBeforeLateCancellationWins",
+      "reachability": "A locked success is followed by cancellation and error; only the success is accepted and returned."
+    },
+    {
+      "name": "failureBeforeLateCancellationWins",
+      "reachability": "A locked original sentinel error is followed by cancellation and success; only that error is accepted and returned."
+    },
+    {
+      "name": "concurrentCompletionAndCancellationResumeExactlyOnce",
+      "reachability": "Eight separate boxes each install a real checked continuation. Two independent DispatchQueue contenders both reach ready gates before two start permits are released. The joined winner counters sum to exactlyone, the continuation result matches that winner, and later attempts are inert.",
+      "limits": "This exercises eight competing schedules and does not require both winner types or claim exhaustive possible scheduling."
+    },
+    {
+      "name": "publicSuccessAndOriginalErrorArePreserved",
+      "reachability": "The unchanged public API returns one success and propagates the actual original sentinel error. The counter requires exactlytwo actual operation entries."
+    }
+  ],
+  "timingAndOwnership": {
+    "gateDeadlineSeconds": 5,
+    "dispatchGroupJoinDeadlineSeconds": 5,
+    "noSleepOrSpin": true,
+    "taskValueAwaits": "Task joins depend on the helper/control paths terminating. The external bounded owner remains necessary to terminate a defective or stalled runtime; the source peer is not an independent global runtime deadline.",
+    "realCheckedContinuationsAndTasks": true,
+    "noNativeRPCOrAccountsInTheseControls": true
+  },
+  "adjacentBehavior": {
+    "InvocationStillCallsSamePublicHelper": true,
+    "originalInternalTaskCancellationChecksRemain": true,
+    "actualDispatchPermitBeginRemainsImmediatelyBeforeNativeInvoke": true,
+    "completionFinishStillRunsAfterActualNativeRPCReturn": true,
+    "eventAndResponseBehaviorUnchangedByThisPatch": true,
+    "nativeStoppingGuarantee": false,
+    "arbitraryBlockingCancellationHandlerGuarantee": false
+  },
+  "limitations": [
+    "Source inspection is not observed Swift compilation or test execution; Root owns that separate Oracle route.",
+    "No full application, native RPC cancellation, account data, wire grammar or dispatch-boundary acceptance is claimed.",
+    "Operation cancellation remains cooperative after the locked admission point. Task.cancel may run an arbitrary handler synchronously; this patch does not forcibly interrupt such a handler.",
+    "The unchanged neighboring sources were whole-read for interface/ownership correspondence, not requalified as a full application build."
+  ],
+  "findings": [],
+  "requestedSourceCorrections": [],
+  "original8ControlRuntimeStateAtSourceFreeze": "NOT_RUN",
+  "sourcePeerOnly": true
+}

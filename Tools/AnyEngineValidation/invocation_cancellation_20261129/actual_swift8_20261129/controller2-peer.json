@@ -1,0 +1,69 @@
+{
+  "schema": "pinkha-swift8-fresh-root-ownership-n-independent-peer-v1",
+  "status": "SOURCE_CLEAR_NARROW_CORRECTION_ONLY",
+  "scope": "Exact three-block attempt2 correction; predecessor whole-controller peer reused, no repeated host or compiler operation.",
+  "source": {
+    "gitBlob": "099891b97d9d4099a77cb63d04ae253614fc542a",
+    "bytes": 68567,
+    "sha256": "7d9476c6218f6b121a18366cb75b828f684d0776c3df05cf021bfe26c0a525f5"
+  },
+  "inverse": {
+    "gitBlob": "1b867644e98e0e09063757701fb406763b3230e4",
+    "bytes": 4433,
+    "sha256": "8a3d81a7f1229c47b3ee071a7df6b051022694e5d0d42fc949db186b962ab231"
+  },
+  "contract": {
+    "gitBlob": "06495ad1c1cbcdb9513f4eb635789e37c26c1dd2",
+    "bytes": 8107,
+    "sha256": "fb6640b40e3cb8ac3f35d0813c9da64ba1a6b3cccb45139bbeaeb3678a08863b"
+  },
+  "predecessor": {
+    "gitBlob": "e5c22a2cef2a51af84aaf266b27337cadfd5871e",
+    "bytes": 67250,
+    "sha256": "c5286c38632d99b91d766cf37eb80a014251f53eab36b2554965a8acf50e3b31"
+  },
+  "predecessorPeer": {
+    "gitBlob": "bba993cd4d9b3295b603fbb148681919d78b9547",
+    "bytes": 6414,
+    "sha256": "fe0b194a44601f3b21d56d7684024430c29c680fdfb95072ac376139d0d20b75"
+  },
+  "checks": {
+    "counts": [
+      {
+        "label": "fresh-output-only",
+        "occurrences": 1
+      },
+      {
+        "label": "require-existing-effective-root-group",
+        "occurrences": 1
+      },
+      {
+        "label": "initialize-only-new-owned-root-before-children",
+        "occurrences": 1
+      }
+    ],
+    "forwardExact": true,
+    "reverseExact": true,
+    "predecessorPin": {
+      "gitBlob": "e5c22a2cef2a51af84aaf266b27337cadfd5871e",
+      "bytes": 67250,
+      "sha256": "c5286c38632d99b91d766cf37eb80a014251f53eab36b2554965a8acf50e3b31"
+    }
+  },
+  "observations": [
+    "Exclusive os.mkdir uses the previously verified physical parent descriptor; OUTPUT_OWNED and created-path evidence are latched before later initialization can fail.",
+    "Only the new attempt2 task root is acquired with O_DIRECTORY|O_NOFOLLOW|O_NOATIME|O_CLOEXEC. The existing acquire/close helpers track and close its descriptor under owned-signal masking.",
+    "The inherited descriptor metadata must be a directory owned by uid 0 and equal the still-named child. fchown(0,0), then fchmod(0700), then fsync affect only that descriptor.",
+    "The initialized metadata must keep the same device/inode, have root uid/gid and mode 0700, and exactly equal the name-bound complete eleven-field metadata. Both metadata vectors remain in FINAL.",
+    "Initialization and descriptor closure finish before the existing source/build/module-cache/temporary/xdg-cache loop or either source creation.",
+    "The initial uid/euid assertion now also requires existing egid 0. The controller does not change process credentials or the shared evidence parent.",
+    "Only attempt2 is named. Attempt1's inherited group, partial helper/result and failed original job remain unchanged.",
+    "Exact whole inverse proves all remaining private-file assertions, embedded f9 and two sources, eight selected controls, source/tool checks, deadlines and resource caps unchanged."
+  ],
+  "limitations": [
+    "Root's retained first actual failure supplies the historical SGID observation; this peer is a source review and makes no additional historical host observation.",
+    "No Python parser, compiler, child, test or runtime action was taken by N for this peer.",
+    "Final acceptance still requires the new original successful job, complete final stdout, three positively closed command groups, eight exact control names and all original final readbacks. No prior failure is relabeled."
+  ],
+  "findingCount": 0
+}

@@ -1,0 +1,150 @@
+{
+  "schema": "pinkha-invocation-cancellation-async-gate-two-source-recipe-v1",
+  "status": "SOURCE_FROZEN_CORRECTED_FIXTURE_NOT_RUN",
+  "production": {
+    "gitBlob": "38360897fff22c11cc36efc91ae5eaf5279fe8fa",
+    "bytes": 3606,
+    "sha256": "139e03ef7e5b3b1068cfd547c024774193a071d38fbc4217f978c43eabe80ac0"
+  },
+  "regression": {
+    "gitBlob": "5728a42e18e80d418443f2a04acca8ee7327e3c2",
+    "bytes": 19730,
+    "sha256": "020ec8dd6a0afd485197232980a1d6688e73adc27c7d386788e8d90f3bbe224c"
+  },
+  "sourceBytes": 23336,
+  "onlyStagedSourceNames": [
+    "WithUncancellableHandler.swift",
+    "WithUncancellableHandlerCancellationTests.swift"
+  ],
+  "compileArgv": [
+    "<Root-qualified-existing-absolute-swiftc>",
+    "-swift-version",
+    "6",
+    "-parse-as-library",
+    "-D",
+    "INVOCATION_CANCELLATION_STANDALONE",
+    "-module-name",
+    "ProtobufMessagesCancellationRegression",
+    "-module-cache-path",
+    "<exclusive-owned-module-cache>",
+    "<exclusive-owned-preparation>/WithUncancellableHandler.swift",
+    "<exclusive-owned-preparation>/WithUncancellableHandlerCancellationTests.swift",
+    "-o",
+    "<exclusive-owned-build>/invocation-cancellation-regression"
+  ],
+  "runArgv": [
+    "<whole-verified-owned-build>/invocation-cancellation-regression"
+  ],
+  "environment": {
+    "temporaryDirectory": "Root-owned private DEV temporary directory on Oracle or existing admitted Mac scratch",
+    "home": "Preserve existing HOME; do not repurpose it",
+    "network": "No dependency resolution or downloads required by this recipe"
+  },
+  "requiredModules": [
+    "Swift standard library",
+    "Foundation",
+    "Dispatch"
+  ],
+  "externalPackages": [],
+  "packageResolution": false,
+  "swiftPM": false,
+  "LibXCFramework": false,
+  "toolchain": {
+    "observedLocatorOnly": "/usr/local/bin/swiftc -> /mnt/development/tooling/swiftly/toolchains/6.4.3/usr/bin/swiftc",
+    "actualVersionAndBinaryQualification": "Root prerequisite; the locator is not compiler execution evidence",
+    "alternateApple": "The same two sources and flags can use an already-qualified xcrun-selected swiftc; no iOS SDK, simulator, signing or package graph is needed. Current Mac storage is blocked."
+  },
+  "bounds": {
+    "caseCount": 8,
+    "childCases": 0,
+    "concurrentIterations": 8,
+    "eachGateSeconds": 5,
+    "unboundedFakeRPCs": 0,
+    "sleeps": 0,
+    "compilerAndRunnerDeadline": "Set and enforce finite Root-owned separate compiler/runner deadlines, process-group closure, RSS and file caps before dispatch; no runtime grant or fit claim is conveyed by this source recipe."
+  },
+  "expectedStdout": {
+    "schema": "pinkha-invocation-cancellation-regression-v1",
+    "status": "PASS_EXACT_HELPER_EIGHT_CONTROLS",
+    "controlCount": 8,
+    "failureCount": 0,
+    "concurrentIterations": 8,
+    "controls": [
+      {
+        "name": "alreadyCancelledCallerDoesNotStartOperation",
+        "status": "PASS"
+      },
+      {
+        "name": "cancellationBeforeContinuationInstallationIsRemembered",
+        "status": "PASS"
+      },
+      {
+        "name": "cancellationBetweenContinuationAndTaskInstallationIsRemembered",
+        "status": "PASS"
+      },
+      {
+        "name": "admittedOperationIsCancelledCooperatively",
+        "status": "PASS"
+      },
+      {
+        "name": "successBeforeLateCancellationWins",
+        "status": "PASS"
+      },
+      {
+        "name": "failureBeforeLateCancellationWins",
+        "status": "PASS"
+      },
+      {
+        "name": "concurrentCompletionAndCancellationResumeExactlyOnce",
+        "status": "PASS"
+      },
+      {
+        "name": "publicSuccessAndOriginalErrorArePreserved",
+        "status": "PASS"
+      }
+    ],
+    "nativeRPCs": 0,
+    "accountReadsOrWrites": 0,
+    "fullApplicationAcceptance": false
+  },
+  "normalPackageRoute": {
+    "testFile": "Modules/ProtobufMessages/Tests/ProtobufMessagesTests/InvocationTests/WithUncancellableHandlerCancellationTests.swift",
+    "suite": "WithUncancellableHandlerCancellationTests",
+    "selectedMethods": [
+      "alreadyCancelledCallerDoesNotStartOperation",
+      "cancellationBeforeContinuationInstallationIsRemembered",
+      "cancellationBetweenContinuationAndTaskInstallationIsRemembered",
+      "admittedOperationIsCancelledCooperatively",
+      "successBeforeLateCancellationWins",
+      "failureBeforeLateCancellationWins",
+      "concurrentCompletionAndCancellationResumeExactlyOnce",
+      "publicSuccessAndOriginalErrorArePreserved"
+    ],
+    "exclude": "Do not select InvocationTests.testForLockInvoke or any other existing suite. Its infinite fake RPC is not an admissible control for this task.",
+    "requires": "Existing complete qualified Apple package dependencies if this optional package route is chosen. The dependency-free direct swiftc route is smaller."
+  },
+  "requiredRetention": [
+    "Exact complete original compiler and runner job envelopes, stdout/stderr and exit codes",
+    "Toolchain/driver and two source identities before and after",
+    "Real executable identity and owned process-group closure",
+    "All eight named PASS rows; no skipped or missing case",
+    "Original failures remain immutable if any check fails"
+  ],
+  "scope": "Only cancellation helper behavior and Swift 6 compilation of these exact source bytes. No native Account.Select, T2-L, app, device, module-wide, independent-account, cloud or deployment acceptance.",
+  "predecessorRecipe": {
+    "gitBlob": "1ae53e367386d01e50d92d14ce7ed6416ae75133",
+    "bytes": 5401,
+    "sha256": "a5c6785aba15c5589eb3667091a8574885536be45df5bb993f2afcb677b359bb"
+  },
+  "fixtureContract": {
+    "gitBlob": "05e5ec0d50607267acb18af4a1ada4106178e638",
+    "bytes": 8851,
+    "sha256": "d2090ba347c0cdd29b3e9bad1054cdb3270c8fae03bd4687d55a3081ef0b7585"
+  },
+  "fixtureInverse": {
+    "gitBlob": "134247c00bd9c2c505411c61718d5a07bac045f6",
+    "bytes": 9765,
+    "sha256": "03254b03b8169896b9a3cb73338b031b2ecad57de75673cc784d477c29b27e2f"
+  },
+  "validationScope": "The prior failed eight-control run remains FAIL. Root must bind this exact 19,730-byte fixture plus unchanged 3,606-byte production helper in a fresh bounded namespace. The original eight required names/assertions and compiler flags are unchanged."
+}
