@@ -1,0 +1,24 @@
+{
+  "content": [
+    {
+      "text": "{\"ok\":false,\"interpreter\":\"python3\",\"sudo\":false,\"cwd\":null,\"cleanup\":true,\"command\":[\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_78962deb22c646a785fcbf97e0ff08e7/script.py\"],\"output\":\"{\\\"numericAdmission\\\": {\\\"admittedAt\\\": 1795995017.642145, \\\"freeBytes\\\": 1364512768, \\\"liveFloorBytes\\\": 2147483648, \\\"ownedCapBytes\\\": 67108864, \\\"requiredFreeBytes\\\": 2214592512}}\\nTraceback (most recent call last):\\n  File \\\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_78962deb22c646a785fcbf97e0ff08e7/script.py\\\", line 34, in <module>\\n    require(admission[\\\"freeBytes\\\"]>=FLOOR+OWNED,\\\"intake fresh admission\\\")\\n  File \\\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_78962deb22c646a785fcbf97e0ff08e7/script.py\\\", line 7, in require\\n    if not ok: raise ValueError(why)\\n               ^^^^^^^^^^^^^^^^^^^^^\\nValueError: intake fresh admission\",\"duration\":0.19,\"returncode\":1,\"hub_request_id\":\"hreq_19654c77f13a4bcc\"}",
+      "type": "text"
+    }
+  ],
+  "isError": false,
+  "structuredContent": {
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_78962deb22c646a785fcbf97e0ff08e7/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.19,
+    "hub_request_id": "hreq_19654c77f13a4bcc",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "{\"numericAdmission\": {\"admittedAt\": 1795995017.642145, \"freeBytes\": 1364512768, \"liveFloorBytes\": 2147483648, \"ownedCapBytes\": 67108864, \"requiredFreeBytes\": 2214592512}}\nTraceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_78962deb22c646a785fcbf97e0ff08e7/script.py\", line 34, in <module>\n    require(admission[\"freeBytes\"]>=FLOOR+OWNED,\"intake fresh admission\")\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_78962deb22c646a785fcbf97e0ff08e7/script.py\", line 7, in require\n    if not ok: raise ValueError(why)\n               ^^^^^^^^^^^^^^^^^^^^^\nValueError: intake fresh admission",
+    "returncode": 1,
+    "sudo": false
+  }
+}

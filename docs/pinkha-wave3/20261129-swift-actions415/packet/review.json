@@ -1,0 +1,252 @@
+{
+  "actualRuntimeAcceptance": false,
+  "correction": {
+    "activation": "Unattached pin follower preserves old true ready flags and window only as literal predecessor data. Root must bind the new publication and a fresh rootWindow; no activation, watch, cancellation, compiler, generator or typecheck was performed here.",
+    "after": {
+      "bytes": 47715,
+      "git": "46ab11e1f61c0cb0c4a0eb625651bfccff6647ba",
+      "path": "hosted_swift_job.after.py",
+      "sha256": "2ef16a919d72cd0c02251fa38f48c9fafbae6137276788864c59de73f09dd9fa"
+    },
+    "before": {
+      "bytes": 47639,
+      "git": "0e599caf0981a6c6d50077dbec86a47e4c7236ab",
+      "path": "Tools/AnyEngineValidation/w3_current_swift_generation_hosted_20261129/hosted_swift_job.py",
+      "sha256": "592723d5e094f5a9557c4be1f4dbb6c9eac8f2d581bee5585577839799d0e83e"
+    },
+    "inverse": {
+      "bytes": 932,
+      "git": "3ff578671553f1f03ec5d2fedf4c4c34977872bd",
+      "path": "actions-media-type-full-inverse.json",
+      "sha256": "e23e83a971254c28f1a6a0ef82669aeb657505d31bb12db5004a052299079c3e"
+    },
+    "literalAfter": "\"Accept\":(\"application/vnd.github+json\" if role.startswith(\"completed-swift-\") else \"application/octet-stream\")",
+    "literalBefore": "\"Accept\":\"application/octet-stream\"",
+    "requestChangedFields": [
+      "jobCaller.bytes",
+      "jobCaller.sha256"
+    ],
+    "requestFollower": {
+      "bytes": 17000,
+      "git": "653c20e0e8485fe92906858ec9798fe986294012",
+      "path": "request.pin-follower.json",
+      "sha256": "52f915e1de9ec104e81971f74fa540146339c11dd9ae47734ef335aed650fe2f"
+    },
+    "requestInverse": {
+      "bytes": 1122,
+      "git": "d4b58f368dcdb62e68c7354248d2bff635347548",
+      "path": "request-full-inverse.json",
+      "sha256": "2cb03d1a025361a07c576805c782d3cb83ea56f2dbae2e4b5912e7f8cf44231d"
+    },
+    "sourceProof": {
+      "allOtherSourceOneSpliceInverse": true,
+      "beforeAndAfterWholePrefixExact": true,
+      "changedDeclarations": [
+        "download_artifact"
+      ],
+      "declarations": 17,
+      "generationTypecheckBranchWholeExact": true,
+      "optionalTestsRun": 0,
+      "redirectTokenStrippingWholeExact": true,
+      "schema": "pinkha-swift-Actions-Accept-one-source-change-proof-v1",
+      "stageInputRoutingWholeExact": true,
+      "urlWhitelistWholeExact": true,
+      "wholeUnchangedDeclarations": [
+        "require",
+        "remaining",
+        "digest",
+        "write",
+        "relative",
+        "safe_file",
+        "original_copy",
+        "allowed_url",
+        "ExactAssetRedirect",
+        "interruption",
+        "StagePoll",
+        "qualified_inputs",
+        "qualify_swift_request",
+        "stage_swift_inputs",
+        "run_swift_generation",
+        "main"
+      ]
+    },
+    "unchanged": [
+      "generation caller and hosted input helper whole bytes",
+      "receipt and output split-origin schemas",
+      "original ten-command generation origin 46315551150",
+      "only-missing Protocol typecheck branch",
+      "712 original current source inputs and protected 19 paths",
+      "two-file exact formatting comparison",
+      "release asset Accept application/octet-stream",
+      "exact endpoint IDs and host/path whitelist",
+      "redirect Authorization stripping",
+      "token stripping before compiler",
+      "API version 2022-11-28",
+      "native branches and all phase floors/caps/deadlines/lifecycle"
+    ]
+  },
+  "diagnosis": {
+    "cause": "The authenticated Actions artifact ZIP endpoint received the release-asset Accept value application/octet-stream. Its documented Accept value is application/vnd.github+json.",
+    "documentation": {
+      "bytes": 532,
+      "git": "2fa6057bb1c12d9c96cbbbebfdca6ea3e0644ebc",
+      "path": "github-actions-download-contract.json",
+      "sha256": "16a623cdaf81b8ebc74bcb844e05d3a582a22763bbab162cc67b63326dd0a83a"
+    },
+    "evidenceBoundary": "The original log locates the Actions completed-generation input staging failure. No per-asset response body or remote compiler failure is invented.",
+    "observed": "The original job log and job-failure.json identify HTTP Error 415: Unsupported Media Type in download_artifact, called by stage_swift_inputs. Eight metadata commands completed and closed before the failure.",
+    "officialEndpoint": "https://docs.github.com/en/rest/actions/artifacts?apiVersion=2022-11-28#download-an-artifact",
+    "sourceOrderInference": "The immutable completed archive loop starts with completed-swift-owner; identifying that first role is an inference from the unchanged source order, not a separately retained HTTP response header."
+  },
+  "distinctConnectorCustody": {
+    "GitHubDownloads": 0,
+    "admission": {
+      "MemAvailableBytes": 3503763456,
+      "freeBytes": 1200750592,
+      "requiredFreeBytes": 721420288,
+      "requiredMemoryBytes": 536870912,
+      "unix": 1795995522.957157
+    },
+    "archives": [
+      {
+        "archive": {
+          "bytes": 218082,
+          "mode": 384,
+          "path": "/var/lib/pinkha-current-swift-run-46322417717-connector-custody-20261129-1/owner.evidence.original.zip",
+          "sha256": "50d0339859d87595985bec848047125cfcf5631031be00f85138feb7298c4172"
+        },
+        "expandedBytes": 744502,
+        "memberCount": 59,
+        "memberIndex": {
+          "bytes": 16560,
+          "mode": 384,
+          "path": "/var/lib/pinkha-current-swift-run-46322417717-connector-custody-20261129-1/owner.zip-members.original.json",
+          "sha256": "0fe1ab790cd37822dcf424a919118ebab1c13e2e4e6a2a681f18f743aea1fa9d"
+        },
+        "role": "owner"
+      },
+      {
+        "archive": {
+          "bytes": 386270,
+          "mode": 384,
+          "path": "/var/lib/pinkha-current-swift-run-46322417717-connector-custody-20261129-1/swift.evidence.original.zip",
+          "sha256": "1d794ce3db2897b3148a8af2bdbb48d968cc2e84107736abdf439f041d91021b"
+        },
+        "expandedBytes": 1471460,
+        "memberCount": 26,
+        "memberIndex": {
+          "bytes": 8353,
+          "mode": 384,
+          "path": "/var/lib/pinkha-current-swift-run-46322417717-connector-custody-20261129-1/swift.zip-members.original.json",
+          "sha256": "8bc9f2e3945551850814c1c4c3e1d5ac4acb1d59b4234a821b3719e558c8a985"
+        },
+        "role": "swift"
+      }
+    ],
+    "archivesExpandedOnDisk": false,
+    "childrenStarted": 0,
+    "connectorFileReadAttempts": 2,
+    "elapsedSeconds": 0.85,
+    "exactBodyRecovery": "Canonical reserialization of the returned receipt and embedded job-failure objects reproduced the actual whole-file lengths and SHA256 hashes; both immutable Git blobs were then read back and independently rehashed.",
+    "freeAfter": 1200087040,
+    "inputRefs": {
+      "bytes": 1443,
+      "git": "ddc20640df24407ce36937240e6e366eb7e4a3cf",
+      "path": "connector-input-refs.json",
+      "sha256": "35001fb7270c75ec4d1df0fc69ac3f3ca8a3c6f6e11faf64e81188b9af676d89"
+    },
+    "jobID": "0097a260ac1d",
+    "limits": {
+      "freshFreeBytes": 721420288,
+      "liveFreeBytes": 671088640,
+      "maxExpandedBytes": 16777216,
+      "maxPackedBytes": 1048576,
+      "maxRetainedBytes": 2097152,
+      "memoryAvailableBytes": 536870912,
+      "workAndCleanupSeconds": 45
+    },
+    "originalIntakeFloorChanged": false,
+    "peakResidentBytes": 58396672,
+    "reader": {
+      "bytes": 8623,
+      "git": "8c532cfb99376c04e2f109281a7e18921cb83e62",
+      "path": "connector_custody_reader.py",
+      "sha256": "03987488480eaf1aae26b7e4cd4c9b79b7ffcefd22ca237dd23efef1a5991e67"
+    },
+    "receipt": {
+      "bytes": 28756,
+      "git": "c7a3981921ceff7e9fc324bc0482753065ddbc45",
+      "path": "originals/connector-custody-receipt.original.json",
+      "sha256": "3e876368331f58c3703e2497e02d43e775a2b0a81f871628dd6d95f6a62ab982"
+    },
+    "receiptPhysical": {
+      "bytes": 28756,
+      "mode": 384,
+      "path": "/var/lib/pinkha-current-swift-run-46322417717-connector-custody-20261129-1/receipt.json",
+      "sha256": "3e876368331f58c3703e2497e02d43e775a2b0a81f871628dd6d95f6a62ab982"
+    },
+    "retainedLogicalBytesBeforeReceipt": 639331,
+    "signedCapabilities": "Refreshed for the two already-fetched ephemeral connector file IDs only. Signed URLs were not retained in this public source/evidence packet.",
+    "status": "PASS_TWO_EXISTING_CONNECTOR_ZIPS_WHOLE_MEMBERS_NO_EXECUTION",
+    "wholeZIPHashesAndAllMemberCRCSHA256Checked": true
+  },
+  "failedRun": {
+    "allCommandExitCodesZero": true,
+    "allCommandGroupsPositivelyAbsent": true,
+    "allKnownGroupsClosed": true,
+    "attempt": 1,
+    "commandCount": 8,
+    "completedPhases": [],
+    "consumer": "cb9430da8b84e4e0c3c54ab3d3aa63de57cfed5d",
+    "failure": {
+      "message": "HTTP Error 415: Unsupported Media Type",
+      "type": "HTTPError"
+    },
+    "freeBytesAfter": 47306678272,
+    "generatorInvocations": 0,
+    "initialFreeBytes": 47618088960,
+    "job": "current-swift",
+    "jobCallerSHA256": "592723d5e094f5a9557c4be1f4dbb6c9eac8f2d581bee5585577839799d0e83e",
+    "jobID": 141533370251,
+    "phaseMaterializations": 0,
+    "protocolTypecheckInvocations": 0,
+    "repository": "davidpovarsky/anytype-swift",
+    "requestSHA256": "87397d3f0640dcfbc4d70a7f9868d6e9f5562da6ee6a56f26f0dd10d437a5fc0",
+    "rootWindow": "root-current-swift-missing-typecheck-49d16088-20261129-1",
+    "runID": 46322417717,
+    "source": "888b23b92803513d4875c72c5e23dc20d221fc5c",
+    "stagingGroupsClosed": true,
+    "startedNativePhase": null
+  },
+  "nextStep": {
+    "generatorReplay": false,
+    "nativeReplay": false,
+    "required": "Root-owned fresh request/window binding and one same missing-typecheck continuation.",
+    "staging": "Fresh authenticated immutable inputs are still needed on the future runner; the failed attempt never reached phase restoration."
+  },
+  "originalHostIntake": {
+    "actualFreeBytes": 1364512768,
+    "beforeMkdirAndChildStart": true,
+    "children": 0,
+    "downloads": 0,
+    "elapsedSeconds": 0.19,
+    "jobID": "78962deb22c6",
+    "originalFloorUnchanged": true,
+    "originalRequiredFreeBytes": 2214592512,
+    "provider": {
+      "bytes": 2194,
+      "git": "e00723cb0547eb0bfaa82eedfd535c4af7ff5397",
+      "path": "originals/host-intake-not-admitted.original.json",
+      "sha256": "4c44fadd1f64f2bd401cdb1d6483cd25b15e413b37d46378a6d12869a42106cc"
+    },
+    "status": "NOT_ADMITTED"
+  },
+  "runtimeStatus": {
+    "appRuntime": "NOT_ESTABLISHED",
+    "currentNative46315551122": "PREVIOUSLY_QUALIFIED_TWO_ARM_PRODUCT_UNCHANGED",
+    "currentTypecheck": "NOT_RUN",
+    "originalGeneration46315551150": "TEN_ORIGINAL_COMMANDS_PASSED_BEFORE_PRESERVATION_REFUSAL"
+  },
+  "schema": "pinkha-swift-actions-media-type-failure-custody-and-source-review-v1",
+  "status": "PASS_LITERAL_FAILURE_CUSTODY_AND_MINIMAL_SOURCE_CORRECTION"
+}
