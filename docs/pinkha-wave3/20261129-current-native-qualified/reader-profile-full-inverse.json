@@ -1,0 +1,38 @@
+{
+  "afterSHA256": "7b63ef1eab7f7ae8a42fd2a742890f5e35a343d3a884a0da033376fdf242bf4c",
+  "beforeSHA256": "38cbbd0b67da7037a92dec176d95d2efc9117b842ea9560520654c78faddc586",
+  "operations": [
+    {
+      "after": "import os,stat,json,hashlib,zipfile,tarfile,io,plistlib,time,signal,resource",
+      "before": "import os,stat,json,hashlib,zipfile,tarfile,io,plistlib,time,signal",
+      "occurrences": 1
+    },
+    {
+      "after": "START=time.monotonic()\nREAD_ADMISSION=688*1024**2\nREAD_LIVE=640*1024**2\nMEMORY_ADMISSION=512*1024**2\nMEMORY_BOUND=512*1024**2\nprior_as_limit=resource.getrlimit(resource.RLIMIT_AS)\nresource.setrlimit(resource.RLIMIT_AS,(min(MEMORY_BOUND,prior_as_limit[0]) if prior_as_limit[0]!=resource.RLIM_INFINITY else MEMORY_BOUND,prior_as_limit[1]))\ndef deadline_signal(signum,frame):raise TimeoutError(\"55 second read-only qualification deadline\")\nsignal.signal(signal.SIGALRM,deadline_signal);signal.alarm(55)\ndef require",
+      "before": "START=time.monotonic()\ndef require",
+      "occurrences": 1
+    },
+    {
+      "after": "require(v.f_bavail*v.f_frsize>=READ_LIVE,'distinct source-evidence reader live floor')\n require(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024<=MEMORY_BOUND,'bounded reader peak resident memory')",
+      "before": "require(v.f_bavail*v.f_frsize>=2*1024**3+128*1024**2,'qualification original live floor and reserve')",
+      "occurrences": 1
+    },
+    {
+      "after": "print(json.dumps({'stage':'source-evidence-reader-admission','atEpoch':time.time(),'freeBytes':initial_free,'requiredFreeBytes':READ_ADMISSION,'liveFloorBytes':READ_LIVE,'memAvailableBytes':mem,'requiredMemAvailableBytes':MEMORY_ADMISSION,'maximumAddressSpaceBytes':MEMORY_BOUND,'sourceProfileChangedOnly':True,'originalIntakeAndNativeFloorsUnchanged':True,'archiveReadsStarted':0,'childrenStarted':0}),flush=True)\nrequire(initial_free>=READ_ADMISSION,'distinct source-evidence reader admission')\nrequire(mem>=MEMORY_ADMISSION,'qualification memory')",
+      "before": "require(initial_free>=2*1024**3+128*1024**2+1024**2,'qualification admission')\nrequire(mem>=512*1024**2,'qualification memory')",
+      "occurrences": 1
+    },
+    {
+      "after": "'initialMemAvailableBytes':mem,'readerPolicy':{'admissionBytes':READ_ADMISSION,'liveFloorBytes':READ_LIVE,'memoryAdmissionBytes':MEMORY_ADMISSION,'maximumAddressSpaceBytes':MEMORY_BOUND,'deadlineSeconds':55,'maximumReviewBytes':256*1024,'originalIntakeAndNativeFloorsChanged':False},'finalFreeBytes':os.statvfs(BASE).f_bavail*os.statvfs(BASE).f_frsize,'peakResidentBytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,'qualificationChildrenStarted':0",
+      "before": "'initialMemAvailableBytes':mem,'qualificationChildrenStarted':0",
+      "occurrences": 1
+    },
+    {
+      "after": "'peakResidentBytes':report['peakResidentBytes'],'finalFreeBytes':report['finalFreeBytes'],'elapsedSeconds':time.monotonic()-START},sort_keys=True))",
+      "before": "'elapsedSeconds':time.monotonic()-START},sort_keys=True))",
+      "occurrences": 1
+    }
+  ],
+  "originalCompilerAndIntakeUnchanged": true,
+  "schema": "full-source-reader-profile-inverse-v1"
+}

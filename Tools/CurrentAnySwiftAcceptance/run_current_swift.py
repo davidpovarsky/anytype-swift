@@ -576,6 +576,200 @@ def qualify_original_mini13(root, evidence, spec, receipt, sdk_before, original_
             "originalGroupClosure": closure}
 
 
+def qualify_original_host_engine8(root, evidence, spec, receipt, sdk_before):
+    """Reuse the actual 6f Host7/Engine1 after fresh current dependency admission."""
+    binding = spec["reuseHostEngine8"]
+    packages = ("PinkhaAnyHost", "PinkhaAnyEngine")
+    require(binding.get("enabled") is True and binding.get("packages") == list(packages)
+            and receipt.get("reusedMethods") == 13,
+            "the exact original Mini13 join must precede Host7/Engine1 reuse")
+    archive = whole(root / binding["archive"]["path"], MIB)
+    require(len(archive) == binding["archive"]["bytes"]
+            and digest(archive) == binding["archive"]["sha256"]
+            and git_blob(archive) == binding["archive"]["gitBlob"],
+            "whole original 6f archive differs")
+    with zipfile.ZipFile(io.BytesIO(archive)) as zipped:
+        rows = zipped.infolist()
+        require(len(rows) == len({row.filename for row in rows}) == 199
+                and sum(row.file_size for row in rows) == 4404871
+                and all(not row.is_dir() and not row.flag_bits & 1
+                        and not Path(row.filename).is_absolute()
+                        and ".." not in Path(row.filename).parts
+                        and "\\" not in row.filename and row.file_size <= 4 * MIB
+                        for row in rows), "original 6f member inventory differs")
+        members = {row.filename: zipped.read(row) for row in rows}
+    # Every member CRC is checked; only original immutable bytes are retained.
+    original = decode(members["receipt.original.json"])
+    require(original["sourceCommit"] == binding["sourceCommit"]
+            and original["runID"] == binding["runID"] and original["runAttempt"] == "1"
+            and original["status"] == "FAIL" and original["actualMethods"] == 8
+            and original["reusedMethods"] == 13 and original["expectedMethods"] == 22
+            and original["error"] == {"type": "ValueError",
+                                      "message": "pinkhaanyui-selected-tests failed: 1"},
+            "original failed aggregate or completed cohort identity differs")
+    closure = original["ownerClosure"]
+    require(closure["allKnownGroupsClosed"] is True and not closure["unresolved"]
+            and len(closure["groups"]) == len(set(closure["groups"])) == 35
+            and set(closure["groups"]) == set(closure["positivelyAbsent"])
+            and not original["preservationErrors"],
+            "original 6f groups or preservation lack positive recorded closure")
+    def member_ref(ref):
+        prefix = original["evidence"] + "/"
+        require(ref["path"].startswith(prefix), "original evidence reference escaped its root")
+        name = ref["path"][len(prefix):]
+        require(name in members and ".." not in Path(name).parts, "original reference missing")
+        value = members[name]
+        require(digest(value) == ref["sha256"]
+                and ("bytes" not in ref or len(value) == ref["bytes"]),
+                "original whole reference differs: " + name)
+        return value
+    commands = {row["label"]: row for row in original["commands"]}
+    require(len(commands) == len(original["commands"]) == 35, "original command census differs")
+    recorded_groups = set()
+    for label, row in commands.items():
+        result = decode(member_ref(row["result"]))
+        started = decode(members["commands/" + label + "/started.json"])
+        exited = decode(member_ref(result["processExitReceipt"]))
+        log = member_ref(row["log"])
+        require(result["ownedGroupObservationStatus"] == row["group"] == "ABSENT_ESRCH"
+                and result["ownedGroupPresentAfterExit"] is False
+                and not result["termination"] and not result["cleanupErrors"]
+                and result["pgid"] == started["pgid"] == exited["pgid"] == row["pgid"]
+                and result["exitCode"] == exited["exitCode"] == row["exitCode"]
+                and result["status"] == row["status"]
+                and result["argv"] == started["argv"] == exited["argv"] == row["argv"]
+                and len(log) == result["logBytes"] and digest(log) == result["logSHA256"],
+                "an original command has incomplete custody/closure: " + label)
+        require((row["exitCode"] == 1 and row["status"] == "FAIL_COMMAND")
+                if label == "pinkhaanyui-selected-tests"
+                else (row["exitCode"] == 0 and row["status"] == "PASS_COMMAND"),
+                "original command outcome differs: " + label)
+        recorded_groups.add(row["pgid"])
+    require(recorded_groups == set(closure["groups"]), "original group census differs")
+    # These are historical closure records, never probes of reused process IDs.
+    require(original["toolchain"] == receipt["toolchain"],
+            "actual compiler/runtime differs from original Host7/Engine1")
+    require(decode(members["sdk-before.json"]) == sdk_before,
+            "whole current 1025-file imported SDK differs from original 6f")
+    original_inputs = decode(members["inputs.original.json"])
+    require(digest(members["inputs.original.json"]) == binding["originalInputs"]["sha256"]
+            and len(members["inputs.original.json"]) == binding["originalInputs"]["bytes"]
+            and git_blob(members["inputs.original.json"]) == binding["originalInputs"]["gitBlob"]
+            and original["inputSHA256"] == binding["originalInputs"]["sha256"],
+            "original input table differs")
+    for field in ("controlInputs", "selectedTestSources", "dependencyPins", "resolution", "cohorts"):
+        require(original_inputs[field] == spec[field],
+                "original current source/control/selection contract differs: " + field)
+    require(original["source"]["testSources"] == spec["selectedTestSources"],
+            "original selected test bodies differ")
+    for path, row in original["originalControlInputs"].items():
+        value = members["original-controls/" + path]
+        require(len(value) == row["bytes"] and digest(value) == row["sha256"],
+                "original retained control differs: " + path)
+    original_caller = members["original-controls/Tools/CurrentAnySwiftAcceptance/run_current_swift.py"]
+    require(len(original_caller) == binding["originalCaller"]["bytes"]
+            and digest(original_caller) == binding["originalCaller"]["sha256"]
+            and git_blob(original_caller) == binding["originalCaller"]["gitBlob"],
+            "original 6f caller differs")
+    old_mini, current_mini = original["reusedMini13"], receipt["reusedMini13"]
+    for key in ("status", "sourceCommit", "runID", "runAttempt", "originalAggregateStatus",
+                "newlyExecutedMethods", "reusedMethods", "cases", "currentSourceAndRuntimeJoin",
+                "currentResolvedPins", "graphRootsNormalizedOnly", "originalGroupClosure"):
+        require(old_mini[key] == current_mini[key], "original a14/6f Mini13 join differs: " + key)
+    require(old_mini["currentSourceCommit"] == original["sourceCommit"]
+            and current_mini["currentSourceCommit"] == receipt["sourceCommit"],
+            "original/current Mini13 source admission differs")
+    for key in ("archive", "events", "log"):
+        value = member_ref(old_mini[key])
+        require(len(value) == current_mini[key]["bytes"]
+                and digest(value) == current_mini[key]["sha256"],
+                "original Mini13 whole evidence differs: " + key)
+    for path, tree in binding["wholeModuleTrees"].items():
+        require(original["source"]["moduleTrees"][path] == tree
+                == receipt["source"]["moduleTrees"][path],
+                "original Host/Engine dependency module differs: " + path)
+    directory = evidence / "reused-original-host-engine8"
+    archive_ref = write(directory / "artifact.original.zip", archive)
+    original_receipt_ref = write(directory / "receipt.original.json", members["receipt.original.json"])
+    original_inputs_ref = write(directory / "inputs.original.json", members["inputs.original.json"])
+    original_cohorts = {row["package"]: row for row in original["cohorts"]}
+    require(len(original["cohorts"]) == 2 and set(original_cohorts) == set(packages),
+            "original passed cohort census differs")
+    reused, local_modules = [], set()
+    for name in packages:
+        label, cohort = name.lower(), spec["cohorts"][name]
+        require(cohort["library"] == "xctest", "original Host/Engine test library differs")
+        prior = original["dependencyResolution"][name]
+        current = receipt["dependencyResolution"][name]
+        for key in ("pins", "checkoutStates"):
+            require(prior["qualified"][key] == current["qualified"][key],
+                    "original " + name + " actual dependency " + key + " differs")
+        old_lock = members["locks/resolved/" + name + ".Package.resolved"]
+        require(pins(old_lock) == current["qualified"]["pins"]
+                and old_lock == members["locks/after/" + name + ".Package.resolved"],
+                "original resolved/tested lock differs: " + name)
+        started = decode(members["commands/" + label + "-selected-tests/started.json"])
+        old_root, old_work = started["cwd"], original["work"]
+        def graph_identity(value, checkout_root, work_root):
+            if isinstance(value, dict):
+                return {key: graph_identity(item, checkout_root, work_root)
+                        for key, item in value.items()}
+            if isinstance(value, list):
+                return [graph_identity(item, checkout_root, work_root) for item in value]
+            if isinstance(value, str):
+                for prefix, marker in (
+                        (checkout_root + "/Modules/", "$ROOT/Modules/"),
+                        (checkout_root + "/Dependencies/Hanlin/", "$ROOT/Dependencies/Hanlin/"),
+                        (work_root + "/scratch/" + name + "/checkouts/",
+                         "$WORK/scratch/" + name + "/checkouts/")):
+                    if value.startswith(prefix):
+                        return marker + value[len(prefix):]
+            return value
+        old_graph = decode(members["commands/" + label + "-graph/original.log"])
+        new_graph = decode(whole(evidence / ("commands/" + label + "-graph/original.log")))
+        require(graph_identity(old_graph, old_root, old_work)
+                == graph_identity(new_graph, str(root), receipt["work"]),
+                "complete current dependency graph differs beyond owned roots: " + name)
+        for node in prior["qualified"]["nodes"]:
+            prefix = old_root + "/Modules/"
+            if node["path"].startswith(prefix):
+                relative = node["path"][len(prefix):]
+                require("/" not in relative and "Modules/" + relative in binding["wholeModuleTrees"],
+                        "unbound local source in original Host/Engine graph")
+                local_modules.add("Modules/" + relative)
+        for suffix in ("selected-tests", "tested-source"):
+            require(commands[label + "-" + suffix]["status"] == "PASS_COMMAND"
+                    and commands[label + "-" + suffix]["exitCode"] == 0,
+                    "original test/source check did not pass: " + name)
+        changes = set(filter(None, members[
+            "commands/" + label + "-tested-source/original.log"].decode().split("\0")))
+        require(changes <= {"Modules/" + package + "/Package.resolved"
+                            for package in spec["cohorts"]}, "original tested source changed")
+        log = members["commands/" + label + "-selected-tests/original.log"]
+        xunit = members["tests/" + name + "/original-xunit.xml"]
+        cases = qualify_xctest(xunit, log.decode(), cohort)
+        require(len(cases) == cohort["expectedMethods"]
+                and original_cohorts[name]["status"] == "PASS_EXACT_CURRENT_METHODS"
+                and original_cohorts[name]["cases"] == cases
+                and digest(xunit) == original_cohorts[name]["evidence"]["sha256"],
+                "original exact XCTest cases/terminals differ: " + name)
+        reused.append({"package": name, "status": "PASS_REUSED_ORIGINAL_CURRENT_METHODS",
+                       "reusedMethods": len(cases), "newlyExecutedMethods": 0, "cases": cases,
+                       "log": write(directory / name / "original.log", log),
+                       "xunit": write(directory / name / "original-xunit.xml", xunit),
+                       "currentResolvedPins": current["qualified"]["pins"]})
+    require(local_modules == set(binding["wholeModuleTrees"])
+            and sum(row["reusedMethods"] for row in reused) == 8,
+            "original exact local dependency scope or eight-method count differs")
+    return {"status": "PASS_REUSED_ORIGINAL_HOST7_ENGINE1", "reusedMethods": 8,
+            "newlyExecutedMethods": 0, "cohorts": reused, "archive": archive_ref,
+            "receipt": original_receipt_ref, "inputs": original_inputs_ref,
+            "sourceCommit": original["sourceCommit"], "runID": original["runID"],
+            "runAttempt": original["runAttempt"], "originalAggregateStatus": original["status"],
+            "originalGroupClosure": closure, "currentSourceCommit": receipt["sourceCommit"],
+            "currentSourceAndRuntimeJoin": "PASS", "graphRootsNormalizedOnly": True}
+
+
 def execute(args, spec, receipt):
     root, hanlin = args.root.resolve(), args.hanlin_source.resolve()
     require(root == Path(os.environ.get("GITHUB_WORKSPACE", "")).resolve(),
@@ -708,8 +902,16 @@ def execute(args, spec, receipt):
             receipt["reusedMini13"] = qualify_original_mini13(
                 root, evidence, spec, receipt, sdk_before, original_reader)
             receipt["reusedMethods"] = 13
+        if spec.get("reuseHostEngine8"):
+            receipt["reusedHostEngine8"] = qualify_original_host_engine8(
+                root, evidence, spec, receipt, sdk_before)
+            receipt["reusedMethods"] += 8
+        receipt["qualifiedMethods"] = receipt["reusedMethods"]
         for name, cohort in spec["cohorts"].items():
-            if name == "PinkhaAnyHanlin" and receipt["reusedMethods"] == 13:
+            if name == "PinkhaAnyHanlin" and receipt.get("reusedMini13", {}).get("reusedMethods") == 13:
+                continue
+            if name in ("PinkhaAnyHost", "PinkhaAnyEngine") and receipt.get(
+                    "reusedHostEngine8", {}).get("reusedMethods") == 8:
                 continue
             label = name.lower()
             directory = evidence / "tests" / name
@@ -750,8 +952,10 @@ def execute(args, spec, receipt):
             receipt["cohorts"].append({"package": name, "cases": cases, "evidence": terminal,
                                        "status": "PASS_EXACT_CURRENT_METHODS"})
             receipt["actualMethods"] += len(cases)
+            receipt["qualifiedMethods"] = receipt["actualMethods"] + receipt["reusedMethods"]
         receipt["qualifiedMethods"] = receipt["actualMethods"] + receipt["reusedMethods"]
-        expected_fresh = 9 if receipt["reusedMethods"] == 13 else 22
+        expected_fresh = {0: 22, 13: 9, 21: 1}.get(receipt["reusedMethods"])
+        require(expected_fresh is not None, "unreviewed original reuse count")
         require(receipt["actualMethods"] == expected_fresh and receipt["qualifiedMethods"] == 22,
                 "fixed 22 methods lack exact fresh/reused coverage")
         require(not owner.run(["git", "ls-files", "--others", "--exclude-standard", "-z", "--", "Modules"],
@@ -762,7 +966,9 @@ def execute(args, spec, receipt):
         sdk_after = verify_sdk(root, spec)
         require(sdk_after == sdk_before, "terminal actual SDK source differs")
         receipt["sdkAfter"] = write(evidence / "sdk-after.json", sdk_after)
-        receipt.update(status=("PASS_CURRENT_ANY_SWIFT_PACKAGES_9_PLUS_ORIGINAL_MINI13"
+        receipt.update(status=("PASS_CURRENT_ANY_SWIFT_PACKAGES_1_PLUS_ORIGINAL_HOST_ENGINE8_AND_MINI13"
+                               if receipt["reusedMethods"] == 21 else
+                               "PASS_CURRENT_ANY_SWIFT_PACKAGES_9_PLUS_ORIGINAL_MINI13"
                                if receipt["reusedMethods"] else "PASS_CURRENT_ANY_SWIFT_PACKAGES_22"),
                        phase="COMPLETE")
     except BaseException as exc:
@@ -792,6 +998,8 @@ def execute(args, spec, receipt):
         for signum, handler in old_handlers.items():
             signal.signal(signum, handler)
         print(json.dumps({"status": receipt["status"], "actualMethods": receipt["actualMethods"],
+                          "reusedMethods": receipt.get("reusedMethods", 0),
+                          "qualifiedMethods": receipt.get("qualifiedMethods", 0),
                           "receipt": str(evidence / "receipt.original.json"),
                           "allKnownGroupsClosed": receipt["ownerClosure"]["allKnownGroupsClosed"]}), flush=True)
 

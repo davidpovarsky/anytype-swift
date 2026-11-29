@@ -1192,7 +1192,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 16
+          fetch-depth: 32
           persist-credentials: false
       - name: Checkout the exact current original Hanlin inputs
         uses: actions/checkout@v4

@@ -7142,12 +7142,10 @@
       "Modules/PinkhaAnyHost/Sources": "c847015af89e183e79e63667ceb0f1f5f56764de"
     },
     "currentHostTreeWithOnlyFixtureTryCorrection": "66036b3664eb5585b04efc871bdcac9e473511f9",
-    "newlyExecutedMethods": 9,
+    "newlyExecutedMethods": 1,
     "reusedMethods": 13,
     "qualifiedMethods": 22,
     "remainingCohorts": {
-      "PinkhaAnyHost": 7,
-      "PinkhaAnyEngine": 1,
       "PinkhaAnyUI": 1
     },
     "actualRuntimeComparison": "Exact original Xcode/Swift/macOS/executable/developerDir; a difference refuses reuse.",
@@ -7157,6 +7155,63 @@
     "directOwnerRunCalls": {
       "originalFull22": 40,
       "continuation9": 38,
+      "maximumUnchanged": 48,
+      "newReuseHelperChildren": 0,
+      "continuation1": 34
+    },
+    "mountedMiniAppAcceptance": "NOT_RUN",
+    "nativeOrAppAcceptance": "NOT_RUN"
+  },
+  "reuseHostEngine8": {
+    "enabled": true,
+    "packages": [
+      "PinkhaAnyHost",
+      "PinkhaAnyEngine"
+    ],
+    "sourceCommit": "6f857df53f1c3541a813ddce0b2d615740d8c62a",
+    "runID": "46315975604",
+    "runAttempt": "1",
+    "jobID": "141512821125",
+    "originalAggregateStatus": "FAIL",
+    "archive": {
+      "path": "Tools/CurrentAnySwiftAcceptance/originals/6f-run-46315975604.original.zip",
+      "bytes": 761424,
+      "sha256": "39b3086da02b470fe3a3a84a7c112db8c963daa30674f4da1a4533037a361c4e",
+      "gitBlob": "dce4d760c0fcfebcaca11678aa190dfbd8449957",
+      "artifactID": "15332531448"
+    },
+    "originalInputs": {
+      "bytes": 293407,
+      "sha256": "27148c9ee1c5bc33d91f04661015f04d2a03ee9f9dd036b4b635cf6830b152d2",
+      "gitBlob": "10a01fc021db5dcd8eae1e0e5cae7b02188f9305"
+    },
+    "originalCaller": {
+      "bytes": 46590,
+      "sha256": "5739496f962a1be1ef9a003cb46b845c69d009f05e57538481701b2ed2c53dd2",
+      "gitBlob": "88c2ca341077349359855bd078a11ede101f20a3"
+    },
+    "wholeModuleTrees": {
+      "Modules/PinkhaAnyHost": "66036b3664eb5585b04efc871bdcac9e473511f9",
+      "Modules/PinkhaAnyEngine": "7d957187c2164e751f6a7340db7f0caaa9999093",
+      "Modules/PinkhaAnyIntegration": "dc5ad218fa53d4857ee9d6ea6680b8ae283ad0c0",
+      "Modules/PinkhaKit": "9f21a55bf089e0898848dcde2bdc9cdcbaa09eee"
+    },
+    "newlyExecutedMethods": 1,
+    "reusedMethods": 8,
+    "previouslyRequalifiedMiniMethods": 13,
+    "totalReusedMethods": 21,
+    "qualifiedMethods": 22,
+    "remainingCohorts": {
+      "PinkhaAnyUI": 1
+    },
+    "actualRuntimeComparison": "Exact original Xcode/Swift/macOS/executable/developerDir; any difference refuses reuse.",
+    "actualDependencyComparison": "All four authentic current resolutions still run. Host/Engine complete dependency graphs differ only in owned absolute roots; all actual pins, locations, versions, revisions, checkout states and four local whole module trees remain exact.",
+    "originalCommandsAndClosurePreserved": true,
+    "historicalProcessGroupsReprobed": false,
+    "directOwnerRunCalls": {
+      "originalFull22": 40,
+      "originalContinuation9": 38,
+      "continuation1": 34,
       "maximumUnchanged": 48,
       "newReuseHelperChildren": 0
     },

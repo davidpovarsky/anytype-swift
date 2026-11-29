@@ -1,0 +1,2785 @@
+{
+  "MobileHeader": {
+    "bytes": 5925,
+    "sha256": "215d79a3e53ac08c1d7c366dbda7c1e609728681b14f2b598b3deb7f75fe21a6"
+  },
+  "ServiceHeader": {
+    "bytes": 152895,
+    "sha256": "c26fcf9a7e866352ac950934f32c0a9669dea9d69072a135f1b5e2e1aaa80bc6"
+  },
+  "allOriginalCollectionsWholeHashed": true,
+  "allOriginalCommandJoinsClosed": true,
+  "applicationAcceptanceClaimed": false,
+  "archives": {
+    "evidence": {
+      "bytes": 29417359,
+      "path": "/var/lib/pinkha-current-native-run-46315551122-20261129-2/commands/download-evidence-original-evidence/original.log",
+      "sha256": "0623b622e4eab5f29a6635b248e770c03806aa3a4de40e78b2b43f7143ea8645"
+    },
+    "products": {
+      "bytes": 202712561,
+      "path": "/var/lib/pinkha-current-native-run-46315551122-20261129-2/commands/download-products-original-evidence/original.log",
+      "sha256": "5916761400eacf5a4fa31a0b72b1922222fdd9bad11d62bd9a0113843f04e1e5"
+    }
+  },
+  "binding": {
+    "bytes": 6998,
+    "sha256": "1fd4e171fd6b8443ca7c2f7c9cd7fdfe5f8657b77b158df5560a39ed148fd4b6"
+  },
+  "combinedArchive": {
+    "bytes": 202350173,
+    "member": "pinkha-current-native-49d16088d173-46315551122-1/phases/native-assemble/Lib.xcframework.zip",
+    "sha256": "3651d9300744dd5a005f9a0b22576cf4e90628eb7f2d71245f29f0bc840113d1"
+  },
+  "commandTotal": 43,
+  "commands": [
+    {
+      "argv": [
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/toolchain/go/bin/go",
+        "version"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 1889,
+        "sha256": "eae0b5064df599a7f807121a6ff17d7280d8cd0b084e2f0eff8ecf78793c5de8"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-prepare",
+      "exit": {
+        "bytes": 689,
+        "sha256": "e99c8423e96d935f7e9b98abfd1408a2eea9ec0e194a30c604a52a9da61aacff"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 33,
+        "sha256": "c6f1c8d54aedc3afa72560d934397ad6c33b28f1b4d3546ec53176439b2397d5"
+      },
+      "name": "go-version",
+      "pgid": 2537,
+      "phase": "native-prepare",
+      "result": {
+        "bytes": 1153,
+        "sha256": "09387b959ba3507fd19eeb5a2024cfcd5869edbc060afdf7ddb5b760db874f35"
+      },
+      "started": {
+        "bytes": 431,
+        "sha256": "1aa1bc9c87dc13a01eb8713bfe33ae9974ee98bee943e922eaab4df5ae4194b5"
+      },
+      "timeoutSeconds": 30
+    },
+    {
+      "argv": [
+        "xcodebuild",
+        "-version"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 1729,
+        "sha256": "880d413ae78898c4fee8ce4f5821b02275dbc29f1141e5ba642e9857144c0bce"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-prepare",
+      "exit": {
+        "bytes": 606,
+        "sha256": "030e9ec64a46524b57dfaf02fb4aaae5c74724527ed47315e19ee681ec686772"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 33,
+        "sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77"
+      },
+      "name": "xcode-version",
+      "pgid": 2609,
+      "phase": "native-prepare",
+      "result": {
+        "bytes": 1072,
+        "sha256": "ff51b8f5fde6a7afd1bf5667dfec96653353c548e48def12248b8558fd87d7e3"
+      },
+      "started": {
+        "bytes": 348,
+        "sha256": "733d83ec3507df26985fa9d4487b85a11dde1e4f2a839aff8e9db2029368b756"
+      },
+      "timeoutSeconds": 30
+    },
+    {
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphoneos",
+        "--show-sdk-version"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 1809,
+        "sha256": "9f92e847903e089e5d57af2c1cd4790b6869fa51ba64486bbaed94693e2c143a"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-prepare",
+      "exit": {
+        "bytes": 640,
+        "sha256": "2b07c0615d4f110698cc5626e316f9c4070726370faa19b3763c8fc0ee4ef789"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 5,
+        "sha256": "7b01c549928398a045692f24bcac7803b348524cdd76f21265b02984b2ba556a"
+      },
+      "name": "iphoneos-version",
+      "pgid": 2613,
+      "phase": "native-prepare",
+      "result": {
+        "bytes": 1110,
+        "sha256": "94fa6a7341bfdcd96849f5bac8543a561808c8af28a8c49d7f3f27b0ed555810"
+      },
+      "started": {
+        "bytes": 382,
+        "sha256": "688446341db7dac1a53ed8032596064f7d999553b0f8d1ab3e76c2b63b0964a2"
+      },
+      "timeoutSeconds": 30
+    },
+    {
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphoneos",
+        "--show-sdk-build-version"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 1815,
+        "sha256": "7f857c6787ca05b5abd71fad4f8655af60e3babec6ab0c83ac980fee72e3ca11"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-prepare",
+      "exit": {
+        "bytes": 645,
+        "sha256": "645bc4a85cb11f375bc77c30e0d8cc1038c8d31952a5689a5f0290d51dabc02d"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 7,
+        "sha256": "62cbab419e9a35d0a85cc03b9d4bb98e5dae96591632655688ac714805d333be"
+      },
+      "name": "iphoneos-build",
+      "pgid": 2640,
+      "phase": "native-prepare",
+      "result": {
+        "bytes": 1113,
+        "sha256": "4240ab71dad37658f08f67e1ed355c23562eae3dd0ce9896dbd53bfe72292b10"
+      },
+      "started": {
+        "bytes": 389,
+        "sha256": "7df84379518611c9c3d6df5dec2df9747ece3c02d2c34b72df39ab437d737095"
+      },
+      "timeoutSeconds": 30
+    },
+    {
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-version"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 1836,
+        "sha256": "0bade035a5c9bec1bba114bf40246606c511dd580d8ccce4108fe7529d64dfb0"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-prepare",
+      "exit": {
+        "bytes": 648,
+        "sha256": "4596a8f308cd71e774c9bc134c9cdb471b24920e9cbec441ffb2216e085e0528"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 5,
+        "sha256": "7b01c549928398a045692f24bcac7803b348524cdd76f21265b02984b2ba556a"
+      },
+      "name": "iphonesimulator-version",
+      "pgid": 2643,
+      "phase": "native-prepare",
+      "result": {
+        "bytes": 1125,
+        "sha256": "f6dcb16bbec18d9117c4e67d62e677a81f75ab02f500eb82452aab3456ddd3ef"
+      },
+      "started": {
+        "bytes": 390,
+        "sha256": "8c4ab17fbb207d0b028524d5765162f6d8aba1fada012d617b842e8faf3d10ce"
+      },
+      "timeoutSeconds": 30
+    },
+    {
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-build-version"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 1845,
+        "sha256": "c857251a64279f7fd6edc11264e3272ba200c389b38599e6fd4a54e46846d8f3"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-prepare",
+      "exit": {
+        "bytes": 653,
+        "sha256": "94ee6067d4bdfbe7aa7eec28eae4f3a3cf7e3104eae2cde324dda5dad9fb30e6"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 7,
+        "sha256": "62cbab419e9a35d0a85cc03b9d4bb98e5dae96591632655688ac714805d333be"
+      },
+      "name": "iphonesimulator-build",
+      "pgid": 2649,
+      "phase": "native-prepare",
+      "result": {
+        "bytes": 1128,
+        "sha256": "b43c602f31d836d989417d0fb55fd8ed7fa1fba78c12ef37142f57fb15a830ee"
+      },
+      "started": {
+        "bytes": 396,
+        "sha256": "cc403ed883d86f802cd9ebb8847f8ca856e6929982e9940999c2813e201a7b13"
+      },
+      "timeoutSeconds": 30
+    },
+    {
+      "argv": [
+        "xcrun",
+        "nm",
+        "--no-llvm-bc",
+        "-g",
+        "-j",
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-prepare/native-dependencies/ios-arm64/original-expanded/libtantivy_go.a"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 2179,
+        "sha256": "9405c93a0b0adef28b86a305a37c2aabf079c4b8a8c259abe432646be920926e"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-prepare",
+      "exit": {
+        "bytes": 808,
+        "sha256": "329e36448b446f807dbd00fd0a068ade76e5dda03483a8506bfd74fb00bc920b"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 4577490,
+        "sha256": "8f3d1325be04a2536246233f05132a024462397172af80a341c546fa9c8ec2d1"
+      },
+      "name": "tantivy-ios-arm64-original-symbols",
+      "pgid": 2796,
+      "phase": "native-prepare",
+      "result": {
+        "bytes": 1296,
+        "sha256": "f69185dea1f74fc49020b700167bd19bdb1846e3530e7f6549b56adca14589e4"
+      },
+      "started": {
+        "bytes": 545,
+        "sha256": "ee7193e13d228f262118a4f7edf9bdf67e7186d8d036c08cd466e1b9fca0ade4"
+      },
+      "timeoutSeconds": 120
+    },
+    {
+      "argv": [
+        "xcrun",
+        "nm",
+        "--no-llvm-bc",
+        "-g",
+        "-j",
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-prepare/native-dependencies/ios-arm64/libtantivy_go.a"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 2141,
+        "sha256": "3d894829b8c7def6541804e041703575badbb10d54dfe7117134cbc8b7f37cd0"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-prepare",
+      "exit": {
+        "bytes": 792,
+        "sha256": "6d780e3b7bffa76a74a7ad2a6e156986ebc04b26445e77b042ccadb6b63c73c5"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 4577490,
+        "sha256": "8f3d1325be04a2536246233f05132a024462397172af80a341c546fa9c8ec2d1"
+      },
+      "name": "tantivy-ios-arm64-native-symbols",
+      "pgid": 2836,
+      "phase": "native-prepare",
+      "result": {
+        "bytes": 1278,
+        "sha256": "1f0fa8d682a92a99e774e9b1dc7435e93bda27946248bbecba96d69bfbd66ead"
+      },
+      "started": {
+        "bytes": 528,
+        "sha256": "7573412b529a1aed2dba2fb37b6c28dd49038943da80d30b555f0d3ab8686ec4"
+      },
+      "timeoutSeconds": 120
+    },
+    {
+      "argv": [
+        "xcrun",
+        "nm",
+        "--no-llvm-bc",
+        "-g",
+        "-j",
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-prepare/native-dependencies/ios-arm64-sim/original-expanded/libtantivy_go.a"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 2196,
+        "sha256": "9090a1ba4d3833afc9ff1c71167058a55dab3524c51c5366d93bac9754d6844f"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-prepare",
+      "exit": {
+        "bytes": 813,
+        "sha256": "d3a66e9f9dd5f0b5f4005816ab6416783e2947fc12deec9a478ed373db9ea565"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 4569074,
+        "sha256": "7bb681ae14803d7802e80d68ed990931f13134aac6285db6d2e13c5ba69a7021"
+      },
+      "name": "tantivy-ios-arm64-sim-original-symbols",
+      "pgid": 2876,
+      "phase": "native-prepare",
+      "result": {
+        "bytes": 1305,
+        "sha256": "07e466be54a1e14f4a9eed20af701aac1bbc4859c061f1315c160ee459d574a8"
+      },
+      "started": {
+        "bytes": 550,
+        "sha256": "b9950650e840a2271d72f16983e0b153e1be373678cd87977c22fd1c0fc7dd5c"
+      },
+      "timeoutSeconds": 120
+    },
+    {
+      "argv": [
+        "xcrun",
+        "nm",
+        "--no-llvm-bc",
+        "-g",
+        "-j",
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-prepare/native-dependencies/ios-arm64-sim/libtantivy_go.a"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 2156,
+        "sha256": "2dbc79ab388953b9fd8f53274cce87bcbeda6cd9162dedcaed33cf4a4805dd70"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-prepare",
+      "exit": {
+        "bytes": 794,
+        "sha256": "f6acccac4ff92191d14b2c5c5fe8dc113c643c2accb70bea2cc10dc0798aeeb6"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 4569074,
+        "sha256": "7bb681ae14803d7802e80d68ed990931f13134aac6285db6d2e13c5ba69a7021"
+      },
+      "name": "tantivy-ios-arm64-sim-native-symbols",
+      "pgid": 2913,
+      "phase": "native-prepare",
+      "result": {
+        "bytes": 1285,
+        "sha256": "5960d41f9724ce46c84c86a55c4ae1972414b3c8712e9ad165b7f50fc54f60ea"
+      },
+      "started": {
+        "bytes": 531,
+        "sha256": "8d3702088f8eedff9325e25f5a27aa6453f9ea70c92e4d39ec72795cf128555c"
+      },
+      "timeoutSeconds": 120
+    },
+    {
+      "argv": [
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/toolchain/go/bin/go",
+        "list",
+        "-m",
+        "-json",
+        "all"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 1981,
+        "sha256": "801a5ca6b641b8f2f555039f98d5cbf1dbfcc92dd5a94e2291f517aa3b7e416b"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/source",
+      "exit": {
+        "bytes": 709,
+        "sha256": "2c429c0f15229f88d194a81d864ade8591d515f021aecf8401e45e9e6184e6c3"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 307879,
+        "sha256": "d950292a7efa2f53ffdd3db56ed14dda72a05fc2ed29128b99e1a57d4ae9daaf"
+      },
+      "name": "module-graph-before-authentication",
+      "pgid": 3124,
+      "phase": "native-prepare",
+      "result": {
+        "bytes": 1198,
+        "sha256": "e52ba4db0b16a137b46e9b37e2018ad58e897186c3be11b52f1bbc70a692dd4b"
+      },
+      "started": {
+        "bytes": 447,
+        "sha256": "678d29d7b6406599713b32db04f335c31b406a29cab96f11a375809e5796245e"
+      },
+      "timeoutSeconds": 600
+    },
+    {
+      "argv": [
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/toolchain/go/bin/go",
+        "mod",
+        "download",
+        "-json",
+        "cel.dev/expr@v0.25.2",
+        "cloud.google.com/go@v0.123.0",
+        "cloud.google.com/go/auth@v0.18.2",
+        "cloud.google.com/go/auth/oauth2adapt@v0.2.8",
+        "cloud.google.com/go/compute@v1.21.0",
+        "cloud.google.com/go/compute/metadata@v0.9.0",
+        "cloud.google.com/go/iam@v1.5.3",
+        "cloud.google.com/go/longrunning@v0.5.6",
+        "cloud.google.com/go/monitoring@v1.24.3",
+        "cloud.google.com/go/storage@v1.61.3",
+        "cloud.google.com/go/translate@v1.10.3",
+        "codeberg.org/go-fonts/liberation@v0.5.0",
+        "codeberg.org/go-latex/latex@v0.1.0",
+        "codeberg.org/go-pdf/fpdf@v0.10.0",
+        "crawshaw.io/iox@v0.0.0-20181124134642-c51c3df30797",
+        "dmitri.shuralyov.com/gpu/mtl@v0.0.0-20221208032759-85de2813cf6b",
+        "filippo.io/bigmod@v0.1.1-0.20260103110540-f8a47775ebe5",
+        "filippo.io/edwards25519@v1.2.0",
+        "filippo.io/keygen@v1.0.0",
+        "git.sr.ht/~sbinet/gg@v0.6.0",
+        "github.com/Azure/azure-sdk-for-go/sdk/azcore@v1.7.0",
+        "github.com/Azure/azure-sdk-for-go/sdk/internal@v1.3.0",
+        "github.com/Azure/azure-sdk-for-go/sdk/storage/azblob@v1.2.0",
+        "github.com/BurntSushi/toml@v1.5.0",
+        "github.com/BurntSushi/xgb@v0.0.0-20160522181843-27f122750802",
+        "github.com/DataDog/zstd@v1.4.5",
+        "github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp@v1.33.0",
+        "github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric@v0.55.0",
+        "github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping@v0.55.0",
+        "github.com/HdrHistogram/hdrhistogram-go@v1.1.2",
+        "github.com/Jorropo/jsync@v1.0.1",
+        "github.com/Knetic/govaluate@v3.0.1-0.20171022003610-9aa49832a739+incompatible",
+        "github.com/KyleBanks/depth@v1.2.1",
+        "github.com/Masterminds/goutils@v1.1.1",
+        "github.com/Masterminds/semver@v1.5.0",
+        "github.com/Masterminds/sprig@v2.22.0+incompatible",
+        "github.com/Microsoft/go-winio@v0.6.2",
+        "github.com/OneOfOne/xxhash@v1.2.2",
+        "github.com/PuerkitoBio/goquery@v1.10.2",
+        "github.com/Shopify/sarama@v1.19.0",
+        "github.com/Shopify/toxiproxy@v2.1.4+incompatible",
+        "github.com/StackExchange/wmi@v1.2.1",
+        "github.com/VictoriaMetrics/fastcache@v1.12.1",
+        "github.com/VividCortex/gohistogram@v1.0.0",
+        "github.com/afex/hystrix-go@v0.0.0-20180502004556-fa1af6a1f4f5",
+        "github.com/ahmetb/govvv@v0.3.0",
+        "github.com/ajstarks/svgo@v0.0.0-20211024235047-1546f124cd8b",
+        "github.com/alecthomas/kingpin/v2@v2.4.0",
+        "github.com/alecthomas/template@v0.0.0-20190718012654-fb15b899a751",
+        "github.com/alecthomas/units@v0.0.0-20240927000941-0f3dac36c52b",
+        "github.com/alexbrainman/goissue34681@v0.0.0-20191006012335-3fc7a47baff5",
+        "github.com/andybalholm/cascadia@v1.3.3",
+        "github.com/anyproto/any-block@v0.0.0-20260919082013-9906a7c36b68",
+        "github.com/anyproto/any-store@v1.0.3",
+        "github.com/anyproto/any-store/v2@v2.5.0",
+        "github.com/anyproto/anytype-publish-server/publishclient@v0.0.0-20260925080338-0fb960f00458",
+        "github.com/anyproto/anytype-push-server/pushclient@v0.0.0-20261014142855-af71aa8b1662",
+        "github.com/anyproto/badger/v4@v4.2.1-0.20240110160636-80743fa3d580",
+        "github.com/anyproto/go-bip39@v1.0.0",
+        "github.com/anyproto/go-chash@v0.1.0",
+        "github.com/anyproto/go-ds-flatfs@v0.0.0-20250828183910-d49f5b2d567f",
+        "github.com/anyproto/go-log/v2@v2.1.2-0.20220721095711-bcf09ff293b2",
+        "github.com/anyproto/go-multiaddr@v0.8.1-0.20250307125826-51ba58e2ebc7",
+        "github.com/anyproto/go-naturaldate/v2@v2.0.2-0.20230524105841-9829cfd13438",
+        "github.com/anyproto/go-slip10@v1.0.1",
+        "github.com/anyproto/go-slip21@v1.0.0",
+        "github.com/anyproto/go-sqlite@v1.4.2-any",
+        "github.com/anyproto/goheif@v0.0.0-20260216083627-c3efd00cd92e",
+        "github.com/anyproto/html-to-markdown@v0.0.0-20231025221133-830bf0a6f139",
+        "github.com/anyproto/lexid@v0.0.6",
+        "github.com/anyproto/protobuf@v1.3.3-0.20240201225420-6e325cf0ac38",
+        "github.com/anyproto/ristretto@v0.1.2-0.20240221153107-2b23839cc50c",
+        "github.com/anyproto/tantivy-go@v1.0.6",
+        "github.com/anyproto/zeroconf/v2@v2.2.1-0.20261012094456-27dfb04e233b",
+        "github.com/aokoli/goutils@v1.0.1",
+        "github.com/apache/thrift@v0.13.0",
+        "github.com/ardanlabs/jinja@v1.1.0",
+        "github.com/armon/circbuf@v0.0.0-20150827004946-bbbad097214e",
+        "github.com/armon/go-metrics@v0.0.0-20180917152333-f0300d1749da",
+        "github.com/armon/go-radix@v0.0.0-20180808171621-7fddfc383310",
+        "github.com/aryann/difflib@v0.0.0-20170710044230-e206f873d14a",
+        "github.com/avast/retry-go/v4@v4.6.1",
+        "github.com/awalterschulze/goderive@v0.5.1",
+        "github.com/aws/aws-lambda-go@v1.13.3",
+        "github.com/aws/aws-sdk-go@v1.27.0",
+        "github.com/aws/aws-sdk-go-v2@v1.41.4",
+        "github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream@v1.7.7",
+        "github.com/aws/aws-sdk-go-v2/config@v1.32.12",
+        "github.com/aws/aws-sdk-go-v2/credentials@v1.19.12",
+        "github.com/aws/aws-sdk-go-v2/feature/ec2/imds@v1.18.20",
+        "github.com/aws/aws-sdk-go-v2/internal/configsources@v1.4.20",
+        "github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@v2.7.20",
+        "github.com/aws/aws-sdk-go-v2/internal/ini@v1.8.6",
+        "github.com/aws/aws-sdk-go-v2/internal/v4a@v1.4.21",
+        "github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@v1.13.7",
+        "github.com/aws/aws-sdk-go-v2/service/internal/checksum@v1.9.12",
+        "github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@v1.13.20",
+        "github.com/aws/aws-sdk-go-v2/service/internal/s3shared@v1.19.20",
+        "github.com/aws/aws-sdk-go-v2/service/route53@v1.30.2",
+        "github.com/aws/aws-sdk-go-v2/service/s3@v1.97.1",
+        "github.com/aws/aws-sdk-go-v2/service/signin@v1.0.8",
+        "github.com/aws/aws-sdk-go-v2/service/sso@v1.30.13",
+        "github.com/aws/aws-sdk-go-v2/service/ssooidc@v1.35.17",
+        "github.com/aws/aws-sdk-go-v2/service/sts@v1.41.9",
+        "github.com/aws/smithy-go@v1.24.2",
+        "github.com/aymerick/douceur@v0.2.0",
+        "github.com/bahlo/generic-list-go@v0.2.0",
+        "github.com/benbjohnson/clock@v1.3.5",
+        "github.com/beorn7/perks@v1.0.1",
+        "github.com/bgentry/go-netrc@v0.0.0-20140422174119-9fd32a8b3d3d",
+        "github.com/bgentry/speakeasy@v0.1.0",
+        "github.com/bits-and-blooms/bitset@v1.10.0",
+        "github.com/brutella/dnssd@v1.2.14",
+        "github.com/btcsuite/btcd@v0.22.1",
+        "github.com/btcsuite/btcd/btcec/v2@v2.3.5",
+        "github.com/btcsuite/btcd/btcutil@v1.1.5",
+        "github.com/btcsuite/btcd/chaincfg/chainhash@v1.1.0",
+        "github.com/buger/jsonparser@v1.1.2",
+        "github.com/bytedance/sonic@v1.12.3",
+        "github.com/bytedance/sonic/loader@v0.2.0",
+        "github.com/campoy/embedmd@v1.0.0",
+        "github.com/casbin/casbin/v2@v2.1.2",
+        "github.com/cenkalti/backoff@v2.2.1+incompatible",
+        "github.com/cenkalti/backoff/v4@v4.3.0",
+        "github.com/cenkalti/backoff/v5@v5.0.3",
+        "github.com/census-instrumentation/opencensus-proto@v0.4.1",
+        "github.com/cespare/cp@v0.1.0",
+        "github.com/cespare/xxhash@v1.1.0",
+        "github.com/cespare/xxhash/v2@v2.3.0",
+        "github.com/chai2010/webp@v1.4.0",
+        "github.com/cheggaaa/mb/v3@v3.0.3",
+        "github.com/chigopher/pathlib@v0.19.1",
+        "github.com/chzyer/readline@v1.5.1",
+        "github.com/clbanning/x2j@v0.0.0-20191024224557-825249438eec",
+        "github.com/client9/misspell@v0.3.4",
+        "github.com/cloudflare/cloudflare-go@v0.79.0",
+        "github.com/cloudwego/base64x@v0.1.4",
+        "github.com/cloudwego/iasm@v0.2.0",
+        "github.com/cncf/udpa/go@v0.0.0-20220112060539-c52dc94e7fbe",
+        "github.com/cncf/xds/go@v0.0.0-20260202195803-dba9d589def2",
+        "github.com/cockroachdb/datadriven@v0.0.0-20190809214429-80d97fb3cbaa",
+        "github.com/cockroachdb/errors@v1.8.1",
+        "github.com/cockroachdb/logtags@v0.0.0-20190617123548-eb05cc24525f",
+        "github.com/cockroachdb/pebble@v0.0.0-20230928194634-aa077af62593",
+        "github.com/cockroachdb/redact@v1.0.8",
+        "github.com/cockroachdb/sentry-go@v0.6.1-cockroachdb.2",
+        "github.com/cockroachdb/tokenbucket@v0.0.0-20230807174530-cc333fc44b06",
+        "github.com/codahale/hdrhistogram@v0.0.0-20161010025455-3a0bb77429bd",
+        "github.com/coder/websocket@v1.8.14",
+        "github.com/consensys/bavard@v0.1.13",
+        "github.com/consensys/gnark-crypto@v0.12.1",
+        "github.com/coreos/go-semver@v0.2.0",
+        "github.com/coreos/go-systemd@v0.0.0-20180511133405-39ca1b05acc7",
+        "github.com/coreos/go-systemd/v22@v22.5.0",
+        "github.com/coreos/pkg@v0.0.0-20160727233714-3ac0863d7acf",
+        "github.com/corona10/goimagehash@v1.1.0",
+        "github.com/cpuguy83/go-md2man/v2@v2.0.7",
+        "github.com/crackcomm/go-gitignore@v0.0.0-20241020182519-7843d2ba8fdf",
+        "github.com/crate-crypto/go-ipa@v0.0.0-20231025140028-3c0104f4b233",
+        "github.com/crate-crypto/go-kzg-4844@v0.7.0",
+        "github.com/creack/pty@v1.1.9",
+        "github.com/cskr/pubsub@v1.0.2",
+        "github.com/dave/jennifer@v1.7.1",
+        "github.com/davecgh/go-spew@v1.1.2-0.20180830191138-d8f796af33cc",
+        "github.com/davidlazar/go-crypto@v0.0.0-20200604182044-b73af7476f6c",
+        "github.com/dchesterton/go-jpeg-image-structure/v2@v2.0.0-20240318203529-c3eea088bd38",
+        "github.com/deckarep/golang-set/v2@v2.1.0",
+        "github.com/decred/dcrd/crypto/blake256@v1.1.0",
+        "github.com/decred/dcrd/dcrec/secp256k1/v4@v4.4.1",
+        "github.com/deepmap/oapi-codegen@v1.6.0",
+        "github.com/desertbit/timer@v0.0.0-20180107155436-c41aec40b27f",
+        "github.com/dgrijalva/jwt-go@v3.2.0+incompatible",
+        "github.com/dgryski/go-farm@v0.0.0-20190423205320-6a90982ecee2",
+        "github.com/dhowden/itl@v0.0.0-20170329215456-9fbe21093131",
+        "github.com/dhowden/plist@v0.0.0-20141002110153-5db6e0d9931a",
+        "github.com/dhowden/tag@v0.0.0-20240417053706-3d75831295e8",
+        "github.com/didip/tollbooth/v8@v8.0.1",
+        "github.com/disintegration/imaging@v1.6.2",
+        "github.com/dlclark/regexp2@v1.11.0",
+        "github.com/dop251/goja@v0.0.0-20230806174421-c933cf95e127",
+        "github.com/dsoprea/go-exif/v2@v2.0.0-20200321225314-640175a69fe4",
+        "github.com/dsoprea/go-exif/v3@v3.0.1",
+        "github.com/dsoprea/go-iptc@v0.0.0-20200609062250-162ae6b44feb",
+        "github.com/dsoprea/go-logging@v0.0.0-20200710184922-b02d349568dd",
+        "github.com/dsoprea/go-photoshop-info-format@v0.0.0-20200609050348-3db9b63b202c",
+        "github.com/dsoprea/go-utility@v0.0.0-20200711062821-fab8125e9bdf",
+        "github.com/dsoprea/go-utility/v2@v2.0.0-20221003172846-a3e1774ef349",
+        "github.com/dunglas/httpsfv@v1.1.1",
+        "github.com/dustin/go-humanize@v1.0.1",
+        "github.com/eapache/go-resiliency@v1.1.0",
+        "github.com/eapache/go-xerial-snappy@v0.0.0-20180814174437-776d5712da21",
+        "github.com/eapache/queue@v1.1.0",
+        "github.com/ebitengine/purego@v0.10.2",
+        "github.com/edsrzf/mmap-go@v1.0.0",
+        "github.com/envoyproxy/go-control-plane@v0.14.0",
+        "github.com/envoyproxy/go-control-plane/envoy@v1.37.0",
+        "github.com/envoyproxy/go-control-plane/ratelimit@v0.1.0",
+        "github.com/envoyproxy/protoc-gen-validate@v1.3.3",
+        "github.com/ethereum/c-kzg-4844@v0.4.0",
+        "github.com/ethereum/go-ethereum@v1.13.15",
+        "github.com/fatih/color@v1.13.0",
+        "github.com/felixge/httpsnoop@v1.1.0",
+        "github.com/ferranbt/fastssz@v0.1.2",
+        "github.com/filecoin-project/go-clock@v0.1.0",
+        "github.com/fjl/gencodec@v0.0.0-20230517082657-f9840df7b83e",
+        "github.com/fjl/memsize@v0.0.2",
+        "github.com/flopp/go-findfont@v0.1.0",
+        "github.com/flynn/noise@v1.1.0",
+        "github.com/fogleman/gg@v1.3.0",
+        "github.com/franela/goblin@v0.0.0-20200105215937-c9ffbefa60db",
+        "github.com/franela/goreq@v0.0.0-20171204163338-bcd34c9993f8",
+        "github.com/frankban/quicktest@v1.14.6",
+        "github.com/fsnotify/fsnotify@v1.9.0",
+        "github.com/gabriel-vasile/mimetype@v1.4.15",
+        "github.com/gammazero/chanqueue@v1.1.2",
+        "github.com/gammazero/deque@v1.2.1",
+        "github.com/garslo/gogen@v0.0.0-20170306192744-1d203ffc1f61",
+        "github.com/gballet/go-libpcsclite@v0.0.0-20190607065134-2772fd86a8ff",
+        "github.com/gballet/go-verkle@v0.1.1-0.20231031103413-a67434b50f46",
+        "github.com/ghodss/yaml@v1.0.0",
+        "github.com/gin-contrib/sse@v0.1.0",
+        "github.com/gin-gonic/gin@v1.10.0",
+        "github.com/globalsign/mgo@v0.0.0-20181015135952-eeefdecb41b8",
+        "github.com/go-chi/chi/v5@v5.2.1",
+        "github.com/go-errors/errors@v1.4.2",
+        "github.com/go-gl/glfw@v0.0.0-20190409004039-e6da0acd62b1",
+        "github.com/go-gl/glfw/v3.3/glfw@v0.0.0-20231223183121-56fa3ac82ce7",
+        "github.com/go-jose/go-jose/v4@v4.1.4",
+        "github.com/go-kit/kit@v0.10.0",
+        "github.com/go-kit/log@v0.1.0",
+        "github.com/go-logfmt/logfmt@v0.5.0",
+        "github.com/go-logr/logr@v1.4.4",
+        "github.com/go-logr/stdr@v1.2.2",
+        "github.com/go-ole/go-ole@v1.3.0",
+        "github.com/go-openapi/jsonpointer@v0.19.6",
+        "github.com/go-openapi/jsonreference@v0.20.2",
+        "github.com/go-openapi/spec@v0.20.9",
+        "github.com/go-openapi/swag@v0.22.3",
+        "github.com/go-pkgz/expirable-cache/v3@v3.0.0",
+        "github.com/go-playground/assert/v2@v2.2.0",
+        "github.com/go-playground/locales@v0.14.1",
+        "github.com/go-playground/universal-translator@v0.18.1",
+        "github.com/go-playground/validator/v10@v10.22.1",
+        "github.com/go-shiori/dom@v0.0.0-20230515143342-73569d674e1c",
+        "github.com/go-shiori/go-readability@v0.0.0-20241012063810-92284fa8a71f",
+        "github.com/go-sourcemap/sourcemap@v2.1.3+incompatible",
+        "github.com/go-sql-driver/mysql@v1.4.0",
+        "github.com/go-stack/stack@v1.8.0",
+        "github.com/go-viper/mapstructure/v2@v2.5.0",
+        "github.com/go-xmlfmt/xmlfmt@v0.0.0-20191208150333-d5b6f63a941b",
+        "github.com/go-yaml/yaml@v2.1.0+incompatible",
+        "github.com/gobwas/glob@v0.2.3",
+        "github.com/gobwas/httphead@v0.0.0-20180130184737-2c6c146eadee",
+        "github.com/gobwas/pool@v0.2.0",
+        "github.com/gobwas/ws@v1.0.2",
+        "github.com/goccmack/gocc@v1.0.2",
+        "github.com/goccy/go-graphviz@v0.2.10",
+        "github.com/goccy/go-json@v0.10.3",
+        "github.com/godbus/dbus/v5@v5.0.4",
+        "github.com/gofrs/flock@v0.13.1",
+        "github.com/gogo/googleapis@v1.3.1",
+        "github.com/gogo/status@v1.1.1",
+        "github.com/gogs/chardet@v0.0.0-20211120154057-b7413eaefb8f",
+        "github.com/golang-jwt/jwt@v3.2.2+incompatible",
+        "github.com/golang-jwt/jwt/v4@v4.5.0",
+        "github.com/golang-jwt/jwt/v5@v5.3.1",
+        "github.com/golang/freetype@v0.0.0-20170609003504-e2365dfdc4a0",
+        "github.com/golang/geo@v0.0.0-20210211234256-740aa86cb551",
+        "github.com/golang/glog@v1.2.5",
+        "github.com/golang/groupcache@v0.0.0-20210331224755-41bb18bfe9da",
+        "github.com/golang/mock@v1.1.1",
+        "github.com/golang/protobuf@v1.5.4",
+        "github.com/golang/snappy@v1.0.0",
+        "github.com/google/btree@v1.0.0",
+        "github.com/google/flatbuffers@v1.12.1",
+        "github.com/google/go-cmp@v0.7.0",
+        "github.com/google/go-pkcs11@v0.3.0",
+        "github.com/google/go-querystring@v1.1.0",
+        "github.com/google/gofuzz@v1.2.0",
+        "github.com/google/gopacket@v1.1.19",
+        "github.com/google/pprof@v0.0.0-20260802141513-ef3492d7dac3",
+        "github.com/google/renameio@v0.1.0",
+        "github.com/google/s2a-go@v0.1.9",
+        "github.com/google/uuid@v1.6.0",
+        "github.com/googleapis/enterprise-certificate-proxy@v0.3.14",
+        "github.com/googleapis/gax-go/v2@v2.17.0",
+        "github.com/gopherjs/gopherjs@v1.17.2",
+        "github.com/gorilla/context@v1.1.1",
+        "github.com/gorilla/css@v1.0.1",
+        "github.com/gorilla/mux@v1.8.1",
+        "github.com/gorilla/websocket@v1.5.3",
+        "github.com/gosimple/slug@v1.15.0",
+        "github.com/gosimple/unidecode@v1.0.1",
+        "github.com/graph-gophers/graphql-go@v1.3.0",
+        "github.com/grokify/html-strip-tags-go@v0.1.0",
+        "github.com/grpc-ecosystem/go-grpc-middleware@v1.4.0",
+        "github.com/grpc-ecosystem/go-grpc-prometheus@v1.2.0",
+        "github.com/grpc-ecosystem/grpc-gateway@v1.9.5",
+        "github.com/grpc-ecosystem/grpc-gateway/v2@v2.30.0",
+        "github.com/grpc-ecosystem/grpc-opentracing@v0.0.0-20180507213350-8e809c8a8645",
+        "github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.72",
+        "github.com/hashicorp/consul/api@v1.3.0",
+        "github.com/hashicorp/consul/sdk@v0.3.0",
+        "github.com/hashicorp/errwrap@v1.1.0",
+        "github.com/hashicorp/go-bexpr@v0.1.10",
+        "github.com/hashicorp/go-cleanhttp@v0.5.2",
+        "github.com/hashicorp/go-getter@v1.8.6",
+        "github.com/hashicorp/go-immutable-radix@v1.0.0",
+        "github.com/hashicorp/go-msgpack@v0.5.3",
+        "github.com/hashicorp/go-multierror@v1.1.1",
+        "github.com/hashicorp/go-retryablehttp@v0.7.4",
+        "github.com/hashicorp/go-rootcerts@v1.0.0",
+        "github.com/hashicorp/go-sockaddr@v1.0.0",
+        "github.com/hashicorp/go-syslog@v1.0.0",
+        "github.com/hashicorp/go-uuid@v1.0.1",
+        "github.com/hashicorp/go-version@v1.8.0",
+        "github.com/hashicorp/go.net@v0.0.1",
+        "github.com/hashicorp/golang-lru@v1.0.2",
+        "github.com/hashicorp/golang-lru/arc/v2@v2.0.7",
+        "github.com/hashicorp/golang-lru/v2@v2.0.7",
+        "github.com/hashicorp/logutils@v1.0.0",
+        "github.com/hashicorp/mdns@v1.0.0",
+        "github.com/hashicorp/memberlist@v0.1.3",
+        "github.com/hashicorp/serf@v0.8.2",
+        "github.com/hashicorp/yamux@v0.1.2",
+        "github.com/hbagdi/go-unsplash@v0.0.0-20230414214043-474fc02c9119",
+        "github.com/holiman/billy@v0.0.0-20240216141850-2abb0c79d3c4",
+        "github.com/holiman/bloomfilter/v2@v2.0.3",
+        "github.com/holiman/uint256@v1.2.4",
+        "github.com/hpcloud/tail@v1.0.0",
+        "github.com/huandu/go-assert@v1.1.5",
+        "github.com/huandu/skiplist@v1.2.1",
+        "github.com/huandu/xstrings@v1.4.0",
+        "github.com/hudl/fargo@v1.3.0",
+        "github.com/huin/goupnp@v1.3.0",
+        "github.com/hybridgroup/yzma@v1.30.0",
+        "github.com/iancoleman/strcase@v0.3.0",
+        "github.com/ianlancetaylor/demangle@v0.0.0-20250417193237-f615e6bd150b",
+        "github.com/imdario/mergo@v0.3.16",
+        "github.com/improbable-eng/grpc-web@v0.15.0",
+        "github.com/inconshreveable/mousetrap@v1.1.0",
+        "github.com/influxdata/influxdb-client-go/v2@v2.4.0",
+        "github.com/influxdata/influxdb1-client@v0.0.0-20220302092344-a9ab5670611c",
+        "github.com/influxdata/line-protocol@v0.0.0-20200327222509-2487e7298839",
+        "github.com/ipfs/bbloom@v0.1.0",
+        "github.com/ipfs/boxo@v0.43.0",
+        "github.com/ipfs/go-bitfield@v1.1.0",
+        "github.com/ipfs/go-block-format@v0.2.4",
+        "github.com/ipfs/go-cid@v0.6.2",
+        "github.com/ipfs/go-cidutil@v0.1.2",
+        "github.com/ipfs/go-datastore@v0.9.2",
+        "github.com/ipfs/go-detect-race@v0.0.1",
+        "github.com/ipfs/go-ds-leveldb@v0.5.2",
+        "github.com/ipfs/go-dsqueue@v0.2.0",
+        "github.com/ipfs/go-ipfs-delay@v0.0.1",
+        "github.com/ipfs/go-ipfs-pq@v0.0.4",
+        "github.com/ipfs/go-ipfs-redirects-file@v0.1.2",
+        "github.com/ipfs/go-ipld-cbor@v0.2.1",
+        "github.com/ipfs/go-ipld-format@v0.6.4",
+        "github.com/ipfs/go-ipld-legacy@v0.3.0",
+        "github.com/ipfs/go-log@v1.0.5",
+        "github.com/ipfs/go-metrics-interface@v0.3.0",
+        "github.com/ipfs/go-peertaskqueue@v0.8.3",
+        "github.com/ipfs/go-test@v0.4.1",
+        "github.com/ipfs/go-unixfsnode@v1.10.6",
+        "github.com/ipld/go-car/v2@v2.17.0",
+        "github.com/ipld/go-codec-dagpb@v1.7.0",
+        "github.com/ipld/go-ipld-prime@v0.24.0",
+        "github.com/ipld/go-ipld-prime/storage/bsadapter@v0.0.0-20250821084354-a425e60cd714",
+        "github.com/jackpal/go-nat-pmp@v1.0.2",
+        "github.com/jarcoal/httpmock@v1.0.4",
+        "github.com/jbenet/go-temp-err-catcher@v0.1.0",
+        "github.com/jedisct1/go-minisign@v0.0.0-20230811132847-661be99b8267",
+        "github.com/jessevdk/go-flags@v1.5.0",
+        "github.com/jezek/xgb@v1.1.1",
+        "github.com/jinzhu/copier@v0.4.0",
+        "github.com/jmespath/go-jmespath@v0.4.0",
+        "github.com/joho/godotenv@v1.5.1",
+        "github.com/jonboulle/clockwork@v0.1.0",
+        "github.com/jordanlewis/gcassert@v0.0.0-20250430164644-389ef753e22e",
+        "github.com/josharian/intern@v1.0.0",
+        "github.com/jpillora/backoff@v1.0.0",
+        "github.com/json-iterator/go@v1.1.12",
+        "github.com/jsummers/gobmp@v0.0.0-20230614200233-a9de23ed2e25",
+        "github.com/jtolds/gls@v4.20.0+incompatible",
+        "github.com/julienschmidt/httprouter@v1.3.0",
+        "github.com/jung-kurt/gofpdf@v1.0.3-0.20190309125859-24315acbbda5",
+        "github.com/jupiterrider/ffi@v0.8.0",
+        "github.com/karalabe/usb@v0.0.2",
+        "github.com/kballard/go-shellquote@v0.0.0-20180428030007-95032a82bc51",
+        "github.com/kelseyhightower/envconfig@v1.4.0",
+        "github.com/kilic/bls12-381@v0.1.0",
+        "github.com/kisielk/errcheck@v1.5.0",
+        "github.com/kisielk/gotool@v1.0.0",
+        "github.com/klauspost/compress@v1.20.3",
+        "github.com/klauspost/cpuid/v2@v2.4.0",
+        "github.com/knz/go-libedit@v1.10.1",
+        "github.com/konsorten/go-windows-terminal-sequences@v1.0.3",
+        "github.com/koron/go-ssdp@v0.9.1",
+        "github.com/kovidgoyal/imaging@v1.6.4",
+        "github.com/kr/logfmt@v0.0.0-20140226030751-b84e30acd515",
+        "github.com/kr/pretty@v0.3.1",
+        "github.com/kr/pty@v1.1.1",
+        "github.com/kr/text@v0.2.0",
+        "github.com/kylelemons/godebug@v1.1.0",
+        "github.com/labstack/echo/v4@v4.13.4",
+        "github.com/labstack/gommon@v0.4.2",
+        "github.com/leodido/go-urn@v1.4.0",
+        "github.com/libp2p/go-buffer-pool@v0.1.0",
+        "github.com/libp2p/go-cidranger@v1.1.0",
+        "github.com/libp2p/go-doh-resolver@v0.6.0",
+        "github.com/libp2p/go-flow-metrics@v0.3.0",
+        "github.com/libp2p/go-libp2p@v0.50.0",
+        "github.com/libp2p/go-libp2p-asn-util@v0.4.1",
+        "github.com/libp2p/go-libp2p-kad-dht@v0.42.2",
+        "github.com/libp2p/go-libp2p-kbucket@v0.9.0",
+        "github.com/libp2p/go-libp2p-record@v0.3.1",
+        "github.com/libp2p/go-libp2p-routing-helpers@v0.7.5",
+        "github.com/libp2p/go-libp2p-testing@v0.12.0",
+        "github.com/libp2p/go-msgio@v0.3.0",
+        "github.com/libp2p/go-netroute@v0.4.0",
+        "github.com/libp2p/go-reuseport@v0.4.0",
+        "github.com/libp2p/go-yamux/v5@v5.1.0",
+        "github.com/lightstep/lightstep-tracer-common/golang/gogo@v0.0.0-20190605223551-bc2310a04743",
+        "github.com/lightstep/lightstep-tracer-go@v0.18.1",
+        "github.com/logrusorgru/aurora@v2.0.3+incompatible",
+        "github.com/lucasjones/reggen@v0.0.0-20200904144131-37ba4fa293bb",
+        "github.com/lufia/plan9stats@v0.0.0-20211012122336-39d0f177ccd0",
+        "github.com/lyft/protoc-gen-star/v2@v2.0.4",
+        "github.com/lyft/protoc-gen-validate@v0.0.13",
+        "github.com/magiconair/properties@v1.8.9",
+        "github.com/mailru/easyjson@v0.7.7",
+        "github.com/marcopolo/simnet@v0.0.7",
+        "github.com/marten-seemann/tcp@v0.0.0-20210406111302-dfbc87cc63fd",
+        "github.com/matishsiao/goInfo@v0.0.0-20240924010139-10388a85396f",
+        "github.com/mattn/go-colorable@v0.1.14",
+        "github.com/mattn/go-isatty@v0.0.24",
+        "github.com/mattn/go-runewidth@v0.0.13",
+        "github.com/mattn/go-sqlite3@v1.14.22",
+        "github.com/matttproud/golang_protobuf_extensions@v1.0.2-0.20181231171920-c182affec369",
+        "github.com/mb0/diff@v0.0.0-20131118162322-d8d9a906c24d",
+        "github.com/mehanizm/dateparse@v0.0.0-20210806203422-f82c8742c9f8",
+        "github.com/microcosm-cc/bluemonday@v1.0.27",
+        "github.com/miekg/dns@v1.1.73",
+        "github.com/mikioh/tcpinfo@v0.0.0-20190314235526-30a79bb1804b",
+        "github.com/mikioh/tcpopt@v0.0.0-20190314235656-172688c1accc",
+        "github.com/minio/blake2b-simd@v0.0.0-20160723061019-3f5f724cb5b1",
+        "github.com/minio/sha256-simd@v1.0.1",
+        "github.com/miolini/datacounter@v1.0.3",
+        "github.com/mitchellh/cli@v1.0.0",
+        "github.com/mitchellh/copystructure@v1.2.0",
+        "github.com/mitchellh/go-homedir@v1.1.0",
+        "github.com/mitchellh/go-testing-interface@v1.0.0",
+        "github.com/mitchellh/gox@v0.4.0",
+        "github.com/mitchellh/iochan@v1.0.0",
+        "github.com/mitchellh/mapstructure@v1.5.0",
+        "github.com/mitchellh/pointerstructure@v1.2.0",
+        "github.com/mitchellh/reflectwalk@v1.0.2",
+        "github.com/mmcloughlin/addchain@v0.4.0",
+        "github.com/modern-go/concurrent@v0.0.0-20180306012644-bacd9c7ef1dd",
+        "github.com/modern-go/reflect2@v1.0.2",
+        "github.com/mr-tron/base58@v1.3.0",
+        "github.com/multiformats/go-base32@v0.1.0",
+        "github.com/multiformats/go-base36@v0.2.0",
+        "github.com/multiformats/go-multiaddr-dns@v0.6.0",
+        "github.com/multiformats/go-multiaddr-fmt@v0.1.0",
+        "github.com/multiformats/go-multibase@v0.3.0",
+        "github.com/multiformats/go-multicodec@v0.10.0",
+        "github.com/multiformats/go-multihash@v0.2.3",
+        "github.com/multiformats/go-multistream@v0.6.1",
+        "github.com/multiformats/go-varint@v0.1.0",
+        "github.com/munnerz/goautoneg@v0.0.0-20191010083416-a7dc8b61c822",
+        "github.com/mwitkow/go-conntrack@v0.0.0-20190716064945-2f068394615f",
+        "github.com/mwitkow/go-proto-validators@v0.3.2",
+        "github.com/mwitkow/grpc-proxy@v0.0.0-20181017164139-0f1106ef9c76",
+        "github.com/naoina/go-stringutil@v0.1.0",
+        "github.com/naoina/toml@v0.1.2-0.20170918210437-9fafd6967416",
+        "github.com/nats-io/jwt@v0.3.2",
+        "github.com/nats-io/nats-server/v2@v2.1.2",
+        "github.com/nats-io/nats.go@v1.9.1",
+        "github.com/nats-io/nkeys@v0.1.3",
+        "github.com/nats-io/nuid@v1.0.1",
+        "github.com/ncruces/go-strftime@v1.0.0",
+        "github.com/neelance/astrewrite@v0.0.0-20160511093645-99348263ae86",
+        "github.com/neelance/sourcemap@v0.0.0-20200213170602-2833bce08e4c",
+        "github.com/nfnt/resize@v0.0.0-20180221191011-83c6a9932646",
+        "github.com/niemeyer/pretty@v0.0.0-20200227124842-a10e7caefd8e",
+        "github.com/oklog/oklog@v0.3.2",
+        "github.com/oklog/run@v1.0.0",
+        "github.com/olekukonko/tablewriter@v0.0.5",
+        "github.com/onsi/ginkgo@v1.7.0",
+        "github.com/onsi/gomega@v1.4.3",
+        "github.com/oov/psd@v0.0.0-20220121172623-5db5eafcecbb",
+        "github.com/op/go-logging@v0.0.0-20160315200505-970db520ece7",
+        "github.com/opentracing-contrib/go-observer@v0.0.0-20170622124052-a52f23424492",
+        "github.com/opentracing/basictracer-go@v1.0.0",
+        "github.com/opentracing/opentracing-go@v1.2.0",
+        "github.com/openzipkin-contrib/zipkin-go-opentracing@v0.4.5",
+        "github.com/openzipkin/zipkin-go@v0.2.2",
+        "github.com/otiai10/copy@v1.14.1",
+        "github.com/otiai10/curr@v1.0.0",
+        "github.com/otiai10/marmoset@v0.4.0",
+        "github.com/otiai10/mint@v1.6.3",
+        "github.com/otiai10/opengraph/v2@v2.1.0",
+        "github.com/pact-foundation/pact-go@v1.0.4",
+        "github.com/pascaldekloe/goe@v0.0.0-20180627143212-57f6aae5913c",
+        "github.com/pb33f/jsonpath@v0.8.2",
+        "github.com/pb33f/libopenapi@v0.38.7",
+        "github.com/pb33f/ordered-map/v2@v2.3.1",
+        "github.com/pb33f/testify@v0.1.0",
+        "github.com/pbnjay/memory@v0.0.0-20210728143218-7b4eea64cf58",
+        "github.com/pborman/uuid@v1.2.0",
+        "github.com/pelletier/go-toml/v2@v2.2.4",
+        "github.com/performancecopilot/speed@v3.0.0+incompatible",
+        "github.com/petar/GoLLRB@v0.0.0-20210522233825-ae3b015fd3e9",
+        "github.com/peterh/liner@v1.1.1-0.20190123174540-a2c9a5303de7",
+        "github.com/petermattis/goid@v0.0.0-20240813172612-4fcff4a6cae7",
+        "github.com/pierrec/lz4@v2.0.5+incompatible",
+        "github.com/pion/datachannel@v1.5.10",
+        "github.com/pion/dtls/v3@v3.1.4",
+        "github.com/pion/ice/v4@v4.0.10",
+        "github.com/pion/interceptor@v0.1.40",
+        "github.com/pion/logging@v0.2.4",
+        "github.com/pion/mdns/v2@v2.0.7",
+        "github.com/pion/randutil@v0.1.0",
+        "github.com/pion/rtcp@v1.2.16",
+        "github.com/pion/rtp@v1.8.19",
+        "github.com/pion/sctp@v1.8.39",
+        "github.com/pion/sdp/v3@v3.0.18",
+        "github.com/pion/srtp/v3@v3.0.6",
+        "github.com/pion/stun/v3@v3.1.5",
+        "github.com/pion/transport/v3@v3.0.7",
+        "github.com/pion/transport/v4@v4.0.2",
+        "github.com/pion/turn/v4@v4.0.2",
+        "github.com/pion/webrtc/v4@v4.1.2",
+        "github.com/pkg/diff@v0.0.0-20210226163009-20ebb0f2a09e",
+        "github.com/pkg/errors@v0.9.1",
+        "github.com/pkg/profile@v1.2.1",
+        "github.com/planetscale/vtprotobuf@v0.6.1-0.20250313105119-ba97887b0a25",
+        "github.com/pmezard/go-difflib@v1.0.1-0.20181226105442-5d4384ee4fb2",
+        "github.com/polydawn/refmt@v0.90.0",
+        "github.com/posener/complete@v1.1.1",
+        "github.com/power-devops/perfstat@v0.0.0-20240221224432-82ca36839d55",
+        "github.com/prometheus/client_golang@v1.24.1",
+        "github.com/prometheus/client_model@v0.6.3",
+        "github.com/prometheus/common@v0.70.1",
+        "github.com/prometheus/procfs@v0.21.1",
+        "github.com/protolambda/bls12-381-util@v0.0.0-20220416220906-d8552aa452c7",
+        "github.com/pseudomuto/protoc-gen-doc@v1.5.1",
+        "github.com/pseudomuto/protokit@v0.2.1",
+        "github.com/quic-go/go-ossfuzz-seeds@v0.1.0",
+        "github.com/quic-go/qpack@v0.6.0",
+        "github.com/quic-go/quic-go@v0.63.0",
+        "github.com/quic-go/webtransport-go@v0.13.0",
+        "github.com/rcrowley/go-metrics@v0.0.0-20181016184325-3113b8401b8a",
+        "github.com/remyoudompheng/bigfft@v0.0.0-20230129092748-24d4a6f8daec",
+        "github.com/rivo/uniseg@v0.4.7",
+        "github.com/rogpeppe/fastuuid@v0.0.0-20150106093220-6724a57986af",
+        "github.com/rogpeppe/go-internal@v1.14.1",
+        "github.com/rs/cors@v1.11.0",
+        "github.com/rs/xid@v1.6.0",
+        "github.com/rs/zerolog@v1.34.0",
+        "github.com/rupayon123/fastjson@v1.6.11-0.20260923141322-367520c10fb6",
+        "github.com/russross/blackfriday/v2@v2.1.0",
+        "github.com/rwcarlsen/goexif@v0.0.0-20190401172101-9e8deecbddbd",
+        "github.com/ryanuber/columnize@v0.0.0-20160712163229-9b3edd62028f",
+        "github.com/sagikazarmark/locafero@v0.12.0",
+        "github.com/samber/lo@v1.49.1",
+        "github.com/samuel/go-zookeeper@v0.0.0-20190923202752-2cc03de413da",
+        "github.com/santhosh-tekuri/jsonschema/v5@v5.3.1",
+        "github.com/santhosh-tekuri/jsonschema/v6@v6.0.2",
+        "github.com/sasha-s/go-deadlock@v0.3.5",
+        "github.com/sashabaranov/go-openai@v1.41.2",
+        "github.com/scylladb/termtables@v0.0.0-20191203121021-c4c0b6d42ff4",
+        "github.com/sean-/seed@v0.0.0-20170313163322-e2103e2c3529",
+        "github.com/sebdah/goldie/v2@v2.5.3",
+        "github.com/sergi/go-diff@v1.4.0",
+        "github.com/shirou/gopsutil@v3.21.4-0.20210419000835-c7a38de76ee5+incompatible",
+        "github.com/shirou/gopsutil/v4@v4.26.2",
+        "github.com/shurcooL/go@v0.0.0-20200502201357-93f07166e636",
+        "github.com/shurcooL/httpfs@v0.0.0-20190707220628-8d4bc4ba7749",
+        "github.com/shurcooL/sanitized_anchor_name@v1.0.0",
+        "github.com/shurcooL/vfsgen@v0.0.0-20200824052919-0d455de96546",
+        "github.com/sirupsen/logrus@v1.8.1",
+        "github.com/slok/go-http-metrics@v0.13.0",
+        "github.com/smarty/assertions@v1.15.0",
+        "github.com/smartystreets/assertions@v0.0.0-20180927180507-b2de0cb4f26d",
+        "github.com/smartystreets/goconvey@v1.8.1",
+        "github.com/soheilhy/cmux@v0.1.4",
+        "github.com/sony/gobreaker@v0.4.1",
+        "github.com/sourcegraph/conc@v0.3.1-0.20240121214520-5f936abd7ae8",
+        "github.com/spaolacci/murmur3@v1.1.0",
+        "github.com/spf13/afero@v1.15.0",
+        "github.com/spf13/cast@v1.10.0",
+        "github.com/spf13/cobra@v1.10.2",
+        "github.com/spf13/pflag@v1.0.10",
+        "github.com/spf13/viper@v1.21.0",
+        "github.com/spiffe/go-spiffe/v2@v2.7.0",
+        "github.com/srwiley/oksvg@v0.0.0-20221011165216-be6e8873101c",
+        "github.com/srwiley/rasterx@v0.0.0-20220730225603-2ab79fcdd4ef",
+        "github.com/status-im/keycard-go@v0.2.0",
+        "github.com/streadway/amqp@v0.0.0-20190827072141-edfb9018d271",
+        "github.com/streadway/handy@v0.0.0-20190108123426-d5acb3125c2a",
+        "github.com/stretchr/objx@v0.5.3",
+        "github.com/stretchr/testify@v1.12.1",
+        "github.com/subosito/gotenv@v1.6.0",
+        "github.com/supranational/blst@v0.3.11",
+        "github.com/sv-tools/openapi@v0.4.0",
+        "github.com/swaggo/swag/v2@v2.0.0-rc5",
+        "github.com/syndtr/goleveldb@v1.0.1-0.20210819022825-2ae1ddf74ef7",
+        "github.com/tetratelabs/wazero@v1.10.1",
+        "github.com/tj/assert@v0.0.0-20190920132354-ee03d75cd160",
+        "github.com/tklauser/go-sysconf@v0.3.16",
+        "github.com/tklauser/numcpus@v0.11.0",
+        "github.com/tmc/go-iroh@v0.2.1",
+        "github.com/tmc/grpc-websocket-proxy@v0.0.0-20170815181823-89b8d40f7ca8",
+        "github.com/twitchyliquid64/golang-asm@v0.15.1",
+        "github.com/tyler-smith/go-bip39@v1.1.0",
+        "github.com/uber/jaeger-client-go@v2.30.0+incompatible",
+        "github.com/uber/jaeger-lib@v2.4.1+incompatible",
+        "github.com/ucarion/urlpath@v0.0.0-20200424170820-7ccc79b76bbb",
+        "github.com/ugorji/go@v1.1.7",
+        "github.com/ugorji/go/codec@v1.2.12",
+        "github.com/ulikunitz/xz@v0.5.15",
+        "github.com/urfave/cli@v1.22.17",
+        "github.com/urfave/cli/v2@v2.27.7",
+        "github.com/valyala/bytebufferpool@v1.0.0",
+        "github.com/valyala/fasttemplate@v1.2.2",
+        "github.com/vektra/mockery/v2@v2.53.6",
+        "github.com/vishvananda/netlink@v1.2.1-beta.2",
+        "github.com/vishvananda/netns@v0.0.0-20200728191858-db3c7e526aae",
+        "github.com/warpfork/go-testmark@v0.12.1",
+        "github.com/whyrusleeping/cbor@v0.0.0-20171005072247-63513f603b11",
+        "github.com/whyrusleeping/cbor-gen@v0.3.1",
+        "github.com/whyrusleeping/chunker@v0.0.0-20181014151217-fe64bd25879f",
+        "github.com/whyrusleeping/go-keyspace@v0.0.0-20160322163242-5b898ac5add1",
+        "github.com/wlynxg/anet@v0.0.5",
+        "github.com/xeipuuv/gojsonpointer@v0.0.0-20180127040702-4e3ac2762d5f",
+        "github.com/xeipuuv/gojsonreference@v0.0.0-20180127040603-bd5ef7bd5415",
+        "github.com/xeipuuv/gojsonschema@v1.2.0",
+        "github.com/xhit/go-str2duration/v2@v2.1.0",
+        "github.com/xiang90/probing@v0.0.0-20190116061207-43a291ad63a2",
+        "github.com/xrash/smetrics@v0.0.0-20240521201337-686a1a2994c1",
+        "github.com/yuin/goldmark@v1.8.5",
+        "github.com/yusufpapurcu/wmi@v1.2.4",
+        "github.com/zeebo/assert@v1.3.0",
+        "github.com/zeebo/blake3@v0.2.4",
+        "github.com/zeebo/errs@v1.4.0",
+        "github.com/zeebo/pcg@v1.0.1",
+        "github.com/zeebo/xxh3@v1.1.0",
+        "go.abhg.dev/goldmark/wikilink@v0.6.0",
+        "go.etcd.io/bbolt@v1.3.3",
+        "go.etcd.io/etcd@v0.0.0-20191023171146-3cf2f69b5738",
+        "go.opencensus.io@v0.24.0",
+        "go.opentelemetry.io/auto/sdk@v1.2.1",
+        "go.opentelemetry.io/contrib/detectors/gcp@v1.44.0",
+        "go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc@v0.63.0",
+        "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp@v0.71.0",
+        "go.opentelemetry.io/otel@v1.46.0",
+        "go.opentelemetry.io/otel/exporters/otlp/otlptrace@v1.46.0",
+        "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@v1.46.0",
+        "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@v1.46.0",
+        "go.opentelemetry.io/otel/exporters/stdout/stdouttrace@v1.46.0",
+        "go.opentelemetry.io/otel/metric@v1.46.0",
+        "go.opentelemetry.io/otel/metric/x@v0.68.0",
+        "go.opentelemetry.io/otel/sdk@v1.46.0",
+        "go.opentelemetry.io/otel/sdk/metric@v1.46.0",
+        "go.opentelemetry.io/otel/trace@v1.46.0",
+        "go.opentelemetry.io/proto/otlp@v1.11.0",
+        "go.uber.org/atomic@v1.12.0",
+        "go.uber.org/automaxprocs@v1.5.2",
+        "go.uber.org/dig@v1.19.0",
+        "go.uber.org/fx@v1.24.0",
+        "go.uber.org/goleak@v1.3.0",
+        "go.uber.org/mock@v0.6.0",
+        "go.uber.org/multierr@v1.11.0",
+        "go.uber.org/tools@v0.0.0-20190618225709-2cfd321de3ee",
+        "go.uber.org/zap@v1.28.0",
+        "go.yaml.in/yaml/v2@v2.4.4",
+        "go.yaml.in/yaml/v3@v3.0.5",
+        "go.yaml.in/yaml/v4@v4.0.0-rc.6",
+        "golang.org/x/arch@v0.8.0",
+        "golang.org/x/crypto@v0.58.0",
+        "golang.org/x/exp@v0.0.0-20260908205506-85c1c2202aba",
+        "golang.org/x/exp/shiny@v0.0.0-20260410095643-746e56fc9e2f",
+        "golang.org/x/image@v0.40.0",
+        "golang.org/x/lint@v0.0.0-20190930215403-16217165b5de",
+        "golang.org/x/mobile@v0.0.0-20260508232728-bebd421c7fa8",
+        "golang.org/x/mod@v0.41.0",
+        "golang.org/x/net@v0.60.0",
+        "golang.org/x/oauth2@v0.37.0",
+        "golang.org/x/sync@v0.24.0",
+        "golang.org/x/sys@v0.49.0",
+        "golang.org/x/telemetry@v0.0.0-20260924152758-ed294f943157",
+        "golang.org/x/term@v0.47.0",
+        "golang.org/x/text@v0.43.0",
+        "golang.org/x/time@v0.16.0",
+        "golang.org/x/tools@v0.51.0",
+        "golang.org/x/tools/go/expect@v0.1.1-deprecated",
+        "golang.org/x/tools/go/packages/packagestest@v0.1.1-deprecated",
+        "golang.org/x/xerrors@v0.0.0-20240903120638-7835f813f4da",
+        "gonum.org/v1/gonum@v0.17.0",
+        "gonum.org/v1/netlib@v0.0.0-20190313105609-8cb42192e0e0",
+        "gonum.org/v1/plot@v0.15.2",
+        "gonum.org/v1/tools@v0.0.0-20200318103217-c168b003ce8c",
+        "google.golang.org/api@v0.271.0",
+        "google.golang.org/appengine@v1.6.8",
+        "google.golang.org/genproto@v0.0.0-20260128011058-8636f8732409",
+        "google.golang.org/genproto/googleapis/api@v0.0.0-20260819154853-08b0e4226688",
+        "google.golang.org/genproto/googleapis/rpc@v0.0.0-20241021214115-324edc3d5d38",
+        "google.golang.org/grpc@v1.83.1",
+        "google.golang.org/grpc/examples@v0.0.0-20250407062114-b368379ef8f6",
+        "google.golang.org/protobuf@v1.36.12",
+        "gopkg.in/alecthomas/kingpin.v2@v2.2.6",
+        "gopkg.in/check.v1@v1.0.0-20201130134442-10cb98267c6c",
+        "gopkg.in/cheggaaa/pb.v1@v1.0.25",
+        "gopkg.in/dnaeon/go-vcr.v4@v4.0.7",
+        "gopkg.in/errgo.v2@v2.1.0",
+        "gopkg.in/fsnotify.v1@v1.4.7",
+        "gopkg.in/gcfg.v1@v1.2.3",
+        "gopkg.in/natefinch/lumberjack.v2@v2.2.1",
+        "gopkg.in/resty.v1@v1.12.0",
+        "gopkg.in/tomb.v1@v1.0.0-20141024135613-dd632973f1e7",
+        "gopkg.in/warnings.v0@v0.1.2",
+        "gopkg.in/yaml.v2@v2.4.0",
+        "gopkg.in/yaml.v3@v3.0.1",
+        "honnef.co/go/tools@v0.0.1-2019.2.3",
+        "lukechampine.com/blake3@v1.4.1",
+        "lukechampine.com/uint128@v1.3.0",
+        "modernc.org/cc/v3@v3.41.0",
+        "modernc.org/cc/v4@v4.29.7",
+        "modernc.org/ccgo/v3@v3.17.0",
+        "modernc.org/ccgo/v4@v4.36.1",
+        "modernc.org/ccorpus2@v1.6.0",
+        "modernc.org/ebnf@v1.1.0",
+        "modernc.org/ebnfutil@v1.1.0",
+        "modernc.org/fileutil@v1.4.0",
+        "modernc.org/gc/v2@v2.6.5",
+        "modernc.org/gc/v3@v3.1.5",
+        "modernc.org/goabi0@v0.2.0",
+        "modernc.org/lex@v1.1.1",
+        "modernc.org/lexer@v1.0.4",
+        "modernc.org/libc@v1.77.1",
+        "modernc.org/mathutil@v1.7.1",
+        "modernc.org/memory@v1.12.1",
+        "modernc.org/opt@v0.2.0",
+        "modernc.org/scannertest@v1.0.2",
+        "modernc.org/sortutil@v1.2.1",
+        "modernc.org/sqlite@v1.60.1",
+        "modernc.org/strutil@v1.2.1",
+        "modernc.org/token@v1.1.0",
+        "nhooyr.io/websocket@v1.8.7",
+        "nullprogram.com/x/optparse@v1.0.0",
+        "rsc.io/pdf@v0.1.1",
+        "rsc.io/script@v0.0.2",
+        "rsc.io/tmplfunc@v0.0.3",
+        "sigs.k8s.io/yaml@v1.4.0",
+        "sourcegraph.com/sourcegraph/appdash@v0.0.0-20190731080439-ebfcffb1b5c0",
+        "storj.io/drpc@v1.0.0",
+        "zombiezen.com/go/sqlite@v1.4.2"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 80018,
+        "sha256": "33a426a141d8a7d20988f2728eb66329657e655bb63bad925b6856e53ae31bb1"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-prepare/module-authentication",
+      "exit": {
+        "bytes": 38974,
+        "sha256": "13fa54a1b9ebbbaf0427957deb6e74681fabcd2c2d217df5056cb96232b2499c"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 709411,
+        "sha256": "6f9bb5f7144093bde595e9975e990a7328bdab9cfdca6091fbb99e91ee2d7195"
+      },
+      "name": "authenticate-current-modules",
+      "pgid": 3840,
+      "phase": "native-prepare",
+      "result": {
+        "bytes": 39458,
+        "sha256": "b38280d63341d57cb41874b46a7f900d9114131f9365b62956eadf8b6b5c66ae"
+      },
+      "started": {
+        "bytes": 38712,
+        "sha256": "753e17020b30301cba54a01e435aae88ca34823aea243461a534ff5b45e81b3f"
+      },
+      "timeoutSeconds": 900
+    },
+    {
+      "argv": [
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/toolchain/go/bin/go",
+        "list",
+        "-m",
+        "-json",
+        "all"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 1937,
+        "sha256": "7c77c8a32ba916b64ba588dc46c97ce62fb074c440743daaac3331fbf7fdd7e4"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/source",
+      "exit": {
+        "bytes": 710,
+        "sha256": "98c4e14a633676fbbc249ce34e9aee8509601411fd81a5931b178407d9743715"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 440398,
+        "sha256": "ee62a18824215523a019698c24a41b20d0cb42ab2533434ab73b68762de73c50"
+      },
+      "name": "module-graph",
+      "pgid": 6908,
+      "phase": "native-prepare",
+      "result": {
+        "bytes": 1176,
+        "sha256": "d9041ee4748e3919fe508381ff11e48b91525d87f37740850a7ee36c53146d82"
+      },
+      "started": {
+        "bytes": 447,
+        "sha256": "f91687bea61f154969d3979db24f9e2e097e2f163b0649899cff85fc1fcf53fc"
+      },
+      "timeoutSeconds": 600
+    },
+    {
+      "argv": [
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/toolchain/go/bin/go",
+        "mod",
+        "verify"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 1916,
+        "sha256": "0cede6a591f85e2bf3923d396c0883558f03e92dc89229f2d4c3166242047e14"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/source",
+      "exit": {
+        "bytes": 684,
+        "sha256": "39645c451d3f2ca58856022a1f000864eca51ce53af2294986b4967268531f0b"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 21,
+        "sha256": "b4537ed75f533f993f371954de47e42a793b8e5b0587577de7e27fb3e50696bd"
+      },
+      "name": "verify-current-module-cache",
+      "pgid": 7287,
+      "phase": "native-prepare",
+      "result": {
+        "bytes": 1164,
+        "sha256": "141a94f3d839e58c397735834d8cfd146e3c0d567163dafb998f731ab5898de2"
+      },
+      "started": {
+        "bytes": 426,
+        "sha256": "cc54f3f0e4261d3d770f23141b1c60f98577f96bbdfa5b8fe6520a82d5cd98c6"
+      },
+      "timeoutSeconds": 300
+    },
+    {
+      "argv": [
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/toolchain/go/bin/go",
+        "install",
+        "golang.org/x/mobile/cmd/gomobile",
+        "golang.org/x/mobile/cmd/gobind"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 2034,
+        "sha256": "10a2c726fe7c46f37211a6f47bd9ebed020518a2ddfda2527dbf9017db315c13"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/source",
+      "exit": {
+        "bytes": 751,
+        "sha256": "54980b5d12b51b9011e85819f9c7af04b4348459dc67d432ec2a25917ac8cda3"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "name": "install-bind-tools",
+      "pgid": 7960,
+      "phase": "native-prepare",
+      "result": {
+        "bytes": 1223,
+        "sha256": "8c6123e1d3ee26b13370ab0abec9b3e5e7b4c75e8edd005db5b97d96ab5267a0"
+      },
+      "started": {
+        "bytes": 494,
+        "sha256": "39dd53a9ec9ec3f9fcebfbd802a4f8f8a3d0786c6ee85f3e6bf8e17db731e7df"
+      },
+      "timeoutSeconds": 600
+    },
+    {
+      "argv": [
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-prepare/tools/gomobile",
+        "init"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 1893,
+        "sha256": "4cca9afbb23522f3691f84ddf832437556af401767e2c68c42cfc3537fa0f769"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/source",
+      "exit": {
+        "bytes": 686,
+        "sha256": "f2d2df799bc43b1dcef53afc101345d3f0c3454ca4a80634b6452bf6f2b0cb96"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "name": "gomobile-init",
+      "pgid": 8823,
+      "phase": "native-prepare",
+      "result": {
+        "bytes": 1154,
+        "sha256": "8f0fe73bf4b0496d5c962407aa36b83fa91bf80c797bf4196e83465ae17b6347"
+      },
+      "started": {
+        "bytes": 429,
+        "sha256": "b758d11d6f018464243d5ce6fcd9b7047b796a7a570bdf42200419f029de5f3f"
+      },
+      "timeoutSeconds": 300
+    },
+    {
+      "argv": [
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/toolchain/go/bin/go",
+        "test",
+        "-mod=readonly",
+        "-tags",
+        "mobile nogrpcserver gomobile nowatchdog nosigar nomutexdeadlockdetector timetzdata rasterizesvg pinkha_loaded_account_witness",
+        "-c",
+        "-o",
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-prepare/mobile-gateway.test",
+        "./internal/server"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 2566,
+        "sha256": "b00393e24715acbc8e3ac98eb109e30833787240405c0fdeaeb2d0251f7db506"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/source/any",
+      "exit": {
+        "bytes": 1009,
+        "sha256": "924699496a3ccc6b77c725c6def093e542bf0afd6541f94fd3b3cab2b8b0a425"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "name": "mobile-gateway-build",
+      "pgid": 9363,
+      "phase": "native-prepare",
+      "result": {
+        "bytes": 1485,
+        "sha256": "9f04294ed6a94d2f38fdcdfbbb173f59331b14f8b8827532329edf29768582cd"
+      },
+      "started": {
+        "bytes": 752,
+        "sha256": "6dbdf642f324e06e2c3f8b08e238e3ddc82b0b5fa2167966b118bcc77eaf2c2b"
+      },
+      "timeoutSeconds": 900
+    },
+    {
+      "argv": [
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/toolchain/go/bin/go",
+        "tool",
+        "test2json",
+        "-p",
+        "github.com/anyproto/any/internal/server",
+        "-t",
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-prepare/mobile-gateway.test",
+        "-test.v=test2json",
+        "-test.run=^(TestAcquirePIDLock_MobileNoOp|TestPinkhaMobileGatewayPreservesStandalone|TestPinkhaMobileManagedGateway)$",
+        "-test.count=1"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 2776,
+        "sha256": "e0f7599e3817f44e9ee861138af63e94aab816ab6ca6772f67f39ed7abfd34ce"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-prepare/mobile-gateway-fixture/internal/server",
+      "exit": {
+        "bytes": 1108,
+        "sha256": "ea294a032d57ad0464871c6d191cfe79d3c4e58f45610838cb01999abbb2112d"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 31324,
+        "sha256": "8a1bb3a7088e3cb2a60138a2602faa42a3db2375dd6505c38e679367e5fcf06b"
+      },
+      "name": "mobile-gateway-original-json",
+      "pgid": 13894,
+      "phase": "native-prepare",
+      "result": {
+        "bytes": 1589,
+        "sha256": "87aef2cd7adc2bcb4b924ab4afaad60fb97d09f4500d11c47c1679f59b18554e"
+      },
+      "started": {
+        "bytes": 847,
+        "sha256": "4435ee8299b6403443b0e2f8c1b817f394fbcd9098c2baf821e0c7985c73bc57"
+      },
+      "timeoutSeconds": 300
+    },
+    {
+      "argv": [
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/toolchain/go/bin/go",
+        "version"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 1899,
+        "sha256": "65c05b9177f9485b91320a8ae10db5d94155919b7a23a94a4f6dcae357036553"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-simulator",
+      "exit": {
+        "bytes": 692,
+        "sha256": "188984b1bb23f3f6e67067bb5efc8341e6b68cec0221631537aa4377f1ed65e2"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 33,
+        "sha256": "c6f1c8d54aedc3afa72560d934397ad6c33b28f1b4d3546ec53176439b2397d5"
+      },
+      "name": "go-version",
+      "pgid": 15123,
+      "phase": "native-simulator",
+      "result": {
+        "bytes": 1159,
+        "sha256": "4c1f4bbe0145045e544ff44c2e21cf0a3f16b6d1727497e622737a3b2760742f"
+      },
+      "started": {
+        "bytes": 434,
+        "sha256": "2694f3caeb46be6a1a6d38ca0f8e2f58c4cae153897ee8c7994638578abb074e"
+      },
+      "timeoutSeconds": 30
+    },
+    {
+      "argv": [
+        "xcodebuild",
+        "-version"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 1738,
+        "sha256": "173ca219f1c26e5f487debeb85a830aed4171c1b18be01b7e2bef140f820203d"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-simulator",
+      "exit": {
+        "bytes": 610,
+        "sha256": "43917568b3489aa19f6297f9bd768121d382495889515d9e1d5bf9b4eb1a8c37"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 33,
+        "sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77"
+      },
+      "name": "xcode-version",
+      "pgid": 15166,
+      "phase": "native-simulator",
+      "result": {
+        "bytes": 1079,
+        "sha256": "9e05f9a40a515b575f7b5dc0b0240163e6b12a43cfa9e0a51c528c7381b0ca13"
+      },
+      "started": {
+        "bytes": 352,
+        "sha256": "14b9abeed3a9608164d5b5d6c8e447f715bf2d35b35b94f89a16328b46c8ce6a"
+      },
+      "timeoutSeconds": 30
+    },
+    {
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphoneos",
+        "--show-sdk-version"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 1819,
+        "sha256": "b1cb899cda5be7a390e3fd46a9e18bd49c53c166ebe848e49a4d5ebec82425a4"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-simulator",
+      "exit": {
+        "bytes": 644,
+        "sha256": "ecff520322ccaaba771eb84a40aea69b5e8269a9dd72d6f1cd60fdaea83f18fe"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 5,
+        "sha256": "7b01c549928398a045692f24bcac7803b348524cdd76f21265b02984b2ba556a"
+      },
+      "name": "iphoneos-version",
+      "pgid": 15558,
+      "phase": "native-simulator",
+      "result": {
+        "bytes": 1117,
+        "sha256": "cd3f1f95f72ba1e57efb159e535c114559a78d9343efef2bc1866648d490ad23"
+      },
+      "started": {
+        "bytes": 387,
+        "sha256": "18d0fafb6b862c10d3f0f72f0eeb907ae672bd56bfe230cc971dd4bcd1f0162c"
+      },
+      "timeoutSeconds": 30
+    },
+    {
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphoneos",
+        "--show-sdk-build-version"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 1824,
+        "sha256": "06883f614ef2f0d4dc7594e29dbe791571403046a19f926735a694362cb535b0"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-simulator",
+      "exit": {
+        "bytes": 649,
+        "sha256": "d6ef4421b3923b69f47dfff63c30dbdb158fd992f8cb0f845af64b8fb211e7de"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 7,
+        "sha256": "62cbab419e9a35d0a85cc03b9d4bb98e5dae96591632655688ac714805d333be"
+      },
+      "name": "iphoneos-build",
+      "pgid": 15945,
+      "phase": "native-simulator",
+      "result": {
+        "bytes": 1118,
+        "sha256": "d51ccdcfd833c1154d4d11ead708da50008a0281ba5de0c4233d20bbd0753141"
+      },
+      "started": {
+        "bytes": 392,
+        "sha256": "3f01e09e53924d55e2d273142a861f4c32a19919084e9e6f7c1f791edbc9c54b"
+      },
+      "timeoutSeconds": 30
+    },
+    {
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-version"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 1846,
+        "sha256": "72aa6d0d9dd0340129b84a805c452b36ca1871614aa6299c19472846b6dccf74"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-simulator",
+      "exit": {
+        "bytes": 651,
+        "sha256": "7b1477946d9e05bda62120a8943ff458e05866ca616cf1632411b82c1b69e235"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 5,
+        "sha256": "7b01c549928398a045692f24bcac7803b348524cdd76f21265b02984b2ba556a"
+      },
+      "name": "iphonesimulator-version",
+      "pgid": 16308,
+      "phase": "native-simulator",
+      "result": {
+        "bytes": 1130,
+        "sha256": "52706400dbccfc81c82b18ae7e156d831172b00c79272bbd8cbbe84472f3aeb2"
+      },
+      "started": {
+        "bytes": 393,
+        "sha256": "66490ab8b39fb2953eb0089ce4e161afa195bbd77615467f75596c744d4eecc3"
+      },
+      "timeoutSeconds": 30
+    },
+    {
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-build-version"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 1855,
+        "sha256": "b2a81cf6f7b3bcd6950d8343a0b550e1b6185da4fd5036aa79c43e4ff5360328"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-simulator",
+      "exit": {
+        "bytes": 658,
+        "sha256": "75df3f6aeb4d5d4a388469bcccdc95c2f33a6da6d0a1a95320e4c5e118659dec"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 7,
+        "sha256": "62cbab419e9a35d0a85cc03b9d4bb98e5dae96591632655688ac714805d333be"
+      },
+      "name": "iphonesimulator-build",
+      "pgid": 16399,
+      "phase": "native-simulator",
+      "result": {
+        "bytes": 1135,
+        "sha256": "b5f6a0b8908a9ba9ec167689fc7fd90922bd34cf82cb2f0545deb9742117e882"
+      },
+      "started": {
+        "bytes": 400,
+        "sha256": "aa8b24edf03fdbd4e68dfa84109b56a6a802eb276b3560fd799d7c40987c551d"
+      },
+      "timeoutSeconds": 30
+    },
+    {
+      "argv": [
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-prepare/tools/gomobile",
+        "bind",
+        "-tags",
+        "mobile nogrpcserver gomobile nowatchdog nosigar nomutexdeadlockdetector timetzdata rasterizesvg pinkha_loaded_account_witness",
+        "-ldflags",
+        "-X github.com/anyproto/anytype-heart/util/vcs.GitSummary=pinkha-dual-runtime-v1-49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35 -X github.com/anyproto/anytype-heart/util/vcs.GitCommit=ea796999d648e27dcb7ad23a0bbd849d35fadc5a -X github.com/anyproto/any/internal/version.Version=v0.5.0-pinkha.dual.1-49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35 -X github.com/anyproto/any/internal/version.Commit=8fbd1e819fb132ac0e0a848d2ddf5c5714189b81 -X github.com/anyproto/any/internal/version.BuildDate=2026-11-28",
+        "-target=iossimulator/arm64",
+        "-iosversion=18.4",
+        "-o",
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-simulator/Lib.xcframework",
+        "github.com/anyproto/anytype-heart/clientlibrary/service",
+        "github.com/anyproto/anytype-heart/core",
+        "github.com/anyproto/any/mobile/android"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 4043,
+        "sha256": "6ddfd3557db6643dc8a1f056315a3ea5e91e9f108e991ae006ac8948aa016794"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/source",
+      "exit": {
+        "bytes": 1741,
+        "sha256": "7ed9c52e927652b3a4577e4d521565db3fac92e709dd165a4361736f8a980ffb"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "name": "combined-gomobile-bind",
+      "pgid": 16773,
+      "phase": "native-simulator",
+      "result": {
+        "bytes": 2220,
+        "sha256": "f58a2925442d52af49c2b39ccb75ed0ac69ea18b0ddc1cc50082adcfc7119e7b"
+      },
+      "started": {
+        "bytes": 1483,
+        "sha256": "c918c6531230bc6e84eb9694df07103062869f5f9c2d3caf64ceda6a9232a725"
+      },
+      "timeoutSeconds": 3600
+    },
+    {
+      "argv": [
+        "xcrun",
+        "libtool",
+        "-static",
+        "-o",
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-simulator/Lib-with-tantivy-ios-arm64-sim.a",
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-simulator/Lib.xcframework/ios-arm64-simulator/Lib.framework/Lib",
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/source/heart/deps/libs/ios-arm64-sim/libtantivy_go.a"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 2685,
+        "sha256": "dc24420121c19ea3ea3b935fb7165a27ce49e4bcdd320d860bf0b4583edfe221"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-simulator",
+      "exit": {
+        "bytes": 1064,
+        "sha256": "94481071f471fb92f2f2509f529c1626c5165815c8d60249a501f61f4bcaa732"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 5040,
+        "sha256": "81c0e6f5afcabb4ed609481bd9e93b143bf432fb07bf1243c12d5d9e98a011b9"
+      },
+      "name": "tantivy-repack-ios-arm64-sim",
+      "pgid": 28120,
+      "phase": "native-simulator",
+      "result": {
+        "bytes": 1549,
+        "sha256": "ecede1f1bf11f2e72889ca7d6d213afe31df6186ce8264fc5adfca5c36752d0a"
+      },
+      "started": {
+        "bytes": 804,
+        "sha256": "ae7e70e95b8a8c4084279e9c21e92b5a4b80f683e9f4a0b2b1c1fb89ce50ae24"
+      },
+      "timeoutSeconds": 180
+    },
+    {
+      "argv": [
+        "xcrun",
+        "nm",
+        "--no-llvm-bc",
+        "-gU",
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-simulator/Lib.xcframework/ios-arm64-simulator/Lib.framework/Lib"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 2139,
+        "sha256": "229246df34ec2c4d84f6e76e7d0061fe2215901ce5b4793e395be7a3c1771fc4"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-simulator",
+      "exit": {
+        "bytes": 794,
+        "sha256": "0888341003096bba9717237e1f04f1fddd0aaeaa090c2eee6c78cc517d8a0e08"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 3947321,
+        "sha256": "bfb77c8aa80484880ced27bc762cb6137ba5c9ef7411dfe112c9960a53167d9d"
+      },
+      "name": "symbols-ios-arm64-simulator",
+      "pgid": 28133,
+      "phase": "native-simulator",
+      "result": {
+        "bytes": 1278,
+        "sha256": "b26f4b424735f75186f0445d7ca390a13c218e4e65589dffdf24dd810a6f1807"
+      },
+      "started": {
+        "bytes": 532,
+        "sha256": "24988dfc2b5c6ad0b532df0ab7683a22fd5679f78cec5e6a9520231d32d59eaa"
+      },
+      "timeoutSeconds": 120
+    },
+    {
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-path"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 1824,
+        "sha256": "0ddab39b9e74477b30d9464b38006c3cbde5185070642ccc4f1be9f9b6da26ed"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-simulator",
+      "exit": {
+        "bytes": 649,
+        "sha256": "a8028f650bba7e92a1b6a2e63cce19944ec172965ede94ab0bae9253a1d2ee70"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 120,
+        "sha256": "4f4daa45bd260cb566ce0a70fcd8a487d102d7b2fa1032928ec56ca19da67aea"
+      },
+      "name": "slice-sdk-path",
+      "pgid": 28488,
+      "phase": "native-simulator",
+      "result": {
+        "bytes": 1120,
+        "sha256": "576ecca0f623f1208e4526049cd8f16fa61eafc7144ac418eeedcd375da5574d"
+      },
+      "started": {
+        "bytes": 390,
+        "sha256": "aba0bfd5c39c4a7b77662c8e0738b8a27ff3c58519c62da1b03a9e52bb4d4669"
+      },
+      "timeoutSeconds": 30
+    },
+    {
+      "argv": [
+        "xcrun",
+        "swiftc",
+        "-typecheck",
+        "-target",
+        "arm64-apple-ios27.0-simulator",
+        "-sdk",
+        "/Applications/Xcode_27.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+        "-F",
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-simulator/Lib.xcframework/ios-arm64-simulator",
+        "-module-cache-path",
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-simulator/swift-module-cache",
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-simulator/generated-current-entry.swift"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 3087,
+        "sha256": "5eca45ec06961d4f18e1b38a220b34a8276051f5282bf6554b698c7b4d993563"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-simulator",
+      "exit": {
+        "bytes": 1247,
+        "sha256": "8a72f3f56518402b0565aaf36d7de2b7c466a31e8bd255513e55c7cb8c437ec8"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "name": "generated-actual-swift-entry-typecheck",
+      "pgid": 28853,
+      "phase": "native-simulator",
+      "result": {
+        "bytes": 1742,
+        "sha256": "f9a4bd3d53ed53d5acde9aceb99ab9198b9cd7d3ed5556ca6b0a7a09bd717977"
+      },
+      "started": {
+        "bytes": 990,
+        "sha256": "19a921669afc1ca96aec0fef0c967d0b00beae7743e5d8f4bf42f0787799a184"
+      },
+      "timeoutSeconds": 180
+    },
+    {
+      "argv": [
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/toolchain/go/bin/go",
+        "mod",
+        "verify"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 1945,
+        "sha256": "e747e986b03b4b1656e662fdc7985b46f65cd1f67ddb92919e5a0d5187e07a85"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/source",
+      "exit": {
+        "bytes": 686,
+        "sha256": "947b5c851205b553928f75fbd872a95f55f2413092cb9f0ed8e8d52856db2428"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 21,
+        "sha256": "b4537ed75f533f993f371954de47e42a793b8e5b0587577de7e27fb3e50696bd"
+      },
+      "name": "verify-current-module-cache-after-bind",
+      "pgid": 29889,
+      "phase": "native-simulator",
+      "result": {
+        "bytes": 1180,
+        "sha256": "0cc4157e7d9d60b0e269f7242fbddd908671b7832fcd8987a38aae5c5411ed93"
+      },
+      "started": {
+        "bytes": 428,
+        "sha256": "ec0dd3513a5dc15f938b91a4b9f0a7a0c9da3e18551292f446ffbfcb15ac4fac"
+      },
+      "timeoutSeconds": 300
+    },
+    {
+      "argv": [
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/toolchain/go/bin/go",
+        "version"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 1888,
+        "sha256": "99de7956e63ca86b1128f16f2ff4d048f56e116886d3bb4797e9c47342186dd8"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-device",
+      "exit": {
+        "bytes": 690,
+        "sha256": "60cecb0c72a638bb0400f41f427876ba1ad7b94a3edbd70866fe615446bc678b"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 33,
+        "sha256": "c6f1c8d54aedc3afa72560d934397ad6c33b28f1b4d3546ec53176439b2397d5"
+      },
+      "name": "go-version",
+      "pgid": 31551,
+      "phase": "native-device",
+      "result": {
+        "bytes": 1154,
+        "sha256": "11526bb84375cec8a33f7673892a84c7baec2812c4426cf0c0ad46646a0574de"
+      },
+      "started": {
+        "bytes": 432,
+        "sha256": "cc47e6f1c25cec49b4025fd782ac9ead65069036f8d2cc446de1e9baca3a4ae2"
+      },
+      "timeoutSeconds": 30
+    },
+    {
+      "argv": [
+        "xcodebuild",
+        "-version"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 1729,
+        "sha256": "b653cc9927daec6cf6831d38aa3d8232ae8924f724b4e30ea4648aced6e481d6"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-device",
+      "exit": {
+        "bytes": 607,
+        "sha256": "2c5391264cf0a5b0cd3e7ffdd4595173e8c6c59a13fcf455a6bbfe2c68b11032"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 33,
+        "sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77"
+      },
+      "name": "xcode-version",
+      "pgid": 32058,
+      "phase": "native-device",
+      "result": {
+        "bytes": 1072,
+        "sha256": "5fa515796b0c9343b76cd8e3c8332b7f1f8f7244568b302997707ae97032f25f"
+      },
+      "started": {
+        "bytes": 350,
+        "sha256": "be741ea52fd3ac3ad595fac5500e63bbca2e65fa89fae73d38fc6b9bb0bc773c"
+      },
+      "timeoutSeconds": 30
+    },
+    {
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphoneos",
+        "--show-sdk-version"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 1809,
+        "sha256": "b66e4b13de86e019927e31f859e4247f27a3def8398854873b47d5abd80f92fc"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-device",
+      "exit": {
+        "bytes": 640,
+        "sha256": "b7f139667500667ff114ad417e6bb3ff338e55efae173b306e5c8fdaa7eebeb6"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 5,
+        "sha256": "7b01c549928398a045692f24bcac7803b348524cdd76f21265b02984b2ba556a"
+      },
+      "name": "iphoneos-version",
+      "pgid": 32749,
+      "phase": "native-device",
+      "result": {
+        "bytes": 1109,
+        "sha256": "3efcb0a4b8ebfdc484afd038df42abef7fbe4be3bf192557183070899c690a01"
+      },
+      "started": {
+        "bytes": 383,
+        "sha256": "b4aec0195f62ea9fc3113fb40c53ebc3bb0d4b76dc71380679fa7154132f2a15"
+      },
+      "timeoutSeconds": 30
+    },
+    {
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphoneos",
+        "--show-sdk-build-version"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 1817,
+        "sha256": "6b558902629145b1d5af783a65fd70632240b7501fe7ddb2f5ba84385eaec2ed"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-device",
+      "exit": {
+        "bytes": 646,
+        "sha256": "554fac5a18e71ef812b73755a22f99657645988f72f7895d4daed111640bb9b7"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 7,
+        "sha256": "62cbab419e9a35d0a85cc03b9d4bb98e5dae96591632655688ac714805d333be"
+      },
+      "name": "iphoneos-build",
+      "pgid": 33170,
+      "phase": "native-device",
+      "result": {
+        "bytes": 1114,
+        "sha256": "fcc64de517757454ad42f83bd8e503874adfa8330f775c36632954eba5c83d43"
+      },
+      "started": {
+        "bytes": 389,
+        "sha256": "ed2f8fac589956e881223a9fa1dde9cf6b468d4d737dd09878f6c3fe9739c3b1"
+      },
+      "timeoutSeconds": 30
+    },
+    {
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-version"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 1836,
+        "sha256": "78576aede70cfa2a82863487ef5ccfd93c7d67db1a276d7c8f8a454e95c7f274"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-device",
+      "exit": {
+        "bytes": 648,
+        "sha256": "295c89fe7b7ca48babb02176e51ed721e5b75acfea7d4a316aa02f55055fb4b6"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 5,
+        "sha256": "7b01c549928398a045692f24bcac7803b348524cdd76f21265b02984b2ba556a"
+      },
+      "name": "iphonesimulator-version",
+      "pgid": 33553,
+      "phase": "native-device",
+      "result": {
+        "bytes": 1123,
+        "sha256": "811a548a8f63b95c1adeafa0d50a1336204d633ef641934867623127ef6bfa51"
+      },
+      "started": {
+        "bytes": 390,
+        "sha256": "aa1bf21c5c275a735be63566a66ebda2779eb5ea4f5f412355a0500152f33d50"
+      },
+      "timeoutSeconds": 30
+    },
+    {
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-build-version"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 1844,
+        "sha256": "b7ef56ea7cf7781bd6ba3f9a6d3e1e284c293c4ce35d5570131b37b5b30caff9"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-device",
+      "exit": {
+        "bytes": 653,
+        "sha256": "185073c603ad73f5ddb2d0fe3e3601b3647059a420b62456611b6da6a9617286"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 7,
+        "sha256": "62cbab419e9a35d0a85cc03b9d4bb98e5dae96591632655688ac714805d333be"
+      },
+      "name": "iphonesimulator-build",
+      "pgid": 33949,
+      "phase": "native-device",
+      "result": {
+        "bytes": 1128,
+        "sha256": "f99e762877d0d5f918a026c4bf532974ac9ca4e1673eb7ede470b17de2852e62"
+      },
+      "started": {
+        "bytes": 396,
+        "sha256": "7990aa91395d60a29bdf42c749dde16071f774a269edd7b67223e214793e9ae5"
+      },
+      "timeoutSeconds": 30
+    },
+    {
+      "argv": [
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-prepare/tools/gomobile",
+        "bind",
+        "-tags",
+        "mobile nogrpcserver gomobile nowatchdog nosigar nomutexdeadlockdetector timetzdata rasterizesvg pinkha_loaded_account_witness",
+        "-ldflags",
+        "-X github.com/anyproto/anytype-heart/util/vcs.GitSummary=pinkha-dual-runtime-v1-49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35 -X github.com/anyproto/anytype-heart/util/vcs.GitCommit=ea796999d648e27dcb7ad23a0bbd849d35fadc5a -X github.com/anyproto/any/internal/version.Version=v0.5.0-pinkha.dual.1-49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35 -X github.com/anyproto/any/internal/version.Commit=8fbd1e819fb132ac0e0a848d2ddf5c5714189b81 -X github.com/anyproto/any/internal/version.BuildDate=2026-11-28",
+        "-target=ios/arm64",
+        "-iosversion=18.4",
+        "-o",
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-device/Lib.xcframework",
+        "github.com/anyproto/anytype-heart/clientlibrary/service",
+        "github.com/anyproto/anytype-heart/core",
+        "github.com/anyproto/any/mobile/android"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 4015,
+        "sha256": "2dd726f6b4be48807a34ea86f579f137b99b56a9448fe9ee73d04b07b6dbee11"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/source",
+      "exit": {
+        "bytes": 1728,
+        "sha256": "55c7d6894afc4e7a2b64809450ebeb8b1dd1b33124231521954d0dc3e1340a18"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "name": "combined-gomobile-bind",
+      "pgid": 34335,
+      "phase": "native-device",
+      "result": {
+        "bytes": 2204,
+        "sha256": "370753b1347bb18a36921819c437c650e61c2ebe2a4506307bf85c2e48b3db5c"
+      },
+      "started": {
+        "bytes": 1471,
+        "sha256": "851e4665b17885daf055326658431c4c4b40ad7bb3b4e8ce8a96d62a4f4488a1"
+      },
+      "timeoutSeconds": 3600
+    },
+    {
+      "argv": [
+        "xcrun",
+        "libtool",
+        "-static",
+        "-o",
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-device/Lib-with-tantivy-ios-arm64.a",
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-device/Lib.xcframework/ios-arm64/Lib.framework/Lib",
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/source/heart/deps/libs/ios-arm64/libtantivy_go.a"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 2620,
+        "sha256": "a4ca586fc2fe396a54a4061a2b8839b0664bd275eb25fd5763dad609b3adbfcb"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-device",
+      "exit": {
+        "bytes": 1036,
+        "sha256": "d47e25024c0ea3dabc67f7602f10e4a8e92db9a0af9f89bf14bb3c80fff797fe"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 5042,
+        "sha256": "63e7413e2bb07226ec6cb7eec469269a55648d3b9402c2de0a4c97e3e0cadab1"
+      },
+      "name": "tantivy-repack-ios-arm64",
+      "pgid": 41173,
+      "phase": "native-device",
+      "result": {
+        "bytes": 1514,
+        "sha256": "1fe114988e100c939c1ce2c5636a422e7e5c3e2ede0ca5cd9bf163a61fd9d8ef"
+      },
+      "started": {
+        "bytes": 776,
+        "sha256": "e484429e7fb2498d99d70111c6523ed085cb0598e5223ef7d8fa5eec8a4305b3"
+      },
+      "timeoutSeconds": 180
+    },
+    {
+      "argv": [
+        "xcrun",
+        "nm",
+        "--no-llvm-bc",
+        "-gU",
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-device/Lib.xcframework/ios-arm64/Lib.framework/Lib"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 2084,
+        "sha256": "3dce54b64deed460e573adc7117cc4b3a1286383de6331fd8ae59777d45d1465"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-device",
+      "exit": {
+        "bytes": 779,
+        "sha256": "6f2042907d0a045cfad26498ef12de4661a83bd2a95a85491f7ece1573e1ba54"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 3954173,
+        "sha256": "78bb5010b24b7bc192af2a17065be9fc8735ec13ea0b7cdecfb545afe211b8f9"
+      },
+      "name": "symbols-ios-arm64",
+      "pgid": 41565,
+      "phase": "native-device",
+      "result": {
+        "bytes": 1249,
+        "sha256": "5336bea189df0d83472a544e326457399c34a969f6b3af2d543ffce361cfdf48"
+      },
+      "started": {
+        "bytes": 516,
+        "sha256": "e493553de68cd4209c8ba99306ec1400f1376aeb9402feff19bcf8812800eb27"
+      },
+      "timeoutSeconds": 120
+    },
+    {
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphoneos",
+        "--show-sdk-path"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 1801,
+        "sha256": "468ab62abadeaf15b287fdd14eeca2f29a46071bff2a11e5f9bf7b6c222e28c5"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-device",
+      "exit": {
+        "bytes": 639,
+        "sha256": "f0413ecd3212842fb616f07f88b90cd363cb6204b15ea716a89b1c0a6a007dd8"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 106,
+        "sha256": "efd8113963ceb9a05bdafccad4ff129eb474bbcb308d95bdf00db2852c6425a1"
+      },
+      "name": "slice-sdk-path",
+      "pgid": 41952,
+      "phase": "native-device",
+      "result": {
+        "bytes": 1106,
+        "sha256": "1b8587ebdb3e34e8b47f0fcdc0deec6a937fedd0f455162bd6b1eb03a5d62c80"
+      },
+      "started": {
+        "bytes": 380,
+        "sha256": "fd781e7aa66d1e255720091a191d29c610a13fec2a2daadba342fef072e4c4b8"
+      },
+      "timeoutSeconds": 30
+    },
+    {
+      "argv": [
+        "xcrun",
+        "swiftc",
+        "-typecheck",
+        "-target",
+        "arm64-apple-ios27.0",
+        "-sdk",
+        "/Applications/Xcode_27.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.0.sdk",
+        "-F",
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-device/Lib.xcframework/ios-arm64",
+        "-module-cache-path",
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-device/swift-module-cache",
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-device/generated-current-entry.swift"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 2992,
+        "sha256": "fe56943fd05c2cb34d8c885cb153c0747d08e8e863f8a991a45f9de2d5097e44"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-device",
+      "exit": {
+        "bytes": 1201,
+        "sha256": "0ec472117da9d8684d68d42b5c6e9521679a4c1d4ffb34cfc997b4528ca61127"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "name": "generated-actual-swift-entry-typecheck",
+      "pgid": 42582,
+      "phase": "native-device",
+      "result": {
+        "bytes": 1693,
+        "sha256": "a5e511bb3ef6b5d7385a5a5ebebf2e1d408f7eb84ed4943b2f3a6d0f5e0107a4"
+      },
+      "started": {
+        "bytes": 945,
+        "sha256": "64b6e0b63c9dd648a4d8fc717fa6bac3fece3a0cce124811bf9495a61fd79c24"
+      },
+      "timeoutSeconds": 180
+    },
+    {
+      "argv": [
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/toolchain/go/bin/go",
+        "mod",
+        "verify"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 1943,
+        "sha256": "6d94a26232252a7cc294f87e570cd7ebc51411299f082e1217bc91b914a22dd0"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/source",
+      "exit": {
+        "bytes": 687,
+        "sha256": "68e8355aec255db2cffdc266344f6b6b721d314dbcdac29643a060b7f14b475a"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 21,
+        "sha256": "b4537ed75f533f993f371954de47e42a793b8e5b0587577de7e27fb3e50696bd"
+      },
+      "name": "verify-current-module-cache-after-bind",
+      "pgid": 43088,
+      "phase": "native-device",
+      "result": {
+        "bytes": 1178,
+        "sha256": "d7842b33b8204eb938bd0130fc56ae9d5c21e618067f6bee7044fd3d8d35e26e"
+      },
+      "started": {
+        "bytes": 428,
+        "sha256": "164354db628ebc3509d55762bf4f1d19c2e0366b71a08826a57945d0d327cb71"
+      },
+      "timeoutSeconds": 300
+    },
+    {
+      "argv": [
+        "/usr/bin/xcodebuild",
+        "-create-xcframework",
+        "-framework",
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-simulator/Lib.xcframework/ios-arm64-simulator/Lib.framework",
+        "-framework",
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-device/Lib.xcframework/ios-arm64/Lib.framework",
+        "-output",
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-assemble/Lib.xcframework"
+      ],
+      "closure": "ABSENT_ESRCH",
+      "command": {
+        "bytes": 2740,
+        "sha256": "cbae906897921798037472460647992326de507ba844484be921b6b3ae483492"
+      },
+      "cwd": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-assemble",
+      "exit": {
+        "bytes": 1100,
+        "sha256": "f3aaa0e6786cfd9d01e79f77f86579578f842108310b59ebb3fbc1204a5943c1"
+      },
+      "exitCode": 0,
+      "log": {
+        "bytes": 154,
+        "sha256": "cf90308fcdbe3447cec4617c42eeb4d584d4b071e6a9a89de290ec2893c5bcfe"
+      },
+      "name": "create-xcframework",
+      "pgid": 45095,
+      "phase": "native-assemble",
+      "result": {
+        "bytes": 1574,
+        "sha256": "6ab318fb3f8cfe1a0ebaa01322125c5913079c0ebf19a1f6514a97b1df9e2b6e"
+      },
+      "started": {
+        "bytes": 840,
+        "sha256": "5fcb0104d1c1ffc0838c31d4c6b72edab7fd56d3ec9c05bde513821ee730e19a"
+      },
+      "timeoutSeconds": 180
+    }
+  ],
+  "consumerSourceCommit": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+  "context": {
+    "bytes": 1888,
+    "sha256": "3aa332005025a9afc0b7a8a49ec5197424edce41f4e1fafb6fa1bf3f6d8c5a9c"
+  },
+  "elapsedSeconds": 9.65934407711029,
+  "finalFreeBytes": 2057564160,
+  "frameworkFiles": [
+    {
+      "bytes": 1125,
+      "path": "Info.plist",
+      "sha256": "780777663dbaa3cd40ea24671ec6579fff3831f24440a9a79d1a6afaf4265101"
+    },
+    {
+      "bytes": 43201,
+      "path": "ios-arm64/Lib.framework/Headers/Core.objc.h",
+      "sha256": "5e6932c77f8ce26fc71d3d2379680492e7eeffb44b63a26a49cdc71302cde5ed"
+    },
+    {
+      "bytes": 428,
+      "path": "ios-arm64/Lib.framework/Headers/Lib.h",
+      "sha256": "601a094ad5767c6e27e61e07594d42da72831a222ce8d5e2359f53a2870d538d"
+    },
+    {
+      "bytes": 5925,
+      "path": "ios-arm64/Lib.framework/Headers/Mobile.objc.h",
+      "sha256": "215d79a3e53ac08c1d7c366dbda7c1e609728681b14f2b598b3deb7f75fe21a6"
+    },
+    {
+      "bytes": 152895,
+      "path": "ios-arm64/Lib.framework/Headers/Service.objc.h",
+      "sha256": "c26fcf9a7e866352ac950934f32c0a9669dea9d69072a135f1b5e2e1aaa80bc6"
+    },
+    {
+      "bytes": 563,
+      "path": "ios-arm64/Lib.framework/Headers/Universe.objc.h",
+      "sha256": "61b1a0cd75801d2d8d1d82ef2accda4477966c691795473d696e45de05fcbc7b"
+    },
+    {
+      "bytes": 1163,
+      "path": "ios-arm64/Lib.framework/Headers/ref.h",
+      "sha256": "d76b969941e61d61551ae1e6b7ddc674ac898d422f28cb5dbf8d640ba2ae8df6"
+    },
+    {
+      "bytes": 547,
+      "path": "ios-arm64/Lib.framework/Info.plist",
+      "sha256": "3b369fda992d8269e8df45be73ac60536c3b3e1936aea7379e9ca3a4aca8e63f"
+    },
+    {
+      "bytes": 361799328,
+      "path": "ios-arm64/Lib.framework/Lib",
+      "sha256": "63813d1951fd74877be89f61d4ab6e71b66abf4d6cab2147b14a0deacf4f4dc3"
+    },
+    {
+      "bytes": 184,
+      "path": "ios-arm64/Lib.framework/Modules/module.modulemap",
+      "sha256": "f63a9350d2bf3b099f4fa9369059edd50eb27418a0f483416eb87c5738a60b3d"
+    },
+    {
+      "bytes": 43201,
+      "path": "ios-arm64-simulator/Lib.framework/Headers/Core.objc.h",
+      "sha256": "5e6932c77f8ce26fc71d3d2379680492e7eeffb44b63a26a49cdc71302cde5ed"
+    },
+    {
+      "bytes": 428,
+      "path": "ios-arm64-simulator/Lib.framework/Headers/Lib.h",
+      "sha256": "601a094ad5767c6e27e61e07594d42da72831a222ce8d5e2359f53a2870d538d"
+    },
+    {
+      "bytes": 5925,
+      "path": "ios-arm64-simulator/Lib.framework/Headers/Mobile.objc.h",
+      "sha256": "215d79a3e53ac08c1d7c366dbda7c1e609728681b14f2b598b3deb7f75fe21a6"
+    },
+    {
+      "bytes": 152895,
+      "path": "ios-arm64-simulator/Lib.framework/Headers/Service.objc.h",
+      "sha256": "c26fcf9a7e866352ac950934f32c0a9669dea9d69072a135f1b5e2e1aaa80bc6"
+    },
+    {
+      "bytes": 563,
+      "path": "ios-arm64-simulator/Lib.framework/Headers/Universe.objc.h",
+      "sha256": "61b1a0cd75801d2d8d1d82ef2accda4477966c691795473d696e45de05fcbc7b"
+    },
+    {
+      "bytes": 1163,
+      "path": "ios-arm64-simulator/Lib.framework/Headers/ref.h",
+      "sha256": "d76b969941e61d61551ae1e6b7ddc674ac898d422f28cb5dbf8d640ba2ae8df6"
+    },
+    {
+      "bytes": 547,
+      "path": "ios-arm64-simulator/Lib.framework/Info.plist",
+      "sha256": "d723d742c83ea08e0e8ad2e489663330293f80195631a13132042ccd306b3444"
+    },
+    {
+      "bytes": 361836848,
+      "path": "ios-arm64-simulator/Lib.framework/Lib",
+      "sha256": "579a45cb5334cdc51c36a1937edff7bbdd55ee422d056e28badc16ca6dae3624"
+    },
+    {
+      "bytes": 184,
+      "path": "ios-arm64-simulator/Lib.framework/Modules/module.modulemap",
+      "sha256": "f63a9350d2bf3b099f4fa9369059edd50eb27418a0f483416eb87c5738a60b3d"
+    }
+  ],
+  "frameworkInventory": {
+    "bytes": 2986,
+    "sha256": "c3886dc9839d2af27d802daa3d978cd45987f87676d3a1bee368b5346a39520c"
+  },
+  "frameworksExpandedToDisk": false,
+  "gateway": {
+    "events": 98,
+    "failOrSkip": 0,
+    "log": {
+      "bytes": 31324,
+      "sha256": "8a1bb3a7088e3cb2a60138a2602faa42a3db2375dd6505c38e679367e5fcf06b"
+    },
+    "methods": [
+      "TestAcquirePIDLock_MobileNoOp",
+      "TestPinkhaMobileGatewayPreservesStandalone",
+      "TestPinkhaMobileManagedGateway"
+    ],
+    "packagePasses": 1,
+    "testsReplayedByQualification": 0
+  },
+  "generatedInvocationLinked": false,
+  "initialFreeBytes": 2057592832,
+  "initialMemAvailableBytes": 3496300544,
+  "job": "141511502422",
+  "jobReceipt": {
+    "bytes": 2691,
+    "sha256": "3208588a54457c14ccd3c33ef5675097e3f1ac17cf3d7782b61de83751377484"
+  },
+  "manifest": {
+    "bytes": 890148,
+    "sha256": "49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35"
+  },
+  "nativeHTTPAcceptanceClaimed": false,
+  "newCompilerOrRuntimeInvocations": 0,
+  "originalArchiveMetadataBefore": {
+    "evidence": {
+      "st_ctime_ns": "1795991457323983685",
+      "st_dev": "2049",
+      "st_gid": "0",
+      "st_ino": "2913561",
+      "st_mode": "33188",
+      "st_mtime_ns": "1795991457323983685",
+      "st_nlink": "1",
+      "st_size": "29417359",
+      "st_uid": "0"
+    },
+    "products": {
+      "st_ctime_ns": "1795991500444237034",
+      "st_dev": "2049",
+      "st_gid": "0",
+      "st_ino": "2913882",
+      "st_mode": "33188",
+      "st_mtime_ns": "1795991500444237034",
+      "st_nlink": "1",
+      "st_size": "202712561",
+      "st_uid": "0"
+    }
+  },
+  "originalArchiveMetadataUnchanged": true,
+  "owner": {
+    "bytes": 836,
+    "sha256": "cccee03bd2d4bc28d224b85c8eea64e086f8c3ebd8c6559c6b4a5907d30a71a7"
+  },
+  "peakResidentBytes": 251301888,
+  "phases": {
+    "native-assemble": {
+      "allKnownGroupsClosed": true,
+      "closure": {
+        "bytes": 12814,
+        "sha256": "835c9ddd7627ab23eb0020d6eaa67d703461bc92a003e1ab8bc9366cfa0536a6"
+      },
+      "collectionArchive": {
+        "bytes": 1562549,
+        "path": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-assemble/original-collection/originals.tar.gz",
+        "sha256": "e1870481d7164991b3137a4b9fcda984d7d1323d6798770277c13971245f9dd5"
+      },
+      "collectionIndex": {
+        "bytes": 21386,
+        "sha256": "7e1412788111b3ab8a6da75ccb96901a12f6af62807f284d8bde2fe0213ad316"
+      },
+      "commands": 1,
+      "receipt": {
+        "bytes": 354352,
+        "sha256": "50c5c1ab53d41f666520796222fd2703009aef226a3c4e6d40d16205f8c3871d"
+      },
+      "sourceFilesVerified": null,
+      "sourceUnchanged": true
+    },
+    "native-device": {
+      "allKnownGroupsClosed": true,
+      "closure": {
+        "bytes": 12280,
+        "sha256": "3207769d0f2666fbf7cdd5f9274626c387b778c5b8185e9635833916a3ada0b9"
+      },
+      "collectionArchive": {
+        "bytes": 3098199,
+        "path": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-device/original-collection/originals.tar.gz",
+        "sha256": "fe067e9753b8a44409c078e577e4ed85bf6fea816c66ed9cdaf4439fd27c1cfc"
+      },
+      "collectionIndex": {
+        "bytes": 64766,
+        "sha256": "e36b56f494bc19427491d8b54111c63dac592a902033035ab2612305bc3c37e4"
+      },
+      "commands": 12,
+      "receipt": {
+        "bytes": 48254,
+        "sha256": "08d314a1b609c4c82add77618786b506661665c47913cafddbdf6ce70fa9bd55"
+      },
+      "sourceFilesVerified": 5133,
+      "sourceUnchanged": true
+    },
+    "native-materialize": {
+      "allKnownGroupsClosed": true,
+      "closure": {
+        "bytes": 12281,
+        "sha256": "e6c21a15a081bdc967edcb1904130ae1f90694d5ec050cbbe0d22df69b5c56ea"
+      },
+      "collectionArchive": {
+        "bytes": 1519249,
+        "path": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-materialize/original-collection/originals.tar.gz",
+        "sha256": "bc952d5085cacac07b7efd0e1e6c01a05b27b238c5e80e7717f71fe0e7a601ea"
+      },
+      "collectionIndex": {
+        "bytes": 16102,
+        "sha256": "7e1eb46ee9be67c07543b49265eb218038bf21100e24a7b7781e2c3db7adf2f3"
+      },
+      "commands": 0,
+      "receipt": {
+        "bytes": 320381,
+        "sha256": "d89853ee590a38b9398fa0bec88a085c6f393105bbb7545b8cb9ba267fd5ebf0"
+      },
+      "sourceFilesVerified": 5133,
+      "sourceUnchanged": true
+    },
+    "native-prepare": {
+      "allKnownGroupsClosed": true,
+      "closure": {
+        "bytes": 12814,
+        "sha256": "821733cc964354e1d87861ba1bb3097289fe9887892bffde19770cce99a2676e"
+      },
+      "collectionArchive": {
+        "bytes": 9141355,
+        "path": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-prepare/original-collection/originals.tar.gz",
+        "sha256": "c12071ef2447c8eeaee7baec4ead1f02d3950e55bf40cce407680224a25a7a31"
+      },
+      "collectionIndex": {
+        "bytes": 83787,
+        "sha256": "1e961bd6aee7249d6c2b4c8dc417798c208e76a6754873770264a12b33a5aca3"
+      },
+      "commands": 18,
+      "receipt": {
+        "bytes": 139692,
+        "sha256": "33de233f481a1dd63104ed8dabdd4e7dfdfbc1acbcd52f761e6c677a5bfb5be8"
+      },
+      "sourceFilesVerified": 5133,
+      "sourceUnchanged": true
+    },
+    "native-simulator": {
+      "allKnownGroupsClosed": true,
+      "closure": {
+        "bytes": 12306,
+        "sha256": "2eecfa144ec101ad7aebeb60a8e13fb10d6fd2400a86d701fda53e7969088dd2"
+      },
+      "collectionArchive": {
+        "bytes": 3097468,
+        "path": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1/phases/native-simulator/original-collection/originals.tar.gz",
+        "sha256": "7be47b4cb81067a0c649a9e6778f7641fe8573d081aabf6bbb8eb79611c64410"
+      },
+      "collectionIndex": {
+        "bytes": 65214,
+        "sha256": "a2b30c3103a73aba52d52fdbf724b459d987d61efba5974e9161f5edf468d932"
+      },
+      "commands": 12,
+      "receipt": {
+        "bytes": 48621,
+        "sha256": "c657764c20fc1957add41eb439f8c9e517c16d79e03cc4424156a905b038dc47"
+      },
+      "sourceFilesVerified": 5133,
+      "sourceUnchanged": true
+    }
+  },
+  "platformInfo": {
+    "AvailableLibraries": [
+      {
+        "BinaryPath": "Lib.framework/Lib",
+        "LibraryIdentifier": "ios-arm64",
+        "LibraryPath": "Lib.framework",
+        "SupportedArchitectures": [
+          "arm64"
+        ],
+        "SupportedPlatform": "ios"
+      },
+      {
+        "BinaryPath": "Lib.framework/Lib",
+        "LibraryIdentifier": "ios-arm64-simulator",
+        "LibraryPath": "Lib.framework",
+        "SupportedArchitectures": [
+          "arm64"
+        ],
+        "SupportedPlatform": "ios",
+        "SupportedPlatformVariant": "simulator"
+      }
+    ],
+    "CFBundlePackageType": "XFWK",
+    "XCFrameworkFormatVersion": "1.0"
+  },
+  "qualificationChildrenStarted": 0,
+  "readerPolicy": {
+    "admissionBytes": 721420288,
+    "deadlineSeconds": 55,
+    "liveFloorBytes": 671088640,
+    "maximumAddressSpaceBytes": 536870912,
+    "maximumReviewBytes": 262144,
+    "memoryAdmissionBytes": 536870912,
+    "originalIntakeAndNativeFloorsChanged": false
+  },
+  "requiredServiceExports": [
+    "ServiceAnnotationSchemaRegister",
+    "ServiceAnnotationImport",
+    "ServiceAnnotationImportCancel",
+    "ServicePinkhaTorahAuthorizedOperationRead",
+    "ServicePinkhaTorahOperationsAppend",
+    "ServicePinkhaTorahOperationsReadTarget",
+    "ServicePinkhaTorahCutoverSourceRead",
+    "ServicePinkhaTorahCutoverRead",
+    "ServicePinkhaTorahCutoverAppend",
+    "ServicePinkhaTorahCutoverImport",
+    "ServicePinkhaTorahCutoverAssociationAppend"
+  ],
+  "runAttempt": "1",
+  "runId": "46315551122",
+  "runtimeIdentity": {
+    "anyRuntimeVersion": "any v0.5.0-pinkha.dual.1-49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35 (commit 8fbd1e819fb132ac0e0a848d2ddf5c5714189b81, built 2026-11-28)",
+    "anyVersion": "v0.5.0-pinkha.dual.1-49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35",
+    "buildDate": "2026-11-28",
+    "heartVersion": "pinkha-dual-runtime-v1-49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35",
+    "nativeVersionSourceSHA256": {
+      "any/internal/embedded/embedded.go": "7e04af3c356e2b7596540e69b54b7b1e390d00610e2cf2202e8356b1e17a9154",
+      "any/internal/version/version.go": "c0e23de416f43ba36e11f6defe7cb7aa4019888820c0158d97ae19423e8fb89c",
+      "any/mobile/android/mobile.go": "5b79bbb5cce7de5f820203604327d9d391bae989233d1aff4d899f9f1707ebc9",
+      "any/mobile/android/network_binding.go": "6850eb04ff0ae46c7a14da7495047d1f58aa399964d8baf97aa74ec4ef7c3e21"
+    },
+    "protocol": "pinkha-unified-runtime-full-identity-v1",
+    "sourceManifestSHA256": "49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35",
+    "sourcePins": {
+      "any": "8fbd1e819fb132ac0e0a848d2ddf5c5714189b81",
+      "heart": "ea796999d648e27dcb7ad23a0bbd849d35fadc5a",
+      "sdk": "c1fd59bd8f0ed62471234ec1a65a402d22eab6a9",
+      "sync": "c005bd6cde8d8f8a6007c35f06894f3d89f9f07c"
+    }
+  },
+  "runtimeIdentityHelper": {
+    "bytes": 10849,
+    "sha256": "780bf72cf3c3671351261e25f8f7325f1853aea60e4d1e714e86bf925579aa48"
+  },
+  "schema": "pinkha-current-native-46315551122-original-qualification-v1",
+  "slices": {
+    "device": {
+      "anyRuntimeVersion": "any v0.5.0-pinkha.dual.1-49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35 (commit 8fbd1e819fb132ac0e0a848d2ddf5c5714189b81, built 2026-11-28)",
+      "binaryBytes": 361799328,
+      "binarySHA256": "63813d1951fd74877be89f61d4ab6e71b66abf4d6cab2147b14a0deacf4f4dc3",
+      "bindings": {
+        "github.com/anyproto/any/internal/version.BuildDate": "2026-11-28",
+        "github.com/anyproto/any/internal/version.Commit": "8fbd1e819fb132ac0e0a848d2ddf5c5714189b81",
+        "github.com/anyproto/any/internal/version.Version": "v0.5.0-pinkha.dual.1-49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35",
+        "github.com/anyproto/anytype-heart/util/vcs.GitCommit": "ea796999d648e27dcb7ad23a0bbd849d35fadc5a",
+        "github.com/anyproto/anytype-heart/util/vcs.GitSummary": "pinkha-dual-runtime-v1-49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35"
+      },
+      "commandSHA256": "2dd726f6b4be48807a34ea86f579f137b99b56a9448fe9ee73d04b07b6dbee11",
+      "generatedEntry": {
+        "command": {
+          "bytes": 2992,
+          "sha256": "fe56943fd05c2cb34d8c885cb153c0747d08e8e863f8a991a45f9de2d5097e44"
+        },
+        "current": {
+          "bytes": 1550,
+          "sha256": "31e79e7c7d73347d73e7bba3e978ebb2013ad2dbd7cf0f6f9158618021370eb0"
+        },
+        "original": {
+          "bytes": 1077,
+          "sha256": "e9969518beb10ee304b19649fa36d54fdc22eb38f4d85a721ecf0196ce47438e"
+        },
+        "source": "import Foundation\nimport Lib\nfunc checkGeneratedEntries() throws {\n  let version: String = Lib.MobileVersion()\n  let result = Lib.MobileStartWithResult(\"\", \"\", \"\", \"\", \"\", \"\", \"\")\n  if let result { let _: Int32 = result.code; let _: String = result.address; let _: String = result.message }\n  let bound = Lib.MobileStartBoundWithResult(\"\", \"\", \"\", \"\", \"\", \"\", \"\")\n  if let bound { let _: Int32 = bound.code; let _: String = bound.address; let _: String = bound.message; let _: String = bound.networkID }\n  var nativeError: NSError?\n  let _: Bool = Lib.MobileStop(&nativeError)\n  Lib.MobileStopNow()\n  let capture: Data? = Lib.ServicePinkhaCaptureLoadedAccountSource(\"\", \"\", \"\", \"\", \"\", &nativeError)\n  let _: Bool = Lib.ServicePinkhaCancelLoadedAccountSourceCapture(\"\", \"\")\n  let _: Bool = Lib.ServicePinkhaValidateLoadedAccountSourceCapture(\"\", \"\", \"\", &nativeError)\n  let _: Bool = Lib.ServicePinkhaReleaseLoadedAccountSourceCapture(\"\", \"\")\n  let _ = Lib.ServicePinkhaTorahAuthorizedOperationRead\n  let _ = Lib.ServicePinkhaSemanticAnchorCapture\n  let _ = Lib.ServiceAnnotationSchemaRegister\n  let _ = Lib.ServiceAnnotationImport\n  let _ = Lib.ServiceAnnotationImportCancel\n  let _ = Lib.ServicePinkhaTorahOperationsAppend\n  let _ = Lib.ServicePinkhaTorahOperationsReadTarget\n  let _ = Lib.ServicePinkhaTorahCutoverSourceRead\n  let _ = Lib.ServicePinkhaTorahCutoverRead\n  let _ = Lib.ServicePinkhaTorahCutoverAppend\n  let _ = Lib.ServicePinkhaTorahCutoverImport\n  let _ = Lib.ServicePinkhaTorahCutoverAssociationAppend\n  _ = version; _ = capture\n}\n"
+      },
+      "kind": "device",
+      "originalLogSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receiptSHA256": "08d314a1b609c4c82add77618786b506661665c47913cafddbdf6ce70fa9bd55"
+    },
+    "simulator": {
+      "anyRuntimeVersion": "any v0.5.0-pinkha.dual.1-49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35 (commit 8fbd1e819fb132ac0e0a848d2ddf5c5714189b81, built 2026-11-28)",
+      "binaryBytes": 361836848,
+      "binarySHA256": "579a45cb5334cdc51c36a1937edff7bbdd55ee422d056e28badc16ca6dae3624",
+      "bindings": {
+        "github.com/anyproto/any/internal/version.BuildDate": "2026-11-28",
+        "github.com/anyproto/any/internal/version.Commit": "8fbd1e819fb132ac0e0a848d2ddf5c5714189b81",
+        "github.com/anyproto/any/internal/version.Version": "v0.5.0-pinkha.dual.1-49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35",
+        "github.com/anyproto/anytype-heart/util/vcs.GitCommit": "ea796999d648e27dcb7ad23a0bbd849d35fadc5a",
+        "github.com/anyproto/anytype-heart/util/vcs.GitSummary": "pinkha-dual-runtime-v1-49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35"
+      },
+      "commandSHA256": "6ddfd3557db6643dc8a1f056315a3ea5e91e9f108e991ae006ac8948aa016794",
+      "generatedEntry": {
+        "command": {
+          "bytes": 3087,
+          "sha256": "5eca45ec06961d4f18e1b38a220b34a8276051f5282bf6554b698c7b4d993563"
+        },
+        "current": {
+          "bytes": 1550,
+          "sha256": "31e79e7c7d73347d73e7bba3e978ebb2013ad2dbd7cf0f6f9158618021370eb0"
+        },
+        "original": {
+          "bytes": 1077,
+          "sha256": "e9969518beb10ee304b19649fa36d54fdc22eb38f4d85a721ecf0196ce47438e"
+        },
+        "source": "import Foundation\nimport Lib\nfunc checkGeneratedEntries() throws {\n  let version: String = Lib.MobileVersion()\n  let result = Lib.MobileStartWithResult(\"\", \"\", \"\", \"\", \"\", \"\", \"\")\n  if let result { let _: Int32 = result.code; let _: String = result.address; let _: String = result.message }\n  let bound = Lib.MobileStartBoundWithResult(\"\", \"\", \"\", \"\", \"\", \"\", \"\")\n  if let bound { let _: Int32 = bound.code; let _: String = bound.address; let _: String = bound.message; let _: String = bound.networkID }\n  var nativeError: NSError?\n  let _: Bool = Lib.MobileStop(&nativeError)\n  Lib.MobileStopNow()\n  let capture: Data? = Lib.ServicePinkhaCaptureLoadedAccountSource(\"\", \"\", \"\", \"\", \"\", &nativeError)\n  let _: Bool = Lib.ServicePinkhaCancelLoadedAccountSourceCapture(\"\", \"\")\n  let _: Bool = Lib.ServicePinkhaValidateLoadedAccountSourceCapture(\"\", \"\", \"\", &nativeError)\n  let _: Bool = Lib.ServicePinkhaReleaseLoadedAccountSourceCapture(\"\", \"\")\n  let _ = Lib.ServicePinkhaTorahAuthorizedOperationRead\n  let _ = Lib.ServicePinkhaSemanticAnchorCapture\n  let _ = Lib.ServiceAnnotationSchemaRegister\n  let _ = Lib.ServiceAnnotationImport\n  let _ = Lib.ServiceAnnotationImportCancel\n  let _ = Lib.ServicePinkhaTorahOperationsAppend\n  let _ = Lib.ServicePinkhaTorahOperationsReadTarget\n  let _ = Lib.ServicePinkhaTorahCutoverSourceRead\n  let _ = Lib.ServicePinkhaTorahCutoverRead\n  let _ = Lib.ServicePinkhaTorahCutoverAppend\n  let _ = Lib.ServicePinkhaTorahCutoverImport\n  let _ = Lib.ServicePinkhaTorahCutoverAssociationAppend\n  _ = version; _ = capture\n}\n"
+      },
+      "kind": "simulator",
+      "originalLogSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receiptSHA256": "c657764c20fc1957add41eb439f8c9e517c16d79e03cc4424156a905b038dc47"
+    }
+  },
+  "sourceMembership": {
+    "any": 1742,
+    "heart": 2809,
+    "sync": 580,
+    "workspace": 2
+  },
+  "status": "PASS_CURRENT_5133_TWO_ARM_NATIVE_SOURCE_ABI_AND_WHOLE_PRODUCTS_NOT_APP_ACCEPTANCE",
+  "workflowSourceCommit": "6f857df53f1c3541a813ddce0b2d615740d8c62a",
+  "x86_64SimulatorBuilt": false
+}
