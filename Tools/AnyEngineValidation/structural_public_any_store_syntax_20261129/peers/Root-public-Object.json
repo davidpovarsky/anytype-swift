@@ -1,0 +1,166 @@
+{
+  "schema": "pinkha-root-public-editor-bridge-owned-source-peer-v1",
+  "status": "SOURCE_CLEAR_SCOPED_PUBLIC_DATA_BRIDGE_AND_OWNED_SOURCE_CONTROLS",
+  "reviewer": "/root",
+  "date": "2026-11-29",
+  "targets": [
+    {
+      "path": "space/structural_editor.go",
+      "gitBlob": "7a5477d5a125ec210867bffd86a69830bc4fccf1",
+      "bytes": 7348,
+      "sha256": "e3724f0d53dda629fa32ebd2de041ec6339611892b8fd7723dafe5626d000f6c"
+    },
+    {
+      "path": "internal/spaceimpl/structural_editor.go",
+      "gitBlob": "46aa2f4214a1a6afe8a224ba660f522b8cfe0111",
+      "bytes": 14301,
+      "sha256": "fd97445cbddfb58162b47971dc10cf1960d832cfda0810eb4596832c9aa4986d"
+    },
+    {
+      "bytes": 11717,
+      "gitBlob": "7e80f944da66108990ad4b5c324337eec038e9f5",
+      "path": "internal/object/structural_editor_group_source_test.go",
+      "sha256": "e57b3c67db7e14e6b07e66fd7cfe9b90ac2e19fbfab6e500c07ff1b694723eaa"
+    }
+  ],
+  "wholeTargetsRead": true,
+  "contract": {
+    "gitBlob": "2154b50c6ca62e8de3ff2fd64a9be912bd993232",
+    "bytes": 20065,
+    "sha256": "644d2e5aa6f94990377d6a946df5bfde7d6b067a061e7fc94f64380a6b644e6c"
+  },
+  "selection": {
+    "gitBlob": "37f8276100e88bfa13bd9af87b813fe847395aa2",
+    "bytes": 3564,
+    "sha256": "003470d351524414740b9741e8d5745099be882f9e240e9b776e832ddb6620e0"
+  },
+  "definingSourceJoins": [
+    {
+      "path": "internal/spaceimpl/objects.go",
+      "gitBlob": "888b1b511c7b2bcbf72e5a12693d83af9df9d39e",
+      "bytes": 19357,
+      "sha256": "567501b1bdc1edfa8cb6b6ec8077995fcb6992f30ee5688e87265e5ef7814415",
+      "meaning": "Actual objectService contains parent *spaceImpl, is created by newObjectService, and uses that parent's concrete per-space Store."
+    },
+    {
+      "path": "internal/spaceimpl/space.go",
+      "gitBlob": "9eba12b79258970443bd13ab5076c1981902e6e7",
+      "bytes": 37455,
+      "sha256": "1e6312fdcd16fbbffc3ba1144890d10f79889c3d7b788691770b0a1b9d5206d4",
+      "meaning": "Actual spaceImpl holds store *spaceobjects.Store; newSpace wires the same owner into newObjectService; Objects returns this concrete service through the existing interface."
+    },
+    {
+      "path": "internal/spaceimpl/structural_activation_record.go",
+      "gitBlob": "6536ff466dc01b368597a4448b4db448bfd34127",
+      "bytes": 5914,
+      "sha256": "a0d5d058d6c6f41eb15b99dae8105deeb0721c216535f876406fb57c373968f0",
+      "meaning": "Existing optional service boundary and exact StructuralActivationBinding in/out conversion are preserved."
+    },
+    {
+      "path": "internal/structural/types.go",
+      "gitBlob": "3870b86e2a26699b715f3bc0b4c997ea3b41d700",
+      "bytes": 8796,
+      "sha256": "43fd61f1f36a72cb972281b12c95984a05b9f10b80518ce56c8213dc071d87a5",
+      "meaning": "Pure DATA aliases; Binding.Targets, Outcome.Related, guard field value slices and group nested families are identified."
+    },
+    {
+      "path": "internal/structural/editor_lifecycle.go",
+      "gitBlob": "f4ab595b6fc0a220ebce56d836fa341f027bf048",
+      "bytes": 11639,
+      "sha256": "8e16378c647ccacd5d6114f07f732d3c49f1ae0a2f709f4790567d291a812c7a",
+      "meaning": "Exact closed v2 encoder admission; owned-request birth target fixture is valid bounded DATA grammar, without pretending semantic/native admission."
+    },
+    {
+      "path": "internal/object/structural_editor_lifecycle_test.go",
+      "gitBlob": "80491b17b61a2f06c68cdea2281b0d808f2abe70",
+      "bytes": 23560,
+      "sha256": "7e59490fa28a5ca8d4b009c6bb0f212ba756f78ea14d39b72542da3799e3ad31",
+      "meaning": "Actual structuralLifecycleCapture uses Kind Structural, whole row guard, nonempty canonical text write and one original row target; new ownership control's indices/grammar join these helpers."
+    }
+  ],
+  "retainedNativePeers": {
+    "StoreAndGuard": {
+      "gitBlob": "97ad0bac5fd66d0b795d67e02d9c623beaa6ff7d",
+      "bytes": 19299,
+      "sha256": "1132d9cee5d81873ad2876a05c2f255406d8b0c2ebfb94be866ac10edcdb524d"
+    },
+    "preparedGroup": {
+      "bytes": 7961,
+      "sha256": "4f3ce5b5865bada8ed34974b5eed2e34b56551420fb0f465eb510f872d92728f",
+      "gitBlob": "d95bcae533c44567673cf7177919e963e76df5fb"
+    },
+    "nativeEpoch": "bcb704f41a02d75cd35a3d07e873fe43df5b331f"
+  },
+  "sourceAcquisition": {
+    "bytes": 3083,
+    "sha256": "80888ddaec33f45bab4d5f5ce845d51eade06fdc773942b7b9282eec919fa537",
+    "gitBlob": "7b25b1f7215c36aad8fd443a89ba6479903d37ce"
+  },
+  "publicBridgeReview": {
+    "contract": "Every optional method checks the exact v2 service contract and actual objectService/parent/concrete Store/context. The existing ObjectService and ordinary editor method set is unchanged.",
+    "dataOnly": "Public input exposes closed group/guard/comparison values, no native object/tree/key/journal callbacks, raw native envelope, caller authority token or caller budget override.",
+    "readerAuthority": "Public reads delegate to the fixed Store reader that independently verifies signed current scope/frontier and does not require the originating private journal or local current writer. Projection/source receipts are validated as provisional, atomically published and never a continuing writer lease.",
+    "ownedOutput": "All exposed mutable source values are cloned: frontier/marker vectors, each block's canonical bytes and mark array, binding Targets, outcome Related and whole guard Fields/Value bytes. The public caller cannot mutate the cached native projection through these returned values.",
+    "writerInput": "Epoch comparison input has no mutable slice. Group inputs enter the Store's already-reviewed bounded ownership copy before any journal/cache I/O; limits are original defaults and cannot be enlarged by callers.",
+    "receipts": "Epoch/group conversion matches contract/grammar/binding/seed/epoch/projection and whitelists the actual state vocabulary. Original errors and uncertain native-effect receipts are retained; no append retry or rollback is invented by a wrapper.",
+    "conflict": "The public typed conflict adds only bounded change identity/status/code while preserving the original native error. No plaintext group/key/raw envelope is exposed.",
+    "adoption": "The implementation provides an optional interface only. No HTTP route, capability negotiation, Swift/UI adoption, active source-map selection or runtime qualification is claimed."
+  },
+  "ownedSourceControls": {
+    "guardOwnership": "Exact full row/state-writer/field-writer/presence/byte comparison against native materialized state; mutation of returned IDs/writers/bytes/frontier/canonical content cannot affect the next real capture.",
+    "historicalRead": "Independent reconstructed Object with no local signing key and a denying writer callback still reads exact historical guards; writeChecks remains zero. Its inherited editor handler is explicitly synthetic, and does not stand in for real ANY integration.",
+    "refusals": "Seven exact invalid/unavailable cases require typed errors, nil results, unchanged native append count/frontier/ordinary state/projection position. Consumed and permanent cases first establish the actual semantic state.",
+    "intentCopy": "The pure ownership control checks nested bytes/slices/birth target pointers and unchanged full request against an independent owned result; no reservation/native append is permitted. This proves the included mutable families, not every possible group combination.",
+    "futureTotalBytes": "A valid full-budget preparation first proves the intent can be signed/admitted and retains its entire first envelope. Binary search through the actual native current-read API locates its smallest TotalBytes cap. The same otherwise-valid intent under a fresh operation must then refuse before reservation/native append while the original full reservation remains exact. The test does not reproduce the producer's byte-count formula.",
+    "coverageLimit": "This exercises the combined future TotalBytes boundary. A distinct case isolating canonical-digest-only exhaustion remains open."
+  },
+  "selectedBehavior": {
+    "childCount": 7,
+    "children": {
+      "TestStructuralEditorGroupSourceRejectsInvalidOrUnavailableRows": [
+        "empty",
+        "duplicate",
+        "missing",
+        "over-cap",
+        "cancelled",
+        "consumed",
+        "permanent"
+      ]
+    },
+    "events": 12,
+    "package": "github.com/anyproto/any-sync-sdk/internal/object",
+    "parentCount": 5,
+    "parents": [
+      "TestStructuralEditorGroupSourceOwnsEveryCellAndNeedsNoLocalWriter",
+      "TestStructuralEditorGroupSourceRejectsInvalidOrUnavailableRows",
+      "TestStructuralEditorOwnedRequestCopiesNestedIntentBeforeStoreIO",
+      "TestStructuralEditorOwnedRequestRejectsBoundsBeforeNativeEffects",
+      "TestStructuralEditorGroupFutureTotalBytesRefusesOtherwiseValidNativeIntent"
+    ],
+    "runRegex": "^(TestStructuralEditorGroupSourceOwnsEveryCellAndNeedsNoLocalWriter|TestStructuralEditorGroupSourceRejectsInvalidOrUnavailableRows|TestStructuralEditorOwnedRequestCopiesNestedIntentBeforeStoreIO|TestStructuralEditorOwnedRequestRejectsBoundsBeforeNativeEffects|TestStructuralEditorGroupFutureTotalBytesRefusesOtherwiseValidNativeIntent)$",
+    "source": {
+      "bytes": 11717,
+      "gitBlob": "7e80f944da66108990ad4b5c324337eec038e9f5",
+      "path": "internal/object/structural_editor_group_source_test.go",
+      "sha256": "e57b3c67db7e14e6b07e66fd7cfe9b90ac2e19fbfab6e500c07ff1b694723eaa"
+    },
+    "allNOT_RUN": true,
+    "noSkips": true,
+    "noParallel": true,
+    "noOriginalMethodsSelected": true
+  },
+  "separateNReview": "The four real ANY/SDK Store parent controls/six children are owned by N's independent review. They are not cleared by this peer; N has reported a concrete no-reservation assertion gap in original360fac for E to correct.",
+  "effects": {
+    "sourceChangesByReview": 0,
+    "hostActionsByReview": 0,
+    "compilerInvocations": 0,
+    "testInvocations": 0,
+    "activeMapsOrCapabilitiesChanged": 0
+  },
+  "concreteFindings": [],
+  "remaining": [
+    "Three target files have not yet been parsed/compiled/run at this peer's time; prior five-file syntax excluded them.",
+    "All twelve Object behavior events are NOT_RUN; all ten separate ANY Store events are NOT_RUN.",
+    "Receipt-derived engine inverse construction, digest-only exhaustion control, public route adoption and actual integrated runtime acceptance remain separate work."
+  ]
+}
