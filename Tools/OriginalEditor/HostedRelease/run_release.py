@@ -80,7 +80,10 @@ def verify_frameworks(root, work, evidence, proof, platform_name):
     from hosted_framework_profile import TARGET
     from framework_install_names import verify_framework_install_name
     from release_signing import seal_framework
+    from hosted_native_simulator_signing import (NAMES, PRESERVED_NAMES,
+        prepare_native_simulator_export, preserve_original_simulator_seal)
     exported = work / 'distribution'
+    products = work / 'producer-derived' / ('Build/Products/' + CONFIGURATION + '-' + platform_name)
     dynamic, seals = [], []
     for index, name in enumerate(proof['frameworks']):
         framework = exported / 'Frameworks' / name
@@ -91,7 +94,12 @@ def verify_frameworks(root, work, evidence, proof, platform_name):
         header = command(['otool', '-hv', str(binary)], root, evidence, 'framework-header-' + str(index), 30)
         if re.search(r'\bDYLIB\b', header):
             dynamic.append(name)
-            seals.append(seal_framework(root, exported, name, platform_name, evidence, command))
+            if platform_name == 'iphonesimulator' and name in NAMES:
+                seals.append(prepare_native_simulator_export(root, products, exported, evidence, name, command))
+            elif platform_name == 'iphonesimulator' and name in PRESERVED_NAMES:
+                seals.append(preserve_original_simulator_seal(root, products, exported, evidence, name, command))
+            else:
+                seals.append(seal_framework(root, exported, name, platform_name, evidence, command))
             command(['otool', '-L', str(binary)], root, evidence, 'framework-loads-' + str(index), 30)
     require(TARGET + '.framework' in dynamic, 'Missing real original Release dynamic framework')
     binary = exported / 'Frameworks' / (TARGET + '.framework') / TARGET
@@ -239,7 +247,9 @@ def execute(args, receipt, execution, descriptor, control):
     dynamic, install, seals = verify_frameworks(root, work, evidence, exported_proof, args.platform)
     receipt['actual_framework_install_name'] = install
     receipt['owned_export_signing'] = {'status': 'OWNED_ADHOC_PREREQUISITE_ONLY', 'count': len(seals),
-                                      'receipt_sha256': digest(evidence / 'owned-export-signing.json')}
+        'preserved_original_seals': sum(v.get('signing_executed') is False for v in seals),
+        'new_export_seals': sum(v.get('signing_executed') is not False for v in seals),
+        'receipt_sha256': digest(evidence / 'owned-export-signing.json')}
     exported_proof.update(files=inventory(exported))
     exported_proof['bytes'] = sum(r['bytes'] for r in exported_proof['files'].values())
     write(evidence / 'framework-distribution.json', exported_proof)

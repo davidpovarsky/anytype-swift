@@ -1,0 +1,154 @@
+{
+  "actual_source_binding": {
+    "prepared_package": {
+      "bytes": 2350,
+      "git_blob": "892476c3903394cc69a26d7c2e088cd5757a8125",
+      "sha256": "06c6721c4b59328ba4f78997c9a8b23330357db12d3a619207dc1bac8cb76bab"
+    },
+    "prepared_source_marker": {
+      "bytes": 843237,
+      "sha256": "1f997b1fe7fae6715e80f752656d63f314cd2c9f3c3abfa67cdc85af07ecdc5c"
+    },
+    "revision": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+    "source_files": {
+      "Tools/Hanlin/assistant_native_artifacts.json": {
+        "bytes": 6932,
+        "sha256": "8f360d298fb1a8351f573e746a7731a38ed1fff1169161ab18103e9f216d0da7"
+      },
+      "Tools/Hanlin/prepare_sdk.py": {
+        "bytes": 10666,
+        "sha256": "d6dd8c937cfe1be04d2ca52ac6373f79df0e9d71a2617c8623516b5e9285e5a2"
+      },
+      "Tools/Hanlin/source.json": {
+        "bytes": 1411,
+        "sha256": "7f4cfcdf39f5eb165ec4bcd82eb75c90b0b658c4724fa5dc52f653f040eb4a5e"
+      }
+    },
+    "source_kind": "PINNED_GIT_PREPARED_HANLIN_NATIVE_ARTIFACTS"
+  },
+  "archive_asset_id": 808916857,
+  "capacity_after": {
+    "free_bytes": 15245914112,
+    "owned_bytes": 66732218
+  },
+  "capacity_before": {
+    "free_bytes": 15310643200,
+    "owned_bytes": 1138186
+  },
+  "compiler_executed": false,
+  "consumer_executed": false,
+  "debug_command_source_sha256": "a06db261fa3a0add16c27abc1c5a9a108ca5619e6712c374bbc7ccee628a69c3",
+  "finished_at": "2026-11-29T17:06:17.498169+00:00",
+  "helper_sha256": "64df0a4624ecf0a04fb1a6fe2d025eedad596d13cf7e1454022bf1f5487cbec2",
+  "negative_control_count": 11,
+  "negative_controls": [
+    {
+      "case": "unknown-framework",
+      "error": "Unreviewed native simulator framework",
+      "error_type": "ValueError",
+      "status": "PASS_REFUSED_BEFORE_NATIVE_COMMAND"
+    },
+    {
+      "case": "profile-bytes-tampered",
+      "error": "Native simulator signing profile bytes differ",
+      "error_type": "ValueError",
+      "status": "PASS_REFUSED_BEFORE_NATIVE_COMMAND"
+    },
+    {
+      "case": "prepared-source-bytes-tampered",
+      "error": "Prepared Hanlin package differs from its authentic source marker",
+      "error_type": "ValueError",
+      "status": "PASS_REFUSED_BEFORE_NATIVE_COMMAND"
+    },
+    {
+      "case": "source-marker-tampered",
+      "error": "Prepared Hanlin package differs from its authentic source marker",
+      "error_type": "ValueError",
+      "status": "PASS_REFUSED_BEFORE_NATIVE_COMMAND"
+    },
+    {
+      "case": "resource-tamper",
+      "error": "Pinned native framework bytes or permissions differ: Info.plist",
+      "error_type": "ValueError",
+      "status": "PASS_REFUSED_BEFORE_NATIVE_COMMAND"
+    },
+    {
+      "case": "code-tamper",
+      "error": "Pinned native framework bytes or permissions differ: libssh2",
+      "error_type": "ValueError",
+      "status": "PASS_REFUSED_BEFORE_NATIVE_COMMAND"
+    },
+    {
+      "case": "alias",
+      "error": "Framework alias escapes its own product: libssh2",
+      "error_type": "ValueError",
+      "status": "PASS_REFUSED_BEFORE_NATIVE_COMMAND"
+    },
+    {
+      "case": "hard-link",
+      "error": "Native export differs from or hard-links its original producer",
+      "error_type": "ValueError",
+      "status": "PASS_REFUSED_BEFORE_NATIVE_COMMAND"
+    },
+    {
+      "case": "post-seal-nonsignature-code-tamper",
+      "error": "Release signing modified original executable or nonsignature data",
+      "error_type": "ValueError",
+      "status": "PASS_REFUSED_BEFORE_NATIVE_COMMAND"
+    },
+    {
+      "case": "post-seal-nonzero-FAT-gap",
+      "error": "Native FAT architecture, alignment, bounds or padding differ",
+      "error_type": "ValueError",
+      "status": "PASS_REFUSED_BEFORE_NATIVE_COMMAND"
+    },
+    {
+      "case": "post-seal-unreviewed-FAT-alignment",
+      "error": "Native FAT architecture, alignment, bounds or padding differ",
+      "error_type": "ValueError",
+      "status": "PASS_REFUSED_BEFORE_NATIVE_COMMAND"
+    }
+  ],
+  "original_preimages_unchanged": true,
+  "positives": [
+    {
+      "continuation_verifier_sha256": "64df0a4624ecf0a04fb1a6fe2d025eedad596d13cf7e1454022bf1f5487cbec2",
+      "framework": "Python.framework",
+      "original_signing_helper_sha256": "f2ff6ccd0b42c201c83080cff6d5b2eaba078bd8011330a46e3b047b30858d58",
+      "receipt_path": "/Users/m1/builds/otzaria-retained-sdk-signatures-20261129-65d60/fixture-source-attempt2/build/actual-fixture-attempt2/Python-continuation/CONTINUATION.json",
+      "receipt_sha256": "9c4808c5df41f8345a3af74d150a4eab436b04ff6903843abfce15ea78f6db73",
+      "signing_repeated": false,
+      "status": "PASS_RETAINED_PYTHON_SIGNATURE_CONTINUATION"
+    },
+    {
+      "command_wrapper": "ORIGINAL_RELEASE_DRAINED",
+      "framework": "libssh2.framework",
+      "nonsignature_executable_unchanged": true,
+      "original_producer_unchanged": true,
+      "receipt_path": "/Users/m1/builds/otzaria-retained-sdk-signatures-20261129-65d60/fixture-source-attempt2/build/actual-fixture-attempt2/positive-libssh2/evidence/native-libssh2-simulator-signing.json",
+      "receipt_sha256": "db10d36004292b71ae7f46b5ffbfebf8ac11396c13c416c006e59cc728bdd61f",
+      "status": "PASS_CONSTRAINED_NATIVE_SIMULATOR_EXPORT_SIGNATURE"
+    },
+    {
+      "command_wrapper": "ORIGINAL_DEBUG",
+      "framework": "openssl.framework",
+      "nonsignature_executable_unchanged": true,
+      "original_producer_unchanged": true,
+      "receipt_path": "/Users/m1/builds/otzaria-retained-sdk-signatures-20261129-65d60/fixture-source-attempt2/build/actual-fixture-attempt2/positive-openssl/evidence/native-openssl-simulator-signing.json",
+      "receipt_sha256": "c7547c638d0c7f18628897ac26db878adb4fbb6688c926c05376fdec49c85736",
+      "status": "PASS_CONSTRAINED_NATIVE_SIMULATOR_EXPORT_SIGNATURE"
+    }
+  ],
+  "producer_run_id": 46277782420,
+  "profile_sha256": "cc3146e24bfd3d8a5e049443c8533607d388ca5149f8ddf1d74912e30fd3f421",
+  "python": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+  "python_version": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "release_accepted": false,
+  "release_command_source_sha256": "26cd7d8d713d5c84c21a5b35afca3d5c7bd00dab796cc13a5a9510457162d503",
+  "scope": "RETAINED_SOURCE65_EXPORT_FIXTURE_ONLY",
+  "sdk_qualified": false,
+  "source_inputs_unchanged": true,
+  "source_sha": "65d60dfdcf876f0bdc529fcfdb19708d9b1e3f44",
+  "started_at": "2026-11-29T17:06:16.116766+00:00",
+  "status": "PASS_THREE_MAC_FIXTURES_WITH_RETAINED_PYTHON_CONTINUATION"
+}

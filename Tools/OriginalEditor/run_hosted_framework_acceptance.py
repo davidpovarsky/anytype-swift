@@ -27,6 +27,8 @@ from hosted_hanlin_clang import retain_actual_clang_inputs
 from hosted_framework_profile import BRANCH, TARGET, blob, git, read_manifest, sha256, source_observation
 from framework_products import consumer_project, export_products, inventory, original_oracles, verify_observation, verify_public_surface
 from amplitude_simulator_signing import prepare_amplitude_simulator_export
+from hosted_native_simulator_signing import (NAMES as NATIVE_SIMULATOR_NAMES,
+                                              prepare_native_simulator_export)
 from anycrypto_simulator_signing import (NAME as ANYCRYPTO_NAME, EXECUTABLE as ANYCRYPTO_EXECUTABLE,
                                         diagnose_generated_package_exports, prepare_anycrypto_simulator_export)
 from hosted_package_simulator_signing import (PROFILES as OBSERVED_PACKAGE_PROFILES,
@@ -520,6 +522,31 @@ def execute(args, receipt):
                         and {path for path in exported_proof['files']
                              if after_signing[path] != exported_proof['files'][path]} == {prefix + executable},
                         'Observed package export sealing changed unrelated distribution bytes')
+                exported_proof['files'] = after_signing
+                exported_proof['bytes'] = sum(item['bytes'] for item in after_signing.values())
+                exported_proof.setdefault('simulator_signing_transformations', []).append(transformation)
+                write(evidence / 'framework-distribution.json', exported_proof)
+            elif name in NATIVE_SIMULATOR_NAMES:
+                label = 'native-' + executable
+                write(evidence / ('framework-distribution-before-' + label + '-signing.json'), exported_proof)
+                try:
+                    transformation = prepare_native_simulator_export(root, products, exported, evidence, name, command)
+                except BaseException:
+                    try:
+                        write(evidence / ('framework-distribution-after-failed-' + label + '-signing.json'),
+                              {'status': 'OBSERVED_ONLY_NOT_QUALIFIED', 'files': inventory(exported)})
+                    except BaseException as observation_error:
+                        receipt['after_failed_' + label + '_inventory_error'] = {
+                            'type': type(observation_error).__name__, 'message': str(observation_error)}
+                    raise
+                after_signing = inventory(exported)
+                write(evidence / ('framework-distribution-after-' + label + '-signing.json'),
+                      {'status': 'OBSERVED_ONLY_NOT_QUALIFIED', 'files': after_signing})
+                prefix = 'Frameworks/' + name + '/'
+                require(set(after_signing) == set(exported_proof['files']) | {prefix + '_CodeSignature/CodeResources'}
+                        and {path for path in exported_proof['files']
+                             if after_signing[path] != exported_proof['files'][path]} == {prefix + executable},
+                        'Pinned native sealing changed unrelated distribution bytes')
                 exported_proof['files'] = after_signing
                 exported_proof['bytes'] = sum(item['bytes'] for item in after_signing.values())
                 exported_proof.setdefault('simulator_signing_transformations', []).append(transformation)

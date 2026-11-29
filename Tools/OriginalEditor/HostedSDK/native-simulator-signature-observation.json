@@ -1,0 +1,89 @@
+{
+  "actual_preflight": {
+    "all_original_files_and_modes_preserved": true,
+    "already_valid_fat_profiles": [
+      "awk.framework",
+      "curl_ios.framework",
+      "files.framework",
+      "ios_system.framework",
+      "tar.framework",
+      "text.framework"
+    ],
+    "dynamic": 27,
+    "frameworks": 29,
+    "known_profile_preseal_failures": 9,
+    "new_unsigned_fat_profiles": [
+      "Python.framework",
+      "libssh2.framework",
+      "openssl.framework"
+    ],
+    "static": 2,
+    "strict_signature_pass": 15
+  },
+  "external_consumer_qualified": false,
+  "first_actual_fixture": {
+    "after_sha256": "cbac618d88610c5ffc8954b7b2e83ea110c3b9b1676d49f0089cfdfe974241d6",
+    "before_sha256": "3503ecf5bbf78bfb9aed1918b5ac386ea837917967b9d32b53bf98340ac792bc",
+    "framework": "Python.framework",
+    "new_codesign_executions": 1,
+    "original_invocation_preserved_as_failed": true,
+    "read_only_diagnosis": "Both original thin slices preserve all non-signature bytes and pass actual code/resource signature hash checks. Native allocator changes original x86 FAT alignment12 to14; every new gap is zero and offsets are minimal, no trailing payload.",
+    "source_helper": "f2ff6ccd0b42c201c83080cff6d5b2eaba078bd8011330a46e3b047b30858d58",
+    "status": "FAILED_POST_SEAL_FAT_CONTAINER_ALIGNMENT_GUARD"
+  },
+  "native_ui_qualified": false,
+  "new_framework_or_abi_compiles": 0,
+  "original_framework_archive": {
+    "asset_id": 808916857,
+    "distribution_manifest_sha256": "344294d4905b44000ffecdb2dc7c9906bd90daff25256faca29c1dbefc5163f6",
+    "sha256": "f5df0823dbde139458276b5809ac80acaf21943a97948d6d42211cb5d9cb8581"
+  },
+  "original_sdk_run_id": 46277782420,
+  "original_sdk_source": "65d60dfdcf876f0bdc529fcfdb19708d9b1e3f44",
+  "original_sdk_status": "FAILED_CLANG_ROOT_ADMISSION_AFTER_ACTUAL_FRAMEWORK_AND_PUBLIC_API_PASS",
+  "raw_evidence": {
+    "authenticated_local_records": {
+      "ALL_FRAMEWORK_ARCHITECTURES.json": {
+        "bytes": 11412,
+        "sha256": "3dea9f697e7f0466b85786a831b7d511e8b593a1738722a240ba5802f323b285"
+      },
+      "FRAMEWORK_METADATA_OBSERVATION.json": {
+        "bytes": 239475,
+        "sha256": "8c9fba5ed8f15da87380f1950325ca8be70263a1ebef9e0d4eb86591e3ab9339"
+      },
+      "PYTHON_FIRST_SEAL_DIAGNOSTIC.json": {
+        "bytes": 24767,
+        "sha256": "cddc84039042fb38b36c6c780539520a913a85abe07cbd249de9eaf9a9e4c375"
+      },
+      "PYTHON_FIRST_SEAL_FAT_PADDING.json": {
+        "bytes": 1381,
+        "sha256": "d9ac7b5652c426fa5f0676435629e6c04227d12f15127d6a2801497e053fdac8"
+      },
+      "PYTHON_ORIGINAL_SNAPSHOT_PROOF.json": {
+        "bytes": 1842,
+        "sha256": "f95702c12f138b76329d4526748703cf2c41f36c3d4e9ccea41ba7b7ba63e6f9"
+      },
+      "STRICT_SCAN_RESULT.json": {
+        "bytes": 12033,
+        "sha256": "08a86799cfa975304399ca1ba599a50ac29c5dc124c5138f4185123c79225bc0"
+      },
+      "UPSTREAM_BINDING_RESULT.json": {
+        "bytes": 2771,
+        "sha256": "9eeec8c70477415b7b249040cc06a98b8fc9d726ed1314db9c0f98d3be8fc3db"
+      }
+    },
+    "host": "ScalewayMac",
+    "root": "/Users/m1/builds/otzaria-retained-sdk-signatures-20261129-65d60"
+  },
+  "schema": "otzaria.native-simulator-signature-observation/1",
+  "sdk_qualified": false,
+  "source_bound_fix": {
+    "helper": "Tools/OriginalEditor/hosted_native_simulator_signing.py",
+    "original_full_sdk_and_consumer_predicates_remain_required": true,
+    "original_release_sealer_sha256": "8225c25377750d9b8f369fe005efb2c4da94323e0378d4c911cf194ecfe59cd1",
+    "original_source_resources_and_metadata_must_remain_exact": true,
+    "profile": "Tools/OriginalEditor/HostedSDK/native-simulator-signing.json",
+    "scope": "Three exact owned simulator export signatures plus six exact originally sealed simulator products retained without resigning"
+  },
+  "status": "ACTUAL_RETAINED_PRODUCT_FINDINGS_NOT_SDK_QUALIFICATION"
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "otzaria.independent-sdk-native-simulator-signing-review-followup/1",
+  "status": "MEASURED_FAT_ALIGNMENT_DELTA_SOURCE_REVIEW_CLEAR",
+  "reviewed_at_utc": "2026-11-29 17:03:27 UTC",
+  "previous_review_sha256": "165f28ffd3b92f379494bdf3386c6aa22c0b99dc329cb2468693480e76e4d438",
+  "before_helper_sha256": "f2ff6ccd0b42c201c83080cff6d5b2eaba078bd8011330a46e3b047b30858d58",
+  "after_helper_sha256": "64df0a4624ecf0a04fb1a6fe2d025eedad596d13cf7e1454022bf1f5487cbec2",
+  "after_helper_bytes": 32545,
+  "profile_sha256": "cc3146e24bfd3d8a5e049443c8533607d388ca5149f8ddf1d74912e30fd3f421",
+  "actual_fixture_finding_reported_by_owner": "Apple codesign changed the Python x86_64 FAT container alignment from 12 to 14; original invocation remains failed and full before/after retained.",
+  "reviewed_delta": [
+    "Original input FAT alignment is still authenticated against the exact source profile.",
+    "Post-signing container alignment is now required to equal exactly14 for both original architectures; CPU/subtype, minimal aligned offsets, zero inter-slice gaps and no trailing payload remain enforced.",
+    "The original thin slice code/data preservation and full per-architecture signature page/resource checks are unchanged.",
+    "Receipt now records both original and new FAT alignments; no prior failure or SDK identity is relabelled."
+  ],
+  "concrete_open_source_findings": [],
+  "review_executed_fixture_count": 0,
+  "review_executed_compiler_count": 0,
+  "actual_fixture_owner": "wave3_ui",
+  "full_sdk_qualified": false,
+  "native_app_qualified": false
+}
