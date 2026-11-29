@@ -1,0 +1,97 @@
+{
+  "schema": "pinkha-root-gnu5-installer-custody-correction-v1",
+  "status": "SOURCE_CANDIDATE_BEFORE_MATERIAL_CAPACITY_RETRY_PEER_PENDING",
+  "predecessor": {
+    "gitBlob": "775679924f7e2195c2af215040bc93a2dcedcbff",
+    "bytes": 983945,
+    "sha256": "e821e5055e7ccdba85d46c576e280c2001825076e98b3a01b6d2a7f2c1362f62"
+  },
+  "successor": {
+    "gitBlob": "ac29e7d490a3c6748c543f669c36ac2c943e21bb",
+    "bytes": 988699,
+    "sha256": "d52f32f37347c053a3ce130d671233054c0c5d9464810c11579d1a2e687f59cf"
+  },
+  "findings": [
+    "Original own_open did not mask open-to-registration or close registration-failure acquisitions.",
+    "Original failure/finally silently discarded descriptors after any close error and could report allFDsClosed true without proving closure.",
+    "Original fixed five setrlimit pairs could raise a tighter inherited soft or hard limit."
+  ],
+  "rules": [
+    {
+      "label": "explicit bounded custody state",
+      "before": "FDS = set()\n",
+      "after": "FDS = {}\nORPHAN = None\nSCANNER = None\nCLOSE_ERRORS = []\nLIMIT_OBSERVATIONS = []\nOWNED_SIGNALS = {signal.SIGALRM, signal.SIGTERM, signal.SIGINT}\n",
+      "occurrences": 1
+    },
+    {
+      "label": "signal-masked acquisition and explicit uncertain closure; unchanged resource ceilings",
+      "before": "def own_open(path,flags,mode=0o600,dir_fd=None):\n    check_time()\n    need(len(FDS)<48,\"bounded live owned descriptors\")\n    fd=os.open(path,flags|os.O_CLOEXEC,mode,dir_fd=dir_fd)\n    FDS.add(fd)\n    return fd\n\ndef close(fd):\n    if fd is not None:\n        os.close(fd)\n        FDS.remove(fd)\n\n",
+      "after": "def close_error(label,error):\n    if len(CLOSE_ERRORS)<48:\n        CLOSE_ERRORS.append(label+\": \"+type(error).__name__+\": \"+str(error)[:256])\n\ndef custody():\n    held=list(FDS.values())+([] if ORPHAN is None else [ORPHAN])\n    return {\"ownedDescriptors\":len(held),\"ownedScanners\":int(SCANNER is not None),\n            \"uncertainDescriptors\":[{\"fd\":r[\"fd\"],\"path\":r[\"path\"]}\n                for r in held if r[\"uncertainClose\"]],\n            \"uncertainScannerClose\":SCANNER is not None and SCANNER[\"uncertainClose\"],\n            \"closeErrors\":list(CLOSE_ERRORS),\n            \"allClosed\":not FDS and ORPHAN is None and SCANNER is None and not CLOSE_ERRORS}\n\ndef own_open(path,flags,mode=0o600,dir_fd=None):\n    global ORPHAN\n    check_time()\n    need(ORPHAN is None and\n         len(FDS)+int(SCANNER is not None)<48,\"bounded live owned handles\")\n    entry={\"fd\":None,\"path\":str(path),\"uncertainClose\":False}\n    previous=signal.pthread_sigmask(signal.SIG_BLOCK,OWNED_SIGNALS)\n    try:\n        ORPHAN=entry\n        try:\n            fd=os.open(path,flags|os.O_CLOEXEC,mode,dir_fd=dir_fd)\n        except BaseException:\n            ORPHAN=None\n            raise\n        entry[\"fd\"]=fd\n        try:\n            FDS[fd]=entry\n        except BaseException:\n            entry[\"uncertainClose\"]=True\n            try:\n                os.close(fd)\n            except BaseException as error:\n                close_error(\"registration cleanup\",error)\n            else:\n                ORPHAN=None\n            raise\n        ORPHAN=None\n        return fd\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n\ndef close(fd):\n    if fd is None:\n        return\n    previous=signal.pthread_sigmask(signal.SIG_BLOCK,OWNED_SIGNALS)\n    try:\n        need(fd in FDS,\"only close a registered owned descriptor\")\n        row=FDS[fd]\n        need(not row[\"uncertainClose\"],\"never retry an uncertain numeric descriptor\")\n        row[\"uncertainClose\"]=True\n        try:\n            os.close(fd)\n        except BaseException as error:\n            close_error(\"owned descriptor\",error)\n            raise\n        else:\n            del FDS[fd]\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n\ndef close_scanner():\n    global SCANNER\n    if SCANNER is None:\n        return\n    previous=signal.pthread_sigmask(signal.SIG_BLOCK,OWNED_SIGNALS)\n    try:\n        need(not SCANNER[\"uncertainClose\"],\"never retry uncertain iterator closure\")\n        SCANNER[\"uncertainClose\"]=True\n        try:\n            SCANNER[\"iterator\"].close()\n        except BaseException as error:\n            close_error(\"owned scanner\",error)\n            raise\n        else:\n            SCANNER=None\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n\ndef cleanup():\n    if SCANNER is not None and not SCANNER[\"uncertainClose\"]:\n        try:\n            close_scanner()\n        except BaseException as error:\n            if SCANNER is None or not SCANNER[\"uncertainClose\"]:\n                close_error(\"scanner cleanup bookkeeping\",error)\n    for fd in tuple(FDS):\n        if FDS[fd][\"uncertainClose\"]:\n            continue\n        try:\n            close(fd)\n        except BaseException as error:\n            if fd not in FDS or not FDS[fd][\"uncertainClose\"]:\n                close_error(\"descriptor cleanup bookkeeping\",error)\n\ndef preserve_inherited_limits():\n    specs=((\"AS\",resource.RLIMIT_AS,268435456,268435456),\n           (\"CPU\",resource.RLIMIT_CPU,15,18),\n           (\"NOFILE\",resource.RLIMIT_NOFILE,64,64),\n           (\"FSIZE\",resource.RLIMIT_FSIZE,262144,262144),\n           (\"CORE\",resource.RLIMIT_CORE,0,0))\n    for name,kind,soft_cap,hard_cap in specs:\n        before=resource.getrlimit(kind)\n        need(all(type(v) is int and (v>=0 or v==resource.RLIM_INFINITY)\n                 for v in before),\"recognized inherited limit pair\")\n        hard=hard_cap if before[1]==resource.RLIM_INFINITY else min(before[1],hard_cap)\n        soft=min(soft_cap,hard) if before[0]==resource.RLIM_INFINITY else min(before[0],soft_cap,hard)\n        LIMIT_OBSERVATIONS.append({\"name\":name,\"softCeiling\":soft_cap,\"hardCeiling\":hard_cap,\n            \"before\":[str(v) for v in before],\"requested\":[str(soft),str(hard)],\"applied\":None})\n    for (_name,kind,_soft,_hard),row in zip(specs,LIMIT_OBSERVATIONS):\n        pair=tuple(int(v) for v in row[\"requested\"])\n        resource.setrlimit(kind,pair)\n        actual=resource.getrlimit(kind)\n        row[\"applied\"]=[str(v) for v in actual]\n        need(actual==pair,\"exact applied non-raising resource pair\")\n\n",
+      "occurrences": 1
+    },
+    {
+      "label": "register and close actual bounded scanner under the same mask",
+      "before": "def names(fd):\n    found=[]\n    with os.scandir(fd) as entries:\n        for entry in entries:\n            check_time()\n            need(len(found)<6,\"six-name bound before append\")\n            found.append(entry.name)\n    return sorted(found)\n\n",
+      "after": "def names(fd):\n    global SCANNER\n    check_time()\n    need(SCANNER is None and ORPHAN is None and len(FDS)<48,\n         \"one scanner within unchanged owned-handle bound\")\n    entry={\"iterator\":None,\"uncertainClose\":False}\n    previous=signal.pthread_sigmask(signal.SIG_BLOCK,OWNED_SIGNALS)\n    try:\n        SCANNER=entry\n        try:\n            entry[\"iterator\"]=os.scandir(fd)\n        except BaseException:\n            SCANNER=None\n            raise\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n    found=[]\n    try:\n        for item in entry[\"iterator\"]:\n            check_time()\n            need(len(found)<6,\"six-name bound before append\")\n            found.append(item.name)\n    finally:\n        close_scanner()\n    return sorted(found)\n\n",
+      "occurrences": 1
+    },
+    {
+      "label": "success requires proved descriptor and scanner closure",
+      "before": "    need(not FDS,\"all input/output descriptors closed before qualified stdout\")\n",
+      "after": "    need(custody()[\"allClosed\"],\"all input/output handles proved closed before qualified stdout\")\n",
+      "occurrences": 1
+    },
+    {
+      "label": "original success adds actual custody and inherited-limit observations",
+      "before": "            \"allFDsClosed\":True,\"ownedAllocationBytes\":final_resources[\"ownedAllocationBytes\"],\n",
+      "after": "            \"allFDsClosed\":True,\"descriptorCustody\":custody(),\n            \"resourceLimits\":LIMIT_OBSERVATIONS,\n            \"ownedAllocationBytes\":final_resources[\"ownedAllocationBytes\"],\n",
+      "occurrences": 1
+    },
+    {
+      "label": "actual failure cleanup preserves uncertain custody and cannot claim false closure",
+      "before": "exit_code=1\nos.umask(0o077)\nresource.setrlimit(resource.RLIMIT_AS,(268435456,268435456))\nresource.setrlimit(resource.RLIMIT_CPU,(15,18))\nresource.setrlimit(resource.RLIMIT_NOFILE,(64,64))\nresource.setrlimit(resource.RLIMIT_FSIZE,(262144,262144))\nresource.setrlimit(resource.RLIMIT_CORE,(0,0))\nfor sig in (signal.SIGTERM,signal.SIGINT,signal.SIGALRM):\n    signal.signal(sig,stop)\nsignal.setitimer(signal.ITIMER_REAL,max(.001,ABSOLUTE-time.monotonic()))\ntry:\n    report=perform()\n    DEADLINE=ABSOLUTE\n    emit(report)\n    exit_code=0\nexcept BaseException as error:\n    DEADLINE=ABSOLUTE\n    for fd in list(FDS):\n        try:\n            os.close(fd)\n        except OSError:\n            pass\n        FDS.discard(fd)\n    failure={\"schema\":\"pinkha-journal68-gnu-six-control-installation-v1\",\n             \"status\":\"FAIL_UNQUALIFIED_INSTALLATION\",\"failure\":(type(error).__name__+\": \"+str(error))[:2048],\n             \"phase\":CURRENT[:512],\"preparation\":PREP,\"preparationOwner\":PREP_OWNER,\n             \"created\":CREATED,\"completeFiles\":ROWS,\"source\":SELF_RECORD,\"allFDsClosed\":not FDS,\n             \"childrenStarted\":0,\"compilerInvocations\":0,\"testEvents\":0,\n             \"runtimeGrant\":False,\"seconds\":time.monotonic()-START}\n    try:\n        emit(failure)\n    except BaseException:\n        pass\nfinally:\n    signal.setitimer(signal.ITIMER_REAL,0)\n    for fd in list(FDS):\n        try:\n            os.close(fd)\n        except OSError:\n            pass\n        FDS.discard(fd)\nraise SystemExit(exit_code)\n",
+      "after": "exit_code=1\nos.umask(0o077)\nfor sig in (signal.SIGTERM,signal.SIGINT,signal.SIGALRM):\n    signal.signal(sig,stop)\nsignal.setitimer(signal.ITIMER_REAL,max(.001,ABSOLUTE-time.monotonic()))\ntry:\n    preserve_inherited_limits()\n    report=perform()\n    DEADLINE=ABSOLUTE\n    emit(report)\n    exit_code=0\nexcept BaseException as error:\n    DEADLINE=ABSOLUTE\n    cleanup()\n    observed=custody()\n    failure={\"schema\":\"pinkha-journal68-gnu-six-control-installation-v1\",\n             \"status\":\"FAIL_UNQUALIFIED_INSTALLATION\",\"failure\":(type(error).__name__+\": \"+str(error))[:2048],\n             \"phase\":CURRENT[:512],\"preparation\":PREP,\"preparationOwner\":PREP_OWNER,\n             \"created\":CREATED,\"completeFiles\":ROWS,\"source\":SELF_RECORD,\n             \"allFDsClosed\":observed[\"allClosed\"],\"descriptorCustody\":observed,\n             \"resourceLimits\":LIMIT_OBSERVATIONS,\n             \"childrenStarted\":0,\"compilerInvocations\":0,\"testEvents\":0,\n             \"runtimeGrant\":False,\"seconds\":time.monotonic()-START}\n    try:\n        emit(failure)\n    except BaseException:\n        pass\nfinally:\n    signal.setitimer(signal.ITIMER_REAL,0)\n    cleanup()\n    if not custody()[\"allClosed\"]:\n        exit_code=1\nraise SystemExit(exit_code)\n",
+      "occurrences": 1
+    }
+  ],
+  "wholeForward": true,
+  "wholeReverse": true,
+  "unchanged": {
+    "payloadJSON": true,
+    "decodedSixControlBytes": 724701,
+    "allSixPayloadPins": true,
+    "parent": "15c868129812ccd13127cd48c6a4dca16eb965d6",
+    "supervisor": "4200bb4954ee75b8b61583014bbeec09da90a2bd",
+    "core": "4af4a30eb1f1c915362c42ec07ebd9976f2f43d5",
+    "runtimeEntry": "97be95aecf54f9ae111208ed647502e65b4df9d9",
+    "paths": true,
+    "resourceFloors": true,
+    "wholeInputGates": true,
+    "sourceCap": 1048576,
+    "ownedInstallationCap": 1048576,
+    "individualCap": 262144,
+    "workSeconds": 18,
+    "absoluteSeconds": 20
+  },
+  "changes": {
+    "ownership": "Preallocated emergency record before open; signal-masked acquisition/register and close/remove. Only a successful close removes custody. Every uncertain descriptor or scanner remains explicitly reported and is never retried. Forty-eight handles maximum includes a tracked scanner.",
+    "scanner": "The exact six-name enumeration remains finite and unchanged; its actual iterator is separately registered before mask restoration and closed through the same uncertainty policy.",
+    "limits": "Same AS256MiB,CPUsoft15/hard18,FD64,FSIZE256KiB,CORE0 ceilings. Observe exact inherited pairs; request minima, verify actual pairs, and preserve original before/requested/applied in both success and failure.",
+    "failure": "No all-closed claim when uncertain handles or close errors remain. Original failure paths and partial data are preserved; final nonclosure forces exit1.",
+    "runtime": "No changes to any GNU command,accepted19scope,missing34selection,f9/core/supervisor,parent or entry."
+  },
+  "originalActualFailure": {
+    "tool": "f6156604bc0e65cbe48ab5713dcb1bf73b0a8a7f",
+    "stdout": "a97cce7f3fbb5658711ceed87a29c7c6add87716",
+    "scope": "Original15:10 capacity refusal before source admission,0targetwrites/children is preserved; no retrospective reinterpretation."
+  },
+  "next": "Independent C source peer and bounded control verification; normally publish before actual installer. W3 separate GNU34 runtime window remains pending, and fresh original resource/identity gates remain required.",
+  "runtimeClaims": {
+    "hostCalls": 0,
+    "sourceParser": 0,
+    "targetWrites": 0,
+    "children": 0,
+    "GNUActions": 0,
+    "tests": 0
+  }
+}

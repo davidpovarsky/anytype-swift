@@ -1,0 +1,179 @@
+{
+  "schema": "pinkha-gnu5-custody-corrected-installer-contract-v1",
+  "status": "SOURCE_PEER_CLOSED_ACTUAL_INSTALLATION_PENDING",
+  "originalContract": {
+    "gitBlob": "93808ed4ff7bb2c52d1b868a4af6ca5d14a2e85f",
+    "bytes": 29278,
+    "sha256": "a9b177402bf6d3d770eff633bae8792e06584e25c50de914ccb45f24751bce73"
+  },
+  "originalInstaller": {
+    "gitBlob": "775679924f7e2195c2af215040bc93a2dcedcbff",
+    "bytes": 983945,
+    "sha256": "e821e5055e7ccdba85d46c576e280c2001825076e98b3a01b6d2a7f2c1362f62"
+  },
+  "installer": {
+    "gitBlob": "ac29e7d490a3c6748c543f669c36ac2c943e21bb",
+    "bytes": 988699,
+    "sha256": "d52f32f37347c053a3ce130d671233054c0c5d9464810c11579d1a2e687f59cf"
+  },
+  "correction": {
+    "gitBlob": "c26be493661dd13025ffd2ec2d2bc67818bbb8a9",
+    "bytes": 13830,
+    "sha256": "b3cd6e835eb40e3f73427f5e4879d4b360fe4b27d3b7df7cbdf2cfc2efe2336c"
+  },
+  "independentPeer": {
+    "gitBlob": "e76a135426c6f3694421a9fc8b8553eb3eeb4f03",
+    "bytes": 18609,
+    "sha256": "2b89597dd11e42120c4d7d3460d09efeb65175d64c1429e2ac71e6d65fac1160"
+  },
+  "unchangedInstallation": {
+    "exactFiles": [
+      {
+        "name": "gnu_seam.py",
+        "bytes": 63081,
+        "sha256": "1149330b57bc436be3c51bcd136f48d05b976143d031ec8d32e6dec5fd7b741c",
+        "gitBlob": "15c868129812ccd13127cd48c6a4dca16eb965d6",
+        "mode": 384
+      },
+      {
+        "name": "gnu_boundary_probe.py",
+        "bytes": 87914,
+        "sha256": "12bedcbac7dcfaf122aa03943c46fd6a3b8b88ca785d8acd170aeed64a368df9",
+        "gitBlob": "4200bb4954ee75b8b61583014bbeec09da90a2bd",
+        "mode": 384
+      },
+      {
+        "name": "gnu_inputs.py",
+        "bytes": 90030,
+        "sha256": "49d224d2dad61d603648dc200d7e1e1ed123920e1e7ffbc88455a05750f00a05",
+        "gitBlob": "4af4a30eb1f1c915362c42ec07ebd9976f2f43d5",
+        "mode": 384
+      },
+      {
+        "name": "gnu-packet.json",
+        "bytes": 152926,
+        "sha256": "263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1",
+        "gitBlob": "3ae427536cdb2de7d72bde27047cfb2973c958e3",
+        "mode": 384
+      },
+      {
+        "name": "gnu-retained-attempt3.json",
+        "bytes": 205280,
+        "sha256": "baf551078c91df350acc807e89dbc641334725c8976fee33b81106213731c263",
+        "gitBlob": "56eca29b0cacbbfb490ca477eaa597439211d696",
+        "mode": 384
+      },
+      {
+        "name": "gnu-current-transition.json",
+        "bytes": 125470,
+        "sha256": "51c9b7f46f2cfc55f76fcec398de314108c91ca2a377788317f414f5b1e6b328",
+        "gitBlob": "c34d8aab3ec458de3afcfb86c93d55fba1221d57",
+        "mode": 384
+      }
+    ],
+    "payload": {
+      "gitBlob": "b176a6c2c333b730fec89743fc04a3e39d67dd42",
+      "bytes": 967545,
+      "sha256": "3697abaf04c66eaff040506688d6abca847ec00620632f521e5231bcf968d14f"
+    },
+    "accounting": {
+      "individualCap": 262144,
+      "sourceCap": 1048576,
+      "payloadJSONBytes": 967545,
+      "logicalBytes": 724701,
+      "roundedFileBytes": 737280,
+      "directoryAndParentReserves": 131072,
+      "totalProspectiveReservation": 868352,
+      "ownedCap": 1048576
+    },
+    "limits": {
+      "workSeconds": 18,
+      "absoluteSeconds": 20,
+      "rootInitialBytes": 1090519040,
+      "rootLiveBytes": 1073741824,
+      "developmentLiveBytes": 536870912,
+      "memoryInitialAndLiveBytes": 1073741824,
+      "ownedAllocationCapBytes": 1048576,
+      "individualFileCapBytes": 262144,
+      "installerSourceCapBytes": 1048576
+    },
+    "paths": {
+      "preparation": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation5",
+      "output": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-attempt5",
+      "parent": "/var/lib",
+      "parentOwner": [
+        "2049",
+        "83657",
+        "16877",
+        "0",
+        "0"
+      ],
+      "actualPreparationOwner": "UNOBSERVED_REQUIRED_FROM_SUCCESSFUL_EXCLUSIVE_INSTALLATION",
+      "candidate": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-attempt5/terminal-candidate.json",
+      "observation": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-attempt5/gnu-observation.json.gz",
+      "ready": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-attempt5/boundary-ready.json",
+      "request": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-attempt5/request.json",
+      "f9Names": [
+        "commands/gnu-metadata/started.json",
+        "commands/gnu-metadata/result.json",
+        "commands/gnu-metadata/original.log"
+      ]
+    }
+  },
+  "invocation": {
+    "provider": "Root-owned one Sentinel script_run, unchanged python3/runpy surface; no -I/-B assertion.",
+    "filename": "install_journal68_gnu_controls.py",
+    "args": [
+      "--source-bytes",
+      "988699",
+      "--source-sha256",
+      "d52f32f37347c053a3ce130d671233054c0c5d9464810c11579d1a2e687f59cf",
+      "--source-git-blob",
+      "ac29e7d490a3c6748c543f669c36ac2c943e21bb"
+    ],
+    "outerSeconds": 30,
+    "cleanup": true,
+    "background": false
+  },
+  "newResultFields": {
+    "descriptorCustody": "Both success and failure contain actual bounded ordinary/emergency descriptors, scanner, uncertain closures, errors and proved allClosed. No complete closure may be inferred from a discarded entry.",
+    "resourceLimits": "Five actual ordered AS/CPU/NOFILE/FSIZE/CORE observations include original/requested/applied pairs. Requested values are minima of inherited soft/hard and original soft/hard ceilings."
+  },
+  "unchangedRuntime": {
+    "parent": {
+      "gitBlob": "15c868129812ccd13127cd48c6a4dca16eb965d6",
+      "bytes": 63081,
+      "sha256": "1149330b57bc436be3c51bcd136f48d05b976143d031ec8d32e6dec5fd7b741c"
+    },
+    "supervisor": {
+      "gitBlob": "4200bb4954ee75b8b61583014bbeec09da90a2bd",
+      "bytes": 87914,
+      "sha256": "12bedcbac7dcfaf122aa03943c46fd6a3b8b88ca785d8acd170aeed64a368df9"
+    },
+    "core": {
+      "gitBlob": "4af4a30eb1f1c915362c42ec07ebd9976f2f43d5",
+      "bytes": 90030,
+      "sha256": "49d224d2dad61d603648dc200d7e1e1ed123920e1e7ffbc88455a05750f00a05"
+    },
+    "entry": {
+      "gitBlob": "97be95aecf54f9ae111208ed647502e65b4df9d9",
+      "bytes": 4606,
+      "sha256": "ce1b7a405ef52874e4c3417110368847571c1dd913cb2ff5b6ac09331cfe615a"
+    },
+    "originalAcceptedCommandsExcluded": 19,
+    "missingCommandsSelected": 34,
+    "expectedEvidence": "Only genuine original GNU5 final success, complete logs, exact command joins and positive process-group closure can admit downstream journal/native consumers.",
+    "independentWindows": "Journal68,Native56 and Heart17 remain separate; no test or engine acceptance follows from an installer."
+  },
+  "acceptance": "Original valid success plus six exact files/full11/private namespace and proved custody closure, exact non-raising resource pairs and source pin. Failure preserves partials and cannot be retried without a concrete changed condition or correction. W3 controls the sole compiler window.",
+  "originalFailurePreserved": {
+    "tool": "f6156604bc0e65cbe48ab5713dcb1bf73b0a8a7f",
+    "stdout": "a97cce7f3fbb5658711ceed87a29c7c6add87716"
+  },
+  "currentResourceEvidence": {
+    "gitBlob": "21803ecf103d92e055a6b9d5486c276fb3cee234",
+    "bytes": 6747,
+    "sha256": "b1841d373eca0b67b2d9eafd391835cb98503aa561293ebfe626ee10dc4ad4aa"
+  },
+  "sourceReviewOnly": true
+}
