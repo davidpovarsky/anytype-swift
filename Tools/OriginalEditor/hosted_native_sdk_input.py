@@ -2,7 +2,8 @@
 
 The native run, source and immutable receipt keep their original identity. The
 new consumer compiles the same original generated/native ABI with the explicit
-TorahKit414 package transition; it never claims it produced the donor bytes.
+TorahKit414 package transition and exact private pasteboard compiler correction;
+it never claims it produced the donor bytes or that all app source is identical.
 """
 import importlib.util
 import json
@@ -11,6 +12,7 @@ from pathlib import Path
 import re
 
 from local_execution import require, sha, git
+from hosted_compiler_source import verify as verify_compiler_source
 
 NATIVE_SOURCE = '04e0ab2c916542597a40f3a84669cee7fc44d529'
 NATIVE_TREE = '431fcd6c4f8f0fe4f0fe12225275a1a7ea6eab94'
@@ -18,7 +20,7 @@ NATIVE_RUN = '46259857756'
 BRANCH = 'codex/otzaria-wave1-sdk-shared-deps-20261129'
 WORKFLOW = '.github/workflows/otzaria-current-original-sdk.yml'
 REPOSITORY = 'davidpovarsky/anytype-swift'
-EQUAL_SCOPES = ('Anytype/Sources', 'Anytype/Resources', 'OriginalEditorFramework',
+EQUAL_SCOPES = ('Anytype/Resources', 'OriginalEditorFramework',
                 'Dependencies/Middleware', 'Modules/ProtobufMessages',
                 'Tools/OriginalEditor/ABIPinnedWrapper',
                 'Tools/OriginalEditor/build_current_import_abi.py',
@@ -89,6 +91,7 @@ def verify(root, path, digest, source):
         donor, consumer = (git(folder, 'rev-parse', 'HEAD:' + scope) for folder in (native, root))
         require(donor == consumer, 'A current SDK native/compiler source differs from the qualified donor: ' + scope)
         equivalence[scope] = donor
+    compiler_adoption = verify_compiler_source(root, native)
     transition = source['generated_import_source']['shared_torah_dependency_adoption']
     require(transition['native_abi_input_changes'] == 0 and transition['generated_source_changes'] == 0
             and transition['unchanged_package_pins'] == 66
@@ -107,6 +110,7 @@ def verify(root, path, digest, source):
         'native_manifest_sha256': sha(manifest_path), 'adoption_receipt_sha256': digest,
         'original_native_qualification': admitted, 'native_qualification': admitted['native_qualification'],
         'equivalent_source_scopes': equivalence,
+        'reviewed_private_compiler_source_adoption': compiler_adoption,
         'lib_files': admitted['lib_files'], 'native_receipts_modified': False,
         'native_builds_replayed': 0, 'generated_files_verified': 733,
         'generated_files_written': 0, 'full_sdk_accepted': False, 'editor_ui_accepted': False}

@@ -1,0 +1,37 @@
+{
+  "after": {
+    "bytes": 6270,
+    "git_blob": "fd8185decb9bce1a3662c5ecca19bbbe4e68c467",
+    "sha256": "2a3bae8d19d907dae93550c4573cb1587a7b6c2aa25ae34801d6055f62359d00"
+  },
+  "baseline_source": "c8ebfb37bf153e15f02d1d8f6e399e2cb5d8496a",
+  "before": {
+    "bytes": 6271,
+    "git_blob": "e7d115cd681318953bc669a436b72a730114f7ea",
+    "sha256": "0eee42f7036e43d74d82088b2bd21696dc3b248f4430e4c9dfc887bbbc1a60d9"
+  },
+  "before_sources_tree": "7916d6987efd2e877b547f965c77d6351dba7f5a",
+  "compiler_failure": {
+    "command_exit_code": 65,
+    "diagnostic": "cannot convert value of type '[Any]' to expected argument type 'PropertyListSerialization.ReadOptions' (aka 'Int')",
+    "job_id": 141354563517,
+    "run_id": 46265539799,
+    "source_sha": "6d80b0dd913c99cbc71a22726f878471ca8d9120",
+    "stdout_sha256": "9cd3a3d3ef98e2b6c439a680f5c37a99ad122f2b7c57f87a01805bbe8e0f5ead"
+  },
+  "generated_source_changes": 0,
+  "host_acceptance": false,
+  "native_abi_input_changes": 0,
+  "native_builds_replayed": 0,
+  "native_source": "04e0ab2c916542597a40f3a84669cee7fc44d529",
+  "path": "Anytype/Sources/ServiceLayer/Block/Pastboard/PasteboardHelper.swift",
+  "public_facade_changes": 0,
+  "public_host_contract_sha256": "e32e9a46b7c7cfca96f853819b7363c51c45f52903306e344595c49480c20bf3",
+  "reason": "Use the exact Apple Foundation ReadOptions integer zero for no options; preserve the original optional string-array property-list decoding and pasteboard ownership. All other source bytes remain exact. The actual current Apple probe and full original SDK acceptance remain mandatory.",
+  "replacement": {
+    "after": "PropertyListSerialization.propertyList(from: data, options: 0, format: nil)",
+    "before": "PropertyListSerialization.propertyList(from: data, options: [], format: nil)"
+  },
+  "schema": "otzaria.original-sdk-pasteboard-read-options-adoption/1",
+  "sdk_acceptance": false
+}

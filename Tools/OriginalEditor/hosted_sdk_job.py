@@ -262,6 +262,11 @@ def main():
         run([sys.executable, str(root / 'Tools/OriginalEditor/HostedSDK/test_current_release_surface.py'),
              '--root', str(root), '--evidence', str(control / 'CURRENT_RELEASE_SURFACE_GUARD_FIXTURES.json')],
             root, control, 'current-release-surface-guard-fixtures', 120)
+        run([sys.executable, str(root / 'Tools/OriginalEditor/HostedSDK/test_pasteboard_compiler_source.py')],
+            root, control, 'pasteboard-source-guard-fixtures', 120)
+        run([sys.executable, str(root / 'Tools/OriginalEditor/HostedSDK/verify_pasteboard_apple_options.py'),
+             '--root', str(root), '--evidence', str(control / 'pasteboard-apple-options')],
+            root, control, 'actual-pasteboard-read-options-apple-control', 300)
         driver = root / 'Tools/OriginalEditor/run_hosted_framework_acceptance.py'
         common = [sys.executable, str(driver), '--root', str(root), '--evidence', str(evidence), '--work', str(work)]
         run(common + ['--source-only'], root, control, 'original-source-admission', 300)

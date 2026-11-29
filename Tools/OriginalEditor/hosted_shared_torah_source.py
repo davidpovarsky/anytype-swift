@@ -1,8 +1,9 @@
-"""Compose the exact TorahKit414 pin over the unchanged original SDK source.
+"""Compose the exact TorahKit414 pin and separately reviewed compiler correction.
 
 Historical source predicates run against their real, unmodified c8 checkout.
 The current checkout must differ in product source only by one package revision
-literal. This observation grants no resolver, compiler, SDK or UI acceptance.
+literal and the exact private Foundation ReadOptions correction. Neither source
+observation grants resolver, compiler, SDK or UI acceptance.
 """
 import hashlib
 import json
@@ -13,6 +14,7 @@ import subprocess
 from generated_import_source import verify_generated_source as verify_original_generated_source
 from assistant_dependency_source import observe as observe_original_assistant
 from local_execution import require
+from hosted_compiler_source import PATH as COMPILER_PATH, verify as verify_compiler_source
 
 BASE = 'c8ebfb37bf153e15f02d1d8f6e399e2cb5d8496a'
 OLD = '23db0f84e88d9ee9c7053c49de86903fc7bb5785'
@@ -97,10 +99,12 @@ def validate_delta(root, baseline, profile):
         expected_profile = expected_profile.replace(before.encode(), after.encode(), 1)
     require(file_bytes(root, PROFILE) == expected_profile and json.loads(expected_profile) == profile,
             'Framework profile changes beyond its exact shared-dependency binding')
+    compiler = verify_compiler_source(root, baseline)
     require(git(root, 'diff', '--name-status', BASE, 'HEAD', '--', *PRODUCTS).decode().splitlines()
-            == ['M\t' + PACKAGE] and not git(root, 'diff', '--name-only', 'HEAD', '--', *PRODUCTS).strip(),
+            == ['M\t' + name for name in sorted((PACKAGE, COMPILER_PATH))]
+            and not git(root, 'diff', '--name-only', 'HEAD', '--', *PRODUCTS).strip(),
             'Original product, facade, generated source or native middleware changed')
-    expected_outside = {PROJECT, LOCK, PACKAGE, PROFILE}
+    expected_outside = {PROJECT, LOCK, PACKAGE, PROFILE, COMPILER_PATH}
     delta = git(root, 'diff', '--name-status', BASE, 'HEAD').decode().splitlines()
     for line in delta:
         status, name = line.split('\t')
@@ -110,13 +114,15 @@ def validate_delta(root, baseline, profile):
                 'Unreviewed modification outside explicit hosted producer additions: ' + name)
     baseline_trees = {name: git(baseline, 'rev-parse', 'HEAD:' + name).decode().strip() for name in PRODUCTS}
     current_trees = {name: git(root, 'rev-parse', 'HEAD:' + name).decode().strip() for name in PRODUCTS}
-    require(all(current_trees[name] == baseline_trees[name] for name in PRODUCTS if name != 'Modules'),
+    require(all(current_trees[name] == baseline_trees[name] for name in PRODUCTS
+                if name not in ('Modules', 'Anytype/Sources')),
             'Shared dependency transition changed another original product tree')
-    return old_profile, {'schema': manifest['schema'], 'status': 'EXACT_SHARED_DEPENDENCY_SOURCE_ONLY',
+    return old_profile, {'schema': manifest['schema'], 'status': 'EXACT_SHARED_DEPENDENCY_AND_COMPILER_SOURCE_ONLY',
         'baseline_source': BASE, 'current_source': git(root, 'rev-parse', 'HEAD').decode().strip(),
         'manifest_sha256': hashlib.sha256(raw_manifest).hexdigest(), 'changed_inputs': changed,
         'before_revision': OLD, 'after_revision': NEW, 'baseline_product_trees': baseline_trees,
         'current_product_trees': current_trees, 'unchanged_package_pins': 66,
+        'compiler_compatibility_source_adoption': compiler,
         'generated_source_changes': 0, 'native_abi_input_changes': 0,
         'resolver_acceptance': False, 'sdk_acceptance': False, 'host_acceptance': False}
 
@@ -134,6 +140,7 @@ def observe(root, profile):
     generated = {**original_generated,
         'historical_composed_product_trees': original_generated['composed_product_trees'],
         'composed_product_trees': transition['current_product_trees'],
+        'compiler_compatibility_source_adoption': transition['compiler_compatibility_source_adoption'],
         'shared_torah_dependency_adoption': transition}
     assistant = {'schema': 'anytype.original-assistant-with-torah414-source/1',
         'historical_assistant_source_observation': original_assistant,
