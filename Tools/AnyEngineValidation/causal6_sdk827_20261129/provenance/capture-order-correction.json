@@ -1,0 +1,195 @@
+{
+  "schema": "pinkha-causal6-sdk827-delta-capture-assembly-order-correction-v1",
+  "status": "SOURCE_ONLY_ORDER_CORRECTION_NO_EXECUTION",
+  "finding": {
+    "gitBlob": "5f5020aad82f408f95e2cfa739ca5a0be134566b",
+    "bytes": 5909,
+    "sha256": "a49e8b6b3107779b1bf0edd3776a0fcd243f4b64552660d1138f0e2bed29178b"
+  },
+  "preserved": {
+    "source": {
+      "gitBlob": "3eff6ed23787022b17bb3baba96662f0b8bea7b2",
+      "bytes": 1123377,
+      "sha256": "b177dc08f59416c8fd7296d2e271da5f21b34351f1c30190b65a4a9d4d814510"
+    },
+    "packet": {
+      "gitBlob": "3ad39cffe220c373ca7e39f2883504a343993ab5",
+      "bytes": 807607,
+      "sha256": "0e00dd919c03083737a7e1d5de5f886346fb6708a68e3e266f47b40b99393aeb"
+    },
+    "complete24RuleInverse": {
+      "gitBlob": "7c42f178a467d46039a814e4169eefe2c8f7cdf9",
+      "bytes": 788442,
+      "sha256": "37bf485a574c186ca4d0fae071a3f10dcad1f34486b271049658ef94b3823062"
+    },
+    "contract": {
+      "gitBlob": "b3e60e08118a0242e5b9bc29b57272f69e3acb5f",
+      "bytes": 14369,
+      "sha256": "8c717df73888e69be97c99f263bc57796310d1ff5da1ee4a648fc7a7ceb3a7c2"
+    },
+    "successfulCapture": {
+      "gitBlob": "53331316e2d8547ccdd6166f1ece280c80787da3",
+      "bytes": 886082,
+      "sha256": "45b9854e952b4a60a456aff5f980dca08f9e4da06d11460547e580a8e8b3e78c"
+    },
+    "priorPacket": {
+      "gitBlob": "280137292df3011ac09c135f760d050a15afe331",
+      "bytes": 705705,
+      "sha256": "534e76e6029ea9c5029958d5a9169bdf35a2747a6093202badd89a0f67b73a02"
+    }
+  },
+  "current": {
+    "source": {
+      "gitBlob": "bca2fbf50baefb2091e0979b1716b152dbe32271",
+      "bytes": 1123377,
+      "sha256": "5b5efdee4c08f9d6d4aa9cac20e548f89895c57ba3dac2d037c589baed42414e"
+    },
+    "packet": {
+      "gitBlob": "861a113344144117efea6cd24f1227d73123a6b3",
+      "bytes": 807607,
+      "sha256": "50af6e250df0936ded4fad7d2e327136cde2daa4594a228ec792727c2ebd4d3a"
+    },
+    "plan": {
+      "gitBlob": "76200776af00b29e7d5631baaa2140ce09f0ba19",
+      "bytes": 9612,
+      "sha256": "1f579e9c594670b5771847212520af8e79256b14e4ba1fc4df2b44ec9a48cf2f"
+    }
+  },
+  "packet": {
+    "changes": [
+      {
+        "assemblyIndex": 17,
+        "beforeOffset": 92643,
+        "before": "    {\n      \"path\": \"/mnt/development/toolchains/go1.27.4/go/src/internal/cpu/cpu.s\",\n      \"role\": \"goroot\",\n      \"relativePath\": \"src/internal/cpu/cpu.s\",\n      \"expectedBytes\": 276,\n      \"expectedSHA256\": \"39594514f3cb069cecfc6782f81385cbb3570a2ca1b0f3028db1dfa75fd5837e\",\n      \"expectedMode\": 420,\n      \"assembly\": true\n    }",
+        "after": "    {\n      \"path\": \"/mnt/development/toolchains/go1.27.4/go/src/internal/cpu/cpu_arm64.s\",\n      \"role\": \"goroot\",\n      \"relativePath\": \"src/internal/cpu/cpu_arm64.s\",\n      \"expectedBytes\": 748,\n      \"expectedSHA256\": \"90803105802e7e92084aeabb2985b3b770ebfe9ab045e997790ade7eabe3a6b4\",\n      \"expectedMode\": 420,\n      \"assembly\": true\n    }",
+        "oldPath": "/mnt/development/toolchains/go1.27.4/go/src/internal/cpu/cpu.s",
+        "newPath": "/mnt/development/toolchains/go1.27.4/go/src/internal/cpu/cpu_arm64.s",
+        "afterOffset": 92643
+      },
+      {
+        "assemblyIndex": 18,
+        "beforeOffset": 93329,
+        "before": "    {\n      \"path\": \"/mnt/development/toolchains/go1.27.4/go/src/internal/cpu/cpu_arm64.s\",\n      \"role\": \"goroot\",\n      \"relativePath\": \"src/internal/cpu/cpu_arm64.s\",\n      \"expectedBytes\": 748,\n      \"expectedSHA256\": \"90803105802e7e92084aeabb2985b3b770ebfe9ab045e997790ade7eabe3a6b4\",\n      \"expectedMode\": 420,\n      \"assembly\": true\n    }",
+        "after": "    {\n      \"path\": \"/mnt/development/toolchains/go1.27.4/go/src/internal/cpu/cpu.s\",\n      \"role\": \"goroot\",\n      \"relativePath\": \"src/internal/cpu/cpu.s\",\n      \"expectedBytes\": 276,\n      \"expectedSHA256\": \"39594514f3cb069cecfc6782f81385cbb3570a2ca1b0f3028db1dfa75fd5837e\",\n      \"expectedMode\": 420,\n      \"assembly\": true\n    }",
+        "oldPath": "/mnt/development/toolchains/go1.27.4/go/src/internal/cpu/cpu_arm64.s",
+        "newPath": "/mnt/development/toolchains/go1.27.4/go/src/internal/cpu/cpu.s",
+        "afterOffset": 93341
+      },
+      {
+        "assemblyIndex": 31,
+        "beforeOffset": 227173,
+        "before": "    {\n      \"path\": \"/mnt/development/toolchains/go1.27.4/go/src/runtime/asm.s\",\n      \"role\": \"goroot\",\n      \"relativePath\": \"src/runtime/asm.s\",\n      \"expectedBytes\": 386,\n      \"expectedSHA256\": \"cd39f9e3a6d7ed158abadedaffcb7eebbcb1bccf5dcca5f05972f8f4de7f79f7\",\n      \"expectedMode\": 420,\n      \"assembly\": true\n    }",
+        "after": "    {\n      \"path\": \"/mnt/development/toolchains/go1.27.4/go/src/runtime/asm_arm64.s\",\n      \"role\": \"goroot\",\n      \"relativePath\": \"src/runtime/asm_arm64.s\",\n      \"expectedBytes\": 40698,\n      \"expectedSHA256\": \"47f9313d4f956b4159dcf8b292bf340a12adb6b58ee9a94360fe948045e2c5db\",\n      \"expectedMode\": 420,\n      \"assembly\": true\n    }",
+        "oldPath": "/mnt/development/toolchains/go1.27.4/go/src/runtime/asm.s",
+        "newPath": "/mnt/development/toolchains/go1.27.4/go/src/runtime/asm_arm64.s",
+        "afterOffset": 227173
+      },
+      {
+        "assemblyIndex": 32,
+        "beforeOffset": 227498,
+        "before": "    {\n      \"path\": \"/mnt/development/toolchains/go1.27.4/go/src/runtime/asm_arm64.s\",\n      \"role\": \"goroot\",\n      \"relativePath\": \"src/runtime/asm_arm64.s\",\n      \"expectedBytes\": 40698,\n      \"expectedSHA256\": \"47f9313d4f956b4159dcf8b292bf340a12adb6b58ee9a94360fe948045e2c5db\",\n      \"expectedMode\": 420,\n      \"assembly\": true\n    }",
+        "after": "    {\n      \"path\": \"/mnt/development/toolchains/go1.27.4/go/src/runtime/asm.s\",\n      \"role\": \"goroot\",\n      \"relativePath\": \"src/runtime/asm.s\",\n      \"expectedBytes\": 386,\n      \"expectedSHA256\": \"cd39f9e3a6d7ed158abadedaffcb7eebbcb1bccf5dcca5f05972f8f4de7f79f7\",\n      \"expectedMode\": 420,\n      \"assembly\": true\n    }",
+        "oldPath": "/mnt/development/toolchains/go1.27.4/go/src/runtime/asm_arm64.s",
+        "newPath": "/mnt/development/toolchains/go1.27.4/go/src/runtime/asm.s",
+        "afterOffset": 227512
+      }
+    ],
+    "application": "Apply edits in descending beforeOffset; inverse in descending afterOffset. All offsets and literals are exact UTF-8 ASCII in this packet. No source metadata integers are reserialized.",
+    "wholeForward": true,
+    "wholeInverse": true,
+    "allRowFieldsUnchanged": true,
+    "nonAssemblyRowsAndPositionsUnchanged": true,
+    "known2132Unchanged": true,
+    "selected6Unchanged": true
+  },
+  "source": {
+    "edits": [
+      {
+        "label": "embedded packet",
+        "before": "PACKET_B64 = \"BASE64_UTF8_OF_PRESERVED_PACKET\"",
+        "after": "PACKET_B64 = \"BASE64_UTF8_OF_CURRENT_PACKET\"",
+        "factorizedLiteral": true,
+        "encoding": "exact base64 of full UTF8 raw bytes at the referenced packet pins",
+        "occurrences": 1
+      },
+      {
+        "label": "exact packet SHA",
+        "before": "PACKET_SHA256 = \"0e00dd919c03083737a7e1d5de5f886346fb6708a68e3e266f47b40b99393aeb\"",
+        "after": "PACKET_SHA256 = \"50af6e250df0936ded4fad7d2e327136cde2daa4594a228ec792727c2ebd4d3a\"",
+        "occurrences": 1
+      }
+    ],
+    "wholeForward": true,
+    "wholeInverse": true,
+    "allOtherSourceBytesExact": true,
+    "allFunctionsExact": true,
+    "unchangedLimits": true,
+    "unchangedStrictEquality": true
+  },
+  "reproduction": {
+    "pureV8Function": "function(packet,cap){\n const declared=new Set(cap.inputs.map(x=>x.path)),pending=packet.files.filter(x=>x.assembly).map(x=>x.path),directives=new Map(),seen=new Set(),edges=[];\n for(const x of pending)directives.set(x,[]);\n for(const edge of cap.includeClosure.edges){if(!directives.has(edge.source))directives.set(edge.source,[]);directives.get(edge.source).push({line:edge.line,name:edge.name});for(const x of edge.declaredCandidates||[])if(!directives.has(x))directives.set(x,[]);}\n for(const rows of directives.values())rows.sort((a,b)=>a.line-b.line);\n while(pending.length){const path=pending.pop();if(seen.has(path))continue;seen.add(path);if(!directives.has(path))throw Error(\"no directive source\");for(const d of directives.get(path)){if(d.name===\"go_asm.h\"){edges.push({source:path,line:d.line,name:d.name,role:\"generated-owned-build-output-not-input\"});continue;}const local=path.slice(0,path.lastIndexOf(\"/\"))+\"/\"+d.name,shared=packet.headerDirectory+\"/\"+d.name,candidates=[...new Set([local,shared].filter(x=>declared.has(x)))];if(!candidates.length)throw Error(\"undeclared\");edges.push({source:path,line:d.line,name:d.name,declaredCandidates:candidates,searchOrderClaim:false});for(const x of candidates)if(!seen.has(x))pending.push(x);}}\n return {assemblySources:packet.assemblySourceCount,visitedFiles:seen.size,edges,noOutsideInputExpansion:true,generatedGoAsmHeaderAcceptance:false};\n}",
+    "objectEquality": "Recursively sort object keys, preserve every array order. This models Python dict/list equality; original JSON object-key serialization order is irrelevant.",
+    "preservedProofCanonicalSHA256": "a713607ae5e9ee2d35e1e31d9bf734d98ff143f02d0377e5866b6de2ee53be37",
+    "newProofCanonicalSHA256": "a713607ae5e9ee2d35e1e31d9bf734d98ff143f02d0377e5866b6de2ee53be37",
+    "beforeProofCanonicalSHA256": "bc01ae8858ca5987300053076cc69f722fe060cfca50077a2f73641b2d883ec8",
+    "firstCounterfactualDifference": {
+      "index": 28,
+      "preserved": {
+        "declaredCandidates": [
+          "/mnt/development/toolchains/go1.27.4/go/src/runtime/textflag.h",
+          "/mnt/development/toolchains/go1.27.4/go/pkg/include/textflag.h"
+        ],
+        "line": 5,
+        "name": "textflag.h",
+        "searchOrderClaim": false,
+        "source": "/mnt/development/toolchains/go1.27.4/go/src/runtime/asm.s"
+      },
+      "beforeCorrection": {
+        "source": "/mnt/development/toolchains/go1.27.4/go/src/runtime/asm_arm64.s",
+        "line": 5,
+        "name": "go_asm.h",
+        "role": "generated-owned-build-output-not-input"
+      }
+    },
+    "assemblies": 60,
+    "visited": 67,
+    "edges": 66,
+    "wholeExact": true
+  },
+  "providerEntryCorrection": {
+    "preservedContract": {
+      "gitBlob": "b3e60e08118a0242e5b9bc29b57272f69e3acb5f",
+      "bytes": 14369,
+      "sha256": "8c717df73888e69be97c99f263bc57796310d1ff5da1ee4a648fc7a7ceb3a7c2"
+    },
+    "originalTool": {
+      "gitBlob": "83b55c12ee408bb7301e860dbfed3d89e500ffe0",
+      "bytes": 2194,
+      "sha256": "eb091608f32f7f22a0a4d1853440a8f9c211903cf3394c14514ec1aa593e58ce"
+    },
+    "actualOriginalCommand": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_375c8cc5b1ea432ca315b3eba46d3b26/capture_causal6_sources.py",
+      "--source-bytes",
+      "970310",
+      "--source-sha256",
+      "6a13889a33ae60dbbca252470dc195e8d088b1055a994ccf43a1fb60855dcc3d",
+      "--source-git-blob",
+      "370bb37c71d59d18a4df855a8815c6ca0d22a8fc"
+    ],
+    "unsupportedMetadata": "The old contract's statement to preserve an existing isolated -I/-B provider entry was not supported. The exact original successful direct script_run command uses python3 -c runpy without -I/-B.",
+    "sourceUnchanged": true,
+    "currentInvocation": "Same python3 script_run source entry and six exact source pin arguments. No isolation or -B claim is made; no extra flags are inserted into the script arguments."
+  },
+  "execution": {
+    "hostCalls": 0,
+    "pythonParses": 0,
+    "imports": 0,
+    "compilers": 0,
+    "tests": 0,
+    "sourceInstallations": 0,
+    "dispatchOwner": "Root after independent source review and fresh unchanged resource admission"
+  }
+}

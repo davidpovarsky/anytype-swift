@@ -1,0 +1,573 @@
+{
+  "schema": "pinkha-causal6-827-rebind-inventory-and-seven-control-installation-design-v1",
+  "status": "SOURCE_ONLY_DESIGN_REQUIRED_827_ACTUALS_ABSENT_NO_INSTALLER_OR_RUNTIME_GRANT",
+  "owner": "N /root/network_files",
+  "reviewedReusableBasis": {
+    "parent": {
+      "gitBlob": "7847107aac52c000fc3d5cfa1020d895b3a10eaa",
+      "bytes": 72018,
+      "sha256": "7fd5b7e6520c04334494d26a535bda6f134f1a991e7cb4d076e5c73e23ec593d"
+    },
+    "boundary": {
+      "gitBlob": "3e688f8e43fa9830e61ae3b13376940704298a39",
+      "bytes": 46624,
+      "sha256": "224f5001d5acf3315e9beb4f70c3037a4b5ccf96fe1ad8411de271dd02f17a67"
+    },
+    "contract": {
+      "gitBlob": "4701e76348e36a00ab0e40995f7df564748c9f1f",
+      "bytes": 29376,
+      "sha256": "ea1c07187f6841a87317ae564a02d90c7e75dd48835751eadc73989fc71c2682"
+    },
+    "sourceReviewJoin": {
+      "gitBlob": "d6e173cc73b51d89a02fd3a924495b53a186123a",
+      "bytes": 7285,
+      "sha256": "672d348e16c1252360eb66afb5f708bbc0f29b63444cae40503fc2408e5130d9"
+    },
+    "rootParentPeer": {
+      "gitBlob": "ff4c19bf0badbdda0afaac1605d3fd1fe584a7db",
+      "bytes": 11310,
+      "sha256": "57748d315fb9fe0b42ba5a8e743c2169274b793ed3db5d1a83e6e39154866e6a"
+    },
+    "childPeer": {
+      "gitBlob": "31f5fc4955ed42c792bb3cbeabe7e40e0950f077",
+      "bytes": 10055,
+      "sha256": "4038a5fc3f5881b822b99b9990bd7bf9640f085f20eb8b3bbdb9fb8f0989bf6b"
+    },
+    "capabilityPeer": {
+      "gitBlob": "d776fa2de98fed8903a6b0164422ee35aa955438",
+      "bytes": 12359,
+      "sha256": "a605d40ec2cde8a9c263df421df3a71abe7513b5e220f4708cf3f8ece016c4aa"
+    },
+    "compilerAuditPeer": {
+      "gitBlob": "2b262870b8246e830fa25ab632041003b83277fe",
+      "bytes": 9651,
+      "sha256": "73c8a2e116e8a2ba5491c7a4e73d2f66e2769d02eb7ab83d0cbd34d22bf903d2"
+    },
+    "actual787InputQualification": {
+      "gitBlob": "ab068fede7ff2da5d8a8354e67a7549e760f735a",
+      "bytes": 10604,
+      "sha256": "d1e1a7b53fdfad8acf78d5c526493b4989eee35b53afa605414e14f67bbc4063"
+    },
+    "sourceComparison": {
+      "gitBlob": "d799506dfca784c90412d5566ca661f7c21aa909",
+      "bytes": 15442,
+      "sha256": "01fd12930f78c47a920be0d42388062b6facf1d0c2214846c24cd84c7af07e33"
+    }
+  },
+  "fixedSourceProposal": {
+    "attribution": "E supplied these fixed prospective paths on2026-11-29. No actual directory, file, inode, successful metadata receipt or capture is inferred.",
+    "metadataRoot": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1",
+    "candidate": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate",
+    "metadataPreparation": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata-preparation1",
+    "preparationFiles": [
+      "qualify_metadata827.py",
+      "source-packet.json"
+    ],
+    "expectedMetadataArtifactNames": [
+      "result.json",
+      "terminal-candidate.json",
+      "source-inputs-before.json",
+      "dependency-summary.json",
+      "commands/go-list-tests/started.json",
+      "commands/go-list-tests/result.json",
+      "commands/go-list-tests/original.log",
+      "commands/go-list-dependency/started.json",
+      "commands/go-list-dependency/result.json",
+      "commands/go-list-dependency/original.log",
+      "module-cache-view-tests-receipt.json",
+      "module-cache-view-dependency-receipt.json"
+    ],
+    "actualRootOwner": null,
+    "actualQualifiedMetadataPins": null,
+    "actual827CaptureRoot": null,
+    "actual827CapturePins": null,
+    "nullMeaning": "Unresolved mandatory input; never a wildcard/default, never accepted by a future installer/controller."
+  },
+  "sourceApplicability": {
+    "map": {
+      "bytes": 164235,
+      "gitBlob": "99c640567edea4134e0bea3eae2460353eb1e9b1",
+      "sha256": "beaab7a0f5f97d1dbcb3e0cbb526663ffc652c4df22fb0a8ac18c12773963425"
+    },
+    "mapIsDataOnly": true,
+    "all36OldCausalDirectSDKRowsUnchanged": true,
+    "knownAddedProduction": [
+      {
+        "path": "internal/crdt/structural_editor_projection.go",
+        "gitBlob": "6ddaab62dd75674ea91a149c4d24382d4ff7025c",
+        "bytes": 8457,
+        "sha256": "aa8d2037b2a2131978416440e950f38dafd50c806c8a81f98b47a3c3cb49bd37",
+        "imports": [
+          "bytes",
+          "context",
+          "encoding/json",
+          "errors",
+          "sort",
+          "github.com/anyproto/any-store/v2"
+        ]
+      },
+      {
+        "path": "internal/crdt/structural_editor_projection_replay.go",
+        "gitBlob": "d3ba96a020d682f93c8910a8b42164db57dc6a0e",
+        "bytes": 7339,
+        "sha256": "5f8a68d292ab19ea930a7e5820ac235eebb465dc82e37e04d08f82cf61f57bf0",
+        "imports": [
+          "bytes",
+          "context",
+          "encoding/json",
+          "errors",
+          "fmt",
+          "sort"
+        ]
+      },
+      {
+        "path": "internal/structural/editor_lifecycle.go",
+        "gitBlob": "f4ab595b6fc0a220ebce56d836fa341f027bf048",
+        "bytes": 11639,
+        "sha256": "8e16378c647ccacd5d6114f07f732d3c49f1ae0a2f709f4790567d291a812c7a",
+        "imports": [
+          "bytes",
+          "encoding/json",
+          "fmt",
+          "io",
+          "sort",
+          "github.com/anyproto/any-store/v2/anyenc",
+          "github.com/anyproto/any-sync-sdk/internal/crdt"
+        ]
+      },
+      {
+        "path": "internal/structural/editor_lifecycle_fold.go",
+        "gitBlob": "1b6e1a38c0b9ac38ed50e380e373226bed2ce41d",
+        "bytes": 19178,
+        "sha256": "c712b04380f316f915be5d0ae40a2a22d401146371f01eff702a956ac24a41e5",
+        "imports": [
+          "bytes",
+          "encoding/json"
+        ]
+      },
+      {
+        "path": "internal/structural/editor_lifecycle_prepared.go",
+        "gitBlob": "73541b24bac4ac7b8dac67794f63a1cbd5f37ad0",
+        "bytes": 20162,
+        "sha256": "777b9a81f2373f67ef25312e3df3cd7159a0f296cbda53f2bc03ef33d53801c7",
+        "imports": [
+          "bytes",
+          "encoding/json",
+          "fmt",
+          "io",
+          "sort",
+          "github.com/anyproto/any-sync-sdk/internal/crdt"
+        ]
+      },
+      {
+        "path": "internal/structural/editor_lifecycle_projection.go",
+        "gitBlob": "e030f01cc754f3b08c3138e27d41bf21bcedfb26",
+        "bytes": 5134,
+        "sha256": "4bbf7198e805d369c2dcb9106d5c6c883f37227871262bbcff93638c8fbbf088",
+        "imports": [
+          "encoding/json",
+          "sort",
+          "github.com/anyproto/any-sync-sdk/internal/crdt"
+        ]
+      },
+      {
+        "path": "internal/structural/native_checked.go",
+        "gitBlob": "8bcada3f99759a8163e2e06ec0c53e2ad3a319e6",
+        "bytes": 8586,
+        "sha256": "cef8abb3cb557616602bc87a12348af3fd723e68bba8ed24d8022606af04ea0e",
+        "imports": [
+          "errors"
+        ]
+      }
+    ],
+    "knownAddedDependencyTestExcludedByOriginalRoot": [
+      "internal/crdt/structural_editor_projection_replay_test.go"
+    ],
+    "notInferred": [
+      "unchanged package/module count",
+      "unchanged external source closure",
+      "no Cgo",
+      "same generated test-main declarations",
+      "same ignored analyzer lists",
+      "same resource fit"
+    ],
+    "newActualMetadataRequired": true
+  },
+  "mandatoryRebindSequence": [
+    {
+      "step": 1,
+      "owner": "Root/E",
+      "required": "Qualify exact827 staging, all827 source-map/body/mode joins and current physical candidate identities, then the actual bounded metadata original job plus provisional/terminal/final-stdout, both f9 journals and both source views.",
+      "noSubstitution": "Data-only827 map or old787 successful metadata cannot substitute for current actual827 metadata."
+    },
+    {
+      "step": 2,
+      "owner": "N, independently reviewed",
+      "required": "Recompute the exact selected structural test variant and complete dependency closure from qualified current descriptions. Merge retained descriptions only by original full canonical hash identity and exact unchanged package/module/file correspondence.",
+      "mapping": "SDK paths resolve only through the full current827 source map and actual current candidate. Private old/new module-view paths translate only through their admitted module/path map to actual /root/go/pkg/mod. Standard files resolve to the exact Go1.27.4 GOROOT. Refuse an unrepresented dependency or implicit download."
+    },
+    {
+      "step": 3,
+      "owner": "N, independently reviewed",
+      "required": "Derive full active Go/assembly/header/embed/package/module counts and optional/header/ignored analyzer names anew. Preserve the exact six selected parents. Derive every actual current target test declaration from pinned827 TestGoFiles/XTestGoFiles; include all actual unselected declarations as compile-only.",
+      "testmain": "Do not assume21 total declarations or15 total unselected methods. Retain the historical reducer15 as an explicit excluded subset. Reconstruct the exact generated _testmain.go template from pinned actual load/test.go and current declaration inventory, including actual imports, aliases and declaration lists. Unexpected TestMain/init/external-test/benchmark/fuzz/example semantics require a concrete additional source review before adoption, never deleting or skipping them to force the old template.",
+      "vet": "Derive exact current vet.cfg GoFiles/NonGoFiles/IgnoredFiles/import/module roles from current metadata. Default vet remains mandatory; ignored analyzer paths remain name/metadata observations, without a new hermetic byte-I/O claim."
+    },
+    {
+      "step": 4,
+      "owner": "Root actual admission; N finite source preparation",
+      "required": "Freeze and qualify an explicit current827 byte/metadata capture or delta-admission successor, with exact producer/source pins, canonical output path, actual root owner, complete primary/terminal/original successful tool and exact counts. Reuse old qualified external byte witnesses only when all current eleven metadata fields/path ownership remain exact and the new source admission explicitly records that reuse. Obtain real complete byte/metadata evidence for changed or newly staged paths.",
+      "noAutomaticRead": "This inventory is not a host-call grant. Do not rerun the old84MB capture merely to relabel it, and do not waive an identity mismatch. Root owns the exact finite capture plan and actual action."
+    },
+    {
+      "step": 5,
+      "owner": "N source owner, Root/E/C scoped review",
+      "required": "Apply the finite literal/data changes listed below to preserved parent/child/control donors, produce exact whole forward/inverses, independently reproduce all new data maps and counts, and prove untouched selector, resource, f9, namespace, capabilities, terminal and failure bodies.",
+      "refuse": "If new graph contains Cgo/external tools or exceeds the admitted input/runtime envelope, stop at the concrete scope difference; do not set CGO_ENABLED=0, disable vet, omit files/tests, raise limits or claim current coverage."
+    },
+    {
+      "step": 6,
+      "owner": "Root",
+      "required": "Only after the seven final control pins and source peers exist, separately review the exclusive source installer and exact same-PID entry; then perform actual source installation/parse-only qualification. Actual runtime remains a later Root one-shot decision under fresh original gates."
+    }
+  ],
+  "sevenControls": [
+    {
+      "path": "qualify_causal6.py",
+      "mode": 384,
+      "reviewed787": {
+        "gitBlob": "7847107aac52c000fc3d5cfa1020d895b3a10eaa",
+        "bytes": 72018,
+        "sha256": "7fd5b7e6520c04334494d26a535bda6f134f1a991e7cb4d076e5c73e23ec593d"
+      },
+      "rebindRole": "Parent source: exact current SDK path, capture pins/producer/raw original invocation/root owner/counters, control pins, model/declaration/count joins and graph attribution; self pin is supplied through its existing mandatory CLI.",
+      "current827Pin": null
+    },
+    {
+      "path": "causal6_boundary.py",
+      "mode": 384,
+      "reviewed787": {
+        "gitBlob": "3e688f8e43fa9830e61ae3b13376940704298a39",
+        "bytes": 46624,
+        "sha256": "224f5001d5acf3315e9beb4f70c3037a4b5ccf96fe1ad8411de271dd02f17a67"
+      },
+      "rebindRole": "Child boundary: only fixed SDK source path in SOURCE and the sdk READONLY_ROOTS row is presently known to change. Full request/READY source roots obtain exact actual827 metadata through the new capture. All mount/FD/seccomp/exec bodies remain unchanged unless a concrete new finding requires an explicit correction.",
+      "current827Pin": null
+    },
+    {
+      "path": "owned_commands.py",
+      "mode": 384,
+      "reviewed787": {
+        "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+        "bytes": 9527,
+        "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+      },
+      "rebindRole": "Exact unchanged f9 source and byte pin. No owner rewrite.",
+      "current827Pin": null
+    },
+    {
+      "path": "capture-packet.json",
+      "mode": 384,
+      "reviewed787": {
+        "gitBlob": "280137292df3011ac09c135f760d050a15afe331",
+        "bytes": 705705,
+        "sha256": "534e76e6029ea9c5029958d5a9169bdf35a2747a6093202badd89a0f67b73a02"
+      },
+      "rebindRole": "Current capture packet: exact827 map/bundle/metadata authority, fixed physical source translations, byte/mode pins, optional/header/support rows and exact current counts. Staged0600 mode remains distinct from original source-map provenance.",
+      "current827Pin": null
+    },
+    {
+      "path": "source-closure.json",
+      "mode": 384,
+      "reviewed787": {
+        "gitBlob": "74316079b56ae1f6404c4a0847ce1f6e2debe5da",
+        "bytes": 544205,
+        "sha256": "a512a2311423d878335b5c5db1d1eba51a3844a232650995a1b947a8d3defa4c"
+      },
+      "rebindRole": "Current causal closure: current canonical package descriptions, modules, every direct source row and current complete test declaration/selection attribution.",
+      "current827Pin": null
+    },
+    {
+      "path": "compiler-model.json",
+      "mode": 384,
+      "reviewed787": {
+        "gitBlob": "cedee32e26767d3cff246288d132428267ac3a95",
+        "bytes": 842381,
+        "sha256": "251b5f5dcb8f410d020508c7d8fc4a78deb74204ecc7ee4c1f6bc8ffd708b18c"
+      },
+      "rebindRole": "Current compiler model: metadata variants and hashes, exact generated test-main/declaration inventory, active source counts and current vet/ignored analyzer names. Add the actual testflag defining pin as source provenance without changing the60s policy.",
+      "current827Pin": null
+    },
+    {
+      "path": "capture-original-tool.json",
+      "mode": 384,
+      "reviewed787": {
+        "gitBlob": "83b55c12ee408bb7301e860dbfed3d89e500ffe0",
+        "bytes": 2194,
+        "sha256": "eb091608f32f7f22a0a4d1853440a8f9c211903cf3394c14514ec1aa593e58ce"
+      },
+      "rebindRole": "Verbatim new successful original capture tool response, never normalized or fabricated. Its exact bytes/SHA/Git are fixed only after Root qualification.",
+      "current827Pin": null
+    }
+  ],
+  "parentLiteralInventory": [
+    {
+      "location": "SOURCE constant",
+      "change": "old787 candidate → fixed prospective827 candidate",
+      "knownNewValue": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate"
+    },
+    {
+      "location": "CAPTURE_ROOT/CAPTURE_PRIMARY/CAPTURE_TERMINAL",
+      "change": "new exact admitted output path/pins; old physical receipts stay immutable"
+    },
+    {
+      "location": "CONTROL_PINS",
+      "change": "five dependency pins change (child,packet,closure,model,original tool); f9 stays exact; self remains CLI-bound"
+    },
+    {
+      "location": "capture_admission expected_command",
+      "change": "actual new producer source path/bytes/SHA/Git and original invocation shape from the qualified original response"
+    },
+    {
+      "location": "capture_admission output owner/counts/lineage",
+      "change": "actual new owner; known/observed/sourceComposition/directCompilation/uniqueSource/supportHeader/GoTool/modMetadata/payload counts; include closure and complete primary/terminal schema only after new capture is frozen"
+    },
+    {
+      "location": "input_metadata_audit result.inputs",
+      "change": "exact newly admitted observed count; its full11/ancestor/optional/header/control predicates stay mandatory"
+    },
+    {
+      "location": "audit_build full source-set counts",
+      "change": "new actual Go/assembly counts with exact full-set equality; only update from the current admitted graph"
+    },
+    {
+      "location": "testmain_proof and MODEL declaration fields",
+      "change": "actual current complete declaration/template inventory; never carry21/15 totals by assumption; selected six and excluded historical15 remain explicit"
+    },
+    {
+      "location": "main model counts and source attribution",
+      "change": "exact current package/direct-file/module counts and827 source-map/capture equality"
+    },
+    {
+      "location": "result policy and scope",
+      "change": "report only actual current graph evidence; retain the no-native/account/cloud/Apple authority limit"
+    }
+  ],
+  "unchangedRuntimePolicy": {
+    "logicalArgv": [
+      "/mnt/development/toolchains/go1.27.4/go/bin/go",
+      "test",
+      "-json",
+      "-x",
+      "-work",
+      "-count=1",
+      "-p=1",
+      "-parallel=1",
+      "-timeout=60s",
+      "-run",
+      "^(TestNativeCausalWindowKeepsForeignParentIdentity|TestNativeCausalWindowRejectsIncompleteOrForgedJoins|TestNativeCausalWindowConcurrentEditorBehindForeignNode|TestNativeCausalWindowPermanentDeleteBehindForeignNode|TestNativeCausalWindowCannotInventActivationAncestry|TestNativeCausalWindowTransactionInputClosureAndBounds)$",
+      "github.com/anyproto/any-sync-sdk/internal/structural"
+    ],
+    "environment": {
+      "CC": "/usr/bin/aarch64-linux-gnu-gcc-13",
+      "CGO_ENABLED": "1",
+      "CXX": "/usr/bin/aarch64-linux-gnu-g++-13",
+      "GOARCH": "arm64",
+      "GOCACHE": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt1/cache",
+      "GOENV": "off",
+      "GOFLAGS": "-mod=readonly",
+      "GOMAXPROCS": "2",
+      "GOMEMLIMIT": "256MiB",
+      "GOMODCACHE": "/root/go/pkg/mod",
+      "GOOS": "linux",
+      "GOPROXY": "off",
+      "GOROOT": "/mnt/development/toolchains/go1.27.4/go",
+      "GOSUMDB": "off",
+      "GOTMPDIR": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt1/work",
+      "GOTOOLCHAIN": "local",
+      "GOWORK": "off",
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "PATH": "/mnt/development/toolchains/go1.27.4/go/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt1/work",
+      "TZ": "UTC",
+      "XDG_CACHE_HOME": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt1/home/cache",
+      "XDG_CONFIG_HOME": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt1/home/config",
+      "GOPATH": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt1/gopath"
+    },
+    "resourcePolicy": {
+      "newPolicy": true,
+      "fitClaim": false,
+      "root": {
+        "initialFreeBytes": 1107296256,
+        "liveFreeBytes": 1073741824,
+        "ownedAllocationCapBytes": 33554432,
+        "finalReceiptReserveInsideCapBytes": 1048576,
+        "unchangedFromDEVProposal": true
+      },
+      "tmpfs": {
+        "mountPoint": "/dev/shm",
+        "ownedAllocationCapBytes": 805306368,
+        "initialAvailableBytes": 939524096,
+        "liveAvailableBytes": 134217728,
+        "maximumOwnedEntries": 20000,
+        "initialAvailableInodes": 24096,
+        "liveAvailableInodes": 4096,
+        "charge": "All owned cache/work/config/GOPATH files, generated main/importcfg/test executable and all owned directories/root; charge max(logical bytes, allocated blocks) for every ordinary entry. No old/shared cache or uncharged side output.",
+        "namespace": "Require the reported physical root owner, tmpfs type and mount identity/flags again before effects and after closure; refuse a noexec mount rather than remounting it globally. Fresh 0700 owned child only. No mount, cleanup or metadata change to the shared parent.",
+        "reservation": "Before first mkdir, reserve the entire 768MiB new output cap plus 128MiB mount-wide live free space. Sampling enforces both total owned charge and shared mount free-space floor; foreign allocations may cause refusal."
+      },
+      "memory": {
+        "initialAvailableBytes": 2952790016,
+        "initialFormula": "1GiB live +768MiB tmpfs allocation +768MiB owned child-group RSS +256MiB parent address-space reserve",
+        "liveAvailableBytes": 1073741824,
+        "maximumSampledOwnedGroupRSSBytes": 805306368,
+        "parentAddressSpaceBytes": 268435456,
+        "childAddressSpaceBytes": 4294967296,
+        "maximumSampledCombinedChargeBytes": 1879048192,
+        "combinedFormula": "ownedTmpfsChargedBytes + current owned-group RSS bytes + current parent RSS bytes",
+        "policy": "Enforce individual caps and the combined sampled charge, plus the live MemAvailable floor. Possible double counting of file-backed pages is conservative. This is not a hard kernel memory reservation or a full kernel-overhead measurement; unchanged process resource limits and fail-closed live samples remain mandatory."
+      },
+      "development": {
+        "writes": 0,
+        "observedOnly": true,
+        "noTransferredNativeGate": true
+      },
+      "time": {
+        "mainSeconds": 600,
+        "commandSeconds": 540,
+        "testBinarySeconds": 60,
+        "finalSeconds": 30,
+        "absoluteSeconds": 660,
+        "outerSeconds": 700,
+        "automaticRetry": false
+      },
+      "otherLimits": "Original ac14 log16MiB, parent64FD, child256FD, childfile128MiB, no core, ROOT4096 entries, bounded incremental census and output persistence remain unchanged."
+    },
+    "parentHardLimitInterface": {
+      "softAddressSpace": 268435456,
+      "hardAddressSpace": 4294967296,
+      "softFD": 64,
+      "hardFD": 256,
+      "hardFile": 134217728,
+      "childReason": "Child drops capabilities before setting4GiB/256FD/128MiB limits. Parent retains its256MiB/64FD soft limits."
+    },
+    "f9": {
+      "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+      "bytes": 9527,
+      "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+    },
+    "selectedParents": [
+      "TestNativeCausalWindowKeepsForeignParentIdentity",
+      "TestNativeCausalWindowRejectsIncompleteOrForgedJoins",
+      "TestNativeCausalWindowConcurrentEditorBehindForeignNode",
+      "TestNativeCausalWindowPermanentDeleteBehindForeignNode",
+      "TestNativeCausalWindowCannotInventActivationAncestry",
+      "TestNativeCausalWindowTransactionInputClosureAndBounds"
+    ],
+    "selectedChildren": 0,
+    "olderTestsSelected": 0,
+    "noGOCACHEReuse": true,
+    "noNativeGateTransfer": true
+  },
+  "minimalInstallerDesign": {
+    "status": "DESIGN_ONLY_NO_FROZEN_RUNNABLE_SOURCE",
+    "target": "/var/lib/pinkha-w1-causal6-component-20261129-shm-preparation1",
+    "physicalParent": {
+      "path": "/var/lib",
+      "owner": [
+        2049,
+        83657,
+        16877,
+        0,
+        0
+      ]
+    },
+    "freshAbsences": [
+      "/var/lib/pinkha-w1-causal6-component-20261129-shm-preparation1",
+      "/var/lib/pinkha-w1-causal6-component-20261129-shm-attempt1",
+      "/dev/shm/pinkha-w1-causal6-component-20261129-attempt1"
+    ],
+    "payload": "Embed exactly seven base64 payloads inside the installer source; never pass multi-megabyte payload in argv. Each row has a closed basename, exact bytes/SHA256/Git blob and mode0600. Validate every decoded whole body and all declared sums before the first filesystem write.",
+    "finiteLimits": {
+      "innerSeconds": 20,
+      "outerSeconds": 30,
+      "addressSpaceBytes": 268435456,
+      "cpuSoftSeconds": 15,
+      "cpuHardSeconds": 18,
+      "fdLimit": 64,
+      "coreBytes": 0,
+      "maximumDecodedPayloadBytes": 4194304,
+      "maximumIndividualControlBytes": 2097152,
+      "maximumInstallerSourceBytes": 6291456,
+      "maximumOwnedPrepAllocationBytes": 4194304,
+      "stdoutBytes": 32768
+    },
+    "budgetInterpretation": "These are proposed source-only installer bounds. The final exact seven-file sizes must fit them before the installer is frozen. The complete PREP charge remains inside the unchanged runtime ROOT32MiB cap; no tmpfs/DEV/compiler allocation is performed by installation.",
+    "resourceGates": {
+      "rootInitialBytes": 1107296256,
+      "rootLiveBytes": 1073741824,
+      "memoryInitialBytes": 2147483648,
+      "memoryLiveBytes": 1073741824,
+      "initialReservation": "Before any mkdir, require the original ROOT initial floor and reserve the sum of all4096-rounded file sizes plus65536 directory allowance and65536 parent-update allowance, with both live floor and4MiB own cap. Recheck remaining reserve/floors before every effect and after final allocation.",
+      "tmpfs": "Observe the fixed runtime BUILD absence only; do not create/mount/read a cache or reserve an execution window during source installation."
+    },
+    "operations": [
+      "Validate own exact frozen source pin and all seven whole embedded payloads; reject duplicate keys/names, unknown roles, wrong count, unsafe path, unsupported encoding or a cap overflow.",
+      "Check fixed physical /var/lib ancestor chain and root owner, all three fresh absences, and live resource gates. Use NOFOLLOW throughout.",
+      "Exclusively mkdir only PREP; explicitly fchown0:0/fchmod0700 on the new owned directory, fsync and record its actual inode. No prior-file chmod/chown.",
+      "Exclusively create exactly seven0600 files under an owned directory descriptor; write bounded chunks, fsync file+directory, NOATIME whole readback, full11 before/open/after/path joins and exact body hashes.",
+      "Compile only the three Python texts using compile(raw,fixedPath,'exec',dont_inherit=True); do not import/exec them or emit pyc. Strictly parse the four JSON controls as data, preserving the original retained bytes. This is syntax/data parse evidence only.",
+      "Close every descriptor; require exact seven-name membership, full whole-byte/full11 final checks for all files, exact PREP first-five identity, unchanged physical parent owner and output/build absences, post-allocation resource floors/cap.",
+      "Emit one bounded original stdout with actual PREP owner, all seven whole file pins/full11 metadata, compileOnlyPythonCount3,parsedJSONCount4,children0,compiler0,tests0 and resource/accounting observations. Do not put a receipt or installer source inside the exact-seven-file PREP."
+    ],
+    "failure": "Keep all own partial directories/files and the original failed result. No erase, rollback, overwrite, retry, stale-owner adoption or fabricated success. Root preserves the original tool response before interpreting it.",
+    "successAuthority": "Source installation/parse only. No component or native behavior, no graph or runtime resource acceptance."
+  },
+  "minimalEntryDesign": {
+    "status": "DESIGN_ONLY_NO_FROZEN_RUNNABLE_SOURCE",
+    "sourceOutsideExactSevenControlDirectory": true,
+    "rawInputs": "The independently qualified original installation stdout and exact seven final pins are frozen verbatim into the small entry. Preserve raw nanosecond JSON integers; never reserialize them through JavaScript Number.",
+    "isolation": "If the provider starts ordinary Python, re-exec that same PID once into its exact admitted interpreter with -I -B. No fork/Popen and no separate preparation process. Enter the hash-joined parent only from the isolated branch.",
+    "precheck": "NOFOLLOW/NOATIME open the exact PREP and all seven fixed files; compare actual owner and all eleven fields to actual installation, complete bytes/SHA/Git and exact membership. Require OUTPUT/BUILD absent. Close all entry FDs before handoff. No network/mount/cache/Go action.",
+    "argvShape": [
+      "<actual Python>",
+      "-I",
+      "-B",
+      "<source-only entry mechanism>"
+    ],
+    "targetArgv": [
+      "/var/lib/pinkha-w1-causal6-component-20261129-shm-preparation1/qualify_causal6.py",
+      "--source-bytes",
+      "<exact current parent bytes>",
+      "--source-sha256",
+      "<exact current parent SHA256>",
+      "--source-git-blob",
+      "<exact current parent Git blob>",
+      "--preparation-inode",
+      "<actual successful installer inode>"
+    ],
+    "entryEffect": "Set exact target argv/__file__, then one exec(compile(parentRaw,fixedParentPath,'exec')) in the same PID; no second attempt or fallback and no stdout preamble. The controller owns its unchanged f9 child and all runtime checks.",
+    "bounds": "A finite entry-only deadline is restored before target entry; the unchanged parent600s/540s command/60s test/30s final/660s absolute and700s outer remain the runtime policy.",
+    "runtimeResult": "Only the actual successful nontruncated original job together with the unique final qualified controller stdout and exact primary/terminal pins may qualify six events. Source installer, READY and provisional files alone cannot do so."
+  },
+  "precisePendingInputs": [
+    "Whole final E827 metadata controller/packet/plan and actual qualified original job plus complete stage/source/module-view/journal evidence.",
+    "Current complete dependency/test declaration/ignored analyzer inventory and exact source/model maps; no current counts are assumed.",
+    "Current successful source byte/metadata capture or explicitly qualified finite delta, exact output path/owner/primary/terminal/raw original tool and producer pin.",
+    "Final current parent/child/model/packet/closure/tool pins, full inverses and scoped peer addenda.",
+    "Actual exclusive runtime PREP owner and full seven-file installation rows; source-only declaration cannot supply the inode."
+  ],
+  "noActions": {
+    "host": 0,
+    "sourceInstallation": 0,
+    "parseOrImport": 0,
+    "compiler": 0,
+    "tests": 0,
+    "mount": 0,
+    "cacheMutation": 0,
+    "permissionOrGrant": false
+  },
+  "limits": "All earlier787 captures/failures/source controls/peers remain preserved. This design changes no frozen source and no existing runtime policy. No current827 execution or storage-fit claim."
+}

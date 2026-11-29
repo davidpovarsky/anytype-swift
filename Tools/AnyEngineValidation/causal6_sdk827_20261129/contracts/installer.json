@@ -1,0 +1,223 @@
+{
+  "schema": "pinkha-causal6-sdk827-seven-control-installer-contract-v1",
+  "status": "SOURCE_FROZEN_SOURCE_INSTALLATION_ONLY_NO_RUNTIME_GRANT",
+  "source": {
+    "gitBlob": "e98e36ec1327b08882a0c272639a0723a44e441c",
+    "bytes": 3159477,
+    "sha256": "0f9053129ce721b2ad289a3b079095dfc421df2a1857f9468726259e3fe78101"
+  },
+  "designBasis": {
+    "gitBlob": "47c99ef9437c153afa51831cf5042fbb453d177b",
+    "bytes": 30187,
+    "sha256": "3ef018ac0f7636e934f094fc28b84165c9f1ef2b995415c1f4c2ea184bc9a211"
+  },
+  "implementation": {
+    "newSource": true,
+    "wholePredecessorInverseClaim": false,
+    "sourceFunctions": 22,
+    "sourceLines": 402,
+    "embeddedPayloadPacket": {
+      "bytes": 3143177,
+      "sha256": "680da896b83b757a1123fe0e366f46f90ec71d59d154af0eb1f0cf17f71efa06"
+    },
+    "wholePayloadBytes": 2356270,
+    "files": [
+      {
+        "name": "qualify_causal6.py",
+        "gitBlob": "c327e46fbe28a5bf8b74606629c8f7c757db3124",
+        "bytes": 79761,
+        "sha256": "f9c88c4e4003671f12b9c3fb464387c6a284f8c6528e203255666e046ebba919",
+        "mode": 384
+      },
+      {
+        "name": "causal6_boundary.py",
+        "gitBlob": "a84ed4f7d28324f5a1cec02a7c99e8f929ab9b81",
+        "bytes": 46618,
+        "sha256": "7b36b193207bc16e235af26f3f11d1287b580a6341d23c38cdf033bd6f523351",
+        "mode": 384
+      },
+      {
+        "name": "owned_commands.py",
+        "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+        "bytes": 9527,
+        "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56",
+        "mode": 384
+      },
+      {
+        "name": "capture-packet.json",
+        "gitBlob": "861a113344144117efea6cd24f1227d73123a6b3",
+        "bytes": 807607,
+        "sha256": "50af6e250df0936ded4fad7d2e327136cde2daa4594a228ec792727c2ebd4d3a",
+        "mode": 384
+      },
+      {
+        "name": "source-closure.json",
+        "gitBlob": "1f1ee42e8c845c8e318b59c49817c013106c63d2",
+        "bytes": 557444,
+        "sha256": "f461fbd37b2c2a0d6d0027c73aa1c5a230e6635af8dd9e0f73ac8b7e987fc6dd",
+        "mode": 384
+      },
+      {
+        "name": "compiler-model.json",
+        "gitBlob": "5bdd04fb7bff81e337db95ee66bb4ae7d518b9d0",
+        "bytes": 852857,
+        "sha256": "6ad526a0176d15f045bd3e3c9679545b7fc36b9b20ada37d7f9d3f0d6de0775d",
+        "mode": 384
+      },
+      {
+        "name": "capture-original-tool.json",
+        "gitBlob": "142d3e8f99968dbc3386b228fb97f2de5c3ce09e",
+        "bytes": 2456,
+        "sha256": "72e07a80fb9216f5e9dda0ee3a4674fe529691cc176e08a06c5ef364a8e53acb",
+        "mode": 384
+      }
+    ],
+    "allSevenEmbeddedBase64DecodeWholeEqual": true,
+    "allSevenSHAAndGitWholeEqual": true,
+    "sourceWholeReadback": true,
+    "pythonSourceExecutionOrParseByN": false
+  },
+  "interface": {
+    "filename": "install_causal6_sdk827_controls.py",
+    "arguments": [
+      "--source-bytes",
+      "3159477",
+      "--source-sha256",
+      "0f9053129ce721b2ad289a3b079095dfc421df2a1857f9468726259e3fe78101",
+      "--source-git-blob",
+      "e98e36ec1327b08882a0c272639a0723a44e441c"
+    ],
+    "outerSeconds": 30,
+    "ownWholeSourceReadMaximumBytes": 6291456,
+    "pythonEntry": "Existing Python3 provider entry; no -I/-B or hermetic-startup claim. The later runtime entry separately establishes isolated -I/-B before the parent.",
+    "sourceTransport": "Source bytes are inside the submitted script, not script arguments. If transport rejects before send, Root may transfer these identical bytes in bounded provider-supported pieces and verify the same whole tuple before invocation. No source or gate change follows."
+  },
+  "fixedPaths": {
+    "preparation": "/var/lib/pinkha-w1-causal6-component-20261129-shm-preparation1",
+    "parent": "/var/lib",
+    "parentOwner": [
+      2049,
+      83657,
+      16877,
+      0,
+      0
+    ],
+    "rootOwner": [
+      2049,
+      2,
+      16877,
+      0,
+      0
+    ],
+    "varOwner": [
+      2049,
+      83656,
+      16877,
+      0,
+      0
+    ],
+    "tmpfsParent": "/dev/shm",
+    "tmpfsOwner": [
+      31,
+      1,
+      17407,
+      0,
+      0
+    ],
+    "absentRuntimeOutput": "/var/lib/pinkha-w1-causal6-component-20261129-shm-attempt1",
+    "absentRuntimeBuild": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt1",
+    "noOtherWrites": true
+  },
+  "admission": [
+    "Require existing root Linux/aarch64, exact mandatory self bytes/SHA/Git and basename; all ancestor opens use NOFOLLOW and all ordinary source reads use NOATIME.",
+    "Before any effect, verify every embedded body and total, compile only the three Python sources without import/execute/pyc and strictly parse four JSON data controls. Exact source/file/current-capture pins remain unchanged.",
+    "Require absent PREP/OUTPUT/BUILD and fixed physical ancestor/shm owner tuples; fresh ROOT initial/live and memory floors plus complete pending allocation reservation.",
+    "Create only new PREP exclusively, explicitly set root0:0/0700 on that new directory, then seven exclusive0600 root-owned ordinary files using dirfd, bounded writes and fsync.",
+    "Whole readback of every file checks exact bytes/SHA/Git and all eleven metadata fields; final second whole readback requires exact original metadata. Incremental directory enumeration refuses an eighth entry before append.",
+    "Close all descriptors, keep OUTPUT/BUILD absent, retain actual PREP inode/full11 and seven complete records in original stdout only after final allocation/floor/own-source metadata checks."
+  ],
+  "limits": {
+    "workSeconds": 18,
+    "terminalReserveSeconds": 2,
+    "absoluteInnerSeconds": 20,
+    "outerSeconds": 30,
+    "ASBytes": 268435456,
+    "CPUSoftSeconds": 15,
+    "CPUHardSeconds": 18,
+    "FDs": 64,
+    "coreBytes": 0,
+    "FSIZEBytes": 4194304,
+    "ownPrepAllocationCapBytes": 4194304,
+    "ROOTInitialBytes": 1107296256,
+    "ROOTLiveBytes": 1073741824,
+    "memoryInitialBytes": 2147483648,
+    "memoryLiveBytes": 1073741824,
+    "individualControlBytes": 2097152,
+    "sourceBytesMaximum": 6291456,
+    "stdoutBytes": 32768,
+    "filesReservationBytes": 2375680,
+    "directoryReserveBytes": 65536,
+    "parentReserveBytes": 65536,
+    "initialPendingReserveBytes": 2506752,
+    "initialROOTPredicate": "ROOTfree >= ROOT_INITIAL and ROOTfree >= ROOT_LIVE + remainingReservation. No Native/Swift/cache gate is modified.",
+    "sequentialROOTPredicate": "Live ROOT floor + remaining file reservation + parent allowance before each effect; actual own allocation is independently charged and capped."
+  },
+  "outputs": {
+    "schema": "pinkha-causal6-sdk827-seven-control-installation-v1",
+    "success": "PASS_EXCLUSIVE_SEVEN_CONTROLS_SYNTAX_ONLY",
+    "failure": "All created files/directories remain; original failed tool response and bounded failure stdout preserve names/phase/complete file records. No overwrite, erase, rollback or automatic retry.",
+    "successFields": [
+      "preparation",
+      "preparationOwner",
+      "preparationIdentity",
+      "names",
+      "files",
+      "source",
+      "created",
+      "payloadBytes",
+      "compileOnlyPythonCount",
+      "parsedJSONCount",
+      "childrenStarted",
+      "compilerInvocations",
+      "testEvents",
+      "outputAndBuildRemainAbsent",
+      "allWholeBytesAndFull11Exact",
+      "allFDsClosed",
+      "ownedAllocationBytes",
+      "initialResources",
+      "finalResources",
+      "runtimeGrant",
+      "seconds"
+    ],
+    "preciseMetadata": "All eleven integers are serialized directly by Python. Future entry embeds the exact raw original stdout, or exact decimal strings derived without floating-point parsing."
+  },
+  "currentSourcePrerequisites": {
+    "parent": {
+      "gitBlob": "c327e46fbe28a5bf8b74606629c8f7c757db3124",
+      "bytes": 79761,
+      "sha256": "f9c88c4e4003671f12b9c3fb464387c6a284f8c6528e203255666e046ebba919"
+    },
+    "parentPeer": {
+      "gitBlob": "927b779916a22eb4eda0624cafb111ee7e795b5f",
+      "bytes": 5966,
+      "sha256": "abb91fbb47b36c4eebb7e4ce85414b98934a450e7cc636df973f80ecee2a8970"
+    },
+    "actualCaptureRootQualification": {
+      "gitBlob": "826107dfad88876b4787105c70adc599b08f1075",
+      "bytes": 10365,
+      "sha256": "82109d494fab78830fc0d2fdcf39680b13ea7c8e840d58cf7262b76651b38adf"
+    }
+  },
+  "authority": {
+    "installationOnly": true,
+    "compileOnlyPythonCount": 3,
+    "parsedJSONCount": 4,
+    "GoCompilers": 0,
+    "children": 0,
+    "selectedTestEvents": 0,
+    "selectedSixStatus": "NOT_RUN",
+    "fitClaim": false,
+    "dispatchOwner": "Root",
+    "runtimeStillRequires": "Actual original successful installation, exact actual PREP full11 and all seven files, separately frozen same-PID runtime entry, current full source metadata, and fresh unchanged runtime resources."
+  }
+}

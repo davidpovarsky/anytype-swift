@@ -1,0 +1,534 @@
+{
+  "schema": "pinkha-causal6-child-source-derivation-v1",
+  "status": "SOURCE_ONLY_PENDING_INDEPENDENT_PEER_NO_EXECUTION",
+  "donors": {
+    "loopback": {
+      "gitBlob": "e53c119f0438c5d39cddd3fbf5fdf93b25b1050f",
+      "bytes": 34205,
+      "sha256": "7a856daff7923e7f1b2e39610620b1a6f1e2d7c44e95c6df83ec82fdbbebabd1"
+    },
+    "readonlyMount": {
+      "gitBlob": "462251127f628bea096ba803fce9c3694f90aa2f",
+      "bytes": 54188,
+      "sha256": "fdf32709c55237bcd8da5475ad1c8f97ad88514d579613052605bf1c4bd1dddf"
+    }
+  },
+  "draft": {
+    "gitBlob": "3e760ab81d2b718bcec75ba85eba63f17496ec36",
+    "bytes": 41755,
+    "sha256": "ca7c37878fcdc0734a1d2d609cf3b17fa686ccdfb7c80262593c60062c7bcc81"
+  },
+  "current": {
+    "gitBlob": "49028451e1c8f40417e4262d8376d91a8854a9ea",
+    "bytes": 45073,
+    "sha256": "fa2ff322b1a5280e6511f395aea4d246df85a267a99088c542b54af99a8d69ff"
+  },
+  "exactCopiedDeclarations": [
+    {
+      "name": "require",
+      "bytes": 84,
+      "sha256": "2429c987aa496b6407da2d32d33685b1ebf5dc8b61b5bf95d1f68e0457a22745"
+    },
+    {
+      "name": "check_time",
+      "bytes": 131,
+      "sha256": "6f0baad5158713205186f101c87707600108510a1ad76609b1cfec1b091df0bb"
+    },
+    {
+      "name": "interrupted",
+      "bytes": 110,
+      "sha256": "2e038e43c3f346f548c1460727e5bee8309863255722f5cdf1a01a814a11920a"
+    },
+    {
+      "name": "acquired_fd",
+      "bytes": 277,
+      "sha256": "c89fb4c01fd47ddc411b21d9d6f35d7ab6a0454cfaeb1d5b3c10779dc3f007fd"
+    },
+    {
+      "name": "close_fd",
+      "bytes": 119,
+      "sha256": "0f591ac03c82efc4e12bdc36ebcdbdc7e9d141e8f8bb1a7bc5059bb5cd06df75"
+    },
+    {
+      "name": "owned_socket",
+      "bytes": 357,
+      "sha256": "a163572277e4f277f55374368e63e9ce82918a99d52c6bbaa5da3a088973fff8"
+    },
+    {
+      "name": "close_sockets",
+      "bytes": 284,
+      "sha256": "269d3cdade21b8bf06376eefd28df17357f114f2b523f9c7dc3ad9f591ee1f30"
+    },
+    {
+      "name": "close_fds",
+      "bytes": 313,
+      "sha256": "ce79b370e5da00eb8c68f78551a07f3c030e70418cd7bbe637153a8be591b97d"
+    },
+    {
+      "name": "bounded_names",
+      "bytes": 279,
+      "sha256": "fb561a3fb2ad3ce1e372e95638d82dd75c11bccf5a029c29ccd1be5a00b9ec69"
+    },
+    {
+      "name": "self_fds",
+      "bytes": 380,
+      "sha256": "bf6f1de7bd6ae3c7f2ada4bd5bb7b38aa95ad23bc8a2b957aa2a1f3e34c41b08"
+    },
+    {
+      "name": "no_inherited_descriptors",
+      "bytes": 1376,
+      "sha256": "5e5ce123593a44139b5b7806aff251a6720cad3e4f3865c1f5960c9a99aafb4c"
+    },
+    {
+      "name": "physical_open",
+      "bytes": 874,
+      "sha256": "ea9c6c51b91e1dc84da1a2d00eeb94a9be7a1bd8dba9d2c0de43a5d18c731453"
+    },
+    {
+      "name": "directory_identity",
+      "bytes": 253,
+      "sha256": "c52d840ddb6dc7b5134043187de97597df165bb960febf274a6bce9666446a37"
+    },
+    {
+      "name": "proc_read",
+      "bytes": 492,
+      "sha256": "b4a065b0a611330b39d1e3b6397f25f784e10303137333e76e3300147223980e"
+    },
+    {
+      "name": "status_fields",
+      "bytes": 313,
+      "sha256": "c6f2384a5d5a042582e76191ac411133ec3709f94ba62b2986408279078041f1"
+    },
+    {
+      "name": "CapHeader",
+      "bytes": 105,
+      "sha256": "bf9bc3425597d3ceb7c89c68f6a8496f364464425d6af17d41ccd6e68258a86f"
+    },
+    {
+      "name": "CapData",
+      "bytes": 164,
+      "sha256": "81d603c1ddde6968311e73db3d99d79d39c074bb989c1bc2e484fbff3d3c4a81"
+    },
+    {
+      "name": "Comparison",
+      "bytes": 175,
+      "sha256": "447a93111f74e9caf7516607bb5b1d9fb7c450bb567d7a5f6ba33591f4276d53"
+    },
+    {
+      "name": "SeccompVersion",
+      "bytes": 135,
+      "sha256": "f25989d7f1c7a519c13a74269a7ccc42a4a465bf5495129053cd560a9e433b2f"
+    },
+    {
+      "name": "checked_zero",
+      "bytes": 98,
+      "sha256": "7d7af53d8be15d1b085e5e5e974cfa7bd479ac40b20a52c77607b3f36635c5e7"
+    },
+    {
+      "name": "libc_interface",
+      "bytes": 722,
+      "sha256": "93e60f585397c5bcd366f9560e61180be2f3d6709084c771ed2f81510c1ef908"
+    },
+    {
+      "name": "restrict_capabilities",
+      "bytes": 1484,
+      "sha256": "3c39c543a3422e4ee7ea7a8e41a975ce07297ad7229734f3ca39bcf899ed0afc"
+    },
+    {
+      "name": "expect_errno",
+      "bytes": 389,
+      "sha256": "8337c34dc61d508e0d950666c97379ce5fbaea1d37944fb0b5229c5bc247d313"
+    },
+    {
+      "name": "native_errno",
+      "bytes": 323,
+      "sha256": "0eea502c743a978595727aa8d003a39b70b93ea70bffc65311cd3cc023b457f0"
+    }
+  ],
+  "fiftyRulePolicy": {
+    "rules": [
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "setns"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "unshare"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "mount"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "umount2"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "move_mount"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "open_tree"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "fsopen"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "fsconfig"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "fsmount"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "fspick"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "mount_setattr"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "ptrace"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "process_vm_readv"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "process_vm_writev"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "pidfd_getfd"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "open_by_handle_at"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "bpf"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "io_uring_setup"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "io_uring_enter"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "io_uring_register"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "capset"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "setsid"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "setpgid"
+      },
+      {
+        "comparisons": [],
+        "errno": 38,
+        "syscall": "clone3"
+      },
+      {
+        "comparisons": [
+          [
+            0,
+            7,
+            128,
+            128
+          ]
+        ],
+        "errno": 1,
+        "syscall": "clone"
+      },
+      {
+        "comparisons": [
+          [
+            0,
+            7,
+            131072,
+            131072
+          ]
+        ],
+        "errno": 1,
+        "syscall": "clone"
+      },
+      {
+        "comparisons": [
+          [
+            0,
+            7,
+            33554432,
+            33554432
+          ]
+        ],
+        "errno": 1,
+        "syscall": "clone"
+      },
+      {
+        "comparisons": [
+          [
+            0,
+            7,
+            67108864,
+            67108864
+          ]
+        ],
+        "errno": 1,
+        "syscall": "clone"
+      },
+      {
+        "comparisons": [
+          [
+            0,
+            7,
+            134217728,
+            134217728
+          ]
+        ],
+        "errno": 1,
+        "syscall": "clone"
+      },
+      {
+        "comparisons": [
+          [
+            0,
+            7,
+            268435456,
+            268435456
+          ]
+        ],
+        "errno": 1,
+        "syscall": "clone"
+      },
+      {
+        "comparisons": [
+          [
+            0,
+            7,
+            536870912,
+            536870912
+          ]
+        ],
+        "errno": 1,
+        "syscall": "clone"
+      },
+      {
+        "comparisons": [
+          [
+            0,
+            7,
+            1073741824,
+            1073741824
+          ]
+        ],
+        "errno": 1,
+        "syscall": "clone"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "socket"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "socketpair"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "connect"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "bind"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "listen"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "accept"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "accept4"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "sendto"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "sendmsg"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "sendmmsg"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "recvfrom"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "recvmsg"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "recvmmsg"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "shutdown"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "getsockname"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "getpeername"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "setsockopt"
+      },
+      {
+        "comparisons": [],
+        "errno": 1,
+        "syscall": "getsockopt"
+      }
+    ],
+    "sha256": "252544bde5cb70f0d11ae322100896c84a112bced086c627c4851cabe65b048c",
+    "count": 50
+  },
+  "nineLiteralCorrections": {
+    "basis": {
+      "gitBlob": "3e760ab81d2b718bcec75ba85eba63f17496ec36",
+      "bytes": 41755,
+      "sha256": "ca7c37878fcdc0734a1d2d609cf3b17fa686ccdfb7c80262593c60062c7bcc81"
+    },
+    "successor": {
+      "gitBlob": "49028451e1c8f40417e4262d8376d91a8854a9ea",
+      "bytes": 45073,
+      "sha256": "fa2ff322b1a5280e6511f395aea4d246df85a267a99088c542b54af99a8d69ff"
+    },
+    "edits": [
+      {
+        "label": "closed pins",
+        "before": "def without_atime(meta):\n",
+        "after": "def exact_pin(value, metadata=False):\n    wanted = {'path','bytes','sha256'} | ({'metadata'} if metadata else set())\n    require(type(value) is dict and set(value) == wanted and\n            type(value['path']) is str and Path(value['path']).is_absolute() and\n            type(value['bytes']) is int and value['bytes'] > 0 and\n            type(value['sha256']) is str and re.fullmatch('[0-9a-f]{64}',value['sha256']),\n            'closed complete artifact pin')\n    if metadata:\n        without_atime(value['metadata'])\n    return value\n\n\ndef without_atime(meta):\n"
+      },
+      {
+        "label": "new fixed mount evidence",
+        "before": "'library','capturePrimary','captureTerminal','captureOriginalTool'}",
+        "after": "'library','capturePrimary','captureTerminal','captureOriginalTool',\n                         'tmpfsParent','parentMountinfoSHA256'}"
+      },
+      {
+        "label": "validate nested pins",
+        "before": "        own_pin = request['wrapperSource']\n",
+        "after": "        own_pin = exact_pin(request['wrapperSource'])\n        for name in ('driver','python','library'):\n            exact_pin(request[name], True)\n        for name in ('capturePrimary','captureTerminal','captureOriginalTool'):\n            exact_pin(request[name])\n"
+      },
+      {
+        "label": "driver metadata",
+        "before": "        driver_fd, driver = hash_elf(GO, GO_BYTES, GO_SHA256, 67108864)\n",
+        "after": "        driver_fd, driver = hash_elf(GO, GO_BYTES, GO_SHA256, 67108864)\n        require(driver['metadata'] == request['driver']['metadata'],\n                'same captured full eleven-field Go driver')\n"
+      },
+      {
+        "label": "library parent metadata",
+        "before": "        library_fd, library = hash_elf(LIBRARY, library_pin['bytes'], LIBRARY_SHA256, 8388608)\n",
+        "after": "        library_fd, library = hash_elf(LIBRARY, library_pin['bytes'], LIBRARY_SHA256, 8388608)\n        require(without_atime(library['metadata']) == without_atime(library_pin['metadata']),\n                'same policy library all non-atime fields before normal loading')\n"
+      },
+      {
+        "label": "closed directory scope",
+        "before": "        for path, wanted in request['ownedDirectories'].items():\n",
+        "after": "        required_directories = {str(OUTPUT),str(BUILD),str(BUILD/'cache'),str(BUILD/'work'),\n                                str(BUILD/'home'),str(BUILD/'home'/'cache'),\n                                str(BUILD/'home'/'config'),str(BUILD/'gopath')}\n        require(set(request['ownedDirectories']) == required_directories,\n                'exact freshly owned eight-directory request')\n        for meta in request['sourceRoots'].values():\n            without_atime(meta)\n        for path, wanted in request['ownedDirectories'].items():\n"
+      },
+      {
+        "label": "shm admission",
+        "before": "        before_mounts = mountinfo()\n",
+        "after": "        before_mounts = mountinfo()\n        require(hashlib.sha256(('\\n'.join(row['raw'] for row in before_mounts)+'\\n').encode()).hexdigest()\n                == request['parentMountinfoSHA256'], 'same parent mount table before isolation')\n        shm = request['tmpfsParent']\n        require(type(shm) is dict and set(shm) == {'path','owner','mount'} and\n                shm['path'] == '/dev/shm' and shm['owner'] == [31,1,17407,0,0] and\n                containing_mount(before_mounts,str(BUILD)) == shm['mount'] and\n                shm['mount']['mountPoint'] == '/dev/shm' and\n                shm['mount']['fileSystemType'] == 'tmpfs' and\n                'rw' in shm['mount']['options'] and 'noexec' not in shm['mount']['options'],\n                'exact current executable shared tmpfs identity before private bind')\n        shmfd = physical_open('/dev/shm',os.O_PATH | os.O_DIRECTORY)\n        require(full_identity(os.fstat(shmfd))[:5] == shm['owner'], 'same observed tmpfs parent')\n        close_fd(shmfd)\n        require(not any(row['mountPoint'] == str(BUILD) or below(row['mountPoint'],str(BUILD))\n                        for row in before_mounts), 'fresh build has no prior or nested mount')\n"
+      },
+      {
+        "label": "build physical join",
+        "before": "                'noexec' not in build_rows[0]['options'] and private_mount(build_rows[0]),\n                'executable private tmpfs, no global remount')\n",
+        "after": "                'noexec' not in build_rows[0]['options'] and private_mount(build_rows[0]) and\n                build_rows[0]['majorMinor'] == shm['mount']['majorMinor'] and\n                build_rows[0]['root'] == expected_bind_root(str(BUILD),shm['mount']),\n                'executable private tmpfs, exact same underlying root, no global remount')\n        buildfd = physical_open(BUILD,os.O_RDONLY | os.O_DIRECTORY | os.O_NOATIME)\n        require(directory_identity(buildfd) == request['ownedDirectories'][str(BUILD)],\n                'private build bind keeps exact fresh physical owner')\n        close_fd(buildfd)\n"
+      },
+      {
+        "label": "ready mount join",
+        "before": "            'standardDescriptors':inherited,'sourceMounts':mounts,'buildMount':build_rows[0],\n",
+        "after": "            'standardDescriptors':inherited,'sourceMounts':mounts,'buildMount':build_rows[0],\n            'tmpfsParent':shm,'parentMountinfoSHA256':request['parentMountinfoSHA256'],\n"
+      }
+    ],
+    "forwardAndInverseExact": true
+  },
+  "parentContract": {
+    "hardAS": 4294967296,
+    "softAS": 268435456,
+    "hardFD": 256,
+    "softFD": 64,
+    "hardFileBytes": 134217728,
+    "reason": "Child drops all capabilities before raising its soft limits; f9 inherits already sufficient hard limits. Parent's own soft AS/FD remains constrained."
+  },
+  "knownScope": "Fresh child-only net+mount namespace, four canonical readonly input roots, fresh tmpfs build bind, every socket denied, no inherited network/namespace descriptor, one same-PID verified Go fd exec. No tool/native/runtime/source-install grant.",
+  "limitations": [
+    "No inherited runtime qualification from C16 loopback or Native10 source mounts.",
+    "Root owns resource/parent/f9/final evidence; changing parent is not reviewed by this record.",
+    "Compiler-source/default-vet runtime audit is separate; no full Go/analyzer I/O hermetic claim."
+  ]
+}

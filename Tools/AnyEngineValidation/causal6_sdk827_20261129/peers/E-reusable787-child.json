@@ -1,0 +1,182 @@
+{
+  "correctiveThreeEditDerivation": {
+    "bytes": 3586,
+    "gitBlob": "2b76a54d61f6b01e1c0af2c44df4824940154ee4",
+    "sha256": "f067755edc279ac5584c9990df01b0963a43aa741376764830051f59bf8f9510"
+  },
+  "current": {
+    "bytes": 46624,
+    "gitBlob": "3e688f8e43fa9830e61ae3b13376940704298a39",
+    "sha256": "224f5001d5acf3315e9beb4f70c3037a4b5ccf96fe1ad8411de271dd02f17a67"
+  },
+  "definingDonors": {
+    "loopback": {
+      "bytes": 34205,
+      "gitBlob": "e53c119f0438c5d39cddd3fbf5fdf93b25b1050f",
+      "sha256": "7a856daff7923e7f1b2e39610620b1a6f1e2d7c44e95c6df83ec82fdbbebabd1"
+    },
+    "readonlyMount": {
+      "bytes": 54188,
+      "gitBlob": "462251127f628bea096ba803fce9c3694f90aa2f",
+      "sha256": "fdf32709c55237bcd8da5475ad1c8f97ad88514d579613052605bf1c4bd1dddf"
+    }
+  },
+  "limits": [
+    "Source clearance applies only to exact corrected child3e688f8e and the stated child boundary.",
+    "The parent must independently bind its source/request/control/current-input hashes and verify all original compiler/test/log/group/final resource evidence; READY alone is insufficient.",
+    "Read-only mounts cover four declared canonical roots. This is not a claim of complete filesystem or analyzer I/O hermeticity.",
+    "No installation, parser, compiler, namespace/mount operation, syscall negative control or test was performed by this peer.",
+    "Current source-composition applicability is separate: the proposed original causal6 SDK787 package has new production additions in SDK827 and cannot be relabeled as current827 coverage."
+  ],
+  "method": {
+    "completeSourceRead": true,
+    "copiedDeclarationCount": 24,
+    "copiedDeclarationScope": "All 24 declared donor bodies independently compared byte-for-byte and by the declared whole-body hash; this is derivation evidence, not inherited runtime acceptance.",
+    "nineEditForwardInverse": {
+      "checks": [
+        {
+          "forwardOccurrences": 1,
+          "label": "closed pins"
+        },
+        {
+          "forwardOccurrences": 1,
+          "label": "new fixed mount evidence"
+        },
+        {
+          "forwardOccurrences": 1,
+          "label": "validate nested pins"
+        },
+        {
+          "forwardOccurrences": 1,
+          "label": "driver metadata"
+        },
+        {
+          "forwardOccurrences": 1,
+          "label": "library parent metadata"
+        },
+        {
+          "forwardOccurrences": 1,
+          "label": "closed directory scope"
+        },
+        {
+          "forwardOccurrences": 1,
+          "label": "shm admission"
+        },
+        {
+          "forwardOccurrences": 1,
+          "label": "build physical join"
+        },
+        {
+          "forwardOccurrences": 1,
+          "label": "ready mount join"
+        }
+      ],
+      "finalInverseGit": "3e760ab81d2b718bcec75ba85eba63f17496ec36",
+      "forwardExact": true,
+      "inverseExact": true
+    },
+    "noHostOrKernelExperiment": true,
+    "noPythonASTOrSourceExecution": true,
+    "threeEditForwardInverse": {
+      "edits": [
+        {
+          "forwardOccurrences": 1,
+          "label": "new mounted-path descriptor"
+        },
+        {
+          "forwardOccurrences": 1,
+          "label": "new readonly/CWD observations"
+        },
+        {
+          "forwardOccurrences": 1,
+          "label": "readonly Go fd handoff"
+        }
+      ],
+      "forwardExact": true,
+      "inverseExact": true,
+      "inverseGit": "49028451e1c8f40417e4262d8376d91a8854a9ea"
+    },
+    "wholeCurrentAndPredecessorPins": "UTF-8 byte count, SHA256 and Git blob SHA independently joined to complete fetched bodies."
+  },
+  "originalNineEditDerivation": {
+    "bytes": 17054,
+    "gitBlob": "b759f7963b6dac10633b17faaddbd582391c5dc7",
+    "sha256": "befb2b66a11017f6da060d2e51e0d512adeef07ec51194e03335eeb158663244"
+  },
+  "originalQuestionedSource": {
+    "bytes": 45073,
+    "gitBlob": "49028451e1c8f40417e4262d8376d91a8854a9ea",
+    "sha256": "fa2ff322b1a5280e6511f395aea4d246df85a267a99088c542b54af99a8d69ff"
+  },
+  "parentAssumptions": {
+    "hardAS": 4294967296,
+    "hardFD": 256,
+    "hardFileBytes": 134217728,
+    "reason": "Child drops all capabilities before raising its soft limits; f9 inherits already sufficient hard limits. Parent's own soft AS/FD remains constrained.",
+    "softAS": 268435456,
+    "softFD": 64
+  },
+  "preservedEarlierDraft": {
+    "bytes": 41755,
+    "gitBlob": "3e760ab81d2b718bcec75ba85eba63f17496ec36",
+    "sha256": "ca7c37878fcdc0734a1d2d609cf3b17fa686ccdfb7c80262593c60062c7bcc81"
+  },
+  "preservedFindings": [
+    {
+      "before": "source_mounts opened each root FD before self-bind/remount and then used fstatvfs on that FD to assert readonly. Existing descriptors retain the earlier mount reference, so the observation did not describe the new bind and could reject correct setup.",
+      "closedInSource": true,
+      "correction": "After the remount, physical_open reacquires the exact path, joins its full eleven metadata fields and checks ST_RDONLY on the newly mounted descriptor. The old root descriptor still provides the original identity check and is then closed.",
+      "id": "prebind-directory-descriptor"
+    },
+    {
+      "before": "The SOURCE working directory came from f9 before the bind and was not re-entered. Relative Go path access could therefore retain the original mount reference despite readonly absolute-path mountinfo.",
+      "closedInSource": true,
+      "correction": "For the SDK role, fchdir enters the newly mounted root. A fresh '.' descriptor must match the full root identity, canonical getcwd and ST_RDONLY. It is closed before Go.",
+      "id": "prebind-working-directory"
+    },
+    {
+      "before": "The Go driver was whole-hashed before mounting GOROOT and the final fd exec would retain that older mount reference.",
+      "closedInSource": true,
+      "correction": "After all source mounts, reacquire GO through the final readonly path, require the exact previously verified full driver identity and ST_RDONLY, close the old descriptor, and use the new CLOEXEC descriptor for final exec.",
+      "id": "verified-driver-mounted-handoff"
+    }
+  ],
+  "reviewedFlow": [
+    {
+      "boundary": "Fixed invocation and f9 identity",
+      "evidence": "The exact aarch64 Linux isolated Python invocation binds fixed SELF/REQUEST, one count/hash, source CWD, root UID and PID=PGID=SID. Request is bounded, rejects duplicate/nonfinite JSON and has an exact closed key set. Logical argv and required environment retain the six selected methods and original Go flags."
+    },
+    {
+      "boundary": "No inherited network or namespace descriptors",
+      "evidence": "The bounded self-FD inventory closes all descriptors above 2 and validates /dev/null stdin plus the same exact owned regular original.log for stdout/stderr. Namespace query descriptors are acquired and closed locally; no namespace handle survives to Go."
+    },
+    {
+      "boundary": "Live parent and source binding",
+      "evidence": "Before isolation the request joins current parent PID/startTicks, inherited namespace identities, exact driver/Python/library identities, four source roots, eight owned directories and the parent's whole mountinfo hash. Artifact pins are closed; input ancestry opens use NOFOLLOW and payload reads use NOATIME."
+    },
+    {
+      "boundary": "Private namespace and mounts",
+      "evidence": "Only net and mnt identities may change after unshare. Root propagation becomes recursively private. Four canonical roots are self-bound readonly, nosuid,nodev,noatime with role-specific execution; nested source mounts refuse. Mounted-path fstatvfs, identity, mount root/majorMinor/filesystem/options all agree. Fresh BUILD has no existing/nested mount and is rebound to the same parent-admitted executable tmpfs root."
+    },
+    {
+      "boundary": "Mounted CWD and driver",
+      "evidence": "The exact three-edit successor closes both pre-bind observation gaps and explicitly transfers the final Go fd to the readonly GOROOT mount. All argv, environment, limits and selection literals remain unchanged."
+    },
+    {
+      "boundary": "Network policy handoff",
+      "evidence": "Fresh namespace must have only down lo, no usable IPv4/IPv6 route/address. The unchanged cap/filter path is single-threaded, drops capabilities and new privileges and installs the fixed inherited deny policy. Fifteen negative controls and final topology/status joins precede READY. This source review does not independently assert runtime syscall outcomes."
+    },
+    {
+      "boundary": "Bounded durable READY",
+      "evidence": "READY is at most 64KiB, written once with O_EXCL into the exact parent-owned directory. Live ROOT floors include receipt reserve before write; full write, file fsync, directory fsync, NOATIME exact byte/hash/identity readback and a post-write floor check precede return. The ten-second setup alarm remains active through persistence and final checks. READY explicitly says before Go exec and is not test acceptance."
+    },
+    {
+      "boundary": "Same-PID final handoff",
+      "evidence": "Before exec all tracked descriptors except the verified Go CLOEXEC fd are closed. A fresh self-FD enumeration requires only0/1/2/driver; driver identity, PID/startTicks/group/session, namespace identities and restricted status must still match. One os.execve(fd,[GO,*TAIL],environment) follows the final deadline check; no retry or child-process launcher exists. A failed setup/exec yields exit78 and cannot turn an existing READY into completed acceptance."
+    }
+  ],
+  "reviewer": "E /root/cutover",
+  "schema": "pinkha-causal6-child-mounted-boundary-source-peer-v1",
+  "scope": "Independent child namespace, readonly source mounts, mounted CWD and driver descriptor, bounded READY persistence, final descriptor closure and one same-PID verified Go exec. Root owns parent lifecycle, f9, resource admission and eventual runtime qualification; C's cap/FD/50-rule review remains separately attributed.",
+  "status": "CLEAR_SCOPED_SOURCE_ONLY_NOT_PARSED_COMPILED_OR_EXECUTED"
+}

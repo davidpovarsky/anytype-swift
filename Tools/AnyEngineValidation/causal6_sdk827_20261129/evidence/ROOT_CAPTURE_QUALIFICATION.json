@@ -1,0 +1,339 @@
+{
+  "schema": "pinkha-causal6-sdk827-delta-capture-root-qualification-v1",
+  "status": "QUALIFIED_ORIGINAL_SUCCESSFUL_CAPTURE_AND_COMPLETE_ORIGINAL_ARTIFACTS",
+  "source": {
+    "gitBlob": "bca2fbf50baefb2091e0979b1716b152dbe32271",
+    "bytes": 1123377,
+    "sha256": "5b5efdee4c08f9d6d4aa9cac20e548f89895c57ba3dac2d037c589baed42414e"
+  },
+  "packet": {
+    "gitBlob": "861a113344144117efea6cd24f1227d73123a6b3",
+    "bytes": 807607,
+    "sha256": "50af6e250df0936ded4fad7d2e327136cde2daa4594a228ec792727c2ebd4d3a"
+  },
+  "sourcePeer": {
+    "gitBlob": "2033b66efb851b530b925e0cb5e749b88bf068cd",
+    "bytes": 11112,
+    "sha256": "c0d829cafe695047e9cc3a6db5f11a1b925b0141dfa3557b6841e7be7ce2e602"
+  },
+  "sourceContract": {
+    "gitBlob": "b3488bb46538605339a00e511a586578810d068b",
+    "bytes": 15871,
+    "sha256": "fcb3597d524ffebb82b3f12d6cce878351a0ec008df30216b55bb92653a81957"
+  },
+  "originalTool": {
+    "gitBlob": "142d3e8f99968dbc3386b228fb97f2de5c3ce09e",
+    "bytes": 2456,
+    "sha256": "72e07a80fb9216f5e9dda0ee3a4674fe529691cc176e08a06c5ef364a8e53acb"
+  },
+  "originalStdout": {
+    "gitBlob": "84f7000d4cf98390fa8240b7be4c81f43ae97a28",
+    "bytes": 1793,
+    "sha256": "cc9ea51fa703203054b19fdced8ba3fbaabc85a00a87d0293691c67c6df01cab"
+  },
+  "actual": {
+    "durationSeconds": 2.31,
+    "returncode": 0,
+    "originalProviderCommand": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_990ea5af09494030869c4bcd844c8e41/capture_causal6_sdk827_delta.py",
+      "--source-bytes",
+      "1123377",
+      "--source-sha256",
+      "5b5efdee4c08f9d6d4aa9cac20e548f89895c57ba3dac2d037c589baed42414e",
+      "--source-git-blob",
+      "bca2fbf50baefb2091e0979b1716b152dbe32271"
+    ],
+    "isolatedPythonFlagClaim": false,
+    "primary": {
+      "gitBlob": "ef39327a781edde80eaef52a87cad83d35c053fc",
+      "bytes": 1434344,
+      "sha256": "161a2e8a0647633d214dc8f8800b0c23aea1a74aabece62fa0ec53edec011bc1",
+      "path": "/var/lib/pinkha-w1-causal6-component-20261129-inputs827-1/source-inputs.json",
+      "identity11": [
+        "2049",
+        "2900619",
+        "33152",
+        "0",
+        "0",
+        "1",
+        "1434344",
+        "2808",
+        "1795940107223375985",
+        "1795940107224375991",
+        "1795940107224375991"
+      ]
+    },
+    "terminal": {
+      "gitBlob": "12492c0cb6e8753cdb9097bd2e5b1ab7d6d37d84",
+      "bytes": 1957,
+      "sha256": "0a960587adf1327342de6b732fec41c7363204031cd70030228e6de61ea0ee7a",
+      "path": "/var/lib/pinkha-w1-causal6-component-20261129-inputs827-1/terminal-candidate.json",
+      "identity11": [
+        "2049",
+        "2900620",
+        "33152",
+        "0",
+        "0",
+        "1",
+        "1957",
+        "8",
+        "1795940107573377992",
+        "1795940107573377992",
+        "1795940107573377992"
+      ]
+    },
+    "outputRoot": "/var/lib/pinkha-w1-causal6-component-20261129-inputs827-1",
+    "rootOwner": [
+      "2049",
+      "2900618",
+      "16832",
+      "0",
+      "0"
+    ],
+    "rootBirthIdentity11": [
+      "2049",
+      "2900618",
+      "16832",
+      "0",
+      "0",
+      "2",
+      "4096",
+      "8",
+      "1795940107195375825",
+      "1795940107195375825",
+      "1795940107195375825"
+    ],
+    "ownedAllocationBytes": 1445888
+  },
+  "counts": {
+    "known": 2132,
+    "observed": 2141,
+    "direct": 1330,
+    "sourceComposition": 827,
+    "SDKBytes": 7738111,
+    "sourceFiles": 2114,
+    "tools": 5,
+    "moduleMetadata": 12,
+    "fresh": 829,
+    "reused": 1312,
+    "changedMetadataRehashed": 2,
+    "freshPayloadBytes": 7741799,
+    "retainedBytePinBytes": 77050084,
+    "aggregateBytes": 84791883,
+    "controlBytes": 1606245
+  },
+  "refreshes": [
+    {
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/crypto/internal/fips140/pbkdf2/cast.go",
+      "bytes": 1158,
+      "sha256": "7f28efcbeee2e45efb47a875fb7318f52f52120cee9bc552e5c16e87c5cf47e4",
+      "changedMetadataFields": [
+        "atime_ns"
+      ],
+      "previousIdentity11": [
+        "2064",
+        "4724683",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "1158",
+        "8",
+        "1795838888864429346",
+        "1793651780000000000",
+        "1795390906599662658"
+      ],
+      "currentIdentity11": [
+        "2064",
+        "4724683",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "1158",
+        "8",
+        "1795936965546141131",
+        "1793651780000000000",
+        "1795390906599662658"
+      ]
+    },
+    {
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/crypto/internal/fips140/pbkdf2/pbkdf2.go",
+      "bytes": 2530,
+      "sha256": "82d5954db8c876075b57638a8fa2eec19c796a44a374e5b70117f23f26be5f93",
+      "changedMetadataFields": [
+        "atime_ns"
+      ],
+      "previousIdentity11": [
+        "2064",
+        "4724684",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "2530",
+        "8",
+        "1795838888865429352",
+        "1793651780000000000",
+        "1795390906599848419"
+      ],
+      "currentIdentity11": [
+        "2064",
+        "4724684",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "2530",
+        "8",
+        "1795936965547141137",
+        "1793651780000000000",
+        "1795390906599848419"
+      ]
+    }
+  ],
+  "joins": {
+    "allKnownPacketInputPinsExact": true,
+    "allOptionalAndHeaderInputsAgainstOriginalWholeByteEvidence": true,
+    "allReusedFull11AndBytesAgainstOriginalPrimary": true,
+    "all827SDKFreshHashesAgainstActualSourceAudit": true,
+    "historical10PreservedAndNineNonAtimeExact": true,
+    "currentFull11IncludingAtime": true,
+    "allOriginalPrimaryTerminalAndFinalStdoutCounts": true,
+    "allThreeProvenanceControlsWholePins": true,
+    "originalProvisionalLabelsPreserved": true,
+    "exactPrior60Sources67Visited66OrderedEdges": true,
+    "oldAcceptedTestsNotReplayed": true,
+    "originalParserPreservedNanosecondIntegers": true
+  },
+  "transport": {
+    "readerDerivation": {
+      "gitBlob": "f068937399390db49a1ecb81800fece99c709362",
+      "bytes": 17801,
+      "sha256": "39afb98e8ea78c51f7f887478f5532ce9fc013d5ed4b13e9ca3facf740e20bd1"
+    },
+    "primaryReader": {
+      "gitBlob": "5675640c9765544db9e14fcab301b079084423a4",
+      "bytes": 14589,
+      "sha256": "7965aef390bb0ea6947e245488a5934df99ddd90b38c0eb5ed934fdb8a07ebdf"
+    },
+    "terminalReader": {
+      "gitBlob": "2be07caccde6c0e762a0a08762b4a81e8dcc669f",
+      "bytes": 14570,
+      "sha256": "d964c730b4eb500d9a4f24dc03fb1fc65267dc8c6763016667734bc2e7c3a7c1"
+    },
+    "primaryGzipBytes": 200896,
+    "primaryGzipSHA256": "c56ef56bba8c932c1a5abdfa089df338e0e20075a284a1a5a90de3306c7eeed7",
+    "primaryChunks": [
+      {
+        "offset": 0,
+        "tool": {
+          "gitBlob": "42afe61847aa2aacbe84fbce120ece573dbcb573",
+          "bytes": 71195,
+          "sha256": "8cfa0cd8b68d473cda56739f67e042d55e3cfc1660f914464d4665b9ea23cfbf"
+        },
+        "stdout": {
+          "gitBlob": "680f7ebbd25380d8727a9d04d709141ccc532687",
+          "bytes": 70379,
+          "sha256": "e177d82b282f2ead7e72cf0f6af9418b67e1a31b395f2866b7bdf5d9114f5fef"
+        },
+        "duration": 0.1
+      },
+      {
+        "offset": 49152,
+        "tool": {
+          "gitBlob": "70d4dfc7bd373dbfae10f187266ccf6580475136",
+          "bytes": 71028,
+          "sha256": "fe705f8290fa0294a5d0562b99877c2955495bbc6b3204a653d28ee95588a6bd"
+        },
+        "stdout": {
+          "gitBlob": "af51c6675b210e16a95343ac4929aa6abf77b79c",
+          "bytes": 70382,
+          "sha256": "53379f62fdb2d8eb993f1b881ab872902baf6f2986208104bf0b4728e6719b76"
+        },
+        "duration": 0.11
+      },
+      {
+        "offset": 98304,
+        "tool": {
+          "gitBlob": "79265402a9bf84ace2648921acb7d3e7911d07a6",
+          "bytes": 71028,
+          "sha256": "5b792526500ed8c95c168e4c275536bcc253978a1a348c11babe77e30144bce8"
+        },
+        "stdout": {
+          "gitBlob": "790b3584feb1958926cf7bb9235302731bc7eb16",
+          "bytes": 70382,
+          "sha256": "96ee501e940afa557e2a3fc5fc83034a51e8dcc4a3ddd907d6ff6342ad7116dc"
+        },
+        "duration": 0.11
+      },
+      {
+        "offset": 147456,
+        "tool": {
+          "gitBlob": "9ed9f7841f65bc365ad0388f36463371757efff7",
+          "bytes": 71030,
+          "sha256": "9ae74534aa3ff9596a069abb6778ce9c7c09a9ba9a6ee4adb6525c46c5f6b460"
+        },
+        "stdout": {
+          "gitBlob": "ccdb23446b99a53543c9e8f80d66d97c15cd8b9c",
+          "bytes": 70384,
+          "sha256": "744c34d4f9e747027115762280125ffe3e9a55dd286801eb6022db9b7350cd78"
+        },
+        "duration": 0.12
+      },
+      {
+        "offset": 196608,
+        "tool": {
+          "gitBlob": "d8517144be32941ef74c640009faed5e75a64d66",
+          "bytes": 11212,
+          "sha256": "f9bc0a94df0427e6a825ee7f2ae39c7c2114c222ecc601523b94badbdcba2fa9"
+        },
+        "stdout": {
+          "gitBlob": "9cb6eba8a7a61e298f822b6435db738864780b8d",
+          "bytes": 10567,
+          "sha256": "3ec250ed2fe8b144745a388b83d8dda7fb0b7bc14087e22803bf43799e7444cd"
+        },
+        "duration": 0.1
+      }
+    ],
+    "terminalTool": {
+      "gitBlob": "44612455e6af575de301902d8cd6965466bb54fa",
+      "bytes": 6727,
+      "sha256": "5f06ae2681d1e2d6e3b659398a65d894bc1d219de03c8497a38dc0a0370d7859"
+    },
+    "terminalStdout": {
+      "gitBlob": "4edf3ab790634df870014b216b817c7f8aa0284b",
+      "bytes": 6081,
+      "sha256": "074fc01a503a8a318e74e4994eefe7ce9fc2ab868742d4bde465e4b21afe671f"
+    },
+    "allOriginalChunksNontruncatedExitZero": true,
+    "completeGzipCRCISIZEEOFAndRawSHA256Git": true,
+    "allRootAndLeafFull11Continuous": true,
+    "zeroTargetWrites": true,
+    "zeroChildren": true
+  },
+  "resources": {
+    "initial": {
+      "MemAvailableBytes": 4003782656,
+      "developmentFreeBytes": 834031616,
+      "rootFreeBytes": 1219235840
+    },
+    "final": {
+      "MemAvailableBytes": 3976851456,
+      "developmentFreeBytes": 834031616,
+      "rootFreeBytes": 1217765376
+    }
+  },
+  "scope": {
+    "compilerInvocations": 0,
+    "testMethodsExecuted": 0,
+    "childrenStarted": 0,
+    "sourceOrCacheMutation": false,
+    "futureRuntimeAdmission": false,
+    "wholeNativeAcceptance": false,
+    "cloudOrAccountAction": false
+  }
+}

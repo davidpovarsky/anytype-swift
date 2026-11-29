@@ -1,0 +1,491 @@
+{
+  "schema": "pinkha-causal6-sdk827-capture-artifact-readers-derivation-v1",
+  "status": "EXACT_SOURCE_ONLY_REBIND_OF_SUCCESSFUL_BOUNDED_READ_TRANSPORT",
+  "originalCaptureTool": {
+    "gitBlob": "142d3e8f99968dbc3386b228fb97f2de5c3ce09e",
+    "bytes": 2456,
+    "sha256": "72e07a80fb9216f5e9dda0ee3a4674fe529691cc176e08a06c5ef364a8e53acb"
+  },
+  "originalCaptureStdout": {
+    "gitBlob": "84f7000d4cf98390fa8240b7be4c81f43ae97a28",
+    "bytes": 1793,
+    "sha256": "cc9ea51fa703203054b19fdced8ba3fbaabc85a00a87d0293691c67c6df01cab"
+  },
+  "readers": [
+    {
+      "donor": {
+        "gitBlob": "1c6216612aa398fe81e76150ba4afe27816a2d41",
+        "bytes": 15514,
+        "sha256": "1a4a39438d957243f6530aa6d07407d42770abd4349a68bd3b4c4188abe61c3d"
+      },
+      "pin": {
+        "gitBlob": "5675640c9765544db9e14fcab301b079084423a4",
+        "bytes": 14589,
+        "sha256": "7965aef390bb0ea6947e245488a5934df99ddd90b38c0eb5ed934fdb8a07ebdf"
+      },
+      "edits": [
+        {
+          "before": "SPECS=json.loads(\"[{\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/source-inputs-before.json\\\",\\\"root\\\":\\\"/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1\\\",\\\"rootOwner\\\":[\\\"2049\\\",\\\"2897946\\\",\\\"16832\\\",\\\"0\\\",\\\"0\\\"],\\\"fileDevice\\\":\\\"2049\\\",\\\"fileOwner\\\":[\\\"0\\\",\\\"0\\\"],\\\"expectedPermissions\\\":384,\\\"expectedIdentity10\\\":[\\\"2049\\\",\\\"2899254\\\",\\\"33152\\\",\\\"0\\\",\\\"0\\\",\\\"1\\\",\\\"719437\\\",\\\"1795936961764118736\\\",\\\"1795936961764118736\\\",\\\"1795936961764118736\\\"],\\\"bytes\\\":719437,\\\"sha256\\\":\\\"7ad1029ee83eeab85b5a55b1d4894551cd3d1c525713c639b1c81fd66add85a8\\\",\\\"cap\\\":719437}]\")",
+          "after": "SPECS=json.loads(\"[{\\\"path\\\":\\\"/var/lib/pinkha-w1-causal6-component-20261129-inputs827-1/source-inputs.json\\\",\\\"root\\\":\\\"/var/lib/pinkha-w1-causal6-component-20261129-inputs827-1\\\",\\\"rootOwner\\\":[\\\"2049\\\",\\\"2900618\\\",\\\"16832\\\",\\\"0\\\",\\\"0\\\"],\\\"fileDevice\\\":\\\"2049\\\",\\\"fileOwner\\\":[\\\"0\\\",\\\"0\\\"],\\\"expectedPermissions\\\":384,\\\"expectedIdentity11\\\":[\\\"2049\\\",\\\"2900619\\\",\\\"33152\\\",\\\"0\\\",\\\"0\\\",\\\"1\\\",\\\"1434344\\\",\\\"2808\\\",\\\"1795940107223375985\\\",\\\"1795940107224375991\\\",\\\"1795940107224375991\\\"],\\\"bytes\\\":1434344,\\\"sha256\\\":\\\"161a2e8a0647633d214dc8f8800b0c23aea1a74aabece62fa0ec53edec011bc1\\\",\\\"cap\\\":1434344}]\")",
+          "occurrences": 1,
+          "beforeOffsets": [
+            101
+          ],
+          "afterOffsets": [
+            101
+          ]
+        },
+        {
+          "before": "MAX_GZIP_BYTES=723533",
+          "after": "MAX_GZIP_BYTES=1438440",
+          "occurrences": 1,
+          "beforeOffsets": [
+            998
+          ],
+          "afterOffsets": [
+            998
+          ]
+        },
+        {
+          "before": "CANDIDATE_OWNER=[\"2049\",\"2898352\",\"16832\",\"0\",\"0\"]\n",
+          "after": "",
+          "occurrences": 1,
+          "beforeOffsets": [
+            1044
+          ],
+          "afterOffsets": [
+            1044
+          ]
+        },
+        {
+          "before": "        candidate_before=meta(os.stat(\"candidate\",dir_fd=root_fd,follow_symlinks=False))\n        need(candidate_before[:5]==CANDIDATE_OWNER and stat.S_ISDIR(int(candidate_before[2])),\"fixed current827 candidate owner\")\n        candidate_fd=os.open(\"candidate\",flags,dir_fd=root_fd);fds.append(candidate_fd)\n        candidate_opened=meta(os.fstat(candidate_fd))\n        need(candidate_opened==candidate_before,\"candidate complete before/open identity\")\n",
+          "after": "",
+          "occurrences": 1,
+          "beforeOffsets": [
+            6769
+          ],
+          "afterOffsets": [
+            6769
+          ]
+        },
+        {
+          "before": "        if \"expectedIdentity10\" in spec: need(before[:7]+before[8:]==spec[\"expectedIdentity10\"],\"exact producer ten-field identity\")",
+          "after": "        if \"expectedIdentity11\" in spec: need(before==spec[\"expectedIdentity11\"],\"exact original qualified full11 identity\")",
+          "occurrences": 1,
+          "beforeOffsets": [
+            7291
+          ],
+          "afterOffsets": [
+            7291
+          ]
+        },
+        {
+          "before": "R[\"payloadBytesRead\"]<=719437",
+          "after": "R[\"payloadBytesRead\"]<=1434344",
+          "occurrences": 1,
+          "beforeOffsets": [
+            8056
+          ],
+          "afterOffsets": [
+            8056
+          ]
+        },
+        {
+          "before": "        candidate_after=meta(os.fstat(candidate_fd))\n        candidate_named=meta(os.stat(\"candidate\",dir_fd=root_fd,follow_symlinks=False))\n",
+          "after": "",
+          "occurrences": 1,
+          "beforeOffsets": [
+            9345
+          ],
+          "afterOffsets": [
+            9345
+          ]
+        },
+        {
+          "before": "        need(candidate_after==candidate_before and candidate_named==candidate_before,\"candidate final full11\")\n",
+          "after": "",
+          "occurrences": 1,
+          "beforeOffsets": [
+            9431
+          ],
+          "afterOffsets": [
+            9431
+          ]
+        },
+        {
+          "before": "\"producerIdentity10\":spec[\"expectedIdentity10\"]",
+          "after": "\"producerIdentity11\":spec[\"expectedIdentity11\"]",
+          "occurrences": 1,
+          "beforeOffsets": [
+            9679
+          ],
+          "afterOffsets": [
+            9679
+          ]
+        },
+        {
+          "before": "            \"candidateBeforeMetadata11\":candidate_before,\"candidateOpenedMetadata11\":candidate_opened,\n            \"candidateAfterMetadata11\":candidate_after,\"candidateNamedMetadata11\":candidate_named,\n",
+          "after": "",
+          "occurrences": 1,
+          "beforeOffsets": [
+            10056
+          ],
+          "afterOffsets": [
+            10056
+          ]
+        },
+        {
+          "before": "len(data)==719437 and R[\"payloadBytesRead\"]==719437",
+          "after": "len(data)==1434344 and R[\"payloadBytesRead\"]==1434344",
+          "occurrences": 1,
+          "beforeOffsets": [
+            12116
+          ],
+          "afterOffsets": [
+            12116
+          ]
+        },
+        {
+          "before": "pinkha-sdk827-source-audit-read-observation-v1",
+          "after": "pinkha-causal6-sdk827-capture-read-observation-v1",
+          "occurrences": 1,
+          "beforeOffsets": [
+            4962
+          ],
+          "afterOffsets": [
+            4962
+          ]
+        },
+        {
+          "before": "pinkha-sdk827-source-audit-gzip-chunk-v1",
+          "after": "pinkha-causal6-sdk827-capture-gzip-chunk-v1",
+          "occurrences": 3,
+          "beforeOffsets": [
+            12760,
+            13661,
+            13994
+          ],
+          "afterOffsets": [
+            12760,
+            13664,
+            14000
+          ]
+        },
+        {
+          "before": "RAW_AUDIT_READ_VERIFIED_NOT_COMPLETE_TRANSPORT_ACCEPTANCE",
+          "after": "RAW_EVIDENCE_READ_VERIFIED_NOT_COMPLETE_TRANSPORT_ACCEPTANCE",
+          "occurrences": 1,
+          "beforeOffsets": [
+            10425
+          ],
+          "afterOffsets": [
+            10425
+          ]
+        },
+        {
+          "before": "\"sourceAuditAdmitted\":False",
+          "after": "\"captureEvidenceAdmitted\":False",
+          "occurrences": 3,
+          "beforeOffsets": [
+            13514,
+            13858,
+            14420
+          ],
+          "afterOffsets": [
+            13514,
+            13862,
+            14428
+          ]
+        }
+      ],
+      "spec": {
+        "path": "/var/lib/pinkha-w1-causal6-component-20261129-inputs827-1/source-inputs.json",
+        "root": "/var/lib/pinkha-w1-causal6-component-20261129-inputs827-1",
+        "rootOwner": [
+          "2049",
+          "2900618",
+          "16832",
+          "0",
+          "0"
+        ],
+        "fileDevice": "2049",
+        "fileOwner": [
+          "0",
+          "0"
+        ],
+        "expectedPermissions": 384,
+        "expectedIdentity11": [
+          "2049",
+          "2900619",
+          "33152",
+          "0",
+          "0",
+          "1",
+          "1434344",
+          "2808",
+          "1795940107223375985",
+          "1795940107224375991",
+          "1795940107224375991"
+        ],
+        "bytes": 1434344,
+        "sha256": "161a2e8a0647633d214dc8f8800b0c23aea1a74aabece62fa0ec53edec011bc1",
+        "cap": 1434344
+      },
+      "unchanged": {
+        "hardAS": 67108864,
+        "residentCeiling": 67108864,
+        "sampleMaximum": 64,
+        "CPU": [
+          4,
+          5
+        ],
+        "FD": 32,
+        "FSIZE": 0,
+        "wallSeconds": 10,
+        "stdoutMaximum": 98304,
+        "chunkMaximum": 49152
+      },
+      "scope": "artifact-specific exact full11 and raw size/hash; unrelated candidate subdirectory checks omitted because capture root has only two evidence files",
+      "wholeForward": true,
+      "wholeInverse": true
+    },
+    {
+      "donor": {
+        "gitBlob": "1c6216612aa398fe81e76150ba4afe27816a2d41",
+        "bytes": 15514,
+        "sha256": "1a4a39438d957243f6530aa6d07407d42770abd4349a68bd3b4c4188abe61c3d"
+      },
+      "pin": {
+        "gitBlob": "2be07caccde6c0e762a0a08762b4a81e8dcc669f",
+        "bytes": 14570,
+        "sha256": "d964c730b4eb500d9a4f24dc03fb1fc65267dc8c6763016667734bc2e7c3a7c1"
+      },
+      "edits": [
+        {
+          "before": "SPECS=json.loads(\"[{\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/source-inputs-before.json\\\",\\\"root\\\":\\\"/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1\\\",\\\"rootOwner\\\":[\\\"2049\\\",\\\"2897946\\\",\\\"16832\\\",\\\"0\\\",\\\"0\\\"],\\\"fileDevice\\\":\\\"2049\\\",\\\"fileOwner\\\":[\\\"0\\\",\\\"0\\\"],\\\"expectedPermissions\\\":384,\\\"expectedIdentity10\\\":[\\\"2049\\\",\\\"2899254\\\",\\\"33152\\\",\\\"0\\\",\\\"0\\\",\\\"1\\\",\\\"719437\\\",\\\"1795936961764118736\\\",\\\"1795936961764118736\\\",\\\"1795936961764118736\\\"],\\\"bytes\\\":719437,\\\"sha256\\\":\\\"7ad1029ee83eeab85b5a55b1d4894551cd3d1c525713c639b1c81fd66add85a8\\\",\\\"cap\\\":719437}]\")",
+          "after": "SPECS=json.loads(\"[{\\\"path\\\":\\\"/var/lib/pinkha-w1-causal6-component-20261129-inputs827-1/terminal-candidate.json\\\",\\\"root\\\":\\\"/var/lib/pinkha-w1-causal6-component-20261129-inputs827-1\\\",\\\"rootOwner\\\":[\\\"2049\\\",\\\"2900618\\\",\\\"16832\\\",\\\"0\\\",\\\"0\\\"],\\\"fileDevice\\\":\\\"2049\\\",\\\"fileOwner\\\":[\\\"0\\\",\\\"0\\\"],\\\"expectedPermissions\\\":384,\\\"expectedIdentity11\\\":[\\\"2049\\\",\\\"2900620\\\",\\\"33152\\\",\\\"0\\\",\\\"0\\\",\\\"1\\\",\\\"1957\\\",\\\"8\\\",\\\"1795940107573377992\\\",\\\"1795940107573377992\\\",\\\"1795940107573377992\\\"],\\\"bytes\\\":1957,\\\"sha256\\\":\\\"0a960587adf1327342de6b732fec41c7363204031cd70030228e6de61ea0ee7a\\\",\\\"cap\\\":1957}]\")",
+          "occurrences": 1,
+          "beforeOffsets": [
+            101
+          ],
+          "afterOffsets": [
+            101
+          ]
+        },
+        {
+          "before": "MAX_GZIP_BYTES=723533",
+          "after": "MAX_GZIP_BYTES=6053",
+          "occurrences": 1,
+          "beforeOffsets": [
+            991
+          ],
+          "afterOffsets": [
+            991
+          ]
+        },
+        {
+          "before": "CANDIDATE_OWNER=[\"2049\",\"2898352\",\"16832\",\"0\",\"0\"]\n",
+          "after": "",
+          "occurrences": 1,
+          "beforeOffsets": [
+            1034
+          ],
+          "afterOffsets": [
+            1034
+          ]
+        },
+        {
+          "before": "        candidate_before=meta(os.stat(\"candidate\",dir_fd=root_fd,follow_symlinks=False))\n        need(candidate_before[:5]==CANDIDATE_OWNER and stat.S_ISDIR(int(candidate_before[2])),\"fixed current827 candidate owner\")\n        candidate_fd=os.open(\"candidate\",flags,dir_fd=root_fd);fds.append(candidate_fd)\n        candidate_opened=meta(os.fstat(candidate_fd))\n        need(candidate_opened==candidate_before,\"candidate complete before/open identity\")\n",
+          "after": "",
+          "occurrences": 1,
+          "beforeOffsets": [
+            6759
+          ],
+          "afterOffsets": [
+            6759
+          ]
+        },
+        {
+          "before": "        if \"expectedIdentity10\" in spec: need(before[:7]+before[8:]==spec[\"expectedIdentity10\"],\"exact producer ten-field identity\")",
+          "after": "        if \"expectedIdentity11\" in spec: need(before==spec[\"expectedIdentity11\"],\"exact original qualified full11 identity\")",
+          "occurrences": 1,
+          "beforeOffsets": [
+            7281
+          ],
+          "afterOffsets": [
+            7281
+          ]
+        },
+        {
+          "before": "R[\"payloadBytesRead\"]<=719437",
+          "after": "R[\"payloadBytesRead\"]<=1957",
+          "occurrences": 1,
+          "beforeOffsets": [
+            8046
+          ],
+          "afterOffsets": [
+            8046
+          ]
+        },
+        {
+          "before": "        candidate_after=meta(os.fstat(candidate_fd))\n        candidate_named=meta(os.stat(\"candidate\",dir_fd=root_fd,follow_symlinks=False))\n",
+          "after": "",
+          "occurrences": 1,
+          "beforeOffsets": [
+            9332
+          ],
+          "afterOffsets": [
+            9332
+          ]
+        },
+        {
+          "before": "        need(candidate_after==candidate_before and candidate_named==candidate_before,\"candidate final full11\")\n",
+          "after": "",
+          "occurrences": 1,
+          "beforeOffsets": [
+            9418
+          ],
+          "afterOffsets": [
+            9418
+          ]
+        },
+        {
+          "before": "\"producerIdentity10\":spec[\"expectedIdentity10\"]",
+          "after": "\"producerIdentity11\":spec[\"expectedIdentity11\"]",
+          "occurrences": 1,
+          "beforeOffsets": [
+            9666
+          ],
+          "afterOffsets": [
+            9666
+          ]
+        },
+        {
+          "before": "            \"candidateBeforeMetadata11\":candidate_before,\"candidateOpenedMetadata11\":candidate_opened,\n            \"candidateAfterMetadata11\":candidate_after,\"candidateNamedMetadata11\":candidate_named,\n",
+          "after": "",
+          "occurrences": 1,
+          "beforeOffsets": [
+            10043
+          ],
+          "afterOffsets": [
+            10043
+          ]
+        },
+        {
+          "before": "len(data)==719437 and R[\"payloadBytesRead\"]==719437",
+          "after": "len(data)==1957 and R[\"payloadBytesRead\"]==1957",
+          "occurrences": 1,
+          "beforeOffsets": [
+            12103
+          ],
+          "afterOffsets": [
+            12103
+          ]
+        },
+        {
+          "before": "pinkha-sdk827-source-audit-read-observation-v1",
+          "after": "pinkha-causal6-sdk827-capture-read-observation-v1",
+          "occurrences": 1,
+          "beforeOffsets": [
+            4952
+          ],
+          "afterOffsets": [
+            4952
+          ]
+        },
+        {
+          "before": "pinkha-sdk827-source-audit-gzip-chunk-v1",
+          "after": "pinkha-causal6-sdk827-capture-gzip-chunk-v1",
+          "occurrences": 3,
+          "beforeOffsets": [
+            12741,
+            13642,
+            13975
+          ],
+          "afterOffsets": [
+            12741,
+            13645,
+            13981
+          ]
+        },
+        {
+          "before": "RAW_AUDIT_READ_VERIFIED_NOT_COMPLETE_TRANSPORT_ACCEPTANCE",
+          "after": "RAW_EVIDENCE_READ_VERIFIED_NOT_COMPLETE_TRANSPORT_ACCEPTANCE",
+          "occurrences": 1,
+          "beforeOffsets": [
+            10412
+          ],
+          "afterOffsets": [
+            10412
+          ]
+        },
+        {
+          "before": "\"sourceAuditAdmitted\":False",
+          "after": "\"captureEvidenceAdmitted\":False",
+          "occurrences": 3,
+          "beforeOffsets": [
+            13495,
+            13839,
+            14401
+          ],
+          "afterOffsets": [
+            13495,
+            13843,
+            14409
+          ]
+        }
+      ],
+      "spec": {
+        "path": "/var/lib/pinkha-w1-causal6-component-20261129-inputs827-1/terminal-candidate.json",
+        "root": "/var/lib/pinkha-w1-causal6-component-20261129-inputs827-1",
+        "rootOwner": [
+          "2049",
+          "2900618",
+          "16832",
+          "0",
+          "0"
+        ],
+        "fileDevice": "2049",
+        "fileOwner": [
+          "0",
+          "0"
+        ],
+        "expectedPermissions": 384,
+        "expectedIdentity11": [
+          "2049",
+          "2900620",
+          "33152",
+          "0",
+          "0",
+          "1",
+          "1957",
+          "8",
+          "1795940107573377992",
+          "1795940107573377992",
+          "1795940107573377992"
+        ],
+        "bytes": 1957,
+        "sha256": "0a960587adf1327342de6b732fec41c7363204031cd70030228e6de61ea0ee7a",
+        "cap": 1957
+      },
+      "unchanged": {
+        "hardAS": 67108864,
+        "residentCeiling": 67108864,
+        "sampleMaximum": 64,
+        "CPU": [
+          4,
+          5
+        ],
+        "FD": 32,
+        "FSIZE": 0,
+        "wallSeconds": 10,
+        "stdoutMaximum": 98304,
+        "chunkMaximum": 49152
+      },
+      "scope": "artifact-specific exact full11 and raw size/hash; unrelated candidate subdirectory checks omitted because capture root has only two evidence files",
+      "wholeForward": true,
+      "wholeInverse": true
+    }
+  ],
+  "scope": "Read only exact two captured evidence files; preserve originals and all success/failure transports. No producer/test replay or runtime admission."
+}

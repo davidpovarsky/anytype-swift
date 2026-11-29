@@ -1,0 +1,137 @@
+{
+  "schema": "w1.current827.delta-capture.include-order.source-finding.v1",
+  "status": "CORRECTION_REQUIRED_BEFORE_SOURCE_ACCEPTANCE",
+  "repository": "davidpovarsky/anytype-swift",
+  "owner": "/root/cutover",
+  "scope": "Independent retained-successful-capture provenance, current full11 reuse, fresh SDK hashes versus historical10, and exact assembler include proof. Root owns runtime, lifecycle, resources and output retention.",
+  "source": {
+    "gitBlob": "3eff6ed23787022b17bb3baba96662f0b8bea7b2",
+    "bytes": 1123377,
+    "sha256": "b177dc08f59416c8fd7296d2e271da5f21b34351f1c30190b65a4a9d4d814510"
+  },
+  "packet": {
+    "gitBlob": "3ad39cffe220c373ca7e39f2883504a343993ab5",
+    "bytes": 807607,
+    "sha256": "0e00dd919c03083737a7e1d5de5f886346fb6708a68e3e266f47b40b99393aeb"
+  },
+  "donorSource": {
+    "gitBlob": "370bb37c71d59d18a4df855a8815c6ca0d22a8fc",
+    "bytes": 970310,
+    "sha256": "6a13889a33ae60dbbca252470dc195e8d088b1055a994ccf43a1fb60855dcc3d"
+  },
+  "donorPacket": {
+    "gitBlob": "280137292df3011ac09c135f760d050a15afe331",
+    "bytes": 705705,
+    "sha256": "534e76e6029ea9c5029958d5a9169bdf35a2747a6093202badd89a0f67b73a02"
+  },
+  "originalSuccessfulPrimary": {
+    "gitBlob": "53331316e2d8547ccdd6166f1ece280c80787da3",
+    "bytes": 886082,
+    "sha256": "45b9854e952b4a60a456aff5f980dca08f9e4da06d11460547e580a8e8b3e78c"
+  },
+  "originalSuccessfulTerminal": {
+    "gitBlob": "f11311ff0ee98db716fbf5281a3ccd33d5dd7d31",
+    "bytes": 726,
+    "sha256": "95d6a872ef5504f44d05c0812b7b660685ac7625b5faa690a517ab0c6cf22b28"
+  },
+  "originalSuccessfulTool": {
+    "gitBlob": "83b55c12ee408bb7301e860dbfed3d89e500ffe0",
+    "bytes": 2194,
+    "sha256": "eb091608f32f7f22a0a4d1853440a8f9c211903cf3394c14514ec1aa593e58ce"
+  },
+  "originalQualification": {
+    "gitBlob": "ab068fede7ff2da5d8a8354e67a7549e760f735a",
+    "bytes": 10604,
+    "sha256": "d1e1a7b53fdfad8acf78d5c526493b4989eee35b53afa605414e14f67bbc4063"
+  },
+  "mechanicalJoins": {
+    "sourceRules": 24,
+    "sourceOccurrences": 35,
+    "packetOffsetRules": 1799,
+    "sourceWholeForward": true,
+    "sourceWholeInverse": true,
+    "packetWholeForward": true,
+    "packetWholeInverse": true,
+    "embeddedPacketsWholeEqual": true,
+    "beforeSourceGit": "370bb37c71d59d18a4df855a8815c6ca0d22a8fc",
+    "afterSourceGit": "3eff6ed23787022b17bb3baba96662f0b8bea7b2"
+  },
+  "finding": {
+    "title": "The packet changes the traversal order required by the exact retained include-proof comparison.",
+    "sourceBoundary": "includes_qualified lines531–568 initializes pending from P.files assembly order and uses LIFO pop. Main line769 requires include_proof == BASELINE_CLOSURE, including edge-list order.",
+    "unchangedAssemblyMembership": 60,
+    "changedPositions": [
+      {
+        "index": 17,
+        "before": "/mnt/development/toolchains/go1.27.4/go/src/internal/cpu/cpu_arm64.s",
+        "after": "/mnt/development/toolchains/go1.27.4/go/src/internal/cpu/cpu.s"
+      },
+      {
+        "index": 18,
+        "before": "/mnt/development/toolchains/go1.27.4/go/src/internal/cpu/cpu.s",
+        "after": "/mnt/development/toolchains/go1.27.4/go/src/internal/cpu/cpu_arm64.s"
+      },
+      {
+        "index": 31,
+        "before": "/mnt/development/toolchains/go1.27.4/go/src/runtime/asm_arm64.s",
+        "after": "/mnt/development/toolchains/go1.27.4/go/src/runtime/asm.s"
+      },
+      {
+        "index": 32,
+        "before": "/mnt/development/toolchains/go1.27.4/go/src/runtime/asm.s",
+        "after": "/mnt/development/toolchains/go1.27.4/go/src/runtime/asm_arm64.s"
+      }
+    ],
+    "recomputedCurrent": {
+      "assemblySources": 60,
+      "visitedFiles": 67,
+      "edges": 66,
+      "wholeRetainedProofEqual": false,
+      "firstDifferingEdgeIndex": 28
+    },
+    "firstRetainedEdge": {
+      "declaredCandidates": [
+        "/mnt/development/toolchains/go1.27.4/go/src/runtime/textflag.h",
+        "/mnt/development/toolchains/go1.27.4/go/pkg/include/textflag.h"
+      ],
+      "line": 5,
+      "name": "textflag.h",
+      "searchOrderClaim": false,
+      "source": "/mnt/development/toolchains/go1.27.4/go/src/runtime/asm.s"
+    },
+    "firstCurrentEdge": {
+      "source": "/mnt/development/toolchains/go1.27.4/go/src/runtime/asm_arm64.s",
+      "line": 5,
+      "name": "go_asm.h",
+      "role": "generated-owned-build-output-not-input"
+    },
+    "impact": "Even with unchanged external bytes and identical include-graph membership, this exact packet would fail the required retained-proof equality before qualification.",
+    "correction": "Preserve the current predecessor. Restore the donor's relative order of all60 assembly rows in the packet; keep the include-proof equality and its exact66-edge order unchanged.",
+    "independentCorrectionCheck": "A pure in-memory reconstruction of the unchanged include walker, seeded only from the67 old visited paths and their retained directives, matches the entire old proof when the donor assembly order is restored."
+  },
+  "authorityJoins": {
+    "oldSuccessfulToolWholeEmbeddedExact": true,
+    "oldOriginalReturncode": 0,
+    "oldOriginalDuration": 2.42,
+    "oldQualifiedStdout": true,
+    "oldPrimaryTerminalIdentityJoin": true,
+    "oldInputs": 2101,
+    "currentSDKFreshPaths": 827,
+    "currentSDKWholeMapPinsExact": true,
+    "knownExternalPaths": 1305,
+    "allExternalByteModePinsMatchRetained": true,
+    "currentAuditFull11WitnessExact": true,
+    "rawProducer10NanosecondsLossless": true
+  },
+  "exclusions": {
+    "hostActions": 0,
+    "sourceExecution": 0,
+    "pythonParsing": 0,
+    "compilerInvocations": 0,
+    "testMethodsExecuted": 0,
+    "acceptedCapture": false,
+    "runtimeGrant": false,
+    "sourceEditedByReviewer": false,
+    "note": "The comparison is an independently reproduced source algorithm over whole retained Git artifacts. It is not a new physical include read, capture result or runtime failure."
+  }
+}
