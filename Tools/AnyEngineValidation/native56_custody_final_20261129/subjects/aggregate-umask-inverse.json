@@ -1,0 +1,47 @@
+{
+  "schema": "pinkha-native56-aggregate-entry-umask-correction-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_NOT_RUN",
+  "predecessor": {
+    "gitBlob": "3f2310e2186b6ae9800b070b8ddd4ee0c7af5cf8",
+    "bytes": 106973,
+    "sha256": "6f16ba1ee07be8ea1f11834c25a84b49b46a0c14114473f0650376ac76cc6354"
+  },
+  "successor": {
+    "gitBlob": "a1d610ec1cf7e0518d8f7cf99b1badc8c8018171",
+    "bytes": 107420,
+    "sha256": "95bda592082269147c5bec1677f5cd403fce219d7e094b3450c0017a8397dcce"
+  },
+  "finding": {
+    "gitBlob": "95555df0d98da9dfab68e6287d823230a83f1ea9",
+    "bytes": 15225,
+    "sha256": "362fb1ce276c487fb8a8e4a3e919bd44fdfcc113f345cf4765293dbe956665df"
+  },
+  "exactRules": [
+    {
+      "before": "        need(not signal.pthread_sigmask(signal.SIG_BLOCK, []),\n             \"original owner signals are unmasked at entry\")\n        self.phase, self.failed, self.closed = \"ENTRY\", False, False\n",
+      "after": "        need(not signal.pthread_sigmask(signal.SIG_BLOCK, []),\n             \"original owner signals are unmasked at entry\")\n        # The separately admitted entry establishes this before any f9 path\n        # can create a default-mode directory or file. The read/set operation\n        # retains 077; an unqualified inherited mask refuses before any I/O.\n        self.entry_umask = os.umask(0o077)\n        need(self.entry_umask == 0o077,\n             \"actual installed entry already established umask 077\")\n        self.phase, self.failed, self.closed = \"ENTRY\", False, False\n"
+    },
+    {
+      "before": "            \"initialEnvironment\": dict(self.environment), \"inheritedResourceLimits\": self.inherited_limits,\n",
+      "after": "            \"initialEnvironment\": dict(self.environment), \"inheritedResourceLimits\": self.inherited_limits,\n            \"inheritedAndRetainedEntryUmask\": self.entry_umask,\n"
+    }
+  ],
+  "wholeForward": true,
+  "wholeInverse": true,
+  "effect": "Require the actual isolated installation entry already set process umask 077 before the owner performs target I/O. Preserve 077 for the complete f9 and output lifetime; record the observed prior mask. A different inherited mask refuses before any opened target descriptor, source stage, namespace action, file creation or child. No existing directory permission changes.",
+  "unchanged": [
+    "All 21 source-control declarations and ten data declarations.",
+    "Original owner and shared resource gates, native selectors, command environment, paths, counts, deadlines and current namespace obligations.",
+    "Current predecessor SDK827/ANY897 model declarations remain historical and cannot be used as current1742 acceptance.",
+    "OwnerFiles uncertain-close guard from3f231 remains exact."
+  ],
+  "outstanding": [
+    "Future separately admitted entry must establish 077 before invoking this owner.",
+    "Root/N component custody successors and explicit dependent pin propagation.",
+    "Current1742 source/staging/metadata and models.",
+    "Successful current GNU original, loopback qualifier binding and actual admission."
+  ],
+  "actualHostActions": 0,
+  "actualPythonParses": 0,
+  "actualNativeEvents": 0
+}

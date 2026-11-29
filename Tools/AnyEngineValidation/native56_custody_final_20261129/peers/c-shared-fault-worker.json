@@ -1,0 +1,1422 @@
+{
+  "schema": "pinkha-native56-received-custody-fault-C-assembly-definition-case-peer-v1",
+  "status": "SOURCE_CLEAR_SCOPED_NO_EXECUTION",
+  "reviewer": "C /root/migration",
+  "scope": "Independent complete worker assembly, canonical six-source payload joins, exact selected definitions/constants/inert constructor assignments, fixture dependency availability and meaningful case reachability. Root separately owns worker resources, deadline/lifecycle and read-only activity review plus any one actual execution.",
+  "subjects": {
+    "worker": {
+      "gitBlob": "9d59748bd4eba576ee08d9c8bdca16f15a71768e",
+      "bytes": 521396,
+      "sha256": "24d5c4b1b29c906e04b72c977b0ef58406f412a63318b06c0e2bb4f7c3992f19"
+    },
+    "template": {
+      "gitBlob": "1fb147eb51e2bb892d324a6dd1e72f7a01de5fae",
+      "bytes": 51694,
+      "sha256": "cf0636b68e00f062fb29f1eb156be8e721dab854efe9cb17ea8657f97e46793c"
+    },
+    "configuration": {
+      "gitBlob": "474af8f4227a95db5f2f619e0fb0f80e56567429",
+      "bytes": 28382,
+      "sha256": "f20ba943260f8b3a5cb092279eb33468b304f3769bb541ee2d774615806597fe"
+    },
+    "bundle": {
+      "gitBlob": "38601a9c0016030ccb51438e8b94dd6f213e40ba",
+      "bytes": 441225,
+      "sha256": "99ea528251e6dac151b5d5008c749b96e5524a1a255a94829fd01d37eff27060"
+    },
+    "assemblyProof": {
+      "gitBlob": "34ceb77a1185da71512dd0fc9e16ce01963ab55d",
+      "bytes": 11548,
+      "sha256": "9187b3eef4a83a9e4ee4c2abb1e6af949974cc284741c709aaf1661a5db26ffe"
+    },
+    "contract": {
+      "gitBlob": "09150d64c4236fbfbba5f521cde2bd2ec75ba22c",
+      "bytes": 22814,
+      "sha256": "0df7c211d0567486776967475b25027303740c906390512d5c808a06b987dc6a"
+    }
+  },
+  "preservedPredecessors": {
+    "originalWorker": {
+      "gitBlob": "11ad9cebd72c3e3f1a4bb7a4b6cf6e753c2c632e",
+      "bytes": 521432,
+      "sha256": "26bff15a049fc6285003f8367507eb6e5f3e635594fc014561b88b73603e61dc"
+    },
+    "originalTemplate": {
+      "gitBlob": "ffde6ded24c8cddad9f662fdad5e4d256204a494",
+      "bytes": 51690,
+      "sha256": "9901d11773be21d0914bb2f8a49ce22a9b269f77a66fabe9f95e1948678adae4"
+    },
+    "originalConfiguration": {
+      "gitBlob": "0c09b2828a05380b50d3ca4f999ea9c7d23b7f29",
+      "bytes": 28422,
+      "sha256": "c41d1ef037a291365dd99c52d9220160c4cbcb5af1ed7bc0627f1f2e71fe5f1a"
+    },
+    "caseNameCorrectedWorker": {
+      "gitBlob": "820d545c0d28e63dff664a86a32a5a98a9f78140",
+      "bytes": 521392,
+      "sha256": "75ea935fb6d142be87fc5f88725f7bea85725724e7c6e8204bf511e248518715"
+    },
+    "prePathWorker": {
+      "gitBlob": "c04731e5cad6f16bb6212e0fb8b11ef0861130e6",
+      "bytes": 521405,
+      "sha256": "9eeaeb5a0ef453de8827b2b5e33bdecbc8c804b9b9166e72376e91a7afc5997d"
+    },
+    "prePathTemplate": {
+      "gitBlob": "f889a766963a58fa88abe3b9306a8788e10b934f",
+      "bytes": 51703,
+      "sha256": "337369a496d0647ef8e459b1d267a6cb6b38c8e3333cf93648a234653bfe01bc"
+    }
+  },
+  "findings": [
+    {
+      "id": "C1-resource-case-dispatch-prefix",
+      "status": "CLOSED_BY_EXACT_CONTEXT_CORRECTION",
+      "original": {
+        "gitBlob": "11ad9cebd72c3e3f1a4bb7a4b6cf6e753c2c632e",
+        "bytes": 521432,
+        "sha256": "26bff15a049fc6285003f8367507eb6e5f3e635594fc014561b88b73603e61dc"
+      },
+      "evidence": "Original config.resourceCaseNames already included resources/, but perform passes each name unchanged to resource_case. Its four branch literals are local unprefixed names; the first extra resource branch was therefore unreachable. This was a source finding, not an executed failure.",
+      "correction": {
+        "gitBlob": "a2cd2762b5b8ece492c95e1de69aae5c4f5fbcc3",
+        "bytes": 4010,
+        "sha256": "606f61204909159eab3ead82d5d20bf974a4a21cf86abc7d84d90b5699c1176d"
+      },
+      "verification": "Only the four local resourceCaseNames values lose resources/. The complete expectedCaseNames remains unchanged. Config one-block and worker pin/raw-config replacements independently reproduce and invert the entire original/current bodies.",
+      "productionDefinitionChanged": false
+    },
+    {
+      "id": "C2-actual-Path-constant-spelling",
+      "status": "CLOSED_BY_EXACT_CONTEXT_CORRECTION",
+      "original": {
+        "gitBlob": "c04731e5cad6f16bb6212e0fb8b11ef0861130e6",
+        "bytes": 521405,
+        "sha256": "9eeaeb5a0ef453de8827b2b5e33bdecbc8c804b9b9166e72376e91a7afc5997d"
+      },
+      "evidence": "The actual complete resources declaration is OUTPUT = Path('...') at line21, with from pathlib import Path in the original unexecuted module. The prior trusted constant interpreter admitted only the AST name PurePosixPath, rejecting the genuine declaration before loading cases.",
+      "correction": {
+        "gitBlob": "f9af8e950fa7ed16a145357015ebf7cc22f46298",
+        "bytes": 2091,
+        "sha256": "d671cebc8beab9c8c128915d420bf9070af70294aea7bf8093c5be6aa9a510d6"
+      },
+      "verification": "The sole accepted AST constructor spelling becomes Path. Its one literal string/no-keywords restrictions remain exact; the trusted evaluator still returns inert PurePosixPath and does not evaluate the source import or execute a filesystem method. Both complete template and worker forward/inverses are exact.",
+      "productionDefinitionChanged": false
+    },
+    {
+      "id": "Root-final-flush-deadline",
+      "status": "ROOT_FINDING_MECHANICALLY_JOINED",
+      "correction": {
+        "gitBlob": "ebfe179cf4b1d01612c0d6de57e840250f0b130e",
+        "bytes": 2049,
+        "sha256": "e69738a7d6690f537a8540c4b82d9ae11f7697a39545b663baee7d6e8d793adb"
+      },
+      "verification": "Exactly checkpoint() is inserted after stdout.flush() before SystemExit. Complete template/worker forwards and inverses are exact. Original exit0 is required even if an earlier PASS-shaped frame was emitted before the final check. Lifecycle adjudication remains Root's separate scope."
+    }
+  ],
+  "assembly": {
+    "initialThreeSubstitutionWholeExact": true,
+    "currentThreeSubstitutionWholeExact": true,
+    "substitutions": [
+      "Exact compact configuration pin JSON",
+      "Whole raw configuration UTF-8 body",
+      "Whole raw received bundle UTF-8 body"
+    ],
+    "canonicalSourceBase64AllSixExact": true,
+    "sixCompleteSources": [
+      {
+        "role": "source",
+        "pin": {
+          "gitBlob": "6ca04734d780958d64f83b3d2dcb0427a839405f",
+          "bytes": 31250,
+          "sha256": "7874bba253c50e6c9a11c38b880f42efa3c5f0e60b0ca36009cdc3d6a71a61af"
+        },
+        "canonicalBase64": true
+      },
+      {
+        "role": "resources",
+        "pin": {
+          "gitBlob": "448c8e9c85a91b7527c7cfa01dd07ac5831524d1",
+          "bytes": 64566,
+          "sha256": "c5f4356d2427b662464f88d1cf97404dae451d09ec6ee040b25b07f314146edb"
+        },
+        "canonicalBase64": true
+      },
+      {
+        "role": "models",
+        "pin": {
+          "gitBlob": "d0e1ae02c939ad5862be093ac6427f2f8cbd45aa",
+          "bytes": 57871,
+          "sha256": "1752307a84de8b21832da0bb1fe1b21c04a2bc60af1f36c81e463d925da0163f"
+        },
+        "canonicalBase64": true
+      },
+      {
+        "role": "osuserInputs",
+        "pin": {
+          "gitBlob": "ad5c57069b06b7a4ebf419b11a3af1aba040011a",
+          "bytes": 40147,
+          "sha256": "e336b806717c4d088bdc92dd49fa18df1090de0b5b36e5b6ef2ca6b30b38002b"
+        },
+        "canonicalBase64": true
+      },
+      {
+        "role": "owned",
+        "pin": {
+          "gitBlob": "d181c0d15b1514f1bb84629ac520f0793bfd3f3b",
+          "bytes": 28317,
+          "sha256": "b13dcde93686e0244f3fd795ce85c9ef6fcbe47bdca62a3ed6e451bf6725eb0c"
+        },
+        "canonicalBase64": true
+      },
+      {
+        "role": "aggregate",
+        "pin": {
+          "gitBlob": "e81689ec4e14e2829148a2f403039c56d65c5628",
+          "bytes": 107856,
+          "sha256": "23108d9d35968abde6044073791b47d2f9d76b8187886bfd92bd19697ec39bc2"
+        },
+        "canonicalBase64": true
+      }
+    ],
+    "totalReceivedBytes": 330007,
+    "sourceOrder": [
+      "source",
+      "resources",
+      "models",
+      "osuserInputs",
+      "owned",
+      "aggregate"
+    ],
+    "correctedConfigOnlyFourCaseValuesChanged": true,
+    "postFlushOnlyThirteenBytesAdded": true,
+    "PathSpellingOnlyNineBytesRemoved": true,
+    "allSourceSubjectsConfigurationAndBundleAfterCaseCorrectionUnchanged": true,
+    "external64NamesUnchanged": true,
+    "noRemainingTemplatePlaceholder": true,
+    "readbackScope": "All named worker/template/configuration/bundle/proof/contract and narrow inverse artifacts were fetched whole from Git and their byte/SHA256/Git identities recomputed. The six actual source bodies were separately decoded from the pinned bundle and each exact full identity and canonical base64 was joined to its declared original source pin."
+  },
+  "completeSelection": {
+    "functions": 51,
+    "constructorWitnessSpans": 6,
+    "constantDeclarationSpans": 13,
+    "inertConstructorAssignmentSpans": 22,
+    "totalSpanObservations": 92,
+    "independentMethod": "Whole pinned UTF-8 bodies, exact line-span bytes/SHA and class-scoped complete text-definition boundaries were independently compared using received-byte JavaScript. The six constructor witnesses are complete; the aggregate constructor also appears among the51 executed definitions. Repeated method names in later unrelated classes were explicitly excluded by the original named class scope.",
+    "roleInventory": [
+      {
+        "role": "source",
+        "completeDefinitions": 10,
+        "constants": 2,
+        "assignments": 3,
+        "fdCap": 4,
+        "methods": [
+          "tick",
+          "acquire",
+          "close",
+          "_cleanup_fds",
+          "_fd_custody",
+          "abort"
+        ],
+        "globals": [
+          "need",
+          "full11",
+          "owner5",
+          "private_directory"
+        ]
+      },
+      {
+        "role": "resources",
+        "completeDefinitions": 11,
+        "constants": 3,
+        "assignments": 5,
+        "fdCap": 6,
+        "methods": [
+          "check_deadline",
+          "acquire",
+          "close_fd",
+          "_cleanup_fds",
+          "_fd_custody",
+          "close",
+          "create_output"
+        ],
+        "globals": [
+          "need",
+          "full11",
+          "owner5",
+          "directory_private"
+        ]
+      },
+      {
+        "role": "models",
+        "completeDefinitions": 8,
+        "constants": 1,
+        "assignments": 4,
+        "fdCap": 4,
+        "methods": [
+          "tick",
+          "acquire",
+          "close_fd",
+          "_cleanup_fds",
+          "_fd_custody",
+          "abort"
+        ],
+        "globals": [
+          "need",
+          "full11"
+        ]
+      },
+      {
+        "role": "osuserInputs",
+        "completeDefinitions": 8,
+        "constants": 2,
+        "assignments": 3,
+        "fdCap": 8,
+        "methods": [
+          "tick",
+          "acquire",
+          "close_fd",
+          "_cleanup_fds",
+          "_fd_custody",
+          "close"
+        ],
+        "globals": [
+          "need",
+          "metadata11"
+        ]
+      },
+      {
+        "role": "owned",
+        "completeDefinitions": 8,
+        "constants": 3,
+        "assignments": 7,
+        "fdCap": 8,
+        "methods": [
+          "tick",
+          "acquire",
+          "close_fd",
+          "close"
+        ],
+        "globals": [
+          "need",
+          "metadata",
+          "owner5",
+          "ordinary_directory"
+        ]
+      },
+      {
+        "role": "aggregate",
+        "completeDefinitions": 6,
+        "constants": 2,
+        "assignments": 0,
+        "fdCap": 24,
+        "methods": [
+          "__init__",
+          "tick",
+          "acquire",
+          "close_fd",
+          "close"
+        ],
+        "globals": [
+          "need"
+        ]
+      }
+    ],
+    "allSelectedFunctionSpansByteExact": true,
+    "allSixConstructorWitnessSpansByteExact": true,
+    "all13ConstantDeclarationSpansByteExact": true,
+    "all22AssignmentSpansByteExact": true,
+    "allDeclaredConstantValues": [
+      {
+        "role": "source",
+        "exactDeclarationCount": 2,
+        "values": {
+          "OWNED_SIGNALS": [
+            2,
+            14,
+            15
+          ],
+          "MAX_COMPONENT_FDS": 4
+        },
+        "originalSpellingPreserved": true
+      },
+      {
+        "role": "resources",
+        "exactDeclarationCount": 3,
+        "values": {
+          "OUTPUT": "/mnt/development/projects/evidence/pinkha-w1-structural-native56-20261129-runtime1",
+          "MAX_COMPONENT_FDS": 6,
+          "MAX_CENSUS_ENTRIES": 100000,
+          "CENSUS_SECONDS": 8,
+          "OWNED_SIGNALS": [
+            2,
+            14,
+            15
+          ]
+        },
+        "originalSpellingPreserved": true
+      },
+      {
+        "role": "models",
+        "exactDeclarationCount": 1,
+        "values": {
+          "OWNED_SIGNALS": [
+            2,
+            14,
+            15
+          ]
+        },
+        "originalSpellingPreserved": true
+      },
+      {
+        "role": "osuserInputs",
+        "exactDeclarationCount": 2,
+        "values": {
+          "MAX_FDS": 8,
+          "MAX_OPS": 262144,
+          "MAX_NAMESPACES": 4096,
+          "MAX_LINKS": 1024,
+          "OWNED_SIGNALS": [
+            2,
+            14,
+            15
+          ]
+        },
+        "originalSpellingPreserved": true
+      },
+      {
+        "role": "owned",
+        "exactDeclarationCount": 3,
+        "values": {
+          "MAX_FDS": 8,
+          "MAX_OBSERVATIONS": 32768,
+          "SIGNALS": [
+            2,
+            14,
+            15
+          ]
+        },
+        "originalSpellingPreserved": true
+      },
+      {
+        "role": "aggregate",
+        "exactDeclarationCount": 2,
+        "values": {
+          "OWNED_SIGNALS": [
+            2,
+            14,
+            15
+          ],
+          "MAX_OWNER_FDS": 24,
+          "MAX_OWNER_OPS": 262144
+        },
+        "originalSpellingPreserved": true
+      }
+    ],
+    "constructorBoundary": "Five original constructors are not called. Exact original inert self-assignment nodes initialize the already-created fixture object; the original validation, source-map reads and runtime admission paths are not presented as executed. OwnerFiles.__init__ is selected whole and its complete pure body is called.",
+    "inertAssignmentDependencies": "Source fixture supplies self.roots before exact frozenset(self.roots.values()). Models supply fixed preparation_fd=101 for the literal label map. Owned fixtures use the declared MAX_FDS=8 in the exact [None]*MAX_FDS assignment. All other selected assignment values are literal containers/scalars/None or chained/parallel literal assignments. Actual assignment targets and source nodes remain unchanged.",
+    "sourceExecutionBoundary": "load_subject parses the whole received source only to locate exact original nodes. checked_function refuses decorators, annotations, return annotations, type parameters, type comments and nonliteral defaults. The constructed module contains only selected whole global functions, a plain class of selected original methods and the generated wrapper around exact inert assignment nodes. Original imports/main/top-level statements/class bases are not executed.",
+    "noCSourceParseOrExecution": true
+  },
+  "dependencyClosure": {
+    "status": "NO_UNRESOLVED_FREE_GLOBAL_OR_DIRECT_SELF_CALL",
+    "method": "All51 complete selected bodies were read. A received-text token/name inventory excluding literal strings/comments and accounting for each function's arguments, locals, comprehensions and keyword labels was checked against the actual closed builtins, selected source globals, exact constants and injected pure/fake objects. This is a source review, not an independent Python AST execution or a general Python dependency analyzer.",
+    "perFunction": [
+      {
+        "role": "source",
+        "name": "need",
+        "freeGlobals": [
+          "RuntimeError"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "source",
+        "name": "full11",
+        "freeGlobals": [
+          "getattr",
+          "str"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "source",
+        "name": "owner5",
+        "freeGlobals": [
+          "full11"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "source",
+        "name": "private_directory",
+        "freeGlobals": [
+          "need",
+          "stat"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "source",
+        "name": "tick",
+        "freeGlobals": [
+          "full11",
+          "need",
+          "os",
+          "owner5",
+          "private_directory"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "source",
+        "name": "acquire",
+        "freeGlobals": [
+          "BaseException",
+          "MAX_COMPONENT_FDS",
+          "OWNED_SIGNALS",
+          "len",
+          "need",
+          "os",
+          "signal",
+          "str",
+          "type"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "source",
+        "name": "close",
+        "freeGlobals": [
+          "BaseException",
+          "MAX_COMPONENT_FDS",
+          "OWNED_SIGNALS",
+          "len",
+          "need",
+          "os",
+          "signal",
+          "str",
+          "type"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "source",
+        "name": "_cleanup_fds",
+        "freeGlobals": [
+          "BaseException",
+          "MAX_COMPONENT_FDS",
+          "len",
+          "reversed",
+          "str",
+          "tuple",
+          "type"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "source",
+        "name": "_fd_custody",
+        "freeGlobals": [
+          "len",
+          "list",
+          "tuple"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "source",
+        "name": "abort",
+        "freeGlobals": [
+          "OWNED_SIGNALS",
+          "need",
+          "signal",
+          "str"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "resources",
+        "name": "need",
+        "freeGlobals": [
+          "RuntimeError"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "resources",
+        "name": "full11",
+        "freeGlobals": [
+          "str"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "resources",
+        "name": "owner5",
+        "freeGlobals": [
+          "full11"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "resources",
+        "name": "directory_private",
+        "freeGlobals": [
+          "need",
+          "stat"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "resources",
+        "name": "check_deadline",
+        "freeGlobals": [
+          "need",
+          "time"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "resources",
+        "name": "acquire",
+        "freeGlobals": [
+          "BaseException",
+          "MAX_COMPONENT_FDS",
+          "OWNED_SIGNALS",
+          "len",
+          "need",
+          "os",
+          "signal",
+          "str",
+          "type"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "resources",
+        "name": "close_fd",
+        "freeGlobals": [
+          "BaseException",
+          "MAX_COMPONENT_FDS",
+          "OWNED_SIGNALS",
+          "len",
+          "need",
+          "os",
+          "signal",
+          "str",
+          "type"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "resources",
+        "name": "_cleanup_fds",
+        "freeGlobals": [
+          "BaseException",
+          "MAX_COMPONENT_FDS",
+          "len",
+          "reversed",
+          "str",
+          "tuple",
+          "type"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "resources",
+        "name": "_fd_custody",
+        "freeGlobals": [
+          "len",
+          "list",
+          "tuple"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "resources",
+        "name": "close",
+        "freeGlobals": [
+          "OWNED_SIGNALS",
+          "need",
+          "signal",
+          "str"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "resources",
+        "name": "create_output",
+        "freeGlobals": [
+          "FileNotFoundError",
+          "OUTPUT",
+          "OWNED_SIGNALS",
+          "RuntimeError",
+          "directory_private",
+          "full11",
+          "list",
+          "need",
+          "os",
+          "owner5",
+          "signal",
+          "stat",
+          "str"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "models",
+        "name": "need",
+        "freeGlobals": [
+          "RuntimeError"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "models",
+        "name": "full11",
+        "freeGlobals": [
+          "str"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "models",
+        "name": "tick",
+        "freeGlobals": [
+          "full11",
+          "need",
+          "os"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "models",
+        "name": "acquire",
+        "freeGlobals": [
+          "BaseException",
+          "OWNED_SIGNALS",
+          "len",
+          "need",
+          "os",
+          "signal",
+          "str",
+          "type"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "models",
+        "name": "close_fd",
+        "freeGlobals": [
+          "BaseException",
+          "OWNED_SIGNALS",
+          "len",
+          "need",
+          "os",
+          "signal",
+          "str",
+          "type"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "models",
+        "name": "_cleanup_fds",
+        "freeGlobals": [
+          "BaseException",
+          "len",
+          "reversed",
+          "str",
+          "tuple",
+          "type"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "models",
+        "name": "_fd_custody",
+        "freeGlobals": [
+          "len",
+          "list",
+          "tuple"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "models",
+        "name": "abort",
+        "freeGlobals": [
+          "OWNED_SIGNALS",
+          "need",
+          "signal",
+          "str"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "osuserInputs",
+        "name": "need",
+        "freeGlobals": [
+          "RuntimeError"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "osuserInputs",
+        "name": "metadata11",
+        "freeGlobals": [
+          "str"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "osuserInputs",
+        "name": "tick",
+        "freeGlobals": [
+          "MAX_FDS",
+          "MAX_OPS",
+          "int",
+          "len",
+          "metadata11",
+          "need",
+          "os",
+          "time"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "osuserInputs",
+        "name": "acquire",
+        "freeGlobals": [
+          "BaseException",
+          "MAX_FDS",
+          "OWNED_SIGNALS",
+          "len",
+          "need",
+          "os",
+          "signal",
+          "str",
+          "type"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "osuserInputs",
+        "name": "close_fd",
+        "freeGlobals": [
+          "BaseException",
+          "MAX_FDS",
+          "OWNED_SIGNALS",
+          "len",
+          "need",
+          "os",
+          "signal",
+          "str",
+          "type"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "osuserInputs",
+        "name": "_cleanup_fds",
+        "freeGlobals": [
+          "BaseException",
+          "MAX_FDS",
+          "len",
+          "reversed",
+          "str",
+          "tuple",
+          "type"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "osuserInputs",
+        "name": "_fd_custody",
+        "freeGlobals": [
+          "len",
+          "list",
+          "tuple"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "osuserInputs",
+        "name": "close",
+        "freeGlobals": [
+          "OWNED_SIGNALS",
+          "need",
+          "signal",
+          "str"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "owned",
+        "name": "need",
+        "freeGlobals": [
+          "RuntimeError"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "owned",
+        "name": "metadata",
+        "freeGlobals": [
+          "str"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "owned",
+        "name": "owner5",
+        "freeGlobals": [
+          "metadata"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "owned",
+        "name": "ordinary_directory",
+        "freeGlobals": [
+          "need",
+          "stat"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "owned",
+        "name": "tick",
+        "freeGlobals": [
+          "MAX_FDS",
+          "MAX_OBSERVATIONS",
+          "len",
+          "need",
+          "ordinary_directory",
+          "os",
+          "owner5",
+          "time"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "owned",
+        "name": "acquire",
+        "freeGlobals": [
+          "BaseException",
+          "MAX_FDS",
+          "SIGNALS",
+          "int",
+          "len",
+          "max",
+          "need",
+          "signal",
+          "type"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "owned",
+        "name": "close_fd",
+        "freeGlobals": [
+          "BaseException",
+          "SIGNALS",
+          "int",
+          "need",
+          "os",
+          "signal",
+          "str",
+          "type"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "owned",
+        "name": "close",
+        "freeGlobals": [
+          "BaseException",
+          "MAX_FDS",
+          "all",
+          "len",
+          "list",
+          "need",
+          "reversed",
+          "str",
+          "type"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "aggregate",
+        "name": "need",
+        "freeGlobals": [
+          "RuntimeError"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "aggregate",
+        "name": "__init__",
+        "freeGlobals": [
+          "callable",
+          "need"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "aggregate",
+        "name": "tick",
+        "freeGlobals": [
+          "MAX_OWNER_OPS",
+          "need"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "aggregate",
+        "name": "acquire",
+        "freeGlobals": [
+          "BaseException",
+          "MAX_OWNER_FDS",
+          "OWNED_SIGNALS",
+          "int",
+          "len",
+          "max",
+          "need",
+          "os",
+          "signal",
+          "str",
+          "type"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "aggregate",
+        "name": "close_fd",
+        "freeGlobals": [
+          "BaseException",
+          "OWNED_SIGNALS",
+          "need",
+          "os",
+          "signal",
+          "str",
+          "type"
+        ],
+        "unresolved": []
+      },
+      {
+        "role": "aggregate",
+        "name": "close",
+        "freeGlobals": [
+          "BaseException",
+          "need",
+          "reversed",
+          "str",
+          "tuple",
+          "type"
+        ],
+        "unresolved": []
+      }
+    ],
+    "calledMethodsAndObjects": [
+      {
+        "role": "source",
+        "selfCalls": [
+          "_cleanup_fds",
+          "_fd_custody",
+          "close",
+          "deadline",
+          "resource_guard",
+          "tick"
+        ],
+        "actualMethods": [
+          "tick",
+          "acquire",
+          "close",
+          "_cleanup_fds",
+          "_fd_custody",
+          "abort"
+        ],
+        "fixtureCallbacks": [
+          "deadline",
+          "resource_guard"
+        ],
+        "unresolved": [],
+        "globalObjects": {
+          "os": [
+            "close",
+            "fstat",
+            "get_inheritable"
+          ],
+          "signal": [
+            "SIG_BLOCK",
+            "SIG_SETMASK",
+            "pthread_sigmask"
+          ],
+          "stat": [
+            "S_IMODE",
+            "S_ISDIR"
+          ],
+          "time": []
+        }
+      },
+      {
+        "role": "resources",
+        "selfCalls": [
+          "_cleanup_fds",
+          "_fd_custody",
+          "acquire",
+          "check_deadline",
+          "close_fd",
+          "guard"
+        ],
+        "actualMethods": [
+          "check_deadline",
+          "acquire",
+          "close_fd",
+          "_cleanup_fds",
+          "_fd_custody",
+          "close",
+          "create_output"
+        ],
+        "fixtureCallbacks": [
+          "guard"
+        ],
+        "unresolved": [],
+        "globalObjects": {
+          "os": [
+            "O_CLOEXEC",
+            "O_DIRECTORY",
+            "O_NOATIME",
+            "O_NOFOLLOW",
+            "O_RDONLY",
+            "close",
+            "fchmod",
+            "fchown",
+            "fstat",
+            "fsync",
+            "get_inheritable",
+            "mkdir",
+            "open",
+            "stat"
+          ],
+          "signal": [
+            "SIG_BLOCK",
+            "SIG_SETMASK",
+            "pthread_sigmask"
+          ],
+          "stat": [
+            "S_IMODE",
+            "S_ISDIR"
+          ],
+          "time": [
+            "monotonic"
+          ]
+        }
+      },
+      {
+        "role": "models",
+        "selfCalls": [
+          "_cleanup_fds",
+          "_fd_custody",
+          "close_fd",
+          "deadline",
+          "resource_guard",
+          "tick"
+        ],
+        "actualMethods": [
+          "tick",
+          "acquire",
+          "close_fd",
+          "_cleanup_fds",
+          "_fd_custody",
+          "abort"
+        ],
+        "fixtureCallbacks": [
+          "deadline",
+          "resource_guard"
+        ],
+        "unresolved": [],
+        "globalObjects": {
+          "os": [
+            "close",
+            "fstat"
+          ],
+          "signal": [
+            "SIG_BLOCK",
+            "SIG_SETMASK",
+            "pthread_sigmask"
+          ],
+          "stat": [],
+          "time": []
+        }
+      },
+      {
+        "role": "osuserInputs",
+        "selfCalls": [
+          "_cleanup_fds",
+          "_fd_custody",
+          "checkpoint",
+          "close_fd",
+          "tick"
+        ],
+        "actualMethods": [
+          "tick",
+          "acquire",
+          "close_fd",
+          "_cleanup_fds",
+          "_fd_custody",
+          "close"
+        ],
+        "fixtureCallbacks": [
+          "checkpoint"
+        ],
+        "unresolved": [],
+        "globalObjects": {
+          "os": [
+            "close",
+            "fstat",
+            "set_inheritable"
+          ],
+          "signal": [
+            "SIG_BLOCK",
+            "SIG_SETMASK",
+            "pthread_sigmask"
+          ],
+          "stat": [],
+          "time": [
+            "monotonic"
+          ]
+        }
+      },
+      {
+        "role": "owned",
+        "selfCalls": [
+          "checkpoint",
+          "close_fd",
+          "tick"
+        ],
+        "actualMethods": [
+          "tick",
+          "acquire",
+          "close_fd",
+          "close"
+        ],
+        "fixtureCallbacks": [
+          "checkpoint"
+        ],
+        "unresolved": [],
+        "globalObjects": {
+          "os": [
+            "close",
+            "fstat"
+          ],
+          "signal": [
+            "SIG_BLOCK",
+            "SIG_SETMASK",
+            "pthread_sigmask"
+          ],
+          "stat": [
+            "S_IMODE",
+            "S_ISDIR"
+          ],
+          "time": [
+            "monotonic"
+          ]
+        }
+      },
+      {
+        "role": "aggregate",
+        "selfCalls": [
+          "check",
+          "close_fd",
+          "tick"
+        ],
+        "actualMethods": [
+          "__init__",
+          "tick",
+          "acquire",
+          "close_fd",
+          "close"
+        ],
+        "fixtureCallbacks": [
+          "check"
+        ],
+        "unresolved": [],
+        "globalObjects": {
+          "os": [
+            "close",
+            "get_inheritable"
+          ],
+          "signal": [
+            "SIG_BLOCK",
+            "SIG_SETMASK",
+            "pthread_sigmask"
+          ],
+          "stat": [],
+          "time": []
+        }
+      }
+    ],
+    "builtins": "The actual PURE_BUILTINS explicitly includes every used exception/container/type/iteration/conversion primitive, including RuntimeError, BaseException, FileNotFoundError, callable, getattr, max, len, tuple/list, reversed, sorted, all, type, int and str. No source importer/open/eval/exec primitive is supplied.",
+    "injectedObjects": "Only FakeOS, FakeSignal, fixed fake time.monotonic, pure stat operations and explicitly synthetic checkpoint/resource callbacks are supplied to actual methods. Every required FakeOS attribute/method and signal operation is present in the closed fixture. All selected direct self method calls resolve to included actual methods or the enumerated fixture callbacks.",
+    "callbacksAndClock": "Fixture installs OS/signal/time globals before invoking the actual pure aggregate constructor or any selected method. Source/model deadline and resource guards are checkpoint callbacks; resources.guard is the explicitly synthetic kwargs-checking callback; osuser/owned checkpoint and aggregate check return None. Cases execute serially; replacing a role's fake globals does not overlap an earlier active fixture."
+  },
+  "caseReview": {
+    "total": 64,
+    "sharedPatterns": 10,
+    "componentContexts": 6,
+    "extraResourceCases": 4,
+    "all64ExpectedNames": [
+      "source/normal-registration-and-close",
+      "source/operation-failure-before-fd",
+      "source/registration-failure-cleanup",
+      "source/registration-failure-uncertain-cleanup",
+      "source/uncertain-close-immediate-finally",
+      "source/foreign-or-borrowed-fd-exclusion",
+      "source/bookkeeping-failure-after-close",
+      "source/other-cleanup-keeps-uncertain-custody",
+      "source/diagnostic-allocation-keeps-custody",
+      "source/prospective-fd-ceiling",
+      "resources/normal-registration-and-close",
+      "resources/operation-failure-before-fd",
+      "resources/registration-failure-cleanup",
+      "resources/registration-failure-uncertain-cleanup",
+      "resources/uncertain-close-immediate-finally",
+      "resources/foreign-or-borrowed-fd-exclusion",
+      "resources/bookkeeping-failure-after-close",
+      "resources/other-cleanup-keeps-uncertain-custody",
+      "resources/diagnostic-allocation-keeps-custody",
+      "resources/prospective-fd-ceiling",
+      "models/normal-registration-and-close",
+      "models/operation-failure-before-fd",
+      "models/registration-failure-cleanup",
+      "models/registration-failure-uncertain-cleanup",
+      "models/uncertain-close-immediate-finally",
+      "models/foreign-or-borrowed-fd-exclusion",
+      "models/bookkeeping-failure-after-close",
+      "models/other-cleanup-keeps-uncertain-custody",
+      "models/diagnostic-allocation-keeps-custody",
+      "models/prospective-fd-ceiling",
+      "osuserInputs/normal-registration-and-close",
+      "osuserInputs/operation-failure-before-fd",
+      "osuserInputs/registration-failure-cleanup",
+      "osuserInputs/registration-failure-uncertain-cleanup",
+      "osuserInputs/uncertain-close-immediate-finally",
+      "osuserInputs/foreign-or-borrowed-fd-exclusion",
+      "osuserInputs/bookkeeping-failure-after-close",
+      "osuserInputs/other-cleanup-keeps-uncertain-custody",
+      "osuserInputs/diagnostic-allocation-keeps-custody",
+      "osuserInputs/prospective-fd-ceiling",
+      "owned/normal-registration-and-close",
+      "owned/operation-failure-before-fd",
+      "owned/registration-failure-cleanup",
+      "owned/registration-failure-uncertain-cleanup",
+      "owned/uncertain-close-immediate-finally",
+      "owned/foreign-or-borrowed-fd-exclusion",
+      "owned/bookkeeping-failure-after-close",
+      "owned/other-cleanup-keeps-uncertain-custody",
+      "owned/diagnostic-allocation-keeps-custody",
+      "owned/prospective-fd-ceiling",
+      "aggregate/normal-registration-and-close",
+      "aggregate/operation-failure-before-fd",
+      "aggregate/registration-failure-cleanup",
+      "aggregate/registration-failure-uncertain-cleanup",
+      "aggregate/uncertain-close-immediate-finally",
+      "aggregate/foreign-or-borrowed-fd-exclusion",
+      "aggregate/bookkeeping-failure-after-close",
+      "aggregate/other-cleanup-keeps-uncertain-custody",
+      "aggregate/diagnostic-allocation-keeps-custody",
+      "aggregate/prospective-fd-ceiling",
+      "resources/new-exclusive-sgid-normalization",
+      "resources/changed-inode-refuses-normalization",
+      "resources/preexisting-output-refused",
+      "resources/fchown-failure-preserves-custody"
+    ],
+    "mapping": "The first60 case IDs are sourceOrder × ten local caseNames. The final four are resources/ plus the corrected local resourceCaseNames. This exact generated list equals the frozen expectedCaseNames. All branch literals and return labels were independently joined.",
+    "actualMethodCalls": "Fixture.acquire/release/finish delegate to the exact selected production methods. The fixture does not implement a replacement descriptor-custody algorithm. Normal methods remain subject to their original source guards, exact supplied constants and explicit callback context.",
+    "assertionMeaning": [
+      {
+        "pattern": "normal-registration-and-close",
+        "meaning": "The actual acquire must record FD201; actual release must close exactly once and clear state; actual abort/close must agree with the simulated live set and borrowed roots."
+      },
+      {
+        "pattern": "operation-failure-before-fd",
+        "meaning": "The precise injected exception object must propagate before any acquisition/close/pending custody. Positive later descriptor closure does not relabel the earlier operation as successful."
+      },
+      {
+        "pattern": "registration-failure-cleanup",
+        "meaning": "The fake container commits insertion before raising. Each real emergency path must close once. N's four conservative records remain failed/marked; E's two owners may remove positively closed committed state while retaining failed=True. The case accepts only each exact source behavior, not native success."
+      },
+      {
+        "pattern": "registration-failure-uncertain-cleanup",
+        "meaning": "Registration fails before insertion and emergency close releases then raises. The original registration exception remains exact, pending custody remains, and simulated numeric reuse proves neither immediate-finally nor final cleanup closes that number again."
+      },
+      {
+        "pattern": "uncertain-close-immediate-finally",
+        "meaning": "A successful registration followed by release-then-raise preserves sticky uncertainty. The subsequent exact guard and final refusal must occur with one close and untouched unrelated reused descriptor."
+      },
+      {
+        "pattern": "foreign-or-borrowed-fd-exclusion",
+        "meaning": "Each real component protects the borrowed root, and the aggregate protects its ownership set; the precise guard refuses before any fake close. This does not claim exhaustive foreign-number behavior beyond the fixed input."
+      },
+      {
+        "pattern": "bookkeeping-failure-after-close",
+        "meaning": "Actual close succeeds but registry removal raises. Reused numeric identity cannot be retried; failed custody remains visible and final positive closure is refused."
+      },
+      {
+        "pattern": "other-cleanup-keeps-uncertain-custody",
+        "meaning": "Cleanup closes the earlier normal descriptor once without overwriting, clearing or retrying the second uncertain pending descriptor."
+      },
+      {
+        "pattern": "diagnostic-allocation-keeps-custody",
+        "meaning": "After close releases/raises, diagnostic append itself raises the exact injected MemoryError. Premarked custody and failed state must survive and prevent both retry and false final closure."
+      },
+      {
+        "pattern": "prospective-fd-ceiling",
+        "meaning": "Actual acquire fills the unchanged4/6/4/8/8/24 slots, then its next call must refuse before another fake acquisition. Final actual cleanup closes each admitted number once."
+      },
+      {
+        "pattern": "resources/new-exclusive-sgid-normalization",
+        "meaning": "The actual create_output method reaches both explicit guard callback sites, exclusive mkdir/open, exact flags, fchown/fchmod, same-inode/name checks, two fsync requests and exact two-key return. Borrowed roots remain unchanged."
+      },
+      {
+        "pattern": "resources/changed-inode-refuses-normalization",
+        "meaning": "The synthetic inode changes after fchmod. The actual continuity guard refuses, leaves normalization incomplete and the new FD owned, and prevents fsync success."
+      },
+      {
+        "pattern": "resources/preexisting-output-refused",
+        "meaning": "The actual existing-name branch refuses before any fake creation/open/normalization or descriptor close of that root."
+      },
+      {
+        "pattern": "resources/fchown-failure-preserves-custody",
+        "meaning": "The exact fchown exception propagates before chmod/fsync; the incomplete ownership record and fresh descriptor remain visible until actual final cleanup closes once."
+      }
+    ],
+    "exceptionPrecision": "exact_error requires object identity with the injected exception. guard_refusal requires exact RuntimeError type and the source-specific guard fragment; state, mask, borrowed-owner and close-history checks are additional, so an unrelated exception does not satisfy a case.",
+    "positiveClosurePrecision": "At every positive terminal case, no actual fixture custody and no fake owned descriptors remain. At negative terminal cases, sticky failed state and custody must remain. Simulated close errors may model already-released numbers; unrelated reuse is explicitly checked.",
+    "notClaimed": "No exhaustive interpreter interleaving, real signal timing, CPython allocator failure semantics, kernel close behavior, actual SGID enforcement, physical file permissions, resource floor admission, source/GNU/cache qualification or native event is established by this synthetic worker."
+  },
+  "reviewResult": {
+    "remainingConcreteFindings": 0,
+    "initialCFindings": 2,
+    "initialCFindingsClosed": 2,
+    "RootEmissionDeltaMechanicallyJoined": true,
+    "noSourceAssertionRelaxation": true,
+    "noOriginalSourceBodyChanged": true,
+    "actualRunAtFreeze": null,
+    "workerHostRunOwner": "Root",
+    "allNativeEventsRemainPending": true
+  },
+  "activity": {
+    "GitWholeReads": true,
+    "receivedByteHashAndStringAnalysis": true,
+    "PythonASTParseByC": false,
+    "PythonImportOrExecutionByC": false,
+    "hostTargetRead": false,
+    "hostTargetWrite": false,
+    "child": false,
+    "networkOrGNU": false,
+    "sourceEditedByC": false
+  }
+}

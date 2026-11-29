@@ -1,0 +1,606 @@
+{
+  "schema": "pinkha-sdk838-exact-two-control-installer-entry-derivation-v1",
+  "status": "SOURCE_ONLY_WHOLE_FORWARD_AND_INVERSE_NO_PARSE_OR_EXECUTION",
+  "installer": {
+    "before": {
+      "gitBlob": "a8b059d9961abcd69d512947053351168f089755",
+      "bytes": 1668998,
+      "sha256": "141d7e1c3c397d5cae6b8b1fd80edc81ccaa46222b5bd3068cab9803ea0b3aa9"
+    },
+    "after": {
+      "gitBlob": "b2867dea32b2c603c51eb58582232fda6877bded",
+      "bytes": 819886,
+      "sha256": "c89333f668c7885760beac9fd5e4faecd9a564b15c73285e962c561cd8cd5286"
+    },
+    "rules": [
+      {
+        "label": "whole-two-control-payload",
+        "count": 1,
+        "beforeOffsets": [
+          96
+        ],
+        "afterOffsets": [
+          96
+        ],
+        "beforeSHA256": "141d7e1c3c397d5cae6b8b1fd80edc81ccaa46222b5bd3068cab9803ea0b3aa9",
+        "afterSHA256": "4f0b87de58347b83fcd29e09828f58788387b891c0b72970f176de34385386c5",
+        "beforeSpan": {
+          "source": {
+            "gitBlob": "a8b059d9961abcd69d512947053351168f089755",
+            "bytes": 1668998,
+            "sha256": "141d7e1c3c397d5cae6b8b1fd80edc81ccaa46222b5bd3068cab9803ea0b3aa9"
+          },
+          "byteOffset": 96,
+          "bytes": 1661908,
+          "sha256": "d97088eebb25fff57777250eebafa43000cb82f3ae8be0896673403e106dde89"
+        },
+        "afterSpan": {
+          "source": {
+            "gitBlob": "b2867dea32b2c603c51eb58582232fda6877bded",
+            "bytes": 819886,
+            "sha256": "c89333f668c7885760beac9fd5e4faecd9a564b15c73285e962c561cd8cd5286"
+          },
+          "byteOffset": 96,
+          "bytes": 809987,
+          "sha256": "d66423f797462e34578c7631e8589608f0e0c7224e8a5216e8d09944ba6a7b00"
+        },
+        "reconstruction": "Extract exactly these UTF-8/ASCII byte spans from the whole immutable source blobs. They contain the complete ROWS=json.loads(...) line, including both complete canonical base64 payload rows. Treat extracted text as this rule's complete before/after literal; all subsequent offsets/hashes are for each successive intermediate body."
+      },
+      {
+        "label": "fresh-sdk-path-and-schema-labels",
+        "before": "sdk827",
+        "after": "sdk838",
+        "count": 4,
+        "beforeOffsets": [
+          810120,
+          810197,
+          811965,
+          812863
+        ],
+        "afterOffsets": [
+          810120,
+          810197,
+          811965,
+          812863
+        ],
+        "beforeSHA256": "4f0b87de58347b83fcd29e09828f58788387b891c0b72970f176de34385386c5",
+        "afterSHA256": "0fdd0edd50e89859f4549f8eaaac853cb799400b239ee91c883e7dda18d16cfb"
+      },
+      {
+        "label": "controller-basename",
+        "before": "qualify_metadata827.py",
+        "after": "qualify_metadata838.py",
+        "count": 2,
+        "beforeOffsets": [
+          812346,
+          813005
+        ],
+        "afterOffsets": [
+          812346,
+          813005
+        ],
+        "beforeSHA256": "0fdd0edd50e89859f4549f8eaaac853cb799400b239ee91c883e7dda18d16cfb",
+        "afterSHA256": "92d739c50a6ba519a508c0fc11f9b25e74696b583c6732103b96489f5ee5d5d3"
+      },
+      {
+        "label": "packet-exact-counts",
+        "before": "len(packet[\"files\"])==42 and len(packet[\"originals\"])==790",
+        "after": "len(packet[\"files\"])==12 and len(packet[\"originals\"])==830",
+        "count": 1,
+        "beforeOffsets": [
+          812910
+        ],
+        "afterOffsets": [
+          812910
+        ],
+        "beforeSHA256": "92d739c50a6ba519a508c0fc11f9b25e74696b583c6732103b96489f5ee5d5d3",
+        "afterSHA256": "ebb6df5ad337280e9379ada15024e729ec263072e2ee2f6ce0480be04356295f"
+      },
+      {
+        "label": "current-wrapper-hash",
+        "before": "522baf325f562767d72f558537035460f8889f0f8942a9e9d99921f7f8581fe9",
+        "after": "2be72dba5286a1eca7180bc2622514e701e0df3b2b3e6536ce76f346bc7a64b7",
+        "count": 1,
+        "beforeOffsets": [
+          813438
+        ],
+        "afterOffsets": [
+          813438
+        ],
+        "beforeSHA256": "ebb6df5ad337280e9379ada15024e729ec263072e2ee2f6ce0480be04356295f",
+        "afterSHA256": "92cbb391bce33c26b6ea9af1259ffe954bd4e50796fe63de70593f4a6bf4f841"
+      },
+      {
+        "label": "defer-closed-limits-to-reported-try",
+        "before": "resource.setrlimit(resource.RLIMIT_AS,(268435456,268435456))\nresource.setrlimit(resource.RLIMIT_CPU,(8,9))\nresource.setrlimit(resource.RLIMIT_FSIZE,(2097152,2097152))\nresource.setrlimit(resource.RLIMIT_NOFILE,(32,32))\nresource.setrlimit(resource.RLIMIT_CORE,(0,0))\n",
+        "after": "",
+        "count": 1,
+        "beforeOffsets": [
+          810266
+        ],
+        "afterOffsets": [
+          810266
+        ],
+        "beforeSHA256": "92cbb391bce33c26b6ea9af1259ffe954bd4e50796fe63de70593f4a6bf4f841",
+        "afterSHA256": "d85849154c294fc632e99bb0a6232f5f62b8a61837a0bc88e961403c0f9ded76"
+      },
+      {
+        "label": "fixed-preallocated-masked-descriptor-custody",
+        "before": "fds=[];success=False\n",
+        "after": "fds=[None]*32\nfd_failed=False\nsuccess=False\nSTOP={signal.SIGALRM,signal.SIGTERM,signal.SIGINT}\ndef stop(number,frame):\n raise RuntimeError(\"installer interrupted by signal \"+str(number))\nfor number in (signal.SIGTERM,signal.SIGINT):signal.signal(number,stop)\nsignal.pthread_sigmask(signal.SIG_UNBLOCK,STOP)\ndef resource_limits():\n rows=[]\n for name,kind,wanted in ((\"AS\",resource.RLIMIT_AS,(268435456,268435456)),(\"CPU\",resource.RLIMIT_CPU,(8,9)),(\"FSIZE\",resource.RLIMIT_FSIZE,(2097152,2097152)),(\"NOFILE\",resource.RLIMIT_NOFILE,(32,32)),(\"CORE\",resource.RLIMIT_CORE,(0,0))):\n  before=resource.getrlimit(kind)\n  applied=tuple(cap if old==resource.RLIM_INFINITY else min(old,cap) for old,cap in zip(before,wanted))\n  need(applied[0]<=applied[1],\"ordered inherited hard/soft limits\")\n  resource.setrlimit(kind,applied)\n  need(resource.getrlimit(kind)==applied,\"exact preserved-or-lowered resource limit\")\n  rows.append({\"name\":name,\"before\":list(before),\"requested\":list(wanted),\"applied\":list(applied)})\n return rows\ndef open_fd(path,flags,mode=None,dir_fd=None):\n check()\n need(not fd_failed,\"sticky descriptor custody failure\")\n index=next((i for i,row in enumerate(fds) if row is None),None)\n need(index is not None,\"fixed32 descriptor custody slots\")\n row=[None,os.fsdecode(path),False]\n previous=signal.pthread_sigmask(signal.SIG_BLOCK,STOP)\n try:\n  fds[index]=row\n  try:\n   fd=os.open(path,flags,0o777 if mode is None else mode,dir_fd=dir_fd)\n  except BaseException:\n   fds[index]=None\n   raise\n  row[0]=fd\n  return fd\n finally:signal.pthread_sigmask(signal.SIG_SETMASK,previous)\ndef close_fd(fd):\n global fd_failed\n index=next((i for i,row in enumerate(fds) if row is not None and row[0]==fd),None)\n need(index is not None and not fds[index][2],\"one owned close, never retry uncertainty\")\n previous=signal.pthread_sigmask(signal.SIG_BLOCK,STOP)\n try:\n  row=fds[index]\n  row[2]=True\n  try:\n   os.close(fd)\n   fds[index]=None\n  except BaseException as error:\n   fd_failed=True\n   R[\"cleanupErrors\"].append({\"fd\":fd,\"path\":row[1],\"error\":type(error).__name__+\": \"+str(error)[:200]})\n   raise\n finally:signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n",
+        "count": 1,
+        "beforeOffsets": [
+          811856
+        ],
+        "afterOffsets": [
+          811856
+        ],
+        "beforeSHA256": "d85849154c294fc632e99bb0a6232f5f62b8a61837a0bc88e961403c0f9ded76",
+        "afterSHA256": "f3aac673b8ad850663431737399079c6a37e464b79803955f067d1e2338dd882"
+      },
+      {
+        "label": "guarded-limits-and-exact-entry-shape",
+        "before": "try:\n need(os.uname().nodename==\"torah-social\" and os.uname().machine==\"aarch64\" and os.getuid()==os.geteuid()==0 and sys.flags.optimize==0,\"fixed current root Oracle\")",
+        "after": "try:\n R[\"resourceLimits\"]=resource_limits()\n need(os.uname().nodename==\"torah-social\" and os.uname().machine==\"aarch64\" and os.getuid()==os.geteuid()==os.getgid()==os.getegid()==0 and sys.flags.optimize==0 and sys.flags.isolated==1 and sys.dont_write_bytecode,\"fixed isolated root Oracle\")\n need(len(sys.argv)==1 and os.path.isabs(sys.argv[0]) and os.path.basename(sys.argv[0])==\"install_metadata838_controls.py\",\"exact source-pinned installer basename and closed argv\")\n R[\"installerArgv\"]=list(sys.argv)\n R[\"installerSourceBinding\"]=\"Exact whole source bytes and Git/SHA admitted by the separate Root bootstrap before this same-PID invocation.\"",
+        "count": 1,
+        "beforeOffsets": [
+          814013
+        ],
+        "afterOffsets": [
+          814013
+        ],
+        "beforeSHA256": "f3aac673b8ad850663431737399079c6a37e464b79803955f067d1e2338dd882",
+        "afterSHA256": "7b77d2130a40d4fbfdead7b21fc690d2f385c18edbacbfb5c3c5263762bdbfc7"
+      },
+      {
+        "label": "prospective-payload-file-size",
+        "before": "  raw.decode(\"utf-8\",errors=\"strict\");decoded.append(raw)",
+        "after": "  need(0<len(raw)<=2097152,\"unchanged per-file2MiB installation ceiling\")\n  raw.decode(\"utf-8\",errors=\"strict\");decoded.append(raw)",
+        "count": 1,
+        "beforeOffsets": [
+          815091
+        ],
+        "afterOffsets": [
+          815091
+        ],
+        "beforeSHA256": "7b77d2130a40d4fbfdead7b21fc690d2f385c18edbacbfb5c3c5263762bdbfc7",
+        "afterSHA256": "fdff5ee7d577f0404a70c2f01b4833091d302a904c6961e20f7636085579f287"
+      },
+      {
+        "label": "owned-leaf-open",
+        "before": " f=os.open(name,os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC,dir_fd=d)",
+        "after": " f=open_fd(name,os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC,dir_fd=d)",
+        "count": 1,
+        "beforeOffsets": [
+          811128
+        ],
+        "afterOffsets": [
+          811128
+        ],
+        "beforeSHA256": "fdff5ee7d577f0404a70c2f01b4833091d302a904c6961e20f7636085579f287",
+        "afterSHA256": "8f9d6a7b59d9a16e06f844c19aa9455fe04f6d5eb829dbf425ee6993888b645f"
+      },
+      {
+        "label": "owned-leaf-closes",
+        "before": "finally:os.close(f)",
+        "after": "finally:close_fd(f)",
+        "count": 2,
+        "beforeOffsets": [
+          811660,
+          817811
+        ],
+        "afterOffsets": [
+          811660,
+          817811
+        ],
+        "beforeSHA256": "8f9d6a7b59d9a16e06f844c19aa9455fe04f6d5eb829dbf425ee6993888b645f",
+        "afterSHA256": "9a388e8bcaadc1079796a78123e383932f316041b17994944cb4db0f9d84b361"
+      },
+      {
+        "label": "owned-root-open",
+        "before": " d=os.open(\"/\",os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC);fds.append(d)",
+        "after": " d=open_fd(\"/\",os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC)",
+        "count": 1,
+        "beforeOffsets": [
+          816061
+        ],
+        "afterOffsets": [
+          816061
+        ],
+        "beforeSHA256": "9a388e8bcaadc1079796a78123e383932f316041b17994944cb4db0f9d84b361",
+        "afterSHA256": "7c089d480d3023f6c10b1d0e710b3bd2463dc1319aa3553a6585bfc3459b0da1"
+      },
+      {
+        "label": "owned-ancestor-open",
+        "before": "  q=os.open(name,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC,dir_fd=d);fds.append(q);d=q",
+        "after": "  q=open_fd(name,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC,dir_fd=d);d=q",
+        "count": 1,
+        "beforeOffsets": [
+          816172
+        ],
+        "afterOffsets": [
+          816172
+        ],
+        "beforeSHA256": "7c089d480d3023f6c10b1d0e710b3bd2463dc1319aa3553a6585bfc3459b0da1",
+        "afterSHA256": "7482cce20b2c416999d3695aadf3128ece7dddb4beac4ca106655f5818161b54"
+      },
+      {
+        "label": "owned-preparation-open",
+        "before": " q=os.open(prepname,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC,dir_fd=d);fds.append(q)",
+        "after": " q=open_fd(prepname,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC,dir_fd=d)",
+        "count": 1,
+        "beforeOffsets": [
+          817111
+        ],
+        "afterOffsets": [
+          817111
+        ],
+        "beforeSHA256": "7482cce20b2c416999d3695aadf3128ece7dddb4beac4ca106655f5818161b54",
+        "afterSHA256": "674211dbf9df6377137cfbdb39fef4a70f34927960acfb45a8c6254e237e9933"
+      },
+      {
+        "label": "owned-exclusive-leaf-open",
+        "before": "  f=os.open(r[\"name\"],os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW|os.O_CLOEXEC,0o600,dir_fd=q)",
+        "after": "  f=open_fd(r[\"name\"],os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW|os.O_CLOEXEC,0o600,dir_fd=q)",
+        "count": 1,
+        "beforeOffsets": [
+          817478
+        ],
+        "afterOffsets": [
+          817478
+        ],
+        "beforeSHA256": "674211dbf9df6377137cfbdb39fef4a70f34927960acfb45a8c6254e237e9933",
+        "afterSHA256": "c5380e0e1d279ec18cfa6208738983f2bae3dd5cf480670a4a0e2431b4de1154"
+      },
+      {
+        "label": "bounded-exact-two-name-census",
+        "before": " with os.scandir(q) as it:names=sorted(x.name for x in it)",
+        "after": " names=[]\n with os.scandir(q) as it:\n  for item in it:\n   check();need(len(names)<2,\"only two installed names\");names.append(item.name)\n names.sort()",
+        "count": 1,
+        "beforeOffsets": [
+          818046
+        ],
+        "afterOffsets": [
+          818046
+        ],
+        "beforeSHA256": "c5380e0e1d279ec18cfa6208738983f2bae3dd5cf480670a4a0e2431b4de1154",
+        "afterSHA256": "4f9b550a07c1a4ce89ab878b1588bef210e16a6063cfd5e51685c60379031e41"
+      },
+      {
+        "label": "retain-uncertain-custody-through-terminal-cleanup",
+        "before": " while fds:\n  try:os.close(fds.pop())\n  except BaseException as e:R[\"cleanupErrors\"].append(str(e)[:200])\nif R[\"cleanupErrors\"]:success=False;R[\"status\"]=\"FAIL\"\nR[\"allOwnedDescriptorsClosed\"]=not R[\"cleanupErrors\"];R[\"seconds\"]=time.monotonic()-START",
+        "after": " for row in reversed(fds):\n  if row is not None and row[0] is not None and not row[2]:\n   try:close_fd(row[0])\n   except BaseException:pass\nR[\"unresolvedDescriptorCustody\"]=[{\"fd\":row[0],\"path\":row[1],\"uncertain\":row[2]} for row in fds if row is not None]\nif R[\"cleanupErrors\"] or R[\"unresolvedDescriptorCustody\"] or fd_failed:success=False;R[\"status\"]=\"FAIL\"\nR[\"allOwnedDescriptorsClosed\"]=not any(row is not None for row in fds) and not fd_failed\nR[\"seconds\"]=time.monotonic()-START",
+        "count": 1,
+        "beforeOffsets": [
+          819030
+        ],
+        "afterOffsets": [
+          819030
+        ],
+        "beforeSHA256": "4f9b550a07c1a4ce89ab878b1588bef210e16a6063cfd5e51685c60379031e41",
+        "afterSHA256": "fa85e2fe2c391265078a881a043667da2b8c2119cdb4efda69ec5482e81a9f5c"
+      },
+      {
+        "label": "bounded-failure-emission-preserves-trigger",
+        "before": "need(len(raw)<=16384,\"bounded original installer stdout\");check()\nsys.stdout.buffer.write(raw);sys.stdout.buffer.flush()\nsignal.setitimer(signal.ITIMER_REAL,0)",
+        "after": "need(len(raw)<=16384,\"bounded original installer stdout\")\nneed(time.monotonic()-START<30,\"original absolute final-emission bound\")\nif success:check()\nsys.stdout.buffer.write(raw);sys.stdout.buffer.flush()\nif success:check()\nsignal.setitimer(signal.ITIMER_REAL,0)",
+        "count": 1,
+        "beforeOffsets": [
+          819585
+        ],
+        "afterOffsets": [
+          819585
+        ],
+        "beforeSHA256": "fa85e2fe2c391265078a881a043667da2b8c2119cdb4efda69ec5482e81a9f5c",
+        "afterSHA256": "c89333f668c7885760beac9fd5e4faecd9a564b15c73285e962c561cd8cd5286"
+      }
+    ],
+    "ruleCount": 18,
+    "occurrences": 23,
+    "wholeForwardExact": true,
+    "wholeInverseExact": true
+  },
+  "entry": {
+    "before": {
+      "gitBlob": "a154c8e1fbe117fbc1c44beb4a565c2dfac881c5",
+      "bytes": 6931,
+      "sha256": "20e351f452dad4bfae6df339a27643222735f7f676cdde4597a6d598893cde9b"
+    },
+    "after": {
+      "gitBlob": "aafcf7ee887e1abbf9b88520828d32dd7e0d7d36",
+      "bytes": 10111,
+      "sha256": "cf3dfedda22ef45cb803d10b57b1288371faaf89a47fc839974ac7da7e8f0004"
+    },
+    "rules": [
+      {
+        "label": "current-two-control-pins",
+        "before": "EXPECTED_FILES = json.loads(\"[{\\\"name\\\":\\\"qualify_native56_metadata.py\\\",\\\"gitBlob\\\":\\\"dbd35b6e0a2153685d52e40fa037d18ed68b4393\\\",\\\"bytes\\\":61900,\\\"sha256\\\":\\\"cfbf10919de2b9803bea1f46d3e5b6bfdb34fde2d6bc12f5256618c748ba17a4\\\"},{\\\"name\\\":\\\"source-packet.json\\\",\\\"gitBlob\\\":\\\"43e3dcf3f58c33d2b329087d581c166bed9ec6ab\\\",\\\"bytes\\\":2091019,\\\"sha256\\\":\\\"12bfd264d375e26a1b2a41828c98edc4d0d0346afdeb0b6c21c4602f700644df\\\"}]\")",
+        "after": "EXPECTED_FILES = json.loads(\"[{\\\"name\\\":\\\"qualify_metadata838.py\\\",\\\"gitBlob\\\":\\\"2f5ccf38e94ab24c9911e2de76ec28e77dea8ed1\\\",\\\"bytes\\\":45031,\\\"sha256\\\":\\\"895b0e90b48048fec71e368219064d0eda8b1f51fa3d52e0d63843e0db025d95\\\"},{\\\"name\\\":\\\"source-packet.json\\\",\\\"gitBlob\\\":\\\"045d5bdf99667ac3d337464b3153f0d794438f97\\\",\\\"bytes\\\":562134,\\\"sha256\\\":\\\"679091c49aa87758a369e5f3190346fe2a39abb8ab0ed339e11e91405f4f87f9\\\"}]\")",
+        "count": 1,
+        "beforeOffsets": [
+          186
+        ],
+        "afterOffsets": [
+          186
+        ],
+        "beforeSHA256": "20e351f452dad4bfae6df339a27643222735f7f676cdde4597a6d598893cde9b",
+        "afterSHA256": "7489cc3e0132162c4b3df3bc82f7e3d3c754689e82eb3157daaf1ecbc0c7501c"
+      },
+      {
+        "label": "fresh-sdk838-preparation-name",
+        "before": "structural-native56-20261129-metadata-preparation1",
+        "after": "structural-sdk838-20261129-metadata-preparation1",
+        "count": 3,
+        "beforeOffsets": [
+          625,
+          4015,
+          5977
+        ],
+        "afterOffsets": [
+          625,
+          4013,
+          5973
+        ],
+        "beforeSHA256": "7489cc3e0132162c4b3df3bc82f7e3d3c754689e82eb3157daaf1ecbc0c7501c",
+        "afterSHA256": "378e3a45b28e25a6670d03e1e53f66736d7ab7b0d4c4c60fce4429d53fcac57c"
+      },
+      {
+        "label": "current-controller-name",
+        "before": "qualify_native56_metadata.py",
+        "after": "qualify_metadata838.py",
+        "count": 3,
+        "beforeOffsets": [
+          2034,
+          5700,
+          6509
+        ],
+        "afterOffsets": [
+          2034,
+          5694,
+          6497
+        ],
+        "beforeSHA256": "378e3a45b28e25a6670d03e1e53f66736d7ab7b0d4c4c60fce4429d53fcac57c",
+        "afterSHA256": "69132df03544d37122528925006a3f047f48063ed314f05d81793d015beee406"
+      },
+      {
+        "label": "entry-identification",
+        "before": "native56",
+        "after": "SDK838",
+        "count": 2,
+        "beforeOffsets": [
+          873,
+          1219
+        ],
+        "afterOffsets": [
+          873,
+          1217
+        ],
+        "beforeSHA256": "69132df03544d37122528925006a3f047f48063ed314f05d81793d015beee406",
+        "afterSHA256": "d8f1206439dbf75b0eeebcb384a687a049222e85863a0575958bcebaff22130d"
+      },
+      {
+        "label": "fixed-custody-and-error-state",
+        "before": "HANDLES = []",
+        "after": "HANDLES = [None] * 32\nFD_FAILED = False\nCLOSE_ERRORS = []\nENTRY_ERROR = None\nSTOP = {signal.SIGALRM, signal.SIGTERM, signal.SIGINT}",
+        "count": 1,
+        "beforeOffsets": [
+          700
+        ],
+        "afterOffsets": [
+          700
+        ],
+        "beforeSHA256": "d8f1206439dbf75b0eeebcb384a687a049222e85863a0575958bcebaff22130d",
+        "afterSHA256": "3f370db12c7ce0f875e086593f477cade4c7c50d2c30b82d6a9f97209d6e71ff"
+      },
+      {
+        "label": "masked-once-only-physical-custody",
+        "before": "def opened(parent, name, owner):\n",
+        "after": "def acquire(path, flags, dir_fd=None):\n    check_time()\n    need(not FD_FAILED, \"sticky descriptor custody failure\")\n    index = next((i for i, row in enumerate(HANDLES) if row is None), None)\n    need(index is not None, \"fixed32 descriptor custody bound\")\n    row = [None, os.fsdecode(path), False]\n    previous = signal.pthread_sigmask(signal.SIG_BLOCK, STOP)\n    try:\n        HANDLES[index] = row\n        try:\n            fd = os.open(path, flags, dir_fd=dir_fd)\n        except BaseException:\n            HANDLES[index] = None\n            raise\n        row[0] = fd\n        return fd\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK, previous)\ndef release(fd):\n    global FD_FAILED\n    index = next((i for i, row in enumerate(HANDLES)\n                  if row is not None and row[0] == fd), None)\n    need(index is not None and not HANDLES[index][2],\n         \"one owned close; never retry a retained uncertain descriptor\")\n    previous = signal.pthread_sigmask(signal.SIG_BLOCK, STOP)\n    try:\n        row = HANDLES[index]\n        row[2] = True\n        try:\n            os.close(fd)\n            HANDLES[index] = None\n        except BaseException as error:\n            FD_FAILED = True\n            CLOSE_ERRORS.append({\"fd\": fd, \"path\": row[1],\n                                 \"error\": type(error).__name__ + \": \" + str(error)[:200]})\n            raise\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK, previous)\ndef opened(parent, name, owner):\n",
+        "count": 1,
+        "beforeOffsets": [
+          1364
+        ],
+        "afterOffsets": [
+          1364
+        ],
+        "beforeSHA256": "3f370db12c7ce0f875e086593f477cade4c7c50d2c30b82d6a9f97209d6e71ff",
+        "afterSHA256": "9109fc170d63ce2eaca1109ad01bacdccf5f25612c59fe680b4de9dcadec51cc"
+      },
+      {
+        "label": "ancestor-acquisition",
+        "before": "    fd = os.open(name, FLAGS, dir_fd=parent)\n    HANDLES.append(fd)",
+        "after": "    fd = acquire(name, FLAGS, dir_fd=parent)",
+        "count": 1,
+        "beforeOffsets": [
+          3019
+        ],
+        "afterOffsets": [
+          3019
+        ],
+        "beforeSHA256": "9109fc170d63ce2eaca1109ad01bacdccf5f25612c59fe680b4de9dcadec51cc",
+        "afterSHA256": "d9c98cba984533ff1f3213e87c4fb2e5fa0a9c6026c5070567ced61d3c6f8946"
+      },
+      {
+        "label": "closed-isolated-entry-shape",
+        "before": "need(sys.flags.isolated == 1 and sys.dont_write_bytecode, \"isolated no-bytecode Python\")\nneed(len(sys.argv) == 1, \"closed bootstrap arguments\")",
+        "after": "need(sys.flags.isolated == 1 and sys.flags.optimize == 0 and sys.dont_write_bytecode, \"isolated unoptimized no-bytecode Python\")\nneed(sys.argv == [\"-c\"], \"exact Python -I -B -c entry invocation\")",
+        "count": 1,
+        "beforeOffsets": [
+          3777
+        ],
+        "afterOffsets": [
+          3777
+        ],
+        "beforeSHA256": "d9c98cba984533ff1f3213e87c4fb2e5fa0a9c6026c5070567ced61d3c6f8946",
+        "afterSHA256": "02756cdb5d9267a927ac27b0e275a40fb99615ce287ea8458f4527f0f05245c8"
+      },
+      {
+        "label": "closed-original-installed-rows",
+        "before": "    need(type(row) is dict and row.get(\"path\") == PREP + \"/\" + expected[\"name\"] and",
+        "after": "    need(type(row) is dict and set(row) == {\"path\", \"bytes\", \"sha256\", \"gitBlob\", \"fullMetadata11\"} and row.get(\"path\") == PREP + \"/\" + expected[\"name\"] and",
+        "count": 1,
+        "beforeOffsets": [
+          4477
+        ],
+        "afterOffsets": [
+          4477
+        ],
+        "beforeSHA256": "02756cdb5d9267a927ac27b0e275a40fb99615ce287ea8458f4527f0f05245c8",
+        "afterSHA256": "6080e28c999599669e265db5289e55cf68eeb56e3cfddae230edd2472f958ce6"
+      },
+      {
+        "label": "preserved-inherited-headroom-and-absolute-signals",
+        "before": "resource.setrlimit(resource.RLIMIT_AS,(268435456,4294967296))\nresource.setrlimit(resource.RLIMIT_CPU,(60,60))\nresource.setrlimit(resource.RLIMIT_CORE,(0,0))\nsignal.signal(signal.SIGALRM,alarm)\nsignal.setitimer(signal.ITIMER_REAL,10)",
+        "after": "# The controller keeps its original CPU/AS/FSIZE policy. Reject tighter\n# inherited limits that it would otherwise increase; never relax that parent.\nfor kind, soft_required, hard_required in (\n        (resource.RLIMIT_AS, 268435456, 4294967296),\n        (resource.RLIMIT_CPU, 60, 60),\n        (resource.RLIMIT_FSIZE, 16777216, 16777216)):\n    before = resource.getrlimit(kind)\n    need((before[0] == resource.RLIM_INFINITY or before[0] >= soft_required) and\n         (before[1] == resource.RLIM_INFINITY or before[1] >= hard_required),\n         \"inherited original controller resource headroom\")\nfor kind, wanted in ((resource.RLIMIT_AS, (268435456,4294967296)),\n                     (resource.RLIMIT_CPU, (60,60)),\n                     (resource.RLIMIT_CORE, (0,0))):\n    before = resource.getrlimit(kind)\n    applied = tuple(cap if old == resource.RLIM_INFINITY else min(old, cap)\n                    for old, cap in zip(before, wanted))\n    resource.setrlimit(kind, applied)\n    need(resource.getrlimit(kind) == applied, \"exact preserved-or-lowered entry limits\")\nfor number in STOP:\n    signal.signal(number, alarm)\nsignal.pthread_sigmask(signal.SIG_UNBLOCK, STOP)\nsignal.setitimer(signal.ITIMER_REAL,10)",
+        "count": 1,
+        "beforeOffsets": [
+          5094
+        ],
+        "afterOffsets": [
+          5094
+        ],
+        "beforeSHA256": "6080e28c999599669e265db5289e55cf68eeb56e3cfddae230edd2472f958ce6",
+        "afterSHA256": "d623a15b009cca75cd63c3aee432b1b2a152f61b975a4b45bf08fc5fbe907f5e"
+      },
+      {
+        "label": "root-acquisition",
+        "before": "    root = os.open(\"/\",FLAGS)\n    HANDLES.append(root)",
+        "after": "    root = acquire(\"/\",FLAGS)",
+        "count": 1,
+        "beforeOffsets": [
+          6350
+        ],
+        "afterOffsets": [
+          6350
+        ],
+        "beforeSHA256": "d623a15b009cca75cd63c3aee432b1b2a152f61b975a4b45bf08fc5fbe907f5e",
+        "afterSHA256": "a06c1ce15b6c57a58abed88e577c9568bc534ba0e51612277f61fad644642adc"
+      },
+      {
+        "label": "leaf-acquisition",
+        "before": "        fd = os.open(name,os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC|os.O_NONBLOCK,dir_fd=prep)",
+        "after": "        fd = acquire(name,os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC|os.O_NONBLOCK,dir_fd=prep)",
+        "count": 1,
+        "beforeOffsets": [
+          7249
+        ],
+        "afterOffsets": [
+          7249
+        ],
+        "beforeSHA256": "a06c1ce15b6c57a58abed88e577c9568bc534ba0e51612277f61fad644642adc",
+        "afterSHA256": "7de472bce0209dd56a2a948513b97627fbce8eb93fdf1d9bb63e1948d8115a50"
+      },
+      {
+        "label": "explicit-unoptimized-compile",
+        "before": "                controller = compile(body,row[\"path\"],\"exec\")",
+        "after": "                controller = compile(body,row[\"path\"],\"exec\",dont_inherit=True,optimize=0)",
+        "count": 1,
+        "beforeOffsets": [
+          8332
+        ],
+        "afterOffsets": [
+          8332
+        ],
+        "beforeSHA256": "7de472bce0209dd56a2a948513b97627fbce8eb93fdf1d9bb63e1948d8115a50",
+        "afterSHA256": "2a014523a50396361653baee2317b75e10baaf666e8a7a70d5c664eb8b19d262"
+      },
+      {
+        "label": "one-leaf-close",
+        "before": "        finally:\n            os.close(fd)",
+        "after": "        finally:\n            release(fd)",
+        "count": 1,
+        "beforeOffsets": [
+          8469
+        ],
+        "afterOffsets": [
+          8469
+        ],
+        "beforeSHA256": "2a014523a50396361653baee2317b75e10baaf666e8a7a70d5c664eb8b19d262",
+        "afterSHA256": "e1830dac919150e954dc480d04606c7cb5bf6fcae388a89a85ead9615be831ce"
+      },
+      {
+        "label": "fatal-final-closure-preserves-original-error",
+        "before": "finally:\n    for fd in reversed(HANDLES):\n        os.close(fd)\n    HANDLES.clear()\ncheck_time()",
+        "after": "except BaseException as error:\n    ENTRY_ERROR = error\nfinally:\n    previous = signal.pthread_sigmask(signal.SIG_BLOCK, STOP)\n    try:\n        for row in reversed(HANDLES):\n            if row is not None and row[0] is not None and not row[2]:\n                try:\n                    release(row[0])\n                except BaseException:\n                    pass\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK, previous)\nif ENTRY_ERROR is not None:\n    raise ENTRY_ERROR\nneed(not FD_FAILED and not CLOSE_ERRORS and all(row is None for row in HANDLES),\n     \"all original entry descriptors positively closed before controller execution\")\ncheck_time()",
+        "count": 1,
+        "beforeOffsets": [
+          9236
+        ],
+        "afterOffsets": [
+          9236
+        ],
+        "beforeSHA256": "e1830dac919150e954dc480d04606c7cb5bf6fcae388a89a85ead9615be831ce",
+        "afterSHA256": "cf3dfedda22ef45cb803d10b57b1288371faaf89a47fc839974ac7da7e8f0004"
+      }
+    ],
+    "ruleCount": 15,
+    "occurrences": 20,
+    "wholeForwardExact": true,
+    "wholeInverseExact": true,
+    "actualBinding": null
+  },
+  "payloads": [
+    {
+      "name": "qualify_metadata838.py",
+      "gitBlob": "2f5ccf38e94ab24c9911e2de76ec28e77dea8ed1",
+      "bytes": 45031,
+      "sha256": "895b0e90b48048fec71e368219064d0eda8b1f51fa3d52e0d63843e0db025d95"
+    },
+    {
+      "name": "source-packet.json",
+      "gitBlob": "045d5bdf99667ac3d337464b3153f0d794438f97",
+      "bytes": 562134,
+      "sha256": "679091c49aa87758a369e5f3190346fe2a39abb8ab0ed339e11e91405f4f87f9"
+    }
+  ],
+  "payloadByteSum": 607165,
+  "embeddedWrapper": {
+    "gitBlob": "096b55f51e775bdf36fed5e47e2b99c90b5ace39",
+    "bytes": 18165,
+    "sha256": "2be72dba5286a1eca7180bc2622514e701e0df3b2b3e6536ce76f346bc7a64b7",
+    "includedInPacket": true,
+    "installedByControllerLater": true
+  },
+  "unchangedF9": {
+    "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+    "bytes": 9527,
+    "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+  },
+  "basis": {
+    "RootOriginalInstallerEntryPeer": {
+      "gitBlob": "8e465113e2d14c3913726f652434f97d4e7f7347",
+      "bytes": 5991,
+      "sha256": "865ace7fc61e02824dec400ff53fac51150a59034016d3571c5ad5d5cb4a157a"
+    },
+    "SDK838SourceContract": {
+      "gitBlob": "43cc30b57ec72df96ddc41e45c1d78e74c3af581",
+      "bytes": 41329,
+      "sha256": "ec3874b74bbbf5b0de1780a1d32fb84531fc55c8bda1dffbe8d8bc62929161b2"
+    },
+    "SDK838SourceDerivation": {
+      "gitBlob": "fbeba3f091e7d4f773198dc7863533b2346d313c",
+      "bytes": 51619,
+      "sha256": "48c510b82a89e8cb3374e2b8372710ec6b7fba59422883376d9c8c3cd6a32c35"
+    }
+  },
+  "checks": {
+    "allWholeSourcePins": true,
+    "bothPayloadCompleteBase64ByteHashGitJoins": true,
+    "originalPacketControlPinsIndependent": true,
+    "currentPacketCounts": {
+      "originals": 830,
+      "supplied": 12,
+      "finalSDK": 838
+    },
+    "changedCodeClass": "Only installer/entry packaging, receipt shape and bounded custody/headroom corrections. Current controller/packet/wrapper and f9 unchanged.",
+    "numericLimitsNotRaised": true,
+    "entryBindingRequiredBeforeFirstTargetOpen": true,
+    "descriptorNoAmbiguousRetry": true
+  },
+  "interpretation": [
+    "The large first installer rule is fully specified by complete source-backed byte spans rather than duplicating two large base64 lines into this evidence file. Both sources are independently pinned and whole-read.",
+    "All other rules retain their complete literal before/after text, occurrence counts, exact intermediate offsets and whole pre/post SHA256. Reverse rules and offset arrays in reverse order.",
+    "All intermediate replacements and their complete inverses were evaluated only as JavaScript strings; no Python parser/import or target action was used.",
+    "Prospective Root execution must qualify actual provider output and exact installed files before binding the entry. This document supplies no inode, installation or runtime receipt."
+  ]
+}

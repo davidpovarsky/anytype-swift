@@ -1,0 +1,46 @@
+{
+  "schema": "pinkha-native56-owned-file-custody-root-source-peer-v1",
+  "status": "PASS_NARROW_SOURCE_ONLY_ACTUAL_SHARED_FAULT_CASES_AND_AGGREGATE_EXECUTION_REQUIRED",
+  "subjects": {
+    "original": {
+      "gitBlob": "ed87b61b4eafbd25c3ab04fcedf7e2fd69ce7160",
+      "bytes": 25694,
+      "sha256": "1e64d6d4efda8b2bcda439b46172dcb0150a8c2c15bb159f56b5556d0e67a915"
+    },
+    "current": {
+      "gitBlob": "d181c0d15b1514f1bb84629ac520f0793bfd3f3b",
+      "bytes": 28317,
+      "sha256": "b13dcde93686e0244f3fd795ce85c9ef6fcbe47bdca62a3ed6e451bf6725eb0c"
+    },
+    "inverse": {
+      "gitBlob": "1278ecd573c405215db12224800c003bff7bbc9e",
+      "bytes": 7991,
+      "sha256": "2e1168b0ee36172c3152e774dfb88c99d1cad9e0ce77068a25b860a4497a7949"
+    }
+  },
+  "wholeForwardInverse": {
+    "rules": 4,
+    "occurrences": 4,
+    "independentlyAppliedBothDirections": true,
+    "allOtherBytesExact": true
+  },
+  "review": {
+    "registration": "The emergency field exists before work. Acquisition and registration run with ALRM/TERM/INT blocked; the returned descriptor is retained before validation/list insertion/peak bookkeeping. Registration failure latches failed and makes one owned cleanup attempt. All actual normal acquire call sites in this source use os.open for fixed directory/file paths; borrowed descriptors are excluded.",
+    "close": "A fixed MAX_FDS uncertain slot is marked before the sole os.close attempt. Successful close removes registrations; any syscall or later bookkeeping/diagnostic error keeps uncertainty and failed state. The first guard rejects a repeated uncertain numeric descriptor before another close syscall, including the original observe_file immediate-finally retry path.",
+    "cleanup": "Final close excludes uncertain descriptors, includes an emergency unregistered descriptor, enforces bounded pending count and requires empty registrations/emergency/uncertain/error state for positive closure. It cannot relabel an uncertain close as all closed.",
+    "work": "tick rejects further work after a sticky custody failure; cleanup remains available. Closing previously owned resources during failure does not imply original operation success; priorOperationFailed is explicit.",
+    "borrowed": "All three borrowed root descriptors are excluded from close_fd. Actual open-path, discovery/open/final full11 checks, WORK ownership/command binding, source maps, budgets and seven reader/auditor interfaces remain unchanged under the full inverse.",
+    "caller": "The new close() report adds priorOperationFailed, uncertainDescriptors and closeErrors. Aggregate adoption must bind the current pin and preserve the failed operation separately even if all safely owned descriptors later close."
+  },
+  "retainedRiskBoundaries": [
+    "This is the narrow correction requested after N's actual-source findings; the other four component custody successors and aggregate/umask/current1742/GNU/loopback bindings remain separately owned.",
+    "No parsed-source, host FD, Native56, GNU or compiler result is inferred. One shared meaningful synthetic fault suite for the corrected custody patterns remains appropriate before actual aggregate adoption; do not replay unrelated accepted components."
+  ],
+  "activity": {
+    "hostActions": 0,
+    "pythonParseOrExecution": 0,
+    "childProcesses": 0,
+    "physicalInputReads": 0,
+    "targetWrites": 0
+  }
+}

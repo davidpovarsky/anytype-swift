@@ -1,0 +1,1022 @@
+{
+  "actualObservationsAbsent": [
+    "No new physical SDK838 root, current package count, new metadata log or result is fabricated.",
+    "All headers and shared GNU/os-user and Native runtime prerequisites remain outside this metadata-only controller.",
+    "The subsequent ANY904 wrapper requires the genuine new SDK838 owner/metadata result, not its source-only manifest."
+  ],
+  "controller": {
+    "after": {
+      "bytes": 45031,
+      "gitBlob": "2f5ccf38e94ab24c9911e2de76ec28e77dea8ed1",
+      "sha256": "895b0e90b48048fec71e368219064d0eda8b1f51fa3d52e0d63843e0db025d95"
+    },
+    "before": {
+      "bytes": 46307,
+      "gitBlob": "8a137825159ecc81173f0742e4cc8dbadf62b191",
+      "sha256": "e17e3ae5f88308ff0ab06b1d781c9f4b03cfe86b966530481cc7e74bb02ef1c8"
+    },
+    "offsetUnit": "ASCII bytes; each step has exact complete before/after SHA256 and fixed occurrence offsets; equal text outside those offsets is unchanged",
+    "rules": [
+      {
+        "after": "def metadata_index(rows,label,maximum):\n need(0<len(rows)<=maximum,\"bounded \"+label+\" package descriptions\")\n index={}\n for row in rows:\n  check_time();name=row.get(\"ImportPath\")\n  need(isinstance(name,str) and 0<len(name)<=4096 and \"\\x00\" not in name and name not in index,\"unique \"+label+\" import identity\")\n  need(isinstance(row.get(\"Name\"),str) and row[\"Name\"],\"package name\")\n  index[name]=row\n return index\ndef dependency_walk(index,starts,label,maximum_edges):\n need(0<len(starts)<=1024,\"bounded dependency starting identities\")\n queue=list(starts);queued=set(starts);seen=set();edges=0;cgo=[]\n while queue:\n  check_time();name=queue.pop()\n  if name in seen:continue\n  need(len(seen)<1024 and name in index,\"bounded resolved dependency identity: \"+name);seen.add(name)\n  row=index[name]\n  if row.get(\"CgoFiles\"):cgo.append(name)\n  mapping=row.get(\"ImportMap\",{})\n  need(isinstance(mapping,dict) and len(mapping)<=4096 and all(isinstance(k,str) and isinstance(v,str) and len(k)<=4096 and len(v)<=4096 for k,v in mapping.items()),\"bounded import map\")\n  dependencies=metadata_names(row,\"Imports\")+metadata_names(row,\"Deps\")\n  edges+=len(dependencies);need(edges<=maximum_edges,\"bounded \"+label+\" dependency edges\")\n  for dependency in dependencies:\n   resolved=mapping.get(dependency,dependency)\n   if resolved==\"C\":\n    need(bool(row.get(\"CgoFiles\")),\"C import only with declared Cgo source\");continue\n   need(resolved in index,\"unresolved \"+label+\" dependency identity: \"+resolved)\n   if resolved not in queued:\n    need(len(queued)<1024,\"dependency worklist admission before append\")\n    queued.add(resolved);queue.append(resolved)\n return seen,edges,sorted(cgo)\ndef join_current_descriptions(rows):\n fresh=metadata_index(rows,\"current SDK838 complete dependency graph\",1024)\n targets={x[\"importPath\"]:x for x in packet[\"targetPackages\"]}\n need(set(targets)=={\"github.com/anyproto/any-sync-sdk/internal/object\",\"github.com/anyproto/any-sync-sdk/internal/migrationintent\"} and set(targets).issubset(fresh),\"exact two current SDK target production records\")\n main_root=str(ROOT/\"candidate\");main_module=\"github.com/anyproto/any-sync-sdk\"\n starts=[]\n for name,row in fresh.items():\n  check_time();for_test=row.get(\"ForTest\");logical_name=name\n  if for_test:\n   need(for_test in targets and name.endswith(\" [\"+for_test+\".test]\") and name.count(\" [\")==1,\"only variants of the two requested SDK tests\")\n   logical_name=name.split(\" [\",1)[0]\n   need(logical_name and \" \" not in logical_name,\"closed actual variant base import identity\")\n   if logical_name==for_test+\"_test\":logical_name=for_test\n  elif name.endswith(\".test\"):\n   need(name[:-5] in targets and row.get(\"Name\")==\"main\",\"only requested SDK generated test mains\")\n   starts.append(name)\n  elif name in targets:starts.append(name)\n  module=row.get(\"Module\")\n  if module is None:\n   need(row.get(\"Standard\") is True or row.get(\"Goroot\") is True,\"module-less records are actual standard packages\")\n   directory=row.get(\"Dir\",\"\")\n   need(isinstance(directory,str) and (directory==packet[\"goRoot\"]+\"/src\" or directory.startswith(packet[\"goRoot\"]+\"/src/\")),\"standard package uses exact GOROOT\")\n   continue\n  need(isinstance(module,dict) and isinstance(module.get(\"Path\"),str),\"actual complete SDK module record\")\n  if module[\"Path\"]==main_module:\n   need(module.get(\"Main\") is True and not module.get(\"Replace\") and not module.get(\"Version\") and module.get(\"Dir\")==main_root and module.get(\"GoMod\")==main_root+\"/go.mod\",\"unchanged original SDK main module\")\n   if not name.endswith(\".test\"):\n    need(logical_name==main_module or logical_name.startswith(main_module+\"/\"),\"SDK package import scope\")\n    relative=\"\" if logical_name==main_module else logical_name[len(main_module)+1:]\n    need(row.get(\"Dir\")==str(Path(main_root)/relative),\"SDK package directory matches original module layout\")\n  else:\n   need(module.get(\"Main\") is not True and not module.get(\"Replace\"),\"unchanged SDK go.mod has no external replacement or other main module\")\n   directory=row.get(\"Dir\",\"\")\n   need(isinstance(module.get(\"Version\"),str) and module[\"Version\"] and isinstance(directory,str) and directory.startswith(str(ROOT/\"module-cache-view\")+\"/\"),\"external SDK source stays in readonly module view\")\n for target in targets:\n  need(target+\" [\"+target+\".test]\" in fresh and target+\".test\" in fresh,\"actual current internal-test and generated-main variants\")\n seen,edges,cgo=dependency_walk(fresh,starts,\"current SDK838\",131072)\n need(seen==set(fresh),\"complete fresh output is exactly the two requested SDK dependency closures\")\n modules={}\n for name in seen:\n  module=fresh[name].get(\"Module\")\n  if module:modules[(module.get(\"Path\"),module.get(\"Version\"))]=module\n s2=fresh.get(\"github.com/klauspost/compress/s2\")\n need(s2 is not None and s2.get(\"Module\",{}).get(\"Path\")==\"github.com/klauspost/compress\" and s2[\"Module\"].get(\"Version\")==\"v1.20.3\",\"original SDK S2 module identity remains exact\")\n return {\"schema\":\"pinkha-sdk838-current-complete-dependency-descriptions-v1\",\"context\":\"SDK_MAIN_MODULE\",\n  \"freshPackageRecords\":len(fresh),\"retainedPackageRecords\":0,\"reachablePackageCount\":len(seen),\"dependencyEdges\":edges,\n  \"reusedDescriptionCount\":0,\"reusedDescriptions\":[],\"freshImportIdentities\":sorted(fresh),\n  \"reachableModules\":list(modules.values()),\"packagesWithCgo\":cgo,\n  \"noUnresolvedDependencyIdentity\":True,\"externalDependencyBytesQualified\":False,\"compilerToolClosureQualified\":False,\n  \"descriptionsOnlyNoCompilerOrTestAcceptance\":True,\"retainedCRDTMetadataRerun\":False}\n",
+        "afterOffsets": [
+          17337
+        ],
+        "afterSHA256": "fd60b52769f2f526ee254c9155226ce069cb16277b0e007047d1659398273f2c",
+        "before": "def join_dependency_descriptions(previous,current):\n need(len(previous)==596 and 0<len(current)<=16,\"fixed retained596 and bounded fresh current package counts\")\n prior={};fresh={}\n for rows,index,label in ((previous,prior,\"retained\"),(current,fresh,\"fresh\")):\n  for row in rows:\n   check_time();name=row.get(\"ImportPath\")\n   need(isinstance(name,str) and 0<len(name)<=4096 and \"\\x00\" not in name and name not in index,\"unique \"+label+\" import identity\")\n   need(isinstance(row.get(\"Name\"),str) and row[\"Name\"],\"package name\")\n   index[name]=row\n targets={x[\"importPath\"]:x for x in packet[\"targetPackages\"]}\n test_targets={name for name,x in targets.items() if x[\"testMetadata\"]}\n need(set(targets).issubset(fresh),\"all three current reachable SDK packages refreshed\")\n for name,row in fresh.items():\n  check_time();for_test=row.get(\"ForTest\")\n  if name in targets:\n   need(not for_test and row.get(\"Dir\")==str(ROOT/\"candidate\"/targets[name][\"relative\"]),\"fresh production package directory\")\n  elif for_test:\n   need(for_test in test_targets and name in (for_test+\" [\"+for_test+\".test]\",for_test+\"_test [\"+for_test+\".test]\"),\"closed test variant identity\")\n   need(row.get(\"Dir\")==str(ROOT/\"candidate\"/targets[for_test][\"relative\"]),\"test variant source directory\")\n  else:\n   need(name.endswith(\".test\") and name[:-5] in test_targets and row.get(\"Name\")==\"main\",\"closed generated test-main identity\")\n  module=row.get(\"Module\")\n  need(isinstance(module,dict) and module.get(\"Path\")==\"github.com/anyproto/any-sync-sdk\" and module.get(\"Main\") is True and not module.get(\"Replace\") and not module.get(\"Version\"),\"unchanged main-module identity\")\n  need(module.get(\"Dir\")==str(ROOT/\"candidate\") and module.get(\"GoMod\")==str(ROOT/\"candidate\"/\"go.mod\"),\"fresh main-module location\")\n union=dict(prior);union.update(fresh)\n changed={str(Path(path).parent) for path in packet[\"sourceComposition\"][\"changedSince787\"] if path.endswith(\".go\")}\n old_sdk_roots=[root.rstrip(\"/\")+\"/\" for root in packet[\"retainedMetadata\"][\"oldRoots\"]]\n queue=list(fresh);queued=set(fresh);seen=set();edges=0;retained=[];cgo=[]\n while queue:\n  check_time();name=queue.pop()\n  if name in seen:continue\n  need(len(seen)<1024,\"dependency-description node cap\");seen.add(name)\n  need(name in union,\"unresolved dependency identity: \"+name)\n  row=union[name]\n  if name not in fresh:\n   directory=row.get(\"Dir\",\"\")\n   if isinstance(directory,str):\n    for old_sdk in old_sdk_roots:\n     if directory.startswith(old_sdk):\n      relative=directory[len(old_sdk):]\n      need(relative not in changed,\"changed SDK dependency was not refreshed: \"+relative)\n   retained.append({\"importPath\":name,\"canonicalDescriptionSHA256\":hashlib.sha256((json.dumps(row,sort_keys=True,separators=(\",\",\":\"))+\"\\n\").encode(\"utf-8\")).hexdigest()})\n  if row.get(\"CgoFiles\"):cgo.append(name)\n  mapping=row.get(\"ImportMap\",{})\n  need(isinstance(mapping,dict) and len(mapping)<=4096 and all(isinstance(k,str) and isinstance(v,str) and len(k)<=4096 and len(v)<=4096 for k,v in mapping.items()),\"bounded import map\")\n  dependencies=metadata_names(row,\"Imports\")+metadata_names(row,\"Deps\")\n  edges+=len(dependencies);need(edges<=131072,\"dependency-description edge cap\")\n  for dependency in dependencies:\n   resolved=mapping.get(dependency,dependency)\n   if resolved==\"C\":\n    need(bool(row.get(\"CgoFiles\")),\"C import only with declared Cgo source\")\n    continue\n   need(resolved in union,\"unresolved dependency identity: \"+resolved)\n   if resolved not in queued:\n    need(len(queued)<1024,\"dependency worklist admission before append\")\n    queued.add(resolved);queue.append(resolved)\n modules={}\n for name in seen:\n  m=union[name].get(\"Module\")\n  if m:\n   need(isinstance(m,dict),\"module description\")\n   key=(m.get(\"Path\"),m.get(\"Version\"))\n   modules[key]=m\n s2=union.get(\"github.com/klauspost/compress/s2\")\n need(s2 is not None and s2.get(\"Module\",{}).get(\"Path\")==\"github.com/klauspost/compress\" and s2[\"Module\"].get(\"Version\")==\"v1.20.3\",\"retained exact S2 description\")\n return {\"schema\":\"pinkha-sdk827-reused-dependency-descriptions-v1\",\"freshPackageRecords\":len(fresh),\"retainedPackageRecords\":596,\n  \"reachablePackageCount\":len(seen),\"reusedDescriptionCount\":len(retained),\"reusedDescriptions\":sorted(retained,key=lambda x:x[\"importPath\"]),\n  \"freshImportIdentities\":sorted(fresh),\"reachableModules\":list(modules.values()),\"packagesWithCgo\":sorted(cgo),\n  \"retainedRawLogs\":packet[\"retainedMetadata\"][\"logs\"],\"noUnresolvedDependencyIdentity\":True,\n  \"externalDependencyBytesQualified\":False,\"compilerToolClosureQualified\":False,\n  \"descriptionsOnlyNoCompilerOrTestAcceptance\":True,\"optionalStoreServicePackagesQualified\":False}\n",
+        "beforeOffsets": [
+          17337
+        ],
+        "beforeSHA256": "e17e3ae5f88308ff0ab06b1d781c9f4b03cfe86b966530481cc7e74bb02ef1c8",
+        "name": "complete current graph with two exact donor indexing/walk helpers",
+        "occurrences": 1
+      },
+      {
+        "after": " result[\"retainedMetadataInputs\"]=[]\n result[\"retainedCRDTMetadataRerun\"]=False\n",
+        "afterOffsets": [
+          23359
+        ],
+        "afterSHA256": "b2c672918cfa74b27f114e1acc9211616c5d94fcea55e3f3511c89f8133615ce",
+        "before": " expected_retained=json.loads(\"[{\\\"label\\\":\\\"retained594\\\",\\\"maximumRecords\\\":594,\\\"expectedRecords\\\":594,\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/commands/go-list/original.log\\\",\\\"gitBlob\\\":\\\"709decad6e0f1bdaf0d395cd1a7dd8b61f152deb\\\",\\\"bytes\\\":2241722,\\\"sha256\\\":\\\"b86bde38f5c70b652f85db633976455c0e9b520276f0973fa91321df971109ba\\\"},{\\\"label\\\":\\\"sdk787Tests12\\\",\\\"maximumRecords\\\":12,\\\"expectedRecords\\\":12,\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/commands/go-list-tests/original.log\\\",\\\"gitBlob\\\":\\\"fd35c2d36617304869930201c77339f9ef16ae52\\\",\\\"bytes\\\":164366,\\\"sha256\\\":\\\"65a6c9e416fd950e7765dbcd2b7d42fd875f4dfcf7d12bcf4c3a1cbaa7c36127\\\"},{\\\"label\\\":\\\"sdk787API2\\\",\\\"maximumRecords\\\":2,\\\"expectedRecords\\\":2,\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/commands/go-list-api/original.log\\\",\\\"gitBlob\\\":\\\"bbcedacb04114d65eabcdaf1279b9793817300df\\\",\\\"bytes\\\":23894,\\\"sha256\\\":\\\"a4ef8977075ad78a482f6aad349a5ac1f83984b8e41cc9ce9215018e99601f2d\\\"}]\")\n need(packet[\"retainedMetadata\"][\"logs\"]==expected_retained and packet[\"retainedMetadata\"][\"packageCount\"]==596,\"three exact previously qualified metadata logs\")\n retained_union={};retained_observations=[]\n for retained_pin in expected_retained:\n  check_time()\n  observation,retained_raw=file_read(retained_pin[\"path\"],retained_pin[\"bytes\"],retained_pin[\"sha256\"],True)\n  external.append(observation);retained_observations.append(observation)\n  rows=parse_metadata(retained_raw,retained_pin[\"label\"],retained_pin[\"maximumRecords\"])\n  need(len(rows)==retained_pin[\"expectedRecords\"],\"exact retained metadata record count\")\n  names=[row.get(\"ImportPath\") for row in rows]\n  need(all(isinstance(name,str) and name for name in names) and len(set(names))==len(names),\"unique identities within each original metadata log\")\n  for row in rows:retained_union[row[\"ImportPath\"]]=row\n need(len(retained_union)==596,\"exact594 plus12 plus2 description replacement union\")\n previous_packages=list(retained_union.values())\n result[\"retainedMetadataInputs\"]=retained_observations\n",
+        "beforeOffsets": [
+          23359
+        ],
+        "beforeSHA256": "fd60b52769f2f526ee254c9155226ce069cb16277b0e007047d1659398273f2c",
+        "name": "remove former retained596 file reads; fresh query owns complete current graph",
+        "occurrences": 1
+      },
+      {
+        "after": "sdk838",
+        "afterOffsets": [
+          184,
+          383,
+          984,
+          12004,
+          23220,
+          33979
+        ],
+        "afterSHA256": "cb0f980a55a34bb312d10a72a715f62405241e11fdb72a8a99e4296c5e1284b1",
+        "before": "sdk827",
+        "beforeOffsets": [
+          184,
+          383,
+          984,
+          12004,
+          23220,
+          33979
+        ],
+        "beforeSHA256": "b2c672918cfa74b27f114e1acc9211616c5d94fcea55e3f3511c89f8133615ce",
+        "name": "versioned current source schemas and fresh paths",
+        "occurrences": 6
+      },
+      {
+        "after": "SDK838",
+        "afterOffsets": [
+          9298,
+          9698,
+          23334,
+          24525,
+          25016,
+          27721,
+          34118,
+          34199
+        ],
+        "afterSHA256": "5c6e391cacbbf23642337c038f5db2e1e4d45ecad4b9ce85ef2113b09a0df375",
+        "before": "SDK827",
+        "beforeOffsets": [
+          9298,
+          9698,
+          23334,
+          24525,
+          25016,
+          27721,
+          34118,
+          34199
+        ],
+        "beforeSHA256": "cb0f980a55a34bb312d10a72a715f62405241e11fdb72a8a99e4296c5e1284b1",
+        "name": "current source labels",
+        "occurrences": 8
+      },
+      {
+        "after": "SDK827",
+        "afterOffsets": [
+          23919,
+          31942,
+          34155
+        ],
+        "afterSHA256": "0bcda43561902f8f140cb320f2c33ef0fdc806c27c26f8b5298ca222539d4fc9",
+        "before": "SDK787",
+        "beforeOffsets": [
+          23919,
+          31942,
+          34155
+        ],
+        "beforeSHA256": "5c6e391cacbbf23642337c038f5db2e1e4d45ecad4b9ce85ef2113b09a0df375",
+        "name": "retained source donor labels",
+        "occurrences": 3
+      },
+      {
+        "after": "prior827Map",
+        "afterOffsets": [
+          25938,
+          26024,
+          34179
+        ],
+        "afterSHA256": "0d3bed04a33a21a6e0c2c710a366abe6852c0bede6918c6706deaf0145321105",
+        "before": "prior787Map",
+        "beforeOffsets": [
+          25938,
+          26024,
+          34179
+        ],
+        "beforeSHA256": "0bcda43561902f8f140cb320f2c33ef0fdc806c27c26f8b5298ca222539d4fc9",
+        "name": "retained map field name",
+        "occurrences": 3
+      },
+      {
+        "after": "changedSince827",
+        "afterOffsets": [
+          25096,
+          25136
+        ],
+        "afterSHA256": "d07824de6f720ea94982bf593d6c11b5c3b3eff14c3bd1dae0f8e9e3b3aaf1ed",
+        "before": "changedSince787",
+        "beforeOffsets": [
+          25096,
+          25136
+        ],
+        "beforeSHA256": "0d3bed04a33a21a6e0c2c710a366abe6852c0bede6918c6706deaf0145321105",
+        "name": "finite source delta field name",
+        "occurrences": 2
+      },
+      {
+        "after": "PACKET_BYTES=562134",
+        "afterOffsets": [
+          243
+        ],
+        "afterSHA256": "9165607a111766b9496c235a010433e725ff9bb55db53b9af2765e2dba52b8db",
+        "before": "PACKET_BYTES=1199797",
+        "beforeOffsets": [
+          243
+        ],
+        "beforeSHA256": "d07824de6f720ea94982bf593d6c11b5c3b3eff14c3bd1dae0f8e9e3b3aaf1ed",
+        "name": "packet bytes",
+        "occurrences": 1
+      },
+      {
+        "after": "PACKET_SHA=\"679091c49aa87758a369e5f3190346fe2a39abb8ab0ed339e11e91405f4f87f9\"",
+        "afterOffsets": [
+          263
+        ],
+        "afterSHA256": "d73053538d81b381411902114878fe56083f7614638c4aaf35773828a414dd4a",
+        "before": "PACKET_SHA=\"96df5d46af15f9d9147f5a6e4d80def942ac8a841a72e127c5005a17f09d7e1d\"",
+        "beforeOffsets": [
+          263
+        ],
+        "beforeSHA256": "9165607a111766b9496c235a010433e725ff9bb55db53b9af2765e2dba52b8db",
+        "name": "packet whole hash",
+        "occurrences": 1
+      },
+      {
+        "after": "{\"tests\"}",
+        "afterOffsets": [
+          15707,
+          15828
+        ],
+        "afterSHA256": "bbdc4bb3215fb5884e9da515630476676e8da98ff1570c014b7df8736bb75908",
+        "before": "{\"tests\",\"dependency\"}",
+        "beforeOffsets": [
+          15707,
+          15841
+        ],
+        "beforeSHA256": "d73053538d81b381411902114878fe56083f7614638c4aaf35773828a414dd4a",
+        "name": "per-query receipt set",
+        "occurrences": 2
+      },
+      {
+        "after": "source_files<=838 and source_logical<=7808092",
+        "afterOffsets": [
+          9209
+        ],
+        "afterSHA256": "326274804f3f25d37a2ec7f4c27d4d8b75494f4ea8064822fcb8643885b4510f",
+        "before": "source_files<=827 and source_logical<=7738111",
+        "beforeOffsets": [
+          9209
+        ],
+        "beforeSHA256": "bbdc4bb3215fb5884e9da515630476676e8da98ff1570c014b7df8736bb75908",
+        "name": "new staged file count and logical cap",
+        "occurrences": 1
+      },
+      {
+        "after": "len(packet[\"files\"])==12 and len(packet[\"originals\"])==830",
+        "afterOffsets": [
+          23240
+        ],
+        "afterSHA256": "c03030aafc7b167550e3fd38a1f411ff6667d450fd24542a600c0571525da143",
+        "before": "len(packet[\"files\"])==42 and len(packet[\"originals\"])==790",
+        "beforeOffsets": [
+          23240
+        ],
+        "beforeSHA256": "326274804f3f25d37a2ec7f4c27d4d8b75494f4ea8064822fcb8643885b4510f",
+        "name": "closed packet members",
+        "occurrences": 1
+      },
+      {
+        "after": "len(sdk_rows)==827 and sum(r[\"bytes\"] for r in sdk_rows)==7738111,\"complete827 previously staged SDK slice\"",
+        "afterOffsets": [
+          23484
+        ],
+        "afterSHA256": "18ea5c275d47eab82a9c96a5f4fc43e9b608291dbfba8e3a05ea5960d5019080",
+        "before": "len(sdk_rows)==787 and sum(r[\"bytes\"] for r in sdk_rows)==7223830,\"complete787 previously staged SDK slice\"",
+        "beforeOffsets": [
+          23484
+        ],
+        "beforeSHA256": "c03030aafc7b167550e3fd38a1f411ff6667d450fd24542a600c0571525da143",
+        "name": "whole source donor size",
+        "occurrences": 1
+      },
+      {
+        "after": "len({r[\"relativePath\"] for r in sdk_rows})==827",
+        "afterOffsets": [
+          23599
+        ],
+        "afterSHA256": "ba4f9a2bb140ff06daad9e57338a35d26b89e0eb1206b134c96b8bd536611d07",
+        "before": "len({r[\"relativePath\"] for r in sdk_rows})==787",
+        "beforeOffsets": [
+          23599
+        ],
+        "beforeSHA256": "18ea5c275d47eab82a9c96a5f4fc43e9b608291dbfba8e3a05ea5960d5019080",
+        "name": "source donor membership",
+        "occurrences": 1
+      },
+      {
+        "after": "[2049,2898352,16832,0,0]",
+        "afterOffsets": [
+          23848
+        ],
+        "afterSHA256": "bfc172e4a64137ded6fbfb7669a0420919e3a909e73fc1bcc47aa94903f6da0f",
+        "before": "[2049,2894345,16832,0,0]",
+        "beforeOffsets": [
+          23848
+        ],
+        "beforeSHA256": "ba4f9a2bb140ff06daad9e57338a35d26b89e0eb1206b134c96b8bd536611d07",
+        "name": "actual SDK827 root owner",
+        "occurrences": 1
+      },
+      {
+        "after": "composition[\"schema\"]==\"pinkha-sdk827-to838-direct-exact-composition-v1\" and composition[\"originalFiles\"]==827 and composition[\"copiedOriginalFiles\"]==826 and composition[\"suppliedFiles\"]==12 and composition[\"stagedFiles\"]==838 and composition[\"stagedBytes\"]==7808092",
+        "afterOffsets": [
+          24579
+        ],
+        "afterSHA256": "cb4267d6316376511daab16ffd6a1a48201926533440a6250d5150cbaf27bd63",
+        "before": "composition[\"schema\"]==\"pinkha-sdk787-to827-direct-exact-composition-v1\" and composition[\"originalFiles\"]==787 and composition[\"copiedOriginalFiles\"]==785 and composition[\"suppliedFiles\"]==42 and composition[\"stagedFiles\"]==827 and composition[\"stagedBytes\"]==7738111",
+        "beforeOffsets": [
+          24579
+        ],
+        "beforeSHA256": "bfc172e4a64137ded6fbfb7669a0420919e3a909e73fc1bcc47aa94903f6da0f",
+        "name": "exact composition schema",
+        "occurrences": 1
+      },
+      {
+        "after": "len(composition[\"actions\"])==12 and len(composition[\"changedSince827\"])==12",
+        "afterOffsets": [
+          25016
+        ],
+        "afterSHA256": "b9c3fcac3819447037a14d39ec05a1fe8f30aebfd88da50cf3d70fd5597215b7",
+        "before": "len(composition[\"actions\"])==42 and len(composition[\"changedSince827\"])==42",
+        "beforeOffsets": [
+          25016
+        ],
+        "beforeSHA256": "cb4267d6316376511daab16ffd6a1a48201926533440a6250d5150cbaf27bd63",
+        "name": "twelve source action count",
+        "occurrences": 1
+      },
+      {
+        "after": "whole original827 source provenance map before actions",
+        "afterOffsets": [
+          26022
+        ],
+        "afterSHA256": "83416a9b70098f891864d9fe3e753f7b23771baaa215e403606bd4912b462337",
+        "before": "whole original787 source provenance map before actions",
+        "beforeOffsets": [
+          26022
+        ],
+        "beforeSHA256": "b9c3fcac3819447037a14d39ec05a1fe8f30aebfd88da50cf3d70fd5597215b7",
+        "name": "prior map evidence label",
+        "occurrences": 1
+      },
+      {
+        "after": "len(replaced_original_paths)==1 and len(supplied_paths)==12",
+        "afterOffsets": [
+          27232
+        ],
+        "afterSHA256": "5a6b0006e36a6de397efd49ab13241376f9b39c0329ef2c3578fad068302043b",
+        "before": "len(replaced_original_paths)==2 and len(supplied_paths)==42",
+        "beforeOffsets": [
+          27232
+        ],
+        "beforeSHA256": "83416a9b70098f891864d9fe3e753f7b23771baaa215e403606bd4912b462337",
+        "name": "one replaced twelve supplied",
+        "occurrences": 1
+      },
+      {
+        "after": "len(final_source_map[\"files\"])==838 and sum(row[\"bytes\"] for row in final_source_map[\"files\"].values())==7808092",
+        "afterOffsets": [
+          27416
+        ],
+        "afterSHA256": "bb3fdc4d371072026510910a45e59b94bd72ede0879fc29e689b0c60281beb4f",
+        "before": "len(final_source_map[\"files\"])==827 and sum(row[\"bytes\"] for row in final_source_map[\"files\"].values())==7738111",
+        "beforeOffsets": [
+          27416
+        ],
+        "beforeSHA256": "5a6b0006e36a6de397efd49ab13241376f9b39c0329ef2c3578fad068302043b",
+        "name": "whole final map count and bytes",
+        "occurrences": 1
+      },
+      {
+        "after": "packet[\"selection\"][\"parentCount\"]==23 and packet[\"selection\"][\"childCount\"]==79",
+        "afterOffsets": [
+          27783
+        ],
+        "afterSHA256": "53a7e1c60329f8be70a88adfe9ea3b660df713023f66cfc92aeda70464b8bbf7",
+        "before": "packet[\"selection\"][\"parentCount\"]==14 and packet[\"selection\"][\"childCount\"]==60",
+        "beforeOffsets": [
+          27783
+        ],
+        "beforeSHA256": "bb3fdc4d371072026510910a45e59b94bd72ede0879fc29e689b0c60281beb4f",
+        "name": "future unchanged Object34 and journal68 selection",
+        "occurrences": 1
+      },
+      {
+        "after": "original Object34 and journal68 selection only, no test execution",
+        "afterOffsets": [
+          27912
+        ],
+        "afterSHA256": "735d45ab3443033b0a002c0f4c3d4f2b48d87cccf3f6b4e572f3ac463f6b0f73",
+        "before": "current future causal6 and journal68 selection only, no test execution",
+        "beforeOffsets": [
+          27912
+        ],
+        "beforeSHA256": "53a7e1c60329f8be70a88adfe9ea3b660df713023f66cfc92aeda70464b8bbf7",
+        "name": "selection explanation",
+        "occurrences": 1
+      },
+      {
+        "after": " need(packet[\"queryPlan\"]==json.loads(\"[{\\\"name\\\":\\\"tests\\\",\\\"targets\\\":[\\\"internal/object\\\",\\\"internal/migrationintent\\\"],\\\"test\\\":true,\\\"deps\\\":true,\\\"argv\\\":[\\\"list\\\",\\\"-deps\\\",\\\"-test\\\",\\\"-json\\\",\\\"./internal/object\\\",\\\"./internal/migrationintent\\\"],\\\"maximumRecords\\\":1024}]\"),\"one exact current SDK Object and journal dependency/test metadata query\")",
+        "afterOffsets": [
+          27980
+        ],
+        "afterSHA256": "5286f3d90414c11bc9acbcdf5d3d544f6f3406d2ebedf20a6c257983a1cf2804",
+        "before": " need(packet[\"queryPlan\"]==json.loads(\"[{\\\"name\\\":\\\"tests\\\",\\\"targets\\\":[\\\"internal/structural\\\",\\\"internal/migrationintent\\\"],\\\"test\\\":true,\\\"argv\\\":[\\\"list\\\",\\\"-test\\\",\\\"-json\\\",\\\"./internal/structural\\\",\\\"./internal/migrationintent\\\"]},{\\\"name\\\":\\\"dependency\\\",\\\"targets\\\":[\\\"internal/crdt\\\"],\\\"test\\\":false,\\\"argv\\\":[\\\"list\\\",\\\"-json\\\",\\\"./internal/crdt\\\"]}]\"),\"exact two current-only no-deps metadata queries\")",
+        "beforeOffsets": [
+          27980
+        ],
+        "beforeSHA256": "735d45ab3443033b0a002c0f4c3d4f2b48d87cccf3f6b4e572f3ac463f6b0f73",
+        "name": "one exact new query",
+        "occurrences": 1
+      },
+      {
+        "after": "[\"internal/object\",\"internal/migrationintent\"],\"two exact changed or dependent component packages\"",
+        "afterOffsets": [
+          28398
+        ],
+        "afterSHA256": "45525db6058ae5b2e49ca92958c5467cb06d52d80424a6d9cf1129039ee23e04",
+        "before": "[\"internal/structural\",\"internal/migrationintent\",\"internal/crdt\"],\"three exact current component packages\"",
+        "beforeOffsets": [
+          28398
+        ],
+        "beforeSHA256": "5286f3d90414c11bc9acbcdf5d3d544f6f3406d2ebedf20a6c257983a1cf2804",
+        "name": "two declared target rows",
+        "occurrences": 1
+      },
+      {
+        "after": "\"files\":838,\"bytesOfSources\":7808092",
+        "afterOffsets": [
+          28594
+        ],
+        "afterSHA256": "2530543d7e6b1fa3cab3cca0ac05c273b08cbcbff9ee19bef4dc6ee7a18b75f9",
+        "before": "\"files\":827,\"bytesOfSources\":7738111",
+        "beforeOffsets": [
+          28594
+        ],
+        "beforeSHA256": "45525db6058ae5b2e49ca92958c5467cb06d52d80424a6d9cf1129039ee23e04",
+        "name": "reported final map payload",
+        "occurrences": 1
+      },
+      {
+        "after": "result[\"selectedParentCount\"]=23;result[\"selectedChildCount\"]=79",
+        "afterOffsets": [
+          28633
+        ],
+        "afterSHA256": "2ee6540d65101d9dd7ee462d6e99abd2dbbf46a1593601c73fd7f6d00e1b1da2",
+        "before": "result[\"selectedParentCount\"]=14;result[\"selectedChildCount\"]=60",
+        "beforeOffsets": [
+          28633
+        ],
+        "beforeSHA256": "2530543d7e6b1fa3cab3cca0ac05c273b08cbcbff9ee19bef4dc6ee7a18b75f9",
+        "name": "reported selectors",
+        "occurrences": 1
+      },
+      {
+        "after": "fixed838 source allocation reservation within16MiB",
+        "afterOffsets": [
+          29783
+        ],
+        "afterSHA256": "5f863b17ac43e25cd044a975a8931cb6c420ad7f2a77b29b5d86aeaa48d41e73",
+        "before": "fixed827 source allocation reservation within16MiB",
+        "beforeOffsets": [
+          29783
+        ],
+        "beforeSHA256": "2ee6540d65101d9dd7ee462d6e99abd2dbbf46a1593601c73fd7f6d00e1b1da2",
+        "name": "reservation label",
+        "occurrences": 1
+      },
+      {
+        "after": "\"logicalBytes\":7808092,\"files\":838",
+        "afterOffsets": [
+          29947
+        ],
+        "afterSHA256": "c7745bc408da0fa7a62b119c6bfbd6331b0edc12a263e022dbde97e132b76682",
+        "before": "\"logicalBytes\":7738111,\"files\":827",
+        "beforeOffsets": [
+          29947
+        ],
+        "beforeSHA256": "5f863b17ac43e25cd044a975a8931cb6c420ad7f2a77b29b5d86aeaa48d41e73",
+        "name": "reservation count/bytes",
+        "occurrences": 1
+      },
+      {
+        "after": "len(staged)==826 and sum(row[\"bytes\"] for row,before in staged)==7727442",
+        "afterOffsets": [
+          31752
+        ],
+        "afterSHA256": "1906ade8a027cbc30f16da9cab44fd90da86cf58c0e61ccf1a68c0a281d20cbd",
+        "before": "len(staged)==785 and sum(row[\"bytes\"] for row,before in staged)==7152676",
+        "beforeOffsets": [
+          31752
+        ],
+        "beforeSHA256": "c7745bc408da0fa7a62b119c6bfbd6331b0edc12a263e022dbde97e132b76682",
+        "name": "copy membership count and bytes",
+        "occurrences": 1
+      },
+      {
+        "after": "result[\"originalSDKFilesCopied\"]=826",
+        "afterOffsets": [
+          31861
+        ],
+        "afterSHA256": "10bbbf7f1ee43b049cd266706dc31fb08c1f80b6dbbf7468a3b4ab75b9273d61",
+        "before": "result[\"originalSDKFilesCopied\"]=785",
+        "beforeOffsets": [
+          31861
+        ],
+        "beforeSHA256": "1906ade8a027cbc30f16da9cab44fd90da86cf58c0e61ccf1a68c0a281d20cbd",
+        "name": "record copy file count",
+        "occurrences": 1
+      },
+      {
+        "after": "result[\"originalSDKBytesCopied\"]=7727442",
+        "afterOffsets": [
+          31899
+        ],
+        "afterSHA256": "4f85f5a0ad8d97c13a16e609fbe4a07c281238e062c3c859c3963d11f75392ba",
+        "before": "result[\"originalSDKBytesCopied\"]=7152676",
+        "beforeOffsets": [
+          31899
+        ],
+        "beforeSHA256": "10bbbf7f1ee43b049cd266706dc31fb08c1f80b6dbbf7468a3b4ab75b9273d61",
+        "name": "record copy logical bytes",
+        "occurrences": 1
+      },
+      {
+        "after": "len(staged)==838 and {row[\"path\"] for row,before in staged}",
+        "afterOffsets": [
+          32464
+        ],
+        "afterSHA256": "73888e19c1d4c550cbf8e6f88f83e8bcd87a3371e8d470e15ae60606ee69b7b0",
+        "before": "len(staged)==827 and {row[\"path\"] for row,before in staged}",
+        "beforeOffsets": [
+          32464
+        ],
+        "beforeSHA256": "4f85f5a0ad8d97c13a16e609fbe4a07c281238e062c3c859c3963d11f75392ba",
+        "name": "complete final stage file count",
+        "occurrences": 1
+      },
+      {
+        "after": "sum(row[\"bytes\"] for row,before in staged)==7808092",
+        "afterOffsets": [
+          32587
+        ],
+        "afterSHA256": "603fb8ab5a5479802c02e2cd4988f9ca6f8644636924dfb6ed9fe10cc8e01e40",
+        "before": "sum(row[\"bytes\"] for row,before in staged)==7738111",
+        "beforeOffsets": [
+          32587
+        ],
+        "beforeSHA256": "73888e19c1d4c550cbf8e6f88f83e8bcd87a3371e8d470e15ae60606ee69b7b0",
+        "name": "complete final stage byte count",
+        "occurrences": 1
+      },
+      {
+        "after": "result[\"sourceStageBudget\"][\"sourceFiles\"]==838 and result[\"sourceStageBudget\"][\"sourceLogicalBytes\"]==7808092",
+        "afterOffsets": [
+          32715
+        ],
+        "afterSHA256": "b74a05ea3d4fd7dd71a3705d2d79b771d910e2e2686992ee9011184c7c3ac27b",
+        "before": "result[\"sourceStageBudget\"][\"sourceFiles\"]==827 and result[\"sourceStageBudget\"][\"sourceLogicalBytes\"]==7738111",
+        "beforeOffsets": [
+          32715
+        ],
+        "beforeSHA256": "603fb8ab5a5479802c02e2cd4988f9ca6f8644636924dfb6ed9fe10cc8e01e40",
+        "name": "before-Go staged census count",
+        "occurrences": 1
+      },
+      {
+        "after": "rows=parse_metadata(raw,query[\"name\"],1024)\n  need(len(packages)+len(rows)<=1024,\"combined fresh metadata object bound\")",
+        "afterOffsets": [
+          36566
+        ],
+        "afterSHA256": "1200fc864ab987160779e152cc3e1be3c04a728ff17c8e655693a3452cfc3fa5",
+        "before": "rows=parse_metadata(raw,query[\"name\"],16)\n  need(len(packages)+len(rows)<=16,\"combined fresh metadata object bound\")",
+        "beforeOffsets": [
+          36566
+        ],
+        "beforeSHA256": "b74a05ea3d4fd7dd71a3705d2d79b771d910e2e2686992ee9011184c7c3ac27b",
+        "name": "bounded complete fresh graph decoding",
+        "occurrences": 1
+      },
+      {
+        "after": "description_join=join_current_descriptions(packages)",
+        "afterOffsets": [
+          36900
+        ],
+        "afterSHA256": "80126e2157609b601bcb1f7faa1e278120dc8dfe23cef89fff00477d35624c7c",
+        "before": "description_join=join_dependency_descriptions(previous_packages,packages)",
+        "beforeOffsets": [
+          36900
+        ],
+        "beforeSHA256": "1200fc864ab987160779e152cc3e1be3c04a728ff17c8e655693a3452cfc3fa5",
+        "name": "complete current graph join",
+        "occurrences": 1
+      },
+      {
+        "after": "len(originals)==830",
+        "afterOffsets": [
+          39480
+        ],
+        "afterSHA256": "5e7ed806873c1ee985462ae64d5f80cb2ad5c9c7359212c47d5c7bb3fdb9416c",
+        "before": "len(originals)==790",
+        "beforeOffsets": [
+          39480
+        ],
+        "beforeSHA256": "80126e2157609b601bcb1f7faa1e278120dc8dfe23cef89fff00477d35624c7c",
+        "name": "original input final count",
+        "occurrences": 1
+      },
+      {
+        "after": "len(external)==1",
+        "afterOffsets": [
+          39791
+        ],
+        "afterSHA256": "1e4d720e8b1703469f21028830913a094c01c5df0441abbbcacf7e58e747bc66",
+        "before": "len(external)==4",
+        "beforeOffsets": [
+          39791
+        ],
+        "beforeSHA256": "5e7ed806873c1ee985462ae64d5f80cb2ad5c9c7359212c47d5c7bb3fdb9416c",
+        "name": "packet-only external input final count",
+        "occurrences": 1
+      },
+      {
+        "after": "result[\"stagedInputAuditQualified\"]=len(staged)==838",
+        "afterOffsets": [
+          40080
+        ],
+        "afterSHA256": "b5e3dad073d88e607cf359a26e7478da97a84e9f5221de1770dcb6c94654a376",
+        "before": "result[\"stagedInputAuditQualified\"]=len(staged)==827",
+        "beforeOffsets": [
+          40080
+        ],
+        "beforeSHA256": "1e4d720e8b1703469f21028830913a094c01c5df0441abbbcacf7e58e747bc66",
+        "name": "staged input final count",
+        "occurrences": 1
+      },
+      {
+        "after": "len(controls)==6",
+        "afterOffsets": [
+          40445
+        ],
+        "afterSHA256": "5dc0c36c62078d7b7fe64c4472eb0891d42fe18a2dbaf6207608f357c04a781f",
+        "before": "len(controls)==7",
+        "beforeOffsets": [
+          40445
+        ],
+        "beforeSHA256": "b5e3dad073d88e607cf359a26e7478da97a84e9f5221de1770dcb6c94654a376",
+        "name": "one wrapper receipt control count",
+        "occurrences": 1
+      },
+      {
+        "after": "len(result[\"commands\"])==1",
+        "afterOffsets": [
+          41827,
+          42657
+        ],
+        "afterSHA256": "895b0e90b48048fec71e368219064d0eda8b1f51fa3d52e0d63843e0db025d95",
+        "before": "len(result[\"commands\"])==2",
+        "beforeOffsets": [
+          41827,
+          42657
+        ],
+        "beforeSHA256": "5dc0c36c62078d7b7fe64c4472eb0891d42fe18a2dbaf6207608f357c04a781f",
+        "name": "one completed metadata group",
+        "occurrences": 2
+      }
+    ],
+    "wholeForward": true,
+    "wholeInverse": true
+  },
+  "copiedHelpers": [
+    "metadata_index",
+    "dependency_walk"
+  ],
+  "exactMetadataHelperDonor": {
+    "bytes": 61900,
+    "gitBlob": "dbd35b6e0a2153685d52e40fa037d18ed68b4393",
+    "sha256": "cfbf10919de2b9803bea1f46d3e5b6bfdb34fde2d6bc12f5256618c748ba17a4"
+  },
+  "exactSDKGoMod": {
+    "bytes": 6001,
+    "gitBlob": "2dd9afb0f2a67133ea9a43e7e2c2308be5ceb2c2",
+    "sha256": "c1b547a1f77dc3382e074d64b2247e8a71d83d2905f9f8e989facabf2e90f825"
+  },
+  "limitsUnchanged": {
+    "MEMinitial": 2147483648,
+    "MEMlive": 1073741824,
+    "ROOTinitial": 1140850688,
+    "ROOTlive": 1073741824,
+    "absoluteSeconds": 150,
+    "finalSeconds": 30,
+    "groupRSS": 536870912,
+    "log": 8388608,
+    "mainSeconds": 90,
+    "oneGoListWallSeconds": 45,
+    "source": 16777216,
+    "totalNamespace": 67108864
+  },
+  "preserved": {
+    "CRDT13MetadataReplayed": false,
+    "SDKObjectFutureEvents": 34,
+    "acceptedMethodsReplayed": false,
+    "compilerRequested": false,
+    "f9": {
+      "bytes": 9527,
+      "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+      "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+    },
+    "journalFutureEvents": 68,
+    "nativeBudgetsReleased": false,
+    "nativeFullFutureEvents": 56,
+    "oldNamespaceMutation": false,
+    "runtimeEvents": 0
+  },
+  "query": [
+    "list",
+    "-deps",
+    "-test",
+    "-json",
+    "./internal/object",
+    "./internal/migrationintent"
+  ],
+  "schema": "pinkha-current1742-sdk838-metadata-source-derivation-v1",
+  "sourceComposition": {
+    "ANY904": {
+      "bytes": 181675,
+      "gitBlob": "9f7c6c87a8cd5f4604065645e0b7a1729501f0e8",
+      "sha256": "a92c6abe8a742d10e58f07c2c5ffedbf1a7bedfc8fb701fa569d470870409a68"
+    },
+    "SDK838": {
+      "bytes": 166640,
+      "gitBlob": "c8ef22cd5cb1774a1ae4e7ffdcd933381afb3e95",
+      "sha256": "9f3915e3d8d8c48dba82d518883126b5ecbdca6200ab0622ae10f8fcfa40442f"
+    },
+    "addedPaths": 18,
+    "all21BodiesWholeGitReadBack": true,
+    "before": {
+      "bytes": 393850,
+      "gitBlob": "b7fd27ae1e4dc17371d609f35ab0e26a17aa4492",
+      "sha256": "7b5c94e607f51234d0841103d07d66d8770c3fe2bb109e661a9bdd44d796b7f2"
+    },
+    "changes": [
+      {
+        "after": {
+          "bytes": 11328,
+          "gitBlob": "90a30bcdb34dc713332fd3fbdc5853e3daea313f",
+          "mode": 384,
+          "sha256": "e55f754e839707e8b03493bb6e8fdabc5e788743895b06feb365902b75bab990"
+        },
+        "before": {
+          "bytes": 10669,
+          "mode": 384,
+          "sha256": "7c1599c8af423ed00661f6f0eb02d429f6313fdf50c1770e1b9546140a00a258"
+        },
+        "bodyProvenance": "382be147ec5fcbd2550dd1ac7d982dcedd73b24e",
+        "operation": "replace",
+        "path": ".runtime-artifacts/sdk-source/internal/commitguard/guard.go"
+      },
+      {
+        "after": {
+          "bytes": 7254,
+          "gitBlob": "2fe0dd83cfd67e7e3272e08f6f784ec4ff1061f3",
+          "mode": 384,
+          "sha256": "db4b6ad8d4ae43b9cf478e9c57abcc15e7e7aa045ce876b115a932c1f4fc6b28"
+        },
+        "before": null,
+        "bodyProvenance": "382be147ec5fcbd2550dd1ac7d982dcedd73b24e",
+        "operation": "add",
+        "path": ".runtime-artifacts/sdk-source/internal/commitguard/prepared_rendition.go"
+      },
+      {
+        "after": {
+          "bytes": 15621,
+          "gitBlob": "8d51ba18050cad598eb7d2a280f323248f36d8ad",
+          "mode": 384,
+          "sha256": "49dc75deb3b864670f26f698fb5ba10d73d244b9ae2a934a1f07b65332fd0e45"
+        },
+        "before": null,
+        "bodyProvenance": "382be147ec5fcbd2550dd1ac7d982dcedd73b24e",
+        "operation": "add",
+        "path": ".runtime-artifacts/sdk-source/internal/migrationintent/rendition.go"
+      },
+      {
+        "after": {
+          "bytes": 12671,
+          "gitBlob": "95f63a3cff9cac821623d4ec96dc19e6f01071e9",
+          "mode": 384,
+          "sha256": "8814ee33063ef191b2ef9ae73ec1fdb1b3bfdf0c5660a7c5d190f1a20fc61116"
+        },
+        "before": null,
+        "bodyProvenance": "382be147ec5fcbd2550dd1ac7d982dcedd73b24e",
+        "operation": "add",
+        "path": ".runtime-artifacts/sdk-source/internal/object/migration_rendition.go"
+      },
+      {
+        "after": {
+          "bytes": 3132,
+          "gitBlob": "94ddd29e16fff2c8c0460e90ccc93b7f2f05e19e",
+          "mode": 420,
+          "sha256": "9a2ff6f04ab04a85b26fbf6a920cb5924d3556df234e2782a4c54dc0f1ec0c5f"
+        },
+        "before": null,
+        "bodyProvenance": "87587d7d19776d805f98f20371d65e5eff8ad63a",
+        "operation": "add",
+        "path": ".runtime-artifacts/sdk-source/internal/object/structural_editor_discovery.go"
+      },
+      {
+        "after": {
+          "bytes": 3261,
+          "gitBlob": "5abb70b4e85655c994deef74b66eb591ce41d9a3",
+          "mode": 420,
+          "sha256": "0e244e26c8c11b38053de2453b32d1017365f7aada98a44883fbbe467964ef68"
+        },
+        "before": null,
+        "bodyProvenance": "87587d7d19776d805f98f20371d65e5eff8ad63a",
+        "operation": "add",
+        "path": ".runtime-artifacts/sdk-source/internal/object/structural_editor_discovery_test.go"
+      },
+      {
+        "after": {
+          "bytes": 11572,
+          "gitBlob": "ab90fe8740242e96e5e401ec34bb95adb0f1fb65",
+          "mode": 384,
+          "sha256": "98de4c1520b7961aac66d27acd762aef2e15395215269f613d580235adbcb3b4"
+        },
+        "before": null,
+        "bodyProvenance": "382be147ec5fcbd2550dd1ac7d982dcedd73b24e",
+        "operation": "add",
+        "path": ".runtime-artifacts/sdk-source/internal/spaceimpl/migration_rendition.go"
+      },
+      {
+        "after": {
+          "bytes": 1593,
+          "gitBlob": "dafa8e7e1c6834b49bb2e0f8440b52482a559a34",
+          "mode": 420,
+          "sha256": "0ed77f340dbb5811665734e7be87d3fa0278ac1910bfc2599cdf1b0ce813b4b2"
+        },
+        "before": null,
+        "bodyProvenance": "87587d7d19776d805f98f20371d65e5eff8ad63a",
+        "operation": "add",
+        "path": ".runtime-artifacts/sdk-source/internal/spaceimpl/structural_editor_discovery.go"
+      },
+      {
+        "after": {
+          "bytes": 8139,
+          "gitBlob": "ab2c5b88fc818336245cafe5139124c4d093c7c4",
+          "mode": 384,
+          "sha256": "adf0e89e8d1273bf8fe27cedbd9020c8f5f32f917a1d44fd87ae202982ed7ac8"
+        },
+        "before": null,
+        "bodyProvenance": "382be147ec5fcbd2550dd1ac7d982dcedd73b24e",
+        "operation": "add",
+        "path": ".runtime-artifacts/sdk-source/internal/spaceobjects/migration_rendition.go"
+      },
+      {
+        "after": {
+          "bytes": 2483,
+          "gitBlob": "696316cf1eed1bb0b47810c36c6674fc9770e2a7",
+          "mode": 420,
+          "sha256": "e920f9efbfb36e9729425d804a4794a796f7e5405174570b1240baec8942601c"
+        },
+        "before": null,
+        "bodyProvenance": "87587d7d19776d805f98f20371d65e5eff8ad63a",
+        "operation": "add",
+        "path": ".runtime-artifacts/sdk-source/internal/spaceobjects/structural_editor_discovery.go"
+      },
+      {
+        "after": {
+          "bytes": 2541,
+          "gitBlob": "3840667d520b6d65143321e2c0eb27cae10f265c",
+          "mode": 384,
+          "sha256": "6231d5644061e829b2581451e8dced1450dafd8bd98ed35299ab3764a978bd97"
+        },
+        "before": null,
+        "bodyProvenance": "382be147ec5fcbd2550dd1ac7d982dcedd73b24e",
+        "operation": "add",
+        "path": ".runtime-artifacts/sdk-source/space/migration_rendition.go"
+      },
+      {
+        "after": {
+          "bytes": 1055,
+          "gitBlob": "8424f0820a946851b0b10c71b36dbd6fc7da022d",
+          "mode": 420,
+          "sha256": "3e7f87fcc24a6e531d40e1a1c79213a3ce4d38c4eaf22af989d7de041e7957dc"
+        },
+        "before": null,
+        "bodyProvenance": "87587d7d19776d805f98f20371d65e5eff8ad63a",
+        "operation": "add",
+        "path": ".runtime-artifacts/sdk-source/space/structural_editor_discovery.go"
+      },
+      {
+        "after": {
+          "bytes": 1623,
+          "gitBlob": "dccb28626d96ae32a5cbe7b6a636fd6a0c420619",
+          "mode": 384,
+          "sha256": "7e36c8699a07554568db03dc5f261ce644469ccc42d1c8d4f3ed4f59f779c360"
+        },
+        "before": null,
+        "bodyProvenance": "382be147ec5fcbd2550dd1ac7d982dcedd73b24e",
+        "operation": "add",
+        "path": "internal/api/pinkha_migration_rendition.go"
+      },
+      {
+        "after": {
+          "bytes": 13141,
+          "gitBlob": "a28a996868d5667d3be2a4c7b55e9646f147bbc0",
+          "mode": 420,
+          "sha256": "a4b039a5d83e0241f2e8f35450c4aee256511060121d6dbb8e08a5e1f652a392"
+        },
+        "before": null,
+        "bodyProvenance": "87587d7d19776d805f98f20371d65e5eff8ad63a",
+        "operation": "add",
+        "path": "internal/editor/structural_keyboard.go"
+      },
+      {
+        "after": {
+          "bytes": 12641,
+          "gitBlob": "9b846581c4e2abf13c3fc664c0c9ab6808bfaacd",
+          "mode": 420,
+          "sha256": "3e8842c8f7516b6063b656e30a9fde253d737da56ae815b7a8d1a0b8b44b2d37"
+        },
+        "before": null,
+        "bodyProvenance": "87587d7d19776d805f98f20371d65e5eff8ad63a",
+        "operation": "add",
+        "path": "internal/pinkha/migrationnative/structural_keyboard_store_test.go"
+      },
+      {
+        "after": {
+          "bytes": 9582,
+          "gitBlob": "adce5e4149023edb9daaee27013d69386d84d0ad",
+          "mode": 420,
+          "sha256": "cb04a4c509fdfc5c1eecfc67cdab15d6bd3d75c73c74f68bf500c367fa50c28d"
+        },
+        "before": {
+          "bytes": 9246,
+          "mode": 420,
+          "sha256": "ae881af5bc244d6814e06b18f2c0e5a03d231479641f0ed29adb31f34e2b777c"
+        },
+        "bodyProvenance": "87587d7d19776d805f98f20371d65e5eff8ad63a",
+        "operation": "replace",
+        "path": "internal/server/engine_binding.go"
+      },
+      {
+        "after": {
+          "bytes": 7952,
+          "gitBlob": "b4c60743d8c8987d91456aba05999d7c789e4cbc",
+          "mode": 384,
+          "sha256": "09be6d954b0c596233238f9ab0ea8683d786de647730fbf5491a873b46f2b4b9"
+        },
+        "before": null,
+        "bodyProvenance": "382be147ec5fcbd2550dd1ac7d982dcedd73b24e",
+        "operation": "add",
+        "path": "internal/server/handlers_pinkha_migration_rendition.go"
+      },
+      {
+        "after": {
+          "bytes": 15424,
+          "gitBlob": "aa063d34dc9c59c62f522379cdb3bf554de5a362",
+          "mode": 420,
+          "sha256": "7e3d02e3898b8206a5da44b61fdbb2ea0679ec322f3b0879b1fab1521139a8be"
+        },
+        "before": null,
+        "bodyProvenance": "87587d7d19776d805f98f20371d65e5eff8ad63a",
+        "operation": "add",
+        "path": "internal/server/handlers_pinkha_structural.go"
+      },
+      {
+        "after": {
+          "bytes": 6857,
+          "gitBlob": "f7a5a669834a670e0112e775cfdfd6aab51c17e1",
+          "mode": 420,
+          "sha256": "3b9eef7b9bdd8930d3030e12fc8fef00372d0f9e8c9eae9e217083775a9d0c90"
+        },
+        "before": null,
+        "bodyProvenance": "87587d7d19776d805f98f20371d65e5eff8ad63a",
+        "operation": "add",
+        "path": "internal/server/handlers_pinkha_structural_bridge_test.go"
+      },
+      {
+        "after": {
+          "bytes": 9206,
+          "gitBlob": "91943da9500e179227bf4090756bc9c541ab00bf",
+          "mode": 420,
+          "sha256": "501121a50731b635ab0db21cb0f3c1ef62ca991438e9af72aceb5a69d7f189ff"
+        },
+        "before": null,
+        "bodyProvenance": "87587d7d19776d805f98f20371d65e5eff8ad63a",
+        "operation": "add",
+        "path": "internal/server/handlers_pinkha_structural_test.go"
+      },
+      {
+        "after": {
+          "bytes": 12717,
+          "gitBlob": "685c0e4bbfe6dd141efe941c731d67cfb1fe1ac8",
+          "mode": 384,
+          "sha256": "65d54a72c4cae0984d314f262677e2222a0a84d8a09c51ee386ff04e77234d32"
+        },
+        "before": {
+          "bytes": 12555,
+          "mode": 384,
+          "sha256": "339f7e0ac87b1a49cc0ac351661c0071be228cdff3c8d9d07f396150c1948af2"
+        },
+        "bodyProvenance": "87587d7d19776d805f98f20371d65e5eff8ad63a",
+        "operation": "replace",
+        "path": "internal/server/routes.go"
+      }
+    ],
+    "currentW3": {
+      "bytes": 412494,
+      "gitBlob": "7d5972804434eee796b635a20606bcb1d55512e3",
+      "sha256": "0e9f83380b8c569603c2b337b134dbef11b23a1cb99b6e578dd7494f1c526df1"
+    },
+    "modifiedPaths": 3,
+    "normalizedCurrent": {
+      "bytes": 398558,
+      "gitBlob": "6a105138f1d6167b06f8bc6fc726205a059dbd98",
+      "sha256": "42a84362fc5cbc9dac3ce4862c0df8d2774215a5835657d854e187ba927e0d16"
+    },
+    "removedPaths": 0,
+    "unchangedPaths": 1721,
+    "wholeForward": true,
+    "wholeInverse": true
+  },
+  "status": "SOURCE_ONLY_NOT_PARSED_NOT_EXECUTED",
+  "wrapper": {
+    "after": {
+      "bytes": 18165,
+      "gitBlob": "096b55f51e775bdf36fed5e47e2b99c90b5ace39",
+      "sha256": "2be72dba5286a1eca7180bc2622514e701e0df3b2b3e6536ce76f346bc7a64b7"
+    },
+    "before": {
+      "bytes": 18205,
+      "gitBlob": "4496ac6db4cfebbcf3899b3ebcb695f5b9b861a3",
+      "sha256": "522baf325f562767d72f558537035460f8889f0f8942a9e9d99921f7f8581fe9"
+    },
+    "rules": [
+      {
+        "after": "ROOT = \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1\"",
+        "before": "ROOT = \"/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1\""
+      },
+      {
+        "after": "PHASES = {\n    \"tests\": (GO, \"list\", \"-deps\", \"-test\", \"-json\", \"./internal/object\", \"./internal/migrationintent\"),\n}",
+        "before": "PHASES = {\n    \"tests\": (GO, \"list\", \"-test\", \"-json\", \"./internal/structural\", \"./internal/migrationintent\"),\n    \"dependency\": (GO, \"list\", \"-json\", \"./internal/crdt\"),\n}"
+      },
+      {
+        "after": "raise RuntimeError(\"one fixed current SDK test/dependency metadata phase required\")",
+        "before": "raise RuntimeError(\"one of two fixed metadata-only phases required\")"
+      },
+      {
+        "after": "\"schema\": \"pinkha-structural-sdk838-metadata-readonly-module-view-v1\"",
+        "before": "\"schema\": \"pinkha-structural-sdk827-metadata-readonly-module-view-v1\""
+      }
+    ],
+    "wholeForward": true,
+    "wholeInverse": true
+  }
+}

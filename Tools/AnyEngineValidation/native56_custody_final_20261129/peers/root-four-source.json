@@ -1,0 +1,128 @@
+{
+  "schema": "pinkha-native56-four-custody-root-peer-v1",
+  "status": "SOURCE_REVIEW_CLEAR_PENDING_ONE_SHARED_ACTUAL_FAULT_RUN",
+  "proof": {
+    "gitBlob": "0cebd5a1a96f0a0996bcf31e6607d3820bd3494e",
+    "bytes": 54356,
+    "sha256": "c14ee76256efaed4511710aad6621798cf55267d4090633e2b1d07d879cf6baa"
+  },
+  "contract": {
+    "gitBlob": "16c75c494e6b86bc01064061005b86be3686ea23",
+    "bytes": 12219,
+    "sha256": "887ac63394cd158ae1b131f4918a3308e5ece51b2e53d0cb874005c949638182"
+  },
+  "wholeInputs": {
+    "source": {
+      "predecessor": {
+        "gitBlob": "2b7653df4b5721aee2151969b1f8e276d591b650",
+        "bytes": 28081,
+        "sha256": "bf00ef2bef761fdfca5b3244386d76dc4ff75205bd42b3bad5127fdb491b6cd6"
+      },
+      "successor": {
+        "gitBlob": "6ca04734d780958d64f83b3d2dcb0427a839405f",
+        "bytes": 31250,
+        "sha256": "7874bba253c50e6c9a11c38b880f42efa3c5f0e60b0ca36009cdc3d6a71a61af"
+      }
+    },
+    "resources": {
+      "predecessor": {
+        "gitBlob": "6b14a53d999943d4625008fae63dad3de4bf092b",
+        "bytes": 58988,
+        "sha256": "7051a847b28587674f84d291b765fe25308b2dee6cb56c8102323b90a4bcaf27"
+      },
+      "successor": {
+        "gitBlob": "448c8e9c85a91b7527c7cfa01dd07ac5831524d1",
+        "bytes": 64566,
+        "sha256": "c5f4356d2427b662464f88d1cf97404dae451d09ec6ee040b25b07f314146edb"
+      }
+    },
+    "models": {
+      "predecessor": {
+        "gitBlob": "b17d07b9ac1a1c0099c5b1cc7cdd54988b65ba9e",
+        "bytes": 54651,
+        "sha256": "a683c98d0197a71904b05f5ae093c9ccc6a17174a8d2d6aae003a4657a20838a"
+      },
+      "successor": {
+        "gitBlob": "d0e1ae02c939ad5862be093ac6427f2f8cbd45aa",
+        "bytes": 57871,
+        "sha256": "1752307a84de8b21832da0bb1fe1b21c04a2bc60af1f36c81e463d925da0163f"
+      }
+    },
+    "osuserInputs": {
+      "predecessor": {
+        "gitBlob": "0ebfbe55efef2c82a0c057bf955dc0b4895f4047",
+        "bytes": 36783,
+        "sha256": "7a9103ecf224a886dd27210461b0b7eca1dbda6b8a1e10ed791be00805b4f099"
+      },
+      "successor": {
+        "gitBlob": "ad5c57069b06b7a4ebf419b11a3af1aba040011a",
+        "bytes": 40147,
+        "sha256": "e336b806717c4d088bdc92dd49fa18df1090de0b5b36e5b6ef2ca6b30b38002b"
+      }
+    }
+  },
+  "independentMechanical": [
+    {
+      "role": "source",
+      "rules": 8,
+      "wholeForward": true,
+      "wholeReverse": true,
+      "importsMapsAndPolicyPrefixExact": true
+    },
+    {
+      "role": "resources",
+      "rules": 10,
+      "wholeForward": true,
+      "wholeReverse": true,
+      "importsMapsAndPolicyPrefixExact": true
+    },
+    {
+      "role": "models",
+      "rules": 7,
+      "wholeForward": true,
+      "wholeReverse": true,
+      "importsMapsAndPolicyPrefixExact": true
+    },
+    {
+      "role": "osuserInputs",
+      "rules": 7,
+      "wholeForward": true,
+      "wholeReverse": true,
+      "importsMapsAndPolicyPrefixExact": true
+    }
+  ],
+  "review": {
+    "acquisition": "Each actual acquisition allocates its record before the OS operation, retains it in _fd_pending until registration or positive emergency close, masks the existing owned signals and enforces the original live-FD cap. Registration failure sets sticky custody failure before cleanup; a raising close leaves its number and uncertainty retained. Original calls acquire fixed os.open/dup operations; no new arbitrary host access is introduced.",
+    "release": "All four current close helpers mark the existing record before close and include registry deletion in the same exception boundary. The model helper also keeps labels.pop in that boundary. A close or subsequent bookkeeping exception sets sticky failure. Immediate/final cleanup cannot perform another syscall on a marked uncertain descriptor. Borrowed roots are explicitly excluded.",
+    "terminal": "Source finish/abort, resource close, model finish/abort and os/user close require empty normal and emergency custody, no close error and no sticky failure. Diagnostic construction is not used to erase uncertainty or convert a preceding failed operation to success. Bounded cleanup does not issue fresh resource/deadline callbacks.",
+    "sourceWriter": "The exclusive new-file open now passes through the same acquisition path under its existing outer signal mask. The original payload/mode/hash/write/fsync/reservation and original source-lineage predicates are unchanged.",
+    "newResourceRoot": "create_output still refuses any existing fixed output before exclusive mkdir. It records initial named full11, opens that exact new root through the owned registry and proves discovery/open/name equality before fchown(0,0) and fchmod(0700) on that descriptor. The final named/opened identity must agree; device/inode and nlink/size/blocks/atime/mtime remain exact. Only owner/mode/ctime can change. No borrowed root or pre-existing output is normalized. The original two-key caller return is preserved.",
+    "policy": "All four entire imports/constants/maps/policy prefixes before their first class are independently byte-exact. Original source1724 selection, source/member counts, four-command and seven-osuser roles, runtime floors and caps remain distinct and unchanged."
+  },
+  "limits": {
+    "ROOTLive": 2147483648,
+    "ROOTReserve": 33554432,
+    "DEVLive": 536870912,
+    "outputCap": 671088640,
+    "cacheGrowthCap": 536870912,
+    "mainSeconds": 900,
+    "finalSeconds": 90,
+    "outerSeconds": 1050,
+    "fdCap": 6
+  },
+  "notGranted": {
+    "physicalDescriptorFaults": false,
+    "nativeBehavior": false,
+    "current1742Bindings": false,
+    "GNUAcceptance": false,
+    "newInstallation": false,
+    "sourceIsStill1724": true
+  },
+  "next": "One received-only worker exercises exact selected methods with a common fake fixture, including registration/uncertain-close/bookkeeping/final-closure faults and meaningful descriptor-bound root-normalization cases. This peer does not replace its actual result or current1742 model/source rebinding.",
+  "execution": {
+    "pythonParse": false,
+    "sourceExecution": false,
+    "hostIO": false,
+    "child": false
+  }
+}

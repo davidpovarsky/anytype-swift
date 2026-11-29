@@ -1,0 +1,198 @@
+{
+  "schema": "pinkha-native56-four-custody-successor-contract-v1",
+  "status": "FOUR_FROZEN_SOURCE_CORRECTIONS_PENDING_INDEPENDENT_PEER_AND_SHARED_RECEIVED_ONLY_FAULTS",
+  "finding": {
+    "gitBlob": "95555df0d98da9dfab68e6287d823230a83f1ea9",
+    "bytes": 15225,
+    "sha256": "362fb1ce276c487fb8a8e4a3e919bd44fdfcc113f345cf4765293dbe956665df"
+  },
+  "proof": {
+    "gitBlob": "873356407e616a170166ad5a1edb0c24785391fb",
+    "bytes": 49592,
+    "sha256": "89e6efda9a6d073cbd7da4180e3c5c6cec19dcd9c24048a920a4ffc457567d7e"
+  },
+  "components": {
+    "source": {
+      "predecessor": {
+        "gitBlob": "2b7653df4b5721aee2151969b1f8e276d591b650",
+        "bytes": 28081,
+        "sha256": "bf00ef2bef761fdfca5b3244386d76dc4ff75205bd42b3bad5127fdb491b6cd6"
+      },
+      "current": {
+        "gitBlob": "793fe06620bd6a1d7e72089d1a3fb562b27306b7",
+        "bytes": 31257,
+        "sha256": "5b05d756f0205555ba149d27b4bb9dbec28b71afd325197cccf7507cbd6f4130"
+      },
+      "inverseRules": 7
+    },
+    "resources": {
+      "predecessor": {
+        "gitBlob": "6b14a53d999943d4625008fae63dad3de4bf092b",
+        "bytes": 58988,
+        "sha256": "7051a847b28587674f84d291b765fe25308b2dee6cb56c8102323b90a4bcaf27"
+      },
+      "current": {
+        "gitBlob": "ef14e5b35cb223ce33a1cd0f471740d498b58a1d",
+        "bytes": 64573,
+        "sha256": "152780ae1f62d51802c9b0656d2869f8b71024327c0907f952be12b20e50facb"
+      },
+      "inverseRules": 9
+    },
+    "models": {
+      "predecessor": {
+        "gitBlob": "b17d07b9ac1a1c0099c5b1cc7cdd54988b65ba9e",
+        "bytes": 54651,
+        "sha256": "a683c98d0197a71904b05f5ae093c9ccc6a17174a8d2d6aae003a4657a20838a"
+      },
+      "current": {
+        "gitBlob": "52dcfe92d92e54ca1577bd57040499dfc009f491",
+        "bytes": 57878,
+        "sha256": "9c120d0c5038b26596bbdbb14ba34a9ae306b9b34d08a529f0f56847553f0de3"
+      },
+      "inverseRules": 6
+    },
+    "osuserInputs": {
+      "predecessor": {
+        "gitBlob": "0ebfbe55efef2c82a0c057bf955dc0b4895f4047",
+        "bytes": 36783,
+        "sha256": "7a9103ecf224a886dd27210461b0b7eca1dbda6b8a1e10ed791be00805b4f099"
+      },
+      "current": {
+        "gitBlob": "a374f362729e02d94b5bbb50586076b6ad8c6b2e",
+        "bytes": 40154,
+        "sha256": "7665feee20b48a18dcaf978513427a954503a582d3774997ff320226a217ebea"
+      },
+      "inverseRules": 6
+    }
+  },
+  "originalTotalBytes": 178503,
+  "currentTotalBytes": 193862,
+  "implementationOwner": "N /root/network_files; Root assigned only these four successors",
+  "split": {
+    "E": [
+      "Native56OwnedBuildFiles d181 correction",
+      "aggregate OwnerFiles/umask and dependency propagation",
+      "current1742 metadata/model composition"
+    ],
+    "C": [
+      "pure loopback qualifier"
+    ],
+    "Root": [
+      "independent source review",
+      "one later shared received-only fault run",
+      "all actual installation and runtime decisions"
+    ]
+  },
+  "APIs": {
+    "source": {
+      "class": "Native56SourceCustody",
+      "constructor": "(any_fd, sdk_fd, destination_fd, combined_raw, sdk_raw, deadline, resource_guard, reserve)",
+      "unchangedPublic": [
+        "stage()",
+        "audit(label, allow_runtime_atime)",
+        "finish()",
+        "abort()"
+      ],
+      "borrowed": "Three existing anchored roots remain caller-owned; only temporary child descriptors are acquired/closed.",
+      "unchangedAcceptance": "Same1724 selected files/18515062 bytes, exact before/open/after/named source checks, source modes and lineage, source write bounds, stage and audit semantics. New descriptor failure makes tick sticky and finish/abort cannot erase uncertainty."
+    },
+    "resources": {
+      "class": "Native56RuntimeResources",
+      "constructor": "(rootfs_fd, development_fd, parent_fd, cache_fd, actual_root_identities, began, main_deadline)",
+      "unchangedPublic": "All methods and call signatures remain. create_output() still returns exactly path and full11AtCreation; no aggregate caller schema change is required.",
+      "borrowed": "Four original roots and the explicitly adopted mounted root remain with their existing owner; close never normalizes/closes borrowed roots.",
+      "newOwnedRoot": "Exclusive creation of only the fixed OUTPUT; retain initial named/opened full11, normalize via that FD, require unchanged device/inode/link-count/size/blocks/atime/mtime, then exact uid0/gid0/mode0700 and same named-after full11. Only mode/owner/ctime may differ. No existing output is reused, reset or deleted.",
+      "evidence": "output_root_ownership is retained in the existing creation operation and exposed in normal observations and bounded failure evidence; descriptorCustody is likewise reported. Partial initialization is distinguishable from completed normalization.",
+      "oldFloors": {
+        "ROOTLive": 2147483648,
+        "ROOTReserve": 33554432,
+        "DEVLive": 536870912,
+        "outputCap": 671088640,
+        "cacheGrowthCap": 536870912,
+        "mainSeconds": 900,
+        "finalSeconds": 90,
+        "outerSeconds": 1050,
+        "fdCap": 6
+      },
+      "separateOriginalLanes": "Four native f9 commands and seven os/user observations remain distinct, with original counts/receipt budgets."
+    },
+    "models": {
+      "class": "FixedModelReader",
+      "constructor": "(preparation_fd, actual_identity, deadline, resource_guard)",
+      "unchangedPublic": [
+        "load_native56_models(...)",
+        "fixed43-file physical model custody",
+        "Native56ModelSet returned APIs"
+      ],
+      "borrowed": "Qualified preparation FD is never closed; model directories/files are component-owned.",
+      "unchangedAcceptance": "Manifest plus42 exact parts, total source-defined bytes,43 EOF probes and all original metadata/context joins. No new map/variant/GNU or model is inferred."
+    },
+    "osuserInputs": {
+      "class": "Native56OsUserInputs",
+      "constructor": "(root_fd, root_metadata, feeder_metadata, gnu, deadline, checkpoint)",
+      "borrowed": "Single mounted root remains borrowed. Same existing GNU object and original verification pair/control budget are retained.",
+      "unchangedAcceptance": "All exact source/header/GNU namespace/tool alias/metadata and seven action policies remain unchanged; this is no GNU or native execution acceptance."
+    }
+  },
+  "custodyMechanics": {
+    "registry": "The old private opened list is now a descriptor-keyed dictionary of records allocated before acquisition; external class interfaces remain unchanged.",
+    "emergency": "A pre-existing _fd_pending attribute holds the complete record before operation(). It is cleared only when acquisition fails before returning an FD, registration succeeds, or the one emergency cleanup-close positively returns.",
+    "mask": "ALRM/TERM/INT are blocked across acquisition plus record registration, and across mark-before-close plus OS close and bookkeeping. The inherited mask is restored in finally.",
+    "registrationFailure": "Set sticky failure before the single emergency close. If close is uncertain, retain the preallocated record; an error allocating a diagnostic cannot erase that record.",
+    "uncertainClose": "The existing entry is marked before os.close. A raising close leaves it owned and uncertain. Immediate finally, cleanup and repeated close refuse another syscall on that numeric FD.",
+    "failureCleanup": "Bounded by each original component FD ceiling; no fresh deadline, resource, input read, child, namespace, unlink or borrowed-root close. Other certain descriptors can close once. Uncertain records and emergency custody remain explicit.",
+    "bookkeepingFailure": "If deletion of a successfully closed registry entry itself raises, the mark remains uncertain, so later cleanup cannot issue another close. A final report cannot claim clean closure with retained records.",
+    "reports": "_fd_custody() reports registered/emergency/uncertain descriptors, sticky failure and bounded errors without any OS action. Final close/abort checks require empty custody and no sticky error.",
+    "noRetry": "No syscall retry is introduced, including on EINTR or failure of an error-report append."
+  },
+  "sourceProof": {
+    "fullLiteralRules": 28,
+    "forwardAndReverse": "Every rule count is one; sequential forward exactly produces each complete current body and reverse exactly restores each complete predecessor.",
+    "unchangedPrefix": "The entire imports/constants/map/source-policy prefix before the first class is byte-exact for every component.",
+    "sourceWriteFD": "The one formerly direct exclusive source-file open is now routed through the same guarded custody acquisition inside its existing signal mask; all bytes/mode/fsync/reservation/source lineage gates remain.",
+    "resourceRootFD": "The formerly direct output-root open now uses the same custody acquisition before normalization.",
+    "scope": "No complete donor-function equality claim. The accepted4b790 preallocated emergency/uncertain-close pattern was context-adapted with explicit fixed APIs and original caps.",
+    "noPythonParserOrExecution": true,
+    "wholeGitReadbacks": true
+  },
+  "aggregateIntegration": {
+    "pending": "E must explicitly rebind all dependent source pins after Root review; no old control map is silently changed.",
+    "originalFindings": "Owner3f231 already closed the first aggregate uncertain-close retry; E's d181 endpoint and a1d610 umask change remain separately attributed.",
+    "currentSource": "The four helpers still describe the frozen1724 endpoint. E's current1742 composition is separately mandatory before runtime.",
+    "unresolvedBindings": [
+      "exact pure loopback qualifier",
+      "successful original GNU consumer compatible with the later attempt",
+      "actual installed entry/configuration and full11",
+      "Native117/Swift23 original qualification and explicit Root cache release",
+      "fresh original resource and complete source/input admission"
+    ],
+    "events": "All56 native behavior events remain NOT_RUN."
+  },
+  "sharedFaultPlan": {
+    "status": "ONE_FUTURE_RECEIVED_ONLY_WORKER_REQUESTED_BY_ROOT_NOT_IMPLEMENTED_IN_THIS_CONTRACT",
+    "sourceSubjects": "These four actual corrected methods plus E d181 and aggregate OwnerFiles when exact selected spans close.",
+    "approach": "One common fake OS/signal/registry fixture; definition-only extraction from complete hash-pinned sources, no whole-module import, no source-file/host-filesystem read, no real descriptor/child/native/Go action.",
+    "requiredCases": [
+      "normal acquire and exactly-once close",
+      "operation failure before FD return",
+      "registration failure with positive emergency cleanup",
+      "registration failure plus uncertain cleanup",
+      "uncertain close plus immediate finally cannot issue a second close",
+      "borrowed-FD exclusion",
+      "bookkeeping failure after successful close",
+      "final positive closure cannot hide sticky uncertainty"
+    ],
+    "resourceCase": "Only if the actual create_output helper can be exercised with a finite meaningful fake, verify exclusive creation/descriptor-bound fchown and fchmod/order/full11/inode continuity. It is a synthetic operation-order check, never actual filesystem or native acceptance.",
+    "runOwner": "Root; no N host dispatch."
+  },
+  "preservedObservations": "No prior actual failed job, SGID failure, GNU result, pure fault suite or source-only peer is relabeled.",
+  "execution": {
+    "hostCalls": 0,
+    "sourceBodyExecution": 0,
+    "pythonParse": 0,
+    "compiler": 0,
+    "nativeTests": 0,
+    "sourceOrAccountWrites": 0
+  },
+  "noRuntimeGrant": true
+}
