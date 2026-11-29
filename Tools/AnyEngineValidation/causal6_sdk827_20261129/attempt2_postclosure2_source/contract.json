@@ -1,0 +1,773 @@
+{
+  "schema": "pinkha-causal6-attempt2-postclosure2-source-contract-v1",
+  "status": "FROZEN_SOURCE_ONLY_REQUIRES_INDEPENDENT_ROOT_ADMISSION_AND_NEW_ORIGINAL_JOB",
+  "objective": "Separately qualify the unchanged retained causal6 command and present evidence using exact original importcfg emissions, without rerunning Go or tests or changing either original failed outcome.",
+  "sources": {
+    "owner": {
+      "path": "/var/lib/pinkha-w1-causal6-component-20261129-postclosure-preparation2/qualify_postclosure.py",
+      "gitBlob": "12492babdd7da600b9bb10e139904bcc57108b92",
+      "bytes": 413908,
+      "sha256": "93a38009eb653e1e24ff650c4451c1ddf4d1d24b7afba29783297bb51394a27e"
+    },
+    "auditDefinitions": {
+      "gitBlob": "90178171b5889e34891777a5375cfe0424ec5e8b",
+      "bytes": 88735,
+      "sha256": "cd80e6668a0e52c3051a36e62172761888597f21ef62e226d4ba4ef898573b00"
+    },
+    "originalEmissionHelper": {
+      "gitBlob": "631f3539de17eaf5d587f4edf5ab5e44b609daf5",
+      "bytes": 2756,
+      "sha256": "99488126d3db7cf51922e54075a343ba8530293c51a3e152c312aabeea8aa108"
+    },
+    "importConfigDefinition": {
+      "gitBlob": "a4f1f6c31892892412db3e353d70f2d16cac3afe",
+      "bytes": 3583,
+      "sha256": "e252116b130a567d0d74a3f91f5ee2c1eb65ce3560a9fdc443d42b4017c6b1ce"
+    },
+    "installer": {
+      "basename": "install_causal6_postclosure2.py",
+      "gitBlob": "5b16c25f202828ab9bece3211c819c0f8438121f",
+      "bytes": 569514,
+      "sha256": "8cb5c1dc32f70062c64d9aad0a7aba741204d25dac923541707a2f01f23aa3ca"
+    },
+    "installerPayload": {
+      "gitBlob": "5ed85ea123ab0ef6279e8bea86ced421b5c0bc17",
+      "bytes": 552172,
+      "sha256": "54555ac0302ff366df0a149cc785fce7bce7c1906aca36df8ae2690f6a2b4483"
+    },
+    "entry": {
+      "basename": "enter_causal6_postclosure2.py",
+      "gitBlob": "728b1ceada7f14de40392b89426bd503d04015f9",
+      "bytes": 13328,
+      "sha256": "76130f86cca37bb0cc46b3a0b9c62352153765e247ce57aed4b462ff46418677"
+    },
+    "focusedFixturePacket": {
+      "gitBlob": "098e5a19f6401e9c792552ad90c8d7e7cc9ddb90",
+      "bytes": 298445,
+      "sha256": "041617e8f7bac7f26bcae542beb7db14444401ac6e39b89467ef2a0062de844e"
+    },
+    "focusedFixtureHarness": {
+      "gitBlob": "6e590264054e2c069d50f3dd96c8019c431452b3",
+      "bytes": 407764,
+      "sha256": "68c244c5f92e3a695362cdf35b9cfc0eda3a37ab140500602ca3fec6b2beb506"
+    }
+  },
+  "exactInverses": {
+    "audit": {
+      "gitBlob": "a815c550dca2b5ecc901ec60ced7a42102d3f4c7",
+      "bytes": 20004,
+      "sha256": "692139bfad6c9fc7544f3c7b0c7247567842d098df372ff4b0e37a4f7a565ffd"
+    },
+    "owner": {
+      "gitBlob": "f5d667125d2d63fcb3953795ebabbc310da635e5",
+      "bytes": 718787,
+      "sha256": "09c5df46c8f78606746d6c5984de3f96c08494611acfa2953f45ce57232948dd"
+    },
+    "installer": {
+      "gitBlob": "4816566abc901c7fb3dc116b1f8fd9b0e7dbf7d4",
+      "bytes": 1017749,
+      "sha256": "23ba60e4d0eb9da278aec48d4c3386a925c2401730aa3907a1f550ef1b973517"
+    },
+    "entry": {
+      "gitBlob": "ee6e43df272662a63c6140900670bcb225ed3217",
+      "bytes": 4000,
+      "sha256": "a01032ef472ec2c650a17acb122b64320ecf0be7dc1d90958c51dbc0c54d1015"
+    },
+    "rules": {
+      "audit": 1,
+      "owner": 14,
+      "installer": 9,
+      "entry": 9
+    },
+    "occurrences": {
+      "audit": 1,
+      "owner": 14,
+      "installer": 10,
+      "entry": 10
+    },
+    "evidence": "All whole forward and reverse transformations were reproduced in pure V8 and every resulting complete body was read back through Git.",
+    "ownerUnchangedFunctionCount": 33,
+    "auditUnchangedFunctionCount": 48,
+    "currentOwnerFunctionCount": 42,
+    "priorOwnerFunctionCount": 41,
+    "ownerChangedFunctions": [
+      "root_charge",
+      "resources",
+      "load_reviewed_modules",
+      "derive_generated_plan",
+      "original_lifetime",
+      "finish",
+      "perform",
+      "fail"
+    ],
+    "ownerNewFunction": "previous_postclosure_admission",
+    "selfReviewDraftPreserved": {
+      "gitBlob": "7533fae8a9d61d8e13787fa406d463c8bc7df381",
+      "bytes": 413908,
+      "sha256": "0412df52aaa7a6192ad34194451adf173769faa314a9bb361b0c9cf854560e2d"
+    },
+    "selfReviewCorrection": "A never-executed intermediate failure dictionary repeated prior-attempt metadata keys. The final owner has one tuple in each failure outcome. Its exact first draft and correction are retained in the full inverse."
+  },
+  "predecessorAndFailure": {
+    "sourceCarrier": "bbe34752c0123275bffccfc8cf68eba0aefe04f8",
+    "actualFailureCarrier": "aadc496a440ede6212cbaba8fe42f72ca75c16a4",
+    "priorOwner": {
+      "gitBlob": "d6cecb8842feadf6afd588b50b087780ade998d7",
+      "bytes": 346078,
+      "sha256": "516b3b6f7fa7a740d44924df4e2a2c4d5f428e0f25b2462089e648aa9ddede3a"
+    },
+    "priorInstaller": {
+      "gitBlob": "a4916592c08a41b86eede03aacdbb03dac4715e1",
+      "bytes": 478876,
+      "sha256": "f1e28dc4f6380a2127251e4af75263a96ba28e39b9238a758c08ccb288cb6cb9"
+    },
+    "priorEntry": {
+      "gitBlob": "24f468d9e7c45bb39ac3ec4893fbf3265f17f658",
+      "bytes": 13097,
+      "sha256": "59998a9aa29c9d6399626abf4aba0850b4303ffb752e353cc82160c6d9548357"
+    },
+    "priorClosedContract": {
+      "gitBlob": "e6e6ad026e745b43970c0b35d3718527c2025ff9",
+      "bytes": 18604,
+      "sha256": "1154eb50881efc5eef93d501e6e5bc0a5561c760b7069593467e2c427a1a5a16"
+    },
+    "actualFailureManifest": {
+      "gitBlob": "96c466aa436647d458adc27c8c70fdaa6bf38ed9",
+      "bytes": 6091,
+      "sha256": "e385f332d82527c12734d52b031f877dba5c92e79eb3d4a65a56c1db7f218446"
+    },
+    "originalCausalJob": {
+      "id": "job_a3616a27a2e1",
+      "status": "failed",
+      "exitCode": 1,
+      "normalGoCommandExitCode": 0,
+      "observedSixMethodsOriginallyQualified": false,
+      "originalEnvelope": "cf40f84ca4675560c17211b872d070a5568f1d53",
+      "originalStdout": "d59bbdea2a03f884f979dbdda4625a205f388b13"
+    },
+    "priorSeparateAudit": {
+      "id": "job_6744e64e17cc",
+      "status": "failed",
+      "exitCode": 1,
+      "outerSeconds": 150,
+      "durationSeconds": 26.28,
+      "failure": "RuntimeError: closed unique actual imported package",
+      "phase": "strict retained trace and generated body qualification",
+      "primaryProduced": false,
+      "terminalCandidateProduced": false,
+      "finalLifetimeAuditCompleted": false,
+      "generatedMetadataObserved": 683,
+      "generatedBodiesRead": 341,
+      "retainedProofs": 309,
+      "originalJob": {
+        "gitBlob": "48f7c1b45cfec8c23c5a73a36b00b915489d4290",
+        "bytes": 1392,
+        "sha256": "de62d60b3983355aa24f0afa883a96dd5ead139cbcfb6fffbc00cdab90f9596b"
+      },
+      "originalStdout": {
+        "gitBlob": "0ab3d09f8143d628adffed43697bf2c237eaa20e",
+        "bytes": 838,
+        "sha256": "1878c9878d3bf3ac395b90a3a56bdf4da20169419518461815c38709f35d7a3c"
+      },
+      "originalFailure": {
+        "gitBlob": "550a14785becb1f164ded6db1ede6e17009a593d",
+        "bytes": 31579,
+        "sha256": "284ab750f352b504cd25e08194ebca57d8f29067bd176c9ce161907b23e07065"
+      },
+      "originalInstallation": {
+        "gitBlob": "beb3c46e140834bff95361e716be12723f7d3ca8",
+        "bytes": 2487,
+        "sha256": "e9315bcf6b45d67e1f55348e2ca7cee74ad701fe76585385d9e9c0769224b016"
+      },
+      "noChildrenGoOrTests": true
+    },
+    "finding": {
+      "gitBlob": "01ebdcc6ef442f7b1373874966fd03e58c271c47",
+      "bytes": 13066,
+      "sha256": "59dc40387eaade508953ac5b714645d087ff9cc167fe849cd758574a9fb2a8dd"
+    },
+    "physicalB132AndCompilerSourceQualification": {
+      "gitBlob": "3f73c62341bdf4864b9d86a1fe548c87916d4ed1",
+      "bytes": 3133,
+      "sha256": "2f3658eec1fa0dc4158f40858f1fdf7099914254611490867809371bdd915ce7"
+    },
+    "physicalB132": {
+      "gitBlob": "4bb04ee3518034961a8d37dd2dc7ac16026fbf11",
+      "bytes": 2648,
+      "sha256": "493b8bfa6c12bd17e0daa592467cf74a375e62113b3a9a50af089ecb301fc01e"
+    },
+    "actualCompilerFlagSource": {
+      "gitBlob": "c8f1b2db30db6d761f90bf58500e4dd6b7302de4",
+      "bytes": 22300,
+      "sha256": "4a0fa18857d702ea677247cc6c562795c780f4ae6a669e1a2e2352febdcb660a"
+    },
+    "originalOutcomesNeverRewritten": true
+  },
+  "exactImportcfgContract": {
+    "model": {
+      "gitBlob": "5bdd04fb7bff81e337db95ee66bb4ae7d518b9d0",
+      "bytes": 852857,
+      "sha256": "6ad526a0176d15f045bd3e3c9679545b7fc36b9b20ada37d7f9d3f0d6de0775d"
+    },
+    "originalLog": {
+      "gitBlob": "377ab626ab257a52fb392e82cafcd7fbd028dbcf",
+      "bytes": 1317985,
+      "sha256": "cadb7ef3e9c73a8ff8ef2783651a32d76d58b07e7c8436ade59321b6868d8d3d"
+    },
+    "originalEmissions": {
+      "total": 191,
+      "cat": 162,
+      "echo": 29,
+      "packagefileRows": 1338,
+      "identicalRepeatedRows": 7,
+      "conflictingRepeatedRows": 0
+    },
+    "soleRepeatedConfiguration": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265/b132/importcfg",
+    "repeatedKeys": [
+      "bytes",
+      "encoding/base64",
+      "encoding/json",
+      "errors",
+      "github.com/anyproto/any-store/v2/anyenc",
+      "github.com/anyproto/any-sync-sdk/internal/crdt",
+      "strings"
+    ],
+    "originalForTestSemantics": "The current exact ForTest Imports are nine TestImports followed by thirteen ordinary Imports. The generator emits each dependency mapping in order; seven keys therefore recur with the same archive.",
+    "sourceSemantics": "The actual installed compiler readImportCfg assigns PackageFile[before]=after. The auditor permits only equal repeated compiler pairs and continues to refuse conflicting targets; it does not adopt last-conflict-wins behavior.",
+    "helper": {
+      "signature": "original_importcfg_emissions(log_raw, work, expected_paths)",
+      "inputTypes": "Exact original bounded bytes; fixed owned WORK path; unique role-derived list of importcfg/importcfg.link absolute paths.",
+      "ownerExpectedPathCount": 191,
+      "maximumPathCount": 191,
+      "maximumJSONRecords": 20000,
+      "maximumPhysicalLineBytes": 1048576,
+      "maximumLogBytes": 16777216,
+      "maximumBodyBytes": 2097152,
+      "maximumAggregateBodies": 2097152,
+      "exactEmitterKeys": [
+        "ImportPath",
+        "Action",
+        "Output"
+      ],
+      "action": "build-output",
+      "emitterVariantPolicy": "Exact whole model ordinary/synthetic identity, or the independently selected ordinary target.",
+      "catForm": "cat >ABS_WORK/bNNN/importcfg[.link] << 'EOF' # internal\\nBODYEOF\\n",
+      "echoForm": "echo '# import config' > $WORK/bNNN/importcfg # internal\\n",
+      "returnFieldsPerPath": [
+        "body",
+        "bytes",
+        "sha256",
+        "jsonRecord",
+        "variant",
+        "kind"
+      ],
+      "oneEmissionPerExpectedPath": true,
+      "completeExpectedSetRequired": true,
+      "ownerBindsOnceBeforeAnyNewEvidenceWrite": true,
+      "malformedUnrecognizedRecordPolicy": "It cannot supply a required emission. The complete original trace parser independently validates the remaining events."
+    },
+    "consumer": {
+      "signature": "import_config(path, work, proofs, linked=False)",
+      "currentWholeBodyMustEqualOriginalEmission": true,
+      "sameCompilerKeySameArchive": "Permitted, recorded in identicalRepeatedPackageFiles, and every occurrence repeats ordinary-file/device/owner/link metadata admission.",
+      "sameCompilerKeyDifferentArchive": "Refused.",
+      "linkedDuplicates": "Still refused, including equal pairs.",
+      "unchangedChecks": [
+        "model package membership",
+        "generated path ownership",
+        "current archive ordinary type/device/uid/gid/nlink",
+        "importmap membership",
+        "link module versions and sums",
+        "closed directive grammar"
+      ],
+      "newReturnFields": {
+        "identicalRepeatedPackageFiles": [
+          "key",
+          "archive",
+          "bodyLine"
+        ],
+        "originalEmission": [
+          "bytes",
+          "sha256",
+          "jsonRecord",
+          "variant",
+          "kind"
+        ]
+      },
+      "finalOwnerJoin": "Exactly 191 proofs all match emission byte length and SHA; exactly seven repeated rows occur only in b132."
+    },
+    "primarySources": {
+      "loadTest": {
+        "gitBlob": "8453cb2dc020b11efda7993355f64ed2db4b2863",
+        "bytes": 27414,
+        "sha256": "390bda50ce1c632b32cca052b58c85f74054f4bec1ba4c68832eca440059f6d8"
+      },
+      "exec": {
+        "gitBlob": "a1647e56a4a681919fa8acf37dea1bce56371c6b",
+        "bytes": 116116,
+        "sha256": "2fb323edc6a7643afd74aa757b01e528f6da4857de5984e8e1e66c461b29b534"
+      },
+      "gc": {
+        "gitBlob": "83d971ca21ad528cac162aad5c9fa823f2edc802",
+        "bytes": 25133,
+        "sha256": "769c91042718a0a1899f16b7c43338641b743b122942dcdb707124571bc9c4fb"
+      }
+    }
+  },
+  "priorEvidenceProtection": {
+    "roots": [
+      {
+        "path": "/var/lib/pinkha-w1-causal6-component-20261129-postclosure-preparation1",
+        "owner": [
+          2049,
+          2904637,
+          16832,
+          0,
+          0
+        ]
+      },
+      {
+        "path": "/var/lib/pinkha-w1-causal6-component-20261129-attempt2-postclosure1",
+        "owner": [
+          2049,
+          2904592,
+          16832,
+          0,
+          0
+        ]
+      }
+    ],
+    "completePaths": 314,
+    "directories": 3,
+    "files": 311,
+    "directoryNames": {
+      "preparation": 1,
+      "output": 2,
+      "buildProof": 309
+    },
+    "namespaceSource": "The whole original failed audit's 311 createdPaths plus its terminal-failure.json and the exact prior source/preparation.",
+    "fiveHistoricallyPinnedFull11Witnesses": {
+      "preparation": {
+        "path": "/var/lib/pinkha-w1-causal6-component-20261129-postclosure-preparation1",
+        "owner": [
+          2049,
+          2904637,
+          16832,
+          0,
+          0
+        ],
+        "metadata": [
+          "2049",
+          "2904637",
+          "16832",
+          "0",
+          "0",
+          "2",
+          "4096",
+          "8",
+          "1795952421982047026",
+          "1795952421989047068",
+          "1795952421989047068"
+        ]
+      },
+      "source": {
+        "path": "/var/lib/pinkha-w1-causal6-component-20261129-postclosure-preparation1/qualify_postclosure.py",
+        "pin": {
+          "gitBlob": "d6cecb8842feadf6afd588b50b087780ade998d7",
+          "bytes": 346078,
+          "sha256": "516b3b6f7fa7a740d44924df4e2a2c4d5f428e0f25b2462089e648aa9ddede3a"
+        },
+        "metadata": [
+          "2049",
+          "2904639",
+          "33152",
+          "0",
+          "0",
+          "1",
+          "346078",
+          "680",
+          "1795952421989047068",
+          "1795952421991445802",
+          "1795952421991445802"
+        ]
+      },
+      "output": {
+        "path": "/var/lib/pinkha-w1-causal6-component-20261129-attempt2-postclosure1",
+        "owner": [
+          2049,
+          2904592,
+          16832,
+          0,
+          0
+        ],
+        "metadata": [
+          "2049",
+          "2904592",
+          "16832",
+          "0",
+          "0",
+          "3",
+          "4096",
+          "8",
+          "1795952457245256045",
+          "1795952481961402547",
+          "1795952481961402547"
+        ]
+      },
+      "failure": {
+        "path": "/var/lib/pinkha-w1-causal6-component-20261129-attempt2-postclosure1/terminal-failure.json",
+        "pin": {
+          "gitBlob": "550a14785becb1f164ded6db1ede6e17009a593d",
+          "bytes": 31579,
+          "sha256": "284ab750f352b504cd25e08194ebca57d8f29067bd176c9ce161907b23e07065"
+        },
+        "metadata": [
+          "2049",
+          "2904951",
+          "33152",
+          "0",
+          "0",
+          "1",
+          "31579",
+          "64",
+          "1795952481961402547",
+          "1795952481961402547",
+          "1795952481961402547"
+        ]
+      },
+      "b132": {
+        "path": "/var/lib/pinkha-w1-causal6-component-20261129-attempt2-postclosure1/build-proof/b132__importcfg",
+        "pin": {
+          "gitBlob": "4bb04ee3518034961a8d37dd2dc7ac16026fbf11",
+          "bytes": 2648,
+          "sha256": "493b8bfa6c12bd17e0daa592467cf74a375e62113b3a9a50af089ecb301fc01e"
+        },
+        "metadata": [
+          "2049",
+          "2904950",
+          "33152",
+          "0",
+          "0",
+          "1",
+          "2648",
+          "8",
+          "1795952481918402292",
+          "1795952481918402292",
+          "1795952481918402292"
+        ]
+      }
+    },
+    "wholePreviousFailureRead": {
+      "maximumBytes": 65536,
+      "expectedBytes": 31579,
+      "NOATIME": true,
+      "NOFOLLOW": true,
+      "unmodifiedEmbeddedRawEquality": true
+    },
+    "otherProofMetadataScope": "Current full11 protection and exact closed names only; no invented complete prior lifetime/hash audit.",
+    "checksBeforeFirstWriteAndThroughFinal": true,
+    "all314Full11Rechecked": true,
+    "allThreeNamesRechecked": true,
+    "allPriorAllocationIncludedInUnchangedROOTCap": true,
+    "noEraseRollbackOrOverwrite": true
+  },
+  "definitionOnlyLoading": {
+    "originalMainExecuted": false,
+    "originalTopLevelAssignmentsExecuted": false,
+    "originalImportsExecuted": false,
+    "exactSelectedDefinitions": {
+      "audit": 23,
+      "reader": 5,
+      "boundary": 12,
+      "total": 40
+    },
+    "newDefinition": "original_importcfg_emissions",
+    "suppliedBinding": "IMPORTCFG_EMITTED starts empty in the exact audit globals and is replaced once by the complete closed original-emission map.",
+    "callbackBindingsUnchangedExceptNewMap": true,
+    "unchangedASTGuards": [
+      "FunctionDef only",
+      "no decorators",
+      "no annotations",
+      "no type parameters",
+      "literal defaults only"
+    ],
+    "originalReadOnlyBoundaryAndELFStructuralScopeRetained": true,
+    "genericELFLoadabilityOrHistoricalCompletionHashClaim": false,
+    "roleMapSHAEncoding": "JSON.stringify insertion-order serialization without a trailing LF, unchanged from owner1; not Python sorted canonical JSON."
+  },
+  "unchangedFiniteRuntimePolicy": {
+    "workSeconds": 90,
+    "absoluteSeconds": 120,
+    "reservedAfterMaximumWorkSeconds": 30,
+    "outerSeconds": 150,
+    "finalizationMayUseUnusedWorkTime": true,
+    "ROOTLiveBytes": 1073741824,
+    "ROOTAggregateCapBytes": 33554432,
+    "finalReservationBytes": 1048576,
+    "ROOTCohort": [
+      "original runtime preparation2",
+      "original runtime output2",
+      "previous postclosure preparation1",
+      "previous postclosure output1",
+      "new postclosure preparation2",
+      "new postclosure output2 once created"
+    ],
+    "ROOTEntryCap": 4096,
+    "tmpfsEntryCap": 20000,
+    "tmpfsOwnedCapBytes": 805306368,
+    "tmpfsLiveBytes": 134217728,
+    "tmpfsLiveInodes": 4096,
+    "MemAvailableLiveBytes": 1073741824,
+    "combinedProcessAndOwnedTmpfsCapBytes": 1879048192,
+    "addressSpaceBytes": 268435456,
+    "FDLimit": 32,
+    "fileSizeLimitBytes": 33554432,
+    "CPUSeconds": 120,
+    "coreBytes": 0,
+    "aggregateWholeReadBytes": 134217728,
+    "wholeReadCalls": 4096,
+    "generatedMetadataFiles": 683,
+    "requiredGeneratedWholeReads": 401,
+    "retainedGeneratedProofs": 369,
+    "admittedCurrentSourceInputs": 2141,
+    "sourceControlObligations": 12,
+    "originalGoCommandsReplayed": 0,
+    "newChildren": 0,
+    "oldPIDProbes": 0,
+    "networkCalls": 0,
+    "generatedTimestampWindow": "Unchanged original request-to-terminal-failure mtime/ctime window, followed by current full11 lifetime guards.",
+    "timingGap": "The original command ended before either separate audit. New generated-file hashes and resources are subsequent observations, never reconstructed original completion samples.",
+    "methodSelection": "The exact six original causal-window parents, no child additions; default vet/CGO1 and the admitted no-Cgo package graph remain unchanged.",
+    "broaderNativeSwiftC16N64Grant": false
+  },
+  "installer": {
+    "source": {
+      "gitBlob": "5b16c25f202828ab9bece3211c819c0f8438121f",
+      "bytes": 569514,
+      "sha256": "8cb5c1dc32f70062c64d9aad0a7aba741204d25dac923541707a2f01f23aa3ca"
+    },
+    "payload": {
+      "gitBlob": "5ed85ea123ab0ef6279e8bea86ced421b5c0bc17",
+      "bytes": 552172,
+      "sha256": "54555ac0302ff366df0a149cc785fce7bce7c1906aca36df8ae2690f6a2b4483"
+    },
+    "onlyInstalledName": "qualify_postclosure.py",
+    "payloadRows": 1,
+    "payloadTotalBytes": 413908,
+    "ownerSourceBytes": 413908,
+    "entryExpectedBytes": 413908,
+    "schema": "pinkha-causal6-postclosure-one-control-installation-v2",
+    "payloadSchema": "pinkha-causal6-postclosure-one-control-payload-v2",
+    "status": "PASS_EXCLUSIVE_POSTCLOSURE_CONTROL_SYNTAX_ONLY",
+    "preparation": "/var/lib/pinkha-w1-causal6-component-20261129-postclosure-preparation2",
+    "absentOutput": "/var/lib/pinkha-w1-causal6-component-20261129-attempt2-postclosure2",
+    "protectedRoots": 5,
+    "eachFull11BeforeAfter": true,
+    "exclusiveDirectoryMode": 448,
+    "exclusiveFileMode": 384,
+    "parseOnlyPythonSources": 1,
+    "workSeconds": 18,
+    "absoluteSeconds": 20,
+    "outerSeconds": 30,
+    "ROOTInitialBytes": 1107296256,
+    "ROOTLiveBytes": 1073741824,
+    "MemAvailableInitialBytes": 2147483648,
+    "MemAvailableLiveBytes": 1073741824,
+    "ownAllocationCapBytes": 4194304,
+    "sourceReadCapBytes": 1048576,
+    "individualControlCapBytes": 1048576,
+    "sourceFileRoundedReservationBytes": 417792,
+    "directoryReservationBytes": 65536,
+    "parentReservationBytes": 65536,
+    "totalSourceInstallReservationBytes": 548864,
+    "addressSpaceBytes": 268435456,
+    "FDLimit": 32,
+    "CPUSeconds": [
+      15,
+      18
+    ],
+    "fileSizeBytes": 4194304,
+    "coreBytes": 0,
+    "requiredInterpreterMode": "/usr/bin/python3 -I -B",
+    "sourceArgumentVector": [
+      "--source-bytes",
+      "569514",
+      "--source-sha256",
+      "8cb5c1dc32f70062c64d9aad0a7aba741204d25dac923541707a2f01f23aa3ca",
+      "--source-git-blob",
+      "5b16c25f202828ab9bece3211c819c0f8438121f"
+    ],
+    "transferDirectory": "Root selects a fresh separately admitted transfer namespace. Exact installer basename is required.",
+    "ordinaryScriptRunIsolationAssumed": false,
+    "childOrGoOrTestExecution": false
+  },
+  "entry": {
+    "source": {
+      "gitBlob": "728b1ceada7f14de40392b89426bd503d04015f9",
+      "bytes": 13328,
+      "sha256": "76130f86cca37bb0cc46b3a0b9c62352153765e247ce57aed4b462ff46418677"
+    },
+    "tenSecondEntryDeadline": true,
+    "samePIDOnceToIsolatedB": true,
+    "actualInstallationArguments": [
+      "--installation-bytes",
+      "<exact original raw bytes>",
+      "--installation-sha256",
+      "<exact original SHA256>",
+      "--installation-git-blob",
+      "<exact original Git blob>",
+      "--installation-base64",
+      "<canonical base64 of unmodified original stdout>"
+    ],
+    "actualInstallationMaximumBytes": 32768,
+    "actualPreparationInodeInvented": false,
+    "futureActualSuccessfulInstallationRequired": true,
+    "allFiveProtectedRootsMustMatchInstallationFull11": true,
+    "exactOwnerSourceWholeReadAndSHAAndGit": true,
+    "allOwnedDescriptorsClosedBeforeOwner": true,
+    "targetOnlyNewOwner": true,
+    "originalOwnerOrGoExecuted": false,
+    "suppliedOwnerArgs": [
+      "--source-bytes",
+      "413908",
+      "--source-sha256",
+      "93a38009eb653e1e24ff650c4451c1ddf4d1d24b7afba29783297bb51394a27e",
+      "--source-git-blob",
+      "12492babdd7da600b9bb10e139904bcc57108b92",
+      "--preparation-inode",
+      "<actual original installation inode>"
+    ]
+  },
+  "outcome": {
+    "primaryPath": "/var/lib/pinkha-w1-causal6-component-20261129-attempt2-postclosure2/receipt.json",
+    "primarySchema": "pinkha-causal6-attempt2-postclosure-qualification-primary-v2",
+    "primaryStatus": "PROVISIONAL_REQUIRES_NEW_SUCCESSFUL_ORIGINAL_JOB_AND_POSTCLOSURE_STDOUT",
+    "terminalPath": "/var/lib/pinkha-w1-causal6-component-20261129-attempt2-postclosure2/terminal-candidate.json",
+    "terminalSchema": "pinkha-causal6-attempt2-postclosure-terminal-candidate-v2",
+    "terminalStatus": "CANDIDATE_REQUIRES_NEW_SUCCESSFUL_ORIGINAL_JOB_AND_POSTCLOSURE_STDOUT",
+    "qualifiedStdoutSchema": "pinkha-causal6-attempt2-postclosure-qualified-stdout-v2",
+    "qualifiedStdoutStatus": "PASS_POSTCLOSURE_RETAINED_CAUSAL6_AUDIT_ORIGINAL_OWNER_FAILED",
+    "failureSchema": "pinkha-causal6-attempt2-postclosure-failure-v2",
+    "failureStatus": "FAIL_POSTCLOSURE_UNQUALIFIED_ORIGINAL_OWNER_REMAINS_FAILED",
+    "failureMaximumBytes": 65536,
+    "prerequisite": "Root must qualify the new original succeeded-zero-exit nontruncated job, exact final stdout, complete new retained output bytes, and all final guards before adopting this distinct delayed audit.",
+    "noReceiptOrCandidateAloneIsAcceptance": true,
+    "originalCausalAndPriorAuditRemainFailed": true,
+    "currentNoActualPostclosure2Result": true
+  },
+  "focusedFixtures": {
+    "packet": {
+      "gitBlob": "098e5a19f6401e9c792552ad90c8d7e7cc9ddb90",
+      "bytes": 298445,
+      "sha256": "041617e8f7bac7f26bcae542beb7db14444401ac6e39b89467ef2a0062de844e"
+    },
+    "harness": {
+      "gitBlob": "6e590264054e2c069d50f3dd96c8019c431452b3",
+      "bytes": 407764,
+      "sha256": "68c244c5f92e3a695362cdf35b9cfc0eda3a37ab140500602ca3fec6b2beb506"
+    },
+    "status": "NOT_EXECUTED_AT_FREEZE",
+    "counts": {
+      "cases": 42,
+      "accept": 10,
+      "reject": 32,
+      "emission": 22,
+      "configuration": 20
+    },
+    "names": [
+      "original-b132-cat-body",
+      "exact-empty-importcfg-echo",
+      "complete-cat-and-echo-set",
+      "link-emission-keeps-whole-original-body",
+      "maximum-191-complete-unique-emissions",
+      "missing-required-emission",
+      "duplicate-original-emission",
+      "duplicate-expected-path",
+      "extra-original-importcfg-path",
+      "unknown-exact-emitter-variant",
+      "extra-emitter-object-field",
+      "wrong-emitter-package-field",
+      "non-build-action-is-not-emission",
+      "malformed-heredoc-close-is-not-emission",
+      "missing-emitter-final-newline",
+      "malformed-empty-config-echo",
+      "different-owned-work-is-refused",
+      "zero-byte-cat-body-is-refused",
+      "decoded-NUL-cat-body-is-refused",
+      "raw-NUL-log-is-refused",
+      "192-expected-paths-exceed-finite-set",
+      "duplicate-JSON-emitter-key",
+      "original-b132-equal-repeats-22-rows-15-keys",
+      "original-link-190-unique-12-modules",
+      "unique-compiler-mapping",
+      "three-equal-rows-are-all-metadata-checked",
+      "empty-compiler-config",
+      "conflicting-repeat-is-refused",
+      "linked-identical-repeat-stays-refused",
+      "unknown-package-key-is-refused",
+      "archive-outside-owned-build-is-refused",
+      "archive-outside-work-and-cache-is-refused",
+      "current-body-differs-from-original-emission",
+      "missing-original-emission-is-refused",
+      "extra-emission-field-is-refused",
+      "emission-SHA-mismatch-is-refused",
+      "emission-byte-count-mismatch-is-refused",
+      "archive-special-mode-is-refused",
+      "archive-device-mismatch-is-refused",
+      "archive-hardlink-is-refused",
+      "equal-repeat-rechecks-current-archive-identity",
+      "unknown-importcfg-directive-is-refused"
+    ],
+    "sevenWholePinnedDefinitions": [
+      "need",
+      "unique",
+      "parse",
+      "base_package",
+      "generated_path",
+      "original_importcfg_emissions",
+      "import_config"
+    ],
+    "positiveEvidence": "Whole retained printed b132/link bodies; exact 191-path cardinality bound; empty echo; repeated identical mappings checked on every occurrence.",
+    "refusalEvidence": "Conflicting repeats, linked repeats, missing/extra/duplicate emissions, wrong variants/fields/framing, raw/body NUL, oversized path cardinality, original-body/SHA/length mismatch, unknown package/directive, outside-owned archive, wrong type/device/hardlink and second-occurrence metadata mismatch.",
+    "callbacks": "keep_generated and metadata are explicitly in-memory fixtures. They grant no current filesystem, archive-byte, compiler, native, or original-job acceptance.",
+    "workWallSeconds": 8,
+    "outerSecondsSuggested": 15,
+    "addressSpaceBytes": 134217728,
+    "CPUSeconds": [
+      5,
+      6
+    ],
+    "FDLimit": 16,
+    "stdoutMaximumBytes": 32768,
+    "noExplicitArtifactReadsWritesChildrenNetworkGoOrProjectImports": true,
+    "noHermeticInterpreterStandardLibraryIOClaim": true,
+    "unchangedPrelude46Reexecuted": false,
+    "existingPrelude46Qualification": {
+      "gitBlob": "1113e8496701988593c65960a7a05f94d3590505",
+      "bytes": 9987,
+      "sha256": "63cbad58248ca0ed9de56646246b198cb02ef5a6dbfe9c061b8f1d905ab6778f"
+    }
+  },
+  "independentSourcePeer": {
+    "importcfg": {
+      "gitBlob": "68c367a428ae84c78ad9ba1bca7aa1606feb2cea",
+      "bytes": 6350,
+      "sha256": "8ba041570a5659a490ba8e5189020c042185641b1c9572d31de07270f2e72768"
+    },
+    "scope": "Pure exact-emission and same-pair parser only. Owner2/resource/final qualification remains Root-owned.",
+    "priorOwnerAndLoaderPeersReusedOnlyForUnchangedScope": true,
+    "currentRootOwnerInstallerEntryPeer": "Pending at freeze.",
+    "fixtureReachabilityReview": "Root has the whole harness; E is queued behind its independently assigned active work."
+  },
+  "validationAtFreeze": {
+    "allSourceAndProofWholeGitReadbacks": true,
+    "allTenEmbeddedBodiesCanonicalBase64LengthSHAAndGitJoined": true,
+    "actualPriorWitnessPositiveComparisons": 29,
+    "allTrue": true,
+    "all23AuditDefinitionPinsJoined": true,
+    "installerSingleDecodedOwnerEqualsStandaloneOwner": true,
+    "totalAcrossOwnerPacketInstallerAndEntryExact": true,
+    "sourceOnlyNoPythonGoHostOrFilesystemExecutionByAuthor": true,
+    "noActualPostclosure2InstallationOrRuntimeInferred": true
+  }
+}

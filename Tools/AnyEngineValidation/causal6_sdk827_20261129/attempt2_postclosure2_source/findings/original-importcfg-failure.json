@@ -1,0 +1,333 @@
+{
+  "schema": "pinkha-causal6-postclosure1-identical-importcfg-duplicate-finding-v1",
+  "status": "CONCRETE_AUDITOR_REPRESENTATION_DEFECT_ORIGINAL_JOBS_REMAIN_FAILED",
+  "originalCausalJob": {
+    "id": "job_a3616a27a2e1",
+    "outcome": "failed",
+    "sixObservedPasses": "UNQUALIFIED",
+    "log": {
+      "gitBlob": "377ab626ab257a52fb392e82cafcd7fbd028dbcf",
+      "bytes": 1317985,
+      "sha256": "cadb7ef3e9c73a8ff8ef2783651a32d76d58b07e7c8436ade59321b6868d8d3d"
+    }
+  },
+  "originalPostclosureJob": {
+    "id": "job_6744e64e17cc",
+    "outcome": "failed",
+    "exitCode": 1,
+    "seconds": 26.28,
+    "originalJob": {
+      "gitBlob": "48f7c1b45cfec8c23c5a73a36b00b915489d4290",
+      "bytes": 1392,
+      "sha256": "de62d60b3983355aa24f0afa883a96dd5ead139cbcfb6fffbc00cdab90f9596b"
+    },
+    "stdout": {
+      "gitBlob": "0ab3d09f8143d628adffed43697bf2c237eaa20e",
+      "bytes": 838,
+      "sha256": "1878c9878d3bf3ac395b90a3a56bdf4da20169419518461815c38709f35d7a3c"
+    },
+    "terminal": {
+      "gitBlob": "550a14785becb1f164ded6db1ede6e17009a593d",
+      "bytes": 31579,
+      "sha256": "284ab750f352b504cd25e08194ebca57d8f29067bd176c9ce161907b23e07065"
+    },
+    "qualification": {
+      "gitBlob": "d2443def9e837d1a0e55c993cb22c0195b8c6d56",
+      "bytes": 3160,
+      "sha256": "24a1a7a25e092d4d3d5f69e7d124ac2bfac6e038160a49282513a9923c58d4ff"
+    },
+    "normalEvidenceCommit": "aadc496a440ede6212cbaba8fe42f72ca75c16a4",
+    "finalLifetimeAuditCompleted": false
+  },
+  "frozenSource": {
+    "owner": {
+      "gitBlob": "d6cecb8842feadf6afd588b50b087780ade998d7",
+      "bytes": 346078,
+      "sha256": "516b3b6f7fa7a740d44924df4e2a2c4d5f428e0f25b2462089e648aa9ddede3a"
+    },
+    "audit": {
+      "gitBlob": "01c2f0c600d12a759485dc4387806639da6ea94f",
+      "bytes": 85155,
+      "sha256": "f3c5ea9edcc67c6e82818c52069170969a59e1ce652ef30004e62b19a7b1198e"
+    },
+    "oldImportConfigFunction": {
+      "bytes": 2759,
+      "sha256": "e2deea420ec9316610abde8d24db7cb2ab165e2498e63b66fef50c61a35c564b"
+    },
+    "model": {
+      "gitBlob": "5bdd04fb7bff81e337db95ee66bb4ae7d518b9d0",
+      "bytes": 852857,
+      "sha256": "6ad526a0176d15f045bd3e3c9679545b7fc36b9b20ada37d7f9d3f0d6de0775d"
+    }
+  },
+  "concreteFailure": {
+    "path": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265/b132/importcfg",
+    "retainedCopy": "/var/lib/pinkha-w1-causal6-component-20261129-attempt2-postclosure1/build-proof/b132__importcfg",
+    "body": {
+      "gitBlob": "4bb04ee3518034961a8d37dd2dc7ac16026fbf11",
+      "bytes": 2648,
+      "sha256": "493b8bfa6c12bd17e0daa592467cf74a375e62113b3a9a50af089ecb301fc01e"
+    },
+    "tracePhysicalLine": 1224,
+    "traceJSONEventNumber": 1223,
+    "exactVariant": "github.com/anyproto/any-sync-sdk/internal/structural [github.com/anyproto/any-sync-sdk/internal/structural.test]",
+    "firstRefusal": {
+      "bodyLine": 11,
+      "key": "bytes",
+      "reason": "key not in seen is false; the same exact archive string was first seen for this key at body line 2."
+    },
+    "packagefileRows": 22,
+    "uniqueKeys": 15,
+    "identicalRepeatedRows": 7,
+    "conflictingPairs": 0,
+    "unknownPackageKeys": 0,
+    "archiveJoins": [
+      {
+        "key": "bytes",
+        "value": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265/b060/_pkg_.a",
+        "first": {
+          "value": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265/b060/_pkg_.a",
+          "line": 2
+        },
+        "exact": true,
+        "line": 11,
+        "actualCompileEventImportPath": "bytes",
+        "actualCompilePhysicalLine": 416,
+        "exactArchiveProducedByObservedCompile": true
+      },
+      {
+        "key": "encoding/base64",
+        "value": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265/b115/_pkg_.a",
+        "first": {
+          "value": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265/b115/_pkg_.a",
+          "line": 3
+        },
+        "exact": true,
+        "line": 13,
+        "actualCompileEventImportPath": "encoding/base64",
+        "actualCompilePhysicalLine": 739,
+        "exactArchiveProducedByObservedCompile": true
+      },
+      {
+        "key": "encoding/json",
+        "value": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265/b106/_pkg_.a",
+        "first": {
+          "value": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265/b106/_pkg_.a",
+          "line": 4
+        },
+        "exact": true,
+        "line": 15,
+        "actualCompileEventImportPath": "encoding/json",
+        "actualCompilePhysicalLine": 754,
+        "exactArchiveProducedByObservedCompile": true
+      },
+      {
+        "key": "errors",
+        "value": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265/b003/_pkg_.a",
+        "first": {
+          "value": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265/b003/_pkg_.a",
+          "line": 5
+        },
+        "exact": true,
+        "line": 16,
+        "actualCompileEventImportPath": "errors",
+        "actualCompilePhysicalLine": 257,
+        "exactArchiveProducedByObservedCompile": true
+      },
+      {
+        "key": "github.com/anyproto/any-store/v2/anyenc",
+        "value": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265/b133/_pkg_.a",
+        "first": {
+          "value": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265/b133/_pkg_.a",
+          "line": 6
+        },
+        "exact": true,
+        "line": 18,
+        "actualCompileEventImportPath": "github.com/anyproto/any-store/v2/anyenc",
+        "actualCompilePhysicalLine": 932,
+        "exactArchiveProducedByObservedCompile": true
+      },
+      {
+        "key": "github.com/anyproto/any-sync-sdk/internal/crdt",
+        "value": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265/b145/_pkg_.a",
+        "first": {
+          "value": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265/b145/_pkg_.a",
+          "line": 7
+        },
+        "exact": true,
+        "line": 19,
+        "actualCompileEventImportPath": "github.com/anyproto/any-sync-sdk/internal/crdt",
+        "actualCompilePhysicalLine": 1220,
+        "exactArchiveProducedByObservedCompile": true
+      },
+      {
+        "key": "strings",
+        "value": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265/b066/_pkg_.a",
+        "first": {
+          "value": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265/b066/_pkg_.a",
+          "line": 9
+        },
+        "exact": true,
+        "line": 22,
+        "actualCompileEventImportPath": "strings",
+        "actualCompilePhysicalLine": 441,
+        "exactArchiveProducedByObservedCompile": true
+      }
+    ]
+  },
+  "independentPhysicalJoin": {
+    "qualification": {
+      "gitBlob": "3f73c62341bdf4864b9d86a1fe548c87916d4ed1",
+      "bytes": 3133,
+      "sha256": "2f3658eec1fa0dc4158f40858f1fdf7099914254611490867809371bdd915ce7"
+    },
+    "actualDurationSeconds": 0.06,
+    "actualExitCode": 0,
+    "payloadBytes": 24948,
+    "retainedBody": {
+      "gitBlob": "4bb04ee3518034961a8d37dd2dc7ac16026fbf11",
+      "bytes": 2648,
+      "sha256": "493b8bfa6c12bd17e0daa592467cf74a375e62113b3a9a50af089ecb301fc01e"
+    },
+    "wholePrintedBodyEqualsWholeRetainedBody": true,
+    "noFurtherHostReadRequested": true
+  },
+  "metadataLineage": {
+    "actualMetadataLog": {
+      "gitBlob": "bdb4fef54a1be1c1494ccddaccbe504299da2520",
+      "bytes": 58121,
+      "sha256": "48064f22d677e50f0155cc1046681956268de043532642a3059f822f073ea477"
+    },
+    "wholeOriginalVariantRecord": {
+      "gitBlob": "e8e9f3fdeb12b9dedcf5cc99875ff1b232557d80",
+      "bytes": 6907,
+      "sha256": "33a36fd0677b5720a23e0fbf40e46078ddc4ec4a14fa04e9aff1681b2963b631"
+    },
+    "modelMetadataReferenceSHA256": "1831f6181365dde1f6c41a803974135ba9896562bf711b8cf54ed93116c1ba35",
+    "modelDirectoryAndCompleteGoFilesAndStandardAndVariantMatch": true,
+    "ordinaryImports": [
+      "bytes",
+      "crypto/sha256",
+      "encoding/base64",
+      "encoding/hex",
+      "encoding/json",
+      "errors",
+      "fmt",
+      "github.com/anyproto/any-store/v2/anyenc",
+      "github.com/anyproto/any-sync-sdk/internal/crdt",
+      "io",
+      "sort",
+      "strings",
+      "unicode/utf8"
+    ],
+    "testImports": [
+      "bytes",
+      "encoding/base64",
+      "encoding/json",
+      "errors",
+      "github.com/anyproto/any-store/v2/anyenc",
+      "github.com/anyproto/any-sync-sdk/internal/crdt",
+      "reflect",
+      "strings",
+      "testing"
+    ],
+    "variantImports": [
+      "bytes",
+      "encoding/base64",
+      "encoding/json",
+      "errors",
+      "github.com/anyproto/any-store/v2/anyenc",
+      "github.com/anyproto/any-sync-sdk/internal/crdt",
+      "reflect",
+      "strings",
+      "testing",
+      "bytes",
+      "crypto/sha256",
+      "encoding/base64",
+      "encoding/hex",
+      "encoding/json",
+      "errors",
+      "fmt",
+      "github.com/anyproto/any-store/v2/anyenc",
+      "github.com/anyproto/any-sync-sdk/internal/crdt",
+      "io",
+      "sort",
+      "strings",
+      "unicode/utf8"
+    ],
+    "orderedPackagefileKeysEqualVariantImports": true,
+    "variantImportsEqualTestImportsThenOrdinaryImports": true
+  },
+  "primaryImplementation": {
+    "testLoad": {
+      "gitBlob": "8453cb2dc020b11efda7993355f64ed2db4b2863",
+      "bytes": 27414,
+      "sha256": "390bda50ce1c632b32cca052b58c85f74054f4bec1ba4c68832eca440059f6d8"
+    },
+    "actionProducer": {
+      "gitBlob": "a1647e56a4a681919fa8acf37dea1bce56371c6b",
+      "bytes": 116116,
+      "sha256": "2fb323edc6a7643afd74aa757b01e528f6da4857de5984e8e1e66c461b29b534"
+    },
+    "gcWriter": {
+      "gitBlob": "83d971ca21ad528cac162aad5c9fa823f2edc802",
+      "bytes": 25133,
+      "sha256": "769c91042718a0a1899f16b7c43338641b743b122942dcdb707124571bc9c4fb"
+    },
+    "compilerParser": {
+      "gitBlob": "c8f1b2db30db6d761f90bf58500e4dd6b7302de4",
+      "bytes": 22300,
+      "sha256": "4a0fa18857d702ea677247cc6c562795c780f4ae6a669e1a2e2352febdcb660a"
+    },
+    "compilerReadImportCfg": {
+      "bytes": 1095,
+      "sha256": "7d5face784b282995cb92a68e463a31d402603b81ead5fba6d410692833f4522"
+    },
+    "facts": [
+      "load/test.go prepends test package internal imports to original internal imports without removing shared entries.",
+      "work/exec.go emits one packagefile row per eligible action dependency without uniqueness filtering.",
+      "work/gc.go writes that exact importcfg buffer and passes its path to the compiler.",
+      "compiler readImportCfg assigns Flag.Cfg.PackageFile[before] = after. Repeating an identical pair preserves the same mapping.",
+      "The auditor should retain a stricter refusal for any conflicting repeated key even though compiler map assignment would overwrite."
+    ]
+  },
+  "completePrintedInventory": {
+    "emissions": 191,
+    "completeCatBodies": 162,
+    "emptyConfigEchoes": 29,
+    "uniquePaths": 191,
+    "packagefileRows": 1338,
+    "onlyRepeatedConfig": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265/b132/importcfg",
+    "identicalDuplicateRows": 7,
+    "conflictingDuplicateRows": 0,
+    "unknownPackageKeys": 0,
+    "allEmittedBodyPinTableSHA256": "5a89cc4657cd2f4d9cf4b9ce032941876d17c6278afe50e963c94444f07021c5",
+    "emissionTableEncoding": "JSON.stringify insertion order, no LF"
+  },
+  "proposedNarrowCorrection": {
+    "notImplementedByThisReport": true,
+    "seenState": "map exact packagefile key to its first exact archive path",
+    "repeatRule": "Allow only the same key with the same exact archive path; refuse conflicting targets.",
+    "keepExistingGates": [
+      "exact admitted model membership",
+      "generated owned-path binding",
+      "current ordinary archive metadata and source ownership",
+      "strict syntax and module metadata checks",
+      "exact source/selector/default-vet/resource policy"
+    ],
+    "additionalPostclosureBinding": "Bind each current importcfg whole body to its exact complete original trace emission (cat or empty echo), with exactly 191 unique expected paths; retain all seven repeated rows as explicit evidence.",
+    "noCompilerOrTestRerun": true
+  },
+  "nextOwnerObligations": [
+    "Fresh separate preparation2/output2 and actual installation, never overwrite preparation1/output1.",
+    "Charge and protect both prior postclosure1 preparation and output in the unchanged aggregate ROOT evidence cap.",
+    "Preserve both failed originals and acknowledge postclosure1 did not complete final input/generated lifetime checks.",
+    "Any future result requires independently qualified new original job and complete final readbacks; this report grants no host action."
+  ],
+  "scope": {
+    "pureV8GitAnalysis": true,
+    "noNHostAction": true,
+    "noSourceEdit": true,
+    "noComponentAcceptance": true
+  }
+}

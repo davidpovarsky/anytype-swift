@@ -1,0 +1,305 @@
+{
+  "schema": "pinkha-causal6-identical-importcfg-source-inverse-v1",
+  "status": "SOURCE_ONLY_EXACT_DERIVATION_NOT_RUNTIME_ACCEPTANCE",
+  "finding": {
+    "gitBlob": "01ebdcc6ef442f7b1373874966fd03e58c271c47",
+    "bytes": 13066,
+    "sha256": "59dc40387eaade508953ac5b714645d087ff9cc167fe849cd758574a9fb2a8dd"
+  },
+  "basis": {
+    "gitBlob": "01c2f0c600d12a759485dc4387806639da6ea94f",
+    "bytes": 85155,
+    "sha256": "f3c5ea9edcc67c6e82818c52069170969a59e1ce652ef30004e62b19a7b1198e"
+  },
+  "current": {
+    "gitBlob": "90178171b5889e34891777a5375cfe0424ec5e8b",
+    "bytes": 88735,
+    "sha256": "cd80e6668a0e52c3051a36e62172761888597f21ef62e226d4ba4ef898573b00"
+  },
+  "fullReplacement": {
+    "before": "def import_config(path,work,proofs,linked=False):\n    raw=keep_generated(path,work,proofs)\n    seen=set();modules=[];main_seen=False\n    for line in raw.decode('utf-8').splitlines():\n        now()\n        if not line or line.startswith('#'):\n            continue\n        if line.startswith('packagefile '):\n            key,value=line[len('packagefile '):].split('=',1)\n            need(key not in seen and base_package(key) in MODEL_PACKAGES,\n                 'closed unique actual imported package')\n            seen.add(key);generated_path(value,work)\n            st=metadata(value)\n            need(stat.S_ISREG(st[2]) and st[0]==SHM_OWNER[0] and st[3:6]==[0,0,1],\n                 'actual generated import archive exists')\n        elif line.startswith('importmap '):\n            key,value=line[len('importmap '):].split('=',1)\n            need(base_package(key) in MODEL_PACKAGES and base_package(value) in MODEL_PACKAGES,\n                 'only frozen import remapping')\n        elif line.startswith('modinfo '):\n            need(linked and not main_seen,'one link module-info record')\n            main_seen=True\n            quoted=line[len('modinfo '):]\n            need(len(quoted)<262144 and quoted.startswith('\"') and quoted.endswith('\"'),\n                 'bounded Go-quoted module info')\n            decoded=ast.literal_eval(quoted)\n            need(type(decoded) is str,'module info is literal string only')\n            known={m['path']:m for m in MODEL['modules']}\n            for record in decoded.splitlines():\n                if record.startswith('dep\\t'):\n                    fields=record.split('\\t')\n                    need(len(fields)==4 and fields[1] in known and\n                         fields[2]==known[fields[1]]['version'] and\n                         fields[3]==known[fields[1]]['sum'],'exact admitted dependency module')\n                    modules.append(fields[1])\n                elif record.startswith('mod\\t'):\n                    fields=record.split('\\t')\n                    need(len(fields)>=3 and fields[1]=='github.com/anyproto/any-sync-sdk' and\n                         fields[2]=='(devel)','current main SDK module')\n                elif record.startswith('=>\\t'):\n                    raise RuntimeError('unexpected module replacement')\n        else:\n            raise RuntimeError('unknown actual import configuration record')\n    if linked:\n        need(main_seen and len(modules)==len(set(modules)) and\n             set(modules)=={m['path'] for m in MODEL['modules'] if not m['main']},\n             'exact twelve non-main modules in generated link metadata')\n    return {'path':str(path),'packageFiles':sorted(seen),'modules':sorted(modules),\n            'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}\n\n",
+    "after": "def original_importcfg_emissions(log_raw,work,expected_paths):\n    need(type(log_raw) is bytes and len(log_raw)<=LOG_CAP and b'\\0' not in log_raw,\n         'bounded exact original importcfg trace')\n    need(type(work) is str and re.fullmatch(\n         re.escape(str(BUILD/'work'))+r'/go-build[0-9]+',work),\n         'original importcfg work belongs to the fixed owned build')\n    pattern=re.escape(work)+r'/b[0-9]{3}/importcfg(?:\\.link)?'\n    need(type(expected_paths) is list and 0<len(expected_paths)<=191 and\n         all(type(p) is str and re.fullmatch(pattern,p) for p in expected_paths) and\n         len(set(expected_paths))==len(expected_paths),\n         'closed finite importcfg paths from actual compiler and linker arguments')\n    expected=set(expected_paths);emitted={};records=0;body_bytes=0\n    variants={r['id'] for r in MODEL['packages']}|{PACKAGE}\n    for line in log_raw.decode('utf-8').splitlines():\n        now()\n        need(len(line.encode())<=1048576,'bounded original importcfg event line')\n        if not line.startswith('{\"'):\n            continue\n        obj=parse(line.encode())\n        if type(obj) is not dict or 'Action' not in obj:\n            continue\n        records+=1\n        need(records<=20000,'bounded original importcfg event records')\n        if obj['Action']!='build-output':\n            continue\n        output=obj.get('Output')\n        need(type(output) is str,'original importcfg build output text')\n        cat=re.fullmatch(r\"cat >(\"+pattern+r\") << 'EOF' # internal\\n([\\s\\S]*)EOF\\n\",output)\n        echo=re.fullmatch(r\"echo '# import config' > \\$WORK/(b[0-9]{3}/importcfg) # internal\\n\",\n                          output)\n        if cat is None and echo is None:\n            continue\n        need(set(obj)=={'ImportPath','Action','Output'} and\n             type(obj['ImportPath']) is str and obj['ImportPath'] in variants,\n             'exact admitted variant of original importcfg emission')\n        path=cat.group(1) if cat is not None else work+'/'+echo.group(1)\n        body=cat.group(2).encode() if cat is not None else b'# import config\\n'\n        need(path in expected and path not in emitted,\n             'one exact original emission per declared importcfg')\n        need(0<len(body)<=2097152 and b'\\0' not in body,\n             'finite complete original importcfg body')\n        body_bytes+=len(body)\n        need(body_bytes<=2097152,'bounded complete importcfg emission bodies')\n        emitted[path]={'body':body,'bytes':len(body),\n            'sha256':hashlib.sha256(body).hexdigest(),'jsonRecord':records,\n            'variant':obj['ImportPath'],'kind':'cat' if cat is not None else 'echo'}\n    need(set(emitted)==expected,'all declared importcfg bodies emitted exactly once')\n    return emitted\n\ndef import_config(path,work,proofs,linked=False):\n    raw=keep_generated(path,work,proofs)\n    emission=IMPORTCFG_EMITTED.get(str(path))\n    need(type(emission) is dict and set(emission)=={\n         'body','bytes','sha256','jsonRecord','variant','kind'} and\n         raw==emission['body'] and len(raw)==emission['bytes'] and\n         hashlib.sha256(raw).hexdigest()==emission['sha256'],\n         'current whole importcfg equals its exact original trace emission')\n    seen={};repeated=[];modules=[];main_seen=False\n    for body_line,line in enumerate(raw.decode('utf-8').splitlines(),1):\n        now()\n        if not line or line.startswith('#'):\n            continue\n        if line.startswith('packagefile '):\n            key,value=line[len('packagefile '):].split('=',1)\n            need(base_package(key) in MODEL_PACKAGES,'closed actual imported package')\n            if key in seen:\n                need(not linked and seen[key]==value,\n                     'only identical repeated compiler archive mappings, no conflicts')\n                repeated.append({'key':key,'archive':value,'bodyLine':body_line})\n            else:\n                seen[key]=value\n            generated_path(value,work)\n            st=metadata(value)\n            need(stat.S_ISREG(st[2]) and st[0]==SHM_OWNER[0] and st[3:6]==[0,0,1],\n                 'actual generated import archive exists')\n        elif line.startswith('importmap '):\n            key,value=line[len('importmap '):].split('=',1)\n            need(base_package(key) in MODEL_PACKAGES and base_package(value) in MODEL_PACKAGES,\n                 'only frozen import remapping')\n        elif line.startswith('modinfo '):\n            need(linked and not main_seen,'one link module-info record')\n            main_seen=True\n            quoted=line[len('modinfo '):]\n            need(len(quoted)<262144 and quoted.startswith('\"') and quoted.endswith('\"'),\n                 'bounded Go-quoted module info')\n            decoded=ast.literal_eval(quoted)\n            need(type(decoded) is str,'module info is literal string only')\n            known={m['path']:m for m in MODEL['modules']}\n            for record in decoded.splitlines():\n                if record.startswith('dep\\t'):\n                    fields=record.split('\\t')\n                    need(len(fields)==4 and fields[1] in known and\n                         fields[2]==known[fields[1]]['version'] and\n                         fields[3]==known[fields[1]]['sum'],'exact admitted dependency module')\n                    modules.append(fields[1])\n                elif record.startswith('mod\\t'):\n                    fields=record.split('\\t')\n                    need(len(fields)>=3 and fields[1]=='github.com/anyproto/any-sync-sdk' and\n                         fields[2]=='(devel)','current main SDK module')\n                elif record.startswith('=>\\t'):\n                    raise RuntimeError('unexpected module replacement')\n        else:\n            raise RuntimeError('unknown actual import configuration record')\n    if linked:\n        need(main_seen and len(modules)==len(set(modules)) and\n             set(modules)=={m['path'] for m in MODEL['modules'] if not m['main']},\n             'exact twelve non-main modules in generated link metadata')\n    return {'path':str(path),'packageFiles':sorted(seen),'modules':sorted(modules),\n            'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),\n            'identicalRepeatedPackageFiles':repeated,\n            'originalEmission':{k:emission[k] for k in\n                ('bytes','sha256','jsonRecord','variant','kind')}}\n\n"
+  },
+  "innerRules": [
+    {
+      "before": "    seen=set();modules=[];main_seen=False\n    for line in raw.decode('utf-8').splitlines():",
+      "after": "    emission=IMPORTCFG_EMITTED.get(str(path))\n    need(type(emission) is dict and set(emission)=={\n         'body','bytes','sha256','jsonRecord','variant','kind'} and\n         raw==emission['body'] and len(raw)==emission['bytes'] and\n         hashlib.sha256(raw).hexdigest()==emission['sha256'],\n         'current whole importcfg equals its exact original trace emission')\n    seen={};repeated=[];modules=[];main_seen=False\n    for body_line,line in enumerate(raw.decode('utf-8').splitlines(),1):",
+      "count": 1
+    },
+    {
+      "before": "            need(key not in seen and base_package(key) in MODEL_PACKAGES,\n                 'closed unique actual imported package')\n            seen.add(key);generated_path(value,work)",
+      "after": "            need(base_package(key) in MODEL_PACKAGES,'closed actual imported package')\n            if key in seen:\n                need(not linked and seen[key]==value,\n                     'only identical repeated compiler archive mappings, no conflicts')\n                repeated.append({'key':key,'archive':value,'bodyLine':body_line})\n            else:\n                seen[key]=value\n            generated_path(value,work)",
+      "count": 1
+    },
+    {
+      "before": "    return {'path':str(path),'packageFiles':sorted(seen),'modules':sorted(modules),\n            'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}",
+      "after": "    return {'path':str(path),'packageFiles':sorted(seen),'modules':sorted(modules),\n            'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),\n            'identicalRepeatedPackageFiles':repeated,\n            'originalEmission':{k:emission[k] for k in\n                ('bytes','sha256','jsonRecord','variant','kind')}}",
+      "count": 1
+    }
+  ],
+  "unchangedFunctions": [
+    {
+      "name": "need",
+      "bytes": 81,
+      "sha256": "5eb02baf7f0702214dd661ae3979e54664d2d3b823faad70eeccb325f7bbdea1"
+    },
+    {
+      "name": "now",
+      "bytes": 126,
+      "sha256": "416c38d152f48cd8b15795477f6ea06025516f04e7e57a0badae231dd0777418"
+    },
+    {
+      "name": "interrupted",
+      "bytes": 107,
+      "sha256": "5efb663bc017d08ec86fd4b86f9885446d3209d56e0f10e086266e397b940eee"
+    },
+    {
+      "name": "identity",
+      "bytes": 177,
+      "sha256": "40cd3452860a70b5a0dbd0e67657922aa85fbc5651c6772837f274bfbccfa472"
+    },
+    {
+      "name": "canonical",
+      "bytes": 104,
+      "sha256": "8352f7aef73daee3fa7e42d347fe0fa8b14e5359f07f4f4907d47961f059f31c"
+    },
+    {
+      "name": "unique",
+      "bytes": 147,
+      "sha256": "62442f372c18812b9aeb7e78bc50ab0712b215d18646d1407bbc37bfb8a6b682"
+    },
+    {
+      "name": "parse",
+      "bytes": 182,
+      "sha256": "a2768bcae4777f45cfc5019eaee942b90db356c657ef9b1931431c456814de87"
+    },
+    {
+      "name": "physical",
+      "bytes": 679,
+      "sha256": "3dc30df6cc9d7a97ba1dd0b4acbbe9905f2399470c8358390fa16b2e5fd8e5de"
+    },
+    {
+      "name": "metadata",
+      "bytes": 134,
+      "sha256": "689e2fdd7b9e00e709c94cba363440b2e3cff99a1e4ed111b8041fa273549416"
+    },
+    {
+      "name": "absent",
+      "bytes": 118,
+      "sha256": "59d98930df1dce4af15d0180c7fa46a9af1924223bce170355214959613d6833"
+    },
+    {
+      "name": "read_whole",
+      "bytes": 1322,
+      "sha256": "d272316be495a9e6fcc7233787dfc79a8dbc03b4457d7417f9f3801d37251271"
+    },
+    {
+      "name": "control",
+      "bytes": 208,
+      "sha256": "13ba582824f156e96cba1b0b1d0e57493b9d3c576b680a2fcc4e66d696c63542"
+    },
+    {
+      "name": "pin3",
+      "bytes": 79,
+      "sha256": "b2b903d25585afa62bbf2980160188681f26beaa75400f2e9d8a0ca027bc9ab6"
+    },
+    {
+      "name": "owner5",
+      "bytes": 49,
+      "sha256": "3c5a5d1fc94d9961e993dee1b3943ee6653fbda6f06d172d4e3d08be487a3df6"
+    },
+    {
+      "name": "current_parent",
+      "bytes": 66,
+      "sha256": "7591714752a1b8a87faa57cc22837f09e824faf8c11dc559cc6bb6e4e503747e"
+    },
+    {
+      "name": "memory_available",
+      "bytes": 341,
+      "sha256": "3631084359ef61161997ffec7fcdf3c3483bca399dc172293a62ad2a6cae1b40"
+    },
+    {
+      "name": "rss",
+      "bytes": 184,
+      "sha256": "8b55cf2fe841c213011885c1d4512f8015de376355e3e7572e8bdd8d24719df7"
+    },
+    {
+      "name": "group_rss",
+      "bytes": 1473,
+      "sha256": "00a43161241e40eb48b770ec2eb671184193cc712952c0a743b77143bd9500d0"
+    },
+    {
+      "name": "census",
+      "bytes": 2726,
+      "sha256": "62697c74c2bc4b9c7b3c01c17cb8989a27add3ff8c452e85f0e1ebbf0e369212"
+    },
+    {
+      "name": "root_charge",
+      "bytes": 275,
+      "sha256": "2f6b3a6119782aaf67754461b8dffa3ad5c284d0504412256cc1900a028b243b"
+    },
+    {
+      "name": "resources",
+      "bytes": 2345,
+      "sha256": "ff4b9224cc81145e0643e842e0c95a593f98f4af14930821bb15bbf2f968d9e8"
+    },
+    {
+      "name": "observe",
+      "bytes": 159,
+      "sha256": "e21248d38820e0ee0b4139250108bdb6e00c06d1e9180afc4b953a0c2d15e77f"
+    },
+    {
+      "name": "mkdir_owned",
+      "bytes": 1628,
+      "sha256": "ce928241c30f646434e96d11c24176d6430fdb6a8544d549b61f290a19644604"
+    },
+    {
+      "name": "write_new",
+      "bytes": 2030,
+      "sha256": "1809afc7c9029572d2fd938b76b52022f9909f51793676dbfd1d387380dcfb75"
+    },
+    {
+      "name": "save",
+      "bytes": 75,
+      "sha256": "7078ffb2cfa20852c5bd33ebaa50910350a819655832c98912c6283222068204"
+    },
+    {
+      "name": "digest",
+      "bytes": 68,
+      "sha256": "b33f446c4e42a1237a40b426312ee2e30929eb0046276f02a09ec73e53bbe0c7"
+    },
+    {
+      "name": "qualify_delta_evidence",
+      "bytes": 7230,
+      "sha256": "656611faa88ac5d166223f467f8e0d34179de069e6163a0e02917260c7e83f66"
+    },
+    {
+      "name": "capture_admission",
+      "bytes": 5584,
+      "sha256": "f1028576dde5c2293c3af88aad50ec6a9a8aa3ee85f14ba2108f4a0e0c2176bb"
+    },
+    {
+      "name": "input_metadata_audit",
+      "bytes": 2020,
+      "sha256": "f528b00f274f756f541821fa2b4fb2238a392d7333578b987eb8d4c872bfbf57"
+    },
+    {
+      "name": "base_package",
+      "bytes": 115,
+      "sha256": "e4092f6a651ef7dc1feedb0c129be42e3980b2b5a85b2eaac310325fb860618e"
+    },
+    {
+      "name": "generated_path",
+      "bytes": 437,
+      "sha256": "5da04b48ba04252221c9c3e885bcac947fc59884df56c66cc5c07c6577199b33"
+    },
+    {
+      "name": "generated_read",
+      "bytes": 226,
+      "sha256": "d22997dbc4cacf734bacc2efb0ab0e85d60fd18cc506ff603f85ab708207e690"
+    },
+    {
+      "name": "keep_generated",
+      "bytes": 452,
+      "sha256": "17e372999718b08eba8ce0ca9e55ff10b86ee012e6215eee6ab9c79f0d218f90"
+    },
+    {
+      "name": "admit_global_build_prelude",
+      "bytes": 1773,
+      "sha256": "ee061b6b4e19e5846d88337a1e82f8c8c3c378ecd7c3f44e5da85d4cd968bd47"
+    },
+    {
+      "name": "displayed_source_path",
+      "bytes": 577,
+      "sha256": "0eb990972455e1218c54e2cb6bf5f32d2d1aa19549dfd8fafe3ddbb10fef2e1f"
+    },
+    {
+      "name": "parse_events_and_trace",
+      "bytes": 3572,
+      "sha256": "834893c6fb4b11647f38ce5c50e797675ca79c84856a6fa256fef2db3ba95937"
+    },
+    {
+      "name": "trace_commands",
+      "bytes": 3138,
+      "sha256": "b21c3d6148514e7e304879b960df09d508a978762911da097d29feef15e28d15"
+    },
+    {
+      "name": "option",
+      "bytes": 353,
+      "sha256": "d91daf5017b0e2d75dfb0d8c312b34e193ba2fe5ab55b4dd7d9c9464a4efcca7"
+    },
+    {
+      "name": "model_for_sources",
+      "bytes": 358,
+      "sha256": "819d0d4ae130228add9a29c3f38a236812ca2375da40145d3e2c0f072823f6a4"
+    },
+    {
+      "name": "testmain_proof",
+      "bytes": 1902,
+      "sha256": "b0d57011b98dd85c17b91cc19cbce94bca3125cf145b0e967cbf971fc16c979a"
+    },
+    {
+      "name": "vet_config",
+      "bytes": 2323,
+      "sha256": "71f858d3da75d3068c0cfe924735702f16de414688914d67ea940821418dbf15"
+    },
+    {
+      "name": "audit_build",
+      "bytes": 9021,
+      "sha256": "7c83fa73c7720f8fc393178dd23efbcd0b01d7ca5171c82caaa7ffe994be9758"
+    },
+    {
+      "name": "parent_mount_check",
+      "bytes": 495,
+      "sha256": "2e07b434ba3e435f674f438de7588e6e3ca667ba3b47a47f5397ceecb2c67b01"
+    },
+    {
+      "name": "boundary_qualification",
+      "bytes": 6812,
+      "sha256": "5231b3439ce4f50dc4ed592d985ac75d365f1d31cb2a76a7525a9e42d094527c"
+    },
+    {
+      "name": "executed_control_audit",
+      "bytes": 422,
+      "sha256": "20fc547a3a2dd1c8a3724b7a3f924aad8c6c1f6ebbdc4ab47ccc8ed5f15fef3d"
+    },
+    {
+      "name": "final_retention",
+      "bytes": 2508,
+      "sha256": "9f161aa8b0424fd8fd011e7f1371b8229e3feb77a8df88374a6a7e7d1d33d4ec"
+    },
+    {
+      "name": "failure_retention",
+      "bytes": 2097,
+      "sha256": "4ae7b1228f887b7ec73bd10468c5f6149194a8534a7db930644a9a17c96200ae"
+    },
+    {
+      "name": "main",
+      "bytes": 10744,
+      "sha256": "0ca37a4e79efbfb8f03d33e7ec9a9d9958e9942db3f62f3575c9c4904fab55f4"
+    }
+  ],
+  "addedFunctions": [
+    "original_importcfg_emissions"
+  ],
+  "wholeForwardAndReverseExact": true,
+  "newHelper": {
+    "gitBlob": "631f3539de17eaf5d587f4edf5ab5e44b609daf5",
+    "bytes": 2756,
+    "sha256": "99488126d3db7cf51922e54075a343ba8530293c51a3e152c312aabeea8aa108"
+  },
+  "changedImportConfig": {
+    "gitBlob": "a4f1f6c31892892412db3e353d70f2d16cac3afe",
+    "bytes": 3583,
+    "sha256": "e252116b130a567d0d74a3f91f5ee2c1eb65ce3560a9fdc443d42b4017c6b1ce"
+  },
+  "callerContract": {
+    "definitionOnly": true,
+    "requiredMutableBinding": "IMPORTCFG_EMITTED is populated once from original_importcfg_emissions before audit_build",
+    "ownerMustRequireExactPaths": 191,
+    "requiredSourceModel": "unchanged current827 5bdd package variants/base membership and exact archived source controls",
+    "noStandaloneMainClaim": true,
+    "linkedDuplicateRule": "Still refuses any repeated key for importcfg.link; actual linked file had none.",
+    "sourcePredecessorAndFailedResultsPreserved": true
+  }
+}

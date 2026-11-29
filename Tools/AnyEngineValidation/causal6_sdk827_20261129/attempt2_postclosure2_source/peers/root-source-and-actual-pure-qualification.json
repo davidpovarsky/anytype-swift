@@ -1,0 +1,483 @@
+{
+  "schema": "pinkha-root-causal6-postclosure2-source-and-focused-fixture-qualification-v1",
+  "status": "SOURCE_REVIEW_CLEAR_FOCUSED42_ACTUAL_PASS_NO_POSTCLOSURE_RUNTIME_ACCEPTANCE",
+  "source": {
+    "owner": {
+      "gitBlob": "12492babdd7da600b9bb10e139904bcc57108b92",
+      "bytes": 413908,
+      "sha256": "93a38009eb653e1e24ff650c4451c1ddf4d1d24b7afba29783297bb51394a27e"
+    },
+    "installer": {
+      "gitBlob": "5b16c25f202828ab9bece3211c819c0f8438121f",
+      "bytes": 569514,
+      "sha256": "8cb5c1dc32f70062c64d9aad0a7aba741204d25dac923541707a2f01f23aa3ca"
+    },
+    "entry": {
+      "gitBlob": "728b1ceada7f14de40392b89426bd503d04015f9",
+      "bytes": 13328,
+      "sha256": "76130f86cca37bb0cc46b3a0b9c62352153765e247ce57aed4b462ff46418677"
+    }
+  },
+  "inverses": [
+    {
+      "role": "owner",
+      "forward": true,
+      "reverse": true,
+      "rules": 14,
+      "occurrences": 14,
+      "before": {
+        "gitBlob": "d6cecb8842feadf6afd588b50b087780ade998d7",
+        "bytes": 346078,
+        "sha256": "516b3b6f7fa7a740d44924df4e2a2c4d5f428e0f25b2462089e648aa9ddede3a"
+      },
+      "after": {
+        "gitBlob": "12492babdd7da600b9bb10e139904bcc57108b92",
+        "bytes": 413908,
+        "sha256": "93a38009eb653e1e24ff650c4451c1ddf4d1d24b7afba29783297bb51394a27e"
+      }
+    },
+    {
+      "role": "installer",
+      "forward": true,
+      "reverse": true,
+      "rules": 9,
+      "occurrences": 10,
+      "before": {
+        "gitBlob": "a4916592c08a41b86eede03aacdbb03dac4715e1",
+        "bytes": 478876,
+        "sha256": "f1e28dc4f6380a2127251e4af75263a96ba28e39b9238a758c08ccb288cb6cb9"
+      },
+      "after": {
+        "gitBlob": "5b16c25f202828ab9bece3211c819c0f8438121f",
+        "bytes": 569514,
+        "sha256": "8cb5c1dc32f70062c64d9aad0a7aba741204d25dac923541707a2f01f23aa3ca"
+      }
+    },
+    {
+      "role": "entry",
+      "forward": true,
+      "reverse": true,
+      "rules": 9,
+      "occurrences": 10,
+      "before": {
+        "gitBlob": "24f468d9e7c45bb39ac3ec4893fbf3265f17f658",
+        "bytes": 13097,
+        "sha256": "59998a9aa29c9d6399626abf4aba0850b4303ffb752e353cc82160c6d9548357"
+      },
+      "after": {
+        "gitBlob": "728b1ceada7f14de40392b89426bd503d04015f9",
+        "bytes": 13328,
+        "sha256": "76130f86cca37bb0cc46b3a0b9c62352153765e247ce57aed4b462ff46418677"
+      }
+    }
+  ],
+  "unchangedWholeFunctions": {
+    "owner": 33,
+    "audit": 48
+  },
+  "embeddedBodies": [
+    {
+      "name": "correctedAudit",
+      "gitBlob": "90178171b5889e34891777a5375cfe0424ec5e8b",
+      "bytes": 88735,
+      "sha256": "cd80e6668a0e52c3051a36e62172761888597f21ef62e226d4ba4ef898573b00"
+    },
+    {
+      "name": "readonlyBoundary",
+      "gitBlob": "fb66ed84a9c067d01a063c92fdff5703e1400d62",
+      "bytes": 46938,
+      "sha256": "46b0c7b1a3953c8eb89dc6464b0da87d75a026cb3f9a5d2a273c59e4b6523d2c"
+    },
+    {
+      "name": "originalJob",
+      "gitBlob": "cf40f84ca4675560c17211b872d070a5568f1d53",
+      "bytes": 1190,
+      "sha256": "abda81f1005e08e05daf180ec5159af74318235050005daaf263bbab02236acc"
+    },
+    {
+      "name": "originalStdout",
+      "gitBlob": "d59bbdea2a03f884f979dbdda4625a205f388b13",
+      "bytes": 653,
+      "sha256": "b025d2710f95c06661c20a3cf52665eee874cceececf3f8001a9ad25ae793c1d"
+    },
+    {
+      "name": "originalInstallation",
+      "gitBlob": "81518b6d231dccf3cc4553c6539e0a2a9a9e815c",
+      "bytes": 4618,
+      "sha256": "07e2fccd74cce1ab8eb9b431ce800f9468466ba1473de12d434ec3fb7176b7d9"
+    },
+    {
+      "name": "rootOriginalQualification",
+      "gitBlob": "e2fd428f64ff3e3b82a531ab1b6607047852e99c",
+      "bytes": 12029,
+      "sha256": "10af3dd0304d354cf4ab94c5850fe1654329793f94b7f7e59fb9e491520797ce"
+    },
+    {
+      "name": "previousPostclosureJob",
+      "gitBlob": "48f7c1b45cfec8c23c5a73a36b00b915489d4290",
+      "bytes": 1392,
+      "sha256": "de62d60b3983355aa24f0afa883a96dd5ead139cbcfb6fffbc00cdab90f9596b"
+    },
+    {
+      "name": "previousPostclosureStdout",
+      "gitBlob": "0ab3d09f8143d628adffed43697bf2c237eaa20e",
+      "bytes": 838,
+      "sha256": "1878c9878d3bf3ac395b90a3a56bdf4da20169419518461815c38709f35d7a3c"
+    },
+    {
+      "name": "previousPostclosureInstallation",
+      "gitBlob": "beb3c46e140834bff95361e716be12723f7d3ca8",
+      "bytes": 2487,
+      "sha256": "e9315bcf6b45d67e1f55348e2ca7cee74ad701fe76585385d9e9c0769224b016"
+    },
+    {
+      "name": "previousPostclosureFailure",
+      "gitBlob": "550a14785becb1f164ded6db1ede6e17009a593d",
+      "bytes": 31579,
+      "sha256": "284ab750f352b504cd25e08194ebca57d8f29067bd176c9ce161907b23e07065"
+    }
+  ],
+  "selectedDefinitions": [
+    {
+      "kind": "audit",
+      "name": "control",
+      "bytes": 208,
+      "sha256": "13ba582824f156e96cba1b0b1d0e57493b9d3c576b680a2fcc4e66d696c63542"
+    },
+    {
+      "kind": "audit",
+      "name": "pin3",
+      "bytes": 79,
+      "sha256": "b2b903d25585afa62bbf2980160188681f26beaa75400f2e9d8a0ca027bc9ab6"
+    },
+    {
+      "kind": "audit",
+      "name": "owner5",
+      "bytes": 49,
+      "sha256": "3c5a5d1fc94d9961e993dee1b3943ee6653fbda6f06d172d4e3d08be487a3df6"
+    },
+    {
+      "kind": "audit",
+      "name": "census",
+      "bytes": 2726,
+      "sha256": "62697c74c2bc4b9c7b3c01c17cb8989a27add3ff8c452e85f0e1ebbf0e369212"
+    },
+    {
+      "kind": "audit",
+      "name": "qualify_delta_evidence",
+      "bytes": 7230,
+      "sha256": "656611faa88ac5d166223f467f8e0d34179de069e6163a0e02917260c7e83f66"
+    },
+    {
+      "kind": "audit",
+      "name": "capture_admission",
+      "bytes": 5584,
+      "sha256": "f1028576dde5c2293c3af88aad50ec6a9a8aa3ee85f14ba2108f4a0e0c2176bb"
+    },
+    {
+      "kind": "audit",
+      "name": "input_metadata_audit",
+      "bytes": 2020,
+      "sha256": "f528b00f274f756f541821fa2b4fb2238a392d7333578b987eb8d4c872bfbf57"
+    },
+    {
+      "kind": "audit",
+      "name": "base_package",
+      "bytes": 115,
+      "sha256": "e4092f6a651ef7dc1feedb0c129be42e3980b2b5a85b2eaac310325fb860618e"
+    },
+    {
+      "kind": "audit",
+      "name": "generated_path",
+      "bytes": 437,
+      "sha256": "5da04b48ba04252221c9c3e885bcac947fc59884df56c66cc5c07c6577199b33"
+    },
+    {
+      "kind": "audit",
+      "name": "generated_read",
+      "bytes": 226,
+      "sha256": "d22997dbc4cacf734bacc2efb0ab0e85d60fd18cc506ff603f85ab708207e690"
+    },
+    {
+      "kind": "audit",
+      "name": "keep_generated",
+      "bytes": 452,
+      "sha256": "17e372999718b08eba8ce0ca9e55ff10b86ee012e6215eee6ab9c79f0d218f90"
+    },
+    {
+      "kind": "audit",
+      "name": "admit_global_build_prelude",
+      "bytes": 1773,
+      "sha256": "ee061b6b4e19e5846d88337a1e82f8c8c3c378ecd7c3f44e5da85d4cd968bd47"
+    },
+    {
+      "kind": "audit",
+      "name": "displayed_source_path",
+      "bytes": 577,
+      "sha256": "0eb990972455e1218c54e2cb6bf5f32d2d1aa19549dfd8fafe3ddbb10fef2e1f"
+    },
+    {
+      "kind": "audit",
+      "name": "parse_events_and_trace",
+      "bytes": 3572,
+      "sha256": "834893c6fb4b11647f38ce5c50e797675ca79c84856a6fa256fef2db3ba95937"
+    },
+    {
+      "kind": "audit",
+      "name": "trace_commands",
+      "bytes": 3138,
+      "sha256": "b21c3d6148514e7e304879b960df09d508a978762911da097d29feef15e28d15"
+    },
+    {
+      "kind": "audit",
+      "name": "option",
+      "bytes": 353,
+      "sha256": "d91daf5017b0e2d75dfb0d8c312b34e193ba2fe5ab55b4dd7d9c9464a4efcca7"
+    },
+    {
+      "kind": "audit",
+      "name": "model_for_sources",
+      "bytes": 358,
+      "sha256": "819d0d4ae130228add9a29c3f38a236812ca2375da40145d3e2c0f072823f6a4"
+    },
+    {
+      "kind": "audit",
+      "name": "import_config",
+      "bytes": 3583,
+      "sha256": "e252116b130a567d0d74a3f91f5ee2c1eb65ce3560a9fdc443d42b4017c6b1ce"
+    },
+    {
+      "kind": "audit",
+      "name": "testmain_proof",
+      "bytes": 1902,
+      "sha256": "b0d57011b98dd85c17b91cc19cbce94bca3125cf145b0e967cbf971fc16c979a"
+    },
+    {
+      "kind": "audit",
+      "name": "vet_config",
+      "bytes": 2323,
+      "sha256": "71f858d3da75d3068c0cfe924735702f16de414688914d67ea940821418dbf15"
+    },
+    {
+      "kind": "audit",
+      "name": "audit_build",
+      "bytes": 9021,
+      "sha256": "7c83fa73c7720f8fc393178dd23efbcd0b01d7ca5171c82caaa7ffe994be9758"
+    },
+    {
+      "kind": "audit",
+      "name": "executed_control_audit",
+      "bytes": 422,
+      "sha256": "20fc547a3a2dd1c8a3724b7a3f924aad8c6c1f6ebbdc4ab47ccc8ed5f15fef3d"
+    },
+    {
+      "kind": "audit",
+      "name": "original_importcfg_emissions",
+      "bytes": 2756,
+      "sha256": "99488126d3db7cf51922e54075a343ba8530293c51a3e152c312aabeea8aa108"
+    },
+    {
+      "kind": "reader",
+      "name": "need",
+      "bytes": 81,
+      "sha256": "5eb02baf7f0702214dd661ae3979e54664d2d3b823faad70eeccb325f7bbdea1"
+    },
+    {
+      "kind": "reader",
+      "name": "identity",
+      "bytes": 177,
+      "sha256": "40cd3452860a70b5a0dbd0e67657922aa85fbc5651c6772837f274bfbccfa472"
+    },
+    {
+      "kind": "reader",
+      "name": "physical",
+      "bytes": 679,
+      "sha256": "3dc30df6cc9d7a97ba1dd0b4acbbe9905f2399470c8358390fa16b2e5fd8e5de"
+    },
+    {
+      "kind": "reader",
+      "name": "metadata",
+      "bytes": 134,
+      "sha256": "689e2fdd7b9e00e709c94cba363440b2e3cff99a1e4ed111b8041fa273549416"
+    },
+    {
+      "kind": "reader",
+      "name": "read_whole",
+      "bytes": 1322,
+      "sha256": "d272316be495a9e6fcc7233787dfc79a8dbc03b4457d7417f9f3801d37251271"
+    },
+    {
+      "kind": "boundary",
+      "name": "acquired_fd",
+      "bytes": 277,
+      "sha256": "c89fb4c01fd47ddc411b21d9d6f35d7ab6a0454cfaeb1d5b3c10779dc3f007fd"
+    },
+    {
+      "kind": "boundary",
+      "name": "close_fd",
+      "bytes": 119,
+      "sha256": "0f591ac03c82efc4e12bdc36ebcdbdc7e9d141e8f8bb1a7bc5059bb5cd06df75"
+    },
+    {
+      "kind": "boundary",
+      "name": "proc_read",
+      "bytes": 492,
+      "sha256": "b4a065b0a611330b39d1e3b6397f25f784e10303137333e76e3300147223980e"
+    },
+    {
+      "kind": "boundary",
+      "name": "unescape_mount_field",
+      "bytes": 296,
+      "sha256": "f1de45bc7bdd388fba8a6fcfadbc92f404e4895fe4b81f660d9a646bcabd48dd"
+    },
+    {
+      "kind": "boundary",
+      "name": "mountinfo",
+      "bytes": 1439,
+      "sha256": "6aa253ac6a48deeacec0567e17c7caa34c4d3a2a9d824020b57b8665f2a602a2"
+    },
+    {
+      "kind": "boundary",
+      "name": "below",
+      "bytes": 97,
+      "sha256": "548f791d3e969497314f8d5c0e642bee78dabf7fad7e8433ff0a8cfe355b223c"
+    },
+    {
+      "kind": "boundary",
+      "name": "containing_mount",
+      "bytes": 234,
+      "sha256": "d857897580fd311b50e6872073b4640a0be875db3a5b323a9ca6a98b60614a87"
+    },
+    {
+      "kind": "boundary",
+      "name": "private_mount",
+      "bytes": 159,
+      "sha256": "230eddd97a5da339a9bcaaa5d93c6d8d3e0b5424c65d819a61fac0f3231a61ff"
+    },
+    {
+      "kind": "boundary",
+      "name": "expected_bind_root",
+      "bytes": 184,
+      "sha256": "580fbb1c5d1e83d8fe054305031178a56fe407462a6669622f252fa93fb10e57"
+    },
+    {
+      "kind": "boundary",
+      "name": "without_atime",
+      "bytes": 197,
+      "sha256": "ca1801f5017a04d3d8f7122c0dcfac71e8ad0d6bdd08f48b316d36183e3caf06"
+    },
+    {
+      "kind": "boundary",
+      "name": "namespace_ids",
+      "bytes": 391,
+      "sha256": "582637af4c7598ddb10d1624e4c86bda9e295087f511c4a29b6a9ee9b63ddc55"
+    },
+    {
+      "kind": "boundary",
+      "name": "process_identity",
+      "bytes": 459,
+      "sha256": "e841eb4c883318d03b7b88a0db1fa184d72fe85fc86d04fa9bf7a778168e7697"
+    }
+  ],
+  "exactUnchangedData": [
+    "constants",
+    "retained",
+    "generatedRoles"
+  ],
+  "review": [
+    "Complete14-rule owner,9-rule10-occurrence installer and9-rule10-occurrence entry forward/reverse independently reconstructed from full predecessor bodies. No remainder.",
+    "Added previous-failure cohort is exactly314 paths:3directories311files in two preserved roots; all full11 and closed directory names protected before first effect and through final gates; all allocation charged under unchanged32MiB aggregate.",
+    "Original job_a3616a27a2e1 and first separate job_6744e64e17cc retain FAIL. Previous309 retained proofs are failure progress, not a completed historical final input audit.",
+    "Definition-only loader binds current exact audit plus immutable reader/boundary definitions. Original importcfg emission map is populated once from exact complete log before generated writes, with exactly191 paths.",
+    "Every current importcfg body must equal the exact original log-emitted body. Only seven identical compiler repeats, confined to originalb132, may pass; conflicting mappings and all linked duplicates remain rejected. Each archive occurrence retains physical metadata checks.",
+    "Fresh prep2/output2 only. No old source, output, cache or generated input is overwritten. Existing protected originals plus old failed-audit roots are independently bound.",
+    "90-second work deadline and120-second absolute deadline unchanged; unused work time may remain for finalization,30seconds are reserved,150-second outer. Same-PID isolated entry requires exact unreformatted original future installation bytes/pin.",
+    "ROOT live1GiB/aggregate32MiB/final reserve1MiB, tmpfs cap768MiB/live128MiB, memory live1GiB/combined1792MiB,128MiB cumulative body read budget remain unchanged. Fresh installation admission remains a separate requirement.",
+    "No historical end hashes, original owner success, Cgo/native acceptance, future grant, old-PID observation or original Go/test replay is inferred."
+  ],
+  "focusedFixture": {
+    "packet": {
+      "gitBlob": "098e5a19f6401e9c792552ad90c8d7e7cc9ddb90",
+      "bytes": 298445,
+      "sha256": "041617e8f7bac7f26bcae542beb7db14444401ac6e39b89467ef2a0062de844e"
+    },
+    "harness": {
+      "gitBlob": "6e590264054e2c069d50f3dd96c8019c431452b3",
+      "bytes": 407764,
+      "sha256": "68c244c5f92e3a695362cdf35b9cfc0eda3a37ab140500602ca3fec6b2beb506"
+    },
+    "sevenDefinitionJoins": [
+      {
+        "name": "need",
+        "bytes": 81,
+        "sha256": "5eb02baf7f0702214dd661ae3979e54664d2d3b823faad70eeccb325f7bbdea1"
+      },
+      {
+        "name": "unique",
+        "bytes": 147,
+        "sha256": "62442f372c18812b9aeb7e78bc50ab0712b215d18646d1407bbc37bfb8a6b682"
+      },
+      {
+        "name": "parse",
+        "bytes": 182,
+        "sha256": "a2768bcae4777f45cfc5019eaee942b90db356c657ef9b1931431c456814de87"
+      },
+      {
+        "name": "base_package",
+        "bytes": 115,
+        "sha256": "e4092f6a651ef7dc1feedb0c129be42e3980b2b5a85b2eaac310325fb860618e"
+      },
+      {
+        "name": "generated_path",
+        "bytes": 437,
+        "sha256": "5da04b48ba04252221c9c3e885bcac947fc59884df56c66cc5c07c6577199b33"
+      },
+      {
+        "name": "original_importcfg_emissions",
+        "bytes": 2756,
+        "sha256": "99488126d3db7cf51922e54075a343ba8530293c51a3e152c312aabeea8aa108"
+      },
+      {
+        "name": "import_config",
+        "bytes": 3583,
+        "sha256": "e252116b130a567d0d74a3f91f5ee2c1eb65ce3560a9fdc443d42b4017c6b1ce"
+      }
+    ],
+    "originals": [
+      {
+        "name": "original-tool",
+        "gitBlob": "8d58b420231eef51871b2b7b3e2de89301e70d79",
+        "bytes": 5233,
+        "sha256": "82c2c70369a18c1988995ef79f553afd8b5970584a1b46347a99dae23a46c130"
+      },
+      {
+        "name": "original-stdout",
+        "gitBlob": "2b4ca2d6795cee2ba43a560e10c471b6e28bf3ec",
+        "bytes": 4395,
+        "sha256": "a239be4708836c673a3d253c191c0d65ababef8fd602ece24fa5ab0f945ed9c7"
+      }
+    ],
+    "actualToolDuration": 0.14,
+    "returncode": 0,
+    "cases": 42,
+    "expectedReturns": 10,
+    "expectedRefusals": 32,
+    "children": 0,
+    "GoExecutions": 0,
+    "explicitArtifactReads": 0,
+    "explicitFileWrites": 0,
+    "originalJobQualification": false,
+    "unchangedPrelude46Reexecuted": false
+  },
+  "earlierRootQualification": {
+    "gitBlob": "34c4a9f64b99d2a1df5059b537bf73beb54b6f9e",
+    "bytes": 12350,
+    "sha256": "11125719ebdea78d94e76dc4e107f7f7b87110d1ad2c81ec9c6f4ef3e7266163"
+  },
+  "narrowEPeer": {
+    "gitBlob": "68c367a428ae84c78ad9ba1bca7aa1606feb2cea",
+    "bytes": 6350,
+    "sha256": "8ba041570a5659a490ba8e5189020c042185641b1c9572d31de07270f2e72768"
+  },
+  "futureRuntime": "Not yet installed or executed. Root must obtain fresh admission, physical installer lifetime proof, exact original installation outcome and successful separate original job with full retained primary/terminal bodies before qualification."
+}

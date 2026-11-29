@@ -1,0 +1,92 @@
+{
+  "schema": "pinkha-causal6-postclosure2-entry-literal-inverse-v1",
+  "status": "SOURCE_ONLY_WHOLE_FORWARD_AND_REVERSE_VERIFIED",
+  "before": {
+    "gitBlob": "24f468d9e7c45bb39ac3ec4893fbf3265f17f658",
+    "bytes": 13097,
+    "sha256": "59998a9aa29c9d6399626abf4aba0850b4303ffb752e353cc82160c6d9548357"
+  },
+  "after": {
+    "gitBlob": "728b1ceada7f14de40392b89426bd503d04015f9",
+    "bytes": 13328,
+    "sha256": "76130f86cca37bb0cc46b3a0b9c62352153765e247ce57aed4b462ff46418677"
+  },
+  "ruleCount": 9,
+  "occurrences": 10,
+  "edits": [
+    {
+      "label": "fresh physical entry basename",
+      "before": "enter_causal6_postclosure.py",
+      "after": "enter_causal6_postclosure2.py",
+      "count": 2
+    },
+    {
+      "label": "exact current installed owner",
+      "before": "EXPECTED_FILES = {\"qualify_postclosure.py\":{\"gitBlob\":\"d6cecb8842feadf6afd588b50b087780ade998d7\",\"bytes\":346078,\"sha256\":\"516b3b6f7fa7a740d44924df4e2a2c4d5f428e0f25b2462089e648aa9ddede3a\"}}",
+      "after": "EXPECTED_FILES = {\"qualify_postclosure.py\":{\"gitBlob\":\"12492babdd7da600b9bb10e139904bcc57108b92\",\"bytes\":413908,\"sha256\":\"93a38009eb653e1e24ff650c4451c1ddf4d1d24b7afba29783297bb51394a27e\"}}",
+      "count": 1
+    },
+    {
+      "label": "fresh preparation2",
+      "before": "PREP = \"/var/lib/pinkha-w1-causal6-component-20261129-postclosure-preparation1\"",
+      "after": "PREP = \"/var/lib/pinkha-w1-causal6-component-20261129-postclosure-preparation2\"",
+      "count": 1
+    },
+    {
+      "label": "fresh output2",
+      "before": "OUTPUT = \"/var/lib/pinkha-w1-causal6-component-20261129-attempt2-postclosure1\"",
+      "after": "OUTPUT = \"/var/lib/pinkha-w1-causal6-component-20261129-attempt2-postclosure2\"",
+      "count": 1
+    },
+    {
+      "label": "preserve both prior failed-audit roots",
+      "before": " BUILD:[31,412429,16832,0,0]}",
+      "after": " \"/var/lib/pinkha-w1-causal6-component-20261129-postclosure-preparation1\":[2049,2904637,16832,0,0],\n \"/var/lib/pinkha-w1-causal6-component-20261129-attempt2-postclosure1\":[2049,2904592,16832,0,0],\n BUILD:[31,412429,16832,0,0]}",
+      "count": 1
+    },
+    {
+      "label": "exact installer source",
+      "before": "INSTALLER_SOURCE_PIN = {\"gitBlob\":\"a4916592c08a41b86eede03aacdbb03dac4715e1\",\"bytes\":478876,\"sha256\":\"f1e28dc4f6380a2127251e4af75263a96ba28e39b9238a758c08ccb288cb6cb9\"}",
+      "after": "INSTALLER_SOURCE_PIN = {\"gitBlob\":\"5b16c25f202828ab9bece3211c819c0f8438121f\",\"bytes\":569514,\"sha256\":\"8cb5c1dc32f70062c64d9aad0a7aba741204d25dac923541707a2f01f23aa3ca\"}",
+      "count": 1
+    },
+    {
+      "label": "complete five-root explanation",
+      "before": "\"all three original roots exactly identified\"",
+      "after": "\"all five protected original and prior failed-audit roots exactly identified\"",
+      "count": 1
+    },
+    {
+      "label": "actual installer schema version",
+      "before": "\"pinkha-causal6-postclosure-one-control-installation-v1\"",
+      "after": "\"pinkha-causal6-postclosure-one-control-installation-v2\"",
+      "count": 1
+    },
+    {
+      "label": "current payload byte total",
+      "before": "installed[\"payloadBytes\"]==346078",
+      "after": "installed[\"payloadBytes\"]==413908",
+      "count": 1
+    }
+  ],
+  "installedOwner": {
+    "gitBlob": "12492babdd7da600b9bb10e139904bcc57108b92",
+    "bytes": 413908,
+    "sha256": "93a38009eb653e1e24ff650c4451c1ddf4d1d24b7afba29783297bb51394a27e"
+  },
+  "installer": {
+    "gitBlob": "5b16c25f202828ab9bece3211c819c0f8438121f",
+    "bytes": 569514,
+    "sha256": "8cb5c1dc32f70062c64d9aad0a7aba741204d25dac923541707a2f01f23aa3ca"
+  },
+  "payloadBytes": 413908,
+  "futureOriginalInstallationPinMandatory": true,
+  "installationBytesReserialized": false,
+  "preparationOwnerInvented": false,
+  "originalProtectedRoots": 3,
+  "currentProtectedRoots": 5,
+  "samePIDEntryUnchanged": true,
+  "allNumericEntryLimitsExact": true,
+  "hostActions": 0,
+  "originalGoOrTestsReplayed": false
+}
