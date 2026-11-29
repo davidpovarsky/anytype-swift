@@ -1,0 +1,274 @@
+{
+  "schema": "pinkha-heart17-bound-current-data-root-peer-v1",
+  "status": "SOURCE_DATA_CLEAR_METADATA_INSTALLATION_AND_RUNTIME_NOT_GRANTED",
+  "scope": "Exact two-field packet binding, one owner literal and nine whole contract fields, layered on Root d2aea complete source peer. No runtime replay.",
+  "predecessor": {
+    "owner": {
+      "gitBlob": "28083e994a47cb84b8cf8924a1db28d5f294b039",
+      "bytes": 75744,
+      "sha256": "3230789761361bcf5c7baac0354f173f73efeaf78ca1288327a63513171231f7"
+    },
+    "packet": {
+      "gitBlob": "b3a1a1080882eec00741485b29060d6951701a7a",
+      "bytes": 110279,
+      "sha256": "6a4635856b4beca246f7c41c36b8b50ebdf138c124ed6347591315bff131c336"
+    },
+    "contract": {
+      "gitBlob": "7a7585c768b2cd17d03969182cb31dd5916211d6",
+      "bytes": 21712,
+      "sha256": "cf939cdde84e2f399abcdf88699e3360873d8d54ddd4c490f7dd1419e5a766e2"
+    }
+  },
+  "current": {
+    "owner": {
+      "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+      "bytes": 75885,
+      "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+    },
+    "packet": {
+      "gitBlob": "b6422f1410b6519eb69bc5736039075bb3717aa7",
+      "bytes": 272422,
+      "sha256": "41f21e0403e40f31dab9b4388e01bcdcdd1d4513e20b1d1f409477a0f066e59d"
+    },
+    "contract": {
+      "gitBlob": "98dc102f479f6a7edc4f0f8c03602d51d211998b",
+      "bytes": 31712,
+      "sha256": "3361d440689fda62e29d54e733916bc1463fd289a648a3a0d01ca54c02f04f46"
+    }
+  },
+  "inverses": {
+    "source": {
+      "gitBlob": "3347342451fc395317852ecde8a1d799f14cc867",
+      "bytes": 188558,
+      "sha256": "b0f7731533ec56fab108188a5fdd2a35812bb6edee2d3b6fe299ab22d282dd32"
+    },
+    "contract": {
+      "gitBlob": "181e9583bdab35a2e90c1e4bbce383d27da25381",
+      "bytes": 26540,
+      "sha256": "6945b2621c2179f308676d3300c024e5158dd580c5f22b7265ad1aab9bc64cd4"
+    },
+    "rootWholeForwardAndReverse": {
+      "ownerInverse": true,
+      "packetInverse": true,
+      "contractInverse": true
+    },
+    "ownerExecutableChange": "Only PACKET_PIN literal. Every other source byte and all 49 defining functions remain exact.",
+    "packetChanges": [
+      "currentSource",
+      "evidenceParentOwner"
+    ],
+    "contractChangedFields": [
+      "status",
+      "controls",
+      "unresolved",
+      "milestoneNotes",
+      "bindingProtocol",
+      "nextScope",
+      "predecessorContract",
+      "exactCurrentBindingProof",
+      "currentBinding"
+    ],
+    "unchangedPolicyAndPayloads": true
+  },
+  "actualSource": {
+    "root": "/var/lib/pinkha-heart-current-storage17-source-20261129-1/heart",
+    "owner": [
+      2049,
+      2907133,
+      16832,
+      0,
+      0
+    ],
+    "parentOwner": [
+      2049,
+      2907105,
+      16832,
+      0,
+      0
+    ],
+    "evidenceParentOwner": [
+      2049,
+      83657,
+      16877,
+      0,
+      0
+    ],
+    "map": {
+      "path": "/var/lib/pinkha-heart-current-storage17-source-20261129-1/oracle-source-map.json",
+      "gitBlob": "f842848d5cb85052f49aa215e5ecb9b1f49ace9d",
+      "bytes": 1192919,
+      "sha256": "83272294f47a7f491ab6e4062c8019c52e559d3486471db1e6f09f1f0b9a3f63"
+    },
+    "files": 2809,
+    "logicalBytes": 68707094,
+    "tree": "dad635461d6f3b178e34ce89ebae585b2fc45167",
+    "mapSchema": "PINKHA_HEART_CURRENT_B18_UPSTREAM_C489_CUTOVER_STORAGE17_SOURCE_V1",
+    "mapTreeField": [
+      "virtualTreeAfterGeneration"
+    ],
+    "physicalModeRows": 2809,
+    "modeCounts": {
+      "420": 2808,
+      "493": 1
+    },
+    "executablePath": "scripts/fix_openapi_v2.py",
+    "allModeRowsIndependentlyJoined": true,
+    "allEightDirectPackageRows": [
+      {
+        "path": "space/spacecore/storage/anystorage/clientstorage.go",
+        "bytes": 4274,
+        "sha256": "f1c1194596b4ffb890adb5518db580394609c298d9eed9d14a34c55b81bf4168",
+        "gitBlob": "06328b6d026b16dc8a6c57668b3da1078e7f506a",
+        "mode": 420
+      },
+      {
+        "path": "space/spacecore/storage/anystorage/owned_snapshot.go",
+        "bytes": 9629,
+        "sha256": "cd450ebe0bb3523eea6516aaf2694680afcc6def087663c14b06c96bccf592f7",
+        "gitBlob": "8f3cc33f509d8e0080b1b98a2458c45a1249d9fd",
+        "mode": 420
+      },
+      {
+        "path": "space/spacecore/storage/anystorage/snapshot_owner.go",
+        "bytes": 706,
+        "sha256": "9f9ee0756060b707bc7c2721d378700aa4f8f5ee7d1754023eda8fd735afaafe",
+        "gitBlob": "afb19a04191802aa8bae7172a11d7f10fbf92899",
+        "mode": 420
+      },
+      {
+        "path": "space/spacecore/storage/anystorage/storageservice.go",
+        "bytes": 23115,
+        "sha256": "17ca6d89ffa047cf20f8654cc80fcac9984e22c88c5385245c9b1956fcc4c637",
+        "gitBlob": "0423d4b45be09ef98bdee276da2c22312dba1b82",
+        "mode": 420
+      },
+      {
+        "path": "space/spacecore/storage/anystorage/storageservice_lock_test.go",
+        "bytes": 6846,
+        "sha256": "edcf45a617c730427078c405bdcb897b4bbea6e45c6386c0baa5345a55c2769e",
+        "gitBlob": "c2c4bd1f0d6adbc0be9f49c0d4f5a0cf2daddeaa",
+        "mode": 420
+      },
+      {
+        "path": "space/spacecore/storage/anystorage/storageservice_orphan_wal_failure_test.go",
+        "bytes": 11627,
+        "sha256": "e7a2cd9f2ee53e00751ed091a1592c61c12584ae06bb621f8583bfc9a79a43f6",
+        "gitBlob": "66c28b7333eefe91575bbd1f35a7d3bda76922a2",
+        "mode": 420
+      },
+      {
+        "path": "space/spacecore/storage/anystorage/storageservice_race_test.go",
+        "bytes": 16857,
+        "sha256": "e316fe0b1f0f0ec97922f2788a15899399795bf03e8183b9596e26a44f771c9e",
+        "gitBlob": "10bb74203a90a80ee4ae342039526cdee5e2eb9a",
+        "mode": 420
+      },
+      {
+        "path": "space/spacecore/storage/anystorage/storageservice_test.go",
+        "bytes": 2785,
+        "sha256": "eab745f44b2c7bb38fd2ccb08d3274e17d8335e1425735e294b0c21c6912453a",
+        "gitBlob": "88fbc886b37d0e579d80aadbc19f777f1943e94a",
+        "mode": 420
+      }
+    ],
+    "exactTwoAlreadyPresentOverlayBodies": true,
+    "custodyInputs": [
+      {
+        "role": "actual-current-source-transfer-receipt",
+        "path": "/var/lib/pinkha-heart-current-storage17-source-20261129-1/receipt.json",
+        "gitBlob": "0218f4d6e4e1dcbb284a350ec29f6e6f3c80fe65",
+        "bytes": 5040,
+        "sha256": "44c40d63fd1440c29d0f7725463e33377b8cffe696dd1403d18412ff59e6ff58"
+      },
+      {
+        "role": "W3-root-current-source-transfer-review",
+        "path": "/var/lib/pinkha-heart-current-storage17-source-20261129-1/root-review1/review.json",
+        "gitBlob": "39da62ac75d56fe208f0aa843d4953e830bf5ba0",
+        "bytes": 1813,
+        "sha256": "b5df95caf8152885e803dd5719dd226f8d0cfdbce4e7c053e78d452a1343ff3e"
+      },
+      {
+        "role": "actual-executed-source-receiver",
+        "path": "/var/lib/pinkha-heart-current-storage17-source-20261129-1/receive_heart_delta.executed.py",
+        "gitBlob": "c8fba336fe081d1c619bfa9eefe0a58171e1c1ff",
+        "bytes": 25970,
+        "sha256": "34717ed027af7ee5d1a8618b08a27c91200ed38b9ca52ff32be140ae7f069967"
+      },
+      {
+        "role": "original-source-stream-start",
+        "path": "/var/lib/pinkha-heart-current-storage17-source-20261129-1/source-stream.started.json",
+        "gitBlob": "2376b026d3b44c8119bf61cd4988cf34e889f214",
+        "bytes": 812,
+        "sha256": "bb13896dd3ea7c80e4c9e6ef75e1296ae9e7272e456225e5e5a819e5468cd85a"
+      },
+      {
+        "role": "original-source-stream-closure",
+        "path": "/var/lib/pinkha-heart-current-storage17-source-20261129-1/source-stream.closure.json",
+        "gitBlob": "e30cb53f2f8ed3d3d3d8a6e90340ebc74757c1ba",
+        "bytes": 1674,
+        "sha256": "43ed51df47d9ac48dcbeea6b2f16ba24c8189b5df9bde67d29e0d8af3dde764c"
+      }
+    ],
+    "physicalModeAuthority": {
+      "kind": "actual-executed-receiver-and-original-successful-transfer",
+      "receiver": {
+        "path": "/var/lib/pinkha-heart-current-storage17-source-20261129-1/receive_heart_delta.executed.py",
+        "gitBlob": "c8fba336fe081d1c619bfa9eefe0a58171e1c1ff",
+        "bytes": 25970,
+        "sha256": "34717ed027af7ee5d1a8618b08a27c91200ed38b9ca52ff32be140ae7f069967"
+      },
+      "originalJob": {
+        "gitBlob": "6bf91df362be48353924d4fc24a179624ca1fe39",
+        "bytes": 1617,
+        "sha256": "8935a07a215877d7ac6d026eab69bf379b269729838dfbe30d7b0e50487b7ed2"
+      },
+      "receipt": {
+        "gitBlob": "0218f4d6e4e1dcbb284a350ec29f6e6f3c80fe65",
+        "bytes": 5040,
+        "sha256": "44c40d63fd1440c29d0f7725463e33377b8cffe696dd1403d18412ff59e6ff58"
+      },
+      "started": {
+        "gitBlob": "2376b026d3b44c8119bf61cd4988cf34e889f214",
+        "bytes": 812,
+        "sha256": "bb13896dd3ea7c80e4c9e6ef75e1296ae9e7272e456225e5e5a819e5468cd85a"
+      },
+      "closure": {
+        "gitBlob": "e30cb53f2f8ed3d3d3d8a6e90340ebc74757c1ba",
+        "bytes": 1674,
+        "sha256": "43ed51df47d9ac48dcbeea6b2f16ba24c8189b5df9bde67d29e0d8af3dde764c"
+      },
+      "wholeFunctionPins": {
+        "write": {
+          "bytes": 1374,
+          "sha256": "3a606777d67696c5e9570f494d3dd9957370b97347753ee0335b049280175f84"
+        },
+        "qualify": {
+          "bytes": 6880,
+          "sha256": "f16a0da7d23d655157924e799ea74b0443dbd78e941e66e4e0eaa96e36fa1db0"
+        }
+      },
+      "rule": "qualify requires each archive source member mode to equal the original source-map row mode, then calls write with mode=row.mode; write uses O_EXCL|O_NOFOLLOW and explicit fchmod(fd,mode), fsync and complete readback. The complete Oracle map differs only in wholeBodyPath under an exact serialized inverse.",
+      "limits": "This is positive source/receipt authority for the intended physical mode per file. The metadata owner must still observe each actual mode, owner, complete full11 and whole bytes at its own admission and final audit."
+    },
+    "currentIntakeRootQualification": {
+      "gitBlob": "d6893a8df3ca82fbf85c1aab09e062f144bd7e2b",
+      "bytes": 9707,
+      "sha256": "4acccc1f71caa731dfbd1fe0e06fde67198293a2c486f399a1653ad2e1fb291e"
+    }
+  },
+  "interpretation": "The actual executed receiver's explicit fchmod plus original successful transfer and complete custody substantiate the declared expected physical modes. The metadata owner must freshly observe every admitted file's mode, full11 and whole bytes, and preserve them in its final audit. No current all-file stat or source-read replay was performed here.",
+  "limits": {
+    "hostCallsByThisReview": 0,
+    "pythonParse": 0,
+    "metadataQueries": 0,
+    "compiler": 0,
+    "testEvents": 0,
+    "installation": false,
+    "resourceAdmission": false,
+    "sourceActivation": false,
+    "filesystem17": "NOT_RUN",
+    "rootInitialFloorBytes": 1140850688,
+    "rootLiveFloorBytes": 1073741824,
+    "allExistingLimitsUnchanged": true
+  }
+}

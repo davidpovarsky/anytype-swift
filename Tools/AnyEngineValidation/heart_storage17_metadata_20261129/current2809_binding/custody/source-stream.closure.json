@@ -1,0 +1,56 @@
+{
+  "allKnownGroupsClosed": true,
+  "argv": [
+    "/usr/sbin/runuser",
+    "-u",
+    "ubuntu",
+    "--",
+    "/usr/bin/ssh",
+    "-T",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "-o",
+    "ServerAliveInterval=5",
+    "-o",
+    "ServerAliveCountMax=2",
+    "scaleway-mac",
+    "env PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.12/bin/python3.12 -"
+  ],
+  "closureObserved": true,
+  "directChildReturnCode": 0,
+  "elapsedSeconds": 5.2380473129451275,
+  "process": {
+    "pgid": 797678,
+    "pid": 797678
+  },
+  "returncode": 0,
+  "role": "stream-current-heart-source-delta",
+  "signals": [],
+  "sourceProducer": {
+    "bytes": 11199,
+    "path": "/var/lib/pinkha-heart-current-storage17-source-transfer-20261129-prepared1/stream_heart_delta.py",
+    "sha256": "cfb0bf79a8e5c031316ad0518522acb58d0af15b1c45311bb17c528e2135d48b"
+  },
+  "startedRecord": {
+    "bytes": 812,
+    "path": "/var/lib/pinkha-heart-current-storage17-source-20261129-1/source-stream.started.json",
+    "sha256": "bb13896dd3ea7c80e4c9e6ef75e1296ae9e7272e456225e5e5a819e5468cd85a"
+  },
+  "startedUnix": 1795968262.1518178,
+  "stderr": {
+    "bytes": 0,
+    "path": "/var/lib/pinkha-heart-current-storage17-source-20261129-1/source-stream.stderr.original.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderrBytes": 0,
+  "stdout": {
+    "bytes": 20856813,
+    "path": "/var/lib/pinkha-heart-current-storage17-source-20261129-1/source-stream.stdout.original.tar.gz",
+    "sha256": "9a23ac2303d90cce2b684fe6ddd17875a07bd5fcf3eaf2d0ce36f66dc9d7ee3c"
+  },
+  "stdoutBytes": 20856813
+}

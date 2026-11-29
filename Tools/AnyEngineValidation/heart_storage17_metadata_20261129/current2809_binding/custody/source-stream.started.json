@@ -1,0 +1,33 @@
+{
+  "allKnownGroupsClosed": true,
+  "argv": [
+    "/usr/sbin/runuser",
+    "-u",
+    "ubuntu",
+    "--",
+    "/usr/bin/ssh",
+    "-T",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "-o",
+    "ServerAliveInterval=5",
+    "-o",
+    "ServerAliveCountMax=2",
+    "scaleway-mac",
+    "env PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.12/bin/python3.12 -"
+  ],
+  "role": "stream-current-heart-source-delta",
+  "signals": [],
+  "sourceProducer": {
+    "bytes": 11199,
+    "path": "/var/lib/pinkha-heart-current-storage17-source-transfer-20261129-prepared1/stream_heart_delta.py",
+    "sha256": "cfb0bf79a8e5c031316ad0518522acb58d0af15b1c45311bb17c528e2135d48b"
+  },
+  "startedUnix": 1795968262.1518178,
+  "stderrBytes": 0,
+  "stdoutBytes": 0
+}

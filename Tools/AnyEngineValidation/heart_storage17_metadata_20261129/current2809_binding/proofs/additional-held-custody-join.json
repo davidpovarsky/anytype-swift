@@ -1,0 +1,53 @@
+{
+  "schema": "pinkha-n-heart2809-additional-held-custody-join-v1",
+  "status": "WHOLE_GIT_MAP_AND_INDEX_JOIN_ONLY_NO_NEW_HOST_OBSERVATION",
+  "originals": {
+    "custody/whole-source-map.original.json": {
+      "gitBlob": "f85595255f35e61ce6bd61bf0b0b22c44c8fb1bb",
+      "bytes": 1368715,
+      "sha256": "24c7d2e7e63d9dba0d881ee587f582ed354ade8427f319125c43200abd88c342"
+    },
+    "custody/oracle-source-map.json": {
+      "gitBlob": "f842848d5cb85052f49aa215e5ecb9b1f49ace9d",
+      "bytes": 1192919,
+      "sha256": "83272294f47a7f491ab6e4062c8019c52e559d3486471db1e6f09f1f0b9a3f63"
+    },
+    "custody/oracle-location-inverse.json": {
+      "gitBlob": "57908c97ef96b982e7bebed6cfe4c9f0b17466e7",
+      "bytes": 1055981,
+      "sha256": "ccfbd8c10e444012025292a8bf3522c1882cb267d4296be7f67114ef863e339d"
+    },
+    "custody/source-bodies-index.json": {
+      "gitBlob": "e48aca804cb714e5f2c14537e1f023129b84da63",
+      "bytes": 1133828,
+      "sha256": "bb16f232f0a5e4af1b1f665c7418b33488aca6396016926760a38527029f3918"
+    }
+  },
+  "files": 2809,
+  "logicalBytes": 68707094,
+  "tree": "dad635461d6f3b178e34ce89ebae585b2fc45167",
+  "completeLocationOperations": 2809,
+  "onlyWholeBodyPathChanges": true,
+  "wholeForwardParsedSerializationExact": true,
+  "wholeReverseParsedSerializationExact": true,
+  "originalRawFormatIsTwoSpaceJSONWithLF": false,
+  "oracleRawFormatIsTwoSpaceJSONWithLF": false,
+  "completeIndexMembersExact": 2809,
+  "indexFieldsJoined": [
+    "relativePath after exact heart/ prefix",
+    "reference.path",
+    "reference.bytes",
+    "reference.sha256",
+    "gitBlob",
+    "mode"
+  ],
+  "priorRootAuthority": {
+    "gitBlob": "d6893a8df3ca82fbf85c1aab09e062f144bd7e2b",
+    "bytes": 9707,
+    "sha256": "4acccc1f71caa731dfbd1fe0e06fde67198293a2c486f399a1653ad2e1fb291e"
+  },
+  "limit": "All four original bodies were retrieved whole from the supplied positive Git pins. This join checks their complete map/index correspondence. It does not perform a source-body census, current physical stat or mode re-observation, transfer, metadata query, compiler or test.",
+  "wholeForwardRawBytesExact": true,
+  "wholeReverseRawBytesExact": true,
+  "rawMethod": "Each of the2809 exact quoted wholeBodyPath strings occurs once. Using the original JSON ASCII escaping, replacing only those literals reproduces the complete other original raw body in both directions, without document reserialization."
+}
