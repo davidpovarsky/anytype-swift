@@ -1,0 +1,192 @@
+{
+  "schema": "pinkha-journal68-gnu-reported-program-attempt2-source-contract-v1",
+  "status": "SOURCE_ONLY_UNPARSED_UNRUN_ORIGINAL_SUCCESS_REQUIRED",
+  "purpose": "Correct the exact GNU program path boundary reached by the first original run, preserving all previously reviewed metadata/preprocessor, no-egress, lifecycle and final original-job gates.",
+  "source": {
+    "core": {
+      "gitBlob": "3bc111154f7dd679409d54c0b8c74684df1e6ac8",
+      "bytes": 35452,
+      "sha256": "e2adad447dd2dd2f0ed65a0e5e191e02af6a9c9ac3703f487e396659f899b7d3"
+    },
+    "supervisor": {
+      "gitBlob": "849f29cfa45f14956f41d554b7ac42db30f8244e",
+      "bytes": 83443,
+      "sha256": "95da122958950ddc0b297ae40f5adbdbf0a27a7cf2a142eaa73d291fcbd580d4"
+    },
+    "parent": {
+      "gitBlob": "4d95bed35623d29fc4e2c9180c5c483db896483c",
+      "bytes": 53416,
+      "sha256": "b925608b8c7d20a66fa6e88c5ac606112ea9e62752ec736069671e486cb2b23a"
+    },
+    "entry": {
+      "gitBlob": "7318e84774672845fae5c17ae481166d4e766e03",
+      "bytes": 4606,
+      "sha256": "ee11a832b9064cceb42a38802d88a64c83b8634b5c883ab8eee1df3d390f32d5"
+    },
+    "installer": {
+      "gitBlob": "5768d5ba27cf7e2d93f20ce7847f83db75516d51",
+      "bytes": 450864,
+      "sha256": "b41ef36d900643f6880a5e5f9b055dcaba31f3a18f30a3a2ec1964869bae11e0"
+    },
+    "inverse": {
+      "gitBlob": "838bd920d288642934cbbb39edec22c072fc4232",
+      "bytes": 881633,
+      "sha256": "8cadfce01931faa88a01c45fc58953c78635697e0d89c360c06daecb11ae4967"
+    }
+  },
+  "fixedPaths": {
+    "preparation": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation2",
+    "output": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-attempt2",
+    "installedNames": [
+      "gnu_seam.py",
+      "gnu_boundary_probe.py",
+      "gnu_inputs.py",
+      "gnu-packet.json"
+    ],
+    "totalFourControlBytes": 325237,
+    "originalPreparationPreserved": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation1",
+    "originalOutputPreserved": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-attempt1",
+    "preparationOwner": "Mandatory actual fresh installer output; no invented inode.",
+    "originalF9Names": [
+      "commands/gnu-metadata/started.json",
+      "commands/gnu-metadata/result.json",
+      "commands/gnu-metadata/original.log"
+    ]
+  },
+  "preservedOriginal": {
+    "job": "job_c67b9de1baa0",
+    "status": "failed",
+    "exitCode": 1,
+    "originalJob": {
+      "gitBlob": "1319bc4235435aa59749ac8d49790b1747ce553e",
+      "bytes": 3435,
+      "sha256": "85d17e207672484a0b4e249e6ccd599930c3985902fbba8e95959befc1f3c2ff"
+    },
+    "finalStdout": {
+      "gitBlob": "3029380cd10d94d504a532b102fb35e41d055365",
+      "bytes": 2776,
+      "sha256": "fa2a57aa9453e3b9adbd9efc096f89a801df737c13970e38df06869dc35e7fe2"
+    },
+    "partialObservation": {
+      "gitBlob": "1c1664075665cc51a82b5767dc3d62c02b15c91a",
+      "bytes": 47216,
+      "sha256": "b6cd99b640aeab89b751b541c518c8f349ae8a2bf1752c92dee53040971d5cdf"
+    },
+    "completedGCCActions": [
+      "target",
+      "full-version",
+      "search-directories",
+      "program-cc1"
+    ],
+    "allFourOriginalExitCodes": 0,
+    "fourthStdoutUTF8": "/usr/libexec/gcc/aarch64-linux-gnu/13/cc1\n",
+    "fourthStdout": {
+      "bytes": 42,
+      "sha256": "64100c02e42bb883018a5b1899a6a041a9148e9eaa2272b266f59442fb76e81f"
+    },
+    "reportedFailure": "GNU finite inputs: only a fixed or explicitly reported public path",
+    "aggregateAccepted": false,
+    "sourceObjectCompilation": 0,
+    "tests": 0,
+    "note": "These are actual first-run records. Only cc1 is an observed new leaf. No current bytes, mode, inode or ELF identity of any new leaf is inferred."
+  },
+  "closedChange": {
+    "programDirectory": "/usr/libexec/gcc/aarch64-linux-gnu/13",
+    "roleToExactLeaf": {
+      "cc1": "cc1",
+      "as": "as",
+      "collect2": "collect2",
+      "ld": "ld"
+    },
+    "permittedAccess": "The exact directory can be resolved for its child-only readonly bind. Its four exact leaf names are prospective program paths only.",
+    "mandatoryProducerJoin": "Unchanged resolve_named_program is called only with that role's complete successful original -print-prog-name output. No directory enumeration or speculative child lookup.",
+    "requestedRoleGate": "Inputs.admit rejects any request inside the new directory unless requested path equals GCC_PROGRAM_PATHS[role], before opening that input.",
+    "physicalRoleGate": "Inputs._reserve_role repeats the exact physical-path/role equality before any payload/ELF read, including aliases and reuse, then repeats the existing post-registration check.",
+    "excludedNewRoles": [
+      "header",
+      "link-metadata",
+      "resolved-library",
+      "interpreter",
+      "python",
+      "policy-library",
+      "source"
+    ],
+    "retainedPhysicalGuards": [
+      "normalized explicit lexical paths",
+      "at most8 symlink hops",
+      "NOFOLLOW components and leaves",
+      "complete raw symlink targets and all11 fields",
+      "root-owned non-setid non-writable public input",
+      "whole SHA256 and complete byte count",
+      "AArch64 ELF and executable role mode",
+      "prospective category/global byte limits",
+      "before/open/after/final full11",
+      "final two-pass actual-name/metadata audit"
+    ],
+    "supervisorMount": "One added exact directory in readonly_mounts; same original private mount propagation, RO/noatime/nosuid/nodev executable bind, actual final descriptor reopen and whole physical identity. Existing ten-root cap unchanged.",
+    "parentAudit": "Adds only GCC_PROGRAM_ROOT to allowed namespace ancestors; existing actual file/path/metadata and original observation qualification unchanged.",
+    "noExpansion": "No /usr or /usr/libexec wildcard, header/library admission, module/include discovery, filesystem survey, compiler object generation or current journal acceptance."
+  },
+  "inverse": {
+    "rules": 23,
+    "core": 4,
+    "supervisor": 5,
+    "parent": 6,
+    "entry": 3,
+    "installer": 5,
+    "allWholeForwardAndInverseExact": true,
+    "sourceOnlyPreFreezeCorrections": "The proof preserves two unrun intermediates: an out-of-scope core reference in readonly_mounts was changed to the literal fixed directory; installer total was synchronized to the new four payloads. Neither was dispatched.",
+    "unchangedPacket": {
+      "gitBlob": "3ae427536cdb2de7d72bde27047cfb2973c958e3",
+      "bytes": 152926,
+      "sha256": "263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1"
+    }
+  },
+  "unchangedLimits": {
+    "originalOuterJobSeconds": 90,
+    "parentSeconds": 75,
+    "parentAlarmSeconds": 85,
+    "originalF9Seconds": 60,
+    "supervisorWorkSeconds": 50,
+    "supervisorFinalSeconds": 58,
+    "perActionWallSeconds": 5,
+    "fixedSources": 23,
+    "fixedSourceBytes": 44029,
+    "fixedGCCActions": 48,
+    "metadataAndDryRun": 15,
+    "dependencyOnly": 33,
+    "maximumLoaderActions": 5,
+    "originalInputReadBytes": 234881024,
+    "toolCount": 64,
+    "allToolBytes": 201326592,
+    "headerCount": 1024,
+    "allHeaderBytes": 16777216,
+    "rootInitialBytes": 1090519040,
+    "rootLiveBytes": 1073741824,
+    "devLiveBytes": 536870912,
+    "ownedOutputBytes": 16777216,
+    "noNetworkSyscallRules": 50,
+    "actualNegativeControls": 15
+  },
+  "effectBoundary": {
+    "installer": "Exclusive fresh four-source write only, whole/hash/full11 readback and source/data syntax validation; no import or execution.",
+    "entry": "Same PID isolation and NOATIME exact parent-source loader; exact six CLI tokens and actual future preparation owner.",
+    "execution": "Root-owned future dispatch only after peer and actual resource admission; no execution by C.",
+    "acceptance": "Successful original nontruncated job, original f9 normal closure, complete observation/raw/gzip/terminal joins, exact inputs and post-persistence gates remain mandatory. No candidate-only acceptance.",
+    "journal": "Existing journal prerequisite7df555 remains pinned to failed attempt1 until an explicit reviewed successor binds this attempt2 chain and actual success pins. All68 journal events remain NOT_RUN."
+  },
+  "verification": {
+    "method": "Pure V8 textual derivation and Git whole-byte readback only",
+    "allSixWholeGitReadbacks": true,
+    "pythonParse": false,
+    "pythonImport": false,
+    "hostCall": false,
+    "gnuAction": false,
+    "reviewReuse": [
+      "E4cbe input/parser",
+      "Eb2a6 supervisor/parent lifecycle",
+      "Root97b73 corrected install/entry source"
+    ],
+    "complementaryRoleMountPeer": "Requested from E; Root owns whole pin chain and any dispatch."
+  }
+}

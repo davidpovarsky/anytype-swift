@@ -1,0 +1,350 @@
+{
+  "schema": "pinkha-root-gnu-attempt2-source-chain-review-v1",
+  "status": "SOURCE_CLEAR_FOR_SEPARATE_FRESH_INSTALL_AND_METADATA_ADMISSION",
+  "source": {
+    "core": {
+      "gitBlob": "3bc111154f7dd679409d54c0b8c74684df1e6ac8",
+      "bytes": 35452,
+      "sha256": "e2adad447dd2dd2f0ed65a0e5e191e02af6a9c9ac3703f487e396659f899b7d3"
+    },
+    "supervisor": {
+      "gitBlob": "849f29cfa45f14956f41d554b7ac42db30f8244e",
+      "bytes": 83443,
+      "sha256": "95da122958950ddc0b297ae40f5adbdbf0a27a7cf2a142eaa73d291fcbd580d4"
+    },
+    "parent": {
+      "gitBlob": "4d95bed35623d29fc4e2c9180c5c483db896483c",
+      "bytes": 53416,
+      "sha256": "b925608b8c7d20a66fa6e88c5ac606112ea9e62752ec736069671e486cb2b23a"
+    },
+    "entry": {
+      "gitBlob": "7318e84774672845fae5c17ae481166d4e766e03",
+      "bytes": 4606,
+      "sha256": "ee11a832b9064cceb42a38802d88a64c83b8634b5c883ab8eee1df3d390f32d5"
+    },
+    "installer": {
+      "gitBlob": "5768d5ba27cf7e2d93f20ce7847f83db75516d51",
+      "bytes": 450864,
+      "sha256": "b41ef36d900643f6880a5e5f9b055dcaba31f3a18f30a3a2ec1964869bae11e0"
+    },
+    "inverse": {
+      "gitBlob": "838bd920d288642934cbbb39edec22c072fc4232",
+      "bytes": 881633,
+      "sha256": "8cadfce01931faa88a01c45fc58953c78635697e0d89c360c06daecb11ae4967"
+    },
+    "contract": {
+      "gitBlob": "0485e939902c603427c0e7b412eaa739f3274146",
+      "bytes": 8612,
+      "sha256": "7d602f369d68b0cc0da7cdf4144e813f8ebc4867cecdd92098e85658747271d6"
+    },
+    "E-peer": {
+      "gitBlob": "e81e8f0fb7a46c1d55acdf85d2ea63611540b165",
+      "bytes": 6807,
+      "sha256": "f9c6f2941f78e9a576e69339794386066e9accd4e4ff75b527ffbeb571d10e83"
+    }
+  },
+  "reviewed": [
+    {
+      "role": "core",
+      "from": {
+        "gitBlob": "5abcdf7471f3e4730ff3655c40985f7a0a05e61e",
+        "bytes": 34772,
+        "sha256": "14825ad338802500a19c477b387f3fa3886e62a5565912e60c51a38e5b2f857e"
+      },
+      "to": {
+        "gitBlob": "3bc111154f7dd679409d54c0b8c74684df1e6ac8",
+        "bytes": 35452,
+        "sha256": "e2adad447dd2dd2f0ed65a0e5e191e02af6a9c9ac3703f487e396659f899b7d3"
+      },
+      "rules": 4,
+      "wholeInverseExact": true,
+      "wholeForwardExact": true,
+      "editSummary": [
+        {
+          "beforeBytes": 37,
+          "afterBytes": 219,
+          "beforePreview": "SYSTEM_FILES = (\"/etc/ld.so.cache\",)\n",
+          "afterPreview": "SYSTEM_FILES = (\"/etc/ld.so.cache\",)\nGCC_PROGRAM_ROOT = \"/usr/libexec/gcc/aarch64-linux-gnu/13\"\nGCC_PROGRAM_PATHS = {role: GCC_PROGRAM_ROOT + \"/\" + role\n                     for ro"
+        },
+        {
+          "beforeBytes": 108,
+          "afterBytes": 188,
+          "beforePreview": "def system_path(path):\n    return path in SYSTEM_FILES or any(beneath(path, root) for root in SYSTEM_ROOTS)\n",
+          "afterPreview": "def system_path(path):\n    return (path in SYSTEM_FILES or any(beneath(path, root) for root in SYSTEM_ROOTS)\n            or path == GCC_PROGRAM_ROOT or path in GCC_PROGRAM_PATHS.va"
+        },
+        {
+          "beforeBytes": 150,
+          "afterBytes": 353,
+          "beforePreview": "    def _reserve_role(self, physical, role, size):\n        require(role in CATEGORIES and type(size) is int and size >= 0, \"finite prospective role\")\n",
+          "afterPreview": "    def _reserve_role(self, physical, role, size):\n        require(role in CATEGORIES and type(size) is int and size >= 0, \"finite prospective role\")\n        if beneath(physical, G"
+        },
+        {
+          "beforeBytes": 115,
+          "afterBytes": 330,
+          "beforePreview": "    def admit(self, requested, role, expected=None):\n        self.tick()\n        requested = normalized(requested)\n",
+          "afterPreview": "    def admit(self, requested, role, expected=None):\n        self.tick()\n        requested = normalized(requested)\n        if beneath(requested, GCC_PROGRAM_ROOT):\n            requ"
+        }
+      ]
+    },
+    {
+      "role": "supervisor",
+      "from": {
+        "gitBlob": "611b360ee1aff0a029b11423315c9973d9dd55fa",
+        "bytes": 83387,
+        "sha256": "c471e28840abfe3f32c11eaa628a545cf4f37ed6dc8a6dfb258ff80d4a4d1450"
+      },
+      "to": {
+        "gitBlob": "849f29cfa45f14956f41d554b7ac42db30f8244e",
+        "bytes": 83443,
+        "sha256": "95da122958950ddc0b297ae40f5adbdbf0a27a7cf2a142eaa73d291fcbd580d4"
+      },
+      "rules": 5,
+      "wholeInverseExact": true,
+      "wholeForwardExact": true,
+      "editSummary": [
+        {
+          "beforeBytes": 49,
+          "afterBytes": 49,
+          "beforePreview": "pinkha-c-journal68-gnu-seam-20261129-preparation1",
+          "afterPreview": "pinkha-c-journal68-gnu-seam-20261129-preparation2"
+        },
+        {
+          "beforeBytes": 45,
+          "afterBytes": 45,
+          "beforePreview": "pinkha-c-journal68-gnu-seam-20261129-attempt1",
+          "afterPreview": "pinkha-c-journal68-gnu-seam-20261129-attempt2"
+        },
+        {
+          "beforeBytes": 18,
+          "afterBytes": 18,
+          "beforePreview": "CORE_BYTES = 34772",
+          "afterPreview": "CORE_BYTES = 35452"
+        },
+        {
+          "beforeBytes": 80,
+          "afterBytes": 80,
+          "beforePreview": "CORE_SHA256 = \"14825ad338802500a19c477b387f3fa3886e62a5565912e60c51a38e5b2f857e\"",
+          "afterPreview": "CORE_SHA256 = \"e2adad447dd2dd2f0ed65a0e5e191e02af6a9c9ac3703f487e396659f899b7d3\""
+        },
+        {
+          "beforeBytes": 76,
+          "afterBytes": 132,
+          "beforePreview": "    logical = ['/usr/bin','/bin','/usr/lib','/lib','/lib64','/usr/include',\n",
+          "afterPreview": "    logical = ['/usr/bin','/bin','/usr/lib','/lib','/lib64','/usr/include',\n               '/usr/libexec/gcc/aarch64-linux-gnu/13',\n"
+        }
+      ]
+    },
+    {
+      "role": "parent",
+      "from": {
+        "gitBlob": "d3a1ef5e79a7569b2791044e642504b87e09a145",
+        "bytes": 53364,
+        "sha256": "96bc0d3ade06b5597012fd9f3f7804870c69e77a36ff5dde8792d5869a6f82f9"
+      },
+      "to": {
+        "gitBlob": "4d95bed35623d29fc4e2c9180c5c483db896483c",
+        "bytes": 53416,
+        "sha256": "b925608b8c7d20a66fa6e88c5ac606112ea9e62752ec736069671e486cb2b23a"
+      },
+      "rules": 6,
+      "wholeInverseExact": true,
+      "wholeForwardExact": true,
+      "editSummary": [
+        {
+          "beforeBytes": 73,
+          "afterBytes": 73,
+          "beforePreview": "PREP = Path('/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation1')",
+          "afterPreview": "PREP = Path('/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation2')"
+        },
+        {
+          "beforeBytes": 71,
+          "afterBytes": 71,
+          "beforePreview": "OUTPUT = Path('/var/lib/pinkha-c-journal68-gnu-seam-20261129-attempt1')",
+          "afterPreview": "OUTPUT = Path('/var/lib/pinkha-c-journal68-gnu-seam-20261129-attempt2')"
+        },
+        {
+          "beforeBytes": 168,
+          "afterBytes": 168,
+          "beforePreview": "CORE_PIN = {'bytes':34772,'sha256':'14825ad338802500a19c477b387f3fa3886e62a5565912e60c51a38e5b2f857e',\n            'gitBlob':'5abcdf7471f3e4730ff3655c40985f7a0a05e61e'}",
+          "afterPreview": "CORE_PIN = {'bytes':35452,'sha256':'e2adad447dd2dd2f0ed65a0e5e191e02af6a9c9ac3703f487e396659f899b7d3',\n            'gitBlob':'3bc111154f7dd679409d54c0b8c74684df1e6ac8'}"
+        },
+        {
+          "beforeBytes": 159,
+          "afterBytes": 159,
+          "beforePreview": "BOUNDARY_PIN = {\"gitBlob\":\"611b360ee1aff0a029b11423315c9973d9dd55fa\",\"bytes\":83387,\"sha256\":\"c471e28840abfe3f32c11eaa628a545cf4f37ed6dc8a6dfb258ff80d4a4d1450\"}",
+          "afterPreview": "BOUNDARY_PIN = {\"gitBlob\":\"849f29cfa45f14956f41d554b7ac42db30f8244e\",\"bytes\":83443,\"sha256\":\"95da122958950ddc0b297ae40f5adbdbf0a27a7cf2a142eaa73d291fcbd580d4\"}"
+        },
+        {
+          "beforeBytes": 87,
+          "afterBytes": 139,
+          "beforePreview": "        allowed_ancestors = (*core.SYSTEM_ROOTS,*core.SYSTEM_FILES,*core.PACKAGE_ROOTS)",
+          "afterPreview": "        allowed_ancestors = (*core.SYSTEM_ROOTS,*core.SYSTEM_FILES,*core.PACKAGE_ROOTS,\n                             core.GCC_PROGRAM_ROOT)"
+        },
+        {
+          "beforeBytes": 1377,
+          "afterBytes": 1377,
+          "beforePreview": "SUPERVISOR_LOADER = \"import hashlib,os,stat,sys,time\\np=sys.argv[1]\\nassert len(sys.argv)==5 and p==\\\"/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation1/gnu_boundary_probe.",
+          "afterPreview": "SUPERVISOR_LOADER = \"import hashlib,os,stat,sys,time\\np=sys.argv[1]\\nassert len(sys.argv)==5 and p==\\\"/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation2/gnu_boundary_probe."
+        }
+      ]
+    },
+    {
+      "role": "entry",
+      "from": {
+        "gitBlob": "6a872a2afc9c5162c7377c8685ca5e2e0be397bb",
+        "bytes": 4606,
+        "sha256": "95d3c1ef4448508b8a50f7a60ddc743e73d8f16964d018a23ca7e2d31886ad2a"
+      },
+      "to": {
+        "gitBlob": "7318e84774672845fae5c17ae481166d4e766e03",
+        "bytes": 4606,
+        "sha256": "ee11a832b9064cceb42a38802d88a64c83b8634b5c883ab8eee1df3d390f32d5"
+      },
+      "rules": 3,
+      "wholeInverseExact": true,
+      "wholeForwardExact": true,
+      "editSummary": [
+        {
+          "beforeBytes": 70,
+          "afterBytes": 70,
+          "beforePreview": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation1/gnu_seam.py",
+          "afterPreview": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation2/gnu_seam.py"
+        },
+        {
+          "beforeBytes": 13,
+          "afterBytes": 13,
+          "beforePreview": "BYTES = 53364",
+          "afterPreview": "BYTES = 53416"
+        },
+        {
+          "beforeBytes": 75,
+          "afterBytes": 75,
+          "beforePreview": "SHA256 = '96bc0d3ade06b5597012fd9f3f7804870c69e77a36ff5dde8792d5869a6f82f9'",
+          "afterPreview": "SHA256 = 'b925608b8c7d20a66fa6e88c5ac606112ea9e62752ec736069671e486cb2b23a'"
+        }
+      ]
+    },
+    {
+      "role": "installer",
+      "from": {
+        "gitBlob": "f80ec507c164d9b74bed7fdf9708576127a6e69f",
+        "bytes": 449808,
+        "sha256": "86e1c20bb2573cb57fae30ad8c3bf2932203671dad6a9ce28609cc2c6b3c2a12"
+      },
+      "to": {
+        "gitBlob": "5768d5ba27cf7e2d93f20ce7847f83db75516d51",
+        "bytes": 450864,
+        "sha256": "b41ef36d900643f6880a5e5f9b055dcaba31f3a18f30a3a2ec1964869bae11e0"
+      },
+      "rules": 5,
+      "wholeInverseExact": true,
+      "wholeForwardExact": true,
+      "editSummary": [
+        {
+          "beforeBytes": 433485,
+          "afterBytes": 434541,
+          "beforePreview": "PAYLOAD_JSON = r'''{\"schema\":\"pinkha-journal68-gnu-four-control-payload-v1\",\"rows\":[{\"name\":\"gnu_seam.py\",\"bytes\":53364,\"sha256\":\"96bc0d3ade06b5597012fd9f3f7804870c69e77a36ff5dde87",
+          "afterPreview": "PAYLOAD_JSON = r'''{\"schema\":\"pinkha-journal68-gnu-four-control-payload-v1\",\"rows\":[{\"name\":\"gnu_seam.py\",\"bytes\":53416,\"sha256\":\"b925608b8c7d20a66fa6e88c5ac606112ea9e62752ec736069"
+        },
+        {
+          "beforeBytes": 83,
+          "afterBytes": 83,
+          "beforePreview": "PAYLOAD_SHA256 = \"2c38fdd6d4d4e539884f5ffe57e6a2dbc6b1ba48921301c74f77dfc080fe738b\"",
+          "afterPreview": "PAYLOAD_SHA256 = \"b90fa3c2641e6d6681b93e664a935cdecdb01079b93d2eedf3dbed84e954484e\""
+        },
+        {
+          "beforeBytes": 67,
+          "afterBytes": 67,
+          "beforePreview": "PREP = \"/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation1\"",
+          "afterPreview": "PREP = \"/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation2\""
+        },
+        {
+          "beforeBytes": 65,
+          "afterBytes": 65,
+          "beforePreview": "OUTPUT = \"/var/lib/pinkha-c-journal68-gnu-seam-20261129-attempt1\"",
+          "afterPreview": "OUTPUT = \"/var/lib/pinkha-c-journal68-gnu-seam-20261129-attempt2\""
+        },
+        {
+          "beforeBytes": 36,
+          "afterBytes": 36,
+          "beforePreview": "total==payload[\"totalBytes\"]==324449",
+          "afterPreview": "total==payload[\"totalBytes\"]==325237"
+        }
+      ]
+    }
+  ],
+  "embeddedControls": {
+    "total": 325237,
+    "rows": [
+      {
+        "name": "gnu_seam.py",
+        "bytes": 53416,
+        "sha256": "b925608b8c7d20a66fa6e88c5ac606112ea9e62752ec736069671e486cb2b23a",
+        "gitBlob": "4d95bed35623d29fc4e2c9180c5c483db896483c",
+        "mode": 384
+      },
+      {
+        "name": "gnu_boundary_probe.py",
+        "bytes": 83443,
+        "sha256": "95da122958950ddc0b297ae40f5adbdbf0a27a7cf2a142eaa73d291fcbd580d4",
+        "gitBlob": "849f29cfa45f14956f41d554b7ac42db30f8244e",
+        "mode": 384
+      },
+      {
+        "name": "gnu_inputs.py",
+        "bytes": 35452,
+        "sha256": "e2adad447dd2dd2f0ed65a0e5e191e02af6a9c9ac3703f487e396659f899b7d3",
+        "gitBlob": "3bc111154f7dd679409d54c0b8c74684df1e6ac8",
+        "mode": 384
+      },
+      {
+        "name": "gnu-packet.json",
+        "bytes": 152926,
+        "sha256": "263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1",
+        "gitBlob": "3ae427536cdb2de7d72bde27047cfb2973c958e3",
+        "mode": 384
+      }
+    ],
+    "packetSHA256": "b90fa3c2641e6d6681b93e664a935cdecdb01079b93d2eedf3dbed84e954484e"
+  },
+  "checks": [
+    "All eight entire current sources/proof/contract/Epeer bodies whole Git/byte/SHA checked",
+    "All23 literal correction rules have exactly one occurrence and independently invert to each exact reviewed predecessor, then forward to complete current source",
+    "All four embedded raw payloads whole decoded and byte/SHA/Git checked; parent/supervisor/core are exactly the reviewed current bodies; unchanged packet3ae427 preserved",
+    "Four payload lengths sum325237 and agree with embedded declaration and actual installer assertion; encoded JSON whole SHA also checked",
+    "Same-PID entry has only preparation1-to2 plus parent bytes/SHA changes; unchanged five-second isolation deadline, six original argument tokens, actual root-owned preparation owner, NOFOLLOW/NOATIME/full11 and allFDs closed before exec",
+    "Installer has only exact four-payload replacement/SHA, fresh preparation/output names and corrected total; exclusive absence, all limits, source self-binding, compile-only parses, full11 readback and original stdout gate unchanged",
+    "E e81e independently qualifies finite target/version directory and requested/resolved role gates before payload reads, exact RO/noatime mounted identity and retained caps",
+    "Actual attempt1 four GCC child actions and cc1 path refusal remain failed original evidence; no new GNU input bytes inferred from a string"
+  ],
+  "limits": {
+    "installerOuterSeconds": 30,
+    "installerWorkSeconds": 18,
+    "installerAbsoluteSeconds": 20,
+    "originalMetadataOuterSeconds": 90,
+    "ownerSeconds": 75,
+    "ownerAlarmSeconds": 85,
+    "f9Seconds": 60,
+    "fixedActions": 48,
+    "maximumLoaderActions": 5,
+    "rootInitialBytes": 1090519040,
+    "rootLiveBytes": 1073741824,
+    "developmentLiveBytes": 536870912,
+    "memoryLiveBytes": 1073741824,
+    "metadataOwnedBytes": 16777216
+  },
+  "nextAction": {
+    "freshResourceAndWriterCoordinationRequired": true,
+    "installerOnlySource": "5768d5ba27cf7e2d93f20ce7847f83db75516d51",
+    "entryOwner": "Derive only from the original actual successful installation, never source placeholders",
+    "noOtherHostJobsAuthorizedByThisPeer": true
+  },
+  "notClaimed": {
+    "pythonParse": false,
+    "hostExecution": false,
+    "GNUActualSuccess": false,
+    "journal68": false,
+    "native56": false,
+    "fullNative": false
+  }
+}
