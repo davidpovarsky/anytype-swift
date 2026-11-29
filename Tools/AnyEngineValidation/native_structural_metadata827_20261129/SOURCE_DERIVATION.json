@@ -1,0 +1,796 @@
+{
+  "controller": {
+    "after": {
+      "bytes": 46307,
+      "gitBlob": "8a137825159ecc81173f0742e4cc8dbadf62b191",
+      "sha256": "e17e3ae5f88308ff0ab06b1d781c9f4b03cfe86b966530481cc7e74bb02ef1c8"
+    },
+    "before": {
+      "bytes": 42537,
+      "gitBlob": "350557160d17757a18a468146173c3556ee7ea47",
+      "sha256": "9cee9275495f0128365e42d5970b1d2d5173029c96fe4f7c9c168af0ea5ded3b"
+    },
+    "editCount": 42,
+    "edits": [
+      {
+        "after": "PACKET_SOURCE=Path(\"/var/lib/pinkha-w1-structural-sdk827-20261129-metadata-preparation1/source-packet.json\")",
+        "before": "PACKET_SOURCE=Path(\"/var/lib/pinkha-w1-structural-replay787-20261129-metadata-preparation1/source-packet.json\")",
+        "count": 1,
+        "label": "new packet namespace"
+      },
+      {
+        "after": "PACKET_BYTES=1199797",
+        "before": "PACKET_BYTES=1035015",
+        "count": 1,
+        "label": "exact current packet length"
+      },
+      {
+        "after": "PACKET_SHA=\"96df5d46af15f9d9147f5a6e4d80def942ac8a841a72e127c5005a17f09d7e1d\"",
+        "before": "PACKET_SHA=\"f613d75b1da9c6131392c7b6654b0f9ede2cb196c55ec776f738cfb037a9ca9d\"",
+        "count": 1,
+        "label": "exact current packet digest"
+      },
+      {
+        "after": "ROOT=Path(\"/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1\")",
+        "before": "ROOT=Path(\"/var/lib/pinkha-w1-structural-replay787-20261129-metadata1\")",
+        "count": 1,
+        "label": "fresh ROOT-only output"
+      },
+      {
+        "after": "\"schema\":\"pinkha-sdk827-offline-metadata-refresh-observation-v1\"",
+        "before": "\"schema\":\"pinkha-sdk787-offline-metadata-refresh-observation-v1\"",
+        "count": 1,
+        "label": "current observation schema"
+      },
+      {
+        "after": "NAMESPACE_LIMIT=67108864\nSOURCE_LIMIT=16777216\n",
+        "before": "NAMESPACE_LIMIT=67108864\n",
+        "count": 1,
+        "label": "source subtree ceiling inside unchanged namespace"
+      },
+      {
+        "after": "def census(final=False):\n check_time();need(root_identity==namespace_identity(ROOT.lstat()),\"owned namespace identity changed\")\n count=1;allocated=0;source_allocated=0;source_files=0;source_logical=0;began=time.monotonic();stack=[(ROOT,0)]\n while stack:\n  check_time();need(time.monotonic()-began<3,\"bounded output census\")\n  directory,depth=stack.pop()\n  need(depth<=12,\"output depth cap\")\n  try:s=directory.lstat()\n  except FileNotFoundError:\n   if directory==ROOT:raise\n   continue\n  need(stat.S_ISDIR(s.st_mode) and s.st_dev==root_identity[0],\"physical output directory\")\n  allocated+=s.st_blocks*512\n  if directory.is_relative_to(ROOT/\"candidate\"):source_allocated+=s.st_blocks*512\n  try:entries=os.scandir(directory)\n  except FileNotFoundError:\n   if directory==ROOT:raise\n   continue\n  with entries:\n   for entry in entries:\n    check_time();need(time.monotonic()-began<3,\"bounded output census enumeration\")\n    count+=1;need(count<=4096,\"output entry cap\")\n    p=Path(entry.path)\n    try:s=entry.stat(follow_symlinks=False)\n    except FileNotFoundError:continue\n    if stat.S_ISDIR(s.st_mode):\n     need(depth+1<=12 and s.st_dev==root_identity[0],\"output directory bound\")\n     stack.append((p,depth+1))\n    else:\n     need(stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_dev==root_identity[0],\"nonregular or linked output\")\n     allocated+=s.st_blocks*512\n     if p.is_relative_to(ROOT/\"candidate\"):\n      source_allocated+=s.st_blocks*512;source_files+=1;source_logical+=s.st_size\n      need(source_files<=827 and source_logical<=7738111 and source_allocated<=SOURCE_LIMIT,\"fixed SDK827 source payload and allocation cap\")\n     if p.name==\"original.log\":need(s.st_size<=LOG_LIMIT,\"Go metadata log cap\")\n    need(allocated<=(NAMESPACE_LIMIT if final else NAMESPACE_LIMIT-FINAL_RESERVE),\"metadata allocation/receipt reserve\")\n  need(allocated<=(NAMESPACE_LIMIT if final else NAMESPACE_LIMIT-FINAL_RESERVE),\"metadata namespace allocation cap\")\n  need(source_allocated<=SOURCE_LIMIT,\"SDK827 source subtree allocation cap\")\n result[\"statistics\"][\"maximumAllocatedBytes\"]=max(result[\"statistics\"].get(\"maximumAllocatedBytes\",0),allocated)\n result[\"statistics\"][\"maximumEntries\"]=max(result[\"statistics\"].get(\"maximumEntries\",0),count)\n result[\"statistics\"][\"maximumSourceAllocatedBytes\"]=max(result[\"statistics\"].get(\"maximumSourceAllocatedBytes\",0),source_allocated)\n return {\"allocatedBytes\":allocated,\"entries\":count,\"sourceAllocatedBytes\":source_allocated,\"sourceFiles\":source_files,\"sourceLogicalBytes\":source_logical,\"includesFinalReceipts\":final}\n",
+        "before": "def census(final=False):\n check_time();need(root_identity==namespace_identity(ROOT.lstat()),\"owned namespace identity changed\")\n count=1;allocated=0;began=time.monotonic();stack=[(ROOT,0)]\n while stack:\n  check_time();need(time.monotonic()-began<3,\"bounded output census\")\n  directory,depth=stack.pop()\n  need(depth<=12,\"output depth cap\")\n  try:s=directory.lstat()\n  except FileNotFoundError:\n   if directory==ROOT:raise\n   continue\n  need(stat.S_ISDIR(s.st_mode) and s.st_dev==root_identity[0],\"physical output directory\")\n  allocated+=s.st_blocks*512\n  try:entries=os.scandir(directory)\n  except FileNotFoundError:\n   if directory==ROOT:raise\n   continue\n  with entries:\n   for entry in entries:\n    check_time();need(time.monotonic()-began<3,\"bounded output census enumeration\")\n    count+=1;need(count<=4096,\"output entry cap\")\n    p=Path(entry.path)\n    try:s=entry.stat(follow_symlinks=False)\n    except FileNotFoundError:continue\n    if stat.S_ISDIR(s.st_mode):\n     need(depth+1<=12 and s.st_dev==root_identity[0],\"output directory bound\")\n     stack.append((p,depth+1))\n    else:\n     need(stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_dev==root_identity[0],\"nonregular or linked output\")\n     allocated+=s.st_blocks*512\n     if p.name==\"original.log\":need(s.st_size<=LOG_LIMIT,\"Go metadata log cap\")\n    need(allocated<=(NAMESPACE_LIMIT if final else NAMESPACE_LIMIT-FINAL_RESERVE),\"metadata allocation/receipt reserve\")\n  need(allocated<=(NAMESPACE_LIMIT if final else NAMESPACE_LIMIT-FINAL_RESERVE),\"metadata namespace allocation cap\")\n result[\"statistics\"][\"maximumAllocatedBytes\"]=max(result[\"statistics\"].get(\"maximumAllocatedBytes\",0),allocated)\n result[\"statistics\"][\"maximumEntries\"]=max(result[\"statistics\"].get(\"maximumEntries\",0),count)\n return {\"allocatedBytes\":allocated,\"entries\":count,\"includesFinalReceipts\":final}\n",
+        "count": 1,
+        "label": "existing bounded census additionally charges only the fixed SDK source subtree"
+      },
+      {
+        "after": "\"pinkha-structural-sdk827-metadata-readonly-module-view-v1\"",
+        "before": "\"pinkha-structural-replay787-metadata-readonly-module-view-v1\"",
+        "count": 1,
+        "label": "current wrapper receipt schema"
+      },
+      {
+        "after": "{\"tests\",\"dependency\"}",
+        "before": "{\"tests\",\"api\"}",
+        "count": 2,
+        "label": "two exact phase receipts"
+      },
+      {
+        "after": "need(len(previous)==596 and 0<len(current)<=16,\"fixed retained596 and bounded fresh current package counts\")",
+        "before": "need(len(previous)==594 and 0<len(current)<=64,\"fixed retained and bounded fresh package counts\")",
+        "count": 1,
+        "label": "retained596 plus fresh current row bound"
+      },
+      {
+        "after": "need(set(targets).issubset(fresh),\"all three current reachable SDK packages refreshed\")",
+        "before": "need(set(targets).issubset(fresh),\"all six changed reachable SDK packages refreshed\")",
+        "count": 1,
+        "label": "fresh exact changed package claim"
+      },
+      {
+        "after": " changed={str(Path(path).parent) for path in packet[\"sourceComposition\"][\"changedSince787\"] if path.endswith(\".go\")}\n old_sdk_roots=[root.rstrip(\"/\")+\"/\" for root in packet[\"retainedMetadata\"][\"oldRoots\"]]",
+        "before": " changed={str(Path(path).parent) for path in packet[\"sourceComposition\"][\"changedSince767\"] if path.endswith(\".go\")}\n old_sdk=packet[\"retainedMetadata\"][\"oldRoot\"]+\"/candidate/\"",
+        "count": 1,
+        "label": "changed package set and retained roots"
+      },
+      {
+        "after": "   if isinstance(directory,str):\n    for old_sdk in old_sdk_roots:\n     if directory.startswith(old_sdk):\n      relative=directory[len(old_sdk):]\n      need(relative not in changed,\"changed SDK dependency was not refreshed: \"+relative)",
+        "before": "   if isinstance(directory,str) and directory.startswith(old_sdk):\n    relative=directory[len(old_sdk):]\n    need(relative not in changed,\"changed SDK dependency was not refreshed: \"+relative)",
+        "count": 1,
+        "label": "both historical source roots require fresh changed packages"
+      },
+      {
+        "after": "\"schema\":\"pinkha-sdk827-reused-dependency-descriptions-v1\",\"freshPackageRecords\":len(fresh),\"retainedPackageRecords\":596",
+        "before": "\"schema\":\"pinkha-sdk787-reused-dependency-descriptions-v1\",\"freshPackageRecords\":len(fresh),\"retainedPackageRecords\":594",
+        "count": 1,
+        "label": "new description schema and prior count"
+      },
+      {
+        "after": "\"retainedRawLogs\":packet[\"retainedMetadata\"][\"logs\"]",
+        "before": "\"retainedRawLog\":packet[\"retainedMetadata\"][\"physicalLog\"]",
+        "count": 1,
+        "label": "retain all exact raw description inputs"
+      },
+      {
+        "after": " need(packet[\"schema\"]==\"pinkha-sdk827-offline-current-metadata-inputs-v1\" and len(packet[\"files\"])==42 and len(packet[\"originals\"])==790,\"closed SDK827 metadata packet\")\n expected_retained=json.loads(\"[{\\\"label\\\":\\\"retained594\\\",\\\"maximumRecords\\\":594,\\\"expectedRecords\\\":594,\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/commands/go-list/original.log\\\",\\\"gitBlob\\\":\\\"709decad6e0f1bdaf0d395cd1a7dd8b61f152deb\\\",\\\"bytes\\\":2241722,\\\"sha256\\\":\\\"b86bde38f5c70b652f85db633976455c0e9b520276f0973fa91321df971109ba\\\"},{\\\"label\\\":\\\"sdk787Tests12\\\",\\\"maximumRecords\\\":12,\\\"expectedRecords\\\":12,\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/commands/go-list-tests/original.log\\\",\\\"gitBlob\\\":\\\"fd35c2d36617304869930201c77339f9ef16ae52\\\",\\\"bytes\\\":164366,\\\"sha256\\\":\\\"65a6c9e416fd950e7765dbcd2b7d42fd875f4dfcf7d12bcf4c3a1cbaa7c36127\\\"},{\\\"label\\\":\\\"sdk787API2\\\",\\\"maximumRecords\\\":2,\\\"expectedRecords\\\":2,\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/commands/go-list-api/original.log\\\",\\\"gitBlob\\\":\\\"bbcedacb04114d65eabcdaf1279b9793817300df\\\",\\\"bytes\\\":23894,\\\"sha256\\\":\\\"a4ef8977075ad78a482f6aad349a5ac1f83984b8e41cc9ce9215018e99601f2d\\\"}]\")\n need(packet[\"retainedMetadata\"][\"logs\"]==expected_retained and packet[\"retainedMetadata\"][\"packageCount\"]==596,\"three exact previously qualified metadata logs\")\n retained_union={};retained_observations=[]\n for retained_pin in expected_retained:\n  check_time()\n  observation,retained_raw=file_read(retained_pin[\"path\"],retained_pin[\"bytes\"],retained_pin[\"sha256\"],True)\n  external.append(observation);retained_observations.append(observation)\n  rows=parse_metadata(retained_raw,retained_pin[\"label\"],retained_pin[\"maximumRecords\"])\n  need(len(rows)==retained_pin[\"expectedRecords\"],\"exact retained metadata record count\")\n  names=[row.get(\"ImportPath\") for row in rows]\n  need(all(isinstance(name,str) and name for name in names) and len(set(names))==len(names),\"unique identities within each original metadata log\")\n  for row in rows:retained_union[row[\"ImportPath\"]]=row\n need(len(retained_union)==596,\"exact594 plus12 plus2 description replacement union\")\n previous_packages=list(retained_union.values())\n result[\"retainedMetadataInputs\"]=retained_observations\n",
+        "before": " need(packet[\"schema\"]==\"pinkha-sdk787-offline-metadata-refresh-inputs-v1\" and len(packet[\"files\"])==41 and len(packet[\"originals\"])==753,\"closed SDK787 metadata packet\")\n retained_pin=packet[\"retainedMetadata\"][\"physicalLog\"]\n need(retained_pin=={\"path\":\"/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/commands/go-list/original.log\",\"bytes\":2241722,\"sha256\":\"b86bde38f5c70b652f85db633976455c0e9b520276f0973fa91321df971109ba\",\"gitBlob\":\"709decad6e0f1bdaf0d395cd1a7dd8b61f152deb\"},\"one fixed original metadata log\")\n retained_observation,retained_raw=file_read(retained_pin[\"path\"],retained_pin[\"bytes\"],retained_pin[\"sha256\"],True)\n external.append(retained_observation)\n previous_packages=parse_metadata(retained_raw,\"retained594\",594)\n need(len(previous_packages)==594,\"exact original594 package records\")\n result[\"retainedMetadataInput\"]=retained_observation\n",
+        "count": 1,
+        "label": "reuse all three exact actual metadata logs and closed596 union"
+      },
+      {
+        "after": "need(len(sdk_rows)==787 and sum(r[\"bytes\"] for r in sdk_rows)==7223830,\"complete787 previously staged SDK slice\")",
+        "before": "need(len(sdk_rows)==750 and sum(r[\"bytes\"] for r in sdk_rows)==6824536,\"complete750 original SDK slice\")",
+        "count": 1,
+        "label": "full original787 source graph count"
+      },
+      {
+        "after": "need(len({r[\"relativePath\"] for r in sdk_rows})==787,\"unique original SDK paths\")",
+        "before": "need(len({r[\"relativePath\"] for r in sdk_rows})==750,\"unique original SDK paths\")",
+        "count": 1,
+        "label": "unique original787 paths"
+      },
+      {
+        "after": "need(sdk_root.is_absolute() and sdk_root.resolve(strict=True)==sdk_root and namespace_identity(sdk_root.lstat())==packet[\"sourceOwner\"]==[2049,2894345,16832,0,0],\"physical original SDK787 root and actual owner\")",
+        "before": "need(sdk_root.is_absolute() and sdk_root.resolve(strict=True)==sdk_root,\"physical original SDK root\")",
+        "count": 1,
+        "label": "same original root observed ownership"
+      },
+      {
+        "after": "  need(r[\"mode\"]==0o600 and r[\"sourceMode\"] in (0o600,0o644),\"uniform private staged mode separately from logical source provenance\")",
+        "before": "  need(not r[\"relativePath\"].startswith(\"internal/structural/\"),\"structural addition absent original map\")",
+        "count": 1,
+        "label": "physical source mode remains distinct from source provenance"
+      },
+      {
+        "after": "\"exact SDK827 metadata source contract\"",
+        "before": "\"exact SDK787 metadata source contract\"",
+        "count": 1,
+        "label": "current contract label"
+      },
+      {
+        "after": "need(composition[\"schema\"]==\"pinkha-sdk787-to827-direct-exact-composition-v1\" and composition[\"originalFiles\"]==787 and composition[\"copiedOriginalFiles\"]==785 and composition[\"suppliedFiles\"]==42 and composition[\"stagedFiles\"]==827 and composition[\"stagedBytes\"]==7738111 and composition[\"stageMode\"]==0o600 and composition[\"sourceAllocationLimit\"]==SOURCE_LIMIT and composition[\"sourceDirectoryCount\"]==57,\"fixed SDK827 composition\")",
+        "before": "need(composition[\"schema\"]==\"pinkha-sdk750-to787-direct-exact-composition-v1\" and composition[\"originalFiles\"]==750 and composition[\"copiedOriginalFiles\"]==746 and composition[\"suppliedFiles\"]==41 and composition[\"stagedFiles\"]==787 and composition[\"stagedBytes\"]==7223830 and composition[\"stageMode\"]==0o600,\"fixed SDK787 composition\")",
+        "count": 1,
+        "label": "exact785 copy42 supplied827 source composition"
+      },
+      {
+        "after": "need(len(composition[\"actions\"])==42 and len(composition[\"changedSince787\"])==42 and composition[\"changedSince787\"]==[row[\"path\"] for row in composition[\"actions\"]],\"finite exact current source action set\")",
+        "before": "need(len(composition[\"actions\"])==41 and len(composition[\"changedSince767\"])==22,\"finite source action sets\")",
+        "count": 1,
+        "label": "exact42 source actions"
+      },
+      {
+        "after": "\"modes\":{row[\"relativePath\"]:row[\"sourceMode\"] for row in sdk_rows}",
+        "before": "\"modes\":{row[\"relativePath\"]:row[\"mode\"] for row in sdk_rows}",
+        "count": 1,
+        "label": "source map provenance modes"
+      },
+      {
+        "after": " original_map_raw=(json.dumps(final_source_map,sort_keys=True,indent=2)+\"\\n\").encode(\"utf-8\")\n need(len(original_map_raw)==composition[\"prior787Map\"][\"bytes\"] and hashlib.sha256(original_map_raw).hexdigest()==composition[\"prior787Map\"][\"sha256\"],\"whole original787 source provenance map before actions\")\n replaced_original_paths=set();supplied_paths=set()",
+        "before": " replaced_original_paths=set();supplied_paths=set()",
+        "count": 1,
+        "label": "exact787 baseline map before any current action"
+      },
+      {
+        "after": "need(len(replaced_original_paths)==2 and len(supplied_paths)==42 and set(payload_by_path)=={\"candidate/\"+path for path in supplied_paths},\"closed replacements and supplied path set\")",
+        "before": "need(len(replaced_original_paths)==4 and len(supplied_paths)==41 and set(payload_by_path)=={\"candidate/\"+path for path in supplied_paths},\"closed replacements and supplied path set\")",
+        "count": 1,
+        "label": "exact2 replaced and42 supplied paths"
+      },
+      {
+        "after": "need(len(final_source_map[\"files\"])==827 and sum(row[\"bytes\"] for row in final_source_map[\"files\"].values())==7738111 and len(final_source_map_raw)==composition[\"finalMap\"][\"bytes\"] and hashlib.sha256(final_source_map_raw).hexdigest()==composition[\"finalMap\"][\"sha256\"],\"whole final SDK827 source map\")",
+        "before": "need(len(final_source_map[\"files\"])==787 and sum(row[\"bytes\"] for row in final_source_map[\"files\"].values())==7223830 and len(final_source_map_raw)==composition[\"finalMap\"][\"bytes\"] and hashlib.sha256(final_source_map_raw).hexdigest()==composition[\"finalMap\"][\"sha256\"],\"whole final SDK787 source map\")",
+        "count": 1,
+        "label": "whole final827 source graph"
+      },
+      {
+        "after": "need(json.loads(contract_raw)[\"selection\"]==packet[\"selection\"] and packet[\"selection\"][\"parentCount\"]==14 and packet[\"selection\"][\"childCount\"]==60 and packet[\"selection\"][\"oldTestsSelected\"]==0,\"current future causal6 and journal68 selection only, no test execution\")",
+        "before": "need(json.loads(contract_raw)[\"selection\"]==packet[\"selection\"] and packet[\"selection\"][\"parentCount\"]==14 and packet[\"selection\"][\"childCount\"]==8 and packet[\"selection\"][\"oldTestsSelected\"]==0,\"unchanged future first-component selection, no test execution\")",
+        "count": 1,
+        "label": "future6 plus68 names only no behavior execution"
+      },
+      {
+        "after": " need(packet[\"queryPlan\"]==json.loads(\"[{\\\"name\\\":\\\"tests\\\",\\\"targets\\\":[\\\"internal/structural\\\",\\\"internal/migrationintent\\\"],\\\"test\\\":true,\\\"argv\\\":[\\\"list\\\",\\\"-test\\\",\\\"-json\\\",\\\"./internal/structural\\\",\\\"./internal/migrationintent\\\"]},{\\\"name\\\":\\\"dependency\\\",\\\"targets\\\":[\\\"internal/crdt\\\"],\\\"test\\\":false,\\\"argv\\\":[\\\"list\\\",\\\"-json\\\",\\\"./internal/crdt\\\"]}]\"),\"exact two current-only no-deps metadata queries\")\n need([row[\"relative\"] for row in packet[\"targetPackages\"]]==[\"internal/structural\",\"internal/migrationintent\",\"internal/crdt\"],\"three exact current component packages\")\n",
+        "before": " need(packet[\"queryPlan\"]==[\n  {\"name\":\"tests\",\"targets\":[\"internal/crdt\",\"internal/structural\",\"internal/object\",\"internal/migrationintent\"],\"test\":True,\"argv\":[\"list\",\"-test\",\"-json\",\"./internal/crdt\",\"./internal/structural\",\"./internal/object\",\"./internal/migrationintent\"]},\n  {\"name\":\"api\",\"targets\":[\"handler\",\"space\"],\"test\":False,\"argv\":[\"list\",\"-json\",\"./handler\",\"./space\"]}],\"exact two no-deps metadata queries\")\n need([row[\"relative\"] for row in packet[\"targetPackages\"]]==[\"internal/crdt\",\"internal/structural\",\"internal/object\",\"internal/migrationintent\",\"handler\",\"space\"],\"six fixed real source package targets\")\n",
+        "count": 1,
+        "label": "only two test roots and their changed production dependency"
+      },
+      {
+        "after": "\"files\":827,\"bytesOfSources\":7738111",
+        "before": "\"files\":787,\"bytesOfSources\":7223830",
+        "count": 1,
+        "label": "current full graph evidence counts"
+      },
+      {
+        "after": "result[\"selectedParentCount\"]=14;result[\"selectedChildCount\"]=60",
+        "before": "result[\"selectedParentCount\"]=14;result[\"selectedChildCount\"]=8",
+        "count": 1,
+        "label": "current future child count"
+      },
+      {
+        "after": " need(ROOT.parent.is_dir() and ROOT.parent.resolve()==ROOT.parent and not ROOT.parent.is_symlink(),\"existing physical evidence parent\")\n source_fs=os.statvfs(ROOT.parent);source_block=max(source_fs.f_bsize,source_fs.f_frsize,4096)\n need(source_block<=65536,\"bounded source allocation granularity\")\n source_reserve=sum(((row[\"bytes\"]+source_block-1)//source_block+1)*source_block for row in final_source_map[\"files\"].values())+57*4*source_block\n need(source_reserve<=SOURCE_LIMIT,\"fixed827 source allocation reservation within16MiB\")\n result[\"sourceAllocationReservation\"]={\"limit\":SOURCE_LIMIT,\"reservation\":source_reserve,\"block\":source_block,\"logicalBytes\":7738111,\"files\":827,\"directories\":57,\"exclusiveFixedSizeWrites\":True}\n",
+        "before": " need(ROOT.parent.is_dir() and ROOT.parent.resolve()==ROOT.parent and not ROOT.parent.is_symlink(),\"existing physical evidence parent\")",
+        "count": 1,
+        "label": "bounded conservative source allocation reservation before namespace creation"
+      },
+      {
+        "after": " for relative in final_source_map[\"files\"]:\n  parent=Path(\"candidate\")/Path(relative).parent\n  while parent!=Path(\"candidate\"):\n   source_directories.add(str(parent));parent=parent.parent\n need(len(source_directories)==56 and len(source_directories)<=512,\"exact56 SDK subdirectories plus candidate root\")",
+        "before": " for row in sdk_rows:\n  parent=Path(\"candidate\")/Path(row[\"relativePath\"]).parent\n  while parent!=Path(\"candidate\"):\n   source_directories.add(str(parent));parent=parent.parent\n need(len(source_directories)<=512,\"bounded exact SDK source directory set\")",
+        "count": 1,
+        "label": "source directories derive from complete current map"
+      },
+      {
+        "after": "need(len(staged)==785 and sum(row[\"bytes\"] for row,before in staged)==7152676,\"exact unchanged SDK787 copy set\")",
+        "before": "need(len(staged)==746 and sum(row[\"bytes\"] for row,before in staged)==6739949,\"exact unchanged original copy set\")",
+        "count": 1,
+        "label": "exact785 copied source files"
+      },
+      {
+        "after": "result[\"originalSDKFilesCopied\"]=785\n result[\"originalSDKBytesCopied\"]=7152676",
+        "before": "result[\"originalSDKFilesCopied\"]=746\n result[\"originalSDKBytesCopied\"]=6739949",
+        "count": 1,
+        "label": "copied source evidence"
+      },
+      {
+        "after": "need(len(staged)==827 and {row[\"path\"] for row,before in staged}=={\"candidate/\"+path for path in final_source_map[\"files\"]} and sum(row[\"bytes\"] for row,before in staged)==7738111,\"complete staged source graph\")\n result[\"sourceStageBudget\"]=census()\n need(result[\"sourceStageBudget\"][\"sourceFiles\"]==827 and result[\"sourceStageBudget\"][\"sourceLogicalBytes\"]==7738111 and result[\"sourceStageBudget\"][\"sourceAllocatedBytes\"]<=SOURCE_LIMIT,\"exact complete source payload and allocated bound before any Go\")",
+        "before": "need(len(staged)==787 and {row[\"path\"] for row,before in staged}=={\"candidate/\"+path for path in final_source_map[\"files\"]} and sum(row[\"bytes\"] for row,before in staged)==7223830,\"complete staged source graph\")",
+        "count": 1,
+        "label": "complete827 staged graph and bounded source census"
+      },
+      {
+        "after": "\"schema\":\"pinkha-sdk827-metadata-exact-source-audit-v1\"",
+        "before": "\"schema\":\"pinkha-sdk787-metadata-exact-source-audit-v1\"",
+        "count": 1,
+        "label": "current exact source audit schema"
+      },
+      {
+        "after": "\"currentSDK827Map\":packet[\"sourceMap\"],\"priorSDK787Map\":composition[\"prior787Map\"],\"finalSDK827Map\":composition[\"finalMap\"]",
+        "before": "\"nativeSourceMap\":packet[\"sourceMap\"],\"priorSDK767Map\":composition[\"prior767Map\"],\"finalSDK787Map\":composition[\"finalMap\"]",
+        "count": 1,
+        "label": "source audit current and predecessor maps"
+      },
+      {
+        "after": "rows=parse_metadata(raw,query[\"name\"],16)\n  need(len(packages)+len(rows)<=16,\"combined fresh metadata object bound\")",
+        "before": "rows=parse_metadata(raw,query[\"name\"],64)\n  need(len(packages)+len(rows)<=64,\"combined fresh metadata object bound\")",
+        "count": 1,
+        "label": "fresh metadata smaller object bound"
+      },
+      {
+        "after": "result[\"originalInputAuditQualified\"]=len(originals)==790",
+        "before": "result[\"originalInputAuditQualified\"]=len(originals)==753",
+        "count": 1,
+        "label": "original790 afteraudit"
+      },
+      {
+        "after": "result[\"externalInputAuditQualified\"]=len(external)==4",
+        "before": "result[\"externalInputAuditQualified\"]=len(external)==2",
+        "count": 1,
+        "label": "packet plus three raw logs final audit"
+      },
+      {
+        "after": "result[\"stagedInputAuditQualified\"]=len(staged)==827",
+        "before": "result[\"stagedInputAuditQualified\"]=len(staged)==787",
+        "count": 1,
+        "label": "staged827 final audit"
+      }
+    ],
+    "inverseGit": "350557160d17757a18a468146173c3556ee7ea47",
+    "occurrences": 43,
+    "wholeForwardExact": true,
+    "wholeInverseExact": true
+  },
+  "limitations": [
+    "No execution or freshness claim. Root must verify source installation, namespace absence and every original physical/resource gate before invocation.",
+    "The new source namespace contains onlySDK827. OuterANY897, W3SDK894 and all active maps are outside this action.",
+    "This supplies source/mapping and metadata admission only. Separate real typecheck/compiler/test input closure is still required.",
+    "Whole original or formatted Go bodies are deliberately not rewritten: source winners match the current827 manifest exactly."
+  ],
+  "newNarrowGates": {
+    "newNoDepsMetadataQueries": [
+      {
+        "argv": [
+          "list",
+          "-test",
+          "-json",
+          "./internal/structural",
+          "./internal/migrationintent"
+        ],
+        "name": "tests",
+        "targets": [
+          "internal/structural",
+          "internal/migrationintent"
+        ],
+        "test": true
+      },
+      {
+        "argv": [
+          "list",
+          "-json",
+          "./internal/crdt"
+        ],
+        "name": "dependency",
+        "targets": [
+          "internal/crdt"
+        ],
+        "test": false
+      }
+    ],
+    "noNewImportIdentityInferred": true,
+    "sourceAllocationAddedToExistingIncrementalCensus": true,
+    "sourceAllocationCeiling": 16777216,
+    "sourceFiles": 827,
+    "sourceLogicalCap": 7738111,
+    "sourceReserveBeforeNamespaceCreation": true
+  },
+  "packet": {
+    "after": {
+      "bytes": 1199797,
+      "gitBlob": "af102096624f860372cf71702a5e7fcf1c2a6c5d",
+      "sha256": "96df5d46af15f9d9147f5a6e4d80def942ac8a841a72e127c5005a17f09d7e1d"
+    },
+    "before": {
+      "bytes": 1035015,
+      "gitBlob": "d5a6ef0c74b2c2c7a1a5cafb4013164d992cb17e",
+      "sha256": "f613d75b1da9c6131392c7b6654b0f9ede2cb196c55ec776f738cfb037a9ca9d"
+    },
+    "copiedSDKFiles": 785,
+    "currentMap": {
+      "bytes": 164235,
+      "gitBlob": "99c640567edea4134e0bea3eae2460353eb1e9b1",
+      "sha256": "beaab7a0f5f97d1dbcb3e0cbb526663ffc652c4df22fb0a8ac18c12773963425"
+    },
+    "declaredOriginals": 790,
+    "full42ActionForwardInverseExact": true,
+    "originalSDKFiles": 787,
+    "originalToolsExact": true,
+    "ownerHelperBytesBase64Exact": true,
+    "physicalStagedMode": 384,
+    "priorMap": {
+      "bytes": 155086,
+      "gitBlob": "ab9be5fffac239e0a007a068a7c737e3f72ae445",
+      "sha256": "9706fa448795c313dd290c20376e43c9964006d5dee7b09123dd5f3e19f28126"
+    },
+    "schemaAndFieldsCurrent": true,
+    "sourceBodyJoins": [
+      {
+        "bodyExact": true,
+        "bytes": 8457,
+        "gitBlob": "6ddaab62dd75674ea91a149c4d24382d4ff7025c",
+        "operation": "add",
+        "path": "internal/crdt/structural_editor_projection.go",
+        "sha256": "aa8d2037b2a2131978416440e950f38dafd50c806c8a81f98b47a3c3cb49bd37"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 7339,
+        "gitBlob": "d3ba96a020d682f93c8910a8b42164db57dc6a0e",
+        "operation": "add",
+        "path": "internal/crdt/structural_editor_projection_replay.go",
+        "sha256": "5f8a68d292ab19ea930a7e5820ac235eebb465dc82e37e04d08f82cf61f57bf0"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 12929,
+        "gitBlob": "b17e10a8e9658526246ebc5157af65c89c512e3c",
+        "operation": "add",
+        "path": "internal/crdt/structural_editor_projection_replay_test.go",
+        "sha256": "e9f174ad040ad7ca79254eec7764cc2c56357347e847b2c417087ed658a8eeff"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 12383,
+        "gitBlob": "7d66abc23eb44fb272287bce9222b47a916ac2b9",
+        "operation": "add",
+        "path": "internal/migrationintent/structural_editor_group.go",
+        "sha256": "82bb2a1ef60e2f6789838ee8ca180528728072180c8a039b25fa5ba453b2c2e6"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 26936,
+        "gitBlob": "5829c3c7c37cf7fed71473ca519c15092b0427a7",
+        "operation": "add",
+        "path": "internal/migrationintent/structural_editor_group_test.go",
+        "sha256": "07ecb20d8c95974bb32b4091377a32ab12a7cc76266c5507350ff1acc5e6fb15"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 54201,
+        "gitBlob": "c31aae637201dff01acd89eb13dac7498261ae9f",
+        "operation": "replace",
+        "path": "internal/object/object.go",
+        "sha256": "76c0e8c3d5b9141a494a3124e00a79896adf2fbaf3394d9d6f6b863b3ac1b98b"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 5333,
+        "gitBlob": "56579c857bdda18db945a8046151ffc83e949aaa",
+        "operation": "add",
+        "path": "internal/object/structural_editor_checked.go",
+        "sha256": "b55905113e0464fbb9aafd60809a07c6f2f135df4bbf1a85307abc2caf1892a3"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 16272,
+        "gitBlob": "8ee0b31e6b03c731fcd1ebaa1e7ebfbb8e191f5e",
+        "operation": "add",
+        "path": "internal/object/structural_editor_checked_test.go",
+        "sha256": "d7e155dfd9dc9a029b3987bfeac6bb4c0caefdb9015c7dde5c82e5619fd02e42"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 13734,
+        "gitBlob": "69b03145f15b2b62f16d401ba95b4863eec7c0f2",
+        "operation": "add",
+        "path": "internal/object/structural_editor_epoch.go",
+        "sha256": "b00d5cdd30d50625c388e4adc6bc6ab78f6bfec200913a26d9cb0d31a9a07ea5"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 15007,
+        "gitBlob": "18e473048cd5dc1504bb5b937badc38b5ea2f9e0",
+        "operation": "add",
+        "path": "internal/object/structural_editor_epoch_prepared.go",
+        "sha256": "f33dc57c9d7ad19ac284c1daeeae123eeba5918312296ae4df564aff242eecbd"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 17107,
+        "gitBlob": "f8240455a5baaef40895360e87474a189e31bdbe",
+        "operation": "add",
+        "path": "internal/object/structural_editor_epoch_test.go",
+        "sha256": "3caff04ed6f883edf13ecfb59a3a5b19c4c8e9e839c3dc9b2c27b4484d0c66ff"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 30707,
+        "gitBlob": "6b74061ff9c6c001a7601d5ef6eea333f7ac68d5",
+        "operation": "add",
+        "path": "internal/object/structural_editor_group_prepared.go",
+        "sha256": "59aebe5ecccaac4d237f92907a3479d0488f5c35b32e7d5aee4bd7d812841195"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 28252,
+        "gitBlob": "4e26fe1790991c31d461b85c46c60676ecff0943",
+        "operation": "add",
+        "path": "internal/object/structural_editor_group_prepared_test.go",
+        "sha256": "834d02c98d1ce6d21d475769c8c6aeb14f2925da05ac1af4708a020c58cbb512"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 17497,
+        "gitBlob": "de0446c99d5f10ff83472f978c14a2d13946ea9f",
+        "operation": "add",
+        "path": "internal/object/structural_editor_group_replay_test.go",
+        "sha256": "9da3a5e9f49d552cc073aa6b43fa8725d78a47ce240c0281d4d32e98dcc0a9e8"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 5900,
+        "gitBlob": "9d0d842b1349151aa9c1b94201c6e7bf449d8d7d",
+        "operation": "add",
+        "path": "internal/object/structural_editor_group_source.go",
+        "sha256": "2eea39ff72660a79f27e0fac59f1c47d5b287ff972330a64a80ae84db360f38c"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 11717,
+        "gitBlob": "7e80f944da66108990ad4b5c324337eec038e9f5",
+        "operation": "add",
+        "path": "internal/object/structural_editor_group_source_test.go",
+        "sha256": "e57b3c67db7e14e6b07e66fd7cfe9b90ac2e19fbfab6e500c07ff1b694723eaa"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 9688,
+        "gitBlob": "5bf9aff9a8e63ccb17d17650d5fcdd206a249c03",
+        "operation": "add",
+        "path": "internal/object/structural_editor_inline.go",
+        "sha256": "bac10dc670194aa2758f7dba04aafa9e5b94f30f679f471433235ba82590afd4"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 4318,
+        "gitBlob": "12bace18f203cefd62d767160bea54eea1691dcf",
+        "operation": "add",
+        "path": "internal/object/structural_editor_inverse.go",
+        "sha256": "8537ec91e885813432d09b28871c91a8b2cb9bcf4674a6cb64834138c1ab2689"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 6939,
+        "gitBlob": "b32ab188b5e9a3056a77a01cd567bef747d60e90",
+        "operation": "add",
+        "path": "internal/object/structural_editor_inverse_test.go",
+        "sha256": "334d5ca1c9f971034904b83c80d27355ba0850d7be1300bfdafbf61cdfc23260"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 4883,
+        "gitBlob": "6f6763f19f7cf822aaa91820d1d30cf89c8a5346",
+        "operation": "add",
+        "path": "internal/object/structural_editor_lifecycle.go",
+        "sha256": "0fc765460b98e2fb91547c77c91088e7e6a333d315aa0ab4eec3747d636d0340"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 23560,
+        "gitBlob": "80491b17b61a2f06c68cdea2281b0d808f2abe70",
+        "operation": "add",
+        "path": "internal/object/structural_editor_lifecycle_test.go",
+        "sha256": "7e59490fa28a5ca8d4b009c6bb0f212ba756f78ea14d39b72542da3799e3ad31"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 12458,
+        "gitBlob": "080f03ca6950732dc9c0de08459fccace847257e",
+        "operation": "add",
+        "path": "internal/object/structural_editor_materialize.go",
+        "sha256": "deb2c8cbaf549fb541e4e8399305b11ad3bfd7f9dbab7ae58fccc6c7bf10123c"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 12454,
+        "gitBlob": "b61973408721913fa4ec7a01ef4643baca3327d0",
+        "operation": "add",
+        "path": "internal/object/structural_editor_materialize_test.go",
+        "sha256": "3293b819ba877cbab5b3c95440e1389ff5803bbaaba2b4e7a7c43fcd907e1faf"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 10822,
+        "gitBlob": "95f5a79d374a8f203cbd79712eed7adb34384f0d",
+        "operation": "add",
+        "path": "internal/object/structural_editor_projection.go",
+        "sha256": "7ac30a359b097414b5082d717ce436dca3e1d8c29b3a90039352feb3f9a76c89"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 6807,
+        "gitBlob": "00a67412ccf250fc50c0ba27553728403fe3d076",
+        "operation": "add",
+        "path": "internal/object/structural_editor_replay.go",
+        "sha256": "361334c6af83588fec0effa52dbf5e8fa83e7f5dfe2bd0075be28625d78e6b49"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 11371,
+        "gitBlob": "fc53f3d691ff7d75a1f5fceaa2824f5d3d33dd48",
+        "operation": "add",
+        "path": "internal/object/structural_editor_seed.go",
+        "sha256": "aea242289fe20416d7f537972ddbbec6c73b7f4088f20cba5fa21380d38d9c1e"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 12752,
+        "gitBlob": "dd6dc7f95db54276d3d936a19cf7026cebb81c61",
+        "operation": "add",
+        "path": "internal/object/structural_editor_seed_test.go",
+        "sha256": "b74b0113bea10bc5a30248f98bf118e4c6258c28a0db3525d3d80eeebf7d282e"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 21711,
+        "gitBlob": "db93a2c764141c3e26409f12db19d1df3d7779a3",
+        "operation": "add",
+        "path": "internal/object/structural_editor_snapshot_test.go",
+        "sha256": "c005702366455fdbfeca25b1bb58817abfff2d28e98f6a7528fb2a6cb9efd439"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 19047,
+        "gitBlob": "b8cda7a88387668be3a126c84064eb39220a054f",
+        "operation": "replace",
+        "path": "internal/object/structural_history.go",
+        "sha256": "a1abd9d80dae0b741170aad3c57d7ac8ba16c7b5a5e17617759bc2f4dd5dcfde"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 20684,
+        "gitBlob": "6b3a4f4cfeb9761a55bea5fd056eb33b991019b0",
+        "operation": "add",
+        "path": "internal/object/structural_projection_seed_cells.go",
+        "sha256": "726f0543a820f884f790b720cbe653d26c57f7531cad54a80620e012371bf0bf"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 11716,
+        "gitBlob": "1d37af9d1b50911d52b98e90c3453fe4ea761921",
+        "operation": "add",
+        "path": "internal/object/structural_projection_seed_cells_test.go",
+        "sha256": "a0a708e04ed5315d1dbfffa5e078ba6b6822fc842db8e7b30c1026571fc5be27"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 14301,
+        "gitBlob": "46aa2f4214a1a6afe8a224ba660f522b8cfe0111",
+        "operation": "add",
+        "path": "internal/spaceimpl/structural_editor.go",
+        "sha256": "fd97445cbddfb58162b47971dc10cf1960d832cfda0810eb4596832c9aa4986d"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 4789,
+        "gitBlob": "4ef1e7b730b2b5a38bc74d7d9a8fd9a285cb9055",
+        "operation": "add",
+        "path": "internal/spaceimpl/structural_editor_inverse.go",
+        "sha256": "7b82de9057212293ede572d6af92c8dc2d53c1815e85dfa5e3d7e8d2bf316975"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 14439,
+        "gitBlob": "5dbb21c37952c2a53d698d4837babf20731c19c6",
+        "operation": "add",
+        "path": "internal/spaceobjects/structural_editor.go",
+        "sha256": "bf0164aff8ee3adef722e1defa224096142f4de9bfb9c9bd76e6c323744eff68"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 4334,
+        "gitBlob": "585b49760e579837ee4da442e81fbdc483714629",
+        "operation": "add",
+        "path": "internal/spaceobjects/structural_editor_inverse.go",
+        "sha256": "4796f0cde9fdd81450ae7b2e731e397512addb4309a38a361a4ec51019999733"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 11639,
+        "gitBlob": "f4ab595b6fc0a220ebce56d836fa341f027bf048",
+        "operation": "add",
+        "path": "internal/structural/editor_lifecycle.go",
+        "sha256": "8e16378c647ccacd5d6114f07f732d3c49f1ae0a2f709f4790567d291a812c7a"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 19178,
+        "gitBlob": "1b6e1a38c0b9ac38ed50e380e373226bed2ce41d",
+        "operation": "add",
+        "path": "internal/structural/editor_lifecycle_fold.go",
+        "sha256": "c712b04380f316f915be5d0ae40a2a22d401146371f01eff702a956ac24a41e5"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 20162,
+        "gitBlob": "73541b24bac4ac7b8dac67794f63a1cbd5f37ad0",
+        "operation": "add",
+        "path": "internal/structural/editor_lifecycle_prepared.go",
+        "sha256": "777b9a81f2373f67ef25312e3df3cd7159a0f296cbda53f2bc03ef33d53801c7"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 5134,
+        "gitBlob": "e030f01cc754f3b08c3138e27d41bf21bcedfb26",
+        "operation": "add",
+        "path": "internal/structural/editor_lifecycle_projection.go",
+        "sha256": "4bbf7198e805d369c2dcb9106d5c6c883f37227871262bbcff93638c8fbbf088"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 8586,
+        "gitBlob": "8bcada3f99759a8163e2e06ec0c53e2ad3a319e6",
+        "operation": "add",
+        "path": "internal/structural/native_checked.go",
+        "sha256": "cef8abb3cb557616602bc87a12348af3fd723e68bba8ed24d8022606af04ea0e"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 7348,
+        "gitBlob": "7a5477d5a125ec210867bffd86a69830bc4fccf1",
+        "operation": "add",
+        "path": "space/structural_editor.go",
+        "sha256": "e3724f0d53dda629fa32ebd2de041ec6339611892b8fd7723dafe5626d000f6c"
+      },
+      {
+        "bodyExact": true,
+        "bytes": 2544,
+        "gitBlob": "38ed38c3b80a351f3f6ba05320b0ab48340eb49d",
+        "operation": "add",
+        "path": "space/structural_editor_inverse.go",
+        "sha256": "5d0f7da67dccc697b14865dd328a2ee3cbe614557945bf199010f7aaa20acb21"
+      }
+    ],
+    "sourceContract": {
+      "bytes": 27868,
+      "gitBlob": "7a880fcb8f4ff615d6b2d263c5dc95d286f1c40d",
+      "sha256": "5b4a70ff3b87674de5d861498e7b17a3945a6604a9b1d4d88fc1fe137b7f7e4c"
+    },
+    "sourceMapModeProvenanceUnchanged": true,
+    "stagedFiles": 827,
+    "stagedLogicalBytes": 7738111,
+    "suppliedCurrentFiles": 42
+  },
+  "preservedMetadataDraft": {
+    "bytes": 20125,
+    "correction": "The first serialized proof's controller.edits key was accidentally overwritten by the numeric count42; this successor restores all42 exact literal records and places the count in editCount. Production, wrapper, packet and actual pure inverse checks are unchanged.",
+    "gitBlob": "e7c8dfb6b7c903421a0293d38ed28a5d76457057",
+    "sha256": "e099967971306b0c1ae4131861c276d19e41f29912912a95ef02414e40ecacdd"
+  },
+  "retainedDescriptions": {
+    "actualStreamRecordCounts": [
+      594,
+      12,
+      2
+    ],
+    "exactMergedUniqueIdentities": 596,
+    "logs": [
+      {
+        "bytes": 2241722,
+        "expectedRecords": 594,
+        "gitBlob": "709decad6e0f1bdaf0d395cd1a7dd8b61f152deb",
+        "label": "retained594",
+        "maximumRecords": 594,
+        "path": "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/commands/go-list/original.log",
+        "sha256": "b86bde38f5c70b652f85db633976455c0e9b520276f0973fa91321df971109ba"
+      },
+      {
+        "bytes": 164366,
+        "expectedRecords": 12,
+        "gitBlob": "fd35c2d36617304869930201c77339f9ef16ae52",
+        "label": "sdk787Tests12",
+        "maximumRecords": 12,
+        "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/commands/go-list-tests/original.log",
+        "sha256": "65a6c9e416fd950e7765dbcd2b7d42fd875f4dfcf7d12bcf4c3a1cbaa7c36127"
+      },
+      {
+        "bytes": 23894,
+        "expectedRecords": 2,
+        "gitBlob": "bbcedacb04114d65eabcdaf1279b9793817300df",
+        "label": "sdk787API2",
+        "maximumRecords": 2,
+        "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/commands/go-list-api/original.log",
+        "sha256": "a4ef8977075ad78a482f6aad349a5ac1f83984b8e41cc9ce9215018e99601f2d"
+      }
+    ],
+    "notCurrent827Metadata": true,
+    "wholeBodiesReadBack": true
+  },
+  "schema": "pinkha-sdk827-metadata-source-exact-derivation-v1",
+  "status": "SOURCE_ONLY_FULL_FORWARD_INVERSES_NOT_PARSED_OR_RUN",
+  "unchangedPolicy": {
+    "finalReceiptAlgorithmUnchanged": true,
+    "oldBehaviorCohortsNotExecuted": true,
+    "oneCommandAtATime": true,
+    "oneF9HelperExact": true,
+    "originalGoDefaultFlagsAndEnvironment": true,
+    "outerSeconds": 180,
+    "resourceConstants": [
+      "ROOT_RESERVE",
+      "ROOT_INITIAL",
+      "MEM_INITIAL",
+      "MEM_RESERVE",
+      "NAMESPACE_LIMIT",
+      "FINAL_RESERVE",
+      "LOG_LIMIT",
+      "RSS_LIMIT",
+      "MAIN_SECONDS",
+      "FINAL_SECONDS",
+      "ABSOLUTE_SECONDS"
+    ]
+  },
+  "wrapper": {
+    "after": {
+      "bytes": 18205,
+      "gitBlob": "4496ac6db4cfebbcf3899b3ebcb695f5b9b861a3",
+      "sha256": "522baf325f562767d72f558537035460f8889f0f8942a9e9d99921f7f8581fe9"
+    },
+    "before": {
+      "bytes": 18249,
+      "gitBlob": "ace7721ce08ed7f5302c434cc8f45723cb210eb3",
+      "sha256": "177c66da781df92a9b2daf7acd8b481defe7862ab451861a89df3a0d5950ca18"
+    },
+    "edits": [
+      {
+        "after": "ROOT = \"/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1\"",
+        "before": "ROOT = \"/var/lib/pinkha-w1-structural-replay787-20261129-metadata1\"",
+        "label": "fresh metadata827 namespace"
+      },
+      {
+        "after": "    \"tests\": (GO, \"list\", \"-test\", \"-json\", \"./internal/structural\", \"./internal/migrationintent\"),",
+        "before": "    \"tests\": (GO, \"list\", \"-test\", \"-json\", \"./internal/crdt\", \"./internal/structural\", \"./internal/object\", \"./internal/migrationintent\"),",
+        "label": "only current causal and journal test variants"
+      },
+      {
+        "after": "    \"dependency\": (GO, \"list\", \"-json\", \"./internal/crdt\"),",
+        "before": "    \"api\": (GO, \"list\", \"-json\", \"./handler\", \"./space\"),",
+        "label": "only current changed production dependency"
+      },
+      {
+        "after": "\"schema\": \"pinkha-structural-sdk827-metadata-readonly-module-view-v1\"",
+        "before": "\"schema\": \"pinkha-structural-replay787-metadata-readonly-module-view-v1\"",
+        "label": "current explicit receipt schema"
+      }
+    ],
+    "wholeForwardAndInverseExact": true
+  }
+}

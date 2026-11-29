@@ -1,0 +1,27 @@
+{
+  "after": {
+    "bytes": 5978,
+    "gitBlob": "e7733fea2ba24d87ead4bedbe85242d1756b89dc",
+    "sha256": "86911cca59a6c1c2c10981a1bf9f2e2e05276184e7d15c9feb4428e4117fa1a4"
+  },
+  "allOtherPeerBytesIdentical": true,
+  "before": {
+    "bytes": 5860,
+    "gitBlob": "4a6e23c337ee728b644b9f44afc3b26497d3cbf7",
+    "sha256": "241a76d6f5c3cb4c07a7c5161dc6e636929f170ddefc70465cea76fa43d58306"
+  },
+  "definingController": {
+    "bytes": 42537,
+    "gitBlob": "350557160d17757a18a468146173c3556ee7ea47",
+    "sha256": "9cee9275495f0128365e42d5970b1d2d5173029c96fe4f7c9c168af0ea5ded3b"
+  },
+  "exactHelper": "def compare_identity(before,after,allow_access_time):\n x=list(before);y=list(after)\n if allow_access_time:x[7]=y[7]\n return x==y",
+  "literal": {
+    "after": "The original controller write_new uses exclusive0600 for every copied and supplied candidate. Its final staged loop re-reads full bytes/hash and calls compare_identity(before,after,allow_access_time=True): only access time at index7 of the original ten-field identity may differ; all other fields must match before stagedInputAuditQualified is set.",
+    "before": "The original controller write_new uses exclusive0600 for every copied and supplied candidate. Its final staged loop re-reads full bytes/hash and compares complete identity with strict=True before setting stagedInputAuditQualified."
+  },
+  "meaning": "The original metadata phase permits read-induced source access-time changes. This correction does not alter any live observer check, any of the36 exact mode declarations, or the source-only clear verdict. Original4a6e remains preserved.",
+  "schema": "pinkha-e-mode-peer-original-atime-policy-wording-correction-v1",
+  "status": "ONE_SENTENCE_ATTRIBUTION_CORRECTION_NO_SOURCE_OR_VERDICT_CHANGE",
+  "wholeForwardInverse": true
+}

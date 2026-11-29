@@ -1,0 +1,319 @@
+{
+  "combinedMap": {
+    "bytes": 393850,
+    "gitBlob": "b7fd27ae1e4dc17371d609f35ab0e26a17aa4492",
+    "sha256": "7b5c94e607f51234d0841103d07d66d8770c3fe2bb109e661a9bdd44d796b7f2"
+  },
+  "commonRelevantRequirements": {
+    "github.com/anyproto/any-store": "v1.0.3",
+    "github.com/anyproto/any-store/v2": "v2.5.0",
+    "github.com/anyproto/any-sync": "v0.13.8",
+    "github.com/klauspost/compress": "v1.20.3 (indirect declaration retained)"
+  },
+  "exactModuleCapture": {
+    "bytes": 52480,
+    "gitBlob": "f8783dc894943345b94841fe74090545d0595610",
+    "sha256": "cc9dbeb6c8ce818bf6e53e860d6f1b37d50235a82a1e887a6dc1c604f625af00"
+  },
+  "layout": {
+    "ANYRoot": ".",
+    "SDKRoot": ".runtime-artifacts/sdk-source"
+  },
+  "limits": [
+    "This is an exact module-source and directory-layout join, not Go resolution, MVS/build-list, installed dependency/tool/Cgo closure or compiler acceptance.",
+    "The two go.sum rows are retained map identities; this artifact does not claim a fresh whole go.sum read.",
+    "The original ANY fastjson replacement is preserved. The prior SDK-only metadata graph is not silently treated as the complete ANY build graph.",
+    "A future runtime owner must use the explicit reviewed environment and admit the exact module/tool/dependency inputs; ambient workspace state is not authority."
+  ],
+  "moduleBodies": {
+    "ANY": {
+      "SDKRequirement": "github.com/anyproto/any-sync-sdk v0.8.0",
+      "bytes": 8371,
+      "gitBlob": "4d7ada1cfb568dd505f076c790677d562b292847",
+      "goDirective": "1.27.1",
+      "module": "github.com/anyproto/any",
+      "otherReplace": "replace github.com/valyala/fastjson => github.com/rupayon123/fastjson v1.6.11-0.20260923141322-367520c10fb6",
+      "path": "go.mod",
+      "sha256": "5ce97a6907d80856350de81d641682745e9cac961d3f6a949f859075d7d8c549",
+      "unchangedSDKReplace": "replace github.com/anyproto/any-sync-sdk => ./.runtime-artifacts/sdk-source"
+    },
+    "SDK": {
+      "bytes": 6001,
+      "gitBlob": "2dd9afb0f2a67133ea9a43e7e2c2308be5ceb2c2",
+      "goDirective": "1.26.2",
+      "module": "github.com/anyproto/any-sync-sdk",
+      "path": ".runtime-artifacts/sdk-source/go.mod",
+      "replaceDirectives": [],
+      "sha256": "c1b547a1f77dc3382e074d64b2247e8a71d83d2905f9f8e989facabf2e90f825"
+    }
+  },
+  "routeConclusion": "The proposed complete private ANY layout preserves the original relative SDK replacement exactly. No go.mod, go.sum, go.work, import or replacement edit is required to route ANY's SDK module to this composed SDK827 source directory.",
+  "schema": "pinkha-w1-structural-engine-original-module-context-v1",
+  "status": "EXACT_SOURCE_CONTEXT_NOT_GO_RESOLUTION",
+  "unchangedSumMapRows": {
+    ".runtime-artifacts/sdk-source/go.sum": {
+      "bytes": 34431,
+      "sha256": "1056c0d902304995ac2d2acb16a361996b644ff93f322dcabcc1b101c361d052"
+    },
+    "go.sum": {
+      "bytes": 44111,
+      "sha256": "9d72906be1c59bb2cd9a185f8b089f86ee21893b691ba3d2295e3a11bb7c6948"
+    }
+  },
+  "wholePhysicalModuleJoins": [
+    {
+      "ancestorRows": [
+        [
+          "/",
+          [
+            "2049",
+            "2",
+            "16877",
+            "0",
+            "0",
+            "24",
+            "4096",
+            "8",
+            "1795858747598466564",
+            "1795858723017323876",
+            "1795858723017323876"
+          ]
+        ],
+        [
+          "/var",
+          [
+            "2049",
+            "83656",
+            "16877",
+            "0",
+            "0",
+            "14",
+            "4096",
+            "8",
+            "1795884605782719331",
+            "1795618960596079288",
+            "1795618960596079288"
+          ]
+        ],
+        [
+          "/var/lib",
+          [
+            "2049",
+            "83657",
+            "16877",
+            "0",
+            "0",
+            "106",
+            "4096",
+            "8",
+            "1795927457663323505",
+            "1795931718911265711",
+            "1795931718911265711"
+          ]
+        ],
+        [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1",
+          [
+            "2049",
+            "2894342",
+            "16832",
+            "0",
+            "0",
+            "7",
+            "4096",
+            "8",
+            "1795915073443406061",
+            "1795915073441406049",
+            "1795915073441406049"
+          ]
+        ],
+        [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate",
+          [
+            "2049",
+            "2894345",
+            "16832",
+            "0",
+            "0",
+            "12",
+            "4096",
+            "8",
+            "1795915058166311795",
+            "1795915058020310894",
+            "1795915058020310894"
+          ]
+        ]
+      ],
+      "beforeOpenAfterFinalEqual": true,
+      "bytes": 6001,
+      "fullMetadata11": [
+        "2049",
+        "2894540",
+        "33152",
+        "0",
+        "0",
+        "1",
+        "6001",
+        "16",
+        "1795915058277312481",
+        "1795915056176299506",
+        "1795915056176299506"
+      ],
+      "gitBlob": "2dd9afb0f2a67133ea9a43e7e2c2308be5ceb2c2",
+      "mapPath": ".runtime-artifacts/sdk-source/go.mod",
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/go.mod",
+      "sha256": "c1b547a1f77dc3382e074d64b2247e8a71d83d2905f9f8e989facabf2e90f825"
+    },
+    {
+      "ancestorRows": [
+        [
+          "/",
+          [
+            "2049",
+            "2",
+            "16877",
+            "0",
+            "0",
+            "24",
+            "4096",
+            "8",
+            "1795858747598466564",
+            "1795858723017323876",
+            "1795858723017323876"
+          ]
+        ],
+        [
+          "/mnt",
+          [
+            "2049",
+            "1668",
+            "16877",
+            "0",
+            "0",
+            "3",
+            "4096",
+            "8",
+            "1795872359901719370",
+            "1795381952609938289",
+            "1795381952609938289"
+          ]
+        ],
+        [
+          "/mnt/development",
+          [
+            "2064",
+            "2",
+            "17917",
+            "1001",
+            "1002",
+            "20",
+            "4096",
+            "8",
+            "1795884587770614625",
+            "1795776906848091757",
+            "1795776906848091757"
+          ]
+        ],
+        [
+          "/mnt/development/projects",
+          [
+            "2064",
+            "5767169",
+            "17917",
+            "1001",
+            "1002",
+            "122",
+            "20480",
+            "40",
+            "1795925908962330977",
+            "1795925849315982197",
+            "1795925849315982197"
+          ]
+        ],
+        [
+          "/mnt/development/projects/evidence",
+          [
+            "2064",
+            "28196",
+            "17917",
+            "1001",
+            "1002",
+            "543",
+            "57344",
+            "120",
+            "1795925601535535788",
+            "1795924722284410113",
+            "1795924722284410113"
+          ]
+        ],
+        [
+          "/mnt/development/projects/evidence/pinkha-w1-fresh-files-open-20261127",
+          [
+            "2064",
+            "397508",
+            "17856",
+            "0",
+            "1002",
+            "8",
+            "4096",
+            "8",
+            "1795924707964325668",
+            "1795818180122397746",
+            "1795818180122397746"
+          ]
+        ],
+        [
+          "/mnt/development/projects/evidence/pinkha-w1-fresh-files-open-20261127/attempt7",
+          [
+            "2064",
+            "918725",
+            "16832",
+            "0",
+            "1002",
+            "11",
+            "4096",
+            "8",
+            "1795924708289327585",
+            "1795818307048136420",
+            "1795818307048136420"
+          ]
+        ],
+        [
+          "/mnt/development/projects/evidence/pinkha-w1-fresh-files-open-20261127/attempt7/source",
+          [
+            "2064",
+            "918732",
+            "16832",
+            "0",
+            "0",
+            "14",
+            "4096",
+            "8",
+            "1795924708292327602",
+            "1795818186020432090",
+            "1795818186020432090"
+          ]
+        ]
+      ],
+      "beforeOpenAfterFinalEqual": true,
+      "bytes": 8371,
+      "fullMetadata11": [
+        "2064",
+        "919635",
+        "33152",
+        "0",
+        "0",
+        "1",
+        "8371",
+        "24",
+        "1795818218292619974",
+        "1795818184247964769",
+        "1795818184247964769"
+      ],
+      "gitBlob": "4d7ada1cfb568dd505f076c790677d562b292847",
+      "mapPath": "go.mod",
+      "path": "/mnt/development/projects/evidence/pinkha-w1-fresh-files-open-20261127/attempt7/source/go.mod",
+      "sha256": "5ce97a6907d80856350de81d641682745e9cac961d3f6a949f859075d7d8c549"
+    }
+  ]
+}

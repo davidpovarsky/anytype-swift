@@ -1,0 +1,162 @@
+{
+  "schema": "pinkha-root-causal6-transitive-assembly-header-correction-v1",
+  "status": "SOURCE_CORRECTION_ONLY_CAPTURE_PENDING",
+  "before": {
+    "source": {
+      "gitBlob": "46a03dbdeb0d4c38cda911548bf59b6e65be8e08",
+      "bytes": 967375,
+      "sha256": "4e22dbd6ee0f262ca27d3dbe240eac6bee92d7f2a5fa05928e3cb7a260747f8a"
+    },
+    "packet": {
+      "gitBlob": "cdee6afa8157e1c3af0a690a7be6dfa538f20b73",
+      "bytes": 703740,
+      "sha256": "d6028ba8bddce93a2f6634a84331747c3ae2d27ae1f6690df3e0725d599b9789"
+    },
+    "proposal": {
+      "gitBlob": "e06ed4d11ae690e4b89eac25e1335b3b81163234",
+      "bytes": 23419,
+      "sha256": "2dbf71968153826ac10d15511ccfabeaf9f6d9ef21ff06fe81277201b0df09ad"
+    }
+  },
+  "after": {
+    "source": {
+      "gitBlob": "370bb37c71d59d18a4df855a8815c6ca0d22a8fc",
+      "bytes": 970310,
+      "sha256": "6a13889a33ae60dbbca252470dc195e8d088b1055a994ccf43a1fb60855dcc3d"
+    },
+    "packet": {
+      "gitBlob": "280137292df3011ac09c135f760d050a15afe331",
+      "bytes": 705705,
+      "sha256": "534e76e6029ea9c5029958d5a9169bdf35a2747a6093202badd89a0f67b73a02"
+    },
+    "proposal": {
+      "gitBlob": "66d271bb8254feb8bdc649044a33fb474aa64526",
+      "bytes": 25051,
+      "sha256": "2301934e17034fe838cdd6fa33fffd18173e877dc30cd2899b0156c02be9b94f"
+    }
+  },
+  "authority": {
+    "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/runtime/sys_linux_arm64.s",
+    "literalInclude": "cgo/abi_arm64.h",
+    "sourceBody": {
+      "gitBlob": "88f7213525ff745299f1aa0e94768aa1639ac850",
+      "bytes": 18202,
+      "sha256": "166e11d3359f7d4953e14dd57929e0b293471f7a5de7caed69c6e81317468666"
+    },
+    "requiredHeader": {
+      "gitBlob": "e2b5e6d0be99ec28e65812f3574afe73858f9b95",
+      "bytes": 1531,
+      "sha256": "ea02dbdbe31f446716c290bbeb5b98f940ab71c1756c5a7da68711ef73e2b3ec",
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/abi_arm64.h"
+    },
+    "headerLiteralIncludeCount": 0,
+    "genuineFixedRead": {
+      "source": {
+        "blob": "32c985a094a6f85cf5e04620f967cee075329778",
+        "bytes": 7001,
+        "sha256": "ecf2f459c038066027c821e0a4ba74218baec2fe73cf09dc5e95a558f8071a96"
+      },
+      "tool": {
+        "blob": "c8843db7ea1f157c99ceae84d58b39103a9c4f36",
+        "bytes": 21116,
+        "sha256": "e01e6fe9f4ed0bb324d45abc445cc512046c9493960f50eb66e9c82d791231a5"
+      },
+      "decoded": {
+        "blob": "f8783dc894943345b94841fe74090545d0595610",
+        "bytes": 52480,
+        "sha256": "cc9dbeb6c8ce818bf6e53e860d6f1b37d50235a82a1e887a6dc1c604f625af00"
+      },
+      "duration": 0.06,
+      "returncode": 0
+    },
+    "scope": "One transitive assembly header, separate from2074 described source inputs. This does not add a Cgo package or change CGO1/default vet/runtime argv. All include discovery remains bounded and fail-closed."
+  },
+  "retainedFourthFailure": {
+    "tool": {
+      "gitBlob": "4ab24be47c2ba006ab876f18c2ba029e1b551516",
+      "bytes": 1271,
+      "sha256": "d2fccf49436f955286a902a07dfe59fa2e8bf72ee30446efcb0cad516b27b028"
+    },
+    "stdout": {
+      "gitBlob": "4c12ad48c71cbed321016ce1ca884d9e6907173f",
+      "bytes": 635,
+      "sha256": "c744184c04393d5f7636aa9715820fc18a4225ddb477625736b56079a93c409d"
+    },
+    "duration": 2.3,
+    "returncode": 1,
+    "observedInputs": 2100,
+    "payloadBytesRead": 84276071,
+    "outputOwned": false,
+    "children": 0
+  },
+  "packetEdits": {
+    "appendOneExactRow": {
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/abi_arm64.h",
+      "role": "assembler-transitive-header",
+      "relativePath": "src/runtime/cgo/abi_arm64.h",
+      "expectedBytes": 1531,
+      "expectedSHA256": "ea02dbdbe31f446716c290bbeb5b98f940ab71c1756c5a7da68711ef73e2b3ec",
+      "expectedMode": 420,
+      "assembly": false
+    },
+    "knownFileCount": [
+      2091,
+      2092
+    ],
+    "supportingHeaderFileCount": 1,
+    "proposalPinUpdated": true,
+    "appendAuthority": true
+  },
+  "proposalEdits": [
+    "append finiteInputAdmission.transitiveHeaderInputs"
+  ],
+  "sourceEdits": [
+    {
+      "id": "embedded exact packet",
+      "recipe": "PACKET_B64 = \"base64(UTF8(exact whole packet))\" plus LF",
+      "beforePacket": {
+        "gitBlob": "cdee6afa8157e1c3af0a690a7be6dfa538f20b73",
+        "bytes": 703740,
+        "sha256": "d6028ba8bddce93a2f6634a84331747c3ae2d27ae1f6690df3e0725d599b9789"
+      },
+      "afterPacket": {
+        "gitBlob": "280137292df3011ac09c135f760d050a15afe331",
+        "bytes": 705705,
+        "sha256": "534e76e6029ea9c5029958d5a9169bdf35a2747a6093202badd89a0f67b73a02"
+      }
+    },
+    {
+      "before": "PACKET_SHA256 = \"d6028ba8bddce93a2f6634a84331747c3ae2d27ae1f6690df3e0725d599b9789\"",
+      "after": "PACKET_SHA256 = \"534e76e6029ea9c5029958d5a9169bdf35a2747a6093202badd89a0f67b73a02\"",
+      "id": "packet hash"
+    },
+    {
+      "before": "need(P[\"knownFileCount\"] == len(P[\"files\"]) == 2091 and len({r[\"path\"] for r in P[\"files\"]}) == 2091, \"closed known source/tool/metadata paths\")",
+      "after": "need(P[\"knownFileCount\"] == len(P[\"files\"]) == 2092 and len({r[\"path\"] for r in P[\"files\"]}) == 2092, \"closed known source/tool/metadata/header paths\")\nneed(P[\"supportingHeaderFileCount\"] == 1 and len([r for r in P[\"files\"] if r[\"role\"] == \"assembler-transitive-header\"]) == 1, \"one exact transitive assembly header\")",
+      "id": "closed count"
+    },
+    {
+      "before": "    need(len(OBSERVED) == 2091, \"all fixed source/tool/module metadata inputs captured\")",
+      "after": "    need(len(OBSERVED) == 2092, \"all fixed source/tool/module metadata/header inputs captured\")",
+      "id": "observed count"
+    },
+    {
+      "before": "        \"uniqueSourceFiles\": 2074, \"knownInputs\": 2091, \"observedInputCount\": len(OBSERVED),",
+      "after": "        \"uniqueSourceFiles\": 2074, \"knownInputs\": 2092, \"observedInputCount\": len(OBSERVED),\n        \"supportingHeaderFiles\": 1, \"transitiveHeaderAuthority\": P[\"transitiveHeaderAuthority\"],",
+      "id": "receipt count and authority"
+    },
+    {
+      "before": "          \"created\": list(CREATED), \"observedInputs\": len(OBSERVED), \"knownInputs\": 2091,",
+      "after": "          \"created\": list(CREATED), \"observedInputs\": len(OBSERVED), \"knownInputs\": 2092,\n          \"supportingHeaderFiles\": 1,",
+      "id": "terminal count"
+    }
+  ],
+  "wholeForwardInverseExact": true,
+  "preserved": [
+    "All existing2091 input rows/order/path/bytes/identity/mode contracts unchanged; source2074/SDK787/direct1323/tools5/module12/assembly60 unchanged.",
+    "All26 source helpers including literal include resolution unchanged. No helper bypass, relaxed assertion, source mutation or guessed dependency expansion.",
+    "All resource/retention/NOATIME/NOFOLLOW/full11/no-child gates unchanged; all four genuine failures retained.",
+    "Runtime argv/default vet/CGO1/test selectors and all existing accepted cohorts unchanged."
+  ],
+  "compilerOrTestGrant": false
+}

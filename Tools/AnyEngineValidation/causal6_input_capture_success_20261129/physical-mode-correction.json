@@ -1,0 +1,341 @@
+{
+  "schema": "pinkha-root-causal6-sdk-staged-mode-correction-v1",
+  "status": "EXACT_SOURCE_CORRECTION_NOT_EXECUTED",
+  "before": {
+    "source": {
+      "gitBlob": "7636ad965798a217c2cb981323678d4228cc1f07",
+      "bytes": 965960,
+      "sha256": "1eb96d4907518c7e69541d0d1444cbbbd11a5d93e599ab73ff0eae66d974ac54"
+    },
+    "packet": {
+      "gitBlob": "5840c222c63fcfb4fb4fff33634898f00657dfc5",
+      "bytes": 702724,
+      "sha256": "d446c11dd7cbfe5fc055e0bee962a60afafc2bb65c3e5f65ccccb2e1c70ffd10"
+    },
+    "proposal": {
+      "gitBlob": "78a04ec66a6c636e6c454412de26d6e2943bb4ac",
+      "bytes": 22363,
+      "sha256": "2591eb446a99603a56f427e7f7bdb5eb4ccbc5f0758f38a32574adefa2e9142d"
+    }
+  },
+  "after": {
+    "source": {
+      "gitBlob": "46a03dbdeb0d4c38cda911548bf59b6e65be8e08",
+      "bytes": 967375,
+      "sha256": "4e22dbd6ee0f262ca27d3dbe240eac6bee92d7f2a5fa05928e3cb7a260747f8a"
+    },
+    "packet": {
+      "gitBlob": "cdee6afa8157e1c3af0a690a7be6dfa538f20b73",
+      "bytes": 703740,
+      "sha256": "d6028ba8bddce93a2f6634a84331747c3ae2d27ae1f6690df3e0725d599b9789"
+    },
+    "proposal": {
+      "gitBlob": "e06ed4d11ae690e4b89eac25e1335b3b81163234",
+      "bytes": 23419,
+      "sha256": "2dbf71968153826ac10d15511ccfabeaf9f6d9ef21ff06fe81277201b0df09ad"
+    }
+  },
+  "authority": {
+    "stagedMode": 384,
+    "sourceProvenanceMapUnchanged": true,
+    "stagingController": {
+      "gitBlob": "350557160d17757a18a468146173c3556ee7ea47",
+      "bytes": 42537,
+      "sha256": "9cee9275495f0128365e42d5970b1d2d5173029c96fe4f7c9c168af0ea5ded3b"
+    },
+    "actualStagedAudit": {
+      "gitBlob": "eaa93f623ba900271ac7131a3c692e11f41ac476",
+      "bytes": 721157,
+      "sha256": "11dec924e1b6e9c3b81a514d86cc3cf46c0ca49e37fdad8e76d7b904506e7d87"
+    },
+    "independentJoin": {
+      "gitBlob": "cb4d4d3de62ee8456d68cbfd8b451cf2a2a38a39",
+      "bytes": 9313,
+      "sha256": "4c00d0227c09e2bc441f652440c3b3c967abdd6015bcda5bbed9432364600f5e"
+    },
+    "meaning": "The retained map records source provenance modes. The original private copier uses exclusive0600 for all787 staged candidates; actual staged identities independently record33152. Only physical expectedMode declarations change, with original path/bytes/SHA and all live full-identity checks preserved."
+  },
+  "originalThirdFailure": {
+    "tool": {
+      "gitBlob": "37962390de7dfb00f0ec7dffda954b0e13415049",
+      "bytes": 1292,
+      "sha256": "08bf1d770c575109da50baa367d0f464de6b2e2292bf6d31dc82bde7749958a2"
+    },
+    "stdout": {
+      "gitBlob": "b375c863946feb755ac547f48938c40a6613b806",
+      "bytes": 655,
+      "sha256": "33b7d08b0b8903dccfce04e27be30b20920ec908afd55964731e952910d03445"
+    }
+  },
+  "observedJoin": {
+    "sdkRows": 787,
+    "bytes": 7223830,
+    "actualAllStagedModes": 384,
+    "wrongPhysicalDeclarations": 36,
+    "sourceProvenanceModes": {
+      "384": 751,
+      "420": 36
+    },
+    "allOriginalPathBytesSHAAndOwnerModeLinkChecksJoined": true
+  },
+  "packetModeEdits": [
+    {
+      "index": 1438,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/handler/structural_legacy_replay.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1552,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/crdt/structural_activation_replay_test.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1553,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/crdt/structural_activation_replay.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1554,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/crdt/structural_legacy_replay_test.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1555,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/crdt/structural_legacy_replay.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1556,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/crdt/structural_legacy_snapshot_test.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1557,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/crdt/structural_legacy_snapshot.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1599,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/files/readguard/observation_test.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1600,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/files/readguard/observation.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1651,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/migrationintent/structural_activation_test.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1652,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/migrationintent/structural_activation.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1653,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/object/checked_local_write.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1679,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/object/structural_activation_native_test.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1680,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/object/structural_activation_prefix_test.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1681,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/object/structural_activation_prefix.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1682,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/object/structural_activation_record.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1683,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/object/structural_activation_replay_test.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1684,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/object/structural_activation_replay.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1686,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/object/structural_legacy_snapshot_test.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1687,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/object/structural_legacy_snapshot.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1771,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/spaceimpl/current_reader_mutations.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1776,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/spaceimpl/deletioncontroller.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1841,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/spaceimpl/runtime_cache_test.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1842,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/spaceimpl/runtime_cache.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1843,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/spaceimpl/runtime_state.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1844,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/spaceimpl/service.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1852,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/spaceimpl/structural_activation_record.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1924,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/spaceobjects/structural_activation_record.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1953,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/syncstatus/runtime_observation_test.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1954,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/syncstatus/runtime_observation.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1973,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/techspace/settings_current_reader.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 1979,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/types/any/pinkha_last_opened.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 2016,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/runtime_state_fresh_linux_test.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 2044,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/space/current_reader_mutations.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 2078,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/space/runtime_state.go",
+      "before": 420,
+      "after": 384
+    },
+    {
+      "index": 2083,
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/space/structural_activation_record.go",
+      "before": 420,
+      "after": 384
+    }
+  ],
+  "otherPacketEdits": [
+    "proposal pin",
+    "append exact sdkStagedModeAuthority"
+  ],
+  "proposalEdits": [
+    "append exact finiteInputAdmission.sdkStagedModeAuthority only"
+  ],
+  "sourceEdits": [
+    {
+      "id": "exact_packet",
+      "recipe": "PACKET_B64 = \"base64(UTF8(exact packet))\" plus LF",
+      "beforePacket": {
+        "gitBlob": "5840c222c63fcfb4fb4fff33634898f00657dfc5",
+        "bytes": 702724,
+        "sha256": "d446c11dd7cbfe5fc055e0bee962a60afafc2bb65c3e5f65ccccb2e1c70ffd10"
+      },
+      "afterPacket": {
+        "gitBlob": "cdee6afa8157e1c3af0a690a7be6dfa538f20b73",
+        "bytes": 703740,
+        "sha256": "d6028ba8bddce93a2f6634a84331747c3ae2d27ae1f6690df3e0725d599b9789"
+      }
+    },
+    {
+      "before": "PACKET_SHA256 = \"d446c11dd7cbfe5fc055e0bee962a60afafc2bb65c3e5f65ccccb2e1c70ffd10\"",
+      "after": "PACKET_SHA256 = \"d6028ba8bddce93a2f6634a84331747c3ae2d27ae1f6690df3e0725d599b9789\"",
+      "id": "packet_SHA"
+    },
+    {
+      "before": "        \"inputs\": OBSERVED, \"optionalAbsences\": ABSENT,",
+      "after": "        \"sdkStagedModeAuthority\": P[\"sdkStagedModeAuthority\"],\n        \"inputs\": OBSERVED, \"optionalAbsences\": ABSENT,",
+      "id": "explicit_receipt_authority"
+    }
+  ],
+  "wholeForwardInverseExact": true,
+  "preserved": [
+    "Every source body/hash/path/order, known2091/source2074/SDK787/direct1323/fiveTools/twelveMods/header/optional set.",
+    "All26 helpers, full live metadata/owner/NOATIME/NOFOLLOW checks, every source/resource/retention gate.",
+    "Proposed Go command/default vet/CGO1 and runtime semantics; current provenance source map is not rewritten.",
+    "All three genuine prior failures; no host chmod or file mutation is performed by this correction."
+  ],
+  "oneCaptureAllowedAfterIndependentReview": true,
+  "compilerOrTestGrant": false
+}

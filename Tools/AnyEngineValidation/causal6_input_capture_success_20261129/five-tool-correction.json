@@ -1,0 +1,275 @@
+{
+  "schema": "pinkha-causal6-five-tool-capture-exact-derivation-v1",
+  "status": "EXACT_SOURCE_ONLY_FORWARD_AND_INVERSE_NOT_EXECUTED",
+  "predecessors": {
+    "proposal": {
+      "gitBlob": "ac14f120c3ddb300a35d51a3d6e66c339df73082",
+      "bytes": 22442,
+      "sha256": "836781f77253838e6788bbc19f0d8ac48c0d6fe3d781a26b443503c7f1a41674"
+    },
+    "packet": {
+      "gitBlob": "60d64497d24f7301cf7111eaef8c8a8d0d277c19",
+      "bytes": 702987,
+      "sha256": "9d9e17fecb3e0029de7606212547d57c6ba7191234cd53f74791b39146d84f60"
+    },
+    "observer": {
+      "gitBlob": "d03172cfb7119e5621685b320fc576806435d309",
+      "bytes": 966308,
+      "sha256": "076dede1de8bcafd0faa9a746ee5af13974a86d1dc77cb1bb2529c5f6da1a5f7"
+    }
+  },
+  "successors": {
+    "proposal": {
+      "gitBlob": "78a04ec66a6c636e6c454412de26d6e2943bb4ac",
+      "bytes": 22363,
+      "sha256": "2591eb446a99603a56f427e7f7bdb5eb4ccbc5f0758f38a32574adefa2e9142d"
+    },
+    "packet": {
+      "gitBlob": "5840c222c63fcfb4fb4fff33634898f00657dfc5",
+      "bytes": 702724,
+      "sha256": "d446c11dd7cbfe5fc055e0bee962a60afafc2bb65c3e5f65ccccb2e1c70ffd10"
+    },
+    "observer": {
+      "gitBlob": "7636ad965798a217c2cb981323678d4228cc1f07",
+      "bytes": 965960,
+      "sha256": "1eb96d4907518c7e69541d0d1444cbbbd11a5d93e599ab73ff0eae66d974ac54"
+    }
+  },
+  "packetEncoding": "UTF-8 JSON.stringify(value, null, 2) plus one LF reproduces the exact predecessor and successor packet bytes; no large JSON metadata integer occurs in these capture declarations.",
+  "proposalEdits": [
+    {
+      "kind": "delete-array-element",
+      "path": [
+        "finiteInputAdmission",
+        "additionalToolPaths"
+      ],
+      "index": 2,
+      "before": "/mnt/development/toolchains/go1.27.4/go/pkg/tool/linux_arm64/test2json"
+    },
+    {
+      "kind": "replace-exact-value",
+      "path": [
+        "finiteInputAdmission",
+        "additionalToolPolicy"
+      ],
+      "before": "Capture actual bytes/SHA/full metadata for all six fixed Go tools. Default vet remains enabled. No Cgo, GCC, CXX or C-linker acceptance is claimed or needed for the recorded no-Cgo subset.",
+      "after": "Capture actual bytes/SHA/full metadata for all five fixed Go tools. Default vet remains enabled. No Cgo, GCC, CXX or C-linker acceptance is claimed or needed for the recorded no-Cgo subset."
+    }
+  ],
+  "packetEdits": [
+    {
+      "kind": "delete-array-element",
+      "path": [
+        "files"
+      ],
+      "index": 4,
+      "before": {
+        "path": "/mnt/development/toolchains/go1.27.4/go/pkg/tool/linux_arm64/test2json",
+        "role": "go-tool",
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedMode": null,
+        "executable": true,
+        "assembly": false
+      }
+    },
+    {
+      "kind": "replace-exact-value",
+      "path": [
+        "proposal"
+      ],
+      "before": {
+        "gitBlob": "ac14f120c3ddb300a35d51a3d6e66c339df73082",
+        "bytes": 22442,
+        "sha256": "836781f77253838e6788bbc19f0d8ac48c0d6fe3d781a26b443503c7f1a41674"
+      },
+      "after": {
+        "gitBlob": "78a04ec66a6c636e6c454412de26d6e2943bb4ac",
+        "bytes": 22363,
+        "sha256": "2591eb446a99603a56f427e7f7bdb5eb4ccbc5f0758f38a32574adefa2e9142d"
+      }
+    },
+    {
+      "kind": "replace-exact-value",
+      "path": [
+        "knownFileCount"
+      ],
+      "before": 2092,
+      "after": 2091
+    },
+    {
+      "kind": "replace-exact-value",
+      "path": [
+        "goTools"
+      ],
+      "before": 6,
+      "after": 5
+    }
+  ],
+  "observerEdits": [
+    {
+      "id": "packet-embedded-line",
+      "kind": "replace-exact-generated-packet-line",
+      "beforePacket": {
+        "gitBlob": "60d64497d24f7301cf7111eaef8c8a8d0d277c19",
+        "bytes": 702987,
+        "sha256": "9d9e17fecb3e0029de7606212547d57c6ba7191234cd53f74791b39146d84f60"
+      },
+      "afterPacket": {
+        "gitBlob": "5840c222c63fcfb4fb4fff33634898f00657dfc5",
+        "bytes": 702724,
+        "sha256": "d446c11dd7cbfe5fc055e0bee962a60afafc2bb65c3e5f65ccccb2e1c70ffd10"
+      },
+      "recipe": "PACKET_B64 = \"base64(UTF8(exact whole packet bytes))\"",
+      "lineIncludesTerminalLF": true,
+      "beforeLine": {
+        "bytes": 937332,
+        "sha256": "9958dcf71a125cae80e7e44bdf125e8814abfb23f66f99c00649fbf84dc1e6dd"
+      },
+      "afterLine": {
+        "bytes": 936984,
+        "sha256": "2257611da8dc21e731ba570fd2c14a2c0c10c9b33443d57adf52a6f1b6aa9b22"
+      },
+      "occurrences": 1
+    },
+    {
+      "id": "packet-whole-sha256",
+      "kind": "replace-exact-literal",
+      "before": "PACKET_SHA256 = \"9d9e17fecb3e0029de7606212547d57c6ba7191234cd53f74791b39146d84f60\"",
+      "after": "PACKET_SHA256 = \"d446c11dd7cbfe5fc055e0bee962a60afafc2bb65c3e5f65ccccb2e1c70ffd10\"",
+      "occurrences": 1
+    },
+    {
+      "id": "closed-known-inputs",
+      "kind": "replace-exact-literal",
+      "before": "need(P[\"knownFileCount\"] == len(P[\"files\"]) == 2092 and len({r[\"path\"] for r in P[\"files\"]}) == 2092, \"closed known source/tool/metadata paths\")",
+      "after": "need(P[\"knownFileCount\"] == len(P[\"files\"]) == 2091 and len({r[\"path\"] for r in P[\"files\"]}) == 2091, \"closed known source/tool/metadata paths\")",
+      "occurrences": 1
+    },
+    {
+      "id": "closed-go-tool-count",
+      "kind": "replace-exact-literal",
+      "before": "need(P[\"goTools\"] == 6 and P[\"moduleMetadata\"] == 12 and len(P[\"optionalFiles\"]) == 5, \"finite support shape\")",
+      "after": "need(P[\"goTools\"] == 5 and P[\"moduleMetadata\"] == 12 and len(P[\"optionalFiles\"]) == 5, \"finite support shape\")",
+      "occurrences": 1
+    },
+    {
+      "id": "observed-known-input-count",
+      "kind": "replace-exact-literal",
+      "before": "    need(len(OBSERVED) == 2092, \"all fixed source/tool/module metadata inputs captured\")",
+      "after": "    need(len(OBSERVED) == 2091, \"all fixed source/tool/module metadata inputs captured\")",
+      "occurrences": 1
+    },
+    {
+      "id": "primary-known-input-count",
+      "kind": "replace-exact-literal",
+      "before": "        \"uniqueSourceFiles\": 2074, \"knownInputs\": 2092, \"observedInputCount\": len(OBSERVED),",
+      "after": "        \"uniqueSourceFiles\": 2074, \"knownInputs\": 2091, \"observedInputCount\": len(OBSERVED),",
+      "occurrences": 1
+    },
+    {
+      "id": "primary-go-tool-count",
+      "kind": "replace-exact-literal",
+      "before": "        \"payloadBytesRead\": PAYLOAD_BYTES, \"moduleMetadataFiles\": 12, \"goToolFiles\": 6,",
+      "after": "        \"payloadBytesRead\": PAYLOAD_BYTES, \"moduleMetadataFiles\": 12, \"goToolFiles\": 5,",
+      "occurrences": 1
+    },
+    {
+      "id": "stdout-known-input-count",
+      "kind": "replace-exact-literal",
+      "before": "          \"created\": list(CREATED), \"observedInputs\": len(OBSERVED), \"knownInputs\": 2092,",
+      "after": "          \"created\": list(CREATED), \"observedInputs\": len(OBSERVED), \"knownInputs\": 2091,",
+      "occurrences": 1
+    }
+  ],
+  "results": {
+    "proposalEdits": 2,
+    "packetEdits": 4,
+    "observerRules": 8,
+    "allWholeInversesExact": true,
+    "all2091RemainingInputRowsExact": true,
+    "allResourceAndSourceScopeFieldsExact": true,
+    "allProposedRuntimeArgvAndEnvExact": true,
+    "helperNames": [
+      "need",
+      "check_time",
+      "interrupted",
+      "identity",
+      "first5",
+      "own_open",
+      "close_fd",
+      "physical_text",
+      "register_directory",
+      "directory",
+      "parent",
+      "metadata",
+      "absent",
+      "mem_available",
+      "resources",
+      "source_resources",
+      "read_whole",
+      "capture",
+      "header_names",
+      "includes_qualified",
+      "recheck_inputs",
+      "output_charge",
+      "create_output",
+      "write_new",
+      "encoded",
+      "emit"
+    ],
+    "helperAndGlobalBodyBytes": 20111,
+    "helperAndGlobalBodySHA256": "0371efab01267f0914481acaa768e8f16a44477d727b5af4eeff8194b1200409",
+    "helperAndGlobalBodyExact": true,
+    "oldEmbeddedPacketUTF8Base64RoundtripExact": true,
+    "newEmbeddedPacketUTF8Base64RoundtripExact": true,
+    "allThreeSuccessorWholeGitReadbacksExact": true
+  },
+  "preserved": {
+    "sourceFiles": 2074,
+    "sdkFiles": 787,
+    "directSourceFiles": 1323,
+    "moduleMetadataFiles": 12,
+    "assemblySources": 60,
+    "everyRetainedInputRowModeSizeHashAndOrderExact": true,
+    "optionalFivePathsAndHeaderScopeExact": true,
+    "currentSDKMapAndMetadataTranslationsExact": true,
+    "allResourceValuesAndFixedOutputPathsExact": true,
+    "proposedRuntimeCommandEnvironmentAndDefaultCorrectnessExact": true,
+    "CGO_ENABLED": "1 unchanged; the selected graph has no Cgo inputs and new Cgo reachability still refuses",
+    "sourceHelperDefinitions": 26,
+    "ordinaryCaptureAndFinalizationLogicExact": true,
+    "sourceBasename": "capture_causal6_sources.py",
+    "schemaAndStatusStringsUnchanged": true,
+    "originalFailureAndPreviousSourcesImmutable": true,
+    "noSourceExecutionOrCompilerOrTest": true
+  },
+  "semanticBasis": {
+    "actualPrimarySource": {
+      "gitBlob": "2473c243e311599b123fdd358953944c8e48f679",
+      "bytes": 81728,
+      "sha256": "ce0bfdd1686ff4d58fd013848066a27b509d76ada665712fbb2746d101537172"
+    },
+    "actualPrimaryReadQualification": {
+      "gitBlob": "e12b1b2c21061eca6c46deb50d201a355f57c64f",
+      "bytes": 2524,
+      "sha256": "4ed6dfed0e3475374a4b744b758c51f632ccdec6759e11462cbc5533b6fee4b3"
+    },
+    "historicalToolInventory": {
+      "gitBlob": "c3f1292a81c5691d77c8055ed4a342e297b99b0a",
+      "bytes": 3116,
+      "sha256": "3a33a69f4110e9d32fb7c1a88219756b0751eb97127adff5b6a15d76791de233"
+    },
+    "currentFailedCaptureTool": {
+      "gitBlob": "5d1ec2f06655cb5f17ea105c2852757602d0873e",
+      "bytes": 1180,
+      "sha256": "cf156d6edf32834cdc04cefd10bcad35502afb111e55c158ffdb62ef9cf6573d"
+    },
+    "currentFailedCaptureStdout": {
+      "gitBlob": "6b48203d4474c8ead1bf7a4398094105de5916fc",
+      "bytes": 543,
+      "sha256": "dcc757f33a51b46fb6c7199e6fbb9ab4fad98187d395df4524d9b1afa9d21425"
+    }
+  },
+  "semanticConclusion": "The retained actual Go test driver constructs cmd/internal/test2json.Converter in-process for -json and directs test stdout/stderr to it. A separate pkg/tool/linux_arm64/test2json executable is not an input of that route. Default vet has a real base.Tool(\"vet\") lookup and action dependency and remains in the fixed five-tool set. This correction removes the invalid required file; it neither disables JSON/vet nor supplies a substitute binary."
+}
