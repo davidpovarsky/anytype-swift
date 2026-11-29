@@ -1,0 +1,78 @@
+{
+  "allMandatory": true,
+  "allNOT_RUN": true,
+  "childCount": 14,
+  "children": [
+    {
+      "names": [
+        "semantic-veto",
+        "stale-guard"
+      ],
+      "parent": "TestStructuralEditorGroupPreparedRejectsWholeGroupBeforeReservation"
+    },
+    {
+      "names": [
+        "wrong-projection",
+        "head-before-prepare",
+        "head-after-prepare",
+        "operation-collision"
+      ],
+      "parent": "TestStructuralEditorGroupPreparedRejectsStaleAndImmutableIntent"
+    },
+    {
+      "names": [
+        "revoked-writer",
+        "current-write-gate",
+        "foreign-store",
+        "cancelled"
+      ],
+      "parent": "TestStructuralEditorGroupPreparedChecksCurrentWriterAndJournalGeneration"
+    },
+    {
+      "names": [
+        "wrong-header",
+        "different-plaintext"
+      ],
+      "parent": "TestStructuralEditorGroupPreparedJournalCannotAuthorizeAnotherEnvelope"
+    },
+    {
+      "names": [
+        "future-history-node",
+        "future-causal-window"
+      ],
+      "parent": "TestStructuralEditorGroupPreparedRefusesFutureCaptureAndWindowExhaustion"
+    }
+  ],
+  "goRunFilter": "^(TestStructuralEditorGroupPreparedFirstEnvelopeMatchesActualReplay|TestStructuralEditorGroupPreparedLostReplyReconcilesFirstEnvelopeOnce|TestStructuralEditorGroupPreparedRejectsWholeGroupBeforeReservation|TestStructuralEditorGroupPreparedRejectsStaleAndImmutableIntent|TestStructuralEditorGroupPreparedChecksCurrentWriterAndJournalGeneration|TestStructuralEditorGroupPreparedJournalCannotAuthorizeAnotherEnvelope|TestStructuralEditorGroupPreparedRefusesFutureCaptureAndWindowExhaustion|TestStructuralEditorGroupPreparedCurrentWriterAndColdHistoricalReaderStaySeparate|TestStructuralEditorGroupPreparedStatusRepeatsFailedDurabilityBarrier)$",
+  "newControl": "One real DB post-commit Flush failure/status retry control; all original eight complete parent bodies and fourteen children remain unchanged.",
+  "noParallel": true,
+  "noSkip": true,
+  "oldMethodSelection": [],
+  "package": "github.com/anyproto/any-sync-sdk/internal/object",
+  "parentCount": 9,
+  "parents": [
+    "TestStructuralEditorGroupPreparedFirstEnvelopeMatchesActualReplay",
+    "TestStructuralEditorGroupPreparedLostReplyReconcilesFirstEnvelopeOnce",
+    "TestStructuralEditorGroupPreparedRejectsWholeGroupBeforeReservation",
+    "TestStructuralEditorGroupPreparedRejectsStaleAndImmutableIntent",
+    "TestStructuralEditorGroupPreparedChecksCurrentWriterAndJournalGeneration",
+    "TestStructuralEditorGroupPreparedJournalCannotAuthorizeAnotherEnvelope",
+    "TestStructuralEditorGroupPreparedRefusesFutureCaptureAndWindowExhaustion",
+    "TestStructuralEditorGroupPreparedCurrentWriterAndColdHistoricalReaderStaySeparate",
+    "TestStructuralEditorGroupPreparedStatusRepeatsFailedDurabilityBarrier"
+  ],
+  "path": "internal/object/structural_editor_group_prepared_test.go",
+  "predecessorSelection": {
+    "bytes": 2898,
+    "gitBlob": "9dddbbcdcef1d84ea89c734300882665cb70c350",
+    "sha256": "3b9fd85120c3b6bc46d2270f89f08c265a0799b82dcfdbc4f6328b62a80ecd9a"
+  },
+  "schema": "pinkha-prepared-editor-group-object-selection-v2",
+  "source": {
+    "bytes": 28252,
+    "gitBlob": "4e26fe1790991c31d461b85c46c60676ecff0943",
+    "path": "internal/object/structural_editor_group_prepared_test.go",
+    "sha256": "834d02c98d1ce6d21d475769c8c6aeb14f2925da05ac1af4708a020c58cbb512"
+  },
+  "totalEvents": 23
+}

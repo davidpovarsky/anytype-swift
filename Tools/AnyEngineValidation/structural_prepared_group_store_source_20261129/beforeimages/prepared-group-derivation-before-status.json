@@ -1,0 +1,107 @@
+{
+  "fixtureSelfAudit": {
+    "after": {
+      "bytes": 23532,
+      "gitBlob": "ad453479a3f3f7f809a7bb592bef39308c6f7650",
+      "sha256": "a14be90c92ee30b9a11293eead304188383f585648f8fc3966c18d3d88a42584"
+    },
+    "before": {
+      "bytes": 23336,
+      "gitBlob": "81034aa788447102e9f601363a6954b9d0f5e1f6",
+      "sha256": "c5d5a1e054e77bf53b66bb69119f92f5b598ea8252490f9807591c48e96b1e2d"
+    },
+    "edits": [
+      {
+        "after": "\trequire.Equal(t,\"captured\",view.Blocks[0].DisplayText)",
+        "before": "\trequire.Equal(t,\"שלום 🌱\",view.Blocks[0].DisplayText)"
+      },
+      {
+        "after": "func editorPreparedGroupPosition(t *testing.T,f *activationNativeFixture) crdt.StructuralProjectionPosition {\n\tt.Helper()\n\ttree:=f.obj.Tree();tree.Lock();defer tree.Unlock()\n\treturn f.obj.Controller().StructuralProjectionPosition()\n}\n\nfunc TestStructuralEditorGroupPreparedFirstEnvelopeMatchesActualReplay",
+        "before": "func TestStructuralEditorGroupPreparedFirstEnvelopeMatchesActualReplay"
+      },
+      {
+        "after": "position:=editorPreparedGroupPosition(t,f)",
+        "before": "position:=f.obj.Controller().StructuralProjectionPosition()"
+      },
+      {
+        "after": "require.Equal(t,position,editorPreparedGroupPosition(t,f))",
+        "before": "require.Equal(t,position,f.obj.Controller().StructuralProjectionPosition())"
+      }
+    ],
+    "scope": "Before any parse/run: actual capture helper displays captured; test-only position reads now follow the existing Object lock contract.",
+    "wholeInverse": true
+  },
+  "fullFutureCaptureBudgetSelfAudit": {
+    "after": {
+      "bytes": 30393,
+      "gitBlob": "02bbeebab1379cbc937b7a14f5913719bdfbef3f",
+      "sha256": "f8d02b9fedefcbc2232ad77e7f7d975d8a6ad7c38afd16dec7439f757ec83bc0"
+    },
+    "before": {
+      "bytes": 29211,
+      "gitBlob": "badd0136e04092efa96460152403a887623c4709",
+      "sha256": "89a496a34e98de65b79d6b6c61b74f63f9653bfd7f4eafe0b0d9e265443c5a7f"
+    },
+    "edits": [
+      {
+        "after": "\t\"context\"\n\t\"encoding/json\"\n\t\"errors\"",
+        "before": "\t\"context\"\n\t\"errors\""
+      },
+      {
+        "after": "func structuralEditorGroupFutureHistoryFits(epoch *structuralVerifiedEditorEpoch,\n\tentry *migrationintent.PreparedStructuralEditorGroup,native *structuralEditorPreparedNative,\n\tlimits StructuralHistoryLimits) error {\n\tif !limits.valid() || epoch==nil || epoch.prefix==nil || epoch.seed==nil || epoch.seed.cells==nil ||\n\t\tentry==nil || native==nil { return ErrStructuralHistoryBound }\n\thistory:=epoch.prefix.history\n\tif len(history.Records)==0 || len(history.Records)>=limits.Nodes { return ErrStructuralHistoryBound }\n\ttotal:=0",
+        "before": "func structuralEditorGroupFutureHistoryFits(history StructuralHistorySnapshot,\n\tentry *migrationintent.PreparedStructuralEditorGroup,native *structuralEditorPreparedNative,\n\tlimits StructuralHistoryLimits) error {\n\tif !limits.valid() || entry==nil || native==nil || len(history.Records)==0 ||\n\t\tlen(history.Records)>=limits.Nodes { return ErrStructuralHistoryBound }\n\ttotal:=0"
+      },
+      {
+        "after": "\tif err:=charge(entry.Raw,entry.Payload,native.node,false);err!=nil { return err }\n\t// Capture also charges its canonical causal digest. Both the seed-prefix\n\t// and epoch capture run after append, with different covered ID vectors.\n\t// The candidate follows every current head, hence is last in causal order.\n\tnodes:=make([]structural.NativeCausalNode,0,len(history.Records)+1)\n\tfor _,record:=range history.Records {\n\t\tnode:=record.Node;node.Editor=nil;nodes=append(nodes,node)\n\t}\n\tnode:=native.node;node.Editor=nil;nodes=append(nodes,node)\n\tfor _,covered:=range []struct{activation string;ancestors []string}{\n\t\t{history.Activation,history.Ancestors},\n\t\t{epoch.epochCID,epoch.seed.cells.checkpoint.Ancestors},\n\t} {\n\t\tinput:=struct {\n\t\t\tScope structural.Scope; Activation string; Ancestors,Frontier []string\n\t\t\tNodes []structural.NativeCausalNode\n\t\t}{history.Scope,covered.activation,covered.ancestors,[]string{entry.ChangeID},nodes}\n\t\tbody,err:=json.Marshal(input)\n\t\tif err!=nil { return err }\n\t\tif len(body)>limits.TotalBytes-total { return ErrStructuralHistoryBound }\n\t}\n\treturn nil\n}",
+        "before": "\treturn charge(entry.Raw,entry.Payload,native.node,false)\n}"
+      },
+      {
+        "after": "structuralEditorGroupFutureHistoryFits(epoch,entry,native,",
+        "before": "structuralEditorGroupFutureHistoryFits(epoch.prefix.history,entry,native,"
+      }
+    ],
+    "inverse": true,
+    "purpose": "Self-audit: include exact seed and epoch causal digest bytes in future capture admission; no publication/runtime existed for the draft."
+  },
+  "nativeAuthority": "Object's actual tree, private Store generation, original CheckCurrentWrite/PreparedContext/CheckPreparedPayload, verified signed epoch/history/current projection and full fixed semantic preflight. The candidate has no local OrderId/AddSeq until actual storage.",
+  "newSourceNotAnInverseClaim": "This is an isolated new Object implementation. Only the listed original owner/stored helpers and the separate pure preflight functions have an exact donor derivation; no whole-file equivalence to a prior producer is claimed.",
+  "originalOwnerAndStorageHelpers": {
+    "ownerAfter": "func (o *Object) structuralEditorGroupOwnerLocked(ctx context.Context, tree objecttree.ObjectTree,\n\tjournal *migrationintent.Store, binding migrationintent.StructuralEditorGroupBinding) error {\n\tif ctx == nil || tree == nil || tree != o.tree || journal == nil || o.ctrl == nil ||\n\t\to.signKey == nil || o.ctrl.ObjectId() != tree.Id() ||\n\t\tbinding.ObjectID != tree.Id() || binding.SpaceID != o.spaceId ||\n\t\tbinding.AccountID != o.signKey.GetPublic().Account() ||\n\t\ttree.Storage() == nil || tree.Storage().Id() != tree.Id() ||\n\t\ttree.Header() == nil || tree.Header().Id != tree.Id() ||\n\t\to.plaintextSpecFor(tree) != nil {\n\t\treturn ErrStructuralEditorGroupRecord\n\t}\n\tif err := ctx.Err(); err != nil { return err }\n\tif o.closed { return ErrClosed }\n\tif o.deleted { return ErrDeleted }\n\tif err := journal.CheckStructuralEditorGroupBinding(binding); err != nil { return err }\n\tif o.writeGate != nil {\n\t\tif err := o.writeGate(); err != nil { return err }\n\t}\n\treturn commitguard.CheckCurrentWrite(ctx, tree, o.signKey.GetPublic())\n}\n",
+    "ownerBefore": "func (o *Object) structuralActivationOwnerLocked(ctx context.Context, tree objecttree.ObjectTree,\n\tjournal *migrationintent.Store, binding migrationintent.StructuralActivationBinding) error {\n\tif ctx == nil || tree == nil || tree != o.tree || journal == nil || o.ctrl == nil ||\n\t\to.signKey == nil || o.ctrl.ObjectId() != tree.Id() ||\n\t\tbinding.ObjectID != tree.Id() || binding.SpaceID != o.spaceId ||\n\t\tbinding.AccountID != o.signKey.GetPublic().Account() ||\n\t\ttree.Storage() == nil || tree.Storage().Id() != tree.Id() ||\n\t\ttree.Header() == nil || tree.Header().Id != tree.Id() ||\n\t\to.plaintextSpecFor(tree) != nil {\n\t\treturn ErrStructuralActivationRecord\n\t}\n\tif err := ctx.Err(); err != nil { return err }\n\tif o.closed { return ErrClosed }\n\tif o.deleted { return ErrDeleted }\n\tif err := journal.CheckStructuralActivationBinding(binding); err != nil { return err }\n\tif o.writeGate != nil {\n\t\tif err := o.writeGate(); err != nil { return err }\n\t}\n\treturn commitguard.CheckCurrentWrite(ctx, tree, o.signKey.GetPublic())\n}\n",
+    "storedAfter": "func (o *Object) structuralEditorGroupStoredLocked(ctx context.Context,\n\tentry *migrationintent.PreparedStructuralEditorGroup) (bool, error) {\n\tfound, err := o.tree.Storage().Has(ctx, entry.ChangeID)\n\tif err != nil || !found { return false, err }\n\tstored, err := o.tree.Storage().Get(ctx, entry.ChangeID)\n\tif err != nil { return false, err }\n\tif stored.Id != entry.ChangeID || stored.AddSeq == 0 || stored.OrderId == \"\" ||\n\t\t!bytes.Equal(stored.RawChange, entry.Raw) {\n\t\treturn false, ErrStructuralEditorGroupRecord\n\t}\n\treturn true, nil\n}\n",
+    "storedBefore": "func (o *Object) structuralActivationStoredLocked(ctx context.Context,\n\tentry *migrationintent.PreparedStructuralActivation) (bool, error) {\n\tfound, err := o.tree.Storage().Has(ctx, entry.ChangeID)\n\tif err != nil || !found { return false, err }\n\tstored, err := o.tree.Storage().Get(ctx, entry.ChangeID)\n\tif err != nil { return false, err }\n\tif stored.Id != entry.ChangeID || stored.AddSeq == 0 || stored.OrderId == \"\" ||\n\t\t!bytes.Equal(stored.RawChange, entry.Raw) {\n\t\treturn false, ErrStructuralActivationRecord\n\t}\n\treturn true, nil\n}\n"
+  },
+  "originalOwnerBasis": {
+    "bytes": 26321,
+    "gitBlob": "37eff67f5bd6eff1c91dd663865301860f39248d",
+    "path": "internal/object/structural_activation_record.go",
+    "sha256": "b1329c2fdd18e62ff49b47fd98a15af9d12f737549dac9f05cea38e7c6ffb018"
+  },
+  "originalPublishedFilesChanged": [],
+  "parseCompileRuntime": false,
+  "preflight": {
+    "bytes": 20162,
+    "gitBlob": "73541b24bac4ac7b8dac67794f63a1cbd5f37ad0",
+    "path": "internal/structural/editor_lifecycle_prepared.go",
+    "sha256": "777b9a81f2373f67ef25312e3df3cd7159a0f296cbda53f2bc03ef33d53801c7"
+  },
+  "preflightProof": {
+    "bytes": 19118,
+    "gitBlob": "378c528cdb5f8b6ad6bf2ccd939ac622cb8c7454",
+    "sha256": "7d138c9b86c8006f79d24db20ce1d2b6690da0f6d4d334cc918fdc99ea3c9b28"
+  },
+  "production": {
+    "bytes": 30393,
+    "gitBlob": "02bbeebab1379cbc937b7a14f5913719bdfbef3f",
+    "path": "internal/object/structural_editor_group_prepared.go",
+    "sha256": "f8d02b9fedefcbc2232ad77e7f7d975d8a6ad7c38afd16dec7439f757ec83bc0"
+  },
+  "schema": "pinkha-prepared-editor-group-object-source-derivation-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_COMPILED_OR_RUN",
+  "tests": {
+    "bytes": 23532,
+    "gitBlob": "ad453479a3f3f7f809a7bb592bef39308c6f7650",
+    "path": "internal/object/structural_editor_group_prepared_test.go",
+    "sha256": "a14be90c92ee30b9a11293eead304188383f585648f8fc3966c18d3d88a42584"
+  }
+}

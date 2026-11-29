@@ -1,0 +1,123 @@
+{
+  "schema": "pinkha-prepared-editor-group-root-source-review-v1",
+  "date": "2026-11-29",
+  "reviewer": "/root",
+  "status": "CLEAR_SCOPED_SOURCE_AFTER_STATUS_DURABILITY_CORRECTION_NOT_RUNTIME_ADMISSION",
+  "scope": "Whole new Object prepared GROUP producer and nine-parent native fixture; candidate preflight reviewed with the separately closed N peer. Source review and actual syntax only; no behavioral acceptance or source-map installation.",
+  "inputs": {
+    "producer": {
+      "bytes": 30707,
+      "gitBlob": "6b74061ff9c6c001a7601d5ef6eea333f7ac68d5",
+      "sha256": "59aebe5ecccaac4d237f92907a3479d0488f5c35b32e7d5aee4bd7d812841195"
+    },
+    "tests": {
+      "bytes": 28252,
+      "gitBlob": "4e26fe1790991c31d461b85c46c60676ecff0943",
+      "sha256": "834d02c98d1ce6d21d475769c8c6aeb14f2925da05ac1af4708a020c58cbb512"
+    },
+    "contract": {
+      "gitBlob": "7f492e4fc8d245bc23f8abc16061ff1ab5da9332",
+      "bytes": 13876,
+      "sha256": "29bf13b3f6bf714190b065fb96da97be793c1372d5cd673a4597098c2706f924"
+    },
+    "derivation": {
+      "gitBlob": "1200e762c50fceaedc6f90996de77596c2e3e859",
+      "bytes": 18890,
+      "sha256": "d6bb42ed2a30cdc25ea9595768dbe7f0f7bd3cb5382e7cf4f7a2aadc04dc4304"
+    },
+    "selection": {
+      "gitBlob": "3f2ff95f9eaa7b60e78e90e42e8fcb11bf41629f",
+      "bytes": 3398,
+      "sha256": "1a6e6d8fce9b0115295f77990abd6968a48f4614bc745ee27eeafc7f7fc8bd68"
+    },
+    "preflight": {
+      "gitBlob": "73541b24bac4ac7b8dac67794f63a1cbd5f37ad0",
+      "bytes": 20162,
+      "sha256": "777b9a81f2373f67ef25312e3df3cd7159a0f296cbda53f2bc03ef33d53801c7"
+    },
+    "preflightPeer": {
+      "gitBlob": "389fe9a4a8ada4b530391dfab3259e2f76b8ac9e",
+      "bytes": 13446,
+      "sha256": "791cf8292c7008e790df43fcbf17e3abce87f92f7de08b576fba876eee68f08d"
+    }
+  },
+  "finding": {
+    "origin": "Root source review, not observed runtime failure",
+    "problem": "Status could report a logically committed but unsuccessfully checkpointed private reservation as prepared after Load. Commit already repeated the barrier before native append.",
+    "correction": "Status repeats the actual complete journal EnsureDurable barrier and current owner admission before any receipt.",
+    "proof": {
+      "fullProducerForwardInverseExact": true,
+      "producerOriginal": {
+        "bytes": 30393,
+        "gitBlob": "02bbeebab1379cbc937b7a14f5913719bdfbef3f",
+        "sha256": "f8d02b9fedefcbc2232ad77e7f7d975d8a6ad7c38afd16dec7439f757ec83bc0"
+      },
+      "producerCorrected": {
+        "bytes": 30707,
+        "gitBlob": "6b74061ff9c6c001a7601d5ef6eea333f7ac68d5",
+        "sha256": "59aebe5ecccaac4d237f92907a3479d0488f5c35b32e7d5aee4bd7d812841195"
+      },
+      "producerDeltaBytes": 314,
+      "onlyProducerFunction": "StructuralEditorGroupStatus",
+      "originalPrefixUnchangedBytes": 28574,
+      "edits": [
+        {
+          "after": "\tnative,err:=o.structuralEditorGroupVerifyPreparedLocked(ctx,journal,entry,request,payload)\n\tif err!=nil { return nil,err }\n\t// A logically committed row from a failed earlier checkpoint is not yet\n\t// a prepared status. Repeat the real full barrier before any receipt.\n\tif err=journal.EnsureDurable(ctx);err!=nil { return nil,err }\n\tif err=o.structuralEditorGroupOwnerLocked(ctx,tree,journal,request.Binding);err!=nil { return nil,err }\n\tfound,err:=o.structuralEditorGroupStoredLocked(ctx,entry)",
+          "before": "\tnative,err:=o.structuralEditorGroupVerifyPreparedLocked(ctx,journal,entry,request,payload)\n\tif err!=nil { return nil,err }\n\tfound,err:=o.structuralEditorGroupStoredLocked(ctx,entry)"
+        }
+      ],
+      "completeTestForwardInverseExact": true,
+      "testOriginal": {
+        "bytes": 23532,
+        "gitBlob": "ad453479a3f3f7f809a7bb592bef39308c6f7650",
+        "sha256": "a14be90c92ee30b9a11293eead304188383f585648f8fc3966c18d3d88a42584"
+      },
+      "testCorrected": {
+        "bytes": 28252,
+        "gitBlob": "4e26fe1790991c31d461b85c46c60676ecff0943",
+        "sha256": "834d02c98d1ce6d21d475769c8c6aeb14f2925da05ac1af4708a020c58cbb512"
+      },
+      "testAppendBytes": 4643,
+      "oldEightCompleteBodiesUnchanged": true,
+      "parentNamesMatchSelection": true,
+      "parentCount": 9,
+      "childCount": 14,
+      "allEventsNOT_RUN": 23,
+      "noSkip": true,
+      "noParallel": true
+    },
+    "control": "Real separately opened any-store DB, actual migrationintent journal generation, logical WriteTx reservation, post-transaction full-checkpoint failure injection only. Status and Commit continue refusing while failure is active; after a successful real full Flush, Status preserves the entire first envelope and still performs zero native append."
+  },
+  "reviewed": {
+    "intentOwnership": "Bounded group encoding and owned parent vector precede journal I/O. Encoded payload is the sole Object intent afterward; original mutable Group is cleared.",
+    "authority": "Object/tree/controller/native header/storage identities, current account/space/key, write gate, private Store binding and current ACL are independently checked. Journal bytes and caller comparisons never confer native authority.",
+    "envelope": "First exact CID/raw/signature/plaintext/epoch/parents/timestamp/fingerprint are checked against the actual native builder and prepared-payload guard. New lifecycle groups cannot use snapshot/derived envelopes or a nonroot snapshot base.",
+    "candidate": "Candidate VersionId is empty and AddSeq zero; no fabricated local storage position. Current signed prefix and whole-state semantic fold are recaptured; preflight checks complete candidate semantics and original encoding bounds before first reservation or native append.",
+    "budget": "Future signed-history capture checks the prospective raw/plain/Codec charge plus canonical seed-prefix and retagged-epoch digest representations, as well as node/event caps. Runtime boundary controls remain required.",
+    "durability": "Prepare durably retains the first immutable envelope; duplicate reservations re-establish the barrier. Commit repeats full durability and current owner/frontier/projection fences before one guarded native append. Status now also repeats full durability.",
+    "uncertainEffects": "Any uncertain native effect retains typed record identity and reconciliation state. A found first envelope is reconciled without re-appending. No result asserts a continuing writer lease, qualified projection or final global conflict acceptance.",
+    "reader": "Historical signed read authority remains separate from current writer/private journal authority. Native cold-read fixture limitations remain explicit.",
+    "tests": "All original eight complete parent methods/fourteen child scenarios remain byte-identical; one real DB failed-checkpoint control is added. Exact filter names match nine parents plus fourteen children, all NOT_RUN."
+  },
+  "actualSyntax": {
+    "bytes": 19956,
+    "sha256": "42ae99a5d0f8c962fbcbf71a637685f5e12d0827bc61dc30370455ef91dcb941",
+    "gitBlob": "a5b9c955e1b8a22043b35bfe2b33dd0e55907ae4"
+  },
+  "remaining": {
+    "behavioralEvents": 23,
+    "state": "NOT_RUN",
+    "futureByteBudgetControls": "Independent future TotalBytes and digest-only boundary negatives are not yet present; Nodes/Events controls do not replace these.",
+    "integratedReader": "Real ANY/SDK Store close/reopen and public service controls remain separate in-progress work.",
+    "scopeNotCertified": [
+      "FullNative11",
+      "full C–E completion",
+      "live account transfer",
+      "FilesV2 cloud quota",
+      "installed public API",
+      "UI gestures",
+      "signed release"
+    ]
+  },
+  "independentDerivationNote": "The recorded edit matches two producer locations before correction, so Root applied the one declared insertion only inside the exact StructuralEditorGroupStatus function and compared the entire original prefix/successor/inverse. No global replacement or partial-body proof is used."
+}

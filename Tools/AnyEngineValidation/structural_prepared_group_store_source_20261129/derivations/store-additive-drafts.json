@@ -1,0 +1,69 @@
+{
+  "ANYCommentPrecision": {
+    "after": "\t// The first Undo's complete receipt is reconstructed from native history.\n\t// Redo targets the same row again; the exact receipt requires that target's\n\t// complete current guard even though the binding is presently retired.\n",
+    "afterPin": {
+      "bytes": 27844,
+      "gitBlob": "360fac548df454eefd6dead765b68ad57c9e2f4c",
+      "sha256": "3b155b2b2db879d9b0eae4ab290e4c49c16601e034322e79ef989424de60c3b5"
+    },
+    "assertionsChanged": false,
+    "before": "\t// The first Undo's complete receipt is reconstructed from native history.\n\t// Its inverse has one written-field guard: there are no active targets\n\t// in the retired binding that would require a whole-row move guard.\n",
+    "beforePin": {
+      "bytes": 27836,
+      "gitBlob": "dcbf028bdd7bbcead88e8a27246e2b19f056dba1",
+      "sha256": "c3bc2bd3e0abe6d821cbd3209e139c8d9af9599d7b37717b17df8b3542ab71a6"
+    },
+    "wholeForwardInverseExact": true
+  },
+  "currentANYAssertionSuccessor": {
+    "bytes": 27993,
+    "gitBlob": "dab0c7d7a1b402305bfee92cd5255cd69f2933af",
+    "sha256": "a3e81a4c01b155b564e84b5ea88c15797a07a5692091bb58eb82cc070b53a50e"
+  },
+  "guardOwnership": {
+    "after": {
+      "bytes": 5900,
+      "gitBlob": "9d0d842b1349151aa9c1b94201c6e7bf449d8d7d",
+      "sha256": "2eea39ff72660a79f27e0fac59f1c47d5b287ff972330a64a80ae84db360f38c"
+    },
+    "append": "\n\n// OwnStructuralEditorGroupRequest validates and owns mutable intent before a\n// Store wrapper performs journal/cache I/O. It supplies no native authority:\n// each actual Object method independently re-encodes and verifies this intent.\nfunc OwnStructuralEditorGroupRequest(request StructuralEditorGroupRequest) (\n\tStructuralEditorGroupRequest,error) {\n\towned,_,err:=structuralEditorGroupOwnIntent(request)\n\tif err!=nil { return StructuralEditorGroupRequest{},err }\n\t// The original encoder above has already checked every count/value and\n\t// the complete canonical group/native payload size before this copy.\n\traw,err:=json.Marshal(request.Group)\n\tif err!=nil || len(raw)>request.Limits.GroupBytes {\n\t\treturn StructuralEditorGroupRequest{},structural.ErrLimit\n\t}\n\tif err=json.Unmarshal(raw,&owned.Group);err!=nil {\n\t\treturn StructuralEditorGroupRequest{},ErrStructuralEditorGroupRecord\n\t}\n\treturn owned,nil\n}\n",
+    "before": {
+      "bytes": 4972,
+      "gitBlob": "4c8a4269b34e6d1d878a7a3c731386bf6ef1615c",
+      "sha256": "5182bae197001ad5a32d2129b545c390322c75e4c0efb473c46364e2ac2673e5"
+    },
+    "importEdit": {
+      "after": "\t\"context\"\n\t\"encoding/json\"\n\t\"errors\"",
+      "before": "\t\"context\"\n\t\"errors\""
+    },
+    "originalDeclarationsUnchanged": true,
+    "wholeInverseExact": true
+  },
+  "noOriginalProductFilesModified": true,
+  "publicTypedConflict": {
+    "after": {
+      "bytes": 7348,
+      "gitBlob": "7a5477d5a125ec210867bffd86a69830bc4fccf1",
+      "sha256": "e3724f0d53dda629fa32ebd2de041ec6339611892b8fd7723dafe5626d000f6c"
+    },
+    "append": "\n\n// Conflict contains only bounded native identity and the reducer's typed\n// outcome. It never prints encrypted envelopes, plaintext groups or keys.\ntype StructuralEditorConflict struct {\n\tChangeID,Status,Code string\n}\nfunc (e *StructuralEditorConflict) Error() string {\n\treturn \"space: structural group \"+e.ChangeID+\" refused: \"+e.Status+\"/\"+e.Code\n}\nfunc (e *StructuralEditorConflict) Unwrap() error { return ErrStructuralEditorRejected }\n",
+    "before": {
+      "bytes": 6816,
+      "gitBlob": "25df9ce604311a2435a601ddf9972ef4464158db",
+      "sha256": "b750d12e4cac1fb8859b3f5a3e2495639a267ed47a79609d99af07ed79ce84b5"
+    },
+    "edit": {
+      "after": "\tErrStructuralEditorUnavailable = errors.New(\"space: verified structural editor owner unavailable\")\n\tErrStructuralEditorRejected = errors.New(\"space: structural editor group was rejected\")",
+      "before": "\tErrStructuralEditorUnavailable = errors.New(\"space: verified structural editor owner unavailable\")"
+    },
+    "wholeForwardInverseExact": true,
+    "wholeInverse": true
+  },
+  "schema": "pinkha-prepared-group-store-additive-source-drafts-v1",
+  "separateAssertionProof": {
+    "bytes": 2817,
+    "gitBlob": "854e2d6f796440132b4d42f3f014791b2b6be13e",
+    "sha256": "c83e09d013e800df872a3c3d043d9984189b66d9561b141e6b890bf84dcb2ff8"
+  },
+  "status": "SOURCE_DRAFT_LINEAGE_ONLY_NO_PARSE_OR_RUNTIME"
+}

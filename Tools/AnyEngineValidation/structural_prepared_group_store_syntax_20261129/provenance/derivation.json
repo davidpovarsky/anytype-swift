@@ -1,0 +1,186 @@
+{
+  "findingAttribution": "Root source review identified that successful Status could follow Load without re-establishing a previously failed full journal checkpoint. No runtime failure was observed. The exact Status-only barrier and independent real-DB control strengthen the contract; Commit's original pre-append barrier was already present.",
+  "fixtureSelfAudit": {
+    "after": {
+      "bytes": 23532,
+      "gitBlob": "ad453479a3f3f7f809a7bb592bef39308c6f7650",
+      "sha256": "a14be90c92ee30b9a11293eead304188383f585648f8fc3966c18d3d88a42584"
+    },
+    "before": {
+      "bytes": 23336,
+      "gitBlob": "81034aa788447102e9f601363a6954b9d0f5e1f6",
+      "sha256": "c5d5a1e054e77bf53b66bb69119f92f5b598ea8252490f9807591c48e96b1e2d"
+    },
+    "edits": [
+      {
+        "after": "\trequire.Equal(t,\"captured\",view.Blocks[0].DisplayText)",
+        "before": "\trequire.Equal(t,\"שלום 🌱\",view.Blocks[0].DisplayText)"
+      },
+      {
+        "after": "func editorPreparedGroupPosition(t *testing.T,f *activationNativeFixture) crdt.StructuralProjectionPosition {\n\tt.Helper()\n\ttree:=f.obj.Tree();tree.Lock();defer tree.Unlock()\n\treturn f.obj.Controller().StructuralProjectionPosition()\n}\n\nfunc TestStructuralEditorGroupPreparedFirstEnvelopeMatchesActualReplay",
+        "before": "func TestStructuralEditorGroupPreparedFirstEnvelopeMatchesActualReplay"
+      },
+      {
+        "after": "position:=editorPreparedGroupPosition(t,f)",
+        "before": "position:=f.obj.Controller().StructuralProjectionPosition()"
+      },
+      {
+        "after": "require.Equal(t,position,editorPreparedGroupPosition(t,f))",
+        "before": "require.Equal(t,position,f.obj.Controller().StructuralProjectionPosition())"
+      }
+    ],
+    "scope": "Before any parse/run: actual capture helper displays captured; test-only position reads now follow the existing Object lock contract.",
+    "wholeInverse": true
+  },
+  "fullFutureCaptureBudgetSelfAudit": {
+    "after": {
+      "bytes": 30393,
+      "gitBlob": "02bbeebab1379cbc937b7a14f5913719bdfbef3f",
+      "sha256": "f8d02b9fedefcbc2232ad77e7f7d975d8a6ad7c38afd16dec7439f757ec83bc0"
+    },
+    "before": {
+      "bytes": 29211,
+      "gitBlob": "badd0136e04092efa96460152403a887623c4709",
+      "sha256": "89a496a34e98de65b79d6b6c61b74f63f9653bfd7f4eafe0b0d9e265443c5a7f"
+    },
+    "edits": [
+      {
+        "after": "\t\"context\"\n\t\"encoding/json\"\n\t\"errors\"",
+        "before": "\t\"context\"\n\t\"errors\""
+      },
+      {
+        "after": "func structuralEditorGroupFutureHistoryFits(epoch *structuralVerifiedEditorEpoch,\n\tentry *migrationintent.PreparedStructuralEditorGroup,native *structuralEditorPreparedNative,\n\tlimits StructuralHistoryLimits) error {\n\tif !limits.valid() || epoch==nil || epoch.prefix==nil || epoch.seed==nil || epoch.seed.cells==nil ||\n\t\tentry==nil || native==nil { return ErrStructuralHistoryBound }\n\thistory:=epoch.prefix.history\n\tif len(history.Records)==0 || len(history.Records)>=limits.Nodes { return ErrStructuralHistoryBound }\n\ttotal:=0",
+        "before": "func structuralEditorGroupFutureHistoryFits(history StructuralHistorySnapshot,\n\tentry *migrationintent.PreparedStructuralEditorGroup,native *structuralEditorPreparedNative,\n\tlimits StructuralHistoryLimits) error {\n\tif !limits.valid() || entry==nil || native==nil || len(history.Records)==0 ||\n\t\tlen(history.Records)>=limits.Nodes { return ErrStructuralHistoryBound }\n\ttotal:=0"
+      },
+      {
+        "after": "\tif err:=charge(entry.Raw,entry.Payload,native.node,false);err!=nil { return err }\n\t// Capture also charges its canonical causal digest. Both the seed-prefix\n\t// and epoch capture run after append, with different covered ID vectors.\n\t// The candidate follows every current head, hence is last in causal order.\n\tnodes:=make([]structural.NativeCausalNode,0,len(history.Records)+1)\n\tfor _,record:=range history.Records {\n\t\tnode:=record.Node;node.Editor=nil;nodes=append(nodes,node)\n\t}\n\tnode:=native.node;node.Editor=nil;nodes=append(nodes,node)\n\tfor _,covered:=range []struct{activation string;ancestors []string}{\n\t\t{history.Activation,history.Ancestors},\n\t\t{epoch.epochCID,epoch.seed.cells.checkpoint.Ancestors},\n\t} {\n\t\tinput:=struct {\n\t\t\tScope structural.Scope; Activation string; Ancestors,Frontier []string\n\t\t\tNodes []structural.NativeCausalNode\n\t\t}{history.Scope,covered.activation,covered.ancestors,[]string{entry.ChangeID},nodes}\n\t\tbody,err:=json.Marshal(input)\n\t\tif err!=nil { return err }\n\t\tif len(body)>limits.TotalBytes-total { return ErrStructuralHistoryBound }\n\t}\n\treturn nil\n}",
+        "before": "\treturn charge(entry.Raw,entry.Payload,native.node,false)\n}"
+      },
+      {
+        "after": "structuralEditorGroupFutureHistoryFits(epoch,entry,native,",
+        "before": "structuralEditorGroupFutureHistoryFits(epoch.prefix.history,entry,native,"
+      }
+    ],
+    "inverse": true,
+    "purpose": "Self-audit: include exact seed and epoch causal digest bytes in future capture admission; no publication/runtime existed for the draft."
+  },
+  "immediatePredecessor": {
+    "bytes": 10099,
+    "gitBlob": "a94ccac4bf4ceb3819d06f430583cbf8b10ce458",
+    "sha256": "123eda0dc54e0a552ba7f6e1bfe8f630b1b2ec41c37513ccc9c57306a0457485"
+  },
+  "nativeAuthority": "Object's actual tree, private Store generation, original CheckCurrentWrite/PreparedContext/CheckPreparedPayload, verified signed epoch/history/current projection and full fixed semantic preflight. The candidate has no local OrderId/AddSeq until actual storage.",
+  "newSourceNotAnInverseClaim": "This is an isolated new Object implementation. Only the listed original owner/stored helpers and the separate pure preflight functions have an exact donor derivation; no whole-file equivalence to a prior producer is claimed.",
+  "originalOwnerAndStorageHelpers": {
+    "ownerAfter": "func (o *Object) structuralEditorGroupOwnerLocked(ctx context.Context, tree objecttree.ObjectTree,\n\tjournal *migrationintent.Store, binding migrationintent.StructuralEditorGroupBinding) error {\n\tif ctx == nil || tree == nil || tree != o.tree || journal == nil || o.ctrl == nil ||\n\t\to.signKey == nil || o.ctrl.ObjectId() != tree.Id() ||\n\t\tbinding.ObjectID != tree.Id() || binding.SpaceID != o.spaceId ||\n\t\tbinding.AccountID != o.signKey.GetPublic().Account() ||\n\t\ttree.Storage() == nil || tree.Storage().Id() != tree.Id() ||\n\t\ttree.Header() == nil || tree.Header().Id != tree.Id() ||\n\t\to.plaintextSpecFor(tree) != nil {\n\t\treturn ErrStructuralEditorGroupRecord\n\t}\n\tif err := ctx.Err(); err != nil { return err }\n\tif o.closed { return ErrClosed }\n\tif o.deleted { return ErrDeleted }\n\tif err := journal.CheckStructuralEditorGroupBinding(binding); err != nil { return err }\n\tif o.writeGate != nil {\n\t\tif err := o.writeGate(); err != nil { return err }\n\t}\n\treturn commitguard.CheckCurrentWrite(ctx, tree, o.signKey.GetPublic())\n}\n",
+    "ownerBefore": "func (o *Object) structuralActivationOwnerLocked(ctx context.Context, tree objecttree.ObjectTree,\n\tjournal *migrationintent.Store, binding migrationintent.StructuralActivationBinding) error {\n\tif ctx == nil || tree == nil || tree != o.tree || journal == nil || o.ctrl == nil ||\n\t\to.signKey == nil || o.ctrl.ObjectId() != tree.Id() ||\n\t\tbinding.ObjectID != tree.Id() || binding.SpaceID != o.spaceId ||\n\t\tbinding.AccountID != o.signKey.GetPublic().Account() ||\n\t\ttree.Storage() == nil || tree.Storage().Id() != tree.Id() ||\n\t\ttree.Header() == nil || tree.Header().Id != tree.Id() ||\n\t\to.plaintextSpecFor(tree) != nil {\n\t\treturn ErrStructuralActivationRecord\n\t}\n\tif err := ctx.Err(); err != nil { return err }\n\tif o.closed { return ErrClosed }\n\tif o.deleted { return ErrDeleted }\n\tif err := journal.CheckStructuralActivationBinding(binding); err != nil { return err }\n\tif o.writeGate != nil {\n\t\tif err := o.writeGate(); err != nil { return err }\n\t}\n\treturn commitguard.CheckCurrentWrite(ctx, tree, o.signKey.GetPublic())\n}\n",
+    "storedAfter": "func (o *Object) structuralEditorGroupStoredLocked(ctx context.Context,\n\tentry *migrationintent.PreparedStructuralEditorGroup) (bool, error) {\n\tfound, err := o.tree.Storage().Has(ctx, entry.ChangeID)\n\tif err != nil || !found { return false, err }\n\tstored, err := o.tree.Storage().Get(ctx, entry.ChangeID)\n\tif err != nil { return false, err }\n\tif stored.Id != entry.ChangeID || stored.AddSeq == 0 || stored.OrderId == \"\" ||\n\t\t!bytes.Equal(stored.RawChange, entry.Raw) {\n\t\treturn false, ErrStructuralEditorGroupRecord\n\t}\n\treturn true, nil\n}\n",
+    "storedBefore": "func (o *Object) structuralActivationStoredLocked(ctx context.Context,\n\tentry *migrationintent.PreparedStructuralActivation) (bool, error) {\n\tfound, err := o.tree.Storage().Has(ctx, entry.ChangeID)\n\tif err != nil || !found { return false, err }\n\tstored, err := o.tree.Storage().Get(ctx, entry.ChangeID)\n\tif err != nil { return false, err }\n\tif stored.Id != entry.ChangeID || stored.AddSeq == 0 || stored.OrderId == \"\" ||\n\t\t!bytes.Equal(stored.RawChange, entry.Raw) {\n\t\treturn false, ErrStructuralActivationRecord\n\t}\n\treturn true, nil\n}\n"
+  },
+  "originalOwnerBasis": {
+    "bytes": 26321,
+    "gitBlob": "37eff67f5bd6eff1c91dd663865301860f39248d",
+    "path": "internal/object/structural_activation_record.go",
+    "sha256": "b1329c2fdd18e62ff49b47fd98a15af9d12f737549dac9f05cea38e7c6ffb018"
+  },
+  "originalPublishedFilesChanged": [],
+  "parseCompileRuntime": false,
+  "preflight": {
+    "bytes": 20162,
+    "gitBlob": "73541b24bac4ac7b8dac67794f63a1cbd5f37ad0",
+    "path": "internal/structural/editor_lifecycle_prepared.go",
+    "sha256": "777b9a81f2373f67ef25312e3df3cd7159a0f296cbda53f2bc03ef33d53801c7"
+  },
+  "preflightProof": {
+    "bytes": 19118,
+    "gitBlob": "378c528cdb5f8b6ad6bf2ccd939ac622cb8c7454",
+    "sha256": "7d138c9b86c8006f79d24db20ce1d2b6690da0f6d4d334cc918fdc99ea3c9b28"
+  },
+  "preservedCheckpoint": {
+    "contract": {
+      "bytes": 11061,
+      "gitBlob": "45c8eaf8c75171a78a44dc5d2a20c6e1d27d1a1d",
+      "sha256": "ac641fa20f9cf603a80532f11e7159d8fd9e057c595057a1b77c39f60e526085"
+    },
+    "production": {
+      "bytes": 30393,
+      "gitBlob": "02bbeebab1379cbc937b7a14f5913719bdfbef3f",
+      "path": "internal/object/structural_editor_group_prepared.go",
+      "sha256": "f8d02b9fedefcbc2232ad77e7f7d975d8a6ad7c38afd16dec7439f757ec83bc0"
+    },
+    "selection": {
+      "bytes": 2898,
+      "gitBlob": "9dddbbcdcef1d84ea89c734300882665cb70c350",
+      "sha256": "3b9fd85120c3b6bc46d2270f89f08c265a0799b82dcfdbc4f6328b62a80ecd9a"
+    },
+    "tests": {
+      "bytes": 23532,
+      "gitBlob": "ad453479a3f3f7f809a7bb592bef39308c6f7650",
+      "path": "internal/object/structural_editor_group_prepared_test.go",
+      "sha256": "a14be90c92ee30b9a11293eead304188383f585648f8fc3966c18d3d88a42584"
+    }
+  },
+  "production": {
+    "bytes": 30707,
+    "gitBlob": "6b74061ff9c6c001a7601d5ef6eea333f7ac68d5",
+    "path": "internal/object/structural_editor_group_prepared.go",
+    "sha256": "59aebe5ecccaac4d237f92907a3479d0488f5c35b32e7d5aee4bd7d812841195"
+  },
+  "schema": "pinkha-prepared-editor-group-object-source-derivation-v2",
+  "status": "SOURCE_ONLY_NOT_PARSED_COMPILED_OR_RUN",
+  "statusDurabilityCorrection": {
+    "after": {
+      "bytes": 30707,
+      "gitBlob": "6b74061ff9c6c001a7601d5ef6eea333f7ac68d5",
+      "sha256": "59aebe5ecccaac4d237f92907a3479d0488f5c35b32e7d5aee4bd7d812841195"
+    },
+    "before": {
+      "bytes": 30393,
+      "gitBlob": "02bbeebab1379cbc937b7a14f5913719bdfbef3f",
+      "sha256": "f8d02b9fedefcbc2232ad77e7f7d975d8a6ad7c38afd16dec7439f757ec83bc0"
+    },
+    "edits": [
+      {
+        "after": "\tnative,err:=o.structuralEditorGroupVerifyPreparedLocked(ctx,journal,entry,request,payload)\n\tif err!=nil { return nil,err }\n\t// A logically committed row from a failed earlier checkpoint is not yet\n\t// a prepared status. Repeat the real full barrier before any receipt.\n\tif err=journal.EnsureDurable(ctx);err!=nil { return nil,err }\n\tif err=o.structuralEditorGroupOwnerLocked(ctx,tree,journal,request.Binding);err!=nil { return nil,err }\n\tfound,err:=o.structuralEditorGroupStoredLocked(ctx,entry)",
+        "before": "\tnative,err:=o.structuralEditorGroupVerifyPreparedLocked(ctx,journal,entry,request,payload)\n\tif err!=nil { return nil,err }\n\tfound,err:=o.structuralEditorGroupStoredLocked(ctx,entry)"
+      }
+    ],
+    "inverseVerified": true,
+    "reason": "A prior logical reservation whose full Flush failed must not become prepared status through Load alone; successful Status repeats the actual full barrier and current owner admission.",
+    "scope": "Status function only"
+  },
+  "statusDurabilityFixture": {
+    "after": {
+      "bytes": 28252,
+      "gitBlob": "4e26fe1790991c31d461b85c46c60676ecff0943",
+      "sha256": "834d02c98d1ce6d21d475769c8c6aeb14f2925da05ac1af4708a020c58cbb512"
+    },
+    "append": "\n\n// This wrapper leaves the real DB, transactions and first committed row in\n// place. Only the original full checkpoint reports an injected I/O failure.\ntype editorPreparedGroupCheckpointDB struct {\n\tprojectionStore.DB\n\tflushFailure error\n\tflushCalls int\n}\n\nfunc (db *editorPreparedGroupCheckpointDB) Flush(ctx context.Context,wait time.Duration,\n\tmode projectionStore.FlushMode) error {\n\tdb.flushCalls++\n\tif wait!=0 || mode!=projectionStore.FlushModeCheckpointFull {\n\t\treturn errors.New(\"fixture: expected original full journal checkpoint\")\n\t}\n\tif _,held:=projectionStore.TxFromContext(ctx);held {\n\t\treturn errors.New(\"fixture: checkpoint must follow transaction completion\")\n\t}\n\tif db.flushFailure!=nil { return db.flushFailure }\n\treturn db.DB.Flush(ctx,wait,mode)\n}\n\nfunc TestStructuralEditorGroupPreparedStatusRepeatsFailedDurabilityBarrier(t *testing.T) {\n\tf,request,_:=editorPreparedGroupFixture(t,\"prepared-status-durability\")\n\tidentity:=f.journal.Identity()\n\tdb,err:=projectionStore.Open(f.ctx,filepath.Join(t.TempDir(),\"status-journal.db\"),\n\t\t&projectionStore.Config{ReadConcurrency:1,CacheSize:32,\n\t\t\tDurability:projectionStore.DurabilityConfig{FlushMode:projectionStore.FlushModeCheckpointFull}})\n\trequire.NoError(t,err)\n\tt.Cleanup(func(){require.NoError(t,db.Close())})\n\twrapped:=&editorPreparedGroupCheckpointDB{DB:db}\n\tjournal,err:=migrationintent.Open(f.ctx,wrapped,identity.AccountID,identity.SpaceID)\n\trequire.NoError(t,err)\n\tf.journal=journal\n\trequest.Binding.StoreID=journal.Identity().StoreID\n\trequire.NotEqual(t,identity.StoreID,request.Binding.StoreID,\n\t\t\"the fixture uses a real separately opened private journal generation\")\n\tbefore:=f.storage.appends\n\theads:=append([]string(nil),f.obj.Tree().Heads()...)\n\tposition:=editorPreparedGroupPosition(t,f)\n\tcalls:=wrapped.flushCalls\n\tfailure:=errors.New(\"fixture: full journal checkpoint failed after logical commit\")\n\twrapped.flushFailure=failure\n\n\tprepared,err:=f.obj.PrepareStructuralEditorGroup(f.ctx,journal,request)\n\trequire.ErrorIs(t,err,failure)\n\trequire.Nil(t,prepared)\n\trequire.Equal(t,calls+1,wrapped.flushCalls)\n\tfirst,err:=journal.LoadStructuralEditorGroup(f.ctx,request.Binding)\n\trequire.NoError(t,err,\"the real logical reservation committed before the failed checkpoint\")\n\trequire.NotEmpty(t,first.ChangeID)\n\trequire.Equal(t,migrationintent.Digest(first.Raw),first.RawSHA256)\n\trequire.Equal(t,before,f.storage.appends)\n\tfound,err:=f.obj.Tree().Storage().Has(f.ctx,first.ChangeID)\n\trequire.NoError(t,err)\n\trequire.False(t,found)\n\n\tstatus,err:=f.obj.StructuralEditorGroupStatus(f.ctx,journal,request)\n\trequire.ErrorIs(t,err,failure)\n\trequire.Nil(t,status,\"Load alone cannot promote an uncheckpointed reservation to prepared\")\n\trequire.Equal(t,calls+2,wrapped.flushCalls)\n\tcommitted,err:=f.obj.CommitStructuralEditorGroup(f.ctx,journal,request)\n\trequire.ErrorIs(t,err,failure)\n\trequire.Nil(t,committed)\n\trequire.Equal(t,calls+3,wrapped.flushCalls)\n\trequire.Equal(t,before,f.storage.appends)\n\trequire.Equal(t,heads,f.obj.Tree().Heads())\n\trequire.Equal(t,position,editorPreparedGroupPosition(t,f))\n\tretained,err:=journal.LoadStructuralEditorGroup(f.ctx,request.Binding)\n\trequire.NoError(t,err)\n\trequire.True(t,reflect.DeepEqual(first,retained),\n\t\t\"every first-envelope and immutable-intent field survives failed checkpoint retries\")\n\n\twrapped.flushFailure=nil\n\tstatus,err=f.obj.StructuralEditorGroupStatus(f.ctx,journal,request)\n\trequire.NoError(t,err,\"prepared status now follows the actual successful DB full checkpoint\")\n\trequire.NotNil(t,status)\n\trequire.Equal(t,calls+4,wrapped.flushCalls)\n\trequire.Equal(t,\"prepared\",status.State)\n\trequire.Equal(t,first.ChangeID,status.ChangeID)\n\trequire.Equal(t,first.RawSHA256,status.RawSHA256)\n\trequire.True(t,status.CurrentWriterCheckedAtAdmission)\n\trequire.True(t,status.CandidateSemanticsCheckedAtAdmission)\n\trequire.False(t,status.NativeRecordObserved)\n\trequire.False(t,status.CurrentWriterLeaseGranted)\n\trequire.False(t,status.ProjectionQualified)\n\trequire.False(t,status.GlobalConflictAcceptanceFinal)\n\trequire.Equal(t,before,f.storage.appends)\n\trequire.Equal(t,heads,f.obj.Tree().Heads())\n\trequire.Equal(t,position,editorPreparedGroupPosition(t,f))\n\tretained,err=journal.LoadStructuralEditorGroup(f.ctx,request.Binding)\n\trequire.NoError(t,err)\n\trequire.True(t,reflect.DeepEqual(first,retained),\n\t\t\"recovery must retain the complete first signed envelope without re-preparation\")\n\tfound,err=f.obj.Tree().Storage().Has(f.ctx,first.ChangeID)\n\trequire.NoError(t,err)\n\trequire.False(t,found)\n\tview:=editorEpochNativeRead(t,f,request.EpochCID)\n\trequire.Equal(t,request.ExpectedProjectionSHA256,view.ProjectionSHA256)\n}\n",
+    "appendBytes": 4643,
+    "before": {
+      "bytes": 23532,
+      "gitBlob": "ad453479a3f3f7f809a7bb592bef39308c6f7650",
+      "sha256": "a14be90c92ee30b9a11293eead304188383f585648f8fc3966c18d3d88a42584"
+    },
+    "importEdits": [
+      {
+        "after": "\t\"errors\"\n\t\"path/filepath\"\n\t\"reflect\"",
+        "before": "\t\"errors\"\n\t\"reflect\""
+      },
+      {
+        "after": "\t\"testing\"\n\t\"time\"\n\n\tprojectionStore \"github.com/anyproto/any-store/v2\"\n\t\"github.com/anyproto/any-sync-sdk/internal/commitguard\"",
+        "before": "\t\"testing\"\n\n\t\"github.com/anyproto/any-sync-sdk/internal/commitguard\""
+      }
+    ],
+    "inverseVerified": true,
+    "newChildren": 0,
+    "newParents": 1,
+    "unchangedOldMethods": 8
+  },
+  "tests": {
+    "bytes": 28252,
+    "gitBlob": "4e26fe1790991c31d461b85c46c60676ecff0943",
+    "path": "internal/object/structural_editor_group_prepared_test.go",
+    "sha256": "834d02c98d1ce6d21d475769c8c6aeb14f2925da05ac1af4708a020c58cbb512"
+  }
+}

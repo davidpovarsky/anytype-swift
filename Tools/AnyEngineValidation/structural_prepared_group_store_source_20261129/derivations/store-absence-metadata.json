@@ -1,0 +1,301 @@
+{
+  "contract": {
+    "edits": [
+      {
+        "after": {
+          "bytes": 27993,
+          "gitBlob": "dab0c7d7a1b402305bfee92cd5255cd69f2933af",
+          "path": "internal/pinkha/migrationnative/structural_editor_store_test.go",
+          "sha256": "a3e81a4c01b155b564e84b5ea88c15797a07a5692091bb58eb82cc070b53a50e"
+        },
+        "before": {
+          "bytes": 27844,
+          "gitBlob": "360fac548df454eefd6dead765b68ad57c9e2f4c",
+          "path": "internal/pinkha/migrationnative/structural_editor_store_test.go",
+          "sha256": "3b155b2b2db879d9b0eae4ab290e4c49c16601e034322e79ef989424de60c3b5"
+        },
+        "path": [
+          "sources",
+          5
+        ]
+      },
+      {
+        "after": {
+          "cohorts": [
+            {
+              "childCount": 7,
+              "children": {
+                "TestStructuralEditorGroupSourceRejectsInvalidOrUnavailableRows": [
+                  "empty",
+                  "duplicate",
+                  "missing",
+                  "over-cap",
+                  "cancelled",
+                  "consumed",
+                  "permanent"
+                ]
+              },
+              "events": 12,
+              "package": "github.com/anyproto/any-sync-sdk/internal/object",
+              "parentCount": 5,
+              "parents": [
+                "TestStructuralEditorGroupSourceOwnsEveryCellAndNeedsNoLocalWriter",
+                "TestStructuralEditorGroupSourceRejectsInvalidOrUnavailableRows",
+                "TestStructuralEditorOwnedRequestCopiesNestedIntentBeforeStoreIO",
+                "TestStructuralEditorOwnedRequestRejectsBoundsBeforeNativeEffects",
+                "TestStructuralEditorGroupFutureTotalBytesRefusesOtherwiseValidNativeIntent"
+              ],
+              "runRegex": "^(TestStructuralEditorGroupSourceOwnsEveryCellAndNeedsNoLocalWriter|TestStructuralEditorGroupSourceRejectsInvalidOrUnavailableRows|TestStructuralEditorOwnedRequestCopiesNestedIntentBeforeStoreIO|TestStructuralEditorOwnedRequestRejectsBoundsBeforeNativeEffects|TestStructuralEditorGroupFutureTotalBytesRefusesOtherwiseValidNativeIntent)$",
+              "source": {
+                "bytes": 11717,
+                "gitBlob": "7e80f944da66108990ad4b5c324337eec038e9f5",
+                "path": "internal/object/structural_editor_group_source_test.go",
+                "sha256": "e57b3c67db7e14e6b07e66fd7cfe9b90ac2e19fbfab6e500c07ff1b694723eaa"
+              }
+            },
+            {
+              "childCount": 6,
+              "children": {
+                "TestStructuralEditorServiceRefusesWrongScopeAndWholeGroupWithoutEffects": [
+                  "unsupported-contract",
+                  "foreign-store",
+                  "wrong-projection",
+                  "stale-guard",
+                  "malformed-topology",
+                  "cancelled"
+                ]
+              },
+              "events": 10,
+              "package": "github.com/anyproto/any/internal/pinkha/migrationnative",
+              "parentCount": 4,
+              "parents": [
+                "TestStructuralEditorServiceActualANYStoreReopensFirstPreparedAndStoredGroup",
+                "TestStructuralEditorServiceRefusesWrongScopeAndWholeGroupWithoutEffects",
+                "TestStructuralEditorServiceExactGuardsAndReceiptInverseSurviveColdStore",
+                "TestStructuralEditorServiceLegacyEditsCannotCorruptProtectedViewAndPermanentDeleteWins"
+              ],
+              "runRegex": "^(TestStructuralEditorServiceActualANYStoreReopensFirstPreparedAndStoredGroup|TestStructuralEditorServiceRefusesWrongScopeAndWholeGroupWithoutEffects|TestStructuralEditorServiceExactGuardsAndReceiptInverseSurviveColdStore|TestStructuralEditorServiceLegacyEditsCannotCorruptProtectedViewAndPermanentDeleteWins)$",
+              "source": {
+                "bytes": 27993,
+                "gitBlob": "dab0c7d7a1b402305bfee92cd5255cd69f2933af",
+                "path": "internal/pinkha/migrationnative/structural_editor_store_test.go",
+                "sha256": "a3e81a4c01b155b564e84b5ea88c15797a07a5692091bb58eb82cc070b53a50e"
+              }
+            }
+          ],
+          "exclusions": "All older prepared-GROUP23, native27, ANY-clone6, numeric13, journal68, reducer15, original migrationnative and other inherited helper methods are excluded. This new 12+10 cohort is unrelated to the earlier component22 (14 parents+8 children).",
+          "runtimeAdmission": "No compile/test/runtime controller is provided by this selection; all actual package/dependency/helper/input and resource admission is still required.",
+          "schema": "pinkha-structural-editor-store-bridge-new-selection-v1",
+          "status": "SOURCE_ONLY_ALL_SELECTED_BEHAVIOR_NOT_RUN",
+          "totals": {
+            "children": 13,
+            "events": 22,
+            "parents": 9
+          }
+        },
+        "before": {
+          "cohorts": [
+            {
+              "childCount": 7,
+              "children": {
+                "TestStructuralEditorGroupSourceRejectsInvalidOrUnavailableRows": [
+                  "empty",
+                  "duplicate",
+                  "missing",
+                  "over-cap",
+                  "cancelled",
+                  "consumed",
+                  "permanent"
+                ]
+              },
+              "events": 12,
+              "package": "github.com/anyproto/any-sync-sdk/internal/object",
+              "parentCount": 5,
+              "parents": [
+                "TestStructuralEditorGroupSourceOwnsEveryCellAndNeedsNoLocalWriter",
+                "TestStructuralEditorGroupSourceRejectsInvalidOrUnavailableRows",
+                "TestStructuralEditorOwnedRequestCopiesNestedIntentBeforeStoreIO",
+                "TestStructuralEditorOwnedRequestRejectsBoundsBeforeNativeEffects",
+                "TestStructuralEditorGroupFutureTotalBytesRefusesOtherwiseValidNativeIntent"
+              ],
+              "runRegex": "^(TestStructuralEditorGroupSourceOwnsEveryCellAndNeedsNoLocalWriter|TestStructuralEditorGroupSourceRejectsInvalidOrUnavailableRows|TestStructuralEditorOwnedRequestCopiesNestedIntentBeforeStoreIO|TestStructuralEditorOwnedRequestRejectsBoundsBeforeNativeEffects|TestStructuralEditorGroupFutureTotalBytesRefusesOtherwiseValidNativeIntent)$",
+              "source": {
+                "bytes": 11717,
+                "gitBlob": "7e80f944da66108990ad4b5c324337eec038e9f5",
+                "path": "internal/object/structural_editor_group_source_test.go",
+                "sha256": "e57b3c67db7e14e6b07e66fd7cfe9b90ac2e19fbfab6e500c07ff1b694723eaa"
+              }
+            },
+            {
+              "childCount": 6,
+              "children": {
+                "TestStructuralEditorServiceRefusesWrongScopeAndWholeGroupWithoutEffects": [
+                  "unsupported-contract",
+                  "foreign-store",
+                  "wrong-projection",
+                  "stale-guard",
+                  "malformed-topology",
+                  "cancelled"
+                ]
+              },
+              "events": 10,
+              "package": "github.com/anyproto/any/internal/pinkha/migrationnative",
+              "parentCount": 4,
+              "parents": [
+                "TestStructuralEditorServiceActualANYStoreReopensFirstPreparedAndStoredGroup",
+                "TestStructuralEditorServiceRefusesWrongScopeAndWholeGroupWithoutEffects",
+                "TestStructuralEditorServiceExactGuardsAndReceiptInverseSurviveColdStore",
+                "TestStructuralEditorServiceLegacyEditsCannotCorruptProtectedViewAndPermanentDeleteWins"
+              ],
+              "runRegex": "^(TestStructuralEditorServiceActualANYStoreReopensFirstPreparedAndStoredGroup|TestStructuralEditorServiceRefusesWrongScopeAndWholeGroupWithoutEffects|TestStructuralEditorServiceExactGuardsAndReceiptInverseSurviveColdStore|TestStructuralEditorServiceLegacyEditsCannotCorruptProtectedViewAndPermanentDeleteWins)$",
+              "source": {
+                "bytes": 27844,
+                "gitBlob": "360fac548df454eefd6dead765b68ad57c9e2f4c",
+                "path": "internal/pinkha/migrationnative/structural_editor_store_test.go",
+                "sha256": "3b155b2b2db879d9b0eae4ab290e4c49c16601e034322e79ef989424de60c3b5"
+              }
+            }
+          ],
+          "exclusions": "All older prepared-GROUP23, native27, ANY-clone6, numeric13, journal68, reducer15, original migrationnative and other inherited helper methods are excluded. This new 12+10 cohort is unrelated to the earlier component22 (14 parents+8 children).",
+          "runtimeAdmission": "No compile/test/runtime controller is provided by this selection; all actual package/dependency/helper/input and resource admission is still required.",
+          "schema": "pinkha-structural-editor-store-bridge-new-selection-v1",
+          "status": "SOURCE_ONLY_ALL_SELECTED_BEHAVIOR_NOT_RUN",
+          "totals": {
+            "children": 13,
+            "events": 22,
+            "parents": 9
+          }
+        },
+        "path": [
+          "selection"
+        ]
+      },
+      {
+        "after": {
+          "absenceAssertionCorrection": {
+            "effect": "Adds exact EqualError to existing valid-base Status lookup; original Error and nil assertions remain. No reservation now requires the original propagated ErrNotFound text; collision/other errors fail this control.",
+            "predecessor": {
+              "bytes": 27844,
+              "gitBlob": "360fac548df454eefd6dead765b68ad57c9e2f4c",
+              "sha256": "3b155b2b2db879d9b0eae4ab290e4c49c16601e034322e79ef989424de60c3b5"
+            },
+            "proof": {
+              "bytes": 2817,
+              "gitBlob": "854e2d6f796440132b4d42f3f014791b2b6be13e",
+              "sha256": "c83e09d013e800df872a3c3d043d9984189b66d9561b141e6b890bf84dcb2ff8"
+            },
+            "successor": {
+              "bytes": 27993,
+              "gitBlob": "dab0c7d7a1b402305bfee92cd5255cd69f2933af",
+              "sha256": "a3e81a4c01b155b564e84b5ea88c15797a07a5692091bb58eb82cc070b53a50e"
+            }
+          },
+          "assertionsStrengthened": true,
+          "commentOnlyCorrection": {
+            "after": "\t// The first Undo's complete receipt is reconstructed from native history.\n\t// Redo targets the same row again; the exact receipt requires that target's\n\t// complete current guard even though the binding is presently retired.\n",
+            "afterPin": {
+              "bytes": 27844,
+              "gitBlob": "360fac548df454eefd6dead765b68ad57c9e2f4c",
+              "sha256": "3b155b2b2db879d9b0eae4ab290e4c49c16601e034322e79ef989424de60c3b5"
+            },
+            "assertionsChanged": false,
+            "before": "\t// The first Undo's complete receipt is reconstructed from native history.\n\t// Its inverse has one written-field guard: there are no active targets\n\t// in the retired binding that would require a whole-row move guard.\n",
+            "beforePin": {
+              "bytes": 27836,
+              "gitBlob": "dcbf028bdd7bbcead88e8a27246e2b19f056dba1",
+              "sha256": "c3bc2bd3e0abe6d821cbd3209e139c8d9af9599d7b37717b17df8b3542ab71a6"
+            }
+          },
+          "productionChanged": false
+        },
+        "before": {
+          "commentOnlyCorrection": {
+            "after": "\t// The first Undo's complete receipt is reconstructed from native history.\n\t// Redo targets the same row again; the exact receipt requires that target's\n\t// complete current guard even though the binding is presently retired.\n",
+            "afterPin": {
+              "bytes": 27844,
+              "gitBlob": "360fac548df454eefd6dead765b68ad57c9e2f4c",
+              "sha256": "3b155b2b2db879d9b0eae4ab290e4c49c16601e034322e79ef989424de60c3b5"
+            },
+            "assertionsChanged": false,
+            "before": "\t// The first Undo's complete receipt is reconstructed from native history.\n\t// Its inverse has one written-field guard: there are no active targets\n\t// in the retired binding that would require a whole-row move guard.\n",
+            "beforePin": {
+              "bytes": 27836,
+              "gitBlob": "dcbf028bdd7bbcead88e8a27246e2b19f056dba1",
+              "sha256": "c3bc2bd3e0abe6d821cbd3209e139c8d9af9599d7b37717b17df8b3542ab71a6"
+            }
+          },
+          "productionOrAssertionsChanged": false
+        },
+        "path": [
+          "sourceSelfAudit"
+        ]
+      },
+      {
+        "after": "N bounded source review found the Error+nil ambiguity; exact absence-assertion successor is frozen and final peer remains pending.",
+        "before": "N requested bounded constructor/API/refusal peer; no clearance yet.",
+        "path": [
+          "reviewAttribution",
+          "ANYStoreFourControls"
+        ]
+      },
+      {
+        "after": "Wrong public contract, foreign journal generation, stale hash/guard, malformed native topology and cancellation refuse before any native/projection effect. Each failed preparation then uses the valid original input and same operation to require the exact propagated preparation-not-found result; collision or unrelated errors cannot count as absence.",
+        "before": "Wrong public contract, foreign journal generation, stale hash/guard, malformed native topology and cancellation refuse before any native/projection effect.",
+        "path": [
+          "coverage",
+          7
+        ]
+      }
+    ],
+    "predecessor": {
+      "bytes": 20065,
+      "gitBlob": "2154b50c6ca62e8de3ff2fd64a9be912bd993232",
+      "sha256": "644d2e5aa6f94990377d6a946df5bfde7d6b067a061e7fc94f64380a6b644e6c"
+    },
+    "successor": {
+      "bytes": 21225,
+      "gitBlob": "32180dd1a563426750edd058a8476384c9048135",
+      "sha256": "01070ebc5d9e8c45f9600461b44058f512211d96165eb39443d6554cde8364b8"
+    }
+  },
+  "schema": "pinkha-structural-editor-store-absence-metadata-successor-v1",
+  "selection": {
+    "edit": {
+      "after": {
+        "bytes": 27993,
+        "gitBlob": "dab0c7d7a1b402305bfee92cd5255cd69f2933af",
+        "path": "internal/pinkha/migrationnative/structural_editor_store_test.go",
+        "sha256": "a3e81a4c01b155b564e84b5ea88c15797a07a5692091bb58eb82cc070b53a50e"
+      },
+      "before": {
+        "bytes": 27844,
+        "gitBlob": "360fac548df454eefd6dead765b68ad57c9e2f4c",
+        "path": "internal/pinkha/migrationnative/structural_editor_store_test.go",
+        "sha256": "3b155b2b2db879d9b0eae4ab290e4c49c16601e034322e79ef989424de60c3b5"
+      },
+      "path": [
+        "cohorts",
+        1,
+        "source"
+      ]
+    },
+    "predecessor": {
+      "bytes": 3564,
+      "gitBlob": "37f8276100e88bfa13bd9af87b813fe847395aa2",
+      "sha256": "003470d351524414740b9741e8d5745099be882f9e240e9b776e832ddb6620e0"
+    },
+    "successor": {
+      "bytes": 3564,
+      "gitBlob": "53fe3792b212f1f934909978c46f9c98f9958a26",
+      "sha256": "b936fdc2245f1a62f8495ec9c9026a3541b8abde3017edc4b289517b5add5ffc"
+    }
+  },
+  "selectionNamesCountsAndRegexUnchanged": true,
+  "sourceCorrection": {
+    "bytes": 2817,
+    "gitBlob": "854e2d6f796440132b4d42f3f014791b2b6be13e",
+    "sha256": "c83e09d013e800df872a3c3d043d9984189b66d9561b141e6b890bf84dcb2ff8"
+  },
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "wholeInverseExact": true
+}
