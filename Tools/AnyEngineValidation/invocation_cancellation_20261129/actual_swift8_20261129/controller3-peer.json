@@ -1,0 +1,157 @@
+{
+  "schema": "pinkha-rpc-cancellation-swift8-controller3-binding-peer-v1",
+  "status": "SOURCE_CLEAR_SCOPED_NOT_RUNTIME_ACCEPTANCE",
+  "reviewer": "N /root/network_files",
+  "scope": "Only exact controller3 DATA and source-total binding versus the already reviewed root-ownership controller2; no duplicate f9 or runtime review.",
+  "currentController": {
+    "gitBlob": "11d76e8e77fdf9975e3ce57222d19eaa483b0f73",
+    "bytes": 70775,
+    "sha256": "bad843fdf87714011820f0fc043f7e3813f0456d2fa75f5c361ac17aa01c46a0"
+  },
+  "predecessorController": {
+    "gitBlob": "099891b97d9d4099a77cb63d04ae253614fc542a",
+    "bytes": 68567,
+    "sha256": "7d9476c6218f6b121a18366cb75b828f684d0776c3df05cf021bfe26c0a525f5"
+  },
+  "inverse": {
+    "gitBlob": "5498ff3d892add657d46105353b7499949162341",
+    "bytes": 95861,
+    "sha256": "7b65dd0b2edad357289512e340bccd55566100773e1934acacf6441d5c12c6be"
+  },
+  "contract": {
+    "gitBlob": "7bcd2fd8d97e58412058b5578f1db231065e9585",
+    "bytes": 8943,
+    "sha256": "aef4040219e704cd085adf887376b72757d085d99c5919fc5ecb8d07c40b6d68"
+  },
+  "completeForwardAndReverse": true,
+  "changedBlocks": [
+    {
+      "label": "exact_current_inputs",
+      "occurrences": 1,
+      "changedTopLevelKeys": [
+        "output",
+        "sourceCommit",
+        "sources"
+      ]
+    },
+    {
+      "label": "exact_current_source_total",
+      "occurrences": 1,
+      "before": 21681,
+      "after": 23336
+    }
+  ],
+  "newOutput": "/mnt/development/projects/evidence/pinkha-w1-rpc-cancellation-swift-20261129-attempt3",
+  "sourceCommit": "03a7e1b5d4183221b4ba55e17856097b4e7c1da8",
+  "normalSourceParent": "5d45204f3973465406ab3530d81f4679be5db1d8",
+  "sourceTree": "1ef3855346f90636e1bcb195fa59db386263cf03",
+  "embeddedSourceChecks": [
+    {
+      "name": "WithUncancellableHandler.swift",
+      "gitBlob": "38360897fff22c11cc36efc91ae5eaf5279fe8fa",
+      "bytes": 3606,
+      "sha256": "139e03ef7e5b3b1068cfd547c024774193a071d38fbc4217f978c43eabe80ac0",
+      "canonicalBase64": true
+    },
+    {
+      "name": "WithUncancellableHandlerCancellationTests.swift",
+      "gitBlob": "5728a42e18e80d418443f2a04acca8ee7327e3c2",
+      "bytes": 19730,
+      "sha256": "020ec8dd6a0afd485197232980a1d6688e73adc27c7d386788e8d90f3bbe224c",
+      "canonicalBase64": true
+    }
+  ],
+  "sourceTotal": 23336,
+  "productionByteExact": true,
+  "currentFixtureWholeEqual": true,
+  "unchangedDATAKeys": [
+    "schema",
+    "compilerRoot",
+    "f9",
+    "tools",
+    "aliases",
+    "expected"
+  ],
+  "unchangedExecutableBytes": "Replacing the two declared complete blocks reverses exactly to 099891. All function declarations and every other byte are identical, including fresh-root fchown/fchmod, caps, f9, tool/alias metadata, lifecycle/closure, source/binary readback and terminal guards.",
+  "preservedExpected": {
+    "schema": "pinkha-invocation-cancellation-regression-v1",
+    "status": "PASS_EXACT_HELPER_EIGHT_CONTROLS",
+    "controlCount": 8,
+    "failureCount": 0,
+    "concurrentIterations": 8,
+    "controls": [
+      {
+        "name": "alreadyCancelledCallerDoesNotStartOperation",
+        "status": "PASS"
+      },
+      {
+        "name": "cancellationBeforeContinuationInstallationIsRemembered",
+        "status": "PASS"
+      },
+      {
+        "name": "cancellationBetweenContinuationAndTaskInstallationIsRemembered",
+        "status": "PASS"
+      },
+      {
+        "name": "admittedOperationIsCancelledCooperatively",
+        "status": "PASS"
+      },
+      {
+        "name": "successBeforeLateCancellationWins",
+        "status": "PASS"
+      },
+      {
+        "name": "failureBeforeLateCancellationWins",
+        "status": "PASS"
+      },
+      {
+        "name": "concurrentCompletionAndCancellationResumeExactlyOnce",
+        "status": "PASS"
+      },
+      {
+        "name": "publicSuccessAndOriginalErrorArePreserved",
+        "status": "PASS"
+      }
+    ],
+    "nativeRPCs": 0,
+    "accountReadsOrWrites": 0,
+    "fullApplicationAcceptance": false
+  },
+  "priorPeers": {
+    "initialController": "bba993cd4d9b3295b603fbb148681919d78b9547",
+    "freshRootCorrection": "b76c9e87d5ed665b0658bc3686bf40afd3f0a563",
+    "fixture": {
+      "gitBlob": "3488d72c881ebbcea9bea91d725523c6da2a9a49",
+      "bytes": 9762,
+      "sha256": "f28e18b33f934b29c8282589f533dad6a036ce1cb5aa7673e268555f1dc5d26e"
+    }
+  },
+  "originalFailure": {
+    "runLog": {
+      "gitBlob": "205830065f6ffe28140b40164ba1eba933b3888e",
+      "bytes": 857,
+      "sha256": "14501203d1696b0a33a181e2b8cb7e9d96d55564d4bfeda3faf5192da92157c9"
+    },
+    "outcome": "FAIL",
+    "passed": 7,
+    "failed": 1,
+    "independentlyWholeRead": true,
+    "notPromoted": true
+  },
+  "verification": {
+    "wholeCurrentPredecessorInverseContractReadbacks": true,
+    "canonicalEmbeddedBase64AndFullHashes": true,
+    "sourceTotalAndOnlyTwoRows": true,
+    "sourceCommitNormalParentAndTreeJoined": true,
+    "hostCalls": 0,
+    "parser": false,
+    "compiler": false,
+    "runtime": false
+  },
+  "limitations": [
+    "Root owns fresh resource admission, new attempt3 creation, version/compiler/run and original result custody.",
+    "All eight current controls must pass together; no earlier individual pass substitutes for the changed-source aggregate.",
+    "The observed existing tool identities do not claim complete dynamic-library or Swift SDK input closure.",
+    "No nativeRPC, account, T2-L, full application or device acceptance follows."
+  ]
+}
