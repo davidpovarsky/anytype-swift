@@ -1,0 +1,57 @@
+{
+  "schema": "pinkha-postclosure-isolated-bootstrap-exact-derivation-v1",
+  "donor": {
+    "gitBlob": "0338203e95e37a6c9911f6538bd525c52c466c46",
+    "bytes": 4235,
+    "sha256": "f2fe3e705f3e27d4cd20e01a19c0a8a99470ce7a7a0d45440c8ec90a0dd52a64"
+  },
+  "current": {
+    "gitBlob": "7b317e578f7bc5930dbd0038d3d79d0b7e87840e",
+    "bytes": 4226,
+    "sha256": "70019e94a6926f9c73654e52426b14c77387bbb341331685a951957a10e59526"
+  },
+  "rules": [
+    {
+      "before": "P=\"/var/lib/sentinelx/uploads/var/lib/sentinelx/uploads/pinkha-w1-native56-metadata-controls-20261129-transfer2/install_native56_metadata_controls.py\"",
+      "after": "P=\"/var/lib/sentinelx/uploads/pinkha-w1-causal6-postclosure-20261129-transfer1/install_causal6_postclosure.py\"",
+      "count": 1
+    },
+    {
+      "before": "N=2878235",
+      "after": "N=478876",
+      "count": 1
+    },
+    {
+      "before": "SHA=\"1487c4f70b866a2f0143712de2cc2cd0d03faa2b192ef22f1dbfa7d8565ee9ff\"",
+      "after": "SHA=\"f1e28dc4f6380a2127251e4af75263a96ba28e39b9238a758c08ccb288cb6cb9\"",
+      "count": 1
+    },
+    {
+      "before": "GIT=\"0259f6831968ee27b4704e6b993e163488e1e71c\"",
+      "after": "GIT=\"a4916592c08a41b86eede03aacdbb03dac4715e1\"",
+      "count": 1
+    },
+    {
+      "before": "OWNERS=[[\"2049\",\"83656\",\"16877\",\"0\",\"0\"],[\"2049\",\"83657\",\"16877\",\"0\",\"0\"],[\"2049\",\"2884912\",\"16877\",\"995\",\"986\"],[\"2049\",\"2884913\",\"16877\",\"995\",\"986\"],[\"2049\",\"2924124\",\"16877\",\"0\",\"0\"],[\"2049\",\"2925661\",\"16877\",\"0\",\"0\"],[\"2049\",\"2925673\",\"16877\",\"0\",\"0\"],[\"2049\",\"2925677\",\"16877\",\"0\",\"0\"],[\"2049\",\"2902182\",\"16877\",\"0\",\"0\"]]",
+      "after": "OWNERS=[[\"2049\",\"83656\",\"16877\",\"0\",\"0\"],[\"2049\",\"83657\",\"16877\",\"0\",\"0\"],[\"2049\",\"2884912\",\"16877\",\"995\",\"986\"],[\"2049\",\"2884913\",\"16877\",\"995\",\"986\"],[\"2049\",\"2902149\",\"16877\",\"0\",\"0\"]]",
+      "count": 1
+    },
+    {
+      "before": "SOURCE_META=[\"2049\",\"2902183\",\"33188\",\"0\",\"0\",\"1\",\"2878235\",\"5624\",\"1795947369002086223\",\"1795947369006086246\",\"1795947369006086246\"]",
+      "after": "SOURCE_META=[\"2049\",\"2904563\",\"33188\",\"0\",\"0\",\"1\",\"478876\",\"936\",\"1795952362553694767\",\"1795952362554986855\",\"1795952362554986855\"]",
+      "count": 1
+    },
+    {
+      "before": "PARENT_META=[\"2049\",\"2902182\",\"16877\",\"0\",\"0\",\"2\",\"4096\",\"8\",\"1795947369002086223\",\"1795947369006086246\",\"1795947369006086246\"]",
+      "after": "PARENT_META=[\"2049\",\"2902149\",\"16877\",\"0\",\"0\",\"2\",\"4096\",\"8\",\"1795952362550694750\",\"1795952362554986855\",\"1795952362554986855\"]",
+      "count": 1
+    },
+    {
+      "before": "sys.argv=[P]",
+      "after": "sys.argv=[P,\"--source-bytes\",\"478876\",\"--source-sha256\",\"f1e28dc4f6380a2127251e4af75263a96ba28e39b9238a758c08ccb288cb6cb9\",\"--source-git-blob\",\"a4916592c08a41b86eede03aacdbb03dac4715e1\"]",
+      "count": 1
+    }
+  ],
+  "wholeForwardAndInverseExact": true,
+  "scope": "Same isolated NOFOLLOW/NOATIME full11 source loader and FD closure; actual transfer metadata and mandatory exact installer argv only. No original runtime action or child. Installer source unchanged."
+}

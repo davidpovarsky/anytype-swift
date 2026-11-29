@@ -1,0 +1,96 @@
+{
+  "schema": "pinkha-root-causal6-postclosure1-original-failure-qualification-v1",
+  "status": "ORIGINAL_FAILURE_AND_RETAINED_TERMINAL_QUALIFIED_NO_COMPONENT_ACCEPTANCE",
+  "sourcePeer": {
+    "gitBlob": "34c4a9f64b99d2a1df5059b537bf73beb54b6f9e",
+    "bytes": 12350,
+    "sha256": "11125719ebdea78d94e76dc4e107f7f7b87110d1ad2c81ec9c6f4ef3e7266163"
+  },
+  "installation": {
+    "tool-raw": {
+      "gitBlob": "3fc54a7f841c9c7326a0a99eec6a1426e67dba98",
+      "bytes": 2878,
+      "sha256": "77be44928ccf984cf5a678b74133f6fd18a0971febab0f90cbe5a8793cadff51"
+    },
+    "stdout-raw": {
+      "gitBlob": "beb3c46e140834bff95361e716be12723f7d3ca8",
+      "bytes": 2487,
+      "sha256": "e9315bcf6b45d67e1f55348e2ca7cee74ad701fe76585385d9e9c0769224b016"
+    },
+    "qualification": {
+      "gitBlob": "a89620aa6b044810afc0fa66431e10d2126f35dc",
+      "bytes": 2874,
+      "sha256": "6a5c74f562e0fb3da1fc4e215930a40ab8df000d797ae7a1c8214561088727c6"
+    }
+  },
+  "originalJob": {
+    "id": "job_6744e64e17cc",
+    "startedAt": "2026-11-29T11:40:55.705379+00:00",
+    "finishedAt": "2026-11-29T11:41:21.986759+00:00",
+    "durationSeconds": 26.28,
+    "exitCode": 1,
+    "outputTruncated": false
+  },
+  "checks": {
+    "separateOriginalFailed": true,
+    "exactFailure": true,
+    "terminalPin": true,
+    "terminalReader": true,
+    "originalOwnerFailurePreserved": true,
+    "noPromotedReceipt": true,
+    "scopeCounters": true
+  },
+  "observedFailure": "RuntimeError: closed unique actual imported package",
+  "phase": "strict retained trace and generated body qualification",
+  "originalRuntimeCountersRemainUnqualified": {
+    "packagePass": 1,
+    "pass": 6,
+    "run": 6
+  },
+  "observedReadProgress": {
+    "metadata": 683,
+    "bodies": 341,
+    "reservedBytes": 16776700,
+    "createdPaths": 311,
+    "retainedArtifacts": 309,
+    "lastCreatedPath": "/var/lib/pinkha-w1-causal6-component-20261129-attempt2-postclosure1/build-proof/b132__importcfg"
+  },
+  "resourcePeaksAsOriginallyReported": {
+    "combinedBytes": 252017848,
+    "newOwnerRSSBytes": 41537536,
+    "rootChargedBytes": 5668864,
+    "tmpfsChargedBytes": 210480312
+  },
+  "retainedTerminal": {
+    "gitBlob": "550a14785becb1f164ded6db1ede6e17009a593d",
+    "bytes": 31579,
+    "sha256": "284ab750f352b504cd25e08194ebca57d8f29067bd176c9ce161907b23e07065",
+    "fullMetadata11": [
+      "2049",
+      "2904951",
+      "33152",
+      "0",
+      "0",
+      "1",
+      "31579",
+      "64",
+      "1795952481961402547",
+      "1795952481961402547",
+      "1795952481961402547"
+    ]
+  },
+  "captureScope": {
+    "NOATIME": true,
+    "NOFOLLOW": true,
+    "wholeBodyCRCISIZEAndSHA": true,
+    "allOriginalRawNsPreserved": true,
+    "oldSourceRehash": false,
+    "noCompilerOrTestReplay": true
+  },
+  "limits": [
+    "Both original six-test owner and this separate postclosure remain failed.",
+    "This terminal reports the point of failure, not a successful final source/generated-file lifetime audit.",
+    "The six underlying test passes remain observed counts, with no aggregate component acceptance from this audit.",
+    "No automatic rerun, cleanup, native grant or release acceptance."
+  ]
+}
