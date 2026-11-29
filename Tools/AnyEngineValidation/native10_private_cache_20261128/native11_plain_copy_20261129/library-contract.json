@@ -1,0 +1,424 @@
+{
+  "schema": "pinkha-c-failed-native10-ordinary-copy-lower-contract-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_IMPORTED_INSTALLED_OR_EXECUTED",
+  "source": {
+    "path": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/failed_native10_plain_lower.py",
+    "gitBlob": "b3d816109a8fa756146eab91c021591069416af6",
+    "bytes": 80106,
+    "sha256": "03227fbc43d307ba13f99ce5aa5162373a5130a35dbdf579f33c2581c0bb8461"
+  },
+  "entry": {
+    "path": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/enter_failed_native10_plain_lower.py",
+    "gitBlob": "ff4a20be77f91ca85a54aa209ca81bbbb840fa89",
+    "bytes": 7589,
+    "sha256": "5f6f560f370cb3448091042db256de8d5954a28a05bbd9b88b071b2e8c6b360b"
+  },
+  "entryInverse": {
+    "gitBlob": "510f32c380c8e1d6d3772106fb20fe424c070f14",
+    "bytes": 2164,
+    "sha256": "626e94b046d9b3d73a433ed75df9154d54798fb8bd1317ebdb118e1165aecd53"
+  },
+  "completeSourceInverse": {
+    "gitBlob": "01d309871379b251b78e1c20d7fd6d12420877b0",
+    "bytes": 104961,
+    "sha256": "8b7fa57a54a4c6bfda452fab05bc50149edc3fabacd123d432389390ef21e859"
+  },
+  "preservedSource": {
+    "gitBlob": "a6ae82308032d0a77fd37da14d41f116df9c45bc",
+    "bytes": 51298,
+    "sha256": "1ae3860eba53718f68650a8dde897e58ea0c3954c2cdc5e4f1b271018660f9d8"
+  },
+  "preservedActualFailure": {
+    "job": "job_133748ef4791",
+    "gitBlob": "774973cdfdcac54329bc5ae3051de6453f601e5d",
+    "bytes": 1603,
+    "sha256": "004ea0bd9160112c779b8a5f89ea61b42b3ac0e8951fa993ecf71b1dbd64ed7e",
+    "status": "failed",
+    "exitCode": 1,
+    "sourcePayloadBytesRead": 0,
+    "createdArtifacts": [],
+    "reason": "Original source root has nonempty OverlayFS xattrs; no source attribute is removed or ignored."
+  },
+  "sourcePreflight": {
+    "observer": {
+      "gitBlob": "bf8bf5967550b8a60c405f1a9e427b0a0141b60b",
+      "bytes": 6760,
+      "sha256": "18f53d42ab33f5b49cad8d2bda8ebaa5b268b327ed86ad59e20ff46de6185727"
+    },
+    "stdout": {
+      "gitBlob": "5116e4e6d975c913e6dd7397a9e031dc7f3f8203",
+      "bytes": 4189,
+      "sha256": "9abd144c345fd8cbb5f59f7ff3d72cb0c6d8a4d012ad9cdd3df3a98f7346b2b4"
+    },
+    "census": {
+      "bytes": 1425074,
+      "sha256": "cca349f6349dafa6be46b23eb0d66262976ece94177ae0aeb3ae9119954c6e2a"
+    },
+    "shape": "Python integer-safe dictionary, root key '.', each member kind/metadata array11/xattrs [name,base64] pairs/names (empty for files); sorted keys, compact separators, ensure_ascii, allow_nan=False, no LF.",
+    "join": "The producer re-creates this entire exact census before any copy/payload read, after copying and after both control writes. The reuse manifest reconstruction and every before/after source walk also join it.",
+    "attributeNameGroups": [
+      {
+        "names": [],
+        "entries": 3287
+      },
+      {
+        "names": [
+          "trusted.overlay.impure",
+          "trusted.overlay.origin"
+        ],
+        "entries": 254
+      },
+      {
+        "names": [
+          "trusted.overlay.impure",
+          "trusted.overlay.uuid"
+        ],
+        "entries": 1
+      },
+      {
+        "names": [
+          "trusted.overlay.origin"
+        ],
+        "entries": 1207
+      }
+    ],
+    "attributes": "Only actual impure=y, root UUID16 and opaque origin values<=29B; all1461 distinct origin values bound by whole census. No metacopy/redirect/opaque/whiteout/unknown-name acceptance. Values are retained provenance only, never interpreted as executable cache authority or copied."
+  },
+  "fixedPaths": {
+    "sourceRoot": "/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt10-20261127/cache-upper",
+    "sourceRootOwner": [
+      2064,
+      185102,
+      16832,
+      0,
+      0
+    ],
+    "root": "/var/lib/pinkha-e-failed-native10-plain-copy-20261129-attempt1",
+    "copyParent": "/var/lib",
+    "copyParentOwner": [
+      2049,
+      83657,
+      16877,
+      0,
+      0
+    ],
+    "rootOwner": "Actual new [2049,inode,16832,0,0] from exclusive creation, then qualified original job/manifest. No inode exists in source preparation.",
+    "preparationOwner": [
+      2064,
+      1101866,
+      16832,
+      0,
+      0
+    ],
+    "manifest": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/failed-native10-plain-lower-manifest.json",
+    "candidate": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/failed-native10-plain-lower-candidate.json",
+    "admission": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/failed-native10-plain-lower-admission.json",
+    "allNewNamesMustInitiallyBeAbsent": true
+  },
+  "api": {
+    "constructor": "FailedNative10Lower(receipt_pin, manifest_pin, library_source_pin, checkpoint)",
+    "receiptMeaning": "Independently pinned verbatim full original successful admission notifications_get envelope, never candidate or synthetic PASS artifact.",
+    "pins": [
+      "path",
+      "bytes",
+      "sha256"
+    ],
+    "libraryPin": [
+      "path",
+      "bytes",
+      "sha256",
+      "gitBlob"
+    ],
+    "checkpoint": "Required zero-argument finite callback returning None or raising.",
+    "methods": [
+      "verify_before()",
+      "verify_after()",
+      "summary()"
+    ],
+    "inputPins": "Copied role-keyed property dict; exactly10 rows, each path/bytes/sha256/metadata, eleven exact integer metadata fields. Source Git separately in librarySource.",
+    "roles": [
+      "librarySource",
+      "admission",
+      "manifest",
+      "candidate",
+      "originalFailedJob",
+      "request",
+      "ready",
+      "started",
+      "result",
+      "terminalFailure"
+    ],
+    "pair": "One before and one after attempt; after requires before attempted. Failure remains latched, no retry. Every phase reads/hashes all10 controls before/final and checks both4749-entry trees without any payload replay.",
+    "proofCopies": "Returned phase and summary before/after have independent nested sourceCensus dictionaries; callers cannot mutate internal proof state."
+  },
+  "limits": {
+    "producerSeconds": 45,
+    "entryReadStepSeconds": 10,
+    "originalJobTimeoutSeconds": 60,
+    "addressSpaceBytes": 268435456,
+    "descriptorCap": 32,
+    "entryCapPerTree": 8000,
+    "declaredTrees": 2,
+    "actualEntriesPerTree": 4749,
+    "filesPerTree": 4492,
+    "directoriesPerTree": 257,
+    "relativeDepthCap": 4,
+    "maximumFileBytes": 268435456,
+    "fileSizeRLimitBytes": 268435456,
+    "sourcePayloadCapBytes": 485741460,
+    "destinationVerificationCapBytes": 485741460,
+    "manifestBytes": 4194304,
+    "candidateAndAdmissionBytes": 32768,
+    "controlReadTotalBytes": 67108864,
+    "perControlReadSeconds": 5,
+    "newCopyBudgetBytes": 536870912,
+    "newControlOutputBudgetBytes": 8388608,
+    "eachNewDirectoryAllocationBound": 65536,
+    "copyParentReserveBytes": 65536,
+    "rootLiveFloorBytes": 2147483648,
+    "developmentLiveFloorBytes": 536870912,
+    "rootNativeAdmissionBytes": 2281701376,
+    "developmentNativeAdmissionBytes": 1577058304,
+    "nativeFreshUpperWorkTempBinaryCapBytes": 838860800,
+    "nativeCapChanged": false
+  },
+  "copySemantics": {
+    "hashSourceFilesOnceDuringCopy": true,
+    "readVerifyEveryDestinationFile": true,
+    "old347876210ByteOriginReplayed": false,
+    "permissions": "Every destination mode equals its original source mode; original no-special/no-group-or-world-write admission retained. New directories/files fchown0:0/fchmod affect only exclusively created inodes.",
+    "destinationAttributes": "Strictly empty before/after creation/write/readback and every metadata walk; source attributes never transferred, erased or changed.",
+    "sourceAndDestinationFullMetadata": true,
+    "durability": "Each new file fsync followed by whole NOATIME readback; each directory fsync after its children; destination parent fsync. Both controls exclusive0600, fsync and full readback.",
+    "accounting": "Full512MiB ROOT and8MiB DEV reservation before effect. Every new directory has immediate resource guard; each file reserves its block-rounded bytes. Every remaining directory reserves64KiB, parent64KiB, complete finalized files actual charged bytes. Final actual whole copy+control allocations and original native admission floors required.",
+    "failure": "No overwrite, removal or automatic retry. Partial new copy/controls retained unqualified. Original failed Native10 and original upper unchanged; no test events credited.",
+    "cacheSemantics": "No Go-key validation, cache-hit or build-fit claim. No same-root action/data closure requirement; four old lower layers remain separate. The new ordinary copy is the highest-precedence fifth lower only after actual successful admission.",
+    "namespace": "Anchored nofollow/noatime descriptors and owner/name rechecks; cooperative Root ownership must keep these namespaces stable. No arbitrary hostile-host atomicity claim."
+  },
+  "metadataFields": [
+    "device",
+    "inode",
+    "mode",
+    "uid",
+    "gid",
+    "nlink",
+    "size",
+    "blocks",
+    "atimeNS",
+    "mtimeNS",
+    "ctimeNS"
+  ],
+  "manifest": {
+    "schema": "pinkha-failed-native10-ordinary-copy-lower-manifest-v1",
+    "keys": [
+      "schema",
+      "root",
+      "rootOwner",
+      "sourceRoot",
+      "sourceRootOwner",
+      "sourceCensus",
+      "producerSource",
+      "provenanceInputs",
+      "sourceTotals",
+      "totals",
+      "entries",
+      "policy"
+    ],
+    "entryKeys": [
+      "relativePath",
+      "kind",
+      "sourceMetadata",
+      "sourceXattrs",
+      "metadata",
+      "xattrs"
+    ],
+    "directoryExtra": "names",
+    "fileExtra": "sha256",
+    "entryMetadata": "Two eleven-integer arrays in exact metadataFields order. One shared complete file SHA binds original/copied bytes; one shared full child-name list binds both directories.",
+    "destinationXattrs": [],
+    "originalSourceTotals": {
+      "entries": 4749,
+      "files": 4492,
+      "directories": 257,
+      "logicalEntryBytes": 485741460,
+      "allocatedBytes": 501964800,
+      "chargedBytes": 501964800,
+      "logicalFileBytes": "Actual sum of original regular file st_size; directory sizes never hashed."
+    },
+    "destinationTotals": "Same entries/files/directories/logicalFileBytes; actual new filesystem logical directory sizes/blocks charged separately, within512MiB including parent reserve."
+  },
+  "totalsKeys": [
+    "entries",
+    "files",
+    "directories",
+    "logicalEntryBytes",
+    "logicalFileBytes",
+    "allocatedBytes",
+    "chargedBytes"
+  ],
+  "candidate": {
+    "schema": "pinkha-failed-native10-ordinary-copy-lower-candidate-v1",
+    "status": "PROVISIONAL_FAILED_NATIVE10_ORDINARY_COPY_REQUIRES_ORIGINAL_SUCCESSFUL_JOB",
+    "keys": [
+      "schema",
+      "status",
+      "computedOutcome",
+      "producerSource",
+      "manifest",
+      "provenanceSHA256",
+      "sourceRoot",
+      "sourceRootOwner",
+      "sourceCensus",
+      "sourceTotals",
+      "root",
+      "rootOwner",
+      "totals",
+      "hashedFiles",
+      "hashedBytes",
+      "copiedFiles",
+      "copiedBytes",
+      "destinationVerifiedBytes",
+      "requiresFinalMetadataResourceAndOriginalJobChecks",
+      "terminalReceiptQualified",
+      "policy"
+    ],
+    "terminalReceiptQualified": false
+  },
+  "stdout": {
+    "schema": "pinkha-failed-native10-ordinary-copy-lower-byte-admission-v1",
+    "status": "PASS_FAILED_NATIVE10_ORDINARY_COPY_BYTES_AS_READONLY_LOWER_NOT_NATIVE_ACCEPTANCE",
+    "keys": [
+      "schema",
+      "status",
+      "producerSource",
+      "manifest",
+      "candidate",
+      "outputMetadata",
+      "sourceRoot",
+      "sourceRootOwner",
+      "sourceCensus",
+      "sourceTotals",
+      "root",
+      "rootOwner",
+      "totals",
+      "allSourceMetadataNamesXattrsExact",
+      "allCacheMetadataNamesXattrsExact",
+      "allProvenanceBytesAndMetadataExact",
+      "allOutputBytesAndMetadataExact",
+      "postWriteResources",
+      "elapsedSeconds",
+      "limits",
+      "policy"
+    ],
+    "outputMetadataKeys": [
+      "manifest",
+      "candidate"
+    ],
+    "postWriteResourceKeys": [
+      "rootFreeBytes",
+      "developmentFreeBytes",
+      "newOutputAllocatedBytes",
+      "newCopyAllocatedBytes",
+      "newCopyChargedBytes",
+      "copyParentReservationBytes",
+      "rootFloorBytes",
+      "developmentFloorBytes",
+      "rootNativeAdmissionBytes",
+      "developmentNativeAdmissionBytes",
+      "newOutputBudgetBytes",
+      "newCopyBudgetBytes"
+    ],
+    "qualification": "Sole final stdout only after full readbacks, final both-tree/control checks and post-write resources. Alarm spans encoding/write/flush; monotonic check before and after flush. Original succeeded0/nontruncated/error-null/info job envelope with exact60s and fixed host/source required. Parent alone retains it as admission; producer never writes that file."
+  },
+  "reuse": {
+    "schema": "pinkha-failed-native10-ordinary-copy-lower-reuse-v1",
+    "keys": [
+      "schema",
+      "status",
+      "completedPair",
+      "failures",
+      "receipt",
+      "manifest",
+      "librarySource",
+      "candidate",
+      "root",
+      "rootOwner",
+      "totals",
+      "sourceRoot",
+      "sourceRootOwner",
+      "sourceCensus",
+      "sourceTotals",
+      "originalNative10Failure",
+      "admissionOriginalJobID",
+      "before",
+      "after",
+      "inputPinCount",
+      "cachePayloadBytesRead",
+      "wholeByteAdmissionReplayed",
+      "nativeAcceptance",
+      "cacheHitOrBuildFitClaim"
+    ],
+    "successStatus": "VERIFIED_COMPLETE_PAIR",
+    "statuses": [
+      "PENDING",
+      "BEFORE_VERIFIED",
+      "VERIFIED_COMPLETE_PAIR",
+      "FAILED"
+    ],
+    "successCompletedPair": true,
+    "successFailures": [],
+    "inputPinCount": 10,
+    "cachePayloadBytesRead": 0,
+    "wholeByteAdmissionReplayed": false,
+    "nativeAcceptance": false,
+    "cacheHitOrBuildFitClaim": false
+  },
+  "beforeAfter": {
+    "keys": [
+      "phase",
+      "entries",
+      "files",
+      "directories",
+      "controls",
+      "sourceEntries",
+      "sourceCensus",
+      "manifestSHA256",
+      "cachePayloadBytesRead",
+      "allSourceMetadataNamesXattrsExact",
+      "allMetadataNamesXattrsExact",
+      "allInputBytesAndMetadataExact",
+      "elapsedSeconds"
+    ],
+    "phases": [
+      "before",
+      "after"
+    ],
+    "entries": 4749,
+    "sourceEntries": 4749,
+    "files": 4492,
+    "directories": 257,
+    "controls": 10,
+    "payloadBytes": 0,
+    "maximumSeconds": 45
+  },
+  "consumer": {
+    "nativeReadonlyControls": 104,
+    "combinedNativeSwiftControls": 108,
+    "requestJoin": "Only destination root/rootOwner from successful qualified manifest/summary enter the closed failedCacheLower request with exact receipt/manifest pins. Original sourceRoot/sourceRootOwner stay distinct. No current inode guess or atime wildcard.",
+    "remainingRuntime": "Original Native10 failed. New copy not executed; no qualified actual copy/original job pins or Native11/Swift4 acceptance exist."
+  },
+  "preservedFindings": {
+    "directoryGuard": "Original completed draft5d068 had initial full reservation but no immediate per-directory guard; current source reserves remaining directories and checks before each mkdir.",
+    "terminalAlarm": "Original completed draft stopped alarm before terminal flush; current source keeps it active through flush/check.",
+    "proofCopy": "Original new nested sourceCensus escaped via shallow copies; current source returns independent copies.",
+    "allCorrectedBeforeExecution": true
+  },
+  "validation": {
+    "sourceWholeReadback": true,
+    "wholeInverseExact": true,
+    "pythonParsed": false,
+    "pythonImported": false,
+    "executed": false,
+    "hostActionsByC": 0
+  }
+}

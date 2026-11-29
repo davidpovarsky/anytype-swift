@@ -1,0 +1,52 @@
+{
+  "schema": "pinkha-c-failed-native10-ordinary-copy-entry-delta-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_OR_RUN",
+  "source": {
+    "gitBlob": "ff4a20be77f91ca85a54aa209ca81bbbb840fa89",
+    "bytes": 7589,
+    "sha256": "5f6f560f370cb3448091042db256de8d5954a28a05bbd9b88b071b2e8c6b360b"
+  },
+  "physicalPath": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/enter_failed_native10_plain_lower.py",
+  "producer": {
+    "gitBlob": "b3d816109a8fa756146eab91c021591069416af6",
+    "bytes": 80106,
+    "sha256": "03227fbc43d307ba13f99ce5aa5162373a5130a35dbdf579f33c2581c0bb8461"
+  },
+  "donor": {
+    "gitBlob": "bcbf82302ecd3f1bef2f05d29939532f0738d267",
+    "bytes": 7574,
+    "sha256": "7ab22dd3af62be31418e77501c0a14118d0f181a4d27eb07adf52acbe046987c"
+  },
+  "edits": [
+    {
+      "before": "\"\"\"Same-PID isolated NOATIME entry for the one exact failed-cache producer.",
+      "after": "\"\"\"Same-PID isolated NOATIME entry for the one exact ordinary-copy producer."
+    },
+    {
+      "before": "Only the producer may create its two exclusive provisional control artifacts.",
+      "after": "Only the producer may create its one ordinary copy and two provisional controls."
+    },
+    {
+      "before": "/failed_native10_lower.py'",
+      "after": "/failed_native10_plain_lower.py'"
+    },
+    {
+      "before": "SOURCE_BYTES = 51298",
+      "after": "SOURCE_BYTES = 80106"
+    },
+    {
+      "before": "SOURCE_SHA256 = '1ae3860eba53718f68650a8dde897e58ea0c3954c2cdc5e4f1b271018660f9d8'",
+      "after": "SOURCE_SHA256 = '03227fbc43d307ba13f99ce5aa5162373a5130a35dbdf579f33c2581c0bb8461'"
+    },
+    {
+      "before": "SOURCE_GIT = 'a6ae82308032d0a77fd37da14d41f116df9c45bc'",
+      "after": "SOURCE_GIT = 'b3d816109a8fa756146eab91c021591069416af6'"
+    },
+    {
+      "before": "--pinkha-failed-native10-lower-isolated-entry",
+      "after": "--pinkha-failed-native10-plain-copy-isolated-entry"
+    }
+  ],
+  "fullForwardInverseExact": true,
+  "unchanged": "same-PID bootstrap, no child/readiness output, root/host/PREP/NOATIME full11 source identity,10-second read-step bound and sole producer SystemExit"
+}
