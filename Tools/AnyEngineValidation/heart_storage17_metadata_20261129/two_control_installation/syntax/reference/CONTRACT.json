@@ -1,0 +1,194 @@
+{
+  "schema": "pinkha-received-python-syntax-worker-contract-v1",
+  "status": "COMPLETE_SOURCE_ONLY_UNBOUND_INDEPENDENT_REVIEW_AND_ORIGINAL_INVOCATION_PENDING",
+  "purpose": "One later Root-owned, bounded analysis of an explicitly fixed received Python source set. Verify exact UTF-8 bytes/SHA256/Git pins, then call ast.parse sequentially. No supplied source is executed, imported, or compiled to bytecode.",
+  "worker": {
+    "gitBlob": "874e02a53fb558b6fdc506049cf06333cbbc2e9a",
+    "bytes": 12057,
+    "sha256": "42ebfbb804831f759df48e70841ad08bd11323e053ef3057e42b7689f9708781"
+  },
+  "originalDraft": {
+    "gitBlob": "fc70cbe2d32ea8f4385c59ec69c27604340afd26",
+    "bytes": 10975,
+    "sha256": "dbbd7e8350cd7e514466028d3e0c327b97335b1e8b2e516d19e28922c656f859"
+  },
+  "exactSourceInverse": {
+    "gitBlob": "330c28caa84f051a9ad30f8447041f8c68173c93",
+    "bytes": 8049,
+    "sha256": "cdd7d760747a57dbebf60cdf863650f2fb3af312ecec9dca010b112ae176f365"
+  },
+  "completeSourceReview": {
+    "literalRules": 10,
+    "literalOccurrences": 10,
+    "wholeForwardExact": true,
+    "wholeReverseExact": true,
+    "unchangedCompleteFunctions": 11,
+    "oneAddedFunction": "count_parse_warning",
+    "verification": "Pure JavaScript whole-source substitution/hash comparison plus complete Git whole readback. No Python parser, worker, host job, compiler, or test was run by N."
+  },
+  "binding": {
+    "BUNDLE": null,
+    "expectedOriginalLiteral": "BUNDLE = None",
+    "argumentInputs": false,
+    "targetPathsAccepted": false,
+    "owner": "Root",
+    "runtimeAuthority": false,
+    "oneLaterDataOnlyReplacement": "Root supplies a single literal dictionary of exactly bytes, sha256, gitBlob, base64. Each value must be an integer or string literal, with no callable, expression, import, interpolation, or effectful construction. Preserve the full original source and a one-literal whole forward/reverse proof; publish the resulting worker pin before invocation.",
+    "requiredBeforeBinding": [
+      "A finite ordered set of one through sixteen exact whole received control-source bodies.",
+      "Every original source byte count, SHA256 and Git blob identity, already independently whole read back.",
+      "Exact logical source names, with no host filenames or paths.",
+      "Exact raw UTF-8 JSON packet and its whole bytes/SHA256/Git identity.",
+      "The exact bound worker bytes and its own complete inverse to the unbound worker."
+    ]
+  },
+  "receivedBundle": {
+    "outerKeys": [
+      "bytes",
+      "sha256",
+      "gitBlob",
+      "base64"
+    ],
+    "maximumRawJSONBytes": 921600,
+    "packetSchema": "pinkha-received-python-sources-v1",
+    "packetKeys": [
+      "schema",
+      "sources"
+    ],
+    "orderedSourceRowKeys": [
+      "name",
+      "bytes",
+      "sha256",
+      "gitBlob",
+      "base64"
+    ],
+    "sourceCount": {
+      "minimum": 1,
+      "maximum": 16
+    },
+    "sourceNamePattern": "[A-Za-z][A-Za-z0-9_.-]{0,95}",
+    "uniqueNames": true,
+    "maximumIndividualSourceBytes": 665600,
+    "maximumAggregateSourceBytes": 665600,
+    "zeroByteSourceAllowedIfExactlyPinned": true,
+    "exactIntegerCounts": "Python type(value) is int, excluding booleans.",
+    "byteBinding": "Each canonical base64 length must equal 4*ceil(declaredBytes/3) before decoding. ASCII and validate=True decoding, exact canonical re-encoding, actual byte length/SHA256/Git blob hash, and strict UTF-8 round trip must all match.",
+    "strictJSON": "Strict UTF-8; duplicate object keys and nonfinite constants refused; closed packet and row key sets. The entire source set is validated before the first ast.parse.",
+    "GitIdentity": "SHA1 of ASCII 'blob '+decimal byte count+NUL followed by the complete original UTF-8 bytes.",
+    "base64Authoring": "When using the held V8 hash helper, encode H.b64encode(H.utf8(raw)); passing a string directly is prohibited by this binding protocol.",
+    "rawPacketExample": {
+      "schema": "pinkha-received-python-sources-v1",
+      "sources": "Ordered source rows; no source or future digest is invented here."
+    }
+  },
+  "parse": {
+    "api": "ast.parse",
+    "mode": "exec",
+    "typeComments": false,
+    "featureVersion": null,
+    "grammar": "Actual host interpreter version/default grammar, reported verbatim with implementation and platform. The source contract does not assert a specific future interpreter version.",
+    "logicalFilename": "<received:NAME>",
+    "ordering": "Exactly one AST request per admitted source, sequentially. Each returned tree is deleted before continuing. SyntaxError subclasses are recorded and analysis continues to the next source; resource/validation/interruption failure stops the analysis.",
+    "warnings": {
+      "maximumAggregateCount": 1024,
+      "policy": "Temporary warnings.catch_warnings context with always filter and bounded counting hook. No warning message, source excerpt, warning filename or warning line is emitted; the hook is restored by the context manager.",
+      "perSourceCount": true
+    },
+    "syntaxErrors": {
+      "actualFields": [
+        "type",
+        "message or marked truncated prefix",
+        "messageUTF8Bytes",
+        "messageSHA256",
+        "lineno",
+        "offset",
+        "end_lineno",
+        "end_offset"
+      ],
+      "maximumMessageJSONBytes": 512,
+      "sourceExcerptEmitted": false,
+      "unchangedMessageEvidence": "The complete actual parser message is measured and hashed; the output retains a prefix only if needed, with messageTruncated explicit."
+    },
+    "excludedClaims": [
+      "No symbol/name resolution or dependency/type validation.",
+      "No general bytecode-generation or semantic-compile validation; ast.parse can accept constructs that a later compilation rejects.",
+      "No project loading, test execution, behavioral result, installation, or runtime admission.",
+      "No guarantee that arbitrary parser implementation faults or hard resource kills yield a complete report."
+    ]
+  },
+  "resourcePolicy": {
+    "workSeconds": 8,
+    "absoluteSeconds": 10,
+    "proposedProviderOuterSeconds": 15,
+    "deadlines": "Both deadlines start at STARTED after importing sys/time. The eight-second phase covers input validation and sequential AST work. Finalization uses the remaining absolute ten-second interval; the signal timer remains active through output encoding, write, flush, and the last checkpoint. These are process/source bounds, not an inherited engine approval.",
+    "processLifetimeCPUCeilingSeconds": 8,
+    "addressSpaceCeilingBytes": 268435456,
+    "coreLimitBytes": 0,
+    "preserveExistingStricterLimits": true,
+    "CPUAccounting": "Observed prior process user+system CPU must be less than eight seconds. RLIMIT_CPU applies to the entire current process lifetime, including earlier provider work; it is not reset or described as a fresh eight-second allowance.",
+    "limitApplication": "Each CPU/AS/Core soft and hard limit is tightened with min(existing, ceiling), treating RLIM_INFINITY as unbounded, and then read back exactly. No existing limit is raised.",
+    "memoryObservation": "Before/after getrusage RUSAGE_SELF ru_maxrss is retained in native units (KiB on Linux), explicitly as process-lifetime high-water that may include inherited or earlier provider activity. It is not a fresh-worker peak, incremental peak, currently resident memory or reserved headroom.",
+    "freshWorkerRSSClaim": false,
+    "maximumStructuredStdoutBytes": 24576,
+    "outputBoundScope": "The complete expected JSON observation is bounded before one stdout write. A hard resource kill, signal during finalization, stderr traceback or provider truncation is an incomplete original failure, never qualifying output.",
+    "signals": [
+      "SIGALRM",
+      "SIGTERM",
+      "SIGINT"
+    ],
+    "signalPolicy": "Handlers raise AnalysisRefusal. Any caught BaseException resets status to FAIL_RECEIVED_SOURCE_ANALYSIS. Finalization failures may prevent a complete report and remain failures.",
+    "unchangedEnginePolicies": "All existing GNU/native/Heart/storage/compiler/test resource floors, caps, source-admission and ownership gates remain unchanged. This distinct received-source analysis neither lowers nor satisfies them."
+  },
+  "effects": {
+    "suppliedCodeExecution": false,
+    "suppliedCodeImport": false,
+    "directCompileToBytecode": false,
+    "suppliedMainOrTopLevelInvocation": false,
+    "childProcessesRequested": 0,
+    "networkRequested": false,
+    "targetFileReadsOrWritesRequested": false,
+    "sourceLookupOrEnumeration": false,
+    "packageManagerOrDependencyResolution": false,
+    "stdlibContext": "The worker itself executes fixed Python code and imports fixed standard-library modules. Python startup and those standard-library imports may access interpreter files. The contract does not claim hermetic total interpreter I/O or a kernel sandbox.",
+    "bytecodePolicy": "sys.dont_write_bytecode=True is set before the remaining fixed imports. No -I/-B flag is assumed from an ordinary provider script runner.",
+    "ownerObligation": "Root must invoke the exact whole-pinned worker in its separately reviewed Python/provider context and retain the original tool envelope/stdout/stderr/exit/timeout/truncation metadata. This source does not dispatch itself or grant installation."
+  },
+  "output": {
+    "schema": "pinkha-received-python-syntax-observation-v1",
+    "completePass": "PASS_RECEIVED_SOURCE_SYNTAX_ONLY",
+    "syntaxFailure": "FAIL_RECEIVED_SOURCE_SYNTAX",
+    "analysisFailure": "FAIL_RECEIVED_SOURCE_ANALYSIS",
+    "sourceRowStatuses": [
+      "SYNTAX_OK",
+      "SYNTAX_ERROR"
+    ],
+    "report": "Exact received packet pin, expected/verified/parsed source counts, verified aggregate bytes, total syntax-error/warning counts, ordered individual source pins/results, actual parser identity, applied/prior process limits, before/after process-lifetime usage, elapsed time, and explicit false effect/acceptance flags. No source text or AST is returned.",
+    "originalAcceptanceObligations": [
+      "The actual original invocation must finish normally with exit0, no timeout and no truncation, with the exact bound worker and requested deadline.",
+      "Require one complete parseable JSON report with exactly the expected schema and PASS_RECEIVED_SOURCE_SYNTAX_ONLY; reject extra/unexpected stdout or reported failure.",
+      "Join report.bundle to the independently retained raw packet bytes/SHA256/Git identity.",
+      "Join the complete ordered result list, names and byte/SHA256/Git pins to the independently received source set.",
+      "Require sourceCount=verifiedSourceCount=parsedSourceCount=expected count, verifiedSourceBytes=expected aggregate, each status SYNTAX_OK and syntaxErrorCount=0.",
+      "Check reported parser version/context and actual limit readbacks; all existing stricter limits must have remained intact.",
+      "Check warning counts, elapsed and stdout caps; source-effect fields must retain their explicit false/zero values.",
+      "Preserve the complete original envelope and result bytes before any derived qualification. Absent, partial, malformed, interrupted, mismatched, timed-out or truncated output is not accepted.",
+      "A separately named Root qualification may attest syntax only under the actual parser. It grants no install, compiler, test, engine, account, namespace or behavior acceptance."
+    ]
+  },
+  "retainedSelfReviewFindings": [
+    "The original draft could retain a provisional PASS status if an asynchronous exception was caught after assigning it; the generic handler now always resets to FAIL.",
+    "Default parser warnings could emit source diagnostics to stderr outside the structured output cap; the temporary bounded warning hook now counts without emitting source text.",
+    "CPU and ru_maxrss are process-lifetime quantities in a provider context; the worker now checks prior CPU and reports their limited scope explicitly."
+  ],
+  "state": {
+    "sourceWholeReadback": true,
+    "inverseWholeReadback": true,
+    "independentPeer": null,
+    "boundBundle": null,
+    "syntaxObservation": null,
+    "originalHostJob": null,
+    "sourceInstalled": false,
+    "hostDispatchAuthorized": false,
+    "behavioralAcceptance": false
+  }
+}

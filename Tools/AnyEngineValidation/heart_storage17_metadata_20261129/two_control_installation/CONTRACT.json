@@ -1,0 +1,374 @@
+{
+  "schema": "pinkha-heart17-exact-two-control-install-entry-contract-v1",
+  "status": "SOURCE_COMPLETE_NOT_INSTALLED_ENTRY_BINDING_UNBOUND_NO_METADATA_OR_BEHAVIOR_ACCEPTANCE",
+  "purpose": "Root-owned exact installation of the already reviewed current Heart metadata owner and packet, followed by a separately qualified same-PID entry. No Heart source copy or retained-account operation.",
+  "controls": {
+    "installer": {
+      "gitBlob": "1af9836846dc00f282237ef454388f9dcffd5f2c",
+      "bytes": 29004,
+      "sha256": "f36d563f0f0349be1c73b17060d105fb26143cdf62dc66911c6f843b29c8ad93"
+    },
+    "installationInputs": {
+      "gitBlob": "9b509707ef6faaf4f7e47524775ed976bfee04ad",
+      "bytes": 464967,
+      "sha256": "e76d8f8bbe5dcaa4c620deb15f6d18bf87081c25d2579de451696c6f214c299b"
+    },
+    "entryTemplate": {
+      "gitBlob": "0762210de017d9e89918a7d138903a311ed1e626",
+      "bytes": 29861,
+      "sha256": "67246b24b48578371adf8303d710a688e4e04605ce681f58bdfdc202c203b99a"
+    },
+    "compositionAndNewFileInverse": {
+      "gitBlob": "9c8f2fb7824fe2ac98a17a1711cd50df75262971",
+      "bytes": 61973,
+      "sha256": "66fe9ad989db9c562595a919bf8ecdd91ebb095bc1c632f0a92e5dcbb37c3636"
+    },
+    "currentOwner": {
+      "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+      "bytes": 75885,
+      "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+    },
+    "currentPacket": {
+      "gitBlob": "b6422f1410b6519eb69bc5736039075bb3717aa7",
+      "bytes": 272422,
+      "sha256": "41f21e0403e40f31dab9b4388e01bcdcdd1d4513e20b1d1f409477a0f066e59d"
+    },
+    "currentOwnerContract": {
+      "gitBlob": "98dc102f479f6a7edc4f0f8c03602d51d211998b",
+      "bytes": 31712,
+      "sha256": "3361d440689fda62e29d54e733916bc1463fd289a648a3a0d01ca54c02f04f46"
+    },
+    "inheritedLimitCorrection": {
+      "gitBlob": "707ec8099be471916b7262d7f107e5dc82397d7f",
+      "bytes": 9248,
+      "sha256": "97c4cda5256ec4b76604b01c6fc42653e7619f090a4b0d45097adf899a4db6c4"
+    }
+  },
+  "ancestry": {
+    "soleNormalBase": "8b1900a1cd54ca9f48637709ea1ac9ec58277f37",
+    "branch": "codex/chatgpt-wave15-w1-heart-storage17-metadata-20261129",
+    "publicationPrefix": "Tools/AnyEngineValidation/heart_storage17_metadata_20261129/two_control_installation",
+    "retainedRootOwnerWrapperPeer": "d2aea8816487e34d3765cd25c404603219c1f341",
+    "retainedRootBindingPeer": "d72177ca85cd6b3b7ea68aa6d046b280430da68c",
+    "sourceIntakeQualification": "d6893a8df3ca82fbf85c1aab09e062f144bd7e2b",
+    "completeDonorInverseClaim": false,
+    "reason": "New installer and entry are additive files. Complete source is reconstructed by exact donor slices plus explicit new literal scaffolding. Deleting only the new publication prefix must restore the prior complete tree; the owner, packet, wrapper, f9 and prior failure evidence remain byte-exact."
+  },
+  "fixedPaths": {
+    "transfer": "/var/lib/pinkha-n-heart-storage17-20261129-metadata-transfer1",
+    "installer": "/var/lib/pinkha-n-heart-storage17-20261129-metadata-transfer1/install_heart17_controls.py",
+    "bundle": "/var/lib/pinkha-n-heart-storage17-20261129-metadata-transfer1/installation-inputs.json",
+    "transferExactNames": [
+      "install_heart17_controls.py",
+      "installation-inputs.json"
+    ],
+    "preparation": "/var/lib/pinkha-n-heart-storage17-20261129-metadata-preparation1",
+    "installedExactNames": [
+      "heart17_metadata.py",
+      "source-packet.json"
+    ],
+    "output": "/var/lib/pinkha-n-heart-storage17-20261129-metadata1",
+    "entryTransfer": "/var/lib/pinkha-n-heart-storage17-20261129-metadata-entry-transfer1",
+    "entry": "/var/lib/pinkha-n-heart-storage17-20261129-metadata-entry-transfer1/heart17_metadata_entry.py",
+    "entryTransferExactNames": [
+      "heart17_metadata_entry.py"
+    ],
+    "evidenceParent": "/var/lib",
+    "evidenceParentOwner": [
+      2049,
+      83657,
+      16877,
+      0,
+      0
+    ]
+  },
+  "newFiles": {
+    "installationPayloadLogicalBytes": 348307,
+    "installationPayloadFiles": 2,
+    "transferLogicalBytes": 493971,
+    "entryTemplateLogicalBytes": 29861,
+    "finalBoundEntryMaximumBytes": 131072,
+    "totalTemplateTransferPlusPreparationLogicalBytes": 872139,
+    "preparationCreation": "Exclusive mkdir only when both preparation and execution output are absent. Mask ALRM/TERM/INT through mkdir, created-record registration, open and descriptor-bound fchown(0,0)/fchmod(0700). Record before/after full11 and the same inode; no child file exists before normalization.",
+    "controlCreation": "Only the two fixed names, O_CREAT|O_EXCL|O_NOFOLLOW|O_CLOEXEC, mode0600 in the normalized private root. Complete bounded writes, descriptor/name identity, fsync, and whole NOATIME readback. Preserve every partial. Never unlink, rename, truncate an existing file, or invoke a child.",
+    "sourceTransfer": "Root's separate reviewed upload admission must establish each fresh private0700 transfer root and private0600 single-link root-owned exact source files. The installer observes transfer owner/full11; no transfer inode is invented. It requires exactly two transfer members.",
+    "separateEntryTransfer": "The future bound entry is transported in its own fixed one-file private root, not added to either exact-two-file namespace. Its bytes and root allocation join the same fixed4MiB source-installation reserve."
+  },
+  "invocation": {
+    "installerArgv": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "/var/lib/pinkha-n-heart-storage17-20261129-metadata-transfer1/install_heart17_controls.py",
+      "--self-bytes",
+      "29004",
+      "--self-sha256",
+      "f36d563f0f0349be1c73b17060d105fb26143cdf62dc66911c6f843b29c8ad93",
+      "--self-git-blob",
+      "1af9836846dc00f282237ef454388f9dcffd5f2c"
+    ],
+    "installerOuterSeconds": 30,
+    "installerRequirement": "Explicit isolated interpreter invocation. The source does not assume Sentinel script_run provides -I/-B and does not re-enter itself or create any subprocess. Root must retain the actual original command/tool envelope and stdout.",
+    "entryTemplateState": "INSTALLATION_BINDING = None; original_installation refuses before any target-file read. The template is not dispatchable.",
+    "entryFutureArgv": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "/var/lib/pinkha-n-heart-storage17-20261129-metadata-entry-transfer1/heart17_metadata_entry.py",
+      "--self-bytes",
+      "<exact new bound-entry bytes>",
+      "--self-sha256",
+      "<exact new bound-entry SHA256>",
+      "--self-git-blob",
+      "<exact new bound-entry Git blob>"
+    ],
+    "entryFutureOuterSeconds": 180,
+    "entryBindingOnlySuccessor": "After the actual successful installer result and independent Root qualification are whole received, replace exactly the None literal with the closed binding described below. Freeze complete literal forward/inverse, updated byte/SHA/Git pin, and exact source invocation before Root dispatch. No owner/wrapper/packet/gate edits are authorized by this contract."
+  },
+  "bundle": {
+    "schema": "pinkha-heart17-two-control-install-inputs-v1",
+    "closedTopLevelKeys": [
+      "schema",
+      "controls"
+    ],
+    "orderedNames": [
+      "heart17_metadata.py",
+      "source-packet.json"
+    ],
+    "rowKeys": [
+      "name",
+      "bytes",
+      "sha256",
+      "gitBlob",
+      "base64"
+    ],
+    "wholeUTF8AndGitReadbacks": true,
+    "pins": [
+      {
+        "name": "heart17_metadata.py",
+        "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+        "bytes": 75885,
+        "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+      },
+      {
+        "name": "source-packet.json",
+        "gitBlob": "b6422f1410b6519eb69bc5736039075bb3717aa7",
+        "bytes": 272422,
+        "sha256": "41f21e0403e40f31dab9b4388e01bcdcdd1d4513e20b1d1f409477a0f066e59d"
+      }
+    ],
+    "exactTotal": 348307,
+    "construction": "Canonical base64 of each exact UTF-8 byte array. The complete pretty JSON bytes are separately pinned; a string is never passed directly to the base64 byte encoder.",
+    "parseScope": "Before any preparation creation, validate both whole body pins and current packet schema/parent. ast.parse exactly three UTF-8 Python bodies: current owner, unchanged embedded f9 and unchanged embedded wrapper. No compile-to-bytecode, supplied import, supplied exec, Go, native RPC, compiler or test. Parse result is syntax-only.",
+    "packetExecution": "The later metadata owner alone performs its original source/map/tool/module admission. Installation does not qualify the current 2809 source files, dependency graph or physical current source lifetime."
+  },
+  "sourceReuse": {
+    "exactOwnerFunctions": [
+      "need",
+      "check_time",
+      "identity",
+      "owner5",
+      "absolute",
+      "directory",
+      "read_file",
+      "unique_object",
+      "reject_constant",
+      "parse_json",
+      "canonical",
+      "decoded_body",
+      "resources"
+    ],
+    "exactOwnershipBlock": "Complete OWNERSHIP_SIGNALS/OWNED_HANDLE_LIMIT block, fd_token/open_owned/close_owned/close_scanner/owned_entries/close_all_owned and close alias, reused exactly from e0a326 in both controls.",
+    "exactInstallerFunctionsInEntry": [
+      "exact_pin",
+      "no_name",
+      "private_snapshot",
+      "private_read"
+    ],
+    "entrySelfPinAdaptation": "Only complete self_pin function cap65536→131072; full forward/reverse recorded. Full source composition includes every inter-definition separator.",
+    "allOtherSource": "Explicit new literal scaffolding is in the original complete composition. The exact two installer/four entry-rule correction then reproduces the current whole sources in both directions; no old peer is relabeled as current coverage.",
+    "oldPolicyReference": {
+      "gitBlob": "9f1b2e1ffc79143c456bfc0de5d5bbacaa5a58db",
+      "bytes": 1444425,
+      "sha256": "8568bbb172eed5c73bd075898bb63f9cde58b759827e247c597715bc6d3e2721"
+    },
+    "oldPolicyScope": "Historical SDK787 installer establishes the same20s/30s/CPU10/AS256MiB/FD32/FSIZE2MiB/4MiB reserve and unchanged metadata ROOT/MEM initial gates. Its older unmasked FD/path/owner mechanics are not reused or treated as current clearance."
+  },
+  "installerResources": {
+    "originalMetadataROOTInitialBytes": 1140850688,
+    "originalMetadataROOTLiveBytes": 1073741824,
+    "ROOTAtEveryInstallerGateBytes": 1145044992,
+    "originalMetadataMemInitialBytes": 2147483648,
+    "originalMetadataMemLiveBytes": 1073741824,
+    "installerMemGateBytes": 2147483648,
+    "installationAggregateAllocatedCapBytes": 4194304,
+    "initialTransferPlusPayloadProspectiveMarginBytes": 131072,
+    "workAndSuccessDeadlineSeconds": 20,
+    "providerOuterSeconds": 30,
+    "CPUCeilingSeconds": 10,
+    "addressSpaceCeilingBytes": 268435456,
+    "openFileCeiling": 32,
+    "ownedHandlesProspectiveLimit": 24,
+    "fileSizeCeilingBytes": 2097152,
+    "coreBytes": 0,
+    "wholeFileCapBytes": 2097152,
+    "aggregateWholeReadReservationBytes": 4194304,
+    "stdoutCapBytes": 32768,
+    "scope": "Same4MiB installation reserve conservatively includes the complete transfer root/files and preparation root/files; future entry includes its own separate transfer. Never subtract or retire previous unique evidence. There is no DEV write or new DEV fit claim.",
+    "samples": "ROOT statvfs and MemAvailable required before validation, before exclusive creation, before each file and at final success. DEV statvfs is reported only. Actual numerical observations must come from the future job.",
+    "memoryObservation": "processLifetimeMaxRSSBytes is the interpreter process lifetime high-water (possibly inherited/affected before this program); maxRSSIsFreshWorkerPeak is always false. No fresh-worker peak or independent RSS ceiling is claimed beyond the explicit AS limit.",
+    "preserveTighterInheritedLimits": "Observe all five inherited pairs before applying any. Requested hard=min(inherited hard, unchanged own ceiling), treating RLIM_INFINITY as unbounded; requested soft=min(inherited soft,new hard). Actual getrlimit must equal the requested pair. Closed original resourceLimits records store name/unit/ceiling and exact decimal-string before/requested/applied pairs. No inherited limit is raised."
+  },
+  "descriptorAndPhysicalPolicy": {
+    "full11": [
+      "dev",
+      "ino",
+      "mode",
+      "uid",
+      "gid",
+      "nlink",
+      "size",
+      "blocks",
+      "atime_ns",
+      "mtime_ns",
+      "ctime_ns"
+    ],
+    "largeIntegerEncoding": "All full11 elements are exact decimal strings.",
+    "ownedHandles": "Prospective bound before each open/scandir; ALRM/TERM/INT masked across acquisition+registry and close+bookkeeping. Uncertain closes latch and cannot be retried as another inode. Final status requires both owned registries empty and no closure error.",
+    "reads": "Physical canonical per-component NOFOLLOW/O_DIRECTORY/O_NOATIME traversal; whole regular single-link leaves through dirfd with O_NOFOLLOW|O_NOATIME. Whole SHA256/Git/size and before/open/after/final full11. All payload sources read with exact input bounds.",
+    "namespaces": "Each exact private source/preparation namespace has bounded incremental directory enumeration and stable full11 before/after. The fixed evidence parent is checked by its independently observed first-five identity because exclusive child creation legitimately changes its directory timestamps.",
+    "failure": "No automatic retry, cleanup deletion or overwrite. Existing partial source bytes remain evidence. Failure may have no output if an external hard termination prevents final stdout; only the original successful untruncated job plus complete final result can qualify installation."
+  },
+  "installerOriginalResult": {
+    "schema": "pinkha-heart17-two-control-installation-v1",
+    "successStatus": "PASS_HEART17_CONTROL_INSTALLATION_ONLY",
+    "failureStatus": "FAIL_HEART17_CONTROL_INSTALLATION",
+    "requiresOriginalJob": "Root must join original requested exact source/CLI, tool terminal exit0 with no truncation/timeouts, complete stdout bytes, exact final source pins and actual namespace identities, parseOnlySourceCount3, children0 and closed FD status.",
+    "successFileRows": "Exactly two ordered observations {path,bytes,sha256,gitBlob,identity11}. completeFiles must equal files. No inode value is known or proposed until actual installation.",
+    "successRoot": "preparationOwner and preparationMetadata11 are from the exact newly created root after both writes and full readbacks. transferBefore must equal transferFinal.",
+    "originalEvidenceRetained": "Result is emitted only to original stdout. No third file is written into the exact-two-file preparation and no separate receipt is invented.",
+    "noImplicitGrant": "Installation success is not metadata execution, current source re-admission, compiler qualification, test acceptance, cloud/storage admission or account lifecycle evidence."
+  },
+  "entryBinding": {
+    "closedKeys": [
+      "originalTool",
+      "rootQualification",
+      "stdout"
+    ],
+    "originalTool": "Closed whole pin {bytes,sha256,gitBlob}, positive length≤131072. External Root original-job qualification remains mandatory; a pin alone is not a signature or a self-verifying host success assertion.",
+    "rootQualification": "Closed whole pin {bytes,sha256,gitBlob}, positive length≤65536, supplied only after Root independently joins the actual successful original installation.",
+    "stdout": "Closed {bytes,sha256,gitBlob,base64},≤32768 bytes. Canonical base64, strict UTF8 and unique-key/nonfinite-refusing JSON, whole byte/SHA/Git equality. Exact installer success schema/status/known pins/names/counts/original resource samples/closed FD flags and actual private identity shapes are checked.",
+    "temporalLimit": "The original receipt is historical installation evidence. Entry separately checks all current exact full11 identities and whole source hashes. No unobserved continuous lifetime is asserted.",
+    "exactSourceRequirement": "Actual current preparation snapshot must equal the original successful preparationFinal in all fields; original transfer custody likewise. Both installed whole bodies are read twice, original transfer bodies once, entry whole body twice. Exact-root inventories and final source identities close before handoff.",
+    "separateRootAdmission": "Current entry transfer is one private root-owned file and same ROOT device. Root transports the already bound exact entry only after original installation qualification; entry self-pin CLI closes its actual body.",
+    "totalReserve": "Preparation, original installer/bundle transfer, and entry transfer actual allocation sum≤4194304.",
+    "currentFloors": "Immediately before source audit and before handoff, preserve ROOT1140850688 and MemAvailable2147483648. Owner then repeats all its own original gates; no historical resource sample is substituted.",
+    "hardLimitHeadroom": "Require inherited hard CPU≥60s, AS≥4GiB, NOFILE≥256, FSIZE≥16MiB (or infinity). Entry sets only min(inherited soft,10s/256MiB/32/2MiB), keeps the exact inherited hard value, and verifies the applied pair; CORE0. The original owner later sets its unchanged declared hard/soft limits under its separate reviewed metadata runtime policy. A hard-limited installer process is never reused as entry.",
+    "ownDeadlineSeconds": 10,
+    "samePID": "After current whole/full11 joining, fchdir through verified /var/lib, close all entry-owned descriptors/iterators, cancel only entry timer, set sys.argv to the single installed owner path and __file__ accordingly, then compile/exec only the exact owner body in the same interpreter PID. No subprocess, importlib loading or module path discovery.",
+    "outcome": "Entry emits no success stdout of its own. Original owner stdout, exceptions and outcome remain its own. A pre-handoff failure is bounded and stops before owner execution.",
+    "originalResourceLimitJoin": "The exact successful original stdout has one additional closed resourceLimits field containing five ordered CORE/CPU/AS/FSIZE/NOFILE rows. The entry independently recomputes each requested min pair from the before pair and unchanged ceiling, requires requested==applied, and binds the corrected installer pin. All other original record and current full11 gates remain exact."
+  },
+  "unchangedMetadataOwner": {
+    "owner": {
+      "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+      "bytes": 75885,
+      "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+    },
+    "packet": {
+      "gitBlob": "b6422f1410b6519eb69bc5736039075bb3717aa7",
+      "bytes": 272422,
+      "sha256": "41f21e0403e40f31dab9b4388e01bcdcdd1d4513e20b1d1f409477a0f066e59d"
+    },
+    "f9": {
+      "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+      "bytes": 9527,
+      "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+    },
+    "wrapper": {
+      "gitBlob": "015fef8e3e90f9f879ffb404623a8e7dbdb91d13",
+      "bytes": 33552,
+      "sha256": "37e8f1e2e66288eb7c07d05129b465006e51b584e464f350b426ac1cbadeb6a9"
+    },
+    "oneQuery": [
+      "/mnt/development/toolchains/go1.27.4/go/bin/go",
+      "list",
+      "-json",
+      "-deps",
+      "-test",
+      "-mod=readonly",
+      "-overlay=/var/lib/pinkha-n-heart-storage17-20261129-metadata1/overlay.json",
+      "./space/spacecore/storage/anystorage"
+    ],
+    "sourceFiles": 2809,
+    "sourceLogicalBytes": 68707094,
+    "sourceTree": "dad635461d6f3b178e34ce89ebae585b2fc45167",
+    "noNewSourceCopy": true,
+    "metadataOnly": true,
+    "behavioralSelection": "5 parents +12 children=17 retained as future behavioral scope; go list executes none of these methods.",
+    "resources": "All original owner/wrapper deadlines, f9 closure, no-download environment, full source/atime policy, output/preparation caps, ROOT/MEM floors and future behavior acceptance boundaries remain byte-exact."
+  },
+  "syntaxOnlyReview": {
+    "priorRootASTWorkerPeer": "fd1eabc3ac0591fa6f6592368dd362bc1588efe6",
+    "newPythonControls": 2,
+    "newPythonBytes": 58865,
+    "priorElevenBytes": 551833,
+    "combinedThirteenBytes": 610698,
+    "maxSources": 16,
+    "maxAggregateBytes": 665600,
+    "dataBundleExcluded": "Bundle and packet are JSON data, not Python sources. Root may bind one finite AST-only source set; no N parser or host invocation occurred."
+  },
+  "pending": {
+    "overallInstallerPeer": true,
+    "narrowEntryPeer": true,
+    "syntaxOnlyActual": true,
+    "actualTransferAdmission": true,
+    "exactTransferReceipts": true,
+    "actualInstallerResult": true,
+    "rootInstallationQualification": true,
+    "boundEntrySuccessor": true,
+    "freshOwnerDispatch": true,
+    "actualCurrentMetadataGraph": true,
+    "behavior17": "NOT_RUN",
+    "currentResourceFit": "Unknown until original fresh admission; earlier capacity observations are not substituted."
+  },
+  "originalEvidencePolicy": "Every existing normal source/evidence carrier and earlier real failure remains immutable. No accepted suite replay, account read/reset, cloud quota call, source recapture, source adoption or active-map mutation is performed by this source work.",
+  "correctionHistory": {
+    "originalInstaller": {
+      "gitBlob": "2e76151aa99fe0e4059524298ae6248b76d87909",
+      "bytes": 27843,
+      "sha256": "db76c22e371622a510a1b03cf55d384a2e6357361bb137f86dd39a2446cf8720"
+    },
+    "originalEntry": {
+      "gitBlob": "4c8379f5e1e1cdbe4530452f092e706636bf0766",
+      "bytes": 28046,
+      "sha256": "b5a10259dea16585a072e08d6b05c3e989e7fcebb058d565a981b242cfd0f180"
+    },
+    "originalContract": {
+      "gitBlob": "0b8cb18949096db60f75bdaa40640efdbf12e57d",
+      "bytes": 20012,
+      "sha256": "e27c23c3ffeb4bd5750f0177e25badafc0e232bf3c7164c3e9891a9b96e65780"
+    },
+    "intermediateEntry": {
+      "gitBlob": "99b96f4054f5e33a78614140534d582b9f2b9216",
+      "bytes": 29614,
+      "sha256": "9925cafd82b0f800fe03325b0fa05d44e8e4651cf57acdcf0540694fb6992441"
+    },
+    "intermediateCorrection": {
+      "gitBlob": "046c5d1ef00d40192c0793550ccb3b41060bc9f1",
+      "bytes": 7981,
+      "sha256": "40f9520c2ff255601d4dbeac2442c5c18aab73ccb861cd34862870dc87bde7fe"
+    },
+    "currentCorrection": {
+      "gitBlob": "707ec8099be471916b7262d7f107e5dc82397d7f",
+      "bytes": 9248,
+      "sha256": "97c4cda5256ec4b76604b01c6fc42653e7619f090a4b0d45097adf899a4db6c4"
+    },
+    "originalEntryPeer": {
+      "gitBlob": "aa9bf6d08aa28cf6f10aa3d11b17ad28dd0ce4d1",
+      "bytes": 20776,
+      "sha256": "af1dfdc31e97b46ea142573242763befdea0d798e6eb30313fc1dcde21f6ebcb"
+    },
+    "nature": "All source-before-first-install checkpoints are retained. Root's inherited-limit finding and N's related entry-soft-limit correction have no host attempt or runtime retry. Source peers for the final delta remain separate."
+  }
+}

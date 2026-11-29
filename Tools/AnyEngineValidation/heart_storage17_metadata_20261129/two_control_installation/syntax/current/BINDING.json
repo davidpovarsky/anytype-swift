@@ -1,0 +1,70 @@
+{
+  "schema": "pinkha-heart17-two-control-received-syntax-binding-v1",
+  "status": "SOURCE_BOUND_PARSE_ONLY_ACTUAL_PENDING",
+  "before": {
+    "gitBlob": "874e02a53fb558b6fdc506049cf06333cbbc2e9a",
+    "bytes": 12057,
+    "sha256": "42ebfbb804831f759df48e70841ad08bd11323e053ef3057e42b7689f9708781"
+  },
+  "after": {
+    "gitBlob": "44457e7c6966bfcaa1b8610fbc02a6ab38e96cfa",
+    "bytes": 117613,
+    "sha256": "fbfedada6ee29a1eb7abc289e6781b4a72cb6566d7bb3f50ccd69bc94803079a"
+  },
+  "bundle": {
+    "gitBlob": "2089c810416b7fea21d6397db604d04d70c4cb85",
+    "bytes": 79053,
+    "sha256": "c8b20ec200640ef30ef0ae18e6d14c3888921810bb87a6078807cb03858d4c70"
+  },
+  "onlySources": [
+    {
+      "name": "install_heart17_controls.py",
+      "gitBlob": "1af9836846dc00f282237ef454388f9dcffd5f2c",
+      "bytes": 29004,
+      "sha256": "f36d563f0f0349be1c73b17060d105fb26143cdf62dc66911c6f843b29c8ad93"
+    },
+    {
+      "name": "heart17_metadata_entry.unbound.py",
+      "gitBlob": "0762210de017d9e89918a7d138903a311ed1e626",
+      "bytes": 29861,
+      "sha256": "67246b24b48578371adf8303d710a688e4e04605ce681f58bdfdc202c203b99a"
+    }
+  ],
+  "sourceCount": 2,
+  "sourceBytes": 58865,
+  "literalRule": {
+    "before": "BUNDLE = None\n",
+    "afterConstruction": "'BUNDLE = '+JSON.stringify({bytes:bundle.bytes,sha256:bundle.sha256,gitBlob:bundle.gitBlob,base64:canonicalBase64(exactBundleUTF8Bytes)})+'\\n'",
+    "afterLiteral": {
+      "bytes": 105570,
+      "sha256": "0cd29f0f2d32464482d5af5da02e82f8d8492431aa932b0ad3b3c2838bbb6d44",
+      "gitBlob": "537aec4c37e400171a580ac2840c027f9a2abf38"
+    },
+    "occurrences": 1
+  },
+  "completeForwardAndReverse": true,
+  "allOtherWorkerBytesExact": true,
+  "rootWorkerPeer": {
+    "gitBlob": "fd1eabc3ac0591fa6f6592368dd362bc1588efe6",
+    "bytes": 3209,
+    "sha256": "4834958f9f5922d59ea5b0cd15c63c3a886a03d896f02d8c4f617dd2ff429f1b"
+  },
+  "command": {
+    "provider": "Root-owned one received-source Python script_run",
+    "args": [],
+    "outerSeconds": 15
+  },
+  "bounds": {
+    "sourcesMaximum": 16,
+    "sourceAggregateBytes": 665600,
+    "bundleMaximumBytes": 921600,
+    "outputMaximumBytes": 24576,
+    "mainSeconds": 8,
+    "absoluteSeconds": 10,
+    "CPUSeconds": 8,
+    "addressSpaceBytes": 268435456
+  },
+  "meaning": "Whole received UTF8/bytes/SHA/Git then ast.parse sequentially. No exec, compile-to-bytecode or import of supplied source; no target file, namespace, child, network or project actions. No source installation, Heart metadata,17 behavior, GNU/native or resource admission follows.",
+  "rss": "Existing worker's process-lifetime inherited high-water wording remains exact; no fresh-worker peak.",
+  "hostCallsByN": 0
+}

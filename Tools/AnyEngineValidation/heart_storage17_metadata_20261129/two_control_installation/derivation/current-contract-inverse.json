@@ -1,0 +1,263 @@
+{
+  "schema": "pinkha-heart17-install-entry-inherited-limit-contract-inverse-v1",
+  "before": {
+    "gitBlob": "0b8cb18949096db60f75bdaa40640efdbf12e57d",
+    "bytes": 20012,
+    "sha256": "e27c23c3ffeb4bd5750f0177e25badafc0e232bf3c7164c3e9891a9b96e65780"
+  },
+  "after": {
+    "gitBlob": "4b146b16ade544b3263064707d8d2235a54dfd68",
+    "bytes": 22931,
+    "sha256": "c36d21c9b800ad3ea6fb052e34a31c4abd87055060febe8ad3f954ac5fd732a8"
+  },
+  "rules": [
+    {
+      "operation": "replace",
+      "path": [
+        "controls",
+        "installer"
+      ],
+      "before": {
+        "gitBlob": "2e76151aa99fe0e4059524298ae6248b76d87909",
+        "bytes": 27843,
+        "sha256": "db76c22e371622a510a1b03cf55d384a2e6357361bb137f86dd39a2446cf8720"
+      },
+      "after": {
+        "gitBlob": "1af9836846dc00f282237ef454388f9dcffd5f2c",
+        "bytes": 29004,
+        "sha256": "f36d563f0f0349be1c73b17060d105fb26143cdf62dc66911c6f843b29c8ad93"
+      }
+    },
+    {
+      "operation": "replace",
+      "path": [
+        "controls",
+        "entryTemplate"
+      ],
+      "before": {
+        "gitBlob": "4c8379f5e1e1cdbe4530452f092e706636bf0766",
+        "bytes": 28046,
+        "sha256": "b5a10259dea16585a072e08d6b05c3e989e7fcebb058d565a981b242cfd0f180"
+      },
+      "after": {
+        "gitBlob": "0762210de017d9e89918a7d138903a311ed1e626",
+        "bytes": 29861,
+        "sha256": "67246b24b48578371adf8303d710a688e4e04605ce681f58bdfdc202c203b99a"
+      }
+    },
+    {
+      "operation": "add",
+      "path": [
+        "controls",
+        "inheritedLimitCorrection"
+      ],
+      "before": null,
+      "after": {
+        "gitBlob": "707ec8099be471916b7262d7f107e5dc82397d7f",
+        "bytes": 9248,
+        "sha256": "97c4cda5256ec4b76604b01c6fc42653e7619f090a4b0d45097adf899a4db6c4"
+      }
+    },
+    {
+      "operation": "replace",
+      "path": [
+        "newFiles",
+        "transferLogicalBytes"
+      ],
+      "before": 492810,
+      "after": 493971
+    },
+    {
+      "operation": "replace",
+      "path": [
+        "newFiles",
+        "entryTemplateLogicalBytes"
+      ],
+      "before": 28046,
+      "after": 29861
+    },
+    {
+      "operation": "replace",
+      "path": [
+        "newFiles",
+        "totalTemplateTransferPlusPreparationLogicalBytes"
+      ],
+      "before": 869163,
+      "after": 872139
+    },
+    {
+      "operation": "replace",
+      "path": [
+        "invocation",
+        "installerArgv"
+      ],
+      "before": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/var/lib/pinkha-n-heart-storage17-20261129-metadata-transfer1/install_heart17_controls.py",
+        "--self-bytes",
+        "27843",
+        "--self-sha256",
+        "db76c22e371622a510a1b03cf55d384a2e6357361bb137f86dd39a2446cf8720",
+        "--self-git-blob",
+        "2e76151aa99fe0e4059524298ae6248b76d87909"
+      ],
+      "after": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/var/lib/pinkha-n-heart-storage17-20261129-metadata-transfer1/install_heart17_controls.py",
+        "--self-bytes",
+        "29004",
+        "--self-sha256",
+        "f36d563f0f0349be1c73b17060d105fb26143cdf62dc66911c6f843b29c8ad93",
+        "--self-git-blob",
+        "1af9836846dc00f282237ef454388f9dcffd5f2c"
+      ]
+    },
+    {
+      "operation": "renameAtSamePosition",
+      "path": [
+        "installerResources"
+      ],
+      "oldKey": "CPUSeconds",
+      "newKey": "CPUCeilingSeconds",
+      "value": 10
+    },
+    {
+      "operation": "renameAtSamePosition",
+      "path": [
+        "installerResources"
+      ],
+      "oldKey": "addressSpaceSoftAndHardBytes",
+      "newKey": "addressSpaceCeilingBytes",
+      "value": 268435456
+    },
+    {
+      "operation": "renameAtSamePosition",
+      "path": [
+        "installerResources"
+      ],
+      "oldKey": "openFileSoftAndHard",
+      "newKey": "openFileCeiling",
+      "value": 32
+    },
+    {
+      "operation": "renameAtSamePosition",
+      "path": [
+        "installerResources"
+      ],
+      "oldKey": "fileSizeSoftAndHardBytes",
+      "newKey": "fileSizeCeilingBytes",
+      "value": 2097152
+    },
+    {
+      "operation": "add",
+      "path": [
+        "installerResources",
+        "preserveTighterInheritedLimits"
+      ],
+      "before": null,
+      "after": "Observe all five inherited pairs before applying any. Requested hard=min(inherited hard, unchanged own ceiling), treating RLIM_INFINITY as unbounded; requested soft=min(inherited soft,new hard). Actual getrlimit must equal the requested pair. Closed original resourceLimits records store name/unit/ceiling and exact decimal-string before/requested/applied pairs. No inherited limit is raised."
+    },
+    {
+      "operation": "replace",
+      "path": [
+        "entryBinding",
+        "hardLimitHeadroom"
+      ],
+      "before": "Require inherited hard CPU≥60s, AS≥4GiB, NOFILE≥256, FSIZE≥16MiB (or infinity). Entry reduces only soft values to10s/256MiB/32/2MiB, leaving inherited hard headroom; CORE0. The original owner later sets its unchanged exact hard/soft limits. A hard-limited installer process is never reused as the entry process.",
+      "after": "Require inherited hard CPU≥60s, AS≥4GiB, NOFILE≥256, FSIZE≥16MiB (or infinity). Entry sets only min(inherited soft,10s/256MiB/32/2MiB), keeps the exact inherited hard value, and verifies the applied pair; CORE0. The original owner later sets its unchanged declared hard/soft limits under its separate reviewed metadata runtime policy. A hard-limited installer process is never reused as entry."
+    },
+    {
+      "operation": "add",
+      "path": [
+        "entryBinding",
+        "originalResourceLimitJoin"
+      ],
+      "before": null,
+      "after": "The exact successful original stdout has one additional closed resourceLimits field containing five ordered CORE/CPU/AS/FSIZE/NOFILE rows. The entry independently recomputes each requested min pair from the before pair and unchanged ceiling, requires requested==applied, and binds the corrected installer pin. All other original record and current full11 gates remain exact."
+    },
+    {
+      "operation": "replace",
+      "path": [
+        "sourceReuse",
+        "allOtherSource"
+      ],
+      "before": "Explicit new literal scaffolding in the complete composition proof; not silently attributed to an old peer.",
+      "after": "Explicit new literal scaffolding is in the original complete composition. The exact two installer/four entry-rule correction then reproduces the current whole sources in both directions; no old peer is relabeled as current coverage."
+    },
+    {
+      "operation": "replace",
+      "path": [
+        "syntaxOnlyReview",
+        "newPythonBytes"
+      ],
+      "before": 55889,
+      "after": 58865
+    },
+    {
+      "operation": "replace",
+      "path": [
+        "syntaxOnlyReview",
+        "combinedThirteenBytes"
+      ],
+      "before": 607722,
+      "after": 610698
+    },
+    {
+      "operation": "add",
+      "path": [
+        "correctionHistory"
+      ],
+      "before": null,
+      "after": {
+        "originalInstaller": {
+          "gitBlob": "2e76151aa99fe0e4059524298ae6248b76d87909",
+          "bytes": 27843,
+          "sha256": "db76c22e371622a510a1b03cf55d384a2e6357361bb137f86dd39a2446cf8720"
+        },
+        "originalEntry": {
+          "gitBlob": "4c8379f5e1e1cdbe4530452f092e706636bf0766",
+          "bytes": 28046,
+          "sha256": "b5a10259dea16585a072e08d6b05c3e989e7fcebb058d565a981b242cfd0f180"
+        },
+        "originalContract": {
+          "gitBlob": "0b8cb18949096db60f75bdaa40640efdbf12e57d",
+          "bytes": 20012,
+          "sha256": "e27c23c3ffeb4bd5750f0177e25badafc0e232bf3c7164c3e9891a9b96e65780"
+        },
+        "intermediateEntry": {
+          "gitBlob": "99b96f4054f5e33a78614140534d582b9f2b9216",
+          "bytes": 29614,
+          "sha256": "9925cafd82b0f800fe03325b0fa05d44e8e4651cf57acdcf0540694fb6992441"
+        },
+        "intermediateCorrection": {
+          "gitBlob": "046c5d1ef00d40192c0793550ccb3b41060bc9f1",
+          "bytes": 7981,
+          "sha256": "40f9520c2ff255601d4dbeac2442c5c18aab73ccb861cd34862870dc87bde7fe"
+        },
+        "currentCorrection": {
+          "gitBlob": "707ec8099be471916b7262d7f107e5dc82397d7f",
+          "bytes": 9248,
+          "sha256": "97c4cda5256ec4b76604b01c6fc42653e7619f090a4b0d45097adf899a4db6c4"
+        },
+        "originalEntryPeer": {
+          "gitBlob": "aa9bf6d08aa28cf6f10aa3d11b17ad28dd0ce4d1",
+          "bytes": 20776,
+          "sha256": "af1dfdc31e97b46ea142573242763befdea0d798e6eb30313fc1dcde21f6ebcb"
+        },
+        "nature": "All source-before-first-install checkpoints are retained. Root's inherited-limit finding and N's related entry-soft-limit correction have no host attempt or runtime retry. Source peers for the final delta remain separate."
+      }
+    }
+  ],
+  "serialization": "JSON.stringify(value,null,2)+'\\n'; original object insertion order retained; renameAtSamePosition preserves the original key position.",
+  "completeForward": true,
+  "completeReverse": true,
+  "sourceCorrection": {
+    "gitBlob": "707ec8099be471916b7262d7f107e5dc82397d7f",
+    "bytes": 9248,
+    "sha256": "97c4cda5256ec4b76604b01c6fc42653e7619f090a4b0d45097adf899a4db6c4"
+  }
+}

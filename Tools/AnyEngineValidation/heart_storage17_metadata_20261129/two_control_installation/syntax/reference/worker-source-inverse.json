@@ -1,0 +1,187 @@
+{
+  "schema": "pinkha-received-python-syntax-worker-complete-source-inverse-v1",
+  "status": "SOURCE_ONLY_UNBOUND_SELF_REVIEW_COMPLETE_INDEPENDENT_REVIEW_PENDING",
+  "before": {
+    "gitBlob": "fc70cbe2d32ea8f4385c59ec69c27604340afd26",
+    "bytes": 10975,
+    "sha256": "dbbd7e8350cd7e514466028d3e0c327b97335b1e8b2e516d19e28922c656f859"
+  },
+  "after": {
+    "gitBlob": "874e02a53fb558b6fdc506049cf06333cbbc2e9a",
+    "bytes": 12057,
+    "sha256": "42ebfbb804831f759df48e70841ad08bd11323e053ef3057e42b7689f9708781"
+  },
+  "edits": [
+    {
+      "label": "fixed standard-library warning capture",
+      "before": "import signal\n\nBUNDLE = None\n",
+      "after": "import signal\nimport warnings\n\nBUNDLE = None\n",
+      "count": 1
+    },
+    {
+      "label": "bounded parse warning count",
+      "before": "MAX_ERROR_MESSAGE_JSON_BYTES = 512\n",
+      "after": "MAX_ERROR_MESSAGE_JSON_BYTES = 512\nMAX_PARSE_WARNINGS = 1024\n",
+      "count": 1
+    },
+    {
+      "label": "reported warning count",
+      "before": "    \"syntaxErrorCount\": 0,\n",
+      "after": "    \"syntaxErrorCount\": 0,\n    \"parseWarningCount\": 0,\n",
+      "count": 1
+    },
+    {
+      "label": "count parser warnings without emitting source diagnostics",
+      "before": "def syntax_error(error):\n",
+      "after": "def count_parse_warning(_message, _category, _filename, _lineno, file=None, line=None):\n    checkpoint()\n    report[\"parseWarningCount\"] += 1\n    need(report[\"parseWarningCount\"] <= MAX_PARSE_WARNINGS,\n         \"bounded parser warning count\")\n\n\ndef syntax_error(error):\n",
+      "count": 1
+    },
+    {
+      "label": "do not mistake prior CPU for a new budget",
+      "before": "    report[\"limits\"] = {\n",
+      "after": "    need(report[\"processUsageBefore\"][\"processLifetimeUserCPUSeconds\"]\n         + report[\"processUsageBefore\"][\"processLifetimeSystemCPUSeconds\"] < CPU_SECONDS,\n         \"remaining fixed process-lifetime CPU allowance\")\n    report[\"limits\"] = {\n",
+      "count": 1
+    },
+    {
+      "label": "report exact warning bound",
+      "before": "        \"maximumOutputBytes\": MAX_OUTPUT_BYTES,\n",
+      "after": "        \"maximumOutputBytes\": MAX_OUTPUT_BYTES,\n        \"maximumParseWarnings\": MAX_PARSE_WARNINGS,\n",
+      "count": 1
+    },
+    {
+      "label": "declare exact AST and warning scope",
+      "before": "        \"api\": \"ast.parse\",\n",
+      "after": "        \"api\": \"ast.parse\",\n        \"typeComments\": False,\n        \"featureVersion\": None,\n        \"warningPolicy\": \"Count up to1024; no warning source text emitted.\",\n",
+      "count": 1
+    },
+    {
+      "label": "sequential AST parse with bounded diagnostic output",
+      "before": "        try:\n            tree = ast.parse(\n                source[\"text\"], filename=\"<received:\" + source[\"name\"] + \">\", mode=\"exec\"\n            )\n            del tree\n            row[\"status\"] = \"SYNTAX_OK\"\n",
+      "after": "        warning_before = report[\"parseWarningCount\"]\n        try:\n            with warnings.catch_warnings():\n                warnings.simplefilter(\"always\")\n                warnings.showwarning = count_parse_warning\n                tree = ast.parse(\n                    source[\"text\"], filename=\"<received:\" + source[\"name\"] + \">\", mode=\"exec\"\n                )\n                del tree\n            row[\"status\"] = \"SYNTAX_OK\"\n",
+      "count": 1
+    },
+    {
+      "label": "per-source actual warning counts",
+      "before": "        report[\"results\"].append(row)\n",
+      "after": "        row[\"parseWarningCount\"] = report[\"parseWarningCount\"] - warning_before\n        report[\"results\"].append(row)\n",
+      "count": 1
+    },
+    {
+      "label": "any caught interruption invalidates provisional success",
+      "before": "except BaseException as error:\n    report[\"failure\"] = {\n",
+      "after": "except BaseException as error:\n    report[\"status\"] = \"FAIL_RECEIVED_SOURCE_ANALYSIS\"\n    report[\"failure\"] = {\n",
+      "count": 1
+    }
+  ],
+  "wholeForwardExact": true,
+  "wholeReverseExact": true,
+  "sharedWholeFunctions": [
+    {
+      "name": "need",
+      "bytes": 85,
+      "sha256": "42b91299538ae0bf8c12fc05e3dec2d1f6453b0c5b4bce2efbd53e3e5b98eb91"
+    },
+    {
+      "name": "checkpoint",
+      "bytes": 91,
+      "sha256": "fa2988d6720dac25198d37c9cba09c01bb3221267f915b04b5780c0def658e26"
+    },
+    {
+      "name": "interrupted",
+      "bytes": 110,
+      "sha256": "f2fe06fcbe285e54b98a40ea43a50d3fcef6d9e758f9a4daedae19517095ecba"
+    },
+    {
+      "name": "exact_pin",
+      "bytes": 295,
+      "sha256": "7f2b00a602d0dabceb36a0189c88b01e98d1835c2399d759e521d25e207dccbe"
+    },
+    {
+      "name": "unique_object",
+      "bytes": 187,
+      "sha256": "a2300cce1cd1d2f98652be2a030b92749a8e74894c4b33f111fdf500d41ee0e2"
+    },
+    {
+      "name": "reject_constant",
+      "bytes": 96,
+      "sha256": "c8b18fac83ea72fb3d87da78e8bc79d4d5ee9a394c80839c22080cc1aee02d58"
+    },
+    {
+      "name": "pinned_body",
+      "bytes": 1242,
+      "sha256": "bcce8dc3e686199c1bfb002dd8d77c96db01c5e22edbf4b43a0b9e78ff8e962d"
+    },
+    {
+      "name": "receive_sources",
+      "bytes": 2480,
+      "sha256": "2e56b8e0b5ff21f6ab49e0b4be225350091b3581bc00f759d591a21766ed7fb7"
+    },
+    {
+      "name": "syntax_error",
+      "bytes": 821,
+      "sha256": "82f0bab2e83332fa8f566e9afa43222f37c72068162617bbbad23fe5d5045c4a"
+    },
+    {
+      "name": "tighten_limit",
+      "bytes": 465,
+      "sha256": "4a54254ac711fe111245a61502fe7209b668de04b5c382e2bcbaef9ce011fc5e"
+    },
+    {
+      "name": "usage",
+      "bytes": 548,
+      "sha256": "a0411ade6c8a5aa3b336a31f68a411e0a6b378ca1c379851e469b9b6c5209fc8"
+    }
+  ],
+  "addedFunction": {
+    "name": "count_parse_warning",
+    "bytes": 245,
+    "sha256": "385f9cd90db2e6999d6f985a8fad974f39aedb321684e25710c14f0b3933a9e4"
+  },
+  "preservedFindings": [
+    {
+      "scope": "Source authoring only; no execution",
+      "finding": "The initial draft's generic exception handler did not reset a provisional PASS status if a raising signal was caught immediately after that assignment.",
+      "correction": "Every caught BaseException now sets FAIL_RECEIVED_SOURCE_ANALYSIS before recording failure."
+    },
+    {
+      "scope": "Source authoring only; no execution",
+      "finding": "Parser warnings could otherwise reach stderr outside the worker's bounded structured report.",
+      "correction": "Within each AST call, a temporary warning hook counts at most1024 warnings without emitting their text. Actual SyntaxError subclasses still produce bounded structured error records."
+    },
+    {
+      "scope": "Source authoring precision",
+      "finding": "The CPU ceiling is a process-lifetime limit, not a fresh allowance.",
+      "correction": "The worker records prior process CPU and refuses when its fixed8-second lifetime allowance is already exhausted. Existing tighter resource limits remain tighter."
+    }
+  ],
+  "operations": {
+    "suppliedSourceOnlyAstParse": true,
+    "sourceBytePinsBeforeAnyParse": true,
+    "allSourcesVerifiedBeforeFirstParse": true,
+    "oneParsePerSourceSequentially": true,
+    "providedModuleImports": 0,
+    "execOrEvalCalls": 0,
+    "compileToBytecodeCalls": 0,
+    "explicitTargetFileReadsOrWrites": 0,
+    "childOrNetworkOperations": 0
+  },
+  "unchangedBounds": {
+    "sources": 16,
+    "aggregateSourceBytes": 665600,
+    "bundleBytes": 921600,
+    "outputBytes": 24576,
+    "mainSeconds": 8,
+    "absoluteSeconds": 10,
+    "cpuLifetimeSeconds": 8,
+    "addressSpaceBytes": 268435456
+  },
+  "inheritedMemoryScope": "getrusage ru_maxrss is retained exactly as a process-lifetime high-water observation. Neither before/after values nor their difference is called a fresh-worker or incremental peak.",
+  "unboundLiteral": "BUNDLE = None",
+  "noExecution": {
+    "pythonParse": false,
+    "pythonRun": false,
+    "hostAction": false,
+    "sourceInstallation": false,
+    "behaviorOrRuntimeAcceptance": false
+  }
+}

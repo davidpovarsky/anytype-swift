@@ -1,0 +1,55 @@
+{
+  "schema": "pinkha-root-heart17-transfer-resource-refusal-v1",
+  "status": "NOT_ADMITTED_BEFORE_TARGET_WRITES",
+  "originals": {
+    "originalTool": {
+      "gitBlob": "a8bc8fcb57b78e7eb8a014f4c1a0b101a13c6b8a",
+      "bytes": 817,
+      "sha256": "42387a075faace9c6c8337bbb6c9d8275c028c36e6761213c7e0b185df7d6b72"
+    },
+    "stdout": {
+      "gitBlob": "e3564bd15299267c2baaa1764a0ac653430eb44f",
+      "bytes": 357,
+      "sha256": "0260f17200ed9c6f981fea48721b5e0aad764362881c284cca159d85220a60f0"
+    },
+    "workerSource": {
+      "gitBlob": "aaac163b0ae0bec76d64ff56cef8785d904c528c",
+      "bytes": 979,
+      "sha256": "03dcb4117cc03753fe8baba289138007b55302be6c9bff2061435f43e54b0a28"
+    }
+  },
+  "provider": {
+    "ok": false,
+    "returncode": 1,
+    "duration": 0.04,
+    "command": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_262fab87281b41d183e02ebf40886f59/heart17_transfer_resource_readonly.py"
+    ],
+    "cleanup": true
+  },
+  "observation": {
+    "MemAvailableBytes": 3598422016,
+    "admitted": false,
+    "children": 0,
+    "developmentFreeBytes": 1256247296,
+    "requiredMemoryBytes": 2147483648,
+    "requiredRootBytes": 1145044992,
+    "reservedTotalTaskBytes": 4194304,
+    "rootFreeBytes": 1127604224,
+    "schema": "pinkha-heart17-before-small-source-transfer-admission-v1",
+    "targetWrites": 0,
+    "timeNS": "1795975844879642111"
+  },
+  "requiredRootShortfallBytes": 17440768,
+  "scope": "Actual single0.04s read-only source-transfer admission. Zero target writes or child creation. The provider itself uploads and cleans its small worker; no target transfer/preparation/runtime namespace was created. No metadata command/test was started. No separate error/timeout/truncation flags are supplied or synthesized.",
+  "priorAdmission": {
+    "timeNS": "1795975103078793930",
+    "rootFreeBytes": 1145937920,
+    "admitted": true
+  },
+  "difference": "Capacity changed; no cause attributed. The original installer gate1145044992 and metadata initial1140850688/live1073741824 remain unchanged. Do not retry under unchanged conditions.",
+  "next": "W3 capacity coordination; source-only work continues. The one authorized metadata window remains unused."
+}

@@ -1,0 +1,81 @@
+{
+  "schema": "pinkha-e-heart17-final-unbound-entry-source-peer-v1",
+  "status": "SOURCE_CLEAR_IN_FINAL_ENTRY_SCOPE",
+  "subject": {
+    "gitBlob": "0762210de017d9e89918a7d138903a311ed1e626",
+    "bytes": 29861,
+    "sha256": "67246b24b48578371adf8303d710a688e4e04605ce681f58bdfdc202c203b99a"
+  },
+  "originalWholeEntryPeer": {
+    "gitBlob": "aa9bf6d08aa28cf6f10aa3d11b17ad28dd0ce4d1",
+    "bytes": 20776,
+    "sha256": "af1dfdc31e97b46ea142573242763befdea0d798e6eb30313fc1dcde21f6ebcb"
+  },
+  "intermediateSchemaDeltaPeer": {
+    "gitBlob": "d41e645db88521e816a0effdae4fa2d142d7b6be",
+    "bytes": 5838,
+    "sha256": "e6570b0c50a9e18412100916dada1946b1db9ae85875bb57dc24e552c925a8f8"
+  },
+  "completeInverse": {
+    "gitBlob": "707ec8099be471916b7262d7f107e5dc82397d7f",
+    "bytes": 9248,
+    "sha256": "97c4cda5256ec4b76604b01c6fc42653e7619f090a4b0d45097adf899a4db6c4"
+  },
+  "currentInstaller": {
+    "gitBlob": "1af9836846dc00f282237ef454388f9dcffd5f2c",
+    "bytes": 29004,
+    "sha256": "f36d563f0f0349be1c73b17060d105fb26143cdf62dc66911c6f843b29c8ad93"
+  },
+  "exactOriginal": {
+    "gitBlob": "4c8379f5e1e1cdbe4530452f092e706636bf0766",
+    "bytes": 28046,
+    "sha256": "b5a10259dea16585a072e08d6b05c3e989e7fcebb058d565a981b242cfd0f180"
+  },
+  "findings": [],
+  "review": {
+    "everyTargetByteWholeReadAndHashJoined": true,
+    "allFourLiteralForwardInverseIndependentlyReproduced": true,
+    "fromIntermediate99b96OnlyOneAdditionalLiteralRule": true,
+    "newRule": {
+      "label": "preserve tighter entry soft limits while retaining owner hard headroom",
+      "before": "        _old_soft, hard = resource.getrlimit(kind)\n        need(hard == resource.RLIM_INFINITY or hard >= required_hard,\n             \"inherited hard limit permits the unchanged metadata owner\")\n        resource.setrlimit(kind, (soft, hard))\n",
+      "after": "        old_soft, hard = resource.getrlimit(kind)\n        need(hard == resource.RLIM_INFINITY or hard >= required_hard,\n             \"inherited hard limit permits the unchanged metadata owner\")\n        applied_soft = soft if old_soft == resource.RLIM_INFINITY else min(old_soft, soft)\n        resource.setrlimit(kind, (applied_soft, hard))\n        need(resource.getrlimit(kind) == (applied_soft, hard),\n             \"entry preserves tighter soft limits and exact inherited hard headroom\")\n",
+      "occurrences": 1
+    },
+    "currentEntrySoftLimits": "Each temporary soft limit is min(inherited soft, the unchanged entry ceiling), treating RLIM_INFINITY as unbounded; the inherited hard value is unchanged and must still provide the original owner's required headroom. The actual getrlimit pair is checked immediately. Thus entry startup no longer raises a tighter soft value. CORE remains (0,0).",
+    "installationSchema": "The preceding three rules remain exact: require the corrected installer1af983 pin, add only the resourceLimits result key, independently validate the five closed actual before/requested/applied pairs against original ceilings and non-raising arithmetic.",
+    "carriedWholeScope": "aa9bf fully reads all original29 definitions and top-level handoff; d41 independently closes the corrected installer-output schema and exact source composition. All physical full11/path/private namespace/whole body/read/failure/FD/signal/f9/current-owner joins retain those scopes. Both historical peers remain unchanged.",
+    "hardHeadroom": {
+      "CPUSeconds": 60,
+      "ASBytes": 4294967296,
+      "NOFILE": 256,
+      "FSIZEBytes": 16777216
+    },
+    "temporarySoftCeilings": {
+      "CPUSeconds": 10,
+      "ASBytes": 268435456,
+      "NOFILE": 32,
+      "FSIZEBytes": 2097152
+    },
+    "ownerIsSeparatePhase": "The unchanged e0a326 owner establishes its own original limits after this same-PID handoff. This entry review does not change or independently grant those owner policies."
+  },
+  "binding": {
+    "literal": "INSTALLATION_BINDING = None",
+    "actualInstallationEvidencePresent": false,
+    "required": "Only Root's actual successful corrected installation, complete original stdout and independent provider/whole qualification may populate the one binding literal. Freeze exact bound-entry bytes/SHA/Git and inverse before entry execution."
+  },
+  "constraints": {
+    "sameOwnerPacketBundleF9": true,
+    "capOrFloorReduction": false,
+    "hostCalls": 0,
+    "pythonParser": 0,
+    "sourceImports": 0,
+    "children": 0,
+    "metadataQueries": 0,
+    "compilerCommands": 0,
+    "testEvents": 0,
+    "sourceEditsByPeer": 0
+  },
+  "pending": "Actual transfer/installation/binding/fresh metadata job and its complete original receipt admission remain Root-owned. Future seventeen tests remain NOT_RUN. No GNU, native56 or aggregate runtime credit follows.",
+  "documentAtFreeze": "N's updated final contract metadata is still being frozen; the exact current source and complete707ec inverse are the reviewed authority. Earlier0b8c contract remains historical."
+}

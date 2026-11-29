@@ -1,0 +1,113 @@
+{
+  "schema": "pinkha-heart17-preserve-tighter-inherited-limits-source-correction-v1",
+  "status": "SOURCE_BEFORE_FIRST_INSTALL_NO_RUNTIME_RETRY",
+  "finding": {
+    "by": "Root",
+    "summary": "The original installer unconditionally set five limits and could raise an already tighter inherited limit.",
+    "priorInstaller": {
+      "gitBlob": "2e76151aa99fe0e4059524298ae6248b76d87909",
+      "bytes": 27843,
+      "sha256": "db76c22e371622a510a1b03cf55d384a2e6357361bb137f86dd39a2446cf8720"
+    },
+    "priorEntry": {
+      "gitBlob": "4c8379f5e1e1cdbe4530452f092e706636bf0766",
+      "bytes": 28046,
+      "sha256": "b5a10259dea16585a072e08d6b05c3e989e7fcebb058d565a981b242cfd0f180"
+    },
+    "priorComposition": {
+      "gitBlob": "9c8f2fb7824fe2ac98a17a1711cd50df75262971",
+      "bytes": 61973,
+      "sha256": "66fe9ad989db9c562595a919bf8ecdd91ebb095bc1c632f0a92e5dcbb37c3636"
+    },
+    "priorContract": {
+      "gitBlob": "0b8cb18949096db60f75bdaa40640efdbf12e57d",
+      "bytes": 20012,
+      "sha256": "e27c23c3ffeb4bd5750f0177e25badafc0e232bf3c7164c3e9891a9b96e65780"
+    }
+  },
+  "installer": {
+    "before": {
+      "gitBlob": "2e76151aa99fe0e4059524298ae6248b76d87909",
+      "bytes": 27843,
+      "sha256": "db76c22e371622a510a1b03cf55d384a2e6357361bb137f86dd39a2446cf8720"
+    },
+    "after": {
+      "gitBlob": "1af9836846dc00f282237ef454388f9dcffd5f2c",
+      "bytes": 29004,
+      "sha256": "f36d563f0f0349be1c73b17060d105fb26143cdf62dc66911c6f843b29c8ad93"
+    },
+    "rules": [
+      {
+        "label": "new monotone inherited-limit helper",
+        "before": "def exact_pin(value, cap):\n",
+        "after": "def preserve_inherited_limits():\n    specifications = (\n        (\"CORE\", resource.RLIMIT_CORE, 0, \"bytes\"),\n        (\"CPU\", resource.RLIMIT_CPU, 10, \"seconds\"),\n        (\"AS\", resource.RLIMIT_AS, 268435456, \"bytes\"),\n        (\"FSIZE\", resource.RLIMIT_FSIZE, 2097152, \"bytes\"),\n        (\"NOFILE\", resource.RLIMIT_NOFILE, 32, \"descriptors\"),\n    )\n    rows = []\n    for name, kind, ceiling, unit in specifications:\n        before = resource.getrlimit(kind)\n        need(all(type(value) is int and\n                 (value >= 0 or value == resource.RLIM_INFINITY) for value in before),\n             \"recognized inherited resource limits\")\n        hard = ceiling if before[1] == resource.RLIM_INFINITY else min(before[1], ceiling)\n        soft = hard if before[0] == resource.RLIM_INFINITY else min(before[0], hard)\n        rows.append({\"name\": name, \"unit\": unit, \"ceiling\": ceiling,\n                     \"before\": [str(value) for value in before],\n                     \"requested\": [str(soft), str(hard)], \"applied\": None})\n    result[\"resourceLimits\"] = rows\n    for (_name, kind, _ceiling, _unit), row in zip(specifications, rows):\n        wanted = tuple(int(value) for value in row[\"requested\"])\n        resource.setrlimit(kind, wanted)\n        actual = resource.getrlimit(kind)\n        row[\"applied\"] = [str(value) for value in actual]\n        need(actual == wanted, \"actual resource limits equal the non-raising request\")\n\n\ndef exact_pin(value, cap):\n",
+        "occurrences": 1
+      },
+      {
+        "label": "same ceilings through non-raising helper",
+        "before": "    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))\n    resource.setrlimit(resource.RLIMIT_CPU, (10, 10))\n    resource.setrlimit(resource.RLIMIT_AS, (268435456, 268435456))\n    resource.setrlimit(resource.RLIMIT_FSIZE, (2097152, 2097152))\n    resource.setrlimit(resource.RLIMIT_NOFILE, (32, 32))\n",
+        "after": "    preserve_inherited_limits()\n",
+        "occurrences": 1
+      }
+    ]
+  },
+  "entry": {
+    "before": {
+      "gitBlob": "4c8379f5e1e1cdbe4530452f092e706636bf0766",
+      "bytes": 28046,
+      "sha256": "b5a10259dea16585a072e08d6b05c3e989e7fcebb058d565a981b242cfd0f180"
+    },
+    "after": {
+      "gitBlob": "99b96f4054f5e33a78614140534d582b9f2b9216",
+      "bytes": 29614,
+      "sha256": "9925cafd82b0f800fe03325b0fa05d44e8e4651cf57acdcf0540694fb6992441"
+    },
+    "rules": [
+      {
+        "label": "corrected installer byte pin",
+        "before": "INSTALLER_PIN = {\"gitBlob\":\"2e76151aa99fe0e4059524298ae6248b76d87909\",\"bytes\":27843,\"sha256\":\"db76c22e371622a510a1b03cf55d384a2e6357361bb137f86dd39a2446cf8720\"}\n",
+        "after": "INSTALLER_PIN = {\"gitBlob\":\"1af9836846dc00f282237ef454388f9dcffd5f2c\",\"bytes\":29004,\"sha256\":\"f36d563f0f0349be1c73b17060d105fb26143cdf62dc66911c6f843b29c8ad93\"}\n",
+        "occurrences": 1
+      },
+      {
+        "label": "closed installation result adds actual limit observation",
+        "before": "        \"maxRSSIsFreshWorkerPeak\",\n",
+        "after": "        \"maxRSSIsFreshWorkerPeak\", \"resourceLimits\",\n",
+        "occurrences": 1
+      },
+      {
+        "label": "independent non-raising original resource-limit join",
+        "before": "    for name in (\"resourcesBefore\", \"resourcesBeforeCreation\", \"resourcesAfter\"):\n",
+        "after": "    limits = observed[\"resourceLimits\"]\n    specifications = [(\"CORE\", 0, \"bytes\"), (\"CPU\", 10, \"seconds\"),\n                      (\"AS\", 268435456, \"bytes\"), (\"FSIZE\", 2097152, \"bytes\"),\n                      (\"NOFILE\", 32, \"descriptors\")]\n    need(isinstance(limits, list) and len(limits) == len(specifications),\n         \"five actual non-raising installation limit records\")\n    for row, (name, ceiling, unit) in zip(limits, specifications):\n        need(isinstance(row, dict) and set(row) ==\n             {\"name\", \"unit\", \"ceiling\", \"before\", \"requested\", \"applied\"} and\n             row[\"name\"] == name and row[\"unit\"] == unit and\n             type(row[\"ceiling\"]) is int and row[\"ceiling\"] == ceiling,\n             \"exact original installation resource specification\")\n        for key in (\"before\", \"requested\", \"applied\"):\n            pair = row[key]\n            need(isinstance(pair, list) and len(pair) == 2 and\n                 all(isinstance(value, str) and\n                     (value == \"-1\" or (value.isascii() and value.isdecimal() and\n                                       str(int(value)) == value)) for value in pair),\n                 \"closed exact original resource-limit pair\")\n        before = [int(value) for value in row[\"before\"]]\n        hard = ceiling if before[1] == -1 else min(before[1], ceiling)\n        soft = hard if before[0] == -1 else min(before[0], hard)\n        need(row[\"requested\"] == row[\"applied\"] == [str(soft), str(hard)],\n             \"applied limits preserve every tighter inherited soft and hard value\")\n    for name in (\"resourcesBefore\", \"resourcesBeforeCreation\", \"resourcesAfter\"):\n",
+        "occurrences": 1
+      }
+    ]
+  },
+  "policy": "Each requested hard limit is min(inherited hard, unchanged ceiling), treating infinity as unbounded. Each requested soft is min(inherited soft, new hard). Actual getrlimit must match; the entry independently reproduces all five pairs from exact original stdout. No cap/floor/current source/query is relaxed.",
+  "unchanged": {
+    "bundle": {
+      "gitBlob": "9b509707ef6faaf4f7e47524775ed976bfee04ad",
+      "bytes": 464967,
+      "sha256": "e76d8f8bbe5dcaa4c620deb15f6d18bf87081c25d2579de451696c6f214c299b"
+    },
+    "owner": {
+      "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+      "bytes": 75885,
+      "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+    },
+    "packet": {
+      "gitBlob": "b6422f1410b6519eb69bc5736039075bb3717aa7",
+      "bytes": 272422,
+      "sha256": "41f21e0403e40f31dab9b4388e01bcdcdd1d4513e20b1d1f409477a0f066e59d"
+    },
+    "entryBindingLiteral": "INSTALLATION_BINDING = None",
+    "paths": true,
+    "sourceSelection": true
+  },
+  "completeWholeForward": true,
+  "completeWholeReverse": true,
+  "hostAction": false,
+  "pythonParser": false,
+  "metadataQueries": 0,
+  "tests": 0
+}

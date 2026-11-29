@@ -1,0 +1,796 @@
+{
+  "schema": "pinkha-heart17-two-control-install-entry-source-composition-v1",
+  "status": "SOURCE_ONLY_COMPLETE_NEW_CONTROLS_NOT_A_WHOLE_DONOR_REWRITE",
+  "predecessor": {
+    "normalHead": "8b1900a1cd54ca9f48637709ea1ac9ec58277f37",
+    "owner": {
+      "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+      "bytes": 75885,
+      "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+    },
+    "packet": {
+      "gitBlob": "b6422f1410b6519eb69bc5736039075bb3717aa7",
+      "bytes": 272422,
+      "sha256": "41f21e0403e40f31dab9b4388e01bcdcdd1d4513e20b1d1f409477a0f066e59d"
+    },
+    "oldInstallationPolicyOnly": {
+      "gitBlob": "9f1b2e1ffc79143c456bfc0de5d5bbacaa5a58db",
+      "bytes": 1444425,
+      "sha256": "8568bbb172eed5c73bd075898bb63f9cde58b759827e247c597715bc6d3e2721"
+    },
+    "rootOwnerWrapperPeer": "d2aea8816487e34d3765cd25c404603219c1f341",
+    "rootCurrentBindingPeer": "d72177ca85cd6b3b7ea68aa6d046b280430da68c"
+  },
+  "installationInputs": {
+    "pin": {
+      "gitBlob": "9b509707ef6faaf4f7e47524775ed976bfee04ad",
+      "bytes": 464967,
+      "sha256": "e76d8f8bbe5dcaa4c620deb15f6d18bf87081c25d2579de451696c6f214c299b"
+    },
+    "construction": "JSON.stringify({schema,controls:[{name,...exactPin,base64:H.b64encode(H.utf8(source))},...]},null,2)+'\\n'",
+    "decodedControls": [
+      {
+        "name": "heart17_metadata.py",
+        "pin": {
+          "bytes": 75885,
+          "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1",
+          "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122"
+        },
+        "canonical": true
+      },
+      {
+        "name": "source-packet.json",
+        "pin": {
+          "bytes": 272422,
+          "sha256": "41f21e0403e40f31dab9b4388e01bcdcdd1d4513e20b1d1f409477a0f066e59d",
+          "gitBlob": "b6422f1410b6519eb69bc5736039075bb3717aa7"
+        },
+        "canonical": true
+      }
+    ],
+    "decodedTotalBytes": 348307,
+    "completeWholeReadbacks": true
+  },
+  "installer": {
+    "target": {
+      "gitBlob": "2e76151aa99fe0e4059524298ae6248b76d87909",
+      "bytes": 27843,
+      "sha256": "db76c22e371622a510a1b03cf55d384a2e6357361bb137f86dd39a2446cf8720"
+    },
+    "segments": [
+      {
+        "kind": "literal",
+        "text": "#!/usr/bin/python3\n\"\"\"Install exactly two pinned Heart17 metadata controls; never execute them.\n\nRoot must first qualify and upload this script and its fixed data bundle.\nInvoke this exact path using /usr/bin/python3 -I -B and the three self pins.\nThis process does not grant metadata, compiler, test, account or source admission.\n\"\"\"\nimport ast\nimport base64\nimport contextlib\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport resource\nimport signal\nimport stat\nimport sys\nimport time\n\nTRANSFER = Path(\"/var/lib/pinkha-n-heart-storage17-20261129-metadata-transfer1\")\nPREP = Path(\"/var/lib/pinkha-n-heart-storage17-20261129-metadata-preparation1\")\nOUTPUT = Path(\"/var/lib/pinkha-n-heart-storage17-20261129-metadata1\")\nSELF = TRANSFER / \"install_heart17_controls.py\"\nBUNDLE_PATH = TRANSFER / \"installation-inputs.json\"\nPARENT_OWNER = [2049,83657,16877,0,0]\nBUNDLE_PIN = {\"gitBlob\":\"9b509707ef6faaf4f7e47524775ed976bfee04ad\",\"bytes\":464967,\"sha256\":\"e76d8f8bbe5dcaa4c620deb15f6d18bf87081c25d2579de451696c6f214c299b\"}\nCONTROL_PINS = [{\"name\":\"heart17_metadata.py\",\"gitBlob\":\"e0a3261fcf1855e383b499801648485a43a45122\",\"bytes\":75885,\"sha256\":\"3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1\"},{\"name\":\"source-packet.json\",\"gitBlob\":\"b6422f1410b6519eb69bc5736039075bb3717aa7\",\"bytes\":272422,\"sha256\":\"41f21e0403e40f31dab9b4388e01bcdcdd1d4513e20b1d1f409477a0f066e59d\"}]\nEMBEDDED_PINS = {\"ownerHelper\":{\"bytes\":9527,\"sha256\":\"f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56\",\"gitBlob\":\"e2155f395e5839ba0f8ed41e1057b9a228415f2c\"},\"readonlyWrapper\":{\"bytes\":33552,\"sha256\":\"37e8f1e2e66288eb7c07d05129b465006e51b584e464f350b426ac1cbadeb6a9\",\"gitBlob\":\"015fef8e3e90f9f879ffb404623a8e7dbdb91d13\"}}\nROOT_INITIAL, ROOT_LIVE = 1140850688, 1073741824\nMEM_INITIAL, MEM_LIVE = 2147483648, 1073741824\nINSTALLATION_RESERVE = 4194304\nFILE_CAP, READ_CAP, STDOUT_CAP = 2097152, 4194304, 32768\nSOURCE_TOTAL = 348307\nDIR_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_NOATIME | os.O_CLOEXEC\nFILE_FLAGS = os.O_RDONLY | os.O_NOFOLLOW | os.O_NOATIME | os.O_CLOEXEC\nstarted = time.monotonic()\ndeadline = started + 20.0\nphase = \"initial\"\nlive_fds, live_scanners, parent_owners = {}, {}, {}\nread_reserved = 0\ncreated, complete_files = [], []\nresult = {\n    \"schema\": \"pinkha-heart17-two-control-installation-v1\",\n    \"status\": \"FAIL_HEART17_CONTROL_INSTALLATION\",\n    \"preparation\": str(PREP), \"output\": str(OUTPUT), \"transfer\": str(TRANSFER),\n    \"created\": created, \"completeFiles\": complete_files,\n    \"sourceImported\": False, \"sourceExecuted\": False, \"childrenStarted\": 0,\n    \"metadataQueries\": 0, \"compilerCommands\": 0, \"testEvents\": 0,\n    \"partialOutputsPreserved\": True,\n}\n\n"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "owner",
+        "donorPin": {
+          "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+          "bytes": 75885,
+          "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+        },
+        "name": "need",
+        "sourceCharacterOffset": 3903,
+        "characters": 82,
+        "bytes": 82,
+        "sha256": "d723bb96b6c464c81dd83d700ef8a03660795c4c6b1c8680fc636c1370e18fda"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "owner",
+        "donorPin": {
+          "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+          "bytes": 75885,
+          "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+        },
+        "name": "check_time",
+        "sourceCharacterOffset": 3985,
+        "characters": 92,
+        "bytes": 92,
+        "sha256": "1b33e500fc26a8d0cda516d3282eb3fd3623b2ad25f0b6106a8ebec609d4d32d"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "owner",
+        "donorPin": {
+          "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+          "bytes": 75885,
+          "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+        },
+        "name": "identity",
+        "sourceCharacterOffset": 4441,
+        "characters": 226,
+        "bytes": 226,
+        "sha256": "038097c859b1913d20c0036eb593cfcfdd9d0119487343016fd3725636f2b09f"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "owner",
+        "donorPin": {
+          "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+          "bytes": 75885,
+          "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+        },
+        "name": "owner5",
+        "sourceCharacterOffset": 4667,
+        "characters": 86,
+        "bytes": 86,
+        "sha256": "e8eb2f1b1f6a08f8a23c52c15c02598f71cae4eb8dd78edcf35211ad8b6d37a3"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "owner",
+        "donorPin": {
+          "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+          "bytes": 75885,
+          "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+        },
+        "name": "masked_descriptor_and_iterator_ownership_block",
+        "sourceCharacterOffset": 4753,
+        "characters": 4045,
+        "bytes": 4045,
+        "sha256": "b9d3c8929f4cee1bcea5aa29ebad1cb44b44995732fd9c5364738febf232cf05"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "owner",
+        "donorPin": {
+          "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+          "bytes": 75885,
+          "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+        },
+        "name": "absolute",
+        "sourceCharacterOffset": 8798,
+        "characters": 355,
+        "bytes": 355,
+        "sha256": "4c19a9de9aaa228bccc1a129f4a7a763a1801f99ae31af8f532b6b98af3c7b8a"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "owner",
+        "donorPin": {
+          "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+          "bytes": 75885,
+          "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+        },
+        "name": "directory",
+        "sourceCharacterOffset": 9537,
+        "characters": 1062,
+        "bytes": 1062,
+        "sha256": "7606e6068180b895a3d51511251ef2c0a7f6f16fc652a4c518a3298cde8ba1f5"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "owner",
+        "donorPin": {
+          "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+          "bytes": 75885,
+          "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+        },
+        "name": "read_file",
+        "sourceCharacterOffset": 10819,
+        "characters": 2330,
+        "bytes": 2330,
+        "sha256": "e23485d0afdd05c67e7bb62e4bba32838c43b16f91b8da240d15ad94e9b4785c"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "owner",
+        "donorPin": {
+          "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+          "bytes": 75885,
+          "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+        },
+        "name": "unique_object",
+        "sourceCharacterOffset": 13149,
+        "characters": 172,
+        "bytes": 172,
+        "sha256": "deb82711d2dab0f8488fc72d30a31abfdf15c67522069df66d18933702983a32"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "owner",
+        "donorPin": {
+          "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+          "bytes": 75885,
+          "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+        },
+        "name": "reject_constant",
+        "sourceCharacterOffset": 13321,
+        "characters": 90,
+        "bytes": 90,
+        "sha256": "5836107681a650247df7d9340fb89e634b27a997b56f1b198e64156871fb16d1"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "owner",
+        "donorPin": {
+          "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+          "bytes": 75885,
+          "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+        },
+        "name": "parse_json",
+        "sourceCharacterOffset": 13411,
+        "characters": 115,
+        "bytes": 115,
+        "sha256": "7efbdcbacf2e9e166149f249683aeb06b2bf378d29f18a8fb92a9b4cab03ec23"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "owner",
+        "donorPin": {
+          "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+          "bytes": 75885,
+          "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+        },
+        "name": "canonical",
+        "sourceCharacterOffset": 13526,
+        "characters": 123,
+        "bytes": 123,
+        "sha256": "36d372cd896e96dd95a5554069f7810001ae5545950fbe60cd198e7611177eab"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "owner",
+        "donorPin": {
+          "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+          "bytes": 75885,
+          "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+        },
+        "name": "decoded_body",
+        "sourceCharacterOffset": 13649,
+        "characters": 545,
+        "bytes": 545,
+        "sha256": "448f9ed92ef58de02ce407de50aa87f7a06da173fa4b621c30d3c720848f5b59"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "owner",
+        "donorPin": {
+          "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+          "bytes": 75885,
+          "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+        },
+        "name": "resources",
+        "sourceCharacterOffset": 19163,
+        "characters": 678,
+        "bytes": 678,
+        "sha256": "7677f14c9d92e6592a75cdf9259fcf68760507093928afb19642c5c8a854a3f5"
+      },
+      {
+        "kind": "literal",
+        "text": "\ndef interrupted(number, _frame):\n    raise RuntimeError(\"bounded installer interrupted by signal \" + str(number))\n\n\ndef exact_pin(value, cap):\n    need(isinstance(value, dict) and set(value) == {\"bytes\", \"sha256\", \"gitBlob\"} and\n         type(value[\"bytes\"]) is int and 0 < value[\"bytes\"] <= cap,\n         \"closed positive bounded byte pin\")\n    for key, length in ((\"sha256\", 64), (\"gitBlob\", 40)):\n        need(isinstance(value[key], str) and len(value[key]) == length and\n             all(char in \"0123456789abcdef\" for char in value[key]),\n             \"lowercase exact digest pin\")\n    return value\n\n\ndef self_pin():\n    need(len(sys.argv) == 7 and\n         sys.argv[1::2] == [\"--self-bytes\", \"--self-sha256\", \"--self-git-blob\"] and\n         sys.argv[2].isascii() and sys.argv[2].isdecimal() and\n         str(int(sys.argv[2])) == sys.argv[2], \"three ordered independent self pins\")\n    return exact_pin({\"bytes\": int(sys.argv[2]), \"sha256\": sys.argv[4],\n                      \"gitBlob\": sys.argv[6]}, 65536)\n\n\ndef no_name(fd, name):\n    check_time()\n    try:\n        os.stat(name, dir_fd=fd, follow_symlinks=False)\n    except FileNotFoundError:\n        return\n    raise RuntimeError(\"fixed fresh namespace already exists: \" + name)\n\n\ndef private_snapshot(path, expected_names):\n    fd = directory(path)\n    try:\n        before = os.fstat(fd)\n        need(before.st_dev == PARENT_OWNER[0] and before.st_uid == 0 and\n             before.st_gid == 0 and stat.S_IMODE(before.st_mode) == 0o700,\n             \"same-device private root-owned namespace\")\n        rows = {}\n        with owned_entries(fd) as entries:\n            for entry in entries:\n                check_time()\n                need(len(rows) < len(expected_names) and\n                     entry.name in expected_names and entry.name not in rows,\n                     \"bounded exact namespace names\")\n                st = entry.stat(follow_symlinks=False)\n                need(stat.S_ISREG(st.st_mode) and st.st_dev == before.st_dev and\n                     st.st_nlink == 1 and st.st_uid == 0 and st.st_gid == 0 and\n                     stat.S_IMODE(st.st_mode) == 0o600, \"private ordinary control\")\n                rows[entry.name] = identity(st)\n        need(set(rows) == set(expected_names) and\n             identity(before) == identity(os.fstat(fd)),\n             \"complete stable private namespace\")\n        return {\"path\": str(path), \"owner\": owner5(before),\n                \"identity11\": identity(before), \"files\": rows,\n                \"allocatedBytes\": before.st_blocks * 512 +\n                    sum(int(row[7]) * 512 for row in rows.values())}\n    finally:\n        close(fd)\n\n\ndef private_read(path, pin, wanted=None):\n    observed, raw = read_file(path, pin, True)\n    row = observed[\"identity11\"]\n    need(row[0] == str(PARENT_OWNER[0]) and\n         row[2:6] == [str(stat.S_IFREG | 0o600), \"0\", \"0\", \"1\"],\n         \"whole-read private single-link root-owned source\")\n    if wanted is not None:\n        need(row == wanted, \"same previously observed full11 source\")\n    raw.decode(\"utf-8\", \"strict\")\n    return observed, raw\n\n\ndef admitted_resources():\n    row = resources()\n    need(row[\"rootFreeBytes\"] >= ROOT_INITIAL + INSTALLATION_RESERVE and\n         row[\"MemAvailableBytes\"] >= MEM_INITIAL,\n         \"unchanged metadata initial gates plus full installation reserve\")\n    return row\n\n\ndef parse_only(payloads):\n    packet = parse_json(payloads[1])\n    need(isinstance(packet, dict) and set(packet) ==\n         {\"schema\", \"currentSource\", \"evidenceParentOwner\", \"goRootOwner\",\n          \"moduleOwner\", \"ownerHelper\", \"readonlyWrapper\", \"overlayBodies\",\n          \"selection\", \"sourceContract\"} and\n         packet[\"schema\"] == \"pinkha-heart17-current-overlay-metadata-inputs-v1\" and\n         packet[\"evidenceParentOwner\"] == PARENT_OWNER,\n         \"whole-pinned current Heart packet shape\")\n    bodies = [(str(PREP / \"heart17_metadata.py\"), payloads[0])]\n    for key, name in ((\"ownerHelper\", \"owned_commands.py\"),\n                      (\"readonlyWrapper\", \"heart_metadata_view.py\")):\n        row = packet[key]\n        need(isinstance(row, dict) and\n             set(row) == {\"bytes\", \"sha256\", \"gitBlob\", \"base64\"} and\n             {field: row[field] for field in (\"bytes\", \"sha256\", \"gitBlob\")}\n             == EMBEDDED_PINS[key], \"exact unchanged embedded Python source\")\n        bodies.append((name, decoded_body(row, 65536)))\n    for name, raw in bodies:\n        check_time()\n        ast.parse(raw.decode(\"utf-8\", \"strict\"), filename=name, mode=\"exec\")\n        check_time()\n    return len(bodies)\n\n\ndef create_preparation(parent_fd):\n    previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNERSHIP_SIGNALS)\n    fd = None\n    try:\n        check_time()\n        no_name(parent_fd, PREP.name)\n        need(owner5(os.fstat(parent_fd)) == PARENT_OWNER, \"same admitted /var/lib\")\n        os.mkdir(PREP.name, 0o700, dir_fd=parent_fd)\n        created.append(str(PREP))\n        fd = open_owned(PREP.name, DIR_FLAGS, dir_fd=parent_fd)\n        before = os.fstat(fd)\n        need(stat.S_ISDIR(before.st_mode) and before.st_uid == 0 and\n             before.st_dev == PARENT_OWNER[0] and\n             identity(before) == identity(os.stat(PREP.name, dir_fd=parent_fd,\n                                                  follow_symlinks=False)),\n             \"exclusive new preparation descriptor/name\")\n        os.fchown(fd, 0, 0)\n        os.fchmod(fd, 0o700)\n        after = os.fstat(fd)\n        need(before.st_dev == after.st_dev and before.st_ino == after.st_ino and\n             after.st_uid == 0 and after.st_gid == 0 and\n             stat.S_IMODE(after.st_mode) == 0o700 and\n             identity(after) == identity(os.stat(PREP.name, dir_fd=parent_fd,\n                                                 follow_symlinks=False)),\n             \"same new inode normalized before any child\")\n        os.fsync(fd)\n        os.fsync(parent_fd)\n        result[\"preparationCreation\"] = {\n            \"beforeNormalization11\": identity(before),\n            \"afterNormalization11\": identity(after), \"owner\": owner5(after)}\n        return owner5(after)\n    finally:\n        if fd is not None:\n            close(fd)\n        signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n\n\ndef write_control(pin, raw, prep_owner):\n    check_time()\n    parent_fd = directory(PREP)\n    fd = None\n    try:\n        need(owner5(os.fstat(parent_fd)) == prep_owner, \"same created preparation\")\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNERSHIP_SIGNALS)\n        try:\n            fd = open_owned(pin[\"name\"], os.O_WRONLY | os.O_CREAT | os.O_EXCL |\n                            os.O_NOFOLLOW | os.O_CLOEXEC, 0o600, dir_fd=parent_fd)\n            created.append(str(PREP / pin[\"name\"]))\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n        before = os.fstat(fd)\n        need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and\n             owner5(before)[2:] == [stat.S_IFREG | 0o600, 0, 0] and\n             before.st_dev == PARENT_OWNER[0], \"exclusive private control inode\")\n        view = memoryview(raw)\n        while view:\n            check_time()\n            count = os.write(fd, view)\n            need(count > 0, \"bounded source write progress\")\n            view = view[count:]\n        os.fsync(fd)\n        after = os.fstat(fd)\n        need(owner5(after) == owner5(before) and after.st_nlink == 1 and\n             after.st_size == len(raw) and\n             identity(after) == identity(os.stat(pin[\"name\"], dir_fd=parent_fd,\n                                                 follow_symlinks=False)),\n             \"same complete control descriptor/name\")\n        os.fsync(parent_fd)\n    finally:\n        if fd is not None:\n            close(fd)\n        close(parent_fd)\n    observed, _ = private_read(PREP / pin[\"name\"],\n                              {key: pin[key] for key in (\"bytes\", \"sha256\", \"gitBlob\")})\n    complete_files.append(observed)\n    return observed\n\n\ndef perform():\n    global phase\n    need(os.path.abspath(__file__) == str(SELF) and\n         sys.argv[0] == str(SELF) and sys.flags.optimize == 0 and\n         sys.flags.isolated == 1 and sys.dont_write_bytecode and\n         os.geteuid() == 0 and os.getegid() == 0 and\n         os.uname().machine == \"aarch64\",\n         \"exact root-owned isolated -I -B installer invocation\")\n    pin = self_pin()\n    exact_pin(BUNDLE_PIN, FILE_CAP)\n    need([row[\"name\"] for row in CONTROL_PINS] ==\n         [\"heart17_metadata.py\", \"source-packet.json\"] and\n         sum(row[\"bytes\"] for row in CONTROL_PINS) == SOURCE_TOTAL,\n         \"two current controls exact total\")\n    phase = \"read-only fixed transfer and preparation admission\"\n    result[\"resourcesBefore\"] = admitted_resources()\n    parent_fd = directory(PREP.parent)\n    try:\n        need(owner5(os.fstat(parent_fd)) == PARENT_OWNER, \"exact observed /var/lib owner\")\n        no_name(parent_fd, PREP.name)\n        no_name(parent_fd, OUTPUT.name)\n        transfer_before = private_snapshot(TRANSFER, [SELF.name, BUNDLE_PATH.name])\n        source_observed, _ = private_read(SELF, pin, transfer_before[\"files\"][SELF.name])\n        bundle_observed, bundle_raw = private_read(BUNDLE_PATH, BUNDLE_PIN,\n                                                  transfer_before[\"files\"][BUNDLE_PATH.name])\n        result[\"installer\"] = source_observed\n        result[\"bundle\"] = bundle_observed\n        bundle = parse_json(bundle_raw)\n        need(isinstance(bundle, dict) and set(bundle) == {\"schema\", \"controls\"} and\n             bundle[\"schema\"] == \"pinkha-heart17-two-control-install-inputs-v1\" and\n             isinstance(bundle[\"controls\"], list) and len(bundle[\"controls\"]) == 2,\n             \"closed received two-control bundle\")\n        payloads = []\n        for row, expected in zip(bundle[\"controls\"], CONTROL_PINS):\n            check_time()\n            need(isinstance(row, dict) and set(row) ==\n                 {\"name\", \"bytes\", \"sha256\", \"gitBlob\", \"base64\"} and\n                 {key: row[key] for key in expected} == expected,\n                 \"exact ordered two-control rows\")\n            payloads.append(decoded_body(row, FILE_CAP))\n        need(sum(map(len, payloads)) == SOURCE_TOTAL, \"exact current decoded control total\")\n        result[\"parseOnlySourceCount\"] = parse_only(payloads)\n        result[\"installedLogicalBytes\"] = SOURCE_TOTAL\n        need(private_snapshot(TRANSFER, [SELF.name, BUNDLE_PATH.name]) == transfer_before,\n             \"unchanged complete transfer after validation\")\n        result[\"transferBefore\"] = transfer_before\n        need(transfer_before[\"allocatedBytes\"] + SOURCE_TOTAL + 131072 <=\n             INSTALLATION_RESERVE, \"prospective transfer plus two-control allocation reserve\")\n        phase = \"exclusive exact two-control creation\"\n        result[\"resourcesBeforeCreation\"] = admitted_resources()\n        no_name(parent_fd, OUTPUT.name)\n        prep_owner = create_preparation(parent_fd)\n        observations = []\n        for expected, raw in zip(CONTROL_PINS, payloads):\n            admitted_resources()\n            need(owner5(os.fstat(parent_fd)) == PARENT_OWNER, \"same evidence parent\")\n            no_name(parent_fd, OUTPUT.name)\n            observations.append(write_control(expected, raw, prep_owner))\n        phase = \"final complete same-input and private namespace readback\"\n        prep_before = private_snapshot(PREP, [row[\"name\"] for row in CONTROL_PINS])\n        need(prep_before[\"owner\"] == prep_owner, \"same actual created preparation\")\n        for expected, first in zip(CONTROL_PINS, observations):\n            again, _ = private_read(PREP / expected[\"name\"],\n                                   {key: expected[key] for key in (\"bytes\", \"sha256\", \"gitBlob\")},\n                                   prep_before[\"files\"][expected[\"name\"]])\n            need(again == first, \"both installed controls complete final full11 readback\")\n        need(private_read(SELF, pin, source_observed[\"identity11\"])[0] == source_observed and\n             private_read(BUNDLE_PATH, BUNDLE_PIN, bundle_observed[\"identity11\"])[0]\n             == bundle_observed, \"whole original transfer bodies retained unchanged\")\n        transfer_final = private_snapshot(TRANSFER, [SELF.name, BUNDLE_PATH.name])\n        prep_final = private_snapshot(PREP, [row[\"name\"] for row in CONTROL_PINS])\n        need(transfer_final == transfer_before and prep_final == prep_before,\n             \"same complete final source and preparation namespaces\")\n        allocated = transfer_final[\"allocatedBytes\"] + prep_final[\"allocatedBytes\"]\n        need(allocated <= INSTALLATION_RESERVE, \"combined transfer and preparation 4MiB cap\")\n        need(owner5(os.fstat(parent_fd)) == PARENT_OWNER, \"same final /var/lib owner\")\n        no_name(parent_fd, OUTPUT.name)\n        result.update({\n            \"preparationOwner\": prep_owner, \"preparationMetadata11\": prep_final[\"identity11\"],\n            \"files\": observations, \"transferFinal\": transfer_final,\n            \"preparationFinal\": prep_final, \"aggregateAllocatedBytes\": allocated,\n            \"resourcesAfter\": admitted_resources(), \"executionNamespaceAbsent\": True,\n            \"status\": \"PASS_HEART17_CONTROL_INSTALLATION_ONLY\",\n        })\n    finally:\n        close(parent_fd)\n\n\nfailure = None\ntry:\n    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))\n    resource.setrlimit(resource.RLIMIT_CPU, (10, 10))\n    resource.setrlimit(resource.RLIMIT_AS, (268435456, 268435456))\n    resource.setrlimit(resource.RLIMIT_FSIZE, (2097152, 2097152))\n    resource.setrlimit(resource.RLIMIT_NOFILE, (32, 32))\n    os.umask(0o077)\n    for number in OWNERSHIP_SIGNALS:\n        signal.signal(number, interrupted)\n    signal.setitimer(signal.ITIMER_REAL, max(0.001, deadline - time.monotonic()))\n    perform()\n    check_time()\nexcept BaseException as error:\n    failure = (type(error).__name__ + \": \" + str(error))[:2048]\nfinally:\n    previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNERSHIP_SIGNALS)\n    signal.setitimer(signal.ITIMER_REAL, 0)\n    cleanup = close_all_owned()\n    result[\"allOwnedDescriptorsClosed\"] = not live_fds and not live_scanners\n    result[\"descriptorClosureErrors\"] = cleanup\n    result[\"phase\"] = phase\n    result[\"elapsedSeconds\"] = time.monotonic() - started\n    result[\"readReservationBytes\"] = read_reserved\n    result[\"processLifetimeMaxRSSBytes\"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024\n    result[\"maxRSSIsFreshWorkerPeak\"] = False\n    if (failure is not None or cleanup or not result[\"allOwnedDescriptorsClosed\"] or\n            result[\"elapsedSeconds\"] > 20.0):\n        result[\"status\"] = \"FAIL_HEART17_CONTROL_INSTALLATION\"\n        result[\"error\"] = failure or \"owned descriptor closure or installation deadline failed\"\n    raw = canonical(result)\n    need(len(raw) <= STDOUT_CAP, \"bounded original installer stdout\")\n    sys.stdout.buffer.write(raw)\n    sys.stdout.flush()\n    # Keep termination signals blocked only while emitting this process's final result.\n    signal.pthread_sigmask(signal.SIG_SETMASK, previous)\nif result[\"status\"] != \"PASS_HEART17_CONTROL_INSTALLATION_ONLY\":\n    raise SystemExit(1)\n"
+      }
+    ],
+    "exactCopiedBlocks": [
+      {
+        "name": "need",
+        "donor": "owner",
+        "bytes": 82,
+        "sha256": "d723bb96b6c464c81dd83d700ef8a03660795c4c6b1c8680fc636c1370e18fda",
+        "exact": true
+      },
+      {
+        "name": "check_time",
+        "donor": "owner",
+        "bytes": 92,
+        "sha256": "1b33e500fc26a8d0cda516d3282eb3fd3623b2ad25f0b6106a8ebec609d4d32d",
+        "exact": true
+      },
+      {
+        "name": "identity",
+        "donor": "owner",
+        "bytes": 226,
+        "sha256": "038097c859b1913d20c0036eb593cfcfdd9d0119487343016fd3725636f2b09f",
+        "exact": true
+      },
+      {
+        "name": "owner5",
+        "donor": "owner",
+        "bytes": 86,
+        "sha256": "e8eb2f1b1f6a08f8a23c52c15c02598f71cae4eb8dd78edcf35211ad8b6d37a3",
+        "exact": true
+      },
+      {
+        "name": "masked_descriptor_and_iterator_ownership_block",
+        "donor": "owner",
+        "bytes": 4045,
+        "sha256": "b9d3c8929f4cee1bcea5aa29ebad1cb44b44995732fd9c5364738febf232cf05",
+        "exact": true
+      },
+      {
+        "name": "absolute",
+        "donor": "owner",
+        "bytes": 355,
+        "sha256": "4c19a9de9aaa228bccc1a129f4a7a763a1801f99ae31af8f532b6b98af3c7b8a",
+        "exact": true
+      },
+      {
+        "name": "directory",
+        "donor": "owner",
+        "bytes": 1062,
+        "sha256": "7606e6068180b895a3d51511251ef2c0a7f6f16fc652a4c518a3298cde8ba1f5",
+        "exact": true
+      },
+      {
+        "name": "read_file",
+        "donor": "owner",
+        "bytes": 2330,
+        "sha256": "e23485d0afdd05c67e7bb62e4bba32838c43b16f91b8da240d15ad94e9b4785c",
+        "exact": true
+      },
+      {
+        "name": "unique_object",
+        "donor": "owner",
+        "bytes": 172,
+        "sha256": "deb82711d2dab0f8488fc72d30a31abfdf15c67522069df66d18933702983a32",
+        "exact": true
+      },
+      {
+        "name": "reject_constant",
+        "donor": "owner",
+        "bytes": 90,
+        "sha256": "5836107681a650247df7d9340fb89e634b27a997b56f1b198e64156871fb16d1",
+        "exact": true
+      },
+      {
+        "name": "parse_json",
+        "donor": "owner",
+        "bytes": 115,
+        "sha256": "7efbdcbacf2e9e166149f249683aeb06b2bf378d29f18a8fb92a9b4cab03ec23",
+        "exact": true
+      },
+      {
+        "name": "canonical",
+        "donor": "owner",
+        "bytes": 123,
+        "sha256": "36d372cd896e96dd95a5554069f7810001ae5545950fbe60cd198e7611177eab",
+        "exact": true
+      },
+      {
+        "name": "decoded_body",
+        "donor": "owner",
+        "bytes": 545,
+        "sha256": "448f9ed92ef58de02ce407de50aa87f7a06da173fa4b621c30d3c720848f5b59",
+        "exact": true
+      },
+      {
+        "name": "resources",
+        "donor": "owner",
+        "bytes": 678,
+        "sha256": "7677f14c9d92e6592a75cdf9259fcf68760507093928afb19642c5c8a854a3f5",
+        "exact": true
+      }
+    ],
+    "completeForwardReconstructed": true
+  },
+  "entry": {
+    "target": {
+      "gitBlob": "4c8379f5e1e1cdbe4530452f092e706636bf0766",
+      "bytes": 28046,
+      "sha256": "b5a10259dea16585a072e08d6b05c3e989e7fcebb058d565a981b242cfd0f180"
+    },
+    "segments": [
+      {
+        "kind": "literal",
+        "text": "#!/usr/bin/python3\n\"\"\"Root-bound same-PID entry for the exact installed Heart17 metadata owner.\n\nINSTALLATION_BINDING stays None until the original successful installation and\nRoot's independent qualification have both been whole received. No metadata\nadmission is inferred from syntax, a transfer receipt, or a path name.\n\"\"\"\nimport base64\nimport contextlib\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport resource\nimport signal\nimport stat\nimport sys\nimport time\n\nINSTALLATION_BINDING = None\nTRANSFER = Path(\"/var/lib/pinkha-n-heart-storage17-20261129-metadata-transfer1\")\nPREP = Path(\"/var/lib/pinkha-n-heart-storage17-20261129-metadata-preparation1\")\nOUTPUT = Path(\"/var/lib/pinkha-n-heart-storage17-20261129-metadata1\")\nENTRY_TRANSFER = Path(\"/var/lib/pinkha-n-heart-storage17-20261129-metadata-entry-transfer1\")\nSELF = ENTRY_TRANSFER / \"heart17_metadata_entry.py\"\nOWNER_PATH = PREP / \"heart17_metadata.py\"\nPACKET_PATH = PREP / \"source-packet.json\"\nINSTALLER_PATH = TRANSFER / \"install_heart17_controls.py\"\nBUNDLE_PATH = TRANSFER / \"installation-inputs.json\"\nPARENT_OWNER = [2049,83657,16877,0,0]\nINSTALLER_PIN = {\"gitBlob\":\"2e76151aa99fe0e4059524298ae6248b76d87909\",\"bytes\":27843,\"sha256\":\"db76c22e371622a510a1b03cf55d384a2e6357361bb137f86dd39a2446cf8720\"}\nBUNDLE_PIN = {\"gitBlob\":\"9b509707ef6faaf4f7e47524775ed976bfee04ad\",\"bytes\":464967,\"sha256\":\"e76d8f8bbe5dcaa4c620deb15f6d18bf87081c25d2579de451696c6f214c299b\"}\nCONTROL_PINS = [{\"name\":\"heart17_metadata.py\",\"gitBlob\":\"e0a3261fcf1855e383b499801648485a43a45122\",\"bytes\":75885,\"sha256\":\"3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1\"},{\"name\":\"source-packet.json\",\"gitBlob\":\"b6422f1410b6519eb69bc5736039075bb3717aa7\",\"bytes\":272422,\"sha256\":\"41f21e0403e40f31dab9b4388e01bcdcdd1d4513e20b1d1f409477a0f066e59d\"}]\nROOT_INITIAL, ROOT_LIVE = 1140850688, 1073741824\nMEM_INITIAL, MEM_LIVE = 2147483648, 1073741824\nINSTALLATION_RESERVE = 4194304\nFILE_CAP, READ_CAP, STDOUT_CAP = 2097152, 4194304, 32768\nDIR_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_NOATIME | os.O_CLOEXEC\nFILE_FLAGS = os.O_RDONLY | os.O_NOFOLLOW | os.O_NOATIME | os.O_CLOEXEC\nstarted = time.monotonic()\ndeadline = started + 10.0\nphase = \"unbound-original-installation\"\nlive_fds, live_scanners, parent_owners = {}, {}, {}\nread_reserved = 0\n\n"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "owner",
+        "donorPin": {
+          "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+          "bytes": 75885,
+          "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+        },
+        "name": "need",
+        "sourceCharacterOffset": 3903,
+        "characters": 82,
+        "bytes": 82,
+        "sha256": "d723bb96b6c464c81dd83d700ef8a03660795c4c6b1c8680fc636c1370e18fda"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "owner",
+        "donorPin": {
+          "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+          "bytes": 75885,
+          "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+        },
+        "name": "check_time",
+        "sourceCharacterOffset": 3985,
+        "characters": 92,
+        "bytes": 92,
+        "sha256": "1b33e500fc26a8d0cda516d3282eb3fd3623b2ad25f0b6106a8ebec609d4d32d"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "owner",
+        "donorPin": {
+          "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+          "bytes": 75885,
+          "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+        },
+        "name": "identity",
+        "sourceCharacterOffset": 4441,
+        "characters": 226,
+        "bytes": 226,
+        "sha256": "038097c859b1913d20c0036eb593cfcfdd9d0119487343016fd3725636f2b09f"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "owner",
+        "donorPin": {
+          "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+          "bytes": 75885,
+          "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+        },
+        "name": "owner5",
+        "sourceCharacterOffset": 4667,
+        "characters": 86,
+        "bytes": 86,
+        "sha256": "e8eb2f1b1f6a08f8a23c52c15c02598f71cae4eb8dd78edcf35211ad8b6d37a3"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "owner",
+        "donorPin": {
+          "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+          "bytes": 75885,
+          "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+        },
+        "name": "masked_descriptor_and_iterator_ownership_block",
+        "sourceCharacterOffset": 4753,
+        "characters": 4045,
+        "bytes": 4045,
+        "sha256": "b9d3c8929f4cee1bcea5aa29ebad1cb44b44995732fd9c5364738febf232cf05"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "owner",
+        "donorPin": {
+          "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+          "bytes": 75885,
+          "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+        },
+        "name": "absolute",
+        "sourceCharacterOffset": 8798,
+        "characters": 355,
+        "bytes": 355,
+        "sha256": "4c19a9de9aaa228bccc1a129f4a7a763a1801f99ae31af8f532b6b98af3c7b8a"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "owner",
+        "donorPin": {
+          "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+          "bytes": 75885,
+          "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+        },
+        "name": "directory",
+        "sourceCharacterOffset": 9537,
+        "characters": 1062,
+        "bytes": 1062,
+        "sha256": "7606e6068180b895a3d51511251ef2c0a7f6f16fc652a4c518a3298cde8ba1f5"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "owner",
+        "donorPin": {
+          "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+          "bytes": 75885,
+          "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+        },
+        "name": "read_file",
+        "sourceCharacterOffset": 10819,
+        "characters": 2330,
+        "bytes": 2330,
+        "sha256": "e23485d0afdd05c67e7bb62e4bba32838c43b16f91b8da240d15ad94e9b4785c"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "owner",
+        "donorPin": {
+          "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+          "bytes": 75885,
+          "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+        },
+        "name": "unique_object",
+        "sourceCharacterOffset": 13149,
+        "characters": 172,
+        "bytes": 172,
+        "sha256": "deb82711d2dab0f8488fc72d30a31abfdf15c67522069df66d18933702983a32"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "owner",
+        "donorPin": {
+          "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+          "bytes": 75885,
+          "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+        },
+        "name": "reject_constant",
+        "sourceCharacterOffset": 13321,
+        "characters": 90,
+        "bytes": 90,
+        "sha256": "5836107681a650247df7d9340fb89e634b27a997b56f1b198e64156871fb16d1"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "owner",
+        "donorPin": {
+          "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+          "bytes": 75885,
+          "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+        },
+        "name": "parse_json",
+        "sourceCharacterOffset": 13411,
+        "characters": 115,
+        "bytes": 115,
+        "sha256": "7efbdcbacf2e9e166149f249683aeb06b2bf378d29f18a8fb92a9b4cab03ec23"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "owner",
+        "donorPin": {
+          "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+          "bytes": 75885,
+          "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+        },
+        "name": "canonical",
+        "sourceCharacterOffset": 13526,
+        "characters": 123,
+        "bytes": 123,
+        "sha256": "36d372cd896e96dd95a5554069f7810001ae5545950fbe60cd198e7611177eab"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "owner",
+        "donorPin": {
+          "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+          "bytes": 75885,
+          "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+        },
+        "name": "decoded_body",
+        "sourceCharacterOffset": 13649,
+        "characters": 545,
+        "bytes": 545,
+        "sha256": "448f9ed92ef58de02ce407de50aa87f7a06da173fa4b621c30d3c720848f5b59"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "owner",
+        "donorPin": {
+          "gitBlob": "e0a3261fcf1855e383b499801648485a43a45122",
+          "bytes": 75885,
+          "sha256": "3a807a10364a75eafae647b114f102a1fbd5b371c91608822a0ff4db79189ee1"
+        },
+        "name": "resources",
+        "sourceCharacterOffset": 19163,
+        "characters": 678,
+        "bytes": 678,
+        "sha256": "7677f14c9d92e6592a75cdf9259fcf68760507093928afb19642c5c8a854a3f5"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "installer",
+        "donorPin": {
+          "gitBlob": "2e76151aa99fe0e4059524298ae6248b76d87909",
+          "bytes": 27843,
+          "sha256": "db76c22e371622a510a1b03cf55d384a2e6357361bb137f86dd39a2446cf8720"
+        },
+        "name": "exact_pin",
+        "sourceCharacterOffset": 12835,
+        "characters": 490,
+        "bytes": 490,
+        "sha256": "011dd0a5e6a58d50d03ca7e9a59671275a65b6249a054e2ae049c3644b2174d2"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "installer",
+        "donorPin": {
+          "gitBlob": "2e76151aa99fe0e4059524298ae6248b76d87909",
+          "bytes": 27843,
+          "sha256": "db76c22e371622a510a1b03cf55d384a2e6357361bb137f86dd39a2446cf8720"
+        },
+        "name": "no_name",
+        "sourceCharacterOffset": 13734,
+        "characters": 224,
+        "bytes": 224,
+        "sha256": "0ee2b38034966246988057d4a2999db2d56f2e9098020849e24c65a7b37ba5bd"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "installer",
+        "donorPin": {
+          "gitBlob": "2e76151aa99fe0e4059524298ae6248b76d87909",
+          "bytes": 27843,
+          "sha256": "db76c22e371622a510a1b03cf55d384a2e6357361bb137f86dd39a2446cf8720"
+        },
+        "name": "private_snapshot",
+        "sourceCharacterOffset": 13958,
+        "characters": 1415,
+        "bytes": 1415,
+        "sha256": "bfe0aac6b6bb58aa30bc77ea64bf20ebdce1c2f93f41b1d782e4e1c5d470917b"
+      },
+      {
+        "kind": "donorSlice",
+        "donor": "installer",
+        "donorPin": {
+          "gitBlob": "2e76151aa99fe0e4059524298ae6248b76d87909",
+          "bytes": 27843,
+          "sha256": "db76c22e371622a510a1b03cf55d384a2e6357361bb137f86dd39a2446cf8720"
+        },
+        "name": "private_read",
+        "sourceCharacterOffset": 15373,
+        "characters": 450,
+        "bytes": 450,
+        "sha256": "6defa7b8d00c17d3989526802c7804b287fd814079582fe3edc5f43f309d39c7"
+      },
+      {
+        "kind": "literal",
+        "text": "def self_pin():\n    need(len(sys.argv) == 7 and\n         sys.argv[1::2] == [\"--self-bytes\", \"--self-sha256\", \"--self-git-blob\"] and\n         sys.argv[2].isascii() and sys.argv[2].isdecimal() and\n         str(int(sys.argv[2])) == sys.argv[2], \"three ordered independent self pins\")\n    return exact_pin({\"bytes\": int(sys.argv[2]), \"sha256\": sys.argv[4],\n                      \"gitBlob\": sys.argv[6]}, 131072)\n\n\n\ndef interrupted(number, _frame):\n    raise RuntimeError(\"bounded entry interrupted by signal \" + str(number))\n\n\ndef identity11(value, kind, private_mode):\n    need(isinstance(value, list) and len(value) == 11 and\n         all(isinstance(item, str) and item.isascii() and item.isdecimal() and\n             str(int(item)) == item for item in value),\n         \"closed full11 decimal-string identity\")\n    numbers = [int(item) for item in value]\n    need(numbers[0] == PARENT_OWNER[0] and numbers[1] > 0 and\n         numbers[2] == (kind | private_mode) and numbers[3:5] == [0, 0],\n         \"exact private root-owned expected inode type\")\n    if kind == stat.S_IFREG:\n        need(numbers[5] == 1, \"one regular source link\")\n    return numbers\n\n\ndef original_installation():\n    binding = INSTALLATION_BINDING\n    need(isinstance(binding, dict) and set(binding) ==\n         {\"originalTool\", \"rootQualification\", \"stdout\"},\n         \"original successful installation and Root qualification are required\")\n    exact_pin(binding[\"originalTool\"], 131072)\n    exact_pin(binding[\"rootQualification\"], 65536)\n    row = binding[\"stdout\"]\n    need(isinstance(row, dict) and\n         set(row) == {\"bytes\", \"sha256\", \"gitBlob\", \"base64\"} and\n         type(row[\"bytes\"]) is int and 0 < row[\"bytes\"] <= STDOUT_CAP and\n         isinstance(row[\"base64\"], str) and\n         len(row[\"base64\"]) == 4 * ((row[\"bytes\"] + 2) // 3),\n         \"closed bounded exact original installation stdout\")\n    exact_pin({key: row[key] for key in (\"bytes\", \"sha256\", \"gitBlob\")}, STDOUT_CAP)\n    raw = decoded_body(row, STDOUT_CAP)\n    raw.decode(\"utf-8\", \"strict\")\n    observed = parse_json(raw)\n    keys = {\n        \"schema\", \"status\", \"preparation\", \"output\", \"transfer\", \"created\",\n        \"completeFiles\", \"sourceImported\", \"sourceExecuted\", \"childrenStarted\",\n        \"metadataQueries\", \"compilerCommands\", \"testEvents\", \"partialOutputsPreserved\",\n        \"resourcesBefore\", \"resourcesBeforeCreation\", \"installer\", \"bundle\",\n        \"parseOnlySourceCount\", \"installedLogicalBytes\", \"transferBefore\",\n        \"preparationCreation\", \"preparationOwner\", \"preparationMetadata11\", \"files\",\n        \"transferFinal\", \"preparationFinal\", \"aggregateAllocatedBytes\", \"resourcesAfter\",\n        \"executionNamespaceAbsent\", \"allOwnedDescriptorsClosed\", \"descriptorClosureErrors\",\n        \"phase\", \"elapsedSeconds\", \"readReservationBytes\", \"processLifetimeMaxRSSBytes\",\n        \"maxRSSIsFreshWorkerPeak\",\n    }\n    need(isinstance(observed, dict) and set(observed) == keys and\n         observed[\"schema\"] == \"pinkha-heart17-two-control-installation-v1\" and\n         observed[\"status\"] == \"PASS_HEART17_CONTROL_INSTALLATION_ONLY\" and\n         observed[\"preparation\"] == str(PREP) and observed[\"output\"] == str(OUTPUT) and\n         observed[\"transfer\"] == str(TRANSFER),\n         \"exact successful original two-control installation record\")\n    need(observed[\"sourceImported\"] is False and observed[\"sourceExecuted\"] is False and\n         observed[\"childrenStarted\"] == observed[\"metadataQueries\"] ==\n         observed[\"compilerCommands\"] == observed[\"testEvents\"] == 0 and\n         observed[\"parseOnlySourceCount\"] == 3 and\n         observed[\"installedLogicalBytes\"] == 348307 and\n         observed[\"executionNamespaceAbsent\"] is True and\n         observed[\"allOwnedDescriptorsClosed\"] is True and\n         observed[\"descriptorClosureErrors\"] == [] and\n         observed[\"maxRSSIsFreshWorkerPeak\"] is False and\n         observed[\"partialOutputsPreserved\"] is True,\n         \"source installation only with complete original closure\")\n    need(observed[\"created\"] == [str(PREP), str(OWNER_PATH), str(PACKET_PATH)] and\n         observed[\"completeFiles\"] == observed[\"files\"] and\n         isinstance(observed[\"files\"], list) and len(observed[\"files\"]) == 2 and\n         observed[\"transferBefore\"] == observed[\"transferFinal\"] and\n         type(observed[\"aggregateAllocatedBytes\"]) is int and\n         0 <= observed[\"aggregateAllocatedBytes\"] <= INSTALLATION_RESERVE and\n         type(observed[\"readReservationBytes\"]) is int and\n         0 < observed[\"readReservationBytes\"] <= READ_CAP and\n         type(observed[\"elapsedSeconds\"]) in (int, float) and\n         0 <= observed[\"elapsedSeconds\"] <= 20.0,\n         \"bounded complete genuine install shape\")\n    for name in (\"resourcesBefore\", \"resourcesBeforeCreation\", \"resourcesAfter\"):\n        sample = observed[name]\n        need(isinstance(sample, dict) and set(sample) ==\n             {\"rootFreeBytes\", \"developmentFreeBytes\", \"MemAvailableBytes\"} and\n             all(type(value) is int and value >= 0 for value in sample.values()) and\n             sample[\"rootFreeBytes\"] >= ROOT_INITIAL + INSTALLATION_RESERVE and\n             sample[\"MemAvailableBytes\"] >= MEM_INITIAL,\n             \"original installation gates passed independently at all three samples\")\n    for name, path, pin in ((\"installer\", INSTALLER_PATH, INSTALLER_PIN),\n                            (\"bundle\", BUNDLE_PATH, BUNDLE_PIN)):\n        item = observed[name]\n        need(isinstance(item, dict) and set(item) ==\n             {\"path\", \"bytes\", \"sha256\", \"gitBlob\", \"identity11\"} and\n             item[\"path\"] == str(path) and\n             {key: item[key] for key in pin} == pin,\n             \"exact original transfer control pin\")\n        identity11(item[\"identity11\"], stat.S_IFREG, 0o600)\n    for expected, actual in zip(CONTROL_PINS, observed[\"files\"]):\n        need(isinstance(actual, dict) and set(actual) ==\n             {\"path\", \"bytes\", \"sha256\", \"gitBlob\", \"identity11\"} and\n             actual[\"path\"] == str(PREP / expected[\"name\"]) and\n             {key: actual[key] for key in (\"bytes\", \"sha256\", \"gitBlob\")} ==\n             {key: expected[key] for key in (\"bytes\", \"sha256\", \"gitBlob\")},\n             \"exact ordered installed source pins\")\n        numbers = identity11(actual[\"identity11\"], stat.S_IFREG, 0o600)\n        need(numbers[6] == expected[\"bytes\"], \"actual installed file size\")\n    numbers = identity11(observed[\"preparationMetadata11\"], stat.S_IFDIR, 0o700)\n    need(observed[\"preparationOwner\"] == numbers[:5] and\n         observed[\"preparationFinal\"][\"identity11\"] == observed[\"preparationMetadata11\"] and\n         observed[\"preparationFinal\"][\"owner\"] == observed[\"preparationOwner\"],\n         \"actual preparation full11 and owner are not synthesized\")\n    return observed\n\n\ndef compatible_entry_limits():\n    # Do not consume the future metadata owner's required hard-limit headroom.\n    for kind, soft, required_hard in (\n            (resource.RLIMIT_CPU, 10, 60),\n            (resource.RLIMIT_AS, 268435456, 4294967296),\n            (resource.RLIMIT_NOFILE, 32, 256),\n            (resource.RLIMIT_FSIZE, 2097152, 16777216)):\n        _old_soft, hard = resource.getrlimit(kind)\n        need(hard == resource.RLIM_INFINITY or hard >= required_hard,\n             \"inherited hard limit permits the unchanged metadata owner\")\n        resource.setrlimit(kind, (soft, hard))\n    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))\n\n\ndef enter():\n    global phase\n    need(os.path.abspath(__file__) == str(SELF) and sys.argv[0] == str(SELF) and\n         sys.flags.optimize == 0 and sys.flags.isolated == 1 and\n         sys.dont_write_bytecode and os.geteuid() == 0 and os.getegid() == 0 and\n         os.uname().machine == \"aarch64\",\n         \"exact root-owned isolated -I -B same-PID entry invocation\")\n    entry_pin = self_pin()\n    original = original_installation()\n    phase = \"read-only actual installation full11 and source audit\"\n    now = resources()\n    need(now[\"rootFreeBytes\"] >= ROOT_INITIAL and now[\"MemAvailableBytes\"] >= MEM_INITIAL,\n         \"fresh unchanged Heart metadata initial floors\")\n    parent_fd = directory(PREP.parent)\n    try:\n        need(owner5(os.fstat(parent_fd)) == PARENT_OWNER, \"exact /var/lib evidence parent\")\n        no_name(parent_fd, OUTPUT.name)\n        prep_before = private_snapshot(PREP, [row[\"name\"] for row in CONTROL_PINS])\n        transfer_before = private_snapshot(TRANSFER, [INSTALLER_PATH.name, BUNDLE_PATH.name])\n        entry_before = private_snapshot(ENTRY_TRANSFER, [SELF.name])\n        need(prep_before == original[\"preparationFinal\"] and\n             transfer_before == original[\"transferFinal\"],\n             \"same actual successful-install namespaces full11\")\n        own_observed, _ = private_read(SELF, entry_pin, entry_before[\"files\"][SELF.name])\n        source_rows, payloads = [], []\n        for expected, actual in zip(CONTROL_PINS, original[\"files\"]):\n            row, raw = private_read(PREP / expected[\"name\"],\n                                   {key: expected[key] for key in (\"bytes\", \"sha256\", \"gitBlob\")},\n                                   actual[\"identity11\"])\n            need(row == actual, \"whole unchanged actual installed source body\")\n            source_rows.append(row)\n            payloads.append(raw)\n        for label, path, pin in ((\"installer\", INSTALLER_PATH, INSTALLER_PIN),\n                                 (\"bundle\", BUNDLE_PATH, BUNDLE_PIN)):\n            row, _ = private_read(path, pin, original[label][\"identity11\"])\n            need(row == original[label], \"original transfer custody retained exactly\")\n        phase = \"final preparation and source handoff\"\n        for expected, first in zip(CONTROL_PINS, source_rows):\n            row, _ = private_read(PREP / expected[\"name\"],\n                                 {key: expected[key] for key in (\"bytes\", \"sha256\", \"gitBlob\")},\n                                 first[\"identity11\"])\n            need(row == first, \"final exact installed source identity\")\n        need(private_read(SELF, entry_pin, own_observed[\"identity11\"])[0] == own_observed,\n             \"same whole bound entry source\")\n        need(private_snapshot(PREP, [row[\"name\"] for row in CONTROL_PINS]) == prep_before and\n             private_snapshot(TRANSFER, [INSTALLER_PATH.name, BUNDLE_PATH.name]) == transfer_before and\n             private_snapshot(ENTRY_TRANSFER, [SELF.name]) == entry_before,\n             \"same final exact preparation and transfer namespaces\")\n        need(sum(row[\"allocatedBytes\"] for row in\n                 (prep_before, transfer_before, entry_before)) <= INSTALLATION_RESERVE,\n             \"all transfer, entry and preparation bytes charged to fixed 4MiB reserve\")\n        now = resources()\n        need(now[\"rootFreeBytes\"] >= ROOT_INITIAL and\n             now[\"MemAvailableBytes\"] >= MEM_INITIAL,\n             \"fresh unchanged owner initial floors immediately before handoff\")\n        need(owner5(os.fstat(parent_fd)) == PARENT_OWNER, \"same final evidence parent\")\n        no_name(parent_fd, OUTPUT.name)\n        os.fchdir(parent_fd)\n        need(os.getcwd() == str(PREP.parent), \"actual verified evidence-parent cwd\")\n    finally:\n        close(parent_fd)\n    check_time()\n    cleanup = close_all_owned()\n    need(not cleanup and not live_fds and not live_scanners,\n         \"all entry-owned descriptors and iterators closed before owner\")\n    signal.setitimer(signal.ITIMER_REAL, 0)\n    return payloads[0]\n\n\ntry:\n    compatible_entry_limits()\n    os.umask(0o077)\n    for number in OWNERSHIP_SIGNALS:\n        signal.signal(number, interrupted)\n    signal.setitimer(signal.ITIMER_REAL, max(0.001, deadline - time.monotonic()))\n    owner_raw = enter()\nexcept BaseException as error:\n    previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNERSHIP_SIGNALS)\n    signal.setitimer(signal.ITIMER_REAL, 0)\n    cleanup = close_all_owned()\n    failure = {\n        \"schema\": \"pinkha-heart17-installed-owner-entry-failure-v1\",\n        \"status\": \"FAIL_HEART17_METADATA_ENTRY_OR_OWNER\", \"phase\": phase,\n        \"error\": (type(error).__name__ + \": \" + str(error))[:2048],\n        \"allEntryOwnedDescriptorsClosed\": not live_fds and not live_scanners,\n        \"descriptorClosureErrors\": cleanup, \"readReservationBytes\": read_reserved,\n        \"elapsedSeconds\": time.monotonic() - started,\n        \"installationBindingPresent\": INSTALLATION_BINDING is not None,\n        \"processLifetimeMaxRSSBytes\": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024,\n        \"maxRSSIsFreshWorkerPeak\": False,\n    }\n    raw = canonical(failure)\n    need(len(raw) <= STDOUT_CAP, \"bounded original entry failure\")\n    sys.stderr.buffer.write(raw)\n    sys.stderr.flush()\n    signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n    raise\n\n\n# Supplied code is executed only here, after all entry-owned descriptors close.\n# Owner exceptions and its final stdout remain the owner's original outcome.\nsys.argv = [str(OWNER_PATH)]\nnamespace = {\"__name__\": \"__main__\", \"__file__\": str(OWNER_PATH)}\ncode = compile(owner_raw.decode(\"utf-8\", \"strict\"), str(OWNER_PATH),\n               \"exec\", dont_inherit=True, optimize=0)\nexec(code, namespace)\n"
+      }
+    ],
+    "exactCopiedBlocks": [
+      {
+        "name": "need",
+        "donor": "owner",
+        "bytes": 82,
+        "sha256": "d723bb96b6c464c81dd83d700ef8a03660795c4c6b1c8680fc636c1370e18fda",
+        "exact": true
+      },
+      {
+        "name": "check_time",
+        "donor": "owner",
+        "bytes": 92,
+        "sha256": "1b33e500fc26a8d0cda516d3282eb3fd3623b2ad25f0b6106a8ebec609d4d32d",
+        "exact": true
+      },
+      {
+        "name": "identity",
+        "donor": "owner",
+        "bytes": 226,
+        "sha256": "038097c859b1913d20c0036eb593cfcfdd9d0119487343016fd3725636f2b09f",
+        "exact": true
+      },
+      {
+        "name": "owner5",
+        "donor": "owner",
+        "bytes": 86,
+        "sha256": "e8eb2f1b1f6a08f8a23c52c15c02598f71cae4eb8dd78edcf35211ad8b6d37a3",
+        "exact": true
+      },
+      {
+        "name": "masked_descriptor_and_iterator_ownership_block",
+        "donor": "owner",
+        "bytes": 4045,
+        "sha256": "b9d3c8929f4cee1bcea5aa29ebad1cb44b44995732fd9c5364738febf232cf05",
+        "exact": true
+      },
+      {
+        "name": "absolute",
+        "donor": "owner",
+        "bytes": 355,
+        "sha256": "4c19a9de9aaa228bccc1a129f4a7a763a1801f99ae31af8f532b6b98af3c7b8a",
+        "exact": true
+      },
+      {
+        "name": "directory",
+        "donor": "owner",
+        "bytes": 1062,
+        "sha256": "7606e6068180b895a3d51511251ef2c0a7f6f16fc652a4c518a3298cde8ba1f5",
+        "exact": true
+      },
+      {
+        "name": "read_file",
+        "donor": "owner",
+        "bytes": 2330,
+        "sha256": "e23485d0afdd05c67e7bb62e4bba32838c43b16f91b8da240d15ad94e9b4785c",
+        "exact": true
+      },
+      {
+        "name": "unique_object",
+        "donor": "owner",
+        "bytes": 172,
+        "sha256": "deb82711d2dab0f8488fc72d30a31abfdf15c67522069df66d18933702983a32",
+        "exact": true
+      },
+      {
+        "name": "reject_constant",
+        "donor": "owner",
+        "bytes": 90,
+        "sha256": "5836107681a650247df7d9340fb89e634b27a997b56f1b198e64156871fb16d1",
+        "exact": true
+      },
+      {
+        "name": "parse_json",
+        "donor": "owner",
+        "bytes": 115,
+        "sha256": "7efbdcbacf2e9e166149f249683aeb06b2bf378d29f18a8fb92a9b4cab03ec23",
+        "exact": true
+      },
+      {
+        "name": "canonical",
+        "donor": "owner",
+        "bytes": 123,
+        "sha256": "36d372cd896e96dd95a5554069f7810001ae5545950fbe60cd198e7611177eab",
+        "exact": true
+      },
+      {
+        "name": "decoded_body",
+        "donor": "owner",
+        "bytes": 545,
+        "sha256": "448f9ed92ef58de02ce407de50aa87f7a06da173fa4b621c30d3c720848f5b59",
+        "exact": true
+      },
+      {
+        "name": "resources",
+        "donor": "owner",
+        "bytes": 678,
+        "sha256": "7677f14c9d92e6592a75cdf9259fcf68760507093928afb19642c5c8a854a3f5",
+        "exact": true
+      },
+      {
+        "name": "exact_pin",
+        "donor": "installer",
+        "bytes": 490,
+        "sha256": "011dd0a5e6a58d50d03ca7e9a59671275a65b6249a054e2ae049c3644b2174d2",
+        "exact": true
+      },
+      {
+        "name": "no_name",
+        "donor": "installer",
+        "bytes": 224,
+        "sha256": "0ee2b38034966246988057d4a2999db2d56f2e9098020849e24c65a7b37ba5bd",
+        "exact": true
+      },
+      {
+        "name": "private_snapshot",
+        "donor": "installer",
+        "bytes": 1415,
+        "sha256": "bfe0aac6b6bb58aa30bc77ea64bf20ebdce1c2f93f41b1d782e4e1c5d470917b",
+        "exact": true
+      },
+      {
+        "name": "private_read",
+        "donor": "installer",
+        "bytes": 450,
+        "sha256": "6defa7b8d00c17d3989526802c7804b287fd814079582fe3edc5f43f309d39c7",
+        "exact": true
+      }
+    ],
+    "completeForwardReconstructed": true
+  },
+  "entrySelfPinAdaptation": {
+    "donorFunction": "installer.self_pin",
+    "definitionBoundary": "Complete definition through its final nonblank line plus LF; inter-definition blank separators remain exact in the full composition.",
+    "before": "def self_pin():\n    need(len(sys.argv) == 7 and\n         sys.argv[1::2] == [\"--self-bytes\", \"--self-sha256\", \"--self-git-blob\"] and\n         sys.argv[2].isascii() and sys.argv[2].isdecimal() and\n         str(int(sys.argv[2])) == sys.argv[2], \"three ordered independent self pins\")\n    return exact_pin({\"bytes\": int(sys.argv[2]), \"sha256\": sys.argv[4],\n                      \"gitBlob\": sys.argv[6]}, 65536)\n",
+    "after": "def self_pin():\n    need(len(sys.argv) == 7 and\n         sys.argv[1::2] == [\"--self-bytes\", \"--self-sha256\", \"--self-git-blob\"] and\n         sys.argv[2].isascii() and sys.argv[2].isdecimal() and\n         str(int(sys.argv[2])) == sys.argv[2], \"three ordered independent self pins\")\n    return exact_pin({\"bytes\": int(sys.argv[2]), \"sha256\": sys.argv[4],\n                      \"gitBlob\": sys.argv[6]}, 131072)\n",
+    "literalRules": [
+      {
+        "before": "}, 65536)",
+        "after": "}, 131072)",
+        "occurrences": 1
+      }
+    ],
+    "wholeForwardAndReverse": true
+  },
+  "newFileInverse": {
+    "before": "ABSENT",
+    "operation": "Remove only each exact new prefix leaf named in the normal publication manifest; complete Git parent-tree inverse must equal the sole prior tree.",
+    "existingFilesChanged": 0,
+    "originalOwnerPacketWrapperF9ByteChanges": 0,
+    "notClaimed": "These new controls are not an edit-only inverse of an older complete installer or entry."
+  },
+  "observations": {
+    "sourceTextConstructionAndHashingOnly": true,
+    "pythonParserExecuted": false,
+    "sourceExecuted": false,
+    "hostAction": false,
+    "installed": false,
+    "metadataQueries": 0,
+    "testEvents": 0
+  }
+}
