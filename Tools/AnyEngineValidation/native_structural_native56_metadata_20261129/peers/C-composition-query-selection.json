@@ -1,0 +1,573 @@
+{
+  "schema": "pinkha-c-native56-metadata-composition-query-selection-peer-v1",
+  "status": "CLEAR_SCOPED_SOURCE_ONLY",
+  "reviewer": "C /root/migration",
+  "date": "2026-11-29",
+  "scope": "Independent finite source composition, module-routing, metadata-query graph and unchanged selected-event correspondence for SDK827 reused read-only plus newly staged outer ANY897. This is not a whole-controller lifecycle, wrapper namespace, runtime, compiler or behavioral acceptance.",
+  "findings": [],
+  "sourceChangesMade": 0,
+  "reviewed": {
+    "controller": {
+      "gitBlob": "dbd35b6e0a2153685d52e40fa037d18ed68b4393",
+      "bytes": 61900,
+      "sha256": "cfbf10919de2b9803bea1f46d3e5b6bfdb34fde2d6bc12f5256618c748ba17a4"
+    },
+    "packet": {
+      "gitBlob": "43e3dcf3f58c33d2b329087d581c166bed9ec6ab",
+      "bytes": 2091019,
+      "sha256": "12bfd264d375e26a1b2a41828c98edc4d0d0346afdeb0b6c21c4602f700644df"
+    },
+    "inputContract": {
+      "gitBlob": "cc798fbc1a3b7d5bbcb3dde1ee9740bb2a9f272b",
+      "bytes": 32056,
+      "sha256": "7b644fef87642a7eef7dff013734fe169a10b82415f310ed9b6053f0656406d0"
+    },
+    "executionPlan": {
+      "gitBlob": "92e9df9641e1807ce151ab15fec1434ea0674358",
+      "bytes": 45915,
+      "sha256": "e1e8d1bb67c62af8ff39fe81435e93ad75204d497bfcb83258198884b7cf85a4"
+    },
+    "inverse": {
+      "gitBlob": "1190e7209ad983285edcafbc9f0a30e693e153d0",
+      "bytes": 158729,
+      "sha256": "a4ffcd40a0a52ae8737da8c38c47dcf273ad971d210d986d333e6b3332738065"
+    },
+    "wrapper": {
+      "gitBlob": "48d9bf7d39e35baaf1e3ee137d56a64a5ef7c0fc",
+      "bytes": 23442,
+      "sha256": "12dff7841cdd9d49d08ee163b2a3825674b45f63a97da7494b30cafbab5986d7",
+      "scope": "Only embedded whole source pin and literal inverse checked; independent wrapper semantics remain N's scope."
+    },
+    "maps": {
+      "original": {
+        "gitBlob": "1bb7c086f3d28a8e7c2aedee26656a2ba40b71b3",
+        "bytes": 369957,
+        "sha256": "3552d6f65350c1eba2e9763c7f9a9daa64ada0335f64020ad585fff4a0e286e4"
+      },
+      "SDK": {
+        "gitBlob": "99c640567edea4134e0bea3eae2460353eb1e9b1",
+        "bytes": 164235,
+        "sha256": "beaab7a0f5f97d1dbcb3e0cbb526663ffc652c4df22fb0a8ac18c12773963425"
+      },
+      "combined": {
+        "gitBlob": "b7fd27ae1e4dc17371d609f35ab0e26a17aa4492",
+        "bytes": 393850,
+        "sha256": "7b5c94e607f51234d0841103d07d66d8770c3fe2bb109e661a9bdd44d796b7f2"
+      }
+    },
+    "privateCopyPlan": {
+      "gitBlob": "3f03cc41b10ce1dfeb4a9193bafe016cb217a357",
+      "bytes": 116121,
+      "sha256": "0d28afcf6a9aa1c8a2419ef0fd68efac1e4b3397f5509e2d6cfe1b7aac4c490b"
+    },
+    "moduleContext": {
+      "gitBlob": "90d96e335f303b0caea2b5ca22ddfa9d5299d24c",
+      "bytes": 8883,
+      "sha256": "c1a2c8cbec015167843743815112a308e44581f9efe1c2b19b17db617180da24"
+    },
+    "originalANYGoMod": {
+      "gitBlob": "4d7ada1cfb568dd505f076c790677d562b292847",
+      "bytes": 8371,
+      "sha256": "5ce97a6907d80856350de81d641682745e9cac961d3f6a949f859075d7d8c549"
+    },
+    "originalSDKGoMod": {
+      "gitBlob": "2dd9afb0f2a67133ea9a43e7e2c2308be5ceb2c2",
+      "bytes": 6001,
+      "sha256": "c1b547a1f77dc3382e074d64b2247e8a71d83d2905f9f8e989facabf2e90f825"
+    },
+    "retainedSDKAuthority": {
+      "originalQualification": {
+        "gitBlob": "b81499d14fd389fcda1e6cd3d70734ab4da6822e",
+        "bytes": 10450,
+        "sha256": "4a0ba7f7cd1fb5330183766e50d55e48c6ddd0082c15a91b4c1c785ce134e404"
+      },
+      "sourceAudit": {
+        "gitBlob": "2ee6025efdf1a3df6a778bc1f78d0ef73f074be3",
+        "bytes": 719437,
+        "sha256": "7ad1029ee83eeab85b5a55b1d4894551cd3d1c525713c639b1c81fd66add85a8"
+      },
+      "producerIdentityFields": 10,
+      "historicalIntegersPreservedByExactRawBytes": true,
+      "futureEachFileFreshWholeSHAAndStableIdentityRequired": true
+    },
+    "retainedMetadata": [
+      {
+        "bytes": 2241722,
+        "expectedRecords": 594,
+        "gitBlob": "709decad6e0f1bdaf0d395cd1a7dd8b61f152deb",
+        "label": "retained594",
+        "maximumRecords": 594,
+        "path": "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/commands/go-list/original.log",
+        "sha256": "b86bde38f5c70b652f85db633976455c0e9b520276f0973fa91321df971109ba"
+      },
+      {
+        "bytes": 164366,
+        "expectedRecords": 12,
+        "gitBlob": "fd35c2d36617304869930201c77339f9ef16ae52",
+        "label": "sdk787Tests12",
+        "maximumRecords": 12,
+        "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/commands/go-list-tests/original.log",
+        "sha256": "65a6c9e416fd950e7765dbcd2b7d42fd875f4dfcf7d12bcf4c3a1cbaa7c36127"
+      },
+      {
+        "bytes": 23894,
+        "expectedRecords": 2,
+        "gitBlob": "bbcedacb04114d65eabcdaf1279b9793817300df",
+        "label": "sdk787API2",
+        "maximumRecords": 2,
+        "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/commands/go-list-api/original.log",
+        "sha256": "a4ef8977075ad78a482f6aad349a5ac1f83984b8e41cc9ce9215018e99601f2d"
+      },
+      {
+        "label": "sdk827Tests6",
+        "maximumRecords": 6,
+        "expectedRecords": 6,
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/commands/go-list-tests/original.log",
+        "gitBlob": "bdb4fef54a1be1c1494ccddaccbe504299da2520",
+        "bytes": 58121,
+        "sha256": "48064f22d677e50f0155cc1046681956268de043532642a3059f822f073ea477"
+      },
+      {
+        "label": "sdk827Dependency1",
+        "maximumRecords": 1,
+        "expectedRecords": 1,
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/commands/go-list-dependency/original.log",
+        "gitBlob": "5b2e0282acbadf50e0f8475a5c2910cd183e4956",
+        "bytes": 8405,
+        "sha256": "8684846ffada9b1fe3622bd1d8432ab8cf5cdf6d107b062b3adad985e474c648"
+      }
+    ]
+  },
+  "completedComposition": {
+    "originalCombinedFiles": 1638,
+    "originalSDKFiles": 750,
+    "originalOuterANYFiles": 888,
+    "currentSDKFiles": 827,
+    "currentOuterANYFiles": 897,
+    "currentCombinedFiles": 1724,
+    "unchangedOuterCopies": 880,
+    "newSuppliedOuterBodies": 17,
+    "additions": 9,
+    "replacements": 8,
+    "unchangedCopyBytes": 10605748,
+    "suppliedBytes": 171203,
+    "currentOuterLogicalBytes": 10776951,
+    "currentSDKLogicalBytes": 7738111,
+    "currentCombinedLogicalBytes": 18515062,
+    "originalRoleRows": {
+      "SDK827": 827,
+      "ANYOriginal": 888,
+      "tool": 3,
+      "total": 1718
+    },
+    "exactWholeEmbeddedMapPins": true,
+    "wholeSuppliedBase64GitLengthSHAJoins": true,
+    "full1724CanonicalMapRebuiltFrom827AndOriginalOuterDelta": true,
+    "reverseSeventeenActionsRestoresExactOriginalOuter888": true,
+    "originalCopyPathsAndAllBeforeImagesExact": true,
+    "privateSourceDirectoryCount": 76,
+    "roundedPayload4096": 12795904,
+    "conservativeReservation4096": 17715200,
+    "sourceAllocationLimit": 25165824,
+    "directoryAndReservationArithmeticIndependentlyRecomputed": true,
+    "modes": {
+      "sourceProvenancePreserved": true,
+      "SDKMapMode0600": 762,
+      "SDKMapMode0644": 65,
+      "actualSDKAll0600": true,
+      "newPrivateOuterFiles0600": true,
+      "newPrivateDirectories0700": true,
+      "sourceModesNotSilentlyReinterpretedAsPrivateOutputModes": true
+    },
+    "sourceOwnership": {
+      "SDK": {
+        "root": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate",
+        "firstFive": [
+          2049,
+          2898352,
+          16832,
+          0,
+          0
+        ],
+        "copiedFiles": 0
+      },
+      "ANYOriginal": {
+        "root": "/mnt/development/projects/evidence/pinkha-w1-fresh-files-open-20261127/attempt7/source",
+        "firstFive": [
+          2064,
+          918732,
+          16832,
+          0,
+          0
+        ]
+      },
+      "actualFutureReadsStillRequired": true
+    },
+    "exactForwardInverse": [
+      {
+        "role": "controller",
+        "rules": 34,
+        "occurrences": 35,
+        "donor": {
+          "gitBlob": "8a137825159ecc81173f0742e4cc8dbadf62b191",
+          "bytes": 46307,
+          "sha256": "e17e3ae5f88308ff0ab06b1d781c9f4b03cfe86b966530481cc7e74bb02ef1c8"
+        },
+        "wholeBothDirections": true
+      },
+      {
+        "role": "wrapper",
+        "rules": 11,
+        "occurrences": 11,
+        "donor": {
+          "gitBlob": "4496ac6db4cfebbcf3899b3ebcb695f5b9b861a3",
+          "bytes": 18205,
+          "sha256": "522baf325f562767d72f558537035460f8889f0f8942a9e9d99921f7f8581fe9"
+        },
+        "wholeBothDirections": true
+      }
+    ]
+  },
+  "moduleRouting": {
+    "originalBodiesAndBothMapRowsUnchanged": true,
+    "ANYModule": "github.com/anyproto/any",
+    "SDKModule": "github.com/anyproto/any-sync-sdk",
+    "SDKRequirementInANY": "v0.8.0",
+    "originalLocalReplacement": "replace github.com/anyproto/any-sync-sdk => ./.runtime-artifacts/sdk-source",
+    "originalExternalReplacement": "replace github.com/valyala/fastjson => github.com/rupayon123/fastjson v1.6.11-0.20260923141322-367520c10fb6",
+    "SDKStandaloneHasNoReplacement": true,
+    "SDKAndANYMVSContextsKeptSeparate": true,
+    "noModuleOrSumOrWorkspaceRewrite": true,
+    "SDKPrivateReadonlyView": "/var/lib/pinkha-w1-structural-native56-20261129-metadata1/candidate/.runtime-artifacts/sdk-source",
+    "currentPhysicalSDKOwnerMustJoinBeforeReuse": true
+  },
+  "metadataQueryReview": {
+    "queries": [
+      {
+        "name": "sdk-tests",
+        "module": "SDK",
+        "cwd": "/var/lib/pinkha-w1-structural-native56-20261129-metadata1/candidate/.runtime-artifacts/sdk-source",
+        "test": true,
+        "deps": false,
+        "targets": [
+          "internal/object",
+          "internal/crdt"
+        ],
+        "argv": [
+          "list",
+          "-test",
+          "-json",
+          "./internal/object",
+          "./internal/crdt"
+        ],
+        "maximumRecords": 12
+      },
+      {
+        "name": "sdk-space",
+        "module": "SDK",
+        "cwd": "/var/lib/pinkha-w1-structural-native56-20261129-metadata1/candidate/.runtime-artifacts/sdk-source",
+        "test": false,
+        "deps": false,
+        "targets": [
+          "space"
+        ],
+        "argv": [
+          "list",
+          "-json",
+          "./space"
+        ],
+        "maximumRecords": 1
+      },
+      {
+        "name": "any-tests",
+        "module": "ANY",
+        "cwd": "/var/lib/pinkha-w1-structural-native56-20261129-metadata1/candidate",
+        "test": true,
+        "deps": true,
+        "targets": [
+          "internal/editor",
+          "internal/pinkha/migrationnative"
+        ],
+        "argv": [
+          "list",
+          "-deps",
+          "-test",
+          "-json",
+          "./internal/editor",
+          "./internal/pinkha/migrationnative"
+        ],
+        "maximumRecords": 1024
+      }
+    ],
+    "packetContractPlanQueryObjectsExact": true,
+    "packetContractTargetObjectsExact": true,
+    "SDKPriorUnion": "Exactly five pinned logs, 594 + 12 + 2 + 6 + 1 physical records merged by ImportPath to the already-qualified 596 identities. Current bounded rows replace only exact identities.",
+    "SDKFreshMax": 13,
+    "SDKTestQueryMax": 12,
+    "SDKSpaceQueryRecords": 1,
+    "ANYFreshMax": 1024,
+    "SDKEdgeMax": 131072,
+    "ANYEdgeMax": 262144,
+    "sourceFunctionsRead": [
+      "parse_metadata",
+      "metadata_names",
+      "metadata_index",
+      "dependency_walk",
+      "join_sdk_descriptions",
+      "join_any_descriptions",
+      "qualify_target"
+    ],
+    "SDKAssertions": [
+      "Actual current Object/CRDT production, internal test variants and generated mains must exist; space has one separate production-only query.",
+      "Each fresh SDK row retains SDK as its main module, exact current private view/GoMod and a closed requested test context.",
+      "The graph walks Imports and Deps through ImportMap and refuses every unresolved identity; C is admitted only as an actual Cgo edge.",
+      "Changed reachable retained SDK descriptions must be one of the explicitly retained current827 production identities at the actual827 path, never a stale changed package or stale test variant.",
+      "Retained SDK S2 remains github.com/klauspost/compress v1.20.3; canonical retained-description hashes are recorded."
+    ],
+    "ANYAssertions": [
+      "The full -deps -test query is necessary because no prior qualified ANY transitive description graph is claimed.",
+      "Fresh dependency variants are limited to the two requested ForTest contexts; only those generated test mains are admitted.",
+      "ANY main-module, local SDK replacement, original fastjson replacement, standard GOROOT and external readonly-module-view directories are checked independently.",
+      "Reachability starts at the two production targets and their generated mains and must equal the full fresh record set.",
+      "SDK historical metadata is never substituted for ANY's own module-resolution result."
+    ],
+    "completeTargetMembership": "For each of the five targets, the ordinary production record's GoFiles/CgoFiles/TestGoFiles/XTestGoFiles/IgnoredGoFiles union must equal every mapped Go source in that directory. Duplicate/invalid names or target Cgo/InvalidGoFiles refuse. Every newly changed production/test source must appear in the corresponding actually selected category.",
+    "noFreshRecordCountInvented": true,
+    "noAssumptionThatDependenciesHaveNoCgo": true,
+    "metadataIsNotCompilerToolOrExternalByteAdmission": true,
+    "threeSerialOwnedMetadataGroups": "Source uses the existing f9 helper once per query, each 30 seconds; the previous group must close normally before another begins. Root/N retain full lifecycle/wrapper semantics.",
+    "noTestCommandInQueryPlan": true
+  },
+  "selection": {
+    "sourceAuthorities": [
+      {
+        "gitBlob": "fff02472bba4d7c7bdd0abe7218edd77fa15c8e9",
+        "bytes": 5663,
+        "sha256": "53d63912027a965a21ac580888767bb1f6d5292d3e4d3903b8736916007378b4"
+      },
+      {
+        "gitBlob": "5864f79a1124e092fc4785468db725c651839616",
+        "bytes": 2615,
+        "sha256": "61fedd838b076e8cfad2298ebc245e8e2eac9fa1684598e7d1fe1e109111722a"
+      },
+      {
+        "gitBlob": "ff741ec87af0affa972cb2d4a74847de1148a452",
+        "bytes": 5503,
+        "sha256": "c59d105f858cca65753ff9f41b38473d136908d13e5832974d846121a469f01d"
+      },
+      {
+        "gitBlob": "a6610c91aea1a4b69f52f4b3dc1bfc9a3d19ce13",
+        "bytes": 2312,
+        "sha256": "652115ca6327441179e3aee490ad9b0a3e1b465a8bc0091ffbcddc62addbb981"
+      }
+    ],
+    "cohorts": [
+      {
+        "name": "native27",
+        "parents": 13,
+        "children": 14,
+        "events": 27,
+        "authority": "fff02472bba4d7c7bdd0abe7218edd77fa15c8e9"
+      },
+      {
+        "name": "inverse7",
+        "parents": 2,
+        "children": 5,
+        "events": 7,
+        "authority": "5864f79a1124e092fc4785468db725c651839616"
+      },
+      {
+        "name": "numeric13",
+        "parents": 5,
+        "children": 8,
+        "events": 13,
+        "authority": "ff741ec87af0affa972cb2d4a74847de1148a452"
+      },
+      {
+        "name": "ANY-clone6",
+        "parents": 1,
+        "children": 5,
+        "events": 6,
+        "authority": "a6610c91aea1a4b69f52f4b3dc1bfc9a3d19ce13"
+      },
+      {
+        "name": "ANY-inverse3",
+        "parents": 3,
+        "children": 0,
+        "events": 3,
+        "authority": "5864f79a1124e092fc4785468db725c651839616"
+      }
+    ],
+    "targetPackages": [
+      {
+        "module": "SDK",
+        "relative": "internal/object",
+        "parentCount": 15,
+        "childCount": 19
+      },
+      {
+        "module": "SDK",
+        "relative": "internal/crdt",
+        "parentCount": 5,
+        "childCount": 8
+      },
+      {
+        "module": "SDK",
+        "relative": "space",
+        "parentCount": 0,
+        "childCount": 0
+      },
+      {
+        "module": "ANY",
+        "relative": "internal/editor",
+        "parentCount": 1,
+        "childCount": 5
+      },
+      {
+        "module": "ANY",
+        "relative": "internal/pinkha/migrationnative",
+        "parentCount": 3,
+        "childCount": 0
+      }
+    ],
+    "sourceJoins": [
+      {
+        "module": "SDK",
+        "bytes": 17107,
+        "gitBlob": "f8240455a5baaef40895360e87474a189e31bdbe",
+        "path": "internal/object/structural_editor_epoch_test.go",
+        "sha256": "3caff04ed6f883edf13ecfb59a3a5b19c4c8e9e839c3dc9b2c27b4484d0c66ff"
+      },
+      {
+        "module": "SDK",
+        "bytes": 17497,
+        "gitBlob": "de0446c99d5f10ff83472f978c14a2d13946ea9f",
+        "path": "internal/object/structural_editor_group_replay_test.go",
+        "sha256": "9da3a5e9f49d552cc073aa6b43fa8725d78a47ce240c0281d4d32e98dcc0a9e8"
+      },
+      {
+        "module": "SDK",
+        "bytes": 21711,
+        "gitBlob": "db93a2c764141c3e26409f12db19d1df3d7779a3",
+        "path": "internal/object/structural_editor_snapshot_test.go",
+        "sha256": "c005702366455fdbfeca25b1bb58817abfff2d28e98f6a7528fb2a6cb9efd439"
+      },
+      {
+        "module": "SDK",
+        "bytes": 6939,
+        "gitBlob": "b32ab188b5e9a3056a77a01cd567bef747d60e90",
+        "path": "internal/object/structural_editor_inverse_test.go",
+        "sha256": "334d5ca1c9f971034904b83c80d27355ba0850d7be1300bfdafbf61cdfc23260"
+      },
+      {
+        "module": "SDK",
+        "bytes": 12929,
+        "gitBlob": "b17e10a8e9658526246ebc5157af65c89c512e3c",
+        "path": "internal/crdt/structural_editor_projection_replay_test.go",
+        "sha256": "e9f174ad040ad7ca79254eec7764cc2c56357347e847b2c417087ed658a8eeff"
+      },
+      {
+        "module": "ANY",
+        "bytes": 16058,
+        "gitBlob": "7890ca68ee0837566aa2a3cb0a6ba3e78b3d9d78",
+        "path": "internal/pinkha/migrationnative/structural_editor_inverse_test.go",
+        "sha256": "4c1a62c85a4bb9b27eb28a2d908a39609e6fb58c7f38082f63964e9b14af8788"
+      },
+      {
+        "module": "ANY",
+        "path": "internal/editor/structural_legacy_replay_test.go",
+        "gitBlob": "a6610c91aea1a4b69f52f4b3dc1bfc9a3d19ce13",
+        "bytes": 2312,
+        "sha256": "652115ca6327441179e3aee490ad9b0a3e1b465a8bc0091ffbcddc62addbb981"
+      }
+    ],
+    "packetContractAndPlanSelectionExactlyEqual": true,
+    "allParentAndChildArraysIndependentlyFlattenedAndCompared": true,
+    "anchoredPerPackageFutureRegexesExact": true,
+    "parentCount": 24,
+    "childCount": 32,
+    "eventCount": 56,
+    "parents": [
+      "TestStructuralEditorEpochSignedReservationAndCurrentProjection",
+      "TestStructuralEditorEpochLostAppendReplyRetainsFirstEnvelope",
+      "TestStructuralEditorEpochColdReaderUsesHistoricalAuthority",
+      "TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar",
+      "TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes",
+      "TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch",
+      "TestStructuralEditorNativeGroupsKeepSemanticLineageThroughInverse",
+      "TestStructuralEditorNativeSemanticVetoRejectsWholeSignedGroup",
+      "TestStructuralEditorNativeHeaderBodyAndEpochMustAgree",
+      "TestStructuralEditorNativeCompressedGroupRefusesBeforeCodec",
+      "TestStructuralEditorNativePermanentDeleteStillWins",
+      "TestStructuralEditorNativeSnapshotGroupEnvelopeIsRefused",
+      "TestStructuralEditorNativeGroupNonrootSnapshotBaseIsRefused",
+      "TestStructuralEditorInverseSourceOwnsExactReceiptWithoutLocalWriter",
+      "TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects",
+      "TestEditorReplayProjectionCannotAdoptReadAheadCachePosition",
+      "TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata",
+      "TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger",
+      "TestEditorReplayProjectionExactFloat64MetadataBoundary",
+      "TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain",
+      "TestStructuralLegacyReplayUsesActualStatelessEditor",
+      "TestStructuralEditorInverseServiceBuildsDurableUndoRedoAcrossColdStore",
+      "TestStructuralEditorInverseServiceKeepsReceiptGuardsAndPreservesNewerField",
+      "TestStructuralEditorInverseServiceCannotRestorePermanentNativeTarget"
+    ],
+    "children": [
+      "TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/changed-before-prepare",
+      "TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/changed-after-prepare",
+      "TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/old-operation-id",
+      "TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/root-is-not-seed",
+      "TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes/epoch-control",
+      "TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes/versioned-group",
+      "TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/author",
+      "TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/seed-checkpoint",
+      "TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/foreign-data-type",
+      "TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/competing-epoch",
+      "TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/legacy-header",
+      "TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/foreign-header",
+      "TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/wrong-grammar",
+      "TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/wrong-epoch",
+      "TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/missing-receipt",
+      "TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/epoch-is-not-group",
+      "TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/wrong-kind",
+      "TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/redo-of-structural",
+      "TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/cancelled",
+      "TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata/metadata-after-write",
+      "TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata/position-moved-after-cells",
+      "TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/stale-position",
+      "TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/unknown-trigger",
+      "TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/bad-parent",
+      "TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/ambient-write",
+      "TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain/add-seq",
+      "TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain/apply-seq",
+      "TestStructuralLegacyReplayUsesActualStatelessEditor/native-valid",
+      "TestStructuralLegacyReplayUsesActualStatelessEditor/empty-position",
+      "TestStructuralLegacyReplayUsesActualStatelessEditor/unknown-root",
+      "TestStructuralLegacyReplayUsesActualStatelessEditor/reserved-metadata",
+      "TestStructuralLegacyReplayUsesActualStatelessEditor/ordinary-tombstone"
+    ],
+    "oldSelectedMethods": 0,
+    "skipsAllowed": false,
+    "allEvents": "NOT_RUN",
+    "semanticsScope": "The exact source/selection authorities and prior fixture peers are reused; this peer does not re-review or claim execution of the native/codec/projection assertions. The actual small ANY clone body was read and its one parent plus five children joined.",
+    "excluded": "Reducer15, causal6, journal68, original SDK/ANY test methods and prepared-group/Store45 are not added by this metadata packet."
+  },
+  "retainedSeparateGates": [
+    "Root's complete controller/lifecycle source review and N's wrapper review remain separate scopes.",
+    "All originals/current physical source/control bytes, modes, identities, namespace views, resources and three actual successful metadata job results must still be qualified by the owner.",
+    "The original source-audit ten-field and narrowly declared historical atime semantics are preserved; this peer creates no new metadata exception.",
+    "Fresh ANY external-module/GNU/tool/input closure is not available merely because these sources and metadata queries are coherent.",
+    "No compiler, test method, native epoch/group, projection, current view or release is qualified by source review or go list.",
+    "No resource threshold, retry permission, active runtime, cleanup, cache release or host action is granted."
+  ],
+  "actions": {
+    "gitFetchesAndPureV8DataChecks": true,
+    "GitSourcePeerOnly": true,
+    "hostCalls": 0,
+    "PythonParsesOrImports": 0,
+    "GoOrGNUInvocations": 0,
+    "testsExecuted": 0,
+    "sourceProductionEdits": 0
+  }
+}

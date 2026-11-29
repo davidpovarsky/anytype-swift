@@ -1,0 +1,307 @@
+{
+  "schema": "pinkha-native56-exclusive-installer-and-entry-derivation-v1",
+  "status": "SOURCE_ONLY_UNPARSED_UNRUN_ENTRY_IDENTITY_INTENTIONALLY_UNBOUND",
+  "sourcePlan": {
+    "gitBlob": "92e9df9641e1807ce151ab15fec1434ea0674358",
+    "bytes": 45915,
+    "sha256": "e1e8d1bb67c62af8ff39fe81435e93ad75204d497bfcb83258198884b7cf85a4"
+  },
+  "inputContract": {
+    "gitBlob": "cc798fbc1a3b7d5bbcb3dde1ee9740bb2a9f272b",
+    "bytes": 32056,
+    "sha256": "7b644fef87642a7eef7dff013734fe169a10b82415f310ed9b6053f0656406d0"
+  },
+  "installer": {
+    "source": {
+      "gitBlob": "0259f6831968ee27b4704e6b993e163488e1e71c",
+      "bytes": 2878235,
+      "sha256": "1487c4f70b866a2f0143712de2cc2cd0d03faa2b192ef22f1dbfa7d8565ee9ff"
+    },
+    "donor": {
+      "gitBlob": "a8b059d9961abcd69d512947053351168f089755",
+      "bytes": 1668998,
+      "sha256": "141d7e1c3c397d5cae6b8b1fd80edc81ccaa46222b5bd3068cab9803ea0b3aa9"
+    },
+    "donorActualSuccessfulInstall": [
+      {
+        "path": "evidence/installed_controls_qualification.json",
+        "kind": "evidence",
+        "gitBlob": "4f45771bddbf067adfa834c4010160d013044b05",
+        "bytes": 3450,
+        "sha256": "2454e2c8d5daa18fb4c013ea896001507c838e565e67c2c1d4776eef5e3e1c20"
+      },
+      {
+        "path": "evidence/installed_controls_stdout.json",
+        "kind": "evidence",
+        "gitBlob": "f3399cef2ad30ab3a3c6f17ecf0c27b139484bed",
+        "bytes": 2028,
+        "sha256": "c905290c23664bcbd9574ee60da17e557ddbb4b9ae5e8f24ce0ade81718ef780"
+      },
+      {
+        "path": "evidence/installed_controls_tool.json",
+        "kind": "evidence",
+        "gitBlob": "11bdda738d627082007b0ebabb9563f53c16bd27",
+        "bytes": 2621,
+        "sha256": "e0ae13a0bf958194ba20d83c9f599357ce0f5f67cba166dea5ab4da195ea5b81"
+      }
+    ],
+    "ruleCount": 8,
+    "literalOccurrences": 9,
+    "fullForwardExact": true,
+    "fullInverseExact": true,
+    "completeUnchangedFunctions": [
+      {
+        "name": "need",
+        "bytes": 47,
+        "sha256": "d20ab17a450730506ab3cdd12c720d46065a4e77c8d81a21e8b359d7764fb9b6"
+      },
+      {
+        "name": "check",
+        "bytes": 70,
+        "sha256": "543e141556f4f127b6856d699e29679afc80bdf86da183bc8dbfcc08ea74dc00"
+      },
+      {
+        "name": "alarm",
+        "bytes": 59,
+        "sha256": "37370feb01b0f1cddbc28e437fb09f2266bfdcbbcc25346e4856c927d1992243"
+      },
+      {
+        "name": "ident",
+        "bytes": 163,
+        "sha256": "364ca066c2818d7448a5212db4cbab0fd223d2163023b1ba2b3187dc4ac6cf52"
+      },
+      {
+        "name": "mem",
+        "bytes": 193,
+        "sha256": "4bd4aef70ef123d09df1fed40a540c604522a3878ff68732aea5341b876dfce6"
+      },
+      {
+        "name": "free",
+        "bytes": 60,
+        "sha256": "664be8621bd80e88fd9ebd3d1916fc773be0fa1f1a566de8de4fcf52fae8b5f0"
+      },
+      {
+        "name": "read_leaf",
+        "bytes": 730,
+        "sha256": "9809c5184d2f279d52f39ca1b8f84e9e7daf0cb8100ea224bac35283d73e7917"
+      }
+    ],
+    "rowTableReplacement": {
+      "beforeLineBytes": 1661908,
+      "beforeLineSHA256": "d97088eebb25fff57777250eebafa43000cb82f3ae8be0896673403e106dde89",
+      "afterLineBytes": 2871002,
+      "afterLineSHA256": "0a093603ead0dd1ed453d150e51eece0658cbd3648ba742df569c0c72a8044d5",
+      "beforeRows": [
+        {
+          "name": "qualify_metadata827.py",
+          "gitBlob": "8a137825159ecc81173f0742e4cc8dbadf62b191",
+          "bytes": 46307,
+          "sha256": "e17e3ae5f88308ff0ab06b1d781c9f4b03cfe86b966530481cc7e74bb02ef1c8"
+        },
+        {
+          "name": "source-packet.json",
+          "gitBlob": "af102096624f860372cf71702a5e7fcf1c2a6c5d",
+          "bytes": 1199797,
+          "sha256": "96df5d46af15f9d9147f5a6e4d80def942ac8a841a72e127c5005a17f09d7e1d"
+        }
+      ],
+      "afterRows": [
+        {
+          "name": "qualify_native56_metadata.py",
+          "gitBlob": "dbd35b6e0a2153685d52e40fa037d18ed68b4393",
+          "bytes": 61900,
+          "sha256": "cfbf10919de2b9803bea1f46d3e5b6bfdb34fde2d6bc12f5256618c748ba17a4"
+        },
+        {
+          "name": "source-packet.json",
+          "gitBlob": "43e3dcf3f58c33d2b329087d581c166bed9ec6ab",
+          "bytes": 2091019,
+          "sha256": "12bfd264d375e26a1b2a41828c98edc4d0d0346afdeb0b6c21c4602f700644df"
+        }
+      ],
+      "reconstruction": "ROWS=json.loads(JSON.stringify(JSON.stringify(rows))) where rows preserve name,gitBlob,bytes,sha256,base64 key order and base64 is canonical whole UTF-8 source",
+      "linePrefix": "ROWS=json.loads(",
+      "lineSuffix": ")",
+      "oneOccurrence": true,
+      "allOtherRowsOrPayloadsAbsent": true,
+      "exactByteReconstructionRequired": true
+    },
+    "remainingLiteralEdits": [
+      {
+        "label": "fresh exclusive preparation",
+        "old": "PREP=\"/var/lib/pinkha-w1-structural-sdk827-20261129-metadata-preparation1\"",
+        "new": "PREP=\"/var/lib/pinkha-w1-structural-native56-20261129-metadata-preparation1\"",
+        "occurrences": 1
+      },
+      {
+        "label": "fresh never-entered metadata output",
+        "old": "OUTPUT=\"/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1\"",
+        "new": "OUTPUT=\"/var/lib/pinkha-w1-structural-native56-20261129-metadata1\"",
+        "occurrences": 1
+      },
+      {
+        "label": "fixed new controller filename",
+        "old": "\"qualify_metadata827.py\"",
+        "new": "\"qualify_native56_metadata.py\"",
+        "occurrences": 2
+      },
+      {
+        "label": "distinct source-only installer receipt",
+        "old": "\"pinkha-sdk827-two-control-install-v1\"",
+        "new": "\"pinkha-native56-two-control-install-v1\"",
+        "occurrences": 1
+      },
+      {
+        "label": "exact new packet role counts",
+        "old": " need(packet[\"schema\"]==\"pinkha-sdk827-offline-current-metadata-inputs-v1\" and len(packet[\"files\"])==42 and len(packet[\"originals\"])==790,\"packet shape\")",
+        "new": " need(packet[\"schema\"]==\"pinkha-native56-offline-missing-target-metadata-inputs-v1\" and len(packet[\"files\"])==17 and len(packet[\"originals\"])==1718,\"packet shape\")",
+        "occurrences": 1
+      },
+      {
+        "label": "prospective unchanged per-file cap",
+        "old": " packet=json.loads(decoded[1])",
+        "new": " need(all(len(raw)<=2097152 for raw in decoded),\"each exact control fits unchanged file-size bound before writes\")\n packet=json.loads(decoded[1])",
+        "occurrences": 1
+      },
+      {
+        "label": "current readonly wrapper",
+        "old": "522baf325f562767d72f558537035460f8889f0f8942a9e9d99921f7f8581fe9",
+        "new": "12dff7841cdd9d49d08ee163b2a3825674b45f63a97da7494b30cafbab5986d7",
+        "occurrences": 1
+      }
+    ],
+    "preservedControls": {
+      "metadataROOTInitial": 1140850688,
+      "initialMemAvailable": 2147483648,
+      "liveMemAvailable": 1073741824,
+      "AS": 268435456,
+      "CPUSoft": 8,
+      "CPUHard": 9,
+      "perFileFSIZE": 2097152,
+      "FD": 32,
+      "core": 0,
+      "workSeconds": 25,
+      "absoluteSeconds": 30,
+      "stdoutBytes": 16384,
+      "noChildNoGoNoTests": true,
+      "allOldPathsUntouched": true,
+      "exclusiveTwoNames": true,
+      "whole11NOATIMEReadbacks": true
+    },
+    "newControlBytes": 2152919,
+    "conservative4096InstallationReservation": 2232320,
+    "minimumROOTAtAdmission4096": 1143083008,
+    "prospectivePerFileBound": "Both known exact files are required <=2097152 before any preparation or output write. Kernel FSIZE unchanged.",
+    "outerTimeoutSeconds": 45,
+    "transportUploadMustRemainRootAdmitted": true,
+    "noRetryOrOutputReuse": true
+  },
+  "entry": {
+    "template": {
+      "gitBlob": "a154c8e1fbe117fbc1c44beb4a565c2dfac881c5",
+      "bytes": 6931,
+      "sha256": "20e351f452dad4bfae6df339a27643222735f7f676cdde4597a6d598893cde9b"
+    },
+    "donor": {
+      "gitBlob": "f13badbf852f47fe9b590250fea10594dd97a136",
+      "bytes": 6368,
+      "sha256": "2060f26d35a74612adaf67accc19c334644678b1a61b4a55826a4ff63da8da89"
+    },
+    "donorPeer": {
+      "gitBlob": "2ce5a17d7db1ff26be9cea02ca88f7dd2ba4b6a1",
+      "bytes": 7193,
+      "sha256": "63aa643f94cb9c87029ed85ef05ce4f7b978a04ff041bbf36d0df51ff7fca9c0"
+    },
+    "literalEdits": [
+      {
+        "label": "defer only actual physical identity until genuine installation",
+        "old": "PIN = json.loads(\"{\\\"parent\\\":[\\\"2049\\\",\\\"2898356\\\",\\\"16832\\\",\\\"0\\\",\\\"0\\\",\\\"2\\\",\\\"4096\\\",\\\"8\\\",\\\"1795936716792667146\\\",\\\"1795936716802667205\\\",\\\"1795936716802667205\\\"],\\\"files\\\":[{\\\"bytes\\\":46307,\\\"fullMetadata11\\\":[\\\"2049\\\",\\\"2898357\\\",\\\"33152\\\",\\\"0\\\",\\\"0\\\",\\\"1\\\",\\\"46307\\\",\\\"96\\\",\\\"1795936716793667152\\\",\\\"1795936716793667152\\\",\\\"1795936716793667152\\\"],\\\"gitBlob\\\":\\\"8a137825159ecc81173f0742e4cc8dbadf62b191\\\",\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-sdk827-20261129-metadata-preparation1/qualify_metadata827.py\\\",\\\"sha256\\\":\\\"e17e3ae5f88308ff0ab06b1d781c9f4b03cfe86b966530481cc7e74bb02ef1c8\\\"},{\\\"bytes\\\":1199797,\\\"fullMetadata11\\\":[\\\"2049\\\",\\\"2898358\\\",\\\"33152\\\",\\\"0\\\",\\\"0\\\",\\\"1\\\",\\\"1199797\\\",\\\"2344\\\",\\\"1795936716802667205\\\",\\\"1795936716803667211\\\",\\\"1795936716803667211\\\"],\\\"gitBlob\\\":\\\"af102096624f860372cf71702a5e7fcf1c2a6c5d\\\",\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-sdk827-20261129-metadata-preparation1/source-packet.json\\\",\\\"sha256\\\":\\\"96df5d46af15f9d9147f5a6e4d80def942ac8a841a72e127c5005a17f09d7e1d\\\"}]}\")",
+        "new": "PIN = None  # Root must bind the exact successful installer observation before dispatch.\nEXPECTED_FILES = json.loads(\"[{\\\"name\\\":\\\"qualify_native56_metadata.py\\\",\\\"gitBlob\\\":\\\"dbd35b6e0a2153685d52e40fa037d18ed68b4393\\\",\\\"bytes\\\":61900,\\\"sha256\\\":\\\"cfbf10919de2b9803bea1f46d3e5b6bfdb34fde2d6bc12f5256618c748ba17a4\\\"},{\\\"name\\\":\\\"source-packet.json\\\",\\\"gitBlob\\\":\\\"43e3dcf3f58c33d2b329087d581c166bed9ec6ab\\\",\\\"bytes\\\":2091019,\\\"sha256\\\":\\\"12bfd264d375e26a1b2a41828c98edc4d0d0346afdeb0b6c21c4602f700644df\\\"}]\")",
+        "occurrences": 1
+      },
+      {
+        "label": "fresh fixed preparation path",
+        "old": "pinkha-w1-structural-sdk827-20261129-metadata-preparation1",
+        "new": "pinkha-w1-structural-native56-20261129-metadata-preparation1",
+        "occurrences": 3
+      },
+      {
+        "label": "closed two-file membership",
+        "old": "need(result == [b\"qualify_metadata827.py\",b\"source-packet.json\"], \"exact preparation names\")",
+        "new": "need(result == [b\"qualify_native56_metadata.py\",b\"source-packet.json\"], \"exact preparation names\")",
+        "occurrences": 1
+      },
+      {
+        "label": "compile only reviewed new controller",
+        "old": "if name == b\"qualify_metadata827.py\":",
+        "new": "if name == b\"qualify_native56_metadata.py\":",
+        "occurrences": 1
+      },
+      {
+        "label": "exact current compiled source role",
+        "old": "controller_path == PREP + \"/qualify_metadata827.py\"",
+        "new": "controller_path == PREP + \"/qualify_native56_metadata.py\"",
+        "occurrences": 1
+      },
+      {
+        "label": "scope label",
+        "old": "SDK827 exact bootstrap: ",
+        "new": "native56 exact bootstrap: ",
+        "occurrences": 1
+      },
+      {
+        "label": "deadline label",
+        "old": "SDK827 bootstrap deadline",
+        "new": "native56 bootstrap deadline",
+        "occurrences": 1
+      },
+      {
+        "label": "current pinned source plus mandatory actual installer identity",
+        "old": "need(len(sys.argv) == 1, \"closed bootstrap arguments\")",
+        "new": "need(len(sys.argv) == 1, \"closed bootstrap arguments\")\nneed(type(PIN) is dict and set(PIN) == {\"parent\",\"files\"} and\n     type(PIN[\"parent\"]) is list and len(PIN[\"parent\"]) == 11 and\n     all(type(x) is str and x.isdigit() for x in PIN[\"parent\"]) and\n     PIN[\"parent\"][0] == \"2049\" and PIN[\"parent\"][2:5] == [\"16832\",\"0\",\"0\"],\n     \"actual successful installer full11 binding is mandatory\")\nneed(type(PIN[\"files\"]) is list and len(PIN[\"files\"]) == 2,\n     \"exact two actual installed file observations\")\nfor expected,row in zip(EXPECTED_FILES,PIN[\"files\"]):\n    need(type(row) is dict and row.get(\"path\") == PREP + \"/\" + expected[\"name\"] and\n         all(row.get(key) == expected[key] for key in (\"bytes\",\"sha256\",\"gitBlob\")),\n         \"actual installation binds only the frozen current control sources\")\n    meta = row.get(\"fullMetadata11\")\n    need(type(meta) is list and len(meta) == 11 and\n         all(type(x) is str and x.isdigit() for x in meta) and\n         meta[0] == \"2049\" and meta[2:7] == [\"33152\",\"0\",\"0\",\"1\",str(expected[\"bytes\"])],\n         \"actual installed full11 mode/owner/length\")\n",
+        "occurrences": 1
+      }
+    ],
+    "ruleCount": 8,
+    "literalOccurrences": 10,
+    "fullForwardExact": true,
+    "fullInverseExact": true,
+    "physicalIdentityState": "PIN=None. This template refuses before any filesystem open and cannot enter the controller. No actual preparation inode or timestamps are invented.",
+    "sourcePinsFixed": [
+      {
+        "name": "qualify_native56_metadata.py",
+        "gitBlob": "dbd35b6e0a2153685d52e40fa037d18ed68b4393",
+        "bytes": 61900,
+        "sha256": "cfbf10919de2b9803bea1f46d3e5b6bfdb34fde2d6bc12f5256618c748ba17a4"
+      },
+      {
+        "name": "source-packet.json",
+        "gitBlob": "43e3dcf3f58c33d2b329087d581c166bed9ec6ab",
+        "bytes": 2091019,
+        "sha256": "12bfd264d375e26a1b2a41828c98edc4d0d0346afdeb0b6c21c4602f700644df"
+      }
+    ],
+    "unchangedMechanism": "Existing -I/-B unoptimized root Oracle same-PID entry with anchored NOFOLLOW/NOATIME physical ancestor/source opens, full11 identity before/open/after/name/final, whole SHA/Git hashes, exactly two names,10s source entry bound, all descriptors closed and same-PID compiled source execution.",
+    "actualBindingProtocol": [
+      "Root first requires the exact original installer provider exit0, complete untruncated original stdout, status PASS_EXACT_TWO_CONTROL_INSTALL_PARSE3_NO_EXECUTION, exact current installer source, parsedPython three expected whole pins with executed=false, children/GoInvocations/testMethods zero, two exact files, allOwnedDescriptorsClosed true and no cleanup/error.",
+      "Root copies only the exact original preparationFullMetadata11 and files from that genuine observed receipt to {parent,files}. Every number remains its original decimal string; no floating-point reserialization.",
+      "Replace the one exact PIN=None comment line with PIN=json.loads of that exact object, preserve every other byte, freeze/readback the final source and literal inverse, and retain the actual original installer tool/stdout qualification beside it.",
+      "Only Root may dispatch the final bound entry after independent source review and fresh unchanged metadata gates. The unbound template is not a runtime release."
+    ],
+    "fixedArguments": [],
+    "isolatedPythonRequired": true,
+    "ownChildren": 0,
+    "entrySeconds": 10,
+    "controllerAbsoluteSeconds": 150,
+    "outerSeconds": 180,
+    "noIndependentRuntimeClaim": true
+  },
+  "noHostParseOrExecutionByE": true,
+  "metadataAnd56BehaviorStatus": "UNRUN",
+  "currentResourceHoldsPreserved": true,
+  "notes": [
+    "A shorthand recovered from chat concatenated the original installer Git ID and leading byte-count digit; the authoritative current827 manifest372d86 supplies the genuine40-character a8b059...755 pin and1668998 bytes. The initial invalid-argument fetch was not treated as source content; whole genuine readback closed before derivation.",
+    "No additional source/application API is introduced. The current metadata controller, wrapper, packet, source map and selectors remain byte-identical to their frozen tuple.",
+    "These are installer/entry source controls only. No source upload, filesystem creation, parsing or target invocation has occurred for native56."
+  ]
+}

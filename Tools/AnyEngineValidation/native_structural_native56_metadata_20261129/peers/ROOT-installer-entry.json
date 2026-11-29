@@ -1,0 +1,136 @@
+{
+  "schema": "pinkha-root-native56-installer-entry-source-peer-v1",
+  "status": "CLEAR_SCOPED_SOURCE_ONLY_UNBOUND_ENTRY_NO_HOST_GRANT",
+  "scope": "Full two-control installer and same-PID entry template, exact whole derivation from previously successful metadata827 sources. Complements Root controller533e, N wrappera1c and C compositionf9bf.",
+  "sources": {
+    "installer": {
+      "gitBlob": "0259f6831968ee27b4704e6b993e163488e1e71c",
+      "bytes": 2878235,
+      "sha256": "1487c4f70b866a2f0143712de2cc2cd0d03faa2b192ef22f1dbfa7d8565ee9ff"
+    },
+    "originalInstaller": {
+      "gitBlob": "a8b059d9961abcd69d512947053351168f089755",
+      "bytes": 1668998,
+      "sha256": "141d7e1c3c397d5cae6b8b1fd80edc81ccaa46222b5bd3068cab9803ea0b3aa9"
+    },
+    "entryTemplate": {
+      "gitBlob": "a154c8e1fbe117fbc1c44beb4a565c2dfac881c5",
+      "bytes": 6931,
+      "sha256": "20e351f452dad4bfae6df339a27643222735f7f676cdde4597a6d598893cde9b"
+    },
+    "originalEntry": {
+      "gitBlob": "f13badbf852f47fe9b590250fea10594dd97a136",
+      "bytes": 6368,
+      "sha256": "2060f26d35a74612adaf67accc19c334644678b1a61b4a55826a4ff63da8da89"
+    },
+    "derivation": {
+      "gitBlob": "04eb8259e0129d92ea0b85ca2c2e5ab21633ffa1",
+      "bytes": 16135,
+      "sha256": "03f1e15f8c78459b31bbd8abb8664a819182bdc926ea3278858a2022828f68c6"
+    }
+  },
+  "checks": {
+    "fullWholeSHA256GitAndByteReadbacks": true,
+    "installer": {
+      "fullForwardExact": true,
+      "fullInverseExact": true,
+      "rules": 8,
+      "literalOccurrences": 9,
+      "bothCompleteEmbeddedBeforeAndAfterRowsWholeJoined": true,
+      "beforeRows": [
+        {
+          "name": "qualify_metadata827.py",
+          "gitBlob": "8a137825159ecc81173f0742e4cc8dbadf62b191",
+          "bytes": 46307,
+          "sha256": "e17e3ae5f88308ff0ab06b1d781c9f4b03cfe86b966530481cc7e74bb02ef1c8"
+        },
+        {
+          "name": "source-packet.json",
+          "gitBlob": "af102096624f860372cf71702a5e7fcf1c2a6c5d",
+          "bytes": 1199797,
+          "sha256": "96df5d46af15f9d9147f5a6e4d80def942ac8a841a72e127c5005a17f09d7e1d"
+        }
+      ],
+      "afterRows": [
+        {
+          "name": "qualify_native56_metadata.py",
+          "gitBlob": "dbd35b6e0a2153685d52e40fa037d18ed68b4393",
+          "bytes": 61900,
+          "sha256": "cfbf10919de2b9803bea1f46d3e5b6bfdb34fde2d6bc12f5256618c748ba17a4"
+        },
+        {
+          "name": "source-packet.json",
+          "gitBlob": "43e3dcf3f58c33d2b329087d581c166bed9ec6ab",
+          "bytes": 2091019,
+          "sha256": "12bfd264d375e26a1b2a41828c98edc4d0d0346afdeb0b6c21c4602f700644df"
+        }
+      ],
+      "sevenHelpersByteEqual": [
+        "need",
+        "check",
+        "alarm",
+        "ident",
+        "mem",
+        "free",
+        "read_leaf"
+      ],
+      "newProspectiveFileSizeGuard": "Each decoded file <=2097152 before any filesystem creation; 2091019-byte packet fits by6133 bytes.",
+      "parseOnlyThreeBodies": true,
+      "wrapperAndUnchangedF9WholePinsJoined": true,
+      "exclusiveFreshPaths": true,
+      "allOwnedFDClosureAndOriginalFailurePreserved": true
+    },
+    "entry": {
+      "fullForwardExact": true,
+      "fullInverseExact": true,
+      "rules": 8,
+      "literalOccurrences": 10,
+      "allCurrentSourcePinsFrozen": true,
+      "PIN": null,
+      "refusesBeforeAnyFilesystemOpenUntilActualFull11Binding": true,
+      "actualIdentityNeverGuessed": true,
+      "samePIDMechanism": true,
+      "physicalAncestorNOFOLLOW_NOATIME": true,
+      "wholeFileByteSHA256GitAndAll11BeforeOpenedAfterFinal": true,
+      "boundedExactTwoNames": true,
+      "allFDsClosedBeforeControllerExec": true,
+      "entryDeadlineSeconds": 10,
+      "sourceCompileOnlyInSameProcess": true
+    },
+    "resource": {
+      "unchangedMetadataInitialROOT": 1140850688,
+      "installationReservation4096": 2232320,
+      "totalInitialROOT4096": 1143083008,
+      "initialMem": 2147483648,
+      "liveMem": 1073741824,
+      "installerAS": 268435456,
+      "installerCPU": [
+        8,
+        9
+      ],
+      "installerFD": 32,
+      "installerFSIZE": 2097152,
+      "installerWorkSeconds": 25,
+      "installerAbsoluteSeconds": 30,
+      "installerOuterSeconds": 45,
+      "metadataOuterSeconds": 180,
+      "sourceUploadRequiresSeparateOriginalAdmission": true
+    }
+  },
+  "requiredActualProtocol": [
+    "Root first requires the exact original installer provider exit0, complete untruncated original stdout, status PASS_EXACT_TWO_CONTROL_INSTALL_PARSE3_NO_EXECUTION, exact current installer source, parsedPython three expected whole pins with executed=false, children/GoInvocations/testMethods zero, two exact files, allOwnedDescriptorsClosed true and no cleanup/error.",
+    "Root copies only the exact original preparationFullMetadata11 and files from that genuine observed receipt to {parent,files}. Every number remains its original decimal string; no floating-point reserialization.",
+    "Replace the one exact PIN=None comment line with PIN=json.loads of that exact object, preserve every other byte, freeze/readback the final source and literal inverse, and retain the actual original installer tool/stdout qualification beside it.",
+    "Only Root may dispatch the final bound entry after independent source review and fresh unchanged metadata gates. The unbound template is not a runtime release."
+  ],
+  "exclusions": [
+    "No installer upload, parse, target creation or actual installation has occurred.",
+    "No source entry can be dispatched from PIN=None.",
+    "No metadata query or behavioral Native56 result is accepted by this source peer.",
+    "Original greater Native compilation gates remain unchanged.",
+    "No resource-floor reduction or same-source retry is authorized."
+  ],
+  "findings": [],
+  "concreteRemainingGate": "ROOT below the1GiB live floor in the latest09:16:54 actual observation; genuine restoration and coordinated writer window required before installation.",
+  "noHostActionByThisReview": true
+}
