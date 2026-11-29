@@ -1,0 +1,59 @@
+{
+  "schema": "pinkha-failed-native10-lower-source-self-review-delta-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_OR_RUN",
+  "before": {
+    "gitBlob": "88558d18cf87558a812c15b66d96bd723ba724c7",
+    "bytes": 50483,
+    "sha256": "8e0ba93bd6966872fbf550975ad3e7f684a19263c27b65b453be034d91731648"
+  },
+  "after": {
+    "gitBlob": "a6ae82308032d0a77fd37da14d41f116df9c45bc",
+    "bytes": 51298,
+    "sha256": "1ae3860eba53718f68650a8dde897e58ea0c3954c2cdc5e4f1b271018660f9d8"
+  },
+  "edits": [
+    {
+      "reason": "READY wrapper carries an additional exact metadata member; join the defining three-field source pin and validate its recorded metadata separately.",
+      "before": "    require(request['originalGoArgv'] == ready['originalGoArgv'] and\n            request['wrapperSource'] == ready['wrapperSource'] and\n",
+      "after": "    exact_keys(ready['wrapperSource'], ('path', 'bytes', 'sha256', 'metadata'), 'complete READY source row')\n    exact_metadata(ready['wrapperSource']['metadata'])\n    require(request['originalGoArgv'] == ready['originalGoArgv'] and\n            request['wrapperSource'] == pin_only(ready['wrapperSource']) and\n            request['driver'] == pin_only(ready['driver']) and\n            request['originalGoArgv'][0] == request['driver']['path'] and\n"
+    },
+    {
+      "reason": "Preserve the complete finite original job timestamp contract.",
+      "before": "    require(type(job['read']) is bool and type(job['notified']) is dict and\n            type(job['notify_spec']) is dict and\n            type(job['duration_s']) in (int, float) and math.isfinite(job['duration_s']) and\n",
+      "after": "    require(type(job['read']) is bool and type(job['notified']) is dict and\n            type(job['notify_spec']) is dict and\n            type(job['created_at']) in (int, float) and math.isfinite(job['created_at']) and\n            0 <= job['created_at'] <= 1e12 and\n            type(job['duration_s']) in (int, float) and math.isfinite(job['duration_s']) and\n"
+    },
+    {
+      "reason": "Each exclusive write receives already-created output allocation for its fresh pre-write reserve.",
+      "before": "def _write_control(scope, path, raw, created):",
+      "after": "def _write_control(scope, path, raw, created, previous_outputs):"
+    },
+    {
+      "reason": "Fresh encoded-output allocation and unchanged floors are checked immediately before each creation, as well as after all writes.",
+      "before": "    old = len(scope.fds)\n    try:\n        parent, anchors = scope.directory(PREP)\n        require(owner(os.fstat(parent)) == PREP_OWNER, 'same exact output namespace')\n",
+      "after": "    scope.check()\n    geometry = os.statvfs(PREP)\n    block = max(512, geometry.f_bsize, geometry.f_frsize)\n    require(integer(block, 1), 'actual control-output allocation unit')\n    reserve = ((len(raw)+block-1)//block)*block+2*block\n    _resources(reserve, previous_outputs)\n    scope.check()\n    old = len(scope.fds)\n    try:\n        parent, anchors = scope.directory(PREP)\n        require(owner(os.fstat(parent)) == PREP_OWNER, 'same exact output namespace')\n"
+    },
+    {
+      "reason": "First manifest creation has no prior new output allocation.",
+      "before": "        manifest_pin, manifest_metadata = _write_control(scope, MANIFEST, manifest_raw, created)",
+      "after": "        manifest_pin, manifest_metadata = _write_control(scope, MANIFEST, manifest_raw, created, {})"
+    },
+    {
+      "reason": "Candidate creation includes the already-written exact manifest allocation.",
+      "before": "        candidate_pin, candidate_metadata = _write_control(scope, CANDIDATE, candidate_raw, created)",
+      "after": "        candidate_pin, candidate_metadata = _write_control(\n            scope, CANDIDATE, candidate_raw, created, {'manifest': manifest_metadata})"
+    }
+  ],
+  "wholeForwardAndInverseExact": true,
+  "findings": [
+    {
+      "kind": "source_contract_positive_precondition",
+      "detail": "Original READY wrapperSource contains metadata in addition to its exact3-field source pin; the unrun draft compared the full four-field row to the three-field request row and would refuse before hashing."
+    },
+    {
+      "kind": "pre_effect_resource_freshness",
+      "detail": "The new writer now rechecks encoded allocation/floors immediately before each exclusive artifact creation; the original final post-write qualification remains."
+    }
+  ],
+  "noHostAction": true,
+  "original10FailurePreserved": true
+}

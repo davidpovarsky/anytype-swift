@@ -1,0 +1,118 @@
+{
+  "schema": "pinkha-failed-native10-lower-entry-source-inverse-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_IMPORTED_INSTALLED_OR_EXECUTED",
+  "repository": "davidpovarsky/anytype-swift",
+  "before": {
+    "gitBlob": "7469add96abf25fdd88146e3c32fcb537221ba0a",
+    "bytes": 7837,
+    "sha256": "963a00153866a9aeff6412d698e89c00bcd299a00cbc0664b42680f9f5043d75"
+  },
+  "after": {
+    "gitBlob": "bcbf82302ecd3f1bef2f05d29939532f0738d267",
+    "bytes": 7574,
+    "sha256": "7ab22dd3af62be31418e77501c0a14118d0f181a4d27eb07adf52acbe046987c"
+  },
+  "source": {
+    "gitBlob": "a6ae82308032d0a77fd37da14d41f116df9c45bc",
+    "bytes": 51298,
+    "sha256": "1ae3860eba53718f68650a8dde897e58ea0c3954c2cdc5e4f1b271018660f9d8"
+  },
+  "newPhysicalPath": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/enter_failed_native10_lower.py",
+  "edits": [
+    {
+      "name": "fixed admission purpose and bounds",
+      "occurrences": 1,
+      "before": "\"\"\"Same-PID isolated NOATIME entry for the one exact reviewed Swift3 controller.\n\nNo child, source rewrite, output file, mount or readiness preamble is created.\nThe outer original job retains1350 seconds. A non-isolated Sentinel runpy\nentry re-execs this same script once with -I -B in the same PID. The pinned\ncontroller retains its own1200+90 seconds and one900-second Swift command.\n\"\"\"",
+      "after": "\"\"\"Same-PID isolated NOATIME entry for the one exact failed-cache producer.\n\nThis entry creates no child, output file, mount or readiness preamble. A\nnon-isolated Sentinel runpy entry re-execs this same script once with -I -B\nin the same PID. The original job has60 seconds; the entry reads the fixed\nsource within10 seconds, then the producer owns its unchanged45-second cap.\nOnly the producer may create its two exclusive provisional control artifacts.\n\"\"\""
+    },
+    {
+      "name": "fixed current lower producer pin",
+      "occurrences": 1,
+      "before": "SOURCE = Path('/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/qualify_swift23_native10.py')\nSOURCE_BYTES = 129498\nSOURCE_SHA256 = '8ef67c2972532ffdcb31326c5768049d185583b8f5055e5d3e20577baff170a6'\nSOURCE_GIT = '9fb2df5953d05a0964230eeb6a4fcc1707a7ccc9'\nISOLATION_MARKER = '--pinkha-swift3-isolated-entry'",
+      "after": "SOURCE = Path('/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/failed_native10_lower.py')\nSOURCE_BYTES = 51298\nSOURCE_SHA256 = '1ae3860eba53718f68650a8dde897e58ea0c3954c2cdc5e4f1b271018660f9d8'\nSOURCE_GIT = 'a6ae82308032d0a77fd37da14d41f116df9c45bc'\nISOLATION_MARKER = '--pinkha-failed-native10-lower-isolated-entry'"
+    },
+    {
+      "name": "closed producer argv",
+      "occurrences": 1,
+      "before": "FLAGS = frozenset(('--root', '--generation-sha', '--native-receipt', '--native-sha',\n    '--native-bytes', '--native-terminal-bytes', '--native-terminal-sha',\n    '--native-job-bytes', '--native-job-sha', '--native-job-id',\n    '--plain-cache-origin-bytes', '--plain-cache-origin-sha', '--historical-custody-sha'))",
+      "after": "PRODUCER_ARGS = ('--admit', '--self-bytes', str(SOURCE_BYTES),\n                 '--self-sha256', SOURCE_SHA256, '--self-git', SOURCE_GIT)"
+    },
+    {
+      "name": "no supplied or discoverable admission arguments",
+      "occurrences": 1,
+      "before": "    require(len(args) == 26 and set(args[::2]) == FLAGS and len(set(args[::2])) == 13 and\n            all(type(value) is str and value and '\\x00' not in value and len(value) <= 4096\n                for value in args), 'all thirteen original CLI flag/value pairs exactly once')",
+      "after": "    require(args == [], 'no supplied admission arguments or discoverable source pins')"
+    },
+    {
+      "name": "same PID bootstrap comment",
+      "occurrences": 1,
+      "before": "        # All26 original CLI tokens retain their exact values and original order.",
+      "after": "        # The entry takes no arguments; only this fixed continuation marker is added."
+    },
+    {
+      "name": "fixed argv note",
+      "occurrences": 1,
+      "before": "    # No option or value is rewritten, synthesized, discovered or reordered.",
+      "after": "    # The sole producer receives only the seven fixed tokens declared above."
+    },
+    {
+      "name": "source label1",
+      "occurrences": 1,
+      "before": "                'one exact newly installed private Swift controller')",
+      "after": "                'one exact newly installed private failed-cache producer')"
+    },
+    {
+      "name": "source label2",
+      "occurrences": 1,
+      "before": "                'whole pinned Swift controller bytes, SHA256 and Git identity')",
+      "after": "                'whole pinned failed-cache producer bytes, SHA256 and Git identity')"
+    },
+    {
+      "name": "sole invocation argv",
+      "occurrences": 1,
+      "before": "    require(not descriptors and os.getpid() == entry_pid and list(sys.argv[1:]) == ingress_args,\n            'same Python process and unchanged thirteen argument pairs before sole invocation')\n    sys.dont_write_bytecode = True\n    sys.argv = [str(SOURCE), *args]",
+      "after": "    require(not descriptors and os.getpid() == entry_pid and list(sys.argv[1:]) == ingress_args,\n            'same Python process and unchanged entry ingress before sole producer invocation')\n    sys.dont_write_bytecode = True\n    sys.argv = [str(SOURCE), *PRODUCER_ARGS]"
+    },
+    {
+      "name": "sole result comment",
+      "occurrences": 1,
+      "before": "    # The exact controller's own __main__/SystemExit is the sole result. Do not\n    # catch it, emit an alternative success record, or create another owner.",
+      "after": "    # The exact producer's own __main__/SystemExit is the sole result. Do not\n    # catch it, emit an alternative success record, or invoke a second producer."
+    }
+  ],
+  "fullForwardExact": true,
+  "fullInverseExact": true,
+  "unchanged": {
+    "samePIDBootstrap": true,
+    "isolatedNoBytecodeUnoptimized": true,
+    "host": "torah-social",
+    "preparationOwner": [
+      2064,
+      1101866,
+      16832,
+      0,
+      0
+    ],
+    "sourceRead": "full NOATIME/NOFOLLOW byte/SHA/Git plus11 metadata and anchored directory identities",
+    "entryReadSeconds": 10,
+    "descriptors": 32,
+    "noEntryOutputOrReadiness": true,
+    "noChild": true,
+    "noRuntimeOrCompiler": true
+  },
+  "closedInvocation": {
+    "originalArguments": [],
+    "optionalEntryOnlyMarker": "--pinkha-failed-native10-lower-isolated-entry",
+    "producerArguments": [
+      "--admit",
+      "--self-bytes",
+      "51298",
+      "--self-sha256",
+      "1ae3860eba53718f68650a8dde897e58ea0c3954c2cdc5e4f1b271018660f9d8",
+      "--self-git",
+      "a6ae82308032d0a77fd37da14d41f116df9c45bc"
+    ],
+    "outerOriginalJobTimeoutSeconds": 60,
+    "producerSeconds": 45
+  }
+}

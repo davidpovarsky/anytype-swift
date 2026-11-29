@@ -1,0 +1,406 @@
+{
+  "schema": "pinkha-failed-native10-cache-lower-source-contract-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_IMPORTED_INSTALLED_OR_EXECUTED_PENDING_PEER",
+  "repository": "davidpovarsky/anytype-swift",
+  "source": {
+    "gitBlob": "a6ae82308032d0a77fd37da14d41f116df9c45bc",
+    "bytes": 51298,
+    "sha256": "1ae3860eba53718f68650a8dde897e58ea0c3954c2cdc5e4f1b271018660f9d8"
+  },
+  "preservedDraft": {
+    "gitBlob": "88558d18cf87558a812c15b66d96bd723ba724c7",
+    "bytes": 50483,
+    "sha256": "8e0ba93bd6966872fbf550975ad3e7f684a19263c27b65b453be034d91731648"
+  },
+  "selfReviewInverse": {
+    "gitBlob": "7cda2df227a3a97c94f5596a4b45f010acf580be",
+    "bytes": 4507,
+    "sha256": "152f9e242c3eea94748a8df6440e467f6f379b633097574b42348b75f2d97a8f"
+  },
+  "classAPI": {
+    "constructor": "FailedNative10Lower(receipt_pin, manifest_pin, library_source_pin, checkpoint)",
+    "receiptMeaning": "Exact full original successful admission-job notifications_get envelope, not a synthetic PASS receipt.",
+    "pinKeys": [
+      "path",
+      "bytes",
+      "sha256"
+    ],
+    "libraryPinKeys": [
+      "path",
+      "bytes",
+      "sha256",
+      "gitBlob"
+    ],
+    "checkpoint": "Mandatory zero-argument finite parent guard returning None or raising.",
+    "methods": [
+      "verify_before()",
+      "verify_after()",
+      "summary()"
+    ],
+    "inputPinsProperty": "input_pins: copied role-keyed dict with exactly10 current-use rows; each row has exactly path,bytes,sha256,metadata. Source Git identity remains separately in library_source_pin. No lazy additional path or discovery.",
+    "beforeAfter": "One before attempt and one after attempt. After follows the original before attempt; a failed before can never become a completed successful pair. Exceptions remain failures, and the class never retries."
+  },
+  "fixedInputs": {
+    "librarySource": {
+      "path": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/failed_native10_lower.py",
+      "gitBlob": "a6ae82308032d0a77fd37da14d41f116df9c45bc",
+      "bytes": 51298,
+      "sha256": "1ae3860eba53718f68650a8dde897e58ea0c3954c2cdc5e4f1b271018660f9d8"
+    },
+    "admission": {
+      "path": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/failed-native10-lower-admission.json",
+      "maximumBytes": 32768,
+      "actualPinAvailable": false
+    },
+    "manifest": {
+      "path": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/failed-native10-lower-manifest.json",
+      "maximumBytes": 4194304,
+      "actualPinAvailable": false
+    },
+    "candidate": {
+      "path": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/failed-native10-lower-candidate.json",
+      "maximumBytes": 32768,
+      "actualPinAvailable": false
+    },
+    "originalFailedJob": {
+      "path": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/native10-failed-original-job.json",
+      "gitBlob": "8aab1ef21d360d9264c0fa6aa3d4545ee7325fdc",
+      "bytes": 10934,
+      "sha256": "5f4b5afd3d85adf85098ceba06e8624a80613f4681a3ee6353255d4dd9c8ff48"
+    },
+    "request": {
+      "path": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/runtime-attempt10/cache-requests/00-unit-application.json",
+      "gitBlob": "e4e77bd283e6f0509cd96b0829471fdf76c415ce",
+      "bytes": 4441,
+      "sha256": "34a87c7dc429c0597bb04181cd25047ce47ea66d7b2d0397e89f0d4db24b52e5"
+    },
+    "ready": {
+      "path": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/runtime-attempt10/cache-receipts/00-unit-application.json",
+      "gitBlob": "5022f5b185892a266c6bb8c9fd634af9045dd000",
+      "bytes": 22895,
+      "sha256": "10a6c5e3b14b466a5b182292a85e5b9936c917cb5a143a0d7d1557e668c5a345"
+    },
+    "started": {
+      "path": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/runtime-attempt10/commands/unit-application/started.json",
+      "bytes": 606,
+      "sha256": "9242f60eb10d33e38465b3070ed4e2d9cbd9d5ff75beb85edc0df80985b7cbe8"
+    },
+    "result": {
+      "path": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/runtime-attempt10/commands/unit-application/result.json",
+      "gitBlob": "e672848d46d3b5740ed5ee097ef27f2db5925090",
+      "bytes": 1138,
+      "sha256": "9ca9b54b517c7f9a69ee68747ad8c9de83fa201eece4af93ba6ea24dbae3e7eb"
+    },
+    "terminalFailure": {
+      "path": "/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/runtime-attempt10/terminal-failure.json",
+      "bytes": 348,
+      "sha256": "d3206f596b0997c7e7bfab42aa6d02ed28ed744832f783ed4ed8c8a4466a22c0"
+    }
+  },
+  "currentInputCount": 10,
+  "directoryOwnership": {
+    "preparation": [
+      2064,
+      1101866,
+      16832,
+      0,
+      0
+    ],
+    "lowerRoot": [
+      2064,
+      185102,
+      16832,
+      0,
+      0
+    ],
+    "parentAncestors": "Anchored NOFOLLOW/NOATIME descriptors; only their actual first-five identities are retained. Legitimate inherited gid1002 ancestors and historical files are allowed. No all-ancestors-root-gid assumption.",
+    "cacheEntries": "All eleven new actual fields are fixed by the accepted manifest. No wildcard atime or mtime transition; every current entry, nlink, name and empty xattr list must match."
+  },
+  "cache": {
+    "root": "/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt10-20261127/cache-upper",
+    "entries": 4749,
+    "rootIncluded": true,
+    "regularFiles": 4492,
+    "directories": 257,
+    "logicalEntryBytes": 485741460,
+    "allocatedBytes": 501964800,
+    "chargedBytes": 501964800,
+    "logicalFileBytes": "Computed exactly from all4492 file rows. Directory st_size contributes only to logicalEntryBytes, never payload bytes hashed.",
+    "physicalAliasesRejected": true,
+    "symlinksAndSpecialsRejected": true,
+    "xattrPolicy": "Empty lists only in this finite first admission; overlay/security/ACL/user xattrs all refuse.",
+    "goCacheScope": "No same-root action/data pairing is imposed. Missing -d data may remain in the four unchanged earlier lowers. This is byte/metadata provenance and read-only input admission, not Go-key compatibility, cache-hit, build-fit or successful native/test proof.",
+    "readOnlyLowerPrecedence": "New stopped upper is the first read-only lower ahead of unchanged T2 plus three prior custody copies; five total layers. Native11 retains separate fresh mutable upper/work/temp/binaries and its unchanged800MiB budget."
+  },
+  "limits": {
+    "producerSeconds": 45,
+    "entrySeconds": 10,
+    "originalAdmissionJobTimeoutSeconds": 60,
+    "addressSpaceBytes": 268435456,
+    "entryCap": 8000,
+    "ownedDescriptorCap": 32,
+    "relativeDepthCap": 4,
+    "individualCacheFileCapBytes": 268435456,
+    "aggregatePayloadCapBytes": 485741460,
+    "manifestCapBytes": 4194304,
+    "candidateAndAdmissionCapBytes": 32768,
+    "perControlReadSeconds": 5,
+    "totalControlReadCapBytes": 67108864,
+    "metadataPassSeconds": 45,
+    "newControlOutputBudgetBytes": 8388608,
+    "rootFloorBytes": 2147483648,
+    "developmentFloorBytes": 536870912,
+    "capChangesToNative11": false
+  },
+  "producer": {
+    "cli": [
+      "--admit",
+      "--self-bytes",
+      "<independent exact source size>",
+      "--self-sha256",
+      "<independent exact source SHA>",
+      "--self-git",
+      "<independent exact source Git SHA>"
+    ],
+    "entryRequired": "Same-PID isolated -I -B NOATIME source entry, to be frozen separately against this whole source pin. No child/second controller.",
+    "newWrites": [
+      "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/failed-native10-lower-manifest.json",
+      "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/failed-native10-lower-candidate.json"
+    ],
+    "bothExclusive0600": true,
+    "admissionEnvelopeWrittenByProducer": false,
+    "sourceOrCacheWrites": 0,
+    "partialArtifactsRetainedUnqualified": true,
+    "initialThreeOutputNamesMustBeAbsent": true,
+    "byteWalks": 1,
+    "finalMetadataNameXattrPasses": 1,
+    "regularFilesHashed": 4492,
+    "old347876210ByteOriginReplayed": false,
+    "writeQualification": "Fresh encoded allocation/floor reservation immediately before each exclusive creation, complete readback, final whole cache metadata/names/xattrs and original/source-control rechecks, then post-write floors/allocation/deadline checks. Candidate remains provisional; only sole final stdout and original successful job can qualify it."
+  },
+  "manifest": {
+    "schema": "pinkha-failed-native10-cache-lower-manifest-v1",
+    "keys": [
+      "schema",
+      "root",
+      "rootOwner",
+      "producerSource",
+      "provenanceInputs",
+      "totals",
+      "entries",
+      "policy"
+    ],
+    "provenanceRoles": [
+      "librarySource",
+      "originalFailedJob",
+      "request",
+      "ready",
+      "started",
+      "result",
+      "terminalFailure"
+    ],
+    "entryCommonKeys": [
+      "relativePath",
+      "kind",
+      "metadata",
+      "xattrs"
+    ],
+    "directoryExtraKey": "names",
+    "fileExtraKey": "sha256",
+    "entriesSortedByRelativePath": true,
+    "completeImmediateCensus": true,
+    "metadataFields": [
+      "device",
+      "inode",
+      "mode",
+      "uid",
+      "gid",
+      "nlink",
+      "size",
+      "blocks",
+      "atimeNS",
+      "mtimeNS",
+      "ctimeNS"
+    ]
+  },
+  "totalsKeys": [
+    "entries",
+    "files",
+    "directories",
+    "logicalEntryBytes",
+    "logicalFileBytes",
+    "allocatedBytes",
+    "chargedBytes"
+  ],
+  "candidate": {
+    "schema": "pinkha-failed-native10-cache-lower-candidate-v1",
+    "status": "PROVISIONAL_FAILED_NATIVE10_LOWER_REQUIRES_ORIGINAL_SUCCESSFUL_JOB",
+    "keys": [
+      "schema",
+      "status",
+      "computedOutcome",
+      "producerSource",
+      "manifest",
+      "provenanceSHA256",
+      "root",
+      "rootOwner",
+      "totals",
+      "hashedFiles",
+      "hashedBytes",
+      "requiresFinalMetadataResourceAndOriginalJobChecks",
+      "terminalReceiptQualified",
+      "policy"
+    ],
+    "terminalReceiptQualified": false,
+    "sourceOfProvenanceDigest": "SHA256 over canonical compact sorted-key ASCII JSON plus LF for the exact7 provenance rows."
+  },
+  "qualifiedStdout": {
+    "schema": "pinkha-failed-native10-cache-lower-byte-admission-v1",
+    "status": "PASS_FAILED_NATIVE10_CACHE_BYTES_AS_READONLY_LOWER_NOT_NATIVE_ACCEPTANCE",
+    "keys": [
+      "schema",
+      "status",
+      "producerSource",
+      "manifest",
+      "candidate",
+      "outputMetadata",
+      "root",
+      "rootOwner",
+      "totals",
+      "allCacheMetadataNamesXattrsExact",
+      "allProvenanceBytesAndMetadataExact",
+      "allOutputBytesAndMetadataExact",
+      "postWriteResources",
+      "elapsedSeconds",
+      "limits",
+      "policy"
+    ],
+    "outputMetadataKeys": [
+      "manifest",
+      "candidate"
+    ],
+    "postWriteResourcesKeys": [
+      "rootFreeBytes",
+      "developmentFreeBytes",
+      "newOutputAllocatedBytes",
+      "rootFloorBytes",
+      "developmentFloorBytes",
+      "newOutputBudgetBytes"
+    ],
+    "onlyOneFinalLine": true
+  },
+  "admissionOriginalJob": {
+    "artifact": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/failed-native10-lower-admission.json",
+    "outerSchema": "Verbatim original notifications_get {ok,job} envelope.",
+    "status": "succeeded",
+    "exitCode": 0,
+    "error": null,
+    "outputTruncated": false,
+    "timeoutSeconds": 60,
+    "host": "host_299cf75f6b338ecd",
+    "source": "script_run@host_299cf75f6b338ecd",
+    "stdout": "Exactly one qualified record joining whole library/manifest/candidate pins and all post-write gates. Root retains the exact raw envelope after actual success; source preparation creates none.",
+    "independentWholeReceiptPinRequired": true,
+    "sourceAndArtifactPinsNeverDiscovered": true,
+    "primaryOrCandidateAloneAccepted": false
+  },
+  "beforeAfterReturn": {
+    "keys": [
+      "phase",
+      "entries",
+      "files",
+      "directories",
+      "controls",
+      "manifestSHA256",
+      "cachePayloadBytesRead",
+      "allMetadataNamesXattrsExact",
+      "allInputBytesAndMetadataExact",
+      "elapsedSeconds"
+    ],
+    "phaseValues": [
+      "before",
+      "after"
+    ],
+    "entries": 4749,
+    "files": 4492,
+    "directories": 257,
+    "controls": 10,
+    "cachePayloadBytesRead": 0,
+    "allMetadataNamesXattrsExact": true,
+    "allInputBytesAndMetadataExact": true,
+    "maximumSeconds": 45
+  },
+  "summary": {
+    "schema": "pinkha-failed-native10-cache-lower-reuse-v1",
+    "keys": [
+      "schema",
+      "status",
+      "completedPair",
+      "failures",
+      "receipt",
+      "manifest",
+      "librarySource",
+      "candidate",
+      "root",
+      "rootOwner",
+      "totals",
+      "originalNative10Failure",
+      "admissionOriginalJobID",
+      "before",
+      "after",
+      "inputPinCount",
+      "cachePayloadBytesRead",
+      "wholeByteAdmissionReplayed",
+      "nativeAcceptance",
+      "cacheHitOrBuildFitClaim"
+    ],
+    "statusValues": [
+      "PENDING",
+      "BEFORE_VERIFIED",
+      "VERIFIED_COMPLETE_PAIR",
+      "FAILED"
+    ],
+    "successStatus": "VERIFIED_COMPLETE_PAIR",
+    "completedPairForSuccess": true,
+    "failuresForSuccess": [],
+    "inputPinCount": 10,
+    "cachePayloadBytesRead": 0,
+    "wholeByteAdmissionReplayed": false,
+    "nativeAcceptance": false,
+    "cacheHitOrBuildFitClaim": false
+  },
+  "originalFailure": {
+    "job": "job_ca11912e067d",
+    "status": "FAIL",
+    "sourceController": "1db9ee187432d8be3a52b0abe3736dd864af44c1",
+    "groupPID": 2328932,
+    "forcedCleanup": true,
+    "signals": [
+      15
+    ],
+    "exitCode": -15,
+    "recordedPositiveGroupAbsence": true,
+    "currentProcessProbe": false,
+    "emptyLogHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "newNativeOrTestCredit": 0,
+    "fullRawWitnessesRetained": true,
+    "nanosecondValues": "Parsed only as exact Python integers from original whole pinned bytes; never V8-reserialized."
+  },
+  "consumerCountJoin": {
+    "existingNativeReadonlyControls": 94,
+    "additionalDisjointCurrentControls": 10,
+    "newNativeReadonlyControls": 104,
+    "sharedSwiftControls": 4,
+    "newCombinedReadonlyControls": 108,
+    "noHiddenAdditionalCurrentInput": true
+  },
+  "validation": {
+    "sourceWrittenInV8": true,
+    "sourceWholeGitReadbackRequired": true,
+    "pythonParsed": false,
+    "pythonImported": false,
+    "executed": false,
+    "actualSuccessInputsAvailable": false,
+    "hostActionsByC": 0
+  }
+}
