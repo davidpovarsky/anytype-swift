@@ -1,0 +1,407 @@
+{
+  "schema": "pinkha-gnu7-resolver-custody-whole-inverse-v1",
+  "status": "SOURCE_ONLY_NO_EXECUTION",
+  "before": {
+    "gitBlob": "3c7d8a59c46cdfc2d57e007cdb246438d8805a2f",
+    "bytes": 117327,
+    "sha256": "3b9fc41cbc546ae7404b7eac0f6be70d8d7c807fb6f1caf74d6d698d81ad1712"
+  },
+  "after": {
+    "gitBlob": "8a94cb603657bbdbedec23333a9dec510815f7b0",
+    "bytes": 120332,
+    "sha256": "e632975889a648c48e68be03d71dcb5b84768f76753b511a5b3b8265d54b1e34"
+  },
+  "finding": {
+    "gitBlob": "6b79f8102717c8203488b84d763000dde9246a49",
+    "bytes": 4447,
+    "sha256": "342baaf806164b2cd971b1ec8f8dbd147f2cc777e2f903507abf7f33e473dc66"
+  },
+  "literalAlgorithm": "Apply each whole before literal exactly once in listed order; reverse complete after literals in reverse order. Offsets are UTF-16 indices; all source in these literals is ASCII.",
+  "rules": [
+    {
+      "label": "signal-module-for-two-resolver-custody-helpers",
+      "before": "import re\nimport stat\n",
+      "after": "import re\nimport signal\nimport stat\n",
+      "beforeOffsets": [
+        376
+      ],
+      "count": 1,
+      "beforeSHA256": "3b9fc41cbc546ae7404b7eac0f6be70d8d7c807fb6f1caf74d6d698d81ad1712",
+      "afterOffsets": [
+        376
+      ],
+      "afterSHA256": "9a9276f9cece8ebafc1573404b891ba5986b989adc1eb2428f8cc88420be24ef"
+    },
+    {
+      "label": "hold-resolved-result-through-all-ancestor-cleanup",
+      "before": "    def resolve_open(self, requested, leaf_flags, directory=False):\n        \"\"\"Explicit lexical symlinks only; never realpath or a following open.\"\"\"\n        self.tick()\n        requested = normalized(requested)\n        require(path_allowed(requested), \"only a fixed or explicitly reported public path\")\n        work, hops = requested, 0\n        while True:\n            self.tick()\n            handles = []\n            result = None\n            restart = False\n            try:\n                root = os.open(\"/\", DIR_FLAGS)\n                handles.append(root)\n                self.note_directory(\"/\", os.fstat(root))\n                current, prefix = root, \"\"\n                parts = work.split(\"/\")[1:]\n                for i, name in enumerate(parts):\n                    self.tick()\n                    require(name and name not in (\".\", \"..\"), \"normalized ordinary path component\")\n                    absolute = prefix + \"/\" + name\n                    before = os.stat(name, dir_fd=current, follow_symlinks=False)\n                    if stat.S_ISLNK(before.st_mode):\n                        require(hops < LIMITS[\"symlinkHops\"], \"bounded explicit symlink hops\")\n                        target = os.readlink(name, dir_fd=current)\n                        after = os.stat(name, dir_fd=current, follow_symlinks=False)\n                        self.note_link(absolute, before, target, after)\n                        remaining = parts[i + 1:]\n                        resolved = target if target.startswith(\"/\") else posixpath.join(prefix or \"/\", target)\n                        work = normalized(posixpath.join(resolved, *remaining))\n                        require(path_allowed(work), \"resolved target remains in declared public namespaces\")\n                        hops += 1\n                        restart = True\n                        break\n                    last = i == len(parts) - 1\n                    if not last or directory:\n                        require(stat.S_ISDIR(before.st_mode), \"physical directory component\")\n                        fd = os.open(name, DIR_FLAGS, dir_fd=current)\n                        handles.append(fd)\n                        require(full11(os.fstat(fd)) == full11(before),\n                                \"namespace discovery/open full11\")\n                        self.note_directory(absolute, before)\n                        if last:\n                            result = fd\n                            handles.remove(fd)\n                            break\n                        current, prefix = fd, absolute\n                    else:\n                        require(stat.S_ISREG(before.st_mode), \"ordinary input file, no special/symlink leaf\")\n                        fd = os.open(name, leaf_flags | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=current)\n                        result = fd\n                        require(full11(os.fstat(fd)) == full11(before),\n                                \"input discovery/open full11\")\n                        require(full11(os.stat(name, dir_fd=current, follow_symlinks=False)) == full11(before),\n                                \"input named leaf still joined\")\n                if not restart:\n                    require(result is not None, \"complete physical leaf\")\n                    require(requested in self.aliases or len(self.aliases) < LIMITS[\"logicalPaths\"],\n                            \"bounded explicit logical-path ledger\")\n                    if not directory:\n                        self.note_unadmitted_leaf(work, os.fstat(result))\n                    self.aliases[requested] = work\n                    returned, result = result, None\n                    return returned, work\n            finally:\n                if result is not None:\n                    os.close(result)\n                for fd in reversed(handles):\n                    os.close(fd)\n",
+      "after": "    def _resolver_acquire(self, handles, path, flags, dir_fd=None):\n        \"\"\"Register the empty ownership record before the only open syscall.\"\"\"\n        require(len(handles) < LIMITS[\"components\"] + 1,\n                \"bounded resolver root and component descriptors\")\n        entry = [None, False, False]  # descriptor, uncertain close, transferred\n        handles.append(entry)\n        previous = signal.pthread_sigmask(\n            signal.SIG_BLOCK, (signal.SIGALRM, signal.SIGTERM, signal.SIGINT))\n        try:\n            entry[0] = os.open(path, flags, dir_fd=dir_fd)\n            return entry[0]\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n\n    def _resolver_cleanup(self, handles, keep=None):\n        \"\"\"Close independent certain handles once; never retry an uncertain FD.\"\"\"\n        first_error = None\n        for entry in reversed(handles):\n            fd = entry[0]\n            if fd is None or (keep is not None and fd == keep):\n                continue\n            if entry[1]:\n                if first_error is None:\n                    first_error = RuntimeError(\"uncertain resolver descriptor is not retried\")\n                continue\n            try:\n                previous = signal.pthread_sigmask(\n                    signal.SIG_BLOCK, (signal.SIGALRM, signal.SIGTERM, signal.SIGINT))\n                try:\n                    entry[1] = True\n                    os.close(fd)\n                    entry[0] = None\n                    entry[2] = False\n                finally:\n                    signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n            except BaseException as error:\n                self._resolver_failed = True\n                if first_error is None:\n                    first_error = error\n        if first_error is not None:\n            self._resolver_failed = True\n            failure = RuntimeError(\"GNU finite inputs: failed resolver cleanup; \"\n                                   \"descriptor/uncertain/transferred records \" + repr(handles))\n            failure.gnu_resolver_custody = handles\n            raise failure from first_error\n\n    def resolve_open(self, requested, leaf_flags, directory=False):\n        \"\"\"Explicit lexical symlinks only; never realpath or a following open.\"\"\"\n        self.tick()\n        require(not getattr(self, \"_resolver_failed\", False),\n                \"no new resolver scope after failed descriptor cleanup\")\n        requested = normalized(requested)\n        require(path_allowed(requested), \"only a fixed or explicitly reported public path\")\n        work, hops = requested, 0\n        while True:\n            self.tick()\n            handles = []\n            self._resolver_handles = handles\n            result = None\n            restart = False\n            try:\n                root = self._resolver_acquire(handles, \"/\", DIR_FLAGS)\n                self.note_directory(\"/\", os.fstat(root))\n                current, prefix = root, \"\"\n                parts = work.split(\"/\")[1:]\n                for i, name in enumerate(parts):\n                    self.tick()\n                    require(name and name not in (\".\", \"..\"), \"normalized ordinary path component\")\n                    absolute = prefix + \"/\" + name\n                    before = os.stat(name, dir_fd=current, follow_symlinks=False)\n                    if stat.S_ISLNK(before.st_mode):\n                        require(hops < LIMITS[\"symlinkHops\"], \"bounded explicit symlink hops\")\n                        target = os.readlink(name, dir_fd=current)\n                        after = os.stat(name, dir_fd=current, follow_symlinks=False)\n                        self.note_link(absolute, before, target, after)\n                        remaining = parts[i + 1:]\n                        resolved = target if target.startswith(\"/\") else posixpath.join(prefix or \"/\", target)\n                        work = normalized(posixpath.join(resolved, *remaining))\n                        require(path_allowed(work), \"resolved target remains in declared public namespaces\")\n                        hops += 1\n                        restart = True\n                        break\n                    last = i == len(parts) - 1\n                    if not last or directory:\n                        require(stat.S_ISDIR(before.st_mode), \"physical directory component\")\n                        fd = self._resolver_acquire(handles, name, DIR_FLAGS, dir_fd=current)\n                        require(full11(os.fstat(fd)) == full11(before),\n                                \"namespace discovery/open full11\")\n                        self.note_directory(absolute, before)\n                        if last:\n                            result = fd\n                            break\n                        current, prefix = fd, absolute\n                    else:\n                        require(stat.S_ISREG(before.st_mode), \"ordinary input file, no special/symlink leaf\")\n                        fd = self._resolver_acquire(\n                            handles, name, leaf_flags | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=current)\n                        result = fd\n                        require(full11(os.fstat(fd)) == full11(before),\n                                \"input discovery/open full11\")\n                        require(full11(os.stat(name, dir_fd=current, follow_symlinks=False)) == full11(before),\n                                \"input named leaf still joined\")\n                if restart:\n                    self._resolver_cleanup(handles)\n                    continue\n                require(result is not None, \"complete physical leaf\")\n                require(requested in self.aliases or len(self.aliases) < LIMITS[\"logicalPaths\"],\n                        \"bounded explicit logical-path ledger\")\n                if not directory:\n                    self.note_unadmitted_leaf(work, os.fstat(result))\n                self.aliases[requested] = work\n                answer = (result, work)\n                self._resolver_cleanup(handles, keep=result)\n                for entry in handles:\n                    if entry[0] == result:\n                        entry[2] = True\n                        return answer\n                raise RuntimeError(\"GNU finite inputs: resolver result has no ownership record\")\n            except BaseException:\n                # A failed return/ancestor close still owns the result here.\n                self._resolver_cleanup(handles)\n                raise\n\n",
+      "beforeOffsets": [
+        88517
+      ],
+      "count": 1,
+      "beforeSHA256": "9a9276f9cece8ebafc1573404b891ba5986b989adc1eb2428f8cc88420be24ef",
+      "afterOffsets": [
+        88517
+      ],
+      "afterSHA256": "59f8ed6ecc4ef7b912e27b052ca51c5cd076a87c09f7ce1000ed7aea7dea6481"
+    },
+    {
+      "label": "hold-recorded-directory-through-all-ancestor-cleanup",
+      "before": "    def _recorded_directory(self, path):\n        require(path in self.namespaces, \"only a recorded physical directory\")\n        handles = []\n        try:\n            fd = os.open(\"/\", DIR_FLAGS)\n            handles.append(fd)\n            require(full11(os.fstat(fd)) == self.namespaces[\"/\"], \"recorded root full11 exact\")\n            current = \"\"\n            for name in path.split(\"/\")[1:]:\n                if not name:\n                    continue\n                self.tick()\n                current += \"/\" + name\n                require(current in self.namespaces, \"recorded physical ancestor chain\")\n                before = os.stat(name, dir_fd=fd, follow_symlinks=False)\n                require(stat.S_ISDIR(before.st_mode) and full11(before) == self.namespaces[current],\n                        \"recorded directory name/full11\")\n                child = os.open(name, DIR_FLAGS, dir_fd=fd)\n                handles.append(child)\n                require(full11(os.fstat(child)) == self.namespaces[current],\n                        \"recorded directory descriptor/full11\")\n                fd = child\n            handles.remove(fd)\n            return fd\n        finally:\n            for fd in reversed(handles):\n                os.close(fd)\n",
+      "after": "    def _recorded_directory(self, path):\n        require(not getattr(self, \"_resolver_failed\", False),\n                \"no new resolver scope after failed descriptor cleanup\")\n        require(path in self.namespaces, \"only a recorded physical directory\")\n        handles = []\n        self._resolver_handles = handles\n        try:\n            fd = self._resolver_acquire(handles, \"/\", DIR_FLAGS)\n            require(full11(os.fstat(fd)) == self.namespaces[\"/\"], \"recorded root full11 exact\")\n            current = \"\"\n            for name in path.split(\"/\")[1:]:\n                if not name:\n                    continue\n                self.tick()\n                current += \"/\" + name\n                require(current in self.namespaces, \"recorded physical ancestor chain\")\n                before = os.stat(name, dir_fd=fd, follow_symlinks=False)\n                require(stat.S_ISDIR(before.st_mode) and full11(before) == self.namespaces[current],\n                        \"recorded directory name/full11\")\n                child = self._resolver_acquire(handles, name, DIR_FLAGS, dir_fd=fd)\n                require(full11(os.fstat(child)) == self.namespaces[current],\n                        \"recorded directory descriptor/full11\")\n                fd = child\n            self._resolver_cleanup(handles, keep=fd)\n            for entry in handles:\n                if entry[0] == fd:\n                    entry[2] = True\n                    return fd\n            raise RuntimeError(\"GNU finite inputs: recorded result has no ownership record\")\n        except BaseException:\n            self._resolver_cleanup(handles)\n            raise\n\n",
+      "beforeOffsets": [
+        106589
+      ],
+      "count": 1,
+      "beforeSHA256": "59f8ed6ecc4ef7b912e27b052ca51c5cd076a87c09f7ce1000ed7aea7dea6481",
+      "afterOffsets": [
+        106589
+      ],
+      "afterSHA256": "e632975889a648c48e68be03d71dcb5b84768f76753b511a5b3b8265d54b1e34"
+    }
+  ],
+  "occurrences": 3,
+  "wholeForward": true,
+  "wholeReverse": true,
+  "changedDefinitions": [
+    {
+      "key": "Inputs._resolver_acquire",
+      "firstLine": 1216,
+      "lastLine": 1228,
+      "bytes": 687,
+      "sha256": "95ad79fb7f65f93297ee2f2abd720d86c04e75e665e3eea017c87808fe2f60fe"
+    },
+    {
+      "key": "Inputs._resolver_cleanup",
+      "firstLine": 1230,
+      "lastLine": 1260,
+      "bytes": 1436,
+      "sha256": "ef8199fd09a315391a7c0d748993f75aa75f9a6af882beddb601c5cee316ebeb"
+    },
+    {
+      "key": "Inputs.resolve_open",
+      "firstLine": 1262,
+      "lastLine": 1337,
+      "bytes": 4324,
+      "sha256": "c8a87c2ef0095fed2e987f80809fad135b77f79a96e1d8b18899cf678ab79db4"
+    },
+    {
+      "key": "Inputs._recorded_directory",
+      "firstLine": 1537,
+      "lastLine": 1568,
+      "bytes": 1630,
+      "sha256": "e368d248d20c9333461127732e1bd9ef50ce0a60bc77262f728dba217b992ae5"
+    }
+  ],
+  "unchangedDefinitions": [
+    {
+      "key": "require",
+      "firstLine": 47,
+      "lastLine": 49,
+      "bytes": 107,
+      "sha256": "29bff3b66091a12cfe6af2d66eded044e4a6a8e3f397370ef2bab21357dacce1"
+    },
+    {
+      "key": "canonical",
+      "firstLine": 51,
+      "lastLine": 53,
+      "bytes": 164,
+      "sha256": "ec53536b8145270dcd3250022d38d061c249d1da0ea48d909ee0783cfc00a420"
+    },
+    {
+      "key": "full11",
+      "firstLine": 55,
+      "lastLine": 58,
+      "bytes": 238,
+      "sha256": "10f07025b5ecb3966be9da00f60e0207ae7e641a0c9a76c773c09fade14c97df"
+    },
+    {
+      "key": "metadata_shape",
+      "firstLine": 60,
+      "lastLine": 65,
+      "bytes": 363,
+      "sha256": "3c536e477899e499bc319cb5ca94f453de5493fb94259861ca25acf7b4e2ed11"
+    },
+    {
+      "key": "sha_shape",
+      "firstLine": 67,
+      "lastLine": 69,
+      "bytes": 130,
+      "sha256": "2d88e1f158416578512a7246aba405c8a5d9413536ff06547c74404c45ee65fe"
+    },
+    {
+      "key": "normalized",
+      "firstLine": 71,
+      "lastLine": 79,
+      "bytes": 562,
+      "sha256": "62470448096628c3a745b3f615d0f01d9493659538c9733da39c67235401caaf"
+    },
+    {
+      "key": "beneath",
+      "firstLine": 81,
+      "lastLine": 82,
+      "bytes": 80,
+      "sha256": "862b8caf7cb6f865415d3bd196068dd9118d9358db93842f1a24564106509e61"
+    },
+    {
+      "key": "system_path",
+      "firstLine": 84,
+      "lastLine": 87,
+      "bytes": 239,
+      "sha256": "4546a73803bd6f6a8e97e1a731e4faa073d4ca706930db4a9f74792a6d46fba7"
+    },
+    {
+      "key": "source_path",
+      "firstLine": 89,
+      "lastLine": 90,
+      "bytes": 85,
+      "sha256": "f7d88743cc295a99a9aa0a397d55334e4f7a5853550ecb6440e26f1047e8e4dd"
+    },
+    {
+      "key": "path_allowed",
+      "firstLine": 92,
+      "lastLine": 93,
+      "bytes": 74,
+      "sha256": "ff975808ef4c1e5ef9cb94469d48c6a022172907c50b124efe37c8277e422780"
+    },
+    {
+      "key": "require_pin",
+      "firstLine": 95,
+      "lastLine": 102,
+      "bytes": 464,
+      "sha256": "b304f421802d9a1192cbd2ddaf14f4abe2b562e29c8f8f17b5f994b33acd299c"
+    },
+    {
+      "key": "exact_raw_pin",
+      "firstLine": 113,
+      "lastLine": 117,
+      "bytes": 337,
+      "sha256": "6f1957c8f909e027332b40b827fd922e51e36f842e77685db794c9f40ddbf715"
+    },
+    {
+      "key": "qualify_retained_prefix",
+      "firstLine": 120,
+      "lastLine": 318,
+      "bytes": 13762,
+      "sha256": "5e46a2da3203fcab45634e57dc645adcacd1c2ed1a6d2de99fa9277e63ad008e"
+    },
+    {
+      "key": "qualify_current_transition",
+      "firstLine": 327,
+      "lastLine": 620,
+      "bytes": 20901,
+      "sha256": "03eab36528cd462614b41cacf5e0078a9cf31d0ab8d490f8de2ba988ff8f82bc"
+    },
+    {
+      "key": "refresh_original_result",
+      "firstLine": 632,
+      "lastLine": 676,
+      "bytes": 2813,
+      "sha256": "26ba512ca4dd001a506568e1fe98c590afe8b56dc4d7eae3303b6141a4e95348"
+    },
+    {
+      "key": "refresh_observation_limits",
+      "firstLine": 679,
+      "lastLine": 719,
+      "bytes": 2566,
+      "sha256": "5183fe6d34897a3110a4028bcc850cb4bc89c42ae84005fc6392f0edb73db909"
+    },
+    {
+      "key": "qualify_current_refresh",
+      "firstLine": 722,
+      "lastLine": 944,
+      "bytes": 15409,
+      "sha256": "24cc6405cb901b9d7ba135282acc0d2d907e92a25633f11ac4913f8d3c88e1db"
+    },
+    {
+      "key": "current_retained_claim",
+      "firstLine": 946,
+      "lastLine": 963,
+      "bytes": 974,
+      "sha256": "e838f80d8830539e2d7e65bfffdecc9f972d19f8a5ff01cb8cdb1bfc5ecf9998"
+    },
+    {
+      "key": "Inputs.project",
+      "firstLine": 950,
+      "lastLine": 962,
+      "bytes": 652,
+      "sha256": "c7e8c7c28111df3b6d7657cb79a40794aba74d7135d959822361fcd64c56ab5a"
+    },
+    {
+      "key": "pread_exact",
+      "firstLine": 966,
+      "lastLine": 978,
+      "bytes": 606,
+      "sha256": "be20a82fafe800559dc2fd207972abe3e9423adc564e8c45f0c31f93298d43e3"
+    },
+    {
+      "key": "elf_metadata",
+      "firstLine": 980,
+      "lastLine": 1058,
+      "bytes": 4792,
+      "sha256": "f080991afdd994810aafbbf5335dbec980dd6e7dfcbfc99bb8f4669fb84fad35"
+    },
+    {
+      "key": "Inputs.__init__",
+      "firstLine": 1062,
+      "lastLine": 1090,
+      "bytes": 1432,
+      "sha256": "116864a8e8e3fe84fe4cc1dd1b0be909b4accd2f588e8084a71ddc5665a21662"
+    },
+    {
+      "key": "Inputs.restore_retained_prefix",
+      "firstLine": 1092,
+      "lastLine": 1165,
+      "bytes": 5106,
+      "sha256": "28774038b32b2bc84edbb354cd211e5782778abc8a7eedab441f59f8ccba272e"
+    },
+    {
+      "key": "Inputs.tick",
+      "firstLine": 1167,
+      "lastLine": 1168,
+      "bytes": 90,
+      "sha256": "5274fed9c6238aeb6d226dfd6d4404f70787aa5251f34e95253b2a67191ef337"
+    },
+    {
+      "key": "Inputs.reserve_read",
+      "firstLine": 1170,
+      "lastLine": 1174,
+      "bytes": 325,
+      "sha256": "05ca8a6a94def083872efcf28790ed109d30344e5194fc1d4e2c1898fa6ec826"
+    },
+    {
+      "key": "Inputs.charge",
+      "firstLine": 1176,
+      "lastLine": 1179,
+      "bytes": 247,
+      "sha256": "9437649d30035c3c16bed7648179482e16edeba1989265bd488fb05eef0c7e87"
+    },
+    {
+      "key": "Inputs.note_directory",
+      "firstLine": 1181,
+      "lastLine": 1190,
+      "bytes": 443,
+      "sha256": "3a8a53291342f349602bc2e6bbcd3492b82e1b1b82c963ae7fe69344853cfb73"
+    },
+    {
+      "key": "Inputs.note_link",
+      "firstLine": 1192,
+      "lastLine": 1199,
+      "bytes": 571,
+      "sha256": "f53292e2b1b4eb23025c13eb954276042127642631109bd3c2caefbd70745639"
+    },
+    {
+      "key": "Inputs.note_unadmitted_leaf",
+      "firstLine": 1201,
+      "lastLine": 1213,
+      "bytes": 781,
+      "sha256": "15c53732f4b88c7112994571bd4c37f94b57fa5d55d302d8db751f12382b37c7"
+    },
+    {
+      "key": "Inputs._category",
+      "firstLine": 1285,
+      "lastLine": 1296,
+      "bytes": 643,
+      "sha256": "5f7a0f0195ff8ba3c0375b07cf3d2f94033f32579754acf9126bfa7f7b219ebb"
+    },
+    {
+      "key": "Inputs._reserve_role",
+      "firstLine": 1298,
+      "lastLine": 1316,
+      "bytes": 1405,
+      "sha256": "0d80bb0a46ca208183eaed1744d86e5d8ab37ae7f4a1af22a97047e53de091e9"
+    },
+    {
+      "key": "Inputs._register_role",
+      "firstLine": 1318,
+      "lastLine": 1326,
+      "bytes": 506,
+      "sha256": "37997e0a724eed67d15336b0bf315f052e3023e33d3e849a727aa759b61b3b75"
+    },
+    {
+      "key": "Inputs.admit",
+      "firstLine": 1328,
+      "lastLine": 1459,
+      "bytes": 7923,
+      "sha256": "fb8f2d6bb2bade3445c0996b5cc92d7dc0f336d11c17d0ffb40fdb41de38427d"
+    },
+    {
+      "key": "Inputs.open_executable",
+      "firstLine": 1461,
+      "lastLine": 1480,
+      "bytes": 1139,
+      "sha256": "3ec3a45e7d6a80ae21afd438d0bd1964840367d819f21bfc244271fd1d036a47"
+    },
+    {
+      "key": "Inputs.audit_preload_control",
+      "firstLine": 1510,
+      "lastLine": 1541,
+      "bytes": 1644,
+      "sha256": "606d4356bc3039dd8967c1a069e5581f85d6826b874791ee576ff2f5ee68c6e2"
+    },
+    {
+      "key": "Inputs.audit",
+      "firstLine": 1543,
+      "lastLine": 1608,
+      "bytes": 3787,
+      "sha256": "cd393554180ffb448f5101cd590871c5595575346d2c2af7457452d56aaac7d2"
+    },
+    {
+      "key": "Inputs.summary",
+      "firstLine": 1610,
+      "lastLine": 1640,
+      "bytes": 2330,
+      "sha256": "15ea1eeddf82e998cee8fdfca04e4d2e6e981dd6520023c9f750fa8013efc191"
+    },
+    {
+      "key": "parse_dependency_output",
+      "firstLine": 1642,
+      "lastLine": 1689,
+      "bytes": 2399,
+      "sha256": "c529df66c8542fe45dd9338b61565cbd2692343521b1be46fc2b4508074e0bbe"
+    },
+    {
+      "key": "parse_loader_output",
+      "firstLine": 1691,
+      "lastLine": 1724,
+      "bytes": 1947,
+      "sha256": "79210da66d4a4a22a7d307eee3224286413d18a57f67f50a757a8ec840288cb6"
+    }
+  ],
+  "unchangedDefinitionCount": 39,
+  "pureQualifiersWholeExact": [
+    {
+      "key": "qualify_retained_prefix",
+      "firstLine": 120,
+      "lastLine": 318,
+      "bytes": 13762,
+      "sha256": "5e46a2da3203fcab45634e57dc645adcacd1c2ed1a6d2de99fa9277e63ad008e"
+    },
+    {
+      "key": "qualify_current_transition",
+      "firstLine": 327,
+      "lastLine": 620,
+      "bytes": 20901,
+      "sha256": "03eab36528cd462614b41cacf5e0078a9cf31d0ab8d490f8de2ba988ff8f82bc"
+    },
+    {
+      "key": "qualify_current_refresh",
+      "firstLine": 722,
+      "lastLine": 944,
+      "bytes": 15409,
+      "sha256": "24cc6405cb901b9d7ba135282acc0d2d907e92a25633f11ac4913f8d3c88e1db"
+    }
+  ],
+  "consumerUnchanged": {
+    "gitBlob": "1e78b09c26b603e9977af186c4a88f09c05e4546",
+    "bytes": 62783,
+    "sha256": "4099c043c93961c3d58f847a6c1a3f5034e015dbbf939384951c2def028c1674"
+  },
+  "unchangedTopLevelPolicyAndData": "The complete inverse proves every byte outside the one signal import and two method replacement regions unchanged.",
+  "remaining": {
+    "focusedRealMethodFaults": "PENDING",
+    "RootSourcePeer": "PENDING",
+    "hostExecution": false
+  }
+}

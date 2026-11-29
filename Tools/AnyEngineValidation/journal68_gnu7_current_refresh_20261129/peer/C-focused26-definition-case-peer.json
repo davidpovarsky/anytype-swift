@@ -1,0 +1,649 @@
+{
+  "schema": "pinkha-gnu7-focused-resolver-fault-C-source-peer-v1",
+  "status": "SOURCE_CLEAR_SCOPED_RECEIVED_DEFINITION_ASSEMBLY_CONTEXT_AND_26_CASES",
+  "reviewer": "C /root/migration",
+  "assignment": "Independent worker assembly, exact actual source extraction, inert fixture context and finite case reachability. Root separately owns worker lifecycle/resource/stdout review and the sole future actual run.",
+  "subjects": {
+    "worker": {
+      "gitBlob": "2ed78d82253fcb2781f4b4baea43e93423c8d854",
+      "bytes": 300466,
+      "sha256": "3385805b6d87e0aa81547c02d021a9e2f3d1ec473a261b05683cf6275e8ae1f1"
+    },
+    "template": {
+      "gitBlob": "26da41eed6d9df27f6dfa6e2e0040da847f49580",
+      "bytes": 42490,
+      "sha256": "ae97a45b5c63792c5362bda6c4b817fa35d6914e89bf5a2500e43c270deaf167"
+    },
+    "config": {
+      "gitBlob": "f4453ac000250a98f02340cb73db72d66321f236",
+      "bytes": 7454,
+      "sha256": "5e0d1b61e29c5ffd6edf02a563a80147ecb667812b3899878bb43a5991b616e5"
+    },
+    "bundle": {
+      "gitBlob": "a8c9a3b6da098246e14ee4b9bc880044dfa5ba25",
+      "bytes": 250428,
+      "sha256": "2b6f5498b3b9d3f166e90e28b14bcf21115534e64d1f3752d52a01175fafeaec"
+    },
+    "assembly": {
+      "gitBlob": "5d9ed505720b9ddd46f6907c809647fb4b94e294",
+      "bytes": 19408,
+      "sha256": "fbe48374c2da76bcfe86d42aa22ea367d003374e6a2878df91247a4ea3af0b97"
+    },
+    "contract": {
+      "gitBlob": "2a414f54679fe20da74e8f6975c643b74c7cf249",
+      "bytes": 10934,
+      "sha256": "f740bdaf499add633b1ced7a10a8feaab0a205f3f263e71ffb47ede8f00cb9c4"
+    }
+  },
+  "productionSourcePeer": {
+    "gitBlob": "7d5152f2c5df985f421a5f2e0f4689d335cd4d27",
+    "bytes": 5701,
+    "sha256": "82d9c569fce5e1a768b7819105991683d4c8d89352181c40b2b53c35b2f0dca7"
+  },
+  "findings": [],
+  "conclusion": "No blocking source finding in this finite worker slice. The complete received sources, selected definitions and case names are exact. Each intended injected failure must be reached, and the expected ownership state and independent cleanup are asserted before a PASS row can be appended. This is not an actual execution or a physical descriptor-closure qualification.",
+  "authorshipBoundary": "C authored the parent opened() repair. Root7d515 independently reviewed that production source and N authored the shared worker. This C peer independently checks the worker's extraction, bindings and assertions; it does not replace Root's production-source peer.",
+  "exactAssembly": {
+    "templateBytes": 42490,
+    "workerBytes": 300466,
+    "threeWholeSubstitutionsForward": true,
+    "threeWholeSubstitutionsReverse": true,
+    "substitutionOrder": [
+      "__CONFIG_PIN_TEXT__",
+      "__CONFIG_TEXT__",
+      "__BUNDLE_TEXT__"
+    ],
+    "canonicalConfigPinLiteral": true,
+    "wholeConfigAndBundleUTF8NoNormalization": true,
+    "completeSourcePins": [
+      {
+        "role": "core",
+        "pin": {
+          "gitBlob": "8a94cb603657bbdbedec23333a9dec510815f7b0",
+          "bytes": 120332,
+          "sha256": "e632975889a648c48e68be03d71dcb5b84768f76753b511a5b3b8265d54b1e34"
+        }
+      },
+      {
+        "role": "parent",
+        "pin": {
+          "gitBlob": "3ce5c6f347a6cf1bff1d711be06bd07b3e04830d",
+          "bytes": 67166,
+          "sha256": "55171719f9870fa1036d6005a918fe72938bd4aba14bcfc5404e5f114519310e"
+        }
+      }
+    ],
+    "bothCanonicalBase64AndWholeDecodedHashGit": true,
+    "receivedRecords": 2,
+    "receivedBytes": 187498,
+    "runtimePayloadAndGNUActionsExecutedByReviewer": false
+  },
+  "actualDefinitionSelection": {
+    "roots": 17,
+    "coreRoots": 15,
+    "parentRoots": 2,
+    "parentNestedHelpers": 2,
+    "constantDeclarations": 8,
+    "inertConstructorAssignments": 4,
+    "sourceSpanMethod": "Independently joined every exact source line interval and byte/SHA value to the whole pinned decoded source, checked each declared def header and the next unindented boundary, and read each complete selected body. No Python parser was run by C.",
+    "actualDefinitionMap": {
+      "core": {
+        "source": {
+          "gitBlob": "8a94cb603657bbdbedec23333a9dec510815f7b0",
+          "bytes": 120332,
+          "sha256": "e632975889a648c48e68be03d71dcb5b84768f76753b511a5b3b8265d54b1e34"
+        },
+        "definitions": [
+          {
+            "name": "require",
+            "scope": "module",
+            "startLine": 48,
+            "endLine": 50,
+            "bytes": 107,
+            "sha256": "29bff3b66091a12cfe6af2d66eded044e4a6a8e3f397370ef2bab21357dacce1"
+          },
+          {
+            "name": "full11",
+            "scope": "module",
+            "startLine": 56,
+            "endLine": 59,
+            "bytes": 238,
+            "sha256": "10f07025b5ecb3966be9da00f60e0207ae7e641a0c9a76c773c09fade14c97df"
+          },
+          {
+            "name": "normalized",
+            "scope": "module",
+            "startLine": 72,
+            "endLine": 80,
+            "bytes": 562,
+            "sha256": "62470448096628c3a745b3f615d0f01d9493659538c9733da39c67235401caaf"
+          },
+          {
+            "name": "beneath",
+            "scope": "module",
+            "startLine": 82,
+            "endLine": 83,
+            "bytes": 80,
+            "sha256": "862b8caf7cb6f865415d3bd196068dd9118d9358db93842f1a24564106509e61"
+          },
+          {
+            "name": "system_path",
+            "scope": "module",
+            "startLine": 85,
+            "endLine": 88,
+            "bytes": 239,
+            "sha256": "4546a73803bd6f6a8e97e1a731e4faa073d4ca706930db4a9f74792a6d46fba7"
+          },
+          {
+            "name": "source_path",
+            "scope": "module",
+            "startLine": 90,
+            "endLine": 91,
+            "bytes": 85,
+            "sha256": "f7d88743cc295a99a9aa0a397d55334e4f7a5853550ecb6440e26f1047e8e4dd"
+          },
+          {
+            "name": "path_allowed",
+            "scope": "module",
+            "startLine": 93,
+            "endLine": 94,
+            "bytes": 74,
+            "sha256": "ff975808ef4c1e5ef9cb94469d48c6a022172907c50b124efe37c8277e422780"
+          },
+          {
+            "name": "tick",
+            "scope": "Inputs",
+            "startLine": 1168,
+            "endLine": 1169,
+            "bytes": 90,
+            "sha256": "5274fed9c6238aeb6d226dfd6d4404f70787aa5251f34e95253b2a67191ef337"
+          },
+          {
+            "name": "note_directory",
+            "scope": "Inputs",
+            "startLine": 1182,
+            "endLine": 1191,
+            "bytes": 443,
+            "sha256": "3a8a53291342f349602bc2e6bbcd3492b82e1b1b82c963ae7fe69344853cfb73"
+          },
+          {
+            "name": "note_link",
+            "scope": "Inputs",
+            "startLine": 1193,
+            "endLine": 1200,
+            "bytes": 571,
+            "sha256": "f53292e2b1b4eb23025c13eb954276042127642631109bd3c2caefbd70745639"
+          },
+          {
+            "name": "note_unadmitted_leaf",
+            "scope": "Inputs",
+            "startLine": 1202,
+            "endLine": 1214,
+            "bytes": 781,
+            "sha256": "15c53732f4b88c7112994571bd4c37f94b57fa5d55d302d8db751f12382b37c7"
+          },
+          {
+            "name": "_resolver_acquire",
+            "scope": "Inputs",
+            "startLine": 1216,
+            "endLine": 1228,
+            "bytes": 687,
+            "sha256": "95ad79fb7f65f93297ee2f2abd720d86c04e75e665e3eea017c87808fe2f60fe"
+          },
+          {
+            "name": "_resolver_cleanup",
+            "scope": "Inputs",
+            "startLine": 1230,
+            "endLine": 1260,
+            "bytes": 1436,
+            "sha256": "ef8199fd09a315391a7c0d748993f75aa75f9a6af882beddb601c5cee316ebeb"
+          },
+          {
+            "name": "resolve_open",
+            "scope": "Inputs",
+            "startLine": 1262,
+            "endLine": 1337,
+            "bytes": 4324,
+            "sha256": "c8a87c2ef0095fed2e987f80809fad135b77f79a96e1d8b18899cf678ab79db4"
+          },
+          {
+            "name": "_recorded_directory",
+            "scope": "Inputs",
+            "startLine": 1537,
+            "endLine": 1568,
+            "bytes": 1630,
+            "sha256": "e368d248d20c9333461127732e1bd9ef50ce0a60bc77262f728dba217b992ae5"
+          }
+        ],
+        "constants": [
+          {
+            "name": "SYSTEM_ROOTS",
+            "startLine": 18,
+            "endLine": 18,
+            "bytes": 82,
+            "sha256": "4e195fb0feb1fe64bc0e397a0903d7dfeae80794e2728f35dd3030e27a951f09"
+          },
+          {
+            "name": "SYSTEM_FILES",
+            "startLine": 19,
+            "endLine": 19,
+            "bytes": 37,
+            "sha256": "1d258c4d80b709d3fd56442079f3e5595764081a9959c63e1db991ed7735779b"
+          },
+          {
+            "name": "GCC_PROGRAM_ROOT",
+            "startLine": 20,
+            "endLine": 20,
+            "bytes": 59,
+            "sha256": "4afa239a08f58e5abf4aa42e6057732603b1570ef9f1f017bae70df5580ef6a3"
+          },
+          {
+            "name": "GCC_PROGRAM_PATHS",
+            "startLine": 21,
+            "endLine": 22,
+            "bytes": 123,
+            "sha256": "a25495a50e14e1fd0dd054cc33ce13fe46ae01ef7a123e101f39c1a290ee6f8f"
+          },
+          {
+            "name": "GCC_METADATA_PATHS",
+            "startLine": 23,
+            "endLine": 26,
+            "bytes": 163,
+            "sha256": "d7ec3b858f1f969ee901f1226ef7d1b7e7c70bd8cd609e5016acfb44b3e99f85"
+          },
+          {
+            "name": "PACKAGE_ROOTS",
+            "startLine": 27,
+            "endLine": 28,
+            "bytes": 144,
+            "sha256": "0b03e0d44af15aef6ba21a9df0012c2a77e257544c4736d691b02ffff3edc5ac"
+          },
+          {
+            "name": "LIMITS",
+            "startLine": 29,
+            "endLine": 38,
+            "bytes": 523,
+            "sha256": "b28c9f41750a2a1918795e5fd7227657096b4515808e238b640fb5ecd04b535b"
+          },
+          {
+            "name": "DIR_FLAGS",
+            "startLine": 40,
+            "endLine": 40,
+            "bytes": 70,
+            "sha256": "cea3e5e775b86ce1882603bbf6fda12eeab0e8ed6fefcab92841203cf640c1c0"
+          }
+        ],
+        "constructor": {
+          "name": "__init__",
+          "scope": "Inputs",
+          "startLine": 1063,
+          "endLine": 1091,
+          "bytes": 1432,
+          "sha256": "116864a8e8e3fe84fe4cc1dd1b0be909b4accd2f588e8084a71ddc5665a21662"
+        },
+        "initializerAssignments": [
+          {
+            "startLine": 1067,
+            "endLine": 1067,
+            "bytes": 37,
+            "sha256": "a92a583193d08adb0c0f0dff6c6c75ad91cd3324df5a116185f7542511662c4c"
+          },
+          {
+            "startLine": 1076,
+            "endLine": 1076,
+            "bytes": 64,
+            "sha256": "fa1a58ac3c3e681049e4a27a030b669d66c5b0865a7d58a37c39d8eb45ba7fc8"
+          },
+          {
+            "startLine": 1077,
+            "endLine": 1077,
+            "bytes": 26,
+            "sha256": "a9650815b52e40a4c4ad37d5a4abd1f07197972d587aee3d7aa561d9600ea3d3"
+          },
+          {
+            "startLine": 1078,
+            "endLine": 1078,
+            "bytes": 36,
+            "sha256": "c63d33e30ed16fb8c4c59239b0c8cf27800fbccf21e0c112e555b73cf783c68a"
+          }
+        ]
+      },
+      "parent": {
+        "source": {
+          "gitBlob": "3ce5c6f347a6cf1bff1d711be06bd07b3e04830d",
+          "bytes": 67166,
+          "sha256": "55171719f9870fa1036d6005a918fe72938bd4aba14bcfc5404e5f114519310e"
+        },
+        "definitions": [
+          {
+            "name": "require",
+            "scope": "module",
+            "startLine": 64,
+            "endLine": 66,
+            "bytes": 96,
+            "sha256": "c5ad3df6ebced94efa278d40511c9eb9ba0da84cdd2934f7361b55be7c8aebdb"
+          },
+          {
+            "name": "opened",
+            "scope": "module",
+            "startLine": 83,
+            "endLine": 169,
+            "bytes": 3692,
+            "sha256": "7a44ced5a4296d6800e06f7f26079635e89949657a8d7824a8d5f47f32c4cf4a"
+          }
+        ],
+        "constants": [],
+        "constructor": null,
+        "initializerAssignments": []
+      }
+    },
+    "loader": "The worker parses the received whole source, then compiles only exact selected plain FunctionDef nodes, one plain Inputs class containing the selected methods, and a new fixture initializer wrapping the four exact inert constructor assignment nodes. No original import, other module assignment, full constructor or main enters the selected module.",
+    "defaultAndAnnotationRules": "No decorators, annotations, type parameters or type comments are admitted. Defaults must be inert scalar literals. Whole source and selected-span hashes remain mandatory.",
+    "fixtureState": [
+      "self.checkpoint = checkpoint",
+      "self.files, self.namespaces, self.symlinks = {}, {}, {}",
+      "self.aliases = {}",
+      "self.unadmitted_leaves = {}"
+    ],
+    "freshState": "Compiled plans may be cached, but exec creates fresh definition objects and a new namespace per case; every core case receives new empty dictionaries and each parent opened function starts without a prior _custody attribute.",
+    "parentFinalPropagation": {
+      "source": {
+        "gitBlob": "46cd9966c3fde74b04ea1aa6927f8ad6d326ffcd",
+        "bytes": 67166,
+        "sha256": "285dace4111a6bfb1469f8618036b7ffab0532254b1d164eca27f7a3ed82f12c"
+      },
+      "definition": {
+        "gitBlob": "654f096aa6bff2e0f2b4ab3fb9ba4fe5b3e8d89c",
+        "bytes": 3692,
+        "sha256": "7a44ced5a4296d6800e06f7f26079635e89949657a8d7824a8d5f47f32c4cf4a"
+      },
+      "whole3692ByteDefinitionUnchanged": true,
+      "subjectIsIntermediate3ce5": true
+    }
+  },
+  "globalAndMethodAvailability": {
+    "method": "Read the complete selected production bodies and independently mapped every free module name and self-method call to the closed fixture context, selected definitions, literal constants or bounded builtin dictionary.",
+    "coreModuleNames": [
+      "RuntimeError",
+      "str",
+      "type",
+      "all",
+      "ord",
+      "len",
+      "os",
+      "LIMITS",
+      "posixpath",
+      "any",
+      "beneath",
+      "SYSTEM_FILES",
+      "SYSTEM_ROOTS",
+      "GCC_PROGRAM_ROOT",
+      "GCC_PROGRAM_PATHS",
+      "GCC_METADATA_PATHS",
+      "PACKAGE_ROOTS",
+      "system_path",
+      "source_path",
+      "stat",
+      "full11",
+      "base64",
+      "require",
+      "signal",
+      "reversed",
+      "BaseException",
+      "repr",
+      "getattr",
+      "normalized",
+      "path_allowed",
+      "DIR_FLAGS",
+      "enumerate"
+    ],
+    "coreActualMethods": [
+      "tick",
+      "note_directory",
+      "note_link",
+      "note_unadmitted_leaf",
+      "_resolver_acquire",
+      "_resolver_cleanup",
+      "resolve_open",
+      "_recorded_directory"
+    ],
+    "coreStateCallback": "self.checkpoint is the explicit Fixture.tick callback copied through the actual inert assignment.",
+    "parentModuleNames": [
+      "Path",
+      "require",
+      "str",
+      "getattr",
+      "opened",
+      "signal",
+      "os",
+      "reversed",
+      "RuntimeError",
+      "repr",
+      "BaseException",
+      "tick"
+    ],
+    "parentNestedMethods": [
+      "acquire",
+      "cleanup"
+    ],
+    "osCalls": [
+      "open",
+      "close",
+      "fstat",
+      "stat",
+      "readlink",
+      "fsencode"
+    ],
+    "osBinding": "Every selected OS operation resolves to the single in-memory FakeOS instance for that case. No real os module is supplied.",
+    "signalBinding": "Selected pthread_sigmask and signal constants resolve only to FakeSignal. The fake restoration failure changes its in-memory mask first, then raises once.",
+    "PathBinding": "The actual global name Path is bound to PurePosixPath; no filesystem path API is supplied.",
+    "pureLibraryBindings": [
+      "stat predicates/constants",
+      "base64.b64encode",
+      "posixpath lexical operations"
+    ],
+    "missingNamesFound": [],
+    "originalModuleImportsExecuted": false
+  },
+  "caseSelection": {
+    "core": [
+      "resolve/normal-file-transfer",
+      "recorded/normal-directory-transfer",
+      "resolve/ancestor-close-before-release",
+      "recorded/ancestor-close-before-release",
+      "resolve/ancestor-close-after-release",
+      "recorded/ancestor-close-after-release",
+      "resolve/leaf-close-failure",
+      "recorded/leaf-close-failure",
+      "resolve/open-failure",
+      "recorded/open-failure",
+      "resolve/metadata-failure",
+      "recorded/metadata-failure",
+      "resolve/acquisition-mask-restoration-failure",
+      "recorded/acquisition-mask-restoration-failure",
+      "resolve/cleanup-mask-restoration-failure",
+      "recorded/cleanup-mask-restoration-failure",
+      "resolve/symlink-restart",
+      "helper/pre-open-registration-failure"
+    ],
+    "parent": [
+      "normal-root-transfer",
+      "normal-file-transfer",
+      "old-close-before-release",
+      "old-close-after-release",
+      "final-ancestor-close-failure",
+      "final-leaf-close-failure",
+      "acquisition-mask-restoration-failure",
+      "cleanup-mask-restoration-failure"
+    ],
+    "ordered": [
+      "core/resolve/normal-file-transfer",
+      "core/recorded/normal-directory-transfer",
+      "core/resolve/ancestor-close-before-release",
+      "core/recorded/ancestor-close-before-release",
+      "core/resolve/ancestor-close-after-release",
+      "core/recorded/ancestor-close-after-release",
+      "core/resolve/leaf-close-failure",
+      "core/recorded/leaf-close-failure",
+      "core/resolve/open-failure",
+      "core/recorded/open-failure",
+      "core/resolve/metadata-failure",
+      "core/recorded/metadata-failure",
+      "core/resolve/acquisition-mask-restoration-failure",
+      "core/recorded/acquisition-mask-restoration-failure",
+      "core/resolve/cleanup-mask-restoration-failure",
+      "core/recorded/cleanup-mask-restoration-failure",
+      "core/resolve/symlink-restart",
+      "core/helper/pre-open-registration-failure",
+      "parent/normal-root-transfer",
+      "parent/normal-file-transfer",
+      "parent/old-close-before-release",
+      "parent/old-close-after-release",
+      "parent/final-ancestor-close-failure",
+      "parent/final-leaf-close-failure",
+      "parent/acquisition-mask-restoration-failure",
+      "parent/cleanup-mask-restoration-failure"
+    ],
+    "exactTemplateConfigurationContractAndAssemblyOrder": true,
+    "total": 26,
+    "dispatcher": "The only two loops visit these exact eighteen core and eight parent names once. An unknown case refuses. A result row is appended only after the case assertions and checkpoint return; final success requires the complete ordered 26-name sequence.",
+    "prior64Replayed": false,
+    "prior19Replayed": false,
+    "prior8Replayed": false
+  },
+  "assertionReview": {
+    "normalTransfer": "Both normal core walks, both normal parent paths and the synthetic symlink restart require a live exact returned leaf, exactly one certain transferred record, no live ancestors, and no prior close attempt on the returned descriptor. The fake caller then performs its own single close.",
+    "cancelledReturn": "Ancestor-close failures are injected before and after simulated release. Both forms must prevent returning any descriptor; all other acquired handles including the untransferred leaf must receive their one independent close attempt.",
+    "uncertainty": "Every unresolved record must remain uncertain and not transferred, matching the exact expected path set even when the fake kernel already released it. The assertions never reinterpret the after-release case as proven closure.",
+    "noRetry": "FakeOS rejects a second close attempt for any numeric FD. An immediate extra core cleanup and every later scope attempt after sticky failure must produce no new open or close. Borrowed descriptor900 remains untouched.",
+    "leafAndMetadata": "The core leaf-close cases first reach an actual metadata mismatch, then the exact leaf-close fault. The parent final-leaf case requires both ancestor and leaf close injections. Open and metadata failures independently assert their intended injection sites.",
+    "signalRestoration": "Acquisition-restoration failures occur after a registered root open and must clean the held root. Cleanup-restoration failures occur after actual simulated close and require sticky failure with all independent handles processed; the prior fake mask must be restored.",
+    "registration": "RejectAppend is installed in the actual _resolver_acquire record list; its exception must precede every fake open, close and mask operation.",
+    "symlink": "The actual resolve_open performs one explicit synthetic link restart. The first root/usr/bin set must close in reverse order before the next root open; the exact link and logical alias observations must remain.",
+    "scope": "The synthetic fixture uses a short finite tree, monotonic fake descriptor allocation and one link hop. It does not prove real kernel close semantics, arbitrary interleavings, maximum-depth paths, current host identity or runtime admission."
+  },
+  "independentChecks": {
+    "count": 96,
+    "checks": [
+      "core canonical base64",
+      "core whole pin",
+      "core spec pin",
+      "core exact held source",
+      "core exact span require",
+      "core exact span full11",
+      "core exact span normalized",
+      "core exact span beneath",
+      "core exact span system_path",
+      "core exact span source_path",
+      "core exact span path_allowed",
+      "core exact span tick",
+      "core exact span note_directory",
+      "core exact span note_link",
+      "core exact span note_unadmitted_leaf",
+      "core exact span _resolver_acquire",
+      "core exact span _resolver_cleanup",
+      "core exact span resolve_open",
+      "core exact span _recorded_directory",
+      "core exact span SYSTEM_ROOTS",
+      "core exact span SYSTEM_FILES",
+      "core exact span GCC_PROGRAM_ROOT",
+      "core exact span GCC_PROGRAM_PATHS",
+      "core exact span GCC_METADATA_PATHS",
+      "core exact span PACKAGE_ROOTS",
+      "core exact span LIMITS",
+      "core exact span DIR_FLAGS",
+      "core exact span 1067",
+      "core exact span 1076",
+      "core exact span 1077",
+      "core exact span 1078",
+      "core exact span __init__",
+      "parent canonical base64",
+      "parent whole pin",
+      "parent spec pin",
+      "parent exact held source",
+      "parent exact span require",
+      "parent exact span opened",
+      "config pin matches worker",
+      "unique template marker __CONFIG_PIN_TEXT__",
+      "unique template marker __CONFIG_TEXT__",
+      "unique template marker __BUNDLE_TEXT__",
+      "whole worker exact three substitutions",
+      "entire worker pin",
+      "binding after bytes:__BUNDLE_TEXT__",
+      "binding reversed stage:__BUNDLE_TEXT__",
+      "binding reversed previous:__BUNDLE_TEXT__",
+      "binding after bytes:__CONFIG_TEXT__",
+      "binding reversed stage:__CONFIG_TEXT__",
+      "binding reversed previous:__CONFIG_TEXT__",
+      "binding after bytes:__CONFIG_PIN_TEXT__",
+      "binding reversed stage:__CONFIG_PIN_TEXT__",
+      "binding reversed previous:__CONFIG_PIN_TEXT__",
+      "whole three-rule reverse",
+      "core definition header require",
+      "core no omitted following indented body require",
+      "core definition header full11",
+      "core no omitted following indented body full11",
+      "core definition header normalized",
+      "core no omitted following indented body normalized",
+      "core definition header beneath",
+      "core no omitted following indented body beneath",
+      "core definition header system_path",
+      "core no omitted following indented body system_path",
+      "core definition header source_path",
+      "core no omitted following indented body source_path",
+      "core definition header path_allowed",
+      "core no omitted following indented body path_allowed",
+      "core definition header tick",
+      "core no omitted following indented body tick",
+      "core definition header note_directory",
+      "core no omitted following indented body note_directory",
+      "core definition header note_link",
+      "core no omitted following indented body note_link",
+      "core definition header note_unadmitted_leaf",
+      "core no omitted following indented body note_unadmitted_leaf",
+      "core definition header _resolver_acquire",
+      "core no omitted following indented body _resolver_acquire",
+      "core definition header _resolver_cleanup",
+      "core no omitted following indented body _resolver_cleanup",
+      "core definition header resolve_open",
+      "core no omitted following indented body resolve_open",
+      "core definition header _recorded_directory",
+      "core no omitted following indented body _recorded_directory",
+      "parent definition header require",
+      "parent no omitted following indented body require",
+      "parent definition header opened",
+      "parent no omitted following indented body opened",
+      "CORE_CASES present",
+      "CORE_CASES exact config order",
+      "CORE_CASES exact proof order",
+      "PARENT_CASES present",
+      "PARENT_CASES exact config order",
+      "PARENT_CASES exact proof order",
+      "exact26 case identity",
+      "parent opened exact propagated source"
+    ]
+  },
+  "disjointReview": {
+    "Root": [
+      "limits and inherited minima",
+      "deadline/alarm ownership and restoration",
+      "final stdout and post-flush checks",
+      "provider invocation and actual qualification"
+    ],
+    "N": "Owns the worker and production core successor; all source bodies remain unchanged by this review.",
+    "donor14": "The current template was read completely. This peer does not duplicate Root's independent prior lifecycle-donor review or claim that a whole previous template or any prior test suite was replayed."
+  },
+  "activity": {
+    "receivedTextAndPureJavaScriptOnly": true,
+    "GitReadsAndArtifactWrites": true,
+    "PythonParse": 0,
+    "PythonExecution": 0,
+    "hostInputReads": 0,
+    "hostWrites": 0,
+    "children": 0,
+    "GNUCommands": 0,
+    "GoCommands": 0,
+    "tests": 0
+  },
+  "remaining": "Root must join its disjoint lifecycle review and one genuine nontruncated exit0 original result for these exact26 cases. GNU7 physical installation, current input checks and the34 missing metadata actions remain separately gated."
+}

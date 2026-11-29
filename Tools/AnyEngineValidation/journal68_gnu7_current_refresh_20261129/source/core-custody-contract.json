@@ -1,0 +1,101 @@
+{
+  "schema": "pinkha-gnu7-core-resolver-custody-contract-v1",
+  "status": "FROZEN_SOURCE_ONLY_FOCUSED_FAULTS_PENDING",
+  "source": {
+    "gitBlob": "8a94cb603657bbdbedec23333a9dec510815f7b0",
+    "bytes": 120332,
+    "sha256": "e632975889a648c48e68be03d71dcb5b84768f76753b511a5b3b8265d54b1e34"
+  },
+  "predecessor": {
+    "gitBlob": "3c7d8a59c46cdfc2d57e007cdb246438d8805a2f",
+    "bytes": 117327,
+    "sha256": "3b9fc41cbc546ae7404b7eac0f6be70d8d7c807fb6f1caf74d6d698d81ad1712"
+  },
+  "wholeInverse": {
+    "gitBlob": "76c4421a47a01fdb8bfdefc405b5ab452a924eea",
+    "bytes": 25554,
+    "sha256": "fb4cc1a57f4ee19d05109e752999b435507b3c49adf2e4943f688ce4fb8a4a36"
+  },
+  "finding": {
+    "gitBlob": "6b79f8102717c8203488b84d763000dde9246a49",
+    "bytes": 4447,
+    "sha256": "342baaf806164b2cd971b1ec8f8dbd147f2cc777e2f903507abf7f33e473dc66"
+  },
+  "implementationOwner": "N owns this core successor; C owns independent parent opened() successor and final GNU7 chain propagation. Root owns independent source review and any single focused received-only dispatch.",
+  "scope": {
+    "changedMethods": [
+      "Inputs.resolve_open",
+      "Inputs._recorded_directory"
+    ],
+    "newHelpers": [
+      "Inputs._resolver_acquire",
+      "Inputs._resolver_cleanup"
+    ],
+    "newImport": "signal",
+    "unchangedCompleteDefinitions": 39,
+    "qualifiers": [
+      "qualify_retained_prefix",
+      "qualify_current_transition",
+      "qualify_current_refresh"
+    ],
+    "allOtherSourceBytesExact": true,
+    "resourceAndInputPolicyChanges": false
+  },
+  "ownership": {
+    "acquire": "Append [None,False,False] before opening. The record fields are descriptor, uncertain close, and normal-transfer marker. Mask SIGALRM/SIGTERM/SIGINT across os.open and recording the returned descriptor; restore the prior mask. An append failure cannot leave a newly acquired FD.",
+    "bounded": "The original normalized path component bound is32; at most33 records represent root plus components. This adds no OS limit or resource allowance; tighter inherited open limits still refuse and ordinary cleanup follows.",
+    "lifetime": "Each resolver retains the current scope on self._resolver_handles. Empty and positively closed records have descriptor None. A normal returned leaf is marked transferred; no later resolver cleanup acts on that prior normal-return scope. The caller then owns its one returned FD under the unchanged API.",
+    "cleanup": "Close all independent still-certain owned records except the proposed result. Mark uncertainty before os.close; clear the descriptor only after positive close. Continue after each close or mask-restoration exception. A record with uncertain close is never attempted again.",
+    "failedReturn": "Ancestor cleanup errors are raised inside the resolver try block. Its failure handler then cleans the still-owned result and every remaining certain record before rethrowing. A second cleanup pass skips uncertain records and all positively closed descriptors.",
+    "failureRetention": "Cleanup failure latches self._resolver_failed and exposes the same retained records as exception.gnu_resolver_custody. Both resolver entrypoints refuse any new scope after that latch. Positive closure of other descriptors never clears the failure.",
+    "transfer": "The prospective answer is prepared while the result is still held. After ancestor cleanup succeeds, its retained record receives the transfer marker and the method returns normally with no later ancestor finally block. If an exception occurs inside that return path before normal exit, the exception branch still cleans the result.",
+    "limitsOfClaim": "Ordinary caller ownership starts only on normal Python return. This does not change the consumer's single-FD API, prove kernel behavior under synthetic faults, or make a universal claim about every raw FD in unrelated controller code."
+  },
+  "consumer": {
+    "source": {
+      "gitBlob": "1e78b09c26b603e9977af186c4a88f09c05e4546",
+      "bytes": 62783,
+      "sha256": "4099c043c93961c3d58f847a6c1a3f5034e015dbbf939384951c2def028c1674"
+    },
+    "priorReaderPeer": {
+      "gitBlob": "4d35f51fb945f2f55a05079261d608b7d4f98ce7",
+      "bytes": 3177,
+      "sha256": "68f7a1f5bf392bbf57eab49acff5cb9590fe3c77bcd5b480f72eb13a6f55bac7"
+    },
+    "callSites": "audit_gnu lines495..500 and505..511 retain one normal returned FD and close once in finally; close errors propagate and are not retried or suppressed.",
+    "failureOutcome": "GNU6Observation failed latch prevents paired acceptance. Its explicit closure scope remains Reader-created descriptors only.",
+    "modified": false
+  },
+  "failureCasesRequired": [
+    "normal file and recorded-directory transfer",
+    "first ancestor close raises before release",
+    "first ancestor close raises after release",
+    "independent ancestors are still attempted",
+    "result/leaf cleanup close failure remains uncertain",
+    "open/metadata operation failure cleans owned scopes",
+    "masked acquisition or cleanup restoration failure cannot return success",
+    "symlink restart closes prior scope",
+    "registration failure occurs before open"
+  ],
+  "focusedEvidence": {
+    "methodExecution": "Only exact selected definitions from the frozen source, with in-memory OS/signal effects; never full-module import/main or actual target I/O.",
+    "commonWorkerWithParent": "Coordinate a single source-pinned worker with C's exact opened() definition and context when available.",
+    "existingSuitesReplayed": [],
+    "prior64Replayed": false,
+    "prior19Replayed": false,
+    "prior8Replayed": false,
+    "prior37Replayed": false,
+    "actualStatus": "NOT_RUN"
+  },
+  "claims": {
+    "sourceOnOracle": false,
+    "hostCalls": false,
+    "children": false,
+    "compiler": false,
+    "Go": false,
+    "GNU": false,
+    "native": false,
+    "parserRunByN": false,
+    "actualRuntimeAcceptance": false
+  }
+}

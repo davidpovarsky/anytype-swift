@@ -1,0 +1,108 @@
+{
+  "schema": "pinkha-gnu7-core-parent-root-minimal-custody-source-peer-v1",
+  "status": "SOURCE_PEER_CLOSED_FOCUSED_ACTUAL_METHOD_FAULTS_NOT_RUN",
+  "reviewer": "W1 Root",
+  "subjects": [
+    {
+      "subject": "core",
+      "before": {
+        "gitBlob": "3c7d8a59c46cdfc2d57e007cdb246438d8805a2f",
+        "bytes": 117327,
+        "sha256": "3b9fc41cbc546ae7404b7eac0f6be70d8d7c807fb6f1caf74d6d698d81ad1712"
+      },
+      "after": {
+        "gitBlob": "8a94cb603657bbdbedec23333a9dec510815f7b0",
+        "bytes": 120332,
+        "sha256": "e632975889a648c48e68be03d71dcb5b84768f76753b511a5b3b8265d54b1e34"
+      },
+      "rules": 3,
+      "wholeForward": true,
+      "wholeReverse": true,
+      "allOtherBytesUnchanged": true
+    },
+    {
+      "subject": "parent",
+      "before": {
+        "gitBlob": "55a343dc29966b9f7a047a10cdbadbf61cfb4277",
+        "bytes": 64174,
+        "sha256": "dea07a56653c3eedf4234e7c55aadc6406718172cd356b3f2e9edf91562585a3"
+      },
+      "after": {
+        "gitBlob": "3ce5c6f347a6cf1bff1d711be06bd07b3e04830d",
+        "bytes": 67166,
+        "sha256": "55171719f9870fa1036d6005a918fe72938bd4aba14bcfc5404e5f114519310e"
+      },
+      "rules": 1,
+      "wholeForward": true,
+      "wholeReverse": true,
+      "allOtherBytesUnchanged": true
+    }
+  ],
+  "originalFindings": [
+    {
+      "scope": "Inputs.resolve_open and Inputs._recorded_directory cancel leaf transfer if ancestor close fails",
+      "gitBlob": "6b79f8102717c8203488b84d763000dde9246a49"
+    },
+    {
+      "scope": "parent opened next/leaf custody across ancestor close failure",
+      "gitBlob": "434cea0b2a35052dae8f53851b7191333e83f875"
+    }
+  ],
+  "proofs": [
+    {
+      "gitBlob": "76c4421a47a01fdb8bfdefc405b5ab452a924eea",
+      "bytes": 25554,
+      "sha256": "fb4cc1a57f4ee19d05109e752999b435507b3c49adf2e4943f688ce4fb8a4a36"
+    },
+    {
+      "gitBlob": "7248864dfa218a2f47a47639700d4c60ff2d8418",
+      "bytes": 7364,
+      "sha256": "2df637d0c5b6429f71915f98557b8729dcf136048202bc6056bd486e7aaa3a12"
+    }
+  ],
+  "scope": [
+    "Root read complete changed core helpers/methods and parent opened function, then independently reconstructs each entire module forward/backward from exact source donors. This does not claim whole unchanged modules were newly runtime tested.",
+    "Core: one signal import plus two method regions, including two shared helpers. Original lexical path/symlink decisions, source identity/allowlist rules, counters, logical ledger, all three pure qualifiers and other module bytes remain identical.",
+    "Parent: only700-byte opened definition replaced by3692 bytes; whole3228-byte prefix and60246-byte suffix preserved. Original incremental traversal, O_PATH/directory/no-follow/CLOEXEC flags, leaf mode and callers unchanged. Two records suffice for parent/next lifetime; no FD limit raised."
+  ],
+  "reviewedSemantics": [
+    "Ownership records allocate/register before masked open; descriptor assignment occurs while termination signals are blocked. Exceptions during unmask retain the opened descriptor in the registered records for outer cleanup.",
+    "Every attempted close marks the record uncertain before syscall. Success clears the descriptor; failure retains uncertainty and latches failure before diagnostics. No uncertain descriptor is retried.",
+    "Cleanup continues independently for other certain descriptors even if one close fails. A second failure-path cleanup skips retained uncertainty and still closes the newly opened leaf/next when possible.",
+    "Transfer occurs only after successful ancestor cleanup. The precomputed answer/leaf remains in custody during cleanup and transfer; a cancelled return enters outer cleanup with the leaf still represented.",
+    "Core preserves finite component bounds and explicit symlink restarts; each completed restart cleans the prior scope before opening the next. New resolver calls refuse after failed cleanup.",
+    "Parent preserves original root-path special case and intermediate tick boundaries. It latches failure on opened._custody, keeps original exception/custody records and refuses another path walk after uncertainty.",
+    "Transferred markers distinguish caller-owned return state from cleanup. These helpers do not claim ownership or close success for descriptors already delivered to callers; unchanged callers remain responsible for their own leaf closure.",
+    "An unreleased ambiguous descriptor is intentionally not called closed; failures propagate and retain records. This repairs concrete exception-path ownership, without claiming a prior observed false PASS."
+  ],
+  "findings": [],
+  "faultGate": {
+    "required": true,
+    "owner": "N, with C's exact parent body",
+    "scope": "One received-only finite worker extracting the exact changed actual methods/helpers, using in-memory OS/signal dependency fixtures; no target IO, Go/GNU actions or original suite replay.",
+    "requiredCases": [
+      "ordinary successful transfer",
+      "ancestor close fails before release",
+      "close raises after physical release",
+      "independent certain ancestor cleanup",
+      "leaf close failure",
+      "parent old-close failure with next still owned",
+      "cancelled leaf return remains owned",
+      "sticky uncertainty refuses another scope"
+    ]
+  },
+  "preservedAcceptedEvidence": [
+    "64 shared custody cases",
+    "original19 GNU commands",
+    "original8 pure refresh cases",
+    "23-directory and66-entry observations",
+    "4file/4link witness"
+  ],
+  "GNU7RuntimeAllowedByThisPeer": false,
+  "dependentSourcePinPropagationAllowed": true,
+  "hostActions": 0,
+  "actualFaultCases": 0,
+  "GoInvocations": 0,
+  "GNUCommands": 0,
+  "nativeEvents": 0
+}

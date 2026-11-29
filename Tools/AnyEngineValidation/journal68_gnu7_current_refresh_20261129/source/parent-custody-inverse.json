@@ -1,0 +1,82 @@
+{
+  "schema": "pinkha-gnu7-parent-opened-custody-one-function-inverse-v1",
+  "status": "FROZEN_SOURCE_ONLY_FOCUSED_FAULTS_NOT_RUN",
+  "before": {
+    "gitBlob": "55a343dc29966b9f7a047a10cdbadbf61cfb4277",
+    "bytes": 64174,
+    "sha256": "dea07a56653c3eedf4234e7c55aadc6406718172cd356b3f2e9edf91562585a3"
+  },
+  "after": {
+    "gitBlob": "3ce5c6f347a6cf1bff1d711be06bd07b3e04830d",
+    "bytes": 67166,
+    "sha256": "55171719f9870fa1036d6005a918fe72938bd4aba14bcfc5404e5f114519310e"
+  },
+  "finding": {
+    "gitBlob": "434cea0b2a35052dae8f53851b7191333e83f875",
+    "bytes": 3083,
+    "sha256": "b98956c7889c6f957b53672f4efe01413d92dd79114a69257130ef58ceda529e"
+  },
+  "literalAlgorithm": "Require exactly one complete before literal; replace with the complete after literal. Reverse requires exactly one complete after literal; restore before. All raw UTF8 bytes outside this one definition remain exact.",
+  "rules": [
+    {
+      "label": "retain-parent-and-next-or-leaf-until-cleanup-and-return",
+      "before": "def opened(path,flags,mode=0o600):\n    path = Path(path)\n    require(path.is_absolute() and '..' not in path.parts and '\\\\' not in str(path),\n            'fixed absolute physical path')\n    fd = os.open('/',os.O_PATH | os.O_DIRECTORY | os.O_CLOEXEC)\n    try:\n        if str(path) == '/':\n            result,fd = fd,None\n            return result\n        for name in path.parts[1:-1]:\n            tick()\n            nxt = os.open(name,os.O_PATH | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC,dir_fd=fd)\n            os.close(fd)\n            fd = nxt\n        return os.open(path.name,flags | os.O_NOFOLLOW | os.O_CLOEXEC,mode,dir_fd=fd)\n    finally:\n        if fd is not None:\n            os.close(fd)\n",
+      "after": "def opened(path,flags,mode=0o600):\n    path = Path(path)\n    require(path.is_absolute() and '..' not in path.parts and '\\\\' not in str(path),\n            'fixed absolute physical path')\n    state = getattr(opened, '_custody', None)\n    if state is None:\n        state = {'failed':False, 'records':None}\n        opened._custody = state\n    require(not state['failed'], 'no new path walk after uncertain descriptor cleanup')\n    # Two records suffice for the original incremental parent/next walk.\n    # Allocate/register both records before any open; a failed close is never retried.\n    records = [[None,False,False,None], [None,False,False,None]]\n    state['records'] = records\n\n    def acquire(name, open_flags, parent=None, leaf=False):\n        entry = records[0] if records[0][0] is None else records[1]\n        require(entry[0] is None, 'bounded two-descriptor path walk')\n        entry[1] = False\n        entry[2] = False\n        entry[3] = None\n        previous = signal.pthread_sigmask(\n            signal.SIG_BLOCK, (signal.SIGALRM,signal.SIGTERM,signal.SIGINT))\n        try:\n            if leaf:\n                entry[0] = os.open(name,open_flags,mode,dir_fd=parent)\n            else:\n                entry[0] = os.open(name,open_flags,dir_fd=parent)\n            return entry[0]\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n\n    def cleanup(keep=None):\n        first_error = None\n        for entry in reversed(records):\n            fd = entry[0]\n            if fd is None or (keep is not None and fd == keep):\n                continue\n            if entry[1]:\n                if first_error is None:\n                    first_error = entry[3] or RuntimeError('uncertain descriptor is not retried')\n                continue\n            try:\n                previous = signal.pthread_sigmask(\n                    signal.SIG_BLOCK, (signal.SIGALRM,signal.SIGTERM,signal.SIGINT))\n                try:\n                    entry[1] = True\n                    os.close(fd)\n                    entry[0] = None\n                    entry[2] = False\n                finally:\n                    signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n            except BaseException as error:\n                state['failed'] = True\n                if entry[3] is None:\n                    entry[3] = error\n                if first_error is None:\n                    first_error = error\n        if first_error is not None:\n            state['failed'] = True\n            failure = RuntimeError('GNU owner: path descriptor cleanup failed; '\n                                   'descriptor/uncertain/transferred/error records ' + repr(records))\n            failure.gnu_parent_opened_custody = state\n            raise failure from first_error\n\n    try:\n        fd = acquire('/',os.O_PATH | os.O_DIRECTORY | os.O_CLOEXEC)\n        if str(path) == '/':\n            result = fd\n        else:\n            for name in path.parts[1:-1]:\n                tick()\n                nxt = acquire(name,os.O_PATH | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC,\n                              parent=fd)\n                cleanup(keep=nxt)\n                fd = nxt\n            result = acquire(path.name,flags | os.O_NOFOLLOW | os.O_CLOEXEC,\n                             parent=fd,leaf=True)\n        cleanup(keep=result)\n        for entry in records:\n            if entry[0] == result:\n                entry[2] = True\n                return result\n        raise RuntimeError('GNU owner: returned path descriptor has no custody record')\n    except BaseException:\n        # Until a successful return, the leaf remains owned even if a parent close fails.\n        cleanup()\n        raise\n",
+      "count": 1,
+      "beforeByteOffset": 3228,
+      "afterByteOffset": 3228,
+      "beforeSpan": {
+        "gitBlob": "ba6983d157d3aaf65979279bc175b6fc1016797b",
+        "bytes": 700,
+        "sha256": "f7392ff7db8d0c2255084315df586cf69511da07b2b792c30bad2cfc46fad924"
+      },
+      "afterSpan": {
+        "gitBlob": "654f096aa6bff2e0f2b4ab3fb9ba4fe5b3e8d89c",
+        "bytes": 3692,
+        "sha256": "7a44ced5a4296d6800e06f7f26079635e89949657a8d7824a8d5f47f32c4cf4a"
+      }
+    }
+  ],
+  "wholeForward": true,
+  "wholeReverse": true,
+  "coverage": [
+    {
+      "role": "unchanged-prefix",
+      "beforeByteOffset": 0,
+      "afterByteOffset": 0,
+      "gitBlob": "7246346ddcceb051c8bcff7907fe52fc0aa44b71",
+      "bytes": 3228,
+      "sha256": "f63bdc26cef0ab029e871602287d1897c77554c7bac329732cde10e472e1fb8f"
+    },
+    {
+      "role": "one-function",
+      "beforeByteOffset": 3228,
+      "afterByteOffset": 3228,
+      "before": {
+        "gitBlob": "ba6983d157d3aaf65979279bc175b6fc1016797b",
+        "bytes": 700,
+        "sha256": "f7392ff7db8d0c2255084315df586cf69511da07b2b792c30bad2cfc46fad924"
+      },
+      "after": {
+        "gitBlob": "654f096aa6bff2e0f2b4ab3fb9ba4fe5b3e8d89c",
+        "bytes": 3692,
+        "sha256": "7a44ced5a4296d6800e06f7f26079635e89949657a8d7824a8d5f47f32c4cf4a"
+      }
+    },
+    {
+      "role": "unchanged-suffix",
+      "beforeByteOffset": 3928,
+      "afterByteOffset": 6920,
+      "gitBlob": "a6dae280da91950b82d2a01a15aaec87d618d516",
+      "bytes": 60246,
+      "sha256": "ae7dd9212e68c2bb8945732390845c122a7e2c123abdb69609fb3226a79c9259"
+    }
+  ],
+  "allOtherModuleBytesExactlyPreserved": true,
+  "importsChanged": false,
+  "globalsChanged": false,
+  "callersChanged": false,
+  "corePinsChanged": false,
+  "pureQualifiersChanged": false,
+  "policyChanged": false
+}

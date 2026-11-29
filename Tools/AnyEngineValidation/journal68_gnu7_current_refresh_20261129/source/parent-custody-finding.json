@@ -1,0 +1,58 @@
+{
+  "schema": "pinkha-c-gnu7-parent-opened-custody-finding-v1",
+  "status": "SOURCE_FINDING_ONLY_UNCHANGED_FROZEN_PARENT",
+  "subject": {
+    "gitBlob": "55a343dc29966b9f7a047a10cdbadbf61cfb4277",
+    "bytes": 64174,
+    "sha256": "dea07a56653c3eedf4234e7c55aadc6406718172cd356b3f2e9edf91562585a3"
+  },
+  "function": {
+    "name": "opened",
+    "completeSource": "def opened(path,flags,mode=0o600):\n    path = Path(path)\n    require(path.is_absolute() and '..' not in path.parts and '\\\\' not in str(path),\n            'fixed absolute physical path')\n    fd = os.open('/',os.O_PATH | os.O_DIRECTORY | os.O_CLOEXEC)\n    try:\n        if str(path) == '/':\n            result,fd = fd,None\n            return result\n        for name in path.parts[1:-1]:\n            tick()\n            nxt = os.open(name,os.O_PATH | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC,dir_fd=fd)\n            os.close(fd)\n            fd = nxt\n        return os.open(path.name,flags | os.O_NOFOLLOW | os.O_CLOEXEC,mode,dir_fd=fd)\n    finally:\n        if fd is not None:\n            os.close(fd)\n",
+    "pin": {
+      "gitBlob": "ba6983d157d3aaf65979279bc175b6fc1016797b",
+      "bytes": 700,
+      "sha256": "f7392ff7db8d0c2255084315df586cf69511da07b2b792c30bad2cfc46fad924"
+    }
+  },
+  "findings": [
+    {
+      "id": "ancestor-close-before-transfer",
+      "trace": [
+        "nxt = os.open(..., dir_fd=fd) returns a new live fd",
+        "os.close(fd) raises before fd = nxt",
+        "finally still sees the old fd and retries os.close(fd)",
+        "nxt is not retained by the function and its caller receives no fd"
+      ],
+      "effect": "A local acquisition can be leaked and an uncertain old numeric descriptor can be retried."
+    },
+    {
+      "id": "leaf-return-before-final-close",
+      "trace": [
+        "return os.open(path.name,...) acquires a leaf and schedules its return",
+        "finally calls os.close(fd) for the last ancestor",
+        "an exception from that close cancels return before the caller obtains the leaf"
+      ],
+      "effect": "The opened leaf is no longer reachable through the caller despite failed cleanup."
+    }
+  ],
+  "observedScope": "These are concrete exceptional source paths. No actual close failure, leak count, successful false-closure claim or runtime failure is inferred.",
+  "callers": [
+    "source_read",
+    "public_meta",
+    "names",
+    "other fixed write/read helpers and GNU input alias parent inspection"
+  ],
+  "requestedBoundedResolution": "Preserve this exact predecessor; explicitly retain every newly acquired fd until ancestor cleanup and signal restoration succeed, do not retry uncertain close, and transfer only one successful returned leaf. Root assigns source ownership; this record performs no repair.",
+  "notChanged": [
+    "No GNU original19 process replay",
+    "No new current-input identity or timestamp allowance",
+    "No payload/action/resource policy change",
+    "No source parser/import or host execution"
+  ],
+  "authorActivity": {
+    "hostCalls": 0,
+    "sourceMutations": 0,
+    "tests": 0
+  }
+}
