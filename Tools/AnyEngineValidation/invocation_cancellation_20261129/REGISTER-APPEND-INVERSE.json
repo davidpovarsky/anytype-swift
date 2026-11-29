@@ -1,0 +1,17 @@
+{
+  "schema": "pinkha-invocation-cancellation-register-append-v1",
+  "path": "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+  "before": {
+    "gitBlob": "4c3e49020c9f569692b757b03d270e9ea829b58a",
+    "bytes": 107799,
+    "sha256": "3b416af0a197583a8e377b6ad8bcf47bf29b19140d95e59b52eab13834b91d45"
+  },
+  "after": {
+    "gitBlob": "d25b547b31f14a43d3acf51b9a1c43e8550179c5",
+    "bytes": 110506,
+    "sha256": "1eea4f9d071c90868c8d36f7fd4dbc7067a5160ae2fbcce6357138a8821c99dc"
+  },
+  "exactAppend": "\n## 2026-11-29 — Invocation cancellation registration races\n\nThe owner-authorized W1 implementation is isolated on\n`codex/chatgpt-wave15-w1-invocation-cancellation-20261129`, based exactly on\n`80c2111f01ddb16ccce96d2f84c033a1eb1056f0`.\nThe production path\n`Modules/ProtobufMessages/Sources/WithUncancellableHandler.swift` is\nupstream-owned. Fresh upstream `develop` resolved to\n`d857b23ea540be33d6faab4f7a7a1a260ab578c1`; its entire helper is identical\nto the base blob `aecea43732aabf3b42dc6b74e86bfccd632c273f`. The current explicit instruction\nauthorizes this production helper and finite regression controls. This entry\nrecords that existing authorization, not an additional runtime or integration grant.\n\nCancellation could occur before either the continuation or task registration,\nand the original box did not remember it. A downstream wrapper cannot repair\nthe original box's missed transition or cancel the task it attaches later.\nThe replacement `38360897fff22c11cc36efc91ae5eaf5279fe8fa` records cancellation and terminal\ncompletion under one Foundation NSLock, refuses operation admission after\ncancellation, cancels a late-attached task, and performs task cancellation and\ncontinuation resumption after unlocking. Its public signature remains exact.\nFoundation NSLock is already used by the adjacent invocation completion owner;\nit also permits the exact helper to be compiled on Linux without a fake os shim.\n\nEight new controls in the existing ProtobufMessages test target cover both\nregistration races, already-cancelled public invocation, cooperative cancellation\nafter admission, first success/error, concurrent exactly-once completion and\nordinary public values/errors. A conditional standalone entry runs the same\ncase bodies without Swift Testing or package dependencies. There are no sleeps,\ninfinite fake RPCs, account operations or source/network reads in these controls.\nEvery explicit worker has finite gates and is joined.\n\nThe complete originals, five-rule source inverse, closed selection and exact\ntwo-file compiler recipe are retained under\n`Tools/AnyEngineValidation/invocation_cancellation_20261129`. Compilation and all eight controls are NOT_RUN at source\nfreeze. Invocation.swift, native completion ownership, generated APIs, native\nAccount.Select format work, persisted accounts and active source maps remain\nunchanged. Already-admitted work must cooperate with cancellation; this change\ndoes not force a native RPC to stop and does not diagnose the old T2-L relaunch\nstorage timeout. Rollback restores only the whole original helper, removes\nthis one new test file, and reverses this exact register append. Existing\nhistories and acceptance receipts remain retained.\n",
+  "beforeWholePrefixPreserved": true,
+  "reverse": "Remove the exact trailing append once; require the complete before Git blob, length and SHA256."
+}

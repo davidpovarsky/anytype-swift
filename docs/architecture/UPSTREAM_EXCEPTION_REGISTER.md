@@ -692,3 +692,45 @@ The three DEBUG seams supply per-instance owner effects, a controlled WorkspaceO
 Update only SOURCE_REFACTOR_MAP replacementBlob indices15/133/139 and append the changed test file's own original586 mapping at index144 (row145). Preserve all144 existing metadata, the complete register prefix, all package/SDK/native pins, current61 App test source paths, Stage1-10 and the historical warm22-method/34-case plus four-UI selection. The new finite profile selects exactly four real methods/five literal cases in the same already-linked test file, retains original compiler/enumeration/result validators and positive command custody, and constructs no Consumer or process runner. Runtime readiness and the final source/SDK/native/product tuple remain closed/unbound.
 
 Both bounded peer reviews and full literal inverses are retained under docs/validation/20261127-account-runtime-source. No compiler, Swift test, simulator, account operation or native runtime was executed for this source packet. Root must run the actual full145 source-retention gate on the composed tree; a future current-source App compile and original raw enumeration/xcresult are still required. These component cases do not replace native AccountSelect/Stop, SpaceView/Participant authority, SDK/transport drain, persistent-account, dual-engine/UI or physical-device acceptance.
+
+## 2026-11-29 — Invocation cancellation registration races
+
+The owner-authorized W1 implementation is isolated on
+`codex/chatgpt-wave15-w1-invocation-cancellation-20261129`, based exactly on
+`80c2111f01ddb16ccce96d2f84c033a1eb1056f0`.
+The production path
+`Modules/ProtobufMessages/Sources/WithUncancellableHandler.swift` is
+upstream-owned. Fresh upstream `develop` resolved to
+`d857b23ea540be33d6faab4f7a7a1a260ab578c1`; its entire helper is identical
+to the base blob `aecea43732aabf3b42dc6b74e86bfccd632c273f`. The current explicit instruction
+authorizes this production helper and finite regression controls. This entry
+records that existing authorization, not an additional runtime or integration grant.
+
+Cancellation could occur before either the continuation or task registration,
+and the original box did not remember it. A downstream wrapper cannot repair
+the original box's missed transition or cancel the task it attaches later.
+The replacement `38360897fff22c11cc36efc91ae5eaf5279fe8fa` records cancellation and terminal
+completion under one Foundation NSLock, refuses operation admission after
+cancellation, cancels a late-attached task, and performs task cancellation and
+continuation resumption after unlocking. Its public signature remains exact.
+Foundation NSLock is already used by the adjacent invocation completion owner;
+it also permits the exact helper to be compiled on Linux without a fake os shim.
+
+Eight new controls in the existing ProtobufMessages test target cover both
+registration races, already-cancelled public invocation, cooperative cancellation
+after admission, first success/error, concurrent exactly-once completion and
+ordinary public values/errors. A conditional standalone entry runs the same
+case bodies without Swift Testing or package dependencies. There are no sleeps,
+infinite fake RPCs, account operations or source/network reads in these controls.
+Every explicit worker has finite gates and is joined.
+
+The complete originals, five-rule source inverse, closed selection and exact
+two-file compiler recipe are retained under
+`Tools/AnyEngineValidation/invocation_cancellation_20261129`. Compilation and all eight controls are NOT_RUN at source
+freeze. Invocation.swift, native completion ownership, generated APIs, native
+Account.Select format work, persisted accounts and active source maps remain
+unchanged. Already-admitted work must cooperate with cancellation; this change
+does not force a native RPC to stop and does not diagnose the old T2-L relaunch
+storage timeout. Rollback restores only the whole original helper, removes
+this one new test file, and reverses this exact register append. Existing
+histories and acceptance receipts remain retained.

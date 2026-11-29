@@ -1,0 +1,134 @@
+{
+  "schema": "pinkha-invocation-cancellation-two-source-test-recipe-v1",
+  "status": "SOURCE_ONLY_RUNTIME_REQUIRES_ROOT_OWNED_FRESH_ADMISSION",
+  "production": {
+    "gitBlob": "38360897fff22c11cc36efc91ae5eaf5279fe8fa",
+    "bytes": 3606,
+    "sha256": "139e03ef7e5b3b1068cfd547c024774193a071d38fbc4217f978c43eabe80ac0"
+  },
+  "regression": {
+    "gitBlob": "86e51c8434209bcd241cd5d1d6fecd4abc4daa68",
+    "bytes": 18075,
+    "sha256": "c72712bf249376f3cc1ca024593ed1530378ddf9c0e2d022e31a99a4d037dd83"
+  },
+  "sourceBytes": 21681,
+  "onlyStagedSourceNames": [
+    "WithUncancellableHandler.swift",
+    "WithUncancellableHandlerCancellationTests.swift"
+  ],
+  "compileArgv": [
+    "<Root-qualified-existing-absolute-swiftc>",
+    "-swift-version",
+    "6",
+    "-parse-as-library",
+    "-D",
+    "INVOCATION_CANCELLATION_STANDALONE",
+    "-module-name",
+    "ProtobufMessagesCancellationRegression",
+    "-module-cache-path",
+    "<exclusive-owned-module-cache>",
+    "<exclusive-owned-preparation>/WithUncancellableHandler.swift",
+    "<exclusive-owned-preparation>/WithUncancellableHandlerCancellationTests.swift",
+    "-o",
+    "<exclusive-owned-build>/invocation-cancellation-regression"
+  ],
+  "runArgv": [
+    "<whole-verified-owned-build>/invocation-cancellation-regression"
+  ],
+  "environment": {
+    "temporaryDirectory": "Root-owned private DEV temporary directory on Oracle or existing admitted Mac scratch",
+    "home": "Preserve existing HOME; do not repurpose it",
+    "network": "No dependency resolution or downloads required by this recipe"
+  },
+  "requiredModules": [
+    "Swift standard library",
+    "Foundation",
+    "Dispatch"
+  ],
+  "externalPackages": [],
+  "packageResolution": false,
+  "swiftPM": false,
+  "LibXCFramework": false,
+  "toolchain": {
+    "observedLocatorOnly": "/usr/local/bin/swiftc -> /mnt/development/tooling/swiftly/toolchains/6.4.3/usr/bin/swiftc",
+    "actualVersionAndBinaryQualification": "Root prerequisite; the locator is not compiler execution evidence",
+    "alternateApple": "The same two sources and flags can use an already-qualified xcrun-selected swiftc; no iOS SDK, simulator, signing or package graph is needed. Current Mac storage is blocked."
+  },
+  "bounds": {
+    "caseCount": 8,
+    "childCases": 0,
+    "concurrentIterations": 8,
+    "eachGateSeconds": 5,
+    "unboundedFakeRPCs": 0,
+    "sleeps": 0,
+    "compilerAndRunnerDeadline": "Set and enforce finite Root-owned separate compiler/runner deadlines, process-group closure, RSS and file caps before dispatch; no runtime grant or fit claim is conveyed by this source recipe."
+  },
+  "expectedStdout": {
+    "schema": "pinkha-invocation-cancellation-regression-v1",
+    "status": "PASS_EXACT_HELPER_EIGHT_CONTROLS",
+    "controlCount": 8,
+    "failureCount": 0,
+    "concurrentIterations": 8,
+    "controls": [
+      {
+        "name": "alreadyCancelledCallerDoesNotStartOperation",
+        "status": "PASS"
+      },
+      {
+        "name": "cancellationBeforeContinuationInstallationIsRemembered",
+        "status": "PASS"
+      },
+      {
+        "name": "cancellationBetweenContinuationAndTaskInstallationIsRemembered",
+        "status": "PASS"
+      },
+      {
+        "name": "admittedOperationIsCancelledCooperatively",
+        "status": "PASS"
+      },
+      {
+        "name": "successBeforeLateCancellationWins",
+        "status": "PASS"
+      },
+      {
+        "name": "failureBeforeLateCancellationWins",
+        "status": "PASS"
+      },
+      {
+        "name": "concurrentCompletionAndCancellationResumeExactlyOnce",
+        "status": "PASS"
+      },
+      {
+        "name": "publicSuccessAndOriginalErrorArePreserved",
+        "status": "PASS"
+      }
+    ],
+    "nativeRPCs": 0,
+    "accountReadsOrWrites": 0,
+    "fullApplicationAcceptance": false
+  },
+  "normalPackageRoute": {
+    "testFile": "Modules/ProtobufMessages/Tests/ProtobufMessagesTests/InvocationTests/WithUncancellableHandlerCancellationTests.swift",
+    "suite": "WithUncancellableHandlerCancellationTests",
+    "selectedMethods": [
+      "alreadyCancelledCallerDoesNotStartOperation",
+      "cancellationBeforeContinuationInstallationIsRemembered",
+      "cancellationBetweenContinuationAndTaskInstallationIsRemembered",
+      "admittedOperationIsCancelledCooperatively",
+      "successBeforeLateCancellationWins",
+      "failureBeforeLateCancellationWins",
+      "concurrentCompletionAndCancellationResumeExactlyOnce",
+      "publicSuccessAndOriginalErrorArePreserved"
+    ],
+    "exclude": "Do not select InvocationTests.testForLockInvoke or any other existing suite. Its infinite fake RPC is not an admissible control for this task.",
+    "requires": "Existing complete qualified Apple package dependencies if this optional package route is chosen. The dependency-free direct swiftc route is smaller."
+  },
+  "requiredRetention": [
+    "Exact complete original compiler and runner job envelopes, stdout/stderr and exit codes",
+    "Toolchain/driver and two source identities before and after",
+    "Real executable identity and owned process-group closure",
+    "All eight named PASS rows; no skipped or missing case",
+    "Original failures remain immutable if any check fails"
+  ],
+  "scope": "Only cancellation helper behavior and Swift 6 compilation of these exact source bytes. No native Account.Select, T2-L, app, device, module-wide, independent-account, cloud or deployment acceptance."
+}

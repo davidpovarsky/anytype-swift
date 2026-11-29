@@ -1,0 +1,102 @@
+{
+  "schema": "pinkha-invocation-cancellation-source-inverse-v1",
+  "status": "EXACT_SOURCE_FORWARD_AND_REVERSE_ONLY_NOT_COMPILED",
+  "repository": "davidpovarsky/anytype-swift",
+  "baseCommit": "80c2111f01ddb16ccce96d2f84c033a1eb1056f0",
+  "upstream": {
+    "repository": "anyproto/anytype-swift",
+    "ref": "develop",
+    "resolvedCommit": "d857b23ea540be33d6faab4f7a7a1a260ab578c1",
+    "originalHelper": {
+      "gitBlob": "aecea43732aabf3b42dc6b74e86bfccd632c273f",
+      "bytes": 1658,
+      "sha256": "269f64eee36fa594015c1a68c8074f4a2d7cfe201bbbd97241b3e6a91da5ee69"
+    },
+    "wholeBytesEqualToBase": true
+  },
+  "path": "Modules/ProtobufMessages/Sources/WithUncancellableHandler.swift",
+  "before": {
+    "gitBlob": "aecea43732aabf3b42dc6b74e86bfccd632c273f",
+    "bytes": 1658,
+    "sha256": "269f64eee36fa594015c1a68c8074f4a2d7cfe201bbbd97241b3e6a91da5ee69"
+  },
+  "after": {
+    "gitBlob": "38360897fff22c11cc36efc91ae5eaf5279fe8fa",
+    "bytes": 3606,
+    "sha256": "139e03ef7e5b3b1068cfd547c024774193a071d38fbc4217f978c43eabe80ac0"
+  },
+  "rules": [
+    {
+      "index": 1,
+      "occurrences": 1,
+      "old": "import Foundation\nimport os\n\n",
+      "new": "import Foundation\n\n/// Cancels the awaiting caller without pretending that already-admitted work\n/// has stopped. The operation must cooperate with cancellation after admission.\n"
+    },
+    {
+      "index": 2,
+      "occurrences": 1,
+      "old": "    let box = ResumeBox<T>()\n",
+      "new": "    let box = UncancellableResumeBox<T>()\n"
+    },
+    {
+      "index": 3,
+      "occurrences": 1,
+      "old": "\n            box.setContinuation(cont)\n",
+      "new": "            guard box.setContinuation(cont) else { return }\n"
+    },
+    {
+      "index": 4,
+      "occurrences": 1,
+      "old": "            let task = Task<Void, Never> {\n                do {",
+      "new": "            let task = Task<Void, Never> {\n                guard box.beginOperation() else { return }\n                do {"
+    },
+    {
+      "index": 5,
+      "occurrences": 1,
+      "old": "private final class ResumeBox<T: Sendable>: @unchecked Sendable {\n    private let lock = OSAllocatedUnfairLock()\n    private var cont: CheckedContinuation<T, Error>?\n    private var task: Task<Void, Never>?\n\n    func setContinuation(_ c: CheckedContinuation<T, Error>) {\n        lock.withLock { cont = c }\n    }\n\n    func setTask(_ t: Task<Void, Never>) {\n        lock.withLock { task = t }\n    }\n\n    func resume(returning value: T) {\n        lock.withLock {\n            guard let c = cont else { return }\n            cont = nil\n            c.resume(returning: value)\n        }\n    }\n\n    func resume(throwing error: Error) {\n        lock.withLock {\n            guard let c = cont else { return }\n            cont = nil\n            c.resume(throwing: error)\n        }\n    }\n\n    func cancelAndFail() {\n        lock.withLock {\n            task?.cancel()\n        }\n        resume(throwing: CancellationError())\n    }\n}\n",
+      "new": "/// Internal so the registration races can be exercised without timing sleeps.\n/// All state belongs to this lock; cancellation and continuation callbacks run\n/// only after it is released.\nfinal class UncancellableResumeBox<T: Sendable>: @unchecked Sendable {\n    private let lock = NSLock()\n    private var cont: CheckedContinuation<T, Error>?\n    private var task: Task<Void, Never>?\n    private var cancelled = false\n    private var completed = false\n    private var operationStarted = false\n\n    @discardableResult\n    func setContinuation(_ c: CheckedContinuation<T, Error>) -> Bool {\n        lock.lock()\n        let accepted = !completed && !cancelled\n        if accepted {\n            precondition(cont == nil, \"The continuation is installed once\")\n            cont = c\n        }\n        lock.unlock()\n\n        if !accepted {\n            c.resume(throwing: CancellationError())\n        }\n        return accepted\n    }\n\n    /// This is the admission point. Cancellation after it is cooperative.\n    func beginOperation() -> Bool {\n        lock.lock()\n        let admitted = cont != nil && !completed && !cancelled && !operationStarted\n        if admitted {\n            operationStarted = true\n        }\n        lock.unlock()\n        return admitted\n    }\n\n    func setTask(_ t: Task<Void, Never>) {\n        lock.lock()\n        let shouldCancel = cancelled\n        if !completed {\n            task = t\n        }\n        lock.unlock()\n\n        if shouldCancel {\n            t.cancel()\n        }\n    }\n\n    @discardableResult\n    func resume(returning value: T) -> Bool {\n        guard let c = takeContinuation() else { return false }\n        c.resume(returning: value)\n        return true\n    }\n\n    @discardableResult\n    func resume(throwing error: Error) -> Bool {\n        guard let c = takeContinuation() else { return false }\n        c.resume(throwing: error)\n        return true\n    }\n\n    private func takeContinuation() -> CheckedContinuation<T, Error>? {\n        lock.lock()\n        guard !completed, let c = cont else {\n            lock.unlock()\n            return nil\n        }\n        completed = true\n        cont = nil\n        task = nil\n        lock.unlock()\n        return c\n    }\n\n    @discardableResult\n    func cancelAndFail() -> Bool {\n        lock.lock()\n        guard !completed else {\n            lock.unlock()\n            return false\n        }\n        cancelled = true\n        completed = true\n        let c = cont\n        let t = task\n        cont = nil\n        task = nil\n        lock.unlock()\n\n        t?.cancel()\n        c?.resume(throwing: CancellationError())\n        return true\n    }\n}\n"
+    }
+  ],
+  "forwardWholeExact": true,
+  "reverseWholeExact": true,
+  "testAddition": {
+    "path": "Modules/ProtobufMessages/Tests/ProtobufMessagesTests/InvocationTests/WithUncancellableHandlerCancellationTests.swift",
+    "before": "ABSENT_IN_BASE_COMPLETE_MODULE_TREE",
+    "after": {
+      "gitBlob": "86e51c8434209bcd241cd5d1d6fecd4abc4daa68",
+      "bytes": 18075,
+      "sha256": "c72712bf249376f3cc1ca024593ed1530378ddf9c0e2d022e31a99a4d037dd83"
+    },
+    "parents": [
+      "alreadyCancelledCallerDoesNotStartOperation",
+      "cancellationBeforeContinuationInstallationIsRemembered",
+      "cancellationBetweenContinuationAndTaskInstallationIsRemembered",
+      "admittedOperationIsCancelledCooperatively",
+      "successBeforeLateCancellationWins",
+      "failureBeforeLateCancellationWins",
+      "concurrentCompletionAndCancellationResumeExactlyOnce",
+      "publicSuccessAndOriginalErrorArePreserved"
+    ],
+    "children": 0,
+    "deleteOnlyThisNewFileForInverse": true
+  },
+  "untouched": {
+    "invocation": {
+      "gitBlob": "edc1e5ea79a2153068d80f8b7df1d7b906621e64",
+      "bytes": 6233,
+      "sha256": "bff284fa8a6c02ad95f39aea0da28660567f47625ec351dcec1d0dce8255836e"
+    },
+    "dispatchBinding": {
+      "gitBlob": "7f6862925605de7a15220f6c44dbf4d6d884113d",
+      "bytes": 3025,
+      "sha256": "e304f05ed114342795dbc3a603490311142d63f9a6a156bdcdafd68743e710cb"
+    },
+    "modulePackage": {
+      "gitBlob": "b688ee88408f58af27ca2183646ebd160384fe46",
+      "bytes": 2513,
+      "sha256": "1cc18e497d8385c9f6a34c039aac3678b72963507f095567660a1fa51db64220"
+    }
+  },
+  "compilerOrTestExecutions": 0,
+  "accountOrNativeActions": 0
+}
