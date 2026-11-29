@@ -1,0 +1,91 @@
+{
+  "definingSources": [
+    {
+      "bytes": 14014,
+      "gitBlob": "06ac9ddc614311023c0cef882788cb200c27d0f9",
+      "path": "internal/migrationintent/store.go",
+      "sha256": "5bfecfd33940b932907f6208398009bfd1ba90e597402c84467187384e4dda15"
+    },
+    {
+      "bytes": 10078,
+      "gitBlob": "d03305bbc5f2e7e8b69db364f2f5758d365ab709",
+      "path": "internal/migrationintent/structural_activation.go",
+      "sha256": "992f2cc9f6744eacf2e40f361beb5b990eba24bc79858d3ef908528e01c07449"
+    },
+    {
+      "bytes": 13041,
+      "gitBlob": "172b4b6bd5574430ff3a232ed1d13cf1aff5a4a0",
+      "path": "internal/migrationintent/structural_activation_test.go",
+      "sha256": "19611c740c4ffa94c063084923596baf0787c70db7e69b1d5a4139cb6f877be9"
+    }
+  ],
+  "execution": "No host, parser, compiler, DB tests, runtime map or capability activation authorized by this source request.",
+  "interface": {
+    "bindingType": "StructuralEditorGroupBinding",
+    "errors": [
+      "ErrStructuralEditorGroupBinding",
+      "ErrStructuralEditorGroupJournal",
+      "ErrStructuralEditorGroupCollision",
+      "ErrStructuralEditorGroupTransaction"
+    ],
+    "fields": [
+      "Contract string; Grammar string; Binding StructuralEditorGroupBinding; Fingerprint string",
+      "EpochCID string; SeedActivationCID string; SeedSHA256 string; ExpectedProjectionSHA256 string",
+      "NativeParents []string; ChangeID string; Raw []byte; RawSHA256 string; Payload []byte; PayloadSHA256 string; Timestamp int64"
+    ],
+    "methods": [
+      "CheckStructuralEditorGroupBinding(binding StructuralEditorGroupBinding) error",
+      "StructuralEditorGroupFingerprint(binding StructuralEditorGroupBinding, epochCID string, seedActivationCID string, seedSHA256 string, expectedProjectionSHA256 string, nativeParents []string, payload []byte) (string,error)",
+      "LoadStructuralEditorGroup(ctx context.Context, binding StructuralEditorGroupBinding) (*PreparedStructuralEditorGroup,error)",
+      "ReserveStructuralEditorGroup(ctx context.Context, proposed *PreparedStructuralEditorGroup) (*PreparedStructuralEditorGroup,error)"
+    ],
+    "noStageMutation": true,
+    "preparedType": "PreparedStructuralEditorGroup",
+    "reusedSentinels": [
+      "ErrNotFound"
+    ]
+  },
+  "isolation": [
+    "Add two new files only; original Store, Prepared/stageKey/Reserve, old activation grammar and every accepted fixture remain byte-identical.",
+    "Reuse the existing private destination Store collection with a disjoint structural-editor-group-v2/<operationID> key namespace; do not register a CRDT dataset or create a second Store identity.",
+    "New StructuralEditorGroupBinding is a distinct named type containing StoreID, AccountID, SpaceID, ObjectID, OperationID, with the same real Store identity equality and bounded ID rules. No alias makes a group reservation an old activation reservation.",
+    "Use a distinct contract pinkha-structural-editor-group-journal-v2 and fixed payload grammar string pinkha-structural-editor-v2. Do not import Object/structural or pretend to validate their native operation grammar.",
+    "Do not overload SeedSHA256 with a group digest: EpochCID, SeedActivationCID, SeedSHA256 and ExpectedProjectionSHA256 each retain their explicit meaning."
+  ],
+  "limits": {
+    "encodedEntryBytes": 4194304,
+    "idBytes": 1024,
+    "identities": "nonempty valid UTF8 without NUL; StoreID/OperationID/all SHA256 fields lowercase canonical64 hex; EpochCID and SeedActivationCID distinct from object/root and from each other; ChangeID distinct from object, epoch, seed and every parent",
+    "parentOrder": "nonempty, sorted, unique, individually valid; no parent equals proposed ChangeID",
+    "parents": 32,
+    "payloadBytes": 1048576,
+    "rawBytes": 1048576,
+    "timestamp": "positive int64; native producer separately proves original signed timestamp correspondence",
+    "wholeBeforeAllocation": "Check every individual byte-vector/count/ID bound before canonical encoding or caller-vector copies. These are owned allocation bounds, not any-store FindId materialization or RSS bounds."
+  },
+  "nativeProducerObligations": [
+    "The future Object producer verifies current signed explicit epoch, complete current frontier and fixed semantic projection under the actual tree/current-writer gate; it never accepts this journal entry as authority.",
+    "It resolves actual candidate native IDs from the first signed envelope, validates the whole group and inverse against exact current owned receipts, then reserves. Commit rechecks exact original current parents/precondition and calls the existing native prepared guard once.",
+    "Uncertain native replies reconcile the original envelope in actual native history. Journal success is neither native append success nor final global conflict acceptance.",
+    "Historical read-only replay remains independent of this local Store identity and private journal."
+  ],
+  "path": "internal/migrationintent/structural_editor_group.go",
+  "requiredControls": [
+    "Real disposable any-store/v2 DB with original Store.Open and explicit full-checkpoint durability: first reservation, same immutable request with a distinct proposed envelope/time returns first exact bytes; cold reopen retains binding and first envelope.",
+    "Meaningful duplicate immutable collisions for changed epoch, seed CID/hash, expected projection hash, parent vector, payload, binding/operation namespace, with unchanged stored entry.",
+    "Actual logical commit followed by injected Flush failure and successful retry preserving first envelope and requiring a second durability call.",
+    "Ambient ReadTx and WriteTx refusal, cancellation, owned output bytes; do not execute original accepted test methods.",
+    "Closed canonical stored body, wrong contract/grammar, bad SHA/ID/order/count, payload/raw/encoded-size boundaries. Each refusal must be reachable at its stated layer, without a different independent failing precondition masking it."
+  ],
+  "schema": "pinkha-structural-editor-group-journal-implementation-contract-v1",
+  "semantics": [
+    "Fingerprint includes exact contract/grammar/binding/epoch/seed identity and SHA/expected-projection SHA/sorted parents/payload SHA. It excludes the proposed native ChangeID/raw bytes/raw SHA/timestamp, so repeated prepare can return the first envelope even if a losing proposal has a fresh signature/time.",
+    "Reserve owns exactly one WriteTx, refuses any ambient read or write transaction, inserts on the disjoint unique operation key, reads/validates the canonical stored entry inside that transaction, compares every immutable input including complete payload/parents, commits, then repeats the original EnsureDurable(ctx) full checkpoint barrier.",
+    "Raw and payload hashes must match their complete retained bytes. The private journal supplies no CID/signature/ACL or current-head proof; production Object revalidates those independently before any append.",
+    "After insertion failure/commit failure/Flush failure, return no append authority. Logical commit followed by Flush failure may leave a loadable first envelope; retry Reserve must return that same envelope and repeat the durability barrier.",
+    "Load owns and closes a ReadTx, returns owned decoded byte/slice values, refuses unknown/duplicate/noncanonical body JSON and wrong complete binding, and does not itself establish durability.",
+    "No mutation of the first entry, stage advancement, native tree write, status certification or projection/current-writer boolean is provided by this journal."
+  ],
+  "status": "ISOLATED_SOURCE_IMPLEMENTATION_REQUEST_NO_NATIVE_AUTHORITY_OR_RUNTIME",
+  "testPath": "internal/migrationintent/structural_editor_group_test.go"
+}
