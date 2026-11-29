@@ -1,0 +1,121 @@
+{
+  "schema": "pinkha-current-swift22-authentic-seed-full-inverse-v1",
+  "repository": "davidpovarsky/anytype-swift",
+  "baseCommit": "a08d607ed142872fe348ab641a88160d832c757a",
+  "files": [
+    {
+      "path": "Tools/CurrentAnySwiftAcceptance/run_current_swift.py",
+      "mode": "100644",
+      "before": {
+        "bytes": 33445,
+        "sha256": "fade06a7daf9e64c9175f7c4f3484ba85f27907c5fbd7f22ae2fa7c167c20f54",
+        "gitBlob": "57954945035bc710ee3470de05a754116a70b5c2"
+      },
+      "after": {
+        "bytes": 37005,
+        "sha256": "c4284a57acf30b63329d1dc845b515a8a0a394e008e26ad8d20fe58636805fbf",
+        "gitBlob": "f0806740eeb7adae2c77f43002045879d2d417d3"
+      },
+      "operations": [
+        {
+          "offset": 14431,
+          "before": "def qualify_resolution(root, work, package, spec, graph_raw, lock_raw):",
+          "after": "def seed_resolution_lock(root, evidence, package, original, spec):\n    # This is an authenticated original input, never a claimed resolver output.\n    seed_row = spec[\"resolution\"][\"seed\"]\n    source = whole(root / seed_row[\"path\"])\n    require(len(source) == seed_row[\"bytes\"] and digest(source) == seed_row[\"sha256\"]\n            and git_blob(source) == seed_row[\"gitBlob\"], \"authentic Main56 seed differs\")\n    require(len(pins(source)) == 56, \"authentic Main56 pin count differs\")\n    target = root / \"Modules\" / package / \"Package.resolved\"\n    require(whole(target) == original, \"original cohort lock changed before seed\")\n    before = target.lstat()\n    fields = (\"st_dev\", \"st_ino\", \"st_mode\", \"st_uid\", \"st_gid\",\n              \"st_nlink\", \"st_size\", \"st_mtime_ns\", \"st_ctime_ns\")\n    require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1,\n            \"private regular cohort lock required\")\n    preserved = write(evidence / \"locks\" / \"seed-input\" / (package + \".Package.resolved\"), source)\n    descriptor = os.open(target, os.O_WRONLY | os.O_NOFOLLOW)\n    try:\n        opened = os.fstat(descriptor)\n        require(all(getattr(before, k) == getattr(opened, k) for k in fields)\n                and all(getattr(before, k) == getattr(target.lstat(), k) for k in fields),\n                \"cohort lock identity changed before exact seed copy\")\n        os.ftruncate(descriptor, 0)\n        remaining = memoryview(source)\n        while remaining:\n            count = os.write(descriptor, remaining)\n            require(count > 0, \"short authentic seed write\")\n            remaining = remaining[count:]\n        os.fsync(descriptor)\n        copied = os.fstat(descriptor)\n        require(all(getattr(before, k) == getattr(copied, k) for k in\n                    (\"st_dev\", \"st_ino\", \"st_mode\", \"st_uid\", \"st_gid\", \"st_nlink\")),\n                \"cohort seed copy changed original file identity or permissions\")\n    finally:\n        os.close(descriptor)\n    require(whole(target) == source, \"whole authentic seed readback differs\")\n    return preserved\n\n\ndef qualify_resolution(root, work, package, spec, graph_raw, lock_raw):",
+          "reason": "Add finite whole authenticated Main56 input copy, preserving original cohort beforeimage and metadata."
+        },
+        {
+          "offset": 26623,
+          "before": "            require(all(flag in help_text for flag in\n                        (\"--scratch-path\", \"--cache-path\", \"--config-path\", \"--security-path\")),\n                    \"installed original SwiftPM does not expose bounded path routing\")",
+          "after": "            require(all(flag in help_text for flag in\n                        (\"--scratch-path\", \"--cache-path\", \"--config-path\", \"--security-path\")),\n                    \"installed original SwiftPM does not expose bounded path routing\")\n            if verb == \"package\":\n                require(\"--disable-experimental-prebuilts\" in help_text,\n                        \"installed SwiftPM lacks the reviewed complete source-graph mode\")",
+          "reason": "Authenticate installed supported graph observation flag from the existing help command."
+        },
+        {
+          "offset": 28317,
+          "before": "            common = swift_args(root, work, name)\n            owner.run([\"swift\", \"package\", *common, \"resolve\"], label + \"-resolve\",\n                      POLICY[\"resolveSeconds\"])\n            lock = whole(root / \"Modules\" / name / \"Package.resolved\")\n            resolved[name] = lock\n            receipt[\"dependencyResolution\"][name] = {\n                \"originalLock\": write(evidence / \"locks\" / \"resolved\" / (name + \".Package.resolved\"), lock)}\n            graph = owner.run([\"swift\", \"package\", *common, \"--force-resolved-versions\",\n                               \"show-dependencies\", \"--format\", \"json\"], label + \"-graph\", 60)",
+          "after": "            common = swift_args(root, work, name)\n            observation = [*common, \"--disable-experimental-prebuilts\"]\n            receipt[\"dependencyResolution\"][name] = {\n                \"seedInput\": seed_resolution_lock(root, evidence, name, locks[name], spec)}\n            resolution_started = time.monotonic()\n            owner.run([\"swift\", \"package\", *observation, \"resolve\"], label + \"-resolve\",\n                      POLICY[\"resolveSeconds\"])\n            generated = whole(root / \"Modules\" / name / \"Package.resolved\")\n            receipt[\"dependencyResolution\"][name][\"seedResolvedOriginal\"] = write(\n                evidence / \"locks\" / \"seed-resolved\" / (name + \".Package.resolved\"), generated)\n            asn1 = spec[\"dependencyPins\"][\"swift-asn1\"][\"state\"]\n            require(asn1 == {\"revision\": \"917b472dbe53ba699cbb0495f9a95a084bc6364d\",\n                             \"version\": \"1.7.4\"}, \"reviewed original ASN1 binding differs\")\n            remaining = POLICY[\"resolveSeconds\"] - (time.monotonic() - resolution_started)\n            require(remaining > 0, \"original aggregate cohort resolution deadline exhausted\")\n            owner.run([\"swift\", \"package\", *observation, \"resolve\", \"swift-asn1\",\n                       \"--version\", asn1[\"version\"]], label + \"-resolve-approved-asn1\", remaining)\n            require(time.monotonic() - resolution_started <= POLICY[\"resolveSeconds\"],\n                    \"original aggregate cohort resolution deadline exceeded\")\n            lock = whole(root / \"Modules\" / name / \"Package.resolved\")\n            resolved[name] = lock\n            receipt[\"dependencyResolution\"][name][\"originalLock\"] = write(\n                evidence / \"locks\" / \"resolved\" / (name + \".Package.resolved\"), lock)\n            graph = owner.run([\"swift\", \"package\", *observation, \"--force-resolved-versions\",\n                               \"show-dependencies\", \"--format\", \"json\"], label + \"-graph\", 60)",
+          "reason": "Genuine normal and one planned approved ASN1 resolve share original 300-second cohort budget; source graph only, original test flags exact."
+        }
+      ]
+    },
+    {
+      "path": "Tools/CurrentAnySwiftAcceptance/inputs.json",
+      "mode": "100644",
+      "before": {
+        "bytes": 289922,
+        "sha256": "2885f69452e0d36d861195ae21f5551f5b866e28e0252970d50c3bf98a61bbb0",
+        "gitBlob": "13de2dfd111eaf875e2811ab65de07cecb780c56"
+      },
+      "after": {
+        "bytes": 291388,
+        "sha256": "5fcb7fa6ed2fff51b2d65ede8a2dfa4422d1ffe1a4adb69e7744adb030c43ba5",
+        "gitBlob": "ec9a89de7fa07ab828e7313e9c35dc48fee0f3a4"
+      },
+      "operations": [
+        {
+          "path": [
+            "controlInputs",
+            "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+          ],
+          "beforeAbsent": true,
+          "after": {
+            "bytes": 15183,
+            "sha256": "01be58812e6f2c0bd6c8da464f8242a2d986d39db51cf85f8febe721ef83a11f",
+            "gitBlob": "e9996cd53b508036c0db6f48b9cbc2dcd39e31ee",
+            "mode": "100644"
+          }
+        },
+        {
+          "path": [
+            "resolution"
+          ],
+          "before": {
+            "strategy": "Original swift package resolve, original complete manifests and private path routing; all actual lock pins must match the authenticated map and complete original dependency graph/checkout state. Old whole locks preserved; only four root package locks may change. No handwritten generated lock or originHash.",
+            "historicalLockInputs": [
+              "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+              "Modules/PinkhaAnyHanlin/Package.resolved",
+              "Modules/PinkhaAnyHost/Package.resolved",
+              "Modules/PinkhaAnyEngine/Package.resolved",
+              "Modules/PinkhaAnyUI/Package.resolved"
+            ],
+            "forbidden": "No package manifest reduction, stub SDK/native, arbitrary dependency revision, or test omission."
+          },
+          "after": {
+            "strategy": "Preserve each original cohort lock. Copy the authentic Main56 lock whole as an input seed, without editing originHash or pin rows. Run original normal resolve followed by one planned swift-asn1 --version 1.7.4 resolve, both under the same original 300-second cohort deadline. Preserve both genuine generated locks. Resolve/graph use the installed --disable-experimental-prebuilts source-graph observation mode; original test commands retain their flags and default macro behavior. All final approved pins, complete source graph and checkout-state joins remain strict.",
+            "historicalLockInputs": [
+              "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+              "Modules/PinkhaAnyHanlin/Package.resolved",
+              "Modules/PinkhaAnyHost/Package.resolved",
+              "Modules/PinkhaAnyEngine/Package.resolved",
+              "Modules/PinkhaAnyUI/Package.resolved"
+            ],
+            "forbidden": "No package manifest reduction, stub SDK/native, arbitrary dependency revision, or test omission.",
+            "seed": {
+              "path": "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+              "bytes": 15183,
+              "sha256": "01be58812e6f2c0bd6c8da464f8242a2d986d39db51cf85f8febe721ef83a11f",
+              "gitBlob": "e9996cd53b508036c0db6f48b9cbc2dcd39e31ee",
+              "mode": "100644",
+              "originalPinCount": 56,
+              "sourceCommit": "a08d607ed142872fe348ab641a88160d832c757a",
+              "inputOnly": true
+            },
+            "plannedResolverOverride": {
+              "identity": "swift-asn1",
+              "version": "1.7.4",
+              "revision": "917b472dbe53ba699cbb0495f9a95a084bc6364d",
+              "source": "Unchanged approved original Modules/PinkhaAnyHanlin/Package.resolved pin",
+              "callsPerCohort": 1
+            },
+            "commandAccounting": {
+              "originalDirectCalls": 36,
+              "selectedDirectCalls": 40,
+              "unchangedMaximumCommands": 48,
+              "perCohortAggregateResolveSeconds": 300,
+              "unchangedPhaseSeconds": 6600
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

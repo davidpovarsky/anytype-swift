@@ -1,0 +1,73 @@
+{
+  "schema": "any22-authentic-testplan-independent-peer-v1",
+  "status": "PASS_SOURCE_ONLY",
+  "repository": "davidpovarsky/anytype-swift",
+  "baseCommit": "69f6a50df6dbe54a6f7902e6fae7d8b3051dff47",
+  "baseTree": "0f0ed5910f116931ff5434d3a97f788e0abad56c",
+  "projectedTree": "f46cd1715c73b280f65d1cefe6571e5dcf0902f4",
+  "sources": {
+    "handoff": {
+      "gitBlob": "c8576a747d8f7d6cb4eca46f58d3988d9d9a6527",
+      "sha256": "d7e37fe4dcf01c8c86c9f3772a56e0ceae4ea3d0a92b44d0c9a9711d01ce5126"
+    },
+    "inverse": {
+      "gitBlob": "90e1503d79bfe3d6ab6fa16f849828ea9a6f1940",
+      "sha256": "b094b9f7b89aaeaa8b55e0ff98e4006fe04d458b46cdbfea3b8f46841ecfda51"
+    },
+    "proof": {
+      "gitBlob": "ce7c83b0499118dabcc3710456d7600f56bf8f29",
+      "sha256": "6457ae26c3aa41a0174eac387fe0fa60daea6022c6e766803af60b0cb0bef826"
+    }
+  },
+  "verified": {
+    "wholePrimaryAuthenticPlan": "e13d96dd74abdde06ee747ee5c496964101da477",
+    "planBytes": 1173,
+    "planSHA256": "cf1ae794248a66f594f7d0930b64a2d09222f1fdb61c0ad2464ca189f4cfb636",
+    "allOriginalTargets": [
+      "ProtobufMessagesTests",
+      "DeepLinksTests",
+      "AnytypeCoreTests",
+      "AnytypeTests"
+    ],
+    "allOriginalOptionsPreserved": true,
+    "wholePrimaryScheme": "9196de621e7c3b17dcf84e76d91e8407cf3967f9",
+    "exactSchemeReference": "container:AnytypeTests/AnytypeTests.xctestplan",
+    "allBeforeAfterBodiesAndGitHashes": true,
+    "fullPathForwardInverse": true,
+    "completeTwoRootCensus": {
+      "before": 146,
+      "after": 145,
+      "unchangedNonPlan": 144,
+      "caseFoldLeafCollisionsBefore": 1,
+      "caseFoldLeafCollisionsAfter": 0
+    },
+    "fourSubtreeMerkleRecomputations": {
+      "upperBefore": "88cafbf900578ffe720233cc41539008c6e67a72",
+      "lowerBefore": "8c5805a012ff77dc775e0eea0b5f950de953ae1e",
+      "upperAfter": "3c2f22ba15332e630b30e180bd93d0ec84c674b7",
+      "lowerAfter": "3b183d108541cae5c7b58d0a0408147dc5a6d8fa"
+    },
+    "completeRootPrimaryReadRecomputed": true,
+    "completeRootAfterRecomputed": "f46cd1715c73b280f65d1cefe6571e5dcf0902f4",
+    "rootInverse": "0f0ed5910f116931ff5434d3a97f788e0abad56c"
+  },
+  "semantics": [
+    "Restore the byte-exact authentic four-target plan at the existing scheme spelling.",
+    "Remove only the colliding uppercase plan leaf; all 144 other leaves remain unchanged.",
+    "No caller, selector, tracked_guard, project, scheme, source/pin, environment, resource or permission edits."
+  ],
+  "limitations": [
+    "Current root directories retain both existing case spellings, but their remaining leaf paths do not collide.",
+    "The original failure is not relabeled; no methods were executed by this peer and current runtime remains unqualified.",
+    "Original four-target plan has historical container paths; this correction does not claim fresh Xcode resolution."
+  ],
+  "reviewerDiagnostic": "Initial Merkle check passed Uint8Array to a helper that expects plain arrays. Corrected only reviewer representation; all four subtree and complete root checks then passed.",
+  "candidateExecution": false,
+  "refWrites": false,
+  "hostCalls": false,
+  "evidenceOnlyCorrection": {
+    "supersedes": "29584b0c1bd0898266e77d1d44b61831b26b0bd7",
+    "originalRetained": true,
+    "reason": "Reviewer object reused the key 'after' for both leaf count and collision count; the second assignment replaced145 with0. Recomputed actual after leaf count145 and named collision count0 separately. No source, tree, verdict, command or runtime change."
+  }
+}

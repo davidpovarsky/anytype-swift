@@ -319,6 +319,44 @@ def pins(value):
     return result
 
 
+def seed_resolution_lock(root, evidence, package, original, spec):
+    # This is an authenticated original input, never a claimed resolver output.
+    seed_row = spec["resolution"]["seed"]
+    source = whole(root / seed_row["path"])
+    require(len(source) == seed_row["bytes"] and digest(source) == seed_row["sha256"]
+            and git_blob(source) == seed_row["gitBlob"], "authentic Main56 seed differs")
+    require(len(pins(source)) == 56, "authentic Main56 pin count differs")
+    target = root / "Modules" / package / "Package.resolved"
+    require(whole(target) == original, "original cohort lock changed before seed")
+    before = target.lstat()
+    fields = ("st_dev", "st_ino", "st_mode", "st_uid", "st_gid",
+              "st_nlink", "st_size", "st_mtime_ns", "st_ctime_ns")
+    require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1,
+            "private regular cohort lock required")
+    preserved = write(evidence / "locks" / "seed-input" / (package + ".Package.resolved"), source)
+    descriptor = os.open(target, os.O_WRONLY | os.O_NOFOLLOW)
+    try:
+        opened = os.fstat(descriptor)
+        require(all(getattr(before, k) == getattr(opened, k) for k in fields)
+                and all(getattr(before, k) == getattr(target.lstat(), k) for k in fields),
+                "cohort lock identity changed before exact seed copy")
+        os.ftruncate(descriptor, 0)
+        remaining = memoryview(source)
+        while remaining:
+            count = os.write(descriptor, remaining)
+            require(count > 0, "short authentic seed write")
+            remaining = remaining[count:]
+        os.fsync(descriptor)
+        copied = os.fstat(descriptor)
+        require(all(getattr(before, k) == getattr(copied, k) for k in
+                    ("st_dev", "st_ino", "st_mode", "st_uid", "st_gid", "st_nlink")),
+                "cohort seed copy changed original file identity or permissions")
+    finally:
+        os.close(descriptor)
+    require(whole(target) == source, "whole authentic seed readback differs")
+    return preserved
+
+
 def qualify_resolution(root, work, package, spec, graph_raw, lock_raw):
     actual = pins(lock_raw)
     approved = spec["dependencyPins"]
@@ -479,6 +517,9 @@ def execute(args, spec, receipt):
             require(all(flag in help_text for flag in
                         ("--scratch-path", "--cache-path", "--config-path", "--security-path")),
                     "installed original SwiftPM does not expose bounded path routing")
+            if verb == "package":
+                require("--disable-experimental-prebuilts" in help_text,
+                        "installed SwiftPM lacks the reviewed complete source-graph mode")
         receipt["toolchain"] = {"xcode": xcode, "swift": swift, "macOS": macos,
                                 "swiftExecutable": executable, "developerDir": DEVELOPER}
         original_reader = load_module("current_any_original_testing",
@@ -498,13 +539,29 @@ def execute(args, spec, receipt):
         for name, cohort in spec["cohorts"].items():
             label = name.lower()
             common = swift_args(root, work, name)
-            owner.run(["swift", "package", *common, "resolve"], label + "-resolve",
+            observation = [*common, "--disable-experimental-prebuilts"]
+            receipt["dependencyResolution"][name] = {
+                "seedInput": seed_resolution_lock(root, evidence, name, locks[name], spec)}
+            resolution_started = time.monotonic()
+            owner.run(["swift", "package", *observation, "resolve"], label + "-resolve",
                       POLICY["resolveSeconds"])
+            generated = whole(root / "Modules" / name / "Package.resolved")
+            receipt["dependencyResolution"][name]["seedResolvedOriginal"] = write(
+                evidence / "locks" / "seed-resolved" / (name + ".Package.resolved"), generated)
+            asn1 = spec["dependencyPins"]["swift-asn1"]["state"]
+            require(asn1 == {"revision": "917b472dbe53ba699cbb0495f9a95a084bc6364d",
+                             "version": "1.7.4"}, "reviewed original ASN1 binding differs")
+            remaining = POLICY["resolveSeconds"] - (time.monotonic() - resolution_started)
+            require(remaining > 0, "original aggregate cohort resolution deadline exhausted")
+            owner.run(["swift", "package", *observation, "resolve", "swift-asn1",
+                       "--version", asn1["version"]], label + "-resolve-approved-asn1", remaining)
+            require(time.monotonic() - resolution_started <= POLICY["resolveSeconds"],
+                    "original aggregate cohort resolution deadline exceeded")
             lock = whole(root / "Modules" / name / "Package.resolved")
             resolved[name] = lock
-            receipt["dependencyResolution"][name] = {
-                "originalLock": write(evidence / "locks" / "resolved" / (name + ".Package.resolved"), lock)}
-            graph = owner.run(["swift", "package", *common, "--force-resolved-versions",
+            receipt["dependencyResolution"][name]["originalLock"] = write(
+                evidence / "locks" / "resolved" / (name + ".Package.resolved"), lock)
+            graph = owner.run(["swift", "package", *observation, "--force-resolved-versions",
                                "show-dependencies", "--format", "json"], label + "-graph", 60)
             qualified, state = qualify_resolution(root, work, name, spec, graph, lock)
             write(evidence / "dependencies" / (name + ".workspace-state.json"), state)

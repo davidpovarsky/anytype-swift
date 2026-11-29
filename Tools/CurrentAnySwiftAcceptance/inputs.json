@@ -6328,6 +6328,12 @@
       "sha256": "f15ee2c5f36f23ebf310261e7df8a6f45ba8ef4cbd689ee0b131d696ae34a9b0",
       "gitBlob": "f04f6b2840c3c8ad14a12f64daa62f6539dc3c05",
       "mode": "100644"
+    },
+    "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": {
+      "bytes": 15183,
+      "sha256": "01be58812e6f2c0bd6c8da464f8242a2d986d39db51cf85f8febe721ef83a11f",
+      "gitBlob": "e9996cd53b508036c0db6f48b9cbc2dcd39e31ee",
+      "mode": "100644"
     }
   },
   "selectedTestSources": [
@@ -7070,7 +7076,7 @@
     }
   },
   "resolution": {
-    "strategy": "Original swift package resolve, original complete manifests and private path routing; all actual lock pins must match the authenticated map and complete original dependency graph/checkout state. Old whole locks preserved; only four root package locks may change. No handwritten generated lock or originHash.",
+    "strategy": "Preserve each original cohort lock. Copy the authentic Main56 lock whole as an input seed, without editing originHash or pin rows. Run original normal resolve followed by one planned swift-asn1 --version 1.7.4 resolve, both under the same original 300-second cohort deadline. Preserve both genuine generated locks. Resolve/graph use the installed --disable-experimental-prebuilts source-graph observation mode; original test commands retain their flags and default macro behavior. All final approved pins, complete source graph and checkout-state joins remain strict.",
     "historicalLockInputs": [
       "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
       "Modules/PinkhaAnyHanlin/Package.resolved",
@@ -7078,7 +7084,31 @@
       "Modules/PinkhaAnyEngine/Package.resolved",
       "Modules/PinkhaAnyUI/Package.resolved"
     ],
-    "forbidden": "No package manifest reduction, stub SDK/native, arbitrary dependency revision, or test omission."
+    "forbidden": "No package manifest reduction, stub SDK/native, arbitrary dependency revision, or test omission.",
+    "seed": {
+      "path": "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "bytes": 15183,
+      "sha256": "01be58812e6f2c0bd6c8da464f8242a2d986d39db51cf85f8febe721ef83a11f",
+      "gitBlob": "e9996cd53b508036c0db6f48b9cbc2dcd39e31ee",
+      "mode": "100644",
+      "originalPinCount": 56,
+      "sourceCommit": "a08d607ed142872fe348ab641a88160d832c757a",
+      "inputOnly": true
+    },
+    "plannedResolverOverride": {
+      "identity": "swift-asn1",
+      "version": "1.7.4",
+      "revision": "917b472dbe53ba699cbb0495f9a95a084bc6364d",
+      "source": "Unchanged approved original Modules/PinkhaAnyHanlin/Package.resolved pin",
+      "callsPerCohort": 1
+    },
+    "commandAccounting": {
+      "originalDirectCalls": 36,
+      "selectedDirectCalls": 40,
+      "unchangedMaximumCommands": 48,
+      "perCohortAggregateResolveSeconds": 300,
+      "unchangedPhaseSeconds": 6600
+    }
   },
   "pending": {
     "uiKit3": "Separate actual iOS runner, original current App/native product and missing test-plan input; PBX membership is prepared separately.",

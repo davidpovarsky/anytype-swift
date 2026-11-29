@@ -1,0 +1,60 @@
+{
+  "schema": "pinkha-root-swift22-authentic-resolution-review-v1",
+  "status": "PASS_SOURCE_ONLY",
+  "baseCommit": "a08d607ed142872fe348ab641a88160d832c757a",
+  "sourceFullForwardAndInverse": true,
+  "sourceOperations": 3,
+  "inputsFullByteInverse": true,
+  "inputOperations": 2,
+  "pinsUnchanged": 56,
+  "moduleTreesUnchanged": 29,
+  "sdkOriginalRowsUnchanged": 1025,
+  "selectedTestMethodsUnchanged": 22,
+  "strictGraphLockCheckoutJoinUnchanged": true,
+  "actualSeedOnly": true,
+  "genuineTwoResolversRequired": true,
+  "perCohortAggregateResolveSeconds": 300,
+  "totalPhaseSeconds": 6600,
+  "actualCommandPlan": 40,
+  "maximumCommands": 48,
+  "testsNoPrebuiltFlagChange": true,
+  "originalFailure": {
+    "run": 46303989921,
+    "job": 141475094227,
+    "artifact": 15327361366,
+    "methods": 0,
+    "realMismatches": [
+      "swift-collections",
+      "swift-syntax"
+    ]
+  },
+  "sources": [
+    {
+      "path": "Tools/CurrentAnySwiftAcceptance/run_current_swift.py",
+      "before": {
+        "bytes": 33445,
+        "sha256": "fade06a7daf9e64c9175f7c4f3484ba85f27907c5fbd7f22ae2fa7c167c20f54",
+        "gitBlob": "57954945035bc710ee3470de05a754116a70b5c2"
+      },
+      "after": {
+        "bytes": 37005,
+        "sha256": "c4284a57acf30b63329d1dc845b515a8a0a394e008e26ad8d20fe58636805fbf",
+        "gitBlob": "f0806740eeb7adae2c77f43002045879d2d417d3"
+      }
+    },
+    {
+      "path": "Tools/CurrentAnySwiftAcceptance/inputs.json",
+      "before": {
+        "bytes": 289922,
+        "sha256": "2885f69452e0d36d861195ae21f5551f5b866e28e0252970d50c3bf98a61bbb0",
+        "gitBlob": "13de2dfd111eaf875e2811ab65de07cecb780c56"
+      },
+      "after": {
+        "bytes": 291388,
+        "sha256": "5fcb7fa6ed2fff51b2d65ede8a2dfa4422d1ffe1a4adb69e7744adb030c43ba5",
+        "gitBlob": "ec9a89de7fa07ab828e7313e9c35dc48fee0f3a4"
+      }
+    }
+  ],
+  "runtimeAcceptance": false
+}
