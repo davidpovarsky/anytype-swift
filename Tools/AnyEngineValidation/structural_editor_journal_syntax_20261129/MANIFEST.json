@@ -1,0 +1,217 @@
+{
+  "schema": "pinkha-journal-syntax-carrier-manifest-v1",
+  "status": "ACTUAL_SYNTAX_FORMAT_ONLY_ALL_68_TEST_EVENTS_NOT_RUN",
+  "repository": "davidpovarsky/anytype-swift",
+  "branch": "codex/chatgpt-wave15-w1-editor-journal-syntax-20261129",
+  "prefix": "Tools/AnyEngineValidation/structural_editor_journal_syntax_20261129",
+  "parentCommit": "c2d3df4c43631149dc8f240e735d0dd3f6d60daa",
+  "parentTree": "260b4e12856c8abe0197488b4013c713ba6b3be2",
+  "files": [
+    {
+      "path": "actual/decoder-original-tool.txt",
+      "mode": "100644",
+      "role": "decoderOriginal",
+      "gitBlob": "6aa8569a202585fcea08613e192bf74b0f38007f",
+      "bytes": 57634,
+      "sha256": "370b2b7d012fe8e0e565762765c673bf01d537600d6aa33a7ffbea6b3e18ed7d"
+    },
+    {
+      "path": "actual/formatting-decoded-frame.json",
+      "mode": "100644",
+      "role": "exactDecodedFrame",
+      "gitBlob": "53de0c9d47ab26c5ce5063e8fdb669126b5c5d64",
+      "bytes": 57135,
+      "sha256": "7a9789043b39d5154a4182a9310cf58f385f32e6715c76f079368569857e505f"
+    },
+    {
+      "path": "actual/formatting-original-stdout-wire.json",
+      "mode": "100644",
+      "role": "actualOriginalStdoutFrame",
+      "gitBlob": "cbbe1aa2c6a435be3c187329903f56469544d768",
+      "bytes": 20324,
+      "sha256": "1f7e3f91bab56cbd93c9919466434dbedba8838fffd814f49656fa09708d8080"
+    },
+    {
+      "path": "actual/formatting-original-tool.json",
+      "mode": "100644",
+      "role": "actualOriginalTool",
+      "gitBlob": "ad507e503535f664a756312f2750b4fcae5c18b4",
+      "bytes": 20726,
+      "sha256": "6fd129023d12a84ad5529a069b9a26ed7f998afa7c1904463d331293a6df72d3"
+    },
+    {
+      "path": "actual/tool-identity-original.json",
+      "mode": "100644",
+      "role": "toolObservationOriginal",
+      "gitBlob": "0a52c98f05a76a20d072f4ab5d6a2f9d610b90b2",
+      "bytes": 2249,
+      "sha256": "ee36c3d591e3cfd4839b68a0b6cf5a9515f2d9672ea3bf0df1e658fd4fd52b8e"
+    },
+    {
+      "path": "actual/tool-identity-stdout.json",
+      "mode": "100644",
+      "role": "toolObservationStdout",
+      "gitBlob": "df878b371e21058b01514cd9e50c2c9c7c0ef764",
+      "bytes": 1804,
+      "sha256": "9490b65dc7caf53aff9cb60500eca05efdc57cd2be29a4426c11b78c96a49e77"
+    },
+    {
+      "path": "beforeimages/internal/migrationintent/structural_editor_group_test.go",
+      "mode": "100644",
+      "role": "input1",
+      "gitBlob": "5829c3c7c37cf7fed71473ca519c15092b0427a7",
+      "bytes": 26936,
+      "sha256": "07ecb20d8c95974bb32b4091377a32ab12a7cc76266c5507350ff1acc5e6fb15"
+    },
+    {
+      "path": "beforeimages/internal/migrationintent/structural_editor_group.go",
+      "mode": "100644",
+      "role": "input0",
+      "gitBlob": "7d66abc23eb44fb272287bce9222b47a916ac2b9",
+      "bytes": 12383,
+      "sha256": "82bb2a1ef60e2f6789838ee8ca180528728072180c8a039b25fa5ba453b2c2e6"
+    },
+    {
+      "path": "controls/decode_original_frame.py",
+      "mode": "100644",
+      "role": "decoderSource",
+      "gitBlob": "81e15449acf02ac442a25075e6f8a69dce2705ed",
+      "bytes": 20751,
+      "sha256": "1026ca588f65f74649a60b9076ef6ce2741b00413365b612365479673f0c476b"
+    },
+    {
+      "path": "controls/drafts/gofmt_template_corrected.py",
+      "mode": "100644",
+      "role": "correctedController",
+      "gitBlob": "2966a837c2d9f0471be09f9df66658523674023c",
+      "bytes": 14348,
+      "sha256": "69bce5761fa8689fc444cccdd59b157874d7661f246a97d507ef9115dc280374"
+    },
+    {
+      "path": "controls/drafts/gofmt_template_initial.py",
+      "mode": "100644",
+      "role": "initialController",
+      "gitBlob": "9c8f4e2d805bb45a8598c171b9bac59b9cb84076",
+      "bytes": 10151,
+      "sha256": "512a1fabab216cb3c15c83d30ec516a174b64a9b17856a0648068f5177015b58"
+    },
+    {
+      "path": "controls/gofmt_template.py",
+      "mode": "100644",
+      "role": "template",
+      "gitBlob": "85723e7ac3af2c136dcbbb4364ec0f6c78e51ee3",
+      "bytes": 14378,
+      "sha256": "f416b6924a09056021580245830fac3a2c5ed1f4c70f94dcc623ab384ddd8444"
+    },
+    {
+      "path": "controls/inputs.json",
+      "mode": "100644",
+      "role": "packet",
+      "gitBlob": "be115e1ff5cc03992d18a7874a75c7100cf0a27d",
+      "bytes": 53581,
+      "sha256": "1ea45d466455106041f4ce09c17615ea121b22183a5387e1c8952eaf3088c7b9"
+    },
+    {
+      "path": "controls/observe_gofmt_tool.py",
+      "mode": "100644",
+      "role": "toolObservationSource",
+      "gitBlob": "52987606b510ae6b78cfe6f8d3139b6fa9d1da94",
+      "bytes": 3036,
+      "sha256": "de365889e175232467f16c0cc1f3cecf9c7f8d3c31f3fbb49e087377467e1e33"
+    },
+    {
+      "path": "controls/qualify_journal_gofmt.py",
+      "mode": "100644",
+      "role": "caller",
+      "gitBlob": "8c308529082d7cae49ca430c1f79a8a8bbcb8686",
+      "bytes": 85808,
+      "sha256": "e5d1b37e509eaa8dd2147897a59e5187c2f2e41d370cd737e5f24e45db356017"
+    },
+    {
+      "path": "OUTPUT-LINEAGE.json",
+      "mode": "100644",
+      "role": "outputLineage",
+      "gitBlob": "1017015c4257ac131e85c4e0961505e71e7ca05b",
+      "bytes": 2530,
+      "sha256": "ed4c97e056fd4491c88928c267c43eb0cd08a1db93089adc53dfb527dad1c3d8"
+    },
+    {
+      "path": "overlay/internal/migrationintent/structural_editor_group_test.go",
+      "mode": "100644",
+      "role": "formatterOutput1",
+      "gitBlob": "cdba285279801ce5b5753ba4fb4f3abc202647e9",
+      "bytes": 27348,
+      "sha256": "6d54e9d9e41ad8917e56a4d2e67a2913e8d5b5950d1e5aefa13b6fe4646af4c0"
+    },
+    {
+      "path": "overlay/internal/migrationintent/structural_editor_group.go",
+      "mode": "100644",
+      "role": "formatterOutput0",
+      "gitBlob": "bfe9915ddeab40537ae9c53bb6e25bfddf1b8609",
+      "bytes": 13137,
+      "sha256": "eaf4e32141be25d9816c60d4aa18ca46cddd11b4fbcf82be4f180dce4c0841a4"
+    },
+    {
+      "path": "peers/C-final-control-peer.json",
+      "mode": "100644",
+      "role": "controlPeer",
+      "gitBlob": "102ac00308cd05b5b82909726a99a0063671489c",
+      "bytes": 5676,
+      "sha256": "6c85e4a00226c5df1ee79d6b629e32969b83f4f6ee9f16d3377f78e1367b75ab"
+    },
+    {
+      "path": "peers/C-initial-control-findings.json",
+      "mode": "100644",
+      "role": "initialControllerFindings",
+      "gitBlob": "e66101f77557a558047c3967f453ed01b35813b3",
+      "bytes": 5693,
+      "sha256": "acf39760f8252eca75ee21a4f81ea7ae21ab86ba4ee32cc43deeb5d5f36328e5"
+    },
+    {
+      "path": "provenance/fourteen-edit-inverse.json",
+      "mode": "100644",
+      "role": "fourteenEditInverse",
+      "gitBlob": "d5bc067708bebbcd50a19d73be05559e0c40ced5",
+      "bytes": 8932,
+      "sha256": "eedcd3a09badadfdff7b01d62444e87e46c674c29e8aa1e1dddedfc979bc0547"
+    },
+    {
+      "path": "provenance/postflush-inverse.json",
+      "mode": "100644",
+      "role": "postflushInverse",
+      "gitBlob": "48bb0659342cb76ac924c3c612cb54670d659cef",
+      "bytes": 661,
+      "sha256": "6947a28e4d55caf2093abc75588ba0180c62078c517dae51c3cc1cb1457ea42c"
+    },
+    {
+      "path": "qualification/N-retained-joins.json",
+      "mode": "100644",
+      "role": "nRetainedJoins",
+      "gitBlob": "3e9567c8c83c979a2e46a98d1edb2dc634d6ffa5",
+      "bytes": 7369,
+      "sha256": "a831e6ca663bce9e166ecc44fd0749ae595531263c8f6739e9a2406f5e1640ea"
+    },
+    {
+      "path": "qualification/Root-qualified-actual.json",
+      "mode": "100644",
+      "role": "rootActualQualification",
+      "gitBlob": "dd51de8543f1a915139c631077ed490b7291ca9b",
+      "bytes": 10362,
+      "sha256": "003820e89d6e2ec791e9f79b455efac9edf47c7471e152ffb5fc18ebc00d2fc1"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "role": "readme",
+      "gitBlob": "c12d572212cd5f9eb6f7708bfc27956502e525ea",
+      "bytes": 2314,
+      "sha256": "0e4ebad0f960bd7fc74e1310dbbcaa455794c6cfaf357054fe4e93172f988bfa"
+    }
+  ],
+  "listedFiles": 25,
+  "listedBytes": 485266,
+  "selfExclusion": "This manifest does not list itself; the source publication receipt lists the complete prefix, including this manifest.",
+  "operation": "Additive isolated evidence prefix only; preserve every original parent tree leaf and all sibling prefixes.",
+  "currentSourceMapOrInstalledFilesChanged": false,
+  "publicationHostActions": 0
+}

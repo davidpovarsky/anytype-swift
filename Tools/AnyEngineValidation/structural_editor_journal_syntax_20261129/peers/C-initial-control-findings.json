@@ -1,0 +1,81 @@
+{
+  "schema": "pinkha-gofmt-stdin-controller-draft-source-peer-v1",
+  "status": "FINDINGS_ON_UNRUN_TEMPLATE_SUCCESSOR_REQUIRED",
+  "reviewer": "C /root/migration",
+  "source": {
+    "gitBlob": "9c8f4e2d805bb45a8598c171b9bac59b9cb84076",
+    "bytes": 10151,
+    "sha256": "512a1fabab216cb3c15c83d30ec516a174b64a9b17856a0648068f5177015b58"
+  },
+  "readScope": "Complete 10,151-byte template read. No packet substitution, source installation, parser, host, compiler or runtime action by this reviewer.",
+  "sourceAssertionsReviewed": [
+    "Only the retained tool FD is passed to executable /proc/self/fd/<fd> with argv gofmt -e. Source bytes are supplied on stdin; no filename, -w, rewrite expression or test/compiler command is accepted.",
+    "Tool traversal uses descriptor-relative NOFOLLOW/NOATIME and exact full observed metadata; initial whole-byte hash is bounded. Source bodies have per-file and aggregate bounds; all paths are labels only.",
+    "Parent AS/FD/FSIZE/CORE/CPU and child AS/CPU/FD/FSIZE/CORE policies are explicit. Network namespace and no_new_privs syscalls must succeed in preexec.",
+    "Pipe IO is nonblocking with per-stream/aggregate byte caps, sampled direct-child RSS and process-group checks. Sampling is not a proof of an unsampled peak.",
+    "Result semantics remain syntax/format only; no compiler/test/native or current source-map admission follows."
+  ],
+  "rootAlreadyIdentified": [
+    {
+      "id": "AS_SOFT_HARD",
+      "finding": "The template lowers parent AS hard limit to256MiB and then child raises it to4GiB, needlessly relying on CAP_SYS_RESOURCE.",
+      "acceptedDirection": "Set parent soft256MiB/hard4GiB and child soft/hard4GiB; effective parent and child bounds unchanged."
+    },
+    {
+      "id": "OUTER_ALARM",
+      "finding": "Descriptor reads and Popen setup are outside polling deadlines.",
+      "acceptedDirection": "Add a finite50s Python outer alarm while retaining inner45s and per-child5s; final cleanup/emission still needs its own bounded failure handling."
+    }
+  ],
+  "findings": [
+    {
+      "id": "CLEANUP_AND_FAILURE_FRAME",
+      "severity": "source blocker for claimed lifecycle closure",
+      "locations": [
+        "close_active",
+        "inner finally",
+        "outer finally"
+      ],
+      "finding": "close_active only signals when the direct child is still running. If the direct process exits with a surviving owned process group, the helper leaves that group present. A second wait timeout or stream/FD close exception can escape outer finally before the failure frame. Setup errors after Popen but before the inner try also leave the launched row without the same terminal ledger.",
+      "required": "Use bounded nonthrowing cleanup that records owned-group signals, direct reaping, group absence and errors for every launched child, including setup failures. Signal only positively owned groups. Cleanup faults must force an unqualified failure; they must not leave a terminal row labelled RUNNING or silently bypass the intended failure envelope.",
+      "noDemand": "This is not a request to run gofmt, widen process access or add a general runtime controller."
+    },
+    {
+      "id": "FINAL_AND_CHILD_DEADLINES",
+      "severity": "source blocker for declared time boundary",
+      "locations": [
+        "p.wait timeout",
+        "final tool/ancestor checks",
+        "result encoding/gzip/stdout"
+      ],
+      "finding": "The final p.wait timeout uses the45s parent deadline but not command_started+5. There is no final inner deadline or live-memory check before setting PASS, and JSON/gzip/stdout completion is outside the45s checks.",
+      "required": "Use the remaining minimum of child and parent deadlines for wait; perform final deadline/resource checks; retain the outer alarm through output and require successful bounded completion before exit0. A failed or unqualifiable final output must remain a failed original job. A one-shot alarm already consumed on the failure path is not by itself an unlimited final-flush guard."
+    },
+    {
+      "id": "INPUT_GIT_IDENTITY",
+      "severity": "evidence join correction",
+      "finding": "Each row reports input_git from packet['gitBlob'] without deriving it from the exact admitted body.",
+      "required": "Compute the Git blob SHA1 framing from those raw bytes and compare with the declared canonical40-hex ID before execution. Existing SHA256/length checks stay unchanged."
+    },
+    {
+      "id": "INITIAL_MEMORY_SAMPLE",
+      "severity": "evidence label correction",
+      "finding": "The first MemAvailable read performs512MiB admission but a separate second read is recorded as memory_initial_available.",
+      "required": "Retain and report the exact sample used for initial admission; subsequent observations can be separately labelled."
+    }
+  ],
+  "specificLimits": [
+    "The packet remains a placeholder. This peer does not admit any future source tuple or tool-metadata substitution.",
+    "The declared tool-atime exception is scoped to the exact executed tool and reported separately; other tool fields and ancestor metadata stay strict.",
+    "FSIZE0 and known gofmt -e behavior are not a general filesystem syscall sandbox. The source performs no workspace/cache write requests and does not execute input Go code.",
+    "Original Native11/Swift/causal6 resource and acceptance gates remain unchanged."
+  ],
+  "execution": {
+    "hostCalls": 0,
+    "sourceInstalls": 0,
+    "parsers": 0,
+    "compilers": 0,
+    "tests": 0
+  },
+  "finalDisposition": "Preserve9c8 as the unrun draft. Root owns one explicit corrected source successor and final concrete packet; review that exact successor before any dispatch."
+}

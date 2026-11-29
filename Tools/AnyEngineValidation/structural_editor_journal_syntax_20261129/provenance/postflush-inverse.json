@@ -1,0 +1,19 @@
+{
+  "schema": "pinkha-gofmt-post-flush-deadline-correction-v1",
+  "before": {
+    "gitBlob": "2966a837c2d9f0471be09f9df66658523674023c",
+    "bytes": 14348,
+    "sha256": "69bce5761fa8689fc444cccdd59b157874d7661f246a97d507ef9115dc280374"
+  },
+  "after": {
+    "gitBlob": "85723e7ac3af2c136dcbbb4364ec0f6c78e51ee3",
+    "bytes": 14378,
+    "sha256": "f416b6924a09056021580245830fac3a2c5ed1f4c70f94dcc623ab384ddd8444"
+  },
+  "edit": {
+    "before": "if time.monotonic()>=outer_deadline:raise SystemExit(1)",
+    "after": "if time.monotonic()>=deadline or time.monotonic()>=outer_deadline:raise SystemExit(1)"
+  },
+  "wholeForward": true,
+  "wholeInverse": true
+}
