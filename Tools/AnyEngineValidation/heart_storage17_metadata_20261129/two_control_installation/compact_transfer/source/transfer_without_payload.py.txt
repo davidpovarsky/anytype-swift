@@ -1,0 +1,833 @@
+#!/usr/bin/python3
+"""Transfer exactly two current Heart17 files from received fixed gzip literals.
+
+This source writes only the fresh transfer1 installer and installation bundle.
+It never parses, imports, installs or executes either transferred source body.
+Root owns any dispatch and must preserve the original response and partials.
+The provider entry is observed, not assumed to supply Python -I or -B.
+"""
+import sys
+import time
+started = time.monotonic()
+deadline = started + 20.0
+sys.dont_write_bytecode = True
+import base64
+import contextlib
+import hashlib
+import json
+import os
+from pathlib import Path
+import resource
+import signal
+import stat
+import zlib
+
+TRANSFER = Path("/var/lib/pinkha-n-heart-storage17-20261129-metadata-transfer1")
+PREP = Path("/var/lib/pinkha-n-heart-storage17-20261129-metadata-preparation1")
+OUTPUT = Path("/var/lib/pinkha-n-heart-storage17-20261129-metadata1")
+PARENT_OWNER = [2049, 83657, 16877, 0, 0]
+ROOT_INITIAL, ROOT_LIVE = 1140850688, 1073741824
+MEM_INITIAL, MEM_LIVE = 2147483648, 1073741824
+INSTALLATION_RESERVE = 4194304
+FILE_CAP, READ_CAP, STDOUT_CAP = 2097152, 4194304, 32768
+RAW_TOTAL = 493971
+FUTURE_CONTROL_TOTAL = 348307
+FUTURE_CONTROL_BYTES = [75885, 272422]
+FUTURE_ENTRY_MAXIMUM_BYTES = 131072
+RESERVATION_GRANULE = 65536
+FUTURE_DIRECTORY_ALLOWANCE = 3 * RESERVATION_GRANULE
+PAYLOAD_PIN = {"gitBlob":"ebbe071c9292c7b1a08216327f7be5cd9dbf3d02","bytes":210343,"sha256":"f83e7d465a71a994e4686f5de1dcb08048b48ca4c74a7f709d3a7228b9991c40"}
+EXPECTED_FILES = [{"name":"install_heart17_controls.py","role":"installer","gitBlob":"1af9836846dc00f282237ef454388f9dcffd5f2c","bytes":29004,"sha256":"f36d563f0f0349be1c73b17060d105fb26143cdf62dc66911c6f843b29c8ad93","gzipBytes":9815,"gzipSHA256":"a06d4de640901cf7239e7b8758fcb3bf8a62ebb82dd75751cf017f35d165b079"},{"name":"installation-inputs.json","role":"bundle","gitBlob":"9b509707ef6faaf4f7e47524775ed976bfee04ad","bytes":464967,"sha256":"e76d8f8bbe5dcaa4c620deb15f6d18bf87081c25d2579de451696c6f214c299b","gzipBytes":147244,"gzipSHA256":"660a4c32c016af00e2d33d472a9b954cd4278c6b4e3c4a39f775962f351b1f96"}]
+PAYLOAD_B64 = "__BIND_EXACT_EBBE_PAYLOAD_BASE64__"
+DIR_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_NOATIME | os.O_CLOEXEC
+FILE_FLAGS = os.O_RDONLY | os.O_NOFOLLOW | os.O_NOATIME | os.O_CLOEXEC
+OWNERSHIP_SIGNALS = {signal.SIGALRM, signal.SIGTERM, signal.SIGINT}
+OWNED_HANDLE_LIMIT = 24
+phase = "initial"
+live_fds, live_scanners, parent_owners = {}, {}, {}
+emergency_custody = None
+read_reserved = 0
+resource_read_calls = 0
+write_calls = 0
+complete_files = []
+creation_attempts = [
+    {"path": str(TRANSFER), "state": "NOT_ATTEMPTED"},
+    {"path": str(TRANSFER / "install_heart17_controls.py"), "state": "NOT_ATTEMPTED"},
+    {"path": str(TRANSFER / "installation-inputs.json"), "state": "NOT_ATTEMPTED"},
+]
+result = {
+    "schema": "pinkha-heart17-compact-two-file-transfer-v1",
+    "status": "FAIL_HEART17_TWO_FILE_TRANSFER",
+    "transfer": str(TRANSFER), "preparation": str(PREP), "output": str(OUTPUT),
+    "creationAttempts": creation_attempts, "completeFiles": complete_files,
+    "partialOutputsPreserved": True,
+    "transferredSourcesImported": False, "transferredSourcesExecuted": False,
+    "transferredSourcesSyntaxParsed": False,
+    "installationInvoked": False, "metadataQueries": 0,
+    "compilerCommands": 0, "testEvents": 0, "childrenStarted": 0,
+    "heartSourceFilesRead": 0, "heartSourceFilesCopied": 0, "accountsAccessed": 0,
+    "providerInvocation": {
+        "isolatedFlagObserved": sys.flags.isolated,
+        "bytecodeWriteDisabledByWorker": bool(sys.dont_write_bytecode),
+        "optimizationFlagObserved": sys.flags.optimize,
+        "isolatedProviderEntryAssumed": False,
+    },
+}
+
+def need(value, message):
+    if not value:
+        raise RuntimeError(message)
+
+def check_time():
+    need(time.monotonic() < deadline, "bounded " + phase + " deadline")
+
+def identity(st):
+    return [str(value) for value in
+            (st.st_dev, st.st_ino, st.st_mode, st.st_uid, st.st_gid, st.st_nlink,
+             st.st_size, st.st_blocks, st.st_atime_ns, st.st_mtime_ns, st.st_ctime_ns)]
+
+def owner5(st):
+    return [st.st_dev, st.st_ino, st.st_mode, st.st_uid, st.st_gid]
+
+
+OWNERSHIP_SIGNALS = {signal.SIGALRM, signal.SIGTERM, signal.SIGINT}
+OWNED_HANDLE_LIMIT = 24
+
+def fd_token(fd):
+    observed = os.fstat(fd)
+    return (observed.st_dev, observed.st_ino, stat.S_IFMT(observed.st_mode))
+
+
+def registration_cleanup(entry):
+    global emergency_custody
+    # The preallocated emergency slot already owns the returned handle.
+    # A raising close is uncertain: preserve custody and never repeat it.
+    entry["uncertainClose"] = True
+    try:
+        if entry["kind"] == "fd":
+            os.close(entry["handle"])
+        else:
+            entry["handle"].close()
+    except BaseException as error:
+        entry["closeError"] = (type(error).__name__ + ": " + str(error))[:512]
+    else:
+        emergency_custody = None
+
+
+def open_owned(path, flags, mode=0o777, *, dir_fd=None):
+    global emergency_custody
+    previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNERSHIP_SIGNALS)
+    try:
+        need(emergency_custody is None and
+             len(live_fds) + len(live_scanners) < OWNED_HANDLE_LIMIT,
+             "prospective descriptor ceiling and empty emergency slot")
+        entry = {"kind": "fd", "label": str(path), "handle": None,
+                 "identity": None, "uncertainClose": False, "closeError": None}
+        emergency_custody = entry
+        try:
+            fd = os.open(path, flags | os.O_CLOEXEC, mode, dir_fd=dir_fd)
+        except BaseException:
+            emergency_custody = None
+            raise
+        entry["handle"] = fd
+        try:
+            live_fds[fd] = entry
+        except BaseException:
+            registration_cleanup(entry)
+            raise
+        emergency_custody = None
+        try:
+            entry["identity"] = fd_token(fd)
+        except BaseException:
+            entry["uncertainClose"] = True
+            try:
+                os.close(fd)
+            except BaseException as error:
+                entry["closeError"] = (type(error).__name__ + ": " + str(error))[:512]
+            else:
+                del live_fds[fd]
+            raise
+        return fd
+    finally:
+        # Pending signals may raise before caller assignment; custody is global.
+        signal.pthread_sigmask(signal.SIG_SETMASK, previous)
+
+
+def close_owned(fd):
+    previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNERSHIP_SIGNALS)
+    try:
+        need(fd in live_fds, "close only an owned registered descriptor")
+        entry = live_fds[fd]
+        need(not entry["uncertainClose"] and entry["identity"] is not None,
+             "never repeat an uncertain descriptor close")
+        try:
+            need(fd_token(fd) == entry["identity"],
+                 "same registered descriptor inode and type")
+        except BaseException as error:
+            entry["uncertainClose"] = True
+            entry["closeError"] = (type(error).__name__ + ": " + str(error))[:512]
+            raise
+        entry["uncertainClose"] = True
+        try:
+            os.close(fd)
+        except BaseException as error:
+            entry["closeError"] = (type(error).__name__ + ": " + str(error))[:512]
+            raise
+        del live_fds[fd]
+    finally:
+        signal.pthread_sigmask(signal.SIG_SETMASK, previous)
+
+
+def acquire_scanner(fd):
+    global emergency_custody
+    previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNERSHIP_SIGNALS)
+    try:
+        need(emergency_custody is None and
+             len(live_fds) + len(live_scanners) < OWNED_HANDLE_LIMIT,
+             "prospective iterator ceiling and empty emergency slot")
+        entry = {"kind": "scanner", "label": "owned-fd:" + str(fd),
+                 "handle": None, "identity": None,
+                 "uncertainClose": False, "closeError": None}
+        emergency_custody = entry
+        try:
+            scanner = os.scandir(fd)
+        except BaseException:
+            emergency_custody = None
+            raise
+        entry["handle"] = scanner
+        key = id(scanner)
+        try:
+            live_scanners[key] = entry
+        except BaseException:
+            registration_cleanup(entry)
+            raise
+        emergency_custody = None
+        return key, scanner
+    finally:
+        signal.pthread_sigmask(signal.SIG_SETMASK, previous)
+
+
+def close_scanner(key):
+    previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNERSHIP_SIGNALS)
+    try:
+        need(key in live_scanners, "close only an owned registered iterator")
+        entry = live_scanners[key]
+        need(not entry["uncertainClose"], "never repeat an uncertain iterator close")
+        entry["uncertainClose"] = True
+        try:
+            entry["handle"].close()
+        except BaseException as error:
+            entry["closeError"] = (type(error).__name__ + ": " + str(error))[:512]
+            raise
+        del live_scanners[key]
+    finally:
+        signal.pthread_sigmask(signal.SIG_SETMASK, previous)
+
+
+@contextlib.contextmanager
+def owned_entries(fd):
+    key = None
+    try:
+        key, scanner = acquire_scanner(fd)
+        yield scanner
+    finally:
+        if key is not None and key in live_scanners:
+            close_scanner(key)
+
+
+def close_all_owned():
+    previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNERSHIP_SIGNALS)
+    errors = []
+    try:
+        for key in list(live_scanners):
+            if live_scanners[key]["uncertainClose"]:
+                continue
+            try:
+                close_scanner(key)
+            except BaseException as error:
+                errors.append((type(error).__name__ + ": " + str(error))[:512])
+        for fd in reversed(list(live_fds)):
+            if live_fds[fd]["uncertainClose"]:
+                continue
+            try:
+                close_owned(fd)
+            except BaseException as error:
+                errors.append((type(error).__name__ + ": " + str(error))[:512])
+        return errors
+    finally:
+        signal.pthread_sigmask(signal.SIG_SETMASK, previous)
+
+
+def custody_summary():
+    def public(entry):
+        return {"kind": entry["kind"], "label": entry["label"],
+                "descriptor": entry["handle"] if entry["kind"] == "fd" else None,
+                "identity": entry["identity"],
+                "uncertainClose": entry["uncertainClose"],
+                "closeError": entry["closeError"]}
+    return {
+        "ordinary": [public(row) for row in live_fds.values()],
+        "iterators": [public(row) for row in live_scanners.values()],
+        "emergency": None if emergency_custody is None else public(emergency_custody),
+    }
+
+
+close = close_owned
+
+def absolute(path):
+    value = str(path)
+    need(value.startswith("/") and value != "/" and
+         all(part not in ("", ".", "..") for part in value[1:].split("/")) and
+         len(value.encode("utf-8")) <= 4096 and
+         all(ord(char) >= 32 and ord(char) != 127 for char in value),
+         "canonical physical absolute path")
+    return value
+
+def directory(path):
+    check_time()
+    value = absolute(path)
+    fd = open_owned("/", DIR_FLAGS)
+    current = ""
+    try:
+        for part in value[1:].split("/"):
+            check_time()
+            current += "/" + part
+            before = os.stat(part, dir_fd=fd, follow_symlinks=False)
+            need(stat.S_ISDIR(before.st_mode), "physical directory component")
+            next_fd = open_owned(part, DIR_FLAGS, dir_fd=fd)
+            try:
+                after = os.fstat(next_fd)
+                need(identity(before) == identity(after) ==
+                     identity(os.stat(part, dir_fd=fd, follow_symlinks=False)),
+                     "stable physical directory binding")
+                previous = parent_owners.setdefault(current, owner5(after))
+                need(previous == owner5(after), "same observed ancestor owner")
+            except BaseException:
+                close(next_fd)
+                raise
+            close(fd)
+            fd = next_fd
+        return fd
+    except BaseException:
+        close(fd)
+        raise
+
+def read_file(path, pin, body=False, limit=FILE_CAP):
+    global read_reserved
+    check_time()
+    value = absolute(path)
+    need(isinstance(pin, dict) and type(pin.get("bytes")) is int and
+         0 <= pin["bytes"] <= limit and
+         isinstance(pin.get("sha256"), str) and len(pin["sha256"]) == 64 and
+         all(char in "0123456789abcdef" for char in pin["sha256"]),
+         "exact bounded input pin")
+    read_reserved += pin["bytes"]
+    need(read_reserved <= READ_CAP, "aggregate bounded whole-input reads")
+    parent, name = value.rsplit("/", 1)
+    parent_fd = directory(parent)
+    fd = None
+    try:
+        named = os.stat(name, dir_fd=parent_fd, follow_symlinks=False)
+        need(stat.S_ISREG(named.st_mode) and named.st_nlink == 1 and
+             named.st_size == pin["bytes"], "ordinary exact-size named input")
+        fd = open_owned(name, FILE_FLAGS, dir_fd=parent_fd)
+        before = os.fstat(fd)
+        need(identity(before) == identity(named), "full11 before/open equality")
+        digest = hashlib.sha256()
+        git = hashlib.sha1(("blob " + str(pin["bytes"]) + "\0").encode("ascii"))
+        count, pieces = 0, []
+        while count <= pin["bytes"]:
+            check_time()
+            data = os.read(fd, min(1048576, pin["bytes"] + 1 - count))
+            if not data:
+                break
+            count += len(data)
+            need(count <= pin["bytes"], "whole-read finite size")
+            digest.update(data)
+            git.update(data)
+            if body:
+                pieces.append(data)
+        need(count == pin["bytes"] and digest.hexdigest() == pin["sha256"],
+             "exact complete byte digest: " + value)
+        if "gitBlob" in pin:
+            need(git.hexdigest() == pin["gitBlob"], "exact original Git body")
+        after = os.fstat(fd)
+        final = os.stat(name, dir_fd=parent_fd, follow_symlinks=False)
+        need(identity(before) == identity(after) == identity(final),
+             "full11 before/open/after/final equality")
+        observation = {"path": value, "bytes": count, "sha256": digest.hexdigest(),
+                       "gitBlob": git.hexdigest(), "identity11": identity(before)}
+        return observation, b"".join(pieces) if body else None
+    finally:
+        if fd is not None:
+            close(fd)
+        close(parent_fd)
+
+def unique_object(pairs):
+    value = {}
+    for key, item in pairs:
+        need(key not in value, "unique JSON object keys")
+        value[key] = item
+    return value
+
+def reject_constant(value):
+    raise RuntimeError("nonfinite JSON constant: " + value)
+
+def parse_json(raw):
+    return json.loads(raw, object_pairs_hook=unique_object, parse_constant=reject_constant)
+
+def canonical(value):
+    return (json.dumps(value, sort_keys=True, indent=2, ensure_ascii=True) + "\n").encode("ascii")
+
+def resources():
+    global resource_read_calls
+    check_time()
+    need(resource_read_calls < 40, "finite resource metadata observation count")
+    resource_read_calls += 1
+    fd = open_owned("/proc/meminfo", os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
+    try:
+        raw = os.read(fd, 65537)
+        need(len(raw) <= 65536, "bounded memory metadata")
+    finally:
+        close(fd)
+    rows = [line.split() for line in raw.splitlines() if line.startswith(b"MemAvailable:")]
+    need(len(rows) == 1 and len(rows[0]) == 3 and rows[0][2] == b"kB",
+         "exact MemAvailable record")
+    free = lambda path: (lambda fs: fs.f_bavail * fs.f_frsize)(os.statvfs(path))
+    return {"rootFreeBytes": free("/"), "developmentFreeBytes": free("/mnt/development"),
+            "MemAvailableBytes": int(rows[0][1]) * 1024}
+
+def preserve_inherited_limits():
+    specifications = (
+        ("CORE", resource.RLIMIT_CORE, 0, "bytes"),
+        ("CPU", resource.RLIMIT_CPU, 10, "seconds"),
+        ("AS", resource.RLIMIT_AS, 268435456, "bytes"),
+        ("FSIZE", resource.RLIMIT_FSIZE, 2097152, "bytes"),
+        ("NOFILE", resource.RLIMIT_NOFILE, 32, "descriptors"),
+    )
+    rows = []
+    for name, kind, ceiling, unit in specifications:
+        before = resource.getrlimit(kind)
+        need(all(type(value) is int and
+                 (value >= 0 or value == resource.RLIM_INFINITY) for value in before),
+             "recognized inherited resource limits")
+        hard = ceiling if before[1] == resource.RLIM_INFINITY else min(before[1], ceiling)
+        soft = hard if before[0] == resource.RLIM_INFINITY else min(before[0], hard)
+        rows.append({"name": name, "unit": unit, "ceiling": ceiling,
+                     "before": [str(value) for value in before],
+                     "requested": [str(soft), str(hard)], "applied": None})
+    result["resourceLimits"] = rows
+    for (_name, kind, _ceiling, _unit), row in zip(specifications, rows):
+        wanted = tuple(int(value) for value in row["requested"])
+        resource.setrlimit(kind, wanted)
+        actual = resource.getrlimit(kind)
+        row["applied"] = [str(value) for value in actual]
+        need(actual == wanted, "actual resource limits equal the non-raising request")
+
+def exact_pin(value, cap):
+    need(isinstance(value, dict) and set(value) == {"bytes", "sha256", "gitBlob"} and
+         type(value["bytes"]) is int and 0 < value["bytes"] <= cap,
+         "closed positive bounded byte pin")
+    for key, length in (("sha256", 64), ("gitBlob", 40)):
+        need(isinstance(value[key], str) and len(value[key]) == length and
+             all(char in "0123456789abcdef" for char in value[key]),
+             "lowercase exact digest pin")
+    return value
+
+def no_name(fd, name):
+    check_time()
+    try:
+        os.stat(name, dir_fd=fd, follow_symlinks=False)
+    except FileNotFoundError:
+        return
+    raise RuntimeError("fixed fresh namespace already exists: " + name)
+
+def private_snapshot(path, expected_names):
+    fd = directory(path)
+    try:
+        before = os.fstat(fd)
+        need(before.st_dev == PARENT_OWNER[0] and before.st_uid == 0 and
+             before.st_gid == 0 and stat.S_IMODE(before.st_mode) == 0o700,
+             "same-device private root-owned namespace")
+        rows = {}
+        with owned_entries(fd) as entries:
+            for entry in entries:
+                check_time()
+                need(len(rows) < len(expected_names) and
+                     entry.name in expected_names and entry.name not in rows,
+                     "bounded exact namespace names")
+                st = entry.stat(follow_symlinks=False)
+                need(stat.S_ISREG(st.st_mode) and st.st_dev == before.st_dev and
+                     st.st_nlink == 1 and st.st_uid == 0 and st.st_gid == 0 and
+                     stat.S_IMODE(st.st_mode) == 0o600, "private ordinary control")
+                rows[entry.name] = identity(st)
+        need(set(rows) == set(expected_names) and
+             identity(before) == identity(os.fstat(fd)),
+             "complete stable private namespace")
+        return {"path": str(path), "owner": owner5(before),
+                "identity11": identity(before), "files": rows,
+                "allocatedBytes": before.st_blocks * 512 +
+                    sum(int(row[7]) * 512 for row in rows.values())}
+    finally:
+        close(fd)
+
+def private_read(path, pin, wanted=None):
+    observed, raw = read_file(path, pin, True)
+    row = observed["identity11"]
+    need(row[0] == str(PARENT_OWNER[0]) and
+         row[2:6] == [str(stat.S_IFREG | 0o600), "0", "0", "1"],
+         "whole-read private single-link root-owned source")
+    if wanted is not None:
+        need(row == wanted, "same previously observed full11 source")
+    raw.decode("utf-8", "strict")
+    return observed, raw
+
+def admitted_resources():
+    row = resources()
+    need(row["rootFreeBytes"] >= ROOT_INITIAL + INSTALLATION_RESERVE and
+         row["MemAvailableBytes"] >= MEM_INITIAL,
+         "unchanged metadata initial gates plus full installation reserve")
+    return row
+
+def self_pin():
+    need(len(sys.argv) == 7 and
+         sys.argv[1::2] == ["--self-bytes", "--self-sha256", "--self-git-blob"] and
+         sys.argv[2].isascii() and sys.argv[2].isdecimal() and
+         str(int(sys.argv[2])) == sys.argv[2], "three ordered independent self pins")
+    return exact_pin({"bytes": int(sys.argv[2]), "sha256": sys.argv[4],
+                      "gitBlob": sys.argv[6]}, 524288)
+
+
+def decode_payload():
+    check_time()
+    need(len(PAYLOAD_B64) == ((PAYLOAD_PIN["bytes"] + 2) // 3) * 4 and
+         PAYLOAD_PIN["bytes"] <= 262144, "fixed finite received payload length")
+    encoded = base64.b64decode(PAYLOAD_B64, validate=True)
+    need(base64.b64encode(encoded).decode("ascii") == PAYLOAD_B64 and
+         len(encoded) == PAYLOAD_PIN["bytes"] and
+         hashlib.sha256(encoded).hexdigest() == PAYLOAD_PIN["sha256"] and
+         hashlib.sha1(("blob " + str(len(encoded)) + "\0").encode("ascii") + encoded)
+             .hexdigest() == PAYLOAD_PIN["gitBlob"],
+         "whole exact canonical-base64 compressed payload")
+    value = parse_json(encoded)
+    need(isinstance(value, dict) and set(value) == {"schema", "directory", "files"} and
+         value["schema"] == "pinkha-heart17-two-file-inline-gzip-payload-v1" and
+         value["directory"] == str(TRANSFER) and type(value["files"]) is list and
+         len(value["files"]) == 2, "closed fixed two-file transport payload")
+    bodies, observations = [], []
+    for row, expected in zip(value["files"], EXPECTED_FILES):
+        check_time()
+        need(type(row) is dict and set(row) == set(expected) | {"base64"} and
+             {key: row[key] for key in expected} == expected and
+             type(row["base64"]) is str and
+             len(row["base64"]) == ((expected["gzipBytes"] + 2) // 3) * 4,
+             "exact ordered compressed member")
+        compressed = base64.b64decode(row["base64"], validate=True)
+        need(len(compressed) == expected["gzipBytes"] and
+             base64.b64encode(compressed).decode("ascii") == row["base64"] and
+             hashlib.sha256(compressed).hexdigest() == expected["gzipSHA256"] and
+             compressed[:10] == b"\x1f\x8b\x08\x00\x00\x00\x00\x00\x00\xff",
+             "exact complete original gzip bytes and fixed header")
+        decoder = zlib.decompressobj(31)
+        raw = decoder.decompress(compressed, expected["bytes"] + 1)
+        need(len(raw) == expected["bytes"] and decoder.eof and
+             not decoder.unconsumed_tail and not decoder.unused_data,
+             "one complete gzip stream with exact bounded output, CRC and ISIZE")
+        need(hashlib.sha256(raw).hexdigest() == expected["sha256"] and
+             hashlib.sha1(("blob " + str(len(raw)) + "\0").encode("ascii") + raw)
+                 .hexdigest() == expected["gitBlob"],
+             "exact whole original uncompressed file")
+        raw.decode("utf-8", "strict")
+        bodies.append(raw)
+        observations.append(dict(expected))
+        check_time()
+    need(sum(map(len, bodies)) == RAW_TOTAL and
+         sum(row["gzipBytes"] for row in EXPECTED_FILES) == 157059,
+         "exact two-file raw and compressed totals")
+    return bodies, observations
+
+
+def allocation_budget(transfer_allocated, remaining_sizes):
+    need(type(transfer_allocated) is int and 0 <= transfer_allocated <= INSTALLATION_RESERVE and
+         type(remaining_sizes) is list and len(remaining_sizes) == 2 and
+         all(type(value) is int and 0 <= value <= row["bytes"]
+             for value, row in zip(remaining_sizes, EXPECTED_FILES)),
+         "bounded observed transfer allocation and remaining exact file bytes")
+    worker = result.get("worker")
+    need(type(worker) is dict and type(worker.get("identity11")) is list and
+         len(worker["identity11"]) == 11 and
+         worker["identity11"][7].isascii() and worker["identity11"][7].isdecimal() and
+         str(int(worker["identity11"][7])) == worker["identity11"][7],
+         "actual worker allocation from its whole-read full11 observation")
+    worker_allocated = int(worker["identity11"][7]) * 512
+
+    def reserve(size):
+        return 2 * ((size + RESERVATION_GRANULE - 1) // RESERVATION_GRANULE) * RESERVATION_GRANULE
+
+    remaining_reserved = [reserve(value) for value in remaining_sizes]
+    future_controls_reserved = [reserve(value) for value in FUTURE_CONTROL_BYTES]
+    future_entry_reserved = reserve(FUTURE_ENTRY_MAXIMUM_BYTES)
+    total = (worker_allocated + transfer_allocated + sum(remaining_reserved) +
+             sum(future_controls_reserved) + future_entry_reserved +
+             FUTURE_DIRECTORY_ALLOWANCE)
+    budget = {
+        "workerAllocatedBytes": worker_allocated,
+        "observedTransferAllocatedBytes": transfer_allocated,
+        "remainingTransferLogicalBytes": remaining_sizes,
+        "remainingTransferReservationBytes": remaining_reserved,
+        "futureControlLogicalBytes": FUTURE_CONTROL_BYTES,
+        "futureControlReservationBytes": future_controls_reserved,
+        "futureBoundEntryMaximumBytes": FUTURE_ENTRY_MAXIMUM_BYTES,
+        "futureEntryReservationBytes": future_entry_reserved,
+        "threeDirectoryAllowanceBytes": FUTURE_DIRECTORY_ALLOWANCE,
+        "reservationGranuleBytes": RESERVATION_GRANULE,
+        "reservationMultiplier": 2,
+        "cohortReservationBytes": total,
+        "fixedCeilingBytes": INSTALLATION_RESERVE,
+    }
+    result["lastReserveBudget"] = budget
+    need(total <= INSTALLATION_RESERVE,
+         "worker plus observed/remaining transfer plus future preparation/entry within fixed 4MiB")
+    return budget
+
+
+def observed_transfer_allocation(fd):
+    check_time()
+    root = os.fstat(fd)
+    need(root.st_dev == PARENT_OWNER[0] and root.st_uid == 0 and root.st_gid == 0 and
+         stat.S_IMODE(root.st_mode) == 0o700, "same private transfer allocation root")
+    total = root.st_blocks * 512
+    remaining = []
+    for row in EXPECTED_FILES:
+        try:
+            current = os.stat(row["name"], dir_fd=fd, follow_symlinks=False)
+        except FileNotFoundError:
+            remaining.append(row["bytes"])
+            continue
+        need(stat.S_ISREG(current.st_mode) and current.st_dev == root.st_dev and
+             current.st_uid == 0 and current.st_gid == 0 and current.st_nlink == 1 and
+             stat.S_IMODE(current.st_mode) == 0o600 and current.st_size <= row["bytes"],
+             "bounded private exact-name partial or complete transfer file")
+        total += current.st_blocks * 512
+        remaining.append(row["bytes"] - current.st_size)
+    allocation_budget(total, remaining)
+    result["lastObservedTransferAllocatedBytes"] = total
+    return total
+
+
+def create_transfer(parent_fd):
+    previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNERSHIP_SIGNALS)
+    fd = None
+    try:
+        check_time()
+        no_name(parent_fd, TRANSFER.name)
+        need(owner5(os.fstat(parent_fd)) == PARENT_OWNER, "same admitted /var/lib")
+        creation_attempts[0]["state"] = "ATTEMPTED_MAY_EXIST"
+        os.mkdir(TRANSFER.name, 0o700, dir_fd=parent_fd)
+        creation_attempts[0]["state"] = "CREATED"
+        fd = open_owned(TRANSFER.name, DIR_FLAGS, dir_fd=parent_fd)
+        before = os.fstat(fd)
+        need(stat.S_ISDIR(before.st_mode) and before.st_uid == 0 and
+             before.st_dev == PARENT_OWNER[0] and
+             identity(before) == identity(os.stat(TRANSFER.name, dir_fd=parent_fd,
+                                                  follow_symlinks=False)),
+             "exclusive new transfer descriptor and name")
+        os.fchown(fd, 0, 0)
+        os.fchmod(fd, 0o700)
+        after = os.fstat(fd)
+        need(before.st_dev == after.st_dev and before.st_ino == after.st_ino and
+             after.st_uid == 0 and after.st_gid == 0 and
+             stat.S_IMODE(after.st_mode) == 0o700 and
+             identity(after) == identity(os.stat(TRANSFER.name, dir_fd=parent_fd,
+                                                 follow_symlinks=False)),
+             "same new inode normalized before any transferred child")
+        os.fsync(fd)
+        os.fsync(parent_fd)
+        result["transferCreation"] = {
+            "beforeNormalization11": identity(before),
+            "afterNormalization11": identity(after), "owner": owner5(after)}
+        return owner5(after)
+    finally:
+        if fd is not None:
+            close(fd)
+        signal.pthread_sigmask(signal.SIG_SETMASK, previous)
+
+
+def write_transferred_file(index, expected, raw, transfer_owner, evidence_fd):
+    global write_calls
+    check_time()
+    directory_fd = directory(TRANSFER)
+    fd = None
+    try:
+        need(owner5(os.fstat(directory_fd)) == transfer_owner,
+             "same exclusively created transfer namespace")
+        admitted_resources()
+        need(owner5(os.fstat(evidence_fd)) == PARENT_OWNER, "same evidence parent")
+        no_name(evidence_fd, PREP.name)
+        no_name(evidence_fd, OUTPUT.name)
+        observed_transfer_allocation(directory_fd)
+        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNERSHIP_SIGNALS)
+        try:
+            creation_attempts[index + 1]["state"] = "ATTEMPTED_MAY_EXIST"
+            fd = open_owned(expected["name"], os.O_WRONLY | os.O_CREAT | os.O_EXCL |
+                            os.O_NOFOLLOW | os.O_CLOEXEC, 0o600, dir_fd=directory_fd)
+            creation_attempts[index + 1]["state"] = "CREATED"
+        finally:
+            signal.pthread_sigmask(signal.SIG_SETMASK, previous)
+        before = os.fstat(fd)
+        need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and
+             owner5(before)[2:] == [stat.S_IFREG | 0o600, 0, 0] and
+             before.st_dev == PARENT_OWNER[0], "exclusive private transfer file")
+        view = memoryview(raw)
+        while view:
+            check_time()
+            need(write_calls < 32, "finite original file write-call ceiling")
+            admitted_resources()
+            need(owner5(os.fstat(evidence_fd)) == PARENT_OWNER,
+                 "same evidence parent before each payload write")
+            no_name(evidence_fd, PREP.name)
+            no_name(evidence_fd, OUTPUT.name)
+            observed_transfer_allocation(directory_fd)
+            write_calls += 1
+            count = os.write(fd, view[:65536])
+            need(0 < count <= min(65536, len(view)), "bounded exact byte write progress")
+            view = view[count:]
+            observed_transfer_allocation(directory_fd)
+        os.fsync(fd)
+        after = os.fstat(fd)
+        need(owner5(after) == owner5(before) and after.st_nlink == 1 and
+             after.st_size == len(raw) and
+             identity(after) == identity(os.stat(expected["name"], dir_fd=directory_fd,
+                                                 follow_symlinks=False)),
+             "same complete transferred descriptor and name")
+        os.fsync(directory_fd)
+    finally:
+        if fd is not None:
+            close(fd)
+        close(directory_fd)
+    observed, _ = private_read(TRANSFER / expected["name"],
+                              {key: expected[key] for key in ("bytes", "sha256", "gitBlob")})
+    complete_files.append(observed)
+    creation_attempts[index + 1]["state"] = "COMPLETE_WHOLE_READBACK"
+    return observed
+
+
+def interrupted(number, _frame):
+    raise RuntimeError("bounded compact transfer interrupted by signal " + str(number))
+
+
+def perform():
+    global phase
+    need(type(__file__) is str and __file__ == os.path.abspath(__file__) and
+         os.geteuid() == 0 and os.getegid() == 0 and
+         os.uname().machine == "aarch64" and sys.flags.optimize == 0 and
+         sys.dont_write_bytecode,
+         "root/arm64 bounded received-source invocation without an isolation assumption")
+    source_pin = self_pin()
+    exact_pin(PAYLOAD_PIN, 262144)
+    need([row["name"] for row in EXPECTED_FILES] ==
+         ["install_heart17_controls.py", "installation-inputs.json"] and
+         [row["role"] for row in EXPECTED_FILES] == ["installer", "bundle"] and
+         sum(row["bytes"] for row in EXPECTED_FILES) == RAW_TOTAL and
+         sum(FUTURE_CONTROL_BYTES) == FUTURE_CONTROL_TOTAL and
+         FUTURE_ENTRY_MAXIMUM_BYTES == 131072 and
+         RAW_TOTAL + FUTURE_CONTROL_TOTAL + FUTURE_ENTRY_MAXIMUM_BYTES < INSTALLATION_RESERVE,
+         "two fixed current files and unchanged source-size declarations")
+    phase = "received source and exact compressed-byte admission"
+    result["resourcesBefore"] = admitted_resources()
+    self_observed, _ = read_file(__file__, source_pin, False, limit=524288)
+    result["worker"] = self_observed
+    bodies, compressed_rows = decode_payload()
+    result["payload"] = PAYLOAD_PIN
+    result["members"] = compressed_rows
+    result["transferredLogicalBytes"] = RAW_TOTAL
+    phase = "fixed physical fresh transfer namespace admission"
+    parent_fd = directory(TRANSFER.parent)
+    try:
+        before_parent = os.fstat(parent_fd)
+        need(owner5(before_parent) == PARENT_OWNER, "exact observed /var/lib owner")
+        result["evidenceParentBefore11"] = identity(before_parent)
+        no_name(parent_fd, TRANSFER.name)
+        no_name(parent_fd, PREP.name)
+        no_name(parent_fd, OUTPUT.name)
+        result["resourcesBeforeCreation"] = admitted_resources()
+        result["reserveBeforeCreation"] = allocation_budget(
+            0, [row["bytes"] for row in EXPECTED_FILES])
+        phase = "exclusive two-file transfer creation"
+        transfer_owner = create_transfer(parent_fd)
+        observations = []
+        for index, (expected, raw) in enumerate(zip(EXPECTED_FILES, bodies)):
+            observations.append(write_transferred_file(index, expected, raw,
+                                                      transfer_owner, parent_fd))
+        phase = "final complete transfer readback and closure"
+        names = [row["name"] for row in EXPECTED_FILES]
+        before_final_reads = private_snapshot(TRANSFER, names)
+        need(before_final_reads["owner"] == transfer_owner,
+             "same actual transfer root after both writes")
+        for expected, first in zip(EXPECTED_FILES, observations):
+            again, _ = private_read(
+                TRANSFER / expected["name"],
+                {key: expected[key] for key in ("bytes", "sha256", "gitBlob")},
+                before_final_reads["files"][expected["name"]])
+            need(again == first, "both transferred files retain whole full11 identity")
+        final_snapshot = private_snapshot(TRANSFER, names)
+        need(final_snapshot == before_final_reads, "complete unchanged final transfer namespace")
+        final_budget = allocation_budget(final_snapshot["allocatedBytes"], [0, 0])
+        need(read_file(__file__, source_pin, False, limit=524288)[0] == self_observed,
+             "same original received worker whole bytes and full11")
+        need(owner5(os.fstat(parent_fd)) == PARENT_OWNER, "same final /var/lib owner")
+        no_name(parent_fd, PREP.name)
+        no_name(parent_fd, OUTPUT.name)
+        result.update({
+            "files": observations, "transferOwner": transfer_owner,
+            "transferMetadata11": final_snapshot["identity11"],
+            "transferFinal": final_snapshot,
+            "aggregateTransferredAllocatedBytes": final_snapshot["allocatedBytes"],
+            "reserveFinal": final_budget,
+            "evidenceParentAfter11": identity(os.fstat(parent_fd)),
+            "preparationAbsent": True, "executionNamespaceAbsent": True,
+            "resourcesAfter": admitted_resources(),
+            "status": "PASS_HEART17_TWO_FILE_TRANSFER_ONLY",
+        })
+    finally:
+        close(parent_fd)
+
+
+failure = None
+try:
+    preserve_inherited_limits()
+    os.umask(0o077)
+    for number in OWNERSHIP_SIGNALS:
+        signal.signal(number, interrupted)
+    signal.setitimer(signal.ITIMER_REAL, max(0.001, deadline - time.monotonic()))
+    perform()
+    check_time()
+except BaseException as error:
+    failure = (type(error).__name__ + ": " + str(error))[:2048]
+finally:
+    previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNERSHIP_SIGNALS)
+    signal.setitimer(signal.ITIMER_REAL, 0)
+    cleanup = close_all_owned()
+    result["allOwnedDescriptorsClosed"] = (
+        not live_fds and not live_scanners and emergency_custody is None)
+    result["descriptorClosureErrors"] = cleanup
+    result["unclosedCustody"] = custody_summary()
+    result["phase"] = phase
+    result["elapsedSeconds"] = time.monotonic() - started
+    result["readReservationBytes"] = read_reserved
+    result["resourceMetadataReadCalls"] = resource_read_calls
+    result["payloadWriteCalls"] = write_calls
+    result["processLifetimeMaxRSSBytes"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024
+    result["maxRSSIsFreshWorkerPeak"] = False
+    if (failure is not None or cleanup or not result["allOwnedDescriptorsClosed"] or
+            result["elapsedSeconds"] > 20.0):
+        result["status"] = "FAIL_HEART17_TWO_FILE_TRANSFER"
+        result["error"] = failure or "owned custody closure or total transfer deadline failed"
+    raw = canonical(result)
+    need(len(raw) <= STDOUT_CAP, "bounded original compact-transfer stdout")
+    sys.stdout.buffer.write(raw)
+    sys.stdout.flush()
+    signal.pthread_sigmask(signal.SIG_SETMASK, previous)
+if (time.monotonic() >= deadline or
+        result["status"] != "PASS_HEART17_TWO_FILE_TRANSFER_ONLY"):
+    raise SystemExit(1)

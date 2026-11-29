@@ -1,0 +1,589 @@
+{
+  "schema": "pinkha-heart17-compact-two-file-transfer-composition-v1",
+  "status": "SOURCE_ONLY_UNPARSED_UNEXECUTED",
+  "source": {
+    "gitBlob": "2c93c768314ff7abfddbdcd58b5c596b1a304c0c",
+    "bytes": 317766,
+    "sha256": "caacceea38bba94a8043c35964e2d033a7951fae3b8d3301c97a8e36f545d642"
+  },
+  "template": {
+    "gitBlob": "26fc93a5b042a5e12e77aa8a49894c1e4ab7164c",
+    "bytes": 37340,
+    "sha256": "612477990e272b430604da4a34c61c2542d8de55d6df289d824c96c5820473e8"
+  },
+  "payload": {
+    "gitBlob": "ebbe071c9292c7b1a08216327f7be5cd9dbf3d02",
+    "bytes": 210343,
+    "sha256": "f83e7d465a71a994e4686f5de1dcb08048b48ca4c74a7f709d3a7228b9991c40"
+  },
+  "assembly": {
+    "templateMarker": "PAYLOAD_B64 = \"__BIND_EXACT_EBBE_PAYLOAD_BASE64__\"",
+    "exactReplacement": "PAYLOAD_B64 = followed by the quoted canonical base64 of the exact whole payload JSON, including its final LF.",
+    "occurrences": 1,
+    "wholeForwardEqual": true,
+    "wholeInverseEqual": true,
+    "otherSourceBytesExact": true
+  },
+  "compressedDigestCorrection": {
+    "gitBlob": "48947ba210dad5e80ee6a5d3a86558ab8f43d631",
+    "bytes": 6361,
+    "sha256": "dba4fe17ced41b6ff239c085f10e3a8bd968b6ea214b5a46a31e24fcb711179e"
+  },
+  "originalPayloadPreserved": {
+    "gitBlob": "d469b346dbdf5d58a22051d3d74d5c5a12c594a6",
+    "bytes": 210343,
+    "sha256": "176d02ac3315654b8048f928733efc0f06bcda9e46290d1701b0c1966d01f789"
+  },
+  "originalTransferSourcePreserved": {
+    "gitBlob": "e9117e83065ea4a70457d9e28f9bd9d51a3d49be",
+    "bytes": 315004,
+    "sha256": "2c3c61e1beaabcb2085133e2e356e5c06dc6fddc094e92a2615860f67d2e00f4"
+  },
+  "compression": {
+    "producer": {
+      "gitBlob": "8f5d868bb9faa91045263663050db0cd51271b58",
+      "bytes": 3057,
+      "sha256": "4d450350829ccb0ffc9524252f4e01f2febec791fe6702e804dec94bc3238ec5"
+    },
+    "independentDecoder": {
+      "gitBlob": "0691c5d21685732103e65f2dd904066936e52f99",
+      "bytes": 5141,
+      "sha256": "d15f1bff947b2b86116ba11db49c81bd5a54a905e3aaa82b3c0a0fd8fa09f4c9"
+    },
+    "streams": [
+      {
+        "name": "install_heart17_controls.py",
+        "gzipBytes": 9815,
+        "gzipSHA256": "a06d4de640901cf7239e7b8758fcb3bf8a62ebb82dd75751cf017f35d165b079",
+        "canonicalBase64": true,
+        "raw": {
+          "gitBlob": "1af9836846dc00f282237ef454388f9dcffd5f2c",
+          "bytes": 29004,
+          "sha256": "f36d563f0f0349be1c73b17060d105fb26143cdf62dc66911c6f843b29c8ad93"
+        }
+      },
+      {
+        "name": "installation-inputs.json",
+        "gzipBytes": 147244,
+        "gzipSHA256": "660a4c32c016af00e2d33d472a9b954cd4278c6b4e3c4a39f775962f351b1f96",
+        "canonicalBase64": true,
+        "raw": {
+          "gitBlob": "9b509707ef6faaf4f7e47524775ed976bfee04ad",
+          "bytes": 464967,
+          "sha256": "e76d8f8bbe5dcaa4c620deb15f6d18bf87081c25d2579de451696c6f214c299b"
+        }
+      }
+    ],
+    "independentWholeRoundtrip": [
+      {
+        "name": "install_heart17_controls.py",
+        "bytes": 29004,
+        "sha256": "f36d563f0f0349be1c73b17060d105fb26143cdf62dc66911c6f843b29c8ad93",
+        "gitBlob": "1af9836846dc00f282237ef454388f9dcffd5f2c",
+        "exactCurrentHeldSource": true
+      },
+      {
+        "name": "installation-inputs.json",
+        "bytes": 464967,
+        "sha256": "e76d8f8bbe5dcaa4c620deb15f6d18bf87081c25d2579de451696c6f214c299b",
+        "gitBlob": "9b509707ef6faaf4f7e47524775ed976bfee04ad",
+        "exactCurrentHeldSource": true
+      }
+    ],
+    "rawBytes": 493971,
+    "gzipBytes": 157059,
+    "wasRecompressedByN": false
+  },
+  "installerDonor": {
+    "gitBlob": "1af9836846dc00f282237ef454388f9dcffd5f2c",
+    "bytes": 29004,
+    "sha256": "f36d563f0f0349be1c73b17060d105fb26143cdf62dc66911c6f843b29c8ad93"
+  },
+  "exactFunctionBodies": [
+    {
+      "name": "need",
+      "donorLine": 53,
+      "sourceLine": 77,
+      "bytes": 80,
+      "sha256": "ae151b9b3d1df6ca8a5b3e41cd28a3b36c826318e998307be07e9c4c0ff2edd2",
+      "gitBlob": "ab4c883ab101c65be7a3c5b73b5c0643db868f57"
+    },
+    {
+      "name": "check_time",
+      "donorLine": 58,
+      "sourceLine": 81,
+      "bytes": 90,
+      "sha256": "a6f8c727ed3e9509ef3dc46a24d25b6f0c97e6dc059f86e72c2de7724652febe",
+      "gitBlob": "42dca58c63d316d88f176f5b4eb834d408b25997"
+    },
+    {
+      "name": "identity",
+      "donorLine": 62,
+      "sourceLine": 84,
+      "bytes": 224,
+      "sha256": "a24f42ebbd9b8ba1be94035ee2e8203c72af1b582641b1c609d209296c36ce9c",
+      "gitBlob": "2bb37d1125185b4d253f8c35be56d10fbcb5e0c2"
+    },
+    {
+      "name": "owner5",
+      "donorLine": 68,
+      "sourceLine": 89,
+      "bytes": 84,
+      "sha256": "7f650f7686bf4cf8e70d790be7f7c500d98e69194aa7561eaa919c6a9438724d",
+      "gitBlob": "255b8b4b335b185f9c6d4942b493d42ce6d8e308"
+    },
+    {
+      "name": "absolute",
+      "donorLine": 193,
+      "sourceLine": 277,
+      "bytes": 353,
+      "sha256": "8c584da884eab665ef261a6aba81774f987e1b7d26121200017ef2e9cdbc39eb",
+      "gitBlob": "e712b6b4541b5a236d529938bf93392def3e2156"
+    },
+    {
+      "name": "directory",
+      "donorLine": 203,
+      "sourceLine": 286,
+      "bytes": 1060,
+      "sha256": "03726dbe7091eab27527e7d94c4823308e7d72bebf378563babff7366c573838",
+      "gitBlob": "7df3535ed0e8163f168f0f8ed5b28a0746482fd5"
+    },
+    {
+      "name": "read_file",
+      "donorLine": 233,
+      "sourceLine": 315,
+      "bytes": 2328,
+      "sha256": "fd74ee30008bc5d8d0fe59329a7effd1ce88fc9ba58fe42a116d7e975c9cb8a4",
+      "gitBlob": "309df5f2dd2e0987cd21f1868a3919d9e473ed76"
+    },
+    {
+      "name": "unique_object",
+      "donorLine": 285,
+      "sourceLine": 366,
+      "bytes": 170,
+      "sha256": "0b876097748c165fe20d39270bc6c43eaacb5fd6b59c5675a9b68b9148eb7a26",
+      "gitBlob": "db5c2d4a45af3bed6adaa31fe2055581d32f3117"
+    },
+    {
+      "name": "reject_constant",
+      "donorLine": 293,
+      "sourceLine": 373,
+      "bytes": 88,
+      "sha256": "6bc459edcce9cf2cc27296f58a38c2198609ec2fbb89a95dcadcba58919a82d3",
+      "gitBlob": "75bcb8fc6df0ac2528d942b365b373236a333ab7"
+    },
+    {
+      "name": "parse_json",
+      "donorLine": 297,
+      "sourceLine": 376,
+      "bytes": 113,
+      "sha256": "a558ea5cfec6cb02114951422e492617fc8127fc32194ca060a506727ef6aa9b",
+      "gitBlob": "d7696fcf9b368909657699b219c00718c74e7ee9"
+    },
+    {
+      "name": "canonical",
+      "donorLine": 301,
+      "sourceLine": 379,
+      "bytes": 121,
+      "sha256": "54ddd574c2c9cc5ef506e25e7b7372f9cd57a2f7de848f07a4cf2b212f33a756",
+      "gitBlob": "5134547e5d51bfc579cc92c76062f746a8a6bd04"
+    },
+    {
+      "name": "preserve_inherited_limits",
+      "donorLine": 338,
+      "sourceLine": 400,
+      "bytes": 1424,
+      "sha256": "e518fcb528ce512b621802aab29032712b455af7a89c257242d709a3c4580328",
+      "gitBlob": "6dc853576766d0987ff651ead734cce58feec52d"
+    },
+    {
+      "name": "exact_pin",
+      "donorLine": 366,
+      "sourceLine": 427,
+      "bytes": 488,
+      "sha256": "c9830faf41294c1bfa626c9a195347d7789017fe4974aa71aeb08614b4954bb0",
+      "gitBlob": "21773fe97eed3fc6a8d1f0274e7381b4a3dcf12f"
+    },
+    {
+      "name": "no_name",
+      "donorLine": 386,
+      "sourceLine": 437,
+      "bytes": 222,
+      "sha256": "29d39819ca0c64f6cb4b5ff16b1f74f377b05e180c4b271016b100ba65cc359e",
+      "gitBlob": "11aeecdb8dc10a13251a654c66f0eb92d13ecfe2"
+    },
+    {
+      "name": "private_snapshot",
+      "donorLine": 395,
+      "sourceLine": 445,
+      "bytes": 1413,
+      "sha256": "c76fcdb62fb79f5c51ff11d1597250ce9419548993df793fdd9a7ede438153b4",
+      "gitBlob": "b6b9f093e2fdde772e6e4044481251e0b922e8e7"
+    },
+    {
+      "name": "private_read",
+      "donorLine": 425,
+      "sourceLine": 474,
+      "bytes": 448,
+      "sha256": "39db3e1c26834fb8bd8406536df1acdbb4320bb3a33f7cddeb011d0885e14fcd",
+      "gitBlob": "bc5ae7e86f5ff09cba526b36e59614f1bc92b0e4"
+    },
+    {
+      "name": "admitted_resources",
+      "donorLine": 437,
+      "sourceLine": 485,
+      "bytes": 262,
+      "sha256": "7ccf2ce90c8bfd2b5e4cf4433f4c5a47c9a972504b4ce5f4a2708d238018b6bb",
+      "gitBlob": "21121b4c6e088f9a51234df005abf91682894a84"
+    }
+  ],
+  "exactFunctionConvention": "Complete top-level function from def through indented suite; trailing whitespace removed and one LF appended. Diagnostic span hashes do not claim separately published function blobs.",
+  "ancillaryExactLiterals": "The copied owner5 source span also repeats the same two ownership constants already stated in the header. Both occurrences are byte-identical values; no alternate ceiling or signal set exists.",
+  "resourceCounterAdaptation": {
+    "before": "def resources():\n    check_time()\n    fd = open_owned(\"/proc/meminfo\", os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)\n    try:\n        raw = os.read(fd, 65537)\n        need(len(raw) <= 65536, \"bounded memory metadata\")\n    finally:\n        close(fd)\n    rows = [line.split() for line in raw.splitlines() if line.startswith(b\"MemAvailable:\")]\n    need(len(rows) == 1 and len(rows[0]) == 3 and rows[0][2] == b\"kB\",\n         \"exact MemAvailable record\")\n    free = lambda path: (lambda fs: fs.f_bavail * fs.f_frsize)(os.statvfs(path))\n    return {\"rootFreeBytes\": free(\"/\"), \"developmentFreeBytes\": free(\"/mnt/development\"),\n            \"MemAvailableBytes\": int(rows[0][1]) * 1024}\n",
+    "after": "def resources():\n    global resource_read_calls\n    check_time()\n    need(resource_read_calls < 40, \"finite resource metadata observation count\")\n    resource_read_calls += 1\n    fd = open_owned(\"/proc/meminfo\", os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)\n    try:\n        raw = os.read(fd, 65537)\n        need(len(raw) <= 65536, \"bounded memory metadata\")\n    finally:\n        close(fd)\n    rows = [line.split() for line in raw.splitlines() if line.startswith(b\"MemAvailable:\")]\n    need(len(rows) == 1 and len(rows[0]) == 3 and rows[0][2] == b\"kB\",\n         \"exact MemAvailable record\")\n    free = lambda path: (lambda fs: fs.f_bavail * fs.f_frsize)(os.statvfs(path))\n    return {\"rootFreeBytes\": free(\"/\"), \"developmentFreeBytes\": free(\"/mnt/development\"),\n            \"MemAvailableBytes\": int(rows[0][1]) * 1024}\n",
+    "onlyEdit": "Add global resource_read_calls, refuse at 40 observations, and increment before the inherited bounded resource read.",
+    "wholeInverseEqual": true
+  },
+  "ownershipPattern": {
+    "donor": {
+      "gitBlob": "4b7902261d7b703eaeb5698975e13f4abc6685c7",
+      "bytes": 60504,
+      "sha256": "93152e8469555ae344fd935957cf26b41cb283264d58792286e34b395d3d9338"
+    },
+    "rootSourcePeer": {
+      "gitBlob": "9a9dd1a11796f7c182de1a71a4b24c9ee1070cd2",
+      "bytes": 6897,
+      "sha256": "aef0c42bcdef77b0c0ee1e3b3689aa9956e05ed910da74e68d4257154ff0540c"
+    },
+    "relationship": "The corrected preallocated emergency-custody and uncertain-close pattern is adapted to a process-global registry that owns both ordinary FDs and real scandir iterators. These new ownership function bodies require their own finite review; no whole-donor byte equality is claimed.",
+    "observations": [
+      "Preallocate a complete custody record before every OS open/scandir; set the emergency slot while signals are masked.",
+      "After a returned handle, populate the existing record before allocating the ordinary registry entry.",
+      "If registry insertion fails, close once; mark uncertainty before close; retain the emergency slot if close raises.",
+      "Successful ordinary registration precedes unmasking; a pending handler before caller assignment leaves global ownership intact.",
+      "Ordinary release marks uncertainty before close and removes ownership only after successful return.",
+      "Cleanup skips uncertain handles and never retries a possibly reused numeric descriptor.",
+      "Actual scandir iterators use the same emergency/registry/one-close discipline and are closed by their context or final cleanup.",
+      "A nonempty emergency or ordinary/iterator registry prohibits PASS."
+    ],
+    "syntheticQualificationReuse": "Root's reported seven-case FD qualification 325ebc4b81be8b54c7eca2580787863a36e3dea1 remains evidence for its exact reader donor. No actual fault test of this transfer's adapted functions is claimed."
+  },
+  "definitions": [
+    {
+      "name": "need",
+      "line": 77,
+      "bytes": 80,
+      "sha256": "ae151b9b3d1df6ca8a5b3e41cd28a3b36c826318e998307be07e9c4c0ff2edd2",
+      "gitBlob": "ab4c883ab101c65be7a3c5b73b5c0643db868f57",
+      "derivation": "EXACT_INSTALLER_FUNCTION"
+    },
+    {
+      "name": "check_time",
+      "line": 81,
+      "bytes": 90,
+      "sha256": "a6f8c727ed3e9509ef3dc46a24d25b6f0c97e6dc059f86e72c2de7724652febe",
+      "gitBlob": "42dca58c63d316d88f176f5b4eb834d408b25997",
+      "derivation": "EXACT_INSTALLER_FUNCTION"
+    },
+    {
+      "name": "identity",
+      "line": 84,
+      "bytes": 224,
+      "sha256": "a24f42ebbd9b8ba1be94035ee2e8203c72af1b582641b1c609d209296c36ce9c",
+      "gitBlob": "2bb37d1125185b4d253f8c35be56d10fbcb5e0c2",
+      "derivation": "EXACT_INSTALLER_FUNCTION"
+    },
+    {
+      "name": "owner5",
+      "line": 89,
+      "bytes": 84,
+      "sha256": "7f650f7686bf4cf8e70d790be7f7c500d98e69194aa7561eaa919c6a9438724d",
+      "gitBlob": "255b8b4b335b185f9c6d4942b493d42ce6d8e308",
+      "derivation": "EXACT_INSTALLER_FUNCTION"
+    },
+    {
+      "name": "fd_token",
+      "line": 96,
+      "bytes": 123,
+      "sha256": "721b1f63fbbdad2c8c91ac26bc31b15ae05b3faca80778f11efaf849555e8911",
+      "gitBlob": "f47e33b706825095624b68b87e91624aa8e87bea",
+      "derivation": "NEW_OR_CONTEXT_ADAPTED"
+    },
+    {
+      "name": "registration_cleanup",
+      "line": 101,
+      "bytes": 531,
+      "sha256": "a16b5df29ade8fe303b9dfd8e778f371a358255a22a4b9e262d6deca35df3277",
+      "gitBlob": "538cc0667655bddf851d2883bcae1db29a114a68",
+      "derivation": "NEW_OR_CONTEXT_ADAPTED"
+    },
+    {
+      "name": "open_owned",
+      "line": 117,
+      "bytes": 1453,
+      "sha256": "e4deba17d83a12ae6d6bb295e377517e37105fcf0463b9bd7961bec7e80104ea",
+      "gitBlob": "0883298245ea06332adda6d98cc76f6521f54f05",
+      "derivation": "NEW_OR_CONTEXT_ADAPTED"
+    },
+    {
+      "name": "close_owned",
+      "line": 156,
+      "bytes": 969,
+      "sha256": "2f8fadefc9f30613751e6bcace6973ec53f831bc9955d663657672a512eae3b1",
+      "gitBlob": "30caf7af26366e54869f046630793fd5a624e4c7",
+      "derivation": "NEW_OR_CONTEXT_ADAPTED"
+    },
+    {
+      "name": "acquire_scanner",
+      "line": 181,
+      "bytes": 1006,
+      "sha256": "0b452ad73cf9d45379ceeb7f75a8a999cdd8b85390768fb585187eff4443f92d",
+      "gitBlob": "24bbcc5958e7afa5b0fdac20f887841ec8b68828",
+      "derivation": "NEW_OR_CONTEXT_ADAPTED"
+    },
+    {
+      "name": "close_scanner",
+      "line": 210,
+      "bytes": 640,
+      "sha256": "92c718ea0dbc1e7803b912f7fb87eaec8304136c2d5307822090ab92993df035",
+      "gitBlob": "f0e421b327aeb05ecea245741094305bbccacbc6",
+      "derivation": "NEW_OR_CONTEXT_ADAPTED"
+    },
+    {
+      "name": "owned_entries",
+      "line": 228,
+      "bytes": 209,
+      "sha256": "1e6b8a6858b6740d48fae85ddbdd85573e306d08f07699d656df02436d15ed5e",
+      "gitBlob": "c7b656d4660848b96991a674cc180e2a0aaa5805",
+      "derivation": "NEW_OR_CONTEXT_ADAPTED"
+    },
+    {
+      "name": "close_all_owned",
+      "line": 238,
+      "bytes": 800,
+      "sha256": "9a91e8d2af23cbd5d67ea6e2af327215b34f7a0b9339e6c60dda23799095d252",
+      "gitBlob": "1392fcb0a11d3a94a1dcbc69ce66bb3ecf313cd1",
+      "derivation": "NEW_OR_CONTEXT_ADAPTED"
+    },
+    {
+      "name": "custody_summary",
+      "line": 261,
+      "bytes": 589,
+      "sha256": "e686202567d4c3904116ff856b8fbb2d6a3532b407ef22e705762f471869c700",
+      "gitBlob": "00719495adba428e0f33903d4d8c1e3491a5d718",
+      "derivation": "NEW_OR_CONTEXT_ADAPTED"
+    },
+    {
+      "name": "absolute",
+      "line": 277,
+      "bytes": 353,
+      "sha256": "8c584da884eab665ef261a6aba81774f987e1b7d26121200017ef2e9cdbc39eb",
+      "gitBlob": "e712b6b4541b5a236d529938bf93392def3e2156",
+      "derivation": "EXACT_INSTALLER_FUNCTION"
+    },
+    {
+      "name": "directory",
+      "line": 286,
+      "bytes": 1060,
+      "sha256": "03726dbe7091eab27527e7d94c4823308e7d72bebf378563babff7366c573838",
+      "gitBlob": "7df3535ed0e8163f168f0f8ed5b28a0746482fd5",
+      "derivation": "EXACT_INSTALLER_FUNCTION"
+    },
+    {
+      "name": "read_file",
+      "line": 315,
+      "bytes": 2328,
+      "sha256": "fd74ee30008bc5d8d0fe59329a7effd1ce88fc9ba58fe42a116d7e975c9cb8a4",
+      "gitBlob": "309df5f2dd2e0987cd21f1868a3919d9e473ed76",
+      "derivation": "EXACT_INSTALLER_FUNCTION"
+    },
+    {
+      "name": "unique_object",
+      "line": 366,
+      "bytes": 170,
+      "sha256": "0b876097748c165fe20d39270bc6c43eaacb5fd6b59c5675a9b68b9148eb7a26",
+      "gitBlob": "db5c2d4a45af3bed6adaa31fe2055581d32f3117",
+      "derivation": "EXACT_INSTALLER_FUNCTION"
+    },
+    {
+      "name": "reject_constant",
+      "line": 373,
+      "bytes": 88,
+      "sha256": "6bc459edcce9cf2cc27296f58a38c2198609ec2fbb89a95dcadcba58919a82d3",
+      "gitBlob": "75bcb8fc6df0ac2528d942b365b373236a333ab7",
+      "derivation": "EXACT_INSTALLER_FUNCTION"
+    },
+    {
+      "name": "parse_json",
+      "line": 376,
+      "bytes": 113,
+      "sha256": "a558ea5cfec6cb02114951422e492617fc8127fc32194ca060a506727ef6aa9b",
+      "gitBlob": "d7696fcf9b368909657699b219c00718c74e7ee9",
+      "derivation": "EXACT_INSTALLER_FUNCTION"
+    },
+    {
+      "name": "canonical",
+      "line": 379,
+      "bytes": 121,
+      "sha256": "54ddd574c2c9cc5ef506e25e7b7372f9cd57a2f7de848f07a4cf2b212f33a756",
+      "gitBlob": "5134547e5d51bfc579cc92c76062f746a8a6bd04",
+      "derivation": "EXACT_INSTALLER_FUNCTION"
+    },
+    {
+      "name": "resources",
+      "line": 382,
+      "bytes": 817,
+      "sha256": "3542353a86f715512681895b65182a93451cb50586d7fcfff2db22baed7a83e3",
+      "gitBlob": "feaed56acfb92f2deb94959de201a61ea73ac65f",
+      "derivation": "COUNTER_ONLY_ADAPTATION"
+    },
+    {
+      "name": "preserve_inherited_limits",
+      "line": 400,
+      "bytes": 1424,
+      "sha256": "e518fcb528ce512b621802aab29032712b455af7a89c257242d709a3c4580328",
+      "gitBlob": "6dc853576766d0987ff651ead734cce58feec52d",
+      "derivation": "EXACT_INSTALLER_FUNCTION"
+    },
+    {
+      "name": "exact_pin",
+      "line": 427,
+      "bytes": 488,
+      "sha256": "c9830faf41294c1bfa626c9a195347d7789017fe4974aa71aeb08614b4954bb0",
+      "gitBlob": "21773fe97eed3fc6a8d1f0274e7381b4a3dcf12f",
+      "derivation": "EXACT_INSTALLER_FUNCTION"
+    },
+    {
+      "name": "no_name",
+      "line": 437,
+      "bytes": 222,
+      "sha256": "29d39819ca0c64f6cb4b5ff16b1f74f377b05e180c4b271016b100ba65cc359e",
+      "gitBlob": "11aeecdb8dc10a13251a654c66f0eb92d13ecfe2",
+      "derivation": "EXACT_INSTALLER_FUNCTION"
+    },
+    {
+      "name": "private_snapshot",
+      "line": 445,
+      "bytes": 1413,
+      "sha256": "c76fcdb62fb79f5c51ff11d1597250ce9419548993df793fdd9a7ede438153b4",
+      "gitBlob": "b6b9f093e2fdde772e6e4044481251e0b922e8e7",
+      "derivation": "EXACT_INSTALLER_FUNCTION"
+    },
+    {
+      "name": "private_read",
+      "line": 474,
+      "bytes": 448,
+      "sha256": "39db3e1c26834fb8bd8406536df1acdbb4320bb3a33f7cddeb011d0885e14fcd",
+      "gitBlob": "bc5ae7e86f5ff09cba526b36e59614f1bc92b0e4",
+      "derivation": "EXACT_INSTALLER_FUNCTION"
+    },
+    {
+      "name": "admitted_resources",
+      "line": 485,
+      "bytes": 262,
+      "sha256": "7ccf2ce90c8bfd2b5e4cf4433f4c5a47c9a972504b4ce5f4a2708d238018b6bb",
+      "gitBlob": "21121b4c6e088f9a51234df005abf91682894a84",
+      "derivation": "EXACT_INSTALLER_FUNCTION"
+    },
+    {
+      "name": "self_pin",
+      "line": 492,
+      "bytes": 408,
+      "sha256": "115e0fa8f9f7ef2a06b7bdcb1d6ea8ccf7f143cfeb433696829777e1b997ca46",
+      "gitBlob": "a7fb7f2c336a20b72d13c26fdf1502bed342906a",
+      "derivation": "NEW_OR_CONTEXT_ADAPTED"
+    },
+    {
+      "name": "decode_payload",
+      "line": 501,
+      "bytes": 2780,
+      "sha256": "fc8565d2fc2912534aa151d84ceeeee22b731605799ea3b0800ee5188975fa12",
+      "gitBlob": "d7628e66c7a2e0cf90967cb9aad45121fa832d66",
+      "derivation": "NEW_OR_CONTEXT_ADAPTED"
+    },
+    {
+      "name": "allocation_budget",
+      "line": 550,
+      "bytes": 2384,
+      "sha256": "4292b54910a3e1897d25d6707531cf5bde5efe4879da942ff635a3d3de180aeb",
+      "gitBlob": "442a4ae464a9ecc773037789a8a236d5ebedf222",
+      "derivation": "NEW_OR_CONTEXT_ADAPTED"
+    },
+    {
+      "name": "observed_transfer_allocation",
+      "line": 594,
+      "bytes": 1069,
+      "sha256": "1ece14364e2494dbe359eb6ece192038db64b622cda0e1df573d2217f6a01ecb",
+      "gitBlob": "05fed076b8d050fd4e748408552deaa934964b3f",
+      "derivation": "NEW_OR_CONTEXT_ADAPTED"
+    },
+    {
+      "name": "create_transfer",
+      "line": 618,
+      "bytes": 1757,
+      "sha256": "fc396fe3bc7203a66785659cb58354e4c839c51d44204a376a9080dd32660cda",
+      "gitBlob": "db0bf8ce5095ff88637a4854d70f791ebb53dff8",
+      "derivation": "NEW_OR_CONTEXT_ADAPTED"
+    },
+    {
+      "name": "write_transferred_file",
+      "line": 656,
+      "bytes": 2789,
+      "sha256": "753a8d58b52651440c872da9f12c7ade5d17b0cc825ab43da936b320929e895f",
+      "gitBlob": "91758bcb74339b51329b98ebfc06a7c185a9957f",
+      "derivation": "NEW_OR_CONTEXT_ADAPTED"
+    },
+    {
+      "name": "interrupted",
+      "line": 715,
+      "bytes": 121,
+      "sha256": "de582c90898ffb34f3e8f678930959ec08d30975204372afba97cc1188ad6a5f",
+      "gitBlob": "706886b957600ff72efa632d5d8fbdd7f0760647",
+      "derivation": "NEW_OR_CONTEXT_ADAPTED"
+    },
+    {
+      "name": "perform",
+      "line": 719,
+      "bytes": 4242,
+      "sha256": "b4a8601f36ef5b7241709412566f3bf1bf61cd427f5845a0674dad50d82f0584",
+      "gitBlob": "93ccb1b312f29676c10f4c90f731f4ef2553391d",
+      "derivation": "NEW_OR_CONTEXT_ADAPTED"
+    }
+  ],
+  "newLifecycle": "allocation_budget, decode_payload, observed_transfer_allocation, create_transfer, write_transferred_file, perform and the terminal block are new finite transfer logic. self_pin changes only the received worker body cap to 512 KiB; source pin arguments remain closed and ordered. interrupted names the transfer phase.",
+  "noWholeInstallerInverseClaim": true,
+  "exactTargets": [
+    {
+      "name": "install_heart17_controls.py",
+      "gitBlob": "1af9836846dc00f282237ef454388f9dcffd5f2c",
+      "bytes": 29004,
+      "sha256": "f36d563f0f0349be1c73b17060d105fb26143cdf62dc66911c6f843b29c8ad93"
+    },
+    {
+      "name": "installation-inputs.json",
+      "gitBlob": "9b509707ef6faaf4f7e47524775ed976bfee04ad",
+      "bytes": 464967,
+      "sha256": "e76d8f8bbe5dcaa4c620deb15f6d18bf87081c25d2579de451696c6f214c299b"
+    }
+  ],
+  "checks": {
+    "functions": 35,
+    "exactInstallerFunctions": 17,
+    "wholeEmbeddedPayload": true,
+    "allSourcePinsExact": true,
+    "sourceParsed": false,
+    "sourceExecuted": false,
+    "hostCalls": 0
+  },
+  "reserveAccountingCorrection": {
+    "gitBlob": "00b1450d1e7953550e006b86410064d9c20ec4be",
+    "bytes": 9902,
+    "sha256": "9d19d405724e3930771c42265b1d43fd1344b84550c055de63914261d7539425"
+  },
+  "originalBeforeReserveCorrection": {
+    "gitBlob": "e05aab141af784785f8fd87c94862e4d7e3f4822",
+    "bytes": 315004,
+    "sha256": "596b9438e6cb33e1d44fe1face018bf1857ba3f7a3cf85c88313558aa8f5ec76"
+  }
+}

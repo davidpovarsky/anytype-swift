@@ -1,0 +1,115 @@
+{
+  "schema": "pinkha-heart17-compact-transfer-cohort-reserve-correction-v1",
+  "status": "SOURCE_ONLY_COMPLETE_LITERAL_FORWARD_AND_INVERSE",
+  "before": {
+    "gitBlob": "e05aab141af784785f8fd87c94862e4d7e3f4822",
+    "bytes": 315004,
+    "sha256": "596b9438e6cb33e1d44fe1face018bf1857ba3f7a3cf85c88313558aa8f5ec76"
+  },
+  "source": {
+    "gitBlob": "2c93c768314ff7abfddbdcd58b5c596b1a304c0c",
+    "bytes": 317766,
+    "sha256": "caacceea38bba94a8043c35964e2d033a7951fae3b8d3301c97a8e36f545d642"
+  },
+  "rootFinding": "Original cap omitted the provider worker's actual allocation and prospective remaining transfer writes, and did not explicitly separate future bound-entry/directory allowance.",
+  "rules": [
+    {
+      "before": "FUTURE_CONTROL_TOTAL = 348307\n",
+      "after": "FUTURE_CONTROL_TOTAL = 348307\nFUTURE_CONTROL_BYTES = [75885, 272422]\nFUTURE_ENTRY_MAXIMUM_BYTES = 131072\nRESERVATION_GRANULE = 65536\nFUTURE_DIRECTORY_ALLOWANCE = 3 * RESERVATION_GRANULE\n",
+      "occurrences": 1
+    },
+    {
+      "before": "def observed_transfer_allocation(fd):\n    check_time()\n    root = os.fstat(fd)\n    need(root.st_dev == PARENT_OWNER[0] and root.st_uid == 0 and root.st_gid == 0 and\n         stat.S_IMODE(root.st_mode) == 0o700, \"same private transfer allocation root\")\n    total = root.st_blocks * 512\n    for row in EXPECTED_FILES:\n        try:\n            current = os.stat(row[\"name\"], dir_fd=fd, follow_symlinks=False)\n        except FileNotFoundError:\n            continue\n        need(stat.S_ISREG(current.st_mode) and current.st_dev == root.st_dev and\n             current.st_uid == 0 and current.st_gid == 0 and current.st_nlink == 1 and\n             stat.S_IMODE(current.st_mode) == 0o600 and current.st_size <= row[\"bytes\"],\n             \"bounded private exact-name partial or complete transfer file\")\n        total += current.st_blocks * 512\n    need(total + FUTURE_CONTROL_TOTAL + 131072 <= INSTALLATION_RESERVE,\n         \"observed transfer allocation plus original future control reserve\")\n    result[\"lastObservedTransferAllocatedBytes\"] = total\n    return total\n\n",
+      "after": "def allocation_budget(transfer_allocated, remaining_sizes):\n    need(type(transfer_allocated) is int and 0 <= transfer_allocated <= INSTALLATION_RESERVE and\n         type(remaining_sizes) is list and len(remaining_sizes) == 2 and\n         all(type(value) is int and 0 <= value <= row[\"bytes\"]\n             for value, row in zip(remaining_sizes, EXPECTED_FILES)),\n         \"bounded observed transfer allocation and remaining exact file bytes\")\n    worker = result.get(\"worker\")\n    need(type(worker) is dict and type(worker.get(\"identity11\")) is list and\n         len(worker[\"identity11\"]) == 11 and\n         worker[\"identity11\"][7].isascii() and worker[\"identity11\"][7].isdecimal() and\n         str(int(worker[\"identity11\"][7])) == worker[\"identity11\"][7],\n         \"actual worker allocation from its whole-read full11 observation\")\n    worker_allocated = int(worker[\"identity11\"][7]) * 512\n\n    def reserve(size):\n        return 2 * ((size + RESERVATION_GRANULE - 1) // RESERVATION_GRANULE) * RESERVATION_GRANULE\n\n    remaining_reserved = [reserve(value) for value in remaining_sizes]\n    future_controls_reserved = [reserve(value) for value in FUTURE_CONTROL_BYTES]\n    future_entry_reserved = reserve(FUTURE_ENTRY_MAXIMUM_BYTES)\n    total = (worker_allocated + transfer_allocated + sum(remaining_reserved) +\n             sum(future_controls_reserved) + future_entry_reserved +\n             FUTURE_DIRECTORY_ALLOWANCE)\n    budget = {\n        \"workerAllocatedBytes\": worker_allocated,\n        \"observedTransferAllocatedBytes\": transfer_allocated,\n        \"remainingTransferLogicalBytes\": remaining_sizes,\n        \"remainingTransferReservationBytes\": remaining_reserved,\n        \"futureControlLogicalBytes\": FUTURE_CONTROL_BYTES,\n        \"futureControlReservationBytes\": future_controls_reserved,\n        \"futureBoundEntryMaximumBytes\": FUTURE_ENTRY_MAXIMUM_BYTES,\n        \"futureEntryReservationBytes\": future_entry_reserved,\n        \"threeDirectoryAllowanceBytes\": FUTURE_DIRECTORY_ALLOWANCE,\n        \"reservationGranuleBytes\": RESERVATION_GRANULE,\n        \"reservationMultiplier\": 2,\n        \"cohortReservationBytes\": total,\n        \"fixedCeilingBytes\": INSTALLATION_RESERVE,\n    }\n    result[\"lastReserveBudget\"] = budget\n    need(total <= INSTALLATION_RESERVE,\n         \"worker plus observed/remaining transfer plus future preparation/entry within fixed 4MiB\")\n    return budget\n\n\ndef observed_transfer_allocation(fd):\n    check_time()\n    root = os.fstat(fd)\n    need(root.st_dev == PARENT_OWNER[0] and root.st_uid == 0 and root.st_gid == 0 and\n         stat.S_IMODE(root.st_mode) == 0o700, \"same private transfer allocation root\")\n    total = root.st_blocks * 512\n    remaining = []\n    for row in EXPECTED_FILES:\n        try:\n            current = os.stat(row[\"name\"], dir_fd=fd, follow_symlinks=False)\n        except FileNotFoundError:\n            remaining.append(row[\"bytes\"])\n            continue\n        need(stat.S_ISREG(current.st_mode) and current.st_dev == root.st_dev and\n             current.st_uid == 0 and current.st_gid == 0 and current.st_nlink == 1 and\n             stat.S_IMODE(current.st_mode) == 0o600 and current.st_size <= row[\"bytes\"],\n             \"bounded private exact-name partial or complete transfer file\")\n        total += current.st_blocks * 512\n        remaining.append(row[\"bytes\"] - current.st_size)\n    allocation_budget(total, remaining)\n    result[\"lastObservedTransferAllocatedBytes\"] = total\n    return total\n\n",
+      "occurrences": 1
+    },
+    {
+      "before": "         RAW_TOTAL + FUTURE_CONTROL_TOTAL + 131072 < INSTALLATION_RESERVE,\n         \"two fixed current files and unchanged full allocation reserve\")\n",
+      "after": "         sum(FUTURE_CONTROL_BYTES) == FUTURE_CONTROL_TOTAL and\n         FUTURE_ENTRY_MAXIMUM_BYTES == 131072 and\n         RAW_TOTAL + FUTURE_CONTROL_TOTAL + FUTURE_ENTRY_MAXIMUM_BYTES < INSTALLATION_RESERVE,\n         \"two fixed current files and unchanged source-size declarations\")\n",
+      "occurrences": 1
+    },
+    {
+      "before": "        result[\"resourcesBeforeCreation\"] = admitted_resources()\n        phase = \"exclusive two-file transfer creation\"\n",
+      "after": "        result[\"resourcesBeforeCreation\"] = admitted_resources()\n        result[\"reserveBeforeCreation\"] = allocation_budget(\n            0, [row[\"bytes\"] for row in EXPECTED_FILES])\n        phase = \"exclusive two-file transfer creation\"\n",
+      "occurrences": 1
+    },
+    {
+      "before": "        need(final_snapshot[\"allocatedBytes\"] + FUTURE_CONTROL_TOTAL + 131072 <=\n             INSTALLATION_RESERVE, \"final transfer plus future preparation reserve\")\n",
+      "after": "        final_budget = allocation_budget(final_snapshot[\"allocatedBytes\"], [0, 0])\n",
+      "occurrences": 1
+    },
+    {
+      "before": "            \"aggregateTransferredAllocatedBytes\": final_snapshot[\"allocatedBytes\"],\n",
+      "after": "            \"aggregateTransferredAllocatedBytes\": final_snapshot[\"allocatedBytes\"],\n            \"reserveFinal\": final_budget,\n",
+      "occurrences": 1
+    }
+  ],
+  "wholeForwardExact": true,
+  "wholeReverseExact": true,
+  "accounting": {
+    "ceilingBytes": 4194304,
+    "worker": "actual st_blocks*512 from verified self full11, final whole worker observation must equal initial",
+    "existingTransfer": "current exact root plus two named regular file allocations",
+    "remainingTransfer": "each absent/partial member's remaining logical bytes rounded up to 64 KiB then doubled",
+    "futurePreparation": {
+      "exactSizes": [
+        75885,
+        272422
+      ],
+      "reservationBytes": 917504
+    },
+    "futureBoundEntry": {
+      "maximumBytes": 131072,
+      "reservationBytes": 262144,
+      "definingCurrentEntry": {
+        "gitBlob": "0762210de017d9e89918a7d138903a311ed1e626",
+        "bytes": 29861,
+        "sha256": "67246b24b48578371adf8303d710a688e4e04605ce681f58bdfdc202c203b99a"
+      }
+    },
+    "directories": {
+      "count": 3,
+      "perDirectoryBytes": 65536,
+      "totalBytes": 196608,
+      "purpose": "transfer, preparation, entry-transfer; deliberately retained even once a directory is already included in current observed allocation"
+    },
+    "checkpointLocations": [
+      "before fresh transfer mkdir",
+      "before each transferred file creation",
+      "before and after every bounded payload write",
+      "final complete transfer snapshot"
+    ],
+    "prospectiveReservationNotFilesystemGuarantee": true
+  },
+  "unchanged": {
+    "ROOTInitialWithReserve": 1145044992,
+    "MemInitial": 2147483648,
+    "deadlineSeconds": 20,
+    "outerProposedSeconds": 30,
+    "payload": {
+      "gitBlob": "ebbe071c9292c7b1a08216327f7be5cd9dbf3d02",
+      "bytes": 210343,
+      "sha256": "f83e7d465a71a994e4686f5de1dcb08048b48ca4c74a7f709d3a7228b9991c40"
+    },
+    "rawTargets": [
+      {
+        "name": "install_heart17_controls.py",
+        "role": "installer",
+        "bytes": 29004,
+        "sha256": "f36d563f0f0349be1c73b17060d105fb26143cdf62dc66911c6f843b29c8ad93",
+        "gitBlob": "1af9836846dc00f282237ef454388f9dcffd5f2c"
+      },
+      {
+        "name": "installation-inputs.json",
+        "role": "bundle",
+        "bytes": 464967,
+        "sha256": "e76d8f8bbe5dcaa4c620deb15f6d18bf87081c25d2579de451696c6f214c299b",
+        "gitBlob": "9b509707ef6faaf4f7e47524775ed976bfee04ad"
+      }
+    ],
+    "descriptorAndIteratorOwnership": true,
+    "gzipAndWholeReadLogic": true,
+    "originalControls": true
+  },
+  "failurePreservation": "Every prior source/payload and actual resource refusal remains unchanged. No source was dispatched by N."
+}

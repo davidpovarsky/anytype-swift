@@ -1,0 +1,115 @@
+{
+  "schema": "pinkha-heart17-compact-payload-compressed-digest-source-finding-v1",
+  "status": "CONCRETE_SOURCE_BLOCKER_CORRECTED_BEFORE_EXECUTION",
+  "originalPayload": {
+    "gitBlob": "d469b346dbdf5d58a22051d3d74d5c5a12c594a6",
+    "bytes": 210343,
+    "sha256": "176d02ac3315654b8048f928733efc0f06bcda9e46290d1701b0c1966d01f789"
+  },
+  "originalTransferSource": {
+    "gitBlob": "e9117e83065ea4a70457d9e28f9bd9d51a3d49be",
+    "bytes": 315004,
+    "sha256": "2c3c61e1beaabcb2085133e2e356e5c06dc6fddc094e92a2615860f67d2e00f4"
+  },
+  "producerUnchanged": {
+    "gitBlob": "8f5d868bb9faa91045263663050db0cd51271b58",
+    "bytes": 3057,
+    "sha256": "4d450350829ccb0ffc9524252f4e01f2febec791fe6702e804dec94bc3238ec5"
+  },
+  "rows": [
+    {
+      "name": "install_heart17_controls.py",
+      "declared": "1914b943bf894503e746597e5e20471d7f990348a872d0c80ad55652cbdd45cd",
+      "byteSHA256": "a06d4de640901cf7239e7b8758fcb3bf8a62ebb82dd75751cf017f35d165b079",
+      "typedArrayCoercedSHA256": "1914b943bf894503e746597e5e20471d7f990348a872d0c80ad55652cbdd45cd",
+      "coercionTextBytes": 33715,
+      "rawBytes": 9815
+    },
+    {
+      "name": "installation-inputs.json",
+      "declared": "3cce01d6359de55639ff978778b82d479950b13ac2e8874e7eeff46795874986",
+      "byteSHA256": "660a4c32c016af00e2d33d472a9b954cd4278c6b4e3c4a39f775962f351b1f96",
+      "typedArrayCoercedSHA256": "3cce01d6359de55639ff978778b82d479950b13ac2e8874e7eeff46795874986",
+      "coercionTextBytes": 516677,
+      "rawBytes": 147244
+    }
+  ],
+  "mechanism": "The retained helper's sha256 branches on Array.isArray. Uint8Array is coerced through encodeURIComponent to comma-separated decimal text. For both members, that text's SHA256 reproduces the retained declared gzipSHA256; SHA256 of the actual decoded byte array differs. This is a reproduced metadata error, not a damaged gzip stream.",
+  "rawSourcesUnchangedAndWholeMatched": [
+    {
+      "name": "install_heart17_controls.py",
+      "bytes": 29004,
+      "sha256": "f36d563f0f0349be1c73b17060d105fb26143cdf62dc66911c6f843b29c8ad93",
+      "gitBlob": "1af9836846dc00f282237ef454388f9dcffd5f2c",
+      "exactCurrentHeldSource": true
+    },
+    {
+      "name": "installation-inputs.json",
+      "bytes": 464967,
+      "sha256": "e76d8f8bbe5dcaa4c620deb15f6d18bf87081c25d2579de451696c6f214c299b",
+      "gitBlob": "9b509707ef6faaf4f7e47524775ed976bfee04ad",
+      "exactCurrentHeldSource": true
+    }
+  ],
+  "correctedPayload": {
+    "gitBlob": "ebbe071c9292c7b1a08216327f7be5cd9dbf3d02",
+    "bytes": 210343,
+    "sha256": "f83e7d465a71a994e4686f5de1dcb08048b48ca4c74a7f709d3a7228b9991c40"
+  },
+  "correctedTransferSource": {
+    "gitBlob": "e05aab141af784785f8fd87c94862e4d7e3f4822",
+    "bytes": 315004,
+    "sha256": "596b9438e6cb33e1d44fe1face018bf1857ba3f7a3cf85c88313558aa8f5ec76"
+  },
+  "payloadRules": [
+    {
+      "before": "\"gzipSHA256\": \"1914b943bf894503e746597e5e20471d7f990348a872d0c80ad55652cbdd45cd\"",
+      "after": "\"gzipSHA256\": \"a06d4de640901cf7239e7b8758fcb3bf8a62ebb82dd75751cf017f35d165b079\"",
+      "occurrences": 1
+    },
+    {
+      "before": "\"gzipSHA256\": \"3cce01d6359de55639ff978778b82d479950b13ac2e8874e7eeff46795874986\"",
+      "after": "\"gzipSHA256\": \"660a4c32c016af00e2d33d472a9b954cd4278c6b4e3c4a39f775962f351b1f96\"",
+      "occurrences": 1
+    }
+  ],
+  "sourceRules": [
+    {
+      "kind": "literal",
+      "before": "PAYLOAD_PIN = {\"gitBlob\":\"d469b346dbdf5d58a22051d3d74d5c5a12c594a6\",\"bytes\":210343,\"sha256\":\"176d02ac3315654b8048f928733efc0f06bcda9e46290d1701b0c1966d01f789\"}",
+      "after": "PAYLOAD_PIN = {\"gitBlob\":\"ebbe071c9292c7b1a08216327f7be5cd9dbf3d02\",\"bytes\":210343,\"sha256\":\"f83e7d465a71a994e4686f5de1dcb08048b48ca4c74a7f709d3a7228b9991c40\"}",
+      "occurrences": 1
+    },
+    {
+      "kind": "literal",
+      "before": "EXPECTED_FILES = [{\"name\":\"install_heart17_controls.py\",\"role\":\"installer\",\"gitBlob\":\"1af9836846dc00f282237ef454388f9dcffd5f2c\",\"bytes\":29004,\"sha256\":\"f36d563f0f0349be1c73b17060d105fb26143cdf62dc66911c6f843b29c8ad93\",\"gzipBytes\":9815,\"gzipSHA256\":\"1914b943bf894503e746597e5e20471d7f990348a872d0c80ad55652cbdd45cd\"},{\"name\":\"installation-inputs.json\",\"role\":\"bundle\",\"gitBlob\":\"9b509707ef6faaf4f7e47524775ed976bfee04ad\",\"bytes\":464967,\"sha256\":\"e76d8f8bbe5dcaa4c620deb15f6d18bf87081c25d2579de451696c6f214c299b\",\"gzipBytes\":147244,\"gzipSHA256\":\"3cce01d6359de55639ff978778b82d479950b13ac2e8874e7eeff46795874986\"}]",
+      "after": "EXPECTED_FILES = [{\"name\":\"install_heart17_controls.py\",\"role\":\"installer\",\"gitBlob\":\"1af9836846dc00f282237ef454388f9dcffd5f2c\",\"bytes\":29004,\"sha256\":\"f36d563f0f0349be1c73b17060d105fb26143cdf62dc66911c6f843b29c8ad93\",\"gzipBytes\":9815,\"gzipSHA256\":\"a06d4de640901cf7239e7b8758fcb3bf8a62ebb82dd75751cf017f35d165b079\"},{\"name\":\"installation-inputs.json\",\"role\":\"bundle\",\"gitBlob\":\"9b509707ef6faaf4f7e47524775ed976bfee04ad\",\"bytes\":464967,\"sha256\":\"e76d8f8bbe5dcaa4c620deb15f6d18bf87081c25d2579de451696c6f214c299b\",\"gzipBytes\":147244,\"gzipSHA256\":\"660a4c32c016af00e2d33d472a9b954cd4278c6b4e3c4a39f775962f351b1f96\"}]",
+      "occurrences": 1
+    },
+    {
+      "kind": "derived-full-literal",
+      "prefix": "PAYLOAD_B64 = \"",
+      "suffix": "\"",
+      "beforePayload": {
+        "gitBlob": "d469b346dbdf5d58a22051d3d74d5c5a12c594a6",
+        "bytes": 210343,
+        "sha256": "176d02ac3315654b8048f928733efc0f06bcda9e46290d1701b0c1966d01f789"
+      },
+      "afterPayload": {
+        "gitBlob": "ebbe071c9292c7b1a08216327f7be5cd9dbf3d02",
+        "bytes": 210343,
+        "sha256": "f83e7d465a71a994e4686f5de1dcb08048b48ca4c74a7f709d3a7228b9991c40"
+      },
+      "encoding": "base64(UTF8(exact whole JSON bytes including final LF))",
+      "occurrences": 1
+    }
+  ],
+  "fullPayloadForwardAndInverse": true,
+  "fullSourceForwardAndInverse": true,
+  "codeFunctionsChanged": 0,
+  "rawBodyBytesChanged": 0,
+  "compressedStreamBytesChanged": 0,
+  "originalRefusalWouldPrecedeCreation": "decode_payload verifies compressed SHA before create_transfer. No host run of either source occurred.",
+  "authority": "C acknowledged the exact two-field correction and retains its original d469 payload and compressor. N owns only this correction and the compact transfer source.",
+  "noHostOrParse": true
+}

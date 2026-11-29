@@ -1,0 +1,56 @@
+{
+  "schema": "pinkha-heart17-compact-transfer-syntax-binding-v1",
+  "status": "SOURCE_ONLY_PENDING_ROOT_ONE_PARSE_DISPATCH",
+  "originalWorker": {
+    "gitBlob": "874e02a53fb558b6fdc506049cf06333cbbc2e9a",
+    "bytes": 12057,
+    "sha256": "42ebfbb804831f759df48e70841ad08bd11323e053ef3057e42b7689f9708781"
+  },
+  "boundWorker": {
+    "gitBlob": "af10e10dad290788bb7ceb422c58ffe5dfecde4d",
+    "bytes": 577550,
+    "sha256": "cfc45b955d6f8b8e203a9ddcedb62a2b366c9a28123ffa3c3370a6d66412511e"
+  },
+  "bundle": {
+    "gitBlob": "320f068e0fc9440944741b2e142af6376b922297",
+    "bytes": 424004,
+    "sha256": "555b188305bef47077a265393f751c6e356b166933d8139f079356e7012ae263"
+  },
+  "oneLiteralBinding": {
+    "before": "BUNDLE = None",
+    "afterConstruction": "BUNDLE = JSON.stringify({gitBlob,bytes,sha256,base64:canonicalBase64(UTF8(exact whole bundle raw including final LF))})",
+    "occurrences": 1,
+    "wholeForward": true,
+    "wholeReverse": true,
+    "allOtherBytesExact": true
+  },
+  "onlySource": {
+    "name": "heart17_compact_transfer.py",
+    "gitBlob": "2c93c768314ff7abfddbdcd58b5c596b1a304c0c",
+    "bytes": 317766,
+    "sha256": "caacceea38bba94a8043c35964e2d033a7951fae3b8d3301c97a8e36f545d642"
+  },
+  "aggregateSources": 1,
+  "aggregateSourceBytes": 317766,
+  "preservedBounds": {
+    "sources": 16,
+    "sourceBytes": 665600,
+    "bundleBytes": 921600,
+    "outputBytes": 24576,
+    "mainSeconds": 8,
+    "absoluteSeconds": 10,
+    "CPUSeconds": 8,
+    "ASBytes": 268435456
+  },
+  "inheritedScope": "Only the already-reviewed received-byte verification and ast.parse operation. No source imports/exec/bytecode, target filesystem, child, network, installer or behavioral acceptance.",
+  "noUnchangedSourceReplay": "Only this newly authored current transfer source is selected; existing AST2 installer/entry and unrelated controls are excluded.",
+  "rootIndependentUnboundPeer": {
+    "gitBlob": "fd1eabc3ac0591fa6f6592368dd362bc1588efe6",
+    "scope": "Unchanged original worker source."
+  },
+  "activity": {
+    "sourceParsed": false,
+    "sourceExecuted": false,
+    "hostCalls": 0
+  }
+}

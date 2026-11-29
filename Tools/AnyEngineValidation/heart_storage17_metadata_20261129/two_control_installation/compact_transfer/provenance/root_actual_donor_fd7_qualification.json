@@ -1,0 +1,250 @@
+{
+  "schema": "pinkha-root-native-public-input-fd7-actual-qualification-v1",
+  "status": "QUALIFIED_ACTUAL_SEVEN_SYNTHETIC_FD_CONTROLS",
+  "normalSourceHead": "1ab8ee5bf8e96b71f282b20cba793d3d090f5e73",
+  "production": {
+    "gitBlob": "4b7902261d7b703eaeb5698975e13f4abc6685c7",
+    "bytes": 60504,
+    "sha256": "93152e8469555ae344fd935957cf26b41cb283264d58792286e34b395d3d9338"
+  },
+  "worker": {
+    "gitBlob": "af84914bc90ee1b279b30c3c2462c5774c8d8745",
+    "bytes": 95059,
+    "sha256": "5f50d06c598387c8e83730e256532fa9d34c3b8deddadbceaa7084a8fde8c242"
+  },
+  "contract": {
+    "gitBlob": "668b886a937a2252f582dec662ebfefd80e3317e",
+    "bytes": 5277,
+    "sha256": "6bc7521126355bc93423b933f83441b7cfae5f0e28f765b3ddccaca8c88e5311"
+  },
+  "rootSourcePeer": {
+    "gitBlob": "9a9dd1a11796f7c182de1a71a4b24c9ee1070cd2",
+    "bytes": 6897,
+    "sha256": "aef0c42bcdef77b0c0ee1e3b3689aa9956e05ed910da74e68d4257154ff0540c"
+  },
+  "originals": {
+    "originalTool": {
+      "gitBlob": "2aa1367ef24fb2608fc83604deaecb5b6528b0d5",
+      "bytes": 3637,
+      "sha256": "888da603313257a1a2c3b5f1e7373837fe81f97d5b4dd92466bc07268b8d3d97"
+    },
+    "stdout": {
+      "gitBlob": "95e5602e086ad016bbbf29c3308c56fe2c90936b",
+      "bytes": 2934,
+      "sha256": "3c4a0b88791a728a9278d08b41991f360382047988bf9648a5156603e2dd87e6"
+    }
+  },
+  "actual": {
+    "ok": true,
+    "returncode": 0,
+    "durationSeconds": 0.07,
+    "command": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_0510ac90ef954419b538010693bb888c/native_public_fd_synthetic7.py"
+    ],
+    "cleanup": true,
+    "workerSeconds": 0.014063323847949505,
+    "orderedCases": [
+      {
+        "allOwnedDescriptorsClosed": true,
+        "closeCalls": [
+          100
+        ],
+        "closeErrors": [],
+        "name": "registration_failure_closes_once",
+        "opens": 1,
+        "operationCount": 1,
+        "ownedDescriptors": 0,
+        "readerClosed": true,
+        "readerFailed": true,
+        "status": "PASS_SYNTHETIC_ONLY",
+        "uncertainDescriptorCloses": []
+      },
+      {
+        "allOwnedDescriptorsClosed": false,
+        "closeCalls": [
+          100
+        ],
+        "closeErrors": [
+          "registration cleanup: CloseFailure: deliberately uncertain close completion"
+        ],
+        "name": "registration_and_close_failure_retains_custody",
+        "opens": 1,
+        "operationCount": 1,
+        "ownedDescriptors": 1,
+        "readerClosed": false,
+        "readerFailed": true,
+        "status": "PASS_SYNTHETIC_ONLY",
+        "uncertainDescriptorCloses": [
+          {
+            "fd": 100,
+            "path": "/synthetic/fixed-input"
+          }
+        ]
+      },
+      {
+        "allOwnedDescriptorsClosed": false,
+        "closeCalls": [
+          100
+        ],
+        "closeErrors": [
+          "owned close: CloseFailure: deliberately uncertain close completion"
+        ],
+        "name": "normal_close_failure_retains_custody",
+        "opens": 1,
+        "operationCount": 1,
+        "ownedDescriptors": 1,
+        "readerClosed": false,
+        "readerFailed": true,
+        "status": "PASS_SYNTHETIC_ONLY",
+        "uncertainDescriptorCloses": [
+          {
+            "fd": 100,
+            "path": "/synthetic/fixed-input"
+          }
+        ]
+      },
+      {
+        "allOwnedDescriptorsClosed": true,
+        "closeCalls": [
+          100,
+          101
+        ],
+        "closeErrors": [],
+        "name": "successful_cleanup_closes_owned_only",
+        "opens": 2,
+        "operationCount": 2,
+        "ownedDescriptors": 0,
+        "readerClosed": true,
+        "readerFailed": false,
+        "status": "PASS_SYNTHETIC_ONLY",
+        "uncertainDescriptorCloses": []
+      },
+      {
+        "allOwnedDescriptorsClosed": true,
+        "closeCalls": [],
+        "closeErrors": [],
+        "name": "borrowed_root_close_refuses",
+        "opens": 0,
+        "operationCount": 0,
+        "ownedDescriptors": 0,
+        "readerClosed": true,
+        "readerFailed": true,
+        "status": "PASS_SYNTHETIC_ONLY",
+        "uncertainDescriptorCloses": []
+      },
+      {
+        "allOwnedDescriptorsClosed": true,
+        "closeCalls": [
+          100
+        ],
+        "closeErrors": [],
+        "name": "pending_mask_restore_failure_keeps_open_owned",
+        "opens": 1,
+        "operationCount": 1,
+        "ownedDescriptors": 0,
+        "readerClosed": true,
+        "readerFailed": true,
+        "status": "PASS_SYNTHETIC_ONLY",
+        "uncertainDescriptorCloses": []
+      },
+      {
+        "allOwnedDescriptorsClosed": true,
+        "closeCalls": [
+          100
+        ],
+        "closeErrors": [],
+        "name": "inheritance_failure_keeps_open_owned",
+        "opens": 1,
+        "operationCount": 1,
+        "ownedDescriptors": 0,
+        "readerClosed": true,
+        "readerFailed": true,
+        "status": "PASS_SYNTHETIC_ONLY",
+        "uncertainDescriptorCloses": []
+      }
+    ],
+    "resourceLimits": [
+      {
+        "applied": [
+          "268435456",
+          "268435456"
+        ],
+        "before": [
+          "-1",
+          "-1"
+        ],
+        "name": "AS"
+      },
+      {
+        "applied": [
+          "6",
+          "6"
+        ],
+        "before": [
+          "-1",
+          "-1"
+        ],
+        "name": "CPU"
+      },
+      {
+        "applied": [
+          "0",
+          "0"
+        ],
+        "before": [
+          "-1",
+          "-1"
+        ],
+        "name": "FSIZE"
+      },
+      {
+        "applied": [
+          "0",
+          "0"
+        ],
+        "before": [
+          "0",
+          "-1"
+        ],
+        "name": "CORE"
+      },
+      {
+        "applied": [
+          "32",
+          "32"
+        ],
+        "before": [
+          "1024",
+          "524288"
+        ],
+        "name": "NOFILE"
+      }
+    ]
+  },
+  "assertions": {
+    "allSevenOrderedCasesPassed": true,
+    "registrationFailureClosesExactlyOnce": true,
+    "registrationAndNormalCloseUncertaintyRetained": true,
+    "uncertainNumericDescriptorsNeverRetried": true,
+    "borrowedRootsNeverClosed": true,
+    "pendingMaskRestoreOrInheritanceFailureRetainsOwnership": true,
+    "allTighterInheritedLimitsPreserved": true,
+    "whole60504ByteProductionModuleExecutedThroughClosedSyntheticImports": true
+  },
+  "scope": {
+    "syntheticDescriptorModelOnly": true,
+    "physicalTargetOpens": 0,
+    "physicalTargetCloses": 0,
+    "readerConstructors": 0,
+    "publicInputPayloadReads": 0,
+    "children": 0,
+    "GNUCommands": 0,
+    "nativeTests": 0,
+    "namespaceMountOperations": 0
+  },
+  "providerPrecision": "Original synchronous ok/returncode/duration and complete JSON are qualified. No separate error/timeout/truncation fields are supplied or invented. Actual provider is python3 -c runpy; no isolated -I/-B claim.",
+  "remaining": "This verifies the specific descriptor exception corrections in the actual fixed module, with synthetic integer descriptors and explicit fault injection. Actual4691-file admission/current physical full11 audits, exact private noatime namespace, GNU5 and Native56 runtime remain separate and unaccepted. Reuse these exact seven cases while this source and fixture remain unchanged."
+}
