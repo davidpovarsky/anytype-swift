@@ -45,26 +45,33 @@ struct PinkhaHanlinMessageView: View {
     }
 
     private var actions: HanlinMessageActions {
-        HanlinMessageActions(
-            copy: message.content.isEmpty ? nil : copy,
-            select: message.content.isEmpty ? nil : {
-                guard presentation.canAccessMessage(message.id) else { return }
-                selectedText = nil
-                showsSelection = true
-            },
-            speech: isAssistant && !message.content.isEmpty ? { presentation.speak(message.id) } : nil,
-            translate: isAssistant && !message.content.isEmpty ? {
-                guard presentation.canAccessMessage(message.id) else { return }
-                showsTranslation = true
-            } : nil,
-            // Visibility requires the original body-capable catalog and a
-            // completed original SDK message; ordinary hosts keep it absent.
-            savePersonal: presentation.hasMessageSaveAction(message.id)
-                ? { presentation.saveMessage(message.id) } : nil,
-            saveKnowledge: nil,
-            delete: presentation.canModifyTranscript ? { presentation.deleteMessage(message.id) } : nil,
-            retry: presentation.canRepeatResponse(message.id) ? { presentation.retryMessage(message.id) } : nil,
-            continueResponse: presentation.canContinueResponse(message.id) ? { presentation.continueResponse(message.id) } : nil)
+        let copyAction: (() -> Void)? = message.content.isEmpty ? nil : copy
+        let selectAction: (() -> Void)? = message.content.isEmpty ? nil : {
+            guard presentation.canAccessMessage(message.id) else { return }
+            selectedText = nil
+            showsSelection = true
+        }
+        let speechAction: (() -> Void)? = isAssistant && !message.content.isEmpty
+            ? { presentation.speak(message.id) } : nil
+        let translateAction: (() -> Void)? = isAssistant && !message.content.isEmpty ? {
+            guard presentation.canAccessMessage(message.id) else { return }
+            showsTranslation = true
+        } : nil
+        // Visibility requires the original body-capable catalog and a
+        // completed original SDK message; ordinary hosts keep it absent.
+        let savePersonalAction: (() -> Void)? = presentation.hasMessageSaveAction(message.id)
+            ? { presentation.saveMessage(message.id) } : nil
+        let deleteAction: (() -> Void)? = presentation.canModifyTranscript
+            ? { presentation.deleteMessage(message.id) } : nil
+        let retryAction: (() -> Void)? = presentation.canRepeatResponse(message.id)
+            ? { presentation.retryMessage(message.id) } : nil
+        let continueAction: (() -> Void)? = presentation.canContinueResponse(message.id)
+            ? { presentation.continueResponse(message.id) } : nil
+        return HanlinMessageActions(
+            copy: copyAction, select: selectAction, speech: speechAction,
+            translate: translateAction, savePersonal: savePersonalAction,
+            saveKnowledge: nil, delete: deleteAction, retry: retryAction,
+            continueResponse: continueAction)
     }
 
     var body: some View {
