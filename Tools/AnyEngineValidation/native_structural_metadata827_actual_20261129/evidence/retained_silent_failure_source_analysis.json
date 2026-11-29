@@ -1,0 +1,65 @@
+{
+  "schema": "pinkha-sdk827-source-audit-chunk1-refusal-source-analysis-v1",
+  "status": "ACTUAL_EXIT1_NO_FRAME_CAUSE_NOT_YET_OBSERVED",
+  "currentReader": {
+    "gitBlob": "64df317bece4bef6791a6f5ec24255d94b280e97",
+    "bytes": 11871,
+    "sha256": "206a8fe24137562998c30a56e2b4520f5829f52ad3d24dbc878b2786d29923bd"
+  },
+  "derivation": {
+    "gitBlob": "59e570428e53b5e8d6c3d0196c84c5f6de9ea345",
+    "bytes": 16569,
+    "sha256": "b1509cbc15ab895ca95f15bb52fa2ccd977102c0975c50c20471564121bb490a"
+  },
+  "contract": {
+    "gitBlob": "05f9c765daadc764cd37b8b428f9d48d309fa919",
+    "bytes": 11325,
+    "sha256": "f5d3cb842e172cbed0457444b4d8a26649f5eec48a849aa5055ab202e1e07f4f"
+  },
+  "originalTool": {
+    "gitBlob": "de91771c37b8aded6fb7baa715459f976e1b1d40",
+    "bytes": 71,
+    "sha256": "605348a2d8b0dd5cf2edc74ee151b60424e2dfd05dd01b05e77e74988d8c858f"
+  },
+  "originalStdout": {
+    "gitBlob": "b4771c092ae5032a2080287fb7a51f4b43ad800b",
+    "bytes": 17,
+    "sha256": "5143c14126344a5aaecc3c12c10251c2951267722097f86b2a33c49cc200168f"
+  },
+  "providerResult": {
+    "ok": true,
+    "output": "⚠️ Sin salida",
+    "duration": 0.05,
+    "returncode": 1
+  },
+  "sourceFinding": {
+    "description": "The check() function enforces elapsed time and sampled ru_maxrss. Every emit() invocation calls it before serialization, before its first write, while writing and after completion. A check() refusal caught by the raw-read body is recorded in R, but the attempted FAIL frame immediately repeats check(); the fallback FAIL attempt repeats it again and its exception is suppressed.",
+    "actualCauseProven": false,
+    "exactRepeatingPredicate": "resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024>67108864",
+    "otherSilentPaths": [
+      "Persistent deadline or stdout-kind refusal also prevents both terminal attempts.",
+      "MemoryError during either failure serialization is suppressed by the bounded final catch.",
+      "A failure after terminal_started produces no second frame by design; the original nonzero provider exit prevents acceptance."
+    ]
+  },
+  "rootReportedSeparateProbe": {
+    "scope": "metadata-only stdout kind",
+    "durationSeconds": 0.04,
+    "returncode": 0,
+    "pipe": true,
+    "isTTY": false,
+    "S_IFIFO": 4096,
+    "originalProbeArtifactPinPending": true,
+    "notAuthorityToRelaxPipeAssertion": true
+  },
+  "requiredNextEvidence": "Root-owned bounded metadata-only same-prelude observation of argv, ru_maxrss and exact limits can distinguish the persistent check failure without another audit file read. No source-reader retry or gate relaxation follows automatically.",
+  "scope": {
+    "rawBytesReceived": 0,
+    "sourceAuditAccepted": false,
+    "metadataProducerReplayed": false,
+    "hostActionByE": false,
+    "readerSourceChanged": false,
+    "SDK827BranchMoved": false,
+    "originalFailuresRetained": true
+  }
+}
