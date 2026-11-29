@@ -1,0 +1,97 @@
+{
+  "schema": "pinkha-fixed-gofmt-stdin-template-c-source-peer-v1",
+  "status": "SOURCE_CLEAR_UNBOUND_TEMPLATE_NOT_PARSED_OR_EXECUTED",
+  "reviewer": "C /root/migration",
+  "target": {
+    "gitBlob": "85723e7ac3af2c136dcbbb4364ec0f6c78e51ee3",
+    "bytes": 14378,
+    "sha256": "f416b6924a09056021580245830fac3a2c5ed1f4c70f94dcc623ab384ddd8444"
+  },
+  "preservedDraftFindings": {
+    "gitBlob": "e66101f77557a558047c3967f453ed01b35813b3",
+    "bytes": 5693,
+    "sha256": "acf39760f8252eca75ee21a4f81ea7ae21ab86ba4ee32cc43deeb5d5f36328e5"
+  },
+  "reviewedIntermediate": {
+    "gitBlob": "2966a837c2d9f0471be09f9df66658523674023c",
+    "bytes": 14348,
+    "sha256": "69bce5761fa8689fc444cccdd59b157874d7661f246a97d507ef9115dc280374"
+  },
+  "readScope": "Whole original 9c8 template and complete corrected 2966 body; final 85723 source whole-hash readback and independent single-literal forward/inverse to 2966. Root's separate fourteen-edit derivation is not claimed as an independently read proof artifact here.",
+  "finalCorrection": {
+    "old": " if time.monotonic()>=outer_deadline:raise SystemExit(1)",
+    "new": " if time.monotonic()>=deadline or time.monotonic()>=outer_deadline:raise SystemExit(1)",
+    "occurrences": 1,
+    "forwardWholeEqual": true,
+    "inverseWholeEqual": true
+  },
+  "operation": {
+    "argv": [
+      "gofmt",
+      "-e"
+    ],
+    "input": "Only closed future packet source bytes delivered over stdin to the admitted exact gofmt descriptor; no -w, -r, project command or input-code execution.",
+    "sourcePins": "Each body recomputes byte count, SHA256 and native Git blob SHA1; per-file 256KiB, total512KiB, one-to-forty files, packet1MiB.",
+    "tool": "Descriptor-relative O_NOFOLLOW/O_NOATIME ancestors and tool; full whole size/SHA; original full eleven-field identity before opening and after hashing. Final exact executed-tool atime-only difference is explicit; all other fields and all ancestor fields remain checked.",
+    "output": "Per-child stdout512KiB/stderr64KiB, aggregate2MiB, result4MiB, gzip+base64 frame. Raw original frame and actual original job status/exit must be retained.",
+    "fixedPacketBound": false
+  },
+  "findingClosure": [
+    {
+      "finding": "Parent hard AS cap prevented ordinary child raise",
+      "resolution": "Parent soft256MiB/hard4GiB and child4GiB/4GiB retain effective limits without depending on a child privilege raise."
+    },
+    {
+      "finding": "Direct child already exited could leave surviving group unhandled; cleanup exceptions could bypass evidence",
+      "resolution": "Actual owned unreaped leader binds PID/pgrp/session/startticks. Only a current exact owned leader authorizes group signals; missing/uncertifiable surviving group is unsignaled and fails. Cleanup records errors, direct reap and positive group absence; aborted launched rows cannot remain RUNNING. Setup failures after launch retain active child/entry for outer cleanup."
+    },
+    {
+      "finding": "Wait omitted five-second child bound",
+      "resolution": "Remaining wait is min(inner45s, childStarted+5s)-now; child completion and whole-run final checks repeat both appropriate deadlines."
+    },
+    {
+      "finding": "Final encoding or stdout could finish past stated inner bound",
+      "resolution": "Outer50s alarm remains active through final emission; exact final successor exits nonzero after flush if either45s or50s deadline elapsed. Therefore a PASS-bearing frame alone cannot qualify."
+    },
+    {
+      "finding": "Input Git ID was merely echoed and memory observation used another sample",
+      "resolution": "Git blob digest is recomputed from exact bytes; admission and recorded initial MemAvailable use the same sample."
+    }
+  ],
+  "lifecycleAndLimits": {
+    "parentAddressSpaceSoftBytes": 268435456,
+    "parentAddressSpaceHardBytes": 4294967296,
+    "childAddressSpaceBytes": 4294967296,
+    "parentCpuSoftHardSeconds": [
+      20,
+      25
+    ],
+    "childCpuSoftHardSeconds": [
+      2,
+      3
+    ],
+    "innerSeconds": 45,
+    "outerAlarmSeconds": 50,
+    "perChildSeconds": 5,
+    "sampledDirectChildRSSCapBytes": 134217728,
+    "initialMemoryFloorBytes": 536870912,
+    "liveMemoryFloorBytes": 268435456,
+    "childRegularFileSizeLimit": 0,
+    "childNetworkNamespaceRequired": true,
+    "noNewPrivilegesRequired": true,
+    "normalAllRowsRequire": "Exact count, successful parser status, direct child reaped, positive group absence and no cleanup errors.",
+    "failureScope": "Any parser refusal, incomplete send, stderr, cap, timeout, identity drift or unclosed child/group prevents successful syntax qualification. Output/failure emission itself can fail; no claim that every fatal external termination yields a complete frame."
+  },
+  "limitations": [
+    "Template packet remains unbound; this peer does not admit any actual input set, physical tool observation or source installation.",
+    "Source-only review: no Python parser/import, gofmt, compiler, tests, database, host read or runtime action was performed.",
+    "RSS is sampled for the direct child and is not a hard peak-memory proof. The trusted exact gofmt operation and resource controls are not presented as a general arbitrary-code sandbox.",
+    "Syntax/format success would not be typecheck, compilation, test, native authority, current integration or feature acceptance.",
+    "No Native11, Swift, causal6, storage or resource gate is changed.",
+    "Only an original successful zero-exit nontruncated job plus its exact admitted final frame can supply future syntax evidence; frame text alone cannot."
+  ],
+  "findings": [],
+  "hostCalls": 0,
+  "sourceOrProjectEdits": 0,
+  "execution": false
+}

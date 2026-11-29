@@ -1,0 +1,74 @@
+{
+  "schema": "pinkha-gofmt-control-review-corrections-v1",
+  "before": {
+    "gitBlob": "9c8f4e2d805bb45a8598c171b9bac59b9cb84076",
+    "bytes": 10151,
+    "sha256": "512a1fabab216cb3c15c83d30ec516a174b64a9b17856a0648068f5177015b58"
+  },
+  "after": {
+    "gitBlob": "2966a837c2d9f0471be09f9df66658523674023c",
+    "bytes": 14348,
+    "sha256": "69bce5761fa8689fc444cccdd59b157874d7661f246a97d507ef9115dc280374"
+  },
+  "edits": [
+    {
+      "before": "resource.setrlimit(resource.RLIMIT_AS,(256<<20,256<<20))",
+      "after": "resource.setrlimit(resource.RLIMIT_AS,(256<<20,4<<30))"
+    },
+    {
+      "before": "started=time.monotonic();deadline=started+45;opened=[];active=None;result=",
+      "after": "started=time.monotonic();deadline=started+45;outer_deadline=started+50;opened=[];active=None;active_entry=None;result="
+    },
+    {
+      "before": "libc=ctypes.CDLL(None,use_errno=True)\ndef child_limits():",
+      "after": "def outer_alarm(signum,frame):raise TimeoutError('outer50s syntax deadline')\nsignal.signal(signal.SIGALRM,outer_alarm)\nsignal.setitimer(signal.ITIMER_REAL,max(0.01,outer_deadline-time.monotonic()))\nlibc=ctypes.CDLL(None,use_errno=True)\ndef child_limits():"
+    },
+    {
+      "before": "def group_absent(pid):\n try:os.killpg(pid,0)\n except ProcessLookupError:return True\n return False\ndef close_active(p):\n if p is None:return\n if p.poll() is None:\n  try:os.killpg(p.pid,signal.SIGTERM)\n  except ProcessLookupError:pass\n  try:p.wait(timeout=1)\n  except subprocess.TimeoutExpired:\n   try:os.killpg(p.pid,signal.SIGKILL)\n   except ProcessLookupError:pass\n   p.wait(timeout=1)\n for stream in [p.stdin,p.stdout,p.stderr]:\n  if stream is not None and not stream.closed:stream.close()\n",
+      "after": "def group_absent(pid):\n try:os.killpg(pid,0)\n except ProcessLookupError:return True\n return False\ndef leader_identity(pid):\n try:\n  with open('/proc/'+str(pid)+'/stat','rb') as f:raw=f.read(8193)\n except FileNotFoundError:return None\n if len(raw)>8192:raise RuntimeError('leader stat bound')\n tail=raw[raw.rfind(b')')+2:].split()\n if len(tail)<20:raise RuntimeError('leader stat shape')\n return [pid,int(tail[2]),int(tail[3]),tail[19].decode('ascii')]\ndef close_active(p,entry):\n if p is None:return []\n errors=[];signals=[]\n try:\n  absent=group_absent(p.pid)\n  if p.returncode is None or not absent:\n   # Popen owns this unreaped child; bind its actual session/group/starttime\n   # before polling or waiting. Never signal a later reused or unknown group.\n   actual=leader_identity(p.pid)\n   expected=entry.get('leader_identity')\n   if expected is None and p.returncode is None and actual is not None and actual[:3]==[p.pid,p.pid,p.pid]:\n    entry['leader_identity']=actual;expected=actual\n   if actual is not None and actual==expected and actual[:3]==[p.pid,p.pid,p.pid]:\n    try:os.killpg(p.pid,signal.SIGTERM);signals.append('SIGTERM')\n    except ProcessLookupError:pass\n    time.sleep(0.10)\n    if leader_identity(p.pid)==expected:\n     try:os.killpg(p.pid,signal.SIGKILL);signals.append('SIGKILL')\n     except ProcessLookupError:pass\n   elif not absent:\n    errors.append('remaining group has no current positive owned leader identity; no group signal')\n   try:p.wait(timeout=1)\n   except BaseException as exc:errors.append('wait: '+type(exc).__name__+': '+str(exc))\n except BaseException as exc:\n  errors.append('closure: '+type(exc).__name__+': '+str(exc))\n for stream in [p.stdin,p.stdout,p.stderr]:\n  try:\n   if stream is not None and not stream.closed:stream.close()\n  except BaseException as exc:errors.append('stream close: '+type(exc).__name__+': '+str(exc))\n entry['returncode']=p.returncode\n entry['direct_child_reaped']=p.returncode is not None\n try:entry['process_group_absent']=group_absent(p.pid)\n except BaseException as exc:\n  entry['process_group_absent']=False;errors.append('group observation: '+type(exc).__name__+': '+str(exc))\n if not entry['direct_child_reaped']:errors.append('direct child not reaped')\n if not entry['process_group_absent']:errors.append('process group absence not proved')\n entry.setdefault('closure_signals',[]).extend(signals)\n entry.setdefault('closure_errors',[]).extend(errors)\n if entry.get('status')=='RUNNING':entry['status']='ABORTED_NO_ACCEPTANCE'\n return errors\n"
+    },
+    {
+      "before": "if len(raw)!=row['bytes'] or sha(raw)!=row['sha256'] or len(raw)>256<<10:raise RuntimeError('source body pin')",
+      "after": "if len(raw)!=row['bytes'] or sha(raw)!=row['sha256'] or len(raw)>256<<10:raise RuntimeError('source body pin')\n  git_digest=hashlib.sha1(b'blob '+str(len(raw)).encode('ascii')+b'\\x00'+raw).hexdigest()\n  if git_digest!=row['gitBlob']:raise RuntimeError('input Git blob identity')"
+    },
+    {
+      "before": "if mem_available()<512<<20:raise RuntimeError('small-parser memory admission')\n result['tool']={k:ident[k] for k in ['path','bytes','sha256','metadata']}\n result['memory_initial_available']=mem_available()",
+      "after": "initial_available=mem_available()\n if initial_available<512<<20:raise RuntimeError('small-parser memory admission')\n result['tool']={k:ident[k] for k in ['path','bytes','sha256','metadata']}\n result['memory_initial_available']=initial_available"
+    },
+    {
+      "before": "result['rows'].append(entry)\n  p=subprocess.Popen",
+      "after": "result['rows'].append(entry)\n  active_entry=entry\n  p=subprocess.Popen"
+    },
+    {
+      "before": "active=p;entry['pid']=p.pid;entry['network_namespace_requested']=True;entry['no_new_privs_requested']=True",
+      "after": "active=p;entry['pid']=p.pid;entry['network_namespace_requested']=True;entry['no_new_privs_requested']=True\n  entry['leader_identity']=leader_identity(p.pid)\n  if entry['leader_identity'] is None or entry['leader_identity'][:3]!=[p.pid,p.pid,p.pid]:raise RuntimeError('owned child group identity')"
+    },
+    {
+      "before": "p.wait(timeout=max(0.01,min(1,deadline-time.monotonic())))",
+      "after": "remaining=min(deadline,command_started+5)-time.monotonic()\n   if remaining<=0:raise RuntimeError('gofmt child wait deadline')\n   p.wait(timeout=min(1,remaining))\n   if time.monotonic()>=min(deadline,command_started+5):raise RuntimeError('gofmt child completion deadline')"
+    },
+    {
+      "before": "selector.close();close_active(p)\n   entry.setdefault",
+      "after": "selector.close();closure_errors=close_active(p,entry)\n   entry.setdefault"
+    },
+    {
+      "before": "entry.setdefault('process_group_absent',group_absent(p.pid));active=None",
+      "after": "entry.setdefault('process_group_absent',group_absent(p.pid));active=None;active_entry=None\n   if closure_errors:raise RuntimeError('owned child cleanup did not close')"
+    },
+    {
+      "before": "result['tool_metadata_after']=after;result['tool_atime_only_difference_permitted']=True;result['tool_ancestors_unchanged']=True;result['output_bytes']=output_total;result['status']='PASS_SYNTAX_FORMAT_ONLY_NO_COMPILER_OR_TEST'",
+      "after": "final_available=mem_available()\n if final_available<256<<20 or time.monotonic()>=deadline:raise RuntimeError('final inner deadline or live memory floor')\n if len(result['rows'])!=len(inputs) or any(x.get('status')!='PARSED_AND_FORMATTED_NOT_COMPILED' or not x.get('direct_child_reaped') or not x.get('process_group_absent') or x.get('closure_errors') for x in result['rows']):raise RuntimeError('complete child closure result')\n result['memory_final_available']=final_available\n result['tool_metadata_after']=after;result['tool_atime_only_difference_permitted']=True;result['tool_ancestors_unchanged']=True;result['output_bytes']=output_total;result['status']='PASS_SYNTAX_FORMAT_ONLY_NO_COMPILER_OR_TEST'"
+    },
+    {
+      "before": "close_active(active)\n for f in reversed(opened):os.close(f)",
+      "after": "cleanup_errors=close_active(active,active_entry) if active is not None else []\n if active_entry is not None and active_entry.get('status')=='RUNNING':active_entry['status']='ABORTED_NO_ACCEPTANCE'\n for f in reversed(opened):\n  try:os.close(f)\n  except BaseException as exc:cleanup_errors.append('descriptor close: '+type(exc).__name__+': '+str(exc))\n if cleanup_errors:\n  result['status']='FAIL_SYNTAX_OBSERVATION';result['cleanup_errors']=cleanup_errors\n if time.monotonic()>=deadline:\n  result['status']='FAIL_SYNTAX_OBSERVATION';result['final_inner_deadline_exceeded']=True"
+    },
+    {
+      "before": "print(json.dumps(frame,separators=(',',':')),flush=True)\nif result['status']!=",
+      "after": "if time.monotonic()>=outer_deadline:raise TimeoutError('outer final emission deadline')\n print(json.dumps(frame,separators=(',',':')),flush=True)\n if time.monotonic()>=outer_deadline:raise SystemExit(1)\n signal.setitimer(signal.ITIMER_REAL,0)\nif result['status']!="
+    }
+  ],
+  "wholeForward": true,
+  "wholeInverse": true,
+  "status": "SOURCE_ONLY_NOT_EXECUTED"
+}

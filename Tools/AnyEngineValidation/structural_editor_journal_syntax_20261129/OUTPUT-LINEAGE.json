@@ -1,0 +1,53 @@
+{
+  "schema": "pinkha-journal-gofmt-output-lineage-v1",
+  "status": "ACTUAL_FORMATTER_OUTPUT_EXPLICIT_OVERLAY_NOT_INSTALLED",
+  "baseJournal": {
+    "sourceCommit": "b6b12c5f17c96db984e664c9657a2276d032af27",
+    "evidenceCommit": "c2d3df4c43631149dc8f240e735d0dd3f6d60daa"
+  },
+  "rootQualification": {
+    "gitBlob": "dd51de8543f1a915139c631077ed490b7291ca9b",
+    "bytes": 10362,
+    "sha256": "003820e89d6e2ec791e9f79b455efac9edf47c7471e152ffb5fc18ebc00d2fc1"
+  },
+  "actions": [
+    {
+      "action": "replace-only-if-separately-adopted",
+      "logicalPath": "internal/migrationintent/structural_editor_group.go",
+      "before": {
+        "gitBlob": "7d66abc23eb44fb272287bce9222b47a916ac2b9",
+        "bytes": 12383,
+        "sha256": "82bb2a1ef60e2f6789838ee8ca180528728072180c8a039b25fa5ba453b2c2e6"
+      },
+      "after": {
+        "gitBlob": "bfe9915ddeab40537ae9c53bb6e25bfddf1b8609",
+        "bytes": 13137,
+        "sha256": "eaf4e32141be25d9816c60d4aa18ca46cddd11b4fbcf82be4f180dce4c0841a4"
+      },
+      "beforeimageCarrierPath": "beforeimages/internal/migrationintent/structural_editor_group.go",
+      "outputCarrierPath": "overlay/internal/migrationintent/structural_editor_group.go"
+    },
+    {
+      "action": "replace-only-if-separately-adopted",
+      "logicalPath": "internal/migrationintent/structural_editor_group_test.go",
+      "before": {
+        "gitBlob": "5829c3c7c37cf7fed71473ca519c15092b0427a7",
+        "bytes": 26936,
+        "sha256": "07ecb20d8c95974bb32b4091377a32ab12a7cc76266c5507350ff1acc5e6fb15"
+      },
+      "after": {
+        "gitBlob": "cdba285279801ce5b5753ba4fb4f3abc202647e9",
+        "bytes": 27348,
+        "sha256": "6d54e9d9e41ad8917e56a4d2e67a2913e8d5b5950d1e5aefa13b6fe4646af4c0"
+      },
+      "beforeimageCarrierPath": "beforeimages/internal/migrationintent/structural_editor_group_test.go",
+      "outputCarrierPath": "overlay/internal/migrationintent/structural_editor_group_test.go"
+    }
+  ],
+  "wholeBeforeimagesRetained": true,
+  "currentSourceMapChanged": false,
+  "installedFilesChanged": false,
+  "tests": "ALL_68_NOT_RUN",
+  "actualScope": "The retained successful original gofmt job and complete original/decoded outputs establish syntax parsing and formatting of these exact two inputs only.",
+  "inverse": "For a later explicit two-row output adoption, replacing both after pins with their before pins restores these exact two original bodies. This carrier itself only adds a new prefix; it does not replace the original project files or C evidence."
+}
