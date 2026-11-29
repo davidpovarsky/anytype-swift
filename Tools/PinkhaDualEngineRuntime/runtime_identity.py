@@ -16,9 +16,11 @@ PROTOCOL = "pinkha-unified-runtime-full-identity-v1"
 FORMATTER = "any/internal/version/version.go"
 FORMATTER_SHA256 = "c0e23de416f43ba36e11f6defe7cb7aa4019888820c0158d97ae19423e8fb89c"
 EMBEDDED_ENTRY = "any/internal/embedded/embedded.go"
-EMBEDDED_ENTRY_SHA256 = "a1b52dda8a4232d544242f27bf13bc8a6f4b4832be5d90be2baf0ffa222c2088"
+EMBEDDED_ENTRY_SHA256 = "7e04af3c356e2b7596540e69b54b7b1e390d00610e2cf2202e8356b1e17a9154"
 MOBILE_ENTRY = "any/mobile/android/mobile.go"
 MOBILE_ENTRY_SHA256 = "5b79bbb5cce7de5f820203604327d9d391bae989233d1aff4d899f9f1707ebc9"
+BOUND_MOBILE_ENTRY = "any/mobile/android/network_binding.go"
+BOUND_MOBILE_ENTRY_SHA256 = "6850eb04ff0ae46c7a14da7495047d1f58aa399964d8baf97aa74ec4ef7c3e21"
 PROFILE = re.compile(r"public enum PinkhaUnifiedRuntimeProfile \{[^{}]*\}", re.MULTILINE)
 VERSION_PACKAGE = "github.com/anyproto/any/internal/version."
 HEART_PACKAGE = "github.com/anyproto/anytype-heart/util/vcs."
@@ -50,7 +52,8 @@ def identity(manifest_bytes: bytes, build_date: str) -> dict:
     require(manifest["purpose"] == "ONE_GO_RUNTIME_HEART_ANY_APPLE_LIBRARY"
             and manifest["schemaVersion"] == 1, "unified_source_manifest_required")
     for path, expected in ((FORMATTER, FORMATTER_SHA256), (MOBILE_ENTRY, MOBILE_ENTRY_SHA256),
-                           (EMBEDDED_ENTRY, EMBEDDED_ENTRY_SHA256)):
+                           (EMBEDDED_ENTRY, EMBEDDED_ENTRY_SHA256),
+                           (BOUND_MOBILE_ENTRY, BOUND_MOBILE_ENTRY_SHA256)):
         require(manifest["files"][path]["sha256"] == expected,
                 "native_version_route_changed:" + path)
     # New manifests bind the date before computing their SHA. Historical ones
@@ -68,7 +71,8 @@ def identity(manifest_bytes: bytes, build_date: str) -> dict:
         "anyVersion": version,
         "anyRuntimeVersion": "any " + version + " (commit " + pins["any"] + ", built " + build_date + ")",
         "nativeVersionSourceSHA256": {FORMATTER: FORMATTER_SHA256, MOBILE_ENTRY: MOBILE_ENTRY_SHA256,
-                                       EMBEDDED_ENTRY: EMBEDDED_ENTRY_SHA256},
+                                       EMBEDDED_ENTRY: EMBEDDED_ENTRY_SHA256,
+                                       BOUND_MOBILE_ENTRY: BOUND_MOBILE_ENTRY_SHA256},
     }
 
 
