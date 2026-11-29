@@ -1,0 +1,220 @@
+{
+  "schema": "pinkha-gnu6-exact-serialization-chain-root-peer-v1",
+  "status": "PASS_SOURCE_ONLY_ACTUAL_REGRESSION_AND_FRESH_ADMISSION_REQUIRED",
+  "coreCorrectionPeer": {
+    "gitBlob": "43e7f7d9fb1d1f560f38ecacd87096dfc910879a",
+    "bytes": 3776,
+    "sha256": "538bba88fe40e823abfbeddd516e112980af493ed27ea1fd7932508c8cd1ab8a"
+  },
+  "wholeForwardInverse": {
+    "checks": [
+      {
+        "role": "core",
+        "predecessor": {
+          "gitBlob": "4af4a30eb1f1c915362c42ec07ebd9976f2f43d5",
+          "bytes": 90030,
+          "sha256": "49d224d2dad61d603648dc200d7e1e1ed123920e1e7ffbc88455a05750f00a05"
+        },
+        "current": {
+          "gitBlob": "0f78ea58d565c48bbfc6fa4590b5e3e2e75bb568",
+          "bytes": 90022,
+          "sha256": "cbd56ac982b104659d75131e5bf46c72459d7a3bcd7069edacb3f1a809f59995"
+        },
+        "rules": 1,
+        "allForwardInverseExact": true
+      },
+      {
+        "role": "supervisor",
+        "predecessor": {
+          "gitBlob": "4200bb4954ee75b8b61583014bbeec09da90a2bd",
+          "bytes": 87914,
+          "sha256": "12bedcbac7dcfaf122aa03943c46fd6a3b8b88ca785d8acd170aeed64a368df9"
+        },
+        "current": {
+          "gitBlob": "c0abc255041f54897e5a8f33fddc143889119c05",
+          "bytes": 87914,
+          "sha256": "30e98949436f973fd192d969ad676ebeef16cc11a605180eb42edfc2535df9c5"
+        },
+        "rules": 4,
+        "allForwardInverseExact": true
+      },
+      {
+        "role": "parent",
+        "predecessor": {
+          "gitBlob": "15c868129812ccd13127cd48c6a4dca16eb965d6",
+          "bytes": 63081,
+          "sha256": "1149330b57bc436be3c51bcd136f48d05b976143d031ec8d32e6dec5fd7b741c"
+        },
+        "current": {
+          "gitBlob": "eb7c45465e205323c45477960e7339f2d511106a",
+          "bytes": 63081,
+          "sha256": "250ed02c02b60064032cb338fca69a55d471304c7ecef18060d143738d5632ce"
+        },
+        "rules": 5,
+        "allForwardInverseExact": true
+      },
+      {
+        "role": "entry",
+        "predecessor": {
+          "gitBlob": "97be95aecf54f9ae111208ed647502e65b4df9d9",
+          "bytes": 4606,
+          "sha256": "ce1b7a405ef52874e4c3417110368847571c1dd913cb2ff5b6ac09331cfe615a"
+        },
+        "current": {
+          "gitBlob": "b20ddb8225b4542cd9935ca10e9624b30ccbe582",
+          "bytes": 4606,
+          "sha256": "0443c4770fb042821f2cbed92eb7b2df8f8320c8e5314c0d937d345514d07248"
+        },
+        "rules": 2,
+        "allForwardInverseExact": true
+      },
+      {
+        "role": "installer",
+        "predecessor": {
+          "gitBlob": "ac29e7d490a3c6748c543f669c36ac2c943e21bb",
+          "bytes": 988699,
+          "sha256": "d52f32f37347c053a3ce130d671233054c0c5d9464810c11579d1a2e687f59cf"
+        },
+        "current": {
+          "gitBlob": "ad47c0876ba501dbc1f52dd1f5676aacc95cdfa6",
+          "bytes": 988691,
+          "sha256": "a25cb993a657edc8977d9ee132e5f11447829a9bfc3a5008e398e9199abf77bc"
+        },
+        "rules": 5,
+        "allForwardInverseExact": true
+      }
+    ],
+    "rules": 17,
+    "occurrences": 18,
+    "wholeForwardInverse": true,
+    "unchangedPolicyFields": [
+      "exactCommandPacket",
+      "retainedOriginal19Capsule",
+      "currentObservationCapsule",
+      "currentObservationOriginalMembers",
+      "currentObservationResultPins",
+      "currentActualQualification",
+      "noRepeatedAcceptedStages",
+      "transition",
+      "inputBudget",
+      "sourceAPIs",
+      "schemas"
+    ],
+    "runtimeLimitsEqual": true,
+    "installationLimitsEqual": true
+  },
+  "contract": {
+    "gitBlob": "dc9efb33cddd0292eb3cfc08d1b82b0a4526e52d",
+    "bytes": 29457,
+    "sha256": "312e8916fe9585d369b3f454a9798ecb4a7828420eae9e3bcdf491f881fbfc68"
+  },
+  "completeInverse": {
+    "gitBlob": "87113b9cfc671743d7e8e342449bd5bef3c27e6c",
+    "bytes": 2023764,
+    "sha256": "e9ed2d33742077be905ca839ab6be165929de975bfc31516bb698f7b660090b5"
+  },
+  "payload": {
+    "gitBlob": "31472c9bb5330065fb355897e9293ccd11d3f7f4",
+    "bytes": 967537,
+    "sha256": "0698da2d532b6e6dd3a5672f66ef7b1938d4b0d5a6d98b974b039c83d4bc2aee"
+  },
+  "payloadJoins": [
+    {
+      "name": "gnu_seam.py",
+      "pin": {
+        "gitBlob": "eb7c45465e205323c45477960e7339f2d511106a",
+        "bytes": 63081,
+        "sha256": "250ed02c02b60064032cb338fca69a55d471304c7ecef18060d143738d5632ce"
+      },
+      "mode": 384,
+      "unchangedRetained": false
+    },
+    {
+      "name": "gnu_boundary_probe.py",
+      "pin": {
+        "gitBlob": "c0abc255041f54897e5a8f33fddc143889119c05",
+        "bytes": 87914,
+        "sha256": "30e98949436f973fd192d969ad676ebeef16cc11a605180eb42edfc2535df9c5"
+      },
+      "mode": 384,
+      "unchangedRetained": false
+    },
+    {
+      "name": "gnu_inputs.py",
+      "pin": {
+        "gitBlob": "0f78ea58d565c48bbfc6fa4590b5e3e2e75bb568",
+        "bytes": 90022,
+        "sha256": "cbd56ac982b104659d75131e5bf46c72459d7a3bcd7069edacb3f1a809f59995"
+      },
+      "mode": 384,
+      "unchangedRetained": false
+    },
+    {
+      "name": "gnu-packet.json",
+      "pin": {
+        "gitBlob": "3ae427536cdb2de7d72bde27047cfb2973c958e3",
+        "bytes": 152926,
+        "sha256": "263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1"
+      },
+      "mode": 384,
+      "unchangedRetained": true
+    },
+    {
+      "name": "gnu-retained-attempt3.json",
+      "pin": {
+        "gitBlob": "56eca29b0cacbbfb490ca477eaa597439211d696",
+        "bytes": 205280,
+        "sha256": "baf551078c91df350acc807e89dbc641334725c8976fee33b81106213731c263"
+      },
+      "mode": 384,
+      "unchangedRetained": true
+    },
+    {
+      "name": "gnu-current-transition.json",
+      "pin": {
+        "gitBlob": "c34d8aab3ec458de3afcfb86c93d55fba1221d57",
+        "bytes": 125470,
+        "sha256": "51c9b7f46f2cfc55f76fcec398de314108c91ca2a377788317f414f5b1e6b328"
+      },
+      "mode": 384,
+      "unchangedRetained": true
+    }
+  ],
+  "accounting": {
+    "logical": 724693,
+    "roundingUnit": 4096,
+    "roundedFiles": 737280,
+    "parentDirectoryReserves": 131072,
+    "prospective": 868352,
+    "ownedCeiling": 1048576,
+    "installerBytes": 988691,
+    "sourceCeiling": 1048576,
+    "largestPayload": 205280,
+    "individualCeiling": 262144
+  },
+  "review": {
+    "core": "Only the exact original decoded-parent equality changes from canonical(parent)+LF to canonical(parent). Whole pinned producer55f and raw b894 establish canonical JSON without LF. The other four canonical framed originals retain LF checks.",
+    "callers": "Supervisor, parent and entry differ only in exact source length/hash/Git pins and preparation6/attempt6 paths. All resource, privilege, environment, namespace, network, child, output and final-audit code remains byte-exact under full inverse.",
+    "installer": "Exactly derived from ac29 custody correction. Payload/hash, two paths and total724693 are the only changes. All ten actually passed custody helper spans, uncertain-close handling, descriptor/scanner registration and no-raising resource controls remain unchanged.",
+    "identity": "All raw originals, accepted19 selection, required34 selection, current-observer pins, metadata projection and exact full11 identities are retained. No generic whitespace normalization, timestamp exception or acceptance weakening.",
+    "sourceScope": "GNU net/runtime-cgo input selection is unchanged. This says nothing about current1742 journal package metadata or Native56 eligibility."
+  },
+  "retainedActuals": {
+    "normalCommit": "e4ad64860a1b6c4c08d72eb4e15b62d1a6cb8ee6",
+    "installerPassed": true,
+    "runtimeJob": "job_ca4187ca1280",
+    "runtimeExit": 1,
+    "runtimeBeforeF9OrGNU": true,
+    "preparation5Preserved": true,
+    "missingGNU34Run": false
+  },
+  "remaining": [
+    "The corrected received-only regression worker must pass its actual complete original/corrected whole-function cases; the initial N harness omitted sorted and remains unexecuted historical source.",
+    "The new six-file preparation6 must be exclusively installed with observed genuine owner and exact whole/control identities, under unchanged fresh gates.",
+    "Only a successful nontruncated original GNU6 job with full ownership/reap/current-input/artifact/source qualification can accept the missing34; all19 remain retained originals.",
+    "Portable consumer668dd is historical until an explicit exact source successor; current journal1742 metadata and native contracts need separate qualification."
+  ],
+  "hostActionsInThisReview": 0,
+  "parseOrExecutionClaim": false,
+  "gnuOrNativeAcceptance": false
+}

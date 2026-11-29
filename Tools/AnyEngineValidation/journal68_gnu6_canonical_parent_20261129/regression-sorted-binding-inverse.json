@@ -1,0 +1,87 @@
+{
+  "schema": "pinkha-gnu6-pure-regression-sorted-dependency-correction-v1",
+  "status": "SOURCE_ONLY_NOT_RUN_PREDECESSOR_PRESERVED",
+  "finding": "Independent C source review found that the exact selected qualify_current_transition body calls sorted(previous), but the initial harness closed pure builtin dictionary omitted sorted. The initial worker would raise NameError in the intended positive current case.",
+  "originalWorker": {
+    "gitBlob": "a00f1d9370b5714c91d39cfa65a180bc4d9e0f47",
+    "bytes": 1023050,
+    "sha256": "42f06e44478653f5726eec88cf3b9dc70a0f93bf9cab748bad7357db29b5776a"
+  },
+  "correctedWorker": {
+    "gitBlob": "46fd1daf7f3b1d090a92782228aa24b74f2689cc",
+    "bytes": 1023068,
+    "sha256": "c11498200bb5899a394fd1862eb27151c47bd886686cea424bb24f6a57b517b5"
+  },
+  "originalTemplate": {
+    "gitBlob": "0f84718085f88b94a3173cd3b637171a41e994dc",
+    "bytes": 19935,
+    "sha256": "343aad7af956a1c172d489a032350f90baf5d55f3e7dfc9187988baf82221bec"
+  },
+  "correctedTemplate": {
+    "gitBlob": "65290ef64a0b5e45d3764169e2c4a9bcf92247a8",
+    "bytes": 19953,
+    "sha256": "d429986fe5ce5bec9f430b76c6da6a78b3e58202809f3682031772bdb231a150"
+  },
+  "originalCompositionProof": {
+    "gitBlob": "f5b769d36131006e72c4f33eca3d356e2636c635",
+    "bytes": 16290,
+    "sha256": "5cf68325c0c0dbaacfe8cbd488289895d4603e23ca9a0bf39f00b47e9ee12961"
+  },
+  "originalContract": {
+    "gitBlob": "4df14e05da1a7f85293cfca05cd04107f87b4bb7",
+    "bytes": 12577,
+    "sha256": "dc85de77508cd420b346076970f0504398042782dfa5ee9fe24aaf6a431c1e92"
+  },
+  "unchangedConfiguration": {
+    "gitBlob": "891b2e57a2e834dc325bb1e6d8c57298fe34e822",
+    "bytes": 15255,
+    "sha256": "a21aca0104f35340fa20174f69eec4fdf5baaa87b8dabeaba17bead080072332"
+  },
+  "unchangedBundle": {
+    "gitBlob": "2768c99cf4166f10f707652fbda80d380a23c0a9",
+    "bytes": 987890,
+    "sha256": "f4044daf4721bafa06ed8a885054c792f662cfdb11c188803dd7b8184c4158af"
+  },
+  "rules": [
+    {
+      "before": "\"RuntimeError\": RuntimeError, \"set\": set, \"str\": str, \"tuple\": tuple,",
+      "after": "\"RuntimeError\": RuntimeError, \"set\": set, \"sorted\": sorted, \"str\": str, \"tuple\": tuple,",
+      "count": 1
+    }
+  ],
+  "wholeWorkerForwardExact": true,
+  "wholeWorkerInverseExact": true,
+  "wholeTemplateForwardExact": true,
+  "wholeTemplateInverseExact": true,
+  "wholeCurrentAssemblyExact": true,
+  "wholeCurrentRemovalExact": true,
+  "requiredActualCall": {
+    "source": {
+      "gitBlob": "0f78ea58d565c48bbfc6fa4590b5e3e2e75bb568",
+      "bytes": 90022,
+      "sha256": "cbd56ac982b104659d75131e5bf46c72459d7a3bcd7069edacb3f1a809f59995"
+    },
+    "function": "qualify_current_transition",
+    "literal": "and [v[\"path\"] for v in packet[kind]] == sorted(previous)",
+    "functionPin": {
+      "gitBlob": "47812472db3037667001b0626e399c4c522bba78",
+      "bytes": 20901,
+      "sha256": "03eab36528cd462614b41cacf5e0078a9cf31d0ab8d490f8de2ba988ff8f82bc"
+    }
+  },
+  "unchanged": {
+    "allSixActualCoreDefinitions": true,
+    "allFourteenLiteralGlobals": true,
+    "allSixReceivedBodies": true,
+    "allEightCaseBodiesAndNames": true,
+    "allSourcePins": true,
+    "allRlimitsDeadlinesAndOutputCaps": true,
+    "allNoHostGNUChildScopes": true
+  },
+  "sourceActivity": {
+    "pythonParseOrExecution": 0,
+    "hostCalls": 0,
+    "gnuCommands": 0,
+    "acceptedActionsReplayed": 0
+  }
+}

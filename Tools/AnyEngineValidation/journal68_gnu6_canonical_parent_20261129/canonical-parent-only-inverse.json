@@ -1,0 +1,65 @@
+{
+  "schema": "pinkha-gnu6-exact-parent-record-format-correction-v1",
+  "status": "SOURCE_ONLY_NO_CAPSULE_OR_ACTION_REPLAY",
+  "predecessor": {
+    "gitBlob": "4af4a30eb1f1c915362c42ec07ebd9976f2f43d5",
+    "bytes": 90030,
+    "sha256": "49d224d2dad61d603648dc200d7e1e1ed123920e1e7ffbc88455a05750f00a05"
+  },
+  "current": {
+    "gitBlob": "0f78ea58d565c48bbfc6fa4590b5e3e2e75bb568",
+    "bytes": 90022,
+    "sha256": "cbd56ac982b104659d75131e5bf46c72459d7a3bcd7069edacb3f1a809f59995"
+  },
+  "rules": [
+    {
+      "label": "Exact canonical decoded parent record has no LF, matching the defining compressed-frame producer",
+      "before": "parent_raw == canonical(parent) + b\"\\n\"",
+      "after": "parent_raw == canonical(parent)",
+      "count": 1
+    }
+  ],
+  "wholeForwardExact": true,
+  "wholeInverseExact": true,
+  "producer": {
+    "gitBlob": "55f10dc668b9300f833b5c73b6ef36f19d350de3",
+    "bytes": 162883,
+    "sha256": "235dd075dd0abb359cfea1eaf2480628e9eb3ff56d105c85c073d9c2ae3012a7"
+  },
+  "producerFunction": {
+    "name": "encoded_original_frame",
+    "bytes": 1395,
+    "sha256": "e9323b4f50f3c0b07513d7659aa9d6879d416b21d67034ad243f522ea741d046",
+    "source": "def encoded_original_frame():\n    # Pipes, not files, carry the complete original streams. The exact four-key\n    # gzip envelope reuses the already-retained received-byte decoder.\n    raw = canonical(OUT)\n    need(len(raw) <= 196608, \"bounded complete parent/original-stream record\")\n    compressed = gzip.compress(raw, compresslevel=9, mtime=0)\n    wire = {\"rawBytes\": len(raw), \"rawSHA256\": hashlib.sha256(raw).hexdigest(),\n            \"gzipBytes\": len(compressed),\n            \"body\": base64.b64encode(compressed).decode(\"ascii\")}\n    frame = canonical(wire) + b\"\\n\"\n    if len(frame) <= 98304:\n        return frame, True\n    # No partial PASS and no larger transport allowance. This explicit failure\n    # is not complete original-frame custody and cannot qualify any observation.\n    failure = {\"schema\": \"pinkha-gnu-transition-worker-gzip-frame-v1\",\n               \"status\": \"FAIL\", \"error\": \"complete original frame exceeds96KiB\",\n               \"rawBytes\": len(raw), \"rawSHA256\": hashlib.sha256(raw).hexdigest(),\n               \"gzipBytes\": len(compressed), \"gzipSHA256\": hashlib.sha256(compressed).hexdigest(),\n               \"completeOriginalFramesRetained\": False,\n               \"directReaped\": REAPED, \"groupAbsentAfterReap\": OUT[\"groupAbsentAfterReap\"],\n               \"allOwnedDescriptorsClosed\": not FDS, \"runtimeAcceptance\": False}\n    return canonical(failure) + b\"\\n\", False\n"
+  },
+  "originalDecodedParent": {
+    "gitBlob": "b89494bba7e5e5e7b461a5a054e1940448ba0ad5",
+    "bytes": 76278,
+    "sha256": "8c0e803fb3a5129dfc4877bde0a28eebf10cc42f07cbf925984c995b329ceb45"
+  },
+  "originalParentEndsWithLF": false,
+  "originalParentLastByteDecimal": 125,
+  "formatBoundaries": {
+    "compressedParentRecord": "canonical(OUT), without LF, is passed unchanged to gzip.compress and pinned by rawBytes/rawSHA256.",
+    "outerTransport": "The wire envelope alone is canonical(wire) plus LF.",
+    "bootstrapAndChildStdout": "Both original pipe frames remain exact canonical JSON plus LF; their existing predicates are unchanged.",
+    "retainedOriginal19": "The entire old retained-prefix qualifier, all raw pins and all original19 rows remain unchanged."
+  },
+  "unchanged": {
+    "allOtherCoreBytes": true,
+    "limits": true,
+    "hashLengthGitAndGzipCRCISIZE": true,
+    "exactCurrentFull11Transitions": true,
+    "only34MissingActions": true,
+    "allOriginalBodies": true,
+    "noGenericWhitespaceAcceptance": true,
+    "noTimestampException": true
+  },
+  "actualStatus": "The original attempt5 aggregate remains failed before f9/GNU/output. This source correction is not an actual successful qualifier, namespace, GNU continuation or test result.",
+  "activity": {
+    "hostCalls": 0,
+    "pythonParseImportExecution": 0,
+    "gnuActions": 0,
+    "testEvents": 0
+  }
+}
