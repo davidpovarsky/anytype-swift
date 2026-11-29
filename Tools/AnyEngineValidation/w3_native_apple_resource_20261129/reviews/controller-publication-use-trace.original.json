@@ -1,0 +1,447 @@
+{
+  "GitWrites": 0,
+  "MacCalls": 0,
+  "allExactFieldAndArgumentUses": [
+    {
+      "context": [
+        "    parser = argparse.ArgumentParser()",
+        "    parser.add_argument(\"--root\", type=Path, required=True)",
+        "    parser.add_argument(\"--controller-sha\", required=True)",
+        "    parser.add_argument(\"--slice\", choices=(\"simulator\", \"device\"), required=True)",
+        "    parser.add_argument(\"--gateway-proof-root\", type=Path)"
+      ],
+      "file": "build_apple_runtime18.py",
+      "line": 393,
+      "scope": "Mac",
+      "text": "    parser.add_argument(\"--controller-sha\", required=True)"
+    },
+    {
+      "context": [
+        "            \"reviewed_runtime18_inputs_and_owner_adapter_required\")",
+        "    phase_plan, root_window = runtime18_inputs.admit(args.admission, args.admission_sha,",
+        "        args.slice, root, Path(__file__), args.controller_sha)",
+        "    require(phase_plan[\"goJobs\"] == args.go_jobs, \"finite_root_go_parallelism_required\")",
+        "    require(1 <= args.go_jobs <= (os.cpu_count() or 1), \"measured_host_go_parallelism_required\")"
+      ],
+      "file": "build_apple_runtime18.py",
+      "line": 413,
+      "scope": "Mac",
+      "text": "        args.slice, root, Path(__file__), args.controller_sha)"
+    },
+    {
+      "context": [
+        "            and root.name == \"pinkha-dual-native-v1-\" + MANIFEST_SHA[:12] + \"-\" + args.slice,",
+        "            \"fixed_owned_build_root_required\")",
+        "    require(len(args.controller_sha) == 40 and all(c in \"0123456789abcdef\" for c in args.controller_sha),",
+        "            \"controller_commit_required\")",
+        "    manifest_path = Path(__file__).with_name(\"source-runtime18-manifest.json\")"
+      ],
+      "file": "build_apple_runtime18.py",
+      "line": 430,
+      "scope": "Mac",
+      "text": "    require(len(args.controller_sha) == 40 and all(c in \"0123456789abcdef\" for c in args.controller_sha),"
+    },
+    {
+      "context": [
+        "            \"fixed_owned_build_root_required\")",
+        "    require(len(args.controller_sha) == 40 and all(c in \"0123456789abcdef\" for c in args.controller_sha),",
+        "            \"controller_commit_required\")",
+        "    manifest_path = Path(__file__).with_name(\"source-runtime18-manifest.json\")",
+        "    require(digest(manifest_path) == MANIFEST_SHA, \"controller_manifest_mismatch\")"
+      ],
+      "file": "build_apple_runtime18.py",
+      "line": 431,
+      "scope": "Mac",
+      "text": "            \"controller_commit_required\")"
+    },
+    {
+      "context": [
+        "    evidence.mkdir(mode=0o700)",
+        "    receipt = {\"status\": \"FAIL\", \"executionKind\": \"local-mac\", \"executionUUID\": str(uuid.uuid4()),",
+        "               \"controllerCommit\": args.controller_sha, \"controllerSHA256\": digest(__file__),",
+        "               \"sourceManifestSHA256\": MANIFEST_SHA, \"sourceArchiveSHA256\": None,",
+        "               \"retainedBaseSourceArchiveSHA256\": ARCHIVE_SHA,"
+      ],
+      "file": "build_apple_runtime18.py",
+      "line": 511,
+      "scope": "Mac",
+      "text": "               \"controllerCommit\": args.controller_sha, \"controllerSHA256\": digest(__file__),"
+    },
+    {
+      "context": [
+        "    return manifest_raw, manifest, delta, old",
+        "",
+        "def admit(plan_path, plan_sha, phase, root, controller_path, controller_commit=None):",
+        "    require(platform.system() == \"Darwin\" and platform.machine() == \"arm64\" and os.getuid() == 501,",
+        "            \"actual_owner_apple_silicon_host_required\")"
+      ],
+      "file": "runtime18_inputs.py",
+      "line": 151,
+      "scope": "Mac",
+      "text": "def admit(plan_path, plan_sha, phase, root, controller_path, controller_commit=None):"
+    },
+    {
+      "context": [
+        "        require(plan[\"minimumFreeBytesBeforeNative\"] == window[\"minimumFreeBytesBeforeNative\"]",
+        "                == NATIVE_ADMISSION_FREE_BYTES, \"original_root24GiB_native_admission_required\")",
+        "    if controller_commit is not None:",
+        "        require(plan[\"controllerCommit\"] == controller_commit, \"controller_publication_differs\")",
+        "    controls()"
+      ],
+      "file": "runtime18_inputs.py",
+      "line": 186,
+      "scope": "Mac",
+      "text": "    if controller_commit is not None:"
+    },
+    {
+      "context": [
+        "                == NATIVE_ADMISSION_FREE_BYTES, \"original_root24GiB_native_admission_required\")",
+        "    if controller_commit is not None:",
+        "        require(plan[\"controllerCommit\"] == controller_commit, \"controller_publication_differs\")",
+        "    controls()",
+        "    return plan, window"
+      ],
+      "file": "runtime18_inputs.py",
+      "line": 187,
+      "scope": "Mac",
+      "text": "        require(plan[\"controllerCommit\"] == controller_commit, \"controller_publication_differs\")"
+    },
+    {
+      "context": [
+        "                \"fresh_materialization_only\")",
+        "    else:",
+        "        require(isinstance(phase[\"controllerCommit\"], str)",
+        "                and re.fullmatch(\"[0-9a-f]{40}\", phase[\"controllerCommit\"])",
+        "                and type(phase[\"goJobs\"]) is int and phase[\"goJobs\"] > 0"
+      ],
+      "file": "native_phase.py",
+      "line": 155,
+      "scope": "Mac",
+      "text": "        require(isinstance(phase[\"controllerCommit\"], str)"
+    },
+    {
+      "context": [
+        "    else:",
+        "        require(isinstance(phase[\"controllerCommit\"], str)",
+        "                and re.fullmatch(\"[0-9a-f]{40}\", phase[\"controllerCommit\"])",
+        "                and type(phase[\"goJobs\"]) is int and phase[\"goJobs\"] > 0",
+        "                and isinstance(phase[\"materializationReceipt\"], dict),"
+      ],
+      "file": "native_phase.py",
+      "line": 156,
+      "scope": "Mac",
+      "text": "                and re.fullmatch(\"[0-9a-f]{40}\", phase[\"controllerCommit\"])"
+    },
+    {
+      "context": [
+        "        sys.argv = [target.__file__, \"--admission\", native_ref[\"path\"], \"--admission-sha\", native_ref[\"sha256\"]]",
+        "        if not role.startswith(\"materialize-\"):",
+        "            sys.argv += [\"--root\", str(native_root), \"--controller-sha\", phase[\"controllerCommit\"],",
+        "                         \"--slice\", role, \"--go-jobs\", str(phase[\"goJobs\"])]",
+        "        record[\"targetInvoked\"] = True"
+      ],
+      "file": "native_phase.py",
+      "line": 267,
+      "scope": "Mac",
+      "text": "            sys.argv += [\"--root\", str(native_root), \"--controller-sha\", phase[\"controllerCommit\"],"
+    }
+  ],
+  "candidateImports": 0,
+  "conclusions": [
+    "native_phase.admit requires controllerCommit to be40 lowercase hexadecimal characters and passes it as --controller-sha to the current producer.",
+    "The current producer passes that argument to runtime18_inputs.admit, whose exact equality diagnostic is controller_publication_differs.",
+    "The producer stores the supplied controllerCommit beside independently computed current controllerSHA256 in its native receipt.",
+    "The selected compiler arguments do not use controllerCommit; the actual linker flags come from the runtime contract, but this does not license changing the provenance field meaning.",
+    "No selected source expressly defines ancestor-only provenance. The real commit containing current reviewed successor code must be bound after Root publication.",
+    "Historical ae86/f9249 receipts remain historical. The exact current producer is46362B/572325f8; unpublished controls are never attributed to ae86."
+  ],
+  "linkerFunctions": [
+    {
+      "name": "linker_flags",
+      "source": "def linker_flags(expected: dict) -> str:\n    return \" \".join(\"-X \" + name + \"=\" + value for name, value in linker_bindings(expected).items())",
+      "wholeSource": {
+        "bytes": 10849,
+        "path": "/workspace/scratch/ae335eba85e3/native-simulator-resource-engineering-prepared1/candidate4/execution-preparation-after-cache9/selected-controller-originals/runtime_identity.py",
+        "sha256": "780bf72cf3c3671351261e25f8f7325f1853aea60e4d1e714e86bf925579aa48"
+      }
+    }
+  ],
+  "publicationInput": {
+    "bytes": 15357,
+    "path": "/workspace/scratch/ae335eba85e3/native-simulator-resource-engineering-prepared1/candidate4/execution-preparation-after-cache9/seven-reviewed-successor-publication-inputs.json",
+    "sha256": "ea5c1c44c8cb7dbbd39ea6729a303fc1d8b8152c32a140717969589848cdc746"
+  },
+  "readerDiagnostic": {
+    "cause": "Reader-only list variable all shadowed Python builtin all at first metadata comparison; no candidate invocation/writes. Corrected reader uses held_rows and all13 whole sources then verified.",
+    "provider": {
+      "bytes": 2396,
+      "path": "/workspace/scratch/ae335eba85e3/native-simulator-resource-engineering-prepared1/candidate4/execution-preparation-after-cache9/selected-old-controls.first-read-failure.provider.original.json",
+      "sha256": "47d5280647832d6100d89690eeb56249c9b95995afa361950f0507b69610ca80"
+    }
+  },
+  "schema": "native-controller-publication-field-exact-use-trace-v1",
+  "selectedBodyCount": 13,
+  "selectedPythonBodies": [
+    {
+      "matches": [
+        {
+          "context": [
+            "    parser = argparse.ArgumentParser()",
+            "    parser.add_argument(\"--root\", type=Path, required=True)",
+            "    parser.add_argument(\"--controller-sha\", required=True)",
+            "    parser.add_argument(\"--slice\", choices=(\"simulator\", \"device\"), required=True)",
+            "    parser.add_argument(\"--gateway-proof-root\", type=Path)"
+          ],
+          "line": 393,
+          "text": "    parser.add_argument(\"--controller-sha\", required=True)"
+        },
+        {
+          "context": [
+            "            \"reviewed_runtime18_inputs_and_owner_adapter_required\")",
+            "    phase_plan, root_window = runtime18_inputs.admit(args.admission, args.admission_sha,",
+            "        args.slice, root, Path(__file__), args.controller_sha)",
+            "    require(phase_plan[\"goJobs\"] == args.go_jobs, \"finite_root_go_parallelism_required\")",
+            "    require(1 <= args.go_jobs <= (os.cpu_count() or 1), \"measured_host_go_parallelism_required\")"
+          ],
+          "line": 413,
+          "text": "        args.slice, root, Path(__file__), args.controller_sha)"
+        },
+        {
+          "context": [
+            "            and root.name == \"pinkha-dual-native-v1-\" + MANIFEST_SHA[:12] + \"-\" + args.slice,",
+            "            \"fixed_owned_build_root_required\")",
+            "    require(len(args.controller_sha) == 40 and all(c in \"0123456789abcdef\" for c in args.controller_sha),",
+            "            \"controller_commit_required\")",
+            "    manifest_path = Path(__file__).with_name(\"source-runtime18-manifest.json\")"
+          ],
+          "line": 430,
+          "text": "    require(len(args.controller_sha) == 40 and all(c in \"0123456789abcdef\" for c in args.controller_sha),"
+        },
+        {
+          "context": [
+            "            \"fixed_owned_build_root_required\")",
+            "    require(len(args.controller_sha) == 40 and all(c in \"0123456789abcdef\" for c in args.controller_sha),",
+            "            \"controller_commit_required\")",
+            "    manifest_path = Path(__file__).with_name(\"source-runtime18-manifest.json\")",
+            "    require(digest(manifest_path) == MANIFEST_SHA, \"controller_manifest_mismatch\")"
+          ],
+          "line": 431,
+          "text": "            \"controller_commit_required\")"
+        },
+        {
+          "context": [
+            "    evidence.mkdir(mode=0o700)",
+            "    receipt = {\"status\": \"FAIL\", \"executionKind\": \"local-mac\", \"executionUUID\": str(uuid.uuid4()),",
+            "               \"controllerCommit\": args.controller_sha, \"controllerSHA256\": digest(__file__),",
+            "               \"sourceManifestSHA256\": MANIFEST_SHA, \"sourceArchiveSHA256\": None,",
+            "               \"retainedBaseSourceArchiveSHA256\": ARCHIVE_SHA,"
+          ],
+          "line": 511,
+          "text": "               \"controllerCommit\": args.controller_sha, \"controllerSHA256\": digest(__file__),"
+        }
+      ],
+      "relativePath": "build_apple_runtime18.py",
+      "scope": "Mac",
+      "source": {
+        "bytes": 46362,
+        "path": "/workspace/scratch/ae335eba85e3/native-simulator-resource-engineering-prepared1/candidate4/after/build_apple_runtime18.py",
+        "sha256": "572325f8f8ee3859345f15c55b4a80f6e28928ec5205b2164558edb656e213dd"
+      }
+    },
+    {
+      "matches": [],
+      "relativePath": "native_dependencies.py",
+      "scope": "Mac",
+      "source": {
+        "bytes": 6023,
+        "path": "/workspace/scratch/ae335eba85e3/native-simulator-resource-engineering-prepared1/candidate4/execution-preparation-after-cache9/selected-controller-originals/native_dependencies.py",
+        "sha256": "0c817669ad5c5868d3ad81ce9e8e19d5b308591a1763781b6ed3960cefb1811d"
+      }
+    },
+    {
+      "matches": [],
+      "relativePath": "native_gateway.py",
+      "scope": "Mac",
+      "source": {
+        "bytes": 12248,
+        "path": "/workspace/scratch/ae335eba85e3/native-simulator-resource-engineering-prepared1/candidate4/execution-preparation-after-cache9/selected-controller-originals/native_gateway.py",
+        "sha256": "c7d990cce6fce6d279006be9cda6230975c45009da42e940c3984e10887baff0"
+      }
+    },
+    {
+      "matches": [],
+      "relativePath": "native_http_qualification.py",
+      "scope": "Mac",
+      "source": {
+        "bytes": 8823,
+        "path": "/workspace/scratch/ae335eba85e3/native-simulator-resource-engineering-prepared1/candidate4/execution-preparation-after-cache9/selected-controller-originals/native_http_qualification.py",
+        "sha256": "a986b28899cacdd8b2868b1bf2e1cc80ef1b92ce15940acb6389f4723a279751"
+      }
+    },
+    {
+      "matches": [],
+      "relativePath": "native_resource_budget.py",
+      "scope": "Mac",
+      "source": {
+        "bytes": 24093,
+        "path": "/workspace/scratch/ae335eba85e3/native-simulator-resource-engineering-prepared1/candidate4/after/native_resource_budget.py",
+        "sha256": "98b2ff063bae9484102761c3fe51aa8487804cfd40cf8a62e200c903ca1e551c"
+      }
+    },
+    {
+      "matches": [],
+      "relativePath": "owned73bb.py",
+      "scope": "Mac",
+      "source": {
+        "bytes": 63344,
+        "path": "/workspace/scratch/ae335eba85e3/native-simulator-resource-engineering-prepared1/candidate4/execution-preparation-after-cache9/selected-controller-originals/owned73bb.py",
+        "sha256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a"
+      }
+    },
+    {
+      "matches": [],
+      "relativePath": "runtime18_commands.py",
+      "scope": "Mac",
+      "source": {
+        "bytes": 8763,
+        "path": "/workspace/scratch/ae335eba85e3/native-simulator-resource-engineering-prepared1/candidate4/after/runtime18_commands.py",
+        "sha256": "0bed4d0073501104eb45626d28632d596b1fcd1dbef7c56feea3b5f573f3e2f2"
+      }
+    },
+    {
+      "matches": [
+        {
+          "context": [
+            "    return manifest_raw, manifest, delta, old",
+            "",
+            "def admit(plan_path, plan_sha, phase, root, controller_path, controller_commit=None):",
+            "    require(platform.system() == \"Darwin\" and platform.machine() == \"arm64\" and os.getuid() == 501,",
+            "            \"actual_owner_apple_silicon_host_required\")"
+          ],
+          "line": 151,
+          "text": "def admit(plan_path, plan_sha, phase, root, controller_path, controller_commit=None):"
+        },
+        {
+          "context": [
+            "        require(plan[\"minimumFreeBytesBeforeNative\"] == window[\"minimumFreeBytesBeforeNative\"]",
+            "                == NATIVE_ADMISSION_FREE_BYTES, \"original_root24GiB_native_admission_required\")",
+            "    if controller_commit is not None:",
+            "        require(plan[\"controllerCommit\"] == controller_commit, \"controller_publication_differs\")",
+            "    controls()"
+          ],
+          "line": 186,
+          "text": "    if controller_commit is not None:"
+        },
+        {
+          "context": [
+            "                == NATIVE_ADMISSION_FREE_BYTES, \"original_root24GiB_native_admission_required\")",
+            "    if controller_commit is not None:",
+            "        require(plan[\"controllerCommit\"] == controller_commit, \"controller_publication_differs\")",
+            "    controls()",
+            "    return plan, window"
+          ],
+          "line": 187,
+          "text": "        require(plan[\"controllerCommit\"] == controller_commit, \"controller_publication_differs\")"
+        }
+      ],
+      "relativePath": "runtime18_inputs.py",
+      "scope": "Mac",
+      "source": {
+        "bytes": 24117,
+        "path": "/workspace/scratch/ae335eba85e3/native-simulator-resource-engineering-prepared1/candidate4/after/runtime18_inputs.py",
+        "sha256": "223be7f04f0213b0a4cb59f4dc3ad5bad602b9eee5dc7f5e8757543b5e2e0211"
+      }
+    },
+    {
+      "matches": [],
+      "relativePath": "runtime18_physical_inputs.py",
+      "scope": "Mac",
+      "source": {
+        "bytes": 16335,
+        "path": "/workspace/scratch/ae335eba85e3/native-simulator-resource-engineering-prepared1/candidate4/execution-preparation-after-cache9/selected-controller-originals/runtime18_physical_inputs.py",
+        "sha256": "8016fddd33a1bfc939fed3337ae513b315c53af011ddb9df984f523f7907c1f5"
+      }
+    },
+    {
+      "matches": [],
+      "relativePath": "runtime_go.py",
+      "scope": "Mac",
+      "source": {
+        "bytes": 9257,
+        "path": "/workspace/scratch/ae335eba85e3/native-simulator-resource-engineering-prepared1/candidate4/execution-preparation-after-cache9/selected-controller-originals/runtime_go.py",
+        "sha256": "80342e9a2465d8b4b31dc233079a6e2b82dc193f8e39f546eeafb309d199bd4f"
+      }
+    },
+    {
+      "matches": [],
+      "relativePath": "runtime_identity.py",
+      "scope": "Mac",
+      "source": {
+        "bytes": 10849,
+        "path": "/workspace/scratch/ae335eba85e3/native-simulator-resource-engineering-prepared1/candidate4/execution-preparation-after-cache9/selected-controller-originals/runtime_identity.py",
+        "sha256": "780bf72cf3c3671351261e25f8f7325f1853aea60e4d1e714e86bf925579aa48"
+      }
+    },
+    {
+      "matches": [
+        {
+          "context": [
+            "                \"fresh_materialization_only\")",
+            "    else:",
+            "        require(isinstance(phase[\"controllerCommit\"], str)",
+            "                and re.fullmatch(\"[0-9a-f]{40}\", phase[\"controllerCommit\"])",
+            "                and type(phase[\"goJobs\"]) is int and phase[\"goJobs\"] > 0"
+          ],
+          "line": 155,
+          "text": "        require(isinstance(phase[\"controllerCommit\"], str)"
+        },
+        {
+          "context": [
+            "    else:",
+            "        require(isinstance(phase[\"controllerCommit\"], str)",
+            "                and re.fullmatch(\"[0-9a-f]{40}\", phase[\"controllerCommit\"])",
+            "                and type(phase[\"goJobs\"]) is int and phase[\"goJobs\"] > 0",
+            "                and isinstance(phase[\"materializationReceipt\"], dict),"
+          ],
+          "line": 156,
+          "text": "                and re.fullmatch(\"[0-9a-f]{40}\", phase[\"controllerCommit\"])"
+        },
+        {
+          "context": [
+            "        sys.argv = [target.__file__, \"--admission\", native_ref[\"path\"], \"--admission-sha\", native_ref[\"sha256\"]]",
+            "        if not role.startswith(\"materialize-\"):",
+            "            sys.argv += [\"--root\", str(native_root), \"--controller-sha\", phase[\"controllerCommit\"],",
+            "                         \"--slice\", role, \"--go-jobs\", str(phase[\"goJobs\"])]",
+            "        record[\"targetInvoked\"] = True"
+          ],
+          "line": 267,
+          "text": "            sys.argv += [\"--root\", str(native_root), \"--controller-sha\", phase[\"controllerCommit\"],"
+        }
+      ],
+      "relativePath": "native_phase.py",
+      "scope": "Mac",
+      "source": {
+        "bytes": 18384,
+        "path": "/workspace/scratch/ae335eba85e3/native-simulator-resource-engineering-prepared1/candidate4/after/native_phase.py",
+        "sha256": "905d1cebf0b282f612211f8ac2bc20176cec11dae98bd807769e404bac5b28cf"
+      }
+    },
+    {
+      "matches": [],
+      "relativePath": "ssh_native_phase.py",
+      "scope": "Oracle",
+      "source": {
+        "bytes": 29224,
+        "path": "/workspace/scratch/ae335eba85e3/native-oracle-transport-resource-prepared1/after/ssh_native_phase.py",
+        "sha256": "d56a485966d65010d0a2d2d2f3a0735fdb6b5cb9c4e4f7b68b740f1b74a070f3"
+      }
+    }
+  ],
+  "status": "CURRENT_CONTROLLER_PUBLICATION_REQUIRED_ANCESTOR_PROPOSAL_SUPERSEDED",
+  "supersedingAddendum": {
+    "bytes": 1304,
+    "path": "/workspace/scratch/ae335eba85e3/native-simulator-resource-engineering-prepared1/candidate4/execution-preparation-after-cache9/controller-provenance-proposal-superseded.json",
+    "sha256": "834c719fe42d9dfdcaa3a49d4c6a4d29ba9c914e98f906aec79bc6d0653fb985"
+  },
+  "totalSelectedBytes": 277822
+}
