@@ -20,7 +20,9 @@ results = []
 
 def exercise(kind):
     with tempfile.TemporaryDirectory(prefix='otzaria-private-transport-') as temporary:
-        native = Path(temporary) / 'native'
+        # Darwin exposes temporary directories through /var -> /private/var.
+        # Positive fixtures must supply the same canonical paths as production.
+        native = Path(temporary).resolve() / 'native'
         sdk = native / 'candidate'
         evidence = sdk / 'build/control'
         evidence.mkdir(parents=True)
@@ -36,6 +38,10 @@ def exercise(kind):
             values.append((protected, b'forbidden replacement\n'))
         if kind == 'git_configuration':
             values.append((native / '.git/config', b'forbidden Git configuration\n'))
+        if kind == 'noncanonical_parent':
+            alias = native.parent / 'native-alias'
+            alias.symlink_to(native, target_is_directory=True)
+            values.append((alias / 'build/aliased.bin', b'forbidden aliased target\n'))
         index_rows = [{'original_path': str(path), 'member': 'files/' + str(path).lstrip('/'),
                        'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()} for path, data in values]
         index = {'schema': 'otzaria.actual-hosted-file-transport/1', 'producer_source_sha': 'a' * 40,
@@ -94,7 +100,7 @@ def exercise(kind):
             results.append({'case': kind, 'status': 'PASS_EXACT_BYTES_AND_MODE'})
 
 
-for case in ('exact', 'existing_mismatch', 'current_sdk', 'git_configuration', 'traversal', 'symlink', 'duplicate', 'index_digest'):
+for case in ('exact', 'existing_mismatch', 'current_sdk', 'git_configuration', 'noncanonical_parent', 'traversal', 'symlink', 'duplicate', 'index_digest'):
     exercise(case)
 result = {'schema': 'otzaria.private-sdk-transport-controls/1', 'status': 'PASS', 'cases': results,
           'remote_downloads': 0, 'native_tests': 0, 'sdk_acceptance': False,
