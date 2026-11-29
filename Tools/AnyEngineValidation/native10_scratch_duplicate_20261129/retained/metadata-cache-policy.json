@@ -1,0 +1,158 @@
+{
+  "schema": "pinkha-root-metadata-cache-lossless-custody-retirement-policy-v1",
+  "status": "SOURCE_ONLY_INITIAL_CENSUS_REFUSED_NO_ARCHIVE_OR_RETIREMENT",
+  "owner": "Root",
+  "author": "C /root/migration",
+  "purpose": "Evaluate lossless archival and retirement of only two completed Root-owned Go metadata caches. No original cache byte may be deleted until complete byte-and-metadata custody is retained in an ordinary, verified Git commit.",
+  "fixedScope": [
+    {
+      "role": "current787",
+      "cache": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/cache",
+      "jobParentOwner": [
+        2049,
+        2894342,
+        16832,
+        0,
+        0
+      ],
+      "closedJob": "job_af24dc6d185b",
+      "retainedEvidenceCommit": "764439035145d493552b6f81328647d63654600b",
+      "actualCacheOwner": null
+    },
+    {
+      "role": "retained767",
+      "cache": "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/cache",
+      "jobParentOwner": null,
+      "closedJob": "job_8e8ff42532bb",
+      "retainedEvidenceCommit": "98dbdf986e0ca32bbabb48ca6224457490b0e677",
+      "actualCacheOwner": null
+    }
+  ],
+  "protected": [
+    "Every original source, current 787-file candidate, log, receipt, control, module-view receipt, generated command observation and non-cache sibling in both metadata job directories.",
+    "All account and application data, original accepted 347 MB native-cache custody, Native10 failed upper and compiler products, Native11 copy plan and all other cache roots.",
+    "Every other agent's work, cache, namespace, parent directory and service. There is no filesystem-wide discovery or wildcard deletion."
+  ],
+  "initialCensus": {
+    "source": {
+      "gitBlob": "b602909f31152a8ae6c92502cb2b29d7ac9cefc2",
+      "bytes": 15367,
+      "sha256": "649e44156c334468cc846a61eeeb744f4c8ac95dd59ae8d378ee9c23002ca79e"
+    },
+    "sourceState": "Whole Git body read back. C did not parse, import or execute it. Root independently reviewed and executed exactly one observed call.",
+    "closedInputPaths": true,
+    "physicalScope": "Open only physical /, /var, /var/lib, the two named job parents and their cache directories through NOFOLLOW/NOATIME directory descriptors. The shared /var/lib owner is [2049,83657,16877,0,0]. The current787 parent owner is pinned; the older parent/cache identities would be observations, not guessed accepted values.",
+    "regularFiles": "Never opened, read, hashed or modified. Only non-following metadata is collected.",
+    "metadataFormat": "Each row has dev, ino, mode, uid, gid, nlink, size and blocks as exact integers, followed by atime_ns, mtime_ns and ctime_ns as exact decimal strings. Raw path components and immediate names are base64, sorted by original bytes. This avoids UTF-8 repair and nanosecond rounding.",
+    "bounds": {
+      "innerSeconds": 20,
+      "requiredOuterSeconds": 30,
+      "combinedEntriesIncludingTwoRoots": 20000,
+      "maximumDepth": 6,
+      "maximumRawRelativePathBytes": 4096,
+      "maximumCanonicalMetadataPerCache": 16777216,
+      "stdoutBytes": 32768,
+      "addressSpaceBytes": 268435456,
+      "sampledSelfRSSBytes": 134217728,
+      "fds": 32,
+      "rootLiveFloorBytes": 1073741824,
+      "developmentLiveFloorBytes": 536870912,
+      "filesWritten": 0,
+      "regularPayloadFilesOpened": 0,
+      "childrenCreated": 0
+    },
+    "acceptance": "Two complete passes must agree on every source name and all eleven metadata fields. All entries must be ordinary Root-owned directories or single-link regular files on the same ROOT filesystem, with no symlink, special file, inode alias, exposed write permission or unexpected source mutation. Incremental bounds are enforced before name-list growth. Original successful job plus complete final stdout would establish only this directory census.",
+    "notAccepted": "No payload identity, source xattr equality, archive completeness, current cache origin, retirement authorization, actual reclaimed space, native test result or cache release follows from a directory census.",
+    "actualFailure": {
+      "source": {
+        "gitBlob": "b602909f31152a8ae6c92502cb2b29d7ac9cefc2",
+        "bytes": 15367,
+        "sha256": "649e44156c334468cc846a61eeeb744f4c8ac95dd59ae8d378ee9c23002ca79e"
+      },
+      "tool": {
+        "gitBlob": "1c2f7823b96c9a650f8a291d3682f04e6e3eabb1",
+        "bytes": 1564,
+        "sha256": "9ffcb59f93cd6d5b79318b722b553054d684996b54648fbee23f7cceab0970e9"
+      },
+      "stdout": {
+        "gitBlob": "5ad3e162a30edf1d8a513660b779662de6747f46",
+        "bytes": 909,
+        "sha256": "08a461155330067a33627d9e4d4b652e74dc8bdab7b89afe5002dc1df164478d"
+      },
+      "status": "FAIL_DIRECTORY_CENSUS_PRESERVED",
+      "rootFreeBytes": 1036636160,
+      "developmentFreeBytes": 1019777024,
+      "cacheOpeningReached": false,
+      "cacheIdentitiesOrSizesObserved": false,
+      "payloadBytesRead": 0,
+      "filesWritten": 0,
+      "childrenCreated": 0,
+      "initialResourceCheckPrecedesAllDirectoryOpening": true
+    },
+    "failureInterpretation": "Root's one original call returned exit 1 in 0.08 seconds. The first resource check observed ROOT 1,036,636,160 bytes, below the unchanged 1,073,741,824-byte floor by 37,105,664 bytes; DEV was 1,019,777,024 bytes. observe() invokes that check before opening '/'. Neither cache was opened and neither cache owner, count or size was observed. No unchanged retry or floor change is authorized by this policy."
+  },
+  "decisionGate": {
+    "currentlySatisfied": false,
+    "required": "A separately authorized successful future directory census, with the original job/source/stdout pins retained, must supply exact cache and parent identities, complete name/metadata digests, counts and actual allocated/logical totals before an archive controller can be frozen.",
+    "usefulness": "The roughly 15 MiB goal is not an observation or reclaim credit. Root must compare actual allocated bytes with the archive cost and the fresh storage margin. Do not infer cache size from prior global disk changes or attribute unrelated growth.",
+    "unchangedRefusal": "The existing census, failure and source remain literal. No automatic retry, alternative root, changed floor, hidden exclusion or speculative cleanup follows.",
+    "sourceUnknowns": [
+      "The actual five-field owners and full metadata of both cache roots.",
+      "The older metadata job parent's exact observed identity.",
+      "All current entry names, counts, sizes and payload hashes.",
+      "All source xattr names and values.",
+      "Whether the proposed archive bounds below are sufficient."
+    ]
+  },
+  "archiveCandidate": {
+    "implementationState": "Policy only. No archive encoder, exporter, installer or retirement program has executed; an exact source implementation and its actual input tuple remain separate review work after the decision gate.",
+    "stagingRootProposal": "/mnt/development/projects/evidence/pinkha-root-metadata-cache-custody-20261129-attempt1",
+    "stagingRules": "Root must first observe that this exact new path is absent and pin its physical parent identity. Create only a fresh private 0700 owned namespace and exclusive 0600 files; preserve all existing ancestor owners/modes, including legitimate group-owned evidence parents. No original source cache is modified, chmodded, renamed, hard-linked or mounted writable.",
+    "proposedFiniteBounds": {
+      "entries": 20000,
+      "maximumSingleRegularPayloadBytes": 16777216,
+      "maximumCombinedRegularPayloadBytes": 50331648,
+      "maximumCombinedCanonicalMetadataBytes": 8388608,
+      "maximumCombinedSealedArchiveBytes": 67108864,
+      "maximumAllOwnedStagingAndEvidenceAllocationBytes": 75497472,
+      "maximumXattrNamesPerEntry": 32,
+      "maximumCombinedXattrValueBytesPerEntry": 262144,
+      "maximumFrameHeaderBytes": 1048576,
+      "maximumRawGitChunkBytes": 262144
+    },
+    "boundsStatus": "These are finite proposed ceilings for a later reviewed archival source, not a claim that the unknown caches fit. If the successful census or exact xattrs exceed them, preserve both caches and return to an explicit proposal; do not silently drop entries or raise limits.",
+    "resourceRules": "Keep the independent live ROOT 1 GiB and DEV 512 MiB floors. Before the first effect, reserve all not-yet-written archive, metadata, receipt, temporary and directory allocation on DEV within the proposed 72 MiB total cap. Recheck during streaming and after final readback. No ROOT payload staging and no capacity credit for a future deletion.",
+    "closedSourceAdmission": "Use the successful census's exact parent/cache owners and canonical name/full-metadata digests as mandatory inputs. Before payload work, capture and pin every source xattr name and raw value and join every current name/full metadata row. Reject specials, aliases or any mismatch. A new xattr pattern is retained as data and must be explicitly covered; no attribute is stripped or ignored.",
+    "payloadPass": "Read each selected regular file through an exact NOFOLLOW/NOATIME descriptor, require its full before identity, expected length, bounded EOF and full after identity, and compute its SHA256 while streaming its actual bytes into the archive. Include empty files, README, trim markers and every other ordinary member; do not filter for supposedly regenerable content.",
+    "sourceFinalization": "After streaming, perform complete names, full metadata, nlink and xattr checks again. Every cache payload, directory row and source xattr must appear in the manifest. A mutation, missing entry or output/resource failure leaves the attempt unqualified and all original cache entries intact."
+  },
+  "archiveFormat": {
+    "version": "pinkha-root-metadata-cache-custody-v1",
+    "intent": "A deterministic framed archive is proposed so arbitrary cache bytes and raw names can be retained without treating binary as UTF-8 or executing an extractor. No archive format is accepted until its exact encoder/validator source is reviewed.",
+    "frame": "Fixed magic/version; frames identify cache role, raw relative path components as base64, entry kind, full eleven-field metadata, raw xattr names/values and payload length. An ordinary file frame carries exactly that many original bytes and its payload SHA256; a directory frame carries zero payload and its exact immediate names. A final closed manifest enumerates every frame and all file digests. Whole archive bytes, length and SHA256 are retained separately.",
+    "decoder": "Reject unknown versions/fields, duplicate roles or names, noncanonical metadata, out-of-order/overlapping frames, impossible lengths, trailing bytes or any missing file/directory. Decode only to a new in-memory/owned verification target; never extract a path into either original cache.",
+    "metadataMeaning": "The archive preserves original metadata observations, including all nanoseconds and xattrs. Restoring content onto new inodes cannot recreate historical inode numbers or ctime; no such filesystem-identity restoration is promised.",
+    "noCompressionAssumption": "No compression ratio or cold-cache reconstruction is assumed. An optional compressed successor would require its own exact format and complete decoded-byte verification before any retirement."
+  },
+  "durableGitCustody": {
+    "requiredBeforeAnyDeletion": true,
+    "proposedBranch": "codex/chatgpt-wave15-w1-metadata-cache-custody-20261129",
+    "proposedPrefix": "Tools/AnyEngineValidation/root_metadata_cache_custody_20261129",
+    "transport": "Export bounded exact archive chunks through a reviewed finite transport. Store binary chunks in canonical ASCII/base64 Git blob envelopes to avoid any text-decoder repair of NUL or arbitrary binary. Each envelope binds index, contiguous offset, raw length, raw SHA256 and base64 payload. The Git object has its own whole byte count, SHA256 and Git blob identity.",
+    "manifest": "The package manifest must bind the full archive byte count/SHA256, complete original filename/metadata/xattr inventory, every source payload hash, all chunk pins in order, the original successful census and archive jobs, exact source/transport versions, resource/final-readback results and the preserved initial census refusal.",
+    "readback": "Independently fetch every entire Git blob, verify its exact ASCII envelope bytes and Git/SHA identities, decode every chunk without loss and join all offsets, lengths and raw hashes to the already validated complete archive. The complete archive decoder must reproduce the admitted source payload/name/metadata inventory. A mere create_blob response or detached blob ID is insufficient.",
+    "normalPublication": "Publish an ordinary isolated source/evidence commit and branch ref, preserving all undeclared parent tree entries. Fetch and verify complete changed trees, every declared blob/mode, exact parent inverse, commit ancestry and final ref. Keep the complete custody proof before any destructive instruction.",
+    "independentRootDecision": "Root must positively join the original successful archival job, complete qualified archive and durable whole-read-back Git publication. A provisional PASS-shaped file, source review or provider chunk success alone cannot release a cache."
+  },
+  "retirementCandidate": {
+    "implementationState": "Not implemented or authorized here. No unlink/rmdir command is supplied while cache identities and custody are unknown.",
+    "requiredFutureInputs": "An explicit Root instruction scoped to the two exact current cache manifests, independently pinned durable Git custody receipt/commit/ref, original successful archival job, exact archive source and a fresh observed ownership/resource boundary.",
+    "beforeFirstDeletion": "Reopen only the two exact cache roots through physical directory descriptors. Require all current names, full metadata, nlinks and xattrs to equal the archived source manifest. Rehash the exact cache payloads with NOATIME and verify their equality to the durably retained payload hashes before the first removal. This is archival verification of these two caches only, not a replay of accepted native caches or tests.",
+    "exactOperations": "After complete preflight, each file removal must name one explicitly enumerated relative member through its held parent descriptor and recheck its exact current identity. Remove directories only bottom-up after their exact planned children have been removed; never use recursive wildcard/rm commands, discovery-driven expansion, owner guessing or an alternate path.",
+    "partialFailure": "Record precisely which archived entries were removed and which remain. Stop on the first unexpected change; never broaden cleanup. Every already removed byte is still recoverable from the verified Git archive, and every unqualified or changed member remains untouched.",
+    "parentsAndEvidence": "Retain job roots, source candidates, logs, receipts, controls and all non-cache siblings. Preserve the source-parent metadata before the deliberate cache-child removal and report its expected resulting directory mutation, rather than claiming unchanged ctime after an authorized deletion.",
+    "finalQualification": "Retain the original retirement job and exact before/after inventory, normal closure and fresh ROOT/DEV free-space observation. Only measured post-retirement free space supplies capacity. No current native/Swift/component admission is implied.",
+    "concurrencyBoundary": "Root must own the completed metadata-cache namespace for the finite action. Source/descriptor checks do not claim protection against an uncooperative same-privilege writer; no old-PID probe or unrelated service interruption is proposed."
+  },
+  "currentConclusion": "There is no observed evidence that either cache can currently free the target space, because the first unchanged census gate refused before cache access. The complete source and original refusal are preserved. All archival, durable custody, deletion and reclaimed-capacity claims remain absent; C returns to the independent engine-code review."
+}
