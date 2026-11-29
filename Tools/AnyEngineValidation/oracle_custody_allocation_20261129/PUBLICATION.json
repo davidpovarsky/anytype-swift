@@ -1,0 +1,493 @@
+{
+  "schema": "pinkha-oracle-custody-allocation-normal-publication-v1",
+  "status": "SOURCE_AND_ORIGINAL_OBSERVATION_CUSTODY_ONLY_NO_RECLAIMABLE_BYTES_QUALIFIED",
+  "repository": "davidpovarsky/anytype-swift",
+  "branch": "codex/chatgpt-wave15-w1-oracle-custody-allocation-20261129",
+  "prefix": "Tools/AnyEngineValidation/oracle_custody_allocation_20261129",
+  "parent": {
+    "commit": "63dd22a2d9ec569208b4fee4e1e8b3c9b729724d",
+    "tree": "1adea9562d1e8f57369df238d00a786678c24289",
+    "preservedWindowsAssessment": "be42a97c4bd9ba6efc6d30e30178dbb3c9117a9c",
+    "preservedWindowsEvidenceFiles": 12
+  },
+  "source": {
+    "commit": "b9cfcdf085f81ed9805c02a78133bd877ac6ddbb",
+    "tree": "da612db883af73ec294f3c3db90eb468c6fade2b",
+    "soleParentVerified": true,
+    "wholePrefixLeavesVerified": true,
+    "newFiles": 59,
+    "totalBytes": 803033
+  },
+  "entireSourceTreeInverse": {
+    "removeExactly": "Tools/AnyEngineValidation/oracle_custody_allocation_20261129",
+    "reconstructedTree": "1adea9562d1e8f57369df238d00a786678c24289",
+    "equalsParentTree": true,
+    "preservesAllOtherEntriesAndModes": true
+  },
+  "files": [
+    {
+      "path": "allocation/exact-command.txt",
+      "gitBlob": "9026e8561948504511573a74c89edd2ecf0663d7",
+      "bytes": 13383,
+      "sha256": "8b7639315db4042af0d6d0ff8971b16934fff932d5c4ae23105340e328cbc404",
+      "wholeReadback": true
+    },
+    {
+      "path": "allocation/local-decoder-result.json",
+      "gitBlob": "616c5624cbc4e1eb106937d0e65e45f07b5c6bbf",
+      "bytes": 41806,
+      "sha256": "bb331ffee0c9051c1b1e1c301842e1362c20902e1cd625b5e13d4c7b3ce78b78",
+      "wholeReadback": true
+    },
+    {
+      "path": "allocation/local-transport-decoder.py",
+      "gitBlob": "79284b253258356194ef5a6792ac1cf351e16635",
+      "bytes": 9666,
+      "sha256": "eff5a9890dab0f2ebbf1dc859aa1c67965e0d64bbb71d5fea178a432d73fcf1c",
+      "wholeReadback": true
+    },
+    {
+      "path": "allocation/memory-reserve-inverse.json",
+      "gitBlob": "93a5920f4b354cbb463f2c92cb328e6eb5a93bf5",
+      "bytes": 1021,
+      "sha256": "9488d132c785e9c0180f8b8a68111ff1f4cf10f06c25152eb18b736cf01b5db2",
+      "wholeReadback": true
+    },
+    {
+      "path": "allocation/observer.py",
+      "gitBlob": "3b5d31b09838bfd876573d6354c3d3d065992418",
+      "bytes": 13356,
+      "sha256": "9917695e833f38bd094bf20c9f85e45499be240de87ae76d1cf05e66036934df",
+      "wholeReadback": true
+    },
+    {
+      "path": "allocation/original-decoded-stdout.json",
+      "gitBlob": "5feb0a28e1e59f33c91a67a70f8ba01e8c317b90",
+      "bytes": 38178,
+      "sha256": "4099c4d2d8c2704b74914ec514775419c4dae9e84c3ad22b2495709913464241",
+      "wholeReadback": true
+    },
+    {
+      "path": "allocation/original-stdout-frame.json",
+      "gitBlob": "a6f73bd38e003ee8d96b2acdbc3a2b2a58285e68",
+      "bytes": 6823,
+      "sha256": "437392549604ade825d9e0810ef1ebfa47179bcd3a0c2cec472ab9c6a1e71894",
+      "wholeReadback": true
+    },
+    {
+      "path": "allocation/original-tool.json",
+      "gitBlob": "800ce9f5bac9a707d1b1df94cb1c53df09261361",
+      "bytes": 14228,
+      "sha256": "91e63abf0ef33fb83c78bf06b4492eb5902417aaf9b50c49823ac01aed9cb490",
+      "wholeReadback": true
+    },
+    {
+      "path": "allocation/preserved-draft.py",
+      "gitBlob": "b12720859e68fdc7364ef29bec42d513339a5877",
+      "bytes": 13296,
+      "sha256": "45c22f096d456cce80406f3661008e80813926cad41ba9a55b24c27908edd69b",
+      "wholeReadback": true
+    },
+    {
+      "path": "allocation/QUALIFICATION.json",
+      "gitBlob": "3fda868f59fd8a4ee34a03021c9b5c435f6c245d",
+      "bytes": 12601,
+      "sha256": "470d2451ebf6dde68ac2f9cad15aec8909a9689534dde506e42cb95c59dc098a",
+      "wholeReadback": true
+    },
+    {
+      "path": "ASSESSMENT.json",
+      "gitBlob": "c82fab543689f29f8546a39c98dfcf375265b097",
+      "bytes": 39633,
+      "sha256": "8b74f23d628fbcd7b3e3178cf4b886f8330e3c9358f90ad56c9073905d3faa93",
+      "wholeReadback": true
+    },
+    {
+      "path": "catalogs/01-pinkha-root-archive-custody-20261126-tool.json",
+      "gitBlob": "54e7b61b7da2b5486a5cc76022d16d7e88cc2d5d",
+      "bytes": 1505,
+      "sha256": "eafd0885a66dc4b5dcc1300a141a5197910ceb5da1d2d57ff68610973de45e41",
+      "wholeReadback": true
+    },
+    {
+      "path": "catalogs/01-pinkha-root-archive-custody-20261126.json",
+      "gitBlob": "f9e345ebe63219824e939206c2dfcd330f987ef2",
+      "bytes": 575,
+      "sha256": "062385e41218e8db597f4756b94ea960ee2e55944e32a6a52af34449652d943b",
+      "wholeReadback": true
+    },
+    {
+      "path": "catalogs/02-pinkha-root-device8ac-custody-20261126-tool.json",
+      "gitBlob": "0f5095a0c4b35a6185eef4ea218f0060c8d29e16",
+      "bytes": 1081,
+      "sha256": "0acd84c2fbd61c3d2360fd840dd9b0f538f28525133e4c8fdc4ce38343aec5a8",
+      "wholeReadback": true
+    },
+    {
+      "path": "catalogs/02-pinkha-root-device8ac-custody-20261126.json",
+      "gitBlob": "04c8a63608458a021c94b3ecc2191972af62bc11",
+      "bytes": 468,
+      "sha256": "7e3face07c7f9c0920ba9a7067f97812aff9ac054a9017c2c7100d992052c6e2",
+      "wholeReadback": true
+    },
+    {
+      "path": "catalogs/03-pinkha-w1-offhost-custody-20261127-tool.json",
+      "gitBlob": "33be41f1c1736e06684941e4b705d337ca66c88a",
+      "bytes": 1659,
+      "sha256": "49b52851e608e4032a1da70e393cee60fd70ce512f7eb713cbbf28255f45e61d",
+      "wholeReadback": true
+    },
+    {
+      "path": "catalogs/03-pinkha-w1-offhost-custody-20261127.json",
+      "gitBlob": "1e53e5520825e2aee2342bb2536fad74bc388dd7",
+      "bytes": 736,
+      "sha256": "9db70b6b335496962e69a0de9e605d8372c9fcbb72824f5b13d0b90dbc3f401c",
+      "wholeReadback": true
+    },
+    {
+      "path": "catalogs/04-pinkha-w1-root-swift-offhost-custody-20261127-tool.json",
+      "gitBlob": "f77904e2f00a9cfa79b7aa069a8eb017faec48fc",
+      "bytes": 1039,
+      "sha256": "7372378798193da4dbaad68de0dbe97a03947bcadf3ab19291fcbbf06f28cfd4",
+      "wholeReadback": true
+    },
+    {
+      "path": "catalogs/04-pinkha-w1-root-swift-offhost-custody-20261127.json",
+      "gitBlob": "5a074e25a7bf99c5dbe17948d929ed22d6d8f94e",
+      "bytes": 447,
+      "sha256": "87b5fa546e886810ff64bc631cecc648fcf136c6bbb4cbc3facd059604f59bd4",
+      "wholeReadback": true
+    },
+    {
+      "path": "catalogs/05-pinkha-e-engine-retained-root-relocation-20261127-tool.json",
+      "gitBlob": "25dcf0e8dc9b7d2eaa7452dc1a05ef6eddca0744",
+      "bytes": 517,
+      "sha256": "b26d532d9b38121787335760d3cccd00a4ddff8a80c66f52096a80739917f15c",
+      "wholeReadback": true
+    },
+    {
+      "path": "catalogs/05-pinkha-e-engine-retained-root-relocation-20261127.json",
+      "gitBlob": "06af7c98efd8c8dad294c794c21972fe26a69b55",
+      "bytes": 207,
+      "sha256": "923b221e653b6eef8258aa9732b6e3a53b30cc284c234c790702fc422c9e4ccd",
+      "wholeReadback": true
+    },
+    {
+      "path": "catalogs/06-pinkha-c-native-preservation-20261126-tool.json",
+      "gitBlob": "8351ca8e5317bb6c688629cbad8869c5f78627c3",
+      "bytes": 2217,
+      "sha256": "5e0b1aeb43b1abb13f79beed3fbad62238c9d6a56e53e1c2580a8a0cc8915e74",
+      "wholeReadback": true
+    },
+    {
+      "path": "catalogs/06-pinkha-c-native-preservation-20261126.json",
+      "gitBlob": "c2af00991fd08a6109e87101ed55efc20644ca54",
+      "bytes": 1001,
+      "sha256": "53539305bd98237392768f3ef6a64494c83efabcad06653c04cf3f360752303f",
+      "wholeReadback": true
+    },
+    {
+      "path": "catalogs/07-pinkha-root-t2-linux-custody-20261126-tool.json",
+      "gitBlob": "e9dbba046621171ef81f0bbc0037def7e0a6627d",
+      "bytes": 1197,
+      "sha256": "760175052b4e81557c8ba272e6bfe9de6b4552e37a8224238888e53016c01284",
+      "wholeReadback": true
+    },
+    {
+      "path": "catalogs/07-pinkha-root-t2-linux-custody-20261126.json",
+      "gitBlob": "e2ed3877b05305c5fc8c2d1de7025082ff6f4ad0",
+      "bytes": 519,
+      "sha256": "5c19f8db9bde195521e690494ca4fc7721269398a711cf05d84a9473eb03aac3",
+      "wholeReadback": true
+    },
+    {
+      "path": "catalogs/08-four-frozen-e-attempt3-tool.json",
+      "gitBlob": "7d682b68e471e7289c199713aa32d332cc6076a0",
+      "bytes": 1353,
+      "sha256": "87e756fa5480f1f267704da0481e22df5a80e3fb83399d9b044fee56438454a8",
+      "wholeReadback": true
+    },
+    {
+      "path": "catalogs/08-four-frozen-e-attempt3.json",
+      "gitBlob": "0580a0cb475220d354825b385e8ff05bda3efbe9",
+      "bytes": 597,
+      "sha256": "ce7aced338e9c8eb2527b4760690b786a83de8b89b3fdccdd6efcc42aea4e1cc",
+      "wholeReadback": true
+    },
+    {
+      "path": "catalogs/09-attempt2-tool.json",
+      "gitBlob": "76c7a76c95077021c993273c50778e8e0eab175a",
+      "bytes": 3033,
+      "sha256": "df98f592d93370f08c98738d9ccfbea728bb528250645e1613605c42d0226308",
+      "wholeReadback": true
+    },
+    {
+      "path": "catalogs/09-attempt2.json",
+      "gitBlob": "0f404b600719f5b981b17b2700ef38c87fbf3895",
+      "bytes": 1381,
+      "sha256": "b4b55607306222d9b6b6efdfa54600e9d8ac66574ec3fb3899f4ef9ab0124759",
+      "wholeReadback": true
+    },
+    {
+      "path": "catalogs/10-controls-4ddaa92-tool.json",
+      "gitBlob": "1611a4e7ddb836571165eb06585af8742d6641be",
+      "bytes": 579,
+      "sha256": "d08bfb9aed5ef6e34caa03860151694bc690079eaeee90300afd0230423617dc",
+      "wholeReadback": true
+    },
+    {
+      "path": "catalogs/10-controls-4ddaa92.json",
+      "gitBlob": "223e99246e01d5039a17f5452079a984ef83cc07",
+      "bytes": 238,
+      "sha256": "78756524efee7d963bae2d68b72f58f4718829b9afd02ae725b820f1aff05dfc",
+      "wholeReadback": true
+    },
+    {
+      "path": "catalogs/INITIAL_SEVEN.json",
+      "gitBlob": "e05ebf2b909f47e11de459d847acc65222aacecb",
+      "bytes": 19224,
+      "sha256": "07b4e99a7ecdda6d277098c368a69c64eaed6b024eaea398768ffc9e1fa81cd2",
+      "wholeReadback": true
+    },
+    {
+      "path": "catalogs/oracle-capabilities-original-tool.json",
+      "gitBlob": "e6655fd8616ddbc74cbc9b7c5c8b78660bcf4810",
+      "bytes": 4553,
+      "sha256": "f16472c5e0fa4aa16f6f6f028bb259a46190a7868ac8e4807b409e52b9574148",
+      "wholeReadback": true
+    },
+    {
+      "path": "catalogs/oracle-state-original-tool.json",
+      "gitBlob": "17041a6ded25efa729885069e4f6d26608bdefe0",
+      "bytes": 712,
+      "sha256": "bf05a90b600b03cffa171980b4aba7dcf965789c1b9d127bb7816238338ef1db",
+      "wholeReadback": true
+    },
+    {
+      "path": "catalogs/top-level-original.json",
+      "gitBlob": "b3b9edd1ff568519efe4d51a053d5ef39143bedf",
+      "bytes": 4659,
+      "sha256": "eff92ea217ee6bba4115a5867dd9e4d22ac8514cfdd0ffab625bdbc0980016e1",
+      "wholeReadback": true
+    },
+    {
+      "path": "controls/pinkha-root-archive-custody-20261126/manifest.json",
+      "gitBlob": "c58a823376e1a367229d313b1ab1262f572aadb2",
+      "bytes": 9806,
+      "sha256": "edaa9f5ae4f028e270b486cf5aa1566c4b5fdae9eff65ded5ea3233dda33ee77",
+      "wholeReadback": true
+    },
+    {
+      "path": "controls/pinkha-root-archive-custody-20261126/retirement.json",
+      "gitBlob": "938062a4f5eb7c452910a0813927803bef3eaf5a",
+      "bytes": 2398,
+      "sha256": "ae3d4144cb7bb721d9645250665ab7600a2ee5f041c350d5e5a0aca244368fc0",
+      "wholeReadback": true
+    },
+    {
+      "path": "controls/pinkha-root-archive-custody-20261126/windows-custody-qualified.json",
+      "gitBlob": "5264087c93b7043dc78a3e328c2c2456a523595f",
+      "bytes": 12335,
+      "sha256": "c19bd72ac64330c1a3dc956578dc9f0a3ba3128d1981dd42fb3a747d12ff5735",
+      "wholeReadback": true
+    },
+    {
+      "path": "controls/pinkha-root-device8ac-custody-20261126/manifest.json",
+      "gitBlob": "184e4fdee04534738e66050bae2f81e314a844c5",
+      "bytes": 2804,
+      "sha256": "861ee842d59fa501456e0c035dad5490c6aa7df7c52744cdfff113622a3f43fd",
+      "wholeReadback": true
+    },
+    {
+      "path": "controls/pinkha-root-device8ac-custody-20261126/retirement.json",
+      "gitBlob": "7b21e3e88090f12967e315e94782a4de99bc118d",
+      "bytes": 829,
+      "sha256": "f286bafcb2c27c8962ee2898e66fcdc023edc6fe5cdcb27ec793d35003d04886",
+      "wholeReadback": true
+    },
+    {
+      "path": "controls/pinkha-root-device8ac-custody-20261126/windows-custody.json",
+      "gitBlob": "0302b3ce6ddaeef56fbe8bca6f99b79c422c846e",
+      "bytes": 3333,
+      "sha256": "967358da13c18c5cfaebe585a35c97370a6be41fdf1ec40226a5c70d8260a686",
+      "wholeReadback": true
+    },
+    {
+      "path": "controls/pinkha-w1-offhost-custody-20261127/four-frozen-e-attempt3/READY-TO-RETIRE.json",
+      "gitBlob": "b1a9ff1d4b9d0a0be14836026fa85b336bb1ff9f",
+      "bytes": 915,
+      "sha256": "2753bc5c979dd3241e8502442352e30d20370f663fa2921a840b2f0e4465cd74",
+      "wholeReadback": true
+    },
+    {
+      "path": "controls/pinkha-w1-offhost-custody-20261127/four-frozen-e-attempt3/restoration-map.json",
+      "gitBlob": "e392cf7e43425bfdbca6e10cfabb00488ecbb6b8",
+      "bytes": 7378,
+      "sha256": "072ac0d3e9d06b05c534780aa2fde6c3639e55d40a33ddc5fdb7826cfb20ab06",
+      "wholeReadback": true
+    },
+    {
+      "path": "controls/pinkha-w1-offhost-custody-20261127/four-frozen-e-attempt3/result.json",
+      "gitBlob": "fc24d00b00d69d229236ac49575f9797cff73e25",
+      "bytes": 53468,
+      "sha256": "bfc0895098b9d60d350c5dc446dde5c36852e4e4b636e6a7199bf2cbdd691b20",
+      "wholeReadback": true
+    },
+    {
+      "path": "controls/pinkha-w1-root-swift-offhost-custody-20261127/attempt2/READY-TO-RETIRE.json",
+      "gitBlob": "b37f650f04acbbffc9720c62d6d6c935000f08d5",
+      "bytes": 817,
+      "sha256": "3a3c40ff7a4247c871486f146252ad45c75923cb20a398464b369d71d910ba00",
+      "wholeReadback": true
+    },
+    {
+      "path": "controls/pinkha-w1-root-swift-offhost-custody-20261127/attempt2/result.json",
+      "gitBlob": "40c9846240a1b62e3269214dd746cbf9fd7f3496",
+      "bytes": 30383,
+      "sha256": "8ce0290ab631634c4e5d9d21af9c9e5eed34e476366cd7c25beeff61f48125b0",
+      "wholeReadback": true
+    },
+    {
+      "path": "external-observations/root-docker-summary-original.json",
+      "gitBlob": "9f0f482bd050299cfa5afe1e1dafd2010cbbf876",
+      "bytes": 518,
+      "sha256": "486b73e81f1bbb2c0dbd48e5c432ef29bb576d9ddc76e7a2dc99457e8b42dd8a",
+      "wholeReadback": true
+    },
+    {
+      "path": "external-observations/root-windows-full-capabilities-original.json",
+      "gitBlob": "07714fa1aed6a21386a6c52155f8aa9b2ae5b021",
+      "bytes": 10957,
+      "sha256": "82ac72a195b2ecfb171cec44ae9ee2f1dd8b99f70ad7e14d6632387433a7e915",
+      "wholeReadback": true
+    },
+    {
+      "path": "five-control-read/local-decoder-result.json",
+      "gitBlob": "5e9e1eeca06cb428e685d76c7463c0ccec3d5075",
+      "bytes": 124453,
+      "sha256": "7a05befd58496814cd767c29511144f6c1599eaa76c739215f6ac959d7ee5b5c",
+      "wholeReadback": true
+    },
+    {
+      "path": "five-control-read/local-transport-decoder.py",
+      "gitBlob": "fc77785442aa6d211228ce5e9dbd2a76035d9f28",
+      "bytes": 27442,
+      "sha256": "2cf12cc6c974d9c55769b6e0c5ce7c65d73d159f5514e5fc0f0f6910660b3530",
+      "wholeReadback": true
+    },
+    {
+      "path": "five-control-read/original-decoded-stdout.json",
+      "gitBlob": "97f220d48bfe35717b8ad04103a6c7106facfad1",
+      "bytes": 109219,
+      "sha256": "150d02bfb3883b4f424b81d55b19dc226d7bb1372b3c18a31e02c2eb871003c4",
+      "wholeReadback": true
+    },
+    {
+      "path": "five-control-read/original-stdout-frame.json",
+      "gitBlob": "69a0306245159e95e920b78c3743392ffdeb5f98",
+      "bytes": 20157,
+      "sha256": "23f0d229d1348e5d4efad5973e2abef35074a3474ad6a4fc492bd53c8fb1c914",
+      "wholeReadback": true
+    },
+    {
+      "path": "five-control-read/original-tool.json",
+      "gitBlob": "bc154b758d0708bcee52d98b218c2045fcec2909",
+      "bytes": 20235,
+      "sha256": "8ccc39929ed192114c6ccefa880d13f69e83d590a23f0affcb79c5dff0daedba",
+      "wholeReadback": true
+    },
+    {
+      "path": "five-control-read/reader-inverse.json",
+      "gitBlob": "9ec51f0c22bf8cd6bf961b7d6a81c2fb2471843f",
+      "bytes": 4172,
+      "sha256": "9c433db20beeeb908260455a54efcc021ac02154f7682ec4e562f3a41e1ca4bf",
+      "wholeReadback": true
+    },
+    {
+      "path": "five-control-read/reader.py",
+      "gitBlob": "2c3ae71219611a6fbf9159e0c22ddbb2b92d46d3",
+      "bytes": 7821,
+      "sha256": "48d08c015b34ac0226f593d17fb8bcfcb53099aca83e49e9765e0e8c811ecce6",
+      "wholeReadback": true
+    },
+    {
+      "path": "README.md",
+      "gitBlob": "f8e9de30cb851167e75df1ad40b7b791e4fc70e5",
+      "bytes": 3936,
+      "sha256": "0ab3be0f2d73b3cd7ec978ba66d5decf397325ddd476b667c07cf36b90384f50",
+      "wholeReadback": true
+    },
+    {
+      "path": "six-control-read/original-stdout.json",
+      "gitBlob": "eeb622f75575c2997f710700021e8a2886b9d436",
+      "bytes": 41852,
+      "sha256": "f474edb899a24fa57225f05defca411f4afb138a8ec4fccdea990c84e9c87e80",
+      "wholeReadback": true
+    },
+    {
+      "path": "six-control-read/original-tool.json",
+      "gitBlob": "6f4fbfa52a73cb2c555fd3a4ec5f1c4896135896",
+      "bytes": 47087,
+      "sha256": "51481eea68bf5a50a534990a13e0a3473ad6dea27930dc5cc5fc1bc5e006497f",
+      "wholeReadback": true
+    },
+    {
+      "path": "six-control-read/reader.py",
+      "gitBlob": "a85ea339285080ab80a0451751e9e89856b7dccc",
+      "bytes": 7230,
+      "sha256": "e876b73344f8bd82e3511d024ca6b2822c3d2aa7ce2ac20eb4cabdac0ff63f5d",
+      "wholeReadback": true
+    }
+  ],
+  "keyReports": {
+    "custody": {
+      "gitBlob": "c82fab543689f29f8546a39c98dfcf375265b097",
+      "bytes": 39633,
+      "sha256": "8b74f23d628fbcd7b3e3178cf4b886f8330e3c9358f90ad56c9073905d3faa93"
+    },
+    "allocation": {
+      "gitBlob": "3fda868f59fd8a4ee34a03021c9b5c435f6c245d",
+      "bytes": 12601,
+      "sha256": "470d2451ebf6dde68ac2f9cad15aec8909a9689534dde506e42cb95c59dc098a"
+    },
+    "originalAllocation": {
+      "gitBlob": "5feb0a28e1e59f33c91a67a70f8ba01e8c317b90",
+      "bytes": 38178,
+      "sha256": "4099c4d2d8c2704b74914ec514775419c4dae9e84c3ad22b2495709913464241"
+    }
+  },
+  "observedScope": {
+    "fixedCatalogCalls": 10,
+    "catalogDepth": 1,
+    "controlReaders": 2,
+    "controlFiles": 11,
+    "controlBodyBytes": 124466,
+    "allocationHostPasses": 1,
+    "allocationReturnCode": 1,
+    "allocationStatus": "INCOMPLETE_BOUNDED_OBSERVATION_NOT_ADMISSION",
+    "allocationExamined": 522,
+    "allocationAccounted": 521,
+    "pendingDirectories": 91,
+    "uniqueVisitedAllocationBytes": 47931392
+  },
+  "limits": {
+    "partialAllocationReason": "128 depth-two bucket bound",
+    "noRetry": true,
+    "noGlobalInventoryClaim": true,
+    "oldCustodyIsHistorical": true,
+    "currentReclaimableBytesQualified": 0,
+    "newTransfer": 0,
+    "newRetirement": 0,
+    "newArchivePayloadReads": 0,
+    "newAccountReads": 0,
+    "compilerOrNativeRuns": 0,
+    "unchangedRuntimeAndCacheGates": true
+  },
+  "provenanceNotes": [
+    "Exact provider text and original bodies are distinct from locally serialized full tool envelopes.",
+    "Bounded gzip is only in-memory response transport; no host archive file was written.",
+    "The local decoder operates on received bytes and does not reread Oracle.",
+    "Root Docker and Windows capabilities observations remain separate, without cleanup or custody authority.",
+    "This receipt is added in a separate ordinary evidence child; it does not modify the source commit."
+  ]
+}
