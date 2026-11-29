@@ -1,0 +1,239 @@
+{
+  "schema": "pinkha-c-journal68-owned-input-capture-v3-source-contract-v1",
+  "status": "COMPLETE_SOURCE_ONLY_NOT_PARSED_INSTALLED_EXECUTED_OR_ADMITTED",
+  "owner": "C /root/migration; Root owns any physical installation, original invocation, retrieval and acceptance",
+  "source": {
+    "gitBlob": "682c255a03271e654a0128f52426984fee6d3f11",
+    "bytes": 483867,
+    "sha256": "8028f699d858453f2d1648ca88aec79f15307644ea4eadfa02f5ec87ff37529b"
+  },
+  "completeInverse": {
+    "gitBlob": "f7609b1093bf587b2fe725a79e18bb2340da2d9b",
+    "bytes": 17931,
+    "sha256": "ee32cea932bcf187f14298ff0fad1b116151f4b76c7dc741a5ae415cab5fd5d1"
+  },
+  "predecessor": {
+    "gitBlob": "5647a31a3b31d7e13088a9d0ba9989acbfad4b4a",
+    "bytes": 474155,
+    "sha256": "b81cd40ceb494be3554c48317a66f23022f0650938fc17c20197ceea13673488"
+  },
+  "predecessorContract": {
+    "gitBlob": "e6df5797d362d4448b47de6a576d97ccaa7c874f",
+    "bytes": 7858,
+    "sha256": "5bb4f518cfe55c9af47fe445a009ab24f86b71c1a33f8cb98046dec647ee5cf2"
+  },
+  "packet": {
+    "gitBlob": "740c608a7cf91b8ace292819ba32af85424743a7",
+    "bytes": 451904,
+    "sha256": "8e477668b17dd3f2e517265893956966d43bf24b2cf7d794b7902403e3a4796c"
+  },
+  "preservedFailures": [
+    {
+      "version": 1,
+      "source": {
+        "gitBlob": "881bf833544b21791ca53531e720e8f1e5545aea",
+        "bytes": 468975,
+        "sha256": "702cf2c562daaacf4e13f380791d24ff9e863fe1b3050ce42433305404390ef5"
+      },
+      "tool": {
+        "gitBlob": "e523cf7d819c16bb17e5f8d5c54311bd8aec31c9",
+        "bytes": 1831,
+        "sha256": "6b56c0f635f48b669ba11423895f969eb7914c3621e0904450b4da35ba8b1b15"
+      },
+      "decoded": {
+        "gitBlob": "defab508cdfe22a3633e4c23ed11d0e228defa8f",
+        "bytes": 1517,
+        "sha256": "5f5ba0eacc35cef4c8697cf1ce586af1da7c06cc00b8d975fa443260f21fc497"
+      },
+      "actual": "Exit1 at retained bin/go full10 mismatch after one reused VERSION row, zero payload/new rows. No cause is attributed."
+    },
+    {
+      "version": 2,
+      "source": {
+        "gitBlob": "5647a31a3b31d7e13088a9d0ba9989acbfad4b4a",
+        "bytes": 474155,
+        "sha256": "b81cd40ceb494be3554c48317a66f23022f0650938fc17c20197ceea13673488"
+      },
+      "tool": {
+        "gitBlob": "c950aad17549a0bbedb4c5fb2c4d07753899a3af",
+        "bytes": 1184,
+        "sha256": "90abe3e93106613d29472a89ca30c3f0eb43878702f5b3b734b5b644f9cbab0e"
+      },
+      "wire": {
+        "gitBlob": "2efba7c458c3e1bb33fb403e7da2e334a3c603df",
+        "bytes": 726,
+        "sha256": "f8bcbb3b9395356c787db9527605b1fa89499fd3c430680e1b148a4b754f6d8f"
+      },
+      "decoded": {
+        "gitBlob": "61dac7ab35de09e5545bead8ede432d06b29151c",
+        "bytes": 543,
+        "sha256": "c5dec27c70ff571e92b0714844e10e3968d6f4ebbb102b988f09b60e3b9da001"
+      },
+      "actual": "2.58s/exit1, 2087 scanned/completed, 75993865 source payload bytes read. Complete frame exceeded the unchanged100KiB wire cap. Compact FAIL explicitly completeRowsRetained=false. All descriptors closed, zero children/compiler/tests. No complete input record or source acceptance survived; no credit is inferred."
+    }
+  ],
+  "scope": {
+    "purpose": "Retain the complete bounded fixed-source observation without depending on a larger provider stdout ceiling.",
+    "authorizedNewEffects": "One exclusive mode0700 directory and one exclusive mode0600 inputs.json.gz file at the fixed path below. Only the newly created directory/file receive fchown/fchmod. No unlink, overwrite, archive, existing input mutation, mounts, process creation, compiler, parser, tests, GNU execution or cache payload read.",
+    "inputCount": 2087,
+    "newWholeByteRows": 778,
+    "retainedWitnessRows": 1309,
+    "componentInputs": "2006 direct external inputs (719 new and1287 retained),69 exact module go.mod obligations (57 new and12 retained),10 retained driver/VERSION/actual-eight-tool inputs,2 exact pkg/include headers.",
+    "excluded": "SDK787 source bodies, any guessed standalone test2json or pack binary, GNU/ELF-loader/C-header closure, arbitrary module or filesystem discovery, account/user data and any cache payload.",
+    "runtimeAdmission": false
+  },
+  "fixedPlacement": {
+    "root": "/var/lib/pinkha-c-journal68-input-delta-20261129-capture1",
+    "file": "/var/lib/pinkha-c-journal68-input-delta-20261129-capture1/inputs.json.gz",
+    "parent": "/var/lib",
+    "parentOwner5": [
+      "2049",
+      "83657",
+      "16877",
+      "0",
+      "0"
+    ],
+    "expectedDevice": "2049",
+    "directoryMode": "0700",
+    "fileMode": "0600",
+    "uid": "0",
+    "gid": "0",
+    "parentWalk": "Only /, /var and /var/lib are opened as directories with O_NOFOLLOW|O_NOATIME|O_CLOEXEC. Before/open identities match. Ancestor first-five fields are retained independently from source namespaces. /var/lib first-five fields equal the exact supplied observation.",
+    "absence": "The exact output root must be absent before any source payload and again immediately before exclusive mkdir. An existing root refuses; there is no retry path, overwrite or automatic cleanup.",
+    "freshOwner": "Fresh directory inode is observed only after exclusive creation; no future inode is invented. The root's first5, nlink2 and sole exact filename are checked. Both root/file must remain device2049 with private modes and root ownership; file must be regular/nlink1.",
+    "parentTimes": "Creating the new directory necessarily changes /var/lib metadata. Its before full11 is retained, but no unchanged parent timestamps claim is made. Fixed parent/ancestor ownership remains checked."
+  },
+  "limits": {
+    "sourceWorkSeconds": 45,
+    "outerAlarmSeconds": 50,
+    "proposedOriginalSentinelTimeoutSeconds": 60,
+    "processAddressSpaceBytes": 268435456,
+    "parentSampledRSSBytes": 134217728,
+    "cpuSoftSeconds": 43,
+    "cpuHardSeconds": 45,
+    "rlimitNoFile": 32,
+    "ownedDescriptorMaximum": 24,
+    "sourcePayloadAggregateBytes": 134217728,
+    "oneSourceFileBytes": 67108864,
+    "sourceNamespaceMaximum": 8000,
+    "rawResultBytes": 4194304,
+    "gzipFileBytes": 4194304,
+    "filesystemFileSizeLimitBytes": 4194304,
+    "ownedOutputAllocatedBytes": 8388608,
+    "stdoutPointerBytes": 16384,
+    "rootLiveFloorBytes": 1073741824,
+    "rootInitialReservationBytes": 8388608,
+    "rootInitialFreeRequiredBytes": 1082130432,
+    "retained": "Every original v2 source identity/hash/time/memory/count/assertion gate is unchanged. The FSIZE0→4MiB change authorizes only the fixed new evidence file. There are no child processes.",
+    "outputGuard": "Initial strict ROOT floor plus8MiB is required before payload. The live floor is sampled during input work at≤0.1s guard opportunities, and before/after evidence operations. Before mkdir, reserve actual compressed length rounded to4096 plus64KiB directory allowance; before each write reserve remaining compressed bytes rounded to4096. Final actual charged allocation is sum(max(size,blocks*512)) for the sole directory and file and must be≤8MiB. Blocking operations remain covered by the50s alarm; successful work/final stdout must also satisfy45s.",
+    "resourceQualification": "These are source-observer/evidence limits, not component compiler or fullNative11/C16/Swift/causal6 admission. Physical DEV free is reported only by existing statvfs observations; no component gate is lowered."
+  },
+  "inputSemantics": {
+    "unchangedPacket": true,
+    "fullMetadata11Fields": [
+      "dev",
+      "ino",
+      "mode",
+      "uid",
+      "gid",
+      "nlink",
+      "size",
+      "blocks",
+      "atime_ns",
+      "mtime_ns",
+      "ctime_ns"
+    ],
+    "losslessRepresentation": "Every full metadata integer is a decimal string; prior raw nanosecond values are not reserialized through imprecise JS numbers.",
+    "retainedStableFields": "Old10 indices0..6 (device,inode,mode,uid,gid,nlink,size) must match. Only explicit old10 timestamp indices7..9 may differ; every changed row is actually read and must match the fixed original byte length/SHA256.",
+    "unchangedRows": "Old10-exact rows remain metadata-only, with their current blocks recorded. No unchanged cache/source payload replay is implied.",
+    "firstPass": "All2087 current metadata rows are captured before any source payload. Planned new+changed-retained byte total must be≤128MiB before the first payload read.",
+    "currentEquality": "Current full11 captured in initial scan must match before/open/after/final identities. Changed metadata never supplies a hash waiver. Every source file is regular/nlink1, NOFOLLOW and opened NOATIME for payload reads.",
+    "finalPasses": "The original v2 final complete file/namespace audit remains. A second complete2087-file and source-namespace metadata audit runs after successful evidence persistence and before qualified stdout.",
+    "moduleAndHeaderJoins": "All69 GoModSum obligations remain exact; both fixed pkg/include file bytes must equal the pinned accepted same-name src/runtime bodies. This is not GNU/include or whole compiler closure.",
+    "records": "The raw data keeps schema pinkha-c-journal68-public-input-delta-observation-v2 and the exact v2 newRows/reusedRows/refreshedRows representation and digest aggregates."
+  },
+  "persistence": {
+    "rawSnapshot": "Canonical complete raw JSON has snapshotPhase RAW_INPUT_DATA_BEFORE_OWNED_CAPTURE_WRITE. Its status is provisional source-data success/failure, and targetOutputFiles=[] describes that pre-write phase. Actual created effects and terminal qualification are in the final stdout pointer.",
+    "encoding": "Canonical sorted compact ensure_ascii JSON with no added LF is bounded≤4MiB, then gzip.compress(level9,mtime0)≤4MiB. Both whole SHA256 and byte counts are retained.",
+    "writes": "Create the one new directory0700 and file0600 exclusively. Write bounded64KiB chunks. fsync file; close it; fsync owned directory and /var/lib parent.",
+    "readback": "Reopen the entire gzip O_NOFOLLOW|O_NOATIME, check before/open/after/path full11 equality, exact bytes and whole compressed SHA256. No gzip or raw payload is emitted over stdout.",
+    "finalClosure": "After the post-write source audit, rejoin the exact directory/file metadata, owner and sole filename/allocation through fresh NOFOLLOW/NOATIME descriptors. Close every owned descriptor. Any close error is retained and unqualifies the pointer; an uncertain FD number is not retried.",
+    "failure": "All created partial/complete evidence remains in place on failure; created paths are reported where a bounded failure pointer can be emitted. No deletion/retry. An alarm or resource failure may prevent a complete failure stdout, in which case the original nonzero job and any partial output remain unqualified."
+  },
+  "terminal": {
+    "schema": "pinkha-c-journal68-owned-input-capture-v1",
+    "successStatus": "PASS_PUBLIC_INPUT_DELTA_CAPTURE_NOT_RUNTIME_ACCEPTANCE",
+    "failureStatus": "FAIL_CAPTURE_UNQUALIFIED",
+    "rawSuccessStatus": "PASS_PUBLIC_INPUT_DELTA_NOT_RUNTIME_ACCEPTANCE",
+    "pointerFields": [
+      "schema",
+      "status",
+      "rawResultStatus",
+      "packet",
+      "capture",
+      "created",
+      "outputAncestorOwners",
+      "postCaptureInputAudit",
+      "allOwnedDescriptorsClosed",
+      "descriptorCleanupErrors",
+      "error",
+      "sourcePayloadBytesRead",
+      "runtimeAdmission",
+      "compilerInvocations",
+      "testMethodsExecuted",
+      "children",
+      "secondsBeforeFinalStdout",
+      "resourcesAfter"
+    ],
+    "captureFields": [
+      "path",
+      "bytes",
+      "sha256",
+      "metadata11",
+      "rawBytes",
+      "rawSHA256",
+      "codec",
+      "directoryMetadata11",
+      "rootOwner5",
+      "ownedAllocatedBytes",
+      "readbackBytes",
+      "fsyncFileDirectoryAndParent",
+      "wholeNOATIMEReadbackAndMetadataEqual"
+    ],
+    "successRequirements": "Source data PASS; complete exclusive gzip/readback; postCaptureInputAudit=true; exact final capture and live resource checks; allOwnedDescriptorsClosed=true and descriptorCleanupErrors=[]; error=null; zero children/compiler/tests/runtime admission; exact packet tuple. A fresh45s/RSS/ROOT check occurs immediately before and after stdout flush. The50s alarm remains active through flush.",
+    "originalJob": "A pointer/artifact alone is never acceptance. Root must retain the original successful exit0 nontruncated/noerror Sentinel invocation, exact source pin and whole stdout. Any post-flush failure makes the original job nonzero, invalidating an earlier-looking PASS record."
+  },
+  "retrievalAndReceivedValidation": {
+    "instruction": "Root may read only the pinned gzip file in fixed bounded chunks under its recorded full11 with NOATIME/NOFOLLOW, joining all offsets/bytes and whole compressed SHA256. No observer rerun is needed. Retain each original tool response before decoding.",
+    "completeJoin": "Require the original job success, unique whole stdout pointer, all pointer success predicates, exact capture path/owner/private modes/size/hash, complete compressed bytes, gzip trailer/CRC32/ISIZE, and exact raw byte count/SHA256. Then validate the raw v2 record against the unchanged complete packet. Compare sourcePayloadBytesRead to the raw record payloadBytesRead. Every layer must join; a partial file or chunk set cannot pass.",
+    "rawRecordValidator": {
+      "gitBlob": "f8d485ec7d7bcf6a7859f1e59de4f0ef7f11fdab",
+      "bytes": 8312,
+      "sha256": "f8e0b65a5652c107644cd0b8df899cb1c00f535c58392248c413f14f43390fb5",
+      "api": "qualifyJournalDeltaRecord(decodedRaw,packetRaw,H)",
+      "scope": "Pure received data join only; its original wording FRAME_STILL_REQUIRED is satisfied only by the explicit new qualified pointer/artifact/original-job join, not a historical oversized stdout frame."
+    },
+    "gzipDecoder": {
+      "gitBlob": "0691c5d21685732103e65f2dd904066936e52f99",
+      "bytes": 5141,
+      "sha256": "d15f1bff947b2b86116ba11db49c81bd5a54a905e3aaa82b3c0a0fd8fa09f4c9",
+      "api": "gunzip(base64String,expectedRawBytes) -> Uint8Array",
+      "scope": "Received bytes only, bounded4MiB, complete DEFLATE/gzip trailer/CRC32/ISIZE. No project or host execution."
+    },
+    "historicalFrameValidator": "6ecf9f5ee5f046fa09ba480a3fb4ecc0ea5f9a68 remains for old v2 stdout frames; it does not interpret this new pointer schema."
+  },
+  "sourceVerification": {
+    "completeLiteralRules": 11,
+    "completeLiteralOccurrences": 11,
+    "wholeForwardAndInverse": true,
+    "embeddedPacketWholeEquality": true,
+    "finalCommentCorrection": "The last edit changes only the obsolete no-output header comment. The preserved376658 checkpoint has identical executable code.",
+    "actualParse": false,
+    "actualImport": false,
+    "actualHostInvocation": false,
+    "actualCreatedOutput": false,
+    "actualSourceAdmission": false,
+    "actualCompilerInvocation": false,
+    "actualSelectedTestEvents": 0
+  }
+}

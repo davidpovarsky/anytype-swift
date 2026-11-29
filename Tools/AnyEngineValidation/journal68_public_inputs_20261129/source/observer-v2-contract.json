@@ -1,0 +1,183 @@
+{
+  "schema": "pinkha-c-journal68-readonly-delta-observer-contract-v2",
+  "status": "SOURCE_FROZEN_NOT_PARSED_OR_EXECUTED",
+  "source": {
+    "gitBlob": "5647a31a3b31d7e13088a9d0ba9989acbfad4b4a",
+    "bytes": 474155,
+    "sha256": "b81cd40ceb494be3554c48317a66f23022f0650938fc17c20197ceea13673488"
+  },
+  "fullFourRuleInverse": {
+    "gitBlob": "2c64006aee261bc1f1890ffbe6e1bcef8b740d6c",
+    "bytes": 27193,
+    "sha256": "89ae5333a7b1c16306b12e85011cc855f579392895548e79779adee4c99e583c"
+  },
+  "unchangedPacket": {
+    "gitBlob": "740c608a7cf91b8ace292819ba32af85424743a7",
+    "bytes": 451904,
+    "sha256": "8e477668b17dd3f2e517265893956966d43bf24b2cf7d794b7902403e3a4796c"
+  },
+  "preservedOldSource": {
+    "gitBlob": "881bf833544b21791ca53531e720e8f1e5545aea",
+    "bytes": 468975,
+    "sha256": "702cf2c562daaacf4e13f380791d24ff9e863fe1b3050ce42433305404390ef5"
+  },
+  "preservedOldContract": {
+    "gitBlob": "ed44c382440468a6d8c0e680acfa11d2fc6efcb4",
+    "bytes": 9327,
+    "sha256": "01483dda47e793cc02199fbfe3dcddb56630f46ca7005c417796bc554fae7ace"
+  },
+  "actualOldFailure": {
+    "originalTool": {
+      "gitBlob": "e523cf7d819c16bb17e5f8d5c54311bd8aec31c9",
+      "bytes": 1831,
+      "sha256": "6b56c0f635f48b669ba11423895f969eb7914c3621e0904450b4da35ba8b1b15"
+    },
+    "originalStdout": {
+      "gitBlob": "b8d913c25be6391c07aa4de88ba22b9d25538a3b",
+      "bytes": 1375,
+      "sha256": "5ef0fc0eb6eedb894b7675f538dd59b1d10bd45ad5d677923d509b968fabfd7d"
+    },
+    "decodedRaw": {
+      "gitBlob": "defab508cdfe22a3633e4c23ed11d0e228defa8f",
+      "bytes": 1517,
+      "sha256": "5f5ba0eacc35cef4c8697cf1ce586af1da7c06cc00b8d975fa443260f21fc497"
+    },
+    "cause": "Unknown. The original observer records a full10 mismatch at bin/go but does not retain that file's current differing tuple. This successor does not assume which field differed.",
+    "effects": "0 source payload bytes,0 new rows,1 reused VERSION row,all descriptors closed,0 children/compiler/test or target output files."
+  },
+  "fixedScope": {
+    "totalPhysicalPaths": 2087,
+    "newDirectBodies": 719,
+    "newModuleControls": 57,
+    "newExpectedHeaderCopies": 2,
+    "retainedDirectWitnesses": 1287,
+    "retainedModuleControls": 12,
+    "retainedDriverVersionAndTools": 10,
+    "currentSDKExcluded": true,
+    "packetAndRootAnchorsUnchanged": true
+  },
+  "admissionSequence": [
+    "Before reading any payload, observe every fixed file with NOFOLLOW/NOATIME ancestors and regular nlink1/full11 lstat/open/path-after identity. Keep both fixed roots and all ancestor owners stable.",
+    "For each retained row, require exact old dev/ino/mode/uid/gid/nlink/size. Timestamp indices7,8,9 in old10 may differ only through an explicit refresh that records every changed field/value; no identity field is ignored.",
+    "Classify every retained row as unchanged metadata-only or timestamp-changed. Sum the actual sizes of all778 new bodies plus all changed retained bodies; refuse before first payload if the aggregate exceeds134217728.",
+    "Open every row again under the same fixed ancestors. Current full11 must still equal the complete initial scan. Unchanged rows reuse their old byte proof. New and changed rows are genuinely read once; every retained changed row must match the original expected size/SHA exactly.",
+    "Recheck all file full11 values and ancestor owners through final closure. Every planned refresh must have succeeded; new+refreshed actual read counts must equal the complete initial reservation. No automatic per-file retry or silent fallback exists.",
+    "Only after all descriptor/resource/deadline checks produce one complete <=102400-byte frame. Original successful0/noerror/nontruncated Sentinel envelope remains required; a PASS-shaped frame alone is insufficient."
+  ],
+  "fieldPolicy": {
+    "old10": [
+      "dev",
+      "ino",
+      "mode",
+      "uid",
+      "gid",
+      "nlink",
+      "size",
+      "atime_ns",
+      "mtime_ns",
+      "ctime_ns"
+    ],
+    "current11": [
+      "dev",
+      "ino",
+      "mode",
+      "uid",
+      "gid",
+      "nlink",
+      "size",
+      "blocks",
+      "atime_ns",
+      "mtime_ns",
+      "ctime_ns"
+    ],
+    "sameStableOldIndices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "permittedRefreshOldIndices": [
+      7,
+      8,
+      9
+    ],
+    "representation": "Exact decimal metadata strings; every changed retained timestamp is recoverable by joining old10 in packet with one returned current11. Metadata-only unchanged rows carry only current blocks to reconstruct11.",
+    "timeChangesNeverBypassWholeHash": true
+  },
+  "wire": {
+    "frameSchema": "pinkha-c-journal68-delta-input-frame-v2",
+    "resultSchema": "pinkha-c-journal68-public-input-delta-observation-v2",
+    "passLiteral": "PASS_PUBLIC_INPUT_DELTA_NOT_RUNTIME_ACCEPTANCE",
+    "failLiteral": "FAIL_NO_INPUT_ADMISSION",
+    "newRows": [
+      "inputIndex",
+      "bytes",
+      "sha256",
+      "fullMetadata11"
+    ],
+    "reusedRows": [
+      "inputIndex",
+      "observedBlocks"
+    ],
+    "refreshedRows": [
+      "inputIndex",
+      "fullMetadata11",
+      "changedMetadata10Indices"
+    ],
+    "refreshedBytesAndHashes": "The actual whole hash is checked equal to the fixed original pair before returning the row; do not repeat that high-entropy pair on the wire. The reconstructed refreshed pins must equal refreshedInputPinsSHA256 and the combined allInputPinsSHA256.",
+    "completePartition": "778 new + unchanged retained + genuinely rehashed retained =2087; the latter two must sum1309. Reused and refreshed rows cannot overlap.",
+    "failure": "Failure retains an explicit phase/index/current metadata context when available and the complete refresh plan when available. Missing/truncated/oversize data never becomes a partial PASS. No field or cause is invented.",
+    "limits": {
+      "rawResultBytes": 4194304,
+      "completeWireBytes": 102400
+    }
+  },
+  "unchangedLimits": {
+    "workSeconds": 45,
+    "outerAlarmSeconds": 50,
+    "proposedOuterJobTimeoutSeconds": 60,
+    "newAndRefreshedPayloadBytes": 134217728,
+    "oneFileBytes": 67108864,
+    "ASBytes": 268435456,
+    "RSSBytes": 134217728,
+    "CPU": [
+      43,
+      45
+    ],
+    "FDs": 32,
+    "ownedFDs": 24,
+    "namespaceCount": 8000,
+    "FSIZE": 0
+  },
+  "pureReceivedValidation": {
+    "record": {
+      "gitBlob": "f8d485ec7d7bcf6a7859f1e59de4f0ef7f11fdab",
+      "bytes": 8312,
+      "sha256": "f8e0b65a5652c107644cd0b8df899cb1c00f535c58392248c413f14f43390fb5"
+    },
+    "frame": {
+      "gitBlob": "6ecf9f5ee5f046fa09ba480a3fb4ecc0ea5f9a68",
+      "bytes": 3012,
+      "sha256": "62ec034b567d2b7c597343097dba12dccf4bd4e7ea19ee5e9696f639733620eb"
+    },
+    "gzip": {
+      "gitBlob": "0691c5d21685732103e65f2dd904066936e52f99",
+      "bytes": 5141,
+      "sha256": "d15f1bff947b2b86116ba11db49c81bd5a54a905e3aaa82b3c0a0fd8fa09f4c9"
+    },
+    "hashHelper": {
+      "gitBlob": "5e5b24dfdc193b9051dbc0e2bae599cbc348a9f7",
+      "bytes": 3423,
+      "sha256": "52cabe40ccd5e5d4d3ba46de1f79e636bae94d25183da7c12027f27d27b171a5"
+    },
+    "call": "qualifyJournalDeltaFrame(frameRaw,packetRaw,H,(bytes,n)=>gunzipBounded(H.b64encode(bytes),n),qualifyJournalDeltaRecord). Both pinned validator functions are pure received-data checks; the original job/source and complete original stdout qualification remain Root-owned.",
+    "validatorDerivation": "Record helper9 exact literal changes from a20c; frame helper3 literals from a741. Both preserve the separate original-job qualification requirement."
+  },
+  "remaining": "No GNU/ELF/helper or general include closure, no source staging/cache mount/controller/test/run grant. This reader observes public inputs only. Journal runtime proposed/live limits remain unchanged.",
+  "hostCallsByC": 0,
+  "compilerInvocations": 0,
+  "testMethodsExecuted": 0
+}

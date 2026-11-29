@@ -1,0 +1,83 @@
+{
+  "schema": "pinkha-c-journal68-received-validator-v2-derivation",
+  "status": "PURE_SOURCE_ONLY_NOT_RUN_ON_A_SUCCESS_RECORD",
+  "recordBefore": {
+    "gitBlob": "a20c5f1045ed5f37830a39ed7b7da856615c0f59",
+    "bytes": 6209,
+    "sha256": "d786ad7bffbd49ec8b7bc9904bd482dc29d5ccfeac581dbb865e2d65733a5756"
+  },
+  "recordAfter": {
+    "gitBlob": "f8d485ec7d7bcf6a7859f1e59de4f0ef7f11fdab",
+    "bytes": 8312,
+    "sha256": "f8e0b65a5652c107644cd0b8df899cb1c00f535c58392248c413f14f43390fb5"
+  },
+  "recordExactEdits": [
+    {
+      "before": "r.schema === \"pinkha-c-journal68-public-input-delta-observation-v1\"",
+      "after": "r.schema === \"pinkha-c-journal68-public-input-delta-observation-v2\""
+    },
+    {
+      "before": "for (const k of [\"beforeOpenAfterFinalEqual\", \"retainedFull10Exact\",\n    \"all69GoModSumChecksEqual\", \"headerCopiesEqualPinnedRuntimeBodies\",\n    \"allOwnedDescriptorsClosed\"])",
+      "after": "for (const k of [\"beforeOpenAfterFinalEqual\", \"metadataScanComplete\",\n    \"initialScanThroughFinalFull11Equal\", \"retainedUnchangedFull10Exact\",\n    \"retainedStableIdentityAndExpectedBytesSHAExact\", \"refreshedOldAndCurrentMetadataExplicit\",\n    \"refreshedExpectedBytesAndHashesEqual\", \"all69GoModSumChecksEqual\",\n    \"headerCopiesEqualPinnedRuntimeBodies\", \"allOwnedDescriptorsClosed\"])"
+    },
+    {
+      "before": "need(r.completedRows === 2087 && r.newRows.length === 778 && r.reusedRows.length === 1309, \"complete counts\");",
+      "after": "need(r.scannedRows === 2087 && r.completedRows === 2087 && r.newRows.length === 778 &&\n    r.reusedRows.length + r.refreshedRows.length === 1309 &&\n    r.refreshedRows.length === r.plannedRefreshedCount, \"complete counts\");\n  need(r.retainedIdentityFieldsIgnored === false && !(\"plannedRefreshes\" in r) &&\n    !(\"failureContext\" in r), \"no ignored identity fields or unfinished plan\");"
+    },
+    {
+      "before": "  const pins = new Array(2087), reused = [], newBytes = [];",
+      "after": "  need(JSON.stringify(r.refreshedRowFields) === JSON.stringify([\"inputIndex\",\"fullMetadata11\",\"changedMetadata10Indices\"]), \"refresh fields\");\n  const pins = new Array(2087), reused = [], refreshed = [], newBytes = [];"
+    },
+    {
+      "before": "  need(pins.filter(Boolean).length === 2087, \"complete index partition\");",
+      "after": "  previous = -1;\n  for (const row of r.refreshedRows) {\n    need(Array.isArray(row) && row.length === 3 && row[0] > previous, \"refresh row ordering\");\n    previous = row[0];\n    const input = packet.rows[row[0]], meta = row[1], changed = row[2];\n    need(input && input[4] !== null, \"refresh has a retained source witness\");\n    need(Array.isArray(meta) && meta.length === 11 && meta.every(decimal), \"refresh full11\");\n    const old = input[4], current10 = meta.slice(0,7).concat(meta.slice(8));\n    need(JSON.stringify(meta.slice(0,7)) === JSON.stringify(old.slice(0,7)), \"unchanged stable identity\");\n    const actualChanged = old.map((v,i)=>v!==current10[i]?i:null).filter(i=>i!==null);\n    need(actualChanged.length > 0 && actualChanged.every(i=>i>=7&&i<=9) &&\n      JSON.stringify(actualChanged) === JSON.stringify(changed), \"every exact timestamp delta\");\n    refreshed.push(checkPin(row[0],input[2],input[3],meta));\n  }\n  need(pins.filter(Boolean).length === 2087, \"complete index partition\");"
+    },
+    {
+      "before": "  const actualBytes = newBytes.reduce((a,b) => a+b, 0);\n  need(actualBytes === r.payloadBytesRead && actualBytes <= 134217728, \"exact observed payload bytes\");",
+      "after": "  const actualNewBytes = newBytes.reduce((a,b) => a+b, 0);\n  const actualRefreshBytes = refreshed.reduce((a,b)=>a+b[1],0);\n  const actualBytes = actualNewBytes + actualRefreshBytes;\n  need(actualNewBytes === r.newPayloadBytesRead && actualRefreshBytes === r.refreshedPayloadBytesRead &&\n    actualBytes === r.plannedPayloadBytes && actualBytes === r.payloadBytesRead &&\n    actualBytes <= 134217728, \"exact planned and actually rehashed bytes\");"
+    },
+    {
+      "before": "  need(sha(JSON.stringify(reused)) === r.reusedInputPinsSHA256, \"reused full input pin aggregate\");",
+      "after": "  need(sha(JSON.stringify(reused)) === r.reusedInputPinsSHA256, \"reused full input pin aggregate\");\n  need(sha(JSON.stringify(refreshed)) === r.refreshedInputPinsSHA256, \"actually refreshed full input pin aggregate\");"
+    },
+    {
+      "before": "return {schema:\"pinkha-c-journal68-received-record-data-join-v1\",",
+      "after": "return {schema:\"pinkha-c-journal68-received-record-data-join-v2\","
+    },
+    {
+      "before": "records:2087,newBodies:778,reusedBodies:1309,payloadBytesRead:actualBytes,",
+      "after": "records:2087,newBodies:778,reusedBodies:reused.length,refreshedBodies:refreshed.length,\n    newPayloadBytesRead:actualNewBytes,refreshedPayloadBytesRead:actualRefreshBytes,payloadBytesRead:actualBytes,"
+    }
+  ],
+  "frameBefore": {
+    "gitBlob": "a74162ba146e2099cdbafe7e468f7a0649010d2e",
+    "bytes": 3013,
+    "sha256": "4821fd000c6b5e21e104a754697764d105ed2b975cb7507c019296f4bcfa2ca9"
+  },
+  "frameAfter": {
+    "gitBlob": "6ecf9f5ee5f046fa09ba480a3fb4ecc0ea5f9a68",
+    "bytes": 3012,
+    "sha256": "62ec034b567d2b7c597343097dba12dccf4bd4e7ea19ee5e9696f639733620eb"
+  },
+  "frameExactEdits": [
+    [
+      "pinkha-c-journal68-delta-input-frame-v1",
+      "pinkha-c-journal68-delta-input-frame-v2"
+    ],
+    [
+      "pinkha-c-journal68-received-frame-data-join-v1",
+      "pinkha-c-journal68-received-frame-data-join-v2"
+    ],
+    [
+      "observer881bf",
+      "observer5647"
+    ]
+  ],
+  "wholeInversesExact": true,
+  "originalActualFailurePreserved": {
+    "gitBlob": "defab508cdfe22a3633e4c23ed11d0e228defa8f",
+    "bytes": 1517,
+    "sha256": "5f5ba0eacc35cef4c8697cf1ce586af1da7c06cc00b8d975fa443260f21fc497"
+  },
+  "noHostActions": true
+}

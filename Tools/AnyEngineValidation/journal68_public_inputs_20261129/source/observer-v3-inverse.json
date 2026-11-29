@@ -1,0 +1,94 @@
+{
+  "schema": "pinkha-c-journal68-input-capture-v3-complete-literal-inverse-v1",
+  "status": "SOURCE_DERIVATION_ONLY_NOT_PARSED_OR_EXECUTED",
+  "preimage": {
+    "gitBlob": "5647a31a3b31d7e13088a9d0ba9989acbfad4b4a",
+    "bytes": 474155,
+    "sha256": "b81cd40ceb494be3554c48317a66f23022f0650938fc17c20197ceea13673488"
+  },
+  "current": {
+    "gitBlob": "682c255a03271e654a0128f52426984fee6d3f11",
+    "bytes": 483867,
+    "sha256": "8028f699d858453f2d1648ca88aec79f15307644ea4eadfa02f5ec87ff37529b"
+  },
+  "preservedIntermediateCheckpoints": [
+    {
+      "gitBlob": "3adb3bcb50d627eb923eab0c371323c8b7de64aa",
+      "bytes": 483560,
+      "sha256": "0ab0a6721d74ec4f9cb60ed138e961945eb2aa25fcedb0c992807bc4d4f4d5d0"
+    },
+    {
+      "gitBlob": "37665876285b7f929098a78a9d9d149775a8c1bd",
+      "bytes": 483850,
+      "sha256": "72dd7aea8d498b65c64fe5003d9fe788373239592e8f1890d768bd072609bc29"
+    }
+  ],
+  "packet": {
+    "gitBlob": "740c608a7cf91b8ace292819ba32af85424743a7",
+    "bytes": 451904,
+    "sha256": "8e477668b17dd3f2e517265893956966d43bf24b2cf7d794b7902403e3a4796c"
+  },
+  "ruleCount": 11,
+  "occurrenceCount": 11,
+  "forwardWholeBytesEqual": true,
+  "reverseWholeBytesEqual": true,
+  "embeddedPacketWholeBytesEqual": true,
+  "edits": [
+    {
+      "reason": "small pointer stdout replaces oversized body frame",
+      "before": "MAX_WIRE = 100 * 1024\n",
+      "after": "MAX_WIRE = 16 * 1024\n"
+    },
+    {
+      "reason": "fixed exclusive one-file output and strict ROOT reservation",
+      "before": "FAILURE_CONTEXT = None\n\n\n",
+      "after": "FAILURE_CONTEXT = None\nOUTPUT_ROOT = \"/var/lib/pinkha-c-journal68-input-delta-20261129-capture1\"\nOUTPUT_NAME = \"pinkha-c-journal68-input-delta-20261129-capture1\"\nOUTPUT_FILE = \"inputs.json.gz\"\nOUTPUT_PARENT_OWNER = [\"2049\", \"83657\", \"16877\", \"0\", \"0\"]\nROOT_LIVE_FLOOR = 1024 * 1024 * 1024\nOUTPUT_RESERVE = 8 * 1024 * 1024\nMAX_GZIP = 4 * 1024 * 1024\nOUTPUT_ADMITTED = False\nOUTPUT_LAST_GUARD = 0.0\nOUTPUT_ANCESTORS = {}\nOUTPUT_CREATED = []\nOUTPUT_ROOT_OWNER = None\n\n\n"
+    },
+    {
+      "reason": "retain existing checks and add ROOT live floor during output-enabled observation",
+      "before": "           \"128-MiB parent RSS observation bound\")\n\n\n",
+      "after": "           \"128-MiB parent RSS observation bound\")\n    if OUTPUT_ADMITTED and time.monotonic() - OUTPUT_LAST_GUARD >= 0.1:\n        root_output_guard()\n\n\n"
+    },
+    {
+      "reason": "explicit mode only for newly created output",
+      "before": "def open_owned(path, flags, dir_fd=None):\n",
+      "after": "def open_owned(path, flags, dir_fd=None, mode=0o777):\n"
+    },
+    {
+      "reason": "readonly existing callers keep identical semantics",
+      "before": "    fd = os.open(path, flags, dir_fd=dir_fd)\n",
+      "after": "    fd = os.open(path, flags, mode, dir_fd=dir_fd)\n"
+    },
+    {
+      "reason": "whole original raw result in exclusive gzip artifact, with fsync/readback/final state",
+      "before": "def frame(result):\n    raw = canonical(result)\n    demand(len(raw) <= MAX_RAW, \"complete raw result exceeds4MiB\")\n    zipped = gzip.compress(raw, compresslevel=9, mtime=0)\n    wire = canonical({\"schema\":\"pinkha-c-journal68-delta-input-frame-v2\",\n        \"codec\":\"gzip+base64\",\"rawBytes\":len(raw),\n        \"rawSHA256\":hashlib.sha256(raw).hexdigest(),\"gzipBytes\":len(zipped),\n        \"body\":base64.b64encode(zipped).decode(\"ascii\")}) + b\"\\n\"\n    demand(len(wire) <= MAX_WIRE, \"complete compressed result exceeds100KiB\")\n    return wire\n\n\n",
+      "after": "def root_output_guard(reserve=0):\n    global OUTPUT_LAST_GUARD\n    st = os.statvfs(\"/\")\n    free = st.f_bavail * st.f_frsize\n    demand(free >= ROOT_LIVE_FLOOR + reserve,\n           \"ROOT live floor or exact remaining-output reservation\")\n    OUTPUT_LAST_GUARD = time.monotonic()\n    return free\n\n\ndef output_parent():\n    fd = open_owned(\"/\", directory_flags())\n    try:\n        built = \"/\"\n        meta = identity(os.fstat(fd))\n        owner = meta[:5]\n        if built not in OUTPUT_ANCESTORS:\n            OUTPUT_ANCESTORS[built] = owner\n        demand(OUTPUT_ANCESTORS[built] == owner, \"output ancestor owner changed\")\n        for name in (\"var\", \"lib\"):\n            before = identity(os.stat(name, dir_fd=fd, follow_symlinks=False))\n            demand(stat.S_ISDIR(int(before[2])), \"output ancestor is not a directory\")\n            nxt = open_owned(name, directory_flags(), fd)\n            try:\n                demand(identity(os.fstat(nxt)) == before, \"output ancestor open mismatch\")\n                built = \"/\" + name if built == \"/\" else built + \"/\" + name\n                owner = before[:5]\n                if built not in OUTPUT_ANCESTORS:\n                    OUTPUT_ANCESTORS[built] = owner\n                demand(OUTPUT_ANCESTORS[built] == owner, \"output ancestor owner changed\")\n            except BaseException:\n                close_owned(nxt)\n                raise\n            close_owned(fd)\n            fd = nxt\n        demand(identity(os.fstat(fd))[:5] == OUTPUT_PARENT_OWNER,\n               \"fixed /var/lib parent owner mismatch\")\n        returned = fd\n        fd = None\n        return returned\n    finally:\n        if fd is not None:\n            close_owned(fd)\n\n\ndef output_absent(parent):\n    try:\n        os.stat(OUTPUT_NAME, dir_fd=parent, follow_symlinks=False)\n    except FileNotFoundError:\n        return\n    raise RuntimeError(\"exclusive capture root already exists\")\n\n\ndef output_preflight():\n    global OUTPUT_ADMITTED\n    parent = output_parent()\n    try:\n        output_absent(parent)\n        before = identity(os.fstat(parent))\n        free = root_output_guard(OUTPUT_RESERVE)\n        OUTPUT_ADMITTED = True\n        return {\"path\":OUTPUT_ROOT,\"parentMetadata11Before\":before,\n                \"parentOwner5\":OUTPUT_PARENT_OWNER,\"initialRootFreeBytes\":free,\n                \"initialRequiredFreeBytes\":ROOT_LIVE_FLOOR + OUTPUT_RESERVE,\n                \"absentBeforeSourcePayload\":True,\"created\":False}\n    finally:\n        close_owned(parent)\n\n\ndef owned_output_state(directory):\n    check()\n    root_meta = identity(os.fstat(directory))\n    demand(root_meta[:5] == OUTPUT_ROOT_OWNER and root_meta[5] == \"2\",\n           \"capture root owner/link count\")\n    names = []\n    with os.scandir(directory) as entries:\n        for entry in entries:\n            check()\n            demand(len(names) < 1, \"unexpected extra owned output entry\")\n            names.append(entry.name)\n    demand(names == [OUTPUT_FILE], \"closed owned output names\")\n    file_meta = identity(os.stat(OUTPUT_FILE, dir_fd=directory, follow_symlinks=False))\n    demand(stat.S_ISREG(int(file_meta[2])) and file_meta[0] == \"2049\" and\n           file_meta[2] == str(stat.S_IFREG | 0o600) and\n           file_meta[3:6] == [\"0\",\"0\",\"1\"], \"capture file mode/owner/type\")\n    charged = max(int(root_meta[6]), int(root_meta[7]) * 512) + \\\n              max(int(file_meta[6]), int(file_meta[7]) * 512)\n    demand(charged <= OUTPUT_RESERVE, \"8-MiB total owned output allocation\")\n    return root_meta, file_meta, charged\n\n\ndef persist_capture(result):\n    global OUTPUT_ROOT_OWNER\n    check()\n    raw = canonical(result)\n    demand(len(raw) <= MAX_RAW, \"complete raw result exceeds4MiB\")\n    zipped = gzip.compress(raw, compresslevel=9, mtime=0)\n    demand(len(zipped) <= MAX_GZIP, \"complete gzip exceeds4MiB\")\n    gzip_hash = hashlib.sha256(zipped).hexdigest()\n    raw_hash = hashlib.sha256(raw).hexdigest()\n    reserve = ((len(zipped) + 4095) // 4096) * 4096 + 65536\n    demand(reserve <= OUTPUT_RESERVE, \"bounded staging reservation\")\n    root_output_guard(reserve)\n    parent = output_parent()\n    directory = None\n    writer = None\n    reader = None\n    try:\n        output_absent(parent)\n        os.mkdir(OUTPUT_NAME, 0o700, dir_fd=parent)\n        OUTPUT_CREATED.append(OUTPUT_ROOT)\n        directory = open_owned(OUTPUT_NAME, directory_flags(), parent)\n        os.fchown(directory, 0, 0)\n        os.fchmod(directory, 0o700)\n        root_meta = identity(os.fstat(directory))\n        demand(root_meta[0] == \"2049\" and root_meta[2] == str(stat.S_IFDIR | 0o700)\n               and root_meta[3:5] == [\"0\",\"0\"], \"new capture root mode/device/owner\")\n        OUTPUT_ROOT_OWNER = root_meta[:5]\n        writer = open_owned(OUTPUT_FILE, os.O_WRONLY | os.O_CREAT | os.O_EXCL |\n                            os.O_NOFOLLOW | os.O_NOATIME | os.O_CLOEXEC,\n                            directory, 0o600)\n        OUTPUT_CREATED.append(OUTPUT_ROOT + \"/\" + OUTPUT_FILE)\n        os.fchown(writer, 0, 0)\n        os.fchmod(writer, 0o600)\n        offset = 0\n        while offset < len(zipped):\n            check()\n            remaining = len(zipped) - offset\n            root_output_guard(((remaining + 4095) // 4096) * 4096)\n            written = os.write(writer, zipped[offset:offset + 65536])\n            demand(written > 0, \"short gzip write\")\n            offset += written\n        os.fsync(writer)\n        written_meta = identity(os.fstat(writer))\n        demand(int(written_meta[6]) == len(zipped), \"complete gzip file length\")\n        close_owned(writer)\n        writer = None\n        os.fsync(directory)\n        os.fsync(parent)\n        reader = open_owned(OUTPUT_FILE, os.O_RDONLY | os.O_NOFOLLOW |\n                            os.O_NOATIME | os.O_CLOEXEC, directory)\n        demand(identity(os.fstat(reader)) == written_meta, \"gzip before/open full11\")\n        h = hashlib.sha256()\n        seen = 0\n        while True:\n            check()\n            data = os.read(reader, min(65536, len(zipped) - seen + 1))\n            if not data:\n                break\n            seen += len(data)\n            demand(seen <= len(zipped), \"gzip readback grew\")\n            h.update(data)\n        demand(seen == len(zipped) and h.hexdigest() == gzip_hash,\n               \"whole gzip NOATIME readback\")\n        demand(identity(os.fstat(reader)) == written_meta, \"gzip after-read full11\")\n        close_owned(reader)\n        reader = None\n        root_meta, file_meta, charged = owned_output_state(directory)\n        demand(file_meta == written_meta, \"gzip path/readback full11\")\n        root_output_guard()\n        return {\"path\":OUTPUT_ROOT + \"/\" + OUTPUT_FILE,\"bytes\":len(zipped),\n                \"sha256\":gzip_hash,\"metadata11\":file_meta,\"rawBytes\":len(raw),\n                \"rawSHA256\":raw_hash,\"codec\":\"gzip\",\n                \"directoryMetadata11\":root_meta,\"rootOwner5\":OUTPUT_ROOT_OWNER,\n                \"ownedAllocatedBytes\":charged,\"readbackBytes\":seen,\n                \"fsyncFileDirectoryAndParent\":True,\n                \"wholeNOATIMEReadbackAndMetadataEqual\":True}\n    finally:\n        for fd in (reader, writer, directory, parent):\n            if fd is not None:\n                close_owned(fd)\n\n\ndef final_capture(capture):\n    parent = output_parent()\n    directory = None\n    fd = None\n    try:\n        directory = open_owned(OUTPUT_NAME, directory_flags(), parent)\n        root_meta, file_meta, charged = owned_output_state(directory)\n        demand(root_meta == capture[\"directoryMetadata11\"] and\n               file_meta == capture[\"metadata11\"] and\n               charged == capture[\"ownedAllocatedBytes\"], \"final owned capture full metadata\")\n        fd = open_owned(OUTPUT_FILE, os.O_RDONLY | os.O_NOFOLLOW |\n                        os.O_NOATIME | os.O_CLOEXEC, directory)\n        demand(identity(os.fstat(fd)) == capture[\"metadata11\"],\n               \"final capture descriptor identity\")\n        root_output_guard()\n    finally:\n        for opened in (fd, directory, parent):\n            if opened is not None:\n                close_owned(opened)\n\n\n"
+    },
+    {
+      "reason": "only authorized bounded evidence file write; no child",
+      "before": "    resource.setrlimit(resource.RLIMIT_FSIZE, (0, 0))\n",
+      "after": "    resource.setrlimit(resource.RLIMIT_FSIZE, (MAX_GZIP, MAX_GZIP))\n"
+    },
+    {
+      "reason": "exclusive absence/parent/root8MiB admission before source payload",
+      "before": "        result[\"resourcesBefore\"] = resources()\n",
+      "after": "        result[\"capturePlacement\"] = output_preflight()\n        result[\"snapshotPhase\"] = \"RAW_INPUT_DATA_BEFORE_OWNED_CAPTURE_WRITE\"\n        result[\"resourcesBefore\"] = resources()\n"
+    },
+    {
+      "reason": "qualify only small pointer after complete artifact readback and post-write input/resource/descriptor closure",
+      "before": "    try:\n        if success:\n            check()\n        wire = frame(result)\n    except BaseException as exc:\n        success = False\n        wire = frame({\"schema\":result[\"schema\"],\"status\":\"FAIL_NO_INPUT_ADMISSION\",\n            \"error\":\"Complete bounded result unavailable: \" + type(exc).__name__ +\n                    \": \" + str(exc)[:800],\n            \"packet\":result[\"packet\"],\"scannedRows\":result[\"scannedRows\"],\n            \"completedRows\":result[\"completedRows\"],\n            \"payloadBytesRead\":BYTES_READ,\"completeRowsRetained\":False,\n            \"children\":0,\"compilerInvocations\":0,\"testMethodsExecuted\":0,\n            \"targetOutputFiles\":[],\"runtimeAdmission\":False,\n            \"allOwnedDescriptorsClosed\":result[\"allOwnedDescriptorsClosed\"]})\n    # Keep the alarm armed through the actual bounded flush. A PASS frame is\n    # admissible only together with the original successful, nontruncated job.\n    sys.stdout.buffer.write(wire)\n    sys.stdout.buffer.flush()\n    if success:\n        check()\n    demand(time.monotonic() < START + OUTER_SECONDS, \"outer terminal deadline\")\n    signal.setitimer(signal.ITIMER_REAL, 0)\n    return 0 if success else 1\n",
+      "after": "    capture = None\n    post_capture_inputs = False\n    terminal_error = None\n    try:\n        demand(OUTPUT_ADMITTED, \"capture placement never admitted\")\n        check()\n        capture = persist_capture(result)\n        if success:\n            # Recheck every immutable source identity through the actual evidence\n            # write, not only through encoding the provisional raw data.\n            for i, row in enumerate(packet[\"rows\"]):\n                final_file(row[0], observed[i])\n            final_directories()\n            post_capture_inputs = True\n        final_capture(capture)\n        check()\n        root_output_guard()\n    except BaseException as exc:\n        success = False\n        terminal_error = type(exc).__name__ + \": \" + str(exc)[:1200]\n    finally:\n        for fd in sorted(OWNED_FDS):\n            try:\n                close_owned(fd)\n            except BaseException as exc:\n                CLOSE_ERRORS.append(type(exc).__name__ + \": \" + str(exc)[:160])\n    if CLOSE_ERRORS or OWNED_FDS:\n        success = False\n        terminal_error = \"capture descriptor closure failed\"\n    pointer = {\"schema\":\"pinkha-c-journal68-owned-input-capture-v1\",\n        \"status\":\"PASS_PUBLIC_INPUT_DELTA_CAPTURE_NOT_RUNTIME_ACCEPTANCE\" if success\n                 else \"FAIL_CAPTURE_UNQUALIFIED\",\n        \"rawResultStatus\":result[\"status\"],\"packet\":result[\"packet\"],\n        \"capture\":capture,\"created\":OUTPUT_CREATED,\n        \"outputAncestorOwners\":sorted(OUTPUT_ANCESTORS.items()),\n        \"postCaptureInputAudit\":post_capture_inputs,\n        \"allOwnedDescriptorsClosed\":not OWNED_FDS and not CLOSE_ERRORS,\n        \"descriptorCleanupErrors\":CLOSE_ERRORS,\"error\":terminal_error,\n        \"sourcePayloadBytesRead\":BYTES_READ,\"runtimeAdmission\":False,\n        \"compilerInvocations\":0,\"testMethodsExecuted\":0,\"children\":0,\n        \"secondsBeforeFinalStdout\":time.monotonic() - START,\n        \"resourcesAfter\":resources()}\n    wire = canonical(pointer) + b\"\\n\"\n    demand(len(wire) <= MAX_WIRE, \"small pointer stdout bound\")\n    if success:\n        check()\n        root_output_guard()\n    sys.stdout.buffer.write(wire)\n    sys.stdout.buffer.flush()\n    if success:\n        check()\n        root_output_guard()\n    demand(time.monotonic() < START + OUTER_SECONDS, \"outer terminal deadline\")\n    signal.setitimer(signal.ITIMER_REAL, 0)\n    return 0 if success else 1"
+    },
+    {
+      "reason": "a close error remains explicitly unqualified instead of a positive descriptor-closure report",
+      "before": "def close_owned(fd):\n    if fd in OWNED_FDS:\n        try:\n            os.close(fd)\n        finally:\n            OWNED_FDS.discard(fd)\n\n\n",
+      "after": "def close_owned(fd):\n    if fd in OWNED_FDS:\n        try:\n            os.close(fd)\n        except BaseException as exc:\n            # Never report positive closure after a close error. Do not retry an\n            # uncertifiable descriptor number that might already be reusable.\n            CLOSE_ERRORS.append(type(exc).__name__ + \": \" + str(exc)[:160])\n            raise\n        finally:\n            OWNED_FDS.discard(fd)\n\n\n"
+    },
+    {
+      "reason": "describe the new authorized evidence-only output without retaining the obsolete no-output comment",
+      "before": "# Read-only, fixed public-input delta. No compiler, project execution or output files.\n",
+      "after": "# Fixed read-only public inputs; one exclusive bounded evidence gzip. No compiler or project execution.\n"
+    }
+  ],
+  "scope": "Authorized evidence transport only: exact complete raw result is stored as one exclusive bounded gzip and qualified by whole readback/post-write immutable-input/resource checks and small final stdout. No actual input acceptance, compiler, parser, test, cache grant or retry is supplied by this source proof."
+}

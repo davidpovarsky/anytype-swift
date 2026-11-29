@@ -1,0 +1,50 @@
+{
+  "schema": "pinkha-root-journal68-owned-input-capture-v3-peer-v1",
+  "status": "SOURCE_REVIEW_CLOSED_ACTUAL_CAPTURE_PENDING",
+  "source": {
+    "gitBlob": "682c255a03271e654a0128f52426984fee6d3f11",
+    "bytes": 483867,
+    "sha256": "8028f699d858453f2d1648ca88aec79f15307644ea4eadfa02f5ec87ff37529b"
+  },
+  "predecessor": {
+    "gitBlob": "5647a31a3b31d7e13088a9d0ba9989acbfad4b4a",
+    "bytes": 474155,
+    "sha256": "b81cd40ceb494be3554c48317a66f23022f0650938fc17c20197ceea13673488"
+  },
+  "inverse": {
+    "gitBlob": "f7609b1093bf587b2fe725a79e18bb2340da2d9b",
+    "bytes": 17931,
+    "sha256": "ee32cea932bcf187f14298ff0fad1b116151f4b76c7dc741a5ae415cab5fd5d1"
+  },
+  "contract": {
+    "gitBlob": "797ed7d92b199371f292e188e06478b824897f50",
+    "bytes": 14885,
+    "sha256": "01558263b82892ec987a15c8a5fa155ff67ce59483878a78e5d86655accc52f7"
+  },
+  "packet": {
+    "gitBlob": "740c608a7cf91b8ace292819ba32af85424743a7",
+    "bytes": 451904,
+    "sha256": "8e477668b17dd3f2e517265893956966d43bf24b2cf7d794b7902403e3a4796c"
+  },
+  "checks": {
+    "literalEdits": 11,
+    "wholeForwardExact": true,
+    "wholeInverseExact": true,
+    "packetWholeBytesEqual": true,
+    "inputRulesUnchanged": true,
+    "retainedFullMetadataAndRehashGatesUnchanged": true
+  },
+  "review": [
+    "One fixed exclusive0700 directory and one0600 inputs.json.gz; absence before input and before mkdir; no overwrite/deletion.",
+    "Existing2087 fixed inputs and all current11 identity/hash checks retained. Second all-input audit follows evidence persistence.",
+    "Initial ROOT1GiB plus8MiB; live1GiB; gzip/raw4MiB and charged8MiB bounds; fsync file/directory/parent; whole NOATIME gzip readback.",
+    "Success pointer only after post-write input/final owned-file/namespace/descriptor/resource closure; original successful Sentinel job remains mandatory.",
+    "Complete raw source data remains explicitly pre-write. Target mutation effects are in terminal pointer; raw record alone never qualifies.",
+    "No compiler, tests, child, cache payload, account, source mutation, GNU/toolchain installation or runtime admission."
+  ],
+  "originalFailuresPreserved": [
+    "e523cf7d819c16bb17e5f8d5c54311bd8aec31c9",
+    "c950aad17549a0bbedb4c5fb2c4d07753899a3af"
+  ],
+  "qualification": "Source review authorizes one bounded actual v3 input capture. Complete artifact retrieval and received-byte validation remain necessary; no component execution is authorized by this record."
+}

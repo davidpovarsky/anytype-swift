@@ -1,0 +1,59 @@
+{
+  "schema": "pinkha-root-journal68-input-refresh-source-peer-v2",
+  "status": "CLEAR_FOR_ONE_FIXED_READONLY_OBSERVATION_NOT_RUNTIME",
+  "source": {
+    "gitBlob": "5647a31a3b31d7e13088a9d0ba9989acbfad4b4a",
+    "bytes": 474155,
+    "sha256": "b81cd40ceb494be3554c48317a66f23022f0650938fc17c20197ceea13673488"
+  },
+  "inverse": {
+    "gitBlob": "2c64006aee261bc1f1890ffbe6e1bcef8b740d6c",
+    "bytes": 27193,
+    "sha256": "89ae5333a7b1c16306b12e85011cc855f579392895548e79779adee4c99e583c"
+  },
+  "unchangedPacket": {
+    "gitBlob": "740c608a7cf91b8ace292819ba32af85424743a7",
+    "bytes": 451904,
+    "sha256": "8e477668b17dd3f2e517265893956966d43bf24b2cf7d794b7902403e3a4796c"
+  },
+  "wholeForwardInverseExact": true,
+  "priorInputJoin": {
+    "gitBlob": "8e034697646d1955f4f474324b24cf3570321f51",
+    "bytes": 2272,
+    "sha256": "a93472aec360f055c813a000f5d815035c449b82bd2210443216d1b4f53f7c4e"
+  },
+  "preservedActualFailure": {
+    "tool": {
+      "gitBlob": "e523cf7d819c16bb17e5f8d5c54311bd8aec31c9",
+      "bytes": 1831,
+      "sha256": "6b56c0f635f48b669ba11423895f969eb7914c3621e0904450b4da35ba8b1b15"
+    },
+    "wire": {
+      "gitBlob": "b8d913c25be6391c07aa4de88ba22b9d25538a3b",
+      "bytes": 1375,
+      "sha256": "5ef0fc0eb6eedb894b7675f538dd59b1d10bd45ad5d677923d509b968fabfd7d"
+    },
+    "decoded": {
+      "gitBlob": "defab508cdfe22a3633e4c23ed11d0e228defa8f",
+      "bytes": 1517,
+      "sha256": "5f5ba0eacc35cef4c8697cf1ce586af1da7c06cc00b8d975fa443260f21fc497"
+    }
+  },
+  "checks": [
+    "All2087 inputs receive descriptor-backed full11 metadata scan before any payload; every planned new/refresh byte fits the unchanged128MiB aggregate ceiling first.",
+    "Each retained row preserves all7 device/inode/mode/uid/gid/link/size fields exactly. Any old timestamp difference is recorded explicitly and forces actual complete byte hashing against original expected SHA256; no ignored atime or inferred cause.",
+    "Stable retained rows still require exact full10 and no payload reread. Actual current11 must match initial/open/after/final for all three partitions.",
+    "New778 and retained1309 partition is complete; actual payload bytes equal complete planned bytes; all69 GoModSum checks and two header byte pins remain unchanged.",
+    "Same roots/path vector, source/file/namespace identity checks, positive descriptor closure and bounded complete frame remain. V2 explicit schema; original successful/nontruncated job and complete record qualification remain prerequisites.",
+    "45s/50s work/alarm,256MiBAS/128MiBRSS,CPU43/45,FD32,FSIZE0,100KiBwire/4MiBraw are unchanged."
+  ],
+  "dispatch": {
+    "count": 1,
+    "providerTimeoutSeconds": 60,
+    "compiler": false,
+    "tests": false,
+    "targetFiles": false,
+    "autoRetry": false
+  },
+  "limitation": "A successful public source observation does not admit a compiler/cache, GNU inputs, journal runtime, source installation or any existing resource gate."
+}
