@@ -1,0 +1,170 @@
+{
+  "schema": "pinkha-mounted-miniapps-independent-structural-peer-v1",
+  "status": "PASS_SOURCE_ONLY_NO_CONCRETE_BLOCKER",
+  "repository": "davidpovarsky/anytype-swift",
+  "author": "/root/sdk_hanlin",
+  "handoff": {
+    "gitBlob": "18798ed8a047d804c204c2931499c91baccb3de1",
+    "bytes": 4730,
+    "sha256": "ea0a2408af372f9e92b6ad7a0b257cd733aec53f62c0abdb07b02aaa65e822fc"
+  },
+  "baseCommit": "a08d607ed142872fe348ab641a88160d832c757a",
+  "sourceRows": [
+    {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyMiniAppsContext.swift",
+      "before": {
+        "bytes": 8312,
+        "sha256": "04639fa6c744784791bc56341f321a511d5b03d086739bc082ab31bc4b6ac307",
+        "gitBlob": "2f31e2cafdf226bfacf8ba570fdf8b224ab5013e",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 8503,
+        "sha256": "a3bf37fce3eb2ab29e2a6345326f4f86cfd1f730d4e6a46ec75ed1ab2c07e6af",
+        "gitBlob": "db73c83a7e1a6a95f00e7db48cba865a9f89cda3",
+        "mode": "100644"
+      },
+      "operations": 3
+    },
+    {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeMiniApps.swift",
+      "before": {
+        "bytes": 18375,
+        "sha256": "857f8782cb7ac93d306f2951fa766fbfa5c627dd0f19107888200ac19f3ff3a7",
+        "gitBlob": "51985de3df72f600e8867cb44642b223f81eea56",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 18565,
+        "sha256": "9f7033655764f1a3251aeb911895026fa25ad08fcae848a34f5907d799fa46ce",
+        "gitBlob": "a68acdf48c61a71f8bef855b686c2c3073b95dee",
+        "mode": "100644"
+      },
+      "operations": 2
+    },
+    {
+      "path": "Modules/PinkhaAnyNative/Tests/PinkhaAnyNativeTests/NativeDocumentPublicationTests.swift",
+      "before": {
+        "bytes": 55723,
+        "sha256": "842750288b50b1c1356eb85e26febf3d978202c394e1c7d59e5222249bdffef4",
+        "gitBlob": "b9cd41ec5fd5a9cfa369510315df5e72dd46cc33",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 69388,
+        "sha256": "8d2023111a02be1414dca4123224fe326c929b6b960f7cce7f0164464e38e15b",
+        "gitBlob": "6b898566cd12178aae3413ed3b24946e8ed81be8",
+        "mode": "100644"
+      },
+      "operations": 2
+    },
+    {
+      "path": "PinkhaStage1Acceptance/Tests/MiniAppsNativeAcceptanceUITests.swift",
+      "before": {
+        "bytes": 45103,
+        "sha256": "53f5f9789b8f646c221b93cc92817cd8afa742d80a8c3531b9f1e9ee0f0b3ec1",
+        "gitBlob": "cc4d2ba69709f1796ced5997465652e3af2ba14f",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 60112,
+        "sha256": "19a19e6b1fe12b9cee72b00d90d52146a8fd6943ede32c3e85b23daacc19e308",
+        "gitBlob": "a3c9b5ee41b4007997734a63a57ad0a9e9db7291",
+        "mode": "100644"
+      },
+      "operations": 1
+    }
+  ],
+  "wholeReadFiles": 11,
+  "wholeForwardReverse": [
+    {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyMiniAppsContext.swift",
+      "operations": 3,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeMiniApps.swift",
+      "operations": 2,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "path": "Modules/PinkhaAnyNative/Tests/PinkhaAnyNativeTests/NativeDocumentPublicationTests.swift",
+      "operations": 2,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "path": "PinkhaStage1Acceptance/Tests/MiniAppsNativeAcceptanceUITests.swift",
+      "operations": 1,
+      "forward": true,
+      "reverse": true
+    }
+  ],
+  "totalSplices": 8,
+  "supportingCurrentDeclaration": {
+    "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyDocumentPresentation.swift",
+    "gitBlob": "c5d231166eb032e2fcaaa4e7404f0d926c7f45a8",
+    "bytes": 91590,
+    "sha256": "70beea3a68dec70de3d4d2d32fd22ddd4afa7b9564bfeb5e0411142b0b496248"
+  },
+  "findings": [
+    {
+      "scope": "capture",
+      "decision": "PASS",
+      "reason": "The first guard refuses legacy capture before flush. Post-flush and post-native-read guards recheck structural ownership on MainActor alongside the exact mounted owner, selection, pending drafts, loading state and visible/current native snapshot/version. No suspension separates the final guard from construction of the captured immutable source."
+    },
+    {
+      "scope": "picker-and-launch",
+      "decision": "PASS",
+      "reason": "After capture, the original mounted-registration check plus the new structural guard gate picker publication. The existing callback checks that same current registration and now refuses launch when structural discovery or ownership has begun. The native application-open callback and original error handling remain whole."
+    },
+    {
+      "scope": "structural-definition",
+      "decision": "PASS",
+      "reason": "The actual current document property covers structuralEditor, active discovery, blocked discovery, observed structural state and qualified-but-not-yet-checked current owner. canMutate includes its negation. These five additions do not change capability qualification, the native structural service or any draft/activation/journal contract."
+    },
+    {
+      "scope": "cancel-and-queue",
+      "decision": "PASS",
+      "reason": "The entire consumeReturning/consume/registration/require/validateRead tail is unchanged. Mounted registration revocation cancels its task/confirmation and removes only the exact entry; successful continuation clears task ownership before the next consume. Ordinary mutating results continue to remain pending while canMutate is false, without a legacy mutation or ACK workaround."
+    },
+    {
+      "scope": "mounted-native-two",
+      "decision": "PASS_SOURCE_ONLY",
+      "reason": "The tests use the genuine Any native fixture and actual AnyNativeEditorController in a foreground UIWindow. They register the original empty-queue consumer before publishing two explicit SDK-boundary fixture results. R2 callback plus didRoute, or one original consume call, must drain both results without repeated consume/revision assistance. They require native version change, exactly two unique durable additions, original body/style retention, completed original receipts and ACK disappearance, then reject mutation on duplicate callbacks."
+    },
+    {
+      "scope": "paired-any-warm-cold",
+      "decision": "PASS_SOURCE_ONLY",
+      "reason": "The separate journey launches the real Text Studio companion, checks actual Any rows/ACK/receipts, then terminates the source before the genuine cold callback. It observes pending result and absent native intent for five seconds before explicit saved-account and Space reopening. isolationRequireEngine only observes the selector; it does not select an engine. A fresh process, replay idempotence, second process restart and final genuine File Workshop context capture preserve the intended warm/cold and persistence boundaries."
+    }
+  ],
+  "preserved": {
+    "productionChangesOnlyFiveGuards": true,
+    "originalNativeMethods": 12,
+    "originalPairedUIMethods": 4,
+    "coordinatorNativeCASACKBodiesUnchanged": true,
+    "structuralOwnerFilesChanged": false,
+    "automaticAccountAuthentication": false,
+    "currentCapabilityActivated": false
+  },
+  "limits": [
+    "Source review only: no Swift compile, native invocation, UI run, source/ref mutation or additional acceptance gate.",
+    "Two mounted native tests explicitly use two producer fixture records and make no companion-execution or physical-gesture claim.",
+    "The distinct paired UI method is necessary for real companion/OS callback coverage and remains NOT_RUN.",
+    "Actual current native/App/UI/companion products, whole source/module membership and original runner admission must be bound independently before execution."
+  ],
+  "readiness": {
+    "nativeMounted2": "NOT_RUN",
+    "pairedAnyWarmCold1": "NOT_RUN",
+    "planReady": false,
+    "productFieldsRemainNull": true
+  },
+  "evidence": {
+    "inverseGit": "5833499a91d2f9426e52c675501831598232ab37",
+    "authorProofGit": "3473c73551ce510b37b452dfaff2291bf57d0c01",
+    "planGit": "7e2ea1b713d450de89cd720e89ce970113ceff8c"
+  }
+}

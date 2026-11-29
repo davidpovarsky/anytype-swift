@@ -1,0 +1,28 @@
+{
+  "schema": "pinkha-whole-source-offset-inverse-v1",
+  "path": "Tools/MiniApps/selection.py",
+  "mode": "100644",
+  "baseCommit": "a08d607ed142872fe348ab641a88160d832c757a",
+  "before": {
+    "bytes": 3706,
+    "sha256": "ef45ca8ee08848bd8bbd912bf60421c41c735155ebee9443bb2fe519a668b173",
+    "gitBlob": "72a823511b444901a1b3984c78cddcdf9b1eb6cc"
+  },
+  "after": {
+    "bytes": 4172,
+    "sha256": "97365cb9c31bd54222e4696ded79c8919511a94c271806bc7ac987967ee39951",
+    "gitBlob": "ba7b5b59a145d5e6b5b6b2fc31732900cfea5f2b"
+  },
+  "operations": [
+    {
+      "offset": 531,
+      "before": "TARGET_METHODS = {\n    \"AnytypeTests\": (PREPARE, VERIFY, ADAPTER),\n    \"PinkhaStage1AcceptanceUITests\": (UI_RETURN, UI_REPLAY),\n}\n",
+      "after": "MOUNTED_NATIVE_METHODS = (\n    \"NativeDocumentPublicationTests/testMountedMiniAppsLatestCallbackDrainsOlderResultBeforeItsOwnAcknowledgement\",\n    \"NativeDocumentPublicationTests/testMountedMiniAppsSingleConsumptionDrainsBothAlreadyPendingResults\",\n)\nANY_WARM_COLD = \"MiniAppsNativeAcceptanceUITests/testAnyTextStudioWarmReturnAndColdReturnAfterOriginalAccountReopen\"\nSWIFT_TESTING_METHODS = (PREPARE, VERIFY, ADAPTER)\nTARGET_METHODS = {\n    \"AnytypeTests\": (PREPARE, VERIFY, ADAPTER) + MOUNTED_NATIVE_METHODS,\n    \"PinkhaStage1AcceptanceUITests\": (UI_RETURN, UI_REPLAY, ANY_WARM_COLD),\n}\n"
+    },
+    {
+      "offset": 1369,
+      "before": "    return method + (\"()\" if target == \"AnytypeTests\" else \"\")",
+      "after": "    return method + (\"()\" if method in SWIFT_TESTING_METHODS else \"\")"
+    }
+  ]
+}

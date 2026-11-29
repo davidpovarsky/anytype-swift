@@ -1,6 +1,7 @@
 #if os(iOS)
 import Foundation
 import XCTest
+import UIKit
 import PinkhaKit
 import PinkhaAnyEngine
 import PinkhaAnyHost
@@ -919,6 +920,238 @@ extension NativeDocumentPublicationTests {
                 XCTAssertFalse(try XCTUnwrap(journal.load()).plan.completed)
                 XCTAssertEqual(try store.pendingResults(sourceAppID: request.source.appID).map(\.requestID), [request.id])
             }
+        }
+    }
+
+    /// These two cases exercise the real mounted UIKit coordinator, native
+    /// mutation/readback, durable receipt and SDK ACK. Only producer records are
+    /// supplied at the SDK boundary; companion execution belongs to the paired
+    /// UI cases and is never claimed by this fixture.
+    func testMountedMiniAppsLatestCallbackDrainsOlderResultBeforeItsOwnAcknowledgement() async throws {
+        executionTimeAllowance = 300
+        continueAfterFailure = false
+        try requireMountedMiniAppsInputs()
+        try await withDocument(expectedBuild: .pinkhaUnifiedV1) { fixture in
+            try await withMountedMiniAppsEditor(fixture) { editor in
+                let pair = try await mountedMiniAppsPair(fixture, editor: editor)
+                let router = AnyMiniAppsReturnRouter.shared
+                // Both records are real durable pending results. Receiving R2
+                // synchronously starts consumption of the older R1. The normal
+                // library routing callback then marks R2 navigating while that
+                // one existing task owns the document.
+                XCTAssertTrue(router.receive(try XCTUnwrap(pair.requests[1].callbackURL(for: pair.results[1]))))
+                router.didRoute(accountID: fixture.model.workspace.accountID,
+                    spaceID: fixture.model.workspace.spaceID, objectID: fixture.model.objectID)
+                XCTAssertNil(router.pendingObject(accountID: fixture.model.workspace.accountID,
+                    spaceID: fixture.model.workspace.spaceID),
+                    "R2 is already navigating; an unrelated navigation event must not be needed to drain it.")
+                try await verifyMountedMiniAppsPair(pair, fixture: fixture, editor: editor,
+                    reportName: "miniapps-mounted-latest-callback.json",
+                    trigger: "R2 callback followed synchronously by the original didRoute boundary")
+            }
+        }
+    }
+
+    func testMountedMiniAppsSingleConsumptionDrainsBothAlreadyPendingResults() async throws {
+        executionTimeAllowance = 300
+        continueAfterFailure = false
+        try requireMountedMiniAppsInputs()
+        try await withDocument(expectedBuild: .pinkhaUnifiedV1) { fixture in
+            try await withMountedMiniAppsEditor(fixture) { editor in
+                let pair = try await mountedMiniAppsPair(fixture, editor: editor)
+                // No callbacks, synthetic revision events or repeated consumes
+                // help the second result. Only successful task completion may
+                // continue the original coordinator after its task is cleared.
+                fixture.model.consumeMiniAppsResults()
+                try await verifyMountedMiniAppsPair(pair, fixture: fixture, editor: editor,
+                    reportName: "miniapps-mounted-single-consume.json",
+                    trigger: "one original consumeMiniAppsResults call with two pending results")
+            }
+        }
+    }
+
+    private struct MountedMiniAppsPair {
+        let store: MiniAppBridgeStore
+        let before: AnyEditorRead
+        let requests: [MiniAppInvocation]
+        let results: [MiniAppResult]
+        let journals: [AnyMiniAppsJournal]
+        let texts: [String]
+        let owner: UUID
+    }
+
+    private func requireMountedMiniAppsInputs() throws {
+        let environment = ProcessInfo.processInfo.environment
+        guard environment["PINKHA_SIMULATOR_UI_DISPOSABLE"] == "1",
+              let bundle = environment["PINKHA_MINIAPPS_SOURCE_BUNDLE"], !bundle.isEmpty,
+              bundle == Bundle.main.bundleIdentifier,
+              AnyEmbeddedBuild.linked == .pinkhaUnifiedV1 else {
+            XCTFail("The mounted native fixture requires the explicitly owned current unified App.")
+            throw AnyNativeApplicationError.invalidConfiguration
+        }
+        for (key, length) in [("PINKHA_MINIAPPS_SOURCE_SHA", 40),
+                              ("PINKHA_CURRENT_NATIVE_SOURCE_MANIFEST_SHA256", 64),
+                              ("PINKHA_CURRENT_NATIVE_PRODUCTS_SHA256", 64)] {
+            let value = try XCTUnwrap(environment[key])
+            guard value.range(of: "^[a-f0-9]{\(length)}$", options: .regularExpression) != nil else {
+                XCTFail("An actual source/product binding is required: " + key)
+                throw AnyNativeApplicationError.invalidConfiguration
+            }
+        }
+        guard let runID = environment["PINKHA_MINIAPPS_EXECUTION_ID"], !runID.isEmpty else {
+            throw AnyNativeApplicationError.invalidConfiguration
+        }
+        _ = try MiniAppBridgeStore(appGroupIdentifier: "group.com.itorah.shared")
+    }
+
+    private func withMountedMiniAppsEditor(
+        _ fixture: NativePublicationFixture,
+        body: @MainActor (AnyNativeEditorController) async throws -> Void
+    ) async throws {
+        fixture.model.unmount()
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive })
+        let previousKeyWindow = scene.windows.first { $0.isKeyWindow }
+        let window = UIWindow(windowScene: scene)
+        // Mount the actual controller without the surrounding SwiftUI view's
+        // revision/foreground retry handlers. Those real UI handlers are covered
+        // by paired UI; here they must not conceal a missing task continuation.
+        let editor = AnyNativeEditorController(presentation: fixture.model)
+        let host = UINavigationController(rootViewController: editor)
+        window.rootViewController = host
+        window.makeKeyAndVisible()
+        host.view.layoutIfNeeded()
+        defer {
+            fixture.model.unmount()
+            window.isHidden = true
+            window.rootViewController = nil
+            previousKeyWindow?.makeKeyAndVisible()
+        }
+        try await mountedMiniAppsWait("The original UIKit editor never acquired its foreground mount.") {
+            editor.viewIfLoaded?.window === window &&
+                fixture.model.surface === editor && fixture.model.isMounted &&
+                fixture.model.canMutate && !fixture.model.isLoading && !fixture.model.hasPendingEdits &&
+                editor.isBlockVisible(fixture.blockID)
+        }
+        XCTAssertTrue(fixture.model.surface === editor)
+        // The actual SwiftUI document performs this original registration on
+        // appearance. Do it before this fixture publishes either result, then
+        // leave its revision/foreground retry callbacks out of the drain test.
+        fixture.model.consumeMiniAppsResults()
+        try await body(editor)
+    }
+
+    private func mountedMiniAppsPair(
+        _ fixture: NativePublicationFixture, editor: AnyNativeEditorController
+    ) async throws -> MountedMiniAppsPair {
+        let captured = try await AnyMiniAppsCapturedContext.capture(document: fixture.model, editor: editor)
+        let before = try await fixture.read()
+        let store = try MiniAppBridgeStore(appGroupIdentifier: "group.com.itorah.shared")
+        let created = Date()
+        let suffix = UUID().uuidString
+        let texts = ["Mounted older R1 " + suffix, "Mounted newer R2 " + suffix]
+        let requests = texts.enumerated().map { index, _ in
+            MiniAppInvocation(appID: "native-mounted-coordinator-boundary-fixture",
+                source: captured.source, inputs: captured.inputs, operation: .insert,
+                callbacks: AnyMiniAppsCodec.callbacks, createdAt: created.addingTimeInterval(Double(index) / 1_000))
+        }
+        let results = zip(requests, texts).map {
+            MiniAppResult(requestID: $0.0.id, operation: .insert, items: [.init(kind: .text, text: $0.1)])
+        }
+        let journals = try zip(requests, results).map {
+            try AnyMiniAppsJournal(request: $0.0, result: $0.1,
+                workspace: fixture.model.workspace, objectID: fixture.model.objectID)
+        }
+        for journal in journals { XCTAssertNil(try journal.load(), "The native receipts must be produced by the real applier.") }
+        for (request, result) in zip(requests, results) {
+            try store.enqueue(request)
+            try store.complete(result)
+        }
+        let ids = Set(requests.map(\.id))
+        XCTAssertEqual(try store.pendingResults(sourceAppID: captured.source.appID)
+            .filter { ids.contains($0.requestID) }.map(\.requestID), requests.map(\.id))
+        return .init(store: store, before: before, requests: requests, results: results,
+            journals: journals, texts: texts, owner: fixture.model.mountedOwnerID)
+    }
+
+    private func verifyMountedMiniAppsPair(
+        _ pair: MountedMiniAppsPair, fixture: NativePublicationFixture,
+        editor: AnyNativeEditorController, reportName: String, trigger: String
+    ) async throws {
+        let ids = Set(pair.requests.map(\.id))
+        try await mountedMiniAppsWait("A successful mounted R1 did not drain the pending R2.") {
+            let pending = try pair.store.pendingResults(sourceAppID: pair.requests[0].source.appID)
+            return !pending.contains { ids.contains($0.requestID) }
+        }
+        XCTAssertEqual(fixture.model.mountedOwnerID, pair.owner)
+        XCTAssertTrue(fixture.model.surface === editor && editor.isForegroundMounted)
+        let after = try await fixture.read()
+        XCTAssertNotEqual(after.nativeVersion, pair.before.nativeVersion)
+        XCTAssertEqual(after.snapshot.depthFirstIDs.count, pair.before.snapshot.depthFirstIDs.count + 2)
+        XCTAssertEqual(Set(after.snapshot.depthFirstIDs).count, after.snapshot.depthFirstIDs.count)
+        let oldBlock = try XCTUnwrap(pair.before.snapshot.blocks.first { $0.id == fixture.blockID })
+        let newBlock = try XCTUnwrap(after.snapshot.blocks.first { $0.id == fixture.blockID })
+        XCTAssertEqual(newBlock.text, oldBlock.text)
+        XCTAssertEqual(newBlock.native["style"], oldBlock.native["style"])
+        var actualReceipts: [[String: Any]] = []
+        for index in pair.requests.indices {
+            let receipt = try XCTUnwrap(pair.journals[index].load())
+            XCTAssertTrue(receipt.plan.completed)
+            let added = after.snapshot.blocks.filter { $0.text == pair.texts[index] }
+            XCTAssertEqual(added.count, 1)
+            XCTAssertEqual(Set(receipt.plan.insertedBlocks.values), Set(added.map(\.id)))
+            let receiptBytes = try Data(contentsOf: pair.journals[index].url)
+            actualReceipts.append([
+                "requestID": pair.requests[index].id.uuidString.lowercased(),
+                "nativeBlockIDs": added.map(\.id),
+                "receiptSHA256": AnyContentDigest.sha256(receiptBytes),
+                "wholeOriginalReceiptBase64": receiptBytes.base64EncodedString()
+            ])
+        }
+        XCTAssertEqual(fixture.model.read?.snapshot.blocks, after.snapshot.blocks)
+        XCTAssertNil(AnyMiniAppsReturnRouter.shared.pendingObject(accountID: fixture.model.workspace.accountID,
+            spaceID: fixture.model.workspace.spaceID))
+        // Re-deliver both genuine local callback identities. These already
+        // acknowledged requests may not schedule another native mutation.
+        for (request, result) in zip(pair.requests, pair.results) {
+            XCTAssertTrue(AnyMiniAppsReturnRouter.shared.receive(try XCTUnwrap(request.callbackURL(for: result))))
+        }
+        let replayed = try await fixture.read()
+        XCTAssertEqual(replayed.nativeVersion, after.nativeVersion)
+        XCTAssertEqual(replayed.snapshot.blocks, after.snapshot.blocks)
+        let environment = ProcessInfo.processInfo.environment
+        let report: [String: Any] = [
+            "status": "ACTUAL_MOUNTED_NATIVE_COORDINATOR_PASS",
+            "sourceSHA": try XCTUnwrap(environment["PINKHA_MINIAPPS_SOURCE_SHA"]),
+            "nativeSourceManifestSHA256": try XCTUnwrap(environment["PINKHA_CURRENT_NATIVE_SOURCE_MANIFEST_SHA256"]),
+            "nativeProductsSHA256": try XCTUnwrap(environment["PINKHA_CURRENT_NATIVE_PRODUCTS_SHA256"]),
+            "runID": try XCTUnwrap(environment["PINKHA_MINIAPPS_EXECUTION_ID"]),
+            "trigger": trigger, "engine": "any", "actualUIKitController": String(describing: type(of: editor)),
+            "accountID": fixture.model.workspace.accountID, "spaceID": fixture.model.workspace.spaceID,
+            "documentID": fixture.model.objectID, "nativeVersionBefore": pair.before.nativeVersion,
+            "nativeVersionAfter": after.nativeVersion, "originalBlockID": fixture.blockID,
+            "returnedTexts": pair.texts, "actualReceipts": actualReceipts,
+            "producerBoundaryFixtureRecords": 2, "companionExecutionClaim": false,
+            "physicalGestureClaim": false, "callbackReplays": 2
+        ]
+        let support = try FileManager.default.url(for: .applicationSupportDirectory,
+            in: .userDomainMask, appropriateFor: nil, create: true)
+        let output = support.appendingPathComponent(reportName)
+        try JSONSerialization.data(withJSONObject: report, options: [.sortedKeys])
+            .write(to: output, options: .withoutOverwriting)
+    }
+
+    private func mountedMiniAppsWait(
+        _ message: String, _ predicate: @MainActor () throws -> Bool
+    ) async throws {
+        let clock = ContinuousClock(), deadline = clock.now.advanced(by: .seconds(60))
+        while try !predicate() {
+            try Task.checkCancellation()
+            guard clock.now < deadline else {
+                XCTFail(message)
+                throw NativePublicationGateError.timeout
+            }
+            try await Task.sleep(for: .milliseconds(20))
         }
     }
 

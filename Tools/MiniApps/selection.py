@@ -13,9 +13,15 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "Tools/AnyEnginePort"))
 from native_ui_transition_contract import enumerated_identifiers
 
+MOUNTED_NATIVE_METHODS = (
+    "NativeDocumentPublicationTests/testMountedMiniAppsLatestCallbackDrainsOlderResultBeforeItsOwnAcknowledgement",
+    "NativeDocumentPublicationTests/testMountedMiniAppsSingleConsumptionDrainsBothAlreadyPendingResults",
+)
+ANY_WARM_COLD = "MiniAppsNativeAcceptanceUITests/testAnyTextStudioWarmReturnAndColdReturnAfterOriginalAccountReopen"
+SWIFT_TESTING_METHODS = (PREPARE, VERIFY, ADAPTER)
 TARGET_METHODS = {
-    "AnytypeTests": (PREPARE, VERIFY, ADAPTER),
-    "PinkhaStage1AcceptanceUITests": (UI_RETURN, UI_REPLAY),
+    "AnytypeTests": (PREPARE, VERIFY, ADAPTER) + MOUNTED_NATIVE_METHODS,
+    "PinkhaStage1AcceptanceUITests": (UI_RETURN, UI_REPLAY, ANY_WARM_COLD),
 }
 
 
@@ -27,7 +33,7 @@ def require(condition, message):
 def selector(target, method):
     require(target in TARGET_METHODS and method in TARGET_METHODS[target],
             "Unknown MiniApps target/method pair")
-    return method + ("()" if target == "AnytypeTests" else "")
+    return method + ("()" if method in SWIFT_TESTING_METHODS else "")
 
 
 def configure_tests(original, destination, environment, target, method):

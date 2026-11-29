@@ -166,6 +166,7 @@ final class AnyNativeMiniAppsCoordinator {
                 let captured = try await AnyMiniAppsCapturedContext.capture(
                     document: document, editor: editor, additionalInputs: additionalInputs)
                 try require(entry, document: document)
+                guard !document.blocksLegacyStructuralAccess else { throw AnyHostError.changedDocument }
                 let picker = PinkhaMiniAppsPresentation.makePicker(store: store, source: captured.source,
                     inputs: captured.inputs,
                     operation: captured.source.selection?.text.isEmpty == false ? .replaceSelection : .insert,
@@ -173,6 +174,7 @@ final class AnyNativeMiniAppsCoordinator {
                         guard let self, let document, let entry else { return }
                         do { try self.require(entry, document: document) }
                         catch { return }
+                        guard !document.blocksLegacyStructuralAccess else { return }
                         UIApplication.shared.open(url, options: [:]) { opened in
                             guard !opened else { return }
                             Task { @MainActor [weak document, weak entry] in

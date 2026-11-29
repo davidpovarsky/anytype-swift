@@ -1,0 +1,152 @@
+{
+  "schema": "pinkha-current-mounted-miniapps-source-proof-v1",
+  "status": "SOURCE_REVIEW_READY_RUNTIME_NOT_RUN",
+  "repository": "davidpovarsky/anytype-swift",
+  "primaryBaseCommit": "a08d607ed142872fe348ab641a88160d832c757a",
+  "sourcePaths": [
+    {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyMiniAppsContext.swift",
+      "before": {
+        "bytes": 8312,
+        "sha256": "04639fa6c744784791bc56341f321a511d5b03d086739bc082ab31bc4b6ac307",
+        "gitBlob": "2f31e2cafdf226bfacf8ba570fdf8b224ab5013e",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 8503,
+        "sha256": "a3bf37fce3eb2ab29e2a6345326f4f86cfd1f730d4e6a46ec75ed1ab2c07e6af",
+        "gitBlob": "db73c83a7e1a6a95f00e7db48cba865a9f89cda3",
+        "mode": "100644"
+      },
+      "operations": 3
+    },
+    {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeMiniApps.swift",
+      "before": {
+        "bytes": 18375,
+        "sha256": "857f8782cb7ac93d306f2951fa766fbfa5c627dd0f19107888200ac19f3ff3a7",
+        "gitBlob": "51985de3df72f600e8867cb44642b223f81eea56",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 18565,
+        "sha256": "9f7033655764f1a3251aeb911895026fa25ad08fcae848a34f5907d799fa46ce",
+        "gitBlob": "a68acdf48c61a71f8bef855b686c2c3073b95dee",
+        "mode": "100644"
+      },
+      "operations": 2
+    },
+    {
+      "path": "Modules/PinkhaAnyNative/Tests/PinkhaAnyNativeTests/NativeDocumentPublicationTests.swift",
+      "before": {
+        "bytes": 55723,
+        "sha256": "842750288b50b1c1356eb85e26febf3d978202c394e1c7d59e5222249bdffef4",
+        "gitBlob": "b9cd41ec5fd5a9cfa369510315df5e72dd46cc33",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 69388,
+        "sha256": "8d2023111a02be1414dca4123224fe326c929b6b960f7cce7f0164464e38e15b",
+        "gitBlob": "6b898566cd12178aae3413ed3b24946e8ed81be8",
+        "mode": "100644"
+      },
+      "operations": 2
+    },
+    {
+      "path": "PinkhaStage1Acceptance/Tests/MiniAppsNativeAcceptanceUITests.swift",
+      "before": {
+        "bytes": 45103,
+        "sha256": "53f5f9789b8f646c221b93cc92817cd8afa742d80a8c3531b9f1e9ee0f0b3ec1",
+        "gitBlob": "cc4d2ba69709f1796ced5997465652e3af2ba14f",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 60112,
+        "sha256": "19a19e6b1fe12b9cee72b00d90d52146a8fd6943ede32c3e85b23daacc19e308",
+        "gitBlob": "a3c9b5ee41b4007997734a63a57ad0a9e9db7291",
+        "mode": "100644"
+      },
+      "operations": 1
+    }
+  ],
+  "totalOperations": 8,
+  "wholePrimaryBeforeImages": true,
+  "allForwardAndReverse": true,
+  "production": {
+    "newLegacyStructuralAccessChecks": 5,
+    "coordinatorConsumeReturningThroughEndWholeUnchanged": true,
+    "unchangedResultApplier": {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyMiniAppsResultApplier.swift",
+      "bytes": 17235,
+      "sha256": "c25abfe724ffe0f303bad47bf07b77d7957a682ff2473e2ca825ddf11774d55c",
+      "gitBlob": "c5f55cca1e9e36d2e13740f234cb5dc9f0b36809"
+    },
+    "noAutomaticAccountSelection": true,
+    "noStructuralCapabilityActivation": true
+  },
+  "originalTests": {
+    "native": [
+      "testAcknowledgedNativeEditsRetireOlderReadsAndKeepUndo",
+      "testStaleReadFailureAndDeferCannotReplaceNewOwnerState",
+      "testTypingAndCompositionBackToBaseDuringNativeSaveRetainNewRevision",
+      "testSemanticAnchorCancelCaptureEditsResolveAndUndoUseRealNativeStore",
+      "testSemanticAnchorStaleIntentAndRetiredReadbackCannotWriteOrPublishAgain",
+      "testSemanticSourceLinksPersistCanonicalIdentityAndRejectMissingOrForeignTargets",
+      "testNativeBinRestoresExactObjectAndBodyAndRejectsRetiredPresentation",
+      "testMiniAppsNativeReplacementPreservesFormattingAndAcknowledgesAfterReadback",
+      "testMiniAppsNativeReturnPreservesNewerContentAndCreatesOneDurableResultBlock",
+      "testMiniAppsNativeFileReturnReadsExactStoredBytesBeforeAcknowledging",
+      "testRetiredMiniAppsDocumentCannotWriteOrAcknowledgeItsNativeReturn",
+      "testIssuedMiniAppsNativeMutationDoesNotAppendAfterLaterUserEdit"
+    ],
+    "pairedUI": [
+      "testNativeEditorPickerTextStudioReturnAndColdReopen",
+      "testDuplicateCallbackDoesNotInsertAgain",
+      "testNativeFilesRoundTripColdReopenCancelAndReplay",
+      "testPendingReturnsRespectEngineAndAccountAcrossColdReopen"
+    ],
+    "allOriginalTestAndHelperBytesPreservedByExactAdditiveInverses": true
+  },
+  "newTests": {
+    "native": [
+      "testMountedMiniAppsLatestCallbackDrainsOlderResultBeforeItsOwnAcknowledgement",
+      "testMountedMiniAppsSingleConsumptionDrainsBothAlreadyPendingResults"
+    ],
+    "pairedUI": [
+      "testAnyTextStudioWarmReturnAndColdReturnAfterOriginalAccountReopen"
+    ]
+  },
+  "originalTestTargetMembership": {
+    "native": "AnytypeTests",
+    "pairedUI": "PinkhaStage1AcceptanceUITests",
+    "nativeSourcePBXGit": "948536b8f2dc5544f43ca99035c501f906809dce",
+    "additionalPBXSourceMembershipNeeded": false
+  },
+  "sourceReviewFindings": [
+    "The bare UIKit mount needs the original empty-queue consume registration before producer-boundary fixtures are published; added explicitly, with no repeated consume while results are pending.",
+    "Native drain fixtures use the actual current native service, real UIKit owner, durable SDK records and native receipt/ACK. Their two producer records are explicitly fixtures; they do not certify companion execution.",
+    "The separate Any warm/cold test executes the real companion via OS callbacks, refuses ACK and native return receipt before account authentication, then uses ordinary saved-account and Space UI.",
+    "Original Heart automatic cold-return test and all existing queue/structural/mutation/CAS/ACK bodies remain unchanged."
+  ],
+  "actualResults": {
+    "swiftCompile": "NOT_RUN",
+    "nativeMounted2": "NOT_RUN",
+    "pairedAnyWarmCold1": "NOT_RUN",
+    "currentNativeProducts": null,
+    "currentAppProducts": null,
+    "currentCompanionProducts": null
+  },
+  "ownerRefresh": {
+    "task": "1220545194715722",
+    "modifiedAt": "2026-11-29T16:37:21.382Z",
+    "notesSHA256": "d691738a52f41f3f73d2e8aa6c748b3cf5cee049f4e481ed70d07f22aa0c6355",
+    "notesUnchanged": true,
+    "commentRows": 10,
+    "latestComment": [
+      {
+        "gid": "1220992669304224",
+        "created_at": "2026-11-29T16:37:21.382Z"
+      }
+    ]
+  }
+}

@@ -450,6 +450,235 @@ final class MiniAppsNativeAcceptanceUITests: XCTestCase {
         source.terminate()
     }
 
+    /// Real companion execution in Any, including the original cold-start
+    /// authentication boundary. Reopening a saved account is an explicit user
+    /// action; a callback never selects or authenticates an account for the user.
+    func testAnyTextStudioWarmReturnAndColdReturnAfterOriginalAccountReopen() async throws {
+        executionTimeAllowance = 1_200
+        let environment = ProcessInfo.processInfo.environment
+        let shared = URL(fileURLWithPath: try XCTUnwrap(environment["PINKHA_MINIAPPS_SHARED_BRIDGE"]))
+        let sourceData = URL(fileURLWithPath: try XCTUnwrap(environment["PINKHA_MINIAPPS_SOURCE_DATA"]))
+        let nonce = UUID().uuidString
+        let spaceTitle = "Any warm cold Space " + nonce, documentTitle = "Any warm cold document " + nonce
+        let originalText = "Original Any text " + nonce
+        let warmText = "Any warm return 🙂 " + nonce, coldText = "Any cold return שלום " + nonce
+
+        companion.launch()
+        XCTAssertTrue(companion.buttons["hanlin-apps-add"].firstMatch.waitForExistence(timeout: 45))
+        // The original FileWorkshop installation supplies the final genuine
+        // native context read; no file-return test or fabricated catalog is used.
+        try fwInstall()
+        source.launch()
+        try openSource()
+        let initialProcess = try sourceProcessIdentity()
+        try await isolationSelectEngine("any")
+        let originalBlock = try await isolationCreateAnyDocument(
+            space: spaceTitle, title: documentTitle, text: originalText)
+
+        let warm = try await isolationLaunch(shared, engine: "any", appID: "nativeapp.textstudio")
+        let owner = try isolationScope(warm.request, engine: "any")
+        let initialBlocks = try anyReturnCapturedBlocks(warm.request, texts: [originalText],
+            originalBlock: originalBlock)
+        let warmJournal = try anyReturnJournalURL(warm.request, sourceData: sourceData)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: warmJournal.path))
+        try isolationFillTextStudio(warmText)
+        try await fwWait(timeout: .seconds(10)) {
+            self.source.state == .runningBackground || self.source.state == .runningBackgroundSuspended
+        }
+        try isolationReturnTextStudio()
+        XCTAssertTrue(source.wait(for: .runningForeground, timeout: 90))
+        try await isolationRequireEngine("any")
+        let warmRows = try await isolationAnyRows([originalText, warmText], originalBlock: originalBlock)
+        let warmSaved = try await fwAcknowledged(warm.request.id, shared)
+        XCTAssertEqual(warmSaved.result?.status, "success")
+        XCTAssertEqual(warmSaved.result?.items.compactMap(\.text), [warmText])
+        let warmReceipt = try anyReturnReceipt(warm.request, sourceData: sourceData)
+
+        // The original Heart toolbar exposes the actual PID. Inspect it only
+        // after the Any callback/ACK/visible result have already succeeded.
+        try await isolationSelectEngine("heart")
+        try openSource()
+        XCTAssertEqual(try sourceProcessIdentity(), initialProcess)
+        try await isolationSelectEngine("any")
+        try await anyReturnVisibleDocument(title: documentTitle, texts: [originalText, warmText],
+            originalBlock: originalBlock)
+
+        let cold = try await isolationLaunch(shared, engine: "any", appID: "nativeapp.textstudio")
+        let coldOwner = try isolationScope(cold.request, engine: "any")
+        XCTAssertEqual(coldOwner.account, owner.account); XCTAssertEqual(coldOwner.space, owner.space)
+        XCTAssertEqual(cold.request.source.documentID, warm.request.source.documentID)
+        let warmNativeBlocks = try anyReturnCapturedBlocks(cold.request,
+            texts: [originalText, warmText], originalBlock: originalBlock)
+        XCTAssertEqual(Set(warmNativeBlocks.map { "any-native-block-" + $0.id }), Set(warmRows))
+        XCTAssertNotEqual(cold.request.source.metadata["anytype.nativeVersion"],
+            warm.request.source.metadata["anytype.nativeVersion"])
+        let coldJournal = try anyReturnJournalURL(cold.request, sourceData: sourceData)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: coldJournal.path))
+        source.terminate()
+        XCTAssertTrue(source.wait(for: .notRunning, timeout: 20))
+        XCTAssertTrue(companion.wait(for: .runningForeground, timeout: 20))
+        try isolationFillTextStudio(coldText)
+        try isolationReturnTextStudio()
+        // No source.launch, engine selection, account opening or document link
+        // assists the real OS callback before these cold-launch observations.
+        XCTAssertTrue(source.wait(for: .runningForeground, timeout: 90))
+        try await isolationRequireEngine("any")
+        let savedAccount = source.buttons.matching(identifier: "any-native-saved-account")
+            .matching(NSPredicate(format: "label CONTAINS %@", String(owner.account.suffix(8))))
+        XCTAssertTrue(savedAccount.firstMatch.waitForExistence(timeout: 90))
+        XCTAssertEqual(savedAccount.count, 1)
+        XCTAssertFalse(source.descendants(matching: .any).matching(identifier: "any-native-editor-blocks").firstMatch.exists)
+        let pendingClock = ContinuousClock(), pendingDeadline = pendingClock.now.advanced(by: .seconds(5))
+        repeat {
+            let record = try isolationRecord(cold.request.id, shared)
+            XCTAssertEqual(record.result?.status, "success")
+            XCTAssertFalse(record.acknowledged)
+            // The actual applier journals its intent before any native dispatch.
+            // Absence here certifies this return has not started a native write;
+            // it makes no claim about unrelated account background activity.
+            XCTAssertFalse(FileManager.default.fileExists(atPath: coldJournal.path))
+            try await Task.sleep(for: .milliseconds(200))
+        } while pendingClock.now < pendingDeadline
+        let pendingPath = shared.appendingPathComponent("requests")
+            .appendingPathComponent(cold.request.id.uuidString.lowercased() + ".json")
+        let pendingBytes = try Data(contentsOf: pendingPath)
+        let pendingOriginal = try XCTUnwrap(String(data: pendingBytes, encoding: .utf8))
+        screenshot("miniapps-any-cold-return-awaiting-original-account")
+
+        // Required real user interaction: reopen the original saved account and
+        // its original Space. The pending callback alone must then route the
+        // exact document; no document button or deep link helps this step.
+        try isolationTap(savedAccount.firstMatch)
+        try isolationTap(source.buttons[spaceTitle].firstMatch, timeout: 90)
+        let coldRows = try await isolationAnyRows([originalText, warmText, coldText],
+            originalBlock: originalBlock)
+        let coldSaved = try await fwAcknowledged(cold.request.id, shared)
+        XCTAssertEqual(coldSaved.result?.status, "success")
+        XCTAssertEqual(coldSaved.result?.items.compactMap(\.text), [coldText])
+        let coldReceipt = try anyReturnReceipt(cold.request, sourceData: sourceData)
+        screenshot("miniapps-any-cold-return-acknowledged-after-real-account-open")
+
+        try await isolationSelectEngine("heart")
+        try openSource()
+        let coldProcess = try sourceProcessIdentity()
+        XCTAssertNotEqual(coldProcess, initialProcess, "The cold callback must use a new actual process.")
+        try await isolationSelectEngine("any")
+        try await anyReturnVisibleDocument(title: documentTitle,
+            texts: [originalText, warmText, coldText], originalBlock: originalBlock)
+        for original in [warm, cold] {
+            XCUIDevice.shared.system.open(try isolationCallback(original.request))
+            XCTAssertTrue(source.wait(for: .runningForeground, timeout: 90))
+            try await isolationRequireEngine("any")
+            let replayed = try await isolationAnyRows([originalText, warmText, coldText],
+                originalBlock: originalBlock)
+            XCTAssertEqual(replayed, coldRows)
+            XCTAssertTrue(try isolationRecord(original.request.id, shared).acknowledged)
+        }
+
+        // A second genuine process restart proves persistence after both ACKs.
+        // With no pending callback, ordinary account/Space/document navigation
+        // is expected and is disclosed separately from callback routing.
+        source.terminate()
+        XCTAssertTrue(source.wait(for: .notRunning, timeout: 20))
+        source.launch()
+        try await isolationRequireEngine("any")
+        try await isolationOpenAny(account: owner.account, space: spaceTitle, title: documentTitle)
+        let reopenedRows = try await isolationAnyRows([originalText, warmText, coldText],
+            originalBlock: originalBlock)
+        XCTAssertEqual(reopenedRows, coldRows)
+        let nativeRead = try await isolationLaunch(shared, engine: "any",
+            appID: "org.itorah.miniapps.fileworkshop")
+        let readOwner = try isolationScope(nativeRead.request, engine: "any")
+        XCTAssertEqual(readOwner.account, owner.account); XCTAssertEqual(readOwner.space, owner.space)
+        XCTAssertEqual(nativeRead.request.source.documentID, warm.request.source.documentID)
+        let coldNativeBlocks = try anyReturnCapturedBlocks(nativeRead.request,
+            texts: [originalText, warmText, coldText], originalBlock: originalBlock)
+        XCTAssertEqual(Set(coldNativeBlocks.map { "any-native-block-" + $0.id }), Set(coldRows))
+        try fwPress("fileworkshop.cancel")
+        XCTAssertTrue(source.wait(for: .runningForeground, timeout: 90))
+        let readCancelled = try await fwAcknowledged(nativeRead.request.id, shared)
+        XCTAssertEqual(readCancelled.result?.status, "cancelled")
+        let finalRows = try await isolationAnyRows([originalText, warmText, coldText],
+            originalBlock: originalBlock)
+        XCTAssertEqual(finalRows, coldRows)
+
+        let report: [String: Any] = [
+            "status": "REAL_ANY_WARM_COLD_MINIAPPS_UI_PASS",
+            "sourceSHA": try XCTUnwrap(fixture["sourceSHA"]), "runID": try XCTUnwrap(fixture["runID"]),
+            "warmRequestID": warm.request.id.uuidString.lowercased(),
+            "coldRequestID": cold.request.id.uuidString.lowercased(),
+            "nativeReadRequestID": nativeRead.request.id.uuidString.lowercased(),
+            "accountID": owner.account, "spaceID": owner.space,
+            "documentID": try XCTUnwrap(warm.request.source.documentID),
+            "originalBlock": originalBlock, "warmRows": warmRows, "coldRows": coldRows,
+            "initialNativeBlocks": initialBlocks.map(\.id), "finalNativeBlocks": coldNativeBlocks.map(\.id),
+            "originalText": originalText, "warmText": warmText, "coldText": coldText,
+            "warmProcess": initialProcess, "coldProcess": coldProcess,
+            "coldRequiredUserInteraction": ["open original saved account", "open original Space"],
+            "coldDocumentSelectionWasAutomaticAfterAuthentication": true,
+            "coldPendingRecordJSON": pendingOriginal, "coldPendingRecordSHA256": fwDigest(pendingBytes),
+            "returnIntentJournalAbsentBeforeAuthentication": true,
+            "warmOriginalReceipt": warmReceipt, "coldOriginalReceipt": coldReceipt,
+            "finalNativeVersion": try XCTUnwrap(nativeRead.request.source.metadata["anytype.nativeVersion"]),
+            "finalNativeBlocksJSON": try XCTUnwrap(nativeRead.request.source.metadata["anytype.blocks"]),
+            "callbackReplays": 2, "sourceProcessRestarts": 2,
+            "syntheticRequests": 0, "syntheticResults": 0, "directNativeTestMutations": 0
+        ]
+        try JSONSerialization.data(withJSONObject: report, options: [.sortedKeys])
+            .write(to: shared.appendingPathComponent("miniapps-any-warm-cold-report.json"), options: .withoutOverwriting)
+        try await isolationSignOutAny()
+        try await isolationSelectEngine("heart")
+        try openSource()
+        source.terminate()
+    }
+
+    private struct AnyReturnCapturedBlock: Decodable { let id: String; let text: String }
+
+    private func anyReturnCapturedBlocks(_ request: FWRequest, texts: [String],
+                                         originalBlock: String) throws -> [AnyReturnCapturedBlock] {
+        let raw = try XCTUnwrap(request.source.metadata["anytype.blocks"])
+        let values = try JSONDecoder().decode([AnyReturnCapturedBlock].self, from: Data(raw.utf8))
+        XCTAssertEqual(values.count, texts.count); XCTAssertEqual(Set(values.map(\.text)), Set(texts))
+        XCTAssertEqual(Set(values.map(\.id)).count, values.count)
+        XCTAssertTrue(values.contains { "any-native-block-" + $0.id == originalBlock })
+        XCTAssertFalse(try XCTUnwrap(request.source.metadata["anytype.nativeVersion"]).isEmpty)
+        return values
+    }
+
+    private func anyReturnJournalURL(_ request: FWRequest, sourceData: URL) throws -> URL {
+        let owner = try isolationScope(request, engine: "any")
+        let scope = ["any", owner.account, owner.space, try XCTUnwrap(request.source.documentID)]
+        let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
+        let digest = fwDigest(try encoder.encode(scope))
+        return sourceData.appendingPathComponent("Library/Application Support/MiniAppsReceipts/any")
+            .appendingPathComponent(digest)
+            .appendingPathComponent(request.id.uuidString.lowercased() + ".json")
+    }
+
+    private func anyReturnReceipt(_ request: FWRequest, sourceData: URL) throws -> [String: Any] {
+        let path = try anyReturnJournalURL(request, sourceData: sourceData)
+        let metadata = try path.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey])
+        guard metadata.isRegularFile == true, metadata.isSymbolicLink != true,
+              let size = metadata.fileSize, size <= 2 << 20 else {
+            XCTFail("The native MiniApps receipt is not a bounded regular file.")
+            throw NSError(domain: "AnyMiniAppsReturnAcceptance", code: 1)
+        }
+        let bytes = try Data(contentsOf: path)
+        let receipt = try XCTUnwrap(JSONSerialization.jsonObject(with: bytes) as? [String: Any])
+        let plan = try XCTUnwrap(receipt["plan"] as? [String: Any])
+        XCTAssertEqual(plan["completed"] as? Bool, true)
+        return ["sha256": fwDigest(bytes), "wholeOriginalJSON": try XCTUnwrap(String(data: bytes, encoding: .utf8))]
+    }
+
+    private func anyReturnVisibleDocument(title: String, texts: [String],
+                                          originalBlock: String) async throws {
+        let rows = source.textViews.matching(NSPredicate(format: "identifier BEGINSWITH %@", "any-native-block-"))
+        let document = source.buttons[title].firstMatch
+        try await fwWait(timeout: .seconds(90)) { rows.count > 0 || (document.exists && document.isHittable) }
+        if rows.count == 0 { try isolationTap(document) }
+        _ = try await isolationAnyRows(texts, originalBlock: originalBlock)
+    }
+
     private func isolationTap(_ control: XCUIElement, timeout: TimeInterval = 60) throws {
         let predicate = NSPredicate(format: "exists == true AND enabled == true AND hittable == true")
         let result = XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: predicate, object: control)], timeout: timeout)

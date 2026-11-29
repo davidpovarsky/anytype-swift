@@ -1,0 +1,128 @@
+{
+  "schema": "pinkha-current-mounted-miniapps-source-handoff-v1",
+  "status": "SOURCE_REVIEW_READY_EXECUTION_INACTIVE",
+  "repository": "davidpovarsky/anytype-swift",
+  "baseCommit": "a08d607ed142872fe348ab641a88160d832c757a",
+  "sourcePaths": [
+    {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyMiniAppsContext.swift",
+      "before": {
+        "bytes": 8312,
+        "sha256": "04639fa6c744784791bc56341f321a511d5b03d086739bc082ab31bc4b6ac307",
+        "gitBlob": "2f31e2cafdf226bfacf8ba570fdf8b224ab5013e",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 8503,
+        "sha256": "a3bf37fce3eb2ab29e2a6345326f4f86cfd1f730d4e6a46ec75ed1ab2c07e6af",
+        "gitBlob": "db73c83a7e1a6a95f00e7db48cba865a9f89cda3",
+        "mode": "100644"
+      },
+      "operations": 3
+    },
+    {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeMiniApps.swift",
+      "before": {
+        "bytes": 18375,
+        "sha256": "857f8782cb7ac93d306f2951fa766fbfa5c627dd0f19107888200ac19f3ff3a7",
+        "gitBlob": "51985de3df72f600e8867cb44642b223f81eea56",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 18565,
+        "sha256": "9f7033655764f1a3251aeb911895026fa25ad08fcae848a34f5907d799fa46ce",
+        "gitBlob": "a68acdf48c61a71f8bef855b686c2c3073b95dee",
+        "mode": "100644"
+      },
+      "operations": 2
+    },
+    {
+      "path": "Modules/PinkhaAnyNative/Tests/PinkhaAnyNativeTests/NativeDocumentPublicationTests.swift",
+      "before": {
+        "bytes": 55723,
+        "sha256": "842750288b50b1c1356eb85e26febf3d978202c394e1c7d59e5222249bdffef4",
+        "gitBlob": "b9cd41ec5fd5a9cfa369510315df5e72dd46cc33",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 69388,
+        "sha256": "8d2023111a02be1414dca4123224fe326c929b6b960f7cce7f0164464e38e15b",
+        "gitBlob": "6b898566cd12178aae3413ed3b24946e8ed81be8",
+        "mode": "100644"
+      },
+      "operations": 2
+    },
+    {
+      "path": "PinkhaStage1Acceptance/Tests/MiniAppsNativeAcceptanceUITests.swift",
+      "before": {
+        "bytes": 45103,
+        "sha256": "53f5f9789b8f646c221b93cc92817cd8afa742d80a8c3531b9f1e9ee0f0b3ec1",
+        "gitBlob": "cc4d2ba69709f1796ced5997465652e3af2ba14f",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 60112,
+        "sha256": "19a19e6b1fe12b9cee72b00d90d52146a8fd6943ede32c3e85b23daacc19e308",
+        "gitBlob": "a3c9b5ee41b4007997734a63a57ad0a9e9db7291",
+        "mode": "100644"
+      },
+      "operations": 1
+    }
+  ],
+  "evidence": [
+    {
+      "path": "full-source-inverse.json",
+      "gitBlob": "5833499a91d2f9426e52c675501831598232ab37",
+      "bytes": 34277,
+      "sha256": "2edba6868fcd83386e834ce84d2ad6b946ece07f0c819c799333d907f01366a4"
+    },
+    {
+      "path": "source-proof.json",
+      "gitBlob": "3473c73551ce510b37b452dfaff2291bf57d0c01",
+      "bytes": 6380,
+      "sha256": "f888f2cccd251d0896e5ef97abc548eac4ca599eb87797b838c21bfc39543c84"
+    },
+    {
+      "path": "validation-plan.ready-false.json",
+      "gitBlob": "7e2ea1b713d450de89cd720e89ce970113ceff8c",
+      "bytes": 2983,
+      "sha256": "efd9985301987ddd6895a8a2e4843aafb5049432ebd36331acd4ab2f7d4870dc"
+    }
+  ],
+  "allSevenBlobsWholeReadBack": true,
+  "gitTreeCreated": false,
+  "gitCommitCreated": false,
+  "refChanged": false,
+  "wholeInverseOperations": 8,
+  "changes": "Five structural ownership checks and three genuine mounted/paired test methods. All original source outside these finite splices stays exact.",
+  "execution": {
+    "ready": false,
+    "nativeProducts": null,
+    "appUIProducts": null,
+    "companionProducts": null,
+    "currentRunnerSuccessor": null,
+    "testsExecuted": 0
+  },
+  "currentRunnerPreparation": "Reusing original run_unified_prebuilt_acceptance.py; exact current complete-product core and same-source current product inputs are being joined separately. No second test executor.",
+  "preserved": {
+    "allOriginalNativeMethods": 12,
+    "allOriginalPairedUIMethods": 4,
+    "coordinatorConsumeAndDrain": "WHOLE_UNCHANGED",
+    "nativeCASAndACK": "WHOLE_UNCHANGED",
+    "coldAuthentication": "Explicit UI reopening of saved account and original Space; no automatic callback login",
+    "structuralSourceOwner": "SDK structural files untouched; structural mutation remains disabled for ordinary MiniApps"
+  },
+  "ownerTaskRefresh": {
+    "task": "1220545194715722",
+    "modifiedAt": "2026-11-29T16:37:21.382Z",
+    "notesSHA256": "d691738a52f41f3f73d2e8aa6c748b3cf5cee049f4e481ed70d07f22aa0c6355",
+    "notesUnchanged": true,
+    "commentRows": 10,
+    "latestComment": [
+      {
+        "gid": "1220992669304224",
+        "created_at": "2026-11-29T16:37:21.382Z"
+      }
+    ]
+  }
+}

@@ -95,12 +95,13 @@ struct AnyMiniAppsCapturedContext: Sendable {
     @MainActor
     static func capture(document: AnyDocumentPresentation, editor: AnyNativeEditorController,
                         additionalInputs: [MiniAppContent] = []) async throws -> Self {
+        guard !document.blocksLegacyStructuralAccess else { throw AnyHostError.changedDocument }
         let owner = document.mountedOwnerID
         let selected = document.selectedBlockIDs
         let selectionRange = document.selectedTextRange
         await document.flush()
         try document.requireMounted(owner)
-        guard !document.hasPendingEdits, !document.isLoading,
+        guard !document.blocksLegacyStructuralAccess, !document.hasPendingEdits, !document.isLoading,
               document.selectedBlockIDs == selected, document.selectedTextRange == selectionRange,
               let visible = document.read, let appID = AnyMiniAppsCodec.sourceAppID,
               AnyMiniAppsCodec.callbacks.success != nil else { throw AnyHostError.changedDocument }
@@ -109,7 +110,8 @@ struct AnyMiniAppsCapturedContext: Sendable {
             try await store.read(objectID: objectID, lease: $0)
         }
         try document.requireMounted(owner)
-        guard current.snapshot == visible.snapshot, current.nativeVersion == visible.nativeVersion,
+        guard !document.blocksLegacyStructuralAccess,
+              current.snapshot == visible.snapshot, current.nativeVersion == visible.nativeVersion,
               document.read?.snapshot == visible.snapshot, !document.hasPendingEdits,
               document.selectedBlockIDs == selected, document.selectedTextRange == selectionRange
         else { throw AnyHostError.changedDocument }
