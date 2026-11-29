@@ -1,0 +1,244 @@
+{
+  "schema": "any-miniapps-progress-drain-source-proof-v1",
+  "status": "SOURCE_ONLY_INVERSE_AND_PRESERVATION_PASSED_UIKIT_NOT_RUN",
+  "before": {
+    "bytes": 17601,
+    "sha256": "c5aeaa026792ec59c4560ca93fc359fd235979c7b2f6183c04e43a3e198cd3d3",
+    "gitBlob": "bcd00d31c9735eebc78c11429df305c25ac58109"
+  },
+  "after": {
+    "bytes": 18375,
+    "sha256": "857f8782cb7ac93d306f2951fa766fbfa5c627dd0f19107888200ac19f3ff3a7",
+    "gitBlob": "51985de3df72f600e8867cb44642b223f81eea56"
+  },
+  "originalAny5Handoff": {
+    "path": "/var/lib/pinkha-any-miniapps-return-57bad-source-20261129-prepared1/handoff.json",
+    "bytes": 4199,
+    "sha256": "6442056ec04ff155c7df47a63b27a74ae1093a6c4bf17f7a1383c7ed2c097871"
+  },
+  "rootPriorReview": {
+    "path": "/var/lib/pinkha-any-miniapps-return-57bad-source-20261129-prepared1/root-review1/review.json",
+    "bytes": 3802,
+    "sha256": "2dba2fc5d6ce1fa5a20770559b41561728756933428eea72aa23ef134c0936c8"
+  },
+  "confirmedFailure": "A retained R2 already marked navigating is excluded by nextNavigation while the mounted consumer task finishes earlier durable R1. The old defer clears task without scheduling consumption; a revision alone cannot restart it.",
+  "changedDeclaration": [
+    "func consume(_ document: AnyDocumentPresentation, reviewDeferred: Bool = false)"
+  ],
+  "unchangedDeclarations": [
+    {
+      "header": "public func receive(_ url: URL) -> Bool",
+      "bytes": 751,
+      "sha256": "39630b6f3f03b335f2a7c6cfdf720a0a869a29c8cc808fa0c43c9089028bba3e",
+      "gitBlob": "4143152411fe5280dae79e68c8e4089002591458"
+    },
+    {
+      "header": "public func pendingObject(accountID: String, spaceID: String) -> String?",
+      "bytes": 155,
+      "sha256": "93c14ae9274f5ef2b0d395636fce2c67bb9c2953d68721d9a31181aaee2f2771",
+      "gitBlob": "f5b7e3a3b6f6255d837694c21a1768e2f6b39aa3"
+    },
+    {
+      "header": "public func didRoute(accountID: String, spaceID: String, objectID: String)",
+      "bytes": 363,
+      "sha256": "3997ad1acf51c57193fc2683ea8339c1e1fd5f30baed4c2edc9152ce0ceea874",
+      "gitBlob": "0dfcacb80c5d59dcf02841330b9c3ed286f66f1d"
+    },
+    {
+      "header": "public func suspendNavigation(accountID: String, spaceID: String)",
+      "bytes": 235,
+      "sha256": "8edd182b984b5c78d3f8c79fab07dc89445e125c640744e92dcbe6617542603e",
+      "gitBlob": "37d37d1ee05023ad88a6b976de4e4eefb1c9afe5"
+    },
+    {
+      "header": "func suspendNavigation(_ document: AnyDocumentPresentation)",
+      "bytes": 412,
+      "sha256": "2de48eabdf145c23f7b5e1557906ba52a430c8504d7c303525f518071c88e047",
+      "gitBlob": "f6edb72d806334ea558de8c091b387374a8d7654"
+    },
+    {
+      "header": "func didHandle(_ request: MiniAppInvocation, document: AnyDocumentPresentation)",
+      "bytes": 691,
+      "sha256": "c50ff067b25ec3d4718e1c435f4ca11435f3af6d4f5ce0255b7ab862ad76a919",
+      "gitBlob": "56ec8712f2c35d3d1eb8b1bf3b3715102eeb010d"
+    },
+    {
+      "header": "func request(for target: PinkhaMiniAppsReturnQueue.Target) -> MiniAppInvocation?",
+      "bytes": 349,
+      "sha256": "7c9413a74a013b474ebf5a097438b55731447b0b0c45651f500ab5cba90b12aa",
+      "gitBlob": "6cea6f905dd04f28fc4b65b325acd378d0b368a9"
+    },
+    {
+      "header": "private func nextTarget(accountID: String, spaceID: String) -> PinkhaMiniAppsReturnQueue.Target?",
+      "bytes": 837,
+      "sha256": "38d44c780766bb43bbae1bdd239e2d77193596953c6b79bdca8751952f912357",
+      "gitBlob": "bc8b61d5e55160cc53424084f94b73dac8666eca"
+    },
+    {
+      "header": "private func returnTarget(_ request: MiniAppInvocation) -> PinkhaMiniAppsReturnQueue.Target?",
+      "bytes": 742,
+      "sha256": "2b7b55d6b6c1f3ecb5c59fe75d9652886f51b0906ddb5ef4372a9fc574c867c5",
+      "gitBlob": "d7a282e6330350bf6b32ff4e15280c55c175a087"
+    },
+    {
+      "header": "private func wasAcknowledged(_ target: PinkhaMiniAppsReturnQueue.Target, store: MiniAppBridgeStore) -> Bool",
+      "bytes": 467,
+      "sha256": "2fbc39ea1118da0a9e99f95460b5d6c411efa984ff62569a876bfdf279bc4846",
+      "gitBlob": "ad9db63f03a6f7f7bed71532da080a5a742fa2cb"
+    },
+    {
+      "header": "private func finish(_ target: PinkhaMiniAppsReturnQueue.Target)",
+      "bytes": 220,
+      "sha256": "0bdf21eabb579b1c78b731287915768697ececc645ae8d1050568347e9765597",
+      "gitBlob": "5951ba9914212f10a3010ab6fd0664407c34615e"
+    },
+    {
+      "header": "init(_ document: AnyDocumentPresentation)",
+      "bytes": 111,
+      "sha256": "862964290309273a526c0dbfd9944542f562aebfcff2ad62bb86d0418169a579",
+      "gitBlob": "24a0b58aac2489aaadda397e37fb32a0c626034e"
+    },
+    {
+      "header": "func attach(_ document: AnyDocumentPresentation)",
+      "bytes": 1097,
+      "sha256": "8390345917316207b072255711c1cea59c7c378d19a3955058f44f83a1798b5e",
+      "gitBlob": "295edeceaa7b6252bacdd53b49c55fed1d322502"
+    },
+    {
+      "header": "func present(_ document: AnyDocumentPresentation, additionalInputs: [MiniAppContent] = [])",
+      "bytes": 2236,
+      "sha256": "8e31dc7bc67e41e310e331d4ab4d3a72b207c257e517b47ce6d86a306c16f398",
+      "gitBlob": "1bdb1c3e1bb3fcee8d7101a14d1033e9c0c1060e"
+    },
+    {
+      "header": "func consumeReturning(_ target: PinkhaMiniAppsReturnQueue.Target)",
+      "bytes": 1178,
+      "sha256": "b90e202e463fe53ff67efdc60e4daa70f073c85b495bb1ed0b4ddb0c30230c57",
+      "gitBlob": "7c06a416251de9dba592e02d792f67797d3f6c7c"
+    },
+    {
+      "header": "private func registration(_ document: AnyDocumentPresentation) -> Registration?",
+      "bytes": 264,
+      "sha256": "6b6f67d28c011e7da1480b647080826a43919c4ea38aba999f06730c56c885cb",
+      "gitBlob": "4223d3fd561d15168f23ad47c1e33e08948f6db5"
+    },
+    {
+      "header": "private func require(_ entry: Registration, document: AnyDocumentPresentation) throws",
+      "bytes": 263,
+      "sha256": "da48dc3fe9630daebc9637f2123535d6ac2bc35082fe4caa838403f20c24f1fc",
+      "gitBlob": "6a5b3dfbf2eb7c74d4e85a28f83345eeb5c6e990"
+    },
+    {
+      "header": "private func validateRead(_ entry: Registration, document: AnyDocumentPresentation) async throws",
+      "bytes": 368,
+      "sha256": "0d7266797e4c9041162df13202704a58903de51c6194ab724ece62a3d58e082a",
+      "gitBlob": "dc362b365beca92dc8a84dfe751f9718cb826583"
+    },
+    {
+      "header": "public func presentMiniApps()",
+      "bytes": 87,
+      "sha256": "6220b512990c7629c0f667cc56b3fb35e206912f8bf231b017fe94f82e0edacf",
+      "gitBlob": "ab7b6f7f9e9844d01af10770651b0c36409a95d2"
+    },
+    {
+      "header": "func consumeMiniAppsResults(reviewDeferred: Bool = false)",
+      "bytes": 159,
+      "sha256": "58f36eef0c4a1610c9a9041630ebcf63299bf41ae3cc75e6b7c03dab78a02ae9",
+      "gitBlob": "14182b6a6afa9f49cc2bd57aacb73403aac7b1b5"
+    }
+  ],
+  "combinedWholeEndpointProof": [
+    {
+      "name": "queue",
+      "before": {
+        "bytes": 4382,
+        "sha256": "f1c096724022e65a873f118fcda42fac801010f72b1e1629b93499e959ce5b90",
+        "gitBlob": "db906efbc68157fe453ec38b41c3cadc6a4138c6"
+      },
+      "after": {
+        "bytes": 5429,
+        "sha256": "0d73bd91a0ed84d334e229b6d0bf31f27b27eee9c8079e2951474b17040fedb8",
+        "gitBlob": "2e290d24820770089cb288a870b1ebf14c92c328"
+      },
+      "operations": 1
+    },
+    {
+      "name": "miniapps",
+      "before": {
+        "bytes": 11854,
+        "sha256": "ac5cb7a9ee1be034cc7ba4a6adefd2e496804236bb9990757d0ff99bf662fb89",
+        "gitBlob": "e193bc307106fb8e32af2332d64747ae7d414150"
+      },
+      "after": {
+        "bytes": 18375,
+        "sha256": "857f8782cb7ac93d306f2951fa766fbfa5c627dd0f19107888200ac19f3ff3a7",
+        "gitBlob": "51985de3df72f600e8867cb44642b223f81eea56"
+      },
+      "operations": 15
+    },
+    {
+      "name": "library",
+      "before": {
+        "bytes": 36799,
+        "sha256": "4ff4895bad8fa98e4f43e18d0054e77b8e86a148a5a7b2421be83e69982741f0",
+        "gitBlob": "cbf39b8a0f5f2dd40ffd0a63dbdd186101c805de"
+      },
+      "after": {
+        "bytes": 37119,
+        "sha256": "313b6d17d06b5a282c3dca3112f37a0b936846139c3de7e0d2e1def7d65fbcae",
+        "gitBlob": "8a508ab9080e833bb32d90c0b7ff04e9af8c15ed"
+      },
+      "operations": 2
+    },
+    {
+      "name": "package",
+      "before": {
+        "bytes": 2328,
+        "sha256": "39cd9059dc1d380fad553b2435d9ea629289be2a679165e99d3b237c1efcd484",
+        "gitBlob": "c2869f4437f853a925f593569104ea8c1debdabc"
+      },
+      "after": {
+        "bytes": 2441,
+        "sha256": "c290bef16bc300d9da7971d4c5a7be9bc523d03e44ad979e9e8b830f043e880c",
+        "gitBlob": "b684a4c4951a217422e362ab2960148fed5ee533"
+      },
+      "operations": 1
+    },
+    {
+      "name": "tests",
+      "before": {
+        "bytes": 5676,
+        "sha256": "b532d2026cdbf18cb177973b47b6b1ac47367ee1d72d81d8252675a58d6eaeb7",
+        "gitBlob": "78cb97350ee0cb83e80b73806b4565e7a7a73aea"
+      },
+      "after": {
+        "bytes": 10674,
+        "sha256": "f17d766762a789deea1f8dac436553ebfcfaddcf97f58c5d188ecea0df2c9e34",
+        "gitBlob": "162a32b2a755ccc5bab3a6754137be19f288269b"
+      },
+      "operations": 1
+    }
+  ],
+  "allOriginalTaskCreationSitesEqual": true,
+  "originalACKCalls": 2,
+  "afterACKCalls": 2,
+  "originalApplyCalls": 1,
+  "afterApplyCalls": 1,
+  "progressSites": [
+    "Cancelled result: successful original acknowledgeResult then didHandle",
+    "Result sheet: original onClosed after actual UIKit dismissal, successful original acknowledgeResult then didHandle",
+    "Original operation confirmation: actual defer insertion then didHandle",
+    "Successful native apply: original apply returns after native readback/journal/ACK; original require then didHandle"
+  ],
+  "restartPredicate": "Each existing task owns its own false-by-default handledResult. Its defer clears only that registration's task before registration(document) === entry (original active/mounted/cancellation checks) and one call to original consume. No errors, failed validation, cancellation, revoked owner, or presentation-only path sets progress.",
+  "serialization": "Original entry.task == nil admission, exact registration, document pending-edits/canMutate and current mounted editor/modal gates remain unchanged. A new task is created only after the previous task has completed its native/ACK work.",
+  "noNewAsyncTasks": true,
+  "noNewNativeWriteOrACK": true,
+  "bridgeProof": "Root independently joined the same whole MiniAppBridgeStore6e53a5dcaec0b46e36ee314cba4e2c152bae6b4d at894 and927d. ACK(false) means already acknowledged; it does not mean missing or unhandled.",
+  "originalDismissalWitnesses": [
+    "PinkhaMiniAppsPresentation.swift: close button calls onClosed only from dismiss completion; interactive closure uses presentationControllerDidDismiss.",
+    "PinkhaMiniAppsConfirmation.swift: resumes continuation only from its owned dismissal completion, or after no presentation exists."
+  ],
+  "testStatus": "Original8+new5 queue methods remain exact and NOT_RUN; they do not constitute UIKit coordinator-drain acceptance.",
+  "nativeOtzariaOwnerTests": "NOT_REPLAYED"
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "any-miniapps-drain-successor-v1",
+  "status": "SEALED_SOURCE_ONLY_NOT_RUN",
+  "repository": "davidpovarsky/anytype-swift",
+  "baseCommit": "57bad7adaade6fd8e9d8a16b42b0c7c6dcaa3d1b",
+  "baseTree": "b57f49110263df804fac2dec8fad8929e2174e6d",
+  "predecessor": {
+    "path": "/var/lib/pinkha-any-miniapps-return-57bad-source-20261129-prepared1/handoff.json",
+    "bytes": 4199,
+    "sha256": "6442056ec04ff155c7df47a63b27a74ae1093a6c4bf17f7a1383c7ed2c097871"
+  },
+  "sourceIndex": {
+    "path": "/var/lib/pinkha-any-miniapps-return-57bad-source-20261129-prepared1/drain-successor1/source-index.json",
+    "bytes": 1554,
+    "sha256": "41eafda0af37fc82b8d33c0be945ed77321e4cf4f869de340cb34c4ff89772c5",
+    "gitBlob": "f036660c3750b386aebe657a75635dc35b00a25e"
+  },
+  "source": {
+    "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeMiniApps.swift",
+    "mode": "100644",
+    "before": {
+      "bytes": 17601,
+      "sha256": "c5aeaa026792ec59c4560ca93fc359fd235979c7b2f6183c04e43a3e198cd3d3",
+      "gitBlob": "bcd00d31c9735eebc78c11429df305c25ac58109"
+    },
+    "after": {
+      "bytes": 18375,
+      "sha256": "857f8782cb7ac93d306f2951fa766fbfa5c627dd0f19107888200ac19f3ff3a7",
+      "gitBlob": "51985de3df72f600e8867cb44642b223f81eea56"
+    }
+  },
+  "scope": "One consume declaration, six byte spans; four other Any5 source files and original13 queue tests unchanged.20 total spans restore the original full5-file endpoint.",
+  "sourceReview": {
+    "unchangedDeclarations": 20,
+    "changedDeclarations": [
+      "func consume(_ document: AnyDocumentPresentation, reviewDeferred: Bool = false)"
+    ],
+    "proof": {
+      "path": "/var/lib/pinkha-any-miniapps-return-57bad-source-20261129-prepared1/drain-successor1/source-proof.json",
+      "bytes": 10994,
+      "sha256": "4d2f86ce78fe1ea4808eae39245cc58afddaddd5366b72e6fc5dd2f5e6e8aede",
+      "gitBlob": "94b3081e409f1d27fddbd2b37eef2d0adefae377"
+    }
+  },
+  "runtime": "Actual UIKit/native drain acceptance NOT_RUN. No child, compiler, native, ACK, journal or test execution in source preparation.",
+  "permission": "Separate additive source successor under existing Root review request. Root alone publishes/ref/CI."
+}

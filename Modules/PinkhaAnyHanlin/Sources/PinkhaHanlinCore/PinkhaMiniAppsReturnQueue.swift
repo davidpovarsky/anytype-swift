@@ -74,6 +74,31 @@ public final class PinkhaMiniAppsReturnQueue {
         }
     }
 
+    public func pending(engineID: String, accountID: String, spaceID: String) -> [Target] {
+        guard !spaceID.isEmpty else { return [] }
+        return pending(engineID: engineID, accountID: accountID).filter {
+            Target.exact($0.spaceID, spaceID)
+        }
+    }
+
+    public func nextNavigation(engineID: String, accountID: String, spaceID: String,
+                               ready: Bool) -> Target? {
+        guard ready, let first = pending(engineID: engineID, accountID: accountID, spaceID: spaceID).first,
+              !navigating.contains(first.requestID) else { return nil }
+        return first
+    }
+
+    public func suspendNavigation(engineID: String, accountID: String, spaceID: String) {
+        for target in pending(engineID: engineID, accountID: accountID, spaceID: spaceID) {
+            navigating.remove(target.requestID)
+        }
+    }
+
+    public func suspendNavigation(_ target: Target) {
+        guard targets[target.requestID] == target else { return }
+        navigating.remove(target.requestID)
+    }
+
     /// The first navigation must reach its editor before a second callback can
     /// replace the app's one queued object route.
     public func nextNavigation(engineID: String, accountID: String,

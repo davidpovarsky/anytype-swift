@@ -1,0 +1,161 @@
+{
+  "schema": "pinkha-any-miniapps-return-whole-inverse/v1",
+  "baseCommit": "57bad7adaade6fd8e9d8a16b42b0c7c6dcaa3d1b",
+  "files": [
+    {
+      "key": "queue",
+      "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinCore/PinkhaMiniAppsReturnQueue.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 4382,
+        "sha256": "f1c096724022e65a873f118fcda42fac801010f72b1e1629b93499e959ce5b90",
+        "gitBlob": "db906efbc68157fe453ec38b41c3cadc6a4138c6"
+      },
+      "after": {
+        "bytes": 5429,
+        "sha256": "0d73bd91a0ed84d334e229b6d0bf31f27b27eee9c8079e2951474b17040fedb8",
+        "gitBlob": "2e290d24820770089cb288a870b1ebf14c92c328"
+      },
+      "operations": [
+        {
+          "offset": 2984,
+          "before": "    /// The first navigation must reach its editor before a second callback can\n",
+          "after": "    public func pending(engineID: String, accountID: String, spaceID: String) -> [Target] {\n        guard !spaceID.isEmpty else { return [] }\n        return pending(engineID: engineID, accountID: accountID).filter {\n            Target.exact($0.spaceID, spaceID)\n        }\n    }\n\n    public func nextNavigation(engineID: String, accountID: String, spaceID: String,\n                               ready: Bool) -> Target? {\n        guard ready, let first = pending(engineID: engineID, accountID: accountID, spaceID: spaceID).first,\n              !navigating.contains(first.requestID) else { return nil }\n        return first\n    }\n\n    public func suspendNavigation(engineID: String, accountID: String, spaceID: String) {\n        for target in pending(engineID: engineID, accountID: accountID, spaceID: spaceID) {\n            navigating.remove(target.requestID)\n        }\n    }\n\n    public func suspendNavigation(_ target: Target) {\n        guard targets[target.requestID] == target else { return }\n        navigating.remove(target.requestID)\n    }\n\n    /// The first navigation must reach its editor before a second callback can\n"
+        }
+      ]
+    },
+    {
+      "key": "miniapps",
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeMiniApps.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 11854,
+        "sha256": "ac5cb7a9ee1be034cc7ba4a6adefd2e496804236bb9990757d0ff99bf662fb89",
+        "gitBlob": "e193bc307106fb8e32af2332d64747ae7d414150"
+      },
+      "after": {
+        "bytes": 17601,
+        "sha256": "c5aeaa026792ec59c4560ca93fc359fd235979c7b2f6183c04e43a3e198cd3d3",
+        "gitBlob": "bcd00d31c9735eebc78c11429df305c25ac58109"
+      },
+      "operations": [
+        {
+          "before": "import PinkhaAnyHost\nimport PinkhaHanlinUI\n",
+          "after": "import PinkhaAnyHost\nimport PinkhaHanlinCore\nimport PinkhaHanlinUI\n",
+          "offset": 106
+        },
+        {
+          "before": "@Observable @MainActor\npublic final class AnyMiniAppsReturnRouter {\n    public static let shared = AnyMiniAppsReturnRouter()\n    public private(set) var requestID: UUID?\n    private var target: (account: String, space: String, object: String)?\n\n    @discardableResult\n    public func receive(_ url: URL) -> Bool {\n        guard url.scheme?.lowercased() == AnyMiniAppsCodec.callbacks.success?.scheme?.lowercased(),\n              url.host == \"miniapps\", url.path == \"/return\",\n              let id = MiniAppBridgeStore.requestID(from: url),\n              let store = try? MiniAppBridgeStore(appGroupIdentifier: \"group.com.itorah.shared\"),\n              let request = try? store.request(id: id),\n              request.source.appID == AnyMiniAppsCodec.sourceAppID,\n              PinkhaMiniAppsEngineScope.any.matches(request.source),\n              let account = request.source.metadata[\"anytype.accountID\"],\n              let space = request.source.metadata[\"anytype.spaceID\"],\n              let object = request.source.documentID,\n              !account.isEmpty, !space.isEmpty, AnyEditorBlock.validID(object) else { return false }\n        target = (account, space, object)\n        requestID = id\n        return true\n    }\n\n    public func pendingObject(accountID: String, spaceID: String) -> String? {\n        guard let target, target.account.utf8.elementsEqual(accountID.utf8),\n              target.space.utf8.elementsEqual(spaceID.utf8) else { return nil }\n        return target.object\n    }\n\n    public func didRoute(accountID: String, spaceID: String, objectID: String) {\n        guard pendingObject(accountID: accountID, spaceID: spaceID)?.utf8.elementsEqual(objectID.utf8) == true else { return }\n        target = nil\n        requestID = nil\n    }\n}\n",
+          "after": "@Observable @MainActor\npublic final class AnyMiniAppsReturnRouter {\n    public static let shared = AnyMiniAppsReturnRouter()\n    public private(set) var requestID: UUID?\n    public private(set) var revision: UInt64 = 0\n    private let returns = PinkhaMiniAppsReturnQueue()\n\n    @discardableResult\n    public func receive(_ url: URL) -> Bool {\n        guard url.scheme?.lowercased() == AnyMiniAppsCodec.callbacks.success?.scheme?.lowercased(),\n              url.host == \"miniapps\", url.path == \"/return\",\n              let id = MiniAppBridgeStore.requestID(from: url),\n              let store = try? MiniAppBridgeStore(appGroupIdentifier: \"group.com.itorah.shared\"),\n              let request = try? store.request(id: id),\n              let target = returnTarget(request),\n              returns.retain(target) else { return false }\n        requestID = id\n        revision &+= 1\n        if wasAcknowledged(target, store: store) { finish(target) }\n        else { AnyNativeMiniAppsCoordinator.shared.consumeReturning(target) }\n        return true\n    }\n\n    public func pendingObject(accountID: String, spaceID: String) -> String? {\n        nextTarget(accountID: accountID, spaceID: spaceID)?.documentID\n    }\n\n    public func didRoute(accountID: String, spaceID: String, objectID: String) {\n        guard let target = nextTarget(accountID: accountID, spaceID: spaceID),\n              target.documentID.utf8.elementsEqual(objectID.utf8),\n              returns.beginNavigation(target) else { return }\n        AnyNativeMiniAppsCoordinator.shared.consumeReturning(target)\n    }\n\n    public func suspendNavigation(accountID: String, spaceID: String) {\n        returns.suspendNavigation(engineID: PinkhaMiniAppsEngineScope.any.rawValue,\n                                  accountID: accountID, spaceID: spaceID)\n    }\n\n    func suspendNavigation(_ document: AnyDocumentPresentation) {\n        for target in returns.pending(engineID: PinkhaMiniAppsEngineScope.any.rawValue,\n                                      accountID: document.workspace.accountID, spaceID: document.workspace.spaceID)\n            where target.documentID.utf8.elementsEqual(document.objectID.utf8) {\n            returns.suspendNavigation(target)\n        }\n    }\n\n    func didHandle(_ request: MiniAppInvocation, document: AnyDocumentPresentation) {\n        guard AnyMiniAppsCodec.matches(request, document: document),\n              (try? document.requireMounted(document.mountedOwnerID)) != nil,\n              let target = returnTarget(request) else { return }\n        let removed = returns.didReachEditor(target)\n        let another = returns.pending(engineID: target.engineID, accountID: target.accountID, spaceID: target.spaceID)\n            .contains { $0.documentID.utf8.elementsEqual(target.documentID.utf8) }\n        guard removed || another else { return }\n        if requestID == target.requestID { requestID = nil }\n        revision &+= 1\n    }\n\n    func request(for target: PinkhaMiniAppsReturnQueue.Target) -> MiniAppInvocation? {\n        guard let store = try? MiniAppBridgeStore(appGroupIdentifier: \"group.com.itorah.shared\"),\n              let request = try? store.request(id: target.requestID),\n              returnTarget(request) == target else { return nil }\n        return request\n    }\n\n    private func nextTarget(accountID: String, spaceID: String) -> PinkhaMiniAppsReturnQueue.Target? {\n        guard let store = try? MiniAppBridgeStore(appGroupIdentifier: \"group.com.itorah.shared\") else { return nil }\n        for target in returns.pending(engineID: PinkhaMiniAppsEngineScope.any.rawValue,\n                                      accountID: accountID, spaceID: spaceID) {\n            if wasAcknowledged(target, store: store) { finish(target) }\n        }\n        guard let target = returns.nextNavigation(engineID: PinkhaMiniAppsEngineScope.any.rawValue,\n                                                  accountID: accountID, spaceID: spaceID, ready: true),\n              let request = try? store.request(id: target.requestID),\n              returnTarget(request) == target else { return nil }\n        return target\n    }\n\n    private func returnTarget(_ request: MiniAppInvocation) -> PinkhaMiniAppsReturnQueue.Target? {\n        guard request.source.appID == AnyMiniAppsCodec.sourceAppID,\n              PinkhaMiniAppsEngineScope.any.matches(request.source),\n              let account = request.source.metadata[\"anytype.accountID\"],\n              let space = request.source.metadata[\"anytype.spaceID\"],\n              let object = request.source.documentID,\n              !account.isEmpty, !space.isEmpty, AnyEditorBlock.validID(object) else { return nil }\n        return .init(requestID: request.id, engineID: PinkhaMiniAppsEngineScope.any.rawValue,\n                     accountID: account, spaceID: space, documentID: object, sceneID: request.source.sceneID)\n    }\n\n    private func wasAcknowledged(_ target: PinkhaMiniAppsReturnQueue.Target, store: MiniAppBridgeStore) -> Bool {\n        guard let request = try? store.request(id: target.requestID), returnTarget(request) == target,\n              (try? store.result(id: target.requestID)) != nil,\n              let pending = try? store.pendingResults(sourceAppID: request.source.appID) else { return false }\n        return !pending.contains { $0.requestID == target.requestID }\n    }\n\n    private func finish(_ target: PinkhaMiniAppsReturnQueue.Target) {\n        guard returns.didReachEditor(target) else { return }\n        if requestID == target.requestID { requestID = nil }\n        revision &+= 1\n    }\n}\n",
+          "offset": 361
+        },
+        {
+          "before": "            guard let entry else { return }\n            entry.active = false\n",
+          "after": "            guard let entry else { return }\n            if let document = entry.document { AnyMiniAppsReturnRouter.shared.suspendNavigation(document) }\n            entry.active = false\n",
+          "offset": 6978
+        },
+        {
+          "before": "    func consume(_ document: AnyDocumentPresentation, reviewDeferred: Bool = false) {\n",
+          "after": "    func consumeReturning(_ target: PinkhaMiniAppsReturnQueue.Target) {\n        guard let request = AnyMiniAppsReturnRouter.shared.request(for: target) else { return }\n        let entries = registrations.values.filter { entry in\n            guard let document = entry.document,\n                  (try? require(entry, document: document)) != nil,\n                  target.matches(engineID: PinkhaMiniAppsEngineScope.any.rawValue,\n                                 accountID: document.workspace.accountID, spaceID: document.workspace.spaceID,\n                                 documentID: document.objectID) else { return false }\n            return true\n        }\n        let entry = entries.first {\n            let scene = ($0.document?.surface as? AnyNativeEditorController)?.viewIfLoaded?.window?.windowScene\n            return scene?.session.persistentIdentifier == target.sceneID\n        } ?? entries.first\n        guard let entry, let document = entry.document else { return }\n        if entry.deferred.contains(target.requestID) {\n            AnyMiniAppsReturnRouter.shared.didHandle(request, document: document)\n        } else {\n            consume(document)\n        }\n    }\n\n    func consume(_ document: AnyDocumentPresentation, reviewDeferred: Bool = false) {\n",
+          "offset": 9864
+        },
+        {
+          "before": "                  AnyMiniAppsCodec.matches(request, document: document) else { continue }\n",
+          "after": "                  AnyMiniAppsCodec.matches(request, document: document) else { continue }\n            if result.status == .success && result.operation != .display && result.operation != .custom\n                && !document.canMutate { continue }\n",
+          "offset": 11830
+        },
+        {
+          "before": "                        _ = try store.acknowledgeResult(id: result.requestID, sourceAppID: request.source.appID)\n                    } else if",
+          "after": "                        _ = try store.acknowledgeResult(id: result.requestID, sourceAppID: request.source.appID)\n                        AnyMiniAppsReturnRouter.shared.didHandle(request, document: document)\n                    } else if",
+          "offset": 12434
+        },
+        {
+          "before": "                                        _ = try store.acknowledgeResult(id: result.requestID, sourceAppID: request.source.appID)\n",
+          "after": "                                        _ = try store.acknowledgeResult(id: result.requestID, sourceAppID: request.source.appID)\n                                        AnyMiniAppsReturnRouter.shared.didHandle(request, document: document)\n",
+          "offset": 13514
+        },
+        {
+          "before": "                            guard approved else { entry.deferred.insert(result.requestID); return }\n",
+          "after": "                            guard approved else {\n                                entry.deferred.insert(result.requestID)\n                                AnyMiniAppsReturnRouter.shared.didHandle(request, document: document)\n                                return\n                            }\n",
+          "offset": 15103
+        },
+        {
+          "before": "                        try require(entry, document: document)\n                        if preserved {\n",
+          "after": "                        try require(entry, document: document)\n                        AnyMiniAppsReturnRouter.shared.didHandle(request, document: document)\n                        if preserved {\n",
+          "offset": 15653
+        }
+      ]
+    },
+    {
+      "key": "library",
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeLibraryView.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 36799,
+        "sha256": "4ff4895bad8fa98e4f43e18d0054e77b8e86a148a5a7b2421be83e69982741f0",
+        "gitBlob": "cbf39b8a0f5f2dd40ffd0a63dbdd186101c805de"
+      },
+      "after": {
+        "bytes": 37119,
+        "sha256": "313b6d17d06b5a282c3dca3112f37a0b936846139c3de7e0d2e1def7d65fbcae",
+        "gitBlob": "8a508ab9080e833bb32d90c0b7ff04e9af8c15ed"
+      },
+      "operations": [
+        {
+          "offset": 4409,
+          "before": "        .task(id: AnyMiniAppsReturnRouter.shared.requestID) { routeMiniAppsReturn() }\n        .onChange(of: model.isReady) { _, ready in if ready { routeMiniAppsReturn() } }\n",
+          "after": "        .task(id: AnyMiniAppsReturnRouter.shared.revision) { routeMiniAppsReturn() }\n        .onChange(of: model.isReady) { _, ready in\n            if ready { routeMiniAppsReturn() }\n            else { suspendMiniAppsReturn() }\n        }\n        .onDisappear { suspendMiniAppsReturn() }\n"
+        },
+        {
+          "offset": 8681,
+          "before": "    private func submitAfterNameDismissal() {\n",
+          "after": "    private func suspendMiniAppsReturn() {\n        AnyMiniAppsReturnRouter.shared.suspendNavigation(accountID: model.session.workspace.accountID,\n            spaceID: model.session.workspace.spaceID)\n    }\n\n    private func submitAfterNameDismissal() {\n"
+        }
+      ]
+    },
+    {
+      "key": "package",
+      "path": "Modules/PinkhaAnyUI/Package.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 2328,
+        "sha256": "39cd9059dc1d380fad553b2435d9ea629289be2a679165e99d3b237c1efcd484",
+        "gitBlob": "c2869f4437f853a925f593569104ea8c1debdabc"
+      },
+      "after": {
+        "bytes": 2441,
+        "sha256": "c290bef16bc300d9da7971d4c5a7be9bc523d03e44ad979e9e8b830f043e880c",
+        "gitBlob": "b684a4c4951a217422e362ab2960148fed5ee533"
+      },
+      "operations": [
+        {
+          "offset": 1321,
+          "before": "            .product(name: \"PinkhaHanlinUI\", package: \"PinkhaAnyHanlin\", condition: .when(platforms: [.iOS])),\n",
+          "after": "            .product(name: \"PinkhaHanlinCore\", package: \"PinkhaAnyHanlin\", condition: .when(platforms: [.iOS])),\n            .product(name: \"PinkhaHanlinUI\", package: \"PinkhaAnyHanlin\", condition: .when(platforms: [.iOS])),\n"
+        }
+      ]
+    },
+    {
+      "key": "tests",
+      "path": "Modules/PinkhaAnyHanlin/Tests/PinkhaAnyHanlinTests/PinkhaMiniAppsReturnQueueTests.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 5676,
+        "sha256": "b532d2026cdbf18cb177973b47b6b1ac47367ee1d72d81d8252675a58d6eaeb7",
+        "gitBlob": "78cb97350ee0cb83e80b73806b4565e7a7a73aea"
+      },
+      "after": {
+        "bytes": 10674,
+        "sha256": "f17d766762a789deea1f8dac436553ebfcfaddcf97f58c5d188ecea0df2c9e34",
+        "gitBlob": "162a32b2a755ccc5bab3a6754137be19f288269b"
+      },
+      "operations": [
+        {
+          "offset": 5674,
+          "before": "",
+          "after": "\n    @Test func anyReturnsRemainOrderedWithinTheirOriginalSpace() {\n        let queue = PinkhaMiniAppsReturnQueue()\n        let first = target(engine: \"any\")\n        let otherSpace = target(engine: \"any\", space: \"space-b\")\n        let otherAccount = target(engine: \"any\", account: \"account-b\")\n        let second = target(engine: \"any\", document: \"document-b\")\n        for value in [first, otherSpace, otherAccount, second] { #expect(queue.retain(value)) }\n        #expect(queue.pending(engineID: \"any\", accountID: \"account-a\", spaceID: \"space-a\") == [first, second])\n        #expect(queue.pending(engineID: \"any\", accountID: \"account-a\", spaceID: \"space-b\") == [otherSpace])\n        #expect(queue.pending(engineID: \"any\", accountID: \"account-b\", spaceID: \"space-a\") == [otherAccount])\n        #expect(queue.nextNavigation(engineID: \"any\", accountID: \"account-a\", spaceID: \"space-a\", ready: false) == nil)\n        #expect(queue.nextNavigation(engineID: \"any\", accountID: \"account-a\", spaceID: \"space-a\", ready: true) == first)\n    }\n\n    @Test func navigationAloneDoesNotRemoveAResultWaitingForItsConsumer() {\n        let queue = PinkhaMiniAppsReturnQueue()\n        let first = target(engine: \"any\")\n        let second = target(engine: \"any\", document: \"document-b\")\n        let otherSpace = target(engine: \"any\", space: \"space-b\")\n        for value in [first, second, otherSpace] { #expect(queue.retain(value)) }\n        #expect(queue.beginNavigation(first))\n        #expect(queue.pending(engineID: \"any\", accountID: \"account-a\", spaceID: \"space-a\") == [first, second])\n        #expect(queue.nextNavigation(engineID: \"any\", accountID: \"account-a\", spaceID: \"space-a\", ready: true) == nil)\n        #expect(queue.nextNavigation(engineID: \"any\", accountID: \"account-a\", spaceID: \"space-b\", ready: true) == otherSpace)\n        #expect(queue.didReachEditor(first))\n        #expect(queue.nextNavigation(engineID: \"any\", accountID: \"account-a\", spaceID: \"space-a\", ready: true) == second)\n    }\n\n    @Test func suspendingOneWorkspacePreservesOtherNavigationOwners() {\n        let queue = PinkhaMiniAppsReturnQueue()\n        let active = target(engine: \"any\")\n        let otherSpace = target(engine: \"any\", space: \"space-b\")\n        let otherAccount = target(engine: \"any\", account: \"account-b\")\n        let heart = target()\n        for value in [active, otherSpace, otherAccount, heart] {\n            #expect(queue.retain(value))\n            #expect(queue.beginNavigation(value))\n        }\n        queue.suspendNavigation(engineID: \"any\", accountID: \"account-a\", spaceID: \"space-a\")\n        #expect(queue.nextNavigation(engineID: \"any\", accountID: \"account-a\", spaceID: \"space-a\", ready: true) == active)\n        #expect(queue.nextNavigation(engineID: \"any\", accountID: \"account-a\", spaceID: \"space-b\", ready: true) == nil)\n        #expect(queue.nextNavigation(engineID: \"any\", accountID: \"account-b\", spaceID: \"space-a\", ready: true) == nil)\n        #expect(queue.nextNavigation(engineID: \"heart\", accountID: \"account-a\", ready: true) == nil)\n        #expect(queue.pending(engineID: \"any\", accountID: \"account-a\") == [active, otherSpace])\n        #expect(queue.pending(engineID: \"heart\", accountID: \"account-a\") == [heart])\n    }\n\n    @Test func revokedEditorCanSuspendOnlyItsExactRetainedTarget() {\n        let queue = PinkhaMiniAppsReturnQueue()\n        let callback = target(engine: \"any\")\n        #expect(queue.retain(callback))\n        #expect(queue.beginNavigation(callback))\n        queue.suspendNavigation(target(callback.requestID, engine: \"any\", scene: \"other-scene\"))\n        #expect(queue.nextNavigation(engineID: \"any\", accountID: \"account-a\", spaceID: \"space-a\", ready: true) == nil)\n        queue.suspendNavigation(callback)\n        #expect(queue.nextNavigation(engineID: \"any\", accountID: \"account-a\", spaceID: \"space-a\", ready: true) == callback)\n        #expect(queue.beginNavigation(callback))\n        #expect(queue.pending(engineID: \"any\", accountID: \"account-a\", spaceID: \"space-a\") == [callback])\n    }\n\n    @Test func workspaceRoutingAndSuspensionUseExactSpaceBytes() {\n        let queue = PinkhaMiniAppsReturnQueue()\n        let callback = target(engine: \"any\", space: \"\\u{e9}\")\n        let decomposed = \"e\\u{301}\"\n        #expect(callback.spaceID == decomposed)\n        #expect(queue.retain(callback))\n        #expect(queue.pending(engineID: \"any\", accountID: \"account-a\", spaceID: decomposed).isEmpty)\n        #expect(queue.pending(engineID: \"any\", accountID: \"account-a\", spaceID: \"\").isEmpty)\n        #expect(queue.beginNavigation(callback))\n        queue.suspendNavigation(engineID: \"any\", accountID: \"account-a\", spaceID: decomposed)\n        #expect(queue.nextNavigation(engineID: \"any\", accountID: \"account-a\", spaceID: \"\\u{e9}\", ready: true) == nil)\n        queue.suspendNavigation(engineID: \"any\", accountID: \"account-a\", spaceID: \"\\u{e9}\")\n        #expect(queue.nextNavigation(engineID: \"any\", accountID: \"account-a\", spaceID: \"\\u{e9}\", ready: true) == callback)\n    }\n"
+        }
+      ]
+    }
+  ]
+}

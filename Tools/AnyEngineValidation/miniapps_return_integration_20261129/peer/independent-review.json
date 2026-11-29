@@ -1,0 +1,107 @@
+{
+  "schema": "pinkha-any-miniapps-independent-structural-peer-v1",
+  "status": "PASS_SCOPED_SOURCE_REVIEW_ONLY",
+  "reviewer": "/root/sdk_hanlin",
+  "author": "/root/miniapps_otzaria",
+  "source": {
+    "repository": "davidpovarsky/anytype-swift",
+    "baseCommit": "57bad7adaade6fd8e9d8a16b42b0c7c6dcaa3d1b",
+    "originalHandoff": {
+      "path": "/var/lib/pinkha-any-miniapps-return-57bad-source-20261129-prepared1/handoff.json",
+      "bytes": 4199,
+      "sha256": "6442056ec04ff155c7df47a63b27a74ae1093a6c4bf17f7a1383c7ed2c097871"
+    },
+    "successorHandoff": {
+      "path": "/var/lib/pinkha-any-miniapps-return-57bad-source-20261129-prepared1/drain-successor1/handoff.json",
+      "bytes": 2204,
+      "sha256": "907b91c7ad226fa2f2884d3f8eb6c6e8433c29a1a41cca677056df2e9e044e79"
+    },
+    "finalMiniApps": {
+      "bytes": 18375,
+      "sha256": "857f8782cb7ac93d306f2951fa766fbfa5c627dd0f19107888200ac19f3ff3a7",
+      "gitBlob": "51985de3df72f600e8867cb44642b223f81eea56"
+    }
+  },
+  "scope": "Five complete candidate sources, exact drain delta, original result/confirmation/bridge store and shared-App facade. Reuses Root's closed primary/custody proof for unchanged native writers and the two HanlinCore test/queue primary rows; does not rerun tests.",
+  "findings": [
+    {
+      "topic": "Actual progress gates",
+      "disposition": "PASS_SOURCE",
+      "detail": "Both consume task paths set entry.task=nil in defer before considering a successor. handledResult becomes true only after successful original acknowledgeResult, original ResultApplier completion plus require, or explicit user deferral. The next call also requires registration(document) === entry; that function checks active flag, exact document identity, cancellation, original mounted owner and foreground mount."
+    },
+    {
+      "topic": "No blanket retries",
+      "disposition": "PASS_SOURCE",
+      "detail": "Error catch leaves handledResult false. Mere presentation leaves it false. Cancellation/revocation fail require/registration and cannot advance. Modal onClosed starts ACK work only for the same active entry with task=nil, after the unchanged original result controller reports dismissal."
+    },
+    {
+      "topic": "Confirmation",
+      "disposition": "PASS_SOURCE",
+      "detail": "The exact original PinkhaMiniAppsConfirmation resumes its continuation after actual dismissal and can be cancelled by the owner. A false decision is explicit deferral, not ACK or native success. Revoked ownership is checked before that decision is used."
+    },
+    {
+      "topic": "Account/Space and ordered navigation",
+      "disposition": "PASS_SOURCE",
+      "detail": "Retained targets come from the locally stored request, not callback-supplied account/document text. Engine/account/Space comparisons remain UTF8-exact. The new scoped pending/next/suspend helpers preserve other accounts, Spaces and Heart callers. didRoute marks navigation but no longer removes its request; queue completion is associated with actual handling. Library revision changes can then route the next document."
+    },
+    {
+      "topic": "ACK provenance",
+      "disposition": "PASS_SOURCE",
+      "detail": "wasAcknowledged requires the exact retained request/result and absence from original pendingResults for its source app. Failure to read the store never becomes acknowledged. Actual native application remains inside the unchanged ResultApplier; source availability/route delivery is not write success."
+    },
+    {
+      "topic": "Structural compatibility",
+      "disposition": "PASS_SOURCE",
+      "detail": "The structural 28-file candidate keeps the original AnyNativeEditorController as mounted owner and sets AnyDocumentPresentation.canMutate false while structural discovery/current/pending state owns the document. Successful non-display/non-custom ordinary mutation results are skipped and remain pending. Existing display/cancel/error paths retain original read/lease checks; their discarded read does not become the structural projection and sends no legacy edit."
+    },
+    {
+      "topic": "Shared-App facade",
+      "disposition": "PASS_SOURCE",
+      "detail": "The whole 57bad PinkhaEngineHost facade forwards the existing public AnyMiniAppsReturnRouter.receive API and wraps actual AnyNativeRootView/PresentationSession. The original verified-unified-v1 dependency gate remains exact. The new explicit iOS PinkhaHanlinCore product dependency exposes the public queue; no alias generator or duplicate router is needed."
+    },
+    {
+      "topic": "Source composition",
+      "disposition": "PASS_SOURCE",
+      "detail": "The five changed Mini paths have zero intersection with all 28 structural candidate paths. Mini's UI Package.swift follower is additive to the exact unchanged Package.swift retained as a structural dependency. Root can select both endpoints without merging file bodies."
+    }
+  ],
+  "staticProof": {
+    "wholeCandidateFiles": 5,
+    "baseSplices": 14,
+    "successorSplices": 6,
+    "allForwardAndReverse": true,
+    "primaryUIPathsRejoined": 3,
+    "rootQualifiedPrimaryRowsReused": 2,
+    "structuralPathOverlap": []
+  },
+  "actualFacade": {
+    "path": "Modules/PinkhaEngineHost/Sources/PinkhaEngineHost/PinkhaEngineHost.swift",
+    "bytes": 10059,
+    "gitBlob": "a60a779f1997f7b446bf86b93fb12407ae7af381",
+    "sha256": "6df1349c46340dfaae4ac1b51edb05e5f7355b31488c92c77feddd13c88b59d6",
+    "package": {
+      "bytes": 1249,
+      "gitBlob": "3abede4c18c7e608fd630ef30c9bb0e57af2fa9b",
+      "sha256": "c2f33b0401d4f73f1e274ee74ef4b7a4bf806c4b8e1585d403ff5bfb6e09a477"
+    }
+  },
+  "limitations": [
+    "All 13 pure queue tests are NOT_RUN in this review.",
+    "Pure queue tests do not qualify mounted asynchronous consume/confirmation/ACK draining. Genuine current UI/native acceptance remains required, including R1 pending while R2 returns, account/Space switch, modal dismissal and structural-mode mutation retention.",
+    "No claims about whole App/runtime product readiness, native source activation, owner-independent retries or cleanup."
+  ],
+  "diagnostics": [
+    {
+      "kind": "READ_TRANSPORT_ONLY",
+      "path": "after/Modules/PinkhaAnyHanlin/Tests/PinkhaAnyHanlinTests/PinkhaMiniAppsReturnQueueTests.swift",
+      "detail": "First Sentinel read returned Internal error; subsequent whole read matched frozen f17d7667. No candidate/source failure."
+    }
+  ],
+  "candidateActions": {
+    "edits": 0,
+    "tests": 0,
+    "compiler": 0,
+    "refMutation": 0,
+    "nativeCalls": 0
+  }
+}

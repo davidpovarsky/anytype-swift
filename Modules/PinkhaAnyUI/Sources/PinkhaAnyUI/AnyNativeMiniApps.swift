@@ -3,6 +3,7 @@ import Foundation
 import Observation
 import UIKit
 import PinkhaAnyHost
+import PinkhaHanlinCore
 import PinkhaHanlinUI
 import HanlinMiniAppsBridge
 
@@ -12,7 +13,8 @@ import HanlinMiniAppsBridge
 public final class AnyMiniAppsReturnRouter {
     public static let shared = AnyMiniAppsReturnRouter()
     public private(set) var requestID: UUID?
-    private var target: (account: String, space: String, object: String)?
+    public private(set) var revision: UInt64 = 0
+    private let returns = PinkhaMiniAppsReturnQueue()
 
     @discardableResult
     public func receive(_ url: URL) -> Bool {
@@ -21,27 +23,93 @@ public final class AnyMiniAppsReturnRouter {
               let id = MiniAppBridgeStore.requestID(from: url),
               let store = try? MiniAppBridgeStore(appGroupIdentifier: "group.com.itorah.shared"),
               let request = try? store.request(id: id),
-              request.source.appID == AnyMiniAppsCodec.sourceAppID,
-              PinkhaMiniAppsEngineScope.any.matches(request.source),
-              let account = request.source.metadata["anytype.accountID"],
-              let space = request.source.metadata["anytype.spaceID"],
-              let object = request.source.documentID,
-              !account.isEmpty, !space.isEmpty, AnyEditorBlock.validID(object) else { return false }
-        target = (account, space, object)
+              let target = returnTarget(request),
+              returns.retain(target) else { return false }
         requestID = id
+        revision &+= 1
+        if wasAcknowledged(target, store: store) { finish(target) }
+        else { AnyNativeMiniAppsCoordinator.shared.consumeReturning(target) }
         return true
     }
 
     public func pendingObject(accountID: String, spaceID: String) -> String? {
-        guard let target, target.account.utf8.elementsEqual(accountID.utf8),
-              target.space.utf8.elementsEqual(spaceID.utf8) else { return nil }
-        return target.object
+        nextTarget(accountID: accountID, spaceID: spaceID)?.documentID
     }
 
     public func didRoute(accountID: String, spaceID: String, objectID: String) {
-        guard pendingObject(accountID: accountID, spaceID: spaceID)?.utf8.elementsEqual(objectID.utf8) == true else { return }
-        target = nil
-        requestID = nil
+        guard let target = nextTarget(accountID: accountID, spaceID: spaceID),
+              target.documentID.utf8.elementsEqual(objectID.utf8),
+              returns.beginNavigation(target) else { return }
+        AnyNativeMiniAppsCoordinator.shared.consumeReturning(target)
+    }
+
+    public func suspendNavigation(accountID: String, spaceID: String) {
+        returns.suspendNavigation(engineID: PinkhaMiniAppsEngineScope.any.rawValue,
+                                  accountID: accountID, spaceID: spaceID)
+    }
+
+    func suspendNavigation(_ document: AnyDocumentPresentation) {
+        for target in returns.pending(engineID: PinkhaMiniAppsEngineScope.any.rawValue,
+                                      accountID: document.workspace.accountID, spaceID: document.workspace.spaceID)
+            where target.documentID.utf8.elementsEqual(document.objectID.utf8) {
+            returns.suspendNavigation(target)
+        }
+    }
+
+    func didHandle(_ request: MiniAppInvocation, document: AnyDocumentPresentation) {
+        guard AnyMiniAppsCodec.matches(request, document: document),
+              (try? document.requireMounted(document.mountedOwnerID)) != nil,
+              let target = returnTarget(request) else { return }
+        let removed = returns.didReachEditor(target)
+        let another = returns.pending(engineID: target.engineID, accountID: target.accountID, spaceID: target.spaceID)
+            .contains { $0.documentID.utf8.elementsEqual(target.documentID.utf8) }
+        guard removed || another else { return }
+        if requestID == target.requestID { requestID = nil }
+        revision &+= 1
+    }
+
+    func request(for target: PinkhaMiniAppsReturnQueue.Target) -> MiniAppInvocation? {
+        guard let store = try? MiniAppBridgeStore(appGroupIdentifier: "group.com.itorah.shared"),
+              let request = try? store.request(id: target.requestID),
+              returnTarget(request) == target else { return nil }
+        return request
+    }
+
+    private func nextTarget(accountID: String, spaceID: String) -> PinkhaMiniAppsReturnQueue.Target? {
+        guard let store = try? MiniAppBridgeStore(appGroupIdentifier: "group.com.itorah.shared") else { return nil }
+        for target in returns.pending(engineID: PinkhaMiniAppsEngineScope.any.rawValue,
+                                      accountID: accountID, spaceID: spaceID) {
+            if wasAcknowledged(target, store: store) { finish(target) }
+        }
+        guard let target = returns.nextNavigation(engineID: PinkhaMiniAppsEngineScope.any.rawValue,
+                                                  accountID: accountID, spaceID: spaceID, ready: true),
+              let request = try? store.request(id: target.requestID),
+              returnTarget(request) == target else { return nil }
+        return target
+    }
+
+    private func returnTarget(_ request: MiniAppInvocation) -> PinkhaMiniAppsReturnQueue.Target? {
+        guard request.source.appID == AnyMiniAppsCodec.sourceAppID,
+              PinkhaMiniAppsEngineScope.any.matches(request.source),
+              let account = request.source.metadata["anytype.accountID"],
+              let space = request.source.metadata["anytype.spaceID"],
+              let object = request.source.documentID,
+              !account.isEmpty, !space.isEmpty, AnyEditorBlock.validID(object) else { return nil }
+        return .init(requestID: request.id, engineID: PinkhaMiniAppsEngineScope.any.rawValue,
+                     accountID: account, spaceID: space, documentID: object, sceneID: request.source.sceneID)
+    }
+
+    private func wasAcknowledged(_ target: PinkhaMiniAppsReturnQueue.Target, store: MiniAppBridgeStore) -> Bool {
+        guard let request = try? store.request(id: target.requestID), returnTarget(request) == target,
+              (try? store.result(id: target.requestID)) != nil,
+              let pending = try? store.pendingResults(sourceAppID: request.source.appID) else { return false }
+        return !pending.contains { $0.requestID == target.requestID }
+    }
+
+    private func finish(_ target: PinkhaMiniAppsReturnQueue.Target) {
+        guard returns.didReachEditor(target) else { return }
+        if requestID == target.requestID { requestID = nil }
+        revision &+= 1
     }
 }
 
@@ -70,6 +138,7 @@ final class AnyNativeMiniAppsCoordinator {
         registrations[key] = entry
         document.installPresentationLifecycle(revoke: { [weak self, weak entry] in
             guard let entry else { return }
+            if let document = entry.document { AnyMiniAppsReturnRouter.shared.suspendNavigation(document) }
             entry.active = false
             entry.task?.cancel()
             entry.confirmation?.cancel()
@@ -120,6 +189,28 @@ final class AnyNativeMiniAppsCoordinator {
         }
     }
 
+    func consumeReturning(_ target: PinkhaMiniAppsReturnQueue.Target) {
+        guard let request = AnyMiniAppsReturnRouter.shared.request(for: target) else { return }
+        let entries = registrations.values.filter { entry in
+            guard let document = entry.document,
+                  (try? require(entry, document: document)) != nil,
+                  target.matches(engineID: PinkhaMiniAppsEngineScope.any.rawValue,
+                                 accountID: document.workspace.accountID, spaceID: document.workspace.spaceID,
+                                 documentID: document.objectID) else { return false }
+            return true
+        }
+        let entry = entries.first {
+            let scene = ($0.document?.surface as? AnyNativeEditorController)?.viewIfLoaded?.window?.windowScene
+            return scene?.session.persistentIdentifier == target.sceneID
+        } ?? entries.first
+        guard let entry, let document = entry.document else { return }
+        if entry.deferred.contains(target.requestID) {
+            AnyMiniAppsReturnRouter.shared.didHandle(request, document: document)
+        } else {
+            consume(document)
+        }
+    }
+
     func consume(_ document: AnyDocumentPresentation, reviewDeferred: Bool = false) {
         attach(document)
         guard let entry = registration(document), entry.task == nil, !document.hasPendingEdits,
@@ -132,13 +223,23 @@ final class AnyNativeMiniAppsCoordinator {
         for result in pending {
             guard !entry.deferred.contains(result.requestID), let request = try? store.request(id: result.requestID),
                   AnyMiniAppsCodec.matches(request, document: document) else { continue }
+            if result.status == .success && result.operation != .display && result.operation != .custom
+                && !document.canMutate { continue }
             entry.task = Task { [weak self, weak document, weak editor, weak entry] in
                 guard let self, let document, let editor, let entry else { return }
-                defer { entry.task = nil }
+                var handledResult = false
+                defer {
+                    entry.task = nil
+                    if handledResult, self.registration(document) === entry {
+                        self.consume(document)
+                    }
+                }
                 do {
                     try await validateRead(entry, document: document)
                     if result.status == .cancelled {
                         _ = try store.acknowledgeResult(id: result.requestID, sourceAppID: request.source.appID)
+                        AnyMiniAppsReturnRouter.shared.didHandle(request, document: document)
+                        handledResult = true
                     } else if result.status == .error || result.operation == .display || result.operation == .custom {
                         let modal = PinkhaMiniAppsPresentation.makeResult(result: result, store: store,
                             title: "MiniApps",
@@ -146,10 +247,18 @@ final class AnyNativeMiniAppsCoordinator {
                             closeTitle: AnyUIErrorText.text("סגירה", "Close")) { [weak self, weak document, weak entry] in
                                 guard let self, let document, let entry, entry.active, entry.task == nil else { return }
                                 entry.task = Task {
-                                    defer { entry.task = nil }
+                                    var handledResult = false
+                                    defer {
+                                        entry.task = nil
+                                        if handledResult, self.registration(document) === entry {
+                                            self.consume(document)
+                                        }
+                                    }
                                     do {
                                         try await self.validateRead(entry, document: document)
                                         _ = try store.acknowledgeResult(id: result.requestID, sourceAppID: request.source.appID)
+                                        AnyMiniAppsReturnRouter.shared.didHandle(request, document: document)
+                                        handledResult = true
                                     } catch { if entry.active { document.message = AnyUIErrorText.describe(error) } }
                                 }
                             }
@@ -166,12 +275,19 @@ final class AnyNativeMiniAppsCoordinator {
                                 cancelTitle: AnyUIErrorText.text("שמירה לבדיקה מאוחרת", "Keep for later"))
                             entry.confirmation = nil
                             try require(entry, document: document)
-                            guard approved else { entry.deferred.insert(result.requestID); return }
+                            guard approved else {
+                                entry.deferred.insert(result.requestID)
+                                AnyMiniAppsReturnRouter.shared.didHandle(request, document: document)
+                                handledResult = true
+                                return
+                            }
                         }
                         editor.view.endEditing(true)
                         let preserved = try await AnyMiniAppsResultApplier.apply(
                             request: request, result: result, document: document, store: store)
                         try require(entry, document: document)
+                        AnyMiniAppsReturnRouter.shared.didHandle(request, document: document)
+                        handledResult = true
                         if preserved {
                             document.message = AnyUIErrorText.text(
                                 "התוכן השתנה. התוצאה נוספה לצד התוכן העדכני.",

@@ -100,8 +100,12 @@ public struct AnyNativeLibraryView: View {
             await model.open()
             routeMiniAppsReturn()
         }
-        .task(id: AnyMiniAppsReturnRouter.shared.requestID) { routeMiniAppsReturn() }
-        .onChange(of: model.isReady) { _, ready in if ready { routeMiniAppsReturn() } }
+        .task(id: AnyMiniAppsReturnRouter.shared.revision) { routeMiniAppsReturn() }
+        .onChange(of: model.isReady) { _, ready in
+            if ready { routeMiniAppsReturn() }
+            else { suspendMiniAppsReturn() }
+        }
+        .onDisappear { suspendMiniAppsReturn() }
         .sheet(item: $nameRequest, onDismiss: submitAfterNameDismissal) { request in
             if let item = request.item {
                 AnyNativeNameSheet(title: AnyUIErrorText.text("שינוי שם", "Rename"),
@@ -171,6 +175,11 @@ public struct AnyNativeLibraryView: View {
         if path.last != .document(objectID, nil) { path.append(.document(objectID, nil)) }
         AnyMiniAppsReturnRouter.shared.didRoute(accountID: model.session.workspace.accountID,
             spaceID: model.session.workspace.spaceID, objectID: objectID)
+    }
+
+    private func suspendMiniAppsReturn() {
+        AnyMiniAppsReturnRouter.shared.suspendNavigation(accountID: model.session.workspace.accountID,
+            spaceID: model.session.workspace.spaceID)
     }
 
     private func submitAfterNameDismissal() {

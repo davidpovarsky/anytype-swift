@@ -1,0 +1,50 @@
+{
+  "schema": "full-sequential-byte-inverse-v1",
+  "files": [
+    {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeMiniApps.swift",
+      "before": {
+        "bytes": 17601,
+        "sha256": "c5aeaa026792ec59c4560ca93fc359fd235979c7b2f6183c04e43a3e198cd3d3",
+        "gitBlob": "bcd00d31c9735eebc78c11429df305c25ac58109"
+      },
+      "after": {
+        "bytes": 18375,
+        "sha256": "857f8782cb7ac93d306f2951fa766fbfa5c627dd0f19107888200ac19f3ff3a7",
+        "gitBlob": "51985de3df72f600e8867cb44642b223f81eea56"
+      },
+      "operations": [
+        {
+          "offset": 12076,
+          "before": "            entry.task = Task { [weak self, weak document, weak editor, weak entry] in\n                guard let self, let document, let editor, let entry else { return }\n                defer { entry.task = nil }\n                do {\n                    try await validateRead(entry, document: document)",
+          "after": "            entry.task = Task { [weak self, weak document, weak editor, weak entry] in\n                guard let self, let document, let editor, let entry else { return }\n                var handledResult = false\n                defer {\n                    entry.task = nil\n                    if handledResult, self.registration(document) === entry {\n                        self.consume(document)\n                    }\n                }\n                do {\n                    try await validateRead(entry, document: document)"
+        },
+        {
+          "offset": 12659,
+          "before": "                        _ = try store.acknowledgeResult(id: result.requestID, sourceAppID: request.source.appID)\n                        AnyMiniAppsReturnRouter.shared.didHandle(request, document: document)\n                    } else if",
+          "after": "                        _ = try store.acknowledgeResult(id: result.requestID, sourceAppID: request.source.appID)\n                        AnyMiniAppsReturnRouter.shared.didHandle(request, document: document)\n                        handledResult = true\n                    } else if"
+        },
+        {
+          "offset": 13533,
+          "before": "                                entry.task = Task {\n                                    defer { entry.task = nil }\n                                    do {",
+          "after": "                                entry.task = Task {\n                                    var handledResult = false\n                                    defer {\n                                        entry.task = nil\n                                        if handledResult, self.registration(document) === entry {\n                                            self.consume(document)\n                                        }\n                                    }\n                                    do {"
+        },
+        {
+          "offset": 14258,
+          "before": "                                        AnyMiniAppsReturnRouter.shared.didHandle(request, document: document)\n                                    } catch",
+          "after": "                                        AnyMiniAppsReturnRouter.shared.didHandle(request, document: document)\n                                        handledResult = true\n                                    } catch"
+        },
+        {
+          "offset": 15829,
+          "before": "                                entry.deferred.insert(result.requestID)\n                                AnyMiniAppsReturnRouter.shared.didHandle(request, document: document)\n                                return",
+          "after": "                                entry.deferred.insert(result.requestID)\n                                AnyMiniAppsReturnRouter.shared.didHandle(request, document: document)\n                                handledResult = true\n                                return"
+        },
+        {
+          "offset": 16445,
+          "before": "                        AnyMiniAppsReturnRouter.shared.didHandle(request, document: document)\n                        if preserved {",
+          "after": "                        AnyMiniAppsReturnRouter.shared.didHandle(request, document: document)\n                        handledResult = true\n                        if preserved {"
+        }
+      ]
+    }
+  ]
+}

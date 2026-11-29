@@ -108,4 +108,79 @@ struct PinkhaMiniAppsReturnQueueTests {
         #expect(!queue.beginNavigation(target()))
         #expect(queue.nextNavigation(engineID: "heart", accountID: "account-a", ready: true) == nil)
     }
+
+    @Test func anyReturnsRemainOrderedWithinTheirOriginalSpace() {
+        let queue = PinkhaMiniAppsReturnQueue()
+        let first = target(engine: "any")
+        let otherSpace = target(engine: "any", space: "space-b")
+        let otherAccount = target(engine: "any", account: "account-b")
+        let second = target(engine: "any", document: "document-b")
+        for value in [first, otherSpace, otherAccount, second] { #expect(queue.retain(value)) }
+        #expect(queue.pending(engineID: "any", accountID: "account-a", spaceID: "space-a") == [first, second])
+        #expect(queue.pending(engineID: "any", accountID: "account-a", spaceID: "space-b") == [otherSpace])
+        #expect(queue.pending(engineID: "any", accountID: "account-b", spaceID: "space-a") == [otherAccount])
+        #expect(queue.nextNavigation(engineID: "any", accountID: "account-a", spaceID: "space-a", ready: false) == nil)
+        #expect(queue.nextNavigation(engineID: "any", accountID: "account-a", spaceID: "space-a", ready: true) == first)
+    }
+
+    @Test func navigationAloneDoesNotRemoveAResultWaitingForItsConsumer() {
+        let queue = PinkhaMiniAppsReturnQueue()
+        let first = target(engine: "any")
+        let second = target(engine: "any", document: "document-b")
+        let otherSpace = target(engine: "any", space: "space-b")
+        for value in [first, second, otherSpace] { #expect(queue.retain(value)) }
+        #expect(queue.beginNavigation(first))
+        #expect(queue.pending(engineID: "any", accountID: "account-a", spaceID: "space-a") == [first, second])
+        #expect(queue.nextNavigation(engineID: "any", accountID: "account-a", spaceID: "space-a", ready: true) == nil)
+        #expect(queue.nextNavigation(engineID: "any", accountID: "account-a", spaceID: "space-b", ready: true) == otherSpace)
+        #expect(queue.didReachEditor(first))
+        #expect(queue.nextNavigation(engineID: "any", accountID: "account-a", spaceID: "space-a", ready: true) == second)
+    }
+
+    @Test func suspendingOneWorkspacePreservesOtherNavigationOwners() {
+        let queue = PinkhaMiniAppsReturnQueue()
+        let active = target(engine: "any")
+        let otherSpace = target(engine: "any", space: "space-b")
+        let otherAccount = target(engine: "any", account: "account-b")
+        let heart = target()
+        for value in [active, otherSpace, otherAccount, heart] {
+            #expect(queue.retain(value))
+            #expect(queue.beginNavigation(value))
+        }
+        queue.suspendNavigation(engineID: "any", accountID: "account-a", spaceID: "space-a")
+        #expect(queue.nextNavigation(engineID: "any", accountID: "account-a", spaceID: "space-a", ready: true) == active)
+        #expect(queue.nextNavigation(engineID: "any", accountID: "account-a", spaceID: "space-b", ready: true) == nil)
+        #expect(queue.nextNavigation(engineID: "any", accountID: "account-b", spaceID: "space-a", ready: true) == nil)
+        #expect(queue.nextNavigation(engineID: "heart", accountID: "account-a", ready: true) == nil)
+        #expect(queue.pending(engineID: "any", accountID: "account-a") == [active, otherSpace])
+        #expect(queue.pending(engineID: "heart", accountID: "account-a") == [heart])
+    }
+
+    @Test func revokedEditorCanSuspendOnlyItsExactRetainedTarget() {
+        let queue = PinkhaMiniAppsReturnQueue()
+        let callback = target(engine: "any")
+        #expect(queue.retain(callback))
+        #expect(queue.beginNavigation(callback))
+        queue.suspendNavigation(target(callback.requestID, engine: "any", scene: "other-scene"))
+        #expect(queue.nextNavigation(engineID: "any", accountID: "account-a", spaceID: "space-a", ready: true) == nil)
+        queue.suspendNavigation(callback)
+        #expect(queue.nextNavigation(engineID: "any", accountID: "account-a", spaceID: "space-a", ready: true) == callback)
+        #expect(queue.beginNavigation(callback))
+        #expect(queue.pending(engineID: "any", accountID: "account-a", spaceID: "space-a") == [callback])
+    }
+
+    @Test func workspaceRoutingAndSuspensionUseExactSpaceBytes() {
+        let queue = PinkhaMiniAppsReturnQueue()
+        let callback = target(engine: "any", space: "\u{e9}")
+        let decomposed = "e\u{301}"
+        #expect(callback.spaceID == decomposed)
+        #expect(queue.retain(callback))
+        #expect(queue.pending(engineID: "any", accountID: "account-a", spaceID: decomposed).isEmpty)
+        #expect(queue.pending(engineID: "any", accountID: "account-a", spaceID: "").isEmpty)
+        #expect(queue.beginNavigation(callback))
+        queue.suspendNavigation(engineID: "any", accountID: "account-a", spaceID: decomposed)
+        #expect(queue.nextNavigation(engineID: "any", accountID: "account-a", spaceID: "\u{e9}", ready: true) == nil)
+        queue.suspendNavigation(engineID: "any", accountID: "account-a", spaceID: "\u{e9}")
+        #expect(queue.nextNavigation(engineID: "any", accountID: "account-a", spaceID: "\u{e9}", ready: true) == callback)
+    }
 }

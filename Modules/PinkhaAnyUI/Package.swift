@@ -26,6 +26,7 @@ let package = Package(
             "PinkhaSharing",
             "PinkhaTorahPresentation", "PinkhaAnyHost", "PinkhaAnyHanlin",
             "PinkhaAnyEngine", "PinkhaAnyIntegration", "PinkhaKit",
+            .product(name: "PinkhaHanlinCore", package: "PinkhaAnyHanlin", condition: .when(platforms: [.iOS])),
             .product(name: "PinkhaHanlinUI", package: "PinkhaAnyHanlin", condition: .when(platforms: [.iOS])),
             .product(name: "Loc", package: "Loc", condition: .when(platforms: [.iOS, .macOS])),
             .product(name: "DesignKit", package: "DesignKit", condition: .when(platforms: [.iOS])),

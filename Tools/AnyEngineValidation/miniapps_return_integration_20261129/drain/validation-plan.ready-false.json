@@ -1,0 +1,34 @@
+{
+  "schema": "pending-actual-coordinator-drain-validation-v1",
+  "ready": false,
+  "testsExecuted": 0,
+  "queueTests": "Existing PinkhaMiniAppsReturnQueueTests13 methods remain unchanged; their pure queue scope is distinct.",
+  "actualUIKitScenarios": [
+    {
+      "name": "Older durable R1 then returning navigating R2 in same mounted document",
+      "requires": "Real source-scoped store and existing native/mount fixtures",
+      "expected": "R1 ACK/apply completes; after task release R2 is consumed once without another URL or view event."
+    },
+    {
+      "name": "Two already-queued results in mounted document",
+      "expected": "Serial actual consumption; no concurrent native writer and each result ACK follows existing receipt."
+    },
+    {
+      "name": "Keep first result for later",
+      "expected": "R1 stays durable and deferred; R2 continues once after actual confirmation dismissal; no R1 retry loop."
+    },
+    {
+      "name": "Display or error result sheet",
+      "expected": "No continuation on presentation; after actual close and original ACK, next eligible result proceeds."
+    },
+    {
+      "name": "Throw/cancel/revoke/structural nonmutating document",
+      "expected": "No automatic retry after an unhandled error or cancelled task; pending result retained; structural mutation still refused."
+    }
+  ],
+  "publicationGates": [
+    "Root review of this exact one-file successor",
+    "Existing13 queue tests when dependency/toolchain route is available",
+    "Actual mounted-document scenarios before runtime acceptance"
+  ]
+}
