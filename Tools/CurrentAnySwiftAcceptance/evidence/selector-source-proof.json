@@ -1,0 +1,201 @@
+{
+  "schema": "pinkha-current-any-swift-selector-correction-v1",
+  "status": "PASS_SOURCE_ONLY_NOT_RUN",
+  "before": {
+    "bytes": 33201,
+    "sha256": "74b33c9d1da0414b61e99c6d8538a8a5187a244d67e6749ce4d7691d61cf9273",
+    "gitBlob": "2abb1119aaa53a32e649e8833ebbb987046615e9"
+  },
+  "after": {
+    "bytes": 33445,
+    "sha256": "fade06a7daf9e64c9175f7c4f3484ba85f27907c5fbd7f22ae2fa7c167c20f54",
+    "gitBlob": "57954945035bc710ee3470de05a754116a70b5c2"
+  },
+  "fullRestoringOperations": 1,
+  "primarySource": [
+    {
+      "repository": "swiftlang/swift-testing",
+      "path": "Sources/Testing/Test.ID.swift",
+      "gitBlob": "058f3c81210600154a3bfc12a06f014f9ff48c43",
+      "key": "test-id",
+      "meaning": "Description uses Module.nameComponents joined by slash and adds slash/sourceLocation when present; function name is appended whole.",
+      "bytes": 5786,
+      "sha256": "557bdac8862ce13c3d8563445a73b4a5c11c1395e23f088d0ea4883fa1a8601b",
+      "url": "https://api.github.com/repos/swiftlang/swift-testing/git/blobs/058f3c81210600154a3bfc12a06f014f9ff48c43"
+    },
+    {
+      "repository": "swiftlang/swift-testing",
+      "path": "Sources/Testing/Running/Configuration.TestFilter.swift",
+      "gitBlob": "d3715068ac90ff9dc02f232ee21e36e217746280",
+      "key": "testing-filter",
+      "meaning": "idPatterns are Swift Regex; membership matches String(describing:test.id), not a stripped function name.",
+      "bytes": 22331,
+      "sha256": "3c337d594b26b2bcc6d30c0448d55b06d7bb3b76c367113c502d34ce7f16b3a2",
+      "url": "https://api.github.com/repos/swiftlang/swift-testing/git/blobs/d3715068ac90ff9dc02f232ee21e36e217746280"
+    },
+    {
+      "repository": "swiftlang/swift-package-manager",
+      "path": "Sources/Commands/SwiftTestCommand.swift",
+      "gitBlob": "aadc53fcf660d9585c23715774b739eb9edcb528",
+      "key": "swift-test-command",
+      "meaning": "Swift Testing receives filter pattern unchanged; XCTest uses testCase/method specifier.",
+      "bytes": 102028,
+      "sha256": "99f8ce2d1e00ef354f4d1bd951c694ae1fabddb9c1de0ccd7c4281e4e0424376",
+      "url": "https://api.github.com/repos/swiftlang/swift-package-manager/git/blobs/aadc53fcf660d9585c23715774b739eb9edcb528"
+    }
+  ],
+  "originalReader": {
+    "bytes": 27208,
+    "sha256": "83dfb45530a1439fe07b8ef54cbbccfb06769d175dfa176a2b1ddc586477ec6b",
+    "gitBlob": "a57e6cf0647c02872b3e77c4cbbe954398e16b37",
+    "mode": "100644"
+  },
+  "selectedRegexes": {
+    "PinkhaAnyHanlin": "^PinkhaAnyHanlinTests\\.PinkhaMiniAppsReturnQueueTests/coldReturnWaitsForSelectedAccountAndHomeReadiness\\(\\)(?:/|$)|^PinkhaAnyHanlinTests\\.PinkhaMiniAppsReturnQueueTests/engineHoldKeepsCallbackUntilOriginalEngineResumes\\(\\)(?:/|$)|^PinkhaAnyHanlinTests\\.PinkhaMiniAppsReturnQueueTests/duplicateCallbackCannotReplaceIdentityOrDispatchTwice\\(\\)(?:/|$)|^PinkhaAnyHanlinTests\\.PinkhaMiniAppsReturnQueueTests/accountChangeRevokesNavigationAndPreservesOriginalCallback\\(\\)(?:/|$)|^PinkhaAnyHanlinTests\\.PinkhaMiniAppsReturnQueueTests/onlyExactMountedDocumentCanFinishNavigation\\(\\)(?:/|$)|^PinkhaAnyHanlinTests\\.PinkhaMiniAppsReturnQueueTests/queuedCallbacksDoNotReplaceInFlightNavigation\\(\\)(?:/|$)|^PinkhaAnyHanlinTests\\.PinkhaMiniAppsReturnQueueTests/identityComparisonUsesOriginalBytesNotUnicodeNormalization\\(\\)(?:/|$)|^PinkhaAnyHanlinTests\\.PinkhaMiniAppsReturnQueueTests/invalidOrUnretainedTargetsNeverNavigate\\(\\)(?:/|$)|^PinkhaAnyHanlinTests\\.PinkhaMiniAppsReturnQueueTests/anyReturnsRemainOrderedWithinTheirOriginalSpace\\(\\)(?:/|$)|^PinkhaAnyHanlinTests\\.PinkhaMiniAppsReturnQueueTests/navigationAloneDoesNotRemoveAResultWaitingForItsConsumer\\(\\)(?:/|$)|^PinkhaAnyHanlinTests\\.PinkhaMiniAppsReturnQueueTests/suspendingOneWorkspacePreservesOtherNavigationOwners\\(\\)(?:/|$)|^PinkhaAnyHanlinTests\\.PinkhaMiniAppsReturnQueueTests/revokedEditorCanSuspendOnlyItsExactRetainedTarget\\(\\)(?:/|$)|^PinkhaAnyHanlinTests\\.PinkhaMiniAppsReturnQueueTests/workspaceRoutingAndSuspensionUseExactSpaceBytes\\(\\)(?:/|$)",
+    "PinkhaAnyHost": "^PinkhaAnyHostTests\\.AnyStructuralKeyboardContractTests/testUTF16AndIMEAreCheckedBeforeAnOperationCanBeSent$|^PinkhaAnyHostTests\\.AnyStructuralKeyboardContractTests/testTypedMarkupIsRetainedAsUnsupportedInsteadOfSilentlyChangingItsDisplay$|^PinkhaAnyHostTests\\.AnyStructuralKeyboardContractTests/testAppliedOutcomeDoesNotClearLaterDifferentTextOrInventABirth$|^PinkhaAnyHostTests\\.AnyStructuralKeyboardContractTests/testBoundaryJoinRequiresTheActualConsumedRowAndBothFrozenDrafts$|^PinkhaAnyHostTests\\.AnyStructuralKeyboardContractTests/testNativeErrorAndObservedReceiptRemainDistinctFromProjectionSuccess$|^PinkhaAnyHostTests\\.AnyStructuralIntentJournalTests/testWholeInputAndEffectErrorSurviveColdJournalOpenWithoutASecondOperation$|^PinkhaAnyHostTests\\.AnyStructuralIntentJournalTests/testFirstInputAndTerminalDecisionCannotBeRewritten$",
+    "PinkhaAnyEngine": "^PinkhaAnyEngineTests\\.AnyStructuralBoundRouteTests/testOnlyExactStructuralRolesAreAdmittedUnderTheExistingRunBinding$",
+    "PinkhaAnyUI": "^PinkhaAnyUITests\\.AnyNativeLibraryRecoveryTests/failedStructuralJournalOpeningAllowsExplicitRetryAndKeepsSharedSuccess\\(\\)(?:/|$)"
+  },
+  "exactCurrentMethods": 22,
+  "SwiftTesting": 14,
+  "XCTest": 8,
+  "sourceMembershipChecks": {
+    "engine": "V8 RegExp on concrete source-derived identifier strings; not Swift execution",
+    "positiveVectors": 36,
+    "negativeVectors": 88,
+    "foreignTargetAndNamePrefixRefused": true,
+    "bareSwiftTestingMethodRefused": true,
+    "otherRecoveryFunctionsExcluded": [
+      "workspace",
+      "block",
+      "draft",
+      "snapshot",
+      "newRuntimeOwnerCanReadExactDraftAndNavigationWithoutAnyServices",
+      "crossAccountAndCrossSpaceReadSaveNavigationAndDiscardAreDenied",
+      "lateNativeCommitIsRecognizedWithoutAnotherWrite",
+      "unchangedBaseStillRequiresManualReviewAndABARemainsConflict",
+      "missingOrUnreachableBlocksRetainDraftAsConflict",
+      "invalidSelectionAndMultipartRecoveryAreRefused",
+      "scalarBoundariesAreValidatedOnDisplayedAndCodeText",
+      "capacityFailureNeverEvictsOlderUnsavedContent",
+      "open"
+    ]
+  },
+  "unchanged": {
+    "files": 9,
+    "cohort": {
+      "PinkhaAnyHanlin": {
+        "library": "swift-testing",
+        "testTarget": "PinkhaAnyHanlinTests",
+        "expectedMethods": 13,
+        "timeoutSeconds": 1500,
+        "mandatoryDependencyIdentities": [
+          "swift-crypto",
+          "swift-markdown",
+          "torahinspectorkit"
+        ],
+        "suites": [
+          {
+            "suite": "PinkhaMiniAppsReturnQueueTests",
+            "methods": [
+              "coldReturnWaitsForSelectedAccountAndHomeReadiness",
+              "engineHoldKeepsCallbackUntilOriginalEngineResumes",
+              "duplicateCallbackCannotReplaceIdentityOrDispatchTwice",
+              "accountChangeRevokesNavigationAndPreservesOriginalCallback",
+              "onlyExactMountedDocumentCanFinishNavigation",
+              "queuedCallbacksDoNotReplaceInFlightNavigation",
+              "identityComparisonUsesOriginalBytesNotUnicodeNormalization",
+              "invalidOrUnretainedTargetsNeverNavigate",
+              "anyReturnsRemainOrderedWithinTheirOriginalSpace",
+              "navigationAloneDoesNotRemoveAResultWaitingForItsConsumer",
+              "suspendingOneWorkspacePreservesOtherNavigationOwners",
+              "revokedEditorCanSuspendOnlyItsExactRetainedTarget",
+              "workspaceRoutingAndSuspensionUseExactSpaceBytes"
+            ]
+          }
+        ]
+      },
+      "PinkhaAnyHost": {
+        "library": "xctest",
+        "testTarget": "PinkhaAnyHostTests",
+        "expectedMethods": 7,
+        "timeoutSeconds": 600,
+        "mandatoryDependencyIdentities": [
+          "swift-asn1",
+          "swift-crypto",
+          "torahinspectorkit"
+        ],
+        "suites": [
+          {
+            "suite": "AnyStructuralKeyboardContractTests",
+            "methods": [
+              "testUTF16AndIMEAreCheckedBeforeAnOperationCanBeSent",
+              "testTypedMarkupIsRetainedAsUnsupportedInsteadOfSilentlyChangingItsDisplay",
+              "testAppliedOutcomeDoesNotClearLaterDifferentTextOrInventABirth",
+              "testBoundaryJoinRequiresTheActualConsumedRowAndBothFrozenDrafts",
+              "testNativeErrorAndObservedReceiptRemainDistinctFromProjectionSuccess"
+            ]
+          },
+          {
+            "suite": "AnyStructuralIntentJournalTests",
+            "methods": [
+              "testWholeInputAndEffectErrorSurviveColdJournalOpenWithoutASecondOperation",
+              "testFirstInputAndTerminalDecisionCannotBeRewritten"
+            ]
+          }
+        ]
+      },
+      "PinkhaAnyEngine": {
+        "library": "xctest",
+        "testTarget": "PinkhaAnyEngineTests",
+        "expectedMethods": 1,
+        "timeoutSeconds": 600,
+        "mandatoryDependencyIdentities": [
+          "swift-asn1",
+          "swift-crypto"
+        ],
+        "suites": [
+          {
+            "suite": "AnyStructuralBoundRouteTests",
+            "methods": [
+              "testOnlyExactStructuralRolesAreAdmittedUnderTheExistingRunBinding"
+            ]
+          }
+        ]
+      },
+      "PinkhaAnyUI": {
+        "library": "swift-testing",
+        "testTarget": "PinkhaAnyUITests",
+        "expectedMethods": 1,
+        "timeoutSeconds": 1500,
+        "mandatoryDependencyIdentities": [
+          "swift-crypto",
+          "torahinspectorkit"
+        ],
+        "suites": [
+          {
+            "suite": "AnyNativeLibraryRecoveryTests",
+            "methods": [
+              "failedStructuralJournalOpeningAllowsExplicitRetryAndKeepsSharedSuccess"
+            ]
+          }
+        ]
+      }
+    },
+    "originalEventReader": true,
+    "XCTestTerminalReader": true,
+    "allPolicyAndOwnerBodies": true,
+    "commandCount": 36,
+    "phaseSeconds": 6600,
+    "expectedActualEvents": 22,
+    "toolchainAdmission": "Swift6.4 unchanged"
+  },
+  "originalUnexecutedHandoff": {
+    "gitBlob": "72439ec89d016851c2b8a8a605076fd171051255",
+    "sha256": "a98a58afd0ce04041cd535d52fd00f8154d95f8b36212cb7d08df96ae2ae7628"
+  },
+  "note": "The primary library includes () in a parameterless function ID and may append /sourceLocation. Only the exact whole method component and that delimiter are admitted; strict actual event/source/count checks remain. No additional suite method or optional bare name is allowed. Root accepted no historical artifact search or runtime probe.",
+  "actualTestExecutions": 0,
+  "actualSwiftCompilation": 0,
+  "actualRuntimePASS": false
+}

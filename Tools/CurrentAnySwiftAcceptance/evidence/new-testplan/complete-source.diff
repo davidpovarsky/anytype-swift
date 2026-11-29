@@ -1,0 +1,54 @@
+diff --git a/AnytypeTests/AnytypeTests.xctestplan b/AnytypeTests/AnytypeTests.xctestplan
+new file mode 100644
+--- /dev/null
++++ b/AnytypeTests/AnytypeTests.xctestplan
+@@ -0,0 +1,49 @@
++{
++  "configurations": [
++    {
++      "id": "99198160-355E-4A95-A2C8-82699A30EE22",
++      "name": "Test Scheme Action",
++      "options": {}
++    }
++  ],
++  "defaultOptions": {
++    "environmentVariableEntries": [
++      {
++        "key": "ANYTYPE_LOG_LEVEL",
++        "value": "*=fatal;anytype*=error",
++        "enabled": true
++      },
++      {
++        "key": "ANYTYPE_LOG_NOGELF",
++        "value": "1",
++        "enabled": false
++      },
++      {
++        "key": "ANYTYPE_LOG_LEVEL",
++        "value": "DEBUG",
++        "enabled": false
++      },
++      {
++        "key": "GODEBUG",
++        "value": "asyncpreemptoff=1",
++        "enabled": true
++      }
++    ],
++    "targetForVariableExpansion": {
++      "containerPath": "container:Anytype.xcodeproj",
++      "identifier": "0303ECFA22D8EDAA005C552B",
++      "name": "Anytype"
++    }
++  },
++  "testTargets": [
++    {
++      "parallelizable": false,
++      "target": {
++        "containerPath": "container:Anytype.xcodeproj",
++        "identifier": "03C5C53F22DFD90C00DD91DE",
++        "name": "AnytypeTests"
++      }
++    }
++  ],
++  "version": 1
++}

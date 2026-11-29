@@ -1,0 +1,22 @@
+{
+  "schema": "whole-source-byte-splice-inverses-v1",
+  "path": "Tools/CurrentAnySwiftAcceptance/run_current_swift.py",
+  "before": {
+    "bytes": 33201,
+    "sha256": "74b33c9d1da0414b61e99c6d8538a8a5187a244d67e6749ce4d7691d61cf9273",
+    "gitBlob": "2abb1119aaa53a32e649e8833ebbb987046615e9"
+  },
+  "after": {
+    "bytes": 33445,
+    "sha256": "fade06a7daf9e64c9175f7c4f3484ba85f27907c5fbd7f22ae2fa7c167c20f54",
+    "gitBlob": "57954945035bc710ee3470de05a754116a70b5c2"
+  },
+  "operations": [
+    {
+      "offset": 27401,
+      "before": "            selected = \"|\".join(\"^\" + re.escape(cohort[\"testTarget\"] + \".\" + suite + \"/\" + method) + \"$\"\n                                for suite, method in expected)\n",
+      "after": "            # Swift Testing IDs retain the parameterless signature and may\n            # append /sourceLocation; XCTest identifiers end at the method name.\n            suffix = r\"\\(\\)(?:/|$)\" if cohort[\"library\"] == \"swift-testing\" else \"$\"\n            selected = \"|\".join(\"^\" + re.escape(cohort[\"testTarget\"] + \".\" + suite + \"/\" + method) + suffix\n                                for suite, method in expected)\n"
+    }
+  ],
+  "purpose": "Correct Swift Testing parameterless ID selector only; XCTest/event/cohort/resource/source/owner semantics unchanged."
+}

@@ -1,0 +1,110 @@
+{
+  "schema": "pinkha-anytype-new-default-xctestplan-source-v1",
+  "status": "PASS_SOURCE_BINDING_NO_XCODE_OR_TEST_EXECUTION",
+  "authorship": "New explicit plan authored for the existing referenced missing path. No claim of a recovered original plan.",
+  "sourceBase": "721f914f0f6540e2f47d49fbc2ae5ae9643d6630",
+  "expectedReviewedRouteTree": "778008264d8205240d2bfea1c6d2eefd406d381a",
+  "change": {
+    "path": "AnytypeTests/AnytypeTests.xctestplan",
+    "mode": "100644",
+    "bytes": 1063,
+    "sha256": "e5c345f5acb59204cd2aab95cb5d49bb7c4fa6489334fb9cecb7f2813b6f2a43",
+    "gitBlob": "13d446b9a497777ef73123f43dbc2fa0c848d2c8",
+    "change": "added",
+    "before": null,
+    "originalDirectoryTree": "5d7e283eb484d2f1b0d73076a8f68759e43ddb06",
+    "afterDirectoryTree": "8c5805a012ff77dc775e0eea0b5f950de953ae1e",
+    "originalDirectoryChildren": 6,
+    "unchangedExistingDirectoryChildren": true
+  },
+  "scheme": {
+    "path": "Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+    "bytes": 3715,
+    "sha256": "a6af0495e3f0aef0a90c4293019fb45c73e0872ab6106c756b8d78e018808c1d",
+    "gitBlob": "9196de621e7c3b17dcf84e76d91e8407cf3967f9"
+  },
+  "projectWithReviewedUIKit3Membership": {
+    "path": "Anytype.xcodeproj/project.pbxproj",
+    "mode": "100644",
+    "bytes": 164411,
+    "sha256": "25b450e6ad52bd5c32b1a6c592ca2fa14bd7024ec7e98fcddcc077657e073943",
+    "gitBlob": "948536b8f2dc5544f43ca99035c501f906809dce",
+    "change": "modified"
+  },
+  "exactBinding": {
+    "testPlanReference": "container:AnytypeTests/AnytypeTests.xctestplan",
+    "schemeName": "Anytype",
+    "schemeTestBuildConfiguration": "Debug",
+    "existingHostCallerConfiguration": "Debug-Anytype",
+    "schemeShouldUseLaunchSchemeArgsEnv": true,
+    "appTarget": {
+      "identifier": "0303ECFA22D8EDAA005C552B",
+      "name": "Anytype",
+      "containerPath": "container:Anytype.xcodeproj"
+    },
+    "testTarget": {
+      "identifier": "03C5C53F22DFD90C00DD91DE",
+      "name": "AnytypeTests",
+      "containerPath": "container:Anytype.xcodeproj"
+    },
+    "testHost": "$(BUILT_PRODUCTS_DIR)/Anytype.app/Anytype"
+  },
+  "preservation": {
+    "schemeWholeUnchanged": true,
+    "projectWholeUnchangedByThisAddition": true,
+    "unitTestTargetsInCurrentProject": 1,
+    "fullTestTargetSelected": true,
+    "selectedTestFiltersAbsent": true,
+    "skippedTestFiltersAbsent": true,
+    "tagFiltersAbsent": true,
+    "repetitionOptionsAbsent": true,
+    "allFourOriginalSchemeEnvironmentEntriesExact": true,
+    "configurations": 1,
+    "parallelizable": false,
+    "existingOriginalTargetAndFutureCaseMembershipPreserved": true
+  },
+  "UIKit3": {
+    "source": {
+      "path": "after/anytype/Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyStructuralUIKitBoundaryTests.swift",
+      "bytes": 2334,
+      "sha256": "23e861ab2ed04b39018129766c23b220b4709bd59bc7d151fda8f0ef789f7137",
+      "gitBlob": "a0a7cbe4269367f82ae57875cc4825cd253e96d1",
+      "custodyMode": 384
+    },
+    "methods": [
+      "testReturnAndLeadingBackspaceUseOptionalBoundariesWithoutLocalMutation",
+      "testMarkedCompositionNeverDispatchesAStructuralBoundary",
+      "testUnregisteredOrdinaryTextViewKeepsItsOriginalReturnBehavior"
+    ],
+    "sourceMembership": "Reviewed22-route PBX adds exact original source file to existing AnytypeTests sources; no synthetic test target.",
+    "actualStatus": "NOT_RUN",
+    "actualPlatformRequired": "iOS27 arm64 simulator"
+  },
+  "primaryDocumentation": [
+    {
+      "url": "https://developer.apple.com/documentation/xcode/organizing-tests-to-improve-feedback",
+      "ref": "turn241869553search0",
+      "supports": "A plan selects test targets and one or more configurations; leaving filters empty includes the target's cases; a scheme's default plan is used unless an explicit plan is supplied."
+    },
+    {
+      "url": "https://help.apple.com/xcode/mac/current/en.lproj/devb0c245e83.html",
+      "ref": "turn241869553search11",
+      "supports": "Creating a plan from a scheme versus creating an empty/default plan are distinct authoring operations; this artifact is explicitly new."
+    }
+  ],
+  "validation": {
+    "JSONRoundTrip": true,
+    "uniqueKeys": true,
+    "UUIDFormat": true,
+    "targetIDsJoinedToActualProject": true,
+    "schemeReferenceJoined": true,
+    "sourceImports": 0,
+    "processes": 0,
+    "SwiftBuilds": 0,
+    "XcodePlanValidation": "NOT_RUN",
+    "testRuns": 0
+  },
+  "nextRuntimeGate": "Use this current checked-in plan through the original Anytype scheme and original bound build-for-testing/test-without-building route with a genuine current native/App input. Original caller's exact test selection and xcresult guards remain required. This source fixes the missing-plan path; it supplies no native/App or UIKit acceptance.",
+  "actualNativeProduct": null,
+  "actualAppProduct": null
+}
