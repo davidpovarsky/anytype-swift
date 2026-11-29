@@ -1,0 +1,48 @@
+{
+  "schema": "pinkha-retained-production-redeem-route-config-candidate-v1",
+  "status": "SOURCE_ONLY_NOT_APPLIED_NOT_A_QUOTA_GRANT",
+  "before": {
+    "path": "/var/lib/pinkha-w1-cloud-filesv2-20261127/attempt2/config.yml",
+    "bytes": 195,
+    "sha256": "a441343df6def76ba2738f9e4fb722004bd54ad59dc4f7432df0ab3e8c37ad76"
+  },
+  "after": {
+    "gitBlob": "f32d3ca0f30c2e2322d1f5661c369383f7337973",
+    "bytes": 251,
+    "sha256": "bc72d9c208130bd259b917cb4b313078b83e6e26e019cd08f2910f0f68e7bafe"
+  },
+  "edit": {
+    "operation": "append",
+    "beforeEOF": "\n",
+    "literal": "access:\n  redeemUrl: https://prod-any-invite.anytype.io\n",
+    "bytes": 56
+  },
+  "inverse": {
+    "operation": "remove-exact-final-bytes",
+    "bytes": 56,
+    "sha256Restored": "a441343df6def76ba2738f9e4fb722004bd54ad59dc4f7432df0ab3e8c37ad76"
+  },
+  "fullForwardAndInverseVerified": true,
+  "semantics": {
+    "networkAndP2PBytesUnchanged": true,
+    "noNumericQuotaSetting": true,
+    "endpointSource": {
+      "gitBlob": "17b3cf377a3926648e62e413c796a175ce767d7b",
+      "bytes": 894,
+      "sha256": "b181c04a6046cb4b8de84c63366d2382a38bc2a6f877a168320d0cd8ff842051"
+    },
+    "providerRelaySource": {
+      "gitBlob": "b1f9598be8c71552a10eb02e0346af66786d69d0",
+      "bytes": 6088,
+      "sha256": "eebd06f20f4f7ae01cc63dd18fe44f20857443a7212c5ed196190d70528de97a"
+    },
+    "validProviderCodeStillRequired": true
+  },
+  "limitations": [
+    "No configuration parser invocation",
+    "No installation or native startup",
+    "No actual access.disabled response",
+    "No access code lookup or redemption",
+    "No provider grant or current quota change"
+  ]
+}
