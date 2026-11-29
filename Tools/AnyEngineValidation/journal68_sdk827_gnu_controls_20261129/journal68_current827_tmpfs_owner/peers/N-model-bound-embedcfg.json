@@ -1,0 +1,158 @@
+{
+  "schema": "pinkha-journal827-embedcfg-N-narrow-peer-v1",
+  "status": "SOURCE_CLEAR_NARROW_CORRECTION_ONLY",
+  "reviewed": {
+    "gitBlob": "a0849723df48eacec65b1388333461531c43cdd0",
+    "bytes": 31149,
+    "sha256": "fb4373fdd5f122feb8a426a6cfa45741dcbc147670959ac820beed9f7676ee8c"
+  },
+  "predecessor": {
+    "gitBlob": "455b5d381e36ad685fd0992de6980de353ddb3f3",
+    "bytes": 29360,
+    "sha256": "536107b57b741205373941644d0b4801eff41439e1e470e553854a25ed9166ba"
+  },
+  "inverse": {
+    "gitBlob": "28f3454a7b3d9121b81cc94c2a83c6d39e3922d0",
+    "bytes": 7361,
+    "sha256": "6dd722cfe5d4c813cf4914918c06b84cb810be21ea321235338d089877fb6edb"
+  },
+  "model": {
+    "gitBlob": "2378088d8c96d9d38482a8d6be255c5a6316ff5e",
+    "bytes": 1392463,
+    "sha256": "8909621adfe2a8af8db074166a79184dd17284594bd913d3e15eaac7cc3e207e"
+  },
+  "preservedFinding": {
+    "gitBlob": "3d4da919f09caeb1edb0cd350b8921caaf2e051c",
+    "bytes": 4980,
+    "sha256": "8debad2e468b8190a1b03473240077e7eb4ec2c313458fa5104c1137df6ed2b9"
+  },
+  "checks": {
+    "wholeFiveRuleForwardAndInverse": true,
+    "originalMetadataCanonicalEncoding": "UTF-8 sorted compact JSON, no LF",
+    "originalMetadataCanonicalSHA256": "fa3166fb53abb95659825aea4f4afc3eea4bc66efb28e84cd25a18eae9854f03",
+    "modelMetadataSHA256Exact": true,
+    "soleEmbedPackage": "google.golang.org/protobuf/internal/editiondefaults",
+    "exactPattern": "editions_defaults.binpb",
+    "exactAsset": "/root/go/pkg/mod/google.golang.org/protobuf@v1.36.12/internal/editiondefaults/editions_defaults.binpb",
+    "unchangedWholeBlocks": [
+      {
+        "name": "need",
+        "bytes": 104,
+        "sha256": "ffafac03ff48c182d6c54474f2949ee2f60d1412a9a4b2cf63234a2b022009fa"
+      },
+      {
+        "name": "now",
+        "bytes": 73,
+        "sha256": "4930563dc8def0ce6ce0bc4aff2be37c0cd7814d83fff884a1d9adc4af453caa"
+      },
+      {
+        "name": "parse",
+        "bytes": 372,
+        "sha256": "00dc1af302c041caa361c125aeee32b9e88549b307c81f96a4509933816bff0a"
+      },
+      {
+        "name": "base_package",
+        "bytes": 112,
+        "sha256": "7f3f18d51ec44f9dd6b3e044742aec9d6a818f5e9daa116ede1d113c0f2e459f"
+      },
+      {
+        "name": "generated_path",
+        "bytes": 595,
+        "sha256": "8fa13208ad5e4ce2d4a24e520485abbe0cda86716dcaa1de232a79767adedf30"
+      },
+      {
+        "name": "artifact",
+        "bytes": 475,
+        "sha256": "8b3ed8994942dd7389502afbdbca9d2898c178daae33f6225e08bd7db5abf967"
+      },
+      {
+        "name": "keep_generated",
+        "bytes": 582,
+        "sha256": "f7e1c5c2a82724539870ef1622fce7977ec9432aad558ba85959bb657ffe6d82"
+      },
+      {
+        "name": "admit_global_build_prelude",
+        "bytes": 1773,
+        "sha256": "ee061b6b4e19e5846d88337a1e82f8c8c3c378ecd7c3f44e5da85d4cd968bd47"
+      },
+      {
+        "name": "displayed_source_path",
+        "bytes": 577,
+        "sha256": "0eb990972455e1218c54e2cb6bf5f32d2d1aa19549dfd8fafe3ddbb10fef2e1f"
+      },
+      {
+        "name": "option",
+        "bytes": 354,
+        "sha256": "011034feffc99fb3b6d7ae23ceb1652265ac5de1c07da7956fb79c4b2d90749a"
+      },
+      {
+        "name": "parse_events_and_trace",
+        "bytes": 3621,
+        "sha256": "d3c65450d483d6d27709d924611650fa27ce25c56cdf1acdc104f5e5ab97c101"
+      },
+      {
+        "name": "trace_commands",
+        "bytes": 2684,
+        "sha256": "06abfbf16f0707e950616094298af6f8f64169745bbf4cbb604138f7888d064b"
+      },
+      {
+        "name": "source_variant",
+        "bytes": 1144,
+        "sha256": "385946c2b40f258a8f7f7be4f35d74aa28eba98806942bad10efba937c9c73c2"
+      },
+      {
+        "name": "import_config",
+        "bytes": 2608,
+        "sha256": "70b02d835b2f619edafa18541b696e103dd465f1d8566512ce8101d61e07b5a6"
+      },
+      {
+        "name": "testmain_proof",
+        "bytes": 1877,
+        "sha256": "269e189aa00b47e891a21a54cedfc37e9fc199dd6367d6a54a6f09567b1c2b4f"
+      },
+      {
+        "name": "vet_config",
+        "bytes": 2815,
+        "sha256": "5300c76de0785ccafd5e84119af14aef9b2eee9a4dff17b9a89428c2769744fb"
+      }
+    ]
+  },
+  "reviewedSemantics": [
+    "The new embed_config returns only when no embedcfg is present for generated testmain or a package without declared embed assets.",
+    "The sole admitted embed variant must match the exact metadata hash and sole already-admitted asset; the sourceFiles row must also declare EmbedFiles and exactly this package.",
+    "The compiler option must name its actual owned output directory's embedcfg. Existing generated-path and bounded read/retention callbacks remain mandatory.",
+    "The generated JSON has precisely Patterns and Files; both must equal the original metadata pattern/member and canonical qualified physical asset mapping. Duplicate/nonfinite JSON remains refused by the unchanged parser.",
+    "The compile branch initializes variant=None for generated testmain and uses its exact source-selected variant otherwise. The new proof row is recorded only when the bounded embed proof succeeds.",
+    "The binary asset is not reread by this helper; its exact prior byte witness and current before/after full11 remain owner prerequisites.",
+    "Genuine exec.go builds the Patterns/Files struct from actual Internal.Embed/EmbedFiles, and gc.go's nonnil embedcfg branch writes and passes that generated config."
+  ],
+  "retainedPolicy": {
+    "normalQualifiedCacheHits": true,
+    "noFreshCompileCoverageClaim": true,
+    "defaultVetUnchanged": true,
+    "cgoPolicyUnchanged": true,
+    "selectedParents": 8,
+    "selectedChildren": 60,
+    "originalDeclarations": 28,
+    "allTestsNotRun": true,
+    "resourceCapsUnchanged": true,
+    "sourceSetAndModuleSetUnchanged": true
+  },
+  "primarySources": [
+    {
+      "gitBlob": "a1647e56a4a681919fa8acf37dea1bce56371c6b",
+      "bytes": 116116,
+      "sha256": "2fb323edc6a7643afd74aa757b01e528f6da4857de5984e8e1e66c461b29b534"
+    },
+    {
+      "gitBlob": "83d971ca21ad528cac162aad5c9fa823f2edc802",
+      "bytes": 25133,
+      "sha256": "769c91042718a0a1899f16b7c43338641b743b122942dcdb707124571bc9c4fb"
+    }
+  ],
+  "limits": "This closes the one concrete representation finding in the bounded observed-build slice. It does not qualify current input/cache/GNU bytes, the artifact callback's full owner/precedence implementation, complete journal parent lifecycle, installation or any execution.",
+  "noConcreteFinding": true,
+  "hostActions": 0,
+  "PythonGoOrTestExecution": false,
+  "sourceEditsByReviewer": 0
+}

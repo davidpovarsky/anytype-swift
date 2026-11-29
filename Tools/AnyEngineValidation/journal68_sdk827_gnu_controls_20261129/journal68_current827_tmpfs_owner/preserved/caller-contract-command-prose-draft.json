@@ -1,0 +1,741 @@
+{
+  "schema": "pinkha-journal68-current827-explicit-caller-contract-v1",
+  "status": "COMPLETE_SOURCE_CANDIDATE_PENDING_INDEPENDENT_CALLER_SHIM_AND_CGO_PEERS_NOT_RUN",
+  "scope": "One new journal-only component command on the existing Oracle host. This contract does not admit any actual input manifest, compiler invocation, test outcome, resource window, native method, account, production map, or cache retirement.",
+  "sources": {
+    "parent": {
+      "gitBlob": "02bf599b07f548571622efa370f820f4f3d155ed",
+      "bytes": 75033,
+      "sha256": "13f892796ae9f385405d933e7d61b275c094ce3070015a40024ce66f2a5f6bf2"
+    },
+    "entry": {
+      "gitBlob": "e0b4d8360b9587049942ecc90f0daa699c965320",
+      "bytes": 5097,
+      "sha256": "fbdba6f8bbe6e8ffaa1495faee94a55c6de1427284839281b5b8553f501a4e62"
+    },
+    "shim": {
+      "gitBlob": "ff798ad28d986d2e5b5c1b98727b6d5215c9e8df",
+      "bytes": 19197,
+      "sha256": "357532d7c29a6a82a36a949b310143eb31673eac1d3f6a72554fedfca46e8a35"
+    },
+    "boundary": {
+      "gitBlob": "23a6364d695e4c302086e0298becfa56cdda17ba",
+      "bytes": 60715,
+      "sha256": "f29c09cb6661857a2a359298cb9f65ee1d9835cd3d1a852d50fe677cad47053e"
+    },
+    "prerequisites": {
+      "gitBlob": "e25ee7a720916a5c6cc17dc53f0895f74380fefb",
+      "bytes": 39718,
+      "sha256": "1aec4733240dd7d7f2e92f721c82d7eb7cfa04b19e73e67c1ecb366d592ecc0b"
+    },
+    "audit": {
+      "gitBlob": "c421479205af57530e60cb30cb966b6e51c998c6",
+      "bytes": 54459,
+      "sha256": "a49667c11658975d467503702d61b595344c48fa0bc2d2054e75212697c07993"
+    }
+  },
+  "completeReconstructionProof": {
+    "gitBlob": "556216b09c8b5ddcaf2fcc04f75845542a2da440",
+    "bytes": 324923,
+    "sha256": "d2498c2a76984ee77395b8315ceaa86531158157426ac7494bb6f39e36cf03d4"
+  },
+  "lineage": {
+    "wholeParentDonor": {
+      "gitBlob": "7847107aac52c000fc3d5cfa1020d895b3a10eaa",
+      "bytes": 72018,
+      "sha256": "7fd5b7e6520c04334494d26a535bda6f134f1a991e7cb4d076e5c73e23ec593d"
+    },
+    "wholeEntryDonor": {
+      "gitBlob": "97be95aecf54f9ae111208ed647502e65b4df9d9",
+      "bytes": 4606,
+      "sha256": "ce1b7a405ef52874e4c3417110368847571c1dd913cb2ff5b6ac09331cfe615a"
+    },
+    "preservedParentPrefix": {
+      "gitBlob": "feb544bc1954f93e0393abb26a0d713bd7d1a869",
+      "bytes": 23169,
+      "sha256": "bd581131f44e82c509d0aa534e26b6e4c4dc34a7644c805c80eef4cddf2bf41b"
+    },
+    "preservedWholeDraft": {
+      "gitBlob": "077e0b91dd977ce5601a5df283f59f59270bdad9",
+      "bytes": 72886,
+      "sha256": "a519edeb6a4480a45d116f6ea56c8ff3d3cecf1314972946988dcea60c36857a"
+    },
+    "missingLocatorRule": "No equivalence to abbreviated db7228/c332/f95be/2abf is asserted. Only the complete positively retained parent784710 and entry97be source bodies are donors.",
+    "parentRules": 24,
+    "parentOccurrences": 24,
+    "allForwardAndReverseWholeExact": true,
+    "newShimIsExplicitNewSource": true,
+    "entryIsWholeSourceReplacement": true,
+    "noPythonParsingImportExecutionOrHostCallsDuringAuthoring": true
+  },
+  "functionMap": {
+    "unchangedParentDefinitions": [
+      "need",
+      "identity",
+      "canonical",
+      "unique",
+      "parse",
+      "absent",
+      "control",
+      "pin3",
+      "owner5",
+      "current_parent",
+      "memory_available",
+      "rss",
+      "group_rss",
+      "observe",
+      "save",
+      "digest",
+      "parent_mount_check",
+      "executed_control_audit"
+    ],
+    "changedParentDefinitions": [
+      "now",
+      "interrupted",
+      "physical",
+      "metadata",
+      "read_whole",
+      "census",
+      "resources",
+      "mkdir_owned",
+      "write_new",
+      "generated_read",
+      "keep_generated",
+      "boundary_qualification",
+      "final_retention",
+      "failure_retention",
+      "main"
+    ],
+    "removedDonorDefinitions": [
+      "root_charge",
+      "capture_admission",
+      "input_metadata_audit",
+      "base_package",
+      "generated_path",
+      "parse_events_and_trace",
+      "trace_commands",
+      "option",
+      "model_for_sources",
+      "import_config",
+      "testmain_proof",
+      "vet_config",
+      "audit_build"
+    ],
+    "addedParentDefinitions": [
+      "owned_open",
+      "owned_close",
+      "physical_charge",
+      "checkpoint",
+      "load_control",
+      "audit_controls",
+      "model_admission",
+      "source_roots",
+      "exact_prep_members",
+      "overlay_xattrs",
+      "artifact_member",
+      "cache_artifact",
+      "observed_artifact",
+      "final_artifact_audit",
+      "test_entry_qualification",
+      "retained_audit",
+      "paired_after"
+    ],
+    "semantics": [
+      "Removed donor causal capture and fresh-cache build grammar is replaced by the separately pinned JournalPrerequisites and journal-specific normal-cache auditor. No causal191 coverage or old test cohort transfers.",
+      "Eighteen whole parent definitions remain byte-identical. The full proof records each complete before/after definition and every literal rule.",
+      "Atomic parent-owned descriptor acquisition and close mask only the installed signals and restore the previous mask while the absolute deadline remains armed.",
+      "New artifact callbacks prove actual owned work artifacts or the ordered upper/three-lower cache origin without rehashing the admitted lower payloads.",
+      "New test-entry qualification binds the actual Go child, generated executable, inherited restricted namespaces/policy, exact transformed environment, physical DEV fixture directory and original selected flags.",
+      "Final source/control/artifact/cache audits follow all target evidence writes; original successful terminal job and complete final stdout remain independently mandatory."
+    ]
+  },
+  "layout": {
+    "preparation": "/mnt/development/projects/evidence/pinkha-c-journal68-sdk827-component-20261129-shm-preparation1",
+    "ownerFromFutureInstallation": {
+      "device": 2064,
+      "mode": 16832,
+      "uid": 0,
+      "gid": 0,
+      "inode": "mandatory exact positive actual installation inode; not yet assigned"
+    },
+    "physicalEvidenceParent": {
+      "path": "/mnt/development/projects/evidence",
+      "owner5": [
+        2064,
+        28196,
+        17917,
+        1001,
+        1002
+      ]
+    },
+    "output": "/mnt/development/projects/evidence/pinkha-c-journal68-sdk827-component-20261129-shm-attempt1",
+    "fixtures": "/mnt/development/projects/evidence/pinkha-c-journal68-sdk827-component-20261129-shm-attempt1/fixtures",
+    "build": "/dev/shm/pinkha-c-journal68-sdk827-component-20261129-attempt1",
+    "sdk": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate",
+    "parentTmpfs": {
+      "owner5": [
+        31,
+        1,
+        17407,
+        0,
+        0
+      ],
+      "rawMount": "37 30 0:31 / /dev/shm rw,nosuid,nodev shared:4 - tmpfs tmpfs rw,inode64"
+    },
+    "noExistingOutputOrBuildReuse": true,
+    "noSourceCopy": true,
+    "outputDevice": 2064,
+    "fixturesDevice": 2064,
+    "buildAndUpperDevice": 31,
+    "runtimeDirectories": 12,
+    "freshOutputRootAndBuildRootRequired": true,
+    "noCleanupOrRemoval": true
+  },
+  "preparation": {
+    "exactMembershipCount": 17,
+    "fixedControls": [
+      {
+        "name": "journal_boundary.py",
+        "path": "/mnt/development/projects/evidence/pinkha-c-journal68-sdk827-component-20261129-shm-preparation1/journal_boundary.py",
+        "gitBlob": "23a6364d695e4c302086e0298becfa56cdda17ba",
+        "bytes": 60715,
+        "sha256": "f29c09cb6661857a2a359298cb9f65ee1d9835cd3d1a852d50fe677cad47053e"
+      },
+      {
+        "name": "journal_test_exec.py",
+        "path": "/mnt/development/projects/evidence/pinkha-c-journal68-sdk827-component-20261129-shm-preparation1/journal_test_exec.py",
+        "gitBlob": "ff798ad28d986d2e5b5c1b98727b6d5215c9e8df",
+        "bytes": 19197,
+        "sha256": "357532d7c29a6a82a36a949b310143eb31673eac1d3f6a72554fedfca46e8a35"
+      },
+      {
+        "name": "journal_prerequisites.py",
+        "path": "/mnt/development/projects/evidence/pinkha-c-journal68-sdk827-component-20261129-shm-preparation1/journal_prerequisites.py",
+        "gitBlob": "e25ee7a720916a5c6cc17dc53f0895f74380fefb",
+        "bytes": 39718,
+        "sha256": "1aec4733240dd7d7f2e92f721c82d7eb7cfa04b19e73e67c1ecb366d592ecc0b"
+      },
+      {
+        "name": "gnu5_qualified_observation.py",
+        "path": "/mnt/development/projects/evidence/pinkha-c-journal68-sdk827-component-20261129-shm-preparation1/gnu5_qualified_observation.py",
+        "gitBlob": "668dd3c9423042b995710378c418afc0d50c9395",
+        "bytes": 54139,
+        "sha256": "4583aec5479a51d5f5409931b7f1d0fe3856786af99d2aade1d109a623ceffee"
+      },
+      {
+        "name": "gnu_inputs.py",
+        "path": "/mnt/development/projects/evidence/pinkha-c-journal68-sdk827-component-20261129-shm-preparation1/gnu_inputs.py",
+        "gitBlob": "4af4a30eb1f1c915362c42ec07ebd9976f2f43d5",
+        "bytes": 90030,
+        "sha256": "49d224d2dad61d603648dc200d7e1e1ed123920e1e7ffbc88455a05750f00a05"
+      },
+      {
+        "name": "journal_build_audit.py",
+        "path": "/mnt/development/projects/evidence/pinkha-c-journal68-sdk827-component-20261129-shm-preparation1/journal_build_audit.py",
+        "gitBlob": "c421479205af57530e60cb30cb966b6e51c998c6",
+        "bytes": 54459,
+        "sha256": "a49667c11658975d467503702d61b595344c48fa0bc2d2054e75212697c07993"
+      },
+      {
+        "name": "runtime-model.json",
+        "path": "/mnt/development/projects/evidence/pinkha-c-journal68-sdk827-component-20261129-shm-preparation1/runtime-model.json",
+        "gitBlob": "2378088d8c96d9d38482a8d6be255c5a6316ff5e",
+        "bytes": 1392463,
+        "sha256": "8909621adfe2a8af8db074166a79184dd17284594bd913d3e15eaac7cc3e207e"
+      },
+      {
+        "name": "owned_commands.py",
+        "path": "/mnt/development/projects/evidence/pinkha-c-journal68-sdk827-component-20261129-shm-preparation1/owned_commands.py",
+        "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+        "bytes": 9527,
+        "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+      },
+      {
+        "name": "capture-packet.json",
+        "path": "/mnt/development/projects/evidence/pinkha-c-journal68-sdk827-component-20261129-shm-preparation1/capture-packet.json",
+        "bytes": 927162,
+        "sha256": "8569554a1907090332a613bc132d6bdb5c2c689f27bd8148a8e2f7b8ed10e641",
+        "gitBlob": "dd7cd0aa89ecf56719802f9b9244e66e80e5279b"
+      },
+      {
+        "name": "selection.json",
+        "path": "/mnt/development/projects/evidence/pinkha-c-journal68-sdk827-component-20261129-shm-preparation1/selection.json",
+        "bytes": 9788,
+        "sha256": "dea71d0a02419c607ea6af32885d5bdf079d6c2625f2bc16b5283a3b17388fa1",
+        "gitBlob": "438b623ce14caf4f5803a4fd0dc92903fbe70c75"
+      },
+      {
+        "name": "cache-origin-original-job.json",
+        "path": "/mnt/development/projects/evidence/pinkha-c-journal68-sdk827-component-20261129-shm-preparation1/cache-origin-original-job.json",
+        "bytes": 1031,
+        "sha256": "e4170ebc7567a4d53ea3ba7ec00e5a2817dcb7dad6411be506e809f7dae5edcf",
+        "gitBlob": "abfbcb566bc764de950249304e33004bf645df62"
+      },
+      {
+        "name": "cache-origin-qualification.json",
+        "path": "/mnt/development/projects/evidence/pinkha-c-journal68-sdk827-component-20261129-shm-preparation1/cache-origin-qualification.json",
+        "bytes": 9397,
+        "sha256": "7b65ca5b8d011c920f7b8c0a8c14b2fedac0e04dbfef67d70ad9e5875bb64acb",
+        "gitBlob": "75d8b8367a56a38ad852c597298b825542a0235b"
+      }
+    ],
+    "fixedTwelveLogicalBytes": 2667626,
+    "parent": {
+      "name": "qualify_journal68.py",
+      "path": "/mnt/development/projects/evidence/pinkha-c-journal68-sdk827-component-20261129-shm-preparation1/qualify_journal68.py",
+      "gitBlob": "02bf599b07f548571622efa370f820f4f3d155ed",
+      "bytes": 75033,
+      "sha256": "13f892796ae9f385405d933e7d61b275c094ce3070015a40024ce66f2a5f6bf2"
+    },
+    "fixedThirteenLogicalBytes": 2742659,
+    "dynamicControls": [
+      {
+        "name": "runtime-inputs.json",
+        "path": "/mnt/development/projects/evidence/pinkha-c-journal68-sdk827-component-20261129-shm-preparation1/runtime-inputs.json",
+        "maximumBytes": 65536,
+        "authority": "Independent whole byte count and SHA256 passed through the entry CLI; closed fields and every original artifact pin verified by the exact adapter."
+      },
+      {
+        "name": "capture-original-tool.json",
+        "path": "/mnt/development/projects/evidence/pinkha-c-journal68-sdk827-component-20261129-shm-preparation1/capture-original-tool.json",
+        "maximumCallerReadBytes": 2097152,
+        "authority": "Mandatory complete original successful current827 journal capture job; exact path/bytes/SHA in the independent runtime input manifest and in PR.input_pins."
+      },
+      {
+        "name": "capture-qualification.json",
+        "path": "/mnt/development/projects/evidence/pinkha-c-journal68-sdk827-component-20261129-shm-preparation1/capture-qualification.json",
+        "maximumCallerReadBytes": 2097152,
+        "authority": "Mandatory exact Root qualification of that same current capture; independently pinned in the runtime input manifest."
+      },
+      {
+        "name": "gnu-original-job.json",
+        "path": "/mnt/development/projects/evidence/pinkha-c-journal68-sdk827-component-20261129-shm-preparation1/gnu-original-job.json",
+        "maximumCallerReadBytes": 2097152,
+        "authority": "Mandatory genuine successful GNU5 original terminal job. No such successful job exists at this source freeze. Original installer refusal cannot satisfy it."
+      }
+    ],
+    "privateFiles": {
+      "mode": 384,
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "noSymlink": true
+    },
+    "sourceCategoryChargedCapBytes": 33554432,
+    "parentControlPerReadCapBytes": 2097152,
+    "entryTransport": "The source-pinned e0b4 entry is supplied as the tool's standalone script, as in its whole GNU entry donor. It is not an eighteenth member of the closed preparation directory.",
+    "installationStatus": "No journal installer or physical preparation owner is admitted by this contract. A future exclusive installer must bind these exact source bytes plus the actual independently pinned dynamic originals, preserve exact17 membership, and retain its original result."
+  },
+  "entry": {
+    "source": {
+      "gitBlob": "e0b4d8360b9587049942ecc90f0daa699c965320",
+      "bytes": 5097,
+      "sha256": "fbdba6f8bbe6e8ffaa1495faee94a55c6de1427284839281b5b8553f501a4e62"
+    },
+    "exactFlags": [
+      "--source-bytes",
+      "--source-sha256",
+      "--source-git-blob",
+      "--preparation-inode",
+      "--inputs-bytes",
+      "--inputs-sha256"
+    ],
+    "argvTokenCount": 12,
+    "parentSysArgvCount": 13,
+    "parentPinFixedInEntry": true,
+    "actualPreparationInodeMandatory": true,
+    "independentInputManifestMaximumBytes": 65536,
+    "isolatedSamePID": [
+      "-I",
+      "-B"
+    ],
+    "unoptimized": true,
+    "originalEntryDeadlineSeconds": 5,
+    "deadlineCarriedAcrossAtMostOneSamePIDIsolationExec": true,
+    "fullParentWholeSHAAndGitAndFull11": true,
+    "readsOnlyExactParentBody": true,
+    "noChildrenOrTargetWrites": true
+  },
+  "originalPrerequisites": {
+    "adapter": {
+      "gitBlob": "e25ee7a720916a5c6cc17dc53f0895f74380fefb",
+      "bytes": 39718,
+      "sha256": "1aec4733240dd7d7f2e92f721c82d7eb7cfa04b19e73e67c1ecb366d592ecc0b"
+    },
+    "adapterProof": {
+      "gitBlob": "b9788c735643271ca3b8502dbcef3d1d54ad4d2d",
+      "bytes": 41621,
+      "sha256": "3f585abac69d50b37b280e1ff5b5e3412f379503472aa06f760fdca69cc364e9"
+    },
+    "adapterContract": {
+      "gitBlob": "9ec143fceabceb1dfec0b56e2e7700c1e6150c94",
+      "bytes": 21034,
+      "sha256": "0670f5b5d99abd2bf80ca00072eab9fe2b4a589cdfa057cce1bdcaf0e2c609ab"
+    },
+    "adapterRootPeer": {
+      "gitBlob": "db66dac6c3309452d7825cd16d421256b803e23a",
+      "bytes": 5505,
+      "sha256": "be61b70befc538e7959ef600516b2ecfc7f61d72fc38075321864f0e4a34279d"
+    },
+    "portableGNU5Consumer": {
+      "gitBlob": "668dd3c9423042b995710378c418afc0d50c9395",
+      "bytes": 54139,
+      "sha256": "4583aec5479a51d5f5409931b7f1d0fe3856786af99d2aade1d109a623ceffee"
+    },
+    "portableConsumerRootPeer": {
+      "gitBlob": "9593cc061b1e6eb1db3c0dc356aa15134bdf0549",
+      "bytes": 11805,
+      "sha256": "a6d17b3ab4c2ae45a3b2e0614a17622f969bf0c032b23b27cd6db6e628ffa2d6"
+    },
+    "oneReader": true,
+    "cumulativeSharedControlReadCapBytes": 67108864,
+    "oneCompleteInputCachePair": true,
+    "constructorOriginalCaptureAndGNU5AndCacheJobsBeforeOutput": true,
+    "currentCaptureFiles": 2920,
+    "currentCapturedNamespaces": 701,
+    "currentSDKFiles": 827,
+    "currentSDKDirectories": 57,
+    "sourcePayloadRehashBytes": 0,
+    "qualifiedCachePayloadReadBytes": 0,
+    "beforePassBeforeRuntimeEffects": true,
+    "afterPassAfterEveryTargetEvidenceWrite": true,
+    "delegatedAuditExceptions": "Every exception from JournalPrerequisites.audit_controls is caught only to latch CALLER_FAILED then re-raised. Neither the delegated method nor a provisional receipt can admit a failed caller.",
+    "sixthGNUPath": "/usr/libexec/gcc/aarch64-linux-gnu/13",
+    "lateCurrentMetadataChange": "Any mismatch of the exact current expected full11 values refuses; no generic timestamp waiver or metadata refresh occurs.",
+    "independentFailureEvidencePreserved": true,
+    "noOriginalGNU19Replay": true,
+    "missingGNU34StillNotRun": true,
+    "successfulGNU5RequiredBeforeJournalEffects": true
+  },
+  "cache": {
+    "library": {
+      "gitBlob": "02bf55dfaac52466c5e3585c984d7ec4353862a2",
+      "bytes": 58310,
+      "sha256": "d708b3bfadaf7e301805dc909aab93e13d8cae6025f7f69f46c9bf6a04d68294"
+    },
+    "originalJob": {
+      "bytes": 1031,
+      "sha256": "e4170ebc7567a4d53ea3ba7ec00e5a2817dcb7dad6411be506e809f7dae5edcf",
+      "gitBlob": "abfbcb566bc764de950249304e33004bf645df62"
+    },
+    "originalQualification": {
+      "bytes": 9397,
+      "sha256": "7b65ca5b8d011c920f7b8c0a8c14b2fedac0e04dbfef67d70ad9e5875bb64acb",
+      "gitBlob": "75d8b8367a56a38ad852c597298b825542a0235b"
+    },
+    "receipt": {
+      "path": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/cache-origin-admission.json",
+      "bytes": 13982,
+      "sha256": "b3024bc30c2fc46d2bcf8c9697a31695df1cbbd68e21fc56eacdca3b2be46505"
+    },
+    "orderedLowerRoots": [
+      {
+        "path": "/mnt/development/projects/evidence/pinkha-w1-generated-ram-custody-20261128-attempt2/queue-candidate",
+        "owner5": [
+          2064,
+          1055931,
+          16832,
+          0,
+          0
+        ],
+        "entries": 2785,
+        "files": 2528,
+        "directories": 257,
+        "logicalBytes": 152332703
+      },
+      {
+        "path": "/mnt/development/projects/evidence/pinkha-w1-generated-ram-custody-20261128-attempt2/structural/cache-upper/candidate",
+        "owner5": [
+          2064,
+          964797,
+          16832,
+          0,
+          0
+        ],
+        "entries": 1859,
+        "files": 1602,
+        "directories": 257,
+        "logicalBytes": 97763085
+      },
+      {
+        "path": "/mnt/development/projects/evidence/pinkha-w1-generated-ram-custody-20261128-attempt2/structural/cache-upper/baseline",
+        "owner5": [
+          2064,
+          964796,
+          16832,
+          0,
+          0
+        ],
+        "entries": 1869,
+        "files": 1612,
+        "directories": 257,
+        "logicalBytes": 97780422
+      }
+    ],
+    "entries": 6513,
+    "files": 5742,
+    "logicalBytes": 347876210,
+    "API": "One existing PlainCacheOrigin through the shared adapter; verify_before/verify_after with exact original metadata/name/xattr/allocation proofs. No second instance or full byte reread.",
+    "privateContextAdoption": "This caller explicitly binds the exact source-pinned _selected and _baseline_roots structures for per-artifact destinationIdentity10, SHA and actualCopyXattrs. That use is source-version-specific, not an assumed general public API.",
+    "overlay": "One new child-only ordered overlay with the three qualified physical plain lower roots, fresh RAM upper/work and no lower payload copy. index=off,metacopy=off,redirect_dir=nofollow; contradictory actual superoptions refuse.",
+    "metadataOnlyArtifactProof": "Only literal xx/<64hex>-d data-cache names. The prospective upper first, then the three declared lower roots in order. No overlay-specific xattr interpretation or special/link/whiteout is accepted. All consulted full11/xattrs and the upper-absence decision are rechecked; the entire paired lower inventory remains mandatory.",
+    "kernelWorkMode": "Only the exact newly created BUILD/cache-work/work descendant may have directory permission0000 beneath the current trusted cache-work root/device31. All other owned directories require0700. This narrow scope is grounded in Root's exact physical Native10 metadata witness, not a historical arbitrary-mode exception.",
+    "currentKernelWorkWitnessOriginal": "4065239de814e6ccfa701e5c424e8ce90d7f2c4a",
+    "noCacheReleaseDeletionOrNativeAuthority": true
+  },
+  "runtime": {
+    "oracleOnly": true,
+    "host": "torah-social",
+    "architecture": "aarch64",
+    "uid": 0,
+    "gid": 0,
+    "package": "github.com/anyproto/any-sync-sdk/internal/migrationintent",
+    "selectedParents": 8,
+    "selectedChildren": 60,
+    "totalEvents": 68,
+    "declaredParents": 28,
+    "oldParentsCompileOnly": 20,
+    "oldMethodEventsAllowed": 0,
+    "selection": {
+      "bytes": 9788,
+      "sha256": "dea71d0a02419c607ea6af32885d5bdf079d6c2625f2bc16b5283a3b17388fa1",
+      "gitBlob": "438b623ce14caf4f5803a4fd0dc92903fbe70c75"
+    },
+    "model": {
+      "gitBlob": "2378088d8c96d9d38482a8d6be255c5a6316ff5e",
+      "bytes": 1392463,
+      "sha256": "8909621adfe2a8af8db074166a79184dd17284594bd913d3e15eaac7cc3e207e"
+    },
+    "packages": 363,
+    "directSourceFiles": 2056,
+    "moduleIdentities": 36,
+    "cgoPackages": [
+      "net",
+      "runtime/cgo"
+    ],
+    "exactSharedCgoSources": 23,
+    "exactSharedCgoSourceBytes": 44029,
+    "selectedSourceAndFlagsJoinedToActualGNU5Packet": true,
+    "graphAndSelectionJoinedToCurrentCapture": true,
+    "defaultVet": true,
+    "CGO_ENABLED": "1",
+    "testResultCacheDisabled": true,
+    "normalQualifiedCacheHitsAllowed": true,
+    "noFreshCacheCoverageAssumption": true,
+    "sameOriginalF9": {
+      "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+      "bytes": 9527,
+      "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+    },
+    "f9Invocations": 1,
+    "commandWallSeconds": 480,
+    "testTimeoutSeconds": 120,
+    "logicalCommand": "Exact Go driver + test -json -work -x -count=1 -parallel=1 -timeout=120s -run=<exact8 regexp> -exec=<source-pinned Python shim plus independent test-entry request pin> ./internal/migrationintent; actual order is defined by unchanged child BASE_TAIL/journal_logical_argv.",
+    "noNetwork": "Fresh child mount and network namespaces, only down loopback, exact empty or128-byte IPv4 header guard, no usable routes. Fifty seccomp rules and15 actual negative controls, all socket families denied, all capabilities zero, NNP1/seccomp2.",
+    "noCXXFortranOrPkgConfigAuthority": true,
+    "sevenReadonlyRoles": [
+      "sdk",
+      "module",
+      "goroot",
+      "controls",
+      "queue-candidate",
+      "structural-candidate",
+      "structural-baseline"
+    ],
+    "sixGNUReadonlyRootsRequired": true,
+    "allMountedDescriptorsAndCWDReopenedBeforeExec": true,
+    "ordinaryParentNamespacesAndMountsUnchanged": true,
+    "originalPositiveF9GroupClosureRequired": true,
+    "noHistoricalPIDReprobe": true,
+    "noAutomaticRetryOrCleanup": true
+  },
+  "testShim": {
+    "source": {
+      "gitBlob": "ff798ad28d986d2e5b5c1b98727b6d5215c9e8df",
+      "bytes": 19197,
+      "sha256": "357532d7c29a6a82a36a949b310143eb31673eac1d3f6a72554fedfca46e8a35"
+    },
+    "requestSchema": "pinkha-journal68-test-entry-request-v2",
+    "requestKeys": [
+      "schema",
+      "shimSource",
+      "boundarySource",
+      "gnuCoreSource",
+      "parentProcess",
+      "compilerEnvironment",
+      "ownedDirectories",
+      "selection",
+      "permittedRuntime",
+      "gnuObservation"
+    ],
+    "receiptSchema": "pinkha-journal68-test-entry-ready-v2",
+    "requestBytesCap": 65536,
+    "receiptBytesCap": 65536,
+    "entryWallSeconds": 10,
+    "executableBytesCap": 67108864,
+    "prospectiveWholeBinaryReadRequestAllowance": 67108865,
+    "additionalGeneratedELFRangeBytesCap": 8388608,
+    "genuineBinaryPath": "<BUILD>/temporary/go-build[0-9]+/b[0-9]{3}/migrationintent.test",
+    "actualGoChildWithSameGroupAndNamespaces": true,
+    "originalConverterPipesAndDevNullInput": true,
+    "newChildProcessesCreatedByShim": 0,
+    "samePIDDescriptorExec": true,
+    "compilerEnvTransformation": "Installed Go base/env.go prepends GOROOT/bin to PATH even if already first and appends absolute package PWD; the shim requires that exact dictionary. Only then TMPDIR changes to the physicalDEV fixtures directory.",
+    "allOtherEnvironmentVariablesExact": true,
+    "flags": [
+      "-test.paniconexit0",
+      "-test.v=test2json",
+      "-test.count=1",
+      "-test.parallel=1",
+      "-test.timeout=2m0s",
+      "-test.run=<exact eight-parent regexp>"
+    ],
+    "preExecReceiptDoesNotQualifyTests": true,
+    "generatedELFRequiresActualGNUInterpreterAndNeededNames": true,
+    "forbidsRpathRunpathAndNewLoaderAuthority": true,
+    "fullGeneratedBinaryAfterGroupClosure": true,
+    "originalGoDefiningSources": {
+      "boundary": {
+        "gitBlob": "23a6364d695e4c302086e0298becfa56cdda17ba",
+        "bytes": 60715,
+        "sha256": "f29c09cb6661857a2a359298cb9f65ee1d9835cd3d1a852d50fe677cad47053e"
+      },
+      "gnuCore": {
+        "gitBlob": "4af4a30eb1f1c915362c42ec07ebd9976f2f43d5",
+        "bytes": 90030,
+        "sha256": "49d224d2dad61d603648dc200d7e1e1ed123920e1e7ffbc88455a05750f00a05"
+      },
+      "goTest": {
+        "gitBlob": "2473c243e311599b123fdd358953944c8e48f679",
+        "bytes": 81728,
+        "sha256": "ce0bfdd1686ff4d58fd013848066a27b509d76ada665712fbb2746d101537172"
+      },
+      "goEnv": {
+        "gitBlob": "20ae06d67b4cb1b6883ec23baee945937dc92df8",
+        "bytes": 1292,
+        "sha256": "3b417dbc15296097d68068c7b697297dbe825bdd4dc0fa423a45a44d946d54c4"
+      }
+    }
+  },
+  "buildAudit": {
+    "source": {
+      "gitBlob": "c421479205af57530e60cb30cb966b6e51c998c6",
+      "bytes": 54459,
+      "sha256": "a49667c11658975d467503702d61b595344c48fa0bc2d2054e75212697c07993"
+    },
+    "predecessor": {
+      "gitBlob": "13d4047704e06dce83c85158606e029f2930969e",
+      "bytes": 37629,
+      "sha256": "339a52159078eabe2cd26956705cb7bc416f9c95ecea62e3c3406ef55741d948"
+    },
+    "CgoHelper": {
+      "gitBlob": "273e90e65f71b2b975f13a3b8569009e2cbb7bd2",
+      "bytes": 8894,
+      "sha256": "e9ef350a8cf24d44a010ec2d179e8f656f9406067b5dc6b857fc1f7d9f2b098b"
+    },
+    "fullCgoContextProof": {
+      "gitBlob": "5bc1b9b4fe8546b6abae5b6b6315fb4058a3ffb0",
+      "bytes": 38915,
+      "sha256": "fdedb213f1dad439e7dc874a22abb59ac6da6a484af0c3cc6ff60482f6fa0cf1"
+    },
+    "CgoContract": {
+      "gitBlob": "43ae816fc5f502df33aa1852c1f65e19d143b34b",
+      "bytes": 5139,
+      "sha256": "a204e5996ad8ea778c58421226ac760da1cb65ef06018bc3a85362ee487fea05"
+    },
+    "auditAPI": "audit(model,environment,log_raw,shim,exec_prefix,gnu_files,context)",
+    "contextCallbacks": [
+      "checkpoint",
+      "read",
+      "keep",
+      "artifact"
+    ],
+    "normalCacheOriginCallbackOnEveryImportcfgOccurrence": true,
+    "repeatedImportcfg": "Only each exact original cat/echo body; same key/target repeats require per-occurrence metadata proof and current model multiplicity. Eight declared ForTest repeated keys are explicit. Conflicts remain refused.",
+    "embedcfg": "Only the exact model-bound protobuf editiondefaults asset and closed Patterns/Files document; absence still required for no-embed packages.",
+    "Cgo": "Journal-specific context adaptation of the actual installed driver grammar; original two-record build prelude remains exact. Only seven fixed BackgroundShell flag probes and optional locked work-directory change are admitted, within the journal package/argv/environment context. No unprinted gccToolID exception.",
+    "diagnosticGccldCompletionNotNewInvocation": true,
+    "originalSelectedEventsExact": true,
+    "generatedProofPerFileBytesCap": 2097152,
+    "retainedGeneratedProofCountCap": 1024,
+    "distinctArtifactCountCap": 4096,
+    "originalLogBytesCap": 8388608,
+    "noAnalyzerHermeticIOClaim": true,
+    "sourcePeerStatus": "E's current c421/5bc/43ae narrow Cgo context peer is pending. Prior N importcfg and embedcfg source peers are preserved; no actual runtime credit transfers."
+  },
+  "resources": {
+    "policy": "Distinct previously proposed tmpfs alternative; the older physical-only922746880 DEV admission is neither borrowed nor lowered.",
+    "originalTmpfsProposal": {
+      "gitBlob": "1fff71e96c0ce3dca2ffa42af1cfe9ad3ea50b66",
+      "bytes": 22988,
+      "sha256": "f17bd3a00a81fe51192a09a60a89ba9ca568c333876245c15536fcb6676b9614"
+    },
+    "ROOTLiveBytes": 1073741824,
+    "DEVAdmissionBytes": 654311424,
+    "DEVLiveBytes": 536870912,
+    "physicalSourceCapBytes": 33554432,
+    "physicalFixtureCapBytes": 67108864,
+    "physicalEvidenceCapBytes": 16777216,
+    "tmpfsInitialAvailableBytes": 402653184,
+    "tmpfsLiveAvailableBytes": 134217728,
+    "tmpfsInitialFreeInodes": 24096,
+    "tmpfsLiveFreeInodes": 4096,
+    "tmpfsOwnedCapBytes": 268435456,
+    "initialMemAvailableBytes": 1409286144,
+    "liveMemAvailableBytes": 402653184,
+    "sampledGroupRSSCapBytes": 536870912,
+    "sampledParentRSSCapBytes": 134217728,
+    "conservativeCombinedBytes": 1006632960,
+    "accountingAllowanceBytes": 67108864,
+    "parentASSoftBytes": 268435456,
+    "parentASHardBytes": 4294967296,
+    "parentFDSoft": 64,
+    "parentFDHard": 256,
+    "parentFSIZEBytes": 134217728,
+    "childASBytes": 4294967296,
+    "childFDLimit": 256,
+    "childFSIZEBytes": 67108864,
+    "combinedOwnedEntries": 20000,
+    "oneOrdinaryOwnedFileBytes": 67108864,
+    "censusSecondsPerPass": 5,
+    "finalEvidenceReserveBytes": 1048576,
+    "mainSeconds": 600,
+    "finalReserveSeconds": 60,
+    "absoluteParentSeconds": 660,
+    "outerSeconds": 720,
+    "parentOwnedOutputTotalChargedRule": "Per category max(logical bytes, st_blocks*512); fixture subtree is charged once, separately from evidence. Overall owned entry count counts output once.",
+    "prospectiveWritesAndDirectoriesReserved": true,
+    "childFixtureLiveFloorsRemainPhysical": true,
+    "noActualFitOrCapacityClaim": true
+  },
+  "terminal": {
+    "primarySchema": "pinkha-journal68-component-receipt-v2",
+    "candidateSchema": "pinkha-journal68-terminal-candidate-v2",
+    "stdoutSchema": "pinkha-journal68-qualified-controller-stdout-v2",
+    "passStatus": "PASS_JOURNAL68_COMPONENT_ONLY_DEFAULT_VET_NO_NATIVE_ACCEPTANCE",
+    "failureStatus": "FAIL_UNQUALIFIED",
+    "requiredOrder": [
+      "normal f9/direct group closure",
+      "complete actual boundary and test-entry joins",
+      "original log/events/build audit",
+      "artifact and provisional primary writes",
+      "terminal candidate write",
+      "paired final original cache/public/control proof",
+      "current artifact proof and whole control audit",
+      "exact17 membership and all retained full hashes/full11",
+      "final resources and parent namespaces/mounts",
+      "bounded final stdout and flush",
+      "post-flush deadline check",
+      "actual tool exit0"
+    ],
+    "qualifiedStdoutCapBytes": 65536,
+    "failurePersistedFrameCapBytes": 262144,
+    "receiptBytesCap": 4194304,
+    "terminalCandidateBytesCap": 65536,
+    "allReceiptsProvisionalUntilOriginalExit0": true,
+    "failurePairAttemptedWhenStillOwed": true,
+    "failureControlsNeverPromotedToPASS": true,
+    "originalFramesAndUnknownCausePreserved": true,
+    "sourceStatusAtFreeze": "No journal compiler/test dispatch, no installation owner, no runtime-input manifest, no successful GNU5 job, no actual journal68 event. All68 remain NOT_RUN."
+  }
+}

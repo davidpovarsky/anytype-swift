@@ -1,0 +1,407 @@
+{
+  "schema": "pinkha-journal68-cgo-context-derivation-v1",
+  "status": "SOURCE_ONLY_NOT_RUN_NOT_RUNTIME_ACCEPTANCE",
+  "predecessor": {
+    "gitBlob": "13d4047704e06dce83c85158606e029f2930969e",
+    "bytes": 37629,
+    "sha256": "339a52159078eabe2cd26956705cb7bc416f9c95ecea62e3c3406ef55741d948"
+  },
+  "current": {
+    "gitBlob": "c421479205af57530e60cb30cb966b6e51c998c6",
+    "bytes": 54459,
+    "sha256": "a49667c11658975d467503702d61b595344c48fa0bc2d2054e75212697c07993"
+  },
+  "rules": [
+    {
+      "old": "def displayed_source_path(value,cwd):",
+      "new": "\"\"\"Finite journal68 Cgo background log grammar; no I/O or runtime authority.\n\nThe exact installed gc/work driver may print gccSupportsFlag probes on its\nBackgroundShell. Its gccToolID implementation runs directly without ShowCmd;\nthis grammar therefore does not invent a compiler-ID/version output record.\nThe original two-record global setup prelude remains separate and unchanged.\n\"\"\"\nimport hashlib\nimport re\nimport shlex\n\nJOURNAL_CGO_CC = '/usr/bin/aarch64-linux-gnu-gcc-13'\nJOURNAL_CGO_GOROOT = '/mnt/development/toolchains/go1.27.4/go'\nJOURNAL_CGO_FLAGS = (\n    '-fno-caret-diagnostics', '-Qunused-arguments', '-Wl,--no-gc-sections',\n    '-fdebug-prefix-map=a=b', '-ffile-prefix-map=a=b',\n    '-gno-record-gcc-switches', '-frandom-seed=1')\nJOURNAL_CGO_COMMANDS = frozenset(('journal68',))\n\n\ndef cgo_need(value, message):\n    if not value:\n        raise RuntimeError('journal68 Cgo background: ' + message)\n\n\ndef journal_cgo_context(command_id, environment):\n    cgo_need(command_id in JOURNAL_CGO_COMMANDS and type(environment) is dict and\n             0 < len(environment) <= 256 and\n             all(type(k) is str and type(v) is str for k, v in environment.items()) and\n             sum(len(k) + len(v) for k, v in environment.items()) <= 65536,\n             'one fixed command and bounded actual owner environment')\n    exact = {'CC': JOURNAL_CGO_CC, 'GOROOT': JOURNAL_CGO_GOROOT,\n             'GOENV': 'off', 'CGO_ENABLED': '1', 'GOFLAGS': '-mod=readonly',\n             'GOOS': 'linux', 'GOARCH': 'arm64', 'GOTOOLCHAIN': 'local'}\n    cgo_need(all(environment.get(k) == v for k, v in exact.items()) and\n             not any(k.startswith('CGO_') and k != 'CGO_ENABLED' for k in environment),\n             'original current metadata compiler and unchanged Go DefaultCFlags without overrides')\n    packages = ['net', 'runtime/cgo']\n    return {'command': command_id, 'CC': JOURNAL_CGO_CC, 'GOROOT': JOURNAL_CGO_GOROOT,\n            'packageDirectories': tuple(JOURNAL_CGO_GOROOT + '/src/' + p for p in packages),\n            'sourceDerivedRepresentationOnly': True}\n\n\ndef journal_cgo_state():\n    return {'seenFlags': (), 'pendingWorkCD': False, 'records': ()}\n\n\ndef journal_cgo_compiler_prefix(prefix, shape, work):\n    cgo_need(type(prefix) is list and 6 <= len(prefix) <= 12 and\n             prefix[0] == shape['CC'] and prefix[1] == '-I' and\n             prefix[2] in shape['packageDirectories'] and\n             prefix[3:5] == ['-fPIC', '-pthread'],\n             'exact Linux/arm64 C-only compilerCmd prefix and original Cgo include directory')\n    at = 5\n    for flag in ('-fno-caret-diagnostics', '-Qunused-arguments', '-Wl,--no-gc-sections'):\n        if at < len(prefix) and prefix[at] == flag:\n            at += 1\n    cgo_need(at < len(prefix) and prefix[at] == '-fmessage-length=0',\n             'original mandatory compiler diagnostic-width flag')\n    at += 1\n    if at < len(prefix) and prefix[at].startswith(('-ffile-prefix-map=', '-fdebug-prefix-map=')):\n        value = prefix[at]\n        cgo_need(re.fullmatch(r'-(?:ffile|fdebug)-prefix-map=\\$WORK/b[0-9]{3}=/tmp/go-build', value),\n                 'only the actual owned action-directory debug-prefix rewrite')\n        at += 1\n    if at < len(prefix) and prefix[at] == '-gno-record-gcc-switches':\n        at += 1\n    cgo_need(at == len(prefix), 'no extra compiler-prefix, response file, specs or wrapper')\n    return [value.replace('$WORK', work) for value in prefix]\n\n\ndef admit_journal_cgo_background(event, record_number, prelude_completed, work,\n                               shape, state, package_started):\n    cgo_need(prelude_completed == 2 and type(record_number) is int and record_number > 2 and\n             type(package_started) is int and package_started == 0 and type(work) is str and\n             re.fullmatch(r'/dev/shm/pinkha-c-journal68-sdk827-component-20261129-attempt1/temporary/go-build[0-9]+', work),\n             'journal Cgo background occurs after setup and before the selected package test run')\n    cgo_need(type(shape) is dict and set(shape) == {\n                 'command', 'CC', 'GOROOT', 'packageDirectories', 'sourceDerivedRepresentationOnly'} and\n             shape['command'] in JOURNAL_CGO_COMMANDS and shape['CC'] == JOURNAL_CGO_CC and\n             shape['GOROOT'] == JOURNAL_CGO_GOROOT and\n             shape['sourceDerivedRepresentationOnly'] is True and\n             shape['packageDirectories'] == tuple(JOURNAL_CGO_GOROOT + '/src/' + p for p in\n                 ('net', 'runtime/cgo')),\n             'closed source-derived journal Cgo context')\n    cgo_need(type(state) is dict and set(state) == {'seenFlags', 'pendingWorkCD', 'records'} and\n             type(state['seenFlags']) is tuple and type(state['pendingWorkCD']) is bool and\n             type(state['records']) is tuple and len(state['seenFlags']) <= 7 and\n             len(state['records']) < 14 and\n             len(set(state['seenFlags'])) == len(state['seenFlags']) and\n             set(state['seenFlags']) <= set(JOURNAL_CGO_FLAGS),\n             'bounded owned background state')\n    cgo_need(type(event) is dict and set(event) == {'ImportPath', 'Action', 'Output'} and\n             event['ImportPath'] == '' and event['Action'] == 'build-output' and\n             type(event['Output']) is str and 0 < len(event['Output']) <= 8192 and\n             event['Output'].endswith('\\n') and event['Output'].count('\\n') == 1 and\n             '\\r' not in event['Output'] and '\\0' not in event['Output'],\n             'one exact closed genuine background output record')\n    output = event['Output']\n    cgo_need(len(output.encode('utf-8')) <= 8192, 'bounded actual UTF8 background record')\n    pin = {'jsonRecord': record_number, 'output': output, 'bytes': len(output.encode('utf-8')),\n           'sha256': hashlib.sha256(output.encode('utf-8')).hexdigest()}\n    if output == 'cd $WORK\\n':\n        cgo_need(not state['pendingWorkCD'] and len(state['seenFlags']) < 7,\n                 'one pending actual BackgroundShell WORK change before a new probe')\n        row = {**pin, 'kind': 'work-directory', 'cwd': work}\n        return {'seenFlags': tuple(state['seenFlags']), 'pendingWorkCD': True,\n                'records': state['records'] + (row,)}\n    args = shlex.split(output[:-1], posix=True)\n    cgo_need(len(args) <= 24 and output == ' '.join(args) + '\\n' and args[-2:] == ['||', 'true'],\n             'exact unambiguous ShowCmd spelling, with only its literal diagnostic suffix')\n    attempted = args[:-2]\n    cgo_need(attempted[-5:] == ['-x', 'c', '-', '-o', '/dev/null'],\n             'exact probe language/input/output suffix')\n    compile_suffix = ['-O2', '-g', '-c', '-x', 'c', '-', '-o', '/dev/null']\n    link_suffix = ['-O2', '-g', '-x', 'c', '-', '-o', '/dev/null']\n    if len(attempted) >= len(compile_suffix) + 2 and attempted[-len(compile_suffix):] == compile_suffix:\n        flag_at = len(attempted) - len(compile_suffix) - 1\n        flag = attempted[flag_at]\n        cgo_need(flag in JOURNAL_CGO_FLAGS and flag != '-Wl,--no-gc-sections',\n                 'one exact compiler-flag probe')\n    else:\n        cgo_need(len(attempted) >= len(link_suffix) + 2 and\n                 attempted[-len(link_suffix):] == link_suffix,\n                 'one exact linker-flag probe suffix')\n        flag_at = len(attempted) - len(link_suffix) - 1\n        flag = attempted[flag_at]\n        cgo_need(flag == '-Wl,--no-gc-sections', 'only the original one linker-flag probe')\n    cgo_need(flag not in state['seenFlags'], 'one observed probe per compiler/flag cache key')\n    prefix = attempted[:flag_at]\n    if flag == '-frandom-seed=1':\n        journal_cgo_compiler_prefix(prefix, shape, work)\n    else:\n        cgo_need(prefix == [shape['CC']], 'compilerCmd probes use the original single compiler')\n    row = {**pin, 'kind': 'compiler-flag-probe', 'flag': flag, 'cwd': work,\n           'argv': tuple(value.replace('$WORK', work) for value in attempted),\n           'displaySuffix': '|| true', 'individualProbeExitStatusKnown': False,\n           'sourceDerivedRepresentationOnly': True}\n    return {'seenFlags': state['seenFlags'] + (flag,), 'pendingWorkCD': False,\n            'records': state['records'] + (row,)}\n\n\ndef journal_cgo_nonempty_boundary(state, action):\n    cgo_need(not state['pendingWorkCD'] or action != 'build-output',\n             'shared ShowCmd lock keeps the pending background cd/probe output adjacent')\n\n\ndef journal_cgo_finish(state):\n    cgo_need(not state['pendingWorkCD'] and len(state['seenFlags']) <= 7 and\n             len(state['records']) <= 14, 'complete finite source-derived Cgo background records')\n    return {'records': [dict(row, **({'argv': list(row['argv'])} if 'argv' in row else {}))\n                        for row in state['records']],\n            'probeFlags': list(state['seenFlags']),\n            'sourceDerivedRepresentationOnly': True, 'standaloneRuntimeAcceptance': False}\n\n\ndef displayed_source_path(value,cwd):",
+      "count": 1
+    },
+    {
+      "old": "def displayed_source_path(value,cwd):\n    need(type(value) is str and type(cwd) is str and len(value)<=4096 and\n         '\\\\' not in value and '\\0' not in value and\n         '..' not in PurePosixPath(value).parts,\n         'bounded canonical displayed source path')\n    if value.startswith('/'):\n        need(str(PurePosixPath(value))==value,'canonical absolute displayed source')\n        return value\n    need(value.startswith('./') and value=='./'+str(PurePosixPath(value)),\n         'only the actual ShowCmd current-directory abbreviation')\n    return str(Path(cwd)/value)\n",
+      "new": "def displayed_source_path(value, cwd):\n    need(type(value) is str and type(cwd) is str and len(value) <= 4096 and\n         '\\\\' not in value and '\\0' not in value and\n         '..' not in PurePosixPath(value).parts and\n         cwd.startswith('/') and str(PurePosixPath(cwd)) == cwd and\n         '..' not in PurePosixPath(cwd).parts,\n         'bounded canonical displayed source path and actual admitted cwd')\n    if value.startswith('/'):\n        need(str(PurePosixPath(value)) == value, 'canonical absolute displayed source')\n        return value\n    if value.startswith('./'):\n        need(value == './' + str(PurePosixPath(value)),\n             'only the actual ShowCmd current-directory abbreviation')\n    else:\n        need(value not in ('', '.', '..') and '/' not in value and\n             value == PurePosixPath(value).name,\n             'only the actual ccompile basename, never an arbitrary relative path')\n    return str(Path(cwd) / value)\n",
+      "count": 1
+    },
+    {
+      "old": "    prelude_completed=0;prelude_work=None\n",
+      "new": "    prelude_completed=0;prelude_work=None\n    cgo_shape=journal_cgo_context('journal68',CHILD_ENV)\n    cgo_state=journal_cgo_state();cgo_indexes=[]\n",
+      "count": 1
+    },
+    {
+      "old": "        if obj is None:\n            trace.append(line)\n            continue",
+      "new": "        if obj is None:\n            need(not cgo_state['pendingWorkCD'],\n                 'no raw trace between the locked background WORK change and probe')\n            trace.append(line)\n            continue",
+      "count": 1
+    },
+    {
+      "old": "        if package=='':\n            prelude_completed,prelude_work=admit_global_build_prelude(\n                obj,records,prelude_completed,prelude_work,str(BUILD/'temporary'))\n            trace.extend(obj['Output'].splitlines())\n            continue",
+      "new": "        if package=='':\n            if prelude_completed<2:\n                prelude_completed,prelude_work=admit_global_build_prelude(\n                    obj,records,prelude_completed,prelude_work,str(BUILD/'temporary'))\n            else:\n                cgo_state=admit_journal_cgo_background(obj,records,prelude_completed,\n                    prelude_work,cgo_shape,cgo_state,package_start)\n                cgo_indexes.append(len(trace))\n            trace.append(obj['Output'][:-1])\n            continue",
+      "count": 1
+    },
+    {
+      "old": "        need(prelude_completed==2 and type(package) is str and package in variants,\n             'exact model variant after complete global prelude')",
+      "new": "        need(prelude_completed==2 and type(package) is str and package in variants,\n             'exact model variant after complete global prelude')\n        journal_cgo_nonempty_boundary(cgo_state,action)",
+      "count": 1
+    },
+    {
+      "old": "    return trace,{'run':runs,'pass':passes,'selectedParents':8,'selectedChildren':60,",
+      "new": "    cgo_evidence=journal_cgo_finish(cgo_state)\n    need(len(cgo_indexes)==len(cgo_evidence['records']),\n         'one exact trace coordinate per source-defined background record')\n    cgo_evidence['traceLineIndexes']=list(cgo_indexes)\n    return trace,{'run':runs,'pass':passes,'selectedParents':8,'selectedChildren':60,",
+      "count": 1
+    },
+    {
+      "old": "'originalJSONRecords':records,'globalBuildPrelude':{'records':2,'work':prelude_work}}",
+      "new": "'originalJSONRecords':records,'globalBuildPrelude':{'records':2,'work':prelude_work},\n        'journalCgoBackground':cgo_evidence}",
+      "count": 1
+    },
+    {
+      "old": "def trace_commands(lines):\n    work=None;commands=[];heredoc=False;cwd=str(SOURCE)\n    allowed={str(SOURCE)}|{x['dir'] for x in MODEL['packages'] if not x['generatedTestMain']}\n    for original in lines:\n        now()\n        line=original.strip()\n        if not line:\n            continue\n        if heredoc:\n            if line=='EOF':\n                heredoc=False\n            continue\n        if line.startswith('WORK='):\n            work_value=line[5:]\n            need(work is None and re.fullmatch(re.escape(str(BUILD/'temporary'))+\n                 r'/go-build[0-9]+',work_value),'one actual owned work root')\n            work=work_value\n            continue\n        if '<<' in line and line.startswith('cat '):\n            need('EOF' in line and work is not None,'known retained config/source emission')\n            heredoc=True\n            continue\n        if line.startswith('#') or line[0] in '{[}\"':\n            continue\n        if not line.startswith(('/','$','go tool ','cd ','mkdir ','cp ','rm ',\n                                'GOROOT=','TERM=','CGO_LDFLAGS=')):\n            continue\n        need(work is not None,'work precedes actual reported commands')\n        args=shlex.split(line.replace('$WORK',work).replace('$GOROOT',CHILD_ENV['GOROOT']),posix=True)\n        assignments=[]\n        while args and re.fullmatch('[A-Z][A-Z0-9_]*=.*',args[0]):\n            assignments.append(args.pop(0))\n        need(len(assignments)<=8 and all(x.startswith(('GOROOT=','TERM=','CGO_LDFLAGS='))\n             for x in assignments),'closed genuine Go/Cgo printed environment keys')\n        if not args:\n            continue\n        if args[0]=='cd':\n            need(len(args)==2 and not assignments,'one printed directory')\n            cwd=str(SOURCE) if args[1]=='.' else args[1]\n            need(str(PurePosixPath(cwd))==cwd and (cwd in allowed or cwd==work or\n                 cwd.startswith(work+'/')),'closed actual source/owned generated cwd')\n            continue\n        if args[0] in ('mkdir','cp','rm'):\n            continue\n        if args[:3] in (['go','tool','pack'],['go','tool','buildid']):\n            need(args[-2:]==['#','internal'],'Go reports its own internal archive/build-ID action')\n            for value in args[3:-2]:\n                if value.startswith('/'):\n                    generated_path(value,work)\n            continue\n        need(args[-2:]!=['#','internal'],'no unknown reported internal action')\n        commands.append({'argv':args,'environment':assignments,'cwd':cwd})\n        need(len(commands)<=4096,'bounded finite current Cgo build trace')\n    need(work is not None and not heredoc,'complete actual -x trace')\n    return work,commands\n",
+      "new": "def trace_commands(lines, background):\n    need(type(background) is dict and set(background) == {\n             'records', 'probeFlags', 'sourceDerivedRepresentationOnly',\n             'standaloneRuntimeAcceptance', 'traceLineIndexes'} and\n         background['sourceDerivedRepresentationOnly'] is True and\n         background['standaloneRuntimeAcceptance'] is False,\n         'the exact current ledger retains source-only Cgo background evidence')\n    records, indexes = background['records'], background['traceLineIndexes']\n    need(type(records) is list and type(indexes) is list and\n         len(records) == len(indexes) <= 14 and\n         all(type(i) is int and 0 <= i < len(lines) for i in indexes) and\n         indexes == sorted(set(indexes)) and\n         all(type(row) is dict and row['output'] == lines[i] + '\\n'\n             for i, row in zip(indexes, records)),\n         'every admitted original background record has its exact unique trace coordinate')\n    expected_background = dict(zip(indexes, records))\n    consumed_background = []\n    work = None\n    commands, diagnostics = [], []\n    diagnostic_actors = set()\n    heredoc = False\n    cwd = str(SOURCE)\n    allowed = {str(SOURCE)} | {x['dir'] for x in MODEL['packages'] if not x['generatedTestMain']}\n    for line_index, original in enumerate(lines):\n        now()\n        background_row = expected_background.get(line_index)\n        need(background_row is None or not heredoc,\n             'background commands cannot be hidden within an original configuration body')\n        line = original.strip()\n        if not line:\n            need(background_row is None, 'no empty admitted background record')\n            continue\n        if heredoc:\n            if line == 'EOF':\n                heredoc = False\n            continue\n        if line.startswith('WORK='):\n            need(background_row is None, 'original WORK setup remains a separate closed prelude')\n            work_value = line[5:]\n            need(work is None and re.fullmatch(re.escape(str(BUILD/'temporary')) +\n                 r'/go-build[0-9]+', work_value), 'one actual owned work root')\n            work = work_value\n            continue\n        if '<<' in line and line.startswith('cat '):\n            need(background_row is None and 'EOF' in line and work is not None,\n                 'known retained config/source emission')\n            heredoc = True\n            continue\n        if line.startswith('#') or line[0] in '{[}\"':\n            need(background_row is None, 'no disguised admitted background record')\n            continue\n        if not line.startswith(('/', '$', 'go tool ', 'cd ', 'mkdir ', 'cp ', 'rm ',\n                                'GOROOT=', 'TERM=', 'CGO_LDFLAGS=')):\n            need(background_row is None, 'no dropped admitted background record')\n            continue\n        need(work is not None, 'work precedes actual reported commands')\n        args = shlex.split(line.replace('$WORK', work).replace('$GOROOT', CHILD_ENV['GOROOT']), posix=True)\n        assignments = []\n        while args and re.fullmatch('[A-Z][A-Z0-9_]*=.*', args[0]):\n            assignments.append(args.pop(0))\n        need(len(assignments) <= 8 and all(x.startswith(('GOROOT=', 'TERM=', 'CGO_LDFLAGS='))\n             for x in assignments), 'closed genuine Go/Cgo printed environment keys')\n        if not args:\n            need(background_row is None, 'admitted background has an actual command')\n            continue\n        if args[0] == 'cd':\n            need(len(args) == 2 and not assignments, 'one printed directory')\n            cwd = str(SOURCE) if args[1] == '.' else args[1]\n            need(str(PurePosixPath(cwd)) == cwd and (cwd in allowed or cwd == work or\n                 cwd.startswith(work + '/')), 'closed actual source/owned generated cwd')\n            if background_row is not None:\n                need(background_row['kind'] == 'work-directory' and cwd == work and\n                     background_row['cwd'] == work and original == 'cd $WORK',\n                     'exact source-derived BackgroundShell directory change')\n                consumed_background.append(line_index)\n            continue\n        if args[0] in ('mkdir', 'cp', 'rm'):\n            need(background_row is None, 'no extra global file operation from the Cgo exception')\n            continue\n        if args[:3] in (['go', 'tool', 'pack'], ['go', 'tool', 'buildid']):\n            need(background_row is None and args[-2:] == ['#', 'internal'],\n                 'Go reports its own internal archive/build-ID action')\n            for value in args[3:-2]:\n                if value.startswith('/'):\n                    generated_path(value, work)\n            continue\n        need(args[-2:] != ['#', 'internal'], 'no unknown reported internal action')\n        if background_row is not None:\n            need(background_row['kind'] == 'compiler-flag-probe' and not assignments and\n                 args[-2:] == ['||', 'true'] and args[:-2] == background_row['argv'] and\n                 cwd == background_row['cwd'] == work,\n                 'one exact retained probe at its original coordinate and actual WORK cwd')\n            args = args[:-2]\n            consumed_background.append(line_index)\n        else:\n            need(not any(value in ('||', '&&', ';') for value in args),\n                 'no general shell suffix or background command exception')\n        if len(args) >= 9 and args[-7:-1] == ['#', 'test', 'for', 'internal', 'linking', 'errors']:\n            need(background_row is None and not assignments and\n                 args[-1] in ('(succeeded)', '(failed)') and\n                 args[0] == CHILD_ENV['CC'] and '-c' not in args[:-7],\n                 'only the actual gccld completion diagnostic, never another executable invocation')\n            actual = args[:-7]\n            previous = [(i, row) for i, row in enumerate(commands)\n                        if row['argv'] == actual and row['environment'] == ['TERM=dumb'] and\n                        row['cwd'] == str(SOURCE) and 'backgroundProbe' not in row]\n            need(len(previous) == 1 and previous[0][0] not in diagnostic_actors and\n                 len(diagnostics) < sum(bool(row['cgoFiles']) for row in MODEL['packages']),\n                 'one source-defined link diagnostic for one prior actual Cgo probe')\n            actor = previous[0][0]\n            diagnostic_actors.add(actor)\n            diagnostics.append({'traceLineIndex': line_index, 'output': original,\n                                'reportedCommandIndex': actor,\n                                'status': args[-1][1:-1], 'diagnosticOnly': True})\n            continue\n        need('#' not in args, 'no unsupported literal command annotation')\n        need(len(commands) < 4096, 'bounded finite current Cgo build trace before append')\n        row = {'argv': args, 'environment': assignments, 'cwd': cwd}\n        if background_row is not None:\n            row['backgroundProbe'] = json.loads(json.dumps(background_row))\n        commands.append(row)\n    need(work is not None and not heredoc and consumed_background == indexes,\n         'complete actual trace and every exact background coordinate consumed once')\n    need([row['backgroundProbe']['flag'] for row in commands if 'backgroundProbe' in row] ==\n         background['probeFlags'], 'exact once-per-key original background probe order')\n    return work, commands, diagnostics\n",
+      "count": 1
+    },
+    {
+      "old": "    work,commands=trace_commands(trace)\n",
+      "new": "    work,commands,link_diagnostics=trace_commands(trace,events['journalCgoBackground'])\n",
+      "count": 1
+    },
+    {
+      "old": "    need(sorted(r['id'] for r in cgo_models)==['net','runtime/cgo'],'only the genuine two Cgo packages')",
+      "new": "    need(sorted(r['id'] for r in cgo_models)==['net','runtime/cgo'] and\n         all(not row[name] for row in cgo_models for name in ('cxxFiles','mFiles','fFiles','sysoFiles')) and\n         all(not row['sysoFiles'] for row in MODEL['packages']),\n         'only the genuine two Cgo packages, no other language or syso inputs')\n    cgo_shape=journal_cgo_context('journal68',CHILD_ENV)",
+      "count": 1
+    },
+    {
+      "old": "    gnu_exes={x['path'] for x in gnu_files if set(x['roles'])&{'driver','cc1','as','collect2','ld'}}",
+      "new": "    gnu_exes={x['path'] for x in gnu_files if set(x['roles'])&{'driver','cc1','as','collect2','ld'}}\n    need(CHILD_ENV['CC'] in gnu_exes,'configured compiler already has whole GNU executable-role admission')",
+      "count": 1
+    },
+    {
+      "old": "            need(command['cwd'] in {r['dir'] for r in cgo_models} or\n                 command['cwd']==work or command['cwd'].startswith(work+'/'),\n                 'GNU work belongs to exact two Cgo source packages or actual owned directory')",
+      "new": "            if command['cwd']==str(SOURCE):\n                output=option(args,'-o',True)\n                need(exe==CHILD_ENV['CC'] and '-c' not in args and\n                     command['environment']==['TERM=dumb'] and\n                     re.fullmatch(re.escape(work)+r'/b[0-9]{3}/_cgo_\\.o',output) and\n                     'backgroundProbe' not in command,\n                     'only source-defined gccld uses the unchanged SDK module-root cwd')\n                at=args.index('-o')\n                journal_cgo_compiler_prefix([v.replace(work,'$WORK') for v in args[:at]],cgo_shape,work)\n                objdir=str(Path(output).parent)\n                objects=[value for value in args[at+2:] if value.endswith('.o')]\n                need(objects and objects[0]==objdir+'/_cgo_main.o' and\n                     len(objects)==len(set(objects)) and\n                     all(str(Path(value).parent)==objdir and\n                         re.fullmatch(r'(?:_cgo_main|_x[0-9]{3})\\.o',Path(value).name)\n                         for value in objects),\n                     'same owned Cgo main/object set, no unadmitted syso source')\n            else:\n                need(command['cwd'] in {r['dir'] for r in cgo_models} or\n                     command['cwd']==work or command['cwd'].startswith(work+'/'),\n                     'GNU work belongs to exact two Cgo source packages or actual owned directory')",
+      "count": 1
+    },
+    {
+      "old": "                         for r in cgo_models),'GNU original input belongs to exact Cgo source set')\n            gnu_rows.append(command)",
+      "new": "                         for r in cgo_models),'GNU original input belongs to exact Cgo source set')\n                    if path.startswith(work+'/'):\n                        artifact(path,work)\n                        if value.endswith(('.c','.h','.S','.s')):\n                            keep_generated(path,work,proofs)\n            gnu_rows.append(command)",
+      "count": 1
+    },
+    {
+      "old": "       'cgo':cgo_rows,'gnu':gnu_rows,'actualTestArgv':shim['actualTestArgv'],",
+      "new": "       'cgo':cgo_rows,'gnu':gnu_rows,'actualTestArgv':shim['actualTestArgv'],\n       'journalCgoBackground':events['journalCgoBackground'],\n       'internalLinkProbeDiagnostics':link_diagnostics,\n       'compilerIdentityProbeIsUnprintedTrustedDriverDependency':True,",
+      "count": 1
+    }
+  ],
+  "ruleCount": 15,
+  "exactForwardAndInverse": true,
+  "background": {
+    "donor": {
+      "gitBlob": "ab3fd2874b3caba4d247d92c79c5c37bf87411ae",
+      "bytes": 9171,
+      "sha256": "05c730ca29390d1e5f34463b2bf731b3fdebc38f62fb88dd0fa5572a4f265944"
+    },
+    "current": {
+      "gitBlob": "273e90e65f71b2b975f13a3b8569009e2cbb7bd2",
+      "bytes": 8894,
+      "sha256": "e9ef350a8cf24d44a010ec2d179e8f656f9406067b5dc6b857fc1f7d9f2b098b"
+    },
+    "rules": [
+      {
+        "old": "r'/mnt/development/projects/evidence/pinkha-w1-structural-native56-20261129-runtime1/temporary/go-build[0-9]+'",
+        "new": "r'/dev/shm/pinkha-c-journal68-sdk827-component-20261129-attempt1/temporary/go-build[0-9]+'",
+        "count": 1
+      },
+      {
+        "old": "native_cgo_",
+        "new": "journal_cgo_",
+        "count": 7
+      },
+      {
+        "old": "NATIVE_CGO_",
+        "new": "JOURNAL_CGO_",
+        "count": 16
+      },
+      {
+        "old": "Finite native56 Cgo",
+        "new": "Finite journal68 Cgo",
+        "count": 1
+      },
+      {
+        "old": "'native56 Cgo background: '",
+        "new": "'journal68 Cgo background: '",
+        "count": 1
+      },
+      {
+        "old": "JOURNAL_CGO_COMMANDS = frozenset((\n    'sdk-object34', 'sdk-crdt13', 'any-editor6', 'any-migrationnative3'))",
+        "new": "JOURNAL_CGO_COMMANDS = frozenset(('journal68',))",
+        "count": 1
+      },
+      {
+        "old": "    packages = ['net', 'runtime/cgo']\n    if command_id in ('sdk-object34', 'any-migrationnative3'):\n        packages.insert(1, 'os/user')",
+        "new": "    packages = ['net', 'runtime/cgo']",
+        "count": 1
+      },
+      {
+        "old": "(('net', 'os/user', 'runtime/cgo') if shape['command'] in\n                  ('sdk-object34', 'any-migrationnative3') else ('net', 'runtime/cgo'))",
+        "new": "('net', 'runtime/cgo')",
+        "count": 1
+      },
+      {
+        "old": "'native Cgo background occurs after setup and before the selected package test run'",
+        "new": "'journal Cgo background occurs after setup and before the selected package test run'",
+        "count": 1
+      },
+      {
+        "old": "'closed source-derived native Cgo context'",
+        "new": "'closed source-derived journal Cgo context'",
+        "count": 1
+      }
+    ],
+    "ruleCount": 10,
+    "occurrences": 31
+  },
+  "borrowedBodies": {
+    "source": {
+      "gitBlob": "b87081dad01e27da6ae54205697540024a601dfa",
+      "bytes": 69610,
+      "sha256": "2c28cf96613eaac18df2131f3733a8719bdb154992f3edf8ad7ef7e8aefed678"
+    },
+    "displayed_source_path": "whole exact",
+    "trace_commands": {
+      "contextChanges": [
+        {
+          "old": "owned_json(background_row)",
+          "new": "json.loads(json.dumps(background_row))",
+          "count": 1
+        },
+        {
+          "old": "len(MODEL['cgo'])",
+          "new": "sum(bool(row['cgoFiles']) for row in MODEL['packages'])",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "unchangedFunctions": [
+    {
+      "name": "need",
+      "gitBlob": "f065f3044751f6a4d3dcce1259d9032f39fa3410",
+      "bytes": 103,
+      "sha256": "68d28cb35f1092c1a44d0dc5cb89c4d245c8cfe5b40a5ba3e612ad3c8a4344a3"
+    },
+    {
+      "name": "now",
+      "gitBlob": "88e9940aa6cc1474488471e737f3dc14b8104839",
+      "bytes": 72,
+      "sha256": "33c33b813820cc5f771c9f51bad84d6e3271d0a2ec55f34730a65e26f46bae05"
+    },
+    {
+      "name": "parse",
+      "gitBlob": "878b4d9c56527f482bc7cc1b539cbacf67b92e7c",
+      "bytes": 371,
+      "sha256": "3292064aeaaca6ecb44a406bfdd34468e0b216ec36d3256f15428b7356ba7d82"
+    },
+    {
+      "name": "base_package",
+      "gitBlob": "5bac511f6d70cd158a53805e8915e81953334527",
+      "bytes": 111,
+      "sha256": "767c5286ef4a3b02915538ee725dc59b252c182b2b16b9ffd38e383a12e124fb"
+    },
+    {
+      "name": "generated_path",
+      "gitBlob": "f83b1d8faafb6a09e9b4992888467084e8e8a422",
+      "bytes": 594,
+      "sha256": "4ef167a88283c35ea48825c5a13c3f14e3175b34da3e800d2cc8664abe6ed454"
+    },
+    {
+      "name": "artifact",
+      "gitBlob": "0a695d1725d01ff6e746a51e9543f7913885c9c7",
+      "bytes": 474,
+      "sha256": "5179127e40225c0d882504838260d43aa1e59891ed0003c121c15c9b59f1b16b"
+    },
+    {
+      "name": "keep_generated",
+      "gitBlob": "13d55ac934dffef0c53f811d922adb934bce7e10",
+      "bytes": 581,
+      "sha256": "67c9163109efb37c1132ff1bb3e435cd465f1da63a60524e9a27dfe1d2a2a59b"
+    },
+    {
+      "name": "admit_global_build_prelude",
+      "gitBlob": "220746400a694d6ca841d1af33283ff06285140e",
+      "bytes": 1772,
+      "sha256": "4d716df1cac3dff2c31a696c97731ce34a757d0e981bfc4cf56aad7de8593910"
+    },
+    {
+      "name": "option",
+      "gitBlob": "ac63d2d20287d7de0b5da9303aba31a01b90267c",
+      "bytes": 352,
+      "sha256": "b1c1aebf244fd8154ad1745cb36ee143dd503c2fcd3caeef224c5d51692ad22a"
+    },
+    {
+      "name": "source_variant",
+      "gitBlob": "b18cf6c33fc4016e0ba05d1a56a1eff98d0858e0",
+      "bytes": 1143,
+      "sha256": "ef2bed06e5b4d554965e95c0dc6dc2e696635da6840b23e1a1cb95b763dbef91"
+    },
+    {
+      "name": "embed_config",
+      "gitBlob": "9b7df54c9b05d666311b919e0f6395d80056b114",
+      "bytes": 1609,
+      "sha256": "d8088dd8088aaecea2c381868de61b359a2de33c9f1ff5d4cd3e6c071736cdb4"
+    },
+    {
+      "name": "original_importcfg_emissions",
+      "gitBlob": "b34b5dbeed70cca995839a1b33f209a83838fe28",
+      "bytes": 2782,
+      "sha256": "df63a6631576e20ca7f1e91f531c3242fd37d5a064aa054677167fb16a85a115"
+    },
+    {
+      "name": "import_config",
+      "gitBlob": "b860a65269cf7d15818e2a9502b45db5a1dc54bc",
+      "bytes": 4950,
+      "sha256": "c6bc9fac06f9aadd3d85ba6b0e104ee3bd645c62a973d42da0de0bfb2d1c33a4"
+    },
+    {
+      "name": "testmain_proof",
+      "gitBlob": "1c07a6f9ae5399259173abcbe8b08f92c1aa6987",
+      "bytes": 1875,
+      "sha256": "3897be28b25fd9256751acab896f2f828ba8a4b811981bb78ba16068b4d670e1"
+    },
+    {
+      "name": "vet_config",
+      "gitBlob": "cbb207bdb0e9f8de4a59b79974887af216a91864",
+      "bytes": 2814,
+      "sha256": "18cd8d5fffc912d5325519885e902cbd0d23f2d0be6fe68519ffb4a538527c0f"
+    }
+  ],
+  "changedFunctions": [
+    {
+      "name": "displayed_source_path",
+      "before": {
+        "gitBlob": "36f73370b7ebaffeee15a4d3be5e239f55a5a709",
+        "bytes": 576,
+        "sha256": "dcabd1fe097a6ede49e344fe2e9d4970ed5c39672d486a6b3f42fadd035e9169"
+      },
+      "after": {
+        "gitBlob": "05a53f0999282d5c0cb8a388997eff66836264fc",
+        "bytes": 952,
+        "sha256": "e0af10e07e26a51d704809cd37d3feb46bb93262c67a678a4210bc36b6fe0645"
+      }
+    },
+    {
+      "name": "parse_events_and_trace",
+      "before": {
+        "gitBlob": "b9cb15f39874d384d3e8354d1267cd590287ff6e",
+        "bytes": 3620,
+        "sha256": "07f17e24b7ddc38222467698e3d697aed1d4ec23fd1f6e5c08e5dd0cd4627b0d"
+      },
+      "after": {
+        "gitBlob": "603fdc1dfef1a20978e6b7a63d5db7affeb6b1ea",
+        "bytes": 4451,
+        "sha256": "1543b22b3710a5e65c4a77fffceaf45bd969c8e28a663a4b3e0646b3be5c0595"
+      }
+    },
+    {
+      "name": "trace_commands",
+      "before": {
+        "gitBlob": "79cdb5fb5b0f7f92641e1ff6cbea3bdc04db8af1",
+        "bytes": 2683,
+        "sha256": "10a2ddc1c206ef9db9867d036033f033fa712e31aada5414a609a709017d9958"
+      },
+      "after": {
+        "gitBlob": "b67ecb2158afa6d884301186fb26a5241faea571",
+        "bytes": 7411,
+        "sha256": "19a1f30739b6d81d1a9943999cf40c8c6a54e56c0c37fd76e2a0fda87b2eca6b"
+      }
+    },
+    {
+      "name": "audit",
+      "before": {
+        "gitBlob": "0439de336c122c6c8ed3a141ad75bae1170e1766",
+        "bytes": 10223,
+        "sha256": "8cbc2bf6c483fb61be8c430639d237a4e95469e548def1f89849533b377e806e"
+      },
+      "after": {
+        "gitBlob": "1effe5174278df3c931f2f4acc5fe6355afe0636",
+        "bytes": 12222,
+        "sha256": "ceb16be788d05d1f48a71afe6fb7f72820c1c1e8507cf3ab0f3bb796441fd3ae"
+      }
+    }
+  ],
+  "newFunctions": [
+    {
+      "name": "cgo_need",
+      "gitBlob": "56de7636bf039ef958baae76ec6b7d8c99e240a5",
+      "bytes": 115,
+      "sha256": "da64fe41f8f1ed277a7e41f3aebde9df388f9c449156c9e7118d27b10b3ab14b"
+    },
+    {
+      "name": "journal_cgo_context",
+      "gitBlob": "5c18b2cb569c2ac53c0a50c5fdec79e2574ad9e0",
+      "bytes": 1158,
+      "sha256": "4a316c8cb20a69eeafc7c778738cbd8374b49a393212f7953853e3c583e511a6"
+    },
+    {
+      "name": "journal_cgo_state",
+      "gitBlob": "4ad57a8755f97e99773a03b423f08dfdbc49e36a",
+      "bytes": 93,
+      "sha256": "361db2db52244da4636733d76bfc8eaaf935c9600f680a56cc739c5ce2ec7866"
+    },
+    {
+      "name": "journal_cgo_compiler_prefix",
+      "gitBlob": "f1612701a125db41de1e2c5e0f157420f2010acb",
+      "bytes": 1272,
+      "sha256": "2fc577794686dfd9e46312c346c7525db2a0015ba78b2100e54e6dd17e4c3815"
+    },
+    {
+      "name": "admit_journal_cgo_background",
+      "gitBlob": "6733c3ffa15ae8a3f8a91721d29a7c8af6606caa",
+      "bytes": 4742,
+      "sha256": "68a21282b951724c575d89100ea051e00adbfa131475a3778a335745e7804474"
+    },
+    {
+      "name": "journal_cgo_nonempty_boundary",
+      "gitBlob": "c2a176f7658d95d4a68446ba8d580bfdb75c6da1",
+      "bytes": 209,
+      "sha256": "3f7f66613dd1d596de27ead5dfca124938b5a30751f0fe7b3a8aa16dbc2dc341"
+    },
+    {
+      "name": "journal_cgo_finish",
+      "gitBlob": "39b5b11150d71ed0694fe5cb32adca0ae83a8ebf",
+      "bytes": 496,
+      "sha256": "bf19a6de6484ed6d993231cdc873cbab3c289e7b42118c2c35bddde3a9aef111"
+    }
+  ],
+  "scope": {
+    "command": "journal68",
+    "model": "2378088d8c96d9d38482a8d6be255c5a6316ff5e",
+    "packages": 363,
+    "directFiles": 2056,
+    "selectedParents": 8,
+    "selectedChildren": 60,
+    "defaultVetUnchanged": true,
+    "testTimeoutSeconds": 120,
+    "cgoPackages": [
+      "net",
+      "runtime/cgo"
+    ],
+    "maximumProbeFlags": 7,
+    "maximumBackgroundRecords": 14,
+    "normalAdmittedCacheHitsAllowed": true,
+    "completeFreshCacheCoverageClaim": false,
+    "native56EventsTransferred": 0,
+    "runtimeEventsObserved": 0,
+    "sourceParseOrExecution": false
+  },
+  "requiredOutside": {
+    "originalGNU5Success": true,
+    "pairedCacheAndInputLifetime": true,
+    "concreteParent": true,
+    "physicalDBAndRAMBudgets": true,
+    "originalOneF9AndCompleteLog": true,
+    "exactGeneratedArtifactCallbacks": true
+  },
+  "functionMapMethod": "Complete top-level function spans; triple-quoted strings and continuation brackets retained. Leading standalone comments outside the function may remain as suffix only; complete testmain includes its exact multiline template.",
+  "predecessorProof": {
+    "gitBlob": "88f28d073a662c64ab16313ccf708f05b9d640ea",
+    "bytes": 38399,
+    "sha256": "96f4e16012dabf4296beb1235137622d9d7fa675fa65e6b143655635d6c851de",
+    "status": "PRESERVED_MAP_PREFIX_PRECISION_CORRECTED_NOT_CODE_CHANGE"
+  }
+}

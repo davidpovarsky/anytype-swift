@@ -1,0 +1,289 @@
+{
+  "schema": "pinkha-e-journal68-cgo-context-source-peer-v1",
+  "status": "SOURCE_CLEAR_IN_FINITE_CONTEXT_SLICE_NOT_PARSE_OR_RUNTIME_ACCEPTANCE",
+  "reviewed": {
+    "current": {
+      "gitBlob": "c421479205af57530e60cb30cb966b6e51c998c6",
+      "bytes": 54459,
+      "sha256": "a49667c11658975d467503702d61b595344c48fa0bc2d2054e75212697c07993"
+    },
+    "contract": {
+      "gitBlob": "43ae816fc5f502df33aa1852c1f65e19d143b34b",
+      "bytes": 5139,
+      "sha256": "a204e5996ad8ea778c58421226ac760da1cb65ef06018bc3a85362ee487fea05"
+    },
+    "inverse": {
+      "gitBlob": "5bc1b9b4fe8546b6abae5b6b6315fb4058a3ffb0",
+      "bytes": 38915,
+      "sha256": "fdedb213f1dad439e7dc874a22abb59ac6da6a484af0c3cc6ff60482f6fa0cf1"
+    },
+    "predecessor": {
+      "gitBlob": "13d4047704e06dce83c85158606e029f2930969e",
+      "bytes": 37629,
+      "sha256": "339a52159078eabe2cd26956705cb7bc416f9c95ecea62e3c3406ef55741d948"
+    },
+    "nativeHelper": {
+      "gitBlob": "ab3fd2874b3caba4d247d92c79c5c37bf87411ae",
+      "bytes": 9171,
+      "sha256": "05c730ca29390d1e5f34463b2bf731b3fdebc38f62fb88dd0fa5572a4f265944"
+    },
+    "nativeAuditor": {
+      "gitBlob": "b87081dad01e27da6ae54205697540024a601dfa",
+      "bytes": 69610,
+      "sha256": "2c28cf96613eaac18df2131f3733a8719bdb154992f3edf8ad7ef7e8aefed678"
+    },
+    "adaptedHelper": {
+      "gitBlob": "273e90e65f71b2b975f13a3b8569009e2cbb7bd2",
+      "bytes": 8894,
+      "sha256": "e9ef350a8cf24d44a010ec2d179e8f656f9406067b5dc6b857fc1f7d9f2b098b",
+      "wholeEmbeddedOnce": true
+    }
+  },
+  "scope": "The exact ten-rule journal helper adaptation, four changed functions, whole fifteen unchanged-function joins, API/selection/bounds correspondence and actual source reachability. No parent/entry/shim, physical DB, cache-release, GNU original or runtime admission is granted.",
+  "mechanical": {
+    "fullForward": true,
+    "fullInverse": true,
+    "rules": 15,
+    "occurrences": 15,
+    "helperRules": 10,
+    "helperOccurrences": 31,
+    "helperForward": true,
+    "helperInverse": true,
+    "helperEmbeddedOnce": true
+  },
+  "wholeFunctionJoins": {
+    "unchanged": [
+      {
+        "name": "need",
+        "equal": true,
+        "gitBlob": "f065f3044751f6a4d3dcce1259d9032f39fa3410",
+        "bytes": 103,
+        "sha256": "68d28cb35f1092c1a44d0dc5cb89c4d245c8cfe5b40a5ba3e612ad3c8a4344a3"
+      },
+      {
+        "name": "now",
+        "equal": true,
+        "gitBlob": "88e9940aa6cc1474488471e737f3dc14b8104839",
+        "bytes": 72,
+        "sha256": "33c33b813820cc5f771c9f51bad84d6e3271d0a2ec55f34730a65e26f46bae05"
+      },
+      {
+        "name": "parse",
+        "equal": true,
+        "gitBlob": "878b4d9c56527f482bc7cc1b539cbacf67b92e7c",
+        "bytes": 371,
+        "sha256": "3292064aeaaca6ecb44a406bfdd34468e0b216ec36d3256f15428b7356ba7d82"
+      },
+      {
+        "name": "base_package",
+        "equal": true,
+        "gitBlob": "5bac511f6d70cd158a53805e8915e81953334527",
+        "bytes": 111,
+        "sha256": "767c5286ef4a3b02915538ee725dc59b252c182b2b16b9ffd38e383a12e124fb"
+      },
+      {
+        "name": "generated_path",
+        "equal": true,
+        "gitBlob": "f83b1d8faafb6a09e9b4992888467084e8e8a422",
+        "bytes": 594,
+        "sha256": "4ef167a88283c35ea48825c5a13c3f14e3175b34da3e800d2cc8664abe6ed454"
+      },
+      {
+        "name": "artifact",
+        "equal": true,
+        "gitBlob": "0a695d1725d01ff6e746a51e9543f7913885c9c7",
+        "bytes": 474,
+        "sha256": "5179127e40225c0d882504838260d43aa1e59891ed0003c121c15c9b59f1b16b"
+      },
+      {
+        "name": "keep_generated",
+        "equal": true,
+        "gitBlob": "13d55ac934dffef0c53f811d922adb934bce7e10",
+        "bytes": 581,
+        "sha256": "67c9163109efb37c1132ff1bb3e435cd465f1da63a60524e9a27dfe1d2a2a59b"
+      },
+      {
+        "name": "admit_global_build_prelude",
+        "equal": true,
+        "gitBlob": "220746400a694d6ca841d1af33283ff06285140e",
+        "bytes": 1772,
+        "sha256": "4d716df1cac3dff2c31a696c97731ce34a757d0e981bfc4cf56aad7de8593910"
+      },
+      {
+        "name": "option",
+        "equal": true,
+        "gitBlob": "ac63d2d20287d7de0b5da9303aba31a01b90267c",
+        "bytes": 352,
+        "sha256": "b1c1aebf244fd8154ad1745cb36ee143dd503c2fcd3caeef224c5d51692ad22a"
+      },
+      {
+        "name": "source_variant",
+        "equal": true,
+        "gitBlob": "b18cf6c33fc4016e0ba05d1a56a1eff98d0858e0",
+        "bytes": 1143,
+        "sha256": "ef2bed06e5b4d554965e95c0dc6dc2e696635da6840b23e1a1cb95b763dbef91"
+      },
+      {
+        "name": "embed_config",
+        "equal": true,
+        "gitBlob": "9b7df54c9b05d666311b919e0f6395d80056b114",
+        "bytes": 1609,
+        "sha256": "d8088dd8088aaecea2c381868de61b359a2de33c9f1ff5d4cd3e6c071736cdb4"
+      },
+      {
+        "name": "original_importcfg_emissions",
+        "equal": true,
+        "gitBlob": "b34b5dbeed70cca995839a1b33f209a83838fe28",
+        "bytes": 2782,
+        "sha256": "df63a6631576e20ca7f1e91f531c3242fd37d5a064aa054677167fb16a85a115"
+      },
+      {
+        "name": "import_config",
+        "equal": true,
+        "gitBlob": "b860a65269cf7d15818e2a9502b45db5a1dc54bc",
+        "bytes": 4950,
+        "sha256": "c6bc9fac06f9aadd3d85ba6b0e104ee3bd645c62a973d42da0de0bfb2d1c33a4"
+      },
+      {
+        "name": "testmain_proof",
+        "equal": true,
+        "gitBlob": "1c07a6f9ae5399259173abcbe8b08f92c1aa6987",
+        "bytes": 1875,
+        "sha256": "3897be28b25fd9256751acab896f2f828ba8a4b811981bb78ba16068b4d670e1"
+      },
+      {
+        "name": "vet_config",
+        "equal": true,
+        "gitBlob": "cbb207bdb0e9f8de4a59b79974887af216a91864",
+        "bytes": 2814,
+        "sha256": "18cd8d5fffc912d5325519885e902cbd0d23f2d0be6fe68519ffb4a538527c0f"
+      }
+    ],
+    "displayedExactNative": true,
+    "traceTwoContextRulesExact": true,
+    "changed": [
+      {
+        "name": "displayed_source_path",
+        "before": {
+          "gitBlob": "36f73370b7ebaffeee15a4d3be5e239f55a5a709",
+          "bytes": 576,
+          "sha256": "dcabd1fe097a6ede49e344fe2e9d4970ed5c39672d486a6b3f42fadd035e9169"
+        },
+        "after": {
+          "gitBlob": "05a53f0999282d5c0cb8a388997eff66836264fc",
+          "bytes": 952,
+          "sha256": "e0af10e07e26a51d704809cd37d3feb46bb93262c67a678a4210bc36b6fe0645"
+        }
+      },
+      {
+        "name": "parse_events_and_trace",
+        "before": {
+          "gitBlob": "b9cb15f39874d384d3e8354d1267cd590287ff6e",
+          "bytes": 3620,
+          "sha256": "07f17e24b7ddc38222467698e3d697aed1d4ec23fd1f6e5c08e5dd0cd4627b0d"
+        },
+        "after": {
+          "gitBlob": "603fdc1dfef1a20978e6b7a63d5db7affeb6b1ea",
+          "bytes": 4451,
+          "sha256": "1543b22b3710a5e65c4a77fffceaf45bd969c8e28a663a4b3e0646b3be5c0595"
+        }
+      },
+      {
+        "name": "trace_commands",
+        "before": {
+          "gitBlob": "79cdb5fb5b0f7f92641e1ff6cbea3bdc04db8af1",
+          "bytes": 2683,
+          "sha256": "10a2ddc1c206ef9db9867d036033f033fa712e31aada5414a609a709017d9958"
+        },
+        "after": {
+          "gitBlob": "b67ecb2158afa6d884301186fb26a5241faea571",
+          "bytes": 7411,
+          "sha256": "19a1f30739b6d81d1a9943999cf40c8c6a54e56c0c37fd76e2a0fda87b2eca6b"
+        }
+      },
+      {
+        "name": "audit",
+        "before": {
+          "gitBlob": "0439de336c122c6c8ed3a141ad75bae1170e1766",
+          "bytes": 10223,
+          "sha256": "8cbc2bf6c483fb61be8c430639d237a4e95469e548def1f89849533b377e806e"
+        },
+        "after": {
+          "gitBlob": "1effe5174278df3c931f2f4acc5fe6355afe0636",
+          "bytes": 12222,
+          "sha256": "ceb16be788d05d1f48a71afe6fb7f72820c1c1e8507cf3ab0f3bb796441fd3ae"
+        }
+      }
+    ],
+    "normalization": "Complete function spans, trimEnd plus one LF. Exact inserted helper module preamble excluded from preceding admit_global_build_prelude; no Python parser or execution."
+  },
+  "reusedDefiningEvidence": {
+    "nativeBackgroundPeer": {
+      "gitBlob": "ed2c472d15e43b675201e9418b329f44bfa1a5d5",
+      "bytes": 4335,
+      "sha256": "80d293a5f1bf047c987b5fa758bec4bd383132c5372872b99b17c0fa0d1814fa"
+    },
+    "nativeIntegrationPeer": {
+      "gitBlob": "66a22b2417fa2b8af999dbd21e275c1252ac633e",
+      "bytes": 5663,
+      "sha256": "321c8030b4bf68cefc5a989a2daf99f6b253571f7ef32091d25cabd16b7672e4"
+    },
+    "exactScope": "The original installed Go BackgroundShell/compilerCmd/gccSupportsFlag/ccompile/gccld/gccToolID/action correspondences remain separately attributed to these existing whole source peers. This review closes only the explicit journal-context adaptation and actual caller joins, not a duplicate runtime claim."
+  },
+  "findings": [],
+  "manualJoins": [
+    {
+      "boundary": "Journal-only helper context",
+      "result": "The exact native four-command set is replaced with one journal68 command; the work regex becomes the fixed journal tmpfs work root; both package-directory branches become exactly net and runtime/cgo. The seven fixed flag keys, 14-record bound, closed empty-ImportPath shape, whole UTF-8 output pin, original suffix grammar and pending WORK/probe adjacency stay unchanged."
+    },
+    {
+      "boundary": "Independent global prelude",
+      "result": "The original complete 1,772-byte admit_global_build_prelude body remains exact. The initial two empty-package records cannot enter the later Cgo helper. After the first two, only the source-defined helper can admit another empty ImportPath; every nonempty identity still belongs to the complete current model variants plus selected ordinary package."
+    },
+    {
+      "boundary": "Event selection and source coordinates",
+      "result": "The exact eight parents/sixty children, one package start/pass, unique run/pass and serial parent/child constraints remain in parse_events_and_trace. Each admitted background record has one original trace coordinate. Raw trace cannot be inserted while the helper has a pending WORK change; the helper state must finish with no pending record."
+    },
+    {
+      "boundary": "Trace parser",
+      "result": "The entire native trace function is reused with only an owned JSON-copy expression and journal's equivalent Cgo-package count. The coordinate mapping is sorted, unique, exact to original output and consumed once. No generic || true, shell operator, unadmitted environment key, configuration-heredoc hiding or unknown internal-action exception is introduced."
+    },
+    {
+      "boundary": "gccld completion annotation",
+      "result": "Only the exact seven-token internal-link diagnostic suffix may refer to a unique prior actual configured GCC command having TERM=dumb, module-root cwd and no backgroundProbe field. At most one diagnostic per prior actor and no more than the two Cgo model rows are accepted. It does not append a new executable command."
+    },
+    {
+      "boundary": "Bare ccompile source names",
+      "result": "displayed_source_path is whole-exact to the native source. Absolute and explicit ./ spellings remain canonical; new bare names cannot contain slash, parent components, backslash or NUL. The actual current cwd resolves them before journal's original public-source or owned-work guards."
+    },
+    {
+      "boundary": "Current journal Cgo input interface",
+      "result": "audit keeps its seven positional arguments and the same four actual bounded callbacks. It explicitly requires exactly net/runtime-cgo Cgo IDs, no C++/Objective-C/Fortran/Syso additions, and no package SysoFiles. The configured compiler must already have executable-role GNU byte authority. Its module-root link path is limited to the concrete _cgo_.o shape and same-directory _cgo_main/_xNNN objects."
+    },
+    {
+      "boundary": "Observed callbacks and generated material",
+      "result": "Generated C/header/assembly inputs still reach existing artifact/keep callbacks; compiler, assembly, vet, embed and importcfg handling retains the same source/model/owned-work boundaries. The complete original 1,875-byte journal testmain function and all original importcfg/embedcfg logic remain exact."
+    },
+    {
+      "boundary": "Normal cache policy and counts",
+      "result": "The original one test invocation, at most one new link, target selection and normal qualified cache-hit policy stay unchanged. No fresh causal191 compiled-set rule or native56/os-user events are imported. A cache hit may legitimately yield no new Cgo command; this peer does not claim fresh compiler coverage."
+    }
+  ],
+  "remainingMandatoryOwnerJoins": [
+    "Actual successful original GNU5 job and complete current input ledger, with the existing single consumer lifetime and control budget; no failed prior GNU job or zero-write installer refusal can satisfy it.",
+    "The parent must supply a closed actual literal environment. The pure context helper checks its declared keys but does not by itself forbid every possible ambient GCC_EXEC_PREFIX, COMPILER_PATH, CPATH, C_INCLUDE_PATH, LIBRARY_PATH or GOEXPERIMENT. The original physical-owner obligation is not transferred to this helper.",
+    "Exact current model/source data and source captures, ordinary cache lower/provenance/current ownership, tmpfs upper/build isolation, physical DEV DB/fixture/output identity, original f9 and test-entry policy remain in the disjoint parent/entry/shim peer.",
+    "The callbacks must read actual admitted public/owned inputs, retain exact generated bodies and keep importcfg/cache receipts tied to this module context; no arbitrary callback-returned success dictionary qualifies them.",
+    "Complete source/GNU/cache/resource/final original log and all68 actual events remain unrun and unaccepted."
+  ],
+  "attribution": {
+    "sourceChangedByPeer": false,
+    "hostCalls": 0,
+    "pythonParseOrImport": false,
+    "goOrGNUExecution": false,
+    "behaviorEventsRun": 0,
+    "native56EventsTransferred": 0,
+    "allOriginalAssertionsPreserved": true
+  },
+  "reviewMethod": "Whole Git/byte/SHA source joins, independent literal full forward/reverse and helper derivation, complete current helper/four changed function reads, fifteen exact predecessor function joins, and source-level caller/refusal analysis. Function-span verification excluded the exact inserted helper module preamble from the preceding function and performed no Python parsing."
+}

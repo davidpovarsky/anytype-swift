@@ -1,0 +1,98 @@
+{
+  "schema": "pinkha-root-installed-go-base-env-capture-qualification-v1",
+  "scope": "Installed Go toolchain defining source only; no Go invocation or runtime acceptance",
+  "originalActual": {
+    "tool": "sentinel_script_run",
+    "durationSeconds": 0.05,
+    "returncode": 0,
+    "children": 0,
+    "targetWrites": 0,
+    "allOwnedDescriptorsClosed": true,
+    "payloadBytes": 1292
+  },
+  "reader": {
+    "donor": {
+      "gitBlob": "494b149b4367fa81a4cac5aca2aab33f4e937690",
+      "bytes": 5967,
+      "sha256": "558140fb2cc70bbb385a318fc7b9a6d995a48165e16aa469079980066e5b63da"
+    },
+    "delta": "Only SPECS literal replaced; whole inverse exact; all read/lifetime/NOATIME/time/resource bounds unchanged",
+    "source": {
+      "path": "reader.py",
+      "gitBlob": "f508efbc0a4c6544ec08cd615e6dfeeeef78b6e5",
+      "bytes": 5925,
+      "sha256": "55782794cb241e875b896100320e2aaf2b30ce47f6a38eddd6f78cc821ad512c"
+    }
+  },
+  "source": {
+    "path": "/mnt/development/toolchains/go1.27.4/go/src/cmd/go/internal/base/env.go",
+    "gitBlob": "20ae06d67b4cb1b6883ec23baee945937dc92df8",
+    "bytes": 1292,
+    "sha256": "3b417dbc15296097d68068c7b697297dbe825bdd4dc0fa423a45a44d946d54c4",
+    "fullMetadata11": [
+      "2064",
+      "4720627",
+      "33188",
+      "1001",
+      "1002",
+      "1",
+      "1292",
+      "8",
+      "1795620308910881481",
+      "1793651780000000000",
+      "1795390905676422260"
+    ],
+    "rootOwner": [
+      "2064",
+      "4720625",
+      "17917",
+      "1001",
+      "1002"
+    ],
+    "beforeOpenAfterFinalEqual": true,
+    "wholeSourceMatchesPrimaryLocatedBody": true
+  },
+  "members": [
+    {
+      "path": "reader.py",
+      "gitBlob": "f508efbc0a4c6544ec08cd615e6dfeeeef78b6e5",
+      "bytes": 5925,
+      "sha256": "55782794cb241e875b896100320e2aaf2b30ce47f6a38eddd6f78cc821ad512c"
+    },
+    {
+      "path": "original-tool.json",
+      "gitBlob": "2a75dd67695677b8f6d4f9e277e267c78d2e0e1b",
+      "bytes": 2795,
+      "sha256": "960d64d867bafbeba1e3dcaa5003e85b38745c3574e0b51a58f2e0d7863a6065"
+    },
+    {
+      "path": "original-stdout.json",
+      "gitBlob": "181b96023be66a7ed6e06a6071b55b2bff99ae09",
+      "bytes": 2264,
+      "sha256": "c9c6376e15103aed1de59f876901248b7aa489d59ef9d6ffd56ef5cb97e52fe5"
+    },
+    {
+      "path": "decoded-capture.json",
+      "gitBlob": "eb9a05789196b83ebe0880096647f79bb9f5f78b",
+      "bytes": 4014,
+      "sha256": "4784d20b413924fa8b6fb18af6a9deb2a0b76221ea2304b0928c48fcc0c36402"
+    },
+    {
+      "path": "env.go",
+      "gitBlob": "20ae06d67b4cb1b6883ec23baee945937dc92df8",
+      "bytes": 1292,
+      "sha256": "3b417dbc15296097d68068c7b697297dbe825bdd4dc0fa423a45a44d946d54c4"
+    }
+  ],
+  "wholeGitReadbacks": 5,
+  "observations": [
+    "AppendPWD appends PWD=absolute directory",
+    "AppendPATH prepends GOROOTbin to nonempty existing PATH; no deduplication",
+    "Actual installed body matches primary located source20ae06, no guessed normalization"
+  ],
+  "notClaimed": [
+    "test shim executed",
+    "journal68 accepted",
+    "native accepted"
+  ]
+}

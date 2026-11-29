@@ -1,0 +1,112 @@
+{
+  "schema": "pinkha-journal68-child-mount-descriptor-ready-source-slice-peer-v1",
+  "status": "NO_CONCRETE_FINDING_IN_PRELIMINARY_CHILD_SLICE_FULL_OWNER_PENDING",
+  "subject": {
+    "gitBlob": "6c0054eb4f32ca7c9d4ee11dde2b97b711f8d8e0",
+    "bytes": 60605,
+    "sha256": "143d9c56850e2309414b1228a89877911d6b101ec8198d179f63a9cb56d486b1"
+  },
+  "derivation": {
+    "gitBlob": "ef9f67ab62b5cb3e25f58f03692c851db1b0bd61",
+    "bytes": 33629,
+    "sha256": "30db8e82207cf5098edf9893e1cbbaf1a679dbfd78e8f96cfaeb253f45cf090e"
+  },
+  "donor": {
+    "gitBlob": "fb66ed84a9c067d01a063c92fdff5703e1400d62",
+    "bytes": 46938,
+    "sha256": "46b0c7b1a3953c8eb89dc6464b0da87d75a026cb3f9a5d2a273c59e4b6523d2c"
+  },
+  "mechanical": {
+    "rules": 30,
+    "occurrences": 37,
+    "wholeForwardInverse": true
+  },
+  "completeTopLevelDefinitionComparison": {
+    "unchanged": [
+      "require",
+      "check_time",
+      "interrupted",
+      "acquired_fd",
+      "close_fd",
+      "owned_socket",
+      "close_sockets",
+      "close_fds",
+      "bounded_names",
+      "self_fds",
+      "no_inherited_descriptors",
+      "physical_open",
+      "directory_identity",
+      "proc_read",
+      "status_fields",
+      "CapHeader",
+      "CapData",
+      "Comparison",
+      "SeccompVersion",
+      "checked_zero",
+      "libc_interface",
+      "restrict_capabilities",
+      "expect_errno",
+      "native_errno",
+      "unescape_mount_field",
+      "mountinfo",
+      "below",
+      "containing_mount",
+      "private_mount",
+      "expected_bind_root",
+      "load_filter",
+      "full_identity",
+      "exact_pin",
+      "without_atime",
+      "unique",
+      "parse",
+      "read_control",
+      "hash_elf",
+      "namespace_ids",
+      "process_identity",
+      "ipv4_route_table_is_empty",
+      "closed_network_snapshot",
+      "negative_controls",
+      "source_mounts"
+    ],
+    "changed": [
+      "write_ready",
+      "main"
+    ],
+    "added": [
+      "journal_logical_argv",
+      "system_mounts",
+      "writable_bind",
+      "cache_overlay",
+      "verify_cache_overlay"
+    ]
+  },
+  "review": [
+    "Read the complete new/changed source regions, constant tables, source and system mount helpers, writable binds, ordered three-lower cache overlay and verification, READY persistence, and the full main/failure handoff. Independently applied all30 rules/37 literal occurrences and reversed the complete body to exact fb66.",
+    "Private mount propagation precedes any binds. Read-only inputs retain exact physical identity and mount-root/filesystem/role verification. Each mounted path is reopened after remount; SDK CWD moves to that fresh descriptor and a new '.' descriptor independently proves its read-only view.",
+    "GNU mount roots are a closed small input list with required /usr/bin,/usr/lib,/usr/include and optional exact /usr/lib64 or /etc/ld.so.cache. Strict observed full11, role booleans and no-hidden-mount checks precede read-only self-binds. Each final mounted descriptor is verified read-only. This checks the supplied roots; successful original GNU qualification remains the parent's separate obligation.",
+    "The whole-hashed Go and policy-library descriptors are reopened through the final read-only GOROOT/GNU mounts and joined to their original physical identities. Old pre-mount descriptors are closed before capability drop and Go handoff.",
+    "Only the two fixed fresh output/build roots receive writable binds, with physical filesystem/owner/mount correspondence. DEV output stays noexec; compiler tmpfs stays executable. The READY output descriptor is separately reopened through the final private writable bind.",
+    "Three fixed previously-admitted ordinary lower paths are ordered exactly. Each lower is privately read-only; upper/work/view are fresh empty owned tmpfs directories. The overlay requires exact ordered lowerdir, upperdir and workdir, private propagation, rw/noexec/noatime/nosuid/nodev, no hidden nested mount, and original upper/work identities. No T2 or failed-cache upper path is introduced.",
+    "READY is an exclusive bounded write with pre-write physical ROOT/DEV floor/reservation checks, fsync of file and parent, whole byte/hash/readback and post-write live-floor checks. It remains explicitly pre-Go policy evidence. The setup alarm/deadline remains active through READY and its final checks.",
+    "After READY the exact overlay is reverified; all owned handles except the verified CLOEXEC Go descriptor close. The final descriptor set, process identity, namespace IDs and capability/seccomp status are joined before the one same-PID os.execve. Failure remains exit78 and does not declare test acceptance.",
+    "Original eight journal parents/default vet/CGO1/test120 are explicitly selected. The -exec string is built only from one fixed admitted Python path, -I/-B, one fixed shim, decimal size and lowercase hash using closed no-shell words; the test request/shim/current parent/selection binding is checked before isolation."
+  ],
+  "noFinding": true,
+  "explicitPendingInterfaces": [
+    "Complete parent/controller source, main/final resource ownership, setup hard-limit inheritance and f9 whole-job qualification were not frozen in this request.",
+    "Successful original GNU observation, complete current input authority and the original three-lower cache admission must be positively qualified by the parent. The child does not infer those facts from root metadata or a standalone receipt.",
+    "Exact test-entry shim implementation and its environment transition, physical fixture ownership/current test process binding and original selected-event authority remain separate.",
+    "Whole build trace, Cgo/compiler/linker/cache-hit qualification and final ordinary lower/source metadata readback remain parent-owned. A ready boundary or cached artifact is not behavioral proof.",
+    "The original current namespace format fix and50-rule/43-case policy are inherited by exact source; no new policy relaxation, host observation or scalar-control execution is claimed here."
+  ],
+  "notPerformed": [
+    "Python parse/import",
+    "host/source/cache read",
+    "mount or process operation",
+    "Go invocation",
+    "test execution",
+    "runtime authorization",
+    "source modification"
+  ],
+  "scopeLimit": "This finite finding-only review may be reused for unchanged child source. It is not aggregate controller/installation/runtime clearance; all68 behavior events remain NOT_RUN."
+}

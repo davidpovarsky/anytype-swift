@@ -1,0 +1,420 @@
+{
+  "schema": "pinkha-journal68-importcfg-original-trace-model-bounded-successor-v1",
+  "status": "SOURCE_ONLY_UNPARSED_UNRUN_NOT_ADOPTED_BY_OWNER",
+  "prior": {
+    "gitBlob": "a0849723df48eacec65b1388333461531c43cdd0",
+    "bytes": 31149,
+    "sha256": "fb4373fdd5f122feb8a426a6cfa45741dcbc147670959ac820beed9f7676ee8c"
+  },
+  "current": {
+    "gitBlob": "13d4047704e06dce83c85158606e029f2930969e",
+    "bytes": 37629,
+    "sha256": "339a52159078eabe2cd26956705cb7bc416f9c95ecea62e3c3406ef55741d948"
+  },
+  "sourceModel": {
+    "gitBlob": "2378088d8c96d9d38482a8d6be255c5a6316ff5e",
+    "bytes": 1392463,
+    "sha256": "8909621adfe2a8af8db074166a79184dd17284594bd913d3e15eaac7cc3e207e"
+  },
+  "sourceModelCounts": {
+    "packages": 363,
+    "files": 2056,
+    "modules": 36,
+    "selectedParents": 8,
+    "selectedChildren": 60,
+    "selectedEvents": 68
+  },
+  "finding": "Current journal ForTest metadata contains eight repeated import keys. The old unique-key-only importcfg auditor would reject legitimate repeated-identical compiler mappings on a cache miss; this is a source-derived future refusal, not an observed journal runtime failure.",
+  "causalEvidence": {
+    "finding": {
+      "gitBlob": "01ebdcc6ef442f7b1373874966fd03e58c271c47",
+      "bytes": 13066,
+      "sha256": "59dc40387eaade508953ac5b714645d087ff9cc167fe849cd758574a9fb2a8dd"
+    },
+    "definitionHelper": {
+      "gitBlob": "631f3539de17eaf5d587f4edf5ab5e44b609daf5",
+      "bytes": 2756,
+      "sha256": "99488126d3db7cf51922e54075a343ba8530293c51a3e152c312aabeea8aa108"
+    },
+    "definitionImportConfig": {
+      "gitBlob": "a4f1f6c31892892412db3e353d70f2d16cac3afe",
+      "bytes": 3583,
+      "sha256": "e252116b130a567d0d74a3f91f5ee2c1eb65ce3560a9fdc443d42b4017c6b1ce"
+    },
+    "definitionInverse": {
+      "gitBlob": "a815c550dca2b5ecc901ec60ced7a42102d3f4c7",
+      "bytes": 20004,
+      "sha256": "692139bfad6c9fc7544f3c7b0c7247567842d098df372ff4b0e37a4f7a565ffd"
+    },
+    "priorFocusedActual42": {
+      "gitBlob": "1079a9b21272242c720fed5987ccb09ad7fbcee2",
+      "bytes": 16496,
+      "sha256": "1c5893ef548171d730fd050453f5f08f410fff3c0a6ff72403dcfb3bd8f8ec97"
+    },
+    "priorFocused42IsNotJournalRuntimeAcceptance": true
+  },
+  "originalGoSourcePins": {
+    "testLoad": {
+      "gitBlob": "8453cb2dc020b11efda7993355f64ed2db4b2863",
+      "bytes": 27414,
+      "sha256": "390bda50ce1c632b32cca052b58c85f74054f4bec1ba4c68832eca440059f6d8"
+    },
+    "actionProducer": {
+      "gitBlob": "a1647e56a4a681919fa8acf37dea1bce56371c6b",
+      "bytes": 116116,
+      "sha256": "2fb323edc6a7643afd74aa757b01e528f6da4857de5984e8e1e66c461b29b534"
+    },
+    "gcWriter": {
+      "gitBlob": "83d971ca21ad528cac162aad5c9fa823f2edc802",
+      "bytes": 25133,
+      "sha256": "769c91042718a0a1899f16b7c43338641b743b122942dcdb707124571bc9c4fb"
+    },
+    "compilerParser": {
+      "gitBlob": "c8f1b2db30db6d761f90bf58500e4dd6b7302de4",
+      "bytes": 22300,
+      "sha256": "4a0fa18857d702ea677247cc6c562795c780f4ae6a669e1a2e2352febdcb660a"
+    },
+    "compilerReadImportCfg": {
+      "bytes": 1095,
+      "sha256": "7d5face784b282995cb92a68e463a31d402603b81ead5fba6d410692833f4522"
+    },
+    "facts": [
+      "load/test.go prepends test package internal imports to original internal imports without removing shared entries.",
+      "work/exec.go emits one packagefile row per eligible action dependency without uniqueness filtering.",
+      "work/gc.go writes that exact importcfg buffer and passes its path to the compiler.",
+      "compiler readImportCfg assigns Flag.Cfg.PackageFile[before] = after. Repeating an identical pair preserves the same mapping.",
+      "The auditor should retain a stricter refusal for any conflicting repeated key even though compiler map assignment would overwrite."
+    ]
+  },
+  "exactJournalRepeatedImports": [
+    {
+      "id": "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]",
+      "forTest": "github.com/anyproto/any-sync-sdk/internal/migrationintent",
+      "metadataSHA256": "5e32b7188e14fe607d62feb8b7021332c832d0f4e170d096b150eaa14d629710",
+      "duplicates": [
+        {
+          "key": "bytes",
+          "totalOccurrences": 2,
+          "repeatedOccurrences": 1
+        },
+        {
+          "key": "context",
+          "totalOccurrences": 2,
+          "repeatedOccurrences": 1
+        },
+        {
+          "key": "encoding/json",
+          "totalOccurrences": 2,
+          "repeatedOccurrences": 1
+        },
+        {
+          "key": "errors",
+          "totalOccurrences": 2,
+          "repeatedOccurrences": 1
+        },
+        {
+          "key": "fmt",
+          "totalOccurrences": 2,
+          "repeatedOccurrences": 1
+        },
+        {
+          "key": "github.com/anyproto/any-store/v2",
+          "totalOccurrences": 2,
+          "repeatedOccurrences": 1
+        },
+        {
+          "key": "github.com/anyproto/any-store/v2/anyenc",
+          "totalOccurrences": 2,
+          "repeatedOccurrences": 1
+        },
+        {
+          "key": "strings",
+          "totalOccurrences": 2,
+          "repeatedOccurrences": 1
+        }
+      ],
+      "imports": [
+        "bytes",
+        "context",
+        "encoding/json",
+        "errors",
+        "fmt",
+        "github.com/anyproto/any-store/v2",
+        "github.com/anyproto/any-store/v2/anyenc",
+        "github.com/stretchr/testify/require",
+        "path/filepath",
+        "reflect",
+        "strings",
+        "sync",
+        "testing",
+        "time",
+        "bytes",
+        "context",
+        "crypto/rand",
+        "crypto/sha256",
+        "encoding/binary",
+        "encoding/hex",
+        "encoding/json",
+        "errors",
+        "fmt",
+        "github.com/anyproto/any-store/v2",
+        "github.com/anyproto/any-store/v2/anyenc",
+        "github.com/anyproto/any-sync-sdk/internal/payloads",
+        "github.com/ipfs/go-cid",
+        "io",
+        "math",
+        "math/big",
+        "sort",
+        "strconv",
+        "strings",
+        "unicode/utf8"
+      ]
+    }
+  ],
+  "exactWholeSourceEdits": [
+    {
+      "name": "separate once-only original emission and command-variant ownership",
+      "from": "CHILD_ENV={}\n",
+      "to": "CHILD_ENV={}\nIMPORTCFG_EMITTED=None\nIMPORTCFG_VARIANTS=None\n",
+      "count": 1
+    },
+    {
+      "name": "source-adapted exact original cat/echo helper",
+      "from": "def import_config(path,work,proofs,linked=False):\n",
+      "to": "def original_importcfg_emissions(log_raw,work,expected_paths):\n    need(type(log_raw) is bytes and len(log_raw)<=LOG_CAP and b'\\0' not in log_raw,\n         'bounded exact original importcfg trace')\n    need(type(work) is str and re.fullmatch(\n         re.escape(str(BUILD/'temporary'))+r'/go-build[0-9]+',work),\n         'original importcfg work belongs to the fixed owned build')\n    pattern=re.escape(work)+r'/b[0-9]{3}/importcfg(?:\\.link)?'\n    need(type(expected_paths) is list and 0<=len(expected_paths)<=len(MODEL['packages'])+1 and\n         all(type(p) is str and re.fullmatch(pattern,p) for p in expected_paths) and\n         len(set(expected_paths))==len(expected_paths),\n         'closed finite importcfg paths from actual compiler and linker arguments')\n    expected=set(expected_paths);emitted={};records=0;body_bytes=0\n    variants={r['id'] for r in MODEL['packages']}|{PACKAGE}\n    for line in log_raw.decode('utf-8').splitlines():\n        now()\n        need(len(line.encode())<=1048576,'bounded original importcfg event line')\n        if not line.startswith('{\"'):\n            continue\n        obj=parse(line.encode())\n        if type(obj) is not dict or 'Action' not in obj:\n            continue\n        records+=1\n        need(records<=40000,'bounded original importcfg event records')\n        if obj['Action']!='build-output':\n            continue\n        output=obj.get('Output')\n        need(type(output) is str,'original importcfg build output text')\n        cat=re.fullmatch(r\"cat >(\"+pattern+r\") << 'EOF' # internal\\n([\\s\\S]*)EOF\\n\",output)\n        echo=re.fullmatch(r\"echo '# import config' > \\$WORK/(b[0-9]{3}/importcfg) # internal\\n\",\n                          output)\n        if cat is None and echo is None:\n            continue\n        need(set(obj)=={'ImportPath','Action','Output'} and\n             type(obj['ImportPath']) is str and obj['ImportPath'] in variants,\n             'exact admitted variant of original importcfg emission')\n        path=cat.group(1) if cat is not None else work+'/'+echo.group(1)\n        body=cat.group(2).encode() if cat is not None else b'# import config\\n'\n        need(path in expected and path not in emitted,\n             'one exact original emission per declared importcfg')\n        need(0<len(body)<=2097152 and b'\\0' not in body,\n             'finite complete original importcfg body')\n        body_bytes+=len(body)\n        need(body_bytes<=2097152,'bounded complete importcfg emission bodies')\n        emitted[path]={'body':body,'bytes':len(body),\n            'sha256':hashlib.sha256(body).hexdigest(),'jsonRecord':records,\n            'variant':obj['ImportPath'],'kind':'cat' if cat is not None else 'echo'}\n    need(set(emitted)==expected,'all declared importcfg bodies emitted exactly once')\n    return emitted\n\ndef import_config(path,work,proofs,linked=False):\n",
+      "count": 1
+    },
+    {
+      "name": "whole body/emission/current-command binding and exact eight-key metadata policy",
+      "from": "    raw=keep_generated(path,work,proofs)\n    seen=set();modules=[];module_record=False;artifacts=[]\n    for line in raw.decode('utf-8').splitlines():",
+      "to": "    raw=keep_generated(path,work,proofs)\n    emission=IMPORTCFG_EMITTED.get(str(path))\n    binding=IMPORTCFG_VARIANTS.get(str(path))\n    need(type(emission) is dict and set(emission)=={\n         'body','bytes','sha256','jsonRecord','variant','kind'} and\n         type(binding) is dict and set(binding)=={'id','linked'} and\n         binding['linked'] is linked and emission['variant']==binding['id'] and\n         raw==emission['body'] and len(raw)==emission['bytes'] and\n         hashlib.sha256(raw).hexdigest()==emission['sha256'],\n         'current whole importcfg equals its exact original trace and observed command variant')\n    variants=[row for row in MODEL['packages'] if row['id']==binding['id']]\n    need(len(variants)==1,'one current model variant for this observed importcfg')\n    variant=variants[0]\n    counts={}\n    for key in variant['imports']:\n        counts[key]=counts.get(key,0)+1\n    repeated_policy={key:count-1 for key,count in counts.items() if count>1}\n    if not linked and variant['forTest']==PACKAGE:\n        need(variant['metadataSHA256']=='5e32b7188e14fe607d62feb8b7021332c832d0f4e170d096b150eaa14d629710'\n             and repeated_policy=={'bytes':1,'context':1,'encoding/json':1,'errors':1,'fmt':1,\n                'github.com/anyproto/any-store/v2':1,\n                'github.com/anyproto/any-store/v2/anyenc':1,'strings':1},\n             'exact current journal ForTest imports retain only their eight duplicated keys')\n    else:\n        need(not repeated_policy,'no repeated-import policy for other compiled or linked variants')\n    seen={};repeated=[];repeated_counts={};modules=[];module_record=False;artifacts=[]\n    for body_line,line in enumerate(raw.decode('utf-8').splitlines(),1):",
+      "count": 1
+    },
+    {
+      "name": "only exact same-target model repetitions, each physical artifact rechecked",
+      "from": "            need(key not in seen and base_package(key) in MODEL_PACKAGES,'known unique packagefile')\n            seen.add(key)\n            artifacts.append(artifact(value,work))",
+      "to": "            need(base_package(key) in MODEL_PACKAGES,'known metadata-qualified packagefile')\n            if key in seen:\n                need(not linked and variant['forTest']==PACKAGE and seen[key]==value and\n                     repeated_counts.get(key,0)<repeated_policy.get(key,0),\n                     'only exact current ForTest multiplicity with identical archive target')\n                repeated_counts[key]=repeated_counts.get(key,0)+1\n                repeated.append({'key':key,'archive':value,'bodyLine':body_line})\n            else:\n                seen[key]=value\n            artifacts.append(artifact(value,work))",
+      "count": 1
+    },
+    {
+      "name": "exact complete model multiplicities and retained emission proof",
+      "from": "    return {'path':path,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),\n            'packageFiles':sorted(seen),'modules':sorted(modules),'artifacts':artifacts}",
+      "to": "    need(repeated_counts==repeated_policy,\n         'every allowed repeated key has exactly its current model multiplicity, no extras')\n    return {'path':path,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),\n            'packageFiles':sorted(seen),'modules':sorted(modules),'artifacts':artifacts,\n            'identicalRepeatedPackageFiles':repeated,\n            'originalEmission':{key:emission[key] for key in\n                ('bytes','sha256','jsonRecord','variant','kind')}}",
+      "count": 1
+    },
+    {
+      "name": "one owner invocation includes original emission ledgers",
+      "from": "    global MODEL,CONTEXT,MODEL_PACKAGES,CHILD_ENV\n    need(MODEL is None and CONTEXT is None,'one owner/audit invocation')",
+      "to": "    global MODEL,CONTEXT,MODEL_PACKAGES,CHILD_ENV,IMPORTCFG_EMITTED,IMPORTCFG_VARIANTS\n    need(MODEL is None and CONTEXT is None and IMPORTCFG_EMITTED is None and\n         IMPORTCFG_VARIANTS is None,'one owner/audit invocation')",
+      "count": 1
+    },
+    {
+      "name": "local observed configuration-to-variant table",
+      "from": "    proofs=[];cfgs=set();compile_rows=[];asm_rows=[];vet_rows=[];link_rows=[];cgo_rows=[];gnu_rows=[];embed_rows=[]",
+      "to": "    proofs=[];cfgs=set();cfg_variants={};compile_rows=[];asm_rows=[];vet_rows=[];link_rows=[];cgo_rows=[];gnu_rows=[];embed_rows=[]",
+      "count": 1
+    },
+    {
+      "name": "exact compiler argument and source variant own each configuration",
+      "from": "                if cfg:\n                    cfgs.add((generated_path(cfg,work,False),False))",
+      "to": "                if cfg:\n                    cfg=generated_path(cfg,work,False)\n                    need(cfg not in cfg_variants and len(cfg_variants)<len(MODEL['packages'])+1,\n                         'one finite observed compiler actor per importcfg')\n                    cfgs.add((cfg,False))\n                    cfg_variants[cfg]={'id':variant['id'] if variant is not None else PACKAGE+'.test',\n                                       'linked':False}",
+      "count": 1
+    },
+    {
+      "name": "exact linker argument owns its separate configuration",
+      "from": "                cfgs.add((generated_path(option(args,'-importcfg',True),work,False),True))",
+      "to": "                cfg=generated_path(option(args,'-importcfg',True),work,False)\n                need(cfg not in cfg_variants and len(cfg_variants)<len(MODEL['packages'])+1,\n                     'one finite observed linker actor per distinct importcfg')\n                cfgs.add((cfg,True))\n                cfg_variants[cfg]={'id':PACKAGE+'.test','linked':True}",
+      "count": 1
+    },
+    {
+      "name": "bind actual original importcfg set before any importcfg content acceptance",
+      "from": "    main_proof=testmain_proof(testmain,work,proofs)\n    imports=[import_config(path,work,proofs,linked) for path,linked in sorted(cfgs)]",
+      "to": "    IMPORTCFG_EMITTED=original_importcfg_emissions(log_raw,work,sorted(cfg_variants))\n    IMPORTCFG_VARIANTS=cfg_variants\n    need(set(cfg_variants)=={path for path,_linked in cfgs},\n         'exact actual compiler/linker configurations, no assumed fresh-cache coverage')\n    main_proof=testmain_proof(testmain,work,proofs)\n    imports=[import_config(path,work,proofs,linked) for path,linked in sorted(cfgs)]",
+      "count": 1
+    },
+    {
+      "name": "report exact observed emission and repeated-key counts",
+      "from": "       'importConfigurations':imports,'embeddedConfigurations':embed_rows,",
+      "to": "       'importConfigurations':imports,'embeddedConfigurations':embed_rows,\n       'originalImportConfigEmissionCount':len(IMPORTCFG_EMITTED),\n       'identicalRepeatedPackageFilesObserved':sum(\n           len(row['identicalRepeatedPackageFiles']) for row in imports),\n       'repeatedPackageFilesPolicy':'EXACT_CURRENT_FORTEST_MULTIPLICITY_AND_ORIGINAL_BODY',",
+      "count": 1
+    }
+  ],
+  "rules": 11,
+  "occurrences": 11,
+  "wholeForwardAndReverseExact": true,
+  "helperContextAdaptations": [
+    {
+      "name": "same journal temporary root",
+      "from": "str(BUILD/'work')",
+      "to": "str(BUILD/'temporary')",
+      "count": 1
+    },
+    {
+      "name": "journal model action bound with normal cache-hit empty set",
+      "from": "0<len(expected_paths)<=191",
+      "to": "0<=len(expected_paths)<=len(MODEL['packages'])+1",
+      "count": 1
+    },
+    {
+      "name": "existing journal JSON record bound",
+      "from": "records<=20000",
+      "to": "records<=40000",
+      "count": 1
+    }
+  ],
+  "helperForwardReverseExact": true,
+  "helperCurrent": {
+    "bytes": 2783,
+    "sha256": "155778197dd55c935464ca5e8c232af3fc4e36fc50380b1bab4e268052eb1d29"
+  },
+  "unchangedCompleteDefinitions": [
+    {
+      "name": "need",
+      "beforeBytes": 103,
+      "beforeSHA256": "68d28cb35f1092c1a44d0dc5cb89c4d245c8cfe5b40a5ba3e612ad3c8a4344a3",
+      "currentBytes": 103,
+      "currentSHA256": "68d28cb35f1092c1a44d0dc5cb89c4d245c8cfe5b40a5ba3e612ad3c8a4344a3"
+    },
+    {
+      "name": "now",
+      "beforeBytes": 72,
+      "beforeSHA256": "33c33b813820cc5f771c9f51bad84d6e3271d0a2ec55f34730a65e26f46bae05",
+      "currentBytes": 72,
+      "currentSHA256": "33c33b813820cc5f771c9f51bad84d6e3271d0a2ec55f34730a65e26f46bae05"
+    },
+    {
+      "name": "parse",
+      "beforeBytes": 371,
+      "beforeSHA256": "3292064aeaaca6ecb44a406bfdd34468e0b216ec36d3256f15428b7356ba7d82",
+      "currentBytes": 371,
+      "currentSHA256": "3292064aeaaca6ecb44a406bfdd34468e0b216ec36d3256f15428b7356ba7d82"
+    },
+    {
+      "name": "base_package",
+      "beforeBytes": 111,
+      "beforeSHA256": "767c5286ef4a3b02915538ee725dc59b252c182b2b16b9ffd38e383a12e124fb",
+      "currentBytes": 111,
+      "currentSHA256": "767c5286ef4a3b02915538ee725dc59b252c182b2b16b9ffd38e383a12e124fb"
+    },
+    {
+      "name": "generated_path",
+      "beforeBytes": 594,
+      "beforeSHA256": "4ef167a88283c35ea48825c5a13c3f14e3175b34da3e800d2cc8664abe6ed454",
+      "currentBytes": 594,
+      "currentSHA256": "4ef167a88283c35ea48825c5a13c3f14e3175b34da3e800d2cc8664abe6ed454"
+    },
+    {
+      "name": "artifact",
+      "beforeBytes": 474,
+      "beforeSHA256": "5179127e40225c0d882504838260d43aa1e59891ed0003c121c15c9b59f1b16b",
+      "currentBytes": 474,
+      "currentSHA256": "5179127e40225c0d882504838260d43aa1e59891ed0003c121c15c9b59f1b16b"
+    },
+    {
+      "name": "keep_generated",
+      "beforeBytes": 581,
+      "beforeSHA256": "67c9163109efb37c1132ff1bb3e435cd465f1da63a60524e9a27dfe1d2a2a59b",
+      "currentBytes": 581,
+      "currentSHA256": "67c9163109efb37c1132ff1bb3e435cd465f1da63a60524e9a27dfe1d2a2a59b"
+    },
+    {
+      "name": "admit_global_build_prelude",
+      "beforeBytes": 1772,
+      "beforeSHA256": "4d716df1cac3dff2c31a696c97731ce34a757d0e981bfc4cf56aad7de8593910",
+      "currentBytes": 1772,
+      "currentSHA256": "4d716df1cac3dff2c31a696c97731ce34a757d0e981bfc4cf56aad7de8593910"
+    },
+    {
+      "name": "displayed_source_path",
+      "beforeBytes": 576,
+      "beforeSHA256": "dcabd1fe097a6ede49e344fe2e9d4970ed5c39672d486a6b3f42fadd035e9169",
+      "currentBytes": 576,
+      "currentSHA256": "dcabd1fe097a6ede49e344fe2e9d4970ed5c39672d486a6b3f42fadd035e9169"
+    },
+    {
+      "name": "option",
+      "beforeBytes": 352,
+      "beforeSHA256": "b1c1aebf244fd8154ad1745cb36ee143dd503c2fcd3caeef224c5d51692ad22a",
+      "currentBytes": 352,
+      "currentSHA256": "b1c1aebf244fd8154ad1745cb36ee143dd503c2fcd3caeef224c5d51692ad22a"
+    },
+    {
+      "name": "parse_events_and_trace",
+      "beforeBytes": 3620,
+      "beforeSHA256": "07f17e24b7ddc38222467698e3d697aed1d4ec23fd1f6e5c08e5dd0cd4627b0d",
+      "currentBytes": 3620,
+      "currentSHA256": "07f17e24b7ddc38222467698e3d697aed1d4ec23fd1f6e5c08e5dd0cd4627b0d"
+    },
+    {
+      "name": "trace_commands",
+      "beforeBytes": 2683,
+      "beforeSHA256": "10a2ddc1c206ef9db9867d036033f033fa712e31aada5414a609a709017d9958",
+      "currentBytes": 2683,
+      "currentSHA256": "10a2ddc1c206ef9db9867d036033f033fa712e31aada5414a609a709017d9958"
+    },
+    {
+      "name": "source_variant",
+      "beforeBytes": 1143,
+      "beforeSHA256": "ef2bed06e5b4d554965e95c0dc6dc2e696635da6840b23e1a1cb95b763dbef91",
+      "currentBytes": 1143,
+      "currentSHA256": "ef2bed06e5b4d554965e95c0dc6dc2e696635da6840b23e1a1cb95b763dbef91"
+    },
+    {
+      "name": "embed_config",
+      "beforeBytes": 1609,
+      "beforeSHA256": "d8088dd8088aaecea2c381868de61b359a2de33c9f1ff5d4cd3e6c071736cdb4",
+      "currentBytes": 1609,
+      "currentSHA256": "d8088dd8088aaecea2c381868de61b359a2de33c9f1ff5d4cd3e6c071736cdb4"
+    },
+    {
+      "name": "testmain_proof",
+      "beforeBytes": 773,
+      "beforeSHA256": "3368824c8c677ceda870afa8f9377b8e101f26410e71d20ec4d4af882a6f4267",
+      "currentBytes": 773,
+      "currentSHA256": "3368824c8c677ceda870afa8f9377b8e101f26410e71d20ec4d4af882a6f4267"
+    },
+    {
+      "name": "vet_config",
+      "beforeBytes": 2814,
+      "beforeSHA256": "18cd8d5fffc912d5325519885e902cbd0d23f2d0be6fe68519ffb4a538527c0f",
+      "currentBytes": 2814,
+      "currentSHA256": "18cd8d5fffc912d5325519885e902cbd0d23f2d0be6fe68519ffb4a538527c0f"
+    }
+  ],
+  "changedCompleteDefinitions": [
+    {
+      "name": "import_config",
+      "beforeBytes": 2608,
+      "beforeSHA256": "70b02d835b2f619edafa18541b696e103dd465f1d8566512ce8101d61e07b5a6",
+      "currentBytes": 4950,
+      "currentSHA256": "c6bc9fac06f9aadd3d85ba6b0e104ee3bd645c62a973d42da0de0bfb2d1c33a4"
+    },
+    {
+      "name": "audit",
+      "beforeBytes": 8915,
+      "beforeSHA256": "2cf6721eee77f3ab978f1453e1b3f5934a012b625264ceafd9403abfbe40f66c",
+      "currentBytes": 10223,
+      "currentSHA256": "8cbc2bf6c483fb61be8c430639d237a4e95469e548def1f89849533b377e806e"
+    }
+  ],
+  "newDefinition": "original_importcfg_emissions",
+  "policy": {
+    "originalCompleteBodyMatch": "Each actually observed compiler/linker importcfg argument gets one exact original cat/echo body. The current complete generated body, bytes and SHA must match that original before acceptance. Emission variant equals the independently parsed command/source variant.",
+    "repeatedMappings": "Only the exact current migrationintent ForTest variant, metadata5e32, may contain the eight declared repeated keys, exactly twice each; both occurrences must use the same archive target. Every occurrence invokes the original owned/qualified-lower metadata callback.",
+    "exactMultiplicity": true,
+    "conflictingTargetRefused": true,
+    "linkedRepeatRefused": true,
+    "otherVariantRepeatRefused": true,
+    "undeclaredEmissionRefused": true,
+    "unobservedConfigurationRefused": true,
+    "normalCacheHits": "The exact observed compile/link configuration set may be empty. Bound is current363 model packages plus at most one linker config. No causal191, seven-repeat or fresh-cache coverage condition is imported.",
+    "emittedBodyBoundBytes": 2097152,
+    "individualJSONLineBoundBytes": 1048576,
+    "originalLogBoundBytes": 8388608,
+    "originalJSONRecordBound": 40000,
+    "remainingAssertions": "All68 selected events, default vet, CGO_ENABLED=1, original source/ELF/GNU/cache prerequisites, artifact owners, module versions/sums, embedcfg guard, limits and runtime lifecycle remain unchanged.",
+    "runtimeCredit": 0,
+    "parentAdoption": "Current parent2abf remains unchanged; only an explicit separately reviewed pin successor can adopt this source.",
+    "parseImportOrExecution": false
+  }
+}
