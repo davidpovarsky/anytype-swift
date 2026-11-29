@@ -1,0 +1,46 @@
+{
+  "basisCommit": "acfa136b0f681f91f0fdf59990b4f50599031e08",
+  "rows": [
+    {
+      "afterBytes": 4690,
+      "afterSHA256": "1fa96b621edc329d8659cb14100c78a54d3951ecd868ccc4fce105403fe262b0",
+      "beforeBytes": 4651,
+      "beforeSHA256": "300c42114db78b2166404f463a5de3223f42f7c2b014b73f087fddac05891129",
+      "job": "current-native",
+      "mode": "100644",
+      "operations": [
+        {
+          "after": "jobs:\n  current-native:\n    permissions:\n      contents: write\n    runs-on: xcode-27\n",
+          "before": "jobs:\n  current-native:\n    runs-on: xcode-27\n"
+        }
+      ],
+      "path": ".github/workflows/pinkha-current-heart-native.yml",
+      "wholeForwardReverse": true
+    },
+    {
+      "afterBytes": 6464,
+      "afterSHA256": "a455c995b7cf54d6af246f85b02fe5cffcbb7378959eb7ad6c9d14176bfbd40b",
+      "beforeBytes": 6425,
+      "beforeSHA256": "32e5696d375c5afd041f71a65f1bc9336621b24acd76c570a8b96d409fba572e",
+      "job": "current-swift",
+      "mode": "100644",
+      "operations": [
+        {
+          "after": "jobs:\n  current-swift:\n    permissions:\n      contents: write\n    runs-on: xcode-27\n",
+          "before": "jobs:\n  current-swift:\n    runs-on: xcode-27\n"
+        }
+      ],
+      "path": ".github/workflows/pinkha-current-original-swift.yml",
+      "wholeForwardReverse": true
+    }
+  ],
+  "schema": "pinkha-private-draft-input-job-permission-source-successor-v1",
+  "scope": "two job-level contents:write additions only; global read/trigger/steps/limits/concurrency/request bodies are unchanged",
+  "selectedBy": "Root exact job contents:write for existing private draft inputs; no release publication or credential change",
+  "wholeBeforeAfterFiles": [
+    "before/native.yml",
+    "after/native.yml",
+    "before/swift.yml",
+    "after/swift.yml"
+  ]
+}

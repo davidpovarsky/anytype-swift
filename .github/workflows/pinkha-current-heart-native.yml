@@ -14,6 +14,8 @@ concurrency:
 
 jobs:
   current-native:
+    permissions:
+      contents: write
     runs-on: xcode-27
     timeout-minutes: 360
     steps:

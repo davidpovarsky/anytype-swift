@@ -1,0 +1,75 @@
+{
+  "schema": "pinkha-root-draft-input-access-and-current-consumer-v1",
+  "parent": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+  "status": "SOURCE_REVIEW_COMPLETE_EXECUTION_PENDING",
+  "workflowSplices": [
+    {
+      "path": ".github/workflows/pinkha-current-heart-native.yml",
+      "beforeSHA256": "300c42114db78b2166404f463a5de3223f42f7c2b014b73f087fddac05891129",
+      "afterSHA256": "1fa96b621edc329d8659cb14100c78a54d3951ecd868ccc4fce105403fe262b0",
+      "wholeForwardInverse": true,
+      "operation": {
+        "after": "jobs:\n  current-native:\n    permissions:\n      contents: write\n    runs-on: xcode-27\n",
+        "before": "jobs:\n  current-native:\n    runs-on: xcode-27\n"
+      }
+    },
+    {
+      "path": ".github/workflows/pinkha-current-original-swift.yml",
+      "beforeSHA256": "32e5696d375c5afd041f71a65f1bc9336621b24acd76c570a8b96d409fba572e",
+      "afterSHA256": "a455c995b7cf54d6af246f85b02fe5cffcbb7378959eb7ad6c9d14176bfbd40b",
+      "wholeForwardInverse": true,
+      "operation": {
+        "after": "jobs:\n  current-swift:\n    permissions:\n      contents: write\n    runs-on: xcode-27\n",
+        "before": "jobs:\n  current-swift:\n    runs-on: xcode-27\n"
+      }
+    }
+  ],
+  "requestSplices": [
+    {
+      "role": "native",
+      "beforeBytes": 12570,
+      "beforeSHA256": "cef17fb23eede0c11558c77835bad3cc7325ee908c694cfc12c25ae1abfd2880",
+      "afterBytes": 12570,
+      "afterSHA256": "3676d03745f5883a69f39953eb0e51f147d895555831c9683e271f2d769299cc",
+      "wholeForwardInverse": true,
+      "topAndTemplateConsumer": {
+        "before": "a14d68bd47f504226e2406bc542304e40d3b4ea7",
+        "after": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51"
+      },
+      "rootWindow": {
+        "before": "root-current-native-cold-49d16088-20261129-1",
+        "after": "root-current-native-cold-49d16088-20261129-2"
+      },
+      "producerPublicationUnchanged": "fab2eb2f9561dda707dfc5c9ec0a273964aa8971",
+      "otherFieldsExact": true
+    },
+    {
+      "role": "swift",
+      "beforeBytes": 15495,
+      "beforeSHA256": "baf17a10874d8524dad00d9982de52bc76ab2f166e4f119638432372860a7c7a",
+      "afterBytes": 15495,
+      "afterSHA256": "4a79ebd21a764904adb3eab9116d89d8ba23eaa5aa8f757f0f6b5a619354e1cd",
+      "wholeForwardInverse": true,
+      "topAndTemplateConsumer": {
+        "before": "a14d68bd47f504226e2406bc542304e40d3b4ea7",
+        "after": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51"
+      },
+      "rootWindow": {
+        "before": "root-current-original-swift-49d16088-20261129-1",
+        "after": "root-current-original-swift-49d16088-20261129-2"
+      },
+      "producerPublicationUnchanged": "89056ac43c3c92055a2682373ccffe9a5b8a9f9f",
+      "otherFieldsExact": true
+    }
+  ],
+  "evidence": {
+    "nativeRun": 46310358631,
+    "swiftRun": 46313958656,
+    "bothOriginalHTTP403BeforeMaterialization": true,
+    "contentReadObserved": true,
+    "bothInputReleasesDraft": true,
+    "docs": "https://docs.github.com/en/rest/releases/releases#list-releases",
+    "cause": "Draft push-access mismatch is supported inference; original HTTP response body was not retained."
+  },
+  "limits": "Only job contents:write, two current-consumer bindings and one fresh root window per request. Existing assets, source maps, controls, all invocation/deadline/resource/closure bounds retained; no release publication, credential source change, compiler acceptance or public AppStore action."
+}
