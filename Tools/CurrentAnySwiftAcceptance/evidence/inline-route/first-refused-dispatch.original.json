@@ -1,0 +1,41 @@
+{
+  "schema": "pinkha-current22-first-dispatch-original-provider-v1",
+  "controlGit": "a81e3c9621362bd239970e06e32b33d45daa1e3b",
+  "providerResult": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"job\":{\"id\":\"job_f05ee3138f39\",\"type\":\"job_result\",\"source\":\"exec@host_299cf75f6b338ecd\",\"severity\":\"warning\",\"tool\":\"exec\",\"host\":\"host_299cf75f6b338ecd\",\"status\":\"failed\",\"exit_code\":1,\"created_at\":1795980974.0229063,\"started_at\":\"2026-11-29T19:36:14.106372+00:00\",\"finished_at\":\"2026-11-29T19:36:15.751485+00:00\",\"duration_s\":1.65,\"error\":null,\"output_truncated\":false,\"timeout_s\":155,\"read\":false,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"{\\\"allKnownGroupsClosed\\\":true,\\\"artifactFilesWritten\\\":0,\\\"dispatchAccepted\\\":false,\\\"dispatchPostAttempted\\\":true,\\\"elapsedSeconds\\\":1.5559998154640198,\\\"exactRequest\\\":{\\\"body\\\":{\\\"inputs\\\":{\\\"route\\\":\\\"current-any-swift22\\\"},\\\"ref\\\":\\\"codex/chatgpt-wave15-final-20261125\\\"},\\\"sourceSHA\\\":\\\"3d792da93597b57a2e163f51d7a07cdf02773036\\\",\\\"workflowID\\\":389936648},\\\"failure\\\":{\\\"message\\\":\\\"original_gh_command_nonzero\\\",\\\"type\\\":\\\"ValueError\\\"},\\\"finishedUnix\\\":1795980975.7396016,\\\"memoryAdmission\\\":{\\\"MemAvailable\\\":3772264448,\\\"liveFloor\\\":268435456,\\\"required\\\":536870912},\\\"minimumMemAvailable\\\":3752816640,\\\"primaryRef\\\":{\\\"node_id\\\":\\\"REF_kwDOTOG_cdoALnJlZnMvaGVhZHMvY29kZXgvY2hhdGdwdC13YXZlMTUtZmluYWwtMjAyNjExMjU\\\",\\\"object\\\":{\\\"sha\\\":\\\"3d792da93597b57a2e163f51d7a07cdf02773036\\\",\\\"type\\\":\\\"commit\\\",\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/anytype-swift/git/commits/3d792da93597b57a2e163f51d7a07cdf02773036\\\"},\\\"ref\\\":\\\"refs/heads/codex/chatgpt-wave15-final-20261125\\\",\\\"url\\\":\\\"https://api.github.com/repos/davidpovarsky/anytype-swift/git/refs/heads/codex/chatgpt-wave15-final-20261125\\\"},\\\"requests\\\":[{\\\"allKnownGroupsClosed\\\":true,\\\"argv\\\":[\\\"/usr/sbin/runuser\\\",\\\"-u\\\",\\\"ubuntu\\\",\\\"--\\\",\\\"/usr/local/bin/gh\\\",\\\"api\\\",\\\"repos/davidpovarsky/anytype-swift/git/ref/heads/codex/chatgpt-wave15-final-20261125\\\"],\\\"closureObserved\\\":true,\\\"directChildReturnCode\\\":0,\\\"elapsedSeconds\\\":0.4551007989794016,\\\"process\\\":{\\\"pgid\\\":1372857,\\\"pid\\\":1372857},\\\"returncode\\\":0,\\\"role\\\":\\\"primary_final_ref\\\",\\\"signals\\\":[],\\\"startedUnix\\\":1795980974.1837761,\\\"stderrBytes\\\":0,\\\"stderrSHA256\\\":\\\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\\\",\\\"stdoutBytes\\\":458,\\\"stdoutSHA256\\\":\\\"6ecaabedb93b3f1f2de088b74c8d5741db1bb2c80178ff11f19017331b1c8b5a\\\"},{\\\"allKnownGroupsClosed\\\":true,\\\"argv\\\":[\\\"/usr/sbin/runuser\\\",\\\"-u\\\",\\\"ubuntu\\\",\\\"--\\\",\\\"/usr/local/bin/gh\\\",\\\"api\\\",\\\"--method\\\",\\\"POST\\\",\\\"repos/davidpovarsky/anytype-swift/actions/workflows/389936648/dispatches\\\",\\\"--input\\\",\\\"-\\\"],\\\"closureObserved\\\":true,\\\"directChildReturnCode\\\":1,\\\"elapsedSeconds\\\":1.1005344148725271,\\\"failure\\\":{\\\"message\\\":\\\"original_gh_command_nonzero\\\",\\\"type\\\":\\\"ValueError\\\"},\\\"process\\\":{\\\"pgid\\\":1372902,\\\"pid\\\":1372902},\\\"returncode\\\":1,\\\"role\\\":\\\"single_authorized_workflow_dispatch\\\",\\\"signals\\\":[],\\\"startedUnix\\\":1795980974.639052,\\\"stderrBytes\\\":116,\\\"stderrSHA256\\\":\\\"6f4edbd5ab91497bd8dac70316b1b0c2a3dfea8771c18e6792801954a7709170\\\",\\\"stdoutBytes\\\":231,\\\"stdoutSHA256\\\":\\\"e1e55f79ffb965be7f71b0e0a3ea48151854a32f81ff6bda54d57b5b6d2d4888\\\"}],\\\"schema\\\":\\\"pinkha-current-swift22-single-dispatch-v1\\\",\\\"sourceMutation\\\":false,\\\"status\\\":\\\"FAIL_NO_AUTOMATIC_RETRY\\\"}\"}}"
+      }
+    ],
+    "structuredContent": {
+      "ok": true,
+      "job": {
+        "id": "job_f05ee3138f39",
+        "type": "job_result",
+        "source": "exec@host_299cf75f6b338ecd",
+        "severity": "warning",
+        "tool": "exec",
+        "host": "host_299cf75f6b338ecd",
+        "status": "failed",
+        "exit_code": 1,
+        "created_at": 1795980974.0229063,
+        "started_at": "2026-11-29T19:36:14.106372+00:00",
+        "finished_at": "2026-11-29T19:36:15.751485+00:00",
+        "duration_s": 1.65,
+        "error": null,
+        "output_truncated": false,
+        "timeout_s": 155,
+        "read": false,
+        "notified": {
+          "telegram": null,
+          "resend": null
+        },
+        "notify_spec": {},
+        "output": "{\"allKnownGroupsClosed\":true,\"artifactFilesWritten\":0,\"dispatchAccepted\":false,\"dispatchPostAttempted\":true,\"elapsedSeconds\":1.5559998154640198,\"exactRequest\":{\"body\":{\"inputs\":{\"route\":\"current-any-swift22\"},\"ref\":\"codex/chatgpt-wave15-final-20261125\"},\"sourceSHA\":\"3d792da93597b57a2e163f51d7a07cdf02773036\",\"workflowID\":389936648},\"failure\":{\"message\":\"original_gh_command_nonzero\",\"type\":\"ValueError\"},\"finishedUnix\":1795980975.7396016,\"memoryAdmission\":{\"MemAvailable\":3772264448,\"liveFloor\":268435456,\"required\":536870912},\"minimumMemAvailable\":3752816640,\"primaryRef\":{\"node_id\":\"REF_kwDOTOG_cdoALnJlZnMvaGVhZHMvY29kZXgvY2hhdGdwdC13YXZlMTUtZmluYWwtMjAyNjExMjU\",\"object\":{\"sha\":\"3d792da93597b57a2e163f51d7a07cdf02773036\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/davidpovarsky/anytype-swift/git/commits/3d792da93597b57a2e163f51d7a07cdf02773036\"},\"ref\":\"refs/heads/codex/chatgpt-wave15-final-20261125\",\"url\":\"https://api.github.com/repos/davidpovarsky/anytype-swift/git/refs/heads/codex/chatgpt-wave15-final-20261125\"},\"requests\":[{\"allKnownGroupsClosed\":true,\"argv\":[\"/usr/sbin/runuser\",\"-u\",\"ubuntu\",\"--\",\"/usr/local/bin/gh\",\"api\",\"repos/davidpovarsky/anytype-swift/git/ref/heads/codex/chatgpt-wave15-final-20261125\"],\"closureObserved\":true,\"directChildReturnCode\":0,\"elapsedSeconds\":0.4551007989794016,\"process\":{\"pgid\":1372857,\"pid\":1372857},\"returncode\":0,\"role\":\"primary_final_ref\",\"signals\":[],\"startedUnix\":1795980974.1837761,\"stderrBytes\":0,\"stderrSHA256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"stdoutBytes\":458,\"stdoutSHA256\":\"6ecaabedb93b3f1f2de088b74c8d5741db1bb2c80178ff11f19017331b1c8b5a\"},{\"allKnownGroupsClosed\":true,\"argv\":[\"/usr/sbin/runuser\",\"-u\",\"ubuntu\",\"--\",\"/usr/local/bin/gh\",\"api\",\"--method\",\"POST\",\"repos/davidpovarsky/anytype-swift/actions/workflows/389936648/dispatches\",\"--input\",\"-\"],\"closureObserved\":true,\"directChildReturnCode\":1,\"elapsedSeconds\":1.1005344148725271,\"failure\":{\"message\":\"original_gh_command_nonzero\",\"type\":\"ValueError\"},\"process\":{\"pgid\":1372902,\"pid\":1372902},\"returncode\":1,\"role\":\"single_authorized_workflow_dispatch\",\"signals\":[],\"startedUnix\":1795980974.639052,\"stderrBytes\":116,\"stderrSHA256\":\"6f4edbd5ab91497bd8dac70316b1b0c2a3dfea8771c18e6792801954a7709170\",\"stdoutBytes\":231,\"stdoutSHA256\":\"e1e55f79ffb965be7f71b0e0a3ea48151854a32f81ff6bda54d57b5b6d2d4888\"}],\"schema\":\"pinkha-current-swift22-single-dispatch-v1\",\"sourceMutation\":false,\"status\":\"FAIL_NO_AUTOMATIC_RETRY\"}"
+      }
+    },
+    "isError": false
+  },
+  "qualification": "Original dispatch POST returned exit1; no retry is authorized without inspecting whether a run exists and the refusal cause. Controller retained body hashes, not the error body, so it is not a complete API-error-content receipt."
+}

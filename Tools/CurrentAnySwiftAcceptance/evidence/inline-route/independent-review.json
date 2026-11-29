@@ -1,0 +1,152 @@
+{
+  "schema": "pinkha-current22-inline-independent-source-review-v1",
+  "reviewer": "/root/sdk_hanlin",
+  "author": "/root/miniapps_otzaria",
+  "status": "PASS_SOURCE_ONLY_NO_SCOPED_BLOCKER",
+  "repository": "davidpovarsky/anytype-swift",
+  "baseline": {
+    "commit": "3d792da93597b57a2e163f51d7a07cdf02773036",
+    "tree": "d1631e8ca3922745acf643a9e55a2204c0543a97",
+    "primaryCommitTreeJoined": true
+  },
+  "selected": {
+    "path": ".github/workflows/torah-inspector-ipados27.yml",
+    "mode": "100644",
+    "bytes": 51563,
+    "sha256": "0b9af73a1ed3ddc7c965b67f569e5510562fc801ffe6b7604ac601d2d8f53220",
+    "gitBlob": "eb4ae7816ecae28df28ac7940a8b4696f528bd69"
+  },
+  "wholeInverse": {
+    "oneSplice": true,
+    "offsetUnit": "UTF8 bytes",
+    "offset": 49440,
+    "wholeForward": true,
+    "wholeReverse": true,
+    "before": {
+      "bytes": 49633,
+      "sha256": "4b1689675f9a50c7938ac4708ca5f0675d31dc322777017016a6a920632b5635",
+      "gitBlob": "8047f66940a1227f23798707c8432798be90eda5"
+    },
+    "authorInverse": {
+      "bytes": 3094,
+      "sha256": "940742d157ffcd51d3041797bb7bed88bcbebd334829d6a1fa50c32aac5dd0c2",
+      "gitBlob": "f6ae21c36c51dcdbbf9b8c832164b4f9093cd8e2"
+    }
+  },
+  "sourcePreservation": {
+    "allJobs": 70,
+    "otherJobsWholeUnchanged": 69,
+    "onlyChangedJob": "current-any-swift22",
+    "allDispatchInputsAndPriorConditionsExact": true,
+    "reusableOriginalFileUnchanged": {
+      "bytes": 2215,
+      "sha256": "80162807deac10f7b77870056fce99c6e70ae572e75d9c6904c20d998dbab0fc",
+      "gitBlob": "bc70d5f1164ed371be97bb3db2ad153229017d03"
+    },
+    "callerUnchanged": {
+      "bytes": 33445,
+      "sha256": "fade06a7daf9e64c9175f7c4f3484ba85f27907c5fbd7f22ae2fa7c167c20f54",
+      "gitBlob": "57954945035bc710ee3470de05a754116a70b5c2"
+    },
+    "inputSpecUnchanged": {
+      "bytes": 289922,
+      "sha256": "2885f69452e0d36d861195ae21f5551f5b866e28e0252970d50c3bf98a61bbb0",
+      "gitBlob": "13de2dfd111eaf875e2811ab65de07cecb780c56"
+    },
+    "productionChanges": 0
+  },
+  "transplant": {
+    "jobBodyExactlyOriginalCallee": true,
+    "onlyTwoBodySubstitutions": {
+      "before": "${{ inputs.source_sha }}",
+      "after": "${{ github.sha }}",
+      "count": 2,
+      "reason": "Original caller already passed source_sha:github.sha; no user-supplied revision is widened."
+    },
+    "manualGuard": "${{ inputs.route == 'current-any-swift22' }}",
+    "permissions": {
+      "contents": "read",
+      "otherScopes": "none at this job"
+    },
+    "noNewSecrets": true,
+    "concurrency": {
+      "group": "current-any-swift-packages-${{ github.repository }}",
+      "cancelInProgress": false
+    },
+    "unchangedCheckout": {
+      "currentRef": "github.sha",
+      "fetchDepth": 16,
+      "persistCredentials": false,
+      "hanlinRef": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+      "hanlinFetchDepth": 1,
+      "hanlinFourPackageSparseSetUnchanged": true
+    },
+    "sourceBinding": "The unchanged caller verifies exact GITHUB_SHA==argument==actual HEAD, repository, final branch, workflow_dispatch, run/attempt, original ancestry, full module tree IDs and exact control/test inputs. The dispatcher is not one of the pinned module/control inputs."
+  },
+  "resources": {
+    "runner": "xcode-27",
+    "developerDir": "/Applications/Xcode_27.app/Contents/Developer",
+    "python": "3.12 native arm64",
+    "jobMinutes": 120,
+    "stepMinutes": 112,
+    "callerPhaseSeconds": 6600,
+    "minimumFreeBytes": 2147483648,
+    "concurrentReserveBytes": 536870912,
+    "ownedGrowthBytes": 25769803776,
+    "maximumCommands": 48,
+    "original73bbOwnerUnchanged": true,
+    "evidenceUploadAlways": true,
+    "retentionDays": 14,
+    "noTestMethodOrFilterChange": true
+  },
+  "workflowClosure": {
+    "directUniqueBefore": 51,
+    "directUniqueAfter": 50,
+    "completeImmutableCalleeBodies": 50,
+    "completeCalleeBytes": 264809,
+    "nestedCalls": 0,
+    "transitiveAfter": 50,
+    "allPrimaryPathGETsAtBaseline": true,
+    "allWholeGitSHA256AndSizeJoined": true,
+    "broadUsesWorkflowScanAlsoEmpty": true,
+    "officialSource": {
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations",
+      "webRef": "turn457684051view0",
+      "ruleParaphrase": "The maximum is50 distinct reusable workflow files including nested calls.",
+      "observed": true
+    }
+  },
+  "originalRefusal": {
+    "provider": {
+      "bytes": 7629,
+      "sha256": "ebec447add835eac537b83231fc2a514a63359559d4288db954a1b1f106c0836",
+      "gitBlob": "48115ee89252445c14857ac457994db5ad105962"
+    },
+    "rootJob": "job_f05ee3138f39",
+    "originalStatus": "FAIL_NO_AUTOMATIC_RETRY",
+    "postAccepted": false,
+    "errorMessageBodyRetained": false,
+    "limitation": "The original retained POST receipt has response byte counts and digests but no literal server error. This review establishes the static51-workflow violation and its correction; it does not reconstruct or prove the absent server error text."
+  },
+  "reviewerDiagnostic": {
+    "type": "REVIEWER_OFFSET_REPRESENTATION",
+    "declaredOffset": 49440,
+    "observedCharacterOffset": 49439,
+    "observedUTF8Offset": 49440,
+    "wholeBytes": 49633,
+    "wholeJSCharacters": 49632,
+    "sourceChanged": false,
+    "resolution": "Applied the supplied offset as UTF8 bytes. Both whole inverses then matched. Candidate source unchanged."
+  },
+  "runtime": {
+    "candidateInvocations": 0,
+    "tests": 0,
+    "newRuns": 0,
+    "refWrites": 0,
+    "hostActions": 0,
+    "pythonOrYAMLExecution": 0,
+    "claimedRuntimeAcceptance": false
+  },
+  "findings": [],
+  "conclusion": "The one-job inline substitution preserves the selected current22 execution contract and all prior jobs, while reducing the proven complete reusable-workflow closure from51 to50. No independent source blocker remains; Root owns publication, exact future source admission and dispatch."
+}

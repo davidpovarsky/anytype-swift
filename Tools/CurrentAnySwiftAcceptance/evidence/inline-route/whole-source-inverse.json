@@ -1,0 +1,24 @@
+{
+  "schema": "pinkha-one-whole-source-splice-v1",
+  "repository": "davidpovarsky/anytype-swift",
+  "baseCommit": "3d792da93597b57a2e163f51d7a07cdf02773036",
+  "path": ".github/workflows/torah-inspector-ipados27.yml",
+  "before": {
+    "bytes": 49633,
+    "sha256": "4b1689675f9a50c7938ac4708ca5f0675d31dc322777017016a6a920632b5635",
+    "gitBlob": "8047f66940a1227f23798707c8432798be90eda5"
+  },
+  "after": {
+    "bytes": 51563,
+    "sha256": "0b9af73a1ed3ddc7c965b67f569e5510562fc801ffe6b7604ac601d2d8f53220",
+    "gitBlob": "eb4ae7816ecae28df28ac7940a8b4696f528bd69"
+  },
+  "operations": [
+    {
+      "offset": 49440,
+      "before": "\n  current-any-swift22:\n    if: ${{ inputs.route == 'current-any-swift22' }}\n    uses: ./.github/workflows/pinkha-current-any-swift-acceptance.yml\n    with:\n      source_sha: ${{ github.sha }}\n",
+      "after": "\n  current-any-swift22:\n    if: ${{ inputs.route == 'current-any-swift22' }}\n    permissions:\n      contents: read\n    concurrency:\n      group: current-any-swift-packages-${{ github.repository }}\n      cancel-in-progress: false\n    runs-on: xcode-27\n    timeout-minutes: 120\n    env:\n      DEVELOPER_DIR: /Applications/Xcode_27.app/Contents/Developer\n      PYTHONDONTWRITEBYTECODE: '1'\n      EXPECTED_SOURCE_SHA: ${{ github.sha }}\n    steps:\n      - name: Checkout the exact reviewed Anytype source\n        uses: actions/checkout@v4\n        with:\n          ref: ${{ github.sha }}\n          fetch-depth: 16\n          persist-credentials: false\n      - name: Checkout the exact current original Hanlin inputs\n        uses: actions/checkout@v4\n        with:\n          repository: davidpovarsky/hanlin-ai\n          ref: 2aeabcff4035ae1c2b2171a884e977faea7005c5\n          path: build/any-current-hanlin-source\n          fetch-depth: 1\n          persist-credentials: false\n          sparse-checkout: |\n            Packages/HanlinAgentSDK\n            Packages/HanlinPlatform\n            Packages/HanlinPresentationSDK\n            Packages/HanlinMiniAppsBridge\n      - name: Select the original native ARM64 Python contract\n        uses: actions/setup-python@v5\n        with:\n          python-version: '3.12'\n          architecture: arm64\n      - name: Resolve exact inputs and run only the current 22 package methods\n        timeout-minutes: 112\n        run: |\n          python3 -B Tools/CurrentAnySwiftAcceptance/run_current_swift.py \\\n            --root \"$GITHUB_WORKSPACE\" \\\n            --hanlin-source \"$GITHUB_WORKSPACE/build/any-current-hanlin-source\" \\\n            --source-sha \"$EXPECTED_SOURCE_SHA\"\n      - name: Preserve complete original source, resolve, test and closure evidence\n        if: always()\n        uses: actions/upload-artifact@v4\n        with:\n          name: Pinkha-Current-Any-Swift-22-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}\n          path: build/current-any-swift-${{ github.run_id }}-${{ github.run_attempt }}/\n          retention-days: 14\n          if-no-files-found: error\n"
+    }
+  ],
+  "forwardAndReverseVerified": true
+}
