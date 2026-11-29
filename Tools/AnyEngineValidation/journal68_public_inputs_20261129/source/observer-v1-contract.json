@@ -1,0 +1,194 @@
+{
+  "schema": "pinkha-c-journal68-readonly-delta-observer-contract-v1",
+  "status": "SOURCE_FROZEN_NOT_PARSED_OR_EXECUTED",
+  "source": {
+    "gitBlob": "881bf833544b21791ca53531e720e8f1e5545aea",
+    "bytes": 468975,
+    "sha256": "702cf2c562daaacf4e13f380791d24ff9e863fe1b3050ce42433305404390ef5"
+  },
+  "packet": {
+    "gitBlob": "740c608a7cf91b8ace292819ba32af85424743a7",
+    "bytes": 451904,
+    "sha256": "8e477668b17dd3f2e517265893956966d43bf24b2cf7d794b7902403e3a4796c"
+  },
+  "proposal": {
+    "gitBlob": "bdf7d2a51f3f50390c2166274fc777cde95b227f",
+    "bytes": 25909,
+    "sha256": "d126eeac740f0b2bc8a784bac721e3a02262067d0dd6f95535e2c3be2fdc809a"
+  },
+  "sourceOnlyReuseReport": {
+    "gitBlob": "014bd2fc5241bf5d71516ec37136b76314b33da4",
+    "bytes": 1649937,
+    "sha256": "b930d39d2c39975a9736e9fa9f05d0d2953a25941a5a3c2b2469d75367971080"
+  },
+  "inheritedTestsAndPlainOrigin": {
+    "gitBlob": "580b115ec456ecf15537e8dfe020d7a365b32b93",
+    "bytes": 9160,
+    "sha256": "d2676d6ce95688bd9e5abee0dca4f5d8febf9fb6791997b3c351fd4faf9c44e4"
+  },
+  "purpose": "Close only the newly needed public Go/module source and control byte observations; use the old accepted whole-byte witness only through exact retained metadata equality. This is a read-only preparation step, not a compiler admission or a new runtime policy.",
+  "fixedScope": {
+    "paths": 2087,
+    "directNew": 719,
+    "directReuse": 1287,
+    "moduleNew": 57,
+    "moduleReuse": 12,
+    "toolReuse": 10,
+    "headerNew": 2,
+    "reuse": 1309,
+    "new": 778
+  },
+  "sourceRoots": [
+    [
+      "/mnt/development/toolchains/go1.27.4/go",
+      [
+        "2064",
+        "4718596",
+        "17917",
+        "1001",
+        "1002"
+      ]
+    ],
+    [
+      "/root/go/pkg/mod",
+      [
+        "2049",
+        "529231",
+        "16877",
+        "0",
+        "0"
+      ]
+    ]
+  ],
+  "headerCopies": [
+    {
+      "path": "/mnt/development/toolchains/go1.27.4/go/pkg/include/funcdata.h",
+      "expectedBytes": 2616,
+      "expectedSHA256": "bd73b7c27a4d3f8560a5a9dd1a5da54e0e48572311a744cf7843e709b7f2a015",
+      "definingSource": "The exact same-name src/runtime header is already whole-hashed in prior404af. The pkg/include copy must match those bytes; absence/difference refuses. No directory discovery."
+    },
+    {
+      "path": "/mnt/development/toolchains/go1.27.4/go/pkg/include/textflag.h",
+      "expectedBytes": 1501,
+      "expectedSHA256": "a9d761d03aecdcc117691b6a55eacd43eb7d47d9ad9ca7510b8669ac403b380e",
+      "definingSource": "The exact same-name src/runtime header is already whole-hashed in prior404af. The pkg/include copy must match those bytes; absence/difference refuses. No directory discovery."
+    }
+  ],
+  "preservedWitnesses": {
+    "priorByteWitness": {
+      "gitBlob": "404af6ecc6860ac42d6f0cf20e70ad4f6fff3640",
+      "bytes": 1404041,
+      "sha256": "875c8a05f3b887d9e2f3fa5aa41e7a98196e637838862cb680bfa8ee9f5adfdb"
+    },
+    "eightTools": {
+      "gitBlob": "c3f1292a81c5691d77c8055ed4a342e297b99b0a",
+      "bytes": 3116,
+      "sha256": "3a33a69f4110e9d32fb7c1a88219756b0751eb97127adff5b6a15d76791de233"
+    },
+    "currentMetadata": {
+      "gitBlob": "7c4adc3d54a88066f8d8c33f1e87e7ab68d95f3b",
+      "bytes": 178382,
+      "sha256": "eb96928fd2d5f41a1e6123c0410bc521bdc997131eda85c8bb9e31c83ce49ea9"
+    },
+    "graph": {
+      "gitBlob": "be82401f4699ef7afdff59661027bce762b4a58a",
+      "bytes": 1200562,
+      "sha256": "3bab37cecbd14979c10ca33498273605b0f1524d9a93df97b8228375826829d5"
+    },
+    "selection": {
+      "gitBlob": "438b623ce14caf4f5803a4fd0dc92903fbe70c75",
+      "bytes": 9788,
+      "sha256": "dea71d0a02419c607ea6af32885d5bdf079d6c2625f2bc16b5283a3b17388fa1"
+    },
+    "SDKExcluded": "The current787 SDK context and two source additions are not physically reread by this delta observer."
+  },
+  "limits": {
+    "workSeconds": 45,
+    "outerAlarmSeconds": 50,
+    "proposedOuterJobTimeoutSeconds": 60,
+    "addressSpaceBytes": 268435456,
+    "parentMaxRSSObservedBytes": 134217728,
+    "cpuSoftSeconds": 43,
+    "cpuHardSeconds": 45,
+    "fileDescriptorRLimit": 32,
+    "ownedDescriptorsMax": 24,
+    "namespaceIdentitiesMax": 8000,
+    "newPayloadBytesMax": 134217728,
+    "oneFileBytesMax": 67108864,
+    "rawResultBytesMax": 4194304,
+    "completeWireBytesMax": 102400,
+    "targetFileSizeRLimit": 0,
+    "childCount": 0
+  },
+  "entry": "Standalone fixed Python source, no CLI inputs. sys.dont_write_bytecode is set before the remaining stdlib imports. All effective observer limits are set before the packet is decoded or a target input is opened. The sole source effect is bounded stdout; no mkdir, file creation, target mutation, archive, compiler, project import or process creation.",
+  "admission": [
+    "Fixed Linux torah-social and effective uid0 for genuine O_NOATIME.",
+    "Embedded packet's whole451904 bytes and SHA256 must match before target input access.",
+    "Every input path is fixed in the ordered packet under one of the two pinned roots; duplicates and noncanonical paths refuse.",
+    "All ancestor components are opened with O_DIRECTORY|O_NOFOLLOW|O_NOATIME, checked before/open, and their first5 identity retained through final closure. Both fixed root owner5 values must match and their full11 metadata remains unchanged.",
+    "Each input is a regular nlink1 file on the exact2064 or2049 device. Full11 before/open/after and final equality is required; no symlink or atime fallback.",
+    "Retained1309 bodies are not reread. All10 prior metadata fields must match exactly. Blocks are newly observed and carried separately so the complete current11 can be reconstructed without duplicating old tuples.",
+    "New778 bodies are each hashed once; expected copy-header byte/SHA checks remain exact. New .mod controls also reproduce retained GoModSum; the12 retained .mod values pass the same check.",
+    "All2087 files and recorded ancestor owners are rechecked after the pass. Every opened owned descriptor must be positively closed before a PASS frame is produced."
+  ],
+  "wire": {
+    "schema": "pinkha-c-journal68-delta-input-frame-v1",
+    "codec": "gzip+base64",
+    "fields": [
+      "schema",
+      "codec",
+      "rawBytes",
+      "rawSHA256",
+      "gzipBytes",
+      "body"
+    ],
+    "rawSchema": "pinkha-c-journal68-public-input-delta-observation-v1",
+    "passLiteral": "PASS_PUBLIC_INPUT_DELTA_NOT_RUNTIME_ACCEPTANCE",
+    "failLiteral": "FAIL_NO_INPUT_ADMISSION",
+    "newRowFields": [
+      "inputIndex",
+      "bytes",
+      "sha256",
+      "fullMetadata11"
+    ],
+    "reusedRowFields": [
+      "inputIndex",
+      "observedBlocks"
+    ],
+    "metadataFields": [
+      "dev",
+      "ino",
+      "mode",
+      "uid",
+      "gid",
+      "nlink",
+      "size",
+      "blocks",
+      "atime_ns",
+      "mtime_ns",
+      "ctime_ns"
+    ],
+    "exactIntegers": "All metadata scalars are decimal strings. The compressed raw result is canonical compact ASCII JSON. Never regular-JSON-round old NS numbers or rewrite the original raw frame.",
+    "reconstruction": "For a reused input, insert its returned observedBlocks at index7 in the packet retainedMetadata10; bytes/SHA remain the independently pinned old values. Combine those reconstructed [index,bytes,SHA,metadata11] rows with newRows, sort by index, and require exact complete2087 partition and the whole allInputPinsSHA256. Reused subset independently joins reusedInputPinsSHA256; path vector independently joins fixedPathVectorSHA256.",
+    "originalEnvelopeRequired": "The actual original Sentinel job must succeed with exit0, no error and untruncated complete stdout. The exact sole frame must decode at the declared rawBytes/rawSHA256 and gzipBytes, with all count/identity/equality flags and full index partition. A PASS-shaped frame alone is insufficient, especially if final flush/deadline checks later fail.",
+    "overflow": "If the complete frame exceeds102400 bytes or raw result4MiB, the observer emits only an explicit compact failure envelope, marks completeRowsRetained=false and exits1. There is no partial PASS or automatic repeated read.",
+    "terminal": "The outer alarm stays armed through the actual stdout flush. A successful path checks the45-second deadline and RSS again after flushing, then the50-second outer deadline, and exits0 only afterward."
+  },
+  "gates": {
+    "runtimeApproved": false,
+    "compilerExecuted": false,
+    "testsRun": 0,
+    "oldNative11AndC16Unchanged": true,
+    "oldCache347MBReplay": false,
+    "newRootAllocation": false,
+    "existingJournal68ProposalBudgetsUnchanged": true,
+    "resourceObservation": "The observer records current ROOT/DEV free bytes only. This does not lower, replace or satisfy a runtime floor; source observation is independent of the blocked proposed component."
+  },
+  "unresolved": [
+    "GNU CC/as/ld/helper binaries, headers and ELF loader/link inputs remain outside this finite observer.",
+    "The two exact pkg/include copies do not prove all assembly/include closure.",
+    "No test package typecheck, default-vet run, source staging, new readonly cache mount or component owner/controller is admitted.",
+    "The original successful plain-cache byte receipt is reused separately with its strict full metadata pair; this observer never reads cache payloads."
+  ],
+  "noHostCallsByC": true
+}

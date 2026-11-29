@@ -1,0 +1,60 @@
+{
+  "admission": "No compiler/test controller or active source map is provided by this selection.",
+  "allSelectedMandatory": true,
+  "cohorts": [
+    {
+      "childCount": 5,
+      "children": {
+        "TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects": [
+          "missing-receipt",
+          "epoch-is-not-group",
+          "wrong-kind",
+          "redo-of-structural",
+          "cancelled"
+        ]
+      },
+      "events": 7,
+      "package": "github.com/anyproto/any-sync-sdk/internal/object",
+      "parentCount": 2,
+      "parents": [
+        "TestStructuralEditorInverseSourceOwnsExactReceiptWithoutLocalWriter",
+        "TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects"
+      ],
+      "runRegex": "^(TestStructuralEditorInverseSourceOwnsExactReceiptWithoutLocalWriter|TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects)$",
+      "source": {
+        "bytes": 6939,
+        "gitBlob": "b32ab188b5e9a3056a77a01cd567bef747d60e90",
+        "path": "internal/object/structural_editor_inverse_test.go",
+        "sha256": "334d5ca1c9f971034904b83c80d27355ba0850d7be1300bfdafbf61cdfc23260"
+      }
+    },
+    {
+      "childCount": 0,
+      "children": {},
+      "events": 3,
+      "package": "github.com/anyproto/any/internal/pinkha/migrationnative",
+      "parentCount": 3,
+      "parents": [
+        "TestStructuralEditorInverseServiceBuildsDurableUndoRedoAcrossColdStore",
+        "TestStructuralEditorInverseServiceKeepsReceiptGuardsAndPreservesNewerField",
+        "TestStructuralEditorInverseServiceCannotRestorePermanentNativeTarget"
+      ],
+      "runRegex": "^(TestStructuralEditorInverseServiceBuildsDurableUndoRedoAcrossColdStore|TestStructuralEditorInverseServiceKeepsReceiptGuardsAndPreservesNewerField|TestStructuralEditorInverseServiceCannotRestorePermanentNativeTarget)$",
+      "source": {
+        "bytes": 15976,
+        "gitBlob": "fd89339a59b57aa62979fa624b5b732f2bd0f653",
+        "path": "internal/pinkha/migrationnative/structural_editor_inverse_test.go",
+        "sha256": "6b2f5642698d9e2dc8308a0a77f1c7bcd3863ece3def9eccae38530ff029ba34"
+      }
+    }
+  ],
+  "exclusions": "All source9/45 behavior methods, earlier native46, reducer15, journal68, component22, original SDK/ANY methods and all helper-file test methods remain excluded. This inverse10 is distinct from the prior ANY Store4+6=10.",
+  "schema": "pinkha-structural-editor-inverse-new-selection-v1",
+  "skipsAllowed": false,
+  "status": "SOURCE_ONLY_ALL_10_EVENTS_NOT_RUN",
+  "totals": {
+    "children": 5,
+    "events": 10,
+    "parents": 5
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "schema": "pinkha-c-journal68-fixed-two-range-retrieval-source-contract-v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED_BY_C",
+  "source0": {
+    "gitBlob": "ff91fbe518cfaf57437218f242b19bd1334f863d",
+    "bytes": 8812,
+    "sha256": "766c8e1c73a245d42f37c99d690dfcae24b1e981f217f32244fce86f26f3f01c"
+  },
+  "source49152": {
+    "gitBlob": "2a927bf831194e59f2a2b1c0318681b0e33ae42e",
+    "bytes": 8816,
+    "sha256": "3c17376b8b37f03c9b747e7ac860c9899a35606916e5e854c45527ab61205718"
+  },
+  "completeInverse": {
+    "ruleCount": 1,
+    "occurrences": 1,
+    "before": "OFFSET = 0\n",
+    "after": "OFFSET = 49152\n",
+    "wholeForwardAndReverseEqual": true
+  },
+  "reportedOriginalCapture": {
+    "source": {
+      "gitBlob": "682c255a03271e654a0128f52426984fee6d3f11",
+      "bytes": 483867,
+      "sha256": "8028f699d858453f2d1648ca88aec79f15307644ea4eadfa02f5ec87ff37529b"
+    },
+    "job": "493c43a1a239439da644a9252e82eff0",
+    "reportedExit": 0,
+    "reportedSeconds": 2.81,
+    "scope": "Root's actual report supplies the exact existing-file pins below; C has not retrieved the original job envelope or qualified the capture. Root retains those originals separately."
+  },
+  "fixedTarget": {
+    "path": "/var/lib/pinkha-c-journal68-input-delta-20261129-capture1/inputs.json.gz",
+    "bytes": 83919,
+    "sha256": "bc9ee1d43544674ca041e220b05e8f1d79b7b74732166049810592d79d4e4a2c",
+    "rawBytes": 352443,
+    "rawSHA256": "116589fbe7f4990eb329aaeaab4a04b8f8da4f3f37c5f88af05ca414ef5c21be",
+    "fileMetadata11": [
+      "2049",
+      "2897600",
+      "33152",
+      "0",
+      "0",
+      "1",
+      "83919",
+      "168",
+      "1795931718911265711",
+      "1795931718911647113",
+      "1795931718911647113"
+    ],
+    "rootMetadata11": [
+      "2049",
+      "2897599",
+      "16832",
+      "0",
+      "0",
+      "2",
+      "4096",
+      "8",
+      "1795931718910265705",
+      "1795931718911647113",
+      "1795931718911647113"
+    ],
+    "varLibOwner5": [
+      "2049",
+      "83657",
+      "16877",
+      "0",
+      "0"
+    ],
+    "ranges": [
+      {
+        "offset": 0,
+        "bytes": 49152,
+        "endExclusive": 49152,
+        "EOFRequired": false
+      },
+      {
+        "offset": 49152,
+        "bytes": 34767,
+        "endExclusive": 83919,
+        "EOFRequired": true
+      }
+    ]
+  },
+  "operation": "Each source performs one fixed read-only slice of this sole gzip. It opens only the exact directory chain and file with NOFOLLOW/NOATIME, validates file before/open/after/final full11 and exact root full11, regular nlink1, closes every descriptor, and returns original bytes as bounded base64 plus per-range SHA. No source observer replay, writes, directory listing, unrelated payloads, children, compiler or tests.",
+  "ancestorSemantics": "Every opened directory has immediate before/open full11 equality and device2049. Final descriptor/path first5 must match the original opened owner; /var/lib first5 is independently pinned. Exact capture-root full11 must remain equal. Outer ancestor timestamps may legitimately change due unrelated siblings and are reported before/final rather than silently claimed equal. The target file and capture root have no such timestamp allowance.",
+  "limits": {
+    "workSeconds": 10,
+    "outerAlarmSeconds": 15,
+    "originalSuggestedSentinelTimeoutSeconds": 20,
+    "addressSpaceBytes": 134217728,
+    "sampledRSSBytes": 67108864,
+    "cpuSoftSeconds": 8,
+    "cpuHardSeconds": 10,
+    "rlimitNoFile": 16,
+    "ownedDescriptors": 8,
+    "filesystemFileSizeBytes": 0,
+    "readBytesPerCall": 49152,
+    "stdoutBytes": 102400,
+    "children": 0,
+    "targetWrites": 0
+  },
+  "stdout": {
+    "schema": "pinkha-c-journal68-fixed-gzip-chunk-v1",
+    "successStatus": "PASS_EXACT_GZIP_CHUNK_NOT_FULL_CAPTURE_ADMISSION",
+    "failureStatus": "FAIL_CHUNK_UNQUALIFIED",
+    "wholeHashVerifiedHere": false,
+    "acceptance": "Only original successful exit0/nontruncated/noerror calls qualify each slice. All file full11 vectors equal the fixed input, root full11 is exact, allOwnedDescriptorsClosed=true and descriptorCleanupErrors=[]; runtimeAdmission=false, targetWrites/children/compiler/test counts0. Complete stdout must be≤100KiB and final work/alarm checks continue through flush."
+  },
+  "requiredAggregate": "Retain both original tool/stdout responses before decoding. Require exactly offsets0 and49152, exact49152/34767 lengths and expected common target/full metadata, verified each base64 length/SHA and second EOF. Concatenate by offset exactly83919 bytes, verify whole SHA bc9ee1..., then complete gzip CRC/trailer/ISIZE and exact352443 raw bytes/SHA116589.... Join original observer job493c exit0 and exact qualified pointer/packet to the raw record through f8d485. Neither a single slice nor a PASS artifact alone supplies source admission. Do not rerun the observer to retrieve its retained bytes.",
+  "receivedDecoder": {
+    "gitBlob": "0691c5d21685732103e65f2dd904066936e52f99",
+    "bytes": 5141,
+    "sha256": "d15f1bff947b2b86116ba11db49c81bd5a54a905e3aaa82b3c0a0fd8fa09f4c9"
+  },
+  "rawRecordValidator": {
+    "gitBlob": "f8d485ec7d7bcf6a7859f1e59de4f0ef7f11fdab",
+    "bytes": 8312,
+    "sha256": "f8e0b65a5652c107644cd0b8df899cb1c00f535c58392248c413f14f43390fb5"
+  },
+  "noExecutionOrGateChange": true
+}

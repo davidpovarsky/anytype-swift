@@ -1,0 +1,213 @@
+{
+  "schema": "pinkha-c-journal68-retained-witness-addendum-v1",
+  "status": "SOURCE_WITNESSES_CLOSED_RUNTIME_STILL_BLOCKED",
+  "proposal": {
+    "gitBlob": "bdf7d2a51f3f50390c2166274fc777cde95b227f",
+    "bytes": 25909,
+    "sha256": "d126eeac740f0b2bc8a784bac721e3a02262067d0dd6f95535e2c3be2fdc809a"
+  },
+  "unchangedProposalBudgetsAndSelection": true,
+  "inheritedTests": {
+    "allFiveWholeRead": true,
+    "files": [
+      {
+        "role": "immutableTests",
+        "gitBlob": "f52724f2a590826c3a12b58d580bb6142e37de41",
+        "bytes": 2169,
+        "sha256": "eeab20310b931d6fcf5bfff6411658fc2a8778977d1f55476a366e500d3ce865",
+        "parents": [
+          "TestImmutableRecordIntentRestartAndCrossRouteCollision"
+        ],
+        "init": [],
+        "testMain": [],
+        "tParallelCalls": 0,
+        "explicitGoFuncs": 0
+      },
+      {
+        "role": "inlineTests",
+        "gitBlob": "ba699dc770969d2187f847f6f2c0d38ccbaef1a0",
+        "bytes": 6210,
+        "sha256": "73943efd736b68a2d6c0d2ba1f9cc54528945fd8a8470a750a05c63ca2e26480",
+        "parents": [
+          "TestPreparedInlineLedgerConcurrentRootRowReservationAndRestart",
+          "TestPreparedInlineLedgerCrossKindIntentAndStageIsolation",
+          "TestPreparedInlineLedgerImmutablePlanSpecAndEntity",
+          "TestPreparedInlineLedgerCheckpointFailureAdmitsNoPreparation",
+          "TestPreparedInlineNativeStrictTierBoundary"
+        ],
+        "init": [],
+        "testMain": [],
+        "tParallelCalls": 0,
+        "explicitGoFuncs": 1
+      },
+      {
+        "role": "numberTests",
+        "gitBlob": "07c2e0d8907ca6c157d69534df09ab1e19fa6631",
+        "bytes": 615,
+        "sha256": "5443619e63e8ac86f9638dfdc5c91859d24f2a76b06f9f5542b82a7922f2fd14",
+        "parents": [
+          "TestPreparedIntentRefusesLossyNativeNumbers"
+        ],
+        "init": [],
+        "testMain": [],
+        "tParallelCalls": 0,
+        "explicitGoFuncs": 0
+      },
+      {
+        "role": "storeTests",
+        "gitBlob": "a269d26bd0b60fc8c8f7e15dc4f4c45305d645c1",
+        "bytes": 8704,
+        "sha256": "364981062bac5c8e8ec9367cad80ea751c9dd997b262a94f82d33c559d90863e",
+        "parents": [
+          "TestPreparedIntentExactBytesSurviveLostAckAndRestart",
+          "TestPreparedIntentConcurrentReservationSelectsOneEnvelope",
+          "TestPreparedIntentRejectsChangedPlanBeforeNewEntity",
+          "TestPreparedIntentRejectsChangedSpecOrCrossKind",
+          "TestPreparedIntentEntityCannotAcquireAnAlternateIntentID",
+          "TestPreparedIntentRejectsWrongOrReplacedStore",
+          "TestPreparedIntentSpacesShareProjectionDBWithoutSharingLedger",
+          "TestPreparedIntentRefusesWithoutDurabilityBarrier"
+        ],
+        "init": [],
+        "testMain": [],
+        "tParallelCalls": 0,
+        "explicitGoFuncs": 1
+      },
+      {
+        "role": "activationTests",
+        "gitBlob": "172b4b6bd5574430ff3a232ed1d13cf1aff5a4a0",
+        "bytes": 13041,
+        "sha256": "19611c740c4ffa94c063084923596baf0787c70db7e69b1d5a4139cb6f877be9",
+        "parents": [
+          "TestStructuralActivationJournalFirstEnvelopeAndColdRead",
+          "TestStructuralActivationJournalDurabilityFailureKeepsFirstReservation",
+          "TestStructuralActivationJournalCollisionDoesNotReplaceOriginal",
+          "TestStructuralActivationJournalRejectsAmbientAndCancelledTransaction",
+          "TestStructuralActivationJournalRejectsCorruptAndOversizedEntries"
+        ],
+        "init": [],
+        "testMain": [],
+        "tParallelCalls": 0,
+        "explicitGoFuncs": 0
+      }
+    ],
+    "oldParents": 20,
+    "oldParentsAllExcluded": true,
+    "noPackageTestMainOrInitInTheseFiles": true,
+    "fileScopeExecutableInitialization": "The complete three newly fetched bodies contain only imports/functions; the two previously held helper files remain unchanged. This does not assert absence of init behavior in imported production packages.",
+    "oldGoroutines": "Exactly two explicit go-func blocks are confined to excluded old concurrent tests: TestPreparedIntentConcurrentReservationSelectsOneEnvelope and TestPreparedInlineLedgerConcurrentRootRowReservationAndRestart.",
+    "currentNewFileAllSerial": true,
+    "sourceReadQualification": {
+      "gitBlob": "7b25b1f7215c36aad8fd443a89ba6479903d37ce",
+      "bytes": 3083,
+      "sha256": "80888ddaec33f45bab4d5f5ce845d51eade06fdc773942b7b9282eec919fa537"
+    }
+  },
+  "origin": {
+    "normalCarrier": "68c0dda7d26e69031b9aeddf75180cc31d2b2349",
+    "prefix": "Tools/AnyEngineValidation/native10_private_cache_20261128/actual_origin_v3",
+    "rootQualification": {
+      "gitBlob": "75d8b8367a56a38ad852c597298b825542a0235b",
+      "bytes": 9397,
+      "sha256": "7b65ca5b8d011c920f7b8c0a8c14b2fedac0e04dbfef67d70ad9e5875bb64acb"
+    },
+    "originalJob": {
+      "gitBlob": "abfbcb566bc764de950249304e33004bf645df62",
+      "bytes": 1031,
+      "sha256": "e4170ebc7567a4d53ea3ba7ec00e5a2817dcb7dad6411be506e809f7dae5edcf"
+    },
+    "terminal": {
+      "gitBlob": "78dd91fea9532c06b3157db9c750e0977fdf6a08",
+      "bytes": 9510,
+      "sha256": "56ed95e0d26e5485c159ed22d6b92b497783f1d5422ebe9b64b061395268e0b6"
+    },
+    "f9": {
+      "gitBlob": "68ea9f9461cef3dbdd08d3be2f46e0d46ac5261c",
+      "bytes": 2040,
+      "sha256": "e2a99778e83048e2988788ed54abc1a7d3425a76e87196ba415ffb4e7e2aa9a3"
+    },
+    "child": {
+      "gitBlob": "47b415ee4e63dfaa34e5b71afa4252cad30d6ccf",
+      "bytes": 6965,
+      "sha256": "f56c7aa74667a170af4c62f3cf6550bb6d2246e40b4a163071fd7808031e1a02"
+    },
+    "origin": {
+      "gitBlob": "38f4d09f6bc5d294cbbe56b61026310cd5f0054e",
+      "bytes": 13982,
+      "sha256": "b3024bc30c2fc46d2bcf8c9697a31695df1cbbd68e21fc56eacdca3b2be46505"
+    },
+    "checks": [
+      "original successful nontruncated100-second job, not a PASS file alone",
+      "original unique qualified stdout",
+      "whole final receipt joined to original stdout",
+      "one actual owner and one child, terminal closure",
+      "normal f9 closure without signals",
+      "child reaped with both complete pipes and no cleanup errors",
+      "whole origin bytes at child pipe and fixed intended receipt",
+      "complete empty stderr",
+      "unchanged exact-v3 origin schema/status",
+      "exact actual6513/5742/347876210 byte-admission counts",
+      "origin producer exact current library",
+      "no compiler/cache-hit/fit/mutation credit"
+    ],
+    "reuse": "This reuses Root's actual completed byte-admission qualification. Only original Git artifacts are read here; no cache payload or metadata pass is rerun. Future runtime must still revalidate the exact current complete metadata/name/xattr pair through unchanged PlainCacheOrigin.",
+    "rawIntegerEvidence": "All original bodies remain literal. Derived C assertions use low-magnitude counts/status/whole-byte hashes; no large numeric metadata is reserialized or used from lossy JavaScript Number."
+  },
+  "toolInputs": {
+    "positivelyRetainedThree": [
+      {
+        "path": "/mnt/development/toolchains/go1.27.4/go/bin/go",
+        "bytes": 15863091,
+        "sha256": "59c65090beeda377c09007eb8fae1c6aadf0a7b551e65ee13d461092d29e8005"
+      },
+      {
+        "path": "/mnt/development/toolchains/go1.27.4/go/pkg/tool/linux_arm64/compile",
+        "bytes": 26606430,
+        "sha256": "4070e0e743ba23672219a3687a1f9bfb489fa5c95bfb6584b4f33932339f92ef"
+      },
+      {
+        "path": "/mnt/development/toolchains/go1.27.4/go/pkg/tool/linux_arm64/link",
+        "bytes": 6852809,
+        "sha256": "c119b682a4c1ba107279fe3ec0f0317518e5d21900f1f75941528b65b8d47590"
+      }
+    ],
+    "metadataAuditsDoNotClose": [
+      "asm",
+      "vet",
+      "cgo",
+      "test2json",
+      "buildid",
+      "GNU arm64 driver/helper/header/linker inputs"
+    ],
+    "currentNative10ReadyDriver": {
+      "path": "/mnt/development/toolchains/go1.27.4/go/bin/go",
+      "bytes": 15863091,
+      "sha256": "59c65090beeda377c09007eb8fae1c6aadf0a7b551e65ee13d461092d29e8005"
+    },
+    "notAWholeToolchainClaim": true
+  },
+  "freshIncidentalResourceObservation": {
+    "qualification": {
+      "gitBlob": "7b25b1f7215c36aad8fd443a89ba6479903d37ce",
+      "bytes": 3083,
+      "sha256": "80888ddaec33f45bab4d5f5ce845d51eade06fdc773942b7b9282eec919fa537"
+    },
+    "rootFreeBytes": 1048129536,
+    "developmentFreeBytes": 815120384,
+    "proposedROOTLiveFloorBytes": 1073741824,
+    "proposedDEVAdmissionBytes": 922746880,
+    "rootShortfallBytes": 25612288,
+    "developmentAdmissionShortfallBytes": 107626496,
+    "attribution": "Unknown; no causal attribution to another agent/job.",
+    "effect": "No runtime admission and no unchanged retry. Source-only work continues."
+  },
+  "remaining": [
+    "Finite current source/module byte and control observation beyond the three small tests",
+    "Actual retained Go/GNU toolchain witnesses or a finite explicitly reviewed missing-tool capture",
+    "New component-only readonly cache namespace/owned lifecycle code and independent review",
+    "Root fresh resource/path admission under the unchanged proposed policy if approved"
+  ],
+  "hostActionsByC": 0,
+  "compilerInvocations": 0,
+  "eventsRun": 0
+}

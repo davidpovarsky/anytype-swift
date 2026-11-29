@@ -1,0 +1,58 @@
+{
+  "schema": "pinkha-n-any-inverse-fixture-collision-assertion-finding-v1",
+  "status": "SOURCE_FINDING_NO_EXECUTION",
+  "target": {
+    "gitBlob": "fd89339a59b57aa62979fa624b5b732f2bd0f653",
+    "bytes": 15976,
+    "sha256": "6b2f5642698d9e2dc8308a0a77f1c7bcd3863ece3def9eccae38530ff029ba34"
+  },
+  "parent": "TestStructuralEditorInverseServiceBuildsDurableUndoRedoAcrossColdStore",
+  "observedAssertion": "collision.Group.InverseOf=redone.ChangeID; PrepareStructuralEditorGroup; require.Error + require.Nil only",
+  "problem": "The retained original input intentionally still carries the earlier expected frontier/projection. A generic error and nil receipt cannot distinguish immutable-operation collision from an unrelated current-frontier/preflight refusal.",
+  "actualDefiningRoute": [
+    {
+      "source": {
+        "gitBlob": "6b74061ff9c6c001a7601d5ef6eea333f7ac68d5",
+        "bytes": 30707,
+        "sha256": "59aebe5ecccaac4d237f92907a3479d0488f5c35b32e7d5aee4bd7d812841195"
+      },
+      "function": "PrepareStructuralEditorGroup",
+      "join": "OwnIntent -> actual tree lock/owner -> LoadStructuralEditorGroup -> structuralEditorGroupVerifyPreparedLocked before current-frontier/preflight"
+    },
+    {
+      "source": {
+        "gitBlob": "6b74061ff9c6c001a7601d5ef6eea333f7ac68d5",
+        "bytes": 30707,
+        "sha256": "59aebe5ecccaac4d237f92907a3479d0488f5c35b32e7d5aee4bd7d812841195"
+      },
+      "function": "structuralEditorGroupVerifyPreparedLocked",
+      "join": "entry.Payload differs from newly encoded changed InverseOf; returns migrationintent.ErrStructuralEditorGroupCollision"
+    },
+    {
+      "source": {
+        "gitBlob": "7d66abc23eb44fb272287bce9222b47a916ac2b9",
+        "bytes": 12383,
+        "sha256": "82bb2a1ef60e2f6789838ee8ca180528728072180c8a039b25fa5ba453b2c2e6"
+      },
+      "function": "ErrStructuralEditorGroupCollision",
+      "literal": "structural editor group: immutable operation differs"
+    },
+    {
+      "source": {
+        "gitBlob": "46aa2f4214a1a6afe8a224ba660f522b8cfe0111",
+        "bytes": 14301,
+        "sha256": "fd97445cbddfb58162b47971dc10cf1960d832cfda0810eb4596832c9aa4986d"
+      },
+      "function": "structuralEditorGroupOut",
+      "join": "nil receipt returns callError unchanged; only StructuralEditorGroupConflict gets an additional public typed error"
+    }
+  ],
+  "requestedCorrection": "Add exact public-observable EqualError for the unchanged propagated collision literal. Preserve original Error+nil, receipt/hash/NativeRecordObserved/frontier checks, three parents and zero children.",
+  "productionFinding": false,
+  "noClaims": [
+    "No compiled or executed test",
+    "No new public error API needed",
+    "No private journal import/path access by fixture",
+    "No host, source installation, active map or acceptance grant"
+  ]
+}
