@@ -1,0 +1,144 @@
+{
+  "schema": "pinkha-gnu5-installer-custody-synthetic10-contract-v1",
+  "status": "SOURCE_REVIEW_PENDING_NO_EXECUTION",
+  "source": {
+    "gitBlob": "ac29e7d490a3c6748c543f669c36ac2c943e21bb",
+    "bytes": 988699,
+    "sha256": "d52f32f37347c053a3ce130d671233054c0c5d9464810c11579d1a2e687f59cf"
+  },
+  "normalSourceHead": "dabd48ddc54b51e814884fcc1ca08f460baceeac",
+  "sourcePeer": {
+    "gitBlob": "e76a135426c6f3694421a9fc8b8553eb3eeb4f03",
+    "bytes": 18609,
+    "sha256": "2b89597dd11e42120c4d7d3460d09efeb65175d64c1429e2ac71e6d65fac1160"
+  },
+  "worker": {
+    "gitBlob": "2e38888260912f8ee67a2eafe1c9ce40e59e4ab7",
+    "bytes": 21712,
+    "sha256": "93da6b256eefc51c7e1c0b2408a3230cff5c3813f3d86744abb1290bec377d73"
+  },
+  "template": {
+    "gitBlob": "6fb9d41d7a0eb15a0ef3e117b0f710cf25a8eac8",
+    "bytes": 14141,
+    "sha256": "10fca0153c73bc5b52d8734562de2f63535e42992a67de344c87bf3368daa728"
+  },
+  "provenance": {
+    "source": {
+      "gitBlob": "ac29e7d490a3c6748c543f669c36ac2c943e21bb",
+      "bytes": 988699,
+      "sha256": "d52f32f37347c053a3ce130d671233054c0c5d9464810c11579d1a2e687f59cf"
+    },
+    "helpers": {
+      "gitBlob": "a603f545a38abdbcd74025dd610a6ed4e3f817c8",
+      "bytes": 5494,
+      "sha256": "21373f01c6072875fee4ff32713bb45cc09f73cead4b66b3d61931c1a9f55070"
+    },
+    "orderedFunctions": [
+      {
+        "name": "need",
+        "gitBlob": "cbd61000674c16be9a4856a712ddbe824a9b2f8e",
+        "bytes": 80,
+        "sha256": "e3cfffa7c6fdc7253a9b8e6a787be4abe2d9944bbb99306c72955582cdc3e2e0"
+      },
+      {
+        "name": "check_time",
+        "gitBlob": "449fbecd8b6416fe85895b17c8dd9bb11e41f1c5",
+        "bytes": 88,
+        "sha256": "a4424fbfb598e085198c3c574e040719d65b27ee14030f259d61fa8fa58b9497"
+      },
+      {
+        "name": "close_error",
+        "gitBlob": "89b53c1efcd51740e31de75ab18e16f4987b1585",
+        "bytes": 143,
+        "sha256": "5807facd5e9feaba82bfae8fc52e9e5fc01ecb516a8c21442bcbce672af9aa61"
+      },
+      {
+        "name": "custody",
+        "gitBlob": "1e0bf439532d695a01486301a5739c1ec64757a8",
+        "bytes": 513,
+        "sha256": "1e8769c2c6eddc480e035add8f5741b78e7f244a50f7a24872e490dbb1df9194"
+      },
+      {
+        "name": "own_open",
+        "gitBlob": "17468c6021588fd92941a9f3d23cb63f7f3056e9",
+        "bytes": 956,
+        "sha256": "b602de9348df92548542833894cdc19da07c31b334711262871265fedc90cf67"
+      },
+      {
+        "name": "close",
+        "gitBlob": "00cfbc74a143e06b8e9851aba323076c9fe5d3a7",
+        "bytes": 591,
+        "sha256": "c4ecdf3cafd647a089b78224b991b42f76d9d1c154a302645da92047cee298db"
+      },
+      {
+        "name": "close_scanner",
+        "gitBlob": "36bd6d3697a0632d63dfc39eeae11232b04a9a45",
+        "bytes": 550,
+        "sha256": "d5cc9c7ff0cad441957c944bea1feedb796fa709b3739f905a2d816a17ef541e"
+      },
+      {
+        "name": "cleanup",
+        "gitBlob": "79d9bdf4c7962510f52443cdf50417c5e01315b1",
+        "bytes": 578,
+        "sha256": "e3e18577e0e6a24b7b1ca9c1c5b51e3e9053f2889753851a4d3a112e98d76b10"
+      },
+      {
+        "name": "preserve_inherited_limits",
+        "gitBlob": "162df38648335dec3887b3d7859526305bcb3017",
+        "bytes": 1222,
+        "sha256": "827e9f1555b622ae4379aeaa990599c5e85eeae103f0901349c6f700fb1ed152"
+      },
+      {
+        "name": "names",
+        "gitBlob": "a0a3fdccd4e596f036bfe843794be93048969bae",
+        "bytes": 773,
+        "sha256": "3f7fef7eb85d96232f2fcc179ba1bf5a6d10b2ed3752c7cff703a67cb23b0aa9"
+      }
+    ],
+    "method": "Exact complete function spans from the whole published ac29 source; original indentation/blank separators retained. Only these concrete helpers are executable in the synthetic test; no payload/parser/target installer main is included."
+  },
+  "cases": [
+    "successful_owned_cleanup",
+    "failed_registration_closes_once",
+    "registration_and_close_uncertainty",
+    "normal_close_uncertainty",
+    "foreign_descriptor_refuses",
+    "pending_open_mask_failure_keeps_custody",
+    "iterator_failure_closes_once",
+    "uncertain_scanner_close_never_repeats",
+    "pending_scanner_mask_failure_keeps_custody",
+    "inherited_limits_and_actual_readback"
+  ],
+  "meaning": "Focused exception-path tests of the ten exact function spans that implement the identified changes. The unchanged967567-byte six-control payload literal and installer perform/main are not executed or duplicated. Root independently extracts the exact5494 helper bytes from the whole current source; peer must reproduce every span and complete worker binding. No claim of executing the full installer follows.",
+  "implementation": "Compile the exact helper bytes once, then instantiate their globals with synthetic OS/signal/resource objects. Builtin file/import/eval/exec surfaces inside the helper scope are forbidden. No real target descriptors, iterator, host rlimit changes by subject, installed-file reads, compiler or GNU action occur. Worker process applies separate real conservative limits before testing.",
+  "bounds": {
+    "wallSeconds": 8,
+    "CPUSeconds": 6,
+    "ASBytes": 268435456,
+    "FSIZEBytes": 0,
+    "COREBytes": 0,
+    "FDs": 32,
+    "stdoutBytes": 24576,
+    "providerSeconds": 12,
+    "inheritedLimitsNeverRaised": true,
+    "postFlushDeadline": true
+  },
+  "sourceEmbedding": {
+    "rules": [
+      "__HELPER_PIN__ replaced once by canonical JSON pin of exact helper bytes",
+      "__SOURCE_PIN__ replaced once by exact whole published installer pin",
+      "__HELPER_BASE64__ replaced once by canonical base64 of all5494 helper bytes"
+    ],
+    "allOtherTemplateBytesUnchanged": true
+  },
+  "requiredActual": "One original provider oktrue/exit0 and complete bounded JSON with all ten exact ordered PASS rows; both uncertainty cases and scanner uncertainty must remain explicitly not-closed without repeat close. Exact source/helper pins and actual process limits must join.",
+  "noAcceptance": {
+    "installer": false,
+    "GNU34": false,
+    "publicInputs": false,
+    "namespace": false,
+    "native56": false,
+    "testsAlreadyAcceptedReplayed": false
+  },
+  "hostCallsAtFreeze": 0
+}
