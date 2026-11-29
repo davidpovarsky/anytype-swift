@@ -1,0 +1,121 @@
+{
+  "batchEncoding": {
+    "derivedFunction": "// BuildPreparedEditorLifecycleProjectionBatch additionally applies the exact\n// existing per-cell/document/total encoding gates to the candidate preview.\n// No future AddSeq/OrderId or storage watermark is fabricated. Its batch is\n// DATA and is not written; replay must independently rebuild after append.\nfunc BuildPreparedEditorLifecycleProjectionBatch(checkpoint EditorLifecycleCheckpoint,\n\tcurrentNodes []NativeCausalNode,currentFrontier []string,candidate NativeCausalNode,\n\tlimits Limits,validate NativeStateValidator) (\n\tEditorLifecycleProjection,crdt.StructuralProjectionBatch,error) {\n\tempty:=func(err error)(EditorLifecycleProjection,crdt.StructuralProjectionBatch,error){\n\t\treturn EditorLifecycleProjection{},crdt.StructuralProjectionBatch{},err\n\t}\n\tfold,err:=PreflightPreparedEditorLifecycleWindow(checkpoint,currentNodes,currentFrontier,\n\t\tcandidate,limits,validate)\n\tif err!=nil { return empty(err) }\n\t// Preflight has bounded currentNodes before this additional owned vector.\n\tnodes:=make([]NativeCausalNode,0,len(currentNodes)+1)\n\tnodes=append(nodes,currentNodes...)\n\tnodes=append(nodes,candidate)\n\tnativeFrontier:=[]string{candidate.ChangeID}\n\tp:=fold.Checked.Projection\n\tbase:=checkpoint.Base\n\tcheckpointBytes,err:=json.Marshal(checkpoint)\n\tif err!=nil { return empty(err) }\n\t// The transaction's unchanged format admits at most 1 MiB per cell and\n\t// 32 MiB of complete body/key/manifest accounting. Inputs have already\n\t// passed the reducer's logical bounds; these are encoding/storage bounds,\n\t// not an allocator or process-RSS guarantee.\n\tif len(checkpointBytes)==0 || len(checkpointBytes)>1<<20 { return empty(ErrLimit) }\n\tbatch:=crdt.StructuralProjectionBatch{\n\t\tSpaceID:base.Scope.SpaceID,ObjectID:base.Scope.ObjectID,Dataset:base.Scope.Dataset,\n\t\tEpoch:base.Activation,CheckpointSHA256:projectionDigest(checkpointBytes),\n\t\tNativeFrontier:append([]string(nil),nativeFrontier...),\n\t}\n\tif len(base.Ancestors)>4352-len(nodes) { return empty(ErrLimit) }\n\tinputs:=make(map[string]bool,len(base.Ancestors)+len(nodes))\n\tfor _,id:=range base.Ancestors { inputs[id]=true }\n\tfor _,node:=range nodes { inputs[node.ChangeID]=true }\n\tif len(inputs)>4352 { return empty(ErrLimit) }\n\tfor id:=range inputs { batch.NativeInputIDs=append(batch.NativeInputIDs,id) }\n\tsort.Strings(batch.NativeInputIDs)\n\tsort.Strings(batch.NativeFrontier)\n\t// Key overhead is conservatively charged without depending on storage's\n\t// base64 key implementation. Never expose a partial encoded batch.\n\ttotal:=0\n\taddRaw:=func(kind,id string,body []byte) error {\n\t\tif len(batch.Documents)>=8192 || len(body)==0 || len(body)>1<<20 { return ErrLimit }\n\t\tcharge:=len(body)+2*len(id)+len(kind)+512\n\t\tif charge>(32<<20)-total { return ErrLimit }\n\t\ttotal+=charge\n\t\tbatch.Documents=append(batch.Documents,crdt.StructuralProjectionDocument{\n\t\t\tKind:kind,ID:id,Body:body,\n\t\t})\n\t\treturn nil\n\t}\n\tif err=addRaw(\"checkpoint\",base.Activation,checkpointBytes);err!=nil { return empty(err) }\n\tadd:=func(kind,id string,value any) error {\n\t\tbody,err:=json.Marshal(value)\n\t\tif err!=nil { return err }\n\t\treturn addRaw(kind,id,body)\n\t}\n\tfor _,row:=range p.Rows { if err=add(\"row\",row.ID,row);err!=nil { return empty(err) } }\n\tfor _,binding:=range p.Bindings { if err=add(\"binding\",binding.Marker,binding);err!=nil { return empty(err) } }\n\tfor _,outcome:=range p.Outcomes { if err=add(\"outcome\",outcome.ChangeID,outcome);err!=nil { return empty(err) } }\n\tfor _,id:=range p.PermanentIDs {\n\t\tvalue:=struct{ID string;Permanent bool}{id,true}\n\t\tif err=add(\"permanent\",id,value);err!=nil { return empty(err) }\n\t}\n\tfor _,id:=range sortedKeys(p.receipts) {\n\t\tr:=p.receipts[id]\n\t\tvalue:=struct{\n\t\t\tChangeID string\n\t\t\tGroup Group\n\t\t\tBefore map[string]Row\n\t\t\tAfter map[string]Row\n\t\t\tBeforeBindings map[string]Binding\n\t\t\tAfterBindings map[string]Binding\n\t\t\tBirthIDs []string\n\t\t}{r.id,r.group,r.before,r.after,r.beforeBindings,r.afterBindings,r.birthIDs}\n\t\tif err=add(\"receipt\",id,value);err!=nil { return empty(err) }\n\t}\n\treturn fold,batch,nil\n}\n",
+    "donor": {
+      "bytes": 5134,
+      "gitBlob": "e030f01cc754f3b08c3138e27d41bf21bcedfb26",
+      "sha256": "4bbf7198e805d369c2dcb9106d5c6c883f37227871262bbcff93638c8fbbf088"
+    },
+    "donorFunction": "func BuildEditorLifecycleProjectionBatch(checkpoint EditorLifecycleCheckpoint,\n\tnodes []NativeCausalNode,nativeFrontier []string,limits Limits,validate NativeStateValidator) (\n\tEditorLifecycleProjection,crdt.StructuralProjectionBatch,error) {\n\tempty:=func(err error)(EditorLifecycleProjection,crdt.StructuralProjectionBatch,error){\n\t\treturn EditorLifecycleProjection{},crdt.StructuralProjectionBatch{},err\n\t}\n\tif !limits.valid() || len(nodes)>limits.Events || len(nativeFrontier)==0 ||\n\t\tlen(nativeFrontier)>limits.Parents { return empty(ErrLimit) }\n\tfold,err:=ProjectEditorLifecycleWindow(checkpoint,nodes,nativeFrontier,limits,validate)\n\tif err!=nil { return empty(err) }\n\tp:=fold.Checked.Projection\n\tbase:=checkpoint.Base\n\tcheckpointBytes,err:=json.Marshal(checkpoint)\n\tif err!=nil { return empty(err) }\n\t// The transaction's unchanged format admits at most 1 MiB per cell and\n\t// 32 MiB of complete body/key/manifest accounting. Inputs have already\n\t// passed the reducer's logical bounds; these are encoding/storage bounds,\n\t// not an allocator or process-RSS guarantee.\n\tif len(checkpointBytes)==0 || len(checkpointBytes)>1<<20 { return empty(ErrLimit) }\n\tbatch:=crdt.StructuralProjectionBatch{\n\t\tSpaceID:base.Scope.SpaceID,ObjectID:base.Scope.ObjectID,Dataset:base.Scope.Dataset,\n\t\tEpoch:base.Activation,CheckpointSHA256:projectionDigest(checkpointBytes),\n\t\tNativeFrontier:append([]string(nil),nativeFrontier...),\n\t}\n\tif len(base.Ancestors)>4352-len(nodes) { return empty(ErrLimit) }\n\tinputs:=make(map[string]bool,len(base.Ancestors)+len(nodes))\n\tfor _,id:=range base.Ancestors { inputs[id]=true }\n\tfor _,node:=range nodes { inputs[node.ChangeID]=true }\n\tif len(inputs)>4352 { return empty(ErrLimit) }\n\tfor id:=range inputs { batch.NativeInputIDs=append(batch.NativeInputIDs,id) }\n\tsort.Strings(batch.NativeInputIDs)\n\tsort.Strings(batch.NativeFrontier)\n\t// Key overhead is conservatively charged without depending on storage's\n\t// base64 key implementation. Never expose a partial encoded batch.\n\ttotal:=0\n\taddRaw:=func(kind,id string,body []byte) error {\n\t\tif len(batch.Documents)>=8192 || len(body)==0 || len(body)>1<<20 { return ErrLimit }\n\t\tcharge:=len(body)+2*len(id)+len(kind)+512\n\t\tif charge>(32<<20)-total { return ErrLimit }\n\t\ttotal+=charge\n\t\tbatch.Documents=append(batch.Documents,crdt.StructuralProjectionDocument{\n\t\t\tKind:kind,ID:id,Body:body,\n\t\t})\n\t\treturn nil\n\t}\n\tif err=addRaw(\"checkpoint\",base.Activation,checkpointBytes);err!=nil { return empty(err) }\n\tadd:=func(kind,id string,value any) error {\n\t\tbody,err:=json.Marshal(value)\n\t\tif err!=nil { return err }\n\t\treturn addRaw(kind,id,body)\n\t}\n\tfor _,row:=range p.Rows { if err=add(\"row\",row.ID,row);err!=nil { return empty(err) } }\n\tfor _,binding:=range p.Bindings { if err=add(\"binding\",binding.Marker,binding);err!=nil { return empty(err) } }\n\tfor _,outcome:=range p.Outcomes { if err=add(\"outcome\",outcome.ChangeID,outcome);err!=nil { return empty(err) } }\n\tfor _,id:=range p.PermanentIDs {\n\t\tvalue:=struct{ID string;Permanent bool}{id,true}\n\t\tif err=add(\"permanent\",id,value);err!=nil { return empty(err) }\n\t}\n\tfor _,id:=range sortedKeys(p.receipts) {\n\t\tr:=p.receipts[id]\n\t\tvalue:=struct{\n\t\t\tChangeID string\n\t\t\tGroup Group\n\t\t\tBefore map[string]Row\n\t\t\tAfter map[string]Row\n\t\t\tBeforeBindings map[string]Binding\n\t\t\tAfterBindings map[string]Binding\n\t\t\tBirthIDs []string\n\t\t}{r.id,r.group,r.before,r.after,r.beforeBindings,r.afterBindings,r.birthIDs}\n\t\tif err=add(\"receipt\",id,value);err!=nil { return empty(err) }\n\t}\n\treturn fold,batch,nil\n}\n",
+    "edit": {
+      "after": "// BuildPreparedEditorLifecycleProjectionBatch additionally applies the exact\n// existing per-cell/document/total encoding gates to the candidate preview.\n// No future AddSeq/OrderId or storage watermark is fabricated. Its batch is\n// DATA and is not written; replay must independently rebuild after append.\nfunc BuildPreparedEditorLifecycleProjectionBatch(checkpoint EditorLifecycleCheckpoint,\n\tcurrentNodes []NativeCausalNode,currentFrontier []string,candidate NativeCausalNode,\n\tlimits Limits,validate NativeStateValidator) (\n\tEditorLifecycleProjection,crdt.StructuralProjectionBatch,error) {\n\tempty:=func(err error)(EditorLifecycleProjection,crdt.StructuralProjectionBatch,error){\n\t\treturn EditorLifecycleProjection{},crdt.StructuralProjectionBatch{},err\n\t}\n\tfold,err:=PreflightPreparedEditorLifecycleWindow(checkpoint,currentNodes,currentFrontier,\n\t\tcandidate,limits,validate)\n\tif err!=nil { return empty(err) }\n\t// Preflight has bounded currentNodes before this additional owned vector.\n\tnodes:=make([]NativeCausalNode,0,len(currentNodes)+1)\n\tnodes=append(nodes,currentNodes...)\n\tnodes=append(nodes,candidate)\n\tnativeFrontier:=[]string{candidate.ChangeID}\n",
+      "before": "func BuildEditorLifecycleProjectionBatch(checkpoint EditorLifecycleCheckpoint,\n\tnodes []NativeCausalNode,nativeFrontier []string,limits Limits,validate NativeStateValidator) (\n\tEditorLifecycleProjection,crdt.StructuralProjectionBatch,error) {\n\tempty:=func(err error)(EditorLifecycleProjection,crdt.StructuralProjectionBatch,error){\n\t\treturn EditorLifecycleProjection{},crdt.StructuralProjectionBatch{},err\n\t}\n\tif !limits.valid() || len(nodes)>limits.Events || len(nativeFrontier)==0 ||\n\t\tlen(nativeFrontier)>limits.Parents { return empty(ErrLimit) }\n\tfold,err:=ProjectEditorLifecycleWindow(checkpoint,nodes,nativeFrontier,limits,validate)\n\tif err!=nil { return empty(err) }\n"
+    },
+    "exactTail": true,
+    "inverse": true
+  },
+  "boundaries": [
+    "Only one explicitly identified actual unappended candidate is admitted with empty native OrderId/VersionId and zero AddSeq; all already-stored nodes use the unchanged positioned decoder.",
+    "Complete actual current frontier must equal candidate native parents; candidate header/dataset/grammar/epoch, raw/payload hashes and bounded causal closure are DATA checks, not signature/current-writer authority.",
+    "The entire existing fold and storage batch encoding suffix are reused exactly. Final native appending and subsequent independent replay/current-state verification remain Object obligations.",
+    "No published decoder/fold/codec/accepted test is modified; this is a new isolated source file."
+  ],
+  "functions": [
+    {
+      "afterBytes": 4399,
+      "afterSHA256": "7e6db3f2921081eca0ed6efb232980510d0ec21381713af632477baa922facfc",
+      "basis": {
+        "bytes": 11639,
+        "gitBlob": "f4ab595b6fc0a220ebce56d836fa341f027bf048",
+        "sha256": "8e16378c647ccacd5d6114f07f732d3c49f1ae0a2f709f4790567d291a812c7a"
+      },
+      "beforeBytes": 4324,
+      "beforeSHA256": "10b0c652952d39c901fa23c5ab0523606491a96071d27480d3bf59801b93fbaf",
+      "edits": [
+        {
+          "after": "func decodePreparedEditorLifecycle(",
+          "before": "func decodeEditorLifecycle("
+        },
+        {
+          "after": "ch.VersionId != \"\" || ch.AddSeq != 0 ||",
+          "before": "ch.VersionId == \"\" ||"
+        },
+        {
+          "after": "!validID(ch.Creator) || !validID(ch.ACLHeadId) || ch.DataVersion != EditorLifecycleDataVersion {",
+          "before": "!validID(ch.Creator) || !validID(ch.ACLHeadId) || ch.DataVersion == \"\" {"
+        },
+        {
+          "after": "inputError(\"prepared native envelope is incomplete, already positioned or local-only\")",
+          "before": "inputError(\"native DAG envelope is incomplete or local-only\")"
+        }
+      ],
+      "function": "decodeEditorLifecycle",
+      "independentlyRecomputedWholeFunction": true,
+      "key": "decoder",
+      "wholeInverse": true
+    },
+    {
+      "afterBytes": 3317,
+      "afterSHA256": "933726e8b715d25e04109eda4e1c8388e2c5d0a0c4aaaac5143ae6320e0f2095",
+      "basis": {
+        "bytes": 19178,
+        "gitBlob": "1b6e1a38c0b9ac38ed50e380e373226bed2ce41d",
+        "sha256": "c712b04380f316f915be5d0ae40a2a22d401146371f01eff702a956ac24a41e5"
+      },
+      "beforeBytes": 3170,
+      "beforeSHA256": "5e0f787cabd3aceb86fec37059b4fcee3f6df0ebd81e7d1e30c8384073bc01a1",
+      "edits": [
+        {
+          "after": "func admitPreparedEditorLifecycleWindow(base Checkpoint, nodes []NativeCausalNode, frontier []string, l Limits, preparedID string)",
+          "before": "func admitEditorLifecycleWindow(base Checkpoint, nodes []NativeCausalNode, frontier []string, l Limits)"
+        },
+        {
+          "after": "if node.ChangeID==preparedID {\n\t\t\t\te, used, err = decodePreparedEditorLifecycle(base.Scope, ch, l)\n\t\t\t} else {\n\t\t\t\te, used, err = decodeEditorLifecycle(base.Scope, ch, l)\n\t\t\t}",
+          "before": "e, used, err = decodeEditorLifecycle(base.Scope, ch, l)"
+        }
+      ],
+      "function": "admitEditorLifecycleWindow",
+      "independentlyRecomputedWholeFunction": true,
+      "key": "admission",
+      "wholeInverse": true
+    },
+    {
+      "afterBytes": 5917,
+      "afterSHA256": "24eb7b7e6070c1e9b8c09d0ebaf99f493201cc4827cb45451d248e7c329c78b3",
+      "basis": {
+        "bytes": 19178,
+        "gitBlob": "1b6e1a38c0b9ac38ed50e380e373226bed2ce41d",
+        "sha256": "c712b04380f316f915be5d0ae40a2a22d401146371f01eff702a956ac24a41e5"
+      },
+      "beforeBytes": 5870,
+      "beforeSHA256": "fd8d5b93e79c753d28b9bf2045971c4625dd2701f385bed27a441b7bd7dd0392",
+      "edits": [
+        {
+          "after": "func projectPreparedEditorLifecycleWindow(",
+          "before": "func ProjectEditorLifecycleWindow("
+        },
+        {
+          "after": "limits Limits, validate NativeStateValidator, preparedID string) (EditorLifecycleProjection, error) {",
+          "before": "limits Limits, validate NativeStateValidator) (EditorLifecycleProjection, error) {"
+        },
+        {
+          "after": "admitPreparedEditorLifecycleWindow(base, nodes, nativeFrontier, limits, preparedID)",
+          "before": "admitEditorLifecycleWindow(base, nodes, nativeFrontier, limits)"
+        }
+      ],
+      "function": "ProjectEditorLifecycleWindow",
+      "independentlyRecomputedWholeFunction": true,
+      "key": "fold",
+      "wholeInverse": true
+    }
+  ],
+  "newWrapper": "package structural\n\nimport (\n\t\"bytes\"\n\t\"encoding/json\"\n\t\"fmt\"\n\t\"io\"\n\t\"sort\"\n\n\t\"github.com/anyproto/any-sync-sdk/internal/crdt\"\n)\n\n// A signed but UNAPPENDED candidate has no local OrderId/AddSeq. Do not invent\n// either to pass a replay decoder. This separate DATA preflight requires both\n// to be empty/zero and uses the exact same whole-window algorithm, with that\n// sole candidate's decoder selected explicitly. Actual Object authenticates\n// the prepared native bytes and supplies the complete current prefix/window.\n// The result is a provisional preview, never a stored/current certificate.\nfunc PreflightPreparedEditorLifecycleWindow(checkpoint EditorLifecycleCheckpoint,\n\tnodes []NativeCausalNode,currentFrontier []string,candidate NativeCausalNode,\n\tlimits Limits,validate NativeStateValidator) (EditorLifecycleProjection,error) {\n\tif !limits.valid() || len(nodes)>=limits.Events || len(currentFrontier)==0 ||\n\t\tlen(currentFrontier)>limits.Parents || len(candidate.Parents)>limits.Parents ||\n\t\tcandidate.DataType!=EditorLifecycleNativeDataType ||\n\t\tcandidate.Editor==nil || candidate.Editor.DataVersion!=EditorLifecycleDataVersion ||\n\t\tcandidate.Editor.VersionId!=\"\" || candidate.Editor.AddSeq!=0 ||\n\t\t!validID(candidate.ChangeID) || !sameNativeIDs(candidate.Parents,currentFrontier) {\n\t\treturn EditorLifecycleProjection{},ErrInput\n\t}\n\t// Copy only the bounded node vector; each decoder owns its group data.\n\t// The caller retains the immutable captured payload arenas through return.\n\tall:=make([]NativeCausalNode,0,len(nodes)+1)\n\tall=append(all,nodes...)\n\tall=append(all,candidate)\n\treturn projectPreparedEditorLifecycleWindow(checkpoint,all,[]string{candidate.ChangeID},\n\t\tlimits,validate,candidate.ChangeID)\n}\n\n// ValidatePreparedEditorLifecycleNativeChange accepts only an unpositioned,\n// already-authenticated native candidate as DATA. It supplies no native proof.\nfunc ValidatePreparedEditorLifecycleNativeChange(scope Scope,epoch,nativeDataType string,\n\tchange crdt.Change,limits Limits) (Group,error) {\n\tif !limits.valid() || !validScope(scope) || !validID(epoch) ||\n\t\tnativeDataType!=EditorLifecycleNativeDataType ||\n\t\tchange.Dataset!=scope.Dataset || change.DataVersion!=EditorLifecycleDataVersion {\n\t\treturn Group{},ErrScope\n\t}\n\tdecoded,_,err:=decodePreparedEditorLifecycle(scope,change,limits)\n\tif err!=nil { return Group{},err }\n\tif decoded.group==nil || decoded.group.Epoch!=epoch { return Group{},ErrInvalidGroup }\n\treturn *decoded.group,nil\n}\n\n",
+  "schema": "pinkha-editor-lifecycle-prepared-candidate-data-source-derivation-v1",
+  "source": {
+    "bytes": 20112,
+    "gitBlob": "e9fd5527571669ce9306f0f6ca293cedef64de5b",
+    "path": "internal/structural/editor_lifecycle_prepared.go",
+    "sha256": "2d9f7c95e207889e1817fc85010f934f0f239c15b71899b448c5d8362f3d1179"
+  },
+  "status": "SOURCE_ONLY_NOT_PARSED_COMPILED_OR_RUN"
+}

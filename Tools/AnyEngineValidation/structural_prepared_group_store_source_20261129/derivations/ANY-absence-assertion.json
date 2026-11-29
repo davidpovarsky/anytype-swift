@@ -1,0 +1,56 @@
+{
+  "addedAssertion": "Exact existing propagated absence message distinguishes no reservation from collision/other failures without importing private SDK journal internals or adding an API for this test.",
+  "definingBodies": [
+    {
+      "bytes": 12383,
+      "gitBlob": "7d66abc23eb44fb272287bce9222b47a916ac2b9",
+      "path": "internal/migrationintent/structural_editor_group.go",
+      "seam": "readStructuralEditorGroup maps only any-store ErrDocNotFound to ErrNotFound; Load preserves failures.",
+      "sha256": "82bb2a1ef60e2f6789838ee8ca180528728072180c8a039b25fa5ba453b2c2e6"
+    },
+    {
+      "bytes": 14014,
+      "gitBlob": "06ac9ddc614311023c0cef882788cb200c27d0f9",
+      "path": "internal/migrationintent/store.go",
+      "seam": "ErrNotFound is errors.New(\"migration intent: preparation not found\").",
+      "sha256": "5bfecfd33940b932907f6208398009bfd1ba90e597402c84467187384e4dda15"
+    },
+    {
+      "bytes": 30707,
+      "gitBlob": "6b74061ff9c6c001a7601d5ef6eea333f7ac68d5",
+      "path": "internal/object/structural_editor_group_prepared.go",
+      "seam": "Status returns the Load error before envelope/collision checks and retains it through Store/public wrappers.",
+      "sha256": "59aebe5ecccaac4d237f92907a3479d0488f5c35b32e7d5aee4bd7d812841195"
+    }
+  ],
+  "edit": {
+    "after": "\t\t\tstatus,err:=f.api.StructuralEditorGroupStatus(f.ctx,lookup)\n\t\t\trequire.Error(t,err);require.Nil(t,status)\n\t\t\trequire.EqualError(t,err,\"migration intent: preparation not found\",\n\t\t\t\t\"a collision or other failure cannot stand in for an absent reservation\")\n",
+    "before": "\t\t\tstatus,err:=f.api.StructuralEditorGroupStatus(f.ctx,lookup)\n\t\t\trequire.Error(t,err);require.Nil(t,status)\n",
+    "occurrences": 1
+  },
+  "finding": {
+    "description": "Error plus nil from the valid-base Status lookup does not prove absence: an incorrectly reserved altered intent would produce a collision that also satisfies those assertions.",
+    "reviewer": "N /root/network_files"
+  },
+  "predecessor": {
+    "bytes": 27844,
+    "gitBlob": "360fac548df454eefd6dead765b68ad57c9e2f4c",
+    "sha256": "3b155b2b2db879d9b0eae4ab290e4c49c16601e034322e79ef989424de60c3b5"
+  },
+  "schema": "pinkha-structural-editor-store-fixture-absence-assertion-correction-v1",
+  "sourcePath": "internal/pinkha/migrationnative/structural_editor_store_test.go",
+  "status": "SOURCE_ONLY_STRONGER_ASSERTION_NOT_PARSED_COMPILED_OR_RUN",
+  "successor": {
+    "bytes": 27993,
+    "gitBlob": "dab0c7d7a1b402305bfee92cd5255cd69f2933af",
+    "sha256": "a3e81a4c01b155b564e84b5ea88c15797a07a5692091bb58eb82cc070b53a50e"
+  },
+  "unchanged": {
+    "allExistingAssertions": true,
+    "children": 6,
+    "oldMethodExclusions": true,
+    "parents": 4,
+    "production": true
+  },
+  "wholeForwardAndInverseExact": true
+}
