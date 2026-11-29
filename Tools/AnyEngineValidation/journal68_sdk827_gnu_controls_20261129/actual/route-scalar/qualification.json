@@ -1,0 +1,147 @@
+{
+  "schema": "pinkha-root-empty-route-scalar-qualification-v1",
+  "status": "QUALIFIED_43_SCALAR_CASES_ONLY",
+  "actualInvocation": {
+    "link_id": "link_6b037fa8537081919acb0c7a2cb11e3e",
+    "host_id": "host_299cf75f6b338ecd",
+    "interpreter": "python3",
+    "content": {
+      "gitBlob": "e69c7cda45a44fbdd42c5d648ec2042495c7ec6e",
+      "bytes": 21104,
+      "sha256": "3a982556f7a578b6d82e15dd889b98eedaa13e23d384d38394fb348604562925"
+    },
+    "filename": "verify_empty_ipv4_route_scalar.py",
+    "cwd": "/mnt/development/projects",
+    "timeout": 10,
+    "background": false,
+    "notify_telegram": false,
+    "notify_resend": false,
+    "cleanup": true,
+    "args": []
+  },
+  "sourcePeer": {
+    "gitBlob": "89db074cf72cc483b5dcfa7347939750ecc2905a",
+    "bytes": 2762,
+    "sha256": "24c72d4351ef6699663ba3fc0e7d5c9bad14426a78f88c44038ee137d85a2894"
+  },
+  "harness": {
+    "gitBlob": "e69c7cda45a44fbdd42c5d648ec2042495c7ec6e",
+    "bytes": 21104,
+    "sha256": "3a982556f7a578b6d82e15dd889b98eedaa13e23d384d38394fb348604562925"
+  },
+  "helper": {
+    "gitBlob": "717597f81388fff07f0abaf90c48c5c4194000c0",
+    "bytes": 358,
+    "sha256": "093eb74b6ffd2259abd3fd6feed2bd40a30224be886599ffd83bb799d8759362"
+  },
+  "fixtures": {
+    "gitBlob": "6705959f4a00782c258ad80bbcbd15ef14b721bd",
+    "bytes": 11088,
+    "sha256": "fa2709f67af4e76ab98a5ba23b530e2f8579feae979d0c377d0318098541e43a"
+  },
+  "originalTool": {
+    "gitBlob": "7202dc1bafe0494b8a97e292866297c1492226da",
+    "bytes": 2414,
+    "sha256": "41c4778641951b89df426702e6d819f05e4cdd9cf4f10a9ca45b87e06863d475"
+  },
+  "originalStdout": {
+    "gitBlob": "91e1d87a96891a8a51e3b3439365247e4609f266",
+    "bytes": 1581,
+    "sha256": "158073fd5859c6bdec0c54c08c1d420bae912f42b60a7ab49990c6fe91d0e252"
+  },
+  "originalProviderCommand": [
+    "python3",
+    "-c",
+    "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_46c239806d3b432b9bc23d17af3d9ef9/verify_empty_ipv4_route_scalar.py"
+  ],
+  "exitCode": 0,
+  "seconds": 0.06,
+  "actual": {
+    "accepted": 2,
+    "checked": 43,
+    "childProcesses": 0,
+    "compilerInvocations": 0,
+    "fixture": {
+      "bytes": 11088,
+      "gitBlob": "6705959f4a00782c258ad80bbcbd15ef14b721bd",
+      "sha256": "fa2709f67af4e76ab98a5ba23b530e2f8579feae979d0c377d0318098541e43a"
+    },
+    "goTestEvents": 0,
+    "helper": {
+      "bytes": 358,
+      "gitBlob": "717597f81388fff07f0abaf90c48c5c4194000c0",
+      "sha256": "093eb74b6ffd2259abd3fd6feed2bd40a30224be886599ffd83bb799d8759362"
+    },
+    "namespaceCalls": 0,
+    "networkCalls": 0,
+    "passedCases": [
+      "actual-fresh-namespace-zero-byte-table",
+      "upstream-exact-padded-header-only",
+      "space-only",
+      "tab-only",
+      "lf-only",
+      "cr-only",
+      "crlf-only",
+      "128-spaces",
+      "vertical-tab-only",
+      "form-feed-only",
+      "nul-only",
+      "header-no-final-lf",
+      "header-unpadded-lf",
+      "header-126-columns",
+      "header-128-columns",
+      "header-extra-lf",
+      "leading-lf-header",
+      "leading-space-header",
+      "header-crlf",
+      "header-extra-space-after-lf",
+      "header-swapped-field-names",
+      "header-misspelled-field",
+      "old-prefix-only",
+      "old-prefix-malformed",
+      "header-noncanonical-horizontal-padding",
+      "header-embedded-nul",
+      "header-unicode-space",
+      "external-route-with-header",
+      "external-route-without-header",
+      "loopback-route-with-header",
+      "loopback-route-without-header",
+      "header-and-whitespace-row",
+      "data-before-header",
+      "two-headers",
+      "none",
+      "integer-zero",
+      "boolean-false",
+      "bytes-empty",
+      "bytes-header",
+      "bytearray-header",
+      "str-subclass-empty",
+      "str-subclass-header",
+      "equality-spoof-object"
+    ],
+    "rejected": 41,
+    "schema": "pinkha-empty-ipv4-route-scalar-controls-v1",
+    "scope": "Only the pinned pure representation predicate was executed.",
+    "seconds": 0.000542723573744297,
+    "status": "PASS_SCALAR_ONLY_NO_NAMESPACE_OR_RUNTIME_ACCEPTANCE"
+  },
+  "qualification": {
+    "allOriginalPassedNamesExactlyMatch43DistinctFixtureCases": true,
+    "exactTwoPositiveAnd41Negative": true,
+    "wholeEmbeddedHelperAndFixtureBytesShaAndGitJoined": true,
+    "sourceOrderAndLimitsReviewed": true,
+    "reportedOutputCompleteAndValidJSON": true,
+    "producerImported": false,
+    "privateNamespaceReplayed": false,
+    "goOrNativeCompilerRan": false,
+    "currentSixGoTests": "NOT_RUN",
+    "allOtherCohortsNotImplied": true
+  },
+  "retention": {
+    "originalAttempt1AndDiagnosticUnmodified": true,
+    "noSourceOrCacheWrites": true,
+    "temporaryProviderScriptCleanupOnly": true
+  },
+  "scope": "Original successful Oracle scalar execution of the exact shared pure predicate; it does not qualify network syscall enforcement or causal/journal behavior."
+}

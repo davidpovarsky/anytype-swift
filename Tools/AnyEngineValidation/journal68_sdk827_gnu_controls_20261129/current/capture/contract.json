@@ -1,0 +1,319 @@
+{
+  "schema": "pinkha-journal68-sdk827-fixed-reuse-capture-contract-v1",
+  "status": "COMPLETE_SOURCE_READY_FOR_INDEPENDENT_REVIEW_NOT_RUNTIME_ACCEPTANCE",
+  "source": {
+    "gitBlob": "8bf96e1569fe6f6892007dae17782b9c1f4455ea",
+    "bytes": 966400,
+    "sha256": "7d8521b290ab992d745beb3fb7e83237611917c2ddb2d38321a68075de099e5b"
+  },
+  "packet": {
+    "gitBlob": "dd7cd0aa89ecf56719802f9b9244e66e80e5279b",
+    "bytes": 927162,
+    "sha256": "8569554a1907090332a613bc132d6bdb5c2c689f27bd8148a8e2f7b8ed10e641"
+  },
+  "inverse": {
+    "gitBlob": "70cf784a31454123ff04887fb6a66592b9e5b902",
+    "bytes": 60520,
+    "sha256": "0f4eaa086a71539721966b7810442b1690a6d62f40e2906e73a748c049fbe7c2"
+  },
+  "predecessor": {
+    "source": {
+      "gitBlob": "682c255a03271e654a0128f52426984fee6d3f11",
+      "bytes": 483867,
+      "sha256": "8028f699d858453f2d1648ca88aec79f15307644ea4eadfa02f5ec87ff37529b"
+    },
+    "actualQualification": {
+      "gitBlob": "7f313c75ab398431be1983f70c1308464b9ca1ab",
+      "bytes": 6709,
+      "sha256": "f7bdc3abd3cad10a697792467dc3e0f37060d141d886ae3dab74d9ca9908a027"
+    },
+    "preservedUnchanged": true
+  },
+  "invocation": {
+    "owner": "Root only",
+    "host": "torah-social",
+    "interpreter": "python3",
+    "filename": "capture_journal68_sdk827_inputs.py",
+    "arguments": [],
+    "sentinelOuterTimeoutSeconds": 60,
+    "background": false,
+    "oneAttemptOnly": true,
+    "noAutomaticRetry": true
+  },
+  "scope": {
+    "inputs": 2920,
+    "alreadyWholeByteQualified": 2920,
+    "unprovenBodies": 0,
+    "roles": {
+      "direct": 2006,
+      "module": 69,
+      "tool": 10,
+      "include": 5,
+      "toolSupport": 3,
+      "sdk": 827
+    },
+    "SDKFiles": 827,
+    "SDKDirectories": 57,
+    "SDKChildEntries": 883,
+    "fixedNamespaces": 701,
+    "modChecks": 69,
+    "wholeSourceBytes7738111": true,
+    "allNewJournalEvents": "NOT_RUN",
+    "GNU": "separate prerequisite; no GNU/loader discovery or execution"
+  },
+  "evidenceReuse": {
+    "qualifiedWitnesses": [
+      {
+        "index": 0,
+        "role": "prior-journal-external2087",
+        "rows": {
+          "gitBlob": "49149c890e0271e0f1b0240e0f69dda503d44778",
+          "bytes": 947610,
+          "sha256": "6ce8a5887d3f78f4b45b1ece5ea49cc8ebe5d634c842133172dcf5a2b9fc0d15"
+        },
+        "originalRaw": {
+          "gitBlob": "4bcf43115d1f5812cba837a83787b28a2cbfe7f3",
+          "bytes": 352443,
+          "sha256": "116589fbe7f4990eb329aaeaab4a04b8f8da4f3f37c5f88af05ca414ef5c21be"
+        },
+        "qualification": {
+          "gitBlob": "7f313c75ab398431be1983f70c1308464b9ca1ab",
+          "bytes": 6709,
+          "sha256": "f7bdc3abd3cad10a697792467dc3e0f37060d141d886ae3dab74d9ca9908a027"
+        }
+      },
+      {
+        "index": 1,
+        "role": "qualified-causal827-full2141",
+        "primary": {
+          "gitBlob": "ef39327a781edde80eaef52a87cad83d35c053fc",
+          "bytes": 1434344,
+          "sha256": "161a2e8a0647633d214dc8f8800b0c23aea1a74aabece62fa0ec53edec011bc1"
+        },
+        "qualification": {
+          "gitBlob": "826107dfad88876b4787105c70adc599b08f1075",
+          "bytes": 10365,
+          "sha256": "82109d494fab78830fc0d2fdcf39680b13ea7c8e840d58cf7262b76651b38adf"
+        }
+      }
+    ],
+    "shared1308HashesEqual": true,
+    "sharedMetadataSelection": "Use newest qualified causal full11 for all its2141 rows. Old C receipt provides the779 disjoint rows.",
+    "actualNewerPriorAtimeTransitions": [
+      {
+        "path": "/mnt/development/toolchains/go1.27.4/go/src/crypto/internal/fips140/pbkdf2/cast.go",
+        "oldMetadata11": [
+          "2064",
+          "4724683",
+          "33188",
+          "1001",
+          "1002",
+          "1",
+          "1158",
+          "8",
+          "1795838888864429346",
+          "1793651780000000000",
+          "1795390906599662658"
+        ],
+        "newerQualifiedMetadata11": [
+          "2064",
+          "4724683",
+          "33188",
+          "1001",
+          "1002",
+          "1",
+          "1158",
+          "8",
+          "1795936965546141131",
+          "1793651780000000000",
+          "1795390906599662658"
+        ]
+      },
+      {
+        "path": "/mnt/development/toolchains/go1.27.4/go/src/crypto/internal/fips140/pbkdf2/pbkdf2.go",
+        "oldMetadata11": [
+          "2064",
+          "4724684",
+          "33188",
+          "1001",
+          "1002",
+          "1",
+          "2530",
+          "8",
+          "1795838888865429352",
+          "1793651780000000000",
+          "1795390906599848419"
+        ],
+        "newerQualifiedMetadata11": [
+          "2064",
+          "4724684",
+          "33188",
+          "1001",
+          "1002",
+          "1",
+          "2530",
+          "8",
+          "1795936965547141137",
+          "1793651780000000000",
+          "1795390906599848419"
+        ]
+      }
+    ],
+    "executionGate": "Every selected prior full11 is matched to current discovery/open/path metadata. If only any of indices8–10 differ, a fresh whole expected bytes/SHA read is mandatory; first8 cannot differ, and all current11 remain exact before/open/after/final."
+  },
+  "sourceBinding": {
+    "currentGraph": {
+      "gitBlob": "7bfc9413db984ca8569e730820b7765dc5911c7d",
+      "bytes": 1209638,
+      "sha256": "971991ddcad58c1a84c1d6edd4d96c45d3871a9c5277e0f0af0a0871bf8ea0b0"
+    },
+    "currentSDKMap": {
+      "gitBlob": "99c640567edea4134e0bea3eae2460353eb1e9b1",
+      "bytes": 164235,
+      "sha256": "beaab7a0f5f97d1dbcb3e0cbb526663ffc652c4df22fb0a8ac18c12773963425"
+    },
+    "currentSDKQualification": {
+      "gitBlob": "b81499d14fd389fcda1e6cd3d70734ab4da6822e",
+      "bytes": 10450,
+      "sha256": "4a0ba7f7cd1fb5330183766e50d55e48c6ddd0082c15a91b4c1c785ce134e404"
+    },
+    "currentSelection": {
+      "gitBlob": "438b623ce14caf4f5803a4fd0dc92903fbe70c75",
+      "bytes": 9788,
+      "sha256": "dea71d0a02419c607ea6af32885d5bdf079d6c2625f2bc16b5283a3b17388fa1"
+    },
+    "currentProposal": {
+      "gitBlob": "5af6d4f1c346031e4c8000daaf0a562e1d405826",
+      "bytes": 36493,
+      "sha256": "602f064db0b330653cc780e330e6da9091b945383fe8541a70cd57ce80a1d163"
+    },
+    "sourceModes": "The complete original map retains7620600/650644 provenance modes. Actual staged files require0600 and private directories0700; no map mode is rewritten."
+  },
+  "filesystem": {
+    "sourceAnchors": [
+      [
+        "/mnt/development/toolchains/go1.27.4/go",
+        [
+          "2064",
+          "4718596",
+          "17917",
+          "1001",
+          "1002"
+        ]
+      ],
+      [
+        "/root/go/pkg/mod",
+        [
+          "2049",
+          "529231",
+          "16877",
+          "0",
+          "0"
+        ]
+      ],
+      [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate",
+        [
+          "2049",
+          "2898352",
+          "16832",
+          "0",
+          "0"
+        ]
+      ]
+    ],
+    "sourceNamespaces": 701,
+    "sourceRoot": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate",
+    "evidenceRoot": "/var/lib/pinkha-c-journal68-sdk827-inputs-20261129-capture1",
+    "parent": {
+      "path": "/var/lib",
+      "first5": [
+        "2049",
+        "83657",
+        "16877",
+        "0",
+        "0"
+      ]
+    },
+    "exactNewNames": [
+      "inputs.json.gz"
+    ],
+    "exclusiveDirectoryMode": "0700",
+    "exclusiveFileMode": "0600",
+    "newActualOwner": "Must be produced by successful exclusive creation, never guessed or supplied as a placeholder.",
+    "allSourceReads": "Fixed NOFOLLOW physical ancestors and NOATIME regular file descriptors, nlink1, full11. No recursive external filesystem discovery.",
+    "sourcePayloadWrites": 0
+  },
+  "bounds": {
+    "workAndSuccessfulPostFlushSeconds": 45,
+    "outerAlarmSeconds": 50,
+    "sentinelSeconds": 60,
+    "ASBytes": 268435456,
+    "sampledRSSBytes": 134217728,
+    "CPUSeconds": [
+      43,
+      45
+    ],
+    "openFDLimit": 32,
+    "trackedOpenFDLimit": 24,
+    "totalSourceBytesReadMaximum": 134217728,
+    "individualSourceBytesMaximum": 67108864,
+    "maximumQualifiedNamespaceCount": 8000,
+    "actualFixedNamespaceCount": 701,
+    "rawResultBytesMaximum": 4194304,
+    "gzipBytesMaximum": 4194304,
+    "ownedEvidenceAllocatedBytesMaximum": 8388608,
+    "finalStdoutBytesMaximum": 16384,
+    "rootInitialFreeBytes": 1082130432,
+    "rootLiveFreeBytes": 1073741824
+  },
+  "ordering": [
+    "Validate exact whole embedded packet and closed2920 paths, two qualified predecessor witnesses, role counts and701 ancestor identities.",
+    "Require fixed host/root NOATIME authority and unchanged initial ROOT1GiB+8MiB reservation; require fresh output absence.",
+    "Census exactly827 SDK files and57 directories with bounded incremental name/type checks; reject every additional or missing member.",
+    "Scan all2920 current metadata rows before any source payload read. Require first8 exact; enumerate only explicit timestamp refreshes; admit all expected refresh bytes plus each EOF request within128MiB.",
+    "Reuse qualified byte pins only when full11 is unchanged. Otherwise read/hash that exact fixed file once and require expected bytes/SHA plus before/open/after/path current11 equality.",
+    "Check all69 original GoModSum controls. Recheck every source full11, all SDK names/directory metadata, three source roots and701 ancestor owners before retention.",
+    "Encode complete provisional raw JSON and gzip within4MiB each; create only fresh0700 root and0600 inputs.json.gz, reserve charged blocks, fsync file/directory/parent, whole NOATIME readback.",
+    "Recheck every source metadata row and complete SDK census after the actual evidence write, then exact owned gzip/root full11, allocation, live ROOT, descriptor closure, deadlines and RSS.",
+    "Emit bounded pointer stdout, recheck live resources/deadlines after flush, and exit0 only on success. Original successful job plus complete pointer and complete gzip/raw/member reconstruction are mandatory."
+  ],
+  "resultProtocol": {
+    "rawSchema": "pinkha-c-journal68-sdk827-full11-reuse-observation-v1",
+    "rawSuccessStatus": "PASS_SDK827_PUBLIC_INPUT_REUSE_NOT_RUNTIME_ACCEPTANCE",
+    "rawIsProvisionalUntilOriginalJobAndPostWritePointerJoin": true,
+    "pointerSchema": "pinkha-c-journal68-sdk827-owned-input-capture-v1",
+    "pointerSuccessStatus": "PASS_SDK827_PUBLIC_INPUT_CAPTURE_NOT_RUNTIME_ACCEPTANCE",
+    "currentMetadataReconstruction": "For each packet row start with retainedMetadata11. A reusedRows one-item index retains all11 exactly. A refreshedRows entry [index,current11,changedIndices] replaces the entire metadata tuple after its fixed whole bytes/SHA are freshly checked. The two lists must be disjoint and cover exactly2920. newRows is exactly[].",
+    "dataFields": "Raw contains allInputPinsSHA256 over [index,bytes,SHA,current11], role/witness pins, exact701 namespace owner rows, three source-root full11, and57 full directory identities for the closed827 SDK census. No large NS integer is serialized through a floating-point representation.",
+    "capturePin": "Final stdout supplies exact gzip path/length/SHA/full11 and raw length/SHA, exclusive directory full11/first5, allocated bytes, fsync and complete readback flags.",
+    "originalJob": "Require original succeeded, exit0, nontruncated complete stdout, no provider error; pointer success, postCaptureInputAudit and postCaptureSDKMembershipAudit true, all FDs closed, complete gzip/raw hashes and structural data join. A PASS raw file or pointer alone is insufficient.",
+    "boundedRetrieval": "Root may retrieve the single succeeded exact gzip in fixed <=49152-byte chunks using the existing bounded NOATIME reader pattern after its actual full11/hash pin exists; no re-observation of sources is needed. Complete original chunk responses and whole gzip/raw hashes are required.",
+    "runtimeRelease": false
+  },
+  "failure": {
+    "status": "FAIL_CAPTURE_UNQUALIFIED",
+    "rawStatus": "FAIL_NO_INPUT_ADMISSION",
+    "newArtifactsMayContainOnlyACompleteBoundedUnqualifiedFailureRecord": true,
+    "originalSourceUntouched": true,
+    "noCleanupOrOverwrite": true,
+    "allPriorFailuresPreserved": true,
+    "automaticRetry": false
+  },
+  "notGranted": [
+    "GNU metadata or loader acceptance",
+    "journal68 compiler/test execution",
+    "any cache-byte replay or cache mutation",
+    "physical or tmpfs runtime resource waiver",
+    "Native11/C16/Swift/causal behavior acceptance",
+    "archive or retirement"
+  ],
+  "sourceWork": {
+    "hostCalls": 0,
+    "pythonParses": 0,
+    "imports": 0,
+    "children": 0,
+    "compilerInvocations": 0,
+    "testEvents": 0
+  }
+}

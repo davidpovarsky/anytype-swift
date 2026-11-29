@@ -1,0 +1,2983 @@
+{
+  "schema": "pinkha-journal68-gnu-dependency-probe-packet-v1",
+  "status": "SOURCE_ONLY_FIXED_PROBE_INPUTS_NOT_EXECUTED",
+  "platform": {
+    "goVersion": "go1.27.4",
+    "GOOS": "linux",
+    "GOARCH": "arm64",
+    "CGO_ENABLED": "1",
+    "configuredCC": "/usr/bin/aarch64-linux-gnu-gcc-13"
+  },
+  "sourceInputQualification": {
+    "gitBlob": "8c625d83ce7979905492c4611e23e94b0c95c521",
+    "bytes": 3742,
+    "sha256": "6e4529cb1ced40201b8784122fec92d0fd470556dec30f5c1fb8e2c17e7ad374"
+  },
+  "sourceInputManifest": {
+    "gitBlob": "36a7ec3d42f85a05ff15d95ccc7d829b28cb338d",
+    "bytes": 18880,
+    "sha256": "40708288bc62bdb6b6d3714b4f02636694f66e4cc97e04704f11de9e4b5a6ac8"
+  },
+  "selectedSources": [
+    {
+      "metadataField": "CgoFiles",
+      "relativePath": "cgo.go",
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/cgo.go",
+      "bytes": 1324,
+      "sha256": "dbe71d01a3a36c3d6dd4d92e352746e53db763befe745d16feea28db042d80b1",
+      "metadata11": [
+        "2064",
+        "4729808",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "1324",
+        "8",
+        "1795915071313392927",
+        "1793651780000000000",
+        "1795390907790178962"
+      ],
+      "gitBlob": "1b87fcc8ec594fc5399f9073ef39bf7492332949",
+      "bodyWitness": {
+        "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+        "row": 0
+      }
+    },
+    {
+      "metadataField": "CFiles",
+      "relativePath": "gcc_clearenv.c",
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_clearenv.c",
+      "bytes": 369,
+      "sha256": "da44bed2687f91000fe7c79f73a28987737f15de4fbf0170c4ed05ac79e22df5",
+      "metadata11": [
+        "2064",
+        "4729819",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "369",
+        "8",
+        "1795915071321392976",
+        "1793651780000000000",
+        "1795390907792094974"
+      ],
+      "gitBlob": "c4f69c1e002c92f21c39ed05a538a72d0c8f406b",
+      "bodyWitness": {
+        "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+        "row": 1
+      }
+    },
+    {
+      "metadataField": "CFiles",
+      "relativePath": "gcc_context.c",
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_context.c",
+      "bytes": 470,
+      "sha256": "f117768145b8a31967300073bcb4a23af306b11d1cdf2facf0c438f0760058b6",
+      "metadata11": [
+        "2064",
+        "4729820",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "470",
+        "8",
+        "1795915071322392982",
+        "1793651780000000000",
+        "1795390907792294135"
+      ],
+      "gitBlob": "b647c99a982539199f5c1e0f16bb143cfef67165",
+      "bodyWitness": {
+        "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+        "row": 2
+      }
+    },
+    {
+      "metadataField": "CFiles",
+      "relativePath": "gcc_fatalf.c",
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_fatalf.c",
+      "bytes": 781,
+      "sha256": "d52b599bac24a900c803f1cec6027d5187887781d4546835b5ef8c8448342552",
+      "metadata11": [
+        "2064",
+        "4729821",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "781",
+        "8",
+        "1795915071322392982",
+        "1793651780000000000",
+        "1795390907792470976"
+      ],
+      "gitBlob": "2754414fc11b75f438750eccc76eb819f9a58ecd",
+      "bodyWitness": {
+        "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+        "row": 3
+      }
+    },
+    {
+      "metadataField": "CFiles",
+      "relativePath": "gcc_libinit_unix.c",
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_libinit_unix.c",
+      "bytes": 6903,
+      "sha256": "463c60b9c923ba99aaf2600c97f6697d8dc102d984591b7c8424d1b9a82f455a",
+      "metadata11": [
+        "2064",
+        "4729823",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "6903",
+        "16",
+        "1795915071325393001",
+        "1793651780000000000",
+        "1795390907792881819"
+      ],
+      "gitBlob": "8024fa8dc2f730f991e397af93ad02e811b3d09c",
+      "bodyWitness": {
+        "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+        "row": 4
+      }
+    },
+    {
+      "metadataField": "CFiles",
+      "relativePath": "gcc_mmap.c",
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_mmap.c",
+      "bytes": 916,
+      "sha256": "d8ece6e6a4385bf0449ab50c51887946e39c49bd6d43b3a5f3757a7546c73c96",
+      "metadata11": [
+        "2064",
+        "4729829",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "916",
+        "8",
+        "1795915071351393161",
+        "1793651780000000000",
+        "1795390907794005705"
+      ],
+      "gitBlob": "eb710a039d4e0569ccc83673f53c4db90cf07898",
+      "bodyWitness": {
+        "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+        "row": 5
+      }
+    },
+    {
+      "metadataField": "CFiles",
+      "relativePath": "gcc_setenv.c",
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_setenv.c",
+      "bytes": 487,
+      "sha256": "120a9a088f87be81a95270eff8dc431fc112a1d1b803c72176c469379eb0f96f",
+      "metadata11": [
+        "2064",
+        "4729833",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "487",
+        "8",
+        "1795915071354393179",
+        "1793651780000000000",
+        "1795390907794703469"
+      ],
+      "gitBlob": "47caa4b00ae9a7c06a54ea77d64571c2f811d760",
+      "bodyWitness": {
+        "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+        "row": 6
+      }
+    },
+    {
+      "metadataField": "CFiles",
+      "relativePath": "gcc_sigaction.c",
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_sigaction.c",
+      "bytes": 2257,
+      "sha256": "fc4101848860a0eabbb5120a2d628abce95b01b438849ec8d14e003b516c2712",
+      "metadata11": [
+        "2064",
+        "4729834",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "2257",
+        "8",
+        "1795915071354393179",
+        "1793651780000000000",
+        "1795390907794876030"
+      ],
+      "gitBlob": "f7a10df0f7244905b9315ff6de539d6ca1db0489",
+      "bodyWitness": {
+        "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+        "row": 7
+      }
+    },
+    {
+      "metadataField": "CFiles",
+      "relativePath": "gcc_traceback.c",
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_traceback.c",
+      "bytes": 1561,
+      "sha256": "1a51727ac7da836a98eb4987c897a1e1f7c73922c0de1a74b93add8ec0ddece7",
+      "metadata11": [
+        "2064",
+        "4729835",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "1561",
+        "8",
+        "1795915071355393186",
+        "1793651780000000000",
+        "1795390907795033631"
+      ],
+      "gitBlob": "c6643a1e53adbeccd4fd61c4411dba13ac00a78c",
+      "bodyWitness": {
+        "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+        "row": 8
+      }
+    },
+    {
+      "metadataField": "CFiles",
+      "relativePath": "gcc_unix.c",
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_unix.c",
+      "bytes": 1380,
+      "sha256": "d0857eeb3d4173371d214b4f603eacea3f9a148665b9125f559cef311e0b2b2c",
+      "metadata11": [
+        "2064",
+        "4729836",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "1380",
+        "8",
+        "1795915071355393186",
+        "1793651780000000000",
+        "1795390907795234312"
+      ],
+      "gitBlob": "f606675339911cd129f527be0015fa0ca2b10aff",
+      "bodyWitness": {
+        "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+        "row": 9
+      }
+    },
+    {
+      "metadataField": "CFiles",
+      "relativePath": "gcc_util.c",
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_util.c",
+      "bytes": 1498,
+      "sha256": "bd338fbcf4b2e916072f2d22f050ba533b4fc0f1f698338c101c22506a823847",
+      "metadata11": [
+        "2064",
+        "4729837",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "1498",
+        "8",
+        "1795915071356393192",
+        "1793651780000000000",
+        "1795390907795394233"
+      ],
+      "gitBlob": "bb81e5b14fcc34d9134fc34442985eeddd052e53",
+      "bodyWitness": {
+        "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+        "row": 10
+      }
+    },
+    {
+      "metadataField": "CFiles",
+      "relativePath": "linux_syscall.c",
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/linux_syscall.c",
+      "bytes": 1925,
+      "sha256": "fb53e53bc37d5ba8f8df641e4f6e0abd705e3eae7815ccc87f55911d20c36133",
+      "metadata11": [
+        "2064",
+        "4729844",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "1925",
+        "8",
+        "1795915071360393216",
+        "1793651780000000000",
+        "1795390907796738201"
+      ],
+      "gitBlob": "0ea2da719a982f39acb84be19997566052755374",
+      "bodyWitness": {
+        "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+        "row": 11
+      }
+    },
+    {
+      "metadataField": "CFiles",
+      "relativePath": "pthread_unix.c",
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/pthread_unix.c",
+      "bytes": 3765,
+      "sha256": "2cb8a2e3477953df2c36d09821a568f660eda558a23fb4aa3601e33cf13c0938",
+      "metadata11": [
+        "2064",
+        "4729848",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "3765",
+        "8",
+        "1795915071363393235",
+        "1793651780000000000",
+        "1795390907797450126"
+      ],
+      "gitBlob": "d38045fdaa30605d06020ebb7c4912d801715be1",
+      "bodyWitness": {
+        "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+        "row": 12
+      }
+    },
+    {
+      "metadataField": "HFiles",
+      "relativePath": "abi_arm64.h",
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/abi_arm64.h",
+      "bytes": 1531,
+      "sha256": "ea02dbdbe31f446716c290bbeb5b98f940ab71c1756c5a7da68711ef73e2b3ec",
+      "metadata11": [
+        "2064",
+        "4729789",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "1531",
+        "8",
+        "1795915071295392816",
+        "1793651780000000000",
+        "1795390907786876743"
+      ],
+      "gitBlob": "e2b5e6d0be99ec28e65812f3574afe73858f9b95",
+      "bodyWitness": {
+        "gitBlob": "e2b5e6d0be99ec28e65812f3574afe73858f9b95"
+      }
+    },
+    {
+      "metadataField": "HFiles",
+      "relativePath": "abi_ppc64x.h",
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/abi_ppc64x.h",
+      "bytes": 6709,
+      "sha256": "c805863eed3ec9d923afa76fb1948b6a3206cc55169ac9286537149671122d29",
+      "metadata11": [
+        "2064",
+        "4729791",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "6709",
+        "16",
+        "1795915071296392822",
+        "1793651780000000000",
+        "1795390907787224665"
+      ],
+      "gitBlob": "245a5266f6e9faaff304b6b54b2d10efb00ba6ed",
+      "bodyWitness": {
+        "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+        "row": 13
+      }
+    },
+    {
+      "metadataField": "HFiles",
+      "relativePath": "libcgo.h",
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/libcgo.h",
+      "bytes": 4652,
+      "sha256": "d59ac8da619bbdb65241f80e72902d3a9201173b7c2318eddfebf7f83c81da56",
+      "metadata11": [
+        "2064",
+        "4729841",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "4652",
+        "16",
+        "1795915071358393204",
+        "1793651780000000000",
+        "1795390907796110438"
+      ],
+      "gitBlob": "24475b7c434dccf1811a837ba8ee971c4cee3003",
+      "bodyWitness": {
+        "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+        "row": 14
+      }
+    },
+    {
+      "metadataField": "HFiles",
+      "relativePath": "libcgo_unix.h",
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/libcgo_unix.h",
+      "bytes": 363,
+      "sha256": "02f5c29c7af63d9791a579c254e063ee503c915f7fa8c5d4ebe033e72ad43fc9",
+      "metadata11": [
+        "2064",
+        "4729842",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "363",
+        "8",
+        "1795915071359393210",
+        "1793651780000000000",
+        "1795390907796354239"
+      ],
+      "gitBlob": "c765f6cb324155d0c6ee09bd15a1e80b9104cc7f",
+      "bodyWitness": {
+        "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+        "row": 15
+      }
+    },
+    {
+      "metadataField": "SFiles",
+      "relativePath": "gcc_arm64.S",
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_arm64.S",
+      "bytes": 1789,
+      "sha256": "d57a3bdbc4b2dca74a4a0fa834e1dbb916abc237e9a1f08855f5274bcb884514",
+      "metadata11": [
+        "2064",
+        "4729818",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "1789",
+        "8",
+        "1795915071320392970",
+        "1793651780000000000",
+        "1795390907791943053"
+      ],
+      "gitBlob": "865f67c38f3150fc948892d17f0d316609adcaba",
+      "bodyWitness": {
+        "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+        "row": 16
+      }
+    },
+    {
+      "metadataField": "CgoFiles",
+      "relativePath": "cgo_linux.go",
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/net/cgo_linux.go",
+      "bytes": 642,
+      "sha256": "f4fd072f69752ab9cd08f3117edf2b0b18bb1860030b78c02e740c6f0b1da643",
+      "metadata11": [
+        "2064",
+        "4728894",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "642",
+        "8",
+        "1795915064805352778",
+        "1793651780000000000",
+        "1795390907592253988"
+      ],
+      "gitBlob": "de6e87f17622df6a46a73c1b99ae2e21be6672c4",
+      "bodyWitness": {
+        "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+        "row": 17
+      }
+    },
+    {
+      "metadataField": "CgoFiles",
+      "relativePath": "cgo_resnew.go",
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/net/cgo_resnew.go",
+      "bytes": 580,
+      "sha256": "effefda66ef7cd9ddbbe2afd0f0866afd383c1c8a7d97abfb154bd6110091f9f",
+      "metadata11": [
+        "2064",
+        "4728897",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "580",
+        "8",
+        "1795915064807352791",
+        "1793651780000000000",
+        "1795390907592822191"
+      ],
+      "gitBlob": "3f21c5c4c4fd5bb899cbe9a174b681c905f45c5a",
+      "bodyWitness": {
+        "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+        "row": 18
+      }
+    },
+    {
+      "metadataField": "CgoFiles",
+      "relativePath": "cgo_socknew.go",
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/net/cgo_socknew.go",
+      "bytes": 753,
+      "sha256": "7cf6c80df52eb48299bdf38c80d45bcba058a34a11e863a19b33557fd276d92f",
+      "metadata11": [
+        "2064",
+        "4728899",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "753",
+        "8",
+        "1795915064808352797",
+        "1793651780000000000",
+        "1795390907593126033"
+      ],
+      "gitBlob": "fbb9e10f3401967f2018f477392fb8428f7df752",
+      "bodyWitness": {
+        "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+        "row": 19
+      }
+    },
+    {
+      "metadataField": "CgoFiles",
+      "relativePath": "cgo_unix_cgo.go",
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/net/cgo_unix_cgo.go",
+      "bytes": 2482,
+      "sha256": "3beda011e6a0c1dcd5b0c1d1c99518dfd9cb9747487118504faae19237d2dc87",
+      "metadata11": [
+        "2064",
+        "4728904",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "2482",
+        "8",
+        "1795915064812352821",
+        "1793651780000000000",
+        "1795390907594021839"
+      ],
+      "gitBlob": "c4b8197c620458fa9871ed872a5133730c668b79",
+      "bodyWitness": {
+        "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+        "row": 20
+      }
+    },
+    {
+      "metadataField": "CgoFiles",
+      "relativePath": "cgo_unix_cgo_res.go",
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/net/cgo_unix_cgo_res.go",
+      "bytes": 892,
+      "sha256": "5814ebb62a461d257956c789b0284f9b27efe32836557dc1869db32b29bd5ba8",
+      "metadata11": [
+        "2064",
+        "4728905",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "892",
+        "8",
+        "1795915064813352828",
+        "1793651780000000000",
+        "1795390907594207520"
+      ],
+      "gitBlob": "c5f30238a13c8f0ce25f1b0656725ef04c00e965",
+      "bodyWitness": {
+        "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+        "row": 21
+      }
+    }
+  ],
+  "selectedSourceCounts": {
+    "total": 23,
+    "bytes": 44029,
+    "cgoGo": 6,
+    "c": 12,
+    "header": 4,
+    "gnuAssembly": 1
+  },
+  "exactMetadataPackages": [
+    {
+      "Dir": "/mnt/development/toolchains/go1.27.4/go/src/net",
+      "ImportPath": "net",
+      "CgoFiles": [
+        "cgo_linux.go",
+        "cgo_resnew.go",
+        "cgo_socknew.go",
+        "cgo_unix_cgo.go",
+        "cgo_unix_cgo_res.go"
+      ],
+      "CFiles": [],
+      "HFiles": [],
+      "SFiles": [],
+      "CgoCFLAGS": [
+        "-fno-stack-protector"
+      ],
+      "CgoCPPFLAGS": [],
+      "CgoLDFLAGS": [
+        "-lresolv"
+      ],
+      "CgoPkgConfig": [],
+      "CXXFiles": [],
+      "MFiles": [],
+      "FFiles": []
+    },
+    {
+      "Dir": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+      "ImportPath": "runtime/cgo",
+      "CgoFiles": [
+        "cgo.go"
+      ],
+      "CFiles": [
+        "gcc_clearenv.c",
+        "gcc_context.c",
+        "gcc_fatalf.c",
+        "gcc_libinit_unix.c",
+        "gcc_mmap.c",
+        "gcc_setenv.c",
+        "gcc_sigaction.c",
+        "gcc_traceback.c",
+        "gcc_unix.c",
+        "gcc_util.c",
+        "linux_syscall.c",
+        "pthread_unix.c"
+      ],
+      "HFiles": [
+        "abi_arm64.h",
+        "abi_ppc64x.h",
+        "libcgo.h",
+        "libcgo_unix.h"
+      ],
+      "SFiles": [
+        "asm_arm64.s",
+        "gcc_arm64.S"
+      ],
+      "CgoCFLAGS": [
+        "-Wall",
+        "-Werror",
+        "-fno-stack-protector",
+        "-Wdeclaration-after-statement",
+        "-std=gnu90"
+      ],
+      "CgoCPPFLAGS": [],
+      "CgoLDFLAGS": [
+        "-lpthread"
+      ],
+      "CgoPkgConfig": [],
+      "CXXFiles": [],
+      "MFiles": [],
+      "FFiles": []
+    }
+  ],
+  "definingGoSources": {
+    "exec": {
+      "gitBlob": "a1647e56a4a681919fa8acf37dea1bce56371c6b",
+      "bytes": 116116,
+      "sha256": "2fb323edc6a7643afd74aa757b01e528f6da4857de5984e8e1e66c461b29b534"
+    },
+    "gcc": {
+      "key": "c_journal68_go_cgo_gcc",
+      "gitBlob": "b8b8d6baec65543f239ccacf88d4ec8919a80ebb",
+      "bytes": 100926,
+      "sha256": "ddb5b7cd1679b327e45968fe163315811fefddd3e5f748b980f1e874e876bb24"
+    },
+    "out": {
+      "key": "c_journal68_go_cgo_out",
+      "gitBlob": "17900c7159bc962328b9162df44a95d148b3af6a",
+      "bytes": 64142,
+      "sha256": "28d13fe56f2bf5449d51b59f276f4458d83b8abe33df64ce0cbf3b4669c51eb4"
+    }
+  },
+  "preambleDerivation": {
+    "method": "Take the unique immediately preceding block-comment content of import C in each of the six retained exact sources; preserve every non-directive byte and replace each ASCII #cgo whitespace directive line with an empty line as ProcessCgoDirectives does. This is a fixed header probe body, not a claim of running cgo's AST/comment normalizer.",
+    "preambles": [
+      {
+        "package": "net",
+        "path": "/mnt/development/toolchains/go1.27.4/go/src/net/cgo_linux.go",
+        "source": {
+          "gitBlob": "de6e87f17622df6a46a73c1b99ae2e21be6672c4",
+          "bytes": 642,
+          "sha256": "f4fd072f69752ab9cd08f3117edf2b0b18bb1860030b78c02e740c6f0b1da643",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 17
+          }
+        },
+        "commentByteRange": [
+          213,
+          233
+        ],
+        "literalComment": "\n#include <netdb.h>\n",
+        "comment": {
+          "bytes": 20,
+          "sha256": "50b0e468d7ff2e2cf3a3dc98de922ddd7321dcadf4dd7c93906492a1cd86bc89",
+          "gitBlob": "5fbd70198af0afec0c23b68dee5948affe38fff8"
+        },
+        "directiveLinesBlanked": [],
+        "cleanedPreamble": "\n#include <netdb.h>\n",
+        "cleaned": {
+          "bytes": 20,
+          "sha256": "50b0e468d7ff2e2cf3a3dc98de922ddd7321dcadf4dd7c93906492a1cd86bc89",
+          "gitBlob": "5fbd70198af0afec0c23b68dee5948affe38fff8"
+        }
+      },
+      {
+        "package": "net",
+        "path": "/mnt/development/toolchains/go1.27.4/go/src/net/cgo_resnew.go",
+        "source": {
+          "gitBlob": "3f21c5c4c4fd5bb899cbe9a174b681c905f45c5a",
+          "bytes": 580,
+          "sha256": "effefda66ef7cd9ddbbe2afd0f0866afd383c1c8a7d97abfb154bd6110091f9f",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 18
+          }
+        },
+        "commentByteRange": [
+          247,
+          315
+        ],
+        "literalComment": "\n#include <sys/types.h>\n#include <sys/socket.h>\n\n#include <netdb.h>\n",
+        "comment": {
+          "bytes": 68,
+          "sha256": "abff4dd11f65d5334b4b6820f26090b73f3daabed2bb6b3ea715220ea4fd9a5d",
+          "gitBlob": "b4dfbe656106b23ad1fead2718931f12b0e1e99c"
+        },
+        "directiveLinesBlanked": [],
+        "cleanedPreamble": "\n#include <sys/types.h>\n#include <sys/socket.h>\n\n#include <netdb.h>\n",
+        "cleaned": {
+          "bytes": 68,
+          "sha256": "abff4dd11f65d5334b4b6820f26090b73f3daabed2bb6b3ea715220ea4fd9a5d",
+          "gitBlob": "b4dfbe656106b23ad1fead2718931f12b0e1e99c"
+        }
+      },
+      {
+        "package": "net",
+        "path": "/mnt/development/toolchains/go1.27.4/go/src/net/cgo_socknew.go",
+        "source": {
+          "gitBlob": "fbb9e10f3401967f2018f477392fb8428f7df752",
+          "bytes": 753,
+          "sha256": "7cf6c80df52eb48299bdf38c80d45bcba058a34a11e863a19b33557fd276d92f",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 19
+          }
+        },
+        "commentByteRange": [
+          234,
+          307
+        ],
+        "literalComment": "\n#include <sys/types.h>\n#include <sys/socket.h>\n\n#include <netinet/in.h>\n",
+        "comment": {
+          "bytes": 73,
+          "sha256": "a1aed1e806d91b8370364460e3b6b58a576c2eee3192783c06a7e1040684ca4f",
+          "gitBlob": "1af449185835f1f4f43b83ccd57284b8849578f1"
+        },
+        "directiveLinesBlanked": [],
+        "cleanedPreamble": "\n#include <sys/types.h>\n#include <sys/socket.h>\n\n#include <netinet/in.h>\n",
+        "cleaned": {
+          "bytes": 73,
+          "sha256": "a1aed1e806d91b8370364460e3b6b58a576c2eee3192783c06a7e1040684ca4f",
+          "gitBlob": "1af449185835f1f4f43b83ccd57284b8849578f1"
+        }
+      },
+      {
+        "package": "net",
+        "path": "/mnt/development/toolchains/go1.27.4/go/src/net/cgo_unix_cgo.go",
+        "source": {
+          "gitBlob": "c4b8197c620458fa9871ed872a5133730c668b79",
+          "bytes": 2482,
+          "sha256": "3beda011e6a0c1dcd5b0c1d1c99518dfd9cb9747487118504faae19237d2dc87",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 20
+          }
+        },
+        "commentByteRange": [
+          220,
+          724
+        ],
+        "literalComment": "\n#define _GNU_SOURCE 1\n\n#cgo CFLAGS: -fno-stack-protector\n#include <sys/types.h>\n#include <sys/socket.h>\n#include <netinet/in.h>\n#include <netdb.h>\n#include <unistd.h>\n#include <string.h>\n#include <stdlib.h>\n\n#ifndef EAI_NODATA\n#define EAI_NODATA -5\n#endif\n\n// If nothing else defined EAI_ADDRFAMILY, make sure it has a value.\n#ifndef EAI_ADDRFAMILY\n#define EAI_ADDRFAMILY -9\n#endif\n\n// If nothing else defined EAI_OVERFLOW, make sure it has a value.\n#ifndef EAI_OVERFLOW\n#define EAI_OVERFLOW -12\n#endif\n",
+        "comment": {
+          "bytes": 504,
+          "sha256": "f0318f1fdfae1d45cc2055ebe629c89252067157e47ec02f770402714ab3aeb7",
+          "gitBlob": "b4928d576f28c525786cc4e99f2f2384d4d5372d"
+        },
+        "directiveLinesBlanked": [
+          {
+            "line": 4,
+            "literal": "#cgo CFLAGS: -fno-stack-protector"
+          }
+        ],
+        "cleanedPreamble": "\n#define _GNU_SOURCE 1\n\n\n#include <sys/types.h>\n#include <sys/socket.h>\n#include <netinet/in.h>\n#include <netdb.h>\n#include <unistd.h>\n#include <string.h>\n#include <stdlib.h>\n\n#ifndef EAI_NODATA\n#define EAI_NODATA -5\n#endif\n\n// If nothing else defined EAI_ADDRFAMILY, make sure it has a value.\n#ifndef EAI_ADDRFAMILY\n#define EAI_ADDRFAMILY -9\n#endif\n\n// If nothing else defined EAI_OVERFLOW, make sure it has a value.\n#ifndef EAI_OVERFLOW\n#define EAI_OVERFLOW -12\n#endif\n",
+        "cleaned": {
+          "bytes": 471,
+          "sha256": "682735fb13a9e77e7aee5e4ea0411940eefdced8f3f156384ab902ddabff55df",
+          "gitBlob": "04df150a332bb345f39a1ccb7cebb6030f906340"
+        }
+      },
+      {
+        "package": "net",
+        "path": "/mnt/development/toolchains/go1.27.4/go/src/net/cgo_unix_cgo_res.go",
+        "source": {
+          "gitBlob": "c5f30238a13c8f0ce25f1b0656725ef04c00e965",
+          "bytes": 892,
+          "sha256": "5814ebb62a461d257956c789b0284f9b27efe32836557dc1869db32b29bd5ba8",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 21
+          }
+        },
+        "commentByteRange": [
+          282,
+          501
+        ],
+        "literalComment": "\n#include <sys/types.h>\n#include <sys/socket.h>\n#include <netinet/in.h>\n#include <netdb.h>\n#include <unistd.h>\n#include <string.h>\n#include <arpa/nameser.h>\n#include <resolv.h>\n\n#cgo !android,!openbsd LDFLAGS: -lresolv\n",
+        "comment": {
+          "bytes": 219,
+          "sha256": "5fa643d40f9950cc5e6c95f40b2ff0030927f11f402b39125b8fc296dd43ce44",
+          "gitBlob": "a76d5d783653a64ca22df1b6e6d6ee4f8d34585b"
+        },
+        "directiveLinesBlanked": [
+          {
+            "line": 11,
+            "literal": "#cgo !android,!openbsd LDFLAGS: -lresolv"
+          }
+        ],
+        "cleanedPreamble": "\n#include <sys/types.h>\n#include <sys/socket.h>\n#include <netinet/in.h>\n#include <netdb.h>\n#include <unistd.h>\n#include <string.h>\n#include <arpa/nameser.h>\n#include <resolv.h>\n\n\n",
+        "cleaned": {
+          "bytes": 179,
+          "sha256": "c0a94a33b4f4117b2fdfa975c53c3c9b60bc017ad1c84c4c7dbdde6a4029407e",
+          "gitBlob": "fd565688cf7e777cca0043abfe59f48ea5b9bf50"
+        }
+      },
+      {
+        "package": "runtime/cgo",
+        "path": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/cgo.go",
+        "source": {
+          "gitBlob": "1b87fcc8ec594fc5399f9073ef39bf7492332949",
+          "bytes": 1324,
+          "sha256": "dbe71d01a3a36c3d6dd4d92e352746e53db763befe745d16feea28db042d80b1",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 0
+          }
+        },
+        "commentByteRange": [
+          323,
+          1158
+        ],
+        "literalComment": "\n\n#cgo darwin,!arm64 LDFLAGS: -lpthread\n#cgo dragonfly LDFLAGS: -lpthread\n#cgo freebsd LDFLAGS: -lpthread\n#cgo android LDFLAGS: -llog\n#cgo !android,linux LDFLAGS: -lpthread\n#cgo netbsd LDFLAGS: -lpthread\n#cgo openbsd LDFLAGS: -lpthread\n#cgo aix LDFLAGS: -Wl,-berok\n\n// Use -fno-stack-protector to avoid problems locating the\n// proper support functions. See issues #52919, #54313, #58385.\n// Use -Wdeclaration-after-statement because some CI builds use it.\n#cgo CFLAGS: -Wall -Werror -fno-stack-protector -Wdeclaration-after-statement\n\n// Use -std=gnu90 to maintain portability;\n// we don't use c90 because that doesn't permit C++ line comments,\n// which is just too painful.\n// We don't do it on windows-386 because it causes test failures.\n#cgo (!windows||!386) CFLAGS: -std=gnu90\n\n#cgo solaris CPPFLAGS: -D_POSIX_PTHREAD_SEMANTICS\n\n",
+        "comment": {
+          "bytes": 835,
+          "sha256": "0d0865b8c3a93095fb19b38c0e5a2abcf8c24ff4c5cb7a540e290ffdd9d02821",
+          "gitBlob": "9e53498a2c8e88f4a898abadbddbf9691552e6f4"
+        },
+        "directiveLinesBlanked": [
+          {
+            "line": 3,
+            "literal": "#cgo darwin,!arm64 LDFLAGS: -lpthread"
+          },
+          {
+            "line": 4,
+            "literal": "#cgo dragonfly LDFLAGS: -lpthread"
+          },
+          {
+            "line": 5,
+            "literal": "#cgo freebsd LDFLAGS: -lpthread"
+          },
+          {
+            "line": 6,
+            "literal": "#cgo android LDFLAGS: -llog"
+          },
+          {
+            "line": 7,
+            "literal": "#cgo !android,linux LDFLAGS: -lpthread"
+          },
+          {
+            "line": 8,
+            "literal": "#cgo netbsd LDFLAGS: -lpthread"
+          },
+          {
+            "line": 9,
+            "literal": "#cgo openbsd LDFLAGS: -lpthread"
+          },
+          {
+            "line": 10,
+            "literal": "#cgo aix LDFLAGS: -Wl,-berok"
+          },
+          {
+            "line": 15,
+            "literal": "#cgo CFLAGS: -Wall -Werror -fno-stack-protector -Wdeclaration-after-statement"
+          },
+          {
+            "line": 21,
+            "literal": "#cgo (!windows||!386) CFLAGS: -std=gnu90"
+          },
+          {
+            "line": 23,
+            "literal": "#cgo solaris CPPFLAGS: -D_POSIX_PTHREAD_SEMANTICS"
+          }
+        ],
+        "cleanedPreamble": "\n\n\n\n\n\n\n\n\n\n\n// Use -fno-stack-protector to avoid problems locating the\n// proper support functions. See issues #52919, #54313, #58385.\n// Use -Wdeclaration-after-statement because some CI builds use it.\n\n\n// Use -std=gnu90 to maintain portability;\n// we don't use c90 because that doesn't permit C++ line comments,\n// which is just too painful.\n// We don't do it on windows-386 because it causes test failures.\n\n\n\n\n",
+        "cleaned": {
+          "bytes": 414,
+          "sha256": "d06778cd119b9c436eba768a3c2834161a4d8d6b545669da57690c2103ce4339",
+          "gitBlob": "30970a0e24f3a5719b67da40e84113b918a4d18e"
+        }
+      }
+    ]
+  },
+  "constants": {
+    "builtinProlog": {
+      "text": "\n#line 1 \"cgo-builtin-prolog\"\n#include <stddef.h>\n\n/* Define intgo when compiling with GCC.  */\ntypedef ptrdiff_t intgo;\n\n#define GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; intgo n; } _GoString_;\ntypedef struct { char *p; intgo n; intgo c; } _GoBytes_;\n_GoString_ GoString(char *p);\n_GoString_ GoStringN(char *p, int l);\n_GoBytes_ GoBytes(void *p, int n);\nchar *CString(_GoString_);\nvoid *CBytes(_GoBytes_);\nvoid *_CMalloc(size_t);\n\n__attribute__ ((unused))\nstatic size_t _GoStringLen(_GoString_ s) { return (size_t)s.n; }\n\n__attribute__ ((unused))\nstatic const char *_GoStringPtr(_GoString_ s) { return s.p; }\n",
+      "bytes": 624,
+      "sha256": "f2c712b1139b5a4eaf3e12982add64717028ecb628d06aea94b3d9c313dd0be1",
+      "gitBlob": "3bb5aeb4e881f9865b2d7edd3d5ff110bdc45ec6"
+    },
+    "gccProlog": {
+      "text": "\n#line 1 \"cgo-gcc-prolog\"\n/*\n  If x and y are not equal, the type will be invalid\n  (have a negative array count) and an inscrutable error will come\n  out of the compiler and hopefully mention \"name\".\n*/\n#define __cgo_compile_assert_eq(x, y, name) typedef char name[(x-y)*(x-y)*-2UL+1UL];\n\n/* Check at compile time that the sizes we use match our expectations. */\n#define __cgo_size_assert(t, n) __cgo_compile_assert_eq(sizeof(t), (size_t)n, _cgo_sizeof_##t##_is_not_##n)\n\n__cgo_size_assert(char, 1)\n__cgo_size_assert(short, 2)\n__cgo_size_assert(int, 4)\ntypedef long long __cgo_long_long;\n__cgo_size_assert(__cgo_long_long, 8)\n__cgo_size_assert(float, 4)\n__cgo_size_assert(double, 8)\n\nextern char* _cgo_topofstack(void);\n\n/*\n  We use packed structs, but they are always aligned.\n  The pragmas and address-of-packed-member are only recognized as warning\n  groups in clang 4.0+, so ignore unknown pragmas first.\n*/\n#pragma GCC diagnostic ignored \"-Wunknown-pragmas\"\n#pragma GCC diagnostic ignored \"-Wpragmas\"\n#pragma GCC diagnostic ignored \"-Waddress-of-packed-member\"\n#pragma GCC diagnostic ignored \"-Wunknown-warning-option\"\n#pragma GCC diagnostic ignored \"-Wunaligned-access\"\n\n#include <errno.h>\n#include <string.h>\n",
+      "bytes": 1217,
+      "sha256": "3f69fa6daa901ebd49f4e622159d442558506d3b8672d0acf3a2902b65a0f722",
+      "gitBlob": "1c185b382f54c4cebc2f2106f4c8a57222e77078"
+    },
+    "builtinExportProlog": {
+      "text": "\n#line 1 \"cgo-builtin-export-prolog\"\n\n#include <stddef.h>\n\n#ifndef GO_CGO_EXPORT_PROLOGUE_H\n#define GO_CGO_EXPORT_PROLOGUE_H\n\n#ifndef GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; ptrdiff_t n; } _GoString_;\nextern size_t _GoStringLen(_GoString_ s);\nextern const char *_GoStringPtr(_GoString_ s);\n#endif\n\n#endif\n",
+      "bytes": 321,
+      "sha256": "2d7194a9ef9a02c77b87f2ee4ac02af7464a624e6030c57df423722b16d26ecb",
+      "gitBlob": "a610dd433b3a4dce9871e6392efa4ea0a4120638"
+    },
+    "gccExportHeaderProlog": {
+      "text": "\n/* Start of boilerplate cgo prologue.  */\n#line 1 \"cgo-gcc-export-header-prolog\"\n\n#ifndef GO_CGO_PROLOGUE_H\n#define GO_CGO_PROLOGUE_H\n\ntypedef signed char GoInt8;\ntypedef unsigned char GoUint8;\ntypedef short GoInt16;\ntypedef unsigned short GoUint16;\ntypedef int GoInt32;\ntypedef unsigned int GoUint32;\ntypedef long long GoInt64;\ntypedef unsigned long long GoUint64;\ntypedef GoIntGOINTBITS GoInt;\ntypedef GoUintGOINTBITS GoUint;\ntypedef size_t GoUintptr;\ntypedef float GoFloat32;\ntypedef double GoFloat64;\n#ifdef _MSC_VER\n#if !defined(__cplusplus) || _MSVC_LANG <= 201402L\n#include <complex.h>\ntypedef _Fcomplex GoComplex64;\ntypedef _Dcomplex GoComplex128;\n#else\n#include <complex>\ntypedef std::complex<float> GoComplex64;\ntypedef std::complex<double> GoComplex128;\n#endif\n#else\ntypedef float _Complex GoComplex64;\ntypedef double _Complex GoComplex128;\n#endif\n\n/*\n  static assertion to make sure the file is being used on architecture\n  at least with matching size of GoInt.\n*/\ntypedef char _check_for_GOINTBITS_bit_pointer_matching_GoInt[sizeof(void*)==GOINTBITS/8 ? 1:-1];\n\n#ifndef GO_CGO_GOSTRING_TYPEDEF\ntypedef _GoString_ GoString;\n#endif\ntypedef void *GoMap;\ntypedef void *GoChan;\ntypedef struct { void *t; void *v; } GoInterface;\ntypedef struct { void *data; GoInt len; GoInt cap; } GoSlice;\n\n#endif\n\n/* End of boilerplate cgo prologue.  */\n\n#ifdef __cplusplus\nextern \"C\" {\n#endif\n",
+      "bytes": 1388,
+      "sha256": "705736f42447e1dc8673f4ebf3483b5ee84b84805d093e8f4e5eb67cd128d690",
+      "gitBlob": "2ea60f0fb7348757f5a3d9611a360d2180d2a969"
+    },
+    "gccExportHeaderEpilog": {
+      "text": "\n#ifdef __cplusplus\n}\n#endif\n",
+      "bytes": 29,
+      "sha256": "5039f5d70658332cce57450d703b2872aefe272200ff46643412167790a0a326",
+      "gitBlob": "ca8de5b3be1fd955dd0b3e293c882f220e934095"
+    }
+  },
+  "metadataCommands": [
+    {
+      "index": 0,
+      "label": "target",
+      "kind": "gcc-metadata",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-dumpmachine"
+      ],
+      "cwd": "/var/lib",
+      "stdinUTF8": "",
+      "stdin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "role": "Require aarch64-linux-gnu; do not infer target from basename."
+    },
+    {
+      "index": 1,
+      "label": "full-version",
+      "kind": "gcc-metadata",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-dumpfullversion"
+      ],
+      "cwd": "/var/lib",
+      "stdinUTF8": "",
+      "stdin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "role": "Require GCC major 13; retain complete actual version."
+    },
+    {
+      "index": 2,
+      "label": "search-directories",
+      "kind": "gcc-metadata",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-print-search-dirs"
+      ],
+      "cwd": "/var/lib",
+      "stdinUTF8": "",
+      "stdin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "role": "Record exact reported paths only; do not enumerate directories."
+    },
+    {
+      "index": 3,
+      "label": "program-cc1",
+      "kind": "gcc-metadata",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-print-prog-name=cc1"
+      ],
+      "cwd": "/var/lib",
+      "stdinUTF8": "",
+      "stdin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "role": "Resolve only this reported GNU role; plain name uses only the fixed declared PATH with exact candidate checks."
+    },
+    {
+      "index": 4,
+      "label": "program-as",
+      "kind": "gcc-metadata",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-print-prog-name=as"
+      ],
+      "cwd": "/var/lib",
+      "stdinUTF8": "",
+      "stdin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "role": "Resolve only this reported GNU role; plain name uses only the fixed declared PATH with exact candidate checks."
+    },
+    {
+      "index": 5,
+      "label": "program-collect2",
+      "kind": "gcc-metadata",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-print-prog-name=collect2"
+      ],
+      "cwd": "/var/lib",
+      "stdinUTF8": "",
+      "stdin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "role": "Resolve only this reported GNU role; plain name uses only the fixed declared PATH with exact candidate checks."
+    },
+    {
+      "index": 6,
+      "label": "program-ld",
+      "kind": "gcc-metadata",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-print-prog-name=ld"
+      ],
+      "cwd": "/var/lib",
+      "stdinUTF8": "",
+      "stdin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "role": "Resolve only this reported GNU role; plain name uses only the fixed declared PATH with exact candidate checks."
+    },
+    {
+      "index": 7,
+      "label": "file-libgcc_a",
+      "kind": "gcc-metadata",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-print-file-name=libgcc.a"
+      ],
+      "cwd": "/var/lib",
+      "stdinUTF8": "",
+      "stdin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "role": "Record exact existing result or explicit unchanged-name NOT_FOUND; do not substitute a guessed file or call this link success."
+    },
+    {
+      "index": 8,
+      "label": "file-libgcc_s_so",
+      "kind": "gcc-metadata",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-print-file-name=libgcc_s.so"
+      ],
+      "cwd": "/var/lib",
+      "stdinUTF8": "",
+      "stdin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "role": "Record exact existing result or explicit unchanged-name NOT_FOUND; do not substitute a guessed file or call this link success."
+    },
+    {
+      "index": 9,
+      "label": "file-libc_so",
+      "kind": "gcc-metadata",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-print-file-name=libc.so"
+      ],
+      "cwd": "/var/lib",
+      "stdinUTF8": "",
+      "stdin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "role": "Record exact existing result or explicit unchanged-name NOT_FOUND; do not substitute a guessed file or call this link success."
+    },
+    {
+      "index": 10,
+      "label": "file-libpthread_so",
+      "kind": "gcc-metadata",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-print-file-name=libpthread.so"
+      ],
+      "cwd": "/var/lib",
+      "stdinUTF8": "",
+      "stdin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "role": "Record exact existing result or explicit unchanged-name NOT_FOUND; do not substitute a guessed file or call this link success."
+    },
+    {
+      "index": 11,
+      "label": "file-libpthread_a",
+      "kind": "gcc-metadata",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-print-file-name=libpthread.a"
+      ],
+      "cwd": "/var/lib",
+      "stdinUTF8": "",
+      "stdin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "role": "Record exact existing result or explicit unchanged-name NOT_FOUND; do not substitute a guessed file or call this link success."
+    },
+    {
+      "index": 12,
+      "label": "file-libresolv_so",
+      "kind": "gcc-metadata",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-print-file-name=libresolv.so"
+      ],
+      "cwd": "/var/lib",
+      "stdinUTF8": "",
+      "stdin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "role": "Record exact existing result or explicit unchanged-name NOT_FOUND; do not substitute a guessed file or call this link success."
+    },
+    {
+      "index": 13,
+      "label": "dry-run-net",
+      "kind": "gcc-metadata",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-###",
+        "-v",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/net",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-fno-stack-protector",
+        "-x",
+        "c",
+        "-",
+        "-o",
+        "/dev/null",
+        "-O2",
+        "-g",
+        "-lresolv"
+      ],
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/net",
+      "stdinUTF8": "",
+      "stdin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "role": "Printed GCC stage/tool/startup/link-input selection for this declared diagnostic vector; not the complete future Go link command and no printed stage is executed."
+    },
+    {
+      "index": 14,
+      "label": "dry-run-runtime-cgo",
+      "kind": "gcc-metadata",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-###",
+        "-v",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Werror",
+        "-fno-stack-protector",
+        "-Wdeclaration-after-statement",
+        "-std=gnu90",
+        "-x",
+        "c",
+        "-",
+        "-o",
+        "/dev/null",
+        "-O2",
+        "-g",
+        "-lpthread"
+      ],
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+      "stdinUTF8": "",
+      "stdin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "role": "Printed GCC stage/tool/startup/link-input selection for this declared diagnostic vector; not the complete future Go link command and no printed stage is executed."
+    }
+  ],
+  "dependencyCommands": [
+    {
+      "index": 0,
+      "label": "net-cgo_linux.go-preamble-default",
+      "kind": "dependency-preprocessor",
+      "package": "net",
+      "context": "Cgo preamble dependency discovery at declared default CFLAGS; no -fPIC/-pthread compiler prefix",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/net",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-O2",
+        "-g",
+        "-fno-stack-protector",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_00",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_00",
+      "stdinUTF8": "\n#line 1 \"cgo-builtin-prolog\"\n#include <stddef.h>\n\n/* Define intgo when compiling with GCC.  */\ntypedef ptrdiff_t intgo;\n\n#define GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; intgo n; } _GoString_;\ntypedef struct { char *p; intgo n; intgo c; } _GoBytes_;\n_GoString_ GoString(char *p);\n_GoString_ GoStringN(char *p, int l);\n_GoBytes_ GoBytes(void *p, int n);\nchar *CString(_GoString_);\nvoid *CBytes(_GoBytes_);\nvoid *_CMalloc(size_t);\n\n__attribute__ ((unused))\nstatic size_t _GoStringLen(_GoString_ s) { return (size_t)s.n; }\n\n__attribute__ ((unused))\nstatic const char *_GoStringPtr(_GoString_ s) { return s.p; }\n\n\n#include <netdb.h>\n\n",
+      "stdin": {
+        "bytes": 646,
+        "sha256": "fa61fe9e43da5ae6f059d32c8a7c2210ef10b941f53194a9656b3f563f150471",
+        "gitBlob": "48ce17f40c5bdaf2b6be172bbd7f1ae317dc9c25"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/net/cgo_linux.go",
+        "sourcePin": {
+          "gitBlob": "de6e87f17622df6a46a73c1b99ae2e21be6672c4",
+          "bytes": 642,
+          "sha256": "f4fd072f69752ab9cd08f3117edf2b0b18bb1860030b78c02e740c6f0b1da643",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 17
+          }
+        },
+        "preambleIndex": 0,
+        "goDefinition": "gcc.go ProcessCgoDirectives/loadDefines/gccDefines and out.go builtinProlog",
+        "exactGeneratedCgoOutput": false
+      }
+    },
+    {
+      "index": 1,
+      "label": "net-cgo_linux.go-preamble-unoptimized",
+      "kind": "dependency-preprocessor",
+      "package": "net",
+      "context": "Cgo gccErrors header context: remove all optimization options, use -O0 and no LTO; no object/DWARF generation",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/net",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-w",
+        "-Wno-error",
+        "-gdwarf-2",
+        "-g",
+        "-fno-stack-protector",
+        "-fno-lto",
+        "-O0",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_01",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_01",
+      "stdinUTF8": "\n#line 1 \"cgo-builtin-prolog\"\n#include <stddef.h>\n\n/* Define intgo when compiling with GCC.  */\ntypedef ptrdiff_t intgo;\n\n#define GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; intgo n; } _GoString_;\ntypedef struct { char *p; intgo n; intgo c; } _GoBytes_;\n_GoString_ GoString(char *p);\n_GoString_ GoStringN(char *p, int l);\n_GoBytes_ GoBytes(void *p, int n);\nchar *CString(_GoString_);\nvoid *CBytes(_GoBytes_);\nvoid *_CMalloc(size_t);\n\n__attribute__ ((unused))\nstatic size_t _GoStringLen(_GoString_ s) { return (size_t)s.n; }\n\n__attribute__ ((unused))\nstatic const char *_GoStringPtr(_GoString_ s) { return s.p; }\n\n\n#include <netdb.h>\n\n",
+      "stdin": {
+        "bytes": 646,
+        "sha256": "fa61fe9e43da5ae6f059d32c8a7c2210ef10b941f53194a9656b3f563f150471",
+        "gitBlob": "48ce17f40c5bdaf2b6be172bbd7f1ae317dc9c25"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/net/cgo_linux.go",
+        "sourcePin": {
+          "gitBlob": "de6e87f17622df6a46a73c1b99ae2e21be6672c4",
+          "bytes": 642,
+          "sha256": "f4fd072f69752ab9cd08f3117edf2b0b18bb1860030b78c02e740c6f0b1da643",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 17
+          }
+        },
+        "preambleIndex": 0,
+        "goDefinition": "gcc.go gccCmd/gccErrors: object/debug generation is replaced only by dependency preprocessing",
+        "exactGeneratedCgoOutput": false
+      }
+    },
+    {
+      "index": 2,
+      "label": "net-cgo_linux.go-generated-wrapper",
+      "kind": "dependency-preprocessor",
+      "package": "net",
+      "context": "Per-file generated C wrapper header context with original preamble before gccProlog",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/net",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/net",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-fno-stack-protector",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_02",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_02",
+      "stdinUTF8": "\n#line 1 \"cgo-builtin-prolog\"\n#include <stddef.h>\n\n/* Define intgo when compiling with GCC.  */\ntypedef ptrdiff_t intgo;\n\n#define GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; intgo n; } _GoString_;\ntypedef struct { char *p; intgo n; intgo c; } _GoBytes_;\n_GoString_ GoString(char *p);\n_GoString_ GoStringN(char *p, int l);\n_GoBytes_ GoBytes(void *p, int n);\nchar *CString(_GoString_);\nvoid *CBytes(_GoBytes_);\nvoid *_CMalloc(size_t);\n\n__attribute__ ((unused))\nstatic size_t _GoStringLen(_GoString_ s) { return (size_t)s.n; }\n\n__attribute__ ((unused))\nstatic const char *_GoStringPtr(_GoString_ s) { return s.p; }\n\n\n#include <netdb.h>\n\n\n#line 1 \"cgo-gcc-prolog\"\n/*\n  If x and y are not equal, the type will be invalid\n  (have a negative array count) and an inscrutable error will come\n  out of the compiler and hopefully mention \"name\".\n*/\n#define __cgo_compile_assert_eq(x, y, name) typedef char name[(x-y)*(x-y)*-2UL+1UL];\n\n/* Check at compile time that the sizes we use match our expectations. */\n#define __cgo_size_assert(t, n) __cgo_compile_assert_eq(sizeof(t), (size_t)n, _cgo_sizeof_##t##_is_not_##n)\n\n__cgo_size_assert(char, 1)\n__cgo_size_assert(short, 2)\n__cgo_size_assert(int, 4)\ntypedef long long __cgo_long_long;\n__cgo_size_assert(__cgo_long_long, 8)\n__cgo_size_assert(float, 4)\n__cgo_size_assert(double, 8)\n\nextern char* _cgo_topofstack(void);\n\n/*\n  We use packed structs, but they are always aligned.\n  The pragmas and address-of-packed-member are only recognized as warning\n  groups in clang 4.0+, so ignore unknown pragmas first.\n*/\n#pragma GCC diagnostic ignored \"-Wunknown-pragmas\"\n#pragma GCC diagnostic ignored \"-Wpragmas\"\n#pragma GCC diagnostic ignored \"-Waddress-of-packed-member\"\n#pragma GCC diagnostic ignored \"-Wunknown-warning-option\"\n#pragma GCC diagnostic ignored \"-Wunaligned-access\"\n\n#include <errno.h>\n#include <string.h>\n\n",
+      "stdin": {
+        "bytes": 1864,
+        "sha256": "d4f08a68e3e30da83b13d01d0f34806b43fe250d7d2b5369479d9700317d22a4",
+        "gitBlob": "d4f5df175ee75707c60001046be12531d9f5dda4"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/net/cgo_linux.go",
+        "sourcePin": {
+          "gitBlob": "de6e87f17622df6a46a73c1b99ae2e21be6672c4",
+          "bytes": 642,
+          "sha256": "f4fd072f69752ab9cd08f3117edf2b0b18bb1860030b78c02e740c6f0b1da643",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 17
+          }
+        },
+        "preambleIndex": 0,
+        "goDefinition": "exec.go compilerCmd/CFlags and out.go writeOutput header prefix only",
+        "exactGeneratedCgoOutput": false,
+        "omitsGeneratedFunctionsAndSanitizerBodies": true
+      }
+    },
+    {
+      "index": 3,
+      "label": "net-cgo_resnew.go-preamble-default",
+      "kind": "dependency-preprocessor",
+      "package": "net",
+      "context": "Cgo preamble dependency discovery at declared default CFLAGS; no -fPIC/-pthread compiler prefix",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/net",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-O2",
+        "-g",
+        "-fno-stack-protector",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_03",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_03",
+      "stdinUTF8": "\n#line 1 \"cgo-builtin-prolog\"\n#include <stddef.h>\n\n/* Define intgo when compiling with GCC.  */\ntypedef ptrdiff_t intgo;\n\n#define GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; intgo n; } _GoString_;\ntypedef struct { char *p; intgo n; intgo c; } _GoBytes_;\n_GoString_ GoString(char *p);\n_GoString_ GoStringN(char *p, int l);\n_GoBytes_ GoBytes(void *p, int n);\nchar *CString(_GoString_);\nvoid *CBytes(_GoBytes_);\nvoid *_CMalloc(size_t);\n\n__attribute__ ((unused))\nstatic size_t _GoStringLen(_GoString_ s) { return (size_t)s.n; }\n\n__attribute__ ((unused))\nstatic const char *_GoStringPtr(_GoString_ s) { return s.p; }\n\n\n#include <sys/types.h>\n#include <sys/socket.h>\n\n#include <netdb.h>\n\n",
+      "stdin": {
+        "bytes": 694,
+        "sha256": "9ad53f97d527aa50e2a10c9996a3582785c57ae0f31dd45678872425e8661dfd",
+        "gitBlob": "a2ad00c1777f115197f4506b2f1f85b2eaeb4ff5"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/net/cgo_resnew.go",
+        "sourcePin": {
+          "gitBlob": "3f21c5c4c4fd5bb899cbe9a174b681c905f45c5a",
+          "bytes": 580,
+          "sha256": "effefda66ef7cd9ddbbe2afd0f0866afd383c1c8a7d97abfb154bd6110091f9f",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 18
+          }
+        },
+        "preambleIndex": 1,
+        "goDefinition": "gcc.go ProcessCgoDirectives/loadDefines/gccDefines and out.go builtinProlog",
+        "exactGeneratedCgoOutput": false
+      }
+    },
+    {
+      "index": 4,
+      "label": "net-cgo_resnew.go-preamble-unoptimized",
+      "kind": "dependency-preprocessor",
+      "package": "net",
+      "context": "Cgo gccErrors header context: remove all optimization options, use -O0 and no LTO; no object/DWARF generation",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/net",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-w",
+        "-Wno-error",
+        "-gdwarf-2",
+        "-g",
+        "-fno-stack-protector",
+        "-fno-lto",
+        "-O0",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_04",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_04",
+      "stdinUTF8": "\n#line 1 \"cgo-builtin-prolog\"\n#include <stddef.h>\n\n/* Define intgo when compiling with GCC.  */\ntypedef ptrdiff_t intgo;\n\n#define GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; intgo n; } _GoString_;\ntypedef struct { char *p; intgo n; intgo c; } _GoBytes_;\n_GoString_ GoString(char *p);\n_GoString_ GoStringN(char *p, int l);\n_GoBytes_ GoBytes(void *p, int n);\nchar *CString(_GoString_);\nvoid *CBytes(_GoBytes_);\nvoid *_CMalloc(size_t);\n\n__attribute__ ((unused))\nstatic size_t _GoStringLen(_GoString_ s) { return (size_t)s.n; }\n\n__attribute__ ((unused))\nstatic const char *_GoStringPtr(_GoString_ s) { return s.p; }\n\n\n#include <sys/types.h>\n#include <sys/socket.h>\n\n#include <netdb.h>\n\n",
+      "stdin": {
+        "bytes": 694,
+        "sha256": "9ad53f97d527aa50e2a10c9996a3582785c57ae0f31dd45678872425e8661dfd",
+        "gitBlob": "a2ad00c1777f115197f4506b2f1f85b2eaeb4ff5"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/net/cgo_resnew.go",
+        "sourcePin": {
+          "gitBlob": "3f21c5c4c4fd5bb899cbe9a174b681c905f45c5a",
+          "bytes": 580,
+          "sha256": "effefda66ef7cd9ddbbe2afd0f0866afd383c1c8a7d97abfb154bd6110091f9f",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 18
+          }
+        },
+        "preambleIndex": 1,
+        "goDefinition": "gcc.go gccCmd/gccErrors: object/debug generation is replaced only by dependency preprocessing",
+        "exactGeneratedCgoOutput": false
+      }
+    },
+    {
+      "index": 5,
+      "label": "net-cgo_resnew.go-generated-wrapper",
+      "kind": "dependency-preprocessor",
+      "package": "net",
+      "context": "Per-file generated C wrapper header context with original preamble before gccProlog",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/net",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/net",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-fno-stack-protector",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_05",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_05",
+      "stdinUTF8": "\n#line 1 \"cgo-builtin-prolog\"\n#include <stddef.h>\n\n/* Define intgo when compiling with GCC.  */\ntypedef ptrdiff_t intgo;\n\n#define GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; intgo n; } _GoString_;\ntypedef struct { char *p; intgo n; intgo c; } _GoBytes_;\n_GoString_ GoString(char *p);\n_GoString_ GoStringN(char *p, int l);\n_GoBytes_ GoBytes(void *p, int n);\nchar *CString(_GoString_);\nvoid *CBytes(_GoBytes_);\nvoid *_CMalloc(size_t);\n\n__attribute__ ((unused))\nstatic size_t _GoStringLen(_GoString_ s) { return (size_t)s.n; }\n\n__attribute__ ((unused))\nstatic const char *_GoStringPtr(_GoString_ s) { return s.p; }\n\n\n#include <sys/types.h>\n#include <sys/socket.h>\n\n#include <netdb.h>\n\n\n#line 1 \"cgo-gcc-prolog\"\n/*\n  If x and y are not equal, the type will be invalid\n  (have a negative array count) and an inscrutable error will come\n  out of the compiler and hopefully mention \"name\".\n*/\n#define __cgo_compile_assert_eq(x, y, name) typedef char name[(x-y)*(x-y)*-2UL+1UL];\n\n/* Check at compile time that the sizes we use match our expectations. */\n#define __cgo_size_assert(t, n) __cgo_compile_assert_eq(sizeof(t), (size_t)n, _cgo_sizeof_##t##_is_not_##n)\n\n__cgo_size_assert(char, 1)\n__cgo_size_assert(short, 2)\n__cgo_size_assert(int, 4)\ntypedef long long __cgo_long_long;\n__cgo_size_assert(__cgo_long_long, 8)\n__cgo_size_assert(float, 4)\n__cgo_size_assert(double, 8)\n\nextern char* _cgo_topofstack(void);\n\n/*\n  We use packed structs, but they are always aligned.\n  The pragmas and address-of-packed-member are only recognized as warning\n  groups in clang 4.0+, so ignore unknown pragmas first.\n*/\n#pragma GCC diagnostic ignored \"-Wunknown-pragmas\"\n#pragma GCC diagnostic ignored \"-Wpragmas\"\n#pragma GCC diagnostic ignored \"-Waddress-of-packed-member\"\n#pragma GCC diagnostic ignored \"-Wunknown-warning-option\"\n#pragma GCC diagnostic ignored \"-Wunaligned-access\"\n\n#include <errno.h>\n#include <string.h>\n\n",
+      "stdin": {
+        "bytes": 1912,
+        "sha256": "4eb31c1f3eb0fbdb9c0eec40485532743dd78141b31b225dd4748f38acf8effd",
+        "gitBlob": "25269e57f559c787da46f2a68f5e2949543d6f42"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/net/cgo_resnew.go",
+        "sourcePin": {
+          "gitBlob": "3f21c5c4c4fd5bb899cbe9a174b681c905f45c5a",
+          "bytes": 580,
+          "sha256": "effefda66ef7cd9ddbbe2afd0f0866afd383c1c8a7d97abfb154bd6110091f9f",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 18
+          }
+        },
+        "preambleIndex": 1,
+        "goDefinition": "exec.go compilerCmd/CFlags and out.go writeOutput header prefix only",
+        "exactGeneratedCgoOutput": false,
+        "omitsGeneratedFunctionsAndSanitizerBodies": true
+      }
+    },
+    {
+      "index": 6,
+      "label": "net-cgo_socknew.go-preamble-default",
+      "kind": "dependency-preprocessor",
+      "package": "net",
+      "context": "Cgo preamble dependency discovery at declared default CFLAGS; no -fPIC/-pthread compiler prefix",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/net",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-O2",
+        "-g",
+        "-fno-stack-protector",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_06",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_06",
+      "stdinUTF8": "\n#line 1 \"cgo-builtin-prolog\"\n#include <stddef.h>\n\n/* Define intgo when compiling with GCC.  */\ntypedef ptrdiff_t intgo;\n\n#define GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; intgo n; } _GoString_;\ntypedef struct { char *p; intgo n; intgo c; } _GoBytes_;\n_GoString_ GoString(char *p);\n_GoString_ GoStringN(char *p, int l);\n_GoBytes_ GoBytes(void *p, int n);\nchar *CString(_GoString_);\nvoid *CBytes(_GoBytes_);\nvoid *_CMalloc(size_t);\n\n__attribute__ ((unused))\nstatic size_t _GoStringLen(_GoString_ s) { return (size_t)s.n; }\n\n__attribute__ ((unused))\nstatic const char *_GoStringPtr(_GoString_ s) { return s.p; }\n\n\n#include <sys/types.h>\n#include <sys/socket.h>\n\n#include <netinet/in.h>\n\n",
+      "stdin": {
+        "bytes": 699,
+        "sha256": "3a79266ba4e91a50b32e0d20a160ece3ff7605567b9d92fc5e9bc6640478da8a",
+        "gitBlob": "164abacfef2c92d37e93e92f6cf828a6bb62ea22"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/net/cgo_socknew.go",
+        "sourcePin": {
+          "gitBlob": "fbb9e10f3401967f2018f477392fb8428f7df752",
+          "bytes": 753,
+          "sha256": "7cf6c80df52eb48299bdf38c80d45bcba058a34a11e863a19b33557fd276d92f",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 19
+          }
+        },
+        "preambleIndex": 2,
+        "goDefinition": "gcc.go ProcessCgoDirectives/loadDefines/gccDefines and out.go builtinProlog",
+        "exactGeneratedCgoOutput": false
+      }
+    },
+    {
+      "index": 7,
+      "label": "net-cgo_socknew.go-preamble-unoptimized",
+      "kind": "dependency-preprocessor",
+      "package": "net",
+      "context": "Cgo gccErrors header context: remove all optimization options, use -O0 and no LTO; no object/DWARF generation",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/net",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-w",
+        "-Wno-error",
+        "-gdwarf-2",
+        "-g",
+        "-fno-stack-protector",
+        "-fno-lto",
+        "-O0",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_07",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_07",
+      "stdinUTF8": "\n#line 1 \"cgo-builtin-prolog\"\n#include <stddef.h>\n\n/* Define intgo when compiling with GCC.  */\ntypedef ptrdiff_t intgo;\n\n#define GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; intgo n; } _GoString_;\ntypedef struct { char *p; intgo n; intgo c; } _GoBytes_;\n_GoString_ GoString(char *p);\n_GoString_ GoStringN(char *p, int l);\n_GoBytes_ GoBytes(void *p, int n);\nchar *CString(_GoString_);\nvoid *CBytes(_GoBytes_);\nvoid *_CMalloc(size_t);\n\n__attribute__ ((unused))\nstatic size_t _GoStringLen(_GoString_ s) { return (size_t)s.n; }\n\n__attribute__ ((unused))\nstatic const char *_GoStringPtr(_GoString_ s) { return s.p; }\n\n\n#include <sys/types.h>\n#include <sys/socket.h>\n\n#include <netinet/in.h>\n\n",
+      "stdin": {
+        "bytes": 699,
+        "sha256": "3a79266ba4e91a50b32e0d20a160ece3ff7605567b9d92fc5e9bc6640478da8a",
+        "gitBlob": "164abacfef2c92d37e93e92f6cf828a6bb62ea22"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/net/cgo_socknew.go",
+        "sourcePin": {
+          "gitBlob": "fbb9e10f3401967f2018f477392fb8428f7df752",
+          "bytes": 753,
+          "sha256": "7cf6c80df52eb48299bdf38c80d45bcba058a34a11e863a19b33557fd276d92f",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 19
+          }
+        },
+        "preambleIndex": 2,
+        "goDefinition": "gcc.go gccCmd/gccErrors: object/debug generation is replaced only by dependency preprocessing",
+        "exactGeneratedCgoOutput": false
+      }
+    },
+    {
+      "index": 8,
+      "label": "net-cgo_socknew.go-generated-wrapper",
+      "kind": "dependency-preprocessor",
+      "package": "net",
+      "context": "Per-file generated C wrapper header context with original preamble before gccProlog",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/net",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/net",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-fno-stack-protector",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_08",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_08",
+      "stdinUTF8": "\n#line 1 \"cgo-builtin-prolog\"\n#include <stddef.h>\n\n/* Define intgo when compiling with GCC.  */\ntypedef ptrdiff_t intgo;\n\n#define GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; intgo n; } _GoString_;\ntypedef struct { char *p; intgo n; intgo c; } _GoBytes_;\n_GoString_ GoString(char *p);\n_GoString_ GoStringN(char *p, int l);\n_GoBytes_ GoBytes(void *p, int n);\nchar *CString(_GoString_);\nvoid *CBytes(_GoBytes_);\nvoid *_CMalloc(size_t);\n\n__attribute__ ((unused))\nstatic size_t _GoStringLen(_GoString_ s) { return (size_t)s.n; }\n\n__attribute__ ((unused))\nstatic const char *_GoStringPtr(_GoString_ s) { return s.p; }\n\n\n#include <sys/types.h>\n#include <sys/socket.h>\n\n#include <netinet/in.h>\n\n\n#line 1 \"cgo-gcc-prolog\"\n/*\n  If x and y are not equal, the type will be invalid\n  (have a negative array count) and an inscrutable error will come\n  out of the compiler and hopefully mention \"name\".\n*/\n#define __cgo_compile_assert_eq(x, y, name) typedef char name[(x-y)*(x-y)*-2UL+1UL];\n\n/* Check at compile time that the sizes we use match our expectations. */\n#define __cgo_size_assert(t, n) __cgo_compile_assert_eq(sizeof(t), (size_t)n, _cgo_sizeof_##t##_is_not_##n)\n\n__cgo_size_assert(char, 1)\n__cgo_size_assert(short, 2)\n__cgo_size_assert(int, 4)\ntypedef long long __cgo_long_long;\n__cgo_size_assert(__cgo_long_long, 8)\n__cgo_size_assert(float, 4)\n__cgo_size_assert(double, 8)\n\nextern char* _cgo_topofstack(void);\n\n/*\n  We use packed structs, but they are always aligned.\n  The pragmas and address-of-packed-member are only recognized as warning\n  groups in clang 4.0+, so ignore unknown pragmas first.\n*/\n#pragma GCC diagnostic ignored \"-Wunknown-pragmas\"\n#pragma GCC diagnostic ignored \"-Wpragmas\"\n#pragma GCC diagnostic ignored \"-Waddress-of-packed-member\"\n#pragma GCC diagnostic ignored \"-Wunknown-warning-option\"\n#pragma GCC diagnostic ignored \"-Wunaligned-access\"\n\n#include <errno.h>\n#include <string.h>\n\n",
+      "stdin": {
+        "bytes": 1917,
+        "sha256": "c5bd243f26a383491f332c57ad64f7e2c9b21a384ad93adf7ddb9ca4d9d1e0a7",
+        "gitBlob": "47f00ed4cb7fee63d0aeafe9d5f49cf49667b792"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/net/cgo_socknew.go",
+        "sourcePin": {
+          "gitBlob": "fbb9e10f3401967f2018f477392fb8428f7df752",
+          "bytes": 753,
+          "sha256": "7cf6c80df52eb48299bdf38c80d45bcba058a34a11e863a19b33557fd276d92f",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 19
+          }
+        },
+        "preambleIndex": 2,
+        "goDefinition": "exec.go compilerCmd/CFlags and out.go writeOutput header prefix only",
+        "exactGeneratedCgoOutput": false,
+        "omitsGeneratedFunctionsAndSanitizerBodies": true
+      }
+    },
+    {
+      "index": 9,
+      "label": "net-cgo_unix_cgo.go-preamble-default",
+      "kind": "dependency-preprocessor",
+      "package": "net",
+      "context": "Cgo preamble dependency discovery at declared default CFLAGS; no -fPIC/-pthread compiler prefix",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/net",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-O2",
+        "-g",
+        "-fno-stack-protector",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_09",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_09",
+      "stdinUTF8": "\n#line 1 \"cgo-builtin-prolog\"\n#include <stddef.h>\n\n/* Define intgo when compiling with GCC.  */\ntypedef ptrdiff_t intgo;\n\n#define GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; intgo n; } _GoString_;\ntypedef struct { char *p; intgo n; intgo c; } _GoBytes_;\n_GoString_ GoString(char *p);\n_GoString_ GoStringN(char *p, int l);\n_GoBytes_ GoBytes(void *p, int n);\nchar *CString(_GoString_);\nvoid *CBytes(_GoBytes_);\nvoid *_CMalloc(size_t);\n\n__attribute__ ((unused))\nstatic size_t _GoStringLen(_GoString_ s) { return (size_t)s.n; }\n\n__attribute__ ((unused))\nstatic const char *_GoStringPtr(_GoString_ s) { return s.p; }\n\n\n#define _GNU_SOURCE 1\n\n\n#include <sys/types.h>\n#include <sys/socket.h>\n#include <netinet/in.h>\n#include <netdb.h>\n#include <unistd.h>\n#include <string.h>\n#include <stdlib.h>\n\n#ifndef EAI_NODATA\n#define EAI_NODATA -5\n#endif\n\n// If nothing else defined EAI_ADDRFAMILY, make sure it has a value.\n#ifndef EAI_ADDRFAMILY\n#define EAI_ADDRFAMILY -9\n#endif\n\n// If nothing else defined EAI_OVERFLOW, make sure it has a value.\n#ifndef EAI_OVERFLOW\n#define EAI_OVERFLOW -12\n#endif\n\n",
+      "stdin": {
+        "bytes": 1097,
+        "sha256": "009d44b4e8d9b11f2499c79a89920271821ba30d209461538c2f300827b189e6",
+        "gitBlob": "5cb39e84552fbe2562eab9bb0bf16d5735967b84"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/net/cgo_unix_cgo.go",
+        "sourcePin": {
+          "gitBlob": "c4b8197c620458fa9871ed872a5133730c668b79",
+          "bytes": 2482,
+          "sha256": "3beda011e6a0c1dcd5b0c1d1c99518dfd9cb9747487118504faae19237d2dc87",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 20
+          }
+        },
+        "preambleIndex": 3,
+        "goDefinition": "gcc.go ProcessCgoDirectives/loadDefines/gccDefines and out.go builtinProlog",
+        "exactGeneratedCgoOutput": false
+      }
+    },
+    {
+      "index": 10,
+      "label": "net-cgo_unix_cgo.go-preamble-unoptimized",
+      "kind": "dependency-preprocessor",
+      "package": "net",
+      "context": "Cgo gccErrors header context: remove all optimization options, use -O0 and no LTO; no object/DWARF generation",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/net",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-w",
+        "-Wno-error",
+        "-gdwarf-2",
+        "-g",
+        "-fno-stack-protector",
+        "-fno-lto",
+        "-O0",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_10",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_10",
+      "stdinUTF8": "\n#line 1 \"cgo-builtin-prolog\"\n#include <stddef.h>\n\n/* Define intgo when compiling with GCC.  */\ntypedef ptrdiff_t intgo;\n\n#define GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; intgo n; } _GoString_;\ntypedef struct { char *p; intgo n; intgo c; } _GoBytes_;\n_GoString_ GoString(char *p);\n_GoString_ GoStringN(char *p, int l);\n_GoBytes_ GoBytes(void *p, int n);\nchar *CString(_GoString_);\nvoid *CBytes(_GoBytes_);\nvoid *_CMalloc(size_t);\n\n__attribute__ ((unused))\nstatic size_t _GoStringLen(_GoString_ s) { return (size_t)s.n; }\n\n__attribute__ ((unused))\nstatic const char *_GoStringPtr(_GoString_ s) { return s.p; }\n\n\n#define _GNU_SOURCE 1\n\n\n#include <sys/types.h>\n#include <sys/socket.h>\n#include <netinet/in.h>\n#include <netdb.h>\n#include <unistd.h>\n#include <string.h>\n#include <stdlib.h>\n\n#ifndef EAI_NODATA\n#define EAI_NODATA -5\n#endif\n\n// If nothing else defined EAI_ADDRFAMILY, make sure it has a value.\n#ifndef EAI_ADDRFAMILY\n#define EAI_ADDRFAMILY -9\n#endif\n\n// If nothing else defined EAI_OVERFLOW, make sure it has a value.\n#ifndef EAI_OVERFLOW\n#define EAI_OVERFLOW -12\n#endif\n\n",
+      "stdin": {
+        "bytes": 1097,
+        "sha256": "009d44b4e8d9b11f2499c79a89920271821ba30d209461538c2f300827b189e6",
+        "gitBlob": "5cb39e84552fbe2562eab9bb0bf16d5735967b84"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/net/cgo_unix_cgo.go",
+        "sourcePin": {
+          "gitBlob": "c4b8197c620458fa9871ed872a5133730c668b79",
+          "bytes": 2482,
+          "sha256": "3beda011e6a0c1dcd5b0c1d1c99518dfd9cb9747487118504faae19237d2dc87",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 20
+          }
+        },
+        "preambleIndex": 3,
+        "goDefinition": "gcc.go gccCmd/gccErrors: object/debug generation is replaced only by dependency preprocessing",
+        "exactGeneratedCgoOutput": false
+      }
+    },
+    {
+      "index": 11,
+      "label": "net-cgo_unix_cgo.go-generated-wrapper",
+      "kind": "dependency-preprocessor",
+      "package": "net",
+      "context": "Per-file generated C wrapper header context with original preamble before gccProlog",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/net",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/net",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-fno-stack-protector",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_11",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_11",
+      "stdinUTF8": "\n#line 1 \"cgo-builtin-prolog\"\n#include <stddef.h>\n\n/* Define intgo when compiling with GCC.  */\ntypedef ptrdiff_t intgo;\n\n#define GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; intgo n; } _GoString_;\ntypedef struct { char *p; intgo n; intgo c; } _GoBytes_;\n_GoString_ GoString(char *p);\n_GoString_ GoStringN(char *p, int l);\n_GoBytes_ GoBytes(void *p, int n);\nchar *CString(_GoString_);\nvoid *CBytes(_GoBytes_);\nvoid *_CMalloc(size_t);\n\n__attribute__ ((unused))\nstatic size_t _GoStringLen(_GoString_ s) { return (size_t)s.n; }\n\n__attribute__ ((unused))\nstatic const char *_GoStringPtr(_GoString_ s) { return s.p; }\n\n\n#define _GNU_SOURCE 1\n\n\n#include <sys/types.h>\n#include <sys/socket.h>\n#include <netinet/in.h>\n#include <netdb.h>\n#include <unistd.h>\n#include <string.h>\n#include <stdlib.h>\n\n#ifndef EAI_NODATA\n#define EAI_NODATA -5\n#endif\n\n// If nothing else defined EAI_ADDRFAMILY, make sure it has a value.\n#ifndef EAI_ADDRFAMILY\n#define EAI_ADDRFAMILY -9\n#endif\n\n// If nothing else defined EAI_OVERFLOW, make sure it has a value.\n#ifndef EAI_OVERFLOW\n#define EAI_OVERFLOW -12\n#endif\n\n\n#line 1 \"cgo-gcc-prolog\"\n/*\n  If x and y are not equal, the type will be invalid\n  (have a negative array count) and an inscrutable error will come\n  out of the compiler and hopefully mention \"name\".\n*/\n#define __cgo_compile_assert_eq(x, y, name) typedef char name[(x-y)*(x-y)*-2UL+1UL];\n\n/* Check at compile time that the sizes we use match our expectations. */\n#define __cgo_size_assert(t, n) __cgo_compile_assert_eq(sizeof(t), (size_t)n, _cgo_sizeof_##t##_is_not_##n)\n\n__cgo_size_assert(char, 1)\n__cgo_size_assert(short, 2)\n__cgo_size_assert(int, 4)\ntypedef long long __cgo_long_long;\n__cgo_size_assert(__cgo_long_long, 8)\n__cgo_size_assert(float, 4)\n__cgo_size_assert(double, 8)\n\nextern char* _cgo_topofstack(void);\n\n/*\n  We use packed structs, but they are always aligned.\n  The pragmas and address-of-packed-member are only recognized as warning\n  groups in clang 4.0+, so ignore unknown pragmas first.\n*/\n#pragma GCC diagnostic ignored \"-Wunknown-pragmas\"\n#pragma GCC diagnostic ignored \"-Wpragmas\"\n#pragma GCC diagnostic ignored \"-Waddress-of-packed-member\"\n#pragma GCC diagnostic ignored \"-Wunknown-warning-option\"\n#pragma GCC diagnostic ignored \"-Wunaligned-access\"\n\n#include <errno.h>\n#include <string.h>\n\n",
+      "stdin": {
+        "bytes": 2315,
+        "sha256": "ae65d532c91b0d234b841f72729844b5fcaa76eaa7e679f81fa027681fca088d",
+        "gitBlob": "e82e75faaeb541af4811f09a897a66b22fc41192"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/net/cgo_unix_cgo.go",
+        "sourcePin": {
+          "gitBlob": "c4b8197c620458fa9871ed872a5133730c668b79",
+          "bytes": 2482,
+          "sha256": "3beda011e6a0c1dcd5b0c1d1c99518dfd9cb9747487118504faae19237d2dc87",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 20
+          }
+        },
+        "preambleIndex": 3,
+        "goDefinition": "exec.go compilerCmd/CFlags and out.go writeOutput header prefix only",
+        "exactGeneratedCgoOutput": false,
+        "omitsGeneratedFunctionsAndSanitizerBodies": true
+      }
+    },
+    {
+      "index": 12,
+      "label": "net-cgo_unix_cgo_res.go-preamble-default",
+      "kind": "dependency-preprocessor",
+      "package": "net",
+      "context": "Cgo preamble dependency discovery at declared default CFLAGS; no -fPIC/-pthread compiler prefix",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/net",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-O2",
+        "-g",
+        "-fno-stack-protector",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_12",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_12",
+      "stdinUTF8": "\n#line 1 \"cgo-builtin-prolog\"\n#include <stddef.h>\n\n/* Define intgo when compiling with GCC.  */\ntypedef ptrdiff_t intgo;\n\n#define GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; intgo n; } _GoString_;\ntypedef struct { char *p; intgo n; intgo c; } _GoBytes_;\n_GoString_ GoString(char *p);\n_GoString_ GoStringN(char *p, int l);\n_GoBytes_ GoBytes(void *p, int n);\nchar *CString(_GoString_);\nvoid *CBytes(_GoBytes_);\nvoid *_CMalloc(size_t);\n\n__attribute__ ((unused))\nstatic size_t _GoStringLen(_GoString_ s) { return (size_t)s.n; }\n\n__attribute__ ((unused))\nstatic const char *_GoStringPtr(_GoString_ s) { return s.p; }\n\n\n#include <sys/types.h>\n#include <sys/socket.h>\n#include <netinet/in.h>\n#include <netdb.h>\n#include <unistd.h>\n#include <string.h>\n#include <arpa/nameser.h>\n#include <resolv.h>\n\n\n\n",
+      "stdin": {
+        "bytes": 805,
+        "sha256": "5819f9f7050248f6f052f4d223a78013c40a6cd629bd8159a1a7e09323dff681",
+        "gitBlob": "016695a5001787fa1673e911963df06497f8048b"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/net/cgo_unix_cgo_res.go",
+        "sourcePin": {
+          "gitBlob": "c5f30238a13c8f0ce25f1b0656725ef04c00e965",
+          "bytes": 892,
+          "sha256": "5814ebb62a461d257956c789b0284f9b27efe32836557dc1869db32b29bd5ba8",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 21
+          }
+        },
+        "preambleIndex": 4,
+        "goDefinition": "gcc.go ProcessCgoDirectives/loadDefines/gccDefines and out.go builtinProlog",
+        "exactGeneratedCgoOutput": false
+      }
+    },
+    {
+      "index": 13,
+      "label": "net-cgo_unix_cgo_res.go-preamble-unoptimized",
+      "kind": "dependency-preprocessor",
+      "package": "net",
+      "context": "Cgo gccErrors header context: remove all optimization options, use -O0 and no LTO; no object/DWARF generation",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/net",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-w",
+        "-Wno-error",
+        "-gdwarf-2",
+        "-g",
+        "-fno-stack-protector",
+        "-fno-lto",
+        "-O0",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_13",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_13",
+      "stdinUTF8": "\n#line 1 \"cgo-builtin-prolog\"\n#include <stddef.h>\n\n/* Define intgo when compiling with GCC.  */\ntypedef ptrdiff_t intgo;\n\n#define GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; intgo n; } _GoString_;\ntypedef struct { char *p; intgo n; intgo c; } _GoBytes_;\n_GoString_ GoString(char *p);\n_GoString_ GoStringN(char *p, int l);\n_GoBytes_ GoBytes(void *p, int n);\nchar *CString(_GoString_);\nvoid *CBytes(_GoBytes_);\nvoid *_CMalloc(size_t);\n\n__attribute__ ((unused))\nstatic size_t _GoStringLen(_GoString_ s) { return (size_t)s.n; }\n\n__attribute__ ((unused))\nstatic const char *_GoStringPtr(_GoString_ s) { return s.p; }\n\n\n#include <sys/types.h>\n#include <sys/socket.h>\n#include <netinet/in.h>\n#include <netdb.h>\n#include <unistd.h>\n#include <string.h>\n#include <arpa/nameser.h>\n#include <resolv.h>\n\n\n\n",
+      "stdin": {
+        "bytes": 805,
+        "sha256": "5819f9f7050248f6f052f4d223a78013c40a6cd629bd8159a1a7e09323dff681",
+        "gitBlob": "016695a5001787fa1673e911963df06497f8048b"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/net/cgo_unix_cgo_res.go",
+        "sourcePin": {
+          "gitBlob": "c5f30238a13c8f0ce25f1b0656725ef04c00e965",
+          "bytes": 892,
+          "sha256": "5814ebb62a461d257956c789b0284f9b27efe32836557dc1869db32b29bd5ba8",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 21
+          }
+        },
+        "preambleIndex": 4,
+        "goDefinition": "gcc.go gccCmd/gccErrors: object/debug generation is replaced only by dependency preprocessing",
+        "exactGeneratedCgoOutput": false
+      }
+    },
+    {
+      "index": 14,
+      "label": "net-cgo_unix_cgo_res.go-generated-wrapper",
+      "kind": "dependency-preprocessor",
+      "package": "net",
+      "context": "Per-file generated C wrapper header context with original preamble before gccProlog",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/net",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/net",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-fno-stack-protector",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_14",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_14",
+      "stdinUTF8": "\n#line 1 \"cgo-builtin-prolog\"\n#include <stddef.h>\n\n/* Define intgo when compiling with GCC.  */\ntypedef ptrdiff_t intgo;\n\n#define GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; intgo n; } _GoString_;\ntypedef struct { char *p; intgo n; intgo c; } _GoBytes_;\n_GoString_ GoString(char *p);\n_GoString_ GoStringN(char *p, int l);\n_GoBytes_ GoBytes(void *p, int n);\nchar *CString(_GoString_);\nvoid *CBytes(_GoBytes_);\nvoid *_CMalloc(size_t);\n\n__attribute__ ((unused))\nstatic size_t _GoStringLen(_GoString_ s) { return (size_t)s.n; }\n\n__attribute__ ((unused))\nstatic const char *_GoStringPtr(_GoString_ s) { return s.p; }\n\n\n#include <sys/types.h>\n#include <sys/socket.h>\n#include <netinet/in.h>\n#include <netdb.h>\n#include <unistd.h>\n#include <string.h>\n#include <arpa/nameser.h>\n#include <resolv.h>\n\n\n\n\n#line 1 \"cgo-gcc-prolog\"\n/*\n  If x and y are not equal, the type will be invalid\n  (have a negative array count) and an inscrutable error will come\n  out of the compiler and hopefully mention \"name\".\n*/\n#define __cgo_compile_assert_eq(x, y, name) typedef char name[(x-y)*(x-y)*-2UL+1UL];\n\n/* Check at compile time that the sizes we use match our expectations. */\n#define __cgo_size_assert(t, n) __cgo_compile_assert_eq(sizeof(t), (size_t)n, _cgo_sizeof_##t##_is_not_##n)\n\n__cgo_size_assert(char, 1)\n__cgo_size_assert(short, 2)\n__cgo_size_assert(int, 4)\ntypedef long long __cgo_long_long;\n__cgo_size_assert(__cgo_long_long, 8)\n__cgo_size_assert(float, 4)\n__cgo_size_assert(double, 8)\n\nextern char* _cgo_topofstack(void);\n\n/*\n  We use packed structs, but they are always aligned.\n  The pragmas and address-of-packed-member are only recognized as warning\n  groups in clang 4.0+, so ignore unknown pragmas first.\n*/\n#pragma GCC diagnostic ignored \"-Wunknown-pragmas\"\n#pragma GCC diagnostic ignored \"-Wpragmas\"\n#pragma GCC diagnostic ignored \"-Waddress-of-packed-member\"\n#pragma GCC diagnostic ignored \"-Wunknown-warning-option\"\n#pragma GCC diagnostic ignored \"-Wunaligned-access\"\n\n#include <errno.h>\n#include <string.h>\n\n",
+      "stdin": {
+        "bytes": 2023,
+        "sha256": "39f40b0f49b5d4e37a997285fb8970ff2c7222349d225d22ff4697d1529c8b16",
+        "gitBlob": "bbca8c8984f8eec8abc02f39389e166ba7bee8e5"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/net/cgo_unix_cgo_res.go",
+        "sourcePin": {
+          "gitBlob": "c5f30238a13c8f0ce25f1b0656725ef04c00e965",
+          "bytes": 892,
+          "sha256": "5814ebb62a461d257956c789b0284f9b27efe32836557dc1869db32b29bd5ba8",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 21
+          }
+        },
+        "preambleIndex": 4,
+        "goDefinition": "exec.go compilerCmd/CFlags and out.go writeOutput header prefix only",
+        "exactGeneratedCgoOutput": false,
+        "omitsGeneratedFunctionsAndSanitizerBodies": true
+      }
+    },
+    {
+      "index": 15,
+      "label": "runtime-cgo-cgo.go-preamble-default",
+      "kind": "dependency-preprocessor",
+      "package": "runtime/cgo",
+      "context": "Cgo preamble dependency discovery at declared default CFLAGS; no -fPIC/-pthread compiler prefix",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Werror",
+        "-fno-stack-protector",
+        "-Wdeclaration-after-statement",
+        "-std=gnu90",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_15",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_15",
+      "stdinUTF8": "\n#line 1 \"cgo-builtin-prolog\"\n#include <stddef.h>\n\n/* Define intgo when compiling with GCC.  */\ntypedef ptrdiff_t intgo;\n\n#define GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; intgo n; } _GoString_;\ntypedef struct { char *p; intgo n; intgo c; } _GoBytes_;\n_GoString_ GoString(char *p);\n_GoString_ GoStringN(char *p, int l);\n_GoBytes_ GoBytes(void *p, int n);\nchar *CString(_GoString_);\nvoid *CBytes(_GoBytes_);\nvoid *_CMalloc(size_t);\n\n__attribute__ ((unused))\nstatic size_t _GoStringLen(_GoString_ s) { return (size_t)s.n; }\n\n__attribute__ ((unused))\nstatic const char *_GoStringPtr(_GoString_ s) { return s.p; }\n\n\n\n\n\n\n\n\n\n\n\n\n// Use -fno-stack-protector to avoid problems locating the\n// proper support functions. See issues #52919, #54313, #58385.\n// Use -Wdeclaration-after-statement because some CI builds use it.\n\n\n// Use -std=gnu90 to maintain portability;\n// we don't use c90 because that doesn't permit C++ line comments,\n// which is just too painful.\n// We don't do it on windows-386 because it causes test failures.\n\n\n\n\n\n",
+      "stdin": {
+        "bytes": 1040,
+        "sha256": "7088d079ef93e31a28b2d70da50164a1184216388e8c1ba2578b26f1945973fd",
+        "gitBlob": "7ec54c0e9b6f466e463c9af5b286e5d692ec327d"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/cgo.go",
+        "sourcePin": {
+          "gitBlob": "1b87fcc8ec594fc5399f9073ef39bf7492332949",
+          "bytes": 1324,
+          "sha256": "dbe71d01a3a36c3d6dd4d92e352746e53db763befe745d16feea28db042d80b1",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 0
+          }
+        },
+        "preambleIndex": 5,
+        "goDefinition": "gcc.go ProcessCgoDirectives/loadDefines/gccDefines and out.go builtinProlog",
+        "exactGeneratedCgoOutput": false
+      }
+    },
+    {
+      "index": 16,
+      "label": "runtime-cgo-cgo.go-preamble-unoptimized",
+      "kind": "dependency-preprocessor",
+      "package": "runtime/cgo",
+      "context": "Cgo gccErrors header context: remove all optimization options, use -O0 and no LTO; no object/DWARF generation",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-w",
+        "-Wno-error",
+        "-gdwarf-2",
+        "-g",
+        "-Wall",
+        "-Werror",
+        "-fno-stack-protector",
+        "-Wdeclaration-after-statement",
+        "-std=gnu90",
+        "-fno-lto",
+        "-O0",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_16",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_16",
+      "stdinUTF8": "\n#line 1 \"cgo-builtin-prolog\"\n#include <stddef.h>\n\n/* Define intgo when compiling with GCC.  */\ntypedef ptrdiff_t intgo;\n\n#define GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; intgo n; } _GoString_;\ntypedef struct { char *p; intgo n; intgo c; } _GoBytes_;\n_GoString_ GoString(char *p);\n_GoString_ GoStringN(char *p, int l);\n_GoBytes_ GoBytes(void *p, int n);\nchar *CString(_GoString_);\nvoid *CBytes(_GoBytes_);\nvoid *_CMalloc(size_t);\n\n__attribute__ ((unused))\nstatic size_t _GoStringLen(_GoString_ s) { return (size_t)s.n; }\n\n__attribute__ ((unused))\nstatic const char *_GoStringPtr(_GoString_ s) { return s.p; }\n\n\n\n\n\n\n\n\n\n\n\n\n// Use -fno-stack-protector to avoid problems locating the\n// proper support functions. See issues #52919, #54313, #58385.\n// Use -Wdeclaration-after-statement because some CI builds use it.\n\n\n// Use -std=gnu90 to maintain portability;\n// we don't use c90 because that doesn't permit C++ line comments,\n// which is just too painful.\n// We don't do it on windows-386 because it causes test failures.\n\n\n\n\n\n",
+      "stdin": {
+        "bytes": 1040,
+        "sha256": "7088d079ef93e31a28b2d70da50164a1184216388e8c1ba2578b26f1945973fd",
+        "gitBlob": "7ec54c0e9b6f466e463c9af5b286e5d692ec327d"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/cgo.go",
+        "sourcePin": {
+          "gitBlob": "1b87fcc8ec594fc5399f9073ef39bf7492332949",
+          "bytes": 1324,
+          "sha256": "dbe71d01a3a36c3d6dd4d92e352746e53db763befe745d16feea28db042d80b1",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 0
+          }
+        },
+        "preambleIndex": 5,
+        "goDefinition": "gcc.go gccCmd/gccErrors: object/debug generation is replaced only by dependency preprocessing",
+        "exactGeneratedCgoOutput": false
+      }
+    },
+    {
+      "index": 17,
+      "label": "runtime-cgo-cgo.go-generated-wrapper",
+      "kind": "dependency-preprocessor",
+      "package": "runtime/cgo",
+      "context": "Per-file generated C wrapper header context with original preamble before gccProlog",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Werror",
+        "-fno-stack-protector",
+        "-Wdeclaration-after-statement",
+        "-std=gnu90",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_17",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_17",
+      "stdinUTF8": "\n#line 1 \"cgo-builtin-prolog\"\n#include <stddef.h>\n\n/* Define intgo when compiling with GCC.  */\ntypedef ptrdiff_t intgo;\n\n#define GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; intgo n; } _GoString_;\ntypedef struct { char *p; intgo n; intgo c; } _GoBytes_;\n_GoString_ GoString(char *p);\n_GoString_ GoStringN(char *p, int l);\n_GoBytes_ GoBytes(void *p, int n);\nchar *CString(_GoString_);\nvoid *CBytes(_GoBytes_);\nvoid *_CMalloc(size_t);\n\n__attribute__ ((unused))\nstatic size_t _GoStringLen(_GoString_ s) { return (size_t)s.n; }\n\n__attribute__ ((unused))\nstatic const char *_GoStringPtr(_GoString_ s) { return s.p; }\n\n\n\n\n\n\n\n\n\n\n\n\n// Use -fno-stack-protector to avoid problems locating the\n// proper support functions. See issues #52919, #54313, #58385.\n// Use -Wdeclaration-after-statement because some CI builds use it.\n\n\n// Use -std=gnu90 to maintain portability;\n// we don't use c90 because that doesn't permit C++ line comments,\n// which is just too painful.\n// We don't do it on windows-386 because it causes test failures.\n\n\n\n\n\n\n#line 1 \"cgo-gcc-prolog\"\n/*\n  If x and y are not equal, the type will be invalid\n  (have a negative array count) and an inscrutable error will come\n  out of the compiler and hopefully mention \"name\".\n*/\n#define __cgo_compile_assert_eq(x, y, name) typedef char name[(x-y)*(x-y)*-2UL+1UL];\n\n/* Check at compile time that the sizes we use match our expectations. */\n#define __cgo_size_assert(t, n) __cgo_compile_assert_eq(sizeof(t), (size_t)n, _cgo_sizeof_##t##_is_not_##n)\n\n__cgo_size_assert(char, 1)\n__cgo_size_assert(short, 2)\n__cgo_size_assert(int, 4)\ntypedef long long __cgo_long_long;\n__cgo_size_assert(__cgo_long_long, 8)\n__cgo_size_assert(float, 4)\n__cgo_size_assert(double, 8)\n\nextern char* _cgo_topofstack(void);\n\n/*\n  We use packed structs, but they are always aligned.\n  The pragmas and address-of-packed-member are only recognized as warning\n  groups in clang 4.0+, so ignore unknown pragmas first.\n*/\n#pragma GCC diagnostic ignored \"-Wunknown-pragmas\"\n#pragma GCC diagnostic ignored \"-Wpragmas\"\n#pragma GCC diagnostic ignored \"-Waddress-of-packed-member\"\n#pragma GCC diagnostic ignored \"-Wunknown-warning-option\"\n#pragma GCC diagnostic ignored \"-Wunaligned-access\"\n\n#include <errno.h>\n#include <string.h>\n\n",
+      "stdin": {
+        "bytes": 2258,
+        "sha256": "c2bf9be7f102d3a8c332c12fbcd2fca72d879deca62304b6a3ccce330f2b377a",
+        "gitBlob": "166fcc1f673c979b9e23908564f03d0e7d40b369"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/cgo.go",
+        "sourcePin": {
+          "gitBlob": "1b87fcc8ec594fc5399f9073ef39bf7492332949",
+          "bytes": 1324,
+          "sha256": "dbe71d01a3a36c3d6dd4d92e352746e53db763befe745d16feea28db042d80b1",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 0
+          }
+        },
+        "preambleIndex": 5,
+        "goDefinition": "exec.go compilerCmd/CFlags and out.go writeOutput header prefix only",
+        "exactGeneratedCgoOutput": false,
+        "omitsGeneratedFunctionsAndSanitizerBodies": true
+      }
+    },
+    {
+      "index": 18,
+      "label": "runtime-cgo-gcc_clearenv.c",
+      "kind": "dependency-preprocessor",
+      "package": "runtime/cgo",
+      "context": "Exact selected C source bytes over stdin, original package cwd and include path",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Werror",
+        "-fno-stack-protector",
+        "-Wdeclaration-after-statement",
+        "-std=gnu90",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_18",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_18",
+      "stdinUTF8": "// Copyright 2025 The Go Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style\n// license that can be found in the LICENSE file.\n\n//go:build linux\n\n#include \"libcgo.h\"\n\n#include <stdlib.h>\n\n/* Stub for calling clearenv */\nvoid\nx_cgo_clearenv(void **env __attribute__((unused)))\n{\n\t_cgo_tsan_acquire();\n\tclearenv();\n\t_cgo_tsan_release();\n}\n",
+      "stdin": {
+        "bytes": 369,
+        "sha256": "da44bed2687f91000fe7c79f73a28987737f15de4fbf0170c4ed05ac79e22df5",
+        "gitBlob": "c4f69c1e002c92f21c39ed05a538a72d0c8f406b"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_clearenv.c",
+        "sourcePin": {
+          "gitBlob": "c4f69c1e002c92f21c39ed05a538a72d0c8f406b",
+          "bytes": 369,
+          "sha256": "da44bed2687f91000fe7c79f73a28987737f15de4fbf0170c4ed05ac79e22df5",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 1
+          }
+        },
+        "exactWholeSelectedBody": true,
+        "noFileMacroOrRelativeIncludeSubstitution": true
+      }
+    },
+    {
+      "index": 19,
+      "label": "runtime-cgo-gcc_context.c",
+      "kind": "dependency-preprocessor",
+      "package": "runtime/cgo",
+      "context": "Exact selected C source bytes over stdin, original package cwd and include path",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Werror",
+        "-fno-stack-protector",
+        "-Wdeclaration-after-statement",
+        "-std=gnu90",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_19",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_19",
+      "stdinUTF8": "// Copyright 2016 The Go Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style\n// license that can be found in the LICENSE file.\n\n//go:build unix || windows\n\n#include \"libcgo.h\"\n\n// Releases the cgo traceback context.\nvoid _cgo_release_context(uintptr_t ctxt) {\n\tvoid (*pfn)(struct cgoContextArg*);\n\n\tpfn = _cgo_get_context_function();\n\tif (ctxt != 0 && pfn != nil) {\n\t\tstruct cgoContextArg arg;\n\n\t\targ.Context = ctxt;\n\t\t(*pfn)(&arg);\n\t}\n}\n",
+      "stdin": {
+        "bytes": 470,
+        "sha256": "f117768145b8a31967300073bcb4a23af306b11d1cdf2facf0c438f0760058b6",
+        "gitBlob": "b647c99a982539199f5c1e0f16bb143cfef67165"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_context.c",
+        "sourcePin": {
+          "gitBlob": "b647c99a982539199f5c1e0f16bb143cfef67165",
+          "bytes": 470,
+          "sha256": "f117768145b8a31967300073bcb4a23af306b11d1cdf2facf0c438f0760058b6",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 2
+          }
+        },
+        "exactWholeSelectedBody": true,
+        "noFileMacroOrRelativeIncludeSubstitution": true
+      }
+    },
+    {
+      "index": 20,
+      "label": "runtime-cgo-gcc_fatalf.c",
+      "kind": "dependency-preprocessor",
+      "package": "runtime/cgo",
+      "context": "Exact selected C source bytes over stdin, original package cwd and include path",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Werror",
+        "-fno-stack-protector",
+        "-Wdeclaration-after-statement",
+        "-std=gnu90",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_20",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_20",
+      "stdinUTF8": "// Copyright 2014 The Go Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style\n// license that can be found in the LICENSE file.\n\n//go:build unix\n\n#include <stdarg.h>\n#ifdef __ANDROID__\n#include <android/log.h>\n#endif\n#include \"libcgo.h\"\n\nvoid\nfatalf(const char* format, ...)\n{\n\tva_list ap;\n\n\tfprintf(stderr, \"runtime/cgo: \");\n\tva_start(ap, format);\n\tvfprintf(stderr, format, ap);\n\tva_end(ap);\n\tfprintf(stderr, \"\\n\");\n\n#ifdef __ANDROID__\n\t// When running from an Android .apk, /dev/stderr and /dev/stdout\n\t// redirect to /dev/null. And when running a test binary\n\t// via adb shell, it's easy to miss logcat. So write to both.\n\tva_start(ap, format);\n\t__android_log_vprint(ANDROID_LOG_FATAL, \"runtime/cgo\", format, ap);\n\tva_end(ap);\n#endif\n\n\tabort();\n}\n",
+      "stdin": {
+        "bytes": 781,
+        "sha256": "d52b599bac24a900c803f1cec6027d5187887781d4546835b5ef8c8448342552",
+        "gitBlob": "2754414fc11b75f438750eccc76eb819f9a58ecd"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_fatalf.c",
+        "sourcePin": {
+          "gitBlob": "2754414fc11b75f438750eccc76eb819f9a58ecd",
+          "bytes": 781,
+          "sha256": "d52b599bac24a900c803f1cec6027d5187887781d4546835b5ef8c8448342552",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 3
+          }
+        },
+        "exactWholeSelectedBody": true,
+        "noFileMacroOrRelativeIncludeSubstitution": true
+      }
+    },
+    {
+      "index": 21,
+      "label": "runtime-cgo-gcc_libinit_unix.c",
+      "kind": "dependency-preprocessor",
+      "package": "runtime/cgo",
+      "context": "Exact selected C source bytes over stdin, original package cwd and include path",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Werror",
+        "-fno-stack-protector",
+        "-Wdeclaration-after-statement",
+        "-std=gnu90",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_21",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_21",
+      "stdinUTF8": "// Copyright 2015 The Go Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style\n// license that can be found in the LICENSE file.\n\n//go:build unix\n\n// When cross-compiling with clang to linux/armv5, atomics are emulated\n// and cause a compiler warning. This results in a build failure since\n// cgo uses -Werror. See #65290.\n#pragma GCC diagnostic ignored \"-Wpragmas\"\n#pragma GCC diagnostic ignored \"-Wunknown-warning-option\"\n#pragma GCC diagnostic ignored \"-Watomic-alignment\"\n\n#include <pthread.h>\n#include <stdio.h>\n#include <stdlib.h>\n#include \"libcgo.h\"\n#include \"libcgo_unix.h\"\n\nstatic pthread_cond_t runtime_init_cond = PTHREAD_COND_INITIALIZER;\nstatic pthread_mutex_t runtime_init_mu = PTHREAD_MUTEX_INITIALIZER;\nstatic int runtime_init_done;\n\n// pthread_g is a pthread specific key, for storing the g that binded to the C thread.\n// The registered pthread_key_destructor will dropm, when the pthread-specified value g is not NULL,\n// while a C thread is exiting.\nstatic pthread_key_t pthread_g;\nstatic void pthread_key_destructor(void* g);\nuintptr_t x_cgo_pthread_key_created;\nvoid (*x_crosscall2_ptr)(void (*fn)(void *), void *, int, size_t);\n\n// The traceback function, used when tracing C calls.\nstatic void (*cgo_traceback_function)(struct cgoTracebackArg*);\n\n// The context function, used when tracing back C calls into Go.\nstatic void (*cgo_context_function)(struct cgoContextArg*);\n\n// The symbolizer function, used when symbolizing C frames.\nstatic void (*cgo_symbolizer_function)(struct cgoSymbolizerArg*);\n\nuintptr_t\n_cgo_wait_runtime_init_done(void) {\n\tvoid (*pfn)(struct cgoContextArg*);\n\tint done;\n\n\tpfn = __atomic_load_n(&cgo_context_function, __ATOMIC_CONSUME);\n\n\tdone = 2;\n\tif (__atomic_load_n(&runtime_init_done, __ATOMIC_CONSUME) != done) {\n\t\tpthread_mutex_lock(&runtime_init_mu);\n\t\twhile (__atomic_load_n(&runtime_init_done, __ATOMIC_CONSUME) == 0) {\n\t\t\tpthread_cond_wait(&runtime_init_cond, &runtime_init_mu);\n\t\t}\n\n\t\t// The key and x_cgo_pthread_key_created are for the whole program,\n\t\t// whereas the specific and destructor is per thread.\n\t\tif (x_cgo_pthread_key_created == 0 && pthread_key_create(&pthread_g, pthread_key_destructor) == 0) {\n\t\t\tx_cgo_pthread_key_created = 1;\n\t\t}\n\n\t\t// TODO(iant): For the case of a new C thread calling into Go, such\n\t\t// as when using -buildmode=c-archive, we know that Go runtime\n\t\t// initialization is complete but we do not know that all Go init\n\t\t// functions have been run. We should not fetch cgo_context_function\n\t\t// until they have been, because that is where a call to\n\t\t// SetCgoTraceback is likely to occur. We are going to wait for Go\n\t\t// initialization to be complete anyhow, later, by waiting for\n\t\t// main_init_done to be closed in cgocallbackg1. We should wait here\n\t\t// instead. See also issue #15943.\n\t\tpfn = __atomic_load_n(&cgo_context_function, __ATOMIC_CONSUME);\n\n\t\t__atomic_store_n(&runtime_init_done, done, __ATOMIC_RELEASE);\n\t\tpthread_mutex_unlock(&runtime_init_mu);\n\t}\n\n\tif (pfn != nil) {\n\t\tstruct cgoContextArg arg;\n\n\t\targ.Context = 0;\n\t\t(*pfn)(&arg);\n\t\treturn arg.Context;\n\t}\n\treturn 0;\n}\n\n// Store the g into a thread-specific value associated with the pthread key pthread_g.\n// And pthread_key_destructor will dropm when the thread is exiting.\nvoid x_cgo_bindm(void* g) {\n\t// We assume this will always succeed, otherwise, there might be extra M leaking,\n\t// when a C thread exits after a cgo call.\n\t// We only invoke this function once per thread in runtime.needAndBindM,\n\t// and the next calls just reuse the bound m.\n\tpthread_setspecific(pthread_g, g);\n}\n\nvoid\nx_cgo_notify_runtime_init_done(void* dummy __attribute__ ((unused))) {\n\tpthread_mutex_lock(&runtime_init_mu);\n\t__atomic_store_n(&runtime_init_done, 1, __ATOMIC_RELEASE);\n\tpthread_cond_broadcast(&runtime_init_cond);\n\tpthread_mutex_unlock(&runtime_init_mu);\n}\n\n// Sets the traceback, context, and symbolizer functions. Called from\n// runtime.SetCgoTraceback.\nvoid x_cgo_set_traceback_functions(struct cgoSetTracebackFunctionsArg* arg) {\n\t__atomic_store_n(&cgo_traceback_function, arg->Traceback, __ATOMIC_RELEASE);\n\t__atomic_store_n(&cgo_context_function, arg->Context, __ATOMIC_RELEASE);\n\t__atomic_store_n(&cgo_symbolizer_function, arg->Symbolizer, __ATOMIC_RELEASE);\n}\n\n// Gets the traceback function to call to trace C calls.\nvoid (*(_cgo_get_traceback_function(void)))(struct cgoTracebackArg*) {\n\treturn __atomic_load_n(&cgo_traceback_function, __ATOMIC_CONSUME);\n}\n\n// Call the traceback function registered with x_cgo_set_traceback_functions.\n//\n// The traceback function is an arbitrary user C function which may be built\n// with TSAN, and thus must be wrapped with TSAN acquire/release calls. For\n// normal cgo calls, cmd/cgo automatically inserts TSAN acquire/release calls.\n// Since the traceback, context, and symbolizer functions are registered at\n// startup and called via the runtime, they do not get automatic TSAN\n// acquire/release calls.\n//\n// The only purpose of this wrapper is to perform TSAN acquire/release.\n// Alternatively, if the runtime arranged to safely call TSAN acquire/release,\n// it could perform the call directly.\nvoid x_cgo_call_traceback_function(struct cgoTracebackArg* arg) {\n\tvoid (*pfn)(struct cgoTracebackArg*);\n\n\tpfn = _cgo_get_traceback_function();\n\tif (pfn == nil) {\n\t\treturn;\n\t}\n\n\t_cgo_tsan_acquire();\n\t(*pfn)(arg);\n\t_cgo_tsan_release();\n}\n\n// Gets the context function to call to record the traceback context\n// when calling a Go function from C code.\nvoid (*(_cgo_get_context_function(void)))(struct cgoContextArg*) {\n\treturn __atomic_load_n(&cgo_context_function, __ATOMIC_CONSUME);\n}\n\n// Gets the symbolizer function to call to symbolize C frames.\nvoid (*(_cgo_get_symbolizer_function(void)))(struct cgoSymbolizerArg*) {\n\treturn __atomic_load_n(&cgo_symbolizer_function, __ATOMIC_CONSUME);\n}\n\n// Call the symbolizer function registered with x_cgo_set_traceback_functions.\n//\n// See comment on x_cgo_call_traceback_function.\nvoid x_cgo_call_symbolizer_function(struct cgoSymbolizerArg* arg) {\n\tvoid (*pfn)(struct cgoSymbolizerArg*);\n\n\tpfn = _cgo_get_symbolizer_function();\n\tif (pfn == nil) {\n\t\treturn;\n\t}\n\n\t_cgo_tsan_acquire();\n\t(*pfn)(arg);\n\t_cgo_tsan_release();\n}\n\nstatic void\npthread_key_destructor(void* g) {\n\tif (x_crosscall2_ptr != NULL) {\n\t\t// fn == NULL means dropm.\n\t\t// We restore g by using the stored g, before dropm in runtime.cgocallback,\n\t\t// since the g stored in the TLS by Go might be cleared in some platforms,\n\t\t// before this destructor invoked.\n\t\tx_crosscall2_ptr(NULL, g, 0, 0);\n\t}\n}\n\nvoid\nx_cgo_thread_start(ThreadStart *arg)\n{\n\tThreadStart *ts;\n\n\t/* Make our own copy that can persist after we return. */\n\t_cgo_tsan_acquire();\n\tts = malloc(sizeof *ts);\n\t_cgo_tsan_release();\n\tif(ts == nil) {\n\t\tfprintf(stderr, \"runtime/cgo: out of memory in thread_start\\n\");\n\t\tabort();\n\t}\n\t*ts = *arg;\n\n\t_cgo_sys_thread_start(ts);\t/* OS-dependent half */\n}\n",
+      "stdin": {
+        "bytes": 6903,
+        "sha256": "463c60b9c923ba99aaf2600c97f6697d8dc102d984591b7c8424d1b9a82f455a",
+        "gitBlob": "8024fa8dc2f730f991e397af93ad02e811b3d09c"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_libinit_unix.c",
+        "sourcePin": {
+          "gitBlob": "8024fa8dc2f730f991e397af93ad02e811b3d09c",
+          "bytes": 6903,
+          "sha256": "463c60b9c923ba99aaf2600c97f6697d8dc102d984591b7c8424d1b9a82f455a",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 4
+          }
+        },
+        "exactWholeSelectedBody": true,
+        "noFileMacroOrRelativeIncludeSubstitution": true
+      }
+    },
+    {
+      "index": 22,
+      "label": "runtime-cgo-gcc_mmap.c",
+      "kind": "dependency-preprocessor",
+      "package": "runtime/cgo",
+      "context": "Exact selected C source bytes over stdin, original package cwd and include path",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Werror",
+        "-fno-stack-protector",
+        "-Wdeclaration-after-statement",
+        "-std=gnu90",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_22",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_22",
+      "stdinUTF8": "// Copyright 2015 The Go Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style\n// license that can be found in the LICENSE file.\n\n//go:build (linux && (amd64 || arm64 || loong64 || ppc64le)) || (freebsd && amd64)\n\n#include <errno.h>\n#include <stdint.h>\n#include <stdlib.h>\n#include <sys/mman.h>\n\n#include \"libcgo.h\"\n\nuintptr_t\nx_cgo_mmap(void *addr, uintptr_t length, int32_t prot, int32_t flags, int32_t fd, uint32_t offset) {\n\tvoid *p;\n\n\t_cgo_tsan_acquire();\n\tp = mmap(addr, length, prot, flags, fd, offset);\n\t_cgo_tsan_release();\n\tif (p == MAP_FAILED) {\n\t\t/* This is what the Go code expects on failure.  */\n\t\treturn (uintptr_t)errno;\n\t}\n\treturn (uintptr_t)p;\n}\n\nvoid\nx_cgo_munmap(void *addr, uintptr_t length) {\n\tint r;\n\n\t_cgo_tsan_acquire();\n\tr = munmap(addr, length);\n\t_cgo_tsan_release();\n\tif (r < 0) {\n\t\t/* The Go runtime is not prepared for munmap to fail.  */\n\t\tabort();\n\t}\n}\n",
+      "stdin": {
+        "bytes": 916,
+        "sha256": "d8ece6e6a4385bf0449ab50c51887946e39c49bd6d43b3a5f3757a7546c73c96",
+        "gitBlob": "eb710a039d4e0569ccc83673f53c4db90cf07898"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_mmap.c",
+        "sourcePin": {
+          "gitBlob": "eb710a039d4e0569ccc83673f53c4db90cf07898",
+          "bytes": 916,
+          "sha256": "d8ece6e6a4385bf0449ab50c51887946e39c49bd6d43b3a5f3757a7546c73c96",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 5
+          }
+        },
+        "exactWholeSelectedBody": true,
+        "noFileMacroOrRelativeIncludeSubstitution": true
+      }
+    },
+    {
+      "index": 23,
+      "label": "runtime-cgo-gcc_setenv.c",
+      "kind": "dependency-preprocessor",
+      "package": "runtime/cgo",
+      "context": "Exact selected C source bytes over stdin, original package cwd and include path",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Werror",
+        "-fno-stack-protector",
+        "-Wdeclaration-after-statement",
+        "-std=gnu90",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_23",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_23",
+      "stdinUTF8": "// Copyright 2011 The Go Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style\n// license that can be found in the LICENSE file.\n\n//go:build unix\n\n#include \"libcgo.h\"\n\n#include <stdlib.h>\n\n/* Stub for calling setenv */\nvoid\nx_cgo_setenv(char **arg)\n{\n\t_cgo_tsan_acquire();\n\tsetenv(arg[0], arg[1], 1);\n\t_cgo_tsan_release();\n}\n\n/* Stub for calling unsetenv */\nvoid\nx_cgo_unsetenv(char **arg)\n{\n\t_cgo_tsan_acquire();\n\tunsetenv(arg[0]);\n\t_cgo_tsan_release();\n}\n",
+      "stdin": {
+        "bytes": 487,
+        "sha256": "120a9a088f87be81a95270eff8dc431fc112a1d1b803c72176c469379eb0f96f",
+        "gitBlob": "47caa4b00ae9a7c06a54ea77d64571c2f811d760"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_setenv.c",
+        "sourcePin": {
+          "gitBlob": "47caa4b00ae9a7c06a54ea77d64571c2f811d760",
+          "bytes": 487,
+          "sha256": "120a9a088f87be81a95270eff8dc431fc112a1d1b803c72176c469379eb0f96f",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 6
+          }
+        },
+        "exactWholeSelectedBody": true,
+        "noFileMacroOrRelativeIncludeSubstitution": true
+      }
+    },
+    {
+      "index": 24,
+      "label": "runtime-cgo-gcc_sigaction.c",
+      "kind": "dependency-preprocessor",
+      "package": "runtime/cgo",
+      "context": "Exact selected C source bytes over stdin, original package cwd and include path",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Werror",
+        "-fno-stack-protector",
+        "-Wdeclaration-after-statement",
+        "-std=gnu90",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_24",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_24",
+      "stdinUTF8": "// Copyright 2016 The Go Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style\n// license that can be found in the LICENSE file.\n\n//go:build linux && (386 || amd64 || arm64 || loong64 || ppc64 || ppc64le)\n\n#include <errno.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <string.h>\n#include <signal.h>\n\n#include \"libcgo.h\"\n\n// go_sigaction_t is a C version of the sigactiont struct from\n// defs_${goos}_${goarch}.go.  This definition — and its conversion\n// to and from struct sigaction — are specific to ${goos}/${goarch}.\ntypedef struct {\n\tuintptr_t handler;\n\tunsigned long flags;\n#ifdef __loongarch__\n\tuint64_t mask;\n\tuintptr_t restorer;\n#else\n\tuintptr_t restorer;\n\tuint64_t mask;\n#endif\n} go_sigaction_t;\n\n// SA_RESTORER is part of the kernel interface.\n// This is Linux i386/amd64 specific.\n#ifndef SA_RESTORER\n#define SA_RESTORER 0x4000000\n#endif\n\nint32_t\nx_cgo_sigaction(intptr_t signum, const go_sigaction_t *goact, go_sigaction_t *oldgoact) {\n\tint32_t ret;\n\tstruct sigaction act;\n\tstruct sigaction oldact;\n\tsize_t i;\n\n\t_cgo_tsan_acquire();\n\n\tmemset(&act, 0, sizeof act);\n\tmemset(&oldact, 0, sizeof oldact);\n\n\tif (goact) {\n\t\tif (goact->flags & SA_SIGINFO) {\n\t\t\tact.sa_sigaction = (void(*)(int, siginfo_t*, void*))(goact->handler);\n\t\t} else {\n\t\t\tact.sa_handler = (void(*)(int))(goact->handler);\n\t\t}\n\t\tsigemptyset(&act.sa_mask);\n\t\tfor (i = 0; i < 8 * sizeof(goact->mask); i++) {\n\t\t\tif (goact->mask & ((uint64_t)(1)<<i)) {\n\t\t\t\tsigaddset(&act.sa_mask, (int)(i+1));\n\t\t\t}\n\t\t}\n\t\tact.sa_flags = (int)(goact->flags & ~(unsigned long)SA_RESTORER);\n\t}\n\n\tret = sigaction((int)signum, goact ? &act : NULL, oldgoact ? &oldact : NULL);\n\tif (ret == -1) {\n\t\t// runtime.rt_sigaction expects _cgo_sigaction to return errno on error.\n\t\t_cgo_tsan_release();\n\t\treturn errno;\n\t}\n\n\tif (oldgoact) {\n\t\tif (oldact.sa_flags & SA_SIGINFO) {\n\t\t\toldgoact->handler = (uintptr_t)(oldact.sa_sigaction);\n\t\t} else {\n\t\t\toldgoact->handler = (uintptr_t)(oldact.sa_handler);\n\t\t}\n\t\toldgoact->mask = 0;\n\t\tfor (i = 0; i < 8 * sizeof(oldgoact->mask); i++) {\n\t\t\tif (sigismember(&oldact.sa_mask, (int)(i+1)) == 1) {\n\t\t\t\toldgoact->mask |= (uint64_t)(1)<<i;\n\t\t\t}\n\t\t}\n\t\toldgoact->flags = (unsigned long)oldact.sa_flags;\n\t}\n\n\t_cgo_tsan_release();\n\treturn ret;\n}\n",
+      "stdin": {
+        "bytes": 2257,
+        "sha256": "fc4101848860a0eabbb5120a2d628abce95b01b438849ec8d14e003b516c2712",
+        "gitBlob": "f7a10df0f7244905b9315ff6de539d6ca1db0489"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_sigaction.c",
+        "sourcePin": {
+          "gitBlob": "f7a10df0f7244905b9315ff6de539d6ca1db0489",
+          "bytes": 2257,
+          "sha256": "fc4101848860a0eabbb5120a2d628abce95b01b438849ec8d14e003b516c2712",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 7
+          }
+        },
+        "exactWholeSelectedBody": true,
+        "noFileMacroOrRelativeIncludeSubstitution": true
+      }
+    },
+    {
+      "index": 25,
+      "label": "runtime-cgo-gcc_traceback.c",
+      "kind": "dependency-preprocessor",
+      "package": "runtime/cgo",
+      "context": "Exact selected C source bytes over stdin, original package cwd and include path",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Werror",
+        "-fno-stack-protector",
+        "-Wdeclaration-after-statement",
+        "-std=gnu90",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_25",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_25",
+      "stdinUTF8": "// Copyright 2016 The Go Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style\n// license that can be found in the LICENSE file.\n\n//go:build darwin || linux\n\n#include <stdint.h>\n#include \"libcgo.h\"\n\n#ifndef __has_feature\n#define __has_feature(x) 0\n#endif\n\n#if __has_feature(memory_sanitizer)\n#include <sanitizer/msan_interface.h>\n#endif\n\n// Call the user's traceback function and then call sigtramp.\n// The runtime signal handler will jump to this code.\n// We do it this way so that the user's traceback function will be called\n// by a C function with proper unwind info.\nvoid\nx_cgo_callers(uintptr_t sig, void *info, void *context, void (*cgoTraceback)(struct cgoTracebackArg*), uintptr_t* cgoCallers, void (*sigtramp)(uintptr_t, void*, void*)) {\n\tstruct cgoTracebackArg arg;\n\n\targ.Context = 0;\n\targ.SigContext = (uintptr_t)(context);\n\targ.Buf = cgoCallers;\n\targ.Max = 32; // must match len(runtime.cgoCallers)\n\n#if __has_feature(memory_sanitizer)\n        // This function is called directly from the signal handler.\n        // The arguments are passed in registers, so whether msan\n        // considers cgoCallers to be initialized depends on whether\n        // it considers the appropriate register to be initialized.\n        // That can cause false reports in rare cases.\n        // Explicitly unpoison the memory to avoid that.\n        // See issue #47543 for more details.\n        __msan_unpoison(&arg, sizeof arg);\n#endif\n\n\t_cgo_tsan_acquire();\n\t(*cgoTraceback)(&arg);\n\t_cgo_tsan_release();\n\tsigtramp(sig, info, context);\n}\n",
+      "stdin": {
+        "bytes": 1561,
+        "sha256": "1a51727ac7da836a98eb4987c897a1e1f7c73922c0de1a74b93add8ec0ddece7",
+        "gitBlob": "c6643a1e53adbeccd4fd61c4411dba13ac00a78c"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_traceback.c",
+        "sourcePin": {
+          "gitBlob": "c6643a1e53adbeccd4fd61c4411dba13ac00a78c",
+          "bytes": 1561,
+          "sha256": "1a51727ac7da836a98eb4987c897a1e1f7c73922c0de1a74b93add8ec0ddece7",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 8
+          }
+        },
+        "exactWholeSelectedBody": true,
+        "noFileMacroOrRelativeIncludeSubstitution": true
+      }
+    },
+    {
+      "index": 26,
+      "label": "runtime-cgo-gcc_unix.c",
+      "kind": "dependency-preprocessor",
+      "package": "runtime/cgo",
+      "context": "Exact selected C source bytes over stdin, original package cwd and include path",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Werror",
+        "-fno-stack-protector",
+        "-Wdeclaration-after-statement",
+        "-std=gnu90",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_26",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_26",
+      "stdinUTF8": "// Copyright 2009 The Go Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style\n// license that can be found in the LICENSE file.\n\n//go:build unix\n\n#include \"libcgo.h\"\n#include \"libcgo_unix.h\"\n\n// Platform-specific hooks.\nvoid (*x_cgo_inittls)(void **tlsg, void **tlsbase) __attribute__((weak));\nvoid (*x_cgo_threadentry_platform)(void) __attribute__((weak));\n\nstatic void (*setg_gcc)(void*);\n\n// _cgo_set_stacklo sets g->stacklo based on the stack size.\n// This is common code called from x_cgo_init, which is itself\n// called by rt0_go in the runtime package.\nstatic void\n_cgo_set_stacklo(G *g)\n{\n\tuintptr bounds[2];\n\n\tx_cgo_getstackbound(bounds);\n\n\tg->stacklo = bounds[0];\n\n\t// Sanity check the results now, rather than getting a\n\t// morestack on g0 crash.\n\tif (g->stacklo >= g->stackhi) {\n\t\tfprintf(stderr, \"runtime/cgo: bad stack bounds: lo=%p hi=%p\\n\", (void*)(g->stacklo), (void*)(g->stackhi));\n\t\tabort();\n\t}\n}\n\nvoid\nx_cgo_init(G *g, void (*setg)(void*), void **tlsg, void **tlsbase)\n{\n\tsetg_gcc = setg;\n\t_cgo_set_stacklo(g);\n\n\tif (x_cgo_inittls) {\n\t\tx_cgo_inittls(tlsg, tlsbase);\n\t}\n}\n\nvoid*\nthreadentry(void *v)\n{\n\tThreadStart ts;\n\n\tts = *(ThreadStart*)v;\n\t_cgo_tsan_acquire();\n\tfree(v);\n\t_cgo_tsan_release();\n\n\tif (x_cgo_threadentry_platform != NULL) {\n\t\tx_cgo_threadentry_platform();\n\t}\n\n\tcrosscall1(ts.fn, setg_gcc, ts.g);\n\treturn NULL;\n}\n",
+      "stdin": {
+        "bytes": 1380,
+        "sha256": "d0857eeb3d4173371d214b4f603eacea3f9a148665b9125f559cef311e0b2b2c",
+        "gitBlob": "f606675339911cd129f527be0015fa0ca2b10aff"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_unix.c",
+        "sourcePin": {
+          "gitBlob": "f606675339911cd129f527be0015fa0ca2b10aff",
+          "bytes": 1380,
+          "sha256": "d0857eeb3d4173371d214b4f603eacea3f9a148665b9125f559cef311e0b2b2c",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 9
+          }
+        },
+        "exactWholeSelectedBody": true,
+        "noFileMacroOrRelativeIncludeSubstitution": true
+      }
+    },
+    {
+      "index": 27,
+      "label": "runtime-cgo-gcc_util.c",
+      "kind": "dependency-preprocessor",
+      "package": "runtime/cgo",
+      "context": "Exact selected C source bytes over stdin, original package cwd and include path",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Werror",
+        "-fno-stack-protector",
+        "-Wdeclaration-after-statement",
+        "-std=gnu90",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_27",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_27",
+      "stdinUTF8": "// Copyright 2009 The Go Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style\n// license that can be found in the LICENSE file.\n\n#include \"libcgo.h\"\n\n#ifndef CGO_TSAN\nvoid(* const _cgo_yield)() = NULL;\n#else\n\n#include <string.h>\n\nchar x_cgo_yield_strncpy_src = 0;\nchar x_cgo_yield_strncpy_dst = 0;\nsize_t x_cgo_yield_strncpy_n = 0;\n\n/*\nStub for allowing libc interceptors to execute.\n\n_cgo_yield is set to NULL if we do not expect libc interceptors to exist.\n*/\nstatic void\nx_cgo_yield()\n{\n\t/*\n\tThe libc function(s) we call here must form a no-op and include at least one\n\tcall that triggers TSAN to process pending asynchronous signals.\n\n\tsleep(0) would be fine, but it's not portable C (so it would need more header\n\tguards).\n\tfree(NULL) has a fast-path special case in TSAN, so it doesn't\n\ttrigger signal delivery.\n\tfree(malloc(0)) would work (triggering the interceptors in malloc), but\n\tit also runs a bunch of user-supplied malloc hooks.\n\n\tSo we choose strncpy(_, _, 0): it requires an extra header,\n\tbut it's standard and should be very efficient.\n\n\tGCC 7 has an unfortunate habit of optimizing out strncpy calls (see\n\thttps://golang.org/issue/21196), so the arguments here need to be global\n\tvariables with external linkage in order to ensure that the call traps all the\n\tway down into libc.\n\t*/\n\tstrncpy(&x_cgo_yield_strncpy_dst, &x_cgo_yield_strncpy_src,\n\t        x_cgo_yield_strncpy_n);\n}\n\nvoid(* const _cgo_yield)() = &x_cgo_yield;\n\n#endif  /* GO_TSAN */\n",
+      "stdin": {
+        "bytes": 1498,
+        "sha256": "bd338fbcf4b2e916072f2d22f050ba533b4fc0f1f698338c101c22506a823847",
+        "gitBlob": "bb81e5b14fcc34d9134fc34442985eeddd052e53"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_util.c",
+        "sourcePin": {
+          "gitBlob": "bb81e5b14fcc34d9134fc34442985eeddd052e53",
+          "bytes": 1498,
+          "sha256": "bd338fbcf4b2e916072f2d22f050ba533b4fc0f1f698338c101c22506a823847",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 10
+          }
+        },
+        "exactWholeSelectedBody": true,
+        "noFileMacroOrRelativeIncludeSubstitution": true
+      }
+    },
+    {
+      "index": 28,
+      "label": "runtime-cgo-linux_syscall.c",
+      "kind": "dependency-preprocessor",
+      "package": "runtime/cgo",
+      "context": "Exact selected C source bytes over stdin, original package cwd and include path",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Werror",
+        "-fno-stack-protector",
+        "-Wdeclaration-after-statement",
+        "-std=gnu90",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_28",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_28",
+      "stdinUTF8": "// Copyright 2019 The Go Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style\n// license that can be found in the LICENSE file.\n\n//go:build linux\n\n#ifndef _GNU_SOURCE // setres[ug]id() API.\n#define _GNU_SOURCE\n#endif\n\n#include <grp.h>\n#include <sys/types.h>\n#include <unistd.h>\n#include <errno.h>\n#include \"libcgo.h\"\n\n/*\n * Assumed POSIX compliant libc system call wrappers. For linux, the\n * glibc/nptl/setxid mechanism ensures that POSIX semantics are\n * honored for all pthreads (by default), and this in turn with cgo\n * ensures that all Go threads launched with cgo are kept in sync for\n * these function calls.\n */\n\n// argset_t matches runtime/cgocall.go:argset.\ntypedef struct {\n\tuintptr_t* args;\n\tuintptr_t retval;\n} argset_t;\n\n// libc backed posix-compliant syscalls.\n\n#define SET_RETVAL(fn) \\\n  uintptr_t ret = (uintptr_t) fn ; \\\n  if (ret == (uintptr_t) -1) {\t   \\\n    x->retval = (uintptr_t) errno; \\\n  } else                           \\\n    x->retval = ret\n\nvoid\n_cgo_libc_setegid(argset_t* x) {\n\tSET_RETVAL(setegid((gid_t) x->args[0]));\n}\n\nvoid\n_cgo_libc_seteuid(argset_t* x) {\n\tSET_RETVAL(seteuid((uid_t) x->args[0]));\n}\n\nvoid\n_cgo_libc_setgid(argset_t* x) {\n\tSET_RETVAL(setgid((gid_t) x->args[0]));\n}\n\nvoid\n_cgo_libc_setgroups(argset_t* x) {\n\tSET_RETVAL(setgroups((size_t) x->args[0], (const gid_t *) x->args[1]));\n}\n\nvoid\n_cgo_libc_setregid(argset_t* x) {\n\tSET_RETVAL(setregid((gid_t) x->args[0], (gid_t) x->args[1]));\n}\n\nvoid\n_cgo_libc_setresgid(argset_t* x) {\n\tSET_RETVAL(setresgid((gid_t) x->args[0], (gid_t) x->args[1],\n\t\t\t     (gid_t) x->args[2]));\n}\n\nvoid\n_cgo_libc_setresuid(argset_t* x) {\n\tSET_RETVAL(setresuid((uid_t) x->args[0], (uid_t) x->args[1],\n\t\t\t     (uid_t) x->args[2]));\n}\n\nvoid\n_cgo_libc_setreuid(argset_t* x) {\n\tSET_RETVAL(setreuid((uid_t) x->args[0], (uid_t) x->args[1]));\n}\n\nvoid\n_cgo_libc_setuid(argset_t* x) {\n\tSET_RETVAL(setuid((uid_t) x->args[0]));\n}\n",
+      "stdin": {
+        "bytes": 1925,
+        "sha256": "fb53e53bc37d5ba8f8df641e4f6e0abd705e3eae7815ccc87f55911d20c36133",
+        "gitBlob": "0ea2da719a982f39acb84be19997566052755374"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/linux_syscall.c",
+        "sourcePin": {
+          "gitBlob": "0ea2da719a982f39acb84be19997566052755374",
+          "bytes": 1925,
+          "sha256": "fb53e53bc37d5ba8f8df641e4f6e0abd705e3eae7815ccc87f55911d20c36133",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 11
+          }
+        },
+        "exactWholeSelectedBody": true,
+        "noFileMacroOrRelativeIncludeSubstitution": true
+      }
+    },
+    {
+      "index": 29,
+      "label": "runtime-cgo-pthread_unix.c",
+      "kind": "dependency-preprocessor",
+      "package": "runtime/cgo",
+      "context": "Exact selected C source bytes over stdin, original package cwd and include path",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Werror",
+        "-fno-stack-protector",
+        "-Wdeclaration-after-statement",
+        "-std=gnu90",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_29",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_29",
+      "stdinUTF8": "// Copyright 2025 The Go Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style\n// license that can be found in the LICENSE file.\n\n//go:build unix\n\n#ifndef _GNU_SOURCE // pthread_getattr_np\n#define _GNU_SOURCE\n#endif\n\n#include <pthread.h>\n#include <string.h>\n#include <signal.h>\n#include <errno.h>\n#include \"libcgo.h\"\n#include \"libcgo_unix.h\"\n\nvoid\n_cgo_sys_thread_start(ThreadStart *ts)\n{\n\tpthread_attr_t attr;\n\tsigset_t ign, oset;\n\tpthread_t p;\n\tsize_t size;\n\tint err;\n\n\tsigfillset(&ign);\n\tpthread_sigmask(SIG_SETMASK, &ign, &oset);\n\n\tpthread_attr_init(&attr);\n\tpthread_attr_setdetachstate(&attr, PTHREAD_CREATE_DETACHED);\n#if defined(__APPLE__)\n\t// Copy stack size from parent thread instead of using the\n\t// non-main thread default stack size.\n\tsize = pthread_get_stacksize_np(pthread_self());\n\tpthread_attr_setstacksize(&attr, size);\n#else\n\tpthread_attr_getstacksize(&attr, &size);\n#endif\n\n#if defined(__sun)\n\t// Solaris can report 0 stack size, fix it.\n\tif (size == 0) {\n\t\tsize = 2 << 20;\n\t\tif (pthread_attr_setstacksize(&attr, size) != 0) {\n\t\t\tperror(\"runtime/cgo: pthread_attr_setstacksize failed\");\n\t\t}\n\t}\n#endif\n\n\t// Leave stacklo=0 and set stackhi=size; mstart will do the rest.\n\tts->g->stackhi = size;\n\terr = _cgo_try_pthread_create(&p, &attr, threadentry, ts);\n\n\tpthread_sigmask(SIG_SETMASK, &oset, nil);\n\n\tif (err != 0) {\n\t\tfatalf(\"pthread_create failed: %s\", strerror(err));\n\t}\n}\n\nvoid\nx_cgo_sys_thread_create(void* (*func)(void*)) {\n\tpthread_attr_t attr;\n\tpthread_t p;\n\tint err;\n\n\tpthread_attr_init(&attr);\n\tpthread_attr_setdetachstate(&attr, PTHREAD_CREATE_DETACHED);\n\terr = _cgo_try_pthread_create(&p, &attr, func, NULL);\n\tif (err != 0) {\n\t\tfatalf(\"pthread_create failed: %s\", strerror(err));\n\t}\n}\n\nvoid\nx_cgo_getstackbound(uintptr bounds[2])\n{\n\tpthread_attr_t attr;\n\tvoid *addr;\n\tsize_t size;\n\n\t// Needed before pthread_getattr_np, too, since before glibc 2.32\n\t// it did not call pthread_attr_init in all cases (see #65625).\n\tpthread_attr_init(&attr);\n#if defined(__APPLE__)\n\t// On macOS/iOS, use the non-portable pthread_get_stackaddr_np\n\t// and pthread_get_stacksize_np APIs (high address + size).\n\taddr = pthread_get_stackaddr_np(pthread_self());\n\tsize = pthread_get_stacksize_np(pthread_self());\n\taddr = (void*)((uintptr)addr - size); // convert to low address\n#elif defined(__GLIBC__) || defined(__BIONIC__) || (defined(__sun) && !defined(__illumos__))\n\t// pthread_getattr_np is a GNU extension supported in glibc.\n\t// Solaris is not glibc but does support pthread_getattr_np\n\t// (and the fallback doesn't work...). Illumos does not.\n\tpthread_getattr_np(pthread_self(), &attr);  // GNU extension\n\tpthread_attr_getstack(&attr, &addr, &size); // low address\n#elif defined(__illumos__)\n\tpthread_attr_get_np(pthread_self(), &attr);\n\tpthread_attr_getstack(&attr, &addr, &size); // low address\n#else\n\t// We don't know how to get the current stacks, leave it as\n\t// 0 and the caller will use an estimate based on the current\n\t// SP.\n\taddr = 0;\n\tsize = 0;\n#endif\n\tpthread_attr_destroy(&attr);\n\n\t// bounds points into the Go stack. TSAN can't see the synchronization\n\t// in Go around stack reuse.\n\t_cgo_tsan_acquire();\n\tbounds[0] = (uintptr)addr;\n\tbounds[1] = (uintptr)addr + size;\n\t_cgo_tsan_release();\n}\n\n// _cgo_try_pthread_create retries pthread_create if it fails with EAGAIN.\nint\n_cgo_try_pthread_create(pthread_t* thread, const pthread_attr_t* attr, void* (*pfn)(void*), void* arg) {\n\tint tries;\n\tint err;\n\tstruct timespec ts;\n\n\tfor (tries = 0; tries < 20; tries++) {\n\t\terr = pthread_create(thread, attr, pfn, arg);\n\t\tif (err == 0) {\n\t\t\treturn 0;\n\t\t}\n\t\tif (err != EAGAIN) {\n\t\t\treturn err;\n\t\t}\n\t\tts.tv_sec = 0;\n\t\tts.tv_nsec = (tries + 1) * 1000 * 1000; // Milliseconds.\n\t\tnanosleep(&ts, nil);\n\t}\n\treturn EAGAIN;\n}\n",
+      "stdin": {
+        "bytes": 3765,
+        "sha256": "2cb8a2e3477953df2c36d09821a568f660eda558a23fb4aa3601e33cf13c0938",
+        "gitBlob": "d38045fdaa30605d06020ebb7c4912d801715be1"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/pthread_unix.c",
+        "sourcePin": {
+          "gitBlob": "d38045fdaa30605d06020ebb7c4912d801715be1",
+          "bytes": 3765,
+          "sha256": "2cb8a2e3477953df2c36d09821a568f660eda558a23fb4aa3601e33cf13c0938",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 12
+          }
+        },
+        "exactWholeSelectedBody": true,
+        "noFileMacroOrRelativeIncludeSubstitution": true
+      }
+    },
+    {
+      "index": 30,
+      "label": "runtime-cgo-gcc_arm64.S",
+      "kind": "dependency-preprocessor",
+      "package": "runtime/cgo",
+      "context": "Exact selected GNU assembler-with-cpp source; preprocessing only, no assembler",
+      "language": "assembler-with-cpp",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Werror",
+        "-fno-stack-protector",
+        "-Wdeclaration-after-statement",
+        "-std=gnu90",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_30",
+        "-x",
+        "assembler-with-cpp",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_30",
+      "stdinUTF8": "// Copyright 2015 The Go Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style\n// license that can be found in the LICENSE file.\n\n.file \"gcc_arm64.S\"\n\n/*\n * Apple still insists on underscore prefixes for C function names.\n */\n#if defined(__APPLE__)\n#define EXT(s) _##s\n#else\n#define EXT(s) s\n#endif\n\n// Apple's ld64 wants 4-byte alignment for ARM code sections.\n// .align in both Apple as and GNU as treat n as aligning to 2**n bytes.\n.align\t2\n\n/*\n * void crosscall1(void (*fn)(void), void (*setg_gcc)(void *g), void *g)\n *\n * Calling into the gc tool chain, where all registers are caller save.\n * Called from standard ARM EABI, where x19-x29 are callee-save, so they\n * must be saved explicitly, along with x30 (LR).\n */\n.globl EXT(crosscall1)\nEXT(crosscall1):\n\t.cfi_startproc\n\tstp x29, x30, [sp, #-96]!\n\t.cfi_def_cfa_offset 96\n\t.cfi_offset 29, -96\n\t.cfi_offset 30, -88\n\tmov x29, sp\n\t.cfi_def_cfa_register 29\n\tstp x19, x20, [sp, #80]\n\t.cfi_offset 19, -16\n\t.cfi_offset 20, -8\n\tstp x21, x22, [sp, #64]\n\t.cfi_offset 21, -32\n\t.cfi_offset 22, -24\n\tstp x23, x24, [sp, #48]\n\t.cfi_offset 23, -48\n\t.cfi_offset 24, -40\n\tstp x25, x26, [sp, #32]\n\t.cfi_offset 25, -64\n\t.cfi_offset 26, -56\n\tstp x27, x28, [sp, #16]\n\t.cfi_offset 27, -80\n\t.cfi_offset 28, -72\n\n\tmov x19, x0\n\tmov x20, x1\n\tmov x0, x2\n\n\tblr x20\n\tblr x19\n\n\tldp x27, x28, [sp, #16]\n\t.cfi_restore 27\n\t.cfi_restore 28\n\tldp x25, x26, [sp, #32]\n\t.cfi_restore 25\n\t.cfi_restore 26\n\tldp x23, x24, [sp, #48]\n\t.cfi_restore 23\n\t.cfi_restore 24\n\tldp x21, x22, [sp, #64]\n\t.cfi_restore 21\n\t.cfi_restore 22\n\tldp x19, x20, [sp, #80]\n\t.cfi_restore 19\n\t.cfi_restore 20\n\tldp x29, x30, [sp], #96\n\t.cfi_restore 29\n\t.cfi_restore 30\n\t.cfi_def_cfa 31, 0\n\tret\n\t.cfi_endproc\n\n\n#ifdef __ELF__\n.section .note.GNU-stack,\"\",%progbits\n#endif\n",
+      "stdin": {
+        "bytes": 1789,
+        "sha256": "d57a3bdbc4b2dca74a4a0fa834e1dbb916abc237e9a1f08855f5274bcb884514",
+        "gitBlob": "865f67c38f3150fc948892d17f0d316609adcaba"
+      },
+      "provenance": {
+        "sourcePath": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/gcc_arm64.S",
+        "sourcePin": {
+          "gitBlob": "865f67c38f3150fc948892d17f0d316609adcaba",
+          "bytes": 1789,
+          "sha256": "d57a3bdbc4b2dca74a4a0fa834e1dbb916abc237e9a1f08855f5274bcb884514",
+          "bodyWitness": {
+            "gitBlob": "4479f7d84e8bde49e7f6197c149f375cd179f9b0",
+            "row": 16
+          }
+        },
+        "exactWholeSelectedBody": true
+      }
+    },
+    {
+      "index": 31,
+      "label": "net-generated-common-includes",
+      "kind": "dependency-preprocessor",
+      "package": "net",
+      "context": "Known common _cgo_export.c/_cgo_export.h/_cgo_main.c header dependency prefix; not a generated file or whole cgo reproduction",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/net",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/net",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-fno-stack-protector",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_31",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_31",
+      "stdinUTF8": "#include <stdlib.h>\n\n#line 1 \"cgo-builtin-export-prolog\"\n\n#include <stddef.h>\n\n#ifndef GO_CGO_EXPORT_PROLOGUE_H\n#define GO_CGO_EXPORT_PROLOGUE_H\n\n#ifndef GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; ptrdiff_t n; } _GoString_;\nextern size_t _GoStringLen(_GoString_ s);\nextern const char *_GoStringPtr(_GoString_ s);\n#endif\n\n#endif\n\n\n/* Start of boilerplate cgo prologue.  */\n#line 1 \"cgo-gcc-export-header-prolog\"\n\n#ifndef GO_CGO_PROLOGUE_H\n#define GO_CGO_PROLOGUE_H\n\ntypedef signed char GoInt8;\ntypedef unsigned char GoUint8;\ntypedef short GoInt16;\ntypedef unsigned short GoUint16;\ntypedef int GoInt32;\ntypedef unsigned int GoUint32;\ntypedef long long GoInt64;\ntypedef unsigned long long GoUint64;\ntypedef GoInt64 GoInt;\ntypedef GoUint64 GoUint;\ntypedef size_t GoUintptr;\ntypedef float GoFloat32;\ntypedef double GoFloat64;\n#ifdef _MSC_VER\n#if !defined(__cplusplus) || _MSVC_LANG <= 201402L\n#include <complex.h>\ntypedef _Fcomplex GoComplex64;\ntypedef _Dcomplex GoComplex128;\n#else\n#include <complex>\ntypedef std::complex<float> GoComplex64;\ntypedef std::complex<double> GoComplex128;\n#endif\n#else\ntypedef float _Complex GoComplex64;\ntypedef double _Complex GoComplex128;\n#endif\n\n/*\n  static assertion to make sure the file is being used on architecture\n  at least with matching size of GoInt.\n*/\ntypedef char _check_for_64_bit_pointer_matching_GoInt[sizeof(void*)==64/8 ? 1:-1];\n\n#ifndef GO_CGO_GOSTRING_TYPEDEF\ntypedef _GoString_ GoString;\n#endif\ntypedef void *GoMap;\ntypedef void *GoChan;\ntypedef struct { void *t; void *v; } GoInterface;\ntypedef struct { void *data; GoInt len; GoInt cap; } GoSlice;\n\n#endif\n\n/* End of boilerplate cgo prologue.  */\n\n#ifdef __cplusplus\nextern \"C\" {\n#endif\n\n\n#ifdef __cplusplus\n}\n#endif\n\n",
+      "stdin": {
+        "bytes": 1733,
+        "sha256": "087b5d0de844cbe8aedc6d5ccc736800b48171586d7858761fdb64c692510fbc",
+        "gitBlob": "7772358c31b95679224b4847981a7ae31ceba1d9"
+      },
+      "provenance": {
+        "goDefinition": "out.go writeDefs/writeExports/writeExportHeader and exact builtinExportProlog/gccExportHeaderProlog/gccExportHeaderEpilog; GOINTBITS=64",
+        "packagePreambleNotSynthesized": true,
+        "eachOriginalPreambleSeparatelyProbed": true
+      }
+    },
+    {
+      "index": 32,
+      "label": "runtime-cgo-generated-common-includes",
+      "kind": "dependency-preprocessor",
+      "package": "runtime/cgo",
+      "context": "Known common _cgo_export.c/_cgo_export.h/_cgo_main.c header dependency prefix; not a generated file or whole cgo reproduction",
+      "language": "c",
+      "cwd": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Werror",
+        "-fno-stack-protector",
+        "-Wdeclaration-after-statement",
+        "-std=gnu90",
+        "-M",
+        "-E",
+        "-MF",
+        "-",
+        "-MT",
+        "pinkha_journal68_gnu_32",
+        "-x",
+        "c",
+        "-"
+      ],
+      "target": "pinkha_journal68_gnu_32",
+      "stdinUTF8": "#include <stdlib.h>\n\n#line 1 \"cgo-builtin-export-prolog\"\n\n#include <stddef.h>\n\n#ifndef GO_CGO_EXPORT_PROLOGUE_H\n#define GO_CGO_EXPORT_PROLOGUE_H\n\n#ifndef GO_CGO_GOSTRING_TYPEDEF\ntypedef struct { const char *p; ptrdiff_t n; } _GoString_;\nextern size_t _GoStringLen(_GoString_ s);\nextern const char *_GoStringPtr(_GoString_ s);\n#endif\n\n#endif\n\n\n/* Start of boilerplate cgo prologue.  */\n#line 1 \"cgo-gcc-export-header-prolog\"\n\n#ifndef GO_CGO_PROLOGUE_H\n#define GO_CGO_PROLOGUE_H\n\ntypedef signed char GoInt8;\ntypedef unsigned char GoUint8;\ntypedef short GoInt16;\ntypedef unsigned short GoUint16;\ntypedef int GoInt32;\ntypedef unsigned int GoUint32;\ntypedef long long GoInt64;\ntypedef unsigned long long GoUint64;\ntypedef GoInt64 GoInt;\ntypedef GoUint64 GoUint;\ntypedef size_t GoUintptr;\ntypedef float GoFloat32;\ntypedef double GoFloat64;\n#ifdef _MSC_VER\n#if !defined(__cplusplus) || _MSVC_LANG <= 201402L\n#include <complex.h>\ntypedef _Fcomplex GoComplex64;\ntypedef _Dcomplex GoComplex128;\n#else\n#include <complex>\ntypedef std::complex<float> GoComplex64;\ntypedef std::complex<double> GoComplex128;\n#endif\n#else\ntypedef float _Complex GoComplex64;\ntypedef double _Complex GoComplex128;\n#endif\n\n/*\n  static assertion to make sure the file is being used on architecture\n  at least with matching size of GoInt.\n*/\ntypedef char _check_for_64_bit_pointer_matching_GoInt[sizeof(void*)==64/8 ? 1:-1];\n\n#ifndef GO_CGO_GOSTRING_TYPEDEF\ntypedef _GoString_ GoString;\n#endif\ntypedef void *GoMap;\ntypedef void *GoChan;\ntypedef struct { void *t; void *v; } GoInterface;\ntypedef struct { void *data; GoInt len; GoInt cap; } GoSlice;\n\n#endif\n\n/* End of boilerplate cgo prologue.  */\n\n#ifdef __cplusplus\nextern \"C\" {\n#endif\n\n\n#ifdef __cplusplus\n}\n#endif\n\n",
+      "stdin": {
+        "bytes": 1733,
+        "sha256": "087b5d0de844cbe8aedc6d5ccc736800b48171586d7858761fdb64c692510fbc",
+        "gitBlob": "7772358c31b95679224b4847981a7ae31ceba1d9"
+      },
+      "provenance": {
+        "goDefinition": "out.go writeDefs/writeExports/writeExportHeader and exact builtinExportProlog/gccExportHeaderProlog/gccExportHeaderEpilog; GOINTBITS=64",
+        "packagePreambleNotSynthesized": true,
+        "eachOriginalPreambleSeparatelyProbed": true
+      }
+    }
+  ],
+  "counts": {
+    "gccMetadataAndDryRun": 15,
+    "dependencyOnlyPreprocessors": 33,
+    "totalFixedGCCInvocations": 48,
+    "maximumLoaderListInvocations": 5,
+    "maximumTopLevelSerialInvocations": 53
+  },
+  "prohibitedGNUOptions": [
+    "-MG",
+    "-MM",
+    "-MD",
+    "-MMD",
+    "-save-temps",
+    "-fsyntax-only",
+    "-fplugin",
+    "-c (except text printed by -###)",
+    "assembler/linker execution",
+    "optional gccSupportsFlag compile probes"
+  ],
+  "scope": {
+    "receivedSourceDerivationOnly": true,
+    "hostOperations": 0,
+    "gnuInvocations": 0,
+    "compiledObjects": 0,
+    "testEvents": 0,
+    "defaultFlags": "CGO_* overrides absent: exec.go DefaultCFlags is -O2 -g; append exact package CFLAGS. Linux/arm64 has no extra -m arch switch. Compiler contexts include mandatory -fPIC/-pthread/-fmessage-length=0.",
+    "projectionLimits": "Dependency probes intentionally replace output-generating Cgo/GCC actions with -M -E -MF -. They do not validate types, constants, DWARF, generated wrappers, ABI, linking or successful future Go tool probes.",
+    "omittedObjectInclude": "No artificial object directory or _cgo_export.h is created. Every actual quoted include in the selected original C/.S bodies is one of the fixed package headers; generated common includes are represented by the separately declared literal probe. Future actual Go command still owns generated-file and exact compiler-argv audit.",
+    "noPackagePromotion": "These unchanged external net/runtime-cgo observations do not turn isolated SDK789 input proof into current SDK827 package evidence."
+  }
+}

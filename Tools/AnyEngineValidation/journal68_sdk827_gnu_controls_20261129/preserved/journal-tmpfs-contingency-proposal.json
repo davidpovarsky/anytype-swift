@@ -1,0 +1,403 @@
+{
+  "schema": "pinkha-c-journal68-distinct-tmpfs-placement-proposal-v1",
+  "status": "SOURCE_ONLY_ALTERNATIVE_NOT_ADOPTED_NOT_EXECUTABLE_NOT_RUNTIME_ADMITTED",
+  "owner": "C /root/migration; Root owns future physical checks, admission and sole invocation",
+  "basis": {
+    "gitBlob": "bdf7d2a51f3f50390c2166274fc777cde95b227f",
+    "bytes": 25909,
+    "sha256": "d126eeac740f0b2bc8a784bac721e3a02262067d0dd6f95535e2c3be2fdc809a"
+  },
+  "originalPhysicalDEVProposalPreserved": true,
+  "inputGraph": {
+    "gitBlob": "be82401f4699ef7afdff59661027bce762b4a58a",
+    "bytes": 1200562,
+    "sha256": "3bab37cecbd14979c10ca33498273605b0f1524d9a93df97b8228375826829d5"
+  },
+  "finiteInputCapture": {
+    "source": {
+      "gitBlob": "682c255a03271e654a0128f52426984fee6d3f11",
+      "bytes": 483867,
+      "sha256": "8028f699d858453f2d1648ca88aec79f15307644ea4eadfa02f5ec87ff37529b"
+    },
+    "contract": {
+      "gitBlob": "797ed7d92b199371f292e188e06478b824897f50",
+      "bytes": 14885,
+      "sha256": "01558263b82892ec987a15c8a5fa155ff67ce59483878a78e5d86655accc52f7"
+    },
+    "actualStatus": "Root reports original job493c43a1a239439da644a9252e82eff0 succeeded2.81s/0, complete2087 post-write audit and75993865 input bytes. Its83,919-byte gzip still requires the two fixed original retrieval calls and complete gzip/raw/record validation before C treats it as full current input admission. No compiler/test occurred.",
+    "retrievalContract": {
+      "gitBlob": "ee89760b1cd4df847b45f0d0d1ee144e58c50cb6",
+      "bytes": 5287,
+      "sha256": "5ad60be07ca5e313e8448afe70b2636404e580b470b377f22ef6ea6ede1648aa"
+    }
+  },
+  "decision": "A separately admitted RAM placement could remove the256MiB compiler/cache/work/test-binary reserve from physicalDEV while retaining every real DB fixture and its durability behavior on physicalDEV. This is a concrete alternative for source review, not a lowered version of the original physical proposal or any full native gate.",
+  "unchanged": {
+    "selectedParents": 8,
+    "selectedChildren": 60,
+    "totalFutureEvents": 68,
+    "oldSelectedMethods": 0,
+    "sourceMap": "SDK787 plus exactly the two isolated formatted group-journal files;789 sources. Original SDK files and all original tests remain immutable.",
+    "production": {
+      "gitBlob": "bfe9915ddeab40537ae9c53bb6e25bfddf1b8609",
+      "bytes": 13137,
+      "sha256": "eaf4e32141be25d9816c60d4aa18ca46cddd11b4fbcf82be4f180dce4c0841a4"
+    },
+    "tests": {
+      "gitBlob": "cdba285279801ce5b5753ba4fb4f3abc202647e9",
+      "bytes": 27348,
+      "sha256": "6d54e9d9e41ad8917e56a4d2e67a2913e8d5b5950d1e5aefa13b6fe4646af4c0"
+    },
+    "regexp": "^(TestStructuralEditorGroupJournalFirstEnvelopeAndColdRead|TestStructuralEditorGroupJournalDurabilityFailureKeepsFirst|TestStructuralEditorGroupJournalImmutableCollisions|TestStructuralEditorGroupJournalOwnTransactionAndCancellation|TestStructuralEditorGroupJournalBindingAndValueRefusals|TestStructuralEditorGroupJournalCanonicalStoredBody|TestStructuralEditorGroupJournalInclusiveLimits|TestStructuralEditorGroupJournalOperationNamespaceAndForeignStore)$",
+    "commandCount": 1,
+    "defaultVet": true,
+    "CGO_ENABLED": "1",
+    "GOMAXPROCS": "2",
+    "GOMEMLIMIT": "256MiB",
+    "countFlag": "-count=1",
+    "packageParallelism": "-p=1",
+    "testParallelism": "-parallel=1",
+    "testTimeoutSeconds": 120,
+    "goCommandSeconds": 480,
+    "mainSeconds": 600,
+    "finalSeconds": 60,
+    "outerSeconds": 720,
+    "assertions": "All first-envelope, immutable collision, transaction, actual Flush failure/retry and real-DB durability assertions remain byte-identical. No fake DB, flush success, network bypass or selected-name reduction.",
+    "protectedOtherGates": "FullNative11, N64, C16, Swift and N causal6 source/resource/selection/admission rules remain unchanged. N owns its separate causal6 tmpfs source and any future invocation; no concurrent compiler is proposed."
+  },
+  "fixedProposedPaths": {
+    "physicalRoot": "/mnt/development/projects/evidence/pinkha-c-journal68-component-20261129-shm-attempt1",
+    "physicalCandidate": "candidate",
+    "physicalControls": "controls",
+    "physicalFixtures": "fixtures",
+    "physicalEvidence": "evidence",
+    "buildRoot": "/dev/shm/pinkha-c-journal68-component-20261129-attempt1",
+    "buildChildren": [
+      "cache-upper",
+      "cache-work",
+      "cache-view",
+      "temporary",
+      "compiler-tmp",
+      "xdg-cache",
+      "xdg-config"
+    ],
+    "freshOnly": true,
+    "owner": "Both exact fresh roots must be absent. Existing parent owners/mounts must be pinned before effects. Capture actual newly-created private directory identities; never invent inodes.",
+    "sharedMount": "Use a new0700 child on the already observed executable /dev/shm. Do not alter the shared parent/mount or rely on its6.25GB overall size as an owned budget. Any overlay mounts exist only in the one owned child's private mount namespace.",
+    "sourceCopies": "SDK789 physical candidate and controls remain charged to32MiB. The source view presented to tools is immutable/read-only; Go module cache and GOROOT are admitted read-only/noatime views.",
+    "noRootFilesystemPayloadAllocation": true
+  },
+  "changedCommandAndEnvironment": {
+    "originalArgv": [
+      "test",
+      "-json",
+      "-count=1",
+      "-p=1",
+      "-parallel=1",
+      "-timeout=120s",
+      "-run",
+      "^(TestStructuralEditorGroupJournalFirstEnvelopeAndColdRead|TestStructuralEditorGroupJournalDurabilityFailureKeepsFirst|TestStructuralEditorGroupJournalImmutableCollisions|TestStructuralEditorGroupJournalOwnTransactionAndCancellation|TestStructuralEditorGroupJournalBindingAndValueRefusals|TestStructuralEditorGroupJournalCanonicalStoredBody|TestStructuralEditorGroupJournalInclusiveLimits|TestStructuralEditorGroupJournalOperationNamespaceAndForeignStore)$",
+      "./internal/migrationintent"
+    ],
+    "explicitNewFlag": "Add exactly -exec <one fixed independently source-pinned test-only environment shim invocation>. This is an explicit command-vector change for the new alternative, not a claim that the original argv is unchanged.",
+    "retainedMeaning": "The complete original run regexp, package, vet, count, timeouts and assertions remain. No old method, benchmark, coverage or race cohort is added.",
+    "compilerEnvironment": {
+      "GOCACHE": "fresh RAM/cache-view over only the three previously byte-qualified ordinary lower roots",
+      "GOTMPDIR": "fresh RAM/temporary",
+      "TMPDIR": "fresh RAM/compiler-tmp",
+      "XDG_CACHE_HOME": "fresh RAM/xdg-cache",
+      "XDG_CONFIG_HOME": "fresh RAM/xdg-config",
+      "GOMODCACHE": "existing exact admitted RO/noatime module view",
+      "HOME": "Retained; never overridden",
+      "GOENV": "off",
+      "GOWORK": "off",
+      "GOTOOLCHAIN": "local",
+      "GOPROXY": "off",
+      "GOSUMDB": "off",
+      "GOFLAGS": "-mod=readonly",
+      "CC": "/usr/bin/aarch64-linux-gnu-gcc-13",
+      "CXX": "/usr/bin/aarch64-linux-gnu-g++-13"
+    },
+    "whyGOTMPDIRAloneIsInsufficient": "GCC and other compiler subprocesses can use TMPDIR. Leaving global TMPDIR at physical fixtures would permit compiler scratch to consume the DB-reserved category. Moving global TMPDIR to RAM without a test-only handoff would move t.TempDir fixtures and change the filesystem underlying durability tests.",
+    "actualGoDefiningSource": {
+      "gitBlob": "2473c243e311599b123fdd358953944c8e48f679",
+      "bytes": 81728,
+      "sha256": "ce0bfdd1686ff4d58fd013848066a27b509d76ada665712fbb2746d101537172"
+    },
+    "actualSourceJoin": "Current cmd/go/internal/test/test.go obtains work.FindExecCmd, prefixes execCmd to buildAction.BuiltTarget plus the actual test arguments, inherits cfg.OrigEnv, and gives that command the existing test2json converter stdout/stderr. The same body resolves base.Tool(\"vet\"). It constructs test2json.NewConverter internally; no standalone test2json executable is added.",
+    "shimContract": {
+      "samePID": true,
+      "children": 0,
+      "stdinAndOutput": "Inherit Go's exact test stdin/stdout/stderr without a preamble or replacement parser.",
+      "fields": "The future fixed source must validate the one actual generated test executable below the owned RAM temporary root, its exact private ownership/regular file identity, full original test argv and fixed physical fixture directory. No arbitrary executable or command discovery.",
+      "environmentChange": "Immediately before the sole exec of the actual test binary, replace only TMPDIR with the fixed owned physicalDEV fixtures path. Preserve all actual test arguments and timeouts; no init/TestMain/test source alteration.",
+      "nativeIdentity": "Record actual samePID/pre-exec identity and test executable tuple through the existing owned evidence channel without emitting extra test stdout. Keep group accounting and network denial inherited.",
+      "physicalJoin": "Independently verify fixture path's actual device2064 and owner before test entry and during/final fixture allocation audits; actual DB directories remain under that path.",
+      "missingBeforeImplementation": "The exact defining work.FindExecCmd/-exec flag parser and the final shim/interpreter/loader source admission must be joined before freezing executable controller code. Current test.go proves the prefix/environment relationship; it alone is not full flag-parser or executable-support qualification."
+    }
+  },
+  "readonlyCache": {
+    "originalLibrary": {
+      "gitBlob": "02bf55dfaac52466c5e3585c984d7ec4353862a2",
+      "bytes": 58310,
+      "sha256": "d708b3bfadaf7e301805dc909aab93e13d8cae6025f7f69f46c9bf6a04d68294"
+    },
+    "originalSuccessfulReceipt": {
+      "path": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/cache-origin-admission.json",
+      "bytes": 13982,
+      "sha256": "b3024bc30c2fc46d2bcf8c9697a31695df1cbbd68e21fc56eacdca3b2be46505"
+    },
+    "originalSuccessEnvelope": {
+      "gitBlob": "abfbcb566bc764de950249304e33004bf645df62",
+      "bytes": 1031,
+      "sha256": "e4170ebc7567a4d53ea3ba7ec00e5a2817dcb7dad6411be506e809f7dae5edcf"
+    },
+    "originalQualification": {
+      "gitBlob": "75d8b8367a56a38ad852c597298b825542a0235b",
+      "bytes": 9397,
+      "sha256": "7b65ca5b8d011c920f7b8c0a8c14b2fedac0e04dbfef67d70ad9e5875bb64acb"
+    },
+    "lowerOrder": [
+      {
+        "role": "queue-candidate",
+        "path": "/mnt/development/projects/evidence/pinkha-w1-generated-ram-custody-20261128-attempt2/queue-candidate",
+        "entries": 2785,
+        "files": 2528,
+        "directories": 257,
+        "logicalBytes": 152332703,
+        "owner": [
+          2064,
+          1055931,
+          16832,
+          0,
+          0
+        ]
+      },
+      {
+        "role": "structural-candidate",
+        "path": "/mnt/development/projects/evidence/pinkha-w1-generated-ram-custody-20261128-attempt2/structural/cache-upper/candidate",
+        "entries": 1859,
+        "files": 1602,
+        "directories": 257,
+        "logicalBytes": 97763085,
+        "owner": [
+          2064,
+          964797,
+          16832,
+          0,
+          0
+        ]
+      },
+      {
+        "role": "structural-baseline",
+        "path": "/mnt/development/projects/evidence/pinkha-w1-generated-ram-custody-20261128-attempt2/structural/cache-upper/baseline",
+        "entries": 1869,
+        "files": 1612,
+        "directories": 257,
+        "logicalBytes": 97780422,
+        "owner": [
+          2064,
+          964796,
+          16832,
+          0,
+          0
+        ]
+      }
+    ],
+    "reuse": "Keep PlainCacheOrigin unchanged; consume all input_pins.values, verify_before immediately before Go and verify_after in bounded finalization even on failure, and retain complete final input metadata. Reuse the actual accepted347,876,210-byte proof through strict metadata/name/xattr joins; do not rehash its payload or create a new copy.",
+    "namespace": "Bind all three ordinary lower roots read-only/noatime inside the owned namespace. Add only fresh RAM upper/work with index=off,metacopy=off,redirect_dir=nofollow and complete mount/owner checks. Upper/work reside on the same observed tmpfs. Parent and all shared views stay unchanged.",
+    "excluded": "No T2 mutable cache, no original Native10 failed upper, no absent501,964,800-byte ordinary-copy admission, no ROOTFS cache copy or host cache write.",
+    "noGuaranteedCacheHitOrFit": true
+  },
+  "proposedAlternativeResourcePolicy": {
+    "distinctPolicyRequiresRootReview": true,
+    "physicalDEV": {
+      "allocatedCapsBytes": {
+        "sourceAndControls": 33554432,
+        "disposablePhysicalDBFixtures": 67108864,
+        "evidenceAndTerminalStaging": 16777216
+      },
+      "totalReserveBytes": 117440512,
+      "liveFloorBytes": 536870912,
+      "initialFreeRequiredBytes": 654311424,
+      "previousPhysicalInitialGateBytes": 922746880,
+      "reductionReason": "Exactly268,435,456 bytes of compiler/cache/work/test-binary reservation move to a separately bounded RAM category; none of the physical fixture/source/evidence caps or live floor is reduced.",
+      "outputCharge": "Include every owned ordinary file and directory/root, using max(logical size,blocks*512), bounded incremental discovery, staging/reservation before writes and final readback/resource checks."
+    },
+    "root": {
+      "liveFloorBytes": 1073741824,
+      "newPayloadReserveBytes": 0,
+      "unchanged": true
+    },
+    "tmpfs": {
+      "existingObservedParentOwner5": [
+        "31",
+        "1",
+        "17407",
+        "0",
+        "0"
+      ],
+      "existingObservedMount": "37 30 0:31 / /dev/shm rw,nosuid,nodev shared:4 - tmpfs tmpfs rw,inode64",
+      "allocatedCapBytes": 268435456,
+      "liveAvailableFloorBytes": 134217728,
+      "initialAvailableRequiredBytes": 402653184,
+      "combinedOwnedEntriesCap": 20000,
+      "initialAvailableInodes": 24096,
+      "liveAvailableInodes": 4096,
+      "oneRegularOutputCapBytes": 67108864,
+      "charge": "All fresh upper/work/cache/config/compiler scratch/test executable bytes and all their directories are charged. Combined owned entry bound20000 remains shared with physical outputs, not a second allowance.",
+      "actualEnforcement": "This is a sampled/incremental allocation cap and mount-wide free/inode floor. No dedicated kernel size cap or instantaneous kernel-memory reservation is claimed. Existing shared tmpfs must be positively re-observed as executable; refuse changed identity/noexec, never remount it globally.",
+      "exhaustion": "Stop the one owned group on a reached bound, retain original failure and evidence, and do not automatically rerun, widen limits or add a cache lower."
+    },
+    "memory": {
+      "initialAvailableRequiredBytes": 1409286144,
+      "formula": "Original1GiB admission +256MiB maximum RAM outputs +64MiB explicit metadata/accounting allowance.",
+      "originalGroupSampledRSSCapBytes": 536870912,
+      "originalParentSampledRSSCapBytes": 134217728,
+      "originalParentASBytes": 268435456,
+      "originalUncommittedReserveBytes": 402653184,
+      "liveMemAvailableFloorBytes": 402653184,
+      "sampledCombinedChargeCapBytes": 1006632960,
+      "combinedFormula": "ownedTmpfsChargedBytes + current owned-group RSS + current parent RSS +64MiB accounting allowance; individual caps remain mandatory.",
+      "qualification": "RSS and tmpfs pages may overlap, so the combined sum is conservative.64MiB is a planning allowance, not a proof of all kernel overhead. No cgroup/kernel hard ceiling is inferred; strict individual/combined/free-memory samples and refusal remain required."
+    },
+    "processAndNetwork": "One original f9-owned Go command. Same finite command/test/controller deadlines and all process-identity/closure requirements. Fresh child-only network namespace plus reviewed deny-all socket/network capability; GOPROXY=off alone is insufficient. The test-only shim inherits this boundary and same process group.",
+    "finalRetention": "All source, original logs, genuine event records, raw command outcomes, immutable input audits, resource/cleanup proof and provisional/terminal qualified receipts persist within physicalDEV evidence caps. No automatic deletion/unmount cleanup of retained RAM intermediates is granted by this proposal. A separate exact policy is required for any later retirement; failed or uniquely diagnostic data is not silently discarded."
+  },
+  "retainedResourceObservation": {
+    "originalTool": {
+      "gitBlob": "bec949d3ed5160f78f8bc16031bd7072f2e97edc",
+      "bytes": 1375,
+      "sha256": "9098a7d10e1baccd190abcd82a0b2d53c01a346cc901d54bfdab17b42be0e24d"
+    },
+    "originalStdout": {
+      "gitBlob": "44ecb497fda7d22bca7e979f0246811716c7cea6",
+      "bytes": 1201,
+      "sha256": "e788dae49b28b068d529a31e0b3b6e9f6a6c9fbe3c94371df4648f2c8eb7f571"
+    },
+    "actualExitCode": 0,
+    "actualSeconds": 0.45,
+    "actualWrites": 0,
+    "actualChildren": 0,
+    "samples": [
+      {
+        "MemAvailableBytes": 3954102272,
+        "at_ns": "1795930688942596639",
+        "development": {
+          "availableBytes": 701722624,
+          "availableInodes": 5273868,
+          "fragmentBytes": 4096
+        },
+        "root": {
+          "availableBytes": 1307029504,
+          "availableInodes": 5148463,
+          "fragmentBytes": 4096
+        },
+        "shm": {
+          "availableBytes": 1062260736,
+          "availableInodes": 1286094,
+          "fragmentBytes": 4096
+        }
+      },
+      {
+        "MemAvailableBytes": 3953868800,
+        "at_ns": "1795930689142788860",
+        "development": {
+          "availableBytes": 701693952,
+          "availableInodes": 5273866,
+          "fragmentBytes": 4096
+        },
+        "root": {
+          "availableBytes": 1307029504,
+          "availableInodes": 5148463,
+          "fragmentBytes": 4096
+        },
+        "shm": {
+          "availableBytes": 1062260736,
+          "availableInodes": 1286094,
+          "fragmentBytes": 4096
+        }
+      },
+      {
+        "MemAvailableBytes": 3953868800,
+        "at_ns": "1795930689343037002",
+        "development": {
+          "availableBytes": 701624320,
+          "availableInodes": 5273865,
+          "fragmentBytes": 4096
+        },
+        "root": {
+          "availableBytes": 1307029504,
+          "availableInodes": 5148463,
+          "fragmentBytes": 4096
+        },
+        "shm": {
+          "availableBytes": 1062260736,
+          "availableInodes": 1286094,
+          "fragmentBytes": 4096
+        }
+      }
+    ],
+    "shmOwner5": [
+      "31",
+      "1",
+      "17407",
+      "0",
+      "0"
+    ],
+    "mounts": [
+      "37 30 0:31 / /dev/shm rw,nosuid,nodev shared:4 - tmpfs tmpfs rw,inode64"
+    ],
+    "minima": {
+      "root": 1307029504,
+      "development": 701624320,
+      "shm": 1062260736,
+      "shmInodes": 1286094,
+      "memory": 3953868800
+    },
+    "arithmeticAtThatHistoricalObservation": {
+      "physicalDEVMarginForAlternativeBytes": 47312896,
+      "physicalDEVMarginForOriginalProposalBytes": -221122560,
+      "rootMarginBytes": 233287680,
+      "shmMarginBytes": 659607552,
+      "memoryMarginBytes": 2544582656
+    },
+    "interpretation": "These retained samples show a possible resource layout to review. They are not fresh admission, exclusive capacity ownership, guaranteed compiler fit, a runtime retry or evidence that any existing gate changed."
+  },
+  "remainingFiniteDependencies": [
+    "A successful complete new v3 input observation, original successful job plus pointer/gzip/raw-record validation, and final reuse/current identity closure; prior failures are insufficient.",
+    "Current SDK787 byte/source admission plus the exact two formatted journal additions, inherited five test/helper bodies and complete selected metadata closure; no old methods selected.",
+    "Exact actual eight Go tools + driver/VERSION and required pkg/include controls; no guessed pack/test2json. GNU arm64 CC/CXX and actual ELF/loader/header dependencies remain a separate bounded named input seam; no GNU execution is authorized by the observer.",
+    "Concrete source-reviewed child namespace/cache/network wrapper, test-only TMPDIR shim, one f9 lifecycle controller, finite resource/terminal persistence implementation and exact actual command/argv mapping.",
+    "Fresh absence/parent/mount/owner/free-memory/free-space/inode checks and Root's single exclusive compiler grant. N causal6 must not be running concurrently."
+  ],
+  "exclusions": "No source edits, host observation, mount, copy, install, compilation, test execution, resource-policy adoption, cleanup, original68 behavior credit or broad project completion follows from this document.",
+  "latestReportedPostCaptureResources": {
+    "source": "Root message reporting actual v3 job493c43a1a239439da644a9252e82eff0; original tool/pointer retention and gzip validation remain Root-owned",
+    "rootFreeBytes": 1242374144,
+    "developmentFreeBytes": 1077035008,
+    "rootHeadroomAboveLiveBytes": 168632320,
+    "developmentHeadroomAboveOriginalProposalBytes": 154288128,
+    "developmentHeadroomAboveAlternativeBytes": 422723584,
+    "notFreshGrant": true,
+    "noCauseAttributedToSpaceChange": true
+  },
+  "recommendation": "Keep the original physicalDEV placement as the simpler route if fresh final admission still satisfies it: the latest reported DEV figure is above its unchanged922,746,880-byte gate. Retain this RAM alternative for a separately reviewed decision if physical headroom again prevents admission. Do not introduce the extra -exec support boundary automatically while the original placement is available; neither route is executable until its remaining inputs/controller/resource grant are closed.",
+  "preservedInternalDraft": {
+    "pin": {
+      "gitBlob": "18101c3375b7cdc7dbcfaf296d96444c042b3fa6",
+      "bytes": 19716,
+      "sha256": "aca9b9f548f219233f151d1127055ecf875191c07ca313889c13b1a5e71350d0"
+    },
+    "status": "UNPUBLISHED_SOURCE_ONLY_PROPOSAL_DRAFT",
+    "correction": "The draft's unchanged.regexp field accidentally selected argv index8 (package path). It is corrected to the exact original -run following token; the originalArgv always retained the correct complete command, and no source/controller/test behavior changed. This update also records Root's newly reported v3 success and current DEV headroom without asserting final capture or runtime admission."
+  },
+  "metadataOnlyLocatorCorrection": {
+    "preservedPredecessor": {
+      "gitBlob": "182c430b1824813fe3793aa103c8b1a8f109970f",
+      "bytes": 22216,
+      "sha256": "906b857397866f534e4b8c395af92e18f301f623122e81e1d2722cc2398192e5"
+    },
+    "meaning": "Correct the manually condensed qualification locator by joining the complete retained origin addendum:75d8b8367a56a38ad852c597298b825542a0235b is the40-character Git blob;9397 is its byte count. Add complete actual original-job bytes/SHA. No policy/path/argv/resource/selection/source/runtime change."
+  }
+}

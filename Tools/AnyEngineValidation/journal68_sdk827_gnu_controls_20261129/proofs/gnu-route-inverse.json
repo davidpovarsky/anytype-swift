@@ -1,0 +1,269 @@
+{
+  "schema": "pinkha-journal68-gnu-empty-ipv4-route-source-inverse-v1",
+  "status": "COMPLETE_SOURCE_ONLY_NOT_INSTALLED_OR_EXECUTED",
+  "exactHelper": {
+    "gitBlob": "717597f81388fff07f0abaf90c48c5c4194000c0",
+    "bytes": 358,
+    "sha256": "093eb74b6ffd2259abd3fd6feed2bd40a30224be886599ffd83bb799d8759362"
+  },
+  "helperWholeBytesEmbeddedOnce": true,
+  "rootHelperPeer": {
+    "gitBlob": "89db074cf72cc483b5dcfa7347939750ecc2905a",
+    "bytes": 2762,
+    "sha256": "24c72d4351ef6699663ba3fc0e7d5c9bad14426a78f88c44038ee137d85a2894"
+  },
+  "rootScalarOnlyQualification": {
+    "gitBlob": "ff2ffbb675e4d931114087cd5df79dedeadf5e79",
+    "bytes": 4956,
+    "sha256": "ddaaa514070405113faf9b81bec969116e3791659ec93e4f5cda1b8f11741d96"
+  },
+  "distinctPrivateNamespaceDiagnostic": {
+    "gitBlob": "355bd9223825269a871f3c721ec30e22a406eab3",
+    "bytes": 3736,
+    "sha256": "f35edf6969b7203a04ee96ebc5ac8d2a38e0d6cc3967ce7a8ba13025bdf24763"
+  },
+  "originalFailedRouteBytesRecovered": false,
+  "derivationSemantics": "For inline literals require the exact occurrence count, replace left-to-right in listed order. For artifactLiteral expand prefix + the exact whole UTF-8 referenced blob + suffix, then apply the same replacement. Reverse all rules in reverse order, swapping before/after. This describes complete source bodies without normalizing line endings or omitted payload text.",
+  "sources": [
+    {
+      "role": "supervisor",
+      "original": {
+        "gitBlob": "ff6af15410c20db2eb218c423b2743a413f356c1",
+        "bytes": 83067,
+        "sha256": "3c5f21ea8f6a633b4af1f69b7f942040a6a4b6604e37e86e2465911f1b0ac1d2"
+      },
+      "current": {
+        "gitBlob": "611b360ee1aff0a029b11423315c9973d9dd55fa",
+        "bytes": 83387,
+        "sha256": "c471e28840abfe3f32c11eaa628a545cf4f37ed6dc8a6dfb258ff80d4a4d1450"
+      },
+      "wholeForwardExact": true,
+      "wholeInverseExact": true,
+      "rules": [
+        {
+          "label": "embed exact reviewed pure helper before unchanged topology routine",
+          "count": 1,
+          "before": "def closed_network_snapshot(query_flags=False):\n",
+          "after": "def ipv4_route_table_is_empty(value):\n    \"\"\"Accept only the two exact ASCII encodings of an empty IPv4 route table.\"\"\"\n    if type(value) is not str:\n        return False\n    header = (\n        \"Iface\\tDestination\\tGateway \\tFlags\\tRefCnt\\tUse\\tMetric\\t\"\n        \"Mask\\t\\tMTU\\tWindow\\tIRTT\"\n    )\n    return value == \"\" or value == header.ljust(127) + \"\\n\"\n\ndef closed_network_snapshot(query_flags=False):\n",
+          "kind": "inlineLiteral"
+        },
+        {
+          "label": "replace only the overstrict IPv4 representation predicate",
+          "count": 1,
+          "before": "    require(len(v4.splitlines()) == 1 and v4.splitlines()[0].startswith('Iface'),\n            'fresh namespace has no IPv4 route')",
+          "after": "    require(ipv4_route_table_is_empty(v4),\n            'fresh namespace has no IPv4 route')",
+          "kind": "inlineLiteral"
+        }
+      ]
+    },
+    {
+      "role": "parent",
+      "original": {
+        "gitBlob": "0159df59e62b73bab92a6129b924887ae5dd8335",
+        "bytes": 53364,
+        "sha256": "47c79ca6962241a0cf7c88341cce27e2d2f62533b726ff72edf44bb3cec23b29"
+      },
+      "current": {
+        "gitBlob": "d3a1ef5e79a7569b2791044e642504b87e09a145",
+        "bytes": 53364,
+        "sha256": "96bc0d3ade06b5597012fd9f3f7804870c69e77a36ff5dde8792d5869a6f82f9"
+      },
+      "wholeForwardExact": true,
+      "wholeInverseExact": true,
+      "rules": [
+        {
+          "label": "whole independent boundary source pin",
+          "count": 1,
+          "before": "BOUNDARY_PIN = {\"gitBlob\":\"ff6af15410c20db2eb218c423b2743a413f356c1\",\"bytes\":83067,\"sha256\":\"3c5f21ea8f6a633b4af1f69b7f942040a6a4b6604e37e86e2465911f1b0ac1d2\"}",
+          "after": "BOUNDARY_PIN = {\"gitBlob\":\"611b360ee1aff0a029b11423315c9973d9dd55fa\",\"bytes\":83387,\"sha256\":\"c471e28840abfe3f32c11eaa628a545cf4f37ed6dc8a6dfb258ff80d4a4d1450\"}",
+          "kind": "inlineLiteral"
+        },
+        {
+          "label": "same NOATIME loader with new size/SHA only",
+          "count": 1,
+          "before": "SUPERVISOR_LOADER = \"import hashlib,os,stat,sys,time\\np=sys.argv[1]\\nassert len(sys.argv)==5 and p==\\\"/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation1/gnu_boundary_probe.py\\\"\\nassert sys.flags.isolated==1 and sys.flags.optimize==0 and sys.dont_write_bytecode\\nd=os.open(\\\"/\\\",os.O_PATH|os.O_DIRECTORY|os.O_CLOEXEC)\\ntry:\\n for x in p.split(\\\"/\\\")[1:-1]:\\n  n=os.open(x,os.O_PATH|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=d)\\n  os.close(d);d=n\\n f=os.open(p.rsplit(\\\"/\\\",1)[1],os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC,dir_fd=d)\\n try:\\n  s=os.fstat(f)\\n  ident=lambda v:(v.st_dev,v.st_ino,v.st_mode,v.st_uid,v.st_gid,v.st_nlink,v.st_size,v.st_blocks,v.st_atime_ns,v.st_mtime_ns,v.st_ctime_ns)\\n  assert stat.S_ISREG(s.st_mode) and s.st_uid==s.st_gid==0 and s.st_nlink==1 and stat.S_IMODE(s.st_mode)==0o600 and s.st_size==83067\\n  raw=bytearray()\\n  while len(raw)<=83067:\\n   part=os.read(f,min(65536,83068-len(raw)))\\n   if not part:break\\n   raw.extend(part)\\n  assert len(raw)==83067 and hashlib.sha256(raw).hexdigest()==\\\"3c5f21ea8f6a633b4af1f69b7f942040a6a4b6604e37e86e2465911f1b0ac1d2\\\"\\n  assert ident(os.fstat(f))==ident(s)==ident(os.stat(p.rsplit(\\\"/\\\",1)[1],dir_fd=d,follow_symlinks=False))\\n finally:os.close(f)\\nfinally:os.close(d)\\nsys.argv=sys.argv[1:]\\nexec(compile(bytes(raw),p,\\\"exec\\\"),{\\\"__name__\\\":\\\"__main__\\\",\\\"__file__\\\":p})\\n\"",
+          "after": "SUPERVISOR_LOADER = \"import hashlib,os,stat,sys,time\\np=sys.argv[1]\\nassert len(sys.argv)==5 and p==\\\"/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation1/gnu_boundary_probe.py\\\"\\nassert sys.flags.isolated==1 and sys.flags.optimize==0 and sys.dont_write_bytecode\\nd=os.open(\\\"/\\\",os.O_PATH|os.O_DIRECTORY|os.O_CLOEXEC)\\ntry:\\n for x in p.split(\\\"/\\\")[1:-1]:\\n  n=os.open(x,os.O_PATH|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=d)\\n  os.close(d);d=n\\n f=os.open(p.rsplit(\\\"/\\\",1)[1],os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC,dir_fd=d)\\n try:\\n  s=os.fstat(f)\\n  ident=lambda v:(v.st_dev,v.st_ino,v.st_mode,v.st_uid,v.st_gid,v.st_nlink,v.st_size,v.st_blocks,v.st_atime_ns,v.st_mtime_ns,v.st_ctime_ns)\\n  assert stat.S_ISREG(s.st_mode) and s.st_uid==s.st_gid==0 and s.st_nlink==1 and stat.S_IMODE(s.st_mode)==0o600 and s.st_size==83387\\n  raw=bytearray()\\n  while len(raw)<=83387:\\n   part=os.read(f,min(65536,83388-len(raw)))\\n   if not part:break\\n   raw.extend(part)\\n  assert len(raw)==83387 and hashlib.sha256(raw).hexdigest()==\\\"c471e28840abfe3f32c11eaa628a545cf4f37ed6dc8a6dfb258ff80d4a4d1450\\\"\\n  assert ident(os.fstat(f))==ident(s)==ident(os.stat(p.rsplit(\\\"/\\\",1)[1],dir_fd=d,follow_symlinks=False))\\n finally:os.close(f)\\nfinally:os.close(d)\\nsys.argv=sys.argv[1:]\\nexec(compile(bytes(raw),p,\\\"exec\\\"),{\\\"__name__\\\":\\\"__main__\\\",\\\"__file__\\\":p})\\n\"",
+          "kind": "inlineLiteral"
+        }
+      ]
+    },
+    {
+      "role": "entry",
+      "original": {
+        "gitBlob": "533d80c7ffc1a3f24185514733a43e81b6f04dc6",
+        "bytes": 4606,
+        "sha256": "f86165a25c7e521fe4742a53a29b3fe24fbd5132ae901e337f74a8a13dcc1f21"
+      },
+      "current": {
+        "gitBlob": "6a872a2afc9c5162c7377c8685ca5e2e0be397bb",
+        "bytes": 4606,
+        "sha256": "95d3c1ef4448508b8a50f7a60ddc743e73d8f16964d018a23ca7e2d31886ad2a"
+      },
+      "wholeForwardExact": true,
+      "wholeInverseExact": true,
+      "rules": [
+        {
+          "label": "entry exact parent SHA256",
+          "count": 1,
+          "before": "SHA256 = '47c79ca6962241a0cf7c88341cce27e2d2f62533b726ff72edf44bb3cec23b29'",
+          "after": "SHA256 = '96bc0d3ade06b5597012fd9f3f7804870c69e77a36ff5dde8792d5869a6f82f9'",
+          "kind": "inlineLiteral"
+        }
+      ]
+    },
+    {
+      "role": "installer",
+      "original": {
+        "gitBlob": "810bc3c5aef7e919a11212e1f817243ea0298dd6",
+        "bytes": 449380,
+        "sha256": "3b901f103bb56443da8110f2cb4f817e6a7b68d76c506628d64092fde45b552d"
+      },
+      "current": {
+        "gitBlob": "f80ec507c164d9b74bed7fdf9708576127a6e69f",
+        "bytes": 449808,
+        "sha256": "86e1c20bb2573cb57fae30ad8c3bf2932203671dad6a9ce28609cc2c6b3c2a12"
+      },
+      "wholeForwardExact": true,
+      "wholeInverseExact": true,
+      "rules": [
+        {
+          "label": "complete exact four-control payload replacement",
+          "count": 1,
+          "kind": "artifactLiteral",
+          "before": {
+            "prefix": "PAYLOAD_JSON = r'''",
+            "blob": {
+              "gitBlob": "69c5b7c4128b2aafb3ff940e1d832c4d69599f59",
+              "bytes": 433035,
+              "sha256": "20fb9896ea9195f63ce618f2d0eb8d1bfdfbc042cc350b631f5fedee1802f780"
+            },
+            "suffix": "'''"
+          },
+          "after": {
+            "prefix": "PAYLOAD_JSON = r'''",
+            "blob": {
+              "gitBlob": "9cb584cf9c88f86ec0fa3d068ac93821cb5c06f9",
+              "bytes": 433463,
+              "sha256": "2c38fdd6d4d4e539884f5ffe57e6a2dbc6b1ba48921301c74f77dfc080fe738b"
+            },
+            "suffix": "'''"
+          }
+        },
+        {
+          "label": "whole new payload SHA256",
+          "count": 1,
+          "before": "PAYLOAD_SHA256 = \"20fb9896ea9195f63ce618f2d0eb8d1bfdfbc042cc350b631f5fedee1802f780\"",
+          "after": "PAYLOAD_SHA256 = \"2c38fdd6d4d4e539884f5ffe57e6a2dbc6b1ba48921301c74f77dfc080fe738b\"",
+          "kind": "inlineLiteral"
+        },
+        {
+          "label": "exact new total of same four controls",
+          "count": 1,
+          "before": "total==payload[\"totalBytes\"]==324129",
+          "after": "total==payload[\"totalBytes\"]==324449",
+          "kind": "inlineLiteral"
+        }
+      ]
+    }
+  ],
+  "payload": {
+    "original": {
+      "gitBlob": "69c5b7c4128b2aafb3ff940e1d832c4d69599f59",
+      "bytes": 433035,
+      "sha256": "20fb9896ea9195f63ce618f2d0eb8d1bfdfbc042cc350b631f5fedee1802f780"
+    },
+    "current": {
+      "gitBlob": "9cb584cf9c88f86ec0fa3d068ac93821cb5c06f9",
+      "bytes": 433463,
+      "sha256": "2c38fdd6d4d4e539884f5ffe57e6a2dbc6b1ba48921301c74f77dfc080fe738b"
+    },
+    "exactJSONEncoding": "JSON.stringify with no whitespace or terminal LF, retaining original field order.",
+    "originalRoundtripExact": true,
+    "rule": "Parse the original payload. Replace only bytes, sha256, gitBlob and base64 of gnu_seam.py and gnu_boundary_probe.py with the current complete source tuple and RFC4648 base64 of exact UTF-8 bytes. Preserve names, mode, row order and both other rows literally. Set totalBytes to the sum, 324449. JSON.stringify the complete object.",
+    "preservedRows": [
+      "gnu_inputs.py",
+      "gnu-packet.json"
+    ],
+    "sourceNamesAndModesUnchanged": true,
+    "oldTotalControlBytes": 324129,
+    "currentTotalControlBytes": 324449
+  },
+  "loaderNestedRules": [
+    {
+      "label": "loader exact size",
+      "count": 3,
+      "before": "83067",
+      "after": "83387"
+    },
+    {
+      "label": "loader one-byte bounded EOF ceiling",
+      "count": 1,
+      "before": "83068",
+      "after": "83388"
+    },
+    {
+      "label": "loader exact SHA256",
+      "count": 1,
+      "before": "3c5f21ea8f6a633b4af1f69b7f942040a6a4b6604e37e86e2465911f1b0ac1d2",
+      "after": "c471e28840abfe3f32c11eaa628a545cf4f37ed6dc8a6dfb258ff80d4a4d1450"
+    }
+  ],
+  "unchanged": {
+    "finiteInputLibrary": {
+      "gitBlob": "5abcdf7471f3e4730ff3655c40985f7a0a05e61e",
+      "bytes": 34772,
+      "sha256": "14825ad338802500a19c477b387f3fa3886e62a5565912e60c51a38e5b2f857e"
+    },
+    "fixedGNUInputPacket": {
+      "gitBlob": "3ae427536cdb2de7d72bde27047cfb2973c958e3",
+      "bytes": 152926,
+      "sha256": "263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1"
+    },
+    "completeOriginalF9": {
+      "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+      "bytes": 9527,
+      "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+    },
+    "lifecyclePeer": {
+      "gitBlob": "b2a6d887aac9862381c526b0a36334f117c14e1d",
+      "bytes": 19161,
+      "sha256": "d683deab6eef64b8fb03d0a9dd72a4dcdc32970bca1a9bffa1d9051f32ae0452"
+    },
+    "inputParserPeer": {
+      "gitBlob": "4cbe67f164e91ef2a3f0072f466e03186b18a91f",
+      "bytes": 11424,
+      "sha256": "f78149a0525b603b44c2c17169cd0288448991dc9e43d997c89895ed8babf496"
+    },
+    "originalContract": {
+      "gitBlob": "77aeee0a92c2d4c3d61102d947bded22d96ff5c9",
+      "bytes": 28078,
+      "sha256": "9cdf2a7200d51e488a409161d0ad9e71fc494efeb4448aa03940ea26c1f7e0a8"
+    },
+    "originalInstallerContract": {
+      "gitBlob": "02466e5d6e8662fc41118ff773b1434d57354169",
+      "bytes": 7561,
+      "sha256": "52aff8a5d79646b0abc849cb05f0144ae561963b0c89140fbc909936bea19b4a"
+    },
+    "allOtherSourceBytes": true,
+    "allNumericResourceAndTimeBounds": true,
+    "allPhysicalPathsNamesModes": true,
+    "allGNUActionVectors": true,
+    "allMountSocketCapabilityDescriptorAndOwnershipGuards": true,
+    "soleF9CallAndOriginalClosure": true
+  },
+  "preparationOnly": {
+    "hostCalls": 0,
+    "parserOrImport": 0,
+    "sourceInstallations": 0,
+    "gnuInvocations": 0,
+    "goInvocations": 0,
+    "testEvents": 0,
+    "preservedUnrunInternalInstallerCheckpoint": {
+      "gitBlob": "6d6790dba5c1913e6bdfa12ccabc5c06de96e8d5",
+      "bytes": 449808,
+      "sha256": "56950ccfcb55f9d01b4a5564faec8b837d963436e20f38053b6d5eedff6049c4"
+    },
+    "internalCheckpointNote": "The unpublished intermediate installer embedded the new payload before its exact total assertion was updated. It was never installed or run. The final third literal changes only 324129 to 324449; original and current published executable candidates have complete exact assertions.",
+    "sourceAndRuntimeAcceptance": "Root must independently review the narrow source inverse and actual exclusive installation/job. Scalar predicate success is not GNU namespace or metadata acceptance."
+  }
+}
