@@ -1,0 +1,128 @@
+{
+  "schema": "pinkha-any904-primary-derived-audit-capture-inverse-v1",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "predecessor": {
+    "gitBlob": "1d1634b5ae8460275fcb538e292e36879cc07af4",
+    "bytes": 10922,
+    "sha256": "34668bcc9fb2c5c40ecfe4773353365070fa4c32953ef7b9c3f24f34b14c4144"
+  },
+  "successor": {
+    "gitBlob": "d07f575327711787ecf2fa7f7fbc86e6581d05bc",
+    "bytes": 10516,
+    "sha256": "bbb34891fd26116b55896de9b5a4881fb8952ddc4c39435aa3faa6b37273f255"
+  },
+  "rules": [
+    {
+      "id": "one-primary-derived-audit-specification",
+      "before": "SPECS=json.loads(\"[{\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/result.json\\\",\\\"bytes\\\":145446,\\\"sha256\\\":\\\"12b29386abdf079cae022a2bd4add88faecee3eaecf3079344cc5d0231e066ba\\\"},{\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/terminal-candidate.json\\\",\\\"bytes\\\":1164,\\\"sha256\\\":\\\"2f07d3e71b07121c898e1de10593efc65db4715ac875532a38129060574ad3ad\\\"},{\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/module-cache-view-any-tests-receipt.json\\\",\\\"bytes\\\":7998,\\\"sha256\\\":\\\"bc2b9bf0b83dcefa2c74cd552aa55e475674d13ee1ece0de04c901ac3bf31089\\\"}]\")",
+      "after": "SPECS=json.loads(\"[{\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/source-inputs-before.json\\\",\\\"bytes\\\":1618725,\\\"sha256\\\":\\\"9e358f223535eb85e3aafe8d2de3df8c7160dcfe2bb080831440bd6fde22c88e\\\"}]\")",
+      "occurrences": 1,
+      "byteOffset": 114,
+      "beforeSHA256": "34668bcc9fb2c5c40ecfe4773353365070fa4c32953ef7b9c3f24f34b14c4144",
+      "afterSHA256": "e18f9e9120140c265497ceca84f7d4b00862d9149267801ad2f6391272171f45"
+    },
+    {
+      "id": "exact-audit-specification-digest",
+      "before": "SPEC_SHA=\"15325417ca991fa8da63fc518128dd9d95ccf767d3918a9385b612730a53d031\"",
+      "after": "SPEC_SHA=\"27073f72b4ef5ec22dca7bc410ba6fba102e9b6ff8ec815811855961fbf5a933\"",
+      "occurrences": 1,
+      "byteOffset": 345,
+      "beforeSHA256": "e18f9e9120140c265497ceca84f7d4b00862d9149267801ad2f6391272171f45",
+      "afterSHA256": "9c46fddd7a4554b52914516404a861d6b53c54ba8e241bde967e591b2217fa6f"
+    },
+    {
+      "id": "audit-only-outer-schema",
+      "before": "pinkha-exact-any904-artifact-capture-chunk-v1",
+      "after": "pinkha-exact-any904-source-audit-capture-chunk-v1",
+      "occurrences": 1,
+      "byteOffset": 8332,
+      "beforeSHA256": "9c46fddd7a4554b52914516404a861d6b53c54ba8e241bde967e591b2217fa6f",
+      "afterSHA256": "bbb34891fd26116b55896de9b5a4881fb8952ddc4c39435aa3faa6b37273f255"
+    }
+  ],
+  "entireForwardAndReverseExact": true,
+  "everyOtherByteUnchanged": true,
+  "allSevenCompleteFunctionBodies": [
+    {
+      "name": "need",
+      "bytes": 88,
+      "sha256": "160574c97dbb63f7d1ad3884e5cda8343c3e2ee31b0397d7e7c72afee380e2dd",
+      "wholeSourceUnchanged": true
+    },
+    {
+      "name": "check_time",
+      "bytes": 71,
+      "sha256": "7cb456b06ba49c991e698b0a7eecedf19a037e88c73a640690d3f778e5f580bb",
+      "wholeSourceUnchanged": true
+    },
+    {
+      "name": "meta",
+      "bytes": 162,
+      "sha256": "47dd4d362e76431c1e1d140261ff6cfbeea1921efe3ee1d35e9b260bc419e7f3",
+      "wholeSourceUnchanged": true
+    },
+    {
+      "name": "alarm",
+      "bytes": 71,
+      "sha256": "6f18639063a7037d70ae99b033f45eb962bce743cb3e8e857dcc42ebaa2df877",
+      "wholeSourceUnchanged": true
+    },
+    {
+      "name": "acquire",
+      "bytes": 660,
+      "sha256": "0962f5250ffeee3c96870be25583af7c081d4d663ebb8e305da075cdf155a432",
+      "wholeSourceUnchanged": true
+    },
+    {
+      "name": "release",
+      "bytes": 784,
+      "sha256": "776c79e31ed445b4f81b055306a7804ce2decdaf23acc3d791bc202548e21e40",
+      "wholeSourceUnchanged": true
+    },
+    {
+      "name": "read_one",
+      "bytes": 3361,
+      "sha256": "1043aad6b6fa7636212fa6edc30ff1241c17910c000b1104ba9e8537e8a800b7",
+      "wholeSourceUnchanged": true
+    }
+  ],
+  "authoritativePrimary": {
+    "gitBlob": "3ae362877cb95f1ba19322ea5936610939625afa",
+    "bytes": 145446,
+    "sha256": "12b29386abdf079cae022a2bd4add88faecee3eaecf3079344cc5d0231e066ba"
+  },
+  "primaryField": "sourceInputBefore",
+  "exactPrimaryFieldExcerpt": "  \"sourceInputBefore\": {\n    \"bytes\": 1618725,\n    \"identity\": [\n      2049,\n      2914893,\n      33152,\n      0,\n      0,\n      1,\n      1618725,\n      1795992800531872663,\n      1795992800531872663,\n      1795992800531872663\n    ],\n    \"path\": \"/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/source-inputs-before.json\",\n    \"sha256\": \"9e358f223535eb85e3aafe8d2de3df8c7160dcfe2bb080831440bd6fde22c88e\"\n  },\n",
+  "identityInterpretation": "Ten numeric tokens are retained as decimal strings from the original source text. JSON.parse numeric timestamps were not used.",
+  "originalProducerIdentity10": [
+    "2049",
+    "2914893",
+    "33152",
+    "0",
+    "0",
+    "1",
+    "1618725",
+    "1795992800531872663",
+    "1795992800531872663",
+    "1795992800531872663"
+  ],
+  "specification": {
+    "value": [
+      {
+        "path": "/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/source-inputs-before.json",
+        "bytes": 1618725,
+        "sha256": "9e358f223535eb85e3aafe8d2de3df8c7160dcfe2bb080831440bd6fde22c88e"
+      }
+    ],
+    "serialization": "JSON.stringify insertion order, compact, UTF-8, no LF",
+    "sha256": "27073f72b4ef5ec22dca7bc410ba6fba102e9b6ff8ec815811855961fbf5a933"
+  },
+  "sourceArtifactTotalBytes": 1618725,
+  "normalCompleteRead": {
+    "payloadBytes": 1618725,
+    "requestedBytes": 1618727,
+    "readCallsAssumingFullRegularFileReads": 26
+  },
+  "inheritedCapsUnchanged": true,
+  "originalAndSmallReaderPreserved": true
+}

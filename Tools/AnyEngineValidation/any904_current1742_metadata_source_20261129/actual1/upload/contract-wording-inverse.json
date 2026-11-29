@@ -1,0 +1,23 @@
+{
+  "schema": "pinkha-any904-upload-contract-invocation-wording-inverse-v1",
+  "status": "DOCUMENTATION_ONLY_NO_EXECUTABLE_CHANGE",
+  "prior": {
+    "gitBlob": "e7a0dc46a5238a6411271c9dd301cd6eb9279fc5",
+    "bytes": 4775,
+    "sha256": "ad0694a87b3fb902f31181610600e3cc8bfe4a25684fd6ba921fe9e4ad2e92d6"
+  },
+  "current": {
+    "gitBlob": "3f39a1910620053b46d35a66844e4c2e6ed66a5f",
+    "bytes": 4795,
+    "sha256": "69aa88199336874a6309fcdb434907bf92062bf04401b51ba7c6ca2287ee8c30"
+  },
+  "before": "Execute the exact metadata-only reader under isolated Python; retain",
+  "after": "Execute the exact unchanged metadata-only reader through the authorized provider; retain",
+  "occurrences": 1,
+  "wholeForward": true,
+  "wholeInverse": true,
+  "sourceBytesChanged": false,
+  "metadataSource": "5d8158875beedd36f8798d6281ba1897dbe9d94d",
+  "observedOriginalProvider": "500b179087ec3a15fa0bd677c13749139047c717",
+  "reason": "The unchanged metadata-only donor never requires isolated flags. The separate bootstrap explicitly requires isolation; that requirement remains unchanged. Preserve the original provider command and do not relabel it."
+}

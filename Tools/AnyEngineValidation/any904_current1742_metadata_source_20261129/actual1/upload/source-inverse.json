@@ -1,0 +1,174 @@
+{
+  "schema": "pinkha-any904-upload-controls-derivation-v1",
+  "status": "SOURCE_ONLY_COMPLETE_LITERAL_FORWARD_AND_INVERSE",
+  "installer": {
+    "gitBlob": "656dc64a2c48ef0617b6e2de899837c3270ab7fa",
+    "bytes": 2873258,
+    "sha256": "ac6633532abd50b5dd05edd42017d7a70e1359f926547a36d82e9be8dea703ca"
+  },
+  "targets": [
+    {
+      "role": "bootstrap",
+      "pin": {
+        "gitBlob": "ba2084493c9e6182220f824cfb02532e4c374a87",
+        "bytes": 6559,
+        "sha256": "c89b8c8645aeac97cdff9ec9241c7d91b877ed5a78aefc5e23802b281a53f79f"
+      },
+      "donor": {
+        "gitBlob": "85f37c6252b9e5217b812b67da8d46fb54f90e3e",
+        "bytes": 6554,
+        "sha256": "108232273f0049d2ce783ae451e6f923ffd58542021c88104d6628f2f45b845f"
+      },
+      "rules": [
+        {
+          "ordinal": 1,
+          "before": "P=\"/var/lib/sentinelx/uploads/pinkha-w1-sdk838-metadata-controls-20261129-transfer1/install_metadata838_controls.py\"\n",
+          "after": "P=\"/var/lib/sentinelx/uploads/pinkha-w1-any904-metadata-controls-20261129-transfer1/install_metadata_any904_controls.py\"\n",
+          "offset": 84,
+          "beforeSHA256": "108232273f0049d2ce783ae451e6f923ffd58542021c88104d6628f2f45b845f",
+          "afterSHA256": "95a395930db729e75291142f734a74907b94f9b31e44a489ca3fee554de85582"
+        },
+        {
+          "ordinal": 2,
+          "before": "N=819886\n",
+          "after": "N=2873258\n",
+          "offset": 205,
+          "beforeSHA256": "95a395930db729e75291142f734a74907b94f9b31e44a489ca3fee554de85582",
+          "afterSHA256": "ea332485a1bc3fa5bfa1a5a576dd80f0e3af444f7e21e225e5552a8f93c2ccbb"
+        },
+        {
+          "ordinal": 3,
+          "before": "SHA=\"c89333f668c7885760beac9fd5e4faecd9a564b15c73285e962c561cd8cd5286\"\n",
+          "after": "SHA=\"ac6633532abd50b5dd05edd42017d7a70e1359f926547a36d82e9be8dea703ca\"\n",
+          "offset": 215,
+          "beforeSHA256": "ea332485a1bc3fa5bfa1a5a576dd80f0e3af444f7e21e225e5552a8f93c2ccbb",
+          "afterSHA256": "bcf97cf2dcd92e529475b8d0762a5cb2a7007d3bd5ac93e673306dc3144430e7"
+        },
+        {
+          "ordinal": 4,
+          "before": "GIT=\"b2867dea32b2c603c51eb58582232fda6877bded\"\n",
+          "after": "GIT=\"656dc64a2c48ef0617b6e2de899837c3270ab7fa\"\n",
+          "offset": 286,
+          "beforeSHA256": "bcf97cf2dcd92e529475b8d0762a5cb2a7007d3bd5ac93e673306dc3144430e7",
+          "afterSHA256": "c89b8c8645aeac97cdff9ec9241c7d91b877ed5a78aefc5e23802b281a53f79f"
+        }
+      ],
+      "wholeForward": true,
+      "wholeInverse": true
+    },
+    {
+      "role": "metadataReader",
+      "pin": {
+        "gitBlob": "5d8158875beedd36f8798d6281ba1897dbe9d94d",
+        "bytes": 5792,
+        "sha256": "c9687944ad9a1034f7961c784231758be1d0de6efe486fffaa82a3ccc07b3e98"
+      },
+      "donor": {
+        "gitBlob": "641a2d0b536b312300636c229e750ffff50fdc39",
+        "bytes": 5787,
+        "sha256": "59acb32c6801d9e52d1fe8b582bf733bb67b9957a7804b21dd860c7a4cb6219b"
+      },
+      "rules": [
+        {
+          "ordinal": 1,
+          "before": "P=\"/var/lib/sentinelx/uploads/pinkha-w1-sdk838-metadata-controls-20261129-transfer1/install_metadata838_controls.py\"\n",
+          "after": "P=\"/var/lib/sentinelx/uploads/pinkha-w1-any904-metadata-controls-20261129-transfer1/install_metadata_any904_controls.py\"\n",
+          "offset": 81,
+          "beforeSHA256": "59acb32c6801d9e52d1fe8b582bf733bb67b9957a7804b21dd860c7a4cb6219b",
+          "afterSHA256": "a0a3406dcacd43a7c1ad6eb818624212ae44d404157a8466a679e60478a23d70"
+        },
+        {
+          "ordinal": 2,
+          "before": "before[5:7]==[\"1\",\"819886\"]",
+          "after": "before[5:7]==[\"1\",\"2873258\"]",
+          "offset": 3914,
+          "beforeSHA256": "a0a3406dcacd43a7c1ad6eb818624212ae44d404157a8466a679e60478a23d70",
+          "afterSHA256": "c9687944ad9a1034f7961c784231758be1d0de6efe486fffaa82a3ccc07b3e98"
+        }
+      ],
+      "wholeForward": true,
+      "wholeInverse": true
+    }
+  ],
+  "definitionProof": [
+    {
+      "role": "bootstrap",
+      "definitions": [
+        {
+          "name": "need",
+          "bytes": 100,
+          "sha256": "ae4d03812fd8ecd0baf813a7a851bd3afd94c5601a2bd7602865c33bbd25b77a"
+        },
+        {
+          "name": "check",
+          "bytes": 64,
+          "sha256": "0859828a8c7d52ce4431057709da555e207c2b7a2570a6b1275ee17c7f4c3446"
+        },
+        {
+          "name": "ident",
+          "bytes": 163,
+          "sha256": "364ca066c2818d7448a5212db4cbab0fd223d2163023b1ba2b3187dc4ac6cf52"
+        },
+        {
+          "name": "alarm",
+          "bytes": 61,
+          "sha256": "fa14f23e880b8754abc1cfe3e3e3607cdebd222475d4d3a7f18456b85e1f91aa"
+        },
+        {
+          "name": "acquire",
+          "bytes": 660,
+          "sha256": "0962f5250ffeee3c96870be25583af7c081d4d663ebb8e305da075cdf155a432"
+        },
+        {
+          "name": "release",
+          "bytes": 784,
+          "sha256": "776c79e31ed445b4f81b055306a7804ce2decdaf23acc3d791bc202548e21e40"
+        }
+      ],
+      "allWholeDefinitionsExact": true
+    },
+    {
+      "role": "metadataReader",
+      "definitions": [
+        {
+          "name": "need",
+          "bytes": 47,
+          "sha256": "d20ab17a450730506ab3cdd12c720d46065a4e77c8d81a21e8b359d7764fb9b6"
+        },
+        {
+          "name": "ident",
+          "bytes": 161,
+          "sha256": "cb042922d3ae99056ef0ab78e6428ed495258b3351e2d80fab6700c13bde50cc"
+        },
+        {
+          "name": "check",
+          "bytes": 63,
+          "sha256": "97a776c86d3681b9809d2c060ca31044e57c888f106d9710952f7cc1fdfad383"
+        },
+        {
+          "name": "alarm",
+          "bytes": 54,
+          "sha256": "ca51df3247da6f475059d6757713396560016fbe8aa5deb8711148a3182224dc"
+        },
+        {
+          "name": "acquire",
+          "bytes": 660,
+          "sha256": "0962f5250ffeee3c96870be25583af7c081d4d663ebb8e305da075cdf155a432"
+        },
+        {
+          "name": "release",
+          "bytes": 785,
+          "sha256": "02167c8920abb9b6b33b4f366bf9ddb71caed24a7e2980603df6e1055f528d62"
+        }
+      ],
+      "allWholeDefinitionsExact": true
+    }
+  ],
+  "closedPriorPeer": {
+    "gitBlob": "c9e2ce70b1f45290730e32e5431a186edd94922c",
+    "bytes": 3666,
+    "sha256": "e776a87385e18a9eb725649cd934d04fa7c97977c091032c7e6a6719f6b64988"
+  },
+  "scope": "Four complete bootstrap literal replacements and two metadata-reader replacements only. Every other byte is exact to the whole donors. No Python parsing, compile, import, execution, host read or transfer occurred in this derivation.",
+  "binding": "OWNERS, SOURCE_META and PARENT_META remain None. A successful new exact metadata observation is required before binding and executing the bootstrap. The old SDK diagnostic prefix remains byte-identical as part of inherited helper source."
+}

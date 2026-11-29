@@ -1,0 +1,118 @@
+{
+  "schema": "pinkha-any904-artifact-capture-root-source-peer-v1",
+  "status": "SOURCE_PEER_CLOSED_CAPTURE_NOT_RUN",
+  "subjects": [
+    {
+      "role": "small",
+      "source": {
+        "gitBlob": "1d1634b5ae8460275fcb538e292e36879cc07af4",
+        "bytes": 10922,
+        "sha256": "34668bcc9fb2c5c40ecfe4773353365070fa4c32953ef7b9c3f24f34b14c4144"
+      },
+      "rules": 4,
+      "wholeForwardAndReverse": true,
+      "everyIntermediateSHA256": true,
+      "specification": [
+        {
+          "path": "/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/result.json",
+          "bytes": 145446,
+          "sha256": "12b29386abdf079cae022a2bd4add88faecee3eaecf3079344cc5d0231e066ba"
+        },
+        {
+          "path": "/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/terminal-candidate.json",
+          "bytes": 1164,
+          "sha256": "2f07d3e71b07121c898e1de10593efc65db4715ac875532a38129060574ad3ad"
+        },
+        {
+          "path": "/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/module-cache-view-any-tests-receipt.json",
+          "bytes": 7998,
+          "sha256": "bc2b9bf0b83dcefa2c74cd552aa55e475674d13ee1ece0de04c901ac3bf31089"
+        }
+      ],
+      "specificationSHA256": "15325417ca991fa8da63fc518128dd9d95ccf767d3918a9385b612730a53d031"
+    },
+    {
+      "role": "singleLog",
+      "source": {
+        "gitBlob": "cfcec6149de06697d72967f17a2c0bea996cb4a0",
+        "bytes": 10528,
+        "sha256": "2e1dde41954cccc552ad152b560a8d470f48f2cae0f15b5c90d5e804dba029a8"
+      },
+      "rules": 6,
+      "wholeForwardAndReverse": true,
+      "everyIntermediateSHA256": true,
+      "specification": [
+        {
+          "path": "/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/commands/go-list-any-tests/original.log",
+          "bytes": 4976395,
+          "sha256": "c1259e05878b68ebaf97966e4f7afb113930aa8da8bca987cba313557894e5d7"
+        }
+      ],
+      "specificationSHA256": "395553efc20a8d07f2e146c0041564371473c3d777259403c828c33b70a74895"
+    }
+  ],
+  "donor": {
+    "gitBlob": "3bd8d7b2b063df84b047571698546561a52f6496",
+    "bytes": 10861,
+    "sha256": "00b8a72f8727faf75d22adfad8649d112118aea52b79d4246de0b9c411cebb3a"
+  },
+  "priorNPeer": {
+    "gitBlob": "14ba645c22a06e0658e209798a965bdc51f0bd66",
+    "bytes": 14519,
+    "sha256": "9589fefc5446ff734377806fd3855579fd80249915271d262ef454f6810962ca"
+  },
+  "completeInverse": {
+    "gitBlob": "1b1c52d0e1de58872918f8b50950793a03a3d4f3",
+    "bytes": 14684,
+    "sha256": "f59d1d7c85a47d8e74c3ccc1795c461901527da22a039cbe8407492df067e0f6"
+  },
+  "originals": {
+    "notification": {
+      "gitBlob": "9857f366bca14db2a83aaa916d9be08592e23a98",
+      "bytes": 5823,
+      "sha256": "8bcb76cceff692284008943412304134b3deb3dc75837b5c9b11b0c94c982846"
+    },
+    "stdout": {
+      "gitBlob": "9e5a7fc81453cca985f7b7861cc4c4135f17664d",
+      "bytes": 5009,
+      "sha256": "b7ce010fa3ebdd91e4a7c0792ed1470aea0e304eb8371a2fbde29784d04e7eea"
+    },
+    "exactOutput": true,
+    "jobId": "job_14231d286207",
+    "exitCode": 0,
+    "durationSeconds": 19.19,
+    "outputTruncated": false,
+    "groupSeconds": 14.190268349833786,
+    "groupNormallyClosed": true,
+    "smallPayloadBytes": 154608,
+    "logPayloadBytes": 4976395,
+    "logRequestedBytes": 4976397,
+    "testEvents": 0,
+    "sourceAudit": "NOT_BOUND_PENDING_COMPLETE_PRIMARY"
+  },
+  "review": [
+    "Whole donor/current sources fetched and byte/SHA/Git joined. All four small and six log literal replacements forward/reverse with each intermediate hash. Current paths/sizes/SHA match exactly the successful original provider stdout, not a speculative file census.",
+    "Small variant preserves every executable byte outside four scope literals. Log variant changes only the fixed single-artifact specification/schema, exact-file/sum predicates and prospective read-byte count.",
+    "The new original ANY log is4976395B, larger than the historical SDK3MiB per-file/4MiB aggregate collection set. The new scope admits exactly that one known file and4976397 requested bytes, with whole expected SHA/full11, rather than using a general wider collection set. No native runtime/resource/selection threshold is changed.",
+    "Both variants retain fixed32 masked descriptor custody/no uncertain close retry, physical Root-only canonical path walk, O_NOFOLLOW/O_NOATIME/O_NONBLOCK/noinheritability, complete body bytes/SHA/Git and strict file full11 before/open/after/named joins.",
+    "Ancestor final checks preserve first5 and current descriptor/name full11 equality, not historical directory timestamps. Reported output-owner first5 must later join the original primary's actual root identity.",
+    "Capture closes per-file descriptors then all remaining certain custody; unresolved/close/restoration errors forbid success. Existing10s/15s provider,AS64MiB,CPU4/5,NOFILE32,FSIZE0/CORE0,128readcalls remain unchanged.",
+    "Deterministic fixed-header gzip carries complete base64 bodies and full11 metadata within existing8MiB raw/4MiB gzip/32KiB chunk/64KiBstdout limits. Every invocation rereads its exact file set; total repeated transport reads must be disclosed.",
+    "Source does not replay metadata or native/GNU commands, create target files, execute project sources or treat a CAPTURE_CHUNK label alone as acceptance. Original exit0, complete contiguous frames, whole gzip/raw SHA, CRC/ISIZE/end and each final whole file pin must be independently joined."
+  ],
+  "findings": [],
+  "allowedFiniteScopes": {
+    "smallPayloadBytes": 154608,
+    "singleLogPayloadBytes": 4976395,
+    "singleLogMaximumRequestedBytes": 4976397
+  },
+  "pending": [
+    "Original capture frames and complete independent reconstruction",
+    "Source audit size/SHA must come from complete primary before its separate finite capture",
+    "Full current metadata/source/dependency qualification remains separate"
+  ],
+  "hostCaptures": 0,
+  "GoQueries": 0,
+  "GNUCommands": 0,
+  "testEvents": 0
+}

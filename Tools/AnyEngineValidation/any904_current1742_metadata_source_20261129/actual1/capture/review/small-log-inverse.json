@@ -1,0 +1,336 @@
+{
+  "schema": "pinkha-any904-metadata-artifact-capture-source-inverses-v1",
+  "status": "SOURCE_ONLY_ROOT_PEER_AND_ACTUAL_PENDING",
+  "originals": {
+    "notification": {
+      "gitBlob": "9857f366bca14db2a83aaa916d9be08592e23a98",
+      "bytes": 5823,
+      "sha256": "8bcb76cceff692284008943412304134b3deb3dc75837b5c9b11b0c94c982846"
+    },
+    "stdout": {
+      "gitBlob": "9e5a7fc81453cca985f7b7861cc4c4135f17664d",
+      "bytes": 5009,
+      "sha256": "b7ce010fa3ebdd91e4a7c0792ed1470aea0e304eb8371a2fbde29784d04e7eea"
+    },
+    "exactOutput": true,
+    "jobId": "job_14231d286207",
+    "exitCode": 0,
+    "durationSeconds": 19.19,
+    "outputTruncated": false,
+    "groupSeconds": 14.190268349833786,
+    "groupNormallyClosed": true,
+    "smallPayloadBytes": 154608,
+    "logPayloadBytes": 4976395,
+    "logRequestedBytes": 4976397,
+    "testEvents": 0,
+    "sourceAudit": "NOT_BOUND_PENDING_COMPLETE_PRIMARY"
+  },
+  "donor": {
+    "gitBlob": "3bd8d7b2b063df84b047571698546561a52f6496",
+    "bytes": 10861,
+    "sha256": "00b8a72f8727faf75d22adfad8649d112118aea52b79d4246de0b9c411cebb3a"
+  },
+  "donorPeer": {
+    "gitBlob": "14ba645c22a06e0658e209798a965bdc51f0bd66",
+    "bytes": 14519,
+    "sha256": "9589fefc5446ff734377806fd3855579fd80249915271d262ef454f6810962ca"
+  },
+  "small": {
+    "source": {
+      "gitBlob": "1d1634b5ae8460275fcb538e292e36879cc07af4",
+      "bytes": 10922,
+      "sha256": "34668bcc9fb2c5c40ecfe4773353365070fa4c32953ef7b9c3f24f34b14c4144"
+    },
+    "specification": [
+      {
+        "path": "/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/result.json",
+        "bytes": 145446,
+        "sha256": "12b29386abdf079cae022a2bd4add88faecee3eaecf3079344cc5d0231e066ba"
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/terminal-candidate.json",
+        "bytes": 1164,
+        "sha256": "2f07d3e71b07121c898e1de10593efc65db4715ac875532a38129060574ad3ad"
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/module-cache-view-any-tests-receipt.json",
+        "bytes": 7998,
+        "sha256": "bc2b9bf0b83dcefa2c74cd552aa55e475674d13ee1ece0de04c901ac3bf31089"
+      }
+    ],
+    "specificationSHA256": "15325417ca991fa8da63fc518128dd9d95ccf767d3918a9385b612730a53d031",
+    "rules": [
+      {
+        "label": "three-actual-ANY-artifacts",
+        "before": "SPECS=json.loads(\"[{\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/result.json\\\",\\\"bytes\\\":99032,\\\"sha256\\\":\\\"b96c32a4c62b6f37adedf471278f0c79f167abb3f1f7c7844522dd5ce6dc2759\\\"},{\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/terminal-candidate.json\\\",\\\"bytes\\\":1146,\\\"sha256\\\":\\\"cec0c087723dc72b3714710f1000bf556bf5e8d626a4946ec9007febc1d900b4\\\"},{\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/module-cache-view-tests-receipt.json\\\",\\\"bytes\\\":4924,\\\"sha256\\\":\\\"e87a49e07f4f0304bb8fe19f53e42885ec7883f5f873b66d70571505a8a5e6d7\\\"}]\")",
+        "after": "SPECS=json.loads(\"[{\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/result.json\\\",\\\"bytes\\\":145446,\\\"sha256\\\":\\\"12b29386abdf079cae022a2bd4add88faecee3eaecf3079344cc5d0231e066ba\\\"},{\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/terminal-candidate.json\\\",\\\"bytes\\\":1164,\\\"sha256\\\":\\\"2f07d3e71b07121c898e1de10593efc65db4715ac875532a38129060574ad3ad\\\"},{\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/module-cache-view-any-tests-receipt.json\\\",\\\"bytes\\\":7998,\\\"sha256\\\":\\\"bc2b9bf0b83dcefa2c74cd552aa55e475674d13ee1ece0de04c901ac3bf31089\\\"}]\")",
+        "count": 1,
+        "beforeOffset": 114,
+        "beforeSHA256": "00b8a72f8727faf75d22adfad8649d112118aea52b79d4246de0b9c411cebb3a",
+        "afterOffset": 114,
+        "afterSHA256": "57002722278a94cbe8ede071d92a9a4f3c6dc6fbae0bc0e18a43248f6f61bd55"
+      },
+      {
+        "label": "exact-small-specification-digest",
+        "before": "SPEC_SHA=\"2af8ec12c9f80f19d4f07fadef1fde0ace123a44c16beaed1bb3b7ead9f2342f\"",
+        "after": "SPEC_SHA=\"15325417ca991fa8da63fc518128dd9d95ccf767d3918a9385b612730a53d031\"",
+        "count": 1,
+        "beforeOffset": 755,
+        "beforeSHA256": "57002722278a94cbe8ede071d92a9a4f3c6dc6fbae0bc0e18a43248f6f61bd55",
+        "afterOffset": 755,
+        "afterSHA256": "087ee8196c3e65eff97ce25cc06ea414757f6003b10f70ee4343ad5251fcc1c3"
+      },
+      {
+        "label": "actual-ANY-output-root",
+        "before": "ROOT=\"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1\"",
+        "after": "ROOT=\"/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1\"",
+        "count": 1,
+        "beforeOffset": 831,
+        "beforeSHA256": "087ee8196c3e65eff97ce25cc06ea414757f6003b10f70ee4343ad5251fcc1c3",
+        "afterOffset": 831,
+        "afterSHA256": "3d6424fe753a9078d79f9d2cb21af48c15591234ebfc2f034f04e61fe116805a"
+      },
+      {
+        "label": "explicit-ANY-artifact-schema",
+        "before": "pinkha-exact-sdk838-artifact-capture-chunk-v1",
+        "after": "pinkha-exact-any904-artifact-capture-chunk-v1",
+        "count": 1,
+        "beforeOffset": 8742,
+        "beforeSHA256": "3d6424fe753a9078d79f9d2cb21af48c15591234ebfc2f034f04e61fe116805a",
+        "afterOffset": 8742,
+        "afterSHA256": "34668bcc9fb2c5c40ecfe4773353365070fa4c32953ef7b9c3f24f34b14c4144"
+      }
+    ],
+    "ruleCount": 4,
+    "wholeForward": true,
+    "wholeReverse": true,
+    "unchangedCompleteFunctions": [
+      {
+        "name": "need",
+        "firstLine": 23,
+        "lastLine": 24,
+        "bytes": 88,
+        "sha256": "160574c97dbb63f7d1ad3884e5cda8343c3e2ee31b0397d7e7c72afee380e2dd"
+      },
+      {
+        "name": "check_time",
+        "firstLine": 25,
+        "lastLine": 25,
+        "bytes": 71,
+        "sha256": "7cb456b06ba49c991e698b0a7eecedf19a037e88c73a640690d3f778e5f580bb"
+      },
+      {
+        "name": "meta",
+        "firstLine": 26,
+        "lastLine": 27,
+        "bytes": 162,
+        "sha256": "47dd4d362e76431c1e1d140261ff6cfbeea1921efe3ee1d35e9b260bc419e7f3"
+      },
+      {
+        "name": "alarm",
+        "firstLine": 28,
+        "lastLine": 28,
+        "bytes": 71,
+        "sha256": "6f18639063a7037d70ae99b033f45eb962bce743cb3e8e857dcc42ebaa2df877"
+      },
+      {
+        "name": "acquire",
+        "firstLine": 29,
+        "lastLine": 46,
+        "bytes": 660,
+        "sha256": "0962f5250ffeee3c96870be25583af7c081d4d663ebb8e305da075cdf155a432"
+      },
+      {
+        "name": "release",
+        "firstLine": 47,
+        "lastLine": 66,
+        "bytes": 784,
+        "sha256": "776c79e31ed445b4f81b055306a7804ce2decdaf23acc3d791bc202548e21e40"
+      },
+      {
+        "name": "read_one",
+        "firstLine": 68,
+        "lastLine": 125,
+        "bytes": 3361,
+        "sha256": "1043aad6b6fa7636212fa6edc30ff1241c17910c000b1104ba9e8537e8a800b7"
+      }
+    ]
+  },
+  "singleLog": {
+    "source": {
+      "gitBlob": "cfcec6149de06697d72967f17a2c0bea996cb4a0",
+      "bytes": 10528,
+      "sha256": "2e1dde41954cccc552ad152b560a8d470f48f2cae0f15b5c90d5e804dba029a8"
+    },
+    "predecessor": {
+      "gitBlob": "1d1634b5ae8460275fcb538e292e36879cc07af4",
+      "bytes": 10922,
+      "sha256": "34668bcc9fb2c5c40ecfe4773353365070fa4c32953ef7b9c3f24f34b14c4144"
+    },
+    "specification": [
+      {
+        "path": "/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/commands/go-list-any-tests/original.log",
+        "bytes": 4976395,
+        "sha256": "c1259e05878b68ebaf97966e4f7afb113930aa8da8bca987cba313557894e5d7"
+      }
+    ],
+    "specificationSHA256": "395553efc20a8d07f2e146c0041564371473c3d777259403c828c33b70a74895",
+    "rules": [
+      {
+        "label": "one-actual-ANY-log",
+        "before": "SPECS=json.loads(\"[{\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/result.json\\\",\\\"bytes\\\":145446,\\\"sha256\\\":\\\"12b29386abdf079cae022a2bd4add88faecee3eaecf3079344cc5d0231e066ba\\\"},{\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/terminal-candidate.json\\\",\\\"bytes\\\":1164,\\\"sha256\\\":\\\"2f07d3e71b07121c898e1de10593efc65db4715ac875532a38129060574ad3ad\\\"},{\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/module-cache-view-any-tests-receipt.json\\\",\\\"bytes\\\":7998,\\\"sha256\\\":\\\"bc2b9bf0b83dcefa2c74cd552aa55e475674d13ee1ece0de04c901ac3bf31089\\\"}]\")",
+        "after": "SPECS=json.loads(\"[{\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/commands/go-list-any-tests/original.log\\\",\\\"bytes\\\":4976395,\\\"sha256\\\":\\\"c1259e05878b68ebaf97966e4f7afb113930aa8da8bca987cba313557894e5d7\\\"}]\")",
+        "count": 1,
+        "beforeOffset": 114,
+        "beforeSHA256": "34668bcc9fb2c5c40ecfe4773353365070fa4c32953ef7b9c3f24f34b14c4144",
+        "afterOffset": 114,
+        "afterSHA256": "fe9911a221aff0c22da172b7e1b7cad2bf048519b2d8b02fabc230b63e061d01"
+      },
+      {
+        "label": "exact-log-specification-digest",
+        "before": "SPEC_SHA=\"15325417ca991fa8da63fc518128dd9d95ccf767d3918a9385b612730a53d031\"",
+        "after": "SPEC_SHA=\"395553efc20a8d07f2e146c0041564371473c3d777259403c828c33b70a74895\"",
+        "count": 1,
+        "beforeOffset": 359,
+        "beforeSHA256": "fe9911a221aff0c22da172b7e1b7cad2bf048519b2d8b02fabc230b63e061d01",
+        "afterOffset": 359,
+        "afterSHA256": "fd406f785657cca3960608c4a07525d7a61cb2d2517efb61ae49ee9a6babc520"
+      },
+      {
+        "label": "exact-current-log-byte-count",
+        "before": "type(spec[\"bytes\"]) is int and 0<spec[\"bytes\"]<=3145728",
+        "after": "type(spec[\"bytes\"]) is int and spec[\"bytes\"]==4976395",
+        "count": 1,
+        "beforeOffset": 2938,
+        "beforeSHA256": "fd406f785657cca3960608c4a07525d7a61cb2d2517efb61ae49ee9a6babc520",
+        "afterOffset": 2938,
+        "afterSHA256": "fd4ea9840789e7ab35d3e446f18fd9a1037abc5a6d4f772d8cde6a5816d8c11d"
+      },
+      {
+        "label": "exact-current-log-requested-N-plus-two",
+        "before": "READ_REQUESTED+count<=4194432",
+        "after": "READ_REQUESTED+count<=4976397",
+        "count": 1,
+        "beforeOffset": 4619,
+        "beforeSHA256": "fd4ea9840789e7ab35d3e446f18fd9a1037abc5a6d4f772d8cde6a5816d8c11d",
+        "afterOffset": 4619,
+        "afterSHA256": "a20694c995d3cfdcdc869eca670da1e6055e8d04d1b43227b76aaa5c64b76a3b"
+      },
+      {
+        "label": "single-exact-current-log-set",
+        "before": "need(1<=len(SPECS)<=8 and len({x[\"path\"] for x in SPECS})==len(SPECS) and\n      sum(x[\"bytes\"] for x in SPECS)<=4194304,\"finite exact artifact set\")",
+        "after": "need(len(SPECS)==1 and len({x[\"path\"] for x in SPECS})==len(SPECS) and\n      sum(x[\"bytes\"] for x in SPECS)==4976395,\"one exact current log artifact\")",
+        "count": 1,
+        "beforeOffset": 6480,
+        "beforeSHA256": "a20694c995d3cfdcdc869eca670da1e6055e8d04d1b43227b76aaa5c64b76a3b",
+        "afterOffset": 6480,
+        "afterSHA256": "7b9641f8cc723511bc74a2220f7cf403cb62e0eb71d96eee2386c11f8a852dfd"
+      },
+      {
+        "label": "explicit-ANY-single-log-schema",
+        "before": "pinkha-exact-any904-artifact-capture-chunk-v1",
+        "after": "pinkha-exact-any904-single-log-capture-chunk-v1",
+        "count": 1,
+        "beforeOffset": 8346,
+        "beforeSHA256": "7b9641f8cc723511bc74a2220f7cf403cb62e0eb71d96eee2386c11f8a852dfd",
+        "afterOffset": 8346,
+        "afterSHA256": "2e1dde41954cccc552ad152b560a8d470f48f2cae0f15b5c90d5e804dba029a8"
+      }
+    ],
+    "ruleCount": 6,
+    "wholeForward": true,
+    "wholeReverse": true,
+    "unchangedCompleteFunctions": [
+      {
+        "name": "need",
+        "firstLine": 23,
+        "lastLine": 24,
+        "bytes": 88,
+        "sha256": "160574c97dbb63f7d1ad3884e5cda8343c3e2ee31b0397d7e7c72afee380e2dd"
+      },
+      {
+        "name": "check_time",
+        "firstLine": 25,
+        "lastLine": 25,
+        "bytes": 71,
+        "sha256": "7cb456b06ba49c991e698b0a7eecedf19a037e88c73a640690d3f778e5f580bb"
+      },
+      {
+        "name": "meta",
+        "firstLine": 26,
+        "lastLine": 27,
+        "bytes": 162,
+        "sha256": "47dd4d362e76431c1e1d140261ff6cfbeea1921efe3ee1d35e9b260bc419e7f3"
+      },
+      {
+        "name": "alarm",
+        "firstLine": 28,
+        "lastLine": 28,
+        "bytes": 71,
+        "sha256": "6f18639063a7037d70ae99b033f45eb962bce743cb3e8e857dcc42ebaa2df877"
+      },
+      {
+        "name": "acquire",
+        "firstLine": 29,
+        "lastLine": 46,
+        "bytes": 660,
+        "sha256": "0962f5250ffeee3c96870be25583af7c081d4d663ebb8e305da075cdf155a432"
+      },
+      {
+        "name": "release",
+        "firstLine": 47,
+        "lastLine": 66,
+        "bytes": 784,
+        "sha256": "776c79e31ed445b4f81b055306a7804ce2decdaf23acc3d791bc202548e21e40"
+      }
+    ],
+    "changedFunction": [
+      {
+        "name": "read_one",
+        "firstLine": 68,
+        "lastLine": 125,
+        "bytes": 3359,
+        "sha256": "8a708ed919550d048fd5b48caa02b21cd9457a156c864409ffefb33af305a993"
+      }
+    ],
+    "exactNewBounds": {
+      "files": 1,
+      "payloadBytes": 4976395,
+      "requestedReadBytes": 4976397
+    },
+    "allOtherNumericLimitsExact": true
+  },
+  "literalAlgorithm": "Apply each complete literal once in order, reverse complete after literals in reverse order. Offsets are exact ASCII indices. The specification digest is SHA256 of JSON.stringify insertion-order compact JSON with no LF, not sorted canonical JSON.",
+  "unchanged": {
+    "fixed32Custody": true,
+    "perFileFull11AndSHA": true,
+    "physicalReadonlyNoFollowNoAtime": true,
+    "ancestorFinalScope": "First5 identity preserved and current fd/name full11 equality; no historical ancestor timestamp equality claim.",
+    "readCalls": 128,
+    "ASBytes": 67108864,
+    "CPU": [
+      4,
+      5
+    ],
+    "NOFILE": 32,
+    "FSIZE": 0,
+    "CORE": 0,
+    "wallSeconds": 10,
+    "outerSeconds": 15,
+    "rawBytes": 8388608,
+    "gzipBytes": 4194304,
+    "chunkBytes": 32768,
+    "stdoutBytes": 65536,
+    "postFlushCheckpoint": true,
+    "allOtherExecutableBytesOutsideRulesExact": true
+  },
+  "scope": {
+    "queryReplayed": false,
+    "hostCaptureExecutedByN": false,
+    "sourceAuditBound": false,
+    "artifactFull11PreExistingClaim": false,
+    "metadataJobAcceptedBehavior": false,
+    "NativeResourceFloorChanged": false,
+    "testSelectionChanged": false
+  }
+}
