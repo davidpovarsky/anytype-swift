@@ -1,0 +1,424 @@
+{
+  "changedCompleteDeclarationTexts": [
+    "qualify_module_view",
+    "closed_success"
+  ],
+  "closedSuccessNote": "closed_success executable body is unchanged; a separator blank line precedes the added helper declarations.",
+  "controllerEdits": [
+    {
+      "after": "PACKET_RAW=b\"\"\nPACKET_SOURCE=Path(\"/var/lib/pinkha-w1-structural-replay787-20261129-metadata-preparation1/source-packet.json\")\nPACKET_BYTES=1035020",
+      "before": {
+        "asciiOffset": 119,
+        "bytes": 969091,
+        "sha256": "4ed7d412b20d2438f802f462959effd6b27b3c559e8c635bbe25f849039f3232",
+        "wholeDonor": {
+          "bytes": 1005202,
+          "gitBlob": "f6493707a05fd99f09a43ad2a85e794b4a9d629c",
+          "sha256": "a5220481fcd21b55a1fd4d7dea8e9f221e5013a6594e49f1244e57b1680e7374"
+        }
+      },
+      "index": 1,
+      "label": "fixed external data-only packet"
+    },
+    {
+      "after": "PACKET_SHA=\"26714072922ee2f85591ac63c844ed3a00a46a21146e1fdd18ef683844b2e8f8\"",
+      "before": "PACKET_SHA=\"709e57d6b0b35a72ac7ba0d026c3ba5712f4494ad4b7355f86afc0eb8e8330bd\"",
+      "index": 2,
+      "label": "current packet digest"
+    },
+    {
+      "after": "ROOT=Path(\"/var/lib/pinkha-w1-structural-replay787-20261129-metadata1\")",
+      "before": "ROOT=Path(\"/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1\")",
+      "index": 3,
+      "label": "new owned namespace"
+    },
+    {
+      "after": "result={\"schema\":\"pinkha-sdk787-offline-metadata-refresh-observation-v1\",\"status\":\"PROVISIONAL_NO_ACCEPTANCE\",\"startedAtUTC\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"sourcePacketSHA256\":PACKET_SHA,\"output\":str(ROOT),\"commands\":[],\"errors\":[],\"statistics\":{},\"compilationRequested\":False,\"testExecutionRequested\":False,\"testMethodsExecuted\":0,\"nativeInvocations\":0,\"retainedAccountAccess\":False,\"eCacheAccess\":False,\"originalNativeResourceGatesUnchanged\":True,\"originalInputAuditQualified\":False,\"stagedInputAuditQualified\":False,\"controlInputAuditQualified\":False,\"readonlyModuleViewQualified\":False,\"externalInputAuditQualified\":False,\"dependencyDescriptionsQualified\":False,\"namespaceCreated\":False,\"terminalReceiptQualified\":False}",
+      "before": "result={\"schema\":\"pinkha-structural-integration22-dependency-metadata-observation-v1\",\"status\":\"PROVISIONAL_NO_ACCEPTANCE\",\"startedAtUTC\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"sourcePacketSHA256\":PACKET_SHA,\"output\":str(ROOT),\"commands\":[],\"errors\":[],\"statistics\":{},\"compilationRequested\":False,\"testExecutionRequested\":False,\"testMethodsExecuted\":0,\"nativeInvocations\":0,\"retainedAccountAccess\":False,\"eCacheAccess\":False,\"originalNativeResourceGatesUnchanged\":True,\"originalInputAuditQualified\":False,\"stagedInputAuditQualified\":False,\"controlInputAuditQualified\":False,\"readonlyModuleViewQualified\":False,\"namespaceCreated\":False,\"terminalReceiptQualified\":False}",
+      "index": 4,
+      "label": "new observation schema"
+    },
+    {
+      "after": "originals=[]\nexternal=[]\nlogs={}",
+      "before": "originals=[]\nlogs={}",
+      "index": 5,
+      "label": "extra readonly input ownership"
+    },
+    {
+      "after": "def qualify_module_view(query):\n check_time()\n path=ROOT/(\"module-cache-view-\"+query[\"name\"]+\"-receipt.json\");metadata=path.lstat()\n need(metadata.st_size<=16384 and stat.S_IMODE(metadata.st_mode)==0o600 and metadata.st_uid==os.geteuid(),\"bounded private mount receipt\")\n observation,raw=file_read(path,metadata.st_size,body=True)\n item=json.loads(raw)\n need(item.get(\"schema\")==\"pinkha-structural-replay787-metadata-readonly-module-view-v1\" and item.get(\"status\")==\"READY_READONLY_MODULE_VIEW_NOT_GO_EXECUTION\" and item.get(\"stage\")==\"verified-preexec\",\"verified wrapper receipt\")\n expected_argv=[packet[\"goRoot\"]+\"/bin/go\"]+query[\"argv\"]\n need(item.get(\"root\")==str(ROOT) and item.get(\"source\")==packet[\"moduleCache\"] and item.get(\"view\")==str(ROOT/\"module-cache-view\") and item.get(\"cwd\")==str(ROOT/\"candidate\") and item.get(\"argv\")==expected_argv,\"fixed wrapper scope/argv\")\n own=item.get(\"wrapperSource\",{})\n need(own.get(\"path\")==str(ROOT/\"module_cache_readonly.py\") and own.get(\"bytes\")==packet[\"readonlyWrapper\"][\"bytes\"] and own.get(\"sha256\")==packet[\"readonlyWrapper\"][\"sha256\"],\"exact wrapper source receipt\")\n def directory_key(value):\n  need(isinstance(value,dict),\"directory metadata object\")\n  return [value.get(k) for k in (\"device\",\"inode\",\"mode\",\"uid\",\"gid\")]\n need(item.get(\"sourceExpectedIdentity\")==result[\"moduleCacheBefore\"],\"fixed source receipt identity\")\n need(item.get(\"sourceBefore\")==item.get(\"sourceAfter\") and directory_key(item.get(\"sourceBefore\"))==result[\"moduleCacheBefore\"] and directory_key(item.get(\"viewAfter\"))==result[\"moduleCacheBefore\"],\"whole source metadata/view identity\")\n need(directory_key(item.get(\"rootBefore\"))==root_identity and directory_key(item.get(\"candidateBefore\"))==result[\"candidateIdentity\"],\"wrapper owned root/candidate join\")\n need(item.get(\"originalNamespace\")==result[\"parentMountNamespaceBefore\"] and item.get(\"isolatedNamespace\")!=item.get(\"originalNamespace\"),\"child namespace changed from actual parent\")\n for key in (\"viewSTReadonly\",\"sourceViewIdentityEqual\",\"sourceMetadataUnchanged\",\"namespaceChangedBeforeMount\",\"propagationMadePrivateRecursively\",\"noChildBeforeExec\",\"noCleanupOrDeletion\"):\n  need(item.get(key) is True,\"wrapper positive boundary: \"+key)\n for key in (\"nestedSourceOrViewMounts\",\"goExecutionClaim\",\"parentNamespaceUnchangedClaim\"):\n  need(item.get(key) is False,\"wrapper narrow claim: \"+key)\n required={\"ro\",\"nosuid\",\"nodev\",\"noexec\",\"noatime\"}\n need(set(item.get(\"requiredMountOptions\",[]))==required and item.get(\"bindFlags\")==4096 and item.get(\"readonlyRemountFlags\")==5167,\"exact wrapper mount policy\")\n selected=item.get(\"verifiedMount\",{});source=item.get(\"sourceContainingMountBefore\",{})\n need(selected.get(\"mountPoint\")==str(ROOT/\"module-cache-view\") and required.issubset(set(selected.get(\"options\",[]))) and \"rw\" not in selected.get(\"options\",[]),\"actual read-only mount options\")\n need(selected.get(\"majorMinor\")==source.get(\"majorMinor\") and selected.get(\"fileSystemType\")==source.get(\"fileSystemType\"),\"source mount device/type\")\n point=source.get(\"mountPoint\");source_root=source.get(\"root\")\n need(isinstance(point,str) and isinstance(source_root,str) and (packet[\"moduleCache\"]==point or packet[\"moduleCache\"].startswith(point.rstrip(\"/\")+\"/\")),\"source containing mount\")\n relative=packet[\"moduleCache\"][len(point.rstrip(\"/\")):].lstrip(\"/\")\n expected_root=source_root.rstrip(\"/\")+\"/\"+relative\n need(selected.get(\"root\")==expected_root and not any(x.startswith((\"shared:\",\"master:\",\"propagate_from:\")) for x in selected.get(\"optionalFields\",[])),\"exact private source bind\")\n need(item.get(\"wrapperDeadlineSeconds\")==10.0 and item.get(\"receiptMaximumBytes\")==16384 and 0<=item.get(\"wrapperElapsedSecondsBeforeReceipt\",11)<10,\"bounded wrapper receipt\")\n result.setdefault(\"moduleViewReceipts\",{})[query[\"name\"]]={**observation,\"isolatedNamespace\":item[\"isolatedNamespace\"],\"originalNamespace\":item[\"originalNamespace\"],\"sourceViewIdentity\":result[\"moduleCacheBefore\"],\"verifiedMount\":selected,\"goExecutionClaim\":False}\n need(set(result[\"moduleViewReceipts\"]).issubset({\"tests\",\"api\"}),\"closed per-query module receipts\")\n result[\"readonlyModuleViewQualified\"]=set(result[\"moduleViewReceipts\"])=={\"tests\",\"api\"}\n",
+      "before": "def qualify_module_view():\n check_time()\n path=ROOT/\"module-cache-view-receipt.json\";metadata=path.lstat()\n need(metadata.st_size<=16384 and stat.S_IMODE(metadata.st_mode)==0o600 and metadata.st_uid==os.geteuid(),\"bounded private mount receipt\")\n observation,raw=file_read(path,metadata.st_size,body=True)\n item=json.loads(raw)\n need(item.get(\"schema\")==\"pinkha-structural-integration22-metadata-readonly-module-view-v1\" and item.get(\"status\")==\"READY_READONLY_MODULE_VIEW_NOT_GO_EXECUTION\" and item.get(\"stage\")==\"verified-preexec\",\"verified wrapper receipt\")\n expected_argv=[packet[\"goRoot\"]+\"/bin/go\",\"list\",\"-deps\",\"-test\",\"-json\",\"./internal/crdt\",\"./internal/structural\",\"./internal/object\"]\n need(item.get(\"root\")==str(ROOT) and item.get(\"source\")==packet[\"moduleCache\"] and item.get(\"view\")==str(ROOT/\"module-cache-view\") and item.get(\"cwd\")==str(ROOT/\"candidate\") and item.get(\"argv\")==expected_argv,\"fixed wrapper scope/argv\")\n own=item.get(\"wrapperSource\",{})\n need(own.get(\"path\")==str(ROOT/\"module_cache_readonly.py\") and own.get(\"bytes\")==packet[\"readonlyWrapper\"][\"bytes\"] and own.get(\"sha256\")==packet[\"readonlyWrapper\"][\"sha256\"],\"exact wrapper source receipt\")\n def directory_key(value):\n  need(isinstance(value,dict),\"directory metadata object\")\n  return [value.get(k) for k in (\"device\",\"inode\",\"mode\",\"uid\",\"gid\")]\n need(item.get(\"sourceExpectedIdentity\")==result[\"moduleCacheBefore\"],\"fixed source receipt identity\")\n need(item.get(\"sourceBefore\")==item.get(\"sourceAfter\") and directory_key(item.get(\"sourceBefore\"))==result[\"moduleCacheBefore\"] and directory_key(item.get(\"viewAfter\"))==result[\"moduleCacheBefore\"],\"whole source metadata/view identity\")\n need(directory_key(item.get(\"rootBefore\"))==root_identity and directory_key(item.get(\"candidateBefore\"))==result[\"candidateIdentity\"],\"wrapper owned root/candidate join\")\n need(item.get(\"originalNamespace\")==result[\"parentMountNamespaceBefore\"] and item.get(\"isolatedNamespace\")!=item.get(\"originalNamespace\"),\"child namespace changed from actual parent\")\n for key in (\"viewSTReadonly\",\"sourceViewIdentityEqual\",\"sourceMetadataUnchanged\",\"namespaceChangedBeforeMount\",\"propagationMadePrivateRecursively\",\"noChildBeforeExec\",\"noCleanupOrDeletion\"):\n  need(item.get(key) is True,\"wrapper positive boundary: \"+key)\n for key in (\"nestedSourceOrViewMounts\",\"goExecutionClaim\",\"parentNamespaceUnchangedClaim\"):\n  need(item.get(key) is False,\"wrapper narrow claim: \"+key)\n required={\"ro\",\"nosuid\",\"nodev\",\"noexec\",\"noatime\"}\n need(set(item.get(\"requiredMountOptions\",[]))==required and item.get(\"bindFlags\")==4096 and item.get(\"readonlyRemountFlags\")==5167,\"exact wrapper mount policy\")\n selected=item.get(\"verifiedMount\",{});source=item.get(\"sourceContainingMountBefore\",{})\n need(selected.get(\"mountPoint\")==str(ROOT/\"module-cache-view\") and required.issubset(set(selected.get(\"options\",[]))) and \"rw\" not in selected.get(\"options\",[]),\"actual read-only mount options\")\n need(selected.get(\"majorMinor\")==source.get(\"majorMinor\") and selected.get(\"fileSystemType\")==source.get(\"fileSystemType\"),\"source mount device/type\")\n point=source.get(\"mountPoint\");source_root=source.get(\"root\")\n need(isinstance(point,str) and isinstance(source_root,str) and (packet[\"moduleCache\"]==point or packet[\"moduleCache\"].startswith(point.rstrip(\"/\")+\"/\")),\"source containing mount\")\n relative=packet[\"moduleCache\"][len(point.rstrip(\"/\")):].lstrip(\"/\")\n expected_root=source_root.rstrip(\"/\")+\"/\"+relative\n need(selected.get(\"root\")==expected_root and not any(x.startswith((\"shared:\",\"master:\",\"propagate_from:\")) for x in selected.get(\"optionalFields\",[])),\"exact private source bind\")\n need(item.get(\"wrapperDeadlineSeconds\")==10.0 and item.get(\"receiptMaximumBytes\")==16384 and 0<=item.get(\"wrapperElapsedSecondsBeforeReceipt\",11)<10,\"bounded wrapper receipt\")\n result[\"readonlyModuleViewQualified\"]=True\n result[\"moduleViewReceipt\"]={**observation,\"isolatedNamespace\":item[\"isolatedNamespace\"],\"originalNamespace\":item[\"originalNamespace\"],\"sourceViewIdentity\":result[\"moduleCacheBefore\"],\"verifiedMount\":selected,\"goExecutionClaim\":False}\n",
+      "index": 6,
+      "label": "two fixed phase module-view receipts"
+    },
+    {
+      "after": "\ndef parse_metadata(raw,label,maximum):\n check_time();need(isinstance(raw,bytes) and len(raw)<=LOG_LIMIT,\"bounded \"+label+\" metadata bytes\")\n value=raw.decode(\"utf-8\");decoder=json.JSONDecoder();position=0;rows=[]\n while position<len(value):\n  check_time()\n  while position<len(value) and value[position].isspace():position+=1\n  if position==len(value):break\n  row,position=decoder.raw_decode(value,position)\n  need(isinstance(row,dict) and len(rows)<maximum,\"bounded \"+label+\" metadata objects\")\n  need(not row.get(\"Error\") and not row.get(\"DepsErrors\") and not row.get(\"Incomplete\"),label+\" metadata errors\")\n  rows.append(row)\n need(rows,label+\" metadata empty\")\n return rows\n\ndef metadata_names(row,key):\n values=row.get(key,[])\n need(isinstance(values,list) and len(values)<=4096,\"bounded metadata list \"+key)\n need(all(isinstance(x,str) and 0<len(x)<=4096 and \"\\x00\" not in x for x in values),\"metadata string list \"+key)\n return values\n\ndef join_dependency_descriptions(previous,current):\n need(len(previous)==594 and 0<len(current)<=64,\"fixed retained and bounded fresh package counts\")\n prior={};fresh={}\n for rows,index,label in ((previous,prior,\"retained\"),(current,fresh,\"fresh\")):\n  for row in rows:\n   check_time();name=row.get(\"ImportPath\")\n   need(isinstance(name,str) and 0<len(name)<=4096 and \"\\x00\" not in name and name not in index,\"unique \"+label+\" import identity\")\n   need(isinstance(row.get(\"Name\"),str) and row[\"Name\"],\"package name\")\n   index[name]=row\n targets={x[\"importPath\"]:x for x in packet[\"targetPackages\"]}\n test_targets={name for name,x in targets.items() if x[\"testMetadata\"]}\n need(set(targets).issubset(fresh),\"all six changed reachable SDK packages refreshed\")\n for name,row in fresh.items():\n  check_time();for_test=row.get(\"ForTest\")\n  if name in targets:\n   need(not for_test and row.get(\"Dir\")==str(ROOT/\"candidate\"/targets[name][\"relative\"]),\"fresh production package directory\")\n  elif for_test:\n   need(for_test in test_targets and name in (for_test+\" [\"+for_test+\".test]\",for_test+\"_test [\"+for_test+\".test]\"),\"closed test variant identity\")\n   need(row.get(\"Dir\")==str(ROOT/\"candidate\"/targets[for_test][\"relative\"]),\"test variant source directory\")\n  else:\n   need(name.endswith(\".test\") and name[:-5] in test_targets and row.get(\"Name\")==\"main\",\"closed generated test-main identity\")\n  module=row.get(\"Module\")\n  need(isinstance(module,dict) and module.get(\"Path\")==\"github.com/anyproto/any-sync-sdk\" and module.get(\"Main\") is True and not module.get(\"Replace\") and not module.get(\"Version\"),\"unchanged main-module identity\")\n  need(module.get(\"Dir\")==str(ROOT/\"candidate\") and module.get(\"GoMod\")==str(ROOT/\"candidate\"/\"go.mod\"),\"fresh main-module location\")\n union=dict(prior);union.update(fresh)\n changed={str(Path(path).parent) for path in packet[\"sourceComposition\"][\"changedSince767\"] if path.endswith(\".go\")}\n old_sdk=packet[\"retainedMetadata\"][\"oldRoot\"]+\"/candidate/\"\n queue=list(fresh);seen=set();edges=0;retained=[];cgo=[]\n while queue:\n  check_time();name=queue.pop()\n  if name in seen:continue\n  need(len(seen)<1024,\"dependency-description node cap\");seen.add(name)\n  need(name in union,\"unresolved dependency identity: \"+name)\n  row=union[name]\n  if name not in fresh:\n   directory=row.get(\"Dir\",\"\")\n   if isinstance(directory,str) and directory.startswith(old_sdk):\n    relative=directory[len(old_sdk):]\n    need(relative not in changed,\"changed SDK dependency was not refreshed: \"+relative)\n   retained.append({\"importPath\":name,\"canonicalDescriptionSHA256\":hashlib.sha256((json.dumps(row,sort_keys=True,separators=(\",\",\":\"))+\"\\n\").encode(\"utf-8\")).hexdigest()})\n  if row.get(\"CgoFiles\"):cgo.append(name)\n  mapping=row.get(\"ImportMap\",{})\n  need(isinstance(mapping,dict) and len(mapping)<=4096 and all(isinstance(k,str) and isinstance(v,str) and len(k)<=4096 and len(v)<=4096 for k,v in mapping.items()),\"bounded import map\")\n  dependencies=metadata_names(row,\"Imports\")+metadata_names(row,\"Deps\")\n  edges+=len(dependencies);need(edges<=131072,\"dependency-description edge cap\")\n  for dependency in dependencies:\n   resolved=mapping.get(dependency,dependency)\n   if resolved==\"C\":\n    need(bool(row.get(\"CgoFiles\")),\"C import only with declared Cgo source\")\n    continue\n   need(resolved in union,\"unresolved dependency identity: \"+resolved)\n   if resolved not in seen:queue.append(resolved)\n  need(len(queue)<=131072,\"bounded dependency worklist\")\n modules={}\n for name in seen:\n  m=union[name].get(\"Module\")\n  if m:\n   need(isinstance(m,dict),\"module description\")\n   key=(m.get(\"Path\"),m.get(\"Version\"))\n   modules[key]=m\n s2=union.get(\"github.com/klauspost/compress/s2\")\n need(s2 is not None and s2.get(\"Module\",{}).get(\"Path\")==\"github.com/klauspost/compress\" and s2[\"Module\"].get(\"Version\")==\"v1.20.3\",\"retained exact S2 description\")\n return {\"schema\":\"pinkha-sdk787-reused-dependency-descriptions-v1\",\"freshPackageRecords\":len(fresh),\"retainedPackageRecords\":594,\n  \"reachablePackageCount\":len(seen),\"reusedDescriptionCount\":len(retained),\"reusedDescriptions\":sorted(retained,key=lambda x:x[\"importPath\"]),\n  \"freshImportIdentities\":sorted(fresh),\"reachableModules\":list(modules.values()),\"packagesWithCgo\":sorted(cgo),\n  \"retainedRawLog\":packet[\"retainedMetadata\"][\"physicalLog\"],\"noUnresolvedDependencyIdentity\":True,\n  \"externalDependencyBytesQualified\":False,\"compilerToolClosureQualified\":False,\n  \"descriptionsOnlyNoCompilerOrTestAcceptance\":True,\"optionalStoreServicePackagesQualified\":False}\n\ntry:\n phase=\"initial-input-audit\";check_time()",
+      "before": "try:\n phase=\"initial-input-audit\";check_time()",
+      "index": 7,
+      "label": "bounded description-only join helpers"
+    },
+    {
+      "after": " packet_source,PACKET_RAW=file_read(PACKET_SOURCE,PACKET_BYTES,PACKET_SHA,True)\n external.append(packet_source)\n need(hashlib.sha256(PACKET_RAW).hexdigest()==PACKET_SHA,\"exact source packet\")",
+      "before": " need(hashlib.sha256(PACKET_RAW).hexdigest()==PACKET_SHA,\"exact source packet\")",
+      "index": 8,
+      "label": "whole external packet input"
+    },
+    {
+      "after": " need(packet[\"schema\"]==\"pinkha-sdk787-offline-metadata-refresh-inputs-v1\" and len(packet[\"files\"])==41 and len(packet[\"originals\"])==753,\"closed SDK787 metadata packet\")\n retained_pin=packet[\"retainedMetadata\"][\"physicalLog\"]\n need(retained_pin=={\"path\":\"/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/commands/go-list/original.log\",\"bytes\":2241722,\"sha256\":\"b86bde38f5c70b652f85db633976455c0e9b520276f0973fa91321df971109ba\",\"gitBlob\":\"709decad6e0f1bdaf0d395cd1a7dd8b61f152deb\"},\"one fixed original metadata log\")\n retained_observation,retained_raw=file_read(retained_pin[\"path\"],retained_pin[\"bytes\"],retained_pin[\"sha256\"],True)\n external.append(retained_observation)\n previous_packages=parse_metadata(retained_raw,\"retained594\",594)\n need(len(previous_packages)==594,\"exact original594 package records\")\n result[\"retainedMetadataInput\"]=retained_observation",
+      "before": " need(packet[\"schema\"]==\"pinkha-structural-integration22-dependency-metadata-inputs-v1\" and len(packet[\"files\"])==21 and len(packet[\"originals\"])==753,\"closed integration22 metadata packet\")",
+      "index": 9,
+      "label": "retained original log exact input"
+    },
+    {
+      "after": " composition=packet[\"sourceComposition\"]\n need(composition[\"schema\"]==\"pinkha-sdk750-to787-direct-exact-composition-v1\" and composition[\"originalFiles\"]==750 and composition[\"copiedOriginalFiles\"]==746 and composition[\"suppliedFiles\"]==41 and composition[\"stagedFiles\"]==787 and composition[\"stagedBytes\"]==7223830 and composition[\"stageMode\"]==0o600,\"fixed SDK787 composition\")\n need(len(composition[\"actions\"])==41 and len(composition[\"changedSince767\"])==22,\"finite source action sets\")\n payload_by_path={}\n for row in packet[\"files\"]:\n  relative=Path(row[\"path\"])\n  need(not relative.is_absolute() and len(relative.parts)>=3 and relative.parts[0]==\"candidate\" and all(part not in (\"\",\".\",\"..\") for part in relative.parts),\"safe supplied source path\")\n  need(row[\"path\"] not in payload_by_path,\"unique supplied source path\")\n  payload_by_path[row[\"path\"]]=row\n final_source_map={\"files\":{row[\"relativePath\"]:{\"bytes\":row[\"bytes\"],\"sha256\":row[\"sha256\"]} for row in sdk_rows},\"modes\":{row[\"relativePath\"]:row[\"mode\"] for row in sdk_rows}}\n replaced_original_paths=set();supplied_paths=set()\n for action in composition[\"actions\"]:\n  check_time();relative=action[\"path\"];before=action[\"before\"];after=action[\"after\"]\n  current=final_source_map[\"files\"].get(relative)\n  actual_before=None if current is None else {**current,\"mode\":final_source_map[\"modes\"][relative]}\n  need(actual_before==before and action[\"operation\"]==(\"add\" if before is None else \"replace\"),\"whole declared original beforeimage\")\n  if before is not None:replaced_original_paths.add(relative)\n  need(relative not in supplied_paths,\"distinct declared source action\");supplied_paths.add(relative)\n  payload=payload_by_path.get(\"candidate/\"+relative)\n  need(payload is not None and payload[\"bytes\"]==after[\"bytes\"] and payload[\"sha256\"]==after[\"sha256\"] and payload[\"sourceMode\"]==after[\"mode\"] and payload[\"gitBlobSHA\"]==after[\"gitBlob\"],\"final source body exact declared payload\")\n  final_source_map[\"files\"][relative]={\"bytes\":after[\"bytes\"],\"sha256\":after[\"sha256\"]}\n  final_source_map[\"modes\"][relative]=after[\"mode\"]\n final_source_map_raw=(json.dumps(final_source_map,sort_keys=True,indent=2)+\"\\n\").encode(\"utf-8\")\n need(len(replaced_original_paths)==4 and len(supplied_paths)==41 and set(payload_by_path)=={\"candidate/\"+path for path in supplied_paths},\"closed replacements and supplied path set\")\n need(len(final_source_map[\"files\"])==787 and sum(row[\"bytes\"] for row in final_source_map[\"files\"].values())==7223830 and len(final_source_map_raw)==composition[\"finalMap\"][\"bytes\"] and hashlib.sha256(final_source_map_raw).hexdigest()==composition[\"finalMap\"][\"sha256\"],\"whole final SDK787 source map\")\n need(json.loads(contract_raw)[\"selection\"]==packet[\"selection\"] and packet[\"selection\"][\"parentCount\"]==14 and packet[\"selection\"][\"childCount\"]==8 and packet[\"selection\"][\"oldTestsSelected\"]==0,\"unchanged future first-component selection, no test execution\")\n need(packet[\"queryPlan\"]==[\n  {\"name\":\"tests\",\"targets\":[\"internal/crdt\",\"internal/structural\",\"internal/object\",\"internal/migrationintent\"],\"test\":True,\"argv\":[\"list\",\"-test\",\"-json\",\"./internal/crdt\",\"./internal/structural\",\"./internal/object\",\"./internal/migrationintent\"]},\n  {\"name\":\"api\",\"targets\":[\"handler\",\"space\"],\"test\":False,\"argv\":[\"list\",\"-json\",\"./handler\",\"./space\"]}],\"exact two no-deps metadata queries\")\n need([row[\"relative\"] for row in packet[\"targetPackages\"]]==[\"internal/crdt\",\"internal/structural\",\"internal/object\",\"internal/migrationintent\",\"handler\",\"space\"],\"six fixed real source package targets\")\n result[\"sourceCompositionQualified\"]=True\n result[\"finalSourceMap\"]={**composition[\"finalMap\"],\"files\":787,\"bytesOfSources\":7223830}\n result[\"selectedParentCount\"]=14;result[\"selectedChildCount\"]=8;result[\"acceptedReducer15Rerun\"]=False",
+      "before": " composition=packet[\"sourceComposition\"]\n need(composition[\"originalFiles\"]==750 and composition[\"copiedOriginalFiles\"]==746 and composition[\"suppliedFiles\"]==21 and composition[\"stagedFiles\"]==767 and composition[\"stagedBytes\"]==6994125 and composition[\"stageMode\"]==0o600 and composition[\"legacySeedIncluded\"] is False,\"fixed source composition counts and boundary\")\n need(len(composition[\"basisActions\"])==9 and len(composition[\"componentRows\"])==12,\"finite source actions\")\n payload_by_path={}\n for row in packet[\"files\"]:\n  relative=Path(row[\"path\"])\n  need(not relative.is_absolute() and len(relative.parts)>=3 and relative.parts[0]==\"candidate\" and all(part not in (\"\",\".\",\"..\") for part in relative.parts),\"safe supplied source path\")\n  need(row[\"path\"] not in payload_by_path,\"unique supplied source path\")\n  payload_by_path[row[\"path\"]]=row\n final_source_map={\"files\":{row[\"relativePath\"]:{\"bytes\":row[\"bytes\"],\"sha256\":row[\"sha256\"]} for row in sdk_rows},\"modes\":{row[\"relativePath\"]:row[\"mode\"] for row in sdk_rows}}\n replaced_original_paths=set()\n supplied_paths=set()\n for action in composition[\"basisActions\"]:\n  check_time();relative=action[\"path\"];before=action[\"before\"];after=action[\"after\"]\n  current=final_source_map[\"files\"].get(relative)\n  actual_before=None if current is None else {**current,\"mode\":final_source_map[\"modes\"][relative]}\n  need(actual_before==before and action[\"operation\"]==(\"add\" if before is None else \"replace\"),\"whole declared current-basis beforeimage\")\n  if before is not None:replaced_original_paths.add(relative)\n  need(relative not in supplied_paths,\"distinct basis addition\");supplied_paths.add(relative)\n  payload=payload_by_path.get(\"candidate/\"+relative)\n  need(payload is not None and payload[\"bytes\"]==after[\"bytes\"] and payload[\"sha256\"]==after[\"sha256\"] and payload[\"sourceMode\"]==after[\"mode\"] and payload[\"gitBlobSHA\"]==after[\"gitBlob\"],\"basis body exact declared payload\")\n  final_source_map[\"files\"][relative]={\"bytes\":after[\"bytes\"],\"sha256\":after[\"sha256\"]}\n  final_source_map[\"modes\"][relative]=after[\"mode\"]\n basis_raw=(json.dumps(final_source_map,sort_keys=True,indent=2)+\"\\n\").encode(\"utf-8\")\n need(len(final_source_map[\"files\"])==755 and len(basis_raw)==composition[\"basisMap\"][\"bytes\"] and hashlib.sha256(basis_raw).hexdigest()==composition[\"basisMap\"][\"sha256\"],\"whole current SDK755 composition\")\n for row in composition[\"componentRows\"]:\n  check_time();relative=row[\"path\"]\n  need(relative not in final_source_map[\"files\"] and relative not in supplied_paths,\"new component path absent beforeimage\")\n  supplied_paths.add(relative);payload=payload_by_path.get(\"candidate/\"+relative)\n  need(payload is not None and payload[\"bytes\"]==row[\"bytes\"] and payload[\"sha256\"]==row[\"sha256\"] and payload[\"sourceMode\"]==row[\"sourceMode\"] and payload[\"gitBlobSHA\"]==row[\"gitBlob\"],\"component body exact declared payload\")\n  final_source_map[\"files\"][relative]={\"bytes\":row[\"bytes\"],\"sha256\":row[\"sha256\"]}\n  final_source_map[\"modes\"][relative]=row[\"sourceMode\"]\n final_source_map_raw=(json.dumps(final_source_map,sort_keys=True,indent=2)+\"\\n\").encode(\"utf-8\")\n need(len(replaced_original_paths)==4 and len(supplied_paths)==21 and set(payload_by_path)=={\"candidate/\"+path for path in supplied_paths},\"closed replacements and supplied path set\")\n need(len(final_source_map[\"files\"])==767 and sum(row[\"bytes\"] for row in final_source_map[\"files\"].values())==6994125 and len(final_source_map_raw)==composition[\"finalMap\"][\"bytes\"] and hashlib.sha256(final_source_map_raw).hexdigest()==composition[\"finalMap\"][\"sha256\"],\"whole final SDK767 source map\")\n need(json.loads(contract_raw)[\"selection\"]==packet[\"selection\"] and packet[\"selection\"][\"parentCount\"]==14 and packet[\"selection\"][\"childCount\"]==8 and packet[\"selection\"][\"oldTestsSelected\"]==0 and packet[\"selection\"][\"legacySeed6Included\"] is False,\"exact new-only component selection\")\n need([row[\"relative\"] for row in packet[\"targetPackages\"]]==[\"internal/crdt\",\"internal/structural\",\"internal/object\"],\"three fixed real package targets\")\n result[\"sourceCompositionQualified\"]=True\n result[\"finalSourceMap\"]={**composition[\"finalMap\"],\"files\":767,\"bytesOfSources\":6994125}\n result[\"selectedParentCount\"]=14;result[\"selectedChildCount\"]=8;result[\"acceptedReducer15Rerun\"]=False",
+      "index": 10,
+      "label": "direct whole original750 to final787 admission"
+    },
+    {
+      "after": "need(len(staged)==787 and {row[\"path\"] for row,before in staged}=={\"candidate/\"+path for path in final_source_map[\"files\"]} and sum(row[\"bytes\"] for row,before in staged)==7223830,\"complete staged source graph\")",
+      "before": "need(len(staged)==767 and {row[\"path\"] for row,before in staged}=={\"candidate/\"+path for path in final_source_map[\"files\"]} and sum(row[\"bytes\"] for row,before in staged)==6994125,\"complete staged source graph\")",
+      "index": 11,
+      "label": "current staged counts"
+    },
+    {
+      "after": " source_audit=save(ROOT/\"source-inputs-before.json\",{\"schema\":\"pinkha-sdk787-metadata-exact-source-audit-v1\",\"originals\":[before for row,before in originals],\"staged\":[before for row,before in staged],\"nativeSourceMap\":packet[\"sourceMap\"],\"priorSDK767Map\":composition[\"prior767Map\"],\"finalSDK787Map\":composition[\"finalMap\"],\"externalReadonlyInputs\":external,\"correctedContract\":{k:v for k,v in packet[\"sourceContract\"].items() if k!=\"raw\"},\"selectedParents\":packet[\"selection\"][\"parents\"],\"allOtherSDKTestsUnselected\":True,\"compilationOrTestAcceptance\":False})",
+      "before": " source_audit=save(ROOT/\"source-inputs-before.json\",{\"schema\":\"pinkha-structural-integration22-metadata-exact-source-audit-v1\",\"originals\":[before for row,before in originals],\"staged\":[before for row,before in staged],\"nativeSourceMap\":packet[\"sourceMap\"],\"currentSDK755Map\":composition[\"basisMap\"],\"finalSDK767Map\":composition[\"finalMap\"],\"correctedContract\":{k:v for k,v in packet[\"sourceContract\"].items() if k!=\"raw\"},\"selectedParents\":packet[\"selection\"][\"parents\"],\"allOtherSDKTestsUnselected\":True,\"compilationOrTestAcceptance\":False})",
+      "index": 12,
+      "label": "current source audit with retained inputs"
+    },
+    {
+      "after": " packages=[];raw_log_records=[]\n for query in packet[\"queryPlan\"]:\n  check_time()\n  if result[\"commands\"]:need(closed_success(result[\"commands\"][-1]),\"prior metadata group positively closed\")\n  argv=[\"/usr/bin/python3\",str(ROOT/\"module_cache_readonly.py\"),str(ROOT),query[\"name\"]]\n  phase=\"go-metadata-\"+query[\"name\"]\n  log,row=owner[\"run\"](ROOT/\"commands\"/(\"go-list-\"+query[\"name\"]),argv,ROOT/\"candidate\",env,45,observe,save,digest,result[\"commands\"],result[\"statistics\"])\n  need(closed_success(row),\"normal metadata command closure\")\n  qualify_module_view(query)\n  closed_log=logs.get(str(log));need(closed_log is not None and closed_log[\"sha256\"]==row[\"logSHA256\"],\"closed bounded log join\")\n  _,raw=file_read(log,closed_log[\"bytes\"],row[\"logSHA256\"],True)\n  phase=\"metadata-decoding-\"+query[\"name\"]\n  rows=parse_metadata(raw,query[\"name\"],64)\n  need(len(packages)+len(rows)<=64,\"combined fresh metadata object bound\")\n  packages.extend(rows)\n  raw_log_records.append({\"query\":query[\"name\"],\"path\":str(log),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest(),\"packageRecords\":len(rows)})\n phase=\"dependency-description-join\"\n description_join=join_dependency_descriptions(previous_packages,packages)\n qualified_targets=[]\n for declared in packet[\"targetPackages\"]:\n  check_time();relative=declared[\"relative\"];target_import=declared[\"importPath\"]\n  need(target_import==\"github.com/anyproto/any-sync-sdk/\"+relative,\"actual module import path\")\n  target=[p for p in packages if p.get(\"ImportPath\")==target_import and not p.get(\"ForTest\")]\n  need(len(target)==1 and target[0].get(\"Dir\")==str(ROOT/\"candidate\"/relative),\"exact real package target\")\n  target=target[0]\n  declared_go={Path(path).name for path in final_source_map[\"files\"] if str(Path(path).parent)==relative and path.endswith(\".go\")}\n  selected_categories={name:target.get(name,[]) for name in (\"GoFiles\",\"TestGoFiles\",\"XTestGoFiles\",\"IgnoredGoFiles\")}\n  all_names=[name for names in selected_categories.values() for name in names]\n  need(all(isinstance(name,str) and Path(name).name==name for name in all_names) and len(all_names)==len(set(all_names)) and set(all_names)==declared_go,\"complete declared Go source membership\")\n  need(not target.get(\"CgoFiles\") and not target.get(\"InvalidGoFiles\"),\"no unadmitted target Cgo or invalid source\")\n  supplied_here=[action[\"path\"] for action in composition[\"actions\"] if str(Path(action[\"path\"]).parent)==relative]\n  need(all(Path(path).name in target.get(\"TestGoFiles\" if path.endswith(\"_test.go\") else \"GoFiles\",[]) for path in supplied_here),\"every supplied whole target body selected by actual Go metadata\")\n  qualified_targets.append({\"importPath\":target_import,\"dir\":target[\"Dir\"],**selected_categories,\"selectedParentsForLaterComponentOnly\":declared[\"selectedParents\"],\"selectedChildrenForLaterComponentOnly\":declared[\"selectedChildren\"],\"testExecutionClaim\":False,\"testMetadataRequested\":declared[\"testMetadata\"]})\n result[\"qualifiedTargets\"]=qualified_targets\n summary={**description_join,\"qualifiedTargets\":qualified_targets,\"rawLogs\":raw_log_records,\"finalSourceMap\":result[\"finalSourceMap\"]}\n save(ROOT/\"dependency-summary.json\",summary);result[\"dependencySummary\"]=summary\n result[\"dependencyDescriptionsQualified\"]=True",
+      "before": " argv=[\"/usr/bin/python3\",str(ROOT/\"module_cache_readonly.py\"),str(ROOT)]\n phase=\"go-dependency-metadata\"\n log,row=owner[\"run\"](ROOT/\"commands\"/\"go-list\",argv,ROOT/\"candidate\",env,45,observe,save,digest,result[\"commands\"],result[\"statistics\"])\n need(closed_success(row),\"normal metadata command closure\")\n qualify_module_view()\n closed_log=logs.get(str(log));need(closed_log is not None and closed_log[\"sha256\"]==row[\"logSHA256\"],\"closed bounded log join\")\n _,raw=file_read(log,closed_log[\"bytes\"],row[\"logSHA256\"],True)\n phase=\"metadata-decoding\";text=raw.decode(\"utf-8\");decoder=json.JSONDecoder();position=0;packages=[]\n while position<len(text):\n  check_time()\n  while position<len(text) and text[position].isspace():position+=1\n  if position==len(text):break\n  value,position=decoder.raw_decode(text,position)\n  need(isinstance(value,dict) and len(packages)<1024,\"bounded Go metadata object\")\n  need(not value.get(\"Error\") and not value.get(\"DepsErrors\"),\"Go metadata dependency error\")\n  packages.append(value)\n need(packages,\"no dependency metadata\")\n modules={}\n for package in packages:\n  check_time();m=package.get(\"Module\")\n  if m:modules[(m.get(\"Path\"),m.get(\"Version\"))]=m\n qualified_targets=[]\n for declared in packet[\"targetPackages\"]:\n  check_time();relative=declared[\"relative\"];target_import=declared[\"importPath\"]\n  need(target_import==\"github.com/anyproto/any-sync-sdk/\"+relative,\"actual module import path\")\n  target=[p for p in packages if p.get(\"ImportPath\")==target_import and not p.get(\"ForTest\")]\n  need(len(target)==1 and target[0].get(\"Dir\")==str(ROOT/\"candidate\"/relative),\"exact real package target\")\n  target=target[0]\n  declared_go={Path(path).name for path in final_source_map[\"files\"] if str(Path(path).parent)==relative and path.endswith(\".go\")}\n  selected_categories={name:target.get(name,[]) for name in (\"GoFiles\",\"TestGoFiles\",\"XTestGoFiles\",\"IgnoredGoFiles\")}\n  all_names=[name for names in selected_categories.values() for name in names]\n  need(all(isinstance(name,str) and Path(name).name==name for name in all_names) and len(all_names)==len(set(all_names)) and set(all_names)==declared_go,\"complete declared Go source membership\")\n  need(not target.get(\"CgoFiles\") and not target.get(\"InvalidGoFiles\"),\"no unadmitted target Cgo or invalid source\")\n  added_here=[row[\"path\"] for row in composition[\"componentRows\"] if str(Path(row[\"path\"]).parent)==relative]\n  need(all(Path(path).name in target.get(\"TestGoFiles\" if path.endswith(\"_test.go\") else \"GoFiles\",[]) for path in added_here),\"every new whole component body selected by actual Go metadata\")\n  qualified_targets.append({\"importPath\":target_import,\"dir\":target[\"Dir\"],**selected_categories,\"selectedParentsForLaterComponentOnly\":declared[\"selectedParents\"],\"selectedChildrenForLaterComponentOnly\":declared[\"selectedChildren\"],\"testExecutionClaim\":False})\n result[\"qualifiedTargets\"]=qualified_targets\n summary={\"packageCount\":len(packages),\"moduleCount\":len(modules),\"packagesWithCgo\":[p.get(\"ImportPath\") for p in packages if p.get(\"CgoFiles\")],\"projectPackages\":[{\"importPath\":p.get(\"ImportPath\"),\"name\":p.get(\"Name\"),\"dir\":p.get(\"Dir\"),\"goFiles\":p.get(\"GoFiles\"),\"testGoFiles\":p.get(\"TestGoFiles\"),\"forTest\":p.get(\"ForTest\")} for p in packages if str(p.get(\"ImportPath\",\"\")).startswith(\"github.com/anyproto/any-sync-sdk/\")],\"modules\":list(modules.values()),\"rawLogBytes\":len(raw),\"rawLogSHA256\":hashlib.sha256(raw).hexdigest(),\"sourceCompilationOrTestAcceptance\":False,\"qualifiedTargets\":qualified_targets,\"finalSourceMap\":result[\"finalSourceMap\"]}\n save(ROOT/\"dependency-summary.json\",summary);result[\"dependencySummary\"]=summary",
+      "index": 13,
+      "label": "two serial metadata queries and closed retained-description join"
+    },
+    {
+      "after": "result[\"stagedInputAuditQualified\"]=len(staged)==787",
+      "before": "result[\"stagedInputAuditQualified\"]=len(staged)==767",
+      "index": 14,
+      "label": "current final staged count"
+    },
+    {
+      "after": " try:\n  for before in external:\n   after,_=file_read(before[\"path\"],before[\"bytes\"],before[\"sha256\"])\n   need(after==before,\"external packet/retained metadata full identity changed\")\n  result[\"externalInputAuditQualified\"]=len(external)==2\n except BaseException as e:remember(\"external-input-final-audit\",e)\n try:\n  for row,before in staged:",
+      "before": " try:\n  for row,before in staged:",
+      "index": 15,
+      "label": "whole external input final audit"
+    },
+    {
+      "after": " result[\"computedOutcome\"]=\"PASS_GO_DEPENDENCY_METADATA_ONLY\" if not result[\"errors\"] and result[\"originalInputAuditQualified\"] and result[\"stagedInputAuditQualified\"] and result[\"controlInputAuditQualified\"] and result[\"readonlyModuleViewQualified\"] and result[\"externalInputAuditQualified\"] and result[\"dependencyDescriptionsQualified\"] and len(result[\"commands\"])==2 and all(closed_success(row) for row in result[\"commands\"]) else \"FAIL_GO_DEPENDENCY_METADATA\"",
+      "before": " result[\"computedOutcome\"]=\"PASS_GO_DEPENDENCY_METADATA_ONLY\" if not result[\"errors\"] and result[\"originalInputAuditQualified\"] and result[\"stagedInputAuditQualified\"] and result[\"controlInputAuditQualified\"] and result[\"readonlyModuleViewQualified\"] and len(result[\"commands\"])==1 and closed_success(result[\"commands\"][0]) else \"FAIL_GO_DEPENDENCY_METADATA\"",
+      "index": 16,
+      "label": "qualified outcome two commands plus descriptions and inputs"
+    },
+    {
+      "after": "  candidate={\"schema\":\"pinkha-go-metadata-terminal-candidate-v1\",\"status\":\"QUALIFICATION_CANDIDATE_NO_STANDALONE_ACCEPTANCE\",\"computedOutcome\":result[\"computedOutcome\"],\"terminalReceiptQualified\":False,\"requiresExactSuccessfulControllerStdout\":True,\"primary\":primary_observation,\"namespaceAfterPrimary\":after_primary,\"controller\":result.get(\"controller\"),\"sourcePacketSHA256\":PACKET_SHA,\"commandsNormallyClosed\":len(result[\"commands\"])==2 and all(closed_success(row) for row in result[\"commands\"]),\"testsExecuted\":0}",
+      "before": "  candidate={\"schema\":\"pinkha-go-metadata-terminal-candidate-v1\",\"status\":\"QUALIFICATION_CANDIDATE_NO_STANDALONE_ACCEPTANCE\",\"computedOutcome\":result[\"computedOutcome\"],\"terminalReceiptQualified\":False,\"requiresExactSuccessfulControllerStdout\":True,\"primary\":primary_observation,\"namespaceAfterPrimary\":after_primary,\"controller\":result.get(\"controller\"),\"sourcePacketSHA256\":PACKET_SHA,\"commandsNormallyClosed\":len(result[\"commands\"])==1 and closed_success(result[\"commands\"][0]),\"testsExecuted\":0}",
+      "index": 17,
+      "label": "terminal exact two-command closure"
+    },
+    {
+      "after": " output={\"status\":result[\"computedOutcome\"] if terminal_qualified else \"FAIL_GO_DEPENDENCY_METADATA\",\"terminalReceiptQualified\":terminal_qualified,\"output\":str(ROOT),\"controller\":result.get(\"controller\"),\"sourcePacketSHA256\":PACKET_SHA,\"namespaceCreated\":result[\"namespaceCreated\"],\"primary\":primary,\"terminalCandidate\":terminal,\"failureFallback\":fallback,\"commands\":result[\"commands\"],\"errors\":result[\"errors\"],\"originalInputAuditQualified\":result[\"originalInputAuditQualified\"],\"stagedInputAuditQualified\":result[\"stagedInputAuditQualified\"],\"controlInputAuditQualified\":result[\"controlInputAuditQualified\"],\"readonlyModuleViewQualified\":result[\"readonlyModuleViewQualified\"],\"moduleViewReceipts\":result.get(\"moduleViewReceipts\"),\"externalInputAuditQualified\":result[\"externalInputAuditQualified\"],\"dependencyDescriptionsQualified\":result[\"dependencyDescriptionsQualified\"],\"statistics\":result[\"statistics\"],\"dependencyPackageCount\":result.get(\"dependencySummary\",{}).get(\"freshPackageRecords\"),\"rawLogs\":result.get(\"dependencySummary\",{}).get(\"rawLogs\"),\"seconds\":time.monotonic()-started,\"testMethodsExecuted\":0}",
+      "before": " output={\"status\":result[\"computedOutcome\"] if terminal_qualified else \"FAIL_GO_DEPENDENCY_METADATA\",\"terminalReceiptQualified\":terminal_qualified,\"output\":str(ROOT),\"controller\":result.get(\"controller\"),\"sourcePacketSHA256\":PACKET_SHA,\"namespaceCreated\":result[\"namespaceCreated\"],\"primary\":primary,\"terminalCandidate\":terminal,\"failureFallback\":fallback,\"commands\":result[\"commands\"],\"errors\":result[\"errors\"],\"originalInputAuditQualified\":result[\"originalInputAuditQualified\"],\"stagedInputAuditQualified\":result[\"stagedInputAuditQualified\"],\"controlInputAuditQualified\":result[\"controlInputAuditQualified\"],\"readonlyModuleViewQualified\":result[\"readonlyModuleViewQualified\"],\"moduleViewReceipt\":result.get(\"moduleViewReceipt\"),\"statistics\":result[\"statistics\"],\"dependencyPackageCount\":result.get(\"dependencySummary\",{}).get(\"packageCount\"),\"rawLogSHA256\":result.get(\"dependencySummary\",{}).get(\"rawLogSHA256\"),\"seconds\":time.monotonic()-started,\"testMethodsExecuted\":0}",
+      "index": 18,
+      "label": "truthful current metadata stdout"
+    },
+    {
+      "after": " controls.append(observation)\n result.setdefault(\"moduleViewReceipts\",{})[query[\"name\"]]={**observation",
+      "before": " result.setdefault(\"moduleViewReceipts\",{})[query[\"name\"]]={**observation",
+      "index": 19,
+      "label": "retain both read-only mount receipt identities through final audit"
+    },
+    {
+      "after": "result[\"controlInputAuditQualified\"]=len(controls)==7",
+      "before": "result[\"controlInputAuditQualified\"]=len(controls)==5",
+      "index": 20,
+      "label": "five original controls plus two module-view receipts"
+    },
+    {
+      "after": " queue=list(fresh);queued=set(fresh);seen=set();edges=0;retained=[];cgo=[]",
+      "before": " queue=list(fresh);seen=set();edges=0;retained=[];cgo=[]",
+      "index": 21,
+      "label": "bounded unique dependency queue"
+    },
+    {
+      "after": "   if resolved not in queued:\n    need(len(queued)<1024,\"dependency worklist admission before append\")\n    queued.add(resolved);queue.append(resolved)",
+      "before": "   if resolved not in seen:queue.append(resolved)\n  need(len(queue)<=131072,\"bounded dependency worklist\")",
+      "index": 22,
+      "label": "admit dependency identity before queue allocation"
+    },
+    {
+      "after": "PACKET_BYTES=1035015\nPACKET_SHA=\"f613d75b1da9c6131392c7b6654b0f9ede2cb196c55ec776f738cfb037a9ca9d\"",
+      "before": "PACKET_BYTES=1035020\nPACKET_SHA=\"26714072922ee2f85591ac63c844ed3a00a46a21146e1fdd18ef683844b2e8f8\"",
+      "index": 23,
+      "label": "external-packet-pin-after-view-locator-correction"
+    },
+    {
+      "after": "\"exact SDK787 metadata source contract\"",
+      "before": "\"exact integration22 source contract\"",
+      "index": 24,
+      "label": "source-contract-diagnostic-label"
+    }
+  ],
+  "controllerForwardExact": true,
+  "controllerInverseExact": true,
+  "donor": {
+    "bytes": 1005202,
+    "gitBlob": "f6493707a05fd99f09a43ad2a85e794b4a9d629c",
+    "sha256": "a5220481fcd21b55a1fd4d7dea8e9f221e5013a6594e49f1244e57b1680e7374"
+  },
+  "knownDraftCorrections": [
+    "The external packet's module-cache view locator was corrected to the new namespace before freezing.",
+    "The dependency worklist now admits unique IDs before each append; duplicate edges cannot allocate an unbounded queue.",
+    "Both complete module-view receipts join final control audit, expected control count seven."
+  ],
+  "largeBeforeRule": "The one oversized embedded-packet literal is an exact ASCII slice of the whole pinned donor. Resolve that slice and verify its byte count and SHA256 before applying/reversing this ordered edit list.",
+  "newDeclarations": [
+    "parse_metadata",
+    "metadata_names",
+    "join_dependency_descriptions"
+  ],
+  "ownerHelperByteSemanticEqual": true,
+  "packet": {
+    "bytes": 1035015,
+    "gitBlob": "d5a6ef0c74b2c2c7a1a5cafb4013164d992cb17e",
+    "sha256": "f613d75b1da9c6131392c7b6654b0f9ede2cb196c55ec776f738cfb037a9ca9d"
+  },
+  "packetOriginal753RowsByteSemanticEqual": true,
+  "queryPlan": [
+    {
+      "argv": [
+        "list",
+        "-test",
+        "-json",
+        "./internal/crdt",
+        "./internal/structural",
+        "./internal/object",
+        "./internal/migrationintent"
+      ],
+      "name": "tests",
+      "targets": [
+        "internal/crdt",
+        "internal/structural",
+        "internal/object",
+        "internal/migrationintent"
+      ],
+      "test": true
+    },
+    {
+      "argv": [
+        "list",
+        "-json",
+        "./handler",
+        "./space"
+      ],
+      "name": "api",
+      "targets": [
+        "handler",
+        "space"
+      ],
+      "test": false
+    }
+  ],
+  "schema": "pinkha-sdk787-metadata-source-inverse-v1",
+  "scope": "Two fixed serial no-deps metadata queries plus a complete identity walk against retained exact descriptions. No compilation, test methods, native account or capability activation. Both query resources fit only if actual unchanged total90/150-second and64MiB gates admit; source proof is not a runtime fit guarantee.",
+  "selection": {
+    "childCount": 8,
+    "children": [
+      "TestStructuralHistoryDecodeBoundUsesActualNativeCodec/plain",
+      "TestStructuralHistoryDecodeBoundUsesActualNativeCodec/compressed",
+      "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/oversized-decoded",
+      "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/malformed-s2-header",
+      "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/truncated-outer-header",
+      "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/outer-length-mismatch",
+      "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/outer-trailing-byte",
+      "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/encoded-size-over-cap"
+    ],
+    "eventCount": 22,
+    "excludedReducer15": {
+      "parents": [
+        "TestNativeEnvelopeAndBirthVector",
+        "TestAtomicGuardFailurePublishesNoPartialEffect",
+        "TestConcurrentEditVetoIsDeliveryInvariant",
+        "TestConcurrentStructuralConflictAndDisjointCommute",
+        "TestRejectedBirthCannotBeEdited",
+        "TestInverseRedoKeepsMarkerAndUsesFreshNativeIDs",
+        "TestInversePreservesUnrelatedFieldAndRefusesChangedField",
+        "TestPermanentDeleteConcurrentAndCausalRules",
+        "TestLegacyEpochConflictsNeverMutateProjection",
+        "TestMissingAncestryPendingAndParentRecovery",
+        "TestImmutableCIDAndPeerLocalVersionIndependence",
+        "TestForeignMarkerAndIncompleteMoveRefuse",
+        "TestBoundsAndCheckpointRefuseWithoutTruncation",
+        "TestCanonicalPayloadAndOwnedInverseBytes",
+        "TestCycleAndCausalWriterWitnessRefuse"
+      ],
+      "role": "Compile helper definitions only; no old selector, benchmark or example is scheduled",
+      "source": "internal/structural/reduce_test.go"
+    },
+    "groups": [
+      {
+        "childCount": 0,
+        "children": [],
+        "eventCount": 6,
+        "package": "github.com/anyproto/any-sync-sdk/internal/crdt",
+        "parentCount": 6,
+        "parents": [
+          "TestStructuralProjectionAtomicCellsAndColdRead",
+          "TestStructuralProjectionWriteFailureRollsBackWholeBatch",
+          "TestStructuralProjectionCASAndLostACK",
+          "TestStructuralProjectionClosedInputAndCorruptionRefusal",
+          "TestStructuralProjectionLeavesOrdinaryTombstonesUntouched",
+          "TestStructuralProjectionInputLimitAndOwnedCanonicalIDs"
+        ],
+        "runRegexp": "^(TestStructuralProjectionAtomicCellsAndColdRead|TestStructuralProjectionWriteFailureRollsBackWholeBatch|TestStructuralProjectionCASAndLostACK|TestStructuralProjectionClosedInputAndCorruptionRefusal|TestStructuralProjectionLeavesOrdinaryTombstonesUntouched|TestStructuralProjectionInputLimitAndOwnedCanonicalIDs)$",
+        "source": "internal/crdt/structural_projection_test.go"
+      },
+      {
+        "childCount": 0,
+        "children": [],
+        "eventCount": 6,
+        "package": "github.com/anyproto/any-sync-sdk/internal/structural",
+        "parentCount": 6,
+        "parents": [
+          "TestNativeCausalWindowKeepsForeignParentIdentity",
+          "TestNativeCausalWindowRejectsIncompleteOrForgedJoins",
+          "TestNativeCausalWindowConcurrentEditorBehindForeignNode",
+          "TestNativeCausalWindowPermanentDeleteBehindForeignNode",
+          "TestNativeCausalWindowCannotInventActivationAncestry",
+          "TestNativeCausalWindowTransactionInputClosureAndBounds"
+        ],
+        "runRegexp": "^(TestNativeCausalWindowKeepsForeignParentIdentity|TestNativeCausalWindowRejectsIncompleteOrForgedJoins|TestNativeCausalWindowConcurrentEditorBehindForeignNode|TestNativeCausalWindowPermanentDeleteBehindForeignNode|TestNativeCausalWindowCannotInventActivationAncestry|TestNativeCausalWindowTransactionInputClosureAndBounds)$",
+        "source": "internal/structural/native_window_test.go"
+      },
+      {
+        "childCount": 8,
+        "children": [
+          "TestStructuralHistoryDecodeBoundUsesActualNativeCodec/plain",
+          "TestStructuralHistoryDecodeBoundUsesActualNativeCodec/compressed",
+          "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/oversized-decoded",
+          "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/malformed-s2-header",
+          "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/truncated-outer-header",
+          "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/outer-length-mismatch",
+          "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/outer-trailing-byte",
+          "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/encoded-size-over-cap"
+        ],
+        "eventCount": 10,
+        "package": "github.com/anyproto/any-sync-sdk/internal/object",
+        "parentCount": 2,
+        "parents": [
+          "TestStructuralHistoryDecodeBoundUsesActualNativeCodec",
+          "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec"
+        ],
+        "runRegexp": "^(TestStructuralHistoryDecodeBoundUsesActualNativeCodec|TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec)$",
+        "source": "internal/object/structural_payload_bound_test.go"
+      }
+    ],
+    "legacySeed6Included": false,
+    "mandatoryNoSkip": true,
+    "methodsRun": 0,
+    "nativeActivationClaim": false,
+    "oldTestsSelected": 0,
+    "parentCount": 14,
+    "parents": [
+      "TestStructuralProjectionAtomicCellsAndColdRead",
+      "TestStructuralProjectionWriteFailureRollsBackWholeBatch",
+      "TestStructuralProjectionCASAndLostACK",
+      "TestStructuralProjectionClosedInputAndCorruptionRefusal",
+      "TestStructuralProjectionLeavesOrdinaryTombstonesUntouched",
+      "TestStructuralProjectionInputLimitAndOwnedCanonicalIDs",
+      "TestNativeCausalWindowKeepsForeignParentIdentity",
+      "TestNativeCausalWindowRejectsIncompleteOrForgedJoins",
+      "TestNativeCausalWindowConcurrentEditorBehindForeignNode",
+      "TestNativeCausalWindowPermanentDeleteBehindForeignNode",
+      "TestNativeCausalWindowCannotInventActivationAncestry",
+      "TestNativeCausalWindowTransactionInputClosureAndBounds",
+      "TestStructuralHistoryDecodeBoundUsesActualNativeCodec",
+      "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec"
+    ],
+    "regexp": "^(TestStructuralProjectionAtomicCellsAndColdRead|TestStructuralProjectionWriteFailureRollsBackWholeBatch|TestStructuralProjectionCASAndLostACK|TestStructuralProjectionClosedInputAndCorruptionRefusal|TestStructuralProjectionLeavesOrdinaryTombstonesUntouched|TestStructuralProjectionInputLimitAndOwnedCanonicalIDs|TestNativeCausalWindowKeepsForeignParentIdentity|TestNativeCausalWindowRejectsIncompleteOrForgedJoins|TestNativeCausalWindowConcurrentEditorBehindForeignNode|TestNativeCausalWindowPermanentDeleteBehindForeignNode|TestNativeCausalWindowCannotInventActivationAncestry|TestNativeCausalWindowTransactionInputClosureAndBounds|TestStructuralHistoryDecodeBoundUsesActualNativeCodec|TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec)$",
+    "schema": "pinkha-structural-integration22-selection-v1",
+    "status": "SOURCE_ONLY_ALL_SELECTED_NOT_RUN"
+  },
+  "sourceComposition": {
+    "actions": 41,
+    "adds": 37,
+    "all41PayloadsWholeJoinedToPublishedSource": true,
+    "finalBytes": 7223830,
+    "finalFiles": 787,
+    "finalMap": {
+      "bytes": 155086,
+      "gitBlob": "ab9be5fffac239e0a007a068a7c737e3f72ae445",
+      "sha256": "9706fa448795c313dd290c20376e43c9964006d5dee7b09123dd5f3e19f28126"
+    },
+    "originalFiles": 750,
+    "replacements": 4,
+    "suppliedFiles": 41,
+    "unchangedCopies": 746,
+    "wholeMapForwardAndInverseExact": true
+  },
+  "status": "SOURCE_ONLY_NOT_PARSED_IMPORTED_EXECUTED_OR_INSTALLED",
+  "successor": {
+    "bytes": 42537,
+    "gitBlob": "350557160d17757a18a468146173c3556ee7ea47",
+    "sha256": "9cee9275495f0128365e42d5970b1d2d5173029c96fe4f7c9c168af0ea5ded3b"
+  },
+  "unchangedCompleteDeclarationTexts": [
+    "need",
+    "check_time",
+    "interrupted",
+    "identity",
+    "namespace_identity",
+    "file_read",
+    "sync_directory",
+    "private_directory",
+    "write_new",
+    "save",
+    "save_final",
+    "digest",
+    "resources",
+    "enforce_floors",
+    "census",
+    "group_rss",
+    "observe",
+    "mount_namespace",
+    "compare_identity",
+    "remember"
+  ],
+  "wrapperDonor": {
+    "bytes": 17855,
+    "gitBlob": "e424ab985bce120c90b8025ef2bc1b93efc9d1d0",
+    "sha256": "e81da87ee5430c52950f9bc7a67674d8fa23849a0bff3adabada85869cd19dff"
+  },
+  "wrapperEdits": [
+    {
+      "after": "ROOT = \"/var/lib/pinkha-w1-structural-replay787-20261129-metadata1\"",
+      "before": "ROOT = \"/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1\""
+    },
+    {
+      "after": "PHASES = {\n    \"tests\": (GO, \"list\", \"-test\", \"-json\", \"./internal/crdt\", \"./internal/structural\", \"./internal/object\", \"./internal/migrationintent\"),\n    \"api\": (GO, \"list\", \"-json\", \"./handler\", \"./space\"),\n}\nPHASE = sys.argv[2] if len(sys.argv) == 3 else \"\"\nif PHASE not in PHASES:\n    raise RuntimeError(\"one of two fixed metadata-only phases required\")\nARGV = PHASES[PHASE]",
+      "before": "ARGV = (GO, \"list\", \"-deps\", \"-test\", \"-json\", \"./internal/crdt\", \"./internal/structural\", \"./internal/object\")"
+    },
+    {
+      "after": "RECEIPT = None  # assigned only after the closed phase discriminant",
+      "before": "RECEIPT = \"module-cache-view-receipt.json\""
+    },
+    {
+      "after": "ARGV = PHASES[PHASE]\nRECEIPT = \"module-cache-view-\" + PHASE + \"-receipt.json\"",
+      "before": "ARGV = PHASES[PHASE]"
+    },
+    {
+      "after": "\"schema\": \"pinkha-structural-replay787-metadata-readonly-module-view-v1\"",
+      "before": "\"schema\": \"pinkha-structural-integration22-metadata-readonly-module-view-v1\""
+    },
+    {
+      "after": "require(len(sys.argv) == 3 and sys.argv[1] == ROOT and sys.argv[2] == PHASE,\n            \"one exact ROOT and closed metadata phase\")",
+      "before": "require(len(sys.argv) == 2 and sys.argv[1] == ROOT, \"one exact ROOT argument\")"
+    }
+  ],
+  "wrapperForwardAndInverseExact": true,
+  "wrapperSuccessor": {
+    "bytes": 18249,
+    "gitBlob": "ace7721ce08ed7f5302c434cc8f45723cb210eb3",
+    "sha256": "177c66da781df92a9b2daf7acd8b481defe7862ab451861a89df3a0d5950ca18"
+  }
+}

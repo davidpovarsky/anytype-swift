@@ -1,0 +1,135 @@
+{
+  "schema": "pinkha-n-native11-ordinary-copy-main-delta-v1",
+  "status": "SOURCE_ONLY_UNPARSED_UNINSTALLED_UNRUN",
+  "basis": {
+    "gitBlob": "d4beef79607090f8bdc2cf380397f3b0a970afec",
+    "bytes": 198023,
+    "sha256": "39689f91b2017d5772ddb8d23d6062da7a99a51a7b82c640e97146a73846b776"
+  },
+  "source": {
+    "gitBlob": "e08629dae72da48b189d1572708ee03227af1587",
+    "bytes": 199348,
+    "sha256": "4744b8f607794b414a10b6f77475fc8ac7b9dddd07ba197a5cc8cf9689c5bad2"
+  },
+  "edits": [
+    {
+      "label": "new exact private cache parent",
+      "before": "5124f2f0b2a2aaf9c131e901a99d433d5e5d9017a49112a1478703577e084616",
+      "after": "f326f50f4b561b863d3345d2e1f7b23e47bdd6011278ef7671d38c518c2e86fe",
+      "count": 1
+    },
+    {
+      "label": "new exact unit v2 join",
+      "before": "af572ba6ddfc12d0774544641a5a5f9c3cf13f420e9bbdf16a4f943bd820b846",
+      "after": "a76c626feb344f762c69f869125974839a08412b3c9283e82c2d6e57e62e3293",
+      "count": 1
+    },
+    {
+      "label": "new exact private wrapper",
+      "before": "b37e73f5a6d8546d27fd91e8b6eabdd3d664ec1f1724c39830b729768d9f8691",
+      "after": "aa6f6ba7990aa09f72db0f26ac8cb623db49bcd7114ab5b39dc1434b517e9309",
+      "count": 1
+    },
+    {
+      "label": "separate ordinary-copy source basename",
+      "before": "FAILED_LOWER_LIBRARY = CACHE_PREPARATION/'failed_native10_lower.py'",
+      "after": "FAILED_LOWER_LIBRARY = CACHE_PREPARATION/'failed_native10_plain_lower.py'",
+      "count": 1
+    },
+    {
+      "label": "exact independently peered ordinary-copy library hash",
+      "before": "1ae3860eba53718f68650a8dde897e58ea0c3954c2cdc5e4f1b271018660f9d8",
+      "after": "03227fbc43d307ba13f99ce5aa5162373a5130a35dbdf579f33c2581c0bb8461",
+      "count": 1
+    },
+    {
+      "label": "exact independently peered ordinary-copy library Git",
+      "before": "a6ae82308032d0a77fd37da14d41f116df9c45bc",
+      "after": "b3d816109a8fa756146eab91c021591069416af6",
+      "count": 1
+    },
+    {
+      "label": "new ordinary-copy original-job pin path",
+      "before": "FAILED_LOWER_RECEIPT = CACHE_PREPARATION/'failed-native10-lower-admission.json'",
+      "after": "FAILED_LOWER_RECEIPT = CACHE_PREPARATION/'failed-native10-plain-lower-admission.json'",
+      "count": 1
+    },
+    {
+      "label": "new ordinary-copy complete manifest pin path",
+      "before": "FAILED_LOWER_MANIFEST = CACHE_PREPARATION/'failed-native10-lower-manifest.json'",
+      "after": "FAILED_LOWER_MANIFEST = CACHE_PREPARATION/'failed-native10-plain-lower-manifest.json'",
+      "count": 1
+    },
+    {
+      "label": "explicit pending actual destination binding",
+      "before": "    failed_lower = None\n    failed_lower_before, failed_lower_after = False, False",
+      "after": "    failed_lower = None\n    failed_lower_binding = None\n    failed_lower_before, failed_lower_after = False, False",
+      "count": 1
+    },
+    {
+      "label": "new provisional ordinary-copy candidate current-use path",
+      "before": "            str(CACHE_PREPARATION/'failed-native10-lower-candidate.json'),",
+      "after": "            str(CACHE_PREPARATION/'failed-native10-plain-lower-candidate.json'),",
+      "count": 1
+    },
+    {
+      "label": "derive full destination binding only after actual before metadata admission",
+      "before": "        result['failedNative10LowerBeforeCommands'] = failed_lower.verify_before()\n        failed_lower_before = True\n        cache_tools = {",
+      "after": "        result['failedNative10LowerBeforeCommands'] = failed_lower.verify_before()\n        failed_lower_before = True\n        copy_summary = failed_lower.summary()\n        require(copy_summary['schema'] == 'pinkha-failed-native10-ordinary-copy-lower-reuse-v1' and\n                copy_summary['status'] == 'BEFORE_VERIFIED' and copy_summary['failures'] == [] and\n                copy_summary['root'] == '/var/lib/pinkha-e-failed-native10-plain-copy-20261129-attempt1' and\n                copy_summary['sourceRoot'] == '/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt10-20261127/cache-upper' and\n                copy_summary['sourceRootOwner'] == [2064, 185102, 16832, 0, 0],\n                'separate original source and qualified actual ordinary-copy destination')\n        failed_lower_binding = dict(failed_lower_pins, root=copy_summary['root'],\n                                    rootOwner=list(copy_summary['rootOwner']))\n        cache_tools = {",
+      "count": 1
+    },
+    {
+      "label": "parent receives qualified copy path and owner with both independent pins",
+      "before": "        cache_owner = _cache_support.PrivateCacheOwner(origin_receipt_pin, failed_lower_pins, cache_tools, guard, keep)",
+      "after": "        cache_owner = _cache_support.PrivateCacheOwner(origin_receipt_pin, failed_lower_binding, cache_tools, guard, keep)",
+      "count": 1
+    },
+    {
+      "label": "same destination binding and exact copy schema survive final pair",
+      "before": "                        result['failedNative10Lower']['failures'] == [] and\n                        result['failedNative10Lower']['inputPinCount'] == 10,\n                        'complete separate failed-lower metadata pair around all current commands')",
+      "after": "                        result['failedNative10Lower']['failures'] == [] and\n                        result['failedNative10Lower']['inputPinCount'] == 10 and\n                        result['failedNative10Lower']['schema'] ==\n                            'pinkha-failed-native10-ordinary-copy-lower-reuse-v1' and\n                        failed_lower_binding is not None and\n                        result['failedNative10Lower']['root'] == failed_lower_binding['root'] and\n                        result['failedNative10Lower']['rootOwner'] == failed_lower_binding['rootOwner'],\n                        'complete ordinary-copy metadata pair and identical qualified owner around all commands')",
+      "count": 1
+    }
+  ],
+  "fullForwardInverseExact": true,
+  "dependencies": [
+    {
+      "role": "unit",
+      "gitBlob": "0be8eba7f79e4334e553612183284cc624ae164c",
+      "bytes": 25077,
+      "sha256": "a76c626feb344f762c69f869125974839a08412b3c9283e82c2d6e57e62e3293"
+    },
+    {
+      "role": "wrapper",
+      "gitBlob": "1678416fd77a0747f53eb1b6062658e46b9057c8",
+      "bytes": 55853,
+      "sha256": "aa6f6ba7990aa09f72db0f26ac8cb623db49bcd7114ab5b39dc1434b517e9309"
+    },
+    {
+      "role": "parent",
+      "gitBlob": "c0f95fb6197171b99693328ba8b4b1f9569b6fcc",
+      "bytes": 57213,
+      "sha256": "f326f50f4b561b863d3345d2e1f7b23e47bdd6011278ef7671d38c518c2e86fe"
+    }
+  ],
+  "ordinaryCopyLibrary": {
+    "gitBlob": "b3d816109a8fa756146eab91c021591069416af6",
+    "bytes": 80106,
+    "sha256": "03227fbc43d307ba13f99ce5aa5162373a5130a35dbdf579f33c2581c0bb8461"
+  },
+  "constructionDiagnostics": [
+    "A first unpublished V8 candidate referred to undefined BUILD_PARENT in a new literal sourceRoot check. A static reference search caught it before publication; the rule now uses the independently fixed complete original source-root string. No Python parse/import/execution or host action occurred."
+  ],
+  "preserved": {
+    "logicalCommands": 16,
+    "unitV2Owners": 7,
+    "newNativeEvents": 97,
+    "retainedNativeEvents": 20,
+    "allNumericResources": true,
+    "f9Lifecycle": true,
+    "fullFinalInputAudits": true,
+    "tenLowerInputRoles": true,
+    "failedNative10NotAccepted": true
+  },
+  "newBoundary": "After C verify_before, derive only fixed destination root plus actual rootOwner from its qualified ordinary-copy summary. Closed parent request includes both exact pins and that complete binding. Preserve original sourceRoot/sourceRootOwner separately and require the same destination binding at final complete pair."
+}

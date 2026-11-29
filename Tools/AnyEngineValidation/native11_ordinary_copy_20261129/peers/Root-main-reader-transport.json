@@ -1,0 +1,207 @@
+{
+  "schema": "pinkha-root-native11-ordinary-copy-main-reader-transport-peer-v1",
+  "status": "SOURCE_CLEAR_SCOPED_NOT_INSTALLED_OR_EXECUTED",
+  "repository": "davidpovarsky/anytype-swift",
+  "reviewer": "Root",
+  "sourceBoundaryPeer": {
+    "git": "ae6282bd1ab887bba592f418c3e8db507fd8b997",
+    "bytes": 19529,
+    "sha256": "19d3e81b515b4c5b217fc3ce2cf80aa2c6c645d1a14b9fea48e471aebfa2e382",
+    "scope": "C whole unit/wrapper/parent and18 exact edits; reused without claiming a second whole-body Root audit."
+  },
+  "copyContract": "d930b0bfdc4d4fa118b3c2a572a1456b0ce4444c",
+  "copyLibrary": "b3d816109a8fa756146eab91c021591069416af6",
+  "exactMainAndReaderDerivations": [
+    {
+      "kind": "main",
+      "source": {
+        "gitBlob": "e08629dae72da48b189d1572708ee03227af1587",
+        "bytes": 199348,
+        "sha256": "4744b8f607794b414a10b6f77475fc8ac7b9dddd07ba197a5cc8cf9689c5bad2"
+      },
+      "basis": {
+        "gitBlob": "d4beef79607090f8bdc2cf380397f3b0a970afec",
+        "bytes": 198023,
+        "sha256": "39689f91b2017d5772ddb8d23d6062da7a99a51a7b82c640e97146a73846b776"
+      },
+      "edits": 13,
+      "wholeForward": true,
+      "wholeInverse": true
+    },
+    {
+      "kind": "reader",
+      "source": {
+        "gitBlob": "ee544dd90d23d1c40f4d38ca4ecd55d7fa0004f8",
+        "bytes": 127122,
+        "sha256": "644624d301cb6ccc1eebf96b402d563ffdfe9298b7e2ad5dad26b1c207574d08"
+      },
+      "basis": {
+        "gitBlob": "1669f358dbbdaa7a9a6d3a363ffdfeca1936bd07",
+        "bytes": 114046,
+        "sha256": "7dee0a378d51358c5d6a1e592505e356ca94fa51c1f8e3b085481da223b9e271"
+      },
+      "edits": 18,
+      "wholeForward": true,
+      "wholeInverse": true
+    }
+  ],
+  "exactTransportDerivations": [
+    {
+      "kind": "dispatcher",
+      "basis": {
+        "gitBlob": "60cbd2665a3882683bf9db7e97072c57c52cf035",
+        "bytes": 27372,
+        "sha256": "d54ccf216e1477a88ca553e3d8e1ec7f5f65a403c0293ddf4f9d7f72f97cd8b8"
+      },
+      "source": {
+        "gitBlob": "ba137dd48c63774020e3b14b2e20fff2e6430407",
+        "bytes": 28461,
+        "sha256": "ba0cb3111677ff7d723719fede05ce73247138a1eb6681c4a1f7f46c5a8bcd57"
+      },
+      "edits": 9,
+      "wholeForward": true,
+      "wholeInverse": true
+    },
+    {
+      "kind": "readiness",
+      "basis": {
+        "gitBlob": "4ccbea1065fa515815792f5ac756a833e7d7415c",
+        "bytes": 52685,
+        "sha256": "d61aa32a8f24d78b562d6139aec555c750c2d064d46cf081c35e2a80e36f5798"
+      },
+      "source": {
+        "gitBlob": "61188f4ff205aa1dce249c02f3fcd6be1a40406f",
+        "bytes": 53827,
+        "sha256": "5c3a82b59f670b188ad1b185fa826c69ca554d3955d319d1fb7d1e8ed1f305a5"
+      },
+      "edits": 4,
+      "wholeForward": true,
+      "wholeInverse": true
+    }
+  ],
+  "pureLibraryCorrespondence": {
+    "functions": [
+      {
+        "name": "digest",
+        "bytes": 91,
+        "exactDeclaredTransform": true
+      },
+      {
+        "name": "exact_metadata",
+        "bytes": 227,
+        "exactDeclaredTransform": true
+      },
+      {
+        "name": "fixed_pin",
+        "bytes": 644,
+        "exactDeclaredTransform": true
+      },
+      {
+        "name": "pin_only",
+        "bytes": 89,
+        "exactDeclaredTransform": true
+      },
+      {
+        "name": "safe_relative",
+        "bytes": 374,
+        "exactDeclaredTransform": true
+      },
+      {
+        "name": "_validate_source_xattrs",
+        "bytes": 1396,
+        "exactDeclaredTransform": true
+      },
+      {
+        "name": "_totals",
+        "bytes": 654,
+        "exactDeclaredTransform": true
+      },
+      {
+        "name": "_require_source_totals",
+        "bytes": 781,
+        "exactDeclaredTransform": true
+      },
+      {
+        "name": "_require_copy_totals",
+        "bytes": 685,
+        "exactDeclaredTransform": true
+      },
+      {
+        "name": "_copy_owner",
+        "bytes": 330,
+        "exactDeclaredTransform": true
+      },
+      {
+        "name": "_source_census",
+        "bytes": 1143,
+        "exactDeclaredTransform": true
+      },
+      {
+        "name": "_array_metadata",
+        "bytes": 245,
+        "exactDeclaredTransform": true
+      },
+      {
+        "name": "_manifest_rows",
+        "bytes": 5560,
+        "exactDeclaredTransform": true
+      },
+      {
+        "name": "_policy",
+        "bytes": 831,
+        "exactDeclaredTransform": true
+      },
+      {
+        "name": "_job",
+        "bytes": 2564,
+        "exactDeclaredTransform": true
+      },
+      {
+        "name": "_failure_join",
+        "bytes": 5404,
+        "exactDeclaredTransform": true
+      },
+      {
+        "name": "_qualify_candidate",
+        "bytes": 1822,
+        "exactDeclaredTransform": true
+      },
+      {
+        "name": "_qualify_stdout",
+        "bytes": 3570,
+        "exactDeclaredTransform": true
+      },
+      {
+        "name": "_limits",
+        "bytes": 684,
+        "exactDeclaredTransform": true
+      }
+    ],
+    "constantsExact": true
+  },
+  "totalRootLiteralEdits": 44,
+  "semanticScope": {
+    "main": "All13 exact changed fragments reviewed in source context: preserve ten independent current inputs and original source identity, derive four-field destination binding only after successful before metadata check, pass same binding into private cache owner, and require identical destination at final complete pair.",
+    "reader": "All18 exact changed fragments and complete new qualify_failed_lower/recorded_source_roles read. Original successful copy job, exact producer/manifest/candidate, original Native10 failure, current ten controls/full11, exhaustive two-tree inventories, both bounded metadata passes and qualified actual owner are joined before all16 request/READY and7unit proofs.",
+    "copiedPredicates": "All19 named function byte lengths and SHA256s independently located in both b3d816 and ee544; exact declared identifier-renaming plus scope.check→scope.guard transformation reproduces every whole copied function and constants block. No filesystem walker or producer main is imported into the readonly reader.",
+    "sharedCanonical": "C and reader both produce sorted compact ensure_ascii JSON plus newline. Reader additionally sets allow_nan=False; all relevant admitted numeric fields are already finite/integer. integer predicates are byte-identical.",
+    "transport": "All9 dispatcher fragments plus4 readiness edits read and whole-inverted. The embedded dispatcher is the exact28461-byte successor; it pins current199348-byte main and exact ordinary-copy source, schema, original successful job and nonempty qualified destination owner. External invocation retains independently supplied two input pins; four-field command binding is derived in main, not fabricated by dispatcher.",
+    "unchangedGates": "Whole inverses preserve original117 events/16logicalcommands/7unit owners, f9 lifecycle, terminal qualification,104-control audit,60s readonly64MiB budget and131072 source cap. Fixed dispatcher ROOT2281701376/DEV1577058304 and memory3221225472+134217728 are unchanged."
+  },
+  "sourceOnlyLimits": {
+    "originalFailedNative10Promoted": false,
+    "copyOrCurrentRootOwnerObserved": false,
+    "sourceInstalled": false,
+    "pythonParsedOrImported": false,
+    "compilerOrNativeInvocations": 0,
+    "testAcceptance": 0,
+    "oldAcceptedEvidenceReplayed": false,
+    "readinessOrDispatcherInvoked": false
+  },
+  "actualPrerequisiteState": {
+    "sourceCarrier": "68c0dda7d26e69031b9aeddf75180cc31d2b2349",
+    "ordinaryCopyInstaller": "Actual0.09s/exit1 refusal before first write; both sources and copy still absent in the fixed00:42:08 observation.",
+    "storage": "Original gate refused; no retry has occurred and no cap or floor is reduced by this review.",
+    "receiver": "A future actual copy receipt/manifest and full current source installation are mandatory. Source-only peers cannot substitute."
+  }
+}

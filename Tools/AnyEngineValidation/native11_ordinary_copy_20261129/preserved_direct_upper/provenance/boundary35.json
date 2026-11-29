@@ -1,0 +1,285 @@
+{
+  "schema": "pinkha-native11-cache-boundary-three-source-inverse-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_OR_EXECUTED",
+  "scope": "Fresh runtime11/build11. Failed Native10 upper becomes an independently admitted fifth overlay lower, always read-only; no mutable stopped-upper resume. Old current sources/failures remain immutable. All 16 selections, numerical resource limits and original lifecycle bodies remain unchanged.",
+  "basisReady": {
+    "gitBlob": "5022f5b185892a266c6bb8c9fd634af9045dd000",
+    "bytes": 22895,
+    "sha256": "10a6c5e3b14b466a5b182292a85e5b9936c917cb5a143a0d7d1557e668c5a345",
+    "onlySafeFiveFieldOwnerUsed": [
+      2064,
+      185102,
+      16832,
+      0,
+      0
+    ]
+  },
+  "sources": {
+    "unit": {
+      "basis": {
+        "gitBlob": "3d3cf5c33360d4873ddc46bf6c040fbc39723d6c",
+        "bytes": 23585,
+        "sha256": "9006f2faae659048256d7379642bdb22abfb905c2ca6385004050c6609e9d9e4"
+      },
+      "successor": {
+        "gitBlob": "a305b318a0d0bab56e26581876a259f1b1244bac",
+        "bytes": 24526,
+        "sha256": "af572ba6ddfc12d0774544641a5a5f9c3cf13f420e9bbdf16a4f943bd820b846"
+      },
+      "literalEdits": [
+        {
+          "name": "fresh current runtime/build",
+          "before": "runtime-attempt10",
+          "after": "runtime-attempt11",
+          "count": 2
+        },
+        {
+          "name": "new current wrapper basename",
+          "before": "readonly_go_cache.py",
+          "after": "readonly_go_cache_native11.py",
+          "count": 1
+        },
+        {
+          "name": "new current unit basename",
+          "before": "go_unit_exec_cache_v2.py",
+          "after": "go_unit_exec_cache_native11_v2.py",
+          "count": 1
+        },
+        {
+          "name": "closed added failed lower pins",
+          "before": "'cacheOrigin', 'previous', 'receipt', 'reservation'} and",
+          "after": "'cacheOrigin', 'failedCacheLower', 'previous', 'receipt', 'reservation'} and",
+          "count": 1
+        },
+        {
+          "name": "bind failed lower receipt and manifest without rereading cache",
+          "before": "    own_pin = {'path': str(CACHE_PREP/'go_unit_exec_cache_native11_v2.py'),",
+          "after": "    failed_lower = request['failedCacheLower']\n    require(type(failed_lower) is dict and set(failed_lower) == {'receipt', 'manifest'},\n            'closed independently admitted failed-cache lower pins')\n    for key, basename, maximum in (\n            ('receipt', 'failed-native10-lower-admission.json', 32768),\n            ('manifest', 'failed-native10-lower-manifest.json', 4*1024**2)):\n        item = failed_lower[key]\n        require(item == pin_fields(item) and item['path'] == str(CACHE_PREP/basename) and\n                item['bytes'] <= maximum, 'fixed exact failed-cache lower '+key)\n    own_pin = {'path': str(CACHE_PREP/'go_unit_exec_cache_native11_v2.py'),",
+          "count": 1
+        },
+        {
+          "name": "join READY failed lower pins",
+          "before": "            ready['request'] == request_pin and ready['receiptPath'] == str(ready_path),",
+          "after": "            ready['request'] == request_pin and ready['receiptPath'] == str(ready_path) and\n            ready['parentQualifiedFailedCacheLower'] == failed_lower,",
+          "count": 1
+        },
+        {
+          "name": "attest new lower boundary true flags",
+          "before": "                'plainCopiesAreNewOriginsNotRestoredOverlayHandles'):",
+          "after": "                'plainCopiesAreNewOriginsNotRestoredOverlayHandles',\n                'failedCacheLowerIsReadOnlyNotMutableResume', 'failedCacheContentAdmissionOwnedByParent'):",
+          "count": 1
+        },
+        {
+          "name": "preserve failure as nonacceptance",
+          "before": "                'cacheHitOrBuildFitClaim', 'wholeSharedCacheContentClaim'):",
+          "after": "                'cacheHitOrBuildFitClaim', 'wholeSharedCacheContentClaim',\n                'failedNative10AcceptanceClaim', 'failedCacheContentHashesReexecutedByWrapper'):",
+          "count": 1
+        },
+        {
+          "name": "return exact failed lower pins in current unit proof",
+          "before": "            'request': request_pin, 'readyReceipt': ready_pin,",
+          "after": "            'request': request_pin, 'readyReceipt': ready_pin, 'failedCacheLower': failed_lower,",
+          "count": 1
+        }
+      ]
+    },
+    "wrapper": {
+      "basis": {
+        "gitBlob": "462251127f628bea096ba803fce9c3694f90aa2f",
+        "bytes": 54188,
+        "sha256": "fdf32709c55237bcd8da5475ad1c8f97ad88514d579613052605bf1c4bd1dddf"
+      },
+      "successor": {
+        "gitBlob": "135abc314f2f60f6046d8520bab2aa3e1e967dcc",
+        "bytes": 55287,
+        "sha256": "b37e73f5a6d8546d27fd91e8b6eabdd3d664ec1f1724c39830b729768d9f8691"
+      },
+      "literalEdits": [
+        {
+          "name": "fresh current runtime/build",
+          "before": "runtime-attempt10",
+          "after": "runtime-attempt11",
+          "count": 2
+        },
+        {
+          "name": "new current wrapper basename",
+          "before": "readonly_go_cache.py",
+          "after": "readonly_go_cache_native11.py",
+          "count": 1
+        },
+        {
+          "name": "new current unit basename",
+          "before": "go_unit_exec_cache_v2.py",
+          "after": "go_unit_exec_cache_native11_v2.py",
+          "count": 1
+        },
+        {
+          "name": "fixed failed lower source and two provenance paths",
+          "before": "LOWER_SPECS = (\n    (\"t2\", T2, (2064, 168240, 16832, 0, 0)),",
+          "after": "FAILED_LOWER = \"/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt10-20261127/cache-upper\"\nFAILED_RECEIPT = PREP + \"/failed-native10-lower-admission.json\"\nFAILED_MANIFEST = PREP + \"/failed-native10-lower-manifest.json\"\nLOWER_SPECS = (\n    (\"failed-native10\", FAILED_LOWER, (2064, 185102, 16832, 0, 0)),\n    (\"t2\", T2, (2064, 168240, 16832, 0, 0)),",
+          "count": 1
+        },
+        {
+          "name": "closed request provenance field",
+          "before": "\"ownedDirectoryIdentities\", \"cacheOrigin\", \"previous\", \"receipt\", \"reservation\"}",
+          "after": "\"ownedDirectoryIdentities\", \"cacheOrigin\", \"failedCacheLower\", \"previous\", \"receipt\", \"reservation\"}",
+          "count": 1
+        },
+        {
+          "name": "explicit Native11 request label",
+          "before": "\"closed Native10 request schema\"",
+          "after": "\"closed Native11 request schema\"",
+          "count": 1
+        },
+        {
+          "name": "validate failed lower receipt and manifest pins",
+          "before": "    limits = request[\"reservation\"]\n",
+          "after": "    failed = request[\"failedCacheLower\"]\n    require(type(failed) is dict and set(failed) == {\"receipt\", \"manifest\"},\n            \"closed independently admitted failed-cache lower pins\")\n    for key, path, maximum in ((\"receipt\", FAILED_RECEIPT, 32768),\n                               (\"manifest\", FAILED_MANIFEST, 4 * 1024 * 1024)):\n        pin_shape(failed[key], maximum)\n        require(failed[key][\"path\"] == path, \"fixed failed-cache lower \" + key)\n    limits = request[\"reservation\"]\n",
+          "count": 1
+        },
+        {
+          "name": "durable READY includes new input and limited claims",
+          "before": "        \"parentQualifiedCacheOriginReceipt\": request[\"cacheOrigin\"],\n",
+          "after": "        \"parentQualifiedCacheOriginReceipt\": request[\"cacheOrigin\"],\n        \"parentQualifiedFailedCacheLower\": request[\"failedCacheLower\"],\n        \"failedCacheLowerIsReadOnlyNotMutableResume\": True,\n        \"failedCacheContentAdmissionOwnedByParent\": True,\n        \"failedCacheContentHashesReexecutedByWrapper\": False,\n        \"failedNative10AcceptanceClaim\": False,\n",
+          "count": 1
+        }
+      ]
+    },
+    "parent": {
+      "basis": {
+        "gitBlob": "da804469cfc49e3d54e029f8b72ab8e83dd6dc3c",
+        "bytes": 49888,
+        "sha256": "acd0d2fcdfed645beb2e71fe1c4dd1a68941b50897421322465fb41ff03cffc8"
+      },
+      "successor": {
+        "gitBlob": "67d927590e70d194b806dae5075911129019ef46",
+        "bytes": 51402,
+        "sha256": "882985389990b66081c4b83f18f47fba930a521397f0aa2d5aa68e80d0948105"
+      },
+      "literalEdits": [
+        {
+          "name": "fresh current runtime/build",
+          "before": "runtime-attempt10",
+          "after": "runtime-attempt11",
+          "count": 2
+        },
+        {
+          "name": "new current wrapper basename",
+          "before": "readonly_go_cache.py",
+          "after": "readonly_go_cache_native11.py",
+          "count": 1
+        },
+        {
+          "name": "new current unit basename",
+          "before": "go_unit_exec_cache_v2.py",
+          "after": "go_unit_exec_cache_native11_v2.py",
+          "count": 1
+        },
+        {
+          "name": "new current wrapper hash",
+          "before": "fdf32709c55237bcd8da5475ad1c8f97ad88514d579613052605bf1c4bd1dddf",
+          "after": "b37e73f5a6d8546d27fd91e8b6eabdd3d664ec1f1724c39830b729768d9f8691",
+          "count": 1
+        },
+        {
+          "name": "new current unit hash",
+          "before": "9006f2faae659048256d7379642bdb22abfb905c2ca6385004050c6609e9d9e4",
+          "after": "af572ba6ddfc12d0774544641a5a5f9c3cf13f420e9bbdf16a4f943bd820b846",
+          "count": 1
+        },
+        {
+          "name": "highest-precedence failed lower while preserving four old lower order",
+          "before": "LOWER_PATHS = (T2, CUSTODY+'/queue-candidate',\n               CUSTODY+'/structural/cache-upper/candidate',\n               CUSTODY+'/structural/cache-upper/baseline')",
+          "after": "FAILED_LOWER = '/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt10-20261127/cache-upper'\nFAILED_RECEIPT = PREP/'failed-native10-lower-admission.json'\nFAILED_MANIFEST = PREP/'failed-native10-lower-manifest.json'\nLOWER_PATHS = (FAILED_LOWER, T2, CUSTODY+'/queue-candidate',\n               CUSTODY+'/structural/cache-upper/candidate',\n               CUSTODY+'/structural/cache-upper/baseline')",
+          "count": 1
+        },
+        {
+          "name": "exact additional immutable input role",
+          "before": "    ('cacheLower-t2', T2, [2064, 168240, 16832, 0, 0], False),",
+          "after": "    ('cacheLower-failed-native10', FAILED_LOWER, [2064, 185102, 16832, 0, 0], False),\n    ('cacheLower-t2', T2, [2064, 168240, 16832, 0, 0], False),",
+          "count": 1
+        },
+        {
+          "name": "preserve queue path under explicit lower insertion",
+          "before": "('cacheLower-queue-candidate', LOWER_PATHS[1]",
+          "after": "('cacheLower-queue-candidate', LOWER_PATHS[2]",
+          "count": 1
+        },
+        {
+          "name": "preserve structural candidate path under explicit lower insertion",
+          "before": "('cacheLower-structural-candidate', LOWER_PATHS[2]",
+          "after": "('cacheLower-structural-candidate', LOWER_PATHS[3]",
+          "count": 1
+        },
+        {
+          "name": "preserve structural baseline path under explicit lower insertion",
+          "before": "('cacheLower-structural-baseline', LOWER_PATHS[3]",
+          "after": "('cacheLower-structural-baseline', LOWER_PATHS[4]",
+          "count": 1
+        },
+        {
+          "name": "mandatory separate lower constructor input",
+          "before": "    def __init__(self, origin_pin, tools, guard, keep):",
+          "after": "    def __init__(self, origin_pin, failed_lower, tools, guard, keep):",
+          "count": 1
+        },
+        {
+          "name": "read and retain both independent new lower controls",
+          "before": "        read_control(self.origin_pin['path'], 32768, self.origin_pin)\n",
+          "after": "        read_control(self.origin_pin['path'], 32768, self.origin_pin)\n        require(type(failed_lower) is dict and set(failed_lower) == {'receipt', 'manifest'},\n                'closed separately qualified failed-cache lower input')\n        self.failed_lower = {key: pin_part(failed_lower[key]) for key in ('receipt', 'manifest')}\n        for key, path, maximum in (('receipt', FAILED_RECEIPT, 32768),\n                                   ('manifest', FAILED_MANIFEST, 4*MIB)):\n            item = self.failed_lower[key]\n            require(item == failed_lower[key] and item['path'] == str(path),\n                    'exact fixed failed-cache lower '+key)\n            read_control(item['path'], maximum, item)\n            self.keep(Path(item['path']), item['sha256'])\n",
+          "count": 1
+        },
+        {
+          "name": "carry new lower pins into every closed request",
+          "before": "'ownedDirectoryIdentities': self.owners, 'cacheOrigin': self.origin_pin,\n",
+          "after": "'ownedDirectoryIdentities': self.owners, 'cacheOrigin': self.origin_pin,\n                   'failedCacheLower': self.failed_lower,\n",
+          "count": 1
+        },
+        {
+          "name": "join new lower READY field to actual request",
+          "before": "ready['parentQualifiedCacheOriginReceipt'] == self.origin_pin and\n",
+          "after": "ready['parentQualifiedCacheOriginReceipt'] == self.origin_pin and\n                ready['parentQualifiedFailedCacheLower'] == self.failed_lower == request['failedCacheLower'] and\n",
+          "count": 1
+        },
+        {
+          "name": "require added lower true flags",
+          "before": "'plainCopiesAreNewOriginsNotRestoredOverlayHandles', 'plainCopyContentAdmissionOwnedByParent')",
+          "after": "'plainCopiesAreNewOriginsNotRestoredOverlayHandles', 'plainCopyContentAdmissionOwnedByParent',\n                 'failedCacheLowerIsReadOnlyNotMutableResume', 'failedCacheContentAdmissionOwnedByParent')",
+          "count": 1
+        },
+        {
+          "name": "require failed-run nonacceptance flags",
+          "before": "'plainCopyContentHashesReexecutedByWrapper', 'originalCopyXattrsAppliedByThisWrapper')",
+          "after": "'plainCopyContentHashesReexecutedByWrapper', 'originalCopyXattrsAppliedByThisWrapper',\n                        'failedNative10AcceptanceClaim', 'failedCacheContentHashesReexecutedByWrapper')",
+          "count": 1
+        },
+        {
+          "name": "accurate seven input roles",
+          "before": "'all and only six read-only roles'",
+          "after": "'all and only seven read-only roles'",
+          "count": 1
+        },
+        {
+          "name": "join exact added pins into seven live unit proofs",
+          "before": "proof['unitShim'] == self.tools['unitShim'] and\n",
+          "after": "proof['unitShim'] == self.tools['unitShim'] and\n                proof['failedCacheLower'] == self.failed_lower and\n",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "checks": {
+    "allForwardAndReverseWholeBodiesExact": true,
+    "noPythonParsingOrExecution": true,
+    "noHostOrCacheAccess": true,
+    "actualFailedLowerByteAdmissionStillMandatory": true,
+    "originalNative10FailureNotPromoted": true
+  },
+  "scopeLimits": {
+    "rootOwnedMainBeforeAfterAndFinalGuardReviewSeparate": true,
+    "newLowerWholeByteAdmissionOwnedByCAndRoot": true,
+    "noCacheHitOrFutureFitClaim": true,
+    "noRunAuthorization": true,
+    "readonlyConsumerAuditCountNotYetFrozen": true
+  }
+}

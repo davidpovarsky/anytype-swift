@@ -1,0 +1,106 @@
+{
+  "schema": "pinkha-swift23-native10-literal-source-selfcheck-v1",
+  "status": "LITERAL_SOURCE_CHECKS_ONLY_NOT_PYTHON_PARSE_OR_RUNTIME",
+  "source": {
+    "gitBlob": "9fb2df5953d05a0964230eeb6a4fcc1707a7ccc9",
+    "bytes": 129498,
+    "sha256": "8ef67c2972532ffdcb31326c5768049d185583b8f5055e5d3e20577baff170a6"
+  },
+  "original": {
+    "gitBlob": "c836734d6126c2414aa081b644899ddfcb5db7d6",
+    "bytes": 108780,
+    "sha256": "6e3a2d2c55cf3476c594401e2591a5ed0022e6c523d72e73da1fe644eab22d31"
+  },
+  "selectors": [
+    "PinkhaHeartNativeRunClientTests.testAtomicSelectionInstallsOnlyTheOriginalOwnedSpaceBinding",
+    "PinkhaHeartNativeRunClientTests.testBoundWriteRetainsExactReceiptAfterRetirementOrCallerCancellation",
+    "PinkhaHeartNativeRunClientTests.testCancelledBeforeHandoffMakesNoNativeActivationCall",
+    "PinkhaHeartNativeRunClientTests.testCaptureFailureRetainsAcknowledgementCodeWithoutPrivateAccountInfo",
+    "PinkhaHeartNativeRunClientTests.testDelayedRuntimePreflightCannotMintAReplacementActivationGeneration",
+    "PinkhaHeartNativeRunClientTests.testFrozenFactoryRefusesAnotherStillCurrentSpaceLeaseBeforeDispatch",
+    "PinkhaHeartNativeRunClientTests.testLateActivationReplyCannotInstallIntoAReplacementOwner",
+    "PinkhaHeartNativeRunClientTests.testMalformedActivationCannotPublishAnAccountOrBinding",
+    "PinkhaHeartNativeRunClientTests.testMalformedOrForeignBoundResponseRemainsUncertainAfterDispatch",
+    "PinkhaHeartNativeRunClientTests.testOriginalAccountErrorNeverInstallsAnActivationBinding",
+    "PinkhaHeartNativeRunClientTests.testOriginalCallerCancellationAfterActivationWithholdsTheBinding",
+    "PinkhaHeartNativeRunClientTests.testOriginalUnboundSelectionCannotManufactureBoundFactories",
+    "PinkhaHeartNativeRunClientTests.testOverlappingActivationRepliesCannotEstablishEitherBinding",
+    "PinkhaHeartNativeRunClientTests.testRequestIdentityMatchesNativeFramingVector",
+    "PinkhaHeartNativeRunInteropTests.testActualNativeFramesBindSwiftActivationAndExactCommittedRetry",
+    "PinkhaHeartSpaceIndexClientTests.testCallerCancellationDuringReadWithholdsEntireSnapshot",
+    "PinkhaHeartSpaceIndexClientTests.testCompleteAndIncompleteSnapshotsRemainDistinct",
+    "PinkhaHeartSpaceIndexClientTests.testContradictoryUnknownAndForeignNativeRepliesFailClosed",
+    "PinkhaHeartSpaceIndexClientTests.testInvalidScopeAndRuntimeRefuseBeforeDispatch",
+    "PinkhaHeartSpaceIndexClientTests.testMalformedOversizedAndTransportRepliesNeverPublishSnapshot",
+    "PinkhaHeartSpaceIndexClientTests.testNativeErrorRetainsOnlyKnownCodesAndNoPrivateDescription",
+    "PinkhaHeartSpaceIndexClientTests.testRetirementDuringRuntimeOrReadWithholdsEntireSnapshot",
+    "PinkhaHeartSpaceIndexClientTests.testStableCompleteGenerationRequiresOriginalCurrentLease"
+  ],
+  "selectorCount": 23,
+  "selectorDistinct": 23,
+  "checks": [
+    {
+      "name": "methods23",
+      "bytes": 2288,
+      "sha256": "ff70acb8cfa3733a7b9e91782e15cfff530acfd1f631466f72da1e1aea1ed476",
+      "wholeBytesUnchanged": true
+    },
+    {
+      "name": "original-save",
+      "bytes": 614,
+      "sha256": "84a75e14e791d42384c99205eda8df99ebb3a33eb23c01e525999049fb013f9d",
+      "wholeBytesUnchanged": true
+    },
+    {
+      "name": "owned-copy",
+      "bytes": 570,
+      "sha256": "b6e4847d84cbe20c4ac74e110318d46e5dc1513b70c2d17472d1da2019b2e1d9",
+      "wholeBytesUnchanged": true
+    },
+    {
+      "name": "swift-command",
+      "bytes": 552,
+      "sha256": "a3d69c0d7f7788b122e549b3ac9de1e816cdb3debb1628266c4c2dd527df5c1e",
+      "wholeBytesUnchanged": true
+    },
+    {
+      "name": "swift-exact-selection-result",
+      "bytes": 900,
+      "sha256": "b004066d1d147282a1e733e83538702fdb4b81e45dd2b0ae0ca73a0d7644be70",
+      "wholeBytesUnchanged": true
+    },
+    {
+      "name": "resource-policy",
+      "bytes": 414,
+      "sha256": "942550a2dfdd46cd8065998a434b99b3bbc442976f4462143d6cf57b08926c17",
+      "wholeBytesUnchanged": true
+    },
+    {
+      "name": "package-count-gate",
+      "bytes": 252,
+      "sha256": "c0f8232bb81ca0cef589f8e92b26fcc423c539634596f737ad6cf0cc70f51e0c",
+      "wholeBytesUnchanged": true
+    },
+    {
+      "name": "native117-event-closure",
+      "bytes": 6265,
+      "sha256": "64f71f48e2176fe0dd5c96e82511cf9541f246f2f4d86e4cd5a03932bce57ad9",
+      "wholeBytesUnchanged": true
+    },
+    {
+      "name": "historical-v1-execution",
+      "bytes": 4437,
+      "sha256": "f088b2371474ed94904888ca8812ecd92a683f5029377a0b48ee33426b08d697",
+      "wholeBytesUnchanged": true
+    }
+  ],
+  "newOwnedSwiftRunSites": 1,
+  "noOsWalk": true,
+  "noPathIterdir": true,
+  "currentNativeDictAssignmentCount": 1,
+  "full39Edit41OccurrenceForwardAndInverse": true,
+  "failedInspectionMarkers": {
+    "scope": "Two V8 text-span self-check requests used nonexistent end markers and refused before generating an invariant record; no source or runtime mutation. The actual original spans were then read and the successful exact-byte check is recorded here.",
+    "pythonExecuted": false
+  }
+}

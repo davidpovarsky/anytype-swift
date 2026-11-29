@@ -1,0 +1,336 @@
+{
+  "schema": "pinkha-c-swift4-native11-literal-source-delta-v1",
+  "status": "COMPLETE_SOURCE_CANDIDATE_NOT_PARSED_IMPORTED_INSTALLED_EXECUTED_OR_RELEASED",
+  "basis": {
+    "gitBlob": "9fb2df5953d05a0964230eeb6a4fcc1707a7ccc9",
+    "bytes": 129498,
+    "sha256": "8ef67c2972532ffdcb31326c5768049d185583b8f5055e5d3e20577baff170a6"
+  },
+  "source": {
+    "gitBlob": "253bbb53b3f9207097919d8d15dc326f906a44f0",
+    "bytes": 133081,
+    "sha256": "a1391ece2d1dbecbdc09f98a9dd4517a15edb074a3150aff6f1cfce5f12644d9"
+  },
+  "preservedIncompleteCheckpoint": {
+    "source": {
+      "gitBlob": "059cefad8d31731355a75c09e6164ba568f15bf8",
+      "bytes": 133096,
+      "sha256": "68a1f20bd382d94ea2a927a955d07273d55b5cb16707bfe3c34fb6e2c0c1d976"
+    },
+    "proof": {
+      "gitBlob": "275571c7178887a4c1987dd43057f6e204e8e84b",
+      "bytes": 18121,
+      "sha256": "80890f1c066629dafd58f7310c8f15bb47ab7949a0dec8e89e75d94cf3e65c7a"
+    },
+    "status": "INCOMPLETE_SOURCE_CHECKPOINT_MISSING_CURRENT_DISPATCHER_NOT_EXECUTABLE_OR_ACCEPTED"
+  },
+  "rules": [
+    {
+      "label": "current producer/path/label line 1; retained Native117/historical fields unchanged",
+      "before": "This successor consumes the explicit Native10 private-cache producer through\n",
+      "after": "This successor consumes the explicit Native11 private-cache producer through\n",
+      "count": 1
+    },
+    {
+      "label": "current producer/path/label line 2; retained Native117/historical fields unchanged",
+      "before": "NATIVE_ADAPTER = NATIVE_PREP/'native10_qualified_readonly.py'\n",
+      "after": "NATIVE_ADAPTER = NATIVE_PREP/'native11_qualified_readonly.py'\n",
+      "count": 1
+    },
+    {
+      "label": "current producer/path/label line 3; retained Native117/historical fields unchanged",
+      "before": "NATIVE_SUPPORT = NATIVE_PREP/'native10_cache_parent.py'\n",
+      "after": "NATIVE_SUPPORT = NATIVE_PREP/'native11_cache_parent.py'\n",
+      "count": 1
+    },
+    {
+      "label": "current producer/path/label line 4; retained Native117/historical fields unchanged",
+      "before": "    require(args.native_receipt == PARENT/'runtime-attempt10/receipt.json',\n",
+      "after": "    require(args.native_receipt == PARENT/'runtime-attempt11/receipt.json',\n",
+      "count": 1
+    },
+    {
+      "label": "current producer/path/label line 5; retained Native117/historical fields unchanged",
+      "before": "            'exact independently qualified Native10 primary location')\n",
+      "after": "            'exact independently qualified Native11 primary location')\n",
+      "count": 1
+    },
+    {
+      "label": "current producer/path/label line 6; retained Native117/historical fields unchanged",
+      "before": "            'native10Qualification': result.get('native10ReadonlyQualification')}\n",
+      "after": "            'native11Qualification': result.get('native11ReadonlyQualification')}\n",
+      "count": 1
+    },
+    {
+      "label": "current producer/path/label line 7; retained Native117/historical fields unchanged",
+      "before": "        original_job_pin = {'path': str(NATIVE_PREP/'native10-original-job.json'),\n",
+      "after": "        original_job_pin = {'path': str(NATIVE_PREP/'native11-original-job.json'),\n",
+      "count": 1
+    },
+    {
+      "label": "current producer/path/label line 8; retained Native117/historical fields unchanged",
+      "before": "                'whole reviewed readonly Native10 adapter')\n",
+      "after": "                'whole reviewed readonly Native11 adapter')\n",
+      "count": 1
+    },
+    {
+      "label": "current producer/path/label line 9; retained Native117/historical fields unchanged",
+      "before": "        native_readonly = native_adapter.qualify_native10(\n",
+      "after": "        native_readonly = native_adapter.qualify_native11(\n",
+      "count": 1
+    },
+    {
+      "label": "current producer/path/label line 10; retained Native117/historical fields unchanged",
+      "before": "                'original provisional Native10 body is retained without status rewriting')\n",
+      "after": "                'original provisional Native11 body is retained without status rewriting')\n",
+      "count": 1
+    },
+    {
+      "label": "current producer/path/label line 11; retained Native117/historical fields unchanged",
+      "before": "        save(root/'native10-qualified-outcome.json',\n",
+      "after": "        save(root/'native11-qualified-outcome.json',\n",
+      "count": 1
+    },
+    {
+      "label": "current producer/path/label line 12; retained Native117/historical fields unchanged",
+      "before": "        result['native10ReadonlyQualification'] = row(root/'native10-qualified-outcome.json')\n",
+      "after": "        result['native11ReadonlyQualification'] = row(root/'native11-qualified-outcome.json')\n",
+      "count": 1
+    },
+    {
+      "label": "current producer/path/label line 13; retained Native117/historical fields unchanged",
+      "before": "        result['native10OriginalPrimaryStatus'] = native['status']\n",
+      "after": "        result['native11OriginalPrimaryStatus'] = native['status']\n",
+      "count": 1
+    },
+    {
+      "label": "current producer/path/label line 14; retained Native117/historical fields unchanged",
+      "before": "        result['native10QualifiedOutcome'] = qualified_native\n",
+      "after": "        result['native11QualifiedOutcome'] = qualified_native\n",
+      "count": 1
+    },
+    {
+      "label": "current producer/path/label line 15; retained Native117/historical fields unchanged",
+      "before": "        require(args.native_receipt == PARENT/'runtime-attempt10/receipt.json' and\n",
+      "after": "        require(args.native_receipt == PARENT/'runtime-attempt11/receipt.json' and\n",
+      "count": 1
+    },
+    {
+      "label": "current producer/path/label line 16; retained Native117/historical fields unchanged",
+      "before": "                'whole current Native10 producer loaded without invoking main or a cache owner')\n",
+      "after": "                'whole current Native11 producer loaded without invoking main or a cache owner')\n",
+      "count": 1
+    },
+    {
+      "label": "current producer/path/label line 17; retained Native117/historical fields unchanged",
+      "before": "        continuation_build_root = Path('/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt10-20261127')\n",
+      "after": "        continuation_build_root = Path('/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt11-20261127')\n",
+      "count": 1
+    },
+    {
+      "label": "current producer/path/label line 18; retained Native117/historical fields unchanged",
+      "before": "        native_build = Path('/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt10-20261127')\n",
+      "after": "        native_build = Path('/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt11-20261127')\n",
+      "count": 1
+    },
+    {
+      "label": "current producer/path/label line 19; retained Native117/historical fields unchanged",
+      "before": "                            'all eleven original Native10 control fields remain exact after Swift')\n",
+      "after": "                            'all eleven original Native11 control fields remain exact after Swift')\n",
+      "count": 1
+    },
+    {
+      "label": "current producer/path/label line 20; retained Native117/historical fields unchanged",
+      "before": "    summary = {'schema': 'pinkha-swift23-native10-qualified-controller-stdout-v1',\n",
+      "after": "    summary = {'schema': 'pinkha-swift23-native11-qualified-controller-stdout-v1',\n",
+      "count": 1
+    },
+    {
+      "label": "exclusive fresh Swift attempt4 evidence and derived build root",
+      "before": "PARENT/'swift-attempt3'",
+      "after": "PARENT/'swift-attempt4'",
+      "count": 1
+    },
+    {
+      "label": "exact ordinary-copy Native11 main source SHA",
+      "before": "NATIVE_QUALIFIER_SHA = 'a3e1f62bad743a05cb0ca072d6b72dad4764c82061eceacf10712011136bbe88'",
+      "after": "NATIVE_QUALIFIER_SHA = '4744b8f607794b414a10b6f77475fc8ac7b9dddd07ba197a5cc8cf9689c5bad2'",
+      "count": 1
+    },
+    {
+      "label": "exclusive new Native11 main physical filename",
+      "before": "NATIVE_CONTINUATION = NATIVE_PREP/'qualify_native97.py'",
+      "after": "NATIVE_CONTINUATION = NATIVE_PREP/'qualify_native117_native11.py'",
+      "count": 1
+    },
+    {
+      "label": "complete current main whole tuple",
+      "before": "NATIVE_QUALIFIER_PIN = {'path': str(NATIVE_CONTINUATION), 'bytes': 192570,\n    'sha256': NATIVE_QUALIFIER_SHA, 'gitBlob': '1db9ee187432d8be3a52b0abe3736dd864af44c1'}",
+      "after": "NATIVE_QUALIFIER_PIN = {'path': str(NATIVE_CONTINUATION), 'bytes': 199348,\n    'sha256': NATIVE_QUALIFIER_SHA, 'gitBlob': 'e08629dae72da48b189d1572708ee03227af1587'}",
+      "count": 1
+    },
+    {
+      "label": "whole ordinary-copy Native11 readonly adapter size",
+      "before": "NATIVE_ADAPTER_BYTES = 81909",
+      "after": "NATIVE_ADAPTER_BYTES = 127122",
+      "count": 1
+    },
+    {
+      "label": "whole ordinary-copy Native11 readonly adapter digest",
+      "before": "NATIVE_ADAPTER_SHA = '0952a76041320d8f00688d10b327b9ba1b2b37329b9d767de5726ade8dce00b8'",
+      "after": "NATIVE_ADAPTER_SHA = '644624d301cb6ccc1eebf96b402d563ffdfe9298b7e2ad5dad26b1c207574d08'",
+      "count": 1
+    },
+    {
+      "label": "exact independently reviewed ordinary-copy parent support",
+      "before": "NATIVE_SUPPORT_SHA = 'acd0d2fcdfed645beb2e71fe1c4dd1a68941b50897421322465fb41ff03cffc8'",
+      "after": "NATIVE_SUPPORT_SHA = 'f326f50f4b561b863d3345d2e1f7b23e47bdd6011278ef7671d38c518c2e86fe'",
+      "count": 1
+    },
+    {
+      "label": "whole bounded parent source-census support byte count",
+      "before": "require(keep(NATIVE_SUPPORT) == {'bytes': 49888, 'sha256': NATIVE_SUPPORT_SHA},",
+      "after": "require(keep(NATIVE_SUPPORT) == {'bytes': 57213, 'sha256': NATIVE_SUPPORT_SHA},",
+      "count": 1
+    },
+    {
+      "label": "explicit incomplete dispatcher checkpoint; no old Native10 tuple adopted",
+      "before": "NATIVE_DISPATCHER_PIN = {'gitBlob': 'c7db34580eb3f3c674cfe2773c1decf5ad20272c', 'bytes': 23098,\n    'sha256': 'bd88d128165a898258347871df87badbee201665161cbcf745bc7963d0d6f89c'}",
+      "after": "NATIVE_FAILED_LOWER_LIBRARY_PIN = {\n    'path': str(NATIVE_PREP/'failed_native10_plain_lower.py'), 'bytes': 80106,\n    'sha256': '03227fbc43d307ba13f99ce5aa5162373a5130a35dbdf579f33c2581c0bb8461',\n    'gitBlob': 'b3d816109a8fa756146eab91c021591069416af6'}\n# Incomplete source checkpoint: exact reviewed Native11 dispatcher not yet frozen.\n# This value must be replaced by its complete independently pinned source tuple.\nNATIVE_DISPATCHER_PIN = None",
+      "count": 1
+    },
+    {
+      "label": "four mandatory actual original-copy receipt/manifest pin arguments",
+      "before": "    parser.add_argument('--plain-cache-origin-sha', required=True)\n    parser.add_argument('--historical-custody-sha', required=True)",
+      "after": "    parser.add_argument('--plain-cache-origin-sha', required=True)\n    parser.add_argument('--failed-native10-lower-receipt-bytes', required=True, type=int)\n    parser.add_argument('--failed-native10-lower-receipt-sha', required=True)\n    parser.add_argument('--failed-native10-lower-manifest-bytes', required=True, type=int)\n    parser.add_argument('--failed-native10-lower-manifest-sha', required=True)\n    parser.add_argument('--historical-custody-sha', required=True)",
+      "count": 1
+    },
+    {
+      "label": "mandatory actual copy whole SHA values",
+      "before": "             args.native_job_sha, args.plain_cache_origin_sha]),",
+      "after": "             args.native_job_sha, args.plain_cache_origin_sha,\n             args.failed_native10_lower_receipt_sha, args.failed_native10_lower_manifest_sha]),",
+      "count": 1
+    },
+    {
+      "label": "bounded original successful copy receipt and exact manifest byte pins",
+      "before": "            0 < args.native_job_bytes <= 262144 and 0 < args.plain_cache_origin_bytes <= 32768 and\n            type(args.native_job_id) is str and 0 < len(args.native_job_id) <= 128,",
+      "after": "            0 < args.native_job_bytes <= 262144 and 0 < args.plain_cache_origin_bytes <= 32768 and\n            0 < args.failed_native10_lower_receipt_bytes <= 32768 and\n            0 < args.failed_native10_lower_manifest_bytes <= 4*MIB and\n            type(args.native_job_id) is str and 0 < len(args.native_job_id) <= 128,",
+      "count": 1
+    },
+    {
+      "label": "two independent fixed copied-lower inputs and mandatory third source control",
+      "before": "        expected_job = {'id': args.native_job_id, 'timeoutSeconds': 3160,\n                        'dispatcherSource': dict(NATIVE_DISPATCHER_PIN),\n                        'sourceControls': {'main': dict(NATIVE_QUALIFIER_PIN),\n                                           'originLibrary': dict(NATIVE_ORIGIN_LIBRARY_PIN)}}",
+      "after": "        failed_lower_receipt_pin = {\n            'path': str(NATIVE_PREP/'failed-native10-plain-lower-admission.json'),\n            'bytes': args.failed_native10_lower_receipt_bytes,\n            'sha256': args.failed_native10_lower_receipt_sha}\n        failed_lower_manifest_pin = {\n            'path': str(NATIVE_PREP/'failed-native10-plain-lower-manifest.json'),\n            'bytes': args.failed_native10_lower_manifest_bytes,\n            'sha256': args.failed_native10_lower_manifest_sha}\n        expected_job = {'id': args.native_job_id, 'timeoutSeconds': 3160,\n                        'dispatcherSource': dict(NATIVE_DISPATCHER_PIN),\n                        'sourceControls': {'main': dict(NATIVE_QUALIFIER_PIN),\n                                           'originLibrary': dict(NATIVE_ORIGIN_LIBRARY_PIN),\n                                           'failedLowerLibrary': dict(NATIVE_FAILED_LOWER_LIBRARY_PIN)}}",
+      "count": 1
+    },
+    {
+      "label": "exact expanded readonly Native11 API call",
+      "before": "        native_readonly = native_adapter.qualify_native11(\n            primary_pin, terminal_pin, original_job_pin, origin_pin, expected_job, source_checkpoint)",
+      "after": "        native_readonly = native_adapter.qualify_native11(\n            primary_pin, terminal_pin, original_job_pin, origin_pin,\n            failed_lower_receipt_pin, failed_lower_manifest_pin, expected_job, source_checkpoint)",
+      "count": 1
+    },
+    {
+      "label": "qualified original job outcome also binds both new lower artifacts",
+      "before": "        require(qualified_native['originalJob'] == original_job_pin and",
+      "after": "        require(qualified_native['schema'] == 'pinkha-native11-original-job-qualified-outcome-v1' and\n                qualified_native['originalJob'] == original_job_pin and",
+      "count": 1
+    },
+    {
+      "label": "two immutable copied-lower pins in the separate qualified outcome",
+      "before": "                qualified_native['originReceipt'] == origin_pin and\n                qualified_native['jobID'] == args.native_job_id and",
+      "after": "                qualified_native['originReceipt'] == origin_pin and\n                qualified_native['failedLowerReceipt'] == failed_lower_receipt_pin and\n                qualified_native['failedLowerManifest'] == failed_lower_manifest_pin and\n                qualified_native['jobID'] == args.native_job_id and",
+      "count": 1
+    },
+    {
+      "label": "retain explicit distinct source and destination qualified-copy join without replay",
+      "before": "        audit = native_readonly['readonlyAudit']",
+      "after": "        failed_lower_qualification = native_readonly['failedLowerQualification']\n        require(failed_lower_qualification['schema'] ==\n                    'pinkha-native11-recorded-failed-lower-qualification-v1' and\n                failed_lower_qualification['receipt'] == failed_lower_receipt_pin and\n                failed_lower_qualification['manifest'] == failed_lower_manifest_pin and\n                failed_lower_qualification['librarySource'] == NATIVE_FAILED_LOWER_LIBRARY_PIN and\n                failed_lower_qualification['root'] ==\n                    '/var/lib/pinkha-e-failed-native10-plain-copy-20261129-attempt1' and\n                failed_lower_qualification['rootOwner'] == native['failedNative10Lower']['rootOwner'] and\n                failed_lower_qualification['sourceRoot'] ==\n                    '/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt10-20261127/cache-upper' and\n                failed_lower_qualification['sourceRootOwner'] == [2064, 185102, 16832, 0, 0] and\n                failed_lower_qualification['sourceCensus'] == {\n                    'bytes': 1425074,\n                    'sha256': 'cca349f6349dafa6be46b23eb0d66262976ece94177ae0aeb3ae9119954c6e2a'} and\n                failed_lower_qualification['tenCurrentControlArtifactsJoined'] is True and\n                failed_lower_qualification['originalWholeByteAdmissionAndCompleteMetadataPairJoined'] is True and\n                failed_lower_qualification['currentCacheMetadataOrPayloadReplayed'] is False and\n                failed_lower_qualification['failedNative10AcceptanceOrTestCredit'] is False and\n                failed_lower_qualification['cacheHitOrBuildFitClaim'] is False,\n                'separate ordinary-copy admission, exact original failure and both-tree metadata pair')\n        audit = native_readonly['readonlyAudit']",
+      "count": 1
+    },
+    {
+      "label": "all ten additional ordinary-copy controls remain in the exact final audit",
+      "before": "        require(audit['artifactCount'] == len(audit['controlPins']) == 94 and",
+      "after": "        require(audit['artifactCount'] == len(audit['controlPins']) == 104 and",
+      "count": 1
+    },
+    {
+      "label": "exact final ordinary-copy Native11 dispatcher closes the explicit incomplete checkpoint",
+      "before": "# Incomplete source checkpoint: exact reviewed Native11 dispatcher not yet frozen.\n# This value must be replaced by its complete independently pinned source tuple.\nNATIVE_DISPATCHER_PIN = None",
+      "after": "NATIVE_DISPATCHER_PIN = {'gitBlob': 'ba137dd48c63774020e3b14b2e20fff2e6430407', 'bytes': 28461,\n    'sha256': 'ba0cb3111677ff7d723719fede05ce73247138a1eb6681c4a1f7f46c5a8bcd57'}",
+      "count": 1
+    }
+  ],
+  "exactWholeForwardInverse": true,
+  "occurrences": 39,
+  "nativeSourcePins": {
+    "main": {
+      "gitBlob": "e08629dae72da48b189d1572708ee03227af1587",
+      "bytes": 199348,
+      "sha256": "4744b8f607794b414a10b6f77475fc8ac7b9dddd07ba197a5cc8cf9689c5bad2"
+    },
+    "reader": {
+      "gitBlob": "ee544dd90d23d1c40f4d38ca4ecd55d7fa0004f8",
+      "bytes": 127122,
+      "sha256": "644624d301cb6ccc1eebf96b402d563ffdfe9298b7e2ad5dad26b1c207574d08"
+    },
+    "parent": {
+      "gitBlob": "c0f95fb6197171b99693328ba8b4b1f9569b6fcc",
+      "bytes": 57213,
+      "sha256": "f326f50f4b561b863d3345d2e1f7b23e47bdd6011278ef7671d38c518c2e86fe"
+    },
+    "unit": {
+      "gitBlob": "0be8eba7f79e4334e553612183284cc624ae164c",
+      "bytes": 25077,
+      "sha256": "a76c626feb344f762c69f869125974839a08412b3c9283e82c2d6e57e62e3293"
+    },
+    "wrapper": {
+      "gitBlob": "1678416fd77a0747f53eb1b6062658e46b9057c8",
+      "bytes": 55853,
+      "sha256": "aa6f6ba7990aa09f72db0f26ac8cb623db49bcd7114ab5b39dc1434b517e9309"
+    },
+    "ordinaryCopyLibrary": {
+      "gitBlob": "b3d816109a8fa756146eab91c021591069416af6",
+      "bytes": 80106,
+      "sha256": "03227fbc43d307ba13f99ce5aa5162373a5130a35dbdf579f33c2581c0bb8461"
+    },
+    "dispatcher": {
+      "gitBlob": "ba137dd48c63774020e3b14b2e20fff2e6430407",
+      "bytes": 28461,
+      "sha256": "ba0cb3111677ff7d723719fede05ce73247138a1eb6681c4a1f7f46c5a8bcd57"
+    }
+  },
+  "preserved": {
+    "swiftSelectedMethods": 23,
+    "packageFiles": 255,
+    "productionFiles": 251,
+    "testFiles": 3,
+    "swiftCommands": 1,
+    "commandSeconds": 900,
+    "controllerSeconds": 1200,
+    "finalSeconds": 90,
+    "buildCapBytes": 402653184,
+    "evidenceCapBytes": 67108864,
+    "oldSwift3Unchanged": true,
+    "originalNative117AndC3HistoryAssertionsUnchanged": true
+  },
+  "newInputs": {
+    "flags": [
+      "--failed-native10-lower-receipt-bytes",
+      "--failed-native10-lower-receipt-sha",
+      "--failed-native10-lower-manifest-bytes",
+      "--failed-native10-lower-manifest-sha"
+    ],
+    "allFlags": 17,
+    "flagValueTokens": 34,
+    "actualPinsInvented": false,
+    "readonlyControls": 104,
+    "sharedWithSwiftReadonlyControls": 108
+  },
+  "originalFailureNotPromoted": true,
+  "successfulCopyAndNative11StillRequired": true,
+  "hostActions": 0,
+  "parsed": false,
+  "imported": false,
+  "executed": false,
+  "remaining": "Independent scoped source peers, new entry/readonly successor and actual Root-owned inputs/runtime."
+}

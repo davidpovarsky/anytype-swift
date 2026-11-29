@@ -1,0 +1,151 @@
+{
+  "schema": "pinkha-c-swift4-native11-readonly-qualifier-delta-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_IMPORTED_INSTALLED_OR_EXECUTED",
+  "basis": {
+    "gitBlob": "4af578568cad990e9a8f5abcfe45b5fede23b8b0",
+    "bytes": 22655,
+    "sha256": "01e202b46ed8470031222832ce07253a2eae1357345eadcf39d874d76d1e4a01"
+  },
+  "source": {
+    "gitBlob": "3205f6b7122156cb81b280ecac18104e1c4e9629",
+    "bytes": 22655,
+    "sha256": "d14c89a0ab4a5822b2718787a184947244a117fa26d9af901a3e354ff7e8d660"
+  },
+  "controller": {
+    "gitBlob": "253bbb53b3f9207097919d8d15dc326f906a44f0",
+    "bytes": 133081,
+    "sha256": "a1391ece2d1dbecbdc09f98a9dd4517a15edb074a3150aff6f1cfce5f12644d9"
+  },
+  "edits": [
+    {
+      "label": "current Swift4/Native11 path/schema/API line 1",
+      "before": "\"\"\"Qualify only the fixed Swift3 original job, provisional primary and terminal.\n",
+      "after": "\"\"\"Qualify only the fixed Swift4 original job, provisional primary and terminal.\n",
+      "count": 1
+    },
+    {
+      "label": "current Swift4/Native11 path/schema/API line 2",
+      "before": "ROOT = Path('/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/swift-attempt3')\n",
+      "after": "ROOT = Path('/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/swift-attempt4')\n",
+      "count": 1
+    },
+    {
+      "label": "current Swift4/Native11 path/schema/API line 3",
+      "before": "BUILD = Path('/mnt/development/projects/caches/pinkha-e-final-engine-swift-attempt3-20261127')\n",
+      "after": "BUILD = Path('/mnt/development/projects/caches/pinkha-e-final-engine-swift-attempt4-20261127')\n",
+      "count": 1
+    },
+    {
+      "label": "current Swift4/Native11 path/schema/API line 4",
+      "before": "MAIN_PATH = str(PREP/'qualify_swift23_native10.py')\n",
+      "after": "MAIN_PATH = str(PREP/'qualify_swift23_native11.py')\n",
+      "count": 1
+    },
+    {
+      "label": "current Swift4/Native11 path/schema/API line 5",
+      "before": "JOB_PATH = str(PREP/'swift3-original-job.json')\n",
+      "after": "JOB_PATH = str(PREP/'swift4-original-job.json')\n",
+      "count": 1
+    },
+    {
+      "label": "current Swift4/Native11 path/schema/API line 6",
+      "before": "STDOUT_SCHEMA = 'pinkha-swift23-native10-qualified-controller-stdout-v1'\n",
+      "after": "STDOUT_SCHEMA = 'pinkha-swift23-native11-qualified-controller-stdout-v1'\n",
+      "count": 1
+    },
+    {
+      "label": "current Swift4/Native11 path/schema/API line 7",
+      "before": "        return {'schema': 'pinkha-swift3-readonly-artifact-audit-v1',\n",
+      "after": "        return {'schema': 'pinkha-swift4-readonly-artifact-audit-v1',\n",
+      "count": 1
+    },
+    {
+      "label": "current Swift4/Native11 path/schema/API line 8",
+      "before": "               'closed independently supplied original Swift3 job expectation')\n",
+      "after": "               'closed independently supplied original Swift4 job expectation')\n",
+      "count": 1
+    },
+    {
+      "label": "current Swift4/Native11 path/schema/API line 9",
+      "before": "    require(control == CONTROLLER_SOURCE, 'independently supplied exact reviewed Swift3 controller')\n",
+      "after": "    require(control == CONTROLLER_SOURCE, 'independently supplied exact reviewed Swift4 controller')\n",
+      "count": 1
+    },
+    {
+      "label": "current Swift4/Native11 path/schema/API line 10",
+      "before": "            'actual successful zero-exit nontruncated original Swift3 job')\n",
+      "after": "            'actual successful zero-exit nontruncated original Swift4 job')\n",
+      "count": 1
+    },
+    {
+      "label": "current Swift4/Native11 path/schema/API line 11",
+      "before": "                         'controller', 'native10Qualification'), 'closed original Swift terminal candidate')\n",
+      "after": "                         'controller', 'native11Qualification'), 'closed original Swift terminal candidate')\n",
+      "count": 1
+    },
+    {
+      "label": "current Swift4/Native11 path/schema/API line 12",
+      "before": "            terminal['native10Qualification'] == swift['native10ReadonlyQualification'],\n",
+      "after": "            terminal['native11Qualification'] == swift['native11ReadonlyQualification'],\n",
+      "count": 1
+    },
+    {
+      "label": "current Swift4/Native11 path/schema/API line 13",
+      "before": "    exact_keys(swift['native10ReadonlyQualification'], ('bytes', 'sha256'),\n",
+      "after": "    exact_keys(swift['native11ReadonlyQualification'], ('bytes', 'sha256'),\n",
+      "count": 1
+    },
+    {
+      "label": "current Swift4/Native11 path/schema/API line 14",
+      "before": "    require(integer(swift['native10ReadonlyQualification']['bytes'], 1, 16*MIB-1) and\n",
+      "after": "    require(integer(swift['native11ReadonlyQualification']['bytes'], 1, 16*MIB-1) and\n",
+      "count": 1
+    },
+    {
+      "label": "current Swift4/Native11 path/schema/API line 15",
+      "before": "            hex_value(swift['native10ReadonlyQualification']['sha256']),\n",
+      "after": "            hex_value(swift['native11ReadonlyQualification']['sha256']),\n",
+      "count": 1
+    },
+    {
+      "label": "current Swift4/Native11 path/schema/API line 16",
+      "before": "def qualify_swift3(primary_pin, terminal_pin, original_job_pin, expected_job, checkpoint):\n",
+      "after": "def qualify_swift4(primary_pin, terminal_pin, original_job_pin, expected_job, checkpoint):\n",
+      "count": 1
+    },
+    {
+      "label": "current Swift4/Native11 path/schema/API line 17",
+      "before": "        qualified = {'schema': 'pinkha-swift3-original-job-qualified-outcome-v1', 'status': PASS,\n",
+      "after": "        qualified = {'schema': 'pinkha-swift4-original-job-qualified-outcome-v1', 'status': PASS,\n",
+      "count": 1
+    },
+    {
+      "label": "exact independently source-pinned complete Swift4 controller",
+      "before": "CONTROLLER_SOURCE = {'path': MAIN_PATH, 'gitBlob': '9fb2df5953d05a0964230eeb6a4fcc1707a7ccc9',\n    'bytes': 129498, 'sha256': '8ef67c2972532ffdcb31326c5768049d185583b8f5055e5d3e20577baff170a6'}",
+      "after": "CONTROLLER_SOURCE = {'path': MAIN_PATH, 'gitBlob': '253bbb53b3f9207097919d8d15dc326f906a44f0',\n    'bytes': 133081, 'sha256': 'a1391ece2d1dbecbdc09f98a9dd4517a15edb074a3150aff6f1cfce5f12644d9'}",
+      "count": 1
+    }
+  ],
+  "completeWholeForwardInverseExact": true,
+  "api": "qualify_swift4(primary_pin, terminal_pin, original_job_pin, expected_job, checkpoint)",
+  "fixedModulePath": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/swift4_qualified_readonly.py",
+  "expectedJob": "Closed {id,timeoutSeconds:1350,controllerSource:{path,bytes,sha256,gitBlob}}; actual original job and all three artifact pins independently supplied.",
+  "unchanged": {
+    "artifacts": 4,
+    "passes": 2,
+    "metadataFields": 11,
+    "seconds": 60,
+    "maximumTotalBytes": 67108864,
+    "originalJobMustSucceedZeroWithoutTruncation": true,
+    "uniqueFinalStdoutMandatory": true,
+    "originalProvisionalSwiftUntouched": true,
+    "qualifiedOutcomeSeparate": true,
+    "consumerOwns23Package255FullSourceHistoryNative117AndRootRelease": true,
+    "processOrCachePayloadReads": 0,
+    "producerImports": 0,
+    "ownerObjects": 0,
+    "writes": 0
+  },
+  "actualCopyNative11Swift4InputsMissing": true,
+  "runtimeAcceptance": false
+}

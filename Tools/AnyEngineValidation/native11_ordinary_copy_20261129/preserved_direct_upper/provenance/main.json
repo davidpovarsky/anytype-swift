@@ -1,0 +1,160 @@
+{
+  "schema": "pinkha-native11-main-failed-cache-origin-source-inverse-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_IMPORTED_OR_EXECUTED",
+  "basis": {
+    "gitBlob": "1db9ee187432d8be3a52b0abe3736dd864af44c1",
+    "bytes": 192570,
+    "sha256": "a3e1f62bad743a05cb0ca072d6b72dad4764c82061eceacf10712011136bbe88"
+  },
+  "candidate": {
+    "gitBlob": "d4beef79607090f8bdc2cf380397f3b0a970afec",
+    "bytes": 198023,
+    "sha256": "39689f91b2017d5772ddb8d23d6062da7a99a51a7b82c640e97146a73846b776"
+  },
+  "scope": "Explicit independently admitted failed Native10 cache lower, fresh Native11 namespace, exact ten current input records and complete before/after pair, current reviewed wrapper/unit/parent; original runtime, source, 117 acceptance, resource, command and ownership gates unchanged.",
+  "dependencies": {
+    "unit": {
+      "gitBlob": "a305b318a0d0bab56e26581876a259f1b1244bac",
+      "bytes": 24526,
+      "sha256": "af572ba6ddfc12d0774544641a5a5f9c3cf13f420e9bbdf16a4f943bd820b846"
+    },
+    "wrapper": {
+      "gitBlob": "135abc314f2f60f6046d8520bab2aa3e1e967dcc",
+      "bytes": 55287,
+      "sha256": "b37e73f5a6d8546d27fd91e8b6eabdd3d664ec1f1724c39830b729768d9f8691"
+    },
+    "parent": {
+      "gitBlob": "e57da55e1e67874c70d432209bc4065a1e45ae8b",
+      "bytes": 56438,
+      "sha256": "5124f2f0b2a2aaf9c131e901a99d433d5e5d9017a49112a1478703577e084616"
+    },
+    "failedLowerLibrary": {
+      "gitBlob": "a6ae82308032d0a77fd37da14d41f116df9c45bc",
+      "bytes": 51298,
+      "sha256": "1ae3860eba53718f68650a8dde897e58ea0c3954c2cdc5e4f1b271018660f9d8"
+    },
+    "failedLowerContract": {
+      "gitBlob": "2f5f4d9f7cc24f791884e69b33a11c192173e1b4",
+      "bytes": 14729,
+      "sha256": "4df492d62d2c3d6eb8297009e373632eff9e4ce55f241f4369df24d0e59cf39d"
+    }
+  },
+  "literalRules": [
+    {
+      "name": "fresh current runtime and private cache view",
+      "before": "runtime-attempt10",
+      "after": "runtime-attempt11",
+      "count": 2
+    },
+    {
+      "name": "new support basename",
+      "before": "native10_cache_parent.py",
+      "after": "native11_cache_parent.py",
+      "count": 1
+    },
+    {
+      "name": "new support module identifier",
+      "before": "'native10_cache_parent'",
+      "after": "'native11_cache_parent'",
+      "count": 1
+    },
+    {
+      "name": "new exact support hash",
+      "before": "acd0d2fcdfed645beb2e71fe1c4dd1a68941b50897421322465fb41ff03cffc8",
+      "after": "5124f2f0b2a2aaf9c131e901a99d433d5e5d9017a49112a1478703577e084616",
+      "count": 1
+    },
+    {
+      "name": "new exact wrapper basename",
+      "before": "readonly_go_cache.py",
+      "after": "readonly_go_cache_native11.py",
+      "count": 1
+    },
+    {
+      "name": "new exact wrapper hash",
+      "before": "fdf32709c55237bcd8da5475ad1c8f97ad88514d579613052605bf1c4bd1dddf",
+      "after": "b37e73f5a6d8546d27fd91e8b6eabdd3d664ec1f1724c39830b729768d9f8691",
+      "count": 1
+    },
+    {
+      "name": "new exact unit basename",
+      "before": "go_unit_exec_cache_v2.py",
+      "after": "go_unit_exec_cache_native11_v2.py",
+      "count": 1
+    },
+    {
+      "name": "new exact unit hash",
+      "before": "9006f2faae659048256d7379642bdb22abfb905c2ca6385004050c6609e9d9e4",
+      "after": "af572ba6ddfc12d0774544641a5a5f9c3cf13f420e9bbdf16a4f943bd820b846",
+      "count": 1
+    },
+    {
+      "name": "separate failed lower controls",
+      "before": "CACHE_ORIGIN_RECEIPT = CACHE_PREPARATION/'cache-origin-admission.json'\n",
+      "after": "CACHE_ORIGIN_RECEIPT = CACHE_PREPARATION/'cache-origin-admission.json'\nFAILED_LOWER_LIBRARY = CACHE_PREPARATION/'failed_native10_lower.py'\nFAILED_LOWER_LIBRARY_SHA = '1ae3860eba53718f68650a8dde897e58ea0c3954c2cdc5e4f1b271018660f9d8'\nFAILED_LOWER_LIBRARY_GIT = 'a6ae82308032d0a77fd37da14d41f116df9c45bc'\nFAILED_LOWER_RECEIPT = CACHE_PREPARATION/'failed-native10-lower-admission.json'\nFAILED_LOWER_MANIFEST = CACHE_PREPARATION/'failed-native10-lower-manifest.json'\n",
+      "count": 1
+    },
+    {
+      "name": "mandatory separately admitted lower CLI pins",
+      "before": "    parser.add_argument('--plain-cache-origin-sha', required=True)\n",
+      "after": "    parser.add_argument('--plain-cache-origin-sha', required=True)\n    parser.add_argument('--failed-cache-lower-receipt-bytes', required=True, type=int)\n    parser.add_argument('--failed-cache-lower-receipt-sha', required=True)\n    parser.add_argument('--failed-cache-lower-manifest-bytes', required=True, type=int)\n    parser.add_argument('--failed-cache-lower-manifest-sha', required=True)\n",
+      "count": 1
+    },
+    {
+      "name": "bound additional actual lower pins before effects",
+      "before": "            'mandatory bounded exact actual new-origin receipt, never source-only or fallback')\n",
+      "after": "            'mandatory bounded exact actual new-origin receipt, never source-only or fallback')\n    require(0 < args.failed_cache_lower_receipt_bytes <= 32768 and\n            re.fullmatch('[0-9a-f]{64}', args.failed_cache_lower_receipt_sha) and\n            0 < args.failed_cache_lower_manifest_bytes <= 4*MIB and\n            re.fullmatch('[0-9a-f]{64}', args.failed_cache_lower_manifest_sha),\n            'mandatory original successful lower-admission job and complete manifest pins')\n",
+      "count": 1
+    },
+    {
+      "name": "independent failed lower lifetime state",
+      "before": "    cache_origin_before = False\n",
+      "after": "    cache_origin_before = False\n    failed_lower = None\n    failed_lower_before, failed_lower_after = False, False\n",
+      "count": 1
+    },
+    {
+      "name": "qualify separate failed lower and all ten controls before output creation",
+      "before": "        result['privateCacheOriginReceipt'] = origin_receipt_pin\n",
+      "after": "        result['privateCacheOriginReceipt'] = origin_receipt_pin\n        failed_library_pin = {'path': str(FAILED_LOWER_LIBRARY), 'gitBlob': FAILED_LOWER_LIBRARY_GIT,\n                              **keep(FAILED_LOWER_LIBRARY, FAILED_LOWER_LIBRARY_SHA)}\n        failed_spec = importlib.util.spec_from_file_location('native11_failed_cache_lower', FAILED_LOWER_LIBRARY)\n        failed_module = importlib.util.module_from_spec(failed_spec)\n        failed_raw, failed_loaded = _cache_support.read_control(\n            FAILED_LOWER_LIBRARY, 131072, failed_library_pin)\n        exec(compile(failed_raw, str(FAILED_LOWER_LIBRARY), 'exec'), failed_module.__dict__)\n        failed_lower_pins = {\n            'receipt': {'path': str(FAILED_LOWER_RECEIPT),\n                        'bytes': args.failed_cache_lower_receipt_bytes,\n                        'sha256': args.failed_cache_lower_receipt_sha},\n            'manifest': {'path': str(FAILED_LOWER_MANIFEST),\n                         'bytes': args.failed_cache_lower_manifest_bytes,\n                         'sha256': args.failed_cache_lower_manifest_sha}}\n        failed_lower = failed_module.FailedNative10Lower(\n            failed_lower_pins['receipt'], failed_lower_pins['manifest'],\n            failed_library_pin, origin_checkpoint)\n        failed_inputs = failed_lower.input_pins\n        expected_failed_paths = {\n            str(FAILED_LOWER_LIBRARY), str(FAILED_LOWER_RECEIPT), str(FAILED_LOWER_MANIFEST),\n            str(CACHE_PREPARATION/'failed-native10-lower-candidate.json'),\n            str(CACHE_PREPARATION/'native10-failed-original-job.json'),\n            str(PARENT/'runtime-attempt10/cache-requests/00-unit-application.json'),\n            str(PARENT/'runtime-attempt10/cache-receipts/00-unit-application.json'),\n            str(PARENT/'runtime-attempt10/commands/unit-application/started.json'),\n            str(PARENT/'runtime-attempt10/commands/unit-application/result.json'),\n            str(PARENT/'runtime-attempt10/terminal-failure.json')}\n        require(type(failed_inputs) is dict and len(failed_inputs) == 10 and\n                {item['path'] for item in failed_inputs.values()} == expected_failed_paths,\n                'all and only ten independent failed-lower current input controls')\n        for item in failed_inputs.values():\n            require(keep(Path(item['path']), item['sha256']) ==\n                    {key: item[key] for key in ('bytes', 'sha256')},\n                    'every exact independently qualified failed-lower input')\n        result['failedNative10LowerInputs'] = failed_inputs\n        result['failedNative10Lower'] = failed_lower.summary()\n        result['failedNative10LowerControl'] = failed_library_pin\n        result['failedNative10LowerPins'] = failed_lower_pins\n",
+      "count": 1
+    },
+    {
+      "name": "pair new lower immediately before commands",
+      "before": "        cache_origin_before = True\n",
+      "after": "        cache_origin_before = True\n        result['failedNative10LowerBeforeCommands'] = failed_lower.verify_before()\n        failed_lower_before = True\n",
+      "count": 1
+    },
+    {
+      "name": "explicit additional lower parent argument",
+      "before": "        cache_owner = _cache_support.PrivateCacheOwner(origin_receipt_pin, cache_tools, guard, keep)",
+      "after": "        cache_owner = _cache_support.PrivateCacheOwner(origin_receipt_pin, failed_lower_pins, cache_tools, guard, keep)",
+      "count": 1
+    },
+    {
+      "name": "preserve actual failed native attempt without credit",
+      "before": "            'sharedCacheGrowthCapBytes': CACHE_GROWTH_CAP, 'priorNative9FailureUnchanged': True,\n",
+      "after": "            'sharedCacheGrowthCapBytes': CACHE_GROWTH_CAP, 'priorNative9FailureUnchanged': True,\n            'priorNative10FailureUnchanged': True, 'failedNative10CompletionOrTestCredit': False,\n            'failedNative10CacheLowerCurrentByteAdmissionRequired': True,\n",
+      "count": 1
+    },
+    {
+      "name": "bounded independent failed-lower final pair before terminal retention",
+      "before": "        if result['errors'] or result['completionErrors']:\n            result['status'] = 'FAIL'\n        result['immutableInputManifest'] = immutable\n",
+      "after": "        try:\n            if failed_lower_before:\n                result['failedNative10LowerAfterCommands'] = failed_lower.verify_after()\n                failed_lower_after = True\n            if failed_lower is not None:\n                result['failedNative10Lower'] = failed_lower.summary()\n                require(failed_lower.input_pins == result['failedNative10LowerInputs'],\n                        'same full eleven-field current-use input metadata through the final pair')\n            if result['status'].startswith('PASS_'):\n                require(failed_lower_before and failed_lower_after and\n                        result['failedNative10Lower']['status'] == 'VERIFIED_COMPLETE_PAIR' and\n                        result['failedNative10Lower']['completedPair'] is True and\n                        result['failedNative10Lower']['failures'] == [] and\n                        result['failedNative10Lower']['inputPinCount'] == 10,\n                        'complete separate failed-lower metadata pair around all current commands')\n        except BaseException as error:\n            result['completionErrors'].append({'type': type(error).__name__,\n                'message': 'failed Native10 lower closure: '+str(error)})\n        if result['errors'] or result['completionErrors']:\n            result['status'] = 'FAIL'\n        result['immutableInputManifest'] = immutable\n",
+      "count": 1
+    },
+    {
+      "name": "retain bounded diagnostic state on unqualified terminal failure",
+      "before": "                            lifecycle_checkpoint)\n                    except BaseException as secondary:\n",
+      "after": "                            lifecycle_checkpoint, result)\n                    except BaseException as secondary:\n",
+      "count": 1
+    }
+  ],
+  "checks": {
+    "literalRuleCount": 18,
+    "literalOccurrenceCount": 19,
+    "wholeForwardExact": true,
+    "wholeInverseExact": true,
+    "wholeCandidateReadbackExact": true
+  },
+  "limits": "No actual Native11 run or failed-lower byte admission asserted. Native10 remains FAIL; no old test credit or mutable stopped upper reuse."
+}
