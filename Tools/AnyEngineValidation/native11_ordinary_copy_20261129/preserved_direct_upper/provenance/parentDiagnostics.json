@@ -1,0 +1,53 @@
+{
+  "schema": "pinkha-native11-failure-diagnostics-parent-inverse-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_OR_EXECUTED",
+  "basis": {
+    "gitBlob": "67d927590e70d194b806dae5075911129019ef46",
+    "bytes": 51402,
+    "sha256": "882985389990b66081c4b83f18f47fba930a521397f0aa2d5aa68e80d0948105"
+  },
+  "successor": {
+    "gitBlob": "5dfe0937c3588a7de36881c9f37a019ab3f7c02d",
+    "bytes": 56446,
+    "sha256": "e9ddd8d70b92bbce71825f9718f4a90e1b797252dfc5741ccaffa968ec49e502"
+  },
+  "literalEdits": [
+    {
+      "name": "current new main controller lookup",
+      "before": "'controller': result['immutableInputManifest'].get(str(PREP/'qualify_native97.py'))",
+      "after": "'controller': result['immutableInputManifest'].get(str(PREP/'qualify_native117_native11.py'))",
+      "count": 1
+    },
+    {
+      "name": "accurate current evidence-root label",
+      "before": "'one established Native10 evidence root'",
+      "after": "'one established Native11 evidence root'",
+      "count": 1
+    },
+    {
+      "name": "bounded failure-only diagnostics and post-write limits",
+      "before": "def retain_terminal_failure(error, primary, final_checkpoint):\n    final_checkpoint()\n    value = {'schema': 'pinkha-native117-retention-failure-v1', 'status': 'FAIL',\n             'terminalReceiptQualified': False, 'primary': primary,\n             'error': {'type': type(error).__name__, 'message': str(error)[:4096]}}\n    raw = canonical(value)\n    require(allocated(ROOT)+len(raw)+65536 < EVIDENCE_CAP, 'bounded remaining failure-retention allocation')\n    live_disks(len(raw)+65536)\n    return write_exclusive(ROOT/'terminal-failure.json', raw, 65536)\n",
+      "after": "def bounded_failure_diagnostics(result):\n    \"\"\"Retain only fixed-label scalar observations; these never qualify a phase.\"\"\"\n    require(type(result) is dict, 'failure diagnostics source is the owned result')\n    def nonnegative(value):\n        return value if type(value) is int and 0 <= value < (1 << 63) else None\n    def boolean(value):\n        return value if type(value) is bool else None\n    def length(value):\n        return len(value) if type(value) in (list, dict) else None\n    commands = result.get('commands')\n    commands = commands if type(commands) is list else []\n    rows = []\n    for index, item in enumerate(commands[:len(COMMANDS)]):\n        if type(item) is not dict:\n            rows.append({'index': index, 'label': COMMANDS[index]['label'], 'malformed': True})\n            continue\n        code = item.get('exitCode')\n        signals = item.get('signals')\n        signals = signals if type(signals) is list else []\n        rows.append({'index': index, 'label': COMMANDS[index]['label'],\n            'pid': nonnegative(item.get('pid')), 'pgid': nonnegative(item.get('pgid')),\n            'exitCode': code if type(code) is int and -255 <= code <= 255 else None,\n            'processGroupAbsent': boolean(item.get('processGroupAbsent')),\n            'forcedCleanup': boolean(item.get('forcedCleanup')),\n            'signals': [value for value in signals[:4] if type(value) is int and 0 < value <= 64],\n            'signalEntriesOmitted': max(0, len(signals)-4),\n            'cleanupErrorCount': length(item.get('cleanupErrors'))})\n    resources = result.get('commandResourceObservations')\n    resources = resources if type(resources) is dict else {}\n    phases = {}\n    number_keys = ('buildBeforeBytes', 'buildLastObservedBytes', 'buildPeakBytes',\n                   'evidenceBeforeBytes', 'evidenceLastObservedBytes', 'evidencePeakBytes',\n                   'sharedCacheGrowthBeforeBytes', 'sharedCacheGrowthLastObservedBytes',\n                   'sharedCacheGrowthPeakBytes', 'ownedCommandsRecorded')\n    for command in COMMANDS:\n        row = resources.get(command['label'])\n        if type(row) is dict:\n            phases[command['label']] = {key: nonnegative(row.get(key)) for key in number_keys}\n            phases[command['label']]['normalClosureObserved'] = boolean(row.get('normalClosureObserved'))\n    def event_counts(key, labels):\n        source = result.get(key)\n        source = source if type(source) is dict else {}\n        counts = {}\n        for label in labels:\n            row = source.get(label)\n            if type(row) is not dict:\n                continue\n            events = row.get('events')\n            events = events if type(events) is dict else {}\n            counts[label] = {'runCount': length(events.get('run')),\n                             'passCount': length(events.get('pass')),\n                             'topLevelCount': length(row.get('topLevelMethods')),\n                             'skips': nonnegative(row.get('skips')),\n                             'failures': nonnegative(row.get('failures'))}\n        return counts\n    check_keys = ('allOwnedGroupsPositivelyAbsent', 'allRecordedInputsUnchanged',\n                  'buildCacheOwnerUnchanged', 'completeAdmittedPublicModuleUnchanged',\n                  'completeOriginalProducerSourceUnchanged', 'completePreviousProducerSourceUnchanged',\n                  'completeClipboardProducerSourceUnchanged', 'completeNativeSourceUnchanged',\n                  'completeEffectiveOverlaySourceUnchanged', 'secretLogScanPassed')\n    peak_keys = ('sampledBuildPeakBytes', 'sampledEvidencePeakBytes',\n                 'sampledSharedCacheGrowthPeakBytes', 'minimumObservedMemAvailableBytes')\n    value = {\n        'schema': 'pinkha-native117-bounded-failure-diagnostics-v1',\n        'status': 'OBSERVATIONS_ONLY_NOT_PHASE_OR_NATIVE_ACCEPTANCE',\n        'commandRowsSeen': len(commands), 'commandRowsOmitted': max(0, len(commands)-len(COMMANDS)),\n        'commands': rows, 'phaseResources': phases,\n        'newRecordedTestCounts': event_counts('actualTestEvents', [row['label'] for row in COMMANDS]),\n        'retainedRecordedTestCounts': event_counts('retainedTestEvents', ('unit-torahops', 'unit-anystorage')),\n        'finalInputAndClosureChecks': {key: boolean(result.get(key)) for key in check_keys},\n        'overallResourceObservations': {key: nonnegative(result.get(key)) for key in peak_keys},\n        'errorCount': length(result.get('errors')), 'completionErrorCount': length(result.get('completionErrors')),\n        'rawLogsArgvAccountKeysOrRecordBodiesIncluded': False,\n        'currentProcessOrCacheProbes': 0, 'replayOrAcceptanceAuthority': False}\n    require(len(canonical(value)) <= 32768, 'bounded scalar-only failure diagnostic payload')\n    return value\n\n\ndef retain_terminal_failure(error, primary, final_checkpoint, result):\n    final_checkpoint()\n    value = {'schema': 'pinkha-native117-retention-failure-v1', 'status': 'FAIL',\n             'terminalReceiptQualified': False, 'primary': primary,\n             'error': {'type': type(error).__name__, 'message': str(error)[:4096]},\n             'diagnostics': bounded_failure_diagnostics(result)}\n    raw = canonical(value)\n    require(len(raw) <= 65536 and allocated(ROOT)+len(raw)+65536 < EVIDENCE_CAP,\n            'bounded remaining failure-retention allocation')\n    live_disks(len(raw)+65536)\n    pin = write_exclusive(ROOT/'terminal-failure.json', raw, 65536)\n    final_checkpoint()\n    require(allocated(ROOT) < EVIDENCE_CAP, 'post-readback failure evidence allocation')\n    live_disks()\n    return pin\n",
+      "count": 1
+    }
+  ],
+  "inverseWholeBodyExact": true,
+  "limits": {
+    "diagnosticBytes": 32768,
+    "wholeFailureBytes": 65536,
+    "evidenceCapBytes": 134217728,
+    "rootLiveFloorBytes": 2147483648,
+    "developmentLiveFloorBytes": 536870912,
+    "finalDeadlineSeconds": 90,
+    "ownedBuildCapBytes": 838860800
+  },
+  "scope": {
+    "failedBuildGuardStillPreventsQualifiedTerminal": true,
+    "noLogArgvAccountOrRecordBodiesCopied": true,
+    "noNewCacheOrProcessRead": true,
+    "noAcceptanceOrReplayPermissionFromDiagnostics": true,
+    "oldNative10FailureUnchanged": true,
+    "currentMainMustPassResultAsFourthArgument": true,
+    "originalUnitWrapperAndOtherParentBodiesUnchanged": true
+  }
+}

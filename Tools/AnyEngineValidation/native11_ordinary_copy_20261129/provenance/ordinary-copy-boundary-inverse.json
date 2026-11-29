@@ -1,0 +1,213 @@
+{
+  "schema": "pinkha-n-native11-ordinary-copy-boundary-delta-v1",
+  "status": "SOURCE_ONLY_UNPARSED_UNINSTALLED_UNRUN",
+  "dateUTC": "2026-11-29",
+  "basisDescription": "Preserved Native11 direct-upper source basis, whose C lower admission failed before payload or outputs. This successor admits only the separately qualified ordinary RootFS copy.",
+  "ordinaryCopyLibrary": {
+    "path": "/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/failed_native10_plain_lower.py",
+    "gitBlob": "b3d816109a8fa756146eab91c021591069416af6",
+    "bytes": 80106,
+    "sha256": "03227fbc43d307ba13f99ce5aa5162373a5130a35dbdf579f33c2581c0bb8461"
+  },
+  "ordinaryCopyContract": {
+    "gitBlob": "d930b0bfdc4d4fa118b3c2a572a1456b0ce4444c",
+    "bytes": 15777,
+    "sha256": "9fcf11687a5e9db3f80ce60d8511eeeb092ebad56f1c1563db1e500dd39e3d14"
+  },
+  "sourceChanges": [
+    {
+      "role": "unit",
+      "basis": {
+        "gitBlob": "a305b318a0d0bab56e26581876a259f1b1244bac",
+        "bytes": 24526,
+        "sha256": "af572ba6ddfc12d0774544641a5a5f9c3cf13f420e9bbdf16a4f943bd820b846"
+      },
+      "source": {
+        "gitBlob": "0be8eba7f79e4334e553612183284cc624ae164c",
+        "bytes": 25077,
+        "sha256": "a76c626feb344f762c69f869125974839a08412b3c9283e82c2d6e57e62e3293"
+      },
+      "rules": [
+        {
+          "label": "closed plain-copy receipt/manifest/root/actual-owner join",
+          "before": "    failed_lower = request['failedCacheLower']\n    require(type(failed_lower) is dict and set(failed_lower) == {'receipt', 'manifest'},\n            'closed independently admitted failed-cache lower pins')\n    for key, basename, maximum in (\n            ('receipt', 'failed-native10-lower-admission.json', 32768),\n            ('manifest', 'failed-native10-lower-manifest.json', 4*1024**2)):\n        item = failed_lower[key]\n        require(item == pin_fields(item) and item['path'] == str(CACHE_PREP/basename) and\n                item['bytes'] <= maximum, 'fixed exact failed-cache lower '+key)\n",
+          "after": "    failed_lower = request['failedCacheLower']\n    require(type(failed_lower) is dict and\n            set(failed_lower) == {'receipt', 'manifest', 'root', 'rootOwner'},\n            'closed independently admitted ordinary-copy lower and actual owner')\n    lower_owner = failed_lower['rootOwner']\n    require(failed_lower['root'] == '/var/lib/pinkha-e-failed-native10-plain-copy-20261129-attempt1' and\n            type(lower_owner) is list and len(lower_owner) == 5 and\n            all(type(value) is int and 0 <= value < 2**63 for value in lower_owner) and\n            lower_owner[0] == 2049 and lower_owner[1] > 0 and\n            lower_owner[2:] == [16832, 0, 0],\n            'complete qualified destination owner, never the old upper inode')\n    for key, basename, maximum in (\n            ('receipt', 'failed-native10-plain-lower-admission.json', 32768),\n            ('manifest', 'failed-native10-plain-lower-manifest.json', 4*1024**2)):\n        item = failed_lower[key]\n        require(item == pin_fields(item) and item['path'] == str(CACHE_PREP/basename) and\n                item['bytes'] <= maximum, 'fixed exact ordinary-copy lower '+key)\n",
+          "count": 1
+        }
+      ],
+      "wholeForwardInverseExact": true
+    },
+    {
+      "role": "wrapper",
+      "basis": {
+        "gitBlob": "135abc314f2f60f6046d8520bab2aa3e1e967dcc",
+        "bytes": 55287,
+        "sha256": "b37e73f5a6d8546d27fd91e8b6eabdd3d664ec1f1724c39830b729768d9f8691"
+      },
+      "source": {
+        "gitBlob": "1678416fd77a0747f53eb1b6062658e46b9057c8",
+        "bytes": 55853,
+        "sha256": "aa6f6ba7990aa09f72db0f26ac8cb623db49bcd7114ab5b39dc1434b517e9309"
+      },
+      "rules": [
+        {
+          "label": "independent fixed ordinary RootFS copy path",
+          "before": "FAILED_LOWER = \"/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt10-20261127/cache-upper\"",
+          "after": "FAILED_LOWER = \"/var/lib/pinkha-e-failed-native10-plain-copy-20261129-attempt1\"",
+          "count": 1
+        },
+        {
+          "label": "new plain-copy admission basename",
+          "before": "FAILED_RECEIPT = PREP + \"/failed-native10-lower-admission.json\"",
+          "after": "FAILED_RECEIPT = PREP + \"/failed-native10-plain-lower-admission.json\"",
+          "count": 1
+        },
+        {
+          "label": "new plain-copy manifest basename",
+          "before": "FAILED_MANIFEST = PREP + \"/failed-native10-lower-manifest.json\"",
+          "after": "FAILED_MANIFEST = PREP + \"/failed-native10-plain-lower-manifest.json\"",
+          "count": 1
+        },
+        {
+          "label": "first lower owner is mandatory qualified request data, never guessed",
+          "before": "    (\"failed-native10\", FAILED_LOWER, (2064, 185102, 16832, 0, 0)),",
+          "after": "    (\"failed-native10\", FAILED_LOWER, None),",
+          "count": 1
+        },
+        {
+          "label": "derive exactly one role owner from the closed admitted request",
+          "before": "def source_roles():\n    return ((\"module\", MODULE, MODULE_IDENTITY, False),\n            (\"goRoot\", GOROOT, GOROOT_IDENTITY, True)) + tuple(\n                (\"cacheLower-\" + name, path, owner, False) for name, path, owner in LOWER_SPECS)",
+          "after": "def source_roles(request):\n    lower_owner = tuple(request[\"failedCacheLower\"][\"rootOwner\"])\n    return ((\"module\", MODULE, MODULE_IDENTITY, False),\n            (\"goRoot\", GOROOT, GOROOT_IDENTITY, True)) + tuple(\n                (\"cacheLower-\" + name, path, lower_owner if path == FAILED_LOWER else owner, False)\n                for name, path, owner in LOWER_SPECS)",
+          "count": 1
+        },
+        {
+          "label": "validate complete qualified destination owner and exact plain-copy pins",
+          "before": "    failed = request[\"failedCacheLower\"]\n    require(type(failed) is dict and set(failed) == {\"receipt\", \"manifest\"},\n            \"closed independently admitted failed-cache lower pins\")\n    for key, path, maximum in ((\"receipt\", FAILED_RECEIPT, 32768),\n                               (\"manifest\", FAILED_MANIFEST, 4 * 1024 * 1024)):\n        pin_shape(failed[key], maximum)\n        require(failed[key][\"path\"] == path, \"fixed failed-cache lower \" + key)",
+          "after": "    failed = request[\"failedCacheLower\"]\n    require(type(failed) is dict and set(failed) == {\"receipt\", \"manifest\", \"root\", \"rootOwner\"},\n            \"closed independently admitted ordinary-copy lower and actual owner\")\n    lower_owner = failed[\"rootOwner\"]\n    require(failed[\"root\"] == FAILED_LOWER and\n            type(lower_owner) is list and len(lower_owner) == 5 and\n            all(type(value) is int and 0 <= value < 2**63 for value in lower_owner) and\n            lower_owner[0] == 2049 and lower_owner[1] > 0 and\n            lower_owner[2:] == [16832, 0, 0],\n            \"complete qualified RootFS destination owner, no original-upper identity\")\n    for key, path, maximum in ((\"receipt\", FAILED_RECEIPT, 32768),\n                               (\"manifest\", FAILED_MANIFEST, 4 * 1024 * 1024)):\n        pin_shape(failed[key], maximum)\n        require(failed[key][\"path\"] == path, \"fixed ordinary-copy lower \" + key)",
+          "count": 1
+        },
+        {
+          "label": "same physical source-role checks use the validated request owner",
+          "before": "    for name, path, expected, executable in source_roles():",
+          "after": "    for name, path, expected, executable in source_roles(request):",
+          "count": 1
+        }
+      ],
+      "wholeForwardInverseExact": true
+    },
+    {
+      "role": "parent",
+      "basis": {
+        "gitBlob": "e57da55e1e67874c70d432209bc4065a1e45ae8b",
+        "bytes": 56438,
+        "sha256": "5124f2f0b2a2aaf9c131e901a99d433d5e5d9017a49112a1478703577e084616"
+      },
+      "source": {
+        "gitBlob": "c0f95fb6197171b99693328ba8b4b1f9569b6fcc",
+        "bytes": 57213,
+        "sha256": "f326f50f4b561b863d3345d2e1f7b23e47bdd6011278ef7671d38c518c2e86fe"
+      },
+      "rules": [
+        {
+          "label": "fixed separately admitted ordinary ROOT copy",
+          "before": "FAILED_LOWER = '/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt10-20261127/cache-upper'",
+          "after": "FAILED_LOWER = '/var/lib/pinkha-e-failed-native10-plain-copy-20261129-attempt1'",
+          "count": 1
+        },
+        {
+          "label": "new ordinary-copy receipt basename",
+          "before": "FAILED_RECEIPT = PREP/'failed-native10-lower-admission.json'",
+          "after": "FAILED_RECEIPT = PREP/'failed-native10-plain-lower-admission.json'",
+          "count": 1
+        },
+        {
+          "label": "new ordinary-copy manifest basename",
+          "before": "FAILED_MANIFEST = PREP/'failed-native10-lower-manifest.json'",
+          "after": "FAILED_MANIFEST = PREP/'failed-native10-plain-lower-manifest.json'",
+          "count": 1
+        },
+        {
+          "label": "no fabricated destination owner in static role table",
+          "before": "    ('cacheLower-failed-native10', FAILED_LOWER, [2064, 185102, 16832, 0, 0], False),",
+          "after": "    ('cacheLower-failed-native10', FAILED_LOWER, None, False),",
+          "count": 1
+        },
+        {
+          "label": "current new wrapper whole source pin",
+          "before": "b37e73f5a6d8546d27fd91e8b6eabdd3d664ec1f1724c39830b729768d9f8691",
+          "after": "aa6f6ba7990aa09f72db0f26ac8cb623db49bcd7114ab5b39dc1434b517e9309",
+          "count": 1
+        },
+        {
+          "label": "current new unit whole source pin",
+          "before": "af572ba6ddfc12d0774544641a5a5f9c3cf13f420e9bbdf16a4f943bd820b846",
+          "after": "a76c626feb344f762c69f869125974839a08412b3c9283e82c2d6e57e62e3293",
+          "count": 1
+        },
+        {
+          "label": "closed lower request and private copy of actual qualified owner",
+          "before": "        require(type(failed_lower) is dict and set(failed_lower) == {'receipt', 'manifest'},\n                'closed separately qualified failed-cache lower input')\n        self.failed_lower = {key: pin_part(failed_lower[key]) for key in ('receipt', 'manifest')}\n        for key, path, maximum in (('receipt', FAILED_RECEIPT, 32768),\n                                   ('manifest', FAILED_MANIFEST, 4*MIB)):\n            item = self.failed_lower[key]\n            require(item == failed_lower[key] and item['path'] == str(path),\n                    'exact fixed failed-cache lower '+key)\n            read_control(item['path'], maximum, item)\n            self.keep(Path(item['path']), item['sha256'])",
+          "after": "        require(type(failed_lower) is dict and\n                set(failed_lower) == {'receipt', 'manifest', 'root', 'rootOwner'},\n                'closed separately qualified ordinary-copy lower and actual owner')\n        lower_owner = failed_lower['rootOwner']\n        require(failed_lower['root'] == FAILED_LOWER and\n                type(lower_owner) is list and len(lower_owner) == 5 and\n                all(type(value) is int and 0 <= value < 2**63 for value in lower_owner) and\n                lower_owner[0] == 2049 and lower_owner[1] > 0 and\n                lower_owner[2:] == [16832, 0, 0],\n                'actual qualified destination identity distinct from the original failed upper')\n        self.failed_lower = {key: pin_part(failed_lower[key]) for key in ('receipt', 'manifest')}\n        self.failed_lower.update(root=FAILED_LOWER, rootOwner=list(lower_owner))\n        self.roles = tuple((name, path, list(lower_owner) if path == FAILED_LOWER else list(expected), executable)\n                           for name, path, expected, executable in ROLES)\n        for key, path, maximum in (('receipt', FAILED_RECEIPT, 32768),\n                                   ('manifest', FAILED_MANIFEST, 4*MIB)):\n            item = self.failed_lower[key]\n            require(item == failed_lower[key] and item['path'] == str(path),\n                    'exact fixed ordinary-copy lower '+key)\n            read_control(item['path'], maximum, item)\n            self.keep(Path(item['path']), item['sha256'])",
+          "count": 1
+        },
+        {
+          "label": "current parent physical checks use qualified per-owner role table",
+          "before": "        for _, path, expected, _ in ROLES:",
+          "after": "        for _, path, expected, _ in self.roles:",
+          "count": 1
+        },
+        {
+          "label": "complete READY source role membership uses qualified per-owner table",
+          "before": "        require(set(sources) == {r[0] for r in ROLES}, 'all and only seven read-only roles')",
+          "after": "        require(set(sources) == {r[0] for r in self.roles}, 'all and only seven read-only roles')",
+          "count": 1
+        },
+        {
+          "label": "full READY source metadata and mount checks use same qualified owner",
+          "before": "        for name, path, expected, executable in ROLES:",
+          "after": "        for name, path, expected, executable in self.roles:",
+          "count": 1
+        }
+      ],
+      "wholeForwardInverseExact": true
+    }
+  ],
+  "requestJoin": {
+    "fields": [
+      "receipt",
+      "manifest",
+      "root",
+      "rootOwner"
+    ],
+    "root": "/var/lib/pinkha-e-failed-native10-plain-copy-20261129-attempt1",
+    "rootOwner": "Mandatory actual five-field value from the successful independent C manifest/summary. No inode is present in prepared sources.",
+    "destinationPolicy": {
+      "device": 2049,
+      "mode": 16832,
+      "uid": 0,
+      "gid": 0
+    },
+    "sourceOwnerNotReused": [
+      2064,
+      185102,
+      16832,
+      0,
+      0
+    ]
+  },
+  "preserved": {
+    "logicalCommands": 16,
+    "unitV2Proofs": 7,
+    "nativeNewEvents": 97,
+    "nativeRetainedEvents": 20,
+    "buildCapBytes": 838860800,
+    "sharedCacheGrowthCapBytes": 67108864,
+    "mainAndFinalDeadlines": "unchanged",
+    "f9OwnershipAndClosure": "unchanged",
+    "childOnlyMountSequence": "unchanged",
+    "parentFinalReceiptAndFailureDiagnostics": "unchanged",
+    "oldLowerPrecedence": "T2, queue-candidate, structural-candidate, structural-baseline unchanged after the new copy",
+    "noHostCalls": true
+  },
+  "limits": "Main and readonly consumer/transport successors are not included in this three-source delta; actual copy input and Native11 release remain unavailable. All previous source/history and failures are retained."
+}

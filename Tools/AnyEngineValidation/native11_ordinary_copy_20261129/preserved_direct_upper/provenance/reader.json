@@ -1,0 +1,586 @@
+{
+  "schema": "pinkha-native11-readonly-qualified-adapter-inverse-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_IMPORTED_OR_EXECUTED",
+  "basis": {
+    "gitBlob": "a201a234916660e026ebcf4163fb2d2bc78a32e0",
+    "bytes": 81909,
+    "sha256": "0952a76041320d8f00688d10b327b9ba1b2b37329b9d767de5726ade8dce00b8"
+  },
+  "candidate": {
+    "gitBlob": "1669f358dbbdaa7a9a6d3a363ffdfeca1936bd07",
+    "bytes": 114046,
+    "sha256": "7dee0a378d51358c5d6a1e592505e356ca94fa51c1f8e3b085481da223b9e271"
+  },
+  "currentMain": {
+    "gitBlob": "d4beef79607090f8bdc2cf380397f3b0a970afec",
+    "bytes": 198023,
+    "sha256": "39689f91b2017d5772ddb8d23d6062da7a99a51a7b82c640e97146a73846b776"
+  },
+  "failedLowerLibrary": {
+    "gitBlob": "a6ae82308032d0a77fd37da14d41f116df9c45bc",
+    "bytes": 51298,
+    "sha256": "1ae3860eba53718f68650a8dde897e58ea0c3954c2cdc5e4f1b271018660f9d8"
+  },
+  "failedLowerContract": {
+    "gitBlob": "2f5f4d9f7cc24f791884e69b33a11c192173e1b4",
+    "bytes": 14729,
+    "sha256": "4df492d62d2c3d6eb8297009e373632eff9e4ce55f241f4369df24d0e59cf39d"
+  },
+  "literalRules": [
+    {
+      "name": "fresh current runtime/build",
+      "before": "runtime-attempt10",
+      "after": "runtime-attempt11",
+      "count": 2
+    },
+    {
+      "name": "new current wrapper basename",
+      "before": "readonly_go_cache.py",
+      "after": "readonly_go_cache_native11.py",
+      "count": 1
+    },
+    {
+      "name": "new wrapper hash",
+      "before": "fdf32709c55237bcd8da5475ad1c8f97ad88514d579613052605bf1c4bd1dddf",
+      "after": "b37e73f5a6d8546d27fd91e8b6eabdd3d664ec1f1724c39830b729768d9f8691",
+      "count": 1
+    },
+    {
+      "name": "new wrapper pin Git",
+      "before": "462251127f628bea096ba803fce9c3694f90aa2f",
+      "after": "135abc314f2f60f6046d8520bab2aa3e1e967dcc",
+      "count": 1
+    },
+    {
+      "name": "new wrapper bytes",
+      "before": "'bytes': 54188",
+      "after": "'bytes': 55287",
+      "count": 1
+    },
+    {
+      "name": "new current unit basename",
+      "before": "go_unit_exec_cache_v2.py",
+      "after": "go_unit_exec_cache_native11_v2.py",
+      "count": 1
+    },
+    {
+      "name": "new unit hash",
+      "before": "9006f2faae659048256d7379642bdb22abfb905c2ca6385004050c6609e9d9e4",
+      "after": "af572ba6ddfc12d0774544641a5a5f9c3cf13f420e9bbdf16a4f943bd820b846",
+      "count": 1
+    },
+    {
+      "name": "new unit pin Git",
+      "before": "3d3cf5c33360d4873ddc46bf6c040fbc39723d6c",
+      "after": "a305b318a0d0bab56e26581876a259f1b1244bac",
+      "count": 1
+    },
+    {
+      "name": "new unit bytes",
+      "before": "'bytes': 23585",
+      "after": "'bytes': 24526",
+      "count": 1
+    },
+    {
+      "name": "new current parent basename",
+      "before": "native10_cache_parent.py",
+      "after": "native11_cache_parent.py",
+      "count": 1
+    },
+    {
+      "name": "new parent hash",
+      "before": "acd0d2fcdfed645beb2e71fe1c4dd1a68941b50897421322465fb41ff03cffc8",
+      "after": "5124f2f0b2a2aaf9c131e901a99d433d5e5d9017a49112a1478703577e084616",
+      "count": 1
+    },
+    {
+      "name": "new parent pin Git",
+      "before": "da804469cfc49e3d54e029f8b72ab8e83dd6dc3c",
+      "after": "e57da55e1e67874c70d432209bc4065a1e45ae8b",
+      "count": 1
+    },
+    {
+      "name": "new parent bytes",
+      "before": "'bytes': 49888",
+      "after": "'bytes': 56438",
+      "count": 1
+    },
+    {
+      "name": "new current main basename",
+      "before": "qualify_native97.py",
+      "after": "qualify_native117_native11.py",
+      "count": 1
+    },
+    {
+      "name": "new current original-job basename",
+      "before": "native10-original-job.json",
+      "after": "native11-original-job.json",
+      "count": 1
+    },
+    {
+      "name": "source pin and exact new input locators",
+      "before": "MAIN_PATH = str(PREP/'qualify_native117_native11.py')\n",
+      "after": "MAIN_PATH = str(PREP/'qualify_native117_native11.py')\nFAILED_LIBRARY_PATH = str(PREP/'failed_native10_lower.py')\nFAILED_RECEIPT_PATH = str(PREP/'failed-native10-lower-admission.json')\nFAILED_MANIFEST_PATH = str(PREP/'failed-native10-lower-manifest.json')\nFAILED_CANDIDATE_PATH = str(PREP/'failed-native10-lower-candidate.json')\nFAILED_JOB_PATH = str(PREP/'native10-failed-original-job.json')\nFAILED_ROOT = Path('/mnt/development/projects/evidence/pinkha-e-final-engine-20261127/runtime-attempt10')\n",
+      "count": 1
+    },
+    {
+      "name": "new first lower, old order exact",
+      "before": "LOWER_PATHS = (T2, CUSTODY+'/queue-candidate',\n               CUSTODY+'/structural/cache-upper/candidate',\n               CUSTODY+'/structural/cache-upper/baseline')",
+      "after": "FAILED_LOWER = '/mnt/development/projects/caches/pinkha-e-final-engine-runtime-attempt10-20261127/cache-upper'\nLOWER_PATHS = (FAILED_LOWER, T2, CUSTODY+'/queue-candidate',\n               CUSTODY+'/structural/cache-upper/candidate',\n               CUSTODY+'/structural/cache-upper/baseline')",
+      "count": 1
+    },
+    {
+      "name": "new exact input role",
+      "before": "    ('cacheLower-t2', T2, [2064, 168240, 16832, 0, 0], False),",
+      "after": "    ('cacheLower-failed-native10', FAILED_LOWER, [2064, 185102, 16832, 0, 0], False),\n    ('cacheLower-t2', T2, [2064, 168240, 16832, 0, 0], False),",
+      "count": 1
+    },
+    {
+      "name": "preserve queue role path",
+      "before": "('cacheLower-queue-candidate', LOWER_PATHS[1]",
+      "after": "('cacheLower-queue-candidate', LOWER_PATHS[2]",
+      "count": 1
+    },
+    {
+      "name": "preserve structural candidate role path",
+      "before": "('cacheLower-structural-candidate', LOWER_PATHS[2]",
+      "after": "('cacheLower-structural-candidate', LOWER_PATHS[3]",
+      "count": 1
+    },
+    {
+      "name": "preserve structural baseline role path",
+      "before": "('cacheLower-structural-baseline', LOWER_PATHS[3]",
+      "after": "('cacheLower-structural-baseline', LOWER_PATHS[4]",
+      "count": 1
+    },
+    {
+      "name": "preserve old independent three-root origin scope",
+      "before": "LOWER_PATHS[1:]",
+      "after": "LOWER_PATHS[2:]",
+      "count": 2
+    },
+    {
+      "name": "hard cap for exactly ten additional control artifacts",
+      "before": "len(self.records) <= 96",
+      "after": "len(self.records) <= 104",
+      "count": 1
+    },
+    {
+      "name": "hard cap before additional control read",
+      "before": "len(self.records) < 96",
+      "after": "len(self.records) < 104",
+      "count": 1
+    },
+    {
+      "name": "audited exact artifact ceiling",
+      "before": "'maximumArtifacts': 96",
+      "after": "'maximumArtifacts': 104",
+      "count": 1
+    },
+    {
+      "name": "new readonly audit schema",
+      "before": "pinkha-native10-readonly-artifact-audit-v1",
+      "after": "pinkha-native11-readonly-artifact-audit-v1",
+      "count": 1
+    },
+    {
+      "name": "current readonly entry",
+      "before": "def qualify_native10(",
+      "after": "def qualify_native11(",
+      "count": 1
+    },
+    {
+      "name": "new qualified outcome schema",
+      "before": "pinkha-native10-original-job-qualified-outcome-v1",
+      "after": "pinkha-native11-original-job-qualified-outcome-v1",
+      "count": 1
+    },
+    {
+      "name": "new readiness coordinator schema",
+      "before": "pinkha-e-native10-readiness-coordinator-v1",
+      "after": "pinkha-e-native11-readiness-coordinator-v1",
+      "count": 2
+    },
+    {
+      "name": "new readiness sample schema",
+      "before": "pinkha-e-native10-readiness-sample-v1",
+      "after": "pinkha-e-native11-readiness-sample-v1",
+      "count": 1
+    },
+    {
+      "name": "new dispatch schema",
+      "before": "pinkha-e-native10-private-cache-dispatch-v1",
+      "after": "pinkha-e-native11-private-cache-dispatch-v1",
+      "count": 1
+    },
+    {
+      "name": "new dispatch pending status",
+      "before": "PASS_NATIVE10_PRECHECK_NATIVE_RESULT_PENDING",
+      "after": "PASS_NATIVE11_PRECHECK_NATIVE_RESULT_PENDING",
+      "count": 1
+    },
+    {
+      "name": "fresh unconsumed Swift successor output",
+      "before": "swift-attempt3",
+      "after": "swift-attempt4",
+      "count": 2
+    },
+    {
+      "name": "new lower pins in complete original native argv",
+      "before": "def native_argv(origin):",
+      "after": "def native_argv(origin, failed_lower):",
+      "count": 1
+    },
+    {
+      "name": "all twelve mandatory origin invocation tokens",
+      "before": "            '--plain-cache-origin-bytes', str(origin['bytes']),\n            '--plain-cache-origin-sha', origin['sha256']]",
+      "after": "            '--plain-cache-origin-bytes', str(origin['bytes']),\n            '--plain-cache-origin-sha', origin['sha256'],\n            '--failed-cache-lower-receipt-bytes', str(failed_lower['receipt']['bytes']),\n            '--failed-cache-lower-receipt-sha', failed_lower['receipt']['sha256'],\n            '--failed-cache-lower-manifest-bytes', str(failed_lower['manifest']['bytes']),\n            '--failed-cache-lower-manifest-sha', failed_lower['manifest']['sha256']]",
+      "count": 1
+    },
+    {
+      "name": "closed new dependent source role",
+      "before": "    exact_keys(dynamic, ('main', 'originLibrary'), 'both explicit current dependent sources')",
+      "after": "    exact_keys(dynamic, ('main', 'originLibrary', 'failedLowerLibrary'),\n               'all three explicit current dependent sources')",
+      "count": 1
+    },
+    {
+      "name": "independently pinned failed-lower source",
+      "before": "    sources['originLibrary'] = source_pin(dynamic['originLibrary'], ORIGIN_LIBRARY_PATH, 131072)\n",
+      "after": "    sources['originLibrary'] = source_pin(dynamic['originLibrary'], ORIGIN_LIBRARY_PATH, 131072)\n    sources['failedLowerLibrary'] = source_pin(dynamic['failedLowerLibrary'], FAILED_LIBRARY_PATH, 131072)\n",
+      "count": 1
+    },
+    {
+      "name": "job input lower tuple",
+      "before": "def qualify_job(value, expected, origin, sources):",
+      "after": "def qualify_job(value, expected, origin, failed_lower, sources):",
+      "count": 1
+    },
+    {
+      "name": "all original readiness input arguments",
+      "before": "                '--plain-cache-origin-sha', origin['sha256']] and ready['errors'] == [],",
+      "after": "                '--plain-cache-origin-sha', origin['sha256'],\n                '--failed-cache-lower-receipt-bytes', str(failed_lower['receipt']['bytes']),\n                '--failed-cache-lower-receipt-sha', failed_lower['receipt']['sha256'],\n                '--failed-cache-lower-manifest-bytes', str(failed_lower['manifest']['bytes']),\n                '--failed-cache-lower-manifest-sha', failed_lower['manifest']['sha256']] and ready['errors'] == [],",
+      "count": 1
+    },
+    {
+      "name": "original native vector and source before entry",
+      "before": "            precheck['nativeArgv'] == native_argv(origin) and\n            precheck['originReceipt'] == origin and",
+      "after": "            precheck['nativeArgv'] == native_argv(origin, failed_lower) and\n            precheck['failedCacheLower'] == failed_lower and\n            precheck['failedCacheLowerProducerSource'] == sources['failedLowerLibrary'] and\n            precheck['failedCacheLowerCurrentMetadataRecheckedByNativeController'] is False and\n            precheck['originReceipt'] == origin and",
+      "count": 1
+    },
+    {
+      "name": "five recorded dispatcher resources",
+      "before": "    require(len(precheck['resourceInputs']) == 3 and len(origin_rows) == 1 and",
+      "after": "    require(len(precheck['resourceInputs']) == 5 and len(origin_rows) == 1 and",
+      "count": 1
+    },
+    {
+      "name": "exact added dispatcher input rows",
+      "before": "            'exact original dispatcher resource receipt join')\n",
+      "after": "            'exact original dispatcher resource receipt join')\n    for role, kind in (('receipt', 'failed-native10-lower-admission'),\n                       ('manifest', 'failed-native10-lower-manifest')):\n        selected = [row for row in precheck['resourceInputs'] if row.get('kind') == kind]\n        require(len(selected) == 1 and pin_part(selected[0]) == failed_lower[role] and\n                selected[0]['parentOwner'] == [2064, 1101866, 16832, 0, 0],\n                'exact independently supplied lower dispatcher input '+role)\n",
+      "count": 1
+    },
+    {
+      "name": "six source controls",
+      "before": "    for role in ('main', 'parentSupport', 'originLibrary', 'wrapper', 'unit'):",
+      "after": "    for role in ('main', 'parentSupport', 'originLibrary', 'wrapper', 'unit', 'failedLowerLibrary'):",
+      "count": 1
+    },
+    {
+      "name": "explicit failed native history scope",
+      "before": "        'sharedCacheGrowthCapBytes': SHARED_GROWTH_CAP, 'priorNative9FailureUnchanged': True,\n",
+      "after": "        'sharedCacheGrowthCapBytes': SHARED_GROWTH_CAP, 'priorNative9FailureUnchanged': True,\n        'priorNative10FailureUnchanged': True, 'failedNative10CompletionOrTestCredit': False,\n        'failedNative10CacheLowerCurrentByteAdmissionRequired': True,\n",
+      "count": 1
+    },
+    {
+      "name": "new readonly lower READY positive claims",
+      "before": "        'plainCopiesAreNewOriginsNotRestoredOverlayHandles', 'plainCopyContentAdmissionOwnedByParent')",
+      "after": "        'plainCopiesAreNewOriginsNotRestoredOverlayHandles', 'plainCopyContentAdmissionOwnedByParent',\n        'failedCacheLowerIsReadOnlyNotMutableResume', 'failedCacheContentAdmissionOwnedByParent')",
+      "count": 1
+    },
+    {
+      "name": "no failed native credit or payload replay",
+      "before": "        'originalCopyXattrsAppliedByThisWrapper')",
+      "after": "        'originalCopyXattrsAppliedByThisWrapper',\n        'failedNative10AcceptanceClaim', 'failedCacheContentHashesReexecutedByWrapper')",
+      "count": 1
+    },
+    {
+      "name": "seven exact mount source roles",
+      "before": "'all six exact original source roles'",
+      "after": "'all seven exact current source roles'",
+      "count": 1
+    },
+    {
+      "name": "unit v2 input binding",
+      "before": "            proof['request'] == ready['request'] and",
+      "after": "            proof['request'] == ready['request'] and\n            proof['failedCacheLower'] == request['failedCacheLower'] and",
+      "count": 1
+    },
+    {
+      "name": "logical command lower input parameter",
+      "before": "def qualify_commands(reader, native, origin_pin, sources):",
+      "after": "def qualify_commands(reader, native, origin_pin, failed_lower, sources):",
+      "count": 1
+    },
+    {
+      "name": "closed request adds only declared lower tuple",
+      "before": "                             'cacheOrigin', 'previous', 'receipt', 'reservation'), 'closed original request')",
+      "after": "                             'cacheOrigin', 'failedCacheLower', 'previous', 'receipt', 'reservation'),\n                   'closed current request')",
+      "count": 1
+    },
+    {
+      "name": "all sixteen request lower bindings",
+      "before": "                request['cacheOrigin'] == origin_pin and",
+      "after": "                request['cacheOrigin'] == origin_pin and request['failedCacheLower'] == failed_lower and",
+      "count": 1
+    },
+    {
+      "name": "all sixteen READY lower bindings",
+      "before": "                ready['parentQualifiedCacheOriginReceipt'] == origin_pin and",
+      "after": "                ready['parentQualifiedCacheOriginReceipt'] == origin_pin and\n                ready['parentQualifiedFailedCacheLower'] == failed_lower and",
+      "count": 1
+    },
+    {
+      "name": "new complete readonly public signature",
+      "before": "def qualify_native11(primary_pin, terminal_pin, original_job_pin, origin_pin, expected_job, checkpoint):",
+      "after": "def qualify_native11(primary_pin, terminal_pin, original_job_pin, origin_pin,\n                     failed_lower_receipt_pin, failed_lower_manifest_pin, expected_job, checkpoint):",
+      "count": 1
+    },
+    {
+      "name": "document the third independent current source",
+      "before": "                     originLibrary:{path,bytes,sha256,gitBlob}}}.",
+      "after": "                     originLibrary:{path,bytes,sha256,gitBlob},\n                     failedLowerLibrary:{path,bytes,sha256,gitBlob}}}.",
+      "count": 1
+    },
+    {
+      "name": "closed caller lower pins",
+      "before": "    origin_pin = strict_pin(origin_pin, ORIGIN_PATH, 32768)\n",
+      "after": "    origin_pin = strict_pin(origin_pin, ORIGIN_PATH, 32768)\n    failed_lower_receipt_pin = strict_pin(failed_lower_receipt_pin, FAILED_RECEIPT_PATH, 32768)\n    failed_lower_manifest_pin = strict_pin(failed_lower_manifest_pin, FAILED_MANIFEST_PATH, 4*MIB)\n    failed_lower = {'receipt': failed_lower_receipt_pin, 'manifest': failed_lower_manifest_pin}\n",
+      "count": 1
+    },
+    {
+      "name": "original job qualifier call",
+      "before": "        stdout, original_job = qualify_job(envelope, expected_job, origin_pin, sources)",
+      "after": "        stdout, original_job = qualify_job(envelope, expected_job, origin_pin, failed_lower, sources)",
+      "count": 1
+    },
+    {
+      "name": "qualify only the fixed ten retained additional controls",
+      "before": "        logical_commands = qualify_commands(reader, native, origin_pin, sources)\n        require(len(reader.records) == 94, 'exact four top-level, five source and eighty-five command artifacts')",
+      "after": "        failed_lower_audit = qualify_failed_lower(reader, native, failed_lower_receipt_pin,\n                                                  failed_lower_manifest_pin, sources['failedLowerLibrary'])\n        logical_commands = qualify_commands(reader, native, origin_pin, failed_lower, sources)\n        require(len(reader.records) == 104,\n                'exact four top-level, six source, nine additional lower and eighty-five command artifacts')",
+      "count": 1
+    },
+    {
+      "name": "qualified outcome explicit lower pins",
+      "before": "            'terminalCandidate': terminal_pin, 'originReceipt': origin_pin,\n",
+      "after": "            'terminalCandidate': terminal_pin, 'originReceipt': origin_pin,\n            'failedLowerReceipt': failed_lower_receipt_pin, 'failedLowerManifest': failed_lower_manifest_pin,\n",
+      "count": 1
+    },
+    {
+      "name": "return separate lower qualification without rewriting native",
+      "before": "                'terminalCandidate': terminal, 'originQualification': origin_audit,\n",
+      "after": "                'terminalCandidate': terminal, 'originQualification': origin_audit,\n                'failedLowerQualification': failed_lower_audit,\n",
+      "count": 1
+    },
+    {
+      "name": "pure failed-lower source contract and finite retained-data qualification",
+      "before": "def recorded_mounts(ready, command):",
+      "after": "\nFAILED_LIBRARY_SOURCE = {\"path\": \"/mnt/development/projects/evidence/pinkha-e-native97-private-cache-preparation-20261128-attempt1/failed_native10_lower.py\", \"bytes\": 51298, \"sha256\": \"1ae3860eba53718f68650a8dde897e58ea0c3954c2cdc5e4f1b271018660f9d8\", \"gitBlob\": \"a6ae82308032d0a77fd37da14d41f116df9c45bc\"}\n\n# Pure retained-data predicates copied from the independently pinned failed-lower\n# admission library. No producer import, cache path walk or payload read occurs.\n_FAILED_LOWER = Path(FAILED_LOWER)\n_FAILED_OWNER = [2064, 185102, 16832, 0, 0]\n_FAILED_CANDIDATE = Path(FAILED_CANDIDATE_PATH)\n_FAILED_ENTRIES, _FAILED_FILES, _FAILED_DIRECTORIES = 4749, 4492, 257\n_FAILED_LOGICAL_ENTRY_BYTES = 485741460\n_FAILED_ALLOCATED_BYTES = _FAILED_CHARGED_BYTES = 501964800\n_FAILED_ENTRY_CAP, _FAILED_FD_CAP, _FAILED_DEPTH_CAP = 8000, 32, 4\n_FAILED_WALL_SECONDS, _FAILED_ADDRESS_SPACE_BYTES = 45, 256*MIB\n_FAILED_MANIFEST_CAP, _FAILED_RECEIPT_CAP, _FAILED_CONTROL_CAP = 4*MIB, 32768, 64*MIB\n_FAILED_CONTROL_COUNT = 10\n_FAILED_ROOT_FLOOR, _FAILED_DEV_FLOOR, _FAILED_OUTPUT_BUDGET = 2*1024**3, 512*MIB, 8*MIB\n_FAILED_MANIFEST_SCHEMA = 'pinkha-failed-native10-cache-lower-manifest-v1'\n_FAILED_CANDIDATE_SCHEMA = 'pinkha-failed-native10-cache-lower-candidate-v1'\n_FAILED_CANDIDATE_STATUS = 'PROVISIONAL_FAILED_NATIVE10_LOWER_REQUIRES_ORIGINAL_SUCCESSFUL_JOB'\n_FAILED_STDOUT_SCHEMA = 'pinkha-failed-native10-cache-lower-byte-admission-v1'\n_FAILED_PASS = 'PASS_FAILED_NATIVE10_CACHE_BYTES_AS_READONLY_LOWER_NOT_NATIVE_ACCEPTANCE'\n_FAILED_REUSE_SCHEMA = 'pinkha-failed-native10-cache-lower-reuse-v1'\nHOST = 'host_299cf75f6b338ecd'\n_FAILED_JOB_ID = 'job_ca11912e067d'\n_FAILED_FAILURE_MESSAGE = 'owned native product and compiler temporary allocation cap'\n_FAILED_PROVENANCE_PINS = {\n    'originalFailedJob': {'path': str(PREP/'native10-failed-original-job.json'),\n        'bytes': 10934, 'sha256': '5f4b5afd3d85adf85098ceba06e8624a80613f4681a3ee6353255d4dd9c8ff48'},\n    'request': {'path': str(FAILED_ROOT/'cache-requests/00-unit-application.json'),\n        'bytes': 4441, 'sha256': '34a87c7dc429c0597bb04181cd25047ce47ea66d7b2d0397e89f0d4db24b52e5'},\n    'ready': {'path': str(FAILED_ROOT/'cache-receipts/00-unit-application.json'),\n        'bytes': 22895, 'sha256': '10a6c5e3b14b466a5b182292a85e5b9936c917cb5a143a0d7d1557e668c5a345'},\n    'started': {'path': str(FAILED_ROOT/'commands/unit-application/started.json'),\n        'bytes': 606, 'sha256': '9242f60eb10d33e38465b3070ed4e2d9cbd9d5ff75beb85edc0df80985b7cbe8'},\n    'result': {'path': str(FAILED_ROOT/'commands/unit-application/result.json'),\n        'bytes': 1138, 'sha256': '9ca9b54b517c7f9a69ee68747ad8c9de83fa201eece4af93ba6ea24dbae3e7eb'},\n    'terminalFailure': {'path': str(FAILED_ROOT/'terminal-failure.json'),\n        'bytes': 348, 'sha256': 'd3206f596b0997c7e7bfab42aa6d02ed28ed744832f783ed4ed8c8a4466a22c0'},\n}\n_FAILED_PROVENANCE_ROLES = frozenset(('librarySource', *_FAILED_PROVENANCE_PINS))\n_FAILED_ALL_ROLES = frozenset((*_FAILED_PROVENANCE_ROLES, 'admission', 'manifest', 'candidate'))\n\n\ndef _failed_exact_metadata(value):\n    exact_keys(value, METADATA_FIELDS, 'closed eleven-field integer metadata')\n    require(all(integer(value[name]) for name in METADATA_FIELDS), 'unrounded exact metadata integers')\n    return value\n\n\ndef _failed_fixed_pin(value, path, maximum, source=False):\n    exact_keys(value, ('path', 'bytes', 'sha256', 'gitBlob') if source else\n               ('path', 'bytes', 'sha256'), 'closed independent whole-file pin')\n    require(value['path'] == str(path) and integer(value['bytes'], 1, maximum) and\n            type(value['sha256']) is str and re.fullmatch('[0-9a-f]{64}', value['sha256']),\n            'fixed absolute input and exact bounded bytes/SHA')\n    if source:\n        require(type(value['gitBlob']) is str and re.fullmatch('[0-9a-f]{40}', value['gitBlob']),\n                'independently pinned library Git identity')\n    return dict(value)\n\n\ndef _failed_pin_only(value):\n    return {key: value[key] for key in ('path', 'bytes', 'sha256')}\n\n\ndef _failed_safe_relative(value):\n    require(type(value) is str and len(value.encode('utf-8', 'strict')) <= 4096 and\n            (value == '' or (not value.startswith('/') and\n             len(value.split('/')) <= _FAILED_DEPTH_CAP and\n             all(part not in ('', '.', '..') and '\\0' not in part for part in value.split('/')))),\n            'bounded exact UTF8 relative cache name')\n\n\ndef _failed_totals(rows):\n    return {'entries': len(rows),\n            'files': sum(row['kind'] == 'file' for row in rows.values()),\n            'directories': sum(row['kind'] == 'directory' for row in rows.values()),\n            'logicalEntryBytes': sum(row['metadata']['size'] for row in rows.values()),\n            'logicalFileBytes': sum(row['metadata']['size'] for row in rows.values() if row['kind'] == 'file'),\n            'allocatedBytes': sum(row['metadata']['blocks']*512 for row in rows.values()),\n            'chargedBytes': sum(max(row['metadata']['size'], row['metadata']['blocks']*512)\n                                for row in rows.values())}\n\n\ndef _failed_require_totals(value):\n    exact_keys(value, ('entries', 'files', 'directories', 'logicalEntryBytes', 'logicalFileBytes',\n                       'allocatedBytes', 'chargedBytes'), 'closed cache inventory totals')\n    require(all(integer(item) for item in value.values()) and\n            (value['entries'], value['files'], value['directories'], value['logicalEntryBytes'],\n             value['allocatedBytes'], value['chargedBytes']) ==\n            (_FAILED_ENTRIES, _FAILED_FILES, _FAILED_DIRECTORIES, _FAILED_LOGICAL_ENTRY_BYTES,\n             _FAILED_ALLOCATED_BYTES, _FAILED_CHARGED_BYTES) and\n            0 <= value['logicalFileBytes'] <= value['logicalEntryBytes'],\n            'exact observed root-inclusive cache inventory; no extra root or directory bytes hashed')\n\n\ndef _failed_manifest_rows(value, source, provenance, scope):\n    exact_keys(value, ('schema', 'root', 'rootOwner', 'producerSource', 'provenanceInputs',\n                       'totals', 'entries', 'policy'), 'closed new lower manifest')\n    require(value['schema'] == _FAILED_MANIFEST_SCHEMA and value['root'] == str(_FAILED_LOWER) and\n            value['rootOwner'] == _FAILED_OWNER and value['producerSource'] == source and\n            value['provenanceInputs'] == provenance and value['policy'] == _failed_policy(),\n            'exact independently qualified lower source/provenance/policy')\n    require(type(value['entries']) is list and len(value['entries']) == _FAILED_ENTRIES,\n            'exact bounded manifest entry count including root')\n    rows = {}\n    for row in value['entries']:\n        scope.guard()\n        require(type(row) is dict and row.get('kind') in ('directory', 'file'), 'manifest ordinary member')\n        directory = row['kind'] == 'directory'\n        exact_keys(row, ('relativePath', 'kind', 'metadata', 'xattrs', 'names' if directory else 'sha256'),\n                   'closed manifest member')\n        name = row['relativePath']\n        _failed_safe_relative(name)\n        require(name not in rows and row['xattrs'] == [], 'unique plain manifest member')\n        info = _failed_exact_metadata(row['metadata'])\n        require(info['device'] == 2064 and info['uid'] == info['gid'] == 0 and\n                not (stat.S_IMODE(info['mode']) & 0o7022) and\n                ((directory and stat.S_ISDIR(info['mode'])) or\n                 (not directory and stat.S_ISREG(info['mode']) and info['nlink'] == 1)),\n                'exact regular manifest kind/owner/mode')\n        if directory:\n            require(type(row['names']) is list and len(row['names']) <= _FAILED_ENTRY_CAP and\n                    row['names'] == sorted(set(row['names'])), 'closed sorted directory names')\n            for child in row['names']:\n                scope.guard()\n                _failed_safe_relative(child)\n                require(child and '/' not in child, 'immediate manifest child')\n        else:\n            require(integer(info['size'], 0, 256*MIB) and type(row['sha256']) is str and\n                    re.fullmatch('[0-9a-f]{64}', row['sha256']), 'exact bounded full file hash')\n        rows[name] = row\n    require(list(rows) == sorted(rows) and '' in rows and rows['']['kind'] == 'directory' and\n            [rows['']['metadata'][key] for key in ('device', 'inode', 'mode', 'uid', 'gid')] == _FAILED_OWNER,\n            'complete canonical root-first manifest')\n    children = {name: [] for name, row in rows.items() if row['kind'] == 'directory'}\n    for name in rows:\n        scope.guard()\n        if not name:\n            continue\n        parent, _, child = name.rpartition('/')\n        require(parent in children, 'every manifest child has its declared directory parent')\n        children[parent].append(child)\n    for name, names in children.items():\n        scope.guard()\n        require(sorted(names) == rows[name]['names'], 'closed whole-manifest membership')\n    totals = _failed_totals(rows)\n    _failed_require_totals(totals)\n    require(totals == value['totals'], 'exact complete manifest aggregate')\n    return rows\n\n\ndef _failed_policy():\n    return {'cacheWrites': 0, 'cacheRelocations': 0, 'children': 0, 'processProbes': 0,\n            'mounts': 0, 'accountReads': 0, 'oldPlainCopyPayloadReads': 0,\n            'native10OutcomePreserved': 'FAIL', 'newTestEventsCredited': 0,\n            'nativeAcceptance': False, 'cacheHitOrBuildFitClaim': False,\n            'sourceCapOrRuntimeCapRaised': False, 'readOnlyLowerOnly': True,\n            'emptyXattrsRequired': True, 'noAtimeExceptions': True,\n            'rootInclusiveEntries': _FAILED_ENTRIES}\n\n\ndef _failed_job(value, success):\n    exact_keys(value, ('ok', 'job'), 'original notifications_get envelope')\n    require(value['ok'] is True, 'original job retrieval')\n    job = value['job']\n    exact_keys(job, ('id', 'type', 'source', 'severity', 'tool', 'host', 'status',\n                    'exit_code', 'created_at', 'started_at', 'finished_at', 'duration_s',\n                    'error', 'output_truncated', 'timeout_s', 'read', 'notified',\n                    'notify_spec', 'output'), 'complete original job schema')\n    require(type(job['id']) is str and re.fullmatch('[A-Za-z0-9_-]{1,128}', job['id']) and\n            job['type'] == 'job_result' and job['source'] == 'script_run@'+HOST and\n            job['tool'] == 'script_run' and job['host'] == HOST and\n            job['status'] == ('succeeded' if success else 'failed') and\n            job['severity'] == ('info' if success else 'warning') and\n            type(job['exit_code']) is int and job['exit_code'] == (0 if success else 1) and\n            job['error'] is None and job['output_truncated'] is False and\n            type(job['timeout_s']) is int and job['timeout_s'] == (60 if success else 3160),\n            'exact successful admission job or preserved failed Native10 job')\n    require(type(job['read']) is bool and type(job['notified']) is dict and\n            type(job['notify_spec']) is dict and\n            type(job['created_at']) in (int, float) and math.isfinite(job['created_at']) and\n            0 <= job['created_at'] <= 1e12 and\n            type(job['duration_s']) in (int, float) and math.isfinite(job['duration_s']) and\n            0 <= job['duration_s'] <= job['timeout_s'], 'finite actual original job duration')\n    stamps = []\n    for key in ('started_at', 'finished_at'):\n        require(type(job[key]) is str and len(job[key]) <= 64, 'bounded actual UTC stamp')\n        stamp = datetime.datetime.fromisoformat(job[key].replace('Z', '+00:00'))\n        require(stamp.tzinfo is not None and stamp.utcoffset() == datetime.timedelta(0), 'actual UTC stamp')\n        stamps.append(stamp)\n    require(stamps[1] >= stamps[0], 'actual job completion after start')\n    output = job['output']\n    require(type(output) is str and '\\0' not in output and\n            0 < len(output.encode('utf-8')) <= _FAILED_RECEIPT_CAP, 'bounded complete original stdout')\n    lines = output.splitlines()\n    require(len(lines) == (1 if success else 7) and all(lines),\n            'one final admission stdout or exact retained Native10 failure stream')\n    return job, [parse(line.encode('utf-8')) for line in lines]\n\n\ndef _failed_failure_join(values):\n    original, rows = _failed_job(values['originalFailedJob'], False)\n    request, ready = values['request'], values['ready']\n    started, result, failure = values['started'], values['result'], values['terminalFailure']\n    require(original['id'] == _FAILED_JOB_ID and\n            rows[5]['schema'] == 'pinkha-e-native10-private-cache-dispatch-v1' and\n            rows[5]['status'] == 'PASS_NATIVE10_PRECHECK_NATIVE_RESULT_PENDING' and\n            rows[5]['sourceBytes'] == 192570 and\n            rows[5]['sourceSHA256'] == 'a3e1f62bad743a05cb0ca072d6b72dad4764c82061eceacf10712011136bbe88',\n            'exact actual failed source attempt, with no native acceptance from precheck')\n    final = rows[-1]\n    require(final['schema'] == 'pinkha-native117-private-cache-qualified-controller-stdout-v1' and\n            final['status'] == 'FAIL' and final['receipt'] is final['terminalGate'] is None and\n            final['primaryReceiptAloneIsAcceptance'] is False and\n            final['allOwnedGroupsPositivelyAbsent'] is True and\n            final['terminalRetentionFailure'] == _FAILED_PROVENANCE_PINS['terminalFailure'],\n            'original failed final stdout and exact terminal-failure witness')\n    require(request['schema'] == 'pinkha-native97-private-cache-request-v1' and\n            ready['schema'] == 'pinkha-native97-private-cache-ready-v1' and\n            request['commandIndex'] == ready['commandIndex'] == 0 and\n            request['label'] == ready['label'] == 'unit-application' and\n            request['previous'] is None and\n            ready['previousNormalClosedCommand'] == {'firstCommand': True, 'previousOwnedGroupProbed': False} and\n            ready['firstCommandUpperAndWorkEmpty'] is True and\n            ready['status'] == 'READY_PRIVATE_READONLY_CACHE_BEFORE_GO_EXEC_NOT_NATIVE_ACCEPTANCE' and\n            ready['stage'] == 'verified-before-ready' and ready['execCountAtReceipt'] == 0 and\n            ready['goBuildExecutionClaim'] is ready['testExecutionClaim'] is ready['nativeAcceptanceClaim'] is False,\n            'original first-command empty upper and pre-exec-only READY')\n    require(_failed_pin_only(ready['request']) == _FAILED_PROVENANCE_PINS['request'] and\n            request['ownedDirectoryIdentities'] == ready['ownedDirectoryIdentities'] and\n            request['ownedDirectoryIdentities'][str(_FAILED_LOWER)] == _FAILED_OWNER and\n            ready['root'] == str(FAILED_ROOT) and ready['buildRoot'] == str(BUILD) and\n            ready['verifiedCacheOverlay']['upper'] == str(_FAILED_LOWER) and\n            ready['privateUpperChargedToUnchangedBuildCapBytes'] == 800*MIB and\n            request['reservation']['buildCapBytes'] == ready['parentReservation']['buildCapBytes'] == 800*MIB and\n            request['reservation']['sharedCacheGrowthCapBytes'] == 64*MIB and\n            request['reservation']['evidenceCapBytes'] == 128*MIB,\n            'actual owned upper, unchanged original build/evidence/cache limits')\n    exact_keys(ready['wrapperSource'], ('path', 'bytes', 'sha256', 'metadata'), 'complete READY source row')\n    _failed_exact_metadata(ready['wrapperSource']['metadata'])\n    require(request['originalGoArgv'] == ready['originalGoArgv'] and\n            request['wrapperSource'] == _failed_pin_only(ready['wrapperSource']) and\n            request['driver'] == _failed_pin_only(ready['driver']) and\n            request['originalGoArgv'][0] == request['driver']['path'] and\n            request['wrapperSource']['path'] == str(PREP/'readonly_go_cache.py') and\n            request['wrapperSource']['bytes'] == 54188 and\n            request['wrapperSource']['sha256'] ==\n                'fdf32709c55237bcd8da5475ad1c8f97ad88514d579613052605bf1c4bd1dddf',\n            'exact failed owner request and executed wrapper source')\n    expected_argv = [request['python']['path'], '-I', '-B', request['wrapperSource']['path'],\n                     _FAILED_PROVENANCE_PINS['request']['path'], _FAILED_PROVENANCE_PINS['ready']['path']]\n    require(started['argv'] == result['argv'] == expected_argv and\n            started['cwd'] == result['cwd'] == request['cwd'] == ready['cwd'] and\n            started['pid'] == result['pid'] == result['pgid'] ==\n                ready['selfOwner']['pid'] == ready['selfOwner']['pgid'] == ready['selfOwner']['sid'] == 2328932 and\n            result['processGroupAbsent'] is True and result['forcedCleanup'] is True and\n            result['exitCode'] == -15 and result['signals'] == [15] and result['cleanupErrors'] == [] and\n            result['stopReason'] == _FAILED_FAILURE_MESSAGE and\n            result['originalError'] == {'type': 'RuntimeError', 'message': _FAILED_FAILURE_MESSAGE} and\n            result['logSHA256'] == hashlib.sha256(b'').hexdigest(),\n            'recorded failed owned group closed after SIGTERM, with zero log/test credit')\n    require(failure['schema'] == 'pinkha-native117-retention-failure-v1' and failure['status'] == 'FAIL' and\n            failure['terminalReceiptQualified'] is False and\n            failure['primary'] == {'candidatePath': str(FAILED_ROOT/'receipt.json'), 'qualified': False} and\n            failure['error'] == {'type': 'RuntimeError', 'message': _FAILED_FAILURE_MESSAGE},\n            'failed primary/terminal remain unqualified')\n    return {'originalJobID': _FAILED_JOB_ID, 'status': 'FAIL', 'groupPID': result['pid'],\n            'historicalGroupAbsenceRecorded': True, 'currentProcessProbe': False,\n            'forcedCleanupPreserved': True, 'newNativeOrTestCredit': 0}\n\n\ndef _failed_qualify_candidate(value, source, manifest_pin, provenance, totals):\n    exact_keys(value, ('schema', 'status', 'computedOutcome', 'producerSource', 'manifest',\n                       'provenanceSHA256', 'root', 'rootOwner', 'totals', 'hashedFiles', 'hashedBytes',\n                       'requiresFinalMetadataResourceAndOriginalJobChecks', 'terminalReceiptQualified',\n                       'policy'), 'closed provisional candidate')\n    require(value['schema'] == _FAILED_CANDIDATE_SCHEMA and value['status'] == _FAILED_CANDIDATE_STATUS and\n            value['computedOutcome'] == _FAILED_PASS and value['producerSource'] == source and\n            value['manifest'] == manifest_pin and\n            value['provenanceSHA256'] == hashlib.sha256(canonical(provenance)).hexdigest() and\n            value['root'] == str(_FAILED_LOWER) and value['rootOwner'] == _FAILED_OWNER and\n            value['totals'] == totals and value['hashedFiles'] == _FAILED_FILES and\n            value['hashedBytes'] == totals['logicalFileBytes'] and\n            value['requiresFinalMetadataResourceAndOriginalJobChecks'] is True and\n            value['terminalReceiptQualified'] is False and value['policy'] == _failed_policy(),\n            'candidate alone is provisional; it binds the exact whole-byte origin and manifest')\n\n\ndef _failed_qualify_stdout(value, source, manifest_pin):\n    exact_keys(value, ('schema', 'status', 'producerSource', 'manifest', 'candidate', 'outputMetadata',\n                       'root', 'rootOwner', 'totals', 'allCacheMetadataNamesXattrsExact',\n                       'allProvenanceBytesAndMetadataExact', 'allOutputBytesAndMetadataExact',\n                       'postWriteResources', 'elapsedSeconds', 'limits', 'policy'),\n               'one closed qualified terminal stdout')\n    candidate_pin = _failed_fixed_pin(value['candidate'], _FAILED_CANDIDATE, _FAILED_RECEIPT_CAP)\n    require(value['schema'] == _FAILED_STDOUT_SCHEMA and value['status'] == _FAILED_PASS and\n            value['producerSource'] == source and value['manifest'] == manifest_pin and\n            value['root'] == str(_FAILED_LOWER) and value['rootOwner'] == _FAILED_OWNER and\n            value['allCacheMetadataNamesXattrsExact'] is True and\n            value['allProvenanceBytesAndMetadataExact'] is True and\n            value['allOutputBytesAndMetadataExact'] is True and value['policy'] == _failed_policy() and\n            value['limits'] == _failed_limits() and\n            type(value['elapsedSeconds']) in (int, float) and math.isfinite(value['elapsedSeconds']) and\n            0 <= value['elapsedSeconds'] < _FAILED_WALL_SECONDS,\n            'original successful final stdout qualifies the fixed lower only')\n    exact_keys(value['outputMetadata'], ('manifest', 'candidate'), 'both exact final output identities')\n    _failed_exact_metadata(value['outputMetadata']['manifest'])\n    _failed_exact_metadata(value['outputMetadata']['candidate'])\n    _failed_require_totals(value['totals'])\n    resources = value['postWriteResources']\n    exact_keys(resources, ('rootFreeBytes', 'developmentFreeBytes', 'newOutputAllocatedBytes',\n                           'rootFloorBytes', 'developmentFloorBytes', 'newOutputBudgetBytes'),\n               'closed post-write resource gate')\n    require(all(integer(item) for item in resources.values()) and\n            resources['rootFreeBytes'] >= resources['rootFloorBytes'] == _FAILED_ROOT_FLOOR and\n            resources['developmentFreeBytes'] >= resources['developmentFloorBytes'] == _FAILED_DEV_FLOOR and\n            resources['newOutputAllocatedBytes'] <= resources['newOutputBudgetBytes'] == _FAILED_OUTPUT_BUDGET,\n            'original post-write admission floor and bounded new evidence allocation')\n    return candidate_pin\n\n\ndef _failed_limits():\n    return {'wallSeconds': _FAILED_WALL_SECONDS, 'addressSpaceBytes': _FAILED_ADDRESS_SPACE_BYTES,\n            'entryCap': _FAILED_ENTRY_CAP, 'descriptorCap': _FAILED_FD_CAP, 'manifestBytes': _FAILED_MANIFEST_CAP,\n            'candidateAndAdmissionBytes': _FAILED_RECEIPT_CAP, 'maximumFileBytes': 256*MIB,\n            'maximumPayloadBytes': _FAILED_LOGICAL_ENTRY_BYTES, 'outputBudgetBytes': _FAILED_OUTPUT_BUDGET}\n\n\ndef qualify_failed_lower(reader, native, receipt_pin, manifest_pin, source):\n    \"\"\"Join ten retained controls and the completed original metadata pair only.\"\"\"\n    require(source == FAILED_LIBRARY_SOURCE,\n            'exact source of the copied pure failed-lower data contract')\n    require(native['failedNative10LowerControl'] == source and\n            native['failedNative10LowerPins'] ==\n                {'receipt': receipt_pin, 'manifest': manifest_pin},\n            'same explicit independently supplied failed-lower source and inputs')\n    summary = native['failedNative10Lower']\n    exact_keys(summary, ('schema', 'status', 'completedPair', 'failures', 'receipt',\n                        'manifest', 'librarySource', 'candidate', 'root', 'rootOwner',\n                        'totals', 'originalNative10Failure', 'admissionOriginalJobID',\n                        'before', 'after', 'inputPinCount', 'cachePayloadBytesRead',\n                        'wholeByteAdmissionReplayed', 'nativeAcceptance', 'cacheHitOrBuildFitClaim'),\n               'closed complete recorded failed-lower reuse summary')\n    candidate_pin = strict_pin(summary['candidate'], FAILED_CANDIDATE_PATH, 32768)\n    inputs = native['failedNative10LowerInputs']\n    exact_keys(inputs, _FAILED_ALL_ROLES, 'all ten original current-use failed-lower inputs')\n    expected = {'librarySource': pin_part(source), 'admission': receipt_pin,\n                'manifest': manifest_pin, 'candidate': candidate_pin,\n                **_FAILED_PROVENANCE_PINS}\n    values = {}\n    for role, wanted in expected.items():\n        reader.guard()\n        item = inputs[role]\n        exact_keys(item, ('path', 'bytes', 'sha256', 'metadata'),\n                   'closed original current-use control with all eleven metadata fields')\n        require(pin_part(item) == wanted, 'fixed complete failed-lower input '+role)\n        valid_metadata(item['metadata'])\n        join_manifest(native, wanted)\n        if role == 'librarySource':\n            observed = reader.records[wanted['path']]\n            require(observed['pin'] == wanted and observed['metadata'] == item['metadata'],\n                    'already whole-read source joins the original full input metadata')\n        else:\n            maximum = 4*MIB if role == 'manifest' else 32768\n            values[role], observed = reader.json(wanted, maximum)\n            require(observed['metadata'] == item['metadata'],\n                    'current retained bytes and all eleven fields join the original input '+role)\n    provenance = {role: inputs[role] for role in _FAILED_PROVENANCE_ROLES}\n    failure = _failed_failure_join(values)\n    admission_job, lines = _failed_job(values['admission'], True)\n    stdout = lines[0]\n    require(_failed_qualify_stdout(stdout, source, manifest_pin) == candidate_pin,\n            'original successful admission stdout binds the exact provisional candidate')\n    manifest = values['manifest']\n    _failed_manifest_rows(manifest, source, provenance, reader)\n    _failed_qualify_candidate(values['candidate'], source, manifest_pin,\n                             provenance, manifest['totals'])\n    require(stdout['totals'] == manifest['totals'] and\n            stdout['outputMetadata']['manifest'] == inputs['manifest']['metadata'] and\n            stdout['outputMetadata']['candidate'] == inputs['candidate']['metadata'],\n            'all original whole-byte totals and both final output identities')\n    require(summary['schema'] == _FAILED_REUSE_SCHEMA and\n            summary['status'] == 'VERIFIED_COMPLETE_PAIR' and\n            summary['completedPair'] is True and summary['failures'] == [] and\n            summary['receipt'] == receipt_pin and summary['manifest'] == manifest_pin and\n            summary['librarySource'] == source and summary['candidate'] == candidate_pin and\n            summary['root'] == FAILED_LOWER and summary['rootOwner'] == _FAILED_OWNER and\n            summary['totals'] == manifest['totals'] and\n            summary['originalNative10Failure'] == failure and\n            summary['admissionOriginalJobID'] == admission_job['id'] and\n            type(summary['inputPinCount']) is int and summary['inputPinCount'] == 10 and\n            type(summary['cachePayloadBytesRead']) is int and summary['cachePayloadBytesRead'] == 0 and\n            summary['wholeByteAdmissionReplayed'] is False and\n            summary['nativeAcceptance'] is False and summary['cacheHitOrBuildFitClaim'] is False,\n            'one complete source-qualified read-only lower pair with no failed native credit')\n    for phase in ('before', 'after'):\n        row = summary[phase]\n        exact_keys(row, ('phase', 'entries', 'files', 'directories', 'controls',\n                        'manifestSHA256', 'cachePayloadBytesRead',\n                        'allMetadataNamesXattrsExact', 'allInputBytesAndMetadataExact',\n                        'elapsedSeconds'), 'closed original complete metadata pass')\n        require(row == native['failedNative10Lower'+phase.capitalize()+'Commands'] and\n                row['phase'] == phase and\n                all(type(row[key]) is int for key in\n                    ('entries', 'files', 'directories', 'controls', 'cachePayloadBytesRead')) and\n                (row['entries'], row['files'], row['directories'], row['controls'],\n                 row['cachePayloadBytesRead']) == (4749, 4492, 257, 10, 0) and\n                row['manifestSHA256'] == manifest_pin['sha256'] and\n                row['allMetadataNamesXattrsExact'] is True and\n                row['allInputBytesAndMetadataExact'] is True and\n                finite(row['elapsedSeconds'], 0, 45) and row['elapsedSeconds'] < 45,\n                'original bounded complete failed-lower metadata pass '+phase)\n    return {'schema': 'pinkha-native11-recorded-failed-lower-qualification-v1',\n            'receipt': receipt_pin, 'manifest': manifest_pin, 'candidate': candidate_pin,\n            'librarySource': source, 'originalAdmissionJobID': admission_job['id'],\n            'originalNative10Failure': failure, 'tenCurrentControlArtifactsJoined': True,\n            'originalWholeByteAdmissionAndCompleteMetadataPairJoined': True,\n            'currentCacheMetadataOrPayloadReplayed': False,\n            'failedNative10AcceptanceOrTestCredit': False,\n            'cacheHitOrBuildFitClaim': False}\n\n\ndef recorded_mounts(ready, command):",
+      "count": 1
+    },
+    {
+      "name": "current readonly adapter title",
+      "before": "Read-only qualification of the fixed Native10 original tool response.",
+      "after": "Read-only qualification of the fixed Native11 original tool response.",
+      "count": 1
+    },
+    {
+      "name": "current original-job error label",
+      "before": "actual successful zero-exit nontruncated original Native10 job",
+      "after": "actual successful zero-exit nontruncated original Native11 job",
+      "count": 1
+    }
+  ],
+  "pureFailedLowerPredicateCopy": {
+    "names": [
+      "exact_metadata",
+      "fixed_pin",
+      "pin_only",
+      "safe_relative",
+      "_totals",
+      "_require_totals",
+      "_manifest_rows",
+      "_policy",
+      "_job",
+      "_failure_join",
+      "_qualify_candidate",
+      "_qualify_stdout",
+      "_limits"
+    ],
+    "identifierRename": {
+      "RUNTIME": "FAILED_ROOT",
+      "LOWER": "_FAILED_LOWER",
+      "LOWER_OWNER": "_FAILED_OWNER",
+      "EXPECTED_ENTRIES": "_FAILED_ENTRIES",
+      "EXPECTED_FILES": "_FAILED_FILES",
+      "EXPECTED_DIRECTORIES": "_FAILED_DIRECTORIES",
+      "EXPECTED_LOGICAL_ENTRY_BYTES": "_FAILED_LOGICAL_ENTRY_BYTES",
+      "EXPECTED_ALLOCATED_BYTES": "_FAILED_ALLOCATED_BYTES",
+      "EXPECTED_CHARGED_BYTES": "_FAILED_CHARGED_BYTES",
+      "ENTRY_CAP": "_FAILED_ENTRY_CAP",
+      "FD_CAP": "_FAILED_FD_CAP",
+      "DEPTH_CAP": "_FAILED_DEPTH_CAP",
+      "WALL_SECONDS": "_FAILED_WALL_SECONDS",
+      "ADDRESS_SPACE_BYTES": "_FAILED_ADDRESS_SPACE_BYTES",
+      "MANIFEST_CAP": "_FAILED_MANIFEST_CAP",
+      "RECEIPT_CAP": "_FAILED_RECEIPT_CAP",
+      "CONTROL_CAP": "_FAILED_CONTROL_CAP",
+      "CONTROL_COUNT": "_FAILED_CONTROL_COUNT",
+      "ROOT_FLOOR": "_FAILED_ROOT_FLOOR",
+      "DEV_FLOOR": "_FAILED_DEV_FLOOR",
+      "OUTPUT_BUDGET": "_FAILED_OUTPUT_BUDGET",
+      "MANIFEST_SCHEMA": "_FAILED_MANIFEST_SCHEMA",
+      "CANDIDATE_SCHEMA": "_FAILED_CANDIDATE_SCHEMA",
+      "CANDIDATE_STATUS": "_FAILED_CANDIDATE_STATUS",
+      "STDOUT_SCHEMA": "_FAILED_STDOUT_SCHEMA",
+      "PASS": "_FAILED_PASS",
+      "REUSE_SCHEMA": "_FAILED_REUSE_SCHEMA",
+      "FAILED_JOB_ID": "_FAILED_JOB_ID",
+      "FAILURE_MESSAGE": "_FAILED_FAILURE_MESSAGE",
+      "FAILURE_PINS": "_FAILED_PROVENANCE_PINS",
+      "PROVENANCE_ROLES": "_FAILED_PROVENANCE_ROLES",
+      "ALL_ROLES": "_FAILED_ALL_ROLES",
+      "CANDIDATE": "_FAILED_CANDIDATE",
+      "exact_metadata": "_failed_exact_metadata",
+      "fixed_pin": "_failed_fixed_pin",
+      "pin_only": "_failed_pin_only",
+      "safe_relative": "_failed_safe_relative",
+      "_totals": "_failed_totals",
+      "_require_totals": "_failed_require_totals",
+      "_manifest_rows": "_failed_manifest_rows",
+      "_policy": "_failed_policy",
+      "_job": "_failed_job",
+      "_failure_join": "_failed_failure_join",
+      "_qualify_candidate": "_failed_qualify_candidate",
+      "_qualify_stdout": "_failed_qualify_stdout",
+      "_limits": "_failed_limits"
+    },
+    "soleCallAdaptation": "scope.check() -> scope.guard() to the existing retained-artifact reader finite checkpoint",
+    "functions": [
+      {
+        "name": "exact_metadata",
+        "beforeBytes": 229,
+        "beforeSHA256": "7fc8e75ae8e73b89418d75ce5225e3f8c314e543d86f8625edd4262461115e2d",
+        "afterBytes": 237,
+        "afterSHA256": "03d28fa54ca215ea1aa4f76daa5e9a20284858540f1d44d9e56dd25907536e84"
+      },
+      {
+        "name": "fixed_pin",
+        "beforeBytes": 646,
+        "beforeSHA256": "893f2a253931011305fe5687b99a0ba8901b597ce80e5f3f2929b6c65621a6e5",
+        "afterBytes": 654,
+        "afterSHA256": "0519629afc3277d5abf66266bf3e171ac59d8782de62d1a266f1fc357eb7c9e7"
+      },
+      {
+        "name": "pin_only",
+        "beforeBytes": 91,
+        "beforeSHA256": "d65da10fce959afbc58199929f133baf0ab4702ad0ad453902d29784411c855e",
+        "afterBytes": 99,
+        "afterSHA256": "e97997fc8af0489acc7e31cf078efc275b6b278c743796c1c02c70b0e7cc3518"
+      },
+      {
+        "name": "safe_relative",
+        "beforeBytes": 376,
+        "beforeSHA256": "823699093d3300abc9d2f8e45626fb92b5d4514f0fb7c081bcf48b9bcf457125",
+        "afterBytes": 392,
+        "afterSHA256": "75053485bf555f98679c3f909e45c99b46b2be5ed951037fe2e9239648bded12"
+      },
+      {
+        "name": "_totals",
+        "beforeBytes": 656,
+        "beforeSHA256": "753ba64def931de9d6525a8e34d537d4077a8f0f9ca1a843057a74d2cd0eb5a6",
+        "afterBytes": 663,
+        "afterSHA256": "4767a37adee25ba2cbdfa093d52eb076ae2b33f5f797bada44ca7c0a5005fa46"
+      },
+      {
+        "name": "_require_totals",
+        "beforeBytes": 785,
+        "beforeSHA256": "5a9bffb98ddff30ddb1bfd9d72532563c6d5696b00bbc743777f3a6c25e6c1cb",
+        "afterBytes": 786,
+        "afterSHA256": "cb5baa8d9716d727ead301710de752b0ed8cebd805d775b0c4d4ac11086d3c66"
+      },
+      {
+        "name": "_manifest_rows",
+        "beforeBytes": 3173,
+        "beforeSHA256": "885a77904104fe71bcbffc5a404c38c5939f69bf321cc974b6ecd037b4c0cec8",
+        "afterBytes": 3252,
+        "afterSHA256": "aa3b408876ac3302e0e38869ad8956aae87ea44b38c49dfcb669b08986bbbc35"
+      },
+      {
+        "name": "_policy",
+        "beforeBytes": 528,
+        "beforeSHA256": "4b87a022204ef11ef2441eb4b704ac2c00e349b373479882afe470060c3e1909",
+        "afterBytes": 534,
+        "afterSHA256": "f3048de2ddb3f7fc27ff2a6a668c84e5245fa0a7e8e588a4b6ca931aaa5ca364"
+      },
+      {
+        "name": "_job",
+        "beforeBytes": 2566,
+        "beforeSHA256": "7d334eae287ddd8b61523f64200511d554b4f89a84a8a53a7c6f0cadf21c1027",
+        "afterBytes": 2581,
+        "afterSHA256": "5d12d6ccf25dc0d9d1a90353c79b3c3edaa3bca503b78ff66e14afd7d26b2e10"
+      },
+      {
+        "name": "_failure_join",
+        "beforeBytes": 5403,
+        "beforeSHA256": "67f40e16b55890a6652b78f28a5a493581095d7a186919aaa938001e1f29f92f",
+        "afterBytes": 5545,
+        "afterSHA256": "615ccb98ec51e4ab8cf58466154bf3f7e25b5b95242d9ac8dbd5f373cf789b8a"
+      },
+      {
+        "name": "_qualify_candidate",
+        "beforeBytes": 1268,
+        "beforeSHA256": "edfcc2abdbeb00f796cdb520e58fc637b9d6ba830dd69cdab473019b771b3754",
+        "afterBytes": 1315,
+        "afterSHA256": "6c604b9169daae67d9edb65a3e5e5ef61535e4ad711306bb32f7b529df3337d1"
+      },
+      {
+        "name": "_qualify_stdout",
+        "beforeBytes": 2328,
+        "beforeSHA256": "83e92d5d3710e532ee68e22d35289221c0547a79efb150583cf96b89804c9155",
+        "afterBytes": 2454,
+        "afterSHA256": "0f7c9fec7397586b4e8e37d2166032fb2b4e9067428eb2fef9ffc1f17f378f1b"
+      },
+      {
+        "name": "_limits",
+        "beforeBytes": 376,
+        "beforeSHA256": "425a37df289af7e28737540a4eb5be95b8243c98979d2b590612c2185001d074",
+        "afterBytes": 438,
+        "afterSHA256": "0716a167befd0e9db03adb97ed3baf04c4c4fcb92348aa459bd16d2075effdbb"
+      }
+    ],
+    "producerImports": 0,
+    "cachePayloadReads": 0,
+    "cacheMetadataWalks": 0,
+    "currentOrHistoricalProcessProbes": 0
+  },
+  "checks": {
+    "literalRuleCount": 62,
+    "literalOccurrenceCount": 66,
+    "wholeForwardExact": true,
+    "wholeInverseExact": true,
+    "wholeCandidateReadbackExact": true,
+    "oldPrimaryProvisionalStatusPreserved": true,
+    "originalNative10FailurePreserved": true,
+    "exactArtifacts": 104,
+    "completeReadPasses": 2,
+    "maximumSeconds": 60,
+    "maximumBytes": 67108864
+  },
+  "constructionDiagnostics": {
+    "noPythonInvoked": true,
+    "noControllerSourceExecuted": true,
+    "priorLiteralSelectionError": "all twelve mandatory origin invocation tokens expected 1 got 2",
+    "resolvedBy": "included complete preceding native_argv argument line to make the selection unique"
+  },
+  "runtime": "No actual Native11 or successful failed-lower admission asserted. Future exact original job and all control pins mandatory; original117/23/64/16 decisions remain with consumers."
+}
