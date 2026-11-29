@@ -1,0 +1,762 @@
+{
+  "schema": "pinkha-native56-public-input-reader-fd-correction-v1",
+  "status": "SOURCE_ONLY_UNPARSED_UNRUN_ROOT_DELTA_REVIEW_PENDING",
+  "predecessor": {
+    "gitBlob": "f4ad5dac69964ce2e51ebcd9f4fb45fa5c3628c6",
+    "bytes": 57679,
+    "sha256": "a3997c9c503b957cf7bf82b5471a0c57c52ef7b8170ef8bdc0ac7fe4e9d7e788"
+  },
+  "successor": {
+    "gitBlob": "4b7902261d7b703eaeb5698975e13f4abc6685c7",
+    "bytes": 60504,
+    "sha256": "93152e8469555ae344fd935957cf26b41cb283264d58792286e34b395d3d9338"
+  },
+  "originalRootFinding": {
+    "gitBlob": "aafcae99b5f2ca21ff23dca9c83a9744188ceddc",
+    "bytes": 5146,
+    "sha256": "57eb25199f2db3eec260e850441319aaef977bf3ad6c843c8bf536afd44df841"
+  },
+  "inheritedSourceProof": {
+    "gitBlob": "54452ace8620519c76e3200b80f900d07e99395a",
+    "bytes": 20336,
+    "sha256": "1ed408eebeda04516ee0de93e5b5e3e3999cf9780f3320aaf14af9a5eb91d1f2"
+  },
+  "inheritedApiReport": {
+    "gitBlob": "f41763eed6bf67eab745994f5c0ea50eba757fed",
+    "bytes": 11052,
+    "sha256": "2cdd2ab245b4f18f8369ca1e069aca4b3e81c210a07597cf3417a3ce4b89888f"
+  },
+  "rules": [
+    {
+      "label": "one preallocated emergency ownership slot",
+      "before": "        self._opened = {}\n",
+      "after": "        self._opened = {}\n        self._unregistered = None\n",
+      "occurrences": 1
+    },
+    {
+      "label": "count uncertain unregistered custody in unchanged descriptor limit",
+      "before": "        need(self._operations <= MAX_OPS and len(self._opened) <= MAX_FDS,\n",
+      "after": "        need(self._operations <= MAX_OPS and\n             len(self._opened) + (self._unregistered is not None) <= MAX_FDS,\n",
+      "occurrences": 1
+    },
+    {
+      "label": "atomic acquisition and registration-failure close",
+      "before": "    def _acquire(self, name, flags, parent, path, leaf):\n        self._tick()\n        need(len(self._opened) < MAX_FDS, \"prospective eight-owned-descriptor ceiling\")\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            fd = os.open(name, flags | os.O_CLOEXEC, dir_fd=parent)\n            self._opened[fd] = {\"path\": path, \"leaf\": leaf}\n            os.set_inheritable(fd, False)\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n        return fd\n",
+      "after": "    def _acquire(self, name, flags, parent, path, leaf):\n        self._tick()\n        need(self._unregistered is None and len(self._opened) < MAX_FDS,\n             \"prospective eight-owned-descriptor ceiling and empty emergency slot\")\n        # Allocate the complete custody record before opening. If dictionary\n        # registration fails, this existing slot still names the acquired FD.\n        entry = {\"path\": path, \"leaf\": leaf, \"fd\": None, \"uncertainClose\": False}\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            self._unregistered = entry\n            try:\n                fd = os.open(name, flags | os.O_CLOEXEC, dir_fd=parent)\n            except BaseException:\n                self._unregistered = None\n                raise\n            entry[\"fd\"] = fd\n            try:\n                self._opened[fd] = entry\n            except BaseException:\n                # Never strand a successful open because registration failed.\n                # Mark before closing; a raising close is never attempted again.\n                entry[\"uncertainClose\"] = True\n                try:\n                    os.close(fd)\n                except BaseException as exc:\n                    self._failed = True\n                    if len(self._close_errors) < MAX_FDS:\n                        self._close_errors.append(\n                            \"registration cleanup: \" + type(exc).__name__ + \": \" + str(exc)[:256])\n                else:\n                    self._unregistered = None\n                raise\n            self._unregistered = None\n            os.set_inheritable(fd, False)\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n        return fd\n",
+      "occurrences": 1
+    },
+    {
+      "label": "retain and report uncertain normal closes",
+      "before": "    def _release(self, fd):\n        need(fd not in self._root_fds.values(), \"never close a borrowed root\")\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            if fd in self._opened:\n                try:\n                    os.close(fd)\n                finally:\n                    self._opened.pop(fd, None)\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n",
+      "after": "    def _release(self, fd):\n        need(fd not in self._root_fds.values(), \"never close a borrowed root\")\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            if fd in self._opened:\n                entry = self._opened[fd]\n                need(not entry[\"uncertainClose\"],\n                     \"never repeat an uncertain close of a possibly reused numeric FD\")\n                entry[\"uncertainClose\"] = True\n                try:\n                    os.close(fd)\n                except BaseException as exc:\n                    self._failed = True\n                    if len(self._close_errors) < MAX_FDS:\n                        self._close_errors.append(\n                            \"owned close: \" + type(exc).__name__ + \": \" + str(exc)[:256])\n                    raise\n                else:\n                    del self._opened[fd]\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n",
+      "occurrences": 1
+    },
+    {
+      "label": "bounded cleanup never retries an uncertain numeric FD",
+      "before": "    def _cleanup(self):\n        # Cleanup is bounded by eight registered descriptors and never grants\n        # more work after a failed deadline/resource guard.\n        for fd in tuple(self._opened):\n            try:\n                self._release(fd)\n            except BaseException as exc:\n                if len(self._close_errors) < MAX_FDS:\n                    self._close_errors.append(type(exc).__name__ + \": \" + str(exc)[:256])\n",
+      "after": "    def _cleanup(self):\n        # Cleanup is bounded by eight custody records. The emergency slot can\n        # remain only after an uncertain registration-failure close; retain it.\n        # No cleanup action renews a failed resource/deadline allowance.\n        for fd in tuple(self._opened):\n            if self._opened[fd][\"uncertainClose\"]:\n                continue\n            try:\n                self._release(fd)\n            except BaseException as exc:\n                # _release itself records a close failure. Other refusal or\n                # signal errors remain fatal without falsely removing custody.\n                if (not self._opened.get(fd, {}).get(\"uncertainClose\", False) and\n                        len(self._close_errors) < MAX_FDS):\n                    self._close_errors.append(type(exc).__name__ + \": \" + str(exc)[:256])\n",
+      "occurrences": 1
+    },
+    {
+      "label": "summary distinguishes live or uncertain custody from proven closure",
+      "before": "            \"borrowedDescriptors\": len(self._root_fds), \"ownedDescriptors\": len(self._opened),\n",
+      "after": "            \"borrowedDescriptors\": len(self._root_fds),\n            \"ownedDescriptors\": len(self._opened) + (self._unregistered is not None),\n            \"uncertainDescriptorCloses\": [\n                {\"fd\": entry[\"fd\"], \"path\": entry[\"path\"]}\n                for entry in tuple(self._opened.values()) +\n                (() if self._unregistered is None else (self._unregistered,))\n                if entry[\"uncertainClose\"]],\n            \"allOwnedDescriptorsClosed\": (not self._opened and\n                self._unregistered is None and not self._close_errors),\n",
+      "occurrences": 1
+    },
+    {
+      "label": "only proven custody closure marks the reader closed",
+      "before": "    def close(self):\n        if self._closed:\n            return\n        try:\n            need(not self._busy, \"owner closes the reader only outside an active serial operation\")\n            self._cleanup()\n            need(not self._opened and not self._close_errors,\n                 \"all owned descriptors closed without touching borrowed roots\")\n        except BaseException as exc:\n            self._latch(exc)\n            raise\n        finally:\n            self._closed = True\n",
+      "after": "    def close(self):\n        if self._closed:\n            return\n        try:\n            need(not self._busy, \"owner closes the reader only outside an active serial operation\")\n            self._cleanup()\n            need(not self._opened and self._unregistered is None and not self._close_errors,\n                 \"all owned descriptors closed without touching borrowed roots\")\n        except BaseException as exc:\n            self._latch(exc)\n            raise\n        finally:\n            self._closed = (not self._opened and self._unregistered is None and\n                            not self._close_errors)\n",
+      "occurrences": 1
+    }
+  ],
+  "wholeInverse": {
+    "forward": true,
+    "reverse": true,
+    "rules": 7,
+    "occurrences": 7
+  },
+  "definitions": [
+    {
+      "name": "need",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "22f33b23933efa7d53fdcada4eff59984c643db9",
+        "bytes": 109,
+        "sha256": "d7e014b7a8fe4b7793d9d1bd83aa3ca451df523db09df80a98f3d08b9ac835de"
+      },
+      "after": {
+        "gitBlob": "22f33b23933efa7d53fdcada4eff59984c643db9",
+        "bytes": 109,
+        "sha256": "d7e014b7a8fe4b7793d9d1bd83aa3ca451df523db09df80a98f3d08b9ac835de"
+      }
+    },
+    {
+      "name": "metadata11",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "9715a739823ffa1ff03646948bfba6d76119f2d0",
+        "bytes": 218,
+        "sha256": "d523ff4fa69af025af822a203fb37e18e39220a7069f8657c3c1cd4a9ac8767a"
+      },
+      "after": {
+        "gitBlob": "9715a739823ffa1ff03646948bfba6d76119f2d0",
+        "bytes": 218,
+        "sha256": "d523ff4fa69af025af822a203fb37e18e39220a7069f8657c3c1cd4a9ac8767a"
+      }
+    },
+    {
+      "name": "identity",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "0f12620571b33700c49228e255e7ddbe2c23b5b1",
+        "bytes": 287,
+        "sha256": "e80dcd6e43ac7c54e54eee9fed171609abbe3fd69024654f267efab583571b08"
+      },
+      "after": {
+        "gitBlob": "0f12620571b33700c49228e255e7ddbe2c23b5b1",
+        "bytes": 287,
+        "sha256": "e80dcd6e43ac7c54e54eee9fed171609abbe3fd69024654f267efab583571b08"
+      }
+    },
+    {
+      "name": "pin",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "7f631b800b1a6a2f0735271fad884f62a589c75e",
+        "bytes": 276,
+        "sha256": "d4108a9e2fb62a75c84cdc4c3eafd5ab70f09f76e37e5c81369cb58759349721"
+      },
+      "after": {
+        "gitBlob": "7f631b800b1a6a2f0735271fad884f62a589c75e",
+        "bytes": 276,
+        "sha256": "d4108a9e2fb62a75c84cdc4c3eafd5ab70f09f76e37e5c81369cb58759349721"
+      }
+    },
+    {
+      "name": "_hex",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "acb975a9749bdb1b2a6141f903ce2ff088bd715f",
+        "bytes": 142,
+        "sha256": "c7e82dc8a1221be58d510cd990ef4d8dfe1fd3e4b898ffe20ab623801933e5a9"
+      },
+      "after": {
+        "gitBlob": "acb975a9749bdb1b2a6141f903ce2ff088bd715f",
+        "bytes": 142,
+        "sha256": "c7e82dc8a1221be58d510cd990ef4d8dfe1fd3e4b898ffe20ab623801933e5a9"
+      }
+    },
+    {
+      "name": "_pin_shape",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "34346d68bd208b8164aa33ed38a5827c2a0c318c",
+        "bytes": 301,
+        "sha256": "8e3e46a589581ed2df4a055a218072423ea02aa03948d45b02aa51f53aa22ef5"
+      },
+      "after": {
+        "gitBlob": "34346d68bd208b8164aa33ed38a5827c2a0c318c",
+        "bytes": 301,
+        "sha256": "8e3e46a589581ed2df4a055a218072423ea02aa03948d45b02aa51f53aa22ef5"
+      }
+    },
+    {
+      "name": "_pairs",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "5ea50d715714604059e0a50513d077b4256edb29",
+        "bytes": 175,
+        "sha256": "b6d69b712aa2785ddb412f85e6478e110d8bbfbfdf30cd0ca200699a75db86e4"
+      },
+      "after": {
+        "gitBlob": "5ea50d715714604059e0a50513d077b4256edb29",
+        "bytes": 175,
+        "sha256": "b6d69b712aa2785ddb412f85e6478e110d8bbfbfdf30cd0ca200699a75db86e4"
+      }
+    },
+    {
+      "name": "_finite_float",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "958198ef002be1b229cac511fb111129105c4ffa",
+        "bytes": 119,
+        "sha256": "2ef2573ddaf06318bbc6a4af652bfd544b9fdf6286524ceb4ca01516936597ee"
+      },
+      "after": {
+        "gitBlob": "958198ef002be1b229cac511fb111129105c4ffa",
+        "bytes": 119,
+        "sha256": "2ef2573ddaf06318bbc6a4af652bfd544b9fdf6286524ceb4ca01516936597ee"
+      }
+    },
+    {
+      "name": "_invalid_constant",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "0da4a5474628f99ec8c8b27ece09daacc53cd5b2",
+        "bytes": 104,
+        "sha256": "5b42180b7f663afc84b346c879ce197b01220f29992a7b92799b20cdadf4e678"
+      },
+      "after": {
+        "gitBlob": "0da4a5474628f99ec8c8b27ece09daacc53cd5b2",
+        "bytes": 104,
+        "sha256": "5b42180b7f663afc84b346c879ce197b01220f29992a7b92799b20cdadf4e678"
+      }
+    },
+    {
+      "name": "_json",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "ae662b60792318c6ce0d898d23ea0b789cf6a517",
+        "bytes": 272,
+        "sha256": "1da1043006bf1a730889f2bc3809a13339a45066ebf829cf7589763e0be86b3d"
+      },
+      "after": {
+        "gitBlob": "ae662b60792318c6ce0d898d23ea0b789cf6a517",
+        "bytes": 272,
+        "sha256": "1da1043006bf1a730889f2bc3809a13339a45066ebf829cf7589763e0be86b3d"
+      }
+    },
+    {
+      "name": "_numeric_identity",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "722f39b4e6e168c3234f625ddcf9429713485249",
+        "bytes": 258,
+        "sha256": "05ab2fb08402ffbcaa236643098849ff473a03eb3ed7a8a5a82607c65d1d83a3"
+      },
+      "after": {
+        "gitBlob": "722f39b4e6e168c3234f625ddcf9429713485249",
+        "bytes": 258,
+        "sha256": "05ab2fb08402ffbcaa236643098849ff473a03eb3ed7a8a5a82607c65d1d83a3"
+      }
+    },
+    {
+      "name": "_owner",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "bdea3d81071d2763ce5ee590442044e7b1ae347b",
+        "bytes": 271,
+        "sha256": "76741edbdad5d22591c999575e1917e5220d730673958bebdd8a72cc3aae7559"
+      },
+      "after": {
+        "gitBlob": "bdea3d81071d2763ce5ee590442044e7b1ae347b",
+        "bytes": 271,
+        "sha256": "76741edbdad5d22591c999575e1917e5220d730673958bebdd8a72cc3aae7559"
+      }
+    },
+    {
+      "name": "_absolute",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "dbc20263bba4dec4f2c0df79f73a5b10db2682a7",
+        "bytes": 415,
+        "sha256": "830d6fffceeb230252f309a2988c7573115f973e82417c5fcbaf225932131299"
+      },
+      "after": {
+        "gitBlob": "dbc20263bba4dec4f2c0df79f73a5b10db2682a7",
+        "bytes": 415,
+        "sha256": "830d6fffceeb230252f309a2988c7573115f973e82417c5fcbaf225932131299"
+      }
+    },
+    {
+      "name": "_raw_pin",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "b348af6d93a6c8ea815053f927e092b48482af93",
+        "bytes": 220,
+        "sha256": "cfa92efe443dd2eff4eda9fa88738109479c4a5a62fb60993430489fe4209b6b"
+      },
+      "after": {
+        "gitBlob": "b348af6d93a6c8ea815053f927e092b48482af93",
+        "bytes": 220,
+        "sha256": "cfa92efe443dd2eff4eda9fa88738109479c4a5a62fb60993430489fe4209b6b"
+      }
+    },
+    {
+      "name": "_original_artifact",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "2e511f19189f3035255e105e25ffd1575a0437fb",
+        "bytes": 867,
+        "sha256": "a179e263b8d3b826c4977592d95cb0899d49951aa8dc47309fc16ecb0e76090e"
+      },
+      "after": {
+        "gitBlob": "2e511f19189f3035255e105e25ffd1575a0437fb",
+        "bytes": 867,
+        "sha256": "a179e263b8d3b826c4977592d95cb0899d49951aa8dc47309fc16ecb0e76090e"
+      }
+    },
+    {
+      "name": "qualify_retained",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "cb9c266ce7ad85e63c8a08ec4c9f8adacba787b4",
+        "bytes": 11216,
+        "sha256": "bffa9fb20f2b61ea0b59edb27444822a2f3504d93a1ed5fb36def1e5b9f85a01"
+      },
+      "after": {
+        "gitBlob": "cb9c266ce7ad85e63c8a08ec4c9f8adacba787b4",
+        "bytes": 11216,
+        "sha256": "bffa9fb20f2b61ea0b59edb27444822a2f3504d93a1ed5fb36def1e5b9f85a01"
+      }
+    },
+    {
+      "name": "validate_manifest",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "10a2e8b3518925b4100cfe6180a5228959ed49d7",
+        "bytes": 5201,
+        "sha256": "cb5045835d38b9a3cb19d6fb32975496022470461c322887a9092e4078ac563e"
+      },
+      "after": {
+        "gitBlob": "10a2e8b3518925b4100cfe6180a5228959ed49d7",
+        "bytes": 5201,
+        "sha256": "cb5045835d38b9a3cb19d6fb32975496022470461c322887a9092e4078ac563e"
+      }
+    },
+    {
+      "name": "_plain",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "726046123f8a0e442cb06e0564c1b80dc84dc830",
+        "bytes": 309,
+        "sha256": "2194ca1ca65d3bf5a88e7e965d9596812f20f2dacd71c76b630f7d6f2acd754e"
+      },
+      "after": {
+        "gitBlob": "726046123f8a0e442cb06e0564c1b80dc84dc830",
+        "bytes": 309,
+        "sha256": "2194ca1ca65d3bf5a88e7e965d9596812f20f2dacd71c76b630f7d6f2acd754e"
+      }
+    },
+    {
+      "name": "Native56PublicInputs.__init__",
+      "unchanged": false,
+      "before": {
+        "gitBlob": "4934160c85ebde7225729870a1f62b5e02c09351",
+        "bytes": 4215,
+        "sha256": "8237011ce22b847e01a21bccaae184f56c8109bfab6fec6bdb861ef1dd42ff53"
+      },
+      "after": {
+        "gitBlob": "d0659a3be6df37b58297ead5b0b568a0fb753c0a",
+        "bytes": 4249,
+        "sha256": "7461112710d84a77f89dea88f6677903f9af21948e4fd7528020209f73032f20"
+      }
+    },
+    {
+      "name": "Native56PublicInputs._tick",
+      "unchanged": false,
+      "before": {
+        "gitBlob": "135587001f68f52ca7e06136f5c296bce46bbfea",
+        "bytes": 628,
+        "sha256": "a80a911797b78d090baf29dfa78ad3012908ed590ecacc7938eaabb1f0ccc109"
+      },
+      "after": {
+        "gitBlob": "e933ddc6852ca3996d04bf0ae035af581b4cdfb5",
+        "bytes": 676,
+        "sha256": "564278ab79ed542dc345ca4342beafbae92c195b71d88a5a3b163ff4ad97e25d"
+      }
+    },
+    {
+      "name": "Native56PublicInputs._fstat",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "5cb14bc019135acbf3ce9bd3266667e72eb86577",
+        "bytes": 94,
+        "sha256": "b1b8a7bb63cfb71f65a05f692497b2aea1ff1e12302a5882991e40e651db388f"
+      },
+      "after": {
+        "gitBlob": "5cb14bc019135acbf3ce9bd3266667e72eb86577",
+        "bytes": 94,
+        "sha256": "b1b8a7bb63cfb71f65a05f692497b2aea1ff1e12302a5882991e40e651db388f"
+      }
+    },
+    {
+      "name": "Native56PublicInputs._stat",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "c3c0fb0e9f3c5fa7080802b68e2c2c5c02c37ac5",
+        "bytes": 551,
+        "sha256": "b55f6476426d73a885370cee196bd04115065716e16f5b90b26b80feecb3ebfa"
+      },
+      "after": {
+        "gitBlob": "c3c0fb0e9f3c5fa7080802b68e2c2c5c02c37ac5",
+        "bytes": 551,
+        "sha256": "b55f6476426d73a885370cee196bd04115065716e16f5b90b26b80feecb3ebfa"
+      }
+    },
+    {
+      "name": "Native56PublicInputs._acquire",
+      "unchanged": false,
+      "before": {
+        "gitBlob": "fab998d3f245f38daeb90822427b340cd06ede2a",
+        "bytes": 524,
+        "sha256": "ad6f5ece438dbcbc7174a1647d0253e79f162a3eab48be4c99f1bd94e0d7e0f8"
+      },
+      "after": {
+        "gitBlob": "8a1a86db66d61e315a7d1e0939edd0cdbb8011ba",
+        "bytes": 1730,
+        "sha256": "95f8af769d3bdecd0f4be6de8e5a86d8e2e421c066091de0ddf9618be96a7ea5"
+      }
+    },
+    {
+      "name": "Native56PublicInputs._release",
+      "unchanged": false,
+      "before": {
+        "gitBlob": "ed0558ac5ed6787a1e64c3e2159613b45387fb85",
+        "bytes": 438,
+        "sha256": "69f01941d460340bc1eb2c7466b262eb217fa5ac40b60ac745b1126328b28dcc"
+      },
+      "after": {
+        "gitBlob": "8dc4091e3b9bda34c6c520b02d001acf8a6800bd",
+        "bytes": 965,
+        "sha256": "9b08fc6fed9eb03ed953c4be9efad56c461ac2fd366bdb0caf3a6c63d384308e"
+      }
+    },
+    {
+      "name": "Native56PublicInputs._cleanup",
+      "unchanged": false,
+      "before": {
+        "gitBlob": "acecff29f4176f212decb059c56d8c9d1a2289ab",
+        "bytes": 437,
+        "sha256": "2709fe7f8035e14b0c0e4da660ac44ed5aaf9e81930f30aa49078220c98a544b"
+      },
+      "after": {
+        "gitBlob": "d789c66588c98473f660302c17bdcf76a594cd5b",
+        "bytes": 849,
+        "sha256": "eaa81a181b1ae972ae50e884b5444695f472daefdcea1d14fe59960ba51dda6f"
+      }
+    },
+    {
+      "name": "Native56PublicInputs._latch",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "fb8c4f1726552cdfe03adc458b5f889b5e251433",
+        "bytes": 180,
+        "sha256": "a8cce984334b6c1d446ac568f637e2a7a6541b945130303c7adecc6ec6d90564"
+      },
+      "after": {
+        "gitBlob": "fb8c4f1726552cdfe03adc458b5f889b5e251433",
+        "bytes": 180,
+        "sha256": "a8cce984334b6c1d446ac568f637e2a7a6541b945130303c7adecc6ec6d90564"
+      }
+    },
+    {
+      "name": "Native56PublicInputs._namespace",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "9b05197863d4b6ae4067921467bb033e128425ce",
+        "bytes": 1041,
+        "sha256": "6ad4df16cbdda7551f34e9ab15464ad354a4f978d308f9f67da6d78e8c431ee4"
+      },
+      "after": {
+        "gitBlob": "9b05197863d4b6ae4067921467bb033e128425ce",
+        "bytes": 1041,
+        "sha256": "6ad4df16cbdda7551f34e9ab15464ad354a4f978d308f9f67da6d78e8c431ee4"
+      }
+    },
+    {
+      "name": "Native56PublicInputs._borrowed_meta",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "ee9ed0c290cf8fdab8788fb4cf63bb9dcc7deb8a",
+        "bytes": 234,
+        "sha256": "589b6c8378d19cd60b09c14c7926d79d87bba5b73f69f0c5edce8b8b6df42dc6"
+      },
+      "after": {
+        "gitBlob": "ee9ed0c290cf8fdab8788fb4cf63bb9dcc7deb8a",
+        "bytes": 234,
+        "sha256": "589b6c8378d19cd60b09c14c7926d79d87bba5b73f69f0c5edce8b8b6df42dc6"
+      }
+    },
+    {
+      "name": "Native56PublicInputs._walk",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "395ae04b1616b44c702bdd8394a457f89258d222",
+        "bytes": 3737,
+        "sha256": "a50208e4777e12aa0a1936ed1d096f110c68913ec3b31e5cac20c1a2638d25f5"
+      },
+      "after": {
+        "gitBlob": "395ae04b1616b44c702bdd8394a457f89258d222",
+        "bytes": 3737,
+        "sha256": "a50208e4777e12aa0a1936ed1d096f110c68913ec3b31e5cac20c1a2638d25f5"
+      }
+    },
+    {
+      "name": "Native56PublicInputs._release_walk",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "06fdcf5a10e0858d456f6b13f21ca517d2617a0b",
+        "bytes": 225,
+        "sha256": "53d0139a813a0ce70a3acb2c469a493ad9f38e28914349ca9cf5dd3d22ee3664"
+      },
+      "after": {
+        "gitBlob": "06fdcf5a10e0858d456f6b13f21ca517d2617a0b",
+        "bytes": 225,
+        "sha256": "53d0139a813a0ce70a3acb2c469a493ad9f38e28914349ca9cf5dd3d22ee3664"
+      }
+    },
+    {
+      "name": "Native56PublicInputs._finish_roots",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "cd63193e8d20a9b48e147ed35956381c6d337e1c",
+        "bytes": 276,
+        "sha256": "087fdd4239aacdc3dd03b9b456eae74853c6ff82ec67fef57f3af6fa253167c1"
+      },
+      "after": {
+        "gitBlob": "cd63193e8d20a9b48e147ed35956381c6d337e1c",
+        "bytes": 276,
+        "sha256": "087fdd4239aacdc3dd03b9b456eae74853c6ff82ec67fef57f3af6fa253167c1"
+      }
+    },
+    {
+      "name": "Native56PublicInputs._finish_leaf",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "a9681c38efd182f93edfd95a619391e8b3a4c374",
+        "bytes": 630,
+        "sha256": "e5afac1a90301a693f038a2199cb9657446b8bc586fea067be6f4ac960b3dda8"
+      },
+      "after": {
+        "gitBlob": "a9681c38efd182f93edfd95a619391e8b3a4c374",
+        "bytes": 630,
+        "sha256": "e5afac1a90301a693f038a2199cb9657446b8bc586fea067be6f4ac960b3dda8"
+      }
+    },
+    {
+      "name": "Native56PublicInputs._leaf_rules",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "a9f964a4086f659ae70b78c238cf3a5a6a5516a3",
+        "bytes": 981,
+        "sha256": "c467f831c6eb19cf5b3c6ddb1a6bc2dc85f86fade94db00b2d5b94e7128bf35e"
+      },
+      "after": {
+        "gitBlob": "a9f964a4086f659ae70b78c238cf3a5a6a5516a3",
+        "bytes": 981,
+        "sha256": "c467f831c6eb19cf5b3c6ddb1a6bc2dc85f86fade94db00b2d5b94e7128bf35e"
+      }
+    },
+    {
+      "name": "Native56PublicInputs._read_chunk",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "fa8a2e99dedc73d266372e2552f6aa5fc490a2e7",
+        "bytes": 630,
+        "sha256": "a435c225f1dd6ec5bcca9e2b01951c0f13dc823984071c7be331b458f1c359b4"
+      },
+      "after": {
+        "gitBlob": "fa8a2e99dedc73d266372e2552f6aa5fc490a2e7",
+        "bytes": 630,
+        "sha256": "a435c225f1dd6ec5bcca9e2b01951c0f13dc823984071c7be331b458f1c359b4"
+      }
+    },
+    {
+      "name": "Native56PublicInputs._stream",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "9f9d073088bccfdc744496d8d06d2b822201e3b9",
+        "bytes": 1480,
+        "sha256": "ecb736e17a39aa678f02e2ac2c8cb0566f2a1215e4b049b8c1cc73d97a6a642d"
+      },
+      "after": {
+        "gitBlob": "9f9d073088bccfdc744496d8d06d2b822201e3b9",
+        "bytes": 1480,
+        "sha256": "ecb736e17a39aa678f02e2ac2c8cb0566f2a1215e4b049b8c1cc73d97a6a642d"
+      }
+    },
+    {
+      "name": "Native56PublicInputs._observe",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "2294edf9f2011bec7c360c7921e983c62b09a294",
+        "bytes": 2859,
+        "sha256": "173df0d61880e7215b249525c9d59476f15195eadb12c8e5a69407486a5bfffb"
+      },
+      "after": {
+        "gitBlob": "2294edf9f2011bec7c360c7921e983c62b09a294",
+        "bytes": 2859,
+        "sha256": "173df0d61880e7215b249525c9d59476f15195eadb12c8e5a69407486a5bfffb"
+      }
+    },
+    {
+      "name": "Native56PublicInputs._make_row",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "c596cf4bf48d3bbc24e52b74c82472b1cb305b47",
+        "bytes": 1061,
+        "sha256": "c4e9bdf74bc3a10a64924a8258aa5602afc77abc1e4f58e3388d0ddde520a374"
+      },
+      "after": {
+        "gitBlob": "c596cf4bf48d3bbc24e52b74c82472b1cb305b47",
+        "bytes": 1061,
+        "sha256": "c4e9bdf74bc3a10a64924a8258aa5602afc77abc1e4f58e3388d0ddde520a374"
+      }
+    },
+    {
+      "name": "Native56PublicInputs._row_copy",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "96e7e032da95529e0a50e289af73b41eab7ff2ca",
+        "bytes": 251,
+        "sha256": "ef0a167ed167f690efa5699fe6c9cebb05b986255d0aa20aad4b102e0d0d7308"
+      },
+      "after": {
+        "gitBlob": "96e7e032da95529e0a50e289af73b41eab7ff2ca",
+        "bytes": 251,
+        "sha256": "ef0a167ed167f690efa5699fe6c9cebb05b986255d0aa20aad4b102e0d0d7308"
+      }
+    },
+    {
+      "name": "Native56PublicInputs._begin",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "c7ad94d3790eeeeaecd4a06aeec16979afa785fa",
+        "bytes": 295,
+        "sha256": "564d5cbdd1ebf573ea74bbbe7b157be51c3738a589aca8552274d894f32cd40d"
+      },
+      "after": {
+        "gitBlob": "c7ad94d3790eeeeaecd4a06aeec16979afa785fa",
+        "bytes": 295,
+        "sha256": "564d5cbdd1ebf573ea74bbbe7b157be51c3738a589aca8552274d894f32cd40d"
+      }
+    },
+    {
+      "name": "Native56PublicInputs._ready_path",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "6d78d1d50a1be3b00e1bf518972da485566d21c0",
+        "bytes": 190,
+        "sha256": "0d3281700542089c237923911fd0a8b5f25c02dd5b15a0a42d7acb83eb3c64b5"
+      },
+      "after": {
+        "gitBlob": "6d78d1d50a1be3b00e1bf518972da485566d21c0",
+        "bytes": 190,
+        "sha256": "0d3281700542089c237923911fd0a8b5f25c02dd5b15a0a42d7acb83eb3c64b5"
+      }
+    },
+    {
+      "name": "Native56PublicInputs.admit_all",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "807b5ce95de87f99a85bb4e73af72c31fae4be03",
+        "bytes": 1314,
+        "sha256": "aed97c50c43d32197d53769b3972c92dab2d63844332f0996f75d1c1d8e464a0"
+      },
+      "after": {
+        "gitBlob": "807b5ce95de87f99a85bb4e73af72c31fae4be03",
+        "bytes": 1314,
+        "sha256": "aed97c50c43d32197d53769b3972c92dab2d63844332f0996f75d1c1d8e464a0"
+      }
+    },
+    {
+      "name": "Native56PublicInputs.read",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "509ed26519854e69121235fa42f727f9ea452765",
+        "bytes": 859,
+        "sha256": "b737f8147cc37dcbaa451b1cdcce8ed5d3b8ce44d1542624e4cb634cc04161e3"
+      },
+      "after": {
+        "gitBlob": "509ed26519854e69121235fa42f727f9ea452765",
+        "bytes": 859,
+        "sha256": "b737f8147cc37dcbaa451b1cdcce8ed5d3b8ce44d1542624e4cb634cc04161e3"
+      }
+    },
+    {
+      "name": "Native56PublicInputs.file",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "99a29c49c4241b9f6bd1e8db468c2faf74a86c58",
+        "bytes": 312,
+        "sha256": "9b96ba3631d6160f4b5563eee5b57b229729fead239d2d490529137b9411b1f4"
+      },
+      "after": {
+        "gitBlob": "99a29c49c4241b9f6bd1e8db468c2faf74a86c58",
+        "bytes": 312,
+        "sha256": "9b96ba3631d6160f4b5563eee5b57b229729fead239d2d490529137b9411b1f4"
+      }
+    },
+    {
+      "name": "Native56PublicInputs.tool",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "94bad23c750a050985fd5e044a6ebce321794ca0",
+        "bytes": 466,
+        "sha256": "71c9330933a94d36aa07b7a3613efd874e237930e54e0e76ad15655ba88cd910"
+      },
+      "after": {
+        "gitBlob": "94bad23c750a050985fd5e044a6ebce321794ca0",
+        "bytes": 466,
+        "sha256": "71c9330933a94d36aa07b7a3613efd874e237930e54e0e76ad15655ba88cd910"
+      }
+    },
+    {
+      "name": "Native56PublicInputs.audit",
+      "unchanged": true,
+      "before": {
+        "gitBlob": "65bca99321079fee00ae98bedfee52479de3f622",
+        "bytes": 1758,
+        "sha256": "b7270a5288b2732b6fe53395f74b61be3b221c2f2b25a77c45eb05bc8f14adcd"
+      },
+      "after": {
+        "gitBlob": "65bca99321079fee00ae98bedfee52479de3f622",
+        "bytes": 1758,
+        "sha256": "b7270a5288b2732b6fe53395f74b61be3b221c2f2b25a77c45eb05bc8f14adcd"
+      }
+    },
+    {
+      "name": "Native56PublicInputs.summary",
+      "unchanged": false,
+      "before": {
+        "gitBlob": "81c703cc1b03ebee6765b1d43bf1156c9da1078e",
+        "bytes": 1846,
+        "sha256": "8e43b3d9228f79eb0159983da9219a94bb18e82274aea0e90997535baf2f7742"
+      },
+      "after": {
+        "gitBlob": "3e723ce9d4fc56cd4ec0b059f7c9d839dd2ca6f1",
+        "bytes": 2313,
+        "sha256": "090330fad5ef3f3911f5c4553bc5c15c73590f69f188c13b683fcb6f0407f944"
+      }
+    },
+    {
+      "name": "Native56PublicInputs.close",
+      "unchanged": false,
+      "before": {
+        "gitBlob": "65dcf5e08375ca4b3834de3bc20ead3e6d363e79",
+        "bytes": 482,
+        "sha256": "a25996b3d2967fb1eadd851477632720a94750ef795732fe9e5aac39ed2245da"
+      },
+      "after": {
+        "gitBlob": "38889cce1a2f3e6eb9b045592bb5ac3ac6d6419e",
+        "bytes": 613,
+        "sha256": "196a06c6037199b70f3f1ec4cd2e2297ed2426ecae9096a2a219051318e33750"
+      }
+    }
+  ],
+  "boundaries": {
+    "registration": "Allocate the complete emergency custody record before os.open. Signals remain blocked through ownership registration. On dictionary-registration failure explicitly attempt one close; if it raises, retain the emergency slot, record the error, mark failure and never close that numeric FD again.",
+    "normalClose": "Mark uncertain before os.close; delete registration only on a normal close return. An exception records bounded closeErrors and marks failure while retaining custody. Cleanup skips every uncertain close.",
+    "provedClosure": "ownedDescriptors counts normal plus emergency custody. uncertainDescriptorCloses is explicit. allOwnedDescriptorsClosed and closed require no custody and no close errors. No uncertainty can be relabeled closed.",
+    "bounds": "The unchanged eight-custody ceiling includes the emergency slot. No observation/open/read checkpoint was added or removed. No payload/source/namespace/deadline/operation cap changes.",
+    "housekeeping": "Metadata observations, opens and payload reads retain their existing preguards. Signal masks, descriptor inheritance bookkeeping and bounded close/cleanup do not independently increment the operation counter; cleanup remains available after a failed normal work guard.",
+    "publicApi": "All method signatures and read/file initial-admission proof rows remain exact. Summary adds explicit uncertain/proved-closure fields only.",
+    "runtime": "No Python parsing/import, construction, host calls, public payload reads, child, compiler or test."
+  },
+  "guardForecastUnchanged": {
+    "rows": 4691,
+    "sumAbsoluteComponents": 43963,
+    "perPass": 611994,
+    "threePasses": 1835982,
+    "cap": 2000000,
+    "otherConstructorAndReadOperationsRemainCharged": true
+  },
+  "preserved": [
+    "f4ad5dac69964ce2e51ebcd9f4fb45fa5c3628c6",
+    "54452ace8620519c76e3200b80f900d07e99395a",
+    "f41763eed6bf67eab745994f5c0ea50eba757fed",
+    "aafcae99b5f2ca21ff23dca9c83a9744188ceddc"
+  ]
+}

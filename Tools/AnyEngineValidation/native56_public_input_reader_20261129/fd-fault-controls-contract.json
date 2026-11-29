@@ -1,0 +1,108 @@
+{
+  "schema": "pinkha-native56-public-input-fd-synthetic-worker-contract-v1",
+  "status": "SOURCE_ONLY_UNPARSED_UNRUN_ROOT_EXECUTION_REQUIRED",
+  "worker": {
+    "gitBlob": "af84914bc90ee1b279b30c3c2462c5774c8d8745",
+    "bytes": 95059,
+    "sha256": "5f50d06c598387c8e83730e256532fa9d34c3b8deddadbceaa7084a8fde8c242"
+  },
+  "production": {
+    "gitBlob": "4b7902261d7b703eaeb5698975e13f4abc6685c7",
+    "bytes": 60504,
+    "sha256": "93152e8469555ae344fd935957cf26b41cb283264d58792286e34b395d3d9338"
+  },
+  "correction": {
+    "gitBlob": "01aeaf7f2a65b29ca6386af2791978cf532065b0",
+    "bytes": 33555,
+    "sha256": "334c79837df962b16b019f7c16b8ff7cade87a1dd70aaa7250e086dba3dbbb90"
+  },
+  "correctedApi": {
+    "gitBlob": "0ac45b0105622e56b415feeb1d5f66012a378e0f",
+    "bytes": 13378,
+    "sha256": "d7caa9e4d82ce7f863b7ad0304c806eff26800ac365e4d611cc797cd34718110"
+  },
+  "preservedFinding": {
+    "gitBlob": "aafcae99b5f2ca21ff23dca9c83a9744188ceddc",
+    "bytes": 5146,
+    "sha256": "57eb25199f2db3eec260e850441319aaef977bf3ad6c843c8bf536afd44df841"
+  },
+  "runtimeScope": {
+    "source": "The exact60504-byte fixed production module is embedded as canonical base64, verified by length/SHA256/Git-blob before compile/exec in memory. Module imports resolve only to already-loaded standard modules or the two synthetic os/signal objects. No source/path input is read from the host.",
+    "instances": "Actual Native56PublicInputs.__new__ only, with explicit minimal state. Its real constructor, manifest/capsule parsers and public input methods are not invoked. Actual _acquire/_release/_cleanup/_latch/_tick/summary/close method bodies execute unchanged.",
+    "physical": "All reader os.open/close/set_inheritable and ownership signal-mask calls are fake operations on integer IDs100+. No real target descriptor, borrowed root, filesystem payload, configuration, child, GNU or native operation is performed. Ordinary interpreter standard-library loading is outside target-input scope.",
+    "exceptions": "Dictionary insertion raises a dedicated MemoryError subclass. Close deliberately removes the synthetic live FD before raising to model uncertain completion and the danger of retrying a reused number. Inheritance and signal restoration each have distinct injected exceptions.",
+    "sourceEmbeddingIndependentlyWholeJoined": true
+  },
+  "limits": {
+    "absoluteWallSeconds": 8,
+    "addressSpaceBytes": 268435456,
+    "cpuSeconds": 6,
+    "fileSizeBytes": 0,
+    "coreBytes": 0,
+    "openFileLimit": 32,
+    "limitsNeverRaised": true,
+    "stdoutBytes": 16384,
+    "cases": 7,
+    "deadlineThroughFinalStdout": true,
+    "postFlushDeadlineRequired": true,
+    "originalToolExitZeroRequired": true
+  },
+  "cases": [
+    {
+      "name": "registration_failure_closes_once",
+      "expected": "Actual _acquire receives an open result, registry insertion raises, exact one close returns, emergency and ordinary custody empty; _latch/close do not repeat the close."
+    },
+    {
+      "name": "registration_and_close_failure_retains_custody",
+      "expected": "Registration exception remains primary; emergency slot and closeErrors retain the uncertain close, failed=true, two later cleanup/close calls never re-close the numeric FD; owned1/uncertain1/closed=false."
+    },
+    {
+      "name": "normal_close_failure_retains_custody",
+      "expected": "Actual normal _release records uncertainty and failure without popping custody; repeated cleanup/close performs no second close; owned1/uncertain1/closed=false."
+    },
+    {
+      "name": "successful_cleanup_closes_owned_only",
+      "expected": "Two synthetic opens100/101 close exactly once; all three synthetic borrowed roots3/4/5 remain untouched; repeated close is idempotent."
+    },
+    {
+      "name": "borrowed_root_close_refuses",
+      "expected": "Actual borrowed-root guard refuses before any close; no target open or close is modeled."
+    },
+    {
+      "name": "pending_mask_restore_failure_keeps_open_owned",
+      "expected": "Exception on the unblock/restore boundary occurs after registration; open result remains owned before latch, then actual cleanup closes it exactly once."
+    },
+    {
+      "name": "inheritance_failure_keeps_open_owned",
+      "expected": "Post-registration inheritance exception leaves its opened FD owned; actual latch/cleanup closes it exactly once."
+    }
+  ],
+  "result": {
+    "statusRequired": "PASS_SYNTHETIC_FD_CONTROLS_ONLY",
+    "allSevenOrderedCaseRowsRequired": true,
+    "perCaseEvidence": [
+      "opens",
+      "closeCalls",
+      "ownedDescriptors",
+      "uncertainDescriptorCloses",
+      "allOwnedDescriptorsClosed",
+      "readerFailed",
+      "readerClosed",
+      "closeErrors",
+      "operationCount"
+    ],
+    "originalFrameAndJobRequired": true,
+    "failClosed": "Any missing assertion, unexpected exception, bound or final-output failure is not a passing control set. No result may become public-input/native/fixture/runtime acceptance."
+  },
+  "sourcePreparation": {
+    "pureV8WholeEmbeddingJoin": true,
+    "pythonParse": false,
+    "pythonImport": false,
+    "sourceExecution": false,
+    "hostCall": false,
+    "physicalFilesRead": false,
+    "sourceBytes": 95059,
+    "templateBytes": 14272,
+    "embeddedProductionBytes": 60504
+  }
+}

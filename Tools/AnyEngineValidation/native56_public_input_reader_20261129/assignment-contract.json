@@ -1,0 +1,152 @@
+{
+  "schema": "pinkha-native56-public-input-reader-implementation-contract-v1",
+  "status": "SOURCE_IMPLEMENTATION_ASSIGNMENT_NO_PARSE_HOST_OR_RUNTIME_ADMISSION",
+  "owner": "E /root/cutover owns the aggregate native56 controller; C /root/migration owns only one new source-only public-input reader file under this closed interface.",
+  "sourceFile": "native56_public_inputs.py",
+  "exactInputs": {
+    "manifest": {
+      "gitBlob": "eeb50818e9e1365062e141a595630370cc54dd75",
+      "bytes": 2232149,
+      "sha256": "c7ea36b944c7d61480941d43682f86febff07334e3ce4313ecd8b9d6c4abc5a2"
+    },
+    "retainedCapsule": {
+      "gitBlob": "c73e6df109016feb36308aba87b7f3a06f7ccb5a",
+      "bytes": 1531070,
+      "sha256": "cddcffcdb4186a791a54a2f69a2c64affc6a888aa67a59c90591e071d787f004"
+    },
+    "modelReader": {
+      "gitBlob": "b17d07b9ac1a1c0099c5b1cc7cdd54988b65ba9e",
+      "bytes": 54651,
+      "sha256": "a683c98d0197a71904b05f5ae093c9ccc6a17174a8d2d6aae003a4657a20838a"
+    },
+    "modelConstructionQualification": {
+      "gitBlob": "31f7a5b6ba239fcbc0efcbb58b45900c2ffc8f30",
+      "bytes": 19417,
+      "sha256": "d2fb0e3fdc94af997d0ed1203fe218b7078ead11d00026b8d8e4f482bfe3d266"
+    },
+    "previouslyReviewedDescriptorPattern": {
+      "gitBlob": "0ebfbe55efef2c82a0c057bf955dc0b4895f4047",
+      "bytes": 36783,
+      "sha256": "7a9103ecf224a886dd27210461b0b7eca1dbda6b8a1e10ed791be00805b4f099"
+    },
+    "descriptorPatternPeer": {
+      "gitBlob": "05da55eb613a43f35b69c11ea99b7e0f7d5dfcdf",
+      "bytes": 15187,
+      "sha256": "d921c101d415a4856b5da9ef474aa878be0e9358e94aca9d8b0568103bcab490"
+    }
+  },
+  "counts": {
+    "uniqueRows": 4691,
+    "directRows": 4554,
+    "externalModuleRows": 124,
+    "goTools": 6,
+    "assemblySupportRows": 5,
+    "standardModuleRows": 2,
+    "knownRetainedRows": 1312,
+    "newByteAdmissionRows": 3379,
+    "excludedProjectDirectRows": 562,
+    "byRoot": {
+      "goroot": 1448,
+      "module": 3243
+    }
+  },
+  "implementationBoundary": [
+    "Read only the manifest's exact 4,691 public absolute file paths. The 4,554 external direct source rows, 124 effective module GoMod rows, six exact Go tools, five exact GOROOT assembler support headers and two standard-module metadata files are distinct declared kinds; each path appears once.",
+    "Do not read the 562 project direct source paths or the 1,724 staged project source files through this class. Existing source custody and owned-build-files components retain that scope.",
+    "Do not create or consume another GNU5Observation, alter its Reader budget, discover GNU libraries/headers, read caches/fixtures, scan directories, spawn a child, import or execute external source, write any file, modify permissions or delete anything.",
+    "E retains current assembly-include proof, generated Cgo source/header qualification, all actual compile/test/f9 calls, generated-main preparation, cache origin/release, all original runtime/resource gates and aggregate finalization.",
+    "The old capture's 60/67/66 include proof is retained only as historical evidence. The current source union declares 74 assembler files and ten direct headers; the current include proof remains separately required. Reject any caller path outside this manifest rather than extend it."
+  ],
+  "constructor": {
+    "signature": "Native56PublicInputs(root_fds, root_identities, manifest_raw, retained_capsule_raw, deadline, checkpoint)",
+    "root_fds": "Exactly {root: fd, goroot: fd, module: fd}; borrowed current read-only directory descriptors supplied by the same aggregate owner. They must be distinct, non-inheritable, physical and bound to '/', the exact GOROOT and exact module root.",
+    "root_identities": "Exactly the same three keys, each an actual current full11 canonical nonnegative decimal-string vector. fstat and an anchored named-root walk must join the supplied actual descriptors. Retained root first-five owners in the manifest remain mandatory; no fabricated future inode, broad owner wildcard, or root path substitution.",
+    "manifest_raw": "bytes whose whole length/SHA256/Git identity is pinned by this contract; duplicate keys, non-finite values, extra keys or noncanonical declared path rows refuse.",
+    "retained_capsule_raw": "bytes of the exact pinned capsule. Each original UTF-8 string is separately length/SHA256/Git joined before exact-integer JSON parsing. The original numeric nanosecond identities must never pass through a float reconstruction.",
+    "deadline": "The aggregate owner's original absolute monotonic main deadline; constructor must not reset or extend it. The same deadline still bounds all final input audits. The aggregate finalization allowance is not an extra public-payload allowance.",
+    "checkpoint": "The same no-argument aggregate resource/time/phase guard; it returns None or raises. Invoke before each operation/read chunk and after completed observations. A raised guard permanently fails this reader; cleanup still closes its own bounded descriptor set.",
+    "constructionEffects": "No payload reads before all manifest/capsule/schema/owner validation. Metadata descriptor validation is allowed only through the declared borrowed roots. The class does not assume that receipt bodies alone authorize execution."
+  },
+  "retainedQualification": [
+    "Require exact successful original tool 142d3e8f99968dbc3386b228fb97f2de5c3ce09e, its exact stdout 84f7000d4cf98390fa8240b7be4c81f43ae97a28, primary ef39327a781edde80eaef52a87cad83d35c053fc, terminal 12492c0cb6e8753cdb9097bd2e5b1ab7d6d37d84 and Root qualification 826107dfad88876b4787105c70adc599b08f1075 from the capsule.",
+    "Require original provider ok=true, returncode=0 and exact output/stdout bytes; the real provider was python3 -c runpy, not an invented -I/-B invocation. Join stdout primary/terminal whole pins, paths and exact identities to the retained artifacts and Root qualification, all final source/control/input flags, zero children/compiler/test counts and preserved provisional terminal status.",
+    "Require primary's exact 11 identity fields dev,ino,mode,uid,gid,nlink,size,blocks,atime_ns,mtime_ns,ctime_ns, unique 2,141 input paths, complete lengths/hashes and the known exact count/source membership declarations. All 1,312 manifest retainedBytePins must equal the corresponding original primary rows; rows with retainedPath=null receive no old byte credit.",
+    "The original Root qualification closes original capture custody and reuse derivation. This reader does not reread all historical provenance controls or claim a fresh rerun. It qualifies only the fixed retained raw originals and then the current physical files it actually observes.",
+    "Current leaf full11 equality with the retained primary, including atime, permits reuse of that row's exact original byte SHA/length. Any initial full11 difference requires a fresh complete NOATIME whole hash; an old row must retain its old exact byte SHA/length and declared expected mode. This is fresh byte verification, not a timestamp exception.",
+    "A newly declared path with no retained row requires a fresh complete whole hash and current full11 evidence. It must be reported as a new byte witness; no historical semantic/source snapshot or Git-body witness is invented.",
+    "After first successful admission the current full11 becomes fixed for this owner instance. Subsequent per-command and final audits refuse every full11 change; they do not silently rehash/rebase a changed build input or omit atime."
+  ],
+  "physicalRules": [
+    "Walk components with O_NOFOLLOW|O_DIRECTORY|O_NOATIME, open leaves O_RDONLY|O_NOFOLLOW|O_NOATIME|O_NONBLOCK, require physical regular single-link files and exact known expected modes where the retained primary provides one. Go tools must be executable regular files without set-ID bits; ordinary newly admitted files must have no set-ID bits or world-write permission.",
+    "GOROOT leaves must match its fixed uid/gid 1001:1002 and module-root leaves uid/gid 0:0, as established by the retained roots. Known ancestor first-five identities from the manifest must be rejoined. New descendants receive current before/open/after/named full metadata and are anchored to the verified fixed root, not a fabricated prior identity.",
+    "For each actual leaf access retain before/open/after/named full11 and the actual descriptor lineage. Match the registered root owner in the lineage used by the leaf open as well as the absolute named-root checks. A second fresh path walk alone does not substitute for binding that actual lineage.",
+    "Directory full11 is checked within each observation. Shared ancestor directory timestamps may legitimately vary across separate observations; preserve first-five physical ownership across the owner lifetime, and never treat an ancestor timestamp variation as a leaf full11 waiver.",
+    "Mask SIGALRM, SIGTERM and SIGINT only across descriptor open/register and close/remove bookkeeping; do not disarm a deadline to skip the owner guard. Restore masks in finally, and close every owned descriptor on success and failure. Borrowed descriptors remain borrowed and open.",
+    "Every os.read/os.pread request, including an EOF probe, must be prospectively allowed under the remaining per-file and cumulative payload budget before the syscall. Charge actual returned bytes afterward. Stream large tool hashes; never aggregate a whole 128 MiB tool in memory.",
+    "Keep failed opened-leaf metadata in a bounded pending ledger for final cleanup/audit attribution; it is never admitted byte or executable authority. A failed class cannot resume, retry, create output or grant success."
+  ],
+  "limits": {
+    "sourceOfLimits": "New reader-local upper bounds inside the unchanged aggregate owner, not a host execution grant or lower resource floor.",
+    "manifestBytesMax": 4194304,
+    "capsuleBytesMax": 2097152,
+    "totalControlBytesMax": 6291456,
+    "declaredPaths": 4691,
+    "borrowedFDs": 3,
+    "ownedFDsMax": 8,
+    "operationsMax": 2000000,
+    "pathBytesMax": 4096,
+    "componentDepthMax": 32,
+    "readChunkBytesMax": 131072,
+    "ordinaryFileBytesMax": 8388608,
+    "goToolBytesMax": 134217728,
+    "cumulativePublicPayloadBytesMax": 536870912,
+    "returnedWholeBodyBytesMax": 8388608,
+    "resettingAllowance": false,
+    "wholeToolBodyReturn": false,
+    "namespaceScan": false,
+    "time": "Only supplied original main deadline and checkpoint; no independent renewed window.",
+    "memory": "Class must stream payload hashing and return at most one bounded requested source body per call; global owner address-space/RSS/FD/CPU caps remain mandatory.",
+    "evidence": "No artifacts are written by this class. All returned proof rows count against aggregate owner serialization/output limits when the owner retains them."
+  },
+  "returnRow": {
+    "schema": "pinkha-native56-public-input-file-v1",
+    "closedKeys": [
+      "schema",
+      "path",
+      "root",
+      "relativePath",
+      "kinds",
+      "contexts",
+      "metadataFields",
+      "bytes",
+      "sha256",
+      "gitBlob",
+      "metadata11",
+      "lineage",
+      "byteAdmission",
+      "retainedBasis"
+    ],
+    "gitBlob": "40-hex Git blob hash only when the class actually streamed the complete current file, including the 'blob <bytes>\\0' prefix. Null for metadata-only retained byte reuse; do not infer a Git blob from a SHA256.",
+    "metadata11": "Actual current canonical decimal strings, exact 11-field order.",
+    "lineage": "Actual observed named directory rows {path,metadata11}; no raw descriptor numbers are serialized.",
+    "byteAdmission": "Exactly RETAINED_SUCCESSFUL_CAPTURE_CURRENT_FULL11_EXACT, FRESH_WHOLE_HASH_MATCHES_RETAINED_BYTES, or FRESH_WHOLE_HASH_NEW_DECLARED_INPUT.",
+    "retainedBasis": "Null for new inputs; otherwise closed {primaryPin, path, bytes, sha256} referencing the exact retained capsule primary.",
+    "ownership": "Every returned list/dictionary is a fresh owned plain-JSON copy. Caller mutation must not alter internal membership, identities, counters or subsequent audits."
+  },
+  "methods": {
+    "admit_all": "admit_all() exactly once; process all 4,691 rows in manifest order. Return summary() only after all complete. Never accept a selected subset as complete closure.",
+    "read": "read(path, maximum) -> (raw_bytes, proof_row). After admit_all only; path already declared/admitted and not a go-tool kind; maximum is a positive integer <=8 MiB. Perform another complete current whole read and hash, require exact admitted full11 and byte SHA/length, charge all returned bytes against the same lifetime budget, return owned bytes plus the closed row. This does not relabel the initial byteAdmission.",
+    "file": "file(path) -> proof_row. After admit_all only; recheck actual current full11/lineage and return an owned copy of the previously admitted row without payload read. Path must be an exact declared string.",
+    "tool": "tool(path) -> proof_row. Same as file but path must be one of the exact six go-tool declarations. A tool byte row is not a process/exec or native acceptance receipt.",
+    "audit": "audit(paths=None) -> plain-JSON audit summary. None means all rows; otherwise a unique finite subset of exact declared admitted paths, in manifest order. Recheck current full11 and root/lineage ownership; do not expand scope, rebase or reread payload to forgive changes. Aggregate owner must call complete all-row audit before and after the serial native run.",
+    "summary": "summary() -> owned plain JSON with manifest/capsule pins, admitted/new/reused/rehash counts, cumulative bytes, operations, current failure state and bounded pending-leaf attribution. No synthetic standalone runtime success field.",
+    "close": "close() closes only owned descriptors, is idempotent, never closes borrowed root_fds and never deletes or mutates any path."
+  },
+  "mandatoryAggregateJoins": [
+    "Owner must bind manifest and capsule as exact loaded controls, pass actual physical borrowed roots, and keep public reader fatal failures fatal through final overall status.",
+    "Current source stage and complete source-byte map, four exact model contexts/selection, 74-file assembly include proof and generated-main/Cgo bytes remain E-owned.",
+    "One existing GNU5Observation verify_before/verify_after pair and its 64 MiB control-read budget remain distinct; this class never grants GNU/os-user authority.",
+    "Native117/Swift23/current T2 owner release and all unchanged ROOT/DEV/memory/output/cache-growth/time controls remain mandatory and currently unadmitted.",
+    "Do not use the source contract to upload, parse, execute or run metadata/tests. Return immutable source, exact derivation/inverse if adapting an existing helper, and a concise source-only API/limitations report."
+  ]
+}
