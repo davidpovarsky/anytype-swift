@@ -16,6 +16,7 @@ import os
 from pathlib import Path, PurePosixPath
 import plistlib
 import re
+import shlex
 import shutil
 import signal
 import stat
@@ -639,6 +640,196 @@ def product_inventory(base):
     return rows
 
 
+def retain_compiler_file(path, destination, allowed_root, state):
+    """Retain one actual small input; the original path remains provenance."""
+    remaining("compiler-retention:" + str(path), limit=state["deadline"])
+    require(shutil.disk_usage(ROOT).free >= FLOOR, "Compiler retention emergency floor")
+    path, allowed_root = Path(path), physical(allowed_root, directory=True)
+    require(path.is_absolute() and path.is_relative_to(allowed_root) and path != allowed_root,
+            "Compiler original is outside its exact permitted subtree")
+    data = read_regular(path, 4 * 1024 ** 2)
+    state["files"] += 1
+    state["bytes"] += len(data)
+    require(state["files"] <= 4096 and state["bytes"] <= 32 * 1024 ** 2,
+            "Finite compiler-original retention bound exceeded")
+    destination = Path(destination)
+    require(destination.is_relative_to(EVIDENCE / "compiler-originals"),
+            "Compiler retention destination escaped evidence")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    physical(destination.parent, directory=True)
+    fd = os.open(destination, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    try:
+        with os.fdopen(fd, "wb", closefd=False) as stream:
+            require(stream.write(data) == len(data), "Incomplete compiler-original write")
+            stream.flush()
+            os.fsync(stream.fileno())
+    finally:
+        os.close(fd)
+    retained = read_regular(destination, 4 * 1024 ** 2)
+    require(retained == data, "Retained compiler-original bytes differ")
+    original_mode = stat.S_IMODE(path.lstat().st_mode)
+    remaining("compiler-retention-complete:" + str(path), limit=state["deadline"])
+    return {"originalPath": str(path), "bytes": len(data),
+            "sha256": hashlib.sha256(data).hexdigest(), "originalMode": original_mode,
+            "retained": {"path": str(destination), "bytes": len(retained),
+                         "sha256": hashlib.sha256(retained).hexdigest()}}, data
+
+
+def retain_generated_ui_project(project, stage):
+    """Copy the finite generated project before/after without rewriting it."""
+    require(stage in ("before", "after"), "Fixed UI project retention role required")
+    project = physical(project, directory=True)
+    require(project == ROOT / "ui-source/PinkhaStage1Acceptance/PinkhaPrebuiltUI.xcodeproj",
+            "Only the actual original-generator project is retained")
+    state = {"deadline": min(DEADLINE, time.monotonic() + 120), "files": 0, "bytes": 0}
+    rows, directories, pending, visits = [], [], [project], 0
+    while pending:
+        parent = pending.pop()
+        physical(parent, directory=True)
+        remaining("ui-project-directory", limit=state["deadline"])
+        with os.scandir(parent) as stream:
+            entries = sorted(stream, key=lambda item: item.name)
+        visits += len(entries)
+        require(visits <= 4096, "Generated project entry bound exceeded")
+        for entry in entries:
+            remaining("ui-project-entry", limit=state["deadline"])
+            path = Path(entry.path)
+            meta = entry.stat(follow_symlinks=False)
+            relative = path.relative_to(project).as_posix()
+            require(not stat.S_ISLNK(meta.st_mode), "Generated project symlink refused")
+            if stat.S_ISDIR(meta.st_mode):
+                directories.append({"path": relative, "mode": stat.S_IMODE(meta.st_mode)})
+                pending.append(path)
+            else:
+                require(stat.S_ISREG(meta.st_mode), "Generated project nonregular input refused")
+                row, _ = retain_compiler_file(path,
+                    EVIDENCE / "compiler-originals" / ("ui-project-" + stage) / relative,
+                    project, state)
+                rows.append({"path": relative, **row})
+    require(any(row["path"] == "project.pbxproj" for row in rows)
+            and any(row["path"] == "xcshareddata/xcschemes/PinkhaPrebuiltUI.xcscheme" for row in rows),
+            "Original generated project and scheme must both be present")
+    result = {"schema": "pinkha-hosted-generated-ui-project-originals-v1",
+              "status": "RETAINED_ORIGINAL_BYTES_NOT_RUNTIME_ACCEPTANCE",
+              "sourceCommit": EXPECTED, "originalRoot": str(project), "stage": stage,
+              "generatorSHA256": UI_GENERATOR_SHA, "files": sorted(rows, key=lambda row: row["path"]),
+              "directories": sorted(directories, key=lambda row: row["path"]),
+              "retainedBytes": state["bytes"], "testsExecuted": 0}
+    return write(EVIDENCE / ("generated-ui-project-" + stage + ".json"), result), result
+
+
+def retain_actual_compiler_inputs(label, derived, compiled_root, required_paths, source_snapshot):
+    """Preserve whole target FileLists reached by actual original swiftc lines."""
+    require(label in ("app", "ui"), "Fixed compiler retention role required")
+    module = "AnytypeTests" if label == "app" else "PinkhaStage1AcceptanceUITests"
+    derived, compiled_root = physical(derived, directory=True), physical(compiled_root, directory=True)
+    require(derived == (APP_DERIVED if label == "app" else ROOT / "ui-derived")
+            and compiled_root == (SOURCE if label == "app" else ROOT / "ui-source"),
+            "Actual compiler/source subtree differs")
+    require(required_paths and len(required_paths) == len(set(required_paths)),
+            "Complete unique selected source paths required")
+    required_sources = []
+    for name in sorted(required_paths):
+        relative = PurePosixPath(name)
+        require(not relative.is_absolute() and relative.as_posix() == name
+                and ".." not in relative.parts and name.endswith(".swift"),
+                "Unsafe selected compiler source")
+        original, actual = SOURCE / name, compiled_root / name
+        original_data, actual_data = read_regular(original), read_regular(actual)
+        pin = {"bytes": len(actual_data), "sha256": hashlib.sha256(actual_data).hexdigest()}
+        require(original_data == actual_data and pin == source_snapshot["files"][name],
+                "Actual selected compiler input differs from the immutable source snapshot")
+        required_sources.append({"repositoryPath": name, "compiledPath": str(actual), **pin})
+    state = {"deadline": min(DEADLINE, time.monotonic() + 120), "files": 0, "bytes": 0}
+    log = EVIDENCE / "commands" / label / "original.log"
+    physical(log)
+    outcomes = [row for row in COMMANDS if row["name"] == label]
+    require(len(outcomes) == 1 and outcomes[0]["status"] == "PASS_EXIT_0"
+            and outcomes[0]["ownedGroupAbsent"] is True and not outcomes[0]["cleanupErrors"],
+            "Actual successful closed target compiler command required")
+    outcome = outcomes[0]
+    require(0 < outcome["logBytes"] <= 512 * 1024 ** 2, "Original compiler log bound")
+    fd = os.open(log, os.O_RDONLY | os.O_NOFOLLOW)
+    lists, log_hash, log_bytes = {}, hashlib.sha256(), 0
+    try:
+        before_log = os.fstat(fd)
+        require(stat.S_ISREG(before_log.st_mode) and before_log.st_size == outcome["logBytes"],
+                "Actual compiler log identity differs")
+        with os.fdopen(fd, "rb", closefd=False) as stream:
+            line_number = 0
+            while True:
+                remaining("compiler-log-line", limit=state["deadline"])
+                line = stream.readline(1024 * 1024 + 1)
+                if not line:
+                    break
+                require(len(line) <= 1024 * 1024, "Compiler log line bound")
+                line_number += 1
+                log_bytes += len(line)
+                require(log_bytes <= outcome["logBytes"], "Compiler log grew while inspected")
+                log_hash.update(line)
+                if b"swiftc" not in line or b"-module-name" not in line or module.encode() not in line:
+                    continue
+                tokens = shlex.split(line.decode("utf-8"))
+                if not (any(Path(token).name == "swiftc" for token in tokens)
+                        and any(tokens[index:index + 2] == ["-module-name", module]
+                                for index in range(len(tokens) - 1))):
+                    continue
+                invocation = {"lineNumber": line_number,
+                              "lineSHA256": hashlib.sha256(line.rstrip(b"\r\n")).hexdigest(),
+                              "moduleName": module}
+                for token in tokens:
+                    if not (token.startswith("@") and token.endswith(".SwiftFileList")):
+                        continue
+                    original_path = token[1:]
+                    path = Path(original_path)
+                    require(path.is_absolute() and path.is_relative_to(derived / "Build/Intermediates.noindex")
+                            and module + ".build" in path.parts,
+                            "Actual target FileList escaped its compiled target subtree")
+                    lists.setdefault(original_path, []).append(invocation)
+                    require(len(lists) <= 128, "Compiler FileList count bound")
+        after_log = os.fstat(fd)
+        named_log = log.lstat()
+        fields = ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns",
+                  "st_mode", "st_uid", "st_gid", "st_nlink")
+        require(all(getattr(before_log, key) == getattr(after_log, key) == getattr(named_log, key)
+                    for key in fields)
+                and log_bytes == outcome["logBytes"] and log_hash.hexdigest() == outcome["logSHA256"],
+                "Original compiler log changed during retention")
+    finally:
+        os.close(fd)
+    require(lists, "Actual original target swiftc FileList invocation absent")
+    retained_lists = []
+    for index, (name, invocations) in enumerate(sorted(lists.items())):
+        record, data = retain_compiler_file(Path(name),
+            EVIDENCE / "compiler-originals" / label / (str(index) + ".SwiftFileList"),
+            derived / "Build/Intermediates.noindex", state)
+        listed = []
+        for raw_line in data.decode("utf-8").splitlines():
+            if raw_line.strip():
+                values = shlex.split(raw_line)
+                require(len(values) == 1, "Ambiguous compiler FileList line")
+                listed.append(values[0])
+        selected = []
+        for row in required_sources:
+            expected = row["compiledPath"]
+            matches = [name for name in listed if name.casefold() == expected.casefold()]
+            require(len(matches) == 1, "Required original source is absent or repeated in the actual FileList")
+            actual = physical(matches[0])
+            require(actual.samefile(expected) and file_ref(actual)["sha256"] == row["sha256"],
+                    "Compiler case spelling names a different source input")
+            selected.append(expected)
+        retained_lists.append({**record, "compilerInvocations": invocations,
+                               "requiredSourcePaths": selected})
+    result = {"schema": "pinkha-hosted-actual-compiler-input-originals-v1",
+              "status": "RETAINED_ACTUAL_COMPILER_INPUTS_NOT_TEST_EXECUTION",
+              "sourceCommit": EXPECTED, "target": module, "compiledRoot": str(compiled_root),
+              "buildLog": {"path": str(log), "bytes": log_bytes, "sha256": log_hash.hexdigest()},
+              "requiredSources": required_sources, "actualCompilerFileLists": retained_lists,
+              "retainedBytes": state["bytes"], "testsExecuted": 0,
+              "legacyWarmProducerSchemaClaimed": False}
+    return write(EVIDENCE / (label + "-compiler-input-originals.json"), result)
+
+
 def main():
     global SOURCE, ROOT, EVIDENCE, APP_DERIVED, ENV, EXPECTED, INITIAL_FREE, DEADLINE
     DEADLINE = time.monotonic() + OVERALL_SECONDS
@@ -737,6 +928,20 @@ def main():
         ORIGINAL_APP_CALLER_SHA, {"SOURCE": SOURCE, "APP_DERIVED": APP_DERIVED,
                                   "EVIDENCE": EVIDENCE, "sha": sha, "write": write})
     compiler_check()
+    membership_path = SOURCE / "Tools/PinkhaDualEngineRuntime/warm_focus_editor/source-membership.json"
+    membership_raw = read_regular(membership_path)
+    require(hashlib.sha256(membership_raw).hexdigest()
+            == "cf0ef3114f0abc5ecdbd27fbf3f6e322ad8987a04d40b1d50b5ea8b647aa256d",
+            "Exact original runtime compiler membership differs")
+    membership = json.loads(membership_raw)
+    require(membership["schema"] == "pinkha-priority-warm-source-membership-v1"
+            and len(membership["native"]) == 62 and len(membership["ui"]) == 10,
+            "Original complete App62 and Stage1UI10 membership required")
+    membership_record, _ = retain_compiler_file(membership_path,
+        EVIDENCE / "compiler-originals/runtime-source-membership.json", SOURCE,
+        {"deadline": min(DEADLINE, time.monotonic() + 120), "files": 0, "bytes": 0})
+    native_compiler_originals = retain_actual_compiler_inputs(
+        "app", APP_DERIVED, SOURCE, membership["native"], before)
     verify_dependencies("after-app", expected_native, identity)
     require(before == source_state("after-app"), "Source changed during App compilation")
     ui_source = ROOT / "ui-source"
@@ -754,7 +959,8 @@ def main():
     generate_ui = exact_function("Tools/PinkhaNativeDerived/rerun_original_ui.py", "ui_only_project",
                                  UI_GENERATOR_SHA, {"shutil": shutil, "re": re, "ET": ET})
     ui_project = generate_ui(ui_source)
-    write(EVIDENCE / "original-ui-copy.json", {
+    generated_before_ref, generated_before = retain_generated_ui_project(ui_project, "before")
+    ui_copy_ref = write(EVIDENCE / "original-ui-copy.json", {
         "generatorSHA256": UI_GENERATOR_SHA, "generatedProject": str(ui_project),
         "copiedFiles": [{"path": n, "sha256": sha(SOURCE / n)} for n in selected],
     })
@@ -763,6 +969,28 @@ def main():
           "-derivedDataPath", str(ROOT / "ui-derived"), "-resultBundlePath", str(EVIDENCE / "UI.xcresult"),
           "-jobs", str(JOBS)] + settings
     run("ui", ui, 7200, GIB)
+    generated_after_ref, generated_after = retain_generated_ui_project(ui_project, "after")
+    required_ui = sorted(name for name in selected if name.endswith(".swift"))
+    require(required_ui == sorted(membership["ui"]), "Complete original UI source membership differs")
+    ui_compiler_originals = retain_actual_compiler_inputs(
+        "ui", ROOT / "ui-derived", ui_source, required_ui, before)
+    generated_before_identity = {
+        row["path"]: (row["bytes"], row["sha256"], row["originalMode"])
+        for row in generated_before["files"]}
+    generated_after_identity = {
+        row["path"]: (row["bytes"], row["sha256"], row["originalMode"])
+        for row in generated_after["files"]}
+    generated_input_proof = write(EVIDENCE / "generated-ui-input-originals.json", {
+        "schema": "pinkha-hosted-generated-ui-input-originals-v1",
+        "status": "RETAINED_ACTUAL_GENERATED_INPUTS_NOT_RUNTIME_ACCEPTANCE",
+        "sourceCommit": EXPECTED, "generatorSHA256": UI_GENERATOR_SHA,
+        "originalUICopy": ui_copy_ref, "generatedProjectBefore": generated_before_ref,
+        "generatedProjectAfter": generated_after_ref, "compilerInputs": ui_compiler_originals,
+        "originalFilesUnchanged": all(generated_after_identity.get(name) == value
+                                     for name, value in generated_before_identity.items()),
+        "wholeInventoryUnchanged": (generated_before_identity == generated_after_identity
+            and generated_before["directories"] == generated_after["directories"]),
+        "testsExecuted": 0, "legacyWarmProducerSchemaClaimed": False})
     verify_dependencies("after-ui", expected_native, identity)
     require(before == source_state("after-ui"), "Source changed during UI compilation")
     inventories = {}
@@ -781,6 +1009,11 @@ def main():
         "sdkMarkerSHA256": SDK_MARKER_SHA, "lockSHA256": LOCK_SHA,
         "nativeIdentity": identity, "controllerSHA256": sha(Path(__file__)),
         "commands": COMMANDS, "productsInventory": inventory_ref,
+        "compilerInputRetention": {
+            "schema": "pinkha-hosted-runtime-compiler-originals-v1",
+            "sourceMembership": membership_record,
+            "native": native_compiler_originals, "ui": ui_compiler_originals,
+            "generatedUI": generated_input_proof, "testsExecuted": 0},
         "productsArchive": {"path": str(archive), "bytes": archive.stat().st_size, "sha256": sha(archive)},
         "testsExecuted": 0, "runtimeAcceptance": False, "physicalDeviceAcceptance": False,
         "releaseArchive": False, "distributionSigned": False, "testFlightUploaded": False,

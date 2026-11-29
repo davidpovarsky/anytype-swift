@@ -1,0 +1,61 @@
+{
+  "diff": {
+    "bytes": 17047,
+    "path": "/var/lib/pinkha-hosted-runtime-compiler-retention-20261129-1/complete-source.diff",
+    "sha256": "d1f84dc99e3fbb1b82253643daa5dba51e95d153f98f22271e14e30882feb011"
+  },
+  "futureProductsArtifactID": null,
+  "futureRunID": null,
+  "futureWorkflowCommit": null,
+  "inverse": {
+    "bytes": 18681,
+    "path": "/var/lib/pinkha-hosted-runtime-compiler-retention-20261129-1/full-source-inverse.json",
+    "sha256": "d62a6b38d83e1d982b9a0825ba1fb69ac6f8c54637d2df16c76582d625c713ae"
+  },
+  "newReceiptField": "compilerInputRetention",
+  "notClaimed": [
+    "runtime acceptance",
+    "old warm producer schema compatibility",
+    "test execution",
+    "CI dispatch",
+    "current product tuple"
+  ],
+  "original": {
+    "bytes": 42145,
+    "path": "/var/lib/pinkha-hosted-runtime-compiler-retention-20261129-1/before/build_current.py",
+    "sha256": "db5346c02dd5493e1ba409bdf80417b981169868f66fd1744a5f4e43f105dc8b"
+  },
+  "originalWorkflow": {
+    "bytes": 2206,
+    "changed": false,
+    "commit": "9b8eedd770120b730ddd988decdc3c142ba11b2b",
+    "path": ".github/workflows/pinkha-current-native-build.yml",
+    "sha256": "14d9c7174eba3c586c3ab4ff2e8c7eab73b3d025f89779f4959c8a4520e4ce18"
+  },
+  "qualification": {
+    "bytes": 6018,
+    "path": "/var/lib/pinkha-hosted-runtime-compiler-retention-20261129-1/source-qualification.json",
+    "sha256": "6aeeb616d0c0396b6090263fa72aac641069ddafafca8836b6e013e4aea4a0ba"
+  },
+  "readyForExecution": false,
+  "retained": {
+    "generatedInputProof": "evidence/generated-ui-input-originals.json",
+    "generatedProject": [
+      "evidence/generated-ui-project-before.json",
+      "evidence/generated-ui-project-after.json",
+      "evidence/compiler-originals/ui-project-before/**",
+      "evidence/compiler-originals/ui-project-after/**"
+    ],
+    "native": "evidence/app-compiler-input-originals.json plus compiler-originals/app/*.SwiftFileList",
+    "sourceMembership": "evidence/compiler-originals/runtime-source-membership.json",
+    "ui": "evidence/ui-compiler-input-originals.json plus compiler-originals/ui/*.SwiftFileList"
+  },
+  "schema": "pinkha-hosted-compiler-retention-handoff-v1",
+  "scope": "Minimal additive small original compiler evidence retention before the existing hosted run is dispatched",
+  "selected": {
+    "bytes": 56744,
+    "path": "/var/lib/pinkha-hosted-runtime-compiler-retention-20261129-1/after/build_current.py",
+    "sha256": "82ffc363b863e6d706420e4353e0a78f6702c6693a566df8dac3e54200f36382"
+  },
+  "status": "SOURCE_READY_ROOT_REVIEW_REQUIRED"
+}
