@@ -133,12 +133,26 @@ public final class AnyNativeLibraryRecovery {
     @ObservationIgnored private var structuralDrafts: [String: AnyJSON] = [:]
     @ObservationIgnored private var structuralSizes: [String: Int] = [:]
     @ObservationIgnored private var structuralJournal: AnyStructuralIntentJournal?
-    @ObservationIgnored private var structuralJournalOpening: Task<AnyStructuralIntentJournal, Error>?
+    @ObservationIgnored private var structuralJournalOpening: (id: UUID, task: Task<AnyStructuralIntentJournal, Error>)?
+    #if DEBUG
+    @ObservationIgnored private var structuralJournalOpenerForTesting:
+        (@MainActor @Sendable (AnyTorahWorkspace, String) async throws -> AnyStructuralIntentJournal)?
+    #endif
     @ObservationIgnored private var structuralNetworkID: String?
     private static let maximumDocuments = 128
     private static let maximumBytes = 16_777_216
 
     public init(workspace: AnyTorahWorkspace) { self.workspace = workspace }
+
+    #if DEBUG
+    /// Per-owner fixture only; Release always opens the protected journal.
+    convenience init(workspace: AnyTorahWorkspace,
+                     structuralJournalOpenerForTesting: @escaping @MainActor @Sendable
+                         (AnyTorahWorkspace, String) async throws -> AnyStructuralIntentJournal) {
+        self.init(workspace: workspace)
+        self.structuralJournalOpenerForTesting = structuralJournalOpenerForTesting
+    }
+    #endif
 
     /// Attachment and structural caller intents use separate protected journals.
     /// The original navigation/text recovery above keeps its existing lifetime.
@@ -162,16 +176,37 @@ public final class AnyNativeLibraryRecovery {
         }
         structuralNetworkID = networkID
         if let structuralJournal { return structuralJournal }
-        let opening: Task<AnyStructuralIntentJournal, Error>
+        let opening: (id: UUID, task: Task<AnyStructuralIntentJournal, Error>)
         if let old = structuralJournalOpening { opening = old }
         else {
             let workspace = workspace
-            opening = Task { try await AnyStructuralIntentJournal.open(workspace: workspace, networkID: networkID) }
+            #if DEBUG
+            let testOpener = structuralJournalOpenerForTesting
+            #endif
+            let task: Task<AnyStructuralIntentJournal, Error> = Task {
+                #if DEBUG
+                if let testOpener { return try await testOpener(workspace, networkID) }
+                #endif
+                return try await AnyStructuralIntentJournal.open(workspace: workspace, networkID: networkID)
+            }
+            opening = (id: UUID(), task: task)
             structuralJournalOpening = opening
         }
-        let journal = try await opening.value
-        structuralJournal = journal; structuralJournalOpening = nil
-        return journal
+        do {
+            let journal = try await opening.task.value
+            if structuralJournalOpening?.id == opening.id {
+                structuralJournal = journal
+                structuralJournalOpening = nil
+            }
+            return journal
+        } catch {
+            // A late waiter from a failed attempt cannot clear a newer retry.
+            // Keep the account/Space/network binding and require an explicit call.
+            if structuralJournalOpening?.id == opening.id {
+                structuralJournalOpening = nil
+            }
+            throw error
+        }
     }
 
     func structuralDraft(_ objectID: String) -> AnyJSON? { structuralDrafts[objectID] }

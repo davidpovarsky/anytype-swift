@@ -57,16 +57,16 @@ public final class AnyStructuralEditorPresentation {
     public var canUndo: Bool { canType && !hasDrafts && lastChangeID != nil && !lastChangeWasUndo }
     public var canRedo: Bool { canType && !hasDrafts && lastChangeID != nil && lastChangeWasUndo }
     public var status: String {
-        if busy { return "Working" }
-        if isComposing { return "Composing" }
-        if requiresDraftReview { return "Review retained local text" }
-        if hasDrafts { return "Local draft" }
+        if busy { return AnyUIErrorText.text("מתבצעת פעולה…", "Working…") }
+        if isComposing { return AnyUIErrorText.text("הקלדת טקסט", "Entering text") }
+        if requiresDraftReview { return AnyUIErrorText.text("יש לבדוק את הטקסט המקומי לפני ההמשך", "Review the local text before continuing") }
+        if hasDrafts { return AnyUIErrorText.text("טיוטה מקומית", "Local draft") }
         switch state {
-        case .absent: return "Structural editing is not activated for this document"
-        case .current: return "Current provisional projection"
-        case .pending: return "Pending — reconcile the same operation"
-        case .conflict: return "Native conflict — local text retained"
-        case .verifiedProvisional: return "Verified at the observed signed frontier"
+        case .absent: return AnyUIErrorText.text("העריכה במסמך הזה עדיין לא הופעלה", "Editing has not been enabled for this document")
+        case .current: return AnyUIErrorText.text("המסמך נבדק", "Document checked")
+        case .pending: return AnyUIErrorText.text("השינוי עדיין לא אושר — יש לבדוק את המצב", "Change not yet confirmed — check status")
+        case .conflict: return AnyUIErrorText.text("השינוי מתנגש עם הגרסה הנוכחית", "The change conflicts with the current version")
+        case .verifiedProvisional: return AnyUIErrorText.text("השינוי אושר בגרסה שנבדקה", "Change confirmed in the checked version")
         }
     }
 
@@ -102,7 +102,7 @@ public final class AnyStructuralEditorPresentation {
         if notify { onChange?() }
     }
 
-    func report(_ error: any Error) { message = String(describing: error); onChange?() }
+    func report(_ error: any Error) { message = AnyUIErrorText.describeStructural(error); onChange?() }
     func copyRetainedText() -> String {
         drafts.keys.sorted().map { drafts[$0]! }.joined(separator: "\n\n")
     }
@@ -123,14 +123,15 @@ public final class AnyStructuralEditorPresentation {
                 previousDraft: action == .backspace ? previous.map(source) : nil,
                 revision: revision, isComposing: isComposing)
             run { [native] in try await native.apply(input) }
-        } catch { message = String(describing: error); onChange?() }
+        } catch { message = AnyUIErrorText.describeStructural(error); onChange?() }
     }
 
     func activate() { run { [native] in try await native.activate() } }
     func reconcile() { run { [native] in try await native.reconcile() } }
     func resume() { run { [native] in try await native.resumePending() } }
     func refresh() {
-        guard !hasDrafts, !hasPending else { message = "Retained input must be reviewed first"; onChange?(); return }
+        guard !hasDrafts, !hasPending else { message = AnyUIErrorText.text("יש לבדוק את הטקסט המקומי לפני בדיקת שינויים במסמך.",
+                "Review the local text before checking for document changes."); onChange?(); return }
         run { [native] in try await native.open() }
     }
     func undo(redo: Bool) {
@@ -145,7 +146,8 @@ public final class AnyStructuralEditorPresentation {
     func approveRecoveredDrafts() {
         guard let read, !busy, !hasPending else { return }
         guard drafts.allSatisfy({ id, _ in read.block(id)?.contentSHA256 == bases[id] }) else {
-            message = "Native source changed; retain or copy the local text for manual reconciliation"
+            message = AnyUIErrorText.text("המסמך השתנה. יש להעתיק את הטקסט המקומי או לבדוק אותו לצד הגרסה הנוכחית.",
+                "The document changed. Copy the local text or review it alongside the current version.")
             onChange?(); return
         }
         requiresDraftReview = false; onChange?()
@@ -183,7 +185,7 @@ public final class AnyStructuralEditorPresentation {
                 after?(value)
             } catch {
                 guard active else { return }
-                message = String(describing: error)
+                message = AnyUIErrorText.describeStructural(error)
                 // No automatic resend, new operation ID, or draft discard.
                 if let pending = try? await native.retainedPendingOperation() {
                     state = .pending(operationID: pending, phase: "original input retained", read: read)
@@ -240,7 +242,8 @@ public final class AnyStructuralEditorPresentation {
         guard case .verifiedProvisional(_, _, let read, let focusID, let offset) = result else { return }
         guard try AnyStructuralKeyboardInput.matchesReadback(read, request: request, focusID: focusID) else {
             requiresDraftReview = !drafts.isEmpty
-            message = "The operation is observed, but current text differs; local text remains available"
+            message = AnyUIErrorText.text("השינוי נרשם, אבל הטקסט הנוכחי שונה. יש לבדוק את הגרסה הנוכחית לפני ההמשך.",
+                "The change was recorded, but the current text is different. Review the current version before continuing.")
             return
         }
         var next = drafts, nextBases = bases, nextSelections = selections

@@ -1,0 +1,115 @@
+{
+  "schema": "pinkha.root.structural-localization-retry.review.v1",
+  "status": "PASS_SOURCE_REVIEW_NOT_RUNTIME_ACCEPTANCE",
+  "sourceBase": "e80d8a50e7acef63eb42f59400cad53a9d0fa076",
+  "sourceBaseTree": "6521e2fffd79e47eb49ca3a158de7cd80ae1125e",
+  "wholePrimaryReadback": {
+    "schema": 1,
+    "kind": "root-whole-primary-localization-inverse-review",
+    "runtimeAcceptance": "NOT_RUN",
+    "baseStructuralCommit": "e80d8a50e7acef63eb42f59400cad53a9d0fa076",
+    "rows": [
+      {
+        "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyDocumentPresentation.swift",
+        "beforeGit": "e67513280d473e9efecaa4ef75d2c53be900a968",
+        "afterGit": "c5d231166eb032e2fcaaa4e7404f0d926c7f45a8",
+        "beforeBytes": 87614,
+        "afterBytes": 91590,
+        "splices": 2,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "structuralObjectMatch": true
+      },
+      {
+        "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyStructuralEditorPresentation.swift",
+        "beforeGit": "647ea0ff8d1c08fed70f0a7bb557e9372fd3e137",
+        "afterGit": "1178177a34d5e5ebaf43d16b143e0b8eadb57ebb",
+        "beforeBytes": 14496,
+        "afterBytes": 15677,
+        "splices": 8,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "structuralObjectMatch": true
+      },
+      {
+        "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyStructuralNativeEditor.swift",
+        "beforeGit": "a72fa8e8c4506e2177ec2fe64dc654c8c56e65ab",
+        "afterGit": "00af5a7cfc50e25803c80446c76ef9a042ba530c",
+        "beforeBytes": 15566,
+        "afterBytes": 16129,
+        "splices": 2,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "structuralObjectMatch": true
+      },
+      {
+        "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeDocumentView.swift",
+        "beforeGit": "19637b952b20914cece8511b18267085015d4b0c",
+        "afterGit": "544e335176d880ca7ee44b87979229fee8ea0ad8",
+        "beforeBytes": 38892,
+        "afterBytes": 38967,
+        "splices": 2,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "structuralObjectMatch": true
+      },
+      {
+        "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeLibraryRecovery.swift",
+        "beforeGit": "4f2e0927021c023571b98d14eaa2595efeea059e",
+        "afterGit": "3f13901c41357487114391f52316ef0622bbe8cb",
+        "beforeBytes": 12486,
+        "afterBytes": 14013,
+        "splices": 5,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "structuralObjectMatch": true
+      },
+      {
+        "path": "Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyNativeLibraryRecoveryTests.swift",
+        "beforeGit": "fa62deebf8bdb55bb8999f05c58cc4c082deee6a",
+        "afterGit": "bc1b5fe3401420fd186f570caf8882424258f13f",
+        "beforeBytes": 6668,
+        "afterBytes": 9988,
+        "splices": 4,
+        "wholeForward": true,
+        "wholeReverse": true,
+        "structuralObjectMatch": true,
+        "existingBaseTreeJoin": {
+          "commit": "e80d8a50e7acef63eb42f59400cad53a9d0fa076",
+          "gitBlob": "fa62deebf8bdb55bb8999f05c58cc4c082deee6a",
+          "wholeBodyEqual": true,
+          "bytes": 6668
+        }
+      }
+    ],
+    "splices": 23
+  },
+  "reviewedBehavior": [
+    "35 Hebrew/English pairs use the existing AnyUIErrorText localization boundary and retain original native receipts and diagnostics.",
+    "Typed structural UI messages do not grant permission or claim a sync/global save.",
+    "Shared structural journal opening is identified by a UUID and only that attempt can publish/clear its task; a failed old waiter cannot clear a subsequent retry.",
+    "Opening errors release the cached failed task for an explicit retry; account/network binding and the shared journal identity remain enforced.",
+    "DEBUG-only per-instance opening injection supports an actual protected-journal lock/refusal/retry regression; no Release test hook is introduced.",
+    "Existing eight recovery test bodies are retained by the reviewed source inverse and peer proof."
+  ],
+  "scopeLimits": [
+    "No Swift compiler, simulator, mounted UI, native HTTP bridge or runtime acceptance executed by this review.",
+    "New regression exercises lock refusal, explicit retry, shared identity and wrong-network rejection; it does not claim every possible late-waiter schedule.",
+    "Structural native capability and keyboard activation remain unqualified/inactive pending exact current products and acceptance.",
+    "All original structural source review exclusions remain in force, including rich-content/MiniApps/Torah mutation and cold unsent-draft limitations."
+  ],
+  "originalEvidence": {
+    "handoff": "c634bb6a049a60ca2a1772ab85e5c8b7251b95c0",
+    "inverse": "e7b552ad7526ed6610013c6b0eb1707f2bf1959f",
+    "diff": "5fc0ea3dd80d6b33100ea985bc2774d6569c3474",
+    "peerReview": "79ba33cb3c5d72eb14fee5006e4084fd704b8d0f",
+    "peerProof": "927720c17b3067976f5eab4929db38e7f45729d2",
+    "index": "7ef104e6acd295d1e653829a413a69dd8a6c54e3"
+  },
+  "execution": {
+    "newOracleArtifacts": 0,
+    "newMacArtifacts": 0,
+    "compilerCommands": 0,
+    "workflowDispatches": 0
+  }
+}

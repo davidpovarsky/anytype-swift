@@ -40,14 +40,14 @@ final class AnyStructuralNativeEditorController: UIViewController, UITableViewDa
         table.register(AnyStructuralBlockCell.self, forCellReuseIdentifier: "structural")
         table.accessibilityIdentifier = "any-structural-editor"
         actions.axis = .horizontal; actions.alignment = .center; actions.spacing = 12
-        saveButton = button("Save", identifier: "save") { [weak self] in self?.saveActive() }
-        activateButton = button("Enable editing", identifier: "activate") { [weak model] in model?.activate() }
-        checkButton = button("Check status", identifier: "check") { [weak model] in model?.reconcile() }
-        resumeButton = button("Resume saved operation", identifier: "resume") { [weak model] in model?.resume() }
-        reviewButton = button("Review local text", identifier: "review") { [weak model] in model?.approveRecoveredDrafts() }
-        undoButton = button("Undo", identifier: "undo") { [weak model] in model?.undo(redo: false) }
-        redoButton = button("Redo", identifier: "redo") { [weak model] in model?.undo(redo: true) }
-        let copy = button("Copy local text", identifier: "copy") { [weak model] in
+        saveButton = button(AnyUIErrorText.text("שמירה", "Save"), identifier: "save") { [weak self] in self?.saveActive() }
+        activateButton = button(AnyUIErrorText.text("הפעלת עריכה", "Enable editing"), identifier: "activate") { [weak model] in model?.activate() }
+        checkButton = button(AnyUIErrorText.text("בדיקת מצב", "Check status"), identifier: "check") { [weak model] in model?.reconcile() }
+        resumeButton = button(AnyUIErrorText.text("המשך הפעולה הקודמת", "Continue previous action"), identifier: "resume") { [weak model] in model?.resume() }
+        reviewButton = button(AnyUIErrorText.text("המשך עם הטקסט המקומי", "Continue with local text"), identifier: "review") { [weak model] in model?.approveRecoveredDrafts() }
+        undoButton = button(AnyUIErrorText.text("ביטול הפעולה האחרונה", "Undo"), identifier: "undo") { [weak model] in model?.undo(redo: false) }
+        redoButton = button(AnyUIErrorText.text("ביצוע מחדש", "Redo"), identifier: "redo") { [weak model] in model?.undo(redo: true) }
+        let copy = button(AnyUIErrorText.text("העתקת הטקסט המקומי", "Copy local text"), identifier: "copy") { [weak model] in
             UIPasteboard.general.string = model?.copyRetainedText()
         }
         let buttons: [UIButton] = [activateButton, saveButton, checkButton, resumeButton, reviewButton, undoButton, redoButton, copy]
@@ -169,7 +169,8 @@ final class AnyStructuralNativeEditorController: UIViewController, UITableViewDa
             : .preferredFont(forTextStyle: block.type == "heading" ? .headline : .body)
         input.textAlignment = .natural
         cell.note.isHidden = block.supportsPlainKeyboard
-        cell.note.text = "Read-only here; original content and formatting are retained."
+        cell.note.text = AnyUIErrorText.text("התוכן הזה ניתן לקריאה בלבד כאן. הטקסט והעיצוב שלו נשמרים.",
+            "This content is read-only here. Its text and formatting are kept.")
         input.onPlainReturn = { [weak self, weak input] in
             guard let self, let input, let id = input.blockID, model.read?.block(id)?.type != "code" else { return false }
             boundary(input, action: .returnKey); return true

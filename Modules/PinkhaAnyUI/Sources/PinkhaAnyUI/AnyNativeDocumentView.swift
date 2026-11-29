@@ -22,7 +22,7 @@ public struct AnyNativeDocumentView: View {
         VStack(spacing: 0) {
             if (presentation.isLoading && presentation.read == nil) || presentation.structuralChecking { ProgressView().padding() }
             if presentation.structuralDiscoveryBlocked && !presentation.structuralChecking && presentation.structuralEditor == nil {
-                Button("Check document state") { Task { await presentation.retryObservation() } }
+                Button(AnyUIErrorText.text("בדיקת המסמך", "Check document")) { Task { await presentation.retryObservation() } }
                     .accessibilityIdentifier("any-structural-retry-discovery")
             }
             if presentation.blocksLegacyStructuralAccess && presentation.hasLegacyDraftsForReview {
@@ -75,7 +75,7 @@ public struct AnyNativeDocumentView: View {
                     .disabled(!canPresentDocumentChild)
                 Menu {
                     if presentation.canMountStructuralSurface {
-                        Button("Enable structural editing") {
+                        Button(AnyUIErrorText.text("הפעלת עריכה", "Enable editing")) {
                             Task { await presentation.beginStructuralActivation() }
                         }.disabled(!presentation.canBeginStructuralActivation)
                             .accessibilityIdentifier("any-structural-open-activation")

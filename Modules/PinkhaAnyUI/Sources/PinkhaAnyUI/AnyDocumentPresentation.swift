@@ -1439,7 +1439,7 @@ public final class AnyDocumentPresentation: Sendable {
             guard epoch == owner, structuralScopeID == scope else { return }
             // A discovery failure is not evidence of absence or a legacy route.
             structuralDiscoveryBlocked = true
-            message = AnyUIErrorText.describe(error)
+            message = AnyUIErrorText.describeStructural(error)
         }
     }
 
@@ -1593,6 +1593,52 @@ public enum AnyUIErrorText {
         case TorahAssociationRepositoryError.permissionDenied:
             return text("אין הרשאת עריכה למסמך זה.", "You do not have permission to edit this document.")
         default: return error.localizedDescription
+        }
+    }
+    /// User-facing structural errors stay separate from unchanged native receipts
+    /// and contract diagnostics. No message grants authority or confirms a save.
+    public static func describeStructural(_ error: any Error) -> String {
+        switch error {
+        case AnyStructuralEditorError.unavailable, AnyStructuralEditorError.unqualifiedRuntime:
+            return text("העריכה אינה זמינה למסמך הזה כרגע.",
+                        "Editing is not available for this document right now.")
+        case AnyStructuralEditorError.wrongScope, AnyStructuralEditorError.sessionClosed,
+             AnyNativeRecoveryError.wrongWorkspace,
+             AnyHostError.sessionClosed, AnyHostError.engineRestarted, AnyEngineError.accountChanged:
+            return text("המסמך אינו פעיל עוד. יש לפתוח אותו מחדש כדי להמשיך.",
+                        "This document session is no longer active. Reopen it to continue.")
+        case AnyStructuralEditorError.staleInput, AnyHostError.changedDocument:
+            return text("המסמך השתנה. יש לבדוק את הגרסה הנוכחית לפני המשך העריכה.",
+                        "The document changed. Check the current version before continuing to edit.")
+        case AnyStructuralEditorError.unsupportedSelection(_):
+            return text("אי אפשר לערוך כאן את הטקסט או את הבחירה הזאת.",
+                        "This text or selection cannot be edited here.")
+        case AnyStructuralEditorError.unresolvedOperation:
+            return text("השינוי הקודם עדיין לא אושר. יש לבדוק את מצבו לפני שינוי נוסף.",
+                        "The previous change is not yet confirmed. Check its status before making another change.")
+        case AnyStructuralEditorError.journalUnavailable:
+            return text("לא ניתן לפתוח את אחסון השחזור המקומי. אפשר לנסות שוב כשהאחסון זמין.",
+                        "Local recovery storage could not be opened. Try again when storage is available.")
+        case AnyStructuralEditorError.journalFull, AnyNativeRecoveryError.capacityExceeded:
+            return text("אחסון השחזור המקומי מלא. יש להעתיק את הטקסט המקומי לפני ההמשך.",
+                        "Local recovery storage is full. Copy the local text before continuing.")
+        case AnyNativeRecoveryError.invalidSnapshot:
+            return text("לא ניתן לשמור את הטקסט המקומי לשחזור בבטחה. יש להעתיק אותו לפני ההמשך.",
+                        "The local text could not be retained safely for recovery. Copy it before continuing.")
+        case AnyHostError.writeUncertain, AnyEngineError.writeUncertain:
+            return uncertainWrite
+        case TorahAssociationRepositoryError.permissionDenied:
+            return text("אין הרשאת עריכה למסמך זה.",
+                        "You do not have permission to edit this document.")
+        case is CancellationError:
+            return text("הפעולה הופסקה. יש לבדוק את מצבה לפני ההמשך.",
+                        "The action was interrupted. Check its status before continuing.")
+        case AnyStructuralEditorError.invalidContract(_), AnyStructuralEditorError.native(_):
+            return text("לא ניתן לאמת את מצב המסמך. יש לבדוק את מצבו לפני ההמשך.",
+                        "The document state could not be confirmed. Check its status before continuing.")
+        default:
+            return text("לא ניתן להשלים את הפעולה. יש לבדוק את מצב המסמך לפני ההמשך.",
+                        "This action could not be completed. Check the document's status before continuing.")
         }
     }
     public static func text(_ hebrew: String, _ english: String) -> String {
