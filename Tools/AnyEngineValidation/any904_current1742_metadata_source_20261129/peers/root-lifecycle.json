@@ -1,0 +1,232 @@
+{
+  "schema": "pinkha-current1742-any904-root-complete-lifecycle-source-peer-v1",
+  "status": "SOURCE_PEER_CLOSED_INSTALLATION_AND_ANY_METADATA_QUERY_NOT_RUN",
+  "reviewer": "W1 Root; independent from E source author and C composition/query reviewer",
+  "subjects": {
+    "wrapper": {
+      "gitBlob": "6c501e40330904dbfa51fd6e17a9308a6dad739a",
+      "bytes": 25727,
+      "sha256": "26e82e3176544687fddd1a73735b38c595d33c71d27fdbed821928d6fda10246"
+    },
+    "controller": {
+      "gitBlob": "414321c9d11dbbdc47edf64b8d0edfdb32eeae88",
+      "bytes": 56178,
+      "sha256": "2841aad13d6aa736a38c5e7d3b98a0284de020ca39de1fd2535acdbd588dc015"
+    },
+    "packet": {
+      "gitBlob": "bfe9b60edd9a0e97d907f3ec721b248318488b07",
+      "bytes": 2090781,
+      "sha256": "06bf6643b6ed449cf3c92b71f907803a5abb8ca7d583b5d4a401ef11bb8d2d7a"
+    },
+    "installer": {
+      "gitBlob": "656dc64a2c48ef0617b6e2de899837c3270ab7fa",
+      "bytes": 2873258,
+      "sha256": "ac6633532abd50b5dd05edd42017d7a70e1359f926547a36d82e9be8dea703ca"
+    },
+    "entry": {
+      "gitBlob": "0c97ee0efd57505478017c9cdc7143d619a650d4",
+      "bytes": 10170,
+      "sha256": "b4fb92734ed4e802c492fb706b636de2118f63fbed4aaf254e105a47dd546edd"
+    }
+  },
+  "sourceDerivation": {
+    "proof": {
+      "gitBlob": "9119e124729c61d506d6160790f590aabeebfa6a",
+      "bytes": 101754,
+      "sha256": "2334325b592bd1b7c6121d7a5ac2823ce2db1c5b4d58923c014a8272f3719955"
+    },
+    "checks": [
+      {
+        "type": "controller",
+        "donor": "dbd35b6e0a2153685d52e40fa037d18ed68b4393",
+        "unbound": "a9b1f2ce2f8235a774f2a0f622dbd27f1aff17c4",
+        "current": "414321c9d11dbbdc47edf64b8d0edfdb32eeae88",
+        "ruleCount": 47,
+        "occurrences": 56,
+        "everyWholeTransitionSHA256": true,
+        "wholeReverse": true,
+        "actualBoundForward": true
+      },
+      {
+        "type": "wrapper",
+        "donor": "48d9bf7d39e35baaf1e3ee137d56a64a5ef7c0fc",
+        "unbound": "6ed0e265aa9607782b1c26d058f00bdb2e658241",
+        "current": "6c501e40330904dbfa51fd6e17a9308a6dad739a",
+        "ruleCount": 25,
+        "occurrences": 31,
+        "everyWholeTransitionSHA256": true,
+        "wholeReverse": true,
+        "actualBoundForward": true
+      }
+    ],
+    "method": "All47 controller/25 wrapper literal rules were applied in order using exact successive offsets, complete before/after bytes and every intermediate SHA256; each entire result was reversed exactly. Original full donors and current complete source bodies were independently fetched and joined by bytes/SHA256/Git."
+  },
+  "installerEntryDerivation": {
+    "proof": {
+      "gitBlob": "76a22cc31f83b9fc3db8c68e6ee94456ec8ae63c",
+      "bytes": 12255,
+      "sha256": "282ab549fde65c375e5a045f667ae13de9b3c0425985c1014fb43e10230d6667"
+    },
+    "reports": [
+      {
+        "type": "installer",
+        "donor": "b2867dea32b2c603c51eb58582232fda6877bded",
+        "unbound": "f91c3707fa35c88dbe0b6b9377a6446ef011e2e5",
+        "current": "656dc64a2c48ef0617b6e2de899837c3270ab7fa",
+        "rules": 7,
+        "occurrences": 9,
+        "everyIntermediateSHA256": true,
+        "wholeReverse": true,
+        "genuineBindingExact": true
+      },
+      {
+        "type": "entry",
+        "donor": "aafcf7ee887e1abbf9b88520828d32dd7e0d7d36",
+        "unbound": "c1a7a2a1312c3765056cad2a7ee88cd068e5cd8b",
+        "current": "0c97ee0efd57505478017c9cdc7143d619a650d4",
+        "rules": 5,
+        "occurrences": 9,
+        "everyIntermediateSHA256": true,
+        "wholeReverse": true,
+        "genuineBindingExact": true
+      }
+    ],
+    "payloads": [
+      {
+        "name": "qualify_metadata_any904.py",
+        "gitBlob": "414321c9d11dbbdc47edf64b8d0edfdb32eeae88",
+        "bytes": 56178,
+        "sha256": "2841aad13d6aa736a38c5e7d3b98a0284de020ca39de1fd2535acdbd588dc015",
+        "wholeCanonicalBase64": true
+      },
+      {
+        "name": "source-packet.json",
+        "gitBlob": "bfe9b60edd9a0e97d907f3ec721b248318488b07",
+        "bytes": 2090781,
+        "sha256": "06bf6643b6ed449cf3c92b71f907803a5abb8ca7d583b5d4a401ef11bb8d2d7a",
+        "wholeCanonicalBase64": true
+      }
+    ],
+    "method": "Complete source-backed2.86MB ROWS spans were extracted and hash-checked, without elision. All7 installer/5 entry rules and intermediate hashes matched; both whole inverse reconstructions equal the actual SDK838 donors."
+  },
+  "genuineBinding": {
+    "proof": {
+      "gitBlob": "3e0ab8942bb2cd5e7326a3a41a2d7855aeccb9b2",
+      "bytes": 15889,
+      "sha256": "01a00fcc34a78fbaad2d0f8207e2b3c380e55561cd829c2bdd4105c29ee05f95"
+    },
+    "binding": {
+      "owner": [
+        2049,
+        2911391,
+        16832,
+        0,
+        0
+      ],
+      "audit": {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/source-inputs-before.json",
+        "gitBlob": "694321dadb644154d3998573b4cbdb1bf6de71d5",
+        "bytes": 739697,
+        "sha256": "b5e951e341fd6891988492d05ad831294c39420522100345500fb9e76b7123d8"
+      },
+      "qualification": {
+        "gitBlob": "8b8b590421f7d7d4b91985e595aee6eb53152fb7",
+        "bytes": 15376,
+        "sha256": "a27f0ef848d93fb60744accfc2eb4870698ec436309af7a2563090d4da36d84b"
+      }
+    },
+    "ownerAndAuditJoinRootActualQualification": true,
+    "controller3RulesExact": true,
+    "wrapper1RuleExact": true,
+    "installer2RulesExact": true,
+    "entry1RuleExact": true,
+    "allFourWholeReverseChecks": true,
+    "packetFieldScope": "C's separate whole peer223c60 closes all four packet fields and inverse; both current embedded control payloads independently equal their entire frozen bodies."
+  },
+  "independentComplementaryPeers": [
+    {
+      "scope": "Complete24 supplied bodies/880 copies,888↔904 composition,838+904=1742 and W3 projection, original56 selections and one current ANY query",
+      "gitBlob": "3b5282fa3c7e7476ee465b71e9ee41eab29f8ff0",
+      "bytes": 29348,
+      "sha256": "81b391665c72e0d0ccc4887d93cd0f0230d21822f80b5c801b9015ebdb2846dd"
+    },
+    {
+      "scope": "Current genuine SDK838 binding fields and exact inverses, other packet values unchanged",
+      "gitBlob": "223c60ad98cb6e2e34b1cfe177b39b2d94f8ed16",
+      "bytes": 8350,
+      "sha256": "f6563719306f632b4d654573522def6a63623191fd5a1d80bca7263cbcea10fb"
+    }
+  ],
+  "reviewedCompleteLifecycle": {
+    "controller": [
+      "All687 source lines were inspected. Current metadata schema, one ANY query, fixed two target packages, original24parents/32children=56 future selectors, no old test replay.",
+      "Before namespace creation: actual SDK838 owner/audit/qualification binding; complete packet/source maps,1729 declared originals,838+888+3 role paths/modes/whole bytes, genuine producer audit and every SDK source historical identity10 join; full native selection contract and coherent1742 combined map.",
+      "Root-only fresh output;904 staged sources=880 exact copies+24 exact supplies,10844293 bytes; SDK0copies/838read-only reuse. Exclusive writes, bounded allocation reservation and census retain original caps.",
+      "One owned f9 process group; complete fixed environment disables proxy/sumdb/toolchain/workspace and uses readonly modules. Child30s, group512MiB sampledRSS; source and namespace audits run under controller90s main plus30s bounded finalization/150s absolute.",
+      "Both child mounts are private readonly,nosuid,nodev,noexec,noatime with exact physical owners, origin mounts and no nested mounts. Parent namespace and empty SDK mountpoint are separately checked after positive group closure.",
+      "Original source lifetimes are re-read after query; external packet and historical audit lifetimes equal fresh before values; staged/control identity10 retains explicit original atime policy. No source full11 or external module payload/compiler closure is inferred.",
+      "Whole JSON package stream must have no errors/incomplete entries, exact ANY module/MVS/SDK local replacement routing, complete reachable graph and exact supplied target file selection. Package records<=1024, edges<=262144, module/standard source locations fixed.",
+      "Primary stays PROVISIONAL_NO_ACCEPTANCE; terminal stays QUALIFICATION_CANDIDATE_NO_STANDALONE_ACCEPTANCE. Success requires all source/input/control/mount/dependency/terminal checks, exactly one normally closed group, durable receipts and successful original final stdout/provider exit."
+    ],
+    "wrapper": [
+      "Complete current wrapper reviewed, including fixed32 records, preallocated row registered under stop-signal mask before open, ambiguous-close marking before syscall, sticky failure, no uncertain descriptor retry and independent cleanup of certain handles.",
+      "Every raw wrapper open/close operation routes through acquire/release; opened next descriptors remain in fixed custody if earlier close fails. Scoped finally blocks plus outer failure retain uncertainty and report cleanup rows.",
+      "Original mount/query policy remains unchanged except fixed current ANY/SDK names, actual838 owner and one exact ANY phase. No child launches before same-PID Go exec; original f9 caller owns process group.",
+      "Durable READY receipt is explicitly insufficient for Go success. After receipt, both mounts are rechecked, actual ANY cwd is joined, all owned descriptors must be positively closed and wrapper alarm is removed before exact Go exec.",
+      "Failure attempts bounded receipt where possible, retains existing data and all uncertainty, closes independent certain handles once, emits original failure and exits nonzero."
+    ],
+    "installer": [
+      "Complete executable suffix and complete two-payload declaration reviewed and mechanically joined. Original fixed32 custody/limits/paths/ownership/exclusive write/fsync/final full11 checks unchanged outside documented rules.",
+      "Only two controls are written; each remains<=2097152B. Current packet2090781B leaves6371B. Whole source installer2873258B is a separate transfer object, not a relaxation of per-control cap.",
+      "Genuine SDK binding required before creation. Three exact Python bodies compile-only with dont_inherit/optimize0, no execution. Fixed Oracle/root and basename required; both preparation and output absent.",
+      "Original inherited-min limits AS256MiB,CPU8/9,FSIZE2MiB,NOFILE32,core0;25s work/30s absolute,16KiBstdout. InitialROOT1140850688 plus rounded current installation reserve and Mem2GiB; per-write/postwrite floors retained.",
+      "Success demands exact two installed bytes/Git/SHA/full11, closed membership, parent final full11, zero uncertain custody/cleanup errors and normal original provider exit0."
+    ],
+    "entry": [
+      "Complete entry reviewed. Actual installer PIN remainsNone and refuses before first target open; it must later bind exactly one genuine parent11 and two complete installed original rows.",
+      "Exact /usr/bin/python3 -I -B -c invocation with root/Oracle/noopt/no-bytecode; original controller resource headroom required before lower-only entry limits.",
+      "Fixed32 tracked physical ancestry, exact two names enumerated twice, each body whole bytes/SHA/Git and full11 before/after, actual parent full11 and ancestor first5/name-descriptor joins.",
+      "Only controller is compiled, same PID execution after positive complete descriptor closure and bounded10s preexecution. No implicit source fetching, extra process or SDK query."
+    ]
+  },
+  "resourcePolicy": {
+    "ROOTinitial": 1140850688,
+    "ROOTlive": 1073741824,
+    "MEMinitial": 2147483648,
+    "MEMlive": 1073741824,
+    "namespaceMaximumBytes": 67108864,
+    "sourceMaximumBytes": 25165824,
+    "logMaximumBytes": 8388608,
+    "querySeconds": 30,
+    "mainSeconds": 90,
+    "finalSeconds": 30,
+    "absoluteSeconds": 150,
+    "groupSampledRSSMaximumBytes": 536870912,
+    "DEVWrites": false,
+    "allNativeResourceGatesUnchanged": true
+  },
+  "exactQuery": [
+    "/mnt/development/toolchains/go1.27.4/go/bin/go",
+    "list",
+    "-deps",
+    "-test",
+    "-json",
+    "./internal/editor",
+    "./internal/pinkha/migrationnative"
+  ],
+  "findings": [],
+  "admissionScope": "Source peer only. It permits the separately source-pinned upload, actual path binding and two-control installation under original bounds; an actual installation receipt must bind the entry before one separately admitted ANY metadata query.",
+  "stillRequired": [
+    "Whole reviewed upload metadata reader/bootstrap source and actual source transfer binding",
+    "Original successful two-control installation and one-PIN entry peer",
+    "One fresh current ANY metadata query and whole original artifact/source/dependency qualification",
+    "Separate GNU7 and Native56/Journal68 behavior acceptance"
+  ],
+  "SDKQueryReplayed": false,
+  "priorAcceptedSuitesReplayed": false,
+  "hostActionsByThisReview": 0,
+  "PythonParseOrExecutionByThisReview": 0,
+  "GoInvocations": 0,
+  "testMethods": 0,
+  "nativeEvents": 0
+}

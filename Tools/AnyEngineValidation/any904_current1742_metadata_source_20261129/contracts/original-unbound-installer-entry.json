@@ -1,0 +1,138 @@
+{
+  "schema": "pinkha-current1742-any904-installer-entry-contract-v1",
+  "status": "SOURCE_ONLY_UNBOUND_TEMPLATE_NO_ADMISSION",
+  "sources": {
+    "installer": {
+      "gitBlob": "f91c3707fa35c88dbe0b6b9377a6446ef011e2e5",
+      "bytes": 2872106,
+      "sha256": "e16e857559c4dc33df7f8f31c5c3afa25496dca0e8c790eb0a8635e7bd7b5f75"
+    },
+    "entry": {
+      "gitBlob": "c1a7a2a1312c3765056cad2a7ee88cd068e5cd8b",
+      "bytes": 10170,
+      "sha256": "49f4e3f916a07ab72abf69e67d76ffec0b1dacd556c9f220b430086abe9c6d76"
+    },
+    "controller": {
+      "gitBlob": "a9b1f2ce2f8235a774f2a0f622dbd27f1aff17c4",
+      "bytes": 55759,
+      "sha256": "f410f3e0b1831b3230d60f196a0b31c7a8860be608bbdc618a6a554f811ba107"
+    },
+    "packet": {
+      "gitBlob": "0a49fefd4d6aee6cd01000c3131bbfb900907637",
+      "bytes": 2090333,
+      "sha256": "920b678fe513fa82e0891ea5ea5b2ea27c3120ad227e63addaf3da6dd92b2fbc"
+    },
+    "wrapper": {
+      "gitBlob": "6ed0e265aa9607782b1c26d058f00bdb2e658241",
+      "bytes": 25684,
+      "sha256": "0917a806e9484ad2b76d667fc02e7cc853f6c3338621fcca40419b0dba1e8f67"
+    }
+  },
+  "paths": {
+    "preparation": "/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata-preparation1",
+    "output": "/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1",
+    "installerBasename": "install_metadata_any904_controls.py",
+    "controllerBasename": "qualify_metadata_any904.py",
+    "packetBasename": "source-packet.json",
+    "overwrite": false
+  },
+  "payloads": [
+    {
+      "name": "qualify_metadata_any904.py",
+      "gitBlob": "a9b1f2ce2f8235a774f2a0f622dbd27f1aff17c4",
+      "bytes": 55759,
+      "sha256": "f410f3e0b1831b3230d60f196a0b31c7a8860be608bbdc618a6a554f811ba107"
+    },
+    {
+      "name": "source-packet.json",
+      "gitBlob": "0a49fefd4d6aee6cd01000c3131bbfb900907637",
+      "bytes": 2090333,
+      "sha256": "920b678fe513fa82e0891ea5ea5b2ea27c3120ad227e63addaf3da6dd92b2fbc"
+    }
+  ],
+  "payloadByteSum": 2146092,
+  "installer": {
+    "invocation": "An independently source-pinned Root bootstrap under /usr/bin/python3 -I -B reads only the genuine uploaded path with current whole identity/hash/Git and closes its own custody, sets sys.argv=[that exact absolute path], then executes these exact installer bytes in the same PID.",
+    "sourceArgv": "Exactly one absolute path with basename install_metadata_any904_controls.py; no extra argument.",
+    "existingPhysicalParent": "/var/lib owner [2049,83657,16877,0,0]",
+    "freshPathsRequired": "Both preparation and future output must be absent; no overwrite or cleanup of prior attempts.",
+    "newFiles": 2,
+    "parsedBodies": 3,
+    "parseOnlyNames": [
+      "qualify_metadata_any904.py",
+      "module_cache_readonly.py",
+      "owned_commands.py"
+    ],
+    "noModuleExecution": true,
+    "SDKBindingRequiredBeforeCreation": true,
+    "limits": {
+      "AS": 268435456,
+      "CPU": [
+        8,
+        9
+      ],
+      "FSIZE": 2097152,
+      "NOFILE": 32,
+      "CORE": 0,
+      "workSeconds": 25,
+      "absoluteSeconds": 30,
+      "providerSeconds": 45,
+      "stdoutBytes": 16384,
+      "inheritedTighterLimitsPreserved": true
+    },
+    "ROOTFloor": 1140850688,
+    "MEMInitial": 2147483648,
+    "MEMLive": 1073741824,
+    "capacityAdmission": "Original metadata floor plus the exact current two-file rounded installation reserve, then reserve-before-each-write and original post-installation floor.",
+    "custody": "Exact b286 fixed32 preallocated slots and masked ownership/uncertainty remain byte-identical; no ambiguous close retry.",
+    "successRequires": "Both whole files, final full11 name/descriptor equality, exact membership, normal original provider exit0, no cleanup errors and positive complete FD closure."
+  },
+  "entry": {
+    "actualBinding": null,
+    "invocation": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "-c",
+      "<exact one-PIN-bound entry source>"
+    ],
+    "providerSeconds": 180,
+    "background": true,
+    "preexecutionSeconds": 10,
+    "requiredPython": {
+      "isolated": 1,
+      "optimize": 0,
+      "dontWriteBytecode": true
+    },
+    "installedOriginalSchema": "Exact parent11 string fields and the two original file rows; each current frozen byte/Git/SHA and each full11 must join before and after complete NOFOLLOW/NOATIME reads.",
+    "ownership": "All ancestor first5/name joins and preparation full11 remain exact; exactly2 files enumerated twice. Every acquired descriptor must be positively closed before same-PID controller execution.",
+    "resourceHeadroom": "Original controller CPU60/AS256MiB soft+4GiB hard/FSIZE16MiB headroom is required. Entry preserves tighter limits and does not relax inherited values.",
+    "samePIDExecution": true
+  },
+  "metadataScope": {
+    "source": "One ANY904 outer graph with genuine SDK838 read-only source under the original ANY go.mod/MVS replacement.",
+    "queries": 1,
+    "argv": [
+      "list",
+      "-deps",
+      "-test",
+      "-json",
+      "./internal/editor",
+      "./internal/pinkha/migrationnative"
+    ],
+    "SDKCopied": false,
+    "SDKMetadataReplayed": false,
+    "compilerOrTestExecution": false,
+    "nativeEvents": 0
+  },
+  "bindingOrder": [
+    "Root whole-qualifies SDK838 original job, terminal, complete audit and raw package descriptions.",
+    "Exact SDK838 owner/audit/qualification enter a preserved literal successor of controller/packet/wrapper; installer payloads and entry expected rows rebind to those exact bodies within unchanged caps.",
+    "Root admits/transfers actual installer source; independent current path metadata binds its exact bootstrap.",
+    "One normal successful installation provides the actual two-control and parent full11 for the entry's sole PIN replacement.",
+    "Root separately admits and executes the exact bound entry once; genuine actual metadata result must be qualified before current-native use."
+  ],
+  "frozenOriginalsRemainHistorical": true,
+  "hostActionsByE": 0,
+  "all56NativeEvents": "NOT_RUN"
+}
