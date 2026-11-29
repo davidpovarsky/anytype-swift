@@ -1,0 +1,115 @@
+{
+  "schema": "pinkha-sdk827-exact-bootstrap-independent-source-peer-v1",
+  "status": "SOURCE_CLEAR_CORRECTED_ENTRY_ONLY_NO_EXECUTION_GRANT",
+  "reviewer": "N /root/network_files",
+  "targets": {
+    "currentEntry": {
+      "gitBlob": "f13badbf852f47fe9b590250fea10594dd97a136",
+      "bytes": 6368,
+      "sha256": "2060f26d35a74612adaf67accc19c334644678b1a61b4a55826a4ff63da8da89"
+    },
+    "preservedOriginalEntry": {
+      "gitBlob": "2ba116ee9c19fe96b393267b2f643f8f535df564",
+      "bytes": 6177,
+      "sha256": "f315f47e30653652282578cd52b2738426059a8f3e04564dea15d49d58234d0b"
+    },
+    "reviewedController": {
+      "gitBlob": "8a137825159ecc81173f0742e4cc8dbadf62b191",
+      "bytes": 46307,
+      "sha256": "e17e3ae5f88308ff0ab06b1d781c9f4b03cfe86b966530481cc7e74bb02ef1c8"
+    },
+    "reviewedPacket": {
+      "gitBlob": "af102096624f860372cf71702a5e7fcf1c2a6c5d",
+      "bytes": 1199797,
+      "sha256": "96df5d46af15f9d9147f5a6e4d80def942ac8a841a72e127c5005a17f09d7e1d"
+    }
+  },
+  "actualInstallationEvidenceRead": {
+    "originalStdout": {
+      "gitBlob": "f3399cef2ad30ab3a3c6f17ecf0c27b139484bed",
+      "bytes": 2028,
+      "sha256": "c905290c23664bcbd9574ee60da17e557ddbb4b9ae5e8f24ce0ade81718ef780"
+    },
+    "RootQualification": {
+      "gitBlob": "4f45771bddbf067adfa834c4010160d013044b05",
+      "bytes": 3450,
+      "sha256": "2454e2c8d5daa18fb4c013ea896001507c838e565e67c2c1d4776eef5e3e1c20"
+    },
+    "scope": "Original installation only: exact two controls installed and three texts parsed; zero Go/SDK/test execution. All nanosecond identities remain original decimal strings."
+  },
+  "scope": [
+    "Complete current6368-byte bootstrap and its actual installation full11/byte/SHA/Git binding.",
+    "One-literal-helper correction from preserved6177-byte predecessor, complete forward and inverse.",
+    "Physical ancestor/NOFOLLOW/NOATIME input admission, bounded two-name discovery, exact controller compilation and same-PID isolated handoff.",
+    "Compatibility with reviewed controller resource/handoff interface; no duplicate complete controller or runtime review."
+  ],
+  "findings": [
+    {
+      "originalSource": {
+        "gitBlob": "2ba116ee9c19fe96b393267b2f643f8f535df564",
+        "bytes": 6177,
+        "sha256": "f315f47e30653652282578cd52b2738426059a8f3e04564dea15d49d58234d0b"
+      },
+      "state": "CLOSED_BY_EXPLICIT_SUCCESSOR",
+      "finding": "Original names(fd) called sorted(os.listdir(fd)) before enforcing the exact two names, allowing materialization before the intended discovery bound.",
+      "correction": "Current helper uses os.scandir as a context manager, checks ten-second deadline and len(result)<2 before every append, closes the iterator, then sorts and compares the same exact two names.",
+      "sourceChangedBy": "Root; N made no entry source edits.",
+      "literalInverse": {
+        "before": "def names(fd):\n    check_time()\n    result = sorted(os.fsencode(x) for x in os.listdir(fd))\n    need(result == [b\"qualify_metadata827.py\",b\"source-packet.json\"], \"exact preparation names\")\n    return result",
+        "after": "def names(fd):\n    check_time()\n    result = []\n    with os.scandir(fd) as iterator:\n        for entry in iterator:\n            check_time()\n            need(len(result) < 2, \"bounded exact preparation discovery\")\n            result.append(os.fsencode(entry.name))\n    result.sort()\n    need(result == [b\"qualify_metadata827.py\",b\"source-packet.json\"], \"exact preparation names\")\n    return result",
+        "beforeOccurrences": 1,
+        "afterOccurrences": 1,
+        "unchangedBytes": 5971,
+        "wholeForward": true,
+        "wholeInverse": true
+      }
+    }
+  ],
+  "checks": {
+    "originalInstallerPinEquality": "Embedded PIN.parent and both PIN.files objects equal the original2028-byte installation stdout fields exactly.",
+    "precision": "All eleven metadata columns are decimal strings; no nanosecond JSONNumber conversion or reserialization was used for authority.",
+    "exactFiles": [
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata-preparation1/qualify_metadata827.py",
+        "pin": {
+          "gitBlob": "8a137825159ecc81173f0742e4cc8dbadf62b191",
+          "bytes": 46307,
+          "sha256": "e17e3ae5f88308ff0ab06b1d781c9f4b03cfe86b966530481cc7e74bb02ef1c8"
+        }
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata-preparation1/source-packet.json",
+        "pin": {
+          "gitBlob": "af102096624f860372cf71702a5e7fcf1c2a6c5d",
+          "bytes": 1199797,
+          "sha256": "96df5d46af15f9d9147f5a6e4d80def942ac8a841a72e127c5005a17f09d7e1d"
+        }
+      }
+    ],
+    "inputRead": "Both ordinary single-link0600 files are checked against the exact installed full11 before/open/after/name; exact bounded read bytes, SHA256 and Git blob hashes all join.",
+    "ancestors": "ROOT/var/var-lib/owned preparation are reached through physical NOFOLLOW/NOATIME directory descriptors and fixed first-five owners; actual preparation full11 and two names are checked before/after; physical ancestor names/owners are rechecked.",
+    "controlledCompilation": "Only the exact46307-byte reviewed controller is compiled. The1199797-byte packet is hash/Git/read-identity checked, and the reviewed controller separately performs its original fixed packet admission.",
+    "resources": "Bootstrap10-second hard alarm and monotonic checks remain through reads/compile/descriptor closure. AS soft256MiB/hard4GiB,CPU60,CORE0 are compatible with the unchanged controller and its inherited child hard limits.",
+    "handoff": "Root/Oracle identity, sys.flags.isolated and no-bytecode state are required. argc is closed. CWD becomes the held physical /var/lib descriptor; all input and ancestor FDs close before resetting the bootstrap alarm, assigning one exact argv and exec of the compiled source with exact __file__ in the same PID.",
+    "effectScope": "No bootstrap filesystem writes, child creation, Go invocation, source installation, SDK map adoption or test invocation; the exact controller executes only after all source gates.",
+    "retainedPolicy": "Controller8a137, packetaf102, two query vectors,90+30/150 controller and180-provider policy remain byte-identical. All behavioral tests remain NOT_RUN."
+  },
+  "limits": [
+    "This peer does not claim actual SDK827 staging, metadata success, expanded causal closure/counts, physical source input admission, compiler execution or any of the six selected behavior results.",
+    "Root owns the actual180-second metadata dispatch decision and complete original result qualification.",
+    "The original enumeration-before-bound finding and2ba116 body remain preserved; corrected source is a distinct exact tuple.",
+    "No N host call, Python parse/import/execute or controller mutation occurred."
+  ],
+  "wholeReadbacks": {
+    "allTargets": true,
+    "currentEntry": true,
+    "originalEntry": true,
+    "actualInstallStdout": true,
+    "RootInstallationQualification": true
+  },
+  "adoption": {
+    "hostActionByReviewer": false,
+    "runtimeGrant": false,
+    "actualCurrent827MetadataAccepted": false
+  }
+}

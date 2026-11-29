@@ -1,0 +1,18 @@
+{
+  "schema": "pinkha-sdk827-bootstrap-bounded-discovery-inverse-v1",
+  "original": {
+    "gitBlob": "2ba116ee9c19fe96b393267b2f643f8f535df564",
+    "bytes": 6177,
+    "sha256": "f315f47e30653652282578cd52b2738426059a8f3e04564dea15d49d58234d0b"
+  },
+  "current": {
+    "gitBlob": "f13badbf852f47fe9b590250fea10594dd97a136",
+    "bytes": 6368,
+    "sha256": "2060f26d35a74612adaf67accc19c334644678b1a61b4a55826a4ff63da8da89"
+  },
+  "from": "def names(fd):\n    check_time()\n    result = sorted(os.fsencode(x) for x in os.listdir(fd))\n    need(result == [b\"qualify_metadata827.py\",b\"source-packet.json\"], \"exact preparation names\")\n    return result\n",
+  "to": "def names(fd):\n    check_time()\n    result = []\n    with os.scandir(fd) as iterator:\n        for entry in iterator:\n            check_time()\n            need(len(result) < 2, \"bounded exact preparation discovery\")\n            result.append(os.fsencode(entry.name))\n    result.sort()\n    need(result == [b\"qualify_metadata827.py\",b\"source-packet.json\"], \"exact preparation names\")\n    return result\n",
+  "occurrences": 1,
+  "wholeForwardAndReverseVerified": true,
+  "actualExecution": false
+}

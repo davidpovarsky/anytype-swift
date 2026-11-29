@@ -1,0 +1,187 @@
+{
+  "schema": "pinkha-sdk827-source-audit-chunk-reader-derivation-v1",
+  "status": "SOURCE_DERIVATION_ONLY_NOT_PARSED_OR_EXECUTED",
+  "repository": "davidpovarsky/anytype-swift",
+  "originalReader": {
+    "gitBlob": "eb77341488a7dc9a35746fc9cf2f94f6148d6010",
+    "bytes": 6300,
+    "sha256": "89c224b7523f7eac71de305096e71b215b7160f1155cd8755b32acb74cc77c94"
+  },
+  "preservedFirstChunkDraft": {
+    "gitBlob": "83b3fabcb8e938ccc8f30ec9715d122220acd272",
+    "bytes": 11856,
+    "sha256": "af03e6c1e84d7a4d5ebbaf489ab5bad172e04e8052a9b363092835dc34f6d04f"
+  },
+  "currentReader": {
+    "gitBlob": "64df317bece4bef6791a6f5ec24255d94b280e97",
+    "bytes": 11871,
+    "sha256": "206a8fe24137562998c30a56e2b4520f5829f52ad3d24dbc878b2786d29923bd"
+  },
+  "originalMetadataPrimary": {
+    "gitBlob": "aeec115095e996e820332f04bc31d3126a373a70",
+    "bytes": 118740,
+    "sha256": "02af8344543615a00a7b1750a615767f648b5f75c98c2522b655e820fbc1c079"
+  },
+  "retainedTruncatedTransport": {
+    "tool": {
+      "gitBlob": "b4ccd85c6d29352235df6f200f8163b7cc2ea647",
+      "bytes": 124409,
+      "sha256": "8018565463345b48c4faf54f97430187500f18320dc719c385ff2bb4a38d7f80"
+    },
+    "stdout": {
+      "gitBlob": "e14dd32b2f96ca39c537dde4e449f95ea7e797b1",
+      "bytes": 123881,
+      "sha256": "b3eb154c3e50f21445a3132a52ee35e3144bbb9210cd154b51a2b1ae809528ef"
+    },
+    "qualification": {
+      "gitBlob": "ae6b8d52c77ec07008d27255d48fbbdae91b7052",
+      "bytes": 1998,
+      "sha256": "c88da036c8c9fc49caa2825837d97448f62f84217ff19846d4b7d14725120ed8"
+    }
+  },
+  "stage1": {
+    "rules": 14,
+    "literalOccurrences": 14,
+    "edits": [
+      {
+        "label": "exact CPU allowance and no core output",
+        "before": "resource.setrlimit(resource.RLIMIT_CPU,(3,4))",
+        "after": "resource.setrlimit(resource.RLIMIT_CPU,(4,5))\nresource.setrlimit(resource.RLIMIT_CORE,(0,0))",
+        "count": 1
+      },
+      {
+        "label": "fixed chunk and frame bounds",
+        "before": "START=time.monotonic()\n",
+        "after": "START=time.monotonic()\nCHUNK_BYTES=49152\nMAX_GZIP_BYTES=723533\nMAX_STDOUT_BYTES=98304\nCANDIDATE_OWNER=[\"2049\",\"2898352\",\"16832\",\"0\",\"0\"]\nOFFSET=None\nterminal_started=False\n",
+        "count": 1
+      },
+      {
+        "label": "RSS check within existing deadline helper",
+        "before": "def check():\n    if time.monotonic()-START>=10: raise TimeoutError(\"ten-second fixed read bound\")\n",
+        "after": "def check():\n    if time.monotonic()-START>=10: raise TimeoutError(\"ten-second fixed read bound\")\n    if resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024>67108864:\n        raise RuntimeError(\"64 MiB sampled RSS bound\")\n",
+        "count": 1
+      },
+      {
+        "label": "observer schema kept outside compression",
+        "before": "\"schema\":\"pinkha-fixed-go-action-sources-read-v1\"",
+        "after": "\"schema\":\"pinkha-sdk827-source-audit-read-observation-v1\"",
+        "count": 1
+      },
+      {
+        "label": "closed canonical compressed-byte offset admission",
+        "before": "    need(os.uname().nodename==\"torah-social\" and os.geteuid()==0,\"fixed Oracle NOATIME owner\")\n",
+        "after": "    need(os.uname().nodename==\"torah-social\" and os.geteuid()==0 and os.getegid()==0,\"fixed Oracle NOATIME owner\")\n    need(len(sys.argv)==3 and sys.argv[1]==\"--offset\",\"exact --offset argument only\")\n    offset_text=sys.argv[2]\n    need(0<len(offset_text)<=7 and offset_text.isascii() and offset_text.isdecimal()\n         and (offset_text==\"0\" or offset_text[0]!=\"0\"),\"canonical nonnegative offset\")\n    OFFSET=int(offset_text)\n    need(0<=OFFSET<MAX_GZIP_BYTES and OFFSET%CHUNK_BYTES==0,\"fixed absolute compressed-byte offset\")\n    check()\n",
+        "count": 1
+      },
+      {
+        "label": "separate current root and candidate descriptor joins",
+        "before": "        name=path.rsplit(\"/\",1)[1]\n        before=meta(os.stat(name,dir_fd=fd,follow_symlinks=False))\n",
+        "after": "        root_fd=fd\n        root_before=ancestors[-1][1]\n        root_opened=meta(os.fstat(root_fd))\n        need(root_opened==root_before and root_opened[:5]==spec[\"rootOwner\"],\"source root complete before/open identity\")\n        candidate_before=meta(os.stat(\"candidate\",dir_fd=root_fd,follow_symlinks=False))\n        need(candidate_before[:5]==CANDIDATE_OWNER and stat.S_ISDIR(int(candidate_before[2])),\"fixed current827 candidate owner\")\n        candidate_fd=os.open(\"candidate\",flags,dir_fd=root_fd);fds.append(candidate_fd)\n        candidate_opened=meta(os.fstat(candidate_fd))\n        need(candidate_opened==candidate_before,\"candidate complete before/open identity\")\n        name=path.rsplit(\"/\",1)[1]\n        before=meta(os.stat(name,dir_fd=fd,follow_symlinks=False))\n",
+        "count": 1
+      },
+      {
+        "label": "nonblocking fixed regular file descriptor",
+        "before": "        leaf=os.open(name,os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC,dir_fd=fd);fds.append(leaf)\n        need(meta(os.fstat(leaf))==before,\"source before/open equality\")\n        data=b\"\"\n",
+        "after": "        leaf=os.open(name,os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC|os.O_NONBLOCK,dir_fd=fd);fds.append(leaf)\n        opened=meta(os.fstat(leaf))\n        need(opened==before,\"source before/open equality\")\n        data=bytearray()\n",
+        "count": 1
+      },
+      {
+        "label": "raw append admitted before allocation",
+        "before": "            data+=chunk;R[\"payloadBytesRead\"]+=len(chunk)\n            need(len(data)<=size and R[\"payloadBytesRead\"]<=1048576,\"aggregate/source grew\")\n",
+        "after": "            R[\"payloadBytesRead\"]+=len(chunk)\n            need(len(data)+len(chunk)<=size and R[\"payloadBytesRead\"]<=719437,\"exact aggregate/source bound before growth\")\n            data.extend(chunk)\n",
+        "count": 1
+      },
+      {
+        "label": "retain exact observed after and name identities",
+        "before": "        need(meta(os.fstat(leaf))==before and meta(os.stat(name,dir_fd=fd,follow_symlinks=False))==before,\"source full11 after\")\n        data.decode(\"utf-8\",errors=\"strict\")\n",
+        "after": "        after=meta(os.fstat(leaf))\n        named=meta(os.stat(name,dir_fd=fd,follow_symlinks=False))\n        need(after==before and named==before,\"source full11 after\")\n",
+        "count": 1
+      },
+      {
+        "label": "return actual ancestor final observations",
+        "before": "        for i,(d,m) in enumerate(ancestors):\n",
+        "after": "        ancestors_after=[]\n        for i,(d,m) in enumerate(ancestors):\n",
+        "count": 1
+      },
+      {
+        "label": "retain full final ancestor rows",
+        "before": "            if d==spec[\"root\"]: need(current==m,\"source root full metadata changed\")\n",
+        "after": "            if d==spec[\"root\"]: need(current==m,\"source root full metadata changed\")\n            ancestors_after.append([d,current])\n",
+        "count": 1
+      },
+      {
+        "label": "full file root candidate side metadata without raw payload wrapper",
+        "before": "        need(meta(os.stat(name,dir_fd=fd,follow_symlinks=False))==before,\"source final full11\")\n        R[\"rows\"].append({\"path\":path,\"sourceBytes\":len(data),\"sourceSHA256\":sha,\"sourceGitBlob\":hashlib.sha1(b\"blob \"+str(len(data)).encode()+b\"\\0\"+data).hexdigest(),\"sourceUTF8\":data.decode(\"utf-8\",errors=\"strict\"),\"fullMetadata11\":before,\"ancestorRows\":ancestors,\"beforeOpenAfterFinalEqual\":True,\"expectedBytesAndHashEqual\":spec[\"bytes\"] is not None})\n",
+        "after": "        final_named=meta(os.stat(name,dir_fd=fd,follow_symlinks=False))\n        need(final_named==before and meta(os.fstat(leaf))==before,\"source final full11\")\n        root_after=meta(os.fstat(root_fd))\n        root_named=meta(os.stat(spec[\"root\"].rsplit(\"/\",1)[1],dir_fd=fds[len(ancestors)-2],follow_symlinks=False))\n        candidate_after=meta(os.fstat(candidate_fd))\n        candidate_named=meta(os.stat(\"candidate\",dir_fd=root_fd,follow_symlinks=False))\n        need(root_after==root_before and root_named==root_before,\"root final full11\")\n        need(candidate_after==candidate_before and candidate_named==candidate_before,\"candidate final full11\")\n        blob=hashlib.sha1()\n        blob.update(b\"blob \"+str(len(data)).encode(\"ascii\")+b\"\\0\")\n        blob.update(data)\n        R[\"rows\"].append({\"path\":path,\"sourceBytes\":len(data),\"sourceSHA256\":sha,\"sourceGitBlob\":blob.hexdigest(),\n            \"producerIdentity10\":spec[\"expectedIdentity10\"],\n            \"beforeMetadata11\":before,\"openedMetadata11\":opened,\"afterMetadata11\":after,\n            \"namedMetadata11\":named,\"finalNamedMetadata11\":final_named,\n            \"rootBeforeMetadata11\":root_before,\"rootOpenedMetadata11\":root_opened,\n            \"rootAfterMetadata11\":root_after,\"rootNamedMetadata11\":root_named,\n            \"candidateBeforeMetadata11\":candidate_before,\"candidateOpenedMetadata11\":candidate_opened,\n            \"candidateAfterMetadata11\":candidate_after,\"candidateNamedMetadata11\":candidate_named,\n            \"ancestorRowsBefore\":ancestors,\"ancestorRowsAfter\":ancestors_after,\n            \"beforeOpenAfterFinalEqual\":True,\"expectedBytesAndHashEqual\":True})\n",
+        "count": 1
+      },
+      {
+        "label": "honest raw capture status",
+        "before": "    R[\"status\"]=\"FIXED_SOURCES_CAPTURED_NOT_RUNTIME_ACCEPTANCE\"",
+        "after": "    R[\"status\"]=\"RAW_AUDIT_READ_VERIFIED_NOT_COMPLETE_TRANSPORT_ACCEPTANCE\"",
+        "count": 1
+      },
+      {
+        "label": "replace nondeterministic whole-envelope gzip with bounded raw-only chunk terminal",
+        "before": "R[\"seconds\"]=time.monotonic()-START\nraw=json.dumps(R,sort_keys=True,separators=(\",\",\":\"),ensure_ascii=True).encode()\nz=gzip.compress(raw,compresslevel=9,mtime=0)\nframe=json.dumps({\"schema\":\"pinkha-exact-source-gzip-frame-v1\",\"rawBytes\":len(raw),\"rawSHA256\":hashlib.sha256(raw).hexdigest(),\"gzipBytes\":len(z),\"body\":base64.b64encode(z).decode()},sort_keys=True,separators=(\",\",\":\")).encode()+b\"\\n\"\nneed(len(raw)<=2097152 and len(frame)<=262144,\"complete output bound\")\ncheck();sys.stdout.buffer.write(frame);sys.stdout.buffer.flush();check()\nsignal.setitimer(signal.ITIMER_REAL,0)\nraise SystemExit(0 if success else 1)\n",
+        "after": "R[\"seconds\"]=time.monotonic()-START\ndef emit(frame):\n    global terminal_started\n    check()\n    encoded=json.dumps(frame,sort_keys=True,separators=(\",\",\":\"),ensure_ascii=True,allow_nan=False).encode(\"ascii\")+b\"\\n\"\n    need(len(encoded)<=MAX_STDOUT_BYTES,\"96 KiB complete stdout frame\")\n    output_kind=os.fstat(1).st_mode\n    need(stat.S_ISFIFO(output_kind) or stat.S_ISSOCK(output_kind),\"provider stdout pipe/socket only\")\n    check()\n    terminal_started=True\n    remaining=memoryview(encoded)\n    while remaining:\n        check()\n        written=os.write(1,remaining)\n        need(written>0,\"bounded original stdout progress\")\n        remaining=remaining[written:]\n    check()\nexit_code=1\ntry:\n    check()\n    if success:\n        need(not R[\"cleanupErrors\"] and R[\"allOwnedDescriptorsClosed\"] and len(R[\"rows\"])==1,\n             \"exact one completed raw source and all owned descriptors closed\")\n        need(len(data)==719437 and R[\"payloadBytesRead\"]==719437,\"whole exact raw file only\")\n        # Only the exact original file bytes are compressed. Observation metadata,\n        # timestamps, chunk offsets and JSON framing remain outside this stream.\n        z=gzip.compress(bytes(data),compresslevel=9,mtime=0)\n        check()\n        need(0<len(z)<=MAX_GZIP_BYTES,\"bounded deterministic gzip representation\")\n        need(OFFSET<len(z),\"offset must select a nonempty actual gzip chunk\")\n        chunk=z[OFFSET:min(OFFSET+CHUNK_BYTES,len(z))]\n        need(0<len(chunk)<=CHUNK_BYTES,\"one bounded compressed-byte chunk\")\n        frame={\"schema\":\"pinkha-sdk827-source-audit-gzip-chunk-v1\",\n            \"status\":\"PASS_CHUNK_ONLY_REQUIRES_COMPLETE_GZIP_AND_RAW_JOIN\",\n            \"path\":SPECS[0][\"path\"],\"offset\":OFFSET,\"chunkBytes\":len(chunk),\n            \"chunkSHA256\":hashlib.sha256(chunk).hexdigest(),\n            \"gzipBytes\":len(z),\"gzipSHA256\":hashlib.sha256(z).hexdigest(),\n            \"rawBytes\":len(data),\"rawSHA256\":R[\"rows\"][0][\"sourceSHA256\"],\n            \"rawGitBlob\":R[\"rows\"][0][\"sourceGitBlob\"],\n            \"gzipMtime\":0,\"gzipCompresslevel\":9,\"gzipBody\":\"exact-original-file-bytes-only\",\n            \"chunkLimit\":CHUNK_BYTES,\"stdoutLimit\":MAX_STDOUT_BYTES,\n            \"body\":base64.b64encode(chunk).decode(\"ascii\"),\"observation\":R,\n            \"completeTransportQualified\":False,\"sourceAuditAdmitted\":False,\n            \"requiresOriginalSuccessfulJob\":True}\n        emit(frame)\n        exit_code=0\n    else:\n        emit({\"schema\":\"pinkha-sdk827-source-audit-gzip-chunk-v1\",\"status\":\"FAIL_NO_CHUNK\",\n              \"path\":SPECS[0][\"path\"],\"offset\":OFFSET,\"observation\":R,\n              \"completeTransportQualified\":False,\"sourceAuditAdmitted\":False})\nexcept BaseException as exc:\n    exit_code=1\n    if not terminal_started:\n        try:\n            emit({\"schema\":\"pinkha-sdk827-source-audit-gzip-chunk-v1\",\"status\":\"FAIL_NO_CHUNK\",\n                  \"path\":SPECS[0][\"path\"],\"offset\":OFFSET,\n                  \"error\":type(exc).__name__+\": \"+str(exc)[:600],\n                  \"allOwnedDescriptorsClosed\":R[\"allOwnedDescriptorsClosed\"],\n                  \"payloadBytesRead\":R[\"payloadBytesRead\"],\"children\":0,\"targetWrites\":0,\n                  \"completeTransportQualified\":False,\"sourceAuditAdmitted\":False})\n        except BaseException:\n            pass\nfinally:\n    signal.setitimer(signal.ITIMER_REAL,0)\nraise SystemExit(exit_code)\n",
+        "count": 1
+      }
+    ],
+    "wholeForwardExact": true,
+    "wholeInverseExact": true
+  },
+  "stage2": {
+    "finding": "The first chunk draft reused the ancestor-loop named local in the leaf namedMetadata11 output field; actual leaf checks were already present. Independent Root and E source reads found the incorrect output label before any dispatch.",
+    "rules": 3,
+    "literalOccurrences": 3,
+    "edits": [
+      {
+        "label": "keep the leaf pathname observation separate from the ancestor local",
+        "before": "        named=meta(os.stat(name,dir_fd=fd,follow_symlinks=False))\n",
+        "after": "        leaf_named=meta(os.stat(name,dir_fd=fd,follow_symlinks=False))\n",
+        "count": 1
+      },
+      {
+        "label": "check the exact leaf pathname observation",
+        "before": "        need(after==before and named==before,\"source full11 after\")\n",
+        "after": "        need(after==before and leaf_named==before,\"source full11 after\")\n",
+        "count": 1
+      },
+      {
+        "label": "report the verified leaf observation in the leaf field",
+        "before": "            \"namedMetadata11\":named,\"finalNamedMetadata11\":final_named,\n",
+        "after": "            \"namedMetadata11\":leaf_named,\"finalNamedMetadata11\":final_named,\n",
+        "count": 1
+      }
+    ],
+    "wholeForwardExact": true,
+    "wholeInverseExact": true
+  },
+  "authorityJoin": {
+    "specsLiteralUnchanged": true,
+    "producerIdentity10PreservedAsDecimalStrings": [
+      "2049",
+      "2899254",
+      "33152",
+      "0",
+      "0",
+      "1",
+      "719437",
+      "1795936961764118736",
+      "1795936961764118736",
+      "1795936961764118736"
+    ],
+    "sourceInputBeforeOriginalJSONSpan": "\"sourceInputBefore\": {\n    \"bytes\": 719437,\n    \"identity\": [\n      2049,\n      2899254,\n      33152,\n      0,\n      0,\n      1,\n      719437,\n      1795936961764118736,\n      1795936961764118736,\n      1795936961764118736\n    ],\n    \"path\": \"/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/source-inputs-before.json\",\n    \"sha256\": \"7ad1029ee83eeab85b5a55b1d4894551cd3d1c525713c639b1c81fd66add85a8\"\n  }",
+    "rawPathSizeSHA256Exact": true,
+    "rootOwnerAndCandidateOwnerExact": true
+  },
+  "scope": {
+    "pythonParsed": false,
+    "pythonExecuted": false,
+    "hostRead": false,
+    "metadataOrTestsReplayed": false,
+    "sourceWrites": false,
+    "rootOwnsAnyInvocation": true
+  }
+}

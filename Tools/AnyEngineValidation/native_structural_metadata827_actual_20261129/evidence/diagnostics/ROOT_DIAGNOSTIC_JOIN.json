@@ -1,0 +1,136 @@
+{
+  "schema": "pinkha-sdk827-reader-memory-diagnostics-v1",
+  "originalSilentFailure": {
+    "tool": {
+      "gitBlob": "de91771c37b8aded6fb7baa715459f976e1b1d40",
+      "bytes": 71,
+      "sha256": "605348a2d8b0dd5cf2edc74ee151b60424e2dfd05dd01b05e77e74988d8c858f"
+    },
+    "stdout": {
+      "gitBlob": "b4771c092ae5032a2080287fb7a51f4b43ad800b",
+      "bytes": 17,
+      "sha256": "5143c14126344a5aaecc3c12c10251c2951267722097f86b2a33c49cc200168f"
+    },
+    "reader": {
+      "gitBlob": "64df317bece4bef6791a6f5ec24255d94b280e97",
+      "bytes": 11871,
+      "sha256": "206a8fe24137562998c30a56e2b4520f5829f52ad3d24dbc878b2786d29923bd"
+    },
+    "causeUnobservedInOriginal": true
+  },
+  "actualMetadataOnlyDiagnostics": [
+    {
+      "stem": "stdout-kind",
+      "role": "source",
+      "gitBlob": "a305358b02783b6a814c0ee673526faf40bcfe8b",
+      "bytes": 328,
+      "sha256": "2a2616329222c68d9510963543b8cf21ad20482f4b7c906b0f436c2bccb6d010"
+    },
+    {
+      "stem": "stdout-kind",
+      "role": "tool",
+      "gitBlob": "b79256a81f3e6e2d121f89a511b6cebe299780f8",
+      "bytes": 255,
+      "sha256": "7e91ce0c723081a129ea94801177abb092b1bcde4c377b19642680ca6ff65543"
+    },
+    {
+      "stem": "stdout-kind",
+      "role": "stdout",
+      "gitBlob": "03b2dce4e9a805b8647d2f297a0f5fb2bf35b521",
+      "bytes": 183,
+      "sha256": "a1596fd59a379d39858b9882ec9ab3503bcdbc570d5c6c3587b7cebe554053a4"
+    },
+    {
+      "stem": "reader-prelude",
+      "role": "source",
+      "gitBlob": "b76e5280bee7de30d5bb5ec22e6a63a993673e1c",
+      "bytes": 686,
+      "sha256": "5d23f116bea379d0b6c5c2bcc89cf9ad76a0ab042d778d2c725b857d0caddd2f"
+    },
+    {
+      "stem": "reader-prelude",
+      "role": "tool",
+      "gitBlob": "53873da35ea2466d1d539131d51725730e81cf89",
+      "bytes": 317,
+      "sha256": "363dd7e966fa7f8163c8f35a1bc221f7426bd78732d8aaf84fc5990a71890e9c"
+    },
+    {
+      "stem": "reader-prelude",
+      "role": "stdout",
+      "gitBlob": "d7e22359427e677bf598aa6ce2be74d3fbef31d9",
+      "bytes": 235,
+      "sha256": "04f4228e2c321eb3a7d56b102427211da8256d772558e1a5612e4c7c84852341"
+    },
+    {
+      "stem": "reader-residency",
+      "role": "source",
+      "gitBlob": "6576fc9d5ae475c4f4cfbf1795609fa8ff889d34",
+      "bytes": 1284,
+      "sha256": "e3977180e686fc9746191368b54fcd2607e87aa160ffd03791862ec402d148cc"
+    },
+    {
+      "stem": "reader-residency",
+      "role": "tool",
+      "gitBlob": "ffbac43a81cb1b6360a1d483d3663f13b0b6122d",
+      "bytes": 506,
+      "sha256": "7c9fb66a1e34fa5ce1f52a6abc2d8c89c18bb198c6026bf270e5392361dd28a6"
+    },
+    {
+      "stem": "reader-residency",
+      "role": "stdout",
+      "gitBlob": "655ea0fb4ec3e56ec57d1652fbe344203b676bf2",
+      "bytes": 410,
+      "sha256": "390cbbda172fcd4e25bebbc5a8a394db522c2b7cd586385a4e742e608fb2cb1d"
+    }
+  ],
+  "observedResidency": {
+    "argv": [
+      "-c",
+      "--offset",
+      "0"
+    ],
+    "auditBytesRead": 0,
+    "children": 0,
+    "currentExecMemory": {
+      "VmHWMBytes": 10452992,
+      "VmRSSBytes": 10452992,
+      "VmSizeBytes": 19845120
+    },
+    "limits": {
+      "as": [
+        134217728,
+        134217728
+      ],
+      "cpu": [
+        4,
+        5
+      ],
+      "fsize": [
+        0,
+        0
+      ],
+      "nofile": [
+        32,
+        32
+      ]
+    },
+    "rusageMaxRSSBytes": 70803456,
+    "schema": "pinkha-sdk827-reader-residency-observation-v1",
+    "stdoutIsPipe": true,
+    "stdoutKind": 4096,
+    "targetWrites": 0
+  },
+  "interpretation": "The original failed reader has no diagnostic frame, so its exact failure phase is not asserted. Separate exact-prelude observations show a process-lifetime ru_maxrss counter above64MiB while current VmRSS/VmHWM are about10MiB. The source has a silent-failure path that repeats its RSS refusal inside FAIL emission.",
+  "primaryReferences": [
+    {
+      "url": "https://man7.org/linux/man-pages/man2/getrusage.2.html",
+      "supports": "getrusage statistics are preserved across execve; ru_maxrss is maximum resident set size inKiB."
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man5/proc_pid_status.5.html",
+      "supports": "VmRSS is resident size and VmHWM peak resident size; both documented as sampled/inaccurate."
+    }
+  ],
+  "sourceAuditAdmitted": false,
+  "metadataProducerReplayed": false
+}

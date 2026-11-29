@@ -1,0 +1,249 @@
+{
+  "schema": "pinkha-sdk827-source-audit-gzip-chunk-contract-v1",
+  "status": "SOURCE_FROZEN_NOT_PARSED_OR_EXECUTED",
+  "purpose": "Recover the one original immutable SDK827 source-audit artifact after incomplete transport; do not rerun its producer, metadata commands, compiler or tests.",
+  "repository": "davidpovarsky/anytype-swift",
+  "currentReader": {
+    "gitBlob": "64df317bece4bef6791a6f5ec24255d94b280e97",
+    "bytes": 11871,
+    "sha256": "206a8fe24137562998c30a56e2b4520f5829f52ad3d24dbc878b2786d29923bd"
+  },
+  "derivation": {
+    "gitBlob": "59e570428e53b5e8d6c3d0196c84c5f6de9ea345",
+    "bytes": 16569,
+    "sha256": "b1509cbc15ab895ca95f15bb52fa2ccd977102c0975c50c20471564121bb490a"
+  },
+  "originalMetadataPrimary": {
+    "gitBlob": "aeec115095e996e820332f04bc31d3126a373a70",
+    "bytes": 118740,
+    "sha256": "02af8344543615a00a7b1750a615767f648b5f75c98c2522b655e820fbc1c079"
+  },
+  "preservedHistory": {
+    "wholeReader": {
+      "gitBlob": "eb77341488a7dc9a35746fc9cf2f94f6148d6010",
+      "bytes": 6300,
+      "sha256": "89c224b7523f7eac71de305096e71b215b7160f1155cd8755b32acb74cc77c94"
+    },
+    "originalTool": {
+      "gitBlob": "b4ccd85c6d29352235df6f200f8163b7cc2ea647",
+      "bytes": 124409,
+      "sha256": "8018565463345b48c4faf54f97430187500f18320dc719c385ff2bb4a38d7f80"
+    },
+    "originalStdout": {
+      "gitBlob": "e14dd32b2f96ca39c537dde4e449f95ea7e797b1",
+      "bytes": 123881,
+      "sha256": "b3eb154c3e50f21445a3132a52ee35e3144bbb9210cd154b51a2b1ae809528ef"
+    },
+    "transportQualification": {
+      "gitBlob": "ae6b8d52c77ec07008d27255d48fbbdae91b7052",
+      "bytes": 1998,
+      "sha256": "c88da036c8c9fc49caa2825837d97448f62f84217ff19846d4b7d14725120ed8"
+    },
+    "firstChunkDraft": {
+      "gitBlob": "83b3fabcb8e938ccc8f30ec9715d122220acd272",
+      "bytes": 11856,
+      "sha256": "af03e6c1e84d7a4d5ebbaf489ab5bad172e04e8052a9b363092835dc34f6d04f"
+    },
+    "actualOriginalWholeReader": {
+      "returncode": 0,
+      "durationSeconds": 0.11,
+      "responseTruncated": true,
+      "originalBytes": 155301,
+      "deliveredBytes": 124294,
+      "continuationAvailable": false,
+      "status": "INCOMPLETE_TRANSPORT_NO_SOURCE_AUDIT_READBACK_ACCEPTANCE"
+    },
+    "correctedSourceFinding": "The first chunk draft's namedMetadata11 leaf field reused the ancestor-loop local. Three exact rename edits preserve that unexecuted draft and report the separately checked leaf observation."
+  },
+  "fixedInput": {
+    "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/source-inputs-before.json",
+    "root": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1",
+    "rootOwner": [
+      "2049",
+      "2897946",
+      "16832",
+      "0",
+      "0"
+    ],
+    "fileDevice": "2049",
+    "fileOwner": [
+      "0",
+      "0"
+    ],
+    "expectedPermissions": 384,
+    "expectedIdentity10": [
+      "2049",
+      "2899254",
+      "33152",
+      "0",
+      "0",
+      "1",
+      "719437",
+      "1795936961764118736",
+      "1795936961764118736",
+      "1795936961764118736"
+    ],
+    "bytes": 719437,
+    "sha256": "7ad1029ee83eeab85b5a55b1d4894551cd3d1c525713c639b1c81fd66add85a8",
+    "cap": 719437,
+    "candidatePath": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate",
+    "candidateOwner": [
+      "2049",
+      "2898352",
+      "16832",
+      "0",
+      "0"
+    ],
+    "rawBytesAreNeverReserialized": true,
+    "sourceAuditJSONNotParsedByReader": true
+  },
+  "invocation": {
+    "owner": "Root",
+    "requiredHost": "torah-social",
+    "requiredEffectiveUID": 0,
+    "requiredEffectiveGID": 0,
+    "interpreter": "python3",
+    "proposedTransportFilename": "sdk827_source_audit_chunk.py",
+    "outerTimeoutSeconds": 20,
+    "arguments": [
+      "--offset",
+      "<canonical decimal multiple of 49152>"
+    ],
+    "firstArguments": [
+      "--offset",
+      "0"
+    ],
+    "offsetPolicy": "Exactly one --offset pair. Decimal ASCII, at most seven digits, no sign/leading zeros except 0. Offset is an absolute compressed-byte offset, divisible by 49152, below the gzip cap, and below the actual gzip length after whole raw verification. No path, hash, length or owner override is accepted.",
+    "sourceInstallationRequired": false
+  },
+  "limits": {
+    "rawPayloadBytes": 719437,
+    "compressedByteCap": 723533,
+    "oneChunkBytesAtMost": 49152,
+    "completeStdoutBytesAtMost": 98304,
+    "softCPUSeconds": 4,
+    "hardCPUSeconds": 5,
+    "addressSpaceBytes": 134217728,
+    "sampledPeakRSSBytes": 67108864,
+    "fdLimit": 32,
+    "fileSizeLimit": 0,
+    "coreSizeLimit": 0,
+    "innerWallSeconds": 10,
+    "outerWallSeconds": 20,
+    "children": 0,
+    "targetWrites": 0,
+    "metadataOrTestReplays": 0
+  },
+  "physicalReadContract": [
+    "Resolve the fixed path from a descriptor for / through every physical parent using O_DIRECTORY|O_NOFOLLOW|O_NOATIME|O_CLOEXEC; compare each directory's complete before/open metadata.",
+    "Pin the root first five fields and the candidate first five fields to the actual metadata producer; keep separate root/candidate descriptors. The source artifact itself is exact single-link mode0600 uid/gid0 on device2049.",
+    "Compare the source's producer ten fields as decimal strings, preserving all nanoseconds exactly. Add the observed st_blocks field to report complete eleven-field metadata; do not claim a historical expected st_blocks value.",
+    "Open only the fixed regular file with O_NOFOLLOW|O_NOATIME|O_CLOEXEC|O_NONBLOCK. Check exact 719437-byte size before reading, bound each buffer extension, require EOF, exact raw byte count and raw SHA256. The EOF probe may detect one unexpected byte and fail without extending the buffer.",
+    "Recheck leaf before/open/after/path/finalPath equality and root/candidate complete eleven-field before/open/after/path equality. Report full ancestor before/after rows; intermediate ancestors retain original donor owner/descriptor-path checks, not an invented full-metadata immutability requirement.",
+    "Close all owned descriptors before successful output qualification. Refuse any close error; the reader opens no cache payload, candidate source file or process path."
+  ],
+  "gzipContract": {
+    "body": "exact-original-file-bytes-only",
+    "compressionLevel": 9,
+    "mtime": 0,
+    "filenameAbsent": true,
+    "observationTimestampsOutsideGzip": true,
+    "offsetOutsideGzip": true,
+    "completeRawReadPerInvocation": true,
+    "determinism": "Identical pinned raw bytes and the same Python/zlib implementation produce the same gzip stream. Consumers must enforce identical total gzip length and hash across all frames, so a different representation cannot be silently mixed.",
+    "noObservedCurrentGzipPin": true
+  },
+  "frameContract": {
+    "schema": "pinkha-sdk827-source-audit-gzip-chunk-v1",
+    "successStatus": "PASS_CHUNK_ONLY_REQUIRES_COMPLETE_GZIP_AND_RAW_JOIN",
+    "failureStatus": "FAIL_NO_CHUNK",
+    "successFields": [
+      "schema",
+      "status",
+      "path",
+      "offset",
+      "chunkBytes",
+      "chunkSHA256",
+      "gzipBytes",
+      "gzipSHA256",
+      "rawBytes",
+      "rawSHA256",
+      "rawGitBlob",
+      "gzipMtime",
+      "gzipCompresslevel",
+      "gzipBody",
+      "chunkLimit",
+      "stdoutLimit",
+      "body",
+      "observation",
+      "completeTransportQualified",
+      "sourceAuditAdmitted",
+      "requiresOriginalSuccessfulJob"
+    ],
+    "bodyEncoding": "base64 of this one compressed-byte chunk",
+    "observationSchema": "pinkha-sdk827-source-audit-read-observation-v1",
+    "metadataEncoding": "all eleven metadata fields as exact decimal strings",
+    "metadata11Order": [
+      "st_dev",
+      "st_ino",
+      "st_mode",
+      "st_uid",
+      "st_gid",
+      "st_nlink",
+      "st_size",
+      "st_blocks",
+      "st_atime_ns",
+      "st_mtime_ns",
+      "st_ctime_ns"
+    ],
+    "leafRows": [
+      "beforeMetadata11",
+      "openedMetadata11",
+      "afterMetadata11",
+      "namedMetadata11",
+      "finalNamedMetadata11"
+    ],
+    "rootRows": [
+      "rootBeforeMetadata11",
+      "rootOpenedMetadata11",
+      "rootAfterMetadata11",
+      "rootNamedMetadata11"
+    ],
+    "candidateRows": [
+      "candidateBeforeMetadata11",
+      "candidateOpenedMetadata11",
+      "candidateAfterMetadata11",
+      "candidateNamedMetadata11"
+    ],
+    "completeTransportQualified": false,
+    "sourceAuditAdmitted": false,
+    "requiresOriginalSuccessfulJob": true
+  },
+  "terminalContract": [
+    "Canonical ASCII JSON plus newline must fit in 98304 bytes. Stdout must be the provider's pipe/socket. Partial writes are bounded by the unchanged active ten-second alarm; the deadline and sampled RSS are checked again after the complete write.",
+    "Original successful provider exit0, complete untruncated transport and complete valid frame are all mandatory. A positive frame followed by timeout or nonzero provider exit is not accepted.",
+    "The terminal_started latch prevents a second frame after any partial first write. Errors before output may yield one bounded FAIL_NO_CHUNK; errors during output yield no second frame and nonzero exit.",
+    "Observation seconds measures the completed raw-read lifecycle before compression. The original provider duration and exit govern the complete invocation; no frame field substitutes for those originals."
+  ],
+  "callerJoinRequired": [
+    "Retain the exact original tool envelope and stdout for every successful chunk call, with full bytes/SHA/Git. Require the expected original code and argument tuple, successful terminal exit0, no truncation or continuation ambiguity, and exactly one valid frame.",
+    "Validate schema/status/path/limits/raw hash/raw size and all metadata equality/owner requirements. Require children0, targetWrites0, exact payloadBytesRead719437, no cleanupErrors and allOwnedDescriptorsClosed.",
+    "Require common gzipBytes/gzipSHA256/rawBytes/rawSHA256/rawGitBlob across frames. Rejoin each base64 payload and its exact chunkBytes/SHA256; enforce the requested offset.",
+    "Require offsets 0,49152,... with no gaps, overlaps, duplicate acceptance or extra bytes. Each nonfinal chunk is exactly49152 compressed bytes and the last ends exactly at gzipBytes. Do not infer missing chunks.",
+    "Join the complete bounded compressed stream and verify gzipBytes and gzipSHA256 before decoding. Accept exactly one gzip member, valid CRC32/ISIZE and no trailing/concatenated stream. Bound the decompressed body to719437 bytes.",
+    "Require exact decoded raw719437 bytes and pinned SHA2567ad1029ee83eeab85b5a55b1d4894551cd3d1c525713c639b1c81fd66add85a8, and recompute Git blob identity. Preserve these exact original bytes.",
+    "Only after the complete raw join may a separate source-audit qualifier parse and validate the producer audit against its exact source maps, controls and phase receipts. A chunk, gzip stream or successful reader exit alone is not source-audit admission."
+  ],
+  "authorityAndLimits": {
+    "pythonParsingObserved": false,
+    "readerExecutionObserved": false,
+    "actualSourceAuditTransportComplete": false,
+    "metadataProducerRerun": false,
+    "testExecution": false,
+    "compilerExecution": false,
+    "sourceMutation": false,
+    "SDK827BranchOwnership": "Root",
+    "nativeOrFeatureAcceptance": false,
+    "rootOwnsInvocationAndResultQualification": true
+  }
+}
