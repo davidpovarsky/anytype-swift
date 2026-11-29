@@ -1,0 +1,96 @@
+{
+  "schema": "pinkha-old767-consumer-snapshot-source-contract-v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED_NOT_RETIREMENT_AUTHORITY",
+  "source": {
+    "gitBlob": "390352c1a0593f31db7d0b616837bc7dcb69dca9",
+    "bytes": 15957,
+    "sha256": "b2eb3fdf50885056e84bf7cf7f326a13309218eea3ae1bf21e1f89369e620adb"
+  },
+  "api": {
+    "signature": "scan_consumers(cache_root, inode_pairs, checkpoint)",
+    "callerPreconditions": [
+      "Caller admits the fixed physical old767 root and every ancestor through NOFOLLOW descriptors and retains its own complete current census.",
+      "Caller supplies precisely1016 unique (dev,ino) pairs from that census, including root; no partial list is admitted.",
+      "Caller checkpoint returns None or raises and enforces its independently reviewed memory/RSS/FD/resource/deadline policy.",
+      "Execution is on the main thread under root and a one-shot or absent SIGALRM; the helper nests a maximum10-second alarm and restores only the remaining previous duration.",
+      "Caller owns all archive/output/source operations; this helper reads only current /proc metadata references and current root owner."
+    ]
+  },
+  "scope": {
+    "fixedRoot": "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/cache",
+    "rootOwner": [
+      2049,
+      2892447,
+      16832,
+      0,
+      0
+    ],
+    "requiredInodes": 1016,
+    "excludedSelfPIDOnly": true,
+    "excludedOtherPIDs": 0,
+    "processMetadata": [
+      "stat identity only",
+      "cwd",
+      "root",
+      "fd names+targets",
+      "maps"
+    ],
+    "forbidden": [
+      "cmdline",
+      "environment",
+      "signals",
+      "old PID evidence",
+      "source/cache payload",
+      "archive/write/unlink"
+    ]
+  },
+  "limits": {
+    "seconds": 10,
+    "pids": 8192,
+    "procNames": 16384,
+    "fdObservations": 100000,
+    "mapsBytesPerRead": 1048576,
+    "mapsBytesTotal": 33554432,
+    "statBytesPerRead": 16384,
+    "linkBytes": 8192,
+    "maximumAdditionalOpenFDs": 4
+  },
+  "checks": [
+    "Incremental discovery counts are checked before each retained PID/FD name and bounded metadata-read buffer growth.",
+    "Each live process is opened through the current /proc directory, startTicks are read before/after, and PID directory bindings remain identical; no retained historical PID is probed.",
+    "Every cwd/root/FD reference is checked by both exact fixed-path prefix and actual target(dev,ino). FD names/targets and cwd/root bindings are checked twice per process.",
+    "Every maps row is bounded and parsed as actual address/device/inode metadata; fixed cache pathname or admitted inode match refuses.",
+    "Absent cwd/root is accepted only for an explicitly observed kernel thread or zombie/dead state with no FDs and empty maps and a same-startTicks final identity. Such processes are counted, not excluded.",
+    "Complete numeric PID names match before and after the observation; permission, disappearance, identity, limit and grammar ambiguities raise.",
+    "Returned record contains only aggregate counts, a digest of current PID/startTicks/map-hash records, exact source root owner, timing and declared limits. Other process paths/maps and command lines are not returned."
+  ],
+  "limitations": [
+    "The observations are sequential and bounded. They are neither an atomic all-process snapshot nor a lock preventing future opens/writes.",
+    "A clean result is not archive completeness, Root qualification, absence of future consumers, retirement authorization, compiler input admission, or test evidence.",
+    "Root separately coordinates no new users of this completed metadata cache and owns any actual archive/retirement dispatch."
+  ],
+  "lineage": {
+    "directoryCensusSource": {
+      "gitBlob": "b602909f31152a8ae6c92502cb2b29d7ac9cefc2",
+      "bytes": 15367,
+      "sha256": "649e44156c334468cc846a61eeeb744f4c8ac95dd59ae8d378ee9c23002ca79e"
+    },
+    "currentCensusStdout": {
+      "gitBlob": "d36d2bcd01b7143e4956932753ccaa34a95c6e52",
+      "bytes": 8693,
+      "sha256": "8851a07183a0aecac2fb6d4637167c6d57e955d526455bde5f1c0ee59da6bf26"
+    },
+    "notes": "These define the exact root owner and1016-row scope. No old census metadata substitutes for the caller's fresh complete physical admission."
+  },
+  "validation": {
+    "wholeGitReadback": true,
+    "pythonParse": false,
+    "pythonImport": false,
+    "execution": false,
+    "hostCalls": 0
+  },
+  "reviewAtFreeze": {
+    "CWholeSourceMessage": "C whole-read/hash-joined390352 and reported no concrete blocker in the finite snapshot/caller scope; exact body will be embedded in the archive composition proof.",
+    "RootSourceReview": "pending"
+  }
+}

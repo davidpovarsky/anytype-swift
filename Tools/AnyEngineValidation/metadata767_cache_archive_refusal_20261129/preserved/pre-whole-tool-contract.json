@@ -1,0 +1,475 @@
+{
+  "schema": "pinkha-metadata767-cache-custody-source-contract-v1",
+  "status": "SOURCE_FROZEN_ACTUAL_PRODUCER_REFUSED_BEFORE_PAYLOAD_OR_OUTPUT_READER_UNRUN_ALL_EFFECTS_PAUSED",
+  "date": "2026-11-29",
+  "author": "C /root/migration",
+  "source": {
+    "gitBlob": "2a8d13e8cc2d62c748c5f76b3f082e2fd0ef58a1",
+    "bytes": 68302,
+    "sha256": "d418c10726a8dfa45ff717697a572b8b744c7d6b67f945e5fab3691b6b00c9b3"
+  },
+  "reader": {
+    "gitBlob": "5098472f0e832d0a7bed33f2f3350348819b616c",
+    "bytes": 14010,
+    "sha256": "3a82e45900035b92ae6fad115055939253a3cbbe415e9e1411dda03fec1f9e52"
+  },
+  "incompletePrefix": {
+    "gitBlob": "0e18cef94814634650dadf953ad54c03569b81d4",
+    "bytes": 38567,
+    "sha256": "f19a756b704de7151d91da4f1006a03bed4b053125872b9afb67a3bd9bbcca64"
+  },
+  "sourceDerivation": {
+    "completeBodyIsExactPrefixPlusRetainedTail": true,
+    "appendBytes": 29735,
+    "appendSHA256": "233511acb1dcb30c499fa5942f7131d4c1e918dd898883c1e4bff546a4934345",
+    "originalCensusSource": {
+      "gitBlob": "b602909f31152a8ae6c92502cb2b29d7ac9cefc2",
+      "bytes": 15367,
+      "sha256": "649e44156c334468cc846a61eeeb744f4c8ac95dd59ae8d378ee9c23002ca79e"
+    },
+    "copiedWholeFunctions": [
+      {
+        "name": "metadata",
+        "bytes": 263,
+        "sha256": "77b3e4ce48831c66d64d3657e4cada3b2d10fab5936a85e8d1d0965100d4fdf1",
+        "comparison": "Whole function bytes equal; separator blank lines excluded."
+      },
+      {
+        "name": "canonical",
+        "bytes": 164,
+        "sha256": "ec53536b8145270dcd3250022d38d061c249d1da0ea48d909ee0783cfc00a420",
+        "comparison": "Whole function bytes equal; separator blank lines excluded."
+      },
+      {
+        "name": "b64",
+        "bytes": 67,
+        "sha256": "62f026f698882915b543647f8aaf3b1e65f425c4cab37ae4be3cb448ecccc695",
+        "comparison": "Whole function bytes equal; separator blank lines excluded."
+      },
+      {
+        "name": "owner",
+        "bytes": 41,
+        "sha256": "b985e5492697a8c4a5f2c3449866cfe167f1fcfeb55d3f204f296e39bd4d74c9",
+        "comparison": "Whole function bytes equal; separator blank lines excluded."
+      },
+      {
+        "name": "check_directory",
+        "bytes": 418,
+        "sha256": "4105409eb206384940dc82d94cfda8a3cca8d08ecfbc981c7840d3ea2abc8d8a",
+        "comparison": "Whole function bytes equal; separator blank lines excluded."
+      },
+      {
+        "name": "names",
+        "bytes": 797,
+        "sha256": "13b791fb8e296ce26619b993baea8b045bbd9a2bb5da0781778f125f5a82a54a",
+        "comparison": "Whole function bytes equal; separator blank lines excluded."
+      },
+      {
+        "name": "open_directory",
+        "bytes": 538,
+        "sha256": "05a99c2a54e57222a6a28945de3444516409e369dac3a49abb59e17c7652a4fd",
+        "comparison": "Whole function bytes equal; separator blank lines excluded."
+      },
+      {
+        "name": "scan_cache",
+        "bytes": 3764,
+        "sha256": "39c16bd9586aa33c66107eb252ab660a045d44f03bb4a8d4583f1559fcb35ba9",
+        "comparison": "Whole function bytes equal; separator blank lines excluded."
+      }
+    ],
+    "consumerHelper": {
+      "gitBlob": "390352c1a0593f31db7d0b616837bc7dcb69dca9",
+      "bytes": 15957,
+      "sha256": "b2eb3fdf50885056e84bf7cf7f326a13309218eea3ae1bf21e1f89369e620adb"
+    },
+    "consumerHelperEmbeddedWholeExactlyOnce": true,
+    "noParserImportOrExecutionByC": true
+  },
+  "scope": {
+    "purpose": "Preserve the exact older767 metadata-cache payloads and full raw metadata/xattrs in a distinct private DEV evidence root. No source cache mutation, deletion, retirement, compiler, Go test, network action, transfer or restore execution.",
+    "sourceRoot": "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/cache",
+    "parentMetadata": [
+      2049,
+      2892439,
+      16832,
+      0,
+      0,
+      7,
+      4096,
+      8,
+      "1795905916362317162",
+      "1795905916360317150",
+      "1795905916360317150"
+    ],
+    "rootMetadata": [
+      2049,
+      2892447,
+      16832,
+      0,
+      0,
+      258,
+      4096,
+      8,
+      "1795905904387247646",
+      "1795905904235420284",
+      "1795905904235420284"
+    ],
+    "census": {
+      "bytes": 310851,
+      "sha256": "f081f1e0382e7a38c79b6c369fb7e89c99b973d6ce0bcaeb55889def9466c59f"
+    },
+    "totals": {
+      "allLogicalBytes": 5329187,
+      "allocatedBytes": 7753728,
+      "chargedBytes": 7753728,
+      "directories": 257,
+      "entriesIncludingRoot": 1016,
+      "regularFiles": 759,
+      "regularLogicalBytes": 4276515
+    },
+    "regularAllocatedBytes": 6701056,
+    "exclusiveFreeSpaceCredit": false,
+    "exclusions": [
+      "All257 source directories and source root remain present.",
+      "Original source/log/receipt/control files remain protected.",
+      "Current787 cache, native caches, accounts, other-agent data and every other filesystem subtree are excluded.",
+      "Historical job IDs are references only; no old PID check or release inference."
+    ],
+    "staticDependencyBoundary": "N44f044 establishes only absence of old767 cache payload/owner dependencies in its declared current source consumers. Protected old commands/go-list/original.log remains required; live consumer admission is separately fresh and bounded."
+  },
+  "physicalAncestors": {
+    "root": [
+      2049,
+      2,
+      16877,
+      0,
+      0
+    ],
+    "var": [
+      2049,
+      83656,
+      16877,
+      0,
+      0
+    ],
+    "varLib": [
+      2049,
+      83657,
+      16877,
+      0,
+      0
+    ],
+    "mnt": [
+      2049,
+      1668,
+      16877,
+      0,
+      0
+    ],
+    "development": [
+      2064,
+      2,
+      17917,
+      1001,
+      1002
+    ],
+    "projects": [
+      2064,
+      5767169,
+      17917,
+      1001,
+      1002
+    ],
+    "evidence": [
+      2064,
+      28196,
+      17917,
+      1001,
+      1002
+    ],
+    "rule": "Every ancestor is opened by dirfd with NOFOLLOW/NOATIME and its exact first-five owner joined before/final. The private source parent/root and every source entry retain exact full11. Existing SGID/non-Root DEV ancestor identities are preserved; fchown/fchmod apply only to exclusive new output objects."
+  },
+  "producerCLI": {
+    "arguments": [],
+    "originalOuterTimeoutSeconds": 75,
+    "host": "torah-social",
+    "effectiveUID": 0,
+    "effectiveGID": 0,
+    "originalSuccessfulJobRequired": true,
+    "partialOrNonzeroStdoutNeverQualifies": true
+  },
+  "limits": {
+    "workDeadlineSeconds": 45,
+    "fixedTotalDeadlineSeconds": 60,
+    "outerSeconds": 75,
+    "finalization": "The controller must finish the source/canonical/compression work before START+45; after that checkpoint finalization uses the remaining fixed START+60 total. There is no independent15-second finalization stopwatch.",
+    "addressSpaceBytes": 268435456,
+    "sampledRSSBytes": 134217728,
+    "fileDescriptors": 32,
+    "cpuSoftSeconds": 45,
+    "cpuHardSeconds": 60,
+    "rootLiveFloorBytes": 1073741824,
+    "developmentLiveFloorBytes": 536870912,
+    "initialDevelopmentReservationBytes": 16777216,
+    "sourcePayloadBytes": 4276515,
+    "sourceFileCount": 759,
+    "sourceDirectoryCount": 257,
+    "sourceEntryCount": 1016,
+    "sourceDepth": 6,
+    "sourceDirectoryDiscoveryBound": 20000,
+    "maxFileBytes": 1048576,
+    "xattrsPerEntry": 32,
+    "xattrNameBytes": 255,
+    "xattrValueBytes": 65536,
+    "xattrAggregateNameAndValueBytes": 1048576,
+    "rawArchiveBytes": 12582912,
+    "gzipBytes": 8388608,
+    "candidateBytes": 262144,
+    "ownedChargedAllocationBytes": 16777216,
+    "stdoutBytes": 32768,
+    "allocation": "Charge max(size,blocks*512) for every exclusive output plus directory. Before each creation/write reserve remaining encoded bytes rounded to4096 plus64KiB overhead; check actual allocation and live floors after complete readback. The initial reservation does not waive later checks.",
+    "timeout": "Hard phase alarm remains armed through original stdout writes and post-write deadline/resource checks. Failure may use only remaining fixed total time for bounded reporting."
+  },
+  "pipeline": [
+    "Require exact authorized host/Root, no arguments, finite limits, fresh resource floors/reserve and absent destination.",
+    "Open only fixed physical ancestors/source root; retain exact source parent/root full11.",
+    "Reconstruct and compare two complete census passes against the exact310851-byte/f081f1e0… hash before any payload open.",
+    "Run exact current consumer helper on all1016(dev,ino) pairs; no command-line/environment or historical PID reads.",
+    "Capture all759 payloads exactly once under their full before/open/after/name metadata, NOATIME/NOFOLLOW/single-link ordinary descriptors; preserve raw names, full11 and raw xattr name/value bytes for all1016 entries.",
+    "Recheck complete census/xattrs and second current consumer snapshot; build canonical complete raw archive and validate every decoded member before output.",
+    "Create exclusive private DEV root, write only gzip then provisional candidate, fsync files/directories and whole-read-back with NOATIME.",
+    "Validate complete gzip CRC/ISIZE/raw bytes/SHA, unique canonical JSON, exact original census, all1016 ordered members, every payload count/SHA and all xattr encoding/accounting after persistence.",
+    "After both files are retained, repeat complete source census/xattrs and a third fresh consumer snapshot, exact output membership/full11, actual owned allocation, live floors and descriptor closure.",
+    "Emit sole final status only after those checks; original successful job and full durable external readback remain mandatory. No later retirement authority is created."
+  ],
+  "consumer": {
+    "source": {
+      "gitBlob": "390352c1a0593f31db7d0b616837bc7dcb69dca9",
+      "bytes": 15957,
+      "sha256": "b2eb3fdf50885056e84bf7cf7f326a13309218eea3ae1bf21e1f89369e620adb"
+    },
+    "rootPeer": {
+      "gitBlob": "2e7cb9520f0983d388878e25cc2ab2a5a861c809",
+      "bytes": 2239,
+      "sha256": "3e6f2c4db986b491748be522304f7a931c08fb536dd5bbebf1f2bfa569b469b6"
+    },
+    "contract": {
+      "gitBlob": "8ea7b1409559facc9af381143ace2e1939bd4710",
+      "bytes": 4662,
+      "sha256": "207e1905be61b1569db362a09db4517de845b6943e1b3c65b325caacd6a5a583"
+    },
+    "exactAPI": "scan_consumers(cache_root, inode_pairs, checkpoint)",
+    "limits": {
+      "seconds": 10,
+      "pids": 8192,
+      "procNames": 16384,
+      "fdObservations": 100000,
+      "mapsBytesPerRead": 1048576,
+      "mapsBytesTotal": 33554432
+    },
+    "scope": "A bounded sequential current cwd/root/fd/maps snapshot; only own PID excluded. No global atomicity, future inactivity, lock or deletion approval. Permission, identity, bound and predicate uncertainty refuses."
+  },
+  "outputs": {
+    "root": "/mnt/development/projects/evidence/pinkha-c-metadata767-cache-custody-20261129-attempt1",
+    "exactNames": [
+      "cache-custody.json.gz",
+      "candidate.json"
+    ],
+    "directoryMode": "0700",
+    "fileMode": "0600",
+    "uid": 0,
+    "gid": 0,
+    "gzipRawSchema": "pinkha-metadata767-cache-lossless-custody-v1",
+    "rawCanonical": "ASCII json.dumps(sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False), no trailing LF.",
+    "rawFields": [
+      "schema",
+      "metadataFields",
+      "source",
+      "entries",
+      "totals",
+      "xattrTotals",
+      "consumerBeforeCapture",
+      "consumerAfterCapture",
+      "sourceAfterCapture",
+      "scope",
+      "evidenceReferences"
+    ],
+    "rawSourceFields": [
+      "root",
+      "parentMetadata",
+      "rootMetadata",
+      "census",
+      "censusBytes",
+      "censusSHA256"
+    ],
+    "memberFields": {
+      "common": [
+        "relativeComponentsBase64",
+        "kind",
+        "metadata",
+        "xattrs"
+      ],
+      "filesOnly": [
+        "bytes",
+        "sha256",
+        "payloadBase64"
+      ],
+      "attributeFields": [
+        "nameBase64",
+        "valueBase64"
+      ]
+    },
+    "originalMetadataFields": [
+      "dev",
+      "ino",
+      "mode",
+      "uid",
+      "gid",
+      "nlink",
+      "size",
+      "blocks",
+      "atime_ns_decimal",
+      "mtime_ns_decimal",
+      "ctime_ns_decimal"
+    ],
+    "sourceCensus": "The full exact original b602 schema/rows, not only totals or top16. Same ordered membership in entries.",
+    "restorationLimit": "All bytes, names, modes, uid/gid, xattrs and original atime/mtime are losslessly represented. Device/inode/nlink/blocks/ctime remain provenance; no claim a new restored file recreates those physical identities. No extraction or restoration was performed.",
+    "candidateSchema": "pinkha-metadata767-cache-custody-candidate-v1",
+    "candidateStatus": "PROVISIONAL_COMPLETE_CACHE_CUSTODY_NOT_RETIREMENT_AUTHORITY",
+    "candidateEncoding": "Same canonical JSON plus exactly one LF.",
+    "candidateFields": [
+      "schema",
+      "status",
+      "custodyRoot",
+      "custodyRootOwner",
+      "archive",
+      "sourceRoot",
+      "sourceParentMetadata",
+      "sourceRootMetadata",
+      "sourceCensus",
+      "totals",
+      "xattrTotals",
+      "archiveVerification",
+      "sourceAfterCapture",
+      "consumerBeforeCapture",
+      "consumerAfterCapture",
+      "limits",
+      "scope",
+      "evidenceReferences",
+      "postWriteFinalQualification",
+      "retirementAuthorized"
+    ],
+    "artifactPinFields": [
+      "path",
+      "bytes",
+      "sha256",
+      "metadata11"
+    ],
+    "archivePinAdditionalFields": [
+      "rawBytes",
+      "rawSHA256"
+    ],
+    "finalSchema": "pinkha-metadata767-cache-custody-original-result-v1",
+    "finalStatus": "PASS_COMPLETE_CACHE_CUSTODY_REQUIRES_ORIGINAL_JOB_AND_ROOT_READBACK",
+    "finalKeyProofs": [
+      "custodyRootMetadata11",
+      "archive",
+      "candidate",
+      "postWriteSourceAudit",
+      "postWriteConsumerSnapshot",
+      "ownedAllocation",
+      "allOwnedDescriptorsClosed",
+      "postCloseResourceAndDeadlineQualified"
+    ],
+    "successQualification": "Exact original succeeded0/nontruncated/error-null job, sole complete final stdout with matching whole archive/candidate pins, all post-write proofs, and complete external compressed/raw/member custody readback together. Candidate/PASS string/path alone never qualifies custody or retirement.",
+    "failureStatus": "FAIL_CUSTODY_PRESERVED_UNQUALIFIED",
+    "failureEffects": "Any exclusive partial outputs stay in place. No cleanup/unlink/overwrite/retry. Failed persistence, signal, expired deadline, post-stdout failure or nonzero original job is unqualified."
+  },
+  "readerContract": {
+    "source": {
+      "gitBlob": "5098472f0e832d0a7bed33f2f3350348819b616c",
+      "bytes": 14010,
+      "sha256": "3a82e45900035b92ae6fad115055939253a3cbbe415e9e1411dda03fec1f9e52"
+    },
+    "status": "SOURCE_ONLY_UNPARSED_UNRUN_PAUSED_AFTER_PRODUCER_REFUSAL",
+    "argv": [
+      "--role",
+      "archive|candidate",
+      "--offset",
+      "<canonical nonnegative multiple of49152>",
+      "--custody-pins-base64",
+      "<actual original successful stdout pins>"
+    ],
+    "mandatoryPinObject": {
+      "keys": [
+        "custodyRootMetadata11",
+        "archive",
+        "candidate"
+      ],
+      "source": "Independent exact original successful producer stdout; no current-file discovery or invented inode/hash."
+    },
+    "eachChunkBytes": 49152,
+    "maximumCompleteWireBytes": 98304,
+    "seconds": 10,
+    "outerSeconds": 20,
+    "addressSpaceBytes": 134217728,
+    "sampledRSSBytes": 67108864,
+    "fileDescriptors": 32,
+    "FSIZE": 0,
+    "children": 0,
+    "writes": 0,
+    "maxCallsAtDeclaredCaps": {
+      "archive": 171,
+      "candidate": 6,
+      "total": 177
+    },
+    "exactPartition": "For each actual nonempty artifact, offsets are0,49152,... strictly below its exact size; every chunk except last is49152 bytes, last is exact remainder. No overlap/gap/duplicate or unchanged retry.",
+    "boundary": "Each call joins both file full11 records, root full11, exact two-name membership and physical ancestors before/open/after/final. It reads only the selected range; expectedWholeSHA256 is a supplied pin, not a per-chunk whole-hash claim.",
+    "resultSchema": "pinkha-metadata767-cache-custody-chunk-v1",
+    "resultStatus": "PASS_CHUNK_ONLY_REQUIRES_COMPLETE_HASH_AND_ORIGINAL_JOB",
+    "receiptOrder": "Root retains each complete original tool envelope and stdout immediately before decoding; require original succeeded0/nontruncated/error-null and complete bounded JSON.",
+    "aggregateQualification": "Reassemble all declared chunks in order; verify every chunk size/SHA and the whole artifact size/SHA against original producer pins. For gzip use a distinct <=12MiB decoder, one complete member with CRC/ISIZE/no trailing data, raw size/SHA, and the exact validate_archive member/census/xattr checks. Original older4MiB decoder stays unchanged.",
+    "noActualReadback": "Producer created nothing in the observed refusal. Thus no reader call, future archive identity, accepted bytes, external custody or deletion decision exists."
+  },
+  "actualAttempt": {
+    "status": "ACTUAL_FAILED_BEFORE_ANY_PAYLOAD_OR_OUTPUT",
+    "originalJob": "f159d28d4f1346c4afced4b29af24fe3",
+    "elapsedSeconds": 0.15,
+    "exitCode": 1,
+    "originalTool": {
+      "gitBlob": "ab3a16c2ad743550af3fb54132aa75111a27b0ac",
+      "bytes": 2091,
+      "sha256": "3126aa44233bf76bbd1277befb9151ff08cf41f95478a550bf173a9b9059b13c"
+    },
+    "error": "positive current process start ticks",
+    "createdArtifacts": [],
+    "payloadBytesRead": 0,
+    "childrenCreated": 0,
+    "allOwnedDescriptorsClosed": true,
+    "causeLimit": "Record the exact refusal predicate only. No process identity or cause is inferred, and no predicate is relaxed.",
+    "rootDecision": "Archive/reader/retirement paused. Fresh ROOT1,178,906,624 exceeded the separate unchanged SDK827 installer gate; Root resumed that distinct source-stage workflow. This is not source-cache retirement or an archive retry.",
+    "resourcesObservedOnly": {
+      "root": 1178906624,
+      "development": 890425344
+    }
+  },
+  "peers": {
+    "EArchiveSource": {
+      "gitBlob": "0e77a1304146c89139100646313d85f162670511",
+      "bytes": 11964,
+      "sha256": "b45064012c523f0219cc1ab6f6718e8107f15d64bf8305bb1fc48c8a748115d2",
+      "scope": "Whole2a8d source; no contract/reader or runtime acceptance."
+    },
+    "dependency": {
+      "gitBlob": "44f0446cee5d927d67f9fb353dbe778be1c3de28",
+      "bytes": 12608,
+      "sha256": "053e177aadc1c448503f9f6b67136f0a4cc6a703d8130f53e95bf6e4715d7b2f"
+    },
+    "rootActualCensus": {
+      "gitBlob": "879eae0a83239e7a0a6045911285759b57b1756f",
+      "bytes": 2124,
+      "sha256": "90b3e61b3e910657a9c633ff6a12b4376f102af6cd33f8e992e8999c9a5fb80e"
+    }
+  },
+  "remainingAuthority": "Every original cache/log/source stays protected. Root owns any future distinct review, current-reference qualification, preservation/readback and separate retirement decision. N's incomplete contingent retirement draft is not adopted. No automatic continuation is implied."
+}

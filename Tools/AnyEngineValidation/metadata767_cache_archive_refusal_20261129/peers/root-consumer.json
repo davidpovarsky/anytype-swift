@@ -1,0 +1,29 @@
+{
+  "schema": "pinkha-root-old767-consumer-source-peer-v1",
+  "createdAt": "2026-11-29T07:13:33Z",
+  "source": {
+    "gitBlob": "390352c1a0593f31db7d0b616837bc7dcb69dca9",
+    "bytes": 15957,
+    "sha256": "b2eb3fdf50885056e84bf7cf7f326a13309218eea3ae1bf21e1f89369e620adb"
+  },
+  "scope": "Whole-source static review of the exact shared current-consumer snapshot helper; no host execution, retirement approval, or future inactivity guarantee.",
+  "finding": "No concrete source defect found in the reviewed helper.",
+  "reviewed": [
+    "Fixed old767 cache path and root first-five owner identity; complete 1016 distinct admitted positive device/inode pairs including cache root.",
+    "Bounded physical /proc directory and PID observations; stat field 9 flags and field 22 start ticks are parsed at correct offsets after comm.",
+    "Stable PID start ticks and owner, stable descriptor names and readlink/stat identities, cwd/root references, bounded maps device/inode/path checks, and stable whole PID-name snapshot.",
+    "Byte-preserving path and kernel-reference comparisons; no command line, environment, arbitrary process signal, or historical PID authorization.",
+    "Strict empty-reference exception limited to observed kernel threads and dead/zombie states with no file descriptors or map content; unreadable ordinary processes, races, and bounds fail closed.",
+    "Nested ten-second alarm honors and restores the caller's one-shot timer after subtracting elapsed time; descriptor and read bounds are finite.",
+    "Caller retains physical admission, resource gates, coordination, evidence custody, and all mutation decisions."
+  ],
+  "limits": [
+    "This is a finite current-consumer snapshot, not an atomic global snapshot, lock, or proof against a later consumer.",
+    "Retirement must not misclassify deleted-leaf inode reuse as the original cache inode set.",
+    "The archive controller must preserve all source bytes and metadata without deleting cache entries.",
+    "Any later file-only retirement requires separately qualified durable full archive custody, exact source/current-consumer checks, and a separately reviewed admission."
+  ],
+  "hostActions": 0,
+  "cacheMutations": 0,
+  "retirementAuthorized": false
+}
