@@ -1,0 +1,134 @@
+{
+  "schema": "pinkha-causal6-separate-tmpfs-storage-proposal-v1",
+  "status": "SOURCE_ONLY_NEW_POLICY_NOT_ADMITTED_NOT_EXECUTABLE",
+  "basis": {
+    "gitBlob": "ac14f120c3ddb300a35d51a3d6e66c339df73082",
+    "bytes": 22442,
+    "sha256": "836781f77253838e6788bbc19f0d8ac48c0d6fe3d781a26b443503c7f1a41674"
+  },
+  "preservedDEVProposal": true,
+  "reason": "A new explicitly reserved tmpfs route may avoid the proposed DEV build allocation while keeping the same six controls and every external/native prerequisite separate. No causal6 attempt or source capture has run, so this is not a retry or a reinterpretation of a failed runtime.",
+  "executionGrant": false,
+  "unchanged": {
+    "sourceMap": "ab9be5fffac239e0a007a068a7c737e3f72ae445",
+    "closure": "74316079b56ae1f6404c4a0847ce1f6e2debe5da",
+    "packages": 191,
+    "directFiles": 1323,
+    "modules": 13,
+    "selectedParents": 6,
+    "selectedChildren": 0,
+    "oldReducer15Selected": 0,
+    "wholeTestBodies": true,
+    "regexp": true,
+    "logicalGoArgv": true,
+    "defaultVet": true,
+    "CGO_ENABLED": "1; actual graph contains no Cgo and a newly required Cgo input refuses",
+    "assertions": true,
+    "HOME": "No override; existing HOME retained only if needed, task-owned Go/XDG paths and GOENV=off.",
+    "f9Owner": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+    "canonicalReadonlySDKModuleGOROOT": true,
+    "sourceToolAdmissionStillMandatory": true,
+    "remaining16EventsUnqualified": true,
+    "allNativeSwiftAppleCloudAccountGates": true
+  },
+  "proposedPaths": {
+    "root": "/var/lib/pinkha-w1-causal6-component-20261129-shm-attempt1",
+    "build": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt1",
+    "sourceRoot": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate",
+    "inputReceiptRoot": "/var/lib/pinkha-w1-causal6-component-20261129-inputs1",
+    "freshOnly": true,
+    "newCache": true,
+    "reuseRetiredRAM": false,
+    "reuseT2": false,
+    "reuseNative10": false,
+    "DEVWrites": 0
+  },
+  "historicalObservationReportedByRoot": {
+    "utc": "2026-11-29 02:00:50 UTC",
+    "path": "/dev/shm",
+    "owner": [
+      31,
+      1,
+      17407,
+      0,
+      0
+    ],
+    "mountinfo": "37 30 0:31 / /dev/shm rw,nosuid,nodev shared:4 - tmpfs tmpfs rw,inode64",
+    "sizeBytes": 6253342720,
+    "availableBytes": 1062260736,
+    "physicalFilesOrPayloadsReadByN": 0,
+    "grant": false,
+    "freshAdmission": false
+  },
+  "proposedResourcePolicy": {
+    "newPolicy": true,
+    "fitClaim": false,
+    "root": {
+      "initialFreeBytes": 1107296256,
+      "liveFreeBytes": 1073741824,
+      "ownedAllocationCapBytes": 33554432,
+      "finalReceiptReserveInsideCapBytes": 1048576,
+      "unchangedFromDEVProposal": true
+    },
+    "tmpfs": {
+      "mountPoint": "/dev/shm",
+      "ownedAllocationCapBytes": 805306368,
+      "initialAvailableBytes": 939524096,
+      "liveAvailableBytes": 134217728,
+      "maximumOwnedEntries": 20000,
+      "initialAvailableInodes": 24096,
+      "liveAvailableInodes": 4096,
+      "charge": "All owned cache/work/config/GOPATH files, generated main/importcfg/test executable and all owned directories/root; charge max(logical bytes, allocated blocks) for every ordinary entry. No old/shared cache or uncharged side output.",
+      "namespace": "Require the reported physical root owner, tmpfs type and mount identity/flags again before effects and after closure; refuse a noexec mount rather than remounting it globally. Fresh 0700 owned child only. No mount, cleanup or metadata change to the shared parent.",
+      "reservation": "Before first mkdir, reserve the entire 768MiB new output cap plus 128MiB mount-wide live free space. Sampling enforces both total owned charge and shared mount free-space floor; foreign allocations may cause refusal."
+    },
+    "memory": {
+      "initialAvailableBytes": 2952790016,
+      "initialFormula": "1GiB live +768MiB tmpfs allocation +768MiB owned child-group RSS +256MiB parent address-space reserve",
+      "liveAvailableBytes": 1073741824,
+      "maximumSampledOwnedGroupRSSBytes": 805306368,
+      "parentAddressSpaceBytes": 268435456,
+      "childAddressSpaceBytes": 4294967296,
+      "maximumSampledCombinedChargeBytes": 1879048192,
+      "combinedFormula": "ownedTmpfsChargedBytes + current owned-group RSS bytes + current parent RSS bytes",
+      "policy": "Enforce individual caps and the combined sampled charge, plus the live MemAvailable floor. Possible double counting of file-backed pages is conservative. This is not a hard kernel memory reservation or a full kernel-overhead measurement; unchanged process resource limits and fail-closed live samples remain mandatory."
+    },
+    "development": {
+      "writes": 0,
+      "observedOnly": true,
+      "noTransferredNativeGate": true
+    },
+    "time": {
+      "mainSeconds": 600,
+      "commandSeconds": 540,
+      "testBinarySeconds": 60,
+      "finalSeconds": 30,
+      "absoluteSeconds": 660,
+      "outerSeconds": 700,
+      "automaticRetry": false
+    },
+    "otherLimits": "Original ac14 log16MiB, parent64FD, child256FD, childfile128MiB, no core, ROOT4096 entries, bounded incremental census and output persistence remain unchanged."
+  },
+  "environmentTranslation": {
+    "rule": "Only generated path values move from the DEV proposal's BUILD to the fresh tmpfs BUILD; the exact command, sources, compiler/default vet, selection and correctness behavior stay unchanged.",
+    "keys": [
+      "GOCACHE",
+      "GOTMPDIR",
+      "TMPDIR",
+      "GOPATH",
+      "XDG_CACHE_HOME",
+      "XDG_CONFIG_HOME"
+    ],
+    "noHOMEOverride": true,
+    "noGoFlagsAddedOrRemoved": true
+  },
+  "proofRequirements": {
+    "actualCapture": "Corrected d031 packet/whole byte capture remains unrun. It must qualify under its separate 4MiB ROOT retention reservation before any test release.",
+    "compilerTrace": "Every newly compiled input/importcfg/tool remains within admitted closure. No implicit download or support expansion; twelve .mod captures are not a hermetic resolver-I/O proof.",
+    "network": "The previously proposed no-egress child boundary still needs concrete source review. GOPROXY=off is not a sandbox.",
+    "retention": "Keep ROOT original logs, genuine generated proof files/binary copies and provisional/final receipts; encode and reserve before writes, full fsync/readback then post-write resource checks. No automatic cleanup or deletion of tmpfs output.",
+    "runtime": "One separately reviewed actual command only after Root's fresh admission and release. No runtime controller is approved by this proposal."
+  },
+  "currentBlocker": "Root subsequently reported ROOT1,036,636,160 B from a separate cache-census initial refusal. That is below even the 1GiB live floor. This proposal does not authorize capture, output creation or tests under that observation.",
+  "next": "Retain this design while source review/publication proceeds. Do not add runtime control layers or infer feasibility until a fresh host window satisfies the independent capture and proposed runtime reservations."
+}

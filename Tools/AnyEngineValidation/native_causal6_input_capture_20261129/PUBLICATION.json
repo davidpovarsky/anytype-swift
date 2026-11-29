@@ -1,0 +1,286 @@
+{
+  "schema": "pinkha-causal6-input-capture-normal-publication-v1",
+  "status": "SOURCE_CUSTODY_ONLY_INPUT_CAPTURE_AND_TESTS_NOT_RUN",
+  "repository": "davidpovarsky/anytype-swift",
+  "branch": "codex/chatgpt-wave15-w1-causal6-input-capture-20261129",
+  "prefix": "Tools/AnyEngineValidation/native_causal6_input_capture_20261129",
+  "sourceCommit": "13711f2c7e4483a8415753cacb9626dfa29b0a89",
+  "sourceTree": "ba6fabb2a366f0b149edfbdd159d1c4c1dda08df",
+  "soleParent": "764439035145d493552b6f81328647d63654600b",
+  "parentTree": "f7d27af5b0369f6ec458884ee638ef3546c03df0",
+  "sourceFiles": 22,
+  "sourceBytes": 4422721,
+  "files": [
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "gitBlob": "9d772a101228d23db0575f8a3b3cd8675c030019",
+      "bytes": 3697,
+      "sha256": "dd5fe312fd6046359686dc79b5e01575c0ae257e87818aa6a7bbc14e3c777458"
+    },
+    {
+      "path": "ROOT_SOURCE_REVIEW.json",
+      "mode": "100644",
+      "gitBlob": "ca6c740f3a948a4df17d6ab65035816795e959dd",
+      "bytes": 9155,
+      "sha256": "090e8a220c81443162e8ac8fd93a67a9ff8956996b075543069858880416c09e"
+    },
+    {
+      "path": "capture_causal6_sources.py",
+      "mode": "100644",
+      "gitBlob": "d03172cfb7119e5621685b320fc576806435d309",
+      "bytes": 966308,
+      "sha256": "076dede1de8bcafd0faa9a746ee5af13974a86d1dc77cb1bb2529c5f6da1a5f7"
+    },
+    {
+      "path": "source-input-packet.json",
+      "mode": "100644",
+      "gitBlob": "60d64497d24f7301cf7111eaef8c8a8d0d277c19",
+      "bytes": 702987,
+      "sha256": "9d9e17fecb3e0029de7606212547d57c6ba7191234cd53f74791b39146d84f60"
+    },
+    {
+      "path": "structural6-dependency-closure.json",
+      "mode": "100644",
+      "gitBlob": "74316079b56ae1f6404c4a0847ce1f6e2debe5da",
+      "bytes": 544205,
+      "sha256": "a512a2311423d878335b5c5db1d1eba51a3844a232650995a1b947a8d3defa4c"
+    },
+    {
+      "path": "current-sdk787-map.json",
+      "mode": "100644",
+      "gitBlob": "ab9be5fffac239e0a007a068a7c737e3f72ae445",
+      "bytes": 155086,
+      "sha256": "9706fa448795c313dd290c20376e43c9964006d5dee7b09123dd5f3e19f28126"
+    },
+    {
+      "path": "drafts/capture_checkpoint_104f.py",
+      "mode": "100644",
+      "gitBlob": "104f93a214a9d96033f3cdd898d820bb09dc36cd",
+      "bytes": 965781,
+      "sha256": "ccbdd2dc43ecd8d5f3cf991780db7d7c58251d697f0ddcff9c0b376c71469a1a"
+    },
+    {
+      "path": "drafts/capture_guarded_e8f0.py",
+      "mode": "100644",
+      "gitBlob": "e8f0f4fb1aba6798caf0d94e9afd0c7198831cec",
+      "bytes": 966308,
+      "sha256": "3a8656dc84e44257a28eee7797e0e92067ff615ac2cc5ca5fb81bc7fa7b6f650"
+    },
+    {
+      "path": "proofs/three-guard-corrections.json",
+      "mode": "100644",
+      "gitBlob": "b63ca6151033b7dbc8acf21218be9315c9a1673c",
+      "bytes": 2554,
+      "sha256": "022d356b2e57d17952840acd236689187a46315b85863ebac82efdf0c23665c4"
+    },
+    {
+      "path": "proofs/utf8-base64-correction.json",
+      "mode": "100644",
+      "gitBlob": "fe0a6752791862ccf758a66b45ca766643e14c64",
+      "bytes": 2678,
+      "sha256": "5ec1fd1647d135bc721a02c9f1413158ed08d5875e6916a78e551c02d2c88cdb"
+    },
+    {
+      "path": "proposals/dev-original.json",
+      "mode": "100644",
+      "gitBlob": "a3298f99c9566e2c5b80694c96b64453c705fbd6",
+      "bytes": 22277,
+      "sha256": "16810191e67e7415a98dad75dcee78c0642461243af4b65b1cdac3ef7c583818"
+    },
+    {
+      "path": "proposals/dev-home-clarification.json",
+      "mode": "100644",
+      "gitBlob": "ac14f120c3ddb300a35d51a3d6e66c339df73082",
+      "bytes": 22442,
+      "sha256": "836781f77253838e6788bbc19f0d8ac48c0d6fe3d781a26b443503c7f1a41674"
+    },
+    {
+      "path": "proposals/tmpfs-unadmitted.json",
+      "mode": "100644",
+      "gitBlob": "1124be42466e68299c3d6af352a72c524514884d",
+      "bytes": 7059,
+      "sha256": "4e4a3f95aa07df30bcc199754e25a00986e5f0a9e279dc6e1d7b4182a8045cc3"
+    },
+    {
+      "path": "cache-census/census_source.py",
+      "mode": "100644",
+      "gitBlob": "b602909f31152a8ae6c92502cb2b29d7ac9cefc2",
+      "bytes": 15367,
+      "sha256": "649e44156c334468cc846a61eeeb744f4c8ac95dd59ae8d378ee9c23002ca79e"
+    },
+    {
+      "path": "cache-census/original-tool.txt",
+      "mode": "100644",
+      "gitBlob": "1c2f7823b96c9a650f8a291d3682f04e6e3eabb1",
+      "bytes": 1564,
+      "sha256": "9ffcb59f93cd6d5b79318b722b553054d684996b54648fbee23f7cceab0970e9"
+    },
+    {
+      "path": "cache-census/original-stdout.txt",
+      "mode": "100644",
+      "gitBlob": "5ad3e162a30edf1d8a513660b779662de6747f46",
+      "bytes": 909,
+      "sha256": "08a461155330067a33627d9e4d4b652e74dc8bdab7b89afe5002dc1df164478d"
+    },
+    {
+      "path": "cache-census/lossless-custody-policy.json",
+      "mode": "100644",
+      "gitBlob": "f1430118daa27785e721cf75281ff2fed58e50a0",
+      "bytes": 16109,
+      "sha256": "34c990c2a2e71e766fdda236b4e58a6a4fb8c073bd28c50884b8157cfe154e2b"
+    },
+    {
+      "path": "diagnostics/current_writer_io.py",
+      "mode": "100644",
+      "gitBlob": "051e393469f427aa2320256faa74f25f1210f084",
+      "bytes": 4773,
+      "sha256": "3dbba1b5f4d51feb87e4103a810df23113f22829516690642ba0079672dd5401"
+    },
+    {
+      "path": "diagnostics/current-writer-original-tool.txt",
+      "mode": "100644",
+      "gitBlob": "b039e1f3451b2eeeb38963c7fce13a084b1f0bf8",
+      "bytes": 3565,
+      "sha256": "afc2fb53a4cff7014bff7e9cfeb98017a3a046eafc7b809f2e442851172cc44b"
+    },
+    {
+      "path": "diagnostics/current-writer-original-stdout.txt",
+      "mode": "100644",
+      "gitBlob": "7ee5df26caaf8dff8483f12db8181b60ef100d6c",
+      "bytes": 2891,
+      "sha256": "ba1cd5eff5403b53f21a7df091a11c5c040c62bf27db5720cd34069a70b090af"
+    },
+    {
+      "path": "diagnostics/oracle-root-known-windows-alias-original-tool.txt",
+      "mode": "100644",
+      "gitBlob": "47a9b19b642efe2056d8966064def4d084ec42bb",
+      "bytes": 306,
+      "sha256": "031f2316c9c6aa3cee4f3a116af127120702ea0e80bed8c11c357be7f2defe06"
+    },
+    {
+      "path": "SOURCE_MANIFEST.json",
+      "mode": "100644",
+      "gitBlob": "893f7dff474c082df8cebff4751280620d8b64b3",
+      "bytes": 6700,
+      "sha256": "9513e4ef9e17e6c5eac9b30af36fa550e724fb46e07bf65d30709530bb0b49cb"
+    }
+  ],
+  "wholeBlobCustody": "Every source member was retrieved whole and joined to its Git blob identity, UTF8 length and SHA256 during preparation; the three newly authored/unread leaves and manifest were independently read back before source publication. Original diagnostic envelopes/stdout were saved immediately and read back exactly.",
+  "sourceTreeReadbacks": [
+    {
+      "path": "cache-census/",
+      "sha": "52f12f2611a0bc6d3daa98103f0473faef9cbed5",
+      "wholeReadback": true,
+      "entries": 4
+    },
+    {
+      "path": "diagnostics/",
+      "sha": "832877b6556eb409c99b7aab6815e9ee884829a1",
+      "wholeReadback": true,
+      "entries": 4
+    },
+    {
+      "path": "drafts/",
+      "sha": "fe8654831cdf77fa9576205fc9ee7a193f600b57",
+      "wholeReadback": true,
+      "entries": 2
+    },
+    {
+      "path": "proofs/",
+      "sha": "d21ad2d6df248e726086cff9935e6dcea675bb54",
+      "wholeReadback": true,
+      "entries": 2
+    },
+    {
+      "path": "proposals/",
+      "sha": "0fe8ee19232c8b281c8e6187efae5acaa0c0760a",
+      "wholeReadback": true,
+      "entries": 3
+    },
+    {
+      "path": "",
+      "sha": "12fd34881a926bfae0a06ac08f3e46c940127065",
+      "wholeReadback": true,
+      "entries": 12
+    },
+    {
+      "path": "@validation",
+      "sha": "d129c8f6f1d9da814578f9a9d89c58bd836ac7cd",
+      "wholeReadback": true,
+      "entries": 67
+    },
+    {
+      "path": "@tools",
+      "sha": "bca9a7c1646d253346e093382bcfb11143401c52",
+      "wholeReadback": true,
+      "entries": 20
+    },
+    {
+      "path": "@root",
+      "sha": "ba6fabb2a366f0b149edfbdd159d1c4c1dda08df",
+      "wholeReadback": true,
+      "entries": 41
+    }
+  ],
+  "allUnrelatedAncestorSiblingsUnchanged": true,
+  "completePrefixInverse": {
+    "operation": "Git create-tree against source root, deleting only the owned full prefix",
+    "actualReturnedRoot": "f7d27af5b0369f6ec458884ee638ef3546c03df0",
+    "exactCompleteParentRoot": true
+  },
+  "sourceCommitReadback": {
+    "sha": "13711f2c7e4483a8415753cacb9626dfa29b0a89",
+    "tree": "ba6fabb2a366f0b149edfbdd159d1c4c1dda08df",
+    "oneParent": "764439035145d493552b6f81328647d63654600b",
+    "newBranchObservedAbsent": true,
+    "sourceRefReadBackExact": true
+  },
+  "lateIndependentMappingPeer": {
+    "gitBlob": "6464729a05b7ff2041a8b0e08a0c3a27f7124bf9",
+    "bytes": 14529,
+    "sha256": "a9b741df4d4bde1dab2cb4390618ba4fa001576ed978058bc2828730b44c2d4a",
+    "originalRawUTF8": "{\n  \"schema\": \"pinkha-c-independent-causal6-metadata-map-selection-peer-v1\",\n  \"status\": \"SOURCE_DATA_MAPPING_CLEAR_NO_BYTE_ADMISSION_OR_EXECUTION\",\n  \"reviewer\": \"C /root/migration\",\n  \"owner\": \"N /root/network_files; Root owns resource policy and all host activity\",\n  \"date\": \"2026-11-29\",\n  \"scope\": \"Finite mapping/selection review of the existing structural6 first-stage proposal only. This is not a fresh source-byte capture, compiler/test run, resource-policy approval or review of the later capture/controller.\",\n  \"targets\": {\n    \"proposal\": {\n      \"gitBlob\": \"ac14f120c3ddb300a35d51a3d6e66c339df73082\",\n      \"bytes\": 22442,\n      \"sha256\": \"836781f77253838e6788bbc19f0d8ac48c0d6fe3d781a26b443503c7f1a41674\"\n    },\n    \"closure\": {\n      \"gitBlob\": \"74316079b56ae1f6404c4a0847ce1f6e2debe5da\",\n      \"bytes\": 544205,\n      \"sha256\": \"a512a2311423d878335b5c5db1d1eba51a3844a232650995a1b947a8d3defa4c\"\n    }\n  },\n  \"basis\": {\n    \"selection\": {\n      \"gitBlob\": \"1d9b47b79b58c469d2d52661e48a8fb50eabeca5\",\n      \"bytes\": 21182,\n      \"sha256\": \"42310e16769b68f5e2a05b2f76684f1b14f1f775ab7c49ae3418bdcb260a3d51\"\n    },\n    \"currentSDK787\": {\n      \"gitBlob\": \"ab9be5fffac239e0a007a068a7c737e3f72ae445\",\n      \"bytes\": 155086,\n      \"sha256\": \"9706fa448795c313dd290c20376e43c9964006d5dee7b09123dd5f3e19f28126\"\n    },\n    \"currentBundle\": {\n      \"gitBlob\": \"e4a542e54d13866e21cb741e4d3e1c078fc01636\",\n      \"bytes\": 1167865,\n      \"sha256\": \"502ac0f38456166b3f43b9d069ac5676ae82c50da385383fd007b5cb29ed8eaf\"\n    },\n    \"retained594\": {\n      \"gitBlob\": \"709decad6e0f1bdaf0d395cd1a7dd8b61f152deb\",\n      \"bytes\": 2241722,\n      \"sha256\": \"b86bde38f5c70b652f85db633976455c0e9b520276f0973fa91321df971109ba\"\n    },\n    \"freshTests\": {\n      \"gitBlob\": \"fd35c2d36617304869930201c77339f9ef16ae52\",\n      \"bytes\": 164366,\n      \"sha256\": \"65a6c9e416fd950e7765dbcd2b7d42fd875f4dfcf7d12bcf4c3a1cbaa7c36127\"\n    },\n    \"freshAPI\": {\n      \"gitBlob\": \"bbcedacb04114d65eabcdaf1279b9793817300df\",\n      \"bytes\": 23894,\n      \"sha256\": \"a4ef8977075ad78a482f6aad349a5ac1f83984b8e41cc9ce9215018e99601f2d\"\n    },\n    \"actualSummary\": {\n      \"gitBlob\": \"49db93e41b554b9d7f41618f26d2b3b0cc506968\",\n      \"bytes\": 152581,\n      \"sha256\": \"07d1e079f818ba63049bd2d61cc2ce839d6985e5a3e9423e3ef046d0ad306176\"\n    },\n    \"originalJob\": {\n      \"gitBlob\": \"c9698e4d7414d6b3fc973f3bc1e2e6f65ce111a2\",\n      \"bytes\": 6839,\n      \"sha256\": \"e313221cdcb022514d08d49d6eb4a020b71311f6d0437bfee3c2572364e2ea2d\"\n    },\n    \"actualManifest\": {\n      \"gitBlob\": \"e4fab727607fba6c05d8d322c56acf635286ffb5\",\n      \"bytes\": 8615,\n      \"sha256\": \"84f0a3b6f2b6cc5a541296372619d476727e7a86824418ad44bc35e65786ff17\"\n    }\n  },\n  \"identityMethod\": \"Every fixed Git input was whole-fetched and verified by exact UTF-8 byte count, SHA256 and Git blob SHA before use. Concatenated Go-list JSON records were separated using bounded string/brace scanning, then interpreted as data. No Go/Python code was parsed, imported, compiled or executed. Raw provider bodies remain unchanged; nanosecond metadata was not reserialized or used as a new physical identity grant.\",\n  \"independentDerivation\": {\n    \"rawRecords\": {\n      \"retained\": 594,\n      \"freshTests\": 12,\n      \"freshAPI\": 2,\n      \"freshCombined\": 14,\n      \"mergedUnique\": 596\n    },\n    \"freshIdentities\": \"All fourteen fresh IDs independently equal the retained actual summary. They replace exactly twelve old IDs and add two. Duplicate raw identities were refused in this review.\",\n    \"retainedDescriptions\": \"All 582 unchanged complete package-description hashes independently match the actual summary. Canonical form is sorted compact JSON, ensure_ascii=true, followed by one LF; the nine descriptions containing non-ASCII documentation match that exact encoding as well.\",\n    \"selectedClosure\": {\n      \"root\": \"github.com/anyproto/any-sync-sdk/internal/structural.test\",\n      \"packages\": 191,\n      \"rawImportsAndDepsEdges\": 10136,\n      \"unresolvedEdges\": 0,\n      \"cImports\": 0,\n      \"method\": \"Start at exact structural.test; recursively traverse every Imports and Deps identity using each package's own ImportMap. Require a present declared record. The resulting exact ID set and every complete description hash/origin/name/ForTest equal all 191 closure rows.\",\n      \"actualEdgeRemappings\": 0\n    },\n    \"packageOriginCounts\": {\n      \"retained594\": 188,\n      \"fresh14\": 3\n    },\n    \"files\": {\n      \"direct\": 1323,\n      \"byRole\": {\n        \"goroot\": 948,\n        \"module\": 339,\n        \"sdk\": 36\n      },\n      \"byMetadataField\": {\n        \"GoFiles\": 1257,\n        \"HFiles\": 6,\n        \"SFiles\": 60\n      },\n      \"currentSDKBytes\": 417056,\n      \"wholeCurrentSDKFiles\": 787,\n      \"wholeCurrentSDKModes\": 787,\n      \"wholeSDKAndDirectUnion\": 2074,\n      \"everyRowIndependentlyJoined\": true\n    },\n    \"modules\": {\n      \"count\": 13,\n      \"external\": 12,\n      \"paths\": [\n        \"github.com/anyproto/any-store/v2\",\n        \"github.com/anyproto/any-sync-sdk\",\n        \"github.com/anyproto/lexid\",\n        \"github.com/cespare/xxhash/v2\",\n        \"github.com/klauspost/compress\",\n        \"github.com/mr-tron/base58\",\n        \"github.com/rivo/uniseg\",\n        \"github.com/valyala/fastjson\",\n        \"github.com/zeebo/xxh3\",\n        \"golang.org/x/crypto\",\n        \"golang.org/x/exp\",\n        \"golang.org/x/sys\",\n        \"golang.org/x/text\"\n      ],\n      \"everyPathVersionMainSumGoModSumAndGoModPathJoined\": true\n    },\n    \"sourceKinds\": \"The selected 191-record graph has zero CgoFiles/C imports/C/CXX/Objective-C/Fortran/SWIG/Syso/EmbedFiles/EmbedPatterns. The recorded 60 SFiles and six HFiles remain required source inputs. This is the observed description set, not a claim that assembly includes or Go resolver/tool support have already been admitted.\"\n  },\n  \"pathTranslation\": {\n    \"sdk\": {\n      \"from\": [\n        \"/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/candidate/\",\n        \"/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/\"\n      ],\n      \"to\": \"/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate\",\n      \"rule\": \"Every selected SDK file, even when its package description is retained, is mapped by exact relative path through the current full 787-file map. All 36 rows match current bytes/SHA/mode; no old767 file body is substituted.\"\n    },\n    \"modules\": {\n      \"from\": [\n        \"/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/module-cache-view/\",\n        \"/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/module-cache-view/\"\n      ],\n      \"to\": \"/root/go/pkg/mod\",\n      \"rule\": \"Only these exact recorded private view prefixes are translated. All 339 source paths, owning package sets and metadata-field associations match. External payload bytes and current physical metadata remain unadmitted.\"\n    },\n    \"goroot\": {\n      \"root\": \"/mnt/development/toolchains/go1.27.4/go\",\n      \"files\": 948,\n      \"rule\": \"Preserve the exact recorded root and relative paths. No alternative toolchain or inferred executable hash.\"\n    },\n    \"pathChecks\": \"No selected path contains a dot or parent traversal component, duplicate final path or role alias. The complete 1,323-row set was independently rebuilt, then each role/path/relativePath/metadataFields/packages row compared.\",\n    \"generatedTestMain\": {\n      \"count\": 1,\n      \"record\": {\n        \"id\": \"github.com/anyproto/any-sync-sdk/internal/structural.test\",\n        \"field\": \"GoFiles\",\n        \"path\": \"/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/cache/a4/a44c70cdc9b8afce42a59a9269ccb023527bca04db5afb14f5317ab191c556e1-d\"\n      },\n      \"notAReusedInput\": true,\n      \"required\": \"The single root test-main cache path is recorded metadata only. It is intentionally excluded from the 1,323 physical source inputs and must be regenerated in fresh owned work. Future acceptance must retain the actual generated source and check its full 21-callback table plus exact selected six. This peer does not read or reuse that cache payload.\"\n    },\n    \"wholeMap\": {\n      \"files\": 787,\n      \"bytes\": 7223830,\n      \"modeRows\": 787,\n      \"scope\": \"All whole-map row counts/summed sizes were joined; fresh actual complete SDK source-byte admission remains mandatory.\"\n    }\n  },\n  \"selection\": {\n    \"source\": {\n      \"path\": \"internal/structural/native_window_test.go\",\n      \"gitBlob\": \"426f312f9b6695e76b6d475982021b9e9a12b25c\",\n      \"bytes\": 9640,\n      \"sha256\": \"b43c4c89a1e487c41e3f85f620643f7620b96255b8cce77b9e54a6d3e0fd19b6\"\n    },\n    \"compileOnlyFixture\": {\n      \"path\": \"internal/structural/reduce_test.go\",\n      \"gitBlob\": \"caaeea5ee787784f2e885dbdc00d95ef559a6537\",\n      \"bytes\": 26656,\n      \"sha256\": \"1808e2d077f044a9d198564306c4ae4bf4790f2afaf85eee1f7379642d8561a0\"\n    },\n    \"selectedParents\": [\n      \"TestNativeCausalWindowKeepsForeignParentIdentity\",\n      \"TestNativeCausalWindowRejectsIncompleteOrForgedJoins\",\n      \"TestNativeCausalWindowConcurrentEditorBehindForeignNode\",\n      \"TestNativeCausalWindowPermanentDeleteBehindForeignNode\",\n      \"TestNativeCausalWindowCannotInventActivationAncestry\",\n      \"TestNativeCausalWindowTransactionInputClosureAndBounds\"\n    ],\n    \"selectedParentCount\": 6,\n    \"selectedChildren\": 0,\n    \"events\": 6,\n    \"runRegexp\": \"^(TestNativeCausalWindowKeepsForeignParentIdentity|TestNativeCausalWindowRejectsIncompleteOrForgedJoins|TestNativeCausalWindowConcurrentEditorBehindForeignNode|TestNativeCausalWindowPermanentDeleteBehindForeignNode|TestNativeCausalWindowCannotInventActivationAncestry|TestNativeCausalWindowTransactionInputClosureAndBounds)$\",\n    \"excludedParents\": [\n      \"TestNativeEnvelopeAndBirthVector\",\n      \"TestAtomicGuardFailurePublishesNoPartialEffect\",\n      \"TestConcurrentEditVetoIsDeliveryInvariant\",\n      \"TestConcurrentStructuralConflictAndDisjointCommute\",\n      \"TestRejectedBirthCannotBeEdited\",\n      \"TestInverseRedoKeepsMarkerAndUsesFreshNativeIDs\",\n      \"TestInversePreservesUnrelatedFieldAndRefusesChangedField\",\n      \"TestPermanentDeleteConcurrentAndCausalRules\",\n      \"TestLegacyEpochConflictsNeverMutateProjection\",\n      \"TestMissingAncestryPendingAndParentRecovery\",\n      \"TestImmutableCIDAndPeerLocalVersionIndependence\",\n      \"TestForeignMarkerAndIncompleteMoveRefuse\",\n      \"TestBoundsAndCheckpointRefuseWithoutTruncation\",\n      \"TestCanonicalPayloadAndOwnedInverseBytes\",\n      \"TestCycleAndCausalWriterWitnessRefuse\"\n    ],\n    \"excludedParentCount\": 15,\n    \"exactOriginalSelectionGroup\": true,\n    \"sourceEquality\": \"Both complete test source bodies independently match the current787 map and the exact base64 supplied bodies in the current source bundle. All six declarations equal the existing structural group in the original22 selection, the new closure and proposal. The anchored selector admits all six and none of the fifteen inherited methods.\",\n    \"staticControlChecks\": {\n      \"tests\": {\n        \"parallelWords\": 0,\n        \"goStatements\": 0,\n        \"init\": 0,\n        \"testMain\": 0,\n        \"tRun\": 0\n      },\n      \"helpers\": {\n        \"parallelWords\": 0,\n        \"goStatements\": 0,\n        \"init\": 0,\n        \"testMain\": 0,\n        \"tRun\": 0\n      }\n    },\n    \"readScope\": \"Read all 199 lines of native_window_test.go and the inherited helper constructors used by it; whole-byte/hash and declaration/control-token checks cover all 608 lines of reduce_test.go. No new semantic review or replay of the fifteen old tests is claimed.\",\n    \"concurrencyInterpretation\": \"Neither file contains Parallel, a go statement, init, TestMain or t.Run. Keeping -parallel=1 does not rewrite or serialize an existing t.Parallel test. This is a source statement about these two files, not a measured whole-process scheduler claim.\",\n    \"fixtureLimits\": \"The six controls use explicitly detached native node/envelope data and finite two/three-event permutations. They exercise real causal projection/native-batch constructors but no signature, account ACL, native tree, real DB transaction, current editor authority or activation.\"\n  },\n  \"retainedActualMetadata\": {\n    \"id\": \"job_af24dc6d185b\",\n    \"status\": \"PASS_GO_DEPENDENCY_METADATA_ONLY\",\n    \"testMethodsExecuted\": 0,\n    \"terminalReceiptQualified\": true\n  },\n  \"retainedJobJoin\": {\n    \"rawJob\": {\n      \"gitBlob\": \"c9698e4d7414d6b3fc973f3bc1e2e6f65ce111a2\",\n      \"bytes\": 6839,\n      \"sha256\": \"e313221cdcb022514d08d49d6eb4a020b71311f6d0437bfee3c2572364e2ea2d\"\n    },\n    \"actualSummary\": {\n      \"gitBlob\": \"49db93e41b554b9d7f41618f26d2b3b0cc506968\",\n      \"bytes\": 152581,\n      \"sha256\": \"07d1e079f818ba63049bd2d61cc2ce839d6985e5a3e9423e3ef046d0ad306176\"\n    },\n    \"actualManifest\": {\n      \"gitBlob\": \"e4fab727607fba6c05d8d322c56acf635286ffb5\",\n      \"bytes\": 8615,\n      \"sha256\": \"84f0a3b6f2b6cc5a541296372619d476727e7a86824418ad44bc35e65786ff17\"\n    },\n    \"observation\": \"The retained original job is succeeded/0, nontruncated, no error, 18.73 seconds. Its two commands exited normally with groups absent, no forced cleanup/signals and raw-log hashes matching the twelve-test-record and two-API-record inputs. Its qualified final status is metadata-only and testMethodsExecuted is zero.\",\n    \"scope\": \"This merely joins existing immutable evidence used by the map. Root owns its actual qualification/publication; C performed no new host call or replay.\"\n  },\n  \"notAdmitted\": [\n    \"External source payload hashes/current identities and full 2,074 unique direct-plus-whole-SDK file admission.\",\n    \"Actual assembly literal includes, fixed GOROOT headers, six Go executables, support files, module resolver metadata or default PGO observation.\",\n    \"Any actual source-capture/controller, f9 process lifecycle, mount/network/seccomp/runtime policy or resource gate.\",\n    \"Any Native11/Swift4/N64/C16 prerequisite, quota grant, old accepted reducer replay, native activation or Apple result.\",\n    \"The separate tmpfs alternative, later capture source d031, and any changed proposal/source graph not named by this peer.\"\n  ],\n  \"remainingWork\": \"Root must separately admit the exact finite byte/tool/support set, source/candidate identities and fresh resources before any compiler or test command. The currently reported ROOT storage refusal is preserved; this map review creates no host permission or capacity.\",\n  \"findings\": [],\n  \"conclusion\": \"CLEAR for exact 191-package / 1,323-file / 13-module metadata mapping, current787 translations and unchanged six-parent/no-child selection. All six methods remain NOT_RUN.\"\n}\n",
+    "retention": "The entire original peer is embedded here without alteration. JSON extraction of originalRawUTF8 recreates all14,529 bytes and its exact SHA256/Git identity; it is not merely an unreachable-object reference.",
+    "scope": "C independently rebuilt191 packages/1323files/13modules, all582 reused hashes, current787 path translation and all six selectors. It does not review the later capture/controller or admit physical bytes, resources or execution."
+  },
+  "reviewedCapture": {
+    "source": "d03172cfb7119e5621685b320fc576806435d309",
+    "rootPeer": "ca6c740f3a948a4df17d6ab65035816795e959dd",
+    "captureInvocations": 0,
+    "inputsAdmitted": false,
+    "compileOrTestInvocations": 0,
+    "acceptedReducer15Rerun": false
+  },
+  "actualObservations": {
+    "cacheCensus": {
+      "originalTool": "1c2f7823b96c9a650f8a291d3682f04e6e3eabb1",
+      "originalStdout": "5ad3e162a30edf1d8a513660b779662de6747f46",
+      "seconds": 0.08,
+      "exitCode": 1,
+      "phase": "initial ROOT free-space refusal before cache access",
+      "payloadBytes": 0,
+      "outputFiles": 0,
+      "children": 0,
+      "retry": false,
+      "archive": false,
+      "deletion": false
+    },
+    "currentWriterDiagnostic": {
+      "originalTool": "b039e1f3451b2eeeb38963c7fce13a084b1f0bf8",
+      "originalStdout": "7ee5df26caaf8dff8483f12db8181b60ef100d6c",
+      "seconds": 2.1,
+      "exitCode": 0,
+      "historicalCapacityCauseAttributed": false,
+      "testOrCensusAcceptance": false
+    },
+    "existingWindowsAlias": {
+      "originalTool": "47a9b19b642efe2056d8966064def4d084ec42bb",
+      "exitCode": 255,
+      "destinationVerified": false,
+      "transfer": false
+    }
+  },
+  "runtimeLimits": "No source install, compiler, test, copied-lower admission, cache release, native activation, provider quota grant, Apple build or final integration ref mutation is supplied. Every original success/failure and resource/permission/identity predicate retains its prior scope.",
+  "evidenceChildRule": "The evidence child must add only this PUBLICATION.json leaf, reproduce the complete source root when that leaf is deleted, have the one source parent, and update only this owned branch with its exact expected source head and force=false. Its final ref must then be read back."
+}

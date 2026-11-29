@@ -1,0 +1,197 @@
+{
+  "schema": "pinkha-c-filesv2-retained-car-and-optional-route-peer-v1",
+  "status": "CLEAR_SCOPED_RETAINED_EVIDENCE_SOURCE_REVIEW_NO_RUNTIME_GRANT",
+  "reviewer": "C /root/migration",
+  "requestedBy": "N /root/network_files",
+  "repository": "davidpovarsky/anytype-swift",
+  "scope": {
+    "includes": [
+      "Three exact whole Git bodies: new N report, retained six-member history/config packet, and access_prod.go defining default selection.",
+      "Four historical file-to-CAR root/path/byte/hash associations and before/after equality.",
+      "Independent integer byte arithmetic and conditional total.",
+      "Retained named-nodeconf/no-access configuration and exact optional route append/inverse."
+    ],
+    "excludes": [
+      "N's broader provider/SDK/broker/upload/relay implementation trace.",
+      "Any new GET, provider request, account read, source-host read, compiler/test invocation or configuration change.",
+      "A claim that current quota, billing/subscription state, grant availability or provider failure cause is known.",
+      "The defining UsesEmbeddedNodeconf implementation and configuration-load call chain, explicitly excluded by the reviewed report."
+    ],
+    "hostCalls": 0,
+    "runtimeCalls": 0,
+    "sourceEdits": 0,
+    "inputMetadata": "Original packet/raw member bodies retained byte-exact. No parsed nanosecond metadata was reserialized or used as newly authoritative identity."
+  },
+  "inputs": [
+    {
+      "role": "report",
+      "gitBlob": "3fae19f341e77d976102b2d3e2251c281718d437",
+      "bytes": 21058,
+      "sha256": "8ec840f783823af9e5ab15956da7b095ba97522c53b404db79317b13e5e855bb"
+    },
+    {
+      "role": "history",
+      "gitBlob": "1311c49985552cade3b4f650efcbbdf97b310918",
+      "bytes": 24718,
+      "sha256": "825881fd1e89948ca236a74905c75c8da59eb278d86e642927f09f9c7086f7b4"
+    },
+    {
+      "role": "access",
+      "gitBlob": "17b3cf377a3926648e62e413c796a175ce767d7b",
+      "bytes": 894,
+      "sha256": "b181c04a6046cb4b8de84c63366d2382a38bc2a6f877a168320d0cd8ff842051"
+    }
+  ],
+  "wholeReads": {
+    "report": true,
+    "history": true,
+    "accessSource": true
+  },
+  "retainedMemberChecks": [
+    {
+      "role": "quotaHistory",
+      "path": "/var/lib/pinkha-w1-cloud-filesv2-20261127/account-limits-read1/result.json",
+      "bytes": 11640,
+      "sha256": "aa61aadca348b2c89bc0321f6239a299c4d2fb3d62014366e1c4b707defef100",
+      "rawByteLengthAndHashExact": true
+    },
+    {
+      "role": "healthHistory",
+      "path": "/var/lib/pinkha-w1-cloud-filesv2-20261127/account-limits-read1/response-1.json",
+      "bytes": 311,
+      "sha256": "d1aeedfb10abd803c9121016ec0d780ea78e92773a69856a81e1aa5d8ccfb603",
+      "rawByteLengthAndHashExact": true
+    },
+    {
+      "role": "accountHistory",
+      "path": "/var/lib/pinkha-w1-cloud-filesv2-20261127/account-limits-read1/response-2.json",
+      "bytes": 148,
+      "sha256": "ecf1c4857cf516d31c1b43769d6e62386b7ba9aa906bb0a167f11d89cfc7714d",
+      "rawByteLengthAndHashExact": true
+    },
+    {
+      "role": "memberHistory",
+      "path": "/var/lib/pinkha-w1-cloud-filesv2-20261127/account-limits-read1/response-3.json",
+      "bytes": 103,
+      "sha256": "c60ed44a5907a76748b504e535d1730ffa7bb2d95bef39b5a4c56fe99e7bc2aa",
+      "rawByteLengthAndHashExact": true
+    },
+    {
+      "role": "config",
+      "path": "/var/lib/pinkha-w1-cloud-filesv2-20261127/attempt2/config.yml",
+      "bytes": 195,
+      "sha256": "a441343df6def76ba2738f9e4fb722004bd54ad59dc4f7432df0ab3e8c37ad76",
+      "rawByteLengthAndHashExact": true
+    },
+    {
+      "role": "nodeconf",
+      "path": "/var/lib/pinkha-w1-cloud-filesv2-20261127/attempt2/public-nodeconf.yml",
+      "bytes": 8945,
+      "sha256": "6554bc5841fbef2a1ee6ab65ac3b14a9117dbb762d8cc8d419633c8cd413b060",
+      "rawByteLengthAndHashExact": true
+    }
+  ],
+  "carJoin": {
+    "fourUniqueFileIDs": true,
+    "fourUniqueRootCIDs": true,
+    "exactFileFields": [
+      "fileId",
+      "name",
+      "rootCid",
+      "size -> plaintextBytes",
+      "durable -> historicalDurable"
+    ],
+    "exactCARFields": [
+      "CID basename",
+      "CID two-character shard",
+      "account/space prefix",
+      "complete historical path",
+      "bytes",
+      "sha256"
+    ],
+    "carsBeforeAndAfterWholeRowsEqual": true,
+    "rows": [
+      {
+        "fileId": "AXSnqoZ52w3",
+        "rootCid": "bafybeid64idpxoh2g52tt6yzjlxqg7m3fytcxy3iscj7umu7ccurd2sk6u",
+        "plaintextBytes": 8388608,
+        "carBytes": 8389979,
+        "historicalDurable": false
+      },
+      {
+        "fileId": "BEaHYwGfZiM",
+        "rootCid": "bafybeibfvxnwxvg6mufc4lksm4t544hwm3233ph3asn4lgdhjjifmj567i",
+        "plaintextBytes": 8192,
+        "carBytes": 8421,
+        "historicalDurable": true
+      },
+      {
+        "fileId": "YhnuHkqoHza",
+        "rootCid": "bafybeic6eoyyki3ui7kldlkel2efjuv2isx5qc47clybrjrbsvmtub3nt4",
+        "plaintextBytes": 49363,
+        "carBytes": 49596,
+        "historicalDurable": false
+      },
+      {
+        "fileId": "ahKeFKn7uta",
+        "rootCid": "bafybeighhcuudwqvbo36hmty4mrfdkp4cuuvzn3ddzspi7vjt7klnugg7e",
+        "plaintextBytes": 12420,
+        "carBytes": 12649,
+        "historicalDurable": true
+      }
+    ],
+    "noCARPayloadRead": true,
+    "producerBoundary": "Historical rows belong to native 1dc/source1594. The report explicitly distinguishes them from later native84a/source1638; C does not promote the historic row join into a current producer/native assertion.",
+    "laterFileList": "The later file-list body's hash appears in the history request record, but its separate whole body was not fetched in this three-input peer. N owns that later list/source join."
+  },
+  "arithmetic": {
+    "pendingSerializedCARBytes": 8439575,
+    "pendingCalculation": "8,389,979 + 49,596 = 8,439,575",
+    "priorDurableSerializedCARBytes": 21070,
+    "durableCalculation": "8,421 + 12,649 = 21,070",
+    "totalSerializedCARBytes": 8460645,
+    "totalCalculation": "8,439,575 + 21,070 = 8,460,645",
+    "pendingPlaintextBytes": 8437971,
+    "plaintextCalculation": "8,388,608 + 49,363 = 8,437,971",
+    "historicalUsageMatchesDurableCARSum": true,
+    "allOperandsWithinExactJavaScriptIntegerRange": true,
+    "qualifiedInterpretation": "Retained exact serialized-byte requirement. At least 8,460,645 total pool bytes is only the report's conditional arithmetic if usage remains 21,070, both pending roots require new charging, and no other/provider-specific charge consumes capacity.",
+    "notEstablished": [
+      "Present quota or usage",
+      "Successful charging boundary trial",
+      "Provider reservations/rounding",
+      "Successful durable custody of all four files"
+    ]
+  },
+  "optionalRoute": {
+    "retainedConfigBytes": 195,
+    "namedNodeconfPath": "/var/lib/pinkha-w1-cloud-filesv2-20261127/attempt2/public-nodeconf.yml",
+    "retainedAccessOrRedeemKeyPresent": false,
+    "retainedNetworkIDMatchesReport": true,
+    "retainedFileNetworkIDMatchesReport": true,
+    "sourceBehavior": [
+      "An already nonempty cfg.Access.RedeemUrl returns unchanged.",
+      "!UsesEmbeddedNodeconf(cfg.Network) returns without supplying a default.",
+      "Only the remaining branch assigns ProdRedeemUrl.",
+      "The primary comments explicitly state a named nodeconf must name its matching invite service."
+    ],
+    "productionConstant": "https://prod-any-invite.anytype.io",
+    "candidateStatus": "UNAPPLIED_SOURCE_ONLY_OPTIONAL_REDEMPTION_ROUTE",
+    "literalAppend": "access:\n  redeemUrl: https://prod-any-invite.anytype.io\n",
+    "literalAppendBytes": 56,
+    "derivedCandidate": {
+      "gitBlob": "f32d3ca0f30c2e2322d1f5661c369383f7337973",
+      "bytes": 251,
+      "sha256": "bc72d9c208130bd259b917cb4b313078b83e6e26e019cd08f2910f0f68e7bafe"
+    },
+    "derivedCandidateWholeBytesHashAndGitMatch": true,
+    "removingExact56BytesRestoresOriginal195BytesAndHash": true,
+    "configurationInstalled": false,
+    "configurationParsedOrRun": false,
+    "qualification": "The retained explicit-nodeconf/no-access shape and this primary source support an OPTIONAL explicit route candidate. They do not establish that the absent route caused quota zero, that the runtime default call chain was exercised, that a valid owner code exists, or that naming the route grants storage.",
+    "grantAuthorityLimit": "The candidate sets a URL only. It contains no quota limit override, subscription mutation or provider-side grant.",
+    "acknowledgedUnexpandedDefinitionAndCallChain": true
+  },
+  "findings": [],
+  "disposition": "Clear in the requested finite join/arithmetic/config-candidate slice. Preserve all N report limits. Broader protocol/provider conclusions remain N's review; actual operation and any new quota observation remain separately authorized/qualified."
+}

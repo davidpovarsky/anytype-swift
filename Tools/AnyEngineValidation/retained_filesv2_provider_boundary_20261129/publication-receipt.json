@@ -1,0 +1,125 @@
+{
+  "schema": "pinkha-retained-filesv2-provider-boundary-publication-v1",
+  "status": "SOURCE_EVIDENCE_CLOSED_NO_HOST_OR_QUOTA_ACTION",
+  "repository": "davidpovarsky/anytype-swift",
+  "branch": "codex/chatgpt-wave15-network-quota-provider-boundary-20261129",
+  "prefix": "Tools/AnyEngineValidation/retained_filesv2_provider_boundary_20261129",
+  "source": {
+    "commit": "7db2b9a556cac30d3038aa72c2942fe1ff1edf65",
+    "soleParent": "9bd600b31b6625e6b1f6b373c20f0a42dc25da51",
+    "rootTree": "78ca8c3f5fa068a6be5cfedcbd498327f81c478e",
+    "subtree": "9460e10641d6c5975c2e36473410fb55d0b2fcd6",
+    "files": [
+      {
+        "path": "REVIEW.json",
+        "gitBlob": "3fae19f341e77d976102b2d3e2251c281718d437",
+        "bytes": 21058,
+        "sha256": "8ec840f783823af9e5ab15956da7b095ba97522c53b404db79317b13e5e855bb"
+      },
+      {
+        "path": "README.md",
+        "gitBlob": "96e825378c6b090adeca0a531c875f823e546e48",
+        "bytes": 7943,
+        "sha256": "bbf89a229e620e27920720b4a4767cd635b4d489b4c1320b86e78b364cc6ca60"
+      },
+      {
+        "path": "config.original.yml",
+        "gitBlob": "92a7914db59912474dc70e773ef9bea679b99723",
+        "bytes": 195,
+        "sha256": "a441343df6def76ba2738f9e4fb722004bd54ad59dc4f7432df0ab3e8c37ad76"
+      },
+      {
+        "path": "config.redeem-route.candidate.yml",
+        "gitBlob": "f32d3ca0f30c2e2322d1f5661c369383f7337973",
+        "bytes": 251,
+        "sha256": "bc72d9c208130bd259b917cb4b313078b83e6e26e019cd08f2910f0f68e7bafe"
+      },
+      {
+        "path": "config-candidate-inverse.json",
+        "gitBlob": "898ec80eccbb7cfa951f3c3f10a1c32677a0bf7d",
+        "bytes": 1655,
+        "sha256": "b798a58caa712823898332635fdd2a015859ebdb9ed33d425f2fd27179acbb99"
+      },
+      {
+        "path": "nodeconf.retained.yml",
+        "gitBlob": "ac41b9cdac789e7b06b56e9aaefdf3874582b6db",
+        "bytes": 8945,
+        "sha256": "6554bc5841fbef2a1ee6ab65ac3b14a9117dbb762d8cc8d419633c8cd413b060"
+      },
+      {
+        "path": "N64_HANDOFF.json",
+        "gitBlob": "5529ebce87b4c5359bf223f4cfc573b8e5643516",
+        "bytes": 3265,
+        "sha256": "8fdacfd402a7640727d971ece959235d64654fb48438114a17b4b7b183ff3de5"
+      },
+      {
+        "path": "MANIFEST.json",
+        "gitBlob": "c0e50e2053b5f24c43c570511556c11f84438dd1",
+        "bytes": 2828,
+        "sha256": "c8cdf8ec21eacf603c1bfffb84d0741c7e18e259d6ffa0dfab92bc4d190afd94"
+      }
+    ],
+    "fileCount": 8,
+    "bytes": 46140
+  },
+  "wholeBlobReadbacks": "Every full body equals the prepared UTF-8 bytes and independent SHA256/Git blob SHA/length.",
+  "completeAncestorTreeInverse": {
+    "baseRootTree": "70d3f6b437c84338fc6df965fc525b12801756ba",
+    "baseToolsTree": "d339526787942e15901da5f32a2ab359e3047f31",
+    "baseValidationTree": "33431c6be3cc827bdfba7f1c3854b74e568e6195",
+    "sourceRootTree": "78ca8c3f5fa068a6be5cfedcbd498327f81c478e",
+    "sourceToolsTree": "e1a2343cf9350dbaed942a350d82397891aca639",
+    "sourceValidationTree": "42f8e40923f8f85a40200765f06814c23c5d6596",
+    "rootSiblingEntriesPreserved": 40,
+    "toolsSiblingEntriesPreserved": 19,
+    "allValidationEntriesPreserved": 61,
+    "removeOnlyNewPrefixRestoresFullOriginalRootTree": true,
+    "method": "Reconstruct complete Git tree binary hashes for the base, each new subtree/ancestor and the inverse; freshly fetch each new whole shallow tree, compare every entry, and join commit sole parent and exact source branch ref.",
+    "noOtherBranchOrOriginalSourceChanged": true
+  },
+  "peer": {
+    "path": "C_SCOPED_PEER.json",
+    "gitBlob": "4da0fc3a1fe16a1ab153dd5dd4ce5bbaf4b41d95",
+    "bytes": 8795,
+    "sha256": "877f95d58a2ca87bda56878cd54bc58a13fbad98952ff1d0784af8291ffe27d4",
+    "wholeReadback": true,
+    "scope": "Six raw history member pins, four CAR root/path/size/hash joins, exact conditional arithmetic, optional56-byte config-route addition and complete inverse.",
+    "broaderTraceOwner": "N",
+    "sourceOnly": true
+  },
+  "evidenceChild": {
+    "soleParent": "7db2b9a556cac30d3038aa72c2942fe1ff1edf65",
+    "addsOnly": [
+      "C_SCOPED_PEER.json",
+      "publication-receipt.json"
+    ],
+    "existingSourceFilesUnchanged": true,
+    "finalCommitRefAndEvidenceChildInverse": "Verified after this non-self-referential receipt is frozen; exact final pointers are supplied in the Root handoff."
+  },
+  "conclusions": {
+    "runtimeNetwork": "Retained configuration points to public-production fileV2/coordinator/payment hosts; no observed Oracle-local grant authority.",
+    "lastActualQuota": "2026-11-28T17:49:48.30434928Z: limit0,usage21070,remaining0; no new request.",
+    "currentQuota": "UNKNOWN",
+    "pendingMeasuredCARBytes": 8439575,
+    "conditionalTotalPoolBytes": 8460645,
+    "pendingPairThresholdTest": "NOT_RUN",
+    "routeCandidate": "Unapplied URL-only addition; requires genuine provider code and separately admitted operation; no quota setting.",
+    "remainingExternalBoundary": "Existing provider grant/code or authoritative provider correction for the exact account/network; subscription/registration root cause is not proved."
+  },
+  "n64Handoff": {
+    "receiptBlob": "5529ebce87b4c5359bf223f4cfc573b8e5643516",
+    "HQ51": "1220971553266295",
+    "T2": "1220971521135431",
+    "bothExactTextReadBack": true
+  },
+  "actions": {
+    "hostCalls": 0,
+    "newQuotaRequests": 0,
+    "accountReadsOrWrites": 0,
+    "redemptions": 0,
+    "billingChanges": 0,
+    "compilerOrTests": 0,
+    "configurationApplied": false,
+    "sourceMapsOrNativeProductsChanged": false
+  }
+}
