@@ -1,0 +1,306 @@
+{
+  "anytypeConsumerCommit": null,
+  "applicationBuilds": 0,
+  "assets": {
+    "baseArchive": {
+      "artifact": {
+        "bytes": 26130845,
+        "sha256": "c70592e4ae160cbb5cb8eda3cb1caed08f727476a5c9fac7c207593cd9315830",
+        "url": null
+      },
+      "relativePath": "source/native-source.tar.gz"
+    },
+    "baseManifest": {
+      "artifact": {
+        "bytes": 818991,
+        "sha256": "8ac407e75a4bfb42c359a2f72b3822c44990caedf2351d00d78315de5c96a04b",
+        "url": null
+      },
+      "relativePath": "source/base-manifest.json"
+    },
+    "currentDeltaArchive": {
+      "artifact": {
+        "bytes": null,
+        "sha256": null,
+        "url": null
+      },
+      "relativePath": "source/current-delta.tar.gz"
+    },
+    "e305Manifest": {
+      "artifact": {
+        "bytes": 850421,
+        "sha256": "e30582913f15cecee4732b9cc41ad23662c8d38832b97389ea991ad17d01fb07",
+        "url": null
+      },
+      "relativePath": "source/e305-manifest.json"
+    },
+    "e305Overlay": {
+      "artifact": {
+        "bytes": 1395090,
+        "sha256": "38028c6869f6654989dd0033d7311241b29571928efcccca9f6231a64c5d6bf1",
+        "url": null
+      },
+      "relativePath": "source/e305-overlay.json"
+    },
+    "goArchive": {
+      "artifact": {
+        "bytes": 68231011,
+        "sha256": "91a44a2b8a716600ad94a4f143e156116620db8828086a6e3602291be9bd0bb4",
+        "url": "https://go.dev/dl/go1.27.4.darwin-arm64.tar.gz"
+      },
+      "relativePath": "toolchains/go1.27.4.darwin-arm64.tar.gz"
+    },
+    "nativeDependenciesArchive": {
+      "artifact": {
+        "bytes": 55038316,
+        "sha256": "a20d84bcffa31bab35909ad0555142ec5b1f54f07c1482fb023675ad81309159",
+        "url": null
+      },
+      "relativePath": "native/native-dependencies.tar.gz"
+    }
+  },
+  "bindingTemplate": {
+    "anytypeConsumerCommit": null,
+    "concurrentGrowthReserveBytes": 536870912,
+    "controls": {},
+    "goArchive": {
+      "bytes": 68231011,
+      "mode": 384,
+      "relativePath": "toolchains/go1.27.4.darwin-arm64.tar.gz",
+      "sha256": "91a44a2b8a716600ad94a4f143e156116620db8828086a6e3602291be9bd0bb4"
+    },
+    "goJobs": 2,
+    "maximumInvocations": 1,
+    "minimumFreeBytesBeforeNative": 25769803776,
+    "nativeDependenciesArchive": {
+      "bytes": 55038316,
+      "mode": 384,
+      "relativePath": "native/native-dependencies.tar.gz",
+      "sha256": "a20d84bcffa31bab35909ad0555142ec5b1f54f07c1482fb023675ad81309159"
+    },
+    "ownerRef": null,
+    "readyToExecute": false,
+    "requiredControlNames": [
+      "assemble_current_native.py",
+      "collect_current_originals.py",
+      "current_native_graph.py",
+      "hosted_native_inputs.py",
+      "native_dependencies.py",
+      "native_gateway.py",
+      "native_resource_budget.py",
+      "owned73bb.py",
+      "run_current_native.py",
+      "runtime18_commands.py",
+      "runtime_go.py",
+      "runtime_identity.py"
+    ],
+    "rootWindow": null,
+    "schema": "pinkha-current-cold-native-binding-v1",
+    "source": {
+      "baseArchive": {
+        "bytes": 26130845,
+        "mode": 384,
+        "relativePath": "source/native-source.tar.gz",
+        "sha256": "c70592e4ae160cbb5cb8eda3cb1caed08f727476a5c9fac7c207593cd9315830"
+      },
+      "baseManifest": {
+        "bytes": 818991,
+        "mode": 384,
+        "relativePath": "source/base-manifest.json",
+        "sha256": "8ac407e75a4bfb42c359a2f72b3822c44990caedf2351d00d78315de5c96a04b"
+      },
+      "componentCounts": {
+        "any": 1742,
+        "heart": 2809,
+        "sync": 580,
+        "workspace": 2
+      },
+      "deltaArchive": {
+        "bytes": null,
+        "mode": 384,
+        "relativePath": "source/current-delta.tar.gz",
+        "sha256": null
+      },
+      "deltaIndex": {
+        "bytes": 153756,
+        "mode": 384,
+        "relativePath": "source/current-delta-index.json",
+        "sha256": "ad6aa99088514bdbdae5414c53bc8fb0a7ba6bd9cf44f40167106011b76aa183"
+      },
+      "e305Manifest": {
+        "bytes": 850421,
+        "mode": 384,
+        "relativePath": "source/e305-manifest.json",
+        "sha256": "e30582913f15cecee4732b9cc41ad23662c8d38832b97389ea991ad17d01fb07"
+      },
+      "e305Overlay": {
+        "bytes": 1395090,
+        "mode": 384,
+        "relativePath": "source/e305-overlay.json",
+        "sha256": "38028c6869f6654989dd0033d7311241b29571928efcccca9f6231a64c5d6bf1"
+      },
+      "expectedFiles": 5133,
+      "heartTree": "dad635461d6f3b178e34ce89ebae585b2fc45167",
+      "manifest": {
+        "bytes": 890148,
+        "mode": 384,
+        "relativePath": "source/current-manifest.json",
+        "sha256": "49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35"
+      },
+      "modes": {
+        "bytes": 297546,
+        "mode": 384,
+        "relativePath": "source/current-modes.json",
+        "sha256": "3fd4ab804dbeaf0538deaa23a3bbe97b773edbca7d872461626628ea5e135239"
+      },
+      "sourceComposition": {
+        "allPriorNativeGitPinsAreProvenanceOnly": true,
+        "e305ManifestSHA256": "e30582913f15cecee4732b9cc41ad23662c8d38832b97389ea991ad17d01fb07",
+        "e305MaterializationOriginal": {
+          "bytes": 293091,
+          "path": "/Users/m1/development/anytype-d-active-20261125/native64-apple-20261128/pinkha-dual-native-v1-e30582913f15-simulator/materialization.json",
+          "sha256": "9f303de8d1d17c5f31d3af923ce369824ab35293fb313f766b2c81f35345585f"
+        },
+        "heartSourceMapSHA256": "24c7d2e7e63d9dba0d881ee587f582ed354ade8427f319125c43200abd88c342",
+        "heartTree": "dad635461d6f3b178e34ce89ebae585b2fc45167",
+        "heartWholeOracleSourceReceiptSHA256": "44c40d63fd1440c29d0f7725463e33377b8cffe696dd1403d18412ff59e6ff58",
+        "nativeMapGitBlob": "7d5972804434eee796b635a20606bcb1d55512e3",
+        "nativeMapRepositoryPath": "Tools/AnyEngineValidation/any_structural_keyboard_source_20261129/native-map.after.inactive.json",
+        "nativeMapSHA256": "0e9f83380b8c569603c2b337b134dbef11b23a1cb99b6e578dd7494f1c526df1",
+        "nativeSourcePublicationCommit": "721f914f0f6540e2f47d49fbc2ae5ae9643d6630",
+        "newNativeGitCommit": null,
+        "newNativeGitParent": null
+      }
+    },
+    "workflowSourceCommit": null
+  },
+  "controls": {
+    "assemble_current_native.py": {
+      "bytes": 16477,
+      "mode": 420,
+      "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/controls/assemble_current_native.py",
+      "sha256": "76181160641ee53fcf69ffe5167da438a27e9348aea85418fadb0dabd1f92956"
+    },
+    "collect_current_originals.py": {
+      "bytes": 11587,
+      "mode": 420,
+      "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/controls/collect_current_originals.py",
+      "sha256": "3a961cbbe4f58dd51ea5d4fbfd4232c9777e9307b969f000a7e0a26c72c17387"
+    },
+    "current_native_graph.py": {
+      "bytes": 11433,
+      "mode": 420,
+      "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/controls/current_native_graph.py",
+      "sha256": "ccbdc807aeff72cce47266818c1fc900f12a5954181a661074e2e4fdbdb3e8b0"
+    },
+    "hosted_native_inputs.py": {
+      "bytes": 26097,
+      "mode": 420,
+      "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/controls/hosted_native_inputs.py",
+      "sha256": "565c546496be63e4bd69730be6aaedac781da0034a765141dc68cc8065aab7f1"
+    },
+    "native_dependencies.py": {
+      "bytes": 6023,
+      "mode": 420,
+      "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/controls/native_dependencies.py",
+      "sha256": "0c817669ad5c5868d3ad81ce9e8e19d5b308591a1763781b6ed3960cefb1811d"
+    },
+    "native_gateway.py": {
+      "bytes": 12686,
+      "mode": 420,
+      "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/controls/native_gateway.py",
+      "sha256": "99e24a1af934b56212f56fa235b87d1b64bce0936c367b94f4cc26beb9155f5a"
+    },
+    "native_resource_budget.py": {
+      "bytes": 22378,
+      "mode": 420,
+      "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/controls/native_resource_budget.py",
+      "sha256": "b00ad6a6bf9117b3124bc38cc531394b333ab0fef73ea2e40b5eb7d5dbe1391a"
+    },
+    "owned73bb.py": {
+      "bytes": 63344,
+      "mode": 420,
+      "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/controls/owned73bb.py",
+      "sha256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a"
+    },
+    "run_current_native.py": {
+      "bytes": 32456,
+      "mode": 420,
+      "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/controls/run_current_native.py",
+      "sha256": "65ad6f5fbe5bdad44c8025062ce5cf687c30426675a988662ae7f2c2cf4230d4"
+    },
+    "runtime18_commands.py": {
+      "bytes": 8946,
+      "mode": 420,
+      "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/controls/runtime18_commands.py",
+      "sha256": "5af2849c631281b7cc2378d19e783d2cdb3a315e0cdd472e20ccd6fde0bf3cc3"
+    },
+    "runtime_go.py": {
+      "bytes": 12982,
+      "mode": 420,
+      "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/controls/runtime_go.py",
+      "sha256": "3ce877cee83c3fe94f28c0bb67386ca46c891b391973abda3e781b0798febac2"
+    },
+    "runtime_identity.py": {
+      "bytes": 10849,
+      "mode": 420,
+      "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/controls/runtime_identity.py",
+      "sha256": "780bf72cf3c3671351261e25f8f7325f1853aea60e4d1e714e86bf925579aa48"
+    }
+  },
+  "inputBindings": {
+    "baseArchive": "source.baseArchive",
+    "baseManifest": "source.baseManifest",
+    "currentDeltaArchive": "source.deltaArchive",
+    "currentDeltaIndex": "source.deltaIndex",
+    "currentManifest": "source.manifest",
+    "currentModes": "source.modes",
+    "e305Manifest": "source.e305Manifest",
+    "e305Overlay": "source.e305Overlay",
+    "goArchive": "goArchive",
+    "nativeDependenciesArchive": "nativeDependenciesArchive"
+  },
+  "jobCaller": {
+    "bytes": 29814,
+    "mode": 420,
+    "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/hosted_native_job.py",
+    "sha256": "353cb1ec2b8b91dfaf7b6d09956761419ef8673bf8ce3d3a0a5b0571ca7fd1ad"
+  },
+  "maximumInvocations": 1,
+  "nativeSourceAuthority": {
+    "bytes": 412494,
+    "gitBlob": "7d5972804434eee796b635a20606bcb1d55512e3",
+    "path": "Tools/AnyEngineValidation/any_structural_keyboard_source_20261129/native-map.after.inactive.json",
+    "publicationCommit": "721f914f0f6540e2f47d49fbc2ae5ae9643d6630",
+    "sha256": "0e9f83380b8c569603c2b337b134dbef11b23a1cb99b6e578dd7494f1c526df1"
+  },
+  "producerPublicationCommit": null,
+  "readyToExecute": false,
+  "repositoryInputs": {
+    "currentDeltaIndex": {
+      "bytes": 153756,
+      "mode": 420,
+      "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/inputs/current-delta-index.json",
+      "relativePath": "source/current-delta-index.json",
+      "sha256": "ad6aa99088514bdbdae5414c53bc8fb0a7ba6bd9cf44f40167106011b76aa183"
+    },
+    "currentManifest": {
+      "bytes": 890148,
+      "mode": 420,
+      "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/inputs/current-manifest.json",
+      "relativePath": "source/current-manifest.json",
+      "sha256": "49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35"
+    },
+    "currentModes": {
+      "bytes": 297546,
+      "mode": 420,
+      "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/inputs/current-modes.json",
+      "relativePath": "source/current-modes.json",
+      "sha256": "3fd4ab804dbeaf0538deaa23a3bbe97b773edbca7d872461626628ea5e135239"
+    }
+  },
+  "rootWindow": null,
+  "runtimeAcceptance": false,
+  "schema": "pinkha-current-native-hosted-request-v1",
+  "signingActions": 0
+}

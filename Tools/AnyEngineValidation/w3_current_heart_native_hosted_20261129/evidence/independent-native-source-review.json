@@ -1,0 +1,346 @@
+{
+  "schema": "pinkha-current-cold-native-independent-source-peer-v1",
+  "status": "PASS_SOURCE_ONLY_RUNTIME_INACTIVE",
+  "repository": "davidpovarsky/anytype-swift",
+  "reviewer": "/root/sdk_hanlin",
+  "author": "/root/apple_release",
+  "custody": {
+    "gitBlob": "53ea9089cdf9b51848c7aabf74983c5ac0080c96",
+    "bytes": 17530,
+    "sha256": "77e9afe1fb8b97735be28a0df203a818fa2bc493b50d8490b4c5ebe0191467b4"
+  },
+  "sourceHandoff": {
+    "gitBlob": "4ce26065967dc2da40195e4c68cf543666b0fafb",
+    "bytes": 3207,
+    "sha256": "336f42e9e10b20d91f5f7cd6e4f398d430c611b878871d92ed2779c4b5605344"
+  },
+  "reviewScope": "Fixed source-only job/materialization/preparation/current-MVS/simulator/device/assembly/original-collection flow; no candidate import, compiler, resolver, runtime or host observation.",
+  "concreteBlockers": [],
+  "verified": {
+    "sourceComposition": {
+      "beforeFiles": 4930,
+      "currentFiles": 5133,
+      "bytes": 92867688,
+      "counts": {
+        "any": 1742,
+        "heart": 2809,
+        "sync": 580,
+        "workspace": 2
+      },
+      "changed": 458,
+      "modified": 255,
+      "added": 203,
+      "deleted": 0,
+      "deltaRows": 458,
+      "deltaBodyBytes": 18537600,
+      "modeChanged": [
+        {
+          "path": "any/.runtime-artifacts/sdk-source/internal/object/object.go",
+          "before": 384,
+          "after": 420
+        },
+        {
+          "path": "heart/scripts/fix_openapi_v2.py",
+          "before": 420,
+          "after": 493
+        }
+      ],
+      "sourceRowsInverse": true,
+      "modesInverse": true,
+      "metadataDiff": [
+        "currentColdNativeSourceComposition"
+      ],
+      "any1742WholeRows": true,
+      "manifestPins": {
+        "any": "8fbd1e819fb132ac0e0a848d2ddf5c5714189b81",
+        "heart": "ea796999d648e27dcb7ad23a0bbd849d35fadc5a",
+        "sdk": "c1fd59bd8f0ed62471234ec1a65a402d22eab6a9",
+        "sync": "c005bd6cde8d8f8a6007c35f06894f3d89f9f07c"
+      },
+      "tags": [
+        "mobile",
+        "nogrpcserver",
+        "gomobile",
+        "nowatchdog",
+        "nosigar",
+        "nomutexdeadlockdetector",
+        "timetzdata",
+        "rasterizesvg",
+        "pinkha_loaded_account_witness"
+      ],
+      "packages": [
+        "github.com/anyproto/anytype-heart/clientlibrary/service",
+        "github.com/anyproto/anytype-heart/core",
+        "github.com/anyproto/any/mobile/android"
+      ],
+      "gomobileVersion": "v0.0.0-20260508232728-bebd421c7fa8",
+      "buildDate": "2026-11-28",
+      "newMetadata": {
+        "actualCurrentGeneratedABI": null,
+        "actualCurrentMVS": null,
+        "actualCurrentMaterialization": null,
+        "actualCurrentNativeProduct": null,
+        "actualCurrentRuntimeAcceptance": null,
+        "actualCurrentSwiftInvocationLink": null,
+        "allE305PathsPreserved": true,
+        "componentCounts": {
+          "any": 1742,
+          "heart": 2809,
+          "sync": 580,
+          "workspace": 2
+        },
+        "e305Comparison": {
+          "added": 203,
+          "byteIdentical": 4675,
+          "deleted": 0,
+          "modeChanges": 2,
+          "modified": 255
+        },
+        "physicalCurrentSourceRootCreated": false,
+        "previousMetadataSectionsAreHistoricalPredecessorFacts": true,
+        "schema": "pinkha-current-preserving-native-source-composition-v1",
+        "sourceAuthority": {
+          "allPriorNativeGitPinsAreProvenanceOnly": true,
+          "e305ManifestSHA256": "e30582913f15cecee4732b9cc41ad23662c8d38832b97389ea991ad17d01fb07",
+          "e305MaterializationOriginal": {
+            "bytes": 293091,
+            "path": "/Users/m1/development/anytype-d-active-20261125/native64-apple-20261128/pinkha-dual-native-v1-e30582913f15-simulator/materialization.json",
+            "sha256": "9f303de8d1d17c5f31d3af923ce369824ab35293fb313f766b2c81f35345585f"
+          },
+          "heartSourceMapSHA256": "24c7d2e7e63d9dba0d881ee587f582ed354ade8427f319125c43200abd88c342",
+          "heartTree": "dad635461d6f3b178e34ce89ebae585b2fc45167",
+          "heartWholeOracleSourceReceiptSHA256": "44c40d63fd1440c29d0f7725463e33377b8cffe696dd1403d18412ff59e6ff58",
+          "nativeMapGitBlob": "7d5972804434eee796b635a20606bcb1d55512e3",
+          "nativeMapRepositoryPath": "Tools/AnyEngineValidation/any_structural_keyboard_source_20261129/native-map.after.inactive.json",
+          "nativeMapSHA256": "0e9f83380b8c569603c2b337b134dbef11b23a1cb99b6e578dd7494f1c526df1",
+          "nativeSourcePublicationCommit": "721f914f0f6540e2f47d49fbc2ae5ae9643d6630",
+          "newNativeGitCommit": null,
+          "newNativeGitParent": null
+        },
+        "sourceBuildIdentityUsesCompleteThisManifest": true,
+        "sourceBytes": 92867688,
+        "sourceFiles": 5133,
+        "sourceSelectionDerivedFromWholeAuthenticatedMaps": true
+      }
+    },
+    "wholeManifestInverse": {
+      "exact": true,
+      "bytes": 850421,
+      "sha256": "e30582913f15cecee4732b9cc41ad23662c8d38832b97389ea991ad17d01fb07"
+    },
+    "sourceAdaptations": [
+      {
+        "file": "controls/runtime18_commands.py",
+        "beforeSHA256": "0bed4d0073501104eb45626d28632d596b1fcd1dbef7c56feea3b5f573f3e2f2",
+        "afterSHA256": "5af2849c631281b7cc2378d19e783d2cdb3a315e0cdd472e20ccd6fde0bf3cc3",
+        "operations": 3,
+        "forwardWhole": true,
+        "inverseWhole": true
+      },
+      {
+        "file": "controls/native_resource_budget.py",
+        "beforeSHA256": "fe942262caead55389b47fdeeb9b8a1ca9e111c6655f4ebdf99c510c28ac4c63",
+        "afterSHA256": "b00ad6a6bf9117b3124bc38cc531394b333ab0fef73ea2e40b5eb7d5dbe1391a",
+        "operations": 7,
+        "forwardWhole": true,
+        "inverseWhole": true
+      },
+      {
+        "file": "controls/runtime_go.py",
+        "beforeSHA256": "80342e9a2465d8b4b31dc233079a6e2b82dc193f8e39f546eeafb309d199bd4f",
+        "afterSHA256": "3ce877cee83c3fe94f28c0bb67386ca46c891b391973abda3e781b0798febac2",
+        "operations": 14,
+        "forwardWhole": true,
+        "inverseWhole": true
+      },
+      {
+        "role": "assembler",
+        "helper": "require",
+        "bytes": 72,
+        "sha256": "b734e01a32f97b9597e734da9bccb566272362ee5deac55efec4983bb458e2a4",
+        "wholeEqual": true
+      },
+      {
+        "role": "assembler",
+        "helper": "digest",
+        "bytes": 191,
+        "sha256": "3819d2d19aa0bb70c3cd43c227303a6a04877826c1ddc2dd11b2eb1139dccb42",
+        "wholeEqual": true
+      },
+      {
+        "role": "assembler",
+        "helper": "write",
+        "bytes": 231,
+        "sha256": "095c7234fac3b5fdf18be814c9011040ca4c068da63b4f0ca456e9637cbb9f77",
+        "wholeEqual": true
+      },
+      {
+        "role": "assembler",
+        "helper": "inventory",
+        "bytes": 289,
+        "sha256": "93f5d69a2bd02cf778b6197be9ac8f30f939294d7cefd4bae85e9779e90a6e6d",
+        "wholeEqual": true
+      },
+      {
+        "role": "assembler",
+        "helper": "verify_original_source",
+        "bytes": 378,
+        "sha256": "74ddcbf2b4d8d58a9c970c8f4b541565762efe3c23d6c7432a73e1825c34651f",
+        "wholeEqual": true
+      },
+      {
+        "role": "assembler",
+        "helper": "metadata",
+        "bytes": 409,
+        "sha256": "4495935c1fbc60fb55069495d003f1731a9e3d92762a45cb7da959927ccc7440",
+        "wholeEqual": true
+      },
+      {
+        "role": "assembler",
+        "helper": "read_bound",
+        "bytes": 933,
+        "sha256": "07788524fda874f459278e1278a521f5b1b8a34d1d93775a206f678b5c306961",
+        "wholeEqual": true
+      },
+      {
+        "role": "assembler",
+        "helper": "verify_collection",
+        "bytes": 2494,
+        "sha256": "215cec82f03041b1ea0ac03ded0d4faeb61afa428635b16cc3e175d886117c28",
+        "wholeEqual": true
+      },
+      {
+        "role": "assembler",
+        "helper": "resource_check",
+        "bytes": 286,
+        "sha256": "0dc339c78f3eab7cf673709a2d1de614a22d5637be4047287000be85c36988c2",
+        "wholeEqual": true
+      },
+      {
+        "role": "producer",
+        "helper": "require",
+        "bytes": 72,
+        "sha256": "e3c78cb5d207eb7b177142010be815672103cdcc2a12152ff5d9997a1e50395a",
+        "wholeEqual": true
+      },
+      {
+        "role": "producer",
+        "helper": "digest",
+        "bytes": 212,
+        "sha256": "07bf20ed8179bcdc964bd1d10744d9c3ac8861f6aba255e0c5ec9879a398fbdb",
+        "wholeEqual": true
+      },
+      {
+        "role": "producer",
+        "helper": "write",
+        "bytes": 237,
+        "sha256": "b9da77a00582cbe67f69dad6dc723f68868fa8ff3f7c7139691a5f952226387e",
+        "wholeEqual": true
+      },
+      {
+        "role": "producer",
+        "helper": "generated_swift_entry",
+        "bytes": 1431,
+        "sha256": "98ebd6abfd81a72a59940b299745730c29d877df5148a2bfd2b86827ae717e74",
+        "wholeEqual": true
+      }
+    ],
+    "helperComparisonScope": "Exact function text between top-level declaration boundaries, excluding separating trailing blank lines; no AST execution or candidate import.",
+    "originalHelpers": {
+      "owner": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a",
+      "runtimeIdentity": "780bf72cf3c3671351261e25f8f7325f1853aea60e4d1e714e86bf925579aa48",
+      "gateway": "99e24a1af934b56212f56fa235b87d1b64bce0936c367b94f4cc26beb9155f5a",
+      "nativeDependencies": "0c817669ad5c5868d3ad81ce9e8e19d5b308591a1763781b6ed3960cefb1811d"
+    },
+    "phaseFlow": [
+      {
+        "phase": "stage",
+        "directOwnedCommandsOnSuccessfulPath": 8,
+        "scope": "Exact workflow/publication ancestors; real selected Xcode and both SDK identities; exact authenticated staged inputs."
+      },
+      {
+        "phase": "native-materialize",
+        "directOwnedCommandsOnSuccessfulPath": 0,
+        "scope": "Original 8ac archive plus whole e305 overlay plus all 458 current delta bodies; all 5133 final paths/hash/modes and no deletion."
+      },
+      {
+        "phase": "native-prepare",
+        "directOwnedCommandsOnSuccessfulPath": 18,
+        "scope": "Actual Go/Xcode/SDK identities, four Tantivy symbol commands, four fresh graph/authentication/verify commands, two original bind-tool commands, original gateway compile and three selected component methods."
+      },
+      {
+        "phase": "native-simulator",
+        "directOwnedCommandsOnSuccessfulPath": 12,
+        "scope": "Fresh combined iossimulator/arm64 bind, original static Tantivy repack, symbols/one-Go-runtime checks, original seven-String and networkID Swift typecheck plus ten current export references, module-cache verification."
+      },
+      {
+        "phase": "native-device",
+        "directOwnedCommandsOnSuccessfulPath": 12,
+        "scope": "Separate genuine ios/arm64 bind with same current source/graph/toolchain and independent identical ABI/symbol gates."
+      },
+      {
+        "phase": "native-assemble",
+        "directOwnedCommandsOnSuccessfulPath": 1,
+        "scope": "Original xcodebuild create-xcframework; exact two platforms, full input inventories and complete original collections unchanged before/after assembly."
+      }
+    ],
+    "directOwnedCommandTotalOnSuccessfulFixedPath": 51,
+    "processCountQualification": "51 counts direct original-owner calls, not every descendant process. Gomobile and runtime_go descendants remain in their original owned process group.",
+    "graph": "Four exact workspace main modules. Fresh go list -m -json all selects MVS; isolated GOWORK=off explicit selected downloads authenticate Info/GoMod/Zip/ZipHash under GOSUMDB=sum.golang.org; conflicts with original sums refuse. Only private derived go.work.sum receives authenticated additions. A second actual graph must preserve selection and paths; go mod verify is required. No old 760-module or eight-omission acceptance is reused.",
+    "generatedBridge": "Original private gobind tidy output is retained; compiler workspace keeps four source mains plus exactly gobind. Exact module inventory, selected versions/replacements/cache paths and authenticated checksums are rejoined before execve. Source go.mod/go.sum/go.work remain unchanged.",
+    "toolAuthority": "Go toolchain is fixed official go1.27.4 darwin/arm64, whole archive/executable verified. x/mobile/gomobile is selected by genuine current authenticated MVS, as in the original unversioned workspace go install path. The carried manifest.gomobileVersion is historical provenance; no active equality or actual-selected-tool receipt is inferred from it.",
+    "resources": {
+      "stageAdmission": "24 GiB + exact bounded input bytes + 64 MiB staging overhead + 512 MiB reserve",
+      "perPhaseFreshAdmissionGiB": 24,
+      "liveFloorGiB": 2,
+      "concurrentReserveMiB": 512,
+      "sampledPhaseGrowthCapGiB": 10,
+      "logicalPhaseGrowthCapGiB": 20,
+      "fileSoftLimitGiB": 2,
+      "perLogMiB": 64,
+      "aggregateOriginalLogsMiB": 256,
+      "metadataEntryCap": 750000,
+      "metadataSeconds": 30,
+      "allocationSampleSeconds": 15,
+      "phaseSeconds": [
+        120,
+        3000,
+        3000,
+        3000,
+        180
+      ],
+      "overallSeconds": 20400,
+      "workflowSeconds": 21600,
+      "fitOrPeakClaim": false
+    },
+    "lifecycle": "Original 73bb Popen/session/TERM15/KILL5/reap/positive ESRCH closure remains whole. Adapter arms resource/phase/command deadline checks before spawn, preserves first failure and raw owner terminals, blocks new work after unresolved/failing commands. Each next phase needs exact same-run predecessor receipt and full originals collection.",
+    "custody": "Each phase archives/readbacks original command/result/log/control/input records, rehashes relevant actual products, and preserves a separate collection closure. Collection failure cannot promote the next phase. Successful final product upload contains genuine assembled XCFramework ZIP and complete inventory; failed phases retain original evidence, not an invented product.",
+    "workflow": "Only exact final-branch request path push; original xcode-27 label plus actual Darwin/arm64/Python3.12/Xcode27.0 27A266a checks. Read-only contents, pinned actions, no persisted checkout credentials, single concurrency with cancel=false, 360-minute cap. All phase/control/evidence originals always upload; final product upload is success-only.",
+    "acceptanceBoundary": {
+      "sameRunGatewayMethodsMustActuallyPass": 3,
+      "twoARMProductsMustActuallyBuild": true,
+      "x86_64SimulatorBuilt": false,
+      "generatedInvocationLinked": false,
+      "currentNativeHTTPAcceptance": false,
+      "applicationAcceptance": false,
+      "signingActions": 0
+    }
+  },
+  "execution": {
+    "candidateImports": 0,
+    "hostCalls": 0,
+    "compilerInvocations": 0,
+    "testsExecuted": 0,
+    "resolverInvocations": 0,
+    "sourceChanges": 0,
+    "treeCommitRefChanges": 0
+  },
+  "remainingBindings": [
+    "Root must publish/select exact current code and source inputs, bind release asset IDs/lengths/SHA and actual producer/consumer/workflow source commits, and provide one rootWindow. The reviewed request is intentionally inactive with null asset/commit fields.",
+    "Actual cold admission, current MVS, gateway execution, two native products, ABI checks, and complete originals custody remain NOT_RUN in this peer.",
+    "x86_64 simulator, genuine generated Invocation linkage, current combined-native HTTP behavior and App/UI acceptance remain separate explicit gates.",
+    "Resource sampling and cooperative I/O checks are limits, not measured cold peaks, an APFS-exclusive claim, or a fit promise. Root's separate actual carrier result is not promoted to any compiler/runtime result."
+  ],
+  "inputCount": 31,
+  "primaryInputBytes": 3351667
+}

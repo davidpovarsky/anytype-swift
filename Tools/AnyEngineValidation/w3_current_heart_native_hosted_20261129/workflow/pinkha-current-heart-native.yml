@@ -1,0 +1,73 @@
+name: Pinkha Current Heart Native
+
+on:
+  push:
+    branches: [codex/chatgpt-wave15-final-20261125]
+    paths: [Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/request.json]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pinkha-current-heart-native-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  current-native:
+    runs-on: xcode-27
+    timeout-minutes: 360
+    steps:
+      - name: Checkout exact Root-bound source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 64
+      - name: Select original Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Build the current native source once
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          NATIVE_REQUEST: ${{ github.workspace }}/Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/request.json
+        run: |
+          REQUEST_SHA="$(python3 -I -c 'import hashlib,os,pathlib; p=pathlib.Path(os.environ["NATIVE_REQUEST"]); print(hashlib.sha256(p.read_bytes()).hexdigest())')"
+          python3 -I Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/hosted_native_job.py --request "$NATIVE_REQUEST" --request-sha "$REQUEST_SHA"
+      - name: Retain every original phase and terminal
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pinkha-current-heart-native-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/stage
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/*/evidence
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/*/original-collection
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/*/phase-closure.json
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/*/preparation-products.json
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/*/assembly-products.json
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/*/framework-files.json
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/job-receipt.json
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/job-failure.json
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/job.original.py
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/request.original.json
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/native-source-map.original.json
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/context.json
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/binding.json
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/owner
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/controls
+          if-no-files-found: error
+          retention-days: 14
+          include-hidden-files: true
+      - name: Retain the genuine two-ARM native product
+        if: success()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pinkha-current-heart-native-products-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/native-assemble/Lib.xcframework.zip
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/native-assemble/framework-files.json
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/native-assemble/assembly-products.json
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/native-assemble/phase-closure.json
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14

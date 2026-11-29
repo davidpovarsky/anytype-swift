@@ -1,0 +1,57 @@
+name: Pinkha Current Native Build
+
+on:
+  push:
+    branches: [codex/chatgpt-wave15-final-20261125]
+    paths: [Tools/PinkhaHostedAcceptance/request.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pinkha-current-native-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  current-app:
+    runs-on: xcode-27
+    timeout-minutes: 360
+    steps:
+      - name: Checkout exact integration source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Select Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Build current native App and complete UI runner
+        env:
+          PINKHA_CI_SOURCE: ${{ github.workspace }}
+          PINKHA_CI_WORK: ${{ runner.temp }}/pinkha-current-native-${{ github.run_id }}-${{ github.run_attempt }}
+          PINKHA_CI_EXPECTED: ${{ github.sha }}
+        run: >-
+          python3 Tools/PinkhaHostedAcceptance/build_current.py
+          --source "$PINKHA_CI_SOURCE"
+          --work "$PINKHA_CI_WORK"
+          --request Tools/PinkhaHostedAcceptance/request.json
+          --expected-source "$PINKHA_CI_EXPECTED"
+      - name: Preserve original build evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pinkha-current-native-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pinkha-current-native-${{ github.run_id }}-${{ github.run_attempt }}/evidence
+          if-no-files-found: error
+          retention-days: 14
+      - name: Preserve reusable App and UI Products
+        if: success()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pinkha-current-native-products-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pinkha-current-native-${{ github.run_id }}-${{ github.run_attempt }}/current-app-and-ui-products.tar.gz
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14

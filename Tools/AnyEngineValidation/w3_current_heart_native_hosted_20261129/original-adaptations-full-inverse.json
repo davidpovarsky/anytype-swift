@@ -1,0 +1,166 @@
+{
+  "files": [
+    {
+      "afterSHA256": "5af2849c631281b7cc2378d19e783d2cdb3a315e0cdd472e20ccd6fde0bf3cc3",
+      "beforeSHA256": "0bed4d0073501104eb45626d28632d596b1fcd1dbef7c56feea3b5f573f3e2f2",
+      "key": "nativeColdCommandsCandidate",
+      "operations": [
+        {
+          "after": "def __init__(self, evidence, root, receipt, developer_dir):",
+          "before": "def __init__(self, evidence, root, receipt):",
+          "label": "explicit hosted developer routing"
+        },
+        {
+          "after": "        self.evidence, self.root, self.receipt = Path(evidence), Path(root), receipt\n        require(developer_dir == \"/Applications/Xcode_27.app/Contents/Developer\",\n                \"exact_original_hosted_xcode27_developer_directory\")\n        self.developer_dir = developer_dir\n",
+          "before": "        self.evidence, self.root, self.receipt = Path(evidence), Path(root), receipt\n",
+          "label": "pin actual previously observed Xcode27 path"
+        },
+        {
+          "after": "        self.owner.environment[\"DEVELOPER_DIR\"] = self.developer_dir",
+          "before": "        self.owner.environment[\"DEVELOPER_DIR\"] = \"/Applications/Xcode.app/Contents/Developer\"",
+          "label": "route original owner environment"
+        }
+      ]
+    },
+    {
+      "afterSHA256": "b00ad6a6bf9117b3124bc38cc531394b333ab0fef73ea2e40b5eb7d5dbe1391a",
+      "beforeSHA256": "fe942262caead55389b47fdeeb9b8a1ca9e111c6655f4ebdf99c510c28ac4c63",
+      "key": "nativeColdBudgetCandidate",
+      "operations": [
+        {
+          "after": "# Cold phases retain the original 24-GiB admission and 10-GiB sampled cap.\n# The cap is a reservation/limit, not a measured peak or warm-cache estimate.\nESTIMATED_INCREMENT_BYTES = 10 * GIB\nMANIFEST = None\nBUILD_ROOT = None\nWRAPPER_ROOT = None\nROOTS = ()\nOWNER_UID = None\nOWNER_DEADLINE = None\nPOLICY = None\n\ndef configure(context, phase, manifest_sha):\n    global MANIFEST, BUILD_ROOT, ROOTS, OWNER_UID, OWNER_DEADLINE, POLICY\n    require(phase in (\"native-materialize\", \"native-prepare\", \"native-simulator\",\n                      \"native-device\", \"native-assemble\"), \"fixed_native_phase\")\n    MANIFEST = manifest_sha\n    BUILD_ROOT = Path(context[\"phasesRoot\"]) / phase\n    ROOTS = (Path(context[\"runRoot\"]),)\n    OWNER_UID = context[\"runnerUID\"]\n    OWNER_DEADLINE = context[\"ownerDeadlineEpoch\"]\n    require(type(OWNER_UID) is int and OWNER_UID == os.getuid(), \"actual_hosted_owner_uid\")\n    POLICY = {\n        \"schema\": \"native-cold-hosted-bounded-resource-policy-v1\",\n        \"sourceManifestSHA256\": MANIFEST, \"phase\": phase,\n        \"growthCapBytes\": 10 * GIB,\n        \"terminalReceiptReserveBytes\": 8 * MIB,\n        \"liveFloorBytes\": 2 * GIB,\n        \"perFileKernelBytes\": 2 * GIB,\n        \"perLogBytes\": 64 * MIB,\n        \"aggregateOriginalLogsBytes\": 256 * MIB,\n        \"logicalGrowthCapBytes\": 20 * GIB,\n        \"metadataEntryCap\": 750000,\n        \"metadataScanSeconds\": 30,\n        \"metadataPulseSeconds\": 1,\n        \"allocationSampleIntervalSeconds\": 15,\n        \"activeSeconds\": {\"native-materialize\":120, \"native-prepare\":3000,\n                          \"native-simulator\":3000, \"native-device\":3000,\n                          \"native-assemble\":180}[phase],\n        \"ownedRoots\": [str(p) for p in ROOTS],\n        \"historicalNativeAdmissionBytes\": 24 * GIB,\n        \"growthIsSampledLimitNotFitClaim\": True, \"noWarmCacheCredit\": True,\n    }\n    return dict(POLICY)\n",
+          "before": "# Completed simulator sampled growth plus exact device-copy allowance; not a measured device peak or warm credit.\nESTIMATED_INCREMENT_BYTES = 4768817152\nMANIFEST = 'e30582913f15cecee4732b9cc41ad23662c8d38832b97389ea991ad17d01fb07'\nBUILD_ROOT = Path('/Users/m1/development/anytype-d-active-20261125/native64-apple-20261128/pinkha-dual-native-v1-e30582913f15-device')\nPRIOR_WRAPPER_ROOT = Path('/Users/m1/builds/pinkha-native64-simulator-owner-resource-20261129-3')\nWRAPPER_ROOT = Path('/Users/m1/builds/pinkha-native64-device-owner-resource-20261129-1')\nCACHE_ROOTS = (Path('/Users/m1/caches/anytapy-go1.27.4-build'), Path('/Users/m1/caches/anytapy-go-mod'))\nROOTS = (BUILD_ROOT, WRAPPER_ROOT, *CACHE_ROOTS)\nPOLICY = {\n    'schema': 'native-device-bounded-resource-policy-v1',\n    'sourceManifestSHA256': MANIFEST,\n    'phase': 'device',\n    'growthCapBytes': 10 * GIB,\n    'terminalReceiptReserveBytes': 8 * MIB,\n    'liveFloorBytes': 2 * GIB,\n    'perFileKernelBytes': 2 * GIB,\n    'perLogBytes': 64 * MIB,\n    'aggregateOriginalLogsBytes': 256 * MIB,\n    'logicalGrowthCapBytes': 20 * GIB,\n    'metadataEntryCap': 750000,\n    'metadataScanSeconds': 30,\n    'metadataPulseSeconds': 1,\n    'allocationSampleIntervalSeconds': 15,\n    'activeSeconds': 3000,\n    'ownedRoots': [str(p) for p in ROOTS],\n    'historicalNativeAdmissionBytes': 24 * GIB,\n    'growthIsSampledLimitNotFitClaim': True,\n    'noWarmCacheCredit': True,\n}\n",
+          "label": "explicit cold per-phase resource binding"
+        },
+        {
+          "after": "s.st_uid == OWNER_UID",
+          "before": "s.st_uid == 501",
+          "label": "actual owner UID"
+        },
+        {
+          "after": "def validate_policy(plan, window, root):\n    require(POLICY is not None and root == BUILD_ROOT\n            and plan[\"phase\"] == POLICY[\"phase\"], \"configured_fixed_cold_phase\")\n    require(plan[\"resourcePolicy\"] == POLICY and window[\"maximumInvocations\"] == 1\n            and window[\"readyToExecute\"] is True, \"exact_cold_phase_resource_policy\")\n    concurrent = plan[\"concurrentGrowthReserveBytes\"]\n    require(concurrent == window[\"concurrentGrowthReserveBytes\"] == 512 * MIB,\n            \"original_native_concurrent_reserve\")\n    require(plan[\"minimumFreeBytesBeforeNative\"] == window[\"minimumFreeBytesBeforeNative\"]\n            == 24 * GIB, \"original_fresh24GiB_cold_native_admission\")\n    require(plan[\"reservedGrowthBytes\"] == ESTIMATED_INCREMENT_BYTES == POLICY[\"growthCapBytes\"],\n            \"explicit_cap_reservation_not_warm_estimate\")\n    require(time.time() < OWNER_DEADLINE, \"whole_hosted_owner_deadline\")\n    return concurrent, 24 * GIB, {\n        \"scope\":\"FRESH_COLD_PHASE_NO_HISTORICAL_MEASUREMENT_OR_CACHE_CREDIT\",\n        \"ownerRef\":window[\"ownerRef\"], \"runRoot\":str(ROOTS[0]),\n        \"sourceManifestSHA256\":MANIFEST,\n    }\n",
+          "before": "def validate_policy(plan, window, root):\n    require(root == BUILD_ROOT and plan['phase'] == window['phase'] == 'device',\n            'resource_successor_is_device_only')\n    require(plan['deviceResourcePolicy'] == window['deviceResourcePolicy'] == POLICY,\n            'exact_device_resource_policy_required')\n    concurrent = plan['concurrentGrowthReserveBytes']\n    require(type(concurrent) is int and concurrent >= 0\n            and concurrent == window['concurrentGrowthReserveBytes'], 'exact_concurrent_growth_reserve_required')\n    require(plan['estimatedIncrementBytes'] == window['estimatedIncrementBytes']\n            == ESTIMATED_INCREMENT_BYTES, 'exact_device_increment_estimate_required')\n    needed = ESTIMATED_INCREMENT_BYTES + POLICY['liveFloorBytes'] + concurrent\n    require(plan['minimumFreeBytesBeforeNative'] == window['minimumFreeBytesBeforeNative'] == needed,\n            'estimated_increment_plus_original_floor_and_concurrent_reserve_required')\n    grant = window['actualResourceAdmission']\n    require(isinstance(grant, dict)\n            and grant.get('status') == 'ROOT_AUTHORIZED_OBSERVED_BOUNDED_DEVICE_PHASE'\n            and grant.get('resourcePolicy') == POLICY\n            and grant.get('concurrentGrowthReserveBytes') == concurrent\n            and grant.get('estimatedIncrementBytes') == ESTIMATED_INCREMENT_BYTES\n            and grant.get('cacheSourceWritersResolved') is True\n            and grant.get('observedFreeBytes') >= needed\n            and window.get('coordinationEvidence') is not None,\n            'fresh_root_resource_and_exact_cache_ownership_grant_required')\n    observation = plan['resourceObservation']\n    require(observation == window['resourceObservation'] == grant['resourceObservation']\n            and isinstance(observation, dict) and set(observation) == {'path','bytes','sha256'}\n            and observation['path'] == str(Path(__file__).with_name('device.resource-basis.json'))\n            and observation['bytes'] == 246575\n            and observation['sha256'] == 'e6cdff1f58cc7909ec6608bef505cb80af07fe0a5a4f6c63787d4501c58d1735',\n            'exact_completed_simulator_resource_basis_required')\n    fd = os.open(observation['path'], os.O_RDONLY | os.O_NOFOLLOW)\n    try:\n        before = os.fstat(fd)\n        require(stat.S_ISREG(before.st_mode) and before.st_uid == 501\n                and before.st_size == observation['bytes'], 'owned_resource_observation_required')\n        chunks, count = [], 0\n        while count <= observation['bytes']:\n            chunk = os.read(fd, min(65536, observation['bytes'] + 1 - count))\n            if not chunk: break\n            chunks.append(chunk)\n            count += len(chunk)\n        raw = b''.join(chunks)\n        after = os.fstat(fd)\n    finally:\n        os.close(fd)\n    named = os.stat(observation['path'], follow_symlinks=False)\n    keys = ('st_dev','st_ino','st_mode','st_uid','st_gid','st_size','st_mtime_ns','st_ctime_ns','st_nlink')\n    require(all(getattr(before,k) == getattr(after,k) == getattr(named,k) for k in keys)\n            and len(raw) == observation['bytes'] and hashlib.sha256(raw).hexdigest() == observation['sha256'],\n            'resource_observation_changed')\n    actual = json.loads(raw)\n    require(actual['status'] == 'SOURCE_VERIFIED_SINGLE_GO_RUNTIME_APPLE_SLICE_BUILT_NOT_ACCEPTED'\n            and actual['sourceManifestSHA256'] == MANIFEST and actual['slicePhase'] == 'simulator'\n            and actual['sourceUnchanged'] is True and actual['sourceFilesVerified'] == 4930\n            and actual['firstFailure'] is None and actual['secondaryErrors'] == []\n            and actual['allKnownGroupsClosed'] is True and actual['commandCustodyBlocked'] is False\n            and len(actual['commands']) == 11\n            and all(x['exitCode'] == 0 and x['status'] == 'PASS_EXIT_0' for x in actual['commands'])\n            and plan['materializationReceipt']['sha256']\n                == 'fa8b68067ede834272202eba63995e755b9afe1acd924f1158c513d6ad5cb3f7',\n            'completed_simulator_basis_and_independent_device_materialization_required')\n    resources = actual['boundedSimulatorResources']\n    donor_root = BUILD_ROOT.with_name(BUILD_ROOT.name.removesuffix('-device') + '-simulator')\n    expected_simulator_policy = {**POLICY,'schema':'native-simulator-bounded-resource-policy-v1',\n        'phase':'simulator','ownedRoots':[str(donor_root),str(PRIOR_WRAPPER_ROOT),*map(str,CACHE_ROOTS)]}\n    require(resources['policy'] == expected_simulator_policy\n            and resources['peakSampledGrowthBytes'] == 4671373312\n            and ESTIMATED_INCREMENT_BYTES == resources['peakSampledGrowthBytes'] + 97443840,\n            'same_caps_and_explicit_preparation_allowance_required')\n    identities = {r['identity']['path']:r['identity'] for r in resources['latestFootprint']['roots']}\n    require(set(identities) == set(expected_simulator_policy['ownedRoots']),\n            'complete_recorded_simulator_resource_roots_required')\n    for path in (donor_root,*CACHE_ROOTS):\n        require(directory_identity(path) == identities[str(path)], 'observed_resource_root_replaced')\n    directory_identity(BUILD_ROOT)\n    return concurrent, needed, observation\n",
+          "label": "replace device measured predecessor with fresh cold owner admission"
+        },
+        {
+          "after": "        self.deadline = min(self.start + POLICY['activeSeconds'],\n                            self.start + max(0, OWNER_DEADLINE - time.time()))",
+          "before": "        self.deadline = self.start + POLICY['activeSeconds']",
+          "label": "retain phase and whole-owner deadline"
+        },
+        {
+          "after": "        receipt['boundedNativeResources'] = self.record",
+          "before": "        receipt['boundedDeviceResources'] = self.record",
+          "label": "truthful current cold resource role"
+        },
+        {
+          "after": "BUILD_ROOT / 'evidence/owned-commands'",
+          "before": "BUILD_ROOT / 'evidence-device-continuation-1/owned-commands'",
+          "label": "exact current original log role"
+        },
+        {
+          "after": "\"\"\"Cold hosted native resource binding over the original sampled controller.",
+          "before": "\"\"\"Device-only bounded resource successor; original 24-GiB route remains separate.",
+          "label": "truthful module description"
+        }
+      ]
+    },
+    {
+      "afterSHA256": "3ce877cee83c3fe94f28c0bb67386ca46c891b391973abda3e781b0798febac2",
+      "beforeSHA256": "80342e9a2465d8b4b31dc233079a6e2b82dc193f8e39f546eeafb309d199bd4f",
+      "key": "nativeColdRuntimeGoCandidate",
+      "operations": [
+        {
+          "after": "import uuid\nimport stat\n",
+          "before": "import uuid\n",
+          "label": "current authenticated generated-module policy"
+        },
+        {
+          "after": "def read_policy(build):\n    path = Path(os.environ[\"PINKHA_DUAL_GENERATED_POLICY\"])\n    require(path == build / \"generated-runtime-policy.json\" and path.resolve() == path\n            and stat.S_ISREG(path.lstat().st_mode) and path.stat().st_uid == os.getuid()\n            and path.stat().st_size <= 1024**2\n            and digest(path) == os.environ[\"PINKHA_DUAL_GENERATED_POLICY_SHA256\"],\n            \"same_run_generated_module_policy\")\n    policy = json.loads(path.read_text())\n    require(policy[\"schema\"] == \"pinkha-current-generated-native-bridge-v1\"\n            and policy[\"buildRoot\"] == str(build)\n            and policy[\"sourceManifestSHA256\"] == os.environ[\"PINKHA_DUAL_MANIFEST\"],\n            \"exact_generated_bridge_policy_role\")\n    return policy\n\n\ndef qualify_omitted_checksum(build, name, expected, actual):\n    policy = read_policy(build)\n    path = Path(policy[\"authentication\"][\"path\"])\n    require(path.resolve() == path and path.is_file()\n            and digest(path) == policy[\"authentication\"][\"sha256\"],\n            \"current_actual_authentication_changed\")\n    proof = json.loads(path.read_text())\n    require(proof[\"status\"] == \"PASS_ACTUAL_CURRENT_MVS_AND_AUTHENTICATED_DOWNLOADS\"\n            and proof[\"sourceManifestSHA256\"] == policy[\"sourceManifestSHA256\"]\n            and proof[\"historicalModuleCountOrOmissionsUsed\"] is False,\n            \"genuine_current_authentication_required\")\n    canonical = proof[\"canonical\"][name]\n    rows = {(row[\"path\"],row[\"version\"]):row for row in proof[\"downloads\"]}\n    row = rows[(canonical[\"effectivePath\"],canonical[\"effectiveVersion\"])]\n    require(expected[\"Path\"] == actual[\"Path\"] == row[\"path\"]\n            and expected[\"Version\"] == actual[\"Version\"] == row[\"version\"]\n            and actual.get(\"GoModSum\") is None\n            and expected.get(\"GoMod\") == actual.get(\"GoMod\") == row[\"files\"][\"GoMod\"][\"path\"]\n            and expected.get(\"GoModSum\") in (None,row[\"goModSum\"])\n            and digest(actual[\"GoMod\"]) == row[\"files\"][\"GoMod\"][\"sha256\"],\n            \"current_authenticated_lazy_metadata_field_only\")\n    return {\"path\":name,\"version\":row[\"version\"],\"goModSum\":row[\"goModSum\"],\n            \"goModSHA256\":row[\"files\"][\"GoMod\"][\"sha256\"],\n            \"proofReceiptSHA256\":policy[\"authentication\"][\"sha256\"]}\n\n\ndef canonical_graph_module(name, actual, policy):\n    proof_path = Path(policy[\"authentication\"][\"path\"])\n    require(digest(proof_path) == policy[\"authentication\"][\"sha256\"],\n            \"current_authentication_whole_pin\")\n    proof = json.loads(proof_path.read_text())\n    row = proof[\"canonical\"][name]\n    effective = actual.get(\"Replace\",actual)\n    if row.get(\"Main\"):\n        require(actual.get(\"Main\") is True and actual.get(\"Dir\") == row[\"Dir\"]\n                and actual.get(\"GoMod\") == row[\"GoMod\"] and not actual.get(\"Replace\"),\n                \"generated_main_source_identity\")\n        return\n    require(actual[\"Path\"] == row[\"Path\"] and actual.get(\"Version\") == row[\"Version\"]\n            and ({\"Path\":actual[\"Replace\"][\"Path\"],\"Version\":actual[\"Replace\"][\"Version\"]}\n                 if \"Replace\" in actual else None) == row.get(\"Replace\")\n            and effective[\"Path\"] == row[\"effectivePath\"]\n            and effective[\"Version\"] == row[\"effectiveVersion\"]\n            and effective.get(\"Dir\") == row[\"Dir\"] and effective.get(\"GoMod\") == row[\"GoMod\"],\n            \"actual_generated_current_mvs_identity\")\n    authenticated = next(x for x in proof[\"downloads\"]\n                         if (x[\"path\"],x[\"version\"]) == (row[\"effectivePath\"],row[\"effectiveVersion\"]))\n    for key in (\"Sum\",\"GoModSum\"):\n        require(effective.get(key) in (None,row[key]),\"actual_generated_checksum_conflict\")\n    for ref in (authenticated[\"files\"][\"GoMod\"],authenticated[\"zipHashFile\"]):\n        path = Path(ref[\"path\"])\n        require(path.resolve() == path and path.is_file()\n                and path.stat().st_size == ref[\"bytes\"] and digest(path) == ref[\"sha256\"],\n                \"current_generated_authenticated_cache_evidence\")\n    require(Path(authenticated[\"zipHashFile\"][\"path\"]).read_text().strip() == row[\"Sum\"],\n            \"current_generated_go_zip_checksum\")\n",
+          "before": "def qualify_omitted_checksum(build, name, expected, actual):\n    # Go's JSON metadata is lazy: an authenticated cached go.mod can be\n    # present without a recorded GoModSum in a freshly derived workspace.\n    # Admit only the eight separately reviewed metadata omissions, checking\n    # the real bytes at the identical original module-cache path.\n    review_path = build / \"tools/module-metadata-hydration.json\"\n    require(digest(review_path) == \"2860bd4ec7d8326a901569345969f3702a6528d65b057b98383de7525b0b091e\",\n            \"unreviewed_generated_checksum_hydration\")\n    review = json.loads(review_path.read_text())\n    proof = build / \"module-checksum-verification-2/receipt.json\"\n    require(digest(proof) == review[\"proofReceiptSHA256\"],\n            \"authenticated_checksum_evidence_changed\")\n    rows = {row[\"path\"]: row for row in review[\"modules\"]}\n    require(name in rows, \"unknown_missing_generated_checksum\")\n    row = rows[name]\n    require(expected[\"Path\"] == actual[\"Path\"] == row[\"path\"]\n            and expected[\"Version\"] == actual[\"Version\"] == row[\"version\"]\n            and expected.get(\"GoModSum\") == row[\"goModSum\"]\n            and actual.get(\"GoModSum\") is None\n            and expected.get(\"GoMod\") == actual.get(\"GoMod\")\n            and expected.get(\"GoMod\") is not None,\n            \"generated_checksum_identity_changed\")\n    require(digest(actual[\"GoMod\"]) == row[\"goModSHA256\"],\n            \"generated_actual_module_metadata_changed\")\n    return {\"path\": name, \"version\": row[\"version\"], \"goModSum\": row[\"goModSum\"],\n            \"goModSHA256\": row[\"goModSHA256\"], \"proofReceiptSHA256\": digest(proof)}\n",
+          "label": "replace historical eight omissions with same-run full authentication"
+        },
+        {
+          "after": "    policy = read_policy(build)\n    require(real == Path(policy[\"goExecutable\"][\"path\"]) and real.resolve() == real\n            and digest(real) == policy[\"goExecutable\"][\"sha256\"]\n            and source == Path(policy[\"sourceRoot\"]) and source.resolve() == source\n            and build == Path(policy[\"buildRoot\"]) and build.resolve() == build,\n            \"current_pinned_real_go_and_source_required\")",
+          "before": "    require(real == Path(\"/Users/m1/toolchains/anytapy-go1.27.4/go/bin/go\")\n            and source.resolve() == source and source.parent == build,\n            \"pinned_real_go_and_source_required\")",
+          "label": "current phase source and Go identity"
+        },
+        {
+          "after": "            checksum = Path(policy[\"privateWorkspaceSum\"][\"path\"])\n            require(checksum.resolve() == checksum\n                    and digest(checksum) == policy[\"privateWorkspaceSum\"][\"sha256\"],\n                    \"current_authenticated_workspace_sum\")\n            (cwd / \".pinkha-runtime.work.sum\").write_bytes(checksum.read_bytes())",
+          "before": "            (cwd / \".pinkha-runtime.work.sum\").write_bytes((source / \"go.work.sum\").read_bytes())",
+          "label": "carry current authenticated checksums into generated bridge"
+        },
+        {
+          "after": "        require(set(observed) == set(pins) | {\"gobind\"}, \"actual_generated_graph_inventory_changed\")\n        require(digest(Path(env[\"PINKHA_DUAL_GRAPH\"])) == policy[\"moduleGraph\"][\"sha256\"],\n                \"same_run_module_graph_changed\")",
+          "before": "        require(set(observed) == set(pins) | {\"gobind\"}, \"actual_generated_graph_inventory_changed\")",
+          "label": "same-run graph source custody"
+        },
+        {
+          "after": "        for name, expected_module in pins.items():\n            actual_module = observed[name]\n            canonical_graph_module(name, actual_module, policy)",
+          "before": "        for name, expected_module in pins.items():\n            actual_module = observed[name]",
+          "label": "qualify all current authenticated identities"
+        },
+        {
+          "after": "def read_authentication(policy):\n    path = Path(policy[\"authentication\"][\"path\"])\n    require(path.resolve() == path and path.is_file() and not path.is_symlink()\n            and path.stat().st_uid == os.getuid() and path.stat().st_nlink == 1\n            and path.stat().st_size <= 8*1024**2\n            and digest(path) == policy[\"authentication\"][\"sha256\"],\n            \"current_actual_authentication_changed\")\n    raw = path.read_bytes()\n    require(hashlib.sha256(raw).hexdigest() == policy[\"authentication\"][\"sha256\"],\n            \"current_actual_authentication_body_changed\")\n    proof = json.loads(raw)\n    require(proof[\"status\"] == \"PASS_ACTUAL_CURRENT_MVS_AND_AUTHENTICATED_DOWNLOADS\"\n            and proof[\"sourceManifestSHA256\"] == policy[\"sourceManifestSHA256\"]\n            and proof[\"historicalModuleCountOrOmissionsUsed\"] is False,\n            \"genuine_current_authentication_required\")\n    proof[\"_downloadsByIdentity\"] = {(row[\"path\"],row[\"version\"]):row for row in proof[\"downloads\"]}\n    require(len(proof[\"_downloadsByIdentity\"]) == len(proof[\"downloads\"]),\n            \"unique_actual_authenticated_downloads\")\n    return proof\n\n\ndef qualify_omitted_checksum(build, name, expected, actual, policy, proof):\n",
+          "before": "def qualify_omitted_checksum(build, name, expected, actual):\n    policy = read_policy(build)\n    path = Path(policy[\"authentication\"][\"path\"])\n    require(path.resolve() == path and path.is_file()\n            and digest(path) == policy[\"authentication\"][\"sha256\"],\n            \"current_actual_authentication_changed\")\n    proof = json.loads(path.read_text())\n    require(proof[\"status\"] == \"PASS_ACTUAL_CURRENT_MVS_AND_AUTHENTICATED_DOWNLOADS\"\n            and proof[\"sourceManifestSHA256\"] == policy[\"sourceManifestSHA256\"]\n            and proof[\"historicalModuleCountOrOmissionsUsed\"] is False,\n            \"genuine_current_authentication_required\")\n",
+          "count": 1
+        },
+        {
+          "after": "    row = proof[\"_downloadsByIdentity\"][(canonical[\"effectivePath\"],canonical[\"effectiveVersion\"])]",
+          "before": "    rows = {(row[\"path\"],row[\"version\"]):row for row in proof[\"downloads\"]}\n    row = rows[(canonical[\"effectivePath\"],canonical[\"effectiveVersion\"])]",
+          "count": 1
+        },
+        {
+          "after": "def canonical_graph_module(name, actual, policy, proof):",
+          "before": "def canonical_graph_module(name, actual, policy):\n    proof_path = Path(policy[\"authentication\"][\"path\"])\n    require(digest(proof_path) == policy[\"authentication\"][\"sha256\"],\n            \"current_authentication_whole_pin\")\n    proof = json.loads(proof_path.read_text())",
+          "count": 1
+        },
+        {
+          "after": "    authenticated = proof[\"_downloadsByIdentity\"][(row[\"effectivePath\"],row[\"effectiveVersion\"])]",
+          "before": "    authenticated = next(x for x in proof[\"downloads\"]\n                         if (x[\"path\"],x[\"version\"]) == (row[\"effectivePath\"],row[\"effectiveVersion\"]))",
+          "count": 1
+        },
+        {
+          "after": "        authentication = read_authentication(policy)\n        for name, expected_module in pins.items():",
+          "before": "        for name, expected_module in pins.items():",
+          "count": 1
+        },
+        {
+          "after": "            canonical_graph_module(name, actual_module, policy, authentication)",
+          "before": "            canonical_graph_module(name, actual_module, policy)",
+          "count": 1
+        },
+        {
+          "after": "                    qualify_omitted_checksum(build, name, expected, actual, policy, authentication))",
+          "before": "                    qualify_omitted_checksum(build, name, expected, actual))",
+          "count": 1
+        },
+        {
+          "after": "        require(digest(Path(policy[\"authentication\"][\"path\"])) == policy[\"authentication\"][\"sha256\"],\n                \"whole_authentication_unchanged_after_generated_graph\")\n        receipt.update(status=\"ORIGINAL_NATIVE_GRAPH_VERIFIED_WITH_OWNED_GENERATED_BRIDGE\",",
+          "before": "        receipt.update(status=\"ORIGINAL_NATIVE_GRAPH_VERIFIED_WITH_OWNED_GENERATED_BRIDGE\",",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "newCodeTreatment": "New producer/admission/graph/collection/job/carrier files are additions with complete retained primary basis; no small-delta or historical runtime claim is made for them.",
+  "originalHelpers": {
+    "assembler": [
+      "require",
+      "digest",
+      "write",
+      "inventory",
+      "verify_original_source",
+      "metadata",
+      "read_bound",
+      "verify_collection",
+      "resource_check"
+    ],
+    "producer": [
+      "require",
+      "digest",
+      "write",
+      "generated_swift_entry"
+    ]
+  },
+  "schema": "pinkha-original-native-adaptations-whole-inverse-v1"
+}
