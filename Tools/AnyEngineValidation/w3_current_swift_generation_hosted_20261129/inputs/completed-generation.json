@@ -1,0 +1,118 @@
+{
+  "schema": "pinkha-completed-original-Swift-generation-v1",
+  "runID": "46315551150",
+  "runAttempt": "1",
+  "jobID": "141511502809",
+  "workflowSourceCommit": "6f857df53f1c3541a813ddce0b2d615740d8c62a",
+  "sourceManifestSHA256": "49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35",
+  "heartTree": "dad635461d6f3b178e34ce89ebae585b2fc45167",
+  "root": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551150-1",
+  "prefix": "pinkha-current-native-49d16088d173-46315551150-1/",
+  "archives": {
+    "owner": {
+      "relativePath": "swift-completed/owner.original.zip",
+      "artifact": {
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15331158281/zip",
+        "bytes": 1796031,
+        "sha256": "1a322095e2492c96c65baa9aa8611f0caabada6aba5896f6df3e97e5a46e826d"
+      },
+      "members": 69,
+      "expandedBytes": 2644721
+    },
+    "swift": {
+      "relativePath": "swift-completed/swift.original.zip",
+      "artifact": {
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15332115666/zip",
+        "bytes": 5347921,
+        "sha256": "ec51afa296ee95a7032c7362db30b38e02f51e8a4441dfe613e304eb9bffcefd"
+      },
+      "members": 1587,
+      "expandedBytes": 37846248
+    }
+  },
+  "phaseReceipt": {
+    "member": "phases/swift-generation/receipt.json",
+    "bytes": 37557,
+    "sha256": "dcc4afe81e018a34d104b99ac22fe665e31d376310028e4762d8228add5c5c3e"
+  },
+  "jobFailure": {
+    "member": "job-failure.json",
+    "bytes": 16844,
+    "sha256": "757a7350198b1bfbc093b18da1cc191d37f55da4dc41d5b422d562f21c6bf352"
+  },
+  "phaseError": "generated current Protocol differs beyond exact Source header comment: Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Pinkha.TorahOperations.swift",
+  "originalInputsSHA256": "31bec4d255db08119909bb8212ab91c1822314374358c99b24819fa102aa8ac3",
+  "originalCaller": {
+    "member": "swift-controls/run_current_swift.py",
+    "bytes": 59701,
+    "sha256": "ff82f5d3d0d36de82708d04a7c56575c47b4d826a7d34f50ffdf394d83e47238"
+  },
+  "originalBridge": {
+    "member": "swift-controls/hosted_swift_inputs.py",
+    "bytes": 34467,
+    "sha256": "60c0f765960b43a7ccd3d487efe0aac089357f8b0b9dbb2ba2ecb62e93a8b124"
+  },
+  "completedLabels": [
+    "original-heart-raw-swift",
+    "original-make-version",
+    "original-protoc-version",
+    "original-sourcery-version",
+    "original-swift-generation",
+    "original-swift-protobuf-version",
+    "original-swift-target",
+    "original-swift-version",
+    "original-swiftgen-version",
+    "original-xcode-version"
+  ],
+  "formatting": [
+    {
+      "path": "Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Pinkha.TorahOperations.swift",
+      "before": {
+        "bytes": 65682,
+        "sha256": "b26778d47c508ff7d9c78212eb768f16439893c95c97d0331ad99092304f38f6"
+      },
+      "generated": {
+        "bytes": 65676,
+        "sha256": "fd9fff8d77e36f56d873381053683dfac1fb8a20c7d5e310a5b48b1ad787e9f4"
+      },
+      "inverse": [
+        {
+          "before": "// Source: commands.proto\n",
+          "after": "// Source: pb/protos/commands.proto\n",
+          "occurrences": 1
+        },
+        {
+          "before": "      public init() {}\n    }    \n}\n",
+          "after": "      public init() {}\n    }\n}\n",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "path": "Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Pinkha.swift",
+      "before": {
+        "bytes": 2105,
+        "sha256": "1c6df346371e3fff968533e1ea00702e56147f1c8896d4058aa9c4fd3c812f5b"
+      },
+      "generated": {
+        "bytes": 2099,
+        "sha256": "9d66bf439f34d98a7c3e80288a2dfd3a3c24dd2451f2a9c3571bdcfe508241b1"
+      },
+      "inverse": [
+        {
+          "before": "// Source: commands.proto\n",
+          "after": "// Source: pb/protos/commands.proto\n",
+          "occurrences": 1
+        },
+        {
+          "before": "    public init() {}\n  }    \n}\n",
+          "after": "    public init() {}\n  }\n}\n",
+          "occurrences": 1
+        }
+      ]
+    }
+  ],
+  "sourceGenerationInvocationsPermitted": 0,
+  "priorFailureRelabelled": false,
+  "acceptedProtocolCount": null
+}

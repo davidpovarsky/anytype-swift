@@ -16,6 +16,7 @@ jobs:
   current-swift:
     permissions:
       contents: write
+      actions: read
     runs-on: xcode-27
     timeout-minutes: 360
     steps:
@@ -28,7 +29,7 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
-      - name: Run original source materialization and Swift generation once
+      - name: Reuse original generation and typecheck complete Protocol once
         id: current
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -73,9 +74,11 @@ jobs:
             ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/inputs/swift23/relocation-contract.json
             ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/inputs/swift23/source-inputs.json
             ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/inputs/swift23/records
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/inputs/swift-completed
             ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/swift-generation/*.json
             ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/swift-generation/*.rsp
             ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/swift-generation/commands
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/swift-generation/completed-generation
             ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/swift-generation/before-current
             ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/swift-generation/candidate-heart
             ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/swift-generation/candidate-swift/Makefile

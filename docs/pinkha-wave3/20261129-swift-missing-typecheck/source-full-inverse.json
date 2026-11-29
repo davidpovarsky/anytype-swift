@@ -1,0 +1,219 @@
+{
+  "addedControls": [
+    "controls/completed_swift_generation.py"
+  ],
+  "files": [
+    {
+      "after": {
+        "bytes": 57846,
+        "sha256": "1aa54035f9bf1117a0e8479935d9f7a6d41183a4f20659a5fc22216d51ff6f3d"
+      },
+      "before": {
+        "bytes": 59701,
+        "sha256": "ff82f5d3d0d36de82708d04a7c56575c47b4d826a7d34f50ffdf394d83e47238"
+      },
+      "operations": [
+        {
+          "after": "HOSTED_BRIDGE_SHA = '60c0f765960b43a7ccd3d487efe0aac089357f8b0b9dbb2ba2ecb62e93a8b124'\nCOMPLETED_GENERATION_SHA = 'a0887ebe347fb3a0a5c48cb694ec7a7bd5759c86f8309352df82acb0f00a6e29'",
+          "before": "HOSTED_BRIDGE_SHA = '60c0f765960b43a7ccd3d487efe0aac089357f8b0b9dbb2ba2ecb62e93a8b124'",
+          "count": 1
+        },
+        {
+          "after": "def preserve_generated_delta(inputs,budget,swift,current,completed,completed_spec):",
+          "before": "def preserve_generated_delta(inputs,budget,swift,current):",
+          "count": 1
+        },
+        {
+          "after": "                comparison=completed.compare_protected(name,old,fresh,completed_spec)",
+          "before": "                before=header['before'].encode();replacement=header['after'].encode()\n                need(header['occurrences']==1 and fresh.count(before)==1\n                     and fresh.replace(before,replacement,1)==old,\n                     'generated current Protocol differs beyond exact Source header comment: '+name)\n                comparison='EXACT_ONE_SOURCE_HEADER_COMMENT_ONLY'",
+          "count": 1
+        },
+        {
+          "after": "    host=bridge.admit(plan,Path(__file__),globals())\n    completed=module(Path(__file__).parent/'completed_swift_generation.py',\n                     'qualified_completed_original_swift_generation',COMPLETED_GENERATION_SHA)",
+          "before": "    host=bridge.admit(plan,Path(__file__),globals())",
+          "count": 1
+        },
+        {
+          "after": "    labels=['original-xcode-version','original-swift-version','original-swift-target',\n            'original-generated-swift-typecheck']",
+          "before": "    labels=['original-xcode-version','original-swift-version','original-swift-target','original-make-version',\n            'original-protoc-version','original-swift-protobuf-version','original-sourcery-version',\n            'original-swiftgen-version','original-heart-raw-swift','original-swift-generation',\n            'original-generated-swift-typecheck']",
+          "count": 1
+        },
+        {
+          "after": "'schema':'pinkha-completed-original-swift-generation-current-typecheck-v1'",
+          "before": "'schema':'pinkha-original-swift-generation-current-source-v1'",
+          "count": 1
+        },
+        {
+          "after": "'currentAppAcceptance':False,'sourceGenerationInvoked':False,'genuineGenerationReused':False,\n            'generatorInvocationsInCurrentContinuation':0,'originalToolProducts':{",
+          "before": "'currentAppAcceptance':False,'sourceGenerationInvoked':False,'originalToolProducts':{",
+          "count": 1
+        },
+        {
+          "after": "        reuse=completed.admit(host,plan,inputs,current,selected_before,staged,\n                              copied_tool_facts,globals(),budget)\n        input_facts.extend(reuse['facts'])\n        result['completedGeneration']=reuse['proof']\n        result['generationOrigin']={'runID':reuse['spec']['runID'],\n            'runAttempt':reuse['spec']['runAttempt'],'jobID':reuse['spec']['jobID'],\n            'workflowSourceCommit':reuse['spec']['workflowSourceCommit'],\n            'priorPhaseStatus':'FAIL','priorFailureRelabelled':False,'sameRunGenerationClaimed':False}\n        result['priorGenerationToolVersions']=reuse['prior']['actualToolVersions']\n        result['genuineGenerationReused']=True\n        raw_rows,imported_outputs=completed.import_completed_outputs(reuse,inputs,host,globals(),budget)\n        result['completedGenerationOutputCopies']=imported_outputs\n        result['originalInputCustodyBefore']=write_json(OUTPUT/'original-inputs-before-with-predecessor.json',input_facts)\n        rawdir=heart/'dist/ios/protobuf'\n        middleware=swift/'Dependencies/Middleware'\n",
+          "before": "        make_version,_,_=run_text(owner,budget,'original-make-version',['make','--version'],OUTPUT,30)\n        pv,_,_=run_text(owner,budget,'original-protoc-version',[str(OUTPUT/'tools/protoc/bin/protoc'),'--version'],OUTPUT,30)\n        need(pv.strip()==inputs['protocExpectedVersion'],'original protoc actual version differs')\n        sv,_,_=run_text(owner,budget,'original-swift-protobuf-version',[str(plugin_target),'--version'],OUTPUT,30)\n        need(sv==inputs['actualSwiftProtobuf']['expectedVersion'],'original plugin actual version differs')\n        tool_versions={}\n        for name in ('sourcery','swiftgen'):\n            text,log,_=run_text(owner,budget,'original-'+name+'-version',[str(swift/'build'/name),'--version'],OUTPUT,30)\n            tool_versions[name]={'actual':text,'log':log}\n        result['actualToolVersions']={'protoc':pv,'swiftProtobuf':sv,'make':make_version,**tool_versions}\n        rawdir=heart/'dist/ios/protobuf';rawdir.mkdir(mode=0o700,parents=True)\n        raw_command=inputs['generationCommands'][0]\n        need(raw_command['label']=='original-heart-raw-swift' and raw_command['cwd']==str(heart)\n             and raw_command['timeoutSeconds']==600 and raw_command['argv'][0]==str(OUTPUT/'tools/protoc/bin/protoc'),\n             'original raw Swift command binding differs')\n        result['sourceGenerationInvoked']=True\n        run(owner,budget,raw_command['label'],raw_command['argv'],heart,raw_command['timeoutSeconds'])\n        raw_rows=bounded_output_files(rawdir,budget,32)\n        need(len(raw_rows)==len(inputs['rawProtos'])==9\n             and {x['relativePath'] for x in raw_rows}=={Path(x['path']).stem+'.pb.swift' for x in inputs['rawProtos']},\n             'complete fresh raw protobuf output membership required')\n        middleware=swift/'Dependencies/Middleware'\n        for x in raw_rows:exact_copy(x,middleware/'protobuf'/x['relativePath'],budget,0o644)\n        for x in inputs['flatProtos']:\n            exact_copy({'path':str(heart/x['path']),'bytes':x['bytes'],'sha256':x['sha256']},\n                       middleware/'protobuf/protos'/Path(x['path']).name,budget,0o644)\n        for x in inputs['bundleJSON']:\n            exact_copy({'path':str(heart/x['path']),'bytes':x['bytes'],'sha256':x['sha256']},\n                       middleware/'json'/Path(x['path']).name,budget,0o644)\n        for scope in inputs['outputsScopes']:\n            p=swift/scope\n            (p if scope in ('Modules/ProtobufMessages/Sources/Protocol',\n                            'Modules/ProtobufMessages/Sources/Generated/CommandsInvocation') else p.parent).mkdir(mode=0o700,parents=True,exist_ok=True)\n        gen=inputs['generationCommands'][1]\n        need(gen['label']=='original-swift-generation' and gen['cwd']==str(swift)\n             and gen['argv']==['make','SHELL=/bin/bash','.SHELLFLAGS=-e -o pipefail -c','generate-middle']\n             and gen['timeoutSeconds']==900,'original Makefile generator command required')\n        run(owner,budget,gen['label'],gen['argv'],swift,gen['timeoutSeconds'])\n",
+          "count": 1
+        },
+        {
+          "after": "        generated=preserve_generated_delta(inputs,budget,swift,current,completed,reuse['spec'])\n        generated['generationOrigin']=result['generationOrigin']\n        generated['genuineGenerationPredecessor']=reuse['proof']\n        generated['actualTypecheckRunID']=host['context']['runId']",
+          "before": "        generated=preserve_generated_delta(inputs,budget,swift,current)",
+          "count": 1
+        },
+        {
+          "after": "        result.update(status='PASS_REUSED_ORIGINAL_SWIFT_GENERATION_AND_CURRENT_PROTOCOL_TYPECHECK',",
+          "before": "        result.update(status='PASS_ORIGINAL_SWIFT_GENERATION_AND_COMPLETE_PROTOCOL_TYPECHECK',",
+          "count": 1
+        },
+        {
+          "after": "    return 0 if result['status']=='PASS_REUSED_ORIGINAL_SWIFT_GENERATION_AND_CURRENT_PROTOCOL_TYPECHECK' else 1",
+          "before": "    return 0 if result['status']=='PASS_ORIGINAL_SWIFT_GENERATION_AND_COMPLETE_PROTOCOL_TYPECHECK' else 1",
+          "count": 1
+        },
+        {
+          "after": "f90a5e124d9f454d2a405b73742d94bad441eab81ad3a5b5f7cd22306c50bc28",
+          "before": "a0887ebe347fb3a0a5c48cb694ec7a7bd5759c86f8309352df82acb0f00a6e29",
+          "count": 1
+        },
+        {
+          "after": "6f800c93a99abaf697dd493c5e6574d309ad34bc0fd92d7945f7292f34b145b1",
+          "before": "f90a5e124d9f454d2a405b73742d94bad441eab81ad3a5b5f7cd22306c50bc28",
+          "count": 1
+        }
+      ],
+      "path": "controls/run_current_swift.py"
+    },
+    {
+      "after": {
+        "bytes": 47639,
+        "sha256": "592723d5e094f5a9557c4be1f4dbb6c9eac8f2d581bee5585577839799d0e83e"
+      },
+      "before": {
+        "bytes": 43617,
+        "sha256": "1f5322a6bcefe302387a30aeb544d5bdf05455ce6c659cfb52606dad76157e93"
+      },
+      "operations": [
+        {
+          "after": "SWIFT_CONTROLS=json.loads(\"{\\n  \\\"completed_swift_generation.py\\\": {\\n    \\\"bytes\\\": 17626,\\n    \\\"sha256\\\": \\\"f90a5e124d9f454d2a405b73742d94bad441eab81ad3a5b5f7cd22306c50bc28\\\"\\n  },\\n  \\\"hosted_swift_inputs.py\\\": {\\n    \\\"bytes\\\": 34467,\\n    \\\"sha256\\\": \\\"60c0f765960b43a7ccd3d487efe0aac089357f8b0b9dbb2ba2ecb62e93a8b124\\\"\\n  },\\n  \\\"run_current_swift.py\\\": {\\n    \\\"bytes\\\": 57846,\\n    \\\"sha256\\\": \\\"a01a6921eb9119dac164c2e57c8cb6c25ff29380027fb66a4531b0da8def06f9\\\"\\n  }\\n}\\n\")\nCOMPLETED_SPEC_SHA=\"5883ec4ecf61492ee95c369b80bc73d0a7a80031e33a7cf232fc3bf0864fb25f\"\nCOMPLETED_SPEC_BYTES=4233\nCOMPLETED_ARCHIVES=json.loads(\"{\\n  \\\"owner\\\": {\\n    \\\"artifact\\\": {\\n      \\\"bytes\\\": 1796031,\\n      \\\"sha256\\\": \\\"1a322095e2492c96c65baa9aa8611f0caabada6aba5896f6df3e97e5a46e826d\\\",\\n      \\\"url\\\": \\\"https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15331158281/zip\\\"\\n    },\\n    \\\"expandedBytes\\\": 2644721,\\n    \\\"members\\\": 69,\\n    \\\"relativePath\\\": \\\"swift-completed/owner.original.zip\\\"\\n  },\\n  \\\"swift\\\": {\\n    \\\"artifact\\\": {\\n      \\\"bytes\\\": 5347921,\\n      \\\"sha256\\\": \\\"ec51afa296ee95a7032c7362db30b38e02f51e8a4441dfe613e304eb9bffcefd\\\",\\n      \\\"url\\\": \\\"https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15332115666/zip\\\"\\n    },\\n    \\\"expandedBytes\\\": 37846248,\\n    \\\"members\\\": 1587,\\n    \\\"relativePath\\\": \\\"swift-completed/swift.original.zip\\\"\\n  }\\n}\\n\")",
+          "before": "SWIFT_CONTROLS=json.loads(\"{\\n  \\\"hosted_swift_inputs.py\\\": {\\n    \\\"bytes\\\": 34467,\\n    \\\"sha256\\\": \\\"60c0f765960b43a7ccd3d487efe0aac089357f8b0b9dbb2ba2ecb62e93a8b124\\\"\\n  },\\n  \\\"run_current_swift.py\\\": {\\n    \\\"bytes\\\": 59701,\\n    \\\"sha256\\\": \\\"ff82f5d3d0d36de82708d04a7c56575c47b4d826a7d34f50ffdf394d83e47238\\\"\\n  }\\n}\\n\")",
+          "count": 1
+        },
+        {
+          "after": "SWIFT_LABELS=json.loads(\"[\\n  \\\"original-xcode-version\\\",\\n  \\\"original-swift-version\\\",\\n  \\\"original-swift-target\\\",\\n  \\\"original-generated-swift-typecheck\\\"\\n]\\n\")",
+          "before": "SWIFT_LABELS=json.loads(\"[\\n  \\\"original-xcode-version\\\",\\n  \\\"original-swift-version\\\",\\n  \\\"original-swift-target\\\",\\n  \\\"original-make-version\\\",\\n  \\\"original-protoc-version\\\",\\n  \\\"original-swift-protobuf-version\\\",\\n  \\\"original-sourcery-version\\\",\\n  \\\"original-swiftgen-version\\\",\\n  \\\"original-heart-raw-swift\\\",\\n  \\\"original-swift-generation\\\",\\n  \\\"original-generated-swift-typecheck\\\"\\n]\\n\")",
+          "count": 1
+        },
+        {
+          "after": "        elif role.startswith(\"completed-swift-\"):\n            key=role.removeprefix(\"completed-swift-\")\n            require(key in COMPLETED_ARCHIVES and url==COMPLETED_ARCHIVES[key][\"artifact\"][\"url\"],\n                    \"exact immutable completed-generation artifact ID\")\n        elif role.startswith(\"swift-\"):\n",
+          "before": "        elif role.startswith(\"swift-\"):\n",
+          "count": 1
+        },
+        {
+          "after": "    elif role.startswith(\"completed-swift-\"):\n        require(parsed.netloc in (\"api.github.com\",\"results-receiver.actions.githubusercontent.com\")\n                or re.fullmatch(r\"[a-z0-9-]+\\.blob\\.core\\.windows\\.net\",parsed.netloc),\n                \"original workflow artifact official redirect only\")\n    elif role==\"goArchive\":\n",
+          "before": "    elif role==\"goArchive\":\n",
+          "count": 1
+        },
+        {
+          "after": "require(set(selected[\"controls\"])==set(SWIFT_CONTROLS),\"three frozen hosted Swift continuation controls\")",
+          "before": "require(set(selected[\"controls\"])==set(SWIFT_CONTROLS),\"two frozen hosted Swift controls\")",
+          "count": 1
+        },
+        {
+          "after": "    completed=selected[\"completedGeneration\"]\n    require(set(completed)=={\"spec\",\"archives\"} and completed[\"archives\"]==COMPLETED_ARCHIVES,\n            \"two exact original completed-generation artifacts\")\n    ref=completed[\"spec\"];current=workspace/relative(ref[\"path\"]);st=safe_file(current,128*1024)\n    require(set(ref)=={\"path\",\"bytes\",\"sha256\",\"mode\"}\n            and ref[\"path\"]==SWIFT_PREFIX+\"/inputs/completed-generation.json\"\n            and ref[\"bytes\"]==st.st_size==COMPLETED_SPEC_BYTES\n            and ref[\"sha256\"]==digest(current)==COMPLETED_SPEC_SHA\n            and ref[\"mode\"]==stat.S_IMODE(st.st_mode)==0o644,\n            \"whole frozen completed-generation source proof\")\n    total+=ref[\"bytes\"]\n    for role,row in COMPLETED_ARCHIVES.items():\n        allowed_url(row[\"artifact\"][\"url\"],\"completed-swift-\"+role,initial=True)\n        total+=row[\"artifact\"][\"bytes\"]\n    total+=selected[\"relocationContract\"][\"bytes\"]+selected[\"publicationInputs\"][\"bytes\"]\n",
+          "before": "    total+=selected[\"relocationContract\"][\"bytes\"]+selected[\"publicationInputs\"][\"bytes\"]\n",
+          "count": 1
+        },
+        {
+          "after": "    completed=selected[\"completedGeneration\"]\n    spec=original_copy(workspace/relative(completed[\"spec\"][\"path\"]),\n                      ROOT/\"inputs/swift-completed/completed-generation.json\",completed[\"spec\"],0o600)\n    completed_archives={}\n    for role,row in COMPLETED_ARCHIVES.items():\n        completed_archives[role]=download_artifact(\"completed-swift-\"+role,row[\"artifact\"],\n                                                  ROOT/\"inputs\"/relative(row[\"relativePath\"]))\n    return {\"controls\":controls,\"archives\":archives,\"publishedInputCount\":len(table[\"files\"]),\n            \"completedGeneration\":{\"spec\":spec,\"archives\":completed_archives}}\n",
+          "before": "    return {\"controls\":controls,\"archives\":archives,\"publishedInputCount\":len(table[\"files\"])}\n",
+          "count": 1
+        },
+        {
+          "after": "          \"originalInputs\":absolute_input(\"swift23/source-inputs.json\"),\"stagedArchives\":archives,\n          \"completedGeneration\":{\"spec\":absolute_input(\"swift-completed/completed-generation.json\"),\n             \"archives\":{role:absolute_input(row[\"relativePath\"])\n                        for role,row in swift_staged[\"completedGeneration\"][\"archives\"].items()}}}\n",
+          "before": "          \"originalInputs\":absolute_input(\"swift23/source-inputs.json\"),\"stagedArchives\":archives}\n",
+          "count": 1
+        },
+        {
+          "after": "receipt[\"status\"]==\"PASS_REUSED_ORIGINAL_SWIFT_GENERATION_AND_CURRENT_PROTOCOL_TYPECHECK\"",
+          "before": "receipt[\"status\"]==\"PASS_ORIGINAL_SWIFT_GENERATION_AND_COMPLETE_PROTOCOL_TYPECHECK\"",
+          "count": 1
+        },
+        {
+          "after": "            and receipt[\"sourceGenerationInvoked\"] is False and receipt[\"generatedMessageTypecheckPassed\"] is True\n            and receipt[\"genuineGenerationReused\"] is True and receipt[\"generatorInvocationsInCurrentContinuation\"]==0\n            and receipt[\"generationOrigin\"]=={\"runID\":\"46315551150\",\"runAttempt\":\"1\",\"jobID\":\"141511502809\",\n                \"workflowSourceCommit\":\"6f857df53f1c3541a813ddce0b2d615740d8c62a\",\n                \"priorPhaseStatus\":\"FAIL\",\"priorFailureRelabelled\":False,\"sameRunGenerationClaimed\":False}\n",
+          "before": "            and receipt[\"sourceGenerationInvoked\"] is True and receipt[\"generatedMessageTypecheckPassed\"] is True\n",
+          "count": 1
+        },
+        {
+          "after": "{\"schema\":\"pinkha-current-hosted-Swift-generation-reuse-typecheck-closure-v1\",\n        \"status\":\"PASS_PRIOR_GENERATION_AND_CURRENT_PROTOCOL_TYPECHECK_NOT_NATIVE_LINK\",",
+          "before": "{\"schema\":\"pinkha-current-hosted-Swift-generation-closure-v1\",\n        \"status\":\"PASS_CURRENT_SWIFT_GENERATION_AND_COMPLETE_PROTOCOL_NOT_NATIVE_LINK\",",
+          "count": 1
+        },
+        {
+          "after": "        \"generatedSourceMap\":receipt[\"generatedSourceMap\"],\"generationOrigin\":receipt[\"generationOrigin\"],\n        \"completedGeneration\":receipt[\"completedGeneration\"],\"sourceGenerationInvoked\":False,\n        \"actualTypecheckRunId\":owner_record[\"runId\"],\"sameRunGenerationClaimed\":False})\n",
+          "before": "        \"generatedSourceMap\":receipt[\"generatedSourceMap\"]})\n",
+          "count": 1
+        },
+        {
+          "after": "result={\"status\":\"PASS_PRIOR_GENERATION_CURRENT_TYPECHECK_SOURCE_ONLY_NO_NATIVE_COMPILER\",",
+          "before": "result={\"status\":\"PASS_CURRENT_SWIFT_GENERATION_SOURCE_ONLY_NO_NATIVE_COMPILER\",",
+          "count": 1
+        },
+        {
+          "after": "                \"nativeCompilerPhasesInvoked\":0,\"currentNativeProduct\":False,\n                \"sourceGenerationInvoked\":False,\"genuineGenerationReused\":True,\n                \"originalGenerationRunId\":\"46315551150\",\"currentTypecheckRunId\":context[\"runId\"],\n",
+          "before": "                \"nativeCompilerPhasesInvoked\":0,\"currentNativeProduct\":False,\n",
+          "count": 1
+        },
+        {
+          "after": "SWIFT_CONTROLS=json.loads(\"{\\n  \\\"completed_swift_generation.py\\\": {\\n    \\\"bytes\\\": 18361,\\n    \\\"sha256\\\": \\\"6f800c93a99abaf697dd493c5e6574d309ad34bc0fd92d7945f7292f34b145b1\\\"\\n  },\\n  \\\"hosted_swift_inputs.py\\\": {\\n    \\\"bytes\\\": 34467,\\n    \\\"sha256\\\": \\\"60c0f765960b43a7ccd3d487efe0aac089357f8b0b9dbb2ba2ecb62e93a8b124\\\"\\n  },\\n  \\\"run_current_swift.py\\\": {\\n    \\\"bytes\\\": 57846,\\n    \\\"sha256\\\": \\\"1aa54035f9bf1117a0e8479935d9f7a6d41183a4f20659a5fc22216d51ff6f3d\\\"\\n  }\\n}\\n\")",
+          "before": "SWIFT_CONTROLS=json.loads(\"{\\n  \\\"completed_swift_generation.py\\\": {\\n    \\\"bytes\\\": 17626,\\n    \\\"sha256\\\": \\\"f90a5e124d9f454d2a405b73742d94bad441eab81ad3a5b5f7cd22306c50bc28\\\"\\n  },\\n  \\\"hosted_swift_inputs.py\\\": {\\n    \\\"bytes\\\": 34467,\\n    \\\"sha256\\\": \\\"60c0f765960b43a7ccd3d487efe0aac089357f8b0b9dbb2ba2ecb62e93a8b124\\\"\\n  },\\n  \\\"run_current_swift.py\\\": {\\n    \\\"bytes\\\": 57846,\\n    \\\"sha256\\\": \\\"a01a6921eb9119dac164c2e57c8cb6c25ff29380027fb66a4531b0da8def06f9\\\"\\n  }\\n}\\n\")",
+          "count": 1
+        }
+      ],
+      "path": "hosted_swift_job.py"
+    },
+    {
+      "after": {
+        "bytes": 6757,
+        "sha256": "10ef3816b629c132fd6fb7263712740e05e7d4d8f8d93a1b8b8b698328bccccc"
+      },
+      "before": {
+        "bytes": 6464,
+        "sha256": "a455c995b7cf54d6af246f85b02fe5cffcbb7378959eb7ad6c9d14176bfbd40b"
+      },
+      "operations": [
+        {
+          "after": "    permissions:\n      contents: write\n      actions: read\n",
+          "before": "    permissions:\n      contents: write\n",
+          "count": 1
+        },
+        {
+          "after": "      - name: Reuse original generation and typecheck complete Protocol once\n",
+          "before": "      - name: Run original source materialization and Swift generation once\n",
+          "count": 1
+        },
+        {
+          "after": "            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/inputs/swift23/records\n            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/inputs/swift-completed\n",
+          "before": "            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/inputs/swift23/records\n",
+          "count": 1
+        },
+        {
+          "after": "            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/swift-generation/commands\n            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/swift-generation/completed-generation\n",
+          "before": "            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/swift-generation/commands\n",
+          "count": 1
+        }
+      ],
+      "path": "workflow/pinkha-current-original-swift.yml"
+    }
+  ],
+  "schema": "pinkha-completed-generation-full-source-inverse-v1",
+  "wholeUnchanged": [
+    {
+      "bytes": 34467,
+      "path": "controls/hosted_swift_inputs.py",
+      "sha256": "60c0f765960b43a7ccd3d487efe0aac089357f8b0b9dbb2ba2ecb62e93a8b124"
+    },
+    {
+      "bytes": 228432,
+      "path": "inputs/swift23/source-inputs.json",
+      "sha256": "31bec4d255db08119909bb8212ab91c1822314374358c99b24819fa102aa8ac3"
+    }
+  ]
+}

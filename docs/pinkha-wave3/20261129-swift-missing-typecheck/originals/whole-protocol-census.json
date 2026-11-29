@@ -1,0 +1,250 @@
+{
+  "added": [
+    {
+      "after": {
+        "bytes": 75695,
+        "member": "pinkha-current-native-49d16088d173-46315551150-1/phases/swift-generation/candidate-swift/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Annotation.Import.swift",
+        "sha256": "e6bf2be194925301a01bdfae12a783498bf225282b6caa5d29358c3df1979ced"
+      },
+      "before": null,
+      "path": "Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Annotation.Import.swift"
+    },
+    {
+      "after": {
+        "bytes": 44638,
+        "member": "pinkha-current-native-49d16088d173-46315551150-1/phases/swift-generation/candidate-swift/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Annotation.Schema.swift",
+        "sha256": "6f7b730998604982c2bf64bb88682bbe3af2c29d7389a5cf11748dcca1877908"
+      },
+      "before": null,
+      "path": "Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Annotation.Schema.swift"
+    },
+    {
+      "after": {
+        "bytes": 2119,
+        "member": "pinkha-current-native-49d16088d173-46315551150-1/phases/swift-generation/candidate-swift/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Annotation.swift",
+        "sha256": "19f2e1dd86e828f8b57d0bdd24ad15599b3c4c9fc6ce7e04d33cafcb02ff64e5"
+      },
+      "before": null,
+      "path": "Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Annotation.swift"
+    },
+    {
+      "after": {
+        "bytes": 30752,
+        "member": "pinkha-current-native-49d16088d173-46315551150-1/phases/swift-generation/candidate-swift/Modules/ProtobufMessages/Sources/Protocol/Commands/PinkhaTorahAuthorizedOperationRead.pb.swift",
+        "sha256": "7db9f58242236a7041e84a9f60f8684402d60d8c4b13fb123c4171622c5179dc"
+      },
+      "before": null,
+      "path": "Modules/ProtobufMessages/Sources/Protocol/Commands/PinkhaTorahAuthorizedOperationRead.pb.swift"
+    }
+  ],
+  "afterCount": 692,
+  "beforeCount": 688,
+  "changed": [
+    {
+      "after": {
+        "bytes": 22784,
+        "member": "pinkha-current-native-49d16088d173-46315551150-1/phases/swift-generation/candidate-swift/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Account.Select.swift",
+        "sha256": "8dc099e0dfed8a4726443dea4d50267acb9d68806c3e90878f531845c194a686"
+      },
+      "before": {
+        "bytes": 20466,
+        "member": "pinkha-current-native-49d16088d173-46315551150-1/phases/swift-generation/before-current/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Account.Select.swift",
+        "sha256": "5a54c8a6e05e3dfd4ffaa7998b6b1ec8f2f17f2227bc316f8bd1a4ff0e458b8f"
+      },
+      "path": "Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Account.Select.swift"
+    },
+    {
+      "after": {
+        "bytes": 65676,
+        "member": "pinkha-current-native-49d16088d173-46315551150-1/phases/swift-generation/candidate-swift/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Pinkha.TorahOperations.swift",
+        "sha256": "fd9fff8d77e36f56d873381053683dfac1fb8a20c7d5e310a5b48b1ad787e9f4"
+      },
+      "before": {
+        "bytes": 65682,
+        "member": "pinkha-current-native-49d16088d173-46315551150-1/phases/swift-generation/before-current/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Pinkha.TorahOperations.swift",
+        "sha256": "b26778d47c508ff7d9c78212eb768f16439893c95c97d0331ad99092304f38f6"
+      },
+      "path": "Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Pinkha.TorahOperations.swift"
+    },
+    {
+      "after": {
+        "bytes": 2099,
+        "member": "pinkha-current-native-49d16088d173-46315551150-1/phases/swift-generation/candidate-swift/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Pinkha.swift",
+        "sha256": "9d66bf439f34d98a7c3e80288a2dfd3a3c24dd2451f2a9c3571bdcfe508241b1"
+      },
+      "before": {
+        "bytes": 2105,
+        "member": "pinkha-current-native-49d16088d173-46315551150-1/phases/swift-generation/before-current/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Pinkha.swift",
+        "sha256": "1c6df346371e3fff968533e1ea00702e56147f1c8896d4058aa9c4fd3c812f5b"
+      },
+      "path": "Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Pinkha.swift"
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551150-1/phases/swift-generation/tools/protoc/bin/protoc",
+        "-I",
+        "./",
+        "--swift_opt=FileNaming=DropPath",
+        "--swift_opt=Visibility=Public",
+        "--swift_out=./dist/ios/protobuf",
+        "pb/protos/changes.proto",
+        "pb/protos/commands.proto",
+        "pb/protos/events.proto",
+        "pb/protos/pinkha_authorized_operation_read.proto",
+        "pb/protos/pinkha_torah_cutover.proto",
+        "pb/protos/snapshot.proto",
+        "pkg/lib/pb/model/protos/export_report.proto",
+        "pkg/lib/pb/model/protos/localstore.proto",
+        "pkg/lib/pb/model/protos/models.proto"
+      ],
+      "exitCode": 0,
+      "label": "original-heart-raw-swift",
+      "logBytes": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "member": "pinkha-current-native-49d16088d173-46315551150-1/phases/swift-generation/commands/original-heart-raw-swift/result.json",
+      "ownedGroupObservationStatus": "ABSENT_ESRCH",
+      "pgid": 4188,
+      "status": "PASS_COMMAND"
+    },
+    {
+      "argv": [
+        "make",
+        "--version"
+      ],
+      "exitCode": 0,
+      "label": "original-make-version",
+      "logBytes": 263,
+      "logSHA256": "a016391a1d6319276db894666203e6f0a008e257a0c58616d779951ed943054d",
+      "member": "pinkha-current-native-49d16088d173-46315551150-1/phases/swift-generation/commands/original-make-version/result.json",
+      "ownedGroupObservationStatus": "ABSENT_ESRCH",
+      "pgid": 3936,
+      "status": "PASS_COMMAND"
+    },
+    {
+      "argv": [
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551150-1/phases/swift-generation/tools/protoc/bin/protoc",
+        "--version"
+      ],
+      "exitCode": 0,
+      "label": "original-protoc-version",
+      "logBytes": 15,
+      "logSHA256": "cb83470564374f90144c3ac7480d04d54c925f1364561780d6d8d6b427430e8c",
+      "member": "pinkha-current-native-49d16088d173-46315551150-1/phases/swift-generation/commands/original-protoc-version/result.json",
+      "ownedGroupObservationStatus": "ABSENT_ESRCH",
+      "pgid": 3942,
+      "status": "PASS_COMMAND"
+    },
+    {
+      "argv": [
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551150-1/phases/swift-generation/candidate-swift/build/sourcery",
+        "--version"
+      ],
+      "exitCode": 0,
+      "label": "original-sourcery-version",
+      "logBytes": 6,
+      "logSHA256": "f74029b9ad220f7a272f438a0cb6a2bb7399011db7dcfb5d4d2f4e8b0991c600",
+      "member": "pinkha-current-native-49d16088d173-46315551150-1/phases/swift-generation/commands/original-sourcery-version/result.json",
+      "ownedGroupObservationStatus": "ABSENT_ESRCH",
+      "pgid": 4181,
+      "status": "PASS_COMMAND"
+    },
+    {
+      "argv": [
+        "make",
+        "SHELL=/bin/bash",
+        ".SHELLFLAGS=-e -o pipefail -c",
+        "generate-middle"
+      ],
+      "exitCode": 0,
+      "label": "original-swift-generation",
+      "logBytes": 1553,
+      "logSHA256": "c189a98c97f8fe954ba122d87da29ef3a470fe16345fccbd1226e1b31170353c",
+      "member": "pinkha-current-native-49d16088d173-46315551150-1/phases/swift-generation/commands/original-swift-generation/result.json",
+      "ownedGroupObservationStatus": "ABSENT_ESRCH",
+      "pgid": 4562,
+      "status": "PASS_COMMAND"
+    },
+    {
+      "argv": [
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551150-1/phases/swift-generation/candidate-swift/build/swift-protobuf/.build/release/protoc-gen-swift",
+        "--version"
+      ],
+      "exitCode": 0,
+      "label": "original-swift-protobuf-version",
+      "logBytes": 24,
+      "logSHA256": "df881c41b0ccbd9d087ad08641f1db2fa50560b6e4246d4124a9f9243b54458d",
+      "member": "pinkha-current-native-49d16088d173-46315551150-1/phases/swift-generation/commands/original-swift-protobuf-version/result.json",
+      "ownedGroupObservationStatus": "ABSENT_ESRCH",
+      "pgid": 4007,
+      "status": "PASS_COMMAND"
+    },
+    {
+      "argv": [
+        "xcrun",
+        "swiftc",
+        "-print-target-info"
+      ],
+      "exitCode": 0,
+      "label": "original-swift-target",
+      "logBytes": 1012,
+      "logSHA256": "505dc65f0753575779952ed18bea40864d50ad6bce5f2e6b7802beb61e4b9a28",
+      "member": "pinkha-current-native-49d16088d173-46315551150-1/phases/swift-generation/commands/original-swift-target/result.json",
+      "ownedGroupObservationStatus": "ABSENT_ESRCH",
+      "pgid": 3917,
+      "status": "PASS_COMMAND"
+    },
+    {
+      "argv": [
+        "xcrun",
+        "swift",
+        "--version"
+      ],
+      "exitCode": 0,
+      "label": "original-swift-version",
+      "logBytes": 128,
+      "logSHA256": "30bb0d72a580e8e936ab32e24cab2876f82fa6b06d66fef876fe21a47e828acc",
+      "member": "pinkha-current-native-49d16088d173-46315551150-1/phases/swift-generation/commands/original-swift-version/result.json",
+      "ownedGroupObservationStatus": "ABSENT_ESRCH",
+      "pgid": 3898,
+      "status": "PASS_COMMAND"
+    },
+    {
+      "argv": [
+        "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551150-1/phases/swift-generation/candidate-swift/build/swiftgen",
+        "--version"
+      ],
+      "exitCode": 0,
+      "label": "original-swiftgen-version",
+      "logBytes": 95,
+      "logSHA256": "6717843e6736ff4be49d85633e2a6948f0c2ac823b648a3e1dad95720dea4ade",
+      "member": "pinkha-current-native-49d16088d173-46315551150-1/phases/swift-generation/commands/original-swiftgen-version/result.json",
+      "ownedGroupObservationStatus": "ABSENT_ESRCH",
+      "pgid": 4183,
+      "status": "PASS_COMMAND"
+    },
+    {
+      "argv": [
+        "xcodebuild",
+        "-version"
+      ],
+      "exitCode": 0,
+      "label": "original-xcode-version",
+      "logBytes": 33,
+      "logSHA256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77",
+      "member": "pinkha-current-native-49d16088d173-46315551150-1/phases/swift-generation/commands/original-xcode-version/result.json",
+      "ownedGroupObservationStatus": "ABSENT_ESRCH",
+      "pgid": 3865,
+      "status": "PASS_COMMAND"
+    }
+  ],
+  "deleted": [],
+  "focusedDiffs": [
+    {
+      "diff": "--- pinkha-current-native-49d16088d173-46315551150-1/phases/swift-generation/before-current/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Pinkha.TorahOperations.swift\n+++ pinkha-current-native-49d16088d173-46315551150-1/phases/swift-generation/candidate-swift/Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Pinkha.TorahOperations.swift\n@@ -3,7 +3,7 @@\n // swiftlint:disable all\n //\n // Generated by the Swift generator plugin for the protocol buffer compiler.\n-// Source: pb/protos/commands.proto\n+// Source: commands.proto\n //\n // For information on using the generated types, please see the documentation:\n //   https://github.com/apple/swift-protobuf/\n@@ -750,7 +750,7 @@\n       }\n \n       public init() {}\n-    }\n+    }    \n }\n \n extension Anytype_Rpc.Pinkha.TorahOperations: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {\n",
+      "path": "Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Rpc.Pinkha.TorahOperations.swift"
+    }
+  ],
+  "unchangedCount": 685
+}

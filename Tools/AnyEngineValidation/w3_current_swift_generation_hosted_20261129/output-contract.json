@@ -12,13 +12,6 @@
       "original-xcode-version",
       "original-swift-version",
       "original-swift-target",
-      "original-make-version",
-      "original-protoc-version",
-      "original-swift-protobuf-version",
-      "original-sourcery-version",
-      "original-swiftgen-version",
-      "original-heart-raw-swift",
-      "original-swift-generation",
       "original-generated-swift-typecheck"
     ],
     "requiredOriginalFiles": [
@@ -40,8 +33,20 @@
   },
   "closure": {
     "relativePath": "phases/swift-generation/phase-closure.json",
-    "requiredStatus": "PASS_CURRENT_SWIFT_GENERATION_AND_COMPLETE_PROTOCOL_NOT_NATIVE_LINK",
-    "schema": "pinkha-current-hosted-Swift-generation-closure-v1"
+    "requiredStatus": "PASS_PRIOR_GENERATION_AND_CURRENT_PROTOCOL_TYPECHECK_NOT_NATIVE_LINK",
+    "schema": "pinkha-current-hosted-Swift-generation-reuse-typecheck-closure-v1"
+  },
+  "currentTypecheck": {
+    "actual": null,
+    "labels": [
+      "original-xcode-version",
+      "original-swift-version",
+      "original-swift-target",
+      "original-generated-swift-typecheck"
+    ],
+    "maximumTypecheckSeconds": 900,
+    "oneWholeProtocolResponseFile": true,
+    "phaseSeconds": 3000
   },
   "downstream": {
     "AppBuildOrRuntimeAcceptance": false,
@@ -71,7 +76,7 @@
   "job": {
     "nativeSequenceAfterGeneration": false,
     "relativePath": "job-receipt.json",
-    "swiftOnlyStatus": "PASS_CURRENT_SWIFT_GENERATION_SOURCE_ONLY_NO_NATIVE_COMPILER"
+    "swiftOnlyStatus": "PASS_PRIOR_GENERATION_CURRENT_TYPECHECK_SOURCE_ONLY_NO_NATIVE_COMPILER"
   },
   "literalSourceCustody": {
     "bytes": 85723,
@@ -79,6 +84,10 @@
     "sha256": "b4068a581f2c30af7e185cc46f63832fb033fc8df08170612af4bfd124291837"
   },
   "mandatoryRetained": {
+    "completedGenerationCustody": "phases/swift-generation/completed-generation/custody.json",
+    "completedGenerationOriginals": "inputs/swift-completed",
+    "completedGenerationSpec": "inputs/swift-completed/completed-generation.json",
+    "completedOutputCopies": "phases/swift-generation/completed-generation/output-copies.json",
     "currentBeforeimages": "phases/swift-generation/before-current",
     "literalOriginalInputs": "inputs/swift23/source-inputs.json",
     "middleware": "phases/swift-generation/middleware-outputs.json",
@@ -90,12 +99,44 @@
     "sourceCustody": "phases/swift-generation/relocated-inputs/accepted-tools/source-custody.original.json",
     "typecheckResponse": "phases/swift-generation/candidate-swift-generated-inputs.rsp"
   },
+  "originalGeneration": {
+    "archives": {
+      "owner": {
+        "artifact": {
+          "bytes": 1796031,
+          "sha256": "1a322095e2492c96c65baa9aa8611f0caabada6aba5896f6df3e97e5a46e826d",
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15331158281/zip"
+        },
+        "expandedBytes": 2644721,
+        "members": 69,
+        "relativePath": "swift-completed/owner.original.zip"
+      },
+      "swift": {
+        "artifact": {
+          "bytes": 5347921,
+          "sha256": "ec51afa296ee95a7032c7362db30b38e02f51e8a4441dfe613e304eb9bffcefd",
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15332115666/zip"
+        },
+        "expandedBytes": 37846248,
+        "members": 1587,
+        "relativePath": "swift-completed/swift.original.zip"
+      }
+    },
+    "completedOriginalCommands": 10,
+    "job": "141511502809",
+    "phaseFailurePreserved": true,
+    "phaseStatus": "FAIL",
+    "runAttempt": "1",
+    "runId": "46315551150",
+    "sameRunGenerationClaimed": false,
+    "workflowSourceCommit": "6f857df53f1c3541a813ddce0b2d615740d8c62a"
+  },
   "phase": "swift-generation",
   "readyToExecute": false,
   "receipt": {
     "relativePath": "phases/swift-generation/receipt.json",
-    "requiredStatus": "PASS_ORIGINAL_SWIFT_GENERATION_AND_COMPLETE_PROTOCOL_TYPECHECK",
-    "schema": "pinkha-original-swift-generation-current-source-v1"
+    "requiredStatus": "PASS_REUSED_ORIGINAL_SWIFT_GENERATION_AND_CURRENT_PROTOCOL_TYPECHECK",
+    "schema": "pinkha-completed-original-swift-generation-current-typecheck-v1"
   },
   "requiredReceiptPredicates": {
     "InvocationNativeLink": false,
@@ -104,21 +145,25 @@
     "compilerToolBuilds": 0,
     "currentAppAcceptance": false,
     "generatedMessageTypecheckPassed": true,
+    "generatorInvocationsInCurrentContinuation": 0,
+    "genuineGenerationReused": true,
     "historical733UsedAsGate": false,
     "nativeCompilation": false,
     "originalInputsUnchanged": true,
     "originalToolsUnchanged": true,
     "resolverInvocations": 0,
-    "sourceGenerationInvoked": true,
+    "sourceGenerationInvoked": false,
     "sourcePromoted": false
   },
   "rootPattern": "${RUNNER_TEMP}/pinkha-current-native-49d16088d173-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}",
-  "schema": "pinkha-hosted-original-Swift-generation-output-contract-v1",
+  "schema": "pinkha-hosted-prior-Swift-generation-current-typecheck-output-contract-v1",
   "source": {
     "HeartFiles": 2809,
     "HeartTree": "dad635461d6f3b178e34ce89ebae585b2fc45167",
+    "actualGeneratedProtocolCountFromOriginalFailedRun": 692,
     "beforeimageCommit": "80c2111f01ddb16ccce96d2f84c033a1eb1056f0",
     "currentGeneratedBeforeimages": 696,
+    "currentTypecheckRun": null,
     "manifestSHA256": "49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35",
     "protectedCurrent": 19,
     "selectedHeartFiles": 15,
@@ -137,7 +182,10 @@
       "wholeFileInverse",
       "historical733UsedAsGate",
       "sourcePromoted",
-      "genuineGeneratedOriginalsUnmodified"
+      "genuineGeneratedOriginalsUnmodified",
+      "generationOrigin",
+      "genuineGenerationPredecessor",
+      "actualTypecheckRunID"
     ],
     "protectedRows": 19,
     "relativePath": "phases/swift-generation/generated-source-map.json",
@@ -159,5 +207,6 @@
     "bytes": 12339,
     "gitBlob": "d2eec92201ec95b16ecf2e4b9d83c369717fa030",
     "sha256": "d115af16c2e97df37daa357c6e1a393905f31e2615da0f2b86b55edc92b85683"
-  }
+  },
+  "wholePriorArtifactUploadRequired": true
 }

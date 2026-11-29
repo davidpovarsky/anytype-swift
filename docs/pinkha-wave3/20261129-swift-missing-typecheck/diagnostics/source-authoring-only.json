@@ -1,0 +1,12 @@
+{
+  "legacyBeforeimageCountFieldRefused": {
+    "after": "    failure=json.loads(failure_raw)\n    old_context_raw=member(oz,prefix+\"context.json\")\n    old_binding_raw=member(oz,prefix+\"binding.json\")\n    need(same_pin(old_context_raw,failure[\"context\"]) and same_pin(old_binding_raw,failure[\"binding\"]),\n         \"literal original outer context and binding references\")\n    old_context=json.loads(old_context_raw);old_binding=json.loads(old_binding_raw)\n    need(failure[\"status\"]==\"FAIL\" and failure[\"allKnownGroupsClosed\"] is True\n         and failure[\"workflowSourceCommit\"]==spec[\"workflowSourceCommit\"]\n         and str(failure[\"runId\"])==spec[\"runID\"] and str(failure[\"runAttempt\"])==spec[\"runAttempt\"]\n         and old_context[\"sourceManifestSHA256\"]==spec[\"sourceManifestSHA256\"]\n         and old_context[\"runRoot\"]==spec[\"root\"]\n         and old_context[\"workflowSourceCommit\"]==spec[\"workflowSourceCommit\"]\n         and old_binding[\"source\"][\"manifest\"][\"sha256\"]==spec[\"sourceManifestSHA256\"]\n         and old_binding[\"source\"][\"heartTree\"]==spec[\"heartTree\"]\n         and failure[\"currentNativeTerminal\"][\"sha256\"]==spec[\"phaseReceipt\"][\"sha256\"],\n         \"original workflow source and same failed generation run\")\n",
+    "before": "    failure=json.loads(failure_raw)\n    need(failure[\"status\"]==\"FAIL\" and failure[\"allKnownGroupsClosed\"] is True\n         and failure[\"workflowSourceCommit\"]==spec[\"workflowSourceCommit\"]\n         and str(failure[\"runId\"])==spec[\"runID\"] and str(failure[\"runAttempt\"])==spec[\"runAttempt\"]\n         and failure[\"sourceManifestSHA256\"]==spec[\"sourceManifestSHA256\"],\n         \"original workflow source and same failed generation run\")\n",
+    "message": "Current actual outer failure has no top-level sourceManifestSHA256; bind its exact original context and binding refs instead. No continuation invoked.",
+    "status": "SOURCE_ONLY_FIXTURE_SCHEMA_DIAGNOSTIC"
+  },
+  "v8InverseCountKey": {
+    "cause": "Authoring verifier read occurrences instead of the already-frozen count field; corrected verifier only.",
+    "error": "inverse"
+  }
+}

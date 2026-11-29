@@ -124,6 +124,10 @@ def allowed_url(url,role,initial=False):
     if initial:
         if role=="goArchive":
             require(url=="https://go.dev/dl/go1.27.4.darwin-arm64.tar.gz","exact_official_go_archive_url")
+        elif role.startswith("completed-swift-"):
+            key=role.removeprefix("completed-swift-")
+            require(key in COMPLETED_ARCHIVES and url==COMPLETED_ARCHIVES[key]["artifact"]["url"],
+                    "exact immutable completed-generation artifact ID")
         elif role.startswith("swift-"):
             key=role.removeprefix("swift-")
             require(key in SWIFT_ARCHIVES and url==SWIFT_ARCHIVES[key]["artifact"]["url"],
@@ -132,6 +136,10 @@ def allowed_url(url,role,initial=False):
             require(parsed.netloc=="api.github.com" and not parsed.query
                     and re.fullmatch(r"/repos/davidpovarsky/anytype-swift/releases/assets/[0-9]+",parsed.path),
                     "exact_owner_repository_release_asset")
+    elif role.startswith("completed-swift-"):
+        require(parsed.netloc in ("api.github.com","results-receiver.actions.githubusercontent.com")
+                or re.fullmatch(r"[a-z0-9-]+\.blob\.core\.windows\.net",parsed.netloc),
+                "original workflow artifact official redirect only")
     elif role=="goArchive":
         require(parsed.netloc in ("go.dev","dl.google.com"),"official_go_redirect_only")
     else:
@@ -269,10 +277,13 @@ def qualified_inputs(request,template):
 SWIFT_PREFIX="Tools/AnyEngineValidation/w3_current_swift_generation_hosted_20261129"
 SWIFT_INPUTS_SHA="57a38797026e50dd9acbc7b76bd18dcac97d250e48c07ccee97731dd9d9f7895"
 SWIFT_CONTRACT_SHA="cf38801d5f40f442215172662e0a8e712ade4646214647737876bb51a71ec944"
-SWIFT_CONTROLS=json.loads("{\n  \"hosted_swift_inputs.py\": {\n    \"bytes\": 34467,\n    \"sha256\": \"60c0f765960b43a7ccd3d487efe0aac089357f8b0b9dbb2ba2ecb62e93a8b124\"\n  },\n  \"run_current_swift.py\": {\n    \"bytes\": 59701,\n    \"sha256\": \"ff82f5d3d0d36de82708d04a7c56575c47b4d826a7d34f50ffdf394d83e47238\"\n  }\n}\n")
+SWIFT_CONTROLS=json.loads("{\n  \"completed_swift_generation.py\": {\n    \"bytes\": 18361,\n    \"sha256\": \"6f800c93a99abaf697dd493c5e6574d309ad34bc0fd92d7945f7292f34b145b1\"\n  },\n  \"hosted_swift_inputs.py\": {\n    \"bytes\": 34467,\n    \"sha256\": \"60c0f765960b43a7ccd3d487efe0aac089357f8b0b9dbb2ba2ecb62e93a8b124\"\n  },\n  \"run_current_swift.py\": {\n    \"bytes\": 57846,\n    \"sha256\": \"1aa54035f9bf1117a0e8479935d9f7a6d41183a4f20659a5fc22216d51ff6f3d\"\n  }\n}\n")
+COMPLETED_SPEC_SHA="5883ec4ecf61492ee95c369b80bc73d0a7a80031e33a7cf232fc3bf0864fb25f"
+COMPLETED_SPEC_BYTES=4233
+COMPLETED_ARCHIVES=json.loads("{\n  \"owner\": {\n    \"artifact\": {\n      \"bytes\": 1796031,\n      \"sha256\": \"1a322095e2492c96c65baa9aa8611f0caabada6aba5896f6df3e97e5a46e826d\",\n      \"url\": \"https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15331158281/zip\"\n    },\n    \"expandedBytes\": 2644721,\n    \"members\": 69,\n    \"relativePath\": \"swift-completed/owner.original.zip\"\n  },\n  \"swift\": {\n    \"artifact\": {\n      \"bytes\": 5347921,\n      \"sha256\": \"ec51afa296ee95a7032c7362db30b38e02f51e8a4441dfe613e304eb9bffcefd\",\n      \"url\": \"https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15332115666/zip\"\n    },\n    \"expandedBytes\": 37846248,\n    \"members\": 1587,\n    \"relativePath\": \"swift-completed/swift.original.zip\"\n  }\n}\n")
 SWIFT_ARCHIVES=json.loads("{\n  \"acceptedTools\": {\n    \"artifact\": {\n      \"bytes\": 48967680,\n      \"sha256\": \"1b0d3cfa97bba57f2a77caed9b0c5a4f1baa263deb1667a133077086a6033c3a\",\n      \"url\": \"https://api.github.com/repos/davidpovarsky/anytype-swift/releases/assets/809856040\"\n    },\n    \"relativePath\": \"swift23/archives/accepted-tools.tar\"\n  },\n  \"protoc\": {\n    \"artifact\": {\n      \"bytes\": 15654937,\n      \"sha256\": \"3cfb7e13baac742c7f7ba2ff835d22356af18af2b8b7c4d630aacea5eb893fb3\",\n      \"url\": \"https://github.com/apple/swift-protobuf/releases/download/protoc-artifactbundle-v32.1/protoc-32.1.artifactbundle.zip\"\n    },\n    \"relativePath\": \"swift23/archives/protoc-32.1.artifactbundle.zip\"\n  },\n  \"sourcery\": {\n    \"artifact\": {\n      \"bytes\": 44677397,\n      \"sha256\": \"af0d1ce611cf906e0b40a71d25bca4e6a8c11265ea832272b5b61e5d949eb8e6\",\n      \"url\": \"https://github.com/krzysztofzablocki/Sourcery/releases/download/2.2.6/sourcery-2.2.6.zip\"\n    },\n    \"relativePath\": \"swift23/archives/sourcery-2.2.6.zip\"\n  },\n  \"swiftgen\": {\n    \"artifact\": {\n      \"bytes\": 2969092,\n      \"sha256\": \"43e93406a179f96147fb9b8a4662be9afde0eababb91b7dc704caa5d909a66d9\",\n      \"url\": \"https://github.com/mgolovko/SwiftGen/releases/download/6.6.4-alpha.0/swiftgen-6.6.4-alpha.0-macos.zip\"\n    },\n    \"relativePath\": \"swift23/archives/swiftgen-6.6.4-alpha.0-macos.zip\"\n  }\n}\n")
 SWIFT_POLICY=json.loads("{\n  \"allocationSampleSeconds\": 5,\n  \"buildCommandSeconds\": 1800,\n  \"commandSeconds\": 1800,\n  \"concurrentAllowanceBytes\": 134217728,\n  \"estimatedIncrementBytes\": 1342177280,\n  \"liveFloorBytes\": 2147483648,\n  \"maximumLogsBytes\": 67108864,\n  \"maximumNewFileBytes\": 536870912,\n  \"maximumOneLogBytes\": 16777216,\n  \"maximumOwnedGrowthBytes\": 2147483648,\n  \"metadataEntries\": 150000,\n  \"metadataScanSeconds\": 30,\n  \"phaseSeconds\": 3000,\n  \"terminalReserveBytes\": 8388608\n}\n")
-SWIFT_LABELS=json.loads("[\n  \"original-xcode-version\",\n  \"original-swift-version\",\n  \"original-swift-target\",\n  \"original-make-version\",\n  \"original-protoc-version\",\n  \"original-swift-protobuf-version\",\n  \"original-sourcery-version\",\n  \"original-swiftgen-version\",\n  \"original-heart-raw-swift\",\n  \"original-swift-generation\",\n  \"original-generated-swift-typecheck\"\n]\n")
+SWIFT_LABELS=json.loads("[\n  \"original-xcode-version\",\n  \"original-swift-version\",\n  \"original-swift-target\",\n  \"original-generated-swift-typecheck\"\n]\n")
 SWIFT_ESTIMATED_INCREMENT=1280*MIB
 
 def qualify_swift_request(request,workspace):
@@ -283,7 +294,7 @@ def qualify_swift_request(request,workspace):
             and selected["resolverInvocations"]==0 and selected["nativeSequenceAfterGeneration"] is False
             and selected["archives"]==SWIFT_ARCHIVES,
             "one exact source-only Swift generation window")
-    require(set(selected["controls"])==set(SWIFT_CONTROLS),"two frozen hosted Swift controls")
+    require(set(selected["controls"])==set(SWIFT_CONTROLS),"three frozen hosted Swift continuation controls")
     for name,pin in SWIFT_CONTROLS.items():
         row=selected["controls"][name]
         require(set(row)=={"path","bytes","sha256","mode"}
@@ -317,6 +328,20 @@ def qualify_swift_request(request,workspace):
         require(relative(row["relativePath"]).as_posix()==row["relativePath"],"fixed Swift archive destination")
         allowed_url(row["artifact"]["url"],"swift-"+role,initial=True)
         total+=row["artifact"]["bytes"]
+    completed=selected["completedGeneration"]
+    require(set(completed)=={"spec","archives"} and completed["archives"]==COMPLETED_ARCHIVES,
+            "two exact original completed-generation artifacts")
+    ref=completed["spec"];current=workspace/relative(ref["path"]);st=safe_file(current,128*1024)
+    require(set(ref)=={"path","bytes","sha256","mode"}
+            and ref["path"]==SWIFT_PREFIX+"/inputs/completed-generation.json"
+            and ref["bytes"]==st.st_size==COMPLETED_SPEC_BYTES
+            and ref["sha256"]==digest(current)==COMPLETED_SPEC_SHA
+            and ref["mode"]==stat.S_IMODE(st.st_mode)==0o644,
+            "whole frozen completed-generation source proof")
+    total+=ref["bytes"]
+    for role,row in COMPLETED_ARCHIVES.items():
+        allowed_url(row["artifact"]["url"],"completed-swift-"+role,initial=True)
+        total+=row["artifact"]["bytes"]
     total+=selected["relocationContract"]["bytes"]+selected["publicationInputs"]["bytes"]
     require(total<192*MIB,"finite Swift inputs within192MiB declared staging")
     return total,table
@@ -345,7 +370,15 @@ def stage_swift_inputs(selected,table,workspace):
     archives={}
     for role,row in selected["archives"].items():
         archives[role]=download_artifact("swift-"+role,row["artifact"],ROOT/"inputs"/relative(row["relativePath"]))
-    return {"controls":controls,"archives":archives,"publishedInputCount":len(table["files"])}
+    completed=selected["completedGeneration"]
+    spec=original_copy(workspace/relative(completed["spec"]["path"]),
+                      ROOT/"inputs/swift-completed/completed-generation.json",completed["spec"],0o600)
+    completed_archives={}
+    for role,row in COMPLETED_ARCHIVES.items():
+        completed_archives[role]=download_artifact("completed-swift-"+role,row["artifact"],
+                                                  ROOT/"inputs"/relative(row["relativePath"]))
+    return {"controls":controls,"archives":archives,"publishedInputCount":len(table["files"]),
+            "completedGeneration":{"spec":spec,"archives":completed_archives}}
 
 def run_swift_generation(swift_staged,contextref,boundref,ownerref,owner_record,request):
     require(time.time()+3005<owner_record["deadlineAt"],"full original Swift duration remains in single owner")
@@ -362,7 +395,10 @@ def run_swift_generation(swift_staged,contextref,boundref,ownerref,owner_record,
           "context":contextref,"nativeBinding":boundref,
           "materializationClosure":{"path":str(prior),"bytes":prior.stat().st_size,"sha256":digest(prior)},
           "relocationContract":absolute_input("swift23/relocation-contract.json"),
-          "originalInputs":absolute_input("swift23/source-inputs.json"),"stagedArchives":archives}
+          "originalInputs":absolute_input("swift23/source-inputs.json"),"stagedArchives":archives,
+          "completedGeneration":{"spec":absolute_input("swift-completed/completed-generation.json"),
+             "archives":{role:absolute_input(row["relativePath"])
+                        for role,row in swift_staged["completedGeneration"]["archives"].items()}}}
     planref=write(ROOT/"swift-generation.plan.json",plan)
     old=sys.argv
     sys.argv=[str(ROOT/"swift-controls/run_current_swift.py"),"--plan",planref["path"],"--sha256",planref["sha256"]]
@@ -372,21 +408,27 @@ def run_swift_generation(swift_staged,contextref,boundref,ownerref,owner_record,
             require(exited.code in (None,0),"original Swift generation returned nonzero")
     finally:sys.argv=old
     path=out/"receipt.json";safe_file(path,8*MIB);receipt=json.loads(path.read_text())
-    require(receipt["status"]=="PASS_ORIGINAL_SWIFT_GENERATION_AND_COMPLETE_PROTOCOL_TYPECHECK"
+    require(receipt["status"]=="PASS_REUSED_ORIGINAL_SWIFT_GENERATION_AND_CURRENT_PROTOCOL_TYPECHECK"
             and receipt["allKnownGroupsClosed"] is True and receipt["originalInputsUnchanged"] is True
             and receipt["originalToolsUnchanged"] is True and receipt["allNineteenCurrentFilesPreserved"] is True
-            and receipt["sourceGenerationInvoked"] is True and receipt["generatedMessageTypecheckPassed"] is True
+            and receipt["sourceGenerationInvoked"] is False and receipt["generatedMessageTypecheckPassed"] is True
+            and receipt["genuineGenerationReused"] is True and receipt["generatorInvocationsInCurrentContinuation"]==0
+            and receipt["generationOrigin"]=={"runID":"46315551150","runAttempt":"1","jobID":"141511502809",
+                "workflowSourceCommit":"6f857df53f1c3541a813ddce0b2d615740d8c62a",
+                "priorPhaseStatus":"FAIL","priorFailureRelabelled":False,"sameRunGenerationClaimed":False}
             and receipt["sourcePromoted"] is False and receipt["nativeCompilation"] is False
             and receipt["InvocationNativeLink"] is False and receipt["currentAppAcceptance"] is False
             and receipt["ownerRef"]==ownerref and receipt["sourceManifestSHA256"]==owner_record["sourceManifestSHA256"]
             and receipt["bindingSHA256"]==boundref["sha256"],"actual genuine original Swift phase closure")
-    result=write(out/"phase-closure.json",{"schema":"pinkha-current-hosted-Swift-generation-closure-v1",
-        "status":"PASS_CURRENT_SWIFT_GENERATION_AND_COMPLETE_PROTOCOL_NOT_NATIVE_LINK",
+    result=write(out/"phase-closure.json",{"schema":"pinkha-current-hosted-Swift-generation-reuse-typecheck-closure-v1",
+        "status":"PASS_PRIOR_GENERATION_AND_CURRENT_PROTOCOL_TYPECHECK_NOT_NATIVE_LINK",
         "producerReceipt":{"path":str(path),"bytes":path.stat().st_size,"sha256":digest(path)},
         "plan":planref,"ownerRef":ownerref,"bindingSHA256":boundref["sha256"],
         "sourceManifestSHA256":receipt["sourceManifestSHA256"],"allKnownGroupsClosed":True,
         "compilerToolBuilds":0,"sourcePromoted":False,"InvocationNativeLink":False,"currentAppAcceptance":False,
-        "generatedSourceMap":receipt["generatedSourceMap"]})
+        "generatedSourceMap":receipt["generatedSourceMap"],"generationOrigin":receipt["generationOrigin"],
+        "completedGeneration":receipt["completedGeneration"],"sourceGenerationInvoked":False,
+        "actualTypecheckRunId":owner_record["runId"],"sameRunGenerationClaimed":False})
     return result
 
 def main():
@@ -616,7 +658,7 @@ def main():
                                      "bytes":closure_path.stat().st_size,"sha256":digest(closure_path)})
             current_phase=None
         if not owner_record["nativeSequenceAfterSwift"]:
-            result={"status":"PASS_CURRENT_SWIFT_GENERATION_SOURCE_ONLY_NO_NATIVE_COMPILER",
+            result={"status":"PASS_PRIOR_GENERATION_CURRENT_TYPECHECK_SOURCE_ONLY_NO_NATIVE_COMPILER",
                 "requestSHA256":args.request_sha,"context":contextref,"binding":boundref,
                 "sourceManifestSHA256":manifest_sha,"runId":context["runId"],
                 "runAttempt":context["runAttempt"],"job":context["job"],
@@ -624,6 +666,8 @@ def main():
                 "swiftGenerationPhaseClosure":{"path":str(ROOT/"phases/swift-generation/phase-closure.json"),
                     "sha256":digest(ROOT/"phases/swift-generation/phase-closure.json")},
                 "nativeCompilerPhasesInvoked":0,"currentNativeProduct":False,
+                "sourceGenerationInvoked":False,"genuineGenerationReused":True,
+                "originalGenerationRunId":"46315551150","currentTypecheckRunId":context["runId"],
                 "x86_64SimulatorBuilt":False,"generatedInvocationLinked":False,
                 "currentNativeHTTPAcceptance":False,"applicationAcceptanceClaimed":False}
             write(ROOT/"job-receipt.json",result)

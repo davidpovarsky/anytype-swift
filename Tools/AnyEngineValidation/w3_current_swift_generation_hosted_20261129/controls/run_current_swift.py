@@ -9,6 +9,7 @@ from pathlib import Path, PurePosixPath
 sys.dont_write_bytecode = True
 PREP = CONTROL = OUTPUT = RECOVERY = None
 HOSTED_BRIDGE_SHA = '60c0f765960b43a7ccd3d487efe0aac089357f8b0b9dbb2ba2ecb62e93a8b124'
+COMPLETED_GENERATION_SHA = '6f800c93a99abaf697dd493c5e6574d309ad34bc0fd92d7945f7292f34b145b1'
 RELOCATION_CONTRACT_SHA = 'cf38801d5f40f442215172662e0a8e712ade4646214647737876bb51a71ec944'
 OWNER_SHA = '73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a'
 INPUTS_SHA = '31bec4d255db08119909bb8212ab91c1822314374358c99b24819fa102aa8ac3'
@@ -522,7 +523,7 @@ def verify_reference_facts(facts,budget):
         actual.append({'reference':fact['reference'],'metadata':fact['metadata']})
     return actual
 
-def preserve_generated_delta(inputs,budget,swift,current):
+def preserve_generated_delta(inputs,budget,swift,current,completed,completed_spec):
     table={x['relativePath']:x for x in current};after={}
     for scope in inputs['outputsScopes']:
         p=physical(swift/scope)
@@ -548,11 +549,7 @@ def preserve_generated_delta(inputs,budget,swift,current):
             fresh=ref_read(after[name],2*1024**2);comparison='WHOLE_BYTES_IDENTICAL'
             if fresh!=old:
                 need(name in rule['currentProtocolPaths'],'generated current Protocol conflict retained for review')
-                before=header['before'].encode();replacement=header['after'].encode()
-                need(header['occurrences']==1 and fresh.count(before)==1
-                     and fresh.replace(before,replacement,1)==old,
-                     'generated current Protocol differs beyond exact Source header comment: '+name)
-                comparison='EXACT_ONE_SOURCE_HEADER_COMMENT_ONLY'
+                comparison=completed.compare_protected(name,old,fresh,completed_spec)
             selected[name]={'relativePath':name,**original['retained'],
                             'mode':stat.S_IMODE(original['metadata']['st_mode']),
                             'selection':'PRESERVE_CURRENT_WHOLE_BYTES',
@@ -591,6 +588,8 @@ def main():
     need(plan['relocationContract']['sha256']==RELOCATION_CONTRACT_SHA,'frozen hosted input projection contract')
     bridge=module(Path(__file__).parent/'hosted_swift_inputs.py','qualified_hosted_swift_inputs',HOSTED_BRIDGE_SHA)
     host=bridge.admit(plan,Path(__file__),globals())
+    completed=module(Path(__file__).parent/'completed_swift_generation.py',
+                     'qualified_completed_original_swift_generation',COMPLETED_GENERATION_SHA)
     PREP=host['root'];CONTROL=host['control'];OUTPUT=host['output'];RECOVERY=host['control']
     need(plan['outputRoot']==str(OUTPUT) and plan['policy']==POLICY,'exact private generation output/policy required')
     need(type(plan['admissionEpoch']) in (int,float) and 0<=time.time()-plan['admissionEpoch']<=120,
@@ -602,9 +601,7 @@ def main():
          'actual universal FileSplit required; no source promotion or native build')
     original_owner=module(PREP/'controls/owned73bb.py','original_final_swift_generation_owner',OWNER_SHA)
     need(original_owner.FLOOR==POLICY['liveFloorBytes'],'original owned live floor differs')
-    labels=['original-xcode-version','original-swift-version','original-swift-target','original-make-version',
-            'original-protoc-version','original-swift-protobuf-version','original-sourcery-version',
-            'original-swiftgen-version','original-heart-raw-swift','original-swift-generation',
+    labels=['original-xcode-version','original-swift-version','original-swift-target',
             'original-generated-swift-typecheck']
     need(plan['commandLabels']==labels and all(original_owner.re.fullmatch(r'[a-z0-9-]+',x) for x in labels),
          'all original command labels must satisfy unchanged owner grammar')
@@ -612,7 +609,7 @@ def main():
     admission=POLICY['liveFloorBytes']+POLICY['concurrentAllowanceBytes']+POLICY['estimatedIncrementBytes']
     need(free>=admission,'original generation estimated increment admission unavailable')
     OUTPUT.mkdir(mode=0o700);budget=Budget();Owner=bind_owner(original_owner,budget);owner=Owner(OUTPUT/'commands',OUTPUT)
-    result={'schema':'pinkha-original-swift-generation-current-source-v1','status':'FAIL','policy':POLICY,
+    result={'schema':'pinkha-completed-original-swift-generation-current-typecheck-v1','status':'FAIL','policy':POLICY,
             'runtimeGrant':plan['rootGrant'],'outerOriginalLocksRequired':plan['outerOriginalLocksRequired'],
             'phase':'swift-generation','bindingSHA256':plan['nativeBinding']['sha256'],
             'ownerRef':host['binding']['ownerRef'],'sourceManifestSHA256':host['context']['sourceManifestSHA256'],
@@ -621,7 +618,8 @@ def main():
             'currentConsumerSource':inputs['currentConsumerSource'],
             'compilerToolBuilds':0,'resolverInvocations':0,'downloads':0,'nativeCompilation':False,
             'sourcePromoted':False,'historical733UsedAsGate':False,'InvocationNativeLink':False,
-            'currentAppAcceptance':False,'sourceGenerationInvoked':False,'originalToolProducts':{
+            'currentAppAcceptance':False,'sourceGenerationInvoked':False,'genuineGenerationReused':False,
+            'generatorInvocationsInCurrentContinuation':0,'originalToolProducts':{
                 'swiftProtobuf':inputs['actualSwiftProtobuf'],'fileSplit':inputs['actualFileSplit']}}
     previous_limit=resource.getrlimit(resource.RLIMIT_FSIZE)
     resource.setrlimit(resource.RLIMIT_FSIZE,(min(POLICY['maximumNewFileBytes'],previous_limit[0])
@@ -728,44 +726,21 @@ def main():
         result['hostedToolchainRelocation']=bridge.qualify_toolchain(
             {'xcode':xcode,'swift':swift_version,'target':json.loads(target)},inputs['expectedToolchain'],host)
         result['toolchain']={'xcode':xcode,'swift':swift_version,'target':json.loads(target)}
-        make_version,_,_=run_text(owner,budget,'original-make-version',['make','--version'],OUTPUT,30)
-        pv,_,_=run_text(owner,budget,'original-protoc-version',[str(OUTPUT/'tools/protoc/bin/protoc'),'--version'],OUTPUT,30)
-        need(pv.strip()==inputs['protocExpectedVersion'],'original protoc actual version differs')
-        sv,_,_=run_text(owner,budget,'original-swift-protobuf-version',[str(plugin_target),'--version'],OUTPUT,30)
-        need(sv==inputs['actualSwiftProtobuf']['expectedVersion'],'original plugin actual version differs')
-        tool_versions={}
-        for name in ('sourcery','swiftgen'):
-            text,log,_=run_text(owner,budget,'original-'+name+'-version',[str(swift/'build'/name),'--version'],OUTPUT,30)
-            tool_versions[name]={'actual':text,'log':log}
-        result['actualToolVersions']={'protoc':pv,'swiftProtobuf':sv,'make':make_version,**tool_versions}
-        rawdir=heart/'dist/ios/protobuf';rawdir.mkdir(mode=0o700,parents=True)
-        raw_command=inputs['generationCommands'][0]
-        need(raw_command['label']=='original-heart-raw-swift' and raw_command['cwd']==str(heart)
-             and raw_command['timeoutSeconds']==600 and raw_command['argv'][0]==str(OUTPUT/'tools/protoc/bin/protoc'),
-             'original raw Swift command binding differs')
-        result['sourceGenerationInvoked']=True
-        run(owner,budget,raw_command['label'],raw_command['argv'],heart,raw_command['timeoutSeconds'])
-        raw_rows=bounded_output_files(rawdir,budget,32)
-        need(len(raw_rows)==len(inputs['rawProtos'])==9
-             and {x['relativePath'] for x in raw_rows}=={Path(x['path']).stem+'.pb.swift' for x in inputs['rawProtos']},
-             'complete fresh raw protobuf output membership required')
+        reuse=completed.admit(host,plan,inputs,current,selected_before,staged,
+                              copied_tool_facts,globals(),budget)
+        input_facts.extend(reuse['facts'])
+        result['completedGeneration']=reuse['proof']
+        result['generationOrigin']={'runID':reuse['spec']['runID'],
+            'runAttempt':reuse['spec']['runAttempt'],'jobID':reuse['spec']['jobID'],
+            'workflowSourceCommit':reuse['spec']['workflowSourceCommit'],
+            'priorPhaseStatus':'FAIL','priorFailureRelabelled':False,'sameRunGenerationClaimed':False}
+        result['priorGenerationToolVersions']=reuse['prior']['actualToolVersions']
+        result['genuineGenerationReused']=True
+        raw_rows,imported_outputs=completed.import_completed_outputs(reuse,inputs,host,globals(),budget)
+        result['completedGenerationOutputCopies']=imported_outputs
+        result['originalInputCustodyBefore']=write_json(OUTPUT/'original-inputs-before-with-predecessor.json',input_facts)
+        rawdir=heart/'dist/ios/protobuf'
         middleware=swift/'Dependencies/Middleware'
-        for x in raw_rows:exact_copy(x,middleware/'protobuf'/x['relativePath'],budget,0o644)
-        for x in inputs['flatProtos']:
-            exact_copy({'path':str(heart/x['path']),'bytes':x['bytes'],'sha256':x['sha256']},
-                       middleware/'protobuf/protos'/Path(x['path']).name,budget,0o644)
-        for x in inputs['bundleJSON']:
-            exact_copy({'path':str(heart/x['path']),'bytes':x['bytes'],'sha256':x['sha256']},
-                       middleware/'json'/Path(x['path']).name,budget,0o644)
-        for scope in inputs['outputsScopes']:
-            p=swift/scope
-            (p if scope in ('Modules/ProtobufMessages/Sources/Protocol',
-                            'Modules/ProtobufMessages/Sources/Generated/CommandsInvocation') else p.parent).mkdir(mode=0o700,parents=True,exist_ok=True)
-        gen=inputs['generationCommands'][1]
-        need(gen['label']=='original-swift-generation' and gen['cwd']==str(swift)
-             and gen['argv']==['make','SHELL=/bin/bash','.SHELLFLAGS=-e -o pipefail -c','generate-middle']
-             and gen['timeoutSeconds']==900,'original Makefile generator command required')
-        run(owner,budget,gen['label'],gen['argv'],swift,gen['timeoutSeconds'])
         authorized=middleware/'genmodels/pinkha_authorized_operation_read.pb.swift'
         need(read(authorized)==read(swift/'Modules/ProtobufMessages/Sources/Protocol/Commands/PinkhaTorahAuthorizedOperationRead.pb.swift'),
              'whole authentic standalone authorized-read message copy differs')
@@ -788,7 +763,10 @@ def main():
         result['serviceMethodPreservation']={'currentMethods':old_methods,'generatedMethods':new_methods,
                 'allCurrentPreserved':True,'requiredElevenOriginalCalls':inputs['originalServiceNames'],
                 'nativeExportsOrInvocationLinkProven':False}
-        generated=preserve_generated_delta(inputs,budget,swift,current)
+        generated=preserve_generated_delta(inputs,budget,swift,current,completed,reuse['spec'])
+        generated['generationOrigin']=result['generationOrigin']
+        generated['genuineGenerationPredecessor']=reuse['proof']
+        generated['actualTypecheckRunID']=host['context']['runId']
         result['generatedSourceMap']=write_json(OUTPUT/'generated-source-map.json',generated)
         middleware_rows=bounded_output_files(middleware,budget)
         result['rawSwiftOutputs']=write_json(OUTPUT/'raw-swift-outputs.json',raw_rows)
@@ -829,7 +807,7 @@ def main():
         need(read(CONTROL/'source-inputs.json',2*1024**2)==raw_inputs and sha(read(__file__))==plan['controllerSHA256'],
              'reviewed source controls changed')
         budget.check(True)
-        result.update(status='PASS_ORIGINAL_SWIFT_GENERATION_AND_COMPLETE_PROTOCOL_TYPECHECK',
+        result.update(status='PASS_REUSED_ORIGINAL_SWIFT_GENERATION_AND_CURRENT_PROTOCOL_TYPECHECK',
                       originalInputsUnchanged=True,originalToolsUnchanged=True,allNineteenCurrentFilesPreserved=True,
                       sourcePromoted=False,nativeCompilation=False,InvocationNativeLink=False)
     except BaseException as error:
@@ -845,6 +823,6 @@ def main():
         resource.setrlimit(resource.RLIMIT_FSIZE,previous_limit)
     print(json.dumps({'receipt':row(OUTPUT/'receipt.json'),'status':result['status'],
                      'allKnownGroupsClosed':result['allKnownGroupsClosed']},sort_keys=True),flush=True)
-    return 0 if result['status']=='PASS_ORIGINAL_SWIFT_GENERATION_AND_COMPLETE_PROTOCOL_TYPECHECK' else 1
+    return 0 if result['status']=='PASS_REUSED_ORIGINAL_SWIFT_GENERATION_AND_CURRENT_PROTOCOL_TYPECHECK' else 1
 
 if __name__=='__main__':sys.exit(main())
