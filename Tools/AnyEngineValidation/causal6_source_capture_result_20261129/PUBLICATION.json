@@ -1,0 +1,1680 @@
+{
+  "schema": "pinkha-causal6-first-input-capture-result-publication-v1",
+  "status": "SOURCE_EVIDENCE_PUBLISHED_ACTUAL_CAPTURE_RESOURCE_FAIL",
+  "branch": "codex/chatgpt-wave15-w1-causal6-input-result-20261129",
+  "prefix": "Tools/AnyEngineValidation/causal6_source_capture_result_20261129",
+  "parent": "3cfcd6574b78d6aa57c976410abe7fef73fbd66c",
+  "parentTree": "9fcc84e670ecffc749a3e862774997fa6e5eaf00",
+  "sourceCommit": "e9a538c29abc95808208a00086e50041481a15fe",
+  "sourceTree": "304693b8c39d0a55316545205c537b14fff9bc8c",
+  "sourceFiles": [
+    {
+      "path": "original-tool.json",
+      "bytes": 1125,
+      "sha256": "88cc43d0e398bfc9ca6d1048cb619cdaa6a67b1d9d594863d11effeb81a5e5ff",
+      "gitBlob": "41dcc9d7bede9c86ac94fc519d2f93e3761c1aa3"
+    },
+    {
+      "path": "original-stdout.json",
+      "bytes": 488,
+      "sha256": "d87379b55604dc983cf8188ee1eac859572d8e8b629d1dba39e8e283161ffd9d",
+      "gitBlob": "0476179ed509a3c1d0db8f7c599f5109a63f0195"
+    },
+    {
+      "path": "QUALIFICATION.json",
+      "bytes": 4481,
+      "sha256": "a2bef1ae88add2e4ae73d4c7e0f5b9a10d5aa7bd7436fdb37d1ab30a4d910114",
+      "gitBlob": "88b5fc919791b353c143a7baebe8143b9dd1c201"
+    },
+    {
+      "path": "DISPATCH.json",
+      "bytes": 955,
+      "sha256": "a249f4f60803f799d9aaf71e0a0d61c9733b78ad4b1fc7e6d3fe7c8ac891bea4",
+      "gitBlob": "b1e9571dbd33fb66c69ed7f1d1ac19d675029d67"
+    }
+  ],
+  "sourceBytes": 7049,
+  "completeParentTrees": [
+    {
+      "sha": "9fcc84e670ecffc749a3e862774997fa6e5eaf00",
+      "tree": [
+        {
+          "path": ".agents",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "34522331153c6aa261482a8502f32466c7b076ac"
+        },
+        {
+          "path": ".claude",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "dd8d21c36c93b4b975b3186c8dd5ae4bcee7d4fa"
+        },
+        {
+          "path": ".codex",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e9bfebb3d7f618c75f73f4aca4b3fb43fe7f6957"
+        },
+        {
+          "path": ".editorconfig",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a9ee6a3196e9556b1d7efcade8b36dd3661d575c"
+        },
+        {
+          "path": ".gitattributes",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "40c9c4e228c33c5211fdbbdd756840036a469178"
+        },
+        {
+          "path": ".githooks",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0dcd900530e3621b2934eab01701216152e170a2"
+        },
+        {
+          "path": ".github",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6c902a0b4534a833972c3ba3e98ea16356b63d52"
+        },
+        {
+          "path": ".gitignore",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b42273a6489ec16850bbf8e80dccbf4c9a1a59c7"
+        },
+        {
+          "path": ".mcp.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2aec98619ddc4e2e1abb8d08e96c9119387039bd"
+        },
+        {
+          "path": ".pre-commit-config.yaml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "43f091d046b577462316e3e63318a2824c787cb0"
+        },
+        {
+          "path": "AGENTS.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "908d94f93d40ca5994d9ef8e7a280f5ebc4a560b"
+        },
+        {
+          "path": "AnyTypeTests",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e270dc35fd946d753747cf359c53b18a683c22f8"
+        },
+        {
+          "path": "Anytype.xcodeproj",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "8a5373019aecd3a254c23dae06fe40cdacef34b5"
+        },
+        {
+          "path": "Anytype",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0e70b5b8f257f5b0887e0a33513e0734f7ca5f84"
+        },
+        {
+          "path": "AnytypeNotificationServiceExtension",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "cb6da34c1cc85bd34aee1357185c67438fc1942e"
+        },
+        {
+          "path": "AnytypeShareExtension",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "12ba6566c1246c0d08e7c4930160cfa0fda1a7f6"
+        },
+        {
+          "path": "AnytypeTests",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c75ce85b5cd06a9c92a6369bf48c738afe13a1db"
+        },
+        {
+          "path": "AnytypeWidget",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1108084a01a1bb3127a40c9f8a148ccfaf97f48c"
+        },
+        {
+          "path": "CLAUDE.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8c60d6d172fdc79de9c585aafccf3070c0dcc30a"
+        },
+        {
+          "path": "Config",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "052da102c4cf801bf29c548129b222bda1b1b2e4"
+        },
+        {
+          "path": "Distribution",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f5c1c8cf91690251977a9e027c5f61d268549d97"
+        },
+        {
+          "path": "Docs",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "388e5d2da27650b02b0253838c6d022617378a28"
+        },
+        {
+          "path": "GEMINI.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "987e5c34247948596d7f6a8562e1eaf192f072ee"
+        },
+        {
+          "path": "Gemfile",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f7b52e98e6c3ea21c6501cf9cc2b0f972d10d6fe"
+        },
+        {
+          "path": "Gemfile.lock",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6745e355b4d7b805c1587d429acfc8ff0fd4ed8b"
+        },
+        {
+          "path": "LICENSE.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1781d06251cf12f23221899f9b32e41b4de8107d"
+        },
+        {
+          "path": "Libraryfile",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "03640a96b799d0516fae337baf2ac31e7eafc6f0"
+        },
+        {
+          "path": "Makefile",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ea18aa0ecb23116d8c8ede71a64f69e0ecdd3d51"
+        },
+        {
+          "path": "MiniApps",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "cd3e5d6bf43dd69cd7b59f31eed584e107f725b7"
+        },
+        {
+          "path": "Modules",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6da4a3961a5c890c2e3bc906f97f11c5e617b717"
+        },
+        {
+          "path": "NativeApp",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "644b7c13f91965c964983433e8a884ef08d06d36"
+        },
+        {
+          "path": "PROJECT_BOARD.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "720b9a33fd3eb2ee8ccf466e98ef8ce4af8f9e08"
+        },
+        {
+          "path": "PinkhaStage1Acceptance",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "706247e5299d4f75d7f715ce9e469d80eddbac6f"
+        },
+        {
+          "path": "README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "693f65f7535762f2ffa3221aab1a94d0ab4c81a2"
+        },
+        {
+          "path": "Scripts",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "37fde5ac7e90e5bb82b247bf835911b85477830b"
+        },
+        {
+          "path": "TASTE_INVARIANTS.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "484b06ef4564c6700e08005704d59fa571c4f43d"
+        },
+        {
+          "path": "Tools",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "fc709feeefa264217867880c42773cb3e2974f82"
+        },
+        {
+          "path": "crowdin.yml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b82b969212916893c4d2eb88cd279e8e80845173"
+        },
+        {
+          "path": "docs",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "aeb6a3586f33e7ab1ac31e297b28e3106a1cc07d"
+        },
+        {
+          "path": "fastlane",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "de0c2c64325c0f72afa4deb85c0c13b90fda9b63"
+        },
+        {
+          "path": "scripts",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "42d43b946ef2bc2db731238eb5ebf1e4103bb848"
+        }
+      ],
+      "next": "Tools"
+    },
+    {
+      "sha": "fc709feeefa264217867880c42773cb3e2974f82",
+      "tree": [
+        {
+          "path": "AnyEnginePort",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5fd402d134f0841571a4159196256fed9a449876"
+        },
+        {
+          "path": "AnyEngineValidation",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "26e8a27f83af0ca58d0c5f2f2d47599621b8c22b"
+        },
+        {
+          "path": "AnySemanticAnchorValidation",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "969953365a999d05d0fb412ff203c3d66e5a6dbf"
+        },
+        {
+          "path": "CurrentAppleValidation",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "dc7d9790f8b0a6e94f34fe18c572f73da90fe05f"
+        },
+        {
+          "path": "Hanlin",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "977d0e7b1547bb0e3a268c2b25c1f44e2705b743"
+        },
+        {
+          "path": "MiniApps",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f47446f7a02a58a07db347985cb7d64824a4fdc3"
+        },
+        {
+          "path": "PinkhaDualEngineRuntime",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "3af0a144c2028bbc268ce7e00d36e3c506e94e9d"
+        },
+        {
+          "path": "PinkhaNativeDerived",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "be1d93e96b3189abc02a0b732241bc93f82cad2e"
+        },
+        {
+          "path": "PinkhaSemanticAnchor",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "33564c40fd192c5ef38be43847797fac24c32763"
+        },
+        {
+          "path": "PinkhaSemanticAnchorSwiftControls",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "cf4024c06176af063c7a0e494468819e5ede3357"
+        },
+        {
+          "path": "PinkhaSemanticAnchorWire",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "4ae012916ffa05eb17b4a947be1436cac4fea3f6"
+        },
+        {
+          "path": "PinkhaSimulatorGate",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ff211721a40bba0f52ed8549d75580773055f49e"
+        },
+        {
+          "path": "RelatedReadAuthority",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6844fc2aa6452f380d59960c3378eb782ce40377"
+        },
+        {
+          "path": "SimulatorBootInventoryDiagnostic",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "05bf90b7ed3c25500ead9de6e1c52f1a08dcfbf9"
+        },
+        {
+          "path": "T5RelatedDocuments",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "257114795103cfacb2c1964644250b04954ce538"
+        },
+        {
+          "path": "TorahNativeDerivedSpike",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "58447498bd0d2b054e30c982d5f0c8f763b6045a"
+        },
+        {
+          "path": "TorahNativeOperations",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d36ee783f9e97569c5868f733c25dc358ba51426"
+        },
+        {
+          "path": "ai-team",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "bbdd8b76856fd11d359d42cf576049bf2117aa7b"
+        },
+        {
+          "path": "anytype-swift-codegen",
+          "mode": "100755",
+          "type": "blob",
+          "sha": "931bfcf515613b67ad59d8927af08d6059272b49"
+        },
+        {
+          "path": "anytype-swift-filesplit",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a0430d0ccc77b766c07b2a60ed93ac455d0a8d2d"
+        }
+      ],
+      "next": "AnyEngineValidation"
+    },
+    {
+      "sha": "26e8a27f83af0ca58d0c5f2f2d47599621b8c22b",
+      "tree": [
+        {
+          "path": "HanlinProviderFixture",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f2f08fa8d65b915ad58d305cb13b3dcc2bbc8d9e"
+        },
+        {
+          "path": "README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "22a0340c1c65062cfc85a02c8e158def30ea9505"
+        },
+        {
+          "path": "archive_guarded_hierarchy_builds.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8b6b1f0e79405470896b8e846b49505d56c6bb2e"
+        },
+        {
+          "path": "build_guarded_hierarchy_components.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "949bd4bab1dc2965830bd0d2fbff94b2e6fbfe9e"
+        },
+        {
+          "path": "build_guarded_hierarchy_v8_components.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e9ec2cfb20beb62038b9762f87fc028dba1c0067"
+        },
+        {
+          "path": "evidence",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "715afab1c606f3aade17be8b84c42486018d1983"
+        },
+        {
+          "path": "link_guarded_hierarchy_trace.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "afb2fcd45c8db755677f11983c3c591f38e4a1ca"
+        },
+        {
+          "path": "loaded_account_witness",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "3f0a994b84b5c01c08126187cc6a1f8fa0510a76"
+        },
+        {
+          "path": "native_bookmark",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0e0ce224a85ea634641aae72ec2fae13028269b8"
+        },
+        {
+          "path": "native_bound_http_source_20261128",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "63af1291a5bd3429febe860c4986c8c66e2eb4a8"
+        },
+        {
+          "path": "native_canonical_identity",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a3208a67d8c233f19281bead434cce91939c1bfd"
+        },
+        {
+          "path": "native_captured_content",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "901f8f35ee511c74eca0ce2b80588fcdb456103c"
+        },
+        {
+          "path": "native_causal6_input_capture_20261129",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "32546cfa1c6660b16fd282b363af76f0323b60d1"
+        },
+        {
+          "path": "native_dependencies",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "66ca3fdd9fe90987773ec6d06bc25f82ce2a87df"
+        },
+        {
+          "path": "native_destination_content",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "819372eee1fff8fe6bf929d71cfc410b9cf4296a"
+        },
+        {
+          "path": "native_file_metadata_authority",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "74b8c2d536bb7c6ae7ef6b2ead3cdbf12d93a534"
+        },
+        {
+          "path": "native_file_peer",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "fb48c105f2923b2bd23ef3aba7fa7c113bc1de6e"
+        },
+        {
+          "path": "native_file_peer_comparison",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "cbe051fe9eaaa0c81c409cbc81eaa81f34dec71c"
+        },
+        {
+          "path": "native_file_positive_offload",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "3ec5ebc8a771dc9ba1c4880f44d541712ba8292e"
+        },
+        {
+          "path": "native_file_read_authority",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6d6a7b4a284a252b8b7ca44cee49e365d28ce0ae"
+        },
+        {
+          "path": "native_immutable_record",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "8c6fa930681c46299bbe004555f8ec42dcd3bad2"
+        },
+        {
+          "path": "native_localstore_witness",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0e5a1af92662cc460aa80211c15fd8ef3887b549"
+        },
+        {
+          "path": "native_n24_boot_broker_composition_20261128",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "70c193235d610b03e37d58ae669d47a1f52f02b7"
+        },
+        {
+          "path": "native_owned_snapshot",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "37dfeb03e57f55fad5bdeb498dbb202a924709f2"
+        },
+        {
+          "path": "native_quota_broker_cancellation_20261128",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e3e78e707fb421c7a316963f9e8c765872ddecfc"
+        },
+        {
+          "path": "native_runtime_state_20261127",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "33277f3ee93e443a1c961302d78d5480bbfd5a26"
+        },
+        {
+          "path": "native_runtime_state_http_20261128",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "9b10174368be19b140ffad57882c539ee72b7489"
+        },
+        {
+          "path": "native_source_bridge_defaults",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "aef63e27136ed38a2d6650423d8c38da25942bea"
+        },
+        {
+          "path": "native_source_preservation",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "521633d90017ec8ac7dddfc0824ab2ede5d1dcca"
+        },
+        {
+          "path": "native_structural_component_20261128",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ce7af178b609d3241c553b4fb4ff30a3f586d1a9"
+        },
+        {
+          "path": "native_structural_components22_20261128",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "dbc1e27169dafaaa0705614484664de4ebfec449"
+        },
+        {
+          "path": "native_structural_legacy_seed6_20261128",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "da70016cd0b2d78ece7bcbde7b76c81faa171a8e"
+        },
+        {
+          "path": "native_structural_metadata767_20261128",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d90ff20f6810a77a53843d269ae903dc1dbac317"
+        },
+        {
+          "path": "native_structural_metadata787_20261129",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b8d90f046276bcae83dbc8ca540143e8c2b9c792"
+        },
+        {
+          "path": "native_structural_replay787_20261129",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "163feb7816c4f47b23104c94414a07f4b0b545a6"
+        },
+        {
+          "path": "native_tree_inventory",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "3e46be7b059eb24c82e1b8ec23f00f83905b3f8c"
+        },
+        {
+          "path": "native_type_order",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "8d46f7d0585fa30aa40c56c32edcd6e5fb3fe9d2"
+        },
+        {
+          "path": "native_whole_source",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "571bcb543f7616c15c12b370913c327699b03d7d"
+        },
+        {
+          "path": "prepared_components_apple",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "59a96bf61466345207188fd267569e0992e5415f"
+        },
+        {
+          "path": "prepared_components_apple_v2",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "8baa898b80c09539d140637e25bab0c73e513fcb"
+        },
+        {
+          "path": "prepared_file",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1bb45d393ac4831c705c3269ec5b472f3a45a906"
+        },
+        {
+          "path": "prepared_file_apple",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "85817ce3064e1cdd257c321fa5b397e09a3134f2"
+        },
+        {
+          "path": "prepared_inline_file_apple",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "3df8f42840e25d5999c83618ee2e5b4791e82295"
+        },
+        {
+          "path": "prepared_inline_file_recovery",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "7836c368dac632816f5b47faea94acb2fb926d49"
+        },
+        {
+          "path": "prepared_migration_apple",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "02f21bfd1c98b7939e1749780a360fb1599207f5"
+        },
+        {
+          "path": "recovered_compiled_definitions",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f97a6bc62e366ddbcff97f8c0c3246f0ee859860"
+        },
+        {
+          "path": "retry_guarded_hierarchy_link.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3bdee06f1e01e8fc2f9c80c896a3877b0d126139"
+        },
+        {
+          "path": "run_authorized_operation_read_packages.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a8d5725ff7f8c23ff271bdd2a5f7a3873e63469a"
+        },
+        {
+          "path": "run_canonical_archive_validation.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "eced218bc2c7136cf72481cde54c3b747e01937f"
+        },
+        {
+          "path": "run_existing_native_torah_probe.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c720b4f6b1f21f12f7d247f67d0722de4ea7e344"
+        },
+        {
+          "path": "run_guarded_hierarchy_probe.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9b62f296b52623b8e0156b8e6282f07b6314ee8a"
+        },
+        {
+          "path": "run_guarded_hierarchy_v8_probe.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c786237db4771dba9e79ac115ce2d8f1d527e05d"
+        },
+        {
+          "path": "run_native_archive_probe.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c5e45dcae7c1a21d4918b73f6871580d39c9dea5"
+        },
+        {
+          "path": "run_native_definition_validation.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9c5306f2f3fb3cc6b3219f32079916b7bbb62ee6"
+        },
+        {
+          "path": "run_native_metadata_validation.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1bf8cf438ba7ffce482e1ad12199ffe58435d6d2"
+        },
+        {
+          "path": "run_native_object_validation.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1db682ce466c3917582cce57251028398c5662f0"
+        },
+        {
+          "path": "run_native_torah_probe.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "63f1a1bf01090c6208d1f636fb5d220bd00f4702"
+        },
+        {
+          "path": "run_native_v7_go_regression.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1909935f886f112fcc761afcd7915c37b86c8554"
+        },
+        {
+          "path": "run_native_validation.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6d9f22c6e13a8d7a3aaa7c3dc210b74731bf71dc"
+        },
+        {
+          "path": "run_runtime_validation.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3f36c3eb4118bfa6609112d2bc7752ed7ecdeb85"
+        },
+        {
+          "path": "run_search_validation.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bde94787a82b29d76e7445776d6ab6ac06cddd6b"
+        },
+        {
+          "path": "run_torah_direct_progress.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1298f0e02f719cb75eef43a06df6260ce9ca1f0c"
+        },
+        {
+          "path": "run_torah_transport_trace.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "215d6875d59a6660dec68ca6f2225394e257242b"
+        },
+        {
+          "path": "structural_event_projection_20261128",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "fc3eff38a5c0d2a53b3d1c5fbd7f8092acb4e152"
+        },
+        {
+          "path": "test_authorized_operation_read_packages.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7b7faca52e09f67fc255fffd26fa0322a98af132"
+        },
+        {
+          "path": "trace_native_torah_probe.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "420d0d29fb634ebc449649cb6f5fca75d0da439b"
+        },
+        {
+          "path": "verify_native_overlay_index.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dfcaa5bd4944950493da654185e0beded2ace4cd"
+        }
+      ],
+      "next": null
+    }
+  ],
+  "completeSourceTrees": [
+    {
+      "sha": "61435de2f3738b40b6c4438014f9230408b52b74",
+      "tree": [
+        {
+          "path": "original-tool.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "41dcc9d7bede9c86ac94fc519d2f93e3761c1aa3"
+        },
+        {
+          "path": "original-stdout.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0476179ed509a3c1d0db8f7c599f5109a63f0195"
+        },
+        {
+          "path": "QUALIFICATION.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "88b5fc919791b353c143a7baebe8143b9dd1c201"
+        },
+        {
+          "path": "DISPATCH.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b1e9571dbd33fb66c69ed7f1d1ac19d675029d67"
+        }
+      ]
+    },
+    {
+      "sha": "470812b5b8ed85ec78f01a9c1660273165ea0b59",
+      "tree": [
+        {
+          "path": "HanlinProviderFixture",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f2f08fa8d65b915ad58d305cb13b3dcc2bbc8d9e"
+        },
+        {
+          "path": "README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "22a0340c1c65062cfc85a02c8e158def30ea9505"
+        },
+        {
+          "path": "archive_guarded_hierarchy_builds.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8b6b1f0e79405470896b8e846b49505d56c6bb2e"
+        },
+        {
+          "path": "build_guarded_hierarchy_components.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "949bd4bab1dc2965830bd0d2fbff94b2e6fbfe9e"
+        },
+        {
+          "path": "build_guarded_hierarchy_v8_components.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e9ec2cfb20beb62038b9762f87fc028dba1c0067"
+        },
+        {
+          "path": "evidence",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "715afab1c606f3aade17be8b84c42486018d1983"
+        },
+        {
+          "path": "link_guarded_hierarchy_trace.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "afb2fcd45c8db755677f11983c3c591f38e4a1ca"
+        },
+        {
+          "path": "loaded_account_witness",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "3f0a994b84b5c01c08126187cc6a1f8fa0510a76"
+        },
+        {
+          "path": "native_bookmark",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0e0ce224a85ea634641aae72ec2fae13028269b8"
+        },
+        {
+          "path": "native_bound_http_source_20261128",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "63af1291a5bd3429febe860c4986c8c66e2eb4a8"
+        },
+        {
+          "path": "native_canonical_identity",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a3208a67d8c233f19281bead434cce91939c1bfd"
+        },
+        {
+          "path": "native_captured_content",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "901f8f35ee511c74eca0ce2b80588fcdb456103c"
+        },
+        {
+          "path": "native_causal6_input_capture_20261129",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "32546cfa1c6660b16fd282b363af76f0323b60d1"
+        },
+        {
+          "path": "native_dependencies",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "66ca3fdd9fe90987773ec6d06bc25f82ce2a87df"
+        },
+        {
+          "path": "native_destination_content",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "819372eee1fff8fe6bf929d71cfc410b9cf4296a"
+        },
+        {
+          "path": "native_file_metadata_authority",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "74b8c2d536bb7c6ae7ef6b2ead3cdbf12d93a534"
+        },
+        {
+          "path": "native_file_peer",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "fb48c105f2923b2bd23ef3aba7fa7c113bc1de6e"
+        },
+        {
+          "path": "native_file_peer_comparison",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "cbe051fe9eaaa0c81c409cbc81eaa81f34dec71c"
+        },
+        {
+          "path": "native_file_positive_offload",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "3ec5ebc8a771dc9ba1c4880f44d541712ba8292e"
+        },
+        {
+          "path": "native_file_read_authority",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6d6a7b4a284a252b8b7ca44cee49e365d28ce0ae"
+        },
+        {
+          "path": "native_immutable_record",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "8c6fa930681c46299bbe004555f8ec42dcd3bad2"
+        },
+        {
+          "path": "native_localstore_witness",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0e5a1af92662cc460aa80211c15fd8ef3887b549"
+        },
+        {
+          "path": "native_n24_boot_broker_composition_20261128",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "70c193235d610b03e37d58ae669d47a1f52f02b7"
+        },
+        {
+          "path": "native_owned_snapshot",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "37dfeb03e57f55fad5bdeb498dbb202a924709f2"
+        },
+        {
+          "path": "native_quota_broker_cancellation_20261128",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e3e78e707fb421c7a316963f9e8c765872ddecfc"
+        },
+        {
+          "path": "native_runtime_state_20261127",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "33277f3ee93e443a1c961302d78d5480bbfd5a26"
+        },
+        {
+          "path": "native_runtime_state_http_20261128",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "9b10174368be19b140ffad57882c539ee72b7489"
+        },
+        {
+          "path": "native_source_bridge_defaults",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "aef63e27136ed38a2d6650423d8c38da25942bea"
+        },
+        {
+          "path": "native_source_preservation",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "521633d90017ec8ac7dddfc0824ab2ede5d1dcca"
+        },
+        {
+          "path": "native_structural_component_20261128",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ce7af178b609d3241c553b4fb4ff30a3f586d1a9"
+        },
+        {
+          "path": "native_structural_components22_20261128",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "dbc1e27169dafaaa0705614484664de4ebfec449"
+        },
+        {
+          "path": "native_structural_legacy_seed6_20261128",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "da70016cd0b2d78ece7bcbde7b76c81faa171a8e"
+        },
+        {
+          "path": "native_structural_metadata767_20261128",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d90ff20f6810a77a53843d269ae903dc1dbac317"
+        },
+        {
+          "path": "native_structural_metadata787_20261129",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b8d90f046276bcae83dbc8ca540143e8c2b9c792"
+        },
+        {
+          "path": "native_structural_replay787_20261129",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "163feb7816c4f47b23104c94414a07f4b0b545a6"
+        },
+        {
+          "path": "native_tree_inventory",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "3e46be7b059eb24c82e1b8ec23f00f83905b3f8c"
+        },
+        {
+          "path": "native_type_order",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "8d46f7d0585fa30aa40c56c32edcd6e5fb3fe9d2"
+        },
+        {
+          "path": "native_whole_source",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "571bcb543f7616c15c12b370913c327699b03d7d"
+        },
+        {
+          "path": "prepared_components_apple",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "59a96bf61466345207188fd267569e0992e5415f"
+        },
+        {
+          "path": "prepared_components_apple_v2",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "8baa898b80c09539d140637e25bab0c73e513fcb"
+        },
+        {
+          "path": "prepared_file",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1bb45d393ac4831c705c3269ec5b472f3a45a906"
+        },
+        {
+          "path": "prepared_file_apple",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "85817ce3064e1cdd257c321fa5b397e09a3134f2"
+        },
+        {
+          "path": "prepared_inline_file_apple",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "3df8f42840e25d5999c83618ee2e5b4791e82295"
+        },
+        {
+          "path": "prepared_inline_file_recovery",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "7836c368dac632816f5b47faea94acb2fb926d49"
+        },
+        {
+          "path": "prepared_migration_apple",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "02f21bfd1c98b7939e1749780a360fb1599207f5"
+        },
+        {
+          "path": "recovered_compiled_definitions",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f97a6bc62e366ddbcff97f8c0c3246f0ee859860"
+        },
+        {
+          "path": "retry_guarded_hierarchy_link.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3bdee06f1e01e8fc2f9c80c896a3877b0d126139"
+        },
+        {
+          "path": "run_authorized_operation_read_packages.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a8d5725ff7f8c23ff271bdd2a5f7a3873e63469a"
+        },
+        {
+          "path": "run_canonical_archive_validation.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "eced218bc2c7136cf72481cde54c3b747e01937f"
+        },
+        {
+          "path": "run_existing_native_torah_probe.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c720b4f6b1f21f12f7d247f67d0722de4ea7e344"
+        },
+        {
+          "path": "run_guarded_hierarchy_probe.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9b62f296b52623b8e0156b8e6282f07b6314ee8a"
+        },
+        {
+          "path": "run_guarded_hierarchy_v8_probe.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c786237db4771dba9e79ac115ce2d8f1d527e05d"
+        },
+        {
+          "path": "run_native_archive_probe.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c5e45dcae7c1a21d4918b73f6871580d39c9dea5"
+        },
+        {
+          "path": "run_native_definition_validation.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9c5306f2f3fb3cc6b3219f32079916b7bbb62ee6"
+        },
+        {
+          "path": "run_native_metadata_validation.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1bf8cf438ba7ffce482e1ad12199ffe58435d6d2"
+        },
+        {
+          "path": "run_native_object_validation.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1db682ce466c3917582cce57251028398c5662f0"
+        },
+        {
+          "path": "run_native_torah_probe.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "63f1a1bf01090c6208d1f636fb5d220bd00f4702"
+        },
+        {
+          "path": "run_native_v7_go_regression.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1909935f886f112fcc761afcd7915c37b86c8554"
+        },
+        {
+          "path": "run_native_validation.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6d9f22c6e13a8d7a3aaa7c3dc210b74731bf71dc"
+        },
+        {
+          "path": "run_runtime_validation.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3f36c3eb4118bfa6609112d2bc7752ed7ecdeb85"
+        },
+        {
+          "path": "run_search_validation.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bde94787a82b29d76e7445776d6ab6ac06cddd6b"
+        },
+        {
+          "path": "run_torah_direct_progress.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1298f0e02f719cb75eef43a06df6260ce9ca1f0c"
+        },
+        {
+          "path": "run_torah_transport_trace.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "215d6875d59a6660dec68ca6f2225394e257242b"
+        },
+        {
+          "path": "structural_event_projection_20261128",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "fc3eff38a5c0d2a53b3d1c5fbd7f8092acb4e152"
+        },
+        {
+          "path": "test_authorized_operation_read_packages.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7b7faca52e09f67fc255fffd26fa0322a98af132"
+        },
+        {
+          "path": "trace_native_torah_probe.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "420d0d29fb634ebc449649cb6f5fca75d0da439b"
+        },
+        {
+          "path": "verify_native_overlay_index.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dfcaa5bd4944950493da654185e0beded2ace4cd"
+        },
+        {
+          "path": "causal6_source_capture_result_20261129",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "61435de2f3738b40b6c4438014f9230408b52b74"
+        }
+      ],
+      "parent": "26e8a27f83af0ca58d0c5f2f2d47599621b8c22b",
+      "changedName": "causal6_source_capture_result_20261129",
+      "inverse": true
+    },
+    {
+      "sha": "63b4ca0b9f5130e4cb40723bfa5f04f326a79f0b",
+      "tree": [
+        {
+          "path": "AnyEnginePort",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5fd402d134f0841571a4159196256fed9a449876"
+        },
+        {
+          "path": "AnySemanticAnchorValidation",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "969953365a999d05d0fb412ff203c3d66e5a6dbf"
+        },
+        {
+          "path": "CurrentAppleValidation",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "dc7d9790f8b0a6e94f34fe18c572f73da90fe05f"
+        },
+        {
+          "path": "Hanlin",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "977d0e7b1547bb0e3a268c2b25c1f44e2705b743"
+        },
+        {
+          "path": "MiniApps",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f47446f7a02a58a07db347985cb7d64824a4fdc3"
+        },
+        {
+          "path": "PinkhaDualEngineRuntime",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "3af0a144c2028bbc268ce7e00d36e3c506e94e9d"
+        },
+        {
+          "path": "PinkhaNativeDerived",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "be1d93e96b3189abc02a0b732241bc93f82cad2e"
+        },
+        {
+          "path": "PinkhaSemanticAnchor",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "33564c40fd192c5ef38be43847797fac24c32763"
+        },
+        {
+          "path": "PinkhaSemanticAnchorSwiftControls",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "cf4024c06176af063c7a0e494468819e5ede3357"
+        },
+        {
+          "path": "PinkhaSemanticAnchorWire",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "4ae012916ffa05eb17b4a947be1436cac4fea3f6"
+        },
+        {
+          "path": "PinkhaSimulatorGate",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ff211721a40bba0f52ed8549d75580773055f49e"
+        },
+        {
+          "path": "RelatedReadAuthority",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6844fc2aa6452f380d59960c3378eb782ce40377"
+        },
+        {
+          "path": "SimulatorBootInventoryDiagnostic",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "05bf90b7ed3c25500ead9de6e1c52f1a08dcfbf9"
+        },
+        {
+          "path": "T5RelatedDocuments",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "257114795103cfacb2c1964644250b04954ce538"
+        },
+        {
+          "path": "TorahNativeDerivedSpike",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "58447498bd0d2b054e30c982d5f0c8f763b6045a"
+        },
+        {
+          "path": "TorahNativeOperations",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d36ee783f9e97569c5868f733c25dc358ba51426"
+        },
+        {
+          "path": "ai-team",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "bbdd8b76856fd11d359d42cf576049bf2117aa7b"
+        },
+        {
+          "path": "anytype-swift-codegen",
+          "mode": "100755",
+          "type": "blob",
+          "sha": "931bfcf515613b67ad59d8927af08d6059272b49"
+        },
+        {
+          "path": "anytype-swift-filesplit",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a0430d0ccc77b766c07b2a60ed93ac455d0a8d2d"
+        },
+        {
+          "path": "AnyEngineValidation",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "470812b5b8ed85ec78f01a9c1660273165ea0b59"
+        }
+      ],
+      "parent": "fc709feeefa264217867880c42773cb3e2974f82",
+      "changedName": "AnyEngineValidation",
+      "inverse": true
+    },
+    {
+      "sha": "304693b8c39d0a55316545205c537b14fff9bc8c",
+      "tree": [
+        {
+          "path": ".agents",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "34522331153c6aa261482a8502f32466c7b076ac"
+        },
+        {
+          "path": ".claude",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "dd8d21c36c93b4b975b3186c8dd5ae4bcee7d4fa"
+        },
+        {
+          "path": ".codex",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e9bfebb3d7f618c75f73f4aca4b3fb43fe7f6957"
+        },
+        {
+          "path": ".editorconfig",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a9ee6a3196e9556b1d7efcade8b36dd3661d575c"
+        },
+        {
+          "path": ".gitattributes",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "40c9c4e228c33c5211fdbbdd756840036a469178"
+        },
+        {
+          "path": ".githooks",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0dcd900530e3621b2934eab01701216152e170a2"
+        },
+        {
+          "path": ".github",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6c902a0b4534a833972c3ba3e98ea16356b63d52"
+        },
+        {
+          "path": ".gitignore",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b42273a6489ec16850bbf8e80dccbf4c9a1a59c7"
+        },
+        {
+          "path": ".mcp.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2aec98619ddc4e2e1abb8d08e96c9119387039bd"
+        },
+        {
+          "path": ".pre-commit-config.yaml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "43f091d046b577462316e3e63318a2824c787cb0"
+        },
+        {
+          "path": "AGENTS.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "908d94f93d40ca5994d9ef8e7a280f5ebc4a560b"
+        },
+        {
+          "path": "AnyTypeTests",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e270dc35fd946d753747cf359c53b18a683c22f8"
+        },
+        {
+          "path": "Anytype.xcodeproj",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "8a5373019aecd3a254c23dae06fe40cdacef34b5"
+        },
+        {
+          "path": "Anytype",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0e70b5b8f257f5b0887e0a33513e0734f7ca5f84"
+        },
+        {
+          "path": "AnytypeNotificationServiceExtension",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "cb6da34c1cc85bd34aee1357185c67438fc1942e"
+        },
+        {
+          "path": "AnytypeShareExtension",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "12ba6566c1246c0d08e7c4930160cfa0fda1a7f6"
+        },
+        {
+          "path": "AnytypeTests",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c75ce85b5cd06a9c92a6369bf48c738afe13a1db"
+        },
+        {
+          "path": "AnytypeWidget",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1108084a01a1bb3127a40c9f8a148ccfaf97f48c"
+        },
+        {
+          "path": "CLAUDE.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8c60d6d172fdc79de9c585aafccf3070c0dcc30a"
+        },
+        {
+          "path": "Config",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "052da102c4cf801bf29c548129b222bda1b1b2e4"
+        },
+        {
+          "path": "Distribution",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f5c1c8cf91690251977a9e027c5f61d268549d97"
+        },
+        {
+          "path": "Docs",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "388e5d2da27650b02b0253838c6d022617378a28"
+        },
+        {
+          "path": "GEMINI.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "987e5c34247948596d7f6a8562e1eaf192f072ee"
+        },
+        {
+          "path": "Gemfile",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f7b52e98e6c3ea21c6501cf9cc2b0f972d10d6fe"
+        },
+        {
+          "path": "Gemfile.lock",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6745e355b4d7b805c1587d429acfc8ff0fd4ed8b"
+        },
+        {
+          "path": "LICENSE.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1781d06251cf12f23221899f9b32e41b4de8107d"
+        },
+        {
+          "path": "Libraryfile",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "03640a96b799d0516fae337baf2ac31e7eafc6f0"
+        },
+        {
+          "path": "Makefile",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ea18aa0ecb23116d8c8ede71a64f69e0ecdd3d51"
+        },
+        {
+          "path": "MiniApps",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "cd3e5d6bf43dd69cd7b59f31eed584e107f725b7"
+        },
+        {
+          "path": "Modules",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6da4a3961a5c890c2e3bc906f97f11c5e617b717"
+        },
+        {
+          "path": "NativeApp",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "644b7c13f91965c964983433e8a884ef08d06d36"
+        },
+        {
+          "path": "PROJECT_BOARD.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "720b9a33fd3eb2ee8ccf466e98ef8ce4af8f9e08"
+        },
+        {
+          "path": "PinkhaStage1Acceptance",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "706247e5299d4f75d7f715ce9e469d80eddbac6f"
+        },
+        {
+          "path": "README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "693f65f7535762f2ffa3221aab1a94d0ab4c81a2"
+        },
+        {
+          "path": "Scripts",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "37fde5ac7e90e5bb82b247bf835911b85477830b"
+        },
+        {
+          "path": "TASTE_INVARIANTS.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "484b06ef4564c6700e08005704d59fa571c4f43d"
+        },
+        {
+          "path": "crowdin.yml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b82b969212916893c4d2eb88cd279e8e80845173"
+        },
+        {
+          "path": "docs",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "aeb6a3586f33e7ab1ac31e297b28e3106a1cc07d"
+        },
+        {
+          "path": "fastlane",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "de0c2c64325c0f72afa4deb85c0c13b90fda9b63"
+        },
+        {
+          "path": "scripts",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "42d43b946ef2bc2db731238eb5ebf1e4103bb848"
+        },
+        {
+          "path": "Tools",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "63b4ca0b9f5130e4cb40723bfa5f04f326a79f0b"
+        }
+      ],
+      "parent": "9fcc84e670ecffc749a3e862774997fa6e5eaf00",
+      "changedName": "Tools",
+      "inverse": true
+    }
+  ],
+  "allWholeBlobsReadBack": true,
+  "allCompleteTreeReadbacks": true,
+  "allAncestorInversesExact": true,
+  "soleParentVerified": true,
+  "originalSourceRef": {
+    "ref": "refs/heads/codex/chatgpt-wave15-w1-causal6-input-result-20261129",
+    "node_id": "REF_kwDOTOG_cdoAQHJlZnMvaGVhZHMvY29kZXgvY2hhdGdwdC13YXZlMTUtdzEtY2F1c2FsNi1pbnB1dC1yZXN1bHQtMjAyNjExMjk",
+    "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/refs/heads/codex/chatgpt-wave15-w1-causal6-input-result-20261129",
+    "object": {
+      "sha": "e9a538c29abc95808208a00086e50041481a15fe",
+      "type": "commit",
+      "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/commits/e9a538c29abc95808208a00086e50041481a15fe"
+    }
+  },
+  "nonforceExpectedHeadUpdate": true,
+  "actualOutcome": {
+    "returncode": 1,
+    "seconds": 0.08,
+    "reason": "fresh unchanged ROOT floor plus bounded retention reservation refused",
+    "fixedPayloadBytesRead": 0,
+    "created": [],
+    "children": 0,
+    "compiler": 0,
+    "testMethods": 0
+  },
+  "limits": "The four literal result records preserve the first actual capture refusal. Publication does not qualify source bytes, retry execution, retire caches or grant any runtime."
+}
