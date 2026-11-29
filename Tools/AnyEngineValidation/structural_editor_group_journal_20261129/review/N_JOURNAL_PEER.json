@@ -1,0 +1,423 @@
+{
+  "schema": "pinkha-structural-editor-group-journal-N-source-peer-v1",
+  "status": "SOURCE_CLEAR_BOUNDED_JOURNAL_AND_FIXTURE_SCOPE",
+  "reviewer": "N /root/network_files",
+  "reviewedUTCDate": "2026-11-29",
+  "targets": {
+    "production": {
+      "gitBlob": "7d66abc23eb44fb272287bce9222b47a916ac2b9",
+      "bytes": 12383,
+      "sha256": "82bb2a1ef60e2f6789838ee8ca180528728072180c8a039b25fa5ba453b2c2e6"
+    },
+    "tests": {
+      "gitBlob": "5829c3c7c37cf7fed71473ca519c15092b0427a7",
+      "bytes": 26936,
+      "sha256": "07ecb20d8c95974bb32b4091377a32ab12a7cc76266c5507350ff1acc5e6fb15"
+    },
+    "contract": {
+      "gitBlob": "227231d33c7d00c97e0366a1917a0f55e814a29e",
+      "bytes": 9353,
+      "sha256": "1e1a1be0b43349968b16069d5f89c0caec93248295b67be2e3ea716c19e70256"
+    },
+    "selection": {
+      "gitBlob": "438b623ce14caf4f5803a4fd0dc92903fbe70c75",
+      "bytes": 9788,
+      "sha256": "dea71d0a02419c607ea6af32885d5bdf079d6c2625f2bc16b5283a3b17388fa1"
+    }
+  },
+  "findings": [],
+  "concreteConclusion": "No concrete blocker found in the reviewed first-envelope journal, immutable identity, owned database transaction, durability-barrier, bounded canonical body, and eight-parent/sixty-child fixture source scope. This is a source peer only.",
+  "preservedBasis": {
+    "originalStore": {
+      "bytes": 14014,
+      "gitBlob": "06ac9ddc614311023c0cef882788cb200c27d0f9",
+      "path": "internal/migrationintent/store.go",
+      "sha256": "5bfecfd33940b932907f6208398009bfd1ba90e597402c84467187384e4dda15"
+    },
+    "originalActivation": {
+      "bytes": 10078,
+      "gitBlob": "d03305bbc5f2e7e8b69db364f2f5758d365ab709",
+      "path": "internal/migrationintent/structural_activation.go",
+      "sha256": "992f2cc9f6744eacf2e40f361beb5b990eba24bc79858d3ef908528e01c07449"
+    },
+    "originalActivationTests": {
+      "bytes": 13041,
+      "gitBlob": "172b4b6bd5574430ff3a232ed1d13cf1aff5a4a0",
+      "path": "internal/migrationintent/structural_activation_test.go",
+      "sha256": "19611c740c4ffa94c063084923596baf0787c70db7e69b1d5a4139cb6f877be9"
+    },
+    "productionInverse": {
+      "gitBlob": "93e349b519b4bd0e26b835424b62c16fc855c7d0",
+      "bytes": 11481,
+      "sha256": "ac44c7d41adaf08f61582f95b2d3102a864c1aed5e5f3002572fee9ef701db27"
+    },
+    "testCorrection": {
+      "gitBlob": "0fb0e43447a1d897fb7380374fa033621f3fe66e",
+      "bytes": 2620,
+      "sha256": "cbd17995d120b2134ebc7f56c8c06845032b263af020cd7c49ec14f2240d560f"
+    },
+    "preservedTestDraft": {
+      "gitBlob": "db8b0ed673ada8b283c148fe39f24f9480a4435d",
+      "bytes": 26457,
+      "sha256": "aca743388774c52aa8d8af79701525ffd727a4b800df79e303116bf049e012b4"
+    },
+    "implementationRequest": {
+      "gitBlob": "03a5cbec0c0a78d5b52b0dfe3025b63f4b7470d4",
+      "bytes": 7726,
+      "sha256": "41399ac241c7a63918c3788808ef182ed5012bac269889c036b52e95415d2ef8"
+    }
+  },
+  "wholeSourceEvidence": {
+    "wholeBodiesRead": [
+      "production",
+      "all test helpers and eight test methods",
+      "contract",
+      "selection",
+      "Store and activation donor",
+      "activation test exclusions",
+      "official any-store transaction/context/configuration and collection API bodies"
+    ],
+    "exactBytesSHA256AndGitBlobJoined": true,
+    "productionForwardAndInverse": {
+      "productionRules": 18,
+      "productionOccurrences": 96,
+      "wholeForwardExact": true,
+      "wholeInverseExact": true,
+      "testRules": 2,
+      "testBeforePin": {
+        "gitBlob": "db8b0ed673ada8b283c148fe39f24f9480a4435d",
+        "bytes": 26457,
+        "sha256": "aca743388774c52aa8d8af79701525ffd727a4b800df79e303116bf049e012b4"
+      },
+      "wholeTestForwardInverseExact": true
+    },
+    "testCorrectionMeaning": [
+      "The ended-read fixture marks its explicit Commit as closed, so cleanup does not call Commit again on an ended handle.",
+      "Nested duplicate binding and nested unknown binding fixtures retain otherwise valid interpreted fields and therefore reach the complete canonical encoded-body check."
+    ],
+    "noSourceEditsByReviewer": true
+  },
+  "officialDependencyBoundary": {
+    "repository": "anyproto/any-store",
+    "version": "v2.5.0",
+    "commit": "ae3a6a7ffb6b8ffe036f1f5ae0ab1079ac20c3b3",
+    "context": {
+      "repo": "anyproto/any-store",
+      "gitBlob": "4d5d57b5f8178ef45d6972f8fd0e701d6f5bc940",
+      "bytes": 918,
+      "sha256": "df6d827d4c9c1865bfc80cbac1b4100eaa3bd344c24b88fb15689b2167e62f7f",
+      "path": "context.go"
+    },
+    "config": {
+      "repo": "davidpovarsky/anytype-swift",
+      "gitBlob": "1b66c4d2727a680f5e11958d56c8450b7bcd0458",
+      "bytes": 14295,
+      "sha256": "c6548cbe90adbb89264b593de3e123c7c6d526e4a3e49738795805da4ca97c5d",
+      "path": "any-store/config.go"
+    },
+    "db": {
+      "repository": "anyproto/any-store",
+      "commit": "ae3a6a7ffb6b8ffe036f1f5ae0ab1079ac20c3b3",
+      "gitBlob": "0628ede5583f6ed4827a3453f57b20266c05b9ce",
+      "bytes": 86950,
+      "sha256": "5d202c443db3d3c75da7cf6de206f49c70af0d8724b7cd28975397e29208c4ad",
+      "path": "db.go"
+    },
+    "tx": {
+      "repository": "anyproto/any-store",
+      "commit": "ae3a6a7ffb6b8ffe036f1f5ae0ab1079ac20c3b3",
+      "gitBlob": "c2611c33160192c06bd54343ac0d4f0fe5d0cc53",
+      "bytes": 33954,
+      "sha256": "d8b6662f33b7a9542a1465e1f9201314a6a0e20671574ae35ef3f0efeb58be81",
+      "path": "tx.go"
+    },
+    "collection": {
+      "gitBlob": "6b014e88758a697846263a5dee6efb10e9acff45",
+      "bytes": 61537,
+      "sha256": "983f0fd88fb1946bf69f273c1ff15f250fb664b43f93a8352817b1f3197b0e21"
+    },
+    "collectionWholeCopyRetainedInCarrierRepository": true,
+    "installedModuleBytesIndependentlyObserved": false,
+    "transactionJoin": [
+      "TxFromContext returns an existing transaction, including an ended one; both public journal operations reject every ambient transaction before opening a database transaction.",
+      "Reserve opens a new outer WriteTx. Collection.Insert reaches doWriteTxModifiedW and enterWriteTx; with the outer transaction context it creates a nested savepoint. Releasing that savepoint does not commit the journal's outer transaction.",
+      "insertItem checks the document key before Put and returns ErrDocExists for an existing key. The journal deliberately accepts that duplicate result, then rereads and validates the first retained body in the same outer write transaction.",
+      "FindIdWithParser obtains the read handle from the context. getReadTx returns a call/no-op wrapper, and that wrapper's Commit closes only the nested call rather than ending the outer write transaction.",
+      "The journal's own tx.Commit is the only outer commit. The deferred rollback remains armed until that commit succeeds; a collision or other pre-commit error returns no stored entry.",
+      "Load owns a ReadTx and checks its deferred Commit/close error. The actual read Commit closes the underlying read transaction; returned data is cleared on close error.",
+      "Store.EnsureDurable delegates to db.Flush with wait zero and CheckpointFull. The journal calls it on the original non-transaction context after the outer commit, including when a valid retry retained an already existing row."
+    ]
+  },
+  "productionReview": {
+    "distinctNamespace": {
+      "contract": "pinkha-structural-editor-group-journal-v2",
+      "grammar": "pinkha-structural-editor-v2",
+      "keyPrefix": "structural-editor-group-v2/",
+      "originalStoreAndActivationBodiesUnchanged": true
+    },
+    "admission": [
+      "Nil context, nil/unopened Store, complete Store/account/Space binding, canonical StoreID/OperationID, bounded UTF-8 and NUL-free identifiers, existing ambient transactions, and cancelled contexts are rejected before database work as applicable.",
+      "Checkpoint IDs are nonempty, bounded, mutually distinct from each other and the Object; checkpoint and projection digests use canonical lower-case 32-byte hex.",
+      "Parents are nonempty, bounded in count and individual length, strictly sorted and unique. ChangeID is separately distinct from Object, epoch, seed and all parents.",
+      "Raw and payload lengths are checked before canonical JSON construction and ownership copies; SHA values, computed digests, fixed grammar/contract and positive int64 timestamp are validated.",
+      "Fingerprint binds the fixed contract/grammar, full binding, checkpoint, complete parent vector and payload digest. Raw envelope, envelope ChangeID and timestamp intentionally do not participate in retry identity."
+    ],
+    "bounds": {
+      "rawBytes": 1048576,
+      "payloadBytes": 1048576,
+      "encodedStoredBodyBytes": 4194304,
+      "identifierBytes": 1024,
+      "parentCount": 32,
+      "timestamp": "positive int64; exact JSON integer inside an anyenc string body, not an anyenc numeric value"
+    },
+    "canonicalRetention": [
+      "Stored bodies are bounded before JSON decode, reject invalid UTF-8, undergo full field validation, and must equal the complete json.Marshal representation of the decoded concrete struct.",
+      "Whole-body equality rejects unknown and duplicate fields, field-name aliases, extra nested binding fields and noncanonical whitespace without rewriting the retained row.",
+      "A valid canonical body carrying another full binding is a typed collision rather than an implicitly adopted row.",
+      "Store.insert puts the encoded entry in an anyenc string. The int-to-float64 limitation of anyenc numeric values is not used for the entry timestamp."
+    ],
+    "firstEnvelopeAndOwnership": [
+      "Reserve marshals and decodes an owned canonical proposal before awaiting the DB, so later caller mutation cannot change the proposed row.",
+      "On duplicate key, immutable binding/checkpoint/fingerprint/parents/payload identity and complete payload bytes must agree.",
+      "A different valid raw envelope, ChangeID or timestamp on an otherwise identical retry returns the first retained envelope; those retry fields do not replace stored bytes.",
+      "JSON decoding gives owned raw, payload and parent slices; returned and caller-owned buffers are not stored aliases.",
+      "Load performs no durability operation and makes no durability or native-authority claim."
+    ],
+    "failureSemantics": [
+      "Validation, cancellation, ambient-transaction and identity errors return before opening a DB transaction where specified.",
+      "Pre-commit failures leave the outer rollback armed and return no success entry; rollback errors are joined.",
+      "If the full durability barrier fails after logical commit, Reserve returns nil with the failure while preserving the committed first row.",
+      "A later valid retry repeats the durability barrier; Load alone does not turn the prior durability failure into a durable success.",
+      "No test or source path repairs a corrupt private row during read."
+    ]
+  },
+  "fixtureReview": {
+    "database": "Actual disposable anystore database with ReadConcurrency 1, finite cache, registered cleanup, explicit close/reopen and CheckpointFull durability configuration.",
+    "instrumentation": "Wrapper embeds the real DB, counts ReadTx/WriteTx/Flush, delegates normal work, and injects only the declared Flush failure. It requires Flush wait zero, CheckpointFull and no ambient transaction.",
+    "controls": [
+      "Complete first-envelope equality before/after a different raw retry, caller/result mutation, repeated Load and cold reopen.",
+      "Logical row retained after injected post-commit durability failure; retry repeats the barrier and keeps the original envelope.",
+      "Seven otherwise-valid immutable changes recompute hashes/fingerprints and pass validation before reaching typed collision.",
+      "Ambient read/write, ended read, cancellation and nil context reject both Reserve and Load without changing transaction/Flush counters or creating a row.",
+      "Thirty-six constructor/value refusals require expected typed errors and unchanged DB/Flush counters; immutable-constructor cases also exercise the fingerprint constructor.",
+      "Twelve real stored-body corruption/canonicality cases reject without a Flush or repair, after which explicit fixture restoration recovers the canonical original.",
+      "Inclusive raw/payload/identifier/parent/timestamp limits are constructed and checked through actual Reserve and Load calls in source.",
+      "The new namespace coexists with original activation for the same OperationID; a separate operation remains separate and another real Store generation rejects the foreign binding before write/Flush."
+    ],
+    "caveats": [
+      "Opaque fixture labels and envelope/payload bytes are deliberate DATA fixtures. They are not native signed CIDs, ACL, author, current-writer or append evidence.",
+      "The oversized stored-body case is a valid JSON entry followed by whitespace beyond the encoded cap; it proves the corrupt-store cap path, not a valid canonical entry exactly filling 4 MiB.",
+      "Functional source assertions are not measured allocations, successful compilation or executed test evidence."
+    ]
+  },
+  "selection": {
+    "actualGroups": [
+      {
+        "method": "TestStructuralEditorGroupJournalFirstEnvelopeAndColdRead",
+        "children": [],
+        "events": [
+          "TestStructuralEditorGroupJournalFirstEnvelopeAndColdRead"
+        ]
+      },
+      {
+        "method": "TestStructuralEditorGroupJournalDurabilityFailureKeepsFirst",
+        "children": [],
+        "events": [
+          "TestStructuralEditorGroupJournalDurabilityFailureKeepsFirst"
+        ]
+      },
+      {
+        "method": "TestStructuralEditorGroupJournalImmutableCollisions",
+        "children": [
+          "epoch",
+          "seed-activation",
+          "seed-hash",
+          "projection-hash",
+          "parents",
+          "payload",
+          "object"
+        ],
+        "events": [
+          "TestStructuralEditorGroupJournalImmutableCollisions",
+          "TestStructuralEditorGroupJournalImmutableCollisions/epoch",
+          "TestStructuralEditorGroupJournalImmutableCollisions/seed-activation",
+          "TestStructuralEditorGroupJournalImmutableCollisions/seed-hash",
+          "TestStructuralEditorGroupJournalImmutableCollisions/projection-hash",
+          "TestStructuralEditorGroupJournalImmutableCollisions/parents",
+          "TestStructuralEditorGroupJournalImmutableCollisions/payload",
+          "TestStructuralEditorGroupJournalImmutableCollisions/object"
+        ]
+      },
+      {
+        "method": "TestStructuralEditorGroupJournalOwnTransactionAndCancellation",
+        "children": [
+          "ambient-read",
+          "ambient-write",
+          "ended-read",
+          "cancelled",
+          "nil-context"
+        ],
+        "events": [
+          "TestStructuralEditorGroupJournalOwnTransactionAndCancellation",
+          "TestStructuralEditorGroupJournalOwnTransactionAndCancellation/ambient-read",
+          "TestStructuralEditorGroupJournalOwnTransactionAndCancellation/ambient-write",
+          "TestStructuralEditorGroupJournalOwnTransactionAndCancellation/ended-read",
+          "TestStructuralEditorGroupJournalOwnTransactionAndCancellation/cancelled",
+          "TestStructuralEditorGroupJournalOwnTransactionAndCancellation/nil-context"
+        ]
+      },
+      {
+        "method": "TestStructuralEditorGroupJournalBindingAndValueRefusals",
+        "children": [
+          "foreign-store",
+          "foreign-account",
+          "foreign-space",
+          "operation-hex",
+          "object-id-bound",
+          "object-id-nul",
+          "wrong-contract",
+          "wrong-grammar",
+          "fingerprint",
+          "epoch-empty",
+          "epoch-object",
+          "epoch-seed",
+          "epoch-id-bound",
+          "seed-empty",
+          "seed-object",
+          "seed-utf8",
+          "seed-sha",
+          "projection-sha",
+          "parents-empty",
+          "parents-count",
+          "parents-order",
+          "parents-duplicate",
+          "parent-id-bound",
+          "raw-empty",
+          "raw-bound",
+          "raw-digest",
+          "raw-sha-canonical",
+          "payload-empty",
+          "payload-bound",
+          "payload-digest",
+          "change-object",
+          "change-epoch",
+          "change-seed",
+          "change-parent",
+          "timestamp-zero",
+          "timestamp-negative"
+        ],
+        "events": [
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/foreign-store",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/foreign-account",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/foreign-space",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/operation-hex",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/object-id-bound",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/object-id-nul",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/wrong-contract",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/wrong-grammar",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/fingerprint",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/epoch-empty",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/epoch-object",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/epoch-seed",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/epoch-id-bound",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/seed-empty",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/seed-object",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/seed-utf8",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/seed-sha",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/projection-sha",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/parents-empty",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/parents-count",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/parents-order",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/parents-duplicate",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/parent-id-bound",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/raw-empty",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/raw-bound",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/raw-digest",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/raw-sha-canonical",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/payload-empty",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/payload-bound",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/payload-digest",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/change-object",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/change-epoch",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/change-seed",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/change-parent",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/timestamp-zero",
+          "TestStructuralEditorGroupJournalBindingAndValueRefusals/timestamp-negative"
+        ]
+      },
+      {
+        "method": "TestStructuralEditorGroupJournalCanonicalStoredBody",
+        "children": [
+          "unknown-member",
+          "duplicate-member",
+          "case-alias-member",
+          "nested-duplicate-binding",
+          "nested-unknown-binding",
+          "trailing-data",
+          "noncanonical-whitespace",
+          "invalid-utf8",
+          "wrong-contract",
+          "wrong-grammar",
+          "complete-binding",
+          "encoded-store-bound"
+        ],
+        "events": [
+          "TestStructuralEditorGroupJournalCanonicalStoredBody",
+          "TestStructuralEditorGroupJournalCanonicalStoredBody/unknown-member",
+          "TestStructuralEditorGroupJournalCanonicalStoredBody/duplicate-member",
+          "TestStructuralEditorGroupJournalCanonicalStoredBody/case-alias-member",
+          "TestStructuralEditorGroupJournalCanonicalStoredBody/nested-duplicate-binding",
+          "TestStructuralEditorGroupJournalCanonicalStoredBody/nested-unknown-binding",
+          "TestStructuralEditorGroupJournalCanonicalStoredBody/trailing-data",
+          "TestStructuralEditorGroupJournalCanonicalStoredBody/noncanonical-whitespace",
+          "TestStructuralEditorGroupJournalCanonicalStoredBody/invalid-utf8",
+          "TestStructuralEditorGroupJournalCanonicalStoredBody/wrong-contract",
+          "TestStructuralEditorGroupJournalCanonicalStoredBody/wrong-grammar",
+          "TestStructuralEditorGroupJournalCanonicalStoredBody/complete-binding",
+          "TestStructuralEditorGroupJournalCanonicalStoredBody/encoded-store-bound"
+        ]
+      },
+      {
+        "method": "TestStructuralEditorGroupJournalInclusiveLimits",
+        "children": [],
+        "events": [
+          "TestStructuralEditorGroupJournalInclusiveLimits"
+        ]
+      },
+      {
+        "method": "TestStructuralEditorGroupJournalOperationNamespaceAndForeignStore",
+        "children": [],
+        "events": [
+          "TestStructuralEditorGroupJournalOperationNamespaceAndForeignStore"
+        ]
+      }
+    ],
+    "parents": 8,
+    "children": 60,
+    "events": 68,
+    "anchoredFilter": "^(TestStructuralEditorGroupJournalFirstEnvelopeAndColdRead|TestStructuralEditorGroupJournalDurabilityFailureKeepsFirst|TestStructuralEditorGroupJournalImmutableCollisions|TestStructuralEditorGroupJournalOwnTransactionAndCancellation|TestStructuralEditorGroupJournalBindingAndValueRefusals|TestStructuralEditorGroupJournalCanonicalStoredBody|TestStructuralEditorGroupJournalInclusiveLimits|TestStructuralEditorGroupJournalOperationNamespaceAndForeignStore)$",
+    "allExistingActivationMethodsExcluded": [
+      "TestStructuralActivationJournalFirstEnvelopeAndColdRead",
+      "TestStructuralActivationJournalDurabilityFailureKeepsFirstReservation",
+      "TestStructuralActivationJournalCollisionDoesNotReplaceOriginal",
+      "TestStructuralActivationJournalRejectsAmbientAndCancelledTransaction",
+      "TestStructuralActivationJournalRejectsCorruptAndOversizedEntries"
+    ],
+    "skipParallelInitTestMainAbsent": true,
+    "selectionWholeEqual": true
+  },
+  "runtimeStatus": {
+    "all68Events": "NOT_RUN",
+    "parserOrCompilerInvocations": 0,
+    "databaseOrNativeExecutionsByReviewer": 0,
+    "hostCalls": 0,
+    "cacheOrAccountActions": 0,
+    "authorityOrActivationClaim": false
+  },
+  "outsideScope": [
+    "Actual installed dependency-byte closure, package compilation, generated test-main, runtime event results, resource/lifecycle admission and native activation.",
+    "Signed envelope authentication, ACL/current writer, actual epoch/frontier, payload-to-envelope correspondence, native append and status/current projection proof. These remain the Object/native owner's obligations.",
+    "Other journal methods, changes to original Store/activation, and unrelated numeric or transaction reviews."
+  ]
+}
