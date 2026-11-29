@@ -1,0 +1,50 @@
+{
+  "after": {
+    "bytes": 17018,
+    "path": "/var/lib/pinkha-native-assets-publisher-20261129-prepared3/publish_native_inputs.py",
+    "sha256": "059c8c69a294f360a510e8afaefdf6ed20d9fc03a8c2c465020b9f14acaf7668"
+  },
+  "before": {
+    "bytes": 15774,
+    "path": "/var/lib/pinkha-native-assets-publisher-20261129-prepared2/publish_native_inputs.py",
+    "sha256": "51afb2c3f2232cb4e75e9a6c046be450a59d8700cb950d0cc0d9c9e1007a3da4"
+  },
+  "candidateInvocations": 0,
+  "operations": [
+    {
+      "after": "    with Path(p).open(\"xb\") as f:\n        os.fchmod(f.fileno(), 0o644)\n        f.write(b); f.flush(); os.fsync(f.fileno())",
+      "before": "    with Path(p).open(\"xb\") as f:\n        f.write(b); f.flush(); os.fsync(f.fileno())",
+      "label": "explicit-new-json-mode",
+      "offset": 4097
+    },
+    {
+      "after": "        with (root/\"native-provenance.json\").open(\"xb\") as f:\n            os.fchmod(f.fileno(), 0o644)\n            f.write(provenance_raw)",
+      "before": "        with (root/\"native-provenance.json\").open(\"xb\") as f:f.write(provenance_raw)",
+      "label": "explicit-provenance-mode",
+      "offset": 9835
+    },
+    {
+      "after": "        os.link(binary_log,asset,follow_symlinks=False)\n        os.chmod(asset,0o644,follow_symlinks=False)\n        # Only this new owned log/asset inode changes mode; its bytes and\n        # original log path remain exact. The ubuntu-owned parent is0700.\n        repo=",
+      "before": "        os.link(binary_log,asset,follow_symlinks=False)\n        repo=",
+      "label": "explicit-new-owned-hardlink-mode",
+      "offset": 11491
+    },
+    {
+      "after": "        refs=json.loads(run(GH+[\"api\",\"repos/\"+REPO+\"/git/matching-refs/tags/\"+plan[\"releaseTag\"]],\n                            \"verify-absent-native-tag-ref\").read_bytes())\n        require(isinstance(refs,list) and len(refs)<100,\"Bounded matching native refs required\")\n        require(not any(x[\"ref\"]==\"refs/tags/\"+plan[\"releaseTag\"] for x in refs),\n                \"Existing native tag retained; implicit target substitution refused\")\n        body={\"tag_name\":plan[\"releaseTag\"]",
+      "before": "        body={\"tag_name\":plan[\"releaseTag\"]",
+      "label": "existing-tag-without-release-gate",
+      "offset": 12540
+    },
+    {
+      "after": "        created_ref=json.loads(run(GH+[\"api\",\"repos/\"+REPO+\"/git/ref/tags/\"+plan[\"releaseTag\"]],\n                                   \"verify-created-native-tag-ref\").read_bytes())\n        require(created_ref[\"ref\"]==\"refs/tags/\"+plan[\"releaseTag\"]\n                and created_ref[\"object\"][\"type\"]==\"commit\"\n                and created_ref[\"object\"][\"sha\"]==plan[\"publishedSourceSHA\"],\n                \"Created native tag does not resolve to selected published source\")\n        receipt[\"createdTagRef\"]=created_ref\n        receipt[\"releaseID\"]=created[\"id\"];receipt[\"releaseURL\"]=created[\"html_url\"]",
+      "before": "        receipt[\"releaseID\"]=created[\"id\"];receipt[\"releaseURL\"]=created[\"html_url\"]",
+      "label": "created-tag-must-point-to-qualified-source",
+      "offset": 14111
+    }
+  ],
+  "parsedOnly": true,
+  "peerFindingsSource": "/var/lib/pinkha-native-assets-publisher-20261129-independent-peer1/independent-review.json",
+  "schema": "native-publisher-two-peer-finding-fix/1",
+  "sourceReviewPending": true,
+  "wholeForwardAndInversePass": true
+}

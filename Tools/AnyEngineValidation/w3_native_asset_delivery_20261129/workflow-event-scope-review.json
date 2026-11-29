@@ -1,0 +1,1219 @@
+{
+  "schema": "native-library-release-workflow-scope-review/1",
+  "at": "2026-11-29",
+  "candidate": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+  "defaultBranch": "develop",
+  "wholeUniqueWorkflows": 89,
+  "totalBytes": 596096,
+  "workflows": [
+    {
+      "path": ".github/workflows/automerge.yaml",
+      "sha": "f6431cd77fbbcc9582810c11c7c10eef70972491",
+      "ref": "develop",
+      "scopes": [
+        "default",
+        "candidate"
+      ],
+      "bytes": 1111,
+      "events": [],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/branch_build.yaml",
+      "sha": "98a6c70b521feb5b5a720f3c14e2d097bf890da6",
+      "ref": "develop",
+      "scopes": [
+        "default"
+      ],
+      "bytes": 5075,
+      "events": [
+        "workflow_dispatch"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/cla.yml",
+      "sha": "effe2846c316b350ee924fa7ff0f4af71d3985e7",
+      "ref": "develop",
+      "scopes": [
+        "default",
+        "candidate"
+      ],
+      "bytes": 331,
+      "events": [
+        "issue_comment",
+        "pull_request_target"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/claude-code-review.yml",
+      "sha": "20cae5ec7b3891c4e78ee6f45ad38e29d9fb1dcb",
+      "ref": "develop",
+      "scopes": [
+        "default",
+        "candidate"
+      ],
+      "bytes": 3315,
+      "events": [
+        "pull_request"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/claude.yml",
+      "sha": "3e5eca101463317678bc628da1d58204ebb78d8b",
+      "ref": "develop",
+      "scopes": [
+        "default",
+        "candidate"
+      ],
+      "bytes": 2544,
+      "events": [
+        "issue_comment",
+        "pull_request_review_comment",
+        "issues",
+        "pull_request_review"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/dev_build.yaml",
+      "sha": "9b66174e55ea2d7676fe2a11b58593a0b20c491e",
+      "ref": "develop",
+      "scopes": [
+        "default"
+      ],
+      "bytes": 5614,
+      "events": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/generator_checks.yaml",
+      "sha": "5a34d86e9f049eb7d2bb572f2e5e2ae140ebbf0b",
+      "ref": "develop",
+      "scopes": [
+        "default",
+        "candidate"
+      ],
+      "bytes": 3082,
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/ipa.yaml",
+      "sha": "1f3f16c1b8f24d1fa0a2512cca16a6f9d99aaad6",
+      "ref": "develop",
+      "scopes": [
+        "default"
+      ],
+      "bytes": 4580,
+      "events": [
+        "workflow_dispatch",
+        "repository_dispatch"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/license-checks.yml",
+      "sha": "09497d5483e8ba03a9945674c1826102e2d2af9e",
+      "ref": "develop",
+      "scopes": [
+        "default",
+        "candidate"
+      ],
+      "bytes": 3439,
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/link_issue_to_release.yaml",
+      "sha": "0d06849b03a79b783e0be0065cc74d8327c4383b",
+      "ref": "develop",
+      "scopes": [
+        "default",
+        "candidate"
+      ],
+      "bytes": 10681,
+      "events": [
+        "pull_request"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/live-activity-bridge.yml",
+      "sha": "ea4ac0ac050db9dd7dda71e70d0e6dac0ed14164",
+      "ref": "develop",
+      "scopes": [
+        "default"
+      ],
+      "bytes": 1646,
+      "events": [
+        "workflow_run"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pr_tests.yml",
+      "sha": "8178cefd864f3d97d38f6ddd34d447705ea3ba75",
+      "ref": "develop",
+      "scopes": [
+        "default",
+        "candidate"
+      ],
+      "bytes": 5118,
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/release_build.yaml",
+      "sha": "0601a8876c53997bf0b8d0e43eb75d66eaf305c7",
+      "ref": "develop",
+      "scopes": [
+        "default"
+      ],
+      "bytes": 6023,
+      "events": [
+        "workflow_dispatch"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/test_fastlane_build.yaml",
+      "sha": "27f744e5cab1e0637278efd8bfeb778306841ac2",
+      "ref": "develop",
+      "scopes": [
+        "default",
+        "candidate"
+      ],
+      "bytes": 4739,
+      "events": [
+        "workflow_dispatch"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/update_cache.yaml",
+      "sha": "b25478e44b73d3b56760d497cf5539e939b7515f",
+      "ref": "develop",
+      "scopes": [
+        "default",
+        "candidate"
+      ],
+      "bytes": 4467,
+      "events": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/update_middleware.yaml",
+      "sha": "0e34a806c829c0279ab1c6ae850ddfcbcd3e5bed",
+      "ref": "develop",
+      "scopes": [
+        "default",
+        "candidate"
+      ],
+      "bytes": 14733,
+      "events": [
+        "workflow_dispatch",
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/update_middleware_nightly.yaml",
+      "sha": "c90696be1928137d450b6b4b3078b40ec25bcb4e",
+      "ref": "develop",
+      "scopes": [
+        "default",
+        "candidate"
+      ],
+      "bytes": 2276,
+      "events": [
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/branch_build.yaml",
+      "sha": "43143cf9dabffe677ff2b208169e16786da6ab95",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 5249,
+      "events": [
+        "workflow_dispatch"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/dev_build.yaml",
+      "sha": "a0e2d4be49312c6016be75014a20c057ca4925bc",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 5789,
+      "events": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/ipa.yaml",
+      "sha": "ba46aca106d2f6f0d2cff4a66c659063382b5054",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 6719,
+      "events": [
+        "workflow_dispatch",
+        "repository_dispatch"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-any-engine-port.yml",
+      "sha": "95742ceae550780dd8447fa1ba7d159c6b87b2d8",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 86431,
+      "events": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "pushTrigger": "on:\n  push:\n    branches: [codex/any-engine-port-20261119]\n    paths:\n      - 'Modules/PinkhaAnyEngine/**'\n      - 'Modules/PinkhaAnyIntegration/**'\n      - 'Modules/PinkhaAnyRuntime/**'\n      - 'Modules/PinkhaAnyHost/**'\n      - 'Modules/PinkhaAnyHanlin/**'\n      - 'Modules/PinkhaAnyNative/**'\n      - 'NativeApp/**'\n      - 'Modules/PinkhaAnyUI/**'\n      - 'Modules/PinkhaTorahPresentation/**'\n      - 'Anytype/Sources/Pinkha/**'\n      - 'AnyTypeTests/Pinkha/**'\n      - 'docs/any-engine-port/SOURCE_REFACTOR_MAP.json'\n      - 'Modules/PinkhaKit/**'\n      - 'Tools/AnyEnginePort/**'\n      - 'Tools/AnyEngineValidation/**'\n      - '.github/workflows/pinkha-any-engine-port.yml'\n  workflow_dispatch:\n    inputs:\n      validation_scope:\n        description: Full, remaining acceptance, unpassed native UI, or isolated candidate operation read\n        type: choice\n        options: [full, remaining, remaining-native-ui, remaining-native-ui-continuation, candidate-runtime-read]\n        default: full\n      native_artifact_run_id:\n        description: Original native binary producer run for unchanged-source reuse\n        type: string\n        default: ''\n      native_producer_commit:\n        description: Exact original native producer commit\n        type: string\n        default: ''\n      ui_artifact_run_id:\n        description: Original UIKit14 execution run for verified unchanged-source reuse\n        type: string\n        default: ''\n      ui_producer_commit:\n        description: Exact original UIKit14 producer commit\n        type: string\n        default: ''\n      continuation_history:\n        description: Execute the new read-only native history journey after successful continued Custom Type acceptance\n        type: boolean\n        default: true\n      focus_handoff_validation:\n        description: Retain eight unaffected UIKit methods and execute ten affected focus methods before remaining native UI\n        type: boolean\n        default: false"
+    },
+    {
+      "path": ".github/workflows/pinkha-any-native-ui-original-products.yml",
+      "sha": "5c8d9f30f1024b90a5e5a7d01c3f5070186b8623",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 20019,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-any-native-ui-runner-continuation.yml",
+      "sha": "f66cb973abb0fc6ad9d1f526e61aa36c252162ef",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 4292,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-any-native-ui-transition-candidate.yml",
+      "sha": "5028543c969a3d3fbb2a8cbf17e625e4c602e3d4",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 4227,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-authorized-operation-read-packages.yml",
+      "sha": "275b223572ece83fd5fb7df5fd5d76bfbc05e475",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 1705,
+      "events": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-coherent-heart-apple.yml",
+      "sha": "3c5293c01b8f9881a0ee1200270a7ba9fdd09178",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 6520,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-coherent-heart-native.yml",
+      "sha": "f0f2c59aecb0a5826a6dd0801909b576127d9e70",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 5065,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-coherent-heart-peers.yml",
+      "sha": "cec519ebeecc13d6881f73374f52f9fe86ea4fb4",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 5828,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-coherent-original-products.yml",
+      "sha": "b7fd456310b38762d4c1fe518c5a53134693ad94",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 3604,
+      "events": [
+        "workflow_dispatch",
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-current-native-build.yml",
+      "sha": "499421f5373ed6eaf63a324b64ddce0a4a133ff1",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 2206,
+      "events": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "pushTrigger": "on:\n  push:\n    branches: [codex/chatgpt-wave15-final-20261125]\n    paths: [Tools/PinkhaHostedAcceptance/request.json]\n  workflow_dispatch:"
+    },
+    {
+      "path": ".github/workflows/pinkha-current-native-ui-failed.yml",
+      "sha": "819df194264395c8bf18c308ed3b2030f4678001",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 3773,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-current-page154-mounted.yml",
+      "sha": "3ce561c69916f5317b7a701d7dd72f6d4204eca1",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 3369,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-current-release-return-rtl.yml",
+      "sha": "30902cb11fd1813ee448a5dfde7b9f9040bffb6c",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 3337,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-fast-ci.yml",
+      "sha": "d52d2ee18a963c55b240f29e54a5363fb7248e3e",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 18432,
+      "events": [
+        "push"
+      ],
+      "pushTrigger": "on:\n  push:\n    branches:\n      - pinkha/torah-associations-native-ux-persistence-localization-2026-10-20"
+    },
+    {
+      "path": ".github/workflows/pinkha-full-acceptance.yml",
+      "sha": "8e0ed6b3a09232f94c23021000a04e88637ba573",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 9908,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-hanlin-journal-probe.yml",
+      "sha": "a88f2a9011ff55d06e60ffaf6b918b00817bcfc0",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 1462,
+      "events": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-heart-authorized-read-ios.yml",
+      "sha": "bc15dd399ab0ca38182bbb0cc43d91e5aa223aff",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 2973,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-heart-authorized-read-runtime.yml",
+      "sha": "0f4e921dec08f729cf1ff6e676862eb6b52e9ed5",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 3154,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-heart-dependencies.yml",
+      "sha": "0445b33905fe6f42f2ce3aed98ffc6b92834136a",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 2578,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-heart-runtime.yml",
+      "sha": "eea7eedd6156cdd9005f567f5938a09bdb713912",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 2849,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-ipa-only.yml",
+      "sha": "46b675f865941e5dec6b9969a5ea514a357992a0",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 7572,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-loaded-account-arm64-compiler.yml",
+      "sha": "823958381b4fd11cb785ec0714c523186e8ae50d",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 1689,
+      "events": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-loaded-account-arm64-native.yml",
+      "sha": "021b60b332ad2072d074088f8c74565633a1be68",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 2157,
+      "events": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-native-derived.yml",
+      "sha": "8af5ecbdfe4503c69fa6dca252f223a6682a9421",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 9326,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-native-diagnostics.yml",
+      "sha": "17bc1d78ad0618646c5acf3b49fc607b7b778f46",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 4424,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-native-fast-ipa.yml",
+      "sha": "039181f83f06e7c378b221d4056a393b8f8006e3",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 5536,
+      "events": [
+        "workflow_dispatch",
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-native-ipa-fast.yml",
+      "sha": "2b10b1a16194b101380129a7a604a8d894f51169",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 5745,
+      "events": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-owned-simulator-inventory-diagnostic.yml",
+      "sha": "1c3b3d5864aa109851e61b6594f61aa108b9e958",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 3939,
+      "events": [],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-prepared-inline-file-apple.yml",
+      "sha": "42dde9ed3d33bce7d2262b2279d6ecd2737aef6b",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 7804,
+      "events": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-prepared-migration-apple.yml",
+      "sha": "08a7ad70215a088610856d1a91de7ac0543034b2",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 7760,
+      "events": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-related-read-authority.yml",
+      "sha": "2d5e993bad17b1b971ce32aae65a779c9bfc6496",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 3996,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-sdk06-basename-probe.yml",
+      "sha": "aa09c6e4b41efb9d7036070f612a52374f8afc3e",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 1716,
+      "events": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-sdk06-enumeration-probe.yml",
+      "sha": "299895c81c582699e5b22690b60303abc83d9e75",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 1687,
+      "events": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-sdk06-original-native-continuation.yml",
+      "sha": "978e178f1bdd3b15dafc50a018150be7e39973db",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 5027,
+      "events": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-sdk06-projected-components.yml",
+      "sha": "491455204c62ec716b25645bc01745b2d92ec0fb",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 4117,
+      "events": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-sdk06-qualified-continuation.yml",
+      "sha": "ab8ef4d2909b8b9682713b10dcbd7d055570e032",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 4703,
+      "events": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-sdk06-tagged-continuation.yml",
+      "sha": "17326db66748bfd837f89ef04eb60c3377589898",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 4646,
+      "events": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-sdk06-tests.yml",
+      "sha": "4a17cacc8edca67e9a7f95b6180f708a9524da17",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 6134,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-semantic-anchor-native.yml",
+      "sha": "220c2ede2415a700a1661453df54c3f548f8394d",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 5494,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-semantic-page-apple-consumer.yml",
+      "sha": "465d50f4b136e2ecb1ffc0c233b809492f440af1",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 1999,
+      "events": [
+        "workflow_dispatch",
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-semantic-page-apple-mounted.yml",
+      "sha": "ab7f4e609b12bdd90da29502c15fa85c32a68efa",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 2326,
+      "events": [
+        "workflow_dispatch",
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-semantic-page-apple-runtime.yml",
+      "sha": "63c389c0516a34b169e8fd55e0c6471cb14c454b",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 2682,
+      "events": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-semantic-page-startup-warning.yml",
+      "sha": "24a9f4ce206ac1316b00f09a5849fe52422493b2",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 2375,
+      "events": [
+        "workflow_dispatch",
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-simulator-ui27.yml",
+      "sha": "329529ab61626f6eb088bfb2fe15747bd617c261",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 14542,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-t2-account-lifecycle.yml",
+      "sha": "114726702a8fe06488aee6a4c50a39f95d0e6181",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 4671,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-t2-account-rpc.yml",
+      "sha": "7fc3e80ac4890313975099a27925cc2f860deb84",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 5266,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-t2-native-clients.yml",
+      "sha": "77748bd290add1632786fdcc6a17f22c3c571401",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 8860,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-t2-native-operations.yml",
+      "sha": "c20ffdf200af318a6a6c23aa9ee526826aa50847",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 5996,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-t2-native-rpc.yml",
+      "sha": "a408826ca49af661eb6ce5013b180f2df4ae5109",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 5700,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-t2-rpc-lifecycle-races.yml",
+      "sha": "e04873303bbe7111feaed31a879b89d675f0f216",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 5764,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-t2-rpc-space-close.yml",
+      "sha": "32d3acd425644047ac4e5e37d25b1f7e334baac4",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 8447,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-t5-account-pairs.yml",
+      "sha": "9bbb3b52b2cff975d3a24fd20dfdbbe32a7f1f41",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 4048,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-t5-apple-pair.yml",
+      "sha": "2d8765b1e09c5586ca0b8a26f66deda15d94216e",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 7140,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-t5-attachment-runtime.yml",
+      "sha": "195aa609aed159bf7dd847cfe6e924ebf039a773",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 3815,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-t5-compatibility-pairs.yml",
+      "sha": "5a0532e4a08eb15ccb4344bbbb6a512bc5b79c1f",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 3576,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-t5-corrected-ui.yml",
+      "sha": "9eaa7a134b21458951dc1e7f46b286a3f8c9217c",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 5870,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-t5-coverage-proof.yml",
+      "sha": "29dc84e0347a4f3533e0d111f3f66b64d86ef263",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 3040,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-t5-native-attachment.yml",
+      "sha": "03b3d9ac4b7329d53b05756043c197c15a714108",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 3997,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-t5-native-pagination.yml",
+      "sha": "49c447fc316f81f87a0fba2bc968cd1c1dbb03d0",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 8802,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-t5-r05-alias.yml",
+      "sha": "657c4dd18b7fb28d81e94ea6a75557d57e3608b1",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 1433,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-t5-r15-runtime.yml",
+      "sha": "2141488688297c66e2c5c52842caed0baa3dc411",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 3407,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-t5-signed-revocation.yml",
+      "sha": "30627bd43b3b9cc2d5ce46ea2487aa2854bada5d",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 5538,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-tests.yaml",
+      "sha": "bca318a63250ef9c969aabac592acc318501ff40",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 2031,
+      "events": [
+        "push",
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "pushTrigger": "on:\n  push:\n    branches:\n      - 'pinkha/*'\n    paths:\n      - 'Modules/PinkhaKit/**'\n      - 'Anytype/Sources/Pinkha/**'\n      - '.github/workflows/pinkha-tests.yaml'\n  pull_request:\n    paths:\n      - 'Modules/PinkhaKit/**'\n      - 'Anytype/Sources/Pinkha/**'\n      - '.github/workflows/pinkha-tests.yaml'\n  workflow_dispatch:"
+    },
+    {
+      "path": ".github/workflows/pinkha-ui27-release-gate.yml",
+      "sha": "3191a652743f75529a0656c8fd833fad6d3f0836",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 947,
+      "events": [
+        "workflow_call"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha-validation.yml",
+      "sha": "3e3e0e2cf2166f1b3bff7436df32a930371cb9aa",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 5546,
+      "events": [
+        "workflow_dispatch"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/pinkha_t2l_native_probe.yml",
+      "sha": "7ee1cddd62079f391b974544bee14bf4c4194c79",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 10233,
+      "events": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "pushTrigger": "on:\n  push:\n    branches:\n      - pinkha/torah-functional-ui-single-device-2026-10-18\n    paths:\n      - Anytype/Sources/Pinkha/Torah/Storage/**\n      - Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahAssociationPayloadCodec.swift\n      - Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahAssociationRepository.swift\n      - Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahCanonicalAssociations.swift\n      - Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/**\n      - AnyTypeTests/Pinkha/TorahAssociationNativeMiddlewareProbeTests.swift\n      - AnyTypeTests/Pinkha/TorahAssociationNativeRepositoryTests.swift\n  workflow_dispatch:"
+    },
+    {
+      "path": ".github/workflows/pinkha_u10_native_tests.yml",
+      "sha": "401bf536703c6d44daab1c0ca9f70a1f69aa23de",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 20705,
+      "events": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "pushTrigger": "on:\n  push:\n    branches:\n      - pinkha/upstream-u10-validation-2026-10-18\n    paths-ignore:\n      - docs/pinkha/torah-integration/UPSTREAM_U10_VALIDATION_2026-10-18.md\n  workflow_dispatch:"
+    },
+    {
+      "path": ".github/workflows/release_build.yaml",
+      "sha": "1ac147ff05ccf2340f7c764e8345b58fd3003def",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 6197,
+      "events": [
+        "workflow_dispatch"
+      ],
+      "pushTrigger": null
+    },
+    {
+      "path": ".github/workflows/torah-inspector-ipados27.yml",
+      "sha": "5d89439a34f4284b7cceccb780f70ef63587d7a7",
+      "ref": "5b3719d96a7c23b95a534a4d640d4cdf39e4ad85",
+      "scopes": [
+        "candidate"
+      ],
+      "bytes": 49408,
+      "events": [
+        "workflow_dispatch"
+      ],
+      "pushTrigger": null
+    }
+  ],
+  "releaseOrCreateEventHandlers": 0,
+  "pushHandlers": "Every observed push handler has explicit branch filters; none includes tags. Native tag creation is outside those branch-trigger scopes.",
+  "appStorePublicationWorkflowTriggeredByNativePrerelease": false,
+  "workflowMutation": 0,
+  "remaining": "Actual native asset publication remains a separately guarded Root action."
+}

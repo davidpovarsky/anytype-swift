@@ -1,0 +1,57 @@
+--- before/51afb2c3
++++ after/publish_native_inputs.py
+@@ -103,6 +103,7 @@
+ def write(p, value):
+     b = (json.dumps(value, indent=2, sort_keys=True)+"\n").encode()
+     with Path(p).open("xb") as f:
++        os.fchmod(f.fileno(), 0o644)
+         f.write(b); f.flush(); os.fsync(f.fileno())
+     return {"path":str(p),"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()}
+ 
+@@ -186,7 +187,9 @@
+         "originalOwnedHelperSHA256":HELPER_SHA,"overallDeadlineSeconds":3600,"closureReserveSeconds":60,"commands":results}
+     try:
+         write(root/"plan.original.json",plan)
+-        with (root/"native-provenance.json").open("xb") as f:f.write(provenance_raw)
++        with (root/"native-provenance.json").open("xb") as f:
++            os.fchmod(f.fileno(), 0o644)
++            f.write(provenance_raw)
+         with (root/"privacy-review.original.json").open("xb") as f:f.write(privacy_raw)
+         spec=importlib.util.spec_from_file_location("native_publication_original_owned_lifecycle",HELPER)
+         helper=importlib.util.module_from_spec(spec);spec.loader.exec_module(helper)
+@@ -210,6 +213,9 @@
+         # Keep the immutable original command log and create a second owned name;
+         # this uses no duplicate archive allocation and replaces no existing file.
+         os.link(binary_log,asset,follow_symlinks=False)
++        os.chmod(asset,0o644,follow_symlinks=False)
++        # Only this new owned log/asset inode changes mode; its bytes and
++        # original log path remain exact. The ubuntu-owned parent is0700.
+         repo=json.loads(run(GH+["api","repos/"+REPO],"verify-public-repository").read_bytes())
+         require(repo["full_name"]==REPO and repo["private"] is False,"Expected public repository required")
+         commit=json.loads(run(GH+["api","repos/"+REPO+"/git/commits/"+plan["publishedSourceSHA"]],"verify-source-commit").read_bytes())
+@@ -217,6 +223,11 @@
+         releases=json.loads(run(GH+["api","repos/"+REPO+"/releases?per_page=100"],"verify-unused-native-tag").read_bytes())
+         require(isinstance(releases,list) and len(releases)<100,"Complete bounded release list required")
+         require(not any(x["tag_name"]==plan["releaseTag"] for x in releases),"Existing native release retained; overwrite refused")
++        refs=json.loads(run(GH+["api","repos/"+REPO+"/git/matching-refs/tags/"+plan["releaseTag"]],
++                            "verify-absent-native-tag-ref").read_bytes())
++        require(isinstance(refs,list) and len(refs)<100,"Bounded matching native refs required")
++        require(not any(x["ref"]=="refs/tags/"+plan["releaseTag"] for x in refs),
++                "Existing native tag retained; implicit target substitution refused")
+         body={"tag_name":plan["releaseTag"],"target_commitish":plan["publishedSourceSHA"],
+               "name":"Pinkha current dual native library — development input",
+               "body":"Exact qualified e305 simulator and device library inputs for the shared App build. "
+@@ -229,6 +240,13 @@
+                                   "--input",str(root/"release-create.request.json")],"create-native-prerelease").read_bytes())
+         require(created["tag_name"]==plan["releaseTag"] and created["prerelease"] is True
+                 and created["draft"] is False,"Created release identity differs")
++        created_ref=json.loads(run(GH+["api","repos/"+REPO+"/git/ref/tags/"+plan["releaseTag"]],
++                                   "verify-created-native-tag-ref").read_bytes())
++        require(created_ref["ref"]=="refs/tags/"+plan["releaseTag"]
++                and created_ref["object"]["type"]=="commit"
++                and created_ref["object"]["sha"]==plan["publishedSourceSHA"],
++                "Created native tag does not resolve to selected published source")
++        receipt["createdTagRef"]=created_ref
+         receipt["releaseID"]=created["id"];receipt["releaseURL"]=created["html_url"]
+         for name in ("Lib.xcframework.zip","native-provenance.json"):
+             run(GH+["release","upload",plan["releaseTag"],str(root/name),"--repo",REPO],

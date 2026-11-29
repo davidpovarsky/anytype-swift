@@ -1,0 +1,95 @@
+{
+  "actualAssembly": null,
+  "builder": {
+    "bytes": 14109,
+    "path": "/var/lib/pinkha-hosted-native-provenance-20261129-prepared1/build_native_provenance.py",
+    "sha256": "61b62de5fe93c09e71ec9db76addfaae91944b91b91a947a80da65278a3e11f2"
+  },
+  "currentDevice": null,
+  "currentSimulator": {
+    "command": {
+      "bytes": 4253,
+      "path": "/tmp/pinkha-native64-published-controls-evidence-20261129-1/simulator-generation2-actual1/originals/mac-root/evidence-preparation-continuation-2/combined-gomobile-bind.command.json",
+      "sha256": "51f42d9d004059d0408d9c1e82d1ba8f69b162811109a044fa5e21f15ce38543"
+    },
+    "log": {
+      "bytes": 0,
+      "path": "/tmp/pinkha-native64-published-controls-evidence-20261129-1/simulator-generation2-actual1/originals/mac-root/evidence-preparation-continuation-2/combined-gomobile-bind.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "receipt": {
+      "bytes": 246575,
+      "path": "/tmp/pinkha-native64-published-controls-evidence-20261129-1/simulator-generation2-actual1/originals/mac-root/evidence-preparation-continuation-2/receipt.json",
+      "sha256": "e6cdff1f58cc7909ec6608bef505cb80af07fe0a5a4f6c63787d4501c58d1735"
+    }
+  },
+  "hostedEnvelopeKeys": [
+    "schema",
+    "sourceManifestSHA256",
+    "runtimeHelperSHA256",
+    "buildDate",
+    "assembly",
+    "slices"
+  ],
+  "noCurrentDeviceOrAssemblyClaim": true,
+  "noRuntimeOrAppAcceptance": true,
+  "originalByteRecordKeys": [
+    "bytes",
+    "sha256",
+    "base64"
+  ],
+  "planTemplate": {
+    "bytes": 3134,
+    "path": "/var/lib/pinkha-hosted-native-provenance-20261129-prepared1/plan.ready-false.json",
+    "sha256": "5575474df82d0978da6f0bc4ba25da2cfd8de0a9972d497601216085b81c4729"
+  },
+  "readyToExecute": false,
+  "schema": "hosted-native-provenance-collection-recipe/1",
+  "steps": [
+    {
+      "action": "Reuse the three existing canonical simulator originals at their exact pinned paths; no Mac collection or rebuild is needed.",
+      "step": 1
+    },
+    {
+      "action": "When Apple delivers qualified actual device evidence, select only its original producer receipt, exact combined-gomobile-bind command record, and exact original bind log from the completed canonical collection. Rehash whole bodies and bind their full refs; do not fabricate a producer status or use a partial receipt.",
+      "step": 2
+    },
+    {
+      "action": "After the already-peered two-slice assembler actually succeeds and closes all owned groups, retain its complete original receipt and framework-files.json plus the complete native ZIP identity. Bind both original slice receipt hashes, inventories and linker identities.",
+      "step": 3
+    },
+    {
+      "action": "Root reviews the eight exact original bodies for public release. The same closed references form originals and privacyAllowlist. Bind readyToBuildProvenance and privacyReviewApproved only in a separate immutable actual plan; preserve this inactive template.",
+      "step": 4
+    },
+    {
+      "action": "Run this zero-child, no-network provenance builder only after that review and actual data exist.",
+      "additionalOutputAllowanceBytes": 33554432,
+      "argvTemplate": [
+        "/usr/bin/python3",
+        "-B",
+        "/var/lib/pinkha-hosted-native-provenance-20261129-prepared1/build_native_provenance.py",
+        "--plan",
+        "<separately frozen actual plan>",
+        "--plan-sha256",
+        "<whole actual plan SHA256>"
+      ],
+      "children": 0,
+      "internalDeadlineSeconds": 30,
+      "macCalls": 0,
+      "maximumEnvelopeBytes": 16777216,
+      "maximumOriginalBytes": 4194304,
+      "providerDeadlineSeconds": 45,
+      "rootFloorBytes": 671088640,
+      "step": 5
+    },
+    {
+      "action": "Root separately publishes exactly two frozen assets: the actual native framework ZIP and the resulting native-provenance.json. Use the approved release tag prefix pinkha-native-e30582913f15- and retain exact public URL, bytes and SHA256 after download/readback. No token or publisher environment enters either asset.",
+      "step": 6
+    },
+    {
+      "action": "Populate the hosted checked-in request only from those two actual frozen asset identities. The hosted caller rehashes complete downloads and validates the full e305/780/buildDate, original linker receipts, both binaries and complete assembly inventory before any App compilation.",
+      "step": 7
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "allEvidenceReadsNoAtime": true,
+  "before": {
+    "bytes": 15774,
+    "path": "/var/lib/pinkha-native-assets-publisher-20261129-prepared2/publish_native_inputs.py",
+    "sha256": "51afb2c3f2232cb4e75e9a6c046be450a59d8700cb950d0cc0d9c9e1007a3da4"
+  },
+  "candidateInvocations": 0,
+  "closedFindings": [
+    "Exact Git matching-ref absence is checked before release creation; created ref must be the exact tag, direct commit type and selected published SHA before any upload.",
+    "New request and provenance files receive explicit0644 modes regardless of umask.",
+    "Only the newly created binary log/asset shared inode receives0644, with both original names/bytes preserved and private ubuntu-owned0700 parent."
+  ],
+  "diff": {
+    "bytes": 4080,
+    "path": "/var/lib/pinkha-native-assets-publisher-20261129-prepared3/source.diff",
+    "sha256": "9add70e1960ed7d35c82b542e2a4cfa649f6266505ca076205b3aea2dd4d2c81"
+  },
+  "inverse": {
+    "bytes": 3455,
+    "path": "/var/lib/pinkha-native-assets-publisher-20261129-prepared3/full-fix-inverse.json",
+    "sha256": "844fca5f158464ed50c57a631369b73b7e50bd371ee75b25cc41af2823a0d3e8"
+  },
+  "limits": [
+    "Runtime plan, archive/provenance/privacy and actual authorization remain separate inputs.",
+    "No publication, candidate import, command invocation, or Mac action by the peer."
+  ],
+  "operations": 5,
+  "schema": "native-publisher-successor3-independent-delta-peer-v1",
+  "source": {
+    "bytes": 17018,
+    "path": "/var/lib/pinkha-native-assets-publisher-20261129-prepared3/publish_native_inputs.py",
+    "sha256": "059c8c69a294f360a510e8afaefdf6ed20d9fc03a8c2c465020b9f14acaf7668"
+  },
+  "status": "PASS_SCOPED_SOURCE_FIXES",
+  "unchanged": [
+    "Original73bb lifecycle and Oracle-only in-memory FLOOR adaptation",
+    "SSH exact archive/hash/custody route",
+    "512MiB live floor,64MiB reserve,8MiB evidence allowance,3600/60second lifetime",
+    "No-clobber uploads and whole two-asset public readback"
+  ],
+  "unchangedDeclarations": [
+    "require",
+    "physical",
+    "digest",
+    "bound",
+    "original",
+    "remaining",
+    "remote_asset"
+  ],
+  "wholeSequentialForwardAndInverse": true
+}

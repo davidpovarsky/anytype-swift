@@ -1,0 +1,48 @@
+{
+  "allowedRoles": [
+    "assembly.receipt",
+    "assembly.inventory",
+    "simulator.receipt",
+    "simulator.command",
+    "simulator.log",
+    "device.receipt",
+    "device.command",
+    "device.log"
+  ],
+  "assemblyOriginals": null,
+  "candidateInvocations": 0,
+  "deviceOriginals": null,
+  "futureBindingRequiresExactEightReviewedWholeReferences": true,
+  "knownSimulatorCheck": {
+    "bytes": 4414,
+    "path": "/var/lib/pinkha-hosted-native-provenance-20261129-prepared1/known-simulator-source-layout.json",
+    "sha256": "7bb56a3cc7ca16ee2dcc7c0b5a55c71e2611ac34bb87c7ee98ca5133ba4ff1d1"
+  },
+  "knownSimulatorOriginals": {
+    "command": {
+      "bytes": 4253,
+      "path": "/tmp/pinkha-native64-published-controls-evidence-20261129-1/simulator-generation2-actual1/originals/mac-root/evidence-preparation-continuation-2/combined-gomobile-bind.command.json",
+      "sha256": "51f42d9d004059d0408d9c1e82d1ba8f69b162811109a044fa5e21f15ce38543"
+    },
+    "log": {
+      "bytes": 0,
+      "path": "/tmp/pinkha-native64-published-controls-evidence-20261129-1/simulator-generation2-actual1/originals/mac-root/evidence-preparation-continuation-2/combined-gomobile-bind.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "receipt": {
+      "bytes": 246575,
+      "path": "/tmp/pinkha-native64-published-controls-evidence-20261129-1/simulator-generation2-actual1/originals/mac-root/evidence-preparation-continuation-2/receipt.json",
+      "sha256": "e6cdff1f58cc7909ec6608bef505cb80af07fe0a5a4f6c63787d4501c58d1735"
+    }
+  },
+  "policy": [
+    "The public provenance asset contains exactly the eight whole original bodies; no recursive archive or directory inclusion.",
+    "Allowed facts are original build source/linker identity, source qualification, command argv, native product identity, process closure, resource observations and original build log text.",
+    "Build paths and producer host metadata remain literal original evidence. Authentication material, credentials, account content, personal documents, private fixtures and unrelated logs are outside the allowlist.",
+    "No original is redacted or rewritten. Newly bound device and assembly bodies require whole-byte privacy review and exact reference approval; unexpected sensitive data stops publication.",
+    "Automatic field/credential-pattern checks supplement the exact reviewed allowlist; they do not establish general privacy safety."
+  ],
+  "publicationApproved": false,
+  "rawTransportAndOwnerTokensExcluded": true,
+  "schema": "hosted-native-eight-original-privacy-allowlist/1"
+}

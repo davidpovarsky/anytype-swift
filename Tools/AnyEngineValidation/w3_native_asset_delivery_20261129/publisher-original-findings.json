@@ -1,0 +1,86 @@
+{
+  "closedSourceProperties": [
+    "Original73bb Commands is unchanged; publisher changes only the imported module FLOOR value to its explicit Oracle512MiB contract.",
+    "Each command uses original start_new_session ownership, bounded own-group termination/reaping and positive ESRCH closure; no foreign signaling path is added.",
+    "SSH reads exactly the fixed assembled archive, verifies whole bytes/hash and stable before/after/named metadata, and copies it once into an original binary command log.",
+    "Hardlinking the archive retains both names without a second archive allocation.",
+    "No clobber upload flag, deletion, Apple resource mutation, App release or TestFlight path is present.",
+    "Both public assets must have exact names, byte sizes and streamed whole SHA256; HTTPS GitHub/required asset host bounds are enforced.",
+    "Assembly/provenance/privacy bodies are required before any publication. Their real runtime bindings remain outside this source-only review.",
+    "The original512MiB live floor,64MiB reserve, archive/provenance allocation and8MiB evidence allowance are explicit;3600s overall/60s closure and command/readback bounds remain."
+  ],
+  "credentialReads": 0,
+  "execution": false,
+  "findings": [
+    {
+      "actualSourceFact": "The code proves the named commit exists and the tag is absent from the complete release list, but does not read the Git tag reference.",
+      "consequence": "A pre-existing Git tag without a release can select a different commit because target_commitish is ignored for an existing tag; all present response predicates can still pass.",
+      "documentationScope": "List releases excludes ordinary Git tags not attached to releases; Create a release does not use target_commitish for an existing tag.",
+      "id": "release-tag-source-identity",
+      "minimumCorrection": "Require the exact tag reference absent or already bound to the selected source SHA, and verify the created release tag reference resolves to the selected SHA before uploading.",
+      "primaryDocumentation": "https://docs.github.com/en/rest/releases/releases",
+      "severity": "blocking-source-correctness",
+      "sourceLines": [
+        217,
+        219,
+        220,
+        230,
+        238
+      ]
+    },
+    {
+      "actualSourceFact": "The publisher runs as root, changes only the publication directory owner to UID1001/GID1002, and creates request/provenance files plus the hardlinked original archive log with ambient umask.",
+      "consequence": "With umask077 these root-owned0600 files cannot be opened by runuser ubuntu gh --input or release upload. This is a conditional source failure, not an observed invocation.",
+      "id": "ubuntu-reader-file-permissions",
+      "minimumCorrection": "Bind an explicit reviewed creation mode/mask for exactly the new upload/request files and record their identities; preserve the original command-log bytes and account for its shared hardlink inode.",
+      "runtimeUmaskObserved": false,
+      "severity": "blocking-unbound-runtime-prerequisite",
+      "sourceLines": [
+        103,
+        105,
+        180,
+        189,
+        212,
+        227,
+        229
+      ]
+    }
+  ],
+  "limitations": [
+    "This review does not validate a ready plan or authorize publication.",
+    "No actual assembly/archive/privacy/provenance input has been promoted by this source peer.",
+    "The8MiB evidence amount is an admission allowance; originalCommands itself has no independent aggregate log-byte cap. No new enforcement claim is made.",
+    "No candidate invocation/import, upload, repository/tag query, or remote asset readback was performed."
+  ],
+  "macCalls": 0,
+  "repositoryMutations": 0,
+  "schema": "pinkha-native-assets-publisher-independent-source-peer-v1",
+  "selectedSource": {
+    "bytes": 15774,
+    "path": "/var/lib/pinkha-native-assets-publisher-20261129-prepared2/publish_native_inputs.py",
+    "sha256": "51afb2c3f2232cb4e75e9a6c046be450a59d8700cb950d0cc0d9c9e1007a3da4"
+  },
+  "staticReadback": {
+    "candidateExecution": false,
+    "oracleReadsNoAtime": true,
+    "ownerWholeHashRechecked": true,
+    "sourceTopLevelDeclarations": [
+      "require",
+      "physical",
+      "digest",
+      "bound",
+      "original",
+      "write",
+      "remaining",
+      "remote_asset",
+      "main"
+    ],
+    "sourceWholeHashRechecked": true
+  },
+  "status": "SOURCE_BLOCKED_PENDING_TWO_NARROW_FIXES",
+  "unchangedOwnedLifecycle": {
+    "bytes": 63344,
+    "path": "/tmp/pinkha-native64-resource-foreground-controls-20261129-4/owned73bb.py",
+    "sha256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a"
+  }
+}
