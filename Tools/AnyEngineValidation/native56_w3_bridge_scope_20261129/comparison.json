@@ -1,0 +1,567 @@
+{
+  "schema": "pinkha-w1-native56-w3-bridge-static-scope-v1",
+  "status": "SOURCE_MAP_AND_EXISTING_METADATA_COMPARISON_ONLY_NO_SUCCESSOR_RUNTIME_ADMISSION",
+  "sourceStory": {
+    "task": "1220972745449584",
+    "gid": "1220976314707932",
+    "created_at": "2026-11-29T18:51:04.210Z"
+  },
+  "finalIntegration": {
+    "commit": "721f914f0f6540e2f47d49fbc2ae5ae9643d6630",
+    "tree": "27a4017408bc14ae23a2cffb8f49179dccb6027a",
+    "attribution": "exact W3 story; this record does not independently reproduce the final integration tree"
+  },
+  "frozenSelection": {
+    "map": {
+      "gitBlob": "b7fd27ae1e4dc17371d609f35ab0e26a17aa4492",
+      "bytes": 393850,
+      "sha256": "7b5c94e607f51234d0841103d07d66d8770c3fe2bb109e661a9bdd44d796b7f2"
+    },
+    "leaves": 1724,
+    "models": {
+      "SDK": {
+        "gitBlob": "d8a7ef37e08b446ede5ba8fca8869176a39ab022",
+        "bytes": 4305992,
+        "sha256": "308579d30c5a58265af8430e0bef4fa7b115c8efac91ea799b4c765620d5876e"
+      },
+      "ANY": {
+        "gitBlob": "52e907037d00b86916b339eaee6929fd47d6cf5e",
+        "bytes": 6385075,
+        "sha256": "c67c40297a046638989c04e637cb5b2f4c92b3f664a3dce4a09a522391aacab3"
+      }
+    }
+  },
+  "prospectiveMap": {
+    "gitBlob": "7d5972804434eee796b635a20606bcb1d55512e3",
+    "bytes": 412494,
+    "sha256": "0e9f83380b8c569603c2b337b134dbef11b23a1cb99b6e578dd7494f1c526df1",
+    "wholeReadBack": true,
+    "leaves": 1742,
+    "prefixMapping": "strip exactly one prospective any/ prefix"
+  },
+  "summary": {
+    "exactUnchanged": 1721,
+    "changed": 3,
+    "added": 18,
+    "removed": 0,
+    "modeOnlyChanges": 0
+  },
+  "delta": {
+    "prefixMapping": "strip exactly one prospective any/ prefix",
+    "added": [
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/commitguard/prepared_rendition.go",
+        "after": {
+          "bytes": 7254,
+          "sha256": "db4b6ad8d4ae43b9cf478e9c57abcc15e7e7aa045ce876b115a932c1f4fc6b28"
+        },
+        "mode": 384
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/migrationintent/rendition.go",
+        "after": {
+          "bytes": 15621,
+          "sha256": "49dc75deb3b864670f26f698fb5ba10d73d244b9ae2a934a1f07b65332fd0e45"
+        },
+        "mode": 384
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/object/migration_rendition.go",
+        "after": {
+          "bytes": 12671,
+          "sha256": "8814ee33063ef191b2ef9ae73ec1fdb1b3bfdf0c5660a7c5d190f1a20fc61116"
+        },
+        "mode": 384
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/spaceimpl/migration_rendition.go",
+        "after": {
+          "bytes": 11572,
+          "sha256": "98de4c1520b7961aac66d27acd762aef2e15395215269f613d580235adbcb3b4"
+        },
+        "mode": 384
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/spaceobjects/migration_rendition.go",
+        "after": {
+          "bytes": 8139,
+          "sha256": "adf0e89e8d1273bf8fe27cedbd9020c8f5f32f917a1d44fd87ae202982ed7ac8"
+        },
+        "mode": 384
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/space/migration_rendition.go",
+        "after": {
+          "bytes": 2541,
+          "sha256": "6231d5644061e829b2581451e8dced1450dafd8bd98ed35299ab3764a978bd97"
+        },
+        "mode": 384
+      },
+      {
+        "path": "internal/api/pinkha_migration_rendition.go",
+        "after": {
+          "bytes": 1623,
+          "sha256": "7e36c8699a07554568db03dc5f261ce644469ccc42d1c8d4f3ed4f59f779c360"
+        },
+        "mode": 384
+      },
+      {
+        "path": "internal/server/handlers_pinkha_migration_rendition.go",
+        "after": {
+          "bytes": 7952,
+          "sha256": "09be6d954b0c596233238f9ab0ea8683d786de647730fbf5491a873b46f2b4b9"
+        },
+        "mode": 384
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/space/structural_editor_discovery.go",
+        "after": {
+          "bytes": 1055,
+          "sha256": "3e7f87fcc24a6e531d40e1a1c79213a3ce4d38c4eaf22af989d7de041e7957dc"
+        },
+        "mode": 420
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/object/structural_editor_discovery.go",
+        "after": {
+          "bytes": 3132,
+          "sha256": "9a2ff6f04ab04a85b26fbf6a920cb5924d3556df234e2782a4c54dc0f1ec0c5f"
+        },
+        "mode": 420
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/spaceobjects/structural_editor_discovery.go",
+        "after": {
+          "bytes": 2483,
+          "sha256": "e920f9efbfb36e9729425d804a4794a796f7e5405174570b1240baec8942601c"
+        },
+        "mode": 420
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/spaceimpl/structural_editor_discovery.go",
+        "after": {
+          "bytes": 1593,
+          "sha256": "0ed77f340dbb5811665734e7be87d3fa0278ac1910bfc2599cdf1b0ce813b4b2"
+        },
+        "mode": 420
+      },
+      {
+        "path": "internal/editor/structural_keyboard.go",
+        "after": {
+          "bytes": 13141,
+          "sha256": "a4b039a5d83e0241f2e8f35450c4aee256511060121d6dbb8e08a5e1f652a392"
+        },
+        "mode": 420
+      },
+      {
+        "path": "internal/pinkha/migrationnative/structural_keyboard_store_test.go",
+        "after": {
+          "bytes": 12641,
+          "sha256": "3e8842c8f7516b6063b656e30a9fde253d737da56ae815b7a8d1a0b8b44b2d37"
+        },
+        "mode": 420
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/object/structural_editor_discovery_test.go",
+        "after": {
+          "bytes": 3261,
+          "sha256": "0e244e26c8c11b38053de2453b32d1017365f7aada98a44883fbbe467964ef68"
+        },
+        "mode": 420
+      },
+      {
+        "path": "internal/server/handlers_pinkha_structural_test.go",
+        "after": {
+          "bytes": 9206,
+          "sha256": "501121a50731b635ab0db21cb0f3c1ef62ca991438e9af72aceb5a69d7f189ff"
+        },
+        "mode": 420
+      },
+      {
+        "path": "internal/server/handlers_pinkha_structural.go",
+        "after": {
+          "bytes": 15424,
+          "sha256": "7e3d02e3898b8206a5da44b61fdbb2ea0679ec322f3b0879b1fab1521139a8be"
+        },
+        "mode": 420
+      },
+      {
+        "path": "internal/server/handlers_pinkha_structural_bridge_test.go",
+        "after": {
+          "bytes": 6857,
+          "sha256": "3b9eef7b9bdd8930d3030e12fc8fef00372d0f9e8c9eae9e217083775a9d0c90"
+        },
+        "mode": 420
+      }
+    ],
+    "modified": [
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/commitguard/guard.go",
+        "before": {
+          "bytes": 10669,
+          "sha256": "7c1599c8af423ed00661f6f0eb02d429f6313fdf50c1770e1b9546140a00a258"
+        },
+        "after": {
+          "bytes": 11328,
+          "sha256": "e55f754e839707e8b03493bb6e8fdabc5e788743895b06feb365902b75bab990"
+        },
+        "beforeMode": 384,
+        "afterMode": 384
+      },
+      {
+        "path": "internal/server/engine_binding.go",
+        "before": {
+          "bytes": 9246,
+          "sha256": "ae881af5bc244d6814e06b18f2c0e5a03d231479641f0ed29adb31f34e2b777c"
+        },
+        "after": {
+          "bytes": 9582,
+          "sha256": "cb04a4c509fdfc5c1eecfc67cdab15d6bd3d75c73c74f68bf500c367fa50c28d"
+        },
+        "beforeMode": 420,
+        "afterMode": 420
+      },
+      {
+        "path": "internal/server/routes.go",
+        "before": {
+          "bytes": 12555,
+          "sha256": "339f7e0ac87b1a49cc0ac351661c0071be228cdff3c8d9d07f396150c1948af2"
+        },
+        "after": {
+          "bytes": 12717,
+          "sha256": "65d54a72c4cae0984d314f262677e2222a0a84d8a09c51ee386ff04e77234d32"
+        },
+        "beforeMode": 384,
+        "afterMode": 384
+      }
+    ],
+    "removed": []
+  },
+  "impact": [
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/commitguard/guard.go",
+      "kind": "modified",
+      "packagePath": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+      "isTest": false,
+      "commands": [
+        {
+          "moduleContext": "SDK",
+          "target": "github.com/anyproto/any-sync-sdk/internal/object",
+          "selectedEvents": 34,
+          "reason": "existing compiled body changed"
+        },
+        {
+          "moduleContext": "ANY",
+          "target": "github.com/anyproto/any/internal/pinkha/migrationnative",
+          "selectedEvents": 3,
+          "reason": "existing compiled body changed"
+        }
+      ]
+    },
+    {
+      "path": "internal/server/engine_binding.go",
+      "kind": "modified",
+      "packagePath": "github.com/anyproto/any/internal/server",
+      "isTest": false,
+      "commands": []
+    },
+    {
+      "path": "internal/server/routes.go",
+      "kind": "modified",
+      "packagePath": "github.com/anyproto/any/internal/server",
+      "isTest": false,
+      "commands": []
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/commitguard/prepared_rendition.go",
+      "kind": "added",
+      "packagePath": "github.com/anyproto/any-sync-sdk/internal/commitguard",
+      "isTest": false,
+      "commands": [
+        {
+          "moduleContext": "SDK",
+          "target": "github.com/anyproto/any-sync-sdk/internal/object",
+          "selectedEvents": 34,
+          "reason": "new Go source in a compiled package directory; actual build constraints/import closure pending"
+        },
+        {
+          "moduleContext": "ANY",
+          "target": "github.com/anyproto/any/internal/pinkha/migrationnative",
+          "selectedEvents": 3,
+          "reason": "new Go source in a compiled package directory; actual build constraints/import closure pending"
+        }
+      ]
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/migrationintent/rendition.go",
+      "kind": "added",
+      "packagePath": "github.com/anyproto/any-sync-sdk/internal/migrationintent",
+      "isTest": false,
+      "commands": [
+        {
+          "moduleContext": "SDK",
+          "target": "github.com/anyproto/any-sync-sdk/internal/object",
+          "selectedEvents": 34,
+          "reason": "new Go source in a compiled package directory; actual build constraints/import closure pending"
+        },
+        {
+          "moduleContext": "ANY",
+          "target": "github.com/anyproto/any/internal/editor",
+          "selectedEvents": 6,
+          "reason": "new Go source in a compiled package directory; actual build constraints/import closure pending"
+        },
+        {
+          "moduleContext": "ANY",
+          "target": "github.com/anyproto/any/internal/pinkha/migrationnative",
+          "selectedEvents": 3,
+          "reason": "new Go source in a compiled package directory; actual build constraints/import closure pending"
+        }
+      ]
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/object/migration_rendition.go",
+      "kind": "added",
+      "packagePath": "github.com/anyproto/any-sync-sdk/internal/object",
+      "isTest": false,
+      "commands": [
+        {
+          "moduleContext": "SDK",
+          "target": "github.com/anyproto/any-sync-sdk/internal/object",
+          "selectedEvents": 34,
+          "reason": "new Go source in a compiled package directory; actual build constraints/import closure pending"
+        },
+        {
+          "moduleContext": "ANY",
+          "target": "github.com/anyproto/any/internal/pinkha/migrationnative",
+          "selectedEvents": 3,
+          "reason": "new Go source in a compiled package directory; actual build constraints/import closure pending"
+        }
+      ]
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/spaceimpl/migration_rendition.go",
+      "kind": "added",
+      "packagePath": "github.com/anyproto/any-sync-sdk/internal/spaceimpl",
+      "isTest": false,
+      "commands": [
+        {
+          "moduleContext": "ANY",
+          "target": "github.com/anyproto/any/internal/pinkha/migrationnative",
+          "selectedEvents": 3,
+          "reason": "new Go source in a compiled package directory; actual build constraints/import closure pending"
+        }
+      ]
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/spaceobjects/migration_rendition.go",
+      "kind": "added",
+      "packagePath": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+      "isTest": false,
+      "commands": [
+        {
+          "moduleContext": "ANY",
+          "target": "github.com/anyproto/any/internal/pinkha/migrationnative",
+          "selectedEvents": 3,
+          "reason": "new Go source in a compiled package directory; actual build constraints/import closure pending"
+        }
+      ]
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/space/migration_rendition.go",
+      "kind": "added",
+      "packagePath": "github.com/anyproto/any-sync-sdk/space",
+      "isTest": false,
+      "commands": [
+        {
+          "moduleContext": "SDK",
+          "target": "github.com/anyproto/any-sync-sdk/internal/object",
+          "selectedEvents": 34,
+          "reason": "new Go source in a compiled package directory; actual build constraints/import closure pending"
+        },
+        {
+          "moduleContext": "ANY",
+          "target": "github.com/anyproto/any/internal/editor",
+          "selectedEvents": 6,
+          "reason": "new Go source in a compiled package directory; actual build constraints/import closure pending"
+        },
+        {
+          "moduleContext": "ANY",
+          "target": "github.com/anyproto/any/internal/pinkha/migrationnative",
+          "selectedEvents": 3,
+          "reason": "new Go source in a compiled package directory; actual build constraints/import closure pending"
+        }
+      ]
+    },
+    {
+      "path": "internal/api/pinkha_migration_rendition.go",
+      "kind": "added",
+      "packagePath": "github.com/anyproto/any/internal/api",
+      "isTest": false,
+      "commands": [
+        {
+          "moduleContext": "ANY",
+          "target": "github.com/anyproto/any/internal/pinkha/migrationnative",
+          "selectedEvents": 3,
+          "reason": "new Go source in a compiled package directory; actual build constraints/import closure pending"
+        }
+      ]
+    },
+    {
+      "path": "internal/server/handlers_pinkha_migration_rendition.go",
+      "kind": "added",
+      "packagePath": "github.com/anyproto/any/internal/server",
+      "isTest": false,
+      "commands": []
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/space/structural_editor_discovery.go",
+      "kind": "added",
+      "packagePath": "github.com/anyproto/any-sync-sdk/space",
+      "isTest": false,
+      "commands": [
+        {
+          "moduleContext": "SDK",
+          "target": "github.com/anyproto/any-sync-sdk/internal/object",
+          "selectedEvents": 34,
+          "reason": "new Go source in a compiled package directory; actual build constraints/import closure pending"
+        },
+        {
+          "moduleContext": "ANY",
+          "target": "github.com/anyproto/any/internal/editor",
+          "selectedEvents": 6,
+          "reason": "new Go source in a compiled package directory; actual build constraints/import closure pending"
+        },
+        {
+          "moduleContext": "ANY",
+          "target": "github.com/anyproto/any/internal/pinkha/migrationnative",
+          "selectedEvents": 3,
+          "reason": "new Go source in a compiled package directory; actual build constraints/import closure pending"
+        }
+      ]
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/object/structural_editor_discovery.go",
+      "kind": "added",
+      "packagePath": "github.com/anyproto/any-sync-sdk/internal/object",
+      "isTest": false,
+      "commands": [
+        {
+          "moduleContext": "SDK",
+          "target": "github.com/anyproto/any-sync-sdk/internal/object",
+          "selectedEvents": 34,
+          "reason": "new Go source in a compiled package directory; actual build constraints/import closure pending"
+        },
+        {
+          "moduleContext": "ANY",
+          "target": "github.com/anyproto/any/internal/pinkha/migrationnative",
+          "selectedEvents": 3,
+          "reason": "new Go source in a compiled package directory; actual build constraints/import closure pending"
+        }
+      ]
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/spaceobjects/structural_editor_discovery.go",
+      "kind": "added",
+      "packagePath": "github.com/anyproto/any-sync-sdk/internal/spaceobjects",
+      "isTest": false,
+      "commands": [
+        {
+          "moduleContext": "ANY",
+          "target": "github.com/anyproto/any/internal/pinkha/migrationnative",
+          "selectedEvents": 3,
+          "reason": "new Go source in a compiled package directory; actual build constraints/import closure pending"
+        }
+      ]
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/spaceimpl/structural_editor_discovery.go",
+      "kind": "added",
+      "packagePath": "github.com/anyproto/any-sync-sdk/internal/spaceimpl",
+      "isTest": false,
+      "commands": [
+        {
+          "moduleContext": "ANY",
+          "target": "github.com/anyproto/any/internal/pinkha/migrationnative",
+          "selectedEvents": 3,
+          "reason": "new Go source in a compiled package directory; actual build constraints/import closure pending"
+        }
+      ]
+    },
+    {
+      "path": "internal/editor/structural_keyboard.go",
+      "kind": "added",
+      "packagePath": "github.com/anyproto/any/internal/editor",
+      "isTest": false,
+      "commands": [
+        {
+          "moduleContext": "ANY",
+          "target": "github.com/anyproto/any/internal/editor",
+          "selectedEvents": 6,
+          "reason": "new Go source in a compiled package directory; actual build constraints/import closure pending"
+        },
+        {
+          "moduleContext": "ANY",
+          "target": "github.com/anyproto/any/internal/pinkha/migrationnative",
+          "selectedEvents": 3,
+          "reason": "new Go source in a compiled package directory; actual build constraints/import closure pending"
+        }
+      ]
+    },
+    {
+      "path": "internal/pinkha/migrationnative/structural_keyboard_store_test.go",
+      "kind": "added",
+      "packagePath": "github.com/anyproto/any/internal/pinkha/migrationnative",
+      "isTest": true,
+      "commands": [
+        {
+          "moduleContext": "ANY",
+          "target": "github.com/anyproto/any/internal/pinkha/migrationnative",
+          "selectedEvents": 3,
+          "reason": "new test source in selected target directory; collector/template must be recomputed"
+        }
+      ]
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/object/structural_editor_discovery_test.go",
+      "kind": "added",
+      "packagePath": "github.com/anyproto/any-sync-sdk/internal/object",
+      "isTest": true,
+      "commands": [
+        {
+          "moduleContext": "SDK",
+          "target": "github.com/anyproto/any-sync-sdk/internal/object",
+          "selectedEvents": 34,
+          "reason": "new test source in selected target directory; collector/template must be recomputed"
+        }
+      ]
+    },
+    {
+      "path": "internal/server/handlers_pinkha_structural_test.go",
+      "kind": "added",
+      "packagePath": "github.com/anyproto/any/internal/server",
+      "isTest": true,
+      "commands": []
+    },
+    {
+      "path": "internal/server/handlers_pinkha_structural.go",
+      "kind": "added",
+      "packagePath": "github.com/anyproto/any/internal/server",
+      "isTest": false,
+      "commands": []
+    },
+    {
+      "path": "internal/server/handlers_pinkha_structural_bridge_test.go",
+      "kind": "added",
+      "packagePath": "github.com/anyproto/any/internal/server",
+      "isTest": true,
+      "commands": []
+    }
+  ],
+  "boundaries": [
+    "W3's 1730 unchanged + 2 replacements + 10 additions describes its immediate 1732 baseline. This record instead compares the actual frozen W1 1724 map, and preserves the additional prior rendition differences.",
+    "Existing guard.go is a selected compiled body in the SDK and ANY models. New .go paths in a compiled package may change inputs/imports; membership is not inferred as actual metadata without a new qualified description or exact defining build-constraint proof.",
+    "New target test files can change declarations and generated test-main even when the original -run expression remains unchanged. Preserve original selected assertions/events, and qualify only actual changed/dependent metadata and source.",
+    "The current four targets do not compile ANY internal/server. Its changed routes/engine_binding and added HTTP bridge therefore need separate transport coverage; this comparison supplies no compiler/ABI/HTTP/UI/Swift acceptance.",
+    "All Native56 events remain NOT_RUN. This record grants no replay, runtime, active-map update, W3 SDK equality, or inherited acceptance. The concrete owner remains bound to the original 1724 source and qualified models until an explicit coherent successor is reviewed."
+  ]
+}
