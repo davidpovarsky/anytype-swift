@@ -1,0 +1,64 @@
+name: Current Anytype Swift package acceptance
+
+on:
+  workflow_call:
+    inputs:
+      source_sha:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: current-any-swift-packages-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  current-packages-22:
+    runs-on: xcode-27
+    timeout-minutes: 120
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.app/Contents/Developer
+      PYTHONDONTWRITEBYTECODE: '1'
+      EXPECTED_SOURCE_SHA: ${{ inputs.source_sha }}
+    steps:
+      - name: Checkout the exact reviewed Anytype source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha }}
+          fetch-depth: 16
+          persist-credentials: false
+      - name: Checkout the exact current original Hanlin inputs
+        uses: actions/checkout@v4
+        with:
+          repository: davidpovarsky/hanlin-ai
+          ref: 2aeabcff4035ae1c2b2171a884e977faea7005c5
+          path: build/any-current-hanlin-source
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            Packages/HanlinAgentSDK
+            Packages/HanlinPlatform
+            Packages/HanlinPresentationSDK
+            Packages/HanlinMiniAppsBridge
+      - name: Select the original native ARM64 Python contract
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: arm64
+      - name: Resolve exact inputs and run only the current 22 package methods
+        timeout-minutes: 112
+        run: |
+          python3 -B Tools/CurrentAnySwiftAcceptance/run_current_swift.py \
+            --root "$GITHUB_WORKSPACE" \
+            --hanlin-source "$GITHUB_WORKSPACE/build/any-current-hanlin-source" \
+            --source-sha "$EXPECTED_SOURCE_SHA"
+      - name: Preserve complete original source, resolve, test and closure evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pinkha-Current-Any-Swift-22-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/current-any-swift-${{ github.run_id }}-${{ github.run_attempt }}/
+          retention-days: 14
+          if-no-files-found: error

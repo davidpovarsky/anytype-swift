@@ -82,6 +82,7 @@ on:
           - sdk06-tests
           - hanlin-journal-probe
           - editor-host-tests
+          - current-any-swift22
           - wave15-core-tests
           - wave15-component-tests
           - wave15-acceptance
@@ -1172,3 +1173,9 @@ jobs:
         path: ${{ runner.temp }}/pinkha-native-file-peer/public
         if-no-files-found: error
         retention-days: 90
+
+  current-any-swift22:
+    if: ${{ inputs.route == 'current-any-swift22' }}
+    uses: ./.github/workflows/pinkha-current-any-swift-acceptance.yml
+    with:
+      source_sha: ${{ github.sha }}

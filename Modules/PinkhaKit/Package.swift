@@ -17,7 +17,7 @@ let package = Package(
     dependencies: [
         .package(
             url: "https://github.com/davidpovarsky/TorahInspectorKit.git",
-            revision: "414e0d3e95d53509381d233a23fcdd28ef24167a"
+            revision: "6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de"
         )
     ],
     targets: [
