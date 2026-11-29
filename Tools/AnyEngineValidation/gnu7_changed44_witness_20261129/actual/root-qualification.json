@@ -1,0 +1,188 @@
+{
+  "schema": "pinkha-gnu7-changed-four-file-four-link-root-actual-qualification-v1",
+  "status": "EXACT_CURRENT_CHANGED_BYTES_AND_TARGETS_VERIFIED_NO_RUNTIME_REUSE_GRANT",
+  "source": {
+    "gitBlob": "1b744e94582f146c3552f3f0688bfbab0dd5f25e",
+    "bytes": 33378,
+    "sha256": "a347263dec9972168385200147958992fbeec41e6d70731f825c5c1143ecb58d"
+  },
+  "packet": {
+    "gitBlob": "b11b1eaf2f850f81e95c822d06137655784ca88e",
+    "bytes": 8530,
+    "sha256": "7839f0892f0d616dc80dd5f971f19ad35649936cab6cae65eb349bb044ba44c2"
+  },
+  "sourcePeer": {
+    "gitBlob": "4328a3adef07585179d2e061c3538ae1bcc9ceef",
+    "bytes": 3658,
+    "sha256": "07d09aa38afcbd04661290ac1f38325c7b9e213475c1e9292340c9dec1f479bc"
+  },
+  "originals": [
+    {
+      "name": "witness-provider-original.json",
+      "gitBlob": "603f2e5e28cd756af68919bf7967975d53490633",
+      "bytes": 3882,
+      "sha256": "b02d77c31c226a1d9600965e43fa85f06de262d1bcf0c50f7ccee88e2760e299"
+    },
+    {
+      "name": "witness-stdout-frame-original.json",
+      "gitBlob": "73a97ad0fd61506239013ca70865ff2e8be8f822",
+      "bytes": 3480,
+      "sha256": "2a81d11dd858a25c9e7b8672f840a553fcda2289bf04837c1bfe88ad2d32453a"
+    },
+    {
+      "name": "witness-decoded-original.json",
+      "gitBlob": "499973e051368a0986bc8c4596543616c8656bb2",
+      "bytes": 18485,
+      "sha256": "ea3a5af13e2f545078396a4b896c532e8da8bb26d2602c0abf30e2fd1eaa11f9"
+    }
+  ],
+  "provider": {
+    "ok": true,
+    "returncode": 0,
+    "durationSeconds": 0.09,
+    "command": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_5fe5cc4fc0164b5fbc44ad39d664a3f3/gnu7_changed4_file4_link_witness.py"
+    ],
+    "cleanup": true,
+    "explicitTimeoutOrTruncationField": "Not exposed by synchronous provider; no invented field. Complete bounded canonical result, all expected rows, gzip EOF/CRC/ISIZE/wholeSHA qualified."
+  },
+  "frame": {
+    "gzipBytes": 2515,
+    "rawBytes": 18485,
+    "rawSHA256": "ea3a5af13e2f545078396a4b896c532e8da8bb26d2602c0abf30e2fd1eaa11f9",
+    "canonicalBase64": true,
+    "fixedGzipHeader": true,
+    "completeEOFCRCISIZE": true,
+    "canonicalASCIIJSONNoLF": true
+  },
+  "observed": {
+    "completedPasses": 3,
+    "files": 4,
+    "links": 4,
+    "ancestors": 5,
+    "payloadBytesRead": 3691896,
+    "payloadRequestedBytes": 3691900,
+    "readCalls": 64,
+    "readlinkOperations": 4,
+    "targetBytesRead": 77,
+    "namedOpenStatReadOperations": 782,
+    "peakOwnedDescriptors": 6,
+    "seconds": 0.02623763494193554,
+    "descriptorCustody": {
+      "allClosed": true,
+      "closeErrors": [],
+      "ownedDescriptors": 0,
+      "ownedScanners": 0,
+      "uncertainDescriptors": [],
+      "uncertainScannerClose": false
+    },
+    "alarmRestorationErrors": [],
+    "appliedResourceLimits": [
+      {
+        "applied": [
+          "67108864",
+          "67108864"
+        ],
+        "before": [
+          "-1",
+          "-1"
+        ],
+        "hardCeiling": 67108864,
+        "name": "AS",
+        "requested": [
+          "67108864",
+          "67108864"
+        ],
+        "softCeiling": 67108864
+      },
+      {
+        "applied": [
+          "2",
+          "3"
+        ],
+        "before": [
+          "-1",
+          "-1"
+        ],
+        "hardCeiling": 3,
+        "name": "CPU",
+        "requested": [
+          "2",
+          "3"
+        ],
+        "softCeiling": 2
+      },
+      {
+        "applied": [
+          "32",
+          "32"
+        ],
+        "before": [
+          "1024",
+          "524288"
+        ],
+        "hardCeiling": 32,
+        "name": "NOFILE",
+        "requested": [
+          "32",
+          "32"
+        ],
+        "softCeiling": 32
+      },
+      {
+        "applied": [
+          "0",
+          "0"
+        ],
+        "before": [
+          "-1",
+          "-1"
+        ],
+        "hardCeiling": 0,
+        "name": "FSIZE",
+        "requested": [
+          "0",
+          "0"
+        ],
+        "softCeiling": 0
+      },
+      {
+        "applied": [
+          "0",
+          "0"
+        ],
+        "before": [
+          "0",
+          "-1"
+        ],
+        "hardCeiling": 0,
+        "name": "CORE",
+        "requested": [
+          "0",
+          "0"
+        ],
+        "softCeiling": 0
+      }
+    ],
+    "providerProcessLifetimeMaxRSSKiBBefore": 53364,
+    "providerProcessLifetimeMaxRSSKiBAfter": 53364,
+    "rssCounterScope": "Inherited provider process-lifetime high-water mark, not a fresh worker peak."
+  },
+  "exactJoins": "All8 original/current full11 rows, all4 original complete SHA256 values and all4 original target byte sequences and SHA256s joined to pinned projection and the previously qualified originals. Every per-file/per-link initial/open/after/final full11 remains current; all5 ancestors exact. No normalization or atime exception.",
+  "scope": {
+    "zeroGNU": true,
+    "zeroChildren": true,
+    "zeroWrites": true,
+    "zeroNetwork": true,
+    "zeroUnchangedPayload": true,
+    "zeroEnumeration": true,
+    "zeroXattr": true,
+    "zeroOriginal19Replay": true,
+    "causeAttributed": false,
+    "runtimeOrReuseAcceptance": false
+  },
+  "next": "An explicit GNU7 current-refresh capsule can now join genuine23+66+4/4 witnesses while preserving original c34 and old qualifiers. A future runtime owner must recheck current full11 and original capacity/resource/command acceptance; this result alone grants no GNU/test acceptance."
+}
