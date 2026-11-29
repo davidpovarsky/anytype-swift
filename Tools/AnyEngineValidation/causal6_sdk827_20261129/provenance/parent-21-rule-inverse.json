@@ -1,0 +1,502 @@
+{
+  "schema": "pinkha-causal6-sdk827-parent-rebind-whole-inverse-v1",
+  "status": "SOURCE_ONLY_CURRENT_ORIGINAL_CAPTURE_SUCCEEDED_TRANSPORT_QUALIFICATION_PENDING",
+  "basis": {
+    "parent": {
+      "gitBlob": "7847107aac52c000fc3d5cfa1020d895b3a10eaa",
+      "bytes": 72018,
+      "sha256": "7fd5b7e6520c04334494d26a535bda6f134f1a991e7cb4d076e5c73e23ec593d"
+    },
+    "contract": {
+      "gitBlob": "4701e76348e36a00ab0e40995f7df564748c9f1f",
+      "bytes": 29376,
+      "sha256": "ea1c07187f6841a87317ae564a02d90c7e75dd48835751eadc73989fc71c2682"
+    },
+    "rootParentPeer": {
+      "gitBlob": "ff4c19bf0badbdda0afaac1605d3fd1fe584a7db",
+      "bytes": 11310,
+      "sha256": "57748d315fb9fe0b42ba5a8e743c2169274b793ed3db5d1a83e6e39154866e6a"
+    }
+  },
+  "current": {
+    "parent": {
+      "gitBlob": "c327e46fbe28a5bf8b74606629c8f7c757db3124",
+      "bytes": 79761,
+      "sha256": "f9c88c4e4003671f12b9c3fb464387c6a284f8c6528e203255666e046ebba919"
+    },
+    "child": {
+      "gitBlob": "a84ed4f7d28324f5a1cec02a7c99e8f929ab9b81",
+      "bytes": 46618,
+      "sha256": "7b36b193207bc16e235af26f3f11d1287b580a6341d23c38cdf033bd6f523351"
+    },
+    "childInverse": {
+      "gitBlob": "e379ac6d24e42707e28d7e78daf0dba5324676d9",
+      "bytes": 1903,
+      "sha256": "8de6ded26bfcf644489c185a0fa9c08fef73b9f617fd58baa364b1c6a9f69b94"
+    },
+    "controls": {
+      "causal6_boundary.py": {
+        "gitBlob": "a84ed4f7d28324f5a1cec02a7c99e8f929ab9b81",
+        "bytes": 46618,
+        "sha256": "7b36b193207bc16e235af26f3f11d1287b580a6341d23c38cdf033bd6f523351"
+      },
+      "owned_commands.py": {
+        "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+        "bytes": 9527,
+        "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+      },
+      "capture-packet.json": {
+        "gitBlob": "861a113344144117efea6cd24f1227d73123a6b3",
+        "bytes": 807607,
+        "sha256": "50af6e250df0936ded4fad7d2e327136cde2daa4594a228ec792727c2ebd4d3a"
+      },
+      "source-closure.json": {
+        "gitBlob": "1f1ee42e8c845c8e318b59c49817c013106c63d2",
+        "bytes": 557444,
+        "sha256": "f461fbd37b2c2a0d6d0027c73aa1c5a230e6635af8dd9e0f73ac8b7e987fc6dd"
+      },
+      "compiler-model.json": {
+        "gitBlob": "5bdd04fb7bff81e337db95ee66bb4ae7d518b9d0",
+        "bytes": 852857,
+        "sha256": "6ad526a0176d15f045bd3e3c9679545b7fc36b9b20ada37d7f9d3f0d6de0775d"
+      },
+      "capture-original-tool.json": {
+        "gitBlob": "142d3e8f99968dbc3386b228fb97f2de5c3ce09e",
+        "bytes": 2456,
+        "sha256": "72e07a80fb9216f5e9dda0ee3a4674fe529691cc176e08a06c5ef364a8e53acb"
+      }
+    },
+    "captureSource": {
+      "gitBlob": "bca2fbf50baefb2091e0979b1716b152dbe32271",
+      "bytes": 1123377,
+      "sha256": "5b5efdee4c08f9d6d4aa9cac20e548f89895c57ba3dac2d037c589baed42414e"
+    },
+    "captureContract": {
+      "gitBlob": "b3488bb46538605339a00e511a586578810d068b",
+      "bytes": 15871,
+      "sha256": "fcb3597d524ffebb82b3f12d6cce878351a0ec008df30216b55bb92653a81957"
+    },
+    "capturePeer": {
+      "gitBlob": "2033b66efb851b530b925e0cb5e749b88bf068cd",
+      "bytes": 11112,
+      "sha256": "c0d829cafe695047e9cc3a6db5f11a1b925b0141dfa3557b6841e7be7ce2e602"
+    },
+    "captureActualOriginalTool": {
+      "gitBlob": "142d3e8f99968dbc3386b228fb97f2de5c3ce09e",
+      "bytes": 2456,
+      "sha256": "72e07a80fb9216f5e9dda0ee3a4674fe529691cc176e08a06c5ef364a8e53acb"
+    },
+    "captureActualOriginalStdout": {
+      "gitBlob": "84f7000d4cf98390fa8240b7be4c81f43ae97a28",
+      "bytes": 1793,
+      "sha256": "cc9ea51fa703203054b19fdced8ba3fbaabc85a00a87d0293691c67c6df01cab"
+    }
+  },
+  "sourceInverse": {
+    "rules": [
+      {
+        "label": "actual current SDK namespace",
+        "before": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate",
+        "after": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate",
+        "occurrences": 1
+      },
+      {
+        "label": "actual current capture namespace",
+        "before": "CAPTURE_ROOT = Path('/var/lib/pinkha-w1-causal6-component-20261129-inputs1')",
+        "after": "CAPTURE_ROOT = Path('/var/lib/pinkha-w1-causal6-component-20261129-inputs827-1')",
+        "occurrences": 1
+      },
+      {
+        "label": "actual current primary byte pin",
+        "before": "CAPTURE_PRIMARY = {'path':str(CAPTURE_ROOT/'source-inputs.json'),'bytes':886082,'sha256':'45b9854e952b4a60a456aff5f980dca08f9e4da06d11460547e580a8e8b3e78c'}",
+        "after": "CAPTURE_PRIMARY = {'path':str(CAPTURE_ROOT/'source-inputs.json'),'bytes':1434344,'sha256':'161a2e8a0647633d214dc8f8800b0c23aea1a74aabece62fa0ec53edec011bc1'}",
+        "occurrences": 1
+      },
+      {
+        "label": "actual current terminal byte pin",
+        "before": "CAPTURE_TERMINAL = {'path':str(CAPTURE_ROOT/'terminal-candidate.json'),'bytes':726,'sha256':'95d6a872ef5504f44d05c0812b7b660685ac7625b5faa690a517ab0c6cf22b28'}",
+        "after": "CAPTURE_TERMINAL = {'path':str(CAPTURE_ROOT/'terminal-candidate.json'),'bytes':1957,'sha256':'0a960587adf1327342de6b732fec41c7363204031cd70030228e6de61ea0ee7a'}",
+        "occurrences": 1
+      },
+      {
+        "label": "six exact current control pins",
+        "before": "CONTROL_PINS = json.loads(\"{\\\"causal6_boundary.py\\\":{\\\"gitBlob\\\":\\\"3e688f8e43fa9830e61ae3b13376940704298a39\\\",\\\"bytes\\\":46624,\\\"sha256\\\":\\\"224f5001d5acf3315e9beb4f70c3037a4b5ccf96fe1ad8411de271dd02f17a67\\\"},\\\"owned_commands.py\\\":{\\\"gitBlob\\\":\\\"e2155f395e5839ba0f8ed41e1057b9a228415f2c\\\",\\\"bytes\\\":9527,\\\"sha256\\\":\\\"f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56\\\"},\\\"capture-packet.json\\\":{\\\"gitBlob\\\":\\\"280137292df3011ac09c135f760d050a15afe331\\\",\\\"bytes\\\":705705,\\\"sha256\\\":\\\"534e76e6029ea9c5029958d5a9169bdf35a2747a6093202badd89a0f67b73a02\\\"},\\\"source-closure.json\\\":{\\\"gitBlob\\\":\\\"74316079b56ae1f6404c4a0847ce1f6e2debe5da\\\",\\\"bytes\\\":544205,\\\"sha256\\\":\\\"a512a2311423d878335b5c5db1d1eba51a3844a232650995a1b947a8d3defa4c\\\"},\\\"compiler-model.json\\\":{\\\"gitBlob\\\":\\\"cedee32e26767d3cff246288d132428267ac3a95\\\",\\\"bytes\\\":842381,\\\"sha256\\\":\\\"251b5f5dcb8f410d020508c7d8fc4a78deb74204ecc7ee4c1f6bc8ffd708b18c\\\"},\\\"capture-original-tool.json\\\":{\\\"gitBlob\\\":\\\"83b55c12ee408bb7301e860dbfed3d89e500ffe0\\\",\\\"bytes\\\":2194,\\\"sha256\\\":\\\"eb091608f32f7f22a0a4d1853440a8f9c211903cf3394c14514ec1aa593e58ce\\\"}}\")",
+        "after": "CONTROL_PINS = json.loads(\"{\\\"causal6_boundary.py\\\":{\\\"gitBlob\\\":\\\"a84ed4f7d28324f5a1cec02a7c99e8f929ab9b81\\\",\\\"bytes\\\":46618,\\\"sha256\\\":\\\"7b36b193207bc16e235af26f3f11d1287b580a6341d23c38cdf033bd6f523351\\\"},\\\"owned_commands.py\\\":{\\\"gitBlob\\\":\\\"e2155f395e5839ba0f8ed41e1057b9a228415f2c\\\",\\\"bytes\\\":9527,\\\"sha256\\\":\\\"f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56\\\"},\\\"capture-packet.json\\\":{\\\"gitBlob\\\":\\\"861a113344144117efea6cd24f1227d73123a6b3\\\",\\\"bytes\\\":807607,\\\"sha256\\\":\\\"50af6e250df0936ded4fad7d2e327136cde2daa4594a228ec792727c2ebd4d3a\\\"},\\\"source-closure.json\\\":{\\\"gitBlob\\\":\\\"1f1ee42e8c845c8e318b59c49817c013106c63d2\\\",\\\"bytes\\\":557444,\\\"sha256\\\":\\\"f461fbd37b2c2a0d6d0027c73aa1c5a230e6635af8dd9e0f73ac8b7e987fc6dd\\\"},\\\"compiler-model.json\\\":{\\\"gitBlob\\\":\\\"5bdd04fb7bff81e337db95ee66bb4ae7d518b9d0\\\",\\\"bytes\\\":852857,\\\"sha256\\\":\\\"6ad526a0176d15f045bd3e3c9679545b7fc36b9b20ada37d7f9d3f0d6de0775d\\\"},\\\"capture-original-tool.json\\\":{\\\"gitBlob\\\":\\\"142d3e8f99968dbc3386b228fb97f2de5c3ce09e\\\",\\\"bytes\\\":2456,\\\"sha256\\\":\\\"72e07a80fb9216f5e9dda0ee3a4674fe529691cc176e08a06c5ef364a8e53acb\\\"}}\")",
+        "occurrences": 1
+      },
+      {
+        "label": "exact new source invocation",
+        "before": "cap['producerSource']['path'],'--source-bytes','970310','--source-sha256',\n        '6a13889a33ae60dbbca252470dc195e8d088b1055a994ccf43a1fb60855dcc3d',\n        '--source-git-blob','370bb37c71d59d18a4df855a8815c6ca0d22a8fc']",
+        "after": "cap['producerSource']['path'],'--source-bytes','1123377','--source-sha256',\n        '5b5efdee4c08f9d6d4aa9cac20e548f89895c57ba3dac2d037c589baed42414e',\n        '--source-git-blob','bca2fbf50baefb2091e0979b1716b152dbe32271']",
+        "occurrences": 1
+      },
+      {
+        "label": "current pinkha-causal6-source-tool-capture-qualified-stdout-v1",
+        "before": "pinkha-causal6-source-tool-capture-qualified-stdout-v1",
+        "after": "pinkha-causal6-sdk827-delta-source-tool-capture-qualified-stdout-v1",
+        "occurrences": 1
+      },
+      {
+        "label": "current PASS_READONLY_CAUSAL6_SOURCE_TOOL_CAPTURE_NO_COMPILER",
+        "before": "PASS_READONLY_CAUSAL6_SOURCE_TOOL_CAPTURE_NO_COMPILER",
+        "after": "PASS_READONLY_CAUSAL6_SDK827_DELTA_CAPTURE_NO_COMPILER",
+        "occurrences": 1
+      },
+      {
+        "label": "current pinkha-causal6-source-tool-byte-capture-v1",
+        "before": "pinkha-causal6-source-tool-byte-capture-v1",
+        "after": "pinkha-causal6-sdk827-delta-source-tool-byte-capture-v1",
+        "occurrences": 1
+      },
+      {
+        "label": "current pinkha-causal6-source-tool-capture-terminal-v1",
+        "before": "pinkha-causal6-source-tool-capture-terminal-v1",
+        "after": "pinkha-causal6-sdk827-delta-source-tool-capture-terminal-v1",
+        "occurrences": 1
+      },
+      {
+        "label": "actual current capture directory owner",
+        "before": "owner5(CAPTURE_ROOT)==[2049,2897677,16832,0,0]",
+        "after": "owner5(CAPTURE_ROOT)==[2049,2900618,16832,0,0]",
+        "occurrences": 1
+      },
+      {
+        "label": "exact actual current capture counts",
+        "before": "    for key,count in (('knownInputs',2092),('observedInputCount',2101),('sourceCompositionFiles',787),\n                      ('directCompilationFiles',1323),('uniqueSourceFiles',2074),\n                      ('supportingHeaderFiles',1),('goToolFiles',5),('moduleMetadataFiles',12),\n                      ('payloadBytesRead',84277602)):",
+        "after": "    for key,count in (('knownInputs',2132),('observedInputCount',2141),('sourceCompositionFiles',827),\n                      ('directCompilationFiles',1330),('uniqueSourceFiles',2114),\n                      ('supportingHeaderFiles',1),('goToolFiles',5),('moduleMetadataFiles',12),\n                      ('payloadBytesRead',7741799)):",
+        "occurrences": 1
+      },
+      {
+        "label": "precise current admission affirmative",
+        "before": "'allInputMetadataExactBeforeAndAfterRead'",
+        "after": "'allInputMetadataExactBeforeAndAfterAdmission'",
+        "occurrences": 1
+      },
+      {
+        "label": "explicit retained lineage join",
+        "before": "'sdkStagedModeAuthority','transitiveHeaderAuthority'):",
+        "after": "'sdkStagedModeAuthority','transitiveHeaderAuthority','retainedByteEvidence'):",
+        "occurrences": 1
+      },
+      {
+        "label": "current unique captured count",
+        "before": "need(len(rows)==len(cap['inputs'])==2101,'closed unique captured paths')",
+        "after": "need(len(rows)==len(cap['inputs'])==2141,'closed unique captured paths')",
+        "occurrences": 1
+      },
+      {
+        "label": "actual fresh and reused metadata-evidence accounting",
+        "before": "    need(len(cap['includeClosure']['edges'])==66,'qualified finite assembly include closure')",
+        "after": "    need(len(cap['includeClosure']['edges'])==66,'qualified finite assembly include closure')\n    delta=qualify_delta_evidence(cap,term,out,packet,rows)\n    need(delta['freshWholeHashInputs']==829 and delta['retainedBytePinInputs']==1312 and\n         delta['changedMetadataRehashedInputs']==2 and delta['freshPayloadBytesRead']==7741799 and\n         delta['retainedBytePinsRevalidatedBytes']==77050084,\n         'exact actual current capture fresh/reused byte-evidence counters')",
+        "occurrences": 1
+      },
+      {
+        "label": "current audit census",
+        "before": "result={'phase':label,'inputs':2101,'allElevenFieldsExact':True,",
+        "after": "result={'phase':label,'inputs':2141,'allElevenFieldsExact':True,",
+        "occurrences": 1
+      },
+      {
+        "label": "current complete model file count",
+        "before": "len(MODEL['sourceFiles'])==1323",
+        "after": "len(MODEL['sourceFiles'])==1330",
+        "occurrences": 1
+      },
+      {
+        "label": "actual827 source attribution",
+        "before": "'current787 source composition joins'",
+        "after": "'current827 source composition joins'",
+        "occurrences": 1
+      },
+      {
+        "label": "retain delta authority without changing original capture outcome",
+        "before": "'qualifiedOutcome':CAPTURE_STDOUT['status'],'nativeAcceptance':False},",
+        "after": "'qualifiedOutcome':CAPTURE_STDOUT['status'],\n            'deltaAdmission':CAPTURE['deltaAdmission'],'nativeAcceptance':False},",
+        "occurrences": 1
+      },
+      {
+        "label": "current delta evidence qualifier before unchanged parent admission",
+        "before": "def capture_admission(packet):",
+        "after": "def qualify_delta_evidence(cap,term,out,packet,rows):\n    need(cap['retainedByteEvidence']==packet['retainedByteEvidence'],\n         'exact retained byte-evidence lineage')\n    delta=cap['deltaAdmission']\n    evidence=packet['retainedByteEvidence']\n    expected_controls=[evidence['primary'],evidence['terminal'],\n                       packet['sdkStagedModeAuthority']['actualStagedAudit']]\n    recorded=delta['provenanceControls']\n    need(type(recorded) is list and len(recorded)==3 and recorded==term['provenanceControls'] and\n         len({row['path'] for row in recorded})==3,'complete exact provenance control records')\n    records={row['path']:row for row in recorded}\n    bodies=[]\n    control_bytes=0\n    for wanted in expected_controls:\n        now()\n        got=records.get(wanted['path'])\n        need(got is not None and all(got.get(k)==wanted[k] for k in ('path','bytes','sha256','gitBlob')),\n             'pinned provenance control declaration')\n        raw,current=read_whole(wanted['path'],1048576,wanted)\n        need(current['metadata']==got['identity'],'current provenance full eleven fields')\n        need(current['metadata'][2:6]==[33152,0,0,1],'preserved private provenance file')\n        CONTROL_RECORDS[wanted['path']]=current\n        control_bytes+=len(raw)\n        bodies.append(parse(raw))\n    baseline,baseline_terminal,audit=bodies\n    need(control_bytes<=2097152 and control_bytes==delta['provenanceControlBytesRead']==\n         term['provenanceControlBytesRead']==out['provenanceControlBytesRead'],\n         'exact bounded provenance byte accounting')\n    need(baseline['schema']=='pinkha-causal6-source-tool-byte-capture-v1' and\n         baseline['status']=='PROVISIONAL_REQUIRES_ORIGINAL_SUCCESSFUL_JOB_AND_FINAL_STDOUT' and\n         baseline_terminal['schema']=='pinkha-causal6-source-tool-capture-terminal-v1' and\n         pin3(baseline_terminal['primary'])==pin3(evidence['primary']),\n         'actual predecessor remains provisional and fully byte-pinned')\n    prior={r['path']:r for r in baseline['inputs']}\n    need(len(prior)==len(baseline['inputs'])==2101,'unique historical input evidence')\n    need(audit['schema']=='pinkha-sdk827-metadata-exact-source-audit-v1' and\n         audit['currentSDK827Map']==packet['sourceMap']==audit['finalSDK827Map'],\n         'actual complete current source map')\n    staged={r['path']:r for r in audit['staged']}\n    need(len(staged)==len(audit['staged'])==827,'all current staged source rows')\n    need(cap['includeClosure']==baseline['includeClosure'] and\n         cap['headerDirectory']['names']==baseline['headerDirectory']['names']==packet['retainedHeaderNames'],\n         'whole66-edge/67-visited prior assembly proof remains exact')\n    fields=['dev','ino','mode','uid','gid','nlink','size','blocks','atime_ns','mtime_ns','ctime_ns']\n    fresh,reused,refreshed,fresh_bytes,reused_bytes,sdk_count=0,0,0,0,0,0\n    for path,row in rows.items():\n        now()\n        current=row['identity']\n        need(type(current) is list and len(current)==11 and\n             all(type(x) is int and x>=0 for x in current),'complete exact current input identity')\n        mode=row['byteAdmission']\n        old=prior.get(path)\n        if mode=='RETAINED_BYTE_PIN_CURRENT_FULL11_EXACT':\n            need(old is not None and current==old['identity'] and\n                 row['bytes']==old['bytes'] and row['sha256']==old['sha256'] and\n                 row['payloadBytesRead']==0 and 'previousIdentity' not in row and\n                 'changedMetadataFields' not in row,'full11 retained byte-evidence reuse')\n            reused+=1;reused_bytes+=row['bytes']\n        else:\n            need(mode=='FRESH_WHOLE_HASH' and row['payloadBytesRead']==row['bytes'],\n                 'fresh complete input hash accounting')\n            fresh+=1;fresh_bytes+=row['bytes']\n            if old is not None:\n                changed=[fields[i] for i in range(11) if current[i]!=old['identity'][i]]\n                need(changed and row['previousIdentity']==old['identity'] and\n                     row['changedMetadataFields']==changed and row['bytes']==old['bytes'] and\n                     row['sha256']==old['sha256'] and\n                     stat.S_IMODE(current[2])==stat.S_IMODE(old['identity'][2]),\n                     'changed metadata has complete fresh same-byte admission')\n                refreshed+=1\n            else:\n                need('previousIdentity' not in row and 'changedMetadataFields' not in row,\n                     'new physical input has no fabricated prior identity')\n        if old is not None:\n            need(row['retainedByteReceiptSHA256']==evidence['primary']['sha256'],\n                 'exact original whole-byte evidence pin')\n        if row['role']=='sdk-composition':\n            sdk_count+=1\n            origin=staged.get(path)\n            current10=current[:7]+current[8:]\n            need(origin is not None and old is None and mode=='FRESH_WHOLE_HASH' and\n                 row['bytes']==origin['bytes'] and row['sha256']==origin['sha256'] and\n                 current10[:7]+current10[8:]==origin['identity'][:7]+origin['identity'][8:] and\n                 row['historicalStagedIdentity10']==origin['identity'] and\n                 row['historicalStageChangedFields']==(['atime_ns'] if current10[7]!=origin['identity'][7] else []) and\n                 row['freshWholeHashAndCurrentFull11Required'] is True,\n                 'fresh current SDK full11 is distinct from historical producer10')\n    wanted={'freshWholeHashInputs':fresh,'retainedBytePinInputs':reused,\n            'changedMetadataRehashedInputs':refreshed}\n    for key,count in wanted.items():\n        need(type(delta[key]) is int and delta[key]==term[key]==out[key]==count,\n             'exact actual delta input count '+key)\n    need(fresh+reused==len(rows) and sdk_count==827 and fresh>=827 and\n         fresh_bytes==cap['payloadBytesRead']==delta['freshPayloadBytesRead']==term['payloadBytesRead']==out['payloadBytesRead'] and\n         reused_bytes==delta['retainedBytePinsRevalidatedBytes']==term['retainedBytePinsRevalidatedBytes']==out['retainedBytePinsRevalidatedBytes'] and\n         fresh_bytes+reused_bytes==delta['aggregateAdmittedInputBytes']<=packet['limits']['maximumPayloadBytes'],\n         'whole delta byte/count conservation under original cap')\n    for key in ('allNewSDKFilesFreshWholeHashes','currentFull11IncludesAtime',\n                'historicalStage10AtimeIsNotReusedByteAuthority','exactPriorIncludeProofReproduced'):\n        need(delta.get(key) is True,'complete current delta evidence '+key)\n    need(out['allProvenanceControlsFinalFull11Exact'] is True,\n         'original successful capture qualified all current provenance metadata')\n    return {'schema':'pinkha-causal6-current827-delta-admission-v1',\n            'sourceComposition':827,'knownInputs':2132,'observedInputs':len(rows),\n            'freshWholeHashInputs':fresh,'retainedBytePinInputs':reused,\n            'changedMetadataRehashedInputs':refreshed,'freshPayloadBytesRead':fresh_bytes,\n            'retainedBytePinsRevalidatedBytes':reused_bytes,'provenanceControls':recorded,\n            'everyCurrentIdentityFull11':True,'noHistoricalAtimeExceptionForCurrentEquality':True}\n\ndef capture_admission(packet):",
+        "occurrences": 1
+      }
+    ],
+    "application": "Apply each exact before-to-after literal once in order. Reverse by applying after-to-before literals once in reverse order.",
+    "ruleCount": 21,
+    "occurrences": 21,
+    "wholeForward": true,
+    "wholeInverse": true
+  },
+  "functions": {
+    "unchanged": [
+      {
+        "name": "need",
+        "bytes": 81,
+        "sha256": "5eb02baf7f0702214dd661ae3979e54664d2d3b823faad70eeccb325f7bbdea1"
+      },
+      {
+        "name": "now",
+        "bytes": 126,
+        "sha256": "416c38d152f48cd8b15795477f6ea06025516f04e7e57a0badae231dd0777418"
+      },
+      {
+        "name": "interrupted",
+        "bytes": 107,
+        "sha256": "5efb663bc017d08ec86fd4b86f9885446d3209d56e0f10e086266e397b940eee"
+      },
+      {
+        "name": "identity",
+        "bytes": 177,
+        "sha256": "40cd3452860a70b5a0dbd0e67657922aa85fbc5651c6772837f274bfbccfa472"
+      },
+      {
+        "name": "canonical",
+        "bytes": 104,
+        "sha256": "8352f7aef73daee3fa7e42d347fe0fa8b14e5359f07f4f4907d47961f059f31c"
+      },
+      {
+        "name": "unique",
+        "bytes": 147,
+        "sha256": "62442f372c18812b9aeb7e78bc50ab0712b215d18646d1407bbc37bfb8a6b682"
+      },
+      {
+        "name": "parse",
+        "bytes": 182,
+        "sha256": "a2768bcae4777f45cfc5019eaee942b90db356c657ef9b1931431c456814de87"
+      },
+      {
+        "name": "physical",
+        "bytes": 679,
+        "sha256": "3dc30df6cc9d7a97ba1dd0b4acbbe9905f2399470c8358390fa16b2e5fd8e5de"
+      },
+      {
+        "name": "metadata",
+        "bytes": 134,
+        "sha256": "689e2fdd7b9e00e709c94cba363440b2e3cff99a1e4ed111b8041fa273549416"
+      },
+      {
+        "name": "absent",
+        "bytes": 118,
+        "sha256": "59d98930df1dce4af15d0180c7fa46a9af1924223bce170355214959613d6833"
+      },
+      {
+        "name": "read_whole",
+        "bytes": 1322,
+        "sha256": "d272316be495a9e6fcc7233787dfc79a8dbc03b4457d7417f9f3801d37251271"
+      },
+      {
+        "name": "control",
+        "bytes": 208,
+        "sha256": "13ba582824f156e96cba1b0b1d0e57493b9d3c576b680a2fcc4e66d696c63542"
+      },
+      {
+        "name": "pin3",
+        "bytes": 79,
+        "sha256": "b2b903d25585afa62bbf2980160188681f26beaa75400f2e9d8a0ca027bc9ab6"
+      },
+      {
+        "name": "owner5",
+        "bytes": 49,
+        "sha256": "3c5a5d1fc94d9961e993dee1b3943ee6653fbda6f06d172d4e3d08be487a3df6"
+      },
+      {
+        "name": "current_parent",
+        "bytes": 66,
+        "sha256": "7591714752a1b8a87faa57cc22837f09e824faf8c11dc559cc6bb6e4e503747e"
+      },
+      {
+        "name": "memory_available",
+        "bytes": 341,
+        "sha256": "3631084359ef61161997ffec7fcdf3c3483bca399dc172293a62ad2a6cae1b40"
+      },
+      {
+        "name": "rss",
+        "bytes": 184,
+        "sha256": "8b55cf2fe841c213011885c1d4512f8015de376355e3e7572e8bdd8d24719df7"
+      },
+      {
+        "name": "group_rss",
+        "bytes": 1473,
+        "sha256": "00a43161241e40eb48b770ec2eb671184193cc712952c0a743b77143bd9500d0"
+      },
+      {
+        "name": "census",
+        "bytes": 2726,
+        "sha256": "62697c74c2bc4b9c7b3c01c17cb8989a27add3ff8c452e85f0e1ebbf0e369212"
+      },
+      {
+        "name": "root_charge",
+        "bytes": 275,
+        "sha256": "2f6b3a6119782aaf67754461b8dffa3ad5c284d0504412256cc1900a028b243b"
+      },
+      {
+        "name": "resources",
+        "bytes": 2345,
+        "sha256": "ff4b9224cc81145e0643e842e0c95a593f98f4af14930821bb15bbf2f968d9e8"
+      },
+      {
+        "name": "observe",
+        "bytes": 159,
+        "sha256": "e21248d38820e0ee0b4139250108bdb6e00c06d1e9180afc4b953a0c2d15e77f"
+      },
+      {
+        "name": "mkdir_owned",
+        "bytes": 1628,
+        "sha256": "ce928241c30f646434e96d11c24176d6430fdb6a8544d549b61f290a19644604"
+      },
+      {
+        "name": "write_new",
+        "bytes": 2030,
+        "sha256": "1809afc7c9029572d2fd938b76b52022f9909f51793676dbfd1d387380dcfb75"
+      },
+      {
+        "name": "save",
+        "bytes": 75,
+        "sha256": "7078ffb2cfa20852c5bd33ebaa50910350a819655832c98912c6283222068204"
+      },
+      {
+        "name": "digest",
+        "bytes": 68,
+        "sha256": "b33f446c4e42a1237a40b426312ee2e30929eb0046276f02a09ec73e53bbe0c7"
+      },
+      {
+        "name": "base_package",
+        "bytes": 115,
+        "sha256": "e4092f6a651ef7dc1feedb0c129be42e3980b2b5a85b2eaac310325fb860618e"
+      },
+      {
+        "name": "generated_path",
+        "bytes": 437,
+        "sha256": "5da04b48ba04252221c9c3e885bcac947fc59884df56c66cc5c07c6577199b33"
+      },
+      {
+        "name": "generated_read",
+        "bytes": 226,
+        "sha256": "d22997dbc4cacf734bacc2efb0ab0e85d60fd18cc506ff603f85ab708207e690"
+      },
+      {
+        "name": "keep_generated",
+        "bytes": 452,
+        "sha256": "17e372999718b08eba8ce0ca9e55ff10b86ee012e6215eee6ab9c79f0d218f90"
+      },
+      {
+        "name": "parse_events_and_trace",
+        "bytes": 2848,
+        "sha256": "e1927824205654f838505346ae552dd8d701770e3207b75fcbddae1d4c0d9ac4"
+      },
+      {
+        "name": "trace_commands",
+        "bytes": 2627,
+        "sha256": "4e7dcb5374830ac7b4d01c5812ddc5248f84cf3e0411ce6ca3c844eac9a7a6c7"
+      },
+      {
+        "name": "option",
+        "bytes": 353,
+        "sha256": "d91daf5017b0e2d75dfb0d8c312b34e193ba2fe5ab55b4dd7d9c9464a4efcca7"
+      },
+      {
+        "name": "model_for_sources",
+        "bytes": 358,
+        "sha256": "819d0d4ae130228add9a29c3f38a236812ca2375da40145d3e2c0f072823f6a4"
+      },
+      {
+        "name": "import_config",
+        "bytes": 2759,
+        "sha256": "e2deea420ec9316610abde8d24db7cb2ab165e2498e63b66fef50c61a35c564b"
+      },
+      {
+        "name": "testmain_proof",
+        "bytes": 1902,
+        "sha256": "b0d57011b98dd85c17b91cc19cbce94bca3125cf145b0e967cbf971fc16c979a"
+      },
+      {
+        "name": "vet_config",
+        "bytes": 2323,
+        "sha256": "71f858d3da75d3068c0cfe924735702f16de414688914d67ea940821418dbf15"
+      },
+      {
+        "name": "audit_build",
+        "bytes": 7212,
+        "sha256": "886217a693ff83386b7b22be6486f9a5716bd3a53d3505260a64176a89c39c21"
+      },
+      {
+        "name": "parent_mount_check",
+        "bytes": 495,
+        "sha256": "2e07b434ba3e435f674f438de7588e6e3ca667ba3b47a47f5397ceecb2c67b01"
+      },
+      {
+        "name": "boundary_qualification",
+        "bytes": 6812,
+        "sha256": "5231b3439ce4f50dc4ed592d985ac75d365f1d31cb2a76a7525a9e42d094527c"
+      },
+      {
+        "name": "executed_control_audit",
+        "bytes": 422,
+        "sha256": "20fc547a3a2dd1c8a3724b7a3f924aad8c6c1f6ebbdc4ab47ccc8ed5f15fef3d"
+      },
+      {
+        "name": "final_retention",
+        "bytes": 2508,
+        "sha256": "9f161aa8b0424fd8fd011e7f1371b8229e3feb77a8df88374a6a7e7d1d33d4ec"
+      },
+      {
+        "name": "failure_retention",
+        "bytes": 2097,
+        "sha256": "4ae7b1228f887b7ec73bd10468c5f6149194a8534a7db930644a9a17c96200ae"
+      }
+    ],
+    "changed": [
+      "capture_admission",
+      "input_metadata_audit",
+      "main"
+    ],
+    "new": [
+      "qualify_delta_evidence"
+    ]
+  },
+  "scope": {
+    "actualCaptureCounters": {
+      "knownInputs": 2132,
+      "observedInputs": 2141,
+      "freshWholeHashInputs": 829,
+      "retainedBytePinInputs": 1312,
+      "changedMetadataRehashedInputs": 2,
+      "freshPayloadBytesRead": 7741799,
+      "retainedBytePinsRevalidatedBytes": 77050084,
+      "aggregateAdmittedBytes": 84791883,
+      "provenanceBytes": 1606245,
+      "outputOwner": [
+        2049,
+        2900618,
+        16832,
+        0,
+        0
+      ]
+    },
+    "newHelper": "Requalifies the current capture's exact three provenance controls; strictly compares current full11 identities, fresh/reused row authority, complete historical include proof and actual fresh/reused byte accounting. It never rereads the admitted source payload or changes the original capture dict/status.",
+    "unchanged": "Every resource, f9/group lifecycle, compiler/default-vet/test audit, mount/READY/closure, output retention, failure retention and same-PID boundary bootstrap function is byte-identical. Exact six selected methods, 21 generated declarations,15 unselected, CGO1 and no-Cgo causal model remain unchanged.",
+    "currentData": {
+      "packages": 191,
+      "files": 1330,
+      "SDKDirect": 43,
+      "moduleDirect": 339,
+      "gorootDirect": 948,
+      "modules": 13,
+      "ignoredAnalyzerNames": 1580
+    },
+    "controls": {
+      "files": 7,
+      "payloadBytes": 2356270,
+      "provenanceFilesOutsidePREP": 3
+    },
+    "pending": "Root must finish whole actual current capture primary/terminal transport and qualification, review this source delta, and separately admit installation/runtime. No source or behavior acceptance follows from this source checkpoint."
+  },
+  "execution": {
+    "hostCalls": 0,
+    "pythonParse": 0,
+    "parentImports": 0,
+    "compilerInvocations": 0,
+    "testEvents": 0,
+    "installed": false
+  }
+}

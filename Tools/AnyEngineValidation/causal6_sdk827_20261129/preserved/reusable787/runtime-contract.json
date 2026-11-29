@@ -1,0 +1,816 @@
+{
+  "schema": "pinkha-causal6-tmpfs-owner-source-contract-v1",
+  "status": "COMPLETE_REVIEWABLE_SOURCE_DRAFT_NOT_INSTALLED_NOT_RUN",
+  "currentGraphApplicability": "This exact owner is a reusable SDK787/191-record basis. Root/E have separately identified seven added production files in current827 and are deriving actual current827 metadata. No execution, current827 adoption, or silent graph equivalence is authorized by this contract.",
+  "files": [
+    {
+      "path": "qualify_causal6.py",
+      "pin": {
+        "gitBlob": "7847107aac52c000fc3d5cfa1020d895b3a10eaa",
+        "bytes": 72018,
+        "sha256": "7fd5b7e6520c04334494d26a535bda6f134f1a991e7cb4d076e5c73e23ec593d"
+      },
+      "mode": 384
+    },
+    {
+      "path": "causal6_boundary.py",
+      "pin": {
+        "gitBlob": "3e688f8e43fa9830e61ae3b13376940704298a39",
+        "bytes": 46624,
+        "sha256": "224f5001d5acf3315e9beb4f70c3037a4b5ccf96fe1ad8411de271dd02f17a67"
+      },
+      "mode": 384
+    },
+    {
+      "path": "owned_commands.py",
+      "pin": {
+        "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+        "bytes": 9527,
+        "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+      },
+      "mode": 384
+    },
+    {
+      "path": "capture-packet.json",
+      "pin": {
+        "gitBlob": "280137292df3011ac09c135f760d050a15afe331",
+        "bytes": 705705,
+        "sha256": "534e76e6029ea9c5029958d5a9169bdf35a2747a6093202badd89a0f67b73a02"
+      },
+      "mode": 384
+    },
+    {
+      "path": "source-closure.json",
+      "pin": {
+        "gitBlob": "74316079b56ae1f6404c4a0847ce1f6e2debe5da",
+        "bytes": 544205,
+        "sha256": "a512a2311423d878335b5c5db1d1eba51a3844a232650995a1b947a8d3defa4c"
+      },
+      "mode": 384
+    },
+    {
+      "path": "compiler-model.json",
+      "pin": {
+        "gitBlob": "cedee32e26767d3cff246288d132428267ac3a95",
+        "bytes": 842381,
+        "sha256": "251b5f5dcb8f410d020508c7d8fc4a78deb74204ecc7ee4c1f6bc8ffd708b18c"
+      },
+      "mode": 384
+    },
+    {
+      "path": "capture-original-tool.json",
+      "pin": {
+        "gitBlob": "83b55c12ee408bb7301e860dbfed3d89e500ffe0",
+        "bytes": 2194,
+        "sha256": "eb091608f32f7f22a0a4d1853440a8f9c211903cf3394c14514ec1aa593e58ce"
+      },
+      "mode": 384
+    }
+  ],
+  "fileCount": 7,
+  "sourceBytes": 2222654,
+  "paths": {
+    "output": "/var/lib/pinkha-w1-causal6-component-20261129-shm-attempt1",
+    "prep": "/var/lib/pinkha-w1-causal6-component-20261129-shm-preparation1",
+    "build": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt1",
+    "source": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate",
+    "environment": {
+      "CC": "/usr/bin/aarch64-linux-gnu-gcc-13",
+      "CGO_ENABLED": "1",
+      "CXX": "/usr/bin/aarch64-linux-gnu-g++-13",
+      "GOARCH": "arm64",
+      "GOCACHE": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt1/cache",
+      "GOENV": "off",
+      "GOFLAGS": "-mod=readonly",
+      "GOMAXPROCS": "2",
+      "GOMEMLIMIT": "256MiB",
+      "GOMODCACHE": "/root/go/pkg/mod",
+      "GOOS": "linux",
+      "GOPROXY": "off",
+      "GOROOT": "/mnt/development/toolchains/go1.27.4/go",
+      "GOSUMDB": "off",
+      "GOTMPDIR": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt1/work",
+      "GOTOOLCHAIN": "local",
+      "GOWORK": "off",
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "PATH": "/mnt/development/toolchains/go1.27.4/go/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt1/work",
+      "TZ": "UTC",
+      "XDG_CACHE_HOME": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt1/home/cache",
+      "XDG_CONFIG_HOME": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt1/home/config",
+      "GOPATH": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt1/gopath"
+    },
+    "logicalArgv": [
+      "/mnt/development/toolchains/go1.27.4/go/bin/go",
+      "test",
+      "-json",
+      "-x",
+      "-work",
+      "-count=1",
+      "-p=1",
+      "-parallel=1",
+      "-timeout=60s",
+      "-run",
+      "^(TestNativeCausalWindowKeepsForeignParentIdentity|TestNativeCausalWindowRejectsIncompleteOrForgedJoins|TestNativeCausalWindowConcurrentEditorBehindForeignNode|TestNativeCausalWindowPermanentDeleteBehindForeignNode|TestNativeCausalWindowCannotInventActivationAncestry|TestNativeCausalWindowTransactionInputClosureAndBounds)$",
+      "github.com/anyproto/any-sync-sdk/internal/structural"
+    ]
+  },
+  "runtimePrerequisites": {
+    "parentSourcePeer": "PENDING_ROOT",
+    "childScopePeer": {
+      "gitBlob": "31f5fc4955ed42c792bb3cbeabe7e40e0950f077",
+      "bytes": 10055,
+      "sha256": "4038a5fc3f5881b822b99b9990bd7bf9640f085f20eb8b3bbdb9fb8f0989bf6b"
+    },
+    "compilerAuditPeer": "PENDING_C_BOUNDED_SOURCE_SLICE",
+    "sourceInstallation": "NOT_RUN; exclusive seven-file PREP with0600 files/0700 directory, Root-retained actual installer inode is mandatory CLI input",
+    "current827Composition": "PENDING_EXPLICIT_SUCCESSOR_AFTER_ACTUAL_METADATA",
+    "actualOriginalRuntimeJob": "ABSENT",
+    "freshResourceAndOwnershipAdmission": "Mandatory at runtime; no fit claim from historical observation"
+  },
+  "basis": {
+    "tmpfsProposal": {
+      "gitBlob": "1124be42466e68299c3d6af352a72c524514884d",
+      "bytes": 7059,
+      "sha256": "4e4a3f95aa07df30bcc199754e25a00986e5f0a9e279dc6e1d7b4182a8045cc3"
+    },
+    "currentCapturedProposal": {
+      "gitBlob": "66d271bb8254feb8bdc649044a33fb474aa64526",
+      "bytes": 25051,
+      "sha256": "2301934e17034fe838cdd6fa33fffd18173e877dc30cd2899b0156c02be9b94f"
+    },
+    "packet": {
+      "gitBlob": "280137292df3011ac09c135f760d050a15afe331",
+      "bytes": 705705,
+      "sha256": "534e76e6029ea9c5029958d5a9169bdf35a2747a6093202badd89a0f67b73a02"
+    },
+    "sourceCaptureController": {
+      "gitBlob": "370bb37c71d59d18a4df855a8815c6ca0d22a8fc",
+      "bytes": 970310,
+      "sha256": "6a13889a33ae60dbbca252470dc195e8d088b1055a994ccf43a1fb60855dcc3d"
+    },
+    "capturePrimary": {
+      "gitBlob": "53331316e2d8547ccdd6166f1ece280c80787da3",
+      "bytes": 886082,
+      "sha256": "45b9854e952b4a60a456aff5f980dca08f9e4da06d11460547e580a8e8b3e78c"
+    },
+    "captureTerminal": {
+      "gitBlob": "f11311ff0ee98db716fbf5281a3ccd33d5dd7d31",
+      "bytes": 726,
+      "sha256": "95d6a872ef5504f44d05c0812b7b660685ac7625b5faa690a517ab0c6cf22b28"
+    },
+    "captureOriginalTool": {
+      "gitBlob": "83b55c12ee408bb7301e860dbfed3d89e500ffe0",
+      "bytes": 2194,
+      "sha256": "eb091608f32f7f22a0a4d1853440a8f9c211903cf3394c14514ec1aa593e58ce"
+    },
+    "captureRootQualification": {
+      "gitBlob": "ab068fede7ff2da5d8a8354e67a7549e760f735a",
+      "bytes": 10604,
+      "sha256": "d1e1a7b53fdfad8acf78d5c526493b4989eee35b53afa605414e14f67bbc4063"
+    },
+    "rootActualCaptureIsInputQualificationOnly": true,
+    "acceptedReducer15NotReplayed": true
+  },
+  "childSourceDerivation": {
+    "initialDraft": {
+      "gitBlob": "3e760ab81d2b718bcec75ba85eba63f17496ec36",
+      "bytes": 41755,
+      "sha256": "ca7c37878fcdc0734a1d2d609cf3b17fa686ccdfb7c80262593c60062c7bcc81"
+    },
+    "originalNineEditProof": {
+      "gitBlob": "b759f7963b6dac10633b17faaddbd582391c5dc7",
+      "bytes": 17054,
+      "sha256": "befb2b66a11017f6da060d2e51e0d512adeef07ec51194e03335eeb158663244"
+    },
+    "mountedDescriptorPredecessor": {
+      "gitBlob": "49028451e1c8f40417e4262d8376d91a8854a9ea",
+      "bytes": 45073,
+      "sha256": "fa2ff322b1a5280e6511f395aea4d246df85a267a99088c542b54af99a8d69ff"
+    },
+    "threeEditCorrection": {
+      "gitBlob": "2b76a54d61f6b01e1c0af2c44df4824940154ee4",
+      "bytes": 3586,
+      "sha256": "f067755edc279ac5584c9990df01b0963a43aa741376764830051f59bf8f9510"
+    },
+    "findingsPreserved": [
+      "A pre-bind FD retains the old mount; reopen final mounted path for readonly check.",
+      "Inherited SOURCE CWD retained old mount; fchdir to reopened readonly SDK bind and verify fresh '.'.",
+      "The Go fd is reopened on the final readonly GOROOT mount before capability drop/sole exec."
+    ]
+  },
+  "sourceModelDerivation": {
+    "model": {
+      "gitBlob": "cedee32e26767d3cff246288d132428267ac3a95",
+      "bytes": 842381,
+      "sha256": "251b5f5dcb8f410d020508c7d8fc4a78deb74204ecc7ee4c1f6bc8ffd708b18c"
+    },
+    "joins": {
+      "all191MetadataHashesPreviouslyRebuilt": true,
+      "goUnionExact": true,
+      "assemblyUnionExact": true,
+      "headersUnionExact": true,
+      "all7SourcePathsFixed": true,
+      "pureGraph": true,
+      "sourceCount": 1323,
+      "goCount": 1257,
+      "assemblyCount": 60,
+      "headerCount": 6,
+      "modelRows": 191
+    },
+    "metadataBasis": {
+      "closure": {
+        "gitBlob": "74316079b56ae1f6404c4a0847ce1f6e2debe5da",
+        "bytes": 544205,
+        "sha256": "a512a2311423d878335b5c5db1d1eba51a3844a232650995a1b947a8d3defa4c"
+      },
+      "retained594": {
+        "gitBlob": "709decad6e0f1bdaf0d395cd1a7dd8b61f152deb",
+        "bytes": 2241722,
+        "sha256": "b86bde38f5c70b652f85db633976455c0e9b520276f0973fa91321df971109ba"
+      },
+      "fresh12": {
+        "gitBlob": "fd35c2d36617304869930201c77339f9ef16ae52",
+        "bytes": 164366,
+        "sha256": "65a6c9e416fd950e7765dbcd2b7d42fd875f4dfcf7d12bcf4c3a1cbaa7c36127"
+      },
+      "goActionSources": {
+        "goExec": {
+          "gitBlob": "a1647e56a4a681919fa8acf37dea1bce56371c6b",
+          "bytes": 116116,
+          "sha256": "2fb323edc6a7643afd74aa757b01e528f6da4857de5984e8e1e66c461b29b534"
+        },
+        "goGC": {
+          "gitBlob": "83d971ca21ad528cac162aad5c9fa823f2edc802",
+          "bytes": 25133,
+          "sha256": "769c91042718a0a1899f16b7c43338641b743b122942dcdb707124571bc9c4fb"
+        },
+        "goLoadTest": {
+          "gitBlob": "8453cb2dc020b11efda7993355f64ed2db4b2863",
+          "bytes": 27414,
+          "sha256": "390bda50ce1c632b32cca052b58c85f74054f4bec1ba4c68832eca440059f6d8"
+        }
+      },
+      "goTest": {
+        "gitBlob": "2473c243e311599b123fdd358953944c8e48f679",
+        "bytes": 81728,
+        "sha256": "ce0bfdd1686ff4d58fd013848066a27b509d76ada665712fbb2746d101537172"
+      }
+    },
+    "canonicalDescriptionEncoder": "Recursively sorted compact ensure_ascii JSON plus LF, exact191 whole description hashes; raw source metadata nanoseconds never pass through this derivation.",
+    "ignoredAnalyzerInputs": {
+      "uniquePaths": 1580,
+      "byteQualification": false,
+      "compiledInputs": false,
+      "source": "Exact retained metadata names; default vet preserved. No hermetic analyzer/resolver I/O claim."
+    }
+  },
+  "owner": {
+    "source": {
+      "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+      "bytes": 9527,
+      "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+    },
+    "unchangedWholeBytes": true,
+    "oneRunCall": true,
+    "normalExit0": true,
+    "forcedCleanupAccepted": false,
+    "signalsAccepted": false,
+    "cleanupErrorsAccepted": false,
+    "oldPIDProbing": false,
+    "groupRSS": "Only while current f9 leader is unreaped and row exitCode is absent; no PID probe after exit/positive absence."
+  },
+  "resourcePolicy": {
+    "newPolicy": true,
+    "fitClaim": false,
+    "root": {
+      "initialFreeBytes": 1107296256,
+      "liveFreeBytes": 1073741824,
+      "ownedAllocationCapBytes": 33554432,
+      "finalReceiptReserveInsideCapBytes": 1048576,
+      "unchangedFromDEVProposal": true
+    },
+    "tmpfs": {
+      "mountPoint": "/dev/shm",
+      "ownedAllocationCapBytes": 805306368,
+      "initialAvailableBytes": 939524096,
+      "liveAvailableBytes": 134217728,
+      "maximumOwnedEntries": 20000,
+      "initialAvailableInodes": 24096,
+      "liveAvailableInodes": 4096,
+      "charge": "All owned cache/work/config/GOPATH files, generated main/importcfg/test executable and all owned directories/root; charge max(logical bytes, allocated blocks) for every ordinary entry. No old/shared cache or uncharged side output.",
+      "namespace": "Require the reported physical root owner, tmpfs type and mount identity/flags again before effects and after closure; refuse a noexec mount rather than remounting it globally. Fresh 0700 owned child only. No mount, cleanup or metadata change to the shared parent.",
+      "reservation": "Before first mkdir, reserve the entire 768MiB new output cap plus 128MiB mount-wide live free space. Sampling enforces both total owned charge and shared mount free-space floor; foreign allocations may cause refusal."
+    },
+    "memory": {
+      "initialAvailableBytes": 2952790016,
+      "initialFormula": "1GiB live +768MiB tmpfs allocation +768MiB owned child-group RSS +256MiB parent address-space reserve",
+      "liveAvailableBytes": 1073741824,
+      "maximumSampledOwnedGroupRSSBytes": 805306368,
+      "parentAddressSpaceBytes": 268435456,
+      "childAddressSpaceBytes": 4294967296,
+      "maximumSampledCombinedChargeBytes": 1879048192,
+      "combinedFormula": "ownedTmpfsChargedBytes + current owned-group RSS bytes + current parent RSS bytes",
+      "policy": "Enforce individual caps and the combined sampled charge, plus the live MemAvailable floor. Possible double counting of file-backed pages is conservative. This is not a hard kernel memory reservation or a full kernel-overhead measurement; unchanged process resource limits and fail-closed live samples remain mandatory."
+    },
+    "development": {
+      "writes": 0,
+      "observedOnly": true,
+      "noTransferredNativeGate": true
+    },
+    "time": {
+      "mainSeconds": 600,
+      "commandSeconds": 540,
+      "testBinarySeconds": 60,
+      "finalSeconds": 30,
+      "absoluteSeconds": 660,
+      "outerSeconds": 700,
+      "automaticRetry": false
+    },
+    "otherLimits": "Original ac14 log16MiB, parent64FD, child256FD, childfile128MiB, no core, ROOT4096 entries, bounded incremental census and output persistence remain unchanged."
+  },
+  "parentHardLimitInterface": {
+    "softAddressSpace": 268435456,
+    "hardAddressSpace": 4294967296,
+    "softFD": 64,
+    "hardFD": 256,
+    "hardFile": 134217728,
+    "childReason": "Child drops capabilities before setting4GiB/256FD/128MiB limits. Parent retains its256MiB/64FD soft limits."
+  },
+  "cli": {
+    "controllerPath": "/var/lib/pinkha-w1-causal6-component-20261129-shm-preparation1/qualify_causal6.py",
+    "mandatoryFlags": [
+      "--source-bytes",
+      "--source-sha256",
+      "--source-git-blob",
+      "--preparation-inode"
+    ],
+    "sourcePins": "Exact current whole controller bytes/SHA/Git; no missing or wildcard self pin.",
+    "preparationInode": "Exact actual new installer inode, alongside fixed rootFS device2049 and mode0700 uid/gid0; not invented in source.",
+    "outerSeconds": 700,
+    "entry": "Root must invoke isolated Python -I -B on the exact installed source. No shell, compiler action, or native source adoption is performed by this publication."
+  },
+  "logicalCommand": [
+    "/mnt/development/toolchains/go1.27.4/go/bin/go",
+    "test",
+    "-json",
+    "-x",
+    "-work",
+    "-count=1",
+    "-p=1",
+    "-parallel=1",
+    "-timeout=60s",
+    "-run",
+    "^(TestNativeCausalWindowKeepsForeignParentIdentity|TestNativeCausalWindowRejectsIncompleteOrForgedJoins|TestNativeCausalWindowConcurrentEditorBehindForeignNode|TestNativeCausalWindowPermanentDeleteBehindForeignNode|TestNativeCausalWindowCannotInventActivationAncestry|TestNativeCausalWindowTransactionInputClosureAndBounds)$",
+    "github.com/anyproto/any-sync-sdk/internal/structural"
+  ],
+  "environmentPolicy": {
+    "exactFixedKeys": {
+      "CC": "/usr/bin/aarch64-linux-gnu-gcc-13",
+      "CGO_ENABLED": "1",
+      "CXX": "/usr/bin/aarch64-linux-gnu-g++-13",
+      "GOARCH": "arm64",
+      "GOCACHE": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt1/cache",
+      "GOENV": "off",
+      "GOFLAGS": "-mod=readonly",
+      "GOMAXPROCS": "2",
+      "GOMEMLIMIT": "256MiB",
+      "GOMODCACHE": "/root/go/pkg/mod",
+      "GOOS": "linux",
+      "GOPROXY": "off",
+      "GOROOT": "/mnt/development/toolchains/go1.27.4/go",
+      "GOSUMDB": "off",
+      "GOTMPDIR": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt1/work",
+      "GOTOOLCHAIN": "local",
+      "GOWORK": "off",
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "PATH": "/mnt/development/toolchains/go1.27.4/go/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt1/work",
+      "TZ": "UTC",
+      "XDG_CACHE_HOME": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt1/home/cache",
+      "XDG_CONFIG_HOME": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt1/home/config",
+      "GOPATH": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt1/gopath"
+    },
+    "HOME": "Original caller HOME may be retained verbatim, never repurposed.",
+    "CGO": "CGO_ENABLED remains1; the787 model has no Cgo/external-tool inputs. Current827 must be checked independently.",
+    "goVet": "No override. Target flags exactly current Go default12; standard-library defaults exactly -unsafeptr=false/-unreachable=false from genuine primary exec.go.",
+    "cache": "Fresh empty private tmpfs cache/work/GOPATH/config only. No retained/shared/native/failed-upper lower or mutable reuse."
+  },
+  "childRequest": {
+    "schema": "pinkha-causal6-no-egress-request-v1",
+    "path": "/var/lib/pinkha-w1-causal6-component-20261129-shm-attempt1/request.json",
+    "exactFields": [
+      "schema",
+      "wrapperSource",
+      "logicalArgv",
+      "environment",
+      "parentNamespaces",
+      "parentProcess",
+      "sourceRoots",
+      "ownedDirectories",
+      "driver",
+      "python",
+      "library",
+      "capturePrimary",
+      "captureTerminal",
+      "captureOriginalTool",
+      "tmpfsParent",
+      "parentMountinfoSHA256"
+    ],
+    "owner": "Existing f9 start_new_session owner; stdin DEVNULL and stderr same regular original.log as stdout.",
+    "bootstrap": {
+      "source": "import os,sys,stat,hashlib\np=sys.argv[1];n=int(sys.argv[2]);h=sys.argv[3]\nassert sys.flags.isolated==1 and sys.dont_write_bytecode and 0<n<=131072\nassert p=='/var/lib/pinkha-w1-causal6-component-20261129-shm-preparation1/causal6_boundary.py'\ndef ident(s):\n return [s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_nlink,s.st_size,s.st_blocks,s.st_atime_ns,s.st_mtime_ns,s.st_ctime_ns]\nd=os.open('/',os.O_PATH|os.O_DIRECTORY|os.O_CLOEXEC)\ntry:\n for part in p.split('/')[1:-1]:\n  q=os.open(part,os.O_PATH|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=d);os.close(d);d=q\n f=os.open(p.rsplit('/',1)[1],os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC,dir_fd=d)\n try:\n  m=ident(os.fstat(f));assert m[2:7]==[33152,0,0,1,n]\n  a=[];total=0\n  while True:\n   b=os.read(f,min(65536,n+1-total))\n   if not b: break\n   total+=len(b);assert total<=n;a.append(b)\n  raw=b''.join(a)\n  assert len(raw)==n and hashlib.sha256(raw).hexdigest()==h and ident(os.fstat(f))==m\n  assert ident(os.stat(p.rsplit('/',1)[1],dir_fd=d,follow_symlinks=False))==m\n finally: os.close(f)\nfinally: os.close(d)\nsys.argv=[p,*sys.argv[4:]]\nexec(compile(raw,p,'exec'),{'__name__':'__main__','__file__':p})\n",
+      "bytes": 1172,
+      "sha256": "2f92a573ea094cf0013f1c5ae8aae53a0891ee3589c9b612a18ed64101ab5d22"
+    },
+    "requestAndSourcePinsRequired": true,
+    "readyMaximumBytes": 65536
+  },
+  "boundary": {
+    "setupSeconds": 10,
+    "newNamespaces": [
+      "mnt",
+      "net"
+    ],
+    "unmodifiedNamespaces": [
+      "user",
+      "pid",
+      "ipc",
+      "uts",
+      "cgroup"
+    ],
+    "sourceMounts": [
+      "SDK RO noexec",
+      "module RO noexec",
+      "GOROOT RO executable",
+      "PREP RO noexec"
+    ],
+    "freshBuildBind": "Same qualified tmpfs inode/dev, private executable noatime; never a parent/global remount.",
+    "socketPolicy": "Every socket/socketpair family denied; no loopback exception. Only DOWN lo and no usable routes.",
+    "actualNegativeControls": 15,
+    "syscallRules": {
+      "rules": [
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "setns"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "unshare"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "mount"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "umount2"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "move_mount"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "open_tree"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "fsopen"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "fsconfig"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "fsmount"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "fspick"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "mount_setattr"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "ptrace"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "process_vm_readv"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "process_vm_writev"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "pidfd_getfd"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "open_by_handle_at"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "bpf"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "io_uring_setup"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "io_uring_enter"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "io_uring_register"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "capset"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "setsid"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "setpgid"
+        },
+        {
+          "comparisons": [],
+          "errno": 38,
+          "syscall": "clone3"
+        },
+        {
+          "comparisons": [
+            [
+              0,
+              7,
+              128,
+              128
+            ]
+          ],
+          "errno": 1,
+          "syscall": "clone"
+        },
+        {
+          "comparisons": [
+            [
+              0,
+              7,
+              131072,
+              131072
+            ]
+          ],
+          "errno": 1,
+          "syscall": "clone"
+        },
+        {
+          "comparisons": [
+            [
+              0,
+              7,
+              33554432,
+              33554432
+            ]
+          ],
+          "errno": 1,
+          "syscall": "clone"
+        },
+        {
+          "comparisons": [
+            [
+              0,
+              7,
+              67108864,
+              67108864
+            ]
+          ],
+          "errno": 1,
+          "syscall": "clone"
+        },
+        {
+          "comparisons": [
+            [
+              0,
+              7,
+              134217728,
+              134217728
+            ]
+          ],
+          "errno": 1,
+          "syscall": "clone"
+        },
+        {
+          "comparisons": [
+            [
+              0,
+              7,
+              268435456,
+              268435456
+            ]
+          ],
+          "errno": 1,
+          "syscall": "clone"
+        },
+        {
+          "comparisons": [
+            [
+              0,
+              7,
+              536870912,
+              536870912
+            ]
+          ],
+          "errno": 1,
+          "syscall": "clone"
+        },
+        {
+          "comparisons": [
+            [
+              0,
+              7,
+              1073741824,
+              1073741824
+            ]
+          ],
+          "errno": 1,
+          "syscall": "clone"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "socket"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "socketpair"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "connect"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "bind"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "listen"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "accept"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "accept4"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "sendto"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "sendmsg"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "sendmmsg"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "recvfrom"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "recvmsg"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "recvmmsg"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "shutdown"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "getsockname"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "getpeername"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "setsockopt"
+        },
+        {
+          "comparisons": [],
+          "errno": 1,
+          "syscall": "getsockopt"
+        }
+      ],
+      "sha256": "252544bde5cb70f0d11ae322100896c84a112bced086c627c4851cabe65b048c",
+      "count": 50
+    },
+    "capabilities": "All sets/bounding/ambient zero, securebits0xEF/no_new_privs, exact native filter count increment.",
+    "exec": "One same-PID descriptor Go exec after all nonstandard setup handles close; fd reopened on final RO GOROOT bind."
+  },
+  "audit": {
+    "actualDefaultVetRequired": true,
+    "actualCompiledGoFiles": 1257,
+    "actualAssemblySources": 60,
+    "headerSourceInputs": 6,
+    "transitiveHeader": 1,
+    "onlyFrozenSourceFileSet": true,
+    "onlyFrozenPackageAndModuleImportcfg": true,
+    "generatedMain": "Full native load/test.go no-TestMain template, all21 original declarations retained; exactly6 selected and15 old reducers compile-only.",
+    "binary": "Same linked/actual test argv, ELF64 little-endian AArch64 with no external interpreter; full body retained in ROOT evidence within original32MiB cap.",
+    "ignoredFiles": "Exact metadata-derived names in actual vet.cfg are recorded separately; their bytes are not captured, and no hermetic analyzer or Go resolver I/O claim is made.",
+    "reportedTrace": "Actual original -x log and generated config files are audited; this is not syscall-level execution tracing.",
+    "retained": "Original log, all f9 journals/request/READY, actual generated importcfg/vet.cfg/testmain and binary; original cache/work remain preserved, no automatic deletion."
+  },
+  "success": {
+    "primarySchema": "pinkha-causal6-component-receipt-v1",
+    "primaryStatus": "PROVISIONAL_CAUSAL6_REQUIRES_ORIGINAL_SUCCESSFUL_JOB_AND_FINAL_STDOUT",
+    "terminalSchema": "pinkha-causal6-terminal-candidate-v1",
+    "terminalStatus": "CANDIDATE_REQUIRES_ORIGINAL_SUCCESSFUL_JOB_AND_FINAL_STDOUT",
+    "stdoutSchema": "pinkha-causal6-qualified-controller-stdout-v1",
+    "stdoutStatus": "PASS_CAUSAL6_COMPONENT_ONLY_DEFAULT_VET_NO_NATIVE_ACCEPTANCE",
+    "requirements": [
+      "Original actual outer job succeeds with exit0/nontruncated output.",
+      "One exact final qualified stdout binds primary+terminal whole pins/metadata.",
+      "All six selected run/pass events, one package pass, no other/old/child/skipped/failed events.",
+      "Default vet, compile/importcfg/source model, source/control whole metadata, parent mount namespace and f9 normal closure pass.",
+      "Encoded artifacts are reserved before exclusive writes, fsynced/full-read-back; post-allocation original resource gates pass."
+    ],
+    "noNativeRelease": true
+  },
+  "failure": {
+    "alwaysUnqualified": true,
+    "retainsOriginalPartialFiles": true,
+    "neverDeletesOrRetries": true,
+    "terminalMaximumBytes": 65536,
+    "rootAndMemoryFloorsRemain": true,
+    "diagnostics": "Bounded phase/normal f9 closure/resource peaks, observed-unqualified scalar test counts and completed source-audit booleans. Does not re-enter an already-failed tmpfs/build guard before diagnostic retention."
+  },
+  "noActions": [
+    "No host source/control installation",
+    "No Python compile/import/parse executed by N",
+    "No Go/compiler/test invocation",
+    "No cache or account mutation",
+    "No source map adoption",
+    "No prior failure rewritten"
+  ]
+}

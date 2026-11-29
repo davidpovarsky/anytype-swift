@@ -1,0 +1,39 @@
+{
+  "schema": "pinkha-causal6-mounted-descriptor-correction-v1",
+  "status": "SOURCE_ONLY_NO_EXECUTION",
+  "finding": "An already-open descriptor/CWD retains its prior mount across a new bind. The source descriptor must be reopened; relative CWD and executable descriptor must enter the final read-only mounts.",
+  "before": {
+    "gitBlob": "49028451e1c8f40417e4262d8376d91a8854a9ea",
+    "bytes": 45073,
+    "sha256": "fa2ff322b1a5280e6511f395aea4d246df85a267a99088c542b54af99a8d69ff"
+  },
+  "after": {
+    "gitBlob": "3e688f8e43fa9830e61ae3b13376940704298a39",
+    "bytes": 46624,
+    "sha256": "224f5001d5acf3315e9beb4f70c3037a4b5ccf96fe1ad8411de271dd02f17a67"
+  },
+  "edits": [
+    {
+      "label": "new mounted-path descriptor",
+      "before": "        require(options <= set(row['options']) and 'rw' not in row['options'] and\n",
+      "after": "        # A descriptor opened before bind/remount still denotes the previous\n        # mount. Reopen through the final mounted path before checking readonly.\n        mounted_fd = physical_open(path,os.O_RDONLY | os.O_DIRECTORY | os.O_NOATIME)\n        require(options <= set(row['options']) and 'rw' not in row['options'] and\n"
+    },
+    {
+      "label": "new readonly/CWD observations",
+      "before": "                full_identity(os.fstat(fd)) == wanted and\n                os.fstatvfs(fd).f_flag & os.ST_RDONLY,\n                'physical identity and exact readonly mount correspondence')\n        close_fd(fd)\n",
+      "after": "                full_identity(os.fstat(fd)) == wanted and\n                full_identity(os.fstat(mounted_fd)) == wanted and\n                os.fstatvfs(mounted_fd).f_flag & os.ST_RDONLY,\n                'physical identity and exact readonly mounted-path correspondence')\n        if spec['name'] == 'sdk':\n            # Relative Go reads must start on the new readonly bind, never the\n            # original CWD reference inherited from f9 before namespace setup.\n            os.fchdir(mounted_fd)\n            cwd_fd = acquired_fd(lambda: os.open('.',os.O_RDONLY | os.O_DIRECTORY |\n                                      os.O_NOFOLLOW | os.O_CLOEXEC | os.O_NOATIME))\n            require(os.getcwd() == path and full_identity(os.fstat(cwd_fd)) == wanted and\n                    os.fstatvfs(cwd_fd).f_flag & os.ST_RDONLY,\n                    'actual current working directory uses the readonly SDK bind')\n            close_fd(cwd_fd)\n        close_fd(mounted_fd)\n        close_fd(fd)\n"
+    },
+    {
+      "label": "readonly Go fd handoff",
+      "before": "        mounts = source_mounts(libc, request['sourceRoots'], before_mounts)\n",
+      "after": "        mounts = source_mounts(libc, request['sourceRoots'], before_mounts)\n        # Execute the same already whole-hashed inode through its new readonly\n        # GOROOT mount; discard the descriptor that referenced the old mount.\n        readonly_driver_fd = physical_open(GO,os.O_RDONLY | os.O_NOATIME)\n        require(full_identity(os.fstat(readonly_driver_fd)) == driver['metadata'] and\n                os.fstatvfs(readonly_driver_fd).f_flag & os.ST_RDONLY,\n                'verified Go descriptor belongs to the final readonly GOROOT bind')\n        close_fd(driver_fd)\n        driver_fd = readonly_driver_fd\n"
+    }
+  ],
+  "wholeForwardAndInverseExact": true,
+  "preservedDerivation": {
+    "gitBlob": "b759f7963b6dac10633b17faaddbd582391c5dc7",
+    "bytes": 17054,
+    "sha256": "befb2b66a11017f6da060d2e51e0d512adeef07ec51194e03335eeb158663244"
+  },
+  "noChangedArgvEnvironmentResourceOrSelection": true
+}

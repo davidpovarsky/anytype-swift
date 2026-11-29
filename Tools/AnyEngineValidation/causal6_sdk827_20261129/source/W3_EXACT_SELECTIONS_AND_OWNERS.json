@@ -1,0 +1,557 @@
+{
+  "schema": "w1.current827-any1724.w3-immutable-source-and-seven-cohort-handoff.v1",
+  "status": "IMMUTABLE_SOURCE_AND_QUALIFIED_METADATA_AVAILABLE_BEHAVIOR_AND_PRODUCTION_ADOPTION_PENDING",
+  "requestStories": [
+    "1220972638838142",
+    "1220972640265319"
+  ],
+  "repository": "davidpovarsky/anytype-swift",
+  "immutableEndpoint": {
+    "commit": "29cb57e166f862a3c8761c221a6f084af1b441a8",
+    "branch": "codex/chatgpt-wave15-w1-structural-sdk827-metadata-20261129",
+    "compositionPath": "Tools/AnyEngineValidation/native_structural_metadata827_20261129/composition",
+    "sourcePrefixTree": "8a147edbad481605bac8a2e5acda8b62ba05b2eb",
+    "compositionTree": "da8d64b1205495a38830d591cd547c1bf9013bac",
+    "compositionManifest": {
+      "gitBlob": "840d03342a4f285fcb7f0b0bd03521ebd64dd4ed",
+      "bytes": 86329,
+      "sha256": "02cad96c05a3db7fb7939e36bedc31079573c928b54092949b9896449012eb98"
+    },
+    "SDK827": {
+      "bytes": 164235,
+      "gitBlob": "99c640567edea4134e0bea3eae2460353eb1e9b1",
+      "sha256": "beaab7a0f5f97d1dbcb3e0cbb526663ffc652c4df22fb0a8ac18c12773963425"
+    },
+    "combinedANY1724": {
+      "bytes": 393850,
+      "gitBlob": "b7fd27ae1e4dc17371d609f35ab0e26a17aa4492",
+      "sha256": "7b5c94e607f51234d0841103d07d66d8770c3fe2bb109e661a9bdd44d796b7f2"
+    },
+    "originalBaseline": {
+      "bytes": 369957,
+      "gitBlob": "1bb7c086f3d28a8e7c2aedee26656a2ba40b71b3",
+      "sha256": "3552d6f65350c1eba2e9763c7f9a9daa64ada0335f64020ad585fff4a0e286e4"
+    },
+    "orderedActionInverse": {
+      "bytes": 96394,
+      "gitBlob": "37c745c973c4a3aec21104ba54840d4f4242ecda",
+      "sha256": "04ee34d2a4f14253f75bbdd9db46ef8e6164d27813cacad87b2139f973b6f6c9"
+    },
+    "privateInputPlan": {
+      "bytes": 116121,
+      "gitBlob": "3f03cc41b10ce1dfeb4a9193bafe016cb217a357",
+      "sha256": "0d28afcf6a9aa1c8a2419ef0fd68efac1e4b3397f5509e2d6cfe1b7aac4c490b"
+    },
+    "exactCounts": {
+      "SDK": {
+        "files": 827,
+        "bytes": 7738111
+      },
+      "outerANY": {
+        "files": 897,
+        "bytes": 10776951
+      },
+      "combined": {
+        "files": 1724,
+        "bytes": 18515062
+      }
+    },
+    "sourceChoice": "One exact current winner per path,103 ordered actions, original1638-map inverse retained; authored current source is selected, not silently replaced with separately formatted outputs.",
+    "physicalSDKStage": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate",
+    "physicalMode": "Private staged0600; source provenance modes remain separately retained.",
+    "outerANYStage": "NOT_PERFORMED_BY_CURRENT827_METADATA",
+    "meaning": "This is the immutable source-composition endpoint for review and later exact adoption. It is not an accepted production binary, active SDK map or complete deployable runtime.",
+    "originalModuleRouting": {
+      "ANYRoot": ".",
+      "SDKRelativeReplacePreserved": true,
+      "SDKRoot": ".runtime-artifacts/sdk-source",
+      "goSumChanged": false,
+      "goWorkCreated": false,
+      "moduleFilesChanged": false,
+      "note": "The original ANY go.mod already redirects github.com/anyproto/any-sync-sdk to ./.runtime-artifacts/sdk-source. Its separate fastjson replacement remains exact."
+    },
+    "moduleContext": {
+      "bytes": 8883,
+      "gitBlob": "90d96e335f303b0caea2b5ca22ddfa9d5299d24c",
+      "sha256": "c1a2c8cbec015167843743815112a308e44581f9efe1c2b19b17db617180da24"
+    },
+    "W3SDK894WholeMapJoin": false,
+    "W3NativeDifference": "W3 story1220972638838142 reports24 of25 examined W1 paths absent from e305 and a different object.go for the sole common path. This handoff does not extend that finite W3 comparison into a whole894 compatibility claim.",
+    "sourcePlanBranchLabel": "Use this actual published29cb endpoint; the earlier composition manifest's separate branch label is not the active publication endpoint."
+  },
+  "qualifiedMetadata": {
+    "originalStatus": "PASS_METADATA_ONLY",
+    "seconds": 9.47,
+    "exitCode": 0,
+    "qualification": {
+      "gitBlob": "b81499d14fd389fcda1e6cd3d70734ab4da6822e",
+      "bytes": 10450,
+      "sha256": "4a0ba7f7cd1fb5330183766e50d55e48c6ddd0082c15a91b4c1c785ce134e404"
+    },
+    "sourceAudit": {
+      "gitBlob": "2ee6025efdf1a3df6a778bc1f78d0ef73f074be3",
+      "bytes": 719437,
+      "sha256": "7ad1029ee83eeab85b5a55b1d4894551cd3d1c525713c639b1c81fd66add85a8"
+    },
+    "normalPublication": {
+      "sourceCommit": "e7a56b12059f4954fb254b7f810ff50f440f555a",
+      "evidenceCommit": "29cb57e166f862a3c8761c221a6f084af1b441a8",
+      "prefix": "Tools/AnyEngineValidation/native_structural_metadata827_actual_20261129",
+      "leaves": 56,
+      "bytes": 2056673
+    },
+    "exactQueryArgvAfterGo": [
+      [
+        "list",
+        "-test",
+        "-json",
+        "./internal/structural",
+        "./internal/migrationintent"
+      ],
+      [
+        "list",
+        "-json",
+        "./internal/crdt"
+      ]
+    ],
+    "newRecords": 7,
+    "retainedUnionDescriptions": 596,
+    "reachableDescriptions": 367,
+    "compilerInvocations": 0,
+    "testMethodsExecuted": 0,
+    "sourceIdentityScope": "Producer historical source audit has10 fields and original atime exceptions; later current full11 byte admission remains distinct.",
+    "transport": "Complete719437B audit restored from three original deterministic gzip chunks; all old truncated/silent failures retained. No metadata query was replayed.",
+    "resourcePolicyScope": "These are the completed metadata operation's limits only, not native46/inverse10 runtime limits.",
+    "originalMetadataResources": {
+      "absoluteSeconds": 150,
+      "allOldNativeAndSwiftResourceGatesUnchanged": true,
+      "childAS": 4294967296,
+      "childCPUSoftAndHard": 30,
+      "childFDSoftAndHard": 256,
+      "childFileSize": 8388608,
+      "coreLimit": 0,
+      "finalReceiptReserve": 524288,
+      "finalSeconds": 30,
+      "freshPrivateCache": true,
+      "goListSeconds": 45,
+      "mainSeconds": 90,
+      "maximumCommands": 2,
+      "maximumGroupRSSBytes": 536870912,
+      "maximumLogBytes": 8388608,
+      "maximumNamespaceBytes": 67108864,
+      "memoryInitial": 2147483648,
+      "memoryLive": 1073741824,
+      "metadataTargets": [
+        {
+          "name": "tests",
+          "targets": [
+            "internal/structural",
+            "internal/migrationintent"
+          ],
+          "test": true
+        },
+        {
+          "name": "dependency",
+          "targets": [
+            "internal/crdt"
+          ],
+          "test": false
+        }
+      ],
+      "noDevelopmentWrites": true,
+      "originalPolicyUnchanged": true,
+      "originalTotalBudgetsUnchanged": true,
+      "outerSeconds": 180,
+      "parentASHard": 4294967296,
+      "parentASSoft": 268435456,
+      "parentCPUSoftAndHard": 60,
+      "retainedCacheReuse": false,
+      "retiredRAMCacheAccess": false,
+      "rootAdmission": 1140850688,
+      "rootInitial": 1140850688,
+      "rootLive": 1073741824,
+      "scope": "Two serial no-deps metadata queries only: current structural and migrationintent test variants, then current production crdt. New rows must resolve every reachable Imports/Deps identity against the exact retained596 union. No compiler, test, account or native process.",
+      "sharedT2CacheAccess": false,
+      "sourceAllocationLimit": 16777216,
+      "sourceDirectoryCount": 57,
+      "sourceFileCount": 827,
+      "sourceLogicalBytes": 7738111
+    }
+  },
+  "selectedCohorts": [
+    {
+      "name": "causal6",
+      "module": "SDK",
+      "package": "github.com/anyproto/any-sync-sdk/internal/structural",
+      "packageTarget": "./internal/structural",
+      "parents": [
+        "TestNativeCausalWindowKeepsForeignParentIdentity",
+        "TestNativeCausalWindowRejectsIncompleteOrForgedJoins",
+        "TestNativeCausalWindowConcurrentEditorBehindForeignNode",
+        "TestNativeCausalWindowPermanentDeleteBehindForeignNode",
+        "TestNativeCausalWindowCannotInventActivationAncestry",
+        "TestNativeCausalWindowTransactionInputClosureAndBounds"
+      ],
+      "children": [],
+      "existingRunRegexp": "^(TestNativeCausalWindowKeepsForeignParentIdentity|TestNativeCausalWindowRejectsIncompleteOrForgedJoins|TestNativeCausalWindowConcurrentEditorBehindForeignNode|TestNativeCausalWindowPermanentDeleteBehindForeignNode|TestNativeCausalWindowCannotInventActivationAncestry|TestNativeCausalWindowTransactionInputClosureAndBounds)$",
+      "selectionAuthority": "af102096624f860372cf71702a5e7fcf1c2a6c5d",
+      "metadata": "Current827 test variants observed in the qualified two-query metadata operation.",
+      "harnessOwner": "N, with Root admission/execution",
+      "parentCount": 6,
+      "childCount": 0,
+      "eventCount": 6,
+      "behavior": "NOT_RUN"
+    },
+    {
+      "name": "journal68",
+      "module": "SDK",
+      "package": "github.com/anyproto/any-sync-sdk/internal/migrationintent",
+      "packageTarget": "./internal/migrationintent",
+      "parents": [
+        "TestStructuralEditorGroupJournalFirstEnvelopeAndColdRead",
+        "TestStructuralEditorGroupJournalDurabilityFailureKeepsFirst",
+        "TestStructuralEditorGroupJournalImmutableCollisions",
+        "TestStructuralEditorGroupJournalOwnTransactionAndCancellation",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals",
+        "TestStructuralEditorGroupJournalCanonicalStoredBody",
+        "TestStructuralEditorGroupJournalInclusiveLimits",
+        "TestStructuralEditorGroupJournalOperationNamespaceAndForeignStore"
+      ],
+      "children": [
+        "TestStructuralEditorGroupJournalImmutableCollisions/epoch",
+        "TestStructuralEditorGroupJournalImmutableCollisions/seed-activation",
+        "TestStructuralEditorGroupJournalImmutableCollisions/seed-hash",
+        "TestStructuralEditorGroupJournalImmutableCollisions/projection-hash",
+        "TestStructuralEditorGroupJournalImmutableCollisions/parents",
+        "TestStructuralEditorGroupJournalImmutableCollisions/payload",
+        "TestStructuralEditorGroupJournalImmutableCollisions/object",
+        "TestStructuralEditorGroupJournalOwnTransactionAndCancellation/ambient-read",
+        "TestStructuralEditorGroupJournalOwnTransactionAndCancellation/ambient-write",
+        "TestStructuralEditorGroupJournalOwnTransactionAndCancellation/ended-read",
+        "TestStructuralEditorGroupJournalOwnTransactionAndCancellation/cancelled",
+        "TestStructuralEditorGroupJournalOwnTransactionAndCancellation/nil-context",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/foreign-store",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/foreign-account",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/foreign-space",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/operation-hex",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/object-id-bound",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/object-id-nul",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/wrong-contract",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/wrong-grammar",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/fingerprint",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/epoch-empty",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/epoch-object",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/epoch-seed",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/epoch-id-bound",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/seed-empty",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/seed-object",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/seed-utf8",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/seed-sha",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/projection-sha",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/parents-empty",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/parents-count",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/parents-order",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/parents-duplicate",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/parent-id-bound",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/raw-empty",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/raw-bound",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/raw-digest",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/raw-sha-canonical",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/payload-empty",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/payload-bound",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/payload-digest",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/change-object",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/change-epoch",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/change-seed",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/change-parent",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/timestamp-zero",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/timestamp-negative",
+        "TestStructuralEditorGroupJournalCanonicalStoredBody/unknown-member",
+        "TestStructuralEditorGroupJournalCanonicalStoredBody/duplicate-member",
+        "TestStructuralEditorGroupJournalCanonicalStoredBody/case-alias-member",
+        "TestStructuralEditorGroupJournalCanonicalStoredBody/nested-duplicate-binding",
+        "TestStructuralEditorGroupJournalCanonicalStoredBody/nested-unknown-binding",
+        "TestStructuralEditorGroupJournalCanonicalStoredBody/trailing-data",
+        "TestStructuralEditorGroupJournalCanonicalStoredBody/noncanonical-whitespace",
+        "TestStructuralEditorGroupJournalCanonicalStoredBody/invalid-utf8",
+        "TestStructuralEditorGroupJournalCanonicalStoredBody/wrong-contract",
+        "TestStructuralEditorGroupJournalCanonicalStoredBody/wrong-grammar",
+        "TestStructuralEditorGroupJournalCanonicalStoredBody/complete-binding",
+        "TestStructuralEditorGroupJournalCanonicalStoredBody/encoded-store-bound"
+      ],
+      "existingRunRegexp": "^(TestStructuralEditorGroupJournalFirstEnvelopeAndColdRead|TestStructuralEditorGroupJournalDurabilityFailureKeepsFirst|TestStructuralEditorGroupJournalImmutableCollisions|TestStructuralEditorGroupJournalOwnTransactionAndCancellation|TestStructuralEditorGroupJournalBindingAndValueRefusals|TestStructuralEditorGroupJournalCanonicalStoredBody|TestStructuralEditorGroupJournalInclusiveLimits|TestStructuralEditorGroupJournalOperationNamespaceAndForeignStore)$",
+      "selectionAuthority": "af102096624f860372cf71702a5e7fcf1c2a6c5d",
+      "metadata": "Current827 test variants observed in the qualified two-query metadata operation.",
+      "harnessOwner": "C, with Root admission/execution",
+      "parentCount": 8,
+      "childCount": 60,
+      "eventCount": 68,
+      "behavior": "NOT_RUN"
+    },
+    {
+      "name": "native27",
+      "module": "SDK",
+      "package": "github.com/anyproto/any-sync-sdk/internal/object",
+      "packageTarget": "./internal/object",
+      "parents": [
+        "TestStructuralEditorEpochSignedReservationAndCurrentProjection",
+        "TestStructuralEditorEpochLostAppendReplyRetainsFirstEnvelope",
+        "TestStructuralEditorEpochColdReaderUsesHistoricalAuthority",
+        "TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar",
+        "TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes",
+        "TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch",
+        "TestStructuralEditorNativeGroupsKeepSemanticLineageThroughInverse",
+        "TestStructuralEditorNativeSemanticVetoRejectsWholeSignedGroup",
+        "TestStructuralEditorNativeHeaderBodyAndEpochMustAgree",
+        "TestStructuralEditorNativeCompressedGroupRefusesBeforeCodec",
+        "TestStructuralEditorNativePermanentDeleteStillWins",
+        "TestStructuralEditorNativeSnapshotGroupEnvelopeIsRefused",
+        "TestStructuralEditorNativeGroupNonrootSnapshotBaseIsRefused"
+      ],
+      "children": [
+        "TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/changed-before-prepare",
+        "TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/changed-after-prepare",
+        "TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/old-operation-id",
+        "TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/root-is-not-seed",
+        "TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes/epoch-control",
+        "TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes/versioned-group",
+        "TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/author",
+        "TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/seed-checkpoint",
+        "TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/foreign-data-type",
+        "TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/competing-epoch",
+        "TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/legacy-header",
+        "TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/foreign-header",
+        "TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/wrong-grammar",
+        "TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/wrong-epoch"
+      ],
+      "existingRunRegexp": "^(TestStructuralEditorEpochSignedReservationAndCurrentProjection|TestStructuralEditorEpochLostAppendReplyRetainsFirstEnvelope|TestStructuralEditorEpochColdReaderUsesHistoricalAuthority|TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar|TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes|TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch|TestStructuralEditorNativeGroupsKeepSemanticLineageThroughInverse|TestStructuralEditorNativeSemanticVetoRejectsWholeSignedGroup|TestStructuralEditorNativeHeaderBodyAndEpochMustAgree|TestStructuralEditorNativeCompressedGroupRefusesBeforeCodec|TestStructuralEditorNativePermanentDeleteStillWins|TestStructuralEditorNativeSnapshotGroupEnvelopeIsRefused|TestStructuralEditorNativeGroupNonrootSnapshotBaseIsRefused)$",
+      "selectionAuthority": "fff02472bba4d7c7bdd0abe7218edd77fa15c8e9",
+      "metadata": "Current827 Object test variants and their complete new dependency closure remain unobserved.",
+      "harnessOwner": "E source owner; a native46 executable controller/resource contract is not frozen. Root owns any future admission/execution.",
+      "parentCount": 13,
+      "childCount": 14,
+      "eventCount": 27,
+      "behavior": "NOT_RUN"
+    },
+    {
+      "name": "inverse7",
+      "module": "SDK",
+      "package": "github.com/anyproto/any-sync-sdk/internal/object",
+      "packageTarget": "./internal/object",
+      "parents": [
+        "TestStructuralEditorInverseSourceOwnsExactReceiptWithoutLocalWriter",
+        "TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects"
+      ],
+      "children": [
+        "TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/missing-receipt",
+        "TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/epoch-is-not-group",
+        "TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/wrong-kind",
+        "TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/redo-of-structural",
+        "TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/cancelled"
+      ],
+      "existingRunRegexp": "^(TestStructuralEditorInverseSourceOwnsExactReceiptWithoutLocalWriter|TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects)$",
+      "selectionAuthority": "5864f79a1124e092fc4785468db725c651839616",
+      "metadata": "Same missing current827 Object test-variant dependency join.",
+      "harnessOwner": "E source owner; an inverse10 executable controller/resource contract is not frozen. Root owns any future admission/execution.",
+      "parentCount": 2,
+      "childCount": 5,
+      "eventCount": 7,
+      "behavior": "NOT_RUN"
+    },
+    {
+      "name": "numeric13",
+      "module": "SDK",
+      "package": "github.com/anyproto/any-sync-sdk/internal/crdt",
+      "packageTarget": "./internal/crdt",
+      "parents": [
+        "TestEditorReplayProjectionCannotAdoptReadAheadCachePosition",
+        "TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata",
+        "TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger",
+        "TestEditorReplayProjectionExactFloat64MetadataBoundary",
+        "TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain"
+      ],
+      "children": [
+        "TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata/metadata-after-write",
+        "TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata/position-moved-after-cells",
+        "TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/stale-position",
+        "TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/unknown-trigger",
+        "TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/bad-parent",
+        "TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/ambient-write",
+        "TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain/add-seq",
+        "TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain/apply-seq"
+      ],
+      "existingRunRegexp": null,
+      "selectionAuthority": "ff741ec87af0affa972cb2d4a74847de1148a452",
+      "metadata": "Current827 production CRDT was queried. Its current test variants were not queried.",
+      "harnessOwner": "E source owner; part of the missing native46 harness.",
+      "parentCount": 5,
+      "childCount": 8,
+      "eventCount": 13,
+      "behavior": "NOT_RUN"
+    },
+    {
+      "name": "ANY-clone6",
+      "module": "ANY",
+      "package": "github.com/anyproto/any/internal/editor",
+      "packageTarget": "./internal/editor",
+      "parents": [
+        "TestStructuralLegacyReplayUsesActualStatelessEditor"
+      ],
+      "children": [
+        "TestStructuralLegacyReplayUsesActualStatelessEditor/native-valid",
+        "TestStructuralLegacyReplayUsesActualStatelessEditor/empty-position",
+        "TestStructuralLegacyReplayUsesActualStatelessEditor/unknown-root",
+        "TestStructuralLegacyReplayUsesActualStatelessEditor/reserved-metadata",
+        "TestStructuralLegacyReplayUsesActualStatelessEditor/ordinary-tombstone"
+      ],
+      "existingRunRegexp": null,
+      "selectionAuthority": "a6610c91aea1a4b69f52f4b3dc1bfc9a3d19ce13",
+      "metadata": "Current ANY897 outer source was not staged or queried by SDK827 metadata; exact editor test variants remain missing.",
+      "harnessOwner": "E source owner; part of the missing native46 harness.",
+      "parentCount": 1,
+      "childCount": 5,
+      "eventCount": 6,
+      "behavior": "NOT_RUN"
+    },
+    {
+      "name": "ANY-inverse3",
+      "module": "ANY",
+      "package": "github.com/anyproto/any/internal/pinkha/migrationnative",
+      "packageTarget": "./internal/pinkha/migrationnative",
+      "parents": [
+        "TestStructuralEditorInverseServiceBuildsDurableUndoRedoAcrossColdStore",
+        "TestStructuralEditorInverseServiceKeepsReceiptGuardsAndPreservesNewerField",
+        "TestStructuralEditorInverseServiceCannotRestorePermanentNativeTarget"
+      ],
+      "children": [],
+      "existingRunRegexp": "^(TestStructuralEditorInverseServiceBuildsDurableUndoRedoAcrossColdStore|TestStructuralEditorInverseServiceKeepsReceiptGuardsAndPreservesNewerField|TestStructuralEditorInverseServiceCannotRestorePermanentNativeTarget)$",
+      "selectionAuthority": "5864f79a1124e092fc4785468db725c651839616",
+      "metadata": "Current ANY897 outer source and migrationnative test variants remain missing from SDK827 metadata.",
+      "harnessOwner": "E source owner; part of the missing inverse10 harness.",
+      "parentCount": 3,
+      "childCount": 0,
+      "eventCount": 3,
+      "behavior": "NOT_RUN"
+    }
+  ],
+  "totals": {
+    "cohorts": 7,
+    "packages": 6,
+    "parents": 38,
+    "children": 92,
+    "events": 130
+  },
+  "availableNative46AndInverse10Harness": {
+    "native46": {
+      "cohortNames": [
+        "native27",
+        "numeric13",
+        "ANY-clone6"
+      ],
+      "events": 46,
+      "controller": null,
+      "completeExecutableArgv": null,
+      "resourceContract": null,
+      "status": "NOT_YET_FROZEN"
+    },
+    "inverse10": {
+      "cohortNames": [
+        "inverse7",
+        "ANY-inverse3"
+      ],
+      "events": 10,
+      "controller": null,
+      "completeExecutableArgv": null,
+      "resourceContract": null,
+      "status": "NOT_YET_FROZEN"
+    },
+    "available": "Exact parent/child selections and the existing native27/inverse7/inverse3 regexp strings are provided above. Numeric13 and ANY-clone6 have exact frozen method declarations but no separately frozen full argv. None is represented as an executable admission.",
+    "missing": "Current Object/CRDT test metadata, both ANY test-target metadata, complete exact source/helper/import/module/tool/Cgo/include byte admission, sole-owner runtime controller with finite CPU/memory/disk/cache/time/lifecycle/event/retention contract, and reviewed fresh resource admission.",
+    "forbiddenSubstitution": "Do not reuse completed metadata150/180s/64MiB limits or old Native117/Swift/causal/journal policies as an unreviewed grant for these cohorts; do not run go test ./... or previously accepted methods."
+  },
+  "parallelOwnerStatus": [
+    {
+      "owner": "E",
+      "scope": "Immutable SDK827/ANY1724 source, native46/inverse10 source/selection contracts, and future missing-target metadata/harness source proposal after Root prioritization. No current host/build action."
+    },
+    {
+      "owner": "N",
+      "scope": "Causal6 current827 model/controller rebind and exact selected6 event acceptance.",
+      "currentParentReportedPin": {
+        "gitBlob": "c327e46fbe28a5bf8b74606629c8f7c757db3124",
+        "bytes": 79761,
+        "sha256": "f9c88c4e4003671f12b9c3fb464387c6a284f8c6528e203255666e046ebba919"
+      },
+      "status": "Source checkpoint; current full runtime contract awaits actual input qualification. E did not independently re-review that parent in this handoff."
+    },
+    {
+      "owner": "C",
+      "scope": "Journal68 GNU/loader/compiler prerequisites and current827 dependency/input rebind.",
+      "prior789Proposal": {
+        "gitBlob": "bdf7d2a51f3f50390c2166274fc777cde95b227f",
+        "bytes": 25909,
+        "sha256": "d126eeac740f0b2bc8a784bac721e3a02262067d0dd6f95535e2c3be2fdc809a"
+      },
+      "currentGNUProposalReportedPin": {
+        "gitBlob": "46a35cff834f1234d4ca2e75661aeda0de1ec2ee",
+        "bytes": 23583,
+        "sha256": "aef801dd4a4642fa6c0be0b90770f4dc153de1ea308ee1b37861d7b5143eabea"
+      },
+      "status": "The old formatted789 proposal is not current827 runtime acceptance. All68 events remain NOT_RUN."
+    },
+    {
+      "owner": "W1 Root",
+      "scope": "Sole Oracle admission, actual input capture, installation, runtime invocation, original-result qualification, and current shared resource coordination."
+    },
+    {
+      "owner": "W2",
+      "scope": "Real editor adapter and owned UI integration; current DATA APIs are not a complete keyboard/split/merge/UTF16/IME facade."
+    },
+    {
+      "owner": "W3",
+      "scope": "Whole SDK894/current-app compatibility, final integration/source adoption, Mac/Apple consumers and release. No W1 branch replaces that ownership."
+    }
+  ],
+  "currentCaptureUpdate": {
+    "sourcePeer": {
+      "gitBlob": "2033b66efb851b530b925e0cb5e749b88bf068cd",
+      "bytes": 11112,
+      "sha256": "c0d829cafe695047e9cc3a6db5f11a1b925b0141dfa3557b6841e7be7ce2e602"
+    },
+    "retainedOrderFinding": {
+      "gitBlob": "5f5020aad82f408f95e2cfa739ca5a0be134566b",
+      "bytes": 5909,
+      "sha256": "a49e8b6b3107779b1bf0edd3776a0fcd243f4b64552660d1138f0e2bed29178b"
+    },
+    "correctedSource": {
+      "gitBlob": "bca2fbf50baefb2091e0979b1716b152dbe32271",
+      "bytes": 1123377,
+      "sha256": "5b5efdee4c08f9d6d4aa9cac20e548f89895c57ba3dac2d037c589baed42414e"
+    },
+    "statusAtHandoff": "Root reports actual2.31s/exit0,2141inputs,829fresh/1312reused,2changed-metadata whole rehashes; full primary/terminal transport and qualification remain Root-owned. This handoff does not independently promote the reported capture to a runtime grant."
+  },
+  "publicSourceBoundary": {
+    "contract": "pinkha-structural-editor-service-v2",
+    "service": "space.StructuralEditorService",
+    "inverseExtension": "space.StructuralEditorInverseService",
+    "serviceDefinition": {
+      "gitBlob": "7a5477d5a125ec210867bffd86a69830bc4fccf1",
+      "bytes": 7348,
+      "sha256": "e3724f0d53dda629fa32ebd2de041ec6339611892b8fd7723dafe5626d000f6c"
+    },
+    "inverseDefinition": {
+      "gitBlob": "38ed38c3b80a351f3f6ba05320b0ab48340eb49d",
+      "bytes": 2544,
+      "sha256": "5d0f7da67dccc697b14865dd328a2ee3cbe614557945bf199010f7aaa20acb21"
+    },
+    "meaning": "Existing ObjectService methods remain unchanged. Optional interfaces expose owned comparison DATA and engine-derived inverse preparation; current writer/signature/ACL/frontier/journal authority stays in the native implementation.",
+    "limitations": "Current observations remain provisional and grant no writer lease or final conflict acceptance. Complete retained-prefix/finite-window inverse, operation-only loss recovery, cross-window Undo and per-keystroke incremental performance limits remain explicit."
+  },
+  "qualificationLimits": [
+    "All130 requested behavioral events remain NOT_RUN; source review and genuine gofmt syntax are separate from typecheck/build/runtime.",
+    "The requested130 does not include the separately pending45 prepared-GROUP/owned-source/ANY-Store events or every earlier new structural fixture.",
+    "The existing accepted reducer15 is retained unchanged and excluded from new execution.",
+    "Source preparation and SDK827 metadata do not adopt an active capability, W3 SDK894, installed application, private account, Mac or final branch.",
+    "Fresh actual capacity/source/current byte admission is still required for each future scope. This report makes no current free-space measurement or blanket resource grant."
+  ]
+}

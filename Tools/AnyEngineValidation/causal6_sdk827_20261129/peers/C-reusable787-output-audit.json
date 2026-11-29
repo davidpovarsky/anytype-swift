@@ -1,0 +1,189 @@
+{
+  "schema": "pinkha-c-causal6-787-compiler-and-test-output-audit-source-peer-v1",
+  "status": "SOURCE_CLEAR_IN_STATED_AUDIT_SLICE_NOT_PARSED_OR_EXECUTED",
+  "reviewer": "C /root/migration",
+  "sources": {
+    "parent": {
+      "key": "c_causal6_parent_787_draft",
+      "gitBlob": "7847107aac52c000fc3d5cfa1020d895b3a10eaa",
+      "bytes": 72018,
+      "sha256": "7fd5b7e6520c04334494d26a535bda6f134f1a991e7cb4d076e5c73e23ec593d"
+    },
+    "model": {
+      "key": "c_causal6_audit_model",
+      "gitBlob": "cedee32e26767d3cff246288d132428267ac3a95",
+      "bytes": 842381,
+      "sha256": "251b5f5dcb8f410d020508c7d8fc4a78deb74204ecc7ee4c1f6bc8ffd708b18c"
+    },
+    "goExec": {
+      "gitBlob": "a1647e56a4a681919fa8acf37dea1bce56371c6b",
+      "bytes": 116116,
+      "sha256": "2fb323edc6a7643afd74aa757b01e528f6da4857de5984e8e1e66c461b29b534"
+    },
+    "goGC": {
+      "key": "c_causal6_goGC",
+      "gitBlob": "83d971ca21ad528cac162aad5c9fa823f2edc802",
+      "bytes": 25133,
+      "sha256": "769c91042718a0a1899f16b7c43338641b743b122942dcdb707124571bc9c4fb"
+    },
+    "goLoadTest": {
+      "key": "c_causal6_goLoadTest",
+      "gitBlob": "8453cb2dc020b11efda7993355f64ed2db4b2863",
+      "bytes": 27414,
+      "sha256": "390bda50ce1c632b32cca052b58c85f74054f4bec1ba4c68832eca440059f6d8"
+    },
+    "goTest": {
+      "gitBlob": "2473c243e311599b123fdd358953944c8e48f679",
+      "bytes": 81728,
+      "sha256": "ce0bfdd1686ff4d58fd013848066a27b509d76ada665712fbb2746d101537172"
+    },
+    "goTestFlag": {
+      "key": "c_causal6_goTestFlag",
+      "gitBlob": "ab3c9a16b67ad5106fe44f571bee48ae59573c65",
+      "bytes": 12750,
+      "sha256": "5fdf7f4c3b57158231bd3b8fea988e6a21c716fa56032848a7a181f28379b50d"
+    }
+  },
+  "reviewedWholeFunctions": [
+    {
+      "name": "base_package",
+      "bytes": 114,
+      "sha256": "f0115e0c0d11ccb77f16cf6b544d8da2852935b82b9f5553b1e4c65902b03a47"
+    },
+    {
+      "name": "generated_path",
+      "bytes": 436,
+      "sha256": "aaaa6e7658eb61c73aef160dda0db4d472ae18bb0d170e4273b32a264b261974"
+    },
+    {
+      "name": "generated_read",
+      "bytes": 225,
+      "sha256": "48c6b5beaa7f3f1b59f07d58a449d63efc605bf9ce6a3cc48437bcdd43b24328"
+    },
+    {
+      "name": "keep_generated",
+      "bytes": 451,
+      "sha256": "f437410b53fc461f760f04c640e9b45205d9e02dce76f0fcd1086f9951781d0b"
+    },
+    {
+      "name": "parse_events_and_trace",
+      "bytes": 2847,
+      "sha256": "203b17e3d6e88fface3a64a5f17b0483e39a7ffe758c6608ea3a38a938e9cd84"
+    },
+    {
+      "name": "trace_commands",
+      "bytes": 2626,
+      "sha256": "c09e02bf9300313406846efc20e45c728f6512127835fd8ba6f9818e709bb59e"
+    },
+    {
+      "name": "option",
+      "bytes": 352,
+      "sha256": "b1c1aebf244fd8154ad1745cb36ee143dd503c2fcd3caeef224c5d51692ad22a"
+    },
+    {
+      "name": "model_for_sources",
+      "bytes": 357,
+      "sha256": "151f01ae1b05df89b962882cbec0797555505bc93db51ae9ee3bc896a5295938"
+    },
+    {
+      "name": "import_config",
+      "bytes": 2758,
+      "sha256": "e85a89c228f06043211ab9d74138102095c2f10251768616916c9a7918b719ec"
+    },
+    {
+      "name": "testmain_proof",
+      "bytes": 1901,
+      "sha256": "750724aab9cb1a1bd6a5f071bdc9de168148ab01e1b624bea5e41656236775ee"
+    },
+    {
+      "name": "vet_config",
+      "bytes": 2322,
+      "sha256": "29747eb62d9a44304cfe6e7d9227fd11c07af04fb4027f72c5329a9af2cce1e8"
+    },
+    {
+      "name": "audit_build",
+      "bytes": 7211,
+      "sha256": "f187bab89c817c69af96823ca82fba345378b0b714233e3173e4583daad84ced"
+    }
+  ],
+  "exactLogicalArgv": [
+    "/mnt/development/toolchains/go1.27.4/go/bin/go",
+    "test",
+    "-json",
+    "-x",
+    "-work",
+    "-count=1",
+    "-p=1",
+    "-parallel=1",
+    "-timeout=60s",
+    "-run",
+    "^(TestNativeCausalWindowKeepsForeignParentIdentity|TestNativeCausalWindowRejectsIncompleteOrForgedJoins|TestNativeCausalWindowConcurrentEditorBehindForeignNode|TestNativeCausalWindowPermanentDeleteBehindForeignNode|TestNativeCausalWindowCannotInventActivationAncestry|TestNativeCausalWindowTransactionInputClosureAndBounds)$",
+    "github.com/anyproto/any-sync-sdk/internal/structural"
+  ],
+  "counts": {
+    "describedPackageVariants": 191,
+    "sourceRows": 1323,
+    "goFiles": 1257,
+    "assemblyFiles": 60,
+    "headerFiles": 6,
+    "modules": 13,
+    "selectedParents": 6,
+    "selectedChildren": 0,
+    "oldCompileOnlyParents": 15
+  },
+  "selected": {
+    "childCount": 0,
+    "children": [],
+    "eventCount": 6,
+    "package": "github.com/anyproto/any-sync-sdk/internal/structural",
+    "parentCount": 6,
+    "parents": [
+      "TestNativeCausalWindowKeepsForeignParentIdentity",
+      "TestNativeCausalWindowRejectsIncompleteOrForgedJoins",
+      "TestNativeCausalWindowConcurrentEditorBehindForeignNode",
+      "TestNativeCausalWindowPermanentDeleteBehindForeignNode",
+      "TestNativeCausalWindowCannotInventActivationAncestry",
+      "TestNativeCausalWindowTransactionInputClosureAndBounds"
+    ],
+    "runRegexp": "^(TestNativeCausalWindowKeepsForeignParentIdentity|TestNativeCausalWindowRejectsIncompleteOrForgedJoins|TestNativeCausalWindowConcurrentEditorBehindForeignNode|TestNativeCausalWindowPermanentDeleteBehindForeignNode|TestNativeCausalWindowCannotInventActivationAncestry|TestNativeCausalWindowTransactionInputClosureAndBounds)$",
+    "source": "internal/structural/native_window_test.go"
+  },
+  "originalGoJoins": [
+    "Actual gc.go builds each compile command from absolute package source paths, gives -p/-o and importcfg, uses separate generated _testmain.go, and assembles with the action objdir plus GOROOT/pkg/include. The audit checks those actual files against one frozen package variant and refuses missing or expanded active source sets.",
+    "Actual gc.go reports internal packing with a # internal suffix and the whole Go exec.go writes importcfg.link as packagefile rows plus Go-quoted modinfo. The audit admits only known internal pack/buildid trace forms and exact12 non-main modules, preserving generated configurations as whole hashed artifacts.",
+    "Actual load/test.go's full no-TestMain/no-benchmark/no-fuzz/no-example template matches the audit template, including module/import paths and21 test declarations. All15 old declarations remain compile-only; only the six fixed parent names can run.",
+    "Actual test.go uses the in-process test2json converter, prints the launched test command, retains -test.paniconexit0 and passes normalized testArgs. The audit requires six unique run/pass pairs, one package start/pass, no children, failures, skips or altered concurrency, and one linked/executed binary.",
+    "The previously unresolved timeout token is now positively closed by whole actual testflag.go: DurationVar registration at69, explicit forwarding via fmt.Sprintf(\"-test.%s=%v\", short, f.Value) at332-333, JSON -test.v=test2json injection at348-355, and injected+explicit return at416. The Go duration value for60s formats1m0s; the existing audit token is correct and unchanged.",
+    "Actual exec.go's vetConfig has the exact ID/Dir/GoFiles/NonGoFiles/IgnoredFiles/import/module/output roles. It sets VetxOutput/Stdout, preserves false SucceedOnTypecheckFailure and empty FixArchive in this ordinary test mode, and uses the standard unsafeptr/unreachable exclusions or the exact twelve default test vet flags. The audit keeps that distinction and requires target vet in non-VetxOnly mode.",
+    "The linked artifact must be the same path reported by the sole test invocation, have native little-endian64-bit AArch64 ELF identity, a bounded program-header table and no PT_INTERP. That is a pure-Go artifact check, not Cgo or GNU runtime acceptance."
+  ],
+  "auditProperties": [
+    "The original log is bounded before decoding; records, lines, commands, files and generated proof reads retain finite caps/deadline checks.",
+    "Exact current source, model and argv remain controlled elsewhere in the parent. This slice does not broaden accepted tool executables, select old tests, disable vet, alter CGO_ENABLED or adopt827 sources.",
+    "Generated paths stay in the fresh owned work/cache roots, are physically read through the parent's NOFOLLOW/NOATIME routines and are preserved as bounded whole-hash proof files. Source/config matching is an audit of trusted Go output, not independent syscall tracing.",
+    "Ignored analyzer paths are compared to metadata names only. Their byte qualification and hermetic analyzer/resolver I/O remain explicitly false.",
+    "The complete active Go/assembly set is required even though original Go's cache exists; the separate main/boundary must prove this run's private fresh cache and accepted source origins."
+  ],
+  "openFindings": [],
+  "preservedDependencyQuestion": {
+    "question": "Does explicit60s become the audit's1m0s token?",
+    "result": "Closed against actual ab3c testflag body; no controller edit or runtime result."
+  },
+  "separatePolicyPeer": {
+    "gitBlob": "d776fa2de98fed8903a6b0164422ee35aa955438",
+    "bytes": 12359,
+    "sha256": "a605d40ec2cde8a9c263df421df3a71abe7513b5e220f4708cf3f8ece016c4aa"
+  },
+  "exclusions": [
+    "Not a whole parent lifecycle/resource/input-admission/terminal-persistence review.",
+    "Not E's corrected mount/CWD/Go-FD/READY/exec peer, nor a replay of C16 controls.",
+    "No current827 metadata/composition acceptance. This remains the exact reusable787 model and source basis.",
+    "No Python parse/import, Go invocation, compiler action, generated artifact, test event, no-egress runtime result or host action was performed by C."
+  ],
+  "actualActions": {
+    "host": 0,
+    "parseOrImport": 0,
+    "compiler": 0,
+    "test": 0
+  }
+}

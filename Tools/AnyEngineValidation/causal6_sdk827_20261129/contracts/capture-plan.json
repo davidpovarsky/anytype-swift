@@ -1,0 +1,210 @@
+{
+  "schema": "pinkha-causal6-sdk827-delta-capture-plan-v1",
+  "status": "SOURCE_ONLY_CURRENT827_DELTA_CAPTURE_NOT_GRANTED",
+  "executionGrant": false,
+  "preservedPolicy": {
+    "inputCaptureSource": {
+      "gitBlob": "370bb37c71d59d18a4df855a8815c6ca0d22a8fc",
+      "bytes": 970310,
+      "sha256": "6a13889a33ae60dbbca252470dc195e8d088b1055a994ccf43a1fb60855dcc3d"
+    },
+    "inputCapturePacket": {
+      "gitBlob": "280137292df3011ac09c135f760d050a15afe331",
+      "bytes": 705705,
+      "sha256": "534e76e6029ea9c5029958d5a9169bdf35a2747a6093202badd89a0f67b73a02"
+    },
+    "inputCaptureProposal": {
+      "gitBlob": "66d271bb8254feb8bdc649044a33fb474aa64526",
+      "bytes": 25051,
+      "sha256": "2301934e17034fe838cdd6fa33fffd18173e877dc30cd2899b0156c02be9b94f"
+    },
+    "successfulInputQualification": {
+      "gitBlob": "ab068fede7ff2da5d8a8354e67a7549e760f735a",
+      "bytes": 10604,
+      "sha256": "d1e1a7b53fdfad8acf78d5c526493b4989eee35b53afa605414e14f67bbc4063"
+    },
+    "runtimeContract": {
+      "gitBlob": "4701e76348e36a00ab0e40995f7df564748c9f1f",
+      "bytes": 29376,
+      "sha256": "ea1c07187f6841a87317ae564a02d90c7e75dd48835751eadc73989fc71c2682"
+    },
+    "currentRebindInventory": {
+      "gitBlob": "47c99ef9437c153afa51831cf5042fbb453d177b",
+      "bytes": 30187,
+      "sha256": "3ef018ac0f7636e934f094fc28b84165c9f1ef2b995415c1f4c2ea184bc9a211"
+    },
+    "currentMetadataJoin": {
+      "gitBlob": "1f3939d962a00f64834708d31f9badf84c5bb2e7",
+      "bytes": 49257,
+      "sha256": "ccd866c3128e8d0276248620d833c5ab71c779d8c7e628374ce030350a4df483"
+    }
+  },
+  "currentData": {
+    "closure": {
+      "gitBlob": "1f1ee42e8c845c8e318b59c49817c013106c63d2",
+      "bytes": 557444,
+      "sha256": "f461fbd37b2c2a0d6d0027c73aa1c5a230e6635af8dd9e0f73ac8b7e987fc6dd"
+    },
+    "compilerModel": {
+      "gitBlob": "5bdd04fb7bff81e337db95ee66bb4ae7d518b9d0",
+      "bytes": 852857,
+      "sha256": "6ad526a0176d15f045bd3e3c9679545b7fc36b9b20ada37d7f9d3f0d6de0775d"
+    },
+    "sdk827": {
+      "gitBlob": "99c640567edea4134e0bea3eae2460353eb1e9b1",
+      "bytes": 164235,
+      "sha256": "beaab7a0f5f97d1dbcb3e0cbb526663ffc652c4df22fb0a8ac18c12773963425"
+    },
+    "actualMetadata": {
+      "gitBlob": "aeec115095e996e820332f04bc31d3126a373a70",
+      "bytes": 118740,
+      "sha256": "02af8344543615a00a7b1750a615767f648b5f75c98c2522b655e820fbc1c079"
+    },
+    "sourceAuditExpected": {
+      "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/source-inputs-before.json",
+      "gitBlob": "2ee6025efdf1a3df6a778bc1f78d0ef73f074be3",
+      "bytes": 719437,
+      "sha256": "7ad1029ee83eeab85b5a55b1d4894551cd3d1c525713c639b1c81fd66add85a8"
+    },
+    "sourceAuditTransportPending": false,
+    "completeRootQualification": {
+      "gitBlob": "b81499d14fd389fcda1e6cd3d70734ab4da6822e",
+      "bytes": 10450,
+      "sha256": "4a0ba7f7cd1fb5330183766e50d55e48c6ddd0082c15a91b4c1c785ce134e404"
+    },
+    "currentAuditMetadataWitness": {
+      "gitBlob": "7aef488b0e6ab97a36cac0cb3bb5b8fe3d8a2873",
+      "bytes": 28852,
+      "sha256": "64a64915dc30219dd1600f7eecc21701e2dd4a7610d275e405f0c129198b9cf2"
+    }
+  },
+  "scope": {
+    "packageRecords": 191,
+    "directSources": 1330,
+    "sourceCounts": {
+      "sdk": 43,
+      "module": 339,
+      "goroot": 948
+    },
+    "allSDKFiles": 827,
+    "uniqueSDKAndExternalSourceFiles": 2114,
+    "knownInputs": 2132,
+    "expectedObservedIfFixedOptionalStateUnchanged": 2141,
+    "modules": 13,
+    "tools": 5,
+    "moduleMetadata": 12,
+    "assemblySources": 60,
+    "directHeaders": 6,
+    "transitiveHeaders": 1,
+    "tests": {
+      "childCount": 0,
+      "children": [],
+      "eventCount": 6,
+      "package": "github.com/anyproto/any-sync-sdk/internal/structural",
+      "parentCount": 6,
+      "parents": [
+        "TestNativeCausalWindowKeepsForeignParentIdentity",
+        "TestNativeCausalWindowRejectsIncompleteOrForgedJoins",
+        "TestNativeCausalWindowConcurrentEditorBehindForeignNode",
+        "TestNativeCausalWindowPermanentDeleteBehindForeignNode",
+        "TestNativeCausalWindowCannotInventActivationAncestry",
+        "TestNativeCausalWindowTransactionInputClosureAndBounds"
+      ],
+      "runRegexp": "^(TestNativeCausalWindowKeepsForeignParentIdentity|TestNativeCausalWindowRejectsIncompleteOrForgedJoins|TestNativeCausalWindowConcurrentEditorBehindForeignNode|TestNativeCausalWindowPermanentDeleteBehindForeignNode|TestNativeCausalWindowCannotInventActivationAncestry|TestNativeCausalWindowTransactionInputClosureAndBounds)$",
+      "source": "internal/structural/native_window_test.go"
+    },
+    "allDeclarations": 21,
+    "compileOnlyDeclarations": 15,
+    "ignoredAnalyzerNames": 1580,
+    "cgoPackages": 0,
+    "combinedMetadataCgoNotQualified": true
+  },
+  "inputs": {
+    "previousCapturedPrimary": {
+      "path": "/var/lib/pinkha-w1-causal6-component-20261129-inputs1/source-inputs.json",
+      "gitBlob": "53331316e2d8547ccdd6166f1ece280c80787da3",
+      "bytes": 886082,
+      "sha256": "45b9854e952b4a60a456aff5f980dca08f9e4da06d11460547e580a8e8b3e78c"
+    },
+    "previousCapturedTerminal": {
+      "path": "/var/lib/pinkha-w1-causal6-component-20261129-inputs1/terminal-candidate.json",
+      "gitBlob": "f11311ff0ee98db716fbf5281a3ccd33d5dd7d31",
+      "bytes": 726,
+      "sha256": "95d6a872ef5504f44d05c0812b7b660685ac7625b5faa690a517ab0c6cf22b28"
+    },
+    "previousOriginalSuccessfulTool": {
+      "gitBlob": "83b55c12ee408bb7301e860dbfed3d89e500ffe0",
+      "bytes": 2194,
+      "sha256": "eb091608f32f7f22a0a4d1853440a8f9c211903cf3394c14514ec1aa593e58ce"
+    },
+    "currentAudit": {
+      "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/source-inputs-before.json",
+      "gitBlob": "2ee6025efdf1a3df6a778bc1f78d0ef73f074be3",
+      "bytes": 719437,
+      "sha256": "7ad1029ee83eeab85b5a55b1d4894551cd3d1c525713c639b1c81fd66add85a8"
+    },
+    "provenancePhysicalControls": 3,
+    "provenanceReadBytesMaximum": 2097152,
+    "newSDKPhysicalReads": 827,
+    "newSDKPayloadBytes": 7738111,
+    "externalReuseCandidates": 1314,
+    "externalBytePinsBytes": 77053772,
+    "payloadBytesIfAllRefreshedAndOptionalStateUnchanged": 84791883
+  },
+  "policy": {
+    "reuse": "Only exact current full11 equality, including original atime, can reuse a retained external byte hash. Any changed external metadata requires complete fresh hashing against identical expected bytes/SHA/mode; the exact transition is recorded. New physical827 SDK files always get whole hashes and independent current full11 checks. The staged producer10 witness contributes nine non-atime fields; any historical atime difference is explicit, never an exception to current capture11 equality.",
+    "assembly": "Reuse only the complete prior sixty-source/sixty-six-edge/sixty-seven-visited proof behind freshly admitted complete byte identities. Freshly hashed sources reparse bounded directives. Recomputed exact proof and header names must equal the prior proof; new support refuses.",
+    "output": "/var/lib/pinkha-w1-causal6-component-20261129-inputs827-1",
+    "sourceBasename": "capture_causal6_sdk827_delta.py",
+    "controls": "No source/cache mutation. Only exclusive new source-inputs.json and terminal-candidate.json under the fresh owned output; no erase/retry. Old primary, terminal, original tool and all failure evidence remain unchanged.",
+    "currentFloor": "The last reported ROOT953913344 fails unchanged floor. All future checks use live observations; no capacity or fit claim.",
+    "byteScope": "This source-input admission makes no compiler, default-vet-I/O, Cgo, hermetic resolver, cache hit or test-acceptance claim."
+  },
+  "limits": {
+    "deadlineSeconds": 45,
+    "outerSeconds": 60,
+    "addressSpaceBytes": 268435456,
+    "cpuSoftSeconds": 20,
+    "cpuHardSeconds": 25,
+    "fdLimit": 32,
+    "maximumFiles": 4096,
+    "maximumPayloadBytes": 268435456,
+    "maximumSingleFileBytes": 67108864,
+    "maximumAssemblyBytes": 4194304,
+    "maximumHeaderBytes": 1048576,
+    "ownedOutputBytes": 4194304,
+    "stdoutBytes": 32768,
+    "terminalBytes": 65536,
+    "parentDirectoryReserveBytes": 65536,
+    "rootLiveBytes": 1073741824,
+    "memoryInitialBytes": 2147483648,
+    "memoryLiveBytes": 1073741824
+  },
+  "unchangedRuntime": {
+    "command": [
+      "/mnt/development/toolchains/go1.27.4/go/bin/go",
+      "test",
+      "-json",
+      "-x",
+      "-work",
+      "-count=1",
+      "-p=1",
+      "-parallel=1",
+      "-timeout=60s",
+      "-run",
+      "^(TestNativeCausalWindowKeepsForeignParentIdentity|TestNativeCausalWindowRejectsIncompleteOrForgedJoins|TestNativeCausalWindowConcurrentEditorBehindForeignNode|TestNativeCausalWindowPermanentDeleteBehindForeignNode|TestNativeCausalWindowCannotInventActivationAncestry|TestNativeCausalWindowTransactionInputClosureAndBounds)$",
+      "github.com/anyproto/any-sync-sdk/internal/structural"
+    ],
+    "defaultCorrectness": "No -vet override, assertion removal, source pruning, build-tag change, -gcflags/-ldflags override, or old reducer selector. Preserve all current source and ordinary default go-test checks.",
+    "CGO_ENABLED": "1",
+    "sixSelectionExact": true,
+    "defaultVetPreserved": true,
+    "tmpfsGateChange": false,
+    "NativeSwiftN64C16GateChange": false
+  },
+  "prerequisites": [
+    "Complete actual827 audit2ee602 and Root aggregateb81499 are now whole-read-back; they qualify source staging/metadata only.",
+    "Independent source review of this explicit capture successor and complete packet inverse.",
+    "Fresh unchanged resources and separate Root dispatch decision."
+  ]
+}

@@ -1,0 +1,514 @@
+{
+  "schema": "pinkha-c-causal6-copied-capability-descriptor-deny-all-source-peer-v1",
+  "status": "SOURCE_CLEAR_IN_STATED_SLICE_NOT_PARSED_OR_EXECUTED",
+  "reviewer": "C /root/migration",
+  "subjects": {
+    "originalDraft": {
+      "gitBlob": "3e760ab81d2b718bcec75ba85eba63f17496ec36",
+      "bytes": 41755,
+      "sha256": "ca7c37878fcdc0734a1d2d609cf3b17fa686ccdfb7c80262593c60062c7bcc81"
+    },
+    "postMountSuccessorComparedOnlyForScopedBodies": {
+      "gitBlob": "3e688f8e43fa9830e61ae3b13376940704298a39",
+      "bytes": 46624,
+      "sha256": "224f5001d5acf3315e9beb4f70c3037a4b5ccf96fe1ad8411de271dd02f17a67"
+    },
+    "actualParentLimitJoin": {
+      "key": "c_causal6_parent_787_draft",
+      "gitBlob": "7847107aac52c000fc3d5cfa1020d895b3a10eaa",
+      "bytes": 72018,
+      "sha256": "7fd5b7e6520c04334494d26a535bda6f134f1a991e7cb4d076e5c73e23ec593d"
+    },
+    "inheritedC16Source": {
+      "gitBlob": "e53c119f0438c5d39cddd3fbf5fdf93b25b1050f",
+      "bytes": 34205,
+      "sha256": "7a856daff7923e7f1b2e39610620b1a6f1e2d7c44e95c6df83ec82fdbbebabd1"
+    }
+  },
+  "scope": [
+    "The exact inherited capability, descriptor and native-error helpers, the new deny-all network seccomp policy, its bounded topology/control routines, and the parent's concrete inherited hard limits.",
+    "This is a separate source slice. It does not clear source_mounts, mounted descriptor/CWD/Go-FD order, READY persistence, whole child exec, parent lifecycle, current827 graph, compilation or tests.",
+    "The complete3e760 draft is preserved. The nineteen listed scoped function bodies are byte-identical in3e688; changes elsewhere are not adopted by this peer."
+  ],
+  "wholeInheritedFunctionEquality": [
+    {
+      "name": "acquired_fd",
+      "wholeBodyEqual": true
+    },
+    {
+      "name": "close_fd",
+      "wholeBodyEqual": true
+    },
+    {
+      "name": "owned_socket",
+      "wholeBodyEqual": true
+    },
+    {
+      "name": "close_sockets",
+      "wholeBodyEqual": true
+    },
+    {
+      "name": "close_fds",
+      "wholeBodyEqual": true
+    },
+    {
+      "name": "bounded_names",
+      "wholeBodyEqual": true
+    },
+    {
+      "name": "self_fds",
+      "wholeBodyEqual": true
+    },
+    {
+      "name": "no_inherited_descriptors",
+      "wholeBodyEqual": true
+    },
+    {
+      "name": "physical_open",
+      "wholeBodyEqual": true
+    },
+    {
+      "name": "directory_identity",
+      "wholeBodyEqual": true
+    },
+    {
+      "name": "proc_read",
+      "wholeBodyEqual": true
+    },
+    {
+      "name": "status_fields",
+      "wholeBodyEqual": true
+    },
+    {
+      "name": "libc_interface",
+      "wholeBodyEqual": true
+    },
+    {
+      "name": "restrict_capabilities",
+      "wholeBodyEqual": true
+    },
+    {
+      "name": "expect_errno",
+      "wholeBodyEqual": true
+    },
+    {
+      "name": "native_errno",
+      "wholeBodyEqual": true
+    }
+  ],
+  "wholeSuccessorFunctionEquality": [
+    {
+      "name": "acquired_fd",
+      "byteEqual": true
+    },
+    {
+      "name": "close_fd",
+      "byteEqual": true
+    },
+    {
+      "name": "owned_socket",
+      "byteEqual": true
+    },
+    {
+      "name": "close_sockets",
+      "byteEqual": true
+    },
+    {
+      "name": "close_fds",
+      "byteEqual": true
+    },
+    {
+      "name": "bounded_names",
+      "byteEqual": true
+    },
+    {
+      "name": "self_fds",
+      "byteEqual": true
+    },
+    {
+      "name": "no_inherited_descriptors",
+      "byteEqual": true
+    },
+    {
+      "name": "physical_open",
+      "byteEqual": true
+    },
+    {
+      "name": "directory_identity",
+      "byteEqual": true
+    },
+    {
+      "name": "proc_read",
+      "byteEqual": true
+    },
+    {
+      "name": "status_fields",
+      "byteEqual": true
+    },
+    {
+      "name": "libc_interface",
+      "byteEqual": true
+    },
+    {
+      "name": "restrict_capabilities",
+      "byteEqual": true
+    },
+    {
+      "name": "expect_errno",
+      "byteEqual": true
+    },
+    {
+      "name": "native_errno",
+      "byteEqual": true
+    },
+    {
+      "name": "load_filter",
+      "byteEqual": true
+    },
+    {
+      "name": "closed_network_snapshot",
+      "byteEqual": true
+    },
+    {
+      "name": "negative_controls",
+      "byteEqual": true
+    }
+  ],
+  "canonicalPolicy": {
+    "count": 50,
+    "bytes": 2685,
+    "sha256": "252544bde5cb70f0d11ae322100896c84a112bced086c627c4851cabe65b048c",
+    "rules": [
+      {
+        "syscall": "setns",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "unshare",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "mount",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "umount2",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "move_mount",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "open_tree",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "fsopen",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "fsconfig",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "fsmount",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "fspick",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "mount_setattr",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "ptrace",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "process_vm_readv",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "process_vm_writev",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "pidfd_getfd",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "open_by_handle_at",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "bpf",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "io_uring_setup",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "io_uring_enter",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "io_uring_register",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "capset",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "setsid",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "setpgid",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "clone3",
+        "errno": 38,
+        "comparisons": []
+      },
+      {
+        "syscall": "clone",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            7,
+            128,
+            128
+          ]
+        ]
+      },
+      {
+        "syscall": "clone",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            7,
+            131072,
+            131072
+          ]
+        ]
+      },
+      {
+        "syscall": "clone",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            7,
+            33554432,
+            33554432
+          ]
+        ]
+      },
+      {
+        "syscall": "clone",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            7,
+            67108864,
+            67108864
+          ]
+        ]
+      },
+      {
+        "syscall": "clone",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            7,
+            134217728,
+            134217728
+          ]
+        ]
+      },
+      {
+        "syscall": "clone",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            7,
+            268435456,
+            268435456
+          ]
+        ]
+      },
+      {
+        "syscall": "clone",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            7,
+            536870912,
+            536870912
+          ]
+        ]
+      },
+      {
+        "syscall": "clone",
+        "errno": 1,
+        "comparisons": [
+          [
+            0,
+            7,
+            1073741824,
+            1073741824
+          ]
+        ]
+      },
+      {
+        "syscall": "socket",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "socketpair",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "connect",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "bind",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "listen",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "accept",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "accept4",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "sendto",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "sendmsg",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "sendmmsg",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "recvfrom",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "recvmsg",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "recvmmsg",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "shutdown",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "getsockname",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "getpeername",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "setsockopt",
+        "errno": 1,
+        "comparisons": []
+      },
+      {
+        "syscall": "getsockopt",
+        "errno": 1,
+        "comparisons": []
+      }
+    ]
+  },
+  "findingsAndClosure": [
+    {
+      "finding": "After capabilities are dropped, the child cannot rely on CAP_SYS_RESOURCE to raise inherited hard AS/FD/FSIZE limits.",
+      "closure": "Whole parent784710 explicitly sets RLIMIT_AS soft268435456/hard4294967296, NOFILE soft64/hard256 and FSIZE soft/hard134217728 before launching f9. Child sets the same hard limits, so the later soft-limit increases do not require raising a hard limit.",
+      "changeByReviewer": false
+    }
+  ],
+  "sourceFindings": [
+    "Nineteen scoped bodies in3e688 match the preserved3e760 draft exactly. Sixteen of those match the previously reviewed C16 donor bodies exactly.",
+    "The rule array independently reconstructs50 canonical rows/2685 ASCII bytes/SHA256252544bde5cb70f0d11ae322100896c84a112bced086c627c4851cabe65b048c:23 escape/group denials, clone3 ENOSYS, eight masked namespace-clone denials,18 network denials.",
+    "All socket and socketpair creation is denied with EPERM, including UNIX/vsock/packet/netlink; no former loopback exception survives. All18 listed network operations are denied, and inherited nonstandard descriptors are refused.",
+    "The bounded capability sequence sets no_new_privs, clears ambient capabilities, locks securebits, drops every supported bounding bit, clears effective/permitted/inheritable sets, and positively re-reads the zero sets and irreversible settings.",
+    "The topology routine accepts only down lo, no IPv4 route, no IPv6 address and only explicitly bounded unreachable IPv6 sentinels. The pre-filter query socket is closed.",
+    "Fifteen negative controls are fixed, including nine socket-family/type refusals and socketpair, setns, unshare, clone3, io_uring_setup and pidfd_getfd. These are future assertions in source, not observed results.",
+    "The new filter is resolved against pinned libseccomp2.5.5/native aarch64, checks all rule-add returns and the complete canonical array before installation. Unsupported required syscall resolution fails closed."
+  ],
+  "limitations": {
+    "hostCalls": 0,
+    "pythonParseOrImport": 0,
+    "compilerCalls": 0,
+    "testsRun": 0,
+    "knownSeparateReview": "E owns corrected mount/descriptor/CWD/exec scope; Root owns lifecycle/current graph/resource admission.",
+    "authority": "No runtime no-egress or namespace acceptance, no replay of C16 controls, no hermetic filesystem/loader/resolver/analyzer I/O claim."
+  }
+}
