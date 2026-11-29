@@ -1,0 +1,184 @@
+{
+  "schema": "pinkha-root-heart17-compact-transfer-actual-syntax-qualification-v1",
+  "status": "QUALIFIED_ONE_CURRENT_SOURCE_SYNTAX_ONLY",
+  "observedDateUTC": "2026-11-29",
+  "sourcePublication": {
+    "sourceCommit": "ecc30c233ddaff235fe1bf836d85ce98e2c3f674",
+    "evidenceCommit": "720e43f7c3f555f75fda13fc0aae120433c653a9",
+    "branch": "codex/chatgpt-wave15-w1-heart-storage17-metadata-20261129",
+    "delivery": {
+      "gitBlob": "cc0ecb8a77fdedcc9180ad5f1be72222ecc0b0de",
+      "bytes": 2407,
+      "sha256": "9107a27c19df9baa4c7cce9bc284f75e10b9fefcd419d94743927aa28959e203"
+    },
+    "primaryFinalRefObserved": "720e43f7c3f555f75fda13fc0aae120433c653a9"
+  },
+  "source": {
+    "gitBlob": "2c93c768314ff7abfddbdcd58b5c596b1a304c0c",
+    "bytes": 317766,
+    "sha256": "caacceea38bba94a8043c35964e2d033a7951fae3b8d3301c97a8e36f545d642"
+  },
+  "worker": {
+    "gitBlob": "af10e10dad290788bb7ceb422c58ffe5dfecde4d",
+    "bytes": 577550,
+    "sha256": "cfc45b955d6f8b8e203a9ddcedb62a2b366c9a28123ffa3c3370a6d66412511e"
+  },
+  "bundle": {
+    "gitBlob": "320f068e0fc9440944741b2e142af6376b922297",
+    "bytes": 424004,
+    "sha256": "555b188305bef47077a265393f751c6e356b166933d8139f079356e7012ae263"
+  },
+  "sourceAndBindingRootPeer": {
+    "gitBlob": "f19cb3020ca3af1c02d418052796e05c9fe32600",
+    "bytes": 10083,
+    "sha256": "dff356a067b90365acc526abee25f3abce46b0071f136320e5ca18236136be53"
+  },
+  "originalProvider": {
+    "gitBlob": "3df662ee826166f97490366d7fa01323806bccc0",
+    "bytes": 3032,
+    "sha256": "c41da862622c0f211dc86f97429bba93fa4261c5952bfc5aa3a8a9bffe82347a"
+  },
+  "completeStdout": {
+    "gitBlob": "334e7693634d0c67367e119b858fa9d1e333ebe2",
+    "bytes": 2471,
+    "sha256": "e6896485a1e34d252c5bbeab51cfb614b53c31053e68f125e1140ae5bd00bdad"
+  },
+  "actualProvider": {
+    "ok": true,
+    "returncode": 0,
+    "duration": 0.08,
+    "command": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_c151305525c6403483028821107f3704/heart17_compact_transfer_syntax.py"
+    ],
+    "interpreter": "python3",
+    "cwd": "/mnt/development/projects",
+    "sudo": false,
+    "cleanup": true,
+    "unsupportedFieldsNotInvented": [
+      "error",
+      "timeout",
+      "truncated"
+    ],
+    "noIsolatedFlagClaim": true
+  },
+  "actualObservation": {
+    "bundle": {
+      "bytes": 424004,
+      "gitBlob": "320f068e0fc9440944741b2e142af6376b922297",
+      "sha256": "555b188305bef47077a265393f751c6e356b166933d8139f079356e7012ae263"
+    },
+    "bytecodeCompilationRequested": false,
+    "childProcessesRequested": 0,
+    "elapsedSeconds": 0.025553470477461815,
+    "installationOrBehavioralAcceptance": false,
+    "limits": {
+      "absoluteSeconds": 10,
+      "addressSpace": {
+        "applied": [
+          268435456,
+          268435456
+        ],
+        "before": [
+          -1,
+          -1
+        ]
+      },
+      "addressSpaceCeilingBytes": 268435456,
+      "core": {
+        "applied": [
+          0,
+          0
+        ],
+        "before": [
+          0,
+          -1
+        ]
+      },
+      "cpu": {
+        "applied": [
+          8,
+          8
+        ],
+        "before": [
+          -1,
+          -1
+        ]
+      },
+      "cpuProcessLifetimeCeilingSeconds": 8,
+      "mainSeconds": 8,
+      "maximumAggregateSourceBytes": 665600,
+      "maximumBundleBytes": 921600,
+      "maximumOutputBytes": 24576,
+      "maximumParseWarnings": 1024,
+      "maximumSources": 16
+    },
+    "networkRequested": false,
+    "parseWarningCount": 0,
+    "parsedSourceCount": 1,
+    "parser": {
+      "api": "ast.parse",
+      "featureVersion": null,
+      "implementation": "cpython",
+      "mode": "exec",
+      "platform": "linux",
+      "pythonVersion": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+      "typeComments": false,
+      "warningPolicy": "Count up to1024; no warning source text emitted."
+    },
+    "processUsageAfter": {
+      "maxRSSScope": "Process-lifetime high-water observation, which may include inherited or earlier provider activity; not a fresh-worker or incremental peak.",
+      "maxRSSUnits": "KiB on Linux; native getrusage units otherwise",
+      "processLifetimeMaxRSSNative": 62604,
+      "processLifetimeSystemCPUSeconds": 0.013227,
+      "processLifetimeUserCPUSeconds": 0.050748999999999996
+    },
+    "processUsageBefore": {
+      "maxRSSScope": "Process-lifetime high-water observation, which may include inherited or earlier provider activity; not a fresh-worker or incremental peak.",
+      "maxRSSUnits": "KiB on Linux; native getrusage units otherwise",
+      "processLifetimeMaxRSSNative": 62604,
+      "processLifetimeSystemCPUSeconds": 0.011304999999999999,
+      "processLifetimeUserCPUSeconds": 0.033916999999999996
+    },
+    "results": [
+      {
+        "name": "heart17_compact_transfer.py",
+        "parseWarningCount": 0,
+        "pin": {
+          "bytes": 317766,
+          "gitBlob": "2c93c768314ff7abfddbdcd58b5c596b1a304c0c",
+          "sha256": "caacceea38bba94a8043c35964e2d033a7951fae3b8d3301c97a8e36f545d642"
+        },
+        "status": "SYNTAX_OK"
+      }
+    ],
+    "schema": "pinkha-received-python-syntax-observation-v1",
+    "sourceCount": 1,
+    "status": "PASS_RECEIVED_SOURCE_SYNTAX_ONLY",
+    "suppliedCodeExecuted": false,
+    "suppliedCodeImported": false,
+    "syntaxErrorCount": 0,
+    "targetFileReadsOrWritesRequested": false,
+    "verifiedSourceBytes": 317766,
+    "verifiedSourceCount": 1
+  },
+  "qualifiedChecks": [
+    "Complete original provider output equals complete stdout; actual provider exit0/oktrue/duration0.08seconds. No separately unavailable error/timeout/truncation fields synthesized.",
+    "Exactly one current317766-byte source with exact current Git/SHA/byte identity parsed; one SYNTAX_OK, no warnings or syntax errors.",
+    "Whole binding inverse to original874e worker and exact whole source/base64 payload were independently qualified before this one invocation. Old installer/entry AST2 was not replayed.",
+    "Actual unchanged process limits apply without raising inherited values. Output and elapsed bounds satisfied. ru_maxrss is explicitly process-lifetime, not a new or incremental peak.",
+    "No supplied code import/exec/bytecode, target file read/write, network or child process requested. This syntax result grants no transfer, installer, metadata query or Heart17 behavior."
+  ],
+  "scope": {
+    "actualSyntax": 1,
+    "actualTransfer": 0,
+    "actualInstallation": 0,
+    "actualMetadata": 0,
+    "Heart17": "NOT_RUN",
+    "GNU34": "NOT_RUN",
+    "Native56": "NOT_RUN",
+    "noGateChange": true
+  }
+}
