@@ -1,0 +1,83 @@
+{
+  "findings": [
+    {
+      "function": "load_native_provenance",
+      "id": "HCI-1",
+      "lines": {
+        "bytes": 3633,
+        "endLine": 356,
+        "line": 301,
+        "sha256": "baaa1edee95f7de6457818a995ee2ea25896a82cfb777d042add7b7938b578b3"
+      },
+      "minimalCorrection": "Set sys.dont_write_bytecode=True before the import, preserving strict source status checks.",
+      "reason": "SourceFileLoader imports the tracked runtime_identity.py without disabling bytecode. The frozen workflow also does not set PYTHONDONTWRITEBYTECODE or -B. No repository or nested Tools ignore excludes Python bytecode. A default fresh interpreter can create an untracked __pycache__ before strict clean source checks.",
+      "scope": "Source mechanism; no runner invocation or host-global ignore assumption.",
+      "status": "BLOCKER_BEFORE_DISPATCH"
+    },
+    {
+      "id": "HCI-2",
+      "minimalCorrection": "Bound the whole controller inside a longer workflow deadline with explicit cleanup/upload headroom, retaining every original per-command maximum.",
+      "minimumOperationSeconds": 19980,
+      "reason": "Declared explicit operation maxima already total19980s, excluding metadata, hashing and source checks; workflow permits18000s and caller has no overall deadline. Provider termination can precede owned phase closure and always-artifact upload.",
+      "status": "BLOCKER_BEFORE_DISPATCH",
+      "workflowSeconds": 18000
+    },
+    {
+      "function": "verify_dependencies",
+      "id": "HCI-3",
+      "lines": {
+        "bytes": 1464,
+        "endLine": 427,
+        "line": 406,
+        "sha256": "17fbf528adc3d45fdac3770ee4349782304636276bf805853370d7af3093a767"
+      },
+      "minimalCorrection": "Reuse exact original c028 checkout_proof predicates and package_rows/read/physical/ref dependencies, adapting only current hosted paths/owned Git runner.",
+      "reason": "Main56 lock is whole pinned, but actual workspace-state and all56 clean checkout HEADs are never joined to that lock before/after the compiled product. This cannot support actual dependency closure solely from unchanged Package.resolved.",
+      "status": "PROVENANCE_GAP_BEFORE_DISPATCH"
+    },
+    {
+      "function": "run",
+      "id": "HCI-4",
+      "lines": {
+        "bytes": 4115,
+        "endLine": 191,
+        "line": 108,
+        "sha256": "c5f3389066235e9b0e0ba479cdb1b4ff50dec1a6042ee534d1ca62ef727acd72"
+      },
+      "minimalCorrection": "Protect the first post-Popen write and retain complete terminal result/aggregate entry before rethrowing the original exception; preserve exit/termination/cleanup distinctions.",
+      "reason": "First command.json write occurs after Popen but before entering try/finally. A write failure escapes owned cleanup. An exception inside the protected body re-raises before result.json and COMMANDS.append, omitting the final aggregate command record despite process-exit evidence.",
+      "status": "OWNED_CLOSURE_GAP_BEFORE_DISPATCH"
+    }
+  ],
+  "inactivePlan": {
+    "bytes": 2057,
+    "path": "/var/lib/pinkha-hosted-current-native-source-20261129-1/plan.inactive.json",
+    "sha256": "3759cbf00318ab5892a43e86c117f543b18741189c00be5b6e169f5e11b522aa"
+  },
+  "next": "Review only the separately versioned Root corrections against this preserved beforeimage; do not dispatch this original packet.",
+  "positiveConclusions": [
+    "Exact e305 manifest, helper780, source bridge, both original native slice/linker receipts and complete assembly/archive inventory are bound. Actual device/assembly assets are still absent prerequisites.",
+    "SDK894 four-package source.json and exact original materializer semantics match. Main56 whole lock remains exact; actual checkout proof requires HCI-3.",
+    "Original full App and complete UI runner target/configuration/flags/compile input checks are retained; only jobs4 to2 is the explicit hosted scheduling adaptation.",
+    "Fresh30GiB estimate/32.5GiB admission is described as an estimate, with no historical Mac cache or successful build credit.",
+    "Both provenance and final output receipts explicitly deny test/runtime/device/distribution/TestFlight acceptance."
+  ],
+  "reviewBoundary": "Entire ce776 caller and adcd workflow read; exact original source functions and dependencies retained. No candidate import, candidate invocation, Mac access, build, resolver, tests, artifact publication or source change.",
+  "schema": "hosted-current-native-independent-source-review/1",
+  "selectedOriginal": {
+    "bytes": 33742,
+    "path": "/var/lib/pinkha-hosted-current-native-source-20261129-1/build_current.py",
+    "sha256": "ce776033fdf8e86fd57ffe4680c2d45b879658b942fdfca4538372f1aa7f4d61"
+  },
+  "sourceProof": {
+    "bytes": 7806,
+    "path": "/var/lib/pinkha-hosted-current-native-source-20261129-1-independent-peer1/static-source-proof.json",
+    "sha256": "7767a4811a5095a754c1715438d29857ecfca0a49c351a95028cb36b3f4d32cc"
+  },
+  "status": "SOURCE_REVIEW_COMPLETE_FOUR_SCOPED_CORRECTIONS_REQUIRED",
+  "workflow": {
+    "bytes": 2206,
+    "path": "/var/lib/pinkha-hosted-current-native-source-20261129-1/pinkha-current-native-build.yml",
+    "sha256": "adcd5a1e865b74e3aa6a33d3a42e8a7b4055177f5f6cae62c20efb9c728d9649"
+  }
+}

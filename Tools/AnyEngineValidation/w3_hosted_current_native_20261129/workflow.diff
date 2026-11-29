@@ -1,0 +1,11 @@
+--- before/adcd5a1e/pinkha-current-native-build.yml
++++ after/pinkha-current-native-build.yml
+@@ -16,7 +16,7 @@
+ jobs:
+   current-app:
+     runs-on: xcode-27
+-    timeout-minutes: 300
++    timeout-minutes: 360
+     steps:
+       - name: Checkout exact integration source
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1

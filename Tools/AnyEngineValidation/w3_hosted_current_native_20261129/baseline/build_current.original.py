@@ -1,0 +1,618 @@
+#!/usr/bin/env python3
+"""Build the current complete simulator app and UI runner on an owned hosted runner.
+
+This fresh-workspace route reuses already-qualified native products. It does not
+confer runtime, physical-device, Distribution, Archive, or TestFlight acceptance.
+"""
+from __future__ import annotations
+
+import argparse
+import ast
+import base64
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path, PurePosixPath
+import plistlib
+import re
+import shutil
+import signal
+import stat
+import subprocess
+import sys
+import time
+import traceback
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+import zipfile
+
+GIB = 1024 ** 3
+FLOOR = 2 * GIB
+RESERVE = 512 * 1024 ** 2
+COLD_ALLOWANCE = 30 * GIB
+JOBS = 2
+MANIFEST_SHA = "e30582913f15cecee4732b9cc41ad23662c8d38832b97389ea991ad17d01fb07"
+RUNTIME_HELPER_SHA = "780bf72cf3c3671351261e25f8f7325f1853aea60e4d1e714e86bf925579aa48"
+BRIDGE_SHA = "061d3c976311b80560490a0bcee97cba56200adcd97a09987e60c05017559785"
+SDK_PIN = "894b2e24183c50a544473c0fd48f8a9535b868d3"
+SDK_MARKER_SHA = "3aec52dfc2b5e430b40c0a97fd7184a3fb213f7a63e08fad8a4ccbe56023f81b"
+LOCK_SHA = "01be58812e6f2c0bd6c8da464f8242a2d986d39db51cf85f8febe721ef83a11f"
+UI_GENERATOR_SHA = "7bf69636b42875aa7dd0fa39c11393e02e6760ef502cf68ef47b740f3bd066c0"
+ORIGINAL_APP_CALLER_SHA = "617b163951a9692909bef38a4991ded8c53e8c21ad9278a9564222fce1a57a68"
+FLAGS = "$(inherited) -D DEBUG -D PINKHA_DUAL_ENGINE_RUNTIME -D PINKHA_NATIVE_DERIVED -D PINKHA_NATIVE_T5_LOOKUP_V1 -D PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 -D PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1"
+REQUIRED_TESTS = {
+    "AnyTypeTests/Pinkha/TextBlockFocusLifecycleTests.swift": "2b1d3dbe3ad8c1e6e262eeea15a99e0c292dd693118f926c893f7bf9dfc8ac0b",
+    "AnyTypeTests/Pinkha/TextViewLinkGestureArbitrationTests.swift": "75a75277870bedb564a5015e1c1f33b17369f179db1802620016b63c563dd1fd",
+    "PinkhaStage1Acceptance/Tests/SemanticAnchorPage154MountedUITests.swift": "8834541f5a47da80b460ecb96b20c930813b743d94f285fc1efba8a93f65ee4d",
+}
+SOURCE = ROOT = EVIDENCE = APP_DERIVED = None
+ENV = None
+EXPECTED = None
+INITIAL_FREE = None
+COMMANDS = []
+
+
+def require(condition, reason):
+    if not condition:
+        raise RuntimeError(reason)
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with Path(path).open("rb") as f:
+        for block in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def write(path, value):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    body = (json.dumps(value, indent=2, sort_keys=True) + "\n").encode()
+    with path.open("xb") as f:
+        f.write(body)
+        f.flush()
+        os.fsync(f.fileno())
+    return {"path": str(path), "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()}
+
+
+def group_absent(pgid):
+    try:
+        os.killpg(pgid, 0)
+        return False
+    except ProcessLookupError:
+        return True
+
+
+def terminate_owned(process, signals):
+    # Signal only this phase's fresh process group. A naturally absent group
+    # is recorded; no other host process is selected or terminated.
+    for number, duration in ((signal.SIGTERM, 5), (signal.SIGKILL, 5)):
+        if group_absent(process.pid):
+            break
+        try:
+            os.killpg(process.pid, number)
+            signals.append({"signal": int(number), "time": time.time()})
+        except ProcessLookupError:
+            break
+        deadline = time.monotonic() + duration
+        while time.monotonic() < deadline:
+            process.poll()
+            if group_absent(process.pid):
+                break
+            time.sleep(0.1)
+
+
+def run(name, argv, timeout=60, allowance=64 * 1024 ** 2):
+    require(re.fullmatch(r"[a-z0-9-]+", name) is not None, "Invalid owned phase name")
+    phase = EVIDENCE / "commands" / name
+    phase.mkdir(parents=True, exist_ok=False)
+    available = shutil.disk_usage(ROOT).free
+    require(available >= FLOOR + RESERVE + allowance, "Insufficient measured capacity for " + name)
+    log = phase / "original.log"
+    start = time.time()
+    monotonic_start = time.monotonic()
+    minimum = available
+    stop = None
+    sent = []
+    cleanup = []
+    with log.open("xb") as f:
+        process = subprocess.Popen(
+            argv, cwd=SOURCE, env=ENV, stdout=f, stderr=subprocess.STDOUT,
+            start_new_session=True,
+        )
+        command = {
+            "name": name, "argv": list(argv), "cwd": str(SOURCE),
+            "sourceCommit": EXPECTED, "pid": process.pid, "pgid": process.pid,
+            "startedAt": start, "timeoutSeconds": timeout,
+            "admissionFreeBytes": available, "phaseAllowanceBytes": allowance,
+            "environment": {k: ENV[k] for k in (
+                "DEVELOPER_DIR", "PINKHA_ANY_NATIVE_ARTIFACT",
+                "PINKHA_NATIVE_T2_AUTHORIZED_READ_V1")},
+        }
+        write(phase / "command.json", command)
+        try:
+            while process.poll() is None:
+                free = shutil.disk_usage(ROOT).free
+                minimum = min(minimum, free)
+                if free < FLOOR:
+                    stop = "RESOURCE_DISK_FLOOR"
+                elif INITIAL_FREE - free > COLD_ALLOWANCE:
+                    stop = "COLD_WORKSPACE_ALLOWANCE_EXCEEDED"
+                elif time.monotonic() - monotonic_start > timeout:
+                    stop = "TIMEOUT"
+                if stop:
+                    terminate_owned(process, sent)
+                    break
+                with (phase / "samples.jsonl").open("a") as sample:
+                    sample.write(json.dumps({
+                        "time": time.time(), "elapsedSeconds": time.monotonic() - monotonic_start,
+                        "freeBytes": free, "minimumFreeBytes": minimum,
+                    }, sort_keys=True) + "\n")
+                time.sleep(2)
+        except BaseException:
+            stop = stop or "CONTROLLER_INTERRUPTION"
+            terminate_owned(process, sent)
+            raise
+        finally:
+            try:
+                code = process.wait(timeout=1)
+            except BaseException as exc:
+                terminate_owned(process, sent)
+                try:
+                    code = process.wait(timeout=1)
+                except BaseException as error:
+                    code = None
+                    cleanup.append({"phase": "owned-final-wait", "error": str(error)})
+                cleanup.append({"phase": "initial-final-wait", "error": str(exc)})
+            absent = group_absent(process.pid)
+            if not absent:
+                # A child surviving the main process is a failed phase; retain
+                # the diagnosis before terminating only the owned descendants.
+                stop = stop or "OWNED_DESCENDANTS_SURVIVED"
+                terminate_owned(process, sent)
+                absent = group_absent(process.pid)
+            f.flush()
+            result = dict(command, exitCode=code, finishedAt=time.time(),
+                          elapsedSeconds=time.monotonic() - monotonic_start,
+                          minimumFreeBytes=minimum, freeBytesAfter=shutil.disk_usage(ROOT).free,
+                          stopReason=stop, termination=sent, cleanupErrors=cleanup,
+                          ownedGroupAbsent=absent,
+                          status="PASS_EXIT_0" if code == 0 and stop is None and absent and not cleanup else "FAIL")
+            write(phase / "process-exit.json", result)
+    result["logBytes"] = log.stat().st_size
+    result["logSHA256"] = sha(log)
+    result["processExitReceiptSHA256"] = sha(phase / "process-exit.json")
+    write(phase / "result.json", result)
+    COMMANDS.append(result)
+    require(result["status"] == "PASS_EXIT_0", name + " failed; original evidence retained")
+    return log
+
+
+def text_command(name, argv, timeout=60):
+    log = run(name, argv, timeout)
+    require(log.stat().st_size <= 16 * 1024 ** 2, "Unexpected command output size")
+    return log.read_text()
+
+
+def git(stage, *arguments):
+    return text_command(stage, [
+        "git", "-c", "core.fsmonitor=false", "-c", "core.trustctime=true",
+        "--no-replace-objects", "-C", str(SOURCE), *arguments,
+    ])
+
+
+def source_state(stage):
+    head = git(stage + "-head", "rev-parse", "HEAD").strip()
+    tree = git(stage + "-tree", "rev-parse", "HEAD^{tree}").strip()
+    status = git(stage + "-status", "status", "--porcelain")
+    require(head == EXPECTED and status == "", "Checkout identity or tracked/untracked source changed")
+    names = git(stage + "-files", "ls-files", "-z").split("\0")
+    suffixes = {".swift", ".m", ".mm", ".h", ".c", ".cpp", ".pbxproj",
+                ".xcconfig", ".xcscheme", ".xctestplan", ".plist", ".entitlements"}
+    rows = {}
+    for name in names:
+        if not name:
+            continue
+        p = SOURCE / name
+        if p.suffix in suffixes or name.endswith("Package.resolved"):
+            require(p.is_file() and not p.is_symlink(), "Unexpected source member " + name)
+            rows[name] = {"bytes": p.stat().st_size, "sha256": sha(p)}
+    result = {"commit": head, "tree": tree, "status": status, "files": rows}
+    write(EVIDENCE / ("source-" + stage + ".json"), result)
+    return result
+
+
+def verify_source_contract():
+    checks = {
+        "Tools/PinkhaDualEngineRuntime/source-permission-manifest.json": MANIFEST_SHA,
+        "Tools/PinkhaDualEngineRuntime/runtime_identity.py": RUNTIME_HELPER_SHA,
+        "Modules/ProtobufMessages/Sources/PinkhaAnyEmbeddedBridge.swift": BRIDGE_SHA,
+        "Tools/PinkhaDualEngineRuntime/build_main_permission.py": ORIGINAL_APP_CALLER_SHA,
+        "Tools/PinkhaNativeDerived/rerun_original_ui.py": UI_GENERATOR_SHA,
+        "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": LOCK_SHA,
+        **REQUIRED_TESTS,
+    }
+    for relative, expected in checks.items():
+        require(sha(SOURCE / relative) == expected, "Frozen source differs: " + relative)
+    manifest = json.loads((SOURCE / "Tools/PinkhaDualEngineRuntime/source-permission-manifest.json").read_bytes())
+    require(len(manifest["files"]) == 4930, "Unexpected native source profile")
+    sdk = json.loads((SOURCE / "Tools/Hanlin/source.json").read_bytes())
+    require(sdk["repository"] == "https://github.com/davidpovarsky/hanlin-ai.git"
+            and sdk["revision"] == SDK_PIN
+            and sdk["packages"] == ["Packages/HanlinAgentSDK", "Packages/HanlinPlatform", "Packages/HanlinPresentationSDK", "Packages/HanlinMiniAppsBridge"]
+            and sdk["swiftAISDKRevision"] == "abf0921c6e89e6521cc2b510ff11016b45a0ef08",
+            "Canonical Hanlin source contract differs")
+    lock = json.loads((SOURCE / "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved").read_bytes())
+    require(len(lock["pins"]) == 56, "Main56 dependency count differs")
+    write(EVIDENCE / "source-contract.json", {
+        "checks": checks, "nativeSourceFiles": 4930, "sdk": sdk,
+        "pins": lock["pins"], "testsExecuted": 0,
+    })
+    return sdk
+
+
+def download_artifact(role, row):
+    require(set(row) == {"url", "bytes", "sha256"}, "Closed artifact binding required")
+    require(type(row["bytes"]) is int and 0 < row["bytes"] <= 512 * 1024 ** 2, "Artifact length bound")
+    require(re.fullmatch(r"[0-9a-f]{64}", row["sha256"]) is not None, "Artifact digest required")
+    parsed = urllib.parse.urlparse(row["url"])
+    require(parsed.scheme == "https" and parsed.netloc == "github.com"
+            and parsed.path.startswith("/davidpovarsky/anytype-swift/releases/download/pinkha-native-e30582913f15-")
+            and not parsed.query and not parsed.fragment, "Unexpected artifact source")
+    target = ROOT / (role + ".download")
+    deadline = time.monotonic() + 900
+    count = 0
+    digest = hashlib.sha256()
+    request = urllib.request.Request(row["url"], headers={"User-Agent": "Pinkha-Current-Native-CI"})
+    with urllib.request.urlopen(request, timeout=30) as response, target.open("xb") as f:
+        final = urllib.parse.urlparse(response.geturl())
+        require(final.scheme == "https" and (
+            final.netloc == "github.com" or final.netloc.endswith(".githubusercontent.com")
+            or final.netloc.endswith(".github.com")), "Unexpected artifact redirect")
+        while True:
+            require(time.monotonic() < deadline, "Artifact download deadline")
+            require(shutil.disk_usage(ROOT).free >= FLOOR, "Artifact download emergency floor")
+            block = response.read(1024 * 1024)
+            if not block:
+                break
+            count += len(block)
+            require(count <= row["bytes"], "Artifact exceeds frozen length")
+            digest.update(block)
+            f.write(block)
+        f.flush()
+        os.fsync(f.fileno())
+    require(count == row["bytes"] and digest.hexdigest() == row["sha256"], "Downloaded artifact identity differs")
+    write(EVIDENCE / (role + "-download.json"), dict(row, localPath=str(target), wholeBytesVerified=True))
+    return target
+
+
+def original_bytes(row):
+    require(set(row) == {"bytes", "sha256", "base64"}, "Closed original-byte record required")
+    require(type(row["bytes"]) is int and 0 <= row["bytes"] <= 4 * 1024 ** 2, "Original size limit")
+    data = base64.b64decode(row["base64"], validate=True)
+    require(len(data) == row["bytes"] and hashlib.sha256(data).hexdigest() == row["sha256"],
+            "Original evidence body differs")
+    return data
+
+
+def load_native_provenance(path, archive):
+    require(path.stat().st_size <= 16 * 1024 ** 2, "Provenance size limit")
+    data = json.loads(path.read_bytes())
+    require(set(data) == {"schema", "sourceManifestSHA256", "runtimeHelperSHA256",
+                          "buildDate", "assembly", "slices"}, "Closed native provenance envelope")
+    require(data["schema"] == "pinkha-hosted-native-provenance-v1"
+            and data["sourceManifestSHA256"] == MANIFEST_SHA
+            and data["runtimeHelperSHA256"] == RUNTIME_HELPER_SHA
+            and data["buildDate"] == "2026-11-28", "Native provenance profile differs")
+    require(set(data["assembly"]) == {"receipt", "inventory"}, "Exact assembly originals required")
+    assembly_bytes = original_bytes(data["assembly"]["receipt"])
+    inventory_bytes = original_bytes(data["assembly"]["inventory"])
+    assembly = json.loads(assembly_bytes)
+    expected_inventory = json.loads(inventory_bytes)
+    require(assembly["status"] == "PASS_ASSEMBLED_TWO_QUALIFIED_SLICES_NOT_APP_ACCEPTANCE",
+            "Actual two-slice assembly required")
+    require(assembly["archiveSHA256"] == sha(archive)
+            and assembly["archiveBytes"] == archive.stat().st_size
+            and assembly["frameworkInventorySHA256"] == hashlib.sha256(inventory_bytes).hexdigest(),
+            "Assembly archive or whole inventory identity differs")
+    require(set(data["slices"]) == {"simulator", "device"}, "Both actual original native slices required")
+    inputs = {}
+    for kind, originals in data["slices"].items():
+        require(set(originals) == {"receipt", "command", "log"}, "Three original slice bodies required")
+        values = {name: original_bytes(row) for name, row in originals.items()}
+        receipt = json.loads(values["receipt"])
+        command = json.loads(values["command"])
+        require([row for row in receipt["commands"] if row["name"] == "combined-gomobile-bind"] == [command],
+                "Bind command is not the original member of the actual producer receipt")
+        inputs[kind] = dict(values, expectedReceiptSHA256=originals["receipt"]["sha256"],
+                            expectedCommandSHA256=originals["command"]["sha256"])
+        for name, body in values.items():
+            destination = EVIDENCE / "native-originals" / kind / name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            with destination.open("xb") as f:
+                f.write(body)
+    for name, body in (("assembly-receipt.json", assembly_bytes), ("framework-files.json", inventory_bytes)):
+        with (EVIDENCE / name).open("xb") as f:
+            f.write(body)
+    helper = SOURCE / "Tools/PinkhaDualEngineRuntime/runtime_identity.py"
+    spec = importlib.util.spec_from_file_location("hosted_exact_runtime_identity", helper)
+    runtime = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(runtime)
+    result = runtime.qualify_application(
+        (SOURCE / "Tools/PinkhaDualEngineRuntime/source-permission-manifest.json").read_bytes(),
+        data["buildDate"],
+        (SOURCE / "Modules/ProtobufMessages/Sources/PinkhaAnyEmbeddedBridge.swift").read_bytes(),
+        inputs,
+    )
+    require(result["identity"] == assembly["runtimeIdentity"], "Assembly full native identity differs")
+    for kind in ("simulator", "device"):
+        for key in ("binaryBytes", "binarySHA256"):
+            require(result["slices"][kind][key] == assembly["inputs"][kind][key],
+                    "Assembly original slice provenance differs")
+    write(EVIDENCE / "native-original-identity.json", result)
+    return expected_inventory, result
+
+
+def unpack_native(archive, expected):
+    destination = SOURCE / "Dependencies/Middleware/Lib.xcframework"
+    require(not destination.exists() and not destination.is_symlink(), "Fresh hosted native destination required")
+    allowed = {}
+    total = 0
+    with zipfile.ZipFile(archive) as bundle:
+        for member in bundle.infolist():
+            relative = PurePosixPath(member.filename)
+            require(not relative.is_absolute() and ".." not in relative.parts
+                    and relative.parts and relative.parts[0] == "Lib.xcframework",
+                    "Unsafe native archive member")
+            require(member.filename not in allowed, "Duplicate native archive member")
+            mode = member.external_attr >> 16
+            require(not stat.S_ISLNK(mode) and (stat.S_IFMT(mode) in (0, stat.S_IFREG, stat.S_IFDIR)),
+                    "Nonregular native archive member")
+            allowed[member.filename] = member
+            if not member.is_dir():
+                path = "/".join(relative.parts[1:])
+                require(path in expected and member.file_size == expected[path]["bytes"],
+                        "Native archive member absent from actual inventory")
+                total += member.file_size
+        require(total == sum(v["bytes"] for v in expected.values()) and total <= 2 * GIB,
+                "Native archive total differs or exceeds bound")
+        require({"/".join(PurePosixPath(k).parts[1:]) for k, v in allowed.items() if not v.is_dir()} == set(expected),
+                "Native archive inventory is incomplete")
+        for name, member in allowed.items():
+            target = destination.parent.joinpath(*PurePosixPath(name).parts)
+            if member.is_dir():
+                target.mkdir(parents=True, exist_ok=True)
+                continue
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with bundle.open(member) as source, target.open("xb") as output:
+                shutil.copyfileobj(source, output, 1024 * 1024)
+            require(sha(target) == expected[str(target.relative_to(destination))]["sha256"],
+                    "Extracted native member identity differs")
+            os.chmod(target, 0o755 if member.external_attr >> 16 & 0o111 else 0o644)
+    info = plistlib.loads((destination / "Info.plist").read_bytes())
+    libraries = {r["LibraryIdentifier"]: r for r in info["AvailableLibraries"]}
+    require(set(libraries) == {"ios-arm64", "ios-arm64-simulator"}, "Exactly two arm64 Apple slices required")
+    for identifier, row in libraries.items():
+        require(row["SupportedArchitectures"] == ["arm64"] and row["SupportedPlatform"] == "ios"
+                and row["LibraryPath"] == "Lib.framework", "Apple framework platform/ABI differs")
+        require(row.get("SupportedPlatformVariant") == ("simulator" if identifier.endswith("simulator") else None),
+                "Apple framework platform variant differs")
+    return destination
+
+
+def verify_dependencies(stage, expected_native, identity):
+    native = SOURCE / "Dependencies/Middleware/Lib.xcframework"
+    actual = {}
+    for path in sorted(native.rglob("*")):
+        require(not path.is_symlink(), "Unexpected native symlink")
+        if path.is_file():
+            actual[str(path.relative_to(native))] = {"bytes": path.stat().st_size, "sha256": sha(path)}
+    require(actual == expected_native, "Complete installed native framework changed")
+    for kind, identifier in (("simulator", "ios-arm64-simulator"), ("device", "ios-arm64")):
+        binary = native / identifier / "Lib.framework/Lib"
+        require(sha(binary) == identity["slices"][kind]["binarySHA256"]
+                and binary.stat().st_size == identity["slices"][kind]["binaryBytes"],
+                "Installed native slice differs")
+    marker = SOURCE / "Dependencies/Hanlin/.pinkha-source.json"
+    require(sha(marker) == SDK_MARKER_SHA, "Canonical SDK894 marker differs")
+    run("sdk-check-" + stage, [sys.executable, str(SOURCE / "Tools/Hanlin/prepare_sdk.py"), "--check"], 90)
+    require(sha(SOURCE / "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved") == LOCK_SHA,
+            "Main56 resolution changed")
+    write(EVIDENCE / ("dependencies-" + stage + ".json"), {
+        "nativeFiles": len(actual), "sdkMarkerSHA256": SDK_MARKER_SHA,
+        "lockSHA256": LOCK_SHA, "nativeIdentity": identity["identity"], "testsExecuted": 0,
+    })
+
+
+def exact_function(relative, name, expected_sha, namespace):
+    path = SOURCE / relative
+    require(sha(path) == expected_sha, "Original function owner changed")
+    text = path.read_text()
+    nodes = [n for n in ast.parse(text).body if isinstance(n, ast.FunctionDef) and n.name == name]
+    require(len(nodes) == 1, "One exact original function required")
+    function = ast.get_source_segment(text, nodes[0])
+    exec(compile(function, str(path), "exec"), namespace)
+    return namespace[name]
+
+
+def product_inventory(base):
+    rows = []
+    for path in sorted(base.rglob("*")):
+        relative = str(path.relative_to(base))
+        meta = path.lstat()
+        if path.is_symlink():
+            target = os.readlink(path)
+            require(not os.path.isabs(target)
+                    and path.resolve().is_relative_to(base.resolve()), "Escaping product symlink")
+            rows.append({"path": relative, "kind": "symlink", "target": target, "mode": stat.S_IMODE(meta.st_mode)})
+        elif path.is_file():
+            rows.append({"path": relative, "kind": "file", "mode": stat.S_IMODE(meta.st_mode),
+                         "bytes": meta.st_size, "sha256": sha(path)})
+        elif path.is_dir():
+            rows.append({"path": relative, "kind": "directory", "mode": stat.S_IMODE(meta.st_mode)})
+        else:
+            raise RuntimeError("Unexpected product member " + relative)
+    return rows
+
+
+def main():
+    global SOURCE, ROOT, EVIDENCE, APP_DERIVED, ENV, EXPECTED, INITIAL_FREE
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", required=True, type=Path)
+    parser.add_argument("--work", required=True, type=Path)
+    parser.add_argument("--request", required=True, type=Path)
+    parser.add_argument("--expected-source", required=True)
+    args = parser.parse_args()
+    require(os.environ.get("GITHUB_ACTIONS") == "true"
+            and os.environ.get("RUNNER_OS") == "macOS"
+            and os.environ.get("RUNNER_ARCH") == "ARM64", "Owned standard Apple hosted runner required")
+    EXPECTED = args.expected_source
+    require(re.fullmatch(r"[0-9a-f]{40}", EXPECTED) is not None
+            and EXPECTED == os.environ.get("GITHUB_SHA"), "Exact dispatched source SHA required")
+    SOURCE = args.source.resolve()
+    ROOT = args.work.resolve()
+    require(ROOT.is_relative_to(Path(os.environ["RUNNER_TEMP"]).resolve())
+            and ROOT != Path(os.environ["RUNNER_TEMP"]).resolve()
+            and not ROOT.exists(), "Fresh owned runner-temporary workspace required")
+    ROOT.mkdir()
+    EVIDENCE = ROOT / "evidence"
+    EVIDENCE.mkdir()
+    APP_DERIVED = ROOT / "app-derived"
+    require(not args.request.is_symlink(), "Symlinked build request is forbidden")
+    request_path = args.request.resolve()
+    require(request_path.is_relative_to(SOURCE) and not request_path.is_symlink()
+            and request_path.stat().st_size <= 65536, "Bounded checked-in request required")
+    request = json.loads(request_path.read_bytes())
+    require(set(request) == {"schema", "readyForBuild", "nativeManifestSHA256", "artifacts",
+                             "appBuildAccepted", "releaseAccepted"}, "Closed build request required")
+    require(request["schema"] == "pinkha-hosted-current-native-build-request-v1"
+            and request["readyForBuild"] is True
+            and request["nativeManifestSHA256"] == MANIFEST_SHA
+            and request["appBuildAccepted"] is False and request["releaseAccepted"] is False,
+            "Explicit fresh build request required")
+    require(set(request["artifacts"]) == {"framework", "provenance"}, "Two frozen artifact bindings required")
+    ENV = dict(os.environ, DEVELOPER_DIR="/Applications/Xcode_27.app/Contents/Developer",
+               PINKHA_ANY_NATIVE_ARTIFACT="verified-unified-v1", PINKHA_NATIVE_T2_AUTHORIZED_READ_V1="1")
+    # Credentials are neither required by these public inputs nor included in receipts.
+    ENV.pop("GH_TOKEN", None)
+    ENV.pop("GITHUB_TOKEN", None)
+    INITIAL_FREE = shutil.disk_usage(ROOT).free
+    require(INITIAL_FREE >= FLOOR + RESERVE + COLD_ALLOWANCE,
+            "Fresh hosted capacity below the complete cold-workspace allowance")
+    write(EVIDENCE / "admission.json", {
+        "initialFreeBytes": INITIAL_FREE, "admissionRequiredBytes": FLOOR + RESERVE + COLD_ALLOWANCE,
+        "liveFloorBytes": FLOOR, "concurrentReserveBytes": RESERVE, "coldWorkspaceAllowanceBytes": COLD_ALLOWANCE,
+        "allocationEstimateBytes": {"nativeDownloadAndExtraction": 2 * GIB, "canonicalSDKAndSourcePackages": 5 * GIB,
+                                    "coldAppCompilationAndProducts": 20 * GIB, "uiCompilation": GIB,
+                                    "evidenceAndProductTransport": 2 * GIB},
+        "basis": "Fresh runner: no restored-cache or COW credit. Original App15 shared free-space drop was about 13.283 GB, not an exclusive own peak. The 20 GiB compiler allowance includes a cold-build margin; total 30 GiB is an explicit estimate, not an observed peak.",
+        "scheduling": {"jobs": JOBS, "reason": "Existing standard xcode-27 arm64 runner has 3 cores and 7 GB RAM; two jobs retain all targets, flags and tests."},
+        "sourceCommit": EXPECTED, "requestSHA256": sha(request_path),
+        "workflowRun": os.environ.get("GITHUB_RUN_ID"), "workflowAttempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+    })
+    version = text_command("xcode-version", ["xcodebuild", "-version"]).strip()
+    require(version == "Xcode 27.0\nBuild version 27A266a", "Exact Xcode27A266a required")
+    text_command("xcode-sdks", ["xcodebuild", "-showsdks"])
+    text_command("swift-version", ["swift", "--version"])
+    text_command("host-cpus", ["sysctl", "-n", "hw.ncpu"])
+    text_command("host-memory", ["sysctl", "-n", "hw.memsize"])
+    before = source_state("before")
+    sdk = verify_source_contract()
+    framework = download_artifact("framework", request["artifacts"]["framework"])
+    provenance = download_artifact("provenance", request["artifacts"]["provenance"])
+    expected_native, identity = load_native_provenance(provenance, framework)
+    unpack_native(framework, expected_native)
+    bare = ROOT / "canonical-hanlin.git"
+    run("sdk-source-init", ["git", "init", "--bare", str(bare)])
+    run("sdk-source-fetch", ["git", "--no-replace-objects", "-C", str(bare), "fetch", "--no-tags",
+                             "--depth=1", sdk["repository"], SDK_PIN], 600, GIB)
+    run("sdk-materialize", [sys.executable, str(SOURCE / "Tools/Hanlin/prepare_sdk.py"),
+                            "--source", str(bare)], 180, 128 * 1024 ** 2)
+    verify_dependencies("before", expected_native, identity)
+    run("resolve-frozen-packages", ["xcodebuild", "-resolvePackageDependencies", "-project",
+                                    str(SOURCE / "Anytype.xcodeproj"), "-scheme", "Anytype",
+                                    "-clonedSourcePackagesDirPath", str(APP_DERIVED / "SourcePackages"),
+                                    "-onlyUsePackageVersionsFromResolvedFile"], 1800, 5 * GIB)
+    verify_dependencies("after-resolve", expected_native, identity)
+    require(before == source_state("after-resolve"), "Source changed during frozen dependency resolution")
+    settings = ["OTHER_SWIFT_FLAGS=" + FLAGS, "ENABLE_TESTABILITY=YES", "ONLY_ACTIVE_ARCH=YES",
+                "ARCHS=arm64", "SWIFT_OPTIMIZATION_LEVEL=-Onone", "CODE_SIGN_IDENTITY=-",
+                "CODE_SIGNING_ALLOWED=YES", "CODE_SIGNING_REQUIRED=YES", "PROVISIONING_PROFILE_SPECIFIER="]
+    app = ["xcodebuild", "build-for-testing", "-project", str(SOURCE / "Anytype.xcodeproj"),
+           "-scheme", "Anytype", "-configuration", "Debug-Anytype", "-destination",
+           "generic/platform=iOS Simulator", "-derivedDataPath", str(APP_DERIVED),
+           "-clonedSourcePackagesDirPath", str(APP_DERIVED / "SourcePackages"),
+           "-resultBundlePath", str(EVIDENCE / "App.xcresult"),
+           "-onlyUsePackageVersionsFromResolvedFile", "-disableAutomaticPackageResolution", "-jobs", str(JOBS)] + settings
+    run("app", app, 7200, 20 * GIB)
+    compiler_check = exact_function(
+        "Tools/PinkhaDualEngineRuntime/build_main_permission.py", "verify_new_test_compiler_inputs",
+        ORIGINAL_APP_CALLER_SHA, {"SOURCE": SOURCE, "APP_DERIVED": APP_DERIVED,
+                                  "EVIDENCE": EVIDENCE, "sha": sha, "write": write})
+    compiler_check()
+    verify_dependencies("after-app", expected_native, identity)
+    require(before == source_state("after-app"), "Source changed during App compilation")
+    ui_source = ROOT / "ui-source"
+    ui_source.mkdir()
+    selected = [n for n in git("ui-source-files", "ls-files", "-z", "PinkhaStage1Acceptance").split("\0") if n]
+    require(selected, "Complete original UI source required")
+    for name in selected:
+        source = SOURCE / name
+        target = ui_source / name
+        require(source.is_file() and not source.is_symlink(), "Unexpected original UI source member")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
+        require(sha(source) == sha(target), "UI source copy differs")
+    generate_ui = exact_function("Tools/PinkhaNativeDerived/rerun_original_ui.py", "ui_only_project",
+                                 UI_GENERATOR_SHA, {"shutil": shutil, "re": re, "ET": ET})
+    ui_project = generate_ui(ui_source)
+    write(EVIDENCE / "original-ui-copy.json", {
+        "generatorSHA256": UI_GENERATOR_SHA, "generatedProject": str(ui_project),
+        "copiedFiles": [{"path": n, "sha256": sha(SOURCE / n)} for n in selected],
+    })
+    ui = ["xcodebuild", "build-for-testing", "-project", str(ui_project), "-scheme", "PinkhaPrebuiltUI",
+          "-configuration", "Debug-Anytype", "-destination", "generic/platform=iOS Simulator",
+          "-derivedDataPath", str(ROOT / "ui-derived"), "-resultBundlePath", str(EVIDENCE / "UI.xcresult"),
+          "-jobs", str(JOBS)] + settings
+    run("ui", ui, 7200, GIB)
+    verify_dependencies("after-ui", expected_native, identity)
+    require(before == source_state("after-ui"), "Source changed during UI compilation")
+    inventories = {}
+    for name in ("app-derived", "ui-derived"):
+        base = ROOT / name / "Build/Products"
+        require(base.is_dir(), "Missing actual build Products")
+        inventories[name] = {"base": str(base), "entries": product_inventory(base)}
+    inventory_ref = write(EVIDENCE / "products-all.json", inventories)
+    archive = ROOT / "current-app-and-ui-products.tar.gz"
+    run("package-products", ["/usr/bin/tar", "-czf", str(archive), "-C", str(ROOT),
+                             "app-derived/Build/Products", "ui-derived/Build/Products"], 1200, 2 * GIB)
+    receipt = {
+        "status": "PASS_HOSTED_CURRENT_MAIN_AND_COMPLETE_UI_BUILD_NOT_ACCEPTANCE",
+        "sourceCommit": EXPECTED, "sourceTree": before["tree"], "sourceUnchanged": True,
+        "nativeSourceManifestSHA256": MANIFEST_SHA, "sdkRevision": SDK_PIN,
+        "sdkMarkerSHA256": SDK_MARKER_SHA, "lockSHA256": LOCK_SHA,
+        "nativeIdentity": identity, "controllerSHA256": sha(Path(__file__)),
+        "commands": COMMANDS, "productsInventory": inventory_ref,
+        "productsArchive": {"path": str(archive), "bytes": archive.stat().st_size, "sha256": sha(archive)},
+        "testsExecuted": 0, "runtimeAcceptance": False, "physicalDeviceAcceptance": False,
+        "releaseArchive": False, "distributionSigned": False, "testFlightUploaded": False,
+    }
+    write(EVIDENCE / "receipt.json", receipt)
+    print(json.dumps({k: receipt[k] for k in ("status", "sourceCommit", "sourceTree", "productsArchive", "testsExecuted")}), flush=True)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except BaseException as error:
+        if EVIDENCE is not None and EVIDENCE.is_dir():
+            failure = {"status": "FAIL", "error": str(error), "type": type(error).__name__,
+                       "traceback": traceback.format_exc(), "commands": COMMANDS,
+                       "sourceCommit": EXPECTED, "time": time.time(),
+                       "freeBytes": shutil.disk_usage(ROOT).free, "testsExecuted": 0}
+            if not (EVIDENCE / "failure.json").exists():
+                write(EVIDENCE / "failure.json", failure)
+        raise

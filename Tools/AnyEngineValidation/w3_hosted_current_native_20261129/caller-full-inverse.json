@@ -1,0 +1,132 @@
+{
+  "after": {
+    "bytes": 42145,
+    "path": "/var/lib/pinkha-hosted-current-native-source-20261129-2/build_current.py",
+    "sha256": "db5346c02dd5493e1ba409bdf80417b981169868f66fd1744a5f4e43f105dc8b"
+  },
+  "before": {
+    "bytes": 33742,
+    "path": "/var/lib/pinkha-hosted-current-native-source-20261129-1/build_current.py",
+    "sha256": "ce776033fdf8e86fd57ffe4680c2d45b879658b942fdfca4538372f1aa7f4d61"
+  },
+  "forwardOperations": [
+    {
+      "after": "import zipfile\n\nsys.dont_write_bytecode = True\n\nGIB",
+      "before": "import zipfile\n\nGIB",
+      "label": "disable-tracked-import-bytecode",
+      "offset": 653
+    },
+    {
+      "after": "JOBS = 2\nOVERALL_SECONDS = 20400\nTERMINAL_EVIDENCE_SECONDS = 300\nMANIFEST_SHA",
+      "before": "JOBS = 2\nMANIFEST_SHA",
+      "label": "overall-and-terminal-deadline-constants",
+      "offset": 785
+    },
+    {
+      "after": "INITIAL_FREE = None\nDEADLINE = None\nCOMMANDS",
+      "before": "INITIAL_FREE = None\nCOMMANDS",
+      "label": "overall-deadline-state",
+      "offset": 2201
+    },
+    {
+      "after": "def remaining(stage, *, limit=None):\n    deadline = DEADLINE if limit is None else limit\n    require(isinstance(deadline, (int, float)), \"Overall deadline has not been bound\")\n    value = deadline - time.monotonic()\n    require(value > 0, \"Overall deadline exhausted during \" + stage)\n    return value\n\n\ndef sha(path, *, deadline=None):\n    remaining(\"hash-open:\" + str(path), limit=deadline)\n    h = hashlib.sha256()\n    with Path(path).open(\"rb\") as f:\n        while True:\n            remaining(\"hash-read:\" + str(path), limit=deadline)\n            block = f.read(1024 * 1024)\n            if not block:\n                break\n            h.update(block)\n    remaining(\"hash-complete:\" + str(path), limit=deadline)\n    return h.hexdigest()\n",
+      "before": "def sha(path):\n    h = hashlib.sha256()\n    with Path(path).open(\"rb\") as f:\n        for block in iter(lambda: f.read(1024 * 1024), b\"\"):\n            h.update(block)\n    return h.hexdigest()\n",
+      "label": "bounded-whole-hash",
+      "offset": 2344
+    },
+    {
+      "after": "def run(name, argv, timeout=60, allowance=64 * 1024 ** 2):\n    require(re.fullmatch(r\"[a-z0-9-]+\", name) is not None, \"Invalid owned phase name\")\n    admitted_remaining = remaining(\"command-admission:\" + name)\n    phase = EVIDENCE / \"commands\" / name\n    phase.mkdir(parents=True, exist_ok=False)\n    available = shutil.disk_usage(ROOT).free\n    require(available >= FLOOR + RESERVE + allowance, \"Insufficient measured capacity for \" + name)\n    log = phase / \"original.log\"\n    start = time.time()\n    monotonic_start = time.monotonic()\n    minimum = available\n    stop = None\n    sent = []\n    cleanup = []\n    pending = None\n    command = {\n        \"name\": name, \"argv\": list(argv), \"cwd\": str(SOURCE),\n        \"sourceCommit\": EXPECTED, \"pid\": None, \"pgid\": None,\n        \"startedAt\": start, \"timeoutSeconds\": timeout,\n        \"overallRemainingSecondsAtAdmission\": admitted_remaining,\n        \"admissionFreeBytes\": available, \"phaseAllowanceBytes\": allowance,\n        \"environment\": {k: ENV[k] for k in (\n            \"DEVELOPER_DIR\", \"PINKHA_ANY_NATIVE_ARTIFACT\",\n            \"PINKHA_NATIVE_T2_AUTHORIZED_READ_V1\")},\n    }\n    f = log.open(\"xb\")\n    try:\n        remaining(\"command-launch:\" + name)\n        process = subprocess.Popen(\n            argv, cwd=SOURCE, env=ENV, stdout=f, stderr=subprocess.STDOUT,\n            start_new_session=True,\n        )\n    except BaseException:\n        f.close()\n        raise\n    try:\n        command.update(pid=process.pid, pgid=process.pid)\n        # Every operation after a successful Popen is now protected.\n        write(phase / \"command.json\", command)\n        while process.poll() is None:\n            free = shutil.disk_usage(ROOT).free\n            minimum = min(minimum, free)\n            now = time.monotonic()\n            if free < FLOOR:\n                stop = \"RESOURCE_DISK_FLOOR\"\n            elif INITIAL_FREE - free > COLD_ALLOWANCE:\n                stop = \"COLD_WORKSPACE_ALLOWANCE_EXCEEDED\"\n            elif now - monotonic_start > timeout:\n                stop = \"TIMEOUT\"\n            elif now >= DEADLINE:\n                stop = \"OVERALL_DEADLINE\"\n            if stop:\n                terminate_owned(process, sent)\n                break\n            with (phase / \"samples.jsonl\").open(\"a\") as sample:\n                sample.write(json.dumps({\n                    \"time\": time.time(), \"elapsedSeconds\": now - monotonic_start,\n                    \"freeBytes\": free, \"minimumFreeBytes\": minimum,\n                }, sort_keys=True) + \"\\n\")\n            time.sleep(min(2, max(0.001, DEADLINE - time.monotonic())))\n    except BaseException as error:\n        stop = stop or \"CONTROLLER_INTERRUPTION\"\n        pending = error\n        try:\n            terminate_owned(process, sent)\n        except BaseException as cleanup_error:\n            cleanup.append({\"phase\": \"owned-interruption-close\", \"error\": str(cleanup_error)})\n    finally:\n        try:\n            code = process.wait(timeout=1)\n        except BaseException as error:\n            try:\n                terminate_owned(process, sent)\n            except BaseException as cleanup_error:\n                cleanup.append({\"phase\": \"owned-final-terminate\", \"error\": str(cleanup_error)})\n            try:\n                code = process.wait(timeout=1)\n            except BaseException as final_error:\n                code = None\n                cleanup.append({\"phase\": \"owned-final-wait\", \"error\": str(final_error)})\n            cleanup.append({\"phase\": \"initial-final-wait\", \"error\": str(error)})\n        absent = False\n        try:\n            absent = group_absent(process.pid)\n            if not absent:\n                stop = stop or \"OWNED_DESCENDANTS_SURVIVED\"\n                terminate_owned(process, sent)\n                absent = group_absent(process.pid)\n        except BaseException as error:\n            cleanup.append({\"phase\": \"owned-group-closure\", \"error\": str(error)})\n        try:\n            f.flush()\n        except BaseException as error:\n            cleanup.append({\"phase\": \"original-log-flush\", \"error\": str(error)})\n        try:\n            f.close()\n        except BaseException as error:\n            cleanup.append({\"phase\": \"original-log-close\", \"error\": str(error)})\n        try:\n            free_after = shutil.disk_usage(ROOT).free\n        except BaseException as error:\n            free_after = None\n            cleanup.append({\"phase\": \"terminal-resource-observation\", \"error\": str(error)})\n        if stop is None and time.monotonic() >= DEADLINE:\n            stop = \"OVERALL_DEADLINE\"\n        result = dict(command, exitCode=code, finishedAt=time.time(),\n                      elapsedSeconds=time.monotonic() - monotonic_start,\n                      minimumFreeBytes=minimum, freeBytesAfter=free_after,\n                      stopReason=stop, termination=sent, cleanupErrors=cleanup,\n                      ownedGroupAbsent=absent,\n                      controllerError=None if pending is None else {\n                          \"type\": type(pending).__name__, \"message\": str(pending)},\n                      status=\"PASS_EXIT_0\" if code == 0 and stop is None and absent and not cleanup and pending is None else \"FAIL\")\n        # Terminal evidence has a finite budget inside the workflow's\n        # 1200-second post-controller cleanup and upload interval.\n        terminal_deadline = min(time.monotonic() + TERMINAL_EVIDENCE_SECONDS,\n                                DEADLINE + TERMINAL_EVIDENCE_SECONDS)\n        try:\n            write(phase / \"process-exit.json\", result)\n        except BaseException as error:\n            cleanup.append({\"phase\": \"process-exit-receipt\", \"error\": str(error)})\n    try:\n        result[\"logBytes\"] = log.stat().st_size\n        result[\"logSHA256\"] = sha(log, deadline=terminal_deadline)\n        if (phase / \"process-exit.json\").is_file():\n            result[\"processExitReceiptSHA256\"] = sha(phase / \"process-exit.json\", deadline=terminal_deadline)\n    except BaseException as error:\n        cleanup.append({\"phase\": \"original-terminal-identity\", \"error\": str(error)})\n    if cleanup:\n        result[\"status\"] = \"FAIL\"\n    try:\n        write(phase / \"result.json\", result)\n    except BaseException as error:\n        cleanup.append({\"phase\": \"terminal-result-receipt\", \"error\": str(error)})\n        result[\"status\"] = \"FAIL\"\n        print(json.dumps({\"ownedCommandTerminal\": result}, sort_keys=True), flush=True)\n    COMMANDS.append(result)\n    if pending is not None:\n        raise pending\n    require(result[\"status\"] == \"PASS_EXIT_0\", name + \" failed; original evidence retained\")\n    return log\n",
+      "before": "def run(name, argv, timeout=60, allowance=64 * 1024 ** 2):\n    require(re.fullmatch(r\"[a-z0-9-]+\", name) is not None, \"Invalid owned phase name\")\n    phase = EVIDENCE / \"commands\" / name\n    phase.mkdir(parents=True, exist_ok=False)\n    available = shutil.disk_usage(ROOT).free\n    require(available >= FLOOR + RESERVE + allowance, \"Insufficient measured capacity for \" + name)\n    log = phase / \"original.log\"\n    start = time.time()\n    monotonic_start = time.monotonic()\n    minimum = available\n    stop = None\n    sent = []\n    cleanup = []\n    with log.open(\"xb\") as f:\n        process = subprocess.Popen(\n            argv, cwd=SOURCE, env=ENV, stdout=f, stderr=subprocess.STDOUT,\n            start_new_session=True,\n        )\n        command = {\n            \"name\": name, \"argv\": list(argv), \"cwd\": str(SOURCE),\n            \"sourceCommit\": EXPECTED, \"pid\": process.pid, \"pgid\": process.pid,\n            \"startedAt\": start, \"timeoutSeconds\": timeout,\n            \"admissionFreeBytes\": available, \"phaseAllowanceBytes\": allowance,\n            \"environment\": {k: ENV[k] for k in (\n                \"DEVELOPER_DIR\", \"PINKHA_ANY_NATIVE_ARTIFACT\",\n                \"PINKHA_NATIVE_T2_AUTHORIZED_READ_V1\")},\n        }\n        write(phase / \"command.json\", command)\n        try:\n            while process.poll() is None:\n                free = shutil.disk_usage(ROOT).free\n                minimum = min(minimum, free)\n                if free < FLOOR:\n                    stop = \"RESOURCE_DISK_FLOOR\"\n                elif INITIAL_FREE - free > COLD_ALLOWANCE:\n                    stop = \"COLD_WORKSPACE_ALLOWANCE_EXCEEDED\"\n                elif time.monotonic() - monotonic_start > timeout:\n                    stop = \"TIMEOUT\"\n                if stop:\n                    terminate_owned(process, sent)\n                    break\n                with (phase / \"samples.jsonl\").open(\"a\") as sample:\n                    sample.write(json.dumps({\n                        \"time\": time.time(), \"elapsedSeconds\": time.monotonic() - monotonic_start,\n                        \"freeBytes\": free, \"minimumFreeBytes\": minimum,\n                    }, sort_keys=True) + \"\\n\")\n                time.sleep(2)\n        except BaseException:\n            stop = stop or \"CONTROLLER_INTERRUPTION\"\n            terminate_owned(process, sent)\n            raise\n        finally:\n            try:\n                code = process.wait(timeout=1)\n            except BaseException as exc:\n                terminate_owned(process, sent)\n                try:\n                    code = process.wait(timeout=1)\n                except BaseException as error:\n                    code = None\n                    cleanup.append({\"phase\": \"owned-final-wait\", \"error\": str(error)})\n                cleanup.append({\"phase\": \"initial-final-wait\", \"error\": str(exc)})\n            absent = group_absent(process.pid)\n            if not absent:\n                # A child surviving the main process is a failed phase; retain\n                # the diagnosis before terminating only the owned descendants.\n                stop = stop or \"OWNED_DESCENDANTS_SURVIVED\"\n                terminate_owned(process, sent)\n                absent = group_absent(process.pid)\n            f.flush()\n            result = dict(command, exitCode=code, finishedAt=time.time(),\n                          elapsedSeconds=time.monotonic() - monotonic_start,\n                          minimumFreeBytes=minimum, freeBytesAfter=shutil.disk_usage(ROOT).free,\n                          stopReason=stop, termination=sent, cleanupErrors=cleanup,\n                          ownedGroupAbsent=absent,\n                          status=\"PASS_EXIT_0\" if code == 0 and stop is None and absent and not cleanup else \"FAIL\")\n            write(phase / \"process-exit.json\", result)\n    result[\"logBytes\"] = log.stat().st_size\n    result[\"logSHA256\"] = sha(log)\n    result[\"processExitReceiptSHA256\"] = sha(phase / \"process-exit.json\")\n    write(phase / \"result.json\", result)\n    COMMANDS.append(result)\n    require(result[\"status\"] == \"PASS_EXIT_0\", name + \" failed; original evidence retained\")\n    return log\n",
+      "label": "protected-owned-command-and-terminal-before-rethrow",
+      "offset": 4292
+    },
+    {
+      "after": "    require(log.stat().st_size <= 16 * 1024 ** 2, \"Unexpected command output size\")\n    remaining(\"command-output:\" + name)\n    result = log.read_text()\n    remaining(\"command-output-complete:\" + name)\n    return result",
+      "before": "    require(log.stat().st_size <= 16 * 1024 ** 2, \"Unexpected command output size\")\n    return log.read_text()",
+      "label": "deadline-before-bounded-command-output",
+      "offset": 10941
+    },
+    {
+      "after": "    deadline = min(time.monotonic() + 900, DEADLINE)\n    remaining(\"artifact-download:\" + role, limit=deadline)\n",
+      "before": "    deadline = time.monotonic() + 900\n",
+      "label": "download-deadline-intersection",
+      "offset": 14901
+    },
+    {
+      "after": "    with urllib.request.urlopen(request, timeout=min(30, remaining(\"artifact-open:\" + role, limit=deadline))) as response, target.open(\"xb\") as f:",
+      "before": "    with urllib.request.urlopen(request, timeout=30) as response, target.open(\"xb\") as f:",
+      "label": "download-open-timeout",
+      "offset": 15158
+    },
+    {
+      "after": "def load_native_provenance(path, archive):\n    remaining(\"native-provenance\")\n",
+      "before": "def load_native_provenance(path, archive):\n",
+      "label": "provenance-deadline-entry",
+      "offset": 16770
+    },
+    {
+      "after": "def unpack_native(archive, expected):\n    remaining(\"native-archive-open\")\n",
+      "before": "def unpack_native(archive, expected):\n",
+      "label": "unpack-deadline-entry",
+      "offset": 20441
+    },
+    {
+      "after": "        for member in bundle.infolist():\n            remaining(\"native-archive-inventory\")\n",
+      "before": "        for member in bundle.infolist():\n",
+      "label": "unpack-member-deadline",
+      "offset": 20776
+    },
+    {
+      "after": "        for name, member in allowed.items():\n            remaining(\"native-archive-extract:\" + name)\n",
+      "before": "        for name, member in allowed.items():\n",
+      "label": "unpack-copy-deadline",
+      "offset": 22102
+    },
+    {
+      "after": "                while True:\n                    remaining(\"native-archive-copy:\" + name)\n                    block = source.read(1024 * 1024)\n                    if not block:\n                        break\n                    output.write(block)",
+      "before": "                shutil.copyfileobj(source, output, 1024 * 1024)",
+      "label": "bounded-archive-stream-copy",
+      "offset": 22533
+    },
+    {
+      "after": "def physical(path, directory=False):\n    p = Path(path)\n    require(p.is_absolute() and str(p) == os.path.normpath(str(p)), \"Canonical absolute path required\")\n    for q in [*list(p.parents)[::-1], p]:\n        if not os.path.lexists(q):\n            continue\n        require(not q.is_symlink(), \"Symbolic controller/input path refused: \" + str(q))\n    if directory:\n        require(p.is_dir(), \"Physical directory absent: \" + str(p))\n    return p\n\n\ndef read_regular(path, limit=4 * 1024 ** 2):\n    remaining(\"dependency-read:\" + str(path))\n    p = physical(path)\n    fd = os.open(p, os.O_RDONLY | os.O_NOFOLLOW)\n    try:\n        before = os.fstat(fd)\n        require(stat.S_ISREG(before.st_mode) and before.st_size <= limit, \"Bounded regular file required\")\n        with os.fdopen(fd, \"rb\", closefd=False) as stream:\n            data = stream.read(limit + 1)\n        after = os.fstat(fd)\n        named = p.lstat()\n        fields = (\"st_dev\", \"st_ino\", \"st_size\", \"st_mtime_ns\", \"st_ctime_ns\",\n                  \"st_mode\", \"st_uid\", \"st_gid\", \"st_nlink\")\n        require(len(data) == before.st_size\n                and all(getattr(before, k) == getattr(after, k) == getattr(named, k) for k in fields),\n                \"Input changed while read\")\n        remaining(\"dependency-read-complete:\" + str(path))\n        return data\n    finally:\n        os.close(fd)\n\n\ndef file_ref(path):\n    data = read_regular(path)\n    return {\"path\": str(path), \"bytes\": len(data), \"sha256\": hashlib.sha256(data).hexdigest()}\n\n\ndef package_rows(raw):\n    value = json.loads(raw)\n    rows = {x[\"identity\"]: x for x in value[\"pins\"]}\n    require(len(value[\"pins\"]) == len(rows) == 56, \"Exact Main56 dependency identities required\")\n    return rows\n\n\ndef checkout_proof(stage):\n    remaining(\"checkout-proof:\" + stage)\n    lock_path = SOURCE / \"Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved\"\n    lock = read_regular(lock_path)\n    require(hashlib.sha256(lock).hexdigest() == LOCK_SHA, \"Main56 whole lock differs\")\n    state_path = APP_DERIVED / \"SourcePackages/workspace-state.json\"\n    raw = read_regular(state_path, 4 * 1024 ** 2)\n    state = json.loads(raw)\n    dependencies = state.get(\"object\", {}).get(\"dependencies\")\n    require(isinstance(dependencies, list), \"Actual Xcode SwiftPM checkout state absent\")\n    expected = package_rows(lock)\n    found = {}\n    for index, dep in enumerate(dependencies):\n        remaining(\"checkout:\" + stage + \":\" + str(index))\n        package = dep.get(\"packageRef\", {})\n        name = package.get(\"identity\")\n        if name not in expected:\n            continue\n        require(name not in found, \"Repeated actual checkout identity\")\n        subpath = dep.get(\"subpath\")\n        require(isinstance(subpath, str) and Path(subpath).name == subpath\n                and subpath not in (\"\", \".\", \"..\"), \"Noncanonical checkout subpath\")\n        location = APP_DERIVED / \"SourcePackages/checkouts\" / subpath\n        physical(location, directory=True)\n        prefix = \"main56-\" + stage + \"-\" + str(index)\n        git_argv = [\"git\", \"-c\", \"core.fsmonitor=false\", \"-c\", \"core.trustctime=true\",\n                    \"--no-replace-objects\", \"-C\", str(location)]\n        head = text_command(prefix + \"-head\", git_argv + [\"rev-parse\", \"HEAD\"]).strip()\n        require(head == expected[name][\"state\"][\"revision\"], \"Actual checkout revision differs: \" + name)\n        require(text_command(prefix + \"-status\",\n                             git_argv + [\"status\", \"--porcelain=v1\", \"--untracked-files=all\"]) == \"\",\n                \"Actual dependency checkout is dirty: \" + name)\n        revision = dep.get(\"state\", {}).get(\"checkoutState\", {}).get(\"revision\")\n        require(revision == head, \"Actual workspace-state checkout revision differs: \" + name)\n        found[name] = {\"path\": str(location), \"revision\": head, \"packageRef\": package}\n    require(set(found) == set(expected), \"Actual complete56 checkout set not qualified\")\n    result = {\"workspaceState\": file_ref(state_path), \"checkouts\": found,\n              \"actualResolvedLock\": file_ref(lock_path)}\n    write(EVIDENCE / (\"main56-checkouts-\" + stage + \".json\"), result)\n    return result\n\n\ndef verify_dependencies(stage, expected_native, identity):\n",
+      "before": "def verify_dependencies(stage, expected_native, identity):\n",
+      "label": "original-main56-physical-state-and-checkout-semantics",
+      "offset": 23724
+    },
+    {
+      "after": "    dependency_proof = None if stage == \"before\" else checkout_proof(stage)\n    write(EVIDENCE / (\"dependencies-\" + stage + \".json\"), {\n        \"main56CheckoutProof\": dependency_proof,\n        \"nativeFiles\": len(actual),",
+      "before": "    write(EVIDENCE / (\"dependencies-\" + stage + \".json\"), {\n        \"nativeFiles\": len(actual),",
+      "label": "join-checkouts-at-three-build-boundaries",
+      "offset": 29139
+    },
+    {
+      "after": "def product_inventory(base):\n    remaining(\"product-inventory:\" + str(base))\n    rows = []\n    for path in sorted(base.rglob(\"*\")):\n        remaining(\"product-member:\" + str(path))\n",
+      "before": "def product_inventory(base):\n    rows = []\n    for path in sorted(base.rglob(\"*\")):\n",
+      "label": "product-walk-deadline",
+      "offset": 29997
+    },
+    {
+      "after": "    global SOURCE, ROOT, EVIDENCE, APP_DERIVED, ENV, EXPECTED, INITIAL_FREE, DEADLINE\n    DEADLINE = time.monotonic() + OVERALL_SECONDS\n    parser",
+      "before": "    global SOURCE, ROOT, EVIDENCE, APP_DERIVED, ENV, EXPECTED, INITIAL_FREE\n    parser",
+      "label": "main-bind-overall-deadline",
+      "offset": 31023
+    },
+    {
+      "after": "        \"overallDeadlineSeconds\": OVERALL_SECONDS, \"terminalEvidenceSeconds\": TERMINAL_EVIDENCE_SECONDS,\n        \"workflowDeadlineSeconds\": 21600, \"cleanupAndUploadHeadroomSeconds\": 1200,\n        \"sourceCommit\": EXPECTED, \"requestSHA256\": sha(request_path),",
+      "before": "        \"sourceCommit\": EXPECTED, \"requestSHA256\": sha(request_path),",
+      "label": "admission-record-overall-contract",
+      "offset": 34837
+    },
+    {
+      "after": "    for name in selected:\n        remaining(\"original-ui-copy:\" + name)\n        source = SOURCE / name\n",
+      "before": "    for name in selected:\n        source = SOURCE / name\n",
+      "label": "ui-copy-deadline",
+      "offset": 38626
+    }
+  ],
+  "offsetUnit": "sequential intermediate ASCII byte/character positions",
+  "reverseOrder": "reverse operations, replace exact after with before at offset",
+  "wholeForwardVerified": true,
+  "wholeReverseVerified": true
+}
