@@ -1,0 +1,367 @@
+{
+  "schema": "pinkha-c-native-editor-seed-inline-fixture-source-peer-v1",
+  "status": "SOURCE_REVIEW_CLEAR_AFTER_EXACT_EMPTY_POSITION_CORRECTION_NOT_PARSED_NOT_COMPILED_NOT_RUN",
+  "reviewer": "C /root/migration",
+  "productionOwner": "E /root/cutover",
+  "representationAndActivationPolicyOwner": "Root",
+  "repository": "davidpovarsky/anytype-swift",
+  "reviewedCurrent": {
+    "inline": {
+      "gitBlob": "5bf9aff9a8e63ccb17d17650d5fcdd206a249c03",
+      "bytes": 9688,
+      "sha256": "bac10dc670194aa2758f7dba04aafa9e5b94f30f679f471433235ba82590afd4"
+    },
+    "seed": {
+      "gitBlob": "fc53f3d691ff7d75a1f5fceaa2824f5d3d33dd48",
+      "bytes": 11371,
+      "sha256": "aea242289fe20416d7f537972ddbbec6c73b7f4088f20cba5fa21380d38d9c1e"
+    },
+    "tests": {
+      "gitBlob": "dd6dc7f95db54276d3d936a19cf7026cebb81c61",
+      "bytes": 12752,
+      "sha256": "b74b0113bea10bc5a30248f98bf118e4c6258c28a0db3525d3d80eeebf7d282e"
+    },
+    "contract": {
+      "gitBlob": "49de41f27e7b850d6ab6b9c4745337dbfb649031",
+      "bytes": 14329,
+      "sha256": "de68fd905bf867d251f38d0117d8f19e31383d9e0cc46e18863919271809fb25"
+    }
+  },
+  "reviewScope": "Actual fixture constructor/API/refusal validity and finite Swift/native semantic correspondence for the private seed adapter. This does not certify public capture, current authority, protected replay, current derived projection, DB activation, split/merge or cross-language executable equivalence.",
+  "method": {
+    "newBodies": "Complete initial inline253-line, native-seed266-line and test236-line bodies read; final whole corrected bodies rejoined by exact complete forward/inverse.",
+    "definingSources": [
+      {
+        "bytes": 7731,
+        "gitBlob": "0c47b4077e8402a28006279e0ace964a9e251433",
+        "sha256": "598969f260645641a9daf5dd482de97b3da8c1609ec5dc584c1150d388b286d5",
+        "scope": "Whole source read: editor dataset/version/type semantics, literal code kind and field schema."
+      },
+      {
+        "bytes": 9440,
+        "gitBlob": "c5aeaf2e795930275679c9758ea844772052ae5f",
+        "sha256": "0b37d586c59644d146ec0e1587b0b13273b29edd0b20f0852cb3b22a12d53d02",
+        "scope": "Whole source read: original create/modify/unset/deletion validation. Empty nav.pos finding derives from validateNavObject and validateSet."
+      },
+      {
+        "bytes": 14840,
+        "gitBlob": "6a96b130c4458104882385c97c00cf02c053c02c",
+        "sha256": "8e6a1d170e07fe4aee50598f0884353cd10046606ea1996d93e8f765b901cf3d",
+        "scope": "Whole bytes/hash joined; defining List/list, recordToBlock/getString and treeOrder bodies read. No new review of unrelated create/patch APIs."
+      },
+      {
+        "bytes": 41061,
+        "gitBlob": "c3f41e3e7c445a55176fdf7beaf5de6fb0356f8b",
+        "sha256": "c537820797785b9f4f3bd00533706c16145c91e5f6999936a9b97243c4d9a483",
+        "scope": "Whole bytes/hash joined; full Parser, inline/literal initialization and semanticText plus capture/remap context read. Other formatting rewrite algorithms are outside this seed-only peer."
+      },
+      {
+        "bytes": 16150,
+        "gitBlob": "494f878ad9901d8ea07874ec6727732521e7c27e",
+        "sha256": "bfefc94965cfe6dbdf910452eaec3a9530854a6d5b6a09a1a9b10339c6c30274",
+        "scope": "Whole source read: marker codec/canonical ownership, mark normalization/count/scalar bounds, fragment resolver and existing edit/split/merge distinctions."
+      },
+      {
+        "bytes": 5873,
+        "gitBlob": "27aa16545df410e3fb3ce88f826f6ea4288af056",
+        "sha256": "a40680e4a53afe3d784e1846c835027ff22fb1885159492316e54b5505d7f401",
+        "scope": "Whole source read: authorized current document resolver, unsupported raw-text fallback, literal code, exact-one capture readback and unchanged native owner/version fences."
+      },
+      {
+        "bytes": 9098,
+        "gitBlob": "d0d9672f8dcac16006d8a48225705199870cdf38",
+        "sha256": "ab7c11444b76c07ff32c32f0d690a42178f80ca10962f0e2bf888ce7126c4453",
+        "scope": "Whole original controls read as defining source evidence only; they are not selected or replayed."
+      },
+      {
+        "bytes": 8796,
+        "gitBlob": "3870b86e2a26699b715f3bc0b4c997ea3b41d700",
+        "path": "internal/structural/types.go",
+        "sha256": "43fd61f1f36a72cb972281b12c95984a05b9f10b80518ce56c8213dc071d87a5",
+        "scope": "Whole source read: actual Limits/Scope/Checkpoint/Binding, byte-exact marker ownership, clone helpers and explicit data-only/provisional boundary."
+      },
+      {
+        "bytes": 22640,
+        "gitBlob": "19b21519d203754df4bf202485db6f7f3fb39819",
+        "path": "internal/structural/reduce.go",
+        "sha256": "57d0d3c94aa95941f2bb7db53e04f5b85f408f4813c6a1e4c10b6db468302851",
+        "scope": "Whole bytes/hash rejoined; complete checkpoint validation and called Project context read. Prior reducer review is reused, not newly executed."
+      },
+      {
+        "bytes": 11997,
+        "gitBlob": "bc0a859bca9c2d87e554771bc82327aba1cb0a43",
+        "path": "internal/structural/native_window.go",
+        "sha256": "049b4e270499fc3bda80d257bf8c515f1a40fe2916b4b35276fc26bd31fb20c6",
+        "scope": "Whole source read: ProjectNativeWindow/base-checkpoint/no-nodes exact-frontier path and provisional output."
+      },
+      {
+        "bytes": 17240,
+        "gitBlob": "8c37b11d831534308ad8688b1045595e3de8c84a",
+        "path": "internal/object/structural_activation_prefix_test.go",
+        "sha256": "60534692e227739e1c2cc752fe739426d9fd01c7194d8f68926790cdf1bee448",
+        "scope": "Whole bytes/hash rejoined; complete actual DB/Controller/cleanup and history/manifest fixture helper bodies read. Existing historical methods remain unselected."
+      }
+    ],
+    "priorSeedReuse": {
+      "peer": {
+        "bytes": 17040,
+        "gitBlob": "0483de33b62b3d392a7e1ac19c17f2e251998dac",
+        "scope": "C independently reviewed prior six/six seed-cell representation and fixtures; this new editor adapter is outside that peer.",
+        "sha256": "f6f4521cdf96aadf8d23cf0d24c226f4c53971df19d4b4943be1de1fa1187c4a"
+      },
+      "unchangedBodies": [
+        {
+          "bytes": 20684,
+          "gitBlob": "6b3a4f4cfeb9761a55bea5fd056eb33b991019b0",
+          "sha256": "726f0543a820f884f790b720cbe653d26c57f7531cad54a80620e012371bf0bf"
+        },
+        {
+          "bytes": 11716,
+          "gitBlob": "1d37af9d1b50911d52b98e90c3453fe4ea761921",
+          "sha256": "a0a708e04ed5315d1dbfffa5e078ba6b6822fc842db8e7b30c1026571fc5be27"
+        },
+        {
+          "bytes": 7844,
+          "gitBlob": "5d6945cb5ca62a52da3df34ccc580820abc88ca9",
+          "sha256": "8586d9254fe4a832fc8fdab1760711661ee3b06e3679273c313e5a3bd46436f0"
+        }
+      ],
+      "join": "All three old bodies remain exact whole size/SHA/Git; actual seed constructor/owned-copy/inverse and called checkpoint interfaces re-read. Prior0483 fixture scope is reused explicitly."
+    },
+    "operations": "Git whole-body retrieval, pure V8 byte/hash/literal/declaration calculations only. No Go/Python parse, import, compiler, test, host, account or native action."
+  },
+  "preservedFinding": {
+    "id": "C-NATIVE-EDITOR-EMPTY-POSITION-01",
+    "before": {
+      "seed": {
+        "gitBlob": "dff5cbec60dd29fbc4211f2837625e8d52b59da1",
+        "bytes": 11369,
+        "sha256": "4dc4f516cc04579fc0ce446759d13859acde1e64902afab465e08b75c25d7ad8"
+      },
+      "tests": {
+        "gitBlob": "8671cba88b46cb5779720a1913e2992513c69e3f",
+        "bytes": 12784,
+        "sha256": "ba5fec7cd0926bb6a496f82f2e20297de07635efda9c671dc4dfe4e33a76524e"
+      },
+      "contract": {
+        "gitBlob": "21984eba2da0eeee3c29c3195ff0077917725a78",
+        "bytes": 11891,
+        "sha256": "ceede31380bfb73f93144f8775f33c5ff3c3eeed87606414eb56ea6a67d3e18f"
+      }
+    },
+    "observation": "The predecessor's comment said an empty explicit nav.pos is legal in the current handler, while the actual c5ae native handler rejects it on create and nav.pos set. required=false admitted a singleton empty position; the two-empty test reached only duplicate-position rejection through the detached DefaultHandler.",
+    "correction": "The owner changed only the comment, the native-string required boolean to true, and the existing test case to one singleton named empty-position. It still requires ErrStructuralEditorTopology and retains seven parent/nineteen child counts.",
+    "independentExactInverse": [
+      {
+        "key": "root_e_native_editor_seed",
+        "edits": 2,
+        "before": {
+          "gitBlob": "dff5cbec60dd29fbc4211f2837625e8d52b59da1",
+          "bytes": 11369,
+          "sha256": "4dc4f516cc04579fc0ce446759d13859acde1e64902afab465e08b75c25d7ad8"
+        },
+        "after": {
+          "gitBlob": "fc53f3d691ff7d75a1f5fceaa2824f5d3d33dd48",
+          "bytes": 11371,
+          "sha256": "aea242289fe20416d7f537972ddbbec6c73b7f4088f20cba5fa21380d38d9c1e"
+        },
+        "wholeForwardExact": true,
+        "wholeInverseExact": true
+      },
+      {
+        "key": "root_e_native_editor_seed_tests",
+        "edits": 1,
+        "before": {
+          "gitBlob": "8671cba88b46cb5779720a1913e2992513c69e3f",
+          "bytes": 12784,
+          "sha256": "ba5fec7cd0926bb6a496f82f2e20297de07635efda9c671dc4dfe4e33a76524e"
+        },
+        "after": {
+          "gitBlob": "dd6dc7f95db54276d3d936a19cf7026cebb81c61",
+          "bytes": 12752,
+          "sha256": "b74b0113bea10bc5a30248f98bf118e4c6258c28a0db3525d3d80eeebf7d282e"
+        },
+        "wholeForwardExact": true,
+        "wholeInverseExact": true
+      }
+    ],
+    "remainingFinding": false,
+    "noAssertionRelaxation": true
+  },
+  "constructorAndNativeJoins": [
+    "structuralEditorFixture uses the exact original activationPrefixFixtureObject: a real in-memory any-store DB, original Controller, dynamic schema and explicitly detached DefaultHandler clone with registered collection/DB cleanup. It adds no actual editor registration.",
+    "NewCodec encodes each real CRDT change with explicit source scope, editor_blocks-v1, native-parent chain, unique CID label and local version; original replay/canonical row normalization supplies the private rows. Detached raw envelopes and ACL labels are not cryptographic authority.",
+    "The manifest lists all actual fixture source nodes and their canonical normalized rows. The private fixture's activation is distinct; structuralBuildNativeSeedCells validates complete manifest/row equality, exact covered writer identities and literal byte inverse before building owned data.",
+    "The new constructor creates its own seed cells again. Canonical source bytes, original per-field CID writers, complete versions, opaque binary/NUL values, permanent tombstone rows and provenance remain unchanged. Only its private checkpoint receives derived in-scope bindings.",
+    "Active rows require exact id/hash/object shape, nonempty type and nav.pos, string parent/position, optional object style and string text. Missing text and parent take the existing read interpretation of empty string; malformed fields refuse.",
+    "Complete rooted DFS uses original lexicographic sibling positions. Duplicate IDs, absent parents, cycles/unreachable components, equal positions and empty positions refuse. Nothing is silently omitted to manufacture marker uniqueness.",
+    "Per-block Raw remains literal native Markdown. Code blocks use literal display and no marks. Permanently deleted rows remain in nativeRows/checkpoint/PermanentIDs and are omitted only from the active display/marker scan."
+  ],
+  "swiftCorrespondence": [
+    "The admitted parser uses the original UTF16 ASCII-escape, delimiter order, escape-aware closing search, surrogate-pair emission, code-span treatment, depth32 and semantic run semantics. The count applies to original marked emits before same-marker adjacent normalization, as the actual Swift semanticText/PinkhaSemanticText constructor does.",
+    "Exact canonical marker ASCII spelling, v1 host, base64url roundtrip, nonempty <=1024-byte UTF8/NUL-free owner identities and lowercase UUID are joined to PinkhaSemanticTextAnchor. Document ownership is byte exact, never NFC-normalized, retargeted or inferred from visible text.",
+    "The native adapter intentionally rejects unsupported URI/Unicode-underscore subsets instead of asserting universal equivalence between Go net/url and Foundation URL/CharacterSet. Accepted test URLs are the simple ASCII domain form in the retained reference rules.",
+    "For known unsupported syntax, a raw block without a reserved marker is preserved read-only; reserved markup refuses. This matches the document resolver's fallback contract, not a claim that AnyInlineMarkdown.display itself is the raw fallback.",
+    "Each block can contain at most one normalized fragment for a given marker. Multiple blocks require consecutive complete-document indexes, the previous fragment ending at its displayed UTF16 boundary, and the next beginning at zero. This joins the exact PinkhaSemanticTextAnchorResolver condition.",
+    "Initial capture acknowledgement still requires exactly one fragment and current version/run/owner in unchanged AnySemanticAnchorCapture. This seed's possible multi-fragment binding is not a capture-completion receipt.",
+    "Scalar-safe UTF16 coordinates are reconstructed from parsed source. No grapheme-safe edit/split validation, keyboard operation, Undo/Redo or future projection acceptance is implemented or inferred by this peer."
+  ],
+  "selectedControlTrace": {
+    "exact": {
+      "inverse": [
+        {
+          "key": "root_e_native_editor_seed",
+          "edits": 2,
+          "before": {
+            "gitBlob": "dff5cbec60dd29fbc4211f2837625e8d52b59da1",
+            "bytes": 11369,
+            "sha256": "4dc4f516cc04579fc0ce446759d13859acde1e64902afab465e08b75c25d7ad8"
+          },
+          "after": {
+            "gitBlob": "fc53f3d691ff7d75a1f5fceaa2824f5d3d33dd48",
+            "bytes": 11371,
+            "sha256": "aea242289fe20416d7f537972ddbbec6c73b7f4088f20cba5fa21380d38d9c1e"
+          },
+          "wholeForwardExact": true,
+          "wholeInverseExact": true
+        },
+        {
+          "key": "root_e_native_editor_seed_tests",
+          "edits": 1,
+          "before": {
+            "gitBlob": "8671cba88b46cb5779720a1913e2992513c69e3f",
+            "bytes": 12784,
+            "sha256": "ba5fec7cd0926bb6a496f82f2e20297de07635efda9c671dc4dfe4e33a76524e"
+          },
+          "after": {
+            "gitBlob": "dd6dc7f95db54276d3d936a19cf7026cebb81c61",
+            "bytes": 12752,
+            "sha256": "b74b0113bea10bc5a30248f98bf118e4c6258c28a0db3525d3d80eeebf7d282e"
+          },
+          "wholeForwardExact": true,
+          "wholeInverseExact": true
+        }
+      ],
+      "inlineUnchanged": {
+        "gitBlob": "5bf9aff9a8e63ccb17d17650d5fcdd206a249c03",
+        "bytes": 9688,
+        "sha256": "bac10dc670194aa2758f7dba04aafa9e5b94f30f679f471433235ba82590afd4"
+      },
+      "parents": [
+        "TestStructuralNativeEditorSeedPreservesNativeBytesAndSemanticIdentity",
+        "TestStructuralNativeEditorSeedUsesCompleteDeterministicTopology",
+        "TestStructuralNativeEditorSeedKeepsBoundaryAlignedFragments",
+        "TestStructuralNativeEditorSeedRefusesDuplicateForeignAndHiddenMarkers",
+        "TestStructuralNativeEditorSeedKeepsCodeAndDeletedCopiesDistinct",
+        "TestStructuralNativeEditorInlineMatchesOwnedSwiftCases",
+        "TestStructuralNativeEditorInlineRefusesUnsupportedAndBoundedInputs"
+      ],
+      "children": {
+        "TestStructuralNativeEditorSeedUsesCompleteDeterministicTopology": [
+          "orphan",
+          "cycle",
+          "equal-sibling-position",
+          "empty-position"
+        ],
+        "TestStructuralNativeEditorSeedRefusesDuplicateForeignAndHiddenMarkers": [
+          "separate-in-block",
+          "nonboundary-copy",
+          "intervening-block",
+          "foreign-document",
+          "unsupported-hidden"
+        ],
+        "TestStructuralNativeEditorInlineMatchesOwnedSwiftCases": [
+          "adjacent-formatting",
+          "ordinary-link",
+          "escaped-literal",
+          "code-span",
+          "unsupported-plain"
+        ],
+        "TestStructuralNativeEditorInlineRefusesUnsupportedAndBoundedInputs": [
+          "future-marker",
+          "nonascii-uri",
+          "nonascii-underscore",
+          "marked-run-limit",
+          "utf8-byte-limit"
+        ]
+      },
+      "parentCount": 7,
+      "childCount": 19,
+      "eventCount": 26,
+      "allNotRun": true,
+      "priorSeedWholeJoin": true
+    },
+    "preservation": "RTL emoji range3/7, raw/native byte equality, original text writer and caller mutation independence reach the real new private constructor after original replay.",
+    "topology": "Positive input order c,b,a becomes native DFS a,b,c. Orphan, rootless cycle and equal nonempty positions reach topology checks; corrected singleton empty-position reaches required native string validation before ordering.",
+    "boundaryFragments": "Two different native block types yield one marker with ordered left/right target IDs only when the left tail reaches the display end and the right head starts at0.",
+    "ambiguity": "Separate runs in one block, non-boundary copies and an intervening unmarked block reach ErrStructuralEditorAmbiguousMarker. Canonical foreign owner reaches ErrStructuralEditorMarker; unsupported HTML hiding a marker reaches ErrStructuralEditorMarkup.",
+    "literalAndDeleted": "One active marker, a literal code spelling and a permanent tombstone retain three canonical rows but only two displayed blocks and one active binding target.",
+    "acceptedInline": "Adjacent formatting/link wrappers merge matching marks; ordinary HTTP link offsets, ASCII escaping plus combining mark, code-span literal body and unsupported plain raw fallback join the original Swift source cases.",
+    "boundedRefusals": "Future marker version, non-ASCII URI and non-ASCII-before-underscore stop at their typed parser/marker guards. The1025-run input is below the65536-byte ceiling and reaches the marked-run cap; the65537-byte input reaches the initial byte bound.",
+    "pureLiteralArithmetic": {
+      "marker": "pinkha-anchor://v1/c3BhY2U/b2JqZWN0/11111111-2222-3333-4444-555555555555",
+      "rawMarkerASCIIBytes": 72,
+      "rtl": {
+        "prefix": "אב ",
+        "prefixUTF16": 3,
+        "selected": "👩🏽‍💻",
+        "selectedUTF16": 7,
+        "display": "אב 👩🏽‍💻 סוף",
+        "range": {
+          "location": 3,
+          "length": 7
+        }
+      },
+      "combining": {
+        "prefix": "* ",
+        "prefixUTF16": 2,
+        "selected": "é",
+        "selectedUTF16": 2,
+        "range": {
+          "location": 2,
+          "length": 2
+        }
+      },
+      "boundaries": {
+        "leftPrefixUTF16": 7,
+        "leftSelectedUTF16": 4,
+        "rightStart": 0,
+        "rightSelectedUTF16": 4
+      },
+      "boundFixture": {
+        "markedRunsRequested": 1025,
+        "rawUTF8Bytes": 1101,
+        "rawUTF8Limit": 65536,
+        "rawByteControlBytes": 65537
+      }
+    },
+    "executedParents": 0,
+    "executedChildren": 0
+  },
+  "boundsAndOwnership": [
+    "Existing seed/reducer bounds remain. New raw/display <=65536 UTF8 bytes, <=1024 pre-normalization marked emits, recursion depth<=32 and work<=4194304 are explicit. Default reducer Records2048/Bindings1024/Targets32/TotalBytes8388608 remain separate bounds.",
+    "Original rows, versions, checkpoint data, strings, mark fragments and bindings are logically charged; final checkpoint JSON length is checked again. These are finite logical bounds, not measured RSS or universal allocation guarantees.",
+    "Marker strings/targets and raw/display state are owned by the newly built private seed. Original nativeRows own cloned canonical bytes and version paths. The mutation assertion changes only the input fixture after successful construction.",
+    "cells.requiresEditorSemantics becomes false only after the private constructor's checks and exact checkpoint validation. Result.requiresVerifiedProjection remains true. No public native route, capability, database commit or registered handler consumes this result here."
+  ],
+  "coverageLimits": [
+    "All seven parent and nineteen child cases remain NOT_RUN. No original accepted test or old helper method is selected.",
+    "The fixture uses actual CRDT/DB/Codec/normalization but a synthetic handler/envelope boundary. It does not authenticate signatures, ACLs, current writer or a public Object operation.",
+    "There is no executable Swift/Go comparison. This is correspondence to whole-pinned defining source and concrete expected literal cases.",
+    "Code/unknown/tombstone preservation is checked; there is no new positive real-current-account or current-view activation.",
+    "The selected controls do not exhaust every byte/field/graph/depth/work limit or every canonical marker spelling. The source guards remain required.",
+    "The original787 source map is unchanged; the five detached source additions are not an admitted792 graph or compiler dependency result.",
+    "Materialized current editor projection, births/topology identity, signed whole-group execution, cold restoration and feature-aware read gates remain subsequent implementation and qualification work."
+  ],
+  "unresolvedBlockingFindingsInReviewedScope": [],
+  "release": {
+    "sourcePeerOnly": true,
+    "parse": false,
+    "compile": false,
+    "runtime": false,
+    "originalEvidenceReplay": false,
+    "nativeAuthority": false,
+    "activation": false,
+    "hostAction": false
+  }
+}

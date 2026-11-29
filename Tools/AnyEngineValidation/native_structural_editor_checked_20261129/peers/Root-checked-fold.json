@@ -1,0 +1,143 @@
+{
+  "schema": "pinkha-w1-root-checked-native-editor-source-peer-v1",
+  "status": "SOURCE_REVIEW_CLEAR_IN_STATED_SCOPE_NOT_RUNTIME_QUALIFICATION",
+  "reviewer": "W1 Root",
+  "timeUTC": "2026-11-29T02:04:31Z",
+  "repository": "davidpovarsky/anytype-swift",
+  "sourceContract": {
+    "gitBlob": "7b5189c906501d5e80f5d120ce4206c07c110ff6",
+    "bytes": 13488,
+    "sha256": "e0b946531c79914aade9c68a1555f0ca7776c7c609b0873470b2954f614f2e76"
+  },
+  "wholeReadBack": [
+    {
+      "bytes": 8586,
+      "gitBlob": "8bcada3f99759a8163e2e06ec0c53e2ad3a319e6",
+      "path": "internal/structural/native_checked.go",
+      "sha256": "cef8abb3cb557616602bc87a12348af3fd723e68bba8ed24d8022606af04ea0e"
+    },
+    {
+      "bytes": 5333,
+      "gitBlob": "56579c857bdda18db945a8046151ffc83e949aaa",
+      "path": "internal/object/structural_editor_checked.go",
+      "sha256": "b55905113e0464fbb9aafd60809a07c6f2f135df4bbf1a85307abc2caf1892a3"
+    },
+    {
+      "bytes": 16272,
+      "gitBlob": "8ee0b31e6b03c731fcd1ebaa1e7ebfbb8e191f5e",
+      "path": "internal/object/structural_editor_checked_test.go",
+      "sha256": "d7e155dfd9dc9a029b3987bfeac6bb4c0caefdb9015c7dde5c82e5619fd02e42"
+    },
+    {
+      "bytes": 8796,
+      "gitBlob": "3870b86e2a26699b715f3bc0b4c997ea3b41d700",
+      "path": "internal/structural/types.go",
+      "sha256": "43fd61f1f36a72cb972281b12c95984a05b9f10b80518ce56c8213dc071d87a5"
+    },
+    {
+      "bytes": 22640,
+      "gitBlob": "19b21519d203754df4bf202485db6f7f3fb39819",
+      "path": "internal/structural/reduce.go",
+      "sha256": "57d0d3c94aa95941f2bb7db53e04f5b85f408f4813c6a1e4c10b6db468302851"
+    },
+    {
+      "bytes": 11997,
+      "gitBlob": "bc0a859bca9c2d87e554771bc82327aba1cb0a43",
+      "path": "internal/structural/native_window.go",
+      "sha256": "049b4e270499fc3bda80d257bf8c515f1a40fe2916b4b35276fc26bd31fb20c6"
+    }
+  ],
+  "independentDerivation": {
+    "originalFunctionBytes": 4283,
+    "originalSHA256": "25e8b959f50016d332634fffd2c887e1cc221e76f3983be030a6a9ba53ad75cc",
+    "targetFunctionBytes": 5316,
+    "targetFunctionSHA256": "ceb29d069d9a9754f2ca84054fedc045c7c7273023201ca7686fb6908b5b534e",
+    "transformations": [
+      {
+        "count": 9,
+        "beforeBytes": 20,
+        "afterBytes": 33
+      },
+      {
+        "count": 1,
+        "beforeBytes": 130,
+        "afterBytes": 493
+      },
+      {
+        "count": 1,
+        "beforeBytes": 52,
+        "afterBytes": 202
+      },
+      {
+        "count": 1,
+        "beforeBytes": 49,
+        "afterBytes": 242
+      },
+      {
+        "count": 1,
+        "beforeBytes": 16,
+        "afterBytes": 226
+      }
+    ],
+    "wholeForwardAndInverse": true
+  },
+  "reviewed": [
+    "The complete new fold, fixed Object adapter, test bodies and contract were read; every listed raw blob was independently joined by exact UTF8 length, SHA256 and Git blob SHA.",
+    "The five literal transformations are count checked both directions. They reproduce the exact 4,283-byte donor function and isolate the new checked entry point; existing Project and ProjectNativeWindow source are not modified by this candidate.",
+    "Initial admission, graph ordering, immutable native-ID reservation, receipt-size bound, guards, concurrent-edit veto, inverse receipts and frontier equality are inherited exactly by the declared inverse. This does not replace their original tests.",
+    "The baseline, each tentative accepted group and final state are checked. A semantic rejection happens before state and receipt installation; a later repair retains its original guard and cannot hide the rejected intermediate group.",
+    "checkedNativeStateView checks original bounded limits before additional clones. Actual cloneRow/cloneField/cloneBinding bodies deeply copy field maps, byte values and binding target slices. The validator receives owned data and cannot mutate fold/receipt state through those snapshots.",
+    "The fixed Object adapter compares every explicit association against actual observed fragments; unknown markers, missing live fragments, substituted order or a consumed nonpermanent target refuse. Permanent targets preserve history while surviving targets must still match.",
+    "Ordinary permanent deletes are applied independently of candidate group validation. Final semantic unavailability returns the complete fold plus ErrStructuralEditorViewUnavailable, with no manufactured current-reader acceptance.",
+    "The seven new parent and six child fixture bodies retain explicit negative assertions for invalid intermediate repair, unsupported create/retire/move lifecycles, orphaning consume, fresh native IDs through real inverse/redo encoding, three permanent-delete cases, concurrent delivery permutation and callback mutation isolation.",
+    "Local outcomes remain provisional. The private adapter result explicitly requires current native admission; no activation, writer lease, public capture/read capability or durable Controller publication is enabled."
+  ],
+  "scopeLimits": [
+    "This peer covers the new checked fold/adapter and the stated fixture logic. It is not a new full peer of all earlier materializer/seed/inline implementations.",
+    "C owns the independent 080f03ca/b6197340 materializer review. Its final result was pending at this freeze and is not fabricated or credited here; the broader aggregate must join that peer separately.",
+    "Root read the full donor types source, the exact donor fold function, clone helpers and permanent-delete implementation. Unchanged reducer internals retain their prior acceptance; this peer does not claim that their entire lifecycle was re-tested.",
+    "All 7 parent and 6 child controls remain NOT_RUN. No host parse, compiler, test, native/tree signature, ACL, account, transaction, crash, synchronization, memory or performance acceptance follows.",
+    "Stable incremental/checkpoint production performance, native-current lock/frontier revalidation, atomic publication, durable uncertain-response protocol and versioned binding create/retire remain separate obligations."
+  ],
+  "selection": {
+    "allNotRun": true,
+    "childCount": 6,
+    "children": [
+      {
+        "names": [
+          "new-marker-without-binding",
+          "removed-marker-without-retirement",
+          "move-without-content"
+        ],
+        "parent": "TestStructuralCheckedEditorRequiresExplicitBindingLifecycle"
+      },
+      {
+        "names": [
+          "deleted-leaf",
+          "unavailable-association",
+          "orphaned-current-view"
+        ],
+        "parent": "TestStructuralCheckedEditorNeverVetoesPermanentNativeDeletion"
+      }
+    ],
+    "eventCount": 13,
+    "mandatoryNoSkip": true,
+    "parentCount": 7,
+    "parents": [
+      "TestStructuralCheckedEditorRejectsInvalidIntermediateWholeGroup",
+      "TestStructuralCheckedEditorRequiresExplicitBindingLifecycle",
+      "TestStructuralCheckedEditorRejectsOrphaningConsumeAtomically",
+      "TestStructuralCheckedEditorKeepsFreshLineageThroughUndoRedo",
+      "TestStructuralCheckedEditorNeverVetoesPermanentNativeDeletion",
+      "TestStructuralCheckedEditorConvergesAfterLateConcurrentOrdinaryEdit",
+      "TestStructuralCheckedNativeValidatorCannotMutateFoldData"
+    ]
+  },
+  "execution": {
+    "hostCallsForReview": 0,
+    "compilers": 0,
+    "tests": 0,
+    "oldReducer15Rerun": false
+  },
+  "decision": "No source blocker found inside the reviewed checked-v1 scope. Broader source integration and all runtime gates remain open."
+}

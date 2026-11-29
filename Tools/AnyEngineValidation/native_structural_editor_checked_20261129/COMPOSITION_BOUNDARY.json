@@ -1,0 +1,36 @@
+{
+  "currentMaterializerContract": {
+    "bytes": 10197,
+    "gitBlob": "4c0ef573e730400ed089b4d1aa5c69407178b4a5",
+    "sha256": "0be219075355ae19556e01b1e52fb48d51db362bdfd7584d8b8e24ad8da84f99"
+  },
+  "decode": {
+    "bytes": 10394,
+    "gitBlob": "6fc4c20d7c3259b619d70b4a5e03161568598840",
+    "path": "internal/structural/decode.go",
+    "sha256": "dd44e020be71dead2243b882cb9d153329e8db0cf38633f05ba7878fda9fab82"
+  },
+  "facts": [
+    "Full canonical cell/seed-metadata validation in the materializer applies only to active materialized rows. Inactive rows retain the narrower declared checks; this limitation is not erased.",
+    "The exact validateGroup consumes loop requires a whole guard and len(writes[id]) == 0. Same-group Write plus Consume of the same physical row is refused before decoding admission completes.",
+    "The exact applyGroup consume guard requires an already existing ACTIVE row. A newly born physical ID cannot satisfy that existing-row guard in the same group.",
+    "Every v1 birth/write candidate is active when the checked fold validates it before state and receipt installation. A later consume therefore cannot conceal a rejected earlier active mutation.",
+    "These group facts do not authenticate an arbitrary caller-constructed checkpoint. The private Object path still needs its verified native prefix/seed/current frontier and atomic publication.",
+    "Root's composition question was a source-review hypothesis, resolved by the existing stronger row predicates. There was no observed runtime failure and no v1/source/test change for that hypothesis."
+  ],
+  "futureLifecycleRequirement": "The explicitly versioned successor must retain the same Write/Consume exclusion and active-existing guard predicates.",
+  "materializer": {
+    "bytes": 12458,
+    "gitBlob": "080f03ca6950732dc9c0de08459fccace847257e",
+    "path": "internal/object/structural_editor_materialize.go",
+    "sha256": "deb2c8cbaf549fb541e4e8399305b11ad3bfd7f9dbab7ae58fccc6c7bf10123c"
+  },
+  "reduce": {
+    "bytes": 22640,
+    "gitBlob": "19b21519d203754df4bf202485db6f7f3fb39819",
+    "path": "internal/structural/reduce.go",
+    "sha256": "57d0d3c94aa95941f2bb7db53e04f5b85f408f4813c6a1e4c10b6db468302851"
+  },
+  "schema": "pinkha-structural-editor-active-cell-composition-note-v1",
+  "status": "SOURCE_TRACE_ONLY"
+}

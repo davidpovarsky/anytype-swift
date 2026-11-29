@@ -1,0 +1,249 @@
+{
+  "base": {
+    "adoption": "New files are detached candidates; no existing source/map or runtime capability is changed.",
+    "commit": "2616df60484e2fb543a871862bfc6d0301d01a5b",
+    "sdkMapGit": "ab9be5fffac239e0a007a068a7c737e3f72ae445",
+    "sourceBytes": 7223830,
+    "sourceFiles": 787
+  },
+  "bounds": {
+    "calls": "At most input Events + 2 checks: one baseline, at most one per tentative group, one final.",
+    "cost": "Complete finite-window fold and complete per-candidate editor materialization; no incremental keystroke/performance claim. Stable causal checkpoint/incremental publication remains required for production latency.",
+    "policy": "Original structural limits unchanged; state view checks all count/value/total byte limits before its additional clones.",
+    "work": "Reports validation calls and rows copied. This is finite logical accounting, not measured peak/RSS or a total allocator bound."
+  },
+  "closedRules": [
+    "The complete exact native-window donor function is copied into a separate entry point; five declared transformations (13 literal occurrences) invert to its original 4,283-byte function. The old whole source stays unchanged.",
+    "Scope/ancestry/CID binding, immutable derived-ID reservation, native frontier closure, whole guards, exact inverse receipts, late concurrent-edit veto and permanent native tombstones reuse the original implementations.",
+    "A nonnil fixed deterministic validator sees only deep owned clones. Its mutation cannot change internal fold state or inverse receipts.",
+    "The baseline is semantically validated. Each tentative whole group is validated before installation or receipt retention; a rejection records conflict/editor-semantic-projection-refused with zero group effects.",
+    "A later repair cannot hide an invalid intermediate group. A dependent guard referring to the rejected group's fields still conflicts.",
+    "The fixed Object validator joins exact seed-cell metadata/unknown content, current explicit physical lineage, complete topology, UTF16/marker observations and the explicit reducer association target vector.",
+    "Observed text cannot create, retire or rebind an association. Frozen v1 lacks a create/retire grammar, so unsupported captures/removals remain conflicts pending an explicit successor.",
+    "Permanent native deletion is never vetoed. The complete folded tombstones/outcomes remain available when an orphan makes the final current data view unavailable.",
+    "An association targeting permanent rows remains historical/unavailable; any surviving live target vector must still equal actual content. Structurally consumed rows cannot use this exception.",
+    "Current native admission remains required on every successful private Object result. No Controller transaction, native route, activation, current reader, capture acknowledgment or capability is changed."
+  ],
+  "controlPurposes": [
+    {
+      "parent": "TestStructuralCheckedEditorRejectsInvalidIntermediateWholeGroup",
+      "purpose": "Real original opaque fold accepts invalid empty-position group and later repair; checked fold rejects the complete first group, dependent repair and inverse receipt, retaining exact original rows."
+    },
+    {
+      "parent": "TestStructuralCheckedEditorRequiresExplicitBindingLifecycle",
+      "purpose": "Three explicit semantic lifecycle refusals: unseen canonical marker, removed existing marker and binding move not reflected by actual content."
+    },
+    {
+      "parent": "TestStructuralCheckedEditorRejectsOrphaningConsumeAtomically",
+      "purpose": "Consumes plus marker move cannot partially apply while leaving an orphaned child."
+    },
+    {
+      "parent": "TestStructuralCheckedEditorKeepsFreshLineageThroughUndoRedo",
+      "purpose": "Real EncodeRecords/ResolveRecordIds/Inverse preserve semantic marker identity through checked merge/Undo/Redo with fresh physical parent identity and actual derived parent linkage."
+    },
+    {
+      "parent": "TestStructuralCheckedEditorNeverVetoesPermanentNativeDeletion",
+      "purpose": "Permanent delete remains authoritative for a leaf, a completely unavailable association and an orphaned invalid current view; the last returns retained fold plus typed unavailability."
+    },
+    {
+      "parent": "TestStructuralCheckedEditorConvergesAfterLateConcurrentOrdinaryEdit",
+      "purpose": "Late concurrent ordinary edit invalidates the entire earlier provisional merge; complete delivery permutations converge with original conflict rule."
+    },
+    {
+      "parent": "TestStructuralCheckedNativeValidatorCannotMutateFoldData",
+      "purpose": "Mutating every exposed owned validation snapshot cannot change fold rows/bindings; missing validator refuses."
+    }
+  ],
+  "derivation": {
+    "donor": {
+      "bytes": 11997,
+      "gitBlob": "bc0a859bca9c2d87e554771bc82327aba1cb0a43",
+      "path": "internal/structural/native_window.go",
+      "sha256": "049b4e270499fc3bda80d257bf8c515f1a40fe2916b4b35276fc26bd31fb20c6"
+    },
+    "edits": [
+      {
+        "after": "return CheckedNativeProjection{},",
+        "before": "return Projection{},",
+        "count": 9
+      },
+      {
+        "after": "func ProjectNativeWindowChecked(base Checkpoint, nodes []NativeCausalNode, nativeFrontier []string,\n\tlimits Limits, validate NativeStateValidator) (CheckedNativeProjection, error) {\n\tif validate==nil { return CheckedNativeProjection{},ErrMissingNativeValidator }\n\tchecks,copiedRows:=0,0\n\tcheck:=func(candidate state)(bool,error){\n\t\tview,err:=checkedNativeStateView(candidate,limits)\n\t\tif err!=nil { return false,err }\n\t\tchecks++\n\t\tcopiedRows+=len(view.Rows)\n\t\treturn validate(view)==nil,nil\n\t}",
+        "before": "func ProjectNativeWindow(base Checkpoint, nodes []NativeCausalNode, nativeFrontier []string,\n\tlimits Limits) (Projection, error) {"
+      },
+      {
+        "after": "\tapplyPermanent(&s, dead)\n\taccepted,err:=check(s)\n\tif err!=nil { return CheckedNativeProjection{},err }\n\tif !accepted { return CheckedNativeProjection{},ErrInvalidCheckpoint }\n\tretainedReceiptBytes := 0",
+        "before": "\tapplyPermanent(&s, dead)\n\tretainedReceiptBytes := 0"
+      },
+      {
+        "after": "\t\taccepted,err:=check(next)\n\t\tif err!=nil { return CheckedNativeProjection{},err }\n\t\tif !accepted {\n\t\t\tp.Outcomes=append(p.Outcomes,Outcome{id,Conflict,SemanticProjection,nil})\n\t\t\tcontinue\n\t\t}\n\t\ts = next\n\t\tretainedReceiptBytes += receiptBytes",
+        "before": "\t\ts = next\n\t\tretainedReceiptBytes += receiptBytes"
+      },
+      {
+        "after": "\tfinalAccepted,err:=check(s)\n\tif err!=nil { return CheckedNativeProjection{},err }\n\treturn CheckedNativeProjection{Projection:p,FinalStateAccepted:finalAccepted,\n\t\tValidationCalls:checks,ValidationRowsCopied:copiedRows}, nil\n}",
+        "before": "\treturn p, nil\n}"
+      }
+    ],
+    "inverseExact": true,
+    "originalFunctionBytes": 4283,
+    "originalFunctionSHA256": "25e8b959f50016d332634fffd2c887e1cc221e76f3983be030a6a9ba53ad75cc"
+  },
+  "fixtureDependencies": [
+    {
+      "bytes": 12454,
+      "gitBlob": "b61973408721913fa4ec7a01ef4643baca3327d0",
+      "path": "internal/object/structural_editor_materialize_test.go",
+      "sha256": "3293b819ba877cbab5b3c95440e1389ff5803bbaaba2b4e7a7c43fcd907e1faf"
+    },
+    {
+      "bytes": 12752,
+      "gitBlob": "dd6dc7f95db54276d3d936a19cf7026cebb81c61",
+      "path": "internal/object/structural_editor_seed_test.go",
+      "sha256": "b74b0113bea10bc5a30248f98bf118e4c6258c28a0db3525d3d80eeebf7d282e"
+    },
+    {
+      "bytes": 17240,
+      "gitBlob": "8c37b11d831534308ad8688b1045595e3de8c84a",
+      "path": "internal/object/structural_activation_prefix_test.go",
+      "sha256": "60534692e227739e1c2cc752fe739426d9fd01c7194d8f68926790cdf1bee448"
+    }
+  ],
+  "missing": [
+    "Signed/current Object owner integration and exact current frontier revalidation",
+    "Atomic publication of checked editor state and inverse/binding history",
+    "Durable prepared operation/uncertain response/status/current read APIs",
+    "Explicit successor binding create/retire lifecycle with exact inverse",
+    "Grapheme-safe command construction from W2 current keyboard/range contract",
+    "Actual compilation and selected controls, independent native cold/sync/editor qualification"
+  ],
+  "production": [
+    {
+      "bytes": 8586,
+      "gitBlob": "8bcada3f99759a8163e2e06ec0c53e2ad3a319e6",
+      "path": "internal/structural/native_checked.go",
+      "sha256": "cef8abb3cb557616602bc87a12348af3fd723e68bba8ed24d8022606af04ea0e"
+    },
+    {
+      "bytes": 5333,
+      "gitBlob": "56579c857bdda18db945a8046151ffc83e949aaa",
+      "path": "internal/object/structural_editor_checked.go",
+      "sha256": "b55905113e0464fbb9aafd60809a07c6f2f135df4bbf1a85307abc2caf1892a3"
+    }
+  ],
+  "repository": "davidpovarsky/anytype-swift",
+  "schema": "pinkha-structural-checked-editor-v1-source-contract",
+  "selection": {
+    "allNotRun": true,
+    "childCount": 6,
+    "children": [
+      {
+        "names": [
+          "new-marker-without-binding",
+          "removed-marker-without-retirement",
+          "move-without-content"
+        ],
+        "parent": "TestStructuralCheckedEditorRequiresExplicitBindingLifecycle"
+      },
+      {
+        "names": [
+          "deleted-leaf",
+          "unavailable-association",
+          "orphaned-current-view"
+        ],
+        "parent": "TestStructuralCheckedEditorNeverVetoesPermanentNativeDeletion"
+      }
+    ],
+    "eventCount": 13,
+    "mandatoryNoSkip": true,
+    "parentCount": 7,
+    "parents": [
+      "TestStructuralCheckedEditorRejectsInvalidIntermediateWholeGroup",
+      "TestStructuralCheckedEditorRequiresExplicitBindingLifecycle",
+      "TestStructuralCheckedEditorRejectsOrphaningConsumeAtomically",
+      "TestStructuralCheckedEditorKeepsFreshLineageThroughUndoRedo",
+      "TestStructuralCheckedEditorNeverVetoesPermanentNativeDeletion",
+      "TestStructuralCheckedEditorConvergesAfterLateConcurrentOrdinaryEdit",
+      "TestStructuralCheckedNativeValidatorCannotMutateFoldData"
+    ]
+  },
+  "status": "SOURCE_ONLY_NOT_PARSED_COMPILED_OR_RUN",
+  "testScope": "Actual existing DB/Controller/seed fixtures and native payload encoding/derived IDs are used. Envelope/author labels remain detached fixture data; no real signature, ACL authority, current writer, account or native append is fabricated.",
+  "tests": {
+    "bytes": 16272,
+    "gitBlob": "8ee0b31e6b03c731fcd1ebaa1e7ebfbb8e191f5e",
+    "path": "internal/object/structural_editor_checked_test.go",
+    "sha256": "d7e155dfd9dc9a029b3987bfeac6bb4c0caefdb9015c7dde5c82e5619fd02e42"
+  },
+  "unchangedAccepted": {
+    "claim": "All original v1 types/decode/reduce/native-window bodies remain exact. New tests call existing payload/reducer/inverse APIs as fixtures, not the 15 old selected methods.",
+    "reducer15": {
+      "bytes": 26656,
+      "gitBlob": "caaeea5ee787784f2e885dbdc00d95ef559a6537",
+      "path": "internal/structural/reduce_test.go",
+      "sha256": "1808e2d077f044a9d198564306c4ae4bf4790f2afaf85eee1f7379642d8561a0"
+    },
+    "rerun": false,
+    "selected": false
+  },
+  "unchangedDependencies": [
+    {
+      "bytes": 8796,
+      "gitBlob": "3870b86e2a26699b715f3bc0b4c997ea3b41d700",
+      "path": "internal/structural/types.go",
+      "sha256": "43fd61f1f36a72cb972281b12c95984a05b9f10b80518ce56c8213dc071d87a5"
+    },
+    {
+      "bytes": 10394,
+      "gitBlob": "6fc4c20d7c3259b619d70b4a5e03161568598840",
+      "path": "internal/structural/decode.go",
+      "sha256": "dd44e020be71dead2243b882cb9d153329e8db0cf38633f05ba7878fda9fab82"
+    },
+    {
+      "bytes": 22640,
+      "gitBlob": "19b21519d203754df4bf202485db6f7f3fb39819",
+      "path": "internal/structural/reduce.go",
+      "sha256": "57d0d3c94aa95941f2bb7db53e04f5b85f408f4813c6a1e4c10b6db468302851"
+    },
+    {
+      "bytes": 11997,
+      "gitBlob": "bc0a859bca9c2d87e554771bc82327aba1cb0a43",
+      "path": "internal/structural/native_window.go",
+      "sha256": "049b4e270499fc3bda80d257bf8c515f1a40fe2916b4b35276fc26bd31fb20c6"
+    },
+    {
+      "bytes": 20684,
+      "gitBlob": "6b3a4f4cfeb9761a55bea5fd056eb33b991019b0",
+      "sha256": "726f0543a820f884f790b720cbe653d26c57f7531cad54a80620e012371bf0bf"
+    },
+    {
+      "bytes": 9688,
+      "gitBlob": "5bf9aff9a8e63ccb17d17650d5fcdd206a249c03",
+      "path": "internal/object/structural_editor_inline.go",
+      "sha256": "bac10dc670194aa2758f7dba04aafa9e5b94f30f679f471433235ba82590afd4"
+    },
+    {
+      "bytes": 11371,
+      "gitBlob": "fc53f3d691ff7d75a1f5fceaa2824f5d3d33dd48",
+      "path": "internal/object/structural_editor_seed.go",
+      "sha256": "aea242289fe20416d7f537972ddbbec6c73b7f4088f20cba5fa21380d38d9c1e"
+    },
+    {
+      "bytes": 12458,
+      "gitBlob": "080f03ca6950732dc9c0de08459fccace847257e",
+      "path": "internal/object/structural_editor_materialize.go",
+      "sha256": "deb2c8cbaf549fb541e4e8399305b11ad3bfd7f9dbab7ae58fccc6c7bf10123c"
+    },
+    {
+      "bytes": 18298,
+      "gitBlob": "5c17a7afe23a6fe3fe801213b46d37dc4c85e466",
+      "path": "internal/object/structural_history.go",
+      "sha256": "40fd8a58426f4f4f987470e2f0da4b1faca20564d37d3a728727d86dc484f80f"
+    },
+    {
+      "bytes": 12867,
+      "gitBlob": "bdc3f6f4605572ffae54bb8e0d192f226be7d925",
+      "path": "internal/crdt/structural_legacy_snapshot.go",
+      "sha256": "32e500cd9c88931c2721ed41a8ce9a7db7a7ce79563f5ed2e7f3a8bf2fc738ed"
+    }
+  ]
+}
