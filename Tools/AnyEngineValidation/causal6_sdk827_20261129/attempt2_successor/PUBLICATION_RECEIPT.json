@@ -1,0 +1,128 @@
+{
+  "schema": "pinkha-causal827-attempt2-additive-publication-receipt-v1",
+  "status": "SOURCE_AND_FULL_TREE_INVERSE_VERIFIED_EVIDENCE_CHILD_REF_READBACK_REQUIRED",
+  "repository": "davidpovarsky/anytype-swift",
+  "branch": "codex/chatgpt-wave15-w1-causal6-sdk827-20261129",
+  "prefix": "Tools/AnyEngineValidation/causal6_sdk827_20261129/attempt2_successor",
+  "base": {
+    "commit": "9296286e08e9c7d92538944f2a74f0ee7ed978af",
+    "tree": "dd6b84940c2eb8757e7a8a1380390b9300b5684c",
+    "priorCarrierReceipt": {
+      "gitBlob": "9ea10959afb7a6f4496145886379f2267ece530b",
+      "bytes": 4490,
+      "sha256": "6e216dcc33959961e6dccf3fd56149d7aa5b413294fc3ea4f6980365d68b2bde"
+    },
+    "priorOwnedSubtree": "abadb75303c454756425ecd62f42b8e1762910c0",
+    "priorLeafCount": 112
+  },
+  "source": {
+    "commit": "b0b184a9e61849ab1c7dbc6d504f07c12e1f52cf",
+    "tree": "38108297289e93ee8be98d7a1d3b0d882dd43bcf",
+    "soleParent": "9296286e08e9c7d92538944f2a74f0ee7ed978af",
+    "newSubtree": "fca0855dafb64d9dff790658651806f75d366bf1",
+    "combinedOwnedSubtree": "c1576784fba083fa2a66e36a00a8fe86b1cdd685",
+    "newFiles": 26,
+    "newBytes": 6543781
+  },
+  "manifest": {
+    "gitBlob": "c04f2fbac76a86104e37768b445a7985e1418ac0",
+    "bytes": 11241,
+    "sha256": "a6cdee4c8953095b4769bdf367755040cfe22d6b52d6451d5f52f528dee4fc7d"
+  },
+  "verification": {
+    "allNewMembersWholeBytesSHA256AndGitJoined": true,
+    "allNewBlobsAlreadyWholeReadBack": true,
+    "exactNewLeafPathSetAnd100644Modes": true,
+    "all112PriorLeavesExact": true,
+    "allOtherRepositorySiblingsRetainedByExactMerkleTrees": true,
+    "independentWholeTreeReconstruction": {
+      "root": "38108297289e93ee8be98d7a1d3b0d882dd43bcf",
+      "tools": "0c85eb8d37d7941b13cb152473c780f45128f6d2",
+      "validation": "fb15f5d88b99d24402e3b5696ec32098dd209bff",
+      "owned": "c1576784fba083fa2a66e36a00a8fe86b1cdd685",
+      "fresh": "fca0855dafb64d9dff790658651806f75d366bf1"
+    },
+    "completeSourceInverse": {
+      "operation": "Construct unreferenced tree deleting only the fresh attempt2_successor subtree.",
+      "result": "dd6b84940c2eb8757e7a8a1380390b9300b5684c",
+      "expected": "dd6b84940c2eb8757e7a8a1380390b9300b5684c",
+      "exact": true
+    },
+    "wholeSourceCommitReadbackAndSoleParent": true,
+    "noGitBranchHadMovedAtSourceVerification": true,
+    "sourceCreateResponseHandling": "create_commit returned its SHA only. The first local response-shape verifier stopped after creation; a complete immutable commit fetch then verified the same commit's tree and sole parent. No duplicate commit creation or ref update was performed."
+  },
+  "actualOutcome": {
+    "firstRuntime": {
+      "job": "job_897341344440",
+      "status": "FAIL_UNQUALIFIED_BEFORE_GO_EXEC",
+      "retainedInParent": true,
+      "observedTestEvents": 0
+    },
+    "sharedPredicate": {
+      "status": "PASS",
+      "cases": 43,
+      "accepted": 2,
+      "rejected": 41,
+      "seconds": 0.06,
+      "exitCode": 0,
+      "originalTool": {
+        "gitBlob": "7202dc1bafe0494b8a97e292866297c1492226da",
+        "bytes": 2414,
+        "sha256": "41c4778641951b89df426702e6d819f05e4cdd9cf4f10a9ca45b87e06863d475"
+      },
+      "originalStdout": {
+        "gitBlob": "91e1d87a96891a8a51e3b3439365247e4609f266",
+        "bytes": 1581,
+        "sha256": "158073fd5859c6bdec0c54c08c1d420bae912f42b60a7ab49990c6fe91d0e252"
+      },
+      "rootQualification": {
+        "gitBlob": "ff2ffbb675e4d931114087cd5df79dedeadf5e79",
+        "bytes": 4956,
+        "sha256": "ddaaa514070405113faf9b81bec969116e3791659ec93e4f5cda1b8f11741d96"
+      },
+      "noNetworkNamespaceOrChildGoAction": true
+    },
+    "attempt2Transfer": {
+      "status": "ORIGINAL_REFUSAL_NO_UPLOAD_INSTALL_RUNTIME",
+      "seconds": 0.14,
+      "exitCode": 1,
+      "manifest": {
+        "gitBlob": "0458348ea03c199f128276644d36c78693549f99",
+        "bytes": 1911,
+        "sha256": "9e5a5649e50ab466883d937fa2a2466d682d6d76cf1b3e3ae677656499ba1676"
+      },
+      "rootQualification": {
+        "gitBlob": "029819dec79b75eb415b74382578507eccf9f5be",
+        "bytes": 4153,
+        "sha256": "1903bd2afd2563bc8c5f95d8f233712bb720fbef1f81c45e0b72cb702f9ca9bc"
+      },
+      "originalDidNotReportResourceNumbers": true,
+      "laterDiagnosticNotSubstitutedForOriginalSample": true
+    },
+    "sixSelectedMethods": "NOT_RUN_IN_ATTEMPT2"
+  },
+  "limits": {
+    "unchangedResourceFloorsCapsAndDeadlines": true,
+    "unchangedSixSelectorsDefaultVetJsonCGO1F9": true,
+    "newPreparationOutputBuildNotCreated": true,
+    "noRuntimeGrantConferred": true,
+    "rawEvidencePreservedWithoutNanosecondReserialization": true,
+    "noKernelSourceCopied": true,
+    "noActiveMapOrInstalledSourceChange": true,
+    "noCacheRetirementOrOtherOwnerMutation": true
+  },
+  "evidenceChildPolicy": {
+    "soleParent": "b0b184a9e61849ab1c7dbc6d504f07c12e1f52cf",
+    "onlyAddedPath": "Tools/AnyEngineValidation/causal6_sdk827_20261129/attempt2_successor/PUBLICATION_RECEIPT.json",
+    "completeInverseMustRestoreSourceTree": "38108297289e93ee8be98d7a1d3b0d882dd43bcf",
+    "receiptDoesNotContainItsOwnGitOrChildCommitToAvoidCircularity": true
+  },
+  "refUpdatePolicy": {
+    "force": false,
+    "expectedCurrentSHA": "9296286e08e9c7d92538944f2a74f0ee7ed978af",
+    "destination": "the verified sole-parent evidence child of the source commit",
+    "freshFinalRefReadbackRequired": true,
+    "finalHandoff": "A separate whole-read-back handoff records the actual evidence commit, evidence tree, inverse and observed final branch ref after the non-force lease update."
+  }
+}
