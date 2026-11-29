@@ -1,0 +1,107 @@
+{
+  "schema": "pinkha-heart-storage-preservation-focused-selection-v2",
+  "status": "ALL_SEVENTEEN_EVENTS_NOT_RUN",
+  "package": "github.com/anyproto/anytype-heart/space/spacecore/storage/anystorage",
+  "rows": [
+    {
+      "parent": "TestOrphanWalPreservationFailure",
+      "source": {
+        "gitBlob": "66c28b7333eefe91575bbd1f35a7d3bda76922a2",
+        "bytes": 11627,
+        "sha256": "e7a2cd9f2ee53e00751ed091a1592c61c12584ae06bb621f8583bfc9a79a43f6"
+      },
+      "children": [
+        "open",
+        "create"
+      ]
+    },
+    {
+      "parent": "TestOrphanWalInspectionFailure",
+      "source": {
+        "gitBlob": "66c28b7333eefe91575bbd1f35a7d3bda76922a2",
+        "bytes": 11627,
+        "sha256": "e7a2cd9f2ee53e00751ed091a1592c61c12584ae06bb621f8583bfc9a79a43f6"
+      },
+      "children": [
+        "store.db",
+        "store.db-wal"
+      ]
+    },
+    {
+      "parent": "TestFailedRecoveryBackupIsNotMissing",
+      "source": {
+        "gitBlob": "66c28b7333eefe91575bbd1f35a7d3bda76922a2",
+        "bytes": 11627,
+        "sha256": "e7a2cd9f2ee53e00751ed091a1592c61c12584ae06bb621f8583bfc9a79a43f6"
+      },
+      "children": [
+        "corrupt-open",
+        "uninitialized-storage"
+      ]
+    },
+    {
+      "parent": "TestOrphanWalMissingMain",
+      "source": {
+        "gitBlob": "66c28b7333eefe91575bbd1f35a7d3bda76922a2",
+        "bytes": 11627,
+        "sha256": "e7a2cd9f2ee53e00751ed091a1592c61c12584ae06bb621f8583bfc9a79a43f6"
+      },
+      "children": [
+        "create-preserves-nonempty-wal",
+        "create-refuses-failed-backup",
+        "create-with-empty-wal"
+      ]
+    },
+    {
+      "parent": "TestOrphanWal",
+      "source": {
+        "gitBlob": "10bb74203a90a80ee4ae342039526cdee5e2eb9a",
+        "bytes": 16857,
+        "sha256": "e316fe0b1f0f0ec97922f2788a15899399795bf03e8183b9596e26a44f771c9e"
+      },
+      "children": [
+        "an_open_preserves_the_pair_instead_of_dropping_the_wal",
+        "a_create_preserves_the_pair_and_still_makes_the_space",
+        "a_healthy_store_is_untouched"
+      ]
+    }
+  ],
+  "parentCount": 5,
+  "childCount": 12,
+  "eventCount": 17,
+  "newParents": 4,
+  "newChildren": 9,
+  "newEvents": 13,
+  "unchangedPositiveParents": 1,
+  "unchangedPositiveChildren": 3,
+  "unchangedPositiveEvents": 4,
+  "runRegex": "^(TestOrphanWal|TestOrphanWalPreservationFailure|TestOrphanWalInspectionFailure|TestFailedRecoveryBackupIsNotMissing|TestOrphanWalMissingMain)$",
+  "requiredNames": [
+    "TestOrphanWalPreservationFailure",
+    "TestOrphanWalPreservationFailure/open",
+    "TestOrphanWalPreservationFailure/create",
+    "TestOrphanWalInspectionFailure",
+    "TestOrphanWalInspectionFailure/store.db",
+    "TestOrphanWalInspectionFailure/store.db-wal",
+    "TestFailedRecoveryBackupIsNotMissing",
+    "TestFailedRecoveryBackupIsNotMissing/corrupt-open",
+    "TestFailedRecoveryBackupIsNotMissing/uninitialized-storage",
+    "TestOrphanWalMissingMain",
+    "TestOrphanWalMissingMain/create-preserves-nonempty-wal",
+    "TestOrphanWalMissingMain/create-refuses-failed-backup",
+    "TestOrphanWalMissingMain/create-with-empty-wal",
+    "TestOrphanWal",
+    "TestOrphanWal/an_open_preserves_the_pair_instead_of_dropping_the_wal",
+    "TestOrphanWal/a_create_preserves_the_pair_and_still_makes_the_space",
+    "TestOrphanWal/a_healthy_store_is_untouched"
+  ],
+  "zeroSkipped": true,
+  "zeroFailed": true,
+  "noOtherTestsSelected": true,
+  "testsMustExecuteInRealPackage": true,
+  "predecessorSelection": {
+    "gitBlob": "3d86b9b5e29f30c8b19aba951009030ac5e2394b",
+    "bytes": 2818,
+    "sha256": "f704e475db26c6b3b3b1865409e4529c6e6949897f879f1a3fab1aed88135c14"
+  }
+}

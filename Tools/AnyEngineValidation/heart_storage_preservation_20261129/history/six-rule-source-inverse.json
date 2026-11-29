@@ -1,0 +1,201 @@
+{
+  "schema": "pinkha-heart-storage-preservation-complete-inverse-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_OR_EXECUTED",
+  "path": "space/spacecore/storage/anystorage/storageservice.go",
+  "before": {
+    "gitBlob": "e68121d8a277364314d882fe87c901c9fece473c",
+    "bytes": 22288,
+    "sha256": "238a8625b4627c95036db5fc851591451b1c2259c31198313ff4ae3d4dc47a12"
+  },
+  "after": {
+    "gitBlob": "312b4496d6e9cbb7bc446853f684d89ee138f0a6",
+    "bytes": 23119,
+    "sha256": "1ce9f191f1d84e7bbc825bdd4088a897aeb1d8fd84d7c45ffb1e5eb1ce0ddce5"
+  },
+  "rules": [
+    {
+      "label": "distinct_preservation_failure",
+      "before": "const backupSuffix = \"_backup\"\n",
+      "after": "const backupSuffix = \"_backup\"\n\n// Inspection or preservation failure must stop callers before they open the pair.\nvar errOrphanWalPreservation = errors.New(\"orphan wal preservation failed\")\n",
+      "occurrences": 1
+    },
+    {
+      "label": "preserve_or_return_inspection_and_rename_errors",
+      "before": "func (s *storageService) preserveOrphanWal(id, dbPath string) (preserved bool) {\n\tmain, err := os.Stat(dbPath)\n\tif err != nil || main.Size() > 0 {\n\t\treturn false\n\t}\n\twal, err := os.Stat(dbPath + \"-wal\")\n\tif err != nil || wal.Size() == 0 {\n\t\treturn false\n\t}\n\tlog.With(zap.String(\"spaceId\", id), zap.Int64(\"walSize\", wal.Size())).\n\t\tError(\"space store is empty but its wal is not, backing up before the wal is dropped\")\n\tif s.reporter != nil {\n\t\ts.reporter.Report(\"DB_ORPHAN_WAL\", map[string]any{\n\t\t\t\"db\":      filepath.Join(id, \"store.db\"),\n\t\t\t\"spaceId\": id,\n\t\t\t\"walSize\": wal.Size(),\n\t\t}, debugreporter.Capture{Kind: debugreporter.KindNone})\n\t}\n\tif _, backupErr := s.backupCorruptedSpace(id); backupErr != nil {\n\t\tlog.With(zap.String(\"spaceId\", id), zap.Error(backupErr)).Error(\"failed to back up space store with an orphan wal\")\n\t\treturn false\n\t}\n\treturn true\n}\n",
+      "after": "func (s *storageService) preserveOrphanWal(id, dbPath string) (preserved bool, err error) {\n\tmain, err := os.Stat(dbPath)\n\tif errors.Is(err, os.ErrNotExist) {\n\t\treturn false, nil\n\t}\n\tif err != nil {\n\t\treturn false, fmt.Errorf(\"%w: inspect store.db: %w\", errOrphanWalPreservation, err)\n\t}\n\tif main.Size() > 0 {\n\t\treturn false, nil\n\t}\n\twal, err := os.Stat(dbPath + \"-wal\")\n\tif errors.Is(err, os.ErrNotExist) {\n\t\treturn false, nil\n\t}\n\tif err != nil {\n\t\treturn false, fmt.Errorf(\"%w: inspect store.db-wal: %w\", errOrphanWalPreservation, err)\n\t}\n\tif wal.Size() == 0 {\n\t\treturn false, nil\n\t}\n\tlog.With(zap.String(\"spaceId\", id), zap.Int64(\"walSize\", wal.Size())).\n\t\tError(\"space store is empty but its wal is not, backing up before the wal is dropped\")\n\tif s.reporter != nil {\n\t\ts.reporter.Report(\"DB_ORPHAN_WAL\", map[string]any{\n\t\t\t\"db\":      filepath.Join(id, \"store.db\"),\n\t\t\t\"spaceId\": id,\n\t\t\t\"walSize\": wal.Size(),\n\t\t}, debugreporter.Capture{Kind: debugreporter.KindNone})\n\t}\n\tif _, backupErr := s.backupCorruptedSpace(id); backupErr != nil {\n\t\tlog.With(zap.String(\"spaceId\", id), zap.Error(backupErr)).Error(\"failed to back up space store with an orphan wal\")\n\t\treturn false, fmt.Errorf(\"%w: %w\", errOrphanWalPreservation, backupErr)\n\t}\n\treturn true, nil\n}\n",
+      "occurrences": 1
+    },
+    {
+      "label": "open_refuses_preservation_error_before_anystore",
+      "before": "\tif s.preserveOrphanWal(id, dbPath) {\n\t\treturn nil, spacestorage.ErrSpaceStorageMissing\n\t}\n",
+      "after": "\tpreserved, err := s.preserveOrphanWal(id, dbPath)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tif preserved {\n\t\treturn nil, spacestorage.ErrSpaceStorageMissing\n\t}\n",
+      "occurrences": 1
+    },
+    {
+      "label": "create_refuses_preservation_error_before_recreate_or_anystore",
+      "before": "\tif s.preserveOrphanWal(id, dbPath) {\n\t\tif err = os.MkdirAll(dirPath, 0755); err != nil {\n",
+      "after": "\tpreserved, err := s.preserveOrphanWal(id, dbPath)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tif preserved {\n\t\tif err = os.MkdirAll(dirPath, 0755); err != nil {\n",
+      "occurrences": 1
+    },
+    {
+      "label": "proven_corrupt_open_backup_failure_is_not_missing",
+      "before": "\t\tif _, backupErr := s.backupCorruptedSpace(id); backupErr != nil {\n\t\t\tlog.With(zap.Error(backupErr)).Error(\"failed to backup corrupted space\")\n\t\t}\n\t\treturn nil, spacestorage.ErrSpaceStorageMissing\n",
+      "after": "\t\tif _, backupErr := s.backupCorruptedSpace(id); backupErr != nil {\n\t\t\tlog.With(zap.Error(backupErr)).Error(\"failed to backup corrupted space\")\n\t\t\treturn nil, fmt.Errorf(\"backup corrupted space store: %w\", backupErr)\n\t\t}\n\t\treturn nil, spacestorage.ErrSpaceStorageMissing\n",
+      "occurrences": 1
+    },
+    {
+      "label": "storage_build_backup_failure_is_not_missing",
+      "before": "\tif _, backupErr := s.backupCorruptedSpace(id); backupErr != nil {\n\t\tlog.With(zap.String(\"spaceId\", id), zap.Error(backupErr)).Error(\"failed to backup uninitialized space\")\n\t}\n\treturn spacestorage.ErrSpaceStorageMissing\n",
+      "after": "\tif _, backupErr := s.backupCorruptedSpace(id); backupErr != nil {\n\t\tlog.With(zap.String(\"spaceId\", id), zap.Error(backupErr)).Error(\"failed to backup uninitialized space\")\n\t\treturn fmt.Errorf(\"backup uninitialized space store: %w\", backupErr)\n\t}\n\treturn spacestorage.ErrSpaceStorageMissing\n",
+      "occurrences": 1
+    }
+  ],
+  "wholeForwardExact": true,
+  "wholeReverseExact": true,
+  "preservedWalOnlyDraft": {
+    "gitBlob": "9a3c3ff54542bb0b998d2f0e688936517a3041af",
+    "bytes": 22975,
+    "sha256": "851b2fcffde5c5bee59d1bacbbaf012af5fdac535583339a5568169b89d9c8d8"
+  },
+  "changedFunctions": [
+    "preserveOrphanWal",
+    "openDb",
+    "createDb",
+    "handleStorageBuildError"
+  ],
+  "unchangedFunctionCount": 21,
+  "unchangedFunctions": [
+    {
+      "name": "New",
+      "bytes": 156,
+      "sha256": "ec496759c5513c6b2dad2f6072a2a2715813d6a224cf3d3ba2dad2273d7343d9"
+    },
+    {
+      "name": "lockSpace",
+      "bytes": 406,
+      "sha256": "78419580964baf6717f5d197e83ec35dd83f82d9bbc4b04e95d9009e5391c35c"
+    },
+    {
+      "name": "spaceLockFor",
+      "bytes": 62,
+      "sha256": "bfd684d3bcb325a840f34174f0ab6d2bca0da81a91d0b6bbaa839d9e64c4bb95"
+    },
+    {
+      "name": "spaceLockShard",
+      "bytes": 247,
+      "sha256": "e273e3b592e5184919001b30c0cce9bd3db23b0fee8c351d198838186a5384da"
+    },
+    {
+      "name": "AllSpaceIds",
+      "bytes": 657,
+      "sha256": "e6965a80c6a2c01a9c3c4b597aa4d60f20344a3fb1cdbce2aa139ad76b2c8644"
+    },
+    {
+      "name": "Run",
+      "bytes": 77,
+      "sha256": "ae614166dee915beabd81af2a1abf5d64b33297ae2574c2a65336e58be2e708c"
+    },
+    {
+      "name": "provenUnusable",
+      "bytes": 695,
+      "sha256": "561ee1d69bd7586424c8dfdd5ce9f6c08025fba781ab3397fb70204f84fb4053"
+    },
+    {
+      "name": "storeIsUninitialized",
+      "bytes": 706,
+      "sha256": "58d18e6c7154ad3c225b68bdde83b1a4ac99dc26a0f02df411cc74aeb8eba430"
+    },
+    {
+      "name": "Close",
+      "bytes": 98,
+      "sha256": "4158a4920837d45a1747362456c58440e8eaa0e60381ca6e472eb68fa43b4352"
+    },
+    {
+      "name": "Init",
+      "bytes": 361,
+      "sha256": "1b7663c8ccc33560238910b39114b9fb5025994f3bf0136a67594acc8edd7b8b"
+    },
+    {
+      "name": "loadBackups",
+      "bytes": 608,
+      "sha256": "0c06103dd22e85d95d5ab945fbc2daf0e99b1cef068d3009a3901ef68e7ca163"
+    },
+    {
+      "name": "Name",
+      "bytes": 76,
+      "sha256": "a9b6fa76a0c12ead9ab29b5e99067de83667a120be27de72f56b690d793cbbc9"
+    },
+    {
+      "name": "WaitSpaceStorage",
+      "bytes": 1453,
+      "sha256": "7e895c642ed129e1be3f9e037ec5176085875103bc8162a199e3f683de6df9d9"
+    },
+    {
+      "name": "SpaceExists",
+      "bytes": 201,
+      "sha256": "efaf0f9348c47183f969ec73af3cc9d1f9d204e9bf678e4f7bb69c6e4530731b"
+    },
+    {
+      "name": "CreateSpaceStorage",
+      "bytes": 1414,
+      "sha256": "b488c764a904f5c0ac53d454e5292402179a43964c0806d61207fce749dc549d"
+    },
+    {
+      "name": "DeleteSpaceStorage",
+      "bytes": 367,
+      "sha256": "8ebff830ce03972ecd74d8e9c6357879c33849bf76ba9ae0427875fe2d7521e1"
+    },
+    {
+      "name": "anyStoreConfig",
+      "bytes": 780,
+      "sha256": "a0c91a96b9cdaeb0ec7299b21000bb459b87a8c1df572f4979a0ebf64bbe88b1"
+    },
+    {
+      "name": "validateSpaceType",
+      "bytes": 663,
+      "sha256": "98dbf1b6ed72dbce09e6d014bc9c8b1212d21d57f969d28c1bd9d6d9a535dc3a"
+    },
+    {
+      "name": "backupCorruptedSpace",
+      "bytes": 762,
+      "sha256": "2daed4053288665d1d9badeca164a651cda71b189864cec82c790a20e69a0e87"
+    },
+    {
+      "name": "ListCorruptedBackups",
+      "bytes": 137,
+      "sha256": "656c5380457b6596040929dfbf205d8456ada3f206868b6f6032caf9eaf2e125"
+    },
+    {
+      "name": "DeleteBackup",
+      "bytes": 1005,
+      "sha256": "942118b742f5e727b8e7fa259db758bb455faf6028f5b5c333328976757400f6"
+    }
+  ],
+  "otherSourceBytes": "Only the six declared literal edits change; original imports, type fields, space locks, snapshot ownership, backup function, successful recovery, configuration and remaining function bodies are exact.",
+  "newTest": {
+    "path": "space/spacecore/storage/anystorage/storageservice_orphan_wal_failure_test.go",
+    "pin": {
+      "gitBlob": "109ec79d06d911c104241e42fc733f9577f396a8",
+      "bytes": 8153,
+      "sha256": "5fb4c7a14bf54328588ed5e286f9a50291ae9378b879d6c4b51280213a4d6d9c"
+    },
+    "originalAbsenceProven": true,
+    "rollback": "Remove only this new test file from a source overlay."
+  },
+  "currentWholeMap": {
+    "gitBlob": "3a2c0e80d365b193fa54e9c43f1afacdf7c83e0b",
+    "bytes": 1349342,
+    "sha256": "d43c92a6180c09b7e7928a01a6a5ecf501510c33c6dcfd1f9ce8dd8632ad621a"
+  },
+  "virtualTreeProof": {
+    "before": "9ec89c2278273af584ded95dda20829aa76d0689",
+    "after": "b1acb026600e41086d324217d9c586d7b775ec35",
+    "beforePaths": 2776,
+    "afterPaths": 2777,
+    "modifiedExistingPaths": 1,
+    "newPaths": 1,
+    "allOther2775ExistingLeavesExact": true,
+    "reverseRestoresBefore": true,
+    "scope": "Prospective overlay on exact d43 current-map predecessor only; W3's subsequent proto/composition changes and final adoption are separate."
+  }
+}

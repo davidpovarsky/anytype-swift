@@ -1,0 +1,310 @@
+{
+  "schema": "pinkha-heart-storage-preservation-real-package-recipe-v2",
+  "status": "SOURCE_ONLY_NOT_A_RUNTIME_GRANT",
+  "production": {
+    "path": "space/spacecore/storage/anystorage/storageservice.go",
+    "pin": {
+      "gitBlob": "0423d4b45be09ef98bdee276da2c22312dba1b82",
+      "bytes": 23115,
+      "sha256": "17ca6d89ffa047cf20f8654cc80fcac9984e22c88c5385245c9b1956fcc4c637"
+    },
+    "before": {
+      "gitBlob": "e68121d8a277364314d882fe87c901c9fece473c",
+      "bytes": 22288,
+      "sha256": "238a8625b4627c95036db5fc851591451b1c2259c31198313ff4ae3d4dc47a12"
+    }
+  },
+  "newTest": {
+    "path": "space/spacecore/storage/anystorage/storageservice_orphan_wal_failure_test.go",
+    "pin": {
+      "gitBlob": "66c28b7333eefe91575bbd1f35a7d3bda76922a2",
+      "bytes": 11627,
+      "sha256": "e7a2cd9f2ee53e00751ed091a1592c61c12584ae06bb621f8583bfc9a79a43f6"
+    }
+  },
+  "inheritedTest": {
+    "path": "space/spacecore/storage/anystorage/storageservice_race_test.go",
+    "pin": {
+      "gitBlob": "10bb74203a90a80ee4ae342039526cdee5e2eb9a",
+      "bytes": 16857,
+      "sha256": "e316fe0b1f0f0ec97922f2788a15899399795bf03e8183b9596e26a44f771c9e"
+    }
+  },
+  "currentDonorMap": {
+    "gitBlob": "3a2c0e80d365b193fa54e9c43f1afacdf7c83e0b",
+    "bytes": 1349342,
+    "sha256": "d43c92a6180c09b7e7928a01a6a5ecf501510c33c6dcfd1f9ce8dd8632ad621a"
+  },
+  "prospectiveOverlay": {
+    "before": "9ec89c2278273af584ded95dda20829aa76d0689",
+    "after": "9328046cf05a33c85b7a1fe362502f4b3cd78075",
+    "beforePaths": 2776,
+    "afterPaths": 2777,
+    "existingModified": 1,
+    "added": 1,
+    "wholeInverse": true
+  },
+  "logicalArgv": [
+    "<Root-qualified-current-Go-driver>",
+    "test",
+    "-x",
+    "-work",
+    "-json",
+    "-count=1",
+    "-p=1",
+    "-parallel=1",
+    "-timeout=60s",
+    "-run",
+    "^(TestOrphanWal|TestOrphanWalPreservationFailure|TestOrphanWalInspectionFailure|TestFailedRecoveryBackupIsNotMissing|TestOrphanWalMissingMain)$",
+    "./space/spacecore/storage/anystorage"
+  ],
+  "workingDirectory": "An exclusively owned, complete current Heart module view with the two exact overlay paths; W3's latest accepted proto/source composition must be retained, not replaced with the older d43 donor tree.",
+  "environment": {
+    "GOENV": "off",
+    "GOTOOLCHAIN": "local",
+    "GOWORK": "off",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "CGO_ENABLED": "1",
+    "HOME": "Preserve the existing HOME; do not repurpose it.",
+    "TMPDIR": "Fresh Root-owned physical DEV test directory, so real DB and rename fixtures remain on an ordinary filesystem.",
+    "GOCACHE": "Separately admitted owned cache or explicitly admitted read-only lowers plus a fresh private upper; no assumption about prior Native or journal admission.",
+    "GOTMPDIR": "Separately admitted private compiler work directory; its storage/resource route is Root-owned."
+  },
+  "defaultVet": true,
+  "assertionsUnchangedOutsideNewTests": true,
+  "selectedConcurrency": {
+    "newTestsUseParallel": false,
+    "inheritedSelectedTestUsesParallel": false,
+    "newTestGoroutines": 0,
+    "newSleeps": 0,
+    "newCallerContextSeconds": 5,
+    "goTestTimeoutSeconds": 60,
+    "parallelOneDoesNotSuppressSelectedParallelCalls": true
+  },
+  "sourceInventory": {
+    "originalPackageFiles": [
+      {
+        "path": "space/spacecore/storage/anystorage/clientstorage.go",
+        "bytes": 4274,
+        "gitBlob": "06328b6d026b16dc8a6c57668b3da1078e7f506a",
+        "sha256": "f1c1194596b4ffb890adb5518db580394609c298d9eed9d14a34c55b81bf4168",
+        "mode": 420
+      },
+      {
+        "path": "space/spacecore/storage/anystorage/owned_snapshot.go",
+        "bytes": 9629,
+        "gitBlob": "8f3cc33f509d8e0080b1b98a2458c45a1249d9fd",
+        "sha256": "cd450ebe0bb3523eea6516aaf2694680afcc6def087663c14b06c96bccf592f7",
+        "mode": 420
+      },
+      {
+        "path": "space/spacecore/storage/anystorage/snapshot_owner.go",
+        "bytes": 706,
+        "gitBlob": "afb19a04191802aa8bae7172a11d7f10fbf92899",
+        "sha256": "9f9ee0756060b707bc7c2721d378700aa4f8f5ee7d1754023eda8fd735afaafe",
+        "mode": 420
+      },
+      {
+        "path": "space/spacecore/storage/anystorage/storageservice.go",
+        "bytes": 22288,
+        "gitBlob": "e68121d8a277364314d882fe87c901c9fece473c",
+        "sha256": "238a8625b4627c95036db5fc851591451b1c2259c31198313ff4ae3d4dc47a12",
+        "mode": 420
+      },
+      {
+        "path": "space/spacecore/storage/anystorage/storageservice_lock_test.go",
+        "bytes": 6846,
+        "gitBlob": "c2c4bd1f0d6adbc0be9f49c0d4f5a0cf2daddeaa",
+        "sha256": "edcf45a617c730427078c405bdcb897b4bbea6e45c6386c0baa5345a55c2769e",
+        "mode": 420
+      },
+      {
+        "path": "space/spacecore/storage/anystorage/storageservice_race_test.go",
+        "bytes": 16857,
+        "gitBlob": "10bb74203a90a80ee4ae342039526cdee5e2eb9a",
+        "sha256": "e316fe0b1f0f0ec97922f2788a15899399795bf03e8183b9596e26a44f771c9e",
+        "mode": 420
+      },
+      {
+        "path": "space/spacecore/storage/anystorage/storageservice_test.go",
+        "bytes": 2785,
+        "gitBlob": "88fbc886b37d0e579d80aadbc19f777f1943e94a",
+        "sha256": "eab745f44b2c7bb38fd2ccb08d3274e17d8335e1425735e294b0c21c6912453a",
+        "mode": 420
+      }
+    ],
+    "originalGoFiles": 4,
+    "originalTestFiles": 3,
+    "newTestFiles": 1,
+    "afterGoFiles": 4,
+    "afterTestFiles": 4,
+    "existingTestMainOrInitInThreeWholeTestBodies": false,
+    "allOriginalTestsCompileButOnlyFourNamedParentsRun": true
+  },
+  "modulePins": [
+    {
+      "path": "go.mod",
+      "gitBlob": "fe4d5d916544c1020eef2139107e94c85a86beba",
+      "bytes": 16328,
+      "sha256": "865db403030a627a8712f39be9e5cb75a5ebf48ea8dc9f8ec0c9daf84b551661"
+    },
+    {
+      "path": "go.sum",
+      "gitBlob": "650c5217d646052dafaecbb4f2c5fe78399e1850",
+      "bytes": 133594,
+      "sha256": "e597dd7c68d229f55b6df5eb8309b00978315fc22235bcf216be37629fd62b80"
+    }
+  ],
+  "directDefiningVersions": {
+    "go": "1.26.5",
+    "anyStoreV1": "github.com/anyproto/any-store v1.0.3",
+    "anyStoreV2AlsoInModule": "github.com/anyproto/any-store/v2 v2.4.3",
+    "anySync": "github.com/anyproto/any-sync v0.13.8",
+    "goSqlite": "github.com/anyproto/go-sqlite v1.4.2-any",
+    "testify": "github.com/stretchr/testify v1.12.1",
+    "zombiezenSqlite": "zombiezen.com/go/sqlite v1.4.2"
+  },
+  "expectedSelection": {
+    "schema": "pinkha-heart-storage-preservation-focused-selection-v2",
+    "status": "ALL_SEVENTEEN_EVENTS_NOT_RUN",
+    "package": "github.com/anyproto/anytype-heart/space/spacecore/storage/anystorage",
+    "rows": [
+      {
+        "parent": "TestOrphanWalPreservationFailure",
+        "source": {
+          "gitBlob": "66c28b7333eefe91575bbd1f35a7d3bda76922a2",
+          "bytes": 11627,
+          "sha256": "e7a2cd9f2ee53e00751ed091a1592c61c12584ae06bb621f8583bfc9a79a43f6"
+        },
+        "children": [
+          "open",
+          "create"
+        ]
+      },
+      {
+        "parent": "TestOrphanWalInspectionFailure",
+        "source": {
+          "gitBlob": "66c28b7333eefe91575bbd1f35a7d3bda76922a2",
+          "bytes": 11627,
+          "sha256": "e7a2cd9f2ee53e00751ed091a1592c61c12584ae06bb621f8583bfc9a79a43f6"
+        },
+        "children": [
+          "store.db",
+          "store.db-wal"
+        ]
+      },
+      {
+        "parent": "TestFailedRecoveryBackupIsNotMissing",
+        "source": {
+          "gitBlob": "66c28b7333eefe91575bbd1f35a7d3bda76922a2",
+          "bytes": 11627,
+          "sha256": "e7a2cd9f2ee53e00751ed091a1592c61c12584ae06bb621f8583bfc9a79a43f6"
+        },
+        "children": [
+          "corrupt-open",
+          "uninitialized-storage"
+        ]
+      },
+      {
+        "parent": "TestOrphanWalMissingMain",
+        "source": {
+          "gitBlob": "66c28b7333eefe91575bbd1f35a7d3bda76922a2",
+          "bytes": 11627,
+          "sha256": "e7a2cd9f2ee53e00751ed091a1592c61c12584ae06bb621f8583bfc9a79a43f6"
+        },
+        "children": [
+          "create-preserves-nonempty-wal",
+          "create-refuses-failed-backup",
+          "create-with-empty-wal"
+        ]
+      },
+      {
+        "parent": "TestOrphanWal",
+        "source": {
+          "gitBlob": "10bb74203a90a80ee4ae342039526cdee5e2eb9a",
+          "bytes": 16857,
+          "sha256": "e316fe0b1f0f0ec97922f2788a15899399795bf03e8183b9596e26a44f771c9e"
+        },
+        "children": [
+          "an_open_preserves_the_pair_instead_of_dropping_the_wal",
+          "a_create_preserves_the_pair_and_still_makes_the_space",
+          "a_healthy_store_is_untouched"
+        ]
+      }
+    ],
+    "parentCount": 5,
+    "childCount": 12,
+    "eventCount": 17,
+    "newParents": 4,
+    "newChildren": 9,
+    "newEvents": 13,
+    "unchangedPositiveParents": 1,
+    "unchangedPositiveChildren": 3,
+    "unchangedPositiveEvents": 4,
+    "runRegex": "^(TestOrphanWal|TestOrphanWalPreservationFailure|TestOrphanWalInspectionFailure|TestFailedRecoveryBackupIsNotMissing|TestOrphanWalMissingMain)$",
+    "requiredNames": [
+      "TestOrphanWalPreservationFailure",
+      "TestOrphanWalPreservationFailure/open",
+      "TestOrphanWalPreservationFailure/create",
+      "TestOrphanWalInspectionFailure",
+      "TestOrphanWalInspectionFailure/store.db",
+      "TestOrphanWalInspectionFailure/store.db-wal",
+      "TestFailedRecoveryBackupIsNotMissing",
+      "TestFailedRecoveryBackupIsNotMissing/corrupt-open",
+      "TestFailedRecoveryBackupIsNotMissing/uninitialized-storage",
+      "TestOrphanWalMissingMain",
+      "TestOrphanWalMissingMain/create-preserves-nonempty-wal",
+      "TestOrphanWalMissingMain/create-refuses-failed-backup",
+      "TestOrphanWalMissingMain/create-with-empty-wal",
+      "TestOrphanWal",
+      "TestOrphanWal/an_open_preserves_the_pair_instead_of_dropping_the_wal",
+      "TestOrphanWal/a_create_preserves_the_pair_and_still_makes_the_space",
+      "TestOrphanWal/a_healthy_store_is_untouched"
+    ],
+    "zeroSkipped": true,
+    "zeroFailed": true,
+    "noOtherTestsSelected": true,
+    "testsMustExecuteInRealPackage": true,
+    "predecessorSelection": {
+      "gitBlob": "3d86b9b5e29f30c8b19aba951009030ac5e2394b",
+      "bytes": 2818,
+      "sha256": "f704e475db26c6b3b3b1865409e4529c6e6949897f879f1a3fab1aed88135c14"
+    }
+  },
+  "realEffects": [
+    "Only fresh t.TempDir trees.",
+    "Actual os.Stat, os.Rename, symlink loop and whole readback operations.",
+    "Actual anystore.Open/Close and SpaceStorage creation/load where the selected controls require them.",
+    "No account selection, retained account, remote peer, cloud, file quota or native RPC."
+  ],
+  "requiredBeforeDispatch": [
+    "Root's independent current overlay/fixture/callsite review.",
+    "Whole current Heart module source custody including exact current generated sources and local package bodies.",
+    "Current actual package/test-variant dependency metadata, source/embed/tool/assembly/Cgo/native-library input closure; do not transfer SDK/journal module versions or assume a pure-Go graph.",
+    "Existing verified Go toolchain satisfying the module version with local-only selection; no new toolchain/dependency installation is authorized by this recipe.",
+    "Finite resource/admission/deadline/log/output policy, exact f9 child ownership and positive group closure declared by Root for this new package scope.",
+    "Explicit original job, exact retained trace/test log, actual compile/default-vet success, exact seventeen names and final source/output/input checks."
+  ],
+  "resources": {
+    "runtimeOwnerPrepared": false,
+    "fitClaim": false,
+    "liveAdmissionRequired": true,
+    "compilerDeadline": "Must be concretely declared by Root after current package/input/resource assessment; not inherited from an unrelated accepted cohort.",
+    "noExistingGateRelaxation": true,
+    "noRetiredCacheReuseOrDeletion": true
+  },
+  "acceptance": "Actual current-package compilation/default vet plus all seventeen specified events and Root's original-job/final-input/resource qualification. Source-only, syntax-only or an extracted/stubbed helper is not engine acceptance.",
+  "limitations": [
+    "The synthetic WAL is nonempty sentinel data for the pre-open preservation boundary; the test does not claim to recover or replay a valid WAL.",
+    "The deliberately synthetic '.' identifier forces a real self-descendant rename failure. It is a direct internal-caller test and is not a real-account/native identity claim.",
+    "The later valid uninitialized DB test allows ordinary database open/close durability bookkeeping and checks retained identity/openability; only the pre-open WAL pair and invalid main-file cases assert exact bytes.",
+    "No historical T2-L cause, observed data loss, full storage suite, native Account.Select, Apple/device or app acceptance is asserted."
+  ],
+  "predecessorRecipe": {
+    "gitBlob": "7b177782dac814d8cc9a6dba176076d65dcde39a",
+    "bytes": 11831,
+    "sha256": "13c634e7b133a273b4fa45c34a95b81058652e023e302ff1c51d2524ef162879"
+  },
+  "missingMainCorrection": "A missing main no longer skips WAL inspection. Nonempty WAL preservation is required before create; empty/missing WAL and healthy-main semantics remain unchanged. Three appended real cases cover WAL-only successful creation, refused failed preservation with main still absent, and empty-WAL normal creation."
+}

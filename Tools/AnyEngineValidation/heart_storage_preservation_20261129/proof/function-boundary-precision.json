@@ -1,0 +1,70 @@
+{
+  "schema": "pinkha-heart-storage-function-boundary-proof-precision-v1",
+  "status": "METADATA_ONLY_NO_PRODUCTION_OR_TEST_CHANGE",
+  "finding": "The first lexical function extractor stopped at the result type's chan struct{} brace for spaceLockFor. Its old62-byte record was not a whole function. The complete production literal inverse remained exact and still protects all untouched source bytes.",
+  "originalMetadataRecord": {
+    "name": "spaceLockFor",
+    "bytes": 62,
+    "sha256": "bfd684d3bcb325a840f34174f0ab6d2bca0da81a91d0b6bbaa839d9e64c4bb95"
+  },
+  "correctedMetadataRecord": {
+    "name": "spaceLockFor",
+    "bytes": 252,
+    "sha256": "c938c3695a55616af5e2d4253c1fe916144af5068dd52a137cdffe15c2de7f11"
+  },
+  "completeExactOriginalAndCurrentBody": "func (s *storageService) spaceLockFor(id string) chan struct{} {\n\tidx := spaceLockShard(id)\n\ts.spaceLocksMu.Lock()\n\tdefer s.spaceLocksMu.Unlock()\n\tif s.spaceLocks[idx] == nil {\n\t\ts.spaceLocks[idx] = make(chan struct{}, 1)\n\t}\n\treturn s.spaceLocks[idx]\n}",
+  "correctedFunctionBoundaryExtractor": "function functionsOfWhole(s){\n const masked=maskGoSource(s),found=[],re=/^func[ \\t]+/gm;let m;\n function matchingBrace(start){let d=0;for(let i=start;i<masked.length;i++){if(masked[i]===\"{\")d++;else if(masked[i]===\"}\"&&--d===0)return i;}throw Error(\"unclosed Go brace\");}\n while((m=re.exec(masked))){const start=m.index;let paren=0,square=0,bodyStart=-1;\n  for(let i=re.lastIndex;i<masked.length;i++){const c=masked[i];if(c===\"(\")paren++;else if(c===\")\"){if(--paren<0)throw Error(\"signature paren\");}else if(c===\"[\")square++;else if(c===\"]\"){if(--square<0)throw Error(\"signature square\");}else if(c===\"{\"){const prior=/([A-Za-z_][A-Za-z0-9_]*)\\s*$/.exec(masked.slice(start,i))?.[1];if(paren||square||prior===\"struct\"||prior===\"interface\"){i=matchingBrace(i);continue;}bodyStart=i;break;}}\n  if(bodyStart<0)throw Error(\"missing Go body\");const end=matchingBrace(bodyStart)+1,body=s.slice(start,end),name=/^func (?:\\([^)]*\\)\\s+)?([A-Za-z_][A-Za-z0-9_]*)/.exec(body)?.[1];if(!name)throw Error(\"function name\");\n  found.push({name,body,bytes:H.utf8(body).length,sha256:H.sha256(body),start,end});re.lastIndex=end;\n }return found;\n}",
+  "maskDependency": "function maskGoSource(s){\n const a=s.split(\"\");let state=\"normal\";\n for(let i=0;i<s.length;i++){const c=s[i],n=s[i+1];\n  if(state===\"line\"){if(c===\"\\n\"){state=\"normal\";}else a[i]=\" \";continue;}\n  if(state===\"block\"){if(c!==\"\\n\")a[i]=\" \";if(c===\"*\"&&n===\"/\"){a[++i]=\" \";state=\"normal\";}continue;}\n  if(state===\"string\"||state===\"rune\"){if(c!==\"\\n\")a[i]=\" \";if(c===\"\\\\\"){if(i+1<s.length){i++;if(s[i]!==\"\\n\")a[i]=\" \";}continue;}if((state===\"string\"&&c==='\"')||(state===\"rune\"&&c===\"'\"))state=\"normal\";continue;}\n  if(state===\"raw\"){if(c!==\"\\n\")a[i]=\" \";if(c===\"`\")state=\"normal\";continue;}\n  if(c===\"/\"&&n===\"/\"){a[i]=\" \";a[++i]=\" \";state=\"line\";continue;}\n  if(c===\"/\"&&n===\"*\"){a[i]=\" \";a[++i]=\" \";state=\"block\";continue;}\n  if(c==='\"'||c===\"'\"||c===\"`\"){a[i]=\" \";state=c==='\"'?\"string\":c===\"'\"?\"rune\":\"raw\";}\n }\n if(state!==\"normal\"&&state!==\"line\")throw Error(\"unterminated lexical source\");\n return a.join(\"\");\n}",
+  "inverseRecord": {
+    "before": {
+      "gitBlob": "5204466748e7ffc2db02e7e889df0fdc079372a1",
+      "bytes": 16017,
+      "sha256": "3521a07e9d84ea63136c5470a79954d2e4917f0a9742565dbb6d9c1ae41ccb91"
+    },
+    "after": {
+      "gitBlob": "95b15a12daefede63e26345cc1bde1c27912f6a8",
+      "bytes": 16018,
+      "sha256": "f379cd4042ac5c14d0b336e51b7bd3dfc70f2d2ebd8ae97635f78f8cb1b764f3"
+    },
+    "changes": [
+      "Only spaceLockFor bytes62→252 and its SHA256 in unchangedFunctions"
+    ],
+    "wholeReverseToPrevious": true,
+    "rulesAndAllOtherFieldsExact": true
+  },
+  "packageWitness": {
+    "before": {
+      "gitBlob": "9c191c100aa6f059dadfc7e616777dc6f1ec3c65",
+      "bytes": 20777,
+      "sha256": "6647e0b5d569d0aa421f2197f8993e964649b9a5e62db56156b467ff52bdc0aa"
+    },
+    "after": {
+      "gitBlob": "4119710559d04a515523d2c75ae8f8e2e97bae8c",
+      "bytes": 20818,
+      "sha256": "47b86e44f680c3a3bb2f8cc04cf56873a1a260c7c75835ef185b9cffbb6777db"
+    },
+    "changes": [
+      "Only method.functionBoundarySource"
+    ],
+    "allSevenWholeBodiesAndIdentifierCensusExact": true,
+    "allFunctionNameListsUnchanged": true
+  },
+  "all25CompleteProductionBodiesNowJoined": true,
+  "all21UnchangedCompleteBodiesExact": true,
+  "production": {
+    "gitBlob": "0423d4b45be09ef98bdee276da2c22312dba1b82",
+    "bytes": 23115,
+    "sha256": "17ca6d89ffa047cf20f8654cc80fcac9984e22c88c5385245c9b1956fcc4c637"
+  },
+  "test": {
+    "gitBlob": "66c28b7333eefe91575bbd1f35a7d3bda76922a2",
+    "bytes": 11627,
+    "sha256": "e7a2cd9f2ee53e00751ed091a1592c61c12584ae06bb621f8583bfc9a79a43f6"
+  },
+  "priorContractPreserved": {
+    "gitBlob": "7ae862f1ac6e550c63046a903cfb641a3d3a1063",
+    "bytes": 22501,
+    "sha256": "52e23b9772a411f93465d5cc9db3c81bfd5e9c45da74ff36a5d25e1572b622bb"
+  },
+  "noGoParserCompilerOrTestExecution": true
+}

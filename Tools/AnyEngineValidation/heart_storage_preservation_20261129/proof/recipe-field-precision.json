@@ -1,0 +1,21 @@
+{
+  "schema": "pinkha-heart-storage-recipe-one-field-precision-v1",
+  "before": {
+    "gitBlob": "2d1e104266005cd1511c9b53a0a4e987f5ffb77b",
+    "bytes": 13329,
+    "sha256": "2efdf95472e3bd121cd2d2b733a5ce99dc35b8306e5d15e11afa6ea0bb90d742"
+  },
+  "after": {
+    "gitBlob": "dc8354bd134d66a49b76b4c6b46359bb7ca7166f",
+    "bytes": 13329,
+    "sha256": "40ab09c41def2ad4773c599620ac56ffaff5482baf659d7ebd0bc3085dda5e4c"
+  },
+  "literalRule": {
+    "before": "\"allOriginalTestsCompileButOnlyFourNamedParentsRun\"",
+    "after": "\"allOriginalTestsCompileButOnlyFiveNamedParentsRun\"",
+    "occurrences": 1
+  },
+  "wholeForwardAndInverseExact": true,
+  "reason": "The five actual parent names/17-event selector were already correct. One inherited descriptive boolean key still said Four; this changes only that key.",
+  "sourceOrSelectionChanges": false
+}

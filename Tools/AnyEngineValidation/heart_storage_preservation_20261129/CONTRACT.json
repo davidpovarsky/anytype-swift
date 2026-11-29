@@ -1,0 +1,515 @@
+{
+  "schema": "pinkha-heart-storage-preservation-fail-closed-overlay-contract-v1",
+  "status": "FROZEN_SOURCE_AND_REAL_PACKAGE_TEST_RECIPE_ALL_17_EVENTS_NOT_RUN",
+  "scope": "One current Heart storage-service production file and one new real-package test file. Isolated W1 delivery for W3 composition; no active W3 source/map edit, compiler, retained account or native call.",
+  "inputs": {
+    "exactDonorMap": {
+      "gitBlob": "3a2c0e80d365b193fa54e9c43f1afacdf7c83e0b",
+      "bytes": 1349342,
+      "sha256": "d43c92a6180c09b7e7928a01a6a5ecf501510c33c6dcfd1f9ce8dd8632ad621a"
+    },
+    "exactDonorVirtualTree": "9ec89c2278273af584ded95dda20829aa76d0689",
+    "donorIntegrationAtInitialFix": "80c2111f01ddb16ccce96d2f84c033a1eb1056f0",
+    "latestW3IntegrationReportedByRoot": "333f85563a624bdf6dcd449a41a1e4b78c7b2fe1",
+    "compositionRule": "The latest W3 integration and generated/proto composition are retained. This delivers exactly one existing-file replacement plus one absent test path; the existing production body must equal the exact e681 beforeimage. The prospective d43 tree is a proof of this overlay, not permission to replace later W3 source."
+  },
+  "files": {
+    "production": {
+      "path": "space/spacecore/storage/anystorage/storageservice.go",
+      "before": {
+        "gitBlob": "e68121d8a277364314d882fe87c901c9fece473c",
+        "bytes": 22288,
+        "sha256": "238a8625b4627c95036db5fc851591451b1c2259c31198313ff4ae3d4dc47a12"
+      },
+      "after": {
+        "gitBlob": "0423d4b45be09ef98bdee276da2c22312dba1b82",
+        "bytes": 23115,
+        "sha256": "17ca6d89ffa047cf20f8654cc80fcac9984e22c88c5385245c9b1956fcc4c637"
+      }
+    },
+    "tests": {
+      "path": "space/spacecore/storage/anystorage/storageservice_orphan_wal_failure_test.go",
+      "before": "ABSENT",
+      "after": {
+        "gitBlob": "66c28b7333eefe91575bbd1f35a7d3bda76922a2",
+        "bytes": 11627,
+        "sha256": "e7a2cd9f2ee53e00751ed091a1592c61c12584ae06bb621f8583bfc9a79a43f6"
+      }
+    }
+  },
+  "prospectiveWholeMapInverse": {
+    "before": "9ec89c2278273af584ded95dda20829aa76d0689",
+    "after": "9328046cf05a33c85b7a1fe362502f4b3cd78075",
+    "beforePaths": 2776,
+    "afterPaths": 2777,
+    "existingModified": 1,
+    "added": 1,
+    "wholeInverse": true
+  },
+  "exactDerivation": {
+    "fullSevenRuleInverse": {
+      "gitBlob": "95b15a12daefede63e26345cc1bde1c27912f6a8",
+      "bytes": 16018,
+      "sha256": "f379cd4042ac5c14d0b336e51b7bd3dfc70f2d2ebd8ae97635f78f8cb1b764f3"
+    },
+    "originalToCurrentLiteralRules": 7,
+    "predecessorSixRuleProduction": {
+      "gitBlob": "312b4496d6e9cbb7bc446853f684d89ee138f0a6",
+      "bytes": 23119,
+      "sha256": "1ce9f191f1d84e7bbc825bdd4088a897aeb1d8fd84d7c45ffb1e5eb1ce0ddce5"
+    },
+    "predecessorSixRuleInverse": {
+      "gitBlob": "b33ec585208681fb7f1f95b650e4b1922a4fe654",
+      "bytes": 10329,
+      "sha256": "d9cdb8503322cbafa1bc0484b6fd6a378896fc0b792ec189b4f8f57b547037f4"
+    },
+    "missingMainProductionDeltaRules": 3,
+    "firstTestBody": {
+      "gitBlob": "109ec79d06d911c104241e42fc733f9577f396a8",
+      "bytes": 8153,
+      "sha256": "5fb4c7a14bf54328588ed5e286f9a50291ae9378b879d6c4b51280213a4d6d9c"
+    },
+    "unchangedInitialTestPrefixBytes": 8153,
+    "appendedMissingMainParentBytes": 3474,
+    "completeForwardAndReverse": true,
+    "changedFunctions": [
+      "preserveOrphanWal",
+      "openDb",
+      "createDb",
+      "handleStorageBuildError"
+    ],
+    "unchangedWholeProductionFunctionCount": 21,
+    "unchangedWholeProductionFunctions": [
+      {
+        "name": "New",
+        "bytes": 156,
+        "sha256": "ec496759c5513c6b2dad2f6072a2a2715813d6a224cf3d3ba2dad2273d7343d9"
+      },
+      {
+        "name": "lockSpace",
+        "bytes": 406,
+        "sha256": "78419580964baf6717f5d197e83ec35dd83f82d9bbc4b04e95d9009e5391c35c"
+      },
+      {
+        "name": "spaceLockFor",
+        "bytes": 252,
+        "sha256": "c938c3695a55616af5e2d4253c1fe916144af5068dd52a137cdffe15c2de7f11"
+      },
+      {
+        "name": "spaceLockShard",
+        "bytes": 247,
+        "sha256": "e273e3b592e5184919001b30c0cce9bd3db23b0fee8c351d198838186a5384da"
+      },
+      {
+        "name": "AllSpaceIds",
+        "bytes": 657,
+        "sha256": "e6965a80c6a2c01a9c3c4b597aa4d60f20344a3fb1cdbce2aa139ad76b2c8644"
+      },
+      {
+        "name": "Run",
+        "bytes": 77,
+        "sha256": "ae614166dee915beabd81af2a1abf5d64b33297ae2574c2a65336e58be2e708c"
+      },
+      {
+        "name": "provenUnusable",
+        "bytes": 695,
+        "sha256": "561ee1d69bd7586424c8dfdd5ce9f6c08025fba781ab3397fb70204f84fb4053"
+      },
+      {
+        "name": "storeIsUninitialized",
+        "bytes": 706,
+        "sha256": "58d18e6c7154ad3c225b68bdde83b1a4ac99dc26a0f02df411cc74aeb8eba430"
+      },
+      {
+        "name": "Close",
+        "bytes": 98,
+        "sha256": "4158a4920837d45a1747362456c58440e8eaa0e60381ca6e472eb68fa43b4352"
+      },
+      {
+        "name": "Init",
+        "bytes": 361,
+        "sha256": "1b7663c8ccc33560238910b39114b9fb5025994f3bf0136a67594acc8edd7b8b"
+      },
+      {
+        "name": "loadBackups",
+        "bytes": 608,
+        "sha256": "0c06103dd22e85d95d5ab945fbc2daf0e99b1cef068d3009a3901ef68e7ca163"
+      },
+      {
+        "name": "Name",
+        "bytes": 76,
+        "sha256": "a9b6fa76a0c12ead9ab29b5e99067de83667a120be27de72f56b690d793cbbc9"
+      },
+      {
+        "name": "WaitSpaceStorage",
+        "bytes": 1453,
+        "sha256": "7e895c642ed129e1be3f9e037ec5176085875103bc8162a199e3f683de6df9d9"
+      },
+      {
+        "name": "SpaceExists",
+        "bytes": 201,
+        "sha256": "efaf0f9348c47183f969ec73af3cc9d1f9d204e9bf678e4f7bb69c6e4530731b"
+      },
+      {
+        "name": "CreateSpaceStorage",
+        "bytes": 1414,
+        "sha256": "b488c764a904f5c0ac53d454e5292402179a43964c0806d61207fce749dc549d"
+      },
+      {
+        "name": "DeleteSpaceStorage",
+        "bytes": 367,
+        "sha256": "8ebff830ce03972ecd74d8e9c6357879c33849bf76ba9ae0427875fe2d7521e1"
+      },
+      {
+        "name": "anyStoreConfig",
+        "bytes": 780,
+        "sha256": "a0c91a96b9cdaeb0ec7299b21000bb459b87a8c1df572f4979a0ebf64bbe88b1"
+      },
+      {
+        "name": "validateSpaceType",
+        "bytes": 663,
+        "sha256": "98dbf1b6ed72dbce09e6d014bc9c8b1212d21d57f969d28c1bd9d6d9a535dc3a"
+      },
+      {
+        "name": "backupCorruptedSpace",
+        "bytes": 762,
+        "sha256": "2daed4053288665d1d9badeca164a651cda71b189864cec82c790a20e69a0e87"
+      },
+      {
+        "name": "ListCorruptedBackups",
+        "bytes": 137,
+        "sha256": "656c5380457b6596040929dfbf205d8456ada3f206868b6f6032caf9eaf2e125"
+      },
+      {
+        "name": "DeleteBackup",
+        "bytes": 1005,
+        "sha256": "942118b742f5e727b8e7fa259db758bb455faf6028f5b5c333328976757400f6"
+      }
+    ]
+  },
+  "sourceFindings": [
+    {
+      "kind": "PRE_OPEN_BACKUP_FAILURE_FALLTHROUGH",
+      "before": "The original helper logged backupCorruptedSpace failure and returned false; both openDb and createDb then called anystore.Open on the original pair.",
+      "after": "The helper returns a distinct wrapped preservation error and both callers stop before opening the pair."
+    },
+    {
+      "kind": "PRE_OPEN_INSPECTION_FAILURE_FALLTHROUGH",
+      "before": "Non-ENOENT os.Stat errors on the main or WAL were represented as false, indistinguishable from no orphan WAL.",
+      "after": "Non-ENOENT inspection errors return the preservation sentinel plus the exact underlying filesystem cause."
+    },
+    {
+      "kind": "MISSING_MAIN_WAL_BYPASS",
+      "before": "Both the original helper and the preserved six-rule draft returned early on absent main before inspecting an existing nonempty WAL.",
+      "after": "Missing or zero-size main now leads to WAL inspection; nonempty WAL must be preserved before create. The missing-main finding and first13-event draft remain preserved."
+    },
+    {
+      "kind": "FAILED_BACKUP_FALSE_MISSING_CLASSIFICATION",
+      "before": "Later proven-corruption openDb and handleStorageBuildError recovery branches logged failed backups then returned ErrSpaceStorageMissing.",
+      "after": "They return explicit wrapped backup errors. ErrSpaceStorageMissing follows successful backup only in those branches; unchanged initial absence reporting still performs no DB open."
+    }
+  ],
+  "helperAPI": {
+    "before": "preserveOrphanWal(id, dbPath string) (preserved bool)",
+    "after": "preserveOrphanWal(id, dbPath string) (preserved bool, err error)",
+    "errorSentinel": {
+      "name": "errOrphanWalPreservation",
+      "visibility": "unexported",
+      "text": "orphan wal preservation failed"
+    },
+    "matrix": [
+      {
+        "main": "nonempty",
+        "wal": "not inspected",
+        "result": "false,nil",
+        "next": "existing healthy open/create behavior"
+      },
+      {
+        "main": "missing or zero bytes",
+        "wal": "missing or zero bytes",
+        "result": "false,nil",
+        "next": "existing ordinary creation/open behavior"
+      },
+      {
+        "main": "missing or zero bytes",
+        "wal": "nonempty; rename succeeds",
+        "result": "true,nil",
+        "next": "openDb reports missing; createDb recreates and opens new original path; backup retains original WAL/pair"
+      },
+      {
+        "main": "missing or zero bytes",
+        "wal": "nonempty; rename fails",
+        "result": "false,wrapped errOrphanWalPreservation",
+        "next": "both callers return before anystore.Open; no replacement DB is created"
+      },
+      {
+        "main": "non-ENOENT inspection failure",
+        "wal": "not inspected",
+        "result": "false,wrapped errOrphanWalPreservation and original *os.PathError",
+        "next": "caller stops"
+      },
+      {
+        "main": "missing or zero bytes",
+        "wal": "non-ENOENT inspection failure",
+        "result": "false,wrapped errOrphanWalPreservation and original *os.PathError",
+        "next": "caller stops"
+      }
+    ],
+    "missingOpenPrecision": "openDb's unchanged initial os.Stat reports ErrSpaceStorageMissing if main is absent and never opens that WAL. Any later create still passes through the corrected missing-main WAL guard.",
+    "downstreamErrorChain": "fmt.Errorf wraps the original filesystem cause; existing callers propagate the error. Failed preservation is not intentionally wrapped with ErrSpaceStorageMissing."
+  },
+  "callerAudit": {
+    "witness": {
+      "gitBlob": "4119710559d04a515523d2c75ae8f8e2e97bae8c",
+      "bytes": 20818,
+      "sha256": "47b86e44f680c3a3bb2f8cc04cf56873a1a260c7c75835ef185b9cffbb6777db"
+    },
+    "allSevenExactOriginalBodiesHeld": true,
+    "originalCodeDefinitionCount": 1,
+    "originalProductionCalls": [
+      "openDb",
+      "createDb"
+    ],
+    "originalTestCalls": 0,
+    "originalOtherHelperCalls": 0,
+    "allOriginalBuildTaggedFilesIncluded": true,
+    "newDirectTestCaller": "TestOrphanWalInspectionFailure",
+    "bothCallerTupleUpdatesComplete": true,
+    "sourceCustodyQualification": {
+      "gitBlob": "34e5370bd4148e666b96803f31a87aa1d1db3aa9",
+      "bytes": 8183,
+      "sha256": "e732690fbf47f59c39b0cf61b20d7830592215a6dd2c3aa50d4f760a770dcb82"
+    }
+  },
+  "preservation": {
+    "successfulBackupRenameBodyUnchanged": true,
+    "backupRegistrationUnchanged": true,
+    "snapshotRevocationAfterSuccessfulRenameUnchanged": true,
+    "allNativePublicPerSpaceLockBodiesUnchanged": true,
+    "healthyOpenCreateAndCurrentSnapshotProtocolUnchanged": true,
+    "provenUnusableContextAndForeignVersionChecksUnchanged": true,
+    "createDbAlreadyExistingLaterBackupErrorPropagationUnchanged": true,
+    "originalFilesAccountsAndBackupsNotAccessedOrModified": true,
+    "scopeLimit": "This change makes inspection/backup error handling fail closed under the existing service ownership/locking. It does not claim to solve every cross-process filesystem race or to recover a valid WAL."
+  },
+  "testContract": {
+    "selection": {
+      "gitBlob": "e0cdfa151b08229af4bc7c539fd3be7752d18678",
+      "bytes": 3647,
+      "sha256": "77dd89e696914fbabd8af90a1e3dac8595475444f5b448dade395bf3f4fc79ad"
+    },
+    "parents": 5,
+    "children": 12,
+    "events": 17,
+    "exactNames": [
+      "TestOrphanWalPreservationFailure",
+      "TestOrphanWalPreservationFailure/open",
+      "TestOrphanWalPreservationFailure/create",
+      "TestOrphanWalInspectionFailure",
+      "TestOrphanWalInspectionFailure/store.db",
+      "TestOrphanWalInspectionFailure/store.db-wal",
+      "TestFailedRecoveryBackupIsNotMissing",
+      "TestFailedRecoveryBackupIsNotMissing/corrupt-open",
+      "TestFailedRecoveryBackupIsNotMissing/uninitialized-storage",
+      "TestOrphanWalMissingMain",
+      "TestOrphanWalMissingMain/create-preserves-nonempty-wal",
+      "TestOrphanWalMissingMain/create-refuses-failed-backup",
+      "TestOrphanWalMissingMain/create-with-empty-wal",
+      "TestOrphanWal",
+      "TestOrphanWal/an_open_preserves_the_pair_instead_of_dropping_the_wal",
+      "TestOrphanWal/a_create_preserves_the_pair_and_still_makes_the_space",
+      "TestOrphanWal/a_healthy_store_is_untouched"
+    ],
+    "newParents": 4,
+    "newChildren": 9,
+    "newEvents": 13,
+    "unchangedPositiveParents": 1,
+    "unchangedPositiveChildren": 3,
+    "unchangedPositiveEvents": 4,
+    "genuineProductionPaths": [
+      "Direct actual storageService.openDb/createDb on a fresh t.TempDir synthetic '.' identifier.",
+      "Actual preserveOrphanWal over genuine Stat failure, not an injected return.",
+      "Actual public WaitSpaceStorage -> anystore.Open -> spacestorage.New -> handleStorageBuildError.",
+      "Actual public CreateSpaceStorage -> createDb -> anystore.Open -> spacestorage.Create and current owned client storage.",
+      "Unchanged existing TestOrphanWal uses real generated SpaceStorage payloads and actual create/reopen/backup checks."
+    ],
+    "deterministicFailure": "The synthetic '.' identifier makes the actual backup rename source the temp root and destination its own child ._backup<timestamp>. That real OS rename must refuse even as root; no mode/permission assumption, injected rename, clock collision or fake native storage.",
+    "inspectionFailure": "A test-owned self-referential symlink supplies a genuine non-ENOENT Stat error. The test first proves the setup reached that layer, then requires the exact wrapped underlying cause/path and unchanged link/other file.",
+    "preOpenAssertions": [
+      "Distinct preservation sentinel",
+      "Actual propagated os.LinkError rename cause",
+      "Not ErrSpaceStorageMissing",
+      "Nil DB",
+      "Exact original DB/WAL bytes and SameFile/mode/mtime",
+      "No replacement side files or registered backup"
+    ],
+    "missingMainAssertions": [
+      "Successful backup retains exact original WAL-only state including absent backup main",
+      "Failed backup leaves original main absent and original WAL bytes/inode/mode/mtime exact",
+      "Empty WAL follows ordinary successful creation/reopen with no backup"
+    ],
+    "laterRecoveryAssertions": "Corrupt main checks exact original bytes; valid uninitialized DB checks original file identity/nonempty size/real reopenability and unchanged missing collections. It does not claim byte immutability across a normal valid DB open/close.",
+    "bodyLineage": "The 8,153-byte first test candidate is an exact prefix; missing-main coverage is one appended 3,474-byte parent. Original three test files remain byte-exact.",
+    "noParallel": true,
+    "noSleep": true,
+    "newGoroutines": 0,
+    "newCallerContextSeconds": 5,
+    "goTestTimeoutSeconds": 60,
+    "testMainOrInitInOriginalPackage": false,
+    "notExecuted": true
+  },
+  "realPackageRecipe": {
+    "pin": {
+      "gitBlob": "dc8354bd134d66a49b76b4c6b46359bb7ca7166f",
+      "bytes": 13329,
+      "sha256": "40ab09c41def2ad4773c599620ac56ffaff5482baf659d7ebd0bc3085dda5e4c"
+    },
+    "oneFieldPrecisionProof": {
+      "gitBlob": "2f2ac024329533a5fe66c1e378384c5fe8d0aafe",
+      "bytes": 855,
+      "sha256": "45e7e45cafc41428a82260556f23f4dafe4dd0d474e72a87ed6e65130cc6736e"
+    },
+    "logicalArgv": [
+      "<Root-qualified-current-Go-driver>",
+      "test",
+      "-x",
+      "-work",
+      "-json",
+      "-count=1",
+      "-p=1",
+      "-parallel=1",
+      "-timeout=60s",
+      "-run",
+      "^(TestOrphanWal|TestOrphanWalPreservationFailure|TestOrphanWalInspectionFailure|TestFailedRecoveryBackupIsNotMissing|TestOrphanWalMissingMain)$",
+      "./space/spacecore/storage/anystorage"
+    ],
+    "environment": {
+      "GOENV": "off",
+      "GOTOOLCHAIN": "local",
+      "GOWORK": "off",
+      "GOPROXY": "off",
+      "GOSUMDB": "off",
+      "CGO_ENABLED": "1",
+      "HOME": "Preserve the existing HOME; do not repurpose it.",
+      "TMPDIR": "Fresh Root-owned physical DEV test directory, so real DB and rename fixtures remain on an ordinary filesystem.",
+      "GOCACHE": "Separately admitted owned cache or explicitly admitted read-only lowers plus a fresh private upper; no assumption about prior Native or journal admission.",
+      "GOTMPDIR": "Separately admitted private compiler work directory; its storage/resource route is Root-owned."
+    },
+    "defaultVet": true,
+    "directModuleVersions": {
+      "go": "1.26.5",
+      "anyStoreV1": "github.com/anyproto/any-store v1.0.3",
+      "anyStoreV2AlsoInModule": "github.com/anyproto/any-store/v2 v2.4.3",
+      "anySync": "github.com/anyproto/any-sync v0.13.8",
+      "goSqlite": "github.com/anyproto/go-sqlite v1.4.2-any",
+      "testify": "github.com/stretchr/testify v1.12.1",
+      "zombiezenSqlite": "zombiezen.com/go/sqlite v1.4.2"
+    },
+    "noExtractedHelperOrMockEngineAcceptance": true,
+    "allCurrentPackageProductionAndTestsMustCompile": true,
+    "originalPackageFiles": 7,
+    "originalPhysicalGoProductionFiles": 4,
+    "afterTestFiles": 4,
+    "tags": "The complete package callsite census includes tagged snapshot_owner.go. The recipe's default package selection has no invented build-tag assertion; any integration-specific tag selection must be concretely admitted by the runtime owner.",
+    "prerequisites": [
+      "Root's independent current overlay/fixture/callsite review.",
+      "Whole current Heart module source custody including exact current generated sources and local package bodies.",
+      "Current actual package/test-variant dependency metadata, source/embed/tool/assembly/Cgo/native-library input closure; do not transfer SDK/journal module versions or assume a pure-Go graph.",
+      "Existing verified Go toolchain satisfying the module version with local-only selection; no new toolchain/dependency installation is authorized by this recipe.",
+      "Finite resource/admission/deadline/log/output policy, exact f9 child ownership and positive group closure declared by Root for this new package scope.",
+      "Explicit original job, exact retained trace/test log, actual compile/default-vet success, exact seventeen names and final source/output/input checks."
+    ],
+    "runtimeOwnerPrepared": false,
+    "currentDependencyAndCgoClosureQualified": false,
+    "resourceFitClaim": false,
+    "noUnrelatedSuiteReplay": true
+  },
+  "definingSources": [
+    {
+      "role": "race",
+      "path": "space/spacecore/storage/anystorage/storageservice_race_test.go",
+      "pin": {
+        "gitBlob": "10bb74203a90a80ee4ae342039526cdee5e2eb9a",
+        "bytes": 16857,
+        "sha256": "e316fe0b1f0f0ec97922f2788a15899399795bf03e8183b9596e26a44f771c9e"
+      },
+      "wholeReadback": true,
+      "origin": "primary-Git-object-equal-current-map-not-installed-byte-claim"
+    },
+    {
+      "role": "serviceTests",
+      "path": "space/spacecore/storage/anystorage/storageservice_test.go",
+      "pin": {
+        "gitBlob": "88fbc886b37d0e579d80aadbc19f777f1943e94a",
+        "bytes": 2785,
+        "sha256": "eab745f44b2c7bb38fd2ccb08d3274e17d8335e1425735e294b0c21c6912453a"
+      },
+      "wholeReadback": true,
+      "origin": "Primary anyproto/anytype-heart Git blob equals exact current whole map; not installed-module observation"
+    },
+    {
+      "role": "lockTests",
+      "path": "space/spacecore/storage/anystorage/storageservice_lock_test.go",
+      "pin": {
+        "gitBlob": "c2c4bd1f0d6adbc0be9f49c0d4f5a0cf2daddeaa",
+        "bytes": 6846,
+        "sha256": "edcf45a617c730427078c405bdcb897b4bbea6e45c6386c0baa5345a55c2769e"
+      },
+      "wholeReadback": true,
+      "origin": "Primary anyproto/anytype-heart Git blob equals exact current whole map"
+    },
+    {
+      "role": "corruptionClassifier",
+      "path": "pkg/lib/localstore/objectstore/anystorehelper/helper.go",
+      "pin": {
+        "gitBlob": "e6e682e2ffb480aebdf4b1c9c96fe097100ee6fc",
+        "bytes": 4629,
+        "sha256": "b31a79c48775af9b3801a961b28634e0e0afa8c20291aa63f3ed50825e76ebae"
+      },
+      "wholeReadback": true,
+      "origin": "Primary anyproto/anytype-heart Git blob equals exact current whole map"
+    },
+    {
+      "role": "module",
+      "path": "go.mod",
+      "pin": {
+        "gitBlob": "fe4d5d916544c1020eef2139107e94c85a86beba",
+        "bytes": 16328,
+        "sha256": "865db403030a627a8712f39be9e5cb75a5ebf48ea8dc9f8ec0c9daf84b551661"
+      },
+      "wholeReadback": true,
+      "origin": "Retained exact defining body"
+    }
+  ],
+  "publication": {
+    "format": "Normal isolated W1 Git source/evidence carrier with complete beforeimages/afterimages, literal inverse, package witness, source custody, recipe and peer.",
+    "activeMapAdoption": false,
+    "activeW3BranchMutation": false,
+    "RootIndependentPeer": "PENDING_AT_FREEZE",
+    "expectedOverlayPaths": [
+      "space/spacecore/storage/anystorage/storageservice.go",
+      "space/spacecore/storage/anystorage/storageservice_orphan_wal_failure_test.go"
+    ]
+  },
+  "explicitLimits": [
+    "Source-only correctness and fixture reachability; no Go parser/typecheck/compiler/default-vet/test result exists for this overlay.",
+    "All17 behavioral events remain NOT_RUN until an exact real-package original job and final lifetime/resource/source evidence qualify.",
+    "No current dependency closure or cache/tool input acceptance transfers from SDK827, native56 or journal68: this Heart module uses different any-store versions.",
+    "No attribution of the historical T2-L AccountSelect timeout/space-storage-missing failure and no claim of observed data loss.",
+    "No retained accounts, cloud quota, wallet keys, invitations, account provisioning or native Account.Select were accessed."
+  ],
+  "sourceProofPrecision": {
+    "record": {
+      "gitBlob": "0d09021233409e8d1ef99bf2402ffd1fe18ef869",
+      "bytes": 5159,
+      "sha256": "7200d2a14f6f89c50e50fe58de2664cc6c6e5253f8c52d973ee94c889d763482"
+    },
+    "priorContract": {
+      "gitBlob": "7ae862f1ac6e550c63046a903cfb641a3d3a1063",
+      "bytes": 22501,
+      "sha256": "52e23b9772a411f93465d5cc9db3c81bfd5e9c45da74ff36a5d25e1572b622bb"
+    },
+    "onlyMetadataAndExtractorPrecision": true,
+    "productionTestSelectorsAndRuntimeRecipeUnchanged": true
+  }
+}

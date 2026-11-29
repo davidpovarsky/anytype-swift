@@ -1,0 +1,113 @@
+{
+  "actualFreeBytesBefore": 1385021440,
+  "allKnownGroupsClosed": true,
+  "elapsedSeconds": 6.7404525354504585,
+  "executedSource": {
+    "bytes": 22773,
+    "path": "/var/lib/pinkha-native-current-heart-source-carrier-20261129-1/receive_heart_delta.executed.py",
+    "sha256": "54c7468bd025b06d23e4a4bc731fb842419fb2229cbb5a553f7ccf5b286dfeb9"
+  },
+  "extractedSourceFiles": 323,
+  "finishedUnix": 1795958411.6100507,
+  "firstFailure": null,
+  "freeBytesAfter": 1364357120,
+  "heartTree": "9ec89c2278273af584ded95dda20829aa76d0689",
+  "macFilesCreated": 0,
+  "minimumFreeBytes": 1364357120,
+  "nativeBuilds": 0,
+  "ownedAllocatedBeforeReceipt": 22237184,
+  "peakOwnedAllocatedBytes": 22237184,
+  "plan": {
+    "bytes": 2462,
+    "path": "/var/lib/pinkha-native-current-heart-source-carrier-20261129-prepared1/run-plan.root-authorized1.json",
+    "sha256": "1ed91239a82c84156e954ef7bb8a0ccba67483a4b29d93d467a30ec3da5b1fe0"
+  },
+  "remotePythonExitScope": "SSH_EXIT_ZERO_AFTER_ZERO_CHILD_PRODUCER_COMPLETED",
+  "requests": [
+    {
+      "allKnownGroupsClosed": true,
+      "argv": [
+        "/usr/sbin/runuser",
+        "-u",
+        "ubuntu",
+        "--",
+        "/usr/bin/ssh",
+        "-T",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=10",
+        "-o",
+        "ServerAliveInterval=5",
+        "-o",
+        "ServerAliveCountMax=2",
+        "scaleway-mac",
+        "env PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.12/bin/python3.12 -"
+      ],
+      "closureObserved": true,
+      "closureRecord": {
+        "bytes": 1684,
+        "path": "/var/lib/pinkha-native-current-heart-source-carrier-20261129-1/source-stream.closure.json",
+        "sha256": "e3fb01e4bd282f15bc04a8add0b5029d75959fc906c2b89e9a7103da4a8a7139"
+      },
+      "directChildReturnCode": 0,
+      "elapsedSeconds": 2.2139169573783875,
+      "process": {
+        "pgid": 343179,
+        "pid": 343179
+      },
+      "returncode": 0,
+      "role": "stream-current-heart-source-delta",
+      "signals": [],
+      "sourceProducer": {
+        "bytes": 258756,
+        "path": "/var/lib/pinkha-native-current-heart-source-carrier-20261129-prepared1/stream_heart_delta.py",
+        "sha256": "c494d282eedec2fccfa3ad0879097633dc2d79400775719d50bf0784e1f99ede"
+      },
+      "startedRecord": {
+        "bytes": 809,
+        "path": "/var/lib/pinkha-native-current-heart-source-carrier-20261129-1/source-stream.started.json",
+        "sha256": "ccfd85e1f99e9b5786903192b71728c7cbf986b290abf7fb99f327094403caf6"
+      },
+      "startedUnix": 1795958404.8775432,
+      "stderr": {
+        "bytes": 0,
+        "path": "/var/lib/pinkha-native-current-heart-source-carrier-20261129-1/source-stream.stderr.original.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderrBytes": 0,
+      "stdout": {
+        "bytes": 1919571,
+        "path": "/var/lib/pinkha-native-current-heart-source-carrier-20261129-1/source-stream.stdout.original.tar.gz",
+        "sha256": "d34616016b81c174d2058465ac0e5b7525e04014c252626c55f0b29008afc6aa"
+      },
+      "stdoutBytes": 1919571
+    }
+  ],
+  "schema": "pinkha-current-heart-source-carrier-receipt-v1",
+  "secondaryErrors": [],
+  "sourceAccountDataRead": false,
+  "sourceActivations": 0,
+  "sourceBodies": {
+    "bytes": 135093,
+    "path": "/var/lib/pinkha-native-current-heart-source-carrier-20261129-1/source-bodies-index.json",
+    "sha256": "db583fb209c182311055d2693684e7bb118c39ce83bab32236f9683b9eb8218a"
+  },
+  "sourceCarrier": {
+    "bytes": 1919571,
+    "path": "/var/lib/pinkha-native-current-heart-source-carrier-20261129-1/source-stream.stdout.original.tar.gz",
+    "sha256": "d34616016b81c174d2058465ac0e5b7525e04014c252626c55f0b29008afc6aa"
+  },
+  "sourceCustody": {
+    "bytes": 548158,
+    "path": "/var/lib/pinkha-native-current-heart-source-carrier-20261129-1/carrier-custody.original.json",
+    "sha256": "1b2c43886e4de26d67dd8cb857fba841b842274f9422871b84155cbe48d22efc"
+  },
+  "sourceManifestSHA256": "08f32e52c3046136d9b3329a91bcf14fe5cb010abb84667fe286abfb7c2e056e",
+  "sourceMapSHA256": "d43c92a6180c09b7e7928a01a6a5ecf501510c33c6dcfd1f9ce8dd8632ad621a",
+  "startedUnix": 1795958404.8696005,
+  "status": "PASS_EXACT_323_HEART_SOURCE_CARRIER_NOT_ACTIVATED",
+  "testsExecuted": 0
+}

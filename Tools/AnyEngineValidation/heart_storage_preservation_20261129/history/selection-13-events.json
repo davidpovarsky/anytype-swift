@@ -1,0 +1,85 @@
+{
+  "schema": "pinkha-heart-storage-preservation-focused-selection-v1",
+  "status": "ALL_THIRTEEN_EVENTS_NOT_RUN",
+  "package": "github.com/anyproto/anytype-heart/space/spacecore/storage/anystorage",
+  "rows": [
+    {
+      "parent": "TestOrphanWalPreservationFailure",
+      "source": {
+        "gitBlob": "109ec79d06d911c104241e42fc733f9577f396a8",
+        "bytes": 8153,
+        "sha256": "5fb4c7a14bf54328588ed5e286f9a50291ae9378b879d6c4b51280213a4d6d9c"
+      },
+      "children": [
+        "open",
+        "create"
+      ]
+    },
+    {
+      "parent": "TestOrphanWalInspectionFailure",
+      "source": {
+        "gitBlob": "109ec79d06d911c104241e42fc733f9577f396a8",
+        "bytes": 8153,
+        "sha256": "5fb4c7a14bf54328588ed5e286f9a50291ae9378b879d6c4b51280213a4d6d9c"
+      },
+      "children": [
+        "store.db",
+        "store.db-wal"
+      ]
+    },
+    {
+      "parent": "TestFailedRecoveryBackupIsNotMissing",
+      "source": {
+        "gitBlob": "109ec79d06d911c104241e42fc733f9577f396a8",
+        "bytes": 8153,
+        "sha256": "5fb4c7a14bf54328588ed5e286f9a50291ae9378b879d6c4b51280213a4d6d9c"
+      },
+      "children": [
+        "corrupt-open",
+        "uninitialized-storage"
+      ]
+    },
+    {
+      "parent": "TestOrphanWal",
+      "source": {
+        "gitBlob": "10bb74203a90a80ee4ae342039526cdee5e2eb9a",
+        "bytes": 16857,
+        "sha256": "e316fe0b1f0f0ec97922f2788a15899399795bf03e8183b9596e26a44f771c9e"
+      },
+      "children": [
+        "an_open_preserves_the_pair_instead_of_dropping_the_wal",
+        "a_create_preserves_the_pair_and_still_makes_the_space",
+        "a_healthy_store_is_untouched"
+      ]
+    }
+  ],
+  "parentCount": 4,
+  "childCount": 9,
+  "eventCount": 13,
+  "newParents": 3,
+  "newChildren": 6,
+  "newEvents": 9,
+  "unchangedPositiveParents": 1,
+  "unchangedPositiveChildren": 3,
+  "unchangedPositiveEvents": 4,
+  "runRegex": "^(TestOrphanWal|TestOrphanWalPreservationFailure|TestOrphanWalInspectionFailure|TestFailedRecoveryBackupIsNotMissing)$",
+  "requiredNames": [
+    "TestOrphanWalPreservationFailure",
+    "TestOrphanWalPreservationFailure/open",
+    "TestOrphanWalPreservationFailure/create",
+    "TestOrphanWalInspectionFailure",
+    "TestOrphanWalInspectionFailure/store.db",
+    "TestOrphanWalInspectionFailure/store.db-wal",
+    "TestFailedRecoveryBackupIsNotMissing",
+    "TestFailedRecoveryBackupIsNotMissing/corrupt-open",
+    "TestFailedRecoveryBackupIsNotMissing/uninitialized-storage",
+    "TestOrphanWal",
+    "TestOrphanWal/an_open_preserves_the_pair_instead_of_dropping_the_wal",
+    "TestOrphanWal/a_create_preserves_the_pair_and_still_makes_the_space",
+    "TestOrphanWal/a_healthy_store_is_untouched"
+  ],
+  "zeroSkipped": true,
+  "zeroFailed": true,
+  "noOtherTestsSelected": true,
+  "testsMustExecuteInRealPackage": true
+}

@@ -1,0 +1,21 @@
+{
+  "body": "//go:build pinkha_loaded_account_witness\n\npackage anystorage\n\n// LocalSnapshotOwner is an optional capability-to-provider binding. It never\n// opens storage or constructs a caller-selected owner or lease.\ntype LocalSnapshotOwner interface {\n\tValidateLocalSnapshotCapability(*LocalSnapshotCapability) error\n}\n\nfunc (s *storageService) ValidateLocalSnapshotCapability(capability *LocalSnapshotCapability) error {\n\tif s == nil || capability == nil || capability.handle == nil {\n\t\treturn ErrSnapshotOwnership\n\t}\n\th := capability.handle\n\tif h.service != s || h.owner != &s.snapshots {\n\t\treturn ErrSnapshotOwnership\n\t}\n\ts.snapshots.mu.Lock()\n\tdefer s.snapshots.mu.Unlock()\n\treturn s.snapshots.currentLocked(h)\n}\n",
+  "bytes": 706,
+  "children": 0,
+  "gitBlob": "afb19a04191802aa8bae7172a11d7f10fbf92899",
+  "metadataBefore": {
+    "st_ctime_ns": 1795903419963593700,
+    "st_dev": 16777232,
+    "st_gid": 20,
+    "st_ino": 82710520,
+    "st_mode": 33188,
+    "st_mtime_ns": 1795903419963593700,
+    "st_nlink": 1,
+    "st_size": 706,
+    "st_uid": 501
+  },
+  "path": "/Users/m1/development/anytype-d-active-20261125/native64-apple-20261128/pinkha-dual-native-v1-e30582913f15-simulator/source/heart/space/spacecore/storage/anystorage/snapshot_owner.go",
+  "sha256": "9f9ee0756060b707bc7c2721d378700aa4f8f5ee7d1754023eda8fd735afaafe",
+  "status": "READ_VERIFIED_ORIGINAL_WHOLE_SOURCE",
+  "writes": 0
+}

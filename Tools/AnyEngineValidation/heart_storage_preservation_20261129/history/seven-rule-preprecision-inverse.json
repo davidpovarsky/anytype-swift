@@ -1,0 +1,230 @@
+{
+  "schema": "pinkha-heart-storage-preservation-missing-main-complete-inverse-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_OR_EXECUTED",
+  "path": "space/spacecore/storage/anystorage/storageservice.go",
+  "before": {
+    "gitBlob": "e68121d8a277364314d882fe87c901c9fece473c",
+    "bytes": 22288,
+    "sha256": "238a8625b4627c95036db5fc851591451b1c2259c31198313ff4ae3d4dc47a12"
+  },
+  "after": {
+    "gitBlob": "0423d4b45be09ef98bdee276da2c22312dba1b82",
+    "bytes": 23115,
+    "sha256": "17ca6d89ffa047cf20f8654cc80fcac9984e22c88c5385245c9b1956fcc4c637"
+  },
+  "rules": [
+    {
+      "label": "distinct_preservation_failure",
+      "before": "const backupSuffix = \"_backup\"\n",
+      "after": "const backupSuffix = \"_backup\"\n\n// Inspection or preservation failure must stop callers before they open the pair.\nvar errOrphanWalPreservation = errors.New(\"orphan wal preservation failed\")\n",
+      "occurrences": 1
+    },
+    {
+      "label": "preserve_or_return_inspection_and_rename_errors",
+      "before": "func (s *storageService) preserveOrphanWal(id, dbPath string) (preserved bool) {\n\tmain, err := os.Stat(dbPath)\n\tif err != nil || main.Size() > 0 {\n\t\treturn false\n\t}\n\twal, err := os.Stat(dbPath + \"-wal\")\n\tif err != nil || wal.Size() == 0 {\n\t\treturn false\n\t}\n\tlog.With(zap.String(\"spaceId\", id), zap.Int64(\"walSize\", wal.Size())).\n\t\tError(\"space store is empty but its wal is not, backing up before the wal is dropped\")\n\tif s.reporter != nil {\n\t\ts.reporter.Report(\"DB_ORPHAN_WAL\", map[string]any{\n\t\t\t\"db\":      filepath.Join(id, \"store.db\"),\n\t\t\t\"spaceId\": id,\n\t\t\t\"walSize\": wal.Size(),\n\t\t}, debugreporter.Capture{Kind: debugreporter.KindNone})\n\t}\n\tif _, backupErr := s.backupCorruptedSpace(id); backupErr != nil {\n\t\tlog.With(zap.String(\"spaceId\", id), zap.Error(backupErr)).Error(\"failed to back up space store with an orphan wal\")\n\t\treturn false\n\t}\n\treturn true\n}\n",
+      "after": "func (s *storageService) preserveOrphanWal(id, dbPath string) (preserved bool, err error) {\n\tmain, err := os.Stat(dbPath)\n\tif err != nil && !errors.Is(err, os.ErrNotExist) {\n\t\treturn false, fmt.Errorf(\"%w: inspect store.db: %w\", errOrphanWalPreservation, err)\n\t}\n\tif err == nil && main.Size() > 0 {\n\t\treturn false, nil\n\t}\n\twal, err := os.Stat(dbPath + \"-wal\")\n\tif errors.Is(err, os.ErrNotExist) {\n\t\treturn false, nil\n\t}\n\tif err != nil {\n\t\treturn false, fmt.Errorf(\"%w: inspect store.db-wal: %w\", errOrphanWalPreservation, err)\n\t}\n\tif wal.Size() == 0 {\n\t\treturn false, nil\n\t}\n\tlog.With(zap.String(\"spaceId\", id), zap.Int64(\"walSize\", wal.Size())).\n\t\tError(\"space store is missing or empty but its wal is not, backing up before the wal is dropped\")\n\tif s.reporter != nil {\n\t\ts.reporter.Report(\"DB_ORPHAN_WAL\", map[string]any{\n\t\t\t\"db\":      filepath.Join(id, \"store.db\"),\n\t\t\t\"spaceId\": id,\n\t\t\t\"walSize\": wal.Size(),\n\t\t}, debugreporter.Capture{Kind: debugreporter.KindNone})\n\t}\n\tif _, backupErr := s.backupCorruptedSpace(id); backupErr != nil {\n\t\tlog.With(zap.String(\"spaceId\", id), zap.Error(backupErr)).Error(\"failed to back up space store with an orphan wal\")\n\t\treturn false, fmt.Errorf(\"%w: %w\", errOrphanWalPreservation, backupErr)\n\t}\n\treturn true, nil\n}\n",
+      "occurrences": 1
+    },
+    {
+      "label": "open_refuses_preservation_error_before_anystore",
+      "before": "\tif s.preserveOrphanWal(id, dbPath) {\n\t\treturn nil, spacestorage.ErrSpaceStorageMissing\n\t}\n",
+      "after": "\tpreserved, err := s.preserveOrphanWal(id, dbPath)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tif preserved {\n\t\treturn nil, spacestorage.ErrSpaceStorageMissing\n\t}\n",
+      "occurrences": 1
+    },
+    {
+      "label": "create_refuses_preservation_error_before_recreate_or_anystore",
+      "before": "\tif s.preserveOrphanWal(id, dbPath) {\n\t\tif err = os.MkdirAll(dirPath, 0755); err != nil {\n",
+      "after": "\tpreserved, err := s.preserveOrphanWal(id, dbPath)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tif preserved {\n\t\tif err = os.MkdirAll(dirPath, 0755); err != nil {\n",
+      "occurrences": 1
+    },
+    {
+      "label": "proven_corrupt_open_backup_failure_is_not_missing",
+      "before": "\t\tif _, backupErr := s.backupCorruptedSpace(id); backupErr != nil {\n\t\t\tlog.With(zap.Error(backupErr)).Error(\"failed to backup corrupted space\")\n\t\t}\n\t\treturn nil, spacestorage.ErrSpaceStorageMissing\n",
+      "after": "\t\tif _, backupErr := s.backupCorruptedSpace(id); backupErr != nil {\n\t\t\tlog.With(zap.Error(backupErr)).Error(\"failed to backup corrupted space\")\n\t\t\treturn nil, fmt.Errorf(\"backup corrupted space store: %w\", backupErr)\n\t\t}\n\t\treturn nil, spacestorage.ErrSpaceStorageMissing\n",
+      "occurrences": 1
+    },
+    {
+      "label": "storage_build_backup_failure_is_not_missing",
+      "before": "\tif _, backupErr := s.backupCorruptedSpace(id); backupErr != nil {\n\t\tlog.With(zap.String(\"spaceId\", id), zap.Error(backupErr)).Error(\"failed to backup uninitialized space\")\n\t}\n\treturn spacestorage.ErrSpaceStorageMissing\n",
+      "after": "\tif _, backupErr := s.backupCorruptedSpace(id); backupErr != nil {\n\t\tlog.With(zap.String(\"spaceId\", id), zap.Error(backupErr)).Error(\"failed to backup uninitialized space\")\n\t\treturn fmt.Errorf(\"backup uninitialized space store: %w\", backupErr)\n\t}\n\treturn spacestorage.ErrSpaceStorageMissing\n",
+      "occurrences": 1
+    },
+    {
+      "label": "describe_missing_main_preservation",
+      "before": "// preserveOrphanWal moves a space dir aside when its store.db has been\n// truncated away while the WAL beside it still holds data. SQLite drops the WAL\n",
+      "after": "// preserveOrphanWal moves a space dir aside when its store.db is missing or\n// empty while the WAL beside it still holds data. SQLite drops the WAL\n",
+      "occurrences": 1
+    }
+  ],
+  "wholeForwardExact": true,
+  "wholeReverseExact": true,
+  "previousReviewedCandidate": {
+    "gitBlob": "312b4496d6e9cbb7bc446853f684d89ee138f0a6",
+    "bytes": 23119,
+    "sha256": "1ce9f191f1d84e7bbc825bdd4088a897aeb1d8fd84d7c45ffb1e5eb1ce0ddce5"
+  },
+  "deltaFromPrevious": [
+    {
+      "label": "describe_missing_main_preservation",
+      "before": "// preserveOrphanWal moves a space dir aside when its store.db has been\n// truncated away while the WAL beside it still holds data. SQLite drops the WAL\n",
+      "after": "// preserveOrphanWal moves a space dir aside when its store.db is missing or\n// empty while the WAL beside it still holds data. SQLite drops the WAL\n",
+      "occurrences": 1
+    },
+    {
+      "label": "missing_main_still_requires_wal_inspection",
+      "before": "\tmain, err := os.Stat(dbPath)\n\tif errors.Is(err, os.ErrNotExist) {\n\t\treturn false, nil\n\t}\n\tif err != nil {\n\t\treturn false, fmt.Errorf(\"%w: inspect store.db: %w\", errOrphanWalPreservation, err)\n\t}\n\tif main.Size() > 0 {\n",
+      "after": "\tmain, err := os.Stat(dbPath)\n\tif err != nil && !errors.Is(err, os.ErrNotExist) {\n\t\treturn false, fmt.Errorf(\"%w: inspect store.db: %w\", errOrphanWalPreservation, err)\n\t}\n\tif err == nil && main.Size() > 0 {\n",
+      "occurrences": 1
+    },
+    {
+      "label": "diagnostic_covers_missing_or_empty_main",
+      "before": "Error(\"space store is empty but its wal is not, backing up before the wal is dropped\")",
+      "after": "Error(\"space store is missing or empty but its wal is not, backing up before the wal is dropped\")",
+      "occurrences": 1
+    }
+  ],
+  "previousFullInverse": {
+    "gitBlob": "b33ec585208681fb7f1f95b650e4b1922a4fe654",
+    "bytes": 10329,
+    "sha256": "d9cdb8503322cbafa1bc0484b6fd6a378896fc0b792ec189b4f8f57b547037f4"
+  },
+  "unchangedFunctionCount": 21,
+  "unchangedFunctions": [
+    {
+      "name": "New",
+      "bytes": 156,
+      "sha256": "ec496759c5513c6b2dad2f6072a2a2715813d6a224cf3d3ba2dad2273d7343d9"
+    },
+    {
+      "name": "lockSpace",
+      "bytes": 406,
+      "sha256": "78419580964baf6717f5d197e83ec35dd83f82d9bbc4b04e95d9009e5391c35c"
+    },
+    {
+      "name": "spaceLockFor",
+      "bytes": 62,
+      "sha256": "bfd684d3bcb325a840f34174f0ab6d2bca0da81a91d0b6bbaa839d9e64c4bb95"
+    },
+    {
+      "name": "spaceLockShard",
+      "bytes": 247,
+      "sha256": "e273e3b592e5184919001b30c0cce9bd3db23b0fee8c351d198838186a5384da"
+    },
+    {
+      "name": "AllSpaceIds",
+      "bytes": 657,
+      "sha256": "e6965a80c6a2c01a9c3c4b597aa4d60f20344a3fb1cdbce2aa139ad76b2c8644"
+    },
+    {
+      "name": "Run",
+      "bytes": 77,
+      "sha256": "ae614166dee915beabd81af2a1abf5d64b33297ae2574c2a65336e58be2e708c"
+    },
+    {
+      "name": "provenUnusable",
+      "bytes": 695,
+      "sha256": "561ee1d69bd7586424c8dfdd5ce9f6c08025fba781ab3397fb70204f84fb4053"
+    },
+    {
+      "name": "storeIsUninitialized",
+      "bytes": 706,
+      "sha256": "58d18e6c7154ad3c225b68bdde83b1a4ac99dc26a0f02df411cc74aeb8eba430"
+    },
+    {
+      "name": "Close",
+      "bytes": 98,
+      "sha256": "4158a4920837d45a1747362456c58440e8eaa0e60381ca6e472eb68fa43b4352"
+    },
+    {
+      "name": "Init",
+      "bytes": 361,
+      "sha256": "1b7663c8ccc33560238910b39114b9fb5025994f3bf0136a67594acc8edd7b8b"
+    },
+    {
+      "name": "loadBackups",
+      "bytes": 608,
+      "sha256": "0c06103dd22e85d95d5ab945fbc2daf0e99b1cef068d3009a3901ef68e7ca163"
+    },
+    {
+      "name": "Name",
+      "bytes": 76,
+      "sha256": "a9b6fa76a0c12ead9ab29b5e99067de83667a120be27de72f56b690d793cbbc9"
+    },
+    {
+      "name": "WaitSpaceStorage",
+      "bytes": 1453,
+      "sha256": "7e895c642ed129e1be3f9e037ec5176085875103bc8162a199e3f683de6df9d9"
+    },
+    {
+      "name": "SpaceExists",
+      "bytes": 201,
+      "sha256": "efaf0f9348c47183f969ec73af3cc9d1f9d204e9bf678e4f7bb69c6e4530731b"
+    },
+    {
+      "name": "CreateSpaceStorage",
+      "bytes": 1414,
+      "sha256": "b488c764a904f5c0ac53d454e5292402179a43964c0806d61207fce749dc549d"
+    },
+    {
+      "name": "DeleteSpaceStorage",
+      "bytes": 367,
+      "sha256": "8ebff830ce03972ecd74d8e9c6357879c33849bf76ba9ae0427875fe2d7521e1"
+    },
+    {
+      "name": "anyStoreConfig",
+      "bytes": 780,
+      "sha256": "a0c91a96b9cdaeb0ec7299b21000bb459b87a8c1df572f4979a0ebf64bbe88b1"
+    },
+    {
+      "name": "validateSpaceType",
+      "bytes": 663,
+      "sha256": "98dbf1b6ed72dbce09e6d014bc9c8b1212d21d57f969d28c1bd9d6d9a535dc3a"
+    },
+    {
+      "name": "backupCorruptedSpace",
+      "bytes": 762,
+      "sha256": "2daed4053288665d1d9badeca164a651cda71b189864cec82c790a20e69a0e87"
+    },
+    {
+      "name": "ListCorruptedBackups",
+      "bytes": 137,
+      "sha256": "656c5380457b6596040929dfbf205d8456ada3f206868b6f6032caf9eaf2e125"
+    },
+    {
+      "name": "DeleteBackup",
+      "bytes": 1005,
+      "sha256": "942118b742f5e727b8e7fa259db758bb455faf6028f5b5c333328976757400f6"
+    }
+  ],
+  "newTest": {
+    "path": "space/spacecore/storage/anystorage/storageservice_orphan_wal_failure_test.go",
+    "predecessor": {
+      "gitBlob": "109ec79d06d911c104241e42fc733f9577f396a8",
+      "bytes": 8153,
+      "sha256": "5fb4c7a14bf54328588ed5e286f9a50291ae9378b879d6c4b51280213a4d6d9c"
+    },
+    "pin": {
+      "gitBlob": "66c28b7333eefe91575bbd1f35a7d3bda76922a2",
+      "bytes": 11627,
+      "sha256": "e7a2cd9f2ee53e00751ed091a1592c61c12584ae06bb621f8583bfc9a79a43f6"
+    },
+    "append": "\nfunc TestOrphanWalMissingMain(t *testing.T) {\n\tt.Run(\"create-preserves-nonempty-wal\", func(t *testing.T) {\n\t\ts := newTestService(t)\n\t\tctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)\n\t\tdefer cancel()\n\t\tpayload := newCreatePayload(t)\n\t\tspaceID := payload.SpaceHeaderWithId.Id\n\t\tdir := filepath.Join(s.rootPath, spaceID)\n\t\trequire.NoError(t, os.MkdirAll(dir, 0700))\n\t\tdbPath := filepath.Join(dir, \"store.db\")\n\t\trequire.NoError(t, os.WriteFile(dbPath+\"-wal\", []byte(\"synthetic WAL with no main file\"), 0600))\n\t\twalBefore := observeOrphanWalFile(t, dbPath+\"-wal\")\n\t\t_, statErr := os.Stat(dbPath)\n\t\trequire.ErrorIs(t, statErr, os.ErrNotExist)\n\n\t\tst, err := s.CreateSpaceStorage(ctx, payload)\n\t\trequire.NoError(t, err)\n\t\trequire.NoError(t, st.Close(ctx))\n\t\tbackups := s.ListCorruptedBackups()\n\t\trequire.Len(t, backups, 1)\n\t\trequire.Equal(t, spaceID, backups[0].SpaceId)\n\t\trequireOrphanWalFileKept(t, filepath.Join(backups[0].BackupPath, \"store.db-wal\"), walBefore)\n\t\t_, backupMainErr := os.Stat(filepath.Join(backups[0].BackupPath, \"store.db\"))\n\t\trequire.ErrorIs(t, backupMainErr, os.ErrNotExist,\n\t\t\t\"the backup must retain the original WAL-only state\")\n\t\tcreated, statErr := os.Stat(dbPath)\n\t\trequire.NoError(t, statErr)\n\t\trequire.True(t, created.Size() > 0)\n\t\treopened, err := s.WaitSpaceStorage(ctx, spaceID)\n\t\trequire.NoError(t, err)\n\t\trequire.NoError(t, reopened.Close(ctx))\n\t\trequire.Len(t, s.ListCorruptedBackups(), 1)\n\t})\n\n\tt.Run(\"create-refuses-failed-backup\", func(t *testing.T) {\n\t\ts := newTestService(t)\n\t\tctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)\n\t\tdefer cancel()\n\t\tdbPath := filepath.Join(s.rootPath, \"store.db\")\n\t\trequire.NoError(t, os.WriteFile(dbPath+\"-wal\", []byte(\"synthetic WAL that must remain without a main\"), 0600))\n\t\twalBefore := observeOrphanWalFile(t, dbPath+\"-wal\")\n\t\t_, statErr := os.Stat(dbPath)\n\t\trequire.ErrorIs(t, statErr, os.ErrNotExist)\n\n\t\tdb, err := s.createDb(ctx, \".\")\n\t\tif db != nil {\n\t\t\tt.Cleanup(func() { require.NoError(t, db.Close()) })\n\t\t}\n\t\trequire.ErrorIs(t, err, errOrphanWalPreservation)\n\t\trequireSelfDescendantRenameFailure(t, err, s.rootPath)\n\t\trequire.Nil(t, db)\n\t\t_, statErr = os.Stat(dbPath)\n\t\trequire.ErrorIs(t, statErr, os.ErrNotExist,\n\t\t\t\"failed preservation must not create the missing main file\")\n\t\trequireOrphanWalFileKept(t, dbPath+\"-wal\", walBefore)\n\t\trequire.Empty(t, s.ListCorruptedBackups())\n\t\tentries, readErr := os.ReadDir(s.rootPath)\n\t\trequire.NoError(t, readErr)\n\t\trequire.Len(t, entries, 1)\n\t\trequire.Equal(t, \"store.db-wal\", entries[0].Name())\n\t})\n\n\tt.Run(\"create-with-empty-wal\", func(t *testing.T) {\n\t\ts := newTestService(t)\n\t\tctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)\n\t\tdefer cancel()\n\t\tpayload := newCreatePayload(t)\n\t\tspaceID := payload.SpaceHeaderWithId.Id\n\t\tdir := filepath.Join(s.rootPath, spaceID)\n\t\trequire.NoError(t, os.MkdirAll(dir, 0700))\n\t\tdbPath := filepath.Join(dir, \"store.db\")\n\t\trequire.NoError(t, os.WriteFile(dbPath+\"-wal\", nil, 0600))\n\t\t_, statErr := os.Stat(dbPath)\n\t\trequire.ErrorIs(t, statErr, os.ErrNotExist)\n\n\t\tst, err := s.CreateSpaceStorage(ctx, payload)\n\t\trequire.NoError(t, err)\n\t\trequire.NoError(t, st.Close(ctx))\n\t\trequire.Empty(t, s.ListCorruptedBackups(),\n\t\t\t\"an empty WAL must not turn ordinary creation into recovery\")\n\t\treopened, err := s.WaitSpaceStorage(ctx, spaceID)\n\t\trequire.NoError(t, err)\n\t\trequire.NoError(t, reopened.Close(ctx))\n\t\trequire.Empty(t, s.ListCorruptedBackups())\n\t})\n}\n",
+    "wholeOriginal8153BytePrefixExact": true,
+    "reverse": "Remove only the exact appended3474-byte function; the entire109ec test file is then restored."
+  },
+  "currentWholeMap": {
+    "gitBlob": "3a2c0e80d365b193fa54e9c43f1afacdf7c83e0b",
+    "bytes": 1349342,
+    "sha256": "d43c92a6180c09b7e7928a01a6a5ecf501510c33c6dcfd1f9ce8dd8632ad621a"
+  },
+  "virtualTreeProof": {
+    "before": "9ec89c2278273af584ded95dda20829aa76d0689",
+    "after": "9328046cf05a33c85b7a1fe362502f4b3cd78075",
+    "beforePaths": 2776,
+    "afterPaths": 2777,
+    "existingModified": 1,
+    "added": 1,
+    "wholeInverse": true
+  },
+  "scope": "Only exact production preservation/error paths and the new test file. W3 current composition and runtime are separate; all old candidates, source contracts and original evidence remain immutable."
+}
