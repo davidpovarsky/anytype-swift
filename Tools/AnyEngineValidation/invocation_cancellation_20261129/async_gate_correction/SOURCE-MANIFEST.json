@@ -1,0 +1,119 @@
+{
+  "schema": "pinkha-swift-cancellation-async-gate-source-manifest-v1",
+  "status": "CORRECTED_FIXTURE_SOURCE_ONLY_NOT_RUN",
+  "repository": "davidpovarsky/anytype-swift",
+  "branch": "codex/chatgpt-wave15-w1-invocation-cancellation-20261129",
+  "soleParent": "5d45204f3973465406ab3530d81f4679be5db1d8",
+  "parentTree": "038c6cf6191ab00032f4a02347e4f521f445e125",
+  "prefix": "Tools/AnyEngineValidation/invocation_cancellation_20261129/async_gate_correction",
+  "members": [
+    {
+      "path": "Modules/ProtobufMessages/Tests/ProtobufMessagesTests/InvocationTests/WithUncancellableHandlerCancellationTests.swift",
+      "role": "current-regression-source",
+      "gitBlob": "5728a42e18e80d418443f2a04acca8ee7327e3c2",
+      "bytes": 19730,
+      "sha256": "020ec8dd6a0afd485197232980a1d6688e73adc27c7d386788e8d90f3bbe224c"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/invocation_cancellation_20261129/async_gate_correction/before/WithUncancellableHandlerCancellationTests.swift",
+      "role": "preserved-previous-fixture",
+      "gitBlob": "86e51c8434209bcd241cd5d1d6fecd4abc4daa68",
+      "bytes": 18075,
+      "sha256": "c72712bf249376f3cc1ca024593ed1530378ddf9c0e2d022e31a99a4d037dd83"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/invocation_cancellation_20261129/async_gate_correction/reference/CancellationAsyncGate.swift.txt",
+      "role": "extracted-reference-not-third-compile-input",
+      "gitBlob": "26123d40d791e2dd7bdbce395dc06c352c026573",
+      "bytes": 1622,
+      "sha256": "1786f54aee7619c49f8a65a6329a17a335804ffe48e2a350807239a98fab3119"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/invocation_cancellation_20261129/async_gate_correction/SOURCE-CONTRACT.json",
+      "role": "source-contract",
+      "gitBlob": "05e5ec0d50607267acb18af4a1ada4106178e638",
+      "bytes": 8851,
+      "sha256": "d2090ba347c0cdd29b3e9bad1054cdb3270c8fae03bd4687d55a3081ef0b7585"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/invocation_cancellation_20261129/async_gate_correction/SOURCE-INVERSE.json",
+      "role": "exact-two-block-inverse",
+      "gitBlob": "134247c00bd9c2c505411c61718d5a07bac045f6",
+      "bytes": 9765,
+      "sha256": "03254b03b8169896b9a3cb73338b031b2ecad57de75673cc784d477c29b27e2f"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/invocation_cancellation_20261129/async_gate_correction/test-recipe.json",
+      "role": "bounded-two-source-recipe",
+      "gitBlob": "231346d12675590f17804b54e763c4c1bb501d8b",
+      "bytes": 6225,
+      "sha256": "c426f0870ec5132f3a8a003b82df37c936c75a80fd52e12f0574153e00e02fc7"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/invocation_cancellation_20261129/async_gate_correction/README.md",
+      "role": "source-status-and-rollback",
+      "gitBlob": "2e8715646e97a488a016c53d32e8fbc4896a1c3a",
+      "bytes": 3029,
+      "sha256": "998a32cf51e624e75a2ac30035ac1b047423773275221677084f38e111d37e13"
+    }
+  ],
+  "memberCount": 7,
+  "memberBytes": 67297,
+  "selfExcluded": true,
+  "independentPeer": {
+    "gitBlob": "3488d72c881ebbcea9bea91d725523c6da2a9a49",
+    "bytes": 9762,
+    "sha256": "f28e18b33f934b29c8282589f533dad6a036ce1cb5aa7673e268555f1dc5d26e"
+  },
+  "sourceContract": {
+    "gitBlob": "05e5ec0d50607267acb18af4a1ada4106178e638",
+    "bytes": 8851,
+    "sha256": "d2090ba347c0cdd29b3e9bad1054cdb3270c8fae03bd4687d55a3081ef0b7585"
+  },
+  "sourceInverse": {
+    "gitBlob": "134247c00bd9c2c505411c61718d5a07bac045f6",
+    "bytes": 9765,
+    "sha256": "03254b03b8169896b9a3cb73338b031b2ecad57de75673cc784d477c29b27e2f"
+  },
+  "productionUnchanged": {
+    "gitBlob": "38360897fff22c11cc36efc91ae5eaf5279fe8fa",
+    "bytes": 3606,
+    "sha256": "139e03ef7e5b3b1068cfd547c024774193a071d38fbc4217f978c43eabe80ac0"
+  },
+  "currentTwoSourceBytes": 23336,
+  "oldActualFailureReferences": [
+    {
+      "role": "job",
+      "gitBlob": "8d8495ab59330cef2f9cc7957738ce3feb8768a9",
+      "bytes": 12597,
+      "sha256": "4e5984b1bd1290639c38435ecdf2fe8c7eaa2b90f66fe32dcfbe59e817343f34"
+    },
+    {
+      "role": "stdout",
+      "gitBlob": "29ec35a2a05c3e09bfd8180f82529ce90952a300",
+      "bytes": 11291,
+      "sha256": "34fbc82cecfe8d70253870ca41a9e0144f962a6752e6ba28d40808305f85f61c"
+    },
+    {
+      "role": "runlog",
+      "gitBlob": "205830065f6ffe28140b40164ba1eba933b3888e",
+      "bytes": 857,
+      "sha256": "14501203d1696b0a33a181e2b8cb7e9d96d55564d4bfeda3faf5192da92157c9"
+    },
+    {
+      "role": "primary",
+      "gitBlob": "09fef986c4ad999574b9f93fe4606c0222198d4b",
+      "bytes": 13284,
+      "sha256": "f230b751280899fb5b3a9530b4ca0c5f713d818cb6d83136c392ba102d756dcd"
+    },
+    {
+      "role": "readback",
+      "gitBlob": "a9694443af9c14dfd11af555f501c5a858555464",
+      "bytes": 20160,
+      "sha256": "ef33b69a82bf370f3c8363c905527e0d98186585b0dbf9988c3c776f9425770b"
+    }
+  ],
+  "oldActualFailureScope": "N whole-read these five originals after the contract freeze. They remain failed; complete Root runtime publication/qualification is separate.",
+  "mutationScope": "Exactly one active test-file replacement plus this fresh evidence prefix. All pre-existing code, generated sources, active maps, exception register, source histories and evidence leaves outside that one test path remain identical.",
+  "hostActionsByN": 0
+}

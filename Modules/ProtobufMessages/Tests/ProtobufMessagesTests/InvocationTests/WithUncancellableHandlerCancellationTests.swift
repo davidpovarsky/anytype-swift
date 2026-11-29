@@ -79,6 +79,56 @@ private final class CancellationGate: @unchecked Sendable {
     }
 }
 
+/// A one-waiter test barrier that suspends the async caller instead of
+/// blocking a cooperative executor thread. Its independent Dispatch deadline
+/// remains five seconds. Task cancellation does not open the barrier: the
+/// admitted worker must still observe an explicit release and then be joined.
+private final class CancellationAsyncGate: @unchecked Sendable {
+    private let lock = NSLock()
+    private var outcome: Bool?
+    private var waiter: CheckedContinuation<Bool, Never>?
+    private var timeout: DispatchWorkItem?
+
+    func open() {
+        resolve(true)
+    }
+
+    func wait() async -> Bool {
+        await withCheckedContinuation { continuation in
+            let deadline = DispatchWorkItem { [self] in
+                resolve(false)
+            }
+            lock.lock()
+            if let outcome {
+                lock.unlock()
+                continuation.resume(returning: outcome)
+                return
+            }
+            precondition(waiter == nil, "A test barrier has exactly one waiter")
+            waiter = continuation
+            timeout = deadline
+            lock.unlock()
+            DispatchQueue.global().asyncAfter(deadline: .now() + .seconds(5), execute: deadline)
+        }
+    }
+
+    private func resolve(_ value: Bool) {
+        lock.lock()
+        guard outcome == nil else {
+            lock.unlock()
+            return
+        }
+        outcome = value
+        let continuation = waiter
+        let deadline = timeout
+        waiter = nil
+        timeout = nil
+        lock.unlock()
+        deadline?.cancel()
+        continuation?.resume(returning: value)
+    }
+}
+
 private enum InvocationCancellationCases {
     static func alreadyCancelledCallerDoesNotStartOperation() async throws {
         let calls = CancellationLocked(0)
@@ -158,12 +208,12 @@ private enum InvocationCancellationCases {
 
     static func admittedOperationIsCancelledCooperatively() async throws {
         let box = UncancellableResumeBox<Int>()
-        let launch = CancellationGate()
-        let entered = CancellationGate()
-        let release = CancellationGate()
+        let launch = CancellationAsyncGate()
+        let entered = CancellationAsyncGate()
+        let release = CancellationAsyncGate()
         let observation = CancellationLocked((launched: false, admitted: false, released: false, cancelled: false, completed: false))
         let worker = Task.detached { () -> Void in
-            let launched = launch.wait()
+            let launched = await launch.wait()
             let admitted = box.beginOperation()
             observation.update {
                 $0.launched = launched
@@ -171,7 +221,7 @@ private enum InvocationCancellationCases {
             }
             entered.open()
             if admitted {
-                let released = release.wait()
+                let released = await release.wait()
                 let cancelled = Task.isCancelled
                 let completed = box.resume(returning: 15)
                 observation.update {
@@ -191,7 +241,7 @@ private enum InvocationCancellationCases {
                 }
             }
         }
-        let reachedAdmission = entered.wait()
+        let reachedAdmission = await entered.wait()
         let cancellationWon = box.cancelAndFail()
         let result = await caller.value
         // Already-admitted work is explicitly released and joined. A cancelled

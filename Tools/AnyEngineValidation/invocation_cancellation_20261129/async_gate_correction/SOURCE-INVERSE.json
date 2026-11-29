@@ -1,0 +1,57 @@
+{
+  "schema": "pinkha-swift-cancellation-cooperative-fixture-async-gates-inverse-v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "predecessor": {
+    "gitBlob": "86e51c8434209bcd241cd5d1d6fecd4abc4daa68",
+    "bytes": 18075,
+    "sha256": "c72712bf249376f3cc1ca024593ed1530378ddf9c0e2d022e31a99a4d037dd83"
+  },
+  "successor": {
+    "gitBlob": "5728a42e18e80d418443f2a04acca8ee7327e3c2",
+    "bytes": 19730,
+    "sha256": "020ec8dd6a0afd485197232980a1d6688e73adc27c7d386788e8d90f3bbe224c"
+  },
+  "unchangedProduction": {
+    "gitBlob": "38360897fff22c11cc36efc91ae5eaf5279fe8fa",
+    "bytes": 3606,
+    "sha256": "139e03ef7e5b3b1068cfd547c024774193a071d38fbc4217f978c43eabe80ac0"
+  },
+  "rules": [
+    {
+      "label": "add-private-nonblocking-five-second-single-waiter-gate",
+      "before": "private enum InvocationCancellationCases {\n",
+      "after": "/// A one-waiter test barrier that suspends the async caller instead of\n/// blocking a cooperative executor thread. Its independent Dispatch deadline\n/// remains five seconds. Task cancellation does not open the barrier: the\n/// admitted worker must still observe an explicit release and then be joined.\nprivate final class CancellationAsyncGate: @unchecked Sendable {\n    private let lock = NSLock()\n    private var outcome: Bool?\n    private var waiter: CheckedContinuation<Bool, Never>?\n    private var timeout: DispatchWorkItem?\n\n    func open() {\n        resolve(true)\n    }\n\n    func wait() async -> Bool {\n        await withCheckedContinuation { continuation in\n            let deadline = DispatchWorkItem { [self] in\n                resolve(false)\n            }\n            lock.lock()\n            if let outcome {\n                lock.unlock()\n                continuation.resume(returning: outcome)\n                return\n            }\n            precondition(waiter == nil, \"A test barrier has exactly one waiter\")\n            waiter = continuation\n            timeout = deadline\n            lock.unlock()\n            DispatchQueue.global().asyncAfter(deadline: .now() + .seconds(5), execute: deadline)\n        }\n    }\n\n    private func resolve(_ value: Bool) {\n        lock.lock()\n        guard outcome == nil else {\n            lock.unlock()\n            return\n        }\n        outcome = value\n        let continuation = waiter\n        let deadline = timeout\n        waiter = nil\n        timeout = nil\n        lock.unlock()\n        deadline?.cancel()\n        continuation?.resume(returning: value)\n    }\n}\n\nprivate enum InvocationCancellationCases {\n",
+      "occurrences": 1
+    },
+    {
+      "label": "only-cooperative-case-awaits-its-three-gates",
+      "before": "    static func admittedOperationIsCancelledCooperatively() async throws {\n        let box = UncancellableResumeBox<Int>()\n        let launch = CancellationGate()\n        let entered = CancellationGate()\n        let release = CancellationGate()\n        let observation = CancellationLocked((launched: false, admitted: false, released: false, cancelled: false, completed: false))\n        let worker = Task.detached { () -> Void in\n            let launched = launch.wait()\n            let admitted = box.beginOperation()\n            observation.update {\n                $0.launched = launched\n                $0.admitted = admitted\n            }\n            entered.open()\n            if admitted {\n                let released = release.wait()\n                let cancelled = Task.isCancelled\n                let completed = box.resume(returning: 15)\n                observation.update {\n                    $0.released = released\n                    $0.cancelled = cancelled\n                    $0.completed = completed\n                }\n            }\n        }\n        let installed = CancellationLocked(false)\n        let caller = Task.detached {\n            await cancellationOutcome {\n                try await withCheckedThrowingContinuation { continuation in\n                    installed.update { $0 = box.setContinuation(continuation) }\n                    box.setTask(worker)\n                    launch.open()\n                }\n            }\n        }\n        let reachedAdmission = entered.wait()\n        let cancellationWon = box.cancelAndFail()\n        let result = await caller.value\n        // Already-admitted work is explicitly released and joined. A cancelled\n        // caller is never treated as proof that its operation has stopped.\n        release.open()\n        await worker.value\n        let observed = observation.read()\n\n        try cancellationCheck(installed.read(), \"The caller continuation must be installed\")\n        try cancellationCheck(reachedAdmission && observed.launched && observed.admitted, \"The operation must actually reach admission\")\n        try cancellationCheck(cancellationWon && result == .cancelled, \"Cancellation must complete the waiting caller\")\n        try cancellationCheck(observed.released && observed.cancelled, \"The admitted worker must observe cancellation and finish within its gate\")\n        try cancellationCheck(!observed.completed, \"The worker's later success must not complete the caller twice\")\n        try cancellationCheck(!box.beginOperation(), \"The same box must never admit another operation\")\n    }\n\n",
+      "after": "    static func admittedOperationIsCancelledCooperatively() async throws {\n        let box = UncancellableResumeBox<Int>()\n        let launch = CancellationAsyncGate()\n        let entered = CancellationAsyncGate()\n        let release = CancellationAsyncGate()\n        let observation = CancellationLocked((launched: false, admitted: false, released: false, cancelled: false, completed: false))\n        let worker = Task.detached { () -> Void in\n            let launched = await launch.wait()\n            let admitted = box.beginOperation()\n            observation.update {\n                $0.launched = launched\n                $0.admitted = admitted\n            }\n            entered.open()\n            if admitted {\n                let released = await release.wait()\n                let cancelled = Task.isCancelled\n                let completed = box.resume(returning: 15)\n                observation.update {\n                    $0.released = released\n                    $0.cancelled = cancelled\n                    $0.completed = completed\n                }\n            }\n        }\n        let installed = CancellationLocked(false)\n        let caller = Task.detached {\n            await cancellationOutcome {\n                try await withCheckedThrowingContinuation { continuation in\n                    installed.update { $0 = box.setContinuation(continuation) }\n                    box.setTask(worker)\n                    launch.open()\n                }\n            }\n        }\n        let reachedAdmission = await entered.wait()\n        let cancellationWon = box.cancelAndFail()\n        let result = await caller.value\n        // Already-admitted work is explicitly released and joined. A cancelled\n        // caller is never treated as proof that its operation has stopped.\n        release.open()\n        await worker.value\n        let observed = observation.read()\n\n        try cancellationCheck(installed.read(), \"The caller continuation must be installed\")\n        try cancellationCheck(reachedAdmission && observed.launched && observed.admitted, \"The operation must actually reach admission\")\n        try cancellationCheck(cancellationWon && result == .cancelled, \"Cancellation must complete the waiting caller\")\n        try cancellationCheck(observed.released && observed.cancelled, \"The admitted worker must observe cancellation and finish within its gate\")\n        try cancellationCheck(!observed.completed, \"The worker's later success must not complete the caller twice\")\n        try cancellationCheck(!box.beginOperation(), \"The same box must never admit another operation\")\n    }\n\n",
+      "occurrences": 1
+    }
+  ],
+  "wholeForwardExact": true,
+  "wholeReverseExact": true,
+  "exactAssertionLines": [
+    "        try cancellationCheck(installed.read(), \"The caller continuation must be installed\")",
+    "        try cancellationCheck(reachedAdmission && observed.launched && observed.admitted, \"The operation must actually reach admission\")",
+    "        try cancellationCheck(cancellationWon && result == .cancelled, \"Cancellation must complete the waiting caller\")",
+    "        try cancellationCheck(observed.released && observed.cancelled, \"The admitted worker must observe cancellation and finish within its gate\")",
+    "        try cancellationCheck(!observed.completed, \"The worker's later success must not complete the caller twice\")",
+    "        try cancellationCheck(!box.beginOperation(), \"The same box must never admit another operation\")"
+  ],
+  "newGate": {
+    "gitBlob": "26123d40d791e2dd7bdbce395dc06c352c026573",
+    "bytes": 1622,
+    "sha256": "1786f54aee7619c49f8a65a6329a17a335804ffe48e2a350807239a98fab3119"
+  },
+  "allOtherSourceBytesExact": true,
+  "totalTwoSourceBytes": 23336,
+  "scope": "No source/admission/terminal assertion or timeout is weakened. The same eight controls remain selected; only the one cooperative control suspends rather than blocks while its Swift tasks need executor progress.",
+  "historicalBasis": {
+    "source": "Root reported actual job_3ab10c9666cf, 14.67 s exit 1; compilation succeeded, seven controls passed, cooperative control failed at required admission. Original artifact qualification is Root-owned and not yet whole fetched by N.",
+    "originalFixtureKept": true,
+    "originalOutcomeRemainsFailure": true,
+    "otherSuitesReplayed": false
+  }
+}
