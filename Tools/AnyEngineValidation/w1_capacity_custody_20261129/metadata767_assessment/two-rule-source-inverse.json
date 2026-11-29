@@ -1,0 +1,72 @@
+{
+  "schema": "pinkha-old767-startticks-two-rule-source-inverse-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_OR_EXECUTED_NOT_ARCHIVE_OR_RETIREMENT_AUTHORITY",
+  "before": {
+    "gitBlob": "390352c1a0593f31db7d0b616837bc7dcb69dca9",
+    "bytes": 15957,
+    "sha256": "b2eb3fdf50885056e84bf7cf7f326a13309218eea3ae1bf21e1f89369e620adb"
+  },
+  "after": {
+    "gitBlob": "c4ac33b58f796f17209d7f2615f9e913a62dc370",
+    "bytes": 16077,
+    "sha256": "4d90581ccd2c962814dfe5899e828aaabd402f28dd397f97d0cdd9705f70639e"
+  },
+  "rules": [
+    {
+      "name": "positive_physical_proc_directory_identity",
+      "before": "        need(stat.S_ISDIR(before.st_mode), \"physical proc directory\")\n",
+      "after": "        need(stat.S_ISDIR(before.st_mode) and before.st_dev > 0 and before.st_ino > 0,\n             \"positive physical proc directory identity\")\n"
+    },
+    {
+      "name": "bounded_unsigned_start_ticks",
+      "before": "        need(start_ticks > 0, \"positive current process start ticks\")\n",
+      "after": "        need(0 <= start_ticks <= 18446744073709551615,\n             \"unsigned 64-bit current process start ticks\")\n"
+    }
+  ],
+  "completeForward": true,
+  "completeReverse": true,
+  "unchangedBytesOutsideRules": true,
+  "primary": {
+    "repository": "torvalds/linux",
+    "tag": "v6.17",
+    "tagObject": "6063257da111c7639d020c5f15bfb37fb839d8b6",
+    "commit": "e5f0a698b34ed76002dc5cff3804a61c80233a7a",
+    "files": [
+      {
+        "path": "fs/proc/array.c",
+        "gitBlob": "d6a0369caa931ebd6baa3fbb01612d04ddf9d3bf",
+        "bytes": 23233,
+        "sha256": "17f2318d5b29740cb94b8c346c386d30048a876107b1c8f2d5c6542cacd9a938",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/v6.17/fs/proc/array.c"
+      },
+      {
+        "path": "kernel/time/time.c",
+        "gitBlob": "1b69caa87480e7615d44ef409b96c081f2d15395",
+        "bytes": 27379,
+        "sha256": "147010c77ec7a22c69cf3e383fbc326234538408cda300753596924489037687",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/v6.17/kernel/time/time.c"
+      }
+    ],
+    "scope": "Public primary source corroboration of the field and integer conversion. No claim these are whole installed Oracle kernel bytes."
+  },
+  "reason": "Field22 is correctly selected by fields[19] after the comm delimiter. Linux emits an unsigned tick value obtained from integer conversion of boottime nanoseconds; zero is in that representation's domain. The old strict-positive predicate rejects it. The actual old failure did not retain its PID/stat bytes, so no particular process, kernel-thread classification or original no-borrower success is inferred.",
+  "identityPreserved": [
+    "positive numeric PID still required",
+    "physical proc directories now explicitly require positive dev and inode",
+    "same proc filesystem, opened descriptor/name owner and final binding joins unchanged",
+    "startTicks exact before/after equality remains, including zero",
+    "kernelThread before/after equality remains",
+    "every current cwd/root/fd/maps reference still checked",
+    "kernel/zombie absent-reference exception unchanged and still requires zero FDs/maps",
+    "all PID/FD name stability, limits, uncertainty refusals and self-only exclusion unchanged"
+  ],
+  "unchangedEffects": {
+    "sourceCachePayloadReads": 0,
+    "sourceWrites": 0,
+    "processSignals": 0,
+    "children": 0,
+    "hostCalls": 0
+  },
+  "limits": "All helper deadline/count/byte limits unchanged; enclosing archive resource floors remain unchanged and currently fail. This source delta is not a reviewed runnable archive successor.",
+  "futureQualification": "Independent source review and a separately admitted, current physical consumer/custody observation would still be required. No old consumer outcome is converted to PASS."
+}
