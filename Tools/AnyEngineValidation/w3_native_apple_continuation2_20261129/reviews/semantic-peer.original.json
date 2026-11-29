@@ -1,0 +1,59 @@
+{
+  "blockers": [],
+  "finalHelper": {
+    "bytes": 14856,
+    "path": "/workspace/scratch/ae335eba85e3/native-current-preparation-continuation-prepared3/after/native_closed_preparation.py",
+    "sha256": "50a85d2e0338d715416b36bf12efbfe525345662dfd3a9b98b28374aa59f06dc"
+  },
+  "finalProducer": {
+    "bytes": 48005,
+    "path": "/workspace/scratch/ae335eba85e3/native-current-preparation-continuation-prepared3/after/build_apple_runtime18.py",
+    "sha256": "987e37c84f754d0f80a3ce34c152544a177f6adf12ad8c7c9248b0e47cd3622f"
+  },
+  "findings": [
+    {
+      "finding": "The authenticated current source is already verified by the exact original root/materialization.json receipt and full4930 source-mode set. The only incompatible current-prior path was BUILD/native-source.tar.gz. Replacing it with equality of the authenticated predecessor sourceMaterializationReceiptSHA256 and already-verified current phase receipt preserves source provenance; neither source verification nor the retained base archive identity is removed.",
+      "materializationSHA256": "9f303de8d1d17c5f31d3af923ce369824ab35293fb313f766b2c81f35345585f",
+      "priorReceipt": {
+        "bytes": 58736,
+        "path": "/workspace/scratch/ae335eba85e3/native-c4-published-controls-binding-prepared1/actual-runtime1/mac-producer.receipt.original.json",
+        "sha256": "d979edb98292e9d8257ba6cb428a03fb702fa9291d77950f10abfcdaaeaf4576"
+      },
+      "topic": "Current archive mismatch"
+    },
+    {
+      "finding": "Empty owned/absent lists are initialized before NativeCommands. The unchanged adapter establishes no-child closed state and replaces these lists from actual owner observations for every command. First failure/FAIL and strict wrapper success predicates remain unchanged.",
+      "topic": "Zero-command failure closure"
+    },
+    {
+      "finding": "ROOT/evidence/receipt.json; tools/go plus gomobile/gobind; the copied go.work and go.work.sum; two prepared tantivy libraries; and the copied module-graph remain correctly bound to current predecessor. Historical resume flags and gateway proof reuse are still refused before these branches. Four fresh version reads precede the unchanged gateway as the first compiler.",
+      "topic": "Remaining current prior consumers"
+    },
+    {
+      "finding": "The original f6e4233f product observation is whole-exact. Only its three consumed evidence/workspace/temporary roles are explicitly mapped from continuation-1 to continuation-2 at both live absence checks. The eight actual product paths, physical checks, exclusive creation, complete126-input custody, resource policy and old failures remain unchanged.",
+      "topic": "Three namespace roles"
+    }
+  ],
+  "independentWholeByteProof": {
+    "bytes": 9838,
+    "path": "/workspace/scratch/ae335eba85e3/native-current-preparation-materialization-independent-peer1/whole-source-proof.json",
+    "sha256": "9e1c17d8d601d9af8a1b61cefa3c661f761b2c93da2ee3b6336cce5df63ba61a"
+  },
+  "reads": "O_NOATIME|O_NOFOLLOW throughout",
+  "scopeLimits": [
+    "Final five inactive plan/data followers are not yet included in this source-only seal.",
+    "No Mac operation, import, candidate invocation, test or compilation was performed by this peer.",
+    "Historical d979 and the new zero-command continuation failure remain FAIL; this correction is not runtime acceptance."
+  ],
+  "semanticCorrection": {
+    "bytes": 48005,
+    "path": "/workspace/scratch/ae335eba85e3/native-current-preparation-continuation-prepared3/semantic-correction/build_apple_runtime18.py",
+    "sha256": "45bfe162f79ded29799559124cf9068b053a3851fd67c61377a5aec221e0d0b8"
+  },
+  "sourceProof": {
+    "bytes": 13582,
+    "path": "/workspace/scratch/ae335eba85e3/native-current-preparation-continuation-prepared3/code-source-proof.json",
+    "sha256": "f4e5e2fa99e5bf189f0513be5d7016a30a024a9213bc24d8f9e0e89f7d79025f"
+  },
+  "status": "PASS_NARROW_SOURCE_CORRECTION_AND_NAMESPACE_PEER"
+}
