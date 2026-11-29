@@ -1,5 +1,6 @@
 import Foundation
 import HanlinHostContracts
+import HanlinPlatformContracts
 import PinkhaHanlinCore
 import PinkhaAnyHost
 
