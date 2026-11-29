@@ -1,0 +1,62 @@
+{
+  "schema": "otzaria.original-sdk-logging-resource-seal-observation/1",
+  "status": "OBSERVED_FAILED_ORIGINAL_SDK_PACKAGING",
+  "source_sha": "da507e711b67279a60c8a5ce1d5255cd35b64ef9",
+  "source_tree": "89e3696fab95c0ae25bcba98a12d591a96e2ea67",
+  "run_id": 46271970735,
+  "job_id": 141374679421,
+  "run_attempt": 1,
+  "producer_kind": "github-actions",
+  "original_framework_build": "PASS",
+  "external_consumer_build": "NOT_RUN",
+  "original_run_conclusion": "failure",
+  "retention": {
+    "release_id": 462283820,
+    "draft": true,
+    "asset_id": 808737733,
+    "bytes": 566799347,
+    "sha256": "581341a2e9b9e28cfdbf7551fd2678bd7cfef65161d70692fe0a202827486f69",
+    "index_sha256": "76f1317753e31719f1778a4bb328fec44f0b1fc00fbeb190575829de293bb2b9",
+    "verified_files": 2370,
+    "verified_bytes": 1661963130
+  },
+  "continuation_assessment_sha256": "7e524c454a6cd7a17b416ae4b19175174d8b25f5e5f44e21bb838827979073d4",
+  "compiler_graph_members_retained": 0,
+  "clang_export_members_retained": 0,
+  "framework": "Logging_35C93DA702091ECE_PackageProduct.framework",
+  "identifier": "swift-log.Logging",
+  "package": {
+    "identity": "swift-log",
+    "kind": "remoteSourceControl",
+    "location": "https://github.com/apple/swift-log.git",
+    "state": {
+      "revision": "96a2f8a0fa41e9e09af4585e2724c4e825410b91",
+      "version": "1.6.2"
+    }
+  },
+  "files": [
+    {
+      "path": "Info.plist",
+      "bytes": 763,
+      "sha256": "130b5930db0893b60d40e07ea9c5c6666d05d3726c4f6979d1c4c668e8c87c65"
+    },
+    {
+      "path": "Logging_35C93DA702091ECE_PackageProduct",
+      "bytes": 366680,
+      "sha256": "8d5e85298471c31f1a7a4e704e061caa3eeccfac1a5a3382f1fb74ac0ed51b5b"
+    }
+  ],
+  "diagnostic_sha256": "c3652016934dfb9c1405e9ba0faaa9950e1096fe0da1ee1978e612980787970e",
+  "strict_command": [
+    "codesign",
+    "--verify",
+    "--strict"
+  ],
+  "strict_returncode": 1,
+  "strict_stderr_suffix": ": code has no resources but signature indicates they must be present\n",
+  "strict_stderr_sha256": "9ab8d64a70b6fd2071d8401f800907271a38ee61d1c4dff3d06f8e040ea47a09",
+  "source_and_export_bytes_equal": true,
+  "seal_present": false,
+  "full_sdk_accepted": false,
+  "native_abi_rebuild_required": false
+}

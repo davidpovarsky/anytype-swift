@@ -28,7 +28,7 @@ from framework_products import consumer_project, export_products, inventory, ori
 from amplitude_simulator_signing import prepare_amplitude_simulator_export
 from anycrypto_simulator_signing import (NAME as ANYCRYPTO_NAME, EXECUTABLE as ANYCRYPTO_EXECUTABLE,
                                         diagnose_generated_package_exports, prepare_anycrypto_simulator_export)
-from observed_package_simulator_signing import (PROFILES as OBSERVED_PACKAGE_PROFILES,
+from hosted_package_simulator_signing import (PROFILES as OBSERVED_PACKAGE_PROFILES,
                                                prepare_observed_package_simulator_export)
 from pbx_source import require
 from framework_install_names import verify_framework_install_name, verify_consumer_install_name
@@ -396,6 +396,37 @@ def execute(args, receipt):
     exported_proof['files'] = inventory(exported)
     exported_proof['bytes'] = sum(item['bytes'] for item in exported_proof['files'].values())
     write(evidence / 'framework-distribution.json', exported_proof)
+    # Preserve actual compiler graphs/headers before packaging can fail.
+    # These are the unchanged original predicates, executed earlier.
+    sdk_path = command(['xcrun', '--sdk', 'iphonesimulator', '--show-sdk-path'], root, evidence,
+                       'actual-simulator-sdk-path', 30).strip()
+    graph_directory = evidence / 'actual-public-symbol-graphs'
+    command([sys.executable, str(root / 'Tools/OriginalEditor/collect_hosted_compiler_symbolgraphs.py'),
+             '--root', str(root), '--derived', str(derived), '--evidence', str(evidence),
+             '--sdk', sdk_path, '--output-dir', str(graph_directory)],
+            root, evidence, 'actual-target-public-symbol-graph', 120)
+    graphs = sorted(graph_directory.glob('*.symbols.json'))
+    require(graphs and (graph_directory / (TARGET + '.symbols.json')).is_file(),
+            'Actual public module graph is absent')
+    host_contract = json.loads((root / 'Tools/OriginalEditor/public_host_contract.json').read_text())
+    receipt['actual_public_surface'] = verify_public_surface(
+        [json.loads(path.read_text()) for path in graphs], root, host_contract=host_contract)
+    write(evidence / 'actual-public-surface.json', receipt['actual_public_surface'])
+    clang_collection = json.loads((evidence / 'compiler-symbolgraph-collection.json').read_text())
+    clang_proof = export_clang_declarations(
+        derived, exported, clang_collection, before, root / profile['package_resolved_path'])
+    write(evidence / 'clang-declaration-export.json', clang_proof)
+    receipt['original_clang_declarations'] = {
+        'module_map_count': len(clang_proof['module_maps']),
+        'header_root_count': len(clang_proof['header_search_paths']),
+        'declaration_file_count': len(clang_proof['files']),
+        'manifest_sha256': sha256(exported / 'SourceProvenance/ClangImportContext.json')}
+    clang_identity = {key: clang_proof[key] for key in (
+        'source_sha', 'run_id', 'run_attempt', 'original_package_lock_sha256')}
+    clang_identity['manifest_sha256'] = receipt['original_clang_declarations']['manifest_sha256']
+    exported_proof['files'] = inventory(exported)
+    exported_proof['bytes'] = sum(item['bytes'] for item in exported_proof['files'].values())
+    write(evidence / 'framework-distribution.json', exported_proof)
     diagnose_generated_package_exports(root, products, exported, evidence,
                                        exported_proof['frameworks'], before['head_sha'], command)
     dynamic = []
@@ -503,35 +534,6 @@ def execute(args, receipt):
     symbols = command(['nm', '-gU', str(original_binary)], root, evidence, 'original-framework-symbols', 60)
     require('AnytypeOriginalEditor' in symbols and not re.search(r'(?m)\s_main$', symbols),
             'Framework contains an app entrypoint or lacks its real module')
-    sdk_path = command(['xcrun', '--sdk', 'iphonesimulator', '--show-sdk-path'], root, evidence,
-                       'actual-simulator-sdk-path', 30).strip()
-    graph_directory = evidence / 'actual-public-symbol-graphs'
-    command([sys.executable, str(root / 'Tools/OriginalEditor/collect_hosted_compiler_symbolgraphs.py'),
-             '--root', str(root), '--derived', str(derived), '--evidence', str(evidence),
-             '--sdk', sdk_path, '--output-dir', str(graph_directory)],
-            root, evidence, 'actual-target-public-symbol-graph', 120)
-    graphs = sorted(graph_directory.glob('*.symbols.json'))
-    require(graphs and (graph_directory / (TARGET + '.symbols.json')).is_file(),
-            'Actual public module graph is absent')
-    host_contract = json.loads((root / 'Tools/OriginalEditor/public_host_contract.json').read_text())
-    receipt['actual_public_surface'] = verify_public_surface(
-        [json.loads(path.read_text()) for path in graphs], root, host_contract=host_contract)
-    write(evidence / 'actual-public-surface.json', receipt['actual_public_surface'])
-    clang_collection = json.loads((evidence / 'compiler-symbolgraph-collection.json').read_text())
-    clang_proof = export_clang_declarations(
-        derived, exported, clang_collection, before, root / profile['package_resolved_path'])
-    write(evidence / 'clang-declaration-export.json', clang_proof)
-    receipt['original_clang_declarations'] = {
-        'module_map_count': len(clang_proof['module_maps']),
-        'header_root_count': len(clang_proof['header_search_paths']),
-        'declaration_file_count': len(clang_proof['files']),
-        'manifest_sha256': sha256(exported / 'SourceProvenance/ClangImportContext.json')}
-    clang_identity = {key: clang_proof[key] for key in (
-        'source_sha', 'run_id', 'run_attempt', 'original_package_lock_sha256')}
-    clang_identity['manifest_sha256'] = receipt['original_clang_declarations']['manifest_sha256']
-    exported_proof['files'] = inventory(exported)
-    exported_proof['bytes'] = sum(item['bytes'] for item in exported_proof['files'].values())
-    write(evidence / 'framework-distribution.json', exported_proof)
     oracle = original_oracles(root, profile)
     write(evidence / 'independent-original-resource-oracles.json', oracle)
     consumer = work / 'external-consumer'

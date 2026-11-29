@@ -218,10 +218,7 @@ def execute(args, receipt, execution, descriptor, control):
     exported = work / 'distribution'
     exported_proof = export_products(products, exported, derived)
     original_notices(root, derived, exported, profile, before, receipt['dependencies'])
-    dynamic, install, seals = verify_frameworks(root, work, evidence, exported_proof, args.platform)
-    receipt['actual_framework_install_name'] = install
-    receipt['owned_export_signing'] = {'status': 'OWNED_ADHOC_PREREQUISITE_ONLY', 'count': len(seals),
-                                      'receipt_sha256': digest(evidence / 'owned-export-signing.json')}
+    # Preserve the original full compiler graphs/headers before export sealing.
     graph_dir = evidence / 'actual-public-symbol-graphs'
     collection = collect(root, derived, evidence, checked['sdk_path'], graph_dir, args.platform, context)
     graphs = [json.loads(p.read_text()) for p in sorted(graph_dir.glob('*.symbols.json'))]
@@ -236,6 +233,10 @@ def execute(args, receipt, execution, descriptor, control):
         'manifest_sha256': digest(exported / 'SourceProvenance/ClangImportContext.json')}
     clang_identity = {k: clang[k] for k in ['source_sha', 'run_id', 'run_attempt', 'original_package_lock_sha256']}
     clang_identity['manifest_sha256'] = receipt['original_clang_declarations']['manifest_sha256']
+    dynamic, install, seals = verify_frameworks(root, work, evidence, exported_proof, args.platform)
+    receipt['actual_framework_install_name'] = install
+    receipt['owned_export_signing'] = {'status': 'OWNED_ADHOC_PREREQUISITE_ONLY', 'count': len(seals),
+                                      'receipt_sha256': digest(evidence / 'owned-export-signing.json')}
     exported_proof.update(files=inventory(exported))
     exported_proof['bytes'] = sum(r['bytes'] for r in exported_proof['files'].values())
     write(evidence / 'framework-distribution.json', exported_proof)
