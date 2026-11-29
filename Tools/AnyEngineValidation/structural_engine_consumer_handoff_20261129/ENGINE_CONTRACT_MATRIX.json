@@ -1,0 +1,634 @@
+{
+  "schema": "pinkha-w1-w3-structural-engine-consumer-contract-matrix-v1",
+  "status": "IMMUTABLE_SOURCE_CONTRACT_METADATA_QUALIFIED_NATIVE56_AND_JOURNAL68_PENDING",
+  "purpose": "Handoff of the existing W1 engine and optional consumer interfaces. This artifact adds no application API, UI facade, adoption, compiler result, lease or feature grant.",
+  "endpoint": {
+    "repository": "davidpovarsky/anytype-swift",
+    "coherentCopyPlan": {
+      "gitBlob": "3f03cc41b10ce1dfeb4a9193bafe016cb217a357",
+      "bytes": 116121,
+      "sha256": "0d28afcf6a9aa1c8a2419ef0fd68efac1e4b3397f5509e2d6cfe1b7aac4c490b"
+    },
+    "combinedMap": {
+      "bytes": 393850,
+      "gitBlob": "b7fd27ae1e4dc17371d609f35ab0e26a17aa4492",
+      "sha256": "7b5c94e607f51234d0841103d07d66d8770c3fe2bb109e661a9bdd44d796b7f2"
+    },
+    "sdkMap": {
+      "bytes": 164235,
+      "gitBlob": "99c640567edea4134e0bea3eae2460353eb1e9b1",
+      "sha256": "beaab7a0f5f97d1dbcb3e0cbb526663ffc652c4df22fb0a8ac18c12773963425"
+    },
+    "moduleContext": {
+      "bytes": 8883,
+      "gitBlob": "90d96e335f303b0caea2b5ca22ddfa9d5299d24c",
+      "sha256": "c1a2c8cbec015167843743815112a308e44581f9efe1c2b19b17db617180da24"
+    },
+    "sourceMembership": {
+      "ANY": 897,
+      "SDK": 827,
+      "combined": 1724,
+      "logicalBytes": 18515062
+    },
+    "currentSourceModeIsProvenanceNotPhysicalCandidatePermission": true,
+    "metadataCarrier": {
+      "branch": "codex/chatgpt-wave15-w1-native56-metadata-source-20261129",
+      "head": "61c71e0139dc6c2e0e5dbb022c6f1ed48e2cfb98",
+      "prefix": "Tools/AnyEngineValidation/native_structural_native56_metadata_20261129/actual_metadata1"
+    },
+    "source9Carrier": {
+      "head": "21c90ccd756ff2b80fcc1e9a80df7e4c098c7f80",
+      "prefix": "Tools/AnyEngineValidation/structural_prepared_group_store_source_20261129"
+    },
+    "nativeSourceCarrier": {
+      "head": "f65d772fc177589852470e424dc950e16b45df65",
+      "prefix": "Tools/AnyEngineValidation/native_structural_editor_native_20261129"
+    },
+    "adoption": "Source composition only. Installed active maps, W3 final integration, W3 SDK894, and application feature flags are not changed or claimed byte-equal by this handoff."
+  },
+  "publicInterfaces": {
+    "contract": "pinkha-structural-editor-service-v2",
+    "ordinaryOptional": "space.StructuralEditorService",
+    "inverseOptional": "space.StructuralEditorInverseService",
+    "actualOwner": "internal/spaceimpl.objectService delegates through its actual parent Store; no caller-supplied authority callback.",
+    "methods": [
+      "ReadStructuralEditor",
+      "ReadStructuralEditorSource",
+      "CaptureStructuralEditorPreparation",
+      "PrepareStructuralEditorEpoch",
+      "CommitStructuralEditorEpoch",
+      "StructuralEditorEpochStatus",
+      "PrepareStructuralEditorGroup",
+      "CommitStructuralEditorGroup",
+      "StructuralEditorGroupStatus",
+      "ReadStructuralEditorInverse",
+      "CaptureStructuralEditorInversePreparation"
+    ],
+    "sourcePins": [
+      {
+        "bytes": 7348,
+        "gitBlob": "7a5477d5a125ec210867bffd86a69830bc4fccf1",
+        "path": ".runtime-artifacts/sdk-source/space/structural_editor.go",
+        "sha256": "e3724f0d53dda629fa32ebd2de041ec6339611892b8fd7723dafe5626d000f6c",
+        "winningOrdinal": 97
+      },
+      {
+        "bytes": 2544,
+        "gitBlob": "38ed38c3b80a351f3f6ba05320b0ab48340eb49d",
+        "path": ".runtime-artifacts/sdk-source/space/structural_editor_inverse.go",
+        "sha256": "5d0f7da67dccc697b14865dd328a2ee3cbe614557945bf199010f7aaa20acb21",
+        "winningOrdinal": 100
+      },
+      {
+        "bytes": 14301,
+        "gitBlob": "46aa2f4214a1a6afe8a224ba660f522b8cfe0111",
+        "path": ".runtime-artifacts/sdk-source/internal/spaceimpl/structural_editor.go",
+        "sha256": "fd97445cbddfb58162b47971dc10cf1960d832cfda0810eb4596832c9aa4986d",
+        "winningOrdinal": 94
+      },
+      {
+        "bytes": 4789,
+        "gitBlob": "4ef1e7b730b2b5a38bc74d7d9a8fd9a285cb9055",
+        "path": ".runtime-artifacts/sdk-source/internal/spaceimpl/structural_editor_inverse.go",
+        "sha256": "7b82de9057212293ede572d6af92c8dc2d53c1815e85dfa5e3d7e8d2bf316975",
+        "winningOrdinal": 101
+      },
+      {
+        "bytes": 14439,
+        "gitBlob": "5dbb21c37952c2a53d698d4837babf20731c19c6",
+        "path": ".runtime-artifacts/sdk-source/internal/spaceobjects/structural_editor.go",
+        "sha256": "bf0164aff8ee3adef722e1defa224096142f4de9bfb9c9bd76e6c323744eff68",
+        "winningOrdinal": 95
+      },
+      {
+        "bytes": 4334,
+        "gitBlob": "585b49760e579837ee4da442e81fbdc483714629",
+        "path": ".runtime-artifacts/sdk-source/internal/spaceobjects/structural_editor_inverse.go",
+        "sha256": "4796f0cde9fdd81450ae7b2e731e397512addb4309a38a361a4ec51019999733",
+        "winningOrdinal": 99
+      },
+      {
+        "bytes": 5900,
+        "gitBlob": "9d0d842b1349151aa9c1b94201c6e7bf449d8d7d",
+        "path": ".runtime-artifacts/sdk-source/internal/object/structural_editor_group_source.go",
+        "sha256": "2eea39ff72660a79f27e0fac59f1c47d5b287ff972330a64a80ae84db360f38c",
+        "winningOrdinal": 93
+      },
+      {
+        "bytes": 4318,
+        "gitBlob": "12bace18f203cefd62d767160bea54eea1691dcf",
+        "path": ".runtime-artifacts/sdk-source/internal/object/structural_editor_inverse.go",
+        "sha256": "8537ec91e885813432d09b28871c91a8b2cb9bcf4674a6cb64834138c1ab2689",
+        "winningOrdinal": 98
+      },
+      {
+        "bytes": 10822,
+        "gitBlob": "95f5a79d374a8f203cbd79712eed7adb34384f0d",
+        "path": ".runtime-artifacts/sdk-source/internal/object/structural_editor_projection.go",
+        "sha256": "7ac30a359b097414b5082d717ce436dca3e1d8c29b3a90039352feb3f9a76c89",
+        "winningOrdinal": 83
+      },
+      {
+        "bytes": 6807,
+        "gitBlob": "00a67412ccf250fc50c0ba27553728403fe3d076",
+        "path": ".runtime-artifacts/sdk-source/internal/object/structural_editor_replay.go",
+        "sha256": "361334c6af83588fec0effa52dbf5e8fa83e7f5dfe2bd0075be28625d78e6b49",
+        "winningOrdinal": 84
+      },
+      {
+        "bytes": 13734,
+        "gitBlob": "69b03145f15b2b62f16d401ba95b4863eec7c0f2",
+        "path": ".runtime-artifacts/sdk-source/internal/object/structural_editor_epoch.go",
+        "sha256": "b00d5cdd30d50625c388e4adc6bc6ab78f6bfec200913a26d9cb0d31a9a07ea5",
+        "winningOrdinal": 79
+      },
+      {
+        "bytes": 9688,
+        "gitBlob": "5bf9aff9a8e63ccb17d17650d5fcdd206a249c03",
+        "path": ".runtime-artifacts/sdk-source/internal/object/structural_editor_inline.go",
+        "sha256": "bac10dc670194aa2758f7dba04aafa9e5b94f30f679f471433235ba82590afd4",
+        "winningOrdinal": 59
+      }
+    ],
+    "dependencyPins": [
+      {
+        "bytes": 12383,
+        "gitBlob": "7d66abc23eb44fb272287bce9222b47a916ac2b9",
+        "path": ".runtime-artifacts/sdk-source/internal/migrationintent/structural_editor_group.go",
+        "sha256": "82bb2a1ef60e2f6789838ee8ca180528728072180c8a039b25fa5ba453b2c2e6",
+        "winningOrdinal": 71
+      },
+      {
+        "bytes": 30707,
+        "gitBlob": "6b74061ff9c6c001a7601d5ef6eea333f7ac68d5",
+        "path": ".runtime-artifacts/sdk-source/internal/object/structural_editor_group_prepared.go",
+        "sha256": "59aebe5ecccaac4d237f92907a3479d0488f5c35b32e7d5aee4bd7d812841195",
+        "winningOrdinal": 91
+      },
+      {
+        "bytes": 8457,
+        "gitBlob": "6ddaab62dd75674ea91a149c4d24382d4ff7025c",
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/structural_editor_projection.go",
+        "sha256": "aa8d2037b2a2131978416440e950f38dafd50c806c8a81f98b47a3c3cb49bd37",
+        "winningOrdinal": 75
+      },
+      {
+        "bytes": 7339,
+        "gitBlob": "d3ba96a020d682f93c8910a8b42164db57dc6a0e",
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/structural_editor_projection_replay.go",
+        "sha256": "5f8a68d292ab19ea930a7e5820ac235eebb465dc82e37e04d08f82cf61f57bf0",
+        "winningOrdinal": 76
+      },
+      {
+        "bytes": 19047,
+        "gitBlob": "b8cda7a88387668be3a126c84064eb39220a054f",
+        "path": ".runtime-artifacts/sdk-source/internal/object/structural_history.go",
+        "sha256": "a1abd9d80dae0b741170aad3c57d7ac8ba16c7b5a5e17617759bc2f4dd5dcfde",
+        "winningOrdinal": 86
+      },
+      {
+        "bytes": 19178,
+        "gitBlob": "1b6e1a38c0b9ac38ed50e380e373226bed2ce41d",
+        "path": ".runtime-artifacts/sdk-source/internal/structural/editor_lifecycle_fold.go",
+        "sha256": "c712b04380f316f915be5d0ae40a2a22d401146371f01eff702a956ac24a41e5",
+        "winningOrdinal": 87
+      },
+      {
+        "bytes": 12458,
+        "gitBlob": "080f03ca6950732dc9c0de08459fccace847257e",
+        "path": ".runtime-artifacts/sdk-source/internal/object/structural_editor_materialize.go",
+        "sha256": "deb2c8cbaf549fb541e4e8399305b11ad3bfd7f9dbab7ae58fccc6c7bf10123c",
+        "winningOrdinal": 62
+      },
+      {
+        "bytes": 11639,
+        "gitBlob": "f4ab595b6fc0a220ebce56d836fa341f027bf048",
+        "path": ".runtime-artifacts/sdk-source/internal/structural/editor_lifecycle.go",
+        "sha256": "8e16378c647ccacd5d6114f07f732d3c49f1ae0a2f709f4790567d291a812c7a",
+        "winningOrdinal": 68
+      },
+      {
+        "bytes": 11371,
+        "gitBlob": "fc53f3d691ff7d75a1f5fceaa2824f5d3d33dd48",
+        "path": ".runtime-artifacts/sdk-source/internal/object/structural_editor_seed.go",
+        "sha256": "aea242289fe20416d7f537972ddbbec6c73b7f4088f20cba5fa21380d38d9c1e",
+        "winningOrdinal": 64
+      },
+      {
+        "bytes": 718,
+        "gitBlob": "ecfa374805deae7e45e01a59cbfc155cbce0a87f",
+        "path": "internal/editor/structural_legacy_replay.go",
+        "sha256": "20e6848a4eaae5e89504a18b290d4238c5a4cd4fe95333e30a080f4f97c89ad9",
+        "winningOrdinal": 73
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "boundary": "Storage and current read",
+      "interfaces": [
+        "ReadStructuralEditor",
+        "ReadStructuralEditorSource"
+      ],
+      "definingBodies": [
+        "5dbb21c37952c2a53d698d4837babf20731c19c6",
+        "95f5a79d374a8f203cbd79712eed7adb34384f0d",
+        "6ddaab62dd75674ea91a149c4d24382d4ff7025c"
+      ],
+      "contract": "Actual Store Get/ColdRestore, native tree lock and deletion fence lead to a fresh authenticated current-history fold. Projection cells and head publish atomically. Returned rows, guards, values, writers, IDs and hashes are owned copies.",
+      "result": "CurrentSignedFrontierVerified, WholeGroupSemanticsVerified and AtomicallyPublished describe the returned observation. Provisional remains true and CurrentWriterLeaseGranted remains false.",
+      "limit": "Stored projection bytes or local sequence numbers do not establish current history or authorization. A later read or write must recapture its own current frontier."
+    },
+    {
+      "boundary": "Historical ACL, account and space",
+      "interfaces": [
+        "ReadStructuralEditor",
+        "ReadStructuralEditorInverse",
+        "CaptureStructuralEditorPreparation"
+      ],
+      "definingBodies": [
+        "69b03145f15b2b62f16d401ba95b4863eec7c0f2",
+        "00a67412ccf250fc50c0ba27553728403fe3d076",
+        "5dbb21c37952c2a53d698d4837babf20731c19c6"
+      ],
+      "contract": "Signed historical author and ACL-at-change admission are distinct from current local writer admission. Readers do not need the originating account's signer or private journal. Writes bind the actual Store generation, account, space, object, stable operation identity, epoch, seed, projection and native parents and recheck the current Store writer.",
+      "result": "A capture-time writer check is an observation, never an enduring lease. Reader independence does not bypass native scope, history, signature, deletion or dataset checks.",
+      "limit": "Caller-supplied account, StoreID, local position, journal content or receipt never substitutes for the actual owner."
+    },
+    {
+      "boundary": "Sync and protected replay",
+      "interfaces": [
+        "native replay",
+        "ReadStructuralEditor"
+      ],
+      "definingBodies": [
+        "b8cda7a88387668be3a126c84064eb39220a054f",
+        "00a67412ccf250fc50c0ba27553728403fe3d076",
+        "d3ba96a020d682f93c8910a8b42164db57dc6a0e"
+      ],
+      "contract": "The fixed signed native DataType must agree with editor_blocks, the versioned grammar and epoch before a protected group can become projection authority. Native CID/signature/author/ACL/plaintext/history joins and snapshot restrictions apply independently of a prepared local writer. Raw/logical/compressed bounds apply to the protected route.",
+      "result": "The actual iterator's next local position drives the atomic protected replay transaction. Whole-group refusals cannot partially install the group.",
+      "limit": "Ordinary earlier rows in a public replay may already have caught up before a later protected row refuses. This is not a whole-history rollback claim; ordinary and v1 routes retain their existing behavior."
+    },
+    {
+      "boundary": "Semantic anchors and binding lifecycle",
+      "interfaces": [
+        "StructuralEditorRead.Blocks",
+        "Bindings",
+        "Lineage",
+        "RetiredMarkers",
+        "UnavailableMarkers"
+      ],
+      "definingBodies": [
+        "5bf9aff9a8e63ccb17d17650d5fcdd206a249c03",
+        "fc53f3d691ff7d75a1f5fceaa2824f5d3d33dd48",
+        "080f03ca6950732dc9c0de08459fccace847257e",
+        "f4ab595b6fc0a220ebce56d836fa341f027bf048"
+      ],
+      "contract": "Canonical pinkha-anchor://v1 markers preserve exact space/object identity and marker UUID; returned positions use the defined UTF16 and contiguous-boundary semantics. Versioned groups create and retire bindings under whole guards. Materialization resolves active lineage without rewriting stored captured-parent cells.",
+      "result": "A valid empty document may retain an unavailable binding. UnavailableMarkers is distinct from RetiredMarkers and malformed topology. Permanent native deletion prevents resurrection while retaining the recorded identity/lineage semantics.",
+      "limit": "No URL normalization, cross-object rebinding, guessed split/merge behavior, keyboard adapter or W2 UI implementation is introduced by this handoff."
+    },
+    {
+      "boundary": "Durable prepared epoch and group",
+      "interfaces": [
+        "PrepareStructuralEditorEpoch",
+        "CommitStructuralEditorEpoch",
+        "StructuralEditorEpochStatus",
+        "PrepareStructuralEditorGroup",
+        "CommitStructuralEditorGroup",
+        "StructuralEditorGroupStatus"
+      ],
+      "definingBodies": [
+        "7d66abc23eb44fb272287bce9222b47a916ac2b9",
+        "6b74061ff9c6c001a7601d5ef6eea333f7ac68d5",
+        "46aa2f4214a1a6afe8a224ba660f522b8cfe0111"
+      ],
+      "contract": "Prepare does not append. The private immutable journal retains the first complete native envelope; retry and Status durability semantics are preserved. Commit independently rechecks current authority and appends at most that first durably reserved envelope.",
+      "result": "An uncertain result may include a receipt together with an error. Reconcile the same complete input and stable operation identity. NativeRecordObserved or stored-awaiting-current-read does not imply ProjectionQualified, a writer lease or globally final conflict acceptance.",
+      "limit": "Do not allocate a new operation merely to retry an uncertain append. Do not flatten the receipt/error pair or treat stored raw bytes as a certified current projection."
+    },
+    {
+      "boundary": "Engine-built exact Undo and Redo",
+      "interfaces": [
+        "ReadStructuralEditorInverse",
+        "CaptureStructuralEditorInversePreparation"
+      ],
+      "definingBodies": [
+        "12bace18f203cefd62d767160bea54eea1691dcf",
+        "585b49760e579837ee4da442e81fbdc483714629",
+        "4ef1e7b730b2b5a38bc74d7d9a8fd9a285cb9055",
+        "38ed38c3b80a351f3f6ba05320b0ab48340eb49d"
+      ],
+      "contract": "The engine derives the proposal from the actually applied signed group receipt retained in the authenticated current window. TargetChangeID names that native group. Exact prior writers/values and binding transitions remain in the proposal; a caller supplies no receipt authority.",
+      "result": "RetainedAppliedReceiptVerified may be true while CandidateSemanticsCheckedAtCapture and CurrentWriterLeaseGranted remain false. Preparation capture additionally checks the actual current Store owner, returns the complete existing GROUP input and reserves nothing.",
+      "limit": "An intervening edit, consumed receipt or permanent deletion can make the exact proposal refuse at Prepare/Commit. Cross-checkpoint Undo history, automatic retries and per-keystroke performance are not qualified."
+    }
+  ],
+  "consumerContract": {
+    "errors": [
+      "ErrStructuralEditorProtocol",
+      "ErrStructuralEditorUnavailable",
+      "StructuralEditorConflict (unwraps ErrStructuralEditorRejected)",
+      "ErrStructuralEditorInverseUnavailable",
+      "Original native error chains and uncertain receipt/error pairs remain preserved."
+    ],
+    "workflow": [
+      "Require the explicit service contract and optional interface; interface availability alone is not runtime activation.",
+      "Use a fresh verified current read as an observation. Preserve exact marker scope and typed unavailable/retired distinctions.",
+      "For a new write, capture the actual preparation source under one stable operation identity; supply owned closed group data and exact comparisons.",
+      "Use Prepare/Commit/Status without changing the complete input during uncertainty. Independently read the current signed state before presenting projection acceptance.",
+      "For Undo/Redo, obtain the engine-built inverse preparation input and pass it unchanged to the existing GROUP methods; preserve its old guards and typed refusal."
+    ],
+    "positionSemantics": "LocalAddSeq and LocalApplySeq are local data, never peer ordering or authorization. The new lifecycle-only counter path admits the exact nonnegative numeric domain through min(2^53, Go MaxInt); original ordinary routes/allocator are unchanged.",
+    "owners": {
+      "W1": "Engine source, exact bounded runtime owner and evidence.",
+      "W2": "Real editor/UI adapter contract and implementation; not supplied here.",
+      "W3": "Final composition/adoption, app integration and accepted capability decision.",
+      "Root": "Actual host dispatch, shared resource window and original-job qualification."
+    }
+  },
+  "evidence": {
+    "metadata": {
+      "qualification": {
+        "gitBlob": "d2dd2848d5fdbb835bac7bfca182eb35f7fdcd7d",
+        "bytes": 340750,
+        "sha256": "f33cb4a65f69a7c69dde615df5c11c75c092cd3c25d146c29df4b62a2c5da81b"
+      },
+      "records": 943,
+      "SDKTestVariants": 6,
+      "SDKSpace": 1,
+      "ANYDescriptions": 936,
+      "testMethodsRun": 0
+    },
+    "pureModelDerivation": {
+      "gitBlob": "31f7a5b6ba239fcbc0efcbb58b45900c2ffc8f30",
+      "bytes": 19417,
+      "sha256": "d2fb0e3fdc94af997d0ed1203fe218b7078ead11d00026b8d8e4f482bfe3d266"
+    },
+    "sourceResourceComponents": {
+      "gitBlob": "8a526e070a0151d2fb42ff8f1f6e4ea32c846e07",
+      "bytes": 3040,
+      "sha256": "de041cde28b3e166b59e595aa14e658518558d01823aca676f6f7fa942c83919"
+    },
+    "osUserActualSources": {
+      "gitBlob": "907f3efadbe88ae7e38bcc081642d959ad4bfa1f",
+      "bytes": 3757,
+      "sha256": "f6454f047ea0abe7c8b6e7bc507f62187947dd2dd21b0bd97228319b07ffd852"
+    },
+    "cohortRows": [
+      {
+        "id": "causal6",
+        "parents": 6,
+        "children": 0,
+        "events": 6,
+        "state": "QUALIFIED_SEPARATE_DELAYED_AUDIT",
+        "qualification": {
+          "gitBlob": "4063070ec91b4568658fd0c8eb63c9bf23a98a77",
+          "bytes": 18647,
+          "sha256": "61fd85c9af5738f19351653576984f40a3a3c1cd34ca0e1016cd5cd33e118b08"
+        },
+        "scope": "Six originally observed passes; separate delayed original job_a856097191fd qualifies retained evidence with zero Go/test replay. Both earlier failed original jobs remain failed."
+      },
+      {
+        "id": "journal68",
+        "parents": 8,
+        "children": 60,
+        "events": 68,
+        "state": "NOT_RUN",
+        "scope": "Current journal and metadata source scope; actual syntax-only evidence is separate."
+      },
+      {
+        "id": "native27",
+        "parents": 13,
+        "children": 14,
+        "events": 27,
+        "state": "NOT_RUN",
+        "command": "sdk-object34"
+      },
+      {
+        "id": "numeric13",
+        "parents": 5,
+        "children": 8,
+        "events": 13,
+        "state": "NOT_RUN",
+        "command": "sdk-crdt13"
+      },
+      {
+        "id": "any-editor6",
+        "parents": 1,
+        "children": 5,
+        "events": 6,
+        "state": "NOT_RUN",
+        "command": "any-editor6"
+      },
+      {
+        "id": "object-inverse7",
+        "parents": 2,
+        "children": 5,
+        "events": 7,
+        "state": "NOT_RUN",
+        "command": "sdk-object34"
+      },
+      {
+        "id": "any-inverse3",
+        "parents": 3,
+        "children": 0,
+        "events": 3,
+        "state": "NOT_RUN",
+        "command": "any-migrationnative3"
+      }
+    ],
+    "totalEvents": 130,
+    "qualifiedCausalEvents": 6,
+    "pendingJournalEvents": 68,
+    "pendingNativeEvents": 56,
+    "originalFailuresPreserved": true,
+    "syntaxIsNotTypecheckOrBehavior": true
+  },
+  "native56Harness": {
+    "status": "SOURCE_COMPONENTS_FROZEN_AGGREGATE_OWNER_AND_ACTUAL_ADMISSION_PENDING",
+    "sequence": {
+      "gitBlob": "adfe8ba1984ef808b0875f880386a898b40d51b7",
+      "bytes": 32845,
+      "sha256": "3bcf14201617e7a0955205b0388b9e8b7ff4ebc5ad51e9ddd881c5a9776a51fd"
+    },
+    "modelReader": {
+      "gitBlob": "b17d07b9ac1a1c0099c5b1cc7cdd54988b65ba9e",
+      "bytes": 54651,
+      "sha256": "a683c98d0197a71904b05f5ae093c9ccc6a17174a8d2d6aae003a4657a20838a"
+    },
+    "sourceCustody": {
+      "gitBlob": "2b7653df4b5721aee2151969b1f8e276d591b650",
+      "bytes": 28081,
+      "sha256": "bf00ef2bef761fdfca5b3244386d76dc4ff75205bd42b3bad5127fdb491b6cd6"
+    },
+    "resourceCustody": {
+      "gitBlob": "3717aad6bcafe9331c93e00b7a8a3c7f9529ebb8",
+      "bytes": 42440,
+      "sha256": "662aa3f87832b1241b7757052de7c586da273fc99e0071e93c5d40bdeee34966"
+    },
+    "deliberateUnboundBarrier": "FROZEN_BINDINGS=None",
+    "exactCommands": [
+      {
+        "id": "sdk-object34",
+        "moduleContext": "SDK",
+        "package": "github.com/anyproto/any-sync-sdk/internal/object",
+        "parentEvents": 15,
+        "childEvents": 19,
+        "logicalArguments": [
+          "test",
+          "-json",
+          "-x",
+          "-work",
+          "-count=1",
+          "-p",
+          "2",
+          "-parallel=1",
+          "-timeout=420s",
+          "-run",
+          "^(TestStructuralEditorEpochSignedReservationAndCurrentProjection|TestStructuralEditorEpochLostAppendReplyRetainsFirstEnvelope|TestStructuralEditorEpochColdReaderUsesHistoricalAuthority|TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar|TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes|TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch|TestStructuralEditorNativeGroupsKeepSemanticLineageThroughInverse|TestStructuralEditorNativeSemanticVetoRejectsWholeSignedGroup|TestStructuralEditorNativeHeaderBodyAndEpochMustAgree|TestStructuralEditorNativeCompressedGroupRefusesBeforeCodec|TestStructuralEditorNativePermanentDeleteStillWins|TestStructuralEditorNativeSnapshotGroupEnvelopeIsRefused|TestStructuralEditorNativeGroupNonrootSnapshotBaseIsRefused|TestStructuralEditorInverseSourceOwnsExactReceiptWithoutLocalWriter|TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects)$",
+          "github.com/anyproto/any-sync-sdk/internal/object"
+        ],
+        "cohorts": [
+          {
+            "name": "native27",
+            "parents": 13,
+            "children": 14,
+            "eventCount": 27,
+            "selectionAuthority": "fff02472bba4d7c7bdd0abe7218edd77fa15c8e9"
+          },
+          {
+            "name": "inverse7",
+            "parents": 2,
+            "children": 5,
+            "eventCount": 7,
+            "selectionAuthority": "5864f79a1124e092fc4785468db725c651839616"
+          }
+        ]
+      },
+      {
+        "id": "sdk-crdt13",
+        "moduleContext": "SDK",
+        "package": "github.com/anyproto/any-sync-sdk/internal/crdt",
+        "parentEvents": 5,
+        "childEvents": 8,
+        "logicalArguments": [
+          "test",
+          "-json",
+          "-x",
+          "-work",
+          "-count=1",
+          "-p",
+          "2",
+          "-parallel=1",
+          "-timeout=420s",
+          "-run",
+          "^(TestEditorReplayProjectionCannotAdoptReadAheadCachePosition|TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata|TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger|TestEditorReplayProjectionExactFloat64MetadataBoundary|TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain)$",
+          "github.com/anyproto/any-sync-sdk/internal/crdt"
+        ],
+        "cohorts": [
+          {
+            "name": "numeric13",
+            "parents": 5,
+            "children": 8,
+            "eventCount": 13,
+            "selectionAuthority": "ff741ec87af0affa972cb2d4a74847de1148a452"
+          }
+        ]
+      },
+      {
+        "id": "any-editor6",
+        "moduleContext": "ANY",
+        "package": "github.com/anyproto/any/internal/editor",
+        "parentEvents": 1,
+        "childEvents": 5,
+        "logicalArguments": [
+          "test",
+          "-json",
+          "-x",
+          "-work",
+          "-count=1",
+          "-p",
+          "2",
+          "-parallel=1",
+          "-timeout=420s",
+          "-run",
+          "^(TestStructuralLegacyReplayUsesActualStatelessEditor)$",
+          "github.com/anyproto/any/internal/editor"
+        ],
+        "cohorts": [
+          {
+            "name": "ANY-clone6",
+            "parents": 1,
+            "children": 5,
+            "eventCount": 6,
+            "selectionAuthority": "a6610c91aea1a4b69f52f4b3dc1bfc9a3d19ce13"
+          }
+        ]
+      },
+      {
+        "id": "any-migrationnative3",
+        "moduleContext": "ANY",
+        "package": "github.com/anyproto/any/internal/pinkha/migrationnative",
+        "parentEvents": 3,
+        "childEvents": 0,
+        "logicalArguments": [
+          "test",
+          "-json",
+          "-x",
+          "-work",
+          "-count=1",
+          "-p",
+          "2",
+          "-parallel=1",
+          "-timeout=420s",
+          "-run",
+          "^(TestStructuralEditorInverseServiceBuildsDurableUndoRedoAcrossColdStore|TestStructuralEditorInverseServiceKeepsReceiptGuardsAndPreservesNewerField|TestStructuralEditorInverseServiceCannotRestorePermanentNativeTarget)$",
+          "github.com/anyproto/any/internal/pinkha/migrationnative"
+        ],
+        "cohorts": [
+          {
+            "name": "ANY-inverse3",
+            "parents": 3,
+            "children": 0,
+            "eventCount": 3,
+            "selectionAuthority": "5864f79a1124e092fc4785468db725c651839616"
+          }
+        ]
+      }
+    ],
+    "resourceLimits": {
+      "rootFloorBytes": 2147483648,
+      "rootAdmissionReserveBytes": 33554432,
+      "developmentFloorBytes": 536870912,
+      "developmentAdmissionReserveBytes": 1207959552,
+      "ownedOutputCapBytes": 671088640,
+      "sharedCacheGrowthCapBytes": 536870912,
+      "memoryAdmissionBytes": 3221225472,
+      "mainSeconds": 900,
+      "finalSeconds": 90,
+      "outerSeconds": 1050,
+      "commandOwnerSeconds": 450,
+      "goMemoryLimit": "1GiB",
+      "goWorkers": 2,
+      "logCapBytes": 16777216
+    },
+    "currentMissing": [
+      "Concrete aggregate owner and model/sequence consumer joins.",
+      "Fresh complete source/external/tool input-byte and exact module-context admission.",
+      "Successful GNU retained-prefix continuation plus the exact os/user delta where required; reuse the shared net/runtime23 only after its genuine qualification.",
+      "Module-specific Cgo and shared-cache build/import/generated-input evidence; the pure-Go fresh-cache causal191 audit is not a native56 acceptance substitute.",
+      "Required original native/Swift/cache release and fresh unchanged resource gates.",
+      "Normal original runtime job, all four command closures and all 56 exact events, then complete final source/input/resource/receipt joins."
+    ],
+    "stagingInvariant": "No f9 call during STAGING. Require phase OWNED and source_stage_completed, and recheck complete current absolute-path anchors before every path-based f9 launch."
+  },
+  "reviewMethod": {
+    "twelveCurrentPublicStoreObjectBodiesWholeJoinedToCopyPlan": true,
+    "additionalDependenciesTakenFromExactCurrentWinningRows": true,
+    "allFourFrozenCommandSelectionsReusedWithoutNameOrAssertionChange": true,
+    "noSourceOrInstalledMapMutation": true,
+    "noHostCompilerOrTestAction": true
+  }
+}
