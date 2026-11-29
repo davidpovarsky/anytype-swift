@@ -1,0 +1,205 @@
+{
+  "schema": "pinkha-native56-mount-view-original-syntax-root-qualification-v1",
+  "status": "PASS_RECEIVED_SOURCE_SYNTAX_ONLY",
+  "binding": {
+    "wholeForwardInverse": true,
+    "oneSubject": {
+      "name": "native56_mount_view.py",
+      "gitBlob": "3fc57379e74400127a243f55227a1e3d042be5c5",
+      "bytes": 55860,
+      "sha256": "2ccc54d6b26d95dbeb8fe265b4544f151fc845ae3929f3e731fe90ad1a646cdc"
+    },
+    "worker": {
+      "gitBlob": "264884de465b9cb7e5fbaf20e2277823d406193f",
+      "bytes": 111849,
+      "sha256": "f338c8e3bc3c55574494259522d51a602670c3a527c784eed20eb10669e39e6f"
+    },
+    "bundle": {
+      "gitBlob": "19fb63bbc65acfd664eecc0e9de76cf3089a6e85",
+      "bytes": 74728,
+      "sha256": "fb4343dfa9ba791e3083d5e6dcb046386b9b507e771dd67cd8753933d33bfcbe"
+    },
+    "normalSource": "b3e18531565736323f1eebaf7b9baaf7dd49e436",
+    "normalEvidence": "bfcb092f538e2566ae9a5d39c51bfa6d65aad5c7"
+  },
+  "originalProvider": {
+    "gitBlob": "e2db42088c1d871c236f428afaf7718aa609ff34",
+    "bytes": 2982,
+    "sha256": "6e800a81c8fd4e4ccf4762e4e3a207405285894d313ba6a02509118841397f69"
+  },
+  "originalCompleteStdout": {
+    "gitBlob": "e45b3d9ad238123b2fcf70435a8c7d3f173f44a7",
+    "bytes": 2426,
+    "sha256": "d1f04038c70a6448e63a5e77a8bdb88e6a37cff40d7f154df449aae26d0b8743"
+  },
+  "providerFieldsObserved": {
+    "ok": true,
+    "returncode": 0,
+    "duration": 0.08,
+    "interpreter": "python3",
+    "cwd": "/mnt/development/projects",
+    "cleanup": true,
+    "command": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_aac88cb35c9c4ecca4bb2bc7527cbd0e/native56_mount_view_syntax.py"
+    ]
+  },
+  "scope": {
+    "parsedSourceCount": 1,
+    "verifiedBytes": 55860,
+    "warnings": 0,
+    "errors": 0,
+    "originalSourceExecuted": false,
+    "originalSourceImported": false,
+    "bytecodeRequested": false,
+    "targetFileIORequested": false,
+    "childProcessesRequested": 0,
+    "networkRequested": false,
+    "namespaceActionRequested": false,
+    "behavioralAcceptance": false
+  },
+  "limitsAndUsage": {
+    "absoluteSeconds": 10,
+    "addressSpace": {
+      "applied": [
+        268435456,
+        268435456
+      ],
+      "before": [
+        -1,
+        -1
+      ]
+    },
+    "addressSpaceCeilingBytes": 268435456,
+    "core": {
+      "applied": [
+        0,
+        0
+      ],
+      "before": [
+        0,
+        -1
+      ]
+    },
+    "cpu": {
+      "applied": [
+        8,
+        8
+      ],
+      "before": [
+        -1,
+        -1
+      ]
+    },
+    "cpuProcessLifetimeCeilingSeconds": 8,
+    "mainSeconds": 8,
+    "maximumAggregateSourceBytes": 665600,
+    "maximumBundleBytes": 921600,
+    "maximumOutputBytes": 24576,
+    "maximumParseWarnings": 1024,
+    "maximumSources": 16
+  },
+  "usageQualification": "The provider's process-lifetime maxRSS may include inherited or earlier provider activity. No fresh-worker, incremental peak, timeout-field or truncation-field claim is invented.",
+  "result": {
+    "bundle": {
+      "bytes": 74728,
+      "gitBlob": "19fb63bbc65acfd664eecc0e9de76cf3089a6e85",
+      "sha256": "fb4343dfa9ba791e3083d5e6dcb046386b9b507e771dd67cd8753933d33bfcbe"
+    },
+    "bytecodeCompilationRequested": false,
+    "childProcessesRequested": 0,
+    "elapsedSeconds": 0.02566219214349985,
+    "installationOrBehavioralAcceptance": false,
+    "limits": {
+      "absoluteSeconds": 10,
+      "addressSpace": {
+        "applied": [
+          268435456,
+          268435456
+        ],
+        "before": [
+          -1,
+          -1
+        ]
+      },
+      "addressSpaceCeilingBytes": 268435456,
+      "core": {
+        "applied": [
+          0,
+          0
+        ],
+        "before": [
+          0,
+          -1
+        ]
+      },
+      "cpu": {
+        "applied": [
+          8,
+          8
+        ],
+        "before": [
+          -1,
+          -1
+        ]
+      },
+      "cpuProcessLifetimeCeilingSeconds": 8,
+      "mainSeconds": 8,
+      "maximumAggregateSourceBytes": 665600,
+      "maximumBundleBytes": 921600,
+      "maximumOutputBytes": 24576,
+      "maximumParseWarnings": 1024,
+      "maximumSources": 16
+    },
+    "networkRequested": false,
+    "parseWarningCount": 0,
+    "parsedSourceCount": 1,
+    "parser": {
+      "api": "ast.parse",
+      "featureVersion": null,
+      "implementation": "cpython",
+      "mode": "exec",
+      "platform": "linux",
+      "pythonVersion": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+      "typeComments": false,
+      "warningPolicy": "Count up to1024; no warning source text emitted."
+    },
+    "processUsageAfter": {
+      "maxRSSScope": "Process-lifetime high-water observation, which may include inherited or earlier provider activity; not a fresh-worker or incremental peak.",
+      "maxRSSUnits": "KiB on Linux; native getrusage units otherwise",
+      "processLifetimeMaxRSSNative": 50824,
+      "processLifetimeSystemCPUSeconds": 0.017483,
+      "processLifetimeUserCPUSeconds": 0.041138
+    },
+    "processUsageBefore": {
+      "maxRSSScope": "Process-lifetime high-water observation, which may include inherited or earlier provider activity; not a fresh-worker or incremental peak.",
+      "maxRSSUnits": "KiB on Linux; native getrusage units otherwise",
+      "processLifetimeMaxRSSNative": 50824,
+      "processLifetimeSystemCPUSeconds": 0.014116,
+      "processLifetimeUserCPUSeconds": 0.028232
+    },
+    "results": [
+      {
+        "name": "native56_mount_view.py",
+        "parseWarningCount": 0,
+        "pin": {
+          "bytes": 55860,
+          "gitBlob": "3fc57379e74400127a243f55227a1e3d042be5c5",
+          "sha256": "2ccc54d6b26d95dbeb8fe265b4544f151fc845ae3929f3e731fe90ad1a646cdc"
+        },
+        "status": "SYNTAX_OK"
+      }
+    ],
+    "schema": "pinkha-received-python-syntax-observation-v1",
+    "sourceCount": 1,
+    "status": "PASS_RECEIVED_SOURCE_SYNTAX_ONLY",
+    "suppliedCodeExecuted": false,
+    "suppliedCodeImported": false,
+    "syntaxErrorCount": 0,
+    "targetFileReadsOrWritesRequested": false,
+    "verifiedSourceBytes": 55860,
+    "verifiedSourceCount": 1
+  }
+}
