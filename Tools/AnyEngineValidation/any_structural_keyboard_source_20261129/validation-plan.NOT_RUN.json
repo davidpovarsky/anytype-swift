@@ -1,0 +1,218 @@
+{
+  "status": "NOT_RUN",
+  "executionAuthorized": false,
+  "newNativeCohorts": [
+    {
+      "path": "internal/pinkha/migrationnative/structural_keyboard_store_test.go",
+      "methods": [
+        "TestStructuralDiscoveryActualANYStoreAbsenceActivationAndColdOpen",
+        "TestStructuralKeyboardActualANYStoreReturnBackspaceAndColdIntent",
+        "TestStructuralKeyboardActualANYStoreRefusesStaleUTF16AndForeignBinding",
+        "TestStructuralKeyboardActualANYStoreRefusesMarkedBindingsWithoutLoss"
+      ],
+      "buildTag": null
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/object/structural_editor_discovery_test.go",
+      "methods": [
+        "TestStructuralDiscoveryRejectsCompetingSignedEpochWithoutPublication",
+        "TestStructuralDiscoveryRejectsMalformedSignedEpochAndCancelledOwner"
+      ],
+      "buildTag": null
+    },
+    {
+      "path": "internal/server/handlers_pinkha_structural_test.go",
+      "methods": [
+        "TestStructuralHTTPRejectsIncompleteDuplicateAndAliasedInputs",
+        "TestStructuralHTTPPreservesNativeReceiptAlongsideError",
+        "TestStructuralHTTPActualBoundEngineActivationKeyboardAndReadback"
+      ],
+      "buildTag": null
+    },
+    {
+      "path": "internal/server/handlers_pinkha_structural_bridge_test.go",
+      "methods": [
+        "TestStructuralKeyboardRealSwiftHTTPBridge"
+      ],
+      "buildTag": "pinkha_structural_http_bridge"
+    }
+  ],
+  "newSwiftCohorts": [
+    {
+      "path": "Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyStructuralKeyboardContractTests.swift",
+      "suites": [
+        "AnyStructuralKeyboardContractTests",
+        "AnyStructuralIntentJournalTests"
+      ],
+      "methods": [
+        "testUTF16AndIMEAreCheckedBeforeAnOperationCanBeSent",
+        "testTypedMarkupIsRetainedAsUnsupportedInsteadOfSilentlyChangingItsDisplay",
+        "testAppliedOutcomeDoesNotClearLaterDifferentTextOrInventABirth",
+        "testBoundaryJoinRequiresTheActualConsumedRowAndBothFrozenDrafts",
+        "testNativeErrorAndObservedReceiptRemainDistinctFromProjectionSuccess",
+        "testWholeInputAndEffectErrorSurviveColdJournalOpenWithoutASecondOperation",
+        "testFirstInputAndTerminalDecisionCannotBeRewritten"
+      ],
+      "conditionalCompilation": [
+        "#if DEBUG && canImport(Darwin)"
+      ]
+    },
+    {
+      "path": "Modules/PinkhaAnyEngine/Tests/PinkhaAnyEngineTests/AnyStructuralBoundRouteTests.swift",
+      "suites": [
+        "AnyStructuralBoundRouteTests"
+      ],
+      "methods": [
+        "testOnlyExactStructuralRolesAreAdmittedUnderTheExistingRunBinding"
+      ],
+      "conditionalCompilation": []
+    },
+    {
+      "path": "Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyStructuralUIKitBoundaryTests.swift",
+      "suites": [
+        "AnyStructuralUIKitBoundaryTests"
+      ],
+      "methods": [
+        "testReturnAndLeadingBackspaceUseOptionalBoundariesWithoutLocalMutation",
+        "testMarkedCompositionNeverDispatchesAStructuralBoundary",
+        "testUnregisteredOrdinaryTextViewKeepsItsOriginalReturnBehavior"
+      ],
+      "conditionalCompilation": [
+        "#if canImport(UIKit)"
+      ]
+    },
+    {
+      "path": "Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeStructuralKeyboardHTTPTests.swift",
+      "suites": [
+        "NativeStructuralKeyboardHTTPTests"
+      ],
+      "methods": [
+        "testActualNativeActivationLostACKInverseAndColdDiscovery"
+      ],
+      "conditionalCompilation": [
+        "#if DEBUG && PINKHA_STRUCTURAL_HTTP_ACCEPTANCE && canImport(Darwin)"
+      ]
+    }
+  ],
+  "originalAcceptanceReuse": "Only unchanged source/contract provenance; no old passing editor/DATA test is credited as this new HTTP/UI bridge acceptance.",
+  "originalTargets": {
+    "host": "Modules/PinkhaAnyHost/Package.swift :: PinkhaAnyHostTests",
+    "engine": "Modules/PinkhaAnyEngine/Package.swift :: PinkhaAnyEngineTests",
+    "ui": "Modules/PinkhaAnyUI/Package.swift :: PinkhaAnyUITests"
+  },
+  "proposedFocusedArgv": [
+    {
+      "cwdRole": "ANY current .runtime-artifacts/sdk-source",
+      "argv": [
+        "go",
+        "test",
+        "-count=1",
+        "./internal/object",
+        "-run",
+        "^TestStructuralDiscovery(RejectsCompetingSignedEpochWithoutPublication|RejectsMalformedSignedEpochAndCancelledOwner)$"
+      ],
+      "prerequisite": "Root-owned actual Go1.27.4/current source and original disposable fixture"
+    },
+    {
+      "cwdRole": "ANY current root",
+      "argv": [
+        "go",
+        "test",
+        "-count=1",
+        "./internal/pinkha/migrationnative",
+        "-run",
+        "^TestStructural(DiscoveryActualANYStoreAbsenceActivationAndColdOpen|KeyboardActualANYStoreReturnBackspaceAndColdIntent|KeyboardActualANYStoreRefusesStaleUTF16AndForeignBinding|KeyboardActualANYStoreRefusesMarkedBindingsWithoutLoss)$"
+      ],
+      "prerequisite": "Original qualified local network services and source-exact current SDK/workspace"
+    },
+    {
+      "cwdRole": "ANY current root",
+      "argv": [
+        "go",
+        "test",
+        "-count=1",
+        "./internal/server",
+        "-run",
+        "^TestStructuralHTTP(RejectsIncompleteDuplicateAndAliasedInputs|PreservesNativeReceiptAlongsideError|ActualBoundEngineActivationKeyboardAndReadback)$"
+      ],
+      "prerequisite": "Original staged local.yml; no selected fixture skip"
+    },
+    {
+      "cwdRole": "Anytype reviewed checkout",
+      "argv": [
+        "swift",
+        "test",
+        "--package-path",
+        "Modules/PinkhaAnyHost",
+        "--filter",
+        "AnyStructuralKeyboardContractTests|AnyStructuralIntentJournalTests"
+      ],
+      "prerequisite": "Existing genuine selected package/dependency/toolchain trace"
+    },
+    {
+      "cwdRole": "Anytype reviewed checkout",
+      "argv": [
+        "swift",
+        "test",
+        "--package-path",
+        "Modules/PinkhaAnyEngine",
+        "--filter",
+        "AnyStructuralBoundRouteTests"
+      ],
+      "prerequisite": "Existing genuine selected package/dependency/toolchain trace"
+    }
+  ],
+  "ui": {
+    "target": "PinkhaAnyUITests",
+    "suite": "AnyStructuralUIKitBoundaryTests",
+    "platform": "Actual iOS UIKit runner only",
+    "xcodebuildInvocation": null,
+    "reason": "Reuse Root's original admitted App/UI build route; no guessed scheme/destination or Mac test credit."
+  },
+  "realHTTPBridge": {
+    "native": {
+      "cwdRole": "ANY current root",
+      "argv": [
+        "go",
+        "test",
+        "-count=1",
+        "-tags",
+        "pinkha_structural_http_bridge",
+        "./internal/server",
+        "-run",
+        "^TestStructuralKeyboardRealSwiftHTTPBridge$"
+      ]
+    },
+    "swift": {
+      "cwdRole": "Anytype reviewed checkout",
+      "argv": [
+        "swift",
+        "test",
+        "--package-path",
+        "Modules/PinkhaAnyHost",
+        "-Xswiftc",
+        "-DPINKHA_STRUCTURAL_HTTP_ACCEPTANCE",
+        "--filter",
+        "NativeStructuralKeyboardHTTPTests/testActualNativeActivationLostACKInverseAndColdDiscovery"
+      ]
+    },
+    "environment": [
+      "PINKHA_STRUCTURAL_HANDSHAKE",
+      "PINKHA_STRUCTURAL_RESULT"
+    ],
+    "deadlineSeconds": 300,
+    "owner": "Must reuse original owned dual-process bridge lifecycle; explicit fresh evidence paths and final positive closure. Not dispatched or authored as an unbounded shell background sequence.",
+    "productionCapabilityRemainsFalse": true,
+    "actualExpectedOperations": "Activation seed/epoch, Return once despite lost successful commit ACK, read-only reconciliation, join, native receipt Undo/Redo, fresh client without epoch journal, owner revocation",
+    "independentNativeAssertions": "Exactly four group commit deliveries and one actual dropped successful ACK; each signed outcome, current projection, nonce and whole handshake hash."
+  },
+  "remainingGaps": [
+    "All new sources have not been compiled or run.",
+    "The UIKit tests exercise actual input boundary/IME callbacks; they do not substitute for mounted full-App real native acceptance.",
+    "The new Host unreserved-admission conflict path has exact original status/typed-conflict source joins but is not independently exercised by the real bridge's happy reconciliation path.",
+    "Initial keyboard support refuses rich/marked paragraphs, semantic bindings, incompatible sibling fields, or consumed rows with children; no full rich editor acceptance.",
+    "Unsubmitted structural drafts are bounded account/Space process recovery, not a process-persistent draft log. Submitted native inputs and ACKs use the protected persistent journal.",
+    "Writer-side cold discovery does not claim read-only principal support.",
+    "No runtime binary, final source manifest, x86_64/Invocation ABI, or producer acceptance is inferred."
+  ]
+}

@@ -1,0 +1,747 @@
+[
+  {
+    "path": "Modules/PinkhaAnyEngine/Sources/PinkhaAnyEngine/AnyNativeAccountRunBinding.swift",
+    "kind": "ANYTYPE_CONSUMER",
+    "operation": "EXACT_FORWARD_AND_REVERSE",
+    "offsetUnits": "UTF16_CODE_UNITS",
+    "before": {
+      "bytes": 5894,
+      "sha256": "feaa72f272b371e802146f7972e0df160432d517e00103e58018b722f34ef621",
+      "gitBlob": "a362548e6f4f05de21d55eb7ad7bd2e9657167ba"
+    },
+    "after": {
+      "bytes": 7031,
+      "sha256": "d9e6b6bacc98c4884c8d2fa1f399e1d3f41e0c3eaf2433145c4641ff642239d4",
+      "gitBlob": "95bf712cd4a200a86f9b0cb01e532a956b3bf329"
+    },
+    "splices": [
+      {
+        "beforeOffset": 4076,
+        "afterOffset": 4076,
+        "beforeLine": 85,
+        "afterLine": 85,
+        "before": "        guard settings || localProperty || isRenditionRoute(method: method, path: path) else {\n",
+        "after": "        guard settings || localProperty || isRenditionRoute(method: method, path: path)\n            || isStructuralRoute(method: method, path: path) else {\n"
+      },
+      {
+        "beforeOffset": 5392,
+        "afterOffset": 5453,
+        "beforeLine": 108,
+        "afterLine": 109,
+        "before": "",
+        "after": "    }\n\n    /// Exact dedicated native routes only. An older binary refuses these;\n    /// ordinary editor POST/PATCH is never a structural fallback.\n    static func isStructuralRoute(method: String, path: [String]) -> Bool {\n        guard path.allSatisfy({ !$0.isEmpty && $0 != \".\" && $0 != \"..\" && !$0.utf8.contains(0) }),\n              (9...10).contains(path.count),\n              Array(path.prefix(4)) == [\"v1\", \"pinkha\", \"bound\", \"spaces\"],\n              path[5] == \"objects\", path[7] == \"structural\" else { return false }\n        let role = path.dropFirst(8).joined(separator: \"/\")\n        if method == \"GET\" { return role == \"capabilities\" }\n        guard method == \"POST\" else { return false }\n        return [\"discover\", \"read\", \"source\", \"capture\",\n                \"activation/capture\", \"activation/prepare\", \"activation/commit\", \"activation/status\",\n                \"epoch/prepare\", \"epoch/commit\", \"epoch/status\",\n                \"keyboard/capture\", \"group/prepare\", \"group/commit\", \"group/status\",\n                \"inverse/read\", \"inverse/capture\"].contains(role)\n"
+      }
+    ]
+  },
+  {
+    "path": "Modules/PinkhaAnyEngine/Sources/PinkhaAnyEngine/AnyHTTPClient.swift",
+    "kind": "ANYTYPE_CONSUMER",
+    "operation": "EXACT_FORWARD_AND_REVERSE",
+    "offsetUnits": "UTF16_CODE_UNITS",
+    "before": {
+      "bytes": 34758,
+      "sha256": "950cb9d1f6eed968d67df8edccc0b97f1c85a2318cadd760208a02e5054ff8d3",
+      "gitBlob": "1a7d67ceec8857f56461b55d51f05a227a366ced"
+    },
+    "after": {
+      "bytes": 35827,
+      "sha256": "2104434df1c528ae7d8b62137b957d7dde41f6eb197583ef79a41b1537d17415",
+      "gitBlob": "6e275c38f46d624aae22c05b4add01fae99ca2a4"
+    },
+    "splices": [
+      {
+        "beforeOffset": 8213,
+        "afterOffset": 8213,
+        "beforeLine": 164,
+        "afterLine": 164,
+        "before": "",
+        "after": "    /// Return the actual bound response before any later lifetime await. The\n    /// structural owner journals an ACK before the session's delivery fence.\n    public func requestStructuralJSON(\n        method: String, path: [String], body: AnyJSON? = nil,\n        binding: AnyNativeAccountRunBinding,\n        authorize: @escaping @Sendable () async throws -> Void\n    ) async throws -> AnyJSON {\n        guard AnyNativeAccountRunBinding.isStructuralRoute(method: method, path: path),\n              (method == \"GET\" && body == nil) || (method == \"POST\" && body != nil) else {\n            throw AnyEngineError.invalidOperation(\"structural native route\")\n        }\n        if let body {\n            guard try JSONEncoder().encode(body).count <= 1 << 20 else { throw AnyEngineError.readLimit }\n        }\n        try await requireNativeAccountRun(binding)\n        try await authorize(); try Task.checkCancellation()\n        return try await rawResponse(method: method, path: path, body: body,\n            maximumResponseBytes: 16 << 20, nativeBinding: binding).body\n    }\n\n"
+      }
+    ]
+  },
+  {
+    "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralEditorContract.swift",
+    "kind": "ANYTYPE_CONSUMER",
+    "operation": "CREATE_ONLY",
+    "offsetUnits": "UTF16_CODE_UNITS",
+    "before": null,
+    "after": {
+      "bytes": 17685,
+      "sha256": "000cfe068b2dd164b7a2f7a6dffd611e4986ef6139a1c962ad196d4a6b661f98",
+      "gitBlob": "55389c54dfc3670bd2d28656e0dfe2c143a8dc73"
+    },
+    "splices": []
+  },
+  {
+    "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralIntentJournal.swift",
+    "kind": "ANYTYPE_CONSUMER",
+    "operation": "CREATE_ONLY",
+    "offsetUnits": "UTF16_CODE_UNITS",
+    "before": null,
+    "after": {
+      "bytes": 21153,
+      "sha256": "b2d5f3a60bc9a90b988374d29b086d824d8cb8fbbb6e9bede9abed4a390f52aa",
+      "gitBlob": "a005cc792604ca41b82cb29aa356a75e2c587d45"
+    },
+    "splices": []
+  },
+  {
+    "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralDocumentStore.swift",
+    "kind": "ANYTYPE_CONSUMER",
+    "operation": "CREATE_ONLY",
+    "offsetUnits": "UTF16_CODE_UNITS",
+    "before": null,
+    "after": {
+      "bytes": 33622,
+      "sha256": "b34ac0c8caa5d0520326e8abb02ace001733c2704d95ad99a2c90986b956c681",
+      "gitBlob": "6091ad0a146395904295da8b0f632bd929cfe404"
+    },
+    "splices": []
+  },
+  {
+    "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyStructuralEditorPresentation.swift",
+    "kind": "ANYTYPE_CONSUMER",
+    "operation": "CREATE_ONLY",
+    "offsetUnits": "UTF16_CODE_UNITS",
+    "before": null,
+    "after": {
+      "bytes": 14496,
+      "sha256": "fe2204b9f5c1185ad6f985a752fa9e4f4f1308e9473209bcef51b23af2713fc7",
+      "gitBlob": "647ea0ff8d1c08fed70f0a7bb557e9372fd3e137"
+    },
+    "splices": []
+  },
+  {
+    "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyUIFoundationCapabilities.swift",
+    "kind": "ANYTYPE_CONSUMER",
+    "operation": "EXACT_FORWARD_AND_REVERSE",
+    "offsetUnits": "UTF16_CODE_UNITS",
+    "before": {
+      "bytes": 4129,
+      "sha256": "074c9a58305af8362d17beb0bf61eadc13467c74c98d34224537c5134c88f373",
+      "gitBlob": "dc51cc4ae3251a77c007b9a994ce8ede289da509"
+    },
+    "after": {
+      "bytes": 4580,
+      "sha256": "2ae5e65ac8fd4de7a05db8f3a85149ab95dac8dc32c98aeeb115c205b4ac629f",
+      "gitBlob": "66d36ecdb8a66c48821efeb1fb8849e468d58390"
+    },
+    "splices": [
+      {
+        "beforeOffset": 477,
+        "afterOffset": 477,
+        "beforeLine": 17,
+        "afterLine": 17,
+        "before": "",
+        "after": "    /// Absent in every previously accepted runtime. This requires a future\n    /// source-bound native/HTTP/UI acceptance; availability alone is insufficient.\n    public let structuralKeyboardQualified: Bool\n"
+      },
+      {
+        "beforeOffset": 3253,
+        "afterOffset": 3462,
+        "beforeLine": 55,
+        "afterLine": 58,
+        "before": "",
+        "after": "        let structural = response[\"structuralKeyboardQualified\"]?.integer ?? 0\n        guard structural == 0 || structural == 1 else { throw AnyUIActivationError.incompatibleSchema }\n        self.structuralKeyboardQualified = structural == 1\n"
+      }
+    ]
+  },
+  {
+    "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeLibraryRecovery.swift",
+    "kind": "ANYTYPE_CONSUMER",
+    "operation": "EXACT_FORWARD_AND_REVERSE",
+    "offsetUnits": "UTF16_CODE_UNITS",
+    "before": {
+      "bytes": 9956,
+      "sha256": "2abe0317ede786772c8fb1f427f476d24605031fb7f929394f548cd9196e1155",
+      "gitBlob": "dfaed11629ffaef0f188cd3be2bad11d076f8dd2"
+    },
+    "after": {
+      "bytes": 12486,
+      "sha256": "6b1731a2cb51bf8f336d94713b3213d779753437dddf7c431b160bc8b28a3916",
+      "gitBlob": "4f2e0927021c023571b98d14eaa2595efeea059e"
+    },
+    "splices": [
+      {
+        "beforeOffset": 6875,
+        "afterOffset": 6875,
+        "beforeLine": 133,
+        "afterLine": 133,
+        "before": "",
+        "after": "    @ObservationIgnored private var structuralDrafts: [String: AnyJSON] = [:]\n    @ObservationIgnored private var structuralSizes: [String: Int] = [:]\n    @ObservationIgnored private var structuralJournal: AnyStructuralIntentJournal?\n    @ObservationIgnored private var structuralJournalOpening: Task<AnyStructuralIntentJournal, Error>?\n    @ObservationIgnored private var structuralNetworkID: String?\n"
+      },
+      {
+        "beforeOffset": 7049,
+        "afterOffset": 7451,
+        "beforeLine": 138,
+        "afterLine": 143,
+        "before": "    /// Only attachment caller intents use protected process-persistent storage.\n",
+        "after": "    /// Attachment and structural caller intents use separate protected journals.\n"
+      },
+      {
+        "beforeOffset": 7786,
+        "afterOffset": 8189,
+        "beforeLine": 152,
+        "afterLine": 157,
+        "before": "",
+        "after": "    /// One account/Space recovery owner holds the journal's exclusive file\n    /// lock. Mounted documents share that owner; run restarts retain inputs.\n    func structuralIntentJournal(networkID: String) async throws -> AnyStructuralIntentJournal {\n        if let old = structuralNetworkID, !old.utf8.elementsEqual(networkID.utf8) {\n            throw AnyNativeRecoveryError.wrongWorkspace\n        }\n        structuralNetworkID = networkID\n        if let structuralJournal { return structuralJournal }\n        let opening: Task<AnyStructuralIntentJournal, Error>\n        if let old = structuralJournalOpening { opening = old }\n        else {\n            let workspace = workspace\n            opening = Task { try await AnyStructuralIntentJournal.open(workspace: workspace, networkID: networkID) }\n            structuralJournalOpening = opening\n        }\n        let journal = try await opening.value\n        structuralJournal = journal; structuralJournalOpening = nil\n        return journal\n    }\n\n    func structuralDraft(_ objectID: String) -> AnyJSON? { structuralDrafts[objectID] }\n\n    func validateStructuralDraft(_ value: AnyJSON, objectID: String) throws {\n        guard AnyEditorBlock.validID(objectID), let rows = value[\"drafts\"]?.array, rows.count <= 2048 else {\n            throw AnyNativeRecoveryError.invalidSnapshot\n        }\n        let size = try JSONEncoder().encode(value).count\n        let total = sizes.values.reduce(0, +)\n            + structuralSizes.filter { $0.key != objectID }.values.reduce(0, +) + size\n        let objectIDs = Set(documents.keys).union(structuralDrafts.keys).union([objectID])\n        guard objectIDs.count <= Self.maximumDocuments, total <= Self.maximumBytes else {\n            throw AnyNativeRecoveryError.capacityExceeded\n        }\n    }\n\n    func saveStructuralDraft(_ value: AnyJSON, objectID: String) throws {\n        try validateStructuralDraft(value, objectID: objectID)\n        structuralDrafts[objectID] = value\n        structuralSizes[objectID] = try JSONEncoder().encode(value).count\n    }\n\n"
+      },
+      {
+        "beforeOffset": 9046,
+        "afterOffset": 11498,
+        "beforeLine": 178,
+        "afterLine": 224,
+        "before": "        guard documents[snapshot.objectID] != nil || documents.count < Self.maximumDocuments,\n",
+        "after": "            + structuralSizes.values.reduce(0, +)\n        guard Set(documents.keys).union(structuralDrafts.keys).union([snapshot.objectID]).count <= Self.maximumDocuments,\n"
+      }
+    ]
+  },
+  {
+    "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyDocumentPresentation.swift",
+    "kind": "ANYTYPE_CONSUMER",
+    "operation": "EXACT_FORWARD_AND_REVERSE",
+    "offsetUnits": "UTF16_CODE_UNITS",
+    "before": {
+      "bytes": 79980,
+      "sha256": "c955e2dea6c8805828b56b17fea42c297011e91532471a7aa0338539acdc35db",
+      "gitBlob": "17d6f135a124b825efb08c86d0d9173e6e63698c"
+    },
+    "after": {
+      "bytes": 87614,
+      "sha256": "c372ddcefca978b723a7686c6291fe8f566aff6fab415d203bc7818bee4324e8",
+      "gitBlob": "e67513280d473e9efecaa4ef75d2c53be900a968"
+    },
+    "splices": [
+      {
+        "beforeOffset": 1741,
+        "afterOffset": 1741,
+        "beforeLine": 61,
+        "afterLine": 61,
+        "before": "",
+        "after": "    public private(set) var structuralEditor: AnyStructuralEditorPresentation?\n    public private(set) var structuralChecking = false\n    public private(set) var structuralDiscoveryBlocked = false\n    private var structuralCheckedOwner: UUID?\n    private var structuralScopeID = UUID()\n    private var structuralWasObserved = false\n"
+      },
+      {
+        "beforeOffset": 13175,
+        "afterOffset": 13507,
+        "beforeLine": 241,
+        "afterLine": 247,
+        "before": "    public var canMutate: Bool { isMounted && lifetime.isActive && canWrite && !isNavigating && !requiresDraftReview && !isComposing && !isCreatingTextAnchor && !isApplyingMiniApps && surface?.isForegroundMounted == true }\n    public var hasPendingEdits: Bool { !drafts.isEmpty || !unmappedDrafts.isEmpty || isComposing || saving }\n",
+        "after": "    public var canMutate: Bool { !blocksLegacyStructuralAccess && isMounted && lifetime.isActive && canWrite && !isNavigating && !requiresDraftReview && !isComposing && !isCreatingTextAnchor && !isApplyingMiniApps && surface?.isForegroundMounted == true }\n    public var hasPendingEdits: Bool {\n        !drafts.isEmpty || !unmappedDrafts.isEmpty || isComposing || saving ||\n            structuralEditor?.hasDrafts == true || structuralEditor?.hasPending == true || structuralEditor?.busy == true\n    }\n    public var canMountStructuralSurface: Bool { capabilities.structuralKeyboardQualified }\n    public var blocksLegacyStructuralAccess: Bool {\n        structuralEditor != nil || structuralChecking || structuralDiscoveryBlocked || structuralWasObserved ||\n            (canMountStructuralSurface && structuralCheckedOwner != epoch)\n    }\n    public var canBeginStructuralActivation: Bool {\n        canMountStructuralSurface && canMutate && !hasPendingEdits && !isLoading && personalNavigation != nil\n    }\n"
+      },
+      {
+        "beforeOffset": 14768,
+        "afterOffset": 15775,
+        "beforeLine": 268,
+        "afterLine": 285,
+        "before": "        torah.activateDocument()\n",
+        "after": "        if !blocksLegacyStructuralAccess { torah.activateDocument() }\n"
+      },
+      {
+        "beforeOffset": 18075,
+        "afterOffset": 19119,
+        "beforeLine": 338,
+        "afterLine": 355,
+        "before": "",
+        "after": "        if canMountStructuralSurface {\n            guard isMounted else { return } // The outer UIKit owner mounts before cold discovery.\n            if structuralEditor != nil { return }\n            if structuralCheckedOwner != epoch {\n                await checkStructuralDocument(showAbsent: false)\n                if blocksLegacyStructuralAccess { return }\n            }\n        }\n"
+      },
+      {
+        "beforeOffset": 20332,
+        "afterOffset": 21761,
+        "beforeLine": 379,
+        "afterLine": 404,
+        "before": "              isMounted, read != nil, surface?.isForegroundMounted == true,\n",
+        "after": "              isMounted, (read != nil || structuralEditor?.read != nil), surface?.isForegroundMounted == true,\n"
+      },
+      {
+        "beforeOffset": 24574,
+        "afterOffset": 26038,
+        "beforeLine": 457,
+        "afterLine": 482,
+        "before": "            !saving && !Task.isCancelled\n",
+        "after": "            !saving && !blocksLegacyStructuralAccess && !Task.isCancelled\n"
+      },
+      {
+        "beforeOffset": 48460,
+        "afterOffset": 49957,
+        "beforeLine": 902,
+        "afterLine": 927,
+        "before": "        guard !isComposing else { return }\n",
+        "after": "        guard !blocksLegacyStructuralAccess, !isComposing else { return }\n"
+      },
+      {
+        "beforeOffset": 48720,
+        "afterOffset": 50248,
+        "beforeLine": 910,
+        "afterLine": 935,
+        "before": "",
+        "after": "    public var hasLegacyDraftsForReview: Bool {\n        !recoveredDrafts.isEmpty || !recoveredUnmappedDrafts.isEmpty\n    }\n\n"
+      },
+      {
+        "beforeOffset": 48767,
+        "afterOffset": 50419,
+        "beforeLine": 911,
+        "afterLine": 940,
+        "before": "",
+        "after": "        if blocksLegacyStructuralAccess {\n            let unmapped = Dictionary(uniqueKeysWithValues: recoveredUnmappedDrafts.map { ($0.blockID, $0.display) })\n            let drafts = recoveredDrafts\n            let ids = Set(drafts.map(\\.blockID))\n            return (drafts.map { unmapped[$0.blockID] ?? $0.inlineMarkdown }\n                + recoveredUnmappedDrafts.filter { !ids.contains($0.blockID) }.map(\\.display)).joined(separator: \"\\n\\n\")\n        }\n"
+      },
+      {
+        "beforeOffset": 49409,
+        "afterOffset": 51519,
+        "beforeLine": 921,
+        "afterLine": 957,
+        "before": "        drafts.sorted { $0.key < $1.key }.compactMap { _, value in\n",
+        "after": "        // Cold structural discovery never restores legacy blocks into the\n        // derived projection. Their original recovery rows remain copyable.\n        if blocksLegacyStructuralAccess, !recoveryWasRestored,\n           let saved = try? recovery.document(objectID, workspace: workspace) { return saved.drafts }\n        return drafts.sorted { $0.key < $1.key }.compactMap { _, value in\n"
+      },
+      {
+        "beforeOffset": 49697,
+        "afterOffset": 52131,
+        "beforeLine": 928,
+        "afterLine": 968,
+        "before": "        guard requiresDraftReview, unmappedDrafts.isEmpty, !isComposing else { return }\n",
+        "after": "        guard !blocksLegacyStructuralAccess, requiresDraftReview, unmappedDrafts.isEmpty, !isComposing else { return }\n"
+      },
+      {
+        "beforeOffset": 50771,
+        "afterOffset": 53236,
+        "beforeLine": 951,
+        "afterLine": 991,
+        "before": "        unmappedDrafts.values.sorted { $0.blockID < $1.blockID }\n",
+        "after": "        if blocksLegacyStructuralAccess, !recoveryWasRestored,\n           let saved = try? recovery.document(objectID, workspace: workspace) { return saved.unmappedDrafts }\n        return unmappedDrafts.values.sorted { $0.blockID < $1.blockID }\n"
+      },
+      {
+        "beforeOffset": 71198,
+        "afterOffset": 73843,
+        "beforeLine": 1311,
+        "afterLine": 1353,
+        "before": "",
+        "after": "        if let structuralEditor { structuralEditor.refresh(); return }\n        if canMountStructuralSurface { structuralCheckedOwner = nil }\n"
+      },
+      {
+        "beforeOffset": 71540,
+        "afterOffset": 74326,
+        "beforeLine": 1323,
+        "afterLine": 1367,
+        "before": "",
+        "after": "    public func beginStructuralActivation() async {\n        guard canBeginStructuralActivation else { return }\n        await checkStructuralDocument(showAbsent: true)\n    }\n\n    private func checkStructuralDocument(showAbsent: Bool) async {\n        guard canMountStructuralSurface, isMounted, !structuralChecking, structuralEditor == nil else { return }\n        let owner = epoch, scope = UUID()\n        structuralScopeID = scope; structuralChecking = true; structuralDiscoveryBlocked = true\n        retireEditorReads()\n        defer {\n            if epoch == owner, structuralScopeID == scope { structuralChecking = false; contentRevision &+= 1 }\n        }\n        do {\n            try requireStructuralOwner(owner, scope: scope)\n            guard let personalNavigation else { throw AnyStructuralEditorError.wrongScope }\n            let journal = try await recovery.structuralIntentJournal(networkID: personalNavigation.binding.networkID)\n            try requireStructuralOwner(owner, scope: scope)\n            let native = try await AnyStructuralDocumentStore.connect(client: client, session: nativeSession,\n                objectID: objectID, networkID: personalNavigation.binding.networkID, journal: journal,\n                authorize: { [weak self] in\n                    guard let self else { throw AnyHostError.sessionClosed }\n                    try await self.requireStructuralOwner(owner, scope: scope)\n                })\n            let model = AnyStructuralEditorPresentation(native: native, recovered: recovery.structuralDraft(objectID),\n                validateDrafts: { [recovery, objectID] value in\n                    try recovery.validateStructuralDraft(value, objectID: objectID)\n                },\n                retainDrafts: { [recovery, objectID] value in\n                    try recovery.saveStructuralDraft(value, objectID: objectID)\n                })\n            let state: AnyStructuralOperationState\n            do {\n                state = try await model.open()\n                try requireStructuralOwner(owner, scope: scope)\n            } catch {\n                await model.drain()\n                throw error\n            }\n            if case .absent = state, !showAbsent, !structuralWasObserved {\n                await model.drain()\n                try requireStructuralOwner(owner, scope: scope)\n                structuralDiscoveryBlocked = false; structuralCheckedOwner = owner\n                torah.activateDocument()\n                return\n            }\n            if case .absent = state, structuralWasObserved {\n                await model.drain()\n                throw AnyStructuralEditorError.staleInput\n            }\n            // Once a signed epoch/pending intent is observed, this presentation\n            // never publishes or mutates legacy editor_blocks as its projection.\n            if case .absent = state { } else { structuralWasObserved = true }\n            surface?.captureActiveCompositionForRecovery()\n            retainRecovery()\n            await stopObservation()\n            try requireStructuralOwner(owner, scope: scope)\n            torah.deactivateDocument(); invalidateSourceScope()\n            structuralEditor = model\n            structuralCheckedOwner = owner; structuralDiscoveryBlocked = false\n            model.onChange = { [weak self, weak model] in\n                guard let self, let model, structuralEditor === model,\n                      epoch == owner, structuralScopeID == scope else { return }\n                if model.read != nil {\n                    structuralWasObserved = true; actualOpenReadOwner = owner\n                    beginActualOpenIfReady()\n                }\n                contentRevision &+= 1\n            }\n            if model.read != nil { actualOpenReadOwner = owner; beginActualOpenIfReady() }\n            contentRevision &+= 1\n        } catch {\n            guard epoch == owner, structuralScopeID == scope else { return }\n            // A discovery failure is not evidence of absence or a legacy route.\n            structuralDiscoveryBlocked = true\n            message = AnyUIErrorText.describe(error)\n        }\n    }\n\n    private func requireStructuralOwner(_ owner: UUID, scope: UUID) throws {\n        try Task.checkCancellation()\n        try requireMounted(owner)\n        guard structuralScopeID == scope, !isNavigating, !showsProperties,\n              !showsArchiveTransfer, !showsDraftReview, !isApplyingMiniApps else {\n            throw AnyHostError.sessionClosed\n        }\n    }\n\n    private func retireStructuralEditor() {\n        structuralScopeID = UUID(); structuralCheckedOwner = nil\n        structuralChecking = false\n        guard let model = structuralEditor else { return }\n        model.revoke(); structuralEditor = nil\n        closingObservers.append(Task { await model.drain() })\n    }\n\n"
+      },
+      {
+        "beforeOffset": 73551,
+        "afterOffset": 81152,
+        "beforeLine": 1375,
+        "afterLine": 1515,
+        "before": "",
+        "after": "        retireStructuralEditor()\n"
+      }
+    ]
+  },
+  {
+    "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyStructuralNativeEditor.swift",
+    "kind": "ANYTYPE_CONSUMER",
+    "operation": "CREATE_ONLY",
+    "offsetUnits": "UTF16_CODE_UNITS",
+    "before": null,
+    "after": {
+      "bytes": 15566,
+      "sha256": "4b18c326a4625f1516b52ff2a074c6db70bf621fc8639edc5f216e4ccf3bc8b2",
+      "gitBlob": "a72fa8e8c4506e2177ec2fe64dc654c8c56e65ab"
+    },
+    "splices": []
+  },
+  {
+    "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeEditor.swift",
+    "kind": "ANYTYPE_CONSUMER",
+    "operation": "EXACT_FORWARD_AND_REVERSE",
+    "offsetUnits": "UTF16_CODE_UNITS",
+    "before": {
+      "bytes": 61405,
+      "sha256": "ec8f72a34e9823c7ba84ab8dbb013d9827c9302fc6143436de3ec8a3bfdf2f37",
+      "gitBlob": "45144274ff51800b21d608d2a2df8f1db8b11477"
+    },
+    "after": {
+      "bytes": 63610,
+      "sha256": "1bbdfcc1aec4a25c91b90d1bbb19a000e7f6415d50532cf0ebe9dad35b718ed4",
+      "gitBlob": "ff8664ca4aa0ec47372ad7b0421b81e92befbfa3"
+    },
+    "splices": [
+      {
+        "beforeOffset": 1820,
+        "afterOffset": 1820,
+        "beforeLine": 46,
+        "afterLine": 46,
+        "before": "",
+        "after": "    private var structuralChild: AnyStructuralNativeEditorController?\n"
+      },
+      {
+        "beforeOffset": 8664,
+        "afterOffset": 8734,
+        "beforeLine": 186,
+        "afterLine": 187,
+        "before": "",
+        "after": "        if let structuralChild { return isForegroundMounted && structuralChild.isBlockVisible(id) }\n"
+      },
+      {
+        "beforeOffset": 9042,
+        "afterOffset": 9212,
+        "beforeLine": 193,
+        "afterLine": 195,
+        "before": "",
+        "after": "        if let structuralChild { structuralChild.reveal(blockID, selection: selection); return }\n"
+      },
+      {
+        "beforeOffset": 9778,
+        "afterOffset": 10045,
+        "beforeLine": 207,
+        "afterLine": 210,
+        "before": "",
+        "after": "        structuralChild?.captureComposition()\n"
+      },
+      {
+        "beforeOffset": 9977,
+        "afterOffset": 10290,
+        "beforeLine": 213,
+        "afterLine": 217,
+        "before": "",
+        "after": "        if let model = presentation.structuralEditor {\n            focus.cancel(); retireSemanticAnchorInteraction()\n            if structuralChild?.model !== model {\n                structuralChild?.captureComposition()\n                structuralChild?.willMove(toParent: nil); structuralChild?.view.removeFromSuperview()\n                structuralChild?.removeFromParent()\n                let child = AnyStructuralNativeEditorController(model: model)\n                addChild(child); child.view.translatesAutoresizingMaskIntoConstraints = false\n                view.addSubview(child.view)\n                NSLayoutConstraint.activate([\n                    child.view.leadingAnchor.constraint(equalTo: view.leadingAnchor),\n                    child.view.trailingAnchor.constraint(equalTo: view.trailingAnchor),\n                    child.view.topAnchor.constraint(equalTo: view.topAnchor),\n                    child.view.bottomAnchor.constraint(equalTo: view.bottomAnchor)\n                ])\n                child.didMove(toParent: self); structuralChild = child\n            }\n            table.isHidden = true; structuralChild?.render(); return\n        }\n        if let child = structuralChild {\n            child.captureComposition(); child.willMove(toParent: nil)\n            child.view.removeFromSuperview(); child.removeFromParent(); structuralChild = nil\n        }\n        table.isHidden = false\n"
+      },
+      {
+        "beforeOffset": 53309,
+        "afterOffset": 55023,
+        "beforeLine": 982,
+        "afterLine": 1010,
+        "before": "",
+        "after": "    // Optional structural boundaries. The original marked-text path below\n    // never calls these callbacks and ordinary editor behavior stays unchanged.\n    var onPlainReturn: (() -> Bool)?\n    var onPlainBackspace: (() -> Bool)?\n"
+      },
+      {
+        "beforeOffset": 55385,
+        "afterOffset": 57332,
+        "beforeLine": 1024,
+        "afterLine": 1056,
+        "before": "",
+        "after": "            if markedTextRange == nil, text == \"\\n\", onPlainReturn?() == true { return }\n"
+      },
+      {
+        "beforeOffset": 55697,
+        "afterOffset": 57733,
+        "beforeLine": 1035,
+        "afterLine": 1068,
+        "before": "        guard isComposingMarkedText else { super.deleteBackward(); return }\n",
+        "after": "        guard isComposingMarkedText else {\n            if markedTextRange == nil, selectedRange.location == 0, selectedRange.length == 0,\n               onPlainBackspace?() == true { return }\n            super.deleteBackward(); return\n        }\n"
+      }
+    ]
+  },
+  {
+    "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeDocumentView.swift",
+    "kind": "ANYTYPE_CONSUMER",
+    "operation": "EXACT_FORWARD_AND_REVERSE",
+    "offsetUnits": "UTF16_CODE_UNITS",
+    "before": {
+      "bytes": 36457,
+      "sha256": "bbee3b3bd5c65e7170dc99f8c0252a9310595f76eb382d1036027318e8840c3f",
+      "gitBlob": "a39d0b6c7234a64323bbe26d45554097f9fdf7fb"
+    },
+    "after": {
+      "bytes": 38892,
+      "sha256": "ab70e9aa5cba320c5a4403abc51472d6edd195a293bddfcb799abb5ad80e8611",
+      "gitBlob": "19637b952b20914cece8511b18267085015d4b0c"
+    },
+    "splices": [
+      {
+        "beforeOffset": 731,
+        "afterOffset": 731,
+        "beforeLine": 23,
+        "afterLine": 23,
+        "before": "            if presentation.isLoading && presentation.read == nil { ProgressView().padding() }\n            if presentation.read != nil {\n",
+        "after": "            if (presentation.isLoading && presentation.read == nil) || presentation.structuralChecking { ProgressView().padding() }\n            if presentation.structuralDiscoveryBlocked && !presentation.structuralChecking && presentation.structuralEditor == nil {\n                Button(\"Check document state\") { Task { await presentation.retryObservation() } }\n                    .accessibilityIdentifier(\"any-structural-retry-discovery\")\n            }\n            if presentation.blocksLegacyStructuralAccess && presentation.hasLegacyDraftsForReview {\n                Button(AnyUIErrorText.text(\"בדיקת טקסט מקומי קודם\", \"Review earlier local text\")) {\n                    guard canPresentRetainedDraftReview else { return }\n                    documentChildReserved = true; presentation.showsDraftReview = true\n                }.disabled(!canPresentRetainedDraftReview)\n                    .accessibilityIdentifier(\"any-structural-retained-legacy-drafts\")\n            }\n            if presentation.read != nil || presentation.canMountStructuralSurface {\n"
+      },
+      {
+        "beforeOffset": 999,
+        "afterOffset": 1920,
+        "beforeLine": 27,
+        "afterLine": 38,
+        "before": "                        if presentation.orderedBlocks.isEmpty {\n",
+        "after": "                        if presentation.orderedBlocks.isEmpty && !presentation.blocksLegacyStructuralAccess {\n"
+      },
+      {
+        "beforeOffset": 1784,
+        "afterOffset": 2751,
+        "beforeLine": 40,
+        "afterLine": 51,
+        "before": "            writeStatus.accessibilityIdentifier(\"any-native-save-status\")\n                .accessibilityValue(Text(presentation.writeStatusAccessibilityValue))\n",
+        "after": "            if !presentation.blocksLegacyStructuralAccess {\n                writeStatus.accessibilityIdentifier(\"any-native-save-status\")\n                    .accessibilityValue(Text(presentation.writeStatusAccessibilityValue))\n            }\n"
+      },
+      {
+        "beforeOffset": 3152,
+        "afterOffset": 4201,
+        "beforeLine": 64,
+        "afterLine": 77,
+        "before": "",
+        "after": "                    if presentation.canMountStructuralSurface {\n                        Button(\"Enable structural editing\") {\n                            Task { await presentation.beginStructuralActivation() }\n                        }.disabled(!presentation.canBeginStructuralActivation)\n                            .accessibilityIdentifier(\"any-structural-open-activation\")\n                    }\n"
+      },
+      {
+        "beforeOffset": 17877,
+        "afterOffset": 19324,
+        "beforeLine": 294,
+        "afterLine": 313,
+        "before": "",
+        "after": "        !presentation.blocksLegacyStructuralAccess && canPresentOwnedChild\n    }\n\n    private var canPresentRetainedDraftReview: Bool {\n        presentation.isMounted && presentation.blocksLegacyStructuralAccess &&\n            !presentation.structuralChecking && presentation.structuralEditor?.busy != true &&\n            presentation.structuralEditor?.isComposing != true && canPresentOwnedChild\n    }\n\n    private var canPresentOwnedChild: Bool {\n"
+      },
+      {
+        "beforeOffset": 19398,
+        "afterOffset": 21294,
+        "beforeLine": 331,
+        "afterLine": 360,
+        "before": "                    Text(AnyUIErrorText.recoveredDrafts)\n",
+        "after": "                    Text(presentation.blocksLegacyStructuralAccess\n                         ? AnyUIErrorText.text(\"הטקסט המקומי הקודם נשמר להעתקה. אין להחיל אותו אוטומטית על המסמך הנוכחי.\",\n                                               \"Earlier local text is retained for copying. It cannot be automatically applied to the current document.\")\n                         : AnyUIErrorText.recoveredDrafts)\n"
+      },
+      {
+        "beforeOffset": 19777,
+        "afterOffset": 22019,
+        "beforeLine": 337,
+        "afterLine": 369,
+        "before": "                        if let current = presentation.read?.snapshot.blocks.first(where: { $0.id == draft.blockID }),\n",
+        "after": "                        if !presentation.blocksLegacyStructuralAccess,\n                           let current = presentation.read?.snapshot.blocks.first(where: { $0.id == draft.blockID }),\n"
+      },
+      {
+        "beforeOffset": 21537,
+        "afterOffset": 23850,
+        "beforeLine": 361,
+        "afterLine": 394,
+        "before": "                    .disabled(!presentation.recoveredUnmappedDrafts.isEmpty || presentation.isComposing)\n",
+        "after": "                    .disabled(presentation.blocksLegacyStructuralAccess || !presentation.recoveredUnmappedDrafts.isEmpty || presentation.isComposing)\n"
+      }
+    ]
+  },
+  {
+    "path": "Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyStructuralKeyboardContractTests.swift",
+    "kind": "ANYTYPE_CONSUMER",
+    "operation": "CREATE_ONLY",
+    "offsetUnits": "UTF16_CODE_UNITS",
+    "before": null,
+    "after": {
+      "bytes": 11463,
+      "sha256": "453d99836594b12bcd5041e8a3369371c0a96e5deb62a960e349c548739b432b",
+      "gitBlob": "a1f26ae5770f50e644bc24a016f9d2bfe1fb2631"
+    },
+    "splices": []
+  },
+  {
+    "path": "Modules/PinkhaAnyEngine/Tests/PinkhaAnyEngineTests/AnyStructuralBoundRouteTests.swift",
+    "kind": "ANYTYPE_CONSUMER",
+    "operation": "CREATE_ONLY",
+    "offsetUnits": "UTF16_CODE_UNITS",
+    "before": null,
+    "after": {
+      "bytes": 1427,
+      "sha256": "b6c025b86bd73a38453cecfccb1478cf3c7c12a5910a9c2b60c71fb022f41372",
+      "gitBlob": "05d4702e03a7e4d594e14056e60b60c008e00d00"
+    },
+    "splices": []
+  },
+  {
+    "path": "Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyStructuralUIKitBoundaryTests.swift",
+    "kind": "ANYTYPE_CONSUMER",
+    "operation": "CREATE_ONLY",
+    "offsetUnits": "UTF16_CODE_UNITS",
+    "before": null,
+    "after": {
+      "bytes": 2334,
+      "sha256": "23e861ab2ed04b39018129766c23b220b4709bd59bc7d151fda8f0ef789f7137",
+      "gitBlob": "a0a7cbe4269367f82ae57875cc4825cd253e96d1"
+    },
+    "splices": []
+  },
+  {
+    "path": "Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeStructuralKeyboardHTTPTests.swift",
+    "kind": "ANYTYPE_CONSUMER",
+    "operation": "CREATE_ONLY",
+    "offsetUnits": "UTF16_CODE_UNITS",
+    "before": null,
+    "after": {
+      "bytes": 12058,
+      "sha256": "9f1e3816c5447d006b51f7ab93bc0a0a81cab770e597095e8787b0c7f328c165",
+      "gitBlob": "4d370b2deb24ef626b33d2738ebeb77b0d1b8934"
+    },
+    "splices": []
+  },
+  {
+    "path": ".runtime-artifacts/sdk-source/space/structural_editor_discovery.go",
+    "kind": "CURRENT_NATIVE_ANY_LAYER",
+    "operation": "CREATE_ONLY",
+    "offsetUnits": "UTF16_CODE_UNITS",
+    "before": null,
+    "after": {
+      "bytes": 1055,
+      "sha256": "3e7f87fcc24a6e531d40e1a1c79213a3ce4d38c4eaf22af989d7de041e7957dc",
+      "gitBlob": "8424f0820a946851b0b10c71b36dbd6fc7da022d"
+    },
+    "splices": []
+  },
+  {
+    "path": ".runtime-artifacts/sdk-source/internal/object/structural_editor_discovery.go",
+    "kind": "CURRENT_NATIVE_ANY_LAYER",
+    "operation": "CREATE_ONLY",
+    "offsetUnits": "UTF16_CODE_UNITS",
+    "before": null,
+    "after": {
+      "bytes": 3132,
+      "sha256": "9a2ff6f04ab04a85b26fbf6a920cb5924d3556df234e2782a4c54dc0f1ec0c5f",
+      "gitBlob": "94ddd29e16fff2c8c0460e90ccc93b7f2f05e19e"
+    },
+    "splices": []
+  },
+  {
+    "path": ".runtime-artifacts/sdk-source/internal/spaceobjects/structural_editor_discovery.go",
+    "kind": "CURRENT_NATIVE_ANY_LAYER",
+    "operation": "CREATE_ONLY",
+    "offsetUnits": "UTF16_CODE_UNITS",
+    "before": null,
+    "after": {
+      "bytes": 2483,
+      "sha256": "e920f9efbfb36e9729425d804a4794a796f7e5405174570b1240baec8942601c",
+      "gitBlob": "696316cf1eed1bb0b47810c36c6674fc9770e2a7"
+    },
+    "splices": []
+  },
+  {
+    "path": ".runtime-artifacts/sdk-source/internal/spaceimpl/structural_editor_discovery.go",
+    "kind": "CURRENT_NATIVE_ANY_LAYER",
+    "operation": "CREATE_ONLY",
+    "offsetUnits": "UTF16_CODE_UNITS",
+    "before": null,
+    "after": {
+      "bytes": 1593,
+      "sha256": "0ed77f340dbb5811665734e7be87d3fa0278ac1910bfc2599cdf1b0ce813b4b2",
+      "gitBlob": "dafa8e7e1c6834b49bb2e0f8440b52482a559a34"
+    },
+    "splices": []
+  },
+  {
+    "path": "internal/editor/structural_keyboard.go",
+    "kind": "CURRENT_NATIVE_ANY_LAYER",
+    "operation": "CREATE_ONLY",
+    "offsetUnits": "UTF16_CODE_UNITS",
+    "before": null,
+    "after": {
+      "bytes": 13141,
+      "sha256": "a4b039a5d83e0241f2e8f35450c4aee256511060121d6dbb8e08a5e1f652a392",
+      "gitBlob": "a28a996868d5667d3be2a4c7b55e9646f147bbc0"
+    },
+    "splices": []
+  },
+  {
+    "path": "internal/pinkha/migrationnative/structural_keyboard_store_test.go",
+    "kind": "CURRENT_NATIVE_ANY_LAYER",
+    "operation": "CREATE_ONLY",
+    "offsetUnits": "UTF16_CODE_UNITS",
+    "before": null,
+    "after": {
+      "bytes": 12641,
+      "sha256": "3e8842c8f7516b6063b656e30a9fde253d737da56ae815b7a8d1a0b8b44b2d37",
+      "gitBlob": "9b846581c4e2abf13c3fc664c0c9ab6808bfaacd"
+    },
+    "splices": []
+  },
+  {
+    "path": ".runtime-artifacts/sdk-source/internal/object/structural_editor_discovery_test.go",
+    "kind": "CURRENT_NATIVE_ANY_LAYER",
+    "operation": "CREATE_ONLY",
+    "offsetUnits": "UTF16_CODE_UNITS",
+    "before": null,
+    "after": {
+      "bytes": 3261,
+      "sha256": "0e244e26c8c11b38053de2453b32d1017365f7aada98a44883fbbe467964ef68",
+      "gitBlob": "5abb70b4e85655c994deef74b66eb591ce41d9a3"
+    },
+    "splices": []
+  },
+  {
+    "path": "internal/server/handlers_pinkha_structural_test.go",
+    "kind": "CURRENT_NATIVE_ANY_LAYER",
+    "operation": "CREATE_ONLY",
+    "offsetUnits": "UTF16_CODE_UNITS",
+    "before": null,
+    "after": {
+      "bytes": 9206,
+      "sha256": "501121a50731b635ab0db21cb0f3c1ef62ca991438e9af72aceb5a69d7f189ff",
+      "gitBlob": "91943da9500e179227bf4090756bc9c541ab00bf"
+    },
+    "splices": []
+  },
+  {
+    "path": "internal/server/handlers_pinkha_structural.go",
+    "kind": "CURRENT_NATIVE_ANY_LAYER",
+    "operation": "CREATE_ONLY",
+    "offsetUnits": "UTF16_CODE_UNITS",
+    "before": null,
+    "after": {
+      "bytes": 15424,
+      "sha256": "7e3d02e3898b8206a5da44b61fdbb2ea0679ec322f3b0879b1fab1521139a8be",
+      "gitBlob": "aa063d34dc9c59c62f522379cdb3bf554de5a362"
+    },
+    "splices": []
+  },
+  {
+    "path": "internal/server/engine_binding.go",
+    "kind": "CURRENT_NATIVE_ANY_LAYER",
+    "operation": "EXACT_FORWARD_AND_REVERSE",
+    "offsetUnits": "UTF16_CODE_UNITS",
+    "before": {
+      "bytes": 9536,
+      "sha256": "7ba54c7dc2addb5901dd27cfe2b22b7c7e9a28bd870c5e8dbe85d9f8b746cb04",
+      "gitBlob": "0add285f6cc29aebda015a8f3f50264e2f1ab544"
+    },
+    "after": {
+      "bytes": 9582,
+      "sha256": "cb04a4c509fdfc5c1eecfc67cdab15d6bd3d75c73c74f68bf500c367fa50c28d",
+      "gitBlob": "adce5e4149023edb9daaee27013d69386d84d0ad"
+    },
+    "splices": [
+      {
+        "beforeOffset": 1510,
+        "afterOffset": 1510,
+        "beforeLine": 55,
+        "afterLine": 55,
+        "before": "",
+        "after": "\tif structuralHTTPRoute(path) { return true }\n"
+      }
+    ]
+  },
+  {
+    "path": "internal/server/routes.go",
+    "kind": "CURRENT_NATIVE_ANY_LAYER",
+    "operation": "EXACT_FORWARD_AND_REVERSE",
+    "offsetUnits": "UTF16_CODE_UNITS",
+    "before": {
+      "bytes": 12678,
+      "sha256": "457295694b8aee9454444dd7bc89a38d73b04abeba2a8fa1b7413560811357b2",
+      "gitBlob": "773a9e32faaa318010e30b37242c3f5407ed8c14"
+    },
+    "after": {
+      "bytes": 12717,
+      "sha256": "65d54a72c4cae0984d314f262677e2222a0a84d8a09c51ee386ff04e77234d32",
+      "gitBlob": "685c0e4bbfe6dd141efe941c731d67cfb1fe1ac8"
+    },
+    "splices": [
+      {
+        "beforeOffset": 7655,
+        "afterOffset": 7655,
+        "beforeLine": 203,
+        "afterLine": 203,
+        "before": "",
+        "after": "\tregisterPinkhaStructuralRoutes(v1, d)\n"
+      }
+    ]
+  },
+  {
+    "path": "internal/server/handlers_pinkha_structural_bridge_test.go",
+    "kind": "CURRENT_NATIVE_ANY_LAYER",
+    "operation": "CREATE_ONLY",
+    "offsetUnits": "UTF16_CODE_UNITS",
+    "before": null,
+    "after": {
+      "bytes": 6857,
+      "sha256": "3b9eef7b9bdd8930d3030e12fc8fef00372d0f9e8c9eae9e217083775a9d0c90",
+      "gitBlob": "f7a5a669834a670e0112e775cfdfd6aab51c17e1"
+    },
+    "splices": []
+  }
+]

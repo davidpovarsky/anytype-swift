@@ -20,11 +20,22 @@ public struct AnyNativeDocumentView: View {
 
     public var body: some View {
         VStack(spacing: 0) {
-            if presentation.isLoading && presentation.read == nil { ProgressView().padding() }
-            if presentation.read != nil {
+            if (presentation.isLoading && presentation.read == nil) || presentation.structuralChecking { ProgressView().padding() }
+            if presentation.structuralDiscoveryBlocked && !presentation.structuralChecking && presentation.structuralEditor == nil {
+                Button(AnyUIErrorText.text("בדיקת המסמך", "Check document")) { Task { await presentation.retryObservation() } }
+                    .accessibilityIdentifier("any-structural-retry-discovery")
+            }
+            if presentation.blocksLegacyStructuralAccess && presentation.hasLegacyDraftsForReview {
+                Button(AnyUIErrorText.text("בדיקת טקסט מקומי קודם", "Review earlier local text")) {
+                    guard canPresentRetainedDraftReview else { return }
+                    documentChildReserved = true; presentation.showsDraftReview = true
+                }.disabled(!canPresentRetainedDraftReview)
+                    .accessibilityIdentifier("any-structural-retained-legacy-drafts")
+            }
+            if presentation.read != nil || presentation.canMountStructuralSurface {
                 AnyNativeEditor(presentation: presentation, revision: presentation.contentRevision)
                     .overlay {
-                        if presentation.orderedBlocks.isEmpty {
+                        if presentation.orderedBlocks.isEmpty && !presentation.blocksLegacyStructuralAccess {
                             ContentUnavailableView {
                                 Label(AnyUIErrorText.text("מסמך ריק", "Empty document"), systemImage: "doc.text")
                             } actions: {
@@ -37,8 +48,10 @@ public struct AnyNativeDocumentView: View {
                         }
                     }
             }
-            writeStatus.accessibilityIdentifier("any-native-save-status")
-                .accessibilityValue(Text(presentation.writeStatusAccessibilityValue))
+            if !presentation.blocksLegacyStructuralAccess {
+                writeStatus.accessibilityIdentifier("any-native-save-status")
+                    .accessibilityValue(Text(presentation.writeStatusAccessibilityValue))
+            }
         }
         .navigationTitle(presentation.title.isEmpty ? AnyUIErrorText.text("ללא כותרת", "Untitled") : presentation.title)
         .navigationBarTitleDisplayMode(.inline)
@@ -61,6 +74,12 @@ public struct AnyNativeDocumentView: View {
                     .accessibilityIdentifier("any-native-document-properties")
                     .disabled(!canPresentDocumentChild)
                 Menu {
+                    if presentation.canMountStructuralSurface {
+                        Button(AnyUIErrorText.text("הפעלת עריכה", "Enable editing")) {
+                            Task { await presentation.beginStructuralActivation() }
+                        }.disabled(!presentation.canBeginStructuralActivation)
+                            .accessibilityIdentifier("any-structural-open-activation")
+                    }
                     Button("MiniApps", systemImage: "square.grid.2x2") {
                         guard canPresentDocumentChild else { return }
                         presentation.presentMiniApps()
@@ -291,6 +310,16 @@ public struct AnyNativeDocumentView: View {
     }
 
     private var canPresentDocumentChild: Bool {
+        !presentation.blocksLegacyStructuralAccess && canPresentOwnedChild
+    }
+
+    private var canPresentRetainedDraftReview: Bool {
+        presentation.isMounted && presentation.blocksLegacyStructuralAccess &&
+            !presentation.structuralChecking && presentation.structuralEditor?.busy != true &&
+            presentation.structuralEditor?.isComposing != true && canPresentOwnedChild
+    }
+
+    private var canPresentOwnedChild: Bool {
         AnyNativeDocumentNavigation.canBeginOwnedPresentation(
             isReserved: documentChildReserved,
             hasInspector: presentation.torah.selection != nil,
@@ -328,13 +357,17 @@ public struct AnyNativeDocumentView: View {
         NavigationStack {
             List {
                 Section {
-                    Text(AnyUIErrorText.recoveredDrafts)
+                    Text(presentation.blocksLegacyStructuralAccess
+                         ? AnyUIErrorText.text("הטקסט המקומי הקודם נשמר להעתקה. אין להחיל אותו אוטומטית על המסמך הנוכחי.",
+                                               "Earlier local text is retained for copying. It cannot be automatically applied to the current document.")
+                         : AnyUIErrorText.recoveredDrafts)
                         .font(.footnote).foregroundStyle(.secondary)
                 }
                 ForEach(presentation.recoveredDrafts, id: \.blockID) { draft in
                     Section(AnyUIErrorText.text("שינוי מקומי", "Local edit")) {
                         Text(draft.inlineMarkdown).textSelection(.enabled)
-                        if let current = presentation.read?.snapshot.blocks.first(where: { $0.id == draft.blockID }),
+                        if !presentation.blocksLegacyStructuralAccess,
+                           let current = presentation.read?.snapshot.blocks.first(where: { $0.id == draft.blockID }),
                            presentation.read?.snapshot.depthFirstIDs.contains(draft.blockID) == true {
                             Text(AnyUIErrorText.text("הטקסט השמור כעת", "Currently saved text"))
                                 .font(.caption).foregroundStyle(.secondary)
@@ -358,7 +391,7 @@ public struct AnyNativeDocumentView: View {
                 Button(AnyUIErrorText.text("בדיקה והמשך שמירה", "Review and resume saving")) {
                     Task { await presentation.resumeRecoveredDrafts() }
                 }.accessibilityIdentifier("any-native-resume-recovered-drafts")
-                    .disabled(!presentation.recoveredUnmappedDrafts.isEmpty || presentation.isComposing)
+                    .disabled(presentation.blocksLegacyStructuralAccess || !presentation.recoveredUnmappedDrafts.isEmpty || presentation.isComposing)
             }
             .navigationTitle(AnyUIErrorText.text("שינויים ששוחזרו", "Recovered edits"))
             .toolbar { ToolbarItem(placement: .confirmationAction) {

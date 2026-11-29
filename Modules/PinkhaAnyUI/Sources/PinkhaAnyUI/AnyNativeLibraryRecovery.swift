@@ -130,12 +130,31 @@ public final class AnyNativeLibraryRecovery {
     @ObservationIgnored private var documents: [String: AnyNativeDocumentRecoverySnapshot] = [:]
     @ObservationIgnored private var sizes: [String: Int] = [:]
     @ObservationIgnored private var attachmentIntents: AnyNativeAttachmentIntentStore?
+    @ObservationIgnored private var structuralDrafts: [String: AnyJSON] = [:]
+    @ObservationIgnored private var structuralSizes: [String: Int] = [:]
+    @ObservationIgnored private var structuralJournal: AnyStructuralIntentJournal?
+    @ObservationIgnored private var structuralJournalOpening: (id: UUID, task: Task<AnyStructuralIntentJournal, Error>)?
+    #if DEBUG
+    @ObservationIgnored private var structuralJournalOpenerForTesting:
+        (@MainActor @Sendable (AnyTorahWorkspace, String) async throws -> AnyStructuralIntentJournal)?
+    #endif
+    @ObservationIgnored private var structuralNetworkID: String?
     private static let maximumDocuments = 128
     private static let maximumBytes = 16_777_216
 
     public init(workspace: AnyTorahWorkspace) { self.workspace = workspace }
 
-    /// Only attachment caller intents use protected process-persistent storage.
+    #if DEBUG
+    /// Per-owner fixture only; Release always opens the protected journal.
+    convenience init(workspace: AnyTorahWorkspace,
+                     structuralJournalOpenerForTesting: @escaping @MainActor @Sendable
+                         (AnyTorahWorkspace, String) async throws -> AnyStructuralIntentJournal) {
+        self.init(workspace: workspace)
+        self.structuralJournalOpenerForTesting = structuralJournalOpenerForTesting
+    }
+    #endif
+
+    /// Attachment and structural caller intents use separate protected journals.
     /// The original navigation/text recovery above keeps its existing lifetime.
     func attachmentIntentStore(workspace expected: AnyTorahWorkspace) throws -> AnyNativeAttachmentIntentStore {
         try requireWorkspace(expected)
@@ -147,6 +166,68 @@ public final class AnyNativeLibraryRecovery {
         let store = AnyNativeAttachmentIntentStore(workspace: workspace)
         attachmentIntents = store
         return store
+    }
+
+    /// One account/Space recovery owner holds the journal's exclusive file
+    /// lock. Mounted documents share that owner; run restarts retain inputs.
+    func structuralIntentJournal(networkID: String) async throws -> AnyStructuralIntentJournal {
+        if let old = structuralNetworkID, !old.utf8.elementsEqual(networkID.utf8) {
+            throw AnyNativeRecoveryError.wrongWorkspace
+        }
+        structuralNetworkID = networkID
+        if let structuralJournal { return structuralJournal }
+        let opening: (id: UUID, task: Task<AnyStructuralIntentJournal, Error>)
+        if let old = structuralJournalOpening { opening = old }
+        else {
+            let workspace = workspace
+            #if DEBUG
+            let testOpener = structuralJournalOpenerForTesting
+            #endif
+            let task: Task<AnyStructuralIntentJournal, Error> = Task {
+                #if DEBUG
+                if let testOpener { return try await testOpener(workspace, networkID) }
+                #endif
+                return try await AnyStructuralIntentJournal.open(workspace: workspace, networkID: networkID)
+            }
+            opening = (id: UUID(), task: task)
+            structuralJournalOpening = opening
+        }
+        do {
+            let journal = try await opening.task.value
+            if structuralJournalOpening?.id == opening.id {
+                structuralJournal = journal
+                structuralJournalOpening = nil
+            }
+            return journal
+        } catch {
+            // A late waiter from a failed attempt cannot clear a newer retry.
+            // Keep the account/Space/network binding and require an explicit call.
+            if structuralJournalOpening?.id == opening.id {
+                structuralJournalOpening = nil
+            }
+            throw error
+        }
+    }
+
+    func structuralDraft(_ objectID: String) -> AnyJSON? { structuralDrafts[objectID] }
+
+    func validateStructuralDraft(_ value: AnyJSON, objectID: String) throws {
+        guard AnyEditorBlock.validID(objectID), let rows = value["drafts"]?.array, rows.count <= 2048 else {
+            throw AnyNativeRecoveryError.invalidSnapshot
+        }
+        let size = try JSONEncoder().encode(value).count
+        let total = sizes.values.reduce(0, +)
+            + structuralSizes.filter { $0.key != objectID }.values.reduce(0, +) + size
+        let objectIDs = Set(documents.keys).union(structuralDrafts.keys).union([objectID])
+        guard objectIDs.count <= Self.maximumDocuments, total <= Self.maximumBytes else {
+            throw AnyNativeRecoveryError.capacityExceeded
+        }
+    }
+
+    func saveStructuralDraft(_ value: AnyJSON, objectID: String) throws {
+        try validateStructuralDraft(value, objectID: objectID)
+        structuralDrafts[objectID] = value
+        structuralSizes[objectID] = try JSONEncoder().encode(value).count
     }
 
     public func requireWorkspace(_ expected: AnyTorahWorkspace) throws {
@@ -175,7 +256,8 @@ public final class AnyNativeLibraryRecovery {
         try requireWorkspace(snapshot.workspace)
         let bytes = try JSONEncoder().encode(snapshot).count
         let total = sizes.filter { $0.key != snapshot.objectID }.values.reduce(0, +) + bytes
-        guard documents[snapshot.objectID] != nil || documents.count < Self.maximumDocuments,
+            + structuralSizes.values.reduce(0, +)
+        guard Set(documents.keys).union(structuralDrafts.keys).union([snapshot.objectID]).count <= Self.maximumDocuments,
               total <= Self.maximumBytes else { throw AnyNativeRecoveryError.capacityExceeded }
         documents[snapshot.objectID] = snapshot; sizes[snapshot.objectID] = bytes
     }

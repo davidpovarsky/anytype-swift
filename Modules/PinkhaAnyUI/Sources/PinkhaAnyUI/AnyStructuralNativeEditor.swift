@@ -1,0 +1,270 @@
+#if canImport(UIKit)
+import Foundation
+import UIKit
+import PinkhaAnyEngine
+import PinkhaAnyHost
+
+/// A child of the existing mounted document controller. The parent retains the
+/// original scene/account/lifetime ownership; this view never adopts _ver.
+@MainActor
+final class AnyStructuralNativeEditorController: UIViewController, UITableViewDataSource, UITableViewDelegate, UITextViewDelegate {
+    let model: AnyStructuralEditorPresentation
+    private let table = UITableView(frame: .zero, style: .plain)
+    private let status = UILabel()
+    private let actions = UIStackView()
+    private var rows: [AnyStructuralBlock] = []
+    private var rendering = false
+    private weak var activeInput: AnyNativeTextView?
+    private var pendingFocus: (String, NSRange)?
+    private var saveButton: UIButton!
+    private var activateButton: UIButton!
+    private var checkButton: UIButton!
+    private var resumeButton: UIButton!
+    private var reviewButton: UIButton!
+    private var undoButton: UIButton!
+    private var redoButton: UIButton!
+
+    init(model: AnyStructuralEditorPresentation) { self.model = model; super.init(nibName: nil, bundle: nil) }
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) is unavailable") }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .systemBackground
+        status.font = .preferredFont(forTextStyle: .footnote)
+        status.adjustsFontForContentSizeCategory = true; status.numberOfLines = 0
+        status.accessibilityIdentifier = "any-structural-status"
+        table.dataSource = self; table.delegate = self; table.separatorStyle = .none
+        table.keyboardDismissMode = .interactive; table.rowHeight = UITableView.automaticDimension
+        table.estimatedRowHeight = 72
+        table.register(AnyStructuralBlockCell.self, forCellReuseIdentifier: "structural")
+        table.accessibilityIdentifier = "any-structural-editor"
+        actions.axis = .horizontal; actions.alignment = .center; actions.spacing = 12
+        saveButton = button(AnyUIErrorText.text("שמירה", "Save"), identifier: "save") { [weak self] in self?.saveActive() }
+        activateButton = button(AnyUIErrorText.text("הפעלת עריכה", "Enable editing"), identifier: "activate") { [weak model] in model?.activate() }
+        checkButton = button(AnyUIErrorText.text("בדיקת מצב", "Check status"), identifier: "check") { [weak model] in model?.reconcile() }
+        resumeButton = button(AnyUIErrorText.text("המשך הפעולה הקודמת", "Continue previous action"), identifier: "resume") { [weak model] in model?.resume() }
+        reviewButton = button(AnyUIErrorText.text("המשך עם הטקסט המקומי", "Continue with local text"), identifier: "review") { [weak model] in model?.approveRecoveredDrafts() }
+        undoButton = button(AnyUIErrorText.text("ביטול הפעולה האחרונה", "Undo"), identifier: "undo") { [weak model] in model?.undo(redo: false) }
+        redoButton = button(AnyUIErrorText.text("ביצוע מחדש", "Redo"), identifier: "redo") { [weak model] in model?.undo(redo: true) }
+        let copy = button(AnyUIErrorText.text("העתקת הטקסט המקומי", "Copy local text"), identifier: "copy") { [weak model] in
+            UIPasteboard.general.string = model?.copyRetainedText()
+        }
+        let buttons: [UIButton] = [activateButton, saveButton, checkButton, resumeButton, reviewButton, undoButton, redoButton, copy]
+        buttons.forEach { actions.addArrangedSubview($0) }
+        let bar = UIScrollView(); bar.showsHorizontalScrollIndicator = false
+        actions.translatesAutoresizingMaskIntoConstraints = false; bar.addSubview(actions)
+        NSLayoutConstraint.activate([
+            actions.leadingAnchor.constraint(equalTo: bar.contentLayoutGuide.leadingAnchor, constant: 12),
+            actions.trailingAnchor.constraint(equalTo: bar.contentLayoutGuide.trailingAnchor, constant: -12),
+            actions.topAnchor.constraint(equalTo: bar.contentLayoutGuide.topAnchor),
+            actions.bottomAnchor.constraint(equalTo: bar.contentLayoutGuide.bottomAnchor),
+            actions.heightAnchor.constraint(equalTo: bar.frameLayoutGuide.heightAnchor)
+        ])
+        let stack = UIStackView(arrangedSubviews: [status, bar, table])
+        stack.axis = .vertical; stack.spacing = 6; stack.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(stack)
+        NSLayoutConstraint.activate([
+            stack.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 8),
+            stack.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -8),
+            stack.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            stack.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            bar.heightAnchor.constraint(equalToConstant: 44)
+        ])
+        model.captureComposition = { [weak self] in self?.captureComposition() }
+        model.onFocus = { [weak self] id, range in
+            self?.pendingFocus = (id, range); self?.render()
+        }
+        render()
+    }
+
+    private func button(_ title: String, identifier: String, action: @escaping @MainActor () -> Void) -> UIButton {
+        let value = UIButton(type: .system); value.setTitle(title, for: .normal)
+        value.accessibilityIdentifier = "any-structural-" + identifier
+        value.addAction(UIAction { _ in action() }, for: .touchUpInside)
+        return value
+    }
+
+    func render() {
+        guard isViewLoaded, !rendering else { return }
+        status.text = model.status + (model.message.map { "\n" + $0 } ?? "")
+        saveButton.isEnabled = model.canType && activeInput?.blockID != nil
+        activateButton.isHidden = model.read != nil || model.hasPending
+        activateButton.isEnabled = model.active && !model.busy && !model.isComposing && !model.hasPending
+        checkButton.isHidden = !model.hasPending
+        checkButton.isEnabled = model.active && !model.busy && !model.isComposing
+        resumeButton.isHidden = !model.hasPending
+        resumeButton.isEnabled = checkButton.isEnabled
+        reviewButton.isHidden = !model.requiresDraftReview || model.hasPending
+        reviewButton.isEnabled = model.active && !model.busy && !model.isComposing
+        undoButton.isEnabled = model.canUndo; redoButton.isEnabled = model.canRedo
+        // Marked text is always captured before any cell is recycled/replaced.
+        guard !model.isComposing else { return }
+        rendering = true
+        defer { rendering = false }
+        let next = model.read?.blocks ?? []
+        let changedIDs = rows.map(\.id) != next.map(\.id)
+        rows = next
+        if changedIDs { table.reloadData() }
+        else {
+            for cell in table.visibleCells {
+                guard let cell = cell as? AnyStructuralBlockCell, let id = cell.input.blockID,
+                      let block = rows.first(where: { $0.id == id }) else { continue }
+                configure(cell, block: block)
+            }
+            table.beginUpdates(); table.endUpdates()
+        }
+        table.layoutIfNeeded()
+        applyPendingFocus()
+    }
+
+    override func viewDidLayoutSubviews() { super.viewDidLayoutSubviews(); applyPendingFocus() }
+
+    private func applyPendingFocus() {
+        guard let (id, range) = pendingFocus, model.canType, !model.isComposing,
+              view.window?.windowScene?.activationState == .foregroundActive,
+              let index = rows.firstIndex(where: { $0.id == id }) else { return }
+        let path = IndexPath(row: index, section: 0)
+        table.scrollToRow(at: path, at: .middle, animated: false); table.layoutIfNeeded()
+        guard let cell = table.cellForRow(at: path) as? AnyStructuralBlockCell,
+              cell.input.blockID == id, cell.input.window != nil, !cell.input.isComposingMarkedText,
+              (try? AnyInlineMarkdown(literal: cell.input.text ?? "").sourceRange(for: range)) != nil else { return }
+        guard cell.input.becomeFirstResponder() else { return }
+        cell.input.selectedRange = range; activeInput = cell.input; pendingFocus = nil
+    }
+
+    func captureComposition() { activeInput?.captureCompositionForRecovery() }
+    func isBlockVisible(_ id: String) -> Bool {
+        guard let index = rows.firstIndex(where: { $0.id == id }) else { return false }
+        return table.indexPathsForVisibleRows?.contains(IndexPath(row: index, section: 0)) == true
+    }
+    func reveal(_ id: String, selection: NSRange?) {
+        guard let index = rows.firstIndex(where: { $0.id == id }) else { return }
+        if let selection { pendingFocus = (id, selection); applyPendingFocus() }
+        else { table.scrollToRow(at: IndexPath(row: index, section: 0), at: .middle, animated: false) }
+    }
+
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int { rows.count }
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        guard let cell = tableView.dequeueReusableCell(withIdentifier: "structural", for: indexPath) as? AnyStructuralBlockCell else {
+            return UITableViewCell()
+        }
+        configure(cell, block: rows[indexPath.row]); return cell
+    }
+
+    private func configure(_ cell: AnyStructuralBlockCell, block: AnyStructuralBlock) {
+        let input = cell.input
+        guard !input.isComposingMarkedText else { return }
+        input.blockID = block.id; input.delegate = self
+        input.accessibilityIdentifier = "any-structural-block-" + block.id
+        input.isEditable = block.supportsPlainKeyboard && model.canType
+        input.isSelectable = true
+        let text = model.source(block)
+        if input.text?.utf8.elementsEqual(text.utf8) != true {
+            input.text = text
+            if let range = model.selection(block.id),
+               (try? AnyInlineMarkdown(literal: text).sourceRange(for: range)) != nil { input.selectedRange = range }
+        }
+        input.font = block.type == "code" ? UIFont.monospacedSystemFont(ofSize: UIFont.preferredFont(forTextStyle: .body).pointSize, weight: .regular)
+            : .preferredFont(forTextStyle: block.type == "heading" ? .headline : .body)
+        input.textAlignment = .natural
+        cell.note.isHidden = block.supportsPlainKeyboard
+        cell.note.text = AnyUIErrorText.text("התוכן הזה ניתן לקריאה בלבד כאן. הטקסט והעיצוב שלו נשמרים.",
+            "This content is read-only here. Its text and formatting are kept.")
+        input.onPlainReturn = { [weak self, weak input] in
+            guard let self, let input, let id = input.blockID, model.read?.block(id)?.type != "code" else { return false }
+            boundary(input, action: .returnKey); return true
+        }
+        input.onPlainBackspace = { [weak self, weak input] in
+            guard let self, let input else { return false }
+            boundary(input, action: .backspace); return true
+        }
+        input.onMarkedBegin = { [weak model] input in
+            input.blockID.map { model?.beginComposition(blockID: $0) == true } ?? false
+        }
+        input.onMarkedProposal = { [weak model] input, text, selection in
+            guard let model, let id = input.blockID else { return false }
+            do {
+                try model.change(blockID: id, text: text, selection: selection, composition: true)
+                return true
+            } catch { model.report(error); return false }
+        }
+        input.onMarkedChanged = { [weak model] input in
+            guard let model, let id = input.blockID else { return }
+            do { try model.change(blockID: id, text: input.text ?? "", selection: input.selectedRange, composition: true) }
+            catch { model.report(error) }
+        }
+        input.onMarkedEnd = { [weak model] _, _ in model?.endComposition() }
+    }
+
+    private func boundary(_ input: AnyNativeTextView, action: AnyStructuralKeyboardAction, selection: NSRange? = nil) {
+        guard model.canType, !input.isComposingMarkedText, input.markedTextRange == nil, let id = input.blockID else { return }
+        do {
+            let capturedSelection = selection ?? input.selectedRange
+            try model.change(blockID: id, text: input.text ?? "", selection: capturedSelection)
+            model.submit(blockID: id, action: action, selection: capturedSelection)
+        } catch { model.report(error) }
+    }
+    private func saveActive() { if let activeInput { boundary(activeInput, action: .edit) } }
+
+    func textViewDidBeginEditing(_ textView: UITextView) { activeInput = textView as? AnyNativeTextView; render() }
+    func textViewDidEndEditing(_ textView: UITextView) {
+        if activeInput === textView { activeInput = nil }
+        render()
+    }
+    func textView(_ textView: UITextView, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {
+        guard let input = textView as? AnyNativeTextView, let id = input.blockID else { return false }
+        if input.isComposingMarkedText { return true } // The original marked proposal callback owns validation.
+        guard model.canType else { return false }
+        if text == "\n", model.read?.block(id)?.type != "code" {
+            boundary(input, action: .returnKey, selection: range); return false
+        }
+        do {
+            let original = input.text ?? ""
+            _ = try AnyInlineMarkdown(literal: original).sourceRange(for: range)
+            let next = (original as NSString).replacingCharacters(in: range, with: text)
+            // Retain the proposed bytes before UIKit accepts them. Suppress
+            // rendering during this delegate callback; didChange publishes it.
+            try model.change(blockID: id, text: next,
+                selection: NSRange(location: range.location + text.utf16.count, length: 0), notify: false)
+            return true
+        } catch { model.report(error); return false }
+    }
+    func textViewDidChange(_ textView: UITextView) {
+        guard !rendering, let input = textView as? AnyNativeTextView,
+              !input.isComposingMarkedText, let id = input.blockID else { return }
+        do { try model.change(blockID: id, text: input.text ?? "", selection: input.selectedRange) }
+        catch { model.report(error) }
+        table.beginUpdates(); table.endUpdates()
+    }
+}
+
+@MainActor
+private final class AnyStructuralBlockCell: UITableViewCell {
+    let input = AnyNativeTextView()
+    let note = UILabel()
+    override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
+        super.init(style: style, reuseIdentifier: reuseIdentifier)
+        selectionStyle = .none; input.isScrollEnabled = false; input.backgroundColor = .clear
+        input.adjustsFontForContentSizeCategory = true; input.textContainerInset = .init(top: 8, left: 0, bottom: 8, right: 0)
+        note.font = .preferredFont(forTextStyle: .caption1); note.numberOfLines = 0; note.textColor = .secondaryLabel
+        let stack = UIStackView(arrangedSubviews: [input, note]); stack.axis = .vertical
+        stack.translatesAutoresizingMaskIntoConstraints = false; contentView.addSubview(stack)
+        NSLayoutConstraint.activate([
+            stack.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 12),
+            stack.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -12),
+            stack.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 4),
+            stack.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -4)
+        ])
+    }
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) is unavailable") }
+    override func prepareForReuse() {
+        super.prepareForReuse()
+        input.captureCompositionForRecovery(); input.editHistory.removeAllActions()
+        input.blockID = nil; input.delegate = nil
+        input.onPlainReturn = nil; input.onPlainBackspace = nil
+        input.onMarkedBegin = nil; input.onMarkedProposal = nil; input.onMarkedChanged = nil; input.onMarkedEnd = nil
+    }
+}
+#endif

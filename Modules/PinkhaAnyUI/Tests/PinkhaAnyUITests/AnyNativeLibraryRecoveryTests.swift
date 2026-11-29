@@ -2,7 +2,11 @@ import Foundation
 import Testing
 import PinkhaAnyEngine
 import PinkhaAnyIntegration
+#if DEBUG && canImport(Darwin)
+@testable import PinkhaAnyHost
+#else
 import PinkhaAnyHost
+#endif
 @testable import PinkhaAnyUI
 
 @Suite("Native UI recovery is scoped and never grants write authority")
@@ -108,6 +112,53 @@ struct AnyNativeLibraryRecoveryTests {
             }
         }
     }
+
+    #if DEBUG && canImport(Darwin)
+    @Test func failedStructuralJournalOpeningAllowsExplicitRetryAndKeepsSharedSuccess() async throws {
+        let parent = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: false,
+                                                 attributes: [.posixPermissions: 0o700])
+        defer { try? FileManager.default.removeItem(at: parent) }
+        let scope = try workspace()
+        // The first open fails against the genuine exclusive file lock, not a
+        // manufactured journal or a write in the application's data directory.
+        var lockOwner: AnyStructuralIntentJournal? = try .openForTesting(
+            workspace: scope, networkID: "network", parent: parent)
+        #expect(lockOwner != nil)
+        let fixture = StructuralJournalRetryFixture(parent: parent)
+        let recovery = AnyNativeLibraryRecovery(workspace: scope,
+            structuralJournalOpenerForTesting: { workspace, networkID in
+                try fixture.open(workspace: workspace, networkID: networkID)
+            })
+        var failedWhileLocked = false
+        do { _ = try await recovery.structuralIntentJournal(networkID: "network") }
+        catch { failedWhileLocked = true }
+        withExtendedLifetime(lockOwner) {}
+        #expect(failedWhileLocked)
+        #expect(fixture.openCount == 1)
+        #expect(fixture.lastWorkspace == scope && fixture.lastNetworkID == "network")
+
+        // Releasing only this fixture's lock makes a later explicit open valid.
+        // A cached failed Task would throw here instead of opening the real file.
+        lockOwner = nil
+        let journal = try await recovery.structuralIntentJournal(networkID: "network")
+        #expect(fixture.openCount == 2)
+        #expect(journal.workspace == scope && journal.networkID == "network")
+        async let firstWaiter = recovery.structuralIntentJournal(networkID: "network")
+        async let secondWaiter = recovery.structuralIntentJournal(networkID: "network")
+        let (first, second) = try await (firstWaiter, secondWaiter)
+        #expect(first === journal && second === journal)
+        #expect(fixture.openCount == 2)
+
+        do {
+            _ = try await recovery.structuralIntentJournal(networkID: "other-network")
+            Issue.record("A failed open and explicit retry must not release the original network binding")
+        } catch {
+            #expect((error as? AnyNativeRecoveryError) == .wrongWorkspace)
+        }
+        #expect(fixture.openCount == 2)
+    }
+    #endif
     @Test func capacityFailureNeverEvictsOlderUnsavedContent() throws {
         let recovery = AnyNativeLibraryRecovery(workspace: try workspace())
         for index in 0..<128 { try recovery.save(snapshot("document-\(index)")) }
@@ -115,3 +166,20 @@ struct AnyNativeLibraryRecoveryTests {
         #expect(try recovery.document("document-0", workspace: workspace())?.drafts == [draft()])
     }
 }
+
+#if DEBUG && canImport(Darwin)
+@MainActor
+private final class StructuralJournalRetryFixture {
+    let parent: URL
+    private(set) var openCount = 0
+    private(set) var lastWorkspace: AnyTorahWorkspace?
+    private(set) var lastNetworkID: String?
+    init(parent: URL) { self.parent = parent }
+
+    func open(workspace: AnyTorahWorkspace, networkID: String) throws -> AnyStructuralIntentJournal {
+        openCount += 1
+        lastWorkspace = workspace; lastNetworkID = networkID
+        return try .openForTesting(workspace: workspace, networkID: networkID, parent: parent)
+    }
+}
+#endif

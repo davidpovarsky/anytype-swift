@@ -1,0 +1,319 @@
+{
+  "schema": "pinkha-whole-source-splices-v1",
+  "offsetUnit": "UTF-16 code units; whole before/after byte hashes are authoritative",
+  "application": "Apply splices in reverse offset order to original whole source. Reverse applies afterOffset in reverse order. No intermediate source is an acceptance input.",
+  "rows": [
+    {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyDocumentPresentation.swift",
+      "before": {
+        "bytes": 87614,
+        "sha256": "c372ddcefca978b723a7686c6291fe8f566aff6fab415d203bc7818bee4324e8",
+        "gitBlob": "e67513280d473e9efecaa4ef75d2c53be900a968",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 91590,
+        "sha256": "70beea3a68dec70de3d4d2d32fd22ddd4afa7b9564bfeb5e0411142b0b496248",
+        "gitBlob": "c5d231166eb032e2fcaaa4e7404f0d926c7f45a8",
+        "mode": "100644"
+      },
+      "splices": 2
+    },
+    {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyStructuralEditorPresentation.swift",
+      "before": {
+        "bytes": 14496,
+        "sha256": "fe2204b9f5c1185ad6f985a752fa9e4f4f1308e9473209bcef51b23af2713fc7",
+        "gitBlob": "647ea0ff8d1c08fed70f0a7bb557e9372fd3e137",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 15677,
+        "sha256": "244c292c38cf013e9c0771190ce0f5fc8ced51b5b3a0a6318f532322283806de",
+        "gitBlob": "1178177a34d5e5ebaf43d16b143e0b8eadb57ebb",
+        "mode": "100644"
+      },
+      "splices": 8
+    },
+    {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyStructuralNativeEditor.swift",
+      "before": {
+        "bytes": 15566,
+        "sha256": "4b18c326a4625f1516b52ff2a074c6db70bf621fc8639edc5f216e4ccf3bc8b2",
+        "gitBlob": "a72fa8e8c4506e2177ec2fe64dc654c8c56e65ab",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 16129,
+        "sha256": "5e24c6663e04b0f267f3dd2c9810765a595ae31f98f7abc76ad2acaa27bd0971",
+        "gitBlob": "00af5a7cfc50e25803c80446c76ef9a042ba530c",
+        "mode": "100644"
+      },
+      "splices": 2
+    },
+    {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeDocumentView.swift",
+      "before": {
+        "bytes": 38892,
+        "sha256": "ab70e9aa5cba320c5a4403abc51472d6edd195a293bddfcb799abb5ad80e8611",
+        "gitBlob": "19637b952b20914cece8511b18267085015d4b0c",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 38967,
+        "sha256": "06122ae49eb8c3639a9eefb5e00992d6d9634ca0ada925e111dbad6728ae58e2",
+        "gitBlob": "544e335176d880ca7ee44b87979229fee8ea0ad8",
+        "mode": "100644"
+      },
+      "splices": 2
+    },
+    {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeLibraryRecovery.swift",
+      "before": {
+        "bytes": 12486,
+        "sha256": "6b1731a2cb51bf8f336d94713b3213d779753437dddf7c431b160bc8b28a3916",
+        "gitBlob": "4f2e0927021c023571b98d14eaa2595efeea059e",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 14013,
+        "sha256": "0e74a6b778b68899b83d0ef3e638a32cf5525696fb41e00a6e54ac7ac53eda4c",
+        "gitBlob": "3f13901c41357487114391f52316ef0622bbe8cb",
+        "mode": "100644"
+      },
+      "splices": 5
+    },
+    {
+      "path": "Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyNativeLibraryRecoveryTests.swift",
+      "before": {
+        "bytes": 6668,
+        "sha256": "50b2005369a98652bc50a24422e8b60a23c5ccf9bb38da78bd4806c49549399b",
+        "gitBlob": "fa62deebf8bdb55bb8999f05c58cc4c082deee6a",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 9988,
+        "sha256": "4b782b8ad2a28b14e60fbc61473b5ff94fe066cd8cfb7f51a184f0898fa1b9bb",
+        "gitBlob": "bc1b5fe3401420fd186f570caf8882424258f13f",
+        "mode": "100644"
+      },
+      "splices": 4
+    }
+  ],
+  "differences": [
+    {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyDocumentPresentation.swift",
+      "splices": [
+        {
+          "beforeOffset": 78384,
+          "afterOffset": 78384,
+          "beforeLine": 1442,
+          "afterLine": 1442,
+          "before": "            message = AnyUIErrorText.describe(error)\n",
+          "after": "            message = AnyUIErrorText.describeStructural(error)\n"
+        },
+        {
+          "beforeOffset": 85148,
+          "afterOffset": 85158,
+          "beforeLine": 1596,
+          "afterLine": 1596,
+          "before": "",
+          "after": "        }\n    }\n    /// User-facing structural errors stay separate from unchanged native receipts\n    /// and contract diagnostics. No message grants authority or confirms a save.\n    public static func describeStructural(_ error: any Error) -> String {\n        switch error {\n        case AnyStructuralEditorError.unavailable, AnyStructuralEditorError.unqualifiedRuntime:\n            return text(\"העריכה אינה זמינה למסמך הזה כרגע.\",\n                        \"Editing is not available for this document right now.\")\n        case AnyStructuralEditorError.wrongScope, AnyStructuralEditorError.sessionClosed,\n             AnyNativeRecoveryError.wrongWorkspace,\n             AnyHostError.sessionClosed, AnyHostError.engineRestarted, AnyEngineError.accountChanged:\n            return text(\"המסמך אינו פעיל עוד. יש לפתוח אותו מחדש כדי להמשיך.\",\n                        \"This document session is no longer active. Reopen it to continue.\")\n        case AnyStructuralEditorError.staleInput, AnyHostError.changedDocument:\n            return text(\"המסמך השתנה. יש לבדוק את הגרסה הנוכחית לפני המשך העריכה.\",\n                        \"The document changed. Check the current version before continuing to edit.\")\n        case AnyStructuralEditorError.unsupportedSelection(_):\n            return text(\"אי אפשר לערוך כאן את הטקסט או את הבחירה הזאת.\",\n                        \"This text or selection cannot be edited here.\")\n        case AnyStructuralEditorError.unresolvedOperation:\n            return text(\"השינוי הקודם עדיין לא אושר. יש לבדוק את מצבו לפני שינוי נוסף.\",\n                        \"The previous change is not yet confirmed. Check its status before making another change.\")\n        case AnyStructuralEditorError.journalUnavailable:\n            return text(\"לא ניתן לפתוח את אחסון השחזור המקומי. אפשר לנסות שוב כשהאחסון זמין.\",\n                        \"Local recovery storage could not be opened. Try again when storage is available.\")\n        case AnyStructuralEditorError.journalFull, AnyNativeRecoveryError.capacityExceeded:\n            return text(\"אחסון השחזור המקומי מלא. יש להעתיק את הטקסט המקומי לפני ההמשך.\",\n                        \"Local recovery storage is full. Copy the local text before continuing.\")\n        case AnyNativeRecoveryError.invalidSnapshot:\n            return text(\"לא ניתן לשמור את הטקסט המקומי לשחזור בבטחה. יש להעתיק אותו לפני ההמשך.\",\n                        \"The local text could not be retained safely for recovery. Copy it before continuing.\")\n        case AnyHostError.writeUncertain, AnyEngineError.writeUncertain:\n            return uncertainWrite\n        case TorahAssociationRepositoryError.permissionDenied:\n            return text(\"אין הרשאת עריכה למסמך זה.\",\n                        \"You do not have permission to edit this document.\")\n        case is CancellationError:\n            return text(\"הפעולה הופסקה. יש לבדוק את מצבה לפני ההמשך.\",\n                        \"The action was interrupted. Check its status before continuing.\")\n        case AnyStructuralEditorError.invalidContract(_), AnyStructuralEditorError.native(_):\n            return text(\"לא ניתן לאמת את מצב המסמך. יש לבדוק את מצבו לפני ההמשך.\",\n                        \"The document state could not be confirmed. Check its status before continuing.\")\n        default:\n            return text(\"לא ניתן להשלים את הפעולה. יש לבדוק את מצב המסמך לפני ההמשך.\",\n                        \"This action could not be completed. Check the document's status before continuing.\")\n"
+        }
+      ]
+    },
+    {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyStructuralEditorPresentation.swift",
+      "splices": [
+        {
+          "beforeOffset": 2777,
+          "afterOffset": 2777,
+          "beforeLine": 60,
+          "afterLine": 60,
+          "before": "        if busy { return \"Working\" }\n        if isComposing { return \"Composing\" }\n        if requiresDraftReview { return \"Review retained local text\" }\n        if hasDrafts { return \"Local draft\" }\n",
+          "after": "        if busy { return AnyUIErrorText.text(\"מתבצעת פעולה…\", \"Working…\") }\n        if isComposing { return AnyUIErrorText.text(\"הקלדת טקסט\", \"Entering text\") }\n        if requiresDraftReview { return AnyUIErrorText.text(\"יש לבדוק את הטקסט המקומי לפני ההמשך\", \"Review the local text before continuing\") }\n        if hasDrafts { return AnyUIErrorText.text(\"טיוטה מקומית\", \"Local draft\") }\n"
+        },
+        {
+          "beforeOffset": 3000,
+          "afterOffset": 3188,
+          "beforeLine": 65,
+          "afterLine": 65,
+          "before": "        case .absent: return \"Structural editing is not activated for this document\"\n        case .current: return \"Current provisional projection\"\n        case .pending: return \"Pending — reconcile the same operation\"\n        case .conflict: return \"Native conflict — local text retained\"\n        case .verifiedProvisional: return \"Verified at the observed signed frontier\"\n",
+          "after": "        case .absent: return AnyUIErrorText.text(\"העריכה במסמך הזה עדיין לא הופעלה\", \"Editing has not been enabled for this document\")\n        case .current: return AnyUIErrorText.text(\"המסמך נבדק\", \"Document checked\")\n        case .pending: return AnyUIErrorText.text(\"השינוי עדיין לא אושר — יש לבדוק את המצב\", \"Change not yet confirmed — check status\")\n        case .conflict: return AnyUIErrorText.text(\"השינוי מתנגש עם הגרסה הנוכחית\", \"The change conflicts with the current version\")\n        case .verifiedProvisional: return AnyUIErrorText.text(\"השינוי אושר בגרסה שנבדקה\", \"Change confirmed in the checked version\")\n"
+        },
+        {
+          "beforeOffset": 5376,
+          "afterOffset": 5810,
+          "beforeLine": 105,
+          "afterLine": 105,
+          "before": "    func report(_ error: any Error) { message = String(describing: error); onChange?() }\n",
+          "after": "    func report(_ error: any Error) { message = AnyUIErrorText.describeStructural(error); onChange?() }\n"
+        },
+        {
+          "beforeOffset": 6573,
+          "afterOffset": 7022,
+          "beforeLine": 126,
+          "afterLine": 126,
+          "before": "        } catch { message = String(describing: error); onChange?() }\n",
+          "after": "        } catch { message = AnyUIErrorText.describeStructural(error); onChange?() }\n"
+        },
+        {
+          "beforeOffset": 6891,
+          "afterOffset": 7355,
+          "beforeLine": 133,
+          "afterLine": 133,
+          "before": "        guard !hasDrafts, !hasPending else { message = \"Retained input must be reviewed first\"; onChange?(); return }\n",
+          "after": "        guard !hasDrafts, !hasPending else { message = AnyUIErrorText.text(\"יש לבדוק את הטקסט המקומי לפני בדיקת שינויים במסמך.\",\n                \"Review the local text before checking for document changes.\"); onChange?(); return }\n"
+        },
+        {
+          "beforeOffset": 7742,
+          "afterOffset": 8319,
+          "beforeLine": 148,
+          "afterLine": 149,
+          "before": "            message = \"Native source changed; retain or copy the local text for manual reconciliation\"\n",
+          "after": "            message = AnyUIErrorText.text(\"המסמך השתנה. יש להעתיק את הטקסט המקומי או לבדוק אותו לצד הגרסה הנוכחית.\",\n                \"The document changed. Copy the local text or review it alongside the current version.\")\n"
+        },
+        {
+          "beforeOffset": 9307,
+          "afterOffset": 10003,
+          "beforeLine": 186,
+          "afterLine": 188,
+          "before": "                message = String(describing: error)\n",
+          "after": "                message = AnyUIErrorText.describeStructural(error)\n"
+        },
+        {
+          "beforeOffset": 12313,
+          "afterOffset": 13024,
+          "beforeLine": 243,
+          "afterLine": 245,
+          "before": "            message = \"The operation is observed, but current text differs; local text remains available\"\n",
+          "after": "            message = AnyUIErrorText.text(\"השינוי נרשם, אבל הטקסט הנוכחי שונה. יש לבדוק את הגרסה הנוכחית לפני ההמשך.\",\n                \"The change was recorded, but the current text is different. Review the current version before continuing.\")\n"
+        }
+      ]
+    },
+    {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyStructuralNativeEditor.swift",
+      "splices": [
+        {
+          "beforeOffset": 2049,
+          "afterOffset": 2049,
+          "beforeLine": 43,
+          "afterLine": 43,
+          "before": "        saveButton = button(\"Save\", identifier: \"save\") { [weak self] in self?.saveActive() }\n        activateButton = button(\"Enable editing\", identifier: \"activate\") { [weak model] in model?.activate() }\n        checkButton = button(\"Check status\", identifier: \"check\") { [weak model] in model?.reconcile() }\n        resumeButton = button(\"Resume saved operation\", identifier: \"resume\") { [weak model] in model?.resume() }\n        reviewButton = button(\"Review local text\", identifier: \"review\") { [weak model] in model?.approveRecoveredDrafts() }\n        undoButton = button(\"Undo\", identifier: \"undo\") { [weak model] in model?.undo(redo: false) }\n        redoButton = button(\"Redo\", identifier: \"redo\") { [weak model] in model?.undo(redo: true) }\n        let copy = button(\"Copy local text\", identifier: \"copy\") { [weak model] in\n",
+          "after": "        saveButton = button(AnyUIErrorText.text(\"שמירה\", \"Save\"), identifier: \"save\") { [weak self] in self?.saveActive() }\n        activateButton = button(AnyUIErrorText.text(\"הפעלת עריכה\", \"Enable editing\"), identifier: \"activate\") { [weak model] in model?.activate() }\n        checkButton = button(AnyUIErrorText.text(\"בדיקת מצב\", \"Check status\"), identifier: \"check\") { [weak model] in model?.reconcile() }\n        resumeButton = button(AnyUIErrorText.text(\"המשך הפעולה הקודמת\", \"Continue previous action\"), identifier: \"resume\") { [weak model] in model?.resume() }\n        reviewButton = button(AnyUIErrorText.text(\"המשך עם הטקסט המקומי\", \"Continue with local text\"), identifier: \"review\") { [weak model] in model?.approveRecoveredDrafts() }\n        undoButton = button(AnyUIErrorText.text(\"ביטול הפעולה האחרונה\", \"Undo\"), identifier: \"undo\") { [weak model] in model?.undo(redo: false) }\n        redoButton = button(AnyUIErrorText.text(\"ביצוע מחדש\", \"Redo\"), identifier: \"redo\") { [weak model] in model?.undo(redo: true) }\n        let copy = button(AnyUIErrorText.text(\"העתקת הטקסט המקומי\", \"Copy local text\"), identifier: \"copy\") { [weak model] in\n"
+        },
+        {
+          "beforeOffset": 9921,
+          "afterOffset": 10241,
+          "beforeLine": 172,
+          "afterLine": 172,
+          "before": "        cell.note.text = \"Read-only here; original content and formatting are retained.\"\n",
+          "after": "        cell.note.text = AnyUIErrorText.text(\"התוכן הזה ניתן לקריאה בלבד כאן. הטקסט והעיצוב שלו נשמרים.\",\n            \"This content is read-only here. Its text and formatting are kept.\")\n"
+        }
+      ]
+    },
+    {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeDocumentView.swift",
+      "splices": [
+        {
+          "beforeOffset": 996,
+          "afterOffset": 996,
+          "beforeLine": 25,
+          "afterLine": 25,
+          "before": "                Button(\"Check document state\") { Task { await presentation.retryObservation() } }\n",
+          "after": "                Button(AnyUIErrorText.text(\"בדיקת המסמך\", \"Check document\")) { Task { await presentation.retryObservation() } }\n"
+        },
+        {
+          "beforeOffset": 4265,
+          "afterOffset": 4295,
+          "beforeLine": 78,
+          "afterLine": 78,
+          "before": "                        Button(\"Enable structural editing\") {\n",
+          "after": "                        Button(AnyUIErrorText.text(\"הפעלת עריכה\", \"Enable editing\")) {\n"
+        }
+      ]
+    },
+    {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeLibraryRecovery.swift",
+      "splices": [
+        {
+          "beforeOffset": 7109,
+          "afterOffset": 7109,
+          "beforeLine": 136,
+          "afterLine": 136,
+          "before": "    @ObservationIgnored private var structuralJournalOpening: Task<AnyStructuralIntentJournal, Error>?\n",
+          "after": "    @ObservationIgnored private var structuralJournalOpening: (id: UUID, task: Task<AnyStructuralIntentJournal, Error>)?\n    #if DEBUG\n    @ObservationIgnored private var structuralJournalOpenerForTesting:\n        (@MainActor @Sendable (AnyTorahWorkspace, String) async throws -> AnyStructuralIntentJournal)?\n    #endif\n"
+        },
+        {
+          "beforeOffset": 7451,
+          "afterOffset": 7668,
+          "beforeLine": 143,
+          "afterLine": 147,
+          "before": "",
+          "after": "    #if DEBUG\n    /// Per-owner fixture only; Release always opens the protected journal.\n    convenience init(workspace: AnyTorahWorkspace,\n                     structuralJournalOpenerForTesting: @escaping @MainActor @Sendable\n                         (AnyTorahWorkspace, String) async throws -> AnyStructuralIntentJournal) {\n        self.init(workspace: workspace)\n        self.structuralJournalOpenerForTesting = structuralJournalOpenerForTesting\n    }\n    #endif\n\n"
+        },
+        {
+          "beforeOffset": 8692,
+          "afterOffset": 9377,
+          "beforeLine": 165,
+          "afterLine": 179,
+          "before": "        let opening: Task<AnyStructuralIntentJournal, Error>\n",
+          "after": "        let opening: (id: UUID, task: Task<AnyStructuralIntentJournal, Error>)\n"
+        },
+        {
+          "beforeOffset": 8870,
+          "afterOffset": 9573,
+          "beforeLine": 169,
+          "afterLine": 183,
+          "before": "            opening = Task { try await AnyStructuralIntentJournal.open(workspace: workspace, networkID: networkID) }\n",
+          "after": "            #if DEBUG\n            let testOpener = structuralJournalOpenerForTesting\n            #endif\n            let task: Task<AnyStructuralIntentJournal, Error> = Task {\n                #if DEBUG\n                if let testOpener { return try await testOpener(workspace, networkID) }\n                #endif\n                return try await AnyStructuralIntentJournal.open(workspace: workspace, networkID: networkID)\n            }\n            opening = (id: UUID(), task: task)\n"
+        },
+        {
+          "beforeOffset": 9044,
+          "afterOffset": 10112,
+          "beforeLine": 172,
+          "afterLine": 195,
+          "before": "        let journal = try await opening.value\n        structuralJournal = journal; structuralJournalOpening = nil\n        return journal\n",
+          "after": "        do {\n            let journal = try await opening.task.value\n            if structuralJournalOpening?.id == opening.id {\n                structuralJournal = journal\n                structuralJournalOpening = nil\n            }\n            return journal\n        } catch {\n            // A late waiter from a failed attempt cannot clear a newer retry.\n            // Keep the account/Space/network binding and require an explicit call.\n            if structuralJournalOpening?.id == opening.id {\n                structuralJournalOpening = nil\n            }\n            throw error\n        }\n"
+        }
+      ]
+    },
+    {
+      "path": "Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyNativeLibraryRecoveryTests.swift",
+      "splices": [
+        {
+          "beforeOffset": 84,
+          "afterOffset": 84,
+          "beforeLine": 5,
+          "afterLine": 5,
+          "before": "",
+          "after": "#if DEBUG && canImport(Darwin)\n@testable import PinkhaAnyHost\n#else\n"
+        },
+        {
+          "beforeOffset": 105,
+          "afterOffset": 173,
+          "beforeLine": 6,
+          "afterLine": 9,
+          "before": "",
+          "after": "#endif\n"
+        },
+        {
+          "beforeOffset": 6205,
+          "afterOffset": 6280,
+          "beforeLine": 111,
+          "afterLine": 115,
+          "before": "",
+          "after": "\n    #if DEBUG && canImport(Darwin)\n    @Test func failedStructuralJournalOpeningAllowsExplicitRetryAndKeepsSharedSuccess() async throws {\n        let parent = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)\n        try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: false,\n                                                 attributes: [.posixPermissions: 0o700])\n        defer { try? FileManager.default.removeItem(at: parent) }\n        let scope = try workspace()\n        // The first open fails against the genuine exclusive file lock, not a\n        // manufactured journal or a write in the application's data directory.\n        var lockOwner: AnyStructuralIntentJournal? = try .openForTesting(\n            workspace: scope, networkID: \"network\", parent: parent)\n        #expect(lockOwner != nil)\n        let fixture = StructuralJournalRetryFixture(parent: parent)\n        let recovery = AnyNativeLibraryRecovery(workspace: scope,\n            structuralJournalOpenerForTesting: { workspace, networkID in\n                try fixture.open(workspace: workspace, networkID: networkID)\n            })\n        var failedWhileLocked = false\n        do { _ = try await recovery.structuralIntentJournal(networkID: \"network\") }\n        catch { failedWhileLocked = true }\n        withExtendedLifetime(lockOwner) {}\n        #expect(failedWhileLocked)\n        #expect(fixture.openCount == 1)\n        #expect(fixture.lastWorkspace == scope && fixture.lastNetworkID == \"network\")\n\n        // Releasing only this fixture's lock makes a later explicit open valid.\n        // A cached failed Task would throw here instead of opening the real file.\n        lockOwner = nil\n        let journal = try await recovery.structuralIntentJournal(networkID: \"network\")\n        #expect(fixture.openCount == 2)\n        #expect(journal.workspace == scope && journal.networkID == \"network\")\n        async let firstWaiter = recovery.structuralIntentJournal(networkID: \"network\")\n        async let secondWaiter = recovery.structuralIntentJournal(networkID: \"network\")\n        let (first, second) = try await (firstWaiter, secondWaiter)\n        #expect(first === journal && second === journal)\n        #expect(fixture.openCount == 2)\n\n        do {\n            _ = try await recovery.structuralIntentJournal(networkID: \"other-network\")\n            Issue.record(\"A failed open and explicit retry must not release the original network binding\")\n        } catch {\n            #expect((error as? AnyNativeRecoveryError) == .wrongWorkspace)\n        }\n        #expect(fixture.openCount == 2)\n    }\n    #endif\n"
+        },
+        {
+          "beforeOffset": 6650,
+          "afterOffset": 9377,
+          "beforeLine": 118,
+          "afterLine": 169,
+          "before": "",
+          "after": "\n#if DEBUG && canImport(Darwin)\n@MainActor\nprivate final class StructuralJournalRetryFixture {\n    let parent: URL\n    private(set) var openCount = 0\n    private(set) var lastWorkspace: AnyTorahWorkspace?\n    private(set) var lastNetworkID: String?\n    init(parent: URL) { self.parent = parent }\n\n    func open(workspace: AnyTorahWorkspace, networkID: String) throws -> AnyStructuralIntentJournal {\n        openCount += 1\n        lastWorkspace = workspace; lastNetworkID = networkID\n        return try .openForTesting(workspace: workspace, networkID: networkID, parent: parent)\n    }\n}\n#endif\n"
+        }
+      ]
+    }
+  ]
+}

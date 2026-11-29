@@ -82,7 +82,8 @@ public struct AnyNativeAccountRunBinding: Equatable, Sendable,
         let localProperty = method == "POST" && path.count == 9
             && Array(path.prefix(4)) == ["v1", "pinkha", "bound", "spaces"]
             && path[5] == "properties" && path[7] == "set" && path[8] == "any"
-        guard settings || localProperty || isRenditionRoute(method: method, path: path) else {
+        guard settings || localProperty || isRenditionRoute(method: method, path: path)
+            || isStructuralRoute(method: method, path: path) else {
             throw AnyEngineError.invalidOperation("native bound mutation route")
         }
     }
@@ -105,6 +106,23 @@ public struct AnyNativeAccountRunBinding: Equatable, Sendable,
         if path.count == 8 { return method == "GET" }
         return (method == "PUT" && path[8] == "prepare")
             || (method == "POST" && path[8] == "commit")
+    }
+
+    /// Exact dedicated native routes only. An older binary refuses these;
+    /// ordinary editor POST/PATCH is never a structural fallback.
+    static func isStructuralRoute(method: String, path: [String]) -> Bool {
+        guard path.allSatisfy({ !$0.isEmpty && $0 != "." && $0 != ".." && !$0.utf8.contains(0) }),
+              (9...10).contains(path.count),
+              Array(path.prefix(4)) == ["v1", "pinkha", "bound", "spaces"],
+              path[5] == "objects", path[7] == "structural" else { return false }
+        let role = path.dropFirst(8).joined(separator: "/")
+        if method == "GET" { return role == "capabilities" }
+        guard method == "POST" else { return false }
+        return ["discover", "read", "source", "capture",
+                "activation/capture", "activation/prepare", "activation/commit", "activation/status",
+                "epoch/prepare", "epoch/commit", "epoch/status",
+                "keyboard/capture", "group/prepare", "group/commit", "group/status",
+                "inverse/read", "inverse/capture"].contains(role)
     }
 
     private static func validIdentity(_ value: String) -> Bool {

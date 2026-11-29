@@ -58,6 +58,12 @@ public final class AnyDocumentPresentation: Sendable {
     public let workspace: AnyTorahWorkspace
     public let torah: TorahEditorSession
     public private(set) var read: AnyEditorRead?
+    public private(set) var structuralEditor: AnyStructuralEditorPresentation?
+    public private(set) var structuralChecking = false
+    public private(set) var structuralDiscoveryBlocked = false
+    private var structuralCheckedOwner: UUID?
+    private var structuralScopeID = UUID()
+    private var structuralWasObserved = false
     public private(set) var writeState = AnyEditorWriteState.clean
     public private(set) var canWrite = false
     public private(set) var isLoading = false
@@ -238,8 +244,19 @@ public final class AnyDocumentPresentation: Sendable {
     }
     public var title: String { read?.snapshot.title ?? "" }
     public var isNavigating: Bool { navigation.isPending }
-    public var canMutate: Bool { isMounted && lifetime.isActive && canWrite && !isNavigating && !requiresDraftReview && !isComposing && !isCreatingTextAnchor && !isApplyingMiniApps && surface?.isForegroundMounted == true }
-    public var hasPendingEdits: Bool { !drafts.isEmpty || !unmappedDrafts.isEmpty || isComposing || saving }
+    public var canMutate: Bool { !blocksLegacyStructuralAccess && isMounted && lifetime.isActive && canWrite && !isNavigating && !requiresDraftReview && !isComposing && !isCreatingTextAnchor && !isApplyingMiniApps && surface?.isForegroundMounted == true }
+    public var hasPendingEdits: Bool {
+        !drafts.isEmpty || !unmappedDrafts.isEmpty || isComposing || saving ||
+            structuralEditor?.hasDrafts == true || structuralEditor?.hasPending == true || structuralEditor?.busy == true
+    }
+    public var canMountStructuralSurface: Bool { capabilities.structuralKeyboardQualified }
+    public var blocksLegacyStructuralAccess: Bool {
+        structuralEditor != nil || structuralChecking || structuralDiscoveryBlocked || structuralWasObserved ||
+            (canMountStructuralSurface && structuralCheckedOwner != epoch)
+    }
+    public var canBeginStructuralActivation: Bool {
+        canMountStructuralSurface && canMutate && !hasPendingEdits && !isLoading && personalNavigation != nil
+    }
     public var orderedBlocks: [AnyEditorBlock] {
         guard let snapshot = read?.snapshot else { return [] }
         let byID = Dictionary(uniqueKeysWithValues: snapshot.blocks.map { ($0.id, $0) })
@@ -265,7 +282,7 @@ public final class AnyDocumentPresentation: Sendable {
         }
         self.surface = surface; isMounted = true
         if startsMountedOwner, showsProperties { updateSourceDocumentsPresentation() }
-        torah.activateDocument()
+        if !blocksLegacyStructuralAccess { torah.activateDocument() }
         beginActualOpenIfReady()
     }
 
@@ -335,6 +352,14 @@ public final class AnyDocumentPresentation: Sendable {
 
     public func load() async {
         guard lifetime.isActive else { return }
+        if canMountStructuralSurface {
+            guard isMounted else { return } // The outer UIKit owner mounts before cold discovery.
+            if structuralEditor != nil { return }
+            if structuralCheckedOwner != epoch {
+                await checkStructuralDocument(showAbsent: false)
+                if blocksLegacyStructuralAccess { return }
+            }
+        }
         guard !saving else { loadAfterMutation = true; return }
         guard !isLoading else { return }
         let requestEpoch = epoch, requestID = UUID()
@@ -376,7 +401,7 @@ public final class AnyDocumentPresentation: Sendable {
     private func beginActualOpenIfReady() {
         guard let personalNavigation, let mountID = actualOpenMountID,
               actualOpenAttemptedMountID != mountID, actualOpenReadOwner == epoch,
-              isMounted, read != nil, surface?.isForegroundMounted == true,
+              isMounted, (read != nil || structuralEditor?.read != nil), surface?.isForegroundMounted == true,
               lifetime.isActive else { return }
         let owner = epoch, observedAt = Date()
         actualOpenAttemptedMountID = mountID
@@ -454,7 +479,7 @@ public final class AnyDocumentPresentation: Sendable {
 
     private func mayPublishRead(_ requestID: UUID, owner: UUID) -> Bool {
         owner == epoch && lifetime.isActive && editorReadID == requestID &&
-            !saving && !Task.isCancelled
+            !saving && !blocksLegacyStructuralAccess && !Task.isCancelled
     }
 
     private func retireEditorReads() {
@@ -899,7 +924,7 @@ public final class AnyDocumentPresentation: Sendable {
     }
 
     public func discardLocalDrafts() {
-        guard !isComposing else { return }
+        guard !blocksLegacyStructuralAccess, !isComposing else { return }
         saveTask?.cancel(); drafts.removeAll(); lastUndo = nil
         unmappedDrafts.removeAll()
         requiresDraftReview = false
@@ -907,7 +932,18 @@ public final class AnyDocumentPresentation: Sendable {
         writeState = .clean; contentRevision &+= 1
     }
 
+    public var hasLegacyDraftsForReview: Bool {
+        !recoveredDrafts.isEmpty || !recoveredUnmappedDrafts.isEmpty
+    }
+
     public var localDraftTextForCopy: String {
+        if blocksLegacyStructuralAccess {
+            let unmapped = Dictionary(uniqueKeysWithValues: recoveredUnmappedDrafts.map { ($0.blockID, $0.display) })
+            let drafts = recoveredDrafts
+            let ids = Set(drafts.map(\.blockID))
+            return (drafts.map { unmapped[$0.blockID] ?? $0.inlineMarkdown }
+                + recoveredUnmappedDrafts.filter { !ids.contains($0.blockID) }.map(\.display)).joined(separator: "\n\n")
+        }
         let visible = orderedBlocks.map { unmappedDrafts[$0.id]?.display ?? source(for: $0) }
         let visibleIDs = Set(orderedBlocks.map(\.id))
         let detached = drafts.filter { !visibleIDs.contains($0.key) }
@@ -918,14 +954,18 @@ public final class AnyDocumentPresentation: Sendable {
     }
 
     public var recoveredDrafts: [AnyNativeRecoveredBlockDraft] {
-        drafts.sorted { $0.key < $1.key }.compactMap { _, value in
+        // Cold structural discovery never restores legacy blocks into the
+        // derived projection. Their original recovery rows remain copyable.
+        if blocksLegacyStructuralAccess, !recoveryWasRestored,
+           let saved = try? recovery.document(objectID, workspace: workspace) { return saved.drafts }
+        return drafts.sorted { $0.key < $1.key }.compactMap { _, value in
             try? .init(base: value.base, inlineMarkdown: value.inlineMarkdown,
                        selection: value.selection, revision: value.revision)
         }
     }
 
     public func resumeRecoveredDrafts() async {
-        guard requiresDraftReview, unmappedDrafts.isEmpty, !isComposing else { return }
+        guard !blocksLegacyStructuralAccess, requiresDraftReview, unmappedDrafts.isEmpty, !isComposing else { return }
         await load()
         guard let current = read?.snapshot, isMounted, lifetime.isActive else { return }
         let byID = Dictionary(uniqueKeysWithValues: current.blocks.map { ($0.id, $0) })
@@ -948,7 +988,9 @@ public final class AnyDocumentPresentation: Sendable {
     }
 
     public var recoveredUnmappedDrafts: [AnyNativeUnmappedTextDraft] {
-        unmappedDrafts.values.sorted { $0.blockID < $1.blockID }
+        if blocksLegacyStructuralAccess, !recoveryWasRestored,
+           let saved = try? recovery.document(objectID, workspace: workspace) { return saved.unmappedDrafts }
+        return unmappedDrafts.values.sorted { $0.blockID < $1.blockID }
     }
 
     private func captureRecovery(_ values: [String: AnyBlockDraft]? = nil,
@@ -1308,6 +1350,8 @@ public final class AnyDocumentPresentation: Sendable {
     }
 
     public func retryObservation() async {
+        if let structuralEditor { structuralEditor.refresh(); return }
+        if canMountStructuralSurface { structuralCheckedOwner = nil }
         await stopObservation()
         await load()
     }
@@ -1318,6 +1362,102 @@ public final class AnyDocumentPresentation: Sendable {
         for task in tasks { task.cancel() }
         await stream?.invalidate()
         for task in tasks { await task.value }
+    }
+
+    public func beginStructuralActivation() async {
+        guard canBeginStructuralActivation else { return }
+        await checkStructuralDocument(showAbsent: true)
+    }
+
+    private func checkStructuralDocument(showAbsent: Bool) async {
+        guard canMountStructuralSurface, isMounted, !structuralChecking, structuralEditor == nil else { return }
+        let owner = epoch, scope = UUID()
+        structuralScopeID = scope; structuralChecking = true; structuralDiscoveryBlocked = true
+        retireEditorReads()
+        defer {
+            if epoch == owner, structuralScopeID == scope { structuralChecking = false; contentRevision &+= 1 }
+        }
+        do {
+            try requireStructuralOwner(owner, scope: scope)
+            guard let personalNavigation else { throw AnyStructuralEditorError.wrongScope }
+            let journal = try await recovery.structuralIntentJournal(networkID: personalNavigation.binding.networkID)
+            try requireStructuralOwner(owner, scope: scope)
+            let native = try await AnyStructuralDocumentStore.connect(client: client, session: nativeSession,
+                objectID: objectID, networkID: personalNavigation.binding.networkID, journal: journal,
+                authorize: { [weak self] in
+                    guard let self else { throw AnyHostError.sessionClosed }
+                    try await self.requireStructuralOwner(owner, scope: scope)
+                })
+            let model = AnyStructuralEditorPresentation(native: native, recovered: recovery.structuralDraft(objectID),
+                validateDrafts: { [recovery, objectID] value in
+                    try recovery.validateStructuralDraft(value, objectID: objectID)
+                },
+                retainDrafts: { [recovery, objectID] value in
+                    try recovery.saveStructuralDraft(value, objectID: objectID)
+                })
+            let state: AnyStructuralOperationState
+            do {
+                state = try await model.open()
+                try requireStructuralOwner(owner, scope: scope)
+            } catch {
+                await model.drain()
+                throw error
+            }
+            if case .absent = state, !showAbsent, !structuralWasObserved {
+                await model.drain()
+                try requireStructuralOwner(owner, scope: scope)
+                structuralDiscoveryBlocked = false; structuralCheckedOwner = owner
+                torah.activateDocument()
+                return
+            }
+            if case .absent = state, structuralWasObserved {
+                await model.drain()
+                throw AnyStructuralEditorError.staleInput
+            }
+            // Once a signed epoch/pending intent is observed, this presentation
+            // never publishes or mutates legacy editor_blocks as its projection.
+            if case .absent = state { } else { structuralWasObserved = true }
+            surface?.captureActiveCompositionForRecovery()
+            retainRecovery()
+            await stopObservation()
+            try requireStructuralOwner(owner, scope: scope)
+            torah.deactivateDocument(); invalidateSourceScope()
+            structuralEditor = model
+            structuralCheckedOwner = owner; structuralDiscoveryBlocked = false
+            model.onChange = { [weak self, weak model] in
+                guard let self, let model, structuralEditor === model,
+                      epoch == owner, structuralScopeID == scope else { return }
+                if model.read != nil {
+                    structuralWasObserved = true; actualOpenReadOwner = owner
+                    beginActualOpenIfReady()
+                }
+                contentRevision &+= 1
+            }
+            if model.read != nil { actualOpenReadOwner = owner; beginActualOpenIfReady() }
+            contentRevision &+= 1
+        } catch {
+            guard epoch == owner, structuralScopeID == scope else { return }
+            // A discovery failure is not evidence of absence or a legacy route.
+            structuralDiscoveryBlocked = true
+            message = AnyUIErrorText.describeStructural(error)
+        }
+    }
+
+    private func requireStructuralOwner(_ owner: UUID, scope: UUID) throws {
+        try Task.checkCancellation()
+        try requireMounted(owner)
+        guard structuralScopeID == scope, !isNavigating, !showsProperties,
+              !showsArchiveTransfer, !showsDraftReview, !isApplyingMiniApps else {
+            throw AnyHostError.sessionClosed
+        }
+    }
+
+    private func retireStructuralEditor() {
+        structuralScopeID = UUID(); structuralCheckedOwner = nil
+        structuralChecking = false
+        guard let model = structuralEditor else { return }
+        model.revoke(); structuralEditor = nil
+        closingObservers.append(Task { await model.drain() })
     }
 
     func mutationAuthorization(_ expected: UUID) -> @Sendable () async throws -> Void {
@@ -1372,6 +1512,7 @@ public final class AnyDocumentPresentation: Sendable {
     }
 
     public func unmount() {
+        retireStructuralEditor()
         navigation.cancel()
         surface?.captureActiveCompositionForRecovery()
         retainRecovery()
@@ -1452,6 +1593,52 @@ public enum AnyUIErrorText {
         case TorahAssociationRepositoryError.permissionDenied:
             return text("אין הרשאת עריכה למסמך זה.", "You do not have permission to edit this document.")
         default: return error.localizedDescription
+        }
+    }
+    /// User-facing structural errors stay separate from unchanged native receipts
+    /// and contract diagnostics. No message grants authority or confirms a save.
+    public static func describeStructural(_ error: any Error) -> String {
+        switch error {
+        case AnyStructuralEditorError.unavailable, AnyStructuralEditorError.unqualifiedRuntime:
+            return text("העריכה אינה זמינה למסמך הזה כרגע.",
+                        "Editing is not available for this document right now.")
+        case AnyStructuralEditorError.wrongScope, AnyStructuralEditorError.sessionClosed,
+             AnyNativeRecoveryError.wrongWorkspace,
+             AnyHostError.sessionClosed, AnyHostError.engineRestarted, AnyEngineError.accountChanged:
+            return text("המסמך אינו פעיל עוד. יש לפתוח אותו מחדש כדי להמשיך.",
+                        "This document session is no longer active. Reopen it to continue.")
+        case AnyStructuralEditorError.staleInput, AnyHostError.changedDocument:
+            return text("המסמך השתנה. יש לבדוק את הגרסה הנוכחית לפני המשך העריכה.",
+                        "The document changed. Check the current version before continuing to edit.")
+        case AnyStructuralEditorError.unsupportedSelection(_):
+            return text("אי אפשר לערוך כאן את הטקסט או את הבחירה הזאת.",
+                        "This text or selection cannot be edited here.")
+        case AnyStructuralEditorError.unresolvedOperation:
+            return text("השינוי הקודם עדיין לא אושר. יש לבדוק את מצבו לפני שינוי נוסף.",
+                        "The previous change is not yet confirmed. Check its status before making another change.")
+        case AnyStructuralEditorError.journalUnavailable:
+            return text("לא ניתן לפתוח את אחסון השחזור המקומי. אפשר לנסות שוב כשהאחסון זמין.",
+                        "Local recovery storage could not be opened. Try again when storage is available.")
+        case AnyStructuralEditorError.journalFull, AnyNativeRecoveryError.capacityExceeded:
+            return text("אחסון השחזור המקומי מלא. יש להעתיק את הטקסט המקומי לפני ההמשך.",
+                        "Local recovery storage is full. Copy the local text before continuing.")
+        case AnyNativeRecoveryError.invalidSnapshot:
+            return text("לא ניתן לשמור את הטקסט המקומי לשחזור בבטחה. יש להעתיק אותו לפני ההמשך.",
+                        "The local text could not be retained safely for recovery. Copy it before continuing.")
+        case AnyHostError.writeUncertain, AnyEngineError.writeUncertain:
+            return uncertainWrite
+        case TorahAssociationRepositoryError.permissionDenied:
+            return text("אין הרשאת עריכה למסמך זה.",
+                        "You do not have permission to edit this document.")
+        case is CancellationError:
+            return text("הפעולה הופסקה. יש לבדוק את מצבה לפני ההמשך.",
+                        "The action was interrupted. Check its status before continuing.")
+        case AnyStructuralEditorError.invalidContract(_), AnyStructuralEditorError.native(_):
+            return text("לא ניתן לאמת את מצב המסמך. יש לבדוק את מצבו לפני ההמשך.",
+                        "The document state could not be confirmed. Check its status before continuing.")
+        default:
+            return text("לא ניתן להשלים את הפעולה. יש לבדוק את מצב המסמך לפני ההמשך.",
+                        "This action could not be completed. Check the document's status before continuing.")
         }
     }
     public static func text(_ hebrew: String, _ english: String) -> String {

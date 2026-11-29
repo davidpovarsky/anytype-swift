@@ -1,0 +1,259 @@
+--- a/Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyDocumentPresentation.swift
++++ b/Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyDocumentPresentation.swift
+@@ -1442 +1442 @@
+-            message = AnyUIErrorText.describe(error)
++            message = AnyUIErrorText.describeStructural(error)
+@@ -1596 +1596 @@
++        }
++    }
++    /// User-facing structural errors stay separate from unchanged native receipts
++    /// and contract diagnostics. No message grants authority or confirms a save.
++    public static func describeStructural(_ error: any Error) -> String {
++        switch error {
++        case AnyStructuralEditorError.unavailable, AnyStructuralEditorError.unqualifiedRuntime:
++            return text("העריכה אינה זמינה למסמך הזה כרגע.",
++                        "Editing is not available for this document right now.")
++        case AnyStructuralEditorError.wrongScope, AnyStructuralEditorError.sessionClosed,
++             AnyNativeRecoveryError.wrongWorkspace,
++             AnyHostError.sessionClosed, AnyHostError.engineRestarted, AnyEngineError.accountChanged:
++            return text("המסמך אינו פעיל עוד. יש לפתוח אותו מחדש כדי להמשיך.",
++                        "This document session is no longer active. Reopen it to continue.")
++        case AnyStructuralEditorError.staleInput, AnyHostError.changedDocument:
++            return text("המסמך השתנה. יש לבדוק את הגרסה הנוכחית לפני המשך העריכה.",
++                        "The document changed. Check the current version before continuing to edit.")
++        case AnyStructuralEditorError.unsupportedSelection(_):
++            return text("אי אפשר לערוך כאן את הטקסט או את הבחירה הזאת.",
++                        "This text or selection cannot be edited here.")
++        case AnyStructuralEditorError.unresolvedOperation:
++            return text("השינוי הקודם עדיין לא אושר. יש לבדוק את מצבו לפני שינוי נוסף.",
++                        "The previous change is not yet confirmed. Check its status before making another change.")
++        case AnyStructuralEditorError.journalUnavailable:
++            return text("לא ניתן לפתוח את אחסון השחזור המקומי. אפשר לנסות שוב כשהאחסון זמין.",
++                        "Local recovery storage could not be opened. Try again when storage is available.")
++        case AnyStructuralEditorError.journalFull, AnyNativeRecoveryError.capacityExceeded:
++            return text("אחסון השחזור המקומי מלא. יש להעתיק את הטקסט המקומי לפני ההמשך.",
++                        "Local recovery storage is full. Copy the local text before continuing.")
++        case AnyNativeRecoveryError.invalidSnapshot:
++            return text("לא ניתן לשמור את הטקסט המקומי לשחזור בבטחה. יש להעתיק אותו לפני ההמשך.",
++                        "The local text could not be retained safely for recovery. Copy it before continuing.")
++        case AnyHostError.writeUncertain, AnyEngineError.writeUncertain:
++            return uncertainWrite
++        case TorahAssociationRepositoryError.permissionDenied:
++            return text("אין הרשאת עריכה למסמך זה.",
++                        "You do not have permission to edit this document.")
++        case is CancellationError:
++            return text("הפעולה הופסקה. יש לבדוק את מצבה לפני ההמשך.",
++                        "The action was interrupted. Check its status before continuing.")
++        case AnyStructuralEditorError.invalidContract(_), AnyStructuralEditorError.native(_):
++            return text("לא ניתן לאמת את מצב המסמך. יש לבדוק את מצבו לפני ההמשך.",
++                        "The document state could not be confirmed. Check its status before continuing.")
++        default:
++            return text("לא ניתן להשלים את הפעולה. יש לבדוק את מצב המסמך לפני ההמשך.",
++                        "This action could not be completed. Check the document's status before continuing.")
+
+--- a/Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyStructuralEditorPresentation.swift
++++ b/Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyStructuralEditorPresentation.swift
+@@ -60 +60 @@
+-        if busy { return "Working" }
+-        if isComposing { return "Composing" }
+-        if requiresDraftReview { return "Review retained local text" }
+-        if hasDrafts { return "Local draft" }
++        if busy { return AnyUIErrorText.text("מתבצעת פעולה…", "Working…") }
++        if isComposing { return AnyUIErrorText.text("הקלדת טקסט", "Entering text") }
++        if requiresDraftReview { return AnyUIErrorText.text("יש לבדוק את הטקסט המקומי לפני ההמשך", "Review the local text before continuing") }
++        if hasDrafts { return AnyUIErrorText.text("טיוטה מקומית", "Local draft") }
+@@ -65 +65 @@
+-        case .absent: return "Structural editing is not activated for this document"
+-        case .current: return "Current provisional projection"
+-        case .pending: return "Pending — reconcile the same operation"
+-        case .conflict: return "Native conflict — local text retained"
+-        case .verifiedProvisional: return "Verified at the observed signed frontier"
++        case .absent: return AnyUIErrorText.text("העריכה במסמך הזה עדיין לא הופעלה", "Editing has not been enabled for this document")
++        case .current: return AnyUIErrorText.text("המסמך נבדק", "Document checked")
++        case .pending: return AnyUIErrorText.text("השינוי עדיין לא אושר — יש לבדוק את המצב", "Change not yet confirmed — check status")
++        case .conflict: return AnyUIErrorText.text("השינוי מתנגש עם הגרסה הנוכחית", "The change conflicts with the current version")
++        case .verifiedProvisional: return AnyUIErrorText.text("השינוי אושר בגרסה שנבדקה", "Change confirmed in the checked version")
+@@ -105 +105 @@
+-    func report(_ error: any Error) { message = String(describing: error); onChange?() }
++    func report(_ error: any Error) { message = AnyUIErrorText.describeStructural(error); onChange?() }
+@@ -126 +126 @@
+-        } catch { message = String(describing: error); onChange?() }
++        } catch { message = AnyUIErrorText.describeStructural(error); onChange?() }
+@@ -133 +133 @@
+-        guard !hasDrafts, !hasPending else { message = "Retained input must be reviewed first"; onChange?(); return }
++        guard !hasDrafts, !hasPending else { message = AnyUIErrorText.text("יש לבדוק את הטקסט המקומי לפני בדיקת שינויים במסמך.",
++                "Review the local text before checking for document changes."); onChange?(); return }
+@@ -148 +149 @@
+-            message = "Native source changed; retain or copy the local text for manual reconciliation"
++            message = AnyUIErrorText.text("המסמך השתנה. יש להעתיק את הטקסט המקומי או לבדוק אותו לצד הגרסה הנוכחית.",
++                "The document changed. Copy the local text or review it alongside the current version.")
+@@ -186 +188 @@
+-                message = String(describing: error)
++                message = AnyUIErrorText.describeStructural(error)
+@@ -243 +245 @@
+-            message = "The operation is observed, but current text differs; local text remains available"
++            message = AnyUIErrorText.text("השינוי נרשם, אבל הטקסט הנוכחי שונה. יש לבדוק את הגרסה הנוכחית לפני ההמשך.",
++                "The change was recorded, but the current text is different. Review the current version before continuing.")
+
+--- a/Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyStructuralNativeEditor.swift
++++ b/Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyStructuralNativeEditor.swift
+@@ -43 +43 @@
+-        saveButton = button("Save", identifier: "save") { [weak self] in self?.saveActive() }
+-        activateButton = button("Enable editing", identifier: "activate") { [weak model] in model?.activate() }
+-        checkButton = button("Check status", identifier: "check") { [weak model] in model?.reconcile() }
+-        resumeButton = button("Resume saved operation", identifier: "resume") { [weak model] in model?.resume() }
+-        reviewButton = button("Review local text", identifier: "review") { [weak model] in model?.approveRecoveredDrafts() }
+-        undoButton = button("Undo", identifier: "undo") { [weak model] in model?.undo(redo: false) }
+-        redoButton = button("Redo", identifier: "redo") { [weak model] in model?.undo(redo: true) }
+-        let copy = button("Copy local text", identifier: "copy") { [weak model] in
++        saveButton = button(AnyUIErrorText.text("שמירה", "Save"), identifier: "save") { [weak self] in self?.saveActive() }
++        activateButton = button(AnyUIErrorText.text("הפעלת עריכה", "Enable editing"), identifier: "activate") { [weak model] in model?.activate() }
++        checkButton = button(AnyUIErrorText.text("בדיקת מצב", "Check status"), identifier: "check") { [weak model] in model?.reconcile() }
++        resumeButton = button(AnyUIErrorText.text("המשך הפעולה הקודמת", "Continue previous action"), identifier: "resume") { [weak model] in model?.resume() }
++        reviewButton = button(AnyUIErrorText.text("המשך עם הטקסט המקומי", "Continue with local text"), identifier: "review") { [weak model] in model?.approveRecoveredDrafts() }
++        undoButton = button(AnyUIErrorText.text("ביטול הפעולה האחרונה", "Undo"), identifier: "undo") { [weak model] in model?.undo(redo: false) }
++        redoButton = button(AnyUIErrorText.text("ביצוע מחדש", "Redo"), identifier: "redo") { [weak model] in model?.undo(redo: true) }
++        let copy = button(AnyUIErrorText.text("העתקת הטקסט המקומי", "Copy local text"), identifier: "copy") { [weak model] in
+@@ -172 +172 @@
+-        cell.note.text = "Read-only here; original content and formatting are retained."
++        cell.note.text = AnyUIErrorText.text("התוכן הזה ניתן לקריאה בלבד כאן. הטקסט והעיצוב שלו נשמרים.",
++            "This content is read-only here. Its text and formatting are kept.")
+
+--- a/Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeDocumentView.swift
++++ b/Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeDocumentView.swift
+@@ -25 +25 @@
+-                Button("Check document state") { Task { await presentation.retryObservation() } }
++                Button(AnyUIErrorText.text("בדיקת המסמך", "Check document")) { Task { await presentation.retryObservation() } }
+@@ -78 +78 @@
+-                        Button("Enable structural editing") {
++                        Button(AnyUIErrorText.text("הפעלת עריכה", "Enable editing")) {
+
+--- a/Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeLibraryRecovery.swift
++++ b/Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeLibraryRecovery.swift
+@@ -136 +136 @@
+-    @ObservationIgnored private var structuralJournalOpening: Task<AnyStructuralIntentJournal, Error>?
++    @ObservationIgnored private var structuralJournalOpening: (id: UUID, task: Task<AnyStructuralIntentJournal, Error>)?
++    #if DEBUG
++    @ObservationIgnored private var structuralJournalOpenerForTesting:
++        (@MainActor @Sendable (AnyTorahWorkspace, String) async throws -> AnyStructuralIntentJournal)?
++    #endif
+@@ -143 +147 @@
++    #if DEBUG
++    /// Per-owner fixture only; Release always opens the protected journal.
++    convenience init(workspace: AnyTorahWorkspace,
++                     structuralJournalOpenerForTesting: @escaping @MainActor @Sendable
++                         (AnyTorahWorkspace, String) async throws -> AnyStructuralIntentJournal) {
++        self.init(workspace: workspace)
++        self.structuralJournalOpenerForTesting = structuralJournalOpenerForTesting
++    }
++    #endif
++
+@@ -165 +179 @@
+-        let opening: Task<AnyStructuralIntentJournal, Error>
++        let opening: (id: UUID, task: Task<AnyStructuralIntentJournal, Error>)
+@@ -169 +183 @@
+-            opening = Task { try await AnyStructuralIntentJournal.open(workspace: workspace, networkID: networkID) }
++            #if DEBUG
++            let testOpener = structuralJournalOpenerForTesting
++            #endif
++            let task: Task<AnyStructuralIntentJournal, Error> = Task {
++                #if DEBUG
++                if let testOpener { return try await testOpener(workspace, networkID) }
++                #endif
++                return try await AnyStructuralIntentJournal.open(workspace: workspace, networkID: networkID)
++            }
++            opening = (id: UUID(), task: task)
+@@ -172 +195 @@
+-        let journal = try await opening.value
+-        structuralJournal = journal; structuralJournalOpening = nil
+-        return journal
++        do {
++            let journal = try await opening.task.value
++            if structuralJournalOpening?.id == opening.id {
++                structuralJournal = journal
++                structuralJournalOpening = nil
++            }
++            return journal
++        } catch {
++            // A late waiter from a failed attempt cannot clear a newer retry.
++            // Keep the account/Space/network binding and require an explicit call.
++            if structuralJournalOpening?.id == opening.id {
++                structuralJournalOpening = nil
++            }
++            throw error
++        }
+
+--- a/Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyNativeLibraryRecoveryTests.swift
++++ b/Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyNativeLibraryRecoveryTests.swift
+@@ -5 +5 @@
++#if DEBUG && canImport(Darwin)
++@testable import PinkhaAnyHost
++#else
+@@ -6 +9 @@
++#endif
+@@ -111 +115 @@
++
++    #if DEBUG && canImport(Darwin)
++    @Test func failedStructuralJournalOpeningAllowsExplicitRetryAndKeepsSharedSuccess() async throws {
++        let parent = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
++        try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: false,
++                                                 attributes: [.posixPermissions: 0o700])
++        defer { try? FileManager.default.removeItem(at: parent) }
++        let scope = try workspace()
++        // The first open fails against the genuine exclusive file lock, not a
++        // manufactured journal or a write in the application's data directory.
++        var lockOwner: AnyStructuralIntentJournal? = try .openForTesting(
++            workspace: scope, networkID: "network", parent: parent)
++        #expect(lockOwner != nil)
++        let fixture = StructuralJournalRetryFixture(parent: parent)
++        let recovery = AnyNativeLibraryRecovery(workspace: scope,
++            structuralJournalOpenerForTesting: { workspace, networkID in
++                try fixture.open(workspace: workspace, networkID: networkID)
++            })
++        var failedWhileLocked = false
++        do { _ = try await recovery.structuralIntentJournal(networkID: "network") }
++        catch { failedWhileLocked = true }
++        withExtendedLifetime(lockOwner) {}
++        #expect(failedWhileLocked)
++        #expect(fixture.openCount == 1)
++        #expect(fixture.lastWorkspace == scope && fixture.lastNetworkID == "network")
++
++        // Releasing only this fixture's lock makes a later explicit open valid.
++        // A cached failed Task would throw here instead of opening the real file.
++        lockOwner = nil
++        let journal = try await recovery.structuralIntentJournal(networkID: "network")
++        #expect(fixture.openCount == 2)
++        #expect(journal.workspace == scope && journal.networkID == "network")
++        async let firstWaiter = recovery.structuralIntentJournal(networkID: "network")
++        async let secondWaiter = recovery.structuralIntentJournal(networkID: "network")
++        let (first, second) = try await (firstWaiter, secondWaiter)
++        #expect(first === journal && second === journal)
++        #expect(fixture.openCount == 2)
++
++        do {
++            _ = try await recovery.structuralIntentJournal(networkID: "other-network")
++            Issue.record("A failed open and explicit retry must not release the original network binding")
++        } catch {
++            #expect((error as? AnyNativeRecoveryError) == .wrongWorkspace)
++        }
++        #expect(fixture.openCount == 2)
++    }
++    #endif
+@@ -118 +169 @@
++
++#if DEBUG && canImport(Darwin)
++@MainActor
++private final class StructuralJournalRetryFixture {
++    let parent: URL
++    private(set) var openCount = 0
++    private(set) var lastWorkspace: AnyTorahWorkspace?
++    private(set) var lastNetworkID: String?
++    init(parent: URL) { self.parent = parent }
++
++    func open(workspace: AnyTorahWorkspace, networkID: String) throws -> AnyStructuralIntentJournal {
++        openCount += 1
++        lastWorkspace = workspace; lastNetworkID = networkID
++        return try .openForTesting(workspace: workspace, networkID: networkID, parent: parent)
++    }
++}
++#endif

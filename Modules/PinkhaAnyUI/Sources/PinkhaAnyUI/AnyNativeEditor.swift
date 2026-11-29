@@ -43,6 +43,7 @@ public final class AnyNativeEditorController: UIViewController, AnyEditorMounted
     public let presentation: AnyDocumentPresentation
     public let sceneID = UUID()
     private let table = UITableView(frame: .zero, style: .plain)
+    private var structuralChild: AnyStructuralNativeEditorController?
     private var dataSource: UITableViewDiffableDataSource<Int, String>!
     private var blockByID: [String: AnyEditorBlock] = [:]
     private var rendering = false
@@ -183,6 +184,7 @@ public final class AnyNativeEditorController: UIViewController, AnyEditorMounted
     }
 
     public func isBlockVisible(_ id: String) -> Bool {
+        if let structuralChild { return isForegroundMounted && structuralChild.isBlockVisible(id) }
         guard isForegroundMounted, let path = dataSource.indexPath(for: id),
               table.indexPathsForVisibleRows?.contains(path) == true,
               let cell = table.cellForRow(at: path), cell.window != nil else { return false }
@@ -190,6 +192,7 @@ public final class AnyNativeEditorController: UIViewController, AnyEditorMounted
     }
 
     public func reveal(blockID: String, selection: NSRange?) {
+        if let structuralChild { structuralChild.reveal(blockID, selection: selection); return }
         if let selection, let block = presentation.read?.snapshot.blocks.first(where: { $0.id == blockID }) {
             focus.request(.init(blockID: blockID, ownerID: presentation.mountedOwnerID,
                 nativeVersion: block.native["_ver"], source: presentation.source(for: block), selection: selection),
@@ -204,12 +207,37 @@ public final class AnyNativeEditorController: UIViewController, AnyEditorMounted
     public func dismissKeyboard() { focus.cancel(); view.endEditing(true) }
 
     public func captureActiveCompositionForRecovery() {
+        structuralChild?.captureComposition()
         focus.cancel()
         (activeTextView as? AnyNativeTextView)?.captureCompositionForRecovery()
     }
 
     public func render() {
         guard isViewLoaded, dataSource != nil else { return }
+        if let model = presentation.structuralEditor {
+            focus.cancel(); retireSemanticAnchorInteraction()
+            if structuralChild?.model !== model {
+                structuralChild?.captureComposition()
+                structuralChild?.willMove(toParent: nil); structuralChild?.view.removeFromSuperview()
+                structuralChild?.removeFromParent()
+                let child = AnyStructuralNativeEditorController(model: model)
+                addChild(child); child.view.translatesAutoresizingMaskIntoConstraints = false
+                view.addSubview(child.view)
+                NSLayoutConstraint.activate([
+                    child.view.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+                    child.view.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+                    child.view.topAnchor.constraint(equalTo: view.topAnchor),
+                    child.view.bottomAnchor.constraint(equalTo: view.bottomAnchor)
+                ])
+                child.didMove(toParent: self); structuralChild = child
+            }
+            table.isHidden = true; structuralChild?.render(); return
+        }
+        if let child = structuralChild {
+            child.captureComposition(); child.willMove(toParent: nil)
+            child.view.removeFromSuperview(); child.removeFromParent(); structuralChild = nil
+        }
+        table.isHidden = false
         // A diffable reload can retire the first responder, including when its
         // native block has moved or disappeared. Keep UIKit's marked buffer
         // mounted until it has been captured; its raw/base versions stay local.
@@ -979,6 +1007,10 @@ final class AnyNativeTextView: UITextView {
         super.didMoveToWindow()
         if window != nil { onAttachmentReadiness?() }
     }
+    // Optional structural boundaries. The original marked-text path below
+    // never calls these callbacks and ordinary editor behavior stays unchanged.
+    var onPlainReturn: (() -> Bool)?
+    var onPlainBackspace: (() -> Bool)?
     var onMarkedBegin: ((AnyNativeTextView) -> Bool)?
     var onMarkedProposal: ((AnyNativeTextView, String, NSRange) -> Bool)?
     var onMarkedChanged: ((AnyNativeTextView) -> Void)?
@@ -1021,6 +1053,7 @@ final class AnyNativeTextView: UITextView {
 
     override func insertText(_ text: String) {
         guard isComposingMarkedText else {
+            if markedTextRange == nil, text == "\n", onPlainReturn?() == true { return }
             restoreEmptyParagraphPresentation()
             super.insertText(text)
             return
@@ -1032,7 +1065,11 @@ final class AnyNativeTextView: UITextView {
     }
 
     override func deleteBackward() {
-        guard isComposingMarkedText else { super.deleteBackward(); return }
+        guard isComposingMarkedText else {
+            if markedTextRange == nil, selectedRange.location == 0, selectedRange.length == 0,
+               onPlainBackspace?() == true { return }
+            super.deleteBackward(); return
+        }
         markedMutationDepth += 1
         super.deleteBackward()
         markedMutationDepth -= 1
