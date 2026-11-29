@@ -1,0 +1,42 @@
+{
+  "schema": "pinkha-root-original-testplan-case-repair-review-v1",
+  "status": "PASS_SOURCE_REPAIR_RUNTIME_PENDING",
+  "base": "69f6a50df6dbe54a6f7902e6fae7d8b3051dff47",
+  "repairedTree": "f46cd1715c73b280f65d1cefe6571e5dcf0902f4",
+  "correction": "Our earlier missing-plan and full-scope claims were wrong. The authentic plan already existed under AnyTypeTests and included four targets. The new plan introduced a case-fold collision and reduced that original scope. Restore original e13d96 whole at the canonical existing scheme path; remove only its old alias.",
+  "sourceProof": {
+    "wholeOriginalPlanRestored": true,
+    "fourOriginalTargets": [
+      "ProtobufMessagesTests",
+      "DeepLinksTests",
+      "AnytypeCoreTests",
+      "AnytypeTests"
+    ],
+    "beforeLeaves": 146,
+    "afterLeaves": 145,
+    "unchangedNonPlanLeaves": 144,
+    "caseFoldCollisionsBefore": 1,
+    "after": 0,
+    "callerAndGuardsUnchanged": true
+  },
+  "originalPlan": "e13d96dd74abdde06ee747ee5c496964101da477",
+  "supersededAuthoredPlan": "13d446b9a497777ef73123f43dbc2fa0c848d2c8",
+  "actualFailure": {
+    "run": 46303015347,
+    "job": 141471988538,
+    "artifact": 15326483341,
+    "actualMethods": 0,
+    "phase": "SOURCE_ADMISSION",
+    "error": {
+      "message": "unreviewed tracked source changed: ['AnyTypeTests/AnytypeTests.xctestplan']",
+      "type": "ValueError"
+    },
+    "ownedCommands": 4,
+    "allKnownGroupsClosed": true,
+    "originalBundle": "805c6d96ec58ce9aba3d5a6075de9bacc2653025",
+    "originalReceiptBytes": 15931,
+    "originalReceiptSHA256": "5377af98e2c43079baf32424ddcbe9c7656ac1f99f749b6295db969d44a014b7"
+  },
+  "retained": "Whole44 original artifact members, original ZIP, full job log, failed source and both whole plan bodies.",
+  "authorization": "One corrected-source current22 dispatch after publication; no guard, selector, source or test-policy relaxation."
+}

@@ -1,0 +1,1930 @@
+{
+  "schema": "pinkha-xctestplan-case-source-proof-v1",
+  "status": "SOURCE_ONLY_PASS_RUNTIME_NOT_RUN",
+  "baseCommit": "69f6a50df6dbe54a6f7902e6fae7d8b3051dff47",
+  "baseTree": "0f0ed5910f116931ff5434d3a97f788e0abad56c",
+  "projectedTree": "f46cd1715c73b280f65d1cefe6571e5dcf0902f4",
+  "correctionOfPriorClaim": "The prior missing-plan/full-scope claim was wrong. The authentic AnyTypeTests/AnytypeTests.xctestplan already existed at 721 and remained in 3d792/69f6. A case-sensitive lookup of only AnytypeTests missed it. The new lower-case-path plan also omitted three original package targets. This correction restores the whole authentic four-target plan at the existing scheme's canonical spelling and removes only its conflicting alias leaf.",
+  "actualFailure": {
+    "runID": 46303015347,
+    "jobID": 141471988538,
+    "source": "69f6a50df6dbe54a6f7902e6fae7d8b3051dff47",
+    "classification": "Root-reported tracked_guard failure before any test: AnyTypeTests/AnytypeTests.xctestplan",
+    "actualMethods": 0,
+    "artifactID": 15326483341,
+    "archiveBytes": 121580,
+    "archiveSHA256": "d813f391c16cc798bf5247c45f18728d43e4d52f5f2e4f2cd54e7090f40726bd",
+    "originalIntakeOwner": "Root; all 44 members and whole ZIP retained separately"
+  },
+  "originalPlan": {
+    "path": "AnyTypeTests/AnytypeTests.xctestplan",
+    "bytes": 1173,
+    "sha256": "cf1ae794248a66f594f7d0930b64a2d09222f1fdb61c0ad2464ca189f4cfb636",
+    "gitBlob": "e13d96dd74abdde06ee747ee5c496964101da477",
+    "presentAt": [
+      "721f914f0f6540e2f47d49fbc2ae5ae9643d6630",
+      "3d792da93597b57a2e163f51d7a07cdf02773036",
+      "69f6a50df6dbe54a6f7902e6fae7d8b3051dff47"
+    ],
+    "json": {
+      "configurations": [
+        {
+          "id": "14B34261-A3BB-4378-9585-3DCE9A9A7023",
+          "name": "Configuration 1",
+          "options": {}
+        }
+      ],
+      "defaultOptions": {
+        "codeCoverage": false,
+        "language": "en",
+        "region": "GB",
+        "targetForVariableExpansion": {
+          "containerPath": "container:Anytype.xcodeproj",
+          "identifier": "0303ECFA22D8EDAA005C552B",
+          "name": "Anytype"
+        }
+      },
+      "testTargets": [
+        {
+          "target": {
+            "containerPath": "container:",
+            "identifier": "ProtobufMessagesTests",
+            "name": "ProtobufMessagesTests"
+          }
+        },
+        {
+          "target": {
+            "containerPath": "container:Modules/DeepLinks",
+            "identifier": "DeepLinksTests",
+            "name": "DeepLinksTests"
+          }
+        },
+        {
+          "target": {
+            "containerPath": "container:Modules/AnytypeCore",
+            "identifier": "AnytypeCoreTests",
+            "name": "AnytypeCoreTests"
+          }
+        },
+        {
+          "target": {
+            "containerPath": "container:Anytype.xcodeproj",
+            "identifier": "03C5C53F22DFD90C00DD91DE",
+            "name": "AnytypeTests"
+          }
+        }
+      ],
+      "version": 1
+    }
+  },
+  "supersededAuthoredPlan": {
+    "path": "AnytypeTests/AnytypeTests.xctestplan",
+    "bytes": 1063,
+    "sha256": "e5c345f5acb59204cd2aab95cb5d49bb7c4fa6489334fb9cecb7f2813b6f2a43",
+    "gitBlob": "13d446b9a497777ef73123f43dbc2fa0c848d2c8",
+    "preservedInWholeInverse": true
+  },
+  "pathCensus": {
+    "scope": "Complete nontruncated recursive AnyTypeTests and AnytypeTests trees; all leaves, not a whole-repository census",
+    "upperTree": "88cafbf900578ffe720233cc41539008c6e67a72",
+    "lowerTree": "8c5805a012ff77dc775e0eea0b5f950de953ae1e",
+    "upperEntries": 160,
+    "lowerEntries": 21,
+    "beforeLeafCount": 146,
+    "afterLeafCount": 145,
+    "beforeCaseFoldLeafCollisions": [
+      [
+        "anytypetests/anytypetests.xctestplan",
+        [
+          {
+            "path": "AnyTypeTests/AnytypeTests.xctestplan",
+            "mode": "100644",
+            "gitBlob": "e13d96dd74abdde06ee747ee5c496964101da477",
+            "bytes": 1173
+          },
+          {
+            "path": "AnytypeTests/AnytypeTests.xctestplan",
+            "mode": "100644",
+            "gitBlob": "13d446b9a497777ef73123f43dbc2fa0c848d2c8",
+            "bytes": 1063
+          }
+        ]
+      ]
+    ],
+    "afterCaseFoldLeafCollisions": [],
+    "unchangedNonPlanLeaves": 144,
+    "rootDirectoryCaseVariantsPreserved": true,
+    "allBeforeLeaves": [
+      {
+        "path": "AnyTypeTests/AnytypeTests.xctestplan",
+        "mode": "100644",
+        "gitBlob": "e13d96dd74abdde06ee747ee5c496964101da477",
+        "bytes": 1173
+      },
+      {
+        "path": "AnyTypeTests/Chat/ChatInputLinkParserTests.swift",
+        "mode": "100644",
+        "gitBlob": "504573e7d055c8b2c52025f88de132832407cb71",
+        "bytes": 5761
+      },
+      {
+        "path": "AnyTypeTests/Chat/DiscussionMessageCountObserverTests.swift",
+        "mode": "100644",
+        "gitBlob": "746d1e21d58de526d90d8b06e96e2cc06d935069",
+        "bytes": 6689
+      },
+      {
+        "path": "AnyTypeTests/ChatActivity/ActivityJSONTests.swift",
+        "mode": "100644",
+        "gitBlob": "4c1096cdcc6c559fee1720dc9fbbb52ba804a6da",
+        "bytes": 7894
+      },
+      {
+        "path": "AnyTypeTests/ChatActivity/ChatActivityJournalTests.swift",
+        "mode": "100644",
+        "gitBlob": "0b1bbb0a4b7168b5182ba19ebc23e46f47d77b46",
+        "bytes": 28886
+      },
+      {
+        "path": "AnyTypeTests/ChatActivity/ChatActivityTextTests.swift",
+        "mode": "100644",
+        "gitBlob": "a90723a535ab3e711702095b41da1eeff5316366",
+        "bytes": 3102
+      },
+      {
+        "path": "AnyTypeTests/ChatActivity/TypingTests.swift",
+        "mode": "100644",
+        "gitBlob": "1725908c1e2c5f5beb99cf900840d4e9126b2b52",
+        "bytes": 11121
+      },
+      {
+        "path": "AnyTypeTests/Discussion/DiscussionBlockItemTests.swift",
+        "mode": "100644",
+        "gitBlob": "b3f3b3eefce24c992b17253cd4680e750681cbe2",
+        "bytes": 8063
+      },
+      {
+        "path": "AnyTypeTests/Discussion/DiscussionBlockMappingTests.swift",
+        "mode": "100644",
+        "gitBlob": "78a9c9cf94b067868b18f48372db8da698387dea",
+        "bytes": 7479
+      },
+      {
+        "path": "AnyTypeTests/Discussion/DiscussionCoordinatorDataCodableTests.swift",
+        "mode": "100644",
+        "gitBlob": "61a5b6ec43f944067d0e33ff1c6e91e9311b0d17",
+        "bytes": 2467
+      },
+      {
+        "path": "AnyTypeTests/Discussion/DiscussionMessageBuilderThreadingTests.swift",
+        "mode": "100644",
+        "gitBlob": "eab8e60859c008f3536c6dbe10d3b3fd2b468893",
+        "bytes": 22958
+      },
+      {
+        "path": "AnyTypeTests/Discussion/DiscussionTextBuilderFontTests.swift",
+        "mode": "100644",
+        "gitBlob": "361e2eeb112dc37f35729d5d1b437bcc077d36b1",
+        "bytes": 5349
+      },
+      {
+        "path": "AnyTypeTests/Emoji/EmojiTests.swift",
+        "mode": "100644",
+        "gitBlob": "f5980bbe5aa224a3631fe0e5001aed95f5931d7a",
+        "bytes": 342
+      },
+      {
+        "path": "AnyTypeTests/Extensions/XCTests+Eventually.swift",
+        "mode": "100644",
+        "gitBlob": "30fb4679e7648db4a70525d8c754ff7c12874929",
+        "bytes": 577
+      },
+      {
+        "path": "AnyTypeTests/Formatters/AnytypeRelativeDateTimeFormatterTests.swift",
+        "mode": "100644",
+        "gitBlob": "485be37d5fa03036ae12c87a34fc2151c3b5f2d7",
+        "bytes": 2203
+      },
+      {
+        "path": "AnyTypeTests/Formatters/RelativeDateFormatterTests.swift",
+        "mode": "100644",
+        "gitBlob": "7ff73d9b88da67fcba2996ac1dcf4776aa7c5331",
+        "bytes": 1199
+      },
+      {
+        "path": "AnyTypeTests/Helpers/Array+Move.swift",
+        "mode": "100644",
+        "gitBlob": "005d6b4ffb3287d90b550b3b38ad50a4794e01d5",
+        "bytes": 511
+      },
+      {
+        "path": "AnyTypeTests/Helpers/SendableTypes.swift",
+        "mode": "100644",
+        "gitBlob": "13c528fb3dc68894b6783d7c2aed8e48e68cdc4d",
+        "bytes": 85
+      },
+      {
+        "path": "AnyTypeTests/Helpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerAdditionalTests.swift",
+        "mode": "100644",
+        "gitBlob": "50c7b88411eb39c77fc023f5589bfa7bef58bcb0",
+        "bytes": 9013
+      },
+      {
+        "path": "AnyTypeTests/Helpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerGeneralTests.swift",
+        "mode": "100644",
+        "gitBlob": "c71a0a46013a99d0c27065f8d5b671f41b9cde86",
+        "bytes": 2520
+      },
+      {
+        "path": "AnyTypeTests/Helpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerMoveBetweenSectionTests.swift",
+        "mode": "100644",
+        "gitBlob": "0ea501f63beb8ed8006da9f2e4e7c49ce40fba7e",
+        "bytes": 5808
+      },
+      {
+        "path": "AnyTypeTests/Helpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerMoveWithinSectionTests.swift",
+        "mode": "100644",
+        "gitBlob": "7db673c0cd8f80ea2c3d2bef8c7a3af355aee00e",
+        "bytes": 9349
+      },
+      {
+        "path": "AnyTypeTests/Helpers/URLHttpTests.swift",
+        "mode": "100644",
+        "gitBlob": "ebd97b9f6901ce1548eaf00612e57126087401c5",
+        "bytes": 1001
+      },
+      {
+        "path": "AnyTypeTests/Helpers/VersionCompareTests.swift",
+        "mode": "100644",
+        "gitBlob": "c3ae227e5f38d4f5071df7cee8d50c2128c5934b",
+        "bytes": 1093
+      },
+      {
+        "path": "AnyTypeTests/Home/HomePathTests.swift",
+        "mode": "100644",
+        "gitBlob": "95d78e510a5a8c5e8115d740a4f691a642ae1de6",
+        "bytes": 3863
+      },
+      {
+        "path": "AnyTypeTests/Kanban/SetKanbanCardMoveTests.swift",
+        "mode": "100644",
+        "gitBlob": "e54bd1a9025f8ce5c619b4fdac49ea5f3fb3eb9a",
+        "bytes": 7961
+      },
+      {
+        "path": "AnyTypeTests/Kanban/SetKanbanColumnHeaderTests.swift",
+        "mode": "100644",
+        "gitBlob": "24dac1675e3aa062ece26ec6dc9861a366b732a7",
+        "bytes": 3407
+      },
+      {
+        "path": "AnyTypeTests/Kanban/SetKanbanReorderTests.swift",
+        "mode": "100644",
+        "gitBlob": "c0d0d09bbb5f81356ac97f1af38ac797abc6fd9c",
+        "bytes": 873
+      },
+      {
+        "path": "AnyTypeTests/Markdown/Mocks/MockPropertiesService.swift",
+        "mode": "100644",
+        "gitBlob": "bd8eef4dd7d2d74c95e7fd7ee18d649e2586e054",
+        "bytes": 6029
+      },
+      {
+        "path": "AnyTypeTests/Markdown/Mocks/MockPropertyDetailsStorage.swift",
+        "mode": "100644",
+        "gitBlob": "0bfaf1c59cedee647cf710ce39be92acc695b86e",
+        "bytes": 2024
+      },
+      {
+        "path": "AnyTypeTests/Markdown/Mocks/UserDefaultsStorageMock.swift",
+        "mode": "100644",
+        "gitBlob": "5b38f765a6063c9d13b08e0b54d5b9bd8ce8b7bc",
+        "bytes": 1820
+      },
+      {
+        "path": "AnyTypeTests/Pagination/EditorSetMarkdownHelpertests.swift",
+        "mode": "100644",
+        "gitBlob": "86ec508f51ba396d0a1caa79bcec4e56fbdc5112",
+        "bytes": 10150
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/AnyHanlinAtomicSaveBodyTests.swift",
+        "mode": "100644",
+        "gitBlob": "8d764769f7826792619e979e092381a4a810627d",
+        "bytes": 10885
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/AnyHanlinWriteApprovalTests.swift",
+        "mode": "100644",
+        "gitBlob": "eef73d270fc2c41adb579b45b433ba7eb5164e30",
+        "bytes": 4139
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/AnyNativeAttachmentMountedRecoveryTests.swift",
+        "mode": "100644",
+        "gitBlob": "20420e0576cf0634fb6a266eaf53c97a25d93265",
+        "bytes": 55563
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/AnyNativeEmptyParagraphDirectionTests.swift",
+        "mode": "100644",
+        "gitBlob": "0e281c40f2bc620d8386db96bcfabd4e6405290f",
+        "bytes": 8582
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/ChatAutoFollowTests.swift",
+        "mode": "100644",
+        "gitBlob": "eb90977cadb9e86517808d4a34f0167d112fd728",
+        "bytes": 17723
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/ChatScrollViewHandleTests.swift",
+        "mode": "100644",
+        "gitBlob": "cdf120a22848f3c62ccd03251e00866ef3e5d6a1",
+        "bytes": 36674
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/HanlinHostAdapterTests.swift",
+        "mode": "100644",
+        "gitBlob": "45a334e3445ef249650b01531b0a772b892e236c",
+        "bytes": 38188
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/HanlinHostCancellationTests.swift",
+        "mode": "100644",
+        "gitBlob": "85b239fb3cce56b41eb3489b48b7455882e9aa34",
+        "bytes": 7960
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/HanlinHostReadWriteTests.swift",
+        "mode": "100644",
+        "gitBlob": "485dba8bd3d7cfa6d108b86bb39d5eeb36fe47e9",
+        "bytes": 20711
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/HanlinHostWriteTests.swift",
+        "mode": "100644",
+        "gitBlob": "c2520bf3ae046ab788279f34126a32084c71fbf0",
+        "bytes": 23772
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/HanlinMessageSaveIntentTests.swift",
+        "mode": "100644",
+        "gitBlob": "e450ee625cb209f351a87974c6f8d425d93a2979",
+        "bytes": 9088
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/HanlinNativeAcceptancePreparationTests.swift",
+        "mode": "100644",
+        "gitBlob": "08098414694db317c60f22c262e1ef9b1c0b28cf",
+        "bytes": 5609
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/HanlinOriginalMessageProjectionTests.swift",
+        "mode": "100644",
+        "gitBlob": "3f25c83a91c0ced504ed94ba0fe18ea2fda892f7",
+        "bytes": 8202
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/HanlinSDKConsumerTests.swift",
+        "mode": "100644",
+        "gitBlob": "a10ec0ea4c421266bbdf139952f4bcbefc7bdf88",
+        "bytes": 6451
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/HanlinSaveMessageConsentLayoutTests.swift",
+        "mode": "100644",
+        "gitBlob": "2dfd8f343d630d8b1a855a851b81046b4fa7632c",
+        "bytes": 3078
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/HanlinSaveMessageJournalTests.swift",
+        "mode": "100644",
+        "gitBlob": "f3505cefef5ed3d23286c29c730b38a8ebe59421",
+        "bytes": 22339
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/HanlinSaveMessageRouterTests.swift",
+        "mode": "100644",
+        "gitBlob": "ed982eb46b4791fff93094d61daa331d7dd977f2",
+        "bytes": 13048
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/HanlinSaveMessageWorkerTests.swift",
+        "mode": "100644",
+        "gitBlob": "fe53335c850334871c4990368133e7d16f83ac1f",
+        "bytes": 15618
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/HanlinSelectionAcceptancePreparationTests.swift",
+        "mode": "100644",
+        "gitBlob": "722ba08530398b1b50a5725d74c484ef824a9104",
+        "bytes": 3317
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PinkhaBootstrapStateManagerTests.swift",
+        "mode": "100644",
+        "gitBlob": "421aabecc0e1686ff62a1096b2c0b937c9b9ae81",
+        "bytes": 32653
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PinkhaHanlinHeartSaveBodyTests.swift",
+        "mode": "100644",
+        "gitBlob": "6561e472090e3e9bc767bad8afd67ba141ae8d4e",
+        "bytes": 10954
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PinkhaHanlinSaveMessageConversionTests.swift",
+        "mode": "100644",
+        "gitBlob": "b3952e6814df7892c9ca8f129f09f096287c0067",
+        "bytes": 16920
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PinkhaHanlinSaveMessageStateTests.swift",
+        "mode": "100644",
+        "gitBlob": "bfa3ff9498b444f5c36b3195e4621d9dc8c29f8d",
+        "bytes": 45522
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PinkhaMiniAppsNativePreparationTests.swift",
+        "mode": "100644",
+        "gitBlob": "6daa1935c3d8ad332c157c7a99edbf334e94c381",
+        "bytes": 58367
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PinkhaNativeTextAcknowledgementTests.swift",
+        "mode": "100644",
+        "gitBlob": "38cc3154fa49434cb7d49285771d5125a2c4b670",
+        "bytes": 10354
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PinkhaNavigationGestureBridgeTests.swift",
+        "mode": "100644",
+        "gitBlob": "57e2719cc55d7045e867bdf57bf49f4250ebba59",
+        "bytes": 5707
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PinkhaStage1AcceptancePreparationTests.swift",
+        "mode": "100644",
+        "gitBlob": "84717e6220135a30aa7bbce65e10b3e2ec94b9d5",
+        "bytes": 27599
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PinkhaTextBlockLeadingMarkerAdapterTests.swift",
+        "mode": "100644",
+        "gitBlob": "a252939092ea015f167a853e11c4eca285c10fc2",
+        "bytes": 6659
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PinkhaTextBlockLeadingMarkerTests.swift",
+        "mode": "100644",
+        "gitBlob": "94f7fcd09503d9bb2f41e73daf242e825d8fbde9",
+        "bytes": 5059
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PinkhaTextDirectionPersistenceTests.swift",
+        "mode": "100644",
+        "gitBlob": "dd1ed2f23141fda7e90ea49962847cb74aae6add",
+        "bytes": 9648
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PinkhaTextDirectionUIKitAdapterTests.swift",
+        "mode": "100644",
+        "gitBlob": "3a502235a2337e9a3cc61a363dcaf4362322c407",
+        "bytes": 47567
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PropertyCreationSearchTests.swift",
+        "mode": "100644",
+        "gitBlob": "09db06bbadaf418dd39d88d4d4d17b71f8125a31",
+        "bytes": 30652
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PropertyCreationSelectionTests.swift",
+        "mode": "100644",
+        "gitBlob": "38ef7e799aae10435d36a916d1dac4fbe7d6e67e",
+        "bytes": 5399
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/SDK06PendingSelectionTag.swift",
+        "mode": "100644",
+        "gitBlob": "2efb09b1755fab5515700fc2f3d35bdaab20e455",
+        "bytes": 150
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/SemanticAnchorPage154MountedPreparationTests.swift",
+        "mode": "100644",
+        "gitBlob": "dccde72a908c60b82fdb7d1e6f3670290f4f2edb",
+        "bytes": 23753
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/SemanticAnchorPage154NativeAcceptanceTests.swift",
+        "mode": "100644",
+        "gitBlob": "aaa25b6cd6b9a33de7e6d8e33d1d53284571d2de",
+        "bytes": 16578
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/SimpleTableTextPersistenceTests.swift",
+        "mode": "100644",
+        "gitBlob": "1194548d59415dc9446e0760dd00d546bbf23490",
+        "bytes": 22822
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/SimulatorAcceptancePreparationTests.swift",
+        "mode": "100644",
+        "gitBlob": "5b72a34e0f4c9e76dab85cdd0dbb0de0faa667bd",
+        "bytes": 5684
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TextBlockFocusLifecycleTests.swift",
+        "mode": "100644",
+        "gitBlob": "90c9efb6b0d13604305115057486b66d60a602e5",
+        "bytes": 44681
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TextViewLinkGestureArbitrationTests.swift",
+        "mode": "100644",
+        "gitBlob": "7600d1d5159cd1381e9db1fdf00204d87ab96cc4",
+        "bytes": 6117
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TorahAssociationNativeMiddlewareProbeTests.swift",
+        "mode": "100644",
+        "gitBlob": "c17c962a4c332d529710118f4e427eb2bcd30ccf",
+        "bytes": 21336
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TorahAssociationNativeRepositoryTests.swift",
+        "mode": "100644",
+        "gitBlob": "e187f8a307a79705010058cc4f21238398d72927",
+        "bytes": 98718
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TorahNativeDerivedProductIntegrationTests.swift",
+        "mode": "100644",
+        "gitBlob": "ccdddd03e7ebe437ee701f6127f6ae1a952b9192",
+        "bytes": 115380
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TorahNativeUIParityTests.swift",
+        "mode": "100644",
+        "gitBlob": "837e6adfde2661eb162bc6bc2de9fd6c59127f85",
+        "bytes": 38546
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TorahQuoteInsertionTests.swift",
+        "mode": "100644",
+        "gitBlob": "c9736b8faf0835f6f49557a49f8ad342f9a82881",
+        "bytes": 12836
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TorahRelatedDocumentActionTests.swift",
+        "mode": "100644",
+        "gitBlob": "f7a6fb78ec7ac1b16c74b19d8dbffa7af463b1e6",
+        "bytes": 14983
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TorahRelatedReadAuthorityMappingTests.swift",
+        "mode": "100644",
+        "gitBlob": "f87e5efdba178fbe2282c7f6dbb0161324b78285",
+        "bytes": 2268
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TorahSearchLayoutTests.swift",
+        "mode": "100644",
+        "gitBlob": "9092356246d6820d3ae2c965770b29da4a91899b",
+        "bytes": 34310
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TorahSearchResolutionPublicationTests.swift",
+        "mode": "100644",
+        "gitBlob": "3228aae6d3047a5c3fdf654a08f33457e4cc425f",
+        "bytes": 18265
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TorahT5NativePaginationTests.swift",
+        "mode": "100644",
+        "gitBlob": "6716c924bd1cc3ece3254dcc155fd432d17f4980",
+        "bytes": 61935
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TorahT5RuntimePairTests.swift",
+        "mode": "100644",
+        "gitBlob": "f70d2e7fabf39a6d055149d9819acc1a9e0016ca",
+        "bytes": 58532
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TorahT5UIAcceptancePreparationTests.swift",
+        "mode": "100644",
+        "gitBlob": "d4045c4faeab9ccb1cef226fbca66cc631458cd6",
+        "bytes": 37826
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TorahWave1IntegrationTests.swift",
+        "mode": "100644",
+        "gitBlob": "60793de02f26627d7b11b812cda4a66aac0fed1e",
+        "bytes": 9709
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/EditorPage/BlockForkRebinderRollbackTests.swift",
+        "mode": "100644",
+        "gitBlob": "82d5fb26d1e717ced749e1c4f2b24d7259e36557",
+        "bytes": 4236
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/EditorPage/BlockRowIdentityMapTests.swift",
+        "mode": "100644",
+        "gitBlob": "8bce30dc2d5ab16ecfcd052bddd95c1425ebc554",
+        "bytes": 3137
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/EditorPage/FocusSubjectsHolderRekeyTests.swift",
+        "mode": "100644",
+        "gitBlob": "deb9b26d0ca5c530fced39385f543b64610d754e",
+        "bytes": 1104
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/HomeWidgets/HomeWidgetsViewModelTests.swift",
+        "mode": "100644",
+        "gitBlob": "ac097ab65aaa1be2aa9bcae4b07383b1648ef607",
+        "bytes": 4800
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/HomeWidgets/MyFavoritesListViewModelTests.swift",
+        "mode": "100644",
+        "gitBlob": "14f71bfa96b201d970fc497552a3429cb8d421cd",
+        "bytes": 7990
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/HomeWidgets/ParentObjectUnreadBadgeBuilderTests.swift",
+        "mode": "100644",
+        "gitBlob": "0b6d6431c371f179b71a2aa251d5eef5a1e1858a",
+        "bytes": 3643
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/HomeWidgets/ParentObjectUnreadBadgeTests.swift",
+        "mode": "100644",
+        "gitBlob": "996aff05f56f7eca676458f56e4ff44c818a79b0",
+        "bytes": 3151
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/HomeWidgets/PinnedSectionViewModelTests.swift",
+        "mode": "100644",
+        "gitBlob": "b7fb3fc4057d1dc3ec16c9d4467f84016e02a29b",
+        "bytes": 6563
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/HomeWidgets/SpaceInfoViewModelTests.swift",
+        "mode": "100644",
+        "gitBlob": "292eef85dbea01cf3bc671eb5cb4b6126203815d",
+        "bytes": 5746
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/HomeWidgets/UnreadSectionItemTests.swift",
+        "mode": "100644",
+        "gitBlob": "c3a4eeb8f26cea40db097f5b8128cab590ed5d0b",
+        "bytes": 1430
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/Membership/MembershipTierRecommendationTests.swift",
+        "mode": "100644",
+        "gitBlob": "25129aa1f7cf14be84e8d37d242734f5091badfa",
+        "bytes": 2872
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/SpaceHub/SpaceCardUnreadEntriesTests.swift",
+        "mode": "100644",
+        "gitBlob": "c8b77d2b72aba93b94328c62fb5ef5ef23b4b7c4",
+        "bytes": 3735
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/SpaceHub/SpaceHubRememberedLastMessageDatesTests.swift",
+        "mode": "100644",
+        "gitBlob": "f0688a16f654e715a0523b1d47ef4d97ec718331",
+        "bytes": 7691
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/SpaceHub/SpaceHubSpacesStorageVisibleParentsTests.swift",
+        "mode": "100644",
+        "gitBlob": "e086a84c595f4f63f3b054075be2565d13ef17df",
+        "bytes": 4623
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/SpaceHub/SpacePreviewCountersBuilderTests.swift",
+        "mode": "100644",
+        "gitBlob": "24b840832885c3b9497ec78867c34ae8a6ef99ac",
+        "bytes": 9337
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/SpaceNotificationsSettings/SpacePushNotificationsModeShouldShowUnreadCounterTests.swift",
+        "mode": "100644",
+        "gitBlob": "3be716ffabe2e3d1aba19e0feb6721367a851fba",
+        "bytes": 1751
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/UnifiedSearch/UnifiedSearchChipModelTests.swift",
+        "mode": "100644",
+        "gitBlob": "fde8d789159345e191b0e82902970a388a6858a1",
+        "bytes": 2587
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/UnifiedSearch/UnifiedSearchStateTests.swift",
+        "mode": "100644",
+        "gitBlob": "294cb75553e407bc379505d024cf4c86492e518f",
+        "bytes": 538
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/UnifiedSearch/UnifiedSearchTypeSorterTests.swift",
+        "mode": "100644",
+        "gitBlob": "f81852f59025e7c2513e1a358edb1a01b493c1ee",
+        "bytes": 2001
+      },
+      {
+        "path": "AnyTypeTests/ServiceLayer/Badge/BadgeTotalCalculatorTests.swift",
+        "mode": "100644",
+        "gitBlob": "ff119355b21a8dbb2d9f02c54ef469b23fcccf7e",
+        "bytes": 13206
+      },
+      {
+        "path": "AnyTypeTests/ServiceLayer/BlockIdGenerator/BlockIdGeneratorTests.swift",
+        "mode": "100644",
+        "gitBlob": "629616a813c1b284c99a1b74046a39757a6acd6c",
+        "bytes": 2507
+      },
+      {
+        "path": "AnyTypeTests/ServiceLayer/LocalDiscovery/BonjourDiscoveryEngineTests.swift",
+        "mode": "100644",
+        "gitBlob": "5a1a69c3f953ac982e8f5f5edaf5600f7c6dfb35",
+        "bytes": 26099
+      },
+      {
+        "path": "AnyTypeTests/ServiceLayer/LocalDiscovery/BonjourDiscoveryFakes.swift",
+        "mode": "100644",
+        "gitBlob": "881063b8bbeae9411758f27e7c192268c82dd081",
+        "bytes": 9471
+      },
+      {
+        "path": "AnyTypeTests/ServiceLayer/ObjectsUnread/ObjectsWithUnreadDiscussionsAggregatorTests.swift",
+        "mode": "100644",
+        "gitBlob": "ce793760f0cb0290b3258bb295cdb4a3ce4af34e",
+        "bytes": 16050
+      },
+      {
+        "path": "AnyTypeTests/ServiceLayer/ObjectsUnread/ObjectsWithUnreadDiscussionsSubscriptionBuilderTests.swift",
+        "mode": "100644",
+        "gitBlob": "6ceb4bfd237946b733187cda421156ba3384e964",
+        "bytes": 4428
+      },
+      {
+        "path": "AnyTypeTests/ServiceLayer/ObjectsUnread/SpaceDiscussionsUnreadInfoTests.swift",
+        "mode": "100644",
+        "gitBlob": "f756e8a29c1389815aff0bbda2d3f3b2d7029a06",
+        "bytes": 2424
+      },
+      {
+        "path": "AnyTypeTests/ServiceLayer/SessionCreatedBlocks/KeyboardInsertedBlocksStorageTests.swift",
+        "mode": "100644",
+        "gitBlob": "db3931c7a3b136a5d840925d1a21dfff85456c6a",
+        "bytes": 1489
+      },
+      {
+        "path": "AnyTypeTests/Services/AccountInfoPersonalWidgetsTests.swift",
+        "mode": "100644",
+        "gitBlob": "22077162aff7fe1b8a2289bcdada40c8bc504f51",
+        "bytes": 2493
+      },
+      {
+        "path": "AnyTypeTests/Services/BlockInformationConverterFieldsTests.swift",
+        "mode": "100644",
+        "gitBlob": "7fbac4f08ceab4b239215193fd8d4cc10d3835de",
+        "bytes": 1625
+      },
+      {
+        "path": "AnyTypeTests/Services/ChatMessageLimitsTests.swift",
+        "mode": "100644",
+        "gitBlob": "d55c7e2516694970cd3785ad0b63ed26a764edc5",
+        "bytes": 1634
+      },
+      {
+        "path": "AnyTypeTests/Services/ContactsSorterTests.swift",
+        "mode": "100644",
+        "gitBlob": "ae754187826177bda63adcfe8a90e76f2096e6c3",
+        "bytes": 4677
+      },
+      {
+        "path": "AnyTypeTests/Services/HomeSectionsStorageTests.swift",
+        "mode": "100644",
+        "gitBlob": "8eb0d49609a7368eec68f3e8478fbe84baa16a73",
+        "bytes": 2317
+      },
+      {
+        "path": "AnyTypeTests/Services/MessageAttachmentsGridLayoutBuilderTests.swift",
+        "mode": "100644",
+        "gitBlob": "130c4c82d340956a62036d48bdc8d0036027eecc",
+        "bytes": 611
+      },
+      {
+        "path": "AnyTypeTests/Services/Mocks/ChatCurremtDateProviderMock.swift",
+        "mode": "100644",
+        "gitBlob": "bd440408ab4b726c9e8d7efcaa01cae2e14b417f",
+        "bytes": 251
+      },
+      {
+        "path": "AnyTypeTests/Services/Mocks/ChatServiceMock.swift",
+        "mode": "100644",
+        "gitBlob": "8929432ef0b4c6914e3e2d188d235b7d5968d321",
+        "bytes": 4216
+      },
+      {
+        "path": "AnyTypeTests/Services/QuickCaptureDraftTests.swift",
+        "mode": "100644",
+        "gitBlob": "56fea507f6a658f01cb4dbe84541a16793bd3ae5",
+        "bytes": 8196
+      },
+      {
+        "path": "AnyTypeTests/Services/QuickCaptureInputObserverTests.swift",
+        "mode": "100644",
+        "gitBlob": "f34e64fa6de30c087500c8d137e7864380340f43",
+        "bytes": 2713
+      },
+      {
+        "path": "AnyTypeTests/Services/QuickCaptureLifecycleTests.swift",
+        "mode": "100644",
+        "gitBlob": "4c47ca4b4208b61bd0316130e48d1c185f3dde77",
+        "bytes": 5294
+      },
+      {
+        "path": "AnyTypeTests/Services/QuickCaptureServiceTests.swift",
+        "mode": "100644",
+        "gitBlob": "bae31f2b110f48c119d1ae969dd7e22378ce50de",
+        "bytes": 16119
+      },
+      {
+        "path": "AnyTypeTests/Services/SetContentViewDataBuilderTests.swift",
+        "mode": "100644",
+        "gitBlob": "137751a2a54e80dc6cb5a4a0cce25c7c28c9c595",
+        "bytes": 11283
+      },
+      {
+        "path": "AnyTypeTests/Services/SubscriptionStorageRaceTests.swift",
+        "mode": "100644",
+        "gitBlob": "90fdf4870ce1689200d966f8fb3bcef4b122a6b9",
+        "bytes": 8575
+      },
+      {
+        "path": "AnyTypeTests/Services/SubscriptionTogglerOperationsTests.swift",
+        "mode": "100644",
+        "gitBlob": "2007262315e13b09e9b18e90c33027cb80637c81",
+        "bytes": 2071
+      },
+      {
+        "path": "AnyTypeTests/Services/UniversalLinkParserTests.swift",
+        "mode": "100644",
+        "gitBlob": "afa7302763ba37c471a5b6f6d023deeb800123d3",
+        "bytes": 5651
+      },
+      {
+        "path": "AnyTypeTests/Services/WidgetsObjectsStorageTests.swift",
+        "mode": "100644",
+        "gitBlob": "8e9ce4eade3c9bd02200696fcf8aafea815dbcd2",
+        "bytes": 7087
+      },
+      {
+        "path": "AnyTypeTests/Text/KeyboardActionHandlerTests.swift",
+        "mode": "100644",
+        "gitBlob": "973aa031b7e933588a506f55466367d2896f6502",
+        "bytes": 35374
+      },
+      {
+        "path": "AnytypeTests/AnytypeTests.xctestplan",
+        "mode": "100644",
+        "gitBlob": "13d446b9a497777ef73123f43dbc2fa0c848d2c8",
+        "bytes": 1063
+      },
+      {
+        "path": "AnytypeTests/AttributedStringParser/AttributedStringConverterTests.swift",
+        "mode": "100644",
+        "gitBlob": "53f6fd7e57a303abe31592999d8e5d7e7618a966",
+        "bytes": 23596
+      },
+      {
+        "path": "AnytypeTests/Info.plist",
+        "mode": "100644",
+        "gitBlob": "c0701c6d7ce28ef70d9cf353a81f172c109c4ca5",
+        "bytes": 769
+      },
+      {
+        "path": "AnytypeTests/Markdown/BeginingOfTextMarkdownListenerTests.swift",
+        "mode": "100644",
+        "gitBlob": "f9b07c3fbae7e97fcb81a7980724d8116e576780",
+        "bytes": 3269
+      },
+      {
+        "path": "AnytypeTests/Markdown/InlineMarkdownListenerTests.swift",
+        "mode": "100644",
+        "gitBlob": "9fa9f645c3868deba790710582afd8e28411f859",
+        "bytes": 3305
+      },
+      {
+        "path": "AnytypeTests/Markdown/Mocks/BlockActionHandlerMock.swift",
+        "mode": "100644",
+        "gitBlob": "81b63414fa4f60278ab5fe9c244e583c16fee133",
+        "bytes": 6802
+      },
+      {
+        "path": "AnytypeTests/Markdown/Mocks/BlockActionServiceMock.swift",
+        "mode": "100644",
+        "gitBlob": "3cc73bcd160c360fd52333230b7442cbb9c3ed86",
+        "bytes": 5655
+      },
+      {
+        "path": "AnytypeTests/Markdown/Mocks/BlockListServiceMock.swift",
+        "mode": "100644",
+        "gitBlob": "ffdd838e1b9ea524923e53c32d1519954810d466",
+        "bytes": 4136
+      },
+      {
+        "path": "AnytypeTests/Markdown/Mocks/BlockMarkupChangerMock.swift",
+        "mode": "100644",
+        "gitBlob": "f57396ea7d25adb32eccbaa5baaa090a1ccfd193",
+        "bytes": 1430
+      },
+      {
+        "path": "AnytypeTests/Markdown/Mocks/InfoContainerMock.swift",
+        "mode": "100644",
+        "gitBlob": "60c6908a242ee36a097a176c1853602aa5eed321",
+        "bytes": 1714
+      },
+      {
+        "path": "AnytypeTests/Markdown/Mocks/MockBaseDocument.swift",
+        "mode": "100644",
+        "gitBlob": "54b20af353ebedc6dc3b6a0e8f271c1b686a8af5",
+        "bytes": 3314
+      },
+      {
+        "path": "AnytypeTests/Markdown/Mocks/Models+Mocks.swift",
+        "mode": "100644",
+        "gitBlob": "5dce357a2cc5d5e18d956caf817f3d1fa3f92f94",
+        "bytes": 830
+      },
+      {
+        "path": "AnytypeTests/Markdown/Mocks/TextViewExtension.swift",
+        "mode": "100644",
+        "gitBlob": "83403a38ba9cc7e81797c4037bd1d657b8f7d81f",
+        "bytes": 349
+      },
+      {
+        "path": "AnytypeTests/Pinkha/BlockActionServiceReturnFocusTests.swift",
+        "mode": "100644",
+        "gitBlob": "9322ea803310252e13856dd034b1cdf9fb99e267",
+        "bytes": 14151
+      },
+      {
+        "path": "AnytypeTests/PinkhaMiniAppsEditPlannerTests.swift",
+        "mode": "100644",
+        "gitBlob": "11521519cf914d97bd7b3968ff1c048c541fab0f",
+        "bytes": 13078
+      },
+      {
+        "path": "AnytypeTests/TextBlockApplyMarkup/MarkStyleModifierTests.swift",
+        "mode": "100644",
+        "gitBlob": "1441b6828ba406a1b0b2a0b8bd75e1e2958793fc",
+        "bytes": 23633
+      }
+    ],
+    "allAfterLeaves": [
+      {
+        "path": "AnyTypeTests/Chat/ChatInputLinkParserTests.swift",
+        "mode": "100644",
+        "gitBlob": "504573e7d055c8b2c52025f88de132832407cb71",
+        "bytes": 5761
+      },
+      {
+        "path": "AnyTypeTests/Chat/DiscussionMessageCountObserverTests.swift",
+        "mode": "100644",
+        "gitBlob": "746d1e21d58de526d90d8b06e96e2cc06d935069",
+        "bytes": 6689
+      },
+      {
+        "path": "AnyTypeTests/ChatActivity/ActivityJSONTests.swift",
+        "mode": "100644",
+        "gitBlob": "4c1096cdcc6c559fee1720dc9fbbb52ba804a6da",
+        "bytes": 7894
+      },
+      {
+        "path": "AnyTypeTests/ChatActivity/ChatActivityJournalTests.swift",
+        "mode": "100644",
+        "gitBlob": "0b1bbb0a4b7168b5182ba19ebc23e46f47d77b46",
+        "bytes": 28886
+      },
+      {
+        "path": "AnyTypeTests/ChatActivity/ChatActivityTextTests.swift",
+        "mode": "100644",
+        "gitBlob": "a90723a535ab3e711702095b41da1eeff5316366",
+        "bytes": 3102
+      },
+      {
+        "path": "AnyTypeTests/ChatActivity/TypingTests.swift",
+        "mode": "100644",
+        "gitBlob": "1725908c1e2c5f5beb99cf900840d4e9126b2b52",
+        "bytes": 11121
+      },
+      {
+        "path": "AnyTypeTests/Discussion/DiscussionBlockItemTests.swift",
+        "mode": "100644",
+        "gitBlob": "b3f3b3eefce24c992b17253cd4680e750681cbe2",
+        "bytes": 8063
+      },
+      {
+        "path": "AnyTypeTests/Discussion/DiscussionBlockMappingTests.swift",
+        "mode": "100644",
+        "gitBlob": "78a9c9cf94b067868b18f48372db8da698387dea",
+        "bytes": 7479
+      },
+      {
+        "path": "AnyTypeTests/Discussion/DiscussionCoordinatorDataCodableTests.swift",
+        "mode": "100644",
+        "gitBlob": "61a5b6ec43f944067d0e33ff1c6e91e9311b0d17",
+        "bytes": 2467
+      },
+      {
+        "path": "AnyTypeTests/Discussion/DiscussionMessageBuilderThreadingTests.swift",
+        "mode": "100644",
+        "gitBlob": "eab8e60859c008f3536c6dbe10d3b3fd2b468893",
+        "bytes": 22958
+      },
+      {
+        "path": "AnyTypeTests/Discussion/DiscussionTextBuilderFontTests.swift",
+        "mode": "100644",
+        "gitBlob": "361e2eeb112dc37f35729d5d1b437bcc077d36b1",
+        "bytes": 5349
+      },
+      {
+        "path": "AnyTypeTests/Emoji/EmojiTests.swift",
+        "mode": "100644",
+        "gitBlob": "f5980bbe5aa224a3631fe0e5001aed95f5931d7a",
+        "bytes": 342
+      },
+      {
+        "path": "AnyTypeTests/Extensions/XCTests+Eventually.swift",
+        "mode": "100644",
+        "gitBlob": "30fb4679e7648db4a70525d8c754ff7c12874929",
+        "bytes": 577
+      },
+      {
+        "path": "AnyTypeTests/Formatters/AnytypeRelativeDateTimeFormatterTests.swift",
+        "mode": "100644",
+        "gitBlob": "485be37d5fa03036ae12c87a34fc2151c3b5f2d7",
+        "bytes": 2203
+      },
+      {
+        "path": "AnyTypeTests/Formatters/RelativeDateFormatterTests.swift",
+        "mode": "100644",
+        "gitBlob": "7ff73d9b88da67fcba2996ac1dcf4776aa7c5331",
+        "bytes": 1199
+      },
+      {
+        "path": "AnyTypeTests/Helpers/Array+Move.swift",
+        "mode": "100644",
+        "gitBlob": "005d6b4ffb3287d90b550b3b38ad50a4794e01d5",
+        "bytes": 511
+      },
+      {
+        "path": "AnyTypeTests/Helpers/SendableTypes.swift",
+        "mode": "100644",
+        "gitBlob": "13c528fb3dc68894b6783d7c2aed8e48e68cdc4d",
+        "bytes": 85
+      },
+      {
+        "path": "AnyTypeTests/Helpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerAdditionalTests.swift",
+        "mode": "100644",
+        "gitBlob": "50c7b88411eb39c77fc023f5589bfa7bef58bcb0",
+        "bytes": 9013
+      },
+      {
+        "path": "AnyTypeTests/Helpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerGeneralTests.swift",
+        "mode": "100644",
+        "gitBlob": "c71a0a46013a99d0c27065f8d5b671f41b9cde86",
+        "bytes": 2520
+      },
+      {
+        "path": "AnyTypeTests/Helpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerMoveBetweenSectionTests.swift",
+        "mode": "100644",
+        "gitBlob": "0ea501f63beb8ed8006da9f2e4e7c49ce40fba7e",
+        "bytes": 5808
+      },
+      {
+        "path": "AnyTypeTests/Helpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerMoveWithinSectionTests.swift",
+        "mode": "100644",
+        "gitBlob": "7db673c0cd8f80ea2c3d2bef8c7a3af355aee00e",
+        "bytes": 9349
+      },
+      {
+        "path": "AnyTypeTests/Helpers/URLHttpTests.swift",
+        "mode": "100644",
+        "gitBlob": "ebd97b9f6901ce1548eaf00612e57126087401c5",
+        "bytes": 1001
+      },
+      {
+        "path": "AnyTypeTests/Helpers/VersionCompareTests.swift",
+        "mode": "100644",
+        "gitBlob": "c3ae227e5f38d4f5071df7cee8d50c2128c5934b",
+        "bytes": 1093
+      },
+      {
+        "path": "AnyTypeTests/Home/HomePathTests.swift",
+        "mode": "100644",
+        "gitBlob": "95d78e510a5a8c5e8115d740a4f691a642ae1de6",
+        "bytes": 3863
+      },
+      {
+        "path": "AnyTypeTests/Kanban/SetKanbanCardMoveTests.swift",
+        "mode": "100644",
+        "gitBlob": "e54bd1a9025f8ce5c619b4fdac49ea5f3fb3eb9a",
+        "bytes": 7961
+      },
+      {
+        "path": "AnyTypeTests/Kanban/SetKanbanColumnHeaderTests.swift",
+        "mode": "100644",
+        "gitBlob": "24dac1675e3aa062ece26ec6dc9861a366b732a7",
+        "bytes": 3407
+      },
+      {
+        "path": "AnyTypeTests/Kanban/SetKanbanReorderTests.swift",
+        "mode": "100644",
+        "gitBlob": "c0d0d09bbb5f81356ac97f1af38ac797abc6fd9c",
+        "bytes": 873
+      },
+      {
+        "path": "AnyTypeTests/Markdown/Mocks/MockPropertiesService.swift",
+        "mode": "100644",
+        "gitBlob": "bd8eef4dd7d2d74c95e7fd7ee18d649e2586e054",
+        "bytes": 6029
+      },
+      {
+        "path": "AnyTypeTests/Markdown/Mocks/MockPropertyDetailsStorage.swift",
+        "mode": "100644",
+        "gitBlob": "0bfaf1c59cedee647cf710ce39be92acc695b86e",
+        "bytes": 2024
+      },
+      {
+        "path": "AnyTypeTests/Markdown/Mocks/UserDefaultsStorageMock.swift",
+        "mode": "100644",
+        "gitBlob": "5b38f765a6063c9d13b08e0b54d5b9bd8ce8b7bc",
+        "bytes": 1820
+      },
+      {
+        "path": "AnyTypeTests/Pagination/EditorSetMarkdownHelpertests.swift",
+        "mode": "100644",
+        "gitBlob": "86ec508f51ba396d0a1caa79bcec4e56fbdc5112",
+        "bytes": 10150
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/AnyHanlinAtomicSaveBodyTests.swift",
+        "mode": "100644",
+        "gitBlob": "8d764769f7826792619e979e092381a4a810627d",
+        "bytes": 10885
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/AnyHanlinWriteApprovalTests.swift",
+        "mode": "100644",
+        "gitBlob": "eef73d270fc2c41adb579b45b433ba7eb5164e30",
+        "bytes": 4139
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/AnyNativeAttachmentMountedRecoveryTests.swift",
+        "mode": "100644",
+        "gitBlob": "20420e0576cf0634fb6a266eaf53c97a25d93265",
+        "bytes": 55563
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/AnyNativeEmptyParagraphDirectionTests.swift",
+        "mode": "100644",
+        "gitBlob": "0e281c40f2bc620d8386db96bcfabd4e6405290f",
+        "bytes": 8582
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/ChatAutoFollowTests.swift",
+        "mode": "100644",
+        "gitBlob": "eb90977cadb9e86517808d4a34f0167d112fd728",
+        "bytes": 17723
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/ChatScrollViewHandleTests.swift",
+        "mode": "100644",
+        "gitBlob": "cdf120a22848f3c62ccd03251e00866ef3e5d6a1",
+        "bytes": 36674
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/HanlinHostAdapterTests.swift",
+        "mode": "100644",
+        "gitBlob": "45a334e3445ef249650b01531b0a772b892e236c",
+        "bytes": 38188
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/HanlinHostCancellationTests.swift",
+        "mode": "100644",
+        "gitBlob": "85b239fb3cce56b41eb3489b48b7455882e9aa34",
+        "bytes": 7960
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/HanlinHostReadWriteTests.swift",
+        "mode": "100644",
+        "gitBlob": "485dba8bd3d7cfa6d108b86bb39d5eeb36fe47e9",
+        "bytes": 20711
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/HanlinHostWriteTests.swift",
+        "mode": "100644",
+        "gitBlob": "c2520bf3ae046ab788279f34126a32084c71fbf0",
+        "bytes": 23772
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/HanlinMessageSaveIntentTests.swift",
+        "mode": "100644",
+        "gitBlob": "e450ee625cb209f351a87974c6f8d425d93a2979",
+        "bytes": 9088
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/HanlinNativeAcceptancePreparationTests.swift",
+        "mode": "100644",
+        "gitBlob": "08098414694db317c60f22c262e1ef9b1c0b28cf",
+        "bytes": 5609
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/HanlinOriginalMessageProjectionTests.swift",
+        "mode": "100644",
+        "gitBlob": "3f25c83a91c0ced504ed94ba0fe18ea2fda892f7",
+        "bytes": 8202
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/HanlinSDKConsumerTests.swift",
+        "mode": "100644",
+        "gitBlob": "a10ec0ea4c421266bbdf139952f4bcbefc7bdf88",
+        "bytes": 6451
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/HanlinSaveMessageConsentLayoutTests.swift",
+        "mode": "100644",
+        "gitBlob": "2dfd8f343d630d8b1a855a851b81046b4fa7632c",
+        "bytes": 3078
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/HanlinSaveMessageJournalTests.swift",
+        "mode": "100644",
+        "gitBlob": "f3505cefef5ed3d23286c29c730b38a8ebe59421",
+        "bytes": 22339
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/HanlinSaveMessageRouterTests.swift",
+        "mode": "100644",
+        "gitBlob": "ed982eb46b4791fff93094d61daa331d7dd977f2",
+        "bytes": 13048
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/HanlinSaveMessageWorkerTests.swift",
+        "mode": "100644",
+        "gitBlob": "fe53335c850334871c4990368133e7d16f83ac1f",
+        "bytes": 15618
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/HanlinSelectionAcceptancePreparationTests.swift",
+        "mode": "100644",
+        "gitBlob": "722ba08530398b1b50a5725d74c484ef824a9104",
+        "bytes": 3317
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PinkhaBootstrapStateManagerTests.swift",
+        "mode": "100644",
+        "gitBlob": "421aabecc0e1686ff62a1096b2c0b937c9b9ae81",
+        "bytes": 32653
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PinkhaHanlinHeartSaveBodyTests.swift",
+        "mode": "100644",
+        "gitBlob": "6561e472090e3e9bc767bad8afd67ba141ae8d4e",
+        "bytes": 10954
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PinkhaHanlinSaveMessageConversionTests.swift",
+        "mode": "100644",
+        "gitBlob": "b3952e6814df7892c9ca8f129f09f096287c0067",
+        "bytes": 16920
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PinkhaHanlinSaveMessageStateTests.swift",
+        "mode": "100644",
+        "gitBlob": "bfa3ff9498b444f5c36b3195e4621d9dc8c29f8d",
+        "bytes": 45522
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PinkhaMiniAppsNativePreparationTests.swift",
+        "mode": "100644",
+        "gitBlob": "6daa1935c3d8ad332c157c7a99edbf334e94c381",
+        "bytes": 58367
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PinkhaNativeTextAcknowledgementTests.swift",
+        "mode": "100644",
+        "gitBlob": "38cc3154fa49434cb7d49285771d5125a2c4b670",
+        "bytes": 10354
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PinkhaNavigationGestureBridgeTests.swift",
+        "mode": "100644",
+        "gitBlob": "57e2719cc55d7045e867bdf57bf49f4250ebba59",
+        "bytes": 5707
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PinkhaStage1AcceptancePreparationTests.swift",
+        "mode": "100644",
+        "gitBlob": "84717e6220135a30aa7bbce65e10b3e2ec94b9d5",
+        "bytes": 27599
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PinkhaTextBlockLeadingMarkerAdapterTests.swift",
+        "mode": "100644",
+        "gitBlob": "a252939092ea015f167a853e11c4eca285c10fc2",
+        "bytes": 6659
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PinkhaTextBlockLeadingMarkerTests.swift",
+        "mode": "100644",
+        "gitBlob": "94f7fcd09503d9bb2f41e73daf242e825d8fbde9",
+        "bytes": 5059
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PinkhaTextDirectionPersistenceTests.swift",
+        "mode": "100644",
+        "gitBlob": "dd1ed2f23141fda7e90ea49962847cb74aae6add",
+        "bytes": 9648
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PinkhaTextDirectionUIKitAdapterTests.swift",
+        "mode": "100644",
+        "gitBlob": "3a502235a2337e9a3cc61a363dcaf4362322c407",
+        "bytes": 47567
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PropertyCreationSearchTests.swift",
+        "mode": "100644",
+        "gitBlob": "09db06bbadaf418dd39d88d4d4d17b71f8125a31",
+        "bytes": 30652
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PropertyCreationSelectionTests.swift",
+        "mode": "100644",
+        "gitBlob": "38ef7e799aae10435d36a916d1dac4fbe7d6e67e",
+        "bytes": 5399
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/SDK06PendingSelectionTag.swift",
+        "mode": "100644",
+        "gitBlob": "2efb09b1755fab5515700fc2f3d35bdaab20e455",
+        "bytes": 150
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/SemanticAnchorPage154MountedPreparationTests.swift",
+        "mode": "100644",
+        "gitBlob": "dccde72a908c60b82fdb7d1e6f3670290f4f2edb",
+        "bytes": 23753
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/SemanticAnchorPage154NativeAcceptanceTests.swift",
+        "mode": "100644",
+        "gitBlob": "aaa25b6cd6b9a33de7e6d8e33d1d53284571d2de",
+        "bytes": 16578
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/SimpleTableTextPersistenceTests.swift",
+        "mode": "100644",
+        "gitBlob": "1194548d59415dc9446e0760dd00d546bbf23490",
+        "bytes": 22822
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/SimulatorAcceptancePreparationTests.swift",
+        "mode": "100644",
+        "gitBlob": "5b72a34e0f4c9e76dab85cdd0dbb0de0faa667bd",
+        "bytes": 5684
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TextBlockFocusLifecycleTests.swift",
+        "mode": "100644",
+        "gitBlob": "90c9efb6b0d13604305115057486b66d60a602e5",
+        "bytes": 44681
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TextViewLinkGestureArbitrationTests.swift",
+        "mode": "100644",
+        "gitBlob": "7600d1d5159cd1381e9db1fdf00204d87ab96cc4",
+        "bytes": 6117
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TorahAssociationNativeMiddlewareProbeTests.swift",
+        "mode": "100644",
+        "gitBlob": "c17c962a4c332d529710118f4e427eb2bcd30ccf",
+        "bytes": 21336
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TorahAssociationNativeRepositoryTests.swift",
+        "mode": "100644",
+        "gitBlob": "e187f8a307a79705010058cc4f21238398d72927",
+        "bytes": 98718
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TorahNativeDerivedProductIntegrationTests.swift",
+        "mode": "100644",
+        "gitBlob": "ccdddd03e7ebe437ee701f6127f6ae1a952b9192",
+        "bytes": 115380
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TorahNativeUIParityTests.swift",
+        "mode": "100644",
+        "gitBlob": "837e6adfde2661eb162bc6bc2de9fd6c59127f85",
+        "bytes": 38546
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TorahQuoteInsertionTests.swift",
+        "mode": "100644",
+        "gitBlob": "c9736b8faf0835f6f49557a49f8ad342f9a82881",
+        "bytes": 12836
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TorahRelatedDocumentActionTests.swift",
+        "mode": "100644",
+        "gitBlob": "f7a6fb78ec7ac1b16c74b19d8dbffa7af463b1e6",
+        "bytes": 14983
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TorahRelatedReadAuthorityMappingTests.swift",
+        "mode": "100644",
+        "gitBlob": "f87e5efdba178fbe2282c7f6dbb0161324b78285",
+        "bytes": 2268
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TorahSearchLayoutTests.swift",
+        "mode": "100644",
+        "gitBlob": "9092356246d6820d3ae2c965770b29da4a91899b",
+        "bytes": 34310
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TorahSearchResolutionPublicationTests.swift",
+        "mode": "100644",
+        "gitBlob": "3228aae6d3047a5c3fdf654a08f33457e4cc425f",
+        "bytes": 18265
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TorahT5NativePaginationTests.swift",
+        "mode": "100644",
+        "gitBlob": "6716c924bd1cc3ece3254dcc155fd432d17f4980",
+        "bytes": 61935
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TorahT5RuntimePairTests.swift",
+        "mode": "100644",
+        "gitBlob": "f70d2e7fabf39a6d055149d9819acc1a9e0016ca",
+        "bytes": 58532
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TorahT5UIAcceptancePreparationTests.swift",
+        "mode": "100644",
+        "gitBlob": "d4045c4faeab9ccb1cef226fbca66cc631458cd6",
+        "bytes": 37826
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/TorahWave1IntegrationTests.swift",
+        "mode": "100644",
+        "gitBlob": "60793de02f26627d7b11b812cda4a66aac0fed1e",
+        "bytes": 9709
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/EditorPage/BlockForkRebinderRollbackTests.swift",
+        "mode": "100644",
+        "gitBlob": "82d5fb26d1e717ced749e1c4f2b24d7259e36557",
+        "bytes": 4236
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/EditorPage/BlockRowIdentityMapTests.swift",
+        "mode": "100644",
+        "gitBlob": "8bce30dc2d5ab16ecfcd052bddd95c1425ebc554",
+        "bytes": 3137
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/EditorPage/FocusSubjectsHolderRekeyTests.swift",
+        "mode": "100644",
+        "gitBlob": "deb9b26d0ca5c530fced39385f543b64610d754e",
+        "bytes": 1104
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/HomeWidgets/HomeWidgetsViewModelTests.swift",
+        "mode": "100644",
+        "gitBlob": "ac097ab65aaa1be2aa9bcae4b07383b1648ef607",
+        "bytes": 4800
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/HomeWidgets/MyFavoritesListViewModelTests.swift",
+        "mode": "100644",
+        "gitBlob": "14f71bfa96b201d970fc497552a3429cb8d421cd",
+        "bytes": 7990
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/HomeWidgets/ParentObjectUnreadBadgeBuilderTests.swift",
+        "mode": "100644",
+        "gitBlob": "0b6d6431c371f179b71a2aa251d5eef5a1e1858a",
+        "bytes": 3643
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/HomeWidgets/ParentObjectUnreadBadgeTests.swift",
+        "mode": "100644",
+        "gitBlob": "996aff05f56f7eca676458f56e4ff44c818a79b0",
+        "bytes": 3151
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/HomeWidgets/PinnedSectionViewModelTests.swift",
+        "mode": "100644",
+        "gitBlob": "b7fb3fc4057d1dc3ec16c9d4467f84016e02a29b",
+        "bytes": 6563
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/HomeWidgets/SpaceInfoViewModelTests.swift",
+        "mode": "100644",
+        "gitBlob": "292eef85dbea01cf3bc671eb5cb4b6126203815d",
+        "bytes": 5746
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/HomeWidgets/UnreadSectionItemTests.swift",
+        "mode": "100644",
+        "gitBlob": "c3a4eeb8f26cea40db097f5b8128cab590ed5d0b",
+        "bytes": 1430
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/Membership/MembershipTierRecommendationTests.swift",
+        "mode": "100644",
+        "gitBlob": "25129aa1f7cf14be84e8d37d242734f5091badfa",
+        "bytes": 2872
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/SpaceHub/SpaceCardUnreadEntriesTests.swift",
+        "mode": "100644",
+        "gitBlob": "c8b77d2b72aba93b94328c62fb5ef5ef23b4b7c4",
+        "bytes": 3735
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/SpaceHub/SpaceHubRememberedLastMessageDatesTests.swift",
+        "mode": "100644",
+        "gitBlob": "f0688a16f654e715a0523b1d47ef4d97ec718331",
+        "bytes": 7691
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/SpaceHub/SpaceHubSpacesStorageVisibleParentsTests.swift",
+        "mode": "100644",
+        "gitBlob": "e086a84c595f4f63f3b054075be2565d13ef17df",
+        "bytes": 4623
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/SpaceHub/SpacePreviewCountersBuilderTests.swift",
+        "mode": "100644",
+        "gitBlob": "24b840832885c3b9497ec78867c34ae8a6ef99ac",
+        "bytes": 9337
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/SpaceNotificationsSettings/SpacePushNotificationsModeShouldShowUnreadCounterTests.swift",
+        "mode": "100644",
+        "gitBlob": "3be716ffabe2e3d1aba19e0feb6721367a851fba",
+        "bytes": 1751
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/UnifiedSearch/UnifiedSearchChipModelTests.swift",
+        "mode": "100644",
+        "gitBlob": "fde8d789159345e191b0e82902970a388a6858a1",
+        "bytes": 2587
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/UnifiedSearch/UnifiedSearchStateTests.swift",
+        "mode": "100644",
+        "gitBlob": "294cb75553e407bc379505d024cf4c86492e518f",
+        "bytes": 538
+      },
+      {
+        "path": "AnyTypeTests/PresentationLayer/UnifiedSearch/UnifiedSearchTypeSorterTests.swift",
+        "mode": "100644",
+        "gitBlob": "f81852f59025e7c2513e1a358edb1a01b493c1ee",
+        "bytes": 2001
+      },
+      {
+        "path": "AnyTypeTests/ServiceLayer/Badge/BadgeTotalCalculatorTests.swift",
+        "mode": "100644",
+        "gitBlob": "ff119355b21a8dbb2d9f02c54ef469b23fcccf7e",
+        "bytes": 13206
+      },
+      {
+        "path": "AnyTypeTests/ServiceLayer/BlockIdGenerator/BlockIdGeneratorTests.swift",
+        "mode": "100644",
+        "gitBlob": "629616a813c1b284c99a1b74046a39757a6acd6c",
+        "bytes": 2507
+      },
+      {
+        "path": "AnyTypeTests/ServiceLayer/LocalDiscovery/BonjourDiscoveryEngineTests.swift",
+        "mode": "100644",
+        "gitBlob": "5a1a69c3f953ac982e8f5f5edaf5600f7c6dfb35",
+        "bytes": 26099
+      },
+      {
+        "path": "AnyTypeTests/ServiceLayer/LocalDiscovery/BonjourDiscoveryFakes.swift",
+        "mode": "100644",
+        "gitBlob": "881063b8bbeae9411758f27e7c192268c82dd081",
+        "bytes": 9471
+      },
+      {
+        "path": "AnyTypeTests/ServiceLayer/ObjectsUnread/ObjectsWithUnreadDiscussionsAggregatorTests.swift",
+        "mode": "100644",
+        "gitBlob": "ce793760f0cb0290b3258bb295cdb4a3ce4af34e",
+        "bytes": 16050
+      },
+      {
+        "path": "AnyTypeTests/ServiceLayer/ObjectsUnread/ObjectsWithUnreadDiscussionsSubscriptionBuilderTests.swift",
+        "mode": "100644",
+        "gitBlob": "6ceb4bfd237946b733187cda421156ba3384e964",
+        "bytes": 4428
+      },
+      {
+        "path": "AnyTypeTests/ServiceLayer/ObjectsUnread/SpaceDiscussionsUnreadInfoTests.swift",
+        "mode": "100644",
+        "gitBlob": "f756e8a29c1389815aff0bbda2d3f3b2d7029a06",
+        "bytes": 2424
+      },
+      {
+        "path": "AnyTypeTests/ServiceLayer/SessionCreatedBlocks/KeyboardInsertedBlocksStorageTests.swift",
+        "mode": "100644",
+        "gitBlob": "db3931c7a3b136a5d840925d1a21dfff85456c6a",
+        "bytes": 1489
+      },
+      {
+        "path": "AnyTypeTests/Services/AccountInfoPersonalWidgetsTests.swift",
+        "mode": "100644",
+        "gitBlob": "22077162aff7fe1b8a2289bcdada40c8bc504f51",
+        "bytes": 2493
+      },
+      {
+        "path": "AnyTypeTests/Services/BlockInformationConverterFieldsTests.swift",
+        "mode": "100644",
+        "gitBlob": "7fbac4f08ceab4b239215193fd8d4cc10d3835de",
+        "bytes": 1625
+      },
+      {
+        "path": "AnyTypeTests/Services/ChatMessageLimitsTests.swift",
+        "mode": "100644",
+        "gitBlob": "d55c7e2516694970cd3785ad0b63ed26a764edc5",
+        "bytes": 1634
+      },
+      {
+        "path": "AnyTypeTests/Services/ContactsSorterTests.swift",
+        "mode": "100644",
+        "gitBlob": "ae754187826177bda63adcfe8a90e76f2096e6c3",
+        "bytes": 4677
+      },
+      {
+        "path": "AnyTypeTests/Services/HomeSectionsStorageTests.swift",
+        "mode": "100644",
+        "gitBlob": "8eb0d49609a7368eec68f3e8478fbe84baa16a73",
+        "bytes": 2317
+      },
+      {
+        "path": "AnyTypeTests/Services/MessageAttachmentsGridLayoutBuilderTests.swift",
+        "mode": "100644",
+        "gitBlob": "130c4c82d340956a62036d48bdc8d0036027eecc",
+        "bytes": 611
+      },
+      {
+        "path": "AnyTypeTests/Services/Mocks/ChatCurremtDateProviderMock.swift",
+        "mode": "100644",
+        "gitBlob": "bd440408ab4b726c9e8d7efcaa01cae2e14b417f",
+        "bytes": 251
+      },
+      {
+        "path": "AnyTypeTests/Services/Mocks/ChatServiceMock.swift",
+        "mode": "100644",
+        "gitBlob": "8929432ef0b4c6914e3e2d188d235b7d5968d321",
+        "bytes": 4216
+      },
+      {
+        "path": "AnyTypeTests/Services/QuickCaptureDraftTests.swift",
+        "mode": "100644",
+        "gitBlob": "56fea507f6a658f01cb4dbe84541a16793bd3ae5",
+        "bytes": 8196
+      },
+      {
+        "path": "AnyTypeTests/Services/QuickCaptureInputObserverTests.swift",
+        "mode": "100644",
+        "gitBlob": "f34e64fa6de30c087500c8d137e7864380340f43",
+        "bytes": 2713
+      },
+      {
+        "path": "AnyTypeTests/Services/QuickCaptureLifecycleTests.swift",
+        "mode": "100644",
+        "gitBlob": "4c47ca4b4208b61bd0316130e48d1c185f3dde77",
+        "bytes": 5294
+      },
+      {
+        "path": "AnyTypeTests/Services/QuickCaptureServiceTests.swift",
+        "mode": "100644",
+        "gitBlob": "bae31f2b110f48c119d1ae969dd7e22378ce50de",
+        "bytes": 16119
+      },
+      {
+        "path": "AnyTypeTests/Services/SetContentViewDataBuilderTests.swift",
+        "mode": "100644",
+        "gitBlob": "137751a2a54e80dc6cb5a4a0cce25c7c28c9c595",
+        "bytes": 11283
+      },
+      {
+        "path": "AnyTypeTests/Services/SubscriptionStorageRaceTests.swift",
+        "mode": "100644",
+        "gitBlob": "90fdf4870ce1689200d966f8fb3bcef4b122a6b9",
+        "bytes": 8575
+      },
+      {
+        "path": "AnyTypeTests/Services/SubscriptionTogglerOperationsTests.swift",
+        "mode": "100644",
+        "gitBlob": "2007262315e13b09e9b18e90c33027cb80637c81",
+        "bytes": 2071
+      },
+      {
+        "path": "AnyTypeTests/Services/UniversalLinkParserTests.swift",
+        "mode": "100644",
+        "gitBlob": "afa7302763ba37c471a5b6f6d023deeb800123d3",
+        "bytes": 5651
+      },
+      {
+        "path": "AnyTypeTests/Services/WidgetsObjectsStorageTests.swift",
+        "mode": "100644",
+        "gitBlob": "8e9ce4eade3c9bd02200696fcf8aafea815dbcd2",
+        "bytes": 7087
+      },
+      {
+        "path": "AnyTypeTests/Text/KeyboardActionHandlerTests.swift",
+        "mode": "100644",
+        "gitBlob": "973aa031b7e933588a506f55466367d2896f6502",
+        "bytes": 35374
+      },
+      {
+        "path": "AnytypeTests/AnytypeTests.xctestplan",
+        "mode": "100644",
+        "gitBlob": "e13d96dd74abdde06ee747ee5c496964101da477",
+        "bytes": 1173
+      },
+      {
+        "path": "AnytypeTests/AttributedStringParser/AttributedStringConverterTests.swift",
+        "mode": "100644",
+        "gitBlob": "53f6fd7e57a303abe31592999d8e5d7e7618a966",
+        "bytes": 23596
+      },
+      {
+        "path": "AnytypeTests/Info.plist",
+        "mode": "100644",
+        "gitBlob": "c0701c6d7ce28ef70d9cf353a81f172c109c4ca5",
+        "bytes": 769
+      },
+      {
+        "path": "AnytypeTests/Markdown/BeginingOfTextMarkdownListenerTests.swift",
+        "mode": "100644",
+        "gitBlob": "f9b07c3fbae7e97fcb81a7980724d8116e576780",
+        "bytes": 3269
+      },
+      {
+        "path": "AnytypeTests/Markdown/InlineMarkdownListenerTests.swift",
+        "mode": "100644",
+        "gitBlob": "9fa9f645c3868deba790710582afd8e28411f859",
+        "bytes": 3305
+      },
+      {
+        "path": "AnytypeTests/Markdown/Mocks/BlockActionHandlerMock.swift",
+        "mode": "100644",
+        "gitBlob": "81b63414fa4f60278ab5fe9c244e583c16fee133",
+        "bytes": 6802
+      },
+      {
+        "path": "AnytypeTests/Markdown/Mocks/BlockActionServiceMock.swift",
+        "mode": "100644",
+        "gitBlob": "3cc73bcd160c360fd52333230b7442cbb9c3ed86",
+        "bytes": 5655
+      },
+      {
+        "path": "AnytypeTests/Markdown/Mocks/BlockListServiceMock.swift",
+        "mode": "100644",
+        "gitBlob": "ffdd838e1b9ea524923e53c32d1519954810d466",
+        "bytes": 4136
+      },
+      {
+        "path": "AnytypeTests/Markdown/Mocks/BlockMarkupChangerMock.swift",
+        "mode": "100644",
+        "gitBlob": "f57396ea7d25adb32eccbaa5baaa090a1ccfd193",
+        "bytes": 1430
+      },
+      {
+        "path": "AnytypeTests/Markdown/Mocks/InfoContainerMock.swift",
+        "mode": "100644",
+        "gitBlob": "60c6908a242ee36a097a176c1853602aa5eed321",
+        "bytes": 1714
+      },
+      {
+        "path": "AnytypeTests/Markdown/Mocks/MockBaseDocument.swift",
+        "mode": "100644",
+        "gitBlob": "54b20af353ebedc6dc3b6a0e8f271c1b686a8af5",
+        "bytes": 3314
+      },
+      {
+        "path": "AnytypeTests/Markdown/Mocks/Models+Mocks.swift",
+        "mode": "100644",
+        "gitBlob": "5dce357a2cc5d5e18d956caf817f3d1fa3f92f94",
+        "bytes": 830
+      },
+      {
+        "path": "AnytypeTests/Markdown/Mocks/TextViewExtension.swift",
+        "mode": "100644",
+        "gitBlob": "83403a38ba9cc7e81797c4037bd1d657b8f7d81f",
+        "bytes": 349
+      },
+      {
+        "path": "AnytypeTests/Pinkha/BlockActionServiceReturnFocusTests.swift",
+        "mode": "100644",
+        "gitBlob": "9322ea803310252e13856dd034b1cdf9fb99e267",
+        "bytes": 14151
+      },
+      {
+        "path": "AnytypeTests/PinkhaMiniAppsEditPlannerTests.swift",
+        "mode": "100644",
+        "gitBlob": "11521519cf914d97bd7b3968ff1c048c541fab0f",
+        "bytes": 13078
+      },
+      {
+        "path": "AnytypeTests/TextBlockApplyMarkup/MarkStyleModifierTests.swift",
+        "mode": "100644",
+        "gitBlob": "1441b6828ba406a1b0b2a0b8bd75e1e2958793fc",
+        "bytes": 23633
+      }
+    ]
+  },
+  "scheme": {
+    "path": "Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+    "bytes": 3715,
+    "sha256": "a6af0495e3f0aef0a90c4293019fb45c73e0872ab6106c756b8d78e018808c1d",
+    "gitBlob": "9196de621e7c3b17dcf84e76d91e8407cf3967f9",
+    "reference": "container:AnytypeTests/AnytypeTests.xctestplan",
+    "wholeUnchanged": true
+  },
+  "project": {
+    "path": "Anytype.xcodeproj/project.pbxproj",
+    "bytes": 164411,
+    "sha256": "25b450e6ad52bd5c32b1a6c592ca2fa14bd7024ec7e98fcddcc077657e073943",
+    "gitBlob": "948536b8f2dc5544f43ca99035c501f906809dce",
+    "wholeUnchanged": true,
+    "applicationTarget": "0303ECFA22D8EDAA005C552B",
+    "testTarget": "03C5C53F22DFD90C00DD91DE",
+    "fileSystemSynchronizedGroupPath": "AnytypeTests",
+    "planExcludedFromCompileSources": true
+  },
+  "packageTargets": [
+    {
+      "path": "Modules/ProtobufMessages/Package.swift",
+      "bytes": 2513,
+      "sha256": "1cc18e497d8385c9f6a34c039aac3678b72963507f095567660a1fa51db64220",
+      "gitBlob": "b688ee88408f58af27ca2183646ebd160384fe46",
+      "testTarget": "ProtobufMessagesTests"
+    },
+    {
+      "path": "Modules/DeepLinks/Package.swift",
+      "bytes": 730,
+      "sha256": "b31ae9aade5ec2293c3b766251cc5a82da10623c06de899a2916642b902c8906",
+      "gitBlob": "a2ba677169f534428b41601c44c49c90699add60",
+      "testTarget": "DeepLinksTests"
+    },
+    {
+      "path": "Modules/AnytypeCore/Package.swift",
+      "bytes": 982,
+      "sha256": "13bc9940e00ef48de2a7de92054afefb9467ec1a375e68896aa26d140673273a",
+      "gitBlob": "e304520a477f243bb9515e6db0ea1a84868a5dcf",
+      "testTarget": "AnytypeCoreTests"
+    }
+  ],
+  "wholeTreeProof": {
+    "rootBefore": "0f0ed5910f116931ff5434d3a97f788e0abad56c",
+    "upperBefore": "88cafbf900578ffe720233cc41539008c6e67a72",
+    "lowerBefore": "8c5805a012ff77dc775e0eea0b5f950de953ae1e",
+    "upperAfter": "3c2f22ba15332e630b30e180bd93d0ec84c674b7",
+    "lowerAfter": "3b183d108541cae5c7b58d0a0408147dc5a6d8fa",
+    "rootAfter": "f46cd1715c73b280f65d1cefe6571e5dcf0902f4",
+    "fullInverse": "0f0ed5910f116931ff5434d3a97f788e0abad56c"
+  },
+  "unchanged": [
+    "current 22 selected methods and their filters",
+    "source identities and pin admissions",
+    "tracked_guard",
+    "original owner/resources/toolchain",
+    "all workflow jobs",
+    "caller and input manifest",
+    "scheme and project",
+    "all four authentic plan targets/configuration/options; canonical body is byte-exact original"
+  ],
+  "claimedRuntimeAcceptance": false
+}

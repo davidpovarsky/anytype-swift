@@ -1,0 +1,66 @@
+{
+  "schema": "pinkha-xctestplan-case-preserving-path-correction-v1",
+  "repository": "davidpovarsky/anytype-swift",
+  "baseCommit": "69f6a50df6dbe54a6f7902e6fae7d8b3051dff47",
+  "baseTree": "0f0ed5910f116931ff5434d3a97f788e0abad56c",
+  "projectedTree": "f46cd1715c73b280f65d1cefe6571e5dcf0902f4",
+  "changes": [
+    {
+      "path": "AnyTypeTests/AnytypeTests.xctestplan",
+      "before": {
+        "mode": "100644",
+        "bytes": 1173,
+        "sha256": "cf1ae794248a66f594f7d0930b64a2d09222f1fdb61c0ad2464ca189f4cfb636",
+        "gitBlob": "e13d96dd74abdde06ee747ee5c496964101da477",
+        "content": "{\n  \"configurations\" : [\n    {\n      \"id\" : \"14B34261-A3BB-4378-9585-3DCE9A9A7023\",\n      \"name\" : \"Configuration 1\",\n      \"options\" : {\n\n      }\n    }\n  ],\n  \"defaultOptions\" : {\n    \"codeCoverage\" : false,\n    \"language\" : \"en\",\n    \"region\" : \"GB\",\n    \"targetForVariableExpansion\" : {\n      \"containerPath\" : \"container:Anytype.xcodeproj\",\n      \"identifier\" : \"0303ECFA22D8EDAA005C552B\",\n      \"name\" : \"Anytype\"\n    }\n  },\n  \"testTargets\" : [\n    {\n      \"target\" : {\n        \"containerPath\" : \"container:\",\n        \"identifier\" : \"ProtobufMessagesTests\",\n        \"name\" : \"ProtobufMessagesTests\"\n      }\n    },\n    {\n      \"target\" : {\n        \"containerPath\" : \"container:Modules\\/DeepLinks\",\n        \"identifier\" : \"DeepLinksTests\",\n        \"name\" : \"DeepLinksTests\"\n      }\n    },\n    {\n      \"target\" : {\n        \"containerPath\" : \"container:Modules\\/AnytypeCore\",\n        \"identifier\" : \"AnytypeCoreTests\",\n        \"name\" : \"AnytypeCoreTests\"\n      }\n    },\n    {\n      \"target\" : {\n        \"containerPath\" : \"container:Anytype.xcodeproj\",\n        \"identifier\" : \"03C5C53F22DFD90C00DD91DE\",\n        \"name\" : \"AnytypeTests\"\n      }\n    }\n  ],\n  \"version\" : 1\n}\n"
+      },
+      "after": null
+    },
+    {
+      "path": "AnytypeTests/AnytypeTests.xctestplan",
+      "before": {
+        "mode": "100644",
+        "bytes": 1063,
+        "sha256": "e5c345f5acb59204cd2aab95cb5d49bb7c4fa6489334fb9cecb7f2813b6f2a43",
+        "gitBlob": "13d446b9a497777ef73123f43dbc2fa0c848d2c8",
+        "content": "{\n  \"configurations\": [\n    {\n      \"id\": \"99198160-355E-4A95-A2C8-82699A30EE22\",\n      \"name\": \"Test Scheme Action\",\n      \"options\": {}\n    }\n  ],\n  \"defaultOptions\": {\n    \"environmentVariableEntries\": [\n      {\n        \"key\": \"ANYTYPE_LOG_LEVEL\",\n        \"value\": \"*=fatal;anytype*=error\",\n        \"enabled\": true\n      },\n      {\n        \"key\": \"ANYTYPE_LOG_NOGELF\",\n        \"value\": \"1\",\n        \"enabled\": false\n      },\n      {\n        \"key\": \"ANYTYPE_LOG_LEVEL\",\n        \"value\": \"DEBUG\",\n        \"enabled\": false\n      },\n      {\n        \"key\": \"GODEBUG\",\n        \"value\": \"asyncpreemptoff=1\",\n        \"enabled\": true\n      }\n    ],\n    \"targetForVariableExpansion\": {\n      \"containerPath\": \"container:Anytype.xcodeproj\",\n      \"identifier\": \"0303ECFA22D8EDAA005C552B\",\n      \"name\": \"Anytype\"\n    }\n  },\n  \"testTargets\": [\n    {\n      \"parallelizable\": false,\n      \"target\": {\n        \"containerPath\": \"container:Anytype.xcodeproj\",\n        \"identifier\": \"03C5C53F22DFD90C00DD91DE\",\n        \"name\": \"AnytypeTests\"\n      }\n    }\n  ],\n  \"version\": 1\n}\n"
+      },
+      "after": {
+        "mode": "100644",
+        "bytes": 1173,
+        "sha256": "cf1ae794248a66f594f7d0930b64a2d09222f1fdb61c0ad2464ca189f4cfb636",
+        "gitBlob": "e13d96dd74abdde06ee747ee5c496964101da477",
+        "content": "{\n  \"configurations\" : [\n    {\n      \"id\" : \"14B34261-A3BB-4378-9585-3DCE9A9A7023\",\n      \"name\" : \"Configuration 1\",\n      \"options\" : {\n\n      }\n    }\n  ],\n  \"defaultOptions\" : {\n    \"codeCoverage\" : false,\n    \"language\" : \"en\",\n    \"region\" : \"GB\",\n    \"targetForVariableExpansion\" : {\n      \"containerPath\" : \"container:Anytype.xcodeproj\",\n      \"identifier\" : \"0303ECFA22D8EDAA005C552B\",\n      \"name\" : \"Anytype\"\n    }\n  },\n  \"testTargets\" : [\n    {\n      \"target\" : {\n        \"containerPath\" : \"container:\",\n        \"identifier\" : \"ProtobufMessagesTests\",\n        \"name\" : \"ProtobufMessagesTests\"\n      }\n    },\n    {\n      \"target\" : {\n        \"containerPath\" : \"container:Modules\\/DeepLinks\",\n        \"identifier\" : \"DeepLinksTests\",\n        \"name\" : \"DeepLinksTests\"\n      }\n    },\n    {\n      \"target\" : {\n        \"containerPath\" : \"container:Modules\\/AnytypeCore\",\n        \"identifier\" : \"AnytypeCoreTests\",\n        \"name\" : \"AnytypeCoreTests\"\n      }\n    },\n    {\n      \"target\" : {\n        \"containerPath\" : \"container:Anytype.xcodeproj\",\n        \"identifier\" : \"03C5C53F22DFD90C00DD91DE\",\n        \"name\" : \"AnytypeTests\"\n      }\n    }\n  ],\n  \"version\" : 1\n}\n"
+      }
+    }
+  ],
+  "forwardTreeElements": [
+    {
+      "path": "AnyTypeTests/AnytypeTests.xctestplan",
+      "mode": "100644",
+      "type": "blob",
+      "sha": null
+    },
+    {
+      "path": "AnytypeTests/AnytypeTests.xctestplan",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e13d96dd74abdde06ee747ee5c496964101da477"
+    }
+  ],
+  "inverseTreeElements": [
+    {
+      "path": "AnyTypeTests/AnytypeTests.xctestplan",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e13d96dd74abdde06ee747ee5c496964101da477"
+    },
+    {
+      "path": "AnytypeTests/AnytypeTests.xctestplan",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "13d446b9a497777ef73123f43dbc2fa0c848d2c8"
+    }
+  ],
+  "restorationTree": "0f0ed5910f116931ff5434d3a97f788e0abad56c"
+}

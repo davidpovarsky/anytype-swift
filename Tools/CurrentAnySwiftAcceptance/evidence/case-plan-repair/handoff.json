@@ -1,0 +1,58 @@
+{
+  "schema": "pinkha-any-xctestplan-case-correction-handoff-v1",
+  "status": "FROZEN_SOURCE_ONLY_ROOT_PUBLICATION_PENDING",
+  "repository": "davidpovarsky/anytype-swift",
+  "baseCommit": "69f6a50df6dbe54a6f7902e6fae7d8b3051dff47",
+  "baseTree": "0f0ed5910f116931ff5434d3a97f788e0abad56c",
+  "projectedTree": "f46cd1715c73b280f65d1cefe6571e5dcf0902f4",
+  "changes": [
+    {
+      "path": "AnyTypeTests/AnytypeTests.xctestplan",
+      "mode": "100644",
+      "type": "blob",
+      "sha": null
+    },
+    {
+      "path": "AnytypeTests/AnytypeTests.xctestplan",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e13d96dd74abdde06ee747ee5c496964101da477"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "full-path-inverse.json",
+      "gitBlob": "90e1503d79bfe3d6ab6fa16f849828ea9a6f1940",
+      "bytes": 5828,
+      "sha256": "b094b9f7b89aaeaa8b55e0ff98e4006fe04d458b46cdbfea3b8f46841ecfda51",
+      "wholePrimaryReadback": true
+    },
+    {
+      "name": "source-proof.json",
+      "gitBlob": "ce7c83b0499118dabcc3710456d7600f56bf8f29",
+      "bytes": 67692,
+      "sha256": "6457ae26c3aa41a0174eac387fe0fa60daea6022c6e766803af60b0cb0bef826",
+      "wholePrimaryReadback": true
+    }
+  ],
+  "originalPlan": {
+    "gitBlob": "e13d96dd74abdde06ee747ee5c496964101da477",
+    "bytes": 1173,
+    "sha256": "cf1ae794248a66f594f7d0930b64a2d09222f1fdb61c0ad2464ca189f4cfb636"
+  },
+  "correction": "Original plan existed under AnyTypeTests and contains four targets. The newly authored AnytypeTests plan collided on macOS and omitted three original targets. Restore the byte-exact authentic plan at the existing scheme path and remove only its uppercase alias leaf.",
+  "noOtherSourcesOrGuardsChanged": true,
+  "sourceCensus": {
+    "beforeLeaves": 146,
+    "afterLeaves": 145,
+    "unchangedNonPlanLeaves": 144,
+    "caseFoldLeafCollisionsBefore": 1,
+    "after": 0
+  },
+  "runtime": {
+    "failedRun": 46303015347,
+    "actualMethods": 0,
+    "rerun": false,
+    "rootOwnsDispatch": true
+  }
+}

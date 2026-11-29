@@ -1,49 +1,52 @@
 {
-  "configurations": [
+  "configurations" : [
     {
-      "id": "99198160-355E-4A95-A2C8-82699A30EE22",
-      "name": "Test Scheme Action",
-      "options": {}
+      "id" : "14B34261-A3BB-4378-9585-3DCE9A9A7023",
+      "name" : "Configuration 1",
+      "options" : {
+
+      }
     }
   ],
-  "defaultOptions": {
-    "environmentVariableEntries": [
-      {
-        "key": "ANYTYPE_LOG_LEVEL",
-        "value": "*=fatal;anytype*=error",
-        "enabled": true
-      },
-      {
-        "key": "ANYTYPE_LOG_NOGELF",
-        "value": "1",
-        "enabled": false
-      },
-      {
-        "key": "ANYTYPE_LOG_LEVEL",
-        "value": "DEBUG",
-        "enabled": false
-      },
-      {
-        "key": "GODEBUG",
-        "value": "asyncpreemptoff=1",
-        "enabled": true
-      }
-    ],
-    "targetForVariableExpansion": {
-      "containerPath": "container:Anytype.xcodeproj",
-      "identifier": "0303ECFA22D8EDAA005C552B",
-      "name": "Anytype"
+  "defaultOptions" : {
+    "codeCoverage" : false,
+    "language" : "en",
+    "region" : "GB",
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:Anytype.xcodeproj",
+      "identifier" : "0303ECFA22D8EDAA005C552B",
+      "name" : "Anytype"
     }
   },
-  "testTargets": [
+  "testTargets" : [
     {
-      "parallelizable": false,
-      "target": {
-        "containerPath": "container:Anytype.xcodeproj",
-        "identifier": "03C5C53F22DFD90C00DD91DE",
-        "name": "AnytypeTests"
+      "target" : {
+        "containerPath" : "container:",
+        "identifier" : "ProtobufMessagesTests",
+        "name" : "ProtobufMessagesTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Modules\/DeepLinks",
+        "identifier" : "DeepLinksTests",
+        "name" : "DeepLinksTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Modules\/AnytypeCore",
+        "identifier" : "AnytypeCoreTests",
+        "name" : "AnytypeCoreTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Anytype.xcodeproj",
+        "identifier" : "03C5C53F22DFD90C00DD91DE",
+        "name" : "AnytypeTests"
       }
     }
   ],
-  "version": 1
+  "version" : 1
 }
