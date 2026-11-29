@@ -1,0 +1,54 @@
+{
+  "schema": "pinkha-native56-owned-build-files-work-root-correction-v1",
+  "status": "SOURCE_CORRECTION_NOT_PARSED_OR_RUN",
+  "finding": {
+    "reviewer": "Root",
+    "predecessor": {
+      "gitBlob": "76056abdce71f5471d73b764cd120a9a8f3a6a3b",
+      "bytes": 24174,
+      "sha256": "a1167978d738ffc48bd65bfe1b26a35d5b71fc721f8a3a5b4b7a801674d0bfa5"
+    },
+    "contract": {
+      "gitBlob": "c7d65a6e162e1a55ba87eac5cecdad1682cc6ad5",
+      "bytes": 7341,
+      "sha256": "779bc76fba2d245a03973d3f9aa42c8916eb84f538cd1a4bac89a348180f077d"
+    },
+    "detail": "bind_command retained the actual closed WORK root full11, but subsequent reads only proved a fresh path-span. A replacement WORK name between binding and first read could satisfy that fresh span without joining the original owned WORK."
+  },
+  "current": {
+    "gitBlob": "4c72f0ce55735e9e822e95e1c4215c6bffc419eb",
+    "bytes": 25030,
+    "sha256": "c9e8d379daa33a591fee4cda4a4cba9ef17e92e820fcdd065e09ef94331ba586"
+  },
+  "literalEdits": [
+    {
+      "label": "exact registered WORK identity method",
+      "before": "    def locate(self, path, work=None, source=False, policy=False):\n",
+      "after": "    def verify_work(self, work):\n        self.tick()\n        matches = [row for row in self.commands.values() if row[\"work\"] == work]\n        need(len(matches) == 1, \"one original closed command owns the current WORK name\")\n        registered = matches[0]\n        relative = work[len(OUTPUT) + 1:] + \"/placeholder\"\n        parent, _leaf, _lineage = self.parent(\"output\", relative)\n        try:\n            current = os.fstat(parent)\n            ordinary_directory(current)\n            need(metadata(current) == registered[\"directoryMetadata11\"],\n                 \"named WORK root remains the exact registered closed-command full11\")\n        finally:\n            if parent not in self.borrowed:\n                self.close_fd(parent)\n        self.tick()\n\n    def locate(self, path, work=None, source=False, policy=False):\n",
+      "count": 1
+    },
+    {
+      "label": "join current WORK root before every work/cache-context operation",
+      "before": "        need(type(work) is str and any(row[\"work\"] == work for row in self.commands.values()),\n             \"WORK belongs to an original normally closed command\")\n",
+      "after": "        need(type(work) is str and any(row[\"work\"] == work for row in self.commands.values()),\n             \"WORK belongs to an original normally closed command\")\n        self.verify_work(work)\n",
+      "count": 1
+    },
+    {
+      "label": "rejoin WORK after physical read and final name observation",
+      "before": "            custody = {\"origin\": origin, \"before\": wanted, \"opened\": metadata(opened),\n",
+      "after": "            if work is not None:\n                self.verify_work(work)\n            custody = {\"origin\": origin, \"before\": wanted, \"opened\": metadata(opened),\n",
+      "count": 1
+    }
+  ],
+  "forwardWholeExact": true,
+  "inverseWholeExact": true,
+  "scope": {
+    "newMethod": "verify_work",
+    "before": "Every work/cache-context locate now reopens the named WORK root and requires its complete registered full11.",
+    "after": "Every actual file observation with a WORK context repeats that exact registered-root check after file/name closure. Final whole retained audits use the same observation path.",
+    "temporaryParent": "No cross-command full11 freeze is applied to OUTPUT/temporary. It may change when a later command creates its own WORK. Each individual directory walk remains before/open/named stable.",
+    "originalFiles": "Existing whole-file pin and per-read complete path checks are preserved. All old source bodies and the original finding remain identifiable.",
+    "resourcePolicy": "All numeric bounds, borrowed roots, source/fixture restrictions and native resource gates remain exact.",
+    "execution": "No parse/import/host/Python/Go/test operation performed."
+  }
+}

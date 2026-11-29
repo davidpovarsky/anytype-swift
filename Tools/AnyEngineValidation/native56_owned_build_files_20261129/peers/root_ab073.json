@@ -1,0 +1,144 @@
+{
+  "schema": "pinkha-root-native56-owned-build-files-source-peer-v1",
+  "status": "SOURCE_REVIEW_CLOSED_NOT_AGGREGATE_OWNER_OR_RUNTIME_ACCEPTANCE",
+  "source": {
+    "gitBlob": "ed87b61b4eafbd25c3ab04fcedf7e2fd69ce7160",
+    "bytes": 25694,
+    "sha256": "1e64d6d4efda8b2bcda439b46172dcb0150a8c2c15bb159f56b5556d0e67a915"
+  },
+  "contract": {
+    "gitBlob": "9a66e0a438eb6f251156b57be0622911648ac0bc",
+    "bytes": 8938,
+    "sha256": "76074c521e7e5a51934dc81ae49b4dd7d6cdef0d27712f77afa72026a628fe89"
+  },
+  "reviewedWholeBodies": [
+    {
+      "gitBlob": "76056abdce71f5471d73b764cd120a9a8f3a6a3b",
+      "bytes": 24174,
+      "sha256": "a1167978d738ffc48bd65bfe1b26a35d5b71fc721f8a3a5b4b7a801674d0bfa5"
+    },
+    {
+      "gitBlob": "4c72f0ce55735e9e822e95e1c4215c6bffc419eb",
+      "bytes": 25030,
+      "sha256": "c9e8d379daa33a591fee4cda4a4cba9ef17e92e820fcdd065e09ef94331ba586"
+    },
+    {
+      "gitBlob": "ed87b61b4eafbd25c3ab04fcedf7e2fd69ce7160",
+      "bytes": 25694,
+      "sha256": "1e64d6d4efda8b2bcda439b46172dcb0150a8c2c15bb159f56b5556d0e67a915"
+    }
+  ],
+  "independentMechanical": [
+    {
+      "inverse": {
+        "gitBlob": "8b7b26c6874e1d6e841128cec284c79563fdcc27",
+        "bytes": 3990,
+        "sha256": "a41958b8b5c77f9454c8de02388185eb99c93000ad701f40d5a150032eb5dff5"
+      },
+      "result": {
+        "rules": 3,
+        "forwardWholeExact": true,
+        "inverseWholeExact": true,
+        "predecessor": {
+          "gitBlob": "76056abdce71f5471d73b764cd120a9a8f3a6a3b",
+          "bytes": 24174,
+          "sha256": "a1167978d738ffc48bd65bfe1b26a35d5b71fc721f8a3a5b4b7a801674d0bfa5"
+        },
+        "current": {
+          "gitBlob": "4c72f0ce55735e9e822e95e1c4215c6bffc419eb",
+          "bytes": 25030,
+          "sha256": "c9e8d379daa33a591fee4cda4a4cba9ef17e92e820fcdd065e09ef94331ba586"
+        }
+      }
+    },
+    {
+      "inverse": {
+        "gitBlob": "e1ff765d85858318f440e7b69498639158075970",
+        "bytes": 3028,
+        "sha256": "e74a000eb6766a5304926269d26198799f4b2a6650203c8c8b0377d5570e02b2"
+      },
+      "result": {
+        "rules": 3,
+        "forwardWholeExact": true,
+        "inverseWholeExact": true,
+        "predecessor": {
+          "gitBlob": "4c72f0ce55735e9e822e95e1c4215c6bffc419eb",
+          "bytes": 25030,
+          "sha256": "c9e8d379daa33a591fee4cda4a4cba9ef17e92e820fcdd065e09ef94331ba586"
+        },
+        "current": {
+          "gitBlob": "ed87b61b4eafbd25c3ab04fcedf7e2fd69ce7160",
+          "bytes": 25694,
+          "sha256": "1e64d6d4efda8b2bcda439b46172dcb0150a8c2c15bb159f56b5556d0e67a915"
+        },
+        "definitions": 28
+      }
+    }
+  ],
+  "sourceMap": {
+    "gitBlob": "b7fd27ae1e4dc17371d609f35ab0e26a17aa4492",
+    "bytes": 393850,
+    "sha256": "7b5c94e607f51234d0841103d07d66d8770c3fe2bb109e661a9bdd44d796b7f2",
+    "wholeMapJoined": true,
+    "quantities": {
+      "files": 1724,
+      "bytes": 18515062,
+      "largest": 697272,
+      "allWithinExistingRawCap": true
+    }
+  },
+  "findingsAndClosure": [
+    {
+      "finding": "Original76056 stored the completed-command WORK full11 but later reads did not join that binding.",
+      "resolution": "4c72 verifies the exact named registered WORK root before and after every WORK/cache-context file observation, including final retained audits."
+    },
+    {
+      "finding": "Separate before/after WORK checks did not themselves bind the actual parent chain used for the leaf operation.",
+      "resolution": "ed87 additionally requires the WORK entry in both the actual open lineage and final named lineage to equal the registered complete11-field identity. It reuses existing observations and freezes no mutable cross-command temporary parent."
+    }
+  ],
+  "semanticReview": [
+    "Read all26 definitions in the original complete body and both successive exact corrections; current body has28 definitions. Source whole byte/SHA256/Git and both inverse transitions are independently joined.",
+    "Three borrowed roots have distinct actual read-only O_DIRECTORY/O_NOFOLLOW/O_NOATIME/CLOEXEC descriptors; initial full11 and repeated owner5 identity remain mandatory. Actual absolute root anchoring is delegated explicitly to the concrete owner checkpoint, not inferred from caller booleans.",
+    "Every named path is canonical and bounded. Intermediate directories are ordinary root-owned and not group/world writable, and each physical traversal records before/open/named full11. Leaves are ordinary single-link root-owned files, reject symlinks/special files and use complete before/open/after/named/final identity.",
+    "Only staged source map members, named bNNN ordinary files inside a registered completed WORK, exact fixed loopback receipts, or trace-referenced two-hex/64-hex-d data names in the separately released T2 cache are admitted. Public dependency files and fixture payloads remain outside this component.",
+    "WORK registration requires one of exactly four native commands and a normal original f9 completion; actual original provider/job/event/WORK authority remains a separate concrete owner duty.",
+    "First archive/binary observation streams complete bytes, SHA256 and Git identity. Every repeat obtains fresh current physical metadata against that whole-read pin. Final retained audit rehashes original generated proofs, all referenced archives/binaries and policy receipts.",
+    "keep_generated cannot create or replace a file. It requires bytes and pin from a genuine earlier observation and marks that exact original for final audit. Source final whole-byte audit remains with source custody.",
+    "Prospective read reservations include EOF probes. Raw memory, receipt, FD, path, operation, distinct archive and retained proof counts remain finite. The read budget is read-only accounting derived from unchanged caps plus actual cache allocation, not a new allocation grant.",
+    "Child FD acquisition/close bookkeeping masks the three specified signals. The concrete aggregate owner must always invoke close after failure; borrowed descriptors remain its responsibility.",
+    "No import-time host operation, process launch, source/cache/fixture write, deletion or old-PID probe exists in this component."
+  ],
+  "unchangedGates": {
+    "rootFloorBytes": 2147483648,
+    "developmentFloorBytes": 536870912,
+    "rootAdmissionReserveBytes": 33554432,
+    "ownedOutputCapBytes": 671088640,
+    "sharedCacheGrowthCapBytes": 536870912,
+    "mainSeconds": 900,
+    "finalSeconds": 90,
+    "outerSeconds": 1050,
+    "native117ActualSuccessfulOriginalRequired": true,
+    "swift23ActualSuccessfulOriginalRequired": true,
+    "separateRootCacheOwnershipReleaseRequired": true,
+    "qualifiedCurrentGNU5Required": true,
+    "separateOSUserDeltaRequired": true,
+    "exactCurrentExternalInputClosureRequired": true
+  },
+  "callerObligations": [
+    "Provide independently qualified original Native117/Swift23 results and exact cache release; this peer supplies none.",
+    "Pass only the exact source-custody qualified map, not arbitrary rows with equal counts, and complete source staging before launch.",
+    "Join absolute anchors and all original resource/main/final deadlines in every concrete checkpoint; never restart finalization time.",
+    "Bind WORK from actual original event data only, ensure all owned command groups absent before final whole audits, retain original f9 bytes and current physical input evidence.",
+    "Qualify loopback receipt semantics, current GNU/os-user/header/generated-source closure and final original successful provider result separately."
+  ],
+  "execution": {
+    "pythonParse": false,
+    "import": false,
+    "hostInvocation": false,
+    "compiler": false,
+    "tests": false,
+    "all56BehavioralEvents": "NOT_RUN"
+  },
+  "blockingSourceFindingsRemaining": 0
+}

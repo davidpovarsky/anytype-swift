@@ -1,0 +1,52 @@
+{
+  "schema": "pinkha-native56-work-open-lineage-correction-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_OR_RUN",
+  "predecessor": {
+    "gitBlob": "4c72f0ce55735e9e822e95e1c4215c6bffc419eb",
+    "bytes": 25030,
+    "sha256": "c9e8d379daa33a591fee4cda4a4cba9ef17e92e820fcdd065e09ef94331ba586"
+  },
+  "current": {
+    "gitBlob": "ed87b61b4eafbd25c3ab04fcedf7e2fd69ce7160",
+    "bytes": 25694,
+    "sha256": "1e64d6d4efda8b2bcda439b46172dcb0150a8c2c15bb159f56b5556d0e67a915"
+  },
+  "retainedPreviousFindingAndInverse": {
+    "gitBlob": "8b7b26c6874e1d6e841128cec284c79563fdcc27",
+    "bytes": 3990,
+    "sha256": "a41958b8b5c77f9454c8de02388185eb99c93000ad701f40d5a150032eb5dff5"
+  },
+  "finding": "Separate named WORK verification before and after a file read did not itself compare the actual directory chain used by that file open with the registered WORK. The existing captured path lineage supplies that direct comparison without an additional read.",
+  "literalEdits": [
+    {
+      "label": "join actual file-open lineage to registered WORK",
+      "before": "    def locate(self, path, work=None, source=False, policy=False):\n",
+      "after": "    def require_work_lineage(self, work, lineage):\n        registered = [row for row in self.commands.values() if row[\"work\"] == work]\n        relative = work[len(OUTPUT) + 1:]\n        actual = [row for row in lineage if row[\"relative\"] == relative]\n        need(len(registered) == len(actual) == 1 and\n             actual[0][\"metadata11\"] == registered[0][\"directoryMetadata11\"],\n             \"the file-open directory chain contains the exact registered WORK root\")\n\n    def locate(self, path, work=None, source=False, policy=False):\n",
+      "count": 1
+    },
+    {
+      "label": "check current physical parent chain before leaf open",
+      "before": "        try:\n            before = os.stat(name, dir_fd=parent, follow_symlinks=False)\n",
+      "after": "        try:\n            if origin == \"owned\":\n                self.require_work_lineage(work, lineage)\n            before = os.stat(name, dir_fd=parent, follow_symlinks=False)\n",
+      "count": 1
+    },
+    {
+      "label": "check final physical named chain using its existing observations",
+      "before": "            try:\n                final = os.stat(named_leaf, dir_fd=named_parent, follow_symlinks=False)\n",
+      "after": "            try:\n                if origin == \"owned\":\n                    self.require_work_lineage(work, final_lineage)\n                final = os.stat(named_leaf, dir_fd=named_parent, follow_symlinks=False)\n",
+      "count": 1
+    }
+  ],
+  "forwardWholeExact": true,
+  "inverseWholeExact": true,
+  "scope": {
+    "onlyOwnedWORK": true,
+    "actualOpenAndFinalNamedLineage": true,
+    "registeredWorkFull11Required": true,
+    "extraReads": 0,
+    "mutableTemporaryParentNotFrozenAcrossCommands": true,
+    "allPriorVerifyWorkAndWholeByteChecksPreserved": true,
+    "allResourceCapsAndSourceBoundariesUnchanged": true,
+    "execution": false
+  }
+}

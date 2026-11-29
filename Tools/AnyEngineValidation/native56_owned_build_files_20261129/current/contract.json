@@ -1,0 +1,139 @@
+{
+  "schema": "pinkha-native56-owned-build-files-source-contract-v1",
+  "status": "CONCRETE_SOURCE_COMPONENT_NOT_PARSED_OR_RUN_NOT_OWNER_OR_RUNTIME_ACCEPTANCE",
+  "source": {
+    "gitBlob": "ed87b61b4eafbd25c3ab04fcedf7e2fd69ce7160",
+    "bytes": 25694,
+    "sha256": "1e64d6d4efda8b2bcda439b46172dcb0150a8c2c15bb159f56b5556d0e67a915"
+  },
+  "purpose": "Concrete read/keep/artifact/current-policy/source callbacks for the separately frozen native56 owner and exact b870 observed auditor. It does not open public dependency inputs, grant native/Swift/cache release, read fixture payloads, launch a child, write or delete.",
+  "dependencies": {
+    "observedAuditor": {
+      "gitBlob": "b87081dad01e27da6ae54205697540024a601dfa",
+      "bytes": 69610,
+      "sha256": "2c28cf96613eaac18df2131f3733a8719bdb154992f3edf8ad7ef7e8aefed678"
+    },
+    "resourceCustody": {
+      "gitBlob": "3717aad6bcafe9331c93e00b7a8a3c7f9529ebb8",
+      "bytes": 42440,
+      "sha256": "662aa3f87832b1241b7757052de7c586da273fc99e0071e93c5d40bdeee34966"
+    },
+    "sourceCustody": {
+      "gitBlob": "2b7653df4b5721aee2151969b1f8e276d591b650",
+      "bytes": 28081,
+      "sha256": "bf00ef2bef761fdfca5b3244386d76dc4ff75205bd42b3bad5127fdb491b6cd6"
+    },
+    "sourceMap": {
+      "gitBlob": "b7fd27ae1e4dc17371d609f35ab0e26a17aa4492",
+      "bytes": 393850,
+      "sha256": "7b5c94e607f51234d0841103d07d66d8770c3fe2bb109e661a9bdd44d796b7f2"
+    },
+    "generatedMain": {
+      "gitBlob": "00211a6a967891e82cd5a00c4c1aa671695f0b96",
+      "bytes": 25482,
+      "sha256": "44cd58bb937d2c8eeb1d76cab863c4fba55adfaa8c37edc264321f7bef90e33c"
+    }
+  },
+  "api": {
+    "constructor": "Native56OwnedBuildFiles(output_fd, source_fd, cache_fd, identities, source_rows, cache_allocated_before, deadline, checkpoint)",
+    "borrowedRoots": "Exact read-only O_DIRECTORY|O_NOFOLLOW|O_NOATIME|CLOEXEC descriptors for fixed output, output/source and independently released T2 cache. Owner retains absolute path anchoring and release evidence.",
+    "sourceRows": "Exact source-custody validated combined files map; independently joined 1,724 rows / 18,515,062 bytes. Largest row 697,272 bytes; all rows fit the existing 2MiB raw-source cap.",
+    "checkpoint": "Concrete owner callback returns None only after current absolute anchors, original deadline/resource phase and source_stage_completed have joined. No arbitrary third-party callback is an authority.",
+    "bind_command": "Registers one unique go-build[0-9]+ WORK after the actual normal original f9 row. No WORK or policy read before that registration; no old or other command's work tree. The retained WORK full11 is a mandatory later observation predicate.",
+    "read_source": "Returns raw source and current whole Git/SHA/byte/full11 witness from exact map membership; generated-main predispatch use is allowed without a completed build.",
+    "read_generated": "Reads only a named ordinary bNNN file in registered actual WORK; whole 2MiB bound, exact current pin, retained original cannot change.",
+    "keep_generated": "No write or replacement. Requires bytes and pin from the actual prior read, marks the original file for final whole readback.",
+    "artifact": "References only current WORK or [2hex]/[64hex]-d in released T2. First observation streams complete bytes/Git/SHA; every repeated occurrence obtains a new current physical before/open/after/named/final check against that whole-read identity.",
+    "read_policy_receipt": "Returns the actual fixed loopback receipt for a closed command, canonical pin3 separate from physical custody. This is file custody only, not semantic policy qualification.",
+    "audit_retained": "Fresh whole rehash of all original generated proofs, archive/binary files and loopback receipts, with exact full11; ordinary source final whole audit remains source-custody's separate responsibility.",
+    "close": "Closes only owned child FDs, leaves all borrowed roots to the owner.",
+    "verify_work": "Before and after each WORK/cache-context observation, reopen the actual named WORK and require its complete full11 from bind_command. Freeze this already-closed WORK only, never the mutable temporary parent across commands.",
+    "require_work_lineage": "For each owned WORK file, the actual open lineage and final named lineage must both include the registered WORK directory with its complete bind-time full11. This uses the already captured observations and adds no read."
+  },
+  "bounds": {
+    "rawBytes": 2097152,
+    "policyReceiptBytes": 32768,
+    "streamChunk": 65536,
+    "ownedChildDescriptors": 8,
+    "pathComponents": 32,
+    "physicalObservations": 32768,
+    "distinctArchiveBinaryPaths": 8192,
+    "retainedGeneratedProofs": 4096,
+    "individualArtifactBytes": 671088640,
+    "prospectiveRequestedByteBudget": "4 * (unchanged 640MiB output cap + unchanged 512MiB cache-growth cap + actual released-cache allocation baseline + exact 18,515,062 source bytes). This is a finite read-only I/O bound, not an allocation increase or new runtime resource grant.",
+    "runtimeDeadline": "Inherited absolute owner deadline and mandatory concrete checkpoint; finalization must use the already capped original final deadline, never restart it."
+  },
+  "ownership": {
+    "rootUserGroup": 0,
+    "ordinarySingleLinkFilesOnly": true,
+    "noSymlinksOrSpecialLeaves": true,
+    "noGroupWorldWritableDirsOrFiles": true,
+    "absoluteRootsFixed": true,
+    "allOwnedDescriptorsCloexec": true,
+    "maskedAtomicBookkeeping": [
+      "SIGALRM",
+      "SIGTERM",
+      "SIGINT"
+    ],
+    "prospectiveReadReservationBeforeEveryReadIncludingEOF": true,
+    "allReadWitnessesFull11": true,
+    "arbitraryCacheDiscovery": false,
+    "fixturePayloadReads": 0,
+    "writes": 0,
+    "children": 0
+  },
+  "compositionRequirements": [
+    "Owner must qualify actual Native117/Swift23 and explicit Root release before opening or constructing this component with the cache FD.",
+    "Owner must stage the exact source and call source_stage_completed before any f9 launch; no source copy occurs inside this component.",
+    "Owner parses the original event ledger to identify WORK before bind_command and policy-file acquisition, preserving source and original-f9 authority.",
+    "Owner supplies only the pinned complete source map, not a caller-selected subset with the same counts.",
+    "The absolute roots must be rejoined by the concrete checkpoint before every operation and launch; this component additionally checks its borrowed physical owners.",
+    "All command groups must be absent before final artifact rehash; this component does not probe or signal any old PID.",
+    "Current GNU, os/user header/generated-input, external model source closure and final original successful job qualification remain separate mandatory boundaries."
+  ],
+  "sourceVerification": {
+    "wholeGitReadback": true,
+    "noPythonParseImportOrRun": true,
+    "definitions": 28,
+    "explicitReadSites": 2,
+    "mutationOrProcessCallSites": 0,
+    "independentCompleteSourceMapJoin": true,
+    "selfReview": "Complete authored body read; exact source map count/bytes and largest row checked in pure V8. No artificial behavior test or host run was performed. Root's concrete first-read WORK replacement finding is preserved and closed by three exact literal edits with a full inverse. The actual file-open and final named lineages are also joined to that registered root through a second exact three-edit inverse."
+  },
+  "originalGates": {
+    "rootFloorBytes": 2147483648,
+    "developmentFloorBytes": 536870912,
+    "rootAdmissionReserveBytes": 33554432,
+    "ownedOutputCapBytes": 671088640,
+    "sharedCacheGrowthCapBytes": 536870912,
+    "mainSeconds": 900,
+    "finalSeconds": 90,
+    "outerSeconds": 1050,
+    "allUnchanged": true
+  },
+  "remaining": [
+    "Independent source peer of this new physical callback body.",
+    "Concrete aggregate owner integration, complete current external input admission, successful GNU5 portable consumer, exact os/user delta, actual cache release and current capacity.",
+    "All 56 behavioral events remain NOT_RUN; no installed map or W3 SDK894 adoption."
+  ],
+  "preservedOriginalContract": {
+    "gitBlob": "c7d65a6e162e1a55ba87eac5cecdad1682cc6ad5",
+    "bytes": 7341,
+    "sha256": "779bc76fba2d245a03973d3f9aa42c8916eb84f538cd1a4bac89a348180f077d"
+  },
+  "workRootCorrection": {
+    "gitBlob": "8b7b26c6874e1d6e841128cec284c79563fdcc27",
+    "bytes": 3990,
+    "sha256": "a41958b8b5c77f9454c8de02388185eb99c93000ad701f40d5a150032eb5dff5"
+  },
+  "previousWORKContract": {
+    "gitBlob": "3bc58b14266cb4e5056570c48cb94af171438170",
+    "bytes": 8169,
+    "sha256": "98244bbc7d3705d7913efadb1e17ddbb6631087c20393c962e4c22b47ee5b6f0"
+  },
+  "workOpenLineageCorrection": {
+    "gitBlob": "e1ff765d85858318f440e7b69498639158075970",
+    "bytes": 3028,
+    "sha256": "e74a000eb6766a5304926269d26198799f4b2a6650203c8c8b0377d5570e02b2"
+  }
+}
