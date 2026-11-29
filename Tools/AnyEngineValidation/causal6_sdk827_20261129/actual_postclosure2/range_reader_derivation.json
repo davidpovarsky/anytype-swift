@@ -1,0 +1,107 @@
+{
+  "schema": "pinkha-root-postclosure2-known-output-range-reader-derivation-v1",
+  "predecessorGitBlob": "494b149b4367fa81a4cac5aca2aab33f4e937690",
+  "edits": [
+    [
+      "        need(meta(os.fstat(leaf))==before,\"source before/open equality\")",
+      "        need(meta(os.fstat(leaf))==before and before==spec[\"metadata11\"],\"source before/open exact original full11\")\n        offset,count=spec[\"offset\"],spec[\"count\"]\n        need(type(offset) is int and type(count) is int and 0<=offset and 0<count<=262144 and offset+count<=size,\"exact finite original-output range\")\n        need(os.lseek(leaf,offset,os.SEEK_SET)==offset,\"exact range seek\")"
+    ],
+    [
+      "        while True:\n            check()\n            chunk=os.read(leaf,min(65536,size-len(data)+1))\n            if not chunk: break\n            data+=chunk;R[\"payloadBytesRead\"]+=len(chunk)\n            need(len(data)<=size and R[\"payloadBytesRead\"]<=524288,\"aggregate/source grew\")\n        need(len(data)==size,\"short source\")",
+      "        while len(data)<count:\n            check()\n            chunk=os.read(leaf,min(65536,count-len(data)))\n            need(bool(chunk),\"short exact original-output range\")\n            data+=chunk;R[\"payloadBytesRead\"]+=len(chunk)\n            need(len(data)<=count and R[\"payloadBytesRead\"]<=524288,\"aggregate/range grew\")\n        need(len(data)==count,\"short range\")"
+    ],
+    [
+      "        data.decode(\"utf-8\",errors=\"strict\")\n        sha=hashlib.sha256(data).hexdigest()\n        if spec[\"sha256\"] is not None: need(sha==spec[\"sha256\"],\"expected source hash\")",
+      "        sha=hashlib.sha256(data).hexdigest()\n        # Per-range integrity; whole expected source hash is mandatory in Root reassembly."
+    ],
+    [
+      "\"sourceBytes\":len(data),\"sourceSHA256\":sha,\"sourceGitBlob\":hashlib.sha1(b\"blob \"+str(len(data)).encode()+b\"\\0\"+data).hexdigest(),\"sourceUTF8\":data.decode(\"utf-8\",errors=\"strict\")",
+      "\"sourceBytes\":size,\"sourceExpectedSHA256\":spec[\"sha256\"],\"offset\":offset,\"rangeBytes\":len(data),\"rangeSHA256\":sha,\"rangeBase64\":base64.b64encode(data).decode(\"ascii\")"
+    ],
+    [
+      "\"expectedBytesAndHashEqual\":spec[\"bytes\"] is not None",
+      "\"expectedSourceBytesEqual\":spec[\"bytes\"] is not None,\"wholeSourceHashQualificationPendingRootReassembly\":True"
+    ]
+  ],
+  "exactKnownRanges": [
+    {
+      "name": "primary",
+      "gitBlob": "e4e15bc5a3498b7da8547eae852a74077acad2a9",
+      "bytes": 641591,
+      "sha256": "aadb64c5f83e2492cccb3dc9bf99fc2fee1d07fd1edc878e137a7aa8eece32f6",
+      "ranges": [
+        {
+          "offset": 0,
+          "bytes": 262144,
+          "sha256": "e250f7567a82ec78974e566059084840f7b4963e9a0ef6e3e91ebf60dea68a17"
+        },
+        {
+          "offset": 262144,
+          "bytes": 262144,
+          "sha256": "654b28f5d0913e296c3128561b65487d4a503031faa5e8b9a68e4b45580607d9"
+        },
+        {
+          "offset": 524288,
+          "bytes": 117303,
+          "sha256": "581fa1fdb6fe33b8bbf2c27e03ffabcd8c9cac0bd36a1692f71abb25fd7ab034"
+        }
+      ],
+      "metadata11": [
+        "2049",
+        "2905398",
+        "33152",
+        "0",
+        "0",
+        "1",
+        "641591",
+        "1256",
+        "1795955124058938367",
+        "1795955124058938367",
+        "1795955124058938367"
+      ],
+      "wholeJoined": true
+    },
+    {
+      "name": "terminal",
+      "gitBlob": "48bcdfe924e13dc8234e2aba8429d9232e6a1a39",
+      "bytes": 3284,
+      "sha256": "9e2a34c0a8f43e5b3fe0f060e60508ef9648d98c999790a82ea678fb9e9dcde9",
+      "ranges": [
+        {
+          "offset": 0,
+          "bytes": 3284,
+          "sha256": "9e2a34c0a8f43e5b3fe0f060e60508ef9648d98c999790a82ea678fb9e9dcde9"
+        }
+      ],
+      "metadata11": [
+        "2049",
+        "2905399",
+        "33152",
+        "0",
+        "0",
+        "1",
+        "3284",
+        "8",
+        "1795955124409940435",
+        "1795955124409940435",
+        "1795955124409940435"
+      ],
+      "wholeJoined": true
+    }
+  ],
+  "unchangedBounds": {
+    "seconds": 10,
+    "addressSpace": 134217728,
+    "CPU": [
+      3,
+      4
+    ],
+    "FD": 32,
+    "FSIZE": 0,
+    "aggregate": 524288,
+    "rawOutput": 1048576,
+    "frame": 102400
+  },
+  "wholeRootReassemblyMandatory": true,
+  "runtimeReplayed": false
+}

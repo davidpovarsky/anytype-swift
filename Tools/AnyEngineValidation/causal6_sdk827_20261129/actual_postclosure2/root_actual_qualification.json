@@ -1,0 +1,523 @@
+{
+  "schema": "pinkha-root-causal6-postclosure2-original-result-qualification-v1",
+  "status": "QUALIFIED_SEPARATE_DELAYED_RETAINED_CAUSAL6_AUDIT_ORIGINAL_TWO_FAILURES_PRESERVED",
+  "scope": "Six exact existing causal-window parent results are now qualified by a separate successful retained-product/source/current-lifetime audit. No Go/test/binary was run again. This does not complete all T2/native/Swift or original-end historical input sampling.",
+  "newOriginalJob": {
+    "id": "job_a856097191fd",
+    "status": "succeeded",
+    "exitCode": 0,
+    "startedAt": "2026-11-29T12:24:49.527909+00:00",
+    "finishedAt": "2026-11-29T12:25:24.792873+00:00",
+    "durationSeconds": 35.26,
+    "outerSeconds": 150,
+    "nontruncated": true,
+    "error": null
+  },
+  "originals": [
+    {
+      "name": "original-job",
+      "gitBlob": "3402c65540debe20dc817458534a5dfc53556485",
+      "bytes": 4911,
+      "sha256": "18c997d24100d242a60dc8f4a0d74172e4a79af909551bafc84b495850dd9cb9"
+    },
+    {
+      "name": "original-stdout",
+      "gitBlob": "1f588cd0c97584ae5ed7dd38612139f1c1f67804",
+      "bytes": 4158,
+      "sha256": "3ca029954f6ca4988a908ed5782375c4b1c456a81a6439eaa3329e9c58db7f16"
+    },
+    {
+      "name": "receipt",
+      "gitBlob": "e4e15bc5a3498b7da8547eae852a74077acad2a9",
+      "bytes": 641591,
+      "sha256": "aadb64c5f83e2492cccb3dc9bf99fc2fee1d07fd1edc878e137a7aa8eece32f6"
+    },
+    {
+      "name": "terminal",
+      "gitBlob": "48bcdfe924e13dc8234e2aba8429d9232e6a1a39",
+      "bytes": 3284,
+      "sha256": "9e2a34c0a8f43e5b3fe0f060e60508ef9648d98c999790a82ea678fb9e9dcde9"
+    }
+  ],
+  "installation": {
+    "gitBlob": "8b925e04a5131a4323a88819882f8748bfc6b728",
+    "bytes": 5868,
+    "sha256": "78cf6bd02508c9aad805d5698de026473ef46d8ca0b38c02faef2e27c6cc8ead"
+  },
+  "sourceQualification": {
+    "gitBlob": "1079a9b21272242c720fed5987ccb09ad7fbcee2",
+    "bytes": 16496,
+    "sha256": "1c5893ef548171d730fd050453f5f08f410fff3c0a6ff72403dcfb3bd8f8ec97"
+  },
+  "sourceCarrier": {
+    "branch": "codex/chatgpt-wave15-w1-causal6-sdk827-20261129",
+    "source": "1e5abeed12dac772f96d76948eeb3661debdd847",
+    "evidence": "48908618519997b6774dde6c6aa5f8aa9e0771e3"
+  },
+  "checks": {
+    "originalNewJobSucceededZeroExit": true,
+    "exactOriginalFinalStdout": true,
+    "primaryCandidateNotRelabeled": true,
+    "terminalCandidateNotRelabeled": true,
+    "wholePrimaryTerminalRanges": true,
+    "terminalPrimaryJoin": true,
+    "currentOwnerSourcePins": true,
+    "all2141Inputs": true,
+    "all683CurrentMetadata": true,
+    "all401RequiredWholeBodies": true,
+    "all369RetainedProofs": true,
+    "full371FinalReadback": true,
+    "originalFullTraceCardinality": true,
+    "actualCompleteCompilation": true,
+    "defaultVetScope": true,
+    "all191ExactEmissions": true,
+    "onlySevenIdenticalCompilerRepeats": true,
+    "sixExactParentPasses": true,
+    "originalBoundaryReused": true,
+    "currentRetainedBinaryWholeJoin": true,
+    "prior314PathsPreserved": true,
+    "originalFailuresRemainFailed": true,
+    "noOriginalCompletionHashInvented": true,
+    "finalFDNamespaces": true,
+    "unchangedFinalLiveResources": true,
+    "noNewWorkload": true,
+    "noMutation": true,
+    "noBroaderGrant": true
+  },
+  "acceptedParents": [
+    "TestNativeCausalWindowKeepsForeignParentIdentity",
+    "TestNativeCausalWindowRejectsIncompleteOrForgedJoins",
+    "TestNativeCausalWindowConcurrentEditorBehindForeignNode",
+    "TestNativeCausalWindowPermanentDeleteBehindForeignNode",
+    "TestNativeCausalWindowCannotInventActivationAncestry",
+    "TestNativeCausalWindowTransactionInputClosureAndBounds"
+  ],
+  "actualTestArgv": [
+    "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265/b001/structural.test",
+    "-test.paniconexit0",
+    "-test.v=test2json",
+    "-test.count=1",
+    "-test.parallel=1",
+    "-test.timeout=1m0s",
+    "-test.run=^(TestNativeCausalWindowKeepsForeignParentIdentity|TestNativeCausalWindowRejectsIncompleteOrForgedJoins|TestNativeCausalWindowConcurrentEditorBehindForeignNode|TestNativeCausalWindowPermanentDeleteBehindForeignNode|TestNativeCausalWindowCannotInventActivationAncestry|TestNativeCausalWindowTransactionInputClosureAndBounds)$"
+  ],
+  "counts": {
+    "originalJSON": 1791,
+    "toolCommands": 460,
+    "compiledPackages": 189,
+    "compiledGo": 1263,
+    "metadataGo": 1264,
+    "assembled": 60,
+    "vet": 176,
+    "importcfg": 191,
+    "requiredBodies": 401,
+    "generatedMetadata": 683,
+    "generatedDirectories": 191,
+    "proofs": 369,
+    "fullFinalReadbacks": 371,
+    "currentInputs": 2141,
+    "protectedPriorPaths": 314
+  },
+  "fullSourceAndArtifactCustody": [
+    {
+      "name": "primary",
+      "gitBlob": "e4e15bc5a3498b7da8547eae852a74077acad2a9",
+      "bytes": 641591,
+      "sha256": "aadb64c5f83e2492cccb3dc9bf99fc2fee1d07fd1edc878e137a7aa8eece32f6",
+      "ranges": [
+        {
+          "offset": 0,
+          "bytes": 262144,
+          "sha256": "e250f7567a82ec78974e566059084840f7b4963e9a0ef6e3e91ebf60dea68a17"
+        },
+        {
+          "offset": 262144,
+          "bytes": 262144,
+          "sha256": "654b28f5d0913e296c3128561b65487d4a503031faa5e8b9a68e4b45580607d9"
+        },
+        {
+          "offset": 524288,
+          "bytes": 117303,
+          "sha256": "581fa1fdb6fe33b8bbf2c27e03ffabcd8c9cac0bd36a1692f71abb25fd7ab034"
+        }
+      ],
+      "metadata11": [
+        "2049",
+        "2905398",
+        "33152",
+        "0",
+        "0",
+        "1",
+        "641591",
+        "1256",
+        "1795955124058938367",
+        "1795955124058938367",
+        "1795955124058938367"
+      ],
+      "wholeJoined": true
+    },
+    {
+      "name": "terminal",
+      "gitBlob": "48bcdfe924e13dc8234e2aba8429d9232e6a1a39",
+      "bytes": 3284,
+      "sha256": "9e2a34c0a8f43e5b3fe0f060e60508ef9648d98c999790a82ea678fb9e9dcde9",
+      "ranges": [
+        {
+          "offset": 0,
+          "bytes": 3284,
+          "sha256": "9e2a34c0a8f43e5b3fe0f060e60508ef9648d98c999790a82ea678fb9e9dcde9"
+        }
+      ],
+      "metadata11": [
+        "2049",
+        "2905399",
+        "33152",
+        "0",
+        "0",
+        "1",
+        "3284",
+        "8",
+        "1795955124409940435",
+        "1795955124409940435",
+        "1795955124409940435"
+      ],
+      "wholeJoined": true
+    }
+  ],
+  "finalInputAudit": {
+    "allCurrentFull11Exact": true,
+    "generatedDirectories": 191,
+    "generatedFiles": 683,
+    "historicalCompletionHashesInvented": false,
+    "oldPIDProbes": 0,
+    "originalArtifacts": 6,
+    "originalDirectories": 2,
+    "phase": "after complete separate evidence readback",
+    "priorFailedAuditFinalLifetimeCompleted": false,
+    "priorFailedAuditMetadataPaths": 314,
+    "sourceAudit": {
+      "allElevenFieldsExact": true,
+      "controlCount": 12,
+      "inputs": 2141,
+      "optionalAbsences": 1,
+      "phase": "after complete separate evidence readback",
+      "sourcePayloadBytesRehashed": 0
+    }
+  },
+  "finalResources": {
+    "MemAvailableBytes": 3581251584,
+    "combinedBytes": 263711928,
+    "newChildren": 0,
+    "newOwnerRSSBytes": 53231616,
+    "oldPIDProbes": 0,
+    "rootChargedBytes": 13332480,
+    "rootFreeBytes": 1291276288,
+    "seconds": 35.14293176494539,
+    "tmpfsAvailableBytes": 851902464,
+    "tmpfsAvailableInodes": 1282946,
+    "tmpfsChargedBytes": 210480312,
+    "tmpfsEntries": 3141
+  },
+  "originalFailures": [
+    {
+      "exitCode": 1,
+      "failure": "RuntimeError: only frozen package identities in actual Go events",
+      "job": "cf40f84ca4675560c17211b872d070a5568f1d53",
+      "jobID": "job_a3616a27a2e1",
+      "methodAcceptanceFromOriginalController": false,
+      "normalGoCommandExitCode": 0,
+      "originalPrimaryProduced": false,
+      "originalTerminalCandidateProduced": false,
+      "status": "failed",
+      "stdout": {
+        "bytes": 653,
+        "gitBlob": "d59bbdea2a03f884f979dbdda4625a205f388b13",
+        "sha256": "b025d2710f95c06661c20a3cf52665eee874cceececf3f8001a9ad25ae793c1d"
+      }
+    },
+    {
+      "allPriorAllocationChargedInUnchangedAggregate": true,
+      "failure": "RuntimeError: closed unique actual imported package",
+      "jobExitCode": 1,
+      "jobID": "job_6744e64e17cc",
+      "jobStatus": "failed",
+      "otherPriorProofMetadataScope": "Current full11 protection; no invented prior completed hash audit.",
+      "primaryProduced": false,
+      "priorFailure": {
+        "bytes": 31579,
+        "metadata": [
+          2049,
+          2904951,
+          33152,
+          0,
+          0,
+          1,
+          31579,
+          64,
+          "1795952481961402547",
+          "1795952481961402547",
+          "1795952481961402547"
+        ],
+        "path": "/var/lib/pinkha-w1-causal6-component-20261129-attempt2-postclosure1/terminal-failure.json",
+        "sha256": "284ab750f352b504cd25e08194ebca57d8f29067bd176c9ce161907b23e07065"
+      },
+      "priorFinalLifetimeAuditCompleted": false,
+      "protectedDirectories": 3,
+      "protectedFiles": 311,
+      "protectedMetadataPaths": 314,
+      "protectedRoots": [
+        "/var/lib/pinkha-w1-causal6-component-20261129-postclosure-preparation1",
+        "/var/lib/pinkha-w1-causal6-component-20261129-attempt2-postclosure1"
+      ],
+      "sourceAndFailureOriginalsPreserved": true,
+      "sourceMetadataReusedFromExactInstallation": true,
+      "terminalCandidateProduced": false
+    }
+  ],
+  "transport": {
+    "originalWholeFrameAttempt": {
+      "returncode": 1,
+      "durationSeconds": 0.18,
+      "error": "RuntimeError: complete output bound",
+      "workloadRerun": false,
+      "preserved": true
+    },
+    "successfulRangeOriginals": [
+      {
+        "index": 0,
+        "duration": 0.08,
+        "returncode": 0,
+        "rawFrameSHA256": "e8568328e28e50224aed6b43322dcf6f3c97805a3e9bc7f33189cd4ffb52e58d",
+        "gzipCRCAndLengthVerified": true
+      },
+      {
+        "index": 1,
+        "duration": 0.07,
+        "returncode": 0,
+        "rawFrameSHA256": "9da5300adda8af71ce60c89cc096d834dd35cb09b55b79677c3166571fdcb5d9",
+        "gzipCRCAndLengthVerified": true
+      },
+      {
+        "index": 2,
+        "duration": 0.2,
+        "returncode": 0,
+        "rawFrameSHA256": "73d73dcedb52cd203274697bfa62b98ffe2ce98efd8b043bbfcfada7fcca7534",
+        "gzipCRCAndLengthVerified": true
+      }
+    ],
+    "allCurrentMetadataMatchesOriginalNewResult": true,
+    "rawOriginalNanosecondIntegersUnmodified": true,
+    "rootDidNotReplayOwnerProofReadbacks": "The successful owner itself reread all371 retained artifacts. Root independently retrieved the complete primary and terminal and joined their original output pins; the369 proof bodies remain in the exclusive Oracle output."
+  },
+  "limits": [
+    "New hashes describe delayed present observations, not invented original Go end hashes.",
+    "No hermetic resolver/analyzer-I/O claim, ignored analyzer byte claim, Cgo/runtime/compiler capacity or future Native grant.",
+    "All original source/failed outputs/retained accounts remain intact. No broad baseline suite replay."
+  ],
+  "manifestMembers": [
+    {
+      "name": "admission_source.py",
+      "gitBlob": "8285e2455415bf30ee2956ebd937491809a3a43c",
+      "bytes": 1378,
+      "sha256": "96185db35a27b7ccae6680adf63184864765aa5a5978af0abf2978fa6775269d"
+    },
+    {
+      "name": "bootstrap_inverse.json",
+      "gitBlob": "91d1b7e27a07aae0bb00d83623710402516cc1a8",
+      "bytes": 5891,
+      "sha256": "ee140ba4675f338732f2ccd14ef56189c7a653c4d3e91162ee025f9983ff1cac"
+    },
+    {
+      "name": "isolated_bootstrap.py",
+      "gitBlob": "88d5c0d150ad2f42783e98c6e93bf1c8598e12a8",
+      "bytes": 4336,
+      "sha256": "d93c6345818114bff7f9bcea25d45d0a2eb19f0fc86b26cdb1d468fc775c37fd"
+    },
+    {
+      "name": "isolated_bootstrap.sh",
+      "gitBlob": "a5eef076232e7f58ed633d2d7a485a94288d7310",
+      "bytes": 4431,
+      "sha256": "40dffb623049ad9433766f76fd66622ee6e40800bbf01c7b0c32a970d4409ff8"
+    },
+    {
+      "name": "original_admission_stdout.json",
+      "gitBlob": "b8040239bdb26542618d1f1cedb6034852894d31",
+      "bytes": 296,
+      "sha256": "dd76ac2fa20a779b92a7954ba048163f3f1899c0d85fa25bfbca7c43cad39d46"
+    },
+    {
+      "name": "original_admission_tool.json",
+      "gitBlob": "948ca1bea798ee482f7d358e65d15878d3acfe13",
+      "bytes": 694,
+      "sha256": "93dcf5e5cae521172e767e6328b0679efe677432cdc2cec685b0d2f23795492c"
+    },
+    {
+      "name": "original_bounded_transport_failure_source.py",
+      "gitBlob": "b926a39e2421cda7d921b484e5fe0f767ae88cf7",
+      "bytes": 6375,
+      "sha256": "d101979ac7c6d97efc07e42a908aefe75fd9e65a8af63973813a027a2ed25a8a"
+    },
+    {
+      "name": "original_bounded_transport_failure_stdout.txt",
+      "gitBlob": "e27260d0d73aa768a6dfe2d20813b2639c34b789",
+      "bytes": 706,
+      "sha256": "3acc008ddc692d70222b9ba634de3f592429ddc63276c52c72e75afc5e9aad27"
+    },
+    {
+      "name": "original_bounded_transport_failure_tool.json",
+      "gitBlob": "69c71ae86d73f1714028830bef8c2e9e27c7755e",
+      "bytes": 1156,
+      "sha256": "a7e40efb002234291d974c72a43023c1c637cf5894c85db89cb37065054cd3d9"
+    },
+    {
+      "name": "original_installation_stdout.json",
+      "gitBlob": "58f61e64d5fcd8310be6918cd9148447e4085c7b",
+      "bytes": 2820,
+      "sha256": "41550131e521048828f7003168f14168ab961b30e4313ebec0dd3d54f739e6b6"
+    },
+    {
+      "name": "original_installation_tool.json",
+      "gitBlob": "546adc64acebbab00574d00461bae37f6f6bc5f4",
+      "bytes": 3225,
+      "sha256": "38b63bd1cef34f281edd59ab289a6dcbbd15997726be79276dfb606cfe9c7ba1"
+    },
+    {
+      "name": "original_range0_stdout.json",
+      "gitBlob": "4b833f0d6b322e71d5d047c6b8a816eabe769a3b",
+      "bytes": 95403,
+      "sha256": "d467554f920fdeb356e39fe37bd186a5361a160563de092032c99195b6f7d6a0"
+    },
+    {
+      "name": "original_range0_tool.json",
+      "gitBlob": "222e55eb54e2827a63cddacd91be428b5abc3f01",
+      "bytes": 95801,
+      "sha256": "2d4ddbaa9ce58e67ce4c89c73fd33fc0f9ba029bb5043ef16c8fcd833bb75705"
+    },
+    {
+      "name": "original_range1_stdout.json",
+      "gitBlob": "6336b69620ad88aff4a2bbb255d85022bf0f6074",
+      "bytes": 85487,
+      "sha256": "fd468752d0c848f630c06b771b40a39b9493979268dd5caf6d67c593b5e06025"
+    },
+    {
+      "name": "original_range1_tool.json",
+      "gitBlob": "faf47e277aed70620e05fe465bcef310ab96af8d",
+      "bytes": 85885,
+      "sha256": "3e511dc134fc12424d7f01fb17bc5288381b89e383cbf224701c92941b9138ee"
+    },
+    {
+      "name": "original_range2_stdout.json",
+      "gitBlob": "0d74cf7ad393cd0fee66c0edaccc09adf3fa508a",
+      "bytes": 43511,
+      "sha256": "1ebfc4555b4bd8d1f134e455b8b3318a9412a0dc08dc4a2ca754eef8d6a468e3"
+    },
+    {
+      "name": "original_range2_tool.json",
+      "gitBlob": "f3cb18834a0abaad40522ad40e14b335b70cc751",
+      "bytes": 43908,
+      "sha256": "a8dd6a6ba93ed6baac487eefa0ed74588ea9ba55630b49ea89b15642cc018e20"
+    },
+    {
+      "name": "original_runtime_dispatch.json",
+      "gitBlob": "de61fbc81d4ee7c482a14f19987f98518ab1e9e3",
+      "bytes": 751,
+      "sha256": "a79ca5116288c324e1dcad59f25522303299f3c10c440bfe14cd71bf5880fbd7"
+    },
+    {
+      "name": "original_runtime_job.json",
+      "gitBlob": "3402c65540debe20dc817458534a5dfc53556485",
+      "bytes": 4911,
+      "sha256": "18c997d24100d242a60dc8f4a0d74172e4a79af909551bafc84b495850dd9cb9"
+    },
+    {
+      "name": "original_runtime_stdout.json",
+      "gitBlob": "1f588cd0c97584ae5ed7dd38612139f1c1f67804",
+      "bytes": 4158,
+      "sha256": "3ca029954f6ca4988a908ed5782375c4b1c456a81a6439eaa3329e9c58db7f16"
+    },
+    {
+      "name": "original_transfer_tool.json",
+      "gitBlob": "b394b609de86396ba2b49508ca3bf4ee0ca03295",
+      "bytes": 286,
+      "sha256": "9cb579b7c22b39a8532ca27450cc8999755b9c09d1980873e42cc42a0557b18e"
+    },
+    {
+      "name": "original_upload_metadata_stdout.json",
+      "gitBlob": "1285f5464826700177e28c060b8444c6808d5dea",
+      "bytes": 1517,
+      "sha256": "f2b0647ecf54cc49987eb98c2fa9df9fdbd1bd37babfe610987b6a311538eb19"
+    },
+    {
+      "name": "original_upload_metadata_tool.json",
+      "gitBlob": "9d09ca9def892e9a08669c2c84373b39810369a0",
+      "bytes": 2120,
+      "sha256": "5ebea788c088943091b10d65815f8f2e41337f340c668893c36b5a9602a131a9"
+    },
+    {
+      "name": "range0_decoded.json",
+      "gitBlob": "286a44e034b02b89cf75f478cbdd805213e236b9",
+      "bytes": 351084,
+      "sha256": "e8568328e28e50224aed6b43322dcf6f3c97805a3e9bc7f33189cd4ffb52e58d"
+    },
+    {
+      "name": "range0_source.py",
+      "gitBlob": "135c6bc9639dfda2ed80a35bb0611355f3a10353",
+      "bytes": 6534,
+      "sha256": "d5b2222479d13a9299a0fce3bf0b3b4c903e23873837b3f357684d3dc74c195f"
+    },
+    {
+      "name": "range1_decoded.json",
+      "gitBlob": "87b5fb8869463a0ea05ae9d3d9a0f8a9f6bd810e",
+      "bytes": 351091,
+      "sha256": "9da5300adda8af71ce60c89cc096d834dd35cb09b55b79677c3166571fdcb5d9"
+    },
+    {
+      "name": "range1_source.py",
+      "gitBlob": "57a5f7a5b2723d6f51241e9fd4cf23f88305e0ff",
+      "bytes": 6539,
+      "sha256": "f0d0850e31fdd4c3904ac9ad4fba8d28d709bf81c6b9dc3a2881b4115b4620bb"
+    },
+    {
+      "name": "range2_decoded.json",
+      "gitBlob": "b386f3ad7824e0b91aa1e5622f4ea4d42b900a5c",
+      "bytes": 163529,
+      "sha256": "73d73dcedb52cd203274697bfa62b98ffe2ce98efd8b043bbfcfada7fcca7534"
+    },
+    {
+      "name": "range2_source.py",
+      "gitBlob": "478c40afa33392b30ab546abebc146beed9da43c",
+      "bytes": 7115,
+      "sha256": "8ea45d9dcc1c97d7d0c887a7915d60c1b83905189310631101ab4b5d832a309a"
+    },
+    {
+      "name": "range_reader_derivation.json",
+      "gitBlob": "1d546b98fda8338aad92d7fbfdf520ad0376aecc",
+      "bytes": 4367,
+      "sha256": "6102311fc8251d14348931e507d5563a0f72f011f1feee99539963a87b0fd08b"
+    },
+    {
+      "name": "receipt.json",
+      "gitBlob": "e4e15bc5a3498b7da8547eae852a74077acad2a9",
+      "bytes": 641591,
+      "sha256": "aadb64c5f83e2492cccb3dc9bf99fc2fee1d07fd1edc878e137a7aa8eece32f6"
+    },
+    {
+      "name": "root_installation_qualification.json",
+      "gitBlob": "8b925e04a5131a4323a88819882f8748bfc6b728",
+      "bytes": 5868,
+      "sha256": "78cf6bd02508c9aad805d5698de026473ef46d8ca0b38c02faef2e27c6cc8ead"
+    },
+    {
+      "name": "terminal-candidate.json",
+      "gitBlob": "48bcdfe924e13dc8234e2aba8429d9232e6a1a39",
+      "bytes": 3284,
+      "sha256": "9e2a34c0a8f43e5b3fe0f060e60508ef9648d98c999790a82ea678fb9e9dcde9"
+    },
+    {
+      "name": "upload_metadata_source.py",
+      "gitBlob": "caf3f42db45c89454cab55b24a4f680cdf0f1176",
+      "bytes": 3160,
+      "sha256": "04dd1b357e9d6125f6aa9517f2377bdd9822509d09094b713891ae86ff02c73f"
+    }
+  ]
+}

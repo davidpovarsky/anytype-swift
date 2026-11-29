@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_cedc3f54dff24e3b95d655695f7974e3/read_postclosure2_receipts.py", line 91, in <module>
+    need(len(raw)<=1048576 and len(frame)<=102400,"complete output bound")
+  File "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_cedc3f54dff24e3b95d655695f7974e3/read_postclosure2_receipts.py", line 18, in need
+    if not v: raise RuntimeError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: complete output bound

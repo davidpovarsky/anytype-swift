@@ -1,0 +1,45 @@
+import sys
+sys.dont_write_bytecode=True
+import os,stat,json,time,resource,signal
+P="/var/lib/sentinelx/uploads/pinkha-w1-causal6-postclosure-20261129-transfer2/install_causal6_postclosure2.py"
+resource.setrlimit(resource.RLIMIT_AS,(67108864,67108864))
+resource.setrlimit(resource.RLIMIT_CPU,(2,3))
+resource.setrlimit(resource.RLIMIT_NOFILE,(32,32))
+resource.setrlimit(resource.RLIMIT_FSIZE,(0,0))
+START=time.monotonic()
+FDS=[]
+ROWS=[]
+def need(v,s):
+ if not v:raise RuntimeError(s)
+def ident(s):return [str(x) for x in (s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_nlink,s.st_size,s.st_blocks,s.st_atime_ns,s.st_mtime_ns,s.st_ctime_ns)]
+def check():need(time.monotonic()-START<10,"ten-second bound")
+def alarm(n,f):raise TimeoutError("ten-second bound")
+signal.signal(signal.SIGALRM,alarm);signal.setitimer(signal.ITIMER_REAL,10)
+R={"schema":"pinkha-fixed-upload-path-metadata-v1","path":P,"status":"FAIL","payloadBytesRead":0,"children":0,"targetWrites":0}
+try:
+ need(os.uname().nodename=="torah-social" and os.geteuid()==0,"fixed Oracle")
+ flags=os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC
+ d=os.open("/",flags);FDS.append(d);root=ident(os.fstat(d));need(root[:5]==["2049","2","16877","0","0"],"ROOT owner")
+ path=""
+ ROWS.append({"path":"/","fullMetadata11":root})
+ for part in P.split("/")[1:-1]:
+  check();before=ident(os.stat(part,dir_fd=d,follow_symlinks=False));need(stat.S_ISDIR(int(before[2])),"physical directory")
+  q=os.open(part,flags,dir_fd=d);FDS.append(q);need(ident(os.fstat(q))==before and ident(os.stat(part,dir_fd=d,follow_symlinks=False))==before,"directory before/open/path")
+  path+="/"+part;ROWS.append({"path":path,"fullMetadata11":before});d=q
+ name=P.rsplit("/",1)[1];before=ident(os.stat(name,dir_fd=d,follow_symlinks=False))
+ need(stat.S_ISREG(int(before[2])) and before[5:7]==["1","569514"],"regular exact length one link")
+ f=os.open(name,os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC|os.O_NONBLOCK,dir_fd=d);FDS.append(f)
+ need(ident(os.fstat(f))==before and ident(os.stat(name,dir_fd=d,follow_symlinks=False))==before,"leaf before/open/after")
+ for i,row in enumerate(ROWS):
+  check();now=ident(os.fstat(FDS[i]));need(now[:5]==row["fullMetadata11"][:5],"owner unchanged")
+  if i:need(ident(os.stat(row["path"].rsplit("/",1)[1],dir_fd=FDS[i-1],follow_symlinks=False))==now,"name descriptor equality")
+ need(ident(os.fstat(d))==ROWS[-1]["fullMetadata11"],"exclusive parent full11")
+ need(ident(os.fstat(f))==before and ident(os.stat(name,dir_fd=d,follow_symlinks=False))==before,"leaf final full11")
+ R.update(status="METADATA_OBSERVED_NO_PAYLOAD_OR_EXECUTION",ancestors=ROWS,leaf=before,allLifetimeChecksPassed=True)
+except BaseException as e:R["error"]=type(e).__name__+": "+str(e)[:1000]
+finally:
+ while FDS:os.close(FDS.pop())
+R["allOwnedDescriptorsClosed"]=True;R["seconds"]=time.monotonic()-START
+raw=json.dumps(R,sort_keys=True,separators=(",",":"))+"\n";need(len(raw.encode())<=65536,"bounded output");check();sys.stdout.write(raw);sys.stdout.flush();check()
+signal.setitimer(signal.ITIMER_REAL,0)
+raise SystemExit(0 if R["status"]=="METADATA_OBSERVED_NO_PAYLOAD_OR_EXECUTION" else 1)
