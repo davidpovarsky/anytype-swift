@@ -1,0 +1,164 @@
+{
+  "actualAvailableRAMBefore": 2863583232,
+  "actualFreeBytesBefore": 3886317568,
+  "allKnownGroupsClosed": true,
+  "artifactFilesWritten": 0,
+  "assetUploadAttempts": 0,
+  "availableRAMAfter": 2968670208,
+  "boundPlan": {
+    "bytes": 1610,
+    "path": "/var/lib/pinkha-accepted-swift-tools-ram-transfer-20261129-1/run-plan.original.json",
+    "sha256": "c8eed5cf38c8fd9611ac0d1c60b1379b23d25c3c8a3748483128d01a8b60d5f7"
+  },
+  "elapsedSeconds": 1.7549511203542352,
+  "executedSource": {
+    "bytes": 23288,
+    "path": "/var/lib/pinkha-accepted-swift-tools-ram-transfer-20261129-1/receive_and_upload.executed.py",
+    "sha256": "3a1b9dc373db834944fb8702f4f40454efe4d528f33f52ed053cdb5ed0e9e79c"
+  },
+  "finishedUnix": 1795984700.8504808,
+  "firstFailure": {
+    "message": "complete_owned_child_exit_zero",
+    "type": "ValueError"
+  },
+  "freeBytesAfter": 3886227456,
+  "macFilesCreated": 0,
+  "minimumAvailableRAMBytes": 2779697152,
+  "minimumFreeBytes": 3886235648,
+  "nativeBuilds": 0,
+  "peakOwnedAllocatedBytes": 188416,
+  "plan": {
+    "bytes": 1610,
+    "path": "/var/lib/pinkha-accepted-swift-tools-ram-transfer-20261129-prepared1/run-plan.bound.json",
+    "sha256": "c8eed5cf38c8fd9611ac0d1c60b1379b23d25c3c8a3748483128d01a8b60d5f7"
+  },
+  "requests": [
+    {
+      "allKnownGroupsClosed": true,
+      "argv": [
+        "/usr/sbin/runuser",
+        "-u",
+        "ubuntu",
+        "--",
+        "/usr/local/bin/gh",
+        "api",
+        "repos/davidpovarsky/anytype-swift/releases/462644768"
+      ],
+      "closureObserved": true,
+      "closureRecord": {
+        "bytes": 1490,
+        "path": "/var/lib/pinkha-accepted-swift-tools-ram-transfer-20261129-1/draft-before/closure.json",
+        "sha256": "b57efc23cc547c0ecf621069428ae4339d1ca2be94e88e58a29bbcab1bf9e96f"
+      },
+      "directChildReturnCode": 0,
+      "elapsedSeconds": 0.46604457776993513,
+      "process": {
+        "pgid": 1559736,
+        "pid": 1559736
+      },
+      "returncode": 0,
+      "role": "draft-before",
+      "signals": [],
+      "startedRecord": {
+        "bytes": 345,
+        "path": "/var/lib/pinkha-accepted-swift-tools-ram-transfer-20261129-1/draft-before/started.json",
+        "sha256": "3ea60973a93f3fc5bf2c5c16460bc5248bdf7c9d01ca2880d0adfd0f3d694658"
+      },
+      "startedUnix": 1795984699.1087043,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderrBytes": 0,
+      "stderrOriginal": {
+        "bytes": 0,
+        "path": "/var/lib/pinkha-accepted-swift-tools-ram-transfer-20261129-1/draft-before/stderr.original.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdinBytes": 0,
+      "stdout": {
+        "bytes": 2037,
+        "sha256": "102fd23fadeba5cfe44b6fc3517b824c1e9d937ee513396b8bae11237b2a502b",
+        "storage": "bounded-memory"
+      },
+      "stdoutBytes": 2037,
+      "stdoutOriginal": {
+        "bytes": 2037,
+        "path": "/var/lib/pinkha-accepted-swift-tools-ram-transfer-20261129-1/draft-before/stdout.original.json",
+        "sha256": "102fd23fadeba5cfe44b6fc3517b824c1e9d937ee513396b8bae11237b2a502b"
+      }
+    },
+    {
+      "allKnownGroupsClosed": true,
+      "argv": [
+        "/usr/sbin/runuser",
+        "-u",
+        "ubuntu",
+        "--",
+        "/usr/bin/ssh",
+        "-T",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=10",
+        "-o",
+        "ServerAliveInterval=5",
+        "-o",
+        "ServerAliveCountMax=2",
+        "scaleway-mac",
+        "env PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.12/bin/python3.12 -"
+      ],
+      "closureObserved": true,
+      "closureRecord": {
+        "bytes": 1601,
+        "path": "/var/lib/pinkha-accepted-swift-tools-ram-transfer-20261129-1/accepted-tools-source/closure.json",
+        "sha256": "4601c3733cdcd5cce2d0634314b31d17346ab64353eb1edc9331beb70d6e6123"
+      },
+      "directChildReturnCode": 1,
+      "elapsedSeconds": 1.249841515906155,
+      "failure": {
+        "message": "complete_owned_child_exit_zero",
+        "type": "ValueError"
+      },
+      "process": {
+        "pgid": 1559793,
+        "pid": 1559793
+      },
+      "returncode": 1,
+      "role": "accepted-tools-source",
+      "signals": [],
+      "startedRecord": {
+        "bytes": 579,
+        "path": "/var/lib/pinkha-accepted-swift-tools-ram-transfer-20261129-1/accepted-tools-source/started.json",
+        "sha256": "6f9ff4b678f4704bc362dd69c9cff5f156cd06f3d70b40bb961cd43b5d4cce04"
+      },
+      "startedUnix": 1795984699.5892768,
+      "stderr": {
+        "bytes": 267,
+        "sha256": "a215558c33c41a312d45bcacdbb5f0526596a1789768f8f1e6fd99e6b7d29f94"
+      },
+      "stderrBytes": 267,
+      "stderrOriginal": {
+        "bytes": 267,
+        "path": "/var/lib/pinkha-accepted-swift-tools-ram-transfer-20261129-1/accepted-tools-source/stderr.original.log",
+        "sha256": "a215558c33c41a312d45bcacdbb5f0526596a1789768f8f1e6fd99e6b7d29f94"
+      },
+      "stdinBytes": 49001,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "storage": "bounded-memory"
+      },
+      "stdoutBytes": 0
+    }
+  ],
+  "schema": "pinkha-accepted-swift-tools-ram-transfer-v1",
+  "secondaryErrors": [],
+  "sourceAccountDataRead": false,
+  "sourceActivations": 0,
+  "startedUnix": 1795984699.0955322,
+  "status": "FAIL_RETAINED_NO_RETRY",
+  "testsExecuted": 0
+}
