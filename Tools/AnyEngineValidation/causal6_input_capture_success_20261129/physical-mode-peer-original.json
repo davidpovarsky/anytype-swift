@@ -1,0 +1,126 @@
+{
+  "authority": {
+    "actualStagedAudit": {
+      "bytes": 721157,
+      "gitBlob": "eaa93f623ba900271ac7131a3c692e11f41ac476",
+      "sha256": "11dec924e1b6e9c3b81a514d86cc3cf46c0ca49e37fdad8e76d7b904506e7d87"
+    },
+    "controller": {
+      "bytes": 42537,
+      "gitBlob": "350557160d17757a18a468146173c3556ee7ea47",
+      "sha256": "9cee9275495f0128365e42d5970b1d2d5173029c96fe4f7c9c168af0ea5ded3b"
+    },
+    "independentPriorJoin": {
+      "bytes": 9313,
+      "gitBlob": "cb4d4d3de62ee8456d68cbfd8b451cf2a2a38a39",
+      "sha256": "4c00d0227c09e2bc441f652440c3b3c967abdd6015bcda5bbed9432364600f5e"
+    },
+    "provenanceSDKMap": {
+      "bytes": 155086,
+      "gitBlob": "ab9be5fffac239e0a007a068a7c737e3f72ae445",
+      "sha256": "9706fa448795c313dd290c20376e43c9964006d5dee7b09123dd5f3e19f28126"
+    }
+  },
+  "detailedFindings": [
+    "All 787 SDK packet paths/relative paths/bytes/SHA match the retained actual before audit and source map. All actual staged files have mode33152, uid/gid0 and nlink1; permission mode is384.",
+    "The predecessor declared physical permissions using the provenance map:751 mode384 and36 mode420. The successor changes exactly the36 latter rows to384 while retaining the provenance map unchanged.",
+    "Proposal differs only by finiteInputAdmission.sdkStagedModeAuthority. Packet differs only by those36 expectedMode cells, the new exact proposal pin and the same sdkStagedModeAuthority.",
+    "Independent JSON reconstruction matches exact whole successor bytes and reverses to each exact whole predecessor.",
+    "Observer differs only by exact packet base64, packet SHA and the primary receipt authority echo. Independent full-string forward and reverse transformations match exact whole blobs. The26 helper bodies and every other source byte are unchanged.",
+    "The original controller write_new uses exclusive0600 for every copied and supplied candidate. Its final staged loop re-reads full bytes/hash and compares complete identity with strict=True before setting stagedInputAuditQualified."
+  ],
+  "independentChecks": {
+    "allOtherSourceBytesIdentical": true,
+    "byteSum": 7223830,
+    "changedModeRows": 36,
+    "helperDefinitions": [
+      "def need(value, message):",
+      "def check_time():",
+      "def interrupted(number, _frame):",
+      "def identity(s):",
+      "def first5(s):",
+      "def own_open(path, flags, mode=0o600, dir_fd=None):",
+      "def close_fd(fd):",
+      "def physical_text(path):",
+      "def register_directory(path, fd):",
+      "def directory(path):",
+      "def parent(path):",
+      "def metadata(path):",
+      "def absent(path):",
+      "def mem_available():",
+      "def resources():",
+      "def source_resources(initial=False):",
+      "def read_whole(path, maximum):",
+      "def capture(row, optional=False, header=False):",
+      "def header_names():",
+      "def includes_qualified(names):",
+      "def recheck_inputs(names, headers_identity):",
+      "def output_charge():",
+      "def create_output():",
+      "def write_new(name, raw, maximum):",
+      "def encoded(value):",
+      "def emit(value):"
+    ],
+    "observerWholeForwardInverse": true,
+    "packetWholeForwardInverse": true,
+    "proposalWholeForwardInverse": true,
+    "sdkCount": 787,
+    "sourceModeMapUnchanged": true,
+    "sourceOnly": true
+  },
+  "limits": [
+    "Git/V8 source review only; no current physical observation, parser, compiler, test or native operation by E.",
+    "No broader observer acceptance beyond unchanged predecessor scope.",
+    "Source map modes describe provenance. Retained private staged modes describe that exact candidate. A future unrelated namespace must establish its own physical identity."
+  ],
+  "preserved": [
+    "All original genuine refusal records remain distinct; this review does not relabel their outcomes.",
+    "No on-host chmod, source mutation, active map rewrite or lowered predicate.",
+    "Same finite file set, ordering, source/resource/retention caps and child-free observer behavior."
+  ],
+  "reviewed": {
+    "after": {
+      "packet": {
+        "bytes": 703740,
+        "gitBlob": "cdee6afa8157e1c3af0a690a7be6dfa538f20b73",
+        "sha256": "d6028ba8bddce93a2f6634a84331747c3ae2d27ae1f6690df3e0725d599b9789"
+      },
+      "proposal": {
+        "bytes": 23419,
+        "gitBlob": "e06ed4d11ae690e4b89eac25e1335b3b81163234",
+        "sha256": "2dbf71968153826ac10d15511ccfabeaf9f6d9ef21ff06fe81277201b0df09ad"
+      },
+      "source": {
+        "bytes": 967375,
+        "gitBlob": "46a03dbdeb0d4c38cda911548bf59b6e65be8e08",
+        "sha256": "4e22dbd6ee0f262ca27d3dbe240eac6bee92d7f2a5fa05928e3cb7a260747f8a"
+      }
+    },
+    "before": {
+      "packet": {
+        "bytes": 702724,
+        "gitBlob": "5840c222c63fcfb4fb4fff33634898f00657dfc5",
+        "sha256": "d446c11dd7cbfe5fc055e0bee962a60afafc2bb65c3e5f65ccccb2e1c70ffd10"
+      },
+      "proposal": {
+        "bytes": 22363,
+        "gitBlob": "78a04ec66a6c636e6c454412de26d6e2943bb4ac",
+        "sha256": "2591eb446a99603a56f427e7f7bdb5eb4ccbc5f0758f38a32574adefa2e9142d"
+      },
+      "source": {
+        "bytes": 965960,
+        "gitBlob": "7636ad965798a217c2cb981323678d4228cc1f07",
+        "sha256": "1eb96d4907518c7e69541d0d1444cbbbd11a5d93e599ab73ff0eae66d974ac54"
+      }
+    },
+    "proof": {
+      "bytes": 12199,
+      "gitBlob": "531ca7fdb1b6a5c6ae4012de73ba23f16005cd6b",
+      "sha256": "fc41c53bff34e750a48a9a07ad53b53d0f1cf130849a7421cebc5b1412165a86"
+    }
+  },
+  "reviewer": "E /root/cutover",
+  "schema": "pinkha-e-independent-causal6-physical-staged-mode-peer-v1",
+  "scope": "Independent whole forward/inverse and retained actual staged identity join for the finite physical expectedMode correction only. Root retains observer/lifecycle/source/resource/runtime ownership.",
+  "status": "SOURCE_CLEAR_EXACT_DECLARATION_CORRECTION_NOT_EXECUTED"
+}

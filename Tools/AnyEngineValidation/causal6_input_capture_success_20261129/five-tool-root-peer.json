@@ -1,0 +1,92 @@
+{
+  "schema": "pinkha-root-causal6-five-tool-source-correction-peer-v1",
+  "status": "SOURCE_CLEAR_FOR_ONE_FIXED_CAPTURE_NOT_RUNTIME",
+  "proposal": {
+    "gitBlob": "78a04ec66a6c636e6c454412de26d6e2943bb4ac",
+    "bytes": 22363,
+    "sha256": "2591eb446a99603a56f427e7f7bdb5eb4ccbc5f0758f38a32574adefa2e9142d"
+  },
+  "packet": {
+    "gitBlob": "5840c222c63fcfb4fb4fff33634898f00657dfc5",
+    "bytes": 702724,
+    "sha256": "d446c11dd7cbfe5fc055e0bee962a60afafc2bb65c3e5f65ccccb2e1c70ffd10"
+  },
+  "source": {
+    "gitBlob": "7636ad965798a217c2cb981323678d4228cc1f07",
+    "bytes": 965960,
+    "sha256": "1eb96d4907518c7e69541d0d1444cbbbd11a5d93e599ab73ff0eae66d974ac54"
+  },
+  "inverse": {
+    "gitBlob": "ca69329885f59f4d00943bd6271aa2ea0c0098c6",
+    "bytes": 10554,
+    "sha256": "f6a65da425dc66ddf7cc0505f820645cadeb78c61a4fe8e1c33308593ab7e221"
+  },
+  "proof": {
+    "proposalWholeForwardAndInverse": true,
+    "packetWholeForwardAndInverse": true,
+    "sourceWholeForwardAndInverse": true,
+    "exactEdits": [
+      2,
+      4,
+      8
+    ],
+    "remainingInputRows": 2091,
+    "sourceFiles": 2074,
+    "toolFiles": 5,
+    "moduleControls": 12,
+    "allOtherSourcesMetadataAndGatesPreserved": true
+  },
+  "semanticBasis": {
+    "actualPrimarySource": {
+      "gitBlob": "2473c243e311599b123fdd358953944c8e48f679",
+      "bytes": 81728,
+      "sha256": "ce0bfdd1686ff4d58fd013848066a27b509d76ada665712fbb2746d101537172"
+    },
+    "actualPrimaryReadQualification": {
+      "gitBlob": "e12b1b2c21061eca6c46deb50d201a355f57c64f",
+      "bytes": 2524,
+      "sha256": "4ed6dfed0e3475374a4b744b758c51f632ccdec6759e11462cbc5533b6fee4b3"
+    },
+    "historicalToolInventory": {
+      "gitBlob": "c3f1292a81c5691d77c8055ed4a342e297b99b0a",
+      "bytes": 3116,
+      "sha256": "3a33a69f4110e9d32fb7c1a88219756b0751eb97127adff5b6a15d76791de233"
+    },
+    "currentFailedCaptureTool": {
+      "gitBlob": "5d1ec2f06655cb5f17ea105c2852757602d0873e",
+      "bytes": 1180,
+      "sha256": "cf156d6edf32834cdc04cefd10bcad35502afb111e55c158ffdb62ef9cf6573d"
+    },
+    "currentFailedCaptureStdout": {
+      "gitBlob": "6b48203d4474c8ead1bf7a4398094105de5916fc",
+      "bytes": 543,
+      "sha256": "dcc757f33a51b46fb6c7199e6fbb9ab4fad98187d395df4524d9b1afa9d21425"
+    }
+  },
+  "reason": "Actual local Go test.go imports cmd/internal/test2json and calls NewConverter in-process for -json. Its real default vet dependency still uses base.Tool(vet). Removing only the nonexistent standalone converter input corrects the observer without disabling JSON or vet. The previous genuine missing-input and ROOT-floor failures are retained.",
+  "oneCall": {
+    "filename": "capture_causal6_sources.py",
+    "providerTimeoutSeconds": 60,
+    "sourceSelfPinRequired": true,
+    "fixedOutput": "/var/lib/pinkha-w1-causal6-component-20261129-inputs1",
+    "freshInternalResourceAndAbsenceAdmission": true,
+    "originalResourceAndIdentityGatesUnchanged": true,
+    "compiler": false,
+    "test": false,
+    "automaticRetry": false
+  },
+  "priorReviewReuse": {
+    "sourcePeer": {
+      "gitBlob": "ca6c740f3a948a4df17d6ab65035816795e959dd",
+      "bytes": 9155,
+      "sha256": "090e8a220c81443162e8ac8fd93a67a9ff8956996b075543069858880416c09e"
+    },
+    "CGraph": {
+      "gitBlob": "6464729a05b7ff2041a8b0e08a0c3a27f7124bf9",
+      "bytes": 14529,
+      "sha256": "a9b741df4d4bde1dab2cb4390618ba4fa001576ed978058bc2828730b44c2d4a"
+    },
+    "unchangedControllerLogicAnd26Helpers": true
+  },
+  "runtimeAdmission": false
+}

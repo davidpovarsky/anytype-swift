@@ -1,0 +1,72 @@
+{
+  "schema": "pinkha-root-exact-go-driver-source-qualification-v1",
+  "status": "QUALIFIED_ACTUAL_READONLY_SOURCE_OBSERVATION_NOT_COMPILER_OR_TEST_ACCEPTANCE",
+  "original": {
+    "tool": {
+      "gitBlob": "2d1ff4ad6adf9c1568367ad796cb9bccf696d234",
+      "bytes": 51686,
+      "sha256": "ac2598a3afc2a3a602a2f461478ac9fdb3ce5e869a38e909e8eed2a0eab80331"
+    },
+    "wire": {
+      "gitBlob": "fe2c9f62122f19f15257185e29c6382be85ba8fd",
+      "bytes": 51287,
+      "sha256": "47ea13b5c6c963a63d12144a135d581e30e4e3acc78c8ee049ca220ee41aeb82"
+    },
+    "decoded": {
+      "gitBlob": "ddff57136e0b9625bf12160f95e65df5394d30c5",
+      "bytes": 111470,
+      "sha256": "6906701f177d2058da79815d3e553081e838f5de9394dd4bd0c73a11e92aa0b7"
+    }
+  },
+  "controller": {
+    "gitBlob": "d48598cfcf1bd84b76b824e8b90caf410c394985",
+    "bytes": 4702,
+    "sha256": "accd117660af0739ef6298d6a90637e0ddf146e28482688ae4ae1b3cdae1cb4c"
+  },
+  "source": {
+    "gitBlob": "2473c243e311599b123fdd358953944c8e48f679",
+    "bytes": 81728,
+    "sha256": "ce0bfdd1686ff4d58fd013848066a27b509d76ada665712fbb2746d101537172"
+  },
+  "actual": {
+    "durationSeconds": 0.06,
+    "exitCode": 0,
+    "success": true,
+    "untruncated": true,
+    "sourceBytes": 81728,
+    "paths": 1,
+    "ancestors": 11,
+    "children": 0,
+    "targetWrites": 0,
+    "allOwnedDescriptorsClosed": true,
+    "full11BeforeOpenAfterFinalEqual": true,
+    "ancestorPathsAndDescriptorsJoined": true
+  },
+  "custody": {
+    "originalToolAndWireStoredBeforeDecode": true,
+    "receivedOnlyBoundedDecoder": "0691c5d21685732103e65f2dd904066936e52f99",
+    "decodedSHA256AndSizeExact": true,
+    "embeddedSourceBytesSHA256GitBlobExact": true,
+    "allFiveWholeGitReadbacksExact": true
+  },
+  "scope": "The sole exact source path is /mnt/development/toolchains/go1.27.4/go/src/cmd/go/internal/test/test.go. No directory discovery, compiled code or downloaded substitute; the existing pinned Go root owner and current complete source identity were observed. Source-body semantic review is separate from this read qualification.",
+  "limits": {
+    "oneSourceBytes": 262144,
+    "rawResultBytes": 524288,
+    "wireBytes": 102400,
+    "seconds": 10,
+    "providerTimeoutSeconds": 20,
+    "ASBytes": 134217728,
+    "CPUSeconds": [
+      2,
+      3
+    ],
+    "FDLimit": 32,
+    "FSIZE": 0
+  },
+  "claimsExcluded": [
+    "No standalone test2json binary invented.",
+    "No runtime source admission or default-vet policy alteration.",
+    "No actual test/compiler/cache action."
+  ]
+}

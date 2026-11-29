@@ -1,0 +1,403 @@
+{
+  "basis": {
+    "causal191Closure": {
+      "bytes": 544205,
+      "gitBlob": "74316079b56ae1f6404c4a0847ce1f6e2debe5da",
+      "sha256": "a512a2311423d878335b5c5db1d1eba51a3844a232650995a1b947a8d3defa4c"
+    },
+    "composition": {
+      "bytes": 86329,
+      "gitBlob": "840d03342a4f285fcb7f0b0bd03521ebd64dd4ed",
+      "sha256": "02cad96c05a3db7fb7939e36bedc31079573c928b54092949b9896449012eb98"
+    },
+    "journal363Closure": {
+      "bytes": 1200562,
+      "gitBlob": "be82401f4699ef7afdff59661027bce762b4a58a",
+      "sha256": "3bab37cecbd14979c10ca33498273605b0f1524d9a93df97b8228375826829d5"
+    },
+    "sdk787": {
+      "bytes": 155086,
+      "gitBlob": "ab9be5fffac239e0a007a068a7c737e3f72ae445",
+      "sha256": "9706fa448795c313dd290c20376e43c9964006d5dee7b09123dd5f3e19f28126"
+    },
+    "sdk827": {
+      "bytes": 164235,
+      "gitBlob": "99c640567edea4134e0bea3eae2460353eb1e9b1",
+      "sha256": "beaab7a0f5f97d1dbcb3e0cbb526663ffc652c4df22fb0a8ac18c12773963425"
+    },
+    "sourceInputs": {
+      "bytes": 116121,
+      "gitBlob": "3f03cc41b10ce1dfeb4a9193bafe016cb217a357",
+      "sha256": "0d28afcf6a9aa1c8a2419ef0fd68efac1e4b3397f5509e2d6cfe1b7aac4c490b"
+    }
+  },
+  "causal6": {
+    "addedInThoseDirectories": [
+      {
+        "beginsWithUnconstrainedPackage": true,
+        "bytes": 8457,
+        "gitBlob": "6ddaab62dd75674ea91a149c4d24382d4ff7025c",
+        "imports": [
+          "bytes",
+          "context",
+          "encoding/json",
+          "errors",
+          "sort",
+          "github.com/anyproto/any-store/v2"
+        ],
+        "kind": "production",
+        "path": "internal/crdt/structural_editor_projection.go",
+        "sha256": "aa8d2037b2a2131978416440e950f38dafd50c806c8a81f98b47a3c3cb49bd37"
+      },
+      {
+        "beginsWithUnconstrainedPackage": true,
+        "bytes": 7339,
+        "gitBlob": "d3ba96a020d682f93c8910a8b42164db57dc6a0e",
+        "imports": [
+          "bytes",
+          "context",
+          "encoding/json",
+          "errors",
+          "fmt",
+          "sort"
+        ],
+        "kind": "production",
+        "path": "internal/crdt/structural_editor_projection_replay.go",
+        "sha256": "5f8a68d292ab19ea930a7e5820ac235eebb465dc82e37e04d08f82cf61f57bf0"
+      },
+      {
+        "beginsWithUnconstrainedPackage": true,
+        "bytes": 12929,
+        "gitBlob": "b17e10a8e9658526246ebc5157af65c89c512e3c",
+        "imports": [
+          "bytes",
+          "context",
+          "encoding/json",
+          "errors",
+          "testing"
+        ],
+        "kind": "test",
+        "path": "internal/crdt/structural_editor_projection_replay_test.go",
+        "sha256": "e9f174ad040ad7ca79254eec7764cc2c56357347e847b2c417087ed658a8eeff"
+      },
+      {
+        "beginsWithUnconstrainedPackage": true,
+        "bytes": 11639,
+        "gitBlob": "f4ab595b6fc0a220ebce56d836fa341f027bf048",
+        "imports": [
+          "bytes",
+          "encoding/json",
+          "fmt",
+          "io",
+          "sort",
+          "github.com/anyproto/any-store/v2/anyenc",
+          "github.com/anyproto/any-sync-sdk/internal/crdt"
+        ],
+        "kind": "production",
+        "path": "internal/structural/editor_lifecycle.go",
+        "sha256": "8e16378c647ccacd5d6114f07f732d3c49f1ae0a2f709f4790567d291a812c7a"
+      },
+      {
+        "beginsWithUnconstrainedPackage": true,
+        "bytes": 19178,
+        "gitBlob": "1b6e1a38c0b9ac38ed50e380e373226bed2ce41d",
+        "imports": [
+          "bytes",
+          "encoding/json"
+        ],
+        "kind": "production",
+        "path": "internal/structural/editor_lifecycle_fold.go",
+        "sha256": "c712b04380f316f915be5d0ae40a2a22d401146371f01eff702a956ac24a41e5"
+      },
+      {
+        "beginsWithUnconstrainedPackage": true,
+        "bytes": 20162,
+        "gitBlob": "73541b24bac4ac7b8dac67794f63a1cbd5f37ad0",
+        "imports": [
+          "bytes",
+          "encoding/json",
+          "fmt",
+          "io",
+          "sort",
+          "github.com/anyproto/any-sync-sdk/internal/crdt"
+        ],
+        "kind": "production",
+        "path": "internal/structural/editor_lifecycle_prepared.go",
+        "sha256": "777b9a81f2373f67ef25312e3df3cd7159a0f296cbda53f2bc03ef33d53801c7"
+      },
+      {
+        "beginsWithUnconstrainedPackage": true,
+        "bytes": 5134,
+        "gitBlob": "e030f01cc754f3b08c3138e27d41bf21bcedfb26",
+        "imports": [
+          "encoding/json",
+          "sort",
+          "github.com/anyproto/any-sync-sdk/internal/crdt"
+        ],
+        "kind": "production",
+        "path": "internal/structural/editor_lifecycle_projection.go",
+        "sha256": "4bbf7198e805d369c2dcb9106d5c6c883f37227871262bbcff93638c8fbbf088"
+      },
+      {
+        "beginsWithUnconstrainedPackage": true,
+        "bytes": 8586,
+        "gitBlob": "8bcada3f99759a8163e2e06ec0c53e2ad3a319e6",
+        "imports": [
+          "errors"
+        ],
+        "kind": "production",
+        "path": "internal/structural/native_checked.go",
+        "sha256": "cef8abb3cb557616602bc87a12348af3fd723e68bba8ed24d8022606af04ea0e"
+      }
+    ],
+    "addedProductionCount": 7,
+    "baselineRowsIndependentlyComparedTo787And827": true,
+    "compiledPackageDirectories": [
+      "internal/anyencx",
+      "internal/bookmarkcreate",
+      "internal/crdt",
+      "internal/schema",
+      "internal/structural"
+    ],
+    "consequence": "The original six selected methods and all36 original direct SDK byte/hash rows are exact, but current827 adds seven unconditional production Go files to the selected structural/crdt package compilation. Thus the original191-package closure and an eventual787 run cannot be promoted to current827 coverage. A current827 source-stage metadata/query admission is required; no no-Cgo or unchanged external resolution is inferred.",
+    "exactOriginalDirectSDKBytes": 417056,
+    "exactOriginalDirectSDKFiles": 36,
+    "existingDirectProductionOrTestChanged": [],
+    "newDependencyTestExcludedFromThisRoot": [
+      "internal/crdt/structural_editor_projection_replay_test.go"
+    ],
+    "unchangedPaths": [
+      "internal/anyencx/anyencx.go",
+      "internal/bookmarkcreate/frame.go",
+      "internal/crdt/apply.go",
+      "internal/crdt/applyseq.go",
+      "internal/crdt/controller_copy.go",
+      "internal/crdt/controller.go",
+      "internal/crdt/doc.go",
+      "internal/crdt/handler.go",
+      "internal/crdt/idderive.go",
+      "internal/crdt/localguard.go",
+      "internal/crdt/meta.go",
+      "internal/crdt/objectprecondition.go",
+      "internal/crdt/op.go",
+      "internal/crdt/precondition.go",
+      "internal/crdt/readtracking.go",
+      "internal/crdt/reindex.go",
+      "internal/crdt/schemahandler.go",
+      "internal/crdt/structural_activation_replay.go",
+      "internal/crdt/structural_legacy_replay.go",
+      "internal/crdt/structural_legacy_snapshot.go",
+      "internal/crdt/structural_projection.go",
+      "internal/crdt/traces.go",
+      "internal/crdt/validate.go",
+      "internal/crdt/version.go",
+      "internal/crdt/versions.go",
+      "internal/schema/dataset.go",
+      "internal/schema/decl.go",
+      "internal/schema/index.go",
+      "internal/schema/schema.go",
+      "internal/structural/decode.go",
+      "internal/structural/native_projection.go",
+      "internal/structural/native_window_test.go",
+      "internal/structural/native_window.go",
+      "internal/structural/reduce_test.go",
+      "internal/structural/reduce.go",
+      "internal/structural/types.go"
+    ]
+  },
+  "journal68": {
+    "addedInThoseDirectories": [
+      {
+        "beginsWithUnconstrainedPackage": true,
+        "bytes": 8457,
+        "gitBlob": "6ddaab62dd75674ea91a149c4d24382d4ff7025c",
+        "imports": [
+          "bytes",
+          "context",
+          "encoding/json",
+          "errors",
+          "sort",
+          "github.com/anyproto/any-store/v2"
+        ],
+        "kind": "production",
+        "path": "internal/crdt/structural_editor_projection.go",
+        "sha256": "aa8d2037b2a2131978416440e950f38dafd50c806c8a81f98b47a3c3cb49bd37"
+      },
+      {
+        "beginsWithUnconstrainedPackage": true,
+        "bytes": 7339,
+        "gitBlob": "d3ba96a020d682f93c8910a8b42164db57dc6a0e",
+        "imports": [
+          "bytes",
+          "context",
+          "encoding/json",
+          "errors",
+          "fmt",
+          "sort"
+        ],
+        "kind": "production",
+        "path": "internal/crdt/structural_editor_projection_replay.go",
+        "sha256": "5f8a68d292ab19ea930a7e5820ac235eebb465dc82e37e04d08f82cf61f57bf0"
+      },
+      {
+        "beginsWithUnconstrainedPackage": true,
+        "bytes": 12929,
+        "gitBlob": "b17e10a8e9658526246ebc5157af65c89c512e3c",
+        "imports": [
+          "bytes",
+          "context",
+          "encoding/json",
+          "errors",
+          "testing"
+        ],
+        "kind": "test",
+        "path": "internal/crdt/structural_editor_projection_replay_test.go",
+        "sha256": "e9f174ad040ad7ca79254eec7764cc2c56357347e847b2c417087ed658a8eeff"
+      },
+      {
+        "beginsWithUnconstrainedPackage": true,
+        "bytes": 12383,
+        "gitBlob": "7d66abc23eb44fb272287bce9222b47a916ac2b9",
+        "imports": [
+          "bytes",
+          "context",
+          "encoding/json",
+          "errors",
+          "fmt",
+          "strings",
+          "unicode/utf8",
+          "github.com/anyproto/any-store/v2"
+        ],
+        "kind": "production",
+        "path": "internal/migrationintent/structural_editor_group.go",
+        "sha256": "82bb2a1ef60e2f6789838ee8ca180528728072180c8a039b25fa5ba453b2c2e6"
+      },
+      {
+        "beginsWithUnconstrainedPackage": true,
+        "bytes": 26936,
+        "gitBlob": "5829c3c7c37cf7fed71473ca519c15092b0427a7",
+        "imports": [
+          "bytes",
+          "context",
+          "encoding/json",
+          "errors",
+          "fmt",
+          "path/filepath",
+          "reflect",
+          "strings",
+          "testing",
+          "time",
+          "github.com/anyproto/any-store/v2",
+          "github.com/anyproto/any-store/v2/anyenc"
+        ],
+        "kind": "test",
+        "path": "internal/migrationintent/structural_editor_group_test.go",
+        "sha256": "07ecb20d8c95974bb32b4091377a32ab12a7cc76266c5507350ff1acc5e6fb15"
+      }
+    ],
+    "baselineRowsIndependentlyComparedTo787And827": true,
+    "compiledPackageDirectories": [
+      "internal/anyencx",
+      "internal/bookmarkcreate",
+      "internal/crdt",
+      "internal/migrationintent",
+      "internal/payloads",
+      "internal/schema"
+    ],
+    "consequence": "All46 retained direct SDK files are exact. Current827 adds two crdt production files beyond the isolated787-plus-journal proposal and chooses the original authored journal bytes instead of the two formatted copies. A run of the isolated789 composition cannot be relabeled827. The two new crdt sources do not introduce a structural-package import; their exact imports are listed above.",
+    "current827JournalBodies": [
+      {
+        "bytes": 12383,
+        "gitBlob": "7d66abc23eb44fb272287bce9222b47a916ac2b9",
+        "path": "internal/migrationintent/structural_editor_group.go",
+        "sha256": "82bb2a1ef60e2f6789838ee8ca180528728072180c8a039b25fa5ba453b2c2e6"
+      },
+      {
+        "bytes": 26936,
+        "gitBlob": "5829c3c7c37cf7fed71473ca519c15092b0427a7",
+        "path": "internal/migrationintent/structural_editor_group_test.go",
+        "sha256": "07ecb20d8c95974bb32b4091377a32ab12a7cc76266c5507350ff1acc5e6fb15"
+      }
+    ],
+    "exactOriginalDirectSDKBytes": 431139,
+    "exactOriginalDirectSDKFiles": 46,
+    "existingDirectProductionOrTestChanged": [],
+    "isolatedProposalJournalBodies": [
+      {
+        "bytes": 13137,
+        "gitBlob": "bfe9915ddeab40537ae9c53bb6e25bfddf1b8609",
+        "path": "internal/migrationintent/structural_editor_group.go",
+        "sha256": "eaf4e32141be25d9816c60d4aa18ca46cddd11b4fbcf82be4f180dce4c0841a4"
+      },
+      {
+        "bytes": 27348,
+        "gitBlob": "cdba285279801ce5b5753ba4fb4f3abc202647e9",
+        "path": "internal/migrationintent/structural_editor_group_test.go",
+        "sha256": "6d54e9d9e41ad8917e56a4d2e67a2913e8d5b5950d1e5aefa13b6fe4646af4c0"
+      }
+    ],
+    "journalRepresentationDifference": "The isolated journal68 proposal selects actual gofmt output bfe991/cdba285; current827 deliberately selects authored7d66/5829. Their formatter lineage is separate syntax-only evidence and does not make these byte identities equal.",
+    "newDependencyTestExcludedFromThisRoot": [
+      "internal/crdt/structural_editor_projection_replay_test.go"
+    ],
+    "unchangedPaths": [
+      "internal/anyencx/anyencx.go",
+      "internal/bookmarkcreate/frame.go",
+      "internal/crdt/apply.go",
+      "internal/crdt/applyseq.go",
+      "internal/crdt/controller_copy.go",
+      "internal/crdt/controller.go",
+      "internal/crdt/doc.go",
+      "internal/crdt/handler.go",
+      "internal/crdt/idderive.go",
+      "internal/crdt/localguard.go",
+      "internal/crdt/meta.go",
+      "internal/crdt/objectprecondition.go",
+      "internal/crdt/op.go",
+      "internal/crdt/precondition.go",
+      "internal/crdt/readtracking.go",
+      "internal/crdt/reindex.go",
+      "internal/crdt/schemahandler.go",
+      "internal/crdt/structural_activation_replay.go",
+      "internal/crdt/structural_legacy_replay.go",
+      "internal/crdt/structural_legacy_snapshot.go",
+      "internal/crdt/structural_projection.go",
+      "internal/crdt/traces.go",
+      "internal/crdt/validate.go",
+      "internal/crdt/version.go",
+      "internal/crdt/versions.go",
+      "internal/migrationintent/definition.go",
+      "internal/migrationintent/file_payload.go",
+      "internal/migrationintent/file.go",
+      "internal/migrationintent/immutable_record_test.go",
+      "internal/migrationintent/inline_file_test.go",
+      "internal/migrationintent/inline_file.go",
+      "internal/migrationintent/numbers_test.go",
+      "internal/migrationintent/numbers.go",
+      "internal/migrationintent/property_update.go",
+      "internal/migrationintent/store_test.go",
+      "internal/migrationintent/store.go",
+      "internal/migrationintent/structural_activation_test.go",
+      "internal/migrationintent/structural_activation.go",
+      "internal/payloads/handler.go",
+      "internal/payloads/payloads.go",
+      "internal/payloads/row.go",
+      "internal/payloads/seal.go",
+      "internal/schema/dataset.go",
+      "internal/schema/decl.go",
+      "internal/schema/index.go",
+      "internal/schema/schema.go"
+    ]
+  },
+  "schema": "pinkha-sdk787-versus827-component-source-applicability-v1",
+  "scope": {
+    "comparison": "Byte count/SHA256 equality on every existing direct SDK row and enumeration of every new .go file in the concrete compiled package directories, with whole current bodies joined to source pins and literal import blocks read.",
+    "externalDependencyResolution": "Not re-observed here; use fresh bounded metadata on the exact new827 composition.",
+    "noGoParserCompilerMetadataOrRuntime": true,
+    "noHostCacheOrActiveMapMutation": true,
+    "noW3SDK894Adoption": true,
+    "sourceProvenanceModeVersusStagedMode": "Source-map mode provenance is retained. Proposed private SDK staging mode0600 is a separate copy policy, not a reason to change source-map modes or existing host files.",
+    "wholeGitSourceReadback": true
+  },
+  "status": "EXACT_SOURCE_COMPARISON_NO_METADATA_OR_RUNTIME_EXECUTION"
+}

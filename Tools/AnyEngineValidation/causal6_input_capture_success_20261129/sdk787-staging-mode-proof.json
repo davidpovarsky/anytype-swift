@@ -1,0 +1,298 @@
+{
+  "conclusion": "The causal observer's expectedMode420 for this candidate must be corrected by binding the actual retained staged observation (mode384), not by chmod, weakening modes, or rewriting the provenance map. A future physical read still must independently match its declared source/body/metadata policy.",
+  "controller": {
+    "bytes": 42537,
+    "gitBlob": "350557160d17757a18a468146173c3556ee7ea47",
+    "sha256": "9cee9275495f0128365e42d5970b1d2d5173029c96fe4f7c9c168af0ea5ded3b"
+  },
+  "effects": {
+    "compilerInvocations": 0,
+    "hostReads": 0,
+    "permissionChanges": 0,
+    "sourceChanges": 0
+  },
+  "originalBeforeAudit": {
+    "bytes": 721157,
+    "gitBlob": "eaa93f623ba900271ac7131a3c692e11f41ac476",
+    "sha256": "11dec924e1b6e9c3b81a514d86cc3cf46c0ca49e37fdad8e76d7b904506e7d87"
+  },
+  "originalPrefix": "Tools/AnyEngineValidation/native_structural_metadata787_20261129",
+  "originalPrimary": {
+    "bytes": 178382,
+    "gitBlob": "7c4adc3d54a88066f8d8c33f1e87e7ab68d95f3b",
+    "sha256": "eb96928fd2d5f41a1e6123c0410bc521bdc997131eda85c8bb9e31c83ce49ea9"
+  },
+  "originalPrimaryJoin": {
+    "caution": "Original primary is not promoted to standalone acceptance. Root's existing original-job/terminal qualification remains separate.",
+    "computedOutcome": "PASS_GO_DEPENDENCY_METADATA_ONLY",
+    "controlInputAuditQualified": true,
+    "controller": {
+      "bytes": 42537,
+      "sha256": "9cee9275495f0128365e42d5970b1d2d5173029c96fe4f7c9c168af0ea5ded3b"
+    },
+    "originalInputAuditQualified": true,
+    "primaryStatus": "PROVISIONAL_NO_ACCEPTANCE",
+    "primaryTerminalQualified": false,
+    "sourceInputBefore": {
+      "bytes": 721157,
+      "identity": [
+        2049,
+        2895197,
+        33152,
+        0,
+        0,
+        1,
+        721157,
+        1795915058152311800,
+        1795915058152311800,
+        1795915058152311800
+      ],
+      "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/source-inputs-before.json",
+      "sha256": "11dec924e1b6e9c3b81a514d86cc3cf46c0ca49e37fdad8e76d7b904506e7d87"
+    },
+    "stagedInputAuditQualified": true
+  },
+  "originalPublicationCommit": "764439035145d493552b6f81328647d63654600b",
+  "policy": {
+    "actualAudit": "All787 staged file observations were taken after exact-byte creation; source-inputs-before.json stores those actual identities. Final staged audit compares each to its captured observation.",
+    "actualWriteNew": "Controller write_new uses exclusive os.open with O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW|O_CLOEXEC and mode0o600. Both746 unchanged originals and41 supplied bodies use that same writer.",
+    "controllerSpans": {
+      "fixedComposition": [
+        384,
+        409
+      ],
+      "originalStageAudit": [
+        472,
+        474
+      ],
+      "ownedCopyAndSuppliedCreation": [
+        433,
+        462
+      ],
+      "writeNew": [
+        99,
+        114
+      ]
+    },
+    "sourceCompositionStageMode": 384,
+    "sourceModeMeaning": "Declared source provenance retained in final map and supplied action matching; not a promise that newly created private candidate copies retain source modes."
+  },
+  "provenanceMap": {
+    "bytes": 155086,
+    "gitBlob": "ab9be5fffac239e0a007a068a7c737e3f72ae445",
+    "sha256": "9706fa448795c313dd290c20376e43c9964006d5dee7b09123dd5f3e19f28126"
+  },
+  "schema": "pinkha-sdk787-provenance-versus-staged-mode-join-v1",
+  "status": "RETAINED_GIT_EVIDENCE_JOIN_NO_NEW_HOST_OBSERVATION",
+  "target": {
+    "bytes": 728,
+    "identity": [
+      2049,
+      2895154,
+      33152,
+      0,
+      0,
+      1,
+      728,
+      1795915058026311000,
+      1795915058026311000,
+      1795915058026311000
+    ],
+    "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/handler/structural_legacy_replay.go",
+    "sha256": "53b2ba48319b48563c3c8731646dc7c7dba9d2941cf972eedc7bd762afe3e5db"
+  },
+  "wholeJoin": {
+    "actualStagedModeCounts": {
+      "384": 787
+    },
+    "modeDifferences": [
+      {
+        "actualStagedMode": 384,
+        "path": "internal/files/readguard/observation.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "internal/files/readguard/observation_test.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "internal/spaceimpl/deletioncontroller.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "internal/spaceimpl/runtime_cache.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "internal/spaceimpl/runtime_cache_test.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "internal/spaceimpl/runtime_state.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "internal/spaceimpl/service.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "internal/syncstatus/runtime_observation.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "internal/syncstatus/runtime_observation_test.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "runtime_state_fresh_linux_test.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "space/runtime_state.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "handler/structural_legacy_replay.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "internal/crdt/structural_activation_replay.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "internal/crdt/structural_activation_replay_test.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "internal/crdt/structural_legacy_replay.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "internal/crdt/structural_legacy_replay_test.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "internal/crdt/structural_legacy_snapshot.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "internal/crdt/structural_legacy_snapshot_test.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "internal/migrationintent/structural_activation.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "internal/migrationintent/structural_activation_test.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "internal/object/checked_local_write.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "internal/object/structural_activation_native_test.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "internal/object/structural_activation_prefix.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "internal/object/structural_activation_prefix_test.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "internal/object/structural_activation_record.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "internal/object/structural_activation_replay.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "internal/object/structural_activation_replay_test.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "internal/object/structural_legacy_snapshot.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "internal/object/structural_legacy_snapshot_test.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "internal/spaceimpl/current_reader_mutations.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "internal/spaceimpl/structural_activation_record.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "internal/spaceobjects/structural_activation_record.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "internal/techspace/settings_current_reader.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "internal/types/any/pinkha_last_opened.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "space/current_reader_mutations.go",
+        "provenanceMode": 420
+      },
+      {
+        "actualStagedMode": 384,
+        "path": "space/structural_activation_record.go",
+        "provenanceMode": 420
+      }
+    ],
+    "provenanceModeCounts": {
+      "384": 751,
+      "420": 36
+    },
+    "rows": 787,
+    "totalBytes": 7223830,
+    "wholePathsBytesAndSHA256MatchProvenanceMap": true
+  }
+}
