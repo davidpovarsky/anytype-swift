@@ -1,0 +1,752 @@
+{
+  "archiveBytesCap": 67108864,
+  "expectedToolchain": {
+    "swift": "swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "target": {
+      "compilerVersion": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)",
+      "paths": {
+        "runtimeLibraryImportPaths": [
+          "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx"
+        ],
+        "runtimeLibraryPaths": [
+          "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx",
+          "/usr/lib/swift"
+        ],
+        "runtimeResourcePath": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift"
+      },
+      "swiftCompilerTag": "swiftlang-6.4.0.34.1",
+      "target": {
+        "arch": "arm64",
+        "compatibilityLibraries": [],
+        "librariesRequireRPath": false,
+        "moduleTriple": "arm64-apple-macos",
+        "openbsdBTCFIEnabled": false,
+        "platform": "macosx",
+        "pointerWidthInBits": 64,
+        "pointerWidthInBytes": 8,
+        "swiftRuntimeCompatibilityVersion": "6.4",
+        "triple": "arm64-apple-macosx27.0.0",
+        "unversionedTriple": "arm64-apple-macosx"
+      }
+    },
+    "xcode": "Xcode 27.0\nBuild version 27A266a\n"
+  },
+  "files": [
+    {
+      "archiveName": "tools/protoc-gen-swift",
+      "bytes": 4551152,
+      "mode": 493,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/swift-protobuf/.build/arm64-apple-macosx/release/protoc-gen-swift",
+      "roles": [
+        "accepted-protoc-gen-swift",
+        "swiftprotobuf-expectedPlugin"
+      ],
+      "sha256": "0fce3940b6b6788dbb64f1f0c1d9ceace5e9999189d3aea7630eb1e106d9b31a"
+    },
+    {
+      "archiveName": "modules/SwiftProtobuf.swiftmodule",
+      "bytes": 2520208,
+      "mode": 420,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/swift-protobuf/.build/arm64-apple-macosx/release/Modules/SwiftProtobuf.swiftmodule",
+      "roles": [
+        "accepted-SwiftProtobuf-module"
+      ],
+      "sha256": "5306263045405c3450b00a2de7ea708527fedf714bee0990e4ff032cea35deee"
+    },
+    {
+      "archiveName": "tools/anytype-swift-filesplit-v1",
+      "bytes": 39712376,
+      "mode": 493,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/candidate-swift/build/anytype-swift-filesplit-v1",
+      "roles": [
+        "accepted-universal-FileSplit",
+        "filesplit-consumerPath"
+      ],
+      "sha256": "76fa17fc86dcbc1d00367df38be641fe0756be78354fa5dd4ec81d496fb5623d"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/receipt.json",
+      "bytes": 17188,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/receipt.json",
+      "roles": [
+        "swiftprotobuf-receipt"
+      ],
+      "sha256": "133e5230f51b792ff65fb011028db609f74aa0288e6a22dc1f31d0f873595c7f"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/actual-swiftprotobuf-products.json",
+      "bytes": 4150,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/actual-swiftprotobuf-products.json",
+      "roles": [
+        "swiftprotobuf-products"
+      ],
+      "sha256": "aa2eeb5af92c7c753888aa5cb6bc9d424039d37948093f6a76a0d33f3e8028e6"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-e305-b18-source-union-20261129-1/root-swiftprotobuf-product-qualification-execution1/receipt.json",
+      "bytes": 3544,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-e305-b18-source-union-20261129-1/root-swiftprotobuf-product-qualification-execution1/receipt.json",
+      "roles": [
+        "swiftprotobuf-rootReceipt"
+      ],
+      "sha256": "5b368038e897263fd6af420d6d9686424fa540359376d71c58a354c8b3abf06a"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/receipt.json",
+      "bytes": 19145,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/receipt.json",
+      "roles": [
+        "filesplit-receipt"
+      ],
+      "sha256": "b414fc00ce65b714178398a06b2440a8797fc327c529e6fdacf150f6ef40a965"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-e305-b18-source-union-20261129-1/root-filesplit-x86-label-continuation-execution1/receipt.json",
+      "bytes": 3519,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-e305-b18-source-union-20261129-1/root-filesplit-x86-label-continuation-execution1/receipt.json",
+      "roles": [
+        "filesplit-rootReceipt"
+      ],
+      "sha256": "e0647146298f3f9ac83558ae9761ff10a543a1880d3c0b766daf430338b6a66c"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/actual-filesplit-products.json",
+      "bytes": 5330,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/actual-filesplit-products.json",
+      "roles": [
+        "filesplit-products"
+      ],
+      "sha256": "a395f8b3f34bdfc1e121218b547aaa63692031136e21de3fd712da27463d0cec"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/receipt.json",
+      "bytes": 9887,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/receipt.json",
+      "roles": [
+        "filesplit-priorFailure"
+      ],
+      "sha256": "c39c3c4d78aeee5b3b1ccae28f584ef068c690eb6a42d1c3c8bfee07cdcb689d"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation1/receipt.json",
+      "bytes": 13828,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation1/receipt.json",
+      "roles": [
+        "filesplit-labelFailure"
+      ],
+      "sha256": "73049acfca55a777b9a6b1addb2e9a2afea6cb5fc1d483af209c25cb58cd785d"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/recovered-source-before.json",
+      "bytes": 404406,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/recovered-source-before.json",
+      "roles": [
+        "swiftprotobuf-recoveredSourceBefore"
+      ],
+      "sha256": "c76fe148fa2fe1676c717e7207e22c377d45595eaaadf963de11acef2d934b01"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/recovered-source-after.json",
+      "bytes": 404406,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/recovered-source-after.json",
+      "roles": [
+        "swiftprotobuf-recoveredSourceAfter"
+      ],
+      "sha256": "c76fe148fa2fe1676c717e7207e22c377d45595eaaadf963de11acef2d934b01"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/staged-source-before.json",
+      "bytes": 404406,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/staged-source-before.json",
+      "roles": [
+        "swiftprotobuf-stagedSourceBefore"
+      ],
+      "sha256": "091f3c67564dd3d4d8fdea27ec8f2db9c457dac223adb009781e007bd5674ce0"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/staged-source-after.json",
+      "bytes": 404406,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/staged-source-after.json",
+      "roles": [
+        "swiftprotobuf-stagedSourceAfter"
+      ],
+      "sha256": "091f3c67564dd3d4d8fdea27ec8f2db9c457dac223adb009781e007bd5674ce0"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/source-inputs-before.json",
+      "bytes": 16637,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/source-inputs-before.json",
+      "roles": [
+        "swiftprotobuf-sourceInputsBefore"
+      ],
+      "sha256": "6c87e2ec4b499cde43066f4f359d20b6dff8b46fe9d63cd9d038bc0073e7c93e"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/source-inputs-after.json",
+      "bytes": 16637,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/source-inputs-after.json",
+      "roles": [
+        "swiftprotobuf-sourceInputsAfter"
+      ],
+      "sha256": "6c87e2ec4b499cde43066f4f359d20b6dff8b46fe9d63cd9d038bc0073e7c93e"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/product-custody-before.json",
+      "bytes": 1505,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/product-custody-before.json",
+      "roles": [
+        "swiftprotobuf-productCustodyBefore"
+      ],
+      "sha256": "0c6e6604ea0e68d788fa5ef3f47bef8f99ccbcfcbd7365e6c3f6a936d6a0074f"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/product-custody-after.json",
+      "bytes": 1505,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/product-custody-after.json",
+      "roles": [
+        "swiftprotobuf-productCustodyAfter"
+      ],
+      "sha256": "0c6e6604ea0e68d788fa5ef3f47bef8f99ccbcfcbd7365e6c3f6a936d6a0074f"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/predecessor-custody-before.json",
+      "bytes": 19050,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/predecessor-custody-before.json",
+      "roles": [
+        "swiftprotobuf-predecessorCustodyBefore"
+      ],
+      "sha256": "fa09cd5f0f731039bc7180943237627a5f38d89f4c0d2902452a7bca38382b49"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/predecessor-custody-after.json",
+      "bytes": 19050,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/predecessor-custody-after.json",
+      "roles": [
+        "swiftprotobuf-predecessorCustodyAfter"
+      ],
+      "sha256": "fa09cd5f0f731039bc7180943237627a5f38d89f4c0d2902452a7bca38382b49"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-xcode-version/started.json",
+      "bytes": 349,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-xcode-version/started.json",
+      "roles": [
+        "swiftprotobuf-command-original-xcode-version-started.json"
+      ],
+      "sha256": "de11375f7751e36b07fef2e7fa2d9dae52cbe11e820318b53ebb3cf5a6c87e6e"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-xcode-version/process-exit.json",
+      "bytes": 607,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-xcode-version/process-exit.json",
+      "roles": [
+        "swiftprotobuf-command-original-xcode-version-process-exit.json"
+      ],
+      "sha256": "758656a5abb03b7126632f0e26633a76a14f0480cddb48f8d61bc21c8af6d3a9"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-xcode-version/result.json",
+      "bytes": 1050,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-xcode-version/result.json",
+      "roles": [
+        "swiftprotobuf-command-original-xcode-version-result.json"
+      ],
+      "sha256": "c49a2b86221f60701932826a662cabc55ef0345f86fc9f3460a059055fd535e6"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-xcode-version/original.log",
+      "bytes": 33,
+      "mode": 420,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-xcode-version/original.log",
+      "roles": [
+        "swiftprotobuf-command-original-xcode-version-original.log"
+      ],
+      "sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swift-version/started.json",
+      "bytes": 356,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swift-version/started.json",
+      "roles": [
+        "swiftprotobuf-command-original-swift-version-started.json"
+      ],
+      "sha256": "5e0f48d0a82265e7066c41c301a9dd3188d925cf87e3656441a3f9e921927b66"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swift-version/process-exit.json",
+      "bytes": 616,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swift-version/process-exit.json",
+      "roles": [
+        "swiftprotobuf-command-original-swift-version-process-exit.json"
+      ],
+      "sha256": "a6883943fbb99224795ecef7d61a8ceb60af7fb77b3d214f173ba6af25af79ba"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swift-version/result.json",
+      "bytes": 1060,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swift-version/result.json",
+      "roles": [
+        "swiftprotobuf-command-original-swift-version-result.json"
+      ],
+      "sha256": "6fb9662372972f69f451cd2a2208ff031abe1589515e022d2c82f660535e377a"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swift-version/original.log",
+      "bytes": 128,
+      "mode": 420,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swift-version/original.log",
+      "roles": [
+        "swiftprotobuf-command-original-swift-version-original.log"
+      ],
+      "sha256": "30bb0d72a580e8e936ab32e24cab2876f82fa6b06d66fef876fe21a47e828acc"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swift-target/started.json",
+      "bytes": 367,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swift-target/started.json",
+      "roles": [
+        "swiftprotobuf-command-original-swift-target-started.json"
+      ],
+      "sha256": "d9cf14756a076da08cb8ef6d5955aa00c8b483193b91622389426ea4982d990d"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swift-target/process-exit.json",
+      "bytes": 627,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swift-target/process-exit.json",
+      "roles": [
+        "swiftprotobuf-command-original-swift-target-process-exit.json"
+      ],
+      "sha256": "f1e47a2f77e2d61e4c685c9751788f7d03cf10a1274de5914e21b757dfe9ed3c"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swift-target/result.json",
+      "bytes": 1069,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swift-target/result.json",
+      "roles": [
+        "swiftprotobuf-command-original-swift-target-result.json"
+      ],
+      "sha256": "293f78cfdc8502de474c54b9abc9fe4a90a3a8659465e88f01c29f9facac67b6"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swift-target/original.log",
+      "bytes": 1003,
+      "mode": 420,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swift-target/original.log",
+      "roles": [
+        "swiftprotobuf-command-original-swift-target-original.log"
+      ],
+      "sha256": "723862251a92f4e39ea84812234755f0110ca5151f9c21516853daab508e26bd"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/swift-build-routing-help/started.json",
+      "bytes": 367,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/swift-build-routing-help/started.json",
+      "roles": [
+        "swiftprotobuf-command-swift-build-routing-help-started.json"
+      ],
+      "sha256": "b5b2229fc5225803586322e3e9193809b565e574b888365e96f40243f7d61679"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/swift-build-routing-help/process-exit.json",
+      "bytes": 628,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/swift-build-routing-help/process-exit.json",
+      "roles": [
+        "swiftprotobuf-command-swift-build-routing-help-process-exit.json"
+      ],
+      "sha256": "a13e8034f81cc87005ba13c60962d599973f55bc2229a68b28e139d81d0121d4"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/swift-build-routing-help/result.json",
+      "bytes": 1074,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/swift-build-routing-help/result.json",
+      "roles": [
+        "swiftprotobuf-command-swift-build-routing-help-result.json"
+      ],
+      "sha256": "803408dff84440609b547df248b2c41095d1e70677f7bacd4e450a858690b4b7"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/swift-build-routing-help/original.log",
+      "bytes": 11199,
+      "mode": 420,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/swift-build-routing-help/original.log",
+      "roles": [
+        "swiftprotobuf-command-swift-build-routing-help-original.log"
+      ],
+      "sha256": "b8d7b9236dc1900fc37c14ceef57cec2ae514db13ffacf6a5c6540f6cb9edf58"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swiftprotobuf-build/started.json",
+      "bytes": 818,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swiftprotobuf-build/started.json",
+      "roles": [
+        "swiftprotobuf-command-original-swiftprotobuf-build-started.json"
+      ],
+      "sha256": "88bab65718284ee6bc7a6cac9d0fcf395c74bacc2ee78a440f98d9374b654051"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swiftprotobuf-build/process-exit.json",
+      "bytes": 1078,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swiftprotobuf-build/process-exit.json",
+      "roles": [
+        "swiftprotobuf-command-original-swiftprotobuf-build-process-exit.json"
+      ],
+      "sha256": "0c5919fe331012ab684d02b9f280ab98db5f29699b11a4f62974b7c93fa389a5"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swiftprotobuf-build/result.json",
+      "bytes": 1528,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swiftprotobuf-build/result.json",
+      "roles": [
+        "swiftprotobuf-command-original-swiftprotobuf-build-result.json"
+      ],
+      "sha256": "1bfd0089e183a0216fb5ef3463122abe0c71de67f27df72a5b71aeb84cb94193"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swiftprotobuf-build/original.log",
+      "bytes": 1073,
+      "mode": 420,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swiftprotobuf-build/original.log",
+      "roles": [
+        "swiftprotobuf-command-original-swiftprotobuf-build-original.log"
+      ],
+      "sha256": "0e30b6400d5259c0e1e6eb816c329c4c03d4f49b988e025e6338c01c9202797e"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swiftprotobuf-bin-path/started.json",
+      "bytes": 842,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swiftprotobuf-bin-path/started.json",
+      "roles": [
+        "swiftprotobuf-command-original-swiftprotobuf-bin-path-started.json"
+      ],
+      "sha256": "4e4fa8494061887a5eaf30475153c6f425a3bd54af6a7cd144d93e05dbcfbfdd"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swiftprotobuf-bin-path/process-exit.json",
+      "bytes": 1101,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swiftprotobuf-bin-path/process-exit.json",
+      "roles": [
+        "swiftprotobuf-command-original-swiftprotobuf-bin-path-process-exit.json"
+      ],
+      "sha256": "29b14473180037a97632732f94566977aa14d402c6ed223d860492217026c452"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swiftprotobuf-bin-path/result.json",
+      "bytes": 1554,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swiftprotobuf-bin-path/result.json",
+      "roles": [
+        "swiftprotobuf-command-original-swiftprotobuf-bin-path-result.json"
+      ],
+      "sha256": "9c5dddf462b7eae6251eb5d8478cf27fe1377f576c9b3aaa5dfabc7015d01071"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swiftprotobuf-bin-path/original.log",
+      "bytes": 358,
+      "mode": 420,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/commands/original-swiftprotobuf-bin-path/original.log",
+      "roles": [
+        "swiftprotobuf-command-original-swiftprotobuf-bin-path-original.log"
+      ],
+      "sha256": "1fa390b1a89dd178823b45358b6761a22e48d48ab87b6ed6858293a18edb68d0"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/receipt.json",
+      "bytes": 6353,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/receipt.json",
+      "roles": [
+        "literal-pb4-qualifier-failure"
+      ],
+      "sha256": "51dd4f749ee20f8916f69d2147545e18f150a1840c96210c1223ee687d0fb3f8"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/commands/original-swift-protobuf-version/original.log",
+      "bytes": 24,
+      "mode": 420,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/commands/original-swift-protobuf-version/original.log",
+      "roles": [
+        "actual-plugin-version",
+        "actual-plugin-version-owned-original.log"
+      ],
+      "sha256": "df881c41b0ccbd9d087ad08641f1db2fa50560b6e4246d4124a9f9243b54458d"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/commands/original-swift-protobuf-version/started.json",
+      "bytes": 496,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/commands/original-swift-protobuf-version/started.json",
+      "roles": [
+        "actual-plugin-version-owned-started.json"
+      ],
+      "sha256": "0fe7382a893fbed8b84a5fba58903f44f4f00ec4c52d80ba41d73f64c60f3fc3"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/commands/original-swift-protobuf-version/process-exit.json",
+      "bytes": 753,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/commands/original-swift-protobuf-version/process-exit.json",
+      "roles": [
+        "actual-plugin-version-owned-process-exit.json"
+      ],
+      "sha256": "7a089b31178dd9fc8a554183e0b28c06590b6e9ceba13e33a06ce862b49af8cc"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/commands/original-swift-protobuf-version/result.json",
+      "bytes": 1220,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/commands/original-swift-protobuf-version/result.json",
+      "roles": [
+        "actual-plugin-version-owned-result.json"
+      ],
+      "sha256": "928fee37b84e4d70f17ce6e6e32274e975a06ba638b82e044ac51641407e2b95"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/source-inputs-before.json",
+      "bytes": 16637,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/source-inputs-before.json",
+      "roles": [
+        "filesplit-sourceInputsBefore"
+      ],
+      "sha256": "6c87e2ec4b499cde43066f4f359d20b6dff8b46fe9d63cd9d038bc0073e7c93e"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/source-inputs-after.json",
+      "bytes": 16637,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/source-inputs-after.json",
+      "roles": [
+        "filesplit-sourceInputsAfter"
+      ],
+      "sha256": "6c87e2ec4b499cde43066f4f359d20b6dff8b46fe9d63cd9d038bc0073e7c93e"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/recovered-sources-before.json",
+      "bytes": 4305,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/recovered-sources-before.json",
+      "roles": [
+        "filesplit-recoveredSourcesBefore"
+      ],
+      "sha256": "393b0f667b64006f9c4827cdfe46a827af25e856422fa9dd30fd71a75195b797"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/recovered-sources-after.json",
+      "bytes": 4305,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/recovered-sources-after.json",
+      "roles": [
+        "filesplit-recoveredSourcesAfter"
+      ],
+      "sha256": "393b0f667b64006f9c4827cdfe46a827af25e856422fa9dd30fd71a75195b797"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/staged-source-before.json",
+      "bytes": 4333,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/staged-source-before.json",
+      "roles": [
+        "filesplit-stagedSourceBefore"
+      ],
+      "sha256": "a21a4b6c31b0f6e78e0d12e19f861bbcc908239db30dfe24afbb9bb11f6407e9"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/staged-source-after.json",
+      "bytes": 4333,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/staged-source-after.json",
+      "roles": [
+        "filesplit-stagedSourceAfter"
+      ],
+      "sha256": "a21a4b6c31b0f6e78e0d12e19f861bbcc908239db30dfe24afbb9bb11f6407e9"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/native-backend-inputs-before.json",
+      "bytes": 3497,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/native-backend-inputs-before.json",
+      "roles": [
+        "filesplit-nativeBackendBefore"
+      ],
+      "sha256": "f2f8184887e8bbf397005543ceaa4b20f5a571533d2d12e001e3b11fb77a5e21"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/native-backend-inputs-after.json",
+      "bytes": 3497,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/native-backend-inputs-after.json",
+      "roles": [
+        "filesplit-nativeBackendAfter"
+      ],
+      "sha256": "f2f8184887e8bbf397005543ceaa4b20f5a571533d2d12e001e3b11fb77a5e21"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/thin-products-before.json",
+      "bytes": 2445,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/thin-products-before.json",
+      "roles": [
+        "filesplit-thinProductsBefore"
+      ],
+      "sha256": "a9c0f62056b8798a85be78f9ab26a15088e97d82ed2c3de5266b702ec3372364"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/thin-products-after.json",
+      "bytes": 2445,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/thin-products-after.json",
+      "roles": [
+        "filesplit-thinProductsAfter"
+      ],
+      "sha256": "a9c0f62056b8798a85be78f9ab26a15088e97d82ed2c3de5266b702ec3372364"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/prior-originals-before.json",
+      "bytes": 49501,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/prior-originals-before.json",
+      "roles": [
+        "filesplit-priorOriginalsBefore"
+      ],
+      "sha256": "a3745255ba374a3fe4491fd91d2cb82c9072840d03c030c94760c5bb9829e39c"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/prior-originals-after.json",
+      "bytes": 49501,
+      "mode": 384,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/prior-originals-after.json",
+      "roles": [
+        "filesplit-priorOriginalsAfter"
+      ],
+      "sha256": "a3745255ba374a3fe4491fd91d2cb82c9072840d03c030c94760c5bb9829e39c"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation1/commands/original-filesplit-arm64-architecture/original.log",
+      "bytes": 6,
+      "mode": 420,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation1/commands/original-filesplit-arm64-architecture/original.log",
+      "roles": [
+        "filesplit-arm64-architecture"
+      ],
+      "sha256": "c1669e1d8edca98769c37d494b76442a1d6e5ffffd7b4da1fb63aef8ebaf6f01"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/commands/original-filesplit-arm64-bin-path/original.log",
+      "bytes": 385,
+      "mode": 420,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/commands/original-filesplit-arm64-bin-path/original.log",
+      "roles": [
+        "filesplit-arm64-bin-path"
+      ],
+      "sha256": "d6568be735d1f8853385d946b54ab708ee39988a9774c8c25f90cc1c011227f3"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/commands/original-filesplit-x86-64-architecture/original.log",
+      "bytes": 7,
+      "mode": 420,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/commands/original-filesplit-x86-64-architecture/original.log",
+      "roles": [
+        "filesplit-x86_64-architecture"
+      ],
+      "sha256": "aaf631698ae5160ceb04a97681a14887fdcab47cd6e0f163c87485b3b1340b62"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/commands/original-filesplit-x86-64-bin-path/original.log",
+      "bytes": 386,
+      "mode": 420,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/commands/original-filesplit-x86-64-bin-path/original.log",
+      "roles": [
+        "filesplit-x86_64-bin-path"
+      ],
+      "sha256": "30018ee2f59784f25b85287a47b4e95ed7ce8b8da1d36f67fbd7f409b8a1c302"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/commands/original-filesplit-architectures/original.log",
+      "bytes": 13,
+      "mode": 420,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/continuation2/commands/original-filesplit-architectures/original.log",
+      "roles": [
+        "actual-universal-architecture"
+      ],
+      "sha256": "9cb483fd3739db2602d4c5bf672f4af954dc6dad82b36e8642b034af58f11c11"
+    },
+    {
+      "archiveName": "originals/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/candidate-swift/Tools/anytype-swift-filesplit/Tests/AnytypeSwiftFilesplitTests/ParserTetsts.swift",
+      "bytes": 2639,
+      "mode": 420,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/candidate-swift/Tools/anytype-swift-filesplit/Tests/AnytypeSwiftFilesplitTests/ParserTetsts.swift",
+      "roles": [
+        "original-filesplit-test"
+      ],
+      "sha256": "bd7664e376082643bccef6a44371703d110d3bc8af91d33b9a3f725ecf6a9260"
+    }
+  ],
+  "originalInventorySHA256": "d0152a2a0d537d037893024ba6cf2b81da5ef1d469d5b2b12f38d32f4991160d",
+  "remoteSeconds": 120,
+  "schema": "pinkha-fixed-accepted-swift-tools-stream-v1",
+  "sourceBytes": 48754938,
+  "sourceRoots": [
+    "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4",
+    "/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2",
+    "/Users/m1/builds/pinkha-heart-e305-b18-source-union-20261129-1/root-swiftprotobuf-product-qualification-execution1",
+    "/Users/m1/builds/pinkha-heart-e305-b18-source-union-20261129-1/root-filesplit-x86-label-continuation-execution1"
+  ],
+  "verifyInPlaceOnly": [
+    {
+      "bytes": 2520208,
+      "mode": 420,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-swiftprotobuf-build-20261129-4/qualification1/swiftprotobuf-module/SwiftProtobuf.swiftmodule",
+      "role": "accepted-module-retained-original-copy",
+      "sha256": "5306263045405c3450b00a2de7ea708527fedf714bee0990e4ff032cea35deee"
+    },
+    {
+      "bytes": 19510904,
+      "mode": 493,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/candidate-swift/Tools/anytype-swift-filesplit/.build/arm64-apple-macosx/release/anytype-swift-filesplit",
+      "role": "actual-arm64-thin-original",
+      "sha256": "3b1952b5983d06baf25a48493d168740d188b9c1c7bbfe12ee738b3a59bc0e66"
+    },
+    {
+      "bytes": 20190616,
+      "mode": 493,
+      "path": "/Users/m1/builds/pinkha-heart-current-b18-c489-filesplit-build-20261129-2/candidate-swift/Tools/anytype-swift-filesplit/.build/x86_64-apple-macosx/release/anytype-swift-filesplit",
+      "role": "actual-x86_64-thin-original",
+      "sha256": "5ac1b3904dab477345a22986da06d9e22a5c59016d4c9d77786f78d912853c9b"
+    }
+  ]
+}

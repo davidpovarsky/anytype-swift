@@ -1,0 +1,180 @@
+{
+  "actualAcceptedTools": {
+    "assetId": 809856040,
+    "bytes": 48967680,
+    "releaseId": 462644768,
+    "sha256": "1b0d3cfa97bba57f2a77caed9b0c5a4f1baa263deb1667a133077086a6033c3a",
+    "sourceCustodyGit": "f32e56b3a2715ba39fcca387448f5eabf151d91a",
+    "transferReceiptGit": "d2eec92201ec95b16ecf2e4b9d83c369717fa030"
+  },
+  "budgets": {
+    "SwiftFreshAdmissionBytes": 3623878656,
+    "SwiftOnlyMaximumRoleSeconds": 4920,
+    "SwiftPolicy": {
+      "allocationSampleSeconds": 5,
+      "buildCommandSeconds": 1800,
+      "commandSeconds": 1800,
+      "concurrentAllowanceBytes": 134217728,
+      "estimatedIncrementBytes": 1342177280,
+      "liveFloorBytes": 2147483648,
+      "maximumLogsBytes": 67108864,
+      "maximumNewFileBytes": 536870912,
+      "maximumOneLogBytes": 16777216,
+      "maximumOwnedGrowthBytes": 2147483648,
+      "metadataEntries": 150000,
+      "metadataScanSeconds": 30,
+      "phaseSeconds": 3000,
+      "terminalReserveBytes": 8388608
+    },
+    "SwiftSeconds": 3000,
+    "additionalSwiftEstimatedIncrementBytes": 1342177280,
+    "combinedMaximumRoleSeconds": 14100,
+    "declaredNewSwiftStagingUpperBoundBytes": 201326592,
+    "exactNewSwiftArchiveBytes": 112269106,
+    "exactNewSwiftDataBytes": 37283,
+    "exactNewSwiftPublicationInputBytes": 8234207,
+    "exactNewSwiftStagedInputBytes": 120540596,
+    "nativeConcurrentReserveBytes": 536870912,
+    "observationsAreNotAdmission": true,
+    "providerOutputMaximumAdditionalBytes": 0,
+    "sourceMaterializeSeconds": 120,
+    "stageOriginalNativeFloorBytes": 25769803776,
+    "stageSeconds": 1800,
+    "stagingOverheadBytes": 67108864,
+    "staticSwiftControlBytes": 94168
+  },
+  "commands": [
+    {
+      "label": "original-xcode-version",
+      "maximumSeconds": 30
+    },
+    {
+      "label": "original-swift-version",
+      "maximumSeconds": 30
+    },
+    {
+      "label": "original-swift-target",
+      "maximumSeconds": 30
+    },
+    {
+      "label": "original-make-version",
+      "maximumSeconds": 30
+    },
+    {
+      "label": "original-protoc-version",
+      "maximumSeconds": 30
+    },
+    {
+      "label": "original-swift-protobuf-version",
+      "maximumSeconds": 30
+    },
+    {
+      "label": "original-sourcery-version",
+      "maximumSeconds": 30
+    },
+    {
+      "label": "original-swiftgen-version",
+      "maximumSeconds": 30
+    },
+    {
+      "label": "original-heart-raw-swift",
+      "maximumSeconds": 600
+    },
+    {
+      "label": "original-swift-generation",
+      "maximumSeconds": 900
+    },
+    {
+      "label": "original-generated-swift-typecheck",
+      "maximumSeconds": 900
+    }
+  ],
+  "commandsTotalMaximumSeconds": 2640,
+  "exactSource": {
+    "HeartFiles": 2809,
+    "HeartTree": "dad635461d6f3b178e34ce89ebae585b2fc45167",
+    "actualWorkflowCommit": null,
+    "currentBeforeimageCommit": "80c2111f01ddb16ccce96d2f84c033a1eb1056f0",
+    "currentGeneratedBeforeimages": 696,
+    "currentProtected": 19,
+    "nativeFiles": 5133,
+    "nativeManifestSHA256": "49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35",
+    "originalRawProtos": 9,
+    "originalSourceFiles": 23,
+    "selectedOriginalSchemaFiles": 15,
+    "unionBeforeimages": 712
+  },
+  "knownCurrentNativePrivateAssetIds": [
+    809872854,
+    809873505,
+    809873662,
+    809873822,
+    809873911,
+    809874068
+  ],
+  "maximumInvocations": 1,
+  "noAutomaticRetry": true,
+  "outcomes": {
+    "AppRuntimeAcceptance": false,
+    "InvocationNativeLink": false,
+    "actualGeneratedCount": null,
+    "actualReceipt": null,
+    "genuineProtocolTypecheckRequired": true,
+    "x86_64SimulatorNative": false
+  },
+  "owner": {
+    "MacLocksUsed": false,
+    "cancelInProgress": false,
+    "originalCommandOwnerGit": "84d83377bf23fa25e7b4cd598bcf3a6fd9159187",
+    "overallSeconds": 20400,
+    "phaseOneShotClaims": true,
+    "positiveOwnGroupAbsenceRequired": true,
+    "sameHostedProcess": true,
+    "workflowTimeoutMinutes": 360
+  },
+  "readyToExecute": false,
+  "requestInputBeforeimage": {
+    "bytes": 12570,
+    "commit": "7a710081801e5590418e181eb58afe65d3640569",
+    "gitBlob": "90e2d9a3dddbdbd7c0527150e34c3bb9f8237f1a",
+    "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/request.json",
+    "repository": "davidpovarsky/anytype-swift",
+    "sha256": "cef17fb23eede0c11558c77835bad3cc7325ee908c694cfc12c25ae1abfd2880"
+  },
+  "runner": {
+    "actualUIDGID": true,
+    "architecture": "arm64",
+    "developerDir": "/Applications/Xcode_27.app/Contents/Developer",
+    "existingLabel": "xcode-27",
+    "isolated": true,
+    "platform": "Darwin",
+    "python": "3.12",
+    "swift": "Exact whole accepted Swift6.4.0.34.1 driver/version and target JSON; only selected Xcode installation prefix may differ.",
+    "xcode": "Xcode 27.0\nBuild version 27A266a"
+  },
+  "schema": "pinkha-hosted-original-Swift-execution-recipe-v1",
+  "scope": {
+    "AppBuilds": 0,
+    "activeNativeRunUntouched": "46310358631",
+    "nativeCompilerPhases": 0,
+    "optionalCombinedScope": "UNREACHABLE: selected Swift request must set nativeSequenceAfterGeneration=false. The original native branches remain in the derived source only; existing native workflow/request/caller are untouched.",
+    "phaseOrder": [
+      "native-materialize",
+      "swift-generation"
+    ],
+    "resolverInvocations": 0,
+    "selected": "SWIFT_ONLY",
+    "signingActions": 0,
+    "sourcePromotion": false,
+    "toolBuilds": 0
+  },
+  "toolchainMismatch": "Fail with original version logs; a genuine separately reviewed tool rebuild may resolve an actual mismatch, never module identity normalization.",
+  "workflow": {
+    "activeNativeWorkflowModified": false,
+    "concurrencyGroup": "pinkha-current-original-swift-${github.ref}",
+    "job": "current-swift",
+    "jobCallerPath": "Tools/AnyEngineValidation/w3_current_swift_generation_hosted_20261129/hosted_swift_job.py",
+    "repositoryPath": ".github/workflows/pinkha-current-original-swift.yml",
+    "requestPath": "Tools/AnyEngineValidation/w3_current_swift_generation_hosted_20261129/request.json"
+  }
+}
