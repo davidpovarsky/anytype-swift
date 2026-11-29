@@ -1,0 +1,26 @@
+{
+  "schema": "pinkha-gnu7-chain-contract-metadata-addendum-v1",
+  "status": "METADATA_ONLY_COMPLETE_BEFORE_AFTER_JOINED",
+  "before": {
+    "gitBlob": "b4c8c7ea2ca3bdd6436be0795fbc40ffa5bd580d",
+    "bytes": 27964,
+    "sha256": "5e9fc530a80a6d873da71d1034e878bb4db7b2d5732a135edf3dc33f6c61a66f"
+  },
+  "after": {
+    "gitBlob": "f68cc7ba8b2a25c9a231e9b73d5bfef1fb5e0ebf",
+    "bytes": 28156,
+    "sha256": "a0d2693e2317560a51526212502610dbf13990fde0b6317b20e9ba30e1bad332"
+  },
+  "field": "preservedFrozenChain.inverse",
+  "addedValue": {
+    "gitBlob": "6867ab468340fba636d7ca059e1c326603448833",
+    "bytes": 2025461,
+    "sha256": "a537c59d233d0256351959ae2f35e1c53bb3dc10f6cff981aaa9945a457a27c3"
+  },
+  "algorithm": "Parse the preserved draft, append the one named nested pin field, serialize with two-space indentation and one LF. Removing that exact field from the current contract reconstructs every original byte.",
+  "wholeForward": true,
+  "wholeReverse": true,
+  "sourceChanges": 0,
+  "policyChanges": 0,
+  "reason": "The first contract draft omitted an explicit retained full-chain inverse locator. Its predecessor contract already carried the same exact pin. Both complete drafts are preserved."
+}

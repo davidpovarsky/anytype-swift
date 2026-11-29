@@ -1,0 +1,121 @@
+{
+  "schema": "pinkha-gnu7-parent-opened-custody-contract-v1",
+  "status": "SOURCE_FROZEN_ROOT_PEER_AND_ONE_FOCUSED_RECEIVED_ONLY_FAULT_WORKER_PENDING",
+  "source": {
+    "gitBlob": "3ce5c6f347a6cf1bff1d711be06bd07b3e04830d",
+    "bytes": 67166,
+    "sha256": "55171719f9870fa1036d6005a918fe72938bd4aba14bcfc5404e5f114519310e"
+  },
+  "definition": {
+    "gitBlob": "654f096aa6bff2e0f2b4ab3fb9ba4fe5b3e8d89c",
+    "bytes": 3692,
+    "sha256": "7a44ced5a4296d6800e06f7f26079635e89949657a8d7824a8d5f47f32c4cf4a"
+  },
+  "inverse": {
+    "gitBlob": "7248864dfa218a2f47a47639700d4c60ff2d8418",
+    "bytes": 7364,
+    "sha256": "2df637d0c5b6429f71915f98557b8729dcf136048202bc6056bd486e7aaa3a12"
+  },
+  "preservedFinding": {
+    "gitBlob": "434cea0b2a35052dae8f53851b7191333e83f875",
+    "bytes": 3083,
+    "sha256": "b98956c7889c6f957b53672f4efe01413d92dd79114a69257130ef58ceda529e"
+  },
+  "predecessor": {
+    "gitBlob": "55a343dc29966b9f7a047a10cdbadbf61cfb4277",
+    "bytes": 64174,
+    "sha256": "dea07a56653c3eedf4234e7c55aadc6406718172cd356b3f2e9edf91562585a3"
+  },
+  "assignment": "Root authorized exactly the parent opened() one-function seam. Core two-method ownership remains N's separate source. C owns later exact complete pin propagation after both scopes close.",
+  "interface": {
+    "signature": "opened(path, flags, mode=0o600) -> one owned fd on success",
+    "callersUnchanged": true,
+    "context": [
+      "Path",
+      "os",
+      "signal",
+      "require",
+      "tick"
+    ],
+    "ordinaryBuiltins": [
+      "getattr",
+      "reversed",
+      "repr",
+      "str",
+      "RuntimeError",
+      "BaseException"
+    ],
+    "moduleMainNotPartOfFaultWorker": true
+  },
+  "ownership": {
+    "unchangedPathPolicy": "Path must be absolute, contain no '..' component or backslash; root and ancestors use the existing O_PATH/DIRECTORY/CLOEXEC and explicit NOFOLLOW flags; leaf flags and mode remain caller-supplied as before.",
+    "recordCount": 2,
+    "recordShape": [
+      "descriptor or None",
+      "uncertain close boolean",
+      "transferred boolean",
+      "first per-record close/restore exception or None"
+    ],
+    "allocation": "Both records and the containing sticky state are registered on opened._custody before the first open. No container insertion is required after an open returns.",
+    "acquisition": "Block exactly ALRM/TERM/INT around os.open and its preallocated-slot assignment; restore the previous mask in finally. If restoration raises, the outer exception path still owns the newly opened fd.",
+    "incrementalTraversal": "Preserve the original parent/next walk and its loop tick. The next fd remains registered while the old parent is closed; only a successful cleanup advances the walk.",
+    "close": "Mark uncertain before os.close. Set descriptor=None only after successful close. A raising close is retained and never retried, even if the OS may already have released its numeric fd. Independent certain descriptors are still attempted once during bounded cleanup.",
+    "failure": "Cleanup failures latch opened._custody.failed; later calls refuse before opening anything. The raised failure retains the exact state through gnu_parent_opened_custody. Two records bound cleanup without new opens, discovery or failed-guard reentry.",
+    "return": "The root or leaf remains in custody until all ancestor closes and their mask restoration succeed. It is marked transferred only immediately before the successful return; if return setup is interrupted inside the try, the exception cleanup still closes the registered leaf.",
+    "normalResourcePeak": "At most two path-walk descriptors; existing callers may separately own borrowed/previous descriptors. No fd-duplication or inherited-root close is introduced."
+  },
+  "callerInspection": {
+    "sites": 8,
+    "names": [
+      "source_read initial content and named-current identity",
+      "public_meta",
+      "names",
+      "two owned-write helpers' parent dirfds",
+      "one exact artifact read helper",
+      "GNU-input alias parent inspection"
+    ],
+    "noCallerAPIChange": true,
+    "singleHandleCallerFinallyCloseUnchanged": true,
+    "rawCallerCloseExceptionsStillPropagate": true,
+    "noClaimOfUniversalRawCloseAudit": true
+  },
+  "focusedWorkerPlan": {
+    "owner": "N builds one shared focused resolver/parent actual-definition worker; Root peers and executes exactly once.",
+    "requiredParentCases": [
+      "normal root and multi-component leaf transfer",
+      "old-parent close raises before simulated release: next fd closed, old never retried",
+      "old-parent close raises after simulated release: numeric fd never retried",
+      "last-parent close cancels return: newly acquired leaf is closed",
+      "acquisition mask restore raises: registered fd cleaned up",
+      "cleanup mask restore raises after positive close: no retry of positively closed fd"
+    ],
+    "subject": "Actual complete definition654f, loaded without executing the full parent module.",
+    "stateReset": "Use a fresh actual function object per independent synthetic case so opened._custody has no hidden cross-case contamination.",
+    "noPrevious64Replay": true,
+    "noOriginalGNU19Replay": true,
+    "noPreviousPure8Replay": true,
+    "noPhysicalDescriptorCredit": true
+  },
+  "unchanged": [
+    "All 34 GNU action vectors/environment/stdin and all19 retained originals",
+    "The three pure original/current/refresh qualifiers",
+    "Current explicit metadata/byte/target witnesses and fixed expected pins",
+    "Source/path/identity/owner/full11 rules outside this exact ownership seam",
+    "Every numerical resource, output, time and input budget",
+    "f9/namespace/seccomp/capability/process-group mechanics",
+    "All other parent source bytes including six current control pins"
+  ],
+  "pending": [
+    "Root source peer of the one-function delta",
+    "N exact focused worker assembly/case peer and Root one actual result",
+    "C narrow core/supervisor/parent/entry/installer pin propagation and final whole accounting",
+    "Fresh Root-only installer/runtime admission and original successful result"
+  ],
+  "authorActivity": {
+    "GitSourceCreationAndReadback": true,
+    "hostActions": 0,
+    "PythonParseImportOrExecution": 0,
+    "runtimeTests": 0,
+    "sourceControlOrPolicyChangesOutsideOneFunction": 0
+  }
+}

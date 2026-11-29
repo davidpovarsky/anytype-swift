@@ -1,0 +1,684 @@
+{
+  "schema": "pinkha-sdk838-upload-controls-literal-derivation-v1",
+  "status": "SOURCE_ONLY_FULL_FORWARD_AND_INVERSE_CHECKED",
+  "repository": "davidpovarsky/anytype-swift",
+  "scope": "Two fixed-path upload controls only. No Python parser, import, source execution, target file read or host action was performed by this author.",
+  "bootstrap": {
+    "before": {
+      "gitBlob": "0338203e95e37a6c9911f6538bd525c52c466c46",
+      "bytes": 4235,
+      "sha256": "f2fe3e705f3e27d4cd20e01a19c0a8a99470ce7a7a0d45440c8ec90a0dd52a64"
+    },
+    "after": {
+      "gitBlob": "85f37c6252b9e5217b812b67da8d46fb54f90e3e",
+      "bytes": 6554,
+      "sha256": "108232273f0049d2ce783ae451e6f923ffd58542021c88104d6628f2f45b845f"
+    },
+    "rules": [
+      {
+        "label": "genuine-returned-transfer-path",
+        "before": "P=\"/var/lib/sentinelx/uploads/var/lib/sentinelx/uploads/pinkha-w1-native56-metadata-controls-20261129-transfer2/install_native56_metadata_controls.py\"",
+        "after": "P=\"/var/lib/sentinelx/uploads/pinkha-w1-sdk838-metadata-controls-20261129-transfer1/install_metadata838_controls.py\"",
+        "count": 1,
+        "beforeOffsets": [
+          84
+        ],
+        "afterOffsets": [
+          84
+        ],
+        "beforeSHA256": "f2fe3e705f3e27d4cd20e01a19c0a8a99470ce7a7a0d45440c8ec90a0dd52a64",
+        "afterSHA256": "79112cdff4532cd51b9c4c5738e25d10b71fd2c04c8985d8718ce91c585b7a15"
+      },
+      {
+        "label": "exact-current-installer-length",
+        "before": "N=2878235",
+        "after": "N=819886",
+        "count": 1,
+        "beforeOffsets": [
+          201
+        ],
+        "afterOffsets": [
+          201
+        ],
+        "beforeSHA256": "79112cdff4532cd51b9c4c5738e25d10b71fd2c04c8985d8718ce91c585b7a15",
+        "afterSHA256": "4c73342a00ffb9adc4b245fab01b6edbe9081063d6e7eddd0e83b8bfbbcad54d"
+      },
+      {
+        "label": "exact-current-installer-sha",
+        "before": "SHA=\"1487c4f70b866a2f0143712de2cc2cd0d03faa2b192ef22f1dbfa7d8565ee9ff\"",
+        "after": "SHA=\"c89333f668c7885760beac9fd5e4faecd9a564b15c73285e962c561cd8cd5286\"",
+        "count": 1,
+        "beforeOffsets": [
+          210
+        ],
+        "afterOffsets": [
+          210
+        ],
+        "beforeSHA256": "4c73342a00ffb9adc4b245fab01b6edbe9081063d6e7eddd0e83b8bfbbcad54d",
+        "afterSHA256": "2d69ef889666bb7e8e5cc5cc94160ba3c22172573aa321a8f960992b714b1fdc"
+      },
+      {
+        "label": "exact-current-installer-git",
+        "before": "GIT=\"0259f6831968ee27b4704e6b993e163488e1e71c\"",
+        "after": "GIT=\"b2867dea32b2c603c51eb58582232fda6877bded\"",
+        "count": 1,
+        "beforeOffsets": [
+          281
+        ],
+        "afterOffsets": [
+          281
+        ],
+        "beforeSHA256": "2d69ef889666bb7e8e5cc5cc94160ba3c22172573aa321a8f960992b714b1fdc",
+        "afterSHA256": "7b319117ab768cce2b533296bc1848c414d0c9f97afb16786056f74fa3c39a40"
+      },
+      {
+        "label": "actual-OWNERS-remains-unbound",
+        "before": "OWNERS=[[\"2049\",\"83656\",\"16877\",\"0\",\"0\"],[\"2049\",\"83657\",\"16877\",\"0\",\"0\"],[\"2049\",\"2884912\",\"16877\",\"995\",\"986\"],[\"2049\",\"2884913\",\"16877\",\"995\",\"986\"],[\"2049\",\"2924124\",\"16877\",\"0\",\"0\"],[\"2049\",\"2925661\",\"16877\",\"0\",\"0\"],[\"2049\",\"2925673\",\"16877\",\"0\",\"0\"],[\"2049\",\"2925677\",\"16877\",\"0\",\"0\"],[\"2049\",\"2902182\",\"16877\",\"0\",\"0\"]]",
+        "after": "OWNERS=None",
+        "count": 1,
+        "beforeOffsets": [
+          328
+        ],
+        "afterOffsets": [
+          328
+        ],
+        "beforeSHA256": "7b319117ab768cce2b533296bc1848c414d0c9f97afb16786056f74fa3c39a40",
+        "afterSHA256": "38d4f0c912f6d68095d4a7477f09e357d72e76aabd98999a55e5d7aa8c2ba1d0"
+      },
+      {
+        "label": "actual-SOURCE_META-remains-unbound",
+        "before": "SOURCE_META=[\"2049\",\"2902183\",\"33188\",\"0\",\"0\",\"1\",\"2878235\",\"5624\",\"1795947369002086223\",\"1795947369006086246\",\"1795947369006086246\"]",
+        "after": "SOURCE_META=None",
+        "count": 1,
+        "beforeOffsets": [
+          340
+        ],
+        "afterOffsets": [
+          340
+        ],
+        "beforeSHA256": "38d4f0c912f6d68095d4a7477f09e357d72e76aabd98999a55e5d7aa8c2ba1d0",
+        "afterSHA256": "d5c3b14eb1728414f438183a6e7d4fdd42513d618f6de7782cd1b6bff929f83f"
+      },
+      {
+        "label": "actual-PARENT_META-remains-unbound",
+        "before": "PARENT_META=[\"2049\",\"2902182\",\"16877\",\"0\",\"0\",\"2\",\"4096\",\"8\",\"1795947369002086223\",\"1795947369006086246\",\"1795947369006086246\"]",
+        "after": "PARENT_META=None",
+        "count": 1,
+        "beforeOffsets": [
+          357
+        ],
+        "afterOffsets": [
+          357
+        ],
+        "beforeSHA256": "d5c3b14eb1728414f438183a6e7d4fdd42513d618f6de7782cd1b6bff929f83f",
+        "afterSHA256": "982ae96dd9d7eb2a71325f7c3e5f12c1bad2e236a15f8c0adf26ae5b5a7125ca"
+      },
+      {
+        "label": "fixed-descriptor-custody",
+        "before": "FDS=[]",
+        "after": "HANDLES=[None]*32\nFD_FAILED=False\nCLOSE_ERRORS=[]\nENTRY_ERROR=None\nSTOP={signal.SIGALRM,signal.SIGTERM,signal.SIGINT}",
+        "count": 1,
+        "beforeOffsets": [
+          397
+        ],
+        "afterOffsets": [
+          397
+        ],
+        "beforeSHA256": "982ae96dd9d7eb2a71325f7c3e5f12c1bad2e236a15f8c0adf26ae5b5a7125ca",
+        "afterSHA256": "cead843d944dde6019c61a568454a486d411adc6bda1b7919c31bcaac9c3d166"
+      },
+      {
+        "label": "source-identification",
+        "before": "native56 installer source bootstrap",
+        "after": "SDK838 installer source bootstrap",
+        "count": 1,
+        "beforeOffsets": [
+          578
+        ],
+        "afterOffsets": [
+          578
+        ],
+        "beforeSHA256": "cead843d944dde6019c61a568454a486d411adc6bda1b7919c31bcaac9c3d166",
+        "afterSHA256": "00ac8d1344eb110887ba8bcfda040d108ea0701aa78aad0191798b49158fbbdf"
+      },
+      {
+        "label": "whole-reviewed-custody-helper-insertion",
+        "before": "def alarm(n,f): raise TimeoutError(\"installer bootstrap10s\")\n",
+        "after": "def alarm(n,f): raise TimeoutError(\"installer bootstrap10s\")\ncheck_time=check\ndef acquire(path, flags, dir_fd=None):\n    check_time()\n    need(not FD_FAILED, \"sticky descriptor custody failure\")\n    index = next((i for i, row in enumerate(HANDLES) if row is None), None)\n    need(index is not None, \"fixed32 descriptor custody bound\")\n    row = [None, os.fsdecode(path), False]\n    previous = signal.pthread_sigmask(signal.SIG_BLOCK, STOP)\n    try:\n        HANDLES[index] = row\n        try:\n            fd = os.open(path, flags, dir_fd=dir_fd)\n        except BaseException:\n            HANDLES[index] = None\n            raise\n        row[0] = fd\n        return fd\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK, previous)\ndef release(fd):\n    global FD_FAILED\n    index = next((i for i, row in enumerate(HANDLES)\n                  if row is not None and row[0] == fd), None)\n    need(index is not None and not HANDLES[index][2],\n         \"one owned close; never retry a retained uncertain descriptor\")\n    previous = signal.pthread_sigmask(signal.SIG_BLOCK, STOP)\n    try:\n        row = HANDLES[index]\n        row[2] = True\n        try:\n            os.close(fd)\n            HANDLES[index] = None\n        except BaseException as error:\n            FD_FAILED = True\n            CLOSE_ERRORS.append({\"fd\": fd, \"path\": row[1],\n                                 \"error\": type(error).__name__ + \": \" + str(error)[:200]})\n            raise\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n",
+        "count": 1,
+        "beforeOffsets": [
+          851
+        ],
+        "afterOffsets": [
+          851
+        ],
+        "beforeSHA256": "00ac8d1344eb110887ba8bcfda040d108ea0701aa78aad0191798b49158fbbdf",
+        "afterSHA256": "aac0dcf78669ca1cfde86862b793b5df85d142a41946da935dbb91beb5f17972"
+      },
+      {
+        "label": "actual-binding-and-inherited-limits",
+        "before": "resource.setrlimit(resource.RLIMIT_AS,(268435456,4294967296))\nresource.setrlimit(resource.RLIMIT_CPU,(30,40))\nresource.setrlimit(resource.RLIMIT_NOFILE,(64,64))\nresource.setrlimit(resource.RLIMIT_CORE,(0,0))\nsignal.signal(signal.SIGALRM,alarm)\nsignal.setitimer(signal.ITIMER_REAL,10)",
+        "after": "need(type(OWNERS) is list and len(OWNERS)==len(P.split(\"/\")[1:-1]) and\n     all(type(row) is list and len(row)==5 and all(type(x) is str and x.isdigit() for x in row) for row in OWNERS),\n     \"complete genuine observed ancestor binding is mandatory\")\nneed(type(SOURCE_META) is list and len(SOURCE_META)==11 and\n     type(PARENT_META) is list and len(PARENT_META)==11 and\n     all(type(x) is str and x.isdigit() for row in (SOURCE_META,PARENT_META) for x in row),\n     \"genuine whole source and parent full11 bindings are mandatory\")\nfor kind,wanted in ((resource.RLIMIT_AS,(268435456,4294967296)),\n                    (resource.RLIMIT_CPU,(30,40)),\n                    (resource.RLIMIT_NOFILE,(64,64)),\n                    (resource.RLIMIT_CORE,(0,0))):\n before=resource.getrlimit(kind)\n applied=tuple(cap if old==resource.RLIM_INFINITY else min(old,cap) for old,cap in zip(before,wanted))\n resource.setrlimit(kind,applied)\n need(resource.getrlimit(kind)==applied,\"preserved-or-lowered original bootstrap limits\")\nfor number in STOP:signal.signal(number,alarm)\nsignal.pthread_sigmask(signal.SIG_UNBLOCK,STOP)\nsignal.setitimer(signal.ITIMER_REAL,10)",
+        "count": 1,
+        "beforeOffsets": [
+          2665
+        ],
+        "afterOffsets": [
+          2665
+        ],
+        "beforeSHA256": "aac0dcf78669ca1cfde86862b793b5df85d142a41946da935dbb91beb5f17972",
+        "afterSHA256": "349953949412c967cf582ace4d9779b74b5b97863d908edaa84961a8fb2ec9eb"
+      },
+      {
+        "label": "owned-root-acquisition",
+        "before": " d=os.open(\"/\",flags);FDS.append(d)",
+        "after": " d=acquire(\"/\",flags);root_fd=d",
+        "count": 1,
+        "beforeOffsets": [
+          3892
+        ],
+        "afterOffsets": [
+          3892
+        ],
+        "beforeSHA256": "349953949412c967cf582ace4d9779b74b5b97863d908edaa84961a8fb2ec9eb",
+        "afterSHA256": "d834d6e5d18cda42374b5e579d45e8ca29cf75ed52f0b98fe21febaf4f523fc8"
+      },
+      {
+        "label": "owned-ancestor-acquisition",
+        "before": "  q=os.open(part,flags,dir_fd=d);FDS.append(q)",
+        "after": "  q=acquire(part,flags,dir_fd=d)",
+        "count": 1,
+        "beforeOffsets": [
+          4317
+        ],
+        "afterOffsets": [
+          4317
+        ],
+        "beforeSHA256": "d834d6e5d18cda42374b5e579d45e8ca29cf75ed52f0b98fe21febaf4f523fc8",
+        "afterSHA256": "36d79c807f819433b1d881e4dae840d49bd4bc72f17193f75417a96f6be41386"
+      },
+      {
+        "label": "owned-source-acquisition",
+        "before": " f=os.open(name,os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC|os.O_NONBLOCK,dir_fd=d);FDS.append(f)",
+        "after": " f=acquire(name,os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC|os.O_NONBLOCK,dir_fd=d)",
+        "count": 1,
+        "beforeOffsets": [
+          4737
+        ],
+        "afterOffsets": [
+          4737
+        ],
+        "beforeSHA256": "36d79c807f819433b1d881e4dae840d49bd4bc72f17193f75417a96f6be41386",
+        "afterSHA256": "bac769f2501e24304dfd8521a113171e6225829b99d91ce8c0da1a0683da3028"
+      },
+      {
+        "label": "retained-actual-root-descriptor",
+        "before": "os.fstat(FDS[0])",
+        "after": "os.fstat(root_fd)",
+        "count": 1,
+        "beforeOffsets": [
+          5681
+        ],
+        "afterOffsets": [
+          5681
+        ],
+        "beforeSHA256": "bac769f2501e24304dfd8521a113171e6225829b99d91ce8c0da1a0683da3028",
+        "afterSHA256": "c87541441bc8aba51ef130e31d171ceb595242dfbb70d37e7a810e681fc42d75"
+      },
+      {
+        "label": "positive-all-close-before-same-process-exec",
+        "before": "finally:\n while FDS:os.close(FDS.pop())\ncheck()",
+        "after": "except BaseException as error:\n ENTRY_ERROR=error\nfinally:\n previous=signal.pthread_sigmask(signal.SIG_BLOCK,STOP)\n try:\n  for row in reversed(HANDLES):\n   if row is not None and row[0] is not None and not row[2]:\n    try:release(row[0])\n    except BaseException:pass\n finally:signal.pthread_sigmask(signal.SIG_SETMASK,previous)\nif ENTRY_ERROR is not None:raise ENTRY_ERROR\nneed(not FD_FAILED and not CLOSE_ERRORS and all(row is None for row in HANDLES),\n     \"positive complete source-bootstrap descriptor closure before execution\")\ncheck()",
+        "count": 1,
+        "beforeOffsets": [
+          5839
+        ],
+        "afterOffsets": [
+          5839
+        ],
+        "beforeSHA256": "c87541441bc8aba51ef130e31d171ceb595242dfbb70d37e7a810e681fc42d75",
+        "afterSHA256": "108232273f0049d2ce783ae451e6f923ffd58542021c88104d6628f2f45b845f"
+      }
+    ],
+    "checks": [
+      {
+        "index": 1,
+        "label": "genuine-returned-transfer-path",
+        "count": 1,
+        "beforeSHA256": "f2fe3e705f3e27d4cd20e01a19c0a8a99470ce7a7a0d45440c8ec90a0dd52a64",
+        "afterSHA256": "79112cdff4532cd51b9c4c5738e25d10b71fd2c04c8985d8718ce91c585b7a15"
+      },
+      {
+        "index": 2,
+        "label": "exact-current-installer-length",
+        "count": 1,
+        "beforeSHA256": "79112cdff4532cd51b9c4c5738e25d10b71fd2c04c8985d8718ce91c585b7a15",
+        "afterSHA256": "4c73342a00ffb9adc4b245fab01b6edbe9081063d6e7eddd0e83b8bfbbcad54d"
+      },
+      {
+        "index": 3,
+        "label": "exact-current-installer-sha",
+        "count": 1,
+        "beforeSHA256": "4c73342a00ffb9adc4b245fab01b6edbe9081063d6e7eddd0e83b8bfbbcad54d",
+        "afterSHA256": "2d69ef889666bb7e8e5cc5cc94160ba3c22172573aa321a8f960992b714b1fdc"
+      },
+      {
+        "index": 4,
+        "label": "exact-current-installer-git",
+        "count": 1,
+        "beforeSHA256": "2d69ef889666bb7e8e5cc5cc94160ba3c22172573aa321a8f960992b714b1fdc",
+        "afterSHA256": "7b319117ab768cce2b533296bc1848c414d0c9f97afb16786056f74fa3c39a40"
+      },
+      {
+        "index": 5,
+        "label": "actual-OWNERS-remains-unbound",
+        "count": 1,
+        "beforeSHA256": "7b319117ab768cce2b533296bc1848c414d0c9f97afb16786056f74fa3c39a40",
+        "afterSHA256": "38d4f0c912f6d68095d4a7477f09e357d72e76aabd98999a55e5d7aa8c2ba1d0"
+      },
+      {
+        "index": 6,
+        "label": "actual-SOURCE_META-remains-unbound",
+        "count": 1,
+        "beforeSHA256": "38d4f0c912f6d68095d4a7477f09e357d72e76aabd98999a55e5d7aa8c2ba1d0",
+        "afterSHA256": "d5c3b14eb1728414f438183a6e7d4fdd42513d618f6de7782cd1b6bff929f83f"
+      },
+      {
+        "index": 7,
+        "label": "actual-PARENT_META-remains-unbound",
+        "count": 1,
+        "beforeSHA256": "d5c3b14eb1728414f438183a6e7d4fdd42513d618f6de7782cd1b6bff929f83f",
+        "afterSHA256": "982ae96dd9d7eb2a71325f7c3e5f12c1bad2e236a15f8c0adf26ae5b5a7125ca"
+      },
+      {
+        "index": 8,
+        "label": "fixed-descriptor-custody",
+        "count": 1,
+        "beforeSHA256": "982ae96dd9d7eb2a71325f7c3e5f12c1bad2e236a15f8c0adf26ae5b5a7125ca",
+        "afterSHA256": "cead843d944dde6019c61a568454a486d411adc6bda1b7919c31bcaac9c3d166"
+      },
+      {
+        "index": 9,
+        "label": "source-identification",
+        "count": 1,
+        "beforeSHA256": "cead843d944dde6019c61a568454a486d411adc6bda1b7919c31bcaac9c3d166",
+        "afterSHA256": "00ac8d1344eb110887ba8bcfda040d108ea0701aa78aad0191798b49158fbbdf"
+      },
+      {
+        "index": 10,
+        "label": "whole-reviewed-custody-helper-insertion",
+        "count": 1,
+        "beforeSHA256": "00ac8d1344eb110887ba8bcfda040d108ea0701aa78aad0191798b49158fbbdf",
+        "afterSHA256": "aac0dcf78669ca1cfde86862b793b5df85d142a41946da935dbb91beb5f17972"
+      },
+      {
+        "index": 11,
+        "label": "actual-binding-and-inherited-limits",
+        "count": 1,
+        "beforeSHA256": "aac0dcf78669ca1cfde86862b793b5df85d142a41946da935dbb91beb5f17972",
+        "afterSHA256": "349953949412c967cf582ace4d9779b74b5b97863d908edaa84961a8fb2ec9eb"
+      },
+      {
+        "index": 12,
+        "label": "owned-root-acquisition",
+        "count": 1,
+        "beforeSHA256": "349953949412c967cf582ace4d9779b74b5b97863d908edaa84961a8fb2ec9eb",
+        "afterSHA256": "d834d6e5d18cda42374b5e579d45e8ca29cf75ed52f0b98fe21febaf4f523fc8"
+      },
+      {
+        "index": 13,
+        "label": "owned-ancestor-acquisition",
+        "count": 1,
+        "beforeSHA256": "d834d6e5d18cda42374b5e579d45e8ca29cf75ed52f0b98fe21febaf4f523fc8",
+        "afterSHA256": "36d79c807f819433b1d881e4dae840d49bd4bc72f17193f75417a96f6be41386"
+      },
+      {
+        "index": 14,
+        "label": "owned-source-acquisition",
+        "count": 1,
+        "beforeSHA256": "36d79c807f819433b1d881e4dae840d49bd4bc72f17193f75417a96f6be41386",
+        "afterSHA256": "bac769f2501e24304dfd8521a113171e6225829b99d91ce8c0da1a0683da3028"
+      },
+      {
+        "index": 15,
+        "label": "retained-actual-root-descriptor",
+        "count": 1,
+        "beforeSHA256": "bac769f2501e24304dfd8521a113171e6225829b99d91ce8c0da1a0683da3028",
+        "afterSHA256": "c87541441bc8aba51ef130e31d171ceb595242dfbb70d37e7a810e681fc42d75"
+      },
+      {
+        "index": 16,
+        "label": "positive-all-close-before-same-process-exec",
+        "count": 1,
+        "beforeSHA256": "c87541441bc8aba51ef130e31d171ceb595242dfbb70d37e7a810e681fc42d75",
+        "afterSHA256": "108232273f0049d2ce783ae451e6f923ffd58542021c88104d6628f2f45b845f"
+      }
+    ],
+    "forwardWholeBytesEqual": true,
+    "reverseWholeBytesEqual": true
+  },
+  "metadataObserver": {
+    "before": {
+      "gitBlob": "8b553b25461494568f2a3747f82b643b1b984c16",
+      "bytes": 3200,
+      "sha256": "81972f469ad1f271a80f1baf5af8d8fe675495638b283129cbc1607822b1ec20"
+    },
+    "after": {
+      "gitBlob": "641a2d0b536b312300636c229e750ffff50fdc39",
+      "bytes": 5787,
+      "sha256": "59acb32c6801d9e52d1fe8b582bf733bb67b9957a7804b21dd860c7a4cb6219b"
+    },
+    "rules": [
+      {
+        "label": "genuine-current-upload-path",
+        "before": "P=\"/var/lib/sentinelx/uploads/var/lib/sentinelx/uploads/pinkha-w1-native56-metadata-controls-20261129-transfer2/install_native56_metadata_controls.py\"",
+        "after": "P=\"/var/lib/sentinelx/uploads/pinkha-w1-sdk838-metadata-controls-20261129-transfer1/install_metadata838_controls.py\"",
+        "count": 1,
+        "beforeOffsets": [
+          81
+        ],
+        "afterOffsets": [
+          81
+        ],
+        "beforeSHA256": "81972f469ad1f271a80f1baf5af8d8fe675495638b283129cbc1607822b1ec20",
+        "afterSHA256": "e380518216690f7012fc79ca8643da7722abed3e0d71545bbee06d187fff7680"
+      },
+      {
+        "label": "only-current-metadata-size",
+        "before": "2878235",
+        "after": "819886",
+        "count": 1,
+        "beforeOffsets": [
+          1847
+        ],
+        "afterOffsets": [
+          1847
+        ],
+        "beforeSHA256": "e380518216690f7012fc79ca8643da7722abed3e0d71545bbee06d187fff7680",
+        "afterSHA256": "67e0b221dc74ebf51bad43e5501b229410395ec7a97b0cbf94db93adda8b15d4"
+      },
+      {
+        "label": "defer-original-limit-application",
+        "before": "resource.setrlimit(resource.RLIMIT_AS,(67108864,67108864))\nresource.setrlimit(resource.RLIMIT_CPU,(2,3))\nresource.setrlimit(resource.RLIMIT_NOFILE,(32,32))\nresource.setrlimit(resource.RLIMIT_FSIZE,(0,0))\n",
+        "after": "",
+        "count": 1,
+        "beforeOffsets": [
+          198
+        ],
+        "afterOffsets": [
+          198
+        ],
+        "beforeSHA256": "67e0b221dc74ebf51bad43e5501b229410395ec7a97b0cbf94db93adda8b15d4",
+        "afterSHA256": "c3bd6e5b3b5f6041c8fa6056586d8165dc6adcbc8db14b993973fdb45aedc6b3"
+      },
+      {
+        "label": "fixed-owner-custody-separate-from-observed-indices",
+        "before": "FDS=[]",
+        "after": "FDS=[]  # Ordered observed handles only; HANDLES retains every ownership record.\nHANDLES=[None]*32\nFD_FAILED=False\nCLOSE_ERRORS=[]\nSTOP={signal.SIGALRM,signal.SIGTERM,signal.SIGINT}",
+        "count": 1,
+        "beforeOffsets": [
+          221
+        ],
+        "afterOffsets": [
+          221
+        ],
+        "beforeSHA256": "c3bd6e5b3b5f6041c8fa6056586d8165dc6adcbc8db14b993973fdb45aedc6b3",
+        "afterSHA256": "b736070c2a9a713912197ccb502cfa00e616c2e1699863c1d01915c4215fcdfb"
+      },
+      {
+        "label": "whole-reviewed-custody-helpers",
+        "before": "def alarm(n,f):raise TimeoutError(\"ten-second bound\")\nsignal.signal(signal.SIGALRM,alarm);signal.setitimer(signal.ITIMER_REAL,10)",
+        "after": "def alarm(n,f):raise TimeoutError(\"ten-second bound\")\ncheck_time=check\ndef acquire(path, flags, dir_fd=None):\n    check_time()\n    need(not FD_FAILED, \"sticky descriptor custody failure\")\n    index = next((i for i, row in enumerate(HANDLES) if row is None), None)\n    need(index is not None, \"fixed32 descriptor custody bound\")\n    row = [None, os.fsdecode(path), False]\n    previous = signal.pthread_sigmask(signal.SIG_BLOCK, STOP)\n    try:\n        HANDLES[index] = row\n        try:\n            fd = os.open(path, flags, dir_fd=dir_fd)\n        except BaseException:\n            HANDLES[index] = None\n            raise\n        row[0] = fd\n        return fd\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK, previous)\ndef release(fd):\n    global FD_FAILED\n    index = next((i for i, row in enumerate(HANDLES)\n                  if row is not None and row[0] == fd), None)\n    need(index is not None and not HANDLES[index][2],\n         \"one owned close; never retry a retained uncertain descriptor\")\n    previous = signal.pthread_sigmask(signal.SIG_BLOCK, STOP)\n    try:\n        row = HANDLES[index]\n        row[2] = True\n        try:\n            os.close(fd)\n            HANDLES[index] = None\n        except BaseException as error:\n            FD_FAILED = True\n            CLOSE_ERRORS.append({\"fd\": fd, \"path\": row[1],\n                                 \"error\": type(error).__name__ + \": \" + str(error)[:200]})\n            raise\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n\nfor number in STOP:signal.signal(number,alarm)\nsignal.pthread_sigmask(signal.SIG_UNBLOCK,STOP)\nsignal.setitimer(signal.ITIMER_REAL,10)",
+        "count": 1,
+        "beforeOffsets": [
+          682
+        ],
+        "afterOffsets": [
+          682
+        ],
+        "beforeSHA256": "b736070c2a9a713912197ccb502cfa00e616c2e1699863c1d01915c4215fcdfb",
+        "afterSHA256": "5a6a34a23cc49b27fcb4129188203e80a067536d688e166070fd2cafa0102d0d"
+      },
+      {
+        "label": "same-caps-preserve-inherited-limits",
+        "before": "try:\n need(os.uname().nodename==\"torah-social\" and os.geteuid()==0,\"fixed Oracle\")",
+        "after": "try:\n R[\"resourceLimits\"]=[]\n for name,kind,wanted in ((\"AS\",resource.RLIMIT_AS,(67108864,67108864)),(\"CPU\",resource.RLIMIT_CPU,(2,3)),(\"NOFILE\",resource.RLIMIT_NOFILE,(32,32)),(\"FSIZE\",resource.RLIMIT_FSIZE,(0,0))):\n  before=resource.getrlimit(kind)\n  applied=tuple(cap if old==resource.RLIM_INFINITY else min(old,cap) for old,cap in zip(before,wanted))\n  resource.setrlimit(kind,applied)\n  need(resource.getrlimit(kind)==applied,\"preserved-or-lowered original metadata limits\")\n  R[\"resourceLimits\"].append({\"name\":name,\"before\":list(before),\"requested\":list(wanted),\"applied\":list(applied)})\n need(os.uname().nodename==\"torah-social\" and os.geteuid()==0,\"fixed Oracle\")",
+        "count": 1,
+        "beforeOffsets": [
+          2461
+        ],
+        "afterOffsets": [
+          2461
+        ],
+        "beforeSHA256": "5a6a34a23cc49b27fcb4129188203e80a067536d688e166070fd2cafa0102d0d",
+        "afterSHA256": "d5c7dd593ec868f23849a2e7e8c10fd4ecea5a4eac6c25a643fb8d1342b04d9d"
+      },
+      {
+        "label": "owned-root-open",
+        "before": " d=os.open(\"/\",flags);FDS.append(d);root=ident(os.fstat(d));",
+        "after": " d=acquire(\"/\",flags);FDS.append(d);root=ident(os.fstat(d));",
+        "count": 1,
+        "beforeOffsets": [
+          3208
+        ],
+        "afterOffsets": [
+          3208
+        ],
+        "beforeSHA256": "d5c7dd593ec868f23849a2e7e8c10fd4ecea5a4eac6c25a643fb8d1342b04d9d",
+        "afterSHA256": "331abf1abd54b03e1c6ea10f9120342d7f05e328b500acb3994e2f79e8c59206"
+      },
+      {
+        "label": "owned-ancestor-open",
+        "before": "  q=os.open(part,flags,dir_fd=d);FDS.append(q);",
+        "after": "  q=acquire(part,flags,dir_fd=d);FDS.append(q);",
+        "count": 1,
+        "beforeOffsets": [
+          3542
+        ],
+        "afterOffsets": [
+          3542
+        ],
+        "beforeSHA256": "331abf1abd54b03e1c6ea10f9120342d7f05e328b500acb3994e2f79e8c59206",
+        "afterSHA256": "7e6aa49bee5b3bd6acc25ffe00c70c2300f431635ba8c8dc308622ea4c5761ef"
+      },
+      {
+        "label": "owned-metadata-leaf-open",
+        "before": " f=os.open(name,os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC|os.O_NONBLOCK,dir_fd=d);FDS.append(f)",
+        "after": " f=acquire(name,os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC|os.O_NONBLOCK,dir_fd=d);FDS.append(f)",
+        "count": 1,
+        "beforeOffsets": [
+          3971
+        ],
+        "afterOffsets": [
+          3971
+        ],
+        "beforeSHA256": "7e6aa49bee5b3bd6acc25ffe00c70c2300f431635ba8c8dc308622ea4c5761ef",
+        "afterSHA256": "92e07c75b0d11671f35de3d7602346750d3426332bc2f74814b7747385e1b931"
+      },
+      {
+        "label": "complete-masked-cleanup-retains-uncertainty",
+        "before": "finally:\n while FDS:os.close(FDS.pop())\nR[\"allOwnedDescriptorsClosed\"]=True;R[\"seconds\"]=time.monotonic()-START",
+        "after": "finally:\n previous=signal.pthread_sigmask(signal.SIG_BLOCK,STOP)\n try:\n  for row in reversed(HANDLES):\n   if row is not None and row[0] is not None and not row[2]:\n    try:release(row[0])\n    except BaseException:pass\n finally:signal.pthread_sigmask(signal.SIG_SETMASK,previous)\nR[\"cleanupErrors\"]=CLOSE_ERRORS\nR[\"unresolvedDescriptorCustody\"]=[{\"fd\":row[0],\"path\":row[1],\"uncertain\":row[2]} for row in HANDLES if row is not None]\nR[\"allOwnedDescriptorsClosed\"]=not FD_FAILED and not CLOSE_ERRORS and all(row is None for row in HANDLES)\nif not R[\"allOwnedDescriptorsClosed\"]:R[\"status\"]=\"FAIL\"\nR[\"seconds\"]=time.monotonic()-START",
+        "count": 1,
+        "beforeOffsets": [
+          4845
+        ],
+        "afterOffsets": [
+          4845
+        ],
+        "beforeSHA256": "92e07c75b0d11671f35de3d7602346750d3426332bc2f74814b7747385e1b931",
+        "afterSHA256": "dda069815e6d3180b6f38481c355c5501ca6d56a17903251e80d25c1bde89879"
+      },
+      {
+        "label": "any-operation-exception-forces-failure",
+        "before": "except BaseException as e:R[\"error\"]=type(e).__name__+\": \"+str(e)[:1000]",
+        "after": "except BaseException as e:\n R[\"status\"]=\"FAIL\"\n R[\"error\"]=type(e).__name__+\": \"+str(e)[:1000]",
+        "count": 1,
+        "beforeOffsets": [
+          4772
+        ],
+        "afterOffsets": [
+          4772
+        ],
+        "beforeSHA256": "dda069815e6d3180b6f38481c355c5501ca6d56a17903251e80d25c1bde89879",
+        "afterSHA256": "59acb32c6801d9e52d1fe8b582bf733bb67b9957a7804b21dd860c7a4cb6219b"
+      }
+    ],
+    "checks": [
+      {
+        "index": 1,
+        "label": "genuine-current-upload-path",
+        "count": 1,
+        "beforeSHA256": "81972f469ad1f271a80f1baf5af8d8fe675495638b283129cbc1607822b1ec20",
+        "afterSHA256": "e380518216690f7012fc79ca8643da7722abed3e0d71545bbee06d187fff7680"
+      },
+      {
+        "index": 2,
+        "label": "only-current-metadata-size",
+        "count": 1,
+        "beforeSHA256": "e380518216690f7012fc79ca8643da7722abed3e0d71545bbee06d187fff7680",
+        "afterSHA256": "67e0b221dc74ebf51bad43e5501b229410395ec7a97b0cbf94db93adda8b15d4"
+      },
+      {
+        "index": 3,
+        "label": "defer-original-limit-application",
+        "count": 1,
+        "beforeSHA256": "67e0b221dc74ebf51bad43e5501b229410395ec7a97b0cbf94db93adda8b15d4",
+        "afterSHA256": "c3bd6e5b3b5f6041c8fa6056586d8165dc6adcbc8db14b993973fdb45aedc6b3"
+      },
+      {
+        "index": 4,
+        "label": "fixed-owner-custody-separate-from-observed-indices",
+        "count": 1,
+        "beforeSHA256": "c3bd6e5b3b5f6041c8fa6056586d8165dc6adcbc8db14b993973fdb45aedc6b3",
+        "afterSHA256": "b736070c2a9a713912197ccb502cfa00e616c2e1699863c1d01915c4215fcdfb"
+      },
+      {
+        "index": 5,
+        "label": "whole-reviewed-custody-helpers",
+        "count": 1,
+        "beforeSHA256": "b736070c2a9a713912197ccb502cfa00e616c2e1699863c1d01915c4215fcdfb",
+        "afterSHA256": "5a6a34a23cc49b27fcb4129188203e80a067536d688e166070fd2cafa0102d0d"
+      },
+      {
+        "index": 6,
+        "label": "same-caps-preserve-inherited-limits",
+        "count": 1,
+        "beforeSHA256": "5a6a34a23cc49b27fcb4129188203e80a067536d688e166070fd2cafa0102d0d",
+        "afterSHA256": "d5c7dd593ec868f23849a2e7e8c10fd4ecea5a4eac6c25a643fb8d1342b04d9d"
+      },
+      {
+        "index": 7,
+        "label": "owned-root-open",
+        "count": 1,
+        "beforeSHA256": "d5c7dd593ec868f23849a2e7e8c10fd4ecea5a4eac6c25a643fb8d1342b04d9d",
+        "afterSHA256": "331abf1abd54b03e1c6ea10f9120342d7f05e328b500acb3994e2f79e8c59206"
+      },
+      {
+        "index": 8,
+        "label": "owned-ancestor-open",
+        "count": 1,
+        "beforeSHA256": "331abf1abd54b03e1c6ea10f9120342d7f05e328b500acb3994e2f79e8c59206",
+        "afterSHA256": "7e6aa49bee5b3bd6acc25ffe00c70c2300f431635ba8c8dc308622ea4c5761ef"
+      },
+      {
+        "index": 9,
+        "label": "owned-metadata-leaf-open",
+        "count": 1,
+        "beforeSHA256": "7e6aa49bee5b3bd6acc25ffe00c70c2300f431635ba8c8dc308622ea4c5761ef",
+        "afterSHA256": "92e07c75b0d11671f35de3d7602346750d3426332bc2f74814b7747385e1b931"
+      },
+      {
+        "index": 10,
+        "label": "complete-masked-cleanup-retains-uncertainty",
+        "count": 1,
+        "beforeSHA256": "92e07c75b0d11671f35de3d7602346750d3426332bc2f74814b7747385e1b931",
+        "afterSHA256": "dda069815e6d3180b6f38481c355c5501ca6d56a17903251e80d25c1bde89879"
+      },
+      {
+        "index": 11,
+        "label": "any-operation-exception-forces-failure",
+        "count": 1,
+        "beforeSHA256": "dda069815e6d3180b6f38481c355c5501ca6d56a17903251e80d25c1bde89879",
+        "afterSHA256": "59acb32c6801d9e52d1fe8b582bf733bb67b9957a7804b21dd860c7a4cb6219b"
+      }
+    ],
+    "forwardWholeBytesEqual": true,
+    "reverseWholeBytesEqual": true,
+    "preservedUnrunDraft": {
+      "gitBlob": "a94b0f727233d573525667485a50bcd907cd57f3",
+      "bytes": 5885,
+      "sha256": "ca2e85750e2dbeab9897b2272f91a3e1194b48015addd038752500146d83ffe0",
+      "reason": "Unrun draft retained. Restored the exact original ten-second pre/post emission checks; any operation exception explicitly forces FAIL before final closure."
+    }
+  },
+  "reusedCustody": {
+    "source": {
+      "gitBlob": "aafcf7ee887e1abbf9b88520828d32dd7e0d7d36",
+      "bytes": 10111,
+      "sha256": "cf3dfedda22ef45cb803d10b57b1288371faaf89a47fc839974ac7da7e8f0004"
+    },
+    "sourcePeer": {
+      "gitBlob": "832db063fe41ec0c17699a3659a9a9cb504e09ef",
+      "bytes": 9485,
+      "sha256": "4b989a7fb3415f59b3d527062a26d38c77d89dba4d934009a854d5fe67c66d09"
+    },
+    "completeFunctionBodies": [
+      {
+        "name": "acquire",
+        "body": "def acquire(path, flags, dir_fd=None):\n    check_time()\n    need(not FD_FAILED, \"sticky descriptor custody failure\")\n    index = next((i for i, row in enumerate(HANDLES) if row is None), None)\n    need(index is not None, \"fixed32 descriptor custody bound\")\n    row = [None, os.fsdecode(path), False]\n    previous = signal.pthread_sigmask(signal.SIG_BLOCK, STOP)\n    try:\n        HANDLES[index] = row\n        try:\n            fd = os.open(path, flags, dir_fd=dir_fd)\n        except BaseException:\n            HANDLES[index] = None\n            raise\n        row[0] = fd\n        return fd\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n",
+        "bytes": 660,
+        "sha256": "0962f5250ffeee3c96870be25583af7c081d4d663ebb8e305da075cdf155a432",
+        "occursExactlyOnceInEachSuccessor": true
+      },
+      {
+        "name": "release",
+        "body": "def release(fd):\n    global FD_FAILED\n    index = next((i for i, row in enumerate(HANDLES)\n                  if row is not None and row[0] == fd), None)\n    need(index is not None and not HANDLES[index][2],\n         \"one owned close; never retry a retained uncertain descriptor\")\n    previous = signal.pthread_sigmask(signal.SIG_BLOCK, STOP)\n    try:\n        row = HANDLES[index]\n        row[2] = True\n        try:\n            os.close(fd)\n            HANDLES[index] = None\n        except BaseException as error:\n            FD_FAILED = True\n            CLOSE_ERRORS.append({\"fd\": fd, \"path\": row[1],\n                                 \"error\": type(error).__name__ + \": \" + str(error)[:200]})\n            raise\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n",
+        "bytes": 784,
+        "sha256": "776c79e31ed445b4f81b055306a7804ce2decdaf23acc3d791bc202548e21e40",
+        "occursExactlyOnceInEachSuccessor": true
+      }
+    ],
+    "exactSourceDefinitionCopies": true,
+    "note": "The complete two helper bodies are copied from the already-reviewed aafcf entry. check_time is an explicit alias of each control's existing ten-second check; global HANDLES/FD_FAILED/CLOSE_ERRORS/STOP match their required interface."
+  },
+  "retainedAuthority": {
+    "currentInstaller": {
+      "gitBlob": "b2867dea32b2c603c51eb58582232fda6877bded",
+      "bytes": 819886,
+      "sha256": "c89333f668c7885760beac9fd5e4faecd9a564b15c73285e962c561cd8cd5286"
+    },
+    "unboundMetadataEntry": {
+      "gitBlob": "aafcf7ee887e1abbf9b88520828d32dd7e0d7d36",
+      "bytes": 10111,
+      "sha256": "cf3dfedda22ef45cb803d10b57b1288371faaf89a47fc839974ac7da7e8f0004"
+    },
+    "oldBootstrapProof": {
+      "gitBlob": "42b138a0a2762e3bdded913ec1f6668bc3331587",
+      "bytes": 6373,
+      "sha256": "216711d4c12b5f7c73ec043c3686862336e9209651620c2bbcfef1c4a971388a"
+    }
+  },
+  "currentPath": "/var/lib/sentinelx/uploads/pinkha-w1-sdk838-metadata-controls-20261129-transfer1/install_metadata838_controls.py",
+  "constraints": {
+    "bootstrapBindingFields": [
+      "OWNERS",
+      "SOURCE_META",
+      "PARENT_META"
+    ],
+    "allThreeRemainNone": true,
+    "observerHasNoReadPreadOrReadvCall": true,
+    "observerPayloadBytesRead": 0,
+    "numericLimitCeilingsUnchanged": true,
+    "inheritedTighterLimitsPreserved": true,
+    "fixedCustodySlots": 32,
+    "signalMask": [
+      "SIGALRM",
+      "SIGTERM",
+      "SIGINT"
+    ],
+    "uncertainCloseNeverRetried": true,
+    "providerAndActualOriginalsRequired": true,
+    "sourceOnlyDoesNotQualifyActualPath": true
+  }
+}

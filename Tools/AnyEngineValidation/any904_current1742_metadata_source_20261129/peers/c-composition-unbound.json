@@ -1,0 +1,764 @@
+{
+  "schema": "pinkha-c-any904-current1742-composition-query-selection-peer-v1",
+  "status": "SOURCE_CLEAR_SCOPED_NO_HOST_OR_METADATA_EXECUTION",
+  "reviewer": "C /root/migration",
+  "scope": "Independent whole received-byte packet/composition/selection review and finite query/module-context source joins. Root owns full controller/lifecycle and actual bindings; N owns the wrapper. This is not a duplicate controller or namespace review.",
+  "subjects": {
+    "packet": {
+      "gitBlob": "0a49fefd4d6aee6cd01000c3131bbfb900907637",
+      "bytes": 2090333,
+      "sha256": "920b678fe513fa82e0891ea5ea5b2ea27c3120ad227e63addaf3da6dd92b2fbc"
+    },
+    "contract": {
+      "gitBlob": "5e978024c3950727b4ce0bcca3ce55fbfd5cf172",
+      "bytes": 72730,
+      "sha256": "7063bed5632513c589d861c14e3d619e5cd09b6458560388aa7ba256f1d02848"
+    },
+    "composition": {
+      "gitBlob": "4aa239369cb99f452ee939e14485bb520e8ede69",
+      "bytes": 45869,
+      "sha256": "0773ad42e4baac2c099911e804b4ec0f379c32682ebe40573cfd49e5ed9e0a92"
+    },
+    "completeSourceAndFieldProof": {
+      "gitBlob": "9119e124729c61d506d6160790f590aabeebfa6a",
+      "bytes": 101754,
+      "sha256": "2334325b592bd1b7c6121d7a5ac2823ce2db1c5b4d58923c014a8272f3719955"
+    },
+    "controllerContextOnly": {
+      "gitBlob": "a9b1f2ce2f8235a774f2a0f622dbd27f1aff17c4",
+      "bytes": 55759,
+      "sha256": "f410f3e0b1831b3230d60f196a0b31c7a8860be608bbdc618a6a554f811ba107"
+    },
+    "wrapperQueryInterfaceOnly": {
+      "gitBlob": "6ed0e265aa9607782b1c26d058f00bdb2e658241",
+      "bytes": 25684,
+      "sha256": "0917a806e9484ad2b76d667fc02e7cc853f6c3338621fcca40419b0dba1e8f67"
+    }
+  },
+  "inputAuthorities": {
+    "originalPacket": {
+      "gitBlob": "43e3dcf3f58c33d2b329087d581c166bed9ec6ab",
+      "bytes": 2091019,
+      "sha256": "12bfd264d375e26a1b2a41828c98edc4d0d0346afdeb0b6c21c4602f700644df"
+    },
+    "originalCombined1638Map": {
+      "gitBlob": "1bb7c086f3d28a8e7c2aedee26656a2ba40b71b3",
+      "bytes": 369957,
+      "sha256": "3552d6f65350c1eba2e9763c7f9a9daa64ada0335f64020ad585fff4a0e286e4"
+    },
+    "currentSDK838Map": {
+      "gitBlob": "c8ef22cd5cb1774a1ae4e7ffdcd933381afb3e95",
+      "bytes": 166640,
+      "sha256": "9f3915e3d8d8c48dba82d518883126b5ecbdca6200ab0622ae10f8fcfa40442f"
+    },
+    "currentCombined1742Map": {
+      "gitBlob": "6a105138f1d6167b06f8bc6fc726205a059dbd98",
+      "bytes": 398558,
+      "sha256": "42a84362fc5cbc9dac3ce4862c0df8d2774215a5835657d854e187ba927e0d16"
+    },
+    "selectedW3Map": {
+      "gitBlob": "7d5972804434eee796b635a20606bcb1d55512e3",
+      "bytes": 412494,
+      "sha256": "0e9f83380b8c569603c2b337b134dbef11b23a1cb99b6e578dd7494f1c526df1"
+    },
+    "outerANY904Map": {
+      "gitBlob": "9f7c6c87a8cd5f4604065645e0b7a1729501f0e8",
+      "bytes": 181675,
+      "sha256": "a92c6abe8a742d10e58f07c2c5ffedbf1a7bedfc8fb701fa569d470870409a68"
+    },
+    "byteHelper": {
+      "bytes": 5786,
+      "sha256": "ff43c3b60cb513328185e687ddee3d0bf01098d48fdd39aaebf3bbc2dd40f8b2",
+      "gitBlob": "59e0c8cba0718dabbe64da63856139d2d3b23370"
+    },
+    "byteHelperVectorProof": {
+      "gitBlob": "d934d331b97132ba9c43e632f90a6ef308fc45b3",
+      "bytes": 2977,
+      "sha256": "22486ea1b09e0e0eebee86929c35d479524b794b2cfaa38dbee39d8a640afd6d"
+    }
+  },
+  "wholeByteJoins": {
+    "allFetchedSubjectsLengthSHA256AndGitJoined": true,
+    "allThreeEmbeddedMapsWholeJoined": true,
+    "embeddedContractExactlyStandalone": true,
+    "packetContractStandaloneCompositionExactlyEqual": true,
+    "all24CanonicalBase64WholeBodiesJoined": true,
+    "allParsedNumericPacketValuesSafeIntegers": true,
+    "noNanosecondRoundTripRequired": true,
+    "noExternalBodiesInferredFromHashOnly": true
+  },
+  "packetFieldInverse": {
+    "changedKeys": [
+      "schema",
+      "sdkRoot",
+      "sdkOwner",
+      "originals",
+      "moduleCacheReadOnlyView",
+      "readonlyWrapper",
+      "sdkHistoricalAudit",
+      "maps",
+      "sourceComposition",
+      "files",
+      "queryPlan",
+      "targetPackages",
+      "resourceProfile",
+      "sourceContract"
+    ],
+    "addedKeys": [
+      "sdkOriginalQualification"
+    ],
+    "removedKeys": [
+      "retainedMetadata"
+    ],
+    "unchangedKeys": [
+      "anyOriginalRoot",
+      "anyOriginalOwner",
+      "goRoot",
+      "moduleCache",
+      "ownerHelper",
+      "selection",
+      "originalNativeResourceGatesUnchanged",
+      "sourceOnlyCompilerAndTestsNotReleased"
+    ],
+    "all24BeforeAfterFieldPresenceLengthAndSHA256Checks": true,
+    "originalKeyOrderExactlyJoined": true,
+    "currentKeyOrderExactlyJoined": true,
+    "wholeForwardExactlyCurrentCompactPlusLF": true,
+    "wholeReverseExactlyOriginalPrettyPlusLF": true,
+    "oldSelectionSerializedBytesExactlyUnchanged": true,
+    "currentPacketBytes": 2090333,
+    "unchangedPerFileLimit": 2097152,
+    "unboundHeadroomBytes": 6819,
+    "futureActualBindingMustStillFitSameCap": true
+  },
+  "composition": {
+    "originalOuterFiles": 888,
+    "originalOuterBytes": 10710945,
+    "currentOuterFiles": 904,
+    "currentOuterBytes": 10844293,
+    "copiedFiles": 880,
+    "copiedBytes": 10605748,
+    "suppliedFiles": 24,
+    "suppliedBytes": 238545,
+    "replacements": 8,
+    "additions": 16,
+    "removals": 0,
+    "SDKFiles": 838,
+    "SDKBytes": 7808092,
+    "combinedFiles": 1742,
+    "combinedBytes": 18652385,
+    "allCopiedPathsBodiesAndProvenanceModesEqual": true,
+    "all24ActionBeforeAndAfterPinsAndModesJoined": true,
+    "wholeOriginal888ToCurrent904ForwardAndReverseJoined": true,
+    "wholeCurrentSDKAndANYToCombined1742Joined": true,
+    "selectedW3MapHasExactlyOneAnyPrefix": true,
+    "removingThatOnePrefixExactlyMatchesCombined1742": true,
+    "sourceDirectories": 76,
+    "directoryExplanation": "74 outer source directories including candidate root, plus .runtime-artifacts and its empty sdk-source child bind target",
+    "sourceReservationAt4096": 17825792,
+    "sourceAllocationLimit": 25165824,
+    "reservationFormula": "sum((ceil(fileBytes / 4096) + 1) * 4096) + 76 * 4 * 4096",
+    "uniformNewPrivateMode": 384,
+    "provenanceModesPreservedSeparately": true,
+    "actualAllocationNotObserved": true,
+    "payloads": [
+      {
+        "path": "internal/api/engine_binding.go",
+        "operation": "add",
+        "gitBlob": "52952c03ada22d568b2af9ec0e5bd604d636680c",
+        "bytes": 810,
+        "sha256": "3077bbfadbc4dc83ad06492ac98cc9e1c93df60a298cd381f17e05c833b1450d",
+        "sourceMode": 420,
+        "privateMode": 384
+      },
+      {
+        "path": "internal/api/pinkha_migration_rendition.go",
+        "operation": "add",
+        "gitBlob": "dccb28626d96ae32a5cbe7b6a636fd6a0c420619",
+        "bytes": 1623,
+        "sha256": "7e36c8699a07554568db03dc5f261ce644469ccc42d1c8d4f3ed4f59f779c360",
+        "sourceMode": 384,
+        "privateMode": 384
+      },
+      {
+        "path": "internal/editor/structural_keyboard.go",
+        "operation": "add",
+        "gitBlob": "a28a996868d5667d3be2a4c7b55e9646f147bbc0",
+        "bytes": 13141,
+        "sha256": "a4b039a5d83e0241f2e8f35450c4aee256511060121d6dbb8e08a5e1f652a392",
+        "sourceMode": 420,
+        "privateMode": 384
+      },
+      {
+        "path": "internal/editor/structural_legacy_replay.go",
+        "operation": "add",
+        "gitBlob": "ecfa374805deae7e45e01a59cbfc155cbce0a87f",
+        "bytes": 718,
+        "sha256": "20e6848a4eaae5e89504a18b290d4238c5a4cd4fe95333e30a080f4f97c89ad9",
+        "sourceMode": 420,
+        "privateMode": 384
+      },
+      {
+        "path": "internal/editor/structural_legacy_replay_test.go",
+        "operation": "add",
+        "gitBlob": "a6610c91aea1a4b69f52f4b3dc1bfc9a3d19ce13",
+        "bytes": 2312,
+        "sha256": "652115ca6327441179e3aee490ad9b0a3e1b465a8bc0091ffbcddc62addbb981",
+        "sourceMode": 420,
+        "privateMode": 384
+      },
+      {
+        "path": "internal/embedded/embedded.go",
+        "operation": "replace",
+        "gitBlob": "734e9312c1a3c57c399ec05da5221de498327fb5",
+        "bytes": 16440,
+        "sha256": "7e04af3c356e2b7596540e69b54b7b1e390d00610e2cf2202e8356b1e17a9154",
+        "sourceMode": 384,
+        "privateMode": 384
+      },
+      {
+        "path": "internal/embedded/network_binding.go",
+        "operation": "add",
+        "gitBlob": "d0437ce8b317ef84b16815642ffe50baf05f5087",
+        "bytes": 2162,
+        "sha256": "df3e4bdd15dfedbda827cf53f6b65c1179a6b63a3c74617302b8ae91432992a6",
+        "sourceMode": 420,
+        "privateMode": 384
+      },
+      {
+        "path": "internal/pinkha/migrationnative/structural_editor_inverse_test.go",
+        "operation": "add",
+        "gitBlob": "7890ca68ee0837566aa2a3cb0a6ba3e78b3d9d78",
+        "bytes": 16058,
+        "sha256": "4c1a62c85a4bb9b27eb28a2d908a39609e6fb58c7f38082f63964e9b14af8788",
+        "sourceMode": 420,
+        "privateMode": 384
+      },
+      {
+        "path": "internal/pinkha/migrationnative/structural_editor_store_test.go",
+        "operation": "add",
+        "gitBlob": "dab0c7d7a1b402305bfee92cd5255cd69f2933af",
+        "bytes": 27993,
+        "sha256": "a3e81a4c01b155b564e84b5ea88c15797a07a5692091bb58eb82cc070b53a50e",
+        "sourceMode": 420,
+        "privateMode": 384
+      },
+      {
+        "path": "internal/pinkha/migrationnative/structural_keyboard_store_test.go",
+        "operation": "add",
+        "gitBlob": "9b846581c4e2abf13c3fc664c0c9ab6808bfaacd",
+        "bytes": 12641,
+        "sha256": "3e8842c8f7516b6063b656e30a9fde253d737da56ae815b7a8d1a0b8b44b2d37",
+        "sourceMode": 420,
+        "privateMode": 384
+      },
+      {
+        "path": "internal/server/engine.go",
+        "operation": "replace",
+        "gitBlob": "c4d104872fc2ed2486b0c4d0d673131eae3b2e82",
+        "bytes": 28553,
+        "sha256": "833d21f4fb220ff933ad70a0d9fe32addeb90e235232079a60b95beaaece53f3",
+        "sourceMode": 384,
+        "privateMode": 384
+      },
+      {
+        "path": "internal/server/engine_binding.go",
+        "operation": "add",
+        "gitBlob": "adce5e4149023edb9daaee27013d69386d84d0ad",
+        "bytes": 9582,
+        "sha256": "cb04a4c509fdfc5c1eecfc67cdab15d6bd3d75c73c74f68bf500c367fa50c28d",
+        "sourceMode": 420,
+        "privateMode": 384
+      },
+      {
+        "path": "internal/server/gate.go",
+        "operation": "replace",
+        "gitBlob": "000715d9c0a491a08dc4fdefeecc151fddd44dd3",
+        "bytes": 2908,
+        "sha256": "0a94be21b5eb72b856720643dba9320f09b7891d1f40bdae61a7aee5aeab2249",
+        "sourceMode": 384,
+        "privateMode": 384
+      },
+      {
+        "path": "internal/server/handlers_acl_common.go",
+        "operation": "replace",
+        "gitBlob": "5ead3e3068da45d59784f7031efda50af5d96759",
+        "bytes": 5297,
+        "sha256": "dd8b72a0c7500dd5b0506ece53d2561214aa3edb4328bbe829ecc9e667919d91",
+        "sourceMode": 384,
+        "privateMode": 384
+      },
+      {
+        "path": "internal/server/handlers_common.go",
+        "operation": "replace",
+        "gitBlob": "7228cdf39d8d2f9110126a7fcd9c3ad8e77171c0",
+        "bytes": 23790,
+        "sha256": "f7313af6f34f425d8bcdf5811d3d89cfd4d5f4759daed0443c5538f0cb837431",
+        "sourceMode": 384,
+        "privateMode": 384
+      },
+      {
+        "path": "internal/server/handlers_pinkha_migration_rendition.go",
+        "operation": "add",
+        "gitBlob": "b4c60743d8c8987d91456aba05999d7c789e4cbc",
+        "bytes": 7952,
+        "sha256": "09be6d954b0c596233238f9ab0ea8683d786de647730fbf5491a873b46f2b4b9",
+        "sourceMode": 384,
+        "privateMode": 384
+      },
+      {
+        "path": "internal/server/handlers_pinkha_structural.go",
+        "operation": "add",
+        "gitBlob": "aa063d34dc9c59c62f522379cdb3bf554de5a362",
+        "bytes": 15424,
+        "sha256": "7e3d02e3898b8206a5da44b61fdbb2ea0679ec322f3b0879b1fab1521139a8be",
+        "sourceMode": 420,
+        "privateMode": 384
+      },
+      {
+        "path": "internal/server/handlers_pinkha_structural_bridge_test.go",
+        "operation": "add",
+        "gitBlob": "f7a5a669834a670e0112e775cfdfd6aab51c17e1",
+        "bytes": 6857,
+        "sha256": "3b9eef7b9bdd8930d3030e12fc8fef00372d0f9e8c9eae9e217083775a9d0c90",
+        "sourceMode": 420,
+        "privateMode": 384
+      },
+      {
+        "path": "internal/server/handlers_pinkha_structural_test.go",
+        "operation": "add",
+        "gitBlob": "91943da9500e179227bf4090756bc9c541ab00bf",
+        "bytes": 9206,
+        "sha256": "501121a50731b635ab0db21cb0f3c1ef62ca991438e9af72aceb5a69d7f189ff",
+        "sourceMode": 420,
+        "privateMode": 384
+      },
+      {
+        "path": "internal/server/handlers_properties.go",
+        "operation": "replace",
+        "gitBlob": "41f3f7b876a6dc9e532226a87a960650df956c87",
+        "bytes": 14954,
+        "sha256": "c022fc9227938077583f930d004e4ce0e73f0d0f7164684eacca9a0e1c50670b",
+        "sourceMode": 384,
+        "privateMode": 384
+      },
+      {
+        "path": "internal/server/handlers_settings.go",
+        "operation": "replace",
+        "gitBlob": "231ca7cf58700dfbbec5d4002cb4a316fc7a7eb0",
+        "bytes": 4304,
+        "sha256": "d4ee86af6b28730e976990a099ed48693d802c69faedcc67b288b220fb054999",
+        "sourceMode": 384,
+        "privateMode": 384
+      },
+      {
+        "path": "internal/server/routes.go",
+        "operation": "replace",
+        "gitBlob": "685c0e4bbfe6dd141efe941c731d67cfb1fe1ac8",
+        "bytes": 12717,
+        "sha256": "65d54a72c4cae0984d314f262677e2222a0a84d8a09c51ee386ff04e77234d32",
+        "sourceMode": 384,
+        "privateMode": 384
+      },
+      {
+        "path": "mobile/android/network_binding.go",
+        "operation": "add",
+        "gitBlob": "5a95756f00e71be678993a3c344bdc39f0b4676c",
+        "bytes": 1137,
+        "sha256": "6850eb04ff0ae46c7a14da7495047d1f58aa399964d8baf97aa74ec4ef7c3e21",
+        "sourceMode": 420,
+        "privateMode": 384
+      },
+      {
+        "path": "mobile/ios/anylib_binding.go",
+        "operation": "add",
+        "gitBlob": "980413e8f7fa039bc6b7b7eecbe94af706e7686c",
+        "bytes": 1966,
+        "sha256": "9ec543d57dfd550aedff75c561f55e1297d37d4d43f8a177a6e12e53d3442ec5",
+        "sourceMode": 420,
+        "privateMode": 384
+      }
+    ],
+    "retainedSuppliedBodyComparisons": [
+      {
+        "path": "internal/api/engine_binding.go",
+        "bodyExact": true,
+        "oldPin": "52952c03ada22d568b2af9ec0e5bd604d636680c",
+        "currentPin": "52952c03ada22d568b2af9ec0e5bd604d636680c"
+      },
+      {
+        "path": "internal/editor/structural_legacy_replay.go",
+        "bodyExact": true,
+        "oldPin": "ecfa374805deae7e45e01a59cbfc155cbce0a87f",
+        "currentPin": "ecfa374805deae7e45e01a59cbfc155cbce0a87f"
+      },
+      {
+        "path": "internal/editor/structural_legacy_replay_test.go",
+        "bodyExact": true,
+        "oldPin": "a6610c91aea1a4b69f52f4b3dc1bfc9a3d19ce13",
+        "currentPin": "a6610c91aea1a4b69f52f4b3dc1bfc9a3d19ce13"
+      },
+      {
+        "path": "internal/embedded/embedded.go",
+        "bodyExact": true,
+        "oldPin": "734e9312c1a3c57c399ec05da5221de498327fb5",
+        "currentPin": "734e9312c1a3c57c399ec05da5221de498327fb5"
+      },
+      {
+        "path": "internal/embedded/network_binding.go",
+        "bodyExact": true,
+        "oldPin": "d0437ce8b317ef84b16815642ffe50baf05f5087",
+        "currentPin": "d0437ce8b317ef84b16815642ffe50baf05f5087"
+      },
+      {
+        "path": "internal/pinkha/migrationnative/structural_editor_inverse_test.go",
+        "bodyExact": true,
+        "oldPin": "7890ca68ee0837566aa2a3cb0a6ba3e78b3d9d78",
+        "currentPin": "7890ca68ee0837566aa2a3cb0a6ba3e78b3d9d78"
+      },
+      {
+        "path": "internal/pinkha/migrationnative/structural_editor_store_test.go",
+        "bodyExact": true,
+        "oldPin": "dab0c7d7a1b402305bfee92cd5255cd69f2933af",
+        "currentPin": "dab0c7d7a1b402305bfee92cd5255cd69f2933af"
+      },
+      {
+        "path": "internal/server/engine.go",
+        "bodyExact": true,
+        "oldPin": "c4d104872fc2ed2486b0c4d0d673131eae3b2e82",
+        "currentPin": "c4d104872fc2ed2486b0c4d0d673131eae3b2e82"
+      },
+      {
+        "path": "internal/server/engine_binding.go",
+        "bodyExact": false,
+        "oldPin": "422f2428e57f9434342f6458435224d79e2bec57",
+        "currentPin": "adce5e4149023edb9daaee27013d69386d84d0ad"
+      },
+      {
+        "path": "internal/server/gate.go",
+        "bodyExact": true,
+        "oldPin": "000715d9c0a491a08dc4fdefeecc151fddd44dd3",
+        "currentPin": "000715d9c0a491a08dc4fdefeecc151fddd44dd3"
+      },
+      {
+        "path": "internal/server/handlers_acl_common.go",
+        "bodyExact": true,
+        "oldPin": "5ead3e3068da45d59784f7031efda50af5d96759",
+        "currentPin": "5ead3e3068da45d59784f7031efda50af5d96759"
+      },
+      {
+        "path": "internal/server/handlers_common.go",
+        "bodyExact": true,
+        "oldPin": "7228cdf39d8d2f9110126a7fcd9c3ad8e77171c0",
+        "currentPin": "7228cdf39d8d2f9110126a7fcd9c3ad8e77171c0"
+      },
+      {
+        "path": "internal/server/handlers_properties.go",
+        "bodyExact": true,
+        "oldPin": "41f3f7b876a6dc9e532226a87a960650df956c87",
+        "currentPin": "41f3f7b876a6dc9e532226a87a960650df956c87"
+      },
+      {
+        "path": "internal/server/handlers_settings.go",
+        "bodyExact": true,
+        "oldPin": "231ca7cf58700dfbbec5d4002cb4a316fc7a7eb0",
+        "currentPin": "231ca7cf58700dfbbec5d4002cb4a316fc7a7eb0"
+      },
+      {
+        "path": "internal/server/routes.go",
+        "bodyExact": false,
+        "oldPin": "2ccbdb15dcec66326ac644a225a3ecd61314b0ce",
+        "currentPin": "685c0e4bbfe6dd141efe941c731d67cfb1fe1ac8"
+      },
+      {
+        "path": "mobile/android/network_binding.go",
+        "bodyExact": true,
+        "oldPin": "5a95756f00e71be678993a3c344bdc39f0b4676c",
+        "currentPin": "5a95756f00e71be678993a3c344bdc39f0b4676c"
+      },
+      {
+        "path": "mobile/ios/anylib_binding.go",
+        "bodyExact": true,
+        "oldPin": "980413e8f7fa039bc6b7b7eecbe94af706e7686c",
+        "currentPin": "980413e8f7fa039bc6b7b7eecbe94af706e7686c"
+      }
+    ]
+  },
+  "declaredInputRoles": {
+    "originals": 1729,
+    "currentSDK838": 838,
+    "originalANY": 888,
+    "unchangedGoTools": 3,
+    "originalANYRowsWholeExactlyEqualPriorPacket": true,
+    "toolRowsWholeExactlyEqualPriorPacket": true,
+    "currentSDKRowsAllMatchExactCurrentMapBytesAndSHAAndProvenanceMode": true,
+    "currentSDKPhysicalModeUniform0600": true,
+    "allAccessTimeAllowanceFlagsFalse": true,
+    "SDKSourceNotCopied": true,
+    "SDKSourceRoot": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate",
+    "ANYOriginalRoot": "/mnt/development/projects/evidence/pinkha-w1-fresh-files-open-20261127/attempt7/source",
+    "ANYOriginalOwner": [
+      2064,
+      918732,
+      16832,
+      0,
+      0
+    ]
+  },
+  "selection": {
+    "completeSelectionPin": {
+      "gitBlob": "c9551a510d3807c6f886c5e3d22d25a0c853eedd",
+      "bytes": 12368,
+      "sha256": "c1c1fe2bd4de9ffe4f9990f58a8b92cd2f7824938d55cba3d650c2210683d3b2"
+    },
+    "originalFullSelectionObjectByteExact": true,
+    "cohorts": [
+      {
+        "name": "native27",
+        "module": "SDK",
+        "package": "github.com/anyproto/any-sync-sdk/internal/object",
+        "parents": 13,
+        "children": 14,
+        "events": 27,
+        "behavior": "NOT_RUN",
+        "selectionAuthority": "fff02472bba4d7c7bdd0abe7218edd77fa15c8e9"
+      },
+      {
+        "name": "inverse7",
+        "module": "SDK",
+        "package": "github.com/anyproto/any-sync-sdk/internal/object",
+        "parents": 2,
+        "children": 5,
+        "events": 7,
+        "behavior": "NOT_RUN",
+        "selectionAuthority": "5864f79a1124e092fc4785468db725c651839616"
+      },
+      {
+        "name": "numeric13",
+        "module": "SDK",
+        "package": "github.com/anyproto/any-sync-sdk/internal/crdt",
+        "parents": 5,
+        "children": 8,
+        "events": 13,
+        "behavior": "NOT_RUN",
+        "selectionAuthority": "ff741ec87af0affa972cb2d4a74847de1148a452"
+      },
+      {
+        "name": "ANY-clone6",
+        "module": "ANY",
+        "package": "github.com/anyproto/any/internal/editor",
+        "parents": 1,
+        "children": 5,
+        "events": 6,
+        "behavior": "NOT_RUN",
+        "selectionAuthority": "a6610c91aea1a4b69f52f4b3dc1bfc9a3d19ce13"
+      },
+      {
+        "name": "ANY-inverse3",
+        "module": "ANY",
+        "package": "github.com/anyproto/any/internal/pinkha/migrationnative",
+        "parents": 3,
+        "children": 0,
+        "events": 3,
+        "behavior": "NOT_RUN",
+        "selectionAuthority": "5864f79a1124e092fc4785468db725c651839616"
+      }
+    ],
+    "parentCount": 24,
+    "childCount": 32,
+    "eventCount": 56,
+    "allParentsUniqueAndCohortConcatenationExact": true,
+    "allChildrenUniqueAndCohortConcatenationExact": true,
+    "ANYSelectedParents": 4,
+    "ANYSelectedChildren": 5,
+    "ANYTargetDeclarationsExactlyEqualPriorPacket": true,
+    "ANYFutureRegexExactlySelectedParents": true,
+    "selectedCurrentTestBodiesExactlyPriorSupplies": [
+      {
+        "path": "internal/editor/structural_legacy_replay_test.go",
+        "pin": {
+          "gitBlob": "a6610c91aea1a4b69f52f4b3dc1bfc9a3d19ce13",
+          "bytes": 2312,
+          "sha256": "652115ca6327441179e3aee490ad9b0a3e1b465a8bc0091ffbcddc62addbb981"
+        },
+        "selectedParents": [
+          "TestStructuralLegacyReplayUsesActualStatelessEditor"
+        ],
+        "declaredTests": [
+          "TestStructuralLegacyReplayUsesActualStatelessEditor"
+        ]
+      },
+      {
+        "path": "internal/pinkha/migrationnative/structural_editor_inverse_test.go",
+        "pin": {
+          "gitBlob": "7890ca68ee0837566aa2a3cb0a6ba3e78b3d9d78",
+          "bytes": 16058,
+          "sha256": "4c1a62c85a4bb9b27eb28a2d908a39609e6fb58c7f38082f63964e9b14af8788"
+        },
+        "selectedParents": [
+          "TestStructuralEditorInverseServiceBuildsDurableUndoRedoAcrossColdStore",
+          "TestStructuralEditorInverseServiceKeepsReceiptGuardsAndPreservesNewerField",
+          "TestStructuralEditorInverseServiceCannotRestorePermanentNativeTarget"
+        ],
+        "declaredTests": [
+          "TestStructuralEditorInverseServiceBuildsDurableUndoRedoAcrossColdStore",
+          "TestStructuralEditorInverseServiceKeepsReceiptGuardsAndPreservesNewerField",
+          "TestStructuralEditorInverseServiceCannotRestorePermanentNativeTarget"
+        ]
+      }
+    ],
+    "newKeyboardTestSourceRemainsUnselected": true,
+    "metadataIncludesInheritedTestFilesWithoutExecutingSelection": true,
+    "originalSelectionAnnotationsRemainHistorical": true,
+    "noAssertionEdits": true,
+    "oldAcceptedTestsSelected": 0
+  },
+  "queryAndModuleContext": {
+    "queryPlan": [
+      {
+        "name": "any-tests",
+        "module": "ANY",
+        "cwd": "/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/candidate",
+        "test": true,
+        "deps": true,
+        "targets": [
+          "internal/editor",
+          "internal/pinkha/migrationnative"
+        ],
+        "argv": [
+          "list",
+          "-deps",
+          "-test",
+          "-json",
+          "./internal/editor",
+          "./internal/pinkha/migrationnative"
+        ],
+        "maximumRecords": 1024
+      }
+    ],
+    "targets": [
+      {
+        "module": "ANY",
+        "relative": "internal/editor",
+        "importPath": "github.com/anyproto/any/internal/editor",
+        "query": "any-tests",
+        "testMetadata": true,
+        "selectedParents": [
+          "TestStructuralLegacyReplayUsesActualStatelessEditor"
+        ],
+        "selectedChildren": [
+          "TestStructuralLegacyReplayUsesActualStatelessEditor/native-valid",
+          "TestStructuralLegacyReplayUsesActualStatelessEditor/empty-position",
+          "TestStructuralLegacyReplayUsesActualStatelessEditor/unknown-root",
+          "TestStructuralLegacyReplayUsesActualStatelessEditor/reserved-metadata",
+          "TestStructuralLegacyReplayUsesActualStatelessEditor/ordinary-tombstone"
+        ],
+        "cohorts": [
+          "ANY-clone6"
+        ],
+        "futureRunRegexp": "^(TestStructuralLegacyReplayUsesActualStatelessEditor)$"
+      },
+      {
+        "module": "ANY",
+        "relative": "internal/pinkha/migrationnative",
+        "importPath": "github.com/anyproto/any/internal/pinkha/migrationnative",
+        "query": "any-tests",
+        "testMetadata": true,
+        "selectedParents": [
+          "TestStructuralEditorInverseServiceBuildsDurableUndoRedoAcrossColdStore",
+          "TestStructuralEditorInverseServiceKeepsReceiptGuardsAndPreservesNewerField",
+          "TestStructuralEditorInverseServiceCannotRestorePermanentNativeTarget"
+        ],
+        "selectedChildren": [],
+        "cohorts": [
+          "ANY-inverse3"
+        ],
+        "futureRunRegexp": "^(TestStructuralEditorInverseServiceBuildsDurableUndoRedoAcrossColdStore|TestStructuralEditorInverseServiceKeepsReceiptGuardsAndPreservesNewerField|TestStructuralEditorInverseServiceCannotRestorePermanentNativeTarget)$"
+      }
+    ],
+    "oneCurrentANYQuery": true,
+    "SDKQueries": 0,
+    "retainedSDKLogReads": 0,
+    "retainedANYDescriptionsSubstituted": 0,
+    "mainModule": "github.com/anyproto/any",
+    "SDKModule": "github.com/anyproto/any-sync-sdk",
+    "originalSDKRequireVersion": "v0.8.0",
+    "originalSDKReplacement": "./.runtime-artifacts/sdk-source",
+    "ANYGoModDeclaration": {
+      "origin": "ANYOriginal",
+      "relativePath": "go.mod",
+      "path": "/mnt/development/projects/evidence/pinkha-w1-fresh-files-open-20261127/attempt7/source/go.mod",
+      "bytes": 8371,
+      "sha256": "5ce97a6907d80856350de81d641682745e9cac961d3f6a949f859075d7d8c549",
+      "mode": 384,
+      "sourceMode": 384,
+      "allowAccessTimeChange": false
+    },
+    "SDKGoModDeclaration": {
+      "origin": "SDK838",
+      "relativePath": "go.mod",
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/go.mod",
+      "bytes": 6001,
+      "sha256": "c1b547a1f77dc3382e074d64b2247e8a71d83d2905f9f8e989facabf2e90f825",
+      "mode": 384,
+      "sourceMode": 384,
+      "allowAccessTimeChange": false
+    },
+    "fastjsonReplacement": {
+      "path": "github.com/rupayon123/fastjson",
+      "version": "v1.6.11-0.20260923141322-367520c10fb6"
+    },
+    "SDKMainModuleDescriptionsNeverSubstitutedForANYMVS": true,
+    "reviewedControllerJoins": [
+      "one literal full-deps test query and two fixed ANY targets",
+      "both ordinary/internal-test/generated-main records required",
+      "ForTest identities limited to the requested ANY test families",
+      "all emitted descriptions exactly reachable from requested starts under ImportMap",
+      "1024 records and 262144 dependency edges remain fixed",
+      "main ANY module/cwd/go.mod and local SDK v0.8.0 replacement path must match actual metadata",
+      "SDK module descriptions use current readonly mounted SDK838, not SDK main-module metadata substitution",
+      "only declared fastjson external replacement allowed",
+      "target complete Go/Test/XTest/Ignored membership equals current map; changed keyboard/test sources must appear in their actual categories"
+    ],
+    "reviewedWrapperInterface": "one any-tests phase, same exact Go argv and ANY candidate cwd; SDK_SOURCE_IDENTITY remains None until genuine binding",
+    "offlineEnvironmentContext": {
+      "GOENV": "off",
+      "GOWORK": "off",
+      "GOTOOLCHAIN": "local",
+      "GOPROXY": "off",
+      "GOSUMDB": "off",
+      "GOFLAGS": "-mod=readonly",
+      "CGO_ENABLED": "1",
+      "GOOS": "linux",
+      "GOARCH": "arm64"
+    }
+  },
+  "unboundActualGate": {
+    "packetSDKOwner": null,
+    "packetSDKHistoricalAudit": null,
+    "packetSDKOriginalQualification": null,
+    "controllerSDK838Binding": null,
+    "wrapperSDKSourceIdentity": null,
+    "sourceRefusesUnboundActualInputs": true,
+    "requiredFutureWork": "Bind only Root's genuinely successful SDK838 candidate owner, original complete staged-source audit and whole success qualification into packet/controller/wrapper with explicit pin changes. Preserve the unchanged packet/file/allocation/runtime limits. No future inode or old827 owner is assumed."
+  },
+  "verification": {
+    "finiteIndependentAssertions": 2037,
+    "assertionVectorSHA256": "55028e70344db957a91b75cd2de5f3f5cf76bbb0421761edfbe3ed9fe9411da8",
+    "findingCount": 0,
+    "sourceParsedOrImportedByPython": false,
+    "hostActions": 0,
+    "actualMetadataCommandsByC": 0,
+    "sourceOrPolicyEdits": 0,
+    "externalActualResultsInferred": 0
+  },
+  "excludedScopes": [
+    "Full controller/resource/lifecycle and wrapper mount review",
+    "Actual SDK838 binding successor and current filesystem identities",
+    "Actual ANY904 staging/query/complete metadata result",
+    "Compiler/tool/GNU bytes, native56 or journal68 runtime acceptance",
+    "Complete current journal model/input/runtime rebinding",
+    "No replay of accepted methods or original GNU nineteen observations"
+  ],
+  "conclusion": "No concrete finding in the assigned finite composition/query/selection slice. The unbound source packet is internally exact and preserves the selected cohort; it remains unusable for actual dispatch until the separately required genuine SDK838 binding and Root-owned gates close."
+}

@@ -1,0 +1,92 @@
+{
+  "compilerOrRuntimeOrIntakeInvocations": 0,
+  "correctedAddendum": {
+    "bytes": 2559,
+    "onlyThreeNumericFieldsChanged": true,
+    "sha256": "7ca9d2537869ea52d8853459751f70937f5350c6500ca4c0d48e5847f41acd6d",
+    "wholeReverseToOriginal": true
+  },
+  "corrections": [
+    {
+      "after": 47013,
+      "before": 47011,
+      "characterLength": 47011,
+      "git": "244a5e570abc58b8061b1b2b404b19519fd4c765",
+      "literalFEFFCharacterOffsets": [
+        2076
+      ],
+      "path": [
+        "files",
+        1,
+        "bytes"
+      ],
+      "sha256": "f76ff46473f47dad4cd178143c8ac2e6560d4038053dcccd678ecfe370ece2bf",
+      "sourcePath": "intake2-execution.original.py"
+    },
+    {
+      "after": 45426,
+      "before": 45424,
+      "characterLength": 45424,
+      "git": "010aa62f111c4109bc1a67aa0b4e27405d0c407b",
+      "literalFEFFCharacterOffsets": [
+        2076
+      ],
+      "path": [
+        "files",
+        2,
+        "bytes"
+      ],
+      "sha256": "b9ec6d9dfd6c65d0b4b8dfcbee23841c8f459c01269cd008ec1dc39789f1ce3b",
+      "sourcePath": "intake1-refused.original.py"
+    },
+    {
+      "after": 83383,
+      "before": 83379,
+      "characterLength": 83379,
+      "git": "8aa0ae762e389a010d73a457b2213b9e538d00ea",
+      "literalFEFFCharacterOffsets": [
+        2539,
+        41995
+      ],
+      "path": [
+        "files",
+        5,
+        "bytes"
+      ],
+      "sha256": "05894d4d96ebfe8ca0d0c3af9153f69573c4e06522560e89bc2eea3ffba74e34",
+      "sourcePath": "intake1-to2-full-inverse.json"
+    }
+  ],
+  "exactSourceBlobsRewritten": false,
+  "hostFilesReadOrWritten": 0,
+  "originalAddendum": {
+    "bytes": 2559,
+    "git": "ec71acf05faa3caf17d83cf40b3b262fbbe62a9e",
+    "sha256": "a4c4bc693ae468239e39d3247f3522dcb3054b7529613b6bf6644c64f150fbec"
+  },
+  "originalInverseRewritten": false,
+  "preservedOriginalInverseMetadataErrata": [
+    {
+      "actualUTF8Bytes": 45426,
+      "bodySHA256": "b9ec6d9dfd6c65d0b4b8dfcbee23841c8f459c01269cd008ec1dc39789f1ce3b",
+      "field": "before.bytes",
+      "git": "8aa0ae762e389a010d73a457b2213b9e538d00ea",
+      "originalRemainsVerbatim": true,
+      "recorded": 45424
+    },
+    {
+      "actualUTF8Bytes": 47013,
+      "bodySHA256": "f76ff46473f47dad4cd178143c8ac2e6560d4038053dcccd678ecfe370ece2bf",
+      "field": "after.bytes",
+      "git": "8aa0ae762e389a010d73a457b2213b9e538d00ea",
+      "originalRemainsVerbatim": true,
+      "recorded": 47011
+    }
+  ],
+  "providerOrReceiptRewritten": false,
+  "reason": "The original metadata used JavaScript string.length rather than UTF-8 encoded byte length. Each Python source contains one literal U+FEFF at character offset2076; the unchanged inverse contains two. Each occurrence occupies three UTF-8 bytes rather than one UTF-16 code unit.",
+  "receiptsAndRuntimeOutcomesUnchanged": true,
+  "schema": "native-intake-UTF8-byte-length-erratum-v1",
+  "sourceHashAndWholePrimaryReadback": true,
+  "status": "PASS_WHOLE_ORIGINAL_BYTES_PRESERVED_METADATA_ONLY"
+}

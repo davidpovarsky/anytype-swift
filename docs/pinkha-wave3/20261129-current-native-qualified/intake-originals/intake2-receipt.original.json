@@ -1,0 +1,244 @@
+{
+  "admission": {
+    "archiveBytes": 232129920,
+    "at": 1795991447.4970152,
+    "concurrentReserveBytes": 134217728,
+    "controlsIndexesReceiptsBudgetBytes": 33554432,
+    "freeBytes": 2751401984,
+    "liveFloorBytes": 2147483648,
+    "memoryAvailableBytes": 3347988480,
+    "memoryFloorBytes": 536870912,
+    "originalCopiesPerArchive": 1,
+    "ownedAllowanceBytes": 332793216,
+    "priorRefusal": {
+      "exitCode": 1,
+      "finishedAt": "2026-11-29T22:26:23.374455+00:00",
+      "jobID": "job_e5aaa270dbe4",
+      "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ff4756b36de94f5e8ccbd1c29a0ebad6/script.py\", line 33, in <module>\n    require(shutil.disk_usage(ROOT.parent).free>=FLOOR+RESERVE+OWNED,\"exact archive and custody intake fresh admission\")\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ff4756b36de94f5e8ccbd1c29a0ebad6/script.py\", line 8, in require\n    if not ok: raise ValueError(why)\n               ^^^^^^^^^^^^^^^^^^^^^\nValueError: exact archive and custody intake fresh admission",
+      "sourceSHA256": "b9ec6d9dfd6c65d0b4b8dfcbee23841c8f459c01269cd008ec1dc39789f1ce3b",
+      "startedAt": "2026-11-29T22:26:23.035116+00:00"
+    },
+    "requiredFreeBytes": 2614494592,
+    "selectedOriginalsBudgetBytes": 67108864,
+    "status": "OBSERVED_BEFORE_ANY_TARGET_WRITE"
+  },
+  "allKnownGroupsClosed": true,
+  "archives": [
+    {
+      "archive": {
+        "bytes": 29417359,
+        "metadata": {
+          "st_ctime_ns": "1795991457323983685",
+          "st_dev": 2049,
+          "st_gid": 0,
+          "st_ino": 2913561,
+          "st_mode": 33188,
+          "st_mtime_ns": "1795991457323983685",
+          "st_nlink": 1,
+          "st_size": 29417359,
+          "st_uid": 0
+        },
+        "originalDownloadLogIsCompleteArchive": true,
+        "path": "/var/lib/pinkha-current-native-run-46315551122-20261129-2/commands/download-evidence-original-evidence/original.log",
+        "sha256": "0623b622e4eab5f29a6635b248e770c03806aa3a4de40e78b2b43f7143ea8645"
+      },
+      "artifact": {
+        "archive_download_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15331504467/zip",
+        "created_at": "2026-11-29T22:21:55Z",
+        "digest": "sha256:0623b622e4eab5f29a6635b248e770c03806aa3a4de40e78b2b43f7143ea8645",
+        "expired": false,
+        "expires_at": "2026-12-13T22:21:52Z",
+        "id": 15331504467,
+        "name": "pinkha-current-heart-native-evidence-46315551122-1",
+        "size_in_bytes": 29417359,
+        "updated_at": "2026-11-29T22:21:55Z",
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15331504467",
+        "workflow_run": {
+          "head_branch": "codex/chatgpt-wave15-final-20261125",
+          "head_repository_id": 1289863025,
+          "head_sha": "6f857df53f1c3541a813ddce0b2d615740d8c62a",
+          "id": 46315551122,
+          "repository_id": 1289863025
+        }
+      },
+      "download": {
+        "argv": [
+          "/usr/sbin/runuser",
+          "-u",
+          "ubuntu",
+          "--",
+          "/usr/local/bin/gh",
+          "api",
+          "repos/davidpovarsky/anytype-swift/actions/artifacts/15331504467/zip"
+        ],
+        "cleanupErrors": [],
+        "commandStatus": "PASS_COMMAND",
+        "cwd": "/var/lib/pinkha-current-native-run-46315551122-20261129-2",
+        "exitCode": 0,
+        "finishedAt": 1795991457.555304,
+        "freeBytesBefore": 2751217664,
+        "logBytes": 29417359,
+        "logSHA256": "0623b622e4eab5f29a6635b248e770c03806aa3a4de40e78b2b43f7143ea8645",
+        "minimumFreeBytes": 2726023168,
+        "ownedGroupObservationStatus": "ABSENT_ESRCH",
+        "ownedGroupObservations": [
+          {
+            "at": 1795991457.581043,
+            "status": "ABSENT_ESRCH"
+          }
+        ],
+        "ownedGroupPresentAfterExit": false,
+        "pgid": 1884498,
+        "pid": 1884498,
+        "processExitReceipt": {
+          "bytes": 716,
+          "path": "/var/lib/pinkha-current-native-run-46315551122-20261129-2/commands/download-evidence-original-evidence/process-exit.json",
+          "sha256": "1e69df214519a052aa777591bcb6919baf0a02bdb20679b53ed35400b202ef3a"
+        },
+        "startedAt": 1795991447.5489697,
+        "status": "PASS_COMMAND",
+        "termination": [],
+        "timeoutSeconds": 120
+      },
+      "expandedBytes": 82619255,
+      "memberIndex": {
+        "bytes": 120817,
+        "path": "/var/lib/pinkha-current-native-run-46315551122-20261129-2/evidence.zip-members.original.json",
+        "sha256": "972abc0b394c81b72ee4f52f2faa75d96673a738fb352104f960158b4938cb63"
+      },
+      "members": 367,
+      "role": "evidence",
+      "selectedOriginals": {
+        "bytes": 80035,
+        "path": "/var/lib/pinkha-current-native-run-46315551122-20261129-2/evidence.selected-originals-index.json",
+        "sha256": "19be60898e17dbebffda7fe6350fe48e0f38e1063a182ddf73308a910c86c87e"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 202712561,
+        "metadata": {
+          "st_ctime_ns": "1795991500444237034",
+          "st_dev": 2049,
+          "st_gid": 0,
+          "st_ino": 2913882,
+          "st_mode": 33188,
+          "st_mtime_ns": "1795991500444237034",
+          "st_nlink": 1,
+          "st_size": 202712561,
+          "st_uid": 0
+        },
+        "originalDownloadLogIsCompleteArchive": true,
+        "path": "/var/lib/pinkha-current-native-run-46315551122-20261129-2/commands/download-products-original-evidence/original.log",
+        "sha256": "5916761400eacf5a4fa31a0b72b1922222fdd9bad11d62bd9a0113843f04e1e5"
+      },
+      "artifact": {
+        "archive_download_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15332655389/zip",
+        "created_at": "2026-11-29T22:21:58Z",
+        "digest": "sha256:5916761400eacf5a4fa31a0b72b1922222fdd9bad11d62bd9a0113843f04e1e5",
+        "expired": false,
+        "expires_at": "2026-12-13T22:21:55Z",
+        "id": 15332655389,
+        "name": "pinkha-current-heart-native-products-46315551122-1",
+        "size_in_bytes": 202712561,
+        "updated_at": "2026-11-29T22:21:58Z",
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15332655389",
+        "workflow_run": {
+          "head_branch": "codex/chatgpt-wave15-final-20261125",
+          "head_repository_id": 1289863025,
+          "head_sha": "6f857df53f1c3541a813ddce0b2d615740d8c62a",
+          "id": 46315551122,
+          "repository_id": 1289863025
+        }
+      },
+      "download": {
+        "argv": [
+          "/usr/sbin/runuser",
+          "-u",
+          "ubuntu",
+          "--",
+          "/usr/local/bin/gh",
+          "api",
+          "repos/davidpovarsky/anytype-swift/actions/artifacts/15332655389/zip"
+        ],
+        "cleanupErrors": [],
+        "commandStatus": "PASS_COMMAND",
+        "cwd": "/var/lib/pinkha-current-native-run-46315551122-20261129-2",
+        "exitCode": 0,
+        "finishedAt": 1795991500.5012283,
+        "freeBytesBefore": 2690625536,
+        "logBytes": 202712561,
+        "logSHA256": "5916761400eacf5a4fa31a0b72b1922222fdd9bad11d62bd9a0113843f04e1e5",
+        "minimumFreeBytes": 2493218816,
+        "ownedGroupObservationStatus": "ABSENT_ESRCH",
+        "ownedGroupObservations": [
+          {
+            "at": 1795991500.7736816,
+            "status": "ABSENT_ESRCH"
+          }
+        ],
+        "ownedGroupPresentAfterExit": false,
+        "pgid": 1884993,
+        "pid": 1884993,
+        "processExitReceipt": {
+          "bytes": 718,
+          "path": "/var/lib/pinkha-current-native-run-46315551122-20261129-2/commands/download-products-original-evidence/process-exit.json",
+          "sha256": "a9240aedae18e4cff72eebdbbbd212c185af5060006a53f9e378c60e3d9c1483"
+        },
+        "startedAt": 1795991459.4863765,
+        "status": "PASS_COMMAND",
+        "termination": [],
+        "timeoutSeconds": 120
+      },
+      "expandedBytes": 202711437,
+      "memberIndex": {
+        "bytes": 2667,
+        "path": "/var/lib/pinkha-current-native-run-46315551122-20261129-2/products.zip-members.original.json",
+        "sha256": "4b5cd2d4e1ebe196dcd597b27bdc0448ecf2fb8b42cfb8c5e05c2502a0c858e6"
+      },
+      "members": 4,
+      "role": "products",
+      "selectedOriginals": {
+        "bytes": 1593,
+        "path": "/var/lib/pinkha-current-native-run-46315551122-20261129-2/products.selected-originals-index.json",
+        "sha256": "f5a4fde69199b825bb01a84407e6932d8676641171f198eb416b8d611111a7c6"
+      }
+    }
+  ],
+  "closure": [
+    {
+      "absentAtOriginalExit": true,
+      "historicalGroupReprobed": false,
+      "pgid": 1884498
+    },
+    {
+      "absentAtOriginalExit": true,
+      "historicalGroupReprobed": false,
+      "pgid": 1884993
+    }
+  ],
+  "downloadAttempts": 2,
+  "finishedAt": 1795991502.3453002,
+  "firstFailure": null,
+  "freeAfter": 2487169024,
+  "freeBefore": 2751221760,
+  "jobID": 141511502422,
+  "latchedAbsentGroups": [
+    1884498,
+    1884993
+  ],
+  "originalOwner": {
+    "bytes": 63344,
+    "path": "/var/lib/pinkha-current-native-run-46315551122-20261129-2/controls/owned73bb.py",
+    "sha256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a"
+  },
+  "ownedGroups": [
+    1884498,
+    1884993
+  ],
+  "runID": 46315551122,
+  "schema": "pinkha-current-native-original-two-artifact-intake-v1",
+  "source": "6f857df53f1c3541a813ddce0b2d615740d8c62a",
+  "startedAt": 1795991447.4953854,
+  "status": "PASS_TWO_COMPLETE_NATIVE_ORIGINAL_ZIPS_AND_ALL_MEMBER_HASHES"
+}

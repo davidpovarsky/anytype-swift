@@ -1,0 +1,2281 @@
+{
+  "schema": "pinkha-current1742-any904-source-and-packet-derivation-v1",
+  "status": "SOURCE_ONLY_UNBOUND_SDK838_NO_PARSE_NO_HOST",
+  "subjects": {
+    "controller_unbound": {
+      "gitBlob": "a9b1f2ce2f8235a774f2a0f622dbd27f1aff17c4",
+      "bytes": 55759,
+      "sha256": "f410f3e0b1831b3230d60f196a0b31c7a8860be608bbdc618a6a554f811ba107"
+    },
+    "wrapper_unbound": {
+      "gitBlob": "6ed0e265aa9607782b1c26d058f00bdb2e658241",
+      "bytes": 25684,
+      "sha256": "0917a806e9484ad2b76d667fc02e7cc853f6c3338621fcca40419b0dba1e8f67"
+    },
+    "packet_unbound": {
+      "gitBlob": "0a49fefd4d6aee6cd01000c3131bbfb900907637",
+      "bytes": 2090333,
+      "sha256": "920b678fe513fa82e0891ea5ea5b2ea27c3120ad227e63addaf3da6dd92b2fbc"
+    },
+    "source_contract": {
+      "gitBlob": "5e978024c3950727b4ce0bcca3ce55fbfd5cf172",
+      "bytes": 72730,
+      "sha256": "7063bed5632513c589d861c14e3d619e5cd09b6458560388aa7ba256f1d02848"
+    },
+    "composition_pin": {
+      "gitBlob": "4aa239369cb99f452ee939e14485bb520e8ede69",
+      "bytes": 45869,
+      "sha256": "0773ad42e4baac2c099911e804b4ec0f379c32682ebe40573cfd49e5ed9e0a92"
+    }
+  },
+  "originalDonors": {
+    "controller": {
+      "gitBlob": "dbd35b6e0a2153685d52e40fa037d18ed68b4393",
+      "bytes": 61900,
+      "sha256": "cfbf10919de2b9803bea1f46d3e5b6bfdb34fde2d6bc12f5256618c748ba17a4"
+    },
+    "wrapper": {
+      "gitBlob": "48d9bf7d39e35baaf1e3ee137d56a64a5ef7c0fc",
+      "bytes": 23442,
+      "sha256": "12dff7841cdd9d49d08ee163b2a3825674b45f63a97da7494b30cafbab5986d7"
+    },
+    "packet": {
+      "gitBlob": "43e3dcf3f58c33d2b329087d581c166bed9ec6ab",
+      "bytes": 2091019,
+      "sha256": "12bfd264d375e26a1b2a41828c98edc4d0d0346afdeb0b6c21c4602f700644df"
+    },
+    "custody": {
+      "gitBlob": "aafcf7ee887e1abbf9b88520828d32dd7e0d7d36",
+      "bytes": 10111,
+      "sha256": "cf3dfedda22ef45cb803d10b57b1288371faaf89a47fc839974ac7da7e8f0004"
+    }
+  },
+  "exactControllerDerivation": {
+    "donor": {
+      "gitBlob": "dbd35b6e0a2153685d52e40fa037d18ed68b4393",
+      "bytes": 61900,
+      "sha256": "cfbf10919de2b9803bea1f46d3e5b6bfdb34fde2d6bc12f5256618c748ba17a4"
+    },
+    "current": {
+      "gitBlob": "a9b1f2ce2f8235a774f2a0f622dbd27f1aff17c4",
+      "bytes": 55759,
+      "sha256": "f410f3e0b1831b3230d60f196a0b31c7a8860be608bbdc618a6a554f811ba107"
+    },
+    "rules": [
+      {
+        "label": "fresh-fixed-preparation",
+        "before": "PACKET_SOURCE=Path(\"/var/lib/pinkha-w1-structural-native56-20261129-metadata-preparation1/source-packet.json\")",
+        "after": "PACKET_SOURCE=Path(\"/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata-preparation1/source-packet.json\")",
+        "count": 1,
+        "beforeOffsets": [
+          134
+        ],
+        "afterOffsets": [
+          134
+        ],
+        "beforeSHA256": "cfbf10919de2b9803bea1f46d3e5b6bfdb34fde2d6bc12f5256618c748ba17a4",
+        "afterSHA256": "0071934f0da4247aa9ae86490c37a773a1d4a4587b3918723c326bd46363c559"
+      },
+      {
+        "label": "exact-unbound-packet-bytes",
+        "before": "PACKET_BYTES=2091019",
+        "after": "PACKET_BYTES=2090333",
+        "count": 1,
+        "beforeOffsets": [
+          257
+        ],
+        "afterOffsets": [
+          257
+        ],
+        "beforeSHA256": "0071934f0da4247aa9ae86490c37a773a1d4a4587b3918723c326bd46363c559",
+        "afterSHA256": "35b695b1d3e3bc6a8c864952cd56826ed6a9b857c5c34831498266b14cf74d86"
+      },
+      {
+        "label": "exact-unbound-packet-sha",
+        "before": "PACKET_SHA=\"12bfd264d375e26a1b2a41828c98edc4d0d0346afdeb0b6c21c4602f700644df\"",
+        "after": "PACKET_SHA=\"920b678fe513fa82e0891ea5ea5b2ea27c3120ad227e63addaf3da6dd92b2fbc\"",
+        "count": 1,
+        "beforeOffsets": [
+          278
+        ],
+        "afterOffsets": [
+          278
+        ],
+        "beforeSHA256": "35b695b1d3e3bc6a8c864952cd56826ed6a9b857c5c34831498266b14cf74d86",
+        "afterSHA256": "55c3b3663b05833c2b900a842d8e6f3df45766069cbe27f4e7b7a44c8afc5294"
+      },
+      {
+        "label": "fresh-root-and-explicit-genuine-SDK-binding",
+        "before": "ROOT=Path(\"/var/lib/pinkha-w1-structural-native56-20261129-metadata1\")",
+        "after": "ROOT=Path(\"/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1\")\nSDK838_BINDING=None  # Genuine successful SDK838 owner/audit/qualification must be bound before dispatch.",
+        "count": 1,
+        "beforeOffsets": [
+          356
+        ],
+        "afterOffsets": [
+          356
+        ],
+        "beforeSHA256": "55c3b3663b05833c2b900a842d8e6f3df45766069cbe27f4e7b7a44c8afc5294",
+        "afterSHA256": "8318451767fd5c68d7371fbda05811cf9fd2e5c74ee330e9c2a8a78a1248e644"
+      },
+      {
+        "label": "current-metadata-schema",
+        "before": "\"schema\":\"pinkha-native56-offline-missing-metadata-observation-v1\"",
+        "after": "\"schema\":\"pinkha-current1742-any904-offline-metadata-observation-v1\"",
+        "count": 1,
+        "beforeOffsets": [
+          1101
+        ],
+        "afterOffsets": [
+          1101
+        ],
+        "beforeSHA256": "8318451767fd5c68d7371fbda05811cf9fd2e5c74ee330e9c2a8a78a1248e644",
+        "afterSHA256": "59e63f775be159f2f161573ed41b4261bcf163fa92b818ef7380d9da78fec2f8"
+      },
+      {
+        "label": "current-wrapper-receipt-schema",
+        "before": "\"pinkha-structural-native56-metadata-readonly-views-v1\"",
+        "after": "\"pinkha-structural-current1742-any904-metadata-readonly-views-v1\"",
+        "count": 1,
+        "beforeOffsets": [
+          12136
+        ],
+        "afterOffsets": [
+          12136
+        ],
+        "beforeSHA256": "59e63f775be159f2f161573ed41b4261bcf163fa92b818ef7380d9da78fec2f8",
+        "afterSHA256": "29b63d4d2ab6de61e5acaa98e10f962f465a257f2657bcb15af3427ef47a6af1"
+      },
+      {
+        "label": "only-one-receipt-query-set",
+        "before": " need(set(result[\"moduleViewReceipts\"]).issubset({\"sdk-tests\",\"sdk-space\",\"any-tests\"}),\"closed per-query module receipts\")",
+        "after": " need(set(result[\"moduleViewReceipts\"]).issubset({\"any-tests\"}),\"closed one-query module receipt\")",
+        "count": 1,
+        "beforeOffsets": [
+          17686
+        ],
+        "afterOffsets": [
+          17686
+        ],
+        "beforeSHA256": "29b63d4d2ab6de61e5acaa98e10f962f465a257f2657bcb15af3427ef47a6af1",
+        "afterSHA256": "36edfd8b1c1367308e3c478aaf1cb66c815a2448ac8fbfab1a1f5d0186794b7d"
+      },
+      {
+        "label": "one-receipt-final-set",
+        "before": " result[\"readonlyModuleViewQualified\"]=set(result[\"moduleViewReceipts\"])=={\"sdk-tests\",\"sdk-space\",\"any-tests\"}",
+        "after": " result[\"readonlyModuleViewQualified\"]=set(result[\"moduleViewReceipts\"])=={\"any-tests\"}",
+        "count": 1,
+        "beforeOffsets": [
+          17785
+        ],
+        "afterOffsets": [
+          17785
+        ],
+        "beforeSHA256": "36edfd8b1c1367308e3c478aaf1cb66c815a2448ac8fbfab1a1f5d0186794b7d",
+        "afterSHA256": "79547e9caa707bcc70c372aa51269eb24e8c33aafcfac6a28c265414e47999c0"
+      },
+      {
+        "label": "remove-unused-SDK-description-merge",
+        "before": "def join_sdk_descriptions(previous,current):\n need(len(previous)==596 and 0<len(current)<=13,\"retained596 plus bounded new SDK rows\")\n prior=metadata_index(previous,\"retained SDK\",596);fresh=metadata_index(current,\"fresh SDK\",13)\n targets={x[\"importPath\"]:x for x in packet[\"targetPackages\"] if x[\"module\"]==\"SDK\"}\n test_targets={name for name,x in targets.items() if x[\"testMetadata\"]}\n need(set(targets).issubset(fresh),\"fresh Object/CRDT and required space production rows\")\n sdk_view=str(ROOT/\"candidate\"/\".runtime-artifacts\"/\"sdk-source\")\n for name,row in fresh.items():\n  check_time();for_test=row.get(\"ForTest\")\n  if name in targets:\n   need(not for_test and row.get(\"Dir\")==str(Path(sdk_view)/targets[name][\"relative\"]),\"current SDK production directory\")\n  elif for_test:\n   need(for_test in test_targets and name in (for_test+\" [\"+for_test+\".test]\",for_test+\"_test [\"+for_test+\".test]\"),\"closed SDK test variant\")\n   need(row.get(\"Dir\")==str(Path(sdk_view)/targets[for_test][\"relative\"]),\"current SDK test directory\")\n  else:\n   need(name.endswith(\".test\") and name[:-5] in test_targets and row.get(\"Name\")==\"main\",\"closed SDK generated test-main identity\")\n  module=row.get(\"Module\")\n  need(isinstance(module,dict) and module.get(\"Path\")==\"github.com/anyproto/any-sync-sdk\" and module.get(\"Main\") is True and not module.get(\"Replace\") and not module.get(\"Version\"),\"SDK command retains its own main module\")\n  need(module.get(\"Dir\")==sdk_view and module.get(\"GoMod\")==str(Path(sdk_view)/\"go.mod\"),\"SDK command uses exact readonly source view\")\n for target in test_targets:\n  need(target+\" [\"+target+\".test]\" in fresh and target+\".test\" in fresh,\"actual current SDK test and generated-main variants\")\n union=dict(prior);union.update(fresh)\n seen,edges,cgo=dependency_walk(union,list(fresh),\"SDK\",131072)\n changed={str(Path(path).parent) for path in packet[\"sourceComposition\"][\"changedSDKSince787\"] if path.endswith(\".go\")}\n current_production=set(packet[\"retainedMetadata\"][\"current827ProductionIdentities\"])\n old_roots=[root.rstrip(\"/\")+\"/\" for root in packet[\"retainedMetadata\"][\"oldRoots\"]]\n retained=[]\n for name in sorted(seen):\n  if name in fresh:continue\n  row=union[name];directory=row.get(\"Dir\",\"\")\n  if isinstance(directory,str):\n   for old_root in old_roots:\n    if directory.startswith(old_root):\n     relative=directory[len(old_root):]\n     if relative in changed:\n      need(name in current_production and directory==packet[\"sdkRoot\"]+\"/\"+relative and not row.get(\"ForTest\"),\"changed reachable SDK package lacks a current production description: \"+name)\n  retained.append({\"importPath\":name,\"canonicalDescriptionSHA256\":hashlib.sha256((json.dumps(row,sort_keys=True,separators=(\",\",\":\"))+\"\\n\").encode(\"utf-8\")).hexdigest()})\n modules={}\n for name in seen:\n  m=union[name].get(\"Module\")\n  if m:\n   need(isinstance(m,dict),\"SDK module description\")\n   modules[(m.get(\"Path\"),m.get(\"Version\"))]=m\n s2=union.get(\"github.com/klauspost/compress/s2\")\n need(s2 is not None and s2.get(\"Module\",{}).get(\"Path\")==\"github.com/klauspost/compress\" and s2[\"Module\"].get(\"Version\")==\"v1.20.3\",\"exact retained SDK S2 identity\")\n return {\"context\":\"SDK_MAIN_MODULE\",\"freshPackageRecords\":len(fresh),\"retainedPackageRecords\":596,\"reachablePackageCount\":len(seen),\"dependencyEdges\":edges,\"reusedDescriptionCount\":len(retained),\"reusedDescriptions\":retained,\"freshImportIdentities\":sorted(fresh),\"reachableModules\":list(modules.values()),\"packagesWithCgo\":cgo,\"retainedRawLogs\":packet[\"retainedMetadata\"][\"logs\"],\"noUnresolvedDependencyIdentity\":True,\"externalDependencyBytesQualified\":False,\"compilerToolClosureQualified\":False}\n",
+        "after": "",
+        "count": 1,
+        "beforeOffsets": [
+          21016
+        ],
+        "afterOffsets": [
+          21016
+        ],
+        "beforeSHA256": "79547e9caa707bcc70c372aa51269eb24e8c33aafcfac6a28c265414e47999c0",
+        "afterSHA256": "0a2b17cf85a083b0975972812aeabd52446d32e7a29bc9c3cfb60bd0586ec674"
+      },
+      {
+        "label": "only-ANY-target-change-membership",
+        "before": " changed=packet[\"sourceComposition\"][\"changedSDKSince787\"] if declared[\"module\"]==\"SDK\" else [a[\"path\"] for a in packet[\"sourceComposition\"][\"ANYActions\"]]",
+        "after": " need(declared[\"module\"]==\"ANY\",\"only current ANY metadata targets\")\n changed=[a[\"path\"] for a in packet[\"sourceComposition\"][\"ANYActions\"]]",
+        "count": 1,
+        "beforeOffsets": [
+          26541
+        ],
+        "afterOffsets": [
+          26541
+        ],
+        "beforeSHA256": "0a2b17cf85a083b0975972812aeabd52446d32e7a29bc9c3cfb60bd0586ec674",
+        "afterSHA256": "71459d5844dcdb7829c527158f7a12ae308df934c3a3655b9669625d435f2745"
+      },
+      {
+        "label": "genuine-SDK838-binding-before-target-read",
+        "before": " phase=\"initial-input-audit\";check_time()\n need(sys.flags.optimize==0,\"guards enabled\")",
+        "after": " phase=\"initial-input-audit\";check_time()\n need(sys.flags.optimize==0,\"guards enabled\")\n need(type(SDK838_BINDING) is dict and set(SDK838_BINDING)=={\"owner\",\"audit\",\"qualification\"},\"genuine successful SDK838 owner/audit/qualification binding is mandatory\")\n need(type(SDK838_BINDING[\"owner\"]) is list and len(SDK838_BINDING[\"owner\"])==5 and all(type(x) is int and x>=0 for x in SDK838_BINDING[\"owner\"]) and SDK838_BINDING[\"owner\"][0]==2049 and SDK838_BINDING[\"owner\"][2:]==[16832,0,0],\"actual private SDK838 source owner\")\n for key in (\"audit\",\"qualification\"):\n  bound_pin=SDK838_BINDING[key]\n  need(type(bound_pin) is dict and set(bound_pin)==({\"path\",\"gitBlob\",\"bytes\",\"sha256\"} if key==\"audit\" else {\"gitBlob\",\"bytes\",\"sha256\"}),\"closed actual SDK838 evidence pin\")\n  need(type(bound_pin[\"bytes\"]) is int and 0<bound_pin[\"bytes\"]<=LOG_LIMIT and type(bound_pin[\"gitBlob\"]) is str and len(bound_pin[\"gitBlob\"])==40 and type(bound_pin[\"sha256\"]) is str and len(bound_pin[\"sha256\"])==64 and all(c in \"0123456789abcdef\" for c in bound_pin[\"gitBlob\"]+bound_pin[\"sha256\"]),\"whole actual SDK838 evidence identity\")\n need(SDK838_BINDING[\"audit\"][\"path\"]==\"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/source-inputs-before.json\",\"one genuine SDK838 staged-source audit path\")",
+        "count": 1,
+        "beforeOffsets": [
+          27311
+        ],
+        "afterOffsets": [
+          27311
+        ],
+        "beforeSHA256": "71459d5844dcdb7829c527158f7a12ae308df934c3a3655b9669625d435f2745",
+        "afterSHA256": "6cb90c295492599966435017c72b76563b5c41a758598772e231bd66a7fb55cb"
+      },
+      {
+        "label": "closed-current-packet-counts",
+        "before": " need(packet[\"schema\"]==\"pinkha-native56-offline-missing-target-metadata-inputs-v1\" and len(packet[\"files\"])==17 and len(packet[\"originals\"])==1718,\"closed native56 metadata packet\")",
+        "after": " need(packet[\"schema\"]==\"pinkha-current1742-any904-offline-metadata-inputs-v1\" and len(packet[\"files\"])==24 and len(packet[\"originals\"])==1729,\"closed current1742 ANY metadata packet\")\n need(packet[\"sdkOwner\"]==SDK838_BINDING[\"owner\"] and packet[\"sdkHistoricalAudit\"]==SDK838_BINDING[\"audit\"] and packet[\"sdkOriginalQualification\"]==SDK838_BINDING[\"qualification\"],\"exact independently qualified SDK838 binding in packet and controller\")\n result[\"SDKOriginalSuccessQualification\"]=SDK838_BINDING[\"qualification\"]",
+        "count": 1,
+        "beforeOffsets": [
+          28816
+        ],
+        "afterOffsets": [
+          28816
+        ],
+        "beforeSHA256": "6cb90c295492599966435017c72b76563b5c41a758598772e231bd66a7fb55cb",
+        "afterSHA256": "f35394ef2acf1132af2bbef3d63305047ef58c83d2e8fa739df94132b7a6bc9f"
+      },
+      {
+        "label": "no-retained-SDK-metadata-reads",
+        "before": " expected_retained=json.loads(\"[{\\\"bytes\\\":2241722,\\\"expectedRecords\\\":594,\\\"gitBlob\\\":\\\"709decad6e0f1bdaf0d395cd1a7dd8b61f152deb\\\",\\\"label\\\":\\\"retained594\\\",\\\"maximumRecords\\\":594,\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/commands/go-list/original.log\\\",\\\"sha256\\\":\\\"b86bde38f5c70b652f85db633976455c0e9b520276f0973fa91321df971109ba\\\"},{\\\"bytes\\\":164366,\\\"expectedRecords\\\":12,\\\"gitBlob\\\":\\\"fd35c2d36617304869930201c77339f9ef16ae52\\\",\\\"label\\\":\\\"sdk787Tests12\\\",\\\"maximumRecords\\\":12,\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/commands/go-list-tests/original.log\\\",\\\"sha256\\\":\\\"65a6c9e416fd950e7765dbcd2b7d42fd875f4dfcf7d12bcf4c3a1cbaa7c36127\\\"},{\\\"bytes\\\":23894,\\\"expectedRecords\\\":2,\\\"gitBlob\\\":\\\"bbcedacb04114d65eabcdaf1279b9793817300df\\\",\\\"label\\\":\\\"sdk787API2\\\",\\\"maximumRecords\\\":2,\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/commands/go-list-api/original.log\\\",\\\"sha256\\\":\\\"a4ef8977075ad78a482f6aad349a5ac1f83984b8e41cc9ce9215018e99601f2d\\\"},{\\\"label\\\":\\\"sdk827Tests6\\\",\\\"maximumRecords\\\":6,\\\"expectedRecords\\\":6,\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/commands/go-list-tests/original.log\\\",\\\"gitBlob\\\":\\\"bdb4fef54a1be1c1494ccddaccbe504299da2520\\\",\\\"bytes\\\":58121,\\\"sha256\\\":\\\"48064f22d677e50f0155cc1046681956268de043532642a3059f822f073ea477\\\"},{\\\"label\\\":\\\"sdk827Dependency1\\\",\\\"maximumRecords\\\":1,\\\"expectedRecords\\\":1,\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/commands/go-list-dependency/original.log\\\",\\\"gitBlob\\\":\\\"5b2e0282acbadf50e0f8475a5c2910cd183e4956\\\",\\\"bytes\\\":8405,\\\"sha256\\\":\\\"8684846ffada9b1fe3622bd1d8432ab8cf5cdf6d107b062b3adad985e474c648\\\"}]\")\n need(packet[\"retainedMetadata\"][\"logs\"]==expected_retained and packet[\"retainedMetadata\"][\"packageCount\"]==596,\"five exact previously qualified SDK metadata logs\")\n retained_union={};retained_observations=[]\n for retained_pin in expected_retained:\n  check_time()\n  observation,retained_raw=file_read(retained_pin[\"path\"],retained_pin[\"bytes\"],retained_pin[\"sha256\"],True)\n  external.append(observation);retained_observations.append(observation)\n  rows=parse_metadata(retained_raw,retained_pin[\"label\"],retained_pin[\"maximumRecords\"])\n  need(len(rows)==retained_pin[\"expectedRecords\"],\"exact retained metadata record count\")\n  names=[row.get(\"ImportPath\") for row in rows]\n  need(all(isinstance(name,str) and name for name in names) and len(set(names))==len(names),\"unique original log identities\")\n  for row in rows:retained_union[row[\"ImportPath\"]]=row\n need(len(retained_union)==596,\"exact prior596 plus actual827 seven-description replacement union\")\n previous_packages=list(retained_union.values());result[\"retainedMetadataInputs\"]=retained_observations\n",
+        "after": " result[\"retainedSDKMetadataLogsRead\"]=0\n",
+        "count": 1,
+        "beforeOffsets": [
+          29329
+        ],
+        "afterOffsets": [
+          29329
+        ],
+        "beforeSHA256": "f35394ef2acf1132af2bbef3d63305047ef58c83d2e8fa739df94132b7a6bc9f",
+        "afterSHA256": "5d008864e693ee3dcb8708d10ac5d0edbeeb9ff2ac30938bbc00d7ab6ac0fa44"
+      },
+      {
+        "label": "current-map-counts",
+        "before": " need(len(original_map[\"files\"])==1638 and len(sdk_map[\"files\"])==827 and len(combined_map[\"files\"])==1724,\"fixed source map membership counts\")",
+        "after": " need(len(original_map[\"files\"])==1638 and len(sdk_map[\"files\"])==838 and len(combined_map[\"files\"])==1742,\"fixed current source map membership counts\")",
+        "count": 1,
+        "beforeOffsets": [
+          29972
+        ],
+        "afterOffsets": [
+          29972
+        ],
+        "beforeSHA256": "5d008864e693ee3dcb8708d10ac5d0edbeeb9ff2ac30938bbc00d7ab6ac0fa44",
+        "afterSHA256": "3119cad131061867bf53b43390fbdc79e78d96c0b636cf4be55a0574068868d2"
+      },
+      {
+        "label": "current-map-byte-counts",
+        "before": " need(sum(x[\"bytes\"] for x in sdk_map[\"files\"].values())==7738111 and sum(x[\"bytes\"] for x in combined_map[\"files\"].values())==18515062,\"complete current source byte counts\")",
+        "after": " need(sum(x[\"bytes\"] for x in sdk_map[\"files\"].values())==7808092 and sum(x[\"bytes\"] for x in combined_map[\"files\"].values())==18652385,\"complete current source byte counts\")",
+        "count": 1,
+        "beforeOffsets": [
+          30125
+        ],
+        "afterOffsets": [
+          30125
+        ],
+        "beforeSHA256": "3119cad131061867bf53b43390fbdc79e78d96c0b636cf4be55a0574068868d2",
+        "afterSHA256": "fd416580411dfd5075fb08e44d98f3ce6ca68fc6deac30b56d5f111ca3ce4848"
+      },
+      {
+        "label": "current-SDK-role-names",
+        "before": "SDK827",
+        "after": "SDK838",
+        "count": 9,
+        "beforeOffsets": [
+          15815,
+          30359,
+          32456,
+          33218,
+          33261,
+          39846,
+          45235,
+          45298,
+          45315
+        ],
+        "afterOffsets": [
+          15815,
+          30359,
+          32456,
+          33218,
+          33261,
+          39846,
+          45235,
+          45298,
+          45315
+        ],
+        "beforeSHA256": "fd416580411dfd5075fb08e44d98f3ce6ca68fc6deac30b56d5f111ca3ce4848",
+        "afterSHA256": "93fddc143fa5bcf916de05ed9e4ddb9e62c251452d5874f92f3a2fc3e5beabce"
+      },
+      {
+        "label": "current-SDK-source-path",
+        "before": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate",
+        "after": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate",
+        "count": 1,
+        "beforeOffsets": [
+          30726
+        ],
+        "afterOffsets": [
+          30726
+        ],
+        "beforeSHA256": "93fddc143fa5bcf916de05ed9e4ddb9e62c251452d5874f92f3a2fc3e5beabce",
+        "afterSHA256": "647d951ad244b94961ec918517767e475315ae0cf5c8d725ea54234225f36e39"
+      },
+      {
+        "label": "exact-current-source-role-counts",
+        "before": " need(len(sdk_rows)==827 and len(any_rows)==888 and len(tool_rows)==3,\"exact reused SDK/original ANY/tool source roles\")",
+        "after": " need(len(sdk_rows)==838 and len(any_rows)==888 and len(tool_rows)==3,\"exact reused SDK/original ANY/tool source roles\")",
+        "count": 1,
+        "beforeOffsets": [
+          30508
+        ],
+        "afterOffsets": [
+          30508
+        ],
+        "beforeSHA256": "647d951ad244b94961ec918517767e475315ae0cf5c8d725ea54234225f36e39",
+        "afterSHA256": "5da72fd800c8a25e24e5f2051890b256e6a887ddea072d68c1d1f1fd7eef1a73"
+      },
+      {
+        "label": "genuine-current-source-owner",
+        "before": " and namespace_identity(sdk_root.lstat())==packet[\"sdkOwner\"]==[2049,2898352,16832,0,0],\"physical actual qualified827 source owner\")",
+        "after": " and namespace_identity(sdk_root.lstat())==packet[\"sdkOwner\"]==SDK838_BINDING[\"owner\"],\"physical actual qualified838 source owner\")",
+        "count": 1,
+        "beforeOffsets": [
+          30837
+        ],
+        "afterOffsets": [
+          30837
+        ],
+        "beforeSHA256": "5da72fd800c8a25e24e5f2051890b256e6a887ddea072d68c1d1f1fd7eef1a73",
+        "afterSHA256": "bebd9a4b137896ac45e596a6ccf5a4f5c2253ada2ad3c2ba44cbb4cae6a60a49"
+      },
+      {
+        "label": "genuine-current-historical-audit-pin",
+        "before": " need(audit_pin==json.loads(\"{\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/source-inputs-before.json\\\",\\\"gitBlob\\\":\\\"2ee6025efdf1a3df6a778bc1f78d0ef73f074be3\\\",\\\"bytes\\\":719437,\\\"sha256\\\":\\\"7ad1029ee83eeab85b5a55b1d4894551cd3d1c525713c639b1c81fd66add85a8\\\"}\"),\"exact retained current827 original source-audit input\")\n",
+        "after": " need(audit_pin==SDK838_BINDING[\"audit\"],\"exact retained successful SDK838 original source-audit input\")\n",
+        "count": 1,
+        "beforeOffsets": [
+          32618
+        ],
+        "afterOffsets": [
+          32618
+        ],
+        "beforeSHA256": "bebd9a4b137896ac45e596a6ccf5a4f5c2253ada2ad3c2ba44cbb4cae6a60a49",
+        "afterSHA256": "9a7ab368829621d7a7bd49313e326064b14c29bf7cd1ba307ec7a79fba7c9610"
+      },
+      {
+        "label": "current-actual-source-audit-schema",
+        "before": " need(sdk_audit[\"finalSDK838Map\"]==sdk_pin and sdk_audit[\"currentSDK838Map\"]==sdk_pin and len(sdk_audit[\"staged\"])==827,\"actual historical complete current827 staged map\")",
+        "after": " need(sdk_audit[\"schema\"]==\"pinkha-sdk838-metadata-exact-source-audit-v1\" and sdk_audit[\"finalSDK838Map\"]==sdk_pin and sdk_audit[\"currentSDK838Map\"]==sdk_pin and len(sdk_audit[\"staged\"])==838,\"actual historical complete current838 staged map\")",
+        "count": 1,
+        "beforeOffsets": [
+          32961
+        ],
+        "afterOffsets": [
+          32961
+        ],
+        "beforeSHA256": "9a7ab368829621d7a7bd49313e326064b14c29bf7cd1ba307ec7a79fba7c9610",
+        "afterSHA256": "d33e60e17e7cd89547c50f780805c7056671630be929a748012a44bf4c4431dd"
+      },
+      {
+        "label": "current-historical-membership-count",
+        "before": " need(len(historical_sdk)==827 and set(historical_sdk)=={x[\"path\"] for x in sdk_rows},\"complete historical current827 path membership\")",
+        "after": " need(len(historical_sdk)==838 and set(historical_sdk)=={x[\"path\"] for x in sdk_rows},\"complete historical current838 path membership\")",
+        "count": 1,
+        "beforeOffsets": [
+          33264
+        ],
+        "afterOffsets": [
+          33264
+        ],
+        "beforeSHA256": "d33e60e17e7cd89547c50f780805c7056671630be929a748012a44bf4c4431dd",
+        "afterSHA256": "3e5b54ad65b9e2458ea52105ba85a584e0122a2b3be9dc55350f086a3761ca1c"
+      },
+      {
+        "label": "current-composition-closed-constants",
+        "before": " need(composition[\"schema\"]==\"pinkha-sdk827-readonly-plus-any897-composition-v1\" and composition[\"ANYOriginalFiles\"]==888 and composition[\"ANYCopiedFiles\"]==880 and composition[\"ANYStagedFiles\"]==897 and composition[\"ANYStagedBytes\"]==10776951 and composition[\"SDKFiles\"]==827 and composition[\"SDKBytes\"]==7738111 and composition[\"combinedFiles\"]==1724 and composition[\"combinedBytes\"]==18515062 and composition[\"stageMode\"]==0o600 and composition[\"sourceAllocationLimit\"]==SOURCE_LIMIT and composition[\"sourceDirectoryCount\"]==76,\"fixed readonly827 plus outer897 composition\")\n need(len(composition[\"ANYActions\"])==17,\"exact seventeen current outer source bodies\")\n",
+        "after": " need(composition[\"schema\"]==\"pinkha-sdk838-readonly-plus-any904-composition-v1\" and composition[\"ANYOriginalFiles\"]==888 and composition[\"ANYCopiedFiles\"]==880 and composition[\"ANYStagedFiles\"]==904 and composition[\"ANYStagedBytes\"]==10844293 and composition[\"SDKFiles\"]==838 and composition[\"SDKBytes\"]==7808092 and composition[\"combinedFiles\"]==1742 and composition[\"combinedBytes\"]==18652385 and composition[\"stageMode\"]==0o600 and composition[\"sourceAllocationLimit\"]==SOURCE_LIMIT and composition[\"sourceDirectoryCount\"]==76,\"fixed readonly838 plus outer904 composition\")\n need(len(composition[\"ANYActions\"])==24,\"exact twenty-four current outer source bodies\")\n",
+        "count": 1,
+        "beforeOffsets": [
+          33923
+        ],
+        "afterOffsets": [
+          33923
+        ],
+        "beforeSHA256": "3e5b54ad65b9e2458ea52105ba85a584e0122a2b3be9dc55350f086a3761ca1c",
+        "afterSHA256": "5bf9a5dfcd47891ec0e1284f690d717e16834cff1f7e6205ecd923b76d91eb23"
+      },
+      {
+        "label": "complete-current-outer-afterimage",
+        "before": " need(len(replaced_original_paths)==8 and len(supplied_paths)==17 and len(final_source_map[\"files\"])==897 and sum(x[\"bytes\"] for x in final_source_map[\"files\"].values())==10776951,\"exact eight replacements and nine additions\")",
+        "after": " need(len(replaced_original_paths)==8 and len(supplied_paths)==24 and len(final_source_map[\"files\"])==904 and sum(x[\"bytes\"] for x in final_source_map[\"files\"].values())==10844293,\"exact eight replacements and sixteen additions\")",
+        "count": 1,
+        "beforeOffsets": [
+          36165
+        ],
+        "afterOffsets": [
+          36165
+        ],
+        "beforeSHA256": "5bf9a5dfcd47891ec0e1284f690d717e16834cff1f7e6205ecd923b76d91eb23",
+        "afterSHA256": "4d64b0ab84221a18ade8f05be758e3add531624e295d33c28abec59591ebb171"
+      },
+      {
+        "label": "current-composition-diagnostic",
+        "before": "whole coherent1724 composition from actual827 and exact outer delta",
+        "after": "whole coherent1742 composition from actual838 and exact outer delta",
+        "count": 1,
+        "beforeOffsets": [
+          37229
+        ],
+        "afterOffsets": [
+          37229
+        ],
+        "beforeSHA256": "4d64b0ab84221a18ade8f05be758e3add531624e295d33c28abec59591ebb171",
+        "afterSHA256": "c5c9be789bf03a6bf53c6e099f1be7fbc03d069ebe8732f9d11fb4357bacbf88"
+      },
+      {
+        "label": "one-exact-current-ANY-query",
+        "before": " need(packet[\"queryPlan\"]==json.loads(\"[{\\\"name\\\":\\\"sdk-tests\\\",\\\"module\\\":\\\"SDK\\\",\\\"cwd\\\":\\\"/var/lib/pinkha-w1-structural-native56-20261129-metadata1/candidate/.runtime-artifacts/sdk-source\\\",\\\"test\\\":true,\\\"deps\\\":false,\\\"targets\\\":[\\\"internal/object\\\",\\\"internal/crdt\\\"],\\\"argv\\\":[\\\"list\\\",\\\"-test\\\",\\\"-json\\\",\\\"./internal/object\\\",\\\"./internal/crdt\\\"],\\\"maximumRecords\\\":12},{\\\"name\\\":\\\"sdk-space\\\",\\\"module\\\":\\\"SDK\\\",\\\"cwd\\\":\\\"/var/lib/pinkha-w1-structural-native56-20261129-metadata1/candidate/.runtime-artifacts/sdk-source\\\",\\\"test\\\":false,\\\"deps\\\":false,\\\"targets\\\":[\\\"space\\\"],\\\"argv\\\":[\\\"list\\\",\\\"-json\\\",\\\"./space\\\"],\\\"maximumRecords\\\":1},{\\\"name\\\":\\\"any-tests\\\",\\\"module\\\":\\\"ANY\\\",\\\"cwd\\\":\\\"/var/lib/pinkha-w1-structural-native56-20261129-metadata1/candidate\\\",\\\"test\\\":true,\\\"deps\\\":true,\\\"targets\\\":[\\\"internal/editor\\\",\\\"internal/pinkha/migrationnative\\\"],\\\"argv\\\":[\\\"list\\\",\\\"-deps\\\",\\\"-test\\\",\\\"-json\\\",\\\"./internal/editor\\\",\\\"./internal/pinkha/migrationnative\\\"],\\\"maximumRecords\\\":1024}]\"),\"exact three missing-target metadata queries\")\n need([(x[\"module\"],x[\"relative\"]) for x in packet[\"targetPackages\"]]==[(\"SDK\",\"internal/object\"),(\"SDK\",\"internal/crdt\"),(\"SDK\",\"space\"),(\"ANY\",\"internal/editor\"),(\"ANY\",\"internal/pinkha/migrationnative\")],\"five fixed target/dependency records\")\n",
+        "after": " need(packet[\"queryPlan\"]==json.loads(\"[{\\\"name\\\":\\\"any-tests\\\",\\\"module\\\":\\\"ANY\\\",\\\"cwd\\\":\\\"/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/candidate\\\",\\\"test\\\":true,\\\"deps\\\":true,\\\"targets\\\":[\\\"internal/editor\\\",\\\"internal/pinkha/migrationnative\\\"],\\\"argv\\\":[\\\"list\\\",\\\"-deps\\\",\\\"-test\\\",\\\"-json\\\",\\\"./internal/editor\\\",\\\"./internal/pinkha/migrationnative\\\"],\\\"maximumRecords\\\":1024}]\"),\"one exact current ANY metadata query\")\n need([(x[\"module\"],x[\"relative\"]) for x in packet[\"targetPackages\"]]==[(\"ANY\",\"internal/editor\"),(\"ANY\",\"internal/pinkha/migrationnative\")],\"two fixed current ANY target records\")\n",
+        "count": 1,
+        "beforeOffsets": [
+          37609
+        ],
+        "afterOffsets": [
+          37609
+        ],
+        "beforeSHA256": "c5c9be789bf03a6bf53c6e099f1be7fbc03d069ebe8732f9d11fb4357bacbf88",
+        "afterSHA256": "d7e31ba5a666b126df3da3197eada26dae63a1dc40c7cf4f71776c04d026a3bf"
+      },
+      {
+        "label": "current-outer-source-allocation-label",
+        "before": "outer897 source allocation reservation within24MiB",
+        "after": "outer904 source allocation reservation within25MiB",
+        "count": 1,
+        "beforeOffsets": [
+          39785
+        ],
+        "afterOffsets": [
+          39785
+        ],
+        "beforeSHA256": "d7e31ba5a666b126df3da3197eada26dae63a1dc40c7cf4f71776c04d026a3bf",
+        "afterSHA256": "a9caaf919458ac072cdfb6b636f0a00150065148f0e63d50c64b595d888e9bc1"
+      },
+      {
+        "label": "current-allocation-record",
+        "before": "\"logicalBytes\":10776951,\"files\":897",
+        "after": "\"logicalBytes\":10844293,\"files\":904",
+        "count": 1,
+        "beforeOffsets": [
+          39949
+        ],
+        "afterOffsets": [
+          39949
+        ],
+        "beforeSHA256": "a9caaf919458ac072cdfb6b636f0a00150065148f0e63d50c64b595d888e9bc1",
+        "afterSHA256": "d77f569859ef26b451a0078380529908a28ce8bb1d775f0cd6b565e926ecb07f"
+      },
+      {
+        "label": "current-reused-SDK-count",
+        "before": " result[\"SDKReusedSourceFiles\"]=827",
+        "after": " result[\"SDKReusedSourceFiles\"]=838",
+        "count": 1,
+        "beforeOffsets": [
+          42010
+        ],
+        "afterOffsets": [
+          42010
+        ],
+        "beforeSHA256": "d77f569859ef26b451a0078380529908a28ce8bb1d775f0cd6b565e926ecb07f",
+        "afterSHA256": "d30b075283db02c1253ccde89a10a0b3c8c2ea5f01408b32fa32f10740c92f78"
+      },
+      {
+        "label": "current-complete-staged-set",
+        "before": " need(len(staged)==897 and {row[\"path\"] for row,before in staged}=={\"candidate/\"+path for path in final_source_map[\"files\"]} and sum(row[\"bytes\"] for row,before in staged)==10776951,\"complete staged outer ANY source graph\")",
+        "after": " need(len(staged)==904 and {row[\"path\"] for row,before in staged}=={\"candidate/\"+path for path in final_source_map[\"files\"]} and sum(row[\"bytes\"] for row,before in staged)==10844293,\"complete staged outer ANY source graph\")",
+        "count": 1,
+        "beforeOffsets": [
+          42683
+        ],
+        "afterOffsets": [
+          42683
+        ],
+        "beforeSHA256": "d30b075283db02c1253ccde89a10a0b3c8c2ea5f01408b32fa32f10740c92f78",
+        "afterSHA256": "fef1acb5b900a989aa3b84a1a6079e26549815f1fbde93f1921087a1294b558b"
+      },
+      {
+        "label": "current-staged-byte-check",
+        "before": "result[\"sourceStageBudget\"][\"sourceFiles\"]==897 and result[\"sourceStageBudget\"][\"sourceLogicalBytes\"]==10776951",
+        "after": "result[\"sourceStageBudget\"][\"sourceFiles\"]==904 and result[\"sourceStageBudget\"][\"sourceLogicalBytes\"]==10844293",
+        "count": 1,
+        "beforeOffsets": [
+          42951
+        ],
+        "afterOffsets": [
+          42951
+        ],
+        "beforeSHA256": "fef1acb5b900a989aa3b84a1a6079e26549815f1fbde93f1921087a1294b558b",
+        "afterSHA256": "857a9bcc631a90fc824c1a025899c101991f21460a7bb395cab6382b40907199"
+      },
+      {
+        "label": "current-source-audit-schema",
+        "before": "\"schema\":\"pinkha-native56-metadata-exact-source-audit-v1\"",
+        "after": "\"schema\":\"pinkha-current1742-any904-metadata-exact-source-audit-v1\"",
+        "count": 1,
+        "beforeOffsets": [
+          44214
+        ],
+        "afterOffsets": [
+          44214
+        ],
+        "beforeSHA256": "857a9bcc631a90fc824c1a025899c101991f21460a7bb395cab6382b40907199",
+        "afterSHA256": "22d4a8395b705c77dc183b8cccb255d18c1ff9e9f44dcb425c13ccbbfc29cf41"
+      },
+      {
+        "label": "current-combined-audit-map",
+        "before": "\"finalCombined1724Map\":",
+        "after": "\"finalCombined1742Map\":",
+        "count": 1,
+        "beforeOffsets": [
+          44605
+        ],
+        "afterOffsets": [
+          44605
+        ],
+        "beforeSHA256": "22d4a8395b705c77dc183b8cccb255d18c1ff9e9f44dcb425c13ccbbfc29cf41",
+        "afterSHA256": "32153deb4e48bca2f85c98719b9e208a5b0be393c168ab02bbe86a8568aa6bd5"
+      },
+      {
+        "label": "one-current-metadata-module",
+        "before": " packages={\"SDK\":[],\"ANY\":[]};raw_log_records=[]",
+        "after": " packages={\"ANY\":[]};raw_log_records=[]",
+        "count": 1,
+        "beforeOffsets": [
+          46352
+        ],
+        "afterOffsets": [
+          46352
+        ],
+        "beforeSHA256": "32153deb4e48bca2f85c98719b9e208a5b0be393c168ab02bbe86a8568aa6bd5",
+        "afterSHA256": "ffba834dc74251c1202e192acbd50cac66d5b491804b1ecfd16dced4db7273af"
+      },
+      {
+        "label": "one-current-module-record-bound",
+        "before": "need(len(packages[query[\"module\"]])+len(rows)<=(13 if query[\"module\"]==\"SDK\" else 1024),\"separate bounded module-context record counts\")",
+        "after": "need(query[\"module\"]==\"ANY\" and len(packages[\"ANY\"])+len(rows)<=1024,\"one bounded ANY module-context record set\")",
+        "count": 1,
+        "beforeOffsets": [
+          47654
+        ],
+        "afterOffsets": [
+          47654
+        ],
+        "beforeSHA256": "ffba834dc74251c1202e192acbd50cac66d5b491804b1ecfd16dced4db7273af",
+        "afterSHA256": "9981fcf35dc2cc3bc486d8c312a631d7fe882812f3dd94b2f47b58f0dca27e21"
+      },
+      {
+        "label": "no-SDK-space-query-assertion",
+        "before": "  if query[\"name\"]==\"sdk-space\":need(len(rows)==1 and rows[0].get(\"ImportPath\")==\"github.com/anyproto/any-sync-sdk/space\" and not rows[0].get(\"ForTest\"),\"one current production space row only\")\n",
+        "after": "",
+        "count": 1,
+        "beforeOffsets": [
+          47768
+        ],
+        "afterOffsets": [
+          47768
+        ],
+        "beforeSHA256": "9981fcf35dc2cc3bc486d8c312a631d7fe882812f3dd94b2f47b58f0dca27e21",
+        "afterSHA256": "a7e75a493b85308dbc0f6373bd6429ed32fcf8ccb93ce0011cebcfc8dcb887ab"
+      },
+      {
+        "label": "only-current-ANY-description-join",
+        "before": " sdk_description=join_sdk_descriptions(previous_packages,packages[\"SDK\"])\n any_description=join_any_descriptions(packages[\"ANY\"])\n qualified_targets=[]\n for declared in packet[\"targetPackages\"]:\n  check_time()\n  is_sdk=declared[\"module\"]==\"SDK\"\n  expected_prefix=\"github.com/anyproto/any-sync-sdk/\" if is_sdk else \"github.com/anyproto/any/\"\n  need(declared[\"importPath\"]==expected_prefix+declared[\"relative\"],\"closed real target import path\")\n  source_map=sdk_map if is_sdk else final_source_map\n  target_root=ROOT/\"candidate\"/\".runtime-artifacts\"/\"sdk-source\" if is_sdk else ROOT/\"candidate\"\n  qualified_targets.append(qualify_target(declared,packages[declared[\"module\"]],source_map,target_root))\n",
+        "after": " any_description=join_any_descriptions(packages[\"ANY\"])\n qualified_targets=[]\n for declared in packet[\"targetPackages\"]:\n  check_time()\n  need(declared[\"module\"]==\"ANY\" and declared[\"importPath\"]==\"github.com/anyproto/any/\"+declared[\"relative\"],\"closed real current ANY target import path\")\n  qualified_targets.append(qualify_target(declared,packages[\"ANY\"],final_source_map,ROOT/\"candidate\"))\n",
+        "count": 1,
+        "beforeOffsets": [
+          48032
+        ],
+        "afterOffsets": [
+          48032
+        ],
+        "beforeSHA256": "a7e75a493b85308dbc0f6373bd6429ed32fcf8ccb93ce0011cebcfc8dcb887ab",
+        "afterSHA256": "bcfd745cb348569c624bdb0bbdabd2db70d965f967de7a3616b79be524dfa10e"
+      },
+      {
+        "label": "current-ANY-summary-schema",
+        "before": "\"schema\":\"pinkha-native56-separated-module-metadata-v1\",\"freshPackageRecords\":len(packages[\"SDK\"])+len(packages[\"ANY\"]),\"recordCountIsPerModuleContext\":True,\"contexts\":{\"SDK\":sdk_description,\"ANY\":any_description}",
+        "after": "\"schema\":\"pinkha-current1742-any904-module-metadata-v1\",\"freshPackageRecords\":len(packages[\"ANY\"]),\"recordCountIsPerModuleContext\":True,\"contexts\":{\"ANY\":any_description}",
+        "count": 1,
+        "beforeOffsets": [
+          48482
+        ],
+        "afterOffsets": [
+          48482
+        ],
+        "beforeSHA256": "bcfd745cb348569c624bdb0bbdabd2db70d965f967de7a3616b79be524dfa10e",
+        "afterSHA256": "52565cc9bd5f945a89369644c77a466df6b632cd5008879a35782e340592666d"
+      },
+      {
+        "label": "current-original-final-count",
+        "before": "result[\"originalInputAuditQualified\"]=len(originals)==1718",
+        "after": "result[\"originalInputAuditQualified\"]=len(originals)==1729",
+        "count": 1,
+        "beforeOffsets": [
+          49536
+        ],
+        "afterOffsets": [
+          49536
+        ],
+        "beforeSHA256": "52565cc9bd5f945a89369644c77a466df6b632cd5008879a35782e340592666d",
+        "afterSHA256": "535e052758487edd6d21a3428115976c5d68a06ce0604b059d80d40e8f30d5c1"
+      },
+      {
+        "label": "only-packet-and-SDK-audit-external-inputs",
+        "before": "result[\"externalInputAuditQualified\"]=len(external)==7",
+        "after": "result[\"externalInputAuditQualified\"]=len(external)==2",
+        "count": 1,
+        "beforeOffsets": [
+          49848
+        ],
+        "afterOffsets": [
+          49848
+        ],
+        "beforeSHA256": "535e052758487edd6d21a3428115976c5d68a06ce0604b059d80d40e8f30d5c1",
+        "afterSHA256": "a11ad00f8270fccb5319a3122e5694fc9911bb9dea60240e0c2ee94363ca92d5"
+      },
+      {
+        "label": "current-outer-final-count",
+        "before": "result[\"stagedInputAuditQualified\"]=len(staged)==897",
+        "after": "result[\"stagedInputAuditQualified\"]=len(staged)==904",
+        "count": 1,
+        "beforeOffsets": [
+          50175
+        ],
+        "afterOffsets": [
+          50175
+        ],
+        "beforeSHA256": "a11ad00f8270fccb5319a3122e5694fc9911bb9dea60240e0c2ee94363ca92d5",
+        "afterSHA256": "f378e8bd00fbcf7864902185a8086a88bae99c33db82edbbb0151960bc5eb46d"
+      },
+      {
+        "label": "five-fixed-controls-plus-one-view-receipt",
+        "before": "result[\"controlInputAuditQualified\"]=len(controls)==8",
+        "after": "result[\"controlInputAuditQualified\"]=len(controls)==6",
+        "count": 1,
+        "beforeOffsets": [
+          50503
+        ],
+        "afterOffsets": [
+          50503
+        ],
+        "beforeSHA256": "f378e8bd00fbcf7864902185a8086a88bae99c33db82edbbb0151960bc5eb46d",
+        "afterSHA256": "8c0f518eeef0f9477b25796244103559ddee40c263393aaea9f10d1bfd36ce3c"
+      },
+      {
+        "label": "one-closed-final-command",
+        "before": "len(result[\"commands\"])==3",
+        "after": "len(result[\"commands\"])==1",
+        "count": 2,
+        "beforeOffsets": [
+          52541,
+          53371
+        ],
+        "afterOffsets": [
+          52541,
+          53371
+        ],
+        "beforeSHA256": "8c0f518eeef0f9477b25796244103559ddee40c263393aaea9f10d1bfd36ce3c",
+        "afterSHA256": "ab78089c01931b5c8e8ef29727280ae442b857942540be202ded2b2cf35564a6"
+      },
+      {
+        "label": "current-qualified-source-diagnostics",
+        "before": "current827",
+        "after": "current838",
+        "count": 1,
+        "beforeOffsets": [
+          33560
+        ],
+        "afterOffsets": [
+          33560
+        ],
+        "beforeSHA256": "ab78089c01931b5c8e8ef29727280ae442b857942540be202ded2b2cf35564a6",
+        "afterSHA256": "59d403e0c26889e6587ecaa4b532cbc8b7f02cc8b61b6627fb1689692e0a3af9"
+      },
+      {
+        "label": "current-readonly-source-diagnostic",
+        "before": "qualified readonly827",
+        "after": "qualified readonly838",
+        "count": 1,
+        "beforeOffsets": [
+          23694
+        ],
+        "afterOffsets": [
+          23694
+        ],
+        "beforeSHA256": "59d403e0c26889e6587ecaa4b532cbc8b7f02cc8b61b6627fb1689692e0a3af9",
+        "afterSHA256": "1f26b784a256ecffe41d5ba55f700d0e6a21c265b67510328fffef758a938be2"
+      },
+      {
+        "label": "current-source-census-fixed-cap",
+        "before": "need(source_files<=897 and source_logical<=10776951 and source_allocated<=SOURCE_LIMIT,\"fixed outer ANY897 source payload and allocation cap\")",
+        "after": "need(source_files<=904 and source_logical<=10844293 and source_allocated<=SOURCE_LIMIT,\"fixed outer ANY904 source payload and allocation cap\")",
+        "count": 1,
+        "beforeOffsets": [
+          9343
+        ],
+        "afterOffsets": [
+          9343
+        ],
+        "beforeSHA256": "1f26b784a256ecffe41d5ba55f700d0e6a21c265b67510328fffef758a938be2",
+        "afterSHA256": "1053c82ae5383637d2a4cd87c4a6e6a2cb64eb050de30eab5eb883e356598d52"
+      },
+      {
+        "label": "current-census-diagnostic",
+        "before": "outer ANY897 source subtree allocation cap",
+        "after": "outer ANY904 source subtree allocation cap",
+        "count": 1,
+        "beforeOffsets": [
+          9843
+        ],
+        "afterOffsets": [
+          9843
+        ],
+        "beforeSHA256": "1053c82ae5383637d2a4cd87c4a6e6a2cb64eb050de30eab5eb883e356598d52",
+        "afterSHA256": "f410f3e0b1831b3230d60f196a0b31c7a8860be608bbdc618a6a554f811ba107"
+      }
+    ],
+    "occurrences": 56,
+    "wholeForward": true,
+    "wholeReverse": true
+  },
+  "exactWrapperDerivation": {
+    "donor": {
+      "gitBlob": "48d9bf7d39e35baaf1e3ee137d56a64a5ef7c0fc",
+      "bytes": 23442,
+      "sha256": "12dff7841cdd9d49d08ee163b2a3825674b45f63a97da7494b30cafbab5986d7"
+    },
+    "current": {
+      "gitBlob": "6ed0e265aa9607782b1c26d058f00bdb2e658241",
+      "bytes": 25684,
+      "sha256": "0917a806e9484ad2b76d667fc02e7cc853f6c3338621fcca40419b0dba1e8f67"
+    },
+    "rules": [
+      {
+        "label": "fresh-ANY904-root",
+        "before": "ROOT = \"/var/lib/pinkha-w1-structural-native56-20261129-metadata1\"",
+        "after": "ROOT = \"/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1\"",
+        "count": 1,
+        "beforeOffsets": [
+          523
+        ],
+        "afterOffsets": [
+          523
+        ],
+        "beforeSHA256": "12dff7841cdd9d49d08ee163b2a3825674b45f63a97da7494b30cafbab5986d7",
+        "afterSHA256": "083a8f3955b7165205d60cca53674895220d0e6758cc73d00665b9bc7f2f3590"
+      },
+      {
+        "label": "current-SDK838-source",
+        "before": "SDK_SOURCE = \"/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate\"",
+        "after": "SDK_SOURCE = \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate\"",
+        "count": 1,
+        "beforeOffsets": [
+          697
+        ],
+        "afterOffsets": [
+          697
+        ],
+        "beforeSHA256": "083a8f3955b7165205d60cca53674895220d0e6758cc73d00665b9bc7f2f3590",
+        "afterSHA256": "d1dc6c67c6f1011c182c495e1a9faf598526128227ba1f13d78fe86b5816dc98"
+      },
+      {
+        "label": "SDK838-actual-owner-unbound",
+        "before": "SDK_SOURCE_IDENTITY = (2049, 2898352, 16832, 0, 0)",
+        "after": "SDK_SOURCE_IDENTITY = None  # Bind only the genuine successful SDK838 candidate owner.",
+        "count": 1,
+        "beforeOffsets": [
+          834
+        ],
+        "afterOffsets": [
+          834
+        ],
+        "beforeSHA256": "d1dc6c67c6f1011c182c495e1a9faf598526128227ba1f13d78fe86b5816dc98",
+        "afterSHA256": "3a72af3ec1b68424bf84112e28feae062e3d805200861299d7055d84c9b3904b"
+      },
+      {
+        "label": "one-ANY-query-only",
+        "before": "PHASES = {\n    \"sdk-tests\": (GO, \"list\", \"-test\", \"-json\", \"./internal/object\", \"./internal/crdt\"),\n    \"sdk-space\": (GO, \"list\", \"-json\", \"./space\"),\n    \"any-tests\": (GO, \"list\", \"-deps\", \"-test\", \"-json\", \"./internal/editor\", \"./internal/pinkha/migrationnative\"),\n}",
+        "after": "PHASES = {\n    \"any-tests\": (GO, \"list\", \"-deps\", \"-test\", \"-json\", \"./internal/editor\", \"./internal/pinkha/migrationnative\"),\n}",
+        "count": 1,
+        "beforeOffsets": [
+          1131
+        ],
+        "afterOffsets": [
+          1131
+        ],
+        "beforeSHA256": "3a72af3ec1b68424bf84112e28feae062e3d805200861299d7055d84c9b3904b",
+        "afterSHA256": "62ce6e7ba2602a3980ed46eaadc666f461f19e881fb38ff73a8ff61d8f8fc5dc"
+      },
+      {
+        "label": "closed-phase-label",
+        "before": "one of three fixed metadata-only phases required",
+        "after": "the one fixed ANY metadata-only phase is required",
+        "count": 1,
+        "beforeOffsets": [
+          1358
+        ],
+        "afterOffsets": [
+          1358
+        ],
+        "beforeSHA256": "62ce6e7ba2602a3980ed46eaadc666f461f19e881fb38ff73a8ff61d8f8fc5dc",
+        "afterSHA256": "3d059329b2dbd3f096ba03b9947e9cda82ce9c5db63b0de46d8c0a49d2d35f53"
+      },
+      {
+        "label": "only-original-ANY-module-cwd",
+        "before": "QUERY_CWD = SDK_VIEW if PHASE.startswith(\"sdk-\") else CANDIDATE",
+        "after": "QUERY_CWD = CANDIDATE",
+        "count": 1,
+        "beforeOffsets": [
+          1431
+        ],
+        "afterOffsets": [
+          1431
+        ],
+        "beforeSHA256": "3d059329b2dbd3f096ba03b9947e9cda82ce9c5db63b0de46d8c0a49d2d35f53",
+        "afterSHA256": "c9686e765812e39559fdd6a1ed5b7305fb8209a5cf097db3d978e5839eea5eb0"
+      },
+      {
+        "label": "fixed32-custody-records",
+        "before": "fds = []",
+        "after": "HANDLES = [None] * 32\nFD_FAILED = False\nCLOSE_ERRORS = []\nSTOP = {signal.SIGALRM, signal.SIGTERM, signal.SIGINT}",
+        "count": 1,
+        "beforeOffsets": [
+          2000
+        ],
+        "afterOffsets": [
+          2000
+        ],
+        "beforeSHA256": "c9686e765812e39559fdd6a1ed5b7305fb8209a5cf097db3d978e5839eea5eb0",
+        "afterSHA256": "e5565ae077de28fa561d08feac4948624cd1d89ad5fa63903eb721368e8ea8c9"
+      },
+      {
+        "label": "current-wrapper-schema",
+        "before": "\"schema\": \"pinkha-structural-native56-metadata-readonly-views-v1\"",
+        "after": "\"schema\": \"pinkha-structural-current1742-any904-metadata-readonly-views-v1\"",
+        "count": 1,
+        "beforeOffsets": [
+          2194
+        ],
+        "afterOffsets": [
+          2194
+        ],
+        "beforeSHA256": "e5565ae077de28fa561d08feac4948624cd1d89ad5fa63903eb721368e8ea8c9",
+        "afterSHA256": "c7888d48ef84526f6bc2db2c8bab8b6b49ba968c6cc8e027cbf59a250a7b0ecd"
+      },
+      {
+        "label": "unbound-owner-is-not-fabricated",
+        "before": "\"SDKSourceExpectedIdentity\": list(SDK_SOURCE_IDENTITY),",
+        "after": "\"SDKSourceExpectedIdentity\": None if SDK_SOURCE_IDENTITY is None else list(SDK_SOURCE_IDENTITY),",
+        "count": 1,
+        "beforeOffsets": [
+          2417
+        ],
+        "afterOffsets": [
+          2417
+        ],
+        "beforeSHA256": "c7888d48ef84526f6bc2db2c8bab8b6b49ba968c6cc8e027cbf59a250a7b0ecd",
+        "afterSHA256": "0f5c4d13f1d6dee02af8d492bf43d3b36b77d011ccef5b0fe556ce16aaadf029"
+      },
+      {
+        "label": "reviewed-custody-with-explicit-open-mode",
+        "before": "def open_directory(path):",
+        "after": "check_time = guard\nneed = require\ndef acquire(path, flags, dir_fd=None, mode=0o777):\n    check_time()\n    need(not FD_FAILED, \"sticky descriptor custody failure\")\n    index = next((i for i, row in enumerate(HANDLES) if row is None), None)\n    need(index is not None, \"fixed32 descriptor custody bound\")\n    row = [None, os.fsdecode(path), False]\n    previous = signal.pthread_sigmask(signal.SIG_BLOCK, STOP)\n    try:\n        HANDLES[index] = row\n        try:\n            fd = os.open(path, flags, mode, dir_fd=dir_fd)\n        except BaseException:\n            HANDLES[index] = None\n            raise\n        row[0] = fd\n        return fd\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n\ndef release(fd):\n    global FD_FAILED\n    index = next((i for i, row in enumerate(HANDLES)\n                  if row is not None and row[0] == fd), None)\n    need(index is not None and not HANDLES[index][2],\n         \"one owned close; never retry a retained uncertain descriptor\")\n    previous = signal.pthread_sigmask(signal.SIG_BLOCK, STOP)\n    try:\n        row = HANDLES[index]\n        row[2] = True\n        try:\n            os.close(fd)\n            HANDLES[index] = None\n        except BaseException as error:\n            FD_FAILED = True\n            CLOSE_ERRORS.append({\"fd\": fd, \"path\": row[1],\n                                 \"error\": type(error).__name__ + \": \" + str(error)[:200]})\n            raise\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n\ndef close_owned_handles():\n    previous = signal.pthread_sigmask(signal.SIG_BLOCK, STOP)\n    try:\n        for row in reversed(HANDLES):\n            if row is not None and row[0] is not None and not row[2]:\n                try:\n                    release(row[0])\n                except BaseException:\n                    pass\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n\n\ndef open_directory(path):",
+        "count": 1,
+        "beforeOffsets": [
+          3495
+        ],
+        "afterOffsets": [
+          3495
+        ],
+        "beforeSHA256": "0f5c4d13f1d6dee02af8d492bf43d3b36b77d011ccef5b0fe556ce16aaadf029",
+        "afterSHA256": "b24feb5a0ad595925170e7e57b82578ddb20eb0d26082305141b42799a8a5988"
+      },
+      {
+        "label": "registered-physical-path-walk-with-no-uncertain-retry",
+        "before": "    fd = os.open(\"/\", DIRECTORY_FLAGS)\n    try:\n        for part in path[1:].split(\"/\"):\n            guard()\n            next_fd = os.open(part, DIRECTORY_FLAGS, dir_fd=fd)\n            os.close(fd)\n            fd = next_fd\n        require(stat.S_ISDIR(os.fstat(fd).st_mode), \"directory descriptor\")\n        return fd\n    except BaseException:\n        os.close(fd)\n        raise",
+        "after": "    fd = acquire(\"/\", DIRECTORY_FLAGS)\n    for part in path[1:].split(\"/\"):\n        guard()\n        next_fd = acquire(part, DIRECTORY_FLAGS, dir_fd=fd)\n        release(fd)\n        fd = next_fd\n    require(stat.S_ISDIR(os.fstat(fd).st_mode), \"directory descriptor\")\n    return fd",
+        "count": 1,
+        "beforeOffsets": [
+          5613
+        ],
+        "afterOffsets": [
+          5613
+        ],
+        "beforeSHA256": "b24feb5a0ad595925170e7e57b82578ddb20eb0d26082305141b42799a8a5988",
+        "afterSHA256": "925baa5cb08683dbcb730c77f10c41ebff26c65df6b6cc734c0533b04f51b186"
+      },
+      {
+        "label": "fixed-slot-owner-instead-of-fallible-append",
+        "before": "    fds.append(fd)\n",
+        "after": "",
+        "count": 1,
+        "beforeOffsets": [
+          5965
+        ],
+        "afterOffsets": [
+          5965
+        ],
+        "beforeSHA256": "925baa5cb08683dbcb730c77f10c41ebff26c65df6b6cc734c0533b04f51b186",
+        "afterSHA256": "2086def27ec6ae4a512236e97702c65539a67b309f3e15059c72fa4538b2e869"
+      },
+      {
+        "label": "registered-wrapper-source-open",
+        "before": "    fd = os.open(\"module_cache_readonly.py\",",
+        "after": "    fd = acquire(\"module_cache_readonly.py\",",
+        "count": 1,
+        "beforeOffsets": [
+          6210
+        ],
+        "afterOffsets": [
+          6210
+        ],
+        "beforeSHA256": "2086def27ec6ae4a512236e97702c65539a67b309f3e15059c72fa4538b2e869",
+        "afterSHA256": "92be9677ae6d68ed3c4ca575d017c3037023d074e8e2dd856417a95be4b854af"
+      },
+      {
+        "label": "registered-namespace-open",
+        "before": "    fd = os.open(\"/proc/%d/ns/mnt\" % os.getpid(), os.O_RDONLY | os.O_CLOEXEC)",
+        "after": "    fd = acquire(\"/proc/%d/ns/mnt\" % os.getpid(), os.O_RDONLY | os.O_CLOEXEC)",
+        "count": 1,
+        "beforeOffsets": [
+          7688
+        ],
+        "afterOffsets": [
+          7688
+        ],
+        "beforeSHA256": "92be9677ae6d68ed3c4ca575d017c3037023d074e8e2dd856417a95be4b854af",
+        "afterSHA256": "088d3c0abbea6cad2d28a8322d8312b145a8bb84d3df775f831101d16cc5cbf8"
+      },
+      {
+        "label": "registered-mountinfo-open",
+        "before": "    fd = os.open(\"/proc/%d/mountinfo\" % os.getpid(),",
+        "after": "    fd = acquire(\"/proc/%d/mountinfo\" % os.getpid(),",
+        "count": 1,
+        "beforeOffsets": [
+          8220
+        ],
+        "afterOffsets": [
+          8220
+        ],
+        "beforeSHA256": "088d3c0abbea6cad2d28a8322d8312b145a8bb84d3df775f831101d16cc5cbf8",
+        "afterSHA256": "76c44c9f058a0283373f36038d28e78bf65798e41da7731539d309eaf3057f09"
+      },
+      {
+        "label": "registered-exclusive-receipt-open",
+        "before": "            fd = os.open(RECEIPT, os.O_WRONLY | os.O_CREAT | os.O_EXCL |\n                         os.O_NOFOLLOW | os.O_CLOEXEC, 0o600, dir_fd=root_fd)",
+        "after": "            fd = acquire(RECEIPT, os.O_WRONLY | os.O_CREAT | os.O_EXCL |\n                         os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=root_fd, mode=0o600)",
+        "count": 1,
+        "beforeOffsets": [
+          14933
+        ],
+        "afterOffsets": [
+          14933
+        ],
+        "beforeSHA256": "76c44c9f058a0283373f36038d28e78bf65798e41da7731539d309eaf3057f09",
+        "afterSHA256": "8966080d29513c73daf1995fc9d59f106e7a072a0e6e9ba9414c0d5adba31ef7"
+      },
+      {
+        "label": "unbound-SDK-owner-refuses-before-open",
+        "before": "    require(os.environ.get(\"GOMODCACHE\") == VIEW, \"fixed read-only GOMODCACHE\")\n    root_fd, root_before",
+        "after": "    require(os.environ.get(\"GOMODCACHE\") == VIEW, \"fixed read-only GOMODCACHE\")\n    require(type(SDK_SOURCE_IDENTITY) is tuple and len(SDK_SOURCE_IDENTITY) == 5 and\n            all(type(value) is int and value >= 0 for value in SDK_SOURCE_IDENTITY),\n            \"genuine successful SDK838 physical owner binding is mandatory\")\n    root_fd, root_before",
+        "count": 1,
+        "beforeOffsets": [
+          16469
+        ],
+        "afterOffsets": [
+          16469
+        ],
+        "beforeSHA256": "8966080d29513c73daf1995fc9d59f106e7a072a0e6e9ba9414c0d5adba31ef7",
+        "afterSHA256": "06d2c28b0424c542d6ab2ece2f348cb640b57cad71e3767224a7f772b9c919ed"
+      },
+      {
+        "label": "current-SDK838-diagnostic",
+        "before": "current827",
+        "after": "current838",
+        "count": 3,
+        "beforeOffsets": [
+          18040,
+          21135,
+          21272
+        ],
+        "afterOffsets": [
+          18040,
+          21135,
+          21272
+        ],
+        "beforeSHA256": "06d2c28b0424c542d6ab2ece2f348cb640b57cad71e3767224a7f772b9c919ed",
+        "afterSHA256": "aa9569ae5d27aae1d357a29d388070a90c5fe94795c09e1f5537e7a223607afd"
+      },
+      {
+        "label": "fixed-ANY-module-fresh-cwd",
+        "before": "        require(identity(os.fstat(cwd_fd)) == (SDK_SOURCE_IDENTITY if PHASE.startswith(\"sdk-\")\n                else identity(candidate_before)), \"fixed actual metadata module cwd\")\n        if PHASE.startswith(\"sdk-\"):\n            require(bool(os.fstatvfs(cwd_fd).f_flag & os.ST_RDONLY),\n                    \"SDK cwd enters through final readonly mount\")",
+        "after": "        require(identity(os.fstat(cwd_fd)) == identity(candidate_before),\n                \"fixed actual ANY main-module cwd\")",
+        "count": 1,
+        "beforeOffsets": [
+          23295
+        ],
+        "afterOffsets": [
+          23295
+        ],
+        "beforeSHA256": "aa9569ae5d27aae1d357a29d388070a90c5fe94795c09e1f5537e7a223607afd",
+        "afterSHA256": "5775b70a2dfa5318dbdf6c9794ec4922a2f1f80e3b56c6c883a104d785d6db1c"
+      },
+      {
+        "label": "positive-all-close-before-Go-exec",
+        "before": "    for fd in reversed(fds):\n        os.close(fd)\n    fds.clear()\n    root_fd = None",
+        "after": "    close_owned_handles()\n    require(not FD_FAILED and not CLOSE_ERRORS and\n            all(row is None for row in HANDLES),\n            \"positive complete wrapper descriptor closure before Go exec\")\n    root_fd = None",
+        "count": 1,
+        "beforeOffsets": [
+          23705
+        ],
+        "afterOffsets": [
+          23705
+        ],
+        "beforeSHA256": "5775b70a2dfa5318dbdf6c9794ec4922a2f1f80e3b56c6c883a104d785d6db1c",
+        "afterSHA256": "bb73adf4271c5265c1423b2d4e4290506f1d327793597b8157fae20f5f907429"
+      },
+      {
+        "label": "failure-retains-all-uncertain-custody",
+        "before": "    for fd in reversed(fds):\n        try:\n            os.close(fd)\n        except OSError:\n            pass",
+        "after": "    close_owned_handles()\n    failure[\"cleanupErrors\"] = list(CLOSE_ERRORS)\n    failure[\"unresolvedDescriptorCustody\"] = [\n        {\"fd\": row[0], \"path\": row[1], \"uncertain\": row[2]}\n        for row in HANDLES if row is not None]\n    failure[\"allOwnedDescriptorsClosed\"] = (not FD_FAILED and not CLOSE_ERRORS and\n                                             all(row is None for row in HANDLES))",
+        "count": 1,
+        "beforeOffsets": [
+          25116
+        ],
+        "afterOffsets": [
+          25116
+        ],
+        "beforeSHA256": "bb73adf4271c5265c1423b2d4e4290506f1d327793597b8157fae20f5f907429",
+        "afterSHA256": "5c1dfcf0f3ba28525c660b5aee3676dc971bc601a8673434dc71a7a727883a37"
+      },
+      {
+        "label": "one-positive-close-per-scoped-fd",
+        "before": "\n        os.close(fd)\n",
+        "after": "\n        release(fd)\n",
+        "count": 5,
+        "beforeOffsets": [
+          7307,
+          7557,
+          7870,
+          8728,
+          13007
+        ],
+        "afterOffsets": [
+          7307,
+          7556,
+          7868,
+          8725,
+          13003
+        ],
+        "beforeSHA256": "5c1dfcf0f3ba28525c660b5aee3676dc971bc601a8673434dc71a7a727883a37",
+        "afterSHA256": "053a0898475a8c57c39907bbdc2a849224c3cb08e421442e5100ed06bf96be26"
+      },
+      {
+        "label": "one-positive-view-close",
+        "before": "\n        os.close(view_fd)\n",
+        "after": "\n        release(view_fd)\n",
+        "count": 1,
+        "beforeOffsets": [
+          10850
+        ],
+        "afterOffsets": [
+          10850
+        ],
+        "beforeSHA256": "053a0898475a8c57c39907bbdc2a849224c3cb08e421442e5100ed06bf96be26",
+        "afterSHA256": "d36774c93c2e6d795c9f678e0288a57bc70dab2fad89c384b579a62cb5ff787c"
+      },
+      {
+        "label": "one-positive-cwd-close",
+        "before": "\n        os.close(cwd_fd)\n",
+        "after": "\n        release(cwd_fd)\n",
+        "count": 1,
+        "beforeOffsets": [
+          23604
+        ],
+        "afterOffsets": [
+          23604
+        ],
+        "beforeSHA256": "d36774c93c2e6d795c9f678e0288a57bc70dab2fad89c384b579a62cb5ff787c",
+        "afterSHA256": "1b043b5986deb4d589a5a0396695b2c4ee1b7df04defed383bc72769802b9ee9"
+      },
+      {
+        "label": "one-positive-exclusive-receipt-close",
+        "before": "        if fd is not None:\n            os.close(fd)",
+        "after": "        if fd is not None:\n            release(fd)",
+        "count": 1,
+        "beforeOffsets": [
+          15957
+        ],
+        "afterOffsets": [
+          15957
+        ],
+        "beforeSHA256": "1b043b5986deb4d589a5a0396695b2c4ee1b7df04defed383bc72769802b9ee9",
+        "afterSHA256": "0917a806e9484ad2b76d667fc02e7cc853f6c3338621fcca40419b0dba1e8f67"
+      }
+    ],
+    "occurrences": 31,
+    "wholeForward": true,
+    "wholeReverse": true
+  },
+  "literalAlgorithm": {
+    "description": "At each recorded intermediate hash, replace the complete literal at only its recorded offsets, descending. Reverse rules in reverse order using afterOffsets. Empty after-literals reinsert at their exact recorded offsets. Offsets are source UTF-8 byte offsets here because these two complete sources are ASCII; every whole intermediate hash and both final whole bodies are independently compared.",
+    "code": "function splice(raw,offsets,before,after){for(const n of [...offsets].sort((a,b)=>b-a)){if(raw.slice(n,n+before.length)!==before)throw Error(\"literal offset mismatch \"+n);raw=raw.slice(0,n)+after+raw.slice(n+before.length);}return raw;}"
+  },
+  "declarationSpanMaps": {
+    "scope": "Text spans from one column-zero def/class declaration to the next; final span also includes following global main code. This is source text comparison, not Python parsing or separate runtime proof.",
+    "controller": [
+      {
+        "name": "need",
+        "line": 38,
+        "bytes": 68,
+        "sha256": "2f35716a95c511fbb89aa8b93ac8751a841830b57ffd7f813ea0c645f8ce15a9",
+        "status": "identical-span",
+        "donorLine": 37
+      },
+      {
+        "name": "check_time",
+        "line": 40,
+        "bytes": 80,
+        "sha256": "f710e1fbe6ca23bdabd1fde5084b511ac471ecb00d0356d16691830a265822a3",
+        "status": "identical-span",
+        "donorLine": 39
+      },
+      {
+        "name": "interrupted",
+        "line": 42,
+        "bytes": 265,
+        "sha256": "1c1ebc1abe4f4c5aacc0a20292edefbeb655666f07b0cd2b60a905be68687ca4",
+        "status": "identical-span",
+        "donorLine": 41
+      },
+      {
+        "name": "identity",
+        "line": 47,
+        "bytes": 136,
+        "sha256": "1eb3f992544c4ac550bf1268b5c397a7be6d275e4e6eda6311d2a7ca2294c66d",
+        "status": "identical-span",
+        "donorLine": 46
+      },
+      {
+        "name": "namespace_identity",
+        "line": 49,
+        "bytes": 83,
+        "sha256": "4b92324fecc6baf841c62426a5245ba55ebfbd6fc703edd7e16a5df59444e708",
+        "status": "identical-span",
+        "donorLine": 48
+      },
+      {
+        "name": "file_read",
+        "line": 51,
+        "bytes": 961,
+        "sha256": "d2010183f5f356e4a5e93ee68752d5454ed0a2d0c733095bb1cccf52a0b31099",
+        "status": "identical-span",
+        "donorLine": 50
+      },
+      {
+        "name": "sync_directory",
+        "line": 69,
+        "bytes": 165,
+        "sha256": "9ba6700839da6a762277c24f2156945cbfeac910292bdca2087c910aef738f6b",
+        "status": "identical-span",
+        "donorLine": 68
+      },
+      {
+        "name": "private_directory",
+        "line": 74,
+        "bytes": 1081,
+        "sha256": "12fb8579c49f18854235009b80f7c4ccc5eebdd3930320e02a5bdf5cdc5d875e",
+        "status": "identical-span",
+        "donorLine": 73
+      },
+      {
+        "name": "write_new",
+        "line": 101,
+        "bytes": 468,
+        "sha256": "7c8ebff34b4526a77cbdb05b787cacb80ae7baf0f724090b4f388135aa9ffe7f",
+        "status": "identical-span",
+        "donorLine": 100
+      },
+      {
+        "name": "save",
+        "line": 112,
+        "bytes": 341,
+        "sha256": "7166c86707623b845830c9f26435d723185e222498be0627ba7fbfb8f5d590b5",
+        "status": "identical-span",
+        "donorLine": 111
+      },
+      {
+        "name": "save_final",
+        "line": 119,
+        "bytes": 1233,
+        "sha256": "fd48fee953a917c68a744df0abb4f0d2001ed71e246291aeac43fe72f2bb7b25",
+        "status": "identical-span",
+        "donorLine": 118
+      },
+      {
+        "name": "digest",
+        "line": 138,
+        "bytes": 195,
+        "sha256": "54d478a63b2daf11bac2dd1dfea45c0d5c56c9e1aeaab86a38b7a0d8ed9938c4",
+        "status": "identical-span",
+        "donorLine": 137
+      },
+      {
+        "name": "resources",
+        "line": 144,
+        "bytes": 403,
+        "sha256": "663d673d431a2357726fa8a285b4438cc063678dcb2fa7e8927ed26beae98a51",
+        "status": "identical-span",
+        "donorLine": 143
+      },
+      {
+        "name": "enforce_floors",
+        "line": 152,
+        "bytes": 408,
+        "sha256": "3c9a4cc4f25dc67ca94c7955b606712f18a303ecf9a6906caabad439f9dcdb54",
+        "status": "identical-span",
+        "donorLine": 151
+      },
+      {
+        "name": "census",
+        "line": 157,
+        "bytes": 2575,
+        "sha256": "50a344e58e1ba08177c83197f650494d8797b5d9582e5b7f96e51c8e7cb81f76",
+        "status": "changed-span",
+        "donorLine": 156
+      },
+      {
+        "name": "group_rss",
+        "line": 199,
+        "bytes": 932,
+        "sha256": "d23809523e2dcc563af7eb97b29b2e41554d1268ee0864775953ff6fcccb886d",
+        "status": "identical-span",
+        "donorLine": 198
+      },
+      {
+        "name": "observe",
+        "line": 218,
+        "bytes": 210,
+        "sha256": "8a38da9724a01a586170b30c37dc7e6fc849d6ad811bd25ae91d70f4b4a46ec3",
+        "status": "identical-span",
+        "donorLine": 217
+      },
+      {
+        "name": "mount_namespace",
+        "line": 224,
+        "bytes": 198,
+        "sha256": "382000c611c051fe126459d839ce6e16286848f28581c98b1e91d4e3bad540b8",
+        "status": "identical-span",
+        "donorLine": 223
+      },
+      {
+        "name": "qualify_module_view",
+        "line": 231,
+        "bytes": 6116,
+        "sha256": "c731e083b237eb1bcf8b63b8e8bb777adeff435f2bd6d8c048b15f7fb1cc4525",
+        "status": "changed-span",
+        "donorLine": 230
+      },
+      {
+        "name": "compare_identity",
+        "line": 279,
+        "bytes": 129,
+        "sha256": "fd5bda8b220587de4caa21a5a688470a8a19c12bdc93103e5c2056ca64c62b7b",
+        "status": "identical-span",
+        "donorLine": 278
+      },
+      {
+        "name": "remember",
+        "line": 283,
+        "bytes": 106,
+        "sha256": "f93dda7b3f072c17411190cfb790db2d1a206dbee6a62f02117ffff0f4e8c5c9",
+        "status": "identical-span",
+        "donorLine": 282
+      },
+      {
+        "name": "closed_success",
+        "line": 285,
+        "bytes": 294,
+        "sha256": "2552b140de9734717be0b3dbf502f09a9176ba75e2b1ec0ec3cb3243df1f9bba",
+        "status": "identical-span",
+        "donorLine": 284
+      },
+      {
+        "name": "parse_metadata",
+        "line": 288,
+        "bytes": 679,
+        "sha256": "88d90d534254b90a934eb22cae03cdf7b721f3d9f2f22dc6f249833ca27c6403",
+        "status": "identical-span",
+        "donorLine": 287
+      },
+      {
+        "name": "metadata_names",
+        "line": 302,
+        "bytes": 264,
+        "sha256": "6066e3d0b3d9872215474e6f58c87687c4117cf7fe07f21e5379d43e078143c0",
+        "status": "identical-span",
+        "donorLine": 301
+      },
+      {
+        "name": "metadata_index",
+        "line": 308,
+        "bytes": 413,
+        "sha256": "c37d9018883f18b28ceeb21bc3e6a59d2d6e3b3664bf20f6ef381b3d9f3c3ef8",
+        "status": "identical-span",
+        "donorLine": 307
+      },
+      {
+        "name": "dependency_walk",
+        "line": 317,
+        "bytes": 1258,
+        "sha256": "9a04c273cc4729cbe461b80baa94d056499af6e23668fd69dbea4306bbb21659",
+        "status": "identical-span",
+        "donorLine": 316
+      },
+      {
+        "name": "join_any_descriptions",
+        "line": 339,
+        "bytes": 4548,
+        "sha256": "31295e1d166ba339c9aeba7e4f3d7ea76a6d9a832746e4730878ed5ba4324315",
+        "status": "changed-span",
+        "donorLine": 384
+      },
+      {
+        "name": "qualify_target",
+        "line": 394,
+        "bytes": 30195,
+        "sha256": "2c19a36ac31418374691b3aa3645f146d5fcf46fa4558be83b08d5fc65bd3a07",
+        "status": "changed-span",
+        "donorLine": 439
+      }
+    ],
+    "wrapper": [
+      {
+        "name": "require",
+        "line": 72,
+        "bytes": 93,
+        "sha256": "644d0deb05180d25cc2fb125728ad1795d5ae02f53e600d2bceb90e9e779f392",
+        "status": "identical-span",
+        "donorLine": 71
+      },
+      {
+        "name": "guard",
+        "line": 77,
+        "bytes": 116,
+        "sha256": "b1a63a1b2e9071d6b01d9a71c25833933017797a715274053e4131ca8ffedb4a",
+        "status": "identical-span",
+        "donorLine": 76
+      },
+      {
+        "name": "alarm_handler",
+        "line": 82,
+        "bytes": 95,
+        "sha256": "8945588a776dd9e63e15a3929714752f6b5a5b7a8d8f6f82d0a9bd2740b6397e",
+        "status": "identical-span",
+        "donorLine": 81
+      },
+      {
+        "name": "identity",
+        "line": 86,
+        "bytes": 88,
+        "sha256": "bdab8bffc715a1df6d2c8be2e9a2b8f43a762c50d10657eb04fe83729b728e36",
+        "status": "identical-span",
+        "donorLine": 85
+      },
+      {
+        "name": "directory_details",
+        "line": 90,
+        "bytes": 366,
+        "sha256": "cf83a623ae01b13466c680b073bef8d65b1cf3a6bf1b06d8c2d577b83ac355b4",
+        "status": "changed-span",
+        "donorLine": 89
+      },
+      {
+        "name": "acquire",
+        "line": 102,
+        "bytes": 679,
+        "sha256": "690407601baaa4d4c6fbc8df3e4b40b13745c1a4fb6de2e07f357fba88690830",
+        "status": "new-span"
+      },
+      {
+        "name": "release",
+        "line": 121,
+        "bytes": 785,
+        "sha256": "02167c8920abb9b6b33b4f366bf9ddb71caed24a7e2980603df6e1055f528d62",
+        "status": "new-span"
+      },
+      {
+        "name": "close_owned_handles",
+        "line": 142,
+        "bytes": 402,
+        "sha256": "19ea057b90d5063f31a606e51d9dccd08d5c19d16e81982cb5c5517ab4e9ddd9",
+        "status": "new-span"
+      },
+      {
+        "name": "open_directory",
+        "line": 155,
+        "bytes": 499,
+        "sha256": "fd3aa0af4a8193b1ecd53cf024d930a1721334625f596a44cd7675ec7bd19253",
+        "status": "changed-span",
+        "donorLine": 99
+      },
+      {
+        "name": "keep_directory",
+        "line": 170,
+        "bytes": 275,
+        "sha256": "f4a686d6ec0a5ecbbf4de2797952352fe7e9125b20c0ff4f93f59717453835b5",
+        "status": "changed-span",
+        "donorLine": 118
+      },
+      {
+        "name": "record_wrapper_source",
+        "line": 179,
+        "bytes": 1161,
+        "sha256": "a257e4bf09172979b12abb3bca201755867aa50e2d4cc7c4b4c4038571663575",
+        "status": "changed-span",
+        "donorLine": 128
+      },
+      {
+        "name": "same_path_directory",
+        "line": 208,
+        "bytes": 249,
+        "sha256": "4be89b9af7a0008cebcf3f2b09375faa0994f1d8e14659e52d55934dee7245b3",
+        "status": "changed-span",
+        "donorLine": 157
+      },
+      {
+        "name": "namespace",
+        "line": 218,
+        "bytes": 312,
+        "sha256": "fd9d1a07d4e1a7c2eace75e79b397fbb7c5e0fa02b5892be129872b2058d68ff",
+        "status": "changed-span",
+        "donorLine": 167
+      },
+      {
+        "name": "unescape_mount_field",
+        "line": 229,
+        "bytes": 297,
+        "sha256": "9c2d30d02872214b0f250c244726ca6e8feb3c24476d30e09bacaf62fb51ded0",
+        "status": "identical-span",
+        "donorLine": 178
+      },
+      {
+        "name": "mountinfo",
+        "line": 237,
+        "bytes": 1439,
+        "sha256": "0a12e87ddfb4294f05b823919aefabfa4134f846a3731d90b887ae606160ee8e",
+        "status": "changed-span",
+        "donorLine": 186
+      },
+      {
+        "name": "below",
+        "line": 276,
+        "bytes": 98,
+        "sha256": "61632423a53149034451d178307022e8d64464bcc5d76322b1fc1ab8ec536392",
+        "status": "identical-span",
+        "donorLine": 225
+      },
+      {
+        "name": "containing_mount",
+        "line": 280,
+        "bytes": 235,
+        "sha256": "c7f22da922773b73a50b6ff935f29b12ac332eaa2f99ba1feb84b397b0ccde1f",
+        "status": "identical-span",
+        "donorLine": 229
+      },
+      {
+        "name": "expected_bind_root",
+        "line": 286,
+        "bytes": 181,
+        "sha256": "b45f1cfb453110fc413dbbecb58c1c26184d5e8b526af8baedcc5588d83336ef",
+        "status": "identical-span",
+        "donorLine": 235
+      },
+      {
+        "name": "verify_view",
+        "line": 291,
+        "bytes": 2012,
+        "sha256": "15b372c4dab6b20bf176052f10e780ec97d64f1d9b30e6859df8b67094ab7b8e",
+        "status": "changed-span",
+        "donorLine": 240
+      },
+      {
+        "name": "verify_sdk_view",
+        "line": 327,
+        "bytes": 1991,
+        "sha256": "0f04578058900578e7750ad3f55c517842d0eec4adffee0371959cb680cc5285",
+        "status": "changed-span",
+        "donorLine": 276
+      },
+      {
+        "name": "write_receipt",
+        "line": 364,
+        "bytes": 1866,
+        "sha256": "8358bfec427ed2cf3a05fc828d5ae2f7ceb49ff0ba1aa41e73de8681d015c74b",
+        "status": "changed-span",
+        "donorLine": 313
+      },
+      {
+        "name": "syscall_ok",
+        "line": 408,
+        "bytes": 147,
+        "sha256": "0dd22776dd0128c0160d068321d457ea97d802302273d2da0726def73465e71f",
+        "status": "identical-span",
+        "donorLine": 357
+      },
+      {
+        "name": "main",
+        "line": 414,
+        "bytes": 9527,
+        "sha256": "5e8d64b3a0da17d06c3dc9684429cff52f0a145a3c28f198b265edea699c1b73",
+        "status": "changed-span",
+        "donorLine": 363
+      }
+    ]
+  },
+  "packetFieldInverse": {
+    "before": {
+      "gitBlob": "43e3dcf3f58c33d2b329087d581c166bed9ec6ab",
+      "bytes": 2091019,
+      "sha256": "12bfd264d375e26a1b2a41828c98edc4d0d0346afdeb0b6c21c4602f700644df"
+    },
+    "after": {
+      "gitBlob": "0a49fefd4d6aee6cd01000c3131bbfb900907637",
+      "bytes": 2090333,
+      "sha256": "920b678fe513fa82e0891ea5ea5b2ea27c3120ad227e63addaf3da6dd92b2fbc"
+    },
+    "changed": [
+      "schema",
+      "sdkRoot",
+      "sdkOwner",
+      "originals",
+      "moduleCacheReadOnlyView",
+      "readonlyWrapper",
+      "sdkHistoricalAudit",
+      "maps",
+      "sourceComposition",
+      "files",
+      "queryPlan",
+      "targetPackages",
+      "resourceProfile",
+      "sourceContract"
+    ],
+    "added": [
+      "sdkOriginalQualification"
+    ],
+    "removed": [
+      "retainedMetadata"
+    ],
+    "same": [
+      "anyOriginalRoot",
+      "anyOriginalOwner",
+      "goRoot",
+      "moduleCache",
+      "ownerHelper",
+      "selection",
+      "originalNativeResourceGatesUnchanged",
+      "sourceOnlyCompilerAndTestsNotReleased"
+    ],
+    "beforeKeyOrder": [
+      "schema",
+      "sdkRoot",
+      "sdkOwner",
+      "anyOriginalRoot",
+      "anyOriginalOwner",
+      "originals",
+      "goRoot",
+      "moduleCache",
+      "moduleCacheReadOnlyView",
+      "ownerHelper",
+      "readonlyWrapper",
+      "retainedMetadata",
+      "sdkHistoricalAudit",
+      "maps",
+      "sourceComposition",
+      "files",
+      "queryPlan",
+      "targetPackages",
+      "selection",
+      "resourceProfile",
+      "sourceContract",
+      "originalNativeResourceGatesUnchanged",
+      "sourceOnlyCompilerAndTestsNotReleased"
+    ],
+    "afterKeyOrder": [
+      "schema",
+      "sdkRoot",
+      "sdkOwner",
+      "anyOriginalRoot",
+      "anyOriginalOwner",
+      "originals",
+      "goRoot",
+      "moduleCache",
+      "moduleCacheReadOnlyView",
+      "ownerHelper",
+      "readonlyWrapper",
+      "sdkHistoricalAudit",
+      "maps",
+      "sourceComposition",
+      "files",
+      "queryPlan",
+      "targetPackages",
+      "selection",
+      "resourceProfile",
+      "sourceContract",
+      "originalNativeResourceGatesUnchanged",
+      "sourceOnlyCompilerAndTestsNotReleased",
+      "sdkOriginalQualification"
+    ],
+    "wholeForward": true,
+    "wholeReverse": true,
+    "beforeEncoding": "JSON.stringify(parsed,null,2) + LF",
+    "afterEncoding": "JSON.stringify(parsed) + LF",
+    "explicitReasonForCompactEncoding": "Current supplied bodies, source contract and actual future binding must fit the unchanged per-file2MiB installation limit. The exact compact encoding is pinned; no cap increase.",
+    "fields": [
+      {
+        "key": "schema",
+        "before": {
+          "jsonBytes": 59,
+          "jsonSHA256": "18b0da70a7852e593380810d1454b6f9c55ff028525898897f4edbf019982331",
+          "sourcePointer": "oldPacket#/schema"
+        },
+        "after": {
+          "jsonBytes": 54,
+          "jsonSHA256": "847eacb8062a7772e1393e5b258b1b479dea15ef85132ed46337dd73f92c53f8",
+          "sourcePointer": "currentPacket#/schema"
+        },
+        "unchanged": false
+      },
+      {
+        "key": "sdkRoot",
+        "before": {
+          "jsonBytes": 67,
+          "jsonSHA256": "2e906c59a3a370016cb225f47360f1e42c4baa8bf2fd94740124212c2efaf361",
+          "sourcePointer": "oldPacket#/sdkRoot"
+        },
+        "after": {
+          "jsonBytes": 67,
+          "jsonSHA256": "0f4f4dc0d7037ca157cca402767f43b1104837bfc3d33ef44e48bd7c79daa58c",
+          "sourcePointer": "currentPacket#/sdkRoot"
+        },
+        "unchanged": false
+      },
+      {
+        "key": "sdkOwner",
+        "before": {
+          "jsonBytes": 24,
+          "jsonSHA256": "698f91f29ff358ee8e7c5c2324166fe6dc472d953349b42fc4db282f5ef500e8",
+          "sourcePointer": "oldPacket#/sdkOwner"
+        },
+        "after": {
+          "jsonBytes": 4,
+          "jsonSHA256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "sourcePointer": "currentPacket#/sdkOwner"
+        },
+        "unchanged": false
+      },
+      {
+        "key": "anyOriginalRoot",
+        "before": {
+          "jsonBytes": 88,
+          "jsonSHA256": "8ef87cea7b52fe3caa807464f2cdfd1460b80b7cc8d7e32bee15c9e22438dcef",
+          "sourcePointer": "oldPacket#/anyOriginalRoot"
+        },
+        "after": {
+          "jsonBytes": 88,
+          "jsonSHA256": "8ef87cea7b52fe3caa807464f2cdfd1460b80b7cc8d7e32bee15c9e22438dcef",
+          "sourcePointer": "currentPacket#/anyOriginalRoot"
+        },
+        "unchanged": true
+      },
+      {
+        "key": "anyOriginalOwner",
+        "before": {
+          "jsonBytes": 23,
+          "jsonSHA256": "5e94a70d3d8136ad61456942e21517f6787aad89aadb8e88e64a1a6af1280107",
+          "sourcePointer": "oldPacket#/anyOriginalOwner"
+        },
+        "after": {
+          "jsonBytes": 23,
+          "jsonSHA256": "5e94a70d3d8136ad61456942e21517f6787aad89aadb8e88e64a1a6af1280107",
+          "sourcePointer": "currentPacket#/anyOriginalOwner"
+        },
+        "unchanged": true
+      },
+      {
+        "key": "originals",
+        "before": {
+          "jsonBytes": 583751,
+          "jsonSHA256": "99744d5b12fce12b1708390ec029afdd32cf7823ae08573a532d477c18079931",
+          "sourcePointer": "oldPacket#/originals"
+        },
+        "after": {
+          "jsonBytes": 587553,
+          "jsonSHA256": "cb10aecf292844193f318d34ad9807ce51c03641587ec817c89f288049ec1754",
+          "sourcePointer": "currentPacket#/originals"
+        },
+        "unchanged": false
+      },
+      {
+        "key": "goRoot",
+        "before": {
+          "jsonBytes": 41,
+          "jsonSHA256": "597bc6697ab3ee85e3b8aba2454a543e37f1e03df0ba8be2baed7962f372bf99",
+          "sourcePointer": "oldPacket#/goRoot"
+        },
+        "after": {
+          "jsonBytes": 41,
+          "jsonSHA256": "597bc6697ab3ee85e3b8aba2454a543e37f1e03df0ba8be2baed7962f372bf99",
+          "sourcePointer": "currentPacket#/goRoot"
+        },
+        "unchanged": true
+      },
+      {
+        "key": "moduleCache",
+        "before": {
+          "jsonBytes": 18,
+          "jsonSHA256": "6d10d74834e526908d840a381217b46cb8a122cc7d2d1c3562d6526b7b2f1913",
+          "sourcePointer": "oldPacket#/moduleCache"
+        },
+        "after": {
+          "jsonBytes": 18,
+          "jsonSHA256": "6d10d74834e526908d840a381217b46cb8a122cc7d2d1c3562d6526b7b2f1913",
+          "sourcePointer": "currentPacket#/moduleCache"
+        },
+        "unchanged": true
+      },
+      {
+        "key": "moduleCacheReadOnlyView",
+        "before": {
+          "jsonBytes": 77,
+          "jsonSHA256": "62e34b8dfbc527c15f2267f983de2133d2289c22d85ccbdfc9e3c435a86fc232",
+          "sourcePointer": "oldPacket#/moduleCacheReadOnlyView"
+        },
+        "after": {
+          "jsonBytes": 89,
+          "jsonSHA256": "2dd71b9574100aa9e597f2c8e5f4f89808af8d5baab7a0db9889b591fcc53b8c",
+          "sourcePointer": "currentPacket#/moduleCacheReadOnlyView"
+        },
+        "unchanged": false
+      },
+      {
+        "key": "ownerHelper",
+        "before": {
+          "jsonBytes": 12806,
+          "jsonSHA256": "7cbbcdcee634e035592bcb5504cdef3b59d5679d6bd23a9c738a78a32d045331",
+          "sourcePointer": "oldPacket#/ownerHelper"
+        },
+        "after": {
+          "jsonBytes": 12806,
+          "jsonSHA256": "7cbbcdcee634e035592bcb5504cdef3b59d5679d6bd23a9c738a78a32d045331",
+          "sourcePointer": "currentPacket#/ownerHelper"
+        },
+        "unchanged": true
+      },
+      {
+        "key": "readonlyWrapper",
+        "before": {
+          "jsonBytes": 31412,
+          "jsonSHA256": "f24be74e91e815c70ebea72c7231f12ee648561d885bbe8428d9c85dea72696c",
+          "sourcePointer": "oldPacket#/readonlyWrapper"
+        },
+        "after": {
+          "jsonBytes": 34404,
+          "jsonSHA256": "e01e999c525de794eebe91fa824cae33b934322eabd0e857cf081bc22a86d317",
+          "sourcePointer": "currentPacket#/readonlyWrapper"
+        },
+        "unchanged": false
+      },
+      {
+        "key": "retainedMetadata",
+        "before": {
+          "jsonBytes": 2103,
+          "jsonSHA256": "0c201d68ce4ad44e51286950278df53009241683772eb332d00ed2f8d710b9f6",
+          "sourcePointer": "oldPacket#/retainedMetadata"
+        },
+        "after": null,
+        "unchanged": false
+      },
+      {
+        "key": "sdkHistoricalAudit",
+        "before": {
+          "jsonBytes": 236,
+          "jsonSHA256": "bc24562dcd177d22d7975548a3a6e33fa934a63f31c07e817a67499d55fb6c00",
+          "sourcePointer": "oldPacket#/sdkHistoricalAudit"
+        },
+        "after": {
+          "jsonBytes": 4,
+          "jsonSHA256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "sourcePointer": "currentPacket#/sdkHistoricalAudit"
+        },
+        "unchanged": false
+      },
+      {
+        "key": "maps",
+        "before": {
+          "jsonBytes": 991401,
+          "jsonSHA256": "5f39a25dead20866c5f0c25c0a1379f6edac1ade079c575b21030f07894948ba",
+          "sourcePointer": "oldPacket#/maps"
+        },
+        "after": {
+          "jsonBytes": 998949,
+          "jsonSHA256": "d5b88b978bb32e1d1f73b111d69bc3e56e094cbb4e9c87d0b5ff5e9705dbbe40",
+          "sourcePointer": "currentPacket#/maps"
+        },
+        "unchanged": false
+      },
+      {
+        "key": "sourceComposition",
+        "before": {
+          "jsonBytes": 39259,
+          "jsonSHA256": "d86e3293b8c1ef1e7b8976ce037a8493c6df6b8e82b4e07abd5fa1776ba9950b",
+          "sourcePointer": "oldPacket#/sourceComposition"
+        },
+        "after": {
+          "jsonBytes": 38969,
+          "jsonSHA256": "b991c95e6ffca8695d90db7b65597051ae494ca42d1dcadc8c78d6a97e9bb820",
+          "sourcePointer": "currentPacket#/sourceComposition"
+        },
+        "unchanged": false
+      },
+      {
+        "key": "files",
+        "before": {
+          "jsonBytes": 232253,
+          "jsonSHA256": "52f97ce674670e5dcbfea05eb981ae8cce6e695ac700a5d377030813569686d8",
+          "sourcePointer": "oldPacket#/files"
+        },
+        "after": {
+          "jsonBytes": 323779,
+          "jsonSHA256": "506d78467c7260601ddf36131ce5ad97968fb25d3ff077c69e39518e893c246c",
+          "sourcePointer": "currentPacket#/files"
+        },
+        "unchanged": false
+      },
+      {
+        "key": "queryPlan",
+        "before": {
+          "jsonBytes": 863,
+          "jsonSHA256": "81d364de17766bca485a1e99d961f9e17479b6e008b7802f039f9651e9d926df",
+          "sourcePointer": "oldPacket#/queryPlan"
+        },
+        "after": {
+          "jsonBytes": 331,
+          "jsonSHA256": "b030a8f75cdd1d6e3e40f07615958f49fc8b23a9647ea72faac7a6fa1fc2df8b",
+          "sourcePointer": "currentPacket#/queryPlan"
+        },
+        "unchanged": false
+      },
+      {
+        "key": "targetPackages",
+        "before": {
+          "jsonBytes": 6900,
+          "jsonSHA256": "367bdcfc1f5fab23e036242531dcb174948dbd8fc67143c8f8c080de902a7e80",
+          "sourcePointer": "oldPacket#/targetPackages"
+        },
+        "after": {
+          "jsonBytes": 1388,
+          "jsonSHA256": "6e613d52b9fedd96e1b0c10875c420d99fde28261a7c4c6efb5b3af1e0f0f708",
+          "sourcePointer": "currentPacket#/targetPackages"
+        },
+        "unchanged": false
+      },
+      {
+        "key": "selection",
+        "before": {
+          "jsonBytes": 12368,
+          "jsonSHA256": "c1c1fe2bd4de9ffe4f9990f58a8b92cd2f7824938d55cba3d650c2210683d3b2",
+          "sourcePointer": "oldPacket#/selection"
+        },
+        "after": {
+          "jsonBytes": 12368,
+          "jsonSHA256": "c1c1fe2bd4de9ffe4f9990f58a8b92cd2f7824938d55cba3d650c2210683d3b2",
+          "sourcePointer": "currentPacket#/selection"
+        },
+        "unchanged": true
+      },
+      {
+        "key": "resourceProfile",
+        "before": {
+          "jsonBytes": 1225,
+          "jsonSHA256": "ee18a031beec4ddea09a60c182093dbce67cfc62c8fec9ff26c180ad7904e489",
+          "sourcePointer": "oldPacket#/resourceProfile"
+        },
+        "after": {
+          "jsonBytes": 927,
+          "jsonSHA256": "53a83cdcd2fad847dde3cbfc234a11d0462c456e8e4a0c97dce75e60b7f8653b",
+          "sourcePointer": "currentPacket#/resourceProfile"
+        },
+        "unchanged": false
+      },
+      {
+        "key": "sourceContract",
+        "before": {
+          "jsonBytes": 34022,
+          "jsonSHA256": "020ab9a8db37aef7860fdcc77488fa41a8a506c410c26e6ae934113e16cd9936",
+          "sourcePointer": "oldPacket#/sourceContract"
+        },
+        "after": {
+          "jsonBytes": 78036,
+          "jsonSHA256": "a4499d4ac1ec04a9540469fe6117bca0fbf1395a1c092155a4c7b7b6b1d680b3",
+          "sourcePointer": "currentPacket#/sourceContract"
+        },
+        "unchanged": false
+      },
+      {
+        "key": "originalNativeResourceGatesUnchanged",
+        "before": {
+          "jsonBytes": 4,
+          "jsonSHA256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "sourcePointer": "oldPacket#/originalNativeResourceGatesUnchanged"
+        },
+        "after": {
+          "jsonBytes": 4,
+          "jsonSHA256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "sourcePointer": "currentPacket#/originalNativeResourceGatesUnchanged"
+        },
+        "unchanged": true
+      },
+      {
+        "key": "sourceOnlyCompilerAndTestsNotReleased",
+        "before": {
+          "jsonBytes": 4,
+          "jsonSHA256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "sourcePointer": "oldPacket#/sourceOnlyCompilerAndTestsNotReleased"
+        },
+        "after": {
+          "jsonBytes": 4,
+          "jsonSHA256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "sourcePointer": "currentPacket#/sourceOnlyCompilerAndTestsNotReleased"
+        },
+        "unchanged": true
+      },
+      {
+        "key": "sdkOriginalQualification",
+        "before": null,
+        "after": {
+          "jsonBytes": 4,
+          "jsonSHA256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "sourcePointer": "currentPacket#/sdkOriginalQualification"
+        },
+        "unchanged": false
+      }
+    ],
+    "forward": "Take each after-key in afterKeyOrder; unchanged keys come from whole oldPacket and changed/added keys from the declared complete currentPacket field. JSON.stringify without indentation plus one LF must equal currentPacket byte-for-byte.",
+    "reverse": "Take each before-key in beforeKeyOrder; unchanged fields come from currentPacket, changed/removed fields from their complete oldPacket field. JSON.stringify with two-space indentation plus one LF must equal oldPacket byte-for-byte.",
+    "currentFileLimit": 2097152,
+    "unboundCurrentBytes": 2090333,
+    "unboundHeadroom": 6819,
+    "actualBindingMustFitUnchangedLimit": true
+  },
+  "composition": {
+    "schema": "pinkha-current1742-any904-static-composition-check-v1",
+    "donorOriginalANYFiles": 888,
+    "afterANYFiles": 904,
+    "copyFiles": 880,
+    "copyBytes": 10605748,
+    "suppliedFiles": 24,
+    "suppliedBytes": 238545,
+    "replacements": 8,
+    "additions": 16,
+    "finalANYBytes": 10844293,
+    "SDKFiles": 838,
+    "SDKBytes": 7808092,
+    "combinedFiles": 1742,
+    "combinedBytes": 18652385,
+    "sourceDirectories": 76,
+    "sourceReservationAt4096": 17825792,
+    "reservationFormula": "sum((ceil(fileBytes/block)+1)*block) + directories*4*block",
+    "sourceLimit": 25165824,
+    "actualAllocationNotObserved": true,
+    "payloadRows": [
+      {
+        "path": "internal/api/engine_binding.go",
+        "gitBlob": "52952c03ada22d568b2af9ec0e5bd604d636680c",
+        "bytes": 810,
+        "sha256": "3077bbfadbc4dc83ad06492ac98cc9e1c93df60a298cd381f17e05c833b1450d",
+        "provenanceMode": 420,
+        "stagedMode": 384
+      },
+      {
+        "path": "internal/api/pinkha_migration_rendition.go",
+        "gitBlob": "dccb28626d96ae32a5cbe7b6a636fd6a0c420619",
+        "bytes": 1623,
+        "sha256": "7e36c8699a07554568db03dc5f261ce644469ccc42d1c8d4f3ed4f59f779c360",
+        "provenanceMode": 384,
+        "stagedMode": 384
+      },
+      {
+        "path": "internal/editor/structural_keyboard.go",
+        "gitBlob": "a28a996868d5667d3be2a4c7b55e9646f147bbc0",
+        "bytes": 13141,
+        "sha256": "a4b039a5d83e0241f2e8f35450c4aee256511060121d6dbb8e08a5e1f652a392",
+        "provenanceMode": 420,
+        "stagedMode": 384
+      },
+      {
+        "path": "internal/editor/structural_legacy_replay.go",
+        "gitBlob": "ecfa374805deae7e45e01a59cbfc155cbce0a87f",
+        "bytes": 718,
+        "sha256": "20e6848a4eaae5e89504a18b290d4238c5a4cd4fe95333e30a080f4f97c89ad9",
+        "provenanceMode": 420,
+        "stagedMode": 384
+      },
+      {
+        "path": "internal/editor/structural_legacy_replay_test.go",
+        "gitBlob": "a6610c91aea1a4b69f52f4b3dc1bfc9a3d19ce13",
+        "bytes": 2312,
+        "sha256": "652115ca6327441179e3aee490ad9b0a3e1b465a8bc0091ffbcddc62addbb981",
+        "provenanceMode": 420,
+        "stagedMode": 384
+      },
+      {
+        "path": "internal/embedded/embedded.go",
+        "gitBlob": "734e9312c1a3c57c399ec05da5221de498327fb5",
+        "bytes": 16440,
+        "sha256": "7e04af3c356e2b7596540e69b54b7b1e390d00610e2cf2202e8356b1e17a9154",
+        "provenanceMode": 384,
+        "stagedMode": 384
+      },
+      {
+        "path": "internal/embedded/network_binding.go",
+        "gitBlob": "d0437ce8b317ef84b16815642ffe50baf05f5087",
+        "bytes": 2162,
+        "sha256": "df3e4bdd15dfedbda827cf53f6b65c1179a6b63a3c74617302b8ae91432992a6",
+        "provenanceMode": 420,
+        "stagedMode": 384
+      },
+      {
+        "path": "internal/pinkha/migrationnative/structural_editor_inverse_test.go",
+        "gitBlob": "7890ca68ee0837566aa2a3cb0a6ba3e78b3d9d78",
+        "bytes": 16058,
+        "sha256": "4c1a62c85a4bb9b27eb28a2d908a39609e6fb58c7f38082f63964e9b14af8788",
+        "provenanceMode": 420,
+        "stagedMode": 384
+      },
+      {
+        "path": "internal/pinkha/migrationnative/structural_editor_store_test.go",
+        "gitBlob": "dab0c7d7a1b402305bfee92cd5255cd69f2933af",
+        "bytes": 27993,
+        "sha256": "a3e81a4c01b155b564e84b5ea88c15797a07a5692091bb58eb82cc070b53a50e",
+        "provenanceMode": 420,
+        "stagedMode": 384
+      },
+      {
+        "path": "internal/pinkha/migrationnative/structural_keyboard_store_test.go",
+        "gitBlob": "9b846581c4e2abf13c3fc664c0c9ab6808bfaacd",
+        "bytes": 12641,
+        "sha256": "3e8842c8f7516b6063b656e30a9fde253d737da56ae815b7a8d1a0b8b44b2d37",
+        "provenanceMode": 420,
+        "stagedMode": 384
+      },
+      {
+        "path": "internal/server/engine.go",
+        "gitBlob": "c4d104872fc2ed2486b0c4d0d673131eae3b2e82",
+        "bytes": 28553,
+        "sha256": "833d21f4fb220ff933ad70a0d9fe32addeb90e235232079a60b95beaaece53f3",
+        "provenanceMode": 384,
+        "stagedMode": 384
+      },
+      {
+        "path": "internal/server/engine_binding.go",
+        "gitBlob": "adce5e4149023edb9daaee27013d69386d84d0ad",
+        "bytes": 9582,
+        "sha256": "cb04a4c509fdfc5c1eecfc67cdab15d6bd3d75c73c74f68bf500c367fa50c28d",
+        "provenanceMode": 420,
+        "stagedMode": 384
+      },
+      {
+        "path": "internal/server/gate.go",
+        "gitBlob": "000715d9c0a491a08dc4fdefeecc151fddd44dd3",
+        "bytes": 2908,
+        "sha256": "0a94be21b5eb72b856720643dba9320f09b7891d1f40bdae61a7aee5aeab2249",
+        "provenanceMode": 384,
+        "stagedMode": 384
+      },
+      {
+        "path": "internal/server/handlers_acl_common.go",
+        "gitBlob": "5ead3e3068da45d59784f7031efda50af5d96759",
+        "bytes": 5297,
+        "sha256": "dd8b72a0c7500dd5b0506ece53d2561214aa3edb4328bbe829ecc9e667919d91",
+        "provenanceMode": 384,
+        "stagedMode": 384
+      },
+      {
+        "path": "internal/server/handlers_common.go",
+        "gitBlob": "7228cdf39d8d2f9110126a7fcd9c3ad8e77171c0",
+        "bytes": 23790,
+        "sha256": "f7313af6f34f425d8bcdf5811d3d89cfd4d5f4759daed0443c5538f0cb837431",
+        "provenanceMode": 384,
+        "stagedMode": 384
+      },
+      {
+        "path": "internal/server/handlers_pinkha_migration_rendition.go",
+        "gitBlob": "b4c60743d8c8987d91456aba05999d7c789e4cbc",
+        "bytes": 7952,
+        "sha256": "09be6d954b0c596233238f9ab0ea8683d786de647730fbf5491a873b46f2b4b9",
+        "provenanceMode": 384,
+        "stagedMode": 384
+      },
+      {
+        "path": "internal/server/handlers_pinkha_structural.go",
+        "gitBlob": "aa063d34dc9c59c62f522379cdb3bf554de5a362",
+        "bytes": 15424,
+        "sha256": "7e3d02e3898b8206a5da44b61fdbb2ea0679ec322f3b0879b1fab1521139a8be",
+        "provenanceMode": 420,
+        "stagedMode": 384
+      },
+      {
+        "path": "internal/server/handlers_pinkha_structural_bridge_test.go",
+        "gitBlob": "f7a5a669834a670e0112e775cfdfd6aab51c17e1",
+        "bytes": 6857,
+        "sha256": "3b9eef7b9bdd8930d3030e12fc8fef00372d0f9e8c9eae9e217083775a9d0c90",
+        "provenanceMode": 420,
+        "stagedMode": 384
+      },
+      {
+        "path": "internal/server/handlers_pinkha_structural_test.go",
+        "gitBlob": "91943da9500e179227bf4090756bc9c541ab00bf",
+        "bytes": 9206,
+        "sha256": "501121a50731b635ab0db21cb0f3c1ef62ca991438e9af72aceb5a69d7f189ff",
+        "provenanceMode": 420,
+        "stagedMode": 384
+      },
+      {
+        "path": "internal/server/handlers_properties.go",
+        "gitBlob": "41f3f7b876a6dc9e532226a87a960650df956c87",
+        "bytes": 14954,
+        "sha256": "c022fc9227938077583f930d004e4ce0e73f0d0f7164684eacca9a0e1c50670b",
+        "provenanceMode": 384,
+        "stagedMode": 384
+      },
+      {
+        "path": "internal/server/handlers_settings.go",
+        "gitBlob": "231ca7cf58700dfbbec5d4002cb4a316fc7a7eb0",
+        "bytes": 4304,
+        "sha256": "d4ee86af6b28730e976990a099ed48693d802c69faedcc67b288b220fb054999",
+        "provenanceMode": 384,
+        "stagedMode": 384
+      },
+      {
+        "path": "internal/server/routes.go",
+        "gitBlob": "685c0e4bbfe6dd141efe941c731d67cfb1fe1ac8",
+        "bytes": 12717,
+        "sha256": "65d54a72c4cae0984d314f262677e2222a0a84d8a09c51ee386ff04e77234d32",
+        "provenanceMode": 384,
+        "stagedMode": 384
+      },
+      {
+        "path": "mobile/android/network_binding.go",
+        "gitBlob": "5a95756f00e71be678993a3c344bdc39f0b4676c",
+        "bytes": 1137,
+        "sha256": "6850eb04ff0ae46c7a14da7495047d1f58aa399964d8baf97aa74ec4ef7c3e21",
+        "provenanceMode": 420,
+        "stagedMode": 384
+      },
+      {
+        "path": "mobile/ios/anylib_binding.go",
+        "gitBlob": "980413e8f7fa039bc6b7b7eecbe94af706e7686c",
+        "bytes": 1966,
+        "sha256": "9ec543d57dfd550aedff75c561f55e1297d37d4d43f8a177a6e12e53d3442ec5",
+        "provenanceMode": 420,
+        "stagedMode": 384
+      }
+    ],
+    "completeForwardMap": true,
+    "completeReverseMap": true,
+    "completeCopyBytesAndProvenanceModes": true,
+    "completeSDKAndANYProjection": true,
+    "exactOriginalFull56Selection": true,
+    "oneANYQuery": [
+      {
+        "name": "any-tests",
+        "module": "ANY",
+        "cwd": "/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/candidate",
+        "test": true,
+        "deps": true,
+        "targets": [
+          "internal/editor",
+          "internal/pinkha/migrationnative"
+        ],
+        "argv": [
+          "list",
+          "-deps",
+          "-test",
+          "-json",
+          "./internal/editor",
+          "./internal/pinkha/migrationnative"
+        ],
+        "maximumRecords": 1024
+      }
+    ],
+    "targets": [
+      {
+        "module": "ANY",
+        "relative": "internal/editor",
+        "importPath": "github.com/anyproto/any/internal/editor",
+        "query": "any-tests",
+        "testMetadata": true,
+        "selectedParents": [
+          "TestStructuralLegacyReplayUsesActualStatelessEditor"
+        ],
+        "selectedChildren": [
+          "TestStructuralLegacyReplayUsesActualStatelessEditor/native-valid",
+          "TestStructuralLegacyReplayUsesActualStatelessEditor/empty-position",
+          "TestStructuralLegacyReplayUsesActualStatelessEditor/unknown-root",
+          "TestStructuralLegacyReplayUsesActualStatelessEditor/reserved-metadata",
+          "TestStructuralLegacyReplayUsesActualStatelessEditor/ordinary-tombstone"
+        ],
+        "cohorts": [
+          "ANY-clone6"
+        ],
+        "futureRunRegexp": "^(TestStructuralLegacyReplayUsesActualStatelessEditor)$"
+      },
+      {
+        "module": "ANY",
+        "relative": "internal/pinkha/migrationnative",
+        "importPath": "github.com/anyproto/any/internal/pinkha/migrationnative",
+        "query": "any-tests",
+        "testMetadata": true,
+        "selectedParents": [
+          "TestStructuralEditorInverseServiceBuildsDurableUndoRedoAcrossColdStore",
+          "TestStructuralEditorInverseServiceKeepsReceiptGuardsAndPreservesNewerField",
+          "TestStructuralEditorInverseServiceCannotRestorePermanentNativeTarget"
+        ],
+        "selectedChildren": [],
+        "cohorts": [
+          "ANY-inverse3"
+        ],
+        "futureRunRegexp": "^(TestStructuralEditorInverseServiceBuildsDurableUndoRedoAcrossColdStore|TestStructuralEditorInverseServiceKeepsReceiptGuardsAndPreservesNewerField|TestStructuralEditorInverseServiceCannotRestorePermanentNativeTarget)$"
+      }
+    ],
+    "physicalSDKBindingAtFreeze": null,
+    "methodsExecuted": 0,
+    "PythonParsedOrExecuted": false,
+    "hostActions": false
+  },
+  "frozenBindings": {
+    "SDKOwner": null,
+    "SDKHistoricalAudit": null,
+    "SDKOriginalSuccessQualification": null,
+    "mustComeFromCompleteGenuineSDK838Qualification": true
+  },
+  "obligations": [
+    "Complete Root SDK838 original outcome, source audit and raw metadata qualification before any actual binding.",
+    "Explicit packet/controller/wrapper actual-binding successor with complete inverse; original unbound source/contract history is preserved.",
+    "No accepted behavioral cohort replay or test execution from metadata.",
+    "Root remains sole host and actual admission owner."
+  ],
+  "runtimeClaims": {
+    "PythonParse": false,
+    "GoQuery": false,
+    "compiler": false,
+    "tests": false,
+    "sourceOnHost": false
+  }
+}

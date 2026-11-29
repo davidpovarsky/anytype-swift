@@ -171,7 +171,7 @@ def download_artifact(role,row,target):
     headers={"User-Agent":"Pinkha-Current-Native-CI"}
     if urllib.parse.urlparse(row["url"]).netloc=="api.github.com":
         require(TOKEN and isinstance(TOKEN,str),"existing_GitHub_actions_read_token")
-        headers.update({"Accept":"application/octet-stream","Authorization":"Bearer "+TOKEN,
+        headers.update({"Accept":("application/vnd.github+json" if role.startswith("completed-swift-") else "application/octet-stream"),"Authorization":"Bearer "+TOKEN,
                         "X-GitHub-Api-Version":"2022-11-28"})
     ACTIVE_URL={"role":role}
     request=urllib.request.Request(row["url"],headers=headers)

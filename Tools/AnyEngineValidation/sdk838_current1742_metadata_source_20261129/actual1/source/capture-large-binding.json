@@ -1,0 +1,31 @@
+{
+  "schema": "pinkha-sdk838-large-original-capture-exact-two-line-bind-v1",
+  "predecessor": {
+    "gitBlob": "3bd8d7b2b063df84b047571698546561a52f6496",
+    "bytes": 10861,
+    "sha256": "00b8a72f8727faf75d22adfad8649d112118aea52b79d4246de0b9c411cebb3a"
+  },
+  "successor": {
+    "gitBlob": "fb5d84d3bf63d1fabaea5415ce72f02aa33d2f2b",
+    "bytes": 10688,
+    "sha256": "46ae1a8274c5f653924eeb12f077a1a4e079474823a411b454da5a1cf0527d32"
+  },
+  "originalSources": {
+    "primaryGitBlob": "68ca66b48d877bb592973784ad076eb60b3d9bee",
+    "stdoutGitBlob": "e229849b3b2b34793bc3b7a4a2cf2a9653ed272b"
+  },
+  "rules": [
+    {
+      "before": "SPECS=json.loads(\"[{\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/result.json\\\",\\\"bytes\\\":99032,\\\"sha256\\\":\\\"b96c32a4c62b6f37adedf471278f0c79f167abb3f1f7c7844522dd5ce6dc2759\\\"},{\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/terminal-candidate.json\\\",\\\"bytes\\\":1146,\\\"sha256\\\":\\\"cec0c087723dc72b3714710f1000bf556bf5e8d626a4946ec9007febc1d900b4\\\"},{\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/module-cache-view-tests-receipt.json\\\",\\\"bytes\\\":4924,\\\"sha256\\\":\\\"e87a49e07f4f0304bb8fe19f53e42885ec7883f5f873b66d70571505a8a5e6d7\\\"}]\")\n",
+      "after": "SPECS=json.loads(\"[{\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/source-inputs-before.json\\\",\\\"bytes\\\":739697,\\\"sha256\\\":\\\"b5e951e341fd6891988492d05ad831294c39420522100345500fb9e76b7123d8\\\"},{\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/commands/go-list-tests/original.log\\\",\\\"bytes\\\":2228032,\\\"sha256\\\":\\\"14922c260a1271a15b8331e9b6bc3d5a0d040b04d00179b7dffeb4174bc8f89e\\\"}]\")\n",
+      "count": 1
+    },
+    {
+      "before": "SPEC_SHA=\"2af8ec12c9f80f19d4f07fadef1fde0ace123a44c16beaed1bb3b7ead9f2342f\"\n",
+      "after": "SPEC_SHA=\"9af538bf9d31f7ce37fba29c72c50f7ad2d8110ddba61edaf7ddf08cc65d63c1\"\n",
+      "count": 1
+    }
+  ],
+  "wholeForwardReverse": true,
+  "scope": "Only the finite two-file artifact specification and its SHA change. Same current-custody, nonraising64MiB limits,10s/15s and32KiB deterministic chunk transport. No Go query or source-stage replay."
+}

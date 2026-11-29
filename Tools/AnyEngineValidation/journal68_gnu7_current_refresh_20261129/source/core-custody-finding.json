@@ -1,0 +1,85 @@
+{
+  "schema": "pinkha-gnu7-resolver-custody-n-finding-v1",
+  "status": "CONCRETE_FAILURE_PATH_LOST_LEAF_NO_HOST_ACTION",
+  "core": {
+    "gitBlob": "3c7d8a59c46cdfc2d57e007cdb246438d8805a2f",
+    "bytes": 117327,
+    "sha256": "3b9fc41cbc546ae7404b7eac0f6be70d8d7c807fb6f1caf74d6d698d81ad1712"
+  },
+  "consumer": {
+    "rawCallsites": [
+      {
+        "firstLine": 491,
+        "lastLine": 500,
+        "bytes": 458,
+        "sha256": "45e8515bdb2143cbcd337d5eeb06ab04c2d7466b2a1f9336f3fa4559843b65d6"
+      },
+      {
+        "firstLine": 501,
+        "lastLine": 511,
+        "bytes": 640,
+        "sha256": "c1ba4a2fd2840116b785c88cfd8d3f12481cb8ee09707fc64e0555ccd5f1a780"
+      }
+    ],
+    "normalOwnership": "Each consumer receives the leaf only after successful normal resolver return; its single os.close in finally owns that returned leaf.",
+    "failurePropagation": "The single close is not suppressed or retried. verify_before and verify_after propagate the exception through _failure_cleanup, latch failed state, and withhold a successful pair summary.",
+    "closureScope": "GNU6Observation.close explicitly reports Reader-created descriptors only; its prior Reader peer does not clear the core resolver.",
+    "unchanged": true
+  },
+  "priorConsumerReaderPeer": {
+    "gitBlob": "4d35f51fb945f2f55a05079261d608b7d4f98ce7",
+    "bytes": 3177,
+    "sha256": "68f7a1f5bf392bbf57eab49acff5cb9590fe3c77bcd5b480f72eb13a6f55bac7"
+  },
+  "scope": "Two core resolver ownership/cleanup boundaries and consumer audit_gnu's two raw close callsites. No universal wrapper requirement or re-review of the closed Reader implementation.",
+  "findings": [
+    {
+      "id": "resolve-open-transfer-before-ancestor-cleanup",
+      "span": {
+        "firstLine": 1215,
+        "lastLine": 1283,
+        "bytes": 3848,
+        "sha256": "4b3e36a54a08eb4c5baf23bef328f65e53706198938896b11b72598733e7da2d"
+      },
+      "operation": "resolve_open sets returned,result=result,None at line1277 before finally closes ancestors at1280..1283.",
+      "reachableFailure": "An ancestor os.close exception cancels the pending return. The leaf is neither result nor handles, so no caller receives ownership and no remaining cleanup owns the leaf. The first failed close also ends the ancestor loop.",
+      "classification": "Lost leaf plus still-certain ancestor custody on a failed call; the exception propagates, so no successful false-closure outcome is asserted."
+    },
+    {
+      "id": "recorded-directory-transfer-before-ancestor-cleanup",
+      "span": {
+        "firstLine": 1482,
+        "lastLine": 1508,
+        "bytes": 1242,
+        "sha256": "8b7299e97a7fa3390546452ab49ac27031abe262501a3f8199e720d600f42c9b"
+      },
+      "operation": "_recorded_directory removes the final directory from handles at1504 before the ancestor-close finally at1506..1508.",
+      "reachableFailure": "The same ancestor-close exception cancels return after the final directory has been removed; subsequent ancestors are not attempted.",
+      "classification": "The same failure-path ownership defect."
+    }
+  ],
+  "authorizedMinimalCorrection": {
+    "owner": "N authors core; C owns later pin-chain propagation; Root alone owns any execution.",
+    "changes": "Only resolve_open/_recorded_directory, narrow shared acquisition/cleanup helpers, and the signal import required by those helpers. Preserve every pure qualifier and all input/resource/policy constants.",
+    "requirements": [
+      "Register preallocated per-open state before os.open under the existing control-signal mask.",
+      "Hold the result while independently closing ancestors once.",
+      "Mark uncertainty before each close; never retry an uncertain numeric descriptor.",
+      "If an ancestor cleanup fails, clean every other still-certain owned descriptor including the result before rethrowing; retain unresolved entries and a sticky failure.",
+      "Transfer ownership only on the normal return after successful ancestor cleanup.",
+      "Keep consumer raw close callsites unchanged."
+    ],
+    "focusedFaults": "One received-only exact-method fault worker for these changed paths; no replay of prior64/19/8/37."
+  },
+  "claims": {
+    "hostReads": false,
+    "hostWrites": false,
+    "children": false,
+    "pythonParse": false,
+    "sourceExecution": false,
+    "gnuActions": false,
+    "tests": false,
+    "accepted19Replayed": false,
+    "fixImplementedAtFreeze": false
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "schema": "pinkha-sdk838-actual-normal-publication-closed-v1",
+  "status": "NORMAL_ADDITIVE_PUBLICATION_CLOSED",
+  "repository": "davidpovarsky/anytype-swift",
+  "branch": "codex/chatgpt-wave15-w1-sdk838-current1742-metadata-source-20261129",
+  "prefix": "Tools/AnyEngineValidation/sdk838_current1742_metadata_source_20261129",
+  "originalBase": "eefba23281c159baf9a86d32f5d4779ea705dc94",
+  "sourceCommit": "92177ef1e719256aecd39d059f7431f68d381ac0",
+  "sourceTree": "df65abc0b04090afd4fb772aab8e536da3a16e99",
+  "evidenceCommit": "dddf12c99f39f3f3ea8c10f0ed55f85d61dfa4bb",
+  "evidenceTree": "220414bfff5fc0a7d063ac765dde79b1a7f9ee09",
+  "manifest": {
+    "gitBlob": "02c87b8caf63b1c21390e63029853bdc6193e968",
+    "bytes": 19498,
+    "sha256": "281a5ed56f6809d43dde9f50977820e46b4b46f57936a7054aadb00b94f98828"
+  },
+  "publicationReceipt": {
+    "path": "actual1/publication-receipt.json",
+    "gitBlob": "e23a20e8c731fad39b7b5be13db576b8606fbd75",
+    "bytes": 56482,
+    "sha256": "caac8ad489d0654fca22940dd243432cb625348bf2196623cd94332f940954a7"
+  },
+  "members": {
+    "originalManifestFiles": 73,
+    "originalManifestBytes": 4851029,
+    "sourceAddedFiles": 75,
+    "sourceAddedBytes": 4873400,
+    "evidenceAddedFiles": 1,
+    "evidenceAddedBytes": 56482,
+    "totalAddedFiles": 76,
+    "totalAddedBytes": 4929882,
+    "priorPreservedFiles": 47,
+    "priorPreservedBytes": 6193440,
+    "finalPrefixFiles": 123,
+    "finalPrefixBytes": 11123322
+  },
+  "checks": {
+    "all73OriginalBodiesWholeReadBack": true,
+    "allBytesSHA256AndGitJoined": true,
+    "sourceCommitSoleParentExact": true,
+    "evidenceCommitSoleParentExact": true,
+    "allFourBaseSourceAndEvidenceTreeHashesExact": true,
+    "completeSourceTreeInverseToBase": true,
+    "completeEvidenceTreeInverseToSource": true,
+    "prior47LeavesUnchanged": true,
+    "leasedNonforceUpdate": true,
+    "expectedHeadObservedBeforeUpdate": "eefba23281c159baf9a86d32f5d4779ea705dc94",
+    "observedFinalRef": {
+      "ref": "refs/heads/codex/chatgpt-wave15-w1-sdk838-current1742-metadata-source-20261129",
+      "node_id": "REF_kwDOTOG_cdoATnJlZnMvaGVhZHMvY29kZXgvY2hhdGdwdC13YXZlMTUtdzEtc2RrODM4LWN1cnJlbnQxNzQyLW1ldGFkYXRhLXNvdXJjZS0yMDI2MTEyOQ",
+      "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/refs/heads/codex/chatgpt-wave15-w1-sdk838-current1742-metadata-source-20261129",
+      "object": {
+        "sha": "dddf12c99f39f3f3ea8c10f0ed55f85d61dfa4bb",
+        "type": "commit",
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/commits/dddf12c99f39f3f3ea8c10f0ed55f85d61dfa4bb"
+      }
+    }
+  },
+  "actualQualification": {
+    "gitBlob": "8b8b590421f7d7d4b91985e595aee6eb53152fb7",
+    "bytes": 15376,
+    "sha256": "a27f0ef848d93fb60744accfc2eb4870698ec436309af7a2563090d4da36d84b"
+  },
+  "scope": {
+    "originalJob": "job_c51bc4e2238a",
+    "providerSeconds": 25.56,
+    "exitCode": 0,
+    "queries": 1,
+    "argv": [
+      "go",
+      "list",
+      "-deps",
+      "-test",
+      "-json",
+      "./internal/object",
+      "./internal/migrationintent"
+    ],
+    "sourceFiles": 838,
+    "sourceBytes": 7808092,
+    "packageDescriptions": 592,
+    "dependencyEdges": 56473,
+    "moduleIdentities": 70,
+    "testMethods": 0,
+    "nativeBehaviorAcceptance": false,
+    "actualANY904Query": false,
+    "gnuAcceptance": false,
+    "metadataReplay": false
+  },
+  "qualification": "The receipt's pending-at-freeze ref wording remains historical. This separate handoff records the subsequently observed successful nonforce ref update. It does not change any original failure, source-only milestone, or behavioral status."
+}

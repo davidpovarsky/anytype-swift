@@ -1,0 +1,21 @@
+{
+  "schema": "pinkha-any904-upload-contract-wording-inverse-v1",
+  "status": "DOCUMENTATION_ONLY",
+  "prior": {
+    "gitBlob": "54ebed5e66683d3dd6f101b2946757b9235aab5b",
+    "bytes": 4750,
+    "sha256": "94de68c45381294d63acf2dca017a4d014cb489c34bc55fe80f2f20fedf1f2b3"
+  },
+  "current": {
+    "gitBlob": "e7a0dc46a5238a6411271c9dd301cd6eb9279fc5",
+    "bytes": 4775,
+    "sha256": "ad0694a87b3fb902f31181610600e3cc8bfe4a25684fd6ba921fe9e4ad2e92d6"
+  },
+  "before": "It whole-reads and hashes the source with before/open/after/name/root identity checks and closes every owned descriptor before compiling/handing off in the same PID.",
+  "after": "It whole-reads and hashes the source with before/open/after/name/root identity checks, compiles only after those checks, and closes every owned descriptor before handing off in the same PID.",
+  "occurrences": 1,
+  "wholeForward": true,
+  "wholeInverse": true,
+  "sourceBytesChanged": false,
+  "purpose": "Correct documentation to reflect the unchanged source: compile follows exact identity/hash checks; execution follows positive descriptor closure."
+}
