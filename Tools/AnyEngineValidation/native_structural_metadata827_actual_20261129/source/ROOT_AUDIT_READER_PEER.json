@@ -1,0 +1,61 @@
+{
+  "schema": "pinkha-root-sdk827-audit-reader-successor-source-peer-v1",
+  "review": {
+    "from": {
+      "gitBlob": "64df317bece4bef6791a6f5ec24255d94b280e97",
+      "bytes": 11871,
+      "sha256": "206a8fe24137562998c30a56e2b4520f5829f52ad3d24dbc878b2786d29923bd"
+    },
+    "to": {
+      "gitBlob": "1c6216612aa398fe81e76150ba4afe27816a2d41",
+      "bytes": 15514,
+      "sha256": "1a4a39438d957243f6530aa6d07407d42770abd4349a68bd3b4c4188abe61c3d"
+    },
+    "edits": 3,
+    "wholeInverse": true,
+    "sourcePayloadChecksUnchanged": true,
+    "hardASReducedFrom": 134217728,
+    "hardASTo": 67108864,
+    "currentResidentCeiling": 67108864,
+    "unchangedCPU": [
+      4,
+      5
+    ],
+    "unchangedFDs": 32,
+    "unchangedFSIZE": 0,
+    "unchangedSeconds": 10,
+    "unchangedStdout": 98304,
+    "oldFailurePreserved": true
+  },
+  "priorLeafLabelCorrection": [
+    {
+      "line": 88,
+      "old": "        named=meta(os.stat(name,dir_fd=fd,follow_symlinks=False))",
+      "current": "        leaf_named=meta(os.stat(name,dir_fd=fd,follow_symlinks=False))"
+    },
+    {
+      "line": 89,
+      "old": "        need(after==before and named==before,\"source full11 after\")",
+      "current": "        need(after==before and leaf_named==before,\"source full11 after\")"
+    },
+    {
+      "line": 115,
+      "old": "            \"namedMetadata11\":named,\"finalNamedMetadata11\":final_named,",
+      "current": "            \"namedMetadata11\":leaf_named,\"finalNamedMetadata11\":final_named,"
+    }
+  ],
+  "diagnostics": {
+    "gitBlob": "8b9dac5e2bf3c540c49fe4cdfeeb92c5c3038383",
+    "bytes": 4313,
+    "sha256": "a83802fc33583c54c02f5513a6c2834b9ffac0a51701d9e8e96ad71dcc788c80"
+  },
+  "findingsClosed": [
+    "Incorrect leaf named-metadata label was corrected before any83b3 execution.",
+    "Original64df source could suppress its own refusal by repeating the failing memory guard during FAIL emission; failure remains preserved and actual cause unobserved in that original job.",
+    "Current reader measures current-exec/current smaps separately from process-lifetime rusage, and lowers hard address space128MiB to64MiB. PASS still requires all current metrics<=64MiB and original successful exit after final checks.",
+    "FAIL-only reporting remains bounded by original alarm/hard limits/stdout ceiling and cannot yield exit0. It does not repeat a failing admission metric before reporting it."
+  ],
+  "wholeSourceReviewed": true,
+  "allOriginalInputAndGzipChecksUnchanged": true,
+  "compilerAcceptance": false
+}
