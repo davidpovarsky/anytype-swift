@@ -1,0 +1,519 @@
+﻿2026-11-29T23:08:22.9748030Z Current runner version: '2.338.2'
+2026-11-29T23:08:22.9806020Z ##[group]Runner Image Provisioner
+2026-11-29T23:08:22.9807610Z Hosted Compute Agent
+2026-11-29T23:08:22.9808650Z Version: 20261111.635
+2026-11-29T23:08:22.9809920Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-29T23:08:22.9811950Z Build Date: 2026-11-11T01:49:01Z
+2026-11-29T23:08:22.9813180Z Worker ID: {d874966d-4097-4635-995d-4abfc53d167c}
+2026-11-29T23:08:22.9814440Z Region: westus
+2026-11-29T23:08:22.9815420Z Cloud: MacCloud
+2026-11-29T23:08:22.9816390Z ##[endgroup]
+2026-11-29T23:08:22.9822560Z ##[group]Operating System
+2026-11-29T23:08:22.9824520Z macOS
+2026-11-29T23:08:22.9825160Z 27.0.1
+2026-11-29T23:08:22.9825590Z 26A434
+2026-11-29T23:08:22.9826050Z ##[endgroup]
+2026-11-29T23:08:22.9826520Z ##[group]Runner Image
+2026-11-29T23:08:22.9826940Z Image: xcode-27-arm64
+2026-11-29T23:08:22.9827350Z Version: 20261123.0387.2
+2026-11-29T23:08:22.9828430Z Included Software: https://github.com/actions/runner-images/blob/xcode-27-arm64/20261123.0387/images/macos/xcode-27-arm64-Readme.md
+2026-11-29T23:08:22.9829620Z Image Release: https://github.com/actions/runner-images/releases/tag/xcode-27-arm64%2F20261123.0387
+2026-11-29T23:08:22.9830410Z ##[endgroup]
+2026-11-29T23:08:22.9831620Z ##[group]GITHUB_TOKEN Permissions
+2026-11-29T23:08:22.9834550Z Contents: read
+2026-11-29T23:08:22.9835020Z Metadata: read
+2026-11-29T23:08:22.9835420Z ##[endgroup]
+2026-11-29T23:08:22.9837450Z Secret source: Actions
+2026-11-29T23:08:22.9838070Z Cache mode: write
+2026-11-29T23:08:22.9838990Z Prepare workflow directory
+2026-11-29T23:08:23.0486430Z Prepare all required actions
+2026-11-29T23:08:23.0559970Z Getting action download info
+2026-11-29T23:08:23.2651050Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-29T23:08:23.6490160Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-11-29T23:08:23.8079480Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-11-29T23:08:24.1242480Z Complete job name: current-any-swift22
+2026-11-29T23:08:24.2117820Z ##[group]Run actions/checkout@v4
+2026-11-29T23:08:24.2120630Z with:
+2026-11-29T23:08:24.2121590Z   ref: ad4c12f70bb6305d4482732a674ce799fc7f798c
+2026-11-29T23:08:24.2122810Z   fetch-depth: 32
+2026-11-29T23:08:24.2126350Z   persist-credentials: false
+2026-11-29T23:08:24.2127510Z   repository: davidpovarsky/anytype-swift
+2026-11-29T23:08:24.2135940Z   token: ***
+2026-11-29T23:08:24.2137330Z   ssh-strict: true
+2026-11-29T23:08:24.2140360Z   ssh-user: git
+2026-11-29T23:08:24.2141470Z   clean: true
+2026-11-29T23:08:24.2144350Z   sparse-checkout-cone-mode: true
+2026-11-29T23:08:24.2146130Z   fetch-tags: false
+2026-11-29T23:08:24.2147150Z   show-progress: true
+2026-11-29T23:08:24.2149400Z   lfs: false
+2026-11-29T23:08:24.2150660Z   submodules: false
+2026-11-29T23:08:24.2151930Z   set-safe-directory: true
+2026-11-29T23:08:24.2152550Z   allow-unsafe-pr-checkout: false
+2026-11-29T23:08:24.2154300Z env:
+2026-11-29T23:08:24.2154880Z   DEVELOPER_DIR: /Applications/Xcode_27.app/Contents/Developer
+2026-11-29T23:08:24.2155410Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-29T23:08:24.2155990Z   EXPECTED_SOURCE_SHA: ad4c12f70bb6305d4482732a674ce799fc7f798c
+2026-11-29T23:08:24.2156530Z ##[endgroup]
+2026-11-29T23:08:25.1144960Z Syncing repository: davidpovarsky/anytype-swift
+2026-11-29T23:08:25.1164570Z ##[group]Getting Git version info
+2026-11-29T23:08:25.1274690Z Working directory is '/Users/runner/work/anytype-swift/anytype-swift'
+2026-11-29T23:08:25.1280090Z [command]/opt/homebrew/bin/git version
+2026-11-29T23:08:25.1514200Z git version 2.56.1
+2026-11-29T23:08:25.1598030Z ##[endgroup]
+2026-11-29T23:08:25.1728640Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/550bda11-8375-4675-8f9b-49ccd66be4c7/.gitconfig'
+2026-11-29T23:08:25.1735520Z Temporarily overriding HOME='/Users/runner/work/_temp/550bda11-8375-4675-8f9b-49ccd66be4c7' before making global git config changes
+2026-11-29T23:08:25.1749260Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T23:08:25.1761360Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/anytype-swift/anytype-swift
+2026-11-29T23:08:25.1974890Z Deleting the contents of '/Users/runner/work/anytype-swift/anytype-swift'
+2026-11-29T23:08:25.1987370Z ##[group]Initializing the repository
+2026-11-29T23:08:25.1992160Z [command]/opt/homebrew/bin/git init /Users/runner/work/anytype-swift/anytype-swift
+2026-11-29T23:08:25.2595260Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-29T23:08:25.2600730Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-29T23:08:25.2606480Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-29T23:08:25.2610280Z hint: call:
+2026-11-29T23:08:25.2612660Z hint:
+2026-11-29T23:08:25.2615730Z hint: 	git config --global init.defaultBranch <name>
+2026-11-29T23:08:25.2621770Z hint:
+2026-11-29T23:08:25.2629130Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-29T23:08:25.2632030Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-29T23:08:25.2634170Z hint:
+2026-11-29T23:08:25.2635120Z hint: 	git branch -m <name>
+2026-11-29T23:08:25.2636270Z hint:
+2026-11-29T23:08:25.2641480Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-29T23:08:25.2665640Z Initialized empty Git repository in /Users/runner/work/anytype-swift/anytype-swift/.git/
+2026-11-29T23:08:25.2790260Z [command]/opt/homebrew/bin/git remote add origin https://github.com/davidpovarsky/anytype-swift
+2026-11-29T23:08:25.3180030Z ##[endgroup]
+2026-11-29T23:08:25.3182420Z ##[group]Disabling automatic garbage collection
+2026-11-29T23:08:25.3184400Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-11-29T23:08:25.3188750Z ##[endgroup]
+2026-11-29T23:08:25.3190300Z ##[group]Setting up auth
+2026-11-29T23:08:25.3192110Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T23:08:25.3331570Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T23:08:25.5688860Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T23:08:25.5822660Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T23:08:25.8092650Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T23:08:25.8436680Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T23:08:26.1111250Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-29T23:08:26.1428330Z ##[endgroup]
+2026-11-29T23:08:26.1563200Z ##[group]Fetching the repository
+2026-11-29T23:08:26.1668310Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=32 origin ad4c12f70bb6305d4482732a674ce799fc7f798c
+2026-11-29T23:08:38.9053460Z From https://github.com/davidpovarsky/anytype-swift
+2026-11-29T23:08:38.9056410Z  * branch              ad4c12f70bb6305d4482732a674ce799fc7f798c -> FETCH_HEAD
+2026-11-29T23:08:38.9111280Z ##[endgroup]
+2026-11-29T23:08:38.9112950Z ##[group]Determining the checkout info
+2026-11-29T23:08:38.9114020Z ##[endgroup]
+2026-11-29T23:08:38.9141680Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-11-29T23:08:38.9379830Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-29T23:08:38.9661720Z ##[group]Checking out the ref
+2026-11-29T23:08:38.9665850Z [command]/opt/homebrew/bin/git checkout --progress --force ad4c12f70bb6305d4482732a674ce799fc7f798c
+2026-11-29T23:08:40.1576860Z Updating files:  18% (4868/26618)
+2026-11-29T23:08:40.2209260Z Updating files:  19% (5058/26618)
+2026-11-29T23:08:40.2929370Z Updating files:  20% (5324/26618)
+2026-11-29T23:08:40.3590600Z Updating files:  21% (5590/26618)
+2026-11-29T23:08:40.4098000Z Updating files:  22% (5856/26618)
+2026-11-29T23:08:40.4660510Z Updating files:  23% (6123/26618)
+2026-11-29T23:08:40.5191630Z Updating files:  24% (6389/26618)
+2026-11-29T23:08:40.5815740Z Updating files:  25% (6655/26618)
+2026-11-29T23:08:40.7270250Z Updating files:  26% (6921/26618)
+2026-11-29T23:08:40.8328690Z Updating files:  27% (7187/26618)
+2026-11-29T23:08:40.9117040Z Updating files:  28% (7454/26618)
+2026-11-29T23:08:40.9875950Z Updating files:  29% (7720/26618)
+2026-11-29T23:08:41.0304500Z Updating files:  30% (7986/26618)
+2026-11-29T23:08:41.0561170Z Updating files:  30% (8137/26618)
+2026-11-29T23:08:41.1757470Z Updating files:  31% (8252/26618)
+2026-11-29T23:08:41.2429280Z Updating files:  32% (8518/26618)
+2026-11-29T23:08:41.3331800Z Updating files:  33% (8784/26618)
+2026-11-29T23:08:41.4124590Z Updating files:  34% (9051/26618)
+2026-11-29T23:08:41.5301780Z Updating files:  35% (9317/26618)
+2026-11-29T23:08:41.6313290Z Updating files:  36% (9583/26618)
+2026-11-29T23:08:41.7203800Z Updating files:  37% (9849/26618)
+2026-11-29T23:08:41.8082420Z Updating files:  38% (10115/26618)
+2026-11-29T23:08:41.9287380Z Updating files:  39% (10382/26618)
+2026-11-29T23:08:42.0322870Z Updating files:  40% (10648/26618)
+2026-11-29T23:08:42.0667610Z Updating files:  40% (10855/26618)
+2026-11-29T23:08:42.1738230Z Updating files:  41% (10914/26618)
+2026-11-29T23:08:42.2829710Z Updating files:  42% (11180/26618)
+2026-11-29T23:08:42.3630570Z Updating files:  43% (11446/26618)
+2026-11-29T23:08:42.4715960Z Updating files:  44% (11712/26618)
+2026-11-29T23:08:42.6240650Z Updating files:  45% (11979/26618)
+2026-11-29T23:08:42.9014980Z Updating files:  46% (12245/26618)
+2026-11-29T23:08:43.0188040Z Updating files:  47% (12511/26618)
+2026-11-29T23:08:43.0402240Z Updating files:  48% (12777/26618)
+2026-11-29T23:08:43.2787750Z Updating files:  48% (12823/26618)
+2026-11-29T23:08:43.5609470Z Updating files:  49% (13043/26618)
+2026-11-29T23:08:43.6463140Z Updating files:  50% (13309/26618)
+2026-11-29T23:08:44.0270510Z Updating files:  51% (13576/26618)
+2026-11-29T23:08:44.0397400Z Updating files:  52% (13842/26618)
+2026-11-29T23:08:44.3506880Z Updating files:  52% (13851/26618)
+2026-11-29T23:08:44.5996790Z Updating files:  53% (14108/26618)
+2026-11-29T23:08:44.7144920Z Updating files:  54% (14374/26618)
+2026-11-29T23:08:44.8369710Z Updating files:  55% (14640/26618)
+2026-11-29T23:08:45.0495620Z Updating files:  56% (14907/26618)
+2026-11-29T23:08:45.2066280Z Updating files:  56% (14938/26618)
+2026-11-29T23:08:45.3197650Z Updating files:  57% (15173/26618)
+2026-11-29T23:08:45.4503510Z Updating files:  58% (15439/26618)
+2026-11-29T23:08:45.7110790Z Updating files:  59% (15705/26618)
+2026-11-29T23:08:46.0543610Z Updating files:  60% (15971/26618)
+2026-11-29T23:08:46.0589060Z Updating files:  60% (16232/26618)
+2026-11-29T23:08:46.2093920Z Updating files:  61% (16237/26618)
+2026-11-29T23:08:46.2690040Z Updating files:  62% (16504/26618)
+2026-11-29T23:08:46.3412760Z Updating files:  63% (16770/26618)
+2026-11-29T23:08:46.4328530Z Updating files:  64% (17036/26618)
+2026-11-29T23:08:46.5320180Z Updating files:  65% (17302/26618)
+2026-11-29T23:08:46.5923880Z Updating files:  66% (17568/26618)
+2026-11-29T23:08:46.6882610Z Updating files:  67% (17835/26618)
+2026-11-29T23:08:46.7610680Z Updating files:  68% (18101/26618)
+2026-11-29T23:08:46.8024680Z Updating files:  69% (18367/26618)
+2026-11-29T23:08:46.8740390Z Updating files:  70% (18633/26618)
+2026-11-29T23:08:46.9433970Z Updating files:  71% (18899/26618)
+2026-11-29T23:08:47.0025930Z Updating files:  72% (19165/26618)
+2026-11-29T23:08:47.0301230Z Updating files:  73% (19432/26618)
+2026-11-29T23:08:47.1384200Z Updating files:  73% (19490/26618)
+2026-11-29T23:08:47.1893690Z Updating files:  74% (19698/26618)
+2026-11-29T23:08:47.2702800Z Updating files:  75% (19964/26618)
+2026-11-29T23:08:47.4386270Z Updating files:  76% (20230/26618)
+2026-11-29T23:08:47.5134740Z Updating files:  77% (20496/26618)
+2026-11-29T23:08:47.5679080Z Updating files:  78% (20763/26618)
+2026-11-29T23:08:47.6302960Z Updating files:  79% (21029/26618)
+2026-11-29T23:08:47.7555310Z Updating files:  80% (21295/26618)
+2026-11-29T23:08:47.8403050Z Updating files:  81% (21561/26618)
+2026-11-29T23:08:47.9197270Z Updating files:  82% (21827/26618)
+2026-11-29T23:08:48.0184640Z Updating files:  83% (22093/26618)
+2026-11-29T23:08:48.0310160Z Updating files:  84% (22360/26618)
+2026-11-29T23:08:48.1655230Z Updating files:  84% (22392/26618)
+2026-11-29T23:08:48.4391930Z Updating files:  85% (22626/26618)
+2026-11-29T23:08:48.5670920Z Updating files:  86% (22892/26618)
+2026-11-29T23:08:48.7565970Z Updating files:  87% (23158/26618)
+2026-11-29T23:08:48.8409390Z Updating files:  88% (23424/26618)
+2026-11-29T23:08:48.9336970Z Updating files:  89% (23691/26618)
+2026-11-29T23:08:48.9983240Z Updating files:  90% (23957/26618)
+2026-11-29T23:08:49.0298850Z Updating files:  91% (24223/26618)
+2026-11-29T23:08:49.0552340Z Updating files:  91% (24379/26618)
+2026-11-29T23:08:49.1328720Z Updating files:  92% (24489/26618)
+2026-11-29T23:08:49.2847020Z Updating files:  93% (24755/26618)
+2026-11-29T23:08:49.3593680Z Updating files:  94% (25021/26618)
+2026-11-29T23:08:49.4361060Z Updating files:  95% (25288/26618)
+2026-11-29T23:08:49.7860850Z Updating files:  96% (25554/26618)
+2026-11-29T23:08:49.8842870Z Updating files:  97% (25820/26618)
+2026-11-29T23:08:49.9505560Z Updating files:  98% (26086/26618)
+2026-11-29T23:08:50.0317380Z Updating files:  99% (26352/26618)
+2026-11-29T23:08:50.0952740Z Updating files:  99% (26529/26618)
+2026-11-29T23:08:50.0963990Z Updating files: 100% (26618/26618)
+2026-11-29T23:08:50.0966610Z Updating files: 100% (26618/26618), done.
+2026-11-29T23:08:50.1785950Z HEAD is now at ad4c12f7 Qualify current native outputs and continue the remaining UI recovery test
+2026-11-29T23:08:50.1912980Z ##[endgroup]
+2026-11-29T23:08:50.2685310Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-11-29T23:08:50.2839230Z ad4c12f70bb6305d4482732a674ce799fc7f798c
+2026-11-29T23:08:50.3006170Z ##[group]Removing auth
+2026-11-29T23:08:50.3084650Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T23:08:50.3336450Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T23:08:50.6806600Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T23:08:50.6972780Z http.https://github.com/.extraheader
+2026-11-29T23:08:50.7227010Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-29T23:08:50.7664470Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T23:08:51.0359060Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T23:08:51.0689440Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T23:08:51.3549340Z ##[endgroup]
+2026-11-29T23:08:51.5083070Z ##[group]Run actions/checkout@v4
+2026-11-29T23:08:51.5084090Z with:
+2026-11-29T23:08:51.5084630Z   repository: davidpovarsky/hanlin-ai
+2026-11-29T23:08:51.5085590Z   ref: 2aeabcff4035ae1c2b2171a884e977faea7005c5
+2026-11-29T23:08:51.5088130Z   path: build/any-current-hanlin-source
+2026-11-29T23:08:51.5088810Z   fetch-depth: 1
+2026-11-29T23:08:51.5126580Z   persist-credentials: false
+2026-11-29T23:08:51.5130270Z   sparse-checkout: Packages/HanlinAgentSDK
+Packages/HanlinPlatform
+Packages/HanlinPresentationSDK
+Packages/HanlinMiniAppsBridge
+
+2026-11-29T23:08:51.5135110Z   token: ***
+2026-11-29T23:08:51.5135780Z   ssh-strict: true
+2026-11-29T23:08:51.5136440Z   ssh-user: git
+2026-11-29T23:08:51.5137570Z   clean: true
+2026-11-29T23:08:51.5138230Z   sparse-checkout-cone-mode: true
+2026-11-29T23:08:51.5138930Z   fetch-tags: false
+2026-11-29T23:08:51.5139450Z   show-progress: true
+2026-11-29T23:08:51.5140090Z   lfs: false
+2026-11-29T23:08:51.5140580Z   submodules: false
+2026-11-29T23:08:51.5141940Z   set-safe-directory: true
+2026-11-29T23:08:51.5142400Z   allow-unsafe-pr-checkout: false
+2026-11-29T23:08:51.5142750Z env:
+2026-11-29T23:08:51.5143010Z   DEVELOPER_DIR: /Applications/Xcode_27.app/Contents/Developer
+2026-11-29T23:08:51.5143420Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-29T23:08:51.5143730Z   EXPECTED_SOURCE_SHA: ad4c12f70bb6305d4482732a674ce799fc7f798c
+2026-11-29T23:08:51.5144110Z ##[endgroup]
+2026-11-29T23:08:51.9348880Z Syncing repository: davidpovarsky/hanlin-ai
+2026-11-29T23:08:51.9366580Z ##[group]Getting Git version info
+2026-11-29T23:08:51.9380750Z Working directory is '/Users/runner/work/anytype-swift/anytype-swift/build/any-current-hanlin-source'
+2026-11-29T23:08:51.9393990Z [command]/opt/homebrew/bin/git version
+2026-11-29T23:08:51.9409150Z git version 2.56.1
+2026-11-29T23:08:51.9462600Z ##[endgroup]
+2026-11-29T23:08:51.9500710Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/aaf01901-9509-4feb-9c87-1e61ab5ce20f/.gitconfig'
+2026-11-29T23:08:51.9514080Z Temporarily overriding HOME='/Users/runner/work/_temp/aaf01901-9509-4feb-9c87-1e61ab5ce20f' before making global git config changes
+2026-11-29T23:08:51.9521670Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T23:08:51.9529490Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/anytype-swift/anytype-swift/build/any-current-hanlin-source
+2026-11-29T23:08:51.9689820Z ##[group]Initializing the repository
+2026-11-29T23:08:51.9751870Z [command]/opt/homebrew/bin/git init /Users/runner/work/anytype-swift/anytype-swift/build/any-current-hanlin-source
+2026-11-29T23:08:51.9853450Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-29T23:08:51.9868720Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-29T23:08:51.9872740Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-29T23:08:51.9875270Z hint: call:
+2026-11-29T23:08:51.9875670Z hint:
+2026-11-29T23:08:51.9880140Z hint: 	git config --global init.defaultBranch <name>
+2026-11-29T23:08:51.9881520Z hint:
+2026-11-29T23:08:51.9882380Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-29T23:08:51.9884110Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-29T23:08:51.9886270Z hint:
+2026-11-29T23:08:51.9887310Z hint: 	git branch -m <name>
+2026-11-29T23:08:51.9888390Z hint:
+2026-11-29T23:08:51.9889280Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-29T23:08:51.9891040Z Initialized empty Git repository in /Users/runner/work/anytype-swift/anytype-swift/build/any-current-hanlin-source/.git/
+2026-11-29T23:08:51.9907320Z [command]/opt/homebrew/bin/git remote add origin https://github.com/davidpovarsky/hanlin-ai
+2026-11-29T23:08:51.9909760Z ##[endgroup]
+2026-11-29T23:08:51.9910760Z ##[group]Disabling automatic garbage collection
+2026-11-29T23:08:51.9913320Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-11-29T23:08:51.9915830Z ##[endgroup]
+2026-11-29T23:08:51.9916730Z ##[group]Setting up auth
+2026-11-29T23:08:51.9917720Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T23:08:51.9921660Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T23:08:52.2011160Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T23:08:52.2349720Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T23:08:52.5865270Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T23:08:52.5911460Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T23:08:52.7924600Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-29T23:08:52.7956540Z ##[endgroup]
+2026-11-29T23:08:52.7959620Z ##[group]Fetching the repository
+2026-11-29T23:08:52.7981200Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 2aeabcff4035ae1c2b2171a884e977faea7005c5
+2026-11-29T23:08:54.7275460Z From https://github.com/davidpovarsky/hanlin-ai
+2026-11-29T23:08:54.7323210Z  * branch            2aeabcff4035ae1c2b2171a884e977faea7005c5 -> FETCH_HEAD
+2026-11-29T23:08:54.7426930Z ##[endgroup]
+2026-11-29T23:08:54.7430060Z ##[group]Determining the checkout info
+2026-11-29T23:08:54.7473330Z ##[endgroup]
+2026-11-29T23:08:54.7479280Z ##[group]Setting up sparse checkout
+2026-11-29T23:08:54.7483090Z [command]/opt/homebrew/bin/git sparse-checkout set Packages/HanlinAgentSDK Packages/HanlinPlatform Packages/HanlinPresentationSDK Packages/HanlinMiniAppsBridge
+2026-11-29T23:08:54.8013720Z ##[endgroup]
+2026-11-29T23:08:54.8015140Z ##[group]Checking out the ref
+2026-11-29T23:08:54.8022110Z [command]/opt/homebrew/bin/git checkout --progress --force 2aeabcff4035ae1c2b2171a884e977faea7005c5
+2026-11-29T23:08:56.8872330Z Updating files:   0% (1/1049)
+2026-11-29T23:08:56.8937460Z Updating files:   1% (11/1049)
+2026-11-29T23:08:56.8939460Z Updating files:   2% (21/1049)
+2026-11-29T23:08:56.8951420Z Updating files:   3% (32/1049)
+2026-11-29T23:08:56.8978530Z Updating files:   4% (42/1049)
+2026-11-29T23:08:56.8996310Z Updating files:   5% (53/1049)
+2026-11-29T23:08:56.9014990Z Updating files:   6% (63/1049)
+2026-11-29T23:08:56.9045710Z Updating files:   7% (74/1049)
+2026-11-29T23:08:56.9076860Z Updating files:   8% (84/1049)
+2026-11-29T23:08:56.9104230Z Updating files:   9% (95/1049)
+2026-11-29T23:08:56.9118850Z Updating files:  10% (105/1049)
+2026-11-29T23:08:56.9142980Z Updating files:  11% (116/1049)
+2026-11-29T23:08:56.9176630Z Updating files:  12% (126/1049)
+2026-11-29T23:08:56.9201450Z Updating files:  13% (137/1049)
+2026-11-29T23:08:56.9238580Z Updating files:  14% (147/1049)
+2026-11-29T23:08:56.9267650Z Updating files:  15% (158/1049)
+2026-11-29T23:08:56.9289980Z Updating files:  16% (168/1049)
+2026-11-29T23:08:56.9327380Z Updating files:  17% (179/1049)
+2026-11-29T23:08:56.9400080Z Updating files:  18% (189/1049)
+2026-11-29T23:08:56.9416550Z Updating files:  19% (200/1049)
+2026-11-29T23:08:56.9427460Z Updating files:  20% (210/1049)
+2026-11-29T23:08:56.9440600Z Updating files:  21% (221/1049)
+2026-11-29T23:08:56.9457100Z Updating files:  22% (231/1049)
+2026-11-29T23:08:56.9470580Z Updating files:  23% (242/1049)
+2026-11-29T23:08:56.9489390Z Updating files:  24% (252/1049)
+2026-11-29T23:08:56.9512840Z Updating files:  25% (263/1049)
+2026-11-29T23:08:56.9553090Z Updating files:  26% (273/1049)
+2026-11-29T23:08:56.9574130Z Updating files:  27% (284/1049)
+2026-11-29T23:08:56.9587990Z Updating files:  28% (294/1049)
+2026-11-29T23:08:56.9601850Z Updating files:  29% (305/1049)
+2026-11-29T23:08:56.9618010Z Updating files:  30% (315/1049)
+2026-11-29T23:08:56.9664490Z Updating files:  31% (326/1049)
+2026-11-29T23:08:56.9717990Z Updating files:  32% (336/1049)
+2026-11-29T23:08:56.9741900Z Updating files:  33% (347/1049)
+2026-11-29T23:08:56.9763990Z Updating files:  34% (357/1049)
+2026-11-29T23:08:56.9767580Z Updating files:  35% (368/1049)
+2026-11-29T23:08:56.9785230Z Updating files:  36% (378/1049)
+2026-11-29T23:08:56.9805670Z Updating files:  37% (389/1049)
+2026-11-29T23:08:56.9812240Z Updating files:  38% (399/1049)
+2026-11-29T23:08:56.9833190Z Updating files:  39% (410/1049)
+2026-11-29T23:08:56.9853260Z Updating files:  40% (420/1049)
+2026-11-29T23:08:56.9870210Z Updating files:  41% (431/1049)
+2026-11-29T23:08:56.9883500Z Updating files:  42% (441/1049)
+2026-11-29T23:08:56.9905500Z Updating files:  43% (452/1049)
+2026-11-29T23:08:57.0116290Z Updating files:  44% (462/1049)
+2026-11-29T23:08:57.0195290Z Updating files:  45% (473/1049)
+2026-11-29T23:08:57.0269720Z Updating files:  46% (483/1049)
+2026-11-29T23:08:57.0291430Z Updating files:  47% (494/1049)
+2026-11-29T23:08:57.0317530Z Updating files:  48% (504/1049)
+2026-11-29T23:08:57.0350970Z Updating files:  49% (515/1049)
+2026-11-29T23:08:57.0384570Z Updating files:  50% (525/1049)
+2026-11-29T23:08:57.0408970Z Updating files:  51% (535/1049)
+2026-11-29T23:08:57.0455540Z Updating files:  52% (546/1049)
+2026-11-29T23:08:57.0506550Z Updating files:  53% (556/1049)
+2026-11-29T23:08:57.0507140Z Updating files:  54% (567/1049)
+2026-11-29T23:08:57.0527130Z Updating files:  55% (577/1049)
+2026-11-29T23:08:57.0535710Z Updating files:  56% (588/1049)
+2026-11-29T23:08:57.0569460Z Updating files:  57% (598/1049)
+2026-11-29T23:08:57.0599640Z Updating files:  58% (609/1049)
+2026-11-29T23:08:57.0626520Z Updating files:  59% (619/1049)
+2026-11-29T23:08:57.0658140Z Updating files:  60% (630/1049)
+2026-11-29T23:08:57.0898930Z Updating files:  61% (640/1049)
+2026-11-29T23:08:57.0912060Z Updating files:  62% (651/1049)
+2026-11-29T23:08:57.0926090Z Updating files:  63% (661/1049)
+2026-11-29T23:08:57.0937950Z Updating files:  64% (672/1049)
+2026-11-29T23:08:57.0954090Z Updating files:  65% (682/1049)
+2026-11-29T23:08:57.0978260Z Updating files:  66% (693/1049)
+2026-11-29T23:08:57.1021040Z Updating files:  67% (703/1049)
+2026-11-29T23:08:57.1045450Z Updating files:  68% (714/1049)
+2026-11-29T23:08:57.1158430Z Updating files:  69% (724/1049)
+2026-11-29T23:08:57.1244210Z Updating files:  70% (735/1049)
+2026-11-29T23:08:57.1255950Z Updating files:  71% (745/1049)
+2026-11-29T23:08:57.1323690Z Updating files:  72% (756/1049)
+2026-11-29T23:08:57.1353590Z Updating files:  73% (766/1049)
+2026-11-29T23:08:57.1407060Z Updating files:  74% (777/1049)
+2026-11-29T23:08:57.1477760Z Updating files:  75% (787/1049)
+2026-11-29T23:08:57.1539370Z Updating files:  76% (798/1049)
+2026-11-29T23:08:57.1566540Z Updating files:  77% (808/1049)
+2026-11-29T23:08:57.1593240Z Updating files:  78% (819/1049)
+2026-11-29T23:08:57.1631270Z Updating files:  79% (829/1049)
+2026-11-29T23:08:57.1715230Z Updating files:  80% (840/1049)
+2026-11-29T23:08:57.1767960Z Updating files:  81% (850/1049)
+2026-11-29T23:08:57.1803060Z Updating files:  82% (861/1049)
+2026-11-29T23:08:57.1833840Z Updating files:  83% (871/1049)
+2026-11-29T23:08:57.1929730Z Updating files:  84% (882/1049)
+2026-11-29T23:08:57.1935690Z Updating files:  85% (892/1049)
+2026-11-29T23:08:57.1984310Z Updating files:  86% (903/1049)
+2026-11-29T23:08:57.2046310Z Updating files:  87% (913/1049)
+2026-11-29T23:08:57.2078770Z Updating files:  88% (924/1049)
+2026-11-29T23:08:57.2140650Z Updating files:  89% (934/1049)
+2026-11-29T23:08:57.2170570Z Updating files:  90% (945/1049)
+2026-11-29T23:08:57.2201350Z Updating files:  91% (955/1049)
+2026-11-29T23:08:57.2300200Z Updating files:  92% (966/1049)
+2026-11-29T23:08:57.2337980Z Updating files:  93% (976/1049)
+2026-11-29T23:08:57.2379930Z Updating files:  94% (987/1049)
+2026-11-29T23:08:57.2427010Z Updating files:  95% (997/1049)
+2026-11-29T23:08:57.2464140Z Updating files:  96% (1008/1049)
+2026-11-29T23:08:57.2592830Z Updating files:  97% (1018/1049)
+2026-11-29T23:08:57.2623910Z Updating files:  98% (1029/1049)
+2026-11-29T23:08:57.2687900Z Updating files:  99% (1039/1049)
+2026-11-29T23:08:57.2688620Z Updating files: 100% (1049/1049)
+2026-11-29T23:08:57.2689590Z Updating files: 100% (1049/1049), done.
+2026-11-29T23:08:57.3219110Z HEAD is now at 2aeabcf Fix original Host proof sibling imports in composed acceptance
+2026-11-29T23:08:57.3238370Z ##[endgroup]
+2026-11-29T23:08:57.3445830Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-11-29T23:08:57.3649400Z 2aeabcff4035ae1c2b2171a884e977faea7005c5
+2026-11-29T23:08:57.3723220Z ##[group]Removing auth
+2026-11-29T23:08:57.3724790Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T23:08:57.3880540Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T23:08:57.6005640Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T23:08:57.6148710Z http.https://github.com/.extraheader
+2026-11-29T23:08:57.6163500Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-29T23:08:57.6335810Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T23:08:57.7876450Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T23:08:57.8002140Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T23:08:58.0038380Z ##[endgroup]
+2026-11-29T23:08:58.0475470Z ##[group]Run actions/setup-python@v5
+2026-11-29T23:08:58.0475830Z with:
+2026-11-29T23:08:58.0476040Z   python-version: 3.12
+2026-11-29T23:08:58.0476330Z   architecture: arm64
+2026-11-29T23:08:58.0476520Z   check-latest: false
+2026-11-29T23:08:58.0479120Z   token: ***
+2026-11-29T23:08:58.0479390Z   update-environment: true
+2026-11-29T23:08:58.0479660Z   allow-prereleases: false
+2026-11-29T23:08:58.0479900Z   freethreaded: false
+2026-11-29T23:08:58.0480100Z env:
+2026-11-29T23:08:58.0481200Z   DEVELOPER_DIR: /Applications/Xcode_27.app/Contents/Developer
+2026-11-29T23:08:58.0482260Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-29T23:08:58.0482940Z   EXPECTED_SOURCE_SHA: ad4c12f70bb6305d4482732a674ce799fc7f798c
+2026-11-29T23:08:58.0483640Z ##[endgroup]
+2026-11-29T23:08:58.3395240Z ##[group]Installed versions
+2026-11-29T23:08:58.3483550Z (node:1935) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-29T23:08:58.3496660Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-29T23:08:58.3497170Z Successfully set up CPython (3.12.10)
+2026-11-29T23:08:58.3498230Z ##[endgroup]
+2026-11-29T23:08:58.3611820Z ##[group]Run python3 -B Tools/CurrentAnySwiftAcceptance/run_current_swift.py \
+2026-11-29T23:08:58.3612600Z [36;1mpython3 -B Tools/CurrentAnySwiftAcceptance/run_current_swift.py \[0m
+2026-11-29T23:08:58.3613930Z [36;1m  --root "$GITHUB_WORKSPACE" \[0m
+2026-11-29T23:08:58.3614460Z [36;1m  --hanlin-source "$GITHUB_WORKSPACE/build/any-current-hanlin-source" \[0m
+2026-11-29T23:08:58.3614830Z [36;1m  --source-sha "$EXPECTED_SOURCE_SHA"[0m
+2026-11-29T23:08:58.3815300Z shell: /bin/bash -e {0}
+2026-11-29T23:08:58.3815580Z env:
+2026-11-29T23:08:58.3815870Z   DEVELOPER_DIR: /Applications/Xcode_27.app/Contents/Developer
+2026-11-29T23:08:58.3816220Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-29T23:08:58.3816520Z   EXPECTED_SOURCE_SHA: ad4c12f70bb6305d4482732a674ce799fc7f798c
+2026-11-29T23:08:58.3817060Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-29T23:08:58.3817570Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-11-29T23:08:58.3818170Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-29T23:08:58.3818710Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-29T23:08:58.3846050Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-29T23:08:58.3848030Z ##[endgroup]
+2026-11-29T23:08:59.0130240Z {"phase": "FRESH_ADMISSION", "freeBytes": 47628935168, "requiredBytes": 28454158336, "evidence": "/Users/runner/work/anytype-swift/anytype-swift/build/current-any-swift-46321639456-1", "work": "/Users/runner/work/_temp/pinkha-current-any-swift-46321639456-1"}
+2026-11-29T23:20:39.2811750Z {"status": "PASS_CURRENT_ANY_SWIFT_PACKAGES_1_PLUS_ORIGINAL_HOST_ENGINE8_AND_MINI13", "actualMethods": 1, "reusedMethods": 21, "qualifiedMethods": 22, "receipt": "/Users/runner/work/anytype-swift/anytype-swift/build/current-any-swift-46321639456-1/receipt.original.json", "allKnownGroupsClosed": true}
+2026-11-29T23:20:39.2824550Z Traceback (most recent call last):
+2026-11-29T23:20:39.2894700Z   File "/Users/runner/work/anytype-swift/anytype-swift/Tools/CurrentAnySwiftAcceptance/run_current_swift.py", line 1028, in <module>
+2026-11-29T23:20:39.2909470Z     main()
+2026-11-29T23:20:39.2910630Z   File "/Users/runner/work/anytype-swift/anytype-swift/Tools/CurrentAnySwiftAcceptance/run_current_swift.py", line 1024, in main
+2026-11-29T23:20:39.2912890Z     require(receipt["status"] == expected, "original phase did not pass")
+2026-11-29T23:20:39.3554070Z   File "/Users/runner/work/anytype-swift/anytype-swift/Tools/CurrentAnySwiftAcceptance/run_current_swift.py", line 41, in require
+2026-11-29T23:20:39.3657900Z     raise ValueError(message)
+2026-11-29T23:20:39.3759420Z ValueError: original phase did not pass
+2026-11-29T23:20:39.3911250Z ##[error]Process completed with exit code 1.
+2026-11-29T23:20:39.4394370Z ##[group]Run actions/upload-artifact@v4
+2026-11-29T23:20:39.4394720Z with:
+2026-11-29T23:20:39.4395130Z   name: Pinkha-Current-Any-Swift-22-ad4c12f70bb6305d4482732a674ce799fc7f798c-46321639456-1
+2026-11-29T23:20:39.4395660Z   path: build/current-any-swift-46321639456-1/
+2026-11-29T23:20:39.4395920Z   retention-days: 14
+2026-11-29T23:20:39.4396150Z   if-no-files-found: error
+2026-11-29T23:20:39.4396400Z   compression-level: 6
+2026-11-29T23:20:39.4396630Z   overwrite: false
+2026-11-29T23:20:39.4396820Z   include-hidden-files: false
+2026-11-29T23:20:39.4397070Z env:
+2026-11-29T23:20:39.4397340Z   DEVELOPER_DIR: /Applications/Xcode_27.app/Contents/Developer
+2026-11-29T23:20:39.4397670Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-29T23:20:39.4398010Z   EXPECTED_SOURCE_SHA: ad4c12f70bb6305d4482732a674ce799fc7f798c
+2026-11-29T23:20:39.4398370Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-29T23:20:39.4398890Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-11-29T23:20:39.4399390Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-29T23:20:39.4399840Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-29T23:20:39.4400330Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-11-29T23:20:39.4400680Z ##[endgroup]
+2026-11-29T23:20:40.4197980Z (node:28707) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-29T23:20:40.4395110Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-29T23:20:40.5084470Z With the provided path, there will be 202 files uploaded
+2026-11-29T23:20:40.5085050Z Artifact name is valid!
+2026-11-29T23:20:40.5085330Z Root directory input is valid!
+2026-11-29T23:20:40.7604050Z Beginning upload of artifact content to blob storage
+2026-11-29T23:20:41.1859600Z (node:28707) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-29T23:20:41.3647330Z Uploaded bytes 1590470
+2026-11-29T23:20:41.4227500Z Finished uploading artifact content to blob storage!
+2026-11-29T23:20:41.4328040Z SHA256 digest of uploaded artifact zip is 40f858bdc15b7b834e1854a20f8bc026d58188c5212539924e80298c861b7254
+2026-11-29T23:20:41.4429970Z Finalizing artifact upload
+2026-11-29T23:20:41.7806740Z Artifact Pinkha-Current-Any-Swift-22-ad4c12f70bb6305d4482732a674ce799fc7f798c-46321639456-1.zip successfully finalized. Artifact ID 15334443300
+2026-11-29T23:20:41.7912070Z Artifact Pinkha-Current-Any-Swift-22-ad4c12f70bb6305d4482732a674ce799fc7f798c-46321639456-1 has been successfully uploaded! Final size is 1590470 bytes. Artifact ID is 15334443300
+2026-11-29T23:20:41.8012520Z Artifact download URL: https://github.com/davidpovarsky/anytype-swift/actions/runs/46321639456/artifacts/15334443300
+2026-11-29T23:20:41.8403520Z Post job cleanup.
+2026-11-29T23:20:42.1509810Z [command]/opt/homebrew/bin/git version
+2026-11-29T23:20:42.1609880Z git version 2.56.1
+2026-11-29T23:20:42.1648460Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/9f29624f-0325-4cc9-bde9-bb0159c8e523/.gitconfig'
+2026-11-29T23:20:42.1649560Z Temporarily overriding HOME='/Users/runner/work/_temp/9f29624f-0325-4cc9-bde9-bb0159c8e523' before making global git config changes
+2026-11-29T23:20:42.1650440Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T23:20:42.1652120Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/anytype-swift/anytype-swift/build/any-current-hanlin-source
+2026-11-29T23:20:42.1772020Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T23:20:42.1898090Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T23:20:42.4473630Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T23:20:42.4775680Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T23:20:42.7466250Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T23:20:42.7774170Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T23:20:43.0152000Z Post job cleanup.
+2026-11-29T23:20:43.3414660Z [command]/opt/homebrew/bin/git version
+2026-11-29T23:20:43.3515010Z git version 2.56.1
+2026-11-29T23:20:43.4190460Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/8707692c-500d-4301-ada3-2cf93d928002/.gitconfig'
+2026-11-29T23:20:43.4329340Z Temporarily overriding HOME='/Users/runner/work/_temp/8707692c-500d-4301-ada3-2cf93d928002' before making global git config changes
+2026-11-29T23:20:43.4432580Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T23:20:43.4548570Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/anytype-swift/anytype-swift
+2026-11-29T23:20:43.5223280Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T23:20:43.5530090Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T23:20:43.7640970Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T23:20:43.7914040Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T23:20:44.0476710Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T23:20:44.0786010Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T23:20:44.3655240Z Cleaning up orphan processes
+2026-11-29T23:20:54.1336620Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

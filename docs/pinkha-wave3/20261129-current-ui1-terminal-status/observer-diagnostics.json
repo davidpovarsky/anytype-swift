@@ -1,0 +1,27 @@
+{
+  "schema": "pinkha-current-ui1-original-observer-diagnostics-v1",
+  "firstQualificationSourceSHA256": "8dc8085f97639c9b3c8e628a17bab1df409947ceff5ad55e1ac77875f3cb7932",
+  "correctedQualificationSourceSHA256": "fb1b606b88840549edc00aca09a19c584b603085208cdaf36538ef468f2e2034",
+  "firstQualificationProvider": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_569d840bfa38474abd048bd4df64836e/qualify_original_ui1.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_569d840bfa38474abd048bd4df64836e/qualify_original_ui1.py\", line 61, in <module>\n    check(len(body)==row[\"bytes\"] and sha(body)==row[\"sha256\"] and blob(body)==row[\"gitBlob\"],\"control body:\"+path)\n                                                                               ~~~^^^^^^^^^^^\nKeyError: 'gitBlob'",
+    "duration": 0.19,
+    "returncode": 1,
+    "hub_request_id": "hreq_55989a04ea814f70"
+  },
+  "archiveRelay": {
+    "attemptedChunkBytes": 420000,
+    "parseErrors": 4,
+    "sourceUnchanged": true,
+    "newNetworkDownload": false
+  },
+  "candidateOrOriginalChanged": false
+}

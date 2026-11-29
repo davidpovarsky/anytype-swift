@@ -1019,7 +1019,9 @@ def main():
                "mountedMiniAppDrainAcceptance": "NOT_RUN",
                "nativeArtifactOrAppAcceptance": "NOT_RUN"}
     execute(args, spec, receipt)
-    expected = ("PASS_CURRENT_ANY_SWIFT_PACKAGES_9_PLUS_ORIGINAL_MINI13"
+    expected = ("PASS_CURRENT_ANY_SWIFT_PACKAGES_1_PLUS_ORIGINAL_HOST_ENGINE8_AND_MINI13"
+                if spec.get("reuseHostEngine8") else
+                "PASS_CURRENT_ANY_SWIFT_PACKAGES_9_PLUS_ORIGINAL_MINI13"
                 if spec.get("reuseMini13") else "PASS_CURRENT_ANY_SWIFT_PACKAGES_22")
     require(receipt["status"] == expected, "original phase did not pass")
 

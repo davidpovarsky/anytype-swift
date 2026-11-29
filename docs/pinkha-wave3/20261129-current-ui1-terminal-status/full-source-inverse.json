@@ -1,0 +1,29 @@
+{
+  "schema": "pinkha-whole-source-one-splice-inverse-v1",
+  "repository": "davidpovarsky/anytype-swift",
+  "baseCommit": "ad4c12f70bb6305d4482732a674ce799fc7f798c",
+  "baseTree": "e1feba15faed58e1caa97cd5dcfdc467e8ef317c",
+  "path": "Tools/CurrentAnySwiftAcceptance/run_current_swift.py",
+  "mode": "100644",
+  "before": {
+    "bytes": 60855,
+    "sha256": "bd5a29c0bfe618f1cd0e12d92a58a3ba58d9db6ad6504d32b1570ab2aa2865a3",
+    "gitBlob": "565fc404dd974ad6d0d80d5d07d7a29d2a4bcff1"
+  },
+  "after": {
+    "bytes": 60998,
+    "sha256": "c11357b7bd51e512a970ca6fde72488b9a8b0d7225f8dfe3bbd8e333a43776f0",
+    "gitBlob": "06e8a95952b806921e6deb204ee75938b7384deb"
+  },
+  "operations": [
+    {
+      "before": "    expected = (\"PASS_CURRENT_ANY_SWIFT_PACKAGES_9_PLUS_ORIGINAL_MINI13\"\n                if spec.get(\"reuseMini13\") else \"PASS_CURRENT_ANY_SWIFT_PACKAGES_22\")",
+      "after": "    expected = (\"PASS_CURRENT_ANY_SWIFT_PACKAGES_1_PLUS_ORIGINAL_HOST_ENGINE8_AND_MINI13\"\n                if spec.get(\"reuseHostEngine8\") else\n                \"PASS_CURRENT_ANY_SWIFT_PACKAGES_9_PLUS_ORIGINAL_MINI13\"\n                if spec.get(\"reuseMini13\") else \"PASS_CURRENT_ANY_SWIFT_PACKAGES_22\")",
+      "beforeOffset": 60582,
+      "afterOffset": 60582
+    }
+  ],
+  "wholeForwardMatches": true,
+  "wholeReverseMatches": true,
+  "sourceScope": "main() expected success literal selection only; execute, all validations, receipt construction, commands, source/dependency gates and test selectors unchanged"
+}

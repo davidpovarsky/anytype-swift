@@ -1,0 +1,105 @@
+{
+  "schema": "pinkha-current-ui1-terminal-correction-handoff-v1",
+  "status": "READY_FOR_ROOT_SOURCE_PUBLICATION_NO_ACCEPTANCE_REPLAY_NEEDED",
+  "repository": "davidpovarsky/anytype-swift",
+  "sourceBaseCommit": "ad4c12f70bb6305d4482732a674ce799fc7f798c",
+  "sourceBaseTree": "e1feba15faed58e1caa97cd5dcfdc467e8ef317c",
+  "sourceIndex": {
+    "path": "docs/pinkha-wave3/20261129-current-ui1-terminal-status/source-index.json",
+    "gitBlob": "690f0a3e330215bed1f7c107ea84e2ff56bc609b",
+    "bytes": 6275,
+    "sha256": "35b2ae710144093d5378af1dffe0298d529fcddf4780d02bc6f13c1b735e1f34"
+  },
+  "operationalChange": {
+    "path": "Tools/CurrentAnySwiftAcceptance/run_current_swift.py",
+    "gitBlob": "06e8a95952b806921e6deb204ee75938b7384deb",
+    "bytes": 60998,
+    "sha256": "c11357b7bd51e512a970ca6fde72488b9a8b0d7225f8dfe3bbd8e333a43776f0",
+    "mode": "100644",
+    "primaryWholeReadback": "PASS"
+  },
+  "inverse": {
+    "path": "docs/pinkha-wave3/20261129-current-ui1-terminal-status/full-source-inverse.json",
+    "gitBlob": "2dc47410802bbbfc6a7503982ad2c35b34f7af10",
+    "bytes": 1518,
+    "sha256": "3e6fe215200ec2f57e54ae522a005d19390c3bf173423054b6b6e881c2345077",
+    "mode": "100644",
+    "primaryWholeReadback": "PASS"
+  },
+  "proof": {
+    "path": "docs/pinkha-wave3/20261129-current-ui1-terminal-status/source-proof.json",
+    "gitBlob": "8b331139138237510d781ad18ffc807db22bf29e",
+    "bytes": 3708,
+    "sha256": "a1aef947e754956c1772abcd8d762bb3459f845c4c992224e9faa4b2f8ba3d6d",
+    "mode": "100644",
+    "primaryWholeReadback": "PASS"
+  },
+  "qualification": {
+    "path": "docs/pinkha-wave3/20261129-current-ui1-terminal-status/qualification.original.json",
+    "gitBlob": "1f865addbeea3c08d6df6d8129443005caec8ae8",
+    "bytes": 11865,
+    "sha256": "d329ebf109565b1cad976e3d93def47abe9ef499245ad27da9ceb86a5f5ffd0a",
+    "mode": "100644",
+    "primaryWholeReadback": "PASS"
+  },
+  "originalArchive": {
+    "path": "docs/pinkha-wave3/20261129-current-ui1-terminal-status/artifact.original.zip",
+    "mode": "100644",
+    "bytes": 1590470,
+    "sha256": "40f858bdc15b7b834e1854a20f8bc026d58188c5212539924e80298c861b7254",
+    "gitBlob": "b7496dcc36d7e7e3fba453e70eb527c76d764199",
+    "primaryWholeReadback": "PASS_VIA_ORIGINAL_OWNED_GH_JSON_READER"
+  },
+  "cause": "main() line 1024 retains only the old nine/fresh22 expected statuses. execute() already performed and preserved the strict one-fresh-plus21-reused PASS, then main rejected that new status. One explicit expected branch is added; no actual validation is weakened.",
+  "acceptance": {
+    "runID": "46321639456",
+    "attempt": 1,
+    "jobID": "141530875822",
+    "sourceCommit": "ad4c12f70bb6305d4482732a674ce799fc7f798c",
+    "workflowConclusion": "failure",
+    "processExitCode": 1,
+    "phaseReceiptStatus": "PASS_CURRENT_ANY_SWIFT_PACKAGES_1_PLUS_ORIGINAL_HOST_ENGINE8_AND_MINI13",
+    "actualFreshMethods": 1,
+    "reusedMethods": 21,
+    "qualifiedMethods": 22,
+    "currentOwnerGroups": 34,
+    "allKnownGroupsClosed": true,
+    "actualUI1CompileSeconds": 222.78,
+    "actualUI1TestSeconds": 0.027,
+    "originalMini13RunID": "46310093384",
+    "originalHost7Engine1RunID": "46315975604",
+    "allThreeOriginalAggregatesPreserved": true,
+    "sourceRuntimeDependencyJoins": "PASS"
+  },
+  "sourceVerification": {
+    "wholeForwardInverse": true,
+    "sourceSplices": 1,
+    "addedBytes": 143,
+    "unchangedWholeDeclarations": 22,
+    "changedMainStatements": 1,
+    "staticAST": "PASS",
+    "sourceImportCompilerTestsInvoked": false
+  },
+  "limits": {
+    "actualUIKit": "NOT_RUN",
+    "mountedMiniAppDrain": "NOT_RUN",
+    "nativeHTTP": "NOT_RUN",
+    "App": "NOT_RUN",
+    "fullAppMain56": "NOT_CLAIMED"
+  },
+  "custody": {
+    "oracleRoot": "/var/lib/pinkha-any-ui1-ad4-failure-intake-20261129-1",
+    "originalArchiveDownloadedOnce": true,
+    "all202OriginalsWholeHashAndCRCVerified": true,
+    "artifactRelayUsedOnlyTheAlreadyRetainedArchive": true,
+    "GitBinaryReadback": "One original-owned gh API read of the newly created binary blob because UTF8-only connector readers correctly refused ZIP bytes; exact size/SHA/Git joined and owned group positively absent.",
+    "observerFailures": "Initial optional gitBlob-row assumption and oversized read-only relay responses retained as diagnostics; no source or original evidence changed."
+  },
+  "actionsPerformed": {
+    "blobsCreatedOnly": true,
+    "treeCommitRefMutation": false,
+    "dispatch": false,
+    "testReplay": false
+  },
+  "recommendedNextAction": "Root may publish the one caller block and evidence. Do not rerun any of these 22 methods merely to turn the original workflow green. Future mounted/native/App acceptance remains separately pending."
+}

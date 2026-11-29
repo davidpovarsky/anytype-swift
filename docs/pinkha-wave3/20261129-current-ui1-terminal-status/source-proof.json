@@ -1,0 +1,108 @@
+{
+  "schema": "pinkha-current-ui1-terminal-expectation-proof-v1",
+  "repository": "davidpovarsky/anytype-swift",
+  "baseCommit": "ad4c12f70bb6305d4482732a674ce799fc7f798c",
+  "baseTree": "e1feba15faed58e1caa97cd5dcfdc467e8ef317c",
+  "changedSource": "Tools/CurrentAnySwiftAcceptance/run_current_swift.py",
+  "before": {
+    "bytes": 60855,
+    "sha256": "bd5a29c0bfe618f1cd0e12d92a58a3ba58d9db6ad6504d32b1570ab2aa2865a3",
+    "gitBlob": "565fc404dd974ad6d0d80d5d07d7a29d2a4bcff1"
+  },
+  "after": {
+    "bytes": 60998,
+    "sha256": "c11357b7bd51e512a970ca6fde72488b9a8b0d7225f8dfe3bbd8e333a43776f0",
+    "gitBlob": "06e8a95952b806921e6deb204ee75938b7384deb"
+  },
+  "mode": "100644",
+  "operations": 1,
+  "byteDelta": 143,
+  "wholeForwardVerified": true,
+  "wholeInverseVerified": true,
+  "staticParse": {
+    "status": "PASS_STATIC_ONLY",
+    "sourceParsed": true,
+    "changedDeclaration": "main",
+    "changedStatement": "expected assignment only",
+    "unchangedDeclarations": [
+      "Budget",
+      "Owner",
+      "allocated",
+      "decode",
+      "digest",
+      "execute",
+      "git_blob",
+      "load_module",
+      "pins",
+      "qualify_original_host_engine8",
+      "qualify_original_mini13",
+      "qualify_resolution",
+      "qualify_xctest",
+      "require",
+      "seed_resolution_lock",
+      "source_admission",
+      "swift_args",
+      "tracked_guard",
+      "unique",
+      "verify_sdk",
+      "whole",
+      "write"
+    ],
+    "unchangedDeclarationCount": 22,
+    "sourceImportOrExecution": false,
+    "children": 0
+  },
+  "oldExpectedStatus": "PASS_CURRENT_ANY_SWIFT_PACKAGES_9_PLUS_ORIGINAL_MINI13",
+  "actualRecordedReceiptStatus": "PASS_CURRENT_ANY_SWIFT_PACKAGES_1_PLUS_ORIGINAL_HOST_ENGINE8_AND_MINI13",
+  "newExpectedBranches": [
+    {
+      "condition": "spec.reuseHostEngine8",
+      "status": "PASS_CURRENT_ANY_SWIFT_PACKAGES_1_PLUS_ORIGINAL_HOST_ENGINE8_AND_MINI13"
+    },
+    {
+      "condition": "otherwise spec.reuseMini13",
+      "status": "PASS_CURRENT_ANY_SWIFT_PACKAGES_9_PLUS_ORIGINAL_MINI13"
+    },
+    {
+      "condition": "otherwise",
+      "status": "PASS_CURRENT_ANY_SWIFT_PACKAGES_22"
+    }
+  ],
+  "unchanged": [
+    "execute() whole body",
+    "all dependency/source/reuse/test/event/closure validators",
+    "all selectors and test sources",
+    "all source inputs and module roots",
+    "original receipt and count semantics",
+    "all commands, owner, deadlines and resources",
+    "all workflows"
+  ],
+  "actualAcceptance": {
+    "fresh": 1,
+    "reused": 21,
+    "qualified": 22,
+    "runID": "46321639456",
+    "jobID": "141530875822",
+    "sourceCommit": "ad4c12f70bb6305d4482732a674ce799fc7f798c",
+    "qualification": {
+      "path": "/var/lib/pinkha-any-ui1-ad4-failure-intake-20261129-1/qualification.original.json",
+      "bytes": 11865,
+      "sha256": "d329ebf109565b1cad976e3d93def47abe9ef499245ad27da9ceb86a5f5ffd0a"
+    },
+    "processExit": 1,
+    "workflowConclusion": "failure",
+    "workflowFailurePreserved": true
+  },
+  "noRuntimeReplay": true,
+  "noCandidateExecution": true,
+  "scopeLimits": {
+    "actualUIKit": "NOT_RUN",
+    "mountedMiniAppDrain": "NOT_RUN",
+    "nativeHTTP": "NOT_RUN",
+    "App": "NOT_RUN"
+  },
+  "reviewerDiagnostic": {
+    "initialQualification": "The independent observer assumed every retained control row contained gitBlob; a bytes/SHA-only row raised KeyError. Observer corrected to check Git identity when declared. The complete SHA/size checks remained. Original failed observer and output retained.",
+    "archiveRelay": "The first four large read-only data relay responses were truncated; repeated local reads used smaller fixed chunks. No second GitHub artifact download and no archive change."
+  }
+}
