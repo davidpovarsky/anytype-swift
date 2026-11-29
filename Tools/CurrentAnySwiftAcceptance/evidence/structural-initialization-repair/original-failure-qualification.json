@@ -1,0 +1,1275 @@
+{
+  "schema": "pinkha-swift22-53f-original-failure-qualification-v1",
+  "status": "ACTUAL_FAIL_COMPILATION_ZERO_TESTS",
+  "runID": 46307882763,
+  "attempt": 1,
+  "jobID": 141487322802,
+  "source": "53f45c31a7d2795b91bc965604af271d7105cff5",
+  "artifact": {
+    "id": 15329310456,
+    "bytes": 338715,
+    "sha256": "dd3da9caef078f6442fbd54b43d52d8895f01db0e5d2dd51d591fc0e487ae037",
+    "canonicalPath": "/var/lib/pinkha-any-swift22-53f-failure-intake-20261129-1/artifact.original.zip",
+    "wholeOriginalMembers": 178,
+    "wholeInflatedBytes": 2240162,
+    "allMemberCRCAndWholeSHA256Verified": true
+  },
+  "intake": {
+    "receiptPath": "/var/lib/pinkha-any-swift22-53f-failure-intake-20261129-1/receipt.original.json",
+    "bytes": 95343,
+    "sha256": "99233a8d2c7f41ad9851a1ce9288cd5b5034dcd9bacc216a1a85720e315aa084",
+    "status": "PASS",
+    "oneNetworkAttempt": true,
+    "durationSeconds": 1.8341504102572799,
+    "ownedGroupStatus": "ABSENT_ESRCH",
+    "ownedAllocatedBytesBeforeReceipt": 524288,
+    "controlSHA256": "c277033d4e175fbfd8d98b32649639350b64ebe96b3e7558940c40799c04c82b",
+    "preservedOriginalOwnerSHA256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a",
+    "exactPredecessorInverseOperations": [
+      {
+        "offset": 133,
+        "before": "/var/lib/pinkha-any-swift22-a08-failure-intake-20261129-1",
+        "after": "/var/lib/pinkha-any-swift22-53f-failure-intake-20261129-1"
+      },
+      {
+        "offset": 193,
+        "before": "EXPECTED_BYTES=210806",
+        "after": "EXPECTED_BYTES=338715"
+      },
+      {
+        "offset": 215,
+        "before": "EXPECTED_SHA=\"0e0e154e79c023fbf804c9e699c9ad426600e3ccfbc1fe0549841bf92f9973b8\"",
+        "after": "EXPECTED_SHA=\"dd3da9caef078f6442fbd54b43d52d8895f01db0e5d2dd51d591fc0e487ae037\""
+      },
+      {
+        "offset": 67737,
+        "before": "\"run\":46303989921",
+        "after": "\"run\":46307882763"
+      },
+      {
+        "offset": 67755,
+        "before": "\"artifact\":15327361366",
+        "after": "\"artifact\":15329310456"
+      },
+      {
+        "offset": 67778,
+        "before": "\"source\":\"a08d607ed142872fe348ab641a88160d832c757a\"",
+        "after": "\"source\":\"53f45c31a7d2795b91bc965604af271d7105cff5\""
+      },
+      {
+        "offset": 68889,
+        "before": "actions/artifacts/15327361366/zip",
+        "after": "actions/artifacts/15329310456/zip"
+      },
+      {
+        "offset": 70590,
+        "before": "len(infos)==102",
+        "after": "len(infos)==178"
+      }
+    ]
+  },
+  "originalReceipt": {
+    "path": "receipt.original.json",
+    "bytes": 161055,
+    "sha256": "8dccaae3bb9493b8f002d6dc000a2e01d317fb35a28e70ea6e9a16179352b78c",
+    "crc32": 1261570879,
+    "externalAttr": 2172649504
+  },
+  "failure": {
+    "command": {
+      "argv": [
+        "swift",
+        "test",
+        "--verbose",
+        "--package-path",
+        "/Users/runner/work/anytype-swift/anytype-swift/Modules/PinkhaAnyHanlin",
+        "--scratch-path",
+        "/Users/runner/work/_temp/pinkha-current-any-swift-46307882763-1/scratch/PinkhaAnyHanlin",
+        "--cache-path",
+        "/Users/runner/work/_temp/pinkha-current-any-swift-46307882763-1/cache",
+        "--config-path",
+        "/Users/runner/work/_temp/pinkha-current-any-swift-46307882763-1/config",
+        "--security-path",
+        "/Users/runner/work/_temp/pinkha-current-any-swift-46307882763-1/security",
+        "--jobs",
+        "2",
+        "--force-resolved-versions",
+        "--disable-xctest",
+        "--enable-swift-testing",
+        "--no-parallel",
+        "--filter",
+        "^PinkhaAnyHanlinTests\\.PinkhaMiniAppsReturnQueueTests/coldReturnWaitsForSelectedAccountAndHomeReadiness\\(\\)(?:/|$)|^PinkhaAnyHanlinTests\\.PinkhaMiniAppsReturnQueueTests/engineHoldKeepsCallbackUntilOriginalEngineResumes\\(\\)(?:/|$)|^PinkhaAnyHanlinTests\\.PinkhaMiniAppsReturnQueueTests/duplicateCallbackCannotReplaceIdentityOrDispatchTwice\\(\\)(?:/|$)|^PinkhaAnyHanlinTests\\.PinkhaMiniAppsReturnQueueTests/accountChangeRevokesNavigationAndPreservesOriginalCallback\\(\\)(?:/|$)|^PinkhaAnyHanlinTests\\.PinkhaMiniAppsReturnQueueTests/onlyExactMountedDocumentCanFinishNavigation\\(\\)(?:/|$)|^PinkhaAnyHanlinTests\\.PinkhaMiniAppsReturnQueueTests/queuedCallbacksDoNotReplaceInFlightNavigation\\(\\)(?:/|$)|^PinkhaAnyHanlinTests\\.PinkhaMiniAppsReturnQueueTests/identityComparisonUsesOriginalBytesNotUnicodeNormalization\\(\\)(?:/|$)|^PinkhaAnyHanlinTests\\.PinkhaMiniAppsReturnQueueTests/invalidOrUnretainedTargetsNeverNavigate\\(\\)(?:/|$)|^PinkhaAnyHanlinTests\\.PinkhaMiniAppsReturnQueueTests/anyReturnsRemainOrderedWithinTheirOriginalSpace\\(\\)(?:/|$)|^PinkhaAnyHanlinTests\\.PinkhaMiniAppsReturnQueueTests/navigationAloneDoesNotRemoveAResultWaitingForItsConsumer\\(\\)(?:/|$)|^PinkhaAnyHanlinTests\\.PinkhaMiniAppsReturnQueueTests/suspendingOneWorkspacePreservesOtherNavigationOwners\\(\\)(?:/|$)|^PinkhaAnyHanlinTests\\.PinkhaMiniAppsReturnQueueTests/revokedEditorCanSuspendOnlyItsExactRetainedTarget\\(\\)(?:/|$)|^PinkhaAnyHanlinTests\\.PinkhaMiniAppsReturnQueueTests/workspaceRoutingAndSuspensionUseExactSpaceBytes\\(\\)(?:/|$)",
+        "--event-stream-output-path",
+        "/Users/runner/work/anytype-swift/anytype-swift/build/current-any-swift-46307882763-1/tests/PinkhaAnyHanlin/original-events.jsonl",
+        "--event-stream-version",
+        "0"
+      ],
+      "cleanupErrors": [],
+      "commandStatus": "FAIL_COMMAND",
+      "cwd": "/Users/runner/work/anytype-swift/anytype-swift",
+      "exitCode": 1,
+      "finishedAt": 1795985408.180117,
+      "freeBytesBefore": 43100618752,
+      "logBytes": 948514,
+      "logSHA256": "400a7e059dc2b384e72b80cf0e0ee960aa3d6502e2dc0052a0f8be2ddf9c6200",
+      "minimumFreeBytes": 42672144384,
+      "ownedGroupObservationStatus": "ABSENT_ESRCH",
+      "ownedGroupObservations": [
+        {
+          "at": 1795985408.1909702,
+          "status": "ABSENT_ESRCH"
+        }
+      ],
+      "ownedGroupPresentAfterExit": false,
+      "pgid": 20868,
+      "pid": 20868,
+      "processExitReceipt": {
+        "bytes": 2994,
+        "path": "/Users/runner/work/anytype-swift/anytype-swift/build/current-any-swift-46307882763-1/commands/pinkhaanyhanlin-selected-tests/process-exit.json",
+        "sha256": "f72f7006e1b4fb682c8caa97faa63d867eeeddc9af4352623f88c43286265340"
+      },
+      "startedAt": 1795985271.057819,
+      "status": "FAIL_COMMAND",
+      "termination": [],
+      "timeoutSeconds": 1500
+    },
+    "log": {
+      "path": "commands/pinkhaanyhanlin-selected-tests/original.log",
+      "bytes": 948514,
+      "sha256": "400a7e059dc2b384e72b80cf0e0ee960aa3d6502e2dc0052a0f8be2ddf9c6200",
+      "crc32": 2662975286,
+      "externalAttr": 2175008800
+    },
+    "diagnostics": [
+      {
+        "line": 4353,
+        "text": "/Users/runner/work/anytype-swift/anytype-swift/Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralEditorContract.swift:166:33: \u001b[1;31merror: \u001b[1;39mconstant 'self.frontier' captured by a closure before being initialized\u001b[0;0m",
+        "context": [
+          "Compiling AnyNativeNoteBootstrap.swift, AnyNativeObjectCreator.swift, AnyNativePersonalNavigation.swift, AnyNativePreparedDefinitionMigration.swift, AnyNativePreparedFileMigration.swift, AnyNativePreparedImmutableRecord.swift, AnyNativePreparedInlineFileMigration.swift, AnyNativePreparedMigration.swift, AnyNativePreparedPropertyUpdate.swift, AnyNativePreparedRenditionMigration.swift, AnyNativePropertyStore.swift, AnyNativeRuntimeStateStore.swift, AnyNativeSharedSpacesLimitStore.swift, AnyNativeTorahMigrationTargetAccess.swift, AnyNativeTypeReferenceStore.swift, AnyNativeWorkflowBindings.swift, AnyProtectedCreationJournal.swift, AnySemanticAnchorDocument.swift, AnyStructuralDocumentStore.swift, AnyStructuralEditorContract.swift, AnyStructuralIntentJournal.swift",
+          "[533 / 558] PinkhaAnyHost",
+          "/Users/runner/work/anytype-swift/anytype-swift/Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralEditorContract.swift:166:33: \u001b[1;31merror: \u001b[1;39mconstant 'self.frontier' captured by a closure before being initialized\u001b[0;0m",
+          "\u001b[0;36m164 |\u001b[0;0m         projectionSHA256 = try AnyStructuralContract.digest(value.requireString(\"ProjectionSHA256\"))",
+          "\u001b[0;36m165 |\u001b[0;0m         historySHA256 = try AnyStructuralContract.digest(value.requireString(\"HistorySHA256\"))",
+          "\u001b[0;36m166 |\u001b[0;0m         guard expectedEpoch.map({ AnyStructuralContract.exact(epochCID, $0) }) ?? true else {"
+        ]
+      }
+    ],
+    "actualMethods": 0,
+    "expectedMethods": 22,
+    "passedTestCohorts": [],
+    "priorSuccessfulCompilerProgress": "Original build log reaches [533 / 558] before the concrete definite-initialization diagnostic. This is progress, not whole package compile acceptance."
+  },
+  "resolutions": [
+    {
+      "package": "PinkhaAnyEngine",
+      "status": "ACTUAL_RESOLUTION_AND_STRICT_GRAPH_PASS",
+      "remotePins": 2,
+      "pins": {
+        "swift-asn1": {
+          "identity": "swift-asn1",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/apple/swift-asn1.git",
+          "state": {
+            "revision": "917b472dbe53ba699cbb0495f9a95a084bc6364d",
+            "version": "1.7.4"
+          }
+        },
+        "swift-crypto": {
+          "identity": "swift-crypto",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/apple/swift-crypto.git",
+          "state": {
+            "revision": "e8d6eba1fef23ae5b359c46b03f7d94be2f41fed",
+            "version": "3.12.3"
+          }
+        }
+      },
+      "checkoutStates": {
+        "swift-asn1": {
+          "revision": "917b472dbe53ba699cbb0495f9a95a084bc6364d",
+          "version": "1.7.4"
+        },
+        "swift-crypto": {
+          "revision": "e8d6eba1fef23ae5b359c46b03f7d94be2f41fed",
+          "version": "3.12.3"
+        }
+      },
+      "graph": {
+        "path": "commands/pinkhaanyengine-graph/original.log",
+        "bytes": 1091,
+        "sha256": "2862244f59dda07a3cadcc8f68819e1506bd32cd809d1a769c3944b0f705aa0b",
+        "crc32": 1354002845,
+        "externalAttr": 2175008800
+      },
+      "workspaceState": {
+        "path": "dependencies/PinkhaAnyEngine.workspace-state.json",
+        "bytes": 1146,
+        "sha256": "e0311c3dda8236fe9a0ab9bf93b496e4938cbd1aafe3babca09a41d9cab765ba",
+        "crc32": 1747059697,
+        "externalAttr": 2172649504
+      },
+      "originalBeforeLock": {
+        "path": "locks/before/PinkhaAnyEngine.Package.resolved",
+        "bytes": 656,
+        "sha256": "50ddc3fc5398afb197e62f3cd8aa251315dbdd8d9d1d67e0dc665862ef3258af",
+        "crc32": 1692947191,
+        "externalAttr": 2172649504
+      },
+      "authenticSeed": {
+        "path": "locks/seed-input/PinkhaAnyEngine.Package.resolved",
+        "bytes": 15183,
+        "sha256": "01be58812e6f2c0bd6c8da464f8242a2d986d39db51cf85f8febe721ef83a11f",
+        "crc32": 4102167699,
+        "externalAttr": 2172649504
+      },
+      "normalResolveLock": {
+        "path": "locks/seed-resolved/PinkhaAnyEngine.Package.resolved",
+        "bytes": 657,
+        "sha256": "8b22385b7365533d332717e746ddb2ee8cab28871325de2514bb28f1f980159d",
+        "crc32": 5898597,
+        "externalAttr": 2172649504
+      },
+      "resolvedLock": {
+        "path": "locks/resolved/PinkhaAnyEngine.Package.resolved",
+        "bytes": 657,
+        "sha256": "c87ad59d6a1445366ec6630cc46d9aac268eb583961b7abed0cef5e0ba9c55bc",
+        "crc32": 292194686,
+        "externalAttr": 2172649504
+      },
+      "afterLock": {
+        "path": "locks/after/PinkhaAnyEngine.Package.resolved",
+        "bytes": 657,
+        "sha256": "c87ad59d6a1445366ec6630cc46d9aac268eb583961b7abed0cef5e0ba9c55bc",
+        "crc32": 292194686,
+        "externalAttr": 2172649504
+      },
+      "originalCommandResults": [
+        {
+          "path": "commands/pinkhaanyengine-resolve/result.json",
+          "bytes": 1579,
+          "sha256": "006d61a940584569709fb4b9f0a72d670bdc8e691522da49835a93a2aaa3be17",
+          "crc32": 2214457416,
+          "externalAttr": 2172649504
+        },
+        {
+          "path": "commands/pinkhaanyengine-resolve-approved-asn1/result.json",
+          "bytes": 1650,
+          "sha256": "cd26c52eb1f7929d21a280a6003d8ebabeffd86567d3364369688310326cfb0e",
+          "crc32": 1912896819,
+          "externalAttr": 2172649504
+        },
+        {
+          "path": "commands/pinkhaanyengine-graph/result.json",
+          "bytes": 1647,
+          "sha256": "8678651f79bf1649429d510bdc0cb2985fb68f0e896c398640763fb4c478dc62",
+          "crc32": 484393742,
+          "externalAttr": 2172649504
+        },
+        {
+          "path": "commands/pinkhaanyengine-resolved-source/result.json",
+          "bytes": 1059,
+          "sha256": "90f9f71ac0256e5035f7125409574ca079b7d94ae41a35f1e0c54de43347330c",
+          "crc32": 354062283,
+          "externalAttr": 2172649504
+        }
+      ]
+    },
+    {
+      "package": "PinkhaAnyHanlin",
+      "status": "ACTUAL_RESOLUTION_AND_STRICT_GRAPH_PASS",
+      "remotePins": 21,
+      "pins": {
+        "a2ui": {
+          "identity": "a2ui",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/a2ui-project/a2ui",
+          "state": {
+            "revision": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079"
+          }
+        },
+        "equatable": {
+          "identity": "equatable",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/ordo-one/equatable",
+          "state": {
+            "revision": "597c2bb34af0c51331eb3b5e705f942d8ee20daa",
+            "version": "1.4.1"
+          }
+        },
+        "hanlin-streaming-markdown": {
+          "identity": "hanlin-streaming-markdown",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/davidpovarsky/hanlin-streaming-markdown",
+          "state": {
+            "revision": "33b9b65bd58200cc64eee382efb30cd0ae68eb83"
+          }
+        },
+        "highlightswift": {
+          "identity": "highlightswift",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/appstefan/highlightswift",
+          "state": {
+            "revision": "99c431b38a1444a5fd6a4978307fbbefe3a7af53"
+          }
+        },
+        "iosmath": {
+          "identity": "iosmath",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/junyan72/iosMath",
+          "state": {
+            "revision": "ba9ab7729b151329c54fd895a7c1859981d9484c"
+          }
+        },
+        "opentelemetry-swift-core": {
+          "identity": "opentelemetry-swift-core",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/open-telemetry/opentelemetry-swift-core.git",
+          "state": {
+            "revision": "c6fcee77cfc21ba400366f12475217c7b6e1d605",
+            "version": "2.6.0"
+          }
+        },
+        "swift-ai-sdk": {
+          "identity": "swift-ai-sdk",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/davidpovarsky/swift-ai-sdk.git",
+          "state": {
+            "revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08"
+          }
+        },
+        "swift-argument-parser": {
+          "identity": "swift-argument-parser",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/apple/swift-argument-parser",
+          "state": {
+            "revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+            "version": "1.8.2"
+          }
+        },
+        "swift-asn1": {
+          "identity": "swift-asn1",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/apple/swift-asn1.git",
+          "state": {
+            "revision": "917b472dbe53ba699cbb0495f9a95a084bc6364d",
+            "version": "1.7.4"
+          }
+        },
+        "swift-atomics": {
+          "identity": "swift-atomics",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/apple/swift-atomics.git",
+          "state": {
+            "revision": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+            "version": "1.3.1"
+          }
+        },
+        "swift-cmark": {
+          "identity": "swift-cmark",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/swiftlang/swift-cmark.git",
+          "state": {
+            "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+            "version": "0.9.0"
+          }
+        },
+        "swift-collections": {
+          "identity": "swift-collections",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/apple/swift-collections.git",
+          "state": {
+            "revision": "7b847a3b7008b2dc2f47ca3110d8c782fb2e5c7e",
+            "version": "1.3.0"
+          }
+        },
+        "swift-crypto": {
+          "identity": "swift-crypto",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/apple/swift-crypto.git",
+          "state": {
+            "revision": "e8d6eba1fef23ae5b359c46b03f7d94be2f41fed",
+            "version": "3.12.3"
+          }
+        },
+        "swift-json-schema": {
+          "identity": "swift-json-schema",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/ajevans99/swift-json-schema",
+          "state": {
+            "revision": "c0a9375ea9cd3fd47d875c98ed7f027ea61c03cb",
+            "version": "0.13.2"
+          }
+        },
+        "swift-markdown": {
+          "identity": "swift-markdown",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/swiftlang/swift-markdown.git",
+          "state": {
+            "revision": "25cb61d3482054b09ae76ca4f281b1bfe7fe5a43"
+          }
+        },
+        "swift-syntax": {
+          "identity": "swift-syntax",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/swiftlang/swift-syntax.git",
+          "state": {
+            "revision": "0687f71944021d616d34d922343dcef086855920",
+            "version": "600.0.1"
+          }
+        },
+        "swiftsoup": {
+          "identity": "swiftsoup",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/scinfu/SwiftSoup",
+          "state": {
+            "revision": "bba848db50462894e7fc0891d018dfecad4ef11e"
+          }
+        },
+        "swiftui-shimmer": {
+          "identity": "swiftui-shimmer",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/markiv/SwiftUI-Shimmer",
+          "state": {
+            "revision": "0226e21f9bf355d40e07e5f5e1c33679d50e167f",
+            "version": "1.5.1"
+          }
+        },
+        "swiftyjson": {
+          "identity": "swiftyjson",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/SwiftyJSON/SwiftyJSON.git",
+          "state": {
+            "revision": "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07",
+            "version": "5.0.1"
+          }
+        },
+        "torahinspectorkit": {
+          "identity": "torahinspectorkit",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/davidpovarsky/TorahInspectorKit.git",
+          "state": {
+            "revision": "6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de"
+          }
+        },
+        "zipfoundation": {
+          "identity": "zipfoundation",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/weichsel/ZIPFoundation",
+          "state": {
+            "revision": "02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0",
+            "version": "0.9.19"
+          }
+        }
+      },
+      "checkoutStates": {
+        "a2ui": {
+          "revision": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079"
+        },
+        "equatable": {
+          "revision": "597c2bb34af0c51331eb3b5e705f942d8ee20daa",
+          "version": "1.4.1"
+        },
+        "hanlin-streaming-markdown": {
+          "revision": "33b9b65bd58200cc64eee382efb30cd0ae68eb83"
+        },
+        "highlightswift": {
+          "revision": "99c431b38a1444a5fd6a4978307fbbefe3a7af53"
+        },
+        "iosmath": {
+          "revision": "ba9ab7729b151329c54fd895a7c1859981d9484c"
+        },
+        "opentelemetry-swift-core": {
+          "revision": "c6fcee77cfc21ba400366f12475217c7b6e1d605",
+          "version": "2.6.0"
+        },
+        "swift-ai-sdk": {
+          "revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08"
+        },
+        "swift-argument-parser": {
+          "revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+          "version": "1.8.2"
+        },
+        "swift-asn1": {
+          "revision": "917b472dbe53ba699cbb0495f9a95a084bc6364d",
+          "version": "1.7.4"
+        },
+        "swift-atomics": {
+          "revision": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+          "version": "1.3.1"
+        },
+        "swift-cmark": {
+          "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+          "version": "0.9.0"
+        },
+        "swift-collections": {
+          "revision": "7b847a3b7008b2dc2f47ca3110d8c782fb2e5c7e",
+          "version": "1.3.0"
+        },
+        "swift-crypto": {
+          "revision": "e8d6eba1fef23ae5b359c46b03f7d94be2f41fed",
+          "version": "3.12.3"
+        },
+        "swift-json-schema": {
+          "revision": "c0a9375ea9cd3fd47d875c98ed7f027ea61c03cb",
+          "version": "0.13.2"
+        },
+        "swift-markdown": {
+          "revision": "25cb61d3482054b09ae76ca4f281b1bfe7fe5a43"
+        },
+        "swift-syntax": {
+          "revision": "0687f71944021d616d34d922343dcef086855920",
+          "version": "600.0.1"
+        },
+        "swiftsoup": {
+          "revision": "bba848db50462894e7fc0891d018dfecad4ef11e"
+        },
+        "swiftui-shimmer": {
+          "revision": "0226e21f9bf355d40e07e5f5e1c33679d50e167f",
+          "version": "1.5.1"
+        },
+        "swiftyjson": {
+          "revision": "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07",
+          "version": "5.0.1"
+        },
+        "torahinspectorkit": {
+          "revision": "6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de"
+        },
+        "zipfoundation": {
+          "revision": "02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0",
+          "version": "0.9.19"
+        }
+      },
+      "graph": {
+        "path": "commands/pinkhaanyhanlin-graph/original.log",
+        "bytes": 33936,
+        "sha256": "58bc62e35edb7855ddd150fb8baca3eee0d4ec381b65d8af1e2f1c59fb241bb1",
+        "crc32": 266725142,
+        "externalAttr": 2175008800
+      },
+      "workspaceState": {
+        "path": "dependencies/PinkhaAnyHanlin.workspace-state.json",
+        "bytes": 14907,
+        "sha256": "c280d8f6651d5d6f0a665f5b98a03961a0a5e296f5929023ad4205abbb5e951d",
+        "crc32": 3401817163,
+        "externalAttr": 2172649504
+      },
+      "originalBeforeLock": {
+        "path": "locks/before/PinkhaAnyHanlin.Package.resolved",
+        "bytes": 2509,
+        "sha256": "35720ef6d7a4e2da8d380d3967ac3d710232cebf744cf4859a3a9d61a994e8bf",
+        "crc32": 3609494791,
+        "externalAttr": 2172649504
+      },
+      "authenticSeed": {
+        "path": "locks/seed-input/PinkhaAnyHanlin.Package.resolved",
+        "bytes": 15183,
+        "sha256": "01be58812e6f2c0bd6c8da464f8242a2d986d39db51cf85f8febe721ef83a11f",
+        "crc32": 4102167699,
+        "externalAttr": 2172649504
+      },
+      "normalResolveLock": {
+        "path": "locks/seed-resolved/PinkhaAnyHanlin.Package.resolved",
+        "bytes": 5648,
+        "sha256": "ac2b5104291570d21ed5e0dddc6e10407c7f855eca0e28467f4d7d63e75c0fcb",
+        "crc32": 3060268473,
+        "externalAttr": 2172649504
+      },
+      "resolvedLock": {
+        "path": "locks/resolved/PinkhaAnyHanlin.Package.resolved",
+        "bytes": 5648,
+        "sha256": "9d5926ed30d1f9765fa7e8c9b5cb12a68ceba7ee349aa7b27ad4e1936b62bb46",
+        "crc32": 2948101231,
+        "externalAttr": 2172649504
+      },
+      "afterLock": {
+        "path": "locks/after/PinkhaAnyHanlin.Package.resolved",
+        "bytes": 5648,
+        "sha256": "9d5926ed30d1f9765fa7e8c9b5cb12a68ceba7ee349aa7b27ad4e1936b62bb46",
+        "crc32": 2948101231,
+        "externalAttr": 2172649504
+      },
+      "originalCommandResults": [
+        {
+          "path": "commands/pinkhaanyhanlin-resolve/result.json",
+          "bytes": 1580,
+          "sha256": "8e3a963f9d0e9005a9a52884f9a9b70baff6604f92fb24ed58d922aba248a3d3",
+          "crc32": 2261345146,
+          "externalAttr": 2172649504
+        },
+        {
+          "path": "commands/pinkhaanyhanlin-resolve-approved-asn1/result.json",
+          "bytes": 1656,
+          "sha256": "bfd2637457281534f8128a2e059200ca0eb5598317fac0cef828d9e72e2ae18a",
+          "crc32": 942548314,
+          "externalAttr": 2172649504
+        },
+        {
+          "path": "commands/pinkhaanyhanlin-graph/result.json",
+          "bytes": 1649,
+          "sha256": "8f3eec34e3496d3cc9df8067b1a6cdadbc2483fe6aa109becb484badaaf5866f",
+          "crc32": 2269951144,
+          "externalAttr": 2172649504
+        },
+        {
+          "path": "commands/pinkhaanyhanlin-resolved-source/result.json",
+          "bytes": 1059,
+          "sha256": "32910fde8c21d36ba9136e124f07c9c7ecdd6f832f0d3d7e087db5d21844e2d4",
+          "crc32": 1076940385,
+          "externalAttr": 2172649504
+        }
+      ]
+    },
+    {
+      "package": "PinkhaAnyHost",
+      "status": "ACTUAL_RESOLUTION_AND_STRICT_GRAPH_PASS",
+      "remotePins": 3,
+      "pins": {
+        "swift-asn1": {
+          "identity": "swift-asn1",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/apple/swift-asn1.git",
+          "state": {
+            "revision": "917b472dbe53ba699cbb0495f9a95a084bc6364d",
+            "version": "1.7.4"
+          }
+        },
+        "swift-crypto": {
+          "identity": "swift-crypto",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/apple/swift-crypto.git",
+          "state": {
+            "revision": "e8d6eba1fef23ae5b359c46b03f7d94be2f41fed",
+            "version": "3.12.3"
+          }
+        },
+        "torahinspectorkit": {
+          "identity": "torahinspectorkit",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/davidpovarsky/TorahInspectorKit.git",
+          "state": {
+            "revision": "6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de"
+          }
+        }
+      },
+      "checkoutStates": {
+        "swift-asn1": {
+          "revision": "917b472dbe53ba699cbb0495f9a95a084bc6364d",
+          "version": "1.7.4"
+        },
+        "swift-crypto": {
+          "revision": "e8d6eba1fef23ae5b359c46b03f7d94be2f41fed",
+          "version": "3.12.3"
+        },
+        "torahinspectorkit": {
+          "revision": "6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de"
+        }
+      },
+      "graph": {
+        "path": "commands/pinkhaanyhost-graph/original.log",
+        "bytes": 5745,
+        "sha256": "c4c70890daf7d8dc9da761daf0a1ed48ccf2a71096463a94762137fb6b127b4d",
+        "crc32": 2222525307,
+        "externalAttr": 2175008800
+      },
+      "workspaceState": {
+        "path": "dependencies/PinkhaAnyHost.workspace-state.json",
+        "bytes": 3097,
+        "sha256": "e7958c330046b8d08d47bd12ef71559c8d9d01df897d296c5ea5a1e21e5044b2",
+        "crc32": 2100914435,
+        "externalAttr": 2172649504
+      },
+      "originalBeforeLock": {
+        "path": "locks/before/PinkhaAnyHost.Package.resolved",
+        "bytes": 914,
+        "sha256": "71498aacdd54f0614f65508e85519f78bcdf2350f1dc198e797f5d6782af6942",
+        "crc32": 2923455640,
+        "externalAttr": 2172649504
+      },
+      "authenticSeed": {
+        "path": "locks/seed-input/PinkhaAnyHost.Package.resolved",
+        "bytes": 15183,
+        "sha256": "01be58812e6f2c0bd6c8da464f8242a2d986d39db51cf85f8febe721ef83a11f",
+        "crc32": 4102167699,
+        "externalAttr": 2172649504
+      },
+      "normalResolveLock": {
+        "path": "locks/seed-resolved/PinkhaAnyHost.Package.resolved",
+        "bytes": 915,
+        "sha256": "6b9e4d9b56fe4a5672b5cdfab72f5e60cc88ecf52a0b38433041418dbc7436db",
+        "crc32": 2307818289,
+        "externalAttr": 2172649504
+      },
+      "resolvedLock": {
+        "path": "locks/resolved/PinkhaAnyHost.Package.resolved",
+        "bytes": 915,
+        "sha256": "c1a3e15f8718167ca01e692578127e95fa1727c5fc4d13c5226748ef94846dec",
+        "crc32": 2108951797,
+        "externalAttr": 2172649504
+      },
+      "afterLock": {
+        "path": "locks/after/PinkhaAnyHost.Package.resolved",
+        "bytes": 915,
+        "sha256": "c1a3e15f8718167ca01e692578127e95fa1727c5fc4d13c5226748ef94846dec",
+        "crc32": 2108951797,
+        "externalAttr": 2172649504
+      },
+      "originalCommandResults": [
+        {
+          "path": "commands/pinkhaanyhost-resolve/result.json",
+          "bytes": 1574,
+          "sha256": "66b41567721e5a04ef720a045fecff708b2951ca98a3a316608d8dc6f6e57e57",
+          "crc32": 1935585738,
+          "externalAttr": 2172649504
+        },
+        {
+          "path": "commands/pinkhaanyhost-resolve-approved-asn1/result.json",
+          "bytes": 1644,
+          "sha256": "988cb6df992126c6216d292d476f2abefe53900ec4e1af435fdb14ddd4528c69",
+          "crc32": 2161160502,
+          "externalAttr": 2172649504
+        },
+        {
+          "path": "commands/pinkhaanyhost-graph/result.json",
+          "bytes": 1640,
+          "sha256": "fb7c3de616c415b7097eff635157925bf03cf66a41f1d26065a5b264e2758e66",
+          "crc32": 1779462596,
+          "externalAttr": 2172649504
+        },
+        {
+          "path": "commands/pinkhaanyhost-resolved-source/result.json",
+          "bytes": 1057,
+          "sha256": "7f20b61902eb06cf51a789b36103d869c8c65dce6aa7d673a186f7544c6c271c",
+          "crc32": 1138023152,
+          "externalAttr": 2172649504
+        }
+      ]
+    },
+    {
+      "package": "PinkhaAnyUI",
+      "status": "ACTUAL_RESOLUTION_AND_STRICT_GRAPH_PASS",
+      "remotePins": 27,
+      "pins": {
+        "a2ui": {
+          "identity": "a2ui",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/a2ui-project/a2ui",
+          "state": {
+            "revision": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079"
+          }
+        },
+        "cache": {
+          "identity": "cache",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/hyperoslo/Cache.git",
+          "state": {
+            "revision": "24e47109e31b2031cb26e25cc1b81b607496066c",
+            "version": "7.4.0"
+          }
+        },
+        "equatable": {
+          "identity": "equatable",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/ordo-one/equatable",
+          "state": {
+            "revision": "597c2bb34af0c51331eb3b5e705f942d8ee20daa",
+            "version": "1.4.1"
+          }
+        },
+        "hanlin-streaming-markdown": {
+          "identity": "hanlin-streaming-markdown",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/davidpovarsky/hanlin-streaming-markdown",
+          "state": {
+            "revision": "33b9b65bd58200cc64eee382efb30cd0ae68eb83"
+          }
+        },
+        "highlightswift": {
+          "identity": "highlightswift",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/appstefan/highlightswift",
+          "state": {
+            "revision": "99c431b38a1444a5fd6a4978307fbbefe3a7af53"
+          }
+        },
+        "iosmath": {
+          "identity": "iosmath",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/junyan72/iosMath",
+          "state": {
+            "revision": "ba9ab7729b151329c54fd895a7c1859981d9484c"
+          }
+        },
+        "opentelemetry-swift-core": {
+          "identity": "opentelemetry-swift-core",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/open-telemetry/opentelemetry-swift-core.git",
+          "state": {
+            "revision": "c6fcee77cfc21ba400366f12475217c7b6e1d605",
+            "version": "2.6.0"
+          }
+        },
+        "pulse": {
+          "identity": "pulse",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/kean/Pulse",
+          "state": {
+            "branch": "5.1.2",
+            "revision": "c102aaa266ac69a26d08ee6861da710283988e3b"
+          }
+        },
+        "swift-ai-sdk": {
+          "identity": "swift-ai-sdk",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/davidpovarsky/swift-ai-sdk.git",
+          "state": {
+            "revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08"
+          }
+        },
+        "swift-argument-parser": {
+          "identity": "swift-argument-parser",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/apple/swift-argument-parser",
+          "state": {
+            "revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+            "version": "1.8.2"
+          }
+        },
+        "swift-asn1": {
+          "identity": "swift-asn1",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/apple/swift-asn1.git",
+          "state": {
+            "revision": "917b472dbe53ba699cbb0495f9a95a084bc6364d",
+            "version": "1.7.4"
+          }
+        },
+        "swift-async-algorithms": {
+          "identity": "swift-async-algorithms",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/apple/swift-async-algorithms",
+          "state": {
+            "branch": "1.0.3",
+            "revision": "4c3ea81f81f0a25d0470188459c6d4bf20cf2f97"
+          }
+        },
+        "swift-atomics": {
+          "identity": "swift-atomics",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/apple/swift-atomics.git",
+          "state": {
+            "revision": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+            "version": "1.3.1"
+          }
+        },
+        "swift-cmark": {
+          "identity": "swift-cmark",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/swiftlang/swift-cmark.git",
+          "state": {
+            "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+            "version": "0.9.0"
+          }
+        },
+        "swift-collections": {
+          "identity": "swift-collections",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/apple/swift-collections.git",
+          "state": {
+            "revision": "7b847a3b7008b2dc2f47ca3110d8c782fb2e5c7e",
+            "version": "1.3.0"
+          }
+        },
+        "swift-crypto": {
+          "identity": "swift-crypto",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/apple/swift-crypto.git",
+          "state": {
+            "revision": "e8d6eba1fef23ae5b359c46b03f7d94be2f41fed",
+            "version": "3.12.3"
+          }
+        },
+        "swift-json-schema": {
+          "identity": "swift-json-schema",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/ajevans99/swift-json-schema",
+          "state": {
+            "revision": "c0a9375ea9cd3fd47d875c98ed7f027ea61c03cb",
+            "version": "0.13.2"
+          }
+        },
+        "swift-log": {
+          "identity": "swift-log",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/apple/swift-log",
+          "state": {
+            "branch": "1.4.2",
+            "revision": "5d66f7ba25daf4f94100e7022febf3c75e37a6c7"
+          }
+        },
+        "swift-markdown": {
+          "identity": "swift-markdown",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/swiftlang/swift-markdown.git",
+          "state": {
+            "revision": "25cb61d3482054b09ae76ca4f281b1bfe7fe5a43"
+          }
+        },
+        "swift-protobuf": {
+          "identity": "swift-protobuf",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/apple/swift-protobuf",
+          "state": {
+            "branch": "1.32.0",
+            "revision": "c6fe6442e6a64250495669325044052e113e990c"
+          }
+        },
+        "swift-syntax": {
+          "identity": "swift-syntax",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/swiftlang/swift-syntax.git",
+          "state": {
+            "revision": "0687f71944021d616d34d922343dcef086855920",
+            "version": "600.0.1"
+          }
+        },
+        "swiftentrykit": {
+          "identity": "swiftentrykit",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/huri000/SwiftEntryKit",
+          "state": {
+            "revision": "5ad36cccf0c4b9fea32f4e9b17a8e38f07563ef0",
+            "version": "2.0.0"
+          }
+        },
+        "swiftsoup": {
+          "identity": "swiftsoup",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/scinfu/SwiftSoup",
+          "state": {
+            "revision": "bba848db50462894e7fc0891d018dfecad4ef11e"
+          }
+        },
+        "swiftui-shimmer": {
+          "identity": "swiftui-shimmer",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/markiv/SwiftUI-Shimmer",
+          "state": {
+            "revision": "0226e21f9bf355d40e07e5f5e1c33679d50e167f",
+            "version": "1.5.1"
+          }
+        },
+        "swiftyjson": {
+          "identity": "swiftyjson",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/SwiftyJSON/SwiftyJSON.git",
+          "state": {
+            "revision": "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07",
+            "version": "5.0.1"
+          }
+        },
+        "torahinspectorkit": {
+          "identity": "torahinspectorkit",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/davidpovarsky/TorahInspectorKit.git",
+          "state": {
+            "revision": "6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de"
+          }
+        },
+        "zipfoundation": {
+          "identity": "zipfoundation",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/weichsel/ZIPFoundation",
+          "state": {
+            "revision": "02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0",
+            "version": "0.9.19"
+          }
+        }
+      },
+      "checkoutStates": {
+        "a2ui": {
+          "revision": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079"
+        },
+        "cache": {
+          "revision": "24e47109e31b2031cb26e25cc1b81b607496066c",
+          "version": "7.4.0"
+        },
+        "equatable": {
+          "revision": "597c2bb34af0c51331eb3b5e705f942d8ee20daa",
+          "version": "1.4.1"
+        },
+        "hanlin-streaming-markdown": {
+          "revision": "33b9b65bd58200cc64eee382efb30cd0ae68eb83"
+        },
+        "highlightswift": {
+          "revision": "99c431b38a1444a5fd6a4978307fbbefe3a7af53"
+        },
+        "iosmath": {
+          "revision": "ba9ab7729b151329c54fd895a7c1859981d9484c"
+        },
+        "opentelemetry-swift-core": {
+          "revision": "c6fcee77cfc21ba400366f12475217c7b6e1d605",
+          "version": "2.6.0"
+        },
+        "pulse": {
+          "branch": "5.1.2",
+          "revision": "c102aaa266ac69a26d08ee6861da710283988e3b"
+        },
+        "swift-ai-sdk": {
+          "revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08"
+        },
+        "swift-argument-parser": {
+          "revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+          "version": "1.8.2"
+        },
+        "swift-asn1": {
+          "revision": "917b472dbe53ba699cbb0495f9a95a084bc6364d",
+          "version": "1.7.4"
+        },
+        "swift-async-algorithms": {
+          "branch": "1.0.3",
+          "revision": "4c3ea81f81f0a25d0470188459c6d4bf20cf2f97"
+        },
+        "swift-atomics": {
+          "revision": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+          "version": "1.3.1"
+        },
+        "swift-cmark": {
+          "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+          "version": "0.9.0"
+        },
+        "swift-collections": {
+          "revision": "7b847a3b7008b2dc2f47ca3110d8c782fb2e5c7e",
+          "version": "1.3.0"
+        },
+        "swift-crypto": {
+          "revision": "e8d6eba1fef23ae5b359c46b03f7d94be2f41fed",
+          "version": "3.12.3"
+        },
+        "swift-json-schema": {
+          "revision": "c0a9375ea9cd3fd47d875c98ed7f027ea61c03cb",
+          "version": "0.13.2"
+        },
+        "swift-log": {
+          "branch": "1.4.2",
+          "revision": "5d66f7ba25daf4f94100e7022febf3c75e37a6c7"
+        },
+        "swift-markdown": {
+          "revision": "25cb61d3482054b09ae76ca4f281b1bfe7fe5a43"
+        },
+        "swift-protobuf": {
+          "branch": "1.32.0",
+          "revision": "c6fe6442e6a64250495669325044052e113e990c"
+        },
+        "swift-syntax": {
+          "revision": "0687f71944021d616d34d922343dcef086855920",
+          "version": "600.0.1"
+        },
+        "swiftentrykit": {
+          "revision": "5ad36cccf0c4b9fea32f4e9b17a8e38f07563ef0",
+          "version": "2.0.0"
+        },
+        "swiftsoup": {
+          "revision": "bba848db50462894e7fc0891d018dfecad4ef11e"
+        },
+        "swiftui-shimmer": {
+          "revision": "0226e21f9bf355d40e07e5f5e1c33679d50e167f",
+          "version": "1.5.1"
+        },
+        "swiftyjson": {
+          "revision": "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07",
+          "version": "5.0.1"
+        },
+        "torahinspectorkit": {
+          "revision": "6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de"
+        },
+        "zipfoundation": {
+          "revision": "02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0",
+          "version": "0.9.19"
+        }
+      },
+      "graph": {
+        "path": "commands/pinkhaanyui-graph/original.log",
+        "bytes": 64053,
+        "sha256": "15d28623718eea1778ccdcef6aa9c4d02af93f99d677ff53d3d69c884fe3782c",
+        "crc32": 1373624854,
+        "externalAttr": 2175008800
+      },
+      "workspaceState": {
+        "path": "dependencies/PinkhaAnyUI.workspace-state.json",
+        "bytes": 23870,
+        "sha256": "06b8f56805cb4618040f167198ee4b61d52245e91cbf0f1c39e2c17bd94a18fb",
+        "crc32": 2491331849,
+        "externalAttr": 2172649504
+      },
+      "originalBeforeLock": {
+        "path": "locks/before/PinkhaAnyUI.Package.resolved",
+        "bytes": 2509,
+        "sha256": "f749a3f7c97ea55df411f74338bb3883253da48cc401c244ff7fcc9bb95bf074",
+        "crc32": 3439924227,
+        "externalAttr": 2172649504
+      },
+      "authenticSeed": {
+        "path": "locks/seed-input/PinkhaAnyUI.Package.resolved",
+        "bytes": 15183,
+        "sha256": "01be58812e6f2c0bd6c8da464f8242a2d986d39db51cf85f8febe721ef83a11f",
+        "crc32": 4102167699,
+        "externalAttr": 2172649504
+      },
+      "normalResolveLock": {
+        "path": "locks/seed-resolved/PinkhaAnyUI.Package.resolved",
+        "bytes": 7236,
+        "sha256": "b909f6fc5571047fea81c10a31e32209b33ee0ed1752451f5d0b0dd6e6907fdc",
+        "crc32": 1888528002,
+        "externalAttr": 2172649504
+      },
+      "resolvedLock": {
+        "path": "locks/resolved/PinkhaAnyUI.Package.resolved",
+        "bytes": 7236,
+        "sha256": "6054ece9ecd04aea574868668c5adfe2d3dce1d0f0b2ae45cd39a5a5913f19bb",
+        "crc32": 1172007784,
+        "externalAttr": 2172649504
+      },
+      "afterLock": {
+        "path": "locks/after/PinkhaAnyUI.Package.resolved",
+        "bytes": 7236,
+        "sha256": "6054ece9ecd04aea574868668c5adfe2d3dce1d0f0b2ae45cd39a5a5913f19bb",
+        "crc32": 1172007784,
+        "externalAttr": 2172649504
+      },
+      "originalCommandResults": [
+        {
+          "path": "commands/pinkhaanyui-resolve/result.json",
+          "bytes": 1568,
+          "sha256": "03193bc3bdb9c71b8845e7e23766e72bc9a10f7d23cb524eeb2b17eb65d03aa4",
+          "crc32": 523871263,
+          "externalAttr": 2172649504
+        },
+        {
+          "path": "commands/pinkhaanyui-resolve-approved-asn1/result.json",
+          "bytes": 1645,
+          "sha256": "033e0a580740f5cf1bcb6362aed41e6faf5f3673ae40f608b5d0ae4d7e6f959b",
+          "crc32": 400364863,
+          "externalAttr": 2172649504
+        },
+        {
+          "path": "commands/pinkhaanyui-graph/result.json",
+          "bytes": 1635,
+          "sha256": "936087d430d7f9b32ae10792d0439066a15d08148419097af97864784277f104",
+          "crc32": 701585743,
+          "externalAttr": 2172649504
+        },
+        {
+          "path": "commands/pinkhaanyui-resolved-source/result.json",
+          "bytes": 1056,
+          "sha256": "265e645fa48d216e432ad6c9ce5184417d242ecf2a152aa3191eb178bc7abdb5",
+          "crc32": 997630131,
+          "externalAttr": 2172649504
+        }
+      ]
+    }
+  ],
+  "closure": {
+    "allKnownGroupsClosed": true,
+    "groups": [
+      4096,
+      4244,
+      4248,
+      4251,
+      4259,
+      4281,
+      4298,
+      4557,
+      4577,
+      4609,
+      4625,
+      4658,
+      4685,
+      5342,
+      5345,
+      11555,
+      12634,
+      12746,
+      12860,
+      14292,
+      14369,
+      14487,
+      14694,
+      16091,
+      16165,
+      16173,
+      16191,
+      19642,
+      20827,
+      20841,
+      20868
+    ],
+    "positivelyAbsent": [
+      4096,
+      4244,
+      4248,
+      4251,
+      4259,
+      4281,
+      4298,
+      4557,
+      4577,
+      4609,
+      4625,
+      4658,
+      4685,
+      5342,
+      5345,
+      11555,
+      12634,
+      12746,
+      12860,
+      14292,
+      14369,
+      14487,
+      14694,
+      16091,
+      16165,
+      16173,
+      16191,
+      19642,
+      20827,
+      20841,
+      20868
+    ],
+    "unresolved": []
+  },
+  "toolchain": {
+    "developerDir": "/Applications/Xcode_27.app/Contents/Developer",
+    "macOS": "27.0.1",
+    "swift": "swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "swiftExecutable": "/Applications/Xcode_27.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+    "xcode": "Xcode 27.0\nBuild version 27A266a"
+  },
+  "resource": {
+    "minimumFreeBytes": 42672144384,
+    "peakEvidenceAllocatedBytes": 2592768,
+    "peakOwnedAllocatedBytes": 10872655872,
+    "policy": {
+      "concurrentReserveBytes": 536870912,
+      "evidenceBytes": 268435456,
+      "logBytes": 67108864,
+      "maximumCommands": 48,
+      "minimumFreeBytes": 2147483648,
+      "ownedGrowthBytes": 25769803776,
+      "phaseSeconds": 6600,
+      "resolveSeconds": 300,
+      "sampleEntries": 250000,
+      "sampleSeconds": 10
+    }
+  },
+  "unchangedEvidence": {
+    "all178WholeOriginalMembersRetained": true,
+    "wholeJobLog": {
+      "bytes": 42238,
+      "sha256": "1b5b212ff255466b506b9a891b7f1a7e6085464a416f014c3d1fe95a91934d05",
+      "gitBlob": "006a26aaa7196cdf495622620afdae20bb3f15ef"
+    },
+    "originalFailedA08Retained": "/var/lib/pinkha-any-swift22-a08-failure-intake-20261129-1",
+    "nativeAppUIKitMountedAcceptance": false
+  }
+}

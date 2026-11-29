@@ -163,7 +163,7 @@ public struct AnyStructuralRead: Sendable {
         seedSHA256 = try AnyStructuralContract.digest(value.requireString("SeedSHA256"))
         projectionSHA256 = try AnyStructuralContract.digest(value.requireString("ProjectionSHA256"))
         historySHA256 = try AnyStructuralContract.digest(value.requireString("HistorySHA256"))
-        guard expectedEpoch.map({ AnyStructuralContract.exact(epochCID, $0) }) ?? true else {
+        if let expectedEpoch, !AnyStructuralContract.exact(epochCID, expectedEpoch) {
             throw AnyStructuralEditorError.staleInput
         }
         frontier = try AnyStructuralContract.strings(value["NativeFrontier"], maximum: 32, allowEmpty: false)

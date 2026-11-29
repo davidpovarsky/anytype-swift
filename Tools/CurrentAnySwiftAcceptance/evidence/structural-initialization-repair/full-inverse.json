@@ -1,0 +1,49 @@
+{
+  "schema": "pinkha-swift22-53f-definite-initialization-full-inverse-v1",
+  "repository": "davidpovarsky/anytype-swift",
+  "baseCommit": "53f45c31a7d2795b91bc965604af271d7105cff5",
+  "pairs": [
+    {
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralEditorContract.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 17685,
+        "sha256": "000cfe068b2dd164b7a2f7a6dffd611e4986ef6139a1c962ad196d4a6b661f98",
+        "gitBlob": "55389c54dfc3670bd2d28656e0dfe2c143a8dc73"
+      },
+      "after": {
+        "bytes": 17677,
+        "sha256": "22d12ca1e9d1ff7a1e9c59986697841abf02514325f4fab778ca947be086e4e5",
+        "gitBlob": "300300cd5e3420f06b6d3343339590590b6b3043"
+      },
+      "operations": [
+        {
+          "offset": 9000,
+          "before": "        guard expectedEpoch.map({ AnyStructuralContract.exact(epochCID, $0) }) ?? true else {",
+          "after": "        if let expectedEpoch, !AnyStructuralContract.exact(epochCID, expectedEpoch) {"
+        }
+      ]
+    },
+    {
+      "path": "Tools/CurrentAnySwiftAcceptance/inputs.json",
+      "mode": "100644",
+      "before": {
+        "bytes": 291388,
+        "sha256": "5fcb7fa6ed2fff51b2d65ede8a2dfa4422d1ffe1a4adb69e7744adb030c43ba5",
+        "gitBlob": "ec9a89de7fa07ab828e7313e9c35dc48fee0f3a4"
+      },
+      "after": {
+        "bytes": 291388,
+        "sha256": "b1f8587800cbc7e7db9ebdfa1a2a88cae87931513a458acd4d53328f6bba2a1d",
+        "gitBlob": "efe71c272c0660778578112a3e122bc87fc9e55f"
+      },
+      "operations": [
+        {
+          "offset": 1133,
+          "before": "\"Modules/PinkhaAnyHost\": \"31226afc3938bbc6537bdc1a99731ba5b11ea2c6\"",
+          "after": "\"Modules/PinkhaAnyHost\": \"5c98a52fca2b67949b75aa73c3122dd4e1a73285\""
+        }
+      ]
+    }
+  ]
+}

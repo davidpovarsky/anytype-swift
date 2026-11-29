@@ -1,0 +1,108 @@
+{
+  "schema": "pinkha-swift22-53f-definite-initialization-handoff-v1",
+  "status": "SOURCE_CORRECTION_FROZEN_RUNTIME_NOT_RUN",
+  "repository": "davidpovarsky/anytype-swift",
+  "sourceBase": {
+    "commit": "53f45c31a7d2795b91bc965604af271d7105cff5",
+    "tree": "763b9e6ad89efb7d489d7b6aa381de175c2b7322"
+  },
+  "rootIntegration": "Root may apply exactly these two paths atop fab2eb2f9561dda707dfc5c9ec0a273964aa8971, preserving all 50 new inactive native-source paths. No agent tree, commit, ref or dispatch was created.",
+  "sourceTreeElements": [
+    {
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralEditorContract.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "300300cd5e3420f06b6d3343339590590b6b3043"
+    },
+    {
+      "path": "Tools/CurrentAnySwiftAcceptance/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "efe71c272c0660778578112a3e122bc87fc9e55f"
+    }
+  ],
+  "correction": "Remove closure capture of partially initialized self in expectedEpoch comparison. Nil bypass, exact UTF8 equality, staleInput throw and validation order stay exact.",
+  "scope": "One source-line splice and one Host module-tree literal follower. Original caller, all 22 selectors/test bodies, policies, resolver commands, dependency pins, whole SDK and other 28 module trees unchanged.",
+  "fullInverse": {
+    "name": "full-inverse.json",
+    "bytes": 1791,
+    "sha256": "65936de1bf5c1b781a455a13277e13fb0a4e11e19bea4eaa775ea3ffb4266f4f",
+    "gitBlob": "cfbd8927177b2c42f6b883ef15ddf947840cbabe"
+  },
+  "sourceProof": {
+    "name": "source-proof.json",
+    "bytes": 5298,
+    "sha256": "94fef53c8ff92c1a41ee60a3eef2ea605c7baa32e3bed9e7510a9d9782a2dc1c",
+    "gitBlob": "b33a7c289cbad73851022f8bae66e641542a54d4"
+  },
+  "actualFailureQualification": {
+    "name": "qualification.json",
+    "bytes": 46974,
+    "sha256": "44dd16e478a2a39a2ffbb9d51a96a3991ceff2c4acde51b2ec1323eb5d1c634e",
+    "gitBlob": "3631fad4d6fa425c3eba4cb7491c621520620ea5"
+  },
+  "wholeOriginalMemberIndex": {
+    "name": "members.original.json",
+    "bytes": 40748,
+    "sha256": "79d9755d5ff7e0f9e0804933ee4af39ed869665e5b1a2620c6038e0215aad99f",
+    "gitBlob": "7bac0c287be6d31c8661b8a11fd79ca8a6c196ad"
+  },
+  "primaryHostTree": {
+    "name": "host-tree.original.json",
+    "bytes": 64807,
+    "sha256": "0b991703a7c5fe346c61cc58491f7919416097d5aba2717ab452ba68781b6538",
+    "gitBlob": "18c9b5388e95f1947480c37eaeb4b9a5b364c0d3"
+  },
+  "wholeJobLog": {
+    "name": "job.original.log",
+    "bytes": 42238,
+    "sha256": "1b5b212ff255466b506b9a891b7f1a7e6085464a416f014c3d1fe95a91934d05",
+    "gitBlob": "006a26aaa7196cdf495622620afdae20bb3f15ef"
+  },
+  "sourceBodies": [
+    {
+      "name": "after-contract.swift",
+      "bytes": 17677,
+      "sha256": "22d12ca1e9d1ff7a1e9c59986697841abf02514325f4fab778ca947be086e4e5",
+      "gitBlob": "300300cd5e3420f06b6d3343339590590b6b3043"
+    },
+    {
+      "name": "after-inputs.json",
+      "bytes": 291388,
+      "sha256": "b1f8587800cbc7e7db9ebdfa1a2a88cae87931513a458acd4d53328f6bba2a1d",
+      "gitBlob": "efe71c272c0660778578112a3e122bc87fc9e55f"
+    }
+  ],
+  "originalArchive": {
+    "path": "/var/lib/pinkha-any-swift22-53f-failure-intake-20261129-1/artifact.original.zip",
+    "bytes": 338715,
+    "sha256": "dd3da9caef078f6442fbd54b43d52d8895f01db0e5d2dd51d591fc0e487ae037",
+    "members": 178,
+    "intakeReceipt": {
+      "path": "/var/lib/pinkha-any-swift22-53f-failure-intake-20261129-1/receipt.original.json",
+      "bytes": 95343,
+      "sha256": "99233a8d2c7f41ad9851a1ce9288cd5b5034dcd9bacc216a1a85720e315aa084"
+    }
+  },
+  "actualScope": {
+    "source": "53f45c31a7d2795b91bc965604af271d7105cff5",
+    "run": 46307882763,
+    "job": 141487322802,
+    "commandGroups": 31,
+    "all31GroupsPositivelyAbsent": true,
+    "dependencyResolution": "All four genuine resolver/strict graph/source checks PASS: Engine 2, Hanlin 21, Host 3, UI 27 remote pins. Original before/seed/resolved/after locks retained.",
+    "testsPassed": 0,
+    "testsExecuted": 0,
+    "testsExpected": 22,
+    "compile": "FAIL in first Hanlin package command; Host contract line166 definite-initialization diagnostic.",
+    "nativeAppUIKitMountedAcceptance": false
+  },
+  "readback": {
+    "all8GitBodiesWholeByteSHA256AndGitVerified": true
+  },
+  "newRuntime": {
+    "invocations": 0,
+    "dispatches": 0,
+    "sourceCompile": "NOT_RUN"
+  }
+}

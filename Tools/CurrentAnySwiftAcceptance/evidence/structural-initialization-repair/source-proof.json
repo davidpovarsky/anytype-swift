@@ -1,0 +1,142 @@
+{
+  "schema": "pinkha-swift22-53f-definite-initialization-source-proof-v1",
+  "status": "PASS_SOURCE_ONLY_RUNTIME_PENDING",
+  "sourceParent": "53f45c31a7d2795b91bc965604af271d7105cff5",
+  "sourceParentTree": "763b9e6ad89efb7d489d7b6aa381de175c2b7322",
+  "exactChangedPaths": [
+    "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralEditorContract.swift",
+    "Tools/CurrentAnySwiftAcceptance/inputs.json"
+  ],
+  "sourceSplices": 1,
+  "dataSplices": 1,
+  "sourceMeaning": {
+    "originalFailure": "AnyStructuralEditorContract.swift:166:33: constant 'self.frontier' captured by a closure before being initialized",
+    "replacement": "Use direct optional binding and negated exact CID comparison; no closure captures partially initialized self.",
+    "nilExpectedEpoch": "continues, unchanged",
+    "equalExpectedEpoch": "continues, unchanged",
+    "differentExpectedEpoch": "throws AnyStructuralEditorError.staleInput before frontier assignment, unchanged",
+    "byteEquality": "AnyStructuralContract.exact uses utf8.elementsEqual; whole helper unchanged",
+    "validationOrder": "All service/grammar/space/object/provisional/frontier/block/outcome checks retain their original order and bytes."
+  },
+  "preservation": {
+    "entireSourceOutsideOneLine": true,
+    "testsWholeUnchanged": [
+      {
+        "path": "Modules/PinkhaAnyHanlin/Tests/PinkhaAnyHanlinTests/PinkhaMiniAppsReturnQueueTests.swift",
+        "bytes": 10674,
+        "sha256": "f17d766762a789deea1f8dac436553ebfcfaddcf97f58c5d188ecea0df2c9e34",
+        "gitBlob": "162a32b2a755ccc5bab3a6754137be19f288269b",
+        "mode": "100644"
+      },
+      {
+        "path": "Modules/PinkhaAnyEngine/Tests/PinkhaAnyEngineTests/AnyStructuralBoundRouteTests.swift",
+        "bytes": 1427,
+        "sha256": "b6c025b86bd73a38453cecfccb1478cf3c7c12a5910a9c2b60c71fb022f41372",
+        "gitBlob": "05d4702e03a7e4d594e14056e60b60c008e00d00",
+        "mode": "100644"
+      },
+      {
+        "path": "Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyStructuralKeyboardContractTests.swift",
+        "bytes": 11463,
+        "sha256": "453d99836594b12bcd5041e8a3369371c0a96e5deb62a960e349c548739b432b",
+        "gitBlob": "a1f26ae5770f50e644bc24a016f9d2bfe1fb2631",
+        "mode": "100644"
+      },
+      {
+        "path": "Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyNativeLibraryRecoveryTests.swift",
+        "bytes": 9988,
+        "sha256": "4b782b8ad2a28b14e60fbc61473b5ff94fe066cd8cfb7f51a184f0898fa1b9bb",
+        "gitBlob": "bc1b5fe3401420fd186f570caf8882424258f13f",
+        "mode": "100644"
+      }
+    ],
+    "cohortsWholeUnchanged": true,
+    "expectedMethodCount": 22,
+    "caller": {
+      "bytes": 37005,
+      "sha256": "c4284a57acf30b63329d1dc845b515a8a0a394e008e26ad8d20fe58636805fbf",
+      "gitBlob": "f0806740eeb7adae2c77f43002045879d2d417d3"
+    },
+    "callerWholeUnchanged": true,
+    "resolverAndPoliciesWholeUnchanged": true,
+    "allOther28ModuleTreesExact": true,
+    "baseCommitAndBaseTreeUnchanged": true,
+    "whole1025SDKRowsExact": true,
+    "all56DependencyPinsExact": true
+  },
+  "moduleTree": {
+    "allTrees": [
+      {
+        "path": "",
+        "sha": "31226afc3938bbc6537bdc1a99731ba5b11ea2c6",
+        "children": 10
+      },
+      {
+        "path": "Evidence",
+        "sha": "a16377ab1741bfd3707feafca5ee8b6f4b64ba34",
+        "children": 4
+      },
+      {
+        "path": "Sources",
+        "sha": "1bb80bcc26e6826a04c042577ee77440adb95362",
+        "children": 2
+      },
+      {
+        "path": "Sources/PinkhaAnyHost",
+        "sha": "4262c55775a5029748a2d52197e206529a471925",
+        "children": 86
+      },
+      {
+        "path": "Sources/PinkhaAnyHostProbe",
+        "sha": "7a5d099440762439e50ee01fd84c0a5db2ea7323",
+        "children": 5
+      },
+      {
+        "path": "Tests",
+        "sha": "48250085b87e982d1b676a283fb3cca21abc6620",
+        "children": 2
+      },
+      {
+        "path": "Tests/Fixtures",
+        "sha": "e783c96a36153e8677e438970507dc76788ef27b",
+        "children": 1
+      },
+      {
+        "path": "Tests/PinkhaAnyHostTests",
+        "sha": "03a116b6b60acb40bee95b2ccfdffb0fddc810dc",
+        "children": 84
+      }
+    ],
+    "changes": [
+      {
+        "path": "Sources/PinkhaAnyHost",
+        "before": "4262c55775a5029748a2d52197e206529a471925",
+        "after": "fe97f76daad0936834012851d1b0986e9f427082"
+      },
+      {
+        "path": "Sources",
+        "before": "1bb80bcc26e6826a04c042577ee77440adb95362",
+        "after": "c847015af89e183e79e63667ceb0f1f5f56764de"
+      },
+      {
+        "path": "",
+        "before": "31226afc3938bbc6537bdc1a99731ba5b11ea2c6",
+        "after": "5c98a52fca2b67949b75aa73c3122dd4e1a73285"
+      }
+    ],
+    "totalRows": 194,
+    "leaves": 187,
+    "correctedDerivation": "Bottom-up directory depth treats root as depth zero; initial in-memory intermediate used equal root/Sources ordering and was corrected before any source, blob, or ref publication."
+  },
+  "semanticPeer": {
+    "agent": "/root/sdk_hanlin",
+    "result": "Nil remains no epoch check; nonnil uses exact CID byte equality at same validation point; premature self closure capture removed.",
+    "runtimeClaim": false
+  },
+  "runtime": {
+    "newInvocation": false,
+    "compile": false,
+    "tests": false,
+    "refMutation": false
+  }
+}
