@@ -1,0 +1,808 @@
+{
+  "schema": "pinkha-gnu6-current23-original-diagnostic-root-qualification-v1",
+  "status": "EXACT23_TWO_PASS_METADATA_OBSERVED_NOT_REUSE_ACCEPTANCE",
+  "worker": {
+    "gitBlob": "793baafceddedaa628538223de7be700038ea502",
+    "bytes": 19749,
+    "sha256": "280636a993eb747a161dc7d6a1052081d58992c28d9200e0e1392f925997ecfd"
+  },
+  "sourceProof": {
+    "gitBlob": "3633657570d64c2b86a459994087b0bddd24b242",
+    "bytes": 5926,
+    "sha256": "6a2896fdf4766a54ca7aa2e7f1cd5acb209eb2a3e402f7b3431c1c6b27954669"
+  },
+  "independentPeer": {
+    "gitBlob": "e9e6643c563d7d17e37fe04fb6e7e0dfa284dcc9",
+    "bytes": 7177,
+    "sha256": "8a8e4dd18c1eb3ab11cb05e8ae4427fc353b1ab19959ba717177731cd0ed3edd"
+  },
+  "originalProvider": {
+    "gitBlob": "afe72e42a6120d2057ab82274d5d87dd86a213c5",
+    "bytes": 12443,
+    "sha256": "4877984436e8079b6ee339900541f1ab30acddc3979303055876c7583152b193"
+  },
+  "completeOriginalStdout": {
+    "gitBlob": "3b3de9c189904b1ee32820534a4a4928147dbec2",
+    "bytes": 10520,
+    "sha256": "1a02fe42e64cde93509e2b5e60b5e0f2c500330b21408f40009326704ccf6281"
+  },
+  "providerObserved": {
+    "ok": true,
+    "returncode": 0,
+    "duration": 0.09,
+    "command": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_8df57daeadf9446f999c6cf5b9fe4bcc/gnu6_namespace23_diagnostic.py"
+    ],
+    "cleanup": true
+  },
+  "actualScope": {
+    "rows": 23,
+    "passes": 2,
+    "namedOpenStatOperations": 1236,
+    "peakOwnedFDs": 9,
+    "allOwnedDescriptorsClosed": true,
+    "uncertaintyOrCloseErrors": 0,
+    "originalExpectedMetadataUnmodified": true,
+    "changedNamespaceCount": 8,
+    "changedFieldsOnly": [
+      8
+    ],
+    "field8": "st_atime_ns",
+    "other15NamespacesFull11Equal": true,
+    "allOtherTenFieldsOfEightChangedNamespacesEqual": true,
+    "causeAttributed": false
+  },
+  "exactChangedRows": [
+    {
+      "changedIndices": [
+        8
+      ],
+      "currentDiscoveryOpenFinalExact": true,
+      "currentFull11": [
+        "2064",
+        "2",
+        "17917",
+        "1001",
+        "1002",
+        "20",
+        "4096",
+        "8",
+        "1795971443566254763",
+        "1795776906848091757",
+        "1795776906848091757"
+      ],
+      "originalFull11": [
+        "2064",
+        "2",
+        "17917",
+        "1001",
+        "1002",
+        "20",
+        "4096",
+        "8",
+        "1795884587770614625",
+        "1795776906848091757",
+        "1795776906848091757"
+      ],
+      "path": "/mnt/development",
+      "secondPassFull11Exact": true
+    },
+    {
+      "changedIndices": [
+        8
+      ],
+      "currentDiscoveryOpenFinalExact": true,
+      "currentFull11": [
+        "2064",
+        "4718593",
+        "17917",
+        "1001",
+        "1002",
+        "4",
+        "4096",
+        "8",
+        "1795971446320270994",
+        "1795391244183714286",
+        "1795391244183714286"
+      ],
+      "originalFull11": [
+        "2064",
+        "4718593",
+        "17917",
+        "1001",
+        "1002",
+        "4",
+        "4096",
+        "8",
+        "1795884590442630158",
+        "1795391244183714286",
+        "1795391244183714286"
+      ],
+      "path": "/mnt/development/toolchains",
+      "secondPassFull11Exact": true
+    },
+    {
+      "changedIndices": [
+        8
+      ],
+      "currentDiscoveryOpenFinalExact": true,
+      "currentFull11": [
+        "2064",
+        "4718595",
+        "17917",
+        "1001",
+        "1002",
+        "3",
+        "4096",
+        "8",
+        "1795971446323271012",
+        "1795390904753709904",
+        "1795390909220736411"
+      ],
+      "originalFull11": [
+        "2064",
+        "4718595",
+        "17917",
+        "1001",
+        "1002",
+        "3",
+        "4096",
+        "8",
+        "1795884590444630170",
+        "1795390904753709904",
+        "1795390909220736411"
+      ],
+      "path": "/mnt/development/toolchains/go1.27.4",
+      "secondPassFull11Exact": true
+    },
+    {
+      "changedIndices": [
+        8
+      ],
+      "currentDiscoveryOpenFinalExact": true,
+      "currentFull11": [
+        "2064",
+        "4718596",
+        "17917",
+        "1001",
+        "1002",
+        "10",
+        "4096",
+        "8",
+        "1795971446324271017",
+        "1793651780000000000",
+        "1795390909220736411"
+      ],
+      "originalFull11": [
+        "2064",
+        "4718596",
+        "17917",
+        "1001",
+        "1002",
+        "10",
+        "4096",
+        "8",
+        "1795884590445630176",
+        "1793651780000000000",
+        "1795390909220736411"
+      ],
+      "path": "/mnt/development/toolchains/go1.27.4/go",
+      "secondPassFull11Exact": true
+    },
+    {
+      "changedIndices": [
+        8
+      ],
+      "currentDiscoveryOpenFinalExact": true,
+      "currentFull11": [
+        "2064",
+        "4718725",
+        "17917",
+        "1001",
+        "1002",
+        "58",
+        "4096",
+        "8",
+        "1795971446330271053",
+        "1793651780000000000",
+        "1795390909218736399"
+      ],
+      "originalFull11": [
+        "2064",
+        "4718725",
+        "17917",
+        "1001",
+        "1002",
+        "58",
+        "4096",
+        "8",
+        "1795884590450630205",
+        "1793651780000000000",
+        "1795390909218736399"
+      ],
+      "path": "/mnt/development/toolchains/go1.27.4/go/src",
+      "secondPassFull11Exact": true
+    },
+    {
+      "changedIndices": [
+        8
+      ],
+      "currentDiscoveryOpenFinalExact": true,
+      "currentFull11": [
+        "2064",
+        "4728887",
+        "17917",
+        "1001",
+        "1002",
+        "11",
+        "12288",
+        "24",
+        "1795971446593272603",
+        "1793651780000000000",
+        "1795390909132735889"
+      ],
+      "originalFull11": [
+        "2064",
+        "4728887",
+        "17917",
+        "1001",
+        "1002",
+        "11",
+        "12288",
+        "24",
+        "1795875969112731361",
+        "1793651780000000000",
+        "1795390909132735889"
+      ],
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/net",
+      "secondPassFull11Exact": true
+    },
+    {
+      "changedIndices": [
+        8
+      ],
+      "currentDiscoveryOpenFinalExact": true,
+      "currentFull11": [
+        "2064",
+        "4729733",
+        "17917",
+        "1001",
+        "1002",
+        "14",
+        "28672",
+        "64",
+        "1795971446619272756",
+        "1793651780000000000",
+        "1795390909128735865"
+      ],
+      "originalFull11": [
+        "2064",
+        "4729733",
+        "17917",
+        "1001",
+        "1002",
+        "14",
+        "28672",
+        "64",
+        "1795875967800723726",
+        "1793651780000000000",
+        "1795390909128735865"
+      ],
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/runtime",
+      "secondPassFull11Exact": true
+    },
+    {
+      "changedIndices": [
+        8
+      ],
+      "currentDiscoveryOpenFinalExact": true,
+      "currentFull11": [
+        "2064",
+        "4729787",
+        "17917",
+        "1001",
+        "1002",
+        "2",
+        "4096",
+        "8",
+        "1795971446651272945",
+        "1793651780000000000",
+        "1795390909128735865"
+      ],
+      "originalFull11": [
+        "2064",
+        "4729787",
+        "17917",
+        "1001",
+        "1002",
+        "2",
+        "4096",
+        "8",
+        "1795875969926736097",
+        "1793651780000000000",
+        "1795390909128735865"
+      ],
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+      "secondPassFull11Exact": true
+    }
+  ],
+  "allCurrentRows": [
+    {
+      "path": "/",
+      "metadata11": [
+        "2049",
+        "2",
+        "16877",
+        "0",
+        "0",
+        "24",
+        "4096",
+        "8",
+        "1795946849021999087",
+        "1795858723017323876",
+        "1795858723017323876"
+      ]
+    },
+    {
+      "path": "/etc",
+      "metadata11": [
+        "2049",
+        "38",
+        "16877",
+        "0",
+        "0",
+        "132",
+        "12288",
+        "24",
+        "1795956272870669761",
+        "1795955311563043295",
+        "1795955311563043295"
+      ]
+    },
+    {
+      "path": "/mnt",
+      "metadata11": [
+        "2049",
+        "1668",
+        "16877",
+        "0",
+        "0",
+        "3",
+        "4096",
+        "8",
+        "1795958765418413264",
+        "1795381952609938289",
+        "1795381952609938289"
+      ]
+    },
+    {
+      "path": "/mnt/development",
+      "metadata11": [
+        "2064",
+        "2",
+        "17917",
+        "1001",
+        "1002",
+        "20",
+        "4096",
+        "8",
+        "1795971443566254763",
+        "1795776906848091757",
+        "1795776906848091757"
+      ]
+    },
+    {
+      "path": "/mnt/development/toolchains",
+      "metadata11": [
+        "2064",
+        "4718593",
+        "17917",
+        "1001",
+        "1002",
+        "4",
+        "4096",
+        "8",
+        "1795971446320270994",
+        "1795391244183714286",
+        "1795391244183714286"
+      ]
+    },
+    {
+      "path": "/mnt/development/toolchains/go1.27.4",
+      "metadata11": [
+        "2064",
+        "4718595",
+        "17917",
+        "1001",
+        "1002",
+        "3",
+        "4096",
+        "8",
+        "1795971446323271012",
+        "1795390904753709904",
+        "1795390909220736411"
+      ]
+    },
+    {
+      "path": "/mnt/development/toolchains/go1.27.4/go",
+      "metadata11": [
+        "2064",
+        "4718596",
+        "17917",
+        "1001",
+        "1002",
+        "10",
+        "4096",
+        "8",
+        "1795971446324271017",
+        "1793651780000000000",
+        "1795390909220736411"
+      ]
+    },
+    {
+      "path": "/mnt/development/toolchains/go1.27.4/go/src",
+      "metadata11": [
+        "2064",
+        "4718725",
+        "17917",
+        "1001",
+        "1002",
+        "58",
+        "4096",
+        "8",
+        "1795971446330271053",
+        "1793651780000000000",
+        "1795390909218736399"
+      ]
+    },
+    {
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/net",
+      "metadata11": [
+        "2064",
+        "4728887",
+        "17917",
+        "1001",
+        "1002",
+        "11",
+        "12288",
+        "24",
+        "1795971446593272603",
+        "1793651780000000000",
+        "1795390909132735889"
+      ]
+    },
+    {
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/runtime",
+      "metadata11": [
+        "2064",
+        "4729733",
+        "17917",
+        "1001",
+        "1002",
+        "14",
+        "28672",
+        "64",
+        "1795971446619272756",
+        "1793651780000000000",
+        "1795390909128735865"
+      ]
+    },
+    {
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+      "metadata11": [
+        "2064",
+        "4729787",
+        "17917",
+        "1001",
+        "1002",
+        "2",
+        "4096",
+        "8",
+        "1795971446651272945",
+        "1793651780000000000",
+        "1795390909128735865"
+      ]
+    },
+    {
+      "path": "/usr",
+      "metadata11": [
+        "2049",
+        "1682",
+        "16877",
+        "0",
+        "0",
+        "12",
+        "4096",
+        "8",
+        "1795901764698181528",
+        "1788472945679386376",
+        "1788472945679386376"
+      ]
+    },
+    {
+      "path": "/usr/bin",
+      "metadata11": [
+        "2049",
+        "1683",
+        "16877",
+        "0",
+        "0",
+        "2",
+        "36864",
+        "72",
+        "1795935247023805985",
+        "1795761442614687537",
+        "1795761442614687537"
+      ]
+    },
+    {
+      "path": "/usr/include",
+      "metadata11": [
+        "2049",
+        "2647",
+        "16877",
+        "0",
+        "0",
+        "41",
+        "4096",
+        "8",
+        "1795900802612477944",
+        "1795675256784231161",
+        "1795675256784231161"
+      ]
+    },
+    {
+      "path": "/usr/lib",
+      "metadata11": [
+        "2049",
+        "4177",
+        "16877",
+        "0",
+        "0",
+        "88",
+        "4096",
+        "8",
+        "1795959236536204806",
+        "1795587855035194678",
+        "1795587855035194678"
+      ]
+    },
+    {
+      "path": "/usr/lib/aarch64-linux-gnu",
+      "metadata11": [
+        "2049",
+        "4852",
+        "16877",
+        "0",
+        "0",
+        "61",
+        "69632",
+        "144",
+        "1795959236535204800",
+        "1795761490787918986",
+        "1795761490787918986"
+      ]
+    },
+    {
+      "path": "/usr/lib/gcc",
+      "metadata11": [
+        "2049",
+        "533265",
+        "16877",
+        "0",
+        "0",
+        "3",
+        "4096",
+        "8",
+        "1795901767494197937",
+        "1795391112114936452",
+        "1795391112114936452"
+      ]
+    },
+    {
+      "path": "/usr/lib/gcc/aarch64-linux-gnu",
+      "metadata11": [
+        "2049",
+        "533266",
+        "16877",
+        "0",
+        "0",
+        "3",
+        "4096",
+        "8",
+        "1795916993053850314",
+        "1795391112114936452",
+        "1795391112114936452"
+      ]
+    },
+    {
+      "path": "/usr/lib/gcc/aarch64-linux-gnu/13",
+      "metadata11": [
+        "2049",
+        "533267",
+        "16877",
+        "0",
+        "0",
+        "4",
+        "4096",
+        "8",
+        "1795916995714866602",
+        "1795391115067953869",
+        "1795391115067953869"
+      ]
+    },
+    {
+      "path": "/usr/libexec",
+      "metadata11": [
+        "2049",
+        "83609",
+        "16877",
+        "0",
+        "0",
+        "13",
+        "4096",
+        "8",
+        "1795901787352314470",
+        "1795391110555927257",
+        "1795391110555927257"
+      ]
+    },
+    {
+      "path": "/usr/libexec/gcc",
+      "metadata11": [
+        "2049",
+        "533222",
+        "16877",
+        "0",
+        "0",
+        "3",
+        "4096",
+        "8",
+        "1795901787358314505",
+        "1795391110555927257",
+        "1795391110555927257"
+      ]
+    },
+    {
+      "path": "/usr/libexec/gcc/aarch64-linux-gnu",
+      "metadata11": [
+        "2049",
+        "533223",
+        "16877",
+        "0",
+        "0",
+        "3",
+        "4096",
+        "8",
+        "1795901787359314511",
+        "1795391110555927257",
+        "1795391110555927257"
+      ]
+    },
+    {
+      "path": "/usr/libexec/gcc/aarch64-linux-gnu/13",
+      "metadata11": [
+        "2049",
+        "533224",
+        "16877",
+        "0",
+        "0",
+        "2",
+        "4096",
+        "8",
+        "1795901787359314511",
+        "1795391113939947216",
+        "1795391113939947216"
+      ]
+    }
+  ],
+  "appliedResourceLimits": [
+    {
+      "applied": [
+        "67108864",
+        "67108864"
+      ],
+      "before": [
+        "-1",
+        "-1"
+      ],
+      "hardCeiling": 67108864,
+      "name": "AS",
+      "requested": [
+        "67108864",
+        "67108864"
+      ],
+      "softCeiling": 67108864
+    },
+    {
+      "applied": [
+        "2",
+        "3"
+      ],
+      "before": [
+        "-1",
+        "-1"
+      ],
+      "hardCeiling": 3,
+      "name": "CPU",
+      "requested": [
+        "2",
+        "3"
+      ],
+      "softCeiling": 2
+    },
+    {
+      "applied": [
+        "32",
+        "32"
+      ],
+      "before": [
+        "1024",
+        "524288"
+      ],
+      "hardCeiling": 32,
+      "name": "NOFILE",
+      "requested": [
+        "32",
+        "32"
+      ],
+      "softCeiling": 32
+    },
+    {
+      "applied": [
+        "0",
+        "0"
+      ],
+      "before": [
+        "-1",
+        "-1"
+      ],
+      "hardCeiling": 0,
+      "name": "FSIZE",
+      "requested": [
+        "0",
+        "0"
+      ],
+      "softCeiling": 0
+    },
+    {
+      "applied": [
+        "0",
+        "0"
+      ],
+      "before": [
+        "0",
+        "-1"
+      ],
+      "hardCeiling": 0,
+      "name": "CORE",
+      "requested": [
+        "0",
+        "0"
+      ],
+      "softCeiling": 0
+    }
+  ],
+  "alarmRestorationErrors": [],
+  "zeroActivities": {
+    "payloadReads": 0,
+    "directoryEnumeration": 0,
+    "readlink": 0,
+    "children": 0,
+    "network": 0,
+    "targetWrites": 0,
+    "xattr": 0,
+    "GNU": 0,
+    "old19Replay": 0
+  },
+  "scopeLimits": [
+    "Only namespace metadata was observed. This says nothing fresh about the50 regular files,16 symlink identities or77 aliases that the failed runtime did not finish checking.",
+    "No byte/content change or unchanged-content claim is inferred from directory atime changes; no cause is attributed.",
+    "No generic atime exception, original-row rewrite, GNU success or automatic reuse grant is introduced.",
+    "A new runtime source/observation transition must retain the old/current exact metadata separately and still freshly check all full11, symlink/alias/source/child/closure conditions."
+  ],
+  "originalFailedRuntimePreserved": "job_cdd8a911ebf9"
+}

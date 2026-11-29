@@ -1,0 +1,142 @@
+{
+  "schema": "pinkha-gnu6-exact66-root-source-peer-v1",
+  "status": "SOURCE_CLEAR_FOR_ONE_METADATA_ONLY_OBSERVATION",
+  "source": {
+    "gitBlob": "6ba4a4995aa3eacc3f7152741861df37febbf088",
+    "bytes": 38678,
+    "sha256": "b9fd7ba1a150d423cd330c556b5921256d786bf40b4c64bf84141f698afdba12"
+  },
+  "projection": {
+    "gitBlob": "3a1e2cf603b3abf502d6f2abbef2bc81dca823f4",
+    "bytes": 23468,
+    "sha256": "723b507ddb5a009ff054dd94ec1bb4b744780a4d2fd18fcaef7592182826f3af"
+  },
+  "derivation": {
+    "gitBlob": "952f9e0296b419b9ccbae8ef118a35b46ff16a8f",
+    "bytes": 62173,
+    "sha256": "798b90cebbd190c9c68578e8b33aab7081962ea655e6e3f8cfddea4ce4f14fb0"
+  },
+  "predecessor": {
+    "gitBlob": "793baafceddedaa628538223de7be700038ea502",
+    "bytes": 19749,
+    "sha256": "280636a993eb747a161dc7d6a1052081d58992c28d9200e0e1392f925997ecfd"
+  },
+  "original23Actual": {
+    "provider": {
+      "gitBlob": "afe72e42a6120d2057ab82274d5d87dd86a213c5",
+      "bytes": 12443,
+      "sha256": "4877984436e8079b6ee339900541f1ab30acddc3979303055876c7583152b193"
+    },
+    "stdout": {
+      "gitBlob": "3b3de9c189904b1ee32820534a4a4928147dbec2",
+      "bytes": 10520,
+      "sha256": "1a02fe42e64cde93509e2b5e60b5e0f2c500330b21408f40009326704ccf6281"
+    },
+    "rootQualification": {
+      "gitBlob": "413b5ff34c1cac164d7dce47bbcdf16b1043d16c",
+      "bytes": 16719,
+      "sha256": "eefe37e064d942e57fb8a2fd7a6dd11dd2803b4aef34c70772f3e106e17afcde"
+    },
+    "actualStatus": "EXACT23_TWO_PASS_METADATA_OBSERVED_NOT_REUSE_ACCEPTANCE",
+    "originalExitCode": 0,
+    "originalDurationSeconds": 0.09,
+    "completedPasses": 2,
+    "namedOpenStatOperations": 1236,
+    "peakOwnedFDs": 9,
+    "changedNamespaces": 8,
+    "onlyChangedIndices": [
+      8
+    ],
+    "unchangedNamespaces": 15,
+    "allCurrentOtherFieldsEqual": true,
+    "scope": "Directory metadata only. The fifty regular files and sixteen symlink leaves were not inspected by that observer. Its originals and unchanged source remain preserved."
+  },
+  "independentJoins": {
+    "independentOriginalObserverProjection": true,
+    "embeddedProjectionExact": true,
+    "helperPins": [
+      {
+        "name": "need",
+        "bytes": 80,
+        "sha256": "e3cfffa7c6fdc7253a9b8e6a787be4abe2d9944bbb99306c72955582cdc3e2e0"
+      },
+      {
+        "name": "close_error",
+        "bytes": 143,
+        "sha256": "5807facd5e9feaba82bfae8fc52e9e5fc01ecb516a8c21442bcbce672af9aa61"
+      },
+      {
+        "name": "custody",
+        "bytes": 513,
+        "sha256": "1e8769c2c6eddc480e035add8f5741b78e7f244a50f7a24872e490dbb1df9194"
+      },
+      {
+        "name": "own_open",
+        "bytes": 956,
+        "sha256": "b602de9348df92548542833894cdc19da07c31b334711262871265fedc90cf67"
+      },
+      {
+        "name": "close",
+        "bytes": 591,
+        "sha256": "c4ecdf3cafd647a089b78224b991b42f76d9d1c154a302645da92047cee298db"
+      },
+      {
+        "name": "close_scanner",
+        "bytes": 550,
+        "sha256": "d5cc9c7ff0cad441957c944bea1feedb796fa709b3739f905a2d816a17ef541e"
+      },
+      {
+        "name": "cleanup",
+        "bytes": 578,
+        "sha256": "e3e18577e0e6a24b7b1ca9c1c5b51e3e9053f2889753851a4d3a112e98d76b10"
+      },
+      {
+        "name": "preserve_inherited_limits",
+        "bytes": 1209,
+        "sha256": "5aa7256d76022bcc1aac2db3bccccffe2f5a8a2b3271c7b4da98483b265eeb27"
+      },
+      {
+        "name": "meta",
+        "bytes": 223,
+        "sha256": "bfadeb15fff1dbce687f3bdac36e55d44d74ede668dabb611a0fffd833143852"
+      },
+      {
+        "name": "open_dir",
+        "bytes": 215,
+        "sha256": "829755691844e7b15aa93f0efb2dee4e1f21d4aae61afc2f8f24b0d4b7e09b25"
+      }
+    ],
+    "counts": {
+      "files": 50,
+      "symlinks": 16,
+      "paths": 66,
+      "predictedNamedOperations": 5184,
+      "predictedPeakOwnedDescriptors": 10
+    }
+  },
+  "mechanical": {
+    "rules": 11,
+    "occurrences": 12,
+    "wholeForward": true,
+    "wholeInverse": true
+  },
+  "review": {
+    "scope": "Independently projects exactly the genuine eec42451 currentRows regular50 and symlink16 inode paths and full11 strings; no added physical path or inferred owner. Two passes enumerate only fixed pathname components and stat them through no-follow O_PATH descriptors. The last component uses O_PATH without O_DIRECTORY; its declared regular/symlink type is checked in discovery/open/name/final metadata. No symlink target is read or followed.",
+    "custody": "Seven donor helpers and the entire non-raising limit function, metadata conversion and directory opener are byte-exact to the already-qualified793baa worker. All owned descriptors register before return; uncertainty is retained, never retried. Both passes require positive final closure per path. Active borrowed alarm is refused and owned handler restoration is checked.",
+    "bounds": "Independent static count is5184 named open/stat operations with peak10 owned descriptors, below8192/32.10-second work/deadline,CPU2/3,AS64MiB,FSIZE/core0; outer15. Payload projection fits32KiB. Output is complete no-LF canonicalASCII JSON<=64KiB, raw deflate9 with exact gzip header mtime0 and CRC/ISIZE; exact four-key base64 envelope<=32KiB plus LF.",
+    "failure": "Any operation, closure, alarm-restoration, encoding or deadline error prevents acceptance. Overflow emits an explicitly incomplete FAIL; a postflush deadline failure still produces nonzero provider exit, which receiver must require. No accepted19 replay, GNU/child, target write, readlink, payload read, directory enumeration, xattr or network is requested.",
+    "conclusion": "Only the current full11 difference and within-observation stability will be observed. No unchanged file bytes, symlink target, namespace cause, future stability, compiler/runtime or reuse acceptance follows from metadata alone."
+  },
+  "receiver": "Root will require original exit0/non-error provider, exact envelope keys/canonical base64/full gzip EOF+CRC+ISIZE/whole rawbytes and rawSHA before JSON, exact66 joined original rows, two stable passes, all custody/resource bounds and completeResultRetained. Original23 and failed GNU6 are preserved.",
+  "dispatch": {
+    "owner": "Root only after independent source review",
+    "provider": "existing Oracle SentinelX Python route",
+    "filename": "gnu6_filelink66_diagnostic.py",
+    "args": [],
+    "timeoutSeconds": 15,
+    "cleanup": true,
+    "oneActualOnly": true,
+    "sourceSelfDispatch": false
+  },
+  "executionPerformed": false
+}

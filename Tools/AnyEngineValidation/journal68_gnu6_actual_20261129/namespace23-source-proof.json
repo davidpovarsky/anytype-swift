@@ -1,0 +1,159 @@
+{
+  "schema": "pinkha-gnu6-current23-diagnostic-source-custody-v1",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "source": {
+    "gitBlob": "793baafceddedaa628538223de7be700038ea502",
+    "bytes": 19749,
+    "sha256": "280636a993eb747a161dc7d6a1052081d58992c28d9200e0e1392f925997ecfd"
+  },
+  "expectedProjection": {
+    "gitBlob": "5a68200411054d7d5958525d8e9770e424d15f3e",
+    "bytes": 7505,
+    "sha256": "c659e25f94a3854ac84f2f7543cc1f6d80137ed8926116b38df056f399487334"
+  },
+  "originalObserverChild": {
+    "gitBlob": "eec42451cc7ba71f5f0bb4f0b1b2adab51b44bc8",
+    "bytes": 54530,
+    "sha256": "921138c8f49bd6c8002c3c5c610617a8c94d1010d5b4f2a06cffebeaa352b4f3"
+  },
+  "independentProjectionJoins": true,
+  "oldDiagnosticDonor": {
+    "gitBlob": "2daa0c5b22465536bb2f0628f48094ec027c356d",
+    "bytes": 7698,
+    "sha256": "c9f71eceff20649f31801ddec6cf5ecc50e5a3f3957bf6da7c6f2bec2e538e7f"
+  },
+  "custodyDonor": {
+    "gitBlob": "ac29e7d490a3c6748c543f669c36ac2c943e21bb",
+    "bytes": 988699,
+    "sha256": "d52f32f37347c053a3ce130d671233054c0c5d9464810c11579d1a2e687f59cf"
+  },
+  "completeExactDonorFunctions": [
+    {
+      "name": "need",
+      "pin": {
+        "gitBlob": "cbd61000674c16be9a4856a712ddbe824a9b2f8e",
+        "bytes": 80,
+        "sha256": "e3cfffa7c6fdc7253a9b8e6a787be4abe2d9944bbb99306c72955582cdc3e2e0"
+      }
+    },
+    {
+      "name": "close_error",
+      "pin": {
+        "gitBlob": "89b53c1efcd51740e31de75ab18e16f4987b1585",
+        "bytes": 143,
+        "sha256": "5807facd5e9feaba82bfae8fc52e9e5fc01ecb516a8c21442bcbce672af9aa61"
+      }
+    },
+    {
+      "name": "custody",
+      "pin": {
+        "gitBlob": "1e0bf439532d695a01486301a5739c1ec64757a8",
+        "bytes": 513,
+        "sha256": "1e8769c2c6eddc480e035add8f5741b78e7f244a50f7a24872e490dbb1df9194"
+      }
+    },
+    {
+      "name": "own_open",
+      "pin": {
+        "gitBlob": "17468c6021588fd92941a9f3d23cb63f7f3056e9",
+        "bytes": 956,
+        "sha256": "b602de9348df92548542833894cdc19da07c31b334711262871265fedc90cf67"
+      }
+    },
+    {
+      "name": "close",
+      "pin": {
+        "gitBlob": "00cfbc74a143e06b8e9851aba323076c9fe5d3a7",
+        "bytes": 591,
+        "sha256": "c4ecdf3cafd647a089b78224b991b42f76d9d1c154a302645da92047cee298db"
+      }
+    },
+    {
+      "name": "close_scanner",
+      "pin": {
+        "gitBlob": "36bd6d3697a0632d63dfc39eeae11232b04a9a45",
+        "bytes": 550,
+        "sha256": "d5cc9c7ff0cad441957c944bea1feedb796fa709b3739f905a2d816a17ef541e"
+      }
+    },
+    {
+      "name": "cleanup",
+      "pin": {
+        "gitBlob": "79d9bdf4c7962510f52443cdf50417c5e01315b1",
+        "bytes": 578,
+        "sha256": "e3e18577e0e6a24b7b1ca9c1c5b51e3e9053f2889753851a4d3a112e98d76b10"
+      }
+    }
+  ],
+  "noRaisingLimitDonor": {
+    "before": {
+      "gitBlob": "162df38648335dec3887b3d7859526305bcb3017",
+      "bytes": 1222,
+      "sha256": "827e9f1555b622ae4379aeaa990599c5e85eeae103f0901349c6f700fb1ed152"
+    },
+    "current": {
+      "gitBlob": "90f36eeecdb5847a4155ad78767bd69cefb43d14",
+      "bytes": 1208,
+      "sha256": "1fbd81528a98d57983854dc49bcb322a007d3eb5bbf0d1cb1f86feb5e3320c18"
+    },
+    "oneLiteralRule": {
+      "before": "specs=((\"AS\",resource.RLIMIT_AS,268435456,268435456),\n           (\"CPU\",resource.RLIMIT_CPU,15,18),\n           (\"NOFILE\",resource.RLIMIT_NOFILE,64,64),\n           (\"FSIZE\",resource.RLIMIT_FSIZE,262144,262144),\n           (\"CORE\",resource.RLIMIT_CORE,0,0))",
+      "after": "specs=((\"AS\",resource.RLIMIT_AS,67108864,67108864),\n           (\"CPU\",resource.RLIMIT_CPU,2,3),\n           (\"NOFILE\",resource.RLIMIT_NOFILE,32,32),\n           (\"FSIZE\",resource.RLIMIT_FSIZE,0,0),\n           (\"CORE\",resource.RLIMIT_CORE,0,0))",
+      "count": 1
+    },
+    "wholeInverseExact": true
+  },
+  "scope": {
+    "fixedNamespacePaths": [
+      "/",
+      "/etc",
+      "/mnt",
+      "/mnt/development",
+      "/mnt/development/toolchains",
+      "/mnt/development/toolchains/go1.27.4",
+      "/mnt/development/toolchains/go1.27.4/go",
+      "/mnt/development/toolchains/go1.27.4/go/src",
+      "/mnt/development/toolchains/go1.27.4/go/src/net",
+      "/mnt/development/toolchains/go1.27.4/go/src/runtime",
+      "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo",
+      "/usr",
+      "/usr/bin",
+      "/usr/include",
+      "/usr/lib",
+      "/usr/lib/aarch64-linux-gnu",
+      "/usr/lib/gcc",
+      "/usr/lib/gcc/aarch64-linux-gnu",
+      "/usr/lib/gcc/aarch64-linux-gnu/13",
+      "/usr/libexec",
+      "/usr/libexec/gcc",
+      "/usr/libexec/gcc/aarch64-linux-gnu",
+      "/usr/libexec/gcc/aarch64-linux-gnu/13"
+    ],
+    "fixedCount": 23,
+    "passes": 2,
+    "maxPathParts": 10,
+    "maxNamedOpenStatCalls": 2048,
+    "wallSeconds": 10,
+    "outerSeconds": 15,
+    "CPU": [
+      2,
+      3
+    ],
+    "AS": 67108864,
+    "NOFILE": 32,
+    "FSIZE": 0,
+    "CORE": 0,
+    "maxOutputBytes": 32768,
+    "payloadReads": 0,
+    "directoryEnumeration": 0,
+    "children": 0,
+    "network": 0,
+    "targetWrites": 0,
+    "xattrReads": 0,
+    "GNUCommands": 0,
+    "old19Replay": 0,
+    "reuseGrant": false
+  },
+  "donorEvidence": "Exact custody helpers were already exercised by the accepted original ten-case synthetic custody suite; no unchanged helper replay is proposed. This newly bounded actual diagnostic is justified only by original GNU6 current-namespace refusal job_cdd8a911ebf9.",
+  "ownScaffold": "A complete first traversal of23 fixed O_PATH/NOFOLLOW directory chains compares genuine expected/full current metadata and verifies discovery/open/named/final identities. A second full traversal requires the first current full11 to remain exact. All closure uses the pinned donor registry, preserves uncertainty, and fails closed. Active borrowed alarm is refused; normal handler restored; all inherited limits are capped without raises. No changed metadata is accepted as GNU reuse and no cause is attributed."
+}
