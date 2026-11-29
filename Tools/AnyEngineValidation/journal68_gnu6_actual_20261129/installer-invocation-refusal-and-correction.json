@@ -1,0 +1,181 @@
+{
+  "schema": "pinkha-gnu6-installer-original-invocation-refusal-v1",
+  "status": "ORIGINAL_DISPATCH_ERROR_PRESERVED_NO_INSTALLATION_ACCEPTANCE",
+  "originalProvider": {
+    "gitBlob": "781d27575bfe66d1bc5cf5d16e753184559eecf4",
+    "bytes": 1907,
+    "sha256": "a86c52fa7ab13955c4a4130073fa42a0bfb2803542a335c7d598eedf096303aa"
+  },
+  "originalCompleteStdout": {
+    "gitBlob": "2f2bfd442c0e8fc4cb5804f1e4cb073137fc2fc9",
+    "bytes": 1300,
+    "sha256": "0a096c6d17a3c8cc5afe4656cde4b3e0c56b81dabf41170b3744729642113079"
+  },
+  "providerFieldsObserved": {
+    "ok": false,
+    "returncode": 1,
+    "duration": 0.07,
+    "command": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_615d4a70b94f4115b20f4dd0b6310592/install_gnu6_controls.py"
+    ],
+    "cleanup": true
+  },
+  "originalResult": {
+    "allFDsClosed": true,
+    "childrenStarted": 0,
+    "compilerInvocations": 0,
+    "completeFiles": [],
+    "created": [],
+    "descriptorCustody": {
+      "allClosed": true,
+      "closeErrors": [],
+      "ownedDescriptors": 0,
+      "ownedScanners": 0,
+      "uncertainDescriptors": [],
+      "uncertainScannerClose": false
+    },
+    "failure": "RuntimeError: closed mandatory installer source tuple",
+    "phase": "before source admission",
+    "preparation": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation6",
+    "preparationOwner": null,
+    "resourceLimits": [
+      {
+        "applied": [
+          "268435456",
+          "268435456"
+        ],
+        "before": [
+          "-1",
+          "-1"
+        ],
+        "hardCeiling": 268435456,
+        "name": "AS",
+        "requested": [
+          "268435456",
+          "268435456"
+        ],
+        "softCeiling": 268435456
+      },
+      {
+        "applied": [
+          "15",
+          "18"
+        ],
+        "before": [
+          "-1",
+          "-1"
+        ],
+        "hardCeiling": 18,
+        "name": "CPU",
+        "requested": [
+          "15",
+          "18"
+        ],
+        "softCeiling": 15
+      },
+      {
+        "applied": [
+          "64",
+          "64"
+        ],
+        "before": [
+          "1024",
+          "524288"
+        ],
+        "hardCeiling": 64,
+        "name": "NOFILE",
+        "requested": [
+          "64",
+          "64"
+        ],
+        "softCeiling": 64
+      },
+      {
+        "applied": [
+          "262144",
+          "262144"
+        ],
+        "before": [
+          "-1",
+          "-1"
+        ],
+        "hardCeiling": 262144,
+        "name": "FSIZE",
+        "requested": [
+          "262144",
+          "262144"
+        ],
+        "softCeiling": 262144
+      },
+      {
+        "applied": [
+          "0",
+          "0"
+        ],
+        "before": [
+          "0",
+          "-1"
+        ],
+        "hardCeiling": 0,
+        "name": "CORE",
+        "requested": [
+          "0",
+          "0"
+        ],
+        "softCeiling": 0
+      }
+    ],
+    "runtimeGrant": false,
+    "schema": "pinkha-journal68-gnu-six-control-installation-v1",
+    "seconds": 0.00015040114521980286,
+    "source": null,
+    "status": "FAIL_UNQUALIFIED_INSTALLATION",
+    "testEvents": 0
+  },
+  "cause": {
+    "rootDispatchError": true,
+    "observedMissingMandatorySourceTuple": true,
+    "originalFilename": "install_gnu6_controls.py",
+    "originalArguments": [],
+    "alsoRequiredFixedBasename": "install_journal68_gnu_controls.py",
+    "basis": "The unchanged perform() first requires len(sys.argv)==7 and exactly three source flags; it subsequently requires the fixed basename. Previous actual successful ac29 invocation contains these exact flags and basename with its own exact source tuple."
+  },
+  "correctedInvocation": {
+    "source": {
+      "gitBlob": "ad47c0876ba501dbc1f52dd1f5676aacc95cdfa6",
+      "bytes": 988691,
+      "sha256": "a25cb993a657edc8977d9ee132e5f11447829a9bfc3a5008e398e9199abf77bc"
+    },
+    "filename": "install_journal68_gnu_controls.py",
+    "args": [
+      "--source-bytes",
+      "988691",
+      "--source-sha256",
+      "a25cb993a657edc8977d9ee132e5f11447829a9bfc3a5008e398e9199abf77bc",
+      "--source-git-blob",
+      "ad47c0876ba501dbc1f52dd1f5676aacc95cdfa6"
+    ],
+    "cwd": "/mnt/development/projects",
+    "interpreter": "python3",
+    "outerSeconds": 25,
+    "background": false,
+    "cleanup": true
+  },
+  "limits": {
+    "sourceChanged": false,
+    "resourceOrIdentityGateChanged": false,
+    "assertionsWeakened": false,
+    "preparationOrOutputOverwritten": false,
+    "sourceAdmissionReached": false,
+    "resourceAdmissionReached": false,
+    "globalPreparation6AbsenceClaim": false,
+    "createdByThisInvocation": [],
+    "childrenStarted": 0,
+    "gnuCommands": 0,
+    "testEvents": 0
+  },
+  "nextRequirement": "A corrected invocation must independently pass original platform, tuple, basename, fresh absence, capacity, own source hash, payload and owner/closure gates. This original refusal remains failed and is not relabeled."
+}
