@@ -1,0 +1,250 @@
+{
+  "schema": "pinkha-root-native56-transport-and-install-originals-v1",
+  "scope": "Source transport and actual installation; metadata job dispatched, outcome not yet retrieved",
+  "source": {
+    "gitBlob": "0259f6831968ee27b4704e6b993e163488e1e71c",
+    "bytes": 2878235,
+    "sha256": "1487c4f70b866a2f0143712de2cc2cd0d03faa2b192ef22f1dbfa7d8565ee9ff"
+  },
+  "transfer1": {
+    "upload": "500bcad11ad44f458d4c755aebdae836",
+    "outcome": "CHECKSUM_MISMATCH_NOT_EXECUTED",
+    "actualAssembledSHA256": "32bb8d7183f2aab1388e862f4b50bd02b53c7dddebe4cd942bea88d2f6c13cf4",
+    "cause": "Root orchestration called b64encode with a JS string rather than required numeric UTF8 byte array",
+    "noInstallerExecutionFromThisTransfer": true
+  },
+  "transfer2": {
+    "upload": "20d6880d8aeb4bd298daf5f07b44907d",
+    "outcome": "EXACT_WHOLE_BYTES_AND_SHA256_ACCEPTED",
+    "path": "/var/lib/sentinelx/uploads/var/lib/sentinelx/uploads/pinkha-w1-native56-metadata-controls-20261129-transfer2/install_native56_metadata_controls.py",
+    "chunks": [
+      {
+        "index": 0,
+        "bytes": 1048576,
+        "sha256": "71023d5afde0d491bcd4d8057159734649f1eb29f54db6d27a7d5b7083e5e1f1",
+        "wholeBase64RoundtripEqual": true
+      },
+      {
+        "index": 1,
+        "bytes": 1048576,
+        "sha256": "fb07e17be683fc93759cdf388f86abb1aa841b27a2c0b452a23969b14fde0ae8",
+        "wholeBase64RoundtripEqual": true
+      },
+      {
+        "index": 2,
+        "bytes": 781083,
+        "sha256": "9fc389b376821f7056ecbe3ddda6a0638a78b233959424832e2478457fb250d9",
+        "wholeBase64RoundtripEqual": true
+      }
+    ],
+    "all3ChunksCorrectByteArrays": true
+  },
+  "bootstrap1": {
+    "source": {
+      "gitBlob": "0f7d6877d4c4bc8881827ff7883526d5f5ee2384",
+      "bytes": 3501,
+      "sha256": "ecce7d5d15d371fda68902244a4e38d1cf343fde2f1045d2cdae8bc2d8acfea3"
+    },
+    "peer": {
+      "gitBlob": "69d94c2b7fb78fe36168d945481b382442cb005e",
+      "bytes": 4501,
+      "sha256": "4b70cb3c9c985f4d480f93b833529e1c1a073cf4e0f5c5a73805af2391727bcc",
+      "key": "E-native56-installer-bootstrap-E-peer"
+    },
+    "actualExitCode": 1,
+    "seconds": 0.15,
+    "phase": "before leaf payload read and installer execution",
+    "sourceAssumption": "All upload ancestors root-owned and source0600 was not established by the transfer receipt"
+  },
+  "positivePathCorrection": {
+    "proof": {
+      "gitBlob": "42b138a0a2762e3bdded913ec1f6668bc3331587",
+      "bytes": 6373,
+      "sha256": "216711d4c12b5f7c73ec043c3686862336e9209651620c2bbcfef1c4a971388a"
+    },
+    "source": {
+      "gitBlob": "0338203e95e37a6c9911f6538bd525c52c466c46",
+      "bytes": 4235,
+      "sha256": "f2fe3e705f3e27d4cd20e01a19c0a8a99470ce7a7a0d45440c8ec90a0dd52a64"
+    },
+    "peer": {
+      "gitBlob": "8b8b9eb4e225137f66da70abda22abdce14a822b",
+      "bytes": 6981,
+      "sha256": "5733934aed72191ec3d56c0554a34dee76d7cb1dafd82b69f8210588e928242c"
+    },
+    "noPermissionsChanged": true
+  },
+  "successfulInstallation": {
+    "proof": {
+      "gitBlob": "a6d8c233b4689b63a8f0b547c20b76f11547cb55",
+      "bytes": 6033,
+      "sha256": "d61e6966a697ee89a87e8f3e03cd09b41b87b5095c2c7bc339f01430c82c032c"
+    },
+    "originals": [
+      {
+        "path": "original-install-tool.json",
+        "gitBlob": "dae1f2b7e6bee6adcb7497220ae8491723725cc6",
+        "bytes": 2294,
+        "sha256": "9cc7206ccd7e11040114c9ea0a581b9918160b4a8f34b826d92030adc5560395"
+      },
+      {
+        "path": "original-install-stdout.json",
+        "gitBlob": "e3b1964598837c59e7bc6476adc407abf0a3d9ee",
+        "bytes": 2058,
+        "sha256": "e8dec5fcfc7b9b17a4629e5c59ec26c942dfd8ee04ab4456c3204cde7de3b755"
+      }
+    ],
+    "seconds": 0.18,
+    "exitCode": 0,
+    "children": 0,
+    "GoOrTests": 0,
+    "exact2ControlBytes": 2152919
+  },
+  "entry": {
+    "source": {
+      "path": "bound-entry.py",
+      "gitBlob": "2955c2443fcec054c88ba57044abf1f9534425ba",
+      "bytes": 7874,
+      "sha256": "136f9d38c3e09fcfcf4e9940d4b5b7bec7df201e8b302c8f3f726e85594e6383"
+    },
+    "peer": {
+      "gitBlob": "462d48d3576657d0b918b4ca771d71f595e46088",
+      "bytes": 6213,
+      "sha256": "419a8eb7a8ebcc2d2e1763572f0e444045030f7a1dc767b61a943a597a13871d"
+    },
+    "job": "job_b28f61b6bc97",
+    "originalOuterSeconds": 180,
+    "status": "DISPATCHED_ONCE_NO_OUTCOME_QUALIFICATION_YET"
+  },
+  "members": [
+    {
+      "path": "transfer-admission.py",
+      "gitBlob": "45de3fba6c67fac5dd6af708f6642e4e9c246c5f",
+      "bytes": 871,
+      "sha256": "207bfadff82e6a3fdb3cd91799fdc8e9de170376ba45de0e78f98e068146ed78"
+    },
+    {
+      "path": "transfer1/original-admission-tool.json",
+      "gitBlob": "d0091c5d062dcf3bf56a04eb9c4fc1da6696483c",
+      "bytes": 688,
+      "sha256": "476086190f6dfc993206d243c37b4bda7c00061d0e031ee845e05260cec91ea0"
+    },
+    {
+      "path": "transfer1/original-admission-stdout.json",
+      "gitBlob": "f8cd5285f42664a47852ab737075fffd0ba1223f",
+      "bytes": 279,
+      "sha256": "32e2df29c7e7e195f1ffe27bd65c92154dbc6b2397852fafec83de9bd8c49849"
+    },
+    {
+      "path": "transfer1/original-upload-init.json",
+      "gitBlob": "6069a83e2c248cb90b04d95ef1ea6628890e9bf4",
+      "bytes": 373,
+      "sha256": "245f0459ca8d4dc4634737f7b9e5d2a3f2cd1f2b0e8fe010331d33859264a901"
+    },
+    {
+      "path": "transfer1/original-upload-chunk-0.json",
+      "gitBlob": "f15cc268bb5745b93a0576eaa367bad28ce8f0b6",
+      "bytes": 89,
+      "sha256": "4f3e8a1108394d43a3ae33e4a2180f1b5b6912ba670b2ab82188b6924a7b9532"
+    },
+    {
+      "path": "transfer1/original-upload-chunk-1.json",
+      "gitBlob": "d8ae7da1454710492bbcfc942631100ffff8d5c7",
+      "bytes": 89,
+      "sha256": "dd59e6a9dde3bad536e41c2f624920a6c0404cd8e89153d0892278b61abc708e"
+    },
+    {
+      "path": "transfer1/original-upload-chunk-2.json",
+      "gitBlob": "196905284a6f0a260db69caeed159fce2777c0bd",
+      "bytes": 88,
+      "sha256": "076c299415855166dab751d510b82b992a94107976896690eddcc74e84cad0b5"
+    },
+    {
+      "path": "transfer1/original-upload-checksum-refusal.json",
+      "gitBlob": "c58b66b543ca0298a31cf617a8dc6b1db3ccd7fb",
+      "bytes": 370,
+      "sha256": "d4e0a866bc2be79ed485a6b9edcb454d2960943788242c1a22186854581516d9"
+    },
+    {
+      "path": "transfer2/original-admission-tool.json",
+      "gitBlob": "7d2bda9c3189aceeb7e7d6ed6464e434d7cfd828",
+      "bytes": 689,
+      "sha256": "ba77a01028ee182d0c0669377d35c5e8331ef06e3496b4d7880074ab39727a6b"
+    },
+    {
+      "path": "transfer2/original-admission-stdout.json",
+      "gitBlob": "ce0dd00766b07b3aabee1b2f3a4aee4e6a377248",
+      "bytes": 279,
+      "sha256": "377798c9a65cc303f3c9b05be939cd0e275530b03a33a6ae47eb6840f50f0217"
+    },
+    {
+      "path": "transfer2/original-upload-init.json",
+      "gitBlob": "993ab170bbf1d709cd67d4657d36181fdb424181",
+      "bytes": 411,
+      "sha256": "652bc320bcfaa00592631710ba1a92dc155405b7c7078c89380ef6caf02d66e2"
+    },
+    {
+      "path": "transfer2/original-upload-chunk-0.json",
+      "gitBlob": "f75a2fd4d66beb05924c229e8b39d08cf5957915",
+      "bytes": 89,
+      "sha256": "b832f39008eafc1206ba20bf63d294e2cff5c84e56111fa5afea4ffb2b46c6f0"
+    },
+    {
+      "path": "transfer2/original-upload-chunk-1.json",
+      "gitBlob": "30dcdfdf1691fa05a45f96a588c50bc1b11ca560",
+      "bytes": 89,
+      "sha256": "d4f35c65e73de849616600ba82c81ec0f62cce53ed6ab5b067cfddb6afc777f0"
+    },
+    {
+      "path": "transfer2/original-upload-chunk-2.json",
+      "gitBlob": "5befcd812bcf283fd35f15bc028451ec40b33dc5",
+      "bytes": 88,
+      "sha256": "a06a8d5addb397364708887e2f57c03671a859350a16dbe5dfe372c6a11a271d"
+    },
+    {
+      "path": "transfer2/original-upload-complete.json",
+      "gitBlob": "df6b6b678850b73056129768a951ef5e72a4c943",
+      "bytes": 380,
+      "sha256": "cd6e92a617dd59b00e06580bce349f7db2757e42d0edd3134fbb72a35ed2b9b0"
+    },
+    {
+      "path": "metadata/original-dispatch.json",
+      "gitBlob": "7411dfcac4171453576612497a2814ec9b200a45",
+      "bytes": 745,
+      "sha256": "f1073b0801c17ebef65791db2a431257427dda4d26c290cda7e76fb2c83bd8ac"
+    }
+  ],
+  "wholeOriginalReadbacks": 16,
+  "retainedFailurePathOriginals": [
+    {
+      "path": "original-bootstrap-failure-tool.json",
+      "gitBlob": "4903d88a58cfabf33f46cd7e1430ba482b60cfab",
+      "bytes": 246,
+      "sha256": "c7b1db33a870b0b854727e7c7203aaaa6e9521323e06ec992783dd585faa275e"
+    },
+    {
+      "path": "original-bootstrap-failure-stdout.txt",
+      "gitBlob": "1bc353b1dc90aa8029a4b918a5c01ddebeef5c1a",
+      "bytes": 185,
+      "sha256": "5918e234f5d2e87a5979f91a89cc20b7b2f35b558b9334f6c076c4b26ca3949b"
+    },
+    {
+      "path": "path-reader.py",
+      "gitBlob": "8b553b25461494568f2a3747f82b643b1b984c16",
+      "bytes": 3200,
+      "sha256": "81972f469ad1f271a80f1baf5af8d8fe675495638b283129cbc1607822b1ec20"
+    },
+    {
+      "path": "original-path-read-tool.json",
+      "gitBlob": "6b900417fc9d4ca4994d1f74f28df0d1231b1f1d",
+      "bytes": 3055,
+      "sha256": "f00928213f9a96685076611117f815f2a4d849d211da77d55aa9bb2df811fa12"
+    },
+    {
+      "path": "original-path-read-stdout.json",
+      "gitBlob": "2f23225ffc9873967e5f329a24d43bd15aa75245",
+      "bytes": 2330,
+      "sha256": "a4c0741e4d147800f6891dec916609449e97e915a9ee0ab28a7a9e3e5e69cd8e"
+    }
+  ]
+}

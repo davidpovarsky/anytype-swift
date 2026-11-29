@@ -1,0 +1,188 @@
+{
+  "schema": "pinkha-native56-upload-source-positive-path-binding-v1",
+  "scope": "Exact source transport bootstrap; no installer body, Native/ACL assertion, filesystem permissions, or resource floor changes",
+  "originalFailure": {
+    "source": {
+      "gitBlob": "0f7d6877d4c4bc8881827ff7883526d5f5ee2384",
+      "bytes": 3501,
+      "sha256": "ecce7d5d15d371fda68902244a4e38d1cf343fde2f1045d2cdae8bc2d8acfea3"
+    },
+    "duration": 0.15,
+    "exitCode": 1,
+    "gate": "physical owned ancestor",
+    "installerExecuted": false,
+    "leafPayloadRead": false
+  },
+  "actualObservation": {
+    "duration": 0.05,
+    "exitCode": 0,
+    "payloadBytesRead": 0,
+    "children": 0,
+    "targetWrites": 0,
+    "allOwnedDescriptorsClosed": true,
+    "sourcePath": "/var/lib/sentinelx/uploads/var/lib/sentinelx/uploads/pinkha-w1-native56-metadata-controls-20261129-transfer2/install_native56_metadata_controls.py",
+    "ancestorOwners": [
+      [
+        "2049",
+        "83656",
+        "16877",
+        "0",
+        "0"
+      ],
+      [
+        "2049",
+        "83657",
+        "16877",
+        "0",
+        "0"
+      ],
+      [
+        "2049",
+        "2884912",
+        "16877",
+        "995",
+        "986"
+      ],
+      [
+        "2049",
+        "2884913",
+        "16877",
+        "995",
+        "986"
+      ],
+      [
+        "2049",
+        "2924124",
+        "16877",
+        "0",
+        "0"
+      ],
+      [
+        "2049",
+        "2925661",
+        "16877",
+        "0",
+        "0"
+      ],
+      [
+        "2049",
+        "2925673",
+        "16877",
+        "0",
+        "0"
+      ],
+      [
+        "2049",
+        "2925677",
+        "16877",
+        "0",
+        "0"
+      ],
+      [
+        "2049",
+        "2902182",
+        "16877",
+        "0",
+        "0"
+      ]
+    ],
+    "sourceFullMetadata11": [
+      "2049",
+      "2902183",
+      "33188",
+      "0",
+      "0",
+      "1",
+      "2878235",
+      "5624",
+      "1795947369002086223",
+      "1795947369006086246",
+      "1795947369006086246"
+    ],
+    "exclusiveParentFullMetadata11": [
+      "2049",
+      "2902182",
+      "16877",
+      "0",
+      "0",
+      "2",
+      "4096",
+      "8",
+      "1795947369002086223",
+      "1795947369006086246",
+      "1795947369006086246"
+    ]
+  },
+  "reason": "The original ungrounded all-ancestor-root/0600-source assumption disagreed with the actual Sentinel-managed upload: exactly two preexisting service directories are owned995:986, while the transferred code file is root-owned0644. The successor binds every actual ancestor device/inode/mode/uid/gid and the complete source/parent full11, plus unchanged exact source bytes/SHA/Git, instead of admitting a generic owner/mode set. It does not chmod, relocate or overwrite any file.",
+  "successor": {
+    "gitBlob": "0338203e95e37a6c9911f6538bd525c52c466c46",
+    "bytes": 4235,
+    "sha256": "f2fe3e705f3e27d4cd20e01a19c0a8a99470ce7a7a0d45440c8ec90a0dd52a64"
+  },
+  "rules": [
+    {
+      "before": "START=time.monotonic()",
+      "after": "OWNERS=[[\"2049\",\"83656\",\"16877\",\"0\",\"0\"],[\"2049\",\"83657\",\"16877\",\"0\",\"0\"],[\"2049\",\"2884912\",\"16877\",\"995\",\"986\"],[\"2049\",\"2884913\",\"16877\",\"995\",\"986\"],[\"2049\",\"2924124\",\"16877\",\"0\",\"0\"],[\"2049\",\"2925661\",\"16877\",\"0\",\"0\"],[\"2049\",\"2925673\",\"16877\",\"0\",\"0\"],[\"2049\",\"2925677\",\"16877\",\"0\",\"0\"],[\"2049\",\"2902182\",\"16877\",\"0\",\"0\"]]\nSOURCE_META=[\"2049\",\"2902183\",\"33188\",\"0\",\"0\",\"1\",\"2878235\",\"5624\",\"1795947369002086223\",\"1795947369006086246\",\"1795947369006086246\"]\nPARENT_META=[\"2049\",\"2902182\",\"16877\",\"0\",\"0\",\"2\",\"4096\",\"8\",\"1795947369002086223\",\"1795947369006086246\",\"1795947369006086246\"]\nSTART=time.monotonic()"
+    },
+    {
+      "before": " for part in P.split(\"/\")[1:-1]:",
+      "after": " need(len(OWNERS)==len(P.split(\"/\")[1:-1]),\"complete observed ancestor identities\")\n for part,expected in zip(P.split(\"/\")[1:-1],OWNERS):"
+    },
+    {
+      "before": "need(stat.S_ISDIR(int(before[2])) and before[0]==\"2049\" and before[3:5]==[\"0\",\"0\"],\"physical owned ancestor\")",
+      "after": "need(stat.S_ISDIR(int(before[2])) and before[:5]==expected,\"exact observed physical ancestor owner\")"
+    },
+    {
+      "before": "need(before[0]==\"2049\" and before[2:7]==[\"33152\",\"0\",\"0\",\"1\",str(N)],\"exact source type ownership mode size\")",
+      "after": "need(before==SOURCE_META and before[0]==\"2049\" and before[2:7]==[\"33188\",\"0\",\"0\",\"1\",str(N)],\"exact observed root-owned source full11\")"
+    },
+    {
+      "before": "need(ident(os.fstat(d))==LINKS[-1][3],\"exclusive uploaded source parent full11\")",
+      "after": "need(ident(os.fstat(d))==LINKS[-1][3]==PARENT_META,\"observed exclusive uploaded source parent full11\")"
+    }
+  ],
+  "wholeInverseExact": true,
+  "sourceBodyUnchanged": {
+    "gitBlob": "0259f6831968ee27b4704e6b993e163488e1e71c",
+    "bytes": 2878235,
+    "sha256": "1487c4f70b866a2f0143712de2cc2cd0d03faa2b192ef22f1dbfa7d8565ee9ff"
+  },
+  "originalMembers": [
+    {
+      "path": "original-bootstrap-failure-tool.json",
+      "gitBlob": "4903d88a58cfabf33f46cd7e1430ba482b60cfab",
+      "bytes": 246,
+      "sha256": "c7b1db33a870b0b854727e7c7203aaaa6e9521323e06ec992783dd585faa275e"
+    },
+    {
+      "path": "original-bootstrap-failure-stdout.txt",
+      "gitBlob": "1bc353b1dc90aa8029a4b918a5c01ddebeef5c1a",
+      "bytes": 185,
+      "sha256": "5918e234f5d2e87a5979f91a89cc20b7b2f35b558b9334f6c076c4b26ca3949b"
+    },
+    {
+      "path": "path-reader.py",
+      "gitBlob": "8b553b25461494568f2a3747f82b643b1b984c16",
+      "bytes": 3200,
+      "sha256": "81972f469ad1f271a80f1baf5af8d8fe675495638b283129cbc1607822b1ec20"
+    },
+    {
+      "path": "original-path-read-tool.json",
+      "gitBlob": "6b900417fc9d4ca4994d1f74f28df0d1231b1f1d",
+      "bytes": 3055,
+      "sha256": "f00928213f9a96685076611117f815f2a4d849d211da77d55aa9bb2df811fa12"
+    },
+    {
+      "path": "original-path-read-stdout.json",
+      "gitBlob": "2f23225ffc9873967e5f329a24d43bd15aa75245",
+      "bytes": 2330,
+      "sha256": "a4c0741e4d147800f6891dec916609449e97e915a9ee0ab28a7a9e3e5e69cd8e"
+    }
+  ],
+  "notClaimed": [
+    "Installer succeeded",
+    "Metadata queries ran",
+    "Source execution is safe because a test passed",
+    "Generic service owner wildcard"
+  ]
+}
