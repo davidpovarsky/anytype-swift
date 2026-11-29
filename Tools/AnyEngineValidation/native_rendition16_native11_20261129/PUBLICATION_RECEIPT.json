@@ -1,0 +1,499 @@
+{
+  "schema": "pinkha-c16-native11-normal-source-publication-receipt-v1",
+  "status": "WHOLE_SOURCE_AND_TREE_PUBLICATION_VERIFIED_NO_RUNTIME",
+  "repository": "davidpovarsky/anytype-swift",
+  "branch": "codex/chatgpt-wave15-w1-native-rendition16-native11-20261129",
+  "prefix": "Tools/AnyEngineValidation/native_rendition16_native11_20261129",
+  "sourceCommit": "26b0291c688f742e548ac8ac7fff3e1018c5bcf8",
+  "sourceTree": "696f9832d625cc845547741660c7e6086f058df6",
+  "parent": {
+    "commit": "d0aca95599cbb64abdbd43fb48d5c0fbc0022faa",
+    "tree": "c48d5112f885bbd06470d1e1a8e50aa63faa5d5e"
+  },
+  "filesExcludingThisReceipt": 22,
+  "bytesExcludingThisReceipt": 708557,
+  "files": [
+    {
+      "path": "qualify_rendition16_native11.py",
+      "mode": "100644",
+      "gitBlob": "3481001e631e6ddf1013452492cddc35211e904b",
+      "bytes": 117343,
+      "sha256": "871ff45b481b256105edcf9252db54bc345a71a6114f10c9293b4a0f9098774d"
+    },
+    {
+      "path": "QUALIFICATION_NATIVE11_PLAN.json",
+      "mode": "100644",
+      "gitBlob": "fd9be834ace18d85f831859d90b3dc1b4eac8084",
+      "bytes": 28514,
+      "sha256": "f56325e7d2cfba0f2e9ee44f3148c6bdfd58a7ce09dcbaf10053e46dde55c323"
+    },
+    {
+      "path": "native11_swift4_release.py",
+      "mode": "100644",
+      "gitBlob": "0bf7b2b14ee4a2816a08d79848511602793a328f",
+      "bytes": 29068,
+      "sha256": "c57d37febde29593f0bf0c6e2d262c8309fa71cfcb7c286b3c971e9c32ad5855"
+    },
+    {
+      "path": "METHOD_SELECTION.json",
+      "mode": "100644",
+      "gitBlob": "9641d369783b7a5189ba692c41e02f9dc6de16e7",
+      "bytes": 21609,
+      "sha256": "89470b880535d80cecbf637abd9e302ec053e17a864b1b88929b3ddbe284b867"
+    },
+    {
+      "path": "SOURCE_SELF_CHECK.json",
+      "mode": "100644",
+      "gitBlob": "9d8dbfbdab92fdfb0654a9b06397b098d6ea3c83",
+      "bytes": 9768,
+      "sha256": "97a8ecf17c8f79ac4df178ff2219a24b5dad4ef216e9acb8f98fe8fa49fecc6d"
+    },
+    {
+      "path": "proofs/caller_inverse.json",
+      "mode": "100644",
+      "gitBlob": "67869015be9b8d7ce4862a3ad0e8879b992276f3",
+      "bytes": 62820,
+      "sha256": "ebff32116ac0b6585b67e5e61e7653675dd4c78c4fb1263edfb07e44c3cfbd7f"
+    },
+    {
+      "path": "proofs/shared_release_inverse.json",
+      "mode": "100644",
+      "gitBlob": "b977210b5394affe544203306ce9353d3fc5519a",
+      "bytes": 25088,
+      "sha256": "49dab811ece8459c850a121f347aa7d4d11ec3f8ecce4310213bb006da4b7c9e"
+    },
+    {
+      "path": "peers/root_caller.json",
+      "mode": "100644",
+      "gitBlob": "a602881858ada294706cf9f843c9055a59982fe7",
+      "bytes": 10389,
+      "sha256": "c8391fc11cc8fe5d4c0ab2e49f89a1093c99013487dd6cd0c28cf3a215307bd0"
+    },
+    {
+      "path": "peers/n_caller.json",
+      "mode": "100644",
+      "gitBlob": "6c94a452236ed484f23705fd46519422f07c31a4",
+      "bytes": 4791,
+      "sha256": "f04d4a48a136a6b335e6ee2887fbf2198e4c5588263084624851dee694e8f2ec"
+    },
+    {
+      "path": "peers/c_shared_release.json",
+      "mode": "100644",
+      "gitBlob": "f44f17f6457107c69ec81be17ef28b55fcf319dd",
+      "bytes": 14605,
+      "sha256": "67a11cceedea3d5c86740332def6e2e51d5a48c822643fa0ce6ecc5d693ec6a1"
+    },
+    {
+      "path": "dependencies/SHARED_RELEASE_CONTRACT.json",
+      "mode": "100644",
+      "gitBlob": "5f6d5ea7289a9b60f892ac4f88cd835cf9395580",
+      "bytes": 17436,
+      "sha256": "5310c3e07e45329f268187eff628fbd011461895f4eefb07ec26d0b5b4eb8392"
+    },
+    {
+      "path": "dependencies/NATIVE11_CONTRACT.json",
+      "mode": "100644",
+      "gitBlob": "0da03f78cbf87a0caf8a434d17877714b951d7af",
+      "bytes": 18850,
+      "sha256": "66992f7335cc7c85753acbb6be95c466ddc8bcb177b2b2c04da8e8ff1ce37e9f"
+    },
+    {
+      "path": "dependencies/SWIFT4_CONTRACT.json",
+      "mode": "100644",
+      "gitBlob": "6446a654f383b3e9eb63ad01b13934ee5877aacf",
+      "bytes": 30678,
+      "sha256": "da0e1cc5f1f9093fa620c46827d0c93628f063b9f58f9593579a86e4700e0686"
+    },
+    {
+      "path": "preserved/native10/qualify_rendition16_native10.py",
+      "mode": "100644",
+      "gitBlob": "79627be46f5ed27685c395a80b24e18790a92521",
+      "bytes": 113157,
+      "sha256": "87a603d76c758fbbaff0f73dbeae3802d3ed1af037cd6ad710d7bbdd90bf66d6"
+    },
+    {
+      "path": "preserved/native10/QUALIFICATION_NATIVE10_PLAN.json",
+      "mode": "100644",
+      "gitBlob": "dd6366ec48edbc8e25920d7fa8cdd30959fcde85",
+      "bytes": 25306,
+      "sha256": "9a88a31ef8adbb6702b2bcdef6220dd16c330d2b0bfeab18ffdb78a8f39df27c"
+    },
+    {
+      "path": "preserved/native10/caller_inverse.json",
+      "mode": "100644",
+      "gitBlob": "6c205d05951b46eb81d1e214c396c10bc01da8ef",
+      "bytes": 113187,
+      "sha256": "899227f76d465c07cb88a3741d0c6352048e66f19917d31827205824f4cac79a"
+    },
+    {
+      "path": "preserved/native10/native10_swift3_release.py",
+      "mode": "100644",
+      "gitBlob": "bb7d77f822147200874d573757562ad1247e2efc",
+      "bytes": 25851,
+      "sha256": "ae4098ff89f1753fe4fe3473b493db1de932b6bfbbdb09a16e1f0b2476c24317"
+    },
+    {
+      "path": "preserved/native10/SHARED_RELEASE_CONTRACT.json",
+      "mode": "100644",
+      "gitBlob": "29bfdf7c13806f576117a24bca06b2a64580a98d",
+      "bytes": 10669,
+      "sha256": "d9ba82d41c8d50eb79aed8237bfd2832c0659fb1066ef2d07c8545454563f5f7"
+    },
+    {
+      "path": "INHERITED_CONTROLS.json",
+      "mode": "100644",
+      "gitBlob": "bc29a767d93432ae438afada0e164f684a0bfc9d",
+      "bytes": 9709,
+      "sha256": "3285cd5d9d2aa500a3c006d3b17637b73d99abea9e75bf34221b5b89ba66a624"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "gitBlob": "5c463df1c356e6786fd9f580418a7e89891cf3c5",
+      "bytes": 6301,
+      "sha256": "97c1c5632899ab356bc32ac5314c49926fb7d0f33363f05d3f7480d2f0f477a8"
+    },
+    {
+      "path": "REVIEW_STATUS.json",
+      "mode": "100644",
+      "gitBlob": "9c84e3fc2cf58aaf8c2f58f7e200def9fa93da0b",
+      "bytes": 5308,
+      "sha256": "3cfbb0cb08eb70d08d79a6f81901eb8078cf52e952dc49b98b1cbea4ad558a8f"
+    },
+    {
+      "path": "PACKAGE_MANIFEST.json",
+      "mode": "100644",
+      "gitBlob": "f48d39db5d21fed9db5f31be3126a18d5a0a88bc",
+      "bytes": 8110,
+      "sha256": "fc4913e00421f676c70a45a563b560d272812f7543a57aba1b9b48b96823fb0e"
+    }
+  ],
+  "wholeReadback": [
+    {
+      "path": "qualify_rendition16_native11.py",
+      "gitBlob": "3481001e631e6ddf1013452492cddc35211e904b",
+      "bytes": 117343,
+      "sha256": "871ff45b481b256105edcf9252db54bc345a71a6114f10c9293b4a0f9098774d",
+      "wholeReadback": true
+    },
+    {
+      "path": "QUALIFICATION_NATIVE11_PLAN.json",
+      "gitBlob": "fd9be834ace18d85f831859d90b3dc1b4eac8084",
+      "bytes": 28514,
+      "sha256": "f56325e7d2cfba0f2e9ee44f3148c6bdfd58a7ce09dcbaf10053e46dde55c323",
+      "wholeReadback": true
+    },
+    {
+      "path": "native11_swift4_release.py",
+      "gitBlob": "0bf7b2b14ee4a2816a08d79848511602793a328f",
+      "bytes": 29068,
+      "sha256": "c57d37febde29593f0bf0c6e2d262c8309fa71cfcb7c286b3c971e9c32ad5855",
+      "wholeReadback": true
+    },
+    {
+      "path": "METHOD_SELECTION.json",
+      "gitBlob": "9641d369783b7a5189ba692c41e02f9dc6de16e7",
+      "bytes": 21609,
+      "sha256": "89470b880535d80cecbf637abd9e302ec053e17a864b1b88929b3ddbe284b867",
+      "wholeReadback": true
+    },
+    {
+      "path": "SOURCE_SELF_CHECK.json",
+      "gitBlob": "9d8dbfbdab92fdfb0654a9b06397b098d6ea3c83",
+      "bytes": 9768,
+      "sha256": "97a8ecf17c8f79ac4df178ff2219a24b5dad4ef216e9acb8f98fe8fa49fecc6d",
+      "wholeReadback": true
+    },
+    {
+      "path": "proofs/caller_inverse.json",
+      "gitBlob": "67869015be9b8d7ce4862a3ad0e8879b992276f3",
+      "bytes": 62820,
+      "sha256": "ebff32116ac0b6585b67e5e61e7653675dd4c78c4fb1263edfb07e44c3cfbd7f",
+      "wholeReadback": true
+    },
+    {
+      "path": "proofs/shared_release_inverse.json",
+      "gitBlob": "b977210b5394affe544203306ce9353d3fc5519a",
+      "bytes": 25088,
+      "sha256": "49dab811ece8459c850a121f347aa7d4d11ec3f8ecce4310213bb006da4b7c9e",
+      "wholeReadback": true
+    },
+    {
+      "path": "peers/root_caller.json",
+      "gitBlob": "a602881858ada294706cf9f843c9055a59982fe7",
+      "bytes": 10389,
+      "sha256": "c8391fc11cc8fe5d4c0ab2e49f89a1093c99013487dd6cd0c28cf3a215307bd0",
+      "wholeReadback": true
+    },
+    {
+      "path": "peers/n_caller.json",
+      "gitBlob": "6c94a452236ed484f23705fd46519422f07c31a4",
+      "bytes": 4791,
+      "sha256": "f04d4a48a136a6b335e6ee2887fbf2198e4c5588263084624851dee694e8f2ec",
+      "wholeReadback": true
+    },
+    {
+      "path": "peers/c_shared_release.json",
+      "gitBlob": "f44f17f6457107c69ec81be17ef28b55fcf319dd",
+      "bytes": 14605,
+      "sha256": "67a11cceedea3d5c86740332def6e2e51d5a48c822643fa0ce6ecc5d693ec6a1",
+      "wholeReadback": true
+    },
+    {
+      "path": "dependencies/SHARED_RELEASE_CONTRACT.json",
+      "gitBlob": "5f6d5ea7289a9b60f892ac4f88cd835cf9395580",
+      "bytes": 17436,
+      "sha256": "5310c3e07e45329f268187eff628fbd011461895f4eefb07ec26d0b5b4eb8392",
+      "wholeReadback": true
+    },
+    {
+      "path": "dependencies/NATIVE11_CONTRACT.json",
+      "gitBlob": "0da03f78cbf87a0caf8a434d17877714b951d7af",
+      "bytes": 18850,
+      "sha256": "66992f7335cc7c85753acbb6be95c466ddc8bcb177b2b2c04da8e8ff1ce37e9f",
+      "wholeReadback": true
+    },
+    {
+      "path": "dependencies/SWIFT4_CONTRACT.json",
+      "gitBlob": "6446a654f383b3e9eb63ad01b13934ee5877aacf",
+      "bytes": 30678,
+      "sha256": "da0e1cc5f1f9093fa620c46827d0c93628f063b9f58f9593579a86e4700e0686",
+      "wholeReadback": true
+    },
+    {
+      "path": "preserved/native10/qualify_rendition16_native10.py",
+      "gitBlob": "79627be46f5ed27685c395a80b24e18790a92521",
+      "bytes": 113157,
+      "sha256": "87a603d76c758fbbaff0f73dbeae3802d3ed1af037cd6ad710d7bbdd90bf66d6",
+      "wholeReadback": true
+    },
+    {
+      "path": "preserved/native10/QUALIFICATION_NATIVE10_PLAN.json",
+      "gitBlob": "dd6366ec48edbc8e25920d7fa8cdd30959fcde85",
+      "bytes": 25306,
+      "sha256": "9a88a31ef8adbb6702b2bcdef6220dd16c330d2b0bfeab18ffdb78a8f39df27c",
+      "wholeReadback": true
+    },
+    {
+      "path": "preserved/native10/caller_inverse.json",
+      "gitBlob": "6c205d05951b46eb81d1e214c396c10bc01da8ef",
+      "bytes": 113187,
+      "sha256": "899227f76d465c07cb88a3741d0c6352048e66f19917d31827205824f4cac79a",
+      "wholeReadback": true
+    },
+    {
+      "path": "preserved/native10/native10_swift3_release.py",
+      "gitBlob": "bb7d77f822147200874d573757562ad1247e2efc",
+      "bytes": 25851,
+      "sha256": "ae4098ff89f1753fe4fe3473b493db1de932b6bfbbdb09a16e1f0b2476c24317",
+      "wholeReadback": true
+    },
+    {
+      "path": "preserved/native10/SHARED_RELEASE_CONTRACT.json",
+      "gitBlob": "29bfdf7c13806f576117a24bca06b2a64580a98d",
+      "bytes": 10669,
+      "sha256": "d9ba82d41c8d50eb79aed8237bfd2832c0659fb1066ef2d07c8545454563f5f7",
+      "wholeReadback": true
+    },
+    {
+      "path": "INHERITED_CONTROLS.json",
+      "gitBlob": "bc29a767d93432ae438afada0e164f684a0bfc9d",
+      "bytes": 9709,
+      "sha256": "3285cd5d9d2aa500a3c006d3b17637b73d99abea9e75bf34221b5b89ba66a624",
+      "wholeReadback": true
+    },
+    {
+      "path": "README.md",
+      "gitBlob": "5c463df1c356e6786fd9f580418a7e89891cf3c5",
+      "bytes": 6301,
+      "sha256": "97c1c5632899ab356bc32ac5314c49926fb7d0f33363f05d3f7480d2f0f477a8",
+      "wholeReadback": true
+    },
+    {
+      "path": "REVIEW_STATUS.json",
+      "gitBlob": "9c84e3fc2cf58aaf8c2f58f7e200def9fa93da0b",
+      "bytes": 5308,
+      "sha256": "3cfbb0cb08eb70d08d79a6f81901eb8078cf52e952dc49b98b1cbea4ad558a8f",
+      "wholeReadback": true
+    },
+    {
+      "path": "PACKAGE_MANIFEST.json",
+      "gitBlob": "f48d39db5d21fed9db5f31be3126a18d5a0a88bc",
+      "bytes": 8110,
+      "sha256": "fc4913e00421f676c70a45a563b560d272812f7543a57aba1b9b48b96823fb0e",
+      "wholeReadback": true
+    }
+  ],
+  "trees": [
+    {
+      "path": "Tools/AnyEngineValidation/native_rendition16_native11_20261129/proofs",
+      "sha": "204eb09cbb9fbfe3dead5cefd1d518e5cdc77530",
+      "rows": 2,
+      "wholeEqual": true
+    },
+    {
+      "path": "Tools/AnyEngineValidation/native_rendition16_native11_20261129/peers",
+      "sha": "da19663f0090e5f93b494d512de4195e2eac16ff",
+      "rows": 3,
+      "wholeEqual": true
+    },
+    {
+      "path": "Tools/AnyEngineValidation/native_rendition16_native11_20261129/dependencies",
+      "sha": "ec23dfc5808f9d96de2d87e234795cfe7cfe7eed",
+      "rows": 3,
+      "wholeEqual": true
+    },
+    {
+      "path": "Tools/AnyEngineValidation/native_rendition16_native11_20261129/preserved/native10",
+      "sha": "6baad359789cd317dd3d526b21e00a57b1a541ca",
+      "rows": 5,
+      "wholeEqual": true
+    },
+    {
+      "path": "Tools/AnyEngineValidation/native_rendition16_native11_20261129/preserved",
+      "sha": "42be83dde58004a7bd4421de819f9765915cc3cb",
+      "rows": 1,
+      "wholeEqual": true
+    },
+    {
+      "path": "Tools/AnyEngineValidation/native_rendition16_native11_20261129",
+      "sha": "0e79443e65b8054024ec878267ffa5af045e0e43",
+      "rows": 13,
+      "wholeEqual": true
+    },
+    {
+      "path": "Tools/AnyEngineValidation",
+      "sha": "7ebb537476536727ecd190f921d07119fe7e29ac",
+      "rows": 65,
+      "wholeEqual": true
+    },
+    {
+      "path": "Tools",
+      "sha": "9b2abddba5fe1dc31de3284f2078412c06f20a52",
+      "rows": 20,
+      "wholeEqual": true
+    },
+    {
+      "path": "",
+      "sha": "696f9832d625cc845547741660c7e6086f058df6",
+      "rows": 41,
+      "wholeEqual": true
+    }
+  ],
+  "completeAncestorInverse": {
+    "validation": "74c6f1dd5f52b6228f5b5bdee729c36fa1a4612a",
+    "tools": "b543d80e19d6bdedba5f53167bb4cef6165b931a",
+    "root": "c48d5112f885bbd06470d1e1a8e50aa63faa5d5e",
+    "allUnrelatedEntriesUnchanged": true
+  },
+  "sourceInverseChecks": [
+    {
+      "before": {
+        "gitBlob": "46d93ddd88f6aa722b7157a58d01995089f2aace",
+        "bytes": 97464,
+        "sha256": "7af7e01baef5b360239d6575e13d2515b32c59735b6b736b5b459c3dcde7ba71"
+      },
+      "after": {
+        "gitBlob": "79627be46f5ed27685c395a80b24e18790a92521",
+        "bytes": 113157,
+        "sha256": "87a603d76c758fbbaff0f73dbeae3802d3ed1af037cd6ad710d7bbdd90bf66d6"
+      },
+      "rules": 15,
+      "occurrences": 15,
+      "wholeForwardAndInverse": true
+    },
+    {
+      "before": {
+        "gitBlob": "79627be46f5ed27685c395a80b24e18790a92521",
+        "bytes": 113157,
+        "sha256": "87a603d76c758fbbaff0f73dbeae3802d3ed1af037cd6ad710d7bbdd90bf66d6"
+      },
+      "after": {
+        "gitBlob": "3481001e631e6ddf1013452492cddc35211e904b",
+        "bytes": 117343,
+        "sha256": "871ff45b481b256105edcf9252db54bc345a71a6114f10c9293b4a0f9098774d"
+      },
+      "rules": 18,
+      "occurrences": 19,
+      "wholeForwardAndInverse": true
+    },
+    {
+      "before": {
+        "gitBlob": "bb7d77f822147200874d573757562ad1247e2efc",
+        "bytes": 25851,
+        "sha256": "ae4098ff89f1753fe4fe3473b493db1de932b6bfbbdb09a16e1f0b2476c24317"
+      },
+      "after": {
+        "gitBlob": "0bf7b2b14ee4a2816a08d79848511602793a328f",
+        "bytes": 29068,
+        "sha256": "c57d37febde29593f0bf0c6e2d262c8309fa71cfcb7c286b3c971e9c32ad5855"
+      },
+      "rules": 15,
+      "occurrences": 15,
+      "wholeForwardAndInverse": true
+    }
+  ],
+  "scope": {
+    "newPrefixOnly": true,
+    "existingBranchesOverwritten": false,
+    "productionBodyChanges": 0,
+    "selectedParents": 16,
+    "selectedChildren": 101,
+    "selectedIdentities": 117,
+    "currentReadonlyPrerequisiteControls": 108,
+    "originalControllerAndSelectionRetained": true,
+    "allActualRuntimePrerequisitesRequired": true
+  },
+  "reviews": {
+    "root": {
+      "gitBlob": "a602881858ada294706cf9f843c9055a59982fe7",
+      "bytes": 10389,
+      "sha256": "c8391fc11cc8fe5d4c0ab2e49f89a1093c99013487dd6cd0c28cf3a215307bd0"
+    },
+    "network": {
+      "gitBlob": "6c94a452236ed484f23705fd46519422f07c31a4",
+      "bytes": 4791,
+      "sha256": "f04d4a48a136a6b335e6ee2887fbf2198e4c5588263084624851dee694e8f2ec"
+    },
+    "sharedRelease": {
+      "gitBlob": "f44f17f6457107c69ec81be17ef28b55fcf319dd",
+      "bytes": 14605,
+      "sha256": "67a11cceedea3d5c86740332def6e2e51d5a48c822643fa0ce6ecc5d693ec6a1"
+    }
+  },
+  "separateDependencies": {
+    "native11": {
+      "sourceCommit": "5de90d11beda0e775561e97f5b114f89fb40a23a",
+      "evidenceCommit": "0f929d374238e1a95489e4b55573eefbb1485fb6",
+      "contract": {
+        "gitBlob": "0da03f78cbf87a0caf8a434d17877714b951d7af",
+        "bytes": 18850,
+        "sha256": "66992f7335cc7c85753acbb6be95c466ddc8bcb177b2b2c04da8e8ff1ce37e9f"
+      }
+    },
+    "swift4": {
+      "sourceCommit": "ef2382d073c8866f53d6f96d0493827a3ac2cdf8",
+      "evidenceCommit": "563831990827c1e5c9253e9aec1596baf850f3b4",
+      "contract": {
+        "gitBlob": "6446a654f383b3e9eb63ad01b13934ee5877aacf",
+        "bytes": 30678,
+        "sha256": "da0e1cc5f1f9093fa620c46827d0c93628f063b9f58f9593579a86e4700e0686"
+      }
+    }
+  },
+  "actualLimits": {
+    "hostActions": 0,
+    "installed": false,
+    "parsed": false,
+    "imported": false,
+    "compiled": false,
+    "selectedMethodExecution": false,
+    "native11Qualified": false,
+    "swift4Qualified": false,
+    "copiedLowerQualified": false,
+    "destinationOwnerKnown": false,
+    "cacheReleased": false,
+    "automaticRetry": false
+  },
+  "evidenceChildRule": "The evidence child adds only this receipt; removing that one entry must recover the complete source tree. The final branch may advance only by an expected-source-head, non-force update."
+}
