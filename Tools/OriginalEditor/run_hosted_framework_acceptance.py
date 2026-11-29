@@ -610,9 +610,9 @@ def execute(args, receipt):
     receipt['verified_runtime_observations'] = []
     write(evidence / 'execution.json', receipt)
     bundle_id = 'org.otzaria.acceptance.original-editor'
-    command(['xcrun', 'simctl', 'boot', udid], root, evidence, 'boot-owned-simulator', 60)
-    command(['xcrun', 'simctl', 'bootstatus', udid, '-b'], root, evidence, 'boot-status', 180)
-    from hosted_consumer_install import install_signed_consumer
+    from hosted_consumer_install import boot_owned_consumer_simulator, install_signed_consumer
+    boot_owned_consumer_simulator(root, evidence, udid, command,
+                                  status_label='boot-status')
     install_signed_consumer(root, evidence, app, udid, command)
     installed = command(['xcrun', 'simctl', 'get_app_container', udid, bundle_id, 'app'], root, evidence, 'actual-consumer-app-container', 30).strip()
     data = Path(command(['xcrun', 'simctl', 'get_app_container', udid, bundle_id, 'data'], root, evidence, 'actual-consumer-data-container', 30).strip())

@@ -39,7 +39,7 @@
     "Tools/OriginalEditor/run_hosted_framework_acceptance.py": {
       "original_path": "Tools/OriginalEditor/run_framework_acceptance.py",
       "original_sha256": "51944452de1d5fa6ca6d6fc9a9f89097ab7c15445763d2b2d7251a198d21b8b4",
-      "adapted_sha256": "14361d70822674186b3e5128192f1632f7412c36453a15231a3f83d724adb843",
+      "adapted_sha256": "fc187e843410f4aa0a5c9aa9f58348c0c1bd6ab7ef023efbcf41637fecfd94fc",
       "edits": [
         {
           "before": "from framework_profile import BRANCH, TARGET, blob, git, read_manifest, sha256, source_observation",
@@ -84,6 +84,10 @@
         {
           "before": "    command(['xcrun', 'simctl', 'install', udid, str(app)], root, evidence, 'install-external-consumer', 300)",
           "after": "    from hosted_consumer_install import install_signed_consumer\n    install_signed_consumer(root, evidence, app, udid, command)"
+        },
+        {
+          "before": "    command(['xcrun', 'simctl', 'boot', udid], root, evidence, 'boot-owned-simulator', 60)\n    command(['xcrun', 'simctl', 'bootstatus', udid, '-b'], root, evidence, 'boot-status', 180)\n    from hosted_consumer_install import install_signed_consumer\n",
+          "after": "    from hosted_consumer_install import boot_owned_consumer_simulator, install_signed_consumer\n    boot_owned_consumer_simulator(root, evidence, udid, command,\n                                  status_label='boot-status')\n"
         }
       ]
     },
@@ -142,7 +146,7 @@
     "Tools/OriginalEditor/HostedRelease/run_release.py": {
       "original_path": "Tools/OriginalEditor/DeviceRelease/run_release.py",
       "original_sha256": "4c15b5e8c8bfb2a32540fd3bb2166bbc3388bc3096dcef693a96bb916eae435b",
-      "adapted_sha256": "9fa46d24d781082041d70f39a7de85f2b3d85a1fb44056fba02f9a21b53f57bd",
+      "adapted_sha256": "1f0be6fe6d1eb38f1735271a15529a7a7f56a5514c28164c84508dee15c6432b",
       "edits": [
         {
           "before": "    from framework_profile import TARGET",
@@ -215,6 +219,10 @@
         {
           "before": "    command(['xcrun', 'simctl', 'install', udid, str(app)], root, evidence, 'install-external-consumer', 300)",
           "after": "    from hosted_consumer_install import install_signed_consumer\n    install_signed_consumer(root, evidence, app, udid, command)"
+        },
+        {
+          "before": "    command(['xcrun', 'simctl', 'boot', udid], root, evidence, 'boot-owned-simulator', 60)\n    command(['xcrun', 'simctl', 'bootstatus', udid, '-b'], root, evidence, 'owned-simulator-bootstatus', 180)\n    from hosted_consumer_install import install_signed_consumer\n",
+          "after": "    from hosted_consumer_install import boot_owned_consumer_simulator, install_signed_consumer\n    boot_owned_consumer_simulator(root, evidence, udid, command,\n                                  status_label='owned-simulator-bootstatus')\n"
         }
       ]
     },

@@ -27,3 +27,34 @@ passed strict codesign, installed in 8.67 seconds on an owned iPad/iOS 27.0
 simulator, and emitted actual nonce-bound English and Hebrew resource
 observations with the original localized cancel text. This supports an environmental install
 timeout diagnosis; it does not replace the required current hosted producer.
+
+## Owned cold-boot failure before installation
+
+The next actual run, 46302761803 at ab2dd32b6a0a65e31a5ba4568c8038a285ecbd32,
+again built the framework, donor closure and strict signed external consumer.
+Its fresh iPad Pro 13-inch M5 (16GB), iOS 27.0 (24A434), accepted the boot
+command, but bootstatus exceeded 180 seconds with empty stdout/stderr. The
+600-second install command was never reached. The retained raw evidence is
+SHA-256 7a54709492ede787dc86c318ed39892de08f57f0c24c7c27868b71da7c753d8c.
+The empty logs do not establish a deeper OS cause.
+
+The shared hosted helper now retains the same single boot command and gives
+the real bootstatus command one finite 600-second window. It records the
+current phase and, only after an actual command failure, collects up to 60
+seconds of simulator/service/host diagnostics without retrying or replacing
+the original exception. A control interrupt starts no diagnostic activity.
+No simulator reset, global shutdown, original SDK source edit, container
+check removal, synthetic observation or qualification is introduced.
+The exact installed-app, English/Hebrew nonce-bound resource and all-three
+producer variant gates remain unchanged. A separate Mac cold-boot observation
+can validate the helper against a real simulator, but cannot qualify GitHub's
+SDK output or prove a subsequent producer will succeed.
+
+The exact new helper was exercised on a fresh task-owned iPad Pro 13-inch
+M5 (16GB), iOS 27.0 (24A434), on the existing Mac before another producer run.
+Its real boot plus bootstatus commands completed in 30.44 seconds; the device
+was then independently observed Booted. Four unrelated already-booted
+simulators were preserved. The result remains explicitly not SDK
+qualification. Actual command logs and a hash-bound helper receipt are
+retained in the release evidence; no prior app/framework was rebuilt for
+this cold-boot check.

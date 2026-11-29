@@ -122,9 +122,9 @@ def actual_resource_runs(root, evidence, derived, app, preflight_value, oracle, 
     from consumer_failure_capture import combine_launch_help
     udid = preflight_value['selected']['ipad']['udid']
     bundle_id = 'org.otzaria.acceptance.original-editor'
-    command(['xcrun', 'simctl', 'boot', udid], root, evidence, 'boot-owned-simulator', 60)
-    command(['xcrun', 'simctl', 'bootstatus', udid, '-b'], root, evidence, 'owned-simulator-bootstatus', 180)
-    from hosted_consumer_install import install_signed_consumer
+    from hosted_consumer_install import boot_owned_consumer_simulator, install_signed_consumer
+    boot_owned_consumer_simulator(root, evidence, udid, command,
+                                  status_label='owned-simulator-bootstatus')
     install_signed_consumer(root, evidence, app, udid, command)
     installed = command(['xcrun', 'simctl', 'get_app_container', udid, bundle_id, 'app'],
                         root, evidence, 'consumer-app-container', 30).strip()
