@@ -114,8 +114,8 @@ final class NativeOrdinaryPropertySupplementTests: XCTestCase, @unchecked Sendab
         let plan = fixture.supplement.plan
         let namespace = fixture.supplement.namespace
         for workspace in [
-            AnyTorahWorkspace(accountID: plan.binding.workspace.accountID + "-foreign", spaceID: plan.binding.workspace.spaceID),
-            AnyTorahWorkspace(accountID: plan.binding.workspace.accountID, spaceID: plan.binding.workspace.spaceID + "-foreign")
+            try AnyTorahWorkspace(accountID: plan.binding.workspace.accountID + "-foreign", spaceID: plan.binding.workspace.spaceID),
+            try AnyTorahWorkspace(accountID: plan.binding.workspace.accountID, spaceID: plan.binding.workspace.spaceID + "-foreign")
         ] {
             XCTAssertThrowsError(try AnyDestinationMigrationPlan(source: plan.source, workspace: workspace,
                 storeID: plan.binding.storeID, planID: plan.binding.planID, coverage: plan.coverage,

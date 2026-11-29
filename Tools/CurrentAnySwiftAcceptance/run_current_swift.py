@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
@@ -21,6 +22,7 @@ import sys
 import time
 from types import SimpleNamespace
 import xml.etree.ElementTree as ET
+import zipfile
 
 sys.dont_write_bytecode = True
 CONTROL = Path(__file__).resolve().parent
@@ -280,10 +282,14 @@ def source_admission(root, owner, spec, expected_sha):
             == expected_sha, "actual source HEAD differs")
     owner.run(["git", "merge-base", "--is-ancestor", spec["baseCommit"], expected_sha],
               "source-ancestry", 30)
-    paths = sorted(spec["moduleTrees"])
+    expected_trees = dict(spec["moduleTrees"])
+    reuse_trees = spec.get("reuseMini13", {}).get("sourceTrees", {})
+    require(not set(reuse_trees) & set(expected_trees), "overlapping reuse source-tree keys")
+    expected_trees.update(reuse_trees)
+    paths = sorted(expected_trees)
     actual = owner.run(["git", "rev-parse", *[expected_sha + ":" + p for p in paths]],
                        "source-module-trees", 30).decode().splitlines()
-    require(actual == [spec["moduleTrees"][p] for p in paths],
+    require(actual == [expected_trees[p] for p in paths],
             "actual whole module tree differs from the reviewed composition")
     for path, row in spec["controlInputs"].items():
         value = whole(root / path)
@@ -293,7 +299,10 @@ def source_admission(root, owner, spec, expected_sha):
         value = whole(root / row["path"])
         require(len(value) == row["bytes"] and digest(value) == row["sha256"]
                 and git_blob(value) == row["gitBlob"], "selected test source changed")
-    return {"commit": expected_sha, "moduleTrees": dict(zip(paths, actual)),
+    actual_trees = dict(zip(paths, actual))
+    return {"commit": expected_sha,
+            "moduleTrees": {path: actual_trees[path] for path in spec["moduleTrees"]},
+            "reuseSourceTrees": {path: actual_trees[path] for path in reuse_trees},
             "baseCommit": spec["baseCommit"], "testSources": spec["selectedTestSources"]}
 
 
@@ -442,6 +451,131 @@ def qualify_xctest(xunit, log, cohort):
     return [{"suite": suite, "method": name, "status": "passed"} for suite, name in sorted(expected)]
 
 
+def qualify_original_mini13(root, evidence, spec, receipt, sdk_before, original_reader):
+    """Reuse only the retained a14 queue cohort after current input joins."""
+    binding = spec["reuseMini13"]
+    require(binding.get("enabled") is True and binding.get("package") == "PinkhaAnyHanlin",
+            "only the reviewed original Mini13 continuation is supported")
+    archive = whole(root / binding["archive"]["path"], MIB)
+    require(len(archive) == binding["archive"]["bytes"]
+            and digest(archive) == binding["archive"]["sha256"]
+            and git_blob(archive) == binding["archive"]["gitBlob"],
+            "whole original a14 archive differs")
+    with zipfile.ZipFile(io.BytesIO(archive)) as zipped:
+        rows = zipped.infolist()
+        require(len(rows) == 187 and len({row.filename for row in rows}) == 187
+                and sum(row.file_size for row in rows) == 2622489
+                and all(not row.is_dir() and not row.flag_bits & 1
+                        and not Path(row.filename).is_absolute()
+                        and ".." not in Path(row.filename).parts
+                        and row.file_size <= 4 * MIB for row in rows),
+                "original a14 member inventory differs")
+        members = {row.filename: zipped.read(row) for row in rows}
+    # ZipFile.read checks every original CRC; the complete ZIP remains unchanged.
+    original = decode(members["receipt.original.json"])
+    require(original["sourceCommit"] == binding["sourceCommit"]
+            and original["runID"] == binding["runID"]
+            and original["runAttempt"] == "1"
+            and original["status"] == "FAIL" and original["actualMethods"] == 13
+            and original["expectedMethods"] == 22,
+            "original failed aggregate or completed cohort identity differs")
+    closure = original["ownerClosure"]
+    require(closure["allKnownGroupsClosed"] is True and not closure["unresolved"]
+            and len(closure["groups"]) == len(set(closure["groups"])) == 33
+            and set(closure["groups"]) == set(closure["positivelyAbsent"]),
+            "original owned groups lack positive recorded closure")
+    # Historical groups are never probed again; these are their original records.
+    require(original["toolchain"] == receipt["toolchain"],
+            "actual compiler/runtime differs from the original Mini13 run")
+    require(decode(members["sdk-before.json"]) == sdk_before,
+            "whole current 1025-file imported SDK differs from original Mini13")
+    for path in binding["wholeModuleTrees"]:
+        require(original["source"]["moduleTrees"][path]
+                == binding["wholeModuleTrees"][path]
+                == receipt["source"]["moduleTrees"][path],
+                "original Mini13 module differs: " + path)
+    require(original["source"]["moduleTrees"]["Modules/PinkhaAnyHost"]
+            == binding["originalHostTree"]
+            and receipt["source"]["reuseSourceTrees"] == binding["sourceTrees"],
+            "Host dependency production source differs")
+    original_inputs = decode(members["inputs.original.json"])
+    require(original_inputs["controlInputs"]["Modules/PinkhaAnyHost/Package.swift"]
+            == spec["controlInputs"]["Modules/PinkhaAnyHost/Package.swift"],
+            "Host package target membership differs")
+    cohort = spec["cohorts"]["PinkhaAnyHanlin"]
+    require(original_inputs["cohorts"]["PinkhaAnyHanlin"] == cohort
+            and original_inputs["selectedTestSources"] == spec["selectedTestSources"]
+            and original_inputs["dependencyPins"] == spec["dependencyPins"]
+            and original_inputs["resolution"] == spec["resolution"],
+            "original selections, package constraints or authentic lock rules differ")
+    current = receipt["dependencyResolution"]["PinkhaAnyHanlin"]
+    prior = original["dependencyResolution"]["PinkhaAnyHanlin"]
+    for key in ("pins", "checkoutStates"):
+        require(prior["qualified"][key] == current["qualified"][key],
+                "original Mini13 actual dependency " + key + " differs")
+    require(pins(members["locks/resolved/PinkhaAnyHanlin.Package.resolved"])
+            == current["qualified"]["pins"], "retained actual resolved pins differ")
+    started = decode(members["commands/pinkhaanyhanlin-selected-tests/started.json"])
+    old_root, old_work = started["cwd"], original["work"]
+    def graph_identity(value, checkout_root, work_root):
+        if isinstance(value, dict):
+            return {key: graph_identity(item, checkout_root, work_root)
+                    for key, item in value.items()}
+        if isinstance(value, list):
+            return [graph_identity(item, checkout_root, work_root) for item in value]
+        if isinstance(value, str):
+            for prefix, marker in ((checkout_root + "/Modules/", "$ROOT/Modules/"),
+                                   (checkout_root + "/Dependencies/Hanlin/", "$ROOT/Dependencies/Hanlin/"),
+                                   (work_root + "/scratch/PinkhaAnyHanlin/checkouts/",
+                                    "$WORK/scratch/PinkhaAnyHanlin/checkouts/")):
+                if value.startswith(prefix):
+                    return marker + value[len(prefix):]
+        return value
+    old_graph = decode(members["commands/pinkhaanyhanlin-graph/original.log"])
+    new_graph = decode(whole(evidence / "commands/pinkhaanyhanlin-graph/original.log"))
+    require(graph_identity(old_graph, old_root, old_work)
+            == graph_identity(new_graph, str(root), receipt["work"]),
+            "complete current Mini13 dependency graph differs beyond owned absolute roots")
+    result = decode(members["commands/pinkhaanyhanlin-selected-tests/result.json"])
+    tested = decode(members["commands/pinkhaanyhanlin-tested-source/result.json"])
+    for command in (result, tested):
+        require(command["status"] == "PASS_COMMAND" and command["exitCode"] == 0
+                and command["ownedGroupObservationStatus"] == "ABSENT_ESRCH"
+                and command["ownedGroupPresentAfterExit"] is False
+                and not command["termination"] and not command["cleanupErrors"],
+                "original selected tests/source check did not close successfully")
+    source_changes = set(filter(None, members[
+        "commands/pinkhaanyhanlin-tested-source/original.log"].decode().split("\0")))
+    require(source_changes <= {"Modules/" + name + "/Package.resolved"
+                               for name in spec["cohorts"]},
+            "original tested shipping source changed")
+    original_log = members["commands/pinkhaanyhanlin-selected-tests/original.log"]
+    require(len(original_log) == result["logBytes"]
+            and digest(original_log) == result["logSHA256"],
+            "original actual test command log differs")
+    directory = evidence / "reused-original-mini13"
+    archive_ref = write(directory / "artifact.original.zip", archive)
+    log_ref = write(directory / "original.log", original_log)
+    event_ref = write(directory / "original-events.jsonl",
+                      members["tests/PinkhaAnyHanlin/original-events.jsonl"])
+    methods = [original_reader.Method(cohort["testTarget"], suite["suite"], method)
+               for suite in cohort["suites"] for method in suite["methods"]]
+    cases = original_reader.qualify_stream(Path(event_ref["path"]), methods, Path(log_ref["path"]))
+    require(len(cases) == 13 and len(original["cohorts"]) == 1
+            and original["cohorts"][0]["status"] == "PASS_EXACT_CURRENT_METHODS"
+            and original["cohorts"][0]["cases"] == cases,
+            "original method/event cohort differs")
+    return {"package": "PinkhaAnyHanlin", "status": "PASS_REUSED_ORIGINAL_MINI13",
+            "sourceCommit": original["sourceCommit"], "runID": original["runID"],
+            "runAttempt": original["runAttempt"], "originalAggregateStatus": original["status"],
+            "newlyExecutedMethods": 0, "reusedMethods": 13, "cases": cases,
+            "archive": archive_ref, "events": event_ref, "log": log_ref,
+            "currentSourceCommit": receipt["sourceCommit"],
+            "currentSourceAndRuntimeJoin": "PASS", "graphRootsNormalizedOnly": True,
+            "currentResolvedPins": current["qualified"]["pins"],
+            "originalGroupClosure": closure}
+
+
 def execute(args, spec, receipt):
     root, hanlin = args.root.resolve(), args.hanlin_source.resolve()
     require(root == Path(os.environ.get("GITHUB_WORKSPACE", "")).resolve(),
@@ -569,7 +703,14 @@ def execute(args, spec, receipt):
             tracked_guard(root, owner, label + "-resolved-source", lock_paths)
         receipt["phase"] = "EXACT_CURRENT_PACKAGE_TESTS"
         receipt["cohorts"] = []
+        receipt["reusedMethods"] = 0
+        if spec.get("reuseMini13"):
+            receipt["reusedMini13"] = qualify_original_mini13(
+                root, evidence, spec, receipt, sdk_before, original_reader)
+            receipt["reusedMethods"] = 13
         for name, cohort in spec["cohorts"].items():
+            if name == "PinkhaAnyHanlin" and receipt["reusedMethods"] == 13:
+                continue
             label = name.lower()
             directory = evidence / "tests" / name
             directory.mkdir(parents=True, mode=0o700)
@@ -609,7 +750,10 @@ def execute(args, spec, receipt):
             receipt["cohorts"].append({"package": name, "cases": cases, "evidence": terminal,
                                        "status": "PASS_EXACT_CURRENT_METHODS"})
             receipt["actualMethods"] += len(cases)
-        require(receipt["actualMethods"] == 22, "fixed 22 methods did not all execute")
+        receipt["qualifiedMethods"] = receipt["actualMethods"] + receipt["reusedMethods"]
+        expected_fresh = 9 if receipt["reusedMethods"] == 13 else 22
+        require(receipt["actualMethods"] == expected_fresh and receipt["qualifiedMethods"] == 22,
+                "fixed 22 methods lack exact fresh/reused coverage")
         require(not owner.run(["git", "ls-files", "--others", "--exclude-standard", "-z", "--", "Modules"],
                               "untracked-module-source-after", 30),
                 "untracked module source appeared during original compilation")
@@ -618,7 +762,9 @@ def execute(args, spec, receipt):
         sdk_after = verify_sdk(root, spec)
         require(sdk_after == sdk_before, "terminal actual SDK source differs")
         receipt["sdkAfter"] = write(evidence / "sdk-after.json", sdk_after)
-        receipt.update(status="PASS_CURRENT_ANY_SWIFT_PACKAGES_22", phase="COMPLETE")
+        receipt.update(status=("PASS_CURRENT_ANY_SWIFT_PACKAGES_9_PLUS_ORIGINAL_MINI13"
+                               if receipt["reusedMethods"] else "PASS_CURRENT_ANY_SWIFT_PACKAGES_22"),
+                       phase="COMPLETE")
     except BaseException as exc:
         receipt.update(status="FAIL", error={"type": type(exc).__name__, "message": str(exc)})
         raise
@@ -665,7 +811,9 @@ def main():
                "mountedMiniAppDrainAcceptance": "NOT_RUN",
                "nativeArtifactOrAppAcceptance": "NOT_RUN"}
     execute(args, spec, receipt)
-    require(receipt["status"] == "PASS_CURRENT_ANY_SWIFT_PACKAGES_22", "original phase did not pass")
+    expected = ("PASS_CURRENT_ANY_SWIFT_PACKAGES_9_PLUS_ORIGINAL_MINI13"
+                if spec.get("reuseMini13") else "PASS_CURRENT_ANY_SWIFT_PACKAGES_22")
+    require(receipt["status"] == expected, "original phase did not pass")
 
 
 if __name__ == "__main__":

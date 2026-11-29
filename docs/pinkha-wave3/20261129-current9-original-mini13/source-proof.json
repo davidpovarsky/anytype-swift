@@ -1,0 +1,268 @@
+{
+  "schema": "pinkha-any-swift22-a14-two-try-and-reuse-source-proof-v1",
+  "status": "PASS_SOURCE_ONLY_RUNTIME_PENDING",
+  "base": {
+    "commit": "2858180fcf31cebcb322454f3c79ef4c94414f39",
+    "tree": "ff263f9f1e33721ce327a2bc8c8f7fb62b762355"
+  },
+  "sourceFiles": [
+    {
+      "path": "Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/NativeOrdinaryPropertySupplementTests.swift",
+      "before": {
+        "bytes": 38426,
+        "sha256": "920ed0227ba82d84a392627f0c8ee2c44eb3c62037af580c1eb9ccee4b572a0a",
+        "gitBlob": "8c9101d10fe59e3ef9b7d624ec0fe6e21623f399"
+      },
+      "after": {
+        "bytes": 38434,
+        "sha256": "9b3c1d2a9173e366ac0396de458a6425ae7f0b0cdf1ff19e039ccd3286780bc0",
+        "gitBlob": "f936f9075e986c9a642adbd41851ea922d20e418"
+      },
+      "operations": 2
+    },
+    {
+      "path": "Tools/CurrentAnySwiftAcceptance/inputs.json",
+      "before": {
+        "bytes": 291388,
+        "sha256": "b5bb144d8cb0aeaea197d63cc1e00595eb6132480672e1da622b95650b4bcdca",
+        "gitBlob": "b14cc6709a8a98f669c62f91c5acedbb0537260a"
+      },
+      "after": {
+        "bytes": 293407,
+        "sha256": "27148c9ee1c5bc33d91f04661015f04d2a03ee9f9dd036b4b635cf6830b152d2",
+        "gitBlob": "10a01fc021db5dcd8eae1e0e5cae7b02188f9305"
+      },
+      "operations": 2
+    },
+    {
+      "path": "Tools/CurrentAnySwiftAcceptance/run_current_swift.py",
+      "before": {
+        "bytes": 37005,
+        "sha256": "c4284a57acf30b63329d1dc845b515a8a0a394e008e26ad8d20fe58636805fbf",
+        "gitBlob": "f0806740eeb7adae2c77f43002045879d2d417d3"
+      },
+      "after": {
+        "bytes": 46590,
+        "sha256": "5739496f962a1be1ef9a003cb46b845c69d009f05e57538481701b2ed2c53dd2",
+        "gitBlob": "88c2ca341077349359855bd078a11ede101f20a3"
+      },
+      "operations": 10
+    }
+  ],
+  "minimalCompilerFix": {
+    "method": "testExternalNamespaceRefusesForeignScopeAndArbitraryOwnerInjection",
+    "methodIsSynchronousAndThrowing": true,
+    "previousAsyncDescriptionCorrected": true,
+    "addedText": "try ",
+    "occurrences": 2,
+    "bytesAdded": 8,
+    "assertionLinesExact": 136,
+    "allOriginalTestMethodsExactExceptTwoTryExpressions": true,
+    "productionChanged": false
+  },
+  "hostTree": {
+    "originalTree": "5c98a52fca2b67949b75aa73c3122dd4e1a73285",
+    "newTree": "66036b3664eb5585b04efc871bdcac9e473511f9",
+    "inverseRoot": "5c98a52fca2b67949b75aa73c3122dd4e1a73285",
+    "trees": [
+      {
+        "path": "Sources/PinkhaAnyHost",
+        "sha": "fe97f76daad0936834012851d1b0986e9f427082",
+        "original": "fe97f76daad0936834012851d1b0986e9f427082"
+      },
+      {
+        "path": "Sources/PinkhaAnyHostProbe",
+        "sha": "7a5d099440762439e50ee01fd84c0a5db2ea7323",
+        "original": "7a5d099440762439e50ee01fd84c0a5db2ea7323"
+      },
+      {
+        "path": "Tests/Fixtures",
+        "sha": "e783c96a36153e8677e438970507dc76788ef27b",
+        "original": "e783c96a36153e8677e438970507dc76788ef27b"
+      },
+      {
+        "path": "Tests/PinkhaAnyHostTests",
+        "sha": "0ea44ff33cdf33747eda92c8c186cb9645ceed7d",
+        "original": "03a116b6b60acb40bee95b2ccfdffb0fddc810dc"
+      },
+      {
+        "path": "Evidence",
+        "sha": "a16377ab1741bfd3707feafca5ee8b6f4b64ba34",
+        "original": "a16377ab1741bfd3707feafca5ee8b6f4b64ba34"
+      },
+      {
+        "path": "Sources",
+        "sha": "c847015af89e183e79e63667ceb0f1f5f56764de",
+        "original": "c847015af89e183e79e63667ceb0f1f5f56764de"
+      },
+      {
+        "path": "Tests",
+        "sha": "114f3845d14009cfe4d45ba846ea0c5a68bfe5a3",
+        "original": "48250085b87e982d1b676a283fb3cca21abc6620"
+      },
+      {
+        "path": "",
+        "sha": "66036b3664eb5585b04efc871bdcac9e473511f9",
+        "original": "5c98a52fca2b67949b75aa73c3122dd4e1a73285"
+      }
+    ],
+    "originalAllRehashed": [
+      {
+        "path": "Sources/PinkhaAnyHost",
+        "sha": "fe97f76daad0936834012851d1b0986e9f427082",
+        "original": "fe97f76daad0936834012851d1b0986e9f427082"
+      },
+      {
+        "path": "Sources/PinkhaAnyHostProbe",
+        "sha": "7a5d099440762439e50ee01fd84c0a5db2ea7323",
+        "original": "7a5d099440762439e50ee01fd84c0a5db2ea7323"
+      },
+      {
+        "path": "Tests/Fixtures",
+        "sha": "e783c96a36153e8677e438970507dc76788ef27b",
+        "original": "e783c96a36153e8677e438970507dc76788ef27b"
+      },
+      {
+        "path": "Tests/PinkhaAnyHostTests",
+        "sha": "03a116b6b60acb40bee95b2ccfdffb0fddc810dc",
+        "original": "03a116b6b60acb40bee95b2ccfdffb0fddc810dc"
+      },
+      {
+        "path": "Evidence",
+        "sha": "a16377ab1741bfd3707feafca5ee8b6f4b64ba34",
+        "original": "a16377ab1741bfd3707feafca5ee8b6f4b64ba34"
+      },
+      {
+        "path": "Sources",
+        "sha": "c847015af89e183e79e63667ceb0f1f5f56764de",
+        "original": "c847015af89e183e79e63667ceb0f1f5f56764de"
+      },
+      {
+        "path": "Tests",
+        "sha": "48250085b87e982d1b676a283fb3cca21abc6620",
+        "original": "48250085b87e982d1b676a283fb3cca21abc6620"
+      },
+      {
+        "path": "",
+        "sha": "5c98a52fca2b67949b75aa73c3122dd4e1a73285",
+        "original": "5c98a52fca2b67949b75aa73c3122dd4e1a73285"
+      }
+    ],
+    "leafCount": 187,
+    "unchangedLeaves": 186,
+    "diagnostic": "Initial in-memory verifier assigned depth one to root and first-level folders, so root was calculated before descendants and inverse check refused. No file or candidate publication occurred. Corrected verifier orders root at depth zero; all eight original and inverse tree identities reproduce."
+  },
+  "currentMountedTreesPreserved": {
+    "Modules/PinkhaAnyUI": "d80f8e4912734070f0751f47c8ab1d1c3bd6d996",
+    "Modules/PinkhaAnyNative": "a29b97205a21d6c148d7def13e37ec2a49a5d856"
+  },
+  "unchangedModuleRoots": 28,
+  "unchangedImportedSDKFiles": 1025,
+  "unchangedSelectedMethods": 22,
+  "static": {
+    "added": [
+      "qualify_original_mini13"
+    ],
+    "afterSHA256": "5739496f962a1be1ef9a003cb46b845c69d009f05e57538481701b2ed2c53dd2",
+    "allModuleAssignmentsExact": true,
+    "beforeSHA256": "c4284a57acf30b63329d1dc845b515a8a0a394e008e26ad8d20fe58636805fbf",
+    "candidateInvocations": 0,
+    "changed": [
+      "execute",
+      "main",
+      "source_admission"
+    ],
+    "children": 0,
+    "sourceInverseOperations": 10,
+    "status": "PASS_SOURCE_PARSE_AND_WHOLE_INVERSE",
+    "testInvocations": 0,
+    "wholeUnchangedCount": 18,
+    "wholeUnchangedDeclarations": [
+      "Budget",
+      "Owner",
+      "allocated",
+      "decode",
+      "digest",
+      "git_blob",
+      "load_module",
+      "pins",
+      "qualify_resolution",
+      "qualify_xctest",
+      "require",
+      "seed_resolution_lock",
+      "swift_args",
+      "tracked_guard",
+      "unique",
+      "verify_sdk",
+      "whole",
+      "write"
+    ]
+  },
+  "runtimeSourceBindings": {
+    "enabled": true,
+    "package": "PinkhaAnyHanlin",
+    "sourceCommit": "a14d68bd47f504226e2406bc542304e40d3b4ea7",
+    "runID": "46310093384",
+    "runAttempt": "1",
+    "jobID": "141494309154",
+    "originalAggregateStatus": "FAIL",
+    "archive": {
+      "path": "Tools/CurrentAnySwiftAcceptance/originals/a14-run-46310093384.original.zip",
+      "bytes": 367595,
+      "sha256": "ed7917248b27ccac9abb3ea1aa3317bff48f45a49b25c48f99aa2b2726693c1e",
+      "gitBlob": "3a12bd3ee0fdacbfeebb50b2c58affee8f8cdc4b",
+      "artifactID": "15329547786"
+    },
+    "wholeModuleTrees": {
+      "Modules/PinkhaAnyHanlin": "153e28a427008b4e54327200f53e3b912ecd663a",
+      "Modules/PinkhaAnyEngine": "7d957187c2164e751f6a7340db7f0caaa9999093",
+      "Modules/PinkhaAnyIntegration": "dc5ad218fa53d4857ee9d6ea6680b8ae283ad0c0",
+      "Modules/PinkhaKit": "9f21a55bf089e0898848dcde2bdc9cdcbaa09eee"
+    },
+    "originalHostTree": "5c98a52fca2b67949b75aa73c3122dd4e1a73285",
+    "sourceTrees": {
+      "Modules/PinkhaAnyHost/Sources": "c847015af89e183e79e63667ceb0f1f5f56764de"
+    },
+    "currentHostTreeWithOnlyFixtureTryCorrection": "66036b3664eb5585b04efc871bdcac9e473511f9",
+    "newlyExecutedMethods": 9,
+    "reusedMethods": 13,
+    "qualifiedMethods": 22,
+    "remainingCohorts": {
+      "PinkhaAnyHost": 7,
+      "PinkhaAnyEngine": 1,
+      "PinkhaAnyUI": 1
+    },
+    "actualRuntimeComparison": "Exact original Xcode/Swift/macOS/executable/developerDir; a difference refuses reuse.",
+    "actualDependencyComparison": "Complete normalized graph plus every resolved identity/location/version/revision and checkout state; current authentic resolver still executes.",
+    "originalCommandsAndClosurePreserved": true,
+    "historicalProcessGroupsReprobed": false,
+    "directOwnerRunCalls": {
+      "originalFull22": 40,
+      "continuation9": 38,
+      "maximumUnchanged": 48,
+      "newReuseHelperChildren": 0
+    },
+    "mountedMiniAppAcceptance": "NOT_RUN",
+    "nativeOrAppAcceptance": "NOT_RUN"
+  },
+  "semantics": {
+    "originalNativeModuleAndProviderAcceptanceNotClaimed": true,
+    "originalFailedAggregatePreserved": true,
+    "originalMethodEventParserWhole": true,
+    "originalCompleteTargetsAndSwiftPMCommandsWhole": true,
+    "originalTrackedSourceGuardWhole": true,
+    "originalFourResolveAndPinChecksWhole": true,
+    "noProcessOrNetworkInReuseHelper": true,
+    "noHistoricalPIDReobservation": true,
+    "rawArchiveWholeCRCAndHash": true,
+    "onlyAbsoluteWorkAndCheckoutRootsNormalizedInGraph": true,
+    "actualFreshMethods9Reused13Qualified22": true
+  },
+  "newCandidateExecution": false,
+  "compilerOrTestInvocation": false,
+  "diagnostics": [
+    "Initial in-memory verifier assigned depth one to root and first-level folders, so root was calculated before descendants and inverse check refused. No file or candidate publication occurred. Corrected verifier orders root at depth zero; all eight original and inverse tree identities reproduce.",
+    "One presentation-only author query treated the cohorts mapping as an array; it failed after storing correctly rehashed candidate inputs. No source or execution changed.",
+    "GitHub text fetch and fetch_blob reject the binary ZIP as non-UTF8; exact binary readback used the prior bounded owned gh API reader, with only path/Git/SHA/length literal followers and unchanged original cleanup."
+  ]
+}
