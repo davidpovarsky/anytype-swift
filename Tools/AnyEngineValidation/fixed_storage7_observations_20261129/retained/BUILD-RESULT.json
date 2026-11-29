@@ -1,0 +1,78 @@
+{
+  "appBuilds": 0,
+  "extractionModeCorrection": "Restore manifest file modes after safe tar extraction, then retain unchanged full hash/mode checks",
+  "finishedAtEpoch": 1795670077.3649528,
+  "macOriginalFailuresReclassified": false,
+  "platform": "linux/arm64",
+  "results": [
+    {
+      "binary": {
+        "bytes": 78072016,
+        "path": "/var/lib/pinkha-root-t2-linux-20261126/build1/current/any",
+        "sha256": "1dc1803c656da2215760477dadd26bf0e829b6ee592e337db6fa0295a6ed9636"
+      },
+      "command": [
+        "/usr/local/bin/go",
+        "build",
+        "-p",
+        "2",
+        "-o",
+        "/var/lib/pinkha-root-t2-linux-20261126/build1/current/any",
+        "./cmd/any"
+      ],
+      "commits": {
+        "any": "8fbd1e819fb132ac0e0a848d2ddf5c5714189b81",
+        "sdk": "c1fd59bd8f0ed62471234ec1a65a402d22eab6a9"
+      },
+      "cwd": "/var/lib/pinkha-root-t2-linux-20261126/build1/current/source",
+      "elapsedSeconds": 249.8739194869995,
+      "exitCode": 0,
+      "label": "current",
+      "logSHA256": "3a9f2dc0d87a3b0df7460fca8f1903458a507955b9e2fadab64720f6f5c2f75d",
+      "ownedGroupAbsent": true,
+      "pgid": 3309440,
+      "pid": 3309440,
+      "sourceFiles": 1594,
+      "sourceManifestSHA256": "12ad65cd178aa31b6aa5761d42507d8618f1d3d4865a627548af2036c0a40a6c",
+      "sourceUnchanged": true,
+      "startedAtEpoch": 1795669782.2556574,
+      "status": "PASS_BUILD_ONLY"
+    },
+    {
+      "binary": {
+        "bytes": 77992092,
+        "path": "/var/lib/pinkha-root-t2-linux-20261126/build1/legacy/any",
+        "sha256": "29fb9c39bd5b18d1dfc52a116f5b1635ac636400a850ce2cfadb5db20afc2481"
+      },
+      "command": [
+        "/usr/local/bin/go",
+        "build",
+        "-p",
+        "2",
+        "-o",
+        "/var/lib/pinkha-root-t2-linux-20261126/build1/legacy/any",
+        "./cmd/any"
+      ],
+      "commits": {
+        "any": "9a190eb8236f18da75e5d85c3d1db31cd558d098",
+        "sdk": "e195f6c07a053c6588e39ffe72ee4fc44cf3d953"
+      },
+      "cwd": "/var/lib/pinkha-root-t2-linux-20261126/build1/legacy/source",
+      "elapsedSeconds": 43.766010999679565,
+      "exitCode": 0,
+      "label": "legacy",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ownedGroupAbsent": true,
+      "pgid": 3324644,
+      "pid": 3324644,
+      "sourceFiles": 1584,
+      "sourceManifestSHA256": "adf4da65a92f13fd3ce1dbd6d4e34aab727e48a43e1b580f15087493f23b731e",
+      "sourceUnchanged": true,
+      "startedAtEpoch": 1795670033.5252507,
+      "status": "PASS_BUILD_ONLY"
+    }
+  ],
+  "sourceExportReceiptSHA256": "e53bbb2ffdd5b557a34edecbe9a263ebfe53f0db2e4281d88cf07789080d0002",
+  "startedAtEpoch": 1795669781.1312473,
+  "status": "PASS_TWO_DISTINCT_NATIVE_BUILDS_NOT_ACCEPTANCE"
+}

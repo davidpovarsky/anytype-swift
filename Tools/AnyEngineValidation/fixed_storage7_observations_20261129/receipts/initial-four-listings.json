@@ -1,0 +1,402 @@
+{
+  "schema": "pinkha-four-fixed-depth1-directory-observations-v1",
+  "status": "READONLY_VISIBLE_ENTRY_METADATA_RETAINED_NOT_RETIREMENT_QUALIFICATION",
+  "recordedAtUTC": "2026-11-29T03:04:28.936Z",
+  "repository": "davidpovarsky/anytype-swift",
+  "authorization": {
+    "initialScope": "Exactly three depth-1 sentinel_list calls with glob=* and show_hidden=false",
+    "dependentScope": "One separately authorized depth-1 catalog of the already observed build1 directory",
+    "hostCallsMade": 4,
+    "additionalHostCalls": 0,
+    "host": "host_299cf75f6b338ecd",
+    "link": "link_6b037fa8537081919acb0c7a2cb11e3e"
+  },
+  "observations": [
+    {
+      "request": {
+        "link_id": "link_6b037fa8537081919acb0c7a2cb11e3e",
+        "host_id": "host_299cf75f6b338ecd",
+        "path": "/var/lib/pinkha-root-t2-linux-20261126",
+        "depth": 1,
+        "glob": "*",
+        "show_hidden": false
+      },
+      "originalPin": {
+        "gitBlob": "6c7a6eb83b1d2b6845ac719d35a09c510c588792",
+        "bytes": 3297,
+        "sha256": "e01d4d0a15bbbc7d265d0e46c0fac4378aab04659408d279a2597d827487c278"
+      },
+      "exactTextPins": [
+        {
+          "contentIndex": 0,
+          "gitBlob": "a393ab42c6350dc408ec9a6cecfc030460a6fa5a",
+          "bytes": 1156,
+          "sha256": "32955a73920d71a9f5846d3b20f1a185a153d5b6ea75ba101b48f02ec9513628"
+        }
+      ],
+      "resultStatus": "fulfilled",
+      "observation": {
+        "ok": true,
+        "path": "/var/lib/pinkha-root-t2-linux-20261126",
+        "total": 12,
+        "truncated": false,
+        "entries": [
+          {
+            "name": "build1",
+            "type": "dir",
+            "size": 4096,
+            "mtime": "2026-11-27T08:24:20+0000"
+          },
+          {
+            "name": "go-cache",
+            "type": "link",
+            "size": 63,
+            "mtime": "2026-11-27T01:24:37+0000"
+          },
+          {
+            "name": "original-inputs",
+            "type": "dir",
+            "size": 4096,
+            "mtime": "2026-11-26T05:15:34+0000"
+          },
+          {
+            "name": "p2p-cold-originals1",
+            "type": "dir",
+            "size": 4096,
+            "mtime": "2026-11-26T05:21:06+0000"
+          },
+          {
+            "name": "build-two-native.py",
+            "type": "file",
+            "size": 5768,
+            "mtime": "2026-11-26T05:09:41+0000"
+          },
+          {
+            "name": "launch.json",
+            "type": "file",
+            "size": 250,
+            "mtime": "2026-11-26T05:09:41+0000"
+          },
+          {
+            "name": "p2p-launch.json",
+            "type": "file",
+            "size": 273,
+            "mtime": "2026-11-26T05:19:26+0000"
+          },
+          {
+            "name": "p2p-supervisor.stderr",
+            "type": "file",
+            "size": 0,
+            "mtime": "2026-11-26T05:19:26+0000"
+          },
+          {
+            "name": "p2p-supervisor.stdout",
+            "type": "file",
+            "size": 2567,
+            "mtime": "2026-11-26T05:21:06+0000"
+          },
+          {
+            "name": "run-two-original-p2p.py",
+            "type": "file",
+            "size": 10234,
+            "mtime": "2026-11-26T05:19:26+0000"
+          },
+          {
+            "name": "supervisor.stderr",
+            "type": "file",
+            "size": 0,
+            "mtime": "2026-11-26T05:09:41+0000"
+          },
+          {
+            "name": "supervisor.stdout",
+            "type": "file",
+            "size": 2294,
+            "mtime": "2026-11-26T05:14:37+0000"
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "link_id": "link_6b037fa8537081919acb0c7a2cb11e3e",
+        "host_id": "host_299cf75f6b338ecd",
+        "path": "/root/.cache",
+        "depth": 1,
+        "glob": "*",
+        "show_hidden": false
+      },
+      "originalPin": {
+        "gitBlob": "e3456668bc2674d247382acb18d8ed1bac09f9c1",
+        "bytes": 1491,
+        "sha256": "853c3cada03cb45cf75933daae613401cd9db126c414a53c70894d47f9cf894a"
+      },
+      "exactTextPins": [
+        {
+          "contentIndex": 0,
+          "gitBlob": "da5468c374363fe63845a4b894a79c253e9717ad",
+          "bytes": 491,
+          "sha256": "ac11229b6452e266ebac09a0a2c7eb3a24bceae8f3c83031abe65f6daad33c01"
+        }
+      ],
+      "resultStatus": "fulfilled",
+      "observation": {
+        "ok": true,
+        "path": "/root/.cache",
+        "total": 5,
+        "truncated": false,
+        "entries": [
+          {
+            "name": "clang",
+            "type": "link",
+            "size": 74,
+            "mtime": "2026-11-28T01:24:28+0000"
+          },
+          {
+            "name": "go-build",
+            "type": "link",
+            "size": 65,
+            "mtime": "2026-11-27T14:31:07+0000"
+          },
+          {
+            "name": "org.swift.foundation.URLCache",
+            "type": "dir",
+            "size": 4096,
+            "mtime": "2026-11-28T03:40:57+0000"
+          },
+          {
+            "name": "org.swift.swiftpm",
+            "type": "link",
+            "size": 76,
+            "mtime": "2026-11-28T02:30:50+0000"
+          },
+          {
+            "name": "pip",
+            "type": "link",
+            "size": 72,
+            "mtime": "2026-11-28T01:07:10+0000"
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "link_id": "link_6b037fa8537081919acb0c7a2cb11e3e",
+        "host_id": "host_299cf75f6b338ecd",
+        "path": "/var/cache/apt/archives",
+        "depth": 1,
+        "glob": "*",
+        "show_hidden": false
+      },
+      "originalPin": {
+        "gitBlob": "295e6e400b5dbe004dc89857d3f92007cb9bcf28",
+        "bytes": 779,
+        "sha256": "86cea084731d79f3a7eea56bf2150a75d7a22d6027703c712cdebfaf4fda8506"
+      },
+      "exactTextPins": [
+        {
+          "contentIndex": 0,
+          "gitBlob": "2a6c96b3c98cdc4b34dba997e25dada661f1d7cc",
+          "bytes": 237,
+          "sha256": "727cad1ea73d2f453f6d131e4e1fc667e1934969847ded3fbbd8774773e51c59"
+        }
+      ],
+      "resultStatus": "fulfilled",
+      "observation": {
+        "ok": true,
+        "path": "/var/cache/apt/archives",
+        "total": 2,
+        "truncated": false,
+        "entries": [
+          {
+            "name": "partial",
+            "type": "dir",
+            "size": 4096,
+            "mtime": "2026-11-27T06:37:19+0000"
+          },
+          {
+            "name": "lock",
+            "type": "file",
+            "size": 0,
+            "mtime": "2026-08-22T11:58:29+0000"
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "link_id": "link_6b037fa8537081919acb0c7a2cb11e3e",
+        "host_id": "host_299cf75f6b338ecd",
+        "path": "/var/lib/pinkha-root-t2-linux-20261126/build1",
+        "depth": 1,
+        "glob": "*",
+        "show_hidden": false
+      },
+      "originalPin": {
+        "gitBlob": "47b8dc8f6c1258ec8770a3758a18da47ca18d10c",
+        "bytes": 1073,
+        "sha256": "2f35fded81076cde262797771fd74c0245db343ea6e449e35e22468d43d647e4"
+      },
+      "exactTextPins": [
+        {
+          "contentIndex": 0,
+          "gitBlob": "58a30bbb31f347c8ba295463f3b140a6781a59e8",
+          "bytes": 350,
+          "sha256": "161da3bf5446993eea485c4a8083f1de7a70081d739513159b2e79501a944263"
+        }
+      ],
+      "resultStatus": "fulfilled",
+      "authorization": "One dependent adaptive depth1 catalog explicitly authorized by Root after the original three, build1 only",
+      "observation": {
+        "ok": true,
+        "path": "/var/lib/pinkha-root-t2-linux-20261126/build1",
+        "total": 3,
+        "truncated": false,
+        "entries": [
+          {
+            "name": "current",
+            "type": "dir",
+            "size": 4096,
+            "mtime": "2026-11-28T00:01:32+0000"
+          },
+          {
+            "name": "tmp",
+            "type": "dir",
+            "size": 4096,
+            "mtime": "2026-11-26T05:14:37+0000"
+          },
+          {
+            "name": "BUILD-RESULT.json",
+            "type": "file",
+            "size": 2770,
+            "mtime": "2026-11-26T05:14:37+0000"
+          }
+        ]
+      }
+    }
+  ],
+  "wholeGitReadbacks": [
+    {
+      "index": 0,
+      "kind": "envelope",
+      "gitBlob": "6c7a6eb83b1d2b6845ac719d35a09c510c588792",
+      "bytes": 3297,
+      "wholeReadbackExact": true
+    },
+    {
+      "index": 0,
+      "kind": "exact-text",
+      "gitBlob": "a393ab42c6350dc408ec9a6cecfc030460a6fa5a",
+      "bytes": 1156,
+      "wholeReadbackExact": true
+    },
+    {
+      "index": 1,
+      "kind": "envelope",
+      "gitBlob": "e3456668bc2674d247382acb18d8ed1bac09f9c1",
+      "bytes": 1491,
+      "wholeReadbackExact": true
+    },
+    {
+      "index": 1,
+      "kind": "exact-text",
+      "gitBlob": "da5468c374363fe63845a4b894a79c253e9717ad",
+      "bytes": 491,
+      "wholeReadbackExact": true
+    },
+    {
+      "index": 2,
+      "kind": "envelope",
+      "gitBlob": "295e6e400b5dbe004dc89857d3f92007cb9bcf28",
+      "bytes": 779,
+      "wholeReadbackExact": true
+    },
+    {
+      "index": 2,
+      "kind": "exact-text",
+      "gitBlob": "2a6c96b3c98cdc4b34dba997e25dada661f1d7cc",
+      "bytes": 237,
+      "wholeReadbackExact": true
+    },
+    {
+      "index": 3,
+      "kind": "envelope",
+      "gitBlob": "47b8dc8f6c1258ec8770a3758a18da47ca18d10c",
+      "bytes": 1073,
+      "wholeReadbackExact": true
+    },
+    {
+      "index": 3,
+      "kind": "exact-text",
+      "gitBlob": "58a30bbb31f347c8ba295463f3b140a6781a59e8",
+      "bytes": 350,
+      "wholeReadbackExact": true
+    }
+  ],
+  "counts": {
+    "originalThreeVisibleEntries": 19,
+    "dependentBuildVisibleEntries": 3,
+    "allVisibleEntries": 22,
+    "visibleRegularFiles": 10,
+    "visibleDirectories": 7,
+    "visibleSymlinks": 5
+  },
+  "findings": [
+    {
+      "path": "/var/lib/pinkha-root-t2-linux-20261126",
+      "regularFileBytes": 21386,
+      "potentialFurtherMetadataCandidates": [
+        "build1"
+      ],
+      "excludedFromFurtherInspection": [
+        "original-inputs",
+        "p2p-cold-originals1",
+        "go-cache"
+      ],
+      "note": "Three directories and one symlink are observed. Immediate ordinary files alone do not establish a material reclamation cohort."
+    },
+    {
+      "path": "/root/.cache",
+      "visibleDirectory": "org.swift.foundation.URLCache",
+      "symlinks": [
+        "clang",
+        "go-build",
+        "org.swift.swiftpm",
+        "pip"
+      ],
+      "note": "No symlink targets were followed. The visible directory's descendants and allocation are unknown."
+    },
+    {
+      "path": "/var/cache/apt/archives",
+      "visibleNames": [
+        "partial",
+        "lock"
+      ],
+      "visibleTopLevelDebCount": 0,
+      "note": "The partial directory was not entered; no claim that it is empty."
+    },
+    {
+      "path": "/var/lib/pinkha-root-t2-linux-20261126/build1",
+      "visibleDirectories": [
+        "current",
+        "tmp"
+      ],
+      "visibleRegularFiles": [
+        {
+          "name": "BUILD-RESULT.json",
+          "bytes": 2770
+        }
+      ],
+      "note": "Only a build-path candidate is identified. current/tmp descendants, allocation, ownership, current use, retention and disposability remain unknown."
+    }
+  ],
+  "limits": [
+    "Directory size values are immediate entry metadata, never recursive size or allocated-byte totals.",
+    "show_hidden=false excludes hidden names; the tool also excludes common noise directories even when it reports truncated=false.",
+    "No source-file or other file payload was read, no recursive walk was made, and no link target was resolved.",
+    "No transfer, archive, deletion, cache change, account operation, compiler, test or quota call was performed.",
+    "No original-inputs or P2P account directory was entered; no ownership/current-use/retirement qualification is inferred.",
+    "Resource amounts supplied by Root were not remeasured in these calls.",
+    "Original text blocks are retained byte-for-byte separately from the serialized full tool envelopes.",
+    "This receipt authorizes no next action; all four requested calls are closed."
+  ]
+}

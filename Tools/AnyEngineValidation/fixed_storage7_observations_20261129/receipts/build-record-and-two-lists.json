@@ -1,0 +1,338 @@
+{
+  "schema": "pinkha-fixed-build-completion-and-two-depth1-lists-v1",
+  "status": "READONLY_HISTORICAL_COMPLETION_AND_VISIBLE_NAMES_RETAINED_NOT_DISPOSAL_QUALIFICATION",
+  "recordedAtUTC": "2026-11-29T03:07:34.561Z",
+  "previousFourListingReceipt": {
+    "gitBlob": "fe21f51d2ae97dfeb3ca072a71eda321e5bf6355",
+    "bytes": 12095,
+    "sha256": "ec250cd30e58680151a6bdfbf6ba1b670ce198b0ff16edd42b1ccd4c2058daf3"
+  },
+  "source": {
+    "gitBlob": "c11dd4e095a39a74aa15a49bca0666b22afd20e5",
+    "bytes": 3362,
+    "sha256": "6b4968ce8832bd3107a35f3c434a35dc4d901545a114ec3b324e3ab3e9ec6e05"
+  },
+  "requests": [
+    {
+      "key": "build-result-read",
+      "tool": "exec",
+      "link_id": "link_6b037fa8537081919acb0c7a2cb11e3e",
+      "host_id": "host_299cf75f6b338ecd",
+      "timeout": 15,
+      "background": false,
+      "exactCommandSHA256": "9c67ebc61bca3c288c10c6272f35ba05d2db1d34c108b97a8e922eec19e6d182",
+      "source": {
+        "gitBlob": "c11dd4e095a39a74aa15a49bca0666b22afd20e5",
+        "bytes": 3362,
+        "sha256": "6b4968ce8832bd3107a35f3c434a35dc4d901545a114ec3b324e3ab3e9ec6e05"
+      }
+    },
+    {
+      "key": "current-list",
+      "tool": "list",
+      "request": {
+        "link_id": "link_6b037fa8537081919acb0c7a2cb11e3e",
+        "host_id": "host_299cf75f6b338ecd",
+        "path": "/var/lib/pinkha-root-t2-linux-20261126/build1/current",
+        "depth": 1,
+        "glob": "*",
+        "show_hidden": false
+      }
+    },
+    {
+      "key": "tmp-list",
+      "tool": "list",
+      "request": {
+        "link_id": "link_6b037fa8537081919acb0c7a2cb11e3e",
+        "host_id": "host_299cf75f6b338ecd",
+        "path": "/var/lib/pinkha-root-t2-linux-20261126/build1/tmp",
+        "depth": 1,
+        "glob": "*",
+        "show_hidden": false
+      }
+    }
+  ],
+  "originals": [
+    {
+      "key": "build-result-read",
+      "originalPin": {
+        "gitBlob": "96e556c5b05e32ef7b0a614c8aa66cde0742c835",
+        "bytes": 10366,
+        "sha256": "d791efb5619d9c90e7e79183a727eb5811aebae47bb7fe208cc3fe6d5206bb05"
+      },
+      "exactTextPins": [
+        {
+          "contentIndex": 0,
+          "gitBlob": "1018f8fd18c577146f5f542bba39bd3a29471758",
+          "bytes": 5025,
+          "sha256": "93bca6b934896586a9a2c94b5b4dea302969b681f865f13c168cde7c6475e385"
+        }
+      ]
+    },
+    {
+      "key": "current-list",
+      "originalPin": {
+        "gitBlob": "f2d75b48febce4e64ea935697fa65c74c56adbf7",
+        "bytes": 2587,
+        "sha256": "ee1c6dfc18e0c6248c4ad02dbd471200bd5ee6c0791eb9a8d375f5fd4b3c4a73"
+      },
+      "exactTextPins": [
+        {
+          "contentIndex": 0,
+          "gitBlob": "d3e21665147bb1dac4d299edf2d4b2efc7a00ec6",
+          "bytes": 903,
+          "sha256": "5274d7847784564d6855d814849bf5cbf52de2f4b3ce00a5d7e995f6f2ca5f59"
+        }
+      ]
+    },
+    {
+      "key": "tmp-list",
+      "originalPin": {
+        "gitBlob": "bb92771725559c97d715d38d9aafca9d97fce6d0",
+        "bytes": 386,
+        "sha256": "ee3ace9a271d93211ec6c8b433dbd0b1590c2f41a0b65f0e7c6b8ea87e103088"
+      },
+      "exactTextPins": [
+        {
+          "contentIndex": 0,
+          "gitBlob": "e406ec8df50bfca3bbf2a51011d19eaed45001c0",
+          "bytes": 111,
+          "sha256": "9a5688d1ec32649ec112c1bcc9f7b9728173e47a1221a6ab0a03075577a16f5f"
+        }
+      ]
+    }
+  ],
+  "wholeOriginalReadbacks": [
+    {
+      "key": "build-result-read",
+      "kind": "envelope",
+      "gitBlob": "96e556c5b05e32ef7b0a614c8aa66cde0742c835",
+      "bytes": 10366,
+      "sha256": "d791efb5619d9c90e7e79183a727eb5811aebae47bb7fe208cc3fe6d5206bb05",
+      "wholeReadbackExact": true
+    },
+    {
+      "key": "build-result-read",
+      "kind": "exact-text",
+      "contentIndex": 0,
+      "gitBlob": "1018f8fd18c577146f5f542bba39bd3a29471758",
+      "bytes": 5025,
+      "sha256": "93bca6b934896586a9a2c94b5b4dea302969b681f865f13c168cde7c6475e385",
+      "wholeReadbackExact": true
+    },
+    {
+      "key": "current-list",
+      "kind": "envelope",
+      "gitBlob": "f2d75b48febce4e64ea935697fa65c74c56adbf7",
+      "bytes": 2587,
+      "sha256": "ee1c6dfc18e0c6248c4ad02dbd471200bd5ee6c0791eb9a8d375f5fd4b3c4a73",
+      "wholeReadbackExact": true
+    },
+    {
+      "key": "current-list",
+      "kind": "exact-text",
+      "contentIndex": 0,
+      "gitBlob": "d3e21665147bb1dac4d299edf2d4b2efc7a00ec6",
+      "bytes": 903,
+      "sha256": "5274d7847784564d6855d814849bf5cbf52de2f4b3ce00a5d7e995f6f2ca5f59",
+      "wholeReadbackExact": true
+    },
+    {
+      "key": "tmp-list",
+      "kind": "envelope",
+      "gitBlob": "bb92771725559c97d715d38d9aafca9d97fce6d0",
+      "bytes": 386,
+      "sha256": "ee3ace9a271d93211ec6c8b433dbd0b1590c2f41a0b65f0e7c6b8ea87e103088",
+      "wholeReadbackExact": true
+    },
+    {
+      "key": "tmp-list",
+      "kind": "exact-text",
+      "contentIndex": 0,
+      "gitBlob": "e406ec8df50bfca3bbf2a51011d19eaed45001c0",
+      "bytes": 111,
+      "sha256": "9a5688d1ec32649ec112c1bcc9f7b9728173e47a1221a6ab0a03075577a16f5f",
+      "wholeReadbackExact": true
+    }
+  ],
+  "retainedPayloads": [
+    {
+      "role": "exactReaderStdout",
+      "gitBlob": "5a938df53dd656d1bddf94157a56c3a0b8f86eb9",
+      "bytes": 4891,
+      "sha256": "d5636126334bdb41f16bb5c40be40bf48afd30784ffbc25729439f38fd8e7fa3",
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "exactBuildResultJSON",
+      "gitBlob": "15225da01adf6ad1604a45dbc0f2e9140de7fe7a",
+      "bytes": 2770,
+      "sha256": "478314218cda571370f18447c307d389ede08177cd0174078655f8b8398bd688",
+      "wholeReadbackExact": true
+    }
+  ],
+  "capture": {
+    "durationSeconds": 0.05,
+    "exitCode": 0,
+    "payloadFilesRead": 1,
+    "payloadBytesRead": 2770,
+    "metadataFieldNames": [
+      "dev",
+      "ino",
+      "mode",
+      "uid",
+      "gid",
+      "nlink",
+      "size",
+      "blocks",
+      "atime_ns",
+      "mtime_ns",
+      "ctime_ns"
+    ],
+    "full11EachReadExact": true,
+    "independentRawDecimalArrayEquality": true,
+    "identityDecimalStrings": [
+      "2049",
+      "2923113",
+      "33152",
+      "0",
+      "0",
+      "1",
+      "2770",
+      "8",
+      "1795670135254821243",
+      "1795670077365117255",
+      "1795670077365117255"
+    ],
+    "noAtime": true,
+    "noFollowEveryAncestorAndFile": true
+  },
+  "visibleEntries": {
+    "current": {
+      "ok": true,
+      "path": "/var/lib/pinkha-root-t2-linux-20261126/build1/current",
+      "entries": [
+        {
+          "name": "source",
+          "type": "dir",
+          "size": 4096,
+          "mtime": "2026-11-26T05:09:41+0000"
+        },
+        {
+          "name": "any",
+          "type": "link",
+          "size": 105,
+          "mtime": "2026-11-28T00:01:32+0000"
+        },
+        {
+          "name": "build-original.log",
+          "type": "file",
+          "size": 93,
+          "mtime": "2026-11-26T05:09:44+0000"
+        },
+        {
+          "name": "BUILD.json",
+          "type": "file",
+          "size": 1010,
+          "mtime": "2026-11-26T05:13:52+0000"
+        },
+        {
+          "name": "go-build-info-original.log",
+          "type": "file",
+          "size": 13264,
+          "mtime": "2026-11-26T05:13:52+0000"
+        },
+        {
+          "name": "source-after.json",
+          "type": "file",
+          "size": 276566,
+          "mtime": "2026-11-26T05:13:52+0000"
+        },
+        {
+          "name": "source-before.json",
+          "type": "file",
+          "size": 276566,
+          "mtime": "2026-11-26T05:09:42+0000"
+        },
+        {
+          "name": "source-manifest.json",
+          "type": "file",
+          "size": 613161,
+          "mtime": "1970-01-01T00:00:00+0000"
+        },
+        {
+          "name": "started.json",
+          "type": "file",
+          "size": 586,
+          "mtime": "2026-11-26T05:09:42+0000"
+        }
+      ],
+      "total": 9,
+      "truncated": false
+    },
+    "tmp": {
+      "ok": true,
+      "path": "/var/lib/pinkha-root-t2-linux-20261126/build1/tmp",
+      "entries": [],
+      "total": 0,
+      "truncated": false
+    }
+  },
+  "historicalBuildRecord": {
+    "status": "PASS_TWO_DISTINCT_NATIVE_BUILDS_NOT_ACCEPTANCE",
+    "platform": "linux/arm64",
+    "appBuilds": 0,
+    "sourceExportReceiptSHA256": "e53bbb2ffdd5b557a34edecbe9a263ebfe53f0db2e4281d88cf07789080d0002",
+    "macOriginalFailuresReclassified": false,
+    "results": [
+      {
+        "label": "current",
+        "status": "PASS_BUILD_ONLY",
+        "exitCode": 0,
+        "ownedGroupAbsent": true,
+        "sourceUnchanged": true,
+        "sourceFiles": 1594,
+        "sourceManifestSHA256": "12ad65cd178aa31b6aa5761d42507d8618f1d3d4865a627548af2036c0a40a6c",
+        "binary": {
+          "bytes": 78072016,
+          "path": "/var/lib/pinkha-root-t2-linux-20261126/build1/current/any",
+          "sha256": "1dc1803c656da2215760477dadd26bf0e829b6ee592e337db6fa0295a6ed9636"
+        },
+        "logSHA256": "3a9f2dc0d87a3b0df7460fca8f1903458a507955b9e2fadab64720f6f5c2f75d"
+      },
+      {
+        "label": "legacy",
+        "status": "PASS_BUILD_ONLY",
+        "exitCode": 0,
+        "ownedGroupAbsent": true,
+        "sourceUnchanged": true,
+        "sourceFiles": 1584,
+        "sourceManifestSHA256": "adf4da65a92f13fd3ce1dbd6d4e34aab727e48a43e1b580f15087493f23b731e",
+        "binary": {
+          "bytes": 77992092,
+          "path": "/var/lib/pinkha-root-t2-linux-20261126/build1/legacy/any",
+          "sha256": "29fb9c39bd5b18d1dfc52a116f5b1635ac636400a850ce2cfadb5db20afc2481"
+        },
+        "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "interpretation": {
+    "currentVisibleRegularFileCount": 7,
+    "currentVisibleRegularFileBytes": 1181246,
+    "currentOrdinaryBinaryOrArchiveVisible": false,
+    "currentBinaryNameIsSymlink": true,
+    "tmpVisibleEntryCount": 0,
+    "noPayloadInsideCurrentOrTmp": true,
+    "noOldPIDProbe": true,
+    "noSymlinkTargetRead": true,
+    "originalInputsAndP2PExcluded": true,
+    "noDeletionOrTransfer": true,
+    "currentOwnershipAndUseNotQualified": true,
+    "historicalBinaryHashesNotRevalidated": true,
+    "inheritedSourceDescendantsNotInventoried": true,
+    "totalAuthorizedHostCallsAcrossBothReceipts": 7,
+    "callBreakdown": "Six purpose-built depth-1 directory lists plus one bounded 2,770-byte read-only capture.",
+    "limits": "Directory sizes are not recursive allocation. Tool hidden/noise filters apply even with truncated=false. Historical ownedGroupAbsent fields are retained historical evidence only. No archive/disposal plan is authorized by these records."
+  }
+}
