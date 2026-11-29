@@ -1,0 +1,53 @@
+{
+  "schema": "pinkha-native56-owned-file-fd-custody-correction-v1",
+  "before": {
+    "gitBlob": "ed87b61b4eafbd25c3ab04fcedf7e2fd69ce7160",
+    "bytes": 25694,
+    "sha256": "1e64d6d4efda8b2bcda439b46172dcb0150a8c2c15bb159f56b5556d0e67a915"
+  },
+  "after": {
+    "gitBlob": "d181c0d15b1514f1bb84629ac520f0793bfd3f3b",
+    "bytes": 28317,
+    "sha256": "b13dcde93686e0244f3fd795ce85c9ef6fcbe47bdca62a3ed6e451bf6725eb0c"
+  },
+  "rules": [
+    {
+      "label": "preallocate emergency and bounded uncertain-close custody",
+      "before": "        self.closed = False\n        self.tick()\n",
+      "after": "        self.closed = False\n        self.failed = False\n        self.unregistered = None\n        self.uncertain_fds = [None] * MAX_FDS\n        self.close_errors = []\n        self.tick()\n",
+      "occurrences": 1
+    },
+    {
+      "label": "sticky failed work cannot resume",
+      "before": "        need(not self.closed and time.monotonic() < self.deadline,\n             \"live original owner deadline\")\n",
+      "after": "        need(not self.closed and not self.failed and time.monotonic() < self.deadline,\n             \"live original owner deadline and no sticky custody failure\")\n",
+      "occurrences": 1
+    },
+    {
+      "label": "atomic registration recovery and exactly one uncertain close attempt",
+      "before": "    def acquire(self, operation):\n        self.tick()\n        need(len(self.opened) < MAX_FDS, \"prospective owned descriptor bound\")\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, SIGNALS)\n        try:\n            fd = operation()\n            need(type(fd) is int and fd >= 3 and fd not in self.borrowed and fd not in self.opened,\n                 \"new owned descriptor\")\n            self.opened.append(fd)\n            self.peak_fds = max(self.peak_fds, len(self.opened))\n            return fd\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n\n    def close_fd(self, fd):\n        need(fd in self.opened and fd not in self.borrowed, \"close only a live owned child FD\")\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, SIGNALS)\n        try:\n            os.close(fd)\n            self.opened.remove(fd)\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n\n",
+      "after": "    def acquire(self, operation):\n        self.tick()\n        need(self.unregistered is None and len(self.opened) < MAX_FDS,\n             \"prospective owned descriptor bound and empty emergency slot\")\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, SIGNALS)\n        try:\n            try:\n                fd = operation()\n                # The field already exists. Store custody before validation,\n                # list registration or any later allocation can fail.\n                self.unregistered = fd\n                need(type(fd) is int and fd >= 3 and fd not in self.borrowed and\n                     fd not in self.opened and fd not in self.uncertain_fds,\n                     \"new owned descriptor\")\n                self.opened.append(fd)\n                self.peak_fds = max(self.peak_fds, len(self.opened))\n                self.unregistered = None\n                return fd\n            except BaseException:\n                self.failed = True\n                fd = self.unregistered\n                if (type(fd) is int and fd >= 3 and fd not in self.borrowed and\n                        fd not in self.uncertain_fds):\n                    try:\n                        self.close_fd(fd)\n                    except BaseException:\n                        # close_fd preserves the same entry and a preallocated\n                        # uncertain slot. No second close is permitted.\n                        pass\n                raise\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n\n    def close_fd(self, fd):\n        need(type(fd) is int and fd >= 3 and fd not in self.borrowed and\n             (fd in self.opened or fd == self.unregistered) and\n             fd not in self.uncertain_fds,\n             \"close one owned child FD with no previous uncertain close\")\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, SIGNALS)\n        try:\n            slot = self.uncertain_fds.index(None)\n            # Mark before os.close; the fixed slot survives syscall errors,\n            # diagnostic-allocation failures and uncertain post-close custody.\n            self.uncertain_fds[slot] = fd\n            try:\n                os.close(fd)\n                if fd in self.opened:\n                    self.opened.remove(fd)\n                if self.unregistered == fd:\n                    self.unregistered = None\n                self.uncertain_fds[slot] = None\n            except BaseException as error:\n                self.failed = True\n                self.close_errors.append({\"fd\": fd, \"type\": type(error).__name__,\n                                          \"message\": str(error)[:1024]})\n                raise\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n\n",
+      "occurrences": 1
+    },
+    {
+      "label": "final closure retains uncertainty and never retries it",
+      "before": "    def close(self):\n        errors = []\n        for fd in tuple(reversed(self.opened)):\n            try:\n                self.close_fd(fd)\n            except BaseException as error:\n                errors.append({\"type\": type(error).__name__, \"message\": str(error)})\n        self.closed = True\n        need(not errors and not self.opened, \"all owned build-file descriptors closed\")\n        return {\"allOwnedDescriptorsClosed\": True, \"borrowedDescriptorsClosed\": False}\n",
+      "after": "    def close(self):\n        errors = []\n        pending = list(reversed(self.opened))\n        if self.unregistered is not None and self.unregistered not in pending:\n            pending.append(self.unregistered)\n        need(len(pending) <= MAX_FDS, \"bounded final child descriptor custody\")\n        for fd in pending:\n            if fd in self.uncertain_fds:\n                continue\n            try:\n                self.close_fd(fd)\n            except BaseException as error:\n                errors.append({\"type\": type(error).__name__, \"message\": str(error)[:1024]})\n        self.closed = (not self.opened and self.unregistered is None and\n                       all(fd is None for fd in self.uncertain_fds) and\n                       not self.close_errors)\n        need(self.closed and not errors,\n             \"all owned build-file descriptors positively closed without uncertain retry\")\n        return {\"allOwnedDescriptorsClosed\": True, \"borrowedDescriptorsClosed\": False,\n                \"priorOperationFailed\": self.failed, \"uncertainDescriptors\": [],\n                \"closeErrors\": []}\n",
+      "occurrences": 1
+    }
+  ],
+  "wholeForwardExact": true,
+  "wholeInverseExact": true,
+  "findings": [
+    "N aggregate review: ed87 close_fd kept failed-close fd live, and observe_file finally retried os.close.",
+    "Same old acquire registered after operation via list.append, without preallocated recovery custody."
+  ],
+  "policy": "Only custody changed. Exact source maps/counts, paths, physical full11/lineage proofs, WORK ownership, read budgets, operation caps, all input/admission semantics, returned file proof schemas and APIs remain unchanged.",
+  "mechanism": "A preallocated emergency field owns each returned FD before registration. Fixed MAX_FDS uncertain slots mark each close before os.close. A failed/uncertain close retains its entry, prevents any second syscall, latches work failure and fails final positive closure. Registration failure uses exactly one bounded cleanup attempt. Borrowed roots are never closed.",
+  "runtime": {
+    "pythonParsing": 0,
+    "hostCalls": 0,
+    "physicalInputReads": 0,
+    "nativeEvents": 0
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schema": "pinkha-native56-received-custody-fault-resource-case-context-correction-v1",
+  "finding": {
+    "author": "C independent source peer",
+    "oldWorker": {
+      "gitBlob": "11ad9cebd72c3e3f1a4bb7a4b6cf6e753c2c632e",
+      "bytes": 521432,
+      "sha256": "26bff15a049fc6285003f8367507eb6e5f3e635594fc014561b88b73603e61dc"
+    },
+    "oldConfiguration": {
+      "gitBlob": "0c09b2828a05380b50d3ca4f999ea9c7d23b7f29",
+      "bytes": 28422,
+      "sha256": "c41d1ef037a291365dd99c52d9220160c4cbcb5af1ed7bc0627f1f2e71fe5f1a"
+    },
+    "concrete": "The four resourceCaseNames already contained resources/, but resource_case branches require unprefixed local names and perform/return add the prefix. No actual run occurred. This made the first extra resource case unreachable after the 60 shared cases."
+  },
+  "correction": {
+    "oldConfiguration": {
+      "gitBlob": "0c09b2828a05380b50d3ca4f999ea9c7d23b7f29",
+      "bytes": 28422,
+      "sha256": "c41d1ef037a291365dd99c52d9220160c4cbcb5af1ed7bc0627f1f2e71fe5f1a"
+    },
+    "newConfiguration": {
+      "gitBlob": "474af8f4227a95db5f2f619e0fb0f80e56567429",
+      "bytes": 28382,
+      "sha256": "f20ba943260f8b3a5cb092279eb33468b304f3769bb541ee2d774615806597fe"
+    },
+    "configRules": [
+      {
+        "before": "  \"resourceCaseNames\": [\n    \"resources/new-exclusive-sgid-normalization\",\n    \"resources/changed-inode-refuses-normalization\",\n    \"resources/preexisting-output-refused\",\n    \"resources/fchown-failure-preserves-custody\"\n  ],\n",
+        "after": "  \"resourceCaseNames\": [\n    \"new-exclusive-sgid-normalization\",\n    \"changed-inode-refuses-normalization\",\n    \"preexisting-output-refused\",\n    \"fchown-failure-preserves-custody\"\n  ],\n",
+        "count": 1
+      }
+    ],
+    "oldWorker": {
+      "gitBlob": "11ad9cebd72c3e3f1a4bb7a4b6cf6e753c2c632e",
+      "bytes": 521432,
+      "sha256": "26bff15a049fc6285003f8367507eb6e5f3e635594fc014561b88b73603e61dc"
+    },
+    "newWorker": {
+      "gitBlob": "820d545c0d28e63dff664a86a32a5a98a9f78140",
+      "bytes": 521392,
+      "sha256": "75ea935fb6d142be87fc5f88725f7bea85725724e7c6e8204bf511e248518715"
+    },
+    "workerRules": [
+      {
+        "before": "{\"gitBlob\":\"0c09b2828a05380b50d3ca4f999ea9c7d23b7f29\",\"bytes\":28422,\"sha256\":\"c41d1ef037a291365dd99c52d9220160c4cbcb5af1ed7bc0627f1f2e71fe5f1a\"}",
+        "after": "{\"gitBlob\":\"474af8f4227a95db5f2f619e0fb0f80e56567429\",\"bytes\":28382,\"sha256\":\"f20ba943260f8b3a5cb092279eb33468b304f3769bb541ee2d774615806597fe\"}",
+        "count": 1
+      },
+      {
+        "beforeSource": {
+          "gitBlob": "0c09b2828a05380b50d3ca4f999ea9c7d23b7f29",
+          "bytes": 28422,
+          "sha256": "c41d1ef037a291365dd99c52d9220160c4cbcb5af1ed7bc0627f1f2e71fe5f1a"
+        },
+        "afterSource": {
+          "gitBlob": "474af8f4227a95db5f2f619e0fb0f80e56567429",
+          "bytes": 28382,
+          "sha256": "f20ba943260f8b3a5cb092279eb33468b304f3769bb541ee2d774615806597fe"
+        },
+        "count": 1,
+        "meaning": "The complete exact raw UTF-8 configuration body is replaced; both bodies remain retained."
+      }
+    ],
+    "configForwardReverseWhole": true,
+    "workerForwardReverseWhole": true,
+    "unchangedTemplate": {
+      "gitBlob": "ffde6ded24c8cddad9f662fdad5e4d256204a494",
+      "bytes": 51690,
+      "sha256": "9901d11773be21d0914bb2f8a49ce22a9b269f77a66fabe9f95e1948678adae4"
+    },
+    "unchangedBundle": {
+      "gitBlob": "38601a9c0016030ccb51438e8b94dd6f213e40ba",
+      "bytes": 441225,
+      "sha256": "99ea528251e6dac151b5d5008c749b96e5524a1a255a94829fd01d37eff27060"
+    },
+    "unchangedAllSourceSubjects": true,
+    "unchangedAllActualFunctionBodies": true,
+    "unchangedSixtyFourExpectedNames": true,
+    "newLocalResourceCaseNames": [
+      "new-exclusive-sgid-normalization",
+      "changed-inode-refuses-normalization",
+      "preexisting-output-refused",
+      "fchown-failure-preserves-custody"
+    ],
+    "actualExecution": false
+  }
+}

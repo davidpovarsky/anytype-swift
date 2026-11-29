@@ -1,0 +1,904 @@
+{
+  "schema": "pinkha-native56-custody-fault-received-config-v1",
+  "bundle": {
+    "gitBlob": "38601a9c0016030ccb51438e8b94dd6f213e40ba",
+    "bytes": 441225,
+    "sha256": "99ea528251e6dac151b5d5008c749b96e5524a1a255a94829fd01d37eff27060"
+  },
+  "sourceOrder": [
+    "source",
+    "resources",
+    "models",
+    "osuserInputs",
+    "owned",
+    "aggregate"
+  ],
+  "subjects": {
+    "source": {
+      "source": {
+        "gitBlob": "6ca04734d780958d64f83b3d2dcb0427a839405f",
+        "bytes": 31250,
+        "sha256": "7874bba253c50e6c9a11c38b880f42efa3c5f0e60b0ca36009cdc3d6a71a61af"
+      },
+      "className": "Native56SourceCustody",
+      "fdCap": 4,
+      "globals": [
+        {
+          "name": "need",
+          "startLine": 27,
+          "endLine": 29,
+          "bytes": 80,
+          "sha256": "ae151b9b3d1df6ca8a5b3e41cd28a3b36c826318e998307be07e9c4c0ff2edd2"
+        },
+        {
+          "name": "full11",
+          "startLine": 32,
+          "endLine": 35,
+          "bytes": 220,
+          "sha256": "dcb74802ee1acff78dd56ed3c48f624673c550d0109ecdd74b9f393417980982"
+        },
+        {
+          "name": "owner5",
+          "startLine": 38,
+          "endLine": 39,
+          "bytes": 42,
+          "sha256": "542f9a8e8569dff8bf09a76c0e2fa72fde1900dd7e79209b79fb51e473908790"
+        },
+        {
+          "name": "private_directory",
+          "startLine": 80,
+          "endLine": 82,
+          "bytes": 189,
+          "sha256": "f72f0dfa19329e8772b9065be06b1eafdf5967815eca1b75c93ceda1b85804ec"
+        }
+      ],
+      "methods": [
+        {
+          "name": "tick",
+          "startLine": 199,
+          "endLine": 213,
+          "bytes": 653,
+          "sha256": "7fdefc20cadecfa1892c020e3adf788a62ef0d815ffe4afe5717592ec67822d1"
+        },
+        {
+          "name": "acquire",
+          "startLine": 215,
+          "endLine": 250,
+          "bytes": 1555,
+          "sha256": "f0b2cf72623211379c9d1ff885dea151269fbcfb22d744787a80bf036f3008ca"
+        },
+        {
+          "name": "close",
+          "startLine": 252,
+          "endLine": 273,
+          "bytes": 1128,
+          "sha256": "649214524b61c0d9274c1f02445e67d8ddfb13e3acb95ed17f34ea64ea89d615"
+        },
+        {
+          "name": "_cleanup_fds",
+          "startLine": 275,
+          "endLine": 287,
+          "bytes": 678,
+          "sha256": "e430f0f252b0533a7046e779465c986640d0f0703fda053eeffc45a9ed2febc2"
+        },
+        {
+          "name": "_fd_custody",
+          "startLine": 289,
+          "endLine": 298,
+          "bytes": 615,
+          "sha256": "128393a029924d5e09cbae99615f9b7601a2ffad543d9b294a22803571d64ae5"
+        },
+        {
+          "name": "abort",
+          "startLine": 608,
+          "endLine": 617,
+          "bytes": 496,
+          "sha256": "4a3a41c1b28bc4c6e7e6acf7e7b4134ba2455730e94ed4b9d6d1a4b4879d7dee"
+        }
+      ],
+      "constructor": {
+        "name": "__init__",
+        "startLine": 166,
+        "endLine": 197,
+        "bytes": 2042,
+        "sha256": "3aa872d5052512ed82d2333d6e7f0eb44256588a7a4388cc6c6b0f8918be86b0"
+      },
+      "constants": {
+        "OWNED_SIGNALS": [
+          2,
+          14,
+          15
+        ],
+        "MAX_COMPONENT_FDS": 4
+      },
+      "constantDeclarations": [
+        {
+          "startLine": 21,
+          "endLine": 21,
+          "bytes": 64,
+          "sha256": "6530c28ebbe5df8b1e9a43715025001e33081fe646b4de9e4dc32463c4c3d8d0"
+        },
+        {
+          "startLine": 23,
+          "endLine": 23,
+          "bytes": 22,
+          "sha256": "c85c86eaadaa5a2c595660edc9cc8fdb1daf8ad26e872ee7c2556a0cda1544b6"
+        }
+      ],
+      "fixtureAssignments": [
+        {
+          "startLine": 175,
+          "endLine": 175,
+          "bytes": 90,
+          "sha256": "885f05cac041e7e6331b153ce124dfce67656773248d451c1eb3e8eae54073f5",
+          "lhsPrefix": "self.anchors, self.opened, self.borrowed ="
+        },
+        {
+          "startLine": 176,
+          "endLine": 176,
+          "bytes": 77,
+          "sha256": "18be226cfc7b3da69b45829b19ecc7e0784f2d2203e30247b762ed7e8861760b",
+          "lhsPrefix": "self._fd_pending, self._fd_failed, self._fd_errors ="
+        },
+        {
+          "startLine": 177,
+          "endLine": 177,
+          "bytes": 49,
+          "sha256": "71e80c7de845699810bcf6f895151756e340d2d2ae13defbf1352d6effcf68ea",
+          "lhsPrefix": "self.phase, self.finished ="
+        }
+      ]
+    },
+    "resources": {
+      "source": {
+        "gitBlob": "448c8e9c85a91b7527c7cfa01dd07ac5831524d1",
+        "bytes": 64566,
+        "sha256": "c5f4356d2427b662464f88d1cf97404dae451d09ec6ee040b25b07f314146edb"
+      },
+      "className": "Native56RuntimeResources",
+      "fdCap": 6,
+      "globals": [
+        {
+          "name": "need",
+          "startLine": 41,
+          "endLine": 43,
+          "bytes": 114,
+          "sha256": "e8517ae28c631acfd2f5086e2a8bffd0b4ae1479dfa2727327b2e58be638d476"
+        },
+        {
+          "name": "full11",
+          "startLine": 46,
+          "endLine": 49,
+          "bytes": 206,
+          "sha256": "5815b8e63af2d777234c15dd20ce23071411afc27fd4e6657eed6a77b471a5a9"
+        },
+        {
+          "name": "owner5",
+          "startLine": 52,
+          "endLine": 53,
+          "bytes": 42,
+          "sha256": "542f9a8e8569dff8bf09a76c0e2fa72fde1900dd7e79209b79fb51e473908790"
+        },
+        {
+          "name": "directory_private",
+          "startLine": 68,
+          "endLine": 70,
+          "bytes": 178,
+          "sha256": "79662bc394fed0d7a8e0d4ddcd133cc4637484f3b1aa3bd1c305168be34efa2b"
+        }
+      ],
+      "methods": [
+        {
+          "name": "check_deadline",
+          "startLine": 176,
+          "endLine": 179,
+          "bytes": 304,
+          "sha256": "ae7c517d7d506749025c106da3820b7e30dc82f41cdf05d878b110149ca05ecf"
+        },
+        {
+          "name": "acquire",
+          "startLine": 205,
+          "endLine": 242,
+          "bytes": 1664,
+          "sha256": "d6587746a0c36eef921e2d2e9b30f1343f68e9b9a7b31a481087dc7bd39be64a"
+        },
+        {
+          "name": "close_fd",
+          "startLine": 244,
+          "endLine": 265,
+          "bytes": 1131,
+          "sha256": "5af3584ba304d770fe55486efe75464041965b6a90cb420cda3ae63cb0d8e0d8"
+        },
+        {
+          "name": "_cleanup_fds",
+          "startLine": 267,
+          "endLine": 279,
+          "bytes": 681,
+          "sha256": "d952eb5c004ad1255773b7b6bc4a183c93eedbadec333b6d3c17db86dc672be2"
+        },
+        {
+          "name": "_fd_custody",
+          "startLine": 281,
+          "endLine": 290,
+          "bytes": 615,
+          "sha256": "128393a029924d5e09cbae99615f9b7601a2ffad543d9b294a22803571d64ae5"
+        },
+        {
+          "name": "close",
+          "startLine": 1198,
+          "endLine": 1213,
+          "bytes": 777,
+          "sha256": "8c008028229823678766ba370080bda1b012e86db0f2707cf95e67418b2a4eef"
+        },
+        {
+          "name": "create_output",
+          "startLine": 635,
+          "endLine": 697,
+          "bytes": 3765,
+          "sha256": "f836465a8e32161296935215a22068df491b67ab1bc8ca976c9ddd6c5220b89b"
+        }
+      ],
+      "constructor": {
+        "name": "__init__",
+        "startLine": 124,
+        "endLine": 174,
+        "bytes": 2997,
+        "sha256": "8659957359001ce5629bcaa15e0a7da248c7659b97c69d32173d7be200607838"
+      },
+      "constants": {
+        "OUTPUT": "/mnt/development/projects/evidence/pinkha-w1-structural-native56-20261129-runtime1",
+        "MAX_COMPONENT_FDS": 6,
+        "MAX_CENSUS_ENTRIES": 100000,
+        "CENSUS_SECONDS": 8,
+        "OWNED_SIGNALS": [
+          2,
+          14,
+          15
+        ]
+      },
+      "constantDeclarations": [
+        {
+          "startLine": 21,
+          "endLine": 21,
+          "bytes": 100,
+          "sha256": "0a19b5f58e1eead06bcec0e66a2558b553dd84696b0cd56f4226e6e6e81e1122"
+        },
+        {
+          "startLine": 27,
+          "endLine": 27,
+          "bytes": 69,
+          "sha256": "7b2a4bc7bbfb2ade04977dfcf508e1b4ccd0bb10b9b8bd63180cd8e520f84ab8"
+        },
+        {
+          "startLine": 28,
+          "endLine": 28,
+          "bytes": 64,
+          "sha256": "6530c28ebbe5df8b1e9a43715025001e33081fe646b4de9e4dc32463c4c3d8d0"
+        }
+      ],
+      "fixtureAssignments": [
+        {
+          "startLine": 157,
+          "endLine": 157,
+          "bytes": 47,
+          "sha256": "1826a443beceba23373c337f48b4aa5ccd53f5d20f4531d9e7cca90378c73ba1",
+          "lhsPrefix": "self.phase, self.closed ="
+        },
+        {
+          "startLine": 158,
+          "endLine": 158,
+          "bytes": 64,
+          "sha256": "9c14d4cce17e5cfca04d56d2ba56ebf11365fe6b71c4dec67e98a3b625db9ef2",
+          "lhsPrefix": "self.opened, self.created, self.operations ="
+        },
+        {
+          "startLine": 159,
+          "endLine": 159,
+          "bytes": 77,
+          "sha256": "18be226cfc7b3da69b45829b19ecc7e0784f2d2203e30247b762ed7e8861760b",
+          "lhsPrefix": "self._fd_pending, self._fd_failed, self._fd_errors ="
+        },
+        {
+          "startLine": 160,
+          "endLine": 160,
+          "bytes": 58,
+          "sha256": "e4547331a47d5dc3f5baaf9df892998a6bf14af8734adf91c12e60d262914d1b",
+          "lhsPrefix": "self.output_fd, self.output_identity ="
+        },
+        {
+          "startLine": 161,
+          "endLine": 161,
+          "bytes": 42,
+          "sha256": "87ae5f61592845773437fc34712e8a3a1beb3f7acd12c0e7e5bafdfd239d796c",
+          "lhsPrefix": "self.output_root_ownership ="
+        }
+      ]
+    },
+    "models": {
+      "source": {
+        "gitBlob": "d0e1ae02c939ad5862be093ac6427f2f8cbd45aa",
+        "bytes": 57871,
+        "sha256": "1752307a84de8b21832da0bb1fe1b21c04a2bc60af1f36c81e463d925da0163f"
+      },
+      "className": "FixedModelReader",
+      "fdCap": 4,
+      "globals": [
+        {
+          "name": "need",
+          "startLine": 31,
+          "endLine": 33,
+          "bytes": 107,
+          "sha256": "9d6c0172f94bcaaa9b0db781b0e4192faea797825215207ca521912681e7063b"
+        },
+        {
+          "name": "full11",
+          "startLine": 36,
+          "endLine": 39,
+          "bytes": 245,
+          "sha256": "8e78aee1cf5e1aa885f6f9a53e97adabe9b7cd620893b792f6536df9323bfd43"
+        }
+      ],
+      "methods": [
+        {
+          "name": "tick",
+          "startLine": 140,
+          "endLine": 145,
+          "bytes": 277,
+          "sha256": "ae54c3c02c2dc5d5ddc9ead016c471dcf13f86425dc9a7fcf767fcf4b5ab0356"
+        },
+        {
+          "name": "acquire",
+          "startLine": 147,
+          "endLine": 181,
+          "bytes": 1448,
+          "sha256": "6b4e08ff05ff4ed79fa591ee939116bde1e1350d1f5ec5adae2393329f1808b1"
+        },
+        {
+          "name": "close_fd",
+          "startLine": 204,
+          "endLine": 226,
+          "bytes": 1163,
+          "sha256": "5b04dfd45d4c606e4ca7bd0436543fbddc5f09c4a20cad242f52eb423b20d97e"
+        },
+        {
+          "name": "_cleanup_fds",
+          "startLine": 228,
+          "endLine": 240,
+          "bytes": 665,
+          "sha256": "fe22cbe3e216573964049c4e588b16639b1d775ad4a957cb94cf041c553601c3"
+        },
+        {
+          "name": "_fd_custody",
+          "startLine": 242,
+          "endLine": 251,
+          "bytes": 615,
+          "sha256": "128393a029924d5e09cbae99615f9b7601a2ffad543d9b294a22803571d64ae5"
+        },
+        {
+          "name": "abort",
+          "startLine": 335,
+          "endLine": 344,
+          "bytes": 486,
+          "sha256": "06b3f11cf27294c7094826e1df9e5a568f637f5f14165060382bec1669630f6e"
+        }
+      ],
+      "constructor": {
+        "name": "__init__",
+        "startLine": 121,
+        "endLine": 138,
+        "bytes": 1042,
+        "sha256": "044ab22fc7ef17b9f60c9789f3071265a33e12cb7cfcc8abc902c1348d9eb49a"
+      },
+      "constants": {
+        "OWNED_SIGNALS": [
+          2,
+          14,
+          15
+        ]
+      },
+      "constantDeclarations": [
+        {
+          "startLine": 22,
+          "endLine": 22,
+          "bytes": 64,
+          "sha256": "6530c28ebbe5df8b1e9a43715025001e33081fe646b4de9e4dc32463c4c3d8d0"
+        }
+      ],
+      "fixtureAssignments": [
+        {
+          "startLine": 129,
+          "endLine": 129,
+          "bytes": 68,
+          "sha256": "b92a8cb7ad37b23c89a410dcef6d9135743dae13b0c4240f71a708e3c99ad350",
+          "lhsPrefix": "self.identities, self.opened, self.directories ="
+        },
+        {
+          "startLine": 130,
+          "endLine": 130,
+          "bytes": 77,
+          "sha256": "18be226cfc7b3da69b45829b19ecc7e0784f2d2203e30247b762ed7e8861760b",
+          "lhsPrefix": "self._fd_pending, self._fd_failed, self._fd_errors ="
+        },
+        {
+          "startLine": 131,
+          "endLine": 131,
+          "bytes": 43,
+          "sha256": "c4b7d7b1e2b78139e4cad83c93ddbe142e1cfeb5b50a3f9da3c095d64cc30689",
+          "lhsPrefix": "self.labels ="
+        },
+        {
+          "startLine": 132,
+          "endLine": 132,
+          "bytes": 28,
+          "sha256": "769334ef9ece2c57de80041060d9b35f7c073fdb561009078fa66ae9a32e7165",
+          "lhsPrefix": "self.closed ="
+        }
+      ]
+    },
+    "osuserInputs": {
+      "source": {
+        "gitBlob": "ad5c57069b06b7a4ebf419b11a3af1aba040011a",
+        "bytes": 40147,
+        "sha256": "e336b806717c4d088bdc92dd49fa18df1090de0b5b36e5b6ef2ca6b30b38002b"
+      },
+      "className": "Native56OsUserInputs",
+      "fdCap": 8,
+      "globals": [
+        {
+          "name": "need",
+          "startLine": 41,
+          "endLine": 43,
+          "bytes": 118,
+          "sha256": "37024bd45595260c35ed5a2e06a0736bd53b087c4a522ea99c570a4784ea2c66"
+        },
+        {
+          "name": "metadata11",
+          "startLine": 46,
+          "endLine": 49,
+          "bytes": 218,
+          "sha256": "d523ff4fa69af025af822a203fb37e18e39220a7069f8657c3c1cd4a9ac8767a"
+        }
+      ],
+      "methods": [
+        {
+          "name": "tick",
+          "startLine": 169,
+          "endLine": 179,
+          "bytes": 628,
+          "sha256": "2d4a7404958756b32db2371c6b51dbc329afd2a5ea9cbb018dd3508cb08838b2"
+        },
+        {
+          "name": "acquire",
+          "startLine": 181,
+          "endLine": 216,
+          "bytes": 1502,
+          "sha256": "34e9c080c49f8048d3a1dc9050c2475c651888ade280168e47fbfa67a8c503b3"
+        },
+        {
+          "name": "close_fd",
+          "startLine": 218,
+          "endLine": 239,
+          "bytes": 1116,
+          "sha256": "96156430914bc3918b8d741ac18f2e9c07f88542b049ccc8d40bace3907cafe2"
+        },
+        {
+          "name": "_cleanup_fds",
+          "startLine": 241,
+          "endLine": 253,
+          "bytes": 671,
+          "sha256": "15920b3e03b50469c1dbd2311d3e53c85dcc23f64afff6bff0aa4f0f5ce6e864"
+        },
+        {
+          "name": "_fd_custody",
+          "startLine": 255,
+          "endLine": 264,
+          "bytes": 615,
+          "sha256": "128393a029924d5e09cbae99615f9b7601a2ffad543d9b294a22803571d64ae5"
+        },
+        {
+          "name": "close",
+          "startLine": 717,
+          "endLine": 729,
+          "bytes": 646,
+          "sha256": "def834c462912183f306571fd809f529f3cd01c4facbc0effeb186177d5156b1"
+        }
+      ],
+      "constructor": {
+        "name": "__init__",
+        "startLine": 100,
+        "endLine": 167,
+        "bytes": 4103,
+        "sha256": "8c6df1d168f0e00fa2fbe1bc959ef4338aa52fd956fe5a989b661bc94f118b7d"
+      },
+      "constants": {
+        "MAX_FDS": 8,
+        "MAX_OPS": 262144,
+        "MAX_NAMESPACES": 4096,
+        "MAX_LINKS": 1024,
+        "OWNED_SIGNALS": [
+          2,
+          14,
+          15
+        ]
+      },
+      "constantDeclarations": [
+        {
+          "startLine": 37,
+          "endLine": 37,
+          "bytes": 68,
+          "sha256": "19aab2590fc912de4857756588682de39fdeb587f81430aac3dda313a6c8afed"
+        },
+        {
+          "startLine": 38,
+          "endLine": 38,
+          "bytes": 64,
+          "sha256": "6530c28ebbe5df8b1e9a43715025001e33081fe646b4de9e4dc32463c4c3d8d0"
+        }
+      ],
+      "fixtureAssignments": [
+        {
+          "startLine": 113,
+          "endLine": 113,
+          "bytes": 65,
+          "sha256": "9ca09e0ded95249ea749a75a30dfc1f04a5e53fdbdf7437678642bd96fecfb51",
+          "lhsPrefix": "self.opened, self.operations, self.closed ="
+        },
+        {
+          "startLine": 114,
+          "endLine": 114,
+          "bytes": 77,
+          "sha256": "18be226cfc7b3da69b45829b19ecc7e0784f2d2203e30247b762ed7e8861760b",
+          "lhsPrefix": "self._fd_pending, self._fd_failed, self._fd_errors ="
+        },
+        {
+          "startLine": 115,
+          "endLine": 115,
+          "bytes": 28,
+          "sha256": "7ba61be356d9d2c59b54e99d25ebcf4f2615dd7eef6d36bc9c089abbd0c0a8ca",
+          "lhsPrefix": "self.failed ="
+        }
+      ]
+    },
+    "owned": {
+      "source": {
+        "gitBlob": "d181c0d15b1514f1bb84629ac520f0793bfd3f3b",
+        "bytes": 28317,
+        "sha256": "b13dcde93686e0244f3fd795ce85c9ef6fcbe47bdca62a3ed6e451bf6725eb0c"
+      },
+      "className": "Native56OwnedBuildFiles",
+      "fdCap": 8,
+      "globals": [
+        {
+          "name": "need",
+          "startLine": 42,
+          "endLine": 44,
+          "bytes": 110,
+          "sha256": "8f0273c3ae7979228eb6dd8d95c9322b2eebae58770da755001083ede1ff641b"
+        },
+        {
+          "name": "metadata",
+          "startLine": 47,
+          "endLine": 50,
+          "bytes": 252,
+          "sha256": "6d5db2ff302d831509b2d57a797ca04cd3f620d37daf5a79f35c0cc78e2ce3ed"
+        },
+        {
+          "name": "owner5",
+          "startLine": 53,
+          "endLine": 54,
+          "bytes": 44,
+          "sha256": "437fa37e8dccddc238ce45c2e37220ce58a91bdd5ea1b799d51822872c9f903c"
+        },
+        {
+          "name": "ordinary_directory",
+          "startLine": 90,
+          "endLine": 95,
+          "bytes": 337,
+          "sha256": "e26740665f2855873b2a7b8e4b077bfc676124916a1197582850ecb634b674c3"
+        }
+      ],
+      "methods": [
+        {
+          "name": "tick",
+          "startLine": 173,
+          "endLine": 185,
+          "bytes": 757,
+          "sha256": "6763ca8b376b11644cd4e3f29467fa1f3d13f28a12072a6c5a38a48edb6f1412"
+        },
+        {
+          "name": "acquire",
+          "startLine": 187,
+          "endLine": 218,
+          "bytes": 1533,
+          "sha256": "0384af736c99c931708a7e2c3ac51c4055d8755c3e7fcf07320f424b656242a5"
+        },
+        {
+          "name": "close_fd",
+          "startLine": 220,
+          "endLine": 244,
+          "bytes": 1212,
+          "sha256": "2f2e2b6afc9635e427012fc378f5efd2556556327040468db6f35058dcb856f0"
+        },
+        {
+          "name": "close",
+          "startLine": 543,
+          "endLine": 563,
+          "bytes": 1097,
+          "sha256": "44d4241cc162708377cca7aecd6410e9b825d68984d2371dec2cf521472c3cab"
+        }
+      ],
+      "constructor": {
+        "name": "__init__",
+        "startLine": 121,
+        "endLine": 171,
+        "bytes": 3118,
+        "sha256": "942bb70a32d6c5d9242370ce020c253eaa17c76ab87a9f9aa2ec6b3950cb52f8"
+      },
+      "constants": {
+        "MAX_FDS": 8,
+        "MAX_OBSERVATIONS": 32768,
+        "SIGNALS": [
+          2,
+          14,
+          15
+        ]
+      },
+      "constantDeclarations": [
+        {
+          "startLine": 32,
+          "endLine": 32,
+          "bytes": 12,
+          "sha256": "d4ca987294da30d55523bdc9c459aabd11bfb412d4c5c8108cd49281db41b792"
+        },
+        {
+          "startLine": 34,
+          "endLine": 34,
+          "bytes": 25,
+          "sha256": "843a100c9a78bae6ed3f44150fbce081ca18e03e67898e5bf14595bbdc8de9ff"
+        },
+        {
+          "startLine": 37,
+          "endLine": 37,
+          "bytes": 58,
+          "sha256": "b5de515dba275318d9c771003d7ab384c615ead7f937f3a5ee408dde616306d7"
+        }
+      ],
+      "fixtureAssignments": [
+        {
+          "startLine": 163,
+          "endLine": 163,
+          "bytes": 67,
+          "sha256": "47623cbbb816c2a4e33e8392407951bf3d458928df31c15b181903d2da21b803",
+          "lhsPrefix": "self.opened, self.commands, self.observations ="
+        },
+        {
+          "startLine": 165,
+          "endLine": 165,
+          "bytes": 49,
+          "sha256": "0bf4ea616b14f8e0b14041623d0236fc9e18fd8cccce1998b8d8900b887e8262",
+          "lhsPrefix": "self.operation_count = self.peak_fds ="
+        },
+        {
+          "startLine": 166,
+          "endLine": 166,
+          "bytes": 28,
+          "sha256": "769334ef9ece2c57de80041060d9b35f7c073fdb561009078fa66ae9a32e7165",
+          "lhsPrefix": "self.closed ="
+        },
+        {
+          "startLine": 167,
+          "endLine": 167,
+          "bytes": 28,
+          "sha256": "7ba61be356d9d2c59b54e99d25ebcf4f2615dd7eef6d36bc9c089abbd0c0a8ca",
+          "lhsPrefix": "self.failed ="
+        },
+        {
+          "startLine": 168,
+          "endLine": 168,
+          "bytes": 33,
+          "sha256": "20659444f2fc5afed8d9e7ac1fa81e51dd3dbb87a7e58aa0741c9b46543070ba",
+          "lhsPrefix": "self.unregistered ="
+        },
+        {
+          "startLine": 169,
+          "endLine": 169,
+          "bytes": 46,
+          "sha256": "d6a52ddcf8b8fdc6015d0e8983ab95b2523884a693dc11827a287562fba81471",
+          "lhsPrefix": "self.uncertain_fds ="
+        },
+        {
+          "startLine": 170,
+          "endLine": 170,
+          "bytes": 31,
+          "sha256": "be20b1a073234a066c8f0e35c8b055bb202f0e00263a5ae54d18e8bbb84d6c5d",
+          "lhsPrefix": "self.close_errors ="
+        }
+      ]
+    },
+    "aggregate": {
+      "source": {
+        "gitBlob": "e81689ec4e14e2829148a2f403039c56d65c5628",
+        "bytes": 107856,
+        "sha256": "23108d9d35968abde6044073791b47d2f9d76b8187886bfd92bd19697ec39bc2"
+      },
+      "className": "OwnerFiles",
+      "fdCap": 24,
+      "globals": [
+        {
+          "name": "need",
+          "startLine": 52,
+          "endLine": 54,
+          "bytes": 101,
+          "sha256": "a51c0d0add9fb6e44639508fc39d1e17e0812ac702396dd03f15f22936029618"
+        }
+      ],
+      "methods": [
+        {
+          "name": "__init__",
+          "startLine": 138,
+          "endLine": 148,
+          "bytes": 476,
+          "sha256": "37e7b7cfde568d35624e526b8508693ec94e29684ce34ace6f29748cdc910ddc"
+        },
+        {
+          "name": "tick",
+          "startLine": 150,
+          "endLine": 154,
+          "bytes": 301,
+          "sha256": "b71afbf404be36418f0e24ceb58e1541dc7f4707e2577d8494638371c9b0b7d2"
+        },
+        {
+          "name": "acquire",
+          "startLine": 156,
+          "endLine": 191,
+          "bytes": 1833,
+          "sha256": "e694e47452f1f03ca87201c7990c2763c8db47700f5b9e7f2de7c50a30fc90df"
+        },
+        {
+          "name": "close_fd",
+          "startLine": 193,
+          "endLine": 215,
+          "bytes": 1194,
+          "sha256": "c2256144f67cc3d8219831fa85e39ecb3c9d148c7673d654a6dbbc1b1ed341ad"
+        },
+        {
+          "name": "close",
+          "startLine": 451,
+          "endLine": 465,
+          "bytes": 797,
+          "sha256": "681abc31eedc132e12a82e9606ab9d5037fd5dd210e6c3dd57fab45d7546865c"
+        }
+      ],
+      "constructor": {
+        "name": "__init__",
+        "startLine": 138,
+        "endLine": 148,
+        "bytes": 476,
+        "sha256": "37e7b7cfde568d35624e526b8508693ec94e29684ce34ace6f29748cdc910ddc"
+      },
+      "constants": {
+        "OWNED_SIGNALS": [
+          2,
+          14,
+          15
+        ],
+        "MAX_OWNER_FDS": 24,
+        "MAX_OWNER_OPS": 262144
+      },
+      "constantDeclarations": [
+        {
+          "startLine": 43,
+          "endLine": 43,
+          "bytes": 64,
+          "sha256": "6530c28ebbe5df8b1e9a43715025001e33081fe646b4de9e4dc32463c4c3d8d0"
+        },
+        {
+          "startLine": 44,
+          "endLine": 44,
+          "bytes": 42,
+          "sha256": "239baea996d8d90265bf004330e5fde3e14044ff1dc48406be0acd8dc50fa03e"
+        }
+      ],
+      "fixtureAssignments": []
+    }
+  },
+  "expectedCaseNames": [
+    "source/normal-registration-and-close",
+    "source/operation-failure-before-fd",
+    "source/registration-failure-cleanup",
+    "source/registration-failure-uncertain-cleanup",
+    "source/uncertain-close-immediate-finally",
+    "source/foreign-or-borrowed-fd-exclusion",
+    "source/bookkeeping-failure-after-close",
+    "source/other-cleanup-keeps-uncertain-custody",
+    "source/diagnostic-allocation-keeps-custody",
+    "source/prospective-fd-ceiling",
+    "resources/normal-registration-and-close",
+    "resources/operation-failure-before-fd",
+    "resources/registration-failure-cleanup",
+    "resources/registration-failure-uncertain-cleanup",
+    "resources/uncertain-close-immediate-finally",
+    "resources/foreign-or-borrowed-fd-exclusion",
+    "resources/bookkeeping-failure-after-close",
+    "resources/other-cleanup-keeps-uncertain-custody",
+    "resources/diagnostic-allocation-keeps-custody",
+    "resources/prospective-fd-ceiling",
+    "models/normal-registration-and-close",
+    "models/operation-failure-before-fd",
+    "models/registration-failure-cleanup",
+    "models/registration-failure-uncertain-cleanup",
+    "models/uncertain-close-immediate-finally",
+    "models/foreign-or-borrowed-fd-exclusion",
+    "models/bookkeeping-failure-after-close",
+    "models/other-cleanup-keeps-uncertain-custody",
+    "models/diagnostic-allocation-keeps-custody",
+    "models/prospective-fd-ceiling",
+    "osuserInputs/normal-registration-and-close",
+    "osuserInputs/operation-failure-before-fd",
+    "osuserInputs/registration-failure-cleanup",
+    "osuserInputs/registration-failure-uncertain-cleanup",
+    "osuserInputs/uncertain-close-immediate-finally",
+    "osuserInputs/foreign-or-borrowed-fd-exclusion",
+    "osuserInputs/bookkeeping-failure-after-close",
+    "osuserInputs/other-cleanup-keeps-uncertain-custody",
+    "osuserInputs/diagnostic-allocation-keeps-custody",
+    "osuserInputs/prospective-fd-ceiling",
+    "owned/normal-registration-and-close",
+    "owned/operation-failure-before-fd",
+    "owned/registration-failure-cleanup",
+    "owned/registration-failure-uncertain-cleanup",
+    "owned/uncertain-close-immediate-finally",
+    "owned/foreign-or-borrowed-fd-exclusion",
+    "owned/bookkeeping-failure-after-close",
+    "owned/other-cleanup-keeps-uncertain-custody",
+    "owned/diagnostic-allocation-keeps-custody",
+    "owned/prospective-fd-ceiling",
+    "aggregate/normal-registration-and-close",
+    "aggregate/operation-failure-before-fd",
+    "aggregate/registration-failure-cleanup",
+    "aggregate/registration-failure-uncertain-cleanup",
+    "aggregate/uncertain-close-immediate-finally",
+    "aggregate/foreign-or-borrowed-fd-exclusion",
+    "aggregate/bookkeeping-failure-after-close",
+    "aggregate/other-cleanup-keeps-uncertain-custody",
+    "aggregate/diagnostic-allocation-keeps-custody",
+    "aggregate/prospective-fd-ceiling",
+    "resources/new-exclusive-sgid-normalization",
+    "resources/changed-inode-refuses-normalization",
+    "resources/preexisting-output-refused",
+    "resources/fchown-failure-preserves-custody"
+  ],
+  "caseNames": [
+    "normal-registration-and-close",
+    "operation-failure-before-fd",
+    "registration-failure-cleanup",
+    "registration-failure-uncertain-cleanup",
+    "uncertain-close-immediate-finally",
+    "foreign-or-borrowed-fd-exclusion",
+    "bookkeeping-failure-after-close",
+    "other-cleanup-keeps-uncertain-custody",
+    "diagnostic-allocation-keeps-custody",
+    "prospective-fd-ceiling"
+  ],
+  "resourceCaseNames": [
+    "resources/new-exclusive-sgid-normalization",
+    "resources/changed-inode-refuses-normalization",
+    "resources/preexisting-output-refused",
+    "resources/fchown-failure-preserves-custody"
+  ],
+  "receivedRecords": 6,
+  "receivedBytes": 330007,
+  "selectedDefinitions": 51,
+  "constantDeclarations": 13,
+  "maxBundleBytes": 524288,
+  "maxConfigBytes": 65536,
+  "maxSourceBytes": 131072,
+  "maxAggregateSourceBytes": 393216,
+  "maxASTNodes": 100000,
+  "maxFakeCalls": 4096,
+  "wallSeconds": 15,
+  "outerSeconds": 25,
+  "maxOutputBytes": 16384,
+  "fixtureAssignmentCount": 22,
+  "syntheticInitialStatePolicy": "Twenty-two exact original constructor assignment statements initialize custody state under fake roots; aggregate uses its pure complete __init__. Remaining root/deadline/callback inputs are explicit synthetic fixture context, not native admission."
+}

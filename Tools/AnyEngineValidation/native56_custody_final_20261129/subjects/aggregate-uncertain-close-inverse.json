@@ -1,0 +1,27 @@
+{
+  "schema": "pinkha-native56-owner-uncertain-close-source-correction-v1",
+  "predecessor": {
+    "gitBlob": "c5035e83aa9fd82ae78ed6730c6f0a7cae806315",
+    "bytes": 106875,
+    "sha256": "c12f18142199e6b409dd42b60710d5ba5e862098259b221bec2a73c3951b6117"
+  },
+  "successor": {
+    "gitBlob": "3f2310e2186b6ae9800b070b8ddd4ee0c7af5cf8",
+    "bytes": 106973,
+    "sha256": "6f16ba1ee07be8ea1f11834c25a84b49b46a0c14114473f0650376ac76cc6354"
+  },
+  "finding": "N found immediate caller finally blocks could retry os.close after a prior close_fd raised and retained an uncertain descriptor entry. The final close method already skipped uncertainty, but intermediate close_fd lacked this gate.",
+  "rules": [
+    {
+      "before": "        need(fd in self.fds, \"only an owned descriptor is closed\")\n",
+      "after": "        need(fd in self.fds and fd not in self.uncertain and fd != self.pending_fd,\n             \"only an owned descriptor with no prior uncertain close is closed\")\n",
+      "occurrences": 1
+    }
+  ],
+  "inverseExact": true,
+  "closedBoundary": "Every close_fd call now refuses a descriptor in uncertain custody or the emergency pending slot before os.close; ownership remains retained and the aggregate fails. No descriptor is retried or silently removed.",
+  "otherBytesUnchanged": true,
+  "pythonParsing": 0,
+  "hostCalls": 0,
+  "nativeEvents": 0
+}

@@ -1,0 +1,433 @@
+{
+  "schema": "pinkha-native56-four-custody-source-successors-complete-inverses-v1",
+  "status": "SOURCE_ONLY_COMPLETE_INVERSES_NO_PARSER_OR_RUNTIME",
+  "finding": {
+    "gitBlob": "95555df0d98da9dfab68e6287d823230a83f1ea9",
+    "bytes": 15225,
+    "sha256": "362fb1ce276c487fb8a8e4a3e919bd44fdfcc113f345cf4765293dbe956665df"
+  },
+  "literalRuleCounts": {
+    "source": 7,
+    "resources": 9,
+    "models": 6,
+    "osuserInputs": 6,
+    "total": 28
+  },
+  "predecessorsTotalBytes": 178503,
+  "successorsTotalBytes": 193862,
+  "components": {
+    "source": {
+      "predecessor": {
+        "gitBlob": "2b7653df4b5721aee2151969b1f8e276d591b650",
+        "bytes": 28081,
+        "sha256": "bf00ef2bef761fdfca5b3244386d76dc4ff75205bd42b3bad5127fdb491b6cd6"
+      },
+      "successor": {
+        "gitBlob": "793fe06620bd6a1d7e72089d1a3fb562b27306b7",
+        "bytes": 31257,
+        "sha256": "5b05d756f0205555ba149d27b4bb9dbec28b71afd325197cccf7507cbd6f4130"
+      },
+      "rules": [
+        {
+          "label": "preallocated emergency custody and owned-record registry",
+          "before": "        self.anchors, self.opened, self.borrowed = {}, [], frozenset(self.roots.values())\n",
+          "after": "        self.anchors, self.opened, self.borrowed = {}, {}, frozenset(self.roots.values())\n        self._fd_pending, self._fd_failed, self._fd_errors = None, False, []\n",
+          "occurrences": 1
+        },
+        {
+          "label": "masked acquisition and registration with retained emergency custody",
+          "before": "    def acquire(self, operation):\n        self.tick()\n        need(len(self.opened) < MAX_COMPONENT_FDS, 'prospective component FD cap')\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            fd = operation()\n            self.opened.append(fd)\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n        need(not os.get_inheritable(fd), 'component FD is noninheritable')\n        return fd\n\n",
+          "after": "    def acquire(self, operation):\n        self.tick()\n        need(not self._fd_failed and self._fd_pending is None and\n             len(self.opened) < MAX_COMPONENT_FDS,\n             'prospective owned descriptor bound and empty emergency custody')\n        # Allocate the custody record before the OS acquisition. Registration\n        # failure cannot discard its number, including when cleanup-close fails.\n        entry = {'fd': None, 'uncertainClose': False}\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            self._fd_pending = entry\n            try:\n                fd = operation()\n            except BaseException:\n                self._fd_pending = None\n                raise\n            entry['fd'] = fd\n            try:\n                self.opened[fd] = entry\n            except BaseException:\n                self._fd_failed = True\n                entry['uncertainClose'] = True\n                try:\n                    os.close(fd)\n                except BaseException as error:\n                    if len(self._fd_errors) < MAX_COMPONENT_FDS:\n                        self._fd_errors.append('registration cleanup: ' +\n                            type(error).__name__ + ': ' + str(error)[:256])\n                else:\n                    self._fd_pending = None\n                raise\n            self._fd_pending = None\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n        need(not os.get_inheritable(fd), 'component FD is noninheritable')\n        return fd\n\n",
+          "occurrences": 1
+        },
+        {
+          "label": "sticky uncertain close, no retry, bounded failure cleanup and custody report",
+          "before": "    def close(self, fd):\n        need(fd not in self.borrowed, 'never close the owning controller root FD')\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            if fd in self.opened:\n                try:\n                    os.close(fd)\n                finally:\n                    self.opened.remove(fd)\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n\n",
+          "after": "    def close(self, fd):\n        need(fd not in self.borrowed, 'never close the caller-owned borrowed root')\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            if fd in self.opened:\n                entry = self.opened[fd]\n                need(not entry['uncertainClose'],\n                     'never retry an uncertain close of a possibly reused descriptor')\n                # The existing record is marked before close, without allocating\n                # new custody after a syscall that may already release the FD.\n                entry['uncertainClose'] = True\n                try:\n                    os.close(fd)\n                except BaseException as error:\n                    self._fd_failed = True\n                    if len(self._fd_errors) < MAX_COMPONENT_FDS:\n                        self._fd_errors.append('owned close: ' +\n                            type(error).__name__ + ': ' + str(error)[:256])\n                    raise\n                else:\n                    del self.opened[fd]\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n\n    def _cleanup_fds(self):\n        # This bounded failure path performs no fresh resource/deadline work.\n        # Uncertain registered or emergency custody is retained, never retried.\n        for fd in tuple(reversed(self.opened)):\n            if self.opened[fd]['uncertainClose']:\n                continue\n            try:\n                self.close(fd)\n            except BaseException as error:\n                self._fd_failed = True\n                if (not self.opened.get(fd, {}).get('uncertainClose', False) and\n                        len(self._fd_errors) < MAX_COMPONENT_FDS):\n                    self._fd_errors.append(type(error).__name__ + ': ' + str(error)[:256])\n\n    def _fd_custody(self):\n        held = tuple(self.opened.values()) + (\n            () if self._fd_pending is None else (self._fd_pending,))\n        return {'ownedDescriptors': len(held),\n                'registeredDescriptors': list(self.opened),\n                'emergencyDescriptor': (None if self._fd_pending is None else\n                                        self._fd_pending['fd']),\n                'uncertainDescriptors': [entry['fd'] for entry in held\n                                         if entry['uncertainClose']],\n                'failed': self._fd_failed, 'closeErrors': list(self._fd_errors)}\n\n",
+          "occurrences": 1
+        },
+        {
+          "label": "sticky custody failure blocks source work",
+          "before": "        need(not self.finished, 'live source-custody component')\n",
+          "after": "        need(not self.finished and not self._fd_failed,\n             'live source-custody component without descriptor failure')\n",
+          "occurrences": 1
+        },
+        {
+          "label": "route the exclusive source-write FD through the same custody boundary",
+          "before": "                need(len(self.opened) < MAX_COMPONENT_FDS, 'prospective exclusive write FD cap')\n                fd = os.open(leaf, WRITE_FLAGS, 0o600, dir_fd=fd_parent)\n                self.opened.append(fd)\n",
+          "after": "                fd = self.acquire(lambda: os.open(leaf, WRITE_FLAGS, 0o600,\n                                                  dir_fd=fd_parent))\n",
+          "occurrences": 1
+        },
+        {
+          "label": "positive source finish requires no lost or uncertain custody",
+          "before": "        need(self.phase == 'STAGED' and not self.opened and self.audits,\n",
+          "after": "        need(self.phase == 'STAGED' and not self.opened and\n             self._fd_pending is None and not self._fd_errors and\n             not self._fd_failed and self.audits,\n",
+          "occurrences": 1
+        },
+        {
+          "label": "source abort retains uncertainty and cannot report empty false closure",
+          "before": "    def abort(self):\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            errors = []\n            for fd in tuple(reversed(self.opened)):\n                try:\n                    self.close(fd)\n                except BaseException as error:\n                    errors.append(type(error).__name__ + ': ' + str(error))\n            self.phase, self.finished = 'FAILED', True\n            need(not self.opened and not errors, 'complete child-FD failure closure')\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n",
+          "after": "    def abort(self):\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            self._cleanup_fds()\n            self.phase, self.finished = 'FAILED', True\n            need(not self.opened and self._fd_pending is None and\n                 not self._fd_errors and not self._fd_failed,\n                 'complete child-FD failure closure; custody=' + str(self._fd_custody()))\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n",
+          "occurrences": 1
+        }
+      ],
+      "wholeForwardExact": true,
+      "wholeReverseExact": true,
+      "topLevelImportsConstantsAndMapsUnchanged": {
+        "bytes": 8255,
+        "sha256": "aa5d01ffd64a201a9b1e136a1b99ebce62875c61b6cb01c254ce58e4d8f05fbe"
+      },
+      "selectedWholeDefinitionSpans": {
+        "acquire": {
+          "bytes": 1556,
+          "sha256": "5c4afde6dfe7525f5f1e728f34d8b1778b51cb1ec7377c93225bca2397bfe751"
+        },
+        "close": {
+          "bytes": 1136,
+          "sha256": "15a704fe258c82f3bec27295b791f7af5a7bd56cbf0bf25a367eab06f7b6b327"
+        },
+        "_cleanup_fds": {
+          "bytes": 679,
+          "sha256": "5e8080256b2d76e209bf439c40f2fd9ad0e676caedd6c0171a1a08b1f8b726cc"
+        },
+        "_fd_custody": {
+          "bytes": 616,
+          "sha256": "b7e88dedad83db1e67dd95d4009630e43eef762a425f066e1fa6ad61aa5691e4"
+        },
+        "abort": {
+          "bytes": 496,
+          "sha256": "4a3a41c1b28bc4c6e7e6acf7e7b4134ba2455730e94ed4b9d6d1a4b4879d7dee"
+        },
+        "finish": {
+          "bytes": 570,
+          "sha256": "62fe05baf361b2253a42bcb15b8e443c1834bb549415416404223a969917a7ca"
+        }
+      },
+      "allRemainingBytesUnchanged": true
+    },
+    "resources": {
+      "predecessor": {
+        "gitBlob": "6b14a53d999943d4625008fae63dad3de4bf092b",
+        "bytes": 58988,
+        "sha256": "7051a847b28587674f84d291b765fe25308b2dee6cb56c8102323b90a4bcaf27"
+      },
+      "successor": {
+        "gitBlob": "ef14e5b35cb223ce33a1cd0f471740d498b58a1d",
+        "bytes": 64573,
+        "sha256": "152780ae1f62d51802c9b0656d2869f8b71024327c0907f952be12b20e50facb"
+      },
+      "rules": [
+        {
+          "label": "preallocated emergency custody and owned-record registry",
+          "before": "        self.opened, self.created, self.operations = [], [], []\n",
+          "after": "        self.opened, self.created, self.operations = {}, [], []\n        self._fd_pending, self._fd_failed, self._fd_errors = None, False, []\n",
+          "occurrences": 1
+        },
+        {
+          "label": "masked acquisition and registration with retained emergency custody",
+          "before": "    def acquire(self, operation, created=None):\n        self.check_deadline()\n        need(len(self.opened) < MAX_COMPONENT_FDS, 'prospective component FD bound')\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            fd = operation()\n            self.opened.append(fd)\n            if created is not None:\n                self.created.append(created)\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n        need(not os.get_inheritable(fd), 'owned descriptor is noninheritable')\n        return fd\n\n",
+          "after": "    def acquire(self, operation, created=None):\n        self.check_deadline()\n        need(not self._fd_failed and self._fd_pending is None and\n             len(self.opened) < MAX_COMPONENT_FDS,\n             'prospective owned descriptor bound and empty emergency custody')\n        # Allocate the custody record before the OS acquisition. Registration\n        # failure cannot discard its number, including when cleanup-close fails.\n        entry = {'fd': None, 'uncertainClose': False}\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            self._fd_pending = entry\n            try:\n                fd = operation()\n            except BaseException:\n                self._fd_pending = None\n                raise\n            entry['fd'] = fd\n            try:\n                self.opened[fd] = entry\n            except BaseException:\n                self._fd_failed = True\n                entry['uncertainClose'] = True\n                try:\n                    os.close(fd)\n                except BaseException as error:\n                    if len(self._fd_errors) < MAX_COMPONENT_FDS:\n                        self._fd_errors.append('registration cleanup: ' +\n                            type(error).__name__ + ': ' + str(error)[:256])\n                else:\n                    self._fd_pending = None\n                raise\n            self._fd_pending = None\n            if created is not None:\n                self.created.append(created)\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n        need(not os.get_inheritable(fd), 'owned descriptor is noninheritable')\n        return fd\n\n",
+          "occurrences": 1
+        },
+        {
+          "label": "sticky uncertain close, no retry, bounded failure cleanup and custody report",
+          "before": "    def close_fd(self, fd):\n        need(fd not in self.borrowed, 'never close caller-owned roots')\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            if fd in self.opened:\n                try:\n                    os.close(fd)\n                finally:\n                    self.opened.remove(fd)\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n\n",
+          "after": "    def close_fd(self, fd):\n        need(fd not in self.borrowed, 'never close the caller-owned borrowed root')\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            if fd in self.opened:\n                entry = self.opened[fd]\n                need(not entry['uncertainClose'],\n                     'never retry an uncertain close of a possibly reused descriptor')\n                # The existing record is marked before close, without allocating\n                # new custody after a syscall that may already release the FD.\n                entry['uncertainClose'] = True\n                try:\n                    os.close(fd)\n                except BaseException as error:\n                    self._fd_failed = True\n                    if len(self._fd_errors) < MAX_COMPONENT_FDS:\n                        self._fd_errors.append('owned close: ' +\n                            type(error).__name__ + ': ' + str(error)[:256])\n                    raise\n                else:\n                    del self.opened[fd]\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n\n    def _cleanup_fds(self):\n        # This bounded failure path performs no fresh resource/deadline work.\n        # Uncertain registered or emergency custody is retained, never retried.\n        for fd in tuple(reversed(self.opened)):\n            if self.opened[fd]['uncertainClose']:\n                continue\n            try:\n                self.close_fd(fd)\n            except BaseException as error:\n                self._fd_failed = True\n                if (not self.opened.get(fd, {}).get('uncertainClose', False) and\n                        len(self._fd_errors) < MAX_COMPONENT_FDS):\n                    self._fd_errors.append(type(error).__name__ + ': ' + str(error)[:256])\n\n    def _fd_custody(self):\n        held = tuple(self.opened.values()) + (\n            () if self._fd_pending is None else (self._fd_pending,))\n        return {'ownedDescriptors': len(held),\n                'registeredDescriptors': list(self.opened),\n                'emergencyDescriptor': (None if self._fd_pending is None else\n                                        self._fd_pending['fd']),\n                'uncertainDescriptors': [entry['fd'] for entry in held\n                                         if entry['uncertainClose']],\n                'failed': self._fd_failed, 'closeErrors': list(self._fd_errors)}\n\n",
+          "occurrences": 1
+        },
+        {
+          "label": "sticky custody failure blocks resource work",
+          "before": "        need(not self.closed and time.monotonic() < limit,\n             'original main/final deadline and live resource owner')\n",
+          "after": "        need(not self.closed and not self._fd_failed and time.monotonic() < limit,\n             'original main/final deadline and live resource owner without descriptor failure')\n",
+          "occurrences": 1
+        },
+        {
+          "label": "resource close retains uncertainty and cannot report empty false closure",
+          "before": "    def close(self):\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            errors = []\n            for fd in tuple(reversed(self.opened)):\n                try:\n                    self.close_fd(fd)\n                except BaseException as error:\n                    errors.append(type(error).__name__ + ': ' + str(error))\n            self.output_fd = None\n            self.closed, self.phase = True, 'CLOSED'\n            need(not self.opened and not errors, 'all component descriptors closed')\n            return {'ownedComponentFDsClosed': True,\n                    'borrowedRootsRemainCallerManaged': True,\n                    'partialOutputDeleted': False}\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n",
+          "after": "    def close(self):\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            self._cleanup_fds()\n            clean = (not self.opened and self._fd_pending is None and\n                     not self._fd_errors and not self._fd_failed)\n            if clean:\n                self.output_fd = None\n            self.closed, self.phase = clean, ('CLOSED' if clean else 'FAILED')\n            need(clean, 'all component descriptors closed; custody=' +\n                 str(self._fd_custody()))\n            return {'ownedComponentFDsClosed': True,\n                    'borrowedRootsRemainCallerManaged': True,\n                    'partialOutputDeleted': False}\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n",
+          "occurrences": 1
+        },
+        {
+          "label": "retain actual new-root ownership transition",
+          "before": "        self.output_fd, self.output_identity = None, None\n",
+          "after": "        self.output_fd, self.output_identity = None, None\n        self.output_root_ownership = None\n",
+          "occurrences": 1
+        },
+        {
+          "label": "descriptor-bound uid/gid/mode normalization only for the new exclusive output root",
+          "before": "    def create_output(self):\n        need(self.phase == 'ADMITTED' and self.output_fd is None,\n             'one exclusive fixed output creation after resource admission')\n        self.guard(admission=True, force=True)\n        try:\n            os.stat(OUTPUT.name, dir_fd=self.roots['parent'], follow_symlinks=False)\n        except FileNotFoundError:\n            pass\n        else:\n            raise RuntimeError('native56 retained resources: fixed output already exists')\n        operation = {'operation': 'create-exclusive-output', 'path': str(OUTPUT),\n                     'state': 'attempting'}\n        self.operations.append(operation)\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            os.mkdir(OUTPUT.name, mode=0o700, dir_fd=self.roots['parent'])\n            self.created.append(str(OUTPUT))\n            operation['state'] = 'created'\n            fd = os.open(OUTPUT.name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW |\n                         os.O_NOATIME | os.O_CLOEXEC, dir_fd=self.roots['parent'])\n            self.opened.append(fd)\n            self.output_fd = fd\n            self.output_identity = full11(os.fstat(fd))\n            directory_private(os.fstat(fd))\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n        need(owner5(os.stat(OUTPUT.name, dir_fd=self.roots['parent'], follow_symlinks=False)) ==\n             self.output_identity[:5], 'new physical output opened and retained')\n        os.fsync(fd)\n        os.fsync(self.roots['parent'])\n        self.phase = 'OWNED'\n        self.guard(force=True)\n        return {'path': str(OUTPUT), 'full11AtCreation': list(self.output_identity)}\n\n",
+          "after": "    def create_output(self):\n        need(self.phase == 'ADMITTED' and self.output_fd is None,\n             'one exclusive fixed output creation after resource admission')\n        self.guard(admission=True, force=True)\n        try:\n            os.stat(OUTPUT.name, dir_fd=self.roots['parent'], follow_symlinks=False)\n        except FileNotFoundError:\n            pass\n        else:\n            raise RuntimeError('native56 retained resources: fixed output already exists')\n        operation = {'operation': 'create-exclusive-output', 'path': str(OUTPUT),\n                     'state': 'attempting'}\n        self.operations.append(operation)\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            os.mkdir(OUTPUT.name, mode=0o700, dir_fd=self.roots['parent'])\n            self.created.append(str(OUTPUT))\n            operation['state'] = 'created'\n            named_before = os.stat(OUTPUT.name, dir_fd=self.roots['parent'],\n                                   follow_symlinks=False)\n            need(stat.S_ISDIR(named_before.st_mode) and named_before.st_uid == 0,\n                 'only the newly exclusive root-owned directory may be normalized')\n            self.output_root_ownership = {\n                'path': str(OUTPUT), 'exclusiveMkdirCompleted': True,\n                'initialNamedFull11': full11(named_before), 'openedFull11': None,\n                'privateOpenedFull11': None, 'privateNamedFull11': None,\n                'normalizationCompleted': False, 'borrowedRootsChownedOrChmodded': False}\n            operation['rootOwnership'] = self.output_root_ownership\n            fd = self.acquire(lambda: os.open(OUTPUT.name,\n                os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW |\n                os.O_NOATIME | os.O_CLOEXEC, dir_fd=self.roots['parent']))\n            self.output_fd = fd\n            opened_before = os.fstat(fd)\n            self.output_root_ownership['openedFull11'] = full11(opened_before)\n            need(full11(opened_before) == full11(named_before) ==\n                 full11(os.stat(OUTPUT.name, dir_fd=self.roots['parent'],\n                                follow_symlinks=False)),\n                 'exclusive directory name and retained descriptor agree before normalization')\n            # A shared SGID parent can supply a group/setgid bit. Normalize only\n            # this just-created directory through its already-owned descriptor.\n            os.fchown(fd, 0, 0)\n            os.fchmod(fd, 0o700)\n            opened_after = os.fstat(fd)\n            named_after = os.stat(OUTPUT.name, dir_fd=self.roots['parent'],\n                                  follow_symlinks=False)\n            self.output_root_ownership['privateOpenedFull11'] = full11(opened_after)\n            self.output_root_ownership['privateNamedFull11'] = full11(named_after)\n            directory_private(opened_after)\n            need(full11(opened_after) == full11(named_after) and\n                 full11(opened_before)[:2] == full11(opened_after)[:2] and\n                 full11(opened_before)[5:10] == full11(opened_after)[5:10],\n                 'same exclusive inode/name; only owner/mode/ctime may normalize')\n            self.output_root_ownership['normalizationCompleted'] = True\n            self.output_identity = full11(opened_after)\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n        need(owner5(os.stat(OUTPUT.name, dir_fd=self.roots['parent'], follow_symlinks=False)) ==\n             self.output_identity[:5], 'new physical output opened and retained')\n        os.fsync(fd)\n        os.fsync(self.roots['parent'])\n        self.phase = 'OWNED'\n        self.guard(force=True)\n        return {'path': str(OUTPUT), 'full11AtCreation': list(self.output_identity)}\n\n",
+          "occurrences": 1
+        },
+        {
+          "label": "failure evidence retains actual partial root normalization and descriptor custody",
+          "before": "'partialOutputsPreserved': True}\n",
+          "after": "'partialOutputsPreserved': True,\n                   'outputRootOwnership': self.output_root_ownership,\n                   'descriptorCustody': self._fd_custody()}\n",
+          "occurrences": 1
+        },
+        {
+          "label": "normal observations retain root normalization and descriptor custody",
+          "before": "'sourceStageCompleted': self.source_stage_completed,\n",
+          "after": "'sourceStageCompleted': self.source_stage_completed,\n                'outputRootOwnership': self.output_root_ownership,\n                'descriptorCustody': self._fd_custody(),\n",
+          "occurrences": 1
+        }
+      ],
+      "wholeForwardExact": true,
+      "wholeReverseExact": true,
+      "topLevelImportsConstantsAndMapsUnchanged": {
+        "bytes": 4848,
+        "sha256": "fb80e4696a5e9e4f29492ec55684087b901a09e51e5bc2eaffc18b57d56c1d4e"
+      },
+      "selectedWholeDefinitionSpans": {
+        "acquire": {
+          "bytes": 1665,
+          "sha256": "d4513fe3fffa425986d2fb2b62515bdd2467c95a860d2f279777a9ab23dcf04c"
+        },
+        "close_fd": {
+          "bytes": 1139,
+          "sha256": "a885a3ab17d2e22b969b888ba878f5a35917f360771db44a76491c389773a4a9"
+        },
+        "_cleanup_fds": {
+          "bytes": 682,
+          "sha256": "3e95ff0be5278e0a3aad4b873aeba9dc22e66a9d6085ab3daf4be6d085445b88"
+        },
+        "_fd_custody": {
+          "bytes": 616,
+          "sha256": "b7e88dedad83db1e67dd95d4009630e43eef762a425f066e1fa6ad61aa5691e4"
+        },
+        "close": {
+          "bytes": 777,
+          "sha256": "8c008028229823678766ba370080bda1b012e86db0f2707cf95e67418b2a4eef"
+        },
+        "create_output": {
+          "bytes": 3766,
+          "sha256": "f4542446465b1f5270641b5e2d06917f2d847470e511944191dac0c06087ab27"
+        }
+      },
+      "allRemainingBytesUnchanged": true
+    },
+    "models": {
+      "predecessor": {
+        "gitBlob": "b17d07b9ac1a1c0099c5b1cc7cdd54988b65ba9e",
+        "bytes": 54651,
+        "sha256": "a683c98d0197a71904b05f5ae093c9ccc6a17174a8d2d6aae003a4657a20838a"
+      },
+      "successor": {
+        "gitBlob": "52dcfe92d92e54ca1577bd57040499dfc009f491",
+        "bytes": 57878,
+        "sha256": "9c120d0c5038b26596bbdbb14ba34a9ae306b9b34d08a529f0f56847553f0de3"
+      },
+      "rules": [
+        {
+          "label": "preallocated emergency custody and owned-record registry",
+          "before": "        self.identities, self.opened, self.directories = [], [], []\n",
+          "after": "        self.identities, self.opened, self.directories = [], {}, []\n        self._fd_pending, self._fd_failed, self._fd_errors = None, False, []\n",
+          "occurrences": 1
+        },
+        {
+          "label": "masked acquisition and registration with retained emergency custody",
+          "before": "    def acquire(self, operation):\n        self.tick()\n        need(len(self.opened) < 4, 'prospective component-owned descriptor bound')\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            fd = operation()\n            self.opened.append(fd)\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n        return fd\n\n",
+          "after": "    def acquire(self, operation):\n        self.tick()\n        need(not self._fd_failed and self._fd_pending is None and\n             len(self.opened) < 4,\n             'prospective owned descriptor bound and empty emergency custody')\n        # Allocate the custody record before the OS acquisition. Registration\n        # failure cannot discard its number, including when cleanup-close fails.\n        entry = {'fd': None, 'uncertainClose': False}\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            self._fd_pending = entry\n            try:\n                fd = operation()\n            except BaseException:\n                self._fd_pending = None\n                raise\n            entry['fd'] = fd\n            try:\n                self.opened[fd] = entry\n            except BaseException:\n                self._fd_failed = True\n                entry['uncertainClose'] = True\n                try:\n                    os.close(fd)\n                except BaseException as error:\n                    if len(self._fd_errors) < 4:\n                        self._fd_errors.append('registration cleanup: ' +\n                            type(error).__name__ + ': ' + str(error)[:256])\n                else:\n                    self._fd_pending = None\n                raise\n            self._fd_pending = None\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n        return fd\n\n",
+          "occurrences": 1
+        },
+        {
+          "label": "sticky uncertain close, no retry, bounded failure cleanup and custody report",
+          "before": "    def close_fd(self, fd):\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            if fd in self.opened:\n                try:\n                    os.close(fd)\n                finally:\n                    self.opened.remove(fd)\n                    self.labels.pop(fd, None)\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n\n",
+          "after": "    def close_fd(self, fd):\n        need(fd != self.preparation_fd, 'never close the caller-owned borrowed root')\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            if fd in self.opened:\n                entry = self.opened[fd]\n                need(not entry['uncertainClose'],\n                     'never retry an uncertain close of a possibly reused descriptor')\n                # The existing record is marked before close, without allocating\n                # new custody after a syscall that may already release the FD.\n                entry['uncertainClose'] = True\n                try:\n                    os.close(fd)\n                except BaseException as error:\n                    self._fd_failed = True\n                    if len(self._fd_errors) < 4:\n                        self._fd_errors.append('owned close: ' +\n                            type(error).__name__ + ': ' + str(error)[:256])\n                    raise\n                else:\n                    del self.opened[fd]\n                    self.labels.pop(fd, None)\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n\n    def _cleanup_fds(self):\n        # This bounded failure path performs no fresh resource/deadline work.\n        # Uncertain registered or emergency custody is retained, never retried.\n        for fd in tuple(reversed(self.opened)):\n            if self.opened[fd]['uncertainClose']:\n                continue\n            try:\n                self.close_fd(fd)\n            except BaseException as error:\n                self._fd_failed = True\n                if (not self.opened.get(fd, {}).get('uncertainClose', False) and\n                        len(self._fd_errors) < 4):\n                    self._fd_errors.append(type(error).__name__ + ': ' + str(error)[:256])\n\n    def _fd_custody(self):\n        held = tuple(self.opened.values()) + (\n            () if self._fd_pending is None else (self._fd_pending,))\n        return {'ownedDescriptors': len(held),\n                'registeredDescriptors': list(self.opened),\n                'emergencyDescriptor': (None if self._fd_pending is None else\n                                        self._fd_pending['fd']),\n                'uncertainDescriptors': [entry['fd'] for entry in held\n                                         if entry['uncertainClose']],\n                'failed': self._fd_failed, 'closeErrors': list(self._fd_errors)}\n\n",
+          "occurrences": 1
+        },
+        {
+          "label": "sticky custody failure blocks model work",
+          "before": "        need(not self.closed and\n",
+          "after": "        need(not self.closed and not self._fd_failed and\n",
+          "occurrences": 1
+        },
+        {
+          "label": "positive model finish requires no lost or uncertain custody",
+          "before": "             self.probe_bytes == 43 and len(self.directories) == 3 and not self.opened,\n",
+          "after": "             self.probe_bytes == 43 and len(self.directories) == 3 and not self.opened and\n             self._fd_pending is None and not self._fd_errors and not self._fd_failed,\n",
+          "occurrences": 1
+        },
+        {
+          "label": "model abort retains uncertainty and cannot report empty false closure",
+          "before": "    def abort(self):\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            errors = []\n            for fd in tuple(reversed(self.opened)):\n                try:\n                    self.close_fd(fd)\n                except BaseException as error:\n                    errors.append(type(error).__name__+': '+str(error))\n            self.closed = True\n            need(not self.opened and not errors, 'complete owned-FD abort closure')\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n\n\n",
+          "after": "    def abort(self):\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            self._cleanup_fds()\n            clean = (not self.opened and self._fd_pending is None and\n                     not self._fd_errors and not self._fd_failed)\n            self.closed = clean\n            need(clean, 'complete owned-FD abort closure; custody=' + str(self._fd_custody()))\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n\n",
+          "occurrences": 1
+        }
+      ],
+      "wholeForwardExact": true,
+      "wholeReverseExact": true,
+      "topLevelImportsConstantsAndMapsUnchanged": {
+        "bytes": 30094,
+        "sha256": "e22edbfe43d7de1276b72a9f8e7ca9f22e63c75786fefaa51b433a54b39dfe01"
+      },
+      "selectedWholeDefinitionSpans": {
+        "acquire": {
+          "bytes": 1449,
+          "sha256": "050154fd82ea4046f35a6d8a279dba7b3086ccf70ce19d5aba97ae2e818eb335"
+        },
+        "close_fd": {
+          "bytes": 1171,
+          "sha256": "a77b04289028da76e270ec5ca77df1898f78e44eaa9bab85c2b570d2569aa2ef"
+        },
+        "_cleanup_fds": {
+          "bytes": 666,
+          "sha256": "8d3aaec8afd811b9ce1f65ef1f024455bff8e32f9437b9fd913490123ef17eae"
+        },
+        "_fd_custody": {
+          "bytes": 616,
+          "sha256": "b7e88dedad83db1e67dd95d4009630e43eef762a425f066e1fa6ad61aa5691e4"
+        },
+        "abort": {
+          "bytes": 487,
+          "sha256": "96953240240058398b0b030ff42e95be90ac03c64bd134ccfb0331e7e48bbe9a"
+        },
+        "finish": {
+          "bytes": 929,
+          "sha256": "d44026751885896ddec82db764d6d1eafead5bce55cabff3382b87d42a5cd710"
+        }
+      },
+      "allRemainingBytesUnchanged": true
+    },
+    "osuserInputs": {
+      "predecessor": {
+        "gitBlob": "0ebfbe55efef2c82a0c057bf955dc0b4895f4047",
+        "bytes": 36783,
+        "sha256": "7a9103ecf224a886dd27210461b0b7eca1dbda6b8a1e10ed791be00805b4f099"
+      },
+      "successor": {
+        "gitBlob": "a374f362729e02d94b5bbb50586076b6ad8c6b2e",
+        "bytes": 40154,
+        "sha256": "7665feee20b48a18dcaf978513427a954503a582d3774997ff320226a217ebea"
+      },
+      "rules": [
+        {
+          "label": "preallocated emergency custody and owned-record registry",
+          "before": "        self.opened, self.operations, self.closed = [], 0, False\n",
+          "after": "        self.opened, self.operations, self.closed = {}, 0, False\n        self._fd_pending, self._fd_failed, self._fd_errors = None, False, []\n",
+          "occurrences": 1
+        },
+        {
+          "label": "masked acquisition and registration with retained emergency custody",
+          "before": "    def acquire(self, operation):\n        self.tick()\n        need(len(self.opened) < MAX_FDS, \"prospective owned descriptor cap\")\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            fd = operation()\n            self.opened.append(fd)\n            os.set_inheritable(fd, False)\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n        return fd\n\n",
+          "after": "    def acquire(self, operation):\n        self.tick()\n        need(not self._fd_failed and self._fd_pending is None and\n             len(self.opened) < MAX_FDS,\n             'prospective owned descriptor bound and empty emergency custody')\n        # Allocate the custody record before the OS acquisition. Registration\n        # failure cannot discard its number, including when cleanup-close fails.\n        entry = {'fd': None, 'uncertainClose': False}\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            self._fd_pending = entry\n            try:\n                fd = operation()\n            except BaseException:\n                self._fd_pending = None\n                raise\n            entry['fd'] = fd\n            try:\n                self.opened[fd] = entry\n            except BaseException:\n                self._fd_failed = True\n                entry['uncertainClose'] = True\n                try:\n                    os.close(fd)\n                except BaseException as error:\n                    if len(self._fd_errors) < MAX_FDS:\n                        self._fd_errors.append('registration cleanup: ' +\n                            type(error).__name__ + ': ' + str(error)[:256])\n                else:\n                    self._fd_pending = None\n                raise\n            self._fd_pending = None\n            os.set_inheritable(fd, False)\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n        return fd\n\n",
+          "occurrences": 1
+        },
+        {
+          "label": "sticky uncertain close, no retry, bounded failure cleanup and custody report",
+          "before": "    def close_fd(self, fd):\n        need(fd != self.root_fd, \"never close the caller's borrowed root\")\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            if fd in self.opened:\n                try:\n                    os.close(fd)\n                finally:\n                    self.opened.remove(fd)\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n\n",
+          "after": "    def close_fd(self, fd):\n        need(fd != self.root_fd, 'never close the caller-owned borrowed root')\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            if fd in self.opened:\n                entry = self.opened[fd]\n                need(not entry['uncertainClose'],\n                     'never retry an uncertain close of a possibly reused descriptor')\n                # The existing record is marked before close, without allocating\n                # new custody after a syscall that may already release the FD.\n                entry['uncertainClose'] = True\n                try:\n                    os.close(fd)\n                except BaseException as error:\n                    self._fd_failed = True\n                    if len(self._fd_errors) < MAX_FDS:\n                        self._fd_errors.append('owned close: ' +\n                            type(error).__name__ + ': ' + str(error)[:256])\n                    raise\n                else:\n                    del self.opened[fd]\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n\n    def _cleanup_fds(self):\n        # This bounded failure path performs no fresh resource/deadline work.\n        # Uncertain registered or emergency custody is retained, never retried.\n        for fd in tuple(reversed(self.opened)):\n            if self.opened[fd]['uncertainClose']:\n                continue\n            try:\n                self.close_fd(fd)\n            except BaseException as error:\n                self._fd_failed = True\n                if (not self.opened.get(fd, {}).get('uncertainClose', False) and\n                        len(self._fd_errors) < MAX_FDS):\n                    self._fd_errors.append(type(error).__name__ + ': ' + str(error)[:256])\n\n    def _fd_custody(self):\n        held = tuple(self.opened.values()) + (\n            () if self._fd_pending is None else (self._fd_pending,))\n        return {'ownedDescriptors': len(held),\n                'registeredDescriptors': list(self.opened),\n                'emergencyDescriptor': (None if self._fd_pending is None else\n                                        self._fd_pending['fd']),\n                'uncertainDescriptors': [entry['fd'] for entry in held\n                                         if entry['uncertainClose']],\n                'failed': self._fd_failed, 'closeErrors': list(self._fd_errors)}\n\n",
+          "occurrences": 1
+        },
+        {
+          "label": "sticky custody failure blocks osuser input work",
+          "before": "        need(not self.closed and not self.failed and time.monotonic() < self.deadline,\n",
+          "after": "        need(not self.closed and not self.failed and not self._fd_failed and\n             time.monotonic() < self.deadline,\n",
+          "occurrences": 1
+        },
+        {
+          "label": "count emergency custody under unchanged FD ceiling",
+          "before": "        need(self.operations <= MAX_OPS and len(self.opened) <= MAX_FDS,\n",
+          "after": "        need(self.operations <= MAX_OPS and\n             len(self.opened) + int(self._fd_pending is not None) <= MAX_FDS,\n",
+          "occurrences": 1
+        },
+        {
+          "label": "osuser close retains uncertainty and cannot report empty false closure",
+          "before": "    def close(self):\n        errors = []\n        for fd in tuple(reversed(self.opened)):\n            try:\n                self.close_fd(fd)\n            except BaseException as error:\n                errors.append(type(error).__name__ + \": \" + str(error))\n        self.closed = True\n        need(not self.opened and not errors, \"all owned current-input descriptors closed\")\n        return {\"ownedDescriptorsClosed\": True, \"borrowedRootClosed\": False,\n                \"partialOutputDeleted\": False}\n",
+          "after": "    def close(self):\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            self._cleanup_fds()\n            clean = (not self.opened and self._fd_pending is None and\n                     not self._fd_errors and not self._fd_failed)\n            self.closed = clean\n            need(clean, 'all owned current-input descriptors closed; custody=' +\n                 str(self._fd_custody()))\n            return {\"ownedDescriptorsClosed\": True, \"borrowedRootClosed\": False,\n                    \"partialOutputDeleted\": False}\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n",
+          "occurrences": 1
+        }
+      ],
+      "wholeForwardExact": true,
+      "wholeReverseExact": true,
+      "topLevelImportsConstantsAndMapsUnchanged": {
+        "bytes": 4984,
+        "sha256": "8ec131acdcbfde4a1d33305de402db2f018dc8668d83a3b52b9a536e195f87c6"
+      },
+      "selectedWholeDefinitionSpans": {
+        "acquire": {
+          "bytes": 1503,
+          "sha256": "abfb22cfcd506b85fa57c403f5d95c2b94f9ba351cc94d2d6d4557010b13af1b"
+        },
+        "close_fd": {
+          "bytes": 1124,
+          "sha256": "86540327eae600efeb7f34d81a5ba0e60a56221d0a87fff26db565a5b8574329"
+        },
+        "_cleanup_fds": {
+          "bytes": 672,
+          "sha256": "cbd60903b70ff602a8126f4115bbe69414863080813c05685d76ef6370a94743"
+        },
+        "_fd_custody": {
+          "bytes": 616,
+          "sha256": "b7e88dedad83db1e67dd95d4009630e43eef762a425f066e1fa6ad61aa5691e4"
+        },
+        "close": {
+          "bytes": 646,
+          "sha256": "def834c462912183f306571fd809f529f3cd01c4facbc0effeb186177d5156b1"
+        }
+      },
+      "allRemainingBytesUnchanged": true
+    }
+  },
+  "donor": {
+    "source": {
+      "gitBlob": "4b7902261d7b703eaeb5698975e13f4abc6685c7",
+      "bytes": 60504,
+      "sha256": "93152e8469555ae344fd935957cf26b41cb283264d58792286e34b395d3d9338"
+    },
+    "sourcePeerGitBlob": "9a9dd1a11796f7c182de1a71a4b24c9ee1070cd2",
+    "wholeDefinitionSpans": {
+      "_acquire": {
+        "bytes": 1731,
+        "sha256": "3820b952e884f9e0d8d3885508a7eba2d17fa54e896cc27259c1a3baf6f49843"
+      },
+      "_release": {
+        "bytes": 966,
+        "sha256": "87b57cf0a8df659e751e973599bd4cb2bd0fda607e585ccaac82948cbf9ba832"
+      },
+      "_cleanup": {
+        "bytes": 850,
+        "sha256": "24b3cd9e46bc6ec8e50eddfbd3503978163d4e93a537c2b8246255f7cfd4b1cf"
+      }
+    },
+    "reuse": "The preallocated record/emergency-slot/blocked-signal/mark-before-close/no-retry pattern is context-adapted from these exact accepted public-reader methods. No entire-function byte-copy claim is made.",
+    "adaptation": [
+      "Operation remains the existing source-bound zero-argument acquisition callback, not an arbitrary external OS path.",
+      "Existing private opened list becomes a dict of preallocated custody records; all exposed class APIs and caller signatures remain unchanged.",
+      "Existing own limits are retained: source MAX_COMPONENT_FDS, resources MAX_COMPONENT_FDS, model4, osuser MAX_FDS.",
+      "Existing noninheritable checks and osuser set_inheritable stay in their original role.",
+      "A registration exception is itself sticky failed state even if its one emergency close succeeds; this cannot turn a prior failure into acceptance.",
+      "A recorded uncertain descriptor is never passed to os.close again, including immediate finally, explicit cleanup, repeated abort and final close.",
+      "Failure cleanup uses no fresh input/resource/deadline callback and never closes borrowed roots.",
+      "Diagnostics are bounded by the original component FD count and 256-character error text; an error appending diagnostics does not remove custody."
+    ]
+  },
+  "resourceCreation": {
+    "returnKeysUnchanged": [
+      "path",
+      "full11AtCreation"
+    ],
+    "operation": "Exclusive mkdir of the one fixed fresh output, same named-before/open/named full11, descriptor-bound fchown0:0 and fchmod0700, same dev/inode and fields5..9 unchanged, exact post private mode/owner and name/full11. Only mode/owner/ctime may change.",
+    "retention": "The original creation operation now retains actual initial/opened/private-opened/private-named identities and normalization phase. Existing observations and failure record additionally expose that bounded record and custody snapshot. No borrowed parent/root is chowned, chmodded or deleted."
+  },
+  "invariants": [
+    "All import/global/source-map/Go/GNU/model/event/environment/resource policy bytes before the first class are exact.",
+    "Complete28-rule reverse reproduces every original body; untouched remainder is byte-identical.",
+    "All source current/historical full11 joins, source map counts, source write/input byte caps and 11/3/1 aggregate source/public/GNU policy remain unchanged.",
+    "The model reader still consumes the same43 files and fixed bytes; native source remains1724 and later1742 rebind is separate.",
+    "No syscall changes outside descriptor custody or normalization of the freshly exclusive output directory.",
+    "Every original supplied body and known runtime failure remains unchanged."
+  ],
+  "validation": {
+    "pureJSWholeSourceHashAndInverse": true,
+    "wholeRemoteReadbacks": true,
+    "pythonParse": 0,
+    "pythonExecution": 0,
+    "hostReads": 0,
+    "hostWrites": 0,
+    "children": 0,
+    "compilerCalls": 0,
+    "tests": 0
+  },
+  "noRuntimeAcceptance": true
+}

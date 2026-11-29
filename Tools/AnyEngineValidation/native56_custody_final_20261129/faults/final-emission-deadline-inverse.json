@@ -1,0 +1,50 @@
+{
+  "schema": "pinkha-native56-received-custody-fault-final-emission-deadline-v1",
+  "finding": {
+    "author": "Root source peer",
+    "message": "Elapsed was checked before canonical encoding/write/flush; an over-deadline flush could otherwise return exit 0. No worker has run."
+  },
+  "rule": {
+    "before": "sys.stdout.flush()\nraise SystemExit(exit_code)\n",
+    "after": "sys.stdout.flush()\ncheckpoint()\nraise SystemExit(exit_code)\n",
+    "count": 1
+  },
+  "template": {
+    "before": {
+      "gitBlob": "ffde6ded24c8cddad9f662fdad5e4d256204a494",
+      "bytes": 51690,
+      "sha256": "9901d11773be21d0914bb2f8a49ce22a9b269f77a66fabe9f95e1948678adae4"
+    },
+    "after": {
+      "gitBlob": "f889a766963a58fa88abe3b9306a8788e10b934f",
+      "bytes": 51703,
+      "sha256": "337369a496d0647ef8e459b1d267a6cb6b38c8e3333cf93648a234653bfe01bc"
+    }
+  },
+  "worker": {
+    "before": {
+      "gitBlob": "820d545c0d28e63dff664a86a32a5a98a9f78140",
+      "bytes": 521392,
+      "sha256": "75ea935fb6d142be87fc5f88725f7bea85725724e7c6e8204bf511e248518715"
+    },
+    "after": {
+      "gitBlob": "c04731e5cad6f16bb6212e0fb8b11ef0861130e6",
+      "bytes": 521405,
+      "sha256": "9eeaeb5a0ef453de8827b2b5e33bdecbc8c804b9b9166e72376e91a7afc5997d"
+    }
+  },
+  "wholeForwardReverse": true,
+  "unchangedConfiguration": {
+    "gitBlob": "474af8f4227a95db5f2f619e0fb0f80e56567429",
+    "bytes": 28382,
+    "sha256": "f20ba943260f8b3a5cb092279eb33468b304f3769bb541ee2d774615806597fe"
+  },
+  "unchangedBundle": {
+    "gitBlob": "38601a9c0016030ccb51438e8b94dd6f213e40ba",
+    "bytes": 441225,
+    "sha256": "99ea528251e6dac151b5d5008c749b96e5524a1a255a94829fd01d37eff27060"
+  },
+  "unchangedSourceSubjectsAndSixtyFourCases": true,
+  "interpretation": "The final checkpoint runs after stdout flush and before exit. If it raises after a PASS frame was emitted, the original nonzero exit disqualifies that frame; acceptance always requires original exit 0 and full frame qualification. No deadline or numerical limit is raised.",
+  "hostExecution": false
+}

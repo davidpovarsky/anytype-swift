@@ -1,0 +1,97 @@
+{
+  "schema": "pinkha-native56-four-custody-post-close-bookkeeping-successor-v1",
+  "reason": "Pre-execution shared-fault source analysis found that the initial four helpers marked uncertainty before close but did not set their sticky failure field when registry deletion in else raised. The correction covers the syscall and deletion in the same exception boundary; no second close becomes possible.",
+  "predecessorProof": {
+    "gitBlob": "873356407e616a170166ad5a1edb0c24785391fb",
+    "bytes": 49592,
+    "sha256": "89e6efda9a6d073cbd7da4180e3c5c6cec19dcd9c24048a920a4ffc457567d7e"
+  },
+  "predecessorContract": {
+    "gitBlob": "14e84462fed136863b8e3d9898554ef7a4ef612c",
+    "bytes": 11635,
+    "sha256": "801957c6fefed00f581432a6402536ff2f55a882334cde79bb173b2fc4bf619c"
+  },
+  "components": {
+    "source": {
+      "predecessor": {
+        "gitBlob": "793fe06620bd6a1d7e72089d1a3fb562b27306b7",
+        "bytes": 31257,
+        "sha256": "5b05d756f0205555ba149d27b4bb9dbec28b71afd325197cccf7507cbd6f4130"
+      },
+      "successor": {
+        "gitBlob": "6ca04734d780958d64f83b3d2dcb0427a839405f",
+        "bytes": 31250,
+        "sha256": "7874bba253c50e6c9a11c38b880f42efa3c5f0e60b0ca36009cdc3d6a71a61af"
+      },
+      "rule": {
+        "label": "post-close bookkeeping failure is sticky without retrying the marked descriptor",
+        "before": "                try:\n                    os.close(fd)\n                except BaseException as error:\n                    self._fd_failed = True\n                    if len(self._fd_errors) < MAX_COMPONENT_FDS:\n                        self._fd_errors.append('owned close: ' +\n                            type(error).__name__ + ': ' + str(error)[:256])\n                    raise\n                else:\n                    del self.opened[fd]\n",
+        "after": "                try:\n                    os.close(fd)\n                    del self.opened[fd]\n                except BaseException as error:\n                    self._fd_failed = True\n                    if len(self._fd_errors) < MAX_COMPONENT_FDS:\n                        self._fd_errors.append('owned close or bookkeeping: ' +\n                            type(error).__name__ + ': ' + str(error)[:256])\n                    raise\n",
+        "occurrences": 1
+      }
+    },
+    "resources": {
+      "predecessor": {
+        "gitBlob": "ef14e5b35cb223ce33a1cd0f471740d498b58a1d",
+        "bytes": 64573,
+        "sha256": "152780ae1f62d51802c9b0656d2869f8b71024327c0907f952be12b20e50facb"
+      },
+      "successor": {
+        "gitBlob": "448c8e9c85a91b7527c7cfa01dd07ac5831524d1",
+        "bytes": 64566,
+        "sha256": "c5f4356d2427b662464f88d1cf97404dae451d09ec6ee040b25b07f314146edb"
+      },
+      "rule": {
+        "label": "post-close bookkeeping failure is sticky without retrying the marked descriptor",
+        "before": "                try:\n                    os.close(fd)\n                except BaseException as error:\n                    self._fd_failed = True\n                    if len(self._fd_errors) < MAX_COMPONENT_FDS:\n                        self._fd_errors.append('owned close: ' +\n                            type(error).__name__ + ': ' + str(error)[:256])\n                    raise\n                else:\n                    del self.opened[fd]\n",
+        "after": "                try:\n                    os.close(fd)\n                    del self.opened[fd]\n                except BaseException as error:\n                    self._fd_failed = True\n                    if len(self._fd_errors) < MAX_COMPONENT_FDS:\n                        self._fd_errors.append('owned close or bookkeeping: ' +\n                            type(error).__name__ + ': ' + str(error)[:256])\n                    raise\n",
+        "occurrences": 1
+      }
+    },
+    "models": {
+      "predecessor": {
+        "gitBlob": "52dcfe92d92e54ca1577bd57040499dfc009f491",
+        "bytes": 57878,
+        "sha256": "9c120d0c5038b26596bbdbb14ba34a9ae306b9b34d08a529f0f56847553f0de3"
+      },
+      "successor": {
+        "gitBlob": "d0e1ae02c939ad5862be093ac6427f2f8cbd45aa",
+        "bytes": 57871,
+        "sha256": "1752307a84de8b21832da0bb1fe1b21c04a2bc60af1f36c81e463d925da0163f"
+      },
+      "rule": {
+        "label": "post-close bookkeeping failure is sticky without retrying the marked descriptor",
+        "before": "                try:\n                    os.close(fd)\n                except BaseException as error:\n                    self._fd_failed = True\n                    if len(self._fd_errors) < 4:\n                        self._fd_errors.append('owned close: ' +\n                            type(error).__name__ + ': ' + str(error)[:256])\n                    raise\n                else:\n                    del self.opened[fd]\n                    self.labels.pop(fd, None)\n",
+        "after": "                try:\n                    os.close(fd)\n                    del self.opened[fd]\n                    self.labels.pop(fd, None)\n                except BaseException as error:\n                    self._fd_failed = True\n                    if len(self._fd_errors) < 4:\n                        self._fd_errors.append('owned close or bookkeeping: ' +\n                            type(error).__name__ + ': ' + str(error)[:256])\n                    raise\n",
+        "occurrences": 1
+      }
+    },
+    "osuserInputs": {
+      "predecessor": {
+        "gitBlob": "a374f362729e02d94b5bbb50586076b6ad8c6b2e",
+        "bytes": 40154,
+        "sha256": "7665feee20b48a18dcaf978513427a954503a582d3774997ff320226a217ebea"
+      },
+      "successor": {
+        "gitBlob": "ad5c57069b06b7a4ebf419b11a3af1aba040011a",
+        "bytes": 40147,
+        "sha256": "e336b806717c4d088bdc92dd49fa18df1090de0b5b36e5b6ef2ca6b30b38002b"
+      },
+      "rule": {
+        "label": "post-close bookkeeping failure is sticky without retrying the marked descriptor",
+        "before": "                try:\n                    os.close(fd)\n                except BaseException as error:\n                    self._fd_failed = True\n                    if len(self._fd_errors) < MAX_FDS:\n                        self._fd_errors.append('owned close: ' +\n                            type(error).__name__ + ': ' + str(error)[:256])\n                    raise\n                else:\n                    del self.opened[fd]\n",
+        "after": "                try:\n                    os.close(fd)\n                    del self.opened[fd]\n                except BaseException as error:\n                    self._fd_failed = True\n                    if len(self._fd_errors) < MAX_FDS:\n                        self._fd_errors.append('owned close or bookkeeping: ' +\n                            type(error).__name__ + ': ' + str(error)[:256])\n                    raise\n",
+        "occurrences": 1
+      }
+    }
+  },
+  "counts": {
+    "rules": 4,
+    "occurrences": 4,
+    "bytesPerFile": -7
+  },
+  "allOtherBytesExact": true,
+  "hostActions": 0,
+  "pythonParse": 0,
+  "actualTests": 0
+}

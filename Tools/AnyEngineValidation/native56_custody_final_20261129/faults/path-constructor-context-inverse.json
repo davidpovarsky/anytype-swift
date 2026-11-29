@@ -1,0 +1,50 @@
+{
+  "schema": "pinkha-native56-received-custody-fault-literal-path-context-v1",
+  "finding": {
+    "author": "C independent selected-constant peer",
+    "message": "The actual complete resources constant uses Path('...'); the closed interpreter previously required the constructor name PurePosixPath and therefore refused the genuine declaration before cases. The original supplied AST is not modified."
+  },
+  "rule": {
+    "before": "node.func.id == \"PurePosixPath\"",
+    "after": "node.func.id == \"Path\"",
+    "count": 1
+  },
+  "template": {
+    "before": {
+      "gitBlob": "f889a766963a58fa88abe3b9306a8788e10b934f",
+      "bytes": 51703,
+      "sha256": "337369a496d0647ef8e459b1d267a6cb6b38c8e3333cf93648a234653bfe01bc"
+    },
+    "after": {
+      "gitBlob": "1fb147eb51e2bb892d324a6dd1e72f7a01de5fae",
+      "bytes": 51694,
+      "sha256": "cf0636b68e00f062fb29f1eb156be8e721dab854efe9cb17ea8657f97e46793c"
+    }
+  },
+  "worker": {
+    "before": {
+      "gitBlob": "c04731e5cad6f16bb6212e0fb8b11ef0861130e6",
+      "bytes": 521405,
+      "sha256": "9eeaeb5a0ef453de8827b2b5e33bdecbc8c804b9b9166e72376e91a7afc5997d"
+    },
+    "after": {
+      "gitBlob": "9d59748bd4eba576ee08d9c8bdca16f15a71768e",
+      "bytes": 521396,
+      "sha256": "24d5c4b1b29c906e04b72c977b0ef58406f412a63318b06c0e2bb4f7c3992f19"
+    }
+  },
+  "semantics": "Require exactly the genuine source spelling Path with one literal string and no keywords; return the trusted worker's inert PurePosixPath value. No source import or real Path filesystem operation executes. No generic constructor expression is admitted.",
+  "wholeForwardReverse": true,
+  "unchangedConfiguration": {
+    "gitBlob": "474af8f4227a95db5f2f619e0fb0f80e56567429",
+    "bytes": 28382,
+    "sha256": "f20ba943260f8b3a5cb092279eb33468b304f3769bb541ee2d774615806597fe"
+  },
+  "unchangedBundle": {
+    "gitBlob": "38601a9c0016030ccb51438e8b94dd6f213e40ba",
+    "bytes": 441225,
+    "sha256": "99ea528251e6dac151b5d5008c749b96e5524a1a255a94829fd01d37eff27060"
+  },
+  "unchangedActualDefinitionsAndSixtyFourCases": true,
+  "execution": false
+}

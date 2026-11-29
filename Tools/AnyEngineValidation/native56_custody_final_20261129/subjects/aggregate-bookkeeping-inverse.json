@@ -1,0 +1,35 @@
+{
+  "schema": "pinkha-native56-aggregate-close-bookkeeping-correction-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_NOT_RUN",
+  "predecessor": {
+    "gitBlob": "a1d610ec1cf7e0518d8f7cf99b1badc8c8018171",
+    "bytes": 107420,
+    "sha256": "95bda592082269147c5bec1677f5cd403fce219d7e094b3450c0017a8397dcce"
+  },
+  "successor": {
+    "gitBlob": "e81689ec4e14e2829148a2f403039c56d65c5628",
+    "bytes": 107856,
+    "sha256": "23108d9d35968abde6044073791b47d2f9d76b8187886bfd92bd19697ec39bc2"
+  },
+  "finding": "N found that a successful os.close followed by failing self.fds deletion could reach the immediate finally with live ownership and no uncertainty mark. A different cleanup descriptor could also overwrite the sole pending acquisition evidence under the old close exception branch.",
+  "exactRules": [
+    {
+      "before": "    def close_fd(self, fd):\n        need(fd in self.fds and fd not in self.uncertain and fd != self.pending_fd,\n             \"only an owned descriptor with no prior uncertain close is closed\")\n        label = self.fds[fd]\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            try:\n                os.close(fd)\n            except BaseException as error:\n                self.failed = True\n                # Retain the original ownership entry and a fixed emergency\n                # slot before allocating a diagnostic. Never retry this close:\n                # an interrupted close may already have released its number.\n                self.pending_fd, self.pending_label = fd, label\n                self.uncertain[fd] = label\n                self.close_errors.append({\"fd\": fd, \"label\": label,\n                    \"phase\": \"close\", \"error\": type(error).__name__ + \": \" + str(error)})\n                raise\n            else:\n                del self.fds[fd]\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n",
+      "after": "    def close_fd(self, fd):\n        need(fd in self.fds and fd not in self.uncertain and fd != self.pending_fd,\n             \"only an owned descriptor with no prior uncertain close is closed\")\n        label = self.fds[fd]\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNED_SIGNALS)\n        try:\n            try:\n                # Allocate the uncertainty entry before any close. The sole\n                # pending slot belongs to a possibly unregistered acquisition\n                # and must never be overwritten by another cleanup descriptor.\n                self.uncertain[fd] = label\n                os.close(fd)\n                del self.fds[fd]\n                # Clear uncertainty only after both the syscall and original\n                # ownership removal completed positively.\n                del self.uncertain[fd]\n            except BaseException as error:\n                self.failed = True\n                self.close_errors.append({\"fd\": fd, \"label\": label,\n                    \"phase\": \"close-or-bookkeeping\", \"error\": type(error).__name__ + \": \" + str(error)})\n                raise\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n"
+    },
+    {
+      "before": "                try:\n                    os.close(fd)\n                except BaseException as error:\n                    self.close_errors.append({\"fd\": fd, \"label\": label,\n                        \"phase\": \"unregistered-open\", \"error\": type(error).__name__ + \": \" + str(error)})\n",
+      "after": "                try:\n                    os.close(fd)\n                    # A registration failure may leave a committed dictionary\n                    # entry. Keep the emergency slot until its removal also\n                    # succeeds, so a bookkeeping error cannot trigger a retry.\n                    if fd in self.fds:\n                        del self.fds[fd]\n                except BaseException as error:\n                    self.close_errors.append({\"fd\": fd, \"label\": label,\n                        \"phase\": \"unregistered-open-or-bookkeeping\", \"error\": type(error).__name__ + \": \" + str(error)})\n"
+    }
+  ],
+  "wholeForward": true,
+  "wholeInverse": true,
+  "semantics": [
+    "Normal close allocates its per-descriptor uncertainty record before the syscall; failure before the syscall cannot lose the original live ownership.",
+    "The record clears only after positive os.close and positive original ownership removal; ambiguous syscall or bookkeeping failure remains visible and cannot be retried.",
+    "Registration-failure cleanup leaves the sole emergency pending slot until any partially committed ownership row has also been removed.",
+    "Normal cleanup never writes the sole pending acquisition slot, so another close cannot overwrite it.",
+    "Original umask077 requirement, counters, fixed paths, source/model/GNU pending bindings, all gates and all56 NOT_RUN remain exact."
+  ],
+  "sharedFaultWorkerOwner": "/root/network_files; one received-only actual-method synthetic suite, not target filesystem/native acceptance"
+}
