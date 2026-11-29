@@ -1,0 +1,145 @@
+{
+  "schema": "pinkha-root-heart17-two-control-syntax-qualification-v1",
+  "status": "QUALIFIED_ORIGINAL_ACTUAL_TWO_SOURCE_SYNTAX_ONLY",
+  "normalSourceHead": "41336fd437fece80f144049bc5c7d7826f13a05e",
+  "worker": {
+    "gitBlob": "44457e7c6966bfcaa1b8610fbc02a6ab38e96cfa",
+    "bytes": 117613,
+    "sha256": "fbfedada6ee29a1eb7abc289e6781b4a72cb6566d7bb3f50ccd69bc94803079a"
+  },
+  "bundle": {
+    "gitBlob": "2089c810416b7fea21d6397db604d04d70c4cb85",
+    "bytes": 79053,
+    "sha256": "c8b20ec200640ef30ef0ae18e6d14c3888921810bb87a6078807cb03858d4c70"
+  },
+  "bindingInverse": {
+    "gitBlob": "64a6756a74b54baec8092d3e20c27c45de8feb36",
+    "bytes": 2697,
+    "sha256": "25a2ed3a666ed37bb5427568eed13c2c8d8709475625b0eba17c487e3a549fce"
+  },
+  "rootWorkerPeer": {
+    "gitBlob": "fd1eabc3ac0591fa6f6592368dd362bc1588efe6",
+    "bytes": 3209,
+    "sha256": "4834958f9f5922d59ea5b0cd15c63c3a886a03d896f02d8c4f617dd2ff429f1b"
+  },
+  "mechanical": {
+    "workerWholeInverse": true,
+    "exactCurrentSources": true,
+    "sourceCount": 2,
+    "sourceBytes": 58865,
+    "unchangedWorkerPeer": "fd1eabc3ac0591fa6f6592368dd362bc1588efe6"
+  },
+  "originals": {
+    "originalTool": {
+      "gitBlob": "ff1642ef776c5574e5fbecb855e48e8c2292e794",
+      "bytes": 3263,
+      "sha256": "d58e00ab7ae9a7949dcd253ebbfcefb4e27cdd0cb61460af2e78f09479667535"
+    },
+    "stdout": {
+      "gitBlob": "2cf89510ab97f1f9d06c2c76ec547fae13415fea",
+      "bytes": 2684,
+      "sha256": "e9a2a793376bda1bc30d6534dc7f744f48fade1c7a320471f15d1784cdbbeb15"
+    }
+  },
+  "actual": {
+    "ok": true,
+    "returncode": 0,
+    "durationSeconds": 0.09,
+    "command": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_a2d9df27e32849878bf23502e28c1a95/heart17_two_controls_syntax.py"
+    ],
+    "cleanup": true,
+    "elapsedSeconds": 0.029524304904043674,
+    "parser": {
+      "api": "ast.parse",
+      "featureVersion": null,
+      "implementation": "cpython",
+      "mode": "exec",
+      "platform": "linux",
+      "pythonVersion": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+      "typeComments": false,
+      "warningPolicy": "Count up to1024; no warning source text emitted."
+    },
+    "limits": {
+      "absoluteSeconds": 10,
+      "addressSpace": {
+        "applied": [
+          268435456,
+          268435456
+        ],
+        "before": [
+          -1,
+          -1
+        ]
+      },
+      "addressSpaceCeilingBytes": 268435456,
+      "core": {
+        "applied": [
+          0,
+          0
+        ],
+        "before": [
+          0,
+          -1
+        ]
+      },
+      "cpu": {
+        "applied": [
+          8,
+          8
+        ],
+        "before": [
+          -1,
+          -1
+        ]
+      },
+      "cpuProcessLifetimeCeilingSeconds": 8,
+      "mainSeconds": 8,
+      "maximumAggregateSourceBytes": 665600,
+      "maximumBundleBytes": 921600,
+      "maximumOutputBytes": 24576,
+      "maximumParseWarnings": 1024,
+      "maximumSources": 16
+    },
+    "results": [
+      {
+        "name": "install_heart17_controls.py",
+        "parseWarningCount": 0,
+        "pin": {
+          "bytes": 29004,
+          "gitBlob": "1af9836846dc00f282237ef454388f9dcffd5f2c",
+          "sha256": "f36d563f0f0349be1c73b17060d105fb26143cdf62dc66911c6f843b29c8ad93"
+        },
+        "status": "SYNTAX_OK"
+      },
+      {
+        "name": "heart17_metadata_entry.unbound.py",
+        "parseWarningCount": 0,
+        "pin": {
+          "bytes": 29861,
+          "gitBlob": "0762210de017d9e89918a7d138903a311ed1e626",
+          "sha256": "67246b24b48578371adf8303d710a688e4e04605ce681f58bdfdc202c203b99a"
+        },
+        "status": "SYNTAX_OK"
+      }
+    ],
+    "all58865SourceBytesWholePinnedBeforeFirstParse": true
+  },
+  "claims": {
+    "sourceInstallation": false,
+    "metadataQueries": 0,
+    "storageBehaviorEvents": 0,
+    "physicalResourceAdmission": false,
+    "suppliedCodeExecuted": false,
+    "suppliedCodeImported": false,
+    "targetReadsOrWritesRequested": false,
+    "childProcessesRequested": 0
+  },
+  "providerPrecision": "The actual synchronous provider exposes ok,returncode,duration,command and complete JSON output. It has no separate error/timeout/truncation fields; none are synthesized. Runpy invocation does not claim -I/-B.",
+  "rssPrecision": "Both getrusage maxRSS observations62312KiB are process-lifetime high-water observations, not a fresh-worker peak.",
+  "separateCapacity": "Actual prior admission fab600dd remains NOT_ADMITTED. Syntax execution is the independently bounded received-source parser only, and neither creates target paths nor grants the failed Heart installation floor.",
+  "next": "Reuse this exact syntax result while installer1af983/entry076221 source stays unchanged. Fresh bound-entry literal later needs its exact byte binding; do not rerun this unchanged pair."
+}
