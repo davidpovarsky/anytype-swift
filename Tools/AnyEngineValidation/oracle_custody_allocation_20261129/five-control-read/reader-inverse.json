@@ -1,0 +1,65 @@
+{
+  "schema": "pinkha-five-custody-record-reader-data-transport-delta-v1",
+  "status": "SOURCE_ONLY_BEFORE_AUTHORIZED_READ",
+  "before": {
+    "gitBlob": "a85ea339285080ab80a0451751e9e89856b7dccc",
+    "bytes": 7230,
+    "sha256": "e876b73344f8bd82e3511d024ca6b2822c3d2aa7ce2ac20eb4cabdac0ff63f5d"
+  },
+  "after": {
+    "gitBlob": "2c3ae71219611a6fbf9159e0c22ddbb2b92d46d3",
+    "bytes": 7821,
+    "sha256": "48d08c015b34ac0226f593d17fb8bcfcb53099aca83e49e9765e0e8c811ecce6"
+  },
+  "edits": [
+    {
+      "before": "import os, stat, json, hashlib, time, signal, resource",
+      "after": "import os, stat, json, hashlib, time, signal, resource, gzip, base64",
+      "occurrences": 1
+    },
+    {
+      "before": "SPECS = (\n    (\"/var/lib/pinkha-root-archive-custody-20261126/manifest.json\", 9806),\n    (\"/var/lib/pinkha-root-archive-custody-20261126/windows-custody-qualified.json\", 12335),\n    (\"/var/lib/pinkha-root-archive-custody-20261126/retirement.json\", 2398),\n    (\"/var/lib/pinkha-root-device8ac-custody-20261126/manifest.json\", 2804),\n    (\"/var/lib/pinkha-root-device8ac-custody-20261126/windows-custody.json\", 3333),\n    (\"/var/lib/pinkha-root-device8ac-custody-20261126/retirement.json\", 829),\n)",
+      "after": "SPECS = (\n    (\"/var/lib/pinkha-w1-offhost-custody-20261127/four-frozen-e-attempt3/READY-TO-RETIRE.json\", 915),\n    (\"/var/lib/pinkha-w1-offhost-custody-20261127/four-frozen-e-attempt3/restoration-map.json\", 7378),\n    (\"/var/lib/pinkha-w1-offhost-custody-20261127/four-frozen-e-attempt3/result.json\", 53468),\n    (\"/var/lib/pinkha-w1-root-swift-offhost-custody-20261127/attempt2/READY-TO-RETIRE.json\", 817),\n    (\"/var/lib/pinkha-w1-root-swift-offhost-custody-20261127/attempt2/result.json\", 30383),\n)",
+      "occurrences": 1
+    },
+    {
+      "before": "\"pinkha-six-observed-custody-manifests-noatime-read-v1\"",
+      "after": "\"pinkha-five-offhost-custody-records-noatime-read-v1\"",
+      "occurrences": 1
+    },
+    {
+      "before": "\"declaredFiles\": 6",
+      "after": "\"declaredFiles\": 5",
+      "occurrences": 1
+    },
+    {
+      "before": "\"declaredPayloadBytes\": 31505",
+      "after": "\"declaredPayloadBytes\": 92961",
+      "occurrences": 1
+    },
+    {
+      "before": "result[\"bytesRead\"] <= 31505",
+      "after": "result[\"bytesRead\"] <= 92961",
+      "occurrences": 1
+    },
+    {
+      "before": "len(result[\"files\"]) == 6 and result[\"bytesRead\"] == 31505",
+      "after": "len(result[\"files\"]) == 5 and result[\"bytesRead\"] == 92961",
+      "occurrences": 1
+    },
+    {
+      "before": "\"PASS_EXACT_SIX_JSON_CONTROL_READ_NOATIME_METADATA_UNCHANGED\"",
+      "after": "\"PASS_EXACT_FIVE_JSON_CONTROL_READ_NOATIME_METADATA_UNCHANGED\"",
+      "occurrences": 1
+    },
+    {
+      "before": "encoded = json.dumps(result, ensure_ascii=True, separators=(\",\", \":\")).encode(\"utf-8\") + b\"\\n\"\nrequire(len(encoded) <= 65536, \"bounded stdout\")\nsys.stdout.buffer.write(encoded)",
+      "after": "encoded = json.dumps(result, ensure_ascii=True, separators=(\",\", \":\")).encode(\"utf-8\") + b\"\\n\"\nrequire(len(encoded) <= 262144, \"bounded decoded observation\")\ncompressed = gzip.compress(encoded, compresslevel=6, mtime=0)\nframe = {\n    \"schema\": \"pinkha-bounded-original-json-gzip-transport-v1\",\n    \"codec\": \"gzip+base64\",\n    \"jsonBytes\": len(encoded),\n    \"jsonSHA256\": hashlib.sha256(encoded).hexdigest(),\n    \"compressedBytes\": len(compressed),\n    \"compressedSHA256\": hashlib.sha256(compressed).hexdigest(),\n    \"payloadBase64\": base64.b64encode(compressed).decode(\"ascii\"),\n}\nwire = json.dumps(frame, ensure_ascii=True, separators=(\",\", \":\")).encode(\"utf-8\") + b\"\\n\"\nrequire(len(wire) <= 65536, \"bounded stdout\")\nsys.stdout.buffer.write(wire)",
+      "occurrences": 1
+    }
+  ],
+  "fullForwardInverseExact": true,
+  "files": 5,
+  "totalExpectedBytes": 92961,
+  "preserved": "NOFOLLOW/NOATIME, all full11 file+ancestor before/open/after/final,10s/128MiB/32FD/FSIZE0, no enumeration/children/mutation. Compression is in memory only; bounded exact decoded JSON will be independently hash-checked before use."
+}
