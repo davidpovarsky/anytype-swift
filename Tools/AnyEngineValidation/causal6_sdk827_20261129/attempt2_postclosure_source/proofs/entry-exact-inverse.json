@@ -1,0 +1,298 @@
+{
+  "schema": "pinkha-causal6-postclosure-entry-exact-derivation-v1",
+  "status": "SOURCE_COMPLETE_NO_ACTUAL_INSTALLATION_OR_DISPATCH",
+  "donor": {
+    "gitBlob": "13fe76fbe0ab164c352660c1d6261c635ade9932",
+    "bytes": 18447,
+    "sha256": "5d89de673a8b07e5f03edbea7dbcb4f15c29353cdfd81a776951f34e6e8bbf6b"
+  },
+  "current": {
+    "gitBlob": "24f468d9e7c45bb39ac3ec4893fbf3265f17f658",
+    "bytes": 13097,
+    "sha256": "59998a9aa29c9d6399626abf4aba0850b4303ffb752e353cc82160c6d9548357"
+  },
+  "owner": {
+    "gitBlob": "d6cecb8842feadf6afd588b50b087780ade998d7",
+    "bytes": 346078,
+    "sha256": "516b3b6f7fa7a740d44924df4e2a2c4d5f428e0f25b2462089e648aa9ddede3a"
+  },
+  "installer": {
+    "gitBlob": "a4916592c08a41b86eede03aacdbb03dac4715e1",
+    "bytes": 478876,
+    "sha256": "f1e28dc4f6380a2127251e4af75263a96ba28e39b9238a758c08ccb288cb6cb9"
+  },
+  "ownerContract": {
+    "gitBlob": "fc511be65f545040ed206c970f6d84e49b1a3809",
+    "bytes": 17850,
+    "sha256": "4e7aa5f5c8d2d01e332509e0a3c36330cdc44b5ca90089d29e485c1170ba59de"
+  },
+  "ruleCount": 28,
+  "literalOccurrenceCount": 29,
+  "rules": [
+    {
+      "label": "entry description",
+      "before": "\"\"\"Exact installed causal6 entry; same-PID isolation, no child or source writes.\"\"\"",
+      "after": "\"\"\"Exact installed separate postclosure entry; same PID, mandatory original installation bytes.\"\"\"",
+      "count": 1
+    },
+    {
+      "label": "closed initial dynamic installation arguments",
+      "before": "    if len(sys.argv) != 1:\n        raise RuntimeError(\"causal6 entry: closed initial arguments\")",
+      "after": "    if len(sys.argv) != 9 or sys.argv[1::2] != [\n            \"--installation-bytes\",\"--installation-sha256\",\n            \"--installation-git-blob\",\"--installation-base64\"]:\n        raise RuntimeError(\"postclosure entry: closed mandatory installation arguments\")",
+      "count": 1
+    },
+    {
+      "label": "same-PID arguments",
+      "before": "    os.execv(sys.executable,[sys.executable,\"-I\",\"-B\",source_path,\n                            \"--same-pid\",str(os.getpid())])",
+      "after": "    os.execv(sys.executable,[sys.executable,\"-I\",\"-B\",source_path]+\n             sys.argv[1:]+[\"--same-pid\",str(os.getpid())])",
+      "count": 1
+    },
+    {
+      "label": "entry basename",
+      "before": "enter_causal6_sdk827.py",
+      "after": "enter_causal6_postclosure.py",
+      "count": 2
+    },
+    {
+      "label": "regular-expression import",
+      "before": "import resource\nimport signal",
+      "after": "import resource\nimport re\nimport signal",
+      "count": 1
+    },
+    {
+      "label": "future actual raw supplied as exact argument",
+      "before": "INSTALLATION_RAW_B64 = \"eyJhbGxGRHNDbG9zZWQiOnRydWUsImFsbFdob2xlQnl0ZXNBbmRGdWxsMTFFeGFjdCI6dHJ1ZSwiY2hpbGRyZW5TdGFydGVkIjowLCJjb21waWxlT25seVB5dGhvbkNvdW50IjozLCJjb21waWxlckludm9jYXRpb25zIjowLCJjcmVhdGVkIjpbIi92YXIvbGliL3BpbmtoYS13MS1jYXVzYWw2LWNvbXBvbmVudC0yMDI2MTEyOS1zaG0tcHJlcGFyYXRpb24yIiwiL3Zhci9saWIvcGlua2hhLXcxLWNhdXNhbDYtY29tcG9uZW50LTIwMjYxMTI5LXNobS1wcmVwYXJhdGlvbjIvcXVhbGlmeV9jYXVzYWw2LnB5IiwiL3Zhci9saWIvcGlua2hhLXcxLWNhdXNhbDYtY29tcG9uZW50LTIwMjYxMTI5LXNobS1wcmVwYXJhdGlvbjIvY2F1c2FsNl9ib3VuZGFyeS5weSIsIi92YXIvbGliL3BpbmtoYS13MS1jYXVzYWw2LWNvbXBvbmVudC0yMDI2MTEyOS1zaG0tcHJlcGFyYXRpb24yL293bmVkX2NvbW1hbmRzLnB5IiwiL3Zhci9saWIvcGlua2hhLXcxLWNhdXNhbDYtY29tcG9uZW50LTIwMjYxMTI5LXNobS1wcmVwYXJhdGlvbjIvY2FwdHVyZS1wYWNrZXQuanNvbiIsIi92YXIvbGliL3BpbmtoYS13MS1jYXVzYWw2LWNvbXBvbmVudC0yMDI2MTEyOS1zaG0tcHJlcGFyYXRpb24yL3NvdXJjZS1jbG9zdXJlLmpzb24iLCIvdmFyL2xpYi9waW5raGEtdzEtY2F1c2FsNi1jb21wb25lbnQtMjAyNjExMjktc2htLXByZXBhcmF0aW9uMi9jb21waWxlci1tb2RlbC5qc29uIiwiL3Zhci9saWIvcGlua2hhLXcxLWNhdXNhbDYtY29tcG9uZW50LTIwMjYxMTI5LXNobS1wcmVwYXJhdGlvbjIvY2FwdHVyZS1vcmlnaW5hbC10b29sLmpzb24iXSwiZmlsZXMiOlt7ImJ5dGVzIjo3OTc2MSwiZ2l0QmxvYiI6IjNjMzgwZTk5M2IwZGYzNzFjYTE1YWIwODcwYTBkMWYzMmJmNGE3NjkiLCJpZGVudGl0eSI6WzIwNDksMjkwMjAxOCwzMzE1MiwwLDAsMSw3OTc2MSwxNjAsMTc5NTk0NjA5NDc1MDQ4NTE1OCwxNzk1OTQ2MDk0NzUyNDg1MTcwLDE3OTU5NDYwOTQ3NTI0ODUxNzBdLCJwYXRoIjoiL3Zhci9saWIvcGlua2hhLXcxLWNhdXNhbDYtY29tcG9uZW50LTIwMjYxMTI5LXNobS1wcmVwYXJhdGlvbjIvcXVhbGlmeV9jYXVzYWw2LnB5Iiwic2hhMjU2IjoiNjBjNDhiYWUwNTUyMjViMzcxODk3MTIzYjRjOTFiYWQ3MzYxOTU0ZDMzMTg1YjliNjNmNjBmMGNlYWZhZjRmZiJ9LHsiYnl0ZXMiOjQ2OTM4LCJnaXRCbG9iIjoiZmI2NmVkODRhOWMwNjdkMDFhMDYzYzkyZmRmZjU3MDNlMTQwMGQ2MiIsImlkZW50aXR5IjpbMjA0OSwyOTAyMDE5LDMzMTUyLDAsMCwxLDQ2OTM4LDk2LDE3OTU5NDYwOTQ3NTU0ODUxODgsMTc5NTk0NjA5NDc1NjI0MjIzMywxNzk1OTQ2MDk0NzU2MjQyMjMzXSwicGF0aCI6Ii92YXIvbGliL3BpbmtoYS13MS1jYXVzYWw2LWNvbXBvbmVudC0yMDI2MTEyOS1zaG0tcHJlcGFyYXRpb24yL2NhdXNhbDZfYm91bmRhcnkucHkiLCJzaGEyNTYiOiI0NmIwYzdiMWEzOTUzYzhlYjg5ZGM2NDY0YjBkYTg3ZDc1YTAyNmNiM2Y5YTVkMmEyNzNjNTllNGI2NTIzZDJjIn0seyJieXRlcyI6OTUyNywiZ2l0QmxvYiI6ImUyMTU1ZjM5NWU1ODM5YmEwZjhlZDQxZTEwNTdiOWEyMjg0MTVmMmMiLCJpZGVudGl0eSI6WzIwNDksMjkwMjAyMCwzMzE1MiwwLDAsMSw5NTI3LDI0LDE3OTU5NDYwOTQ3NTg0ODUyMDcsMTc5NTk0NjA5NDc1OTAzMDYxMCwxNzk1OTQ2MDk0NzU5MDMwNjEwXSwicGF0aCI6Ii92YXIvbGliL3BpbmtoYS13MS1jYXVzYWw2LWNvbXBvbmVudC0yMDI2MTEyOS1zaG0tcHJlcGFyYXRpb24yL293bmVkX2NvbW1hbmRzLnB5Iiwic2hhMjU2IjoiZjlkZTE4YzBmZGM4NzlmZjkxNmJhMzRlOWFmYTBkYTlkNmI5MTQ0NGVlYmZhMWU1YThkNmE1MGQzNTIzY2E1NiJ9LHsiYnl0ZXMiOjgwNzYwNywiZ2l0QmxvYiI6Ijg2MWExMTMzNDQxNDQxMTdlZmVhNmNkMjRmMTIyN2Q3MzEyM2E2YjMiLCJpZGVudGl0eSI6WzIwNDksMjkwMjAyMSwzMzE1MiwwLDAsMSw4MDc2MDcsMTU4NCwxNzk1OTQ2MDk0NzYwNDg1MjE5LDE3OTU5NDYwOTQ3NjQ3OTA0MDUsMTc5NTk0NjA5NDc2NDc5MDQwNV0sInBhdGgiOiIvdmFyL2xpYi9waW5raGEtdzEtY2F1c2FsNi1jb21wb25lbnQtMjAyNjExMjktc2htLXByZXBhcmF0aW9uMi9jYXB0dXJlLXBhY2tldC5qc29uIiwic2hhMjU2IjoiNTBhZjZlMjUwZGYwOTM2ZGVkNGZhZDdkMmUzMjcxMzZjZGUyZGFhNDU5NGEyMjhlYzc5MjcyN2MyZWJkNGQzYSJ9LHsiYnl0ZXMiOjU1NzQ0NCwiZ2l0QmxvYiI6IjFmMWVlNDJlOGM4NDVjOGUzMThiNTljNDk4MTdjMDEzMTA2YzYzZDIiLCJpZGVudGl0eSI6WzIwNDksMjkwMjAyMywzMzE1MiwwLDAsMSw1NTc0NDQsMTA5NiwxNzk1OTQ2MDk0NzcyNDg1MjkxLDE3OTU5NDYwOTQ3NzUyNDgzODgsMTc5NTk0NjA5NDc3NTI0ODM4OF0sInBhdGgiOiIvdmFyL2xpYi9waW5raGEtdzEtY2F1c2FsNi1jb21wb25lbnQtMjAyNjExMjktc2htLXByZXBhcmF0aW9uMi9zb3VyY2UtY2xvc3VyZS5qc29uIiwic2hhMjU2IjoiZjQ2MWZiZDM3YjJjMmEwZDZkMDAyN2M3M2FhMWM1YTIzMGU2NjM1YWY4ZGQ5ZTBmNzNhYzhiN2U5ODdmYzZkZCJ9LHsiYnl0ZXMiOjg1Mjg1NywiZ2l0QmxvYiI6IjViZGQwNGZiN2JmZjgxZTMzN2RiOTVlZTY2YmI0YWU3ZDUxOGI5ZDAiLCJpZGVudGl0eSI6WzIwNDksMjkwMjAyNCwzMzE1MiwwLDAsMSw4NTI4NTcsMTY3MiwxNzk1OTQ2MDk0NzgxNDg1MzQ2LDE3OTU5NDYwOTQ3ODUwNDUzNjcsMTc5NTk0NjA5NDc4NTA0NTM2N10sInBhdGgiOiIvdmFyL2xpYi9waW5raGEtdzEtY2F1c2FsNi1jb21wb25lbnQtMjAyNjExMjktc2htLXByZXBhcmF0aW9uMi9jb21waWxlci1tb2RlbC5qc29uIiwic2hhMjU2IjoiNmFkNTI2YTAxNzZkMTVmMDQ1YmQzZTNjOTY3OTU0NWI3ZmMzNmI5YjIwYWRhMzdkN2Y5ZDNmMGQ2ZGUwNzc1ZCJ9LHsiYnl0ZXMiOjI0NTYsImdpdEJsb2IiOiIxNDJkM2U4Zjk5OTY4ZGJjMzM4NmIyMjhmYjk3ZjJkZTVjM2NlMDllIiwiaWRlbnRpdHkiOlsyMDQ5LDI5MDIwMjcsMzMxNTIsMCwwLDEsMjQ1Niw4LDE3OTU5NDYwOTQ3OTQ0ODU0MjQsMTc5NTk0NjA5NDc5NDg2MDM4NiwxNzk1OTQ2MDk0Nzk0ODYwMzg2XSwicGF0aCI6Ii92YXIvbGliL3BpbmtoYS13MS1jYXVzYWw2LWNvbXBvbmVudC0yMDI2MTEyOS1zaG0tcHJlcGFyYXRpb24yL2NhcHR1cmUtb3JpZ2luYWwtdG9vbC5qc29uIiwic2hhMjU2IjoiNzJlMDdhODBmYjkyMTZmNWU5ZGRhMGVlM2E0Njc0ZmU1Mjk2OTFjYzE3NmUwOGEwNmM1ZWYzNjRhOGU1M2FjYiJ9XSwiZmluYWxSZXNvdXJjZXMiOnsiTWVtQXZhaWxhYmxlQnl0ZXMiOjM5NjMyMDc2ODAsIm93bmVkQWxsb2NhdGlvbkJ5dGVzIjoyMzc5Nzc2LCJyZW1haW5pbmdSZXNlcnZhdGlvbkJ5dGVzIjowLCJyb290RnJlZUJ5dGVzIjoxNzE4OTU2MDMyfSwiaW5pdGlhbFJlc291cmNlcyI6eyJNZW1BdmFpbGFibGVCeXRlcyI6Mzk2MzA3MjUxMiwib3duZWRBbGxvY2F0aW9uQnl0ZXMiOjAsInJlbWFpbmluZ1Jlc2VydmF0aW9uQnl0ZXMiOjAsInJvb3RGcmVlQnl0ZXMiOjE3MjEzMzU4MDh9LCJuYW1lcyI6WyJjYXB0dXJlLW9yaWdpbmFsLXRvb2wuanNvbiIsImNhcHR1cmUtcGFja2V0Lmpzb24iLCJjYXVzYWw2X2JvdW5kYXJ5LnB5IiwiY29tcGlsZXItbW9kZWwuanNvbiIsIm93bmVkX2NvbW1hbmRzLnB5IiwicXVhbGlmeV9jYXVzYWw2LnB5Iiwic291cmNlLWNsb3N1cmUuanNvbiJdLCJvdXRwdXRBbmRCdWlsZFJlbWFpbkFic2VudCI6dHJ1ZSwib3duZWRBbGxvY2F0aW9uQnl0ZXMiOjIzNzk3NzYsInBhcnNlZEpTT05Db3VudCI6NCwicGF5bG9hZEJ5dGVzIjoyMzU2NTkwLCJwcmVwYXJhdGlvbiI6Ii92YXIvbGliL3BpbmtoYS13MS1jYXVzYWw2LWNvbXBvbmVudC0yMDI2MTEyOS1zaG0tcHJlcGFyYXRpb24yIiwicHJlcGFyYXRpb25JZGVudGl0eSI6WzIwNDksMjkwMDgzMiwxNjgzMiwwLDAsMiw0MDk2LDgsMTc5NTk0NjA5NDc0NDQ4NTEyMiwxNzk1OTQ2MDk0Nzk0NDg1NDI0LDE3OTU5NDYwOTQ3OTQ0ODU0MjRdLCJwcmVwYXJhdGlvbk93bmVyIjpbMjA0OSwyOTAwODMyLDE2ODMyLDAsMF0sInJ1bnRpbWVHcmFudCI6ZmFsc2UsInNjaGVtYSI6InBpbmtoYS1jYXVzYWw2LXNkazgyNy1zZXZlbi1jb250cm9sLWluc3RhbGxhdGlvbi12MSIsInNlY29uZHMiOjAuMTM1NTM1MTM4NjU5MTc5Miwic291cmNlIjp7ImJ5dGVzIjozMTU5OTAxLCJnaXRCbG9iIjoiOTg2N2I5NDIzMmZlNmM5NmFlYTQ3ZTdjNzAzNDc0ZWQ5OGU5M2UzZSIsImlkZW50aXR5IjpbMjA0OSwyOTAyMDI2LDMzMTg4LDAsMCwxLDMxNTk5MDEsNjE3NiwxNzk1OTQ2MDk0NjE3NDg0MzU0LDE3OTU5NDYwNzkzMjEzOTE4NzIsMTc5NTk0NjA3OTMyMTM5MTg3Ml0sInBhdGgiOiIvdmFyL2xpYi9zZW50aW5lbHgvdXBsb2Fkcy92YXIvbGliL3NlbnRpbmVseC91cGxvYWRzL3BpbmtoYS13MS1jYXVzYWw2LXNkazgyNy1jb250cm9scy0yMDI2MTEyOS10cmFuc2ZlcjMvaW5zdGFsbF9jYXVzYWw2X3NkazgyN19jb250cm9scy5weSIsInNoYTI1NiI6IjE1ODZkYWRmNWViOWIwNDNiZmUzODBjYWZlZGYwOGE5ODRlMWFhOTYwN2IzN2U5ZWFjMDg0ZDgwNmZhYmY1YWMifSwic3RhdHVzIjoiUEFTU19FWENMVVNJVkVfU0VWRU5fQ09OVFJPTFNfU1lOVEFYX09OTFkiLCJ0ZXN0RXZlbnRzIjowfQ==\"",
+      "after": "INSTALLATION_RAW_B64 = None",
+      "count": 1
+    },
+    {
+      "label": "future independent raw pin supplied as exact arguments",
+      "before": "INSTALLATION_PIN = {\"gitBlob\":\"81518b6d231dccf3cc4553c6539e0a2a9a9e815c\",\"bytes\":4618,\"sha256\":\"07e2fccd74cce1ab8eb9b431ce800f9468466ba1473de12d434ec3fb7176b7d9\"}",
+      "after": "INSTALLATION_PIN = None",
+      "count": 1
+    },
+    {
+      "label": "one exact installed owner",
+      "before": "EXPECTED_FILES = {\"qualify_causal6.py\":{\"gitBlob\":\"3c380e993b0df371ca15ab0870a0d1f32bf4a769\",\"bytes\":79761,\"sha256\":\"60c48bae055225b371897123b4c91bad7361954d33185b9b63f60f0ceafaf4ff\"},\"causal6_boundary.py\":{\"gitBlob\":\"fb66ed84a9c067d01a063c92fdff5703e1400d62\",\"bytes\":46938,\"sha256\":\"46b0c7b1a3953c8eb89dc6464b0da87d75a026cb3f9a5d2a273c59e4b6523d2c\"},\"owned_commands.py\":{\"gitBlob\":\"e2155f395e5839ba0f8ed41e1057b9a228415f2c\",\"bytes\":9527,\"sha256\":\"f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56\"},\"capture-packet.json\":{\"gitBlob\":\"861a113344144117efea6cd24f1227d73123a6b3\",\"bytes\":807607,\"sha256\":\"50af6e250df0936ded4fad7d2e327136cde2daa4594a228ec792727c2ebd4d3a\"},\"source-closure.json\":{\"gitBlob\":\"1f1ee42e8c845c8e318b59c49817c013106c63d2\",\"bytes\":557444,\"sha256\":\"f461fbd37b2c2a0d6d0027c73aa1c5a230e6635af8dd9e0f73ac8b7e987fc6dd\"},\"compiler-model.json\":{\"gitBlob\":\"5bdd04fb7bff81e337db95ee66bb4ae7d518b9d0\",\"bytes\":852857,\"sha256\":\"6ad526a0176d15f045bd3e3c9679545b7fc36b9b20ada37d7f9d3f0d6de0775d\"},\"capture-original-tool.json\":{\"gitBlob\":\"142d3e8f99968dbc3386b228fb97f2de5c3ce09e\",\"bytes\":2456,\"sha256\":\"72e07a80fb9216f5e9dda0ee3a4674fe529691cc176e08a06c5ef364a8e53acb\"}}",
+      "after": "EXPECTED_FILES = {\"qualify_postclosure.py\":{\"gitBlob\":\"d6cecb8842feadf6afd588b50b087780ade998d7\",\"bytes\":346078,\"sha256\":\"516b3b6f7fa7a740d44924df4e2a2c4d5f428e0f25b2462089e648aa9ddede3a\"}}",
+      "count": 1
+    },
+    {
+      "label": "new preparation",
+      "before": "PREP = \"/var/lib/pinkha-w1-causal6-component-20261129-shm-preparation2\"",
+      "after": "PREP = \"/var/lib/pinkha-w1-causal6-component-20261129-postclosure-preparation1\"",
+      "count": 1
+    },
+    {
+      "label": "new output",
+      "before": "OUTPUT = \"/var/lib/pinkha-w1-causal6-component-20261129-shm-attempt2\"",
+      "after": "OUTPUT = \"/var/lib/pinkha-w1-causal6-component-20261129-attempt2-postclosure1\"",
+      "count": 1
+    },
+    {
+      "label": "fixed owner basename",
+      "before": "PARENT_SOURCE = PREP+\"/qualify_causal6.py\"",
+      "after": "PARENT_SOURCE = PREP+\"/qualify_postclosure.py\"\nPROTECTED = {\n \"/var/lib/pinkha-w1-causal6-component-20261129-shm-preparation2\":[2049,2900832,16832,0,0],\n \"/var/lib/pinkha-w1-causal6-component-20261129-shm-attempt2\":[2049,2902028,16832,0,0],\n BUILD:[31,412429,16832,0,0]}\nINSTALLER_SOURCE_PIN = {\"gitBlob\":\"a4916592c08a41b86eede03aacdbb03dac4715e1\",\"bytes\":478876,\"sha256\":\"f1e28dc4f6380a2127251e4af75263a96ba28e39b9238a758c08ccb288cb6cb9\"}",
+      "count": 1
+    },
+    {
+      "label": "one name bound",
+      "before": "need(len(result)<7,\"seven-name bound before append\")",
+      "after": "need(len(result)<1,\"one-name bound before append\")",
+      "count": 1
+    },
+    {
+      "label": "one closed name label",
+      "before": "exact installed seven names",
+      "after": "exact installed one name",
+      "count": 1
+    },
+    {
+      "label": "existing originals/fresh separate output",
+      "before": "def fresh_runtime():\n    for path in (OUTPUT,BUILD):\n        try:\n            path_metadata(path)\n        except FileNotFoundError:\n            continue\n        raise RuntimeError(\"causal6 entry: runtime namespace already exists\")\n    need(path_metadata(\"/dev/shm\")[:5]==[31,1,17407,0,0],\n         \"same physical tmpfs parent; runtime mount/resources remain parent-owned\")\n",
+      "after": "def fresh_runtime():\n    try:\n        path_metadata(OUTPUT)\n    except FileNotFoundError:\n        pass\n    else:\n        raise RuntimeError(\"postclosure entry: separate output already exists\")\n    need(path_metadata(\"/dev/shm\")[:5]==[31,1,17407,0,0],\n         \"same physical original tmpfs parent; runtime checks remain owner-bound\")\n    need(type(installed[\"protectedOriginalRoots\"]) is dict and\n         set(installed[\"protectedOriginalRoots\"])==set(PROTECTED),\n         \"all three original roots exactly identified\")\n    for path,owner in PROTECTED.items():\n        wanted=installed[\"protectedOriginalRoots\"][path]\n        need(type(wanted) is list and len(wanted)==11 and\n             all(type(x) is int and x>=0 for x in wanted) and wanted[:5]==owner and\n             path_metadata(path)==wanted,\"original root all eleven fields unchanged\")\n\n",
+      "count": 1
+    },
+    {
+      "label": "closed exact actual installation CLI",
+      "before": "need(sys.flags.isolated==1 and sys.dont_write_bytecode and\n     (len(sys.argv)==1 or (len(sys.argv)==3 and sys.argv[1]==\"--same-pid\" and\n      sys.argv[2]==str(os.getpid()))),\"direct isolated entry or one same-PID isolated re-entry\")",
+      "after": "need(sys.flags.isolated==1 and sys.dont_write_bytecode and\n     (len(sys.argv)==9 or (len(sys.argv)==11 and sys.argv[9]==\"--same-pid\" and\n      sys.argv[10]==str(os.getpid()))) and sys.argv[1:9:2]==[\n          \"--installation-bytes\",\"--installation-sha256\",\n          \"--installation-git-blob\",\"--installation-base64\"] and\n     re.fullmatch(r\"[1-9][0-9]{0,4}\",sys.argv[2]) and int(sys.argv[2])<=32768 and\n     re.fullmatch(r\"[0-9a-f]{64}\",sys.argv[4]) and\n     re.fullmatch(r\"[0-9a-f]{40}\",sys.argv[6]) and len(sys.argv[8])<=43692,\n     \"isolated same-PID entry with mandatory actual original installation pin\")\nINSTALLATION_RAW_B64=sys.argv[8]\nINSTALLATION_PIN={\"bytes\":int(sys.argv[2]),\"sha256\":sys.argv[4],\"gitBlob\":sys.argv[6]}",
+      "count": 1
+    },
+    {
+      "label": "no f9 child hard-limit requirement",
+      "before": "# Preserve the parent's required hard limits for the unchanged f9 child.\nresource.setrlimit(resource.RLIMIT_AS,(268435456,4294967296))\nresource.setrlimit(resource.RLIMIT_NOFILE,(64,256))\nresource.setrlimit(resource.RLIMIT_FSIZE,(134217728,134217728))",
+      "after": "# The separate readonly owner starts no child; keep its exact hard limits.\nresource.setrlimit(resource.RLIMIT_AS,(268435456,268435456))\nresource.setrlimit(resource.RLIMIT_NOFILE,(32,32))\nresource.setrlimit(resource.RLIMIT_FSIZE,(33554432,33554432))",
+      "count": 1
+    },
+    {
+      "label": "canonical actual base64",
+      "before": "    need(len(raw)==INSTALLATION_PIN[\"bytes\"]<=32768 and",
+      "after": "    need(base64.b64encode(raw).decode(\"ascii\")==INSTALLATION_RAW_B64 and\n         len(raw)==INSTALLATION_PIN[\"bytes\"]<=32768 and",
+      "count": 1
+    },
+    {
+      "label": "new installation schema",
+      "before": "pinkha-causal6-sdk827-seven-control-installation-v1",
+      "after": "pinkha-causal6-postclosure-one-control-installation-v1",
+      "count": 1
+    },
+    {
+      "label": "new syntax status",
+      "before": "PASS_EXCLUSIVE_SEVEN_CONTROLS_SYNTAX_ONLY",
+      "after": "PASS_EXCLUSIVE_POSTCLOSURE_CONTROL_SYNTAX_ONLY",
+      "count": 1
+    },
+    {
+      "label": "one payload sum",
+      "before": "installed[\"preparation\"]==PREP and installed[\"payloadBytes\"]==2356590 and",
+      "after": "installed[\"preparation\"]==PREP and installed[\"payloadBytes\"]==346078 and",
+      "count": 1
+    },
+    {
+      "label": "one parse only",
+      "before": "installed[\"compileOnlyPythonCount\"]==3 and installed[\"parsedJSONCount\"]==4 and",
+      "after": "installed[\"compileOnlyPythonCount\"]==1 and installed[\"parsedJSONCount\"]==0 and",
+      "count": 1
+    },
+    {
+      "label": "actual installer pin",
+      "before": "         installed[\"runtimeGrant\"] is False,\"actual source-only installer outcome\")",
+      "after": "         installed[\"runtimeGrant\"] is False and\n         all(installed[\"source\"][k]==INSTALLER_SOURCE_PIN[k] for k in (\"bytes\",\"sha256\",\"gitBlob\")) and\n         installed[\"originalOutputMutations\"]==0 and installed[\"oldPIDProbes\"]==0,\n         \"actual source-only installer outcome and exact controller tuple\")",
+      "count": 1
+    },
+    {
+      "label": "new preserved scope fields",
+      "before": "(\"outputAndBuildRemainAbsent\",\"allWholeBytesAndFull11Exact\",\"allFDsClosed\")",
+      "after": "(\"postclosureOutputRemainsAbsent\",\"protectedOriginalRootsFull11Unchanged\",\n                \"allWholeBytesAndFull11Exact\",\"allFDsClosed\")",
+      "count": 1
+    },
+    {
+      "label": "one installed count",
+      "before": "len(installed[\"files\"])==7 and len(EXPECTED_FILES)==7",
+      "after": "len(installed[\"files\"])==1 and len(EXPECTED_FILES)==1",
+      "count": 1
+    },
+    {
+      "label": "one unique row",
+      "before": "need(len(rows)==7 and set(rows)==set(EXPECTED_FILES)",
+      "after": "need(len(rows)==1 and set(rows)==set(EXPECTED_FILES)",
+      "count": 1
+    },
+    {
+      "label": "installed owner compile name",
+      "before": "if name==\"qualify_causal6.py\":",
+      "after": "if name==\"qualify_postclosure.py\":",
+      "count": 1
+    },
+    {
+      "label": "one final identity label",
+      "before": "all seven original full identities still exact at final handoff",
+      "after": "installed owner full identity still exact at final handoff",
+      "count": 1
+    },
+    {
+      "label": "owner argv selector",
+      "before": "wanted=EXPECTED_FILES[\"qualify_causal6.py\"]",
+      "after": "wanted=EXPECTED_FILES[\"qualify_postclosure.py\"]",
+      "count": 1
+    }
+  ],
+  "unchangedWholeBlocks": [
+    {
+      "name": "need",
+      "bytes": 98,
+      "sha256": "2940c48e3d5846f1277dfd66319c5d3afde5132b9dd95ddb4f084d6d46b999e2"
+    },
+    {
+      "name": "check_time",
+      "bytes": 87,
+      "sha256": "da7462f3b3dccc29c42029e39775b395f7551a9cee035487cc25a362a0f6fef9"
+    },
+    {
+      "name": "alarm",
+      "bytes": 83,
+      "sha256": "e202e6e35db725a7c6f74d8b5f09b7a93422335cdac4ac57fe6a30be03643948"
+    },
+    {
+      "name": "full",
+      "bytes": 173,
+      "sha256": "24b5d06b5c51d81a5daab896cfefc715fc2b68b07d1fe0f119bc1508ecf9365d"
+    },
+    {
+      "name": "unique",
+      "bytes": 159,
+      "sha256": "ab024bda7b65727fa46ae1cd93f4779fa10c1c1bf05b5d00ee8b73995ec21cbc"
+    },
+    {
+      "name": "bad_constant",
+      "bytes": 87,
+      "sha256": "1c11d7f8d90141d4da21924dd1f523207aad5712e23c2b149bcb6fce0559241a"
+    },
+    {
+      "name": "opened",
+      "bytes": 501,
+      "sha256": "28cb033809a1c1813df133fd9cdca551fd690525196d098029406a2ed0d96cff"
+    },
+    {
+      "name": "path_metadata",
+      "bytes": 701,
+      "sha256": "445ca3b25abf489f227fca51e22b16c95f0c8f9d5248920082a43b521d756e93"
+    }
+  ],
+  "invocation": {
+    "fixedBasename": "enter_causal6_postclosure.py",
+    "providerArgv": [
+      "--installation-bytes",
+      "ACTUAL_RAW_STDOUT_BYTES",
+      "--installation-sha256",
+      "ACTUAL_RAW_STDOUT_SHA256",
+      "--installation-git-blob",
+      "ACTUAL_RAW_STDOUT_GIT_BLOB",
+      "--installation-base64",
+      "BASE64_OF_THE_EXACT_ORIGINAL_INSTALLER_STDOUT"
+    ],
+    "mandatoryRawCeiling": 32768,
+    "canonicalBase64": true,
+    "ordinaryProviderEntry": "One same-PID os.execv to the same Python executable with -I -B and the exact initial eight arguments, plus --same-pid with actual own PID.",
+    "directIsolatedEntryAllowed": true,
+    "wholeSourceFile": "/var/lib/pinkha-w1-causal6-component-20261129-postclosure-preparation1/qualify_postclosure.py",
+    "preEntrySeconds": 10,
+    "postOwnerOuterSeconds": 150,
+    "newChildren": 0
+  },
+  "joins": [
+    "original raw installer stdout bytes/SHA/Git supplied independently by Root, never JSON-reserialized",
+    "fixed actual installer source pin",
+    "one source row exactly equals whole d6ce bytes/SHA/Git",
+    "complete actual preparation full11 and fixed root/var/lib owner chain",
+    "original three root full11 remain exact",
+    "separate output remains absent",
+    "all source bytes NOATIME/NOFOLLOW and before/open/after/final full11",
+    "all entry handles closed before exact compile-code exec handoff",
+    "owner receives exact source tuple and actual installed preparation inode"
+  ],
+  "hardLimits": {
+    "addressSpace": 268435456,
+    "FDs": 32,
+    "fileSize": 33554432,
+    "coreBytes": 0
+  },
+  "restrictions": {
+    "doesNotQualifyOriginalInstallerJobItself": true,
+    "RootMustQualifyOriginalJobBeforeInvocation": true,
+    "noInventedInstallationPinOrInode": true,
+    "noWrites": true,
+    "noOldPIDProbe": true,
+    "noOriginalControllerMain": true,
+    "noOldGoExecution": true,
+    "noRuntimeGrant": true
+  },
+  "validation": {
+    "wholeForwardExact": true,
+    "wholeReverseExact": true,
+    "PythonParse": false,
+    "execution": false,
+    "hostActions": 0
+  }
+}

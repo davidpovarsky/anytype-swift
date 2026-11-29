@@ -1,0 +1,409 @@
+{
+  "schema": "pinkha-causal6-sdk827-attempt2-postclosure-source-publication-v1",
+  "repository": "davidpovarsky/anytype-swift",
+  "branch": "codex/chatgpt-wave15-w1-causal6-sdk827-20261129",
+  "baseCommit": "e3a057d0aa2fcc61b807a31b3a052a1cf9276eb0",
+  "baseTree": "8cd6f7e59e89c178caeff9acbfa3edc116d9e99e",
+  "prefix": "Tools/AnyEngineValidation/causal6_sdk827_20261129/attempt2_postclosure_source",
+  "scope": "Reviewed separate postclosure owner, installer and entry source, exact definition/representation/prelude proofs, original scalar46 and installed-Go-source-read evidence; immutable predecessor retained.",
+  "sourceState": "SOURCE_REVIEWED_NO_RUNTIME_ACCEPTANCE_FROM_THIS_CARRIER",
+  "originalCausalOutcome": {
+    "job": "job_a3616a27a2e1",
+    "status": "failed",
+    "exitCode": 1,
+    "observedSixPasses": "UNQUALIFIED",
+    "noPrimaryOrTerminalCandidate": true
+  },
+  "sourceSnapshotAttribution": {
+    "owner": {
+      "gitBlob": "d6cecb8842feadf6afd588b50b087780ade998d7",
+      "bytes": 346078,
+      "sha256": "516b3b6f7fa7a740d44924df4e2a2c4d5f428e0f25b2462089e648aa9ddede3a"
+    },
+    "contract": {
+      "gitBlob": "e6e6ad026e745b43970c0b35d3718527c2025ff9",
+      "bytes": 18604,
+      "sha256": "1154eb50881efc5eef93d501e6e5bc0a5561c760b7069593467e2c427a1a5a16"
+    },
+    "rootPeer": {
+      "gitBlob": "34c4a9f64b99d2a1df5059b537bf73beb54b6f9e",
+      "bytes": 12350,
+      "sha256": "11125719ebdea78d94e76dc4e107f7f7b87110d1ad2c81ec9c6f4ef3e7266163"
+    },
+    "definitionAndElfPeer": {
+      "gitBlob": "97ae53c54e07447d125781173b736ad5574ce850",
+      "bytes": 12680,
+      "sha256": "5ec124de36ec6ffa4e093231fc050237802fa27659acf0d16a872460da6e86c1"
+    }
+  },
+  "laterRuntimeNotice": {
+    "separateFromSourceSnapshot": true,
+    "originalJob": "job_6744e64e17cc",
+    "reportedOutcome": "failed",
+    "exitCode": 1,
+    "error": "RuntimeError: closed unique actual imported package",
+    "originalJobGitBlob": "48f7c1b45cfec8c23c5a73a36b00b915489d4290",
+    "evidenceRetainedSeparatelyByRoot": true,
+    "noAcceptanceOrRerun": true
+  },
+  "limits": {
+    "ownerWorkSeconds": 90,
+    "ownerAbsoluteSeconds": 120,
+    "outerJobSeconds": 150,
+    "reservedAfterFullWorkSeconds": 30,
+    "unusedWorkTimeAvailableToFinalization": true,
+    "aggregateOriginalAndNewRootEvidenceBytes": 33554432,
+    "rootLiveFloorBytes": 1073741824,
+    "liveMemoryFloorBytes": 1073741824,
+    "ownedTmpfsCapBytes": 805306368,
+    "liveTmpfsFloorBytes": 134217728,
+    "combinedMemoryCapBytes": 1879048192,
+    "wholeReadBytes": 134217728,
+    "wholeReadCalls": 4096,
+    "generatedWholeReadBytes": 67108864
+  },
+  "finitePlan": {
+    "originalSourceInputs": 2141,
+    "generatedMetadata": 683,
+    "generatedWholeReads": 401,
+    "retainedGeneratedProofs": 369,
+    "definitionOnlyFunctionBlocks": 39,
+    "originalControlObligations": 12,
+    "noOriginalMainOrEffectfulModuleExecution": true,
+    "noChildrenOrGoOrTestsOrOldPidProbe": true
+  },
+  "actualScalar": {
+    "qualification": {
+      "gitBlob": "1113e8496701988593c65960a7a05f94d3590505",
+      "bytes": 9987,
+      "sha256": "63cbad58248ca0ed9de56646246b198cb02ef5a6dbfe9c061b8f1d905ab6778f"
+    },
+    "elapsedSeconds": 0.05,
+    "exitCode": 0,
+    "positiveCases": 2,
+    "refusalCases": 44,
+    "noComponentCredit": true
+  },
+  "actualGoSourceRead": {
+    "qualification": {
+      "gitBlob": "4a77375a808ff76bced33e32364b44d955d49c90",
+      "bytes": 3326,
+      "sha256": "12bdf5e79f9714c4eda816063d69b1ca54773ba0260baf5d86e8d78e3ec1beff"
+    },
+    "elapsedSeconds": 0.06,
+    "exitCode": 0,
+    "sourceBytes": 62771,
+    "children": 0,
+    "writes": 0
+  },
+  "preservation": {
+    "newPrefixOnly": true,
+    "allExistingTreesAndBlobsUnchanged": true,
+    "sourceAndEvidenceSoleParentPair": true,
+    "leasedNonforceRefRequired": true,
+    "noActiveMapAdoption": true,
+    "originalFailedJobsRemainFailed": true
+  },
+  "membersCount": 33,
+  "membersBytes": 3337287,
+  "members": [
+    {
+      "path": "source/qualify_postclosure.py",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "d6cecb8842feadf6afd588b50b087780ade998d7",
+      "bytes": 346078,
+      "sha256": "516b3b6f7fa7a740d44924df4e2a2c4d5f428e0f25b2462089e648aa9ddede3a",
+      "purpose": "New separate owner; never executes original main"
+    },
+    {
+      "path": "source/install_causal6_postclosure.py",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "a4916592c08a41b86eede03aacdbb03dac4715e1",
+      "bytes": 478876,
+      "sha256": "f1e28dc4f6380a2127251e4af75263a96ba28e39b9238a758c08ccb288cb6cb9",
+      "purpose": "Exclusive one-control syntax-only installer"
+    },
+    {
+      "path": "source/enter_causal6_postclosure.py",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "24f468d9e7c45bb39ac3ec4893fbf3265f17f658",
+      "bytes": 13097,
+      "sha256": "59998a9aa29c9d6399626abf4aba0850b4303ffb752e353cc82160c6d9548357",
+      "purpose": "Parameterized actual-installation same-PID entry"
+    },
+    {
+      "path": "controls/one-control-payload.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "b218046e73a3da227cc4ab15ae6759274494b02f",
+      "bytes": 461732,
+      "sha256": "6ff803d74d546bb4933c3c52391323e406b979b8a8787d872d1ba6761b1bc782",
+      "purpose": "One exact embedded owner payload"
+    },
+    {
+      "path": "contracts/OWNER.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "e6e6ad026e745b43970c0b35d3718527c2025ff9",
+      "bytes": 18604,
+      "sha256": "1154eb50881efc5eef93d501e6e5bc0a5561c760b7069593467e2c427a1a5a16",
+      "purpose": "Current owner/constructor contract with precise encoding and deadlines"
+    },
+    {
+      "path": "history/owner-contract-fc511.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "fc511be65f545040ed206c970f6d84e49b1a3809",
+      "bytes": 17850,
+      "sha256": "4e7aa5f5c8d2d01e332509e0a3c36330cdc44b5ca90089d29e485c1170ba59de",
+      "purpose": "Preserved first owner contract"
+    },
+    {
+      "path": "proofs/installer-exact-inverse.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "e1eaffb33fe4d035ddf7a23cee772bc8cb6b7aa3",
+      "bytes": 15164,
+      "sha256": "12776b8853a5f3f6ca08e83d72cfa200e90c6beeb71a56bbdec40f52a8b6433d",
+      "purpose": "28-rule/29-location whole installer derivation"
+    },
+    {
+      "path": "proofs/entry-exact-inverse.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "a673accf7106c68c42edeaa92ef8d801cb38db80",
+      "bytes": 21904,
+      "sha256": "4fa66709a70db6c1ecc20bea6666a174d4c7707c9a735a121d7a6726d11d686e",
+      "purpose": "28-rule/29-location whole entry derivation"
+    },
+    {
+      "path": "proofs/postclosure-assessment.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "3b94e72308a53d6745cb36d3ec0eca9d52271939",
+      "bytes": 13370,
+      "sha256": "33f65932df14b8bec035521eae898489a6ab8f6977137f2c9a7d2eca5d0f937c",
+      "purpose": "Original separate assessment proposal"
+    },
+    {
+      "path": "data/reviewed_audit_definitions.py",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "01c2f0c600d12a759485dc4387806639da6ea94f",
+      "bytes": 85155,
+      "sha256": "f3c5ea9edcc67c6e82818c52069170969a59e1ce652ef30004e62b19a7b1198e",
+      "purpose": "Pinned source data; selected definitions only"
+    },
+    {
+      "path": "data/reviewed_boundary_definitions.py",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "fb66ed84a9c067d01a063c92fdff5703e1400d62",
+      "bytes": 46938,
+      "sha256": "46b0c7b1a3953c8eb89dc6464b0da87d75a026cb3f9a5d2a273c59e4b6523d2c",
+      "purpose": "Pinned readonly child source data; no effectful import"
+    },
+    {
+      "path": "proofs/three-function-representation-inverse.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "de2b8205639cde9f56639a65746135724a64cae8",
+      "bytes": 40215,
+      "sha256": "44a0202ac5708b78462197146c47ab0951a585eded876e97296813e8d9134bac",
+      "purpose": "Whole parser/trace/audit representation correction"
+    },
+    {
+      "path": "peers/C-representation.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "33dac9698d2e2b09c1c719b62de8f6a87ecb00c0",
+      "bytes": 13587,
+      "sha256": "ea2bd4ac825568e002412c8c738c553fcf187a11adeb6050aa1e73a1fe73a6ff",
+      "purpose": "Independent bounded representation peer"
+    },
+    {
+      "path": "source/global_build_prelude.py",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "94a04f2bc7021aeb531906e6e1c696c084cf7e5d",
+      "bytes": 1943,
+      "sha256": "92aec5a7a9f9b10090b5965164129e3d5ee2c7e9b78dcacb5fba1a0ba2ff0f88",
+      "purpose": "Exact two-background-record helper"
+    },
+    {
+      "path": "controls/global-build-prelude-fixtures.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "5d64cbd6311672ae8983daa6d3742afa11687b8d",
+      "bytes": 18937,
+      "sha256": "0aed26783ebb0421d5309ba3d3bc8801317a13cad2173de3bf0c0d1524f8d29e",
+      "purpose": "Two actual-positive and44 adverse cases"
+    },
+    {
+      "path": "contracts/global-build-prelude.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "4c802349fc1ef53e482c57fe30f639b7663773b0",
+      "bytes": 5628,
+      "sha256": "cd2e501724f1e1a078958b9976732bba00d6554d27896bc02b86e6f9130bfe9e",
+      "purpose": "Exact finite prelude caller contract"
+    },
+    {
+      "path": "peers/E-global-prelude.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "b9638692d4a4336d95f886d961b659e06fb19e1f",
+      "bytes": 6178,
+      "sha256": "861e0b6e3e1074da982ee6df28f6c7f1bbe41ad195a6ab77e5fe3eb331bc2643",
+      "purpose": "Independent finite prelude peer"
+    },
+    {
+      "path": "peers/E-definition-loader-and-ELF.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "97ae53c54e07447d125781173b736ad5574ce850",
+      "bytes": 12680,
+      "sha256": "5ec124de36ec6ffa4e093231fc050237802fa27659acf0d16a872460da6e86c1",
+      "purpose": "Independent loading/callback/ELF slice"
+    },
+    {
+      "path": "peers/Root-owner-controls.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "34c4a9f64b99d2a1df5059b537bf73beb54b6f9e",
+      "bytes": 12350,
+      "sha256": "11125719ebdea78d94e76dc4e107f7f7b87110d1ad2c81ec9c6f4ef3e7266163",
+      "purpose": "Root whole owner/installer/entry source peer"
+    },
+    {
+      "path": "scalar46/harness.py",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "71a13257b825b39d457863481e8a4dc6de6bdb09",
+      "bytes": 30743,
+      "sha256": "e1d7a07474d50824e508a17ed37ba23995f3c6aaff0b5530019084579341e8dd",
+      "purpose": "Exact Root-executed bounded scalar harness"
+    },
+    {
+      "path": "scalar46/original-tool.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "6afdc93c6d8372aa064e1df1beb1217bd30693b0",
+      "bytes": 7102,
+      "sha256": "29c8c3aff9d88960f826346c398bc2b3089f562364563c5152a92e727734b1df",
+      "purpose": "Unmodified original scalar tool response"
+    },
+    {
+      "path": "scalar46/original-stdout.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "ebe89fe8ccdeda4e8d5a4b35067f3e0c8c3d7716",
+      "bytes": 6126,
+      "sha256": "359016fbc6d100c990c322356f20ef430a7c7d29047faa582cd673a722277fee",
+      "purpose": "Unmodified original scalar stdout"
+    },
+    {
+      "path": "scalar46/Root-qualification.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "1113e8496701988593c65960a7a05f94d3590505",
+      "bytes": 9987,
+      "sha256": "63cbad58248ca0ed9de56646246b198cb02ef5a6dbfe9c061b8f1d905ab6778f",
+      "purpose": "Root actual46 qualification; no component credit"
+    },
+    {
+      "path": "primary-go-action-source/reader.py",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "33e74072de2c2aee3cccea780fcc6a3be3498bc5",
+      "bytes": 6215,
+      "sha256": "5d385b5261a582e1f9d2faa7a37faa165535286dc83b667f731d00348038bbb5",
+      "purpose": "Fixed two-source original readonly observer"
+    },
+    {
+      "path": "primary-go-action-source/original-tool.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "b4847f00561f70ff4a16891d7a6650322b50b9e2",
+      "bytes": 28982,
+      "sha256": "b170f520072a4a18f2e7aea8d1a84be4587c484b5e3adef659ddee200120b3c5",
+      "purpose": "Unmodified original source-read response"
+    },
+    {
+      "path": "primary-go-action-source/original-stdout.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "daaf27947d0f09375ab9d6379a614930d7705d2c",
+      "bytes": 28578,
+      "sha256": "87a7387e806cbc5a6c806e9d712257d91062f786e3ae44cb820b44f3617075ae",
+      "purpose": "Unmodified received source-read wire"
+    },
+    {
+      "path": "primary-go-action-source/decoded-capture.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "4358e106c03e5195bceec96ed9eae92f986a4a23",
+      "bytes": 73014,
+      "sha256": "b8ac4c4f4608bd7c9368e91ae3eead2f22aa5d8a27b2b0d0f3c952a42f7f9e38",
+      "purpose": "Exact decoded whole source capture"
+    },
+    {
+      "path": "primary-go-action-source/shell.go",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "ffb8f27271d4633d5bcca76923fd0da904cd6ff8",
+      "bytes": 20256,
+      "sha256": "ffc69d476c2cde44a64c26693b2c9aeb42830ac2777f9f538ef268c86d57be2f",
+      "purpose": "Whole actual installed Go shell source"
+    },
+    {
+      "path": "primary-go-action-source/action.go",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "8b3897e215ed57ab303b040a786bc3945c80b505",
+      "bytes": 42515,
+      "sha256": "7e264948cdf181f50560cbb21c95b2c526611923ea2e11d859a60f0962e786ec",
+      "purpose": "Whole actual installed Go action source"
+    },
+    {
+      "path": "primary-go-action-source/Root-qualification.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "4a77375a808ff76bced33e32364b44d955d49c90",
+      "bytes": 3326,
+      "sha256": "12bdf5e79f9714c4eda816063d69b1ca54773ba0260baf5d86e8d78e3ec1beff",
+      "purpose": "Root actual source-read qualification"
+    },
+    {
+      "path": "retained-log/decoded-capture.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "13ed066e9a0868deeae5c11ebfbf928024352893",
+      "bytes": 1440377,
+      "sha256": "d48c779422f269b95c7bf3c59075bb3eb48a432677df667960eb5d64e736daeb",
+      "purpose": "Whole original decoded raw log capture; no new host read"
+    },
+    {
+      "path": "retained-log/bounded-gzip-decoder.js",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "e4dce052994086911b65d477a572714c16a6847a",
+      "bytes": 5141,
+      "sha256": "67eb2091cdb0d19ee6db98d05d4bc7081a59c117b540dad1d1233c414327919a",
+      "purpose": "Pure V8 bounded gzip decoder used on retained wire only"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "f13e7acb8c13329f87bb888799d02afb1771eabe",
+      "bytes": 4639,
+      "sha256": "2343c674c21a25d5e81272cd19993aab7e05b634bff647d495f9adba72792811",
+      "purpose": "Source-only and original-failure interpretation"
+    }
+  ],
+  "manifestSelfExcluded": true
+}

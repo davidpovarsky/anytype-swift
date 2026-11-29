@@ -1,0 +1,712 @@
+{
+  "schema": "pinkha-go-global-build-prelude-scalar-fixtures-v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "originalLog": {
+    "gitBlob": "377ab626ab257a52fb392e82cafcd7fbd028dbcf",
+    "bytes": 1317985,
+    "sha256": "cadb7ef3e9c73a8ff8ef2783651a32d76d58b07e7c8436ade59321b6868d8d3d"
+  },
+  "cases": [
+    {
+      "name": "original-work",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265\n"
+        },
+        1,
+        0,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": [
+        1,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265"
+      ]
+    },
+    {
+      "name": "original-testdir",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "mkdir -p $WORK/b001/\n"
+        },
+        2,
+        1,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265",
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": [
+        2,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265"
+      ]
+    },
+    {
+      "name": "package-key",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265\n",
+          "Package": ""
+        },
+        1,
+        0,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "test-key",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265\n",
+          "Test": "TestX"
+        },
+        1,
+        0,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "failed-build",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265\n",
+          "FailedBuild": "x"
+        },
+        1,
+        0,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "extra",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265\n",
+          "Extra": 0
+        },
+        1,
+        0,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "elapsed",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265\n",
+          "Elapsed": 0
+        },
+        1,
+        0,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "missing-ImportPath",
+      "args": [
+        {
+          "Action": "build-output",
+          "Output": "WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265\n"
+        },
+        1,
+        0,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "missing-Action",
+      "args": [
+        {
+          "ImportPath": "",
+          "Output": "WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265\n"
+        },
+        1,
+        0,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "missing-Output",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output"
+        },
+        1,
+        0,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "nonempty-import",
+      "args": [
+        {
+          "ImportPath": "unsafe",
+          "Action": "build-output",
+          "Output": "WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265\n"
+        },
+        1,
+        0,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "null-import",
+      "args": [
+        {
+          "ImportPath": null,
+          "Action": "build-output",
+          "Output": "WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265\n"
+        },
+        1,
+        0,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "wrong-action",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "output",
+          "Output": "WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265\n"
+        },
+        1,
+        0,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "test-action",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "run",
+          "Output": "WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265\n"
+        },
+        1,
+        0,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "null-output",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": null
+        },
+        1,
+        0,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "array-output",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": []
+        },
+        1,
+        0,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "work-no-newline",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265"
+        },
+        1,
+        0,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "work-crlf",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265\r\n"
+        },
+        1,
+        0,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "work-extra-newline",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265\n\n"
+        },
+        1,
+        0,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "work-data-line",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265\nroute data\n"
+        },
+        1,
+        0,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "foreign-work",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "WORK=/tmp/go-build3786939265\n"
+        },
+        1,
+        0,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "dotdot-work",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/../go-build1\n"
+        },
+        1,
+        0,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "nondecimal-work",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-buildx\n"
+        },
+        1,
+        0,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "empty-suffix",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build\n"
+        },
+        1,
+        0,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "leading-space",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": " WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265\n"
+        },
+        1,
+        0,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "first-record-three",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265\n"
+        },
+        3,
+        0,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "bool-record",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265\n"
+        },
+        true,
+        0,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "float-record",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265\n"
+        },
+        1.5,
+        0,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "nonzero-state-first",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265\n"
+        },
+        1,
+        1,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "bool-state",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265\n"
+        },
+        1,
+        false,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "completed-state",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265\n"
+        },
+        1,
+        2,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "preexisting-work",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265\n"
+        },
+        1,
+        0,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265",
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "relative-parent",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265\n"
+        },
+        1,
+        0,
+        null,
+        "tmp/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "trailing-slash-parent",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265\n"
+        },
+        1,
+        0,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "dot-parent",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265\n"
+        },
+        1,
+        0,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/."
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "double-slash-parent",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "WORK=/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265\n"
+        },
+        1,
+        0,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work//x"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "mkdir-no-newline",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "mkdir -p $WORK/b001/"
+        },
+        2,
+        1,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265",
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "mkdir-other-dir",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "mkdir -p $WORK/b002/\n"
+        },
+        2,
+        1,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265",
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "mkdir-expanded",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "mkdir -p /dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265/b001/\n"
+        },
+        2,
+        1,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265",
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "mkdir-extra-switch",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "mkdir -p -m 700 $WORK/b001/\n"
+        },
+        2,
+        1,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265",
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "mkdir-extra-line",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "mkdir -p $WORK/b001/\necho yes\n"
+        },
+        2,
+        1,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265",
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "mkdir-crlf",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "mkdir -p $WORK/b001/\r\n"
+        },
+        2,
+        1,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265",
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "mkdir-before-work",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "mkdir -p $WORK/b001/\n"
+        },
+        2,
+        0,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265",
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "mkdir-third-record",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "mkdir -p $WORK/b001/\n"
+        },
+        3,
+        1,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265",
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "mkdir-no-prior-work",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "mkdir -p $WORK/b001/\n"
+        },
+        2,
+        1,
+        null,
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    },
+    {
+      "name": "mkdir-foreign-prior-work",
+      "args": [
+        {
+          "ImportPath": "",
+          "Action": "build-output",
+          "Output": "mkdir -p $WORK/b001/\n"
+        },
+        2,
+        1,
+        "/tmp/go-build1",
+        "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work"
+      ],
+      "expect": "RuntimeError"
+    }
+  ],
+  "positiveCases": 2,
+  "rejectionCases": 44,
+  "scope": "Pure exact-record/state predicate only; caller complete-log ordering/nonempty variants/source/resource acceptance remain separate"
+}

@@ -1,0 +1,289 @@
+{
+  "schema": "pinkha-causal6-original-trace-audit-source-correction-v1",
+  "status": "SOURCE_ONLY_FOR_SEPARATE_POSTCLOSURE_REVIEW_NOT_MAIN_DISPATCH",
+  "before": {
+    "gitBlob": "3c380e993b0df371ca15ab0870a0d1f32bf4a769",
+    "bytes": 79761,
+    "sha256": "60c48bae055225b371897123b4c91bad7361954d33185b9b63f60f0ceafaf4ff"
+  },
+  "after": {
+    "gitBlob": "01c2f0c600d12a759485dc4387806639da6ea94f",
+    "bytes": 85155,
+    "sha256": "f3c5ea9edcc67c6e82818c52069170969a59e1ce652ef30004e62b19a7b1198e"
+  },
+  "rules": [
+    {
+      "name": "Exact two-record prelude and strict nonempty variants",
+      "before": "def parse_events_and_trace(raw):\n    need(len(raw)<=LOG_CAP and b'\\0' not in raw,'bounded textual original Go log')\n    selected=MODEL['selected']['parents']\n    runs=[];passes=[];package_pass=0;package_start=0;trace=[];records=0\n    for line in raw.decode('utf-8').splitlines():\n        now()\n        need(len(line.encode())<=1048576,'bounded original log line')\n        obj=None\n        if line.startswith('{\"'):\n            try:\n                value=parse(line.encode())\n                if type(value) is dict and 'Action' in value:\n                    obj=value\n            except (ValueError,UnicodeError):\n                pass\n        if obj is None:\n            trace.append(line)\n            continue\n        records+=1\n        need(records<=20000,'bounded original Go JSON event records')\n        action=obj['Action']\n        package=obj.get('Package',obj.get('ImportPath'))\n        need(type(package) is str and base_package(package) in MODEL_PACKAGES,\n             'only frozen package identities in actual Go events')\n        test=obj.get('Test')\n        need(action not in ('fail','skip','pause','cont','build-fail') and\n             not obj.get('FailedBuild'),'zero failures/skips/changed test concurrency')\n        if test is not None:\n            need(package==PACKAGE and test in selected and '/' not in test,\n                 'only the six exact parents, no old reducers/children')\n            if action=='run':\n                need(test not in runs,'one run per selected method')\n                runs.append(test)\n                OBSERVED_TEST_COUNTS['run']=len(runs)\n            elif action=='pass':\n                need(test in runs and test not in passes,'one observed pass after run')\n                passes.append(test)\n                OBSERVED_TEST_COUNTS['pass']=len(passes)\n            else:\n                need(action=='output','closed test event action')\n        elif action=='pass':\n            need(package==PACKAGE,'one selected package result')\n            package_pass+=1\n            OBSERVED_TEST_COUNTS['packagePass']=package_pass\n        elif action=='start':\n            need(package==PACKAGE,'one selected package start')\n            package_start+=1\n        elif action=='build-output':\n            need(type(obj.get('Output')) is str,'actual build output text')\n            trace.extend(obj['Output'].splitlines())\n        else:\n            need(action in ('output','build-start','build-end'),'known non-test action')\n    need(sorted(runs)==sorted(selected) and sorted(passes)==sorted(selected) and\n         package_pass==package_start==1,'six exact run/pass events and one package PASS')\n    return trace,{'run':runs,'pass':passes,'selectedParents':6,'selectedChildren':0,\n                  'oldReducerEvents':0,'failures':0,'skips':0,'packagePasses':1,\n                  'originalJSONRecords':records}\n",
+      "after": "def admit_global_build_prelude(event, record_number, completed, work, work_parent):\n    \"\"\"Return immutable next state for the two observed background records.\n\n    The caller binds work_parent to its admitted owned GOTMPDIR, increments\n    record_number for every actual JSON Action event, and requires completed==2\n    before every nonempty-package event and at end of the complete original log.\n    Nonempty package identities remain an independent exact-variant gate.\n    \"\"\"\n    need(type(record_number) is int and type(completed) is int and\n         completed in (0, 1) and record_number == completed + 1,\n         'global build prelude occurs only as the first two JSON events')\n    need(type(work_parent) is str and work_parent.startswith('/') and\n         len(work_parent) <= 4096 and '\\\\' not in work_parent and\n         '\\0' not in work_parent and\n         all(p not in ('', '.', '..') for p in work_parent.split('/')[1:]),\n         'caller supplies its exact canonical owned work parent')\n    need(type(event) is dict and\n         set(event) == {'ImportPath', 'Action', 'Output'} and\n         event['ImportPath'] == '' and event['Action'] == 'build-output' and\n         type(event['Output']) is str,\n         'closed genuine background build-output record')\n    pattern = re.escape(work_parent) + r'/go-build[0-9]+'\n    if completed == 0:\n        need(work is None and\n             re.fullmatch('WORK=' + pattern + '\\n', event['Output']) is not None,\n             'one exact fresh owned WORK declaration')\n        return 1, event['Output'][5:-1]\n    need(type(work) is str and re.fullmatch(pattern, work) is not None and\n         event['Output'] == 'mkdir -p $WORK/b001/\\n',\n         'one exact generated test-directory prelude after WORK')\n    return 2, work\n\ndef displayed_source_path(value,cwd):\n    need(type(value) is str and type(cwd) is str and len(value)<=4096 and\n         '\\\\' not in value and '\\0' not in value and\n         '..' not in PurePosixPath(value).parts,\n         'bounded canonical displayed source path')\n    if value.startswith('/'):\n        need(str(PurePosixPath(value))==value,'canonical absolute displayed source')\n        return value\n    need(value.startswith('./') and value=='./'+str(PurePosixPath(value)),\n         'only the actual ShowCmd current-directory abbreviation')\n    return str(Path(cwd)/value)\n\ndef parse_events_and_trace(raw):\n    need(len(raw)<=LOG_CAP and b'\\0' not in raw,'bounded textual original Go log')\n    selected=MODEL['selected']['parents']\n    runs=[];passes=[];package_pass=0;package_start=0;trace=[];records=0\n    variants={row['id'] for row in MODEL['packages']}|{PACKAGE}\n    prelude_completed=0;prelude_work=None\n    for line in raw.decode('utf-8').splitlines():\n        now()\n        need(len(line.encode())<=1048576,'bounded original log line')\n        obj=None\n        if line.startswith('{\"'):\n            try:\n                value=parse(line.encode())\n                if type(value) is dict and 'Action' in value:\n                    obj=value\n            except (ValueError,UnicodeError):\n                pass\n        if obj is None:\n            trace.append(line)\n            continue\n        records+=1\n        need(records<=20000,'bounded original Go JSON event records')\n        action=obj['Action']\n        package=obj.get('Package',obj.get('ImportPath'))\n        need(not ('Package' in obj and 'ImportPath' in obj),\n             'one actual event package identity field')\n        if package=='':\n            prelude_completed,prelude_work=admit_global_build_prelude(\n                obj,records,prelude_completed,prelude_work,str(BUILD/'work'))\n            trace.extend(obj['Output'].splitlines())\n            continue\n        need(prelude_completed==2 and type(package) is str and package in variants,\n             'only exact frozen variants after the complete global build prelude')\n        test=obj.get('Test')\n        need(action not in ('fail','skip','pause','cont','build-fail') and\n             not obj.get('FailedBuild'),'zero failures/skips/changed test concurrency')\n        if test is not None:\n            need(package==PACKAGE and test in selected and '/' not in test,\n                 'only the six exact parents, no old reducers/children')\n            if action=='run':\n                need(test not in runs,'one run per selected method')\n                runs.append(test)\n                OBSERVED_TEST_COUNTS['run']=len(runs)\n            elif action=='pass':\n                need(test in runs and test not in passes,'one observed pass after run')\n                passes.append(test)\n                OBSERVED_TEST_COUNTS['pass']=len(passes)\n            else:\n                need(action=='output','closed test event action')\n        elif action=='pass':\n            need(package==PACKAGE,'one selected package result')\n            package_pass+=1\n            OBSERVED_TEST_COUNTS['packagePass']=package_pass\n        elif action=='start':\n            need(package==PACKAGE,'one selected package start')\n            package_start+=1\n        elif action=='build-output':\n            need(type(obj.get('Output')) is str,'actual build output text')\n            trace.extend(obj['Output'].splitlines())\n        else:\n            need(action in ('output','build-start','build-end'),'known non-test action')\n    need(prelude_completed==2,'both exact global build prelude records retained')\n    need(sorted(runs)==sorted(selected) and sorted(passes)==sorted(selected) and\n         package_pass==package_start==1,'six exact run/pass events and one package PASS')\n    return trace,{'run':runs,'pass':passes,'selectedParents':6,'selectedChildren':0,\n                  'oldReducerEvents':0,'failures':0,'skips':0,'packagePasses':1,\n                  'originalJSONRecords':records,\n                  'globalBuildPrelude':{'records':prelude_completed,'work':prelude_work},\n                  'exactAdmittedVariantCount':len(variants)}\n"
+    },
+    {
+      "name": "Actual ShowCmd directory and TERM assignment representation",
+      "before": "def trace_commands(lines):\n    work=None;commands=[];heredoc=False\n    for line in lines:\n        now()\n        line=line.strip()\n        if not line:\n            continue\n        if heredoc:\n            if line=='EOF':\n                heredoc=False\n            continue\n        if line.startswith('WORK='):\n            candidate=line[5:]\n            need(work is None and re.fullmatch(re.escape(str(BUILD/'work'))+\n                 r'/go-build[0-9]+',candidate),'one fresh actual Go WORK directory')\n            work=candidate\n            continue\n        if '<<' in line and line.startswith('cat '):\n            need(\"EOF\" in line and work is not None,'known internal source/config emission')\n            heredoc=True\n            continue\n        if line.startswith('#'):\n            continue\n        if line[0] in '{[}\"':\n            # Pretty-printed generated config data is retained/audited from its\n            # actual file, never interpreted as an execution request.\n            continue\n        if not (line.startswith(('/', '$','go tool ','cd ','mkdir ','cp ','rm ','GOROOT='))):\n            continue\n        need(work is not None,'WORK precedes actual reported commands')\n        expanded=line.replace('$WORK',work).replace('$GOROOT',CHILD_ENV['GOROOT'])\n        args=shlex.split(expanded,posix=True)\n        if not args:\n            continue\n        assignments=[]\n        while args and re.fullmatch(r'[A-Z][A-Z0-9_]*=.*',args[0]):\n            assignments.append(args.pop(0))\n        need(len(assignments)<=8 and all(x.startswith(('GOROOT=','TERM=')) for x in assignments),\n             'only known reported tool environment')\n        if not args:\n            continue\n        if args[0] in ('cd','mkdir','cp','rm'):\n            # These are Go's printed internal filesystem operations, not an\n            # additional shell dispatched by this owner. Actual roots/resources\n            # and all proof inputs are checked independently.\n            continue\n        if args[:3] in (['go','tool','pack'],['go','tool','buildid']):\n            need(args[-2:]==['#','internal'],'archive/build-ID action is reported internal')\n            for item in args[3:-2]:\n                if item.startswith('/'):\n                    generated_path(item,work)\n            continue\n        if args[-2:]==['#','internal']:\n            raise RuntimeError('unexpected reported internal tool action')\n        commands.append({'argv':args,'environment':assignments})\n        need(len(commands)<=2048,'bounded finite reported tool commands')\n    need(work is not None and not heredoc,'complete actual -x trace')\n    return work,commands\n",
+      "after": "def trace_commands(lines):\n    work=None;commands=[];heredoc=False;cwd=str(SOURCE)\n    allowed_cwds={str(SOURCE)}|{r['dir'] for r in MODEL['packages']\n                              if not r['generatedTestMain']}\n    for line in lines:\n        now()\n        line=line.strip()\n        if not line:\n            continue\n        if heredoc:\n            if line=='EOF':\n                heredoc=False\n            continue\n        if line.startswith('WORK='):\n            candidate=line[5:]\n            need(work is None and re.fullmatch(re.escape(str(BUILD/'work'))+\n                 r'/go-build[0-9]+',candidate),'one fresh actual Go WORK directory')\n            work=candidate\n            continue\n        if '<<' in line and line.startswith('cat '):\n            need(\"EOF\" in line and work is not None,'known internal source/config emission')\n            heredoc=True\n            continue\n        if line.startswith('#'):\n            continue\n        if line[0] in '{[}\"':\n            # Pretty-printed generated config data is retained/audited from its\n            # actual file, never interpreted as an execution request.\n            continue\n        if not (line.startswith(('/', '$','go tool ','cd ','mkdir ','cp ','rm ','GOROOT=','TERM='))):\n            continue\n        need(work is not None,'WORK precedes actual reported commands')\n        expanded=line.replace('$WORK',work).replace('$GOROOT',CHILD_ENV['GOROOT'])\n        args=shlex.split(expanded,posix=True)\n        if not args:\n            continue\n        assignments=[]\n        while args and re.fullmatch(r'[A-Z][A-Z0-9_]*=.*',args[0]):\n            assignments.append(args.pop(0))\n        need(len(assignments)<=8 and all(x.startswith(('GOROOT=','TERM=')) for x in assignments),\n             'only known reported tool environment')\n        if not args:\n            continue\n        if args[0]=='cd':\n            need(len(args)==2 and not assignments,'one actual displayed directory transition')\n            cwd=str(SOURCE) if args[1]=='.' else args[1]\n            need(cwd in allowed_cwds and str(PurePosixPath(cwd))==cwd,\n                 'displayed tool directory belongs to exact current source model')\n            continue\n        if args[0] in ('mkdir','cp','rm'):\n            # These are Go's printed internal filesystem operations, not an\n            # additional shell dispatched by this owner. Actual roots/resources\n            # and all proof inputs are checked independently.\n            continue\n        if args[:3] in (['go','tool','pack'],['go','tool','buildid']):\n            need(args[-2:]==['#','internal'],'archive/build-ID action is reported internal')\n            for item in args[3:-2]:\n                if item.startswith('/'):\n                    generated_path(item,work)\n            continue\n        if args[-2:]==['#','internal']:\n            raise RuntimeError('unexpected reported internal tool action')\n        commands.append({'argv':args,'environment':assignments,'cwd':cwd})\n        need(len(commands)<=2048,'bounded finite reported tool commands')\n    need(work is not None and not heredoc,'complete actual -x trace')\n    return work,commands\n"
+    },
+    {
+      "name": "Current compilable set, builtin metadata and displayed source paths",
+      "before": "def audit_build(log_raw):\n    trace,events=parse_events_and_trace(log_raw)\n    work,commands=trace_commands(trace)\n    need(metadata(work)[0]==SHM_OWNER[0],'actual work remains on qualified tmpfs')\n    mkdir_owned(OUTPUT/'build-proof')\n    proofs=[];import_paths=set();compiled=set();assembled=set()\n    compile_rows=[];vet_rows=[];link_rows=[];binary_runs=[];testmain=None;binary=None\n    tools=CHILD_ENV['GOROOT']+'/pkg/tool/linux_arm64/'\n    source_paths={r['path'] for r in MODEL['sourceFiles']}\n    asm_sources={r['path'] for r in MODEL['sourceFiles'] if 'SFiles' in r['metadataFields']}\n    go_sources={r['path'] for r in MODEL['sourceFiles'] if 'GoFiles' in r['metadataFields']}\n    for command in commands:\n        now()\n        args=command['argv'];exe=args[0]\n        if exe.startswith(tools):\n            name=exe[len(tools):]\n            need(name in ('compile','asm','link','vet'),'only four admitted external Go action tools')\n            if args[1:]==['-V=full']:\n                continue\n            if name=='compile':\n                need(not any(x.startswith(('-coveragecfg','-race','-msan','-asan','-pgoprofile'))\n                             for x in args),'unchanged pure uninstrumented compiler policy')\n                package=option(args,'-p',True)\n                output=generated_path(option(args,'-o',True),work,False)\n                files=[x for x in args[1:] if x.endswith('.go')]\n                if files==[work+'/b001/_testmain.go'] or (\n                        len(files)==1 and files[0].endswith('/_testmain.go') and\n                        files[0].startswith(work+'/')):\n                    need(package=='main' and testmain is None,'one generated testmain compilation')\n                    testmain=files[0]\n                else:\n                    model=model_for_sources(package,files)\n                    need(set(files)<=go_sources,'no newly compiled Go source outside exact closure')\n                    compiled.update(files)\n                    compile_rows.append({'id':model['id'],'sourceCount':len(files),'output':output})\n                cfg=option(args,'-importcfg')\n                if cfg:\n                    import_paths.add((generated_path(cfg,work,False),False))\n                need(option(args,'-embedcfg') is None,'no unadmitted embedded-file source expansion')\n                sym=option(args,'-symabis')\n                if sym:\n                    generated_path(sym,work,False)\n                hdr=option(args,'-asmhdr')\n                if hdr:\n                    generated_path(hdr,work,False)\n                    raw,_=generated_read(hdr,1048576)\n                    need(not re.search(rb'(?m)^\\s*#\\s*include\\b',raw),\n                         'generated go_asm.h cannot expand source include graph')\n            elif name=='asm':\n                files=[x for x in args[1:] if x.endswith('.s')]\n                need(files and set(files)<=asm_sources,'all assembler sources in exact sixty-file closure')\n                assembled.update(files)\n                output=generated_path(option(args,'-o',True),work,False)\n                includes=[args[i+1] for i,x in enumerate(args[:-1]) if x=='-I']\n                need(len(includes)==2 and includes[0].rstrip('/')==str(Path(output).parent) and\n                     includes[1]==CHILD_ENV['GOROOT']+'/pkg/include',\n                     'only owned generated header and captured GOROOT include directory')\n                package=option(args,'-p',True)\n                need(base_package(package) in MODEL_PACKAGES,'assembler frozen package')\n            elif name=='link':\n                need(binary is None,'one actual component link')\n                binary=generated_path(option(args,'-o',True),work,False)\n                cfg=generated_path(option(args,'-importcfg',True),work,False)\n                import_paths.add((cfg,True))\n                need(option(args,'-buildmode',True)=='exe' and\n                     not any(x.startswith(('-linkmode=external','-linkshared','-race','-msan','-asan'))\n                             for x in args),'unchanged ordinary internal pure-Go executable link')\n                link_rows.append({'output':binary,'importcfg':cfg})\n            else:\n                need(args[-1].endswith('/vet.cfg'),'actual vet config argument')\n                path=generated_path(args[-1],work,False)\n                vet_rows.append(vet_config(path,args,work,proofs))\n        elif exe.startswith(work+'/') and exe.endswith('.test'):\n            need(len(binary_runs)==0,'one actual selected test invocation')\n            required={'-test.run='+MODEL['selected']['runRegexp'],'-test.count=1',\n                      '-test.parallel=1','-test.timeout=1m0s','-test.v=test2json'}\n            need(required<=set(args[1:]) and '-test.paniconexit0' in args[1:] and\n                 not any(x.startswith(('-test.bench','-test.fuzz','-test.list')) for x in args[1:]),\n                 'actual generated test keeps original selector/default JSON protocol')\n            for value in args[1:]:\n                need(value in required or value=='-test.paniconexit0' or\n                     value.startswith('-test.testlogfile='+work+'/'),\n                     'no extra test command switch')\n            binary_runs.append(args)\n        else:\n            raise RuntimeError('unexpected reported executable '+exe[:512])\n    need(compiled==go_sources and assembled==asm_sources and len(compiled)==1257 and len(assembled)==60,\n         'complete exact active compiled-file set, no missing or expanded source')\n    need(testmain is not None and binary is not None and len(binary_runs)==1 and\n         binary_runs[0][0]==binary and len(link_rows)==1,\n         'same linked/generated/executed test binary')\n    need(any(base_package(r['id'])==PACKAGE and not r['vetxOnly'] for r in vet_rows),\n         'original target default vet ran successfully')\n    main_proof=testmain_proof(testmain,work,proofs)\n    import_records=[import_config(path,work,proofs,linked) for path,linked in sorted(import_paths)]\n    raw=keep_generated(binary,work,proofs)\n    need(len(raw)>=64 and raw[:6]==b'\\x7fELF\\x02\\x01' and\n         struct.unpack_from('<H',raw,18)[0]==183,'actual native aarch64 ELF test executable')\n    phoff=struct.unpack_from('<Q',raw,32)[0];phsize,phnum=struct.unpack_from('<HH',raw,54)\n    need(phsize>=56 and 0<phnum<=128 and phoff+phsize*phnum<=len(raw),'bounded ELF program header table')\n    need(all(struct.unpack_from('<I',raw,phoff+i*phsize)[0]!=3 for i in range(phnum)),\n         'no external interpreter or inferred Cgo runtime acceptance')\n    return {'schema':'pinkha-causal6-actual-build-audit-v1','work':work,\n            'reportedToolCommands':len(commands),'compiledPackages':compile_rows,\n            'compiledGoFiles':len(compiled),'assembledFiles':len(assembled),\n            'exactCompiledSourceSet':True,'importConfigurations':import_records,\n            'generatedTestMain':main_proof,'vet':vet_rows,'defaultVetPreserved':True,\n            'ignoredAnalyzerBytesQualified':False,'hermeticResolverOrAnalyzerIOClaim':False,\n            'linkedBinary':binary,'actualTestArgv':binary_runs[0],\n            'freshCacheOnly':True,'retainedGeneratedProofs':proofs,'testEvents':events}\n",
+      "after": "def audit_build(log_raw):\n    trace,events=parse_events_and_trace(log_raw)\n    work,commands=trace_commands(trace)\n    need(metadata(work)[0]==SHM_OWNER[0],'actual work remains on qualified tmpfs')\n    mkdir_owned(OUTPUT/'build-proof')\n    proofs=[];import_paths=set();compiled=set();assembled=set()\n    compile_rows=[];vet_rows=[];link_rows=[];binary_runs=[];testmain=None;binary=None\n    tools=CHILD_ENV['GOROOT']+'/pkg/tool/linux_arm64/'\n    source_paths={r['path'] for r in MODEL['sourceFiles']}\n    asm_sources={r['path'] for r in MODEL['sourceFiles'] if 'SFiles' in r['metadataFields']}\n    all_go_sources={r['path'] for r in MODEL['sourceFiles'] if 'GoFiles' in r['metadataFields']}\n    builtins=[r for r in MODEL['packages'] if r['standard'] and\n              r['id'] in ('builtin','unsafe')]\n    need(len(builtins)==1 and builtins[0]['id']=='unsafe' and\n         not builtins[0]['generatedTestMain'] and\n         builtins[0]['dir']==CHILD_ENV['GOROOT']+'/src/unsafe' and\n         builtins[0]['goFiles']==[CHILD_ENV['GOROOT']+'/src/unsafe/unsafe.go'] and\n         not builtins[0]['sFiles'] and not builtins[0]['cgoFiles'] and\n         not builtins[0]['externalToolFiles'],\n         'exact admitted standard unsafe metadata-only built-in action')\n    builtin_sources=set(builtins[0]['goFiles'])\n    need(builtin_sources<=all_go_sources,'built-in source remains in full input admission')\n    go_sources=all_go_sources-builtin_sources\n    expected_compile_ids={r['id'] for r in MODEL['packages']\n                          if not r['generatedTestMain'] and r['id']!='unsafe'}\n    need(len(all_go_sources)==1264 and len(go_sources)==1263 and\n         len(asm_sources)==60 and len(expected_compile_ids)==189,\n         'current exact source model and standard built-in classification')\n    for command in commands:\n        now()\n        args=command['argv'];exe=args[0]\n        if exe.startswith(tools):\n            name=exe[len(tools):]\n            need(name in ('compile','asm','link','vet'),'only four admitted external Go action tools')\n            if args[1:]==['-V=full']:\n                continue\n            if name=='compile':\n                need(not any(x.startswith(('-coveragecfg','-race','-msan','-asan','-pgoprofile'))\n                             for x in args),'unchanged pure uninstrumented compiler policy')\n                package=option(args,'-p',True)\n                output=generated_path(option(args,'-o',True),work,False)\n                files=[displayed_source_path(x,command['cwd'])\n                       for x in args[1:] if x.endswith('.go')]\n                if files==[work+'/b001/_testmain.go'] or (\n                        len(files)==1 and files[0].endswith('/_testmain.go') and\n                        files[0].startswith(work+'/')):\n                    need(package=='main' and testmain is None,'one generated testmain compilation')\n                    testmain=files[0]\n                else:\n                    model=model_for_sources(package,files)\n                    need(set(files)<=go_sources,'no newly compiled Go source outside exact closure')\n                    compiled.update(files)\n                    compile_rows.append({'id':model['id'],'sourceCount':len(files),'output':output})\n                cfg=option(args,'-importcfg')\n                if cfg:\n                    import_paths.add((generated_path(cfg,work,False),False))\n                need(option(args,'-embedcfg') is None,'no unadmitted embedded-file source expansion')\n                sym=option(args,'-symabis')\n                if sym:\n                    generated_path(sym,work,False)\n                hdr=option(args,'-asmhdr')\n                if hdr:\n                    generated_path(hdr,work,False)\n                    raw,_=generated_read(hdr,1048576)\n                    need(not re.search(rb'(?m)^\\s*#\\s*include\\b',raw),\n                         'generated go_asm.h cannot expand source include graph')\n            elif name=='asm':\n                files=[displayed_source_path(x,command['cwd'])\n                       for x in args[1:] if x.endswith('.s')]\n                need(files and set(files)<=asm_sources,'all assembler sources in exact sixty-file closure')\n                assembled.update(files)\n                output=generated_path(option(args,'-o',True),work,False)\n                includes=[args[i+1] for i,x in enumerate(args[:-1]) if x=='-I']\n                need(len(includes)==2 and includes[0].rstrip('/')==str(Path(output).parent) and\n                     includes[1]==CHILD_ENV['GOROOT']+'/pkg/include',\n                     'only owned generated header and captured GOROOT include directory')\n                package=option(args,'-p',True)\n                candidates=[r for r in MODEL['packages'] if\n                            package in (r['id'],r['baseImportPath']) and\n                            r['dir']==command['cwd'] and set(files)<=set(r['sFiles'])]\n                need(len(candidates)==1,'assembler exact package/directory/source variant')\n            elif name=='link':\n                need(binary is None,'one actual component link')\n                binary=generated_path(option(args,'-o',True),work,False)\n                cfg=generated_path(option(args,'-importcfg',True),work,False)\n                import_paths.add((cfg,True))\n                need(option(args,'-buildmode',True)=='exe' and\n                     not any(x.startswith(('-linkmode=external','-linkshared','-race','-msan','-asan'))\n                             for x in args),'unchanged ordinary internal pure-Go executable link')\n                link_rows.append({'output':binary,'importcfg':cfg})\n            else:\n                need(args[-1].endswith('/vet.cfg'),'actual vet config argument')\n                path=generated_path(args[-1],work,False)\n                vet_rows.append(vet_config(path,args,work,proofs))\n        elif exe.startswith(work+'/') and exe.endswith('.test'):\n            need(len(binary_runs)==0,'one actual selected test invocation')\n            required={'-test.run='+MODEL['selected']['runRegexp'],'-test.count=1',\n                      '-test.parallel=1','-test.timeout=1m0s','-test.v=test2json'}\n            need(required<=set(args[1:]) and '-test.paniconexit0' in args[1:] and\n                 not any(x.startswith(('-test.bench','-test.fuzz','-test.list')) for x in args[1:]),\n                 'actual generated test keeps original selector/default JSON protocol')\n            for value in args[1:]:\n                need(value in required or value=='-test.paniconexit0' or\n                     value.startswith('-test.testlogfile='+work+'/'),\n                     'no extra test command switch')\n            binary_runs.append(args)\n        else:\n            raise RuntimeError('unexpected reported executable '+exe[:512])\n    need(compiled==go_sources and assembled==asm_sources and\n         len(compiled)==1263 and len(assembled)==60 and\n         len(compile_rows)==len(expected_compile_ids) and\n         {r['id'] for r in compile_rows}==expected_compile_ids,\n         'complete exact active compiled-file set, no missing or expanded source')\n    need(testmain is not None and binary is not None and len(binary_runs)==1 and\n         binary_runs[0][0]==binary and len(link_rows)==1,\n         'same linked/generated/executed test binary')\n    need(any(base_package(r['id'])==PACKAGE and not r['vetxOnly'] for r in vet_rows),\n         'original target default vet ran successfully')\n    main_proof=testmain_proof(testmain,work,proofs)\n    import_records=[import_config(path,work,proofs,linked) for path,linked in sorted(import_paths)]\n    raw=keep_generated(binary,work,proofs)\n    need(len(raw)>=64 and raw[:6]==b'\\x7fELF\\x02\\x01' and\n         struct.unpack_from('<H',raw,18)[0]==183,'actual native aarch64 ELF test executable')\n    phoff=struct.unpack_from('<Q',raw,32)[0];phsize,phnum=struct.unpack_from('<HH',raw,54)\n    need(phsize>=56 and 0<phnum<=128 and phoff+phsize*phnum<=len(raw),'bounded ELF program header table')\n    need(all(struct.unpack_from('<I',raw,phoff+i*phsize)[0]!=3 for i in range(phnum)),\n         'no external interpreter or inferred Cgo runtime acceptance')\n    return {'schema':'pinkha-causal6-actual-build-audit-v1','work':work,\n            'reportedToolCommands':len(commands),'compiledPackages':compile_rows,\n            'compiledGoFiles':len(compiled),'assembledFiles':len(assembled),\n            'metadataGoSourceFiles':len(all_go_sources),\n            'builtinMetadataOnly':[{'id':'unsafe','sourceFiles':sorted(builtin_sources),\n                                    'stillCoveredByFullInputMetadataAudit':True}],\n            'exactCompiledSourceSet':True,'importConfigurations':import_records,\n            'generatedTestMain':main_proof,'vet':vet_rows,'defaultVetPreserved':True,\n            'ignoredAnalyzerBytesQualified':False,'hermeticResolverOrAnalyzerIOClaim':False,\n            'linkedBinary':binary,'actualTestArgv':binary_runs[0],\n            'freshCacheOnly':True,'retainedGeneratedProofs':proofs,'testEvents':events}\n"
+    }
+  ],
+  "ruleCount": 3,
+  "eachOccurrence": 1,
+  "fullForwardAndInverse": true,
+  "unchangedFunctions": [
+    {
+      "name": "need",
+      "bytes": 80,
+      "sha256": "ae151b9b3d1df6ca8a5b3e41cd28a3b36c826318e998307be07e9c4c0ff2edd2"
+    },
+    {
+      "name": "now",
+      "bytes": 125,
+      "sha256": "8ab560be9d7c700c92e5c14cb3910d3d6c8057f73750c3d365a7707ead068c7a"
+    },
+    {
+      "name": "interrupted",
+      "bytes": 106,
+      "sha256": "19013622b0d2727ab62474d6ff7d62bac6c0ebc7b22120c496a99973d17b26a2"
+    },
+    {
+      "name": "identity",
+      "bytes": 176,
+      "sha256": "3cdd388cb3ac1807e89898d4118f1e833ccc4851786bf9d6672925de2a4845f9"
+    },
+    {
+      "name": "canonical",
+      "bytes": 103,
+      "sha256": "9dc36dee929f1dd70ee5e52db3fc93392a966e58ad44823b3acca6a4ff58ef4f"
+    },
+    {
+      "name": "unique",
+      "bytes": 146,
+      "sha256": "f37ec9d637e8379f16cf7deaeeaeb4979ae9367bd5e0913c505968c7e1a4ae48"
+    },
+    {
+      "name": "parse",
+      "bytes": 181,
+      "sha256": "a3aa4fa77fb80e9d6d41b622c03e498a7895041e88c6168eb4e156948d8a22b8"
+    },
+    {
+      "name": "physical",
+      "bytes": 678,
+      "sha256": "1401f112704af21b812aa8fbd28fd72dac506e05a3f46dd198f7a512133acf74"
+    },
+    {
+      "name": "metadata",
+      "bytes": 133,
+      "sha256": "b01410a78a503d32c51a41698d98116fcd69bcf0e3abf3fdcb15307f0b2644cb"
+    },
+    {
+      "name": "absent",
+      "bytes": 117,
+      "sha256": "8ede5f381f41c2c94c02dc589b474df80bd33dcfdd6d2f087c2858cf29292512"
+    },
+    {
+      "name": "read_whole",
+      "bytes": 1321,
+      "sha256": "5f8795fc8c5fa0ba62a836919f0b6d787cd2385fc5cad7db774a6809ca762d54"
+    },
+    {
+      "name": "control",
+      "bytes": 207,
+      "sha256": "376337176f54a699fb650cd894db05c1cf03ed3ffac7d93a588a6310b1e33dba"
+    },
+    {
+      "name": "pin3",
+      "bytes": 78,
+      "sha256": "f71a2d9021ae93be79bb61f9c7db26bdb19f93401c06b2d631af0fe07a6d42a4"
+    },
+    {
+      "name": "owner5",
+      "bytes": 48,
+      "sha256": "c2dd728ef094589400016636a80f41e1e8ccea65a790fac617688aee8d9e98ab"
+    },
+    {
+      "name": "current_parent",
+      "bytes": 65,
+      "sha256": "b258636fab6b771e070e9f9362faa2dbca01bff5a5ffb3672720d6348d604cdd"
+    },
+    {
+      "name": "memory_available",
+      "bytes": 340,
+      "sha256": "86d70c9515ce10dedab1295ddc12e26575263cfa0072f946daad894c2f8c68bb"
+    },
+    {
+      "name": "rss",
+      "bytes": 183,
+      "sha256": "d37e574d17635b95afc4a245f65a1196418c51018b3a4ac3eaece14d23104622"
+    },
+    {
+      "name": "group_rss",
+      "bytes": 1472,
+      "sha256": "631299be1e1ec89675f24c1e7f4fd7fe7071aae738c04d49f124ae193c690012"
+    },
+    {
+      "name": "census",
+      "bytes": 2725,
+      "sha256": "4bf8c687bd4e4a1d925c0a46bd8e931463cd40f9648509e73cd558b1989fb777"
+    },
+    {
+      "name": "root_charge",
+      "bytes": 274,
+      "sha256": "5630b5e9d2425c3af9731005014aca88a104146bfa1653fff95880538feb67d1"
+    },
+    {
+      "name": "resources",
+      "bytes": 2344,
+      "sha256": "b52a90b4e584c171915b50783414994129498fe3688d76dfbf22d63ee63958c0"
+    },
+    {
+      "name": "observe",
+      "bytes": 158,
+      "sha256": "b8b38bcbe5a25a30bd0615fddce101d282da4327204007d0ef54443f61a3dd0d"
+    },
+    {
+      "name": "mkdir_owned",
+      "bytes": 1627,
+      "sha256": "f259c560b615c6c3480138bf8558c4f932cae5ffbdd28fc2ba563ae6aff09542"
+    },
+    {
+      "name": "write_new",
+      "bytes": 2029,
+      "sha256": "e0f23e58ef610283503902e67804981dce9ba776f601cfe35d0346d0fa706d41"
+    },
+    {
+      "name": "save",
+      "bytes": 74,
+      "sha256": "8479352c841b5c0299773d86108558c955be1354d6108478a9fa2bb09a80daed"
+    },
+    {
+      "name": "digest",
+      "bytes": 67,
+      "sha256": "ac3deeb2b55d629d0c6f9f1a5998a407669125b3d433e9ef76789daff7e43c9e"
+    },
+    {
+      "name": "qualify_delta_evidence",
+      "bytes": 7229,
+      "sha256": "741077292e4f069a74c594c81c618358c7cd0e0e443131c0e624b4bee6dd6d8d"
+    },
+    {
+      "name": "capture_admission",
+      "bytes": 5583,
+      "sha256": "313b4268fc9bab59605cf7de93a28be5c224b57d6219e0e372fdbb451427176e"
+    },
+    {
+      "name": "input_metadata_audit",
+      "bytes": 2019,
+      "sha256": "873dc191859550b7f1e72f5ee187499af9dc4d0199dd3822c74861b4299807ce"
+    },
+    {
+      "name": "base_package",
+      "bytes": 114,
+      "sha256": "f0115e0c0d11ccb77f16cf6b544d8da2852935b82b9f5553b1e4c65902b03a47"
+    },
+    {
+      "name": "generated_path",
+      "bytes": 436,
+      "sha256": "aaaa6e7658eb61c73aef160dda0db4d472ae18bb0d170e4273b32a264b261974"
+    },
+    {
+      "name": "generated_read",
+      "bytes": 225,
+      "sha256": "48c6b5beaa7f3f1b59f07d58a449d63efc605bf9ce6a3cc48437bcdd43b24328"
+    },
+    {
+      "name": "keep_generated",
+      "bytes": 451,
+      "sha256": "f437410b53fc461f760f04c640e9b45205d9e02dce76f0fcd1086f9951781d0b"
+    },
+    {
+      "name": "option",
+      "bytes": 352,
+      "sha256": "b1c1aebf244fd8154ad1745cb36ee143dd503c2fcd3caeef224c5d51692ad22a"
+    },
+    {
+      "name": "model_for_sources",
+      "bytes": 357,
+      "sha256": "151f01ae1b05df89b962882cbec0797555505bc93db51ae9ee3bc896a5295938"
+    },
+    {
+      "name": "import_config",
+      "bytes": 2758,
+      "sha256": "e85a89c228f06043211ab9d74138102095c2f10251768616916c9a7918b719ec"
+    },
+    {
+      "name": "testmain_proof",
+      "bytes": 1901,
+      "sha256": "750724aab9cb1a1bd6a5f071bdc9de168148ab01e1b624bea5e41656236775ee"
+    },
+    {
+      "name": "vet_config",
+      "bytes": 2322,
+      "sha256": "29747eb62d9a44304cfe6e7d9227fd11c07af04fb4027f72c5329a9af2cce1e8"
+    },
+    {
+      "name": "parent_mount_check",
+      "bytes": 494,
+      "sha256": "97200d46bd683842240c10c42ceec915d716a63e9968562f518960e28d9764e4"
+    },
+    {
+      "name": "boundary_qualification",
+      "bytes": 6811,
+      "sha256": "cbc9d90d43a0a83da30207d3a9ba0cfde2e8aaf20da1b5858744b13ec3d20497"
+    },
+    {
+      "name": "executed_control_audit",
+      "bytes": 421,
+      "sha256": "532ff4a95781605ba81ecdb48e3fe2019f951cb74c9eafd26730efb8e2089539"
+    },
+    {
+      "name": "final_retention",
+      "bytes": 2507,
+      "sha256": "43326c233f57d4db548687e5fe7add99d2bbb5a5dced85ad9973e4d8d303733d"
+    },
+    {
+      "name": "failure_retention",
+      "bytes": 2096,
+      "sha256": "28b4a60c7e714af092e3d5dff96edc87e59a109f008a09818f4bf60be8ab72ee"
+    },
+    {
+      "name": "main",
+      "bytes": 10744,
+      "sha256": "0ca37a4e79efbfb8f03d33e7ec9a9d9958e9942db3f62f3575c9c4904fab55f4"
+    }
+  ],
+  "newHelpers": [
+    {
+      "name": "admit_global_build_prelude",
+      "bytes": 1772,
+      "sha256": "4d716df1cac3dff2c31a696c97731ce34a757d0e981bfc4cf56aad7de8593910",
+      "wholeHelperSource": {
+        "gitBlob": "94a04f2bc7021aeb531906e6e1c696c084cf7e5d",
+        "bytes": 1943,
+        "sha256": "92aec5a7a9f9b10090b5965164129e3d5ee2c7e9b78dcacb5fba1a0ba2ff0f88"
+      }
+    },
+    {
+      "name": "displayed_source_path",
+      "bytes": 576,
+      "sha256": "dcabd1fe097a6ede49e344fe2e9d4970ed5c39672d486a6b3f42fadd035e9169"
+    }
+  ],
+  "allOutsideThreeFunctionBlocksExact": true,
+  "originalOwnerPathsAndEveryResourceThresholdExact": true,
+  "mainDispatchAuthorized": false,
+  "scope": [
+    "Exact global record representation",
+    "Exact nonempty model variants plus one selected ordinary package",
+    "Printed cwd/source abbreviation and TERM-prefixed actual vet",
+    "Current1264 metadata source rows;1263 compiler inputs plus builtin unsafe",
+    "Every original input remains required; no Cgo, default-vet, selector or resource change"
+  ],
+  "originalFailure": {
+    "gitBlob": "e2fd428f64ff3e3b82a531ab1b6607047852e99c",
+    "bytes": 12029,
+    "sha256": "10af3dd0304d354cf4ab94c5850fe1654329793f94b7f7e59fb9e491520797ce"
+  },
+  "constructionNote": "A prior pure-V8 replacement attempt detected an unescaped JS replacement metasequence before any blob write; final replacements use literal callback strings and complete bidirectional whole-source checks."
+}

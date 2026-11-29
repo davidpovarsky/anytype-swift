@@ -1,0 +1,78 @@
+{
+  "schema": "pinkha-exact-go-global-build-prelude-independent-source-peer-v1",
+  "status": "CLEAR_SCOPED_PURE_PREDICATE_STATE_AND_CALLER_CONTRACT_NOT_EXECUTED",
+  "source": {
+    "gitBlob": "94a04f2bc7021aeb531906e6e1c696c084cf7e5d",
+    "bytes": 1943,
+    "sha256": "92aec5a7a9f9b10090b5965164129e3d5ee2c7e9b78dcacb5fba1a0ba2ff0f88"
+  },
+  "fixtures": {
+    "gitBlob": "5d64cbd6311672ae8983daa6d3742afa11687b8d",
+    "bytes": 18937,
+    "sha256": "0aed26783ebb0421d5309ba3d3bc8801317a13cad2173de3bf0c0d1524f8d29e"
+  },
+  "contract": {
+    "gitBlob": "4c802349fc1ef53e482c57fe30f639b7663773b0",
+    "bytes": 5628,
+    "sha256": "cd2e501724f1e1a078958b9976732bba00d6554d27896bc02b86e6f9130bfe9e"
+  },
+  "wholeOriginalLog": {
+    "gitBlob": "377ab626ab257a52fb392e82cafcd7fbd028dbcf",
+    "bytes": 1317985,
+    "sha256": "cadb7ef3e9c73a8ff8ef2783651a32d76d58b07e7c8436ade59321b6868d8d3d"
+  },
+  "definingSources": {
+    "shell": {
+      "gitBlob": "ffb8f27271d4633d5bcca76923fd0da904cd6ff8",
+      "bytes": 20256,
+      "sha256": "ffc69d476c2cde44a64c26693b2c9aeb42830ac2777f9f538ef268c86d57be2f"
+    },
+    "action": {
+      "gitBlob": "8b3897e215ed57ab303b040a786bc3945c80b505",
+      "bytes": 42515,
+      "sha256": "7e264948cdf181f50560cbb21c95b2c526611923ea2e11d859a60f0962e786ec"
+    },
+    "goTest": {
+      "gitBlob": "2473c243e311599b123fdd358953944c8e48f679",
+      "bytes": 81728,
+      "sha256": "ce0bfdd1686ff4d58fd013848066a27b509d76ada665712fbb2746d101537172"
+    },
+    "installedCaptureQualification": {
+      "gitBlob": "4a77375a808ff76bced33e32364b44d955d49c90",
+      "bytes": 3326,
+      "sha256": "12bdf5e79f9714c4eda816063d69b1ca54773ba0260baf5d86e8d78e3ec1beff"
+    }
+  },
+  "scope": "Independent review of the finite pure predicate, all source fixture preconditions and its mandatory caller contract. No whole causal trace/model/event/job acceptance is performed.",
+  "sourceChecks": [
+    "Whole-read/hash/Git/byte-joined the 1,943-byte helper,18,937-byte fixtures and5,628-byte contract, plus the whole original log and three defining Go source bodies. Read the complete pure helper and all46 fixture records.",
+    "Whole original log377ab6 was independently joined and its first two actual JSON Action objects matched both positive fixture objects exactly: one owned WORK declaration followed by the exact b001 mkdir. This two-object correspondence does not qualify the rest of the original log.",
+    "Read installed action.go NewBuilder's actual GOTMPDIR temporary-directory creation and BackgroundShell WORK emission. Read shell.go NewShell/BackgroundShell/pkg/Printf plus Mkdir and ShowCmd. A background shell has no Action, passes nil package to its printer and abbreviates the displayed work path. Read test.go's actual BackgroundShell().Mkdir(testDir) before _testmain generation.",
+    "The predicate requires exact Python int types for ordinal/completed, completed only0or1 and ordinal==completed+1. Bool/float/reordered/repeated/third/late invocations cannot pass those gates.",
+    "Each accepted event has exactly ImportPath/Action/Output, empty ImportPath, exact build-output action and string Output. Extra test/package/failure/time keys, missing keys, nonempty/null package and changed action/output types refuse.",
+    "The first state requires work=None and fullmatch of WORK=<re.escape(caller fixed canonical parent)>/go-build<ASCIIdecimal> plus exactly one LF. The return owns a new immutable path string. Parent syntax is bounded and rejects relative, empty/dot/dotdot components, backslash and NUL; actual path ownership remains with the caller.",
+    "The second state requires the prior returned work to match the same exact parent pattern and Output to equal mkdir -p $WORK/b001/ plus exactly one LF. It returns state2 with the same work. Alternate directories/switches/expansion, CRLF, missing/extra lines and absent/foreign prior work are refused.",
+    "All46 cases were traced in source:2 originals reach their declared positive branches and44 negatives reach the declared key/type/state/path/text refusals. They were not executed in Python or represented as runtime test passes.",
+    "The helper imports only re, performs no I/O/process/environment mutation, and returns immutable state. Its need body also exactly matches the retained native56 ledger helper, allowing literal reuse without a different exception contract."
+  ],
+  "mandatoryCallerBoundary": [
+    "Increment ordinal for every parsed original JSON Action object before deciding its package branch; no prefilter may manufacture an initial ordinal.",
+    "Invoke only for empty ImportPath and preserve the exact accepted Output lines in the full bounded build trace. Require state2 before every nonempty package event and at end; a third empty event must refuse.",
+    "Preserve the whole nonempty Package/ImportPath string membership in independently admitted exact module-context variants plus the explicitly selected ordinary package. No variant-suffix stripping or unrelated package admission.",
+    "Retain original raw-byte/physical-line/JSON-count/trace/deadline caps before invoking or appending. The standalone predicate does not establish a complete-log allocation budget.",
+    "Bind WORK to the original owned command's GOTMPDIR, subsequent actual generated-file/trace audit and physical source/tool/resource/owner observations. An accepted string is not a filesystem or runtime authority.",
+    "Retain the exact selected run/pass/package/failure/skip/concurrency rules and full current compiler/vet/importcfg/ELF/cache audit. This helper only handles the two explicit global setup records."
+  ],
+  "preservedLimits": {
+    "originalCausalJobRemainsFailed": true,
+    "originalGlobalEventParserFailurePreserved": true,
+    "historicalNative56LedgerSource": "6d692bb1970d033d5da79870138bfeff85f5ed10",
+    "historicalNative56Peer": "cdeed700127f5384e5f036e7168e403019ddc1aa",
+    "native56LedgerNotYetChangedByThisPeer": true,
+    "causalFullTraceCwdTermUnsafeModelCorrectionSeparate": true,
+    "noPythonParseImportOrExecution": true,
+    "noHostOperation": true,
+    "noGoOrTestReplay": true,
+    "noStandaloneRuntimeAcceptance": true
+  }
+}

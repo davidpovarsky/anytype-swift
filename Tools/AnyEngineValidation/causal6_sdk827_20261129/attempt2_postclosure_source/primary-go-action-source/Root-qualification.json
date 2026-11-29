@@ -1,0 +1,111 @@
+{
+  "schema": "pinkha-root-installed-go-shell-action-source-read-qualification-v1",
+  "scope": "Two defining installed Go sources, not Go/build/test execution",
+  "originalActual": {
+    "tool": "sentinel_script_run",
+    "durationSeconds": 0.06,
+    "returnCode": 0,
+    "children": 0,
+    "targetWrites": 0,
+    "payloadBytes": 62771,
+    "allOwnedDescriptorsClosed": true
+  },
+  "sourceReader": {
+    "donorGit": "494b149b4367fa81a4cac5aca2aab33f4e937690",
+    "delta": "SPECS-only two exact work/shell.go and work/action.go locators; complete inverse and all helper/cap/deadline bodies unchanged",
+    "rootOwner": [
+      "2064",
+      "4718596",
+      "17917",
+      "1001",
+      "1002"
+    ]
+  },
+  "sources": [
+    {
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/cmd/go/internal/work/shell.go",
+      "gitBlob": "ffb8f27271d4633d5bcca76923fd0da904cd6ff8",
+      "bytes": 20256,
+      "sha256": "ffc69d476c2cde44a64c26693b2c9aeb42830ac2777f9f538ef268c86d57be2f",
+      "fullMetadata11": [
+        "2064",
+        "4720978",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "20256",
+        "40",
+        "1795620308689880203",
+        "1793651780000000000",
+        "1795390905756910337"
+      ],
+      "beforeOpenAfterFinalEqual": true
+    },
+    {
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/cmd/go/internal/work/action.go",
+      "gitBlob": "8b3897e215ed57ab303b040a786bc3945c80b505",
+      "bytes": 42515,
+      "sha256": "7e264948cdf181f50560cbb21c95b2c526611923ea2e11d859a60f0962e786ec",
+      "fullMetadata11": [
+        "2064",
+        "4720966",
+        "33188",
+        "1001",
+        "1002",
+        "1",
+        "42515",
+        "88",
+        "1795620308682880162",
+        "1793651780000000000",
+        "1795390905752465511"
+      ],
+      "beforeOpenAfterFinalEqual": true
+    }
+  ],
+  "members": [
+    {
+      "path": "reader.py",
+      "gitBlob": "33e74072de2c2aee3cccea780fcc6a3be3498bc5",
+      "bytes": 6215,
+      "sha256": "5d385b5261a582e1f9d2faa7a37faa165535286dc83b667f731d00348038bbb5"
+    },
+    {
+      "path": "original-tool.json",
+      "gitBlob": "b4847f00561f70ff4a16891d7a6650322b50b9e2",
+      "bytes": 28982,
+      "sha256": "b170f520072a4a18f2e7aea8d1a84be4587c484b5e3adef659ddee200120b3c5"
+    },
+    {
+      "path": "original-stdout.json",
+      "gitBlob": "daaf27947d0f09375ab9d6379a614930d7705d2c",
+      "bytes": 28578,
+      "sha256": "87a7387e806cbc5a6c806e9d712257d91062f786e3ae44cb820b44f3617075ae"
+    },
+    {
+      "path": "decoded-capture.json",
+      "gitBlob": "4358e106c03e5195bceec96ed9eae92f986a4a23",
+      "bytes": 73014,
+      "sha256": "b8ac4c4f4608bd7c9368e91ae3eead2f22aa5d8a27b2b0d0f3c952a42f7f9e38"
+    },
+    {
+      "path": "shell.go",
+      "gitBlob": "ffb8f27271d4633d5bcca76923fd0da904cd6ff8",
+      "bytes": 20256,
+      "sha256": "ffc69d476c2cde44a64c26693b2c9aeb42830ac2777f9f538ef268c86d57be2f"
+    },
+    {
+      "path": "action.go",
+      "gitBlob": "8b3897e215ed57ab303b040a786bc3945c80b505",
+      "bytes": 42515,
+      "sha256": "7e264948cdf181f50560cbb21c95b2c526611923ea2e11d859a60f0962e786ec"
+    }
+  ],
+  "wholeGitReadbacks": 6,
+  "notClaimed": [
+    "Causal6 controller success",
+    "Build/vet/source closure accepted",
+    "Unsafe exemption accepted",
+    "Any tests reexecuted"
+  ]
+}

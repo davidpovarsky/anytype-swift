@@ -1,0 +1,345 @@
+{
+  "schema": "pinkha-c-independent-causal6-trace-representation-peer-v1",
+  "status": "SOURCE_CLEAR_SCOPED_NO_RUNTIME_OR_POSTHOC_ACCEPTANCE",
+  "reviewer": "C /root/migration",
+  "date": "2026-11-29",
+  "source": {
+    "gitBlob": "01c2f0c600d12a759485dc4387806639da6ea94f",
+    "bytes": 85155,
+    "sha256": "f3c5ea9edcc67c6e82818c52069170969a59e1ce652ef30004e62b19a7b1198e"
+  },
+  "predecessor": {
+    "gitBlob": "3c380e993b0df371ca15ab0870a0d1f32bf4a769",
+    "bytes": 79761,
+    "sha256": "60c48bae055225b371897123b4c91bad7361954d33185b9b63f60f0ceafaf4ff"
+  },
+  "inverse": {
+    "gitBlob": "de2b8205639cde9f56639a65746135724a64cae8",
+    "bytes": 40215,
+    "sha256": "44a0202ac5708b78462197146c47ab0951a585eded876e97296813e8d9134bac"
+  },
+  "scope": [
+    "Only the three complete parser/trace/audit replacement blocks and their two embedded helper functions.",
+    "Reuse the unchanged source/input/default-vet/selected-test/resource obligations; no re-review of dispatcher/owner/runtime.",
+    "Current model arithmetic and the defining ShowCmd and builtin-package semantics. Actual original logs, process closure and any separate postclosure procedure remain Root/N obligations."
+  ],
+  "checks": {
+    "wholeCurrentAndDonorBytesSHAAndGitJoined": true,
+    "threeUniqueLiteralRulesAppliedForward": true,
+    "threeRulesReverseToExactPredecessor": true,
+    "allOutsideReplacementBlocksExact": true,
+    "unchangedBlocks": 44,
+    "unchangedBlocksNote": "43 complete function blocks and the retained main-through-bootstrap/entry tail are exact; donor proof groups that final whole tail under main.",
+    "purePreludeWholeFunctionEquals94a04": true
+  },
+  "definingSources": [
+    {
+      "gitBlob": "94a04f2bc7021aeb531906e6e1c696c084cf7e5d",
+      "bytes": 1943,
+      "sha256": "92aec5a7a9f9b10090b5965164129e3d5ee2c7e9b78dcacb5fba1a0ba2ff0f88",
+      "meaning": "Exact closed two-event global prelude helper. Fixture execution is not performed by this peer."
+    },
+    {
+      "gitBlob": "ffb8f27271d4633d5bcca76923fd0da904cd6ff8",
+      "bytes": 20256,
+      "sha256": "ffc69d476c2cde44a64c26693b2c9aeb42830ac2777f9f538ef268c86d57be2f",
+      "meaning": "Actual Go Shell.ShowCmd prints cwd transitions, replaces current directory at token beginnings with dot, and substitutes owned WORK."
+    },
+    {
+      "gitBlob": "8b3897e215ed57ab303b040a786bc3945c80b505",
+      "bytes": 42515,
+      "sha256": "7e264948cdf181f50560cbb21c95b2c526611923ea2e11d859a60f0962e786ec",
+      "meaning": "Only standard builtin/unsafe returns a built-in package with no build actor."
+    },
+    {
+      "gitBlob": "5bdd04fb7bff81e337db95ee66bb4ae7d518b9d0",
+      "bytes": 852857,
+      "sha256": "6ad526a0176d15f045bd3e3c9679545b7fc36b9b20ada37d7f9d3f0d6de0775d"
+    }
+  ],
+  "parseFindings": [
+    "Empty package is accepted only by the exact helper at JSON Action ordinals1/2. The admitted shapes are literal WORK=<independently fixed GOTMPDIR>/go-build[digits] plus LF, then literal mkdir -p $WORK/b001/ plus LF.",
+    "No normalization, alternate global line, third/reordered/repeated global event, extra event member or non-build-output action is admitted by that helper. Completion2 is mandatory before each ordinary event and at end.",
+    "Both Package and ImportPath together are refused. Nonempty identities use exact frozen model variants plus the one selected ordinary package; the former suffix-stripping acceptance is not used here.",
+    "Existing six run/pass identities, no child/old method, one package start/PASS, no fail/skip/pause/cont/build-fail or FailedBuild remain mandatory. Existing line/event/log bounds remain."
+  ],
+  "traceFindings": [
+    "The printed cwd starts at the fixed source root and changes only through a closed cd record to source/model directories. cd dot means the original command cwd. The displayed_source_path helper accepts a canonical absolute path or the actual ./ abbreviation, with no parent traversal, backslash or NUL.",
+    "Every compiled and assembled source is resolved against that explicit printed cwd, then joined to an exact model source row. Assembly additionally joins package, directory and file subset, closing ambiguous source attribution.",
+    "TERM= is included in the recognized command prefix alongside the already-admitted GOROOT=/TERM= assignment grammar. It exposes actual vet commands to the existing exact vet.cfg, source/module/default-flag checks; it does not execute a shell or add a tool.",
+    "Printed internal mkdir/cp/rm/pack/buildid and config output retain their original interpretation and bounds. These records are evidence of Go's own operations, not independently dispatched commands."
+  ],
+  "compiledModel": {
+    "model": {
+      "gitBlob": "5bdd04fb7bff81e337db95ee66bb4ae7d518b9d0",
+      "bytes": 852857,
+      "sha256": "6ad526a0176d15f045bd3e3c9679545b7fc36b9b20ada37d7f9d3f0d6de0775d"
+    },
+    "packages": 191,
+    "allGoSourceFiles": 1264,
+    "builtin": {
+      "id": "unsafe",
+      "baseImportPath": "unsafe",
+      "metadataSHA256": "67175b0703fd482ae8516ad80b0a39bfc176e54093503a44054dd388ef70a386",
+      "metadataOrigin": "retained594",
+      "dir": "/mnt/development/toolchains/go1.27.4/go/src/unsafe",
+      "standard": true,
+      "generatedTestMain": false,
+      "goFiles": [
+        "/mnt/development/toolchains/go1.27.4/go/src/unsafe/unsafe.go"
+      ],
+      "sFiles": [],
+      "hFiles": [],
+      "ignoredFiles": [],
+      "module": null,
+      "cgoFiles": [],
+      "externalToolFiles": []
+    },
+    "activeCompilerFiles": 1263,
+    "assemblerFiles": 60,
+    "expectedCompilerRows": 189
+  },
+  "compiledFindings": [
+    "The exception is closed to exactly one standard model row named unsafe at GOROOT/src/unsafe with exactly unsafe.go, and no assembly/Cgo/external-tool inputs. That file remains in full input admission and lifetime metadata checks.",
+    "All1,264 Go metadata input files remain required. Removing only the standard compiler builtin leaves1,263 actual compiler input files. All60 assembly inputs remain required.",
+    "Exactly189 non-generated/non-unsafe model compilation rows must appear exactly once by ID, plus the separately required generated testmain/link/test-binary joins. No arbitrary missing compile is excused.",
+    "These complete-coverage assertions remain specific to the causal fresh-cache experiment. The journal normal-cache-hit route must retain its separate observed-subset policy; this peer supplies no journal runtime acceptance."
+  ],
+  "unchangedBlocks": [
+    {
+      "name": "need",
+      "bytes": 80,
+      "sha256": "ae151b9b3d1df6ca8a5b3e41cd28a3b36c826318e998307be07e9c4c0ff2edd2"
+    },
+    {
+      "name": "now",
+      "bytes": 125,
+      "sha256": "8ab560be9d7c700c92e5c14cb3910d3d6c8057f73750c3d365a7707ead068c7a"
+    },
+    {
+      "name": "interrupted",
+      "bytes": 106,
+      "sha256": "19013622b0d2727ab62474d6ff7d62bac6c0ebc7b22120c496a99973d17b26a2"
+    },
+    {
+      "name": "identity",
+      "bytes": 176,
+      "sha256": "3cdd388cb3ac1807e89898d4118f1e833ccc4851786bf9d6672925de2a4845f9"
+    },
+    {
+      "name": "canonical",
+      "bytes": 103,
+      "sha256": "9dc36dee929f1dd70ee5e52db3fc93392a966e58ad44823b3acca6a4ff58ef4f"
+    },
+    {
+      "name": "unique",
+      "bytes": 146,
+      "sha256": "f37ec9d637e8379f16cf7deaeeaeb4979ae9367bd5e0913c505968c7e1a4ae48"
+    },
+    {
+      "name": "parse",
+      "bytes": 181,
+      "sha256": "a3aa4fa77fb80e9d6d41b622c03e498a7895041e88c6168eb4e156948d8a22b8"
+    },
+    {
+      "name": "physical",
+      "bytes": 678,
+      "sha256": "1401f112704af21b812aa8fbd28fd72dac506e05a3f46dd198f7a512133acf74"
+    },
+    {
+      "name": "metadata",
+      "bytes": 133,
+      "sha256": "b01410a78a503d32c51a41698d98116fcd69bcf0e3abf3fdcb15307f0b2644cb"
+    },
+    {
+      "name": "absent",
+      "bytes": 117,
+      "sha256": "8ede5f381f41c2c94c02dc589b474df80bd33dcfdd6d2f087c2858cf29292512"
+    },
+    {
+      "name": "read_whole",
+      "bytes": 1321,
+      "sha256": "5f8795fc8c5fa0ba62a836919f0b6d787cd2385fc5cad7db774a6809ca762d54"
+    },
+    {
+      "name": "control",
+      "bytes": 207,
+      "sha256": "376337176f54a699fb650cd894db05c1cf03ed3ffac7d93a588a6310b1e33dba"
+    },
+    {
+      "name": "pin3",
+      "bytes": 78,
+      "sha256": "f71a2d9021ae93be79bb61f9c7db26bdb19f93401c06b2d631af0fe07a6d42a4"
+    },
+    {
+      "name": "owner5",
+      "bytes": 48,
+      "sha256": "c2dd728ef094589400016636a80f41e1e8ccea65a790fac617688aee8d9e98ab"
+    },
+    {
+      "name": "current_parent",
+      "bytes": 65,
+      "sha256": "b258636fab6b771e070e9f9362faa2dbca01bff5a5ffb3672720d6348d604cdd"
+    },
+    {
+      "name": "memory_available",
+      "bytes": 340,
+      "sha256": "86d70c9515ce10dedab1295ddc12e26575263cfa0072f946daad894c2f8c68bb"
+    },
+    {
+      "name": "rss",
+      "bytes": 183,
+      "sha256": "d37e574d17635b95afc4a245f65a1196418c51018b3a4ac3eaece14d23104622"
+    },
+    {
+      "name": "group_rss",
+      "bytes": 1472,
+      "sha256": "631299be1e1ec89675f24c1e7f4fd7fe7071aae738c04d49f124ae193c690012"
+    },
+    {
+      "name": "census",
+      "bytes": 2725,
+      "sha256": "4bf8c687bd4e4a1d925c0a46bd8e931463cd40f9648509e73cd558b1989fb777"
+    },
+    {
+      "name": "root_charge",
+      "bytes": 274,
+      "sha256": "5630b5e9d2425c3af9731005014aca88a104146bfa1653fff95880538feb67d1"
+    },
+    {
+      "name": "resources",
+      "bytes": 2344,
+      "sha256": "b52a90b4e584c171915b50783414994129498fe3688d76dfbf22d63ee63958c0"
+    },
+    {
+      "name": "observe",
+      "bytes": 158,
+      "sha256": "b8b38bcbe5a25a30bd0615fddce101d282da4327204007d0ef54443f61a3dd0d"
+    },
+    {
+      "name": "mkdir_owned",
+      "bytes": 1627,
+      "sha256": "f259c560b615c6c3480138bf8558c4f932cae5ffbdd28fc2ba563ae6aff09542"
+    },
+    {
+      "name": "write_new",
+      "bytes": 2029,
+      "sha256": "e0f23e58ef610283503902e67804981dce9ba776f601cfe35d0346d0fa706d41"
+    },
+    {
+      "name": "save",
+      "bytes": 74,
+      "sha256": "8479352c841b5c0299773d86108558c955be1354d6108478a9fa2bb09a80daed"
+    },
+    {
+      "name": "digest",
+      "bytes": 67,
+      "sha256": "ac3deeb2b55d629d0c6f9f1a5998a407669125b3d433e9ef76789daff7e43c9e"
+    },
+    {
+      "name": "qualify_delta_evidence",
+      "bytes": 7229,
+      "sha256": "741077292e4f069a74c594c81c618358c7cd0e0e443131c0e624b4bee6dd6d8d"
+    },
+    {
+      "name": "capture_admission",
+      "bytes": 5583,
+      "sha256": "313b4268fc9bab59605cf7de93a28be5c224b57d6219e0e372fdbb451427176e"
+    },
+    {
+      "name": "input_metadata_audit",
+      "bytes": 2019,
+      "sha256": "873dc191859550b7f1e72f5ee187499af9dc4d0199dd3822c74861b4299807ce"
+    },
+    {
+      "name": "base_package",
+      "bytes": 114,
+      "sha256": "f0115e0c0d11ccb77f16cf6b544d8da2852935b82b9f5553b1e4c65902b03a47"
+    },
+    {
+      "name": "generated_path",
+      "bytes": 436,
+      "sha256": "aaaa6e7658eb61c73aef160dda0db4d472ae18bb0d170e4273b32a264b261974"
+    },
+    {
+      "name": "generated_read",
+      "bytes": 225,
+      "sha256": "48c6b5beaa7f3f1b59f07d58a449d63efc605bf9ce6a3cc48437bcdd43b24328"
+    },
+    {
+      "name": "keep_generated",
+      "bytes": 451,
+      "sha256": "f437410b53fc461f760f04c640e9b45205d9e02dce76f0fcd1086f9951781d0b"
+    },
+    {
+      "name": "option",
+      "bytes": 352,
+      "sha256": "b1c1aebf244fd8154ad1745cb36ee143dd503c2fcd3caeef224c5d51692ad22a"
+    },
+    {
+      "name": "model_for_sources",
+      "bytes": 357,
+      "sha256": "151f01ae1b05df89b962882cbec0797555505bc93db51ae9ee3bc896a5295938"
+    },
+    {
+      "name": "import_config",
+      "bytes": 2758,
+      "sha256": "e85a89c228f06043211ab9d74138102095c2f10251768616916c9a7918b719ec"
+    },
+    {
+      "name": "testmain_proof",
+      "bytes": 1901,
+      "sha256": "750724aab9cb1a1bd6a5f071bdc9de168148ab01e1b624bea5e41656236775ee"
+    },
+    {
+      "name": "vet_config",
+      "bytes": 2322,
+      "sha256": "29747eb62d9a44304cfe6e7d9227fd11c07af04fb4027f72c5329a9af2cce1e8"
+    },
+    {
+      "name": "parent_mount_check",
+      "bytes": 494,
+      "sha256": "97200d46bd683842240c10c42ceec915d716a63e9968562f518960e28d9764e4"
+    },
+    {
+      "name": "boundary_qualification",
+      "bytes": 6811,
+      "sha256": "cbc9d90d43a0a83da30207d3a9ba0cfde2e8aaf20da1b5858744b13ec3d20497"
+    },
+    {
+      "name": "executed_control_audit",
+      "bytes": 421,
+      "sha256": "532ff4a95781605ba81ecdb48e3fe2019f951cb74c9eafd26730efb8e2089539"
+    },
+    {
+      "name": "final_retention",
+      "bytes": 2507,
+      "sha256": "43326c233f57d4db548687e5fe7add99d2bbb5a5dced85ad9973e4d8d303733d"
+    },
+    {
+      "name": "failure_retention",
+      "bytes": 2096,
+      "sha256": "28b4a60c7e714af092e3d5dff96edc87e59a109f008a09818f4bf60be8ab72ee"
+    },
+    {
+      "name": "main",
+      "bytes": 10744,
+      "sha256": "0ca37a4e79efbfb8f03d33e7ec9a9d9958e9942db3f62f3575c9c4904fab55f4"
+    }
+  ],
+  "limitations": {
+    "pythonParsing": false,
+    "projectImport": false,
+    "hostCalls": 0,
+    "compilerRuns": 0,
+    "testRuns": 0,
+    "originalFailureRewritten": false,
+    "sourceMutation": false,
+    "actualLogAudit": false,
+    "postclosureQualification": false,
+    "mainDispatchAuthorized": false,
+    "resourceGateChange": false,
+    "actualInputOrTestCredit": false
+  },
+  "conclusion": "No concrete defect found in the bounded source-representation correction. Root must separately qualify the retained original run and any new postclosure tool, without replaying the six tests or converting the original controller failure into a fictitious successful original job."
+}

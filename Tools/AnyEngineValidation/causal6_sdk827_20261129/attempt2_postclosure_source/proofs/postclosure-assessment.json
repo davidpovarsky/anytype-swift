@@ -1,0 +1,260 @@
+{
+  "schema": "pinkha-causal6-attempt2-retained-trace-analysis-and-postclosure-proposal-v1",
+  "status": "SOURCE_CORRECTION_AND_PROPOSED_SEPARATE_AUDIT_ORIGINAL_CONTROLLER_FAILED",
+  "original": {
+    "parent": {
+      "gitBlob": "3c380e993b0df371ca15ab0870a0d1f32bf4a769",
+      "bytes": 79761,
+      "sha256": "60c48bae055225b371897123b4c91bad7361954d33185b9b63f60f0ceafaf4ff"
+    },
+    "job": {
+      "gitBlob": "cf40f84ca4675560c17211b872d070a5568f1d53",
+      "bytes": 1190,
+      "sha256": "abda81f1005e08e05daf180ec5159af74318235050005daaf263bbab02236acc"
+    },
+    "stdout": {
+      "gitBlob": "d59bbdea2a03f884f979dbdda4625a205f388b13",
+      "bytes": 653,
+      "sha256": "b025d2710f95c06661c20a3cf52665eee874cceececf3f8001a9ad25ae793c1d"
+    },
+    "log": {
+      "gitBlob": "377ab626ab257a52fb392e82cafcd7fbd028dbcf",
+      "bytes": 1317985,
+      "sha256": "cadb7ef3e9c73a8ff8ef2783651a32d76d58b07e7c8436ade59321b6868d8d3d"
+    },
+    "rootQualification": {
+      "gitBlob": "e2fd428f64ff3e3b82a531ab1b6607047852e99c",
+      "bytes": 12029,
+      "sha256": "10af3dd0304d354cf4ab94c5850fe1654329793f94b7f7e59fb9e491520797ce"
+    },
+    "publishedSource": "b9776ae564df3f63db8b7c83a3745ed43ba36be7",
+    "publishedEvidence": "e3a057d0aa2fcc61b807a31b3a052a1cf9276eb0"
+  },
+  "correctedAuditSource": {
+    "gitBlob": "01c2f0c600d12a759485dc4387806639da6ea94f",
+    "bytes": 85155,
+    "sha256": "f3c5ea9edcc67c6e82818c52069170969a59e1ce652ef30004e62b19a7b1198e"
+  },
+  "completeInverse": {
+    "gitBlob": "de2b8205639cde9f56639a65746135724a64cae8",
+    "bytes": 40215,
+    "sha256": "44a0202ac5708b78462197146c47ab0951a585eded876e97296813e8d9134bac"
+  },
+  "sharedPrelude": {
+    "source": {
+      "gitBlob": "94a04f2bc7021aeb531906e6e1c696c084cf7e5d",
+      "bytes": 1943,
+      "sha256": "92aec5a7a9f9b10090b5965164129e3d5ee2c7e9b78dcacb5fba1a0ba2ff0f88"
+    },
+    "fixtures": {
+      "gitBlob": "5d64cbd6311672ae8983daa6d3742afa11687b8d",
+      "bytes": 18937,
+      "sha256": "0aed26783ebb0421d5309ba3d3bc8801317a13cad2173de3bf0c0d1524f8d29e"
+    },
+    "contract": {
+      "gitBlob": "4c802349fc1ef53e482c57fe30f639b7663773b0",
+      "bytes": 5628,
+      "sha256": "cd2e501724f1e1a078958b9976732bba00d6554d27896bc02b86e6f9130bfe9e"
+    },
+    "EPeer": {
+      "gitBlob": "b9638692d4a4336d95f886d961b659e06fb19e1f",
+      "bytes": 6178,
+      "sha256": "861e0b6e3e1074da982ee6df28f6c7f1bbe41ad195a6ab77e5fe3eb331bc2643"
+    }
+  },
+  "correctionPeer": {
+    "gitBlob": "33dac9698d2e2b09c1c719b62de8f6a87ecb00c0",
+    "bytes": 13587,
+    "sha256": "ea2bd4ac825568e002412c8c738c553fcf187a11adeb6050aa1e73a1fe73a6ff"
+  },
+  "definingSources": {
+    "workShell": {
+      "gitBlob": "ffb8f27271d4633d5bcca76923fd0da904cd6ff8",
+      "bytes": 20256,
+      "sha256": "ffc69d476c2cde44a64c26693b2c9aeb42830ac2777f9f538ef268c86d57be2f"
+    },
+    "workAction": {
+      "gitBlob": "8b3897e215ed57ab303b040a786bc3945c80b505",
+      "bytes": 42515,
+      "sha256": "7e264948cdf181f50560cbb21c95b2c526611923ea2e11d859a60f0962e786ec"
+    },
+    "workGC": {
+      "gitBlob": "83d971ca21ad528cac162aad5c9fa823f2edc802",
+      "bytes": 25133,
+      "sha256": "769c91042718a0a1899f16b7c43338641b743b122942dcdb707124571bc9c4fb"
+    },
+    "workExec": {
+      "gitBlob": "a1647e56a4a681919fa8acf37dea1bce56371c6b",
+      "bytes": 116116,
+      "sha256": "2fb323edc6a7643afd74aa757b01e528f6da4857de5984e8e1e66c461b29b534"
+    },
+    "goTest": {
+      "gitBlob": "2473c243e311599b123fdd358953944c8e48f679",
+      "bytes": 81728,
+      "sha256": "ce0bfdd1686ff4d58fd013848066a27b509d76ada665712fbb2746d101537172"
+    },
+    "goLoadTest": {
+      "gitBlob": "8453cb2dc020b11efda7993355f64ed2db4b2863",
+      "bytes": 27414,
+      "sha256": "390bda50ce1c632b32cca052b58c85f74054f4bec1ba4c68832eca440059f6d8"
+    },
+    "shellActionReadQualification": {
+      "gitBlob": "4a77375a808ff76bced33e32364b44d955d49c90",
+      "bytes": 3326,
+      "sha256": "12bdf5e79f9714c4eda816063d69b1ca54773ba0260baf5d86e8d78e3ec1beff"
+    }
+  },
+  "finiteFindings": [
+    {
+      "kind": "Global background prelude",
+      "originalPredicate": "Every JSON Action event must have a model base package.",
+      "actual": "First two exact Action records have empty ImportPath: one owned WORK declaration and one b001 mkdir.",
+      "correction": "Closed two-record state machine at ordinals1/2; require completed pair before every nonempty event/end; retain both trace lines."
+    },
+    {
+      "kind": "Nonempty exact variant membership",
+      "originalPredicate": "base_package(package) in MODEL_PACKAGES",
+      "actual": "Current model has191 exact identities, including structural ForTest variant; test events name the selected ordinary structural package.",
+      "correction": "Require exact model identity or the one explicitly selected ordinary target; no suffix erasure for event membership."
+    },
+    {
+      "kind": "Displayed source paths",
+      "originalPredicate": "Discard cd and compare printed source arguments directly with absolute model paths.",
+      "actual": "All43 SDK source arguments and assembly arguments use ShowCmd ./ abbreviation under emitted directory transitions.",
+      "correction": "Keep exact admitted displayed cwd, treat printed cd . as original Go cwd from the actual shell implementation, and resolve only canonical ./ source arguments before unchanged absolute membership/model checks."
+    },
+    {
+      "kind": "Default vet trace prefix",
+      "originalPredicate": "Initial accepted line-prefix list excludes TERM= even though the later assignment parser allows TERM.",
+      "actual": "176 real vet invocations begin TERM='dumb'; target uses exact default vet flags with VetxOnly false.",
+      "correction": "Admit TERM= to the initial finite command parser; keep all actual vet config/module/source/ignored-list/default-flag checks."
+    },
+    {
+      "kind": "Metadata versus compilable sources",
+      "originalPredicate": "Current source model includes1264 Go files but audit still requires1257 compiled files and every metadata Go row to compile.",
+      "actual": "Pinned action.go excludes standard unsafe/builtin from compilation. Current model has exactly one such row, unsafe/unsafe.go;189 nongenerated package compilations cover1263 source files.",
+      "correction": "Keep unsafe.go in the2141 full input audit. Explicitly require the exact standard unsafe metadata-only row and all1263 other Go files, all60 assembly files and all189 package compilation rows."
+    }
+  ],
+  "pureRetainedLogAnalysis": {
+    "scope": "Pure V8 reconstruction from the complete original log and pinned current model; no Python/Go execution, generated-file read or runtime acceptance.",
+    "jsonActionRecords": 1791,
+    "globalEmptyImportRecords": 2,
+    "nonemptyAdmittedRecords": 1789,
+    "exactEventIdentities": 192,
+    "commands": 460,
+    "compileCommands": 190,
+    "nonGeneratedCompileRows": 189,
+    "generatedTestMainCompilations": 1,
+    "assemblerCommands": 92,
+    "compiledGoFiles": 1263,
+    "admittedMetadataGoFiles": 1264,
+    "metadataOnlyBuiltins": [
+      "unsafe"
+    ],
+    "assemblyFiles": 60,
+    "expandedGoFiles": 0,
+    "missingCompilableGoFiles": 0,
+    "expandedAssemblyFiles": 0,
+    "missingAssemblyFiles": 0,
+    "vetCommands": 176,
+    "targetDefaultVetConfig": "b132/vet.cfg",
+    "targetVetxOnly": false,
+    "links": 1,
+    "testBinaryInvocations": 1,
+    "printedVetConfigsStructurallyJoined": 176,
+    "printedImportConfigsStructurallyJoined": 162,
+    "allPrintedConfigProjectionFindings": [],
+    "selectedRuns": 6,
+    "selectedPasses": 6,
+    "packagePasses": 1,
+    "children": 0,
+    "failedOrSkipped": 0,
+    "initialNonJSONDiagnostic": "Go telemetry child attempt was denied; original log retains the diagnostic. It is not a successful additional child or source/test acceptance."
+  },
+  "remainingFiniteEvidence": {
+    "work": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265",
+    "roles": {
+      "importcfg": 191,
+      "vet": 176,
+      "asmhdr": 32,
+      "symabis": 32,
+      "compileOutputs": 190,
+      "asmOutputs": 92,
+      "testmain": 1,
+      "binary": 1
+    },
+    "distinctDerivedMetadataPaths": 683,
+    "requiredWholeReads": 401,
+    "retainedBuildProofFiles": 369,
+    "derivePathsOnlyFromPinnedOriginalTrace": true,
+    "neededChecks": [
+      "Read the exact191 actual importcfg files,176 vet cfg files,32 generated assembly headers,one _testmain.go andone linked test binary through NOFOLLOW/NOATIME/full11 before/open/after/final joins.",
+      "Join every import archive/assembly/output locator to the original owned work/cache, ordinary root-owned single-link identity and finite current ownership census; do not compile or read cache payloads merely to populate an inventory.",
+      "Check the complete generated21-declaration test-main template, exact six selectors, linked/invoked binary identity, aarch64 ELF and absence of an external interpreter.",
+      "Perform the skipped complete2141 input/root/header/control metadata audit now and again through final retention; preserve all original source/control bytes and physical names.",
+      "Join original failed job, exact stdout, f9 started/result, request and READY without probing old numeric PIDs; validate original ordinary Python/library execution atime policy separately.",
+      "Retain exact generated proof bodies in a new exclusively created evidence namespace and fully read them back before a separately qualified final stdout."
+    ],
+    "notYetKnown": [
+      "Current generated-file metadata/whole bytes after original completion",
+      "Fresh2141 after-run full11 equality",
+      "Current resources and new evidence allocation",
+      "Successful postclosure qualifier original job and final retention"
+    ]
+  },
+  "proposedNewOwner": {
+    "decision": "Feasible candidate for independent Root review; no postclosure host grant or success is inferred.",
+    "fixedProposedOutput": "/var/lib/pinkha-w1-causal6-component-20261129-attempt2-postclosure1",
+    "freshOutputRequired": true,
+    "originalAttempt2PathsReadOnly": true,
+    "processes": 0,
+    "goExecutions": 0,
+    "testExecutions": 0,
+    "networkCalls": 0,
+    "sourceOrCacheMutations": 0,
+    "oldPIDProbes": 0,
+    "deadlineProposal": {
+      "workSeconds": 90,
+      "finalSeconds": 30,
+      "outerSeconds": 150,
+      "scope": "A distinct postclosure audit budget; never reset or rewrite the original600/660/700 runtime deadlines."
+    },
+    "resourceProposal": {
+      "addressSpaceBytes": 268435456,
+      "fileDescriptors": 32,
+      "evidenceAggregateCapBytes": 33554432,
+      "finalReserveBytes": 1048576,
+      "ROOTLiveFloorBytes": 1073741824,
+      "tmpfsLiveFloorBytes": 134217728,
+      "tmpfsOwnedCapBytes": 805306368,
+      "MemAvailableLiveFloorBytes": 1073741824,
+      "combinedMemoryCapBytes": 1879048192,
+      "ROOTEntryCap": 4096,
+      "tmpfsEntryCap": 20000,
+      "aggregateROOTCharge": "Include preserved original preparation/output and the new qualifier controls/output; every encoded write reserves space and receives full readback/post-write checks.",
+      "noNewTmpfsAllocation": true,
+      "initialVsLive": "Original runtime initial gates stay historical original-run obligations. The new owner enters a postclosure read/evidence phase and uses the unchanged live-phase floors; it does not pretend to start a new compile or reuse fresh-cache admission."
+    },
+    "historicalBinding": "READY.owner.ppid must join original request.parentProcess.pid and f9 leader, never the new qualifier PID. Original namespace/driver/wrapper/f9 relations are checked from exact retained originals. The new owner separately proves its own namespace/mount stability.",
+    "originalJobGate": "Require the exact known failed original envelope, exact parser refusal/phase and null primary/terminal, plus the independently successful normally closed original Go command. No generic acceptance of failed jobs.",
+    "historicalEvidenceLimit": "Original resource peaks/last sample and completed pre-runtime input audit are retained. Missing intermediate sample arrays and skipped after-run checks are never fabricated. Generated bytes are subsequently observed and retained under explicit original private-work/custody linkage, not described as a preexisting completion hash.",
+    "newOutcome": "A separate qualified component result must name the failed original owner and later successful audit. It must not rewrite the original job/primary or use the original owner PASS protocol.",
+    "blockOnFailure": "If any source/control/generated ownership, byte/metadata, closure, resource or retention gate cannot be joined, retain a new failure and keep the six observed methods unqualified; no test rerun or automatic retry."
+  },
+  "sourceSafety": {
+    "exactOtherFunctions": 44,
+    "allOriginalRuntimeResourceConstantsUnchanged": true,
+    "originalMainNotAuthorizedToRun": true,
+    "oldFailuresAndSourcesPreserved": true
+  },
+  "scopeExclusions": [
+    "No original controller PASS",
+    "No Native11/Swift4/N64/C16/native56 or journal68 acceptance",
+    "No Cgo/GNU admission from the no-Cgo subset",
+    "No hermetic resolver or analyzer-file-I/O claim",
+    "No unsafe metadata/input removal",
+    "No arbitrary empty-package or source-path allowance",
+    "No test replay"
+  ]
+}

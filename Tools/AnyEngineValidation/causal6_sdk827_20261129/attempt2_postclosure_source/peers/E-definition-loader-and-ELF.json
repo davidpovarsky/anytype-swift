@@ -1,0 +1,334 @@
+{
+  "schema": "pinkha.w1.causal6.postclosure.definition-and-elf-peer.v1",
+  "status": "SOURCE_CLEAR_IN_REQUESTED_NARROW_SCOPE",
+  "source": {
+    "gitBlob": "d6cecb8842feadf6afd588b50b087780ade998d7",
+    "bytes": 346078,
+    "sha256": "516b3b6f7fa7a740d44924df4e2a2c4d5f428e0f25b2462089e648aa9ddede3a",
+    "wholeReadBack": true
+  },
+  "scope": [
+    "definition-only source loading and explicit callback binding",
+    "retained binary whole-byte/header/entry/no-interpreter evidence"
+  ],
+  "excluded": [
+    "full owner lifecycle/resource/finalization",
+    "generated-plan completeness",
+    "original run or postclosure runtime acceptance",
+    "execution of any retained binary",
+    "GNU or unrelated cohort acceptance"
+  ],
+  "sourceJoins": [
+    {
+      "name": "correctedAudit",
+      "gitBlob": "01c2f0c600d12a759485dc4387806639da6ea94f",
+      "bytes": 85155,
+      "sha256": "f3c5ea9edcc67c6e82818c52069170969a59e1ce652ef30004e62b19a7b1198e",
+      "wholeEmbeddedBodyDecodedAndJoined": true,
+      "canonicalBase64Joined": true
+    },
+    {
+      "name": "readonlyBoundary",
+      "gitBlob": "fb66ed84a9c067d01a063c92fdff5703e1400d62",
+      "bytes": 46938,
+      "sha256": "46b0c7b1a3953c8eb89dc6464b0da87d75a026cb3f9a5d2a273c59e4b6523d2c",
+      "wholeEmbeddedBodyDecodedAndJoined": true,
+      "canonicalBase64Joined": true
+    }
+  ],
+  "selectedFunctionPins": [
+    {
+      "kind": "reader",
+      "fn": "need",
+      "bytes": 81,
+      "sha256": "5eb02baf7f0702214dd661ae3979e54664d2d3b823faad70eeccb325f7bbdea1"
+    },
+    {
+      "kind": "reader",
+      "fn": "identity",
+      "bytes": 177,
+      "sha256": "40cd3452860a70b5a0dbd0e67657922aa85fbc5651c6772837f274bfbccfa472"
+    },
+    {
+      "kind": "reader",
+      "fn": "physical",
+      "bytes": 679,
+      "sha256": "3dc30df6cc9d7a97ba1dd0b4acbbe9905f2399470c8358390fa16b2e5fd8e5de"
+    },
+    {
+      "kind": "reader",
+      "fn": "metadata",
+      "bytes": 134,
+      "sha256": "689e2fdd7b9e00e709c94cba363440b2e3cff99a1e4ed111b8041fa273549416"
+    },
+    {
+      "kind": "reader",
+      "fn": "read_whole",
+      "bytes": 1322,
+      "sha256": "d272316be495a9e6fcc7233787dfc79a8dbc03b4457d7417f9f3801d37251271"
+    },
+    {
+      "kind": "audit",
+      "fn": "control",
+      "bytes": 208,
+      "sha256": "13ba582824f156e96cba1b0b1d0e57493b9d3c576b680a2fcc4e66d696c63542"
+    },
+    {
+      "kind": "audit",
+      "fn": "pin3",
+      "bytes": 79,
+      "sha256": "b2b903d25585afa62bbf2980160188681f26beaa75400f2e9d8a0ca027bc9ab6"
+    },
+    {
+      "kind": "audit",
+      "fn": "owner5",
+      "bytes": 49,
+      "sha256": "3c5a5d1fc94d9961e993dee1b3943ee6653fbda6f06d172d4e3d08be487a3df6"
+    },
+    {
+      "kind": "audit",
+      "fn": "census",
+      "bytes": 2726,
+      "sha256": "62697c74c2bc4b9c7b3c01c17cb8989a27add3ff8c452e85f0e1ebbf0e369212"
+    },
+    {
+      "kind": "audit",
+      "fn": "qualify_delta_evidence",
+      "bytes": 7230,
+      "sha256": "656611faa88ac5d166223f467f8e0d34179de069e6163a0e02917260c7e83f66"
+    },
+    {
+      "kind": "audit",
+      "fn": "capture_admission",
+      "bytes": 5584,
+      "sha256": "f1028576dde5c2293c3af88aad50ec6a9a8aa3ee85f14ba2108f4a0e0c2176bb"
+    },
+    {
+      "kind": "audit",
+      "fn": "input_metadata_audit",
+      "bytes": 2020,
+      "sha256": "f528b00f274f756f541821fa2b4fb2238a392d7333578b987eb8d4c872bfbf57"
+    },
+    {
+      "kind": "audit",
+      "fn": "base_package",
+      "bytes": 115,
+      "sha256": "e4092f6a651ef7dc1feedb0c129be42e3980b2b5a85b2eaac310325fb860618e"
+    },
+    {
+      "kind": "audit",
+      "fn": "generated_path",
+      "bytes": 437,
+      "sha256": "5da04b48ba04252221c9c3e885bcac947fc59884df56c66cc5c07c6577199b33"
+    },
+    {
+      "kind": "audit",
+      "fn": "generated_read",
+      "bytes": 226,
+      "sha256": "d22997dbc4cacf734bacc2efb0ab0e85d60fd18cc506ff603f85ab708207e690"
+    },
+    {
+      "kind": "audit",
+      "fn": "keep_generated",
+      "bytes": 452,
+      "sha256": "17e372999718b08eba8ce0ca9e55ff10b86ee012e6215eee6ab9c79f0d218f90"
+    },
+    {
+      "kind": "audit",
+      "fn": "admit_global_build_prelude",
+      "bytes": 1773,
+      "sha256": "ee061b6b4e19e5846d88337a1e82f8c8c3c378ecd7c3f44e5da85d4cd968bd47"
+    },
+    {
+      "kind": "audit",
+      "fn": "displayed_source_path",
+      "bytes": 577,
+      "sha256": "0eb990972455e1218c54e2cb6bf5f32d2d1aa19549dfd8fafe3ddbb10fef2e1f"
+    },
+    {
+      "kind": "audit",
+      "fn": "parse_events_and_trace",
+      "bytes": 3572,
+      "sha256": "834893c6fb4b11647f38ce5c50e797675ca79c84856a6fa256fef2db3ba95937"
+    },
+    {
+      "kind": "audit",
+      "fn": "trace_commands",
+      "bytes": 3138,
+      "sha256": "b21c3d6148514e7e304879b960df09d508a978762911da097d29feef15e28d15"
+    },
+    {
+      "kind": "audit",
+      "fn": "option",
+      "bytes": 353,
+      "sha256": "d91daf5017b0e2d75dfb0d8c312b34e193ba2fe5ab55b4dd7d9c9464a4efcca7"
+    },
+    {
+      "kind": "audit",
+      "fn": "model_for_sources",
+      "bytes": 358,
+      "sha256": "819d0d4ae130228add9a29c3f38a236812ca2375da40145d3e2c0f072823f6a4"
+    },
+    {
+      "kind": "audit",
+      "fn": "import_config",
+      "bytes": 2759,
+      "sha256": "e2deea420ec9316610abde8d24db7cb2ab165e2498e63b66fef50c61a35c564b"
+    },
+    {
+      "kind": "audit",
+      "fn": "testmain_proof",
+      "bytes": 1902,
+      "sha256": "b0d57011b98dd85c17b91cc19cbce94bca3125cf145b0e967cbf971fc16c979a"
+    },
+    {
+      "kind": "audit",
+      "fn": "vet_config",
+      "bytes": 2323,
+      "sha256": "71f858d3da75d3068c0cfe924735702f16de414688914d67ea940821418dbf15"
+    },
+    {
+      "kind": "audit",
+      "fn": "audit_build",
+      "bytes": 9021,
+      "sha256": "7c83fa73c7720f8fc393178dd23efbcd0b01d7ca5171c82caaa7ffe994be9758"
+    },
+    {
+      "kind": "audit",
+      "fn": "executed_control_audit",
+      "bytes": 422,
+      "sha256": "20fc547a3a2dd1c8a3724b7a3f924aad8c6c1f6ebbdc4ab47ccc8ed5f15fef3d"
+    },
+    {
+      "kind": "boundary",
+      "fn": "acquired_fd",
+      "bytes": 277,
+      "sha256": "c89fb4c01fd47ddc411b21d9d6f35d7ab6a0454cfaeb1d5b3c10779dc3f007fd"
+    },
+    {
+      "kind": "boundary",
+      "fn": "close_fd",
+      "bytes": 119,
+      "sha256": "0f591ac03c82efc4e12bdc36ebcdbdc7e9d141e8f8bb1a7bc5059bb5cd06df75"
+    },
+    {
+      "kind": "boundary",
+      "fn": "proc_read",
+      "bytes": 492,
+      "sha256": "b4a065b0a611330b39d1e3b6397f25f784e10303137333e76e3300147223980e"
+    },
+    {
+      "kind": "boundary",
+      "fn": "unescape_mount_field",
+      "bytes": 296,
+      "sha256": "f1de45bc7bdd388fba8a6fcfadbc92f404e4895fe4b81f660d9a646bcabd48dd"
+    },
+    {
+      "kind": "boundary",
+      "fn": "mountinfo",
+      "bytes": 1439,
+      "sha256": "6aa253ac6a48deeacec0567e17c7caa34c4d3a2a9d824020b57b8665f2a602a2"
+    },
+    {
+      "kind": "boundary",
+      "fn": "below",
+      "bytes": 97,
+      "sha256": "548f791d3e969497314f8d5c0e642bee78dabf7fad7e8433ff0a8cfe355b223c"
+    },
+    {
+      "kind": "boundary",
+      "fn": "containing_mount",
+      "bytes": 234,
+      "sha256": "d857897580fd311b50e6872073b4640a0be875db3a5b323a9ca6a98b60614a87"
+    },
+    {
+      "kind": "boundary",
+      "fn": "private_mount",
+      "bytes": 159,
+      "sha256": "230eddd97a5da339a9bcaaa5d93c6d8d3e0b5424c65d819a61fac0f3231a61ff"
+    },
+    {
+      "kind": "boundary",
+      "fn": "expected_bind_root",
+      "bytes": 184,
+      "sha256": "580fbb1c5d1e83d8fe054305031178a56fe407462a6669622f252fa93fb10e57"
+    },
+    {
+      "kind": "boundary",
+      "fn": "without_atime",
+      "bytes": 197,
+      "sha256": "ca1801f5017a04d3d8f7122c0dcfac71e8ad0d6bdd08f48b316d36183e3caf06"
+    },
+    {
+      "kind": "boundary",
+      "fn": "namespace_ids",
+      "bytes": 391,
+      "sha256": "582637af4c7598ddb10d1624e4c86bda9e295087f511c4a29b6a9ee9b63ddc55"
+    },
+    {
+      "kind": "boundary",
+      "fn": "process_identity",
+      "bytes": 459,
+      "sha256": "e841eb4c883318d03b7b88a0db1fa184d72fe85fc86d04fa9bf7a778168e7697"
+    }
+  ],
+  "loaderFindings": [
+    {
+      "span": "literal_defaults 162–174",
+      "conclusion": "Functions with decorators, return/argument annotations, variadic annotations or type parameters are refused. Defaults must pass ast.literal_eval and the declared inert literal types. This prevents definition creation from evaluating donor expressions."
+    },
+    {
+      "span": "load_definitions 176–205",
+      "conclusion": "The owner parses the exact whole donor as syntax data, selects only ast.FunctionDef nodes named by the exact pinned function set, and compiles an AST module containing those definitions alone. Original top-level imports, assignments, bootstrap text and main are excluded. Selected names are unique, complete and never main or BOOTSTRAP."
+    },
+    {
+      "span": "load_reviewed_modules 468–520",
+      "conclusion": "Five reader definitions, 12 boundary definitions and 22 audit definitions are independently byte/SHA-joined. The reader receives explicit standard modules and the current deadline. Boundary callbacks use current need/now, owned FDS, explicit signal/cap constants and inert constants recovered from the pinned source. Audit callbacks bind current physical/guarded_metadata/read_whole/write ownership and current evidence roots, not the donor owner process."
+    },
+    {
+      "span": "source_constant 449–466",
+      "conclusion": "Only one simple assignment to the requested name is accepted. Ordinary values use ast.literal_eval; the sole accepted call shape is json.loads of a literal string, parsed as inert data. No donor assignment or import is executed."
+    },
+    {
+      "span": "generated_read 247–255 and binding 503–505",
+      "conclusion": "The loaded original helper is retained as BASE_GENERATED_READ, while the audit namespace calls the current wrapper. It requires membership in the declared whole-read set, one read per path, and exact baseline full11. The inner original helper resolves its global read_whole to the current bounded callback."
+    },
+    {
+      "span": "retained_boundary 661–687",
+      "conclusion": "The separately adapted boundary is exactly one FunctionDef with the same inert-definition guard. It uses the old output only as retained evidence and a current mount callback; the original bootstrap is extracted as data solely to compare the exact retained argv. The code labels the result delayed and records zero new children, rather than executing the bootstrap."
+    }
+  ],
+  "executableFindings": [
+    {
+      "span": "executable_evidence 804–841",
+      "conclusion": "Exactly one retained-generated proof must correspond to audit.linkedBinary. Its original metadata must match the observed original baseline and include an executable mode. The retained path is read completely under the actual aggregate byte/call reservations, full11, exact size and SHA pin."
+    },
+    {
+      "span": "ELF header and segment checks",
+      "conclusion": "The bytes must contain a complete little-endian ELF64 version-1 header with ET_EXEC, AArch64 machine 183, 64-byte ELF header and 56-byte program headers. Program-header count and all file slices are bounded. Each load segment has filesz <= memsz and a finite 64-bit virtual-memory extent, with power-of-two alignment where specified."
+    },
+    {
+      "span": "entry and interpreter checks",
+      "conclusion": "The entry lies in exactly one executable PT_LOAD memory extent and all PT_INTERP headers are refused. The returned evidence explicitly says newExecutionCount=0 and historicalCompletionHashClaim=false."
+    },
+    {
+      "span": "limits of the evidence",
+      "conclusion": "This is structural retained-byte evidence. It does not execute the binary, establish generic operating-system loadability, prove a file-backed entry opcode, or reconstruct a historical completion-time byte hash. No Cgo conclusion is inferred merely from absence of PT_INTERP."
+    }
+  ],
+  "independentChecks": {
+    "wholeOwnerSHAAndGit": true,
+    "bothWholeEmbeddedBodiesSHAAndGit": true,
+    "all39FunctionBlockPinsExact": true,
+    "readerDefinitions": 5,
+    "boundaryDefinitions": 12,
+    "auditDefinitions": 22,
+    "PythonExecution": false,
+    "hostCalls": false,
+    "sourceEdits": false,
+    "retainedExecutableExecution": false
+  },
+  "originalRun": "The failed original causal owner remains failed; this scoped source review cannot promote it. Root owns full postclosure qualification and any distinct execution.",
+  "method": "Read exact source and defining callback bodies; pure V8 decoded the inert JSON/base64 and reproduced every selected block byte/hash. No Python parser/import/compile or host operation was used.",
+  "concreteFindings": []
+}

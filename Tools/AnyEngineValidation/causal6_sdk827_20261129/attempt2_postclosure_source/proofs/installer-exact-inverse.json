@@ -1,0 +1,408 @@
+{
+  "schema": "pinkha-causal6-postclosure-installer-whole-derivation-v1",
+  "status": "SOURCE_ONLY_COMPLETE_EXACT_FORWARD_AND_REVERSE",
+  "donor": {
+    "gitBlob": "9867b94232fe6c96aea47e7c703474ed98e93e3e",
+    "bytes": 3159901,
+    "sha256": "1586dadf5eb9b043bfe380cafedf08a984e1aa9607b37e9eac084d806fabf5ac"
+  },
+  "current": {
+    "gitBlob": "a4916592c08a41b86eede03aacdbb03dac4715e1",
+    "bytes": 478876,
+    "sha256": "f1e28dc4f6380a2127251e4af75263a96ba28e39b9238a758c08ccb288cb6cb9"
+  },
+  "owner": {
+    "gitBlob": "d6cecb8842feadf6afd588b50b087780ade998d7",
+    "bytes": 346078,
+    "sha256": "516b3b6f7fa7a740d44924df4e2a2c4d5f428e0f25b2462089e648aa9ddede3a"
+  },
+  "ownerContract": {
+    "gitBlob": "fc511be65f545040ed206c970f6d84e49b1a3809",
+    "bytes": 17850,
+    "sha256": "4e7aa5f5c8d2d01e332509e0a3c36330cdc44b5ca90089d29e485c1170ba59de"
+  },
+  "payload": {
+    "gitBlob": "b218046e73a3da227cc4ab15ae6759274494b02f",
+    "bytes": 461732,
+    "sha256": "6ff803d74d546bb4933c3c52391323e406b979b8a8787d872d1ba6761b1bc782"
+  },
+  "ruleCount": 28,
+  "literalOccurrenceCount": 29,
+  "rules": [
+    {
+      "kind": "literal",
+      "label": "documentation",
+      "before": "\"\"\"Exclusive seven-control causal6 installation; syntax/data parse only.\"\"\"",
+      "after": "\"\"\"Exclusive one-control postclosure installation; parse only, original failed run unchanged.\"\"\"",
+      "count": 1
+    },
+    {
+      "label": "payload declaration",
+      "count": 1,
+      "kind": "one-complete-pinned-source-line",
+      "before": {
+        "source": {
+          "gitBlob": "9867b94232fe6c96aea47e7c703474ed98e93e3e",
+          "bytes": 3159901,
+          "sha256": "1586dadf5eb9b043bfe380cafedf08a984e1aa9607b37e9eac084d806fabf5ac"
+        },
+        "prefix": "PAYLOAD_JSON = ",
+        "bytes": 3143623,
+        "sha256": "95da44ed8593498a50eb9999bc6d6ac307bd57b4bcdeecf0bfcf879ac4b7b5dd",
+        "rawPayload": {
+          "gitBlob": "6cad48833b95efb25bfa9fe760b97ec8867f1e01",
+          "bytes": 3143601,
+          "sha256": "1658767b59f294eb8436bc98f4ca224f7d858b1f5fa3168cef162367cef1925d"
+        },
+        "render": "PAYLOAD_JSON = r''' plus raw payload plus '''"
+      },
+      "after": {
+        "source": {
+          "gitBlob": "a4916592c08a41b86eede03aacdbb03dac4715e1",
+          "bytes": 478876,
+          "sha256": "f1e28dc4f6380a2127251e4af75263a96ba28e39b9238a758c08ccb288cb6cb9"
+        },
+        "prefix": "PAYLOAD_JSON = ",
+        "bytes": 461777,
+        "sha256": "bb3091828ce38139fc648cd6e7888bcc8d7736d65c23b6897a0eda54df49bf39",
+        "rawPayload": {
+          "gitBlob": "b218046e73a3da227cc4ab15ae6759274494b02f",
+          "bytes": 461732,
+          "sha256": "6ff803d74d546bb4933c3c52391323e406b979b8a8787d872d1ba6761b1bc782"
+        },
+        "render": "PAYLOAD_JSON = plus JSON.stringify of raw ASCII payload"
+      }
+    },
+    {
+      "kind": "literal",
+      "label": "payload SHA",
+      "before": "PAYLOAD_SHA256 = \"1658767b59f294eb8436bc98f4ca224f7d858b1f5fa3168cef162367cef1925d\"",
+      "after": "PAYLOAD_SHA256 = \"6ff803d74d546bb4933c3c52391323e406b979b8a8787d872d1ba6761b1bc782\"",
+      "count": 1
+    },
+    {
+      "kind": "literal",
+      "label": "new preparation",
+      "before": "PREP = \"/var/lib/pinkha-w1-causal6-component-20261129-shm-preparation2\"",
+      "after": "PREP = \"/var/lib/pinkha-w1-causal6-component-20261129-postclosure-preparation1\"",
+      "count": 1
+    },
+    {
+      "kind": "literal",
+      "label": "new output",
+      "before": "OUTPUT = \"/var/lib/pinkha-w1-causal6-component-20261129-shm-attempt2\"",
+      "after": "OUTPUT = \"/var/lib/pinkha-w1-causal6-component-20261129-attempt2-postclosure1\"",
+      "count": 1
+    },
+    {
+      "kind": "literal",
+      "label": "protected roots",
+      "before": "BUILD = \"/dev/shm/pinkha-w1-causal6-component-20261129-attempt2\"",
+      "after": "BUILD = \"/dev/shm/pinkha-w1-causal6-component-20261129-attempt2\"\nPROTECTED = {\n \"/var/lib/pinkha-w1-causal6-component-20261129-shm-preparation2\":[2049,2900832,16832,0,0],\n \"/var/lib/pinkha-w1-causal6-component-20261129-shm-attempt2\":[2049,2902028,16832,0,0],\n BUILD:[31,412429,16832,0,0]}\nPROTECTED_BASELINE = {}",
+      "count": 1
+    },
+    {
+      "kind": "literal",
+      "label": "one control",
+      "before": "NAMES = [\"qualify_causal6.py\",\"causal6_boundary.py\",\"owned_commands.py\",\n         \"capture-packet.json\",\"source-closure.json\",\"compiler-model.json\",\n         \"capture-original-tool.json\"]\nPYTHON_NAMES = set(NAMES[:3])",
+      "after": "NAMES = [\"qualify_postclosure.py\"]\nPYTHON_NAMES = set(NAMES)",
+      "count": 1
+    },
+    {
+      "kind": "literal",
+      "label": "source ceilings",
+      "before": "OWN_CAP, SOURCE_CAP, INDIVIDUAL_CAP = 4194304,6291456,2097152",
+      "after": "OWN_CAP, SOURCE_CAP, INDIVIDUAL_CAP = 4194304,1048576,1048576",
+      "count": 1
+    },
+    {
+      "kind": "literal",
+      "label": "FD reservation",
+      "before": "need(len(FDS)<48,\"bounded live owned descriptors\")",
+      "after": "need(len(FDS)<24,\"bounded live owned descriptors\")",
+      "count": 1
+    },
+    {
+      "kind": "literal",
+      "label": "static preserved roots",
+      "before": "    need(absent(OUTPUT) and absent(BUILD),\"runtime output and tmpfs build remain absent\")",
+      "after": "    need(absent(OUTPUT),\"separate postclosure output remains absent\")\n    for path,owner in PROTECTED.items():\n        current=metadata(path)\n        need(current[:5]==owner,\"exact protected original root \"+path)\n        if path in PROTECTED_BASELINE:\n            need(current==PROTECTED_BASELINE[path],\"protected original root full eleven fields unchanged\")",
+      "count": 1
+    },
+    {
+      "kind": "literal",
+      "label": "one name",
+      "before": "need(len(found)<7,\"seven-name bound before append\")",
+      "after": "need(len(found)<1,\"one-name bound before append\")",
+      "count": 1
+    },
+    {
+      "kind": "literal",
+      "label": "isolated interpreter",
+      "before": "         os.getuid()==os.geteuid()==0,\"existing root Linux aarch64 source installer\")",
+      "after": "         os.getuid()==os.geteuid()==0 and sys.flags.isolated==1 and\n         sys.dont_write_bytecode,\"isolated root Linux aarch64 source installer\")",
+      "count": 1
+    },
+    {
+      "kind": "literal",
+      "label": "installer basename",
+      "before": "need(PurePosixPath(own_path).name==\"install_causal6_sdk827_controls.py\",",
+      "after": "need(PurePosixPath(own_path).name==\"install_causal6_postclosure.py\",",
+      "count": 1
+    },
+    {
+      "kind": "literal",
+      "label": "baseline protected roots",
+      "before": "    initial=resources(initial=True)\n    self_raw,SELF_RECORD=whole(own_path,SOURCE_CAP,",
+      "after": "    initial=resources(initial=True)\n    for path in PROTECTED:\n        PROTECTED_BASELINE[path]=metadata(path)\n    static_inputs()\n    self_raw,SELF_RECORD=whole(own_path,SOURCE_CAP,",
+      "count": 1
+    },
+    {
+      "kind": "literal",
+      "label": "decode phase",
+      "before": "CURRENT=\"decode and qualify seven embedded controls\"",
+      "after": "CURRENT=\"decode and qualify the one embedded postclosure owner\"",
+      "count": 1
+    },
+    {
+      "kind": "literal",
+      "label": "JSON cap",
+      "before": "len(PAYLOAD_JSON)<=6000000",
+      "after": "len(PAYLOAD_JSON)<=1048576",
+      "count": 1
+    },
+    {
+      "kind": "literal",
+      "label": "raw cap",
+      "before": "len(packet_raw)<=6000000",
+      "after": "len(packet_raw)<=1048576",
+      "count": 1
+    },
+    {
+      "kind": "literal",
+      "label": "payload code schema",
+      "before": "payload[\"schema\"]==\"pinkha-causal6-sdk827-seven-control-payload-v1\"",
+      "after": "payload[\"schema\"]==\"pinkha-causal6-postclosure-one-control-payload-v1\"",
+      "count": 1
+    },
+    {
+      "kind": "literal",
+      "label": "row count",
+      "before": "type(payload[\"rows\"]) is list and len(payload[\"rows\"])==7,\"closed seven-control packet\"",
+      "after": "type(payload[\"rows\"]) is list and len(payload[\"rows\"])==1,\"closed one-control packet\"",
+      "count": 1
+    },
+    {
+      "kind": "literal",
+      "label": "canonical base64",
+      "before": "        need(len(raw)==row[\"bytes\"] and hashlib.sha256(raw).hexdigest()==row[\"sha256\"] and\n             git_blob(raw)==row[\"gitBlob\"],\"embedded complete control bytes/SHA/Git\")",
+      "after": "        need(base64.b64encode(raw).decode(\"ascii\")==row[\"base64\"] and\n             len(raw)==row[\"bytes\"] and hashlib.sha256(raw).hexdigest()==row[\"sha256\"] and\n             git_blob(raw)==row[\"gitBlob\"],\"embedded complete canonical control bytes/SHA/Git\")",
+      "count": 1
+    },
+    {
+      "kind": "literal",
+      "label": "exact total",
+      "before": "total==payload[\"totalBytes\"]==2356590,\n         \"exact current seven-control total\"",
+      "after": "total==payload[\"totalBytes\"]==346078,\n         \"exact current one-control total\"",
+      "count": 1
+    },
+    {
+      "kind": "literal",
+      "label": "names message",
+      "before": "exact final seven names",
+      "after": "exact final one name",
+      "count": 1
+    },
+    {
+      "kind": "literal",
+      "label": "readback message",
+      "before": "final seven complete readbacks and resource floor",
+      "after": "final one complete readback and resource floor",
+      "count": 1
+    },
+    {
+      "kind": "literal",
+      "label": "installation schema",
+      "before": "pinkha-causal6-sdk827-seven-control-installation-v1",
+      "after": "pinkha-causal6-postclosure-one-control-installation-v1",
+      "count": 2
+    },
+    {
+      "kind": "literal",
+      "label": "PASS status",
+      "before": "PASS_EXCLUSIVE_SEVEN_CONTROLS_SYNTAX_ONLY",
+      "after": "PASS_EXCLUSIVE_POSTCLOSURE_CONTROL_SYNTAX_ONLY",
+      "count": 1
+    },
+    {
+      "kind": "literal",
+      "label": "parse counts",
+      "before": "\"compileOnlyPythonCount\":3,\"parsedJSONCount\":4,",
+      "after": "\"compileOnlyPythonCount\":1,\"parsedJSONCount\":0,",
+      "count": 1
+    },
+    {
+      "kind": "literal",
+      "label": "scope report",
+      "before": "\"outputAndBuildRemainAbsent\":True,\"allWholeBytesAndFull11Exact\":True,",
+      "after": "\"postclosureOutputRemainsAbsent\":True,\"allWholeBytesAndFull11Exact\":True,\n            \"protectedOriginalRoots\":PROTECTED_BASELINE,\n            \"protectedOriginalRootsFull11Unchanged\":True,\n            \"originalOutputMutations\":0,\"oldPIDProbes\":0,",
+      "count": 1
+    },
+    {
+      "kind": "literal",
+      "label": "FD rlimit",
+      "before": "resource.setrlimit(resource.RLIMIT_NOFILE,(64,64))",
+      "after": "resource.setrlimit(resource.RLIMIT_NOFILE,(32,32))",
+      "count": 1
+    }
+  ],
+  "unchangedWholeBlocks": [
+    {
+      "name": "need",
+      "bytes": 80,
+      "sha256": "e3cfffa7c6fdc7253a9b8e6a787be4abe2d9944bbb99306c72955582cdc3e2e0"
+    },
+    {
+      "name": "check_time",
+      "bytes": 88,
+      "sha256": "a4424fbfb598e085198c3c574e040719d65b27ee14030f259d61fa8fa58b9497"
+    },
+    {
+      "name": "stop",
+      "bytes": 85,
+      "sha256": "53ce0393e88b17423b54ad3c1d54269c7ace5f2771b40608e77b2c2899236c78"
+    },
+    {
+      "name": "ident",
+      "bytes": 174,
+      "sha256": "e7c6e8d57da711e2aa5f0d63cdfb9878133101ea38a67b6b93a91e4473d7afc7"
+    },
+    {
+      "name": "close",
+      "bytes": 83,
+      "sha256": "f71ecfceea1151a80c6cff777665095c4b0dda8ec82e14682cc2a3c8222dd39f"
+    },
+    {
+      "name": "physical",
+      "bytes": 682,
+      "sha256": "f50d82c5d7cf34dd6864e313e14143190247491dc07919c2541466cf05167216"
+    },
+    {
+      "name": "metadata",
+      "bytes": 128,
+      "sha256": "0d4ea404e4a5dc0045838c47877f4986272804ded7857fc82b0b54d722937ef1"
+    },
+    {
+      "name": "absent",
+      "bytes": 118,
+      "sha256": "59d98930df1dce4af15d0180c7fa46a9af1924223bce170355214959613d6833"
+    },
+    {
+      "name": "git_blob",
+      "bytes": 106,
+      "sha256": "7d4d40064c70e73fe525223f90c33750e3235e757616201dcd0eaf1c396c3c6e"
+    },
+    {
+      "name": "unique",
+      "bytes": 147,
+      "sha256": "92e0e576aa26d5d46033153e502db94e78c83a843b5ad4ae8660ad3aeccc1d0a"
+    },
+    {
+      "name": "bad_constant",
+      "bytes": 83,
+      "sha256": "5b374148222f3369c43d0217bd1087e95a0aae938d6d8f8134aa2ccf32fffec6"
+    },
+    {
+      "name": "parse",
+      "bytes": 113,
+      "sha256": "27b65cbbbcc5104b29917bb4bceb9ddf930760588900a973cfd964087564edb4"
+    },
+    {
+      "name": "whole",
+      "bytes": 1217,
+      "sha256": "32e7d32909f3cbafd57ccddadab2a59fa5ff39bff78cff0920276aadb1ba8a19"
+    },
+    {
+      "name": "memory",
+      "bytes": 718,
+      "sha256": "7b2f9abca52bbae5aef4d0d1e7ac37709ade1c097aab5bf77ce14ba911efda13"
+    },
+    {
+      "name": "charged",
+      "bytes": 1145,
+      "sha256": "a5e46ca4e3d3132e322ad5b56a4bfabf81c0325a7525848d5ee0901a7c2183ab"
+    },
+    {
+      "name": "resources",
+      "bytes": 631,
+      "sha256": "3235fb5ad8674e65eb4f01a23391e8cd8109ef7e3f6714ed222af695cbb5b03a"
+    },
+    {
+      "name": "rounded",
+      "bytes": 56,
+      "sha256": "f66f9f1c03d02d47f6c08aa4c50cda2e42bb2bc04b7383e7eb4193dee8df3bbf"
+    }
+  ],
+  "validation": {
+    "wholeForwardExact": true,
+    "wholeInverseExact": true,
+    "decodedOwnerWholeEquals": {
+      "gitBlob": "d6cecb8842feadf6afd588b50b087780ade998d7",
+      "bytes": 346078,
+      "sha256": "516b3b6f7fa7a740d44924df4e2a2c4d5f428e0f25b2462089e648aa9ddede3a"
+    },
+    "declaredTotal": 346078,
+    "independentRowSum": 346078,
+    "canonicalBase64": true,
+    "onePythonCompileOnly": true,
+    "hostOrPythonExecution": false
+  },
+  "effectScope": {
+    "newPreparation": "/var/lib/pinkha-w1-causal6-component-20261129-postclosure-preparation1",
+    "newFiles": [
+      "qualify_postclosure.py"
+    ],
+    "newOutputRemainsAbsent": true,
+    "oldRootFull11Preserved": true,
+    "oldFilePayloadRead": false,
+    "originalRuntimeOutcomeUnchanged": true,
+    "partialOwnFilesPreserved": true,
+    "oldPIDProbes": 0,
+    "newChildren": 0,
+    "noRuntimeGrant": true
+  },
+  "policy": {
+    "workSeconds": 18,
+    "absoluteSeconds": 20,
+    "outerSeconds": 30,
+    "ROOTInitial": 1107296256,
+    "ROOTLive": 1073741824,
+    "MemAvailableInitial": 2147483648,
+    "MemAvailableLive": 1073741824,
+    "newOwnedBytesCap": 4194304,
+    "sourceAndControlReadCap": 1048576,
+    "addressSpace": 268435456,
+    "FDLimit": 32,
+    "CPU": [
+      15,
+      18
+    ],
+    "fileSizeLimit": 4194304,
+    "noCore": true,
+    "isolatedPython": true,
+    "bytecodeDisabled": true
+  },
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "<Root-transferred-absolute>/install_causal6_postclosure.py",
+    "--source-bytes",
+    "478876",
+    "--source-sha256",
+    "f1e28dc4f6380a2127251e4af75263a96ba28e39b9238a758c08ccb288cb6cb9",
+    "--source-git-blob",
+    "a4916592c08a41b86eede03aacdbb03dac4715e1"
+  ],
+  "futureActual": "Root must independently qualify the successful original installer tool response and preserve its raw stdout. No actual installation metadata or new inode exists in this source record."
+}

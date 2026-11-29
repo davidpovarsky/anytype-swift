@@ -1,0 +1,502 @@
+{
+  "schema": "pinkha-causal6-separate-postclosure-owner-contract-v1",
+  "status": "COMPLETE_SOURCE_UNEXECUTED_PENDING_ROOT_OWNER_REVIEW_AND_SEPARATE_DISPATCH",
+  "createdUTC": "2026-11-29 11:21:36 UTC",
+  "ownerSource": {
+    "gitBlob": "d6cecb8842feadf6afd588b50b087780ade998d7",
+    "bytes": 346078,
+    "sha256": "516b3b6f7fa7a740d44924df4e2a2c4d5f428e0f25b2462089e648aa9ddede3a"
+  },
+  "interpretation": "This separate owner can produce a distinct delayed audit only. Original job_a3616a27a2e1 remains failed/exit1, and its primary/terminal candidate remain absent. No old controller main, Go command or test is executed again.",
+  "fixedPaths": {
+    "preparation": "/var/lib/pinkha-w1-causal6-component-20261129-postclosure-preparation1",
+    "source": "/var/lib/pinkha-w1-causal6-component-20261129-postclosure-preparation1/qualify_postclosure.py",
+    "output": "/var/lib/pinkha-w1-causal6-component-20261129-attempt2-postclosure1",
+    "originalPreparation": "/var/lib/pinkha-w1-causal6-component-20261129-shm-preparation2",
+    "originalOutput": "/var/lib/pinkha-w1-causal6-component-20261129-shm-attempt2",
+    "originalBuild": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2",
+    "actualWork": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2/work/go-build3786939265"
+  },
+  "invocation": {
+    "platform": "Linux/aarch64",
+    "uid": 0,
+    "isolatedPython": true,
+    "bytecodeDisabled": true,
+    "argv": [
+      "qualify_postclosure.py",
+      "--source-bytes",
+      "346078",
+      "--source-sha256",
+      "516b3b6f7fa7a740d44924df4e2a2c4d5f428e0f25b2462089e648aa9ddede3a",
+      "--source-git-blob",
+      "d6cecb8842feadf6afd588b50b087780ade998d7",
+      "--preparation-inode",
+      "MANDATORY_ACTUAL_SUCCESSFUL_INSTALLATION_INODE"
+    ],
+    "mandatoryPreparationOwner": [
+      2049,
+      "ACTUAL_NEW_INODE",
+      16832,
+      0,
+      0
+    ],
+    "outerSeconds": 150,
+    "automaticRetry": false
+  },
+  "prerequisites": {
+    "originalFailedJob": "cf40f84ca4675560c17211b872d070a5568f1d53",
+    "originalStdout": "d59bbdea2a03f884f979dbdda4625a205f388b13",
+    "sourceInstallation": "81518b6d231dccf3cc4553c6539e0a2a9a9e815c",
+    "originalRootQualification": "e2fd428f64ff3e3b82a531ab1b6607047852e99c",
+    "originalEvidenceCommit": "e3a057d0aa2fcc61b807a31b3a052a1cf9276eb0",
+    "originalCapture": {
+      "primary": "ef39327a781edde80eaef52a87cad83d35c053fc",
+      "terminal": "12492c0cb6e8753cdb9097bd2e5b1ab7d6d37d84",
+      "rootQualification": "826107dfad88876b4787105c70adc599b08f1075"
+    },
+    "preservedSourceInputs": 2141,
+    "originalControlRecords": 12,
+    "originalRetainedArtifacts": 6,
+    "originalSevenControlBytes": 2356590,
+    "oldPIDProbes": 0
+  },
+  "definitionLoading": {
+    "sources": {
+      "audit": "01c2f0c600d12a759485dc4387806639da6ea94f",
+      "boundary": "fb66ed84a9c067d01a063c92fdff5703e1400d62"
+    },
+    "functionPins": {
+      "audit": {
+        "control": {
+          "bytes": 208,
+          "sha256": "13ba582824f156e96cba1b0b1d0e57493b9d3c576b680a2fcc4e66d696c63542"
+        },
+        "pin3": {
+          "bytes": 79,
+          "sha256": "b2b903d25585afa62bbf2980160188681f26beaa75400f2e9d8a0ca027bc9ab6"
+        },
+        "owner5": {
+          "bytes": 49,
+          "sha256": "3c5a5d1fc94d9961e993dee1b3943ee6653fbda6f06d172d4e3d08be487a3df6"
+        },
+        "census": {
+          "bytes": 2726,
+          "sha256": "62697c74c2bc4b9c7b3c01c17cb8989a27add3ff8c452e85f0e1ebbf0e369212"
+        },
+        "qualify_delta_evidence": {
+          "bytes": 7230,
+          "sha256": "656611faa88ac5d166223f467f8e0d34179de069e6163a0e02917260c7e83f66"
+        },
+        "capture_admission": {
+          "bytes": 5584,
+          "sha256": "f1028576dde5c2293c3af88aad50ec6a9a8aa3ee85f14ba2108f4a0e0c2176bb"
+        },
+        "input_metadata_audit": {
+          "bytes": 2020,
+          "sha256": "f528b00f274f756f541821fa2b4fb2238a392d7333578b987eb8d4c872bfbf57"
+        },
+        "base_package": {
+          "bytes": 115,
+          "sha256": "e4092f6a651ef7dc1feedb0c129be42e3980b2b5a85b2eaac310325fb860618e"
+        },
+        "generated_path": {
+          "bytes": 437,
+          "sha256": "5da04b48ba04252221c9c3e885bcac947fc59884df56c66cc5c07c6577199b33"
+        },
+        "generated_read": {
+          "bytes": 226,
+          "sha256": "d22997dbc4cacf734bacc2efb0ab0e85d60fd18cc506ff603f85ab708207e690"
+        },
+        "keep_generated": {
+          "bytes": 452,
+          "sha256": "17e372999718b08eba8ce0ca9e55ff10b86ee012e6215eee6ab9c79f0d218f90"
+        },
+        "admit_global_build_prelude": {
+          "bytes": 1773,
+          "sha256": "ee061b6b4e19e5846d88337a1e82f8c8c3c378ecd7c3f44e5da85d4cd968bd47"
+        },
+        "displayed_source_path": {
+          "bytes": 577,
+          "sha256": "0eb990972455e1218c54e2cb6bf5f32d2d1aa19549dfd8fafe3ddbb10fef2e1f"
+        },
+        "parse_events_and_trace": {
+          "bytes": 3572,
+          "sha256": "834893c6fb4b11647f38ce5c50e797675ca79c84856a6fa256fef2db3ba95937"
+        },
+        "trace_commands": {
+          "bytes": 3138,
+          "sha256": "b21c3d6148514e7e304879b960df09d508a978762911da097d29feef15e28d15"
+        },
+        "option": {
+          "bytes": 353,
+          "sha256": "d91daf5017b0e2d75dfb0d8c312b34e193ba2fe5ab55b4dd7d9c9464a4efcca7"
+        },
+        "model_for_sources": {
+          "bytes": 358,
+          "sha256": "819d0d4ae130228add9a29c3f38a236812ca2375da40145d3e2c0f072823f6a4"
+        },
+        "import_config": {
+          "bytes": 2759,
+          "sha256": "e2deea420ec9316610abde8d24db7cb2ab165e2498e63b66fef50c61a35c564b"
+        },
+        "testmain_proof": {
+          "bytes": 1902,
+          "sha256": "b0d57011b98dd85c17b91cc19cbce94bca3125cf145b0e967cbf971fc16c979a"
+        },
+        "vet_config": {
+          "bytes": 2323,
+          "sha256": "71f858d3da75d3068c0cfe924735702f16de414688914d67ea940821418dbf15"
+        },
+        "audit_build": {
+          "bytes": 9021,
+          "sha256": "7c83fa73c7720f8fc393178dd23efbcd0b01d7ca5171c82caaa7ffe994be9758"
+        },
+        "executed_control_audit": {
+          "bytes": 422,
+          "sha256": "20fc547a3a2dd1c8a3724b7a3f924aad8c6c1f6ebbdc4ab47ccc8ed5f15fef3d"
+        }
+      },
+      "reader": {
+        "need": {
+          "bytes": 81,
+          "sha256": "5eb02baf7f0702214dd661ae3979e54664d2d3b823faad70eeccb325f7bbdea1"
+        },
+        "identity": {
+          "bytes": 177,
+          "sha256": "40cd3452860a70b5a0dbd0e67657922aa85fbc5651c6772837f274bfbccfa472"
+        },
+        "physical": {
+          "bytes": 679,
+          "sha256": "3dc30df6cc9d7a97ba1dd0b4acbbe9905f2399470c8358390fa16b2e5fd8e5de"
+        },
+        "metadata": {
+          "bytes": 134,
+          "sha256": "689e2fdd7b9e00e709c94cba363440b2e3cff99a1e4ed111b8041fa273549416"
+        },
+        "read_whole": {
+          "bytes": 1322,
+          "sha256": "d272316be495a9e6fcc7233787dfc79a8dbc03b4457d7417f9f3801d37251271"
+        }
+      },
+      "boundary": {
+        "acquired_fd": {
+          "bytes": 277,
+          "sha256": "c89fb4c01fd47ddc411b21d9d6f35d7ab6a0454cfaeb1d5b3c10779dc3f007fd"
+        },
+        "close_fd": {
+          "bytes": 119,
+          "sha256": "0f591ac03c82efc4e12bdc36ebcdbdc7e9d141e8f8bb1a7bc5059bb5cd06df75"
+        },
+        "proc_read": {
+          "bytes": 492,
+          "sha256": "b4a065b0a611330b39d1e3b6397f25f784e10303137333e76e3300147223980e"
+        },
+        "unescape_mount_field": {
+          "bytes": 296,
+          "sha256": "f1de45bc7bdd388fba8a6fcfadbc92f404e4895fe4b81f660d9a646bcabd48dd"
+        },
+        "mountinfo": {
+          "bytes": 1439,
+          "sha256": "6aa253ac6a48deeacec0567e17c7caa34c4d3a2a9d824020b57b8665f2a602a2"
+        },
+        "below": {
+          "bytes": 97,
+          "sha256": "548f791d3e969497314f8d5c0e642bee78dabf7fad7e8433ff0a8cfe355b223c"
+        },
+        "containing_mount": {
+          "bytes": 234,
+          "sha256": "d857897580fd311b50e6872073b4640a0be875db3a5b323a9ca6a98b60614a87"
+        },
+        "private_mount": {
+          "bytes": 159,
+          "sha256": "230eddd97a5da339a9bcaaa5d93c6d8d3e0b5424c65d819a61fac0f3231a61ff"
+        },
+        "expected_bind_root": {
+          "bytes": 184,
+          "sha256": "580fbb1c5d1e83d8fe054305031178a56fe407462a6669622f252fa93fb10e57"
+        },
+        "without_atime": {
+          "bytes": 197,
+          "sha256": "ca1801f5017a04d3d8f7122c0dcfac71e8ad0d6bdd08f48b316d36183e3caf06"
+        },
+        "namespace_ids": {
+          "bytes": 391,
+          "sha256": "582637af4c7598ddb10d1624e4c86bda9e295087f511c4a29b6a9ee9b63ddc55"
+        },
+        "process_identity": {
+          "bytes": 459,
+          "sha256": "e841eb4c883318d03b7b88a0db1fa184d72fe85fc86d04fa9bf7a778168e7697"
+        }
+      }
+    },
+    "exactFunctionCount": 39,
+    "rule": "Only pinned FunctionDef nodes enter an AST Module. Original imports, assignments, original main and bootstrap are not loaded or executed. Defaults must be literal inert values; decorators/annotations/type parameters are refused.",
+    "readerCallbacks": [
+      "now"
+    ],
+    "auditCallbacks": [
+      "need",
+      "now",
+      "identity",
+      "canonical",
+      "parse",
+      "physical",
+      "metadata=guarded_metadata",
+      "absent",
+      "read_whole",
+      "mkdir_owned",
+      "write_new",
+      "generated_read=current one-read whitelist"
+    ],
+    "boundaryCallbacks": [
+      "require=need",
+      "check_time=now",
+      "guard=now"
+    ],
+    "auditStateBindings": [
+      "OLD_PREP",
+      "new OUTPUT",
+      "original BUILD",
+      "current SOURCE",
+      "CAPTURE_ROOT",
+      "CAPTURE_PRIMARY",
+      "CAPTURE_TERMINAL",
+      "CONTROL_PINS",
+      "LOGICAL_ARGV",
+      "CHILD_ENV",
+      "PACKAGE",
+      "LOG_CAP",
+      "ROOT_CAP",
+      "SHM_OWNER",
+      "CONTROL_RECORDS",
+      "INPUT_AUDITS",
+      "OBSERVED_TEST_COUNTS",
+      "B",
+      "MODEL",
+      "MODEL_PACKAGES",
+      "CAPTURE"
+    ],
+    "literalSourceConstants": [
+      "CONTROL_PINS",
+      "LOGICAL_ARGV",
+      "CHILD_ENV",
+      "READONLY_ROOTS",
+      "RULE_SHA256",
+      "NAMESPACE_BITS"
+    ],
+    "separatelyAdaptedBoundary": {
+      "originalFunction": "boundary_qualification",
+      "edits": [
+        {
+          "before": "own['ppid']==os.getpid()",
+          "after": "own['ppid']==request['parentProcess']['pid']"
+        },
+        {
+          "before": "'parentAfter':parent_mount_check(),",
+          "after": "'currentPostclosureParent':parent_mount_check(),\n            'originalEndParentSampleReconstructed':False,"
+        }
+      ],
+      "originalBootstrapUsedAsDataOnly": true
+    }
+  },
+  "generatedPlan": {
+    "roleCounts": {
+      "importcfg": 191,
+      "vet": 176,
+      "asmhdr": 32,
+      "symabis": 32,
+      "compileOutputs": 190,
+      "asmOutputs": 92,
+      "testmain": 1,
+      "binary": 1
+    },
+    "metadataUnique": 683,
+    "wholeReadUnique": 401,
+    "retainedProofUnique": 369,
+    "originalTrace": {
+      "gitBlob": "377ab626ab257a52fb392e82cafcd7fbd028dbcf",
+      "bytes": 1317985,
+      "sha256": "cadb7ef3e9c73a8ff8ef2783651a32d76d58b07e7c8436ade59321b6868d8d3d",
+      "jsonEvents": 1791,
+      "traceCommands": 460
+    },
+    "actualModel": {
+      "gitBlob": "5bdd04fb7bff81e337db95ee66bb4ae7d518b9d0",
+      "packages": 191,
+      "sourceFiles": 1330,
+      "modules": 13,
+      "admittedGoFiles": 1264,
+      "actualCompilerGoFiles": 1263,
+      "metadataOnlyUnsafe": 1,
+      "assemblyFiles": 60,
+      "nonGeneratedCompiledPackages": 189,
+      "vetConfigurations": 176,
+      "importConfigurations": 191,
+      "selectedParents": 6,
+      "selectedChildren": 0
+    },
+    "lineage": "The exact 683 paths are reconstructed from the whole retained original trace. All current mtime and ctime fields must be within request.json mtime_ns through terminal-failure.json mtime_ns. Current full11 is frozen before body reads and rechecked through final retention; no completion-time generated hashes are invented.",
+    "bodyLimits": {
+      "individual": 33554432,
+      "all401Bytes": 67108864,
+      "aggregateWholeReadBytes": 134217728,
+      "aggregateWholeReadCalls": 4096
+    },
+    "proofCopyRule": "Exact owned work descendants become collision-free relative names using '__'; exclusive fresh readback-proven copies only. No original build/cache/source write, removal or mode change.",
+    "ELF": "Whole current linked/invoked binary is retained, hashed and structurally checked for ELF64 little endian AArch64 ET_EXEC, bounded program table, no PT_INTERP and one executable LOAD containing entry. The original executable mode and exact trace/full11 path are joined. This is not execution or a historical-completion hash.",
+    "roleMapDigest": {
+      "sha256": "3f7f28faf9acf1767bef9f8283caef892df061431dbb3a61848b75697e544522",
+      "encoding": "UTF-8 bytes of JavaScript JSON.stringify(generatedRoles), preserved insertion order, no trailing LF; not Python sorted canonical JSON"
+    }
+  },
+  "resourcePolicy": {
+    "workSeconds": 90,
+    "outerSeconds": 150,
+    "ROOTLive": 1073741824,
+    "ROOTAggregateCap": 33554432,
+    "ROOTRoots": [
+      "original preparation",
+      "original output",
+      "new preparation",
+      "new output"
+    ],
+    "finalReserve": 1048576,
+    "ROOTEntries": 4096,
+    "tmpfsOwnedCap": 805306368,
+    "tmpfsLive": 134217728,
+    "tmpfsLiveInodes": 4096,
+    "tmpfsEntries": 20000,
+    "MemAvailableLive": 1073741824,
+    "combinedMemoryCap": 1879048192,
+    "addressSpace": 268435456,
+    "FDLimit": 32,
+    "fileSizeLimit": 33554432,
+    "CPUSeconds": 120,
+    "coreBytes": 0,
+    "newChildren": 0,
+    "newInitialCompileAdmissionClaim": false,
+    "fitClaim": false,
+    "finalReservedSeconds": 30,
+    "absoluteSeconds": 120,
+    "unusedWorkTimeAvailableToFinalization": true,
+    "deadlineInterpretation": "The work deadline is START+90 and the absolute deadline is START+120. Finalization sets its deadline to the absolute deadline, so it may also use unused work time; 30 seconds is reserved after a full 90-second work phase, not a separate maximum finalization duration."
+  },
+  "outputProtocol": {
+    "primary": {
+      "path": "receipt.json",
+      "schema": "pinkha-causal6-attempt2-postclosure-qualification-primary-v1",
+      "status": "PROVISIONAL_REQUIRES_NEW_SUCCESSFUL_ORIGINAL_JOB_AND_POSTCLOSURE_STDOUT",
+      "maximumBytes": 2097152
+    },
+    "terminal": {
+      "path": "terminal-candidate.json",
+      "schema": "pinkha-causal6-attempt2-postclosure-terminal-candidate-v1",
+      "status": "CANDIDATE_REQUIRES_NEW_SUCCESSFUL_ORIGINAL_JOB_AND_POSTCLOSURE_STDOUT",
+      "maximumBytes": 262144
+    },
+    "stdout": {
+      "schema": "pinkha-causal6-attempt2-postclosure-qualified-stdout-v1",
+      "qualifiedStatus": "PASS_POSTCLOSURE_RETAINED_CAUSAL6_AUDIT_ORIGINAL_OWNER_FAILED",
+      "failureStatus": "FAIL_POSTCLOSURE_UNQUALIFIED_ORIGINAL_OWNER_REMAINS_FAILED",
+      "maximumBytes": 65536
+    },
+    "failure": {
+      "path": "terminal-failure.json",
+      "maximumBytes": 65536,
+      "preservePartialOwnEvidence": true
+    },
+    "finalWholeReadbackArtifacts": 371,
+    "finalRequiredGuards": [
+      "all369 proof bytes and full11",
+      "whole provisional primary and terminal",
+      "all2141 source rows and12 original controls",
+      "all683 generated rows and derived directories",
+      "original six artifacts and old output membership",
+      "new source/preparation full11",
+      "whole executed Python/library with explicit atime-only exception",
+      "aggregate resources",
+      "same current namespace/mount",
+      "only original0/1/2 descriptors"
+    ],
+    "RootQualification": "A future exact original succeeded/exit0/nontruncated job envelope plus the one qualified final stdout and full output readback are mandatory. A primary or terminal candidate alone never qualifies. Original failed job status is never changed."
+  },
+  "scopeLimits": {
+    "noOriginalMainExecution": true,
+    "noGoOrTestRerun": true,
+    "noOriginalMutation": true,
+    "noCacheCleanup": true,
+    "noNetworkCall": true,
+    "noOldPIDProbe": true,
+    "noCgoAcceptance": true,
+    "noHermeticResolverOrAnalyzerIOClaim": true,
+    "noFutureNativeGrant": true,
+    "historicalIntermediateSamplesReconstructed": false,
+    "originalFinalSampleReconstructed": false,
+    "originalFailedOutcomeUnchanged": true
+  },
+  "sourcePeers": {
+    "loaderAndELF": {
+      "gitBlob": "97ae53c54e07447d125781173b736ad5574ce850",
+      "bytes": 12680,
+      "sha256": "5ec124de36ec6ffa4e093231fc050237802fa27659acf0d16a872460da6e86c1"
+    },
+    "representation": {
+      "gitBlob": "33dac9698d2e2b09c1c719b62de8f6a87ecb00c0",
+      "bytes": 13587,
+      "sha256": "ea2bd4ac825568e002412c8c738c553fcf187a11adeb6050aa1e73a1fe73a6ff"
+    },
+    "prelude": {
+      "gitBlob": "b9638692d4a4336d95f886d961b659e06fb19e1f",
+      "bytes": 6178,
+      "sha256": "861e0b6e3e1074da982ee6df28f6c7f1bbe41ad195a6ab77e5fe3eb331bc2643"
+    }
+  },
+  "references": {
+    "proposal": {
+      "gitBlob": "3b94e72308a53d6745cb36d3ec0eca9d52271939",
+      "bytes": 13370,
+      "sha256": "33f65932df14b8bec035521eae898489a6ab8f6977137f2c9a7d2eca5d0f937c"
+    },
+    "correctionInverse": {
+      "gitBlob": "de2b8205639cde9f56639a65746135724a64cae8",
+      "bytes": 40215,
+      "sha256": "44a0202ac5708b78462197146c47ab0951a585eded876e97296813e8d9134bac"
+    },
+    "correctionPeer": {
+      "gitBlob": "33dac9698d2e2b09c1c719b62de8f6a87ecb00c0",
+      "bytes": 13587,
+      "sha256": "ea2bd4ac825568e002412c8c738c553fcf187a11adeb6050aa1e73a1fe73a6ff"
+    },
+    "preludePeer": {
+      "gitBlob": "b9638692d4a4336d95f886d961b659e06fb19e1f",
+      "bytes": 6178,
+      "sha256": "861e0b6e3e1074da982ee6df28f6c7f1bbe41ad195a6ab77e5fe3eb331bc2643"
+    },
+    "originalEvidenceCommit": "e3a057d0aa2fcc61b807a31b3a052a1cf9276eb0",
+    "logReadFrame": {
+      "gitBlob": "7601d0ad003e297c9676617c91b28a66b2a85248",
+      "bytes": 118660
+    },
+    "logDecoded": {
+      "gitBlob": "13ed066e9a0868deeae5c11ebfbf928024352893",
+      "bytes": 1440377,
+      "sha256": "d48c779422f269b95c7bf3c59075bb3eb48a432677df667960eb5d64e736daeb"
+    }
+  },
+  "staticChecks": {
+    "wholeEmbeddedPins": 6,
+    "wholeSelectedFunctionPins": 39,
+    "generatedUniqueCounts": [
+      683,
+      401,
+      369
+    ],
+    "PythonParseOrExecution": false,
+    "hostActions": 0
+  },
+  "metadataOnlyPredecessor": {
+    "gitBlob": "fc511be65f545040ed206c970f6d84e49b1a3809",
+    "bytes": 17850,
+    "sha256": "4e7aa5f5c8d2d01e332509e0a3c36330cdc44b5ca90089d29e485c1170ba59de"
+  }
+}
