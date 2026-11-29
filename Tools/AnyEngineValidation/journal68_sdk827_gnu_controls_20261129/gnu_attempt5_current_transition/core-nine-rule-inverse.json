@@ -1,0 +1,436 @@
+{
+  "schema": "pinkha-gnu5-current-transition-core-exact-delta-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_IMPORTED_OR_EXECUTED",
+  "donor": {
+    "gitBlob": "98d1852183df5163235aad65e5cb5f8baf7cb3c4",
+    "bytes": 60531,
+    "sha256": "491bfd869b7f9b20a1df6318bee77d4b46f3d25b1adee1522ce675b5dca7fed8"
+  },
+  "current": {
+    "gitBlob": "4af4a30eb1f1c915362c42ec07ebd9976f2f43d5",
+    "bytes": 90030,
+    "sha256": "49d224d2dad61d603648dc200d7e1e1ed123920e1e7ffbc88455a05750f00a05"
+  },
+  "preservedFirstDraft": {
+    "gitBlob": "ae29c741a3fb8427f8ed86fb0039461d1f20b8cb",
+    "bytes": 89956,
+    "sha256": "a79fe316cbbad949599df85e892c53369654f8d6ee86ca96a7aa5a2d2542f56e"
+  },
+  "currentCapsule": {
+    "gitBlob": "c34d8aab3ec458de3afcfb86c93d55fba1221d57",
+    "bytes": 125470,
+    "sha256": "51c9b7f46f2cfc55f76fcec398de314108c91ca2a377788317f414f5b1e6b328"
+  },
+  "originalCapsule": {
+    "gitBlob": "56eca29b0cacbbfb490ca477eaa597439211d696",
+    "bytes": 205280,
+    "sha256": "baf551078c91df350acc807e89dbc641334725c8976fee33b81106213731c263"
+  },
+  "literalEdits": [
+    {
+      "label": "bounded gzip decoder import",
+      "before": "import struct\n",
+      "after": "import struct\nimport zlib\n",
+      "count": 1
+    },
+    {
+      "label": "separate exact current qualifier and historical claim projection",
+      "before": "\ndef pread_exact(fd, count, offset, size, tick, charge, reserve):",
+      "after": "\nCURRENT_TRANSITION_CAPSULE_PIN = {\"gitBlob\":\"c34d8aab3ec458de3afcfb86c93d55fba1221d57\",\"bytes\":125470,\"sha256\":\"51c9b7f46f2cfc55f76fcec398de314108c91ca2a377788317f414f5b1e6b328\"}\nCURRENT_TRANSITION_ORIGINAL_PINS = {\"original-observer-tool.json\":{\"gitBlob\":\"473ed2768940f78c6a2d313762a267e9761ad784\",\"bytes\":23821,\"sha256\":\"9ddd5132e1f4f2c973aac2b74804cc1fea77f6e086740e2f88ce7806a008a720\"},\"current-observer-packet.json\":{\"gitBlob\":\"f93955ef22c9ff8c8064e02b5ea7ac49ff0d9bbd\",\"bytes\":51713,\"sha256\":\"6dd3264f1827417810ff68dbdb20fee3a5dcdbdb2cdbe864dc1ad4c91557e3cd\"},\"root-current-observation-qualification.json\":{\"gitBlob\":\"a33cbcec4bf1854175920c47654ea783a14b4ebd\",\"bytes\":3688,\"sha256\":\"7df14f639a7e4a439b120084eb9c6fad2daebbab11ac43a669500c04e8035eaa\"},\"original-fixed50-tool.json\":{\"gitBlob\":\"9c58111ec23f545b70a77895e1ad0a57f40e3d7c\",\"bytes\":27913,\"sha256\":\"23f296d53bf9cede93a870ff5608437eba5a7448fb33f65c32981ffde7cb59f4\"},\"fixed50-qualification.json\":{\"gitBlob\":\"9f7f02a1fa8fb7e60831a908c593621c7b81a361\",\"bytes\":4346,\"sha256\":\"4985eb2d33963b6a86011fe04f40e351521fc1222a4280a1a592817dd81a197e\"}}\nCURRENT_TRANSITION_RESULT_PINS = {\"worker\":{\"gitBlob\":\"55f10dc668b9300f833b5c73b6ef36f19d350de3\",\"bytes\":162883,\"sha256\":\"235dd075dd0abb359cfea1eaf2480628e9eb3ff56d105c85c073d9c2ae3012a7\"},\"observer\":{\"gitBlob\":\"6efe43d3766432818696b09322bde64ef20d9379\",\"bytes\":98667,\"sha256\":\"4d5190da926f3d9425dfc82a34de0f6d2abb8db43eff40250d161a4e1844f7f7\"},\"bootstrap\":{\"gitBlob\":\"f74b6e5c3f37929dbd0b795e59aafe2332bbcd81\",\"bytes\":5447,\"sha256\":\"71531a44ab61f20960e08ae9a8773c22461a6cf888dfdfb49add477e20ea1b6a\"},\"packet\":{\"gitBlob\":\"f93955ef22c9ff8c8064e02b5ea7ac49ff0d9bbd\",\"bytes\":51713,\"sha256\":\"6dd3264f1827417810ff68dbdb20fee3a5dcdbdb2cdbe864dc1ad4c91557e3cd\"},\"rootSourcePeer\":{\"gitBlob\":\"622885e34e82c1579ecda29fb2f1dcf967567c8f\",\"bytes\":5912,\"sha256\":\"6b90cbbfa2e5630143c39897222bc89434be0188e05d18285af278b632e34767\"},\"outerStdout\":{\"gitBlob\":\"56c50c745378853f8ac8472cc996a1252eeb9946\",\"bytes\":23277,\"sha256\":\"c7fa4de919f122142cde8f9e7ada92685dde8842b477660a9cc91a5b0d8afbd8\"},\"parentRecord\":{\"gitBlob\":\"b89494bba7e5e5e7b461a5a054e1940448ba0ad5\",\"bytes\":76278,\"sha256\":\"8c0e803fb3a5129dfc4877bde0a28eebf10cc42f07cbf925984c995b329ceb45\"},\"childStdout\":{\"gitBlob\":\"eec42451cc7ba71f5f0bb4f0b1b2adab51b44bc8\",\"bytes\":54530,\"sha256\":\"921138c8f49bd6c8002c3c5c610617a8c94d1010d5b4f2a06cffebeaa352b4f3\"},\"bootstrapStdout\":{\"gitBlob\":\"eeb01b9fee8157ce5d491530bb10ae8f17cce477\",\"bytes\":693,\"sha256\":\"ba2f883eb32753ff092f248a9962e356419d3b6b2a8fdb574b369272420a43e6\"},\"childStderr\":{\"gitBlob\":\"e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\",\"bytes\":0,\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"},\"fixed50Stdout\":{\"gitBlob\":\"4a76bbcc206a070139861f260e437710b6c60995\",\"bytes\":24863,\"sha256\":\"f74f5227f8c4c31b6337ce031947668ef8081f974d750b052f67c40aacb181de\"}}\nCURRENT_TRANSITION_CHANGES = {\"namespaces\":[{\"path\":\"/etc\",\"indices\":[8,9,10],\"values\":[\"2049\",\"38\",\"16877\",\"0\",\"0\",\"132\",\"12288\",\"24\",\"1795956272870669761\",\"1795955311563043295\",\"1795955311563043295\"]},{\"path\":\"/mnt\",\"indices\":[8],\"values\":[\"2049\",\"1668\",\"16877\",\"0\",\"0\",\"3\",\"4096\",\"8\",\"1795958765418413264\",\"1795381952609938289\",\"1795381952609938289\"]},{\"path\":\"/usr/lib\",\"indices\":[8],\"values\":[\"2049\",\"4177\",\"16877\",\"0\",\"0\",\"88\",\"4096\",\"8\",\"1795959236536204806\",\"1795587855035194678\",\"1795587855035194678\"]},{\"path\":\"/usr/lib/aarch64-linux-gnu\",\"indices\":[8],\"values\":[\"2049\",\"4852\",\"16877\",\"0\",\"0\",\"61\",\"69632\",\"144\",\"1795959236535204800\",\"1795761490787918986\",\"1795761490787918986\"]}],\"symlinks\":[{\"path\":\"/usr/lib/aarch64-linux-gnu/libisl.so.23\",\"indices\":[8],\"values\":[\"2049\",\"102269\",\"41471\",\"0\",\"0\",\"1\",\"16\",\"0\",\"1795961075918079713\",\"1727872850000000000\",\"1795391110372926177\"]},{\"path\":\"/usr/lib/aarch64-linux-gnu/libmpc.so.3\",\"indices\":[8],\"values\":[\"2049\",\"102275\",\"41471\",\"0\",\"0\",\"1\",\"15\",\"0\",\"1795961338342630564\",\"1727872851000000000\",\"1795391110466926732\"]},{\"path\":\"/usr/lib/aarch64-linux-gnu/libresolv.so\",\"indices\":[8],\"values\":[\"2049\",\"102258\",\"41471\",\"0\",\"0\",\"1\",\"14\",\"0\",\"1795961338342630564\",\"1793899106000000000\",\"1795391110165924956\"]}],\"files\":[{\"path\":\"/usr/lib/aarch64-linux-gnu/libpthread.a\",\"indices\":[8],\"values\":[\"2049\",\"102242\",\"33188\",\"0\",\"0\",\"1\",\"8\",\"8\",\"1795959236624205326\",\"1793899106000000000\",\"1795391110165924956\"]}]}\nCURRENT_TRANSITION_INPUT_BYTES = 50828\n\ndef qualify_current_transition(raw, retained):\n    \"\"\"Qualify exact received current evidence; preserve the original19 and old full11.\"\"\"\n    exact_raw_pin(raw, CURRENT_TRANSITION_CAPSULE_PIN)\n    capsule = json.loads(raw)\n    require(set(capsule) == {\"schema\", \"status\", \"originalGNURetainedCapsule\", \"originals\"}\n            and capsule[\"schema\"] == \"pinkha-journal68-gnu-current-transition-capsule-v1\"\n            and capsule[\"status\"] ==\n                \"SEALED_ACTUAL_CURRENT_OBSERVATION_WITH_SEPARATE_ORIGINAL_IDENTITIES_NOT_GNU_OR_TEST_ACCEPTANCE\"\n            and capsule[\"originalGNURetainedCapsule\"] == RETAINED_CAPSULE_PIN\n            and set(capsule[\"originals\"]) == set(CURRENT_TRANSITION_ORIGINAL_PINS),\n            \"one separately pinned complete current-observation capsule\")\n    bodies, originals = {}, {}\n    for name, pin in CURRENT_TRANSITION_ORIGINAL_PINS.items():\n        member = capsule[\"originals\"][name]\n        require(set(member) == {\"gitBlob\", \"bytes\", \"sha256\", \"utf8\"}\n                and all(member[k] == v for k, v in pin.items())\n                and type(member[\"utf8\"]) is str, \"exact current raw original member\")\n        body = member[\"utf8\"].encode(\"utf-8\")\n        exact_raw_pin(body, pin)\n        bodies[name], originals[name] = body, json.loads(body)\n    pins = CURRENT_TRANSITION_RESULT_PINS\n    tool = originals[\"original-observer-tool.json\"]\n    require(tool[\"ok\"] is True and tool[\"returncode\"] == 0\n            and tool[\"interpreter\"] == \"python3\" and tool[\"cleanup\"] is True\n            and 0 <= tool[\"duration\"] <= 40 and type(tool[\"output\"]) is str,\n            \"actual complete successful original observer tool, never a failed predecessor\")\n    wire = tool[\"output\"].encode(\"utf-8\")\n    exact_raw_pin(wire, pins[\"outerStdout\"])\n    frame = json.loads(wire)\n    require(set(frame) == {\"body\", \"rawBytes\", \"rawSHA256\", \"gzipBytes\"}\n            and type(frame[\"body\"]) is str and len(wire) <= 98304\n            and type(frame[\"rawBytes\"]) is int and 0 < frame[\"rawBytes\"] <= 196608\n            and type(frame[\"gzipBytes\"]) is int and 0 < frame[\"gzipBytes\"] <= 98304,\n            \"bounded complete original worker transport\")\n    compressed = base64.b64decode(frame[\"body\"], validate=True)\n    require(len(compressed) == frame[\"gzipBytes\"], \"exact original gzip bytes\")\n    inflater = zlib.decompressobj(31)\n    parent_raw = inflater.decompress(compressed, 196609)\n    require(inflater.eof and not inflater.unused_data and not inflater.unconsumed_tail\n            and len(parent_raw) <= 196608, \"one bounded complete gzip member\")\n    parent_raw += inflater.flush(196609 - len(parent_raw))\n    require(len(parent_raw) == frame[\"rawBytes\"]\n            and hashlib.sha256(parent_raw).hexdigest() == frame[\"rawSHA256\"]\n            and len(compressed) >= 18\n            and struct.unpack(\"<II\", compressed[-8:]) ==\n                (zlib.crc32(parent_raw) & 0xffffffff, len(parent_raw)),\n            \"original gzip CRC, ISIZE, exact raw length and SHA256\")\n    exact_raw_pin(parent_raw, pins[\"parentRecord\"])\n    parent = json.loads(parent_raw)\n    require(parent_raw == canonical(parent) + b\"\\n\"\n            and parent[\"schema\"] == \"pinkha-gnu-transition-exact-observer-worker-launch-v1\"\n            and parent[\"status\"] ==\n                \"EXACT_CHILD_OBSERVATION_COMPLETE_NOT_GNU_REUSE_OR_RUNTIME_ACCEPTANCE\"\n            and parent[\"sourcePin\"] == pins[\"observer\"]\n            and parent[\"bootstrapPin\"] == pins[\"bootstrap\"]\n            and parent[\"packetPin\"] == pins[\"packet\"]\n            and parent[\"topology\"] == \"ONE_NEW_FORK_EXEC_WORKER_NOT_SAME_PID_EXEC\"\n            and parent[\"forkCount\"] == 1 and parent[\"stdinBytesWritten\"] == pins[\"observer\"][\"bytes\"],\n            \"genuine exact isolated new-worker source, ingress and packet\")\n    require(all(parent[k] is True for k in (\"childObservationQualified\", \"directReaped\",\n                \"normalDirectCompletion\", \"groupAbsentAfterReap\", \"allOwnedDescriptorsClosed\",\n                \"retainedOriginalFramesComplete\"))\n            and all(parent[k] is False for k in (\"forcedCleanup\", \"counterAssignedOrReset\",\n                \"observerSourceModified\", \"runtimeAcceptance\", \"GNUReuseQualification\"))\n            and parent[\"cleanupSignals\"] == parent[\"cleanupErrors\"] == []\n            and parent[\"workerExitCode\"] == parent[\"workerWaitStatus\"] == 0\n            and parent[\"GNUActions\"] == parent[\"targetWrites\"] == parent[\"originalNineteenReplayed\"] == 0\n            and parent[\"pipeEOF\"] == {\"bootstrap\":True, \"stderr\":True, \"stdout\":True},\n            \"original normal wait4, all original EOF and positive absence; no GNU replay\")\n    identity = parent[\"workerIdentity\"]\n    require(identity == {\"pid\":533372, \"ppid\":533371, \"pgid\":533372,\n                         \"sid\":533372, \"startTicks\":\"748959683\"}\n            and parent[\"parentPID\"] == identity[\"ppid\"]\n            and parent[\"workerPID\"] == identity[\"pid\"]\n            and parent[\"workerRusage\"][\"maxRSSBytes\"] == 17461248 <= 67108864\n            and parent[\"workerRusage\"][\"maxRSSKiB\"] * 1024 == 17461248\n            and parent[\"parentFinalSelfMaxRSSBytes\"] <= 134217728\n            and parent[\"workerLimits\"] == {\n                \"addressSpaceBytes\":134217728, \"coreBytes\":0, \"cpuSeconds\":[3,4],\n                \"descriptors\":32, \"fileSizeBytes\":0, \"observerSeconds\":20,\n                \"sampledLifetimeRSSBytes\":67108864, \"sourceIngressSeconds\":5,\n                \"wholeWorkerSeconds\":25}\n            and parent[\"parentLimits\"] == {\n                \"addressSpaceBytes\":268435456, \"coreBytes\":0, \"cpuSeconds\":[6,8],\n                \"descriptors\":32, \"fileSizeBytes\":0, \"outerToolSeconds\":40,\n                \"sampledLifetimeRSSBytes\":134217728, \"totalSeconds\":35, \"workSeconds\":27}\n            and 0 <= parent[\"seconds\"] <= 35,\n            \"independent historical parent/child limits and actual lifetime counters\")\n    streams = {}\n    require(set(parent[\"originalStreams\"]) == {\"stdout\", \"stderr\", \"bootstrap\"},\n            \"all three original worker pipes retained\")\n    for name, key in ((\"stdout\",\"childStdout\"), (\"stderr\",\"childStderr\"),\n                      (\"bootstrap\",\"bootstrapStdout\")):\n        row = parent[\"originalStreams\"][name]\n        require(set(row) == {\"base64\", \"bytes\", \"sha256\"}, \"closed original stream\")\n        data = base64.b64decode(row[\"base64\"], validate=True)\n        exact_raw_pin(data, pins[key])\n        require(row[\"bytes\"] == len(data) and row[\"sha256\"] == pins[key][\"sha256\"],\n                \"independent complete original stream pin\")\n        streams[name] = data\n    require(streams[\"stderr\"] == b\"\", \"successful original child has empty stderr\")\n    bootstrap, child = json.loads(streams[\"bootstrap\"]), json.loads(streams[\"stdout\"])\n    require(streams[\"bootstrap\"] == canonical(bootstrap)+b\"\\n\"\n            and streams[\"stdout\"] == canonical(child)+b\"\\n\"\n            and bootstrap[\"schema\"] == \"pinkha-gnu-transition-new-worker-bootstrap-v1\"\n            and bootstrap[\"sourcePin\"] == pins[\"observer\"]\n            and bootstrap[\"sourceBytesRead\"] == pins[\"observer\"][\"bytes\"]\n            and bootstrap[\"pid\"] == bootstrap[\"pgid\"] == bootstrap[\"sid\"] == identity[\"pid\"]\n            and bootstrap[\"parentPID\"] == identity[\"ppid\"]\n            and bootstrap[\"isolated\"] == bootstrap[\"noSite\"] == 1\n            and bootstrap[\"dontWriteBytecode\"] is True and bootstrap[\"optimize\"] == 0\n            and bootstrap[\"cwd\"] == \"/\" and bootstrap[\"originalObserverUnmodified\"] is True\n            and bootstrap[\"counterAssignedOrReset\"] is False\n            and bootstrap[\"realInitialSelfMaxRSSBytes\"] ==\n                parent[\"bootstrapInitialSelfMaxRSSBytes\"] <= 67108864\n            and bootstrap[\"realPreObserverSelfMaxRSSBytes\"] ==\n                parent[\"bootstrapPreObserverSelfMaxRSSBytes\"] <= 67108864,\n            \"exact bootstrap identity/source and actual unmodified child counter\")\n    packet = originals[\"current-observer-packet.json\"]\n    require(packet[\"schema\"] == \"pinkha-gnu4-exact-configuration-transition-observer-packet-v5\"\n            and child[\"schema\"] == \"pinkha-gnu4-exact-configuration-transition-observation-v5\"\n            and child[\"status\"] == parent[\"observerStatus\"] ==\n                \"FIXED_CURRENT_TRANSITION_OBSERVED_NOT_REUSE_OR_RUNTIME_ACCEPTANCE\"\n            and child[\"packetPin\"] == pins[\"packet\"]\n            and child[\"originalObservationPin\"] == packet[\"originalObservationPin\"] ==\n                RETAINED_ORIGINAL_PINS[\"gnu-observation.json\"]\n            and child[\"originalLedgerSHA256\"] == packet[\"originalLedgerSHA256\"] ==\n                RETAINED_LEDGER_SHA256,\n            \"exact current packet separately joins the unmodified original ledger\")\n    require(child[\"completedPasses\"] == 2 and child[\"operations\"] == 8193 <= 20000\n            and child[\"payloadBytesRead\"] == 50820 and child[\"payloadReadRequestedBytes\"] == 50821\n            and child[\"peakOwnedFDs\"] <= 32 and 0 <= child[\"seconds\"] <= 20\n            and child[\"cleanupErrors\"] == []\n            and all(child[k] is True for k in (\"allOwnedDescriptorsClosed\",\n                \"all50FilesFull11Exact\", \"all49OtherFilesOriginalFull11Exact\",\n                \"all16SymlinkTargetsAndFull11Exact\", \"all13OtherSymlinksOriginalFull11Exact\",\n                \"all19OtherNamespacesFull11Exact\", \"all77AliasesExact\",\n                \"originalExpectedRowsUnmodified\", \"futureOwnerMustRecheckAllCurrentFull11AndPreloadAbsence\"))\n            and all(child[k] is False for k in (\"configurationInventoryComplete\",\n                \"historicalChangedFileUnchangedClaim\", \"historicalChangedSymlinkUnchangedClaim\",\n                \"historicalMntUnchangedClaim\", \"historicalPreloadAbsenceClaim\",\n                \"payloadContentExported\", \"reuseQualification\", \"runtimeAcceptance\"))\n            and all(child[k] == 0 for k in (\"children\", \"targetWrites\",\n                \"directoryNamesEnumerated\", \"xattrReads\")),\n            \"the complete bounded current observation grants no historical or runtime assertion\")\n    root = originals[\"root-current-observation-qualification.json\"]\n    require(root[\"schema\"] == \"pinkha-w1-root-current-gnu-observation-qualification-v1\"\n            and root[\"status\"] ==\n                \"ACTUAL_EXACT_CURRENT_OBSERVATION_QUALIFIED_NOT_GNU_REUSE_OR_BEHAVIOR_ACCEPTANCE\"\n            and root[\"sourceReview\"] == pins[\"rootSourcePeer\"]\n            and all(v is True for v in root[\"independentJoins\"].values())\n            and root[\"actual\"][\"returncode\"] == root[\"actual\"][\"childExitCode\"] == 0\n            and root[\"actual\"][\"childIdentity\"] == identity\n            and root[\"actual\"][\"childRealMaxRSSBytes\"] == parent[\"workerRusage\"][\"maxRSSBytes\"]\n            and root[\"actual\"][\"metadataPasses\"] == 2\n            and root[\"scope\"][\"all19PriorGNUActionsPreserved\"] is True\n            and root[\"scope\"][\"originalNineteenReplayed\"] == 0\n            and root[\"scope\"][\"configurationInventoryComplete\"] is False,\n            \"separate original Root qualification, without converting observation to execution\")\n    for name, key in ((\"C-file-worker-actual-tool-raw\",None),\n                      (\"C-file-worker-actual-stdout-raw\",\"outerStdout\"),\n                      (\"C-file-worker-actual-record-raw\",\"parentRecord\"),\n                      (\"C-file-worker-actual-child-stdout-raw\",\"childStdout\"),\n                      (\"C-file-worker-actual-child-stderr-raw\",\"childStderr\"),\n                      (\"C-file-worker-actual-child-bootstrap-raw\",\"bootstrapStdout\")):\n        expected = (CURRENT_TRANSITION_ORIGINAL_PINS[\"original-observer-tool.json\"]\n                    if key is None else pins[key])\n        require(root[\"originals\"][name] == expected, \"Root joins each exact raw original\")\n    old = retained[\"observation\"][\"inputLedger\"]\n    require(hashlib.sha256(canonical(old)).hexdigest() == RETAINED_LEDGER_SHA256,\n            \"original retained ledger remains literal and unmodified\")\n    current = {\"schema\":\"pinkha-journal68-gnu-exact-current-ledger-projection-v1\",\n               \"files\":[], \"namespaces\":[], \"symlinks\":[],\n               \"logicalAliases\":json.loads(canonical(old[\"logicalAliases\"]))}\n    require(packet[\"logicalAliases\"] == old[\"logicalAliases\"]\n            and set(child[\"currentRows\"]) == {\"files\", \"namespaces\", \"symlinks\", \"logicalAliases\"},\n            \"all original logical mappings stay unchanged\")\n    for kind, count in ((\"files\",50), (\"namespaces\",23), (\"symlinks\",16)):\n        previous = {v[\"path\"]:v for v in old[kind]}\n        actual = {v[\"path\"]:v for v in child[\"currentRows\"][kind]}\n        require(len(previous) == len(actual) == len(packet[kind]) == count\n                and [v[\"path\"] for v in packet[kind]] == sorted(previous)\n                and set(actual) == set(previous), \"exact complete original/current path sets\")\n        wanted_changes = {v[\"path\"]:v for v in CURRENT_TRANSITION_CHANGES[kind]}\n        seen_changes = set()\n        for row in packet[kind]:\n            path, prior = row[\"path\"], previous[row[\"path\"]]\n            before = row[\"originalMetadata11\"] if kind == \"namespaces\" else row[\"metadata11\"]\n            after = metadata_shape(row[\"currentExpectedMetadata11\"])\n            require(before == prior[\"metadata11\"]\n                    and row[\"changedIndices\"] == [i for i in range(11) if before[i] != after[i]],\n                    \"every original/current full11 field and declared transition retained\")\n            if row[\"changedIndices\"]:\n                required = wanted_changes.get(path)\n                require(required is not None and row[\"changedIndices\"] == required[\"indices\"]\n                        and after == required[\"values\"], \"only the exact separately observed current values\")\n                seen_changes.add(path)\n            else:\n                require(after == before, \"every other current full11 remains original-exact\")\n            projection = json.loads(canonical(prior))\n            projection[\"metadata11\"] = list(after)\n            if kind == \"files\":\n                require(all(row[k] == prior[k] for k in (\"bytes\", \"sha256\", \"roles\"))\n                        and actual[path] == {\"path\":path, \"bytes\":prior[\"bytes\"],\n                            \"metadata11\":after, \"retainedWholeByteSHA256\":prior[\"sha256\"],\n                            \"payloadRehashedThisObservation\":path == \"/etc/ld.so.cache\"},\n                        \"all50 exact retained bytes and actual current file identities\")\n                projection[\"retainedOriginalMetadata11\"] = list(before)\n                projection[\"currentMetadataObservationPin\"] = dict(pins[\"childStdout\"])\n            elif kind == \"symlinks\":\n                require(row[\"targetBase64\"] == prior[\"targetBase64\"]\n                        and actual[path] == projection, \"all16 exact current raw symlink targets\")\n            else:\n                require(actual[path] == projection, \"all23 exact current namespace observations\")\n            current[kind].append(projection)\n        require(seen_changes == set(wanted_changes), \"all and only explicit current transitions\")\n    filemap = {v[\"path\"]:v for v in current[\"files\"]}\n    nsmap = {v[\"path\"]:v[\"metadata11\"] for v in current[\"namespaces\"]}\n    require(len(child[\"currentRows\"][\"logicalAliases\"]) == 77, \"all77 actual aliases\")\n    for original, actual in zip(old[\"logicalAliases\"], child[\"currentRows\"][\"logicalAliases\"]):\n        physical = original[\"physicalPath\"]\n        metadata = filemap[physical][\"metadata11\"] if physical in filemap else nsmap[physical]\n        require(actual == dict(original, metadata11=metadata, currentRawTargetsAndFull11Exact=True),\n                \"each original alias resolves to its complete separately observed current physical identity\")\n    cache = child[\"cacheRead\"]\n    require(cache == {\"path\":\"/etc/ld.so.cache\", \"bytes\":50820,\n            \"sha256\":filemap[\"/etc/ld.so.cache\"][\"sha256\"],\n            \"metadata11\":filemap[\"/etc/ld.so.cache\"][\"metadata11\"],\n            \"wholeBytesHashed\":True, \"EOFObserved\":True,\n            \"beforeOpenAfterFull11Exact\":True, \"finalPassFull11Exact\":True,\n            \"payloadContentExported\":False}, \"fresh complete exact loader-cache byte witness\")\n    require(child[\"preloadObservations\"] == [\n        {\"path\":\"/etc/ld.so.preload\", \"pass\":i, \"state\":\"ABSENT\",\n         \"parentFull11\":nsmap[\"/etc\"], \"payloadBytesRead\":0,\n         \"symlinkFollowed\":False, \"historicalAbsenceClaim\":False} for i in (1,2)],\n        \"new preload absence is proved only at the two genuine current passes\")\n    fixed_tool = originals[\"original-fixed50-tool.json\"]\n    require(fixed_tool[\"ok\"] is True and fixed_tool[\"returncode\"] == 0\n            and 0 <= fixed_tool[\"duration\"] <= 15 and type(fixed_tool[\"output\"]) is str,\n            \"separate successful original changed-file diagnostic\")\n    fixed_raw = fixed_tool[\"output\"].encode(\"utf-8\")\n    exact_raw_pin(fixed_raw, pins[\"fixed50Stdout\"])\n    fixed, fixed_q = json.loads(fixed_raw), originals[\"fixed50-qualification.json\"]\n    require(fixed[\"schema\"] == \"pinkha-gnu4-fixed50-current-file-diagnostic-v1\"\n            and fixed[\"status\"] == \"FIXED50_CURRENT_METADATA_CHANGED_HASHES_OBSERVED_NO_REUSE_GRANT\"\n            and fixed[\"completeMetadataFirstPass\"] is True and fixed[\"completeMetadataFinalPass\"] is True\n            and fixed[\"allOwnedDescriptorsClosed\"] is True and fixed[\"structuralRefusals\"] == []\n            and fixed[\"cleanupErrors\"] == [] and fixed[\"expectedFiles\"] == len(fixed[\"rows\"]) == 50\n            and fixed[\"changedFileCount\"] == fixed[\"wholeFilesRehashed\"] == 1\n            and fixed[\"payloadBytesRead\"] == 8 and fixed[\"payloadRequestedBytes\"] == 9\n            and fixed[\"unchangedPayloadBytesRead\"] == fixed[\"children\"] == fixed[\"targetWrites\"] == 0\n            and all(v is True for v in fixed_q[\"independentJoins\"].values())\n            and fixed_q[\"originalTool\"] == CURRENT_TRANSITION_ORIGINAL_PINS[\"original-fixed50-tool.json\"]\n            and fixed_q[\"originalStdout\"] == pins[\"fixed50Stdout\"],\n            \"one8-byte actual rehash, never50 repeated payload reads\")\n    changed_path = \"/usr/lib/aarch64-linux-gnu/libpthread.a\"\n    changed = next(v for v in fixed[\"rows\"] if v[\"path\"] == changed_path)\n    witness = {\"beforeOpenAfterNamedFinalFull11Equal\":True, \"bytes\":8,\n               \"sha256\":filemap[changed_path][\"sha256\"], \"wholeOriginalHashEqual\":True}\n    require(changed[\"changedIndices\"] == [8]\n            and changed[\"currentMetadata11\"] == filemap[changed_path][\"metadata11\"]\n            and changed[\"freshWholeHash\"] == witness\n            and changed[\"allOriginalNonAtimeFieldsExact\"] is True\n            and changed[\"initialBeforeOpenNamedFinalFull11Equal\"] is True\n            and changed[\"finalFull11Equal\"] is True\n            and fixed_q[\"exactChangedRow\"][\"freshWholeHash\"] == witness\n            and packet[\"currentFileDiagnosticPin\"] == child[\"currentFileDiagnosticPin\"] ==\n                pins[\"fixed50Stdout\"]\n            and packet[\"currentFileDiagnosticQualificationPin\"] ==\n                child[\"currentFileDiagnosticQualificationPin\"] ==\n                CURRENT_TRANSITION_ORIGINAL_PINS[\"fixed50-qualification.json\"],\n            \"the explicit file atime successor has its separate exact whole-byte witness\")\n    require(hashlib.sha256(canonical(old)).hexdigest() == RETAINED_LEDGER_SHA256,\n            \"no current projection ever rewrites original evidence\")\n    summary = {\"schema\":\"pinkha-journal68-gnu-current-transition-qualification-v1\",\n        \"capsule\":dict(CURRENT_TRANSITION_CAPSULE_PIN),\n        \"rootQualification\":dict(CURRENT_TRANSITION_ORIGINAL_PINS[\"root-current-observation-qualification.json\"]),\n        \"observerOriginalTool\":dict(CURRENT_TRANSITION_ORIGINAL_PINS[\"original-observer-tool.json\"]),\n        \"observerChildStdout\":dict(pins[\"childStdout\"]), \"observerPacket\":dict(pins[\"packet\"]),\n        \"fixed50OriginalTool\":dict(CURRENT_TRANSITION_ORIGINAL_PINS[\"original-fixed50-tool.json\"]),\n        \"fixed50Stdout\":dict(pins[\"fixed50Stdout\"]),\n        \"currentLedgerSHA256\":hashlib.sha256(canonical(current)).hexdigest(),\n        \"originalLedgerSHA256\":RETAINED_LEDGER_SHA256,\n        \"files\":50, \"namespaces\":23, \"symlinks\":16, \"logicalAliases\":77,\n        \"namespaceTransitions\":child[\"namespaceTransitions\"],\n        \"symlinkTransitions\":child[\"symlinkTransitions\"], \"fileTransitions\":child[\"fileTransitions\"],\n        \"freshObservedCacheBytes\":50820, \"separateObservedChangedFileBytes\":8,\n        \"retainedTransitionPayloadBytes\":CURRENT_TRANSITION_INPUT_BYTES,\n        \"newObservedPreloadAbsencePasses\":2, \"historicalPreloadAbsenceClaim\":False,\n        \"configurationInventoryComplete\":False, \"causeAttributed\":False,\n        \"originalRowsAndOriginalNineteenUnmodified\":True,\n        \"requiresCurrentFull11AndPreloadAbsenceBeforeAndAfter\":True,\n        \"currentObservationIsNotGNUOrRuntimeAcceptance\":True}\n    return {\"summary\":json.loads(canonical(summary)), \"currentLedger\":current}\n\n\ndef current_retained_claim(original, retained):\n    \"\"\"Project only received historical byte pins onto the explicit current full11.\"\"\"\n    oldfiles = {v[\"path\"]:v for v in retained[\"observation\"][\"inputLedger\"][\"files\"]}\n    current = {v[\"path\"]:v for v in retained[\"currentLedger\"][\"files\"]}\n    def project(value):\n        if type(value) is list:\n            return [project(v) for v in value]\n        if type(value) is not dict:\n            return value\n        result = {k:project(v) for k,v in value.items()}\n        if {\"path\", \"bytes\", \"sha256\", \"metadata11\"} <= set(value):\n            path = value[\"path\"]\n            require(path in oldfiles and all(value[k] == oldfiles[path][k]\n                    for k in (\"bytes\", \"sha256\", \"metadata11\")),\n                    \"historical parsed file pin is an exact member of the sealed original ledger\")\n            result[\"metadata11\"] = list(current[path][\"metadata11\"])\n        return result\n    return project(original)\n\n\ndef pread_exact(fd, count, offset, size, tick, charge, reserve):",
+      "count": 1
+    },
+    {
+      "label": "distinct current evidence accounting state",
+      "before": "        self.retained_prefix = None\n",
+      "after": "        self.retained_prefix = None\n        self.transition_read_bytes = 0\n        self.current_transition = None\n        self.preload_checks = 0\n",
+      "count": 1
+    },
+    {
+      "label": "restore only the qualified current projection; no original-row mutation",
+      "before": "    def restore_retained_prefix(self, capsule_raw, packet_raw):\n        \"\"\"Admit exactly one sealed original ledger by current metadata, never replay bytes.\"\"\"\n        self.tick()\n        require(not self.files and not self.namespaces and not self.symlinks\n                and not self.aliases and not self.unadmitted_leaves\n                and self.read_bytes == self.retained_read_bytes == 0\n                and self.retained_prefix is None,\n                \"sealed restore occurs only once into a completely empty ledger\")\n        retained = qualify_retained_prefix(capsule_raw, packet_raw)\n        require({v[\"path\"]:v for v in retained[\"packet\"][\"selectedSources\"]} == self.sources,\n                \"restored original source members equal this constructor's exact packet\")\n        old = retained[\"observation\"][\"inputLedger\"]\n        for row in old[\"namespaces\"]:\n            require(set(row) == {\"path\", \"metadata11\"}\n                    and normalized(row[\"path\"]) == row[\"path\"]\n                    and row[\"path\"] not in self.namespaces, \"unique retained namespace\")\n            self.namespaces[row[\"path\"]] = list(metadata_shape(row[\"metadata11\"]))\n        for row in old[\"symlinks\"]:\n            require(set(row) == {\"path\", \"metadata11\", \"targetBase64\"}\n                    and normalized(row[\"path\"]) == row[\"path\"]\n                    and row[\"path\"] not in self.symlinks, \"unique retained symlink\")\n            metadata_shape(row[\"metadata11\"])\n            base64.b64decode(row[\"targetBase64\"], validate=True)\n            self.symlinks[row[\"path\"]] = json.loads(canonical(row))\n        for row in old[\"files\"]:\n            require_pin(row)\n            require(row[\"path\"] not in self.files and path_allowed(row[\"path\"])\n                    and row[\"wholeBytesHashed\"] is True\n                    and row[\"beforeOpenAfterFinalFull11Equal\"] is True\n                    and row[\"roles\"] and len(set(row[\"roles\"])) == len(row[\"roles\"])\n                    and row[\"requestedPaths\"] and len(set(row[\"requestedPaths\"])) ==\n                        len(row[\"requestedPaths\"]), \"complete original ordinary byte witness\")\n            require(stat.S_ISREG(int(row[\"metadata11\"][2]))\n                    and row[\"bytes\"] == int(row[\"metadata11\"][6])\n                    and len(base64.b64decode(row[\"first16BytesBase64\"], validate=True)) ==\n                        min(16, row[\"bytes\"]), \"retained file type/size/first16 identity\")\n            self.files[row[\"path\"]] = json.loads(canonical(row))\n            for role in row[\"roles\"]:\n                self._category(role, row[\"path\"], row[\"bytes\"])\n                self._register_role(row[\"path\"], role, row[\"bytes\"])\n        for row in old[\"logicalAliases\"]:\n            require(set(row) == {\"path\", \"physicalPath\"}\n                    and normalized(row[\"path\"]) == row[\"path\"]\n                    and path_allowed(row[\"path\"]) and row[\"path\"] not in self.aliases\n                    and row[\"physicalPath\"] in set(self.files) | set(self.namespaces),\n                    \"unique retained logical-to-admitted physical identity\")\n            self.aliases[row[\"path\"]] = row[\"physicalPath\"]\n        require({k:len(v) for k,v in self.category_files.items()} == old[\"categoryFiles\"]\n                and self.category_bytes == old[\"categoryBytes\"],\n                \"all original physical category allowances are already charged\")\n        self.read_bytes = self.retained_read_bytes = RETAINED_INPUT_BYTES\n        self.retained_prefix = json.loads(canonical(retained[\"summary\"]))\n        baseline_aliases = dict(self.aliases)\n        current = self.audit()\n        require(current == {\"files\":50, \"namespaces\":23, \"symlinks\":16,\n                             \"unadmittedLeaves\":0, \"allCurrentNamesAndFull11Equal\":True,\n                             \"payloadBytesReplayed\":0}\n                and self.aliases == baseline_aliases,\n                \"all original physical/full11/namespace/link/alias identities freshly join without reads\")\n        return retained\n\n",
+      "after": "    def restore_retained_prefix(self, capsule_raw, packet_raw, transition_raw):\n        \"\"\"Keep original evidence separate; seed only the exact qualified current projection.\"\"\"\n        self.tick()\n        require(not self.files and not self.namespaces and not self.symlinks\n                and not self.aliases and not self.unadmitted_leaves\n                and self.read_bytes == self.retained_read_bytes == self.transition_read_bytes == 0\n                and self.retained_prefix is None and self.current_transition is None\n                and self.preload_checks == 0,\n                \"sealed restore occurs only once into a completely empty ledger\")\n        retained = qualify_retained_prefix(capsule_raw, packet_raw)\n        require({v[\"path\"]:v for v in retained[\"packet\"][\"selectedSources\"]} == self.sources,\n                \"restored original source members equal this constructor's exact packet\")\n        old = retained[\"observation\"][\"inputLedger\"]\n        transition = qualify_current_transition(transition_raw, retained)\n        retained[\"currentTransition\"] = transition[\"summary\"]\n        retained[\"currentLedger\"] = transition[\"currentLedger\"]\n        restored = retained[\"currentLedger\"]\n        for row in restored[\"namespaces\"]:\n            require(set(row) == {\"path\", \"metadata11\"}\n                    and normalized(row[\"path\"]) == row[\"path\"]\n                    and row[\"path\"] not in self.namespaces, \"unique retained namespace\")\n            self.namespaces[row[\"path\"]] = list(metadata_shape(row[\"metadata11\"]))\n        for row in restored[\"symlinks\"]:\n            require(set(row) == {\"path\", \"metadata11\", \"targetBase64\"}\n                    and normalized(row[\"path\"]) == row[\"path\"]\n                    and row[\"path\"] not in self.symlinks, \"unique retained symlink\")\n            metadata_shape(row[\"metadata11\"])\n            base64.b64decode(row[\"targetBase64\"], validate=True)\n            self.symlinks[row[\"path\"]] = json.loads(canonical(row))\n        for row in restored[\"files\"]:\n            require_pin(row)\n            require(row[\"path\"] not in self.files and path_allowed(row[\"path\"])\n                    and row[\"wholeBytesHashed\"] is True\n                    and row[\"beforeOpenAfterFinalFull11Equal\"] is True\n                    and row[\"roles\"] and len(set(row[\"roles\"])) == len(row[\"roles\"])\n                    and row[\"requestedPaths\"] and len(set(row[\"requestedPaths\"])) ==\n                        len(row[\"requestedPaths\"]), \"complete original ordinary byte witness\")\n            require(stat.S_ISREG(int(row[\"metadata11\"][2]))\n                    and row[\"bytes\"] == int(row[\"metadata11\"][6])\n                    and len(base64.b64decode(row[\"first16BytesBase64\"], validate=True)) ==\n                        min(16, row[\"bytes\"]), \"retained file type/size/first16 identity\")\n            self.files[row[\"path\"]] = json.loads(canonical(row))\n            for role in row[\"roles\"]:\n                self._category(role, row[\"path\"], row[\"bytes\"])\n                self._register_role(row[\"path\"], role, row[\"bytes\"])\n        for row in restored[\"logicalAliases\"]:\n            require(set(row) == {\"path\", \"physicalPath\"}\n                    and normalized(row[\"path\"]) == row[\"path\"]\n                    and path_allowed(row[\"path\"]) and row[\"path\"] not in self.aliases\n                    and row[\"physicalPath\"] in set(self.files) | set(self.namespaces),\n                    \"unique retained logical-to-admitted physical identity\")\n            self.aliases[row[\"path\"]] = row[\"physicalPath\"]\n        require({k:len(v) for k,v in self.category_files.items()} == old[\"categoryFiles\"]\n                and self.category_bytes == old[\"categoryBytes\"],\n                \"all original physical category allowances are already charged\")\n        self.retained_read_bytes = RETAINED_INPUT_BYTES\n        self.transition_read_bytes = CURRENT_TRANSITION_INPUT_BYTES\n        self.read_bytes = self.retained_read_bytes + self.transition_read_bytes\n        require(self.read_bytes <= LIMITS[\"allReadBytes\"], \"unchanged cumulative input cap\")\n        self.retained_prefix = json.loads(canonical(retained[\"summary\"]))\n        self.current_transition = json.loads(canonical(retained[\"currentTransition\"]))\n        baseline_aliases = dict(self.aliases)\n        current = self.audit()\n        require(current == {\"files\":50, \"namespaces\":23, \"symlinks\":16,\n                             \"unadmittedLeaves\":0, \"allCurrentNamesAndFull11Equal\":True,\n                             \"payloadBytesReplayed\":0}\n                and self.aliases == baseline_aliases,\n                \"all exact current physical/full11/namespace/link/alias identities freshly join without reads\")\n        return retained\n\n",
+      "count": 1
+    },
+    {
+      "label": "paired fixed preload absence method",
+      "before": "    def audit(self):\n",
+      "after": "    def audit_preload_control(self):\n        \"\"\"One new current absence control; no historical configuration-inventory claim.\"\"\"\n        self.tick()\n        require(self.current_transition is not None and \"/etc\" in self.namespaces,\n                \"preload control requires the exact qualified current transition\")\n        fd = self._recorded_directory(\"/etc\")\n        try:\n            require(full11(os.fstat(fd)) == self.namespaces[\"/etc\"],\n                    \"current preload parent full11 before the absent name\")\n            try:\n                os.stat(\"ld.so.preload\", dir_fd=fd, follow_symlinks=False)\n            except FileNotFoundError:\n                pass\n            else:\n                raise RuntimeError(\"GNU finite inputs: current /etc/ld.so.preload must remain absent\")\n            require(full11(os.fstat(fd)) == self.namespaces[\"/etc\"],\n                    \"current preload parent full11 after the absent name\")\n            check = self._recorded_directory(\"/etc\")\n            try:\n                require(full11(os.fstat(check)) == self.namespaces[\"/etc\"],\n                        \"current preload parent final named full11\")\n            finally:\n                os.close(check)\n            self.tick()\n            self.preload_checks += 1\n        finally:\n            os.close(fd)\n        return {\"path\":\"/etc/ld.so.preload\", \"state\":\"ABSENT\",\n                \"parentFull11\":list(self.namespaces[\"/etc\"]),\n                \"completedCurrentChecks\":self.preload_checks,\n                \"payloadBytesRead\":0, \"symlinkFollowed\":False,\n                \"historicalAbsenceClaim\":False, \"configurationInventoryComplete\":False}\n\n    def audit(self):\n",
+      "count": 1
+    },
+    {
+      "label": "include current preload absence in every complete metadata audit",
+      "before": "        return {\"files\": before_files, \"namespaces\": before_namespaces, \"symlinks\": before_links,\n",
+      "after": "        if self.current_transition is not None:\n            self.audit_preload_control()\n        return {\"files\": before_files, \"namespaces\": before_namespaces, \"symlinks\": before_links,\n",
+      "count": 1
+    },
+    {
+      "label": "explicit current ledger schema",
+      "before": "\"schema\": \"pinkha-journal68-gnu-finite-public-inputs-v3\",",
+      "after": "\"schema\": \"pinkha-journal68-gnu-finite-public-inputs-v4\",",
+      "count": 1
+    },
+    {
+      "label": "retain separate previous transition and actually new payload accounting",
+      "before": "            \"freshPayloadAndELFRangeBytesRead\": self.read_bytes - self.retained_read_bytes,\n            \"retainedPrefixQualification\": self.retained_prefix,",
+      "after": "            \"retainedTransitionPayloadBytes\": self.transition_read_bytes,\n            \"freshPayloadAndELFRangeBytesRead\": self.read_bytes - self.retained_read_bytes - self.transition_read_bytes,\n            \"retainedPrefixQualification\": self.retained_prefix,\n            \"currentTransitionQualification\": self.current_transition,\n            \"currentPreloadControl\": None if self.current_transition is None else {\n                \"path\":\"/etc/ld.so.preload\", \"state\":\"ABSENT\",\n                \"parentFull11\":list(self.namespaces[\"/etc\"]),\n                \"completedCurrentChecks\":self.preload_checks, \"payloadBytesRead\":0,\n                \"symlinkFollowed\":False, \"historicalAbsenceClaim\":False,\n                \"configurationInventoryComplete\":False},",
+      "count": 1
+    },
+    {
+      "label": "do not infer preload absence before a completed current check",
+      "before": "\"currentPreloadControl\": None if self.current_transition is None else {\n                \"path\":\"/etc/ld.so.preload\", \"state\":\"ABSENT\",",
+      "after": "\"currentPreloadControl\": None if self.current_transition is None else {\n                \"path\":\"/etc/ld.so.preload\",\n                \"state\":None if self.preload_checks == 0 else \"ABSENT_AT_COMPLETED_CHECKS\",",
+      "count": 1
+    }
+  ],
+  "inverseExact": true,
+  "forwardExact": true,
+  "unchangedDefinitions": [
+    {
+      "name": "require",
+      "bytes": 107,
+      "sha256": "29bff3b66091a12cfe6af2d66eded044e4a6a8e3f397370ef2bab21357dacce1"
+    },
+    {
+      "name": "canonical",
+      "bytes": 164,
+      "sha256": "ec53536b8145270dcd3250022d38d061c249d1da0ea48d909ee0783cfc00a420"
+    },
+    {
+      "name": "full11",
+      "bytes": 238,
+      "sha256": "10f07025b5ecb3966be9da00f60e0207ae7e641a0c9a76c773c09fade14c97df"
+    },
+    {
+      "name": "metadata_shape",
+      "bytes": 363,
+      "sha256": "3c536e477899e499bc319cb5ca94f453de5493fb94259861ca25acf7b4e2ed11"
+    },
+    {
+      "name": "sha_shape",
+      "bytes": 130,
+      "sha256": "2d88e1f158416578512a7246aba405c8a5d9413536ff06547c74404c45ee65fe"
+    },
+    {
+      "name": "normalized",
+      "bytes": 562,
+      "sha256": "62470448096628c3a745b3f615d0f01d9493659538c9733da39c67235401caaf"
+    },
+    {
+      "name": "beneath",
+      "bytes": 80,
+      "sha256": "862b8caf7cb6f865415d3bd196068dd9118d9358db93842f1a24564106509e61"
+    },
+    {
+      "name": "system_path",
+      "bytes": 239,
+      "sha256": "4546a73803bd6f6a8e97e1a731e4faa073d4ca706930db4a9f74792a6d46fba7"
+    },
+    {
+      "name": "source_path",
+      "bytes": 85,
+      "sha256": "f7d88743cc295a99a9aa0a397d55334e4f7a5853550ecb6440e26f1047e8e4dd"
+    },
+    {
+      "name": "path_allowed",
+      "bytes": 74,
+      "sha256": "ff975808ef4c1e5ef9cb94469d48c6a022172907c50b124efe37c8277e422780"
+    },
+    {
+      "name": "require_pin",
+      "bytes": 464,
+      "sha256": "b304f421802d9a1192cbd2ddaf14f4abe2b562e29c8f8f17b5f994b33acd299c"
+    },
+    {
+      "name": "exact_raw_pin",
+      "bytes": 337,
+      "sha256": "6f1957c8f909e027332b40b827fd922e51e36f842e77685db794c9f40ddbf715"
+    },
+    {
+      "name": "qualify_retained_prefix",
+      "bytes": 13762,
+      "sha256": "5e46a2da3203fcab45634e57dc645adcacd1c2ed1a6d2de99fa9277e63ad008e"
+    },
+    {
+      "name": "pread_exact",
+      "bytes": 606,
+      "sha256": "be20a82fafe800559dc2fd207972abe3e9423adc564e8c45f0c31f93298d43e3"
+    },
+    {
+      "name": "elf_metadata",
+      "bytes": 4792,
+      "sha256": "f080991afdd994810aafbbf5335dbec980dd6e7dfcbfc99bb8f4669fb84fad35"
+    },
+    {
+      "name": "Inputs.tick",
+      "bytes": 90,
+      "sha256": "5274fed9c6238aeb6d226dfd6d4404f70787aa5251f34e95253b2a67191ef337"
+    },
+    {
+      "name": "Inputs.reserve_read",
+      "bytes": 325,
+      "sha256": "05ca8a6a94def083872efcf28790ed109d30344e5194fc1d4e2c1898fa6ec826"
+    },
+    {
+      "name": "Inputs.charge",
+      "bytes": 247,
+      "sha256": "9437649d30035c3c16bed7648179482e16edeba1989265bd488fb05eef0c7e87"
+    },
+    {
+      "name": "Inputs.note_directory",
+      "bytes": 443,
+      "sha256": "3a8a53291342f349602bc2e6bbcd3492b82e1b1b82c963ae7fe69344853cfb73"
+    },
+    {
+      "name": "Inputs.note_link",
+      "bytes": 571,
+      "sha256": "f53292e2b1b4eb23025c13eb954276042127642631109bd3c2caefbd70745639"
+    },
+    {
+      "name": "Inputs.note_unadmitted_leaf",
+      "bytes": 781,
+      "sha256": "15c53732f4b88c7112994571bd4c37f94b57fa5d55d302d8db751f12382b37c7"
+    },
+    {
+      "name": "Inputs.resolve_open",
+      "bytes": 3848,
+      "sha256": "4b3e36a54a08eb4c5baf23bef328f65e53706198938896b11b72598733e7da2d"
+    },
+    {
+      "name": "Inputs._category",
+      "bytes": 643,
+      "sha256": "5f7a0f0195ff8ba3c0375b07cf3d2f94033f32579754acf9126bfa7f7b219ebb"
+    },
+    {
+      "name": "Inputs._reserve_role",
+      "bytes": 1405,
+      "sha256": "0d80bb0a46ca208183eaed1744d86e5d8ab37ae7f4a1af22a97047e53de091e9"
+    },
+    {
+      "name": "Inputs._register_role",
+      "bytes": 506,
+      "sha256": "37997e0a724eed67d15336b0bf315f052e3023e33d3e849a727aa759b61b3b75"
+    },
+    {
+      "name": "Inputs.admit",
+      "bytes": 7923,
+      "sha256": "fb8f2d6bb2bade3445c0996b5cc92d7dc0f336d11c17d0ffb40fdb41de38427d"
+    },
+    {
+      "name": "Inputs.open_executable",
+      "bytes": 1139,
+      "sha256": "3ec3a45e7d6a80ae21afd438d0bd1964840367d819f21bfc244271fd1d036a47"
+    },
+    {
+      "name": "Inputs._recorded_directory",
+      "bytes": 1242,
+      "sha256": "8b7299e97a7fa3390546452ab49ac27031abe262501a3f8199e720d600f42c9b"
+    },
+    {
+      "name": "parse_dependency_output",
+      "bytes": 2399,
+      "sha256": "c529df66c8542fe45dd9338b61565cbd2692343521b1be46fc2b4508074e0bbe"
+    },
+    {
+      "name": "parse_loader_output",
+      "bytes": 1947,
+      "sha256": "79210da66d4a4a22a7d307eee3224286413d18a57f67f50a757a8ec840288cb6"
+    }
+  ],
+  "changedDefinitions": [
+    "Inputs.__init__",
+    "Inputs.restore_retained_prefix",
+    "Inputs.audit",
+    "Inputs.summary"
+  ],
+  "addedDefinitions": [
+    "qualify_current_transition",
+    "current_retained_claim",
+    "current_retained_claim.project",
+    "Inputs.audit_preload_control"
+  ],
+  "independentReceivedDataChecks": {
+    "oldAndNewFull11RowsExact": true,
+    "allOriginalStreamBase64BytesExact": true,
+    "originalToolOutputExact": true,
+    "nanosecondsRemainDecimalStrings": true,
+    "exactCurrentTransitions": {
+      "namespaces": [
+        {
+          "path": "/etc",
+          "indices": [
+            8,
+            9,
+            10
+          ],
+          "values": [
+            "2049",
+            "38",
+            "16877",
+            "0",
+            "0",
+            "132",
+            "12288",
+            "24",
+            "1795956272870669761",
+            "1795955311563043295",
+            "1795955311563043295"
+          ]
+        },
+        {
+          "path": "/mnt",
+          "indices": [
+            8
+          ],
+          "values": [
+            "2049",
+            "1668",
+            "16877",
+            "0",
+            "0",
+            "3",
+            "4096",
+            "8",
+            "1795958765418413264",
+            "1795381952609938289",
+            "1795381952609938289"
+          ]
+        },
+        {
+          "path": "/usr/lib",
+          "indices": [
+            8
+          ],
+          "values": [
+            "2049",
+            "4177",
+            "16877",
+            "0",
+            "0",
+            "88",
+            "4096",
+            "8",
+            "1795959236536204806",
+            "1795587855035194678",
+            "1795587855035194678"
+          ]
+        },
+        {
+          "path": "/usr/lib/aarch64-linux-gnu",
+          "indices": [
+            8
+          ],
+          "values": [
+            "2049",
+            "4852",
+            "16877",
+            "0",
+            "0",
+            "61",
+            "69632",
+            "144",
+            "1795959236535204800",
+            "1795761490787918986",
+            "1795761490787918986"
+          ]
+        }
+      ],
+      "symlinks": [
+        {
+          "path": "/usr/lib/aarch64-linux-gnu/libisl.so.23",
+          "indices": [
+            8
+          ],
+          "values": [
+            "2049",
+            "102269",
+            "41471",
+            "0",
+            "0",
+            "1",
+            "16",
+            "0",
+            "1795961075918079713",
+            "1727872850000000000",
+            "1795391110372926177"
+          ]
+        },
+        {
+          "path": "/usr/lib/aarch64-linux-gnu/libmpc.so.3",
+          "indices": [
+            8
+          ],
+          "values": [
+            "2049",
+            "102275",
+            "41471",
+            "0",
+            "0",
+            "1",
+            "15",
+            "0",
+            "1795961338342630564",
+            "1727872851000000000",
+            "1795391110466926732"
+          ]
+        },
+        {
+          "path": "/usr/lib/aarch64-linux-gnu/libresolv.so",
+          "indices": [
+            8
+          ],
+          "values": [
+            "2049",
+            "102258",
+            "41471",
+            "0",
+            "0",
+            "1",
+            "14",
+            "0",
+            "1795961338342630564",
+            "1793899106000000000",
+            "1795391110165924956"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "path": "/usr/lib/aarch64-linux-gnu/libpthread.a",
+          "indices": [
+            8
+          ],
+          "values": [
+            "2049",
+            "102242",
+            "33188",
+            "0",
+            "0",
+            "1",
+            "8",
+            "8",
+            "1795959236624205326",
+            "1793899106000000000",
+            "1795391110165924956"
+          ]
+        }
+      ]
+    },
+    "rootGzipCRCAndFullSourceQualificationReused": {
+      "gitBlob": "a33cbcec4bf1854175920c47654ea783a14b4ebd",
+      "bytes": 3688,
+      "sha256": "7df14f639a7e4a439b120084eb9c6fad2daebbab11ac43a669500c04e8035eaa"
+    }
+  },
+  "currentScope": {
+    "retained19Unmodified": true,
+    "missing34Only": true,
+    "currentCacheBytes": 50820,
+    "separateFixed50ChangedFileBytes": 8,
+    "oldInputPayloadAndELFRangeBytes": 62996828,
+    "cumulativeReadCap": 234881024,
+    "newScalarByteAdmission": "50828 prior transition bytes remain separately accounted; no current GNU payload replay is implied.",
+    "newPreloadControl": "fixed absent name checked through recorded /etc identity at each complete audit and future caller action boundaries; no historical or total loader-configuration claim"
+  },
+  "remaining": "Supervisor/parent/entry/installer wiring and original actual success are separate. Every current physical full11/preload lifetime must freshly join. No new file path discovery or runtime grant.",
+  "definitionMapNote": "The local project function is nested inside current_retained_claim, not an Inputs method; its enclosing function is also covered by the whole literal addition."
+}
