@@ -1,0 +1,361 @@
+{
+  "schema": "pinkha-causal6-sdk827-attempt2-installer-total-literal-successor-v1",
+  "status": "SOURCE_FROZEN_ONE_LITERAL_CORRECTION_NOT_INSTALLATION_OR_RUNTIME_ACCEPTANCE",
+  "basis": {
+    "originalInstaller": {
+      "gitBlob": "71dc8faf21f10dd35ca3cead21dc9ffd6ebbdd2d",
+      "bytes": 3159901,
+      "sha256": "5d1d66c1d335a3e178f92c2089be5ebc452b6c15b3cd898c9d1ecf514c4b601e"
+    },
+    "originalPayload": {
+      "gitBlob": "6cad48833b95efb25bfa9fe760b97ec8867f1e01",
+      "bytes": 3143601,
+      "sha256": "1658767b59f294eb8436bc98f4ca224f7d858b1f5fa3168cef162367cef1925d"
+    },
+    "originalContract": {
+      "gitBlob": "5aa6fb561b88f1baa91c21aff28b44c1381a79f5",
+      "bytes": 11229,
+      "sha256": "ae603809883e8151390c8ebdb1837cb5b6d546bce65af9429e120c8a5ad737c0"
+    },
+    "originalFailureQualification": {
+      "gitBlob": "21187ba707f9db0b2e5e2952be27ac6d0856d89d",
+      "bytes": 6920,
+      "sha256": "42984148e16a2b1a22c5f4bfe72d706a80d8aa9162a70650788032120b37dd78"
+    },
+    "originalPublishedTip": "56084048b6331fd420b57bd6f12549d4d9935235"
+  },
+  "successor": {
+    "gitBlob": "9867b94232fe6c96aea47e7c703474ed98e93e3e",
+    "bytes": 3159901,
+    "sha256": "1586dadf5eb9b043bfe380cafedf08a984e1aa9607b37e9eac084d806fabf5ac"
+  },
+  "literalRules": [
+    {
+      "before": "total==payload[\"totalBytes\"]==2356270",
+      "after": "total==payload[\"totalBytes\"]==2356590",
+      "count": 1,
+      "byteOffset": 3154023
+    }
+  ],
+  "wholeForwardInverse": {
+    "forwardExact": true,
+    "reverseExact": true,
+    "sourceBytesUnchanged": true,
+    "unchangedPrefix": {
+      "bytes": 3154023,
+      "sha256": "77c79fb9fe98e48cbf443f2a74fc97ddaf0cbfac5611d2f52dd6e9d19d6c1cba"
+    },
+    "unchangedSuffix": {
+      "bytes": 5841,
+      "sha256": "780bb77101e744055fb2d225b6a9202c909c5e4e3fc55ddc5afb1049165be708"
+    }
+  },
+  "payloadJoin": {
+    "embeddedRawPayloadUnchanged": true,
+    "embeddedRawPayloadPin": {
+      "gitBlob": "6cad48833b95efb25bfa9fe760b97ec8867f1e01",
+      "bytes": 3143601,
+      "sha256": "1658767b59f294eb8436bc98f4ca224f7d858b1f5fa3168cef162367cef1925d"
+    },
+    "closedRows": 7,
+    "rows": [
+      {
+        "name": "qualify_causal6.py",
+        "gitBlob": "3c380e993b0df371ca15ab0870a0d1f32bf4a769",
+        "bytes": 79761,
+        "sha256": "60c48bae055225b371897123b4c91bad7361954d33185b9b63f60f0ceafaf4ff",
+        "mode": 384,
+        "base64DecodedWholeJoined": true
+      },
+      {
+        "name": "causal6_boundary.py",
+        "gitBlob": "fb66ed84a9c067d01a063c92fdff5703e1400d62",
+        "bytes": 46938,
+        "sha256": "46b0c7b1a3953c8eb89dc6464b0da87d75a026cb3f9a5d2a273c59e4b6523d2c",
+        "mode": 384,
+        "base64DecodedWholeJoined": true
+      },
+      {
+        "name": "owned_commands.py",
+        "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+        "bytes": 9527,
+        "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56",
+        "mode": 384,
+        "base64DecodedWholeJoined": true
+      },
+      {
+        "name": "capture-packet.json",
+        "gitBlob": "861a113344144117efea6cd24f1227d73123a6b3",
+        "bytes": 807607,
+        "sha256": "50af6e250df0936ded4fad7d2e327136cde2daa4594a228ec792727c2ebd4d3a",
+        "mode": 384,
+        "base64DecodedWholeJoined": true
+      },
+      {
+        "name": "source-closure.json",
+        "gitBlob": "1f1ee42e8c845c8e318b59c49817c013106c63d2",
+        "bytes": 557444,
+        "sha256": "f461fbd37b2c2a0d6d0027c73aa1c5a230e6635af8dd9e0f73ac8b7e987fc6dd",
+        "mode": 384,
+        "base64DecodedWholeJoined": true
+      },
+      {
+        "name": "compiler-model.json",
+        "gitBlob": "5bdd04fb7bff81e337db95ee66bb4ae7d518b9d0",
+        "bytes": 852857,
+        "sha256": "6ad526a0176d15f045bd3e3c9679545b7fc36b9b20ada37d7f9d3f0d6de0775d",
+        "mode": 384,
+        "base64DecodedWholeJoined": true
+      },
+      {
+        "name": "capture-original-tool.json",
+        "gitBlob": "142d3e8f99968dbc3386b228fb97f2de5c3ce09e",
+        "bytes": 2456,
+        "sha256": "72e07a80fb9216f5e9dda0ee3a4674fe529691cc176e08a06c5ef364a8e53acb",
+        "mode": 384,
+        "base64DecodedWholeJoined": true
+      }
+    ],
+    "actualIndependentSum": 2356590,
+    "declaredPayloadTotal": 2356590,
+    "unchangedContractTotal": 2356590,
+    "correctedStrictAssertionTotal": 2356590,
+    "allBase64RoundtripsExact": true,
+    "allDecodedBodiesWholeGitSHA256BytesExact": true,
+    "noOtherPayloadChanges": true
+  },
+  "functionJoin": {
+    "topLevelDefinitions": 22,
+    "unchangedDefinitions": 21,
+    "changedDefinition": "perform",
+    "changedDefinitionOnlyContainsExactLiteralRule": true,
+    "wholeBlocks": [
+      {
+        "name": "need",
+        "bytesBefore": 80,
+        "bytesAfter": 80,
+        "sha256Before": "e3cfffa7c6fdc7253a9b8e6a787be4abe2d9944bbb99306c72955582cdc3e2e0",
+        "sha256After": "e3cfffa7c6fdc7253a9b8e6a787be4abe2d9944bbb99306c72955582cdc3e2e0",
+        "byteExact": true
+      },
+      {
+        "name": "check_time",
+        "bytesBefore": 88,
+        "bytesAfter": 88,
+        "sha256Before": "a4424fbfb598e085198c3c574e040719d65b27ee14030f259d61fa8fa58b9497",
+        "sha256After": "a4424fbfb598e085198c3c574e040719d65b27ee14030f259d61fa8fa58b9497",
+        "byteExact": true
+      },
+      {
+        "name": "stop",
+        "bytesBefore": 85,
+        "bytesAfter": 85,
+        "sha256Before": "53ce0393e88b17423b54ad3c1d54269c7ace5f2771b40608e77b2c2899236c78",
+        "sha256After": "53ce0393e88b17423b54ad3c1d54269c7ace5f2771b40608e77b2c2899236c78",
+        "byteExact": true
+      },
+      {
+        "name": "ident",
+        "bytesBefore": 174,
+        "bytesAfter": 174,
+        "sha256Before": "e7c6e8d57da711e2aa5f0d63cdfb9878133101ea38a67b6b93a91e4473d7afc7",
+        "sha256After": "e7c6e8d57da711e2aa5f0d63cdfb9878133101ea38a67b6b93a91e4473d7afc7",
+        "byteExact": true
+      },
+      {
+        "name": "own_open",
+        "bytesBefore": 211,
+        "bytesAfter": 211,
+        "sha256Before": "d1f5892c1ba44da3f932558a74ce7d30eb72df6eb2a4d59afcc71f673d6deccd",
+        "sha256After": "d1f5892c1ba44da3f932558a74ce7d30eb72df6eb2a4d59afcc71f673d6deccd",
+        "byteExact": true
+      },
+      {
+        "name": "close",
+        "bytesBefore": 83,
+        "bytesAfter": 83,
+        "sha256Before": "f71ecfceea1151a80c6cff777665095c4b0dda8ec82e14682cc2a3c8222dd39f",
+        "sha256After": "f71ecfceea1151a80c6cff777665095c4b0dda8ec82e14682cc2a3c8222dd39f",
+        "byteExact": true
+      },
+      {
+        "name": "physical",
+        "bytesBefore": 682,
+        "bytesAfter": 682,
+        "sha256Before": "f50d82c5d7cf34dd6864e313e14143190247491dc07919c2541466cf05167216",
+        "sha256After": "f50d82c5d7cf34dd6864e313e14143190247491dc07919c2541466cf05167216",
+        "byteExact": true
+      },
+      {
+        "name": "metadata",
+        "bytesBefore": 128,
+        "bytesAfter": 128,
+        "sha256Before": "0d4ea404e4a5dc0045838c47877f4986272804ded7857fc82b0b54d722937ef1",
+        "sha256After": "0d4ea404e4a5dc0045838c47877f4986272804ded7857fc82b0b54d722937ef1",
+        "byteExact": true
+      },
+      {
+        "name": "absent",
+        "bytesBefore": 118,
+        "bytesAfter": 118,
+        "sha256Before": "59d98930df1dce4af15d0180c7fa46a9af1924223bce170355214959613d6833",
+        "sha256After": "59d98930df1dce4af15d0180c7fa46a9af1924223bce170355214959613d6833",
+        "byteExact": true
+      },
+      {
+        "name": "git_blob",
+        "bytesBefore": 106,
+        "bytesAfter": 106,
+        "sha256Before": "7d4d40064c70e73fe525223f90c33750e3235e757616201dcd0eaf1c396c3c6e",
+        "sha256After": "7d4d40064c70e73fe525223f90c33750e3235e757616201dcd0eaf1c396c3c6e",
+        "byteExact": true
+      },
+      {
+        "name": "unique",
+        "bytesBefore": 147,
+        "bytesAfter": 147,
+        "sha256Before": "92e0e576aa26d5d46033153e502db94e78c83a843b5ad4ae8660ad3aeccc1d0a",
+        "sha256After": "92e0e576aa26d5d46033153e502db94e78c83a843b5ad4ae8660ad3aeccc1d0a",
+        "byteExact": true
+      },
+      {
+        "name": "bad_constant",
+        "bytesBefore": 83,
+        "bytesAfter": 83,
+        "sha256Before": "5b374148222f3369c43d0217bd1087e95a0aae938d6d8f8134aa2ccf32fffec6",
+        "sha256After": "5b374148222f3369c43d0217bd1087e95a0aae938d6d8f8134aa2ccf32fffec6",
+        "byteExact": true
+      },
+      {
+        "name": "parse",
+        "bytesBefore": 113,
+        "bytesAfter": 113,
+        "sha256Before": "27b65cbbbcc5104b29917bb4bceb9ddf930760588900a973cfd964087564edb4",
+        "sha256After": "27b65cbbbcc5104b29917bb4bceb9ddf930760588900a973cfd964087564edb4",
+        "byteExact": true
+      },
+      {
+        "name": "whole",
+        "bytesBefore": 1217,
+        "bytesAfter": 1217,
+        "sha256Before": "32e7d32909f3cbafd57ccddadab2a59fa5ff39bff78cff0920276aadb1ba8a19",
+        "sha256After": "32e7d32909f3cbafd57ccddadab2a59fa5ff39bff78cff0920276aadb1ba8a19",
+        "byteExact": true
+      },
+      {
+        "name": "memory",
+        "bytesBefore": 718,
+        "bytesAfter": 718,
+        "sha256Before": "7b2f9abca52bbae5aef4d0d1e7ac37709ade1c097aab5bf77ce14ba911efda13",
+        "sha256After": "7b2f9abca52bbae5aef4d0d1e7ac37709ade1c097aab5bf77ce14ba911efda13",
+        "byteExact": true
+      },
+      {
+        "name": "static_inputs",
+        "bytesBefore": 256,
+        "bytesAfter": 256,
+        "sha256Before": "56c5042a2210055b312162da33992be5cc993bac1dd0aca1da1aab3805ed099b",
+        "sha256After": "56c5042a2210055b312162da33992be5cc993bac1dd0aca1da1aab3805ed099b",
+        "byteExact": true
+      },
+      {
+        "name": "names",
+        "bytesBefore": 246,
+        "bytesAfter": 246,
+        "sha256Before": "7b6b555165bd8e9257a4b89c98b1ca6ac9cdfb43e17c9b3db76775e93b37b2ce",
+        "sha256After": "7b6b555165bd8e9257a4b89c98b1ca6ac9cdfb43e17c9b3db76775e93b37b2ce",
+        "byteExact": true
+      },
+      {
+        "name": "charged",
+        "bytesBefore": 1145,
+        "bytesAfter": 1145,
+        "sha256Before": "a5e46ca4e3d3132e322ad5b56a4bfabf81c0325a7525848d5ee0901a7c2183ab",
+        "sha256After": "a5e46ca4e3d3132e322ad5b56a4bfabf81c0325a7525848d5ee0901a7c2183ab",
+        "byteExact": true
+      },
+      {
+        "name": "resources",
+        "bytesBefore": 631,
+        "bytesAfter": 631,
+        "sha256Before": "3235fb5ad8674e65eb4f01a23391e8cd8109ef7e3f6714ed222af695cbb5b03a",
+        "sha256After": "3235fb5ad8674e65eb4f01a23391e8cd8109ef7e3f6714ed222af695cbb5b03a",
+        "byteExact": true
+      },
+      {
+        "name": "rounded",
+        "bytesBefore": 56,
+        "bytesAfter": 56,
+        "sha256Before": "f66f9f1c03d02d47f6c08aa4c50cda2e42bb2bc04b7383e7eb4193dee8df3bbf",
+        "sha256After": "f66f9f1c03d02d47f6c08aa4c50cda2e42bb2bc04b7383e7eb4193dee8df3bbf",
+        "byteExact": true
+      },
+      {
+        "name": "perform",
+        "bytesBefore": 6833,
+        "bytesAfter": 6833,
+        "sha256Before": "6dc21b69859f73654eb3998e0d8c8c99d98c862430ded94e88115c0d039dab41",
+        "sha256After": "9872310fa0e86fe800fcacd0211af2288042631be49d5238a575613d50a1b987",
+        "byteExact": false
+      },
+      {
+        "name": "emit",
+        "bytesBefore": 1767,
+        "bytesAfter": 1767,
+        "sha256Before": "c227c1cccf0ba4e00d20e0d14c7e7f1fb26ba7526969fcdede5b237ce56cccce",
+        "sha256After": "c227c1cccf0ba4e00d20e0d14c7e7f1fb26ba7526969fcdede5b237ce56cccce",
+        "byteExact": true
+      }
+    ]
+  },
+  "reasoning": "The original installer correctly refused before target creation because its stale hard-coded total was 2,356,270 while its immutable seven decoded controls and declared payload total were 2,356,590. The correction aligns only that exact strict equality with the already-pinned contents. It does not relax the requirement that the actual sum, packet declaration and literal total all be equal.",
+  "preserved": {
+    "originalSourceAndUploadedFile": true,
+    "originalFailureRemainsFailure": true,
+    "oldPeerScopesRemainHistorical": true,
+    "payloadSourceAndSevenBodies": true,
+    "preparation2Output2Build2Names": true,
+    "allExclusiveCreationParentOwnershipResourceFloorReservationDeadlineModeNoFollowNoAtimeHashGitSyntaxReadbackDescriptorAndFinalGates": true,
+    "allParentChildF9CompilerSelectionAndAcceptanceBodies": true,
+    "noRuntimeCredit": true
+  },
+  "originalActual": {
+    "seconds": 0.18,
+    "exitCode": 1,
+    "phase": "decode and qualify seven embedded controls",
+    "failure": "RuntimeError: exact current seven-control total",
+    "created": [],
+    "completeFiles": [],
+    "allFDsClosed": true,
+    "childrenStarted": 0,
+    "compilerInvocations": 0,
+    "testEvents": 0
+  },
+  "invocation": {
+    "sourceBytes": 3159901,
+    "sourceSHA256": "1586dadf5eb9b043bfe380cafedf08a984e1aa9607b37e9eac084d806fabf5ac",
+    "sourceGitBlob": "9867b94232fe6c96aea47e7c703474ed98e93e3e",
+    "sourceArguments": [
+      "--source-bytes",
+      "3159901",
+      "--source-sha256",
+      "1586dadf5eb9b043bfe380cafedf08a984e1aa9607b37e9eac084d806fabf5ac",
+      "--source-git-blob",
+      "9867b94232fe6c96aea47e7c703474ed98e93e3e"
+    ],
+    "physicalSource": "Future exclusive transfer3, path determined and whole-qualified by Root; never overwrite transfer2.",
+    "innerSeconds": 20,
+    "outerSeconds": 30,
+    "preparation": "/var/lib/pinkha-w1-causal6-component-20261129-shm-preparation2",
+    "runtimeOutput": "/var/lib/pinkha-w1-causal6-component-20261129-shm-attempt2",
+    "runtimeBuild": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2"
+  },
+  "limitations": [
+    "This record is a pure source/data derivation and whole Git readback, not a Python parse or installer execution.",
+    "Fresh capacity/source/physical-parent/full-input admission and independent Root/E source peers remain Root-owned prerequisites.",
+    "A real successful installation and separately bound same-PID entry are required before any runtime; no actual installer receipt, owner or runtime result is invented."
+  ],
+  "author": "N /root/network_files",
+  "dateUTC": "2026-11-29",
+  "hostActions": 0
+}

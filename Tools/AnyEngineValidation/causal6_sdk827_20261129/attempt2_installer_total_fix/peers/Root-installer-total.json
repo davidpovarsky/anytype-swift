@@ -1,0 +1,97 @@
+{
+  "schema": "pinkha-root-causal827-attempt2-installer-total-fix-source-peer-v1",
+  "status": "CLEAR_ONE_LITERAL_FIX_SOURCE_ONLY_ACTUAL_INSTALL_REQUIRED",
+  "failedSource": {
+    "gitBlob": "71dc8faf21f10dd35ca3cead21dc9ffd6ebbdd2d",
+    "bytes": 3159901,
+    "sha256": "5d1d66c1d335a3e178f92c2089be5ebc452b6c15b3cd898c9d1ecf514c4b601e"
+  },
+  "currentSource": {
+    "gitBlob": "9867b94232fe6c96aea47e7c703474ed98e93e3e",
+    "bytes": 3159901,
+    "sha256": "1586dadf5eb9b043bfe380cafedf08a984e1aa9607b37e9eac084d806fabf5ac"
+  },
+  "originalFailure": {
+    "gitBlob": "21187ba707f9db0b2e5e2952be27ac6d0856d89d",
+    "bytes": 6920,
+    "sha256": "42984148e16a2b1a22c5f4bfe72d706a80d8aa9162a70650788032120b37dd78"
+  },
+  "change": {
+    "before": "total==payload[\"totalBytes\"]==2356270",
+    "after": "total==payload[\"totalBytes\"]==2356590",
+    "occurrences": 1,
+    "wholeInverseExact": true,
+    "wholeIndependentPredictionAndGitReadbackEqual": true
+  },
+  "payload": {
+    "gitBlob": "6cad48833b95efb25bfa9fe760b97ec8867f1e01",
+    "bytes": 3143601,
+    "sha256": "1658767b59f294eb8436bc98f4ca224f7d858b1f5fa3168cef162367cef1925d",
+    "wholePacketUnchanged": true,
+    "sevenDecodedWholeSHA256GitLengthJoins": true,
+    "rows": [
+      {
+        "name": "qualify_causal6.py",
+        "gitBlob": "3c380e993b0df371ca15ab0870a0d1f32bf4a769",
+        "bytes": 79761,
+        "sha256": "60c48bae055225b371897123b4c91bad7361954d33185b9b63f60f0ceafaf4ff",
+        "mode": 384
+      },
+      {
+        "name": "causal6_boundary.py",
+        "gitBlob": "fb66ed84a9c067d01a063c92fdff5703e1400d62",
+        "bytes": 46938,
+        "sha256": "46b0c7b1a3953c8eb89dc6464b0da87d75a026cb3f9a5d2a273c59e4b6523d2c",
+        "mode": 384
+      },
+      {
+        "name": "owned_commands.py",
+        "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+        "bytes": 9527,
+        "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56",
+        "mode": 384
+      },
+      {
+        "name": "capture-packet.json",
+        "gitBlob": "861a113344144117efea6cd24f1227d73123a6b3",
+        "bytes": 807607,
+        "sha256": "50af6e250df0936ded4fad7d2e327136cde2daa4594a228ec792727c2ebd4d3a",
+        "mode": 384
+      },
+      {
+        "name": "source-closure.json",
+        "gitBlob": "1f1ee42e8c845c8e318b59c49817c013106c63d2",
+        "bytes": 557444,
+        "sha256": "f461fbd37b2c2a0d6d0027c73aa1c5a230e6635af8dd9e0f73ac8b7e987fc6dd",
+        "mode": 384
+      },
+      {
+        "name": "compiler-model.json",
+        "gitBlob": "5bdd04fb7bff81e337db95ee66bb4ae7d518b9d0",
+        "bytes": 852857,
+        "sha256": "6ad526a0176d15f045bd3e3c9679545b7fc36b9b20ada37d7f9d3f0d6de0775d",
+        "mode": 384
+      },
+      {
+        "name": "capture-original-tool.json",
+        "gitBlob": "142d3e8f99968dbc3386b228fb97f2de5c3ce09e",
+        "bytes": 2456,
+        "sha256": "72e07a80fb9216f5e9dda0ee3a4674fe529691cc176e08a06c5ef364a8e53acb",
+        "mode": 384
+      }
+    ],
+    "sum": 2356590,
+    "totalBytesField": 2356590,
+    "currentAssertionConstant": 2356590,
+    "allThreeEqual": true
+  },
+  "unchanged": [
+    "Entire payload and all seven names,modes,bytes,SHA/Git/base64 values",
+    "All guards beyond the corrected expected total; strict exact equality is retained",
+    "All resource gates, reservation/FD/CPU/AS/time bounds, default vet/CGO1/test selectors and old evidence",
+    "Every other installer byte; existing prep2/output2/build2 names never created by the failed installer"
+  ],
+  "required": "New physical source transfer3 preserving old source. Fresh original transport admission, same original installer source CLI with currentSHA/Git, genuine successful installation receipt. Future entry separately binds exact new original stdout/source pins and2356590. Complementary E source peer required before installation.",
+  "noHostActionByThisPeer": true,
+  "earlierReviewCorrection": "b25c established whole source inverses but missed this payload-constant consistency requirement. The original0.18s failure remains authoritative and is retained in21187b; no pass or readiness is retroactively assigned."
+}
