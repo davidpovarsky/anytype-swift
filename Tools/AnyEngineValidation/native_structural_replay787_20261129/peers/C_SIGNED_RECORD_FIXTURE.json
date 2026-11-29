@@ -1,0 +1,320 @@
+{
+  "schema": "pinkha-c-structural-signed-record-native6-fixture-source-peer-v1",
+  "status": "CLEAR_SCOPED_SOURCE_ONLY_NOT_PARSED_COMPILED_OR_RUN",
+  "reviewer": "C migration",
+  "repository": "davidpovarsky/anytype-swift",
+  "target": {
+    "gitBlob": "631f208e48265cfbfc2677126f8b03c76f302bf4",
+    "bytes": 19626,
+    "sha256": "746ccf150f731ffe40ab4723a2c6bfa8d373485f2edf69815361b1100c2c248b"
+  },
+  "selection": {
+    "gitBlob": "37ed2ac1707cde2681a0bd6bad8a5fa2d5219d0a",
+    "bytes": 3422,
+    "sha256": "c50123b3b46f11c400fc56ced64ca9a9c7cebc4943e3b7c333fb477910cb63d2"
+  },
+  "contract": {
+    "gitBlob": "7ef79f5146ae4a863fc72f684105fbbfe6f4e392",
+    "bytes": 12358,
+    "sha256": "d10fd1cf5c953d77596969becc3639cd065a3d415041df16161f3a49ae2d9e8c"
+  },
+  "scope": "Bounded constructor/positive preconditions/typed-refusal and fixture ownership review of the six new Object methods, not the optional Store/service or protected replay activation implementation.",
+  "findings": [
+    {
+      "id": "local-handler-version-type",
+      "foundIn": {
+        "gitBlob": "66728d530207061654bd8106e771d544c8289b28",
+        "bytes": 19643,
+        "sha256": "7a0aa7ee7d66cc768f254cf22b111971b43f80573f2a674cb9f6db55a8ca0d38"
+      },
+      "definingSource": {
+        "gitBlob": "f59d26c48a3975433e5f6a02845c5cd58509ce1b",
+        "bytes": 15183,
+        "sha256": "1165b764a56d61df9999a0182385493af56145664bd9b7d45bc020a19e0a675a"
+      },
+      "finding": "HandlerReg.Version is int; the predecessor fixture supplied the wire DataVersion string and could not compile.",
+      "resolution": "Exactly one constructor literal changes Version:\"editor_blocks-v1\" to Version:1. All six method bodies, seven child names, wire DataVersion strings and other fixture bytes remain exact.",
+      "fullForwardInverseExact": true,
+      "currentSource": {
+        "gitBlob": "631f208e48265cfbfc2677126f8b03c76f302bf4",
+        "bytes": 19626,
+        "sha256": "746ccf150f731ffe40ab4723a2c6bfa8d373485f2edf69815361b1100c2c248b"
+      },
+      "observedRuntimeFailure": false
+    },
+    {
+      "id": "historical-kdf-dependency-mismatch",
+      "historicalPacket": {
+        "gitBlob": "f1e4a7d34b87ce39c6b44a4c521f8382c6af435a",
+        "bytes": 18073,
+        "sha256": "e9805c5c411bfb714c1caf8d095dc71653990d32d4311918742d288c257b1480"
+      },
+      "historicalSource": {
+        "bytes": 17772,
+        "gitBlob": "828f82ee5ee33292eb915dcd05b0a88315892a8e",
+        "name": "history",
+        "path": null,
+        "sha256": "0c99eea31d44b4803022be0acdb0c25c559517d37235e468e1e697ea174523f1"
+      },
+      "finding": "The original packet named direct ACL-read-key history828f, which did not establish the positive native encrypted capture. E had already corrected this before C raised the dependency question.",
+      "resolution": "Current7ef79 and37ed selection explicitly require corrected9d565 history. C independently applied/reversed its one complete decryption block against828f and joined Raw()->native tree-path derivation->Decrypt to original CheckPreparedPayload4024.",
+      "correction": {
+        "gitBlob": "22e34f8157a23becb09fdd71b229b5f8a1019607",
+        "bytes": 4166,
+        "sha256": "64de3f3af56e6f9bd3f5ddd4b433e612cee72d99bd7d31b6a71ffdbb3bcaea98"
+      },
+      "currentSource": {
+        "gitBlob": "9d565b1c5c113f5403c28693371dc85719a0cf29",
+        "bytes": 18314,
+        "sha256": "a5fff502b087a7cfc79b2008b7cebe0e81c350989b7c7a20853e890cf1fc1594"
+      },
+      "newProductionEditByC": false,
+      "laterExplicitTreeReplayOutsideScope": true
+    }
+  ],
+  "fullBodiesRead": [
+    {
+      "role": "activation_record",
+      "bytes": 26321,
+      "gitBlob": "37eff67f5bd6eff1c91dd663865301860f39248d",
+      "name": "activation_record",
+      "path": null,
+      "sha256": "b1329c2fdd18e62ff49b47fd98a15af9d12f737549dac9f05cea38e7c6ffb018"
+    },
+    {
+      "role": "activation_prefix",
+      "bytes": 13117,
+      "gitBlob": "43deffd590d3507b9a7221239bc193ad43e28096",
+      "name": "activation_prefix",
+      "path": null,
+      "sha256": "e8bc4c65ebc582a3ab3881a37ce0f92065dee22624c8b85cc682129c3dfcc115"
+    },
+    {
+      "role": "activation_journal",
+      "bytes": 10078,
+      "gitBlob": "d03305bbc5f2e7e8b69db364f2f5758d365ab709",
+      "name": "activation_journal",
+      "path": null,
+      "sha256": "992f2cc9f6744eacf2e40f361beb5b990eba24bc79858d3ef908528e01c07449"
+    },
+    {
+      "role": "locked_seed",
+      "bytes": 16095,
+      "gitBlob": "b64ec84d966c20694cd972963eecd2243734d8e2",
+      "name": "locked_seed",
+      "path": null,
+      "sha256": "70882e928b8fe9e86a502fa82c728f6d5337ab91a359ea2581b8e00b3b27b4e7"
+    },
+    {
+      "role": "seed_reader",
+      "bytes": 12867,
+      "gitBlob": "bdc3f6f4605572ffae54bb8e0d192f226be7d925",
+      "name": "seed_reader",
+      "path": null,
+      "sha256": "32e500cd9c88931c2721ed41a8ce9a7db7a7ce79563f5ed2e7f3a8bf2fc738ed"
+    },
+    {
+      "role": "legacy_replay",
+      "bytes": 10607,
+      "gitBlob": "ac4bcd8247ac70b7c1fe023c762389bac02577ea",
+      "name": "legacy_replay",
+      "path": null,
+      "sha256": "cc9c78c577a7761396a71fc6e2111682c6cdcacc13e9550d3823c7fdcd3adde9"
+    },
+    {
+      "role": "guard_prepared",
+      "bytes": 6290,
+      "gitBlob": "4024de2feebec5e9045778e133e8a80ec64221d7",
+      "name": "guard_prepared",
+      "path": null,
+      "sha256": "13c4429c666d2450b6a1a544afec6a8b535549655437ca46fd5609e18ee16a1c"
+    },
+    {
+      "role": "original_guard",
+      "bytes": 10669,
+      "gitBlob": "d446c7a573bc79e588fc53bcfdff22025d3730ba",
+      "name": "original_guard",
+      "path": null,
+      "sha256": "7c1599c8af423ed00661f6f0eb02d429f6313fdf50c1770e1b9546140a00a258"
+    },
+    {
+      "role": "journal_store",
+      "bytes": 14014,
+      "gitBlob": "06ac9ddc614311023c0cef882788cb200c27d0f9",
+      "name": "journal_store",
+      "path": null,
+      "sha256": "5bfecfd33940b932907f6208398009bfd1ba90e597402c84467187384e4dda15"
+    },
+    {
+      "role": "corrected_history",
+      "gitBlob": "9d565b1c5c113f5403c28693371dc85719a0cf29",
+      "bytes": 18314,
+      "sha256": "a5fff502b087a7cfc79b2008b7cebe0e81c350989b7c7a20853e890cf1fc1594"
+    },
+    {
+      "role": "HandlerReg_and_DefaultHandler",
+      "gitBlob": "f59d26c48a3975433e5f6a02845c5cd58509ce1b",
+      "bytes": 15183,
+      "sha256": "1165b764a56d61df9999a0182385493af56145664bd9b7d45bc020a19e0a675a"
+    }
+  ],
+  "constructorAndDependencyJoins": [
+    {
+      "role": "actual_original_native_fixture",
+      "pin": {
+        "bytes": 9324,
+        "gitBlob": "b44d334d5367366ad544664b911f1c60ad7ec9b1",
+        "name": "guard_fixture",
+        "path": null,
+        "sha256": "8e202c50fbc92f40a60512b2e204102f6fd11250ea2a376993681db73e63e01f"
+      },
+      "review": "Whole existing guard fixture read: actual disposable account/space/native DB/ACL/member writer/removal and signed-tree storage construction. No old tests selected or replayed."
+    },
+    {
+      "role": "actual_Object_constructor_fixture",
+      "pin": {
+        "bytes": 11048,
+        "gitBlob": "d7a3ceca711aa5f93e546e52e99176ef4f2c4f84",
+        "name": "definition_fixture",
+        "path": null,
+        "sha256": "db68d039c370f2374b8306744f1018d14cbb26f7a5337420d217af9c72e78876"
+      },
+      "review": "Native/projection DB, signed ordinary BuildRoot, observed Storage, Controller and Object construction spans joined; its bare Store is not reused as authority."
+    },
+    {
+      "role": "Object_API",
+      "pin": {
+        "bytes": 51719,
+        "gitBlob": "4c5e92ee7cb9b6eb2ca2dda583605f47aec070c2",
+        "name": "current_object",
+        "path": null,
+        "sha256": "b64ed050a02e495da5d2836635217c87a8bca59b33304c93e4a047180017d178"
+      },
+      "review": "New/Close/releaseResources, current-writer LocalWrite and its exact real AddContent->OrderId/AddSeq->Controller apply path read. Closed Object retains the original closed flag; close is idempotent. This is a called-API review, not an independent whole Object audit."
+    },
+    {
+      "role": "Controller_API",
+      "pin": {
+        "bytes": 78938,
+        "gitBlob": "ddc16a87d06fde66d68cc48399a25ce48656b9be",
+        "name": "crdt_controller",
+        "path": null,
+        "sha256": "db36be69bbeb90e1aabf3ba54df9367aa35d15d0fa24493aa303a98847037363"
+      },
+      "review": "NewController/registerHandler, ValidateChange, dynamic field admission, ResolveRecordIds, ApplyChangeWithResult and record metadata stamping spans joined. The seeded empty upsert ID resolves from the actual signed ChangeId; real append AddSeq advances the projection watermark."
+    },
+    {
+      "role": "projection_db_config",
+      "pin": {
+        "gitBlob": "1b66c4d2727a680f5e11958d56c8450b7bcd0458",
+        "bytes": 14295,
+        "sha256": "c6548cbe90adbb89264b593de3e123c7c6d526e4a3e49738795805da4ca97c5d"
+      },
+      "review": "Actual Config ReadConcurrency/CacheSize/Durability fields and FlushModeCheckpointFull declaration joined. Fixture explicitly enables the durability controller required by the existing Store.EnsureDurable full checkpoint."
+    },
+    {
+      "role": "existing_structural_journal_fixture",
+      "pin": {
+        "bytes": 13041,
+        "gitBlob": "172b4b6bd5574430ff3a232ed1d13cf1aff5a4a0",
+        "name": "journal_tests",
+        "path": null,
+        "sha256": "19611c740c4ffa94c063084923596baf0787c70db7e69b1d5a4139cb6f877be9"
+      },
+      "review": "Actual full-checkpoint DB configuration and journal entry construction helper joined. Its five tests are not selected by this six-method cohort."
+    }
+  ],
+  "positivePreconditions": {
+    "actualNative": "Fresh random disposable signing/master/metadata/read keys, native DB, real ACL writer addition, signed ordinary root, original commitguard.Builder and deferred native updater. No original account or shared native session is read.",
+    "projection": "Separate real projection DB with Full checkpoint durability; nonshared/nonkeyed dynamic editor_blocks Controller; explicit integer local handler version1, wire DataVersion unchanged.",
+    "editor": "The stateless DefaultHandler clone provides only original generic CRDT behavior. It supplies no production ANY editor, Unicode anchor/topology or structural feature certification.",
+    "seed": "LocalWriteCurrentWriter performs actual encrypted signed append and ordinary projection apply. request() requires CaptureStructuralLegacyState to return the exact created row and false authority/activation flags before constructing the request.",
+    "currentHistory": "Corrected9d565 uses the exact native tree-derived key. Signature/CID/historical ACL/complete frontier/strict original row guards remain. Historical828f is not an eligible source for this cohort.",
+    "noFabricatedCompletion": "No supplied native receipt, authority token, unsigned raw envelope or alternate Store getter is passed to the tested public record methods."
+  },
+  "coverage": [
+    {
+      "method": "TestStructuralActivationNativeSignedReservationAndStoredObservation",
+      "meaning": "First prepare durably reserves a real signed native envelope without changing native heads or AddAll count. Repeated preparation preserves it. Commit observes one actual storage append; status/repeat reconcile exact stored raw bytes/AddSeq/OrderId without another append; signed-prefix verification remains projection-unqualified."
+    },
+    {
+      "method": "TestStructuralActivationNativeLostAppendAcknowledgment",
+      "meaning": "The wrapper forwards to the real guarded AddRawChanges and injects an error only after success. Assertions require observed storage append and Has, typed pending plus original error, then exact status/commit recovery with no second append."
+    },
+    {
+      "method": "TestStructuralActivationNativeSeedAndHeadRefusal",
+      "children": [
+        "TestStructuralActivationNativeSeedAndHeadRefusal/changed-before-prepare",
+        "TestStructuralActivationNativeSeedAndHeadRefusal/changed-after-prepare"
+      ],
+      "meaning": "A genuine ordinary native edit changes the seed/frontier. Before preparation it reaches SeedChanged with no journal entry; after preparation it reaches ErrObsolete with the retained ChangeID and no native record."
+    },
+    {
+      "method": "TestStructuralActivationNativeSignedWrongPayloadRefusal",
+      "meaning": "A real signed current-parent/current-writer native envelope first passes PreparedContext, while the private journal retains a different valid expected payload. The original native payload verifier refuses the mismatch before append; the test does not treat the journal as authority."
+    },
+    {
+      "method": "TestStructuralActivationNativeAuthorityAndLifetimeRefusals",
+      "children": [
+        "TestStructuralActivationNativeAuthorityAndLifetimeRefusals/revoked-writer",
+        "TestStructuralActivationNativeAuthorityAndLifetimeRefusals/current-write-gate",
+        "TestStructuralActivationNativeAuthorityAndLifetimeRefusals/cancelled",
+        "TestStructuralActivationNativeAuthorityAndLifetimeRefusals/closed-object",
+        "TestStructuralActivationNativeAuthorityAndLifetimeRefusals/foreign-store"
+      ],
+      "meaning": "Actual signed ACL revocation, current gate error, canceled context, original Object.Close, and foreign physical StoreID reach their distinct expected errors with nil receipt and unchanged observed append count."
+    },
+    {
+      "method": "TestStructuralActivationNativeUnsupportedReplayHandler",
+      "meaning": "A real Controller with ordinary DefaultHandler but no explicit replay-clone provider can capture its source, then preparation refuses ErrStructuralPrefixHandler before reservation/append."
+    }
+  ],
+  "cleanup": {
+    "bothDBCleanupRegisteredImmediately": true,
+    "nativeTreeCleanupBeforeLaterConstruction": true,
+    "controllerHandlesClosedOnFailedObjectConstruction": true,
+    "normalObjectCloseOwnsControllerAndTree": true,
+    "treeLockReleasedBeforeFatalWrongPayloadAssertions": true,
+    "contextCancelAfterResourceCleanup": true,
+    "noNewTaskSupervisorOrDetachedGoroutines": true,
+    "realRuntimeCleanupNotObserved": true
+  },
+  "inverseAndSelection": {
+    "earlierFourFixtureCleanupSplicesIndependentlyReversedTo19457ByteDraft": true,
+    "currentOneVersionSpliceFullForwardInverse": true,
+    "correctedHistoryOneBlockFullForwardInverse": true,
+    "parents": [
+      "TestStructuralActivationNativeSignedReservationAndStoredObservation",
+      "TestStructuralActivationNativeLostAppendAcknowledgment",
+      "TestStructuralActivationNativeSeedAndHeadRefusal",
+      "TestStructuralActivationNativeSignedWrongPayloadRefusal",
+      "TestStructuralActivationNativeAuthorityAndLifetimeRefusals",
+      "TestStructuralActivationNativeUnsupportedReplayHandler"
+    ],
+    "children": [
+      "TestStructuralActivationNativeSeedAndHeadRefusal/changed-before-prepare",
+      "TestStructuralActivationNativeSeedAndHeadRefusal/changed-after-prepare",
+      "TestStructuralActivationNativeAuthorityAndLifetimeRefusals/revoked-writer",
+      "TestStructuralActivationNativeAuthorityAndLifetimeRefusals/current-write-gate",
+      "TestStructuralActivationNativeAuthorityAndLifetimeRefusals/cancelled",
+      "TestStructuralActivationNativeAuthorityAndLifetimeRefusals/closed-object",
+      "TestStructuralActivationNativeAuthorityAndLifetimeRefusals/foreign-store"
+    ],
+    "parentCount": 6,
+    "childCount": 7,
+    "totalExpectedEvents": 13,
+    "declarationOrderEqualsSelection": true,
+    "unrelatedPriorTestsExcluded": true,
+    "allSelectedMandatory": true,
+    "skipsFail": true
+  },
+  "limits": [
+    "This review creates no Go parser, compiler, test, native, account, cache or host result.",
+    "All six parents and seven children remain NOT_RUN; no new acceptance follows from source clearance.",
+    "The optional Store/service sources and actual loaded Store cold reopen are outside this fixture peer.",
+    "The current unknown-dataset replay gap is explicit; raw record append alone does not activate or qualify a structural projection.",
+    "Later explicit-tree/prebind replay overlays, full graph composition and their controls require their own joins; this peer binds corrected9d565 as named in37ed/7ef79.",
+    "No production source was changed by C. E owns the one literal test correction and its immutable predecessor history."
+  ],
+  "concreteRemainingBlockerInScope": null
+}

@@ -1,0 +1,42 @@
+{
+  "after": {
+    "bytes": 7670,
+    "gitBlob": "9a6a11497b5ea9d71d3a3c1ffeb7b30a1644d750",
+    "sha256": "4f417482954c6cb89ceee09297e8fda91dae97d7e40c9ebbafe299fe8b029051"
+  },
+  "before": {
+    "bytes": 7287,
+    "gitBlob": "3ed9ab42b6bccc34baa3a119819a9218ed9a2d9b",
+    "sha256": "83e133e7c253423389bc07af35953c03898faa780e6d416425c6e6e5e8d75542"
+  },
+  "correction": "All four changed-record children retain original native AddSeq3. A separate exact-record/AddSeq4 assertion requires ErrStructuralActivationReplayConflict. Other real transaction, rollback, cold read and later ordinary progress controls remain exact.",
+  "counts": {
+    "children": 4,
+    "parents": 3,
+    "unchanged": true
+  },
+  "edits": [
+    {
+      "after": "got, err := f.controller.CommitStructuralActivationReplay(ctx, next, 3)",
+      "before": "got, err := f.controller.CommitStructuralActivationReplay(ctx, next, 4)",
+      "name": "isolate record-byte or validity refusal from position collision",
+      "occurrences": 1
+    },
+    {
+      "after": "\t// Keep the immutable-body checks above independent of the local-position\n\t// guard; verify that distinct guard with the exact original body here.\n\tif got, err := f.controller.CommitStructuralActivationReplay(ctx, record, 4);\n\t\tgot != nil || !errors.Is(err, ErrStructuralActivationReplayConflict) {\n\t\tt.Fatal(\"unchanged control body with a different native AddSeq was accepted\")\n\t}\n\ttx, err := f.db.WriteTx(ctx)\n",
+      "before": "\ttx, err := f.db.WriteTx(ctx)\n",
+      "name": "separate exact-body changed-position conflict",
+      "occurrences": 1
+    }
+  ],
+  "finding": "Changed author/payload tests also changed AddSeq3 to4, so an independent position conflict could mask broken immutable body comparison.",
+  "schema": "pinkha-protected-replay-db-collision-fixture-delta-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_COMPILED_OR_RUN",
+  "unchangedProduction": {
+    "bytes": 10116,
+    "gitBlob": "002fdc9d5add7246ec77fc0bfff8fc7409144772",
+    "sha256": "4fe0d902922de123e2176eee3eea3134565e6418de3934e9eca88384139f7707"
+  },
+  "wholeForwardExact": true,
+  "wholeInverseExact": true
+}

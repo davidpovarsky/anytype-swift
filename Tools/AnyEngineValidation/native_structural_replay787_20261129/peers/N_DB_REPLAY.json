@@ -1,0 +1,147 @@
+{
+  "schema": "pinkha-protected-activation-replay-db-n-source-peer-v1",
+  "verdict": "SOURCE_CLEAR_SCOPED_PRODUCTION_AND_CORRECTED_DB3_CHILD4_DESIGN_NOT_RUNTIME",
+  "repository": "davidpovarsky/anytype-swift",
+  "reviewer": "N/network-files",
+  "sources": {
+    "production": {
+      "path": "internal/crdt/structural_activation_replay.go",
+      "gitBlob": "002fdc9d5add7246ec77fc0bfff8fc7409144772",
+      "bytes": 10116,
+      "sha256": "4fe0d902922de123e2176eee3eea3134565e6418de3934e9eca88384139f7707"
+    },
+    "currentTests": {
+      "path": "internal/crdt/structural_activation_replay_test.go",
+      "gitBlob": "9a6a11497b5ea9d71d3a3c1ffeb7b30a1644d750",
+      "bytes": 7670,
+      "sha256": "4f417482954c6cb89ceee09297e8fda91dae97d7e40c9ebbafe299fe8b029051"
+    },
+    "preservedMaskedTests": {
+      "gitBlob": "3ed9ab42b6bccc34baa3a119819a9218ed9a2d9b",
+      "bytes": 7287,
+      "sha256": "83e133e7c253423389bc07af35953c03898faa780e6d416425c6e6e5e8d75542"
+    },
+    "testCorrection": {
+      "gitBlob": "74d06875397301ff3ddbd9d179ac476ad3aa0e9a",
+      "bytes": 2146,
+      "sha256": "e3fc399072bc897b6549104686944d1e54ec79ac7b0b0ce14a8941abf2ce781f"
+    },
+    "sourceContext": {
+      "gitBlob": "3ac4cda953456105d1fbcc718a897ec479c5bb9d",
+      "bytes": 31677,
+      "sha256": "a268e3cefc3459226ab280bd215763e2981fb461957dee03a7eecb97ee8b2db9"
+    },
+    "selectionNamesBasis": {
+      "gitBlob": "0fbc840c12300e16fcc88b62c56e9d551d8e837d",
+      "bytes": 4467,
+      "sha256": "1f845d190075742dad5df371863ed4e157d0f59ccfd7bfdc160275556c517df4"
+    }
+  },
+  "readScope": {
+    "completeNewProduction": true,
+    "completeOriginalTests": true,
+    "completeCorrectedTests": true,
+    "dependencyWholeIdentitiesVerified": true,
+    "dependencySemanticReads": "Only actual existing private-document/ID/hash helpers, Controller CloseOwnedCollections, PersistMeta/LoadMeta/HandlerVersions and exact openProjectionFixture constructors were revisited. Other original dependency bodies remain their existing qualified basis.",
+    "noBroaderGraphClearance": true,
+    "originalObjectSignedReplayHookNotReReviewed": true
+  },
+  "dependencies": [
+    {
+      "path": "internal/crdt/structural_projection.go",
+      "gitBlob": "02e43b3049251df2f71694280baec6ade3e9026d",
+      "bytes": 22387,
+      "sha256": "9dfc58ecc6c31b0a2fc205ee2998684b0cb27f193f13fe00ca17729b46853e16"
+    },
+    {
+      "path": "internal/crdt/controller.go",
+      "bytes": 78938,
+      "gitBlob": "ddc16a87d06fde66d68cc48399a25ce48656b9be",
+      "name": "actual original Controller",
+      "sha256": "db36be69bbeb90e1aabf3ba54df9367aa35d15d0fa24493aa303a98847037363"
+    },
+    {
+      "path": "internal/crdt/meta.go",
+      "bytes": 22971,
+      "gitBlob": "321fa4ef796759197d03988ec4adac9e9a361613",
+      "name": "original metadata transaction",
+      "sha256": "edc5288b18925437cf20ee9b2e7d074451ece4eade012f1becf47c4955bc8d3f"
+    },
+    {
+      "path": "internal/crdt/structural_projection_test.go",
+      "bytes": 15624,
+      "gitBlob": "a0ab698e8534d8c8ec39d02e68059853576ff1ac",
+      "name": "existing real DB fixture",
+      "sha256": "09f6ec3d0dfd1e02c4d0b5646a7805d6638bc43440d7e4239834ee4b38566b97"
+    }
+  ],
+  "findings": [
+    {
+      "id": "N-DB-COLLISION-MASK",
+      "status": "CLOSED_BY_EXACT_TWO_EDIT_TEST_SUCCESSOR",
+      "before": "Author/payload children changed both record bytes and immutable AddSeq3 to4; the independent sequence mismatch could mask a broken record-byte comparison.",
+      "after": "All four changed-record children now use original AddSeq3. One separate unchanged-record/AddSeq4 assertion requires errors.Is(...,ErrStructuralActivationReplayConflict) inside the same parent.",
+      "sourceSemanticCheck": "author and payload remain otherwise valid bounded records; their same-sequence call must reach the immutable stored-body comparison. parents and projection-claim remain explicit earlier validity refusals.",
+      "wholeForwardAndInverseExact": true,
+      "selectionCountChanged": false
+    }
+  ],
+  "productionChecks": {
+    "boundedDetachedRecord": "Scalar identity/hash, payload512KiB,32 parents,4352 covered IDs and bounded canonical2MiB charge precede map/JSON cloning. Sorted unique IDs require object and parent coverage and reject the current ChangeID.",
+    "privatePerObjectScope": "Contract/Space/Object-derived private collection. Controller dataset must exist, be local and unkeyed; released collections, nil/cancelled context and ambient any-store transactions refuse.",
+    "atomicObservationAndMeta": "One owned outer WriteTx creates/reads the private observation, rejects changed canonical body or its immutable local AddSeq, writes observation and existing PersistMeta through the same tx.Context, rereads the exact result, checks cancellation/release, then commits. In-memory maxAddSeq advances only after commit; rollback errors clear result.",
+    "absenceAndCorruption": "Only a positively counted empty collection is accepted as absence during the transaction; count other than0/1 refuses, FindId errors propagate, and the reused exact document helper validates closed shape/digest and bounds the additional clone before allocation.",
+    "readLifetime": "Owned ReadTx is closed by deferred Commit with close failure joined into the return error and result cleared. Missing storage remains refusal, never a valid empty/current projection.",
+    "localReplayPosition": "Observation keeps only its own immutable AddSeq; metadata uses max(controller cursor, record sequence). Exact retry after later ordinary progress does not copy that later cursor into the observation, preventing a control row from leapfrogging unrelated records on rebuild.",
+    "handleOwnership": "The private handle is registered under a distinct non-shared Controller key under collMu; existing CloseOwnedCollections marks released and removes/closes owned handles. Final release check precedes write commit.",
+    "noProjectionAuthority": "ProjectionQualified remainsfalse; no apply sequence, ordinary editor row, subscriber event, signature grant, current writer or activation is minted by this data transaction."
+  },
+  "testDesignChecks": [
+    {
+      "parent": "TestStructuralActivationReplayStorageAtomicColdObservation",
+      "scope": "Real any-store commit and LoadMeta join, cold DB/controller close/reopen, detached caller payload mutation, exact same-sequence retry, then actual ordinary AddSeq9 followed by unchanged control AddSeq7; no private dataset writer registration."
+    },
+    {
+      "parent": "TestStructuralActivationReplayStorageMetadataFailureRollsBack",
+      "scope": "Fault wrapper returns its sentinel only AFTER the real metadata UpsertId has executed in the outer transaction; assertions cover private row and metadata rollback, unchanged in-memory mirrors, and explicit later retry. This is not an error injected before the transactional write."
+    },
+    {
+      "parent": "TestStructuralActivationReplayStorageRefusesCollisionAndAmbientTransaction",
+      "scope": "Four independently named record validity/collision children preserve sequence3; separate same-record/sequence4 typed conflict, actual ambient WriteTx refusal, cancelled-context refusal and retained cursor3."
+    }
+  ],
+  "selection": {
+    "parents": [
+      "TestStructuralActivationReplayStorageAtomicColdObservation",
+      "TestStructuralActivationReplayStorageMetadataFailureRollsBack",
+      "TestStructuralActivationReplayStorageRefusesCollisionAndAmbientTransaction"
+    ],
+    "children": [
+      "TestStructuralActivationReplayStorageRefusesCollisionAndAmbientTransaction/author",
+      "TestStructuralActivationReplayStorageRefusesCollisionAndAmbientTransaction/payload",
+      "TestStructuralActivationReplayStorageRefusesCollisionAndAmbientTransaction/parents",
+      "TestStructuralActivationReplayStorageRefusesCollisionAndAmbientTransaction/projection-claim"
+    ],
+    "parentCount": 3,
+    "childCount": 4,
+    "eventCount": 7,
+    "runRegexp": "^(TestStructuralActivationReplayStorageAtomicColdObservation|TestStructuralActivationReplayStorageMetadataFailureRollsBack|TestStructuralActivationReplayStorageRefusesCollisionAndAmbientTransaction)$",
+    "olderFixtureSixMethodsExcluded": true,
+    "nativeSixOutsideThisPeer": true,
+    "sourcePointerNote": "0fbc is the immutable prior selection names/filter basis. Publication/compiler input rows must explicitly replace only the test source pin with9a6a; this peer does not certify an unupdated787 map or a future installed graph."
+  },
+  "caveats": [
+    "Production callers must hold the same Object tree lock and honor native replay/eviction lifetime; this peer does not establish that external callsite obligation.",
+    "The reused document bound limits this code's extra clone after FindId, not all internal database materialization.",
+    "Synthetic storage record labels are detached DATA fixtures; source clearance supplies no native author/ACL/signature authority or current projection acceptance.",
+    "Only source and test-design checks were performed: no Go parse/build/test, host/cache/native/account operation or updated engine-map adoption."
+  ],
+  "activity": {
+    "GitOnly": true,
+    "sourceMutationByN": false,
+    "hostCalls": 0,
+    "compilerCalls": 0,
+    "testEventsObserved": 0,
+    "cacheOrNativeActions": 0
+  }
+}

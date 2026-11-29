@@ -1,0 +1,53 @@
+{
+  "allSelectedMandatory": true,
+  "childCount": 7,
+  "fixtureCorrection": "Only local HandlerReg.Version is integer1; signed wire DataVersion strings and all6+7 declarations remain exact.",
+  "fixtureScope": "Actual disposable account keys, signed ACLs, native ObjectTree/storage, current-writer guard, encryption and private projection journal; stateless DefaultHandler clone is a synthetic editor, not ANY editor semantics or a loaded Store.",
+  "package": "github.com/anyproto/any-sync-sdk/internal/object",
+  "parentCount": 6,
+  "preservedSelection": {
+    "bytes": 2852,
+    "gitBlob": "215b30d95d46756176d356ced21b26c41367ce51",
+    "sha256": "b3bb93d89b7b70c070a9883e751971c1e7780686074c7cf37495f4438910b18c"
+  },
+  "remainingGates": [
+    "No native replay registration, Store cold-reopen qualification, protected projection activation or generic read/write admission.",
+    "Existing native append record path has no implicit claim of a current structural editor projection.",
+    "Original Controller returns ErrUnknownDataset for the currently unregistered activation dataset; real Store ColdRestore needs a separate protected control-record replay integration before public SDK service adoption."
+  ],
+  "requiredHistory": {
+    "bytes": 18314,
+    "gitBlob": "9d565b1c5c113f5403c28693371dc85719a0cf29",
+    "path": "internal/object/structural_history.go",
+    "sha256": "a5fff502b087a7cfc79b2008b7cebe0e81c350989b7c7a20853e890cf1fc1594"
+  },
+  "runRegexp": "^(?:TestStructuralActivationNativeSignedReservationAndStoredObservation|TestStructuralActivationNativeLostAppendAcknowledgment|TestStructuralActivationNativeSeedAndHeadRefusal|TestStructuralActivationNativeSignedWrongPayloadRefusal|TestStructuralActivationNativeAuthorityAndLifetimeRefusals|TestStructuralActivationNativeUnsupportedReplayHandler)$",
+  "schema": "pinkha-structural-signed-record-native6-selection-v2",
+  "selectedChildren": [
+    "TestStructuralActivationNativeSeedAndHeadRefusal/changed-before-prepare",
+    "TestStructuralActivationNativeSeedAndHeadRefusal/changed-after-prepare",
+    "TestStructuralActivationNativeAuthorityAndLifetimeRefusals/revoked-writer",
+    "TestStructuralActivationNativeAuthorityAndLifetimeRefusals/current-write-gate",
+    "TestStructuralActivationNativeAuthorityAndLifetimeRefusals/cancelled",
+    "TestStructuralActivationNativeAuthorityAndLifetimeRefusals/closed-object",
+    "TestStructuralActivationNativeAuthorityAndLifetimeRefusals/foreign-store"
+  ],
+  "selectedParents": [
+    "TestStructuralActivationNativeSignedReservationAndStoredObservation",
+    "TestStructuralActivationNativeLostAppendAcknowledgment",
+    "TestStructuralActivationNativeSeedAndHeadRefusal",
+    "TestStructuralActivationNativeSignedWrongPayloadRefusal",
+    "TestStructuralActivationNativeAuthorityAndLifetimeRefusals",
+    "TestStructuralActivationNativeUnsupportedReplayHandler"
+  ],
+  "skippedSelectedMethodsFail": true,
+  "source": {
+    "bytes": 19626,
+    "gitBlob": "631f208e48265cfbfc2677126f8b03c76f302bf4",
+    "path": "internal/object/structural_activation_native_test.go",
+    "sha256": "746ccf150f731ffe40ab4723a2c6bfa8d373485f2edf69815361b1100c2c248b"
+  },
+  "status": "SOURCE_ONLY_NOT_PARSED_COMPILED_OR_RUN",
+  "totalExpectedEvents": 13,
+  "unrelatedTests": "All original tests and all prior structural15, causal6, transaction6, S2, legacy-seed and prefix tests are excluded from this new selection."
+}

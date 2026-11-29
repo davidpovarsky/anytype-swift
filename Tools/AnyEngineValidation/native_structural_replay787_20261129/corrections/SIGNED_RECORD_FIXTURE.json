@@ -1,0 +1,292 @@
+{
+  "correction": {
+    "allTestBodiesExceptThatConstructorLiteralExact": true,
+    "definingSource": {
+      "bytes": 15183,
+      "gitBlob": "f59d26c48a3975433e5f6a02845c5cd58509ce1b",
+      "sha256": "1165b764a56d61df9999a0182385493af56145664bd9b7d45bc020a19e0a675a"
+    },
+    "edits": [
+      {
+        "after": "Name: \"editor_blocks\", Version: 1, Handler: editor,",
+        "before": "Name: \"editor_blocks\", Version: \"editor_blocks-v1\", Handler: editor,",
+        "name": "integer local HandlerReg.Version",
+        "occurrences": 1
+      }
+    ],
+    "finding": "Actual HandlerReg.Version is int, distinct from wire Change.DataVersion. Preserved66728 supplied a string and could not compile.",
+    "fullForwardExact": true,
+    "fullInverseExact": true,
+    "selectedParentsAndChildrenExact": true,
+    "wireDataVersionStringsUnchanged": true
+  },
+  "currentFixture": {
+    "bytes": 19626,
+    "gitBlob": "631f208e48265cfbfc2677126f8b03c76f302bf4",
+    "sha256": "746ccf150f731ffe40ab4723a2c6bfa8d373485f2edf69815361b1100c2c248b"
+  },
+  "currentResolvedInputs": [
+    {
+      "bytes": 8260,
+      "gitBlob": "c24501c255c4f98b4e075fced5354e2a60a3235f",
+      "name": "store_source_v1",
+      "path": "internal/spaceobjects/structural_activation_record.go",
+      "sha256": "39bf2c664b731d469663845e24c96db3b31b4e154b9c205260e405b837d0f838"
+    },
+    {
+      "bytes": 3745,
+      "gitBlob": "f0b6bb7467a2af3cae9157ed3ddc5fa776119a74",
+      "name": "space_api_v1",
+      "path": "space/structural_activation_record.go",
+      "sha256": "f8af82f14026ffa26f5fdbc2bf9322ed2503a3fa8772ab1a51cd4590e0b39e12"
+    },
+    {
+      "bytes": 5914,
+      "gitBlob": "6536ff466dc01b368597a4448b4db448bfd34127",
+      "name": "spaceimpl_api_v1",
+      "path": "internal/spaceimpl/structural_activation_record.go",
+      "sha256": "a0d5d058d6c6f41eb15b99dae8105deeb0721c216535f876406fb57c373968f0"
+    },
+    {
+      "bytes": 19626,
+      "gitBlob": "631f208e48265cfbfc2677126f8b03c76f302bf4",
+      "name": "native_tests_v2",
+      "path": "internal/object/structural_activation_native_test.go",
+      "sha256": "746ccf150f731ffe40ab4723a2c6bfa8d373485f2edf69815361b1100c2c248b"
+    },
+    {
+      "bytes": 26321,
+      "gitBlob": "37eff67f5bd6eff1c91dd663865301860f39248d",
+      "name": "activation_record",
+      "path": null,
+      "sha256": "b1329c2fdd18e62ff49b47fd98a15af9d12f737549dac9f05cea38e7c6ffb018"
+    },
+    {
+      "bytes": 13117,
+      "gitBlob": "43deffd590d3507b9a7221239bc193ad43e28096",
+      "name": "activation_prefix",
+      "path": null,
+      "sha256": "e8bc4c65ebc582a3ab3881a37ce0f92065dee22624c8b85cc682129c3dfcc115"
+    },
+    {
+      "bytes": 10078,
+      "gitBlob": "d03305bbc5f2e7e8b69db364f2f5758d365ab709",
+      "name": "activation_journal",
+      "path": null,
+      "sha256": "992f2cc9f6744eacf2e40f361beb5b990eba24bc79858d3ef908528e01c07449"
+    },
+    {
+      "bytes": 16095,
+      "gitBlob": "b64ec84d966c20694cd972963eecd2243734d8e2",
+      "name": "locked_seed",
+      "path": null,
+      "sha256": "70882e928b8fe9e86a502fa82c728f6d5337ab91a359ea2581b8e00b3b27b4e7"
+    },
+    {
+      "bytes": 18314,
+      "gitBlob": "9d565b1c5c113f5403c28693371dc85719a0cf29",
+      "name": "history",
+      "path": "internal/object/structural_history.go",
+      "sha256": "a5fff502b087a7cfc79b2008b7cebe0e81c350989b7c7a20853e890cf1fc1594"
+    },
+    {
+      "bytes": 12867,
+      "gitBlob": "bdc3f6f4605572ffae54bb8e0d192f226be7d925",
+      "name": "seed_reader",
+      "path": null,
+      "sha256": "32e500cd9c88931c2721ed41a8ce9a7db7a7ce79563f5ed2e7f3a8bf2fc738ed"
+    },
+    {
+      "bytes": 10607,
+      "gitBlob": "ac4bcd8247ac70b7c1fe023c762389bac02577ea",
+      "name": "legacy_replay",
+      "path": null,
+      "sha256": "cc9c78c577a7761396a71fc6e2111682c6cdcacc13e9550d3823c7fdcd3adde9"
+    },
+    {
+      "bytes": 51719,
+      "gitBlob": "4c5e92ee7cb9b6eb2ca2dda583605f47aec070c2",
+      "name": "current_object",
+      "path": null,
+      "sha256": "b64ed050a02e495da5d2836635217c87a8bca59b33304c93e4a047180017d178"
+    },
+    {
+      "bytes": 78938,
+      "gitBlob": "ddc16a87d06fde66d68cc48399a25ce48656b9be",
+      "name": "crdt_controller",
+      "path": null,
+      "sha256": "db36be69bbeb90e1aabf3ba54df9367aa35d15d0fa24493aa303a98847037363"
+    },
+    {
+      "bytes": 6290,
+      "gitBlob": "4024de2feebec5e9045778e133e8a80ec64221d7",
+      "name": "guard_prepared",
+      "path": null,
+      "sha256": "13c4429c666d2450b6a1a544afec6a8b535549655437ca46fd5609e18ee16a1c"
+    },
+    {
+      "bytes": 10669,
+      "gitBlob": "d446c7a573bc79e588fc53bcfdff22025d3730ba",
+      "name": "original_guard",
+      "path": null,
+      "sha256": "7c1599c8af423ed00661f6f0eb02d429f6313fdf50c1770e1b9546140a00a258"
+    },
+    {
+      "bytes": 9324,
+      "gitBlob": "b44d334d5367366ad544664b911f1c60ad7ec9b1",
+      "name": "guard_fixture",
+      "path": null,
+      "sha256": "8e202c50fbc92f40a60512b2e204102f6fd11250ea2a376993681db73e63e01f"
+    },
+    {
+      "bytes": 11048,
+      "gitBlob": "d7a3ceca711aa5f93e546e52e99176ef4f2c4f84",
+      "name": "definition_fixture",
+      "path": null,
+      "sha256": "db68d039c370f2374b8306744f1018d14cbb26f7a5337420d217af9c72e78876"
+    },
+    {
+      "bytes": 14014,
+      "gitBlob": "06ac9ddc614311023c0cef882788cb200c27d0f9",
+      "name": "journal_store",
+      "path": null,
+      "sha256": "5bfecfd33940b932907f6208398009bfd1ba90e597402c84467187384e4dda15"
+    },
+    {
+      "bytes": 13041,
+      "gitBlob": "172b4b6bd5574430ff3a232ed1d13cf1aff5a4a0",
+      "name": "journal_tests",
+      "path": null,
+      "sha256": "19611c740c4ffa94c063084923596baf0787c70db7e69b1d5a4139cb6f877be9"
+    },
+    {
+      "bytes": 6794,
+      "gitBlob": "cda1e27adfe66d62943078ab9122de774ebbadd1",
+      "name": "store_prepared",
+      "path": null,
+      "sha256": "2b9f4edc4c1874c4b36eabfbb477146801d2b0d0d09679f033b6f48740f1134a"
+    },
+    {
+      "bytes": 141449,
+      "gitBlob": "c33f86ba18a47e1fe9c5cdacbca55ee93c039497",
+      "name": "store",
+      "path": null,
+      "sha256": "8a05a490df571b13f1159ce6fd80b1329eb188cd7ebb94c3ae27cecdd6537c17"
+    },
+    {
+      "bytes": 19357,
+      "gitBlob": "888b1b511c7b2bcbf72e5a12693d83af9df9d39e",
+      "name": "spaceimpl_objects",
+      "path": null,
+      "sha256": "567501b1bdc1edfa8cb6b6ec8077995fcb6992f30ee5688e87265e5ef7814415"
+    },
+    {
+      "bytes": 7381,
+      "gitBlob": "31c63adbfda9925371574c78c32eff7af0f8c11e",
+      "name": "space_objects_api",
+      "path": null,
+      "sha256": "51bc8bb59fd407f5f18a4366d6d156449c6ff30e13ed201170756b827474fe7a"
+    },
+    {
+      "bytes": 15183,
+      "gitBlob": "f59d26c48a3975433e5f6a02845c5cd58509ce1b",
+      "name": "actual_HandlerReg_definition",
+      "path": "internal/crdt/handler.go",
+      "sha256": "1165b764a56d61df9999a0182385493af56145664bd9b7d45bc020a19e0a675a"
+    }
+  ],
+  "currentSelection": {
+    "allSelectedMandatory": true,
+    "childCount": 7,
+    "fixtureCorrection": "Only local HandlerReg.Version is integer1; signed wire DataVersion strings and all6+7 declarations remain exact.",
+    "fixtureScope": "Actual disposable account keys, signed ACLs, native ObjectTree/storage, current-writer guard, encryption and private projection journal; stateless DefaultHandler clone is a synthetic editor, not ANY editor semantics or a loaded Store.",
+    "package": "github.com/anyproto/any-sync-sdk/internal/object",
+    "parentCount": 6,
+    "preservedSelection": {
+      "bytes": 2852,
+      "gitBlob": "215b30d95d46756176d356ced21b26c41367ce51",
+      "sha256": "b3bb93d89b7b70c070a9883e751971c1e7780686074c7cf37495f4438910b18c"
+    },
+    "remainingGates": [
+      "No native replay registration, Store cold-reopen qualification, protected projection activation or generic read/write admission.",
+      "Existing native append record path has no implicit claim of a current structural editor projection.",
+      "Original Controller returns ErrUnknownDataset for the currently unregistered activation dataset; real Store ColdRestore needs a separate protected control-record replay integration before public SDK service adoption."
+    ],
+    "requiredHistory": {
+      "bytes": 18314,
+      "gitBlob": "9d565b1c5c113f5403c28693371dc85719a0cf29",
+      "path": "internal/object/structural_history.go",
+      "sha256": "a5fff502b087a7cfc79b2008b7cebe0e81c350989b7c7a20853e890cf1fc1594"
+    },
+    "runRegexp": "^(?:TestStructuralActivationNativeSignedReservationAndStoredObservation|TestStructuralActivationNativeLostAppendAcknowledgment|TestStructuralActivationNativeSeedAndHeadRefusal|TestStructuralActivationNativeSignedWrongPayloadRefusal|TestStructuralActivationNativeAuthorityAndLifetimeRefusals|TestStructuralActivationNativeUnsupportedReplayHandler)$",
+    "schema": "pinkha-structural-signed-record-native6-selection-v2",
+    "selectedChildren": [
+      "TestStructuralActivationNativeSeedAndHeadRefusal/changed-before-prepare",
+      "TestStructuralActivationNativeSeedAndHeadRefusal/changed-after-prepare",
+      "TestStructuralActivationNativeAuthorityAndLifetimeRefusals/revoked-writer",
+      "TestStructuralActivationNativeAuthorityAndLifetimeRefusals/current-write-gate",
+      "TestStructuralActivationNativeAuthorityAndLifetimeRefusals/cancelled",
+      "TestStructuralActivationNativeAuthorityAndLifetimeRefusals/closed-object",
+      "TestStructuralActivationNativeAuthorityAndLifetimeRefusals/foreign-store"
+    ],
+    "selectedParents": [
+      "TestStructuralActivationNativeSignedReservationAndStoredObservation",
+      "TestStructuralActivationNativeLostAppendAcknowledgment",
+      "TestStructuralActivationNativeSeedAndHeadRefusal",
+      "TestStructuralActivationNativeSignedWrongPayloadRefusal",
+      "TestStructuralActivationNativeAuthorityAndLifetimeRefusals",
+      "TestStructuralActivationNativeUnsupportedReplayHandler"
+    ],
+    "skippedSelectedMethodsFail": true,
+    "source": {
+      "bytes": 19626,
+      "gitBlob": "631f208e48265cfbfc2677126f8b03c76f302bf4",
+      "path": "internal/object/structural_activation_native_test.go",
+      "sha256": "746ccf150f731ffe40ab4723a2c6bfa8d373485f2edf69815361b1100c2c248b"
+    },
+    "status": "SOURCE_ONLY_NOT_PARSED_COMPILED_OR_RUN",
+    "totalExpectedEvents": 13,
+    "unrelatedTests": "All original tests and all prior structural15, causal6, transaction6, S2, legacy-seed and prefix tests are excluded from this new selection."
+  },
+  "limits": [
+    "Same six parents and seven children; no accepted tests replayed.",
+    "No full Store cold-open, generic structural projection, replay activation or current editor certification from this record-service fixture.",
+    "No actual parser, compiler or native run observed."
+  ],
+  "noRuntimeCredit": true,
+  "positiveCaptureDependency": {
+    "exactKdfDelta": {
+      "bytes": 4166,
+      "gitBlob": "22e34f8157a23becb09fdd71b229b5f8a1019607",
+      "sha256": "64de3f3af56e6f9bd3f5ddd4b433e612cee72d99bd7d31b6a71ffdbb3bcaea98"
+    },
+    "preservedDirectReadKeyHistory": {
+      "bytes": 17772,
+      "gitBlob": "828f82ee5ee33292eb915dcd05b0a88315892a8e",
+      "sha256": "0c99eea31d44b4803022be0acdb0c25c559517d37235e468e1e697ea174523f1"
+    },
+    "requiredCorrectedHistory": {
+      "bytes": 18314,
+      "gitBlob": "9d565b1c5c113f5403c28693371dc85719a0cf29",
+      "sha256": "a5fff502b087a7cfc79b2008b7cebe0e81c350989b7c7a20853e890cf1fc1594"
+    },
+    "rootSourcePeer": {
+      "bytes": 2687,
+      "gitBlob": "f21f12ffac51fec82ef0dfedf04505825b068f18",
+      "sha256": "bed8285fd62538dfff87c562a0528bae5ca670b71335edbe31e099bcd983092f"
+    },
+    "rule": "This signed6 source contract compiles only with corrected tree-derived decryption. Preserved828f is evidence, not the intended defining history body. The later explicit-tree replay successor remains a separately declared overlay."
+  },
+  "preservedCheckpoint": {
+    "bytes": 18073,
+    "gitBlob": "f1e4a7d34b87ce39c6b44a4c521f8382c6af435a",
+    "sha256": "e9805c5c411bfb714c1caf8d095dc71653990d32d4311918742d288c257b1480"
+  },
+  "preservedFixture": {
+    "bytes": 19643,
+    "gitBlob": "66728d530207061654bd8106e771d544c8289b28",
+    "sha256": "7a0aa7ee7d66cc768f254cf22b111971b43f80573f2a674cb9f6db55a8ca0d38"
+  },
+  "schema": "pinkha-structural-signed-record-native6-constructor-and-kdf-successor-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_COMPILED_OR_RUN"
+}
