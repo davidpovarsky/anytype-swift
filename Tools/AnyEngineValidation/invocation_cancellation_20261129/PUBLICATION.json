@@ -1,0 +1,696 @@
+{
+  "schema": "pinkha-invocation-cancellation-source-publication-receipt-v1",
+  "repository": "davidpovarsky/anytype-swift",
+  "branch": "codex/chatgpt-wave15-w1-invocation-cancellation-20261129",
+  "sourceCommit": "f16e301004ce71e843fbec9030ebab08b678af86",
+  "sourceTree": "daeed7b782dabc55e9065f9b43578065eb5a03d1",
+  "soleSourceParent": "80c2111f01ddb16ccce96d2f84c033a1eb1056f0",
+  "baseTree": "9fcbd964e1a05c203812d5e584858c78ba00a7fe",
+  "observedNormalSourceRef": {
+    "ref": "refs/heads/codex/chatgpt-wave15-w1-invocation-cancellation-20261129",
+    "node_id": "REF_kwDOTOG_cdoAQ3JlZnMvaGVhZHMvY29kZXgvY2hhdGdwdC13YXZlMTUtdzEtaW52b2NhdGlvbi1jYW5jZWxsYXRpb24tMjAyNjExMjk",
+    "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/refs/heads/codex/chatgpt-wave15-w1-invocation-cancellation-20261129",
+    "object": {
+      "sha": "f16e301004ce71e843fbec9030ebab08b678af86",
+      "type": "commit",
+      "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/commits/f16e301004ce71e843fbec9030ebab08b678af86"
+    }
+  },
+  "sourceRefUpdate": {
+    "expected": "80c2111f01ddb16ccce96d2f84c033a1eb1056f0",
+    "new": "f16e301004ce71e843fbec9030ebab08b678af86",
+    "force": false,
+    "readbackExact": true
+  },
+  "members": [
+    {
+      "path": "Modules/ProtobufMessages/Sources/WithUncancellableHandler.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38360897fff22c11cc36efc91ae5eaf5279fe8fa",
+      "gitBlob": "38360897fff22c11cc36efc91ae5eaf5279fe8fa",
+      "bytes": 3606,
+      "sha256": "139e03ef7e5b3b1068cfd547c024774193a071d38fbc4217f978c43eabe80ac0",
+      "kind": "replace"
+    },
+    {
+      "path": "Modules/ProtobufMessages/Tests/ProtobufMessagesTests/InvocationTests/WithUncancellableHandlerCancellationTests.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "86e51c8434209bcd241cd5d1d6fecd4abc4daa68",
+      "gitBlob": "86e51c8434209bcd241cd5d1d6fecd4abc4daa68",
+      "bytes": 18075,
+      "sha256": "c72712bf249376f3cc1ca024593ed1530378ddf9c0e2d022e31a99a4d037dd83",
+      "kind": "add"
+    },
+    {
+      "path": "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d25b547b31f14a43d3acf51b9a1c43e8550179c5",
+      "gitBlob": "d25b547b31f14a43d3acf51b9a1c43e8550179c5",
+      "bytes": 110506,
+      "sha256": "1eea4f9d071c90868c8d36f7fd4dbc7067a5160ae2fbcce6357138a8821c99dc",
+      "kind": "append"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/invocation_cancellation_20261129/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ba48e5365d352d9c2bee83e71d212ed9f104e78",
+      "gitBlob": "4ba48e5365d352d9c2bee83e71d212ed9f104e78",
+      "bytes": 2106,
+      "sha256": "fffb0ca6ec3896163945863e9719d4ef7c8f2da1778ae6df505ad4226b1a2a60",
+      "kind": "add"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/invocation_cancellation_20261129/SOURCE-CONTRACT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c87586663465e01893bb34c62a9dec3c95f729d",
+      "gitBlob": "9c87586663465e01893bb34c62a9dec3c95f729d",
+      "bytes": 7566,
+      "sha256": "e68bcd7dd6a7ea13fd1565e9828cd6f263ae49e042e4661392623168940edb4d",
+      "kind": "add"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/invocation_cancellation_20261129/SOURCE-INVERSE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d7d5fa03e7a5f8e4d3737ed2e009b52aa7c9d4d",
+      "gitBlob": "4d7d5fa03e7a5f8e4d3737ed2e009b52aa7c9d4d",
+      "bytes": 7417,
+      "sha256": "7d5de3195467b8fe16a38cc6a6d2ef1d5088ea193050e607a26e8ab9a1a48f0a",
+      "kind": "add"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/invocation_cancellation_20261129/REGISTER-APPEND-INVERSE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69d5f12d77c995cd362b4f1e7f51fb239ab8683b",
+      "gitBlob": "69d5f12d77c995cd362b4f1e7f51fb239ab8683b",
+      "bytes": 3409,
+      "sha256": "0d1a3e5ee6840b6de5817b5c19a15b9f6bea15a7c213b397a01f6e883ad9a2f6",
+      "kind": "add"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/invocation_cancellation_20261129/test-recipe.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ae53e367386d01e50d92d14ce7ed6416ae75133",
+      "gitBlob": "1ae53e367386d01e50d92d14ce7ed6416ae75133",
+      "bytes": 5401,
+      "sha256": "a5c6785aba15c5589eb3667091a8574885536be45df5bb993f2afcb677b359bb",
+      "kind": "add"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/invocation_cancellation_20261129/UPSTREAM-PROVENANCE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d40d0a1d8214d54963db035b857e87e8be08f065",
+      "gitBlob": "d40d0a1d8214d54963db035b857e87e8be08f065",
+      "bytes": 1319,
+      "sha256": "af0c0fc8d0462f313e67fae80697d3b885b4746390e50599265c424de651286b",
+      "kind": "add"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/invocation_cancellation_20261129/before/WithUncancellableHandler.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aecea43732aabf3b42dc6b74e86bfccd632c273f",
+      "gitBlob": "aecea43732aabf3b42dc6b74e86bfccd632c273f",
+      "bytes": 1658,
+      "sha256": "269f64eee36fa594015c1a68c8074f4a2d7cfe201bbbd97241b3e6a91da5ee69",
+      "kind": "add"
+    },
+    {
+      "path": "Tools/AnyEngineValidation/invocation_cancellation_20261129/SOURCE-MANIFEST.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d8491557212eab8c5092792cf042eda9f3ba4f0",
+      "gitBlob": "1d8491557212eab8c5092792cf042eda9f3ba4f0",
+      "bytes": 4918,
+      "sha256": "8d38aa65ccbd63d3a0745a6f50a0aaff0fe3645a59eefd18b7631e6378b07784",
+      "kind": "add"
+    }
+  ],
+  "memberCount": 11,
+  "totalBytes": 165981,
+  "everyDeclaredBlobWholeReadback": true,
+  "completeTreeReadbacks": [
+    {
+      "path": "Modules/ProtobufMessages/Sources",
+      "sha": "adfcf3d2278d3d4b19d3eb388fd5ace66b5fd158",
+      "rows": 32,
+      "wholeExact": true
+    },
+    {
+      "path": "Modules/ProtobufMessages/Tests/ProtobufMessagesTests/InvocationTests",
+      "sha": "a077c140bf82fa41d99a482656588a03f5c2a2a2",
+      "rows": 3,
+      "wholeExact": true
+    },
+    {
+      "path": "Modules/ProtobufMessages/Tests/ProtobufMessagesTests",
+      "sha": "541cc65f8eb52127ac781813efa0b591d71f71fc",
+      "rows": 7,
+      "wholeExact": true
+    },
+    {
+      "path": "Modules/ProtobufMessages/Tests",
+      "sha": "0911e2767aa794f881b915a24c6315ddac5ac3ee",
+      "rows": 1,
+      "wholeExact": true
+    },
+    {
+      "path": "Modules/ProtobufMessages",
+      "sha": "8f67fc66e6b6d915132beca672c45056266fcab0",
+      "rows": 8,
+      "wholeExact": true
+    },
+    {
+      "path": "Modules",
+      "sha": "d860f62288eff13ea9bc96f3455b0c76bd3e0ae3",
+      "rows": 29,
+      "wholeExact": true
+    },
+    {
+      "path": "docs/architecture",
+      "sha": "7adfa55c0c86b4ee3944f82b14e745154fa87282",
+      "rows": 25,
+      "wholeExact": true
+    },
+    {
+      "path": "docs",
+      "sha": "c4b36936bbde363957948c0f07760db699bd20df",
+      "rows": 14,
+      "wholeExact": true
+    },
+    {
+      "path": "Tools/AnyEngineValidation/invocation_cancellation_20261129/before",
+      "sha": "be21dcc1cd5c3e3f81ee94af0e805c69b84ed40a",
+      "rows": 1,
+      "wholeExact": true
+    },
+    {
+      "path": "Tools/AnyEngineValidation/invocation_cancellation_20261129",
+      "sha": "6dd6bd12ffaa8cc57f9597becb2f487d758cd353",
+      "rows": 8,
+      "wholeExact": true
+    },
+    {
+      "path": "Tools/AnyEngineValidation",
+      "sha": "c823b7ddc3083ce2a98767c8ddd56712280562dd",
+      "rows": 129,
+      "wholeExact": true
+    },
+    {
+      "path": "Tools",
+      "sha": "a5d30f46052d3476f6c0e97746b2a12e7ed4250b",
+      "rows": 22,
+      "wholeExact": true
+    },
+    {
+      "path": "",
+      "sha": "daeed7b782dabc55e9065f9b43578065eb5a03d1",
+      "rows": 42,
+      "wholeExact": true
+    }
+  ],
+  "completeTreeInverses": [
+    {
+      "path": "Modules/ProtobufMessages/Sources",
+      "before": "324e787db201f60f0eb78471812b65e939e0d1e1",
+      "after": "adfcf3d2278d3d4b19d3eb388fd5ace66b5fd158",
+      "beforeEntryCount": 32,
+      "afterEntryCount": 32,
+      "changedEntries": [
+        {
+          "name": "WithUncancellableHandler.swift",
+          "before": {
+            "path": "WithUncancellableHandler.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "aecea43732aabf3b42dc6b74e86bfccd632c273f"
+          },
+          "after": {
+            "path": "WithUncancellableHandler.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "38360897fff22c11cc36efc91ae5eaf5279fe8fa"
+          }
+        }
+      ],
+      "inverse": "324e787db201f60f0eb78471812b65e939e0d1e1",
+      "inverseExact": true,
+      "newTreeInverseEmpty": false
+    },
+    {
+      "path": "Modules/ProtobufMessages/Tests/ProtobufMessagesTests/InvocationTests",
+      "before": "b6ee3a0d064164e5fc65cead46ab4aeb7e620ac5",
+      "after": "a077c140bf82fa41d99a482656588a03f5c2a2a2",
+      "beforeEntryCount": 2,
+      "afterEntryCount": 3,
+      "changedEntries": [
+        {
+          "name": "WithUncancellableHandlerCancellationTests.swift",
+          "before": null,
+          "after": {
+            "path": "WithUncancellableHandlerCancellationTests.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "86e51c8434209bcd241cd5d1d6fecd4abc4daa68"
+          }
+        }
+      ],
+      "inverse": "b6ee3a0d064164e5fc65cead46ab4aeb7e620ac5",
+      "inverseExact": true,
+      "newTreeInverseEmpty": false
+    },
+    {
+      "path": "Modules/ProtobufMessages/Tests/ProtobufMessagesTests",
+      "before": "ec4e09b2e290c7e53814b8285bd2bd267e3b1358",
+      "after": "541cc65f8eb52127ac781813efa0b591d71f71fc",
+      "beforeEntryCount": 7,
+      "afterEntryCount": 7,
+      "changedEntries": [
+        {
+          "name": "InvocationTests",
+          "before": {
+            "path": "InvocationTests",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b6ee3a0d064164e5fc65cead46ab4aeb7e620ac5"
+          },
+          "after": {
+            "path": "InvocationTests",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a077c140bf82fa41d99a482656588a03f5c2a2a2"
+          }
+        }
+      ],
+      "inverse": "ec4e09b2e290c7e53814b8285bd2bd267e3b1358",
+      "inverseExact": true,
+      "newTreeInverseEmpty": false
+    },
+    {
+      "path": "Modules/ProtobufMessages/Tests",
+      "before": "fe600c70feeff65a9079be8d24e489ab572176ae",
+      "after": "0911e2767aa794f881b915a24c6315ddac5ac3ee",
+      "beforeEntryCount": 1,
+      "afterEntryCount": 1,
+      "changedEntries": [
+        {
+          "name": "ProtobufMessagesTests",
+          "before": {
+            "path": "ProtobufMessagesTests",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ec4e09b2e290c7e53814b8285bd2bd267e3b1358"
+          },
+          "after": {
+            "path": "ProtobufMessagesTests",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "541cc65f8eb52127ac781813efa0b591d71f71fc"
+          }
+        }
+      ],
+      "inverse": "fe600c70feeff65a9079be8d24e489ab572176ae",
+      "inverseExact": true,
+      "newTreeInverseEmpty": false
+    },
+    {
+      "path": "Modules/ProtobufMessages",
+      "before": "03bcb1c55885780378886eee6c971b8a2b99d89d",
+      "after": "8f67fc66e6b6d915132beca672c45056266fcab0",
+      "beforeEntryCount": 8,
+      "afterEntryCount": 8,
+      "changedEntries": [
+        {
+          "name": "Sources",
+          "before": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "324e787db201f60f0eb78471812b65e939e0d1e1"
+          },
+          "after": {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "adfcf3d2278d3d4b19d3eb388fd5ace66b5fd158"
+          }
+        },
+        {
+          "name": "Tests",
+          "before": {
+            "path": "Tests",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fe600c70feeff65a9079be8d24e489ab572176ae"
+          },
+          "after": {
+            "path": "Tests",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0911e2767aa794f881b915a24c6315ddac5ac3ee"
+          }
+        }
+      ],
+      "inverse": "03bcb1c55885780378886eee6c971b8a2b99d89d",
+      "inverseExact": true,
+      "newTreeInverseEmpty": false
+    },
+    {
+      "path": "Modules",
+      "before": "d7b79314ad349c5b25afbca3df4a84b148adf926",
+      "after": "d860f62288eff13ea9bc96f3455b0c76bd3e0ae3",
+      "beforeEntryCount": 29,
+      "afterEntryCount": 29,
+      "changedEntries": [
+        {
+          "name": "ProtobufMessages",
+          "before": {
+            "path": "ProtobufMessages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "03bcb1c55885780378886eee6c971b8a2b99d89d"
+          },
+          "after": {
+            "path": "ProtobufMessages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8f67fc66e6b6d915132beca672c45056266fcab0"
+          }
+        }
+      ],
+      "inverse": "d7b79314ad349c5b25afbca3df4a84b148adf926",
+      "inverseExact": true,
+      "newTreeInverseEmpty": false
+    },
+    {
+      "path": "docs/architecture",
+      "before": "1b4c219d00bb24747963921be49a38508d4cc3d2",
+      "after": "7adfa55c0c86b4ee3944f82b14e745154fa87282",
+      "beforeEntryCount": 25,
+      "afterEntryCount": 25,
+      "changedEntries": [
+        {
+          "name": "UPSTREAM_EXCEPTION_REGISTER.md",
+          "before": {
+            "path": "UPSTREAM_EXCEPTION_REGISTER.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4c3e49020c9f569692b757b03d270e9ea829b58a"
+          },
+          "after": {
+            "path": "UPSTREAM_EXCEPTION_REGISTER.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d25b547b31f14a43d3acf51b9a1c43e8550179c5"
+          }
+        }
+      ],
+      "inverse": "1b4c219d00bb24747963921be49a38508d4cc3d2",
+      "inverseExact": true,
+      "newTreeInverseEmpty": false
+    },
+    {
+      "path": "docs",
+      "before": "19fca95287da9fb74affe04212e96ed22e2e22ff",
+      "after": "c4b36936bbde363957948c0f07760db699bd20df",
+      "beforeEntryCount": 14,
+      "afterEntryCount": 14,
+      "changedEntries": [
+        {
+          "name": "architecture",
+          "before": {
+            "path": "architecture",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1b4c219d00bb24747963921be49a38508d4cc3d2"
+          },
+          "after": {
+            "path": "architecture",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "7adfa55c0c86b4ee3944f82b14e745154fa87282"
+          }
+        }
+      ],
+      "inverse": "19fca95287da9fb74affe04212e96ed22e2e22ff",
+      "inverseExact": true,
+      "newTreeInverseEmpty": false
+    },
+    {
+      "path": "Tools/AnyEngineValidation/invocation_cancellation_20261129/before",
+      "before": null,
+      "after": "be21dcc1cd5c3e3f81ee94af0e805c69b84ed40a",
+      "beforeEntryCount": 0,
+      "afterEntryCount": 1,
+      "changedEntries": [
+        {
+          "name": "WithUncancellableHandler.swift",
+          "before": null,
+          "after": {
+            "path": "WithUncancellableHandler.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "aecea43732aabf3b42dc6b74e86bfccd632c273f"
+          }
+        }
+      ],
+      "inverse": null,
+      "inverseExact": true,
+      "newTreeInverseEmpty": true
+    },
+    {
+      "path": "Tools/AnyEngineValidation/invocation_cancellation_20261129",
+      "before": null,
+      "after": "6dd6bd12ffaa8cc57f9597becb2f487d758cd353",
+      "beforeEntryCount": 0,
+      "afterEntryCount": 8,
+      "changedEntries": [
+        {
+          "name": "README.md",
+          "before": null,
+          "after": {
+            "path": "README.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4ba48e5365d352d9c2bee83e71d212ed9f104e78"
+          }
+        },
+        {
+          "name": "SOURCE-CONTRACT.json",
+          "before": null,
+          "after": {
+            "path": "SOURCE-CONTRACT.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9c87586663465e01893bb34c62a9dec3c95f729d"
+          }
+        },
+        {
+          "name": "SOURCE-INVERSE.json",
+          "before": null,
+          "after": {
+            "path": "SOURCE-INVERSE.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4d7d5fa03e7a5f8e4d3737ed2e009b52aa7c9d4d"
+          }
+        },
+        {
+          "name": "REGISTER-APPEND-INVERSE.json",
+          "before": null,
+          "after": {
+            "path": "REGISTER-APPEND-INVERSE.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "69d5f12d77c995cd362b4f1e7f51fb239ab8683b"
+          }
+        },
+        {
+          "name": "test-recipe.json",
+          "before": null,
+          "after": {
+            "path": "test-recipe.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1ae53e367386d01e50d92d14ce7ed6416ae75133"
+          }
+        },
+        {
+          "name": "UPSTREAM-PROVENANCE.json",
+          "before": null,
+          "after": {
+            "path": "UPSTREAM-PROVENANCE.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d40d0a1d8214d54963db035b857e87e8be08f065"
+          }
+        },
+        {
+          "name": "before",
+          "before": null,
+          "after": {
+            "path": "before",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "be21dcc1cd5c3e3f81ee94af0e805c69b84ed40a"
+          }
+        },
+        {
+          "name": "SOURCE-MANIFEST.json",
+          "before": null,
+          "after": {
+            "path": "SOURCE-MANIFEST.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1d8491557212eab8c5092792cf042eda9f3ba4f0"
+          }
+        }
+      ],
+      "inverse": null,
+      "inverseExact": true,
+      "newTreeInverseEmpty": true
+    },
+    {
+      "path": "Tools/AnyEngineValidation",
+      "before": "e61056f198abc46f9f7e0995ca7b040c5b5d623d",
+      "after": "c823b7ddc3083ce2a98767c8ddd56712280562dd",
+      "beforeEntryCount": 128,
+      "afterEntryCount": 129,
+      "changedEntries": [
+        {
+          "name": "invocation_cancellation_20261129",
+          "before": null,
+          "after": {
+            "path": "invocation_cancellation_20261129",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6dd6bd12ffaa8cc57f9597becb2f487d758cd353"
+          }
+        }
+      ],
+      "inverse": "e61056f198abc46f9f7e0995ca7b040c5b5d623d",
+      "inverseExact": true,
+      "newTreeInverseEmpty": false
+    },
+    {
+      "path": "Tools",
+      "before": "c528c63acef639dfa1fde12cc30af1713f3403dd",
+      "after": "a5d30f46052d3476f6c0e97746b2a12e7ed4250b",
+      "beforeEntryCount": 22,
+      "afterEntryCount": 22,
+      "changedEntries": [
+        {
+          "name": "AnyEngineValidation",
+          "before": {
+            "path": "AnyEngineValidation",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e61056f198abc46f9f7e0995ca7b040c5b5d623d"
+          },
+          "after": {
+            "path": "AnyEngineValidation",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c823b7ddc3083ce2a98767c8ddd56712280562dd"
+          }
+        }
+      ],
+      "inverse": "c528c63acef639dfa1fde12cc30af1713f3403dd",
+      "inverseExact": true,
+      "newTreeInverseEmpty": false
+    },
+    {
+      "path": "",
+      "before": "9fcbd964e1a05c203812d5e584858c78ba00a7fe",
+      "after": "daeed7b782dabc55e9065f9b43578065eb5a03d1",
+      "beforeEntryCount": 42,
+      "afterEntryCount": 42,
+      "changedEntries": [
+        {
+          "name": "Modules",
+          "before": {
+            "path": "Modules",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d7b79314ad349c5b25afbca3df4a84b148adf926"
+          },
+          "after": {
+            "path": "Modules",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d860f62288eff13ea9bc96f3455b0c76bd3e0ae3"
+          }
+        },
+        {
+          "name": "docs",
+          "before": {
+            "path": "docs",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "19fca95287da9fb74affe04212e96ed22e2e22ff"
+          },
+          "after": {
+            "path": "docs",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c4b36936bbde363957948c0f07760db699bd20df"
+          }
+        },
+        {
+          "name": "Tools",
+          "before": {
+            "path": "Tools",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c528c63acef639dfa1fde12cc30af1713f3403dd"
+          },
+          "after": {
+            "path": "Tools",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a5d30f46052d3476f6c0e97746b2a12e7ed4250b"
+          }
+        }
+      ],
+      "inverse": "9fcbd964e1a05c203812d5e584858c78ba00a7fe",
+      "inverseExact": true,
+      "newTreeInverseEmpty": false
+    }
+  ],
+  "preserved": {
+    "allUndeclaredLeafsAndSiblingTrees": true,
+    "existingRegisterWholePrefix": true,
+    "existingTestsAndPackage": true,
+    "originalHelperRetainedByWholePinAndBeforeimage": true,
+    "activeSourceMaps": true,
+    "W3NativeAccountFormatAndGeneratedSource": true,
+    "accountsAndSecrets": true
+  },
+  "sourcePeer": {
+    "gitBlob": "0040e650216b0a52bef221a5c0b9b4116358d836",
+    "bytes": 10538,
+    "sha256": "634fc756fd4e06bc740fe79bd09ad4c0744d8b8437a435099debacbb7774b36e"
+  },
+  "sourcePeerScope": "Sticky cancellation, late task attachment, first terminal transition and eight finite controls only; no compiler/test execution by C.",
+  "relatedReadinessMatrix": {
+    "gitBlob": "0ccc112fed5ab2d12a5a604558cead926c8a133b",
+    "bytes": 16065,
+    "sha256": "749348ae68324d96a106619fa87d939268859067f2174aea9057af45ef59d915"
+  },
+  "relatedReadinessMatrixScope": "N network/Files/T2 retained/source-only/blocked boundaries at its freeze; no new cross-owner outcome.",
+  "sourceStatus": "SOURCE_PUBLISHED_AND_SCOPED_PEER_CLEAR_EIGHT_CONTROLS_NOT_RUN_AT_SOURCE_FREEZE",
+  "newEvidenceLeavesPlanned": [
+    "SOURCE-PEER-C.json",
+    "NETWORK_FILES_T2_READINESS.json",
+    "PUBLICATION.json"
+  ],
+  "runtime": "Root separately owns the already-existing Oracle Swift compiler route. No N host/compiler/test/account/quota action occurred; source publication is not runtime acceptance."
+}
