@@ -1,0 +1,216 @@
+{
+  "schema": "pinkha-current-ui-test-continuation-source-proof-v1",
+  "status": "PASS_SOURCE_ONLY_NOT_COMPILED",
+  "run": {
+    "runID": 46315975604,
+    "attempt": 1,
+    "jobID": 141512821125,
+    "sourceCommit": "6f857df53f1c3541a813ddce0b2d615740d8c62a",
+    "aggregate": "FAIL",
+    "artifact": {
+      "id": 15332531448,
+      "bytes": 761424,
+      "sha256": "39b3086da02b470fe3a3a84a7c112db8c963daa30674f4da1a4533037a361c4e",
+      "members": 199,
+      "wholeInflatedBytes": 4404871,
+      "canonicalPath": "/var/lib/pinkha-any-swift9-6f-failure-intake-20261129-1/artifact.original.zip"
+    },
+    "receipt": {
+      "path": "receipt.original.json",
+      "bytes": 184731,
+      "sha256": "3f7c253d766ce9a12eb2da0a2a9817901494ca0d78cdc5de2abeb0982224257b"
+    },
+    "failedLog": {
+      "path": "commands/pinkhaanyui-selected-tests/original.log",
+      "bytes": 1214920,
+      "sha256": "ab2da2e7763624744a18c8306b2ac9d98cd7a7438c9ffc7683728c9c12fdb356"
+    },
+    "compilerError": "AnyLibrarySearchPublicationTests.swift:574:13: failed to produce diagnostic for expression; withCheckedThrowingContinuation in stop()",
+    "freshPassed": 8,
+    "reusedPassed": 13,
+    "remainingNotRun": 1,
+    "cohorts": [
+      {
+        "cases": [
+          {
+            "method": "testFirstInputAndTerminalDecisionCannotBeRewritten",
+            "status": "passed",
+            "suite": "AnyStructuralIntentJournalTests"
+          },
+          {
+            "method": "testWholeInputAndEffectErrorSurviveColdJournalOpenWithoutASecondOperation",
+            "status": "passed",
+            "suite": "AnyStructuralIntentJournalTests"
+          },
+          {
+            "method": "testAppliedOutcomeDoesNotClearLaterDifferentTextOrInventABirth",
+            "status": "passed",
+            "suite": "AnyStructuralKeyboardContractTests"
+          },
+          {
+            "method": "testBoundaryJoinRequiresTheActualConsumedRowAndBothFrozenDrafts",
+            "status": "passed",
+            "suite": "AnyStructuralKeyboardContractTests"
+          },
+          {
+            "method": "testNativeErrorAndObservedReceiptRemainDistinctFromProjectionSuccess",
+            "status": "passed",
+            "suite": "AnyStructuralKeyboardContractTests"
+          },
+          {
+            "method": "testTypedMarkupIsRetainedAsUnsupportedInsteadOfSilentlyChangingItsDisplay",
+            "status": "passed",
+            "suite": "AnyStructuralKeyboardContractTests"
+          },
+          {
+            "method": "testUTF16AndIMEAreCheckedBeforeAnOperationCanBeSent",
+            "status": "passed",
+            "suite": "AnyStructuralKeyboardContractTests"
+          }
+        ],
+        "evidence": {
+          "path": "/Users/runner/work/anytype-swift/anytype-swift/build/current-any-swift-46315975604-1/tests/PinkhaAnyHost/original-xunit.xml",
+          "sha256": "1d0a02018ae406aaeb293a69a35e1f77ed0643634e7d27678ca6f100b209302a"
+        },
+        "package": "PinkhaAnyHost",
+        "status": "PASS_EXACT_CURRENT_METHODS"
+      },
+      {
+        "cases": [
+          {
+            "method": "testOnlyExactStructuralRolesAreAdmittedUnderTheExistingRunBinding",
+            "status": "passed",
+            "suite": "AnyStructuralBoundRouteTests"
+          }
+        ],
+        "evidence": {
+          "path": "/Users/runner/work/anytype-swift/anytype-swift/build/current-any-swift-46315975604-1/tests/PinkhaAnyEngine/original-xunit.xml",
+          "sha256": "5ab02c68bd07c2ea83ffcb58c375161f32de6b731b1f1500328a9f29659da96d"
+        },
+        "package": "PinkhaAnyEngine",
+        "status": "PASS_EXACT_CURRENT_METHODS"
+      }
+    ],
+    "ownerClosure": {
+      "allKnownGroupsClosed": true,
+      "groups": [
+        1832,
+        1835,
+        1837,
+        1917,
+        1919,
+        1922,
+        1933,
+        2064,
+        2066,
+        2068,
+        2070,
+        2072,
+        2074,
+        2251,
+        2374,
+        7586,
+        8951,
+        8966,
+        8968,
+        10220,
+        10286,
+        10301,
+        10303,
+        11351,
+        11525,
+        11535,
+        11539,
+        15002,
+        16161,
+        16178,
+        16183,
+        22782,
+        23421,
+        25516,
+        25598
+      ],
+      "positivelyAbsent": [
+        1832,
+        1835,
+        1837,
+        1917,
+        1919,
+        1922,
+        1933,
+        2064,
+        2066,
+        2068,
+        2070,
+        2072,
+        2074,
+        2251,
+        2374,
+        7586,
+        8951,
+        8966,
+        8968,
+        10220,
+        10286,
+        10301,
+        10303,
+        11351,
+        11525,
+        11535,
+        11539,
+        15002,
+        16161,
+        16178,
+        16183,
+        22782,
+        23421,
+        25516,
+        25598
+      ],
+      "unresolved": []
+    }
+  },
+  "reason": "The explicit closure parameter matches the original stored CheckedContinuation<Void, any Error>? and the original stop() async throws -> Void result. This is a source correction hypothesis until the real compiler and outstanding selected method execute.",
+  "change": {
+    "path": "Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyLibrarySearchPublicationTests.swift",
+    "addedBytes": 40,
+    "assertionLinesPreserved": 76,
+    "functionDeclarationsPreserved": 34,
+    "unchangedClosureBody": true,
+    "unchangedTestSelection": true,
+    "unchangedTimeoutsAndCleanup": true,
+    "unchangedProductionSources": true
+  },
+  "treeProof": {
+    "before": "d80f8e4912734070f0751f47c8ab1d1c3bd6d996",
+    "after": "206ce01db3923e92a1bad7c4a32d8e5b3d7d15ce",
+    "beforeHashes": {
+      "Tests/PinkhaAnyUITests": "2f40447748924d3cda1c041e7e44ba3ab306a018",
+      "Sources/PinkhaAnyUI": "6d8e67b5e591d6af2a160228c11e01e607a1acdb",
+      "Sources": "33be5f257a0f79e2fbb8564aa085936d3223cc67",
+      "Tests": "43cec102351d85c9afd3da554d611d8b86ae4d1c",
+      "": "d80f8e4912734070f0751f47c8ab1d1c3bd6d996"
+    },
+    "afterHashes": {
+      "Tests/PinkhaAnyUITests": "297c3b7c2062806560f9f49be259c4ae23024983",
+      "Sources/PinkhaAnyUI": "6d8e67b5e591d6af2a160228c11e01e607a1acdb",
+      "Sources": "33be5f257a0f79e2fbb8564aa085936d3223cc67",
+      "Tests": "a1908daefcf2ed75071bf1b93cc1abde62920125",
+      "": "206ce01db3923e92a1bad7c4a32d8e5b3d7d15ce"
+    },
+    "entries": 80,
+    "leaves": 76,
+    "changedLeaf": "Tests/PinkhaAnyUITests/AnyLibrarySearchPublicationTests.swift"
+  },
+  "inputChange": "Exactly one UI module-tree literal. Every SDK/Kit/native/source/control/cohort/reuse field and all other28 module-tree rows are unchanged.",
+  "wholeInverse": {
+    "bytes": 731178,
+    "sha256": "c688bf0458b16ca4473ef3c068e1ddb5f2ecdc11909b078877765f4f5a5589ce",
+    "gitBlob": "659523688c5f16b82db0cc080e58af39f42066fd",
+    "mode": "100644"
+  },
+  "historicalDraftsPreserved": true,
+  "testsRun": 0,
+  "compilerInvoked": false,
+  "refChanged": false
+}

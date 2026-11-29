@@ -571,7 +571,7 @@ private final class LibraryHomeHTTPFixture: @unchecked Sendable {
     func beginDrain() { queue.sync { draining = true } }
 
     func stop() async throws {
-        try await withCheckedThrowingContinuation { continuation in
+        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, any Error>) in
             queue.async {
                 guard self.stopWaiter == nil, !self.stopping else {
                     continuation.resume(throwing: LibraryHomeFixtureFailure.invalid("duplicate stop")); return

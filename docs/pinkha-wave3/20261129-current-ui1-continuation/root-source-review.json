@@ -1,0 +1,76 @@
+{
+  "schema": "pinkha-root-ui1-explicit-continuation-review-v1",
+  "status": "PASS_SOURCE_ONLY_PENDING_REAL_COMPILER_AND_UI1",
+  "base": "07f426566ae2e23efdd450c633f03f4a8549c68d",
+  "files": [
+    {
+      "path": "Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyLibrarySearchPublicationTests.swift",
+      "before": {
+        "bytes": 45691,
+        "sha256": "e9945ab99ae82ff16e6f3e74e085ce694f38dae4eb7a1d15b129f539d417cd38",
+        "gitBlob": "868b83916c788ba0155b2df3923ebfc75bdea272",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 45731,
+        "sha256": "69b0ecc771343caecc6d135ee684b8433c3da6c573d9be6ceee585593ddcd99e",
+        "gitBlob": "d5e24d03a800cc845d438c05a76b8e277cd733f6",
+        "mode": "100644"
+      },
+      "byteOffset": 25756,
+      "operations": 1,
+      "wholeForward": true,
+      "wholeInverse": true
+    },
+    {
+      "path": "Tools/CurrentAnySwiftAcceptance/inputs.json",
+      "before": {
+        "bytes": 293407,
+        "sha256": "27148c9ee1c5bc33d91f04661015f04d2a03ee9f9dd036b4b635cf6830b152d2",
+        "gitBlob": "10a01fc021db5dcd8eae1e0e5cae7b02188f9305",
+        "mode": "100644"
+      },
+      "after": {
+        "bytes": 293407,
+        "sha256": "bf191b964ee9a868b133f8b12db3a5bbca5bbdc32cedbbe73ca07477fd291a5c",
+        "gitBlob": "4628d651cf11f2239c8b2de44701583c9cf0e40b",
+        "mode": "100644"
+      },
+      "byteOffset": 1461,
+      "operations": 1,
+      "wholeForward": true,
+      "wholeInverse": true
+    }
+  ],
+  "assertionLines": 72,
+  "functionDeclarations": 34,
+  "unchangedClosureBody": true,
+  "unchangedProductionSources": true,
+  "originalContinuationProperty": "CheckedContinuation<Void, any Error>?",
+  "originalMethodResult": "stop() async throws returns Void",
+  "workflowDispatchOnly": true,
+  "scope": "Compile repair adds only the explicit generic continuation type already required by the stored property and Void return. No type erasure, unsafe annotation, assertion change, test fallback or timeout change.",
+  "rawFailureAndPreviousPasses": "Original6f aggregate failure and raw35group closure retained;8freshHost/Engine and13reusedMini remain separate from the UI1 not-run gate. This review executes no Swift code.",
+  "evidence": {
+    "originalSourceProof": "7c139c85b82ed3029614e763c858f9d0fc4e3ee4",
+    "wholeInverse": "659523688c5f16b82db0cc080e58af39f42066fd"
+  },
+  "assertionLinePattern": "#expect|#require|XCTAssert",
+  "assertionIntegrity": "Complete source differs only at the40-byte type annotation. Root independently counted72 assertion occurrences on72 lines using #expect|#require|XCTAssert, and34 function declarations; all are byte-exact. Donor proof's76-line census has a separately requested matcher clarification and is not reproduced or relied on by this review.",
+  "assertionOccurrences": 72,
+  "moduleProof": {
+    "before": "d80f8e4912734070f0751f47c8ab1d1c3bd6d996",
+    "after": "206ce01db3923e92a1bad7c4a32d8e5b3d7d15ce",
+    "leaves": 76,
+    "unchanged": 75,
+    "changed": [
+      {
+        "path": "Tests/PinkhaAnyUITests/AnyLibrarySearchPublicationTests.swift",
+        "before": "868b83916c788ba0155b2df3923ebfc75bdea272",
+        "after": "d5e24d03a800cc845d438c05a76b8e277cd733f6",
+        "bytesBefore": 45691,
+        "bytesAfter": 45731
+      }
+    ]
+  }
+}
