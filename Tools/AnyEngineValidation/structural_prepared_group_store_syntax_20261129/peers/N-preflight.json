@@ -1,0 +1,210 @@
+{
+  "schema": "pinkha-n-prepared-editor-lifecycle-data-source-peer-v1",
+  "status": "SOURCE_CLEAR_PURE_CANDIDATE_PREFLIGHT_NOT_RUN",
+  "reviewer": "N",
+  "repository": "davidpovarsky/anytype-swift",
+  "source": {
+    "role": "prepared",
+    "path": "internal/structural/editor_lifecycle_prepared.go",
+    "gitBlob": "73541b24bac4ac7b8dac67794f63a1cbd5f37ad0",
+    "bytes": 20162,
+    "sha256": "777b9a81f2373f67ef25312e3df3cd7159a0f296cbda53f2bc03ef33d53801c7"
+  },
+  "derivation": {
+    "role": "derivation",
+    "gitBlob": "378c528cdb5f8b6ad6bf2ccd939ac622cb8c7454",
+    "bytes": 19118,
+    "sha256": "7d138c9b86c8006f79d24db20ce1d2b6690da0f6d4d334cc918fdc99ea3c9b28"
+  },
+  "contractContext": {
+    "gitBlob": "7f492e4fc8d245bc23f8abc16061ff1ab5da9332",
+    "bytes": 13876,
+    "sha256": "29bf13b3f6bf714190b065fb96da97be793c1372d5cd673a4597098c2706f924"
+  },
+  "scope": "Complete 456-line new pure candidate-preflight source; exact donor/function inverses, explicit unpositioned candidate, supplied current-frontier/closed-window agreement, owned whole-group fold, permanent delete/binding/receipt behavior and per-cell/batch encoding bounds. Root separately owns the actual Object producer, status/durability correction and native tests.",
+  "findings": [],
+  "sourceChangesMade": 0,
+  "donors": [
+    {
+      "role": "codec",
+      "path": "internal/structural/editor_lifecycle.go",
+      "gitBlob": "f4ab595b6fc0a220ebce56d836fa341f027bf048",
+      "bytes": 11639,
+      "sha256": "8e16378c647ccacd5d6114f07f732d3c49f1ae0a2f709f4790567d291a812c7a"
+    },
+    {
+      "role": "fold",
+      "path": "internal/structural/editor_lifecycle_fold.go",
+      "gitBlob": "1b6e1a38c0b9ac38ed50e380e373226bed2ce41d",
+      "bytes": 19178,
+      "sha256": "c712b04380f316f915be5d0ae40a2a22d401146371f01eff702a956ac24a41e5"
+    },
+    {
+      "role": "bridge",
+      "path": "internal/structural/editor_lifecycle_projection.go",
+      "gitBlob": "e030f01cc754f3b08c3138e27d41bf21bcedfb26",
+      "bytes": 5134,
+      "sha256": "4bbf7198e805d369c2dcb9106d5c6c883f37227871262bbcff93638c8fbbf088"
+    }
+  ],
+  "inverseVerification": {
+    "whole20162ByteSourceAssemblyExact": true,
+    "functions": [
+      {
+        "role": "decoder",
+        "donor": {
+          "role": "codec",
+          "path": "internal/structural/editor_lifecycle.go",
+          "gitBlob": "f4ab595b6fc0a220ebce56d836fa341f027bf048",
+          "bytes": 11639,
+          "sha256": "8e16378c647ccacd5d6114f07f732d3c49f1ae0a2f709f4790567d291a812c7a"
+        },
+        "function": "decodeEditorLifecycle",
+        "targetFunction": "decodePreparedEditorLifecycle",
+        "editRules": 4,
+        "beforeBytes": 4324,
+        "beforeSHA256": "10b0c652952d39c901fa23c5ab0523606491a96071d27480d3bf59801b93fbaf",
+        "afterBytes": 4399,
+        "afterSHA256": "7e6db3f2921081eca0ed6efb232980510d0ec21381713af632477baa922facfc",
+        "forwardExact": true,
+        "inverseExact": true
+      },
+      {
+        "role": "admission",
+        "donor": {
+          "role": "fold",
+          "path": "internal/structural/editor_lifecycle_fold.go",
+          "gitBlob": "1b6e1a38c0b9ac38ed50e380e373226bed2ce41d",
+          "bytes": 19178,
+          "sha256": "c712b04380f316f915be5d0ae40a2a22d401146371f01eff702a956ac24a41e5"
+        },
+        "function": "admitEditorLifecycleWindow",
+        "targetFunction": "admitPreparedEditorLifecycleWindow",
+        "editRules": 2,
+        "beforeBytes": 3170,
+        "beforeSHA256": "5e0f787cabd3aceb86fec37059b4fcee3f6df0ebd81e7d1e30c8384073bc01a1",
+        "afterBytes": 3317,
+        "afterSHA256": "933726e8b715d25e04109eda4e1c8388e2c5d0a0c4aaaac5143ae6320e0f2095",
+        "forwardExact": true,
+        "inverseExact": true
+      },
+      {
+        "role": "fold",
+        "donor": {
+          "role": "fold",
+          "path": "internal/structural/editor_lifecycle_fold.go",
+          "gitBlob": "1b6e1a38c0b9ac38ed50e380e373226bed2ce41d",
+          "bytes": 19178,
+          "sha256": "c712b04380f316f915be5d0ae40a2a22d401146371f01eff702a956ac24a41e5"
+        },
+        "function": "ProjectEditorLifecycleWindow",
+        "targetFunction": "projectPreparedEditorLifecycleWindow",
+        "editRules": 3,
+        "beforeBytes": 5870,
+        "beforeSHA256": "fd8d5b93e79c753d28b9bf2045971c4625dd2701f385bed27a441b7bd7dd0392",
+        "afterBytes": 5917,
+        "afterSHA256": "24eb7b7e6070c1e9b8c09d0ebaf99f493201cc4827cb45451d248e7c329c78b3",
+        "forwardExact": true,
+        "inverseExact": true
+      }
+    ],
+    "decodedAndAdmissionAndFoldEditRules": 9,
+    "batch": {
+      "donor": {
+        "role": "bridge",
+        "path": "internal/structural/editor_lifecycle_projection.go",
+        "gitBlob": "e030f01cc754f3b08c3138e27d41bf21bcedfb26",
+        "bytes": 5134,
+        "sha256": "4bbf7198e805d369c2dcb9106d5c6c883f37227871262bbcff93638c8fbbf088"
+      },
+      "editRules": 1,
+      "forwardExact": true,
+      "inverseExact": true,
+      "unchangedTailBytes": 2839,
+      "unchangedTailSHA256": "4c1e310e55ac18607d576661981f09b78415edc0ade36f61a40ddf7bf9bb10df"
+    },
+    "validationWrapper": {
+      "exactTwoRenamesOnly": true,
+      "donorSHA256": "62db97bb53c898be34d484dd48a3d7a13fe6a80fa53952b6d413c2c36b7f0b2e",
+      "targetSHA256": "c3b2a447b44a9d70ab0b43f2771ac8d6488fe7a2c800a6607a90ecc54dad0b81"
+    },
+    "typedErrorCorrection": {
+      "before": {
+        "bytes": 20112,
+        "gitBlob": "e9fd5527571669ce9306f0f6ca293cedef64de5b",
+        "sha256": "2d9f7c95e207889e1817fc85010f934f0f239c15b71899b448c5d8362f3d1179"
+      },
+      "after": {
+        "bytes": 20162,
+        "gitBlob": "73541b24bac4ac7b8dac67794f63a1cbd5f37ad0",
+        "sha256": "777b9a81f2373f67ef25312e3df3cd7159a0f296cbda53f2bc03ef33d53801c7"
+      },
+      "exactForwardAndInverse": true,
+      "sameAdmissionPredicates": true
+    },
+    "diagnostic": {
+      "earlierWholeAssemblyCheckFailedBecauseVerifierInsertedOneLFBetweenNoTrailingLFFunctionBodies": true,
+      "correctedToExactTwoLFSeparators": true,
+      "noTargetSourceChange": true,
+      "noTargetExecution": true
+    },
+    "operation": "Pure V8 source string/function-boundary comparisons"
+  },
+  "candidateAdmission": {
+    "boundedVector": "limits.valid and len(current nodes)<Events are checked before allocating either owned combined vector; the one appended candidate brings the total to at most Events. Both frontier and candidate-parent counts are checked before comparison.",
+    "explicitCandidate": "The public entry requires the one candidate to have the reserved native DataType, a nonnil v2 Editor body, empty VersionId and AddSeq zero, a valid candidate CID and parents equal as a set to the supplied nonempty current frontier.",
+    "noIdentitySubstitution": "The candidate's real caller-supplied ChangeID selects its prepared decoder. Admission rejects candidate CID collisions with covered checkpoint identities and any supplied node; no dummy OrderId, VersionId, AddSeq or future storage position is generated.",
+    "preparedEnvelope": "The separate decoder requires exact Space/Object/Dataset, nonlocal/noninjected data, valid CID/creator/ACL, empty VersionId, AddSeq zero and exact v2 grammar. It uses the same parent/record/trace limits, original ResolveRecordIds, canonical group JSON, separate birth rows and native header binding as its donor.",
+    "storedNodeBoundary": "Every other editor node calls the unchanged decodeEditorLifecycle. Its existing nonempty VersionId requirement and all original admission predicates remain exact; this peer does not invent an additional AddSeq check in that unchanged decoder.",
+    "legacyAndDeleteBoundary": "The prepared decoder's legacy branch remains literal donor text but is unreachable after its stricter v2-header guard. Already-stored legacy/deletion nodes continue through the unchanged ordinary decoder and fold; the new file does not reinterpret their policy."
+  },
+  "windowChecks": {
+    "nodeEnvelopeJoin": "For each supplied node, raw/payload digest forms, actual logical identity fields and unique bounded parents are admitted. For editor nodes, the ChangeID/Creator/ACL/Dataset/ordered PrevIds and reserved-header grammar join the supplied node.",
+    "closedCausality": "Every parent must be in the exact checkpoint coverage or the supplied node set; duplicates, self-parents, covered-node reuse and unresolved windows are refused. orderEvents must mark every supplied event ready.",
+    "candidateFrontier": "The combined fold's computed frontier must be exactly the candidate CID. Thus supplied concurrent heads cannot be silently left outside the candidate's parent coverage.",
+    "authorityLimit": "The truth that currentFrontier and currentNodes are the complete actual signed native state is a caller obligation. This DATA API has no tree/storage/ACL/current-writer access and cannot attest native authority or external freshness by itself.",
+    "conflictLimit": "A successful DATA result may contain candidate Conflict or FinalStateAccepted=false. The actual Object caller must inspect the exact candidate outcome and final semantic result before accepting local preparation; returning a projection batch is not a successful append or writer grant."
+  },
+  "wholeFoldChecks": {
+    "exactDonorAlgorithm": true,
+    "checkpoint": "Same bounded v2 checkpoint admission, cloned rows/fields/bindings, active-lineage uniqueness and retained retired-marker identity. No checkpoint or original reducer file is changed.",
+    "collision": "Same native derived-ID reservation against checkpoint rows and all supplied groups, even groups that later conflict. Collisions do not become upserts.",
+    "atomicEffects": "The unchanged applyEditorLifecycleGroup works on a cloned state. Complete group guards, consumes, births, binding transitions and exact inverse receipt checks pass together; semantic validation receives an owned state view. Neither partial state nor a receipt is installed on rejection.",
+    "bindingSemantics": "Absent markers require the original empty-before transition; active moves/retirement require exact current writer/targets and whole active-row guards. Retired markers retain their identity/writer. Reactivation remains limited to receipt-exact Undo/Redo.",
+    "inverseOwnership": "The same applied receipt may have only one inverse successor. Exact payload matching and active-origin uniqueness remain inherited, so repeated inverse cannot mint another live logical lineage.",
+    "permanentDeletes": "Ordinary permanent tombstones are applied through the unchanged unconditional path. They are not vetoed by the semantic validator, and may leave the final derived view unavailable. The candidate preflight does not resurrect or suppress permanently deleted rows.",
+    "receipts": "Receipt byte accounting remains before application; only semantically accepted groups install the owned receipt and next state. Result rows/bindings and public related vectors are cloned as in the donor.",
+    "borrowedInputLifetime": "The combined node vector is owned, but payload arenas and node inputs are borrowed as explicitly documented and must remain immutable through synchronous return. Decoder-owned group JSON and owned state/receipt/output copies prevent ordinary returned-data aliasing; this is not a concurrent-mutation guarantee."
+  },
+  "encodingBounds": {
+    "exactTailBytes": 2839,
+    "exactTailSHA256": "4c1e310e55ac18607d576661981f09b78415edc0ade36f61a40ddf7bf9bb10df",
+    "candidateIncluded": "The fresh combined node vector and candidate-only future frontier are used for the same original batch encoding; the batch is DATA and is not written.",
+    "checkpointBytesMaximum": 1048576,
+    "documentBytesMaximum": 1048576,
+    "documentCountMaximum": 8192,
+    "nativeInputIDsMaximum": 4352,
+    "totalEncodedChargeMaximum": 33554432,
+    "accounting": "The unchanged encoding tail charges body bytes plus ID/kind/key overhead, includes complete checkpoint/row/binding/outcome/permanent/receipt documents, and returns an empty result on any encoding error. Whole previous batch tail is byte-identical.",
+    "memoryLimit": "These are logical/encoded admission gates. JSON marshaling and any-store/native transient allocations are not a measured heap/RSS bound; no new process resource claim is made."
+  },
+  "sourceOnlyLimits": {
+    "targetParsed": false,
+    "targetCompiled": false,
+    "targetExecuted": false,
+    "testsRun": 0,
+    "hostCalls": 0,
+    "sourceInstalled": false,
+    "currentSourceMapChanged": false,
+    "storedNodeValidationModified": false,
+    "ordinaryAPIsModified": false,
+    "existingV1OrV2BodiesModified": false,
+    "acceptedTestsReplayed": false,
+    "nativeAuthenticationOrCurrentAuthorityReviewed": false,
+    "actualObjectProducerReviewed": false,
+    "nativeFixturesReviewed": false,
+    "resourceOrRuntimeReleaseGranted": false
+  },
+  "verificationDiagnostic": "One initial in-memory source reconstruction used one newline between donor function strings that exclude their trailing newline. It failed only the final whole-source assembly comparison. The exact two-newline separators restore all 20,162 bytes; no target source or predicate changed and no target program was executed.",
+  "closure": "No concrete blocker found in the requested pure source scope. Actual native producer, journal durability, source/dependency/tool admission, all new tests and runtime remain separate prerequisites."
+}

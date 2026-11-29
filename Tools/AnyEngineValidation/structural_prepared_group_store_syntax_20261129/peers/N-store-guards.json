@@ -1,0 +1,363 @@
+{
+  "schema": "pinkha-structural-editor-store-owned-guard-independent-source-peer-v1",
+  "status": "SOURCE_CLEAR_FINITE_STORE_READ_OWNERSHIP_AND_INTERFACE_SCOPE",
+  "reviewer": "N /root/network_files",
+  "repository": "davidpovarsky/anytype-swift",
+  "targets": [
+    {
+      "path": "internal/spaceobjects/structural_editor.go",
+      "gitBlob": "5dbb21c37952c2a53d698d4837babf20731c19c6",
+      "bytes": 14439,
+      "sha256": "bf0164aff8ee3adef722e1defa224096142f4de9bfb9c9bd76e6c323744eff68"
+    },
+    {
+      "path": "internal/object/structural_editor_group_source.go",
+      "gitBlob": "9d0d842b1349151aa9c1b94201c6e7bf449d8d7d",
+      "bytes": 5900,
+      "sha256": "2eea39ff72660a79f27e0fac59f1c47d5b287ff972330a64a80ae84db360f38c"
+    }
+  ],
+  "scope": {
+    "completeTargetSourceRead": true,
+    "targetFunctions": 18,
+    "publicStoreEntrypoints": 9,
+    "boundaries": [
+      "actual Store cache/loadObject/ColdRestore and Object lifetime",
+      "reader independence from current writer, originating private journal and local signer",
+      "exact Space/Object/dataset/epoch/hash observation joins",
+      "owned whole-row cell writers, values and row identifiers",
+      "owned mutable Group intent before journal/cache I/O",
+      "fixed Store budgets",
+      "current producer receipt/error preservation and current-writer fences"
+    ],
+    "excluded": [
+      "full current native producer/authorization recertification",
+      "public Space interface/objectService bridge/HTTP capability",
+      "real ANY fixture or behavior qualification",
+      "current physical module or source-map admission",
+      "host, parser, compiler or test execution"
+    ]
+  },
+  "sourceChecks": {
+    "exactTwoTargetWholeBodies": true,
+    "storeFunctions": 16,
+    "ownedGroupFunctions": 2,
+    "publicStoreEntryCount": 9,
+    "readEntryBodiesHaveNoWriterJournalKeyReference": true,
+    "mutableGroupCloneBeforeOwnedJournalIO": true,
+    "bothNativeErrorPathsRetainValue": true,
+    "bothFinalStoreErrorPathsRetainValue": true,
+    "fixedDefaultBudgetEquality": true,
+    "guardsCloneFieldValue": true,
+    "guardsCarryStateAndPerCellWriters": true,
+    "guardFieldsSorted": true,
+    "guardRowsSorted": true,
+    "activeAndPermanentRefusal": true,
+    "originalTargetBodiesUnchanged": true
+  },
+  "definingSources": [
+    {
+      "path": "internal/spaceobjects/store.go",
+      "gitBlob": "c33f86ba18a47e1fe9c5cdacbca55ee93c039497",
+      "bytes": 141449,
+      "sha256": "8a05a490df571b13f1159ce6fd80b1329eb188cd7ebb94c3ae27cecdd6537c17"
+    },
+    {
+      "path": "internal/spaceobjects/structural_activation_record.go",
+      "gitBlob": "c24501c255c4f98b4e075fced5354e2a60a3235f",
+      "bytes": 8260,
+      "sha256": "39bf2c664b731d469663845e24c96db3b31b4e154b9c205260e405b837d0f838"
+    },
+    {
+      "path": "internal/object/object.go",
+      "gitBlob": "c31aae637201dff01acd89eb13dac7498261ae9f",
+      "bytes": 54201,
+      "sha256": "76c0e8c3d5b9141a494a3124e00a79896adf2fbaf3394d9d6f6b863b3ac1b98b"
+    },
+    {
+      "path": "internal/object/localguard.go",
+      "gitBlob": "694078688e63bcef15f99fc4e1bf26416db1531c",
+      "bytes": 1122,
+      "sha256": "6bcdc5f5bd3ed92490691ad71090bad8d7a616bc451a3124323218f8072861d3"
+    },
+    {
+      "path": "internal/object/structural_activation_replay.go",
+      "gitBlob": "5e466b40991ca66aa436a4b3d243da2ce1b93ad3",
+      "bytes": 4767,
+      "sha256": "27edcb4b5af5430a62ef07d11d3afa5f35ce84324385caf5a33c6336bcea2462"
+    },
+    {
+      "path": "internal/object/structural_history.go",
+      "gitBlob": "b8cda7a88387668be3a126c84064eb39220a054f",
+      "bytes": 19047,
+      "sha256": "a1abd9d80dae0b741170aad3c57d7ac8ba16c7b5a5e17617759bc2f4dd5dcfde"
+    },
+    {
+      "path": "internal/object/structural_activation_prefix.go",
+      "gitBlob": "cf657513333a8a2037e94294e8cae8ee118941bf",
+      "bytes": 13642,
+      "sha256": "3cb3527fd76cc8749ff6a85b6d714eeb458561bfcdb27f228b01649b9da1b88d"
+    },
+    {
+      "path": "internal/object/structural_activation_record.go",
+      "gitBlob": "37eff67f5bd6eff1c91dd663865301860f39248d",
+      "bytes": 26321,
+      "sha256": "b1329c2fdd18e62ff49b47fd98a15af9d12f737549dac9f05cea38e7c6ffb018"
+    },
+    {
+      "path": "internal/object/structural_editor_epoch.go",
+      "gitBlob": "69b03145f15b2b62f16d401ba95b4863eec7c0f2",
+      "bytes": 13734,
+      "sha256": "b00d5cdd30d50625c388e4adc6bc6ab78f6bfec200913a26d9cb0d31a9a07ea5"
+    },
+    {
+      "path": "internal/object/structural_editor_epoch_prepared.go",
+      "gitBlob": "18e473048cd5dc1504bb5b937badc38b5ea2f9e0",
+      "bytes": 15007,
+      "sha256": "f33dc57c9d7ad19ac284c1daeeae123eeba5918312296ae4df564aff242eecbd"
+    },
+    {
+      "path": "internal/object/structural_editor_projection.go",
+      "gitBlob": "95f5a79d374a8f203cbd79712eed7adb34384f0d",
+      "bytes": 10822,
+      "sha256": "7ac30a359b097414b5082d717ce436dca3e1d8c29b3a90039352feb3f9a76c89"
+    },
+    {
+      "path": "internal/object/structural_editor_group_prepared.go",
+      "gitBlob": "6b74061ff9c6c001a7601d5ef6eea333f7ac68d5",
+      "bytes": 30707,
+      "sha256": "59aebe5ecccaac4d237f92907a3479d0488f5c35b32e7d5aee4bd7d812841195"
+    },
+    {
+      "path": "internal/spaceobjects/migration_prepared.go",
+      "gitBlob": "cda1e27adfe66d62943078ab9122de774ebbadd1",
+      "bytes": 6794,
+      "sha256": "2b9f4edc4c1874c4b36eabfbb477146801d2b0d0d09679f033b6f48740f1134a"
+    }
+  ],
+  "readExtent": "Both targets were read completely. Defining source blobs were whole-hash joined; this peer re-read the relevant complete functions and type declarations, not every unrelated function in the original 141,449-byte Store or current Object. The additional 6,794-byte original migration helper was read completely and closes all three previously pending LockMigration/MigrationJournal/CheckMigrationWriter definitions.",
+  "conclusions": [
+    {
+      "topic": "Actual Store and Object lifetime",
+      "evidence": "Store.Get delegates to its real ocache and touchReleased; the configured loader is s.load -> loadObject. loadObject obtains the actual Space, builds the Controller, opens the native tree through object.New, and calls ColdRestore before returning. object.New requires a nonnil Controller/tree but does not require a signing key. Object Close/TryClose/MarkDeleted and the new capture all use the existing native tree lock. Close marks the Object closed before releasing collection handles/tree. The capture refuses closed/deleted/nonowned trees both before work and at final fence.",
+      "limit": "Get/ColdRestore may perform existing local replay/reindex work and the current-read path refreshes the private projection. Read-only here means no new native append, writer grant or private-journal requirement; it is not a promise of zero local materialization effects or a lease after return."
+    },
+    {
+      "topic": "Reader independence",
+      "evidence": "structuralEditorReadOwner checks only context, real Store app/cache/DB and bounded Space ID. Both public read methods call Get and the current Object read/capture with the original default budgets, without LockMigration, CheckMigrationWriter, structuralActivationStoreOwner, MigrationJournal or signKey. Object capture uses GuardReadyLocked, actual signed history/epoch verification and the fixed fold; the historical prefix/capture has no local signer/current-writer/private-journal admission. GuardReadyLocked verifies native root lifetime and catches up an apply gap.",
+      "limit": "Actual historical ACL, encrypted tree keys, retained complete ancestry and supported dataset semantics remain mandatory. Reader independence is not unauthenticated access or relaxation of native capture."
+    },
+    {
+      "topic": "Exact comparison observation",
+      "evidence": "Store validates the current-read contract/grammar, exact SpaceID/ObjectID/editor_blocks/epoch, valid seed activation and all three digest fields, bounded nonempty frontier and true current-signed/whole-semantics/atomic flags while requiring Provisional and no writer lease. The Object derives these fields from a fully verified epoch and whole private batch readback; it owns all exported mutable result vectors and bytes.",
+      "limit": "The Store does not treat the DTO or hash as future authority. Current writer, exact live frontier and payload semantics are independently recaptured by the native producer."
+    },
+    {
+      "topic": "Owned whole-row guards",
+      "evidence": "Both layers check row count and total ID charge before copying/sorting row IDs and reject duplicates. Capture holds the actual Object tree, verifies the current epoch, recomputes the complete fixed fold, and refuses missing, consumed or permanently deleted rows. Every returned guard has Whole=true, the exact StateWriter, all field names sorted, each exact per-cell Writer and Present bit, and bytes.Clone of every field value. Fields and logical-byte charges are checked before their allocations/copies. Guards are sorted to the owned requested IDs. Existing invalid/permanent-delete semantic outcomes are not altered.",
+      "limit": "GuardLogicalBytes measures logical copied content, not heap/RSS or transient any-store/any-sync allocation. A returned guard is a comparison for that captured frontier only."
+    },
+    {
+      "topic": "Owned Group intent before I/O",
+      "evidence": "withStructuralEditorGroup first checks fixed budgets and calls OwnStructuralEditorGroupRequest. The existing 6b740 encoder validates identifiers/counts/values/full encoded group/native payload, clones ExpectedNativeParents and drops the caller Group. The new helper then creates a bounded typed JSON deep copy of Group. Only afterward does the Store acquire LockMigration, obtain its journal or call Get. The actual Object method repeats its own bounded encode and native admission.",
+      "limit": "This is ordinary ownership under the API's input-call contract, not a concurrent unsynchronized caller-mutation guarantee. The helper creates no writer token, native CID or future local position."
+    },
+    {
+      "topic": "Fixed policy and private dispatch",
+      "evidence": "Store-supplied history/seed/fold budgets must equal all fields of their original defaults; reader/capture supplies those defaults directly. The two private callbacks have exactly the six fixed Prepare/Commit/Status callsites. No caller callback, alternative loader, journal or authority object is accepted. Epoch requests contain value fields, while Group's slices and nested byte vectors are owned before I/O.",
+      "limit": "Lower-budget component checks can still use the Object API directly. This peer neither changes the default values nor claims a measured runtime fit."
+    },
+    {
+      "topic": "Uncertain effects and current writer",
+      "evidence": "Both wrappers validate the actual producer's contract, immutable binding and comparison fields plus allowed states. Current 18e473 epoch and 6b740 Group constructors produce the exact supported prepared/obsolete/outcome-pending/stored-awaiting-* forms. On native error the wrappers return the same nonnil or nil value with the original error; they neither retry append nor infer rollback. With no native error they require a positive current-writer admission; failure of the final Store owner check returns the value with error. Group forbids projection qualification, writer leases and global-final acceptance. The current Group Status invokes the real journal durability barrier before returning a receipt.",
+      "limit": "These checks preserve the producer's scoped observation. They do not turn a stored record or an earlier writer check into a current projection certificate or ongoing writer lease."
+    },
+    {
+      "topic": "Original migration mutex, current writer and journal definition",
+      "evidence": "Whole cda1e27 migration_prepared.go is joined. LockMigration acquires the existing Store migrationMu and returns its Unlock function. MigrationJournal first calls CheckMigrationWriter and opens migrationintent on exactly s.db, the actual signing account, and s.spaceId. CheckMigrationWriter requires the existing signing key, checks Store.CheckWrite, obtains the actual loaded Space, holds its ACL RLock, checks cancellation and requires current Permissions(signKey.GetPublic()).CanWrite(). The c245 seam rechecks the resulting journal's actual StoreID/account/Space. This is the exact fixed writer path used before native operations and again for final Store admission.",
+      "limit": "The Store ACL observation and Object's independently repeated current-writer checks remain point-in-time observations. Neither returns a continuing writer lease, and no wrapper replaces the native prepared append guard."
+    }
+  ],
+  "priorEvidence": {
+    "pureCandidatePreflightPeer": {
+      "gitBlob": "389fe9a4a8ada4b530391dfab3259e2f76b8ac9e",
+      "bytes": 13446,
+      "sha256": "791cf8292c7008e790df43fcbf17e3abce87f92f7de08b576fba876eee68f08d",
+      "reusedWithoutDuplicateReview": true
+    },
+    "nativeSourceCarrier": "f65d772fc177589852470e424dc950e16b45df65",
+    "separatelyReportedFiveFileSyntax": {
+      "gitBlob": "1032e64b9099e2623cd72c42e974c03add22d221",
+      "bytes": 145804,
+      "sha256": "92ae5353df052d9844ae16b644ab820edaf7411c70808e7e25d19d5ea98083aa",
+      "source": "Root message",
+      "scope": "Reported 0.15-second exit-zero formatter-only result, five groups closed. Not independently requalified by this source peer and not behavior acceptance."
+    },
+    "rootCurrentGroupProducerPeer": {
+      "gitBlob": "d95bcae533c44567673cf7177919e963e76df5fb",
+      "bytes": 7961,
+      "sha256": "4f3ce5b5865bada8ed34974b5eed2e34b56551420fb0f465eb510f872d92728f"
+    }
+  },
+  "concreteFindings": [],
+  "effects": {
+    "targetSourceEdits": 0,
+    "hostCalls": 0,
+    "goParsing": 0,
+    "compilation": 0,
+    "testExecution": 0,
+    "sourceMapAdoption": 0,
+    "capabilityActivation": 0
+  },
+  "disposition": "CLEAR in the named two-file finite source scope. No concrete defect or required source change found. Public Space/objectService/ANY integration and every behavior cohort remain separate and unqualified.",
+  "methodMap": {
+    "storeBridge": [
+      {
+        "head": "func (s *Store) structuralEditorReadOwner(ctx context.Context) error {",
+        "firstLine": 34,
+        "lastLine": 41
+      },
+      {
+        "head": "func structuralEditorReadMatches(value *object.StructuralEditorProjectionRead,",
+        "firstLine": 42,
+        "lastLine": 57
+      },
+      {
+        "head": "func structuralEditorOwnedRowIDs(rowIDs []string) ([]string,error) {",
+        "firstLine": 58,
+        "lastLine": 75
+      },
+      {
+        "head": "func structuralEditorSourceMatches(value *object.StructuralEditorGroupSource,",
+        "firstLine": 76,
+        "lastLine": 89
+      },
+      {
+        "head": "func (s *Store) ReadStructuralEditorProjection(ctx context.Context,objectID,epochCID string) (",
+        "firstLine": 90,
+        "lastLine": 108
+      },
+      {
+        "head": "func (s *Store) ReadStructuralEditorGroupSource(ctx context.Context,objectID,epochCID string,",
+        "firstLine": 109,
+        "lastLine": 132
+      },
+      {
+        "head": "func (s *Store) CaptureStructuralEditorPreparationSource(ctx context.Context,objectID,",
+        "firstLine": 133,
+        "lastLine": 161
+      },
+      {
+        "head": "func structuralEditorStoreBudgets(history object.StructuralHistoryLimits,",
+        "firstLine": 162,
+        "lastLine": 167
+      },
+      {
+        "head": "func (s *Store) withStructuralEditorEpoch(ctx context.Context,request object.StructuralEditorEpochRequest,",
+        "firstLine": 168,
+        "lastLine": 206
+      },
+      {
+        "head": "func (s *Store) PrepareStructuralEditorEpoch(ctx context.Context,request object.StructuralEditorEpochRequest) (",
+        "firstLine": 207,
+        "lastLine": 215
+      },
+      {
+        "head": "func (s *Store) CommitStructuralEditorEpoch(ctx context.Context,request object.StructuralEditorEpochRequest) (",
+        "firstLine": 216,
+        "lastLine": 224
+      },
+      {
+        "head": "func (s *Store) StructuralEditorEpochStatus(ctx context.Context,request object.StructuralEditorEpochRequest) (",
+        "firstLine": 225,
+        "lastLine": 233
+      },
+      {
+        "head": "func (s *Store) withStructuralEditorGroup(ctx context.Context,request object.StructuralEditorGroupRequest,",
+        "firstLine": 234,
+        "lastLine": 276
+      },
+      {
+        "head": "func (s *Store) PrepareStructuralEditorGroup(ctx context.Context,request object.StructuralEditorGroupRequest) (",
+        "firstLine": 277,
+        "lastLine": 285
+      },
+      {
+        "head": "func (s *Store) CommitStructuralEditorGroup(ctx context.Context,request object.StructuralEditorGroupRequest) (",
+        "firstLine": 286,
+        "lastLine": 294
+      },
+      {
+        "head": "func (s *Store) StructuralEditorGroupStatus(ctx context.Context,request object.StructuralEditorGroupRequest) (",
+        "firstLine": 295,
+        "lastLine": 302
+      }
+    ],
+    "ownedGroup": [
+      {
+        "head": "func (o *Object) CaptureStructuralEditorGroupSource(ctx context.Context,epochCID string,",
+        "firstLine": 34,
+        "lastLine": 125
+      },
+      {
+        "head": "func OwnStructuralEditorGroupRequest(request StructuralEditorGroupRequest) (",
+        "firstLine": 126,
+        "lastLine": 140
+      }
+    ],
+    "writerSeam": [
+      {
+        "head": "func structuralActivationStoreID(id string) bool {",
+        "firstLine": 36,
+        "lastLine": 43
+      },
+      {
+        "head": "func (s *Store) structuralActivationStoreOwner(ctx context.Context) error {",
+        "firstLine": 44,
+        "lastLine": 55
+      },
+      {
+        "head": "func (s *Store) structuralActivationStoreJournal(ctx context.Context) (*migrationintent.Store, error) {",
+        "firstLine": 56,
+        "lastLine": 69
+      },
+      {
+        "head": "func (s *Store) CaptureStructuralActivationSource(ctx context.Context, objectID, operationID string,",
+        "firstLine": 70,
+        "lastLine": 112
+      },
+      {
+        "head": "func (s *Store) withStructuralActivationRecord(ctx context.Context,",
+        "firstLine": 113,
+        "lastLine": 145
+      },
+      {
+        "head": "func (s *Store) PrepareStructuralActivationRecord(ctx context.Context,",
+        "firstLine": 146,
+        "lastLine": 153
+      },
+      {
+        "head": "func (s *Store) CommitStructuralActivationRecord(ctx context.Context,",
+        "firstLine": 154,
+        "lastLine": 161
+      },
+      {
+        "head": "func (s *Store) StructuralActivationRecordStatus(ctx context.Context,",
+        "firstLine": 162,
+        "lastLine": 168
+      }
+    ]
+  },
+  "definingSourceJoins": {
+    "originalIDValidatorPresent": true,
+    "readerOwnerDoesNotRequireSignKey": true,
+    "writerOwnerRequiresSignKey": true,
+    "journalIdentityChecksActualSignerAndSpace": true,
+    "objectCtorAcceptsNilSignKey": true,
+    "nativeReadObservationIsOwned": true,
+    "nativeGuardReadyChecksTreeRootLifetime": true,
+    "originalOwnershipRequiresControllerAndActualTree": true
+  },
+  "originalInputsUnmodified": true,
+  "independentPeerArtifactOnly": true
+}
