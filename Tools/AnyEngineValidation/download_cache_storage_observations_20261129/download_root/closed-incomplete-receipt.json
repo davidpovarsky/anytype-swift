@@ -1,0 +1,124 @@
+{
+  "schema": "pinkha-single-download-root-closed-incomplete-observation-v1",
+  "status": "INCOMPLETE_RETAINED_NO_ARCHIVE_OR_RETIREMENT_ADMISSION",
+  "recordedAtUTC": "2026-11-29T03:25:47.654Z",
+  "source": {
+    "gitBlob": "a80d23c33d23f8d48f8d5584be1ce053a0ee42a2",
+    "bytes": 13361,
+    "sha256": "3ce9fdc8667c5057cb5a705f3c9bbde7909fd2bcf124c13a43c91adbaad11993"
+  },
+  "threeLiteralFullInverse": {
+    "gitBlob": "95022e781a2e28ecfe02b974b88ff35327837242",
+    "bytes": 1710,
+    "sha256": "d959adbeca9b28cbe4a3a36ba097037e22c7328371612f1b205c79df35572cfd"
+  },
+  "donor": {
+    "gitBlob": "3b5d31b09838bfd876573d6354c3d3d065992418",
+    "bytes": 13356,
+    "sha256": "9917695e833f38bd094bf20c9f85e45499be240de87ae76d1cf05e66036934df"
+  },
+  "priorSeparateFailurePreserved": "5feb0a28e1e59f33c91a67a70f8ba01e8c317b90",
+  "originalTool": {
+    "gitBlob": "47ffd7de757814e46bb8e271840cb4ca249bc8e2",
+    "bytes": 7558,
+    "sha256": "1cba6b09cb9668adea161d2f4a438f9fed928c2bca85673b446e87bae315f6bf"
+  },
+  "exactText": [
+    {
+      "contentIndex": 0,
+      "gitBlob": "617553afc26dc0f078d99719ed5ab45a81b05c77",
+      "bytes": 3677,
+      "sha256": "08ccaf2e50ac9a52ef675d791193ac579e8c004746d044f4bcdb94ce1a3b77a3"
+    }
+  ],
+  "exactWire": {
+    "gitBlob": "6f9efaa11b2139794fc83e7e19753b11b08f0c09",
+    "bytes": 3599,
+    "sha256": "85330953d8778f7bddd95a13c78892e263adde04e9db8c9e8fced3c4e9b459c7"
+  },
+  "exactDecodedJSON": {
+    "gitBlob": "8e84b8a90aa86c2cb311903a6c867bcaf3239ccd",
+    "bytes": 33993,
+    "sha256": "65dcb9c2b921f3cf19bc9dc68b3b1b57e3916e95e272fc60dca3b72f187d114a"
+  },
+  "transportVerification": {
+    "codec": "gzip+base64",
+    "compressedBytes": 2469,
+    "compressedSHA256": "1abf1d8dbda035a5aac7a24c0e94333ec2c4bd220336fb9d8290cd10b5583bd1",
+    "jsonBytes": 33993,
+    "jsonSHA256": "65dcb9c2b921f3cf19bc9dc68b3b1b57e3916e95e272fc60dca3b72f187d114a",
+    "outputBound262144": true,
+    "eof": true,
+    "noUnusedData": true,
+    "noUnconsumedTail": true,
+    "wholeGitReadbacksExact": 6,
+    "decoderLocation": "Local scratch execution on retained transport bytes only; no additional Oracle call"
+  },
+  "actual": {
+    "durationSeconds": 0.23,
+    "exitCode": 1,
+    "status": "INCOMPLETE_BOUNDED_OBSERVATION_NOT_ADMISSION",
+    "scope": [
+      "/root/go/pkg/mod/cache/download"
+    ],
+    "device": 2049,
+    "entriesExamined": 129,
+    "uniqueInodesObserved": 128,
+    "duplicateInodePaths": 0,
+    "pathAllocatedBytes": 532480,
+    "uniqueAllocatedBytes": 532480,
+    "regularFileLogicalBytesByPath": 0,
+    "accountedEntryTypes": {
+      "ordinaryFiles": 0,
+      "directories": 128,
+      "symlinks": 0,
+      "otherEntries": 0
+    },
+    "completedDirectories": 22,
+    "pendingDirectoryCount": 105,
+    "pendingPathBytes": 18463,
+    "activeUnfinishedDirectory": {
+      "root": "/root/go/pkg/mod/cache/download",
+      "path": "/root/go/pkg/mod/cache/download/github.com"
+    },
+    "stopReasons": [
+      {
+        "type": "StopScan",
+        "message": "128 depth-two bucket bound"
+      }
+    ],
+    "buckets": 128,
+    "outputRowsOmitted": 0,
+    "rootFullMetadataUnchanged": true,
+    "rootIdentityUnchanged": true,
+    "payloadBytesRead": 0,
+    "xattrReads": 0,
+    "writesRequested": 0,
+    "childrenCreated": 0
+  },
+  "top20LargeOrdinaryArchivesObserved": [],
+  "archiveObservation": "UNKNOWN: no ordinary file had been reached before the 128-bucket bound. The empty top20 is not an empty-cache or zero-archive conclusion.",
+  "scopeClosure": {
+    "oracleObservationCalls": 1,
+    "retryCalls": 0,
+    "furtherOracleCalls": 0,
+    "noPayloadOrZipContentRead": true,
+    "noXattrRead": true,
+    "noSymlinkTargetOrCrossDeviceTraversal": true,
+    "noExtractionOrAccountOrDEVScope": true,
+    "modInfoZiphashAndExtractedSourcesProtected": true,
+    "noDeletionTransferEligibility": true
+  },
+  "limitsUnchanged": {
+    "wallSeconds": 20,
+    "scanSeconds": 18,
+    "finalOutputReserveSeconds": 2,
+    "entries": 100000,
+    "addressSpaceBytes": 134217728,
+    "fileDescriptors": 32,
+    "depth": 20,
+    "buckets": 128,
+    "pendingPathBytes": 8388608
+  },
+  "interpretation": "The run examined 129 entries but accounted only 128 directory inodes: the next bucket request stopped before accounting its entry. The 532,480 bytes are a partial directory-metadata allocation observation, not archive bytes or a reclaimable amount."
+}

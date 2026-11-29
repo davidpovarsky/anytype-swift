@@ -1,0 +1,53 @@
+{
+  "schema": "pinkha-single-download-root-walker-three-literal-inverse-v1",
+  "status": "SOURCE_PREPARED_ONE_AUTHORIZED_OBSERVATION_NOT_RUN",
+  "donor": {
+    "gitBlob": "3b5d31b09838bfd876573d6354c3d3d065992418",
+    "bytes": 13356,
+    "sha256": "9917695e833f38bd094bf20c9f85e45499be240de87ae76d1cf05e66036934df"
+  },
+  "successor": {
+    "gitBlob": "a80d23c33d23f8d48f8d5584be1ce053a0ee42a2",
+    "bytes": 13361,
+    "sha256": "3ce9fdc8667c5057cb5a705f3c9bbde7909fd2bcf124c13a43c91adbaad11993"
+  },
+  "edits": [
+    {
+      "old": "PATHS = (\"/root/go\", \"/opt\", \"/var/lib/sentinelx/uploads\")",
+      "new": "PATHS = (\"/root/go/pkg/mod/cache/download\",)"
+    },
+    {
+      "old": "\"schema\": \"pinkha-three-root-device-allocation-observation-v1\"",
+      "new": "\"schema\": \"pinkha-go-module-download-device-allocation-observation-v1\""
+    },
+    {
+      "old": "first-observed attribution across only these three roots.",
+      "new": "first-observed attribution within only this one download-cache root."
+    }
+  ],
+  "wholeForwardExact": true,
+  "wholeInverseExact": true,
+  "onlyScopeAndLabelsChanged": true,
+  "limits": {
+    "wallSeconds": 20,
+    "scanSeconds": 18,
+    "finalOutputReserveSeconds": 2,
+    "entries": 100000,
+    "addressSpaceBytes": 134217728,
+    "fileDescriptors": 32,
+    "depth": 20,
+    "buckets": 128,
+    "pendingPathBytes": 8388608,
+    "decodedOutputBytes": 262144,
+    "wireOutputBytes": 65536
+  },
+  "scope": [
+    "/root/go/pkg/mod/cache/download"
+  ],
+  "device": 2049,
+  "noPayloadOrXattrReads": true,
+  "noWritesOrChildren": true,
+  "allModuleInfoZiphashAndExtractedSourcesProtected": true,
+  "noDeletionEligibility": true,
+  "noRetryIfIncomplete": true
+}
