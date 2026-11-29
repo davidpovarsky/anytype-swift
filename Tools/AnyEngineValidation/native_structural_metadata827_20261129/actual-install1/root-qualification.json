@@ -1,0 +1,44 @@
+{
+  "schema": "pinkha-sdk827-installer-first-attempt-qualification-v1",
+  "status": "ORIGINAL_PREWRITE_RESOURCE_REFUSAL_PRESERVED_NO_STAGE_OR_GO",
+  "installer": {
+    "gitBlob": "a8b059d9961abcd69d512947053351168f089755",
+    "bytes": 1668998,
+    "sha256": "141d7e1c3c397d5cae6b8b1fd80edc81ccaa46222b5bd3068cab9803ea0b3aa9"
+  },
+  "originalTool": {
+    "gitBlob": "e7f5495265434b9decf2526fbe45b09ef2be5068",
+    "bytes": 1329,
+    "sha256": "16208411133202f8733ed67e86024a2a404b541d5f96ade7d038b023adfdb3dc"
+  },
+  "originalStdout": {
+    "gitBlob": "b8a7ab2c904b98483277724da463bf3e47aa4d1b",
+    "bytes": 840,
+    "sha256": "b8edaa935b3d0ceebfb7dd0cb4555c5bb5a3c455984609b60f4a97c15443d39e"
+  },
+  "actual": {
+    "duration": 0.11,
+    "exit": 1,
+    "created": [],
+    "children": 0,
+    "GoInvocations": 0,
+    "testMethods": 0,
+    "PythonSyntaxBodiesParsedWithoutExecution": 3,
+    "allOwnedDescriptorsClosed": true
+  },
+  "resourceObservation": {
+    "MemAvailableBytes": 4115656704,
+    "installationReservation": 1323008,
+    "rootFreeBytes": 1136185344
+  },
+  "requiredRootBytes": 1142173696,
+  "shortfallBytes": 5988352,
+  "checks": [
+    "Original successful transport retained before parsing; outer job is an actual exit1/FAIL.",
+    "All three exact Python bodies compiled in memory before the failed resource guard, without executing those bodies.",
+    "No target directory or source file was created; no Go query/compiler/test or cache/account action occurred.",
+    "Original metadata initial floor1,140,850,688 B and installation reserve1,323,008 B remain unchanged.",
+    "Whole original tool/stdout and installer source were read back from GitHub. This receipt does not turn the failed installer into a staged-source or metadata success."
+  ],
+  "next": "Investigate only explicitly owned, already-proven nonunique retention candidates or changed available capacity. No automatic retry, no unique evidence/user/account deletion, no resource threshold reduction."
+}
