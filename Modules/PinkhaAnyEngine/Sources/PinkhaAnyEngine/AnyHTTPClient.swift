@@ -161,6 +161,26 @@ public struct AnyHTTPClient: Sendable, CustomStringConvertible, CustomDebugStrin
         return .init(binding: binding, response: response)
     }
 
+    /// Return the actual bound response before any later lifetime await. The
+    /// structural owner journals an ACK before the session's delivery fence.
+    public func requestStructuralJSON(
+        method: String, path: [String], body: AnyJSON? = nil,
+        binding: AnyNativeAccountRunBinding,
+        authorize: @escaping @Sendable () async throws -> Void
+    ) async throws -> AnyJSON {
+        guard AnyNativeAccountRunBinding.isStructuralRoute(method: method, path: path),
+              (method == "GET" && body == nil) || (method == "POST" && body != nil) else {
+            throw AnyEngineError.invalidOperation("structural native route")
+        }
+        if let body {
+            guard try JSONEncoder().encode(body).count <= 1 << 20 else { throw AnyEngineError.readLimit }
+        }
+        try await requireNativeAccountRun(binding)
+        try await authorize(); try Task.checkCancellation()
+        return try await rawResponse(method: method, path: path, body: body,
+            maximumResponseBytes: 16 << 20, nativeBinding: binding).body
+    }
+
     /// Read or commit one exact prepared-rendition intent against a retained
     /// native run. A successful mutation ACK returns before another await so
     /// the executor can journal it. GET delivery rechecks the same run/lease.

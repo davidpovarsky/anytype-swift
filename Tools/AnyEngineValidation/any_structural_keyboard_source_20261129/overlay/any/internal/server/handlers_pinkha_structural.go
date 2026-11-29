@@ -1,0 +1,308 @@
+package server
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"net/http"
+	"unicode/utf8"
+
+	"github.com/anyproto/any-sync-sdk/space"
+	"github.com/anyproto/any/internal/editor"
+	"github.com/labstack/echo/v4"
+)
+
+// This transport exposes the existing optional DATA service. It does not
+// implicitly activate an editor/select an epoch or grant a current writer lease.
+// The explicit activation endpoints call only the original public services.
+const structuralHTTPContract = "pinkha-structural-editor-http-v1"
+const structuralHTTPPrefix = "/pinkha/bound/spaces/:spaceId/objects/:objectId/structural"
+const structuralHTTPRequestLimit = 1 << 20
+const structuralHTTPResponseLimit = 16 << 20
+
+type structuralHTTPError struct {
+	Kind string `json:"kind"`
+	Message string `json:"message"`
+	Conflict *space.StructuralEditorConflict `json:"conflict"`
+}
+
+type structuralHTTPEnvelope struct {
+	Contract string `json:"contract"`
+	Result any `json:"result"`
+	Error *structuralHTTPError `json:"error"`
+}
+
+func structuralHTTPRoute(path string) bool {
+	switch path {
+	case "/v1"+structuralHTTPPrefix+"/capabilities",
+		"/v1"+structuralHTTPPrefix+"/discover",
+		"/v1"+structuralHTTPPrefix+"/activation/capture",
+		"/v1"+structuralHTTPPrefix+"/activation/prepare",
+		"/v1"+structuralHTTPPrefix+"/activation/commit",
+		"/v1"+structuralHTTPPrefix+"/activation/status",
+		"/v1"+structuralHTTPPrefix+"/keyboard/capture",
+		"/v1"+structuralHTTPPrefix+"/read",
+		"/v1"+structuralHTTPPrefix+"/source",
+		"/v1"+structuralHTTPPrefix+"/capture",
+		"/v1"+structuralHTTPPrefix+"/epoch/prepare",
+		"/v1"+structuralHTTPPrefix+"/epoch/commit",
+		"/v1"+structuralHTTPPrefix+"/epoch/status",
+		"/v1"+structuralHTTPPrefix+"/group/prepare",
+		"/v1"+structuralHTTPPrefix+"/group/commit",
+		"/v1"+structuralHTTPPrefix+"/group/status",
+		"/v1"+structuralHTTPPrefix+"/inverse/read",
+		"/v1"+structuralHTTPPrefix+"/inverse/capture":
+		return true
+	}
+	return false
+}
+
+func registerPinkhaStructuralRoutes(g *echo.Group, d *deps) {
+	g.GET(structuralHTTPPrefix+"/capabilities", d.structuralHTTPCapabilities)
+	for _, role := range []string{"discover","activation/capture","activation/prepare","activation/commit","activation/status",
+		"keyboard/capture","read","source","capture","epoch/prepare","epoch/commit","epoch/status",
+		"group/prepare","group/commit","group/status","inverse/read","inverse/capture"} {
+		g.POST(structuralHTTPPrefix+"/"+role, d.structuralHTTPCall)
+	}
+}
+
+// Use only the Space from the already captured account/run gate. The optional
+// interface belongs to that Space's actual object service and parent Store.
+type structuralHTTPServiceSet struct {
+	editor space.StructuralEditorService
+	activation space.StructuralActivationRecordService
+	discovery space.StructuralEditorDiscoveryService
+	inverse space.StructuralEditorInverseService
+}
+
+func (d *deps) structuralHTTPServices(c echo.Context) (*structuralHTTPServiceSet,error,bool) {
+	sp,response,done:=d.prepareBoundSpace(c)
+	if done { return nil,response,true }
+	editor,ok:=sp.Objects().(space.StructuralEditorService)
+	activation,hasActivation:=sp.Objects().(space.StructuralActivationRecordService)
+	discovery,hasDiscovery:=sp.Objects().(space.StructuralEditorDiscoveryService)
+	if !ok || !hasActivation || !hasDiscovery {
+		return nil,writeError(c,http.StatusNotImplemented,"structural.unavailable",
+			"the current object service lacks the complete explicit structural contracts",nil),true
+	}
+	inverse,_:=sp.Objects().(space.StructuralEditorInverseService)
+	return &structuralHTTPServiceSet{editor:editor,activation:activation,discovery:discovery,inverse:inverse},nil,false
+}
+
+func (d *deps) structuralHTTPCapabilities(c echo.Context) error {
+	services,response,done:=d.structuralHTTPServices(c)
+	if done { return response }
+	return c.JSON(http.StatusOK,map[string]any{
+		"contract":structuralHTTPContract,
+		"serviceContract":space.StructuralEditorServiceContract,
+		"activationContract":space.StructuralActivationRecordServiceContract,
+		"discoveryContract":space.StructuralEditorDiscoveryContract,
+		"groupGrammar":"pinkha-structural-editor-v2",
+		"keyboardContract":editor.StructuralKeyboardContract,
+		"inverse":services.inverse!=nil,
+		"requiresExplicitEpoch":true,
+		// Source availability is deliberately separate from accepted native
+		// and consumer execution. Root binds a qualified release explicitly.
+		"runtimeQualified":false,
+		"keyboardActivated":false,
+	})
+}
+
+// Reject duplicate keys before decoding, including nested public Group values.
+// Requiring the full public struct shape also rejects case-insensitive aliases,
+// omitted fields and null substituted for a scalar. No generic ANY mutation is
+// used to reconstruct a rejected/unsupported service operation.
+func structuralUniqueJSON(dec *json.Decoder, depth int) error {
+	if depth > 64 { return fmt.Errorf("JSON depth exceeds structural transport bound") }
+	token, err := dec.Token()
+	if err != nil { return err }
+	delim, container := token.(json.Delim)
+	if !container { return nil }
+	switch delim {
+	case '{':
+		keys := map[string]bool{}
+		for dec.More() {
+			keyToken, err := dec.Token()
+			if err != nil { return err }
+			key, ok := keyToken.(string)
+			if !ok || keys[key] { return fmt.Errorf("duplicate or invalid structural key") }
+			keys[key] = true
+			if err = structuralUniqueJSON(dec, depth+1); err != nil { return err }
+		}
+		end, err := dec.Token()
+		if err != nil || end != json.Delim('}') { return fmt.Errorf("invalid structural object") }
+	case '[':
+		for dec.More() { if err := structuralUniqueJSON(dec, depth+1); err != nil { return err } }
+		end, err := dec.Token()
+		if err != nil || end != json.Delim(']') { return fmt.Errorf("invalid structural array") }
+	default:
+		return fmt.Errorf("invalid structural JSON delimiter")
+	}
+	return nil
+}
+
+func structuralJSONShape(raw []byte) ([]byte,error) {
+	dec := json.NewDecoder(bytes.NewReader(raw)); dec.UseNumber()
+	var value any
+	if err := dec.Decode(&value); err != nil { return nil,err }
+	return json.Marshal(value)
+}
+
+func structuralDecode(raw []byte, target any) error {
+	if !utf8.Valid(raw) || len(raw)==0 || len(raw)>structuralHTTPRequestLimit { return fmt.Errorf("structural input byte bound") }
+	unique := json.NewDecoder(bytes.NewReader(raw)); unique.UseNumber()
+	if err := structuralUniqueJSON(unique,0); err != nil { return err }
+	if _,err := unique.Token(); err != io.EOF { return fmt.Errorf("trailing structural input") }
+	dec := json.NewDecoder(bytes.NewReader(raw)); dec.DisallowUnknownFields()
+	if err := dec.Decode(target); err != nil { return err }
+	canonical,err := json.Marshal(target)
+	if err != nil { return err }
+	before,err := structuralJSONShape(raw); if err != nil { return err }
+	after,err := structuralJSONShape(canonical); if err != nil { return err }
+	if !bytes.Equal(before,after) { return fmt.Errorf("complete case-sensitive public structural input required") }
+	return nil
+}
+
+func structuralHTTPResult(c echo.Context, value any, callError error) error {
+	var failure *structuralHTTPError
+	if callError != nil {
+		kind := "native"
+		switch {
+		case errors.Is(callError,space.ErrStructuralEditorProtocol), errors.Is(callError,space.ErrStructuralActivationProtocol): kind="protocol"
+		case errors.Is(callError,space.ErrStructuralEditorInverseUnavailable): kind="inverse-unavailable"
+		case errors.Is(callError,space.ErrStructuralEditorUnavailable), errors.Is(callError,space.ErrStructuralActivationUnavailable): kind="unavailable"
+		case errors.Is(callError,context.Canceled): kind="cancelled"
+		case errors.Is(callError,context.DeadlineExceeded): kind="deadline"
+		case errors.Is(callError,space.ErrStructuralEditorRejected): kind="rejected"
+		}
+		var conflict *space.StructuralEditorConflict
+		errors.As(callError,&conflict)
+		failure=&structuralHTTPError{Kind:kind,Message:callError.Error(),Conflict:conflict}
+	}
+	// HTTP success means the bound service call was delivered. The envelope
+	// retains BOTH a native receipt and native error; it never certifies an
+	// applied projection. This also preserves an acknowledgment after cancel.
+	raw,err := json.Marshal(structuralHTTPEnvelope{Contract:structuralHTTPContract,Result:value,Error:failure})
+	if err != nil { return err }
+	if len(raw)>structuralHTTPResponseLimit { return fmt.Errorf("structural response byte bound") }
+	return c.Blob(http.StatusOK,echo.MIMEApplicationJSON,raw)
+}
+
+func structuralHTTPIdentity(c echo.Context, contract, objectID string) bool {
+	return contract==space.StructuralEditorServiceContract && objectID!="" &&
+		objectID==c.Param("objectId")
+}
+
+func structuralHTTPBinding(c echo.Context, binding space.StructuralEditorBinding) bool {
+	engine := boundRequestEngine(c)
+	return engine!=nil && binding.AccountID==engine.account &&
+		binding.SpaceID==c.Param("spaceId") && binding.ObjectID==c.Param("objectId") &&
+		binding.StoreID!="" && binding.OperationID!=""
+}
+
+func (d *deps) structuralHTTPCall(c echo.Context) error {
+	services,response,done := d.structuralHTTPServices(c)
+	if done { return response }
+	service,inverse:=services.editor,services.inverse
+	raw,err := io.ReadAll(io.LimitReader(c.Request().Body,structuralHTTPRequestLimit+1))
+	if err != nil || len(raw)>structuralHTTPRequestLimit {
+		return writeError(c,http.StatusBadRequest,"structural.input","structural request exceeds its bound",nil)
+	}
+	refuse := func() error { return writeError(c,http.StatusBadRequest,"structural.input",
+		"exact public contract, object, account, Store and operation input required",nil) }
+	ctx := c.Request().Context()
+	switch c.Path() {
+	case "/v1"+structuralHTTPPrefix+"/discover":
+		var in space.StructuralEditorDiscoveryRequest
+		if structuralDecode(raw,&in)!=nil || in.Contract!=space.StructuralEditorDiscoveryContract ||
+			in.ObjectID=="" || in.ObjectID!=c.Param("objectId") { return refuse() }
+		value,err:=services.discovery.DiscoverStructuralEditor(ctx,in)
+		return structuralHTTPResult(c,value,err)
+	case "/v1"+structuralHTTPPrefix+"/activation/capture":
+		var in space.StructuralActivationCapture
+		if structuralDecode(raw,&in)!=nil || in.Contract!=space.StructuralActivationRecordServiceContract ||
+			in.ObjectID=="" || in.ObjectID!=c.Param("objectId") { return refuse() }
+		value,err:=services.activation.CaptureStructuralActivation(ctx,in)
+		return structuralHTTPResult(c,value,err)
+	case "/v1"+structuralHTTPPrefix+"/activation/prepare",
+		"/v1"+structuralHTTPPrefix+"/activation/commit":
+		var in space.StructuralActivationInput
+		if structuralDecode(raw,&in)!=nil || in.Contract!=space.StructuralActivationRecordServiceContract ||
+			!structuralHTTPBinding(c,space.StructuralEditorBinding{StoreID:in.Binding.StoreID,AccountID:in.Binding.AccountID,
+				SpaceID:in.Binding.SpaceID,ObjectID:in.Binding.ObjectID,OperationID:in.Binding.OperationID}) { return refuse() }
+		var value *space.StructuralActivationReceipt
+		if c.Path()=="/v1"+structuralHTTPPrefix+"/activation/prepare" {
+			value,err=services.activation.PrepareStructuralActivation(ctx,in)
+		} else { value,err=services.activation.CommitStructuralActivation(ctx,in) }
+		return structuralHTTPResult(c,value,err)
+	case "/v1"+structuralHTTPPrefix+"/activation/status":
+		var in space.StructuralActivationStatusRequest
+		if structuralDecode(raw,&in)!=nil || in.Contract!=space.StructuralActivationRecordServiceContract ||
+			!structuralHTTPBinding(c,space.StructuralEditorBinding{StoreID:in.Binding.StoreID,AccountID:in.Binding.AccountID,
+				SpaceID:in.Binding.SpaceID,ObjectID:in.Binding.ObjectID,OperationID:in.Binding.OperationID}) { return refuse() }
+		value,err:=services.activation.StructuralActivationStatus(ctx,in)
+		return structuralHTTPResult(c,value,err)
+	case "/v1"+structuralHTTPPrefix+"/keyboard/capture":
+		var in editor.StructuralKeyboardRequest
+		if structuralDecode(raw,&in)!=nil || in.Contract!=editor.StructuralKeyboardContract ||
+			in.ObjectID=="" || in.ObjectID!=c.Param("objectId") { return refuse() }
+		value,err:=editor.CaptureStructuralKeyboard(ctx,service,in)
+		return structuralHTTPResult(c,value,err)
+	case "/v1"+structuralHTTPPrefix+"/read":
+		var in space.StructuralEditorReadRequest
+		if structuralDecode(raw,&in)!=nil || !structuralHTTPIdentity(c,in.Contract,in.ObjectID) { return refuse() }
+		value,err := service.ReadStructuralEditor(ctx,in)
+		return structuralHTTPResult(c,value,err)
+	case "/v1"+structuralHTTPPrefix+"/source":
+		var in space.StructuralEditorSourceRequest
+		if structuralDecode(raw,&in)!=nil || !structuralHTTPIdentity(c,in.Contract,in.ObjectID) { return refuse() }
+		value,err := service.ReadStructuralEditorSource(ctx,in)
+		return structuralHTTPResult(c,value,err)
+	case "/v1"+structuralHTTPPrefix+"/capture":
+		var in space.StructuralEditorPreparationCapture
+		if structuralDecode(raw,&in)!=nil || !structuralHTTPIdentity(c,in.Contract,in.ObjectID) { return refuse() }
+		value,err := service.CaptureStructuralEditorPreparation(ctx,in)
+		return structuralHTTPResult(c,value,err)
+	case "/v1"+structuralHTTPPrefix+"/epoch/prepare",
+		"/v1"+structuralHTTPPrefix+"/epoch/commit", "/v1"+structuralHTTPPrefix+"/epoch/status":
+		var in space.StructuralEditorEpochInput
+		if structuralDecode(raw,&in)!=nil || !structuralHTTPIdentity(c,in.Contract,in.Binding.ObjectID) ||
+			!structuralHTTPBinding(c,space.StructuralEditorBinding{StoreID:in.Binding.StoreID,AccountID:in.Binding.AccountID,
+				SpaceID:in.Binding.SpaceID,ObjectID:in.Binding.ObjectID,OperationID:in.Binding.OperationID}) { return refuse() }
+		var value *space.StructuralEditorEpochReceipt
+		switch c.Path() {
+		case "/v1"+structuralHTTPPrefix+"/epoch/prepare": value,err=service.PrepareStructuralEditorEpoch(ctx,in)
+		case "/v1"+structuralHTTPPrefix+"/epoch/commit": value,err=service.CommitStructuralEditorEpoch(ctx,in)
+		default: value,err=service.StructuralEditorEpochStatus(ctx,in)
+		}
+		return structuralHTTPResult(c,value,err)
+	case "/v1"+structuralHTTPPrefix+"/group/prepare",
+		"/v1"+structuralHTTPPrefix+"/group/commit", "/v1"+structuralHTTPPrefix+"/group/status":
+		var in space.StructuralEditorGroupInput
+		if structuralDecode(raw,&in)!=nil || !structuralHTTPIdentity(c,in.Contract,in.Binding.ObjectID) ||
+			!structuralHTTPBinding(c,in.Binding) { return refuse() }
+		var value *space.StructuralEditorGroupReceipt
+		switch c.Path() {
+		case "/v1"+structuralHTTPPrefix+"/group/prepare": value,err=service.PrepareStructuralEditorGroup(ctx,in)
+		case "/v1"+structuralHTTPPrefix+"/group/commit": value,err=service.CommitStructuralEditorGroup(ctx,in)
+		default: value,err=service.StructuralEditorGroupStatus(ctx,in)
+		}
+		return structuralHTTPResult(c,value,err)
+	case "/v1"+structuralHTTPPrefix+"/inverse/read":
+		if inverse==nil { return structuralHTTPResult(c,nil,space.ErrStructuralEditorInverseUnavailable) }
+		var in space.StructuralEditorInverseRequest
+		if structuralDecode(raw,&in)!=nil || !structuralHTTPIdentity(c,in.Contract,in.ObjectID) { return refuse() }
+		value,err := inverse.ReadStructuralEditorInverse(ctx,in)
+		return structuralHTTPResult(c,value,err)
+	case "/v1"+structuralHTTPPrefix+"/inverse/capture":
+		if inverse==nil { return structuralHTTPResult(c,nil,space.ErrStructuralEditorInverseUnavailable) }
+		var in space.StructuralEditorInversePreparationCapture
+		if structuralDecode(raw,&in)!=nil || !structuralHTTPIdentity(c,in.Contract,in.ObjectID) { return refuse() }
+		value,err := inverse.CaptureStructuralEditorInversePreparation(ctx,in)
+		return structuralHTTPResult(c,value,err)
+	}
+	return refuse()
+}

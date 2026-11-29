@@ -14,6 +14,9 @@ public enum AnyUIActivationError: Error, Equatable, Sendable {
 /// Validated against the custom runtime, not synthesized from client feature flags.
 public struct AnyUIFoundationCapabilities: Sendable, Equatable {
     public let mobileManagedTokenGateway: Bool
+    /// Absent in every previously accepted runtime. This requires a future
+    /// source-bound native/HTTP/UI acceptance; availability alone is insufficient.
+    public let structuralKeyboardQualified: Bool
     public let allowedTargetTypes: Set<String>
     public let maximumClaimRecords: Int
     public let maximumClaimBytes: Int
@@ -52,6 +55,9 @@ public struct AnyUIFoundationCapabilities: Sendable, Equatable {
         guard let gateway = response["mobileManagedTokenGateway"]?.integer, gateway == 0 || gateway == 1 else {
             throw AnyUIActivationError.missingCapability("mobileManagedTokenGateway")
         }
+        let structural = response["structuralKeyboardQualified"]?.integer ?? 0
+        guard structural == 0 || structural == 1 else { throw AnyUIActivationError.incompatibleSchema }
+        self.structuralKeyboardQualified = structural == 1
         self.mobileManagedTokenGateway = gateway == 1
         self.allowedTargetTypes = Set(types.compactMap(\.string))
         self.maximumClaimRecords = Int(recordLimit)
