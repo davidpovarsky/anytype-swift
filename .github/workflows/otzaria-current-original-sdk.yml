@@ -58,7 +58,21 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 candidate/Tools/OriginalEditor/hosted_sdk_job.py
+        run: python3 candidate/Tools/OriginalEditor/hosted_sdk_observer.py --kind debug
+      - name: Capture bounded original Debug diagnostics after completion or cancellation
+        if: always()
+        timeout-minutes: 1
+        run: python3 candidate/Tools/OriginalEditor/hosted_sdk_observer.py --kind debug --snapshot-only
+      - name: Retain original Debug diagnostic observations
+        if: always()
+        timeout-minutes: 2
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: original-sdk-debug-observations-${{ github.run_id }}-${{ github.run_attempt }}
+          path: candidate/build/sdk-observability-debug/
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 1
 
   original-editor-release:
     name: original-editor-release-${{ matrix.platform }}
@@ -109,4 +123,20 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           SDK_PLATFORM: ${{ matrix.platform }}
-        run: python3 candidate/Tools/OriginalEditor/hosted_release_job.py --platform "$SDK_PLATFORM"
+        run: python3 candidate/Tools/OriginalEditor/hosted_sdk_observer.py --kind "$SDK_PLATFORM"
+      - name: Capture bounded original Release diagnostics after completion or cancellation
+        if: always()
+        timeout-minutes: 1
+        env:
+          SDK_PLATFORM: ${{ matrix.platform }}
+        run: python3 candidate/Tools/OriginalEditor/hosted_sdk_observer.py --kind "$SDK_PLATFORM" --snapshot-only
+      - name: Retain original Release diagnostic observations
+        if: always()
+        timeout-minutes: 2
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: original-sdk-release-${{ matrix.platform }}-observations-${{ github.run_id }}-${{ github.run_attempt }}
+          path: candidate/build/sdk-observability-${{ matrix.platform }}/
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 1
