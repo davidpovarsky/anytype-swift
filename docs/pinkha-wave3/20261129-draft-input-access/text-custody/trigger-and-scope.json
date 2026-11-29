@@ -1,0 +1,38 @@
+{
+  "automaticExecutionsFromTheseTwoWorkflowChanges": 0,
+  "immutableLimits": {
+    "compilerAndRuntimeAcceptanceUnchanged": true,
+    "deadlines": true,
+    "originalCommands": true,
+    "ownerClosure": true,
+    "resourceFloors": true,
+    "sourceAndAssetSHA256": true
+  },
+  "permissionScope": {
+    "controllerMutations": "none; exact existing GET downloader/redirect credential stripping and token removal retained",
+    "credentials": "existing ephemeral GITHUB_TOKEN only; no secret/auth source change",
+    "reason": "Root selected access to the existing private draft release assets",
+    "selectedJobOverride": "contents:write",
+    "workflowDefault": "contents:read"
+  },
+  "reason": "Both existing push workflows filter exclusively their own request.json path; neither request is edited in this packet. No workflow_dispatch or pull_request trigger exists.",
+  "rootOnlyNextAction": "Review/publication/explicit request renewal after preserving both failures; no action by this preparation.",
+  "rows": [
+    {
+      "cancelInProgress": false,
+      "concurrency": "pinkha-current-heart-native-${{ github.ref }}",
+      "job": "current-native",
+      "triggerPath": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/request.json",
+      "workflow": ".github/workflows/pinkha-current-heart-native.yml"
+    },
+    {
+      "cancelInProgress": false,
+      "concurrency": "pinkha-current-original-swift-${{ github.ref }}",
+      "job": "current-swift",
+      "triggerPath": "Tools/AnyEngineValidation/w3_current_swift_generation_hosted_20261129/request.json",
+      "workflow": ".github/workflows/pinkha-current-original-swift.yml"
+    }
+  ],
+  "schema": "pinkha-two-private-draft-workflow-permission-trigger-map-v1",
+  "source": "acfa136b0f681f91f0fdf59990b4f50599031e08"
+}

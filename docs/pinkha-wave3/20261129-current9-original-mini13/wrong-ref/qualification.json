@@ -1,0 +1,838 @@
+{
+  "schema": "pinkha-current-any-swift-exact-ref-admission-failure-v1",
+  "status": "DIAGNOSED_ORIGINAL_FAILURE_NO_SOURCE_CORRECTION_REQUIRED",
+  "runID": 46314976636,
+  "attempt": 1,
+  "jobID": 141509705006,
+  "sourceCommit": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+  "actualEvent": "workflow_dispatch",
+  "actualRef": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129",
+  "requiredRef": "refs/heads/codex/chatgpt-wave15-final-20261125",
+  "checks": {
+    "shaMatches": true,
+    "repositoryMatches": true,
+    "eventMatches": true,
+    "refMatches": false
+  },
+  "firstFailure": {
+    "phase": "SOURCE_ADMISSION",
+    "error": {
+      "message": "actual hosted caller identity differs",
+      "type": "ValueError"
+    },
+    "source": "Tools/CurrentAnySwiftAcceptance/run_current_swift.py",
+    "line": 274
+  },
+  "actualMethods": 0,
+  "commands": [],
+  "closure": {
+    "allKnownGroupsClosed": true,
+    "groups": [],
+    "positivelyAbsent": [],
+    "unresolved": []
+  },
+  "originalMini13Requalification": "NOT_REACHED",
+  "remaining9Tests": "NOT_RUN",
+  "originalA14Mini13": "PRESERVED_SEPARATE_PREVIOUS_EVIDENCE_NOT_RELABELED",
+  "sourceContracts": {
+    "inputs": {
+      "path": "Tools/CurrentAnySwiftAcceptance/inputs.json",
+      "gitBlob": "10a01fc021db5dcd8eae1e0e5cae7b02188f9305",
+      "bytes": 293407,
+      "sha256": "27148c9ee1c5bc33d91f04661015f04d2a03ee9f9dd036b4b635cf6830b152d2"
+    },
+    "caller": {
+      "path": "Tools/CurrentAnySwiftAcceptance/run_current_swift.py",
+      "gitBlob": "88c2ca341077349359855bd078a11ede101f20a3",
+      "bytes": 46590,
+      "sha256": "5739496f962a1be1ef9a003cb46b845c69d009f05e57538481701b2ed2c53dd2"
+    },
+    "modules": {
+      "Modules/AnytypeCore": "eaec0569367cada62e370d9365c1e18402028ce7",
+      "Modules/AppTarget": "d5aaab9b2e9f4cf07bb5c0003b733ff91ecd0691",
+      "Modules/Assets": "accc85da3789603414800cbb245fcc2c2fb3d2a6",
+      "Modules/AsyncTools": "0a494bb3e3b8f55b06f0a4839ac3d39a27735e17",
+      "Modules/DeepLinks": "2adbab31ee6d1f070b30c92f3325661d82638045",
+      "Modules/DesignKit": "904fd687ea517912f47fda535c7de25414a5f09d",
+      "Modules/LayoutKit": "95415f847cc6f4381e91b22730611fee018ee968",
+      "Modules/Loc": "e9adc2f46434a2510295125f5d034dc7cec3edd8",
+      "Modules/Logger": "34a010bc4bf3c1775fe8f94f782355d794c0e1c0",
+      "Modules/NotificationsCore": "ac0029fe20559cf289045213fe0d37bcc776bd4c",
+      "Modules/PinkhaAnyEngine": "7d957187c2164e751f6a7340db7f0caaa9999093",
+      "Modules/PinkhaAnyHanlin": "153e28a427008b4e54327200f53e3b912ecd663a",
+      "Modules/PinkhaAnyHost": "66036b3664eb5585b04efc871bdcac9e473511f9",
+      "Modules/PinkhaAnyIntegration": "dc5ad218fa53d4857ee9d6ea6680b8ae283ad0c0",
+      "Modules/PinkhaAnyNative": "a29b97205a21d6c148d7def13e37ec2a49a5d856",
+      "Modules/PinkhaAnyRuntime": "e3677c026b2ecd0f6b962fec7261d116af76c010",
+      "Modules/PinkhaAnyUI": "d80f8e4912734070f0751f47c8ab1d1c3bd6d996",
+      "Modules/PinkhaEngineHost": "8b9261bad98656e635b2f5e87e30321bde596742",
+      "Modules/PinkhaHeart": "59c0e8876344fbb1de5279825eac4e3f299b38d9",
+      "Modules/PinkhaHeartEngine": "31bb6d1cbc55d85f1f0e6ee01a6ee7e0f4faab22",
+      "Modules/PinkhaHeartNative": "896795558a4d2b67d5238117521a688247638e51",
+      "Modules/PinkhaKit": "9f21a55bf089e0898848dcde2bdc9cdcbaa09eee",
+      "Modules/PinkhaSharing": "35eb0575d7a9657f56458e7aee17dbca88afb6b5",
+      "Modules/PinkhaTorahPresentation": "87aafaf3c98c6a6d3c571c8f0457870f9d2a922b",
+      "Modules/ProtobufMessages": "feb2fd5de11d96e52c15ca3337e7842360207e4b",
+      "Modules/SecureService": "435acce4a3773f747e9e3f856dc67974229d8484",
+      "Modules/Services": "a83266a989497cee2fad5121fefa2c0a000693f2",
+      "Modules/SharedContentManager": "fc1cc31d6f714e0e5fd838ef6bdfc199c8186226",
+      "Modules/StoredHashMacro": "0b53de52de3772fc70276cd451ab11414dcd72f1"
+    }
+  },
+  "nextAction": "Root-selected corrected invocation on unchanged exact admitted final branch; no candidate source or dispatch by reviewer",
+  "intake": {
+    "allCRCAndWholeSHA256Verified": true,
+    "archive": {
+      "bytes": 885,
+      "path": "/var/lib/pinkha-any-swift9-3aa-failure-intake-20261129-1/artifact.original.zip",
+      "sha256": "7344bf62e90ac1b16ca95bcc684cf94a1abe344b081fb16340fa2fe72437d318"
+    },
+    "argv": [
+      "/usr/sbin/runuser",
+      "-u",
+      "ubuntu",
+      "--",
+      "/usr/local/bin/gh",
+      "api",
+      "repos/davidpovarsky/anytype-swift/actions/artifacts/15331522478/zip"
+    ],
+    "artifact": 15331522478,
+    "children": 1,
+    "cleanupErrors": [],
+    "commandSeconds": 30,
+    "durationSeconds": 1.1303156521171331,
+    "executedControl": {
+      "bytes": 74032,
+      "path": "/var/lib/pinkha-any-swift9-3aa-failure-intake-20261129-1/intake.original.py",
+      "sha256": "cb3235714ec18bf6071800ce34019a2f4f9c6fa6fc2f3ff6eb92104410ef5413"
+    },
+    "exitCode": 0,
+    "freeBytesBefore": 3643703296,
+    "group": {
+      "observations": [
+        {
+          "at": 1795989949.2781794,
+          "status": "ABSENT_ESRCH"
+        }
+      ],
+      "present": false,
+      "status": "ABSENT_ESRCH"
+    },
+    "inflateCap": 8388608,
+    "lockOriginals": {},
+    "memberCount": 1,
+    "memberIndex": {
+      "bytes": 169,
+      "path": "/var/lib/pinkha-any-swift9-3aa-failure-intake-20261129-1/members.original.json",
+      "sha256": "f3fa0b64a9086a0f9eab94e9eb53f4e4269c6d978bb962fe316c94f165c6a2b3"
+    },
+    "minimumFreeBytes": 3643543552,
+    "networkReceiveCap": 1048576,
+    "ownedAllocatedBytesBeforeReceipt": 155648,
+    "ownerOriginal": {
+      "bytes": 63344,
+      "path": "/var/lib/pinkha-any-swift9-3aa-failure-intake-20261129-1/owner.original.py",
+      "sha256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a"
+    },
+    "pgid": 1809273,
+    "pid": 1809273,
+    "run": 46314976636,
+    "schema": "pinkha-original-swift22-artifact-intake-v1",
+    "source": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+    "startRecord": {
+      "bytes": 872,
+      "path": "/var/lib/pinkha-any-swift9-3aa-failure-intake-20261129-1/started.original.json",
+      "sha256": "4dd1fe7a88434d5ec784e8bd856d77d6e84160951bd9fa3644a18f7b92a737c9"
+    },
+    "status": "PASS",
+    "stderr": {
+      "bytes": 0,
+      "path": "/var/lib/pinkha-any-swift9-3aa-failure-intake-20261129-1/stderr.original.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderrBytes": 0,
+    "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdoutBytes": 885,
+    "stdoutSHA256": "7344bf62e90ac1b16ca95bcc684cf94a1abe344b081fb16340fa2fe72437d318",
+    "termination": [],
+    "wholeInflatedBytes": 1516
+  },
+  "artifactProvider": {
+    "total_count": 1,
+    "artifacts": [
+      {
+        "id": 15331522478,
+        "node_id": "MDg6QXJ0aWZhY3QxNTMzMTUyMjQ3OA==",
+        "name": "Pinkha-Current-Any-Swift-22-3aa3203e54e2c3d554582a74abdc25bbbdb7dc51-46314976636-1",
+        "size_in_bytes": 885,
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15331522478",
+        "archive_download_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15331522478/zip",
+        "expired": false,
+        "digest": "sha256:7344bf62e90ac1b16ca95bcc684cf94a1abe344b081fb16340fa2fe72437d318",
+        "created_at": "2026-11-29T21:57:39Z",
+        "updated_at": "2026-11-29T21:57:39Z",
+        "expires_at": "2026-12-13T21:57:37Z",
+        "workflow_run": {
+          "id": 46314976636,
+          "repository_id": 1289863025,
+          "head_repository_id": 1289863025,
+          "head_branch": "codex/chatgpt-wave3-current-any-swift-acceptance-20261129",
+          "head_sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51"
+        }
+      }
+    ]
+  },
+  "originalRunProvider": {
+    "id": 46314976636,
+    "name": "Pinkha current-any-swift22 · 3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+    "node_id": "WFR_kwLOTOG_cc8AAAAKyJZ1fA",
+    "head_branch": "codex/chatgpt-wave3-current-any-swift-acceptance-20261129",
+    "head_sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+    "path": ".github/workflows/torah-inspector-ipados27.yml",
+    "display_title": "Pinkha current-any-swift22 · 3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+    "run_number": 401,
+    "event": "workflow_dispatch",
+    "status": "completed",
+    "conclusion": "failure",
+    "workflow_id": 389936648,
+    "check_suite_id": 125282351937,
+    "check_suite_node_id": "CS_kwDOTOG_cc8AAAAdK2j7QQ",
+    "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/runs/46314976636",
+    "html_url": "https://github.com/davidpovarsky/anytype-swift/actions/runs/46314976636",
+    "pull_requests": [],
+    "created_at": "2026-11-29T21:57:01Z",
+    "updated_at": "2026-11-29T21:57:44Z",
+    "actor": {
+      "login": "davidpovarsky",
+      "id": 202663769,
+      "node_id": "U_kgDODBRnWQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/202663769?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/davidpovarsky",
+      "html_url": "https://github.com/davidpovarsky",
+      "followers_url": "https://api.github.com/users/davidpovarsky/followers",
+      "following_url": "https://api.github.com/users/davidpovarsky/following{/other_user}",
+      "gists_url": "https://api.github.com/users/davidpovarsky/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/davidpovarsky/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/davidpovarsky/subscriptions",
+      "organizations_url": "https://api.github.com/users/davidpovarsky/orgs",
+      "repos_url": "https://api.github.com/users/davidpovarsky/repos",
+      "events_url": "https://api.github.com/users/davidpovarsky/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/davidpovarsky/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "run_attempt": 1,
+    "referenced_workflows": [
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-sdk06-tests.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-related-read-authority.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-heart-runtime.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-native-derived.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-t2-native-operations.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-coherent-original-products.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-semantic-page-apple-consumer.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-t5-corrected-ui.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-sdk06-basename-probe.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-semantic-page-apple-runtime.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-t5-native-pagination.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-t5-attachment-runtime.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-t2-rpc-space-close.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-prepared-migration-apple.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-sdk06-original-native-continuation.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-any-native-ui-runner-continuation.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-t5-compatibility-pairs.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-sdk06-enumeration-probe.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-heart-authorized-read-runtime.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-t5-account-pairs.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-t5-r15-runtime.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-t5-signed-revocation.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-t2-native-rpc.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-t2-native-clients.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-ipa-only.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-heart-authorized-read-ios.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-native-diagnostics.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-full-acceptance.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-hanlin-journal-probe.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-sdk06-tagged-continuation.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-t2-account-rpc.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-semantic-anchor-native.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-coherent-heart-peers.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-t5-apple-pair.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-coherent-heart-apple.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-t5-r05-alias.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-coherent-heart-native.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-t5-native-attachment.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-prepared-inline-file-apple.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-any-native-ui-original-products.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-t5-coverage-proof.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-semantic-page-apple-mounted.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-native-ipa-fast.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-t2-account-lifecycle.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-t2-rpc-lifecycle-races.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-authorized-operation-read-packages.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-semantic-page-startup-warning.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-any-native-ui-transition-candidate.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-simulator-ui27.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      },
+      {
+        "path": "davidpovarsky/anytype-swift/.github/workflows/pinkha-heart-dependencies.yml@3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+        "ref": "refs/heads/codex/chatgpt-wave3-current-any-swift-acceptance-20261129"
+      }
+    ],
+    "run_started_at": "2026-11-29T21:57:01Z",
+    "triggering_actor": {
+      "login": "davidpovarsky",
+      "id": 202663769,
+      "node_id": "U_kgDODBRnWQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/202663769?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/davidpovarsky",
+      "html_url": "https://github.com/davidpovarsky",
+      "followers_url": "https://api.github.com/users/davidpovarsky/followers",
+      "following_url": "https://api.github.com/users/davidpovarsky/following{/other_user}",
+      "gists_url": "https://api.github.com/users/davidpovarsky/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/davidpovarsky/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/davidpovarsky/subscriptions",
+      "organizations_url": "https://api.github.com/users/davidpovarsky/orgs",
+      "repos_url": "https://api.github.com/users/davidpovarsky/repos",
+      "events_url": "https://api.github.com/users/davidpovarsky/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/davidpovarsky/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "jobs_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/runs/46314976636/jobs",
+    "logs_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/runs/46314976636/logs",
+    "check_suite_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/check-suites/125282351937",
+    "artifacts_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/runs/46314976636/artifacts",
+    "cancel_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/runs/46314976636/cancel",
+    "rerun_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/runs/46314976636/rerun",
+    "previous_attempt_url": null,
+    "workflow_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/workflows/389936648",
+    "head_commit": {
+      "id": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+      "tree_id": "a5b10a9e93d19cf79e20988557fb78166b626deb",
+      "message": "Fix Host test construction and continue nine current Swift methods\n\nAdd the two missing try expressions in the existing throwing fixture. Preserve and authenticate the complete failed a14 run, requalify its 13 original MiniApps passes against exact current source, SDK, runtime and resolved dependencies, then execute only the nine remaining methods. Keep fresh and reused counts distinct and retain every existing acceptance and process closure gate.",
+      "timestamp": "2026-11-29T21:56:15Z",
+      "author": {
+        "name": "davidpovarsky",
+        "email": "davidpovarski1@gmail.com"
+      },
+      "committer": {
+        "name": "davidpovarsky",
+        "email": "davidpovarski1@gmail.com"
+      }
+    },
+    "repository": {
+      "id": 1289863025,
+      "node_id": "R_kgDOTOG_cQ",
+      "name": "anytype-swift",
+      "full_name": "davidpovarsky/anytype-swift",
+      "private": false,
+      "owner": {
+        "login": "davidpovarsky",
+        "id": 202663769,
+        "node_id": "U_kgDODBRnWQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/202663769?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/davidpovarsky",
+        "html_url": "https://github.com/davidpovarsky",
+        "followers_url": "https://api.github.com/users/davidpovarsky/followers",
+        "following_url": "https://api.github.com/users/davidpovarsky/following{/other_user}",
+        "gists_url": "https://api.github.com/users/davidpovarsky/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/davidpovarsky/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/davidpovarsky/subscriptions",
+        "organizations_url": "https://api.github.com/users/davidpovarsky/orgs",
+        "repos_url": "https://api.github.com/users/davidpovarsky/repos",
+        "events_url": "https://api.github.com/users/davidpovarsky/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/davidpovarsky/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/davidpovarsky/anytype-swift",
+      "description": "Official Anytype client for iOS",
+      "fork": true,
+      "url": "https://api.github.com/repos/davidpovarsky/anytype-swift",
+      "forks_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/forks",
+      "keys_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/teams",
+      "hooks_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/hooks",
+      "issue_events_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/events",
+      "assignees_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/tags",
+      "blobs_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/languages",
+      "stargazers_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/stargazers",
+      "contributors_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/contributors",
+      "subscribers_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/subscribers",
+      "subscription_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/subscription",
+      "commits_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/merges",
+      "archive_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/downloads",
+      "issues_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/labels{/name}",
+      "releases_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/deployments"
+    },
+    "head_repository": {
+      "id": 1289863025,
+      "node_id": "R_kgDOTOG_cQ",
+      "name": "anytype-swift",
+      "full_name": "davidpovarsky/anytype-swift",
+      "private": false,
+      "owner": {
+        "login": "davidpovarsky",
+        "id": 202663769,
+        "node_id": "U_kgDODBRnWQ",
+        "avatar_url": "https://avatars.githubusercontent.com/u/202663769?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/davidpovarsky",
+        "html_url": "https://github.com/davidpovarsky",
+        "followers_url": "https://api.github.com/users/davidpovarsky/followers",
+        "following_url": "https://api.github.com/users/davidpovarsky/following{/other_user}",
+        "gists_url": "https://api.github.com/users/davidpovarsky/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/davidpovarsky/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/davidpovarsky/subscriptions",
+        "organizations_url": "https://api.github.com/users/davidpovarsky/orgs",
+        "repos_url": "https://api.github.com/users/davidpovarsky/repos",
+        "events_url": "https://api.github.com/users/davidpovarsky/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/davidpovarsky/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/davidpovarsky/anytype-swift",
+      "description": "Official Anytype client for iOS",
+      "fork": true,
+      "url": "https://api.github.com/repos/davidpovarsky/anytype-swift",
+      "forks_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/forks",
+      "keys_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/teams",
+      "hooks_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/hooks",
+      "issue_events_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/events",
+      "assignees_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/tags",
+      "blobs_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/languages",
+      "stargazers_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/stargazers",
+      "contributors_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/contributors",
+      "subscribers_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/subscribers",
+      "subscription_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/subscription",
+      "commits_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/merges",
+      "archive_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/downloads",
+      "issues_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/labels{/name}",
+      "releases_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/deployments"
+    }
+  },
+  "originalJobProvider": {
+    "id": 141509705006,
+    "run_id": 46314976636,
+    "workflow_name": "Pinkha current-any-swift22 · 3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+    "head_branch": "codex/chatgpt-wave3-current-any-swift-acceptance-20261129",
+    "run_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/runs/46314976636",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOTOG_cc8AAAAg8qK9Lg",
+    "head_sha": "3aa3203e54e2c3d554582a74abdc25bbbdb7dc51",
+    "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/jobs/141509705006",
+    "html_url": "https://github.com/davidpovarsky/anytype-swift/actions/runs/46314976636/job/141509705006",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-11-29T21:57:03Z",
+    "started_at": "2026-11-29T21:57:06Z",
+    "completed_at": "2026-11-29T21:57:44Z",
+    "name": "current-any-swift22",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-11-29T21:57:07Z",
+        "completed_at": "2026-11-29T21:57:08Z"
+      },
+      {
+        "name": "Checkout the exact reviewed Anytype source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-11-29T21:57:08Z",
+        "completed_at": "2026-11-29T21:57:31Z"
+      },
+      {
+        "name": "Checkout the exact current original Hanlin inputs",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-11-29T21:57:31Z",
+        "completed_at": "2026-11-29T21:57:36Z"
+      },
+      {
+        "name": "Select the original native ARM64 Python contract",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-11-29T21:57:36Z",
+        "completed_at": "2026-11-29T21:57:36Z"
+      },
+      {
+        "name": "Resolve exact inputs and run only the current 22 package methods",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 5,
+        "started_at": "2026-11-29T21:57:36Z",
+        "completed_at": "2026-11-29T21:57:36Z"
+      },
+      {
+        "name": "Preserve complete original source, resolve, test and closure evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-11-29T21:57:36Z",
+        "completed_at": "2026-11-29T21:57:38Z"
+      },
+      {
+        "name": "Post Select the original native ARM64 Python contract",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 10,
+        "started_at": "2026-11-29T21:57:38Z",
+        "completed_at": "2026-11-29T21:57:38Z"
+      },
+      {
+        "name": "Post Checkout the exact current original Hanlin inputs",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-11-29T21:57:38Z",
+        "completed_at": "2026-11-29T21:57:39Z"
+      },
+      {
+        "name": "Post Checkout the exact reviewed Anytype source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-11-29T21:57:39Z",
+        "completed_at": "2026-11-29T21:57:39Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13,
+        "started_at": "2026-11-29T21:57:39Z",
+        "completed_at": "2026-11-29T21:57:40Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/check-runs/141509705006",
+    "labels": [
+      "xcode-27"
+    ],
+    "runner_id": 1000027589,
+    "runner_name": "GitHub Actions 1000027589",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  },
+  "originals": [
+    {
+      "name": "artifact.original.zip",
+      "bytes": 885,
+      "sha256": "7344bf62e90ac1b16ca95bcc684cf94a1abe344b081fb16340fa2fe72437d318",
+      "gitBlob": "a105dfb935d1ea5a0ca4e91ff5b598502bf1de67",
+      "wholeReadback": true
+    },
+    {
+      "name": "receipt.original.json",
+      "bytes": 1516,
+      "sha256": "63755ac803f6305bba822d5c1b3bac87accf5cab388cd6845c554318828f706b",
+      "gitBlob": "4a2d7963266a9f07d3b8debec71f9c14adcb96ec",
+      "wholeReadback": true
+    },
+    {
+      "name": "job-141509705006.decoded.log",
+      "bytes": 41818,
+      "sha256": "9bcb821a4ac684365bf10673f5418ec27ba27d8d4026dc39830e267c8223ef95",
+      "gitBlob": "15e6c7afeb3b317409ab8258c3add756dc3cde51",
+      "wholeReadback": true
+    }
+  ],
+  "originalArtifactBinaryReadback": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"interpreter\":\"python3\",\"sudo\":false,\"cwd\":null,\"cleanup\":true,\"command\":[\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_1dabcd3d86264edcacb73ed584b61ab4/readback_3aa_failure_archive.py\"],\"output\":\"{\\\"phase\\\": \\\"ADMISSION\\\", \\\"freeBytes\\\": 3642880000, \\\"required\\\": 673185792}\\n{\\\"schema\\\": \\\"pinkha-original-git-binary-readback-v1\\\", \\\"status\\\": \\\"PASS\\\", \\\"argv\\\": [\\\"/usr/sbin/runuser\\\", \\\"-u\\\", \\\"ubuntu\\\", \\\"--\\\", \\\"/usr/local/bin/gh\\\", \\\"api\\\", \\\"repos/davidpovarsky/anytype-swift/git/blobs/a105dfb935d1ea5a0ca4e91ff5b598502bf1de67\\\"], \\\"cleanupErrors\\\": [], \\\"termination\\\": [], \\\"networkCap\\\": 1048576, \\\"seconds\\\": 30, \\\"ownerSHA256\\\": \\\"73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a\\\", \\\"control\\\": {\\\"path\\\": \\\"/var/lib/pinkha-any-swift9-3aa-failure-intake-20261129-1/git-readback-control.original.json\\\", \\\"bytes\\\": 4534, \\\"sha256\\\": \\\"f03e1dc7557865bc16590f49a32fda9cc5834b201b71cd1bd73f76fc2fc4e65f\\\"}, \\\"pid\\\": 1813074, \\\"pgid\\\": 1813074, \\\"start\\\": {\\\"path\\\": \\\"/var/lib/pinkha-any-swift9-3aa-failure-intake-20261129-1/git-readback-start.original.json\\\", \\\"bytes\\\": 611, \\\"sha256\\\": \\\"91784ea0e54c3b16a8567ef7fe0d0024c7a6232a057220cf0a2ca1ddf04a542a\\\"}, \\\"exitCode\\\": 0, \\\"group\\\": {\\\"status\\\": \\\"ABSENT_ESRCH\\\", \\\"present\\\": false, \\\"observations\\\": [{\\\"at\\\": 1795990033.7142928, \\\"status\\\": \\\"ABSENT_ESRCH\\\"}]}, \\\"bytes\\\": 885, \\\"sha256\\\": \\\"7344bf62e90ac1b16ca95bcc684cf94a1abe344b081fb16340fa2fe72437d318\\\", \\\"gitBlob\\\": \\\"a105dfb935d1ea5a0ca4e91ff5b598502bf1de67\\\", \\\"wholeOriginalArchiveEqual\\\": true, \\\"durationSeconds\\\": 0.3632644573226571, \\\"stdoutBytes\\\": 1512, \\\"stdoutSHA256\\\": \\\"f9d3a7dc6156a813eca389b6c076fba1d097b6f1c4fc6dbe3e4c99c25ac4cdb0\\\", \\\"stderrBytes\\\": 0, \\\"stderrSHA256\\\": \\\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\\\", \\\"stderrOriginal\\\": \\\"\\\", \\\"receipt\\\": {\\\"path\\\": \\\"/var/lib/pinkha-any-swift9-3aa-failure-intake-20261129-1/git-archive-readback.original.json\\\", \\\"bytes\\\": 1368, \\\"sha256\\\": \\\"d22c36c1d134763569566424f7e8a7a3ecd1988f42e8a4d6d88cb51660767e7f\\\"}}\",\"duration\":0.45,\"returncode\":0}"
+      }
+    ],
+    "structuredContent": {
+      "ok": true,
+      "interpreter": "python3",
+      "sudo": false,
+      "cwd": null,
+      "cleanup": true,
+      "command": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_1dabcd3d86264edcacb73ed584b61ab4/readback_3aa_failure_archive.py"
+      ],
+      "output": "{\"phase\": \"ADMISSION\", \"freeBytes\": 3642880000, \"required\": 673185792}\n{\"schema\": \"pinkha-original-git-binary-readback-v1\", \"status\": \"PASS\", \"argv\": [\"/usr/sbin/runuser\", \"-u\", \"ubuntu\", \"--\", \"/usr/local/bin/gh\", \"api\", \"repos/davidpovarsky/anytype-swift/git/blobs/a105dfb935d1ea5a0ca4e91ff5b598502bf1de67\"], \"cleanupErrors\": [], \"termination\": [], \"networkCap\": 1048576, \"seconds\": 30, \"ownerSHA256\": \"73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a\", \"control\": {\"path\": \"/var/lib/pinkha-any-swift9-3aa-failure-intake-20261129-1/git-readback-control.original.json\", \"bytes\": 4534, \"sha256\": \"f03e1dc7557865bc16590f49a32fda9cc5834b201b71cd1bd73f76fc2fc4e65f\"}, \"pid\": 1813074, \"pgid\": 1813074, \"start\": {\"path\": \"/var/lib/pinkha-any-swift9-3aa-failure-intake-20261129-1/git-readback-start.original.json\", \"bytes\": 611, \"sha256\": \"91784ea0e54c3b16a8567ef7fe0d0024c7a6232a057220cf0a2ca1ddf04a542a\"}, \"exitCode\": 0, \"group\": {\"status\": \"ABSENT_ESRCH\", \"present\": false, \"observations\": [{\"at\": 1795990033.7142928, \"status\": \"ABSENT_ESRCH\"}]}, \"bytes\": 885, \"sha256\": \"7344bf62e90ac1b16ca95bcc684cf94a1abe344b081fb16340fa2fe72437d318\", \"gitBlob\": \"a105dfb935d1ea5a0ca4e91ff5b598502bf1de67\", \"wholeOriginalArchiveEqual\": true, \"durationSeconds\": 0.3632644573226571, \"stdoutBytes\": 1512, \"stdoutSHA256\": \"f9d3a7dc6156a813eca389b6c076fba1d097b6f1c4fc6dbe3e4c99c25ac4cdb0\", \"stderrBytes\": 0, \"stderrSHA256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"stderrOriginal\": \"\", \"receipt\": {\"path\": \"/var/lib/pinkha-any-swift9-3aa-failure-intake-20261129-1/git-archive-readback.original.json\", \"bytes\": 1368, \"sha256\": \"d22c36c1d134763569566424f7e8a7a3ecd1988f42e8a4d6d88cb51660767e7f\"}}",
+      "duration": 0.45,
+      "returncode": 0
+    },
+    "isError": false
+  },
+  "intakeProvider": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"interpreter\":\"python3\",\"sudo\":false,\"cwd\":null,\"cleanup\":true,\"command\":[\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_6f36d5b787084a8a8d5563b0c8b8ba37/intake_swift9_3aa_original.py\"],\"output\":\"{\\\"phase\\\": \\\"ADMISSION\\\", \\\"freeBytes\\\": 3643703296, \\\"minimum\\\": 673185792}\\n{\\\"memberCount\\\":1,\\\"wholeInflatedBytes\\\":1516,\\\"originalReceiptMembers\\\":[{\\\"path\\\":\\\"receipt.original.json\\\",\\\"bytes\\\":1516,\\\"sha256\\\":\\\"63755ac803f6305bba822d5c1b3bac87accf5cab388cd6845c554318828f706b\\\",\\\"crc32\\\":2124028812,\\\"externalAttr\\\":2172649504}]}\\n{\\\"receipt\\\": {\\\"path\\\": \\\"/var/lib/pinkha-any-swift9-3aa-failure-intake-20261129-1/receipt.original.json\\\", \\\"bytes\\\": 2161, \\\"sha256\\\": \\\"c49298e13cc7eaaa2d2b16989d3222e03ce6dbba8f49f86f81959f3681b9e716\\\"}, \\\"status\\\": \\\"PASS\\\", \\\"error\\\": null, \\\"durationSeconds\\\": 1.1303156521171331, \\\"group\\\": {\\\"status\\\": \\\"ABSENT_ESRCH\\\", \\\"present\\\": false, \\\"observations\\\": [{\\\"at\\\": 1795989949.2781794, \\\"status\\\": \\\"ABSENT_ESRCH\\\"}]}, \\\"ownedAllocated\\\": 155648}\",\"duration\":1.21,\"returncode\":0}"
+      }
+    ],
+    "structuredContent": {
+      "ok": true,
+      "interpreter": "python3",
+      "sudo": false,
+      "cwd": null,
+      "cleanup": true,
+      "command": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_6f36d5b787084a8a8d5563b0c8b8ba37/intake_swift9_3aa_original.py"
+      ],
+      "output": "{\"phase\": \"ADMISSION\", \"freeBytes\": 3643703296, \"minimum\": 673185792}\n{\"memberCount\":1,\"wholeInflatedBytes\":1516,\"originalReceiptMembers\":[{\"path\":\"receipt.original.json\",\"bytes\":1516,\"sha256\":\"63755ac803f6305bba822d5c1b3bac87accf5cab388cd6845c554318828f706b\",\"crc32\":2124028812,\"externalAttr\":2172649504}]}\n{\"receipt\": {\"path\": \"/var/lib/pinkha-any-swift9-3aa-failure-intake-20261129-1/receipt.original.json\", \"bytes\": 2161, \"sha256\": \"c49298e13cc7eaaa2d2b16989d3222e03ce6dbba8f49f86f81959f3681b9e716\"}, \"status\": \"PASS\", \"error\": null, \"durationSeconds\": 1.1303156521171331, \"group\": {\"status\": \"ABSENT_ESRCH\", \"present\": false, \"observations\": [{\"at\": 1795989949.2781794, \"status\": \"ABSENT_ESRCH\"}]}, \"ownedAllocated\": 155648}",
+      "duration": 1.21,
+      "returncode": 0
+    },
+    "isError": false
+  },
+  "rootDecision": "Keep exact caller guard and input contract unchanged. Root will correct only invocation ref to the exact admitted final branch at an independently verified evidence-only descendant with identical current source inputs."
+}

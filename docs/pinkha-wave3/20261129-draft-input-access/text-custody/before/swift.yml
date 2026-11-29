@@ -1,0 +1,86 @@
+name: Pinkha Current Original Swift
+
+on:
+  push:
+    branches: [codex/chatgpt-wave15-final-20261125]
+    paths: [Tools/AnyEngineValidation/w3_current_swift_generation_hosted_20261129/request.json]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pinkha-current-original-swift-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  current-swift:
+    runs-on: xcode-27
+    timeout-minutes: 360
+    steps:
+      - name: Checkout exact Root-bound source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 64
+      - name: Select original Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Run original source materialization and Swift generation once
+        id: current
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SWIFT_REQUEST: ${{ github.workspace }}/Tools/AnyEngineValidation/w3_current_swift_generation_hosted_20261129/request.json
+        run: |
+          REQUEST_SHA="$(python3 -I -c 'import hashlib,os,pathlib; p=pathlib.Path(os.environ["SWIFT_REQUEST"]); print(hashlib.sha256(p.read_bytes()).hexdigest())')"
+          python3 -I Tools/AnyEngineValidation/w3_current_swift_generation_hosted_20261129/hosted_swift_job.py --request "$SWIFT_REQUEST" --request-sha "$REQUEST_SHA"
+      - name: Retain every original phase and terminal
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pinkha-current-original-swift-owner-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/stage
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/*/evidence
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/*/original-collection
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/*/phase-closure.json
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/*/preparation-products.json
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/*/assembly-products.json
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/*/framework-files.json
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/job-receipt.json
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/job-failure.json
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/job.original.py
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/request.original.json
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/native-source-map.original.json
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/context.json
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/binding.json
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/owner
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/controls
+          if-no-files-found: error
+          retention-days: 14
+          include-hidden-files: true
+      - name: Retain genuine Swift source and every original command
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pinkha-current-original-swift-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/swift-controls
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/swift-generation.plan.json
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/inputs/swift23/publication-inputs.json
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/inputs/swift23/relocation-contract.json
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/inputs/swift23/source-inputs.json
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/inputs/swift23/records
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/swift-generation/*.json
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/swift-generation/*.rsp
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/swift-generation/commands
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/swift-generation/before-current
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/swift-generation/candidate-heart
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/swift-generation/candidate-swift/Makefile
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/swift-generation/candidate-swift/Modules
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/swift-generation/candidate-swift/Dependencies/Middleware
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/swift-generation/relocated-inputs/whole-heart-map.json
+            ${{ runner.temp }}/pinkha-current-native-*-${{ github.run_id }}-${{ github.run_attempt }}/phases/swift-generation/relocated-inputs/accepted-tools/source-custody.original.json
+          if-no-files-found: error
+          retention-days: 14
+          include-hidden-files: true

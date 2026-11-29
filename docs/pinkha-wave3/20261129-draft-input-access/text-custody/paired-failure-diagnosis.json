@@ -1,0 +1,143 @@
+{
+  "actionsPerformed": {
+    "all48MemberHashesVerified": "Both complete48-member ZIPs whole-hashed;96members total",
+    "appleCalls": 0,
+    "liveSwiftQueries": "Only after Root reported terminal and assigned sole failure intake",
+    "nativeCompiles": 0,
+    "oneArtifactDownload": 2,
+    "oneArtifactListing": 2,
+    "ownedIntakeGroupsClosed": true,
+    "sourceFilesModified": 0,
+    "workflowMutations": 0
+  },
+  "archive": {
+    "artifactId": 15331375116,
+    "bytes": 206350,
+    "expandedBytes": 717229,
+    "members": 48,
+    "path": "/var/lib/pinkha-current-native-run-46310358631-20261129-1/evidence.original.zip",
+    "sha256": "8db2581d111dd4f48d8c07b222a0dc021367ef7be2222a76f54cbb84f5ce05f8"
+  },
+  "closedOriginals": {
+    "allGroupsClosed": true,
+    "allPass": true,
+    "completedPhases": [],
+    "freeInitial": 46624075776,
+    "freeTerminal": 46616657920,
+    "sdkBuild": "24A430",
+    "sdkVersion": "27.0",
+    "stagingCommandCount": 8,
+    "startedNativePhase": null,
+    "xcode": "Xcode 27.0\nBuild version 27A266a\n"
+  },
+  "documentedPermissionHypothesis": {
+    "alternativesNotExcluded": [
+      "redirect/CDN denial",
+      "another server-side access condition"
+    ],
+    "assetStatus": "Both exact primary release records are draft:true: native462664004 with6exact assets including809872854; Swift462644768 with exact accepted tool asset809856040.",
+    "observedTokenPermissions": "Contents: read; Metadata: read (literal job setup log)",
+    "rootSelectedCorrection": "Add contents:write only at each current-native/current-swift job. Keep private draft releases, current credentials, controllers, all source hashes/limits, and distinct request/concurrency scopes unchanged.",
+    "sources": [
+      {
+        "claim": "Draft release listings require push access.",
+        "url": "https://docs.github.com/en/rest/releases/releases#list-releases"
+      },
+      {
+        "claim": "Normal release asset GET requires Contents read; response supports200or302.",
+        "url": "https://docs.github.com/en/rest/releases/assets#get-a-release-asset"
+      }
+    ],
+    "status": "SUPPORTED_HYPOTHESIS_NOT_SERVER_BODY_PROVEN"
+  },
+  "firstAssetInference": {
+    "artifact": {
+      "bytes": 26130845,
+      "sha256": "c70592e4ae160cbb5cb8eda3cb1caed08f727476a5c9fac7c207593cd9315830",
+      "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/releases/assets/809872854"
+    },
+    "evidence": [
+      "literal request preserves baseArchive as first assets insertion",
+      "job.original.py iterates request['assets'].items() in order",
+      "no successful role-download JSON exists among complete48-member original artifact",
+      "traceback ends at first main download_artifact call before phase construction"
+    ],
+    "notRecorded": [
+      "HTTP response body",
+      "HTTP response headers",
+      "failing response URL/origin",
+      "ACTIVE_URL role in terminal"
+    ],
+    "qualification": "The failed call is the first baseArchive download. The exact denied HTTP hop and server reason were not retained, so draft permission causation is an inference, not an observed response body.",
+    "relativePath": "source/native-source.tar.gz",
+    "role": "baseArchive"
+  },
+  "originalsIndex": {
+    "bytes": 18162,
+    "path": "/var/lib/pinkha-current-native-run-46310358631-20261129-1/originals-source-index.json",
+    "sha256": "8fd2e4da1c59ef85367007ab1ab1896185da1dc96b28dc2c59adf0845e8683bd"
+  },
+  "primaryFailure": {
+    "message": "HTTP Error 403: Forbidden",
+    "type": "HTTPError"
+  },
+  "run": {
+    "attempt": 1,
+    "id": 46310358631,
+    "jobId": 141495123441,
+    "source": "5aadf7579b23dfe76c54c717205879aceebe97ba"
+  },
+  "schema": "pinkha-current-native-original-HTTP403-diagnosis-v1",
+  "sharedSwift": {
+    "actualFailure": {
+      "allGroupsClosed": true,
+      "archive": {
+        "bytes": 210437,
+        "encoding": "base64",
+        "gitBlob": "6a100b1dc8daaf9d56118ea14b6ea53defb98782",
+        "mode": "100644",
+        "originalPath": "/var/lib/pinkha-current-swift-run-46313958656-20261129-1/evidence.original.zip",
+        "path": "originals/swift/evidence.original.zip",
+        "sha256": "ef5982d8fdca03987c367c202cbdcae01fbd5ab03db5d1f07ebadab5f7215cd6"
+      },
+      "artifactId": 15330824197,
+      "attempt": 1,
+      "closedCommands": 8,
+      "completedPhases": [],
+      "failure": {
+        "message": "HTTP Error 403: Forbidden",
+        "type": "HTTPError"
+      },
+      "initialFreeBytes": 46604279808,
+      "jobId": 141506439071,
+      "originalIndex": {
+        "bytes": 18111,
+        "path": "/var/lib/pinkha-current-swift-run-46313958656-20261129-1/originals-source-index.json",
+        "sha256": "b63ee6639d603161b7231ecf8dd6a9a2b0c0b4e93da2d1357cfd91fb1d7f012c"
+      },
+      "runId": 46313958656,
+      "secondaryArtifactStep": "No files were found because Swift generation staging never started.",
+      "source": "acfa136b0f681f91f0fdf59990b4f50599031e08",
+      "startedNativePhase": null,
+      "terminalFreeBytes": 46591488000
+    },
+    "hostedObservationMade": true,
+    "impact": "Actual Swift terminal confirms the same first-source-asset HTTP403; no generator or compiler began.",
+    "job": {
+      "gitBlob": "688ddb64c3a41399a082522762345d4ffea0d573",
+      "sha256": "1f5322a6bcefe302387a30aeb544d5bdf05455ce6c659cfb52606dad76157e93"
+    },
+    "request": {
+      "gitBlob": "44f60121e6de9ab3d057b5117461be183bb05909",
+      "sha256": "baf17a10874d8524dad00d9982de52bc76ab2f166e4f119638432372860a7c7a"
+    },
+    "sameContentsRead": true,
+    "sameFirstAsset": true,
+    "source": "acfa136b0f681f91f0fdf59990b4f50599031e08",
+    "workflow": {
+      "gitBlob": "100b118557452e1072b70ca59d1f20f095724975",
+      "sha256": "32e5696d375c5afd041f71a65f1bc9336621b24acd76c570a8b96d409fba572e"
+    }
+  },
+  "status": "ACTUAL_PAIRED_NATIVE_AND_SWIFT_FIRST_ASSET_HTTP403_WITH_ROOT_SELECTED_PERMISSION_SOURCE_FIX"
+}
