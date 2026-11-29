@@ -1,0 +1,58 @@
+{
+  "schema": "pinkha-native56-mounted-root-adoption-interface-v1",
+  "status": "SOURCE_INTERFACE_NO_RUNTIME_GRANT",
+  "assignment": {
+    "gitBlob": "c8a0d80c9649cd9372d9f5dd1909d6bed3d2987a",
+    "bytes": 15578,
+    "sha256": "9bab4f4b093a72709e895deb39daebc42d0a81b3b477cff11e28463a883ae585"
+  },
+  "cleanupAddendum": {
+    "gitBlob": "3fd68371e7f9a25087ffdb168870fde22a32a6e7",
+    "bytes": 2287,
+    "sha256": "eebb42983865502cbb4c335e5a0209ecff8c50601cfe4cc91502803bccd84172"
+  },
+  "namespaceReturn": {
+    "member": "rootBinding",
+    "containedIn": "verify() and any install() report returning that verification",
+    "exactKeys": [
+      "schema",
+      "mountNamespace",
+      "root"
+    ],
+    "schema": "pinkha-native56-mounted-root-binding-v1",
+    "mountNamespace": "Exactly two canonical nonnegative decimal strings from actual current os.stat('/proc/self/ns/mnt'): st_dev and st_ino.",
+    "root": {
+      "exactKeys": [
+        "path",
+        "metadata11",
+        "mountReadOnly",
+        "mountNoatime"
+      ],
+      "path": "/",
+      "metadata11": "Eleven canonical decimal strings from the final reopened actual mounted root FD; equal to actual final no-follow named root.",
+      "mountReadOnly": false,
+      "mountNoatime": true
+    },
+    "provenance": "Derive from the component's existing final mounted-path FD/name/mountinfo/statvfs observations. Never copy from the request or fabricate expected inode/timestamps; no extra method, FD or read allowance."
+  },
+  "resourceMethod": {
+    "signature": "adopt_mounted_root(fresh_root_fd, namespace_root_binding)",
+    "frequency": "Exactly once after actual private namespace/source-stage completion and before constructing public/osuser current-input readers or any original child launch.",
+    "checks": [
+      "Resource phase OWNED, source_stage_completed true, no prior root binding, no current/completed osuser action, no native started/result receipt.",
+      "Closed nested schema above, actual current mount-namespace device/inode equal receipt.",
+      "Fresh FD differs from every existing borrowed and owned resource FD; noninheritable O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_NOATIME.",
+      "Old borrowed root, fresh mounted root and current no-follow '/' name are exactly the same canonical full11 and original recorded root metadata.",
+      "Fresh fstatvfs has ST_NOATIME and does not have ST_RDONLY. O_RDONLY refers to descriptor access; the containing root mount remains writable according to the explicit namespace policy.",
+      "All original resource admission/census/budget/deadline/output/cache/counter state remains unchanged."
+    ],
+    "ownership": "The namespace component owns the fresh FD; resource only borrows it. The aggregate retains and later closes its old root FD separately. Neither descriptor is closed, duplicated or transplanted by this method. All dictionary/set/receipt values are prepared before a signal-masked state replacement. Both closure obligations are explicit in the returned observation.",
+    "result": "Owned plain JSON with old/new metadata, namespace binding and owner obligations; no source/GNU/release/runtime acceptance."
+  },
+  "effects": {
+    "sourceOnly": true,
+    "hostCalls": 0,
+    "parse": 0,
+    "nativeEvents": 0
+  }
+}

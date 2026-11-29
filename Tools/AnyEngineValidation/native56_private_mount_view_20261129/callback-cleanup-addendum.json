@@ -1,0 +1,48 @@
+{
+  "schema": "pinkha-native56-private-mount-assignment-cleanup-addendum-v1",
+  "status": "SOURCE_INTERFACE_CLARIFICATION_NO_LIMIT_OR_SCOPE_CHANGE",
+  "assignment": {
+    "gitBlob": "c8a0d80c9649cd9372d9f5dd1909d6bed3d2987a",
+    "bytes": 15578,
+    "sha256": "9bab4f4b093a72709e895deb39daebc42d0a81b3b477cff11e28463a883ae585"
+  },
+  "changes": [
+    {
+      "field": "api.callbacks",
+      "clarification": "deadline() and checkpoint() are zero-argument owner callbacks returning None on success and raising on refusal. The aggregate wraps a resource method that returns a report so the callback itself returns None. Setup has a separate fixed ten-second stopwatch inside the unchanged original deadline; no alarm or setrlimit is installed."
+    },
+    {
+      "field": "bounds.allObservedSyscalls",
+      "clarification": "Every normal observation, open, read and mount operation is prospectively work-guarded. After a sticky work/resource/deadline refusal, emergency descriptor cleanup cannot depend on re-entering that already-failed guard. It follows the explicitly bounded signal-masked close/uncertain-custody path from corrected public reader4b790, with at most24 owned/uncertain records, no new open/read/mount or unmount, no retry after a successful close and no descriptor-number reuse inside cleanup. All exceptions are recorded, failure remains sticky, and no success is emitted if custody is unresolved."
+    }
+  ],
+  "unchanged": {
+    "maximumOwnedDescriptors": 24,
+    "maximumCheckedOperations": 65536,
+    "setupWallSeconds": 10,
+    "maximumMountCalls": 15,
+    "onePrivateMountNamespace": true,
+    "exactTenRoots": true,
+    "originalMainAndFinalDeadlines": true,
+    "sourceAndResourceAdmissionGates": true,
+    "noNamespaceRestoration": true,
+    "noF9OrChild": true
+  },
+  "sourceBasis": {
+    "publicReader": {
+      "gitBlob": "4b7902261d7b703eaeb5698975e13f4abc6685c7",
+      "bytes": 60504,
+      "sha256": "93152e8469555ae344fd935957cf26b41cb283264d58792286e34b395d3d9338"
+    },
+    "sourcePeer": {
+      "gitBlob": "9a9dd1a11796f7c182de1a71a4b24c9ee1070cd2",
+      "bytes": 6897,
+      "sha256": "aef0c42bcdef77b0c0ee1e3b3689aa9956e05ed910da74e68d4257154ff0540c"
+    }
+  },
+  "execution": {
+    "hostCalls": 0,
+    "parse": 0,
+    "nativeEvents": 0
+  }
+}

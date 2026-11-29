@@ -1,0 +1,62 @@
+{
+  "schema": "pinkha-received-python-syntax-worker-root-peer-v1",
+  "status": "SOURCE_CLEAR_EXACT_BUNDLE_BINDING_REQUIRED_NO_EXECUTION_YET",
+  "worker": {
+    "gitBlob": "874e02a53fb558b6fdc506049cf06333cbbc2e9a",
+    "bytes": 12057,
+    "sha256": "42ebfbb804831f759df48e70841ad08bd11323e053ef3057e42b7689f9708781"
+  },
+  "contract": {
+    "gitBlob": "abf604c57f0a064354bb4d0850c70ca731cb33cd",
+    "bytes": 12238,
+    "sha256": "25551a0c9bbe9aa50f80a9546bf22041636206e343007e5b748fff9ed6126449"
+  },
+  "inverse": {
+    "fullForward": true,
+    "fullReverse": true,
+    "rules": 10,
+    "wholeBefore": {
+      "gitBlob": "fc70cbe2d32ea8f4385c59ec69c27604340afd26",
+      "bytes": 10975,
+      "sha256": "dbbd7e8350cd7e514466028d3e0c327b97335b1e8b2e516d19e28922c656f859"
+    },
+    "wholeAfter": {
+      "gitBlob": "874e02a53fb558b6fdc506049cf06333cbbc2e9a",
+      "bytes": 12057,
+      "sha256": "42ebfbb804831f759df48e70841ad08bd11323e053ef3057e42b7689f9708781"
+    }
+  },
+  "wholeSourceRead": true,
+  "findings": [],
+  "reviewed": [
+    "Closed1–16source/650KiB whole-byte manifest; full canonical Base64, UTF8, SHA256/Git verification of every source precedes first parse.",
+    "Each complete source goes only to ast.parse(mode='exec') once; no supplied-source exec/eval/import/bytecode request, no project path or command input.",
+    "Original8swork/10sabsolute and process-lifetimeCPU8s/AS256MiB/core0 tighten existing limits without raising them. Startup/provider CPU is explicitly counted as inherited lifetime, not a reset budget.",
+    "Exactly bounded warnings without emitted source text; real SyntaxError subclasses retain bounded message digest/positions. Every generic caught exception resets FAIL.",
+    "24KiB complete JSONstdout cap applies before one output. Final checkpoint/timer remain active; any original exit/timeout/truncation or incomplete final report prevents acceptance.",
+    "ru_maxrss remains original process-lifetime high-water in native units; no incremental/fresh-worker memory inference.",
+    "One literal BUNDLE=None replacement only, with complete forward/reverse and whole packet/worker publication, precedes any invocation. Exact source bodies—not host path lookup—are bound."
+  ],
+  "scope": {
+    "suppliedCodeExecution": false,
+    "providedModuleImports": false,
+    "bytecodeCompilation": false,
+    "sourceInstallation": false,
+    "compilerTests": false,
+    "behavioralOrEngineAcceptance": false,
+    "hostCallsByThisReview": 0
+  },
+  "laterOriginalAcceptance": "Require original normal provider exit0/error-null/nontruncated, complete single JSON PASS, whole bundle pin, all ordered source names/pins/count/bytes, actual parser and unchanged limit readbacks. Retain original tool/stdout before syntax-only qualification.",
+  "fixedPolicy": {
+    "sources": 16,
+    "aggregateSourceBytes": 665600,
+    "bundleBytes": 921600,
+    "stdoutBytes": 24576,
+    "workSeconds": 8,
+    "absoluteSeconds": 10,
+    "providerOuterSeconds": 15,
+    "CPUProcessLifetimeSeconds": 8,
+    "ASBytes": 268435456
+  },
+  "crossScope": "This bounded received-source analysis does not change or satisfy any GNU/native/Heart storage/compiler resource floor or admission."
+}

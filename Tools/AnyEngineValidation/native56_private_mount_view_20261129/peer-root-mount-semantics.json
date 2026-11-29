@@ -1,0 +1,200 @@
+{
+  "schema": "pinkha-root-native56-private-mount-semantics-peer-v1",
+  "status": "SOURCE_MOUNT_TOPOLOGY_AND_ROOT_BINDING_QUALIFIED_PENDING_SEPARATE_LIFECYCLE_AND_ACTUALS",
+  "source": {
+    "gitBlob": "3fc57379e74400127a243f55227a1e3d042be5c5",
+    "bytes": 55860,
+    "sha256": "2ccc54d6b26d95dbeb8fe265b4544f151fc845ae3929f3e731fe90ad1a646cdc"
+  },
+  "preservedPredecessor": {
+    "gitBlob": "10bb745852ce27ea310bb580e054f11c64a5ff6b",
+    "bytes": 55880,
+    "sha256": "b391902e36ddfe9449a096610fcfe9665f799ce5c028831342c620d0962c6e72"
+  },
+  "contract": {
+    "gitBlob": "be7ab90a7f474d07bef27da63b3a6b17b52ed171",
+    "bytes": 17537,
+    "sha256": "ec27033e724ab052a22655a5b262251aae7872562f95cfcd4d59902449f10114"
+  },
+  "contractCorrection": {
+    "gitBlob": "0aa848a27c8263b85b5ca1e8957d24aef9d5f006",
+    "bytes": 15482,
+    "sha256": "aa91f089e782bfe5f742b14fe8e98631bb24ed469ced1eaf27343938c1acf324"
+  },
+  "sourceMap": {
+    "gitBlob": "55d60a429a61f25cc551209f4098ed8f9c3896ce",
+    "bytes": 49654,
+    "sha256": "8ac63910fa36f371121e0bd52adc1a80f8b8c0ebd1504d01bd4fcd55770d201c"
+  },
+  "mechanical": {
+    "all54OriginalDefinitionPins": true,
+    "all108OriginalByteSpansContiguous": true,
+    "oldCompleteSourceBytes": 55880,
+    "currentCompleteSourceBytes": 55860,
+    "threeWholeHeartPureDonorsExact": true,
+    "originalThreeRuleDraftInverseClosed": true,
+    "twoRuleRootParentCorrectionWholeForwardReverse": true,
+    "onlyParserDefinitionChanged": true,
+    "other53DefinitionsExact": true
+  },
+  "reviewScope": {
+    "functions": [
+      "canonical_decimal",
+      "canonical_identity",
+      "metadata11",
+      "unescape_mount_field",
+      "below",
+      "expected_bind_root",
+      "mount_without_ids"
+    ],
+    "methods": [
+      "_prefixes",
+      "_fstat",
+      "_stat",
+      "_flags",
+      "_ancestor",
+      "_walk_directory",
+      "_observe_root",
+      "_namespaces",
+      "_mount_path",
+      "_parse_mountinfo",
+      "_mountinfo",
+      "_covering",
+      "_unique_mount",
+      "_initial_topology",
+      "_clone_key",
+      "_join_private_baseline",
+      "_assert_table",
+      "_noatime_options",
+      "_flag_word",
+      "_configure_libc",
+      "_unshare",
+      "_mount",
+      "_check_role",
+      "_noatime_containing",
+      "_bind_readonly",
+      "_verify_exports",
+      "_verify_impl",
+      "_table_evidence"
+    ],
+    "sharedCallOrderOnly": [
+      "__init__",
+      "install",
+      "borrow_roots",
+      "verify"
+    ]
+  },
+  "sourceFindings": [
+    {
+      "finding": "Global parent-ID positivity was too narrow for the already-defined distinguished root graph terminus.",
+      "disposition": "Corrected by exactly two literals: mount IDs stay positive; every parent remains canonical unsigned. A zero parent is possible only for the unique root because each nonroot must still reach a positive observed parent in the exact acyclic connected graph. Original10bb is retained; no real host failure is asserted.",
+      "primary": "https://man7.org/linux/man-pages/man7/mount_namespaces.7.html",
+      "actualObservedFailure": false
+    }
+  ],
+  "reviewedSemantics": {
+    "fixedRoles": "Exactly ten literal paths and their finite ancestor union; six readonly views and four writable roles. Initial actual full11/root-owner gates and complete no-follow walks remain; no arbitrary caller path/mount-flag input.",
+    "namespace": "One CLONE_NEWNS after real stage/resource state supplied by aggregate, with current parent credentials. Actual mount namespace must change; all nine other named namespaces remain exact. Recursive private propagation occurs once before any per-mount option change or self-bind. No saved namespace FD, setns, unmount, restore, child or signal to another process.",
+    "completeTopology": "Whole bounded mountinfo grammar and complete root-connected acyclic graph; namespace-clone IDs are joined by unique physical source/options signatures and every internal edge. Only the unique root's outside/self parent boundary can vary by clone representation. Thereafter every private row/ID/parent/source/superblock/option is exact except declared changes.",
+    "perMountPolicy": "Existing ROOT and DEV are changed only with bind-remount noatime preserving their writable state and every supported security flag. Each readonly target gets one nonrecursive self-bind and one bind-remount with ro/nosuid/nodev/noatime. Existing/no unexpected nested mounts refuse; executable GOROOT/usr never clear an inherited noexec restriction. Filesystem superblock option lists remain exact.",
+    "currentPhysicalProof": "All readonly target full11 identities remain original through mount operations. Every opened/named directory and lineage is joined before/open/after/final; O_RDONLY access is distinguished from readonly mount flags. Actual fstatvfs flags must match the complete mountinfo role. Four writable roles preserve owner5 without falsely freezing their later mutable directory metadata.",
+    "exportsAndRootAPI": "Five new root/goroot/module/source/preparation descriptors are opened through final mounted paths only. Verification proves distinct owned final descriptors, fresh full11 and current flags, no extra custody. rootBinding matches resource6b14/adoption API and includes current namespace dev/inode, exact root metadata, noatime true and mountReadonly false.",
+    "bounds": "At most one unshare and15 mount calls (one propagation, two optional containing changes, twelve bind/remount calls), ten-second setup under unchanged original owner callback deadlines,24 owned descriptors,65536 cumulative operations,1MiB table/report and1024 rows/16KiB row. No cap/floor change.",
+    "callbackAndAggregateBoundary": "Stage-state booleans are not standalone authority. E must derive them from the actual owned resource/source stage, call one exact pinned module instance, adopt precisely its returned root FD/binding, construct public readers with its fresh FDs, close all borrowers before module close, and qualify actual component result/final closure. Existing f85 network/GNU/current-input and original source map gates remain external."
+  },
+  "retainedActualPremiseJoin": {
+    "schema": "pinkha-root-native56-mount-premise-static-join-v1",
+    "sourceMountinfoObservation": "dace456bf16b2710eb05e0d084a105ec9094797a",
+    "sourceObservationTimeUTC": "2026-11-29T18:27:06Z",
+    "wholeObservedRows": 101,
+    "largestObservedLineBytes": 1483,
+    "currentRootConnectedGraph": true,
+    "uniqueClonePhysicalKeys": true,
+    "allCurrentOptionalFieldsSupported": true,
+    "roles": [
+      {
+        "role": "root",
+        "path": "/",
+        "coveringMount": "/",
+        "mountID": "35"
+      },
+      {
+        "role": "development",
+        "path": "/mnt/development",
+        "coveringMount": "/mnt/development",
+        "mountID": "481"
+      },
+      {
+        "role": "goroot",
+        "path": "/mnt/development/toolchains/go1.27.4/go",
+        "coveringMount": "/mnt/development",
+        "mountID": "481"
+      },
+      {
+        "role": "module",
+        "path": "/root/go/pkg/mod",
+        "coveringMount": "/",
+        "mountID": "35"
+      },
+      {
+        "role": "usr",
+        "path": "/usr",
+        "coveringMount": "/",
+        "mountID": "35"
+      },
+      {
+        "role": "etc",
+        "path": "/etc",
+        "coveringMount": "/",
+        "mountID": "35"
+      },
+      {
+        "role": "preparation",
+        "path": "/mnt/development/projects/evidence/pinkha-w1-structural-native56-20261129-preparation1",
+        "coveringMount": "/mnt/development",
+        "mountID": "481"
+      },
+      {
+        "role": "source",
+        "path": "/mnt/development/projects/evidence/pinkha-w1-structural-native56-20261129-runtime1/source",
+        "coveringMount": "/mnt/development",
+        "mountID": "481"
+      },
+      {
+        "role": "output",
+        "path": "/mnt/development/projects/evidence/pinkha-w1-structural-native56-20261129-runtime1",
+        "coveringMount": "/mnt/development",
+        "mountID": "481"
+      },
+      {
+        "role": "cache",
+        "path": "/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127",
+        "coveringMount": "/mnt/development",
+        "mountID": "481"
+      }
+    ],
+    "readonlyTargetSubmountsAbsentAtObservation": true,
+    "claim": "This is a finite join of retained original mountinfo to the new source's declared initial predicates, not an execution or a fresh namespace observation. Runtime still reobserves every premise; preparation/source future paths need actual created identity before use."
+  },
+  "primarySemanticsReferences": [
+    {
+      "url": "https://man7.org/linux/man-pages/man2/mount.2.html",
+      "verified": "MS_REMOUNT|MS_BIND changes per-mount flags, so supported prior flags must be explicitly retained; NOATIME is a per-mount flag. This corroborates the code path, not actual syscall success."
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man7/mount_namespaces.7.html",
+      "verified": "A new mount namespace clones its mount list; private propagation prevents incoming/outgoing mount propagation. Actual clone/root IDs must still be observed."
+    }
+  ],
+  "independentLifecycle": "N owns the disjoint FD acquisition/cleanup/deadline/signal/error/reporting/public-method control-flow review; its closed artifact must be joined separately. Root does not relabel the donor FD7/GNU10 synthetic cases as namespace execution.",
+  "actuals": {
+    "sourcePythonParse": false,
+    "namespaceInstall": false,
+    "mountSyscalls": 0,
+    "newHostCalls": 0,
+    "newGNUAcceptance": false,
+    "newNativeAcceptance": false,
+    "resourceAdmission": false
+  },
+  "continuation": "After N lifecycle peer closes, normally publish exact source/contract/corrections/peers. One distinct bounded received-source syntax preflight can then qualify syntax only. Aggregate actual install and all native/GNU/result/group closure obligations remain required."
+}

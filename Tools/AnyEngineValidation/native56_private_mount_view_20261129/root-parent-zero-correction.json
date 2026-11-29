@@ -1,0 +1,397 @@
+{
+  "schema": "pinkha-native56-private-mount-root-parent-zero-correction-v1",
+  "status": "SOURCE_ONLY_ROOT_FINDING_CORRECTION_PENDING_FINAL_PEERS",
+  "source": {
+    "gitBlob": "3fc57379e74400127a243f55227a1e3d042be5c5",
+    "bytes": 55860,
+    "sha256": "2ccc54d6b26d95dbeb8fe265b4544f151fc845ae3929f3e731fe90ad1a646cdc"
+  },
+  "preservedPredecessor": {
+    "gitBlob": "10bb745852ce27ea310bb580e054f11c64a5ff6b",
+    "bytes": 55880,
+    "sha256": "b391902e36ddfe9449a096610fcfe9665f799ce5c028831342c620d0962c6e72"
+  },
+  "originalContract": {
+    "gitBlob": "be7ab90a7f474d07bef27da63b3a6b17b52ed171",
+    "bytes": 17537,
+    "sha256": "ec27033e724ab052a22655a5b262251aae7872562f95cfcd4d59902449f10114"
+  },
+  "originalDefinitionMap": {
+    "gitBlob": "55d60a429a61f25cc551209f4098ed8f9c3896ce",
+    "bytes": 49654,
+    "sha256": "8ac63910fa36f371121e0bd52adc1a80f8b8c0ebd1504d01bd4fcd55770d201c"
+  },
+  "finding": {
+    "owner": "Root independent mount-semantic review",
+    "suppliedPrimaryReference": "https://man7.org/linux/man-pages/man7/mount_namespaces.7.html",
+    "reportedValidRootRow": "61 0 8:2 / / rw,relatime",
+    "originalPredicate": "The first mount-row grammar required int(parent_id)>0 for every row, before the later distinguished-root topology rule. This unnecessarily excluded canonical unsigned zero at the root terminus.",
+    "actualFailureClaimed": false,
+    "retainedObservedRows": "Root separately joined the101 retained current-host rows; their parent IDs are positive. They remain literal historical observations. No target-host diagnostic, namespace execution or changed expectation is inferred.",
+    "correction": "Remove only the global parent-positivity condition and correct its error text. Every mount ID is still unique, canonical and positive. Every nonroot row must still point to a positive observed mount ID, cannot self-parent, and must reach the unique root without cycles. Only the distinguished root can terminate at its own ID or a parent absent from the observed IDs, including unsigned zero."
+  },
+  "exactRules": [
+    {
+      "label": "root parent zero remains canonical unsigned; only mount IDs are globally positive",
+      "old": "                 int(mount_id) > 0 and int(parent_id) > 0 and mount_id not in seen,\n",
+      "new": "                 int(mount_id) > 0 and mount_id not in seen,\n"
+    },
+    {
+      "label": "state the actual narrowed first-stage grammar",
+      "old": "                 \"unique positive canonical mount and parent identifiers\")\n",
+      "new": "                 \"unique positive mount ID and canonical unsigned parent ID\")\n"
+    }
+  ],
+  "completeForwardEquality": true,
+  "completeReverseEquality": true,
+  "changedDefinitions": [
+    {
+      "name": "_parse_mountinfo",
+      "before": {
+        "gitBlob": "33c234ab5a7606bed9f93d6c70702311433c3d25",
+        "bytes": 4528,
+        "sha256": "8d1fdfe009f7b35c067f881e99ee1f4da219d7242ece860c7d41d4fafec220df"
+      },
+      "after": {
+        "gitBlob": "eecf7a3aa5ac7a9d9c47cc7c4eac05d6bec8660d",
+        "bytes": 4508,
+        "sha256": "8bd0df09051d39a7654611096ffd32f4cffc37fbe3fdc972a0e0b0db174dd629"
+      }
+    }
+  ],
+  "unchangedCompleteDefinitions": [
+    {
+      "name": "need",
+      "gitBlob": "864e78d4997627df98c578ef2751085299cf88f1",
+      "bytes": 114,
+      "sha256": "4289dd0dae96a9038f0345a4535a9264e6c239b1a7b3b45fcdd32c6d14c8535a"
+    },
+    {
+      "name": "canonical_decimal",
+      "gitBlob": "7c68e11d46f72f91c7129c4703ee46143d976c2b",
+      "bytes": 202,
+      "sha256": "152374f70d65cd691e2fb2a92b2b6c0db5e47192960b3efe12cb71b721be7298"
+    },
+    {
+      "name": "canonical_identity",
+      "gitBlob": "fd7d8361fa9d556e27f14e590ce100ad7965a979",
+      "bytes": 404,
+      "sha256": "ccd26d3a0a248c096b732f1b154463e61b0e316fb199fb4ec8eb2b4f0dd4c2ec"
+    },
+    {
+      "name": "metadata11",
+      "gitBlob": "ba00bab61a64b18c70460bed3332839442730d12",
+      "bytes": 231,
+      "sha256": "dda87ce79495af70144f3fbe3ff4d87e0eeb151a6788b24463f6abfaa2f2d05a"
+    },
+    {
+      "name": "unescape_mount_field",
+      "gitBlob": "2ef7379050c2610fc519eddf041e56ba113d7fe1",
+      "bytes": 295,
+      "sha256": "42828f3b333ca3da6011338214eb3d9cf76853c8635b2e7dcf368cbd9688cc6a"
+    },
+    {
+      "name": "below",
+      "gitBlob": "47361475ff7eeac8cd1f3a044001d9af2f3f7aa4",
+      "bytes": 96,
+      "sha256": "31a55c9bea2d994fe12c026554856dc8d949cfa83cd2b43d6143ebf517b3b300"
+    },
+    {
+      "name": "expected_bind_root",
+      "gitBlob": "562967f609ed07fb7fae07d3a0905eb31fe3aa91",
+      "bytes": 187,
+      "sha256": "57dace66382304379c3b370ea74e67ebb8028da4f28de9d012b0bcbceed2775d"
+    },
+    {
+      "name": "plain",
+      "gitBlob": "b2dd6abecc78f7a9a26fada0a550dac2521993ae",
+      "bytes": 399,
+      "sha256": "f58891ee99b00e92e5fa93e3fca3cdc14f21e1adcbc8d3cdaa7d349c20792c1f"
+    },
+    {
+      "name": "mount_without_ids",
+      "gitBlob": "68be5206beb97b02e92a12d60d6ad3fcbd557771",
+      "bytes": 139,
+      "sha256": "9c5f3225af1ee6a5b8e468c8a082841236538821b7338fcaeed22d585b855011"
+    },
+    {
+      "name": "__init__",
+      "gitBlob": "005668a35af22e35b2961dcf52b1584537f4e2be",
+      "bytes": 2983,
+      "sha256": "21e4f00962dc65503c8d709ddb0e11c6831ecc0f6e23f7ab5bd5411b7718cd63"
+    },
+    {
+      "name": "_prefixes",
+      "gitBlob": "cc44aebe93c14d8827104678782524d83818074b",
+      "bytes": 376,
+      "sha256": "0fae6c3ec57cac3a63a778ed29ee83370b3f9b299e5b9bf13228cc7bd85cdc26"
+    },
+    {
+      "name": "_error_value",
+      "gitBlob": "8bc2ed236cb9428388a58e4d03254ec8fbbf0c0d",
+      "bytes": 156,
+      "sha256": "249ed6d16cc37b6316a9b3e91dba97e0851afd9fb54586401b0c632be84387a3"
+    },
+    {
+      "name": "_record_close_error",
+      "gitBlob": "f6dd80b1ae718c8aa0845d7b256010cc0caa22f5",
+      "bytes": 299,
+      "sha256": "d03a35e2cbc76a5b160a8f99e06f1c7f2dd0483171beb78e7ac896ba21e19c2a"
+    },
+    {
+      "name": "_guard",
+      "gitBlob": "b2b99744125ee192c7942e0d4cb20fcfeebcaab1",
+      "bytes": 836,
+      "sha256": "b5fe7228183b9fe7745d84ec098b41e6269519c2fb4b791a5ddded28bdb90af5"
+    },
+    {
+      "name": "_restore_mask",
+      "gitBlob": "3c6ae579432f1e318a0625158fe29351e1e87fce",
+      "bytes": 261,
+      "sha256": "c6b4d511f252426147adc01d219e6212dc82dd43f8c76c0c44fefbda3392d6a9"
+    },
+    {
+      "name": "_acquire",
+      "gitBlob": "2a4b16cda0c1c56e35377990309a5bcda3a17b81",
+      "bytes": 1236,
+      "sha256": "2fec85bc48c92dd876baf9e5ff08d6b9917d4be8d688f0bf914f942b1fab2c88"
+    },
+    {
+      "name": "_release",
+      "gitBlob": "e93de98fdce1353557d8edebd691bea69e21a8ab",
+      "bytes": 870,
+      "sha256": "746ecea3639d81074045673ada92dd13adde5b78b6eefb18c08d2196f548dd32"
+    },
+    {
+      "name": "_cleanup",
+      "gitBlob": "39d26fe87b03a950442fa599280406e274e8dc63",
+      "bytes": 1023,
+      "sha256": "2b011e0724bc746edf046b002f3f5c6c535967f52482b265f865e43503733149"
+    },
+    {
+      "name": "_latch",
+      "gitBlob": "6dfc4b4e3b811250a727e38359e7e8c3ce1f8038",
+      "bytes": 222,
+      "sha256": "daa7eb6d9976bb5daa97a2261a7064fa304b6520a8524c1418e1ac0bbb9889c2"
+    },
+    {
+      "name": "_fstat",
+      "gitBlob": "f22db48c686a3ff7e4d4309288a258d57017c347",
+      "bytes": 88,
+      "sha256": "902ed5a4c1889beab97d1ac8478baedc96016555b481c5f1dad5ef84d9f0fb01"
+    },
+    {
+      "name": "_stat",
+      "gitBlob": "c741e86ce3225286398d460e3b8caf2f78021785",
+      "bytes": 506,
+      "sha256": "b1e4457ac1439720b147d924653a491f87b823a17cb2f574cb13bed651ff0656"
+    },
+    {
+      "name": "_flags",
+      "gitBlob": "94d190fbfa4f6b3a1394aff48415d28b1171c3e6",
+      "bytes": 443,
+      "sha256": "f9c3c9f4f5d2aa49f66dde82e348458438c1f68b09db10b42ef9077b92d3f093"
+    },
+    {
+      "name": "_ancestor",
+      "gitBlob": "65b446c0a49a15181938b1e7186cd21a0942b5e0",
+      "bytes": 721,
+      "sha256": "facfcdbd07c037775fa8c05408a0bffd413fa677e26097d59ef1b883e7c55804"
+    },
+    {
+      "name": "_walk_directory",
+      "gitBlob": "617aa37ae757f9e3f8de5fd3ad7de3168316b79a",
+      "bytes": 1606,
+      "sha256": "cd00f1ef4961768c567a30b8ee696f5ae3170bf05bc7a0762244b995d03b24d0"
+    },
+    {
+      "name": "_observe_root",
+      "gitBlob": "3e478c769c5d47e5f1169f7977c8697028186e3f",
+      "bytes": 1250,
+      "sha256": "2c1c1ffdd4b83dc6386863a9f451bdeadb4178ce4a2fa592a7ffea1926194f96"
+    },
+    {
+      "name": "_namespaces",
+      "gitBlob": "8975207621b32d57fb61b470803b6d88b6549fb6",
+      "bytes": 984,
+      "sha256": "996b40850e5e41eccbf98b08e6a4bd548de67a9c7f3c78f6af1148f818f0586c"
+    },
+    {
+      "name": "_mount_path",
+      "gitBlob": "7f24f0a50296253fd2cf81afafd9423cd1df9b82",
+      "bytes": 673,
+      "sha256": "f9fc6b0742265b652a803023bda637ed7db538b74b9840ccc7beb5e1369f8322"
+    },
+    {
+      "name": "_mountinfo",
+      "gitBlob": "3dce1f367ee457e1c7192b4906e889cc9c8db302",
+      "bytes": 1715,
+      "sha256": "bf47e8fc3331d62c16b28cc8160ccc2244bd09f494f658bbc855fd491c159b5c"
+    },
+    {
+      "name": "_covering",
+      "gitBlob": "b4eb7b9165626e3d92539da630c5ab5e6a9de897",
+      "bytes": 434,
+      "sha256": "f123b3686fe2f6f007982734feacc597dfa89c5f7bd35785e6e233e67211a867"
+    },
+    {
+      "name": "_unique_mount",
+      "gitBlob": "f68d4378c4b3f60fb4d9b8c1d019de21860dea19",
+      "bytes": 210,
+      "sha256": "07e5a1967c127e6298e69502b859ba84c008ab3dfc3a1b95a75199dfaa340ba8"
+    },
+    {
+      "name": "_initial_topology",
+      "gitBlob": "40facf4a873d88962a3ed2931b21f49389a7b1ec",
+      "bytes": 1627,
+      "sha256": "cf0ae61d6f7612cbfd26719776259938179f3045d7808756161b98a6fa947d1f"
+    },
+    {
+      "name": "_clone_key",
+      "gitBlob": "30546300f67bfa9e31a3205323d55755f688ad76",
+      "bytes": 372,
+      "sha256": "4b8de758c3d3afc18535f766fefb178dec179dc9a5d2b71ef79eadabbb263f5c"
+    },
+    {
+      "name": "_join_private_baseline",
+      "gitBlob": "83006053bdf83d894ea28569c5dc27bef0e4b9cc",
+      "bytes": 2260,
+      "sha256": "2be58eb77249ce2dc98dfced646a2173fd6f6f7910c7e3adee2149b8801855b6"
+    },
+    {
+      "name": "_assert_table",
+      "gitBlob": "1afe8696931374cc66b8fb78c8c8e94bca483949",
+      "bytes": 761,
+      "sha256": "2b02670e74fdde0254ba8f3bb9249828daa492caf9ed29655d01a721077089bd"
+    },
+    {
+      "name": "_noatime_options",
+      "gitBlob": "5d6189808bba6066950240cce176a5939b532c64",
+      "bytes": 232,
+      "sha256": "608fa8140110b5b1c1fb8ffd91165186ae199c4776f89a8ac68ffb53b03d1d42"
+    },
+    {
+      "name": "_flag_word",
+      "gitBlob": "54f8d3f141a846667f3805b974d9ada44542f6e6",
+      "bytes": 672,
+      "sha256": "48bf60e2b41bc94a1acefb680b7abf7fa58791e59fd2d34e0c451a0145780bda"
+    },
+    {
+      "name": "_configure_libc",
+      "gitBlob": "278fcaf6514597315c81bcfca2ac80c02fc47026",
+      "bytes": 416,
+      "sha256": "6e8451d6d53dc619ab49309d6a0e5a09a1b2903745e94f2e3f776be6cef419ec"
+    },
+    {
+      "name": "_unshare",
+      "gitBlob": "bf0b5eb1ec70a5041886408d2e1a37d2117255f3",
+      "bytes": 789,
+      "sha256": "ab2f70eb7e62e7d23544f401d83ab85bf4a2b8a97eed7753d2f7a5f820e43464"
+    },
+    {
+      "name": "_mount",
+      "gitBlob": "3ebfad790543648383c2a6f04e38c5d92f9705fd",
+      "bytes": 1816,
+      "sha256": "a35426d1173a5f9e7fd4b5bf04c5d7831f2d0baec48fe9379370f4b534e46cfe"
+    },
+    {
+      "name": "_check_role",
+      "gitBlob": "37cf98dd2beb67979c2502deb0578ae669ca45d1",
+      "bytes": 2423,
+      "sha256": "25ce43fb349f27386b9e43e6ec0ea350276d0921bfaa6831144e75e16ae8cfdf"
+    },
+    {
+      "name": "_noatime_containing",
+      "gitBlob": "17f48be4a968153a4c6b5b167639f5a47e7f7169",
+      "bytes": 1124,
+      "sha256": "1536231d46dc72bb0821f7c25a7ef5a4d3778fce4e04d2308877b58146751a6f"
+    },
+    {
+      "name": "_bind_readonly",
+      "gitBlob": "db4d802a5b4df4ff723b5922939d4b079bea9144",
+      "bytes": 2847,
+      "sha256": "f6ad3f7c18c5bd3cd895cac4cbb2a8f5f704b6e38b0c9e925c56434f857d4453"
+    },
+    {
+      "name": "_verify_exports",
+      "gitBlob": "27efc70a8962ff18cdf6698661ca262bb6c88ed0",
+      "bytes": 1007,
+      "sha256": "ae1975ca4b6dac90367ba025c7c02823031f1ddc1c8b6f4d946f446c80fc5836"
+    },
+    {
+      "name": "_verify_impl",
+      "gitBlob": "27f1d5fa31034678fdef79040eeb28315caa410e",
+      "bytes": 2561,
+      "sha256": "3a01d362a25c486e996f3eee265f11a0b9ae8e33c5cb02772a4fb8f67cdd3974"
+    },
+    {
+      "name": "_begin",
+      "gitBlob": "4b15f89c8d0ee8d4071a79cf5f7cace0545ae09f",
+      "bytes": 146,
+      "sha256": "470e32f6a7f9663c0216541ddb99c487eaa0550d42378a416eace8c9f2dff251"
+    },
+    {
+      "name": "install",
+      "gitBlob": "24ee8eb40066596d8575fb0f27df14abbb6332b9",
+      "bytes": 4080,
+      "sha256": "e5d362041da3db09dbecd0f51fc718114d9d40cb5dac4ce0a67ba711c9f10654"
+    },
+    {
+      "name": "borrow_roots",
+      "gitBlob": "b3decfcc9fe3fd678e635bac624874f2024c03fe",
+      "bytes": 603,
+      "sha256": "a9d60591955ccdcb00e740e2c7a5acf331340c6c7fb003859d9435635dea6c13"
+    },
+    {
+      "name": "verify",
+      "gitBlob": "6628ef1d16f4d505a489e96da942c0f4aa7324c8",
+      "bytes": 376,
+      "sha256": "934214e2f5bf2f382894c32c4600f00cae50e5be8e7e7cedd40e6fb7a833d9f3"
+    },
+    {
+      "name": "_table_evidence",
+      "gitBlob": "71495ec245b18389d5643d9358f0771af371a920",
+      "bytes": 215,
+      "sha256": "626228f3d5660bf652553f6e8678560863adcc60654bf7f5921567061f59db21"
+    },
+    {
+      "name": "_owned_json",
+      "gitBlob": "8e4ca441a7b94ca46b01ff69de0581354d5cee7f",
+      "bytes": 321,
+      "sha256": "b116d3d2f6a553ffa2d1c50735b36385dde3b9e71a3be8e8ece83c1c4d524d55"
+    },
+    {
+      "name": "_report",
+      "gitBlob": "03a1d77fae6bece160300d4f17da89832c2984f2",
+      "bytes": 2747,
+      "sha256": "edfb0f07d5976c69b0837a65a36f8cd6030f9cd471821cd001fbaf04ab3ca5d1"
+    },
+    {
+      "name": "summary",
+      "gitBlob": "62b8508aeb6f6ffe118e1c66866ce53c0f9bbeb5",
+      "bytes": 434,
+      "sha256": "c7528af767557c50d9a313f12a216abb77307d9d3f920395eadf469b44da5728"
+    },
+    {
+      "name": "close",
+      "gitBlob": "9db5839caadc60168e0e12f974d6b3590e34ce12",
+      "bytes": 1279,
+      "sha256": "70b1dcb60651f43fa63e50eb1c5345610a135230eabb89ff5e76d2bf4bd652db"
+    }
+  ],
+  "unchangedDefinitionCount": 53,
+  "completeCurrentDefinitionCount": 54,
+  "effectiveContract": {
+    "appliesToSource": {
+      "gitBlob": "3fc57379e74400127a243f55227a1e3d042be5c5",
+      "bytes": 55860,
+      "sha256": "2ccc54d6b26d95dbeb8fe265b4544f151fc845ae3929f3e731fe90ad1a646cdc"
+    },
+    "baseContract": "be7ab90a7f474d07bef27da63b3a6b17b52ed171",
+    "overrides": "Only the complete source identity and its mechanical source-map successor change. The closed API, ten roots, five borrowed descriptors, mount actions/flags, raw snapshot retention, resource/rootBinding obligations, FD cleanup and all caps remain exact.",
+    "definitionMap": "Use the complete predecessor map plus this whole two-literal inverse and the one changed parser-function pin. No preceding or subsequent source byte outside those literals changes.",
+    "parentGrammar": "Canonical unsigned parent ID; zero can survive only on the distinguished root by the unchanged complete graph checks.",
+    "rootAndNLifecyclePeers": "Root reviews the exact grammar delta. N may reuse all53 unchanged complete definitions and its assigned custody/deadline methods from10bb.",
+    "execution": "No C Python parse/import, synthetic execution, host call, namespace change, mount, child or test. All native56 and GNU gates remain external and unchanged."
+  }
+}

@@ -1,0 +1,369 @@
+{
+  "schema": "pinkha-native56-private-mount-view-source-contract-v1",
+  "status": "COMPLETE_SOURCE_PENDING_ROOT_MOUNT_AND_N_LIFECYCLE_PEERS_NO_EXECUTION",
+  "intendedFile": "native56_mount_view.py",
+  "source": {
+    "gitBlob": "10bb745852ce27ea310bb580e054f11c64a5ff6b",
+    "bytes": 55880,
+    "sha256": "b391902e36ddfe9449a096610fcfe9665f799ce5c028831342c620d0962c6e72"
+  },
+  "sourceMapAndFiniteDraftInverse": {
+    "gitBlob": "55d60a429a61f25cc551209f4098ed8f9c3896ce",
+    "bytes": 49654,
+    "sha256": "8ac63910fa36f371121e0bd52adc1a80f8b8c0ebd1504d01bd4fcd55770d201c"
+  },
+  "assignment": {
+    "gitBlob": "c8a0d80c9649cd9372d9f5dd1909d6bed3d2987a",
+    "bytes": 15578,
+    "sha256": "9bab4f4b093a72709e895deb39daebc42d0a81b3b477cff11e28463a883ae585"
+  },
+  "callbackAndCleanupAddendum": {
+    "gitBlob": "3fd68371e7f9a25087ffdb168870fde22a32a6e7",
+    "bytes": 2287,
+    "sha256": "eebb42983865502cbb4c335e5a0209ecff8c50601cfe4cc91502803bccd84172"
+  },
+  "rootBindingAddendum": {
+    "gitBlob": "4e2372439bbadab810fbd93b7f90d495df5e4ffb",
+    "bytes": 3265,
+    "sha256": "688cca44ce152cd7409480427c2466a199e13e19795c39dacb9676eedbc3eb0d"
+  },
+  "definingSources": {
+    "reviewedHeartMountPattern": {
+      "gitBlob": "015fef8e3e90f9f879ffb404623a8e7dbdb91d13",
+      "bytes": 33552,
+      "sha256": "37e8f1e2e66288eb7c07d05129b465006e51b584e464f350b426ac1cbadeb6a9"
+    },
+    "unchangedLoopbackBoundary": {
+      "gitBlob": "f85bdf2f1166488a48a21e61bf50193a51ee87fe",
+      "bytes": 36759,
+      "sha256": "771781166fa9a4be787043f5452f0fdb76db373211e6eb521c76fefb28bf590a"
+    },
+    "sourceCustody": {
+      "gitBlob": "2b7653df4b5721aee2151969b1f8e276d591b650",
+      "bytes": 28081,
+      "sha256": "bf00ef2bef761fdfca5b3244386d76dc4ff75205bd42b3bad5127fdb491b6cd6"
+    },
+    "resourceCustody": {
+      "gitBlob": "c5f88072cf574f593e9792d1b80c13fca3f1a09a",
+      "bytes": 54097,
+      "sha256": "5867b4b5b46303075b8e1731f6448fc6f995a85253402074554fafb9fd5ad8d4"
+    },
+    "ownedFiles": {
+      "gitBlob": "ed87b61b4eafbd25c3ab04fcedf7e2fd69ce7160",
+      "bytes": 25694,
+      "sha256": "1e64d6d4efda8b2bcda439b46172dcb0150a8c2c15bb159f56b5556d0e67a915"
+    },
+    "fixedSequence": {
+      "gitBlob": "8831b64a09c248dc42dacf488a8dedaa6d4f037b",
+      "bytes": 33311,
+      "sha256": "5e96ec77022530f3ed02e1e51dcd504dcc75d9c72098a9198b2f9d4b1307da74"
+    },
+    "publicInputManifest": {
+      "gitBlob": "eeb50818e9e1365062e141a595630370cc54dd75",
+      "bytes": 2232149,
+      "sha256": "c7ea36b944c7d61480941d43682f86febff07334e3ce4313ecd8b9d6c4abc5a2"
+    },
+    "correctedPublicReader": {
+      "gitBlob": "4b7902261d7b703eaeb5698975e13f4abc6685c7",
+      "bytes": 60504,
+      "sha256": "93152e8469555ae344fd935957cf26b41cb283264d58792286e34b395d3d9338"
+    },
+    "correctedPublicReaderPeer": {
+      "gitBlob": "9a9dd1a11796f7c182de1a71a4b24c9ee1070cd2",
+      "bytes": 6897,
+      "sha256": "aef0c42bcdef77b0c0ee1e3b3689aa9956e05ed910da74e68d4257154ff0540c"
+    },
+    "mountObservationSource": {
+      "gitBlob": "edacf96b46b9c2f7c7038f7e104e3e3d90d9d6cf",
+      "bytes": 2060,
+      "sha256": "cb769e23df8f477e095d004173b8f0c6af9b3228ebf7ee3b42f431f93a83a289"
+    },
+    "mountObservationOriginalProvider": {
+      "gitBlob": "877abbcfdc7dc8d80aac42ac7ec2be33e9c27c11",
+      "bytes": 40470,
+      "sha256": "e186304d8b106537bffb8aa3c243ca446eae650ec1eae126cb80a3e6b042bec4"
+    },
+    "mountObservationOriginalStdout": {
+      "gitBlob": "dace456bf16b2710eb05e0d084a105ec9094797a",
+      "bytes": 39510,
+      "sha256": "e0430fdb888487227a2c747c032c2852f974a222cf6cef5749a25310e88b5cb9"
+    }
+  },
+  "implementation": {
+    "importSafe": true,
+    "constructor": "Native56MountView(expected_roots, deadline, checkpoint)",
+    "expectedRoots": "A plain owned dict with exactly root, development, goroot, module, usr, etc, preparation, source, output, cache. Every value is exactly {path, metadata11}; paths must equal the literal path set and metadata11 is 11 canonical decimal strings obtained from actual current anchored owner observations. No unknown keys, wildcard paths, supplied mount flags or substitute root roles.",
+    "fixedRoles": [
+      {
+        "key": "root",
+        "path": "/",
+        "owner5": [
+          "2049",
+          "2",
+          "16877",
+          "0",
+          "0"
+        ],
+        "finalMount": "rw,noatime; retain prior supported security flags"
+      },
+      {
+        "key": "development",
+        "path": "/mnt/development",
+        "owner5": [
+          "2064",
+          "2",
+          "17917",
+          "1001",
+          "1002"
+        ],
+        "finalMount": "rw,noatime; retain prior supported security flags"
+      },
+      {
+        "key": "goroot",
+        "path": "/mnt/development/toolchains/go1.27.4/go",
+        "owner5": [
+          "2064",
+          "4718596",
+          "17917",
+          "1001",
+          "1002"
+        ],
+        "finalMount": "ro,nosuid,nodev,noatime; executable"
+      },
+      {
+        "key": "module",
+        "path": "/root/go/pkg/mod",
+        "owner5": [
+          "2049",
+          "529231",
+          "16877",
+          "0",
+          "0"
+        ],
+        "finalMount": "ro,nosuid,nodev,noexec,noatime"
+      },
+      {
+        "key": "usr",
+        "path": "/usr",
+        "owner5": "actual caller-bound physical root-owned full11",
+        "finalMount": "ro,nosuid,nodev,noatime; executable"
+      },
+      {
+        "key": "etc",
+        "path": "/etc",
+        "owner5": "actual caller-bound physical root-owned full11",
+        "finalMount": "ro,nosuid,nodev,noexec,noatime"
+      },
+      {
+        "key": "preparation",
+        "path": "/mnt/development/projects/evidence/pinkha-w1-structural-native56-20261129-preparation1",
+        "owner5": "actual caller-bound root-owned0700 installation full11",
+        "finalMount": "ro,nosuid,nodev,noexec,noatime"
+      },
+      {
+        "key": "source",
+        "path": "/mnt/development/projects/evidence/pinkha-w1-structural-native56-20261129-runtime1/source",
+        "owner5": "actual caller-bound root-owned0700 completed source full11",
+        "finalMount": "ro,nosuid,nodev,noexec,noatime"
+      },
+      {
+        "key": "output",
+        "path": "/mnt/development/projects/evidence/pinkha-w1-structural-native56-20261129-runtime1",
+        "owner5": "actual caller-bound root-owned0700 resource full11",
+        "finalMount": "still original development rw,noatime"
+      },
+      {
+        "key": "cache",
+        "path": "/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127",
+        "owner5": "actual exact original release-admission full11; no invented mode or release",
+        "finalMount": "still original development rw,noatime"
+      }
+    ],
+    "constructorEffects": "No physical observation or mutation. Copy exact canonical root inputs; reject unknown keys/path substitutes/malformed metadata. Existing zero-argument callbacks are retained without calling or replacing them.",
+    "callbacks": "Both deadline() and checkpoint() must return None or raise. Every normal physical observation/open/read and mutation is prospectively guarded. Time/mask/close/inheritance housekeeping follows the stated bounded ownership paths; it is not mislabeled as a separate work checkpoint for every syscall.",
+    "install": {
+      "signature": "install(stage_state) -> owned plain complete view report",
+      "exactStageState": {
+        "sourceStageCompleted": true,
+        "resourcePhase": "OWNED",
+        "nativeProcessCount": 0,
+        "dependencyProcessCount": 0
+      },
+      "callerObligation": "Derive these values from actual original resource and complete source-stage state. This module does not re-read1724 project files or replace the source/caller proof.",
+      "sequence": [
+        "Start a fixed ten-second setup stopwatch before the first owner callback. Strict closed stage-state validation; observe existing root credentials, actual fixed namespace set, and all ten root/ancestor identities before namespace mutation.",
+        "Read the complete current mount table. Require the exact existing ext4 ROOT8:1 /dev/sda1 and DEV8:16 /dev/sdb covering roles, supported writable mount/superblock options, and no exact/nested mount at any of the six new readonly targets. Existing noexec on GOROOT or/usr refuses before mutation.",
+        "Close every pre-mount descriptor. Perform exactly one CLONE_NEWNS; actual mnt identity must differ while every other fixed namespace identity remains equal. No prior namespace FD is opened or kept.",
+        "Make propagation recursively private once. Whole actual original/private tables are joined by unique source/options signatures plus an explicit mount-ID map. All internal parent edges are exact; only the distinguished root graph terminus may be represented by an outside-parent or self-parent identity after cloning. This is a representation rule, not a claim about an unobserved root-parent shape.",
+        "At the existing / and /mnt/development mounts, optionally use MS_BIND|MS_REMOUNT|MS_NOATIME plus retained supported flags, retaining rw and the exact existing mount ID. Already-noatime skips a redundant syscall. No new root mount, recursive replacement, filesystem-superblock remount, or clearing of a security flag occurs.",
+        "For each of six literal paths, one nonrecursive self-bind creates exactly one new mount row; prove its parent/source/device/filesystem/bind-root/current source full11. Then bind-remount it readonly/nosuid/nodev/noatime and noexec only for nonexecutable roles. No nested mount is hidden.",
+        "Observe complete topology after each mutation. Final expected rows contain only the two declared option changes and six named additions; every other private row/ID/parent/source/superblock/option remains exact.",
+        "Open the five exported roots through final paths only after all six views are complete. Revalidate all target paths, descriptor flags/statvfs/source full11 and namespace topology, then return the bounded complete report/rootBinding under the original setup and owner deadlines."
+      ]
+    },
+    "namespaces": [
+      "net",
+      "user",
+      "mnt",
+      "pid",
+      "pid_for_children",
+      "ipc",
+      "uts",
+      "cgroup",
+      "time",
+      "time_for_children"
+    ],
+    "namespaceReadScope": "Fixed /proc/<actual parent PID>/ns/<name> metadata, twice per snapshot. These deliberate kernel magic-link stats are the only symlink-following observations. All filesystem target/ancestor walks are no-follow. No proc directory enumeration and no namespace FD are used.",
+    "api": {
+      "borrow_roots": "After completed install, revalidate the current view; return (new FD dict, new canonical full11 dict) for exactly root/goroot/module/source/preparation. Existing owned FD integers are lent, never duped. Consumers never close them. No FD number appears as authority in JSON evidence.",
+      "verify": "Return owned pinkha-native56-private-mount-verification-v1 with current namespaces, complete topology hash/count, ten actual root observations and exact nested rootBinding. Six readonly role full11 values stay fixed; the four writable roles retain owner5 and rw/noatime while their separate observations may record current parent times.",
+      "summary": "No physical I/O or callback. Return owned bounded JSON including both complete original/private mountinfo strings, final current mountinfo, exact ID mapping, actions, current verification, counters and honest custody/errors.",
+      "close": "After all borrowers close, check the original owner callbacks once on a live nonfailed path, then close only owned records through bounded signal-masked cleanup. A sticky work/close refusal uses cleanup without re-entering failed callbacks. Never unmount/setns/restore/signal/reap. A FAILED status is fatal even if all physical closes succeeded."
+    },
+    "rootBinding": {
+      "schema": "pinkha-native56-mounted-root-binding-v1",
+      "mountNamespace": "actual current mnt st_dev/st_ino as two decimal strings",
+      "root": {
+        "path": "/",
+        "metadata11": "actual final reopened FD metadata, joined to fresh named root",
+        "mountReadOnly": false,
+        "mountNoatime": true
+      }
+    },
+    "custody": [
+      "Preallocate an emergency record before every open; mask ALRM/TERM/INT across open/registration. If registration raises, close once and retain uncertain emergency custody when that close is unproved.",
+      "Mark before a close, remove ownership only on successful return, and preserve close/mask-restoration errors. Never retry an uncertain numeric FD which may have been reused.",
+      "At most24 records exist. Cleanup does not open/read/mount/unmount or re-enter a failed work guard. Every cleanup record is attempted once; unresolved records and errors remain explicit.",
+      "Once exported FDs have been borrowed, a failed normal operation retains those five records until explicit component close, so consumer handles are not silently invalidated during failure handling.",
+      "The old resource/source descriptors remain caller-owned O_NOATIME custody only. E's independent resource-adoption method borrows the new rootBinding/FD; this component never closes or duplicates the old roots."
+    ]
+  },
+  "bounds": {
+    "ownedDescriptors": 24,
+    "exportedDescriptors": 5,
+    "targets": 10,
+    "fixedAncestorLimit": 64,
+    "pathBytes": 4096,
+    "pathDepth": 32,
+    "setupSeconds": 10,
+    "originalMainAndFinalCallbacksUnchanged": true,
+    "cumulativeOperations": 65536,
+    "mountCalls": 15,
+    "unshareCalls": 1,
+    "privatePropagationCalls": 1,
+    "optionalContainingNoatimeCalls": 2,
+    "readonlyBindRemountCalls": 12,
+    "mountinfoBytes": 1048576,
+    "mountinfoRows": 1024,
+    "mountinfoLineBytes": 16384,
+    "completeJSONReportBytes": 1048576,
+    "unknownSizeProcEOF": "The next request is admitted against the remaining1MiB. An exactly-full unknown-size mountinfo is refused before an additional syscall; accepted mountinfo includes actual EOF. No cap is silently increased.",
+    "namespaceSnapshots": "Two metadata passes over the fixed ten names; no enumeration.",
+    "persistentPayloadWrites": 0,
+    "children": 0,
+    "networkChanges": 0,
+    "signalsToOtherProcesses": 0,
+    "timersInstalledOrReset": 0,
+    "resourceLimitsChanged": 0
+  },
+  "actualEvidenceScope": {
+    "historicalMountSnapshot": "The exact101-row dace456 witness is a design premise only. It is not substituted for future actual namespace/topology/root metadata.",
+    "rootBoundary": "Both actual raw tables and all root-parent IDs must be retained. No inference from the old GNU19 or failed GNU attempts is used to fabricate this component's new private root parent.",
+    "donorFaultControls": "The prior seven actual controls qualify only4b790's synthetic FD behavior. No namespace helper, mount syscall, filesystem view or new class has been executed by C.",
+    "runtimeAcceptance": "All original Native117/Swift23/cache release/resource floors/source/MVS/GNU5 one-pair and final f9/job gates remain external and unchanged. No new selected behavior event is accepted."
+  },
+  "peerPlan": {
+    "rootMountSemantics": {
+      "functions": [
+        "canonical_decimal",
+        "canonical_identity",
+        "metadata11",
+        "unescape_mount_field",
+        "below",
+        "expected_bind_root",
+        "mount_without_ids"
+      ],
+      "methods": [
+        "_prefixes",
+        "_fstat",
+        "_stat",
+        "_flags",
+        "_ancestor",
+        "_walk_directory",
+        "_observe_root",
+        "_namespaces",
+        "_mount_path",
+        "_parse_mountinfo",
+        "_mountinfo",
+        "_covering",
+        "_unique_mount",
+        "_initial_topology",
+        "_clone_key",
+        "_join_private_baseline",
+        "_assert_table",
+        "_noatime_options",
+        "_flag_word",
+        "_configure_libc",
+        "_unshare",
+        "_mount",
+        "_check_role",
+        "_noatime_containing",
+        "_bind_readonly",
+        "_verify_exports",
+        "_verify_impl",
+        "_table_evidence"
+      ],
+      "sharedCallOrderOnly": [
+        "__init__",
+        "install",
+        "borrow_roots",
+        "verify"
+      ]
+    },
+    "nLifetimeAndOwnership": {
+      "functions": [
+        "need",
+        "plain"
+      ],
+      "methods": [
+        "__init__",
+        "_error_value",
+        "_record_close_error",
+        "_guard",
+        "_restore_mask",
+        "_acquire",
+        "_release",
+        "_cleanup",
+        "_latch",
+        "_begin",
+        "_owned_json",
+        "_report",
+        "summary",
+        "close"
+      ],
+      "sharedControlFlowOnly": [
+        "install",
+        "borrow_roots",
+        "verify"
+      ],
+      "callsiteBoundary": "Trace actual acquisition/release and exported-borrower protection through the mounted-observation methods as needed for FD lifetime, without duplicating Root's mount/table/identity policy review."
+    }
+  },
+  "pending": {
+    "rootMountSemanticsPeer": true,
+    "nFDDeadlineLifecyclePeer": true,
+    "actualPythonSyntax": true,
+    "namespaceExecution": true,
+    "GNU5Success": true,
+    "native56Behavior": true
+  },
+  "authorChecks": {
+    "wholeSourceAndEarlierDraftGitReadbacks": true,
+    "threeCopiedPureFunctionsExact": true,
+    "complete54DefinitionAndWholeByteMap": true,
+    "threeRootBoundaryLiteralsForwardAndInverse": true,
+    "newPythonParseOrImport": 0,
+    "newHostCalls": 0,
+    "newSyntheticTests": 0
+  }
+}

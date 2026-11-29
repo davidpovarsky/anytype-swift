@@ -1,0 +1,483 @@
+{
+  "schema": "pinkha-n-native56-private-mount-lifecycle-source-peer-v1",
+  "status": "SOURCE_CLEAR_SCOPED_LIFECYCLE_ONLY",
+  "reviewer": "N /root/network_files",
+  "repository": "davidpovarsky/anytype-swift",
+  "currentSource": {
+    "gitBlob": "3fc57379e74400127a243f55227a1e3d042be5c5",
+    "bytes": 55860,
+    "sha256": "2ccc54d6b26d95dbeb8fe265b4544f151fc845ae3929f3e731fe90ad1a646cdc"
+  },
+  "preservedSource": {
+    "gitBlob": "10bb745852ce27ea310bb580e054f11c64a5ff6b",
+    "bytes": 55880,
+    "sha256": "b391902e36ddfe9449a096610fcfe9665f799ce5c028831342c620d0962c6e72"
+  },
+  "contract": {
+    "gitBlob": "be7ab90a7f474d07bef27da63b3a6b17b52ed171",
+    "bytes": 17537,
+    "sha256": "ec27033e724ab052a22655a5b262251aae7872562f95cfcd4d59902449f10114"
+  },
+  "definitionMap": {
+    "gitBlob": "55d60a429a61f25cc551209f4098ed8f9c3896ce",
+    "bytes": 49654,
+    "sha256": "8ac63910fa36f371121e0bd52adc1a80f8b8c0ebd1504d01bd4fcd55770d201c"
+  },
+  "parserOnlySuccessor": {
+    "gitBlob": "0aa848a27c8263b85b5ca1e8957d24aef9d5f006",
+    "bytes": 15482,
+    "sha256": "aa91f089e782bfe5f742b14fe8e98631bb24ed469ced1eaf27343938c1acf324"
+  },
+  "callbackCleanupAddendum": {
+    "gitBlob": "3fd68371e7f9a25087ffdb168870fde22a32a6e7",
+    "bytes": 2287,
+    "sha256": "eebb42983865502cbb4c335e5a0209ecff8c50601cfe4cc91502803bccd84172"
+  },
+  "decision": {
+    "concreteBlockingFindings": [],
+    "reviewed": "The 19 explicitly assigned/shared definitions and the finite descriptor-acquisition call paths are clear within their closed caller contract. This is a source review of ownership, lifecycle, cleanup, descriptor budget, callbacks/deadlines, signal bookkeeping and borrower protection.",
+    "separation": "Root owns mount flags, topology/parser/path/full11 policy, rootBinding semantics and resource adoption. This record does not duplicate or replace that semantic peer.",
+    "currentSuccessor": "The complete two-literal forward and reverse source transforms were reproduced independently. Only _parse_mountinfo changes; all 53 other complete definitions, including the 19 assigned/shared bodies, remain exact. Root owns the zero-root-parent finding and its grammar resolution.",
+    "validation": "Whole UTF-8 byte/SHA256/Git joins and V8 string/byte comparisons only. No Python parser, imports, module execution, fault suite, host calls, namespace action, runtime or component acceptance."
+  },
+  "mechanical": {
+    "originalWholeBytes": 55880,
+    "currentWholeBytes": 55860,
+    "completeOriginalCoverageBytes": 55880,
+    "completeDefinitionCount": 54,
+    "unchangedDefinitionCount": 53,
+    "sourceForwardExact": true,
+    "sourceReverseExact": true,
+    "exactSourceRuleCount": 2,
+    "changedDefinition": [
+      {
+        "name": "_parse_mountinfo",
+        "bytes": 4508,
+        "sha256": "8bd0df09051d39a7654611096ffd32f4cffc37fbe3fdc972a0e0b0db174dd629",
+        "gitBlob": "eecf7a3aa5ac7a9d9c47cc7c4eac05d6bec8660d"
+      }
+    ],
+    "coverage": "All contiguous interstitial and declaration spans in 55d60 were independently byte/SHA joined, with Git joins for all 54 declaration bodies. The two source edits translate all later offsets by minus20 bytes without another source delta.",
+    "staticmethodPrecision": "The 0aa848 unchanged list uses undecorated def spans for ten staticmethods, while 55d60 complete coverage includes their 18-byte @staticmethod lines. This peer uses the decorator-inclusive 55d60 spans and the whole literal inverse. C acknowledged this documentation precision; no source correction is needed.",
+    "assignedDefinitionCount": 19,
+    "assignedDefinitions": [
+      {
+        "name": "need",
+        "kind": "function",
+        "bytes": 114,
+        "sha256": "4289dd0dae96a9038f0345a4535a9264e6c239b1a7b3b45fcdd32c6d14c8535a",
+        "gitBlob": "864e78d4997627df98c578ef2751085299cf88f1",
+        "unchangedFromPreservedSource": true,
+        "decoratorIncluded": false
+      },
+      {
+        "name": "plain",
+        "kind": "function",
+        "bytes": 399,
+        "sha256": "f58891ee99b00e92e5fa93e3fca3cdc14f21e1adcbc8d3cdaa7d349c20792c1f",
+        "gitBlob": "b2dd6abecc78f7a9a26fada0a550dac2521993ae",
+        "unchangedFromPreservedSource": true,
+        "decoratorIncluded": false
+      },
+      {
+        "name": "__init__",
+        "kind": "method",
+        "bytes": 2983,
+        "sha256": "21e4f00962dc65503c8d709ddb0e11c6831ecc0f6e23f7ab5bd5411b7718cd63",
+        "gitBlob": "005668a35af22e35b2961dcf52b1584537f4e2be",
+        "unchangedFromPreservedSource": true,
+        "decoratorIncluded": false
+      },
+      {
+        "name": "_error_value",
+        "kind": "method",
+        "bytes": 174,
+        "sha256": "7df702440d155e267809b9c678e9a3429a4ed0bb44b062be8c6ba4b43805ddd0",
+        "gitBlob": "3b292f0c4a0a3c5ad42e819ec3d0ab40f797a9fd",
+        "unchangedFromPreservedSource": true,
+        "decoratorIncluded": true
+      },
+      {
+        "name": "_record_close_error",
+        "kind": "method",
+        "bytes": 299,
+        "sha256": "d03a35e2cbc76a5b160a8f99e06f1c7f2dd0483171beb78e7ac896ba21e19c2a",
+        "gitBlob": "f6dd80b1ae718c8aa0845d7b256010cc0caa22f5",
+        "unchangedFromPreservedSource": true,
+        "decoratorIncluded": false
+      },
+      {
+        "name": "_guard",
+        "kind": "method",
+        "bytes": 836,
+        "sha256": "b5fe7228183b9fe7745d84ec098b41e6269519c2fb4b791a5ddded28bdb90af5",
+        "gitBlob": "b2b99744125ee192c7942e0d4cb20fcfeebcaab1",
+        "unchangedFromPreservedSource": true,
+        "decoratorIncluded": false
+      },
+      {
+        "name": "_restore_mask",
+        "kind": "method",
+        "bytes": 261,
+        "sha256": "c6b4d511f252426147adc01d219e6212dc82dd43f8c76c0c44fefbda3392d6a9",
+        "gitBlob": "3c6ae579432f1e318a0625158fe29351e1e87fce",
+        "unchangedFromPreservedSource": true,
+        "decoratorIncluded": false
+      },
+      {
+        "name": "_acquire",
+        "kind": "method",
+        "bytes": 1236,
+        "sha256": "2fec85bc48c92dd876baf9e5ff08d6b9917d4be8d688f0bf914f942b1fab2c88",
+        "gitBlob": "2a4b16cda0c1c56e35377990309a5bcda3a17b81",
+        "unchangedFromPreservedSource": true,
+        "decoratorIncluded": false
+      },
+      {
+        "name": "_release",
+        "kind": "method",
+        "bytes": 870,
+        "sha256": "746ecea3639d81074045673ada92dd13adde5b78b6eefb18c08d2196f548dd32",
+        "gitBlob": "e93de98fdce1353557d8edebd691bea69e21a8ab",
+        "unchangedFromPreservedSource": true,
+        "decoratorIncluded": false
+      },
+      {
+        "name": "_cleanup",
+        "kind": "method",
+        "bytes": 1023,
+        "sha256": "2b011e0724bc746edf046b002f3f5c6c535967f52482b265f865e43503733149",
+        "gitBlob": "39d26fe87b03a950442fa599280406e274e8dc63",
+        "unchangedFromPreservedSource": true,
+        "decoratorIncluded": false
+      },
+      {
+        "name": "_latch",
+        "kind": "method",
+        "bytes": 222,
+        "sha256": "daa7eb6d9976bb5daa97a2261a7064fa304b6520a8524c1418e1ac0bbb9889c2",
+        "gitBlob": "6dfc4b4e3b811250a727e38359e7e8c3ce1f8038",
+        "unchangedFromPreservedSource": true,
+        "decoratorIncluded": false
+      },
+      {
+        "name": "_begin",
+        "kind": "method",
+        "bytes": 146,
+        "sha256": "470e32f6a7f9663c0216541ddb99c487eaa0550d42378a416eace8c9f2dff251",
+        "gitBlob": "4b15f89c8d0ee8d4071a79cf5f7cace0545ae09f",
+        "unchangedFromPreservedSource": true,
+        "decoratorIncluded": false
+      },
+      {
+        "name": "install",
+        "kind": "method",
+        "bytes": 4080,
+        "sha256": "e5d362041da3db09dbecd0f51fc718114d9d40cb5dac4ce0a67ba711c9f10654",
+        "gitBlob": "24ee8eb40066596d8575fb0f27df14abbb6332b9",
+        "unchangedFromPreservedSource": true,
+        "decoratorIncluded": false
+      },
+      {
+        "name": "borrow_roots",
+        "kind": "method",
+        "bytes": 603,
+        "sha256": "a9d60591955ccdcb00e740e2c7a5acf331340c6c7fb003859d9435635dea6c13",
+        "gitBlob": "b3decfcc9fe3fd678e635bac624874f2024c03fe",
+        "unchangedFromPreservedSource": true,
+        "decoratorIncluded": false
+      },
+      {
+        "name": "verify",
+        "kind": "method",
+        "bytes": 376,
+        "sha256": "934214e2f5bf2f382894c32c4600f00cae50e5be8e7e7cedd40e6fb7a833d9f3",
+        "gitBlob": "6628ef1d16f4d505a489e96da942c0f4aa7324c8",
+        "unchangedFromPreservedSource": true,
+        "decoratorIncluded": false
+      },
+      {
+        "name": "_owned_json",
+        "kind": "method",
+        "bytes": 339,
+        "sha256": "c0104170ca6199c95f66763c75b8000d4d4c6ae463a0e244dd3212108af50cc7",
+        "gitBlob": "fdaa15fa95c1846cb2a22f1d91b4f0e48318c06d",
+        "unchangedFromPreservedSource": true,
+        "decoratorIncluded": true
+      },
+      {
+        "name": "_report",
+        "kind": "method",
+        "bytes": 2747,
+        "sha256": "edfb0f07d5976c69b0837a65a36f8cd6030f9cd471821cd001fbaf04ab3ca5d1",
+        "gitBlob": "03a1d77fae6bece160300d4f17da89832c2984f2",
+        "unchangedFromPreservedSource": true,
+        "decoratorIncluded": false
+      },
+      {
+        "name": "summary",
+        "kind": "method",
+        "bytes": 434,
+        "sha256": "c7528af767557c50d9a313f12a216abb77307d9d3f920395eadf469b44da5728",
+        "gitBlob": "62b8508aeb6f6ffe118e1c66866ce53c0f9bbeb5",
+        "unchangedFromPreservedSource": true,
+        "decoratorIncluded": false
+      },
+      {
+        "name": "close",
+        "kind": "method",
+        "bytes": 1279,
+        "sha256": "70b1dcb60651f43fa63e50eb1c5345610a135230eabb89ff5e76d2bf4bd652db",
+        "gitBlob": "9db5839caadc60168e0e12f974d6b3590e34ce12",
+        "unchangedFromPreservedSource": true,
+        "decoratorIncluded": false
+      }
+    ]
+  },
+  "scope": {
+    "fullFunctions": [
+      "need",
+      "plain"
+    ],
+    "fullMethods": [
+      "__init__",
+      "_error_value",
+      "_record_close_error",
+      "_guard",
+      "_restore_mask",
+      "_acquire",
+      "_release",
+      "_cleanup",
+      "_latch",
+      "_begin",
+      "_owned_json",
+      "_report",
+      "summary",
+      "close"
+    ],
+    "sharedControlFlowOnly": [
+      "install",
+      "borrow_roots",
+      "verify"
+    ],
+    "callsiteOwnershipOnly": [
+      "_walk_directory",
+      "_observe_root",
+      "_mountinfo",
+      "_verify_exports",
+      "_verify_impl",
+      "_unshare",
+      "_mount"
+    ],
+    "excluded": {
+      "functions": [
+        "canonical_decimal",
+        "canonical_identity",
+        "metadata11",
+        "unescape_mount_field",
+        "below",
+        "expected_bind_root",
+        "mount_without_ids"
+      ],
+      "methods": [
+        "_prefixes",
+        "_fstat",
+        "_stat",
+        "_flags",
+        "_ancestor",
+        "_walk_directory",
+        "_observe_root",
+        "_namespaces",
+        "_mount_path",
+        "_parse_mountinfo",
+        "_mountinfo",
+        "_covering",
+        "_unique_mount",
+        "_initial_topology",
+        "_clone_key",
+        "_join_private_baseline",
+        "_assert_table",
+        "_noatime_options",
+        "_flag_word",
+        "_configure_libc",
+        "_unshare",
+        "_mount",
+        "_check_role",
+        "_noatime_containing",
+        "_bind_readonly",
+        "_verify_exports",
+        "_verify_impl",
+        "_table_evidence"
+      ],
+      "sharedCallOrderOnly": [
+        "__init__",
+        "install",
+        "borrow_roots",
+        "verify"
+      ]
+    },
+    "otherExclusions": [
+      "Aggregate owner implementation/adoption and actual preparation binding",
+      "Source/MVS/GNU5/resource acceptance",
+      "Mount syscall behavior or actual filesystem/namespace identity",
+      "New Python syntax or fault execution",
+      "Native56, Native117, Swift23 or any engine behavior"
+    ]
+  },
+  "custody": {
+    "constructor": "All custody/state fields are established before closed-role validation. The constructor takes/copies canonical expected metadata and callback references but opens no descriptor and performs no namespace action. Validation failure stays failed and raises; it cannot have acquired physical resources.",
+    "acquire": "The prospective 24-record ceiling and empty emergency slot are checked before open. A complete record is allocated before blocking ALRM/TERM/INT. The emergency slot is assigned before the sole os.open site. Successful FD registration transfers custody before inheritance bookkeeping and mask restoration.",
+    "registrationFailure": "If dictionary registration fails after a successful open, the already-existing record names that exact FD. One close is attempted with uncertainty marked before the call. A successful return clears emergency custody; a raising close retains the emergency record and failure. No second close is attempted on that potentially reused integer.",
+    "postRegistrationFailure": "Failure in os.set_inheritable or mask restoration occurs while the registered FD remains owned. The public operation latches failure and closes through bounded cleanup, subject to exported-borrower protection.",
+    "release": "Only an integer present in the component's registry can be closed. Borrowed exports cannot be released through ordinary observation cleanup. ALRM/TERM/INT are masked through uncertainty marking, os.close and registry removal. Only a normal close return removes ownership.",
+    "maskRestoration": "Every mask restoration is attempted in finally. An exception is recorded and remains fatal even if a physical close already returned normally. The caller's previous mask is the target; the component installs no signal handler or timer.",
+    "cleanup": "Cleanup visits a snapshot of at most24 existing registry/emergency records. It makes no work-guard callback, open, read, mount, unmount, namespace restoration or child action. A cleanup record is marked attempted before release; already-uncertain/already-attempted records are skipped. The emergency record is never retried.",
+    "failureLatch": "The first operation failure is retained; every later close/mask error remains explicit. No failure path resets the failed state. Physical closure alone cannot convert a FAILED report to success.",
+    "borrowedRoots": "After a successful borrow, normal failure handling retains the five exported FD records. Consumer objects must finish and close before the caller invokes component.close; consumers must not os.close the lent FD integers. The component does not count active borrower objects or prove their completion internally.",
+    "noOldRootClosure": "The constructor takes expected metadata rather than external root handles. All explicit close sites operate on a newly acquired registry entry or its registration emergency record. Old resource/source roots remain caller-owned.",
+    "returnOwnership": "Borrowing returns newly allocated FD and metadata dictionaries; reports pass through plain/canonical JSON copying. The exact FD integers remain component-owned. Caller mutation of returned containers cannot mutate the registry or retained metadata.",
+    "explicitClose": "close refuses a concurrent active operation. It consults the original callbacks once only while live, then cleans through the bounded emergency path even if that consultation refuses. CLOSED requires no registered/emergency custody and no close errors. Repeated calls never retry an uncertain numeric FD.",
+    "memoryFailureBoundary": "Allocation/reporting failure propagates or leaves FAILED state; this source does not claim that Python memory exhaustion can always emit a final JSON record. It never reports proved closure by dropping an unresolved record."
+  },
+  "bounds": {
+    "declaredOwnedDescriptorCap": 24,
+    "exactNormalPathDerivation": [
+      {
+        "role": "root",
+        "path": "/",
+        "chainDescriptors": 1,
+        "verifyPeak": 7
+      },
+      {
+        "role": "development",
+        "path": "/mnt/development",
+        "chainDescriptors": 3,
+        "verifyPeak": 9
+      },
+      {
+        "role": "goroot",
+        "path": "/mnt/development/toolchains/go1.27.4/go",
+        "chainDescriptors": 6,
+        "verifyPeak": 12
+      },
+      {
+        "role": "module",
+        "path": "/root/go/pkg/mod",
+        "chainDescriptors": 5,
+        "verifyPeak": 11
+      },
+      {
+        "role": "usr",
+        "path": "/usr",
+        "chainDescriptors": 2,
+        "verifyPeak": 8
+      },
+      {
+        "role": "etc",
+        "path": "/etc",
+        "chainDescriptors": 2,
+        "verifyPeak": 8
+      },
+      {
+        "role": "preparation",
+        "path": "/mnt/development/projects/evidence/pinkha-w1-structural-native56-20261129-preparation1",
+        "chainDescriptors": 6,
+        "verifyPeak": 12
+      },
+      {
+        "role": "source",
+        "path": "/mnt/development/projects/evidence/pinkha-w1-structural-native56-20261129-runtime1/source",
+        "chainDescriptors": 7,
+        "verifyPeak": 13
+      },
+      {
+        "role": "output",
+        "path": "/mnt/development/projects/evidence/pinkha-w1-structural-native56-20261129-runtime1",
+        "chainDescriptors": 6,
+        "verifyPeak": 12
+      },
+      {
+        "role": "cache",
+        "path": "/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127",
+        "chainDescriptors": 6,
+        "verifyPeak": 12
+      }
+    ],
+    "maximumLiteralWalkDescriptors": 7,
+    "maximumSuccessfulComponentOwnedDescriptors": 13,
+    "maximumDerivation": "The longest fixed path is source: seven simultaneous path descriptors including /. With five persistent exports and one first-walk leaf, the second complete walk peaks at13 component-owned descriptors. Earlier setup/export acquisition phases are no larger; mountinfo adds only one. This is source arithmetic, not a measured process-wide FD peak.",
+    "failureBound": "An acquisition is prospectively capped before its one open; an acquisition/observation error enters sticky failure and bounded cleanup without another acquisition. Emergency custody remains included in the declared bound. Caller and borrower-owned FDs outside this registry are not counted as component-owned.",
+    "explicitPhysicalSites": [
+      {
+        "operation": "open",
+        "line": 232,
+        "text": "fd = os.open("
+      },
+      {
+        "operation": "close",
+        "line": 242,
+        "text": "os.close("
+      },
+      {
+        "operation": "close",
+        "line": 265,
+        "text": "os.close("
+      }
+    ],
+    "noDupOrEnumerationSites": true,
+    "cumulativeOperations": 65536,
+    "setupSeconds": 10,
+    "reportBytes": 1048576,
+    "mountinfoBytes": 1048576,
+    "mountinfoRows": 1024,
+    "mountinfoLineBytes": 16384,
+    "checkedWork": "Every normal observation/open/read/mutation path inspected invokes the original guard; fixed time/mask/inheritance/close bookkeeping has its separate explicit custody path. No claim that every low-level syscall receives a distinct callback is made.",
+    "deadline": "The fixed setup stopwatch starts before the first owner callback and is checked before/after callbacks until successful install. The original zero-argument deadline/checkpoint callbacks must return None or raise. Setup adds a cap inside the original owner allowance; no timer/resource allowance is raised or reset.",
+    "finalization": "Cleanup deliberately does not re-enter a failed deadline/resource callback. Its finite record bound and the aggregate's unchanged external finalization deadline remain mandatory; no kernel syscall completion-time guarantee is inferred.",
+    "reportLimit": "Complete JSON must fit1MiB. Retaining several raw mount tables may cause a bounded refusal even when each individual table fits its own cap. This peer does not establish actual report size or setup-time fit."
+  },
+  "operationPaths": {
+    "install": "Exactly one attempt is admitted. All pre-mount descriptors close before namespace mutation. Final exported roots are opened only after the six mounted views complete; the held/fresh observations then leave only five registered exports before success. Any interruption before borrow allows latch cleanup to close all component-owned FDs; namespace restoration is deliberately not attempted.",
+    "borrowedFailure": "The borrowed-out flag is sticky before returning the handles. A failure after that flag is set conservatively retains exported custody even if the caller has not consumed the return value. Explicit component.close remains required.",
+    "verification": "Temporary directory and mountinfo reads use the same registry and release path. At successful verification completion, opened keys must equal exactly the five export values, with no emergency record or close error.",
+    "summary": "Uses owned memory only, with no callback or physical I/O. Reporting failure stays fatal. The report distinguishes failed/closed/installed state and lists unresolved custody.",
+    "serialUse": "The API requires one serial nonreentrant operation and nonreentrant owner callbacks. The busy latch is not a general cross-thread lock. Shared caller review must preserve this execution model."
+  },
+  "donorReuse": {
+    "source": {
+      "gitBlob": "4b7902261d7b703eaeb5698975e13f4abc6685c7",
+      "bytes": 60504,
+      "sha256": "93152e8469555ae344fd935957cf26b41cb283264d58792286e34b395d3d9338"
+    },
+    "sourcePeer": {
+      "gitBlob": "9a9dd1a11796f7c182de1a71a4b24c9ee1070cd2",
+      "bytes": 6897,
+      "sha256": "aef0c42bcdef77b0c0ee1e3b3689aa9956e05ed910da74e68d4257154ff0540c"
+    },
+    "actualSyntheticSeven": {
+      "gitBlob": "325ebc4b81be8b54c7eca2580787863a36e3dea1",
+      "bytes": 7317,
+      "sha256": "b6870a1ce183701b4073a89fc4aac00d762879bfce8faf41497c126613338087"
+    },
+    "reviewedPattern": "The held corrected reader's complete _acquire/_release/_cleanup bodies and its existing source peer/actual-seven qualification were read for the preallocated emergency record, signal-masked registration, uncertain-close retention and no-retry rule.",
+    "exactness": "The namespace class is new/adapted source. This peer makes no whole-donor inverse or copied-method identity claim. All namespace lifecycle methods were reviewed in full.",
+    "actualLimit": "The seven old synthetic cases qualify the exact public-reader donor only. They are not rerun here and do not establish actual behavior of this new namespace class."
+  },
+  "callerObligations": [
+    "Supply the exact ten current physical identities and derive the closed stage_state from real complete source-stage and resource ownership, with zero prior native/dependency children.",
+    "Keep operations and callbacks serial/nonreentrant and use the unchanged outer main/final deadlines and resource policy.",
+    "Complete and close all borrower objects before component.close; borrowers never close lent descriptor integers.",
+    "Treat any FAILED status, unresolved custody, close/mask error or reporting exception as fatal, even when all physical descriptor closes returned.",
+    "Keep Root's mount/parser/full11/resource-adoption review and all future syntax/physical execution gates separate.",
+    "Do not infer current ROOT/DEV capacity, GNU5 success, Native56 acceptance or cache-release authority from this source peer."
+  ],
+  "execution": {
+    "hostCalls": 0,
+    "pythonParserCalls": 0,
+    "moduleImportsOrExecutions": 0,
+    "syntheticSuites": 0,
+    "namespaceOrMountActions": 0,
+    "sourceEdits": 0,
+    "nativeEvents": 0
+  }
+}
