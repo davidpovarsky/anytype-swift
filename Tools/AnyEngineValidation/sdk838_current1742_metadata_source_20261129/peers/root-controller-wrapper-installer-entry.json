@@ -1,0 +1,199 @@
+{
+  "schema": "pinkha-sdk838-root-controller-installation-entry-peer-v1",
+  "status": "SOURCE_REVIEW_CLEAR_PENDING_GENUINE_TRANSFER_INSTALLATION_AND_BOUND_ENTRY",
+  "subjects": {
+    "installer": {
+      "gitBlob": "b2867dea32b2c603c51eb58582232fda6877bded",
+      "bytes": 819886,
+      "sha256": "c89333f668c7885760beac9fd5e4faecd9a564b15c73285e962c561cd8cd5286"
+    },
+    "entryTemplate": {
+      "gitBlob": "aafcf7ee887e1abbf9b88520828d32dd7e0d7d36",
+      "bytes": 10111,
+      "sha256": "cf3dfedda22ef45cb803d10b57b1288371faaf89a47fc839974ac7da7e8f0004"
+    },
+    "derivation": {
+      "gitBlob": "c522ac82b7093d2794d2687e794845699adc703e",
+      "bytes": 31978,
+      "sha256": "a01a4a0a815a49c5fcd29dd69033365204b5e5d081d32dceba7c020180ba7912"
+    },
+    "controller": {
+      "gitBlob": "2f5ccf38e94ab24c9911e2de76ec28e77dea8ed1",
+      "bytes": 45031,
+      "sha256": "895b0e90b48048fec71e368219064d0eda8b1f51fa3d52e0d63843e0db025d95"
+    },
+    "packet": {
+      "gitBlob": "045d5bdf99667ac3d337464b3153f0d794438f97",
+      "bytes": 562134,
+      "sha256": "679091c49aa87758a369e5f3190346fe2a39abb8ab0ed339e11e91405f4f87f9"
+    },
+    "wrapper": {
+      "gitBlob": "096b55f51e775bdf36fed5e47e2b99c90b5ace39",
+      "bytes": 18165,
+      "sha256": "2be72dba5286a1eca7180bc2622514e701e0df3b2b3e6536ce76f346bc7a64b7"
+    },
+    "sourceContract": {
+      "gitBlob": "43cc30b57ec72df96ddc41e45c1d78e74c3af581",
+      "bytes": 41329,
+      "sha256": "ec3874b74bbbf5b0de1780a1d32fb84531fc55c8bda1dffbe8d8bc62929161b2"
+    },
+    "sourceDerivation": {
+      "gitBlob": "fbeba3f091e7d4f773198dc7863533b2346d313c",
+      "bytes": 51619,
+      "sha256": "48c510b82a89e8cb3374e2b8372710ec6b7fba59422883376d9c8c3cd6a32c35"
+    }
+  },
+  "complementaryQueryPeer": {
+    "gitBlob": "e29d4790ca6a566a9df9f6da0e49c5042ce93792",
+    "bytes": 16970,
+    "sha256": "2e29c90408fc431cb9f9dc30a5b2c9457a3421315842abedede48733372d7043"
+  },
+  "controllerAndWrapperMechanical": [
+    {
+      "name": "controller",
+      "rules": 41,
+      "occurrences": 60,
+      "wholeForward": true,
+      "wholeInverse": true
+    },
+    {
+      "name": "wrapper",
+      "rules": 4,
+      "occurrences": 4,
+      "wholeForward": true,
+      "wholeInverse": true
+    }
+  ],
+  "installerAndEntryMechanical": {
+    "closed": [
+      {
+        "name": "installer",
+        "rules": 18,
+        "occurrences": 23,
+        "wholeForwardExact": true,
+        "wholeInverseExact": true
+      },
+      {
+        "name": "entry",
+        "rules": 15,
+        "occurrences": 20,
+        "wholeForwardExact": true,
+        "wholeInverseExact": true
+      }
+    ],
+    "payloads": [
+      {
+        "name": "qualify_metadata838.py",
+        "gitBlob": "2f5ccf38e94ab24c9911e2de76ec28e77dea8ed1",
+        "bytes": 45031,
+        "sha256": "895b0e90b48048fec71e368219064d0eda8b1f51fa3d52e0d63843e0db025d95",
+        "canonicalBase64": true,
+        "independentBodyExact": true
+      },
+      {
+        "name": "source-packet.json",
+        "gitBlob": "045d5bdf99667ac3d337464b3153f0d794438f97",
+        "bytes": 562134,
+        "sha256": "679091c49aa87758a369e5f3190346fe2a39abb8ab0ed339e11e91405f4f87f9",
+        "canonicalBase64": true,
+        "independentBodyExact": true
+      }
+    ],
+    "payloadBytes": 607165,
+    "embedded": [
+      {
+        "role": "readonlyWrapper",
+        "gitBlob": "096b55f51e775bdf36fed5e47e2b99c90b5ace39",
+        "bytes": 18165,
+        "sha256": "2be72dba5286a1eca7180bc2622514e701e0df3b2b3e6536ce76f346bc7a64b7"
+      },
+      {
+        "role": "ownerHelper",
+        "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+        "bytes": 9527,
+        "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+      }
+    ]
+  },
+  "review": {
+    "controllerLifecycle": "Original fresh ROOT/Mem gates, exclusive output, separate16MiB source and64MiB namespace reserves,45s one-f9 command, main90/final30/absolute150,512MiB sampled group RSS,8MiB log, exact process closure and bounded primary/terminal/failure receipts are preserved. One current Object+journal dependency query replaces the former two queries; no compile/test command is requested. Complete source/staged/control/packet final audits and parent mount namespace equality remain mandatory.",
+    "graphAndSelection": "C e29d independently owns full map,12 payload/826 copy composition, unchanged original Object15+19 and journal8+60 selectors, main-module and complete variant/dependency closure. Root additionally independently applies all41 controller/4wrapper inverses, reads the new complete graph join and final caller, and verifies the embedded whole wrapper and original f9. Retained596 metadata reads are explicitly removed; unchanged accepted CRDT13 metadata is not rerun.",
+    "installer": "Whole18 rules/23 occurrences reproduce b286 and restore a8b exactly. Both installed raw payloads are independently equal to the whole-fetched controller and packet, including canonical base64/bytes/SHA/Git. Entire exact ROWS spans are source-bound without executing them. Two payloads total607165 bytes; original per-file2MiB,25s work/30s absolute and original reserve/floors remain. Three compile calls parse only the current controller, wrapper and original f9; no compiled body is executed by this installer.",
+    "installerCustody": "Both installer and entry allocate one of32 fixed slots plus its record before os.open under the owned signal mask. Mark-before-close retains uncertainty, and any OS/bookkeeping failure blocks later source execution or positive closure. Cleanup skips uncertain numeric descriptors and still closes remaining certain ones; fixed masks restore in finally. Entry retains original operation errors. The current installer preserves a FAIL when its25s work check fails and bounds final emission by30s/16KiB.",
+    "inheritedLimits": "Installer applies min(inherited,unchanged ceilings) for five resource pairs and reports actual applied pairs. Entry refuses inherited AS/CPU/FSIZE headroom below the unchanged controller's required pair before target I/O; its own AS/CPU/CORE applications cannot raise those inherited values. Controller and child resource policies themselves remain byte-exact except declared current scope changes.",
+    "entry": "Whole15 rules/20 occurrences reproduce aafcf and invert to a154. PIN remains None: no inode or original result is fabricated. It requires a genuine whole successful two-file installer receipt, isolated unoptimized Python -I -B -c with argv[-c], exact fixed preparation and ancestor identities, both installed source SHA/Git/bytes/full11, two bounded membership scans and complete positive owned-FD closure. Only then is the exact compiled controller executed in the same PID.",
+    "boundaries": "The source-transfer allocation and its exact uploaded-source bootstrap remain separate Root prerequisites. A successful upload is not installation; the template is not dispatchable before one exact actual PIN substitution. Installer success itself grants no SDK source-stage, dependency, compiler, GNU or runtime test credit."
+  },
+  "limits": {
+    "ROOTinitial": 1140850688,
+    "MemInitial": 2147483648,
+    "MemLive": 1073741824,
+    "installationReservationFormula": "sum((ceil(payloadBytes/block)+1)*block for the two files)+65536, with block=max(f_bsize,f_frsize,4096)<=65536",
+    "installationReservationAt4096": 684032,
+    "requiredROOTAt4096": 1141534720,
+    "beforeEachWrite": "original INITIAL plus current rounded write bytes plus 65536, and original live memory",
+    "afterInstallationROOT": 1140850688,
+    "ASCeiling": [
+      268435456,
+      268435456
+    ],
+    "CPUCeiling": [
+      8,
+      9
+    ],
+    "FSIZECeiling": [
+      2097152,
+      2097152
+    ],
+    "NOFILECeiling": [
+      32,
+      32
+    ],
+    "CORE": [
+      0,
+      0
+    ],
+    "inheritedLimits": "For all five pairs use min(existing, original ceiling), interpreting infinity explicitly; verify the applied pair and report before/requested/applied. No lower inherited limit is increased.",
+    "workSeconds": 25,
+    "absoluteSeconds": 30,
+    "outerSeconds": 45,
+    "stdoutBytes": 16384,
+    "transferReservation": "Additional transfer-source allocation is owned by Root before source upload. Installation reserve does not silently include the source upload."
+  },
+  "query": {
+    "argv": [
+      "list",
+      "-deps",
+      "-test",
+      "-json",
+      "./internal/object",
+      "./internal/migrationintent"
+    ],
+    "maximumCommands": 1,
+    "maximumRecords": 1024,
+    "timeoutSeconds": 45,
+    "sourceFiles": 838,
+    "sourceLogicalBytes": 7808092,
+    "oldSDKCopies": 826,
+    "suppliedCurrentBodies": 12,
+    "selectedFutureObjectEvents": 34,
+    "selectedFutureJournalEvents": 68,
+    "actualTestMethods": 0,
+    "CRDTMetadataReplay": false
+  },
+  "sourceScopes": {
+    "currentSDK838": true,
+    "currentANY904": false,
+    "currentNative1742Models": false,
+    "currentNative56": false,
+    "currentJournal68": false
+  },
+  "hostActionsAtPeer": {
+    "upload": 0,
+    "installer": 0,
+    "entry": 0,
+    "metadata": 0,
+    "tests": 0
+  },
+  "requiredNext": "Preserve normal source publication. Obtain one fresh original capacity and coordinated writer window, actual exact source upload and bootstrap qualification, original successful installer output, then freeze and peer only the actual PIN substitution before one original metadata invocation. No unchanged actual stage or accepted test is replayed."
+}

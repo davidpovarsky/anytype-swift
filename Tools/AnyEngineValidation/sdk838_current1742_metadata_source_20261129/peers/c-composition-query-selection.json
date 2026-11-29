@@ -1,0 +1,340 @@
+{
+  "schema": "pinkha-c-current-sdk838-composition-query-selection-peer-v1",
+  "status": "SOURCE_CLEAR_SCOPED_NOT_RUN",
+  "reviewer": "C /root/migration",
+  "subjects": {
+    "packet": {
+      "gitBlob": "045d5bdf99667ac3d337464b3153f0d794438f97",
+      "bytes": 562134,
+      "sha256": "679091c49aa87758a369e5f3190346fe2a39abb8ab0ed339e11e91405f4f87f9"
+    },
+    "controller": {
+      "gitBlob": "2f5ccf38e94ab24c9911e2de76ec28e77dea8ed1",
+      "bytes": 45031,
+      "sha256": "895b0e90b48048fec71e368219064d0eda8b1f51fa3d52e0d63843e0db025d95"
+    },
+    "wrapper": {
+      "gitBlob": "096b55f51e775bdf36fed5e47e2b99c90b5ace39",
+      "bytes": 18165,
+      "sha256": "2be72dba5286a1eca7180bc2622514e701e0df3b2b3e6536ce76f346bc7a64b7"
+    },
+    "contract": {
+      "gitBlob": "43cc30b57ec72df96ddc41e45c1d78e74c3af581",
+      "bytes": 41329,
+      "sha256": "ec3874b74bbbf5b0de1780a1d32fb84531fc55c8bda1dffbe8d8bc62929161b2"
+    },
+    "completeDerivation": {
+      "gitBlob": "fbeba3f091e7d4f773198dc7863533b2346d313c",
+      "bytes": 51619,
+      "sha256": "48c510b82a89e8cb3374e2b8372710ec6b7fba59422883376d9c8c3cd6a32c35"
+    }
+  },
+  "scope": "Independent received-data composition, original selectors and the new single metadata-query/target-variant join. Root retains full controller, wrapper, installer, resource/lifecycle and all actual dispatch.",
+  "findings": [],
+  "sourceMaps": {
+    "priorSDK827": {
+      "gitBlob": "99c640567edea4134e0bea3eae2460353eb1e9b1",
+      "bytes": 164235,
+      "sha256": "beaab7a0f5f97d1dbcb3e0cbb526663ffc652c4df22fb0a8ac18c12773963425"
+    },
+    "currentSDK838": {
+      "gitBlob": "c8ef22cd5cb1774a1ae4e7ffdcd933381afb3e95",
+      "bytes": 166640,
+      "sha256": "9f3915e3d8d8c48dba82d518883126b5ecbdca6200ab0622ae10f8fcfa40442f"
+    },
+    "selectedW3": {
+      "gitBlob": "7d5972804434eee796b635a20606bcb1d55512e3",
+      "bytes": 412494,
+      "sha256": "0e9f83380b8c569603c2b337b134dbef11b23a1cb99b6e578dd7494f1c526df1"
+    },
+    "normalizedCurrent1742": {
+      "gitBlob": "6a105138f1d6167b06f8bc6fc726205a059dbd98",
+      "bytes": 398558,
+      "sha256": "42a84362fc5cbc9dac3ce4862c0df8d2774215a5835657d854e187ba927e0d16"
+    },
+    "prior1724": {
+      "gitBlob": "b7fd27ae1e4dc17371d609f35ab0e26a17aa4492",
+      "bytes": 393850,
+      "sha256": "7b5c94e607f51234d0841103d07d66d8770c3fe2bb109e661a9bdd44d796b7f2"
+    }
+  },
+  "selectionAuthorities": {
+    "native27": {
+      "gitBlob": "fff02472bba4d7c7bdd0abe7218edd77fa15c8e9",
+      "bytes": 5663,
+      "sha256": "53d63912027a965a21ac580888767bb1f6d5292d3e4d3903b8736916007378b4"
+    },
+    "inverse7WithinInverse10": {
+      "gitBlob": "5864f79a1124e092fc4785468db725c651839616",
+      "bytes": 2615,
+      "sha256": "61fedd838b076e8cfad2298ebc245e8e2eac9fa1684598e7d1fe1e109111722a"
+    },
+    "journal68": {
+      "gitBlob": "438b623ce14caf4f5803a4fd0dc92903fbe70c75",
+      "bytes": 9788,
+      "sha256": "dea71d0a02419c607ea6af32885d5bdf079d6c2625f2bc16b5283a3b17388fa1"
+    }
+  },
+  "independentPacketJoin": {
+    "packet": {
+      "gitBlob": "045d5bdf99667ac3d337464b3153f0d794438f97",
+      "bytes": 562134,
+      "sha256": "679091c49aa87758a369e5f3190346fe2a39abb8ab0ed339e11e91405f4f87f9"
+    },
+    "embeddedContractExact": true,
+    "priorMapExact": true,
+    "finalMapExact": true,
+    "normalizedSelectedMapExact": true,
+    "selectedSDKProjectionExact": true,
+    "originalRows": 830,
+    "originalSDK": 827,
+    "originalSDKBytes": 7738111,
+    "copiedFiles": 826,
+    "copiedBytes": 7727442,
+    "suppliedFiles": 12,
+    "suppliedBytes": 80650,
+    "supplies": [
+      {
+        "path": "candidate/internal/commitguard/guard.go",
+        "sourceMode": 384,
+        "gitBlob": "90a30bcdb34dc713332fd3fbdc5853e3daea313f",
+        "bytes": 11328,
+        "sha256": "e55f754e839707e8b03493bb6e8fdabc5e788743895b06feb365902b75bab990"
+      },
+      {
+        "path": "candidate/internal/commitguard/prepared_rendition.go",
+        "sourceMode": 384,
+        "gitBlob": "2fe0dd83cfd67e7e3272e08f6f784ec4ff1061f3",
+        "bytes": 7254,
+        "sha256": "db4b6ad8d4ae43b9cf478e9c57abcc15e7e7aa045ce876b115a932c1f4fc6b28"
+      },
+      {
+        "path": "candidate/internal/migrationintent/rendition.go",
+        "sourceMode": 384,
+        "gitBlob": "8d51ba18050cad598eb7d2a280f323248f36d8ad",
+        "bytes": 15621,
+        "sha256": "49dc75deb3b864670f26f698fb5ba10d73d244b9ae2a934a1f07b65332fd0e45"
+      },
+      {
+        "path": "candidate/internal/object/migration_rendition.go",
+        "sourceMode": 384,
+        "gitBlob": "95f63a3cff9cac821623d4ec96dc19e6f01071e9",
+        "bytes": 12671,
+        "sha256": "8814ee33063ef191b2ef9ae73ec1fdb1b3bfdf0c5660a7c5d190f1a20fc61116"
+      },
+      {
+        "path": "candidate/internal/object/structural_editor_discovery_test.go",
+        "sourceMode": 420,
+        "gitBlob": "5abb70b4e85655c994deef74b66eb591ce41d9a3",
+        "bytes": 3261,
+        "sha256": "0e244e26c8c11b38053de2453b32d1017365f7aada98a44883fbbe467964ef68"
+      },
+      {
+        "path": "candidate/internal/object/structural_editor_discovery.go",
+        "sourceMode": 420,
+        "gitBlob": "94ddd29e16fff2c8c0460e90ccc93b7f2f05e19e",
+        "bytes": 3132,
+        "sha256": "9a2ff6f04ab04a85b26fbf6a920cb5924d3556df234e2782a4c54dc0f1ec0c5f"
+      },
+      {
+        "path": "candidate/internal/spaceimpl/migration_rendition.go",
+        "sourceMode": 384,
+        "gitBlob": "ab90fe8740242e96e5e401ec34bb95adb0f1fb65",
+        "bytes": 11572,
+        "sha256": "98de4c1520b7961aac66d27acd762aef2e15395215269f613d580235adbcb3b4"
+      },
+      {
+        "path": "candidate/internal/spaceimpl/structural_editor_discovery.go",
+        "sourceMode": 420,
+        "gitBlob": "dafa8e7e1c6834b49bb2e0f8440b52482a559a34",
+        "bytes": 1593,
+        "sha256": "0ed77f340dbb5811665734e7be87d3fa0278ac1910bfc2599cdf1b0ce813b4b2"
+      },
+      {
+        "path": "candidate/internal/spaceobjects/migration_rendition.go",
+        "sourceMode": 384,
+        "gitBlob": "ab2c5b88fc818336245cafe5139124c4d093c7c4",
+        "bytes": 8139,
+        "sha256": "adf0e89e8d1273bf8fe27cedbd9020c8f5f32f917a1d44fd87ae202982ed7ac8"
+      },
+      {
+        "path": "candidate/internal/spaceobjects/structural_editor_discovery.go",
+        "sourceMode": 420,
+        "gitBlob": "696316cf1eed1bb0b47810c36c6674fc9770e2a7",
+        "bytes": 2483,
+        "sha256": "e920f9efbfb36e9729425d804a4794a796f7e5405174570b1240baec8942601c"
+      },
+      {
+        "path": "candidate/space/migration_rendition.go",
+        "sourceMode": 384,
+        "gitBlob": "3840667d520b6d65143321e2c0eb27cae10f265c",
+        "bytes": 2541,
+        "sha256": "6231d5644061e829b2581451e8dced1450dafd8bd98ed35299ab3764a978bd97"
+      },
+      {
+        "path": "candidate/space/structural_editor_discovery.go",
+        "sourceMode": 420,
+        "gitBlob": "8424f0820a946851b0b10c71b36dbd6fc7da022d",
+        "bytes": 1055,
+        "sha256": "3e7f87fcc24a6e531d40e1a1c79213a3ce4d38c4eaf22af989d7de041e7957dc"
+      }
+    ],
+    "finalFiles": 838,
+    "finalBytes": 7808092,
+    "directories": 57,
+    "allocationReservationAt4096": 13950976,
+    "allocationMatches": true,
+    "combinedDiff": {
+      "unchanged": 1721,
+      "added": 18,
+      "modified": 3,
+      "removed": 0
+    },
+    "selection": {
+      "objectParents": 15,
+      "objectChildren": 19,
+      "journalParents": 8,
+      "journalChildren": 60,
+      "fullParents": 23,
+      "fullChildren": 79,
+      "allOriginalLiteralSelectorsExact": true,
+      "allSelectedAssertionBodyPinsExact": true,
+      "journalOriginalRows": [
+        [
+          "internal/migrationintent/structural_editor_group.go",
+          {
+            "bytes": 12383,
+            "sha256": "82bb2a1ef60e2f6789838ee8ca180528728072180c8a039b25fa5ba453b2c2e6"
+          }
+        ],
+        [
+          "internal/migrationintent/structural_editor_group_test.go",
+          {
+            "bytes": 26936,
+            "sha256": "07ecb20d8c95974bb32b4091377a32ab12a7cc76266c5507350ff1acc5e6fb15"
+          }
+        ]
+      ]
+    },
+    "goModAndGoSumUnchanged": true,
+    "actualMetadata": false,
+    "minimumRoundedPayloadAndDirectoryBytes": 9818112,
+    "reservationFormula": "sum((ceil(fileBytes/4096)+1)*4096) + 57*4*4096",
+    "embeddedWrapperWholeExact": true,
+    "embeddedF9WholeExact": {
+      "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+      "bytes": 9527,
+      "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+    }
+  },
+  "mechanicalInverse": {
+    "controllerRules": 41,
+    "controllerOccurrences": 60,
+    "wrapperRules": 4,
+    "wholeForwardAndInverse": true,
+    "explicitPerStepOffsetAndSHA": true
+  },
+  "compositionConclusions": [
+    "The exact packet contains 827 immutable original SDK rows and three original tool rows. Every SDK row has its exact physical old-candidate path, private actual mode 0600 and separately preserved sourceMode. The old 827-file logical map is reconstructed byte-for-byte from those rows and reproduces 99c640.",
+    "The declared one guard replacement and eleven additions are applied to that complete prior map. All twelve received base64 bodies round-trip canonically and match their whole Git, SHA-256, byte count and logical source mode. The source packet supplies exactly those paths and no others.",
+    "The copied subset is precisely 826 original files / 7,727,442 bytes; twelve supplies are 80,650 bytes. The final 838 files / 7,808,092 bytes reproduce c8ef22 exactly, including every source mode.",
+    "The selected W3 map has one literal any/ prefix removed from each path, without another normalization. That complete normalized1742 map reproduces 6a105, and its .runtime-artifacts/sdk-source/ projection equals currentSDK838 exactly. The complete combined difference remains 1,721 unchanged paths, 18 additions, three modifications and no removals.",
+    "The new physical source stage remains distinct from its provenance map: private created files are 0600 even where the selected logical source mode is 0644. No original source mode or existing file is silently rewritten.",
+    "The exact current path set has 57 source directories including candidate root. The controller's original conservative allocation expression, sum((ceil(fileBytes/4096)+1)*4096)+57*4*4096, produces 13,950,976 bytes, below the unchanged16MiB source ceiling. The simpler rounded payload+one-directory-block sum is only 9,818,112 and is explicitly not substituted for that reservation.",
+    "The original go.mod and go.sum bytes remain exact. The whole 6,001-byte go.mod has the unchanged SDK module, no replace directive, and the existing klauspost/compress v1.20.3 requirement. No ANY module context or replacement is introduced in this SDK stage.",
+    "The embedded 41,329-byte source contract is byte-identical to the separately frozen contract. Packet selection/composition/target/query fields agree with it. The embedded readonly wrapper is exact096b55 and the process owner is whole exacte2155; no alternative wrapper or owner is substituted."
+  ],
+  "query": {
+    "argv": [
+      "list",
+      "-deps",
+      "-test",
+      "-json",
+      "./internal/object",
+      "./internal/migrationintent"
+    ],
+    "commands": 1,
+    "declaredTargets": [
+      "github.com/anyproto/any-sync-sdk/internal/object",
+      "github.com/anyproto/any-sync-sdk/internal/migrationintent"
+    ],
+    "requiredVariantFamilies": [
+      "ordinary production",
+      "ForTest internal test variant",
+      "generated .test main"
+    ],
+    "maximumFreshRecords": 1024,
+    "maximumDependencyEdges": 131072,
+    "reviewedSource": [
+      "parse_metadata",
+      "metadata_names",
+      "metadata_index",
+      "dependency_walk",
+      "join_current_descriptions",
+      "packet exact query/target guards",
+      "single wrapper PHASES declaration",
+      "actual returned target membership loop"
+    ],
+    "conclusions": [
+      "Parent and wrapper agree on one fixed tests phase and identical Go list argv. No -run filter is invoked by this metadata command, and no selected method or accepted cohort is replayed.",
+      "The fresh index rejects duplicate import identities, package errors, DepsErrors and Incomplete records. Both ordinary target records and their actual internal-test/generated-main identities are mandatory.",
+      "ForTest identities must belong to one requested target and retain its exact bracket suffix. Actual SDK rows must bind the current candidate/main go.mod and have no version or replacement. Standard rows stay under exactGOROOT; external rows stay under the private readonly module-cache view with a nonempty version and no replacement or other main module.",
+      "The dependency walk resolves Imports and Deps through the actual ImportMap, bounds the worklist/edges, permits the special C pseudo-import only with declared CgoFiles, and requires complete fresh output to equal the reachable union. This is a new current graph, not a silent re-use of old827 descriptions.",
+      "Each ordinary target's GoFiles/TestGoFiles/XTestGoFiles/IgnoredGoFiles union must equal its complete declared final Go file set; duplicate names, target CgoFiles and InvalidGoFiles are refused. Every supplied target body must appear in the appropriate actual GoFiles or TestGoFiles category.",
+      "Retained metadata logs are not physically read by this successor. Existing qualified CRDT13 metadata remains a separate future composition input and no CRDT query or accepted behavior is replayed.",
+      "The future ANY904 query remains a separate SDK-root-qualified phase. This SDK metadata packet does not pretend to stage ANY904 or prove its complete main-module graph."
+    ]
+  },
+  "selection": {
+    "objectParents": 15,
+    "objectChildren": 19,
+    "journalParents": 8,
+    "journalChildren": 60,
+    "totalParents": 23,
+    "totalChildren": 79,
+    "totalFutureEvents": 102,
+    "literalOriginalParentOrderExact": true,
+    "literalOriginalChildOrderExact": true,
+    "anchoredRegexpExact": true,
+    "originalMethodSelectionAdded": 0,
+    "allSelectedAssertionBodyPinsUnchanged": true,
+    "currentAddedDiscoveryTests": "The only supplied new Object test file contains two new TestStructuralDiscovery... declarations, no TestMain or init. Its complete bytes are admitted for future compilation/metadata, but neither method enters the existing Object34 selection.",
+    "journalSourceAuthority": "The selected current map retains authored7d66/5829 exact bodies, not a silent formatted-overlay substitution.",
+    "currentJournalAddition": {
+      "pin": {
+        "gitBlob": "8d51ba18050cad598eb7d2a280f323248f36d8ad",
+        "bytes": 15621,
+        "sha256": "49dc75deb3b864670f26f698fb5ba10d73d244b9ae2a934a1f07b65332fd0e45"
+      },
+      "path": "internal/migrationintent/rendition.go",
+      "completeBodyRead": true,
+      "ordinaryFileWithoutBuildConstraints": true,
+      "imports": [
+        "bytes",
+        "context",
+        "crypto/rand",
+        "crypto/sha256",
+        "encoding/binary",
+        "encoding/hex",
+        "encoding/json",
+        "errors",
+        "fmt",
+        "strings",
+        "unicode/utf8",
+        "github.com/anyproto/any-store/v2",
+        "github.com/anyproto/any-sync-sdk/internal/payloads"
+      ],
+      "explicitInitOrTestMain": false,
+      "implication": "This is a new ordinary source member of the selected journal package. Its exact current production and test-variant metadata must be refreshed by the shared SDK query; old827 journal metadata cannot be promoted. This peer does not review rendition behavior or grant a compile/test result."
+    },
+    "allFutureEvents": "NOT_RUN"
+  },
+  "sourceReviewLimits": [
+    "The complete controller/wrapper literal inverses were independently reproduced mechanically, including all41 rules/60 exact offsets and all four wrapper rules. That is a source composition check, not a duplicate whole lifecycle peer.",
+    "Only the new query/index/walk/module/target membership bodies and the relevant packet/staging-map joins were semantically reviewed here. Root retains descriptor/lifetime, mount, output-retention, setup and dispatch ownership.",
+    "The old three tool rows retain their explicitly declared historical atime allowance. This peer does not widen that inherited rule or describe all historical tool identities as a new strict full11 observation.",
+    "No Python or Go was parsed, imported, compiled or executed by C; no host read, filesystem source stage, cache read, network boundary, test event or new physical owner was observed.",
+    "Current package counts, exact fresh dependency identities, tool/GNU/header bytes, subsequent input capture, native/journal runtime owner and resource admission all remain separate actual prerequisites.",
+    "Original selectors and source assertion bytes being unchanged does not make their existing old-graph runtime evidence apply to a changed current graph."
+  ]
+}
