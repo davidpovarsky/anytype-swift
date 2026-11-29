@@ -1,0 +1,202 @@
+{
+  "schema": "pinkha-editor-lifecycle-v2-n-scoped-fold-source-peer-v1",
+  "status": "SOURCE_CLEAR_SCOPED_FOLD_NOT_COMPILED_OR_RUN",
+  "repository": "davidpovarsky/anytype-swift",
+  "subject": {
+    "path": "internal/structural/editor_lifecycle_fold.go",
+    "gitBlob": "df4835dcc24be5861792b4876e8113a24aa7b525",
+    "bytes": 19019,
+    "sha256": "0d512a188ee7d810199579e217c98e915c9e94271050472f822e15f6b6b81168"
+  },
+  "derivation": {
+    "gitBlob": "2a8d4a7019666014dc97b1a77f1398a17a4630b4",
+    "bytes": 15309,
+    "sha256": "22bfd12605bedc452af99ce8ff5fc9a56258e6e68ed5d5fd6faadc69340d744a"
+  },
+  "scope": [
+    "Whole new fold file and all six complete declarations",
+    "Four exact donor-function transformations, forward and inverse",
+    "Actual binding-table transitions and complete candidate installation",
+    "Receipt-exact inverse ownership, copied output/validator lifetime and finite bounds"
+  ],
+  "outsideScope": [
+    "Full v2 codec/schema peer and fixtures; separately C-owned",
+    "Object semantic validator, native authority/current reader/activation",
+    "Compilation, selected test execution, installed map adoption or source-byte admission",
+    "Durable cross-checkpoint inverse history or production latency/memory acceptance"
+  ],
+  "wholeBodiesRead": [
+    {
+      "role": "fold",
+      "gitBlob": "df4835dcc24be5861792b4876e8113a24aa7b525",
+      "bytes": 19019,
+      "sha256": "0d512a188ee7d810199579e217c98e915c9e94271050472f822e15f6b6b81168"
+    },
+    {
+      "role": "derivation",
+      "gitBlob": "2a8d4a7019666014dc97b1a77f1398a17a4630b4",
+      "bytes": 15309,
+      "sha256": "22bfd12605bedc452af99ce8ff5fc9a56258e6e68ed5d5fd6faadc69340d744a"
+    },
+    {
+      "role": "codec defining public types and admission interface",
+      "gitBlob": "f4ab595b6fc0a220ebce56d836fa341f027bf048",
+      "bytes": 11639,
+      "sha256": "8e16378c647ccacd5d6114f07f732d3c49f1ae0a2f709f4790567d291a812c7a"
+    },
+    {
+      "role": "original reducer helpers",
+      "bytes": 22640,
+      "gitBlob": "19b21519d203754df4bf202485db6f7f3fb39819",
+      "path": "internal/structural/reduce.go",
+      "sha256": "57d0d3c94aa95941f2bb7db53e04f5b85f408f4813c6a1e4c10b6db468302851"
+    },
+    {
+      "role": "original native window donor",
+      "bytes": 11997,
+      "gitBlob": "bc0a859bca9c2d87e554771bc82327aba1cb0a43",
+      "path": "internal/structural/native_window.go",
+      "sha256": "049b4e270499fc3bda80d257bf8c515f1a40fe2916b4b35276fc26bd31fb20c6"
+    },
+    {
+      "role": "unchanged checked-state donor",
+      "gitBlob": "8bcada3f99759a8163e2e06ec0c53e2ad3a319e6",
+      "bytes": 8586,
+      "sha256": "cef8abb3cb557616602bc87a12348af3fd723e68bba8ed24d8022606af04ea0e"
+    },
+    {
+      "role": "unchanged types/clones/limits",
+      "gitBlob": "3870b86e2a26699b715f3bc0b4c997ea3b41d700",
+      "bytes": 8796,
+      "sha256": "43fd61f1f36a72cb972281b12c95984a05b9f10b80518ce56c8213dc071d87a5"
+    }
+  ],
+  "inverse": {
+    "functions": [
+      {
+        "name": "checkpoint",
+        "currentName": "checkpointEditorLifecycle",
+        "originalBytes": 2586,
+        "currentBytes": 2631,
+        "rules": 2,
+        "occurrences": 2,
+        "wholeForwardInverse": true
+      },
+      {
+        "name": "applyGroup",
+        "currentName": "applyEditorLifecycleGroup",
+        "originalBytes": 5845,
+        "currentBytes": 6220,
+        "rules": 4,
+        "occurrences": 4,
+        "wholeForwardInverse": true
+      },
+      {
+        "name": "admitNativeWindow",
+        "currentName": "admitEditorLifecycleWindow",
+        "originalBytes": 2973,
+        "currentBytes": 3012,
+        "rules": 3,
+        "occurrences": 3,
+        "wholeForwardInverse": true
+      },
+      {
+        "name": "ProjectNativeWindowChecked",
+        "currentName": "ProjectEditorLifecycleWindow",
+        "originalBytes": 5317,
+        "currentBytes": 5872,
+        "rules": 6,
+        "occurrences": 19,
+        "wholeForwardInverse": true
+      }
+    ],
+    "rules": 15,
+    "occurrences": 28,
+    "allForwardExact": true,
+    "allInverseExact": true,
+    "allOriginalCurrentFunctionByteCountsAndSHA256Exact": true,
+    "finalFunctionIncludesRetainedTrailingEOFNewline": true
+  },
+  "actualHelperJoins": [
+    {
+      "name": "Inverse",
+      "bytes": 204,
+      "sha256": "109c33fe14584dfd48fcc32d5d464030d100b1810e587d494cb10c1bb83035f4"
+    },
+    {
+      "name": "inverseGroup",
+      "bytes": 2384,
+      "sha256": "9af84df99901e4912522bb407701eaaba58f5bb91a8e825d34ebb251ea3a1e84"
+    },
+    {
+      "name": "cloneState",
+      "bytes": 291,
+      "sha256": "a4ce4c579574ef471d63492a9b011dcb7edf79270e5331f373d9df37e2a3a1e8"
+    },
+    {
+      "name": "receiptSize",
+      "bytes": 831,
+      "sha256": "8fc1812d404ca6654229a81e6b892d2818392dfab11191a53cde809305b60b89"
+    },
+    {
+      "name": "concurrentDeletes",
+      "bytes": 440,
+      "sha256": "5d0578993c7ed86626acaa20a631356a45bbbf94e47b2d3834f0d7dff34c1c3f"
+    }
+  ],
+  "findings": [],
+  "checks": [
+    {
+      "area": "New marker admission",
+      "result": "BeforeWriter empty is a request for absence, not a wildcard. The fold checks actual table absence, empty Before and Structural kind before any candidate mutation. Existing active or retired identity therefore cannot be captured again by an ordinary create."
+    },
+    {
+      "area": "Retirement and reactivation",
+      "result": "Retirement retains Binding{original Marker,current causal event ID,empty Targets}. Checkpoints allow this explicit empty vector only in the separate v2 entry. An existing empty binding can reactivate only in Undo/Redo after the earlier receipt, causal ancestry and byte-exact inverse have already been checked."
+    },
+    {
+      "area": "Row and marker atomicity",
+      "result": "All row guards, whole-guard coverage for before/existing after targets, moved-marker coverage of consumed rows, fresh native IDs and active-origin uniqueness precede cloneState. Writes, consumes, births and every binding move occur in that private candidate. A later failure returns empty state/receipt. The outer fold runs the deterministic semantic validator before assigning state, accounting a retained receipt or publishing Applied."
+    },
+    {
+      "area": "No partial receipt on semantic conflict",
+      "result": "Rejected candidates append only a conflict outcome. The old state and private receipt table remain unchanged. The inverse helper therefore cannot retrieve a receipt for the rejected event; a dependent operation cannot borrow its uninstalled writer state."
+    },
+    {
+      "area": "Inverse ownership and duplicate prevention",
+      "result": "The unchanged receipt helper constructs owned rows/field bytes/target vectors and the exact original marker spelling. The fold requires an applied causally prior target and refuses a second inverse successor of that same receipt. Undo/Redo continue through the newer receipt, preserving one active logical lineage and fresh physical record IDs."
+    },
+    {
+      "area": "New marker inverse",
+      "result": "The original inverse helper handles the zero before-binding of creation by producing retirement, rather than deleting semantic identity. Inverting that retirement reconstructs activation from its exact applied receipt. No original marker string or lineage is rebound."
+    },
+    {
+      "area": "Permanent deletes",
+      "result": "Native permanent deletes remain outside semantic veto. They update dead rows directly, and final semantic unavailability is returned with the retained complete projection and FinalStateAccepted=false. The inverse entry refuses that unavailable final projection; no current authority is certified."
+    },
+    {
+      "area": "Binding and state bounds",
+      "result": "Active and retired entries share Limits.Bindings. Pre-candidate binding-room checks count only actually absent requested markers, and the apply path repeats the exact capacity check. Checkpoint rows/bindings, cumulative input bytes, derived-ID reservations, per-group receipt retention and owned validation snapshots retain the original finite limits. Exceeded bounds refuse, not truncate."
+    },
+    {
+      "area": "Data lifetime and output aliasing",
+      "result": "Checkpoint and candidate rows/fields and binding target slices are deep copied. Validators receive a distinct owned state view. Public final rows/bindings and RetiredMarkers are separately constructed; private receipts are not exported. Mutating the public projection cannot mutate the private receipt snapshots through those fields."
+    },
+    {
+      "area": "Causal and envelope invariants",
+      "result": "The exact donor inverse preserves native ChangeID/PrevIds ordering, foreign causal nodes, complete frontier closure, epoch checks, concurrent ordinary-edit veto, immutable native-ID collision checks and permanent-origin rules. Peer-local VersionId/AddSeq is not introduced into replicated order."
+    },
+    {
+      "area": "Grammar boundary",
+      "result": "The fold calls the separately named v2 decoder and requires EditorLifecycleCheckpoint.Version to match the closed v2 discriminator. This tag and the private projection version are data provenance only. They do not establish authenticated source, old-writer denial or an activated capability."
+    }
+  ],
+  "limitations": {
+    "finiteWindow": "Undo/Redo requires an applied receipt in this exact fold window. A checkpoint supplies rows/bindings/covered IDs, not a durable receipt history; this source does not add inverse support across compacted checkpoints.",
+    "resource": "Validation count is bounded by Events+2 and reports copied rows, but complete state/candidate/receipt copies and callback behavior are not measured allocator or RSS limits. The caller must supply the documented deterministic bounded semantic validator.",
+    "provisional": "The resulting projection remains provisional; later concurrent input may change acceptance. No local append or source review establishes current global native state.",
+    "oldTests": "No accepted reducer15, causal6, native or account test was repeated.",
+    "concurrency": "No physical source, cache, account, host, compiler or runtime process was touched."
+  },
+  "recommendation": "Retain the exact fold with its independent codec/Object/fixture reviews and later explicit source-map/runtime admission. No fold change requested in this bounded slice."
+}
