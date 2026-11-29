@@ -1,0 +1,197 @@
+{
+  "T2CacheAccess": false,
+  "activationQualified": false,
+  "additionalChecks": 6120,
+  "allSourceAuditChunkEnvelopesRetained": true,
+  "baseChecks": 689,
+  "baseQualifierGit": "108f0efdfccf9663dc3a3091975b8ce8512455cb",
+  "compilationQualified": false,
+  "completionQualifier": {
+    "bytes": 13105,
+    "gitBlob": "fecb40820f175817512a253fb7bb97d62ecf47d0",
+    "sha256": "03efe0c0f070626bc5fab5ad56c44a8dfbfeada6b756f896eef32ed32d264462"
+  },
+  "dependencyPackageCount": 594,
+  "directS2": {
+    "cgoFiles": [],
+    "dir": "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/module-cache-view/github.com/klauspost/compress@v1.20.3/s2",
+    "directObjectImportRows": [
+      "github.com/anyproto/any-sync-sdk/internal/object",
+      "github.com/anyproto/any-sync-sdk/internal/object [github.com/anyproto/any-sync-sdk/internal/object.test]"
+    ],
+    "goFiles": [
+      "decode.go",
+      "decode_asm.go",
+      "dict.go",
+      "encode.go",
+      "encode_all.go",
+      "encode_asm.go",
+      "encode_best.go",
+      "encode_better.go",
+      "encodeblock_asm.go",
+      "hashtable_pool.go",
+      "index.go",
+      "lz4convert.go",
+      "lz4sconvert.go",
+      "reader.go",
+      "s2.go",
+      "writer.go"
+    ],
+    "importPath": "github.com/klauspost/compress/s2",
+    "module": {
+      "Dir": "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/module-cache-view/github.com/klauspost/compress@v1.20.3",
+      "GoMod": "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/module-cache-view/cache/download/github.com/klauspost/compress/@v/v1.20.3.mod",
+      "GoModSum": "h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=",
+      "GoVersion": "1.25",
+      "Indirect": true,
+      "Path": "github.com/klauspost/compress",
+      "Sum": "h1:zWNoFqq/lSuYQRim3dUXlXeA0IqwuZGicdG5ZTfY5j4=",
+      "Time": "2026-10-12T09:19:21Z",
+      "Version": "v1.20.3"
+    }
+  },
+  "earlierLogChunkEnvelopeLimitationRemains": true,
+  "jobID": "job_8e8ff42532bb",
+  "metadataNamespaceLeftIntact": true,
+  "methodsExecuted": 0,
+  "moduleCount": 70,
+  "nativeQualified": false,
+  "newExactArtifacts": {
+    "phaseResult": [
+      "4273182b663bc9d64649f10522fbde4afc572df8",
+      783,
+      "fadc14de7c573b9636b8f220c7d9b4399d2e27bbc4963213e4795d179e14e166"
+    ],
+    "phaseStarted": [
+      "94ed36cad02224350daf9f11518a863dc2ca74c1",
+      342,
+      "58e7a4898ad7662b592923862d75205b30b6869f27de23bd69ec57cc1384b659"
+    ],
+    "sourceAudit": [
+      "ef50078c0042fc00510eb95e445bd5131c08e09b",
+      714893,
+      "dce8ea4fca587c1c5356f89ee08b02872916baed4dc9d8bd1a7c36fe175622a3"
+    ]
+  },
+  "nextComponentRequirement": "This resolves installed metadata, including the direct S2 edge. A separate current whole dependency-source/Cgo toolchain closure and reviewed finite compiler/test owner are still required before component execution. No new source graph or old accepted cohort is implicitly adopted.",
+  "observations": [
+    {
+      "durationSeconds": 0.05,
+      "fileCount": 2,
+      "name": "phase-receipts",
+      "stdoutBytes": 5634,
+      "stdoutGit": "11e53ce8f0ab8e1d3a561d6e38277c582c2c087d",
+      "stdoutSHA256": "65072638006fd1b278eae6e14537789b1a429bb9ab0bcf78e97e35881b1e5a5f",
+      "toolBytes": 6194,
+      "toolGit": "ff000e06cdce70f0371205014f3fda1d0c4147a7",
+      "toolSHA256": "32970d40dd937244dbab2fd5bf142bb9cc5859a59a6d3add0f66fd6ed775625e"
+    },
+    {
+      "durationSeconds": 0.09,
+      "fileCount": 1,
+      "name": "source-audit-part0",
+      "stdoutBytes": 56519,
+      "stdoutGit": "1cebf68dad54d331cd0613410ee3cc2b6c168223",
+      "stdoutSHA256": "473dfe49558f90de6028cbe48eeb719cfceaa51ef8a35bf07cb54da2d96d5fdb",
+      "toolBytes": 57020,
+      "toolGit": "84f69b5b698f400442c0dced463edb3b715744c2",
+      "toolSHA256": "7adccc1ac694b9a3e88525018dc63fd1503c5c34a273682169a98a2bd2f05983"
+    },
+    {
+      "durationSeconds": 0.09,
+      "fileCount": 1,
+      "name": "source-audit-part1",
+      "stdoutBytes": 56523,
+      "stdoutGit": "2eb577687b322c91e71529add20a2ed16c39e5a5",
+      "stdoutSHA256": "e8e9cc785a8d6f91622dc0668f741939dbc04c8e993862d0d5cd7040b611b170",
+      "toolBytes": 57024,
+      "toolGit": "2ebbba593be8baa917659b668041632242ed75e1",
+      "toolSHA256": "0d7c00530f958dd36ee1a4297e40c4fb06bc6402ca52a38af3c3caa07c9ace9e"
+    },
+    {
+      "durationSeconds": 0.09,
+      "fileCount": 1,
+      "name": "source-audit-part2",
+      "stdoutBytes": 39431,
+      "stdoutGit": "ba9470576b997fe99c5987de1cefbc951f55d47a",
+      "stdoutSHA256": "ba95e05bd05788424ab71b481165a5b140aa9a1cb5f4901d1b3675275256663a",
+      "toolBytes": 39932,
+      "toolGit": "edc4e15bb3aac34ff92f1ebf818a35441fe66002",
+      "toolSHA256": "43c0432ce3e189061af90c106b667c08ac5e3d9202c037aed3113e6afd372c80"
+    }
+  ],
+  "originalJobSource": "Root owns actual job_8e8ff42532bb. Original raw tool7e30, qualified stdout5cd79, primary69447, terminalf8a504, moduleview7d3ef and log709dec remain unchanged.",
+  "originalProvisionalLabelsPreserved": true,
+  "originalQualifiedStdoutRequired": true,
+  "packagesWithCgo": [
+    {
+      "cgoFiles": [
+        "cgo.go"
+      ],
+      "importPath": "runtime/cgo"
+    },
+    {
+      "cgoFiles": [
+        "cgo_linux.go",
+        "cgo_resnew.go",
+        "cgo_socknew.go",
+        "cgo_unix_cgo.go",
+        "cgo_unix_cgo_res.go"
+      ],
+      "importPath": "net"
+    },
+    {
+      "cgoFiles": [
+        "cgo_lookup_cgo.go",
+        "getgrouplist_unix.go"
+      ],
+      "importPath": "os/user"
+    }
+  ],
+  "phaseQualification": {
+    "cleanupErrors": [],
+    "normalExit": 0,
+    "pid": 2227855,
+    "positiveGroupAbsence": true,
+    "postRunPidProbe": false,
+    "signals": [],
+    "startedPidArgvCwdJoined": true,
+    "wholeResultEqualsPrimaryAndStdout": true
+  },
+  "priorPartialReport": {
+    "bytes": 10840,
+    "gitBlob": "59d676707a5bf9b806d3f0b4627fd452b868f5be",
+    "historicalPendingStatePreserved": true,
+    "sha256": "45071b87768ac064b21767c53e57749c487b0d5ec0ac6096bb35a4fd74d0d240"
+  },
+  "remainingPhysicalArtifacts": [],
+  "retiredRAMCacheAdmitted": false,
+  "reviewer": "E / cutover",
+  "schema": "pinkha-e-structural-metadata767-evidence-closure-v1",
+  "sdk755And767AdoptionNotExpanded": true,
+  "selectedFutureChildren": 8,
+  "selectedFutureParents": 14,
+  "sourceAudit": {
+    "allOriginalRowsJoined": true,
+    "allStagedRowsJoined": true,
+    "completeBeforeAudit": true,
+    "controllerFinalAuditFlags": {
+      "controlInputAuditQualified": true,
+      "originalInputAuditQualified": true,
+      "stagedInputAuditQualified": true
+    },
+    "distinctStagedInodes": true,
+    "finalAuditsAttribution": "The original controller performed and qualified final whole hash/metadata audits. This peer independently reconstructs their exact before-source graph and joins those preserved original flags; it does not claim a second per-file physical after-audit.",
+    "originalModeAndDeclaredAtimePoliciesJoined": true,
+    "originalSDKBytes": 6824536,
+    "originalSDKFiles": 750,
+    "originalToolFiles": 3,
+    "stagedBytes": 6994125,
+    "stagedFiles": 767,
+    "totalOriginalInputs": 753
+  },
+  "sourceGraphUnchanged": true,
+  "status": "PASS_QUALIFIED_RETAINED_GO_DEPENDENCY_METADATA_ONLY",
+  "verificationRuntime": "Pure V8; no target controller import, no compiler/test/runtime invocation and no post-run PID/group probing.",
+  "wholeLogTransportLimitationUnchanged": "Four earlier log-chunk intermediate tool envelopes were lost before publication; exact original complete log and hash, observer sources, and original truncated tool/output remain durable. No physical log reread occurred."
+}
