@@ -1,0 +1,292 @@
+{
+  "schema": "pinkha-causal6-sdk827-attempt2-guard-and-source-contract-v1",
+  "status": "SOURCE_FROZEN_SCALAR43_QUALIFIED_RUNTIME_NOT_RUN",
+  "basis": {
+    "completeOriginalCarrier": "9296286e08e9c7d92538944f2a74f0ee7ed978af",
+    "originalRuntimeContract": {
+      "gitBlob": "5baf6cc3c1cfa9b6ca2187ef52341e7311c2e421",
+      "bytes": 20391,
+      "sha256": "6834c7d53337b487898d01dccc7d06eccce5b7aec41314ec82aa1910e4ad1524"
+    },
+    "originalRuntimeResult": "FAIL_UNQUALIFIED before Go; all owned groups positively absent; zero observed test events",
+    "originalRouteBytesRecovered": false,
+    "distinctDiagnostic": {
+      "gitBlob": "355bd9223825269a871f3c721ec30e22a406eab3",
+      "bytes": 3736,
+      "sha256": "f35edf6969b7203a04ee96ebc5ac8d2a38e0d6cc3967ce7a8ba13025bdf24763"
+    },
+    "rootFailureQualification": {
+      "gitBlob": "720c7c77e41aaf2b47713274b5194e3714a70031",
+      "bytes": 19915,
+      "sha256": "afdf0dc76abd441503478418c04e40bf64f212f7d7551eb36f07aa86f8ccad80"
+    }
+  },
+  "sharedGuard": {
+    "source": {
+      "gitBlob": "717597f81388fff07f0abaf90c48c5c4194000c0",
+      "bytes": 358,
+      "sha256": "093eb74b6ffd2259abd3fd6feed2bd40a30224be886599ffd83bb799d8759362"
+    },
+    "api": "ipv4_route_table_is_empty(value) -> bool",
+    "input": "Exact str returned by the unchanged bounded proc_read ASCII decoder; no newline translation or whitespace normalization.",
+    "acceptedForms": [
+      {
+        "ascii": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "base64": "SWZhY2UJRGVzdGluYXRpb24JR2F0ZXdheSAJRmxhZ3MJUmVmQ250CVVzZQlNZXRyaWMJTWFzawkJTVRVCVdpbmRvdwlJUlRUICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAo=",
+        "bytes": 128,
+        "sha256": "9bfb5e4beb5b2844bc6a69d6d480a47995940f888d810efdb2afbf2e8cc5292e",
+        "columns": [
+          "Iface",
+          "Destination",
+          "Gateway",
+          "Flags",
+          "RefCnt",
+          "Use",
+          "Metric",
+          "Mask",
+          "MTU",
+          "Window",
+          "IRTT"
+        ]
+      }
+    ],
+    "refusal": "All other content, all IPv4 data rows, blank/whitespace text, noncanonical headers and non-str inputs return False.",
+    "caller": "Use the returned boolean in the unchanged fresh-namespace no-IPv4-route require gate; all other topology/socket/capability/descriptor gates remain independent.",
+    "upstreamPrimary": {
+      "repository": "torvalds/linux",
+      "ref": "v6.17",
+      "path": "net/ipv4/fib_trie.c",
+      "gitBlob": "59a6f0a9638f99a50f89d0903b16922ebf4d8bae",
+      "bytes": 74519,
+      "sha256": "58663298697b0d25d4b885d19890edc01e6e7a5fa1a9ee36e7bbb5baa86502e9",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.17/net/ipv4/fib_trie.c"
+    },
+    "upstreamSourceCopiedIntoRepository": false,
+    "oracleVendorKernelEqualityClaim": false
+  },
+  "scalarQualification": {
+    "source": {
+      "gitBlob": "e69c7cda45a44fbdd42c5d648ec2042495c7ec6e",
+      "bytes": 21104,
+      "sha256": "3a982556f7a578b6d82e15dd889b98eedaa13e23d384d38394fb348604562925"
+    },
+    "fixtures": {
+      "gitBlob": "6705959f4a00782c258ad80bbcbd15ef14b721bd",
+      "bytes": 11088,
+      "sha256": "fa2709f67af4e76ab98a5ba23b530e2f8579feae979d0c377d0318098541e43a"
+    },
+    "originalTool": {
+      "gitBlob": "7202dc1bafe0494b8a97e292866297c1492226da",
+      "bytes": 2414,
+      "sha256": "41c4778641951b89df426702e6d819f05e4cdd9cf4f10a9ca45b87e06863d475"
+    },
+    "originalStdout": {
+      "gitBlob": "91e1d87a96891a8a51e3b3439365247e4609f266",
+      "bytes": 1581,
+      "sha256": "158073fd5859c6bdec0c54c08c1d420bae912f42b60a7ab49990c6fe91d0e252"
+    },
+    "rootQualification": {
+      "gitBlob": "ff2ffbb675e4d931114087cd5df79dedeadf5e79",
+      "bytes": 4956,
+      "sha256": "ddaaa514070405113faf9b81bec969116e3791659ec93e4f5cda1b8f11741d96"
+    },
+    "rootSourcePeer": {
+      "gitBlob": "89db074cf72cc483b5dcfa7347939750ecc2905a",
+      "bytes": 2762,
+      "sha256": "24c72d4351ef6699663ba3fc0e7d5c9bad14426a78f88c44038ee137d85a2894"
+    },
+    "actualSeconds": 0.06,
+    "actualExitCode": 0,
+    "cases": 43,
+    "accepted": 2,
+    "rejected": 41,
+    "all43NamesExactlyJoined": true,
+    "scope": "Only the pure representation predicate executed; no namespace/network/child/Go/native acceptance."
+  },
+  "currentSources": {
+    "parent": {
+      "gitBlob": "3c380e993b0df371ca15ab0870a0d1f32bf4a769",
+      "bytes": 79761,
+      "sha256": "60c48bae055225b371897123b4c91bad7361954d33185b9b63f60f0ceafaf4ff"
+    },
+    "child": {
+      "gitBlob": "fb66ed84a9c067d01a063c92fdff5703e1400d62",
+      "bytes": 46938,
+      "sha256": "46b0c7b1a3953c8eb89dc6464b0da87d75a026cb3f9a5d2a273c59e4b6523d2c"
+    },
+    "installer": {
+      "gitBlob": "71dc8faf21f10dd35ca3cead21dc9ffd6ebbdd2d",
+      "bytes": 3159901,
+      "sha256": "5d1d66c1d335a3e178f92c2089be5ebc452b6c15b3cd898c9d1ecf514c4b601e"
+    },
+    "installerPayload": {
+      "gitBlob": "6cad48833b95efb25bfa9fe760b97ec8867f1e01",
+      "bytes": 3143601,
+      "sha256": "1658767b59f294eb8436bc98f4ca224f7d858b1f5fa3168cef162367cef1925d"
+    },
+    "parentInverse": {
+      "gitBlob": "4c3d4271a91551c2345582dbc78eae5b7e203cc3",
+      "bytes": 11452,
+      "sha256": "68ecce6e12c8d57f962dd644117159e6382ca77a41303f1d6075fef091ab6c37"
+    },
+    "childInverse": {
+      "gitBlob": "238efbbd2d3500d663c3ee1f64b32158a7e52e9b",
+      "bytes": 10430,
+      "sha256": "0c062830f41ba967a5cd49c8806514ce77ee34a4f8d91ec038db4d8076c2ae6c"
+    },
+    "installerInverse": {
+      "gitBlob": "2bd6a2dd045a6ffb88d32234e0ce95ff0a748b91",
+      "bytes": 6009,
+      "sha256": "08435328aa5dc068fc3b5bc41ce0630a45ece060c4d1f458553def5f61ebe3c7"
+    }
+  },
+  "installedControlSet": {
+    "root": "/var/lib/pinkha-w1-causal6-component-20261129-shm-preparation2",
+    "rows": [
+      {
+        "name": "qualify_causal6.py",
+        "gitBlob": "3c380e993b0df371ca15ab0870a0d1f32bf4a769",
+        "bytes": 79761,
+        "sha256": "60c48bae055225b371897123b4c91bad7361954d33185b9b63f60f0ceafaf4ff",
+        "mode": 384
+      },
+      {
+        "name": "causal6_boundary.py",
+        "gitBlob": "fb66ed84a9c067d01a063c92fdff5703e1400d62",
+        "bytes": 46938,
+        "sha256": "46b0c7b1a3953c8eb89dc6464b0da87d75a026cb3f9a5d2a273c59e4b6523d2c",
+        "mode": 384
+      },
+      {
+        "name": "owned_commands.py",
+        "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+        "bytes": 9527,
+        "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56",
+        "mode": 384
+      },
+      {
+        "name": "capture-packet.json",
+        "gitBlob": "861a113344144117efea6cd24f1227d73123a6b3",
+        "bytes": 807607,
+        "sha256": "50af6e250df0936ded4fad7d2e327136cde2daa4594a228ec792727c2ebd4d3a",
+        "mode": 384
+      },
+      {
+        "name": "source-closure.json",
+        "gitBlob": "1f1ee42e8c845c8e318b59c49817c013106c63d2",
+        "bytes": 557444,
+        "sha256": "f461fbd37b2c2a0d6d0027c73aa1c5a230e6635af8dd9e0f73ac8b7e987fc6dd",
+        "mode": 384
+      },
+      {
+        "name": "compiler-model.json",
+        "gitBlob": "5bdd04fb7bff81e337db95ee66bb4ae7d518b9d0",
+        "bytes": 852857,
+        "sha256": "6ad526a0176d15f045bd3e3c9679545b7fc36b9b20ada37d7f9d3f0d6de0775d",
+        "mode": 384
+      },
+      {
+        "name": "capture-original-tool.json",
+        "gitBlob": "142d3e8f99968dbc3386b228fb97f2de5c3ce09e",
+        "bytes": 2456,
+        "sha256": "72e07a80fb9216f5e9dda0ee3a4674fe529691cc176e08a06c5ef364a8e53acb",
+        "mode": 384
+      }
+    ],
+    "totalFiles": 7,
+    "totalBytes": 2356590,
+    "exclusiveNewOnly": true,
+    "threePythonParseOnly": true,
+    "fourJSONParseOnly": true,
+    "firstAllocationReserveBytes": 2506752,
+    "actualOwner": null,
+    "actualInstallReceipt": null
+  },
+  "runtimePaths": {
+    "output": "/var/lib/pinkha-w1-causal6-component-20261129-shm-attempt2",
+    "build": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2",
+    "source": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate",
+    "attempt1RetainedEntirely": true
+  },
+  "reusedQualifiedInputs": {
+    "primary": {
+      "gitBlob": "ef39327a781edde80eaef52a87cad83d35c053fc",
+      "bytes": 1434344,
+      "sha256": "161a2e8a0647633d214dc8f8800b0c23aea1a74aabece62fa0ec53edec011bc1"
+    },
+    "terminal": {
+      "gitBlob": "12492c0cb6e8753cdb9097bd2e5b1ab7d6d37d84",
+      "bytes": 1957,
+      "sha256": "0a960587adf1327342de6b732fec41c7363204031cd70030228e6de61ea0ee7a"
+    },
+    "originalTool": {
+      "gitBlob": "142d3e8f99968dbc3386b228fb97f2de5c3ce09e",
+      "bytes": 2456,
+      "sha256": "72e07a80fb9216f5e9dda0ee3a4674fe529691cc176e08a06c5ef364a8e53acb"
+    },
+    "rootQualification": {
+      "gitBlob": "826107dfad88876b4787105c70adc599b08f1075",
+      "bytes": 10365,
+      "sha256": "82109d494fab78830fc0d2fdcf39680b13ea7c8e840d58cf7262b76651b38adf"
+    },
+    "knownObservedInputs": 2141,
+    "currentFullElevenFieldAdmissionStillRequired": true,
+    "sourcePayloadRehashNotRepeatedWhenMetadataExact": true,
+    "oldCaptureNotReexecuted": true
+  },
+  "exactChangeScope": {
+    "childRules": 5,
+    "childOccurrences": 12,
+    "childExistingFunctionsByteExact": 40,
+    "childChangedExistingFunctions": [
+      "closed_network_snapshot"
+    ],
+    "childAddedFunctions": [
+      "ipv4_route_table_is_empty"
+    ],
+    "parentRules": 4,
+    "parentOccurrences": 11,
+    "parentAll47FunctionsByteExact": true,
+    "installerRules": 5,
+    "installerOccurrences": 5,
+    "installerAll22FunctionsByteExact": true,
+    "onlyTwoEmbeddedControlRowsChanged": true,
+    "otherFiveInstalledControlsByteExact": true
+  },
+  "preservedAcceptance": {
+    "sameOriginalF9Owner": true,
+    "sameSixSelectedMethodsAndNoSelectedChildren": true,
+    "otherFifteenCompileOnly": true,
+    "defaultVetRequired": true,
+    "CGO_ENABLED": "1",
+    "causalNoCgoGraphNotBroaderQualification": true,
+    "sameLogicalGoArgv": true,
+    "sameCompilerAndImportcfgAudit": true,
+    "sameAnalyzerIgnoredFileScope": true,
+    "sameAllResourceFloorsCapsDeadlines": true,
+    "samePositiveGroupClosure": true,
+    "samePrimaryTerminalOriginalJobStdoutQualification": true,
+    "allNativeSwiftN64C16AndJournalGatesSeparate": true
+  },
+  "executionProtocol": {
+    "installerSourceArguments": [
+      "--source-bytes",
+      "3159901",
+      "--source-sha256",
+      "5d1d66c1d335a3e178f92c2089be5ebc452b6c15b3cd898c9d1ecf514c4b601e",
+      "--source-git-blob",
+      "71dc8faf21f10dd35ca3cead21dc9ffd6ebbdd2d"
+    ],
+    "installerSourceTransport": "Use the already-supported bounded upload/whole-source identity route. The source is above the provider script_run message limit; no presend retry or source reduction is needed.",
+    "installerOuterSeconds": 30,
+    "installerInnerSeconds": 20,
+    "runtimeEntry": "Root derives a separately pinned same-PID entry from 9fc20 using only the real installation stdout/owner and current source pins. No actual owner or entry pin is invented here.",
+    "runtimeOuterSeconds": 700,
+    "rootOwnsAllHostExecution": true,
+    "installationAndRuntimePendingAtFreeze": true
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "schema": "pinkha-causal827-attempt2-transfer-admission-refusal-v1",
+  "status": "ORIGINAL_REFUSAL_RETAINED_NO_UPLOAD_NO_INSTALL_NO_RUNTIME",
+  "sourceControlsReview": {
+    "gitBlob": "b25c4ef3c8864f4bd91d6359a22fd7c9929c5fda",
+    "bytes": 2190,
+    "sha256": "6cd176c078f6f1871fe3f28e53574ab9fdd7095531d9051dc6cf2828507121a0"
+  },
+  "scalarHelperActual": {
+    "gitBlob": "ff2ffbb675e4d931114087cd5df79dedeadf5e79",
+    "bytes": 4956,
+    "sha256": "ddaaa514070405113faf9b81bec969116e3791659ec93e4f5cda1b8f11741d96"
+  },
+  "failedAdmission": {
+    "seconds": 0.14,
+    "exitCode": 1,
+    "originalCommand": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_9291a7cabb3e4ca6a3e5266939eea086/observe_causal827_attempt2_transfer_capacity.py"
+    ],
+    "assertion": "free >= 1107296256 + reservation and mem >= 2147483648",
+    "sourceBytes": 3159901,
+    "reservationBytes": 6455296,
+    "observedNumericValuesInOriginalFailure": false,
+    "whichConjunctFailedProvenByOriginal": false,
+    "uploadStarted": false,
+    "preparationCreated": false,
+    "outputOrBuildCreated": false,
+    "compilerOrTestsStarted": false
+  },
+  "subsequentDiagnostic": {
+    "seconds": 0.04,
+    "exitCode": 0,
+    "originalCommand": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_d19ec81627cc4aadbb0dfb49fb288fbd/observe_failed_causal827_transfer_capacity.py"
+    ],
+    "observations": {
+      "MemAvailableBytes": 3910787072,
+      "admission": false,
+      "childProcesses": 0,
+      "filesystems": {
+        "/dev/shm": {
+          "availableBytes": 1062260736,
+          "availableInodes": 1286087
+        },
+        "/mnt/development": {
+          "availableBytes": 711585792,
+          "availableInodes": 5279567
+        },
+        "/var/lib": {
+          "availableBytes": 1068691456,
+          "availableInodes": 5139158
+        }
+      },
+      "priorFailedAttemptNotRetried": true,
+      "schema": "pinkha-finite-resource-diagnostic-only-v1",
+      "targetWrites": 0
+    },
+    "rootShortOfLiveFloorBytes": 5050368,
+    "rootShortOfTransferAdmissionBytes": 45060096,
+    "notOriginalFailureSample": true,
+    "notAdmission": true
+  },
+  "nextAction": "Coordinate W3-owned custody-preserving capacity restoration and a shared filesystem writer window; no unchanged retry or floor reduction.",
+  "preservation": {
+    "oldAttempt1": true,
+    "priorOriginalInputAndScalarProofs": true,
+    "noUserDataDeletion": true,
+    "noOtherOwnerMutation": true
+  },
+  "files": [
+    {
+      "path": "admission/source.py",
+      "gitBlob": "db2f7488827545a27efb55fd6b60711e73e2e496",
+      "bytes": 847,
+      "sha256": "01596d7da61a4119fd0c643b6f5e173b3831b1ce8419bd9347e50c2cc835f31b"
+    },
+    {
+      "path": "admission/original-tool.json",
+      "gitBlob": "0b7098af01c570a4d653488b1ec2cb1babff486e",
+      "bytes": 987,
+      "sha256": "06d427455310e5efdb4976be321ad9adc771f7b844f3c96fea9fb85e25e8b265"
+    },
+    {
+      "path": "admission/original-output.log",
+      "gitBlob": "28c4823ad510bfe3538ddea90a95ec4da2b75735",
+      "bytes": 525,
+      "sha256": "ea279dab410cd776548074113ef0cf12245c758392fd28aef4d31ccadd296d40"
+    },
+    {
+      "path": "subsequent-resource-diagnostic/source.py",
+      "gitBlob": "51fc46c5a66aacdd3b779e111b0d0230f9f4a918",
+      "bytes": 954,
+      "sha256": "4895daf8cb745f72a79cd34e305c28ffa97936684d636370910aff31132d69de"
+    },
+    {
+      "path": "subsequent-resource-diagnostic/original-tool.json",
+      "gitBlob": "0f122e17e296feff299d8c36c04c10539a5713f8",
+      "bytes": 860,
+      "sha256": "56e9f88539c95b778a975fc301af9a87ad1196a5c79f363b820393ab74771b26"
+    },
+    {
+      "path": "subsequent-resource-diagnostic/original-stdout.json",
+      "gitBlob": "c4455be82a0a97cd61abf75cdf33423d6cbab30b",
+      "bytes": 426,
+      "sha256": "52f8ac80f2e8faf215d981fe2b0ce960a7effc3d219ecaab2ec54768ee904da5"
+    }
+  ]
+}

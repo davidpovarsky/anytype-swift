@@ -1,0 +1,304 @@
+{
+  "schema": "pinkha-causal6-empty-route-attempt2-child-inverse-v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "basis": {
+    "gitBlob": "a84ed4f7d28324f5a1cec02a7c99e8f929ab9b81",
+    "bytes": 46618,
+    "sha256": "7b36b193207bc16e235af26f3f11d1287b580a6341d23c38cdf033bd6f523351"
+  },
+  "current": {
+    "gitBlob": "fb66ed84a9c067d01a063c92fdff5703e1400d62",
+    "bytes": 46938,
+    "sha256": "46b0c7b1a3953c8eb89dc6464b0da87d75a026cb3f9a5d2a273c59e4b6523d2c"
+  },
+  "sharedHelper": {
+    "gitBlob": "717597f81388fff07f0abaf90c48c5c4194000c0",
+    "bytes": 358,
+    "sha256": "093eb74b6ffd2259abd3fd6feed2bd40a30224be886599ffd83bb799d8759362"
+  },
+  "fixtures": {
+    "gitBlob": "6705959f4a00782c258ad80bbcbd15ef14b721bd",
+    "bytes": 11088,
+    "sha256": "fa2709f67af4e76ab98a5ba23b530e2f8579feae979d0c377d0318098541e43a"
+  },
+  "edits": [
+    {
+      "label": "add one pure exact-representation helper before the original snapshot",
+      "oldText": "def closed_network_snapshot(query_flags=False):\n",
+      "newText": "def ipv4_route_table_is_empty(value):\n    \"\"\"Accept only the two exact ASCII encodings of an empty IPv4 route table.\"\"\"\n    if type(value) is not str:\n        return False\n    header = (\n        \"Iface\\tDestination\\tGateway \\tFlags\\tRefCnt\\tUse\\tMetric\\t\"\n        \"Mask\\t\\tMTU\\tWindow\\tIRTT\"\n    )\n    return value == \"\" or value == header.ljust(127) + \"\\n\"\n\ndef closed_network_snapshot(query_flags=False):\n",
+      "occurrences": 1
+    },
+    {
+      "label": "replace only the IPv4 acceptance predicate",
+      "oldText": "    require(len(v4.splitlines()) == 1 and v4.splitlines()[0].startswith('Iface'),\n            'fresh namespace has no IPv4 route')",
+      "newText": "    require(ipv4_route_table_is_empty(v4),\n            'fresh namespace has no IPv4 route')",
+      "occurrences": 1
+    },
+    {
+      "label": "new exclusive preparation",
+      "oldText": "/var/lib/pinkha-w1-causal6-component-20261129-shm-preparation1",
+      "newText": "/var/lib/pinkha-w1-causal6-component-20261129-shm-preparation2",
+      "occurrences": 2
+    },
+    {
+      "label": "new exclusive output",
+      "oldText": "/var/lib/pinkha-w1-causal6-component-20261129-shm-attempt1",
+      "newText": "/var/lib/pinkha-w1-causal6-component-20261129-shm-attempt2",
+      "occurrences": 1
+    },
+    {
+      "label": "new exclusive tmpfs build",
+      "oldText": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt1",
+      "newText": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2",
+      "occurrences": 7
+    }
+  ],
+  "ruleCount": 5,
+  "occurrences": 12,
+  "wholeForwardAndInverseExact": true,
+  "functions": {
+    "unchanged": [
+      {
+        "name": "require",
+        "bytes": 83,
+        "sha256": "8b14f7d5eb0d9a9cafc6d1aaa990a73bad9c261d2c3c97d6713ed7fa789c829b"
+      },
+      {
+        "name": "check_time",
+        "bytes": 130,
+        "sha256": "472c4fdf25b2c5dee05051d05bd05398fcd453f81ce15cd33cb8d28dfb5552aa"
+      },
+      {
+        "name": "interrupted",
+        "bytes": 109,
+        "sha256": "60f1484f698a9775f7c20755d9728d56e532df2477dd5f2b3fa327d715e5eadd"
+      },
+      {
+        "name": "acquired_fd",
+        "bytes": 276,
+        "sha256": "b4dcc0600822e8edb35cb390abf9b6ceb8aa2b06d36fefa211808223fc87e458"
+      },
+      {
+        "name": "close_fd",
+        "bytes": 118,
+        "sha256": "6b61576c68f5bfc28d84157455adae763ab0c01d14d211cd3ace87c2e4f9b679"
+      },
+      {
+        "name": "owned_socket",
+        "bytes": 356,
+        "sha256": "ca6e5b91b425aeec5900a71dee227872a9d4fffecc98e332addf97755960e178"
+      },
+      {
+        "name": "close_sockets",
+        "bytes": 283,
+        "sha256": "703eed92e7d4d9a70a89ea151a56c62b68e97aded7bf3bdb9836dfd325a2ee0c"
+      },
+      {
+        "name": "close_fds",
+        "bytes": 312,
+        "sha256": "bf0c898a52a621e73e5f74da1844d00f4a3a52281a60005265ecaefa89156003"
+      },
+      {
+        "name": "bounded_names",
+        "bytes": 278,
+        "sha256": "690b52eecfdaf83a038e1537abb805779f8266c1e3f7300563cbe672828e81af"
+      },
+      {
+        "name": "self_fds",
+        "bytes": 379,
+        "sha256": "ee1773e2790f6961eddb773fdeb3aac0ed1a3f3946487544d3fd1822a732f6dc"
+      },
+      {
+        "name": "no_inherited_descriptors",
+        "bytes": 1375,
+        "sha256": "a20ae31ead62d1f567dc53b3bb55dfdef7a88e79538a3be7680100f960fcd510"
+      },
+      {
+        "name": "physical_open",
+        "bytes": 873,
+        "sha256": "8512c3a35770e64a40b2d37a4cd57e87a6a21ad391deb8e8ec631ece32494415"
+      },
+      {
+        "name": "directory_identity",
+        "bytes": 252,
+        "sha256": "5f7a0ad35aba071f38cb4e631ddb09a27ec987dbb6ecd39c029e6d4b920f7eb6"
+      },
+      {
+        "name": "proc_read",
+        "bytes": 491,
+        "sha256": "cf6c62bd9dd9c9ad7ff4801c2a1ba33ed3fa4adcaee2a469c82deb82c9ab8de4"
+      },
+      {
+        "name": "status_fields",
+        "bytes": 891,
+        "sha256": "0b8222bc12242bab892005ef507247070622b2d11701bc03bef291fdd7f5c1db"
+      },
+      {
+        "name": "checked_zero",
+        "bytes": 97,
+        "sha256": "fd4765a219e6fe254c5aa4450668881a736796950793a52b518e69239cae9124"
+      },
+      {
+        "name": "libc_interface",
+        "bytes": 721,
+        "sha256": "6eb0523c6d4e97fcc8c7047f11d00882e556698c9bc195941688e476cae6123f"
+      },
+      {
+        "name": "restrict_capabilities",
+        "bytes": 1483,
+        "sha256": "9fec7f03d8f6b5bdb47ccdb42c9d86d9eb6a292745eba9bc637deb1f616eb4f5"
+      },
+      {
+        "name": "expect_errno",
+        "bytes": 388,
+        "sha256": "53f2f6c55b5b60392eff3ff68d74439d24f1ef7666be8affca35c9e1dbc2760a"
+      },
+      {
+        "name": "native_errno",
+        "bytes": 342,
+        "sha256": "b1160501dba606923a3b09f065a75de49cb89d5bc396172ff0d2380b182dbe45"
+      },
+      {
+        "name": "unescape_mount_field",
+        "bytes": 295,
+        "sha256": "42828f3b333ca3da6011338214eb3d9cf76853c8635b2e7dcf368cbd9688cc6a"
+      },
+      {
+        "name": "mountinfo",
+        "bytes": 1438,
+        "sha256": "fea9864b36ac895d4e77b51e2405f4480c5a6122d4242ab7e829bd9882f36765"
+      },
+      {
+        "name": "below",
+        "bytes": 96,
+        "sha256": "31a55c9bea2d994fe12c026554856dc8d949cfa83cd2b43d6143ebf517b3b300"
+      },
+      {
+        "name": "containing_mount",
+        "bytes": 233,
+        "sha256": "a63f6ac23db63574a113f198bfa61a449415507189fa0af317b6b43adb471eb4"
+      },
+      {
+        "name": "private_mount",
+        "bytes": 158,
+        "sha256": "c0514866a9cc3c0396e51dee04937039cb120fefa466b21dccca386e7d49bfcf"
+      },
+      {
+        "name": "expected_bind_root",
+        "bytes": 183,
+        "sha256": "ffbbf07bde3e01744514f8d10d6d15ef989b9337d475c566054c76b3d9f6b3ff"
+      },
+      {
+        "name": "load_filter",
+        "bytes": 3006,
+        "sha256": "b94560426d38bca05b7f6973547b0b0a094e89c80ebca4c100b5cc69189e8fc4"
+      },
+      {
+        "name": "full_identity",
+        "bytes": 203,
+        "sha256": "87a002e0b4fbd9ee73ba3199eb3f197d93e4a3506432b686c451c039c562d18d"
+      },
+      {
+        "name": "exact_pin",
+        "bytes": 537,
+        "sha256": "43bd9f7736650ac41805870c77d97ba46707166688fddd85b3c13425a500070b"
+      },
+      {
+        "name": "without_atime",
+        "bytes": 196,
+        "sha256": "65fce40dfef4c0f6fd413eebc103fb6ec1e7d21a748841da7b4b9a13d7d81290"
+      },
+      {
+        "name": "unique",
+        "bytes": 156,
+        "sha256": "61c866d850f8a9d2adaeab39b25d092a5ebc7e03aeec0300a04f45667d529a87"
+      },
+      {
+        "name": "parse",
+        "bytes": 207,
+        "sha256": "65cf0804ad28eea1066c1fd9bda70753460c6603622e34db746bee340e16ffb2"
+      },
+      {
+        "name": "read_control",
+        "bytes": 1235,
+        "sha256": "8cc44a193f05d51f3e085858bcc856d3a00bb32bc34a5ea700f3b424e0de9654"
+      },
+      {
+        "name": "hash_elf",
+        "bytes": 1336,
+        "sha256": "e2b18aa4a054e2058592e413c8275de4556b8052dec2c93f620457f9ff4c8b54"
+      },
+      {
+        "name": "namespace_ids",
+        "bytes": 390,
+        "sha256": "8d8330e281bbde336da2d5e8b0782e955822117761164a72a27500e17e49e082"
+      },
+      {
+        "name": "process_identity",
+        "bytes": 458,
+        "sha256": "5dee11100120adfffc8f3561e37f1c291c2024bf8f2cfae228d48c5a15e33e5d"
+      },
+      {
+        "name": "negative_controls",
+        "bytes": 1465,
+        "sha256": "062ed54d4b73357b1898875d06378ed3f07007accb94f592eb0f31ec16370fd2"
+      },
+      {
+        "name": "source_mounts",
+        "bytes": 3051,
+        "sha256": "b808fa8c1c79ec9bda3886a6767aab05f4fdc55049553826aaeadff6a4e255d8"
+      },
+      {
+        "name": "write_ready",
+        "bytes": 1553,
+        "sha256": "9b50c6ea4d59968e823aa614513c8267796e4ec39fa98f4d9f4e0c1ea50f15e9"
+      },
+      {
+        "name": "main",
+        "bytes": 14893,
+        "sha256": "3033e8f33f5c6b8fa0459e6dadb0f6f7e061458f5e9b687cf802ddc2e00b999e"
+      }
+    ],
+    "changed": [
+      "closed_network_snapshot"
+    ],
+    "added": [
+      "ipv4_route_table_is_empty"
+    ],
+    "allOtherFunctionBodiesExact": true
+  },
+  "originalEvidence": {
+    "carrier": "9296286e08e9c7d92538944f2a74f0ee7ed978af",
+    "rootQualification": {
+      "gitBlob": "720c7c77e41aaf2b47713274b5194e3714a70031",
+      "bytes": 19915,
+      "sha256": "afdf0dc76abd441503478418c04e40bf64f212f7d7551eb36f07aa86f8ccad80"
+    },
+    "freshDiagnostic": {
+      "gitBlob": "355bd9223825269a871f3c721ec30e22a406eab3",
+      "bytes": 3736,
+      "sha256": "f35edf6969b7203a04ee96ebc5ac8d2a38e0d6cc3967ce7a8ba13025bdf24763"
+    },
+    "originalRuntimeRouteBytesRecovered": false
+  },
+  "primary": {
+    "repository": "torvalds/linux",
+    "ref": "v6.17",
+    "path": "net/ipv4/fib_trie.c",
+    "gitBlob": "59a6f0a9638f99a50f89d0903b16922ebf4d8bae",
+    "bytes": 74519,
+    "sha256": "58663298697b0d25d4b885d19890edc01e6e7a5fa1a9ee36e7bbb5baa86502e9",
+    "url": "https://raw.githubusercontent.com/torvalds/linux/v6.17/net/ipv4/fib_trie.c"
+  },
+  "policy": {
+    "acceptOnlyExactEmptyOr128BytePaddedHeader": true,
+    "noWhitespaceNormalization": true,
+    "routeDataAlwaysRefused": true,
+    "allOtherTopologyAndNamespaceGatesUnchanged": true,
+    "allSocketSeccompCapabilityDescriptorAndExecGatesUnchanged": true,
+    "resourceValuesAndSixSelectorsUnchanged": true,
+    "attempt1Preserved": true,
+    "onlyNewExclusiveAttempt2Paths": true,
+    "rootOwnsRuntime": true
+  }
+}

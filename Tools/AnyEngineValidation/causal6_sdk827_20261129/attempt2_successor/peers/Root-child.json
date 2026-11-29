@@ -1,0 +1,67 @@
+{
+  "schema": "pinkha-root-empty-route-guard-source-review-v1",
+  "status": "SOURCE_CHANGE_QUALIFIED_SCALAR_AND_RUNTIME_PENDING",
+  "childBefore": {
+    "gitBlob": "a84ed4f7d28324f5a1cec02a7c99e8f929ab9b81",
+    "bytes": 46618,
+    "sha256": "7b36b193207bc16e235af26f3f11d1287b580a6341d23c38cdf033bd6f523351"
+  },
+  "childAfter": {
+    "gitBlob": "fb66ed84a9c067d01a063c92fdff5703e1400d62",
+    "bytes": 46938,
+    "sha256": "46b0c7b1a3953c8eb89dc6464b0da87d75a026cb3f9a5d2a273c59e4b6523d2c"
+  },
+  "exactInverse": {
+    "gitBlob": "238efbbd2d3500d663c3ee1f64b32158a7e52e9b",
+    "bytes": 10430,
+    "sha256": "0c062830f41ba967a5cd49c8806514ce77ee34a4f8d91ec038db4d8076c2ae6c"
+  },
+  "helper": {
+    "gitBlob": "717597f81388fff07f0abaf90c48c5c4194000c0",
+    "bytes": 358,
+    "sha256": "093eb74b6ffd2259abd3fd6feed2bd40a30224be886599ffd83bb799d8759362"
+  },
+  "fixtures": {
+    "gitBlob": "6705959f4a00782c258ad80bbcbd15ef14b721bd",
+    "bytes": 11088,
+    "sha256": "fa2709f67af4e76ab98a5ba23b530e2f8579feae979d0c377d0318098541e43a"
+  },
+  "wholeFiveRuleTwelveOccurrenceForwardExact": true,
+  "wholeReverseExact": true,
+  "helperOccursExactlyOnce": true,
+  "headerExactlyMatchesUpstream128Bytes": true,
+  "fixtureCount": 43,
+  "positiveCases": 2,
+  "negativeCases": 41,
+  "sourceFinding": "The fixed exact-str predicate accepts only zero bytes or the exact128-byte padded Linux header. Every other value, route row, malformed header, extra whitespace, non-str or equality-spoof object is refused. No topology, capability, socket filter, namespace, descriptor, executable, resource, semantic test or selection rule is changed.",
+  "basis": {
+    "actualSeparatePrivateNetworkDiagnostic": {
+      "gitBlob": "355bd9223825269a871f3c721ec30e22a406eab3",
+      "bytes": 3736,
+      "sha256": "f35edf6969b7203a04ee96ebc5ac8d2a38e0d6cc3967ce7a8ba13025bdf24763"
+    },
+    "originalRuntimeRouteBytesRecovered": false,
+    "upstream": {
+      "repository": "torvalds/linux",
+      "revision": "v6.17",
+      "path": "net/ipv4/fib_trie.c",
+      "gitBlob": "59a6f0a9638f99a50f89d0903b16922ebf4d8bae",
+      "bytes": 74519,
+      "sha256": "58663298697b0d25d4b885d19890edc01e6e7a5fa1a9ee36e7bbb5baa86502e9",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.17/net/ipv4/fib_trie.c"
+    },
+    "vendorKernelEqualityAssumed": false
+  },
+  "paths": {
+    "preparation2": "/var/lib/pinkha-w1-causal6-component-20261129-shm-preparation2",
+    "output2": "/var/lib/pinkha-w1-causal6-component-20261129-shm-attempt2",
+    "tmpfs2": "/dev/shm/pinkha-w1-causal6-component-20261129-attempt2",
+    "attempt1Preserved": true
+  },
+  "execution": {
+    "rootOnly": true,
+    "scalarFixtures": "NOT_RUN",
+    "goSix": "NOT_RUN",
+    "noAdditionalGateWaiver": true
+  }
+}
