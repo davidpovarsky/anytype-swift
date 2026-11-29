@@ -1,0 +1,490 @@
+{
+  "schema": "pinkha-w1-capacity-and-rpc-retention-evidence-v1",
+  "dateUTC": "2026-11-29",
+  "status": "ACTUAL_READONLY_DIAGNOSIS_AND_ORIGINAL_TERMINAL_CUSTODY_NO_RECOVERY_OR_RETIREMENT",
+  "baseCommit": "db4db60751aedf77d6e674e37bb51c2b2aca3c37",
+  "gitMetadata": {
+    "source": {
+      "gitBlob": "7f5941e48214ff639093a9cc22e186912f5324ee",
+      "bytes": 2921,
+      "sha256": "ebd3dd239dbd1c4555bf4e5c2eb229ce7d890613e31bd345af3bd97067655e10"
+    },
+    "original": {
+      "gitBlob": "41a52e5b35eb72a5d5a2f5daad427a2e8c3faffd",
+      "bytes": 687,
+      "sha256": "4f9af56fdf13306b95a55b27a127cc6aa5bc921df5d0e56c6a94eee0fe433897"
+    },
+    "actual": {
+      "ok": true,
+      "output": "{\"allOwnedDescriptorsClosed\": true, \"gitConfigOrRefsRead\": false, \"looseAllocatedBytes\": 42758144, \"looseFiles\": 6046, \"looseLogicalBytes\": 24591682, \"metadataEntries\": 6148, \"packAllocatedBytes\": 585351168, \"packDirectoryFiles\": 102, \"packLogicalBytes\": 585089589, \"path\": \"/mnt/development/projects/git-mirrors/anytype-swift.git/objects\", \"payloadBytesRead\": 0, \"rootMetadata11\": [\"2064\", \"5777143\", \"17912\", \"1001\", \"1002\", \"260\", \"4096\", \"8\", \"1795888652611095273\", \"1795887853727295765\", \"1795887853727295765\"], \"status\": \"BOUNDED_METADATA_ONLY_COMPLETE\", \"targetWrites\": 0}",
+      "duration": 0.11,
+      "returncode": 0
+    },
+    "directPayloadBytesRead": 0,
+    "finding": "Only 42,758,144 allocated loose-object bytes were observed on the development filesystem; this cannot repair a ROOT shortage. The 585,351,168 allocated pack-directory bytes are not identified as redundant. No GC, repack, safe.directory change, chmod, ref write or payload read occurred.",
+    "preservedEarlierFailures": "Root git count-objects refused dubious worktree ownership. The actual ubuntu owner invocation then refused mirror/config permissions. Neither failure was bypassed; the later operation read finite object-directory metadata directly without Git config or refs.",
+    "scope": "A bounded point-in-time metadata census, excluding directory allocation and objects/info. No per-file lifetime, stale object or deletion authority is inferred."
+  },
+  "rpcLookup": {
+    "sourceRoot": "/mnt/development/projects/evidence/pinkha-e-engine-retained-root-relocation-20261127/retained/current8ac",
+    "actualCapture": {
+      "durationSeconds": 0.05,
+      "exitCode": 0,
+      "wholePayloadBytes": 23116,
+      "children": 0,
+      "targetWrites": 0,
+      "allOwnedFDsClosed": true
+    },
+    "lookupBoundary": "Finite metadata-only lookups, followed only by the eight positively located exact regular files. No recursion through test-account/private payloads and no binary/cache payload read.",
+    "originals": [
+      {
+        "file": "retained-original-0.json",
+        "path": "/mnt/development/projects/evidence/pinkha-e-engine-retained-root-relocation-20261127/retained/current8ac/rpc-core-attempt4/receipt.json",
+        "gitBlob": "b880d804724180ba97870c632a1fded6dfd32bcd",
+        "bytes": 4451,
+        "sha256": "8dca23e931f9ae6d786008bf5ae7c0072331ffc7c17c500fd0ee86b2d3bf3a59",
+        "metadata11": [
+          "2064",
+          "1070551",
+          "33152",
+          "0",
+          "0",
+          "1",
+          "4451",
+          "16",
+          "1795891405987056387",
+          "1795747982580923179",
+          "1795768918451790407"
+        ]
+      },
+      {
+        "file": "retained-original-1.json",
+        "path": "/mnt/development/projects/evidence/pinkha-e-engine-retained-root-relocation-20261127/retained/current8ac/rpc-core-attempt4/binary.json",
+        "gitBlob": "e737a5c1e884339e7979fff80ae1a1e71e2551cb",
+        "bytes": 105,
+        "sha256": "e37cd9531e59339e8d25718b4cf9af6114d40058845dac669b8d2742a4c7b37d",
+        "metadata11": [
+          "2064",
+          "1070379",
+          "33152",
+          "0",
+          "0",
+          "1",
+          "105",
+          "8",
+          "1795891405981056353",
+          "1795747966254030812",
+          "1795768917807786702"
+        ]
+      },
+      {
+        "file": "retained-original-2.json",
+        "path": "/mnt/development/projects/evidence/pinkha-e-engine-retained-root-relocation-20261127/retained/current8ac/rpc-core-attempt5/receipt.json",
+        "gitBlob": "28b9dde6bce342d5f74d025287ada7995da0f17d",
+        "bytes": 7566,
+        "sha256": "73478d7b445484746b2504cd0e0136735a3893143e83230ced242394fdbc7bfb",
+        "metadata11": [
+          "2064",
+          "1070667",
+          "33152",
+          "0",
+          "0",
+          "1",
+          "7566",
+          "16",
+          "1795891407752066601",
+          "1795749468135609762",
+          "1795768918846792680"
+        ]
+      },
+      {
+        "file": "retained-original-3.json",
+        "path": "/mnt/development/projects/evidence/pinkha-e-engine-retained-root-relocation-20261127/retained/current8ac/rpc-core-attempt5/binary.json",
+        "gitBlob": "5063a8b363b20629ef396effa4961381ecfb6396",
+        "bytes": 105,
+        "sha256": "34f95a4b509865d3178b06dbbc59f343c5674db32c34eef2897cfc5ae1709bb6",
+        "metadata11": [
+          "2064",
+          "1070557",
+          "33152",
+          "0",
+          "0",
+          "1",
+          "105",
+          "8",
+          "1795891407744066555",
+          "1795749446145434730",
+          "1795768918482790586"
+        ]
+      },
+      {
+        "file": "retained-original-4.json",
+        "path": "/mnt/development/projects/evidence/pinkha-e-engine-retained-root-relocation-20261127/retained/current8ac/rpc-byte-attempt1/receipt.json",
+        "gitBlob": "cadbe093e517439311597d138f92e93ef454bafc",
+        "bytes": 2654,
+        "sha256": "d7a6c37ba93f4888882e8fe55b6dc7c93f5ea0f7265e0d5835ac2f4af6173cfd",
+        "metadata11": [
+          "2064",
+          "978392",
+          "33152",
+          "0",
+          "0",
+          "1",
+          "2654",
+          "8",
+          "1795891407613065797",
+          "1795751005464720597",
+          "1795768917139782859"
+        ]
+      },
+      {
+        "file": "retained-original-5.json",
+        "path": "/mnt/development/projects/evidence/pinkha-e-engine-retained-root-relocation-20261127/retained/current8ac/rpc-byte-attempt1/binary.json",
+        "gitBlob": "b2d9a344fcd81216db2f630687732f786ff6c60e",
+        "bytes": 105,
+        "sha256": "3afaf68042206b7dffe6dd9ab26295632a50911344a599efbfba00cf6d5d82a7",
+        "metadata11": [
+          "2064",
+          "978389",
+          "33152",
+          "0",
+          "0",
+          "1",
+          "105",
+          "8",
+          "1795891407607065762",
+          "1795750992900345497",
+          "1795768917008782106"
+        ]
+      },
+      {
+        "file": "retained-original-6.py",
+        "path": "/mnt/development/projects/evidence/pinkha-e-engine-retained-root-relocation-20261127/retained/current8ac/plan_rpc_cache_actions.py",
+        "gitBlob": "026ad980bd8d6d193684e39725db51c2089ea44e",
+        "bytes": 3066,
+        "sha256": "4d614ef99af93e7bee8a1e75ab8cf6a5988b230565aef306c562834f88342f87",
+        "metadata11": [
+          "2064",
+          "722934",
+          "33188",
+          "0",
+          "0",
+          "1",
+          "3066",
+          "8",
+          "1795891407820066995",
+          "1795745599651772910",
+          "1795768916999782054"
+        ]
+      },
+      {
+        "file": "retained-original-7.py",
+        "path": "/mnt/development/projects/evidence/pinkha-e-engine-retained-root-relocation-20261127/retained/current8ac/compress_failed_products.py",
+        "gitBlob": "f991ffaf172da4c034105d45c531db8fdff481b2",
+        "bytes": 5064,
+        "sha256": "dafbc43fa6c9a4c64e2475f73c27f6fe42596ed8f7f20925195686a05f46918c",
+        "metadata11": [
+          "2064",
+          "722930",
+          "33188",
+          "0",
+          "0",
+          "1",
+          "5064",
+          "16",
+          "1795891408024068175",
+          "1795743878968467346",
+          "1795768916986781979"
+        ]
+      }
+    ],
+    "terminalSummary": [
+      {
+        "name": "rpc-core-attempt4",
+        "status": "FAIL",
+        "meaning": "Five generated RPC methods passed; crash-prepare expectation failed before the intended crash boundary.",
+        "recordedGroups": 3,
+        "allRecordedGroupsAbsent": true,
+        "completedUTC": "2026-11-27T02:53:02Z",
+        "binaryBytes": 169023464,
+        "binarySHA256": "7fad134ff4276fdd750df996bccd4a7d34472a213d9128b280cc8057f9278f51"
+      },
+      {
+        "name": "rpc-core-attempt5",
+        "status": "PASS_GENERATED_GRPC_AND_OFFLINE_PROCESS_CRASH_NOT_PEER_OR_APPLE",
+        "meaning": "The five unchanged RPC methods were reused. This run compiled the narrow crash correction, deliberately killed at the crash boundary, resumed and verified in new processes.",
+        "recordedGroups": 4,
+        "allRecordedGroupsAbsent": true,
+        "completedUTC": "2026-11-27T03:17:48Z",
+        "binaryBytes": 169026440,
+        "binarySHA256": "bbd8d9f28d7a948684d9771c5b0effe25abb00570ac0383b0324a56cb6ce1f75"
+      },
+      {
+        "name": "rpc-byte-attempt1",
+        "status": "PASS_GENERATED_GOMOBILE_BYTE_BOUNDARY",
+        "meaning": "One actual generated byte-boundary method.",
+        "recordedGroups": 2,
+        "allRecordedGroupsAbsent": true,
+        "completedUTC": "2026-11-27T03:43:25Z",
+        "binaryBytes": 168580824,
+        "binarySHA256": "c75bf6140036a3ff513e2ba6abc6412e9d22082833d206ec44d5f890c3688710"
+      }
+    ],
+    "historicalScope": "Original group-absence statements are preserved, not live queries. Old sources do not expose every field present in current f9; no forced-cleanup/startTicks values are invented. Binary records provide historical whole hashes; the new point observation provides sizes/identities only.",
+    "oldScripts": "plan_rpc_cache_actions.py is a dry build-dependency plan. compress_failed_products.py addresses different ordinary attempt2/4/5 products; it is not an archive or retirement authorization for the three RPC outputs."
+  },
+  "retirementStatus": {
+    "currentBinaryWholeRead": false,
+    "currentLiveHandleCheck": false,
+    "completeNewArchive": false,
+    "wholeRestoredEquality": false,
+    "plannedCurrentDirectUse": "E is checking held concrete current inputs.",
+    "W3CleanupOwner": true,
+    "moveOrDeleteExecuted": false,
+    "requiredBeforeAnyDuplicateRetirement": "Establish exact current source owners/contents and no active/planned direct consumers, retain and whole-verify every unique artifact in a durable restoration-capable archive under W3's current capacity/ownership checks. Preserve actual private account/source/receipt roots. Retire only verified redundant copies; measure actual recovered bytes.",
+    "newestTwo": "The inspected build-runner-router instruction states a Mac reusable-workspace retention policy. It does not itself impose an unconditional new Oracle test-binary retention rule. Existing project acceptance or explicit pinned dependencies still apply."
+  },
+  "runtimeAcceptance": {
+    "GNU5": false,
+    "Heart17": false,
+    "Native117": false,
+    "Swift23": false,
+    "Native56": false,
+    "journal68": false,
+    "quotaRepair": false,
+    "release": false
+  },
+  "files": [
+    {
+      "name": "git-count-root.original.json",
+      "gitBlob": "add3efc6b1ba7f0ed908b9a6c3e68d3b9f35d65b",
+      "bytes": 343,
+      "sha256": "d0c7ebe12171e4e55471a72f79e903caf83042df20b38efa42f88622b1ee69db",
+      "mode": "100644"
+    },
+    {
+      "name": "git-worktree-owner.original.json",
+      "gitBlob": "9de76d91820503e451b14e026efc85729304e85e",
+      "bytes": 234,
+      "sha256": "35a0f4843af96ab9427b4fe7b073b4e7eece8eff03387e56a43bfe9d3ffac9aa",
+      "mode": "100644"
+    },
+    {
+      "name": "git-count-owner.original.json",
+      "gitBlob": "61444f76475f5c74cc1c7e19761ffed7d868cd24",
+      "bytes": 274,
+      "sha256": "cb5b23f1376d74d21f826e68c666f8d8a47f61300ce8fdf738e99aba633f37b7",
+      "mode": "100644"
+    },
+    {
+      "name": "git-objects-metadata.original.json",
+      "gitBlob": "41a52e5b35eb72a5d5a2f5daad427a2e8c3faffd",
+      "bytes": 687,
+      "sha256": "4f9af56fdf13306b95a55b27a127cc6aa5bc921df5d0e56c6a94eee0fe433897",
+      "mode": "100644"
+    },
+    {
+      "name": "git_objects_metadata.py",
+      "gitBlob": "7f5941e48214ff639093a9cc22e186912f5324ee",
+      "bytes": 2921,
+      "sha256": "ebd3dd239dbd1c4555bf4e5c2eb229ce7d890613e31bd345af3bd97067655e10",
+      "mode": "100644"
+    },
+    {
+      "name": "rpc-locator.py",
+      "gitBlob": "9a0a0775ddc110901f26054f25d0a5023d970776",
+      "bytes": 2304,
+      "sha256": "25ed758c886f0c3a97de2246531a884b593b98e98c9bb8df56790e0713ec5ac7",
+      "mode": "100644"
+    },
+    {
+      "name": "rpc-locator.original.json",
+      "gitBlob": "888614206afee4dbe812ffe8d8e229af2ee11baa",
+      "bytes": 3022,
+      "sha256": "31777f1d5f50bffc713dba43b9e9d96137b336f78aad6acbcf1c4167960fa0e0",
+      "mode": "100644"
+    },
+    {
+      "name": "rpc-varlib-locator.py",
+      "gitBlob": "f6d04658705fd2457cec2d18c385266bcca97c20",
+      "bytes": 2122,
+      "sha256": "e33f980373bfe884ffe0411cc1ccade7d11cca895b005f2d104855a5217b68bb",
+      "mode": "100644"
+    },
+    {
+      "name": "rpc-varlib-locator.original.json",
+      "gitBlob": "bb67c3996b22cefe78acbbeaee301515f8ab2131",
+      "bytes": 894,
+      "sha256": "d844bbe55bdde38d0398c89c08b0e342d42385d639220719aa8b4e9a9a822787",
+      "mode": "100644"
+    },
+    {
+      "name": "rpc-cutover-locator.py",
+      "gitBlob": "ffb0ecbdda347bf2dffa6a2007075fa69d04e673",
+      "bytes": 2072,
+      "sha256": "1cfd1da141aa9a90e428dc8131ea89fea642002271312810162709af8903668d",
+      "mode": "100644"
+    },
+    {
+      "name": "rpc-cutover-locator.original.json",
+      "gitBlob": "6c609bf64531d24fc6de93f0860de7e9deab991f",
+      "bytes": 2359,
+      "sha256": "619be5911cf9b4d3839147da6775210e6b1692e8d9c5107c7056e45f43f2ee89",
+      "mode": "100644"
+    },
+    {
+      "name": "rpc-tmp-locator.py",
+      "gitBlob": "e620160c9d223916ed12f764f568c6ea65222f43",
+      "bytes": 2031,
+      "sha256": "92d365b3be15e534bf2727db5e5e7e5080311ba05e1fa747116f5b13344968f4",
+      "mode": "100644"
+    },
+    {
+      "name": "rpc-tmp-locator.original.json",
+      "gitBlob": "57d29793e0af3d0925dd211890fa58f589da1153",
+      "bytes": 2990,
+      "sha256": "a8263969e631a6f1474591b64465fa717b122abdb2ee6f80f131e34acade32a6",
+      "mode": "100644"
+    },
+    {
+      "name": "rpc-page154-locator.py",
+      "gitBlob": "dc1ebdf84329361da23d8851031a399a2501b6a5",
+      "bytes": 2095,
+      "sha256": "ecf6b99e2746a99296f5fd7a80643ee702c4c37f79ca93b52ce9761199e4c17b",
+      "mode": "100644"
+    },
+    {
+      "name": "rpc-page154-locator.original.json",
+      "gitBlob": "b8c13d20a44b36c70af3a6d584c916895c114629",
+      "bytes": 3436,
+      "sha256": "c5ececbc7bdcc4a7b64bb917bf40dd336a7e602dccf613f3903c07bdc751ed78",
+      "mode": "100644"
+    },
+    {
+      "name": "rpc-relocation-locator.py",
+      "gitBlob": "5f4c9ee143a8ae82fde41661459fef721a62efd3",
+      "bytes": 2105,
+      "sha256": "86c9bacadaae9f63cf6498a1d7cb5a7347b308fe0d57c03e539aaf1f8f0102e6",
+      "mode": "100644"
+    },
+    {
+      "name": "rpc-relocation-locator.original.json",
+      "gitBlob": "e55b754cee7be40cc088874c1a96a09405cb2ea2",
+      "bytes": 2117,
+      "sha256": "b2c00c543e5b02e7d2d9899a4dbfab6bb34a02cbf2e8646e1f71e1d44ddb0196",
+      "mode": "100644"
+    },
+    {
+      "name": "rpc-relocation-inner.py",
+      "gitBlob": "f848162b80e7031caf208faabdf0bb47f77d2df8",
+      "bytes": 2306,
+      "sha256": "37f2435622cae1017f86f5a21b00aa6809766178b866386ff78392394ea61049",
+      "mode": "100644"
+    },
+    {
+      "name": "rpc-relocation-inner.original.json",
+      "gitBlob": "e555560f780a7d27f6338a9783b4e7740c422b85",
+      "bytes": 5896,
+      "sha256": "92453bb42032e09a4d0ac3f1501ad8ab6e441d3b2201baad8f0e2927b4fed8cd",
+      "mode": "100644"
+    },
+    {
+      "name": "rpc-current8ac-locator.py",
+      "gitBlob": "0dcd5d2e274ddc517f2fe1f71dfdc95bc50f3f43",
+      "bytes": 2233,
+      "sha256": "53e6944e64d7005e6678d80656d866d20369f225e9a38bbd267324b9a4846c3e",
+      "mode": "100644"
+    },
+    {
+      "name": "rpc-current8ac-locator.original.json",
+      "gitBlob": "966477cadbd852b5dfd39a829323be6598cf5346",
+      "bytes": 11009,
+      "sha256": "927b7861f99f29d9986b60d60f9011c82471ab21310006ade50a8a7b3f77f722",
+      "mode": "100644"
+    },
+    {
+      "name": "rpc-exact-receipt-locator.py",
+      "gitBlob": "e7214a553c112259ed69a7b82ab55848a02cadf0",
+      "bytes": 2520,
+      "sha256": "9bfb3f04a653530928046d5e559292505a1066e6a3731dfa913eef3dcad84e54",
+      "mode": "100644"
+    },
+    {
+      "name": "rpc-exact-receipt-locator.original.json",
+      "gitBlob": "7f5ba4b7bf9fbff98809bea5ac941fdea079690d",
+      "bytes": 9935,
+      "sha256": "dfc8f00eff6f889200f31519b27b13963ff8079abd0f40faeb8974176d17aa4b",
+      "mode": "100644"
+    },
+    {
+      "name": "rpc-originals-reader.py",
+      "gitBlob": "d44b9e4ccd84add02b58297e30be510e4944c91a",
+      "bytes": 4783,
+      "sha256": "5bd74004a54e3db8937c8f22a85e3955ce1d9279a01c4390d36b36dac7dfbd96",
+      "mode": "100644"
+    },
+    {
+      "name": "rpc-originals-reader.original.json",
+      "gitBlob": "ae8c53374531c50dc961247de75571b067fcb2d5",
+      "bytes": 35194,
+      "sha256": "635d54574e7f420c0824f4fa2ec3d8bef5eaea83b4809065aea1254429924933",
+      "mode": "100644"
+    },
+    {
+      "name": "retained-original-0.json",
+      "gitBlob": "b880d804724180ba97870c632a1fded6dfd32bcd",
+      "bytes": 4451,
+      "sha256": "8dca23e931f9ae6d786008bf5ae7c0072331ffc7c17c500fd0ee86b2d3bf3a59",
+      "mode": "100644"
+    },
+    {
+      "name": "retained-original-1.json",
+      "gitBlob": "e737a5c1e884339e7979fff80ae1a1e71e2551cb",
+      "bytes": 105,
+      "sha256": "e37cd9531e59339e8d25718b4cf9af6114d40058845dac669b8d2742a4c7b37d",
+      "mode": "100644"
+    },
+    {
+      "name": "retained-original-2.json",
+      "gitBlob": "28b9dde6bce342d5f74d025287ada7995da0f17d",
+      "bytes": 7566,
+      "sha256": "73478d7b445484746b2504cd0e0136735a3893143e83230ced242394fdbc7bfb",
+      "mode": "100644"
+    },
+    {
+      "name": "retained-original-3.json",
+      "gitBlob": "5063a8b363b20629ef396effa4961381ecfb6396",
+      "bytes": 105,
+      "sha256": "34f95a4b509865d3178b06dbbc59f343c5674db32c34eef2897cfc5ae1709bb6",
+      "mode": "100644"
+    },
+    {
+      "name": "retained-original-4.json",
+      "gitBlob": "cadbe093e517439311597d138f92e93ef454bafc",
+      "bytes": 2654,
+      "sha256": "d7a6c37ba93f4888882e8fe55b6dc7c93f5ea0f7265e0d5835ac2f4af6173cfd",
+      "mode": "100644"
+    },
+    {
+      "name": "retained-original-5.json",
+      "gitBlob": "b2d9a344fcd81216db2f630687732f786ff6c60e",
+      "bytes": 105,
+      "sha256": "3afaf68042206b7dffe6dd9ab26295632a50911344a599efbfba00cf6d5d82a7",
+      "mode": "100644"
+    },
+    {
+      "name": "retained-original-6.py",
+      "gitBlob": "026ad980bd8d6d193684e39725db51c2089ea44e",
+      "bytes": 3066,
+      "sha256": "4d614ef99af93e7bee8a1e75ab8cf6a5988b230565aef306c562834f88342f87",
+      "mode": "100644"
+    },
+    {
+      "name": "retained-original-7.py",
+      "gitBlob": "f991ffaf172da4c034105d45c531db8fdff481b2",
+      "bytes": 5064,
+      "sha256": "dafbc43fa6c9a4c64e2475f73c27f6fe42596ed8f7f20925195686a05f46918c",
+      "mode": "100644"
+    }
+  ]
+}
