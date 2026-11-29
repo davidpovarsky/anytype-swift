@@ -1,0 +1,104 @@
+{
+  "acceptedReducer15ReusedNotRerun": true,
+  "childCount": 4,
+  "claims": {
+    "currentProjectionQualified": false,
+    "featureActivated": false,
+    "nativeParserRun": false,
+    "rawHistoryDenied": false,
+    "remoteSignedAuthorEqualsLocalReaderRequired": false,
+    "testsRun": 0
+  },
+  "compileOnlyHelpers": [
+    {
+      "existingSixPlusSevenExcludedFromThisSelector": true,
+      "path": "internal/object/structural_activation_native_test.go",
+      "source": {
+        "bytes": 19626,
+        "gitBlob": "631f208e48265cfbfc2677126f8b03c76f302bf4",
+        "sha256": "746ccf150f731ffe40ab4723a2c6bfa8d373485f2edf69815361b1100c2c248b"
+      }
+    },
+    {
+      "existingSixExcludedFromThisSelector": true,
+      "path": "internal/crdt/structural_projection_test.go",
+      "source": {
+        "bytes": 15624,
+        "gitBlob": "a0ab698e8534d8c8ec39d02e68059853576ff1ac",
+        "sha256": "09f6ec3d0dfd1e02c4d0b5646a7805d6638bc43440d7e4239834ee4b38566b97"
+      }
+    }
+  ],
+  "eventCount": 13,
+  "extraEventsAllowed": false,
+  "fixtureCorrection": {
+    "bytes": 2146,
+    "gitBlob": "74d06875397301ff3ddbd9d179ac476ad3aa0e9a",
+    "parentsAndChildrenUnchanged": true,
+    "sha256": "e3fc399072bc897b6549104686944d1e54ec79ac7b0b0ce14a8941abf2ce781f"
+  },
+  "groups": [
+    {
+      "childCount": 0,
+      "children": [],
+      "eventCount": 6,
+      "fixture": "Real disposable native signed/encrypted records and ACL, cold reader with nil SignKey and no private journal, synthetic stateless editor clone. No full Store/HTTP/ANY editor qualification.",
+      "package": "./internal/object",
+      "parentCount": 6,
+      "parents": [
+        "TestStructuralActivationReplayColdReaderBeforeBinding",
+        "TestStructuralActivationReplayHotObservationHasNoEditorEvent",
+        "TestStructuralActivationReplaySignedAuthorMismatchRefuses",
+        "TestStructuralActivationReplaySignedDataTypeCannotHideControl",
+        "TestStructuralActivationReplayUnsupportedCloneKeepsGap",
+        "TestStructuralActivationReplayLaterLegacyEditIsNotCurrentProjection"
+      ],
+      "runRegexp": "^(TestStructuralActivationReplayColdReaderBeforeBinding|TestStructuralActivationReplayHotObservationHasNoEditorEvent|TestStructuralActivationReplaySignedAuthorMismatchRefuses|TestStructuralActivationReplaySignedDataTypeCannotHideControl|TestStructuralActivationReplayUnsupportedCloneKeepsGap|TestStructuralActivationReplayLaterLegacyEditIsNotCurrentProjection)$",
+      "source": {
+        "bytes": 12237,
+        "gitBlob": "b9f372db06361baf5c811a1878de9a125091e269",
+        "path": "internal/object/structural_activation_replay_test.go",
+        "sha256": "332b158c4f2481f806c4f723fd4dfb46cc66965391c3ddaf7265c117899d442a"
+      }
+    },
+    {
+      "childCount": 4,
+      "children": [
+        "TestStructuralActivationReplayStorageRefusesCollisionAndAmbientTransaction/author",
+        "TestStructuralActivationReplayStorageRefusesCollisionAndAmbientTransaction/payload",
+        "TestStructuralActivationReplayStorageRefusesCollisionAndAmbientTransaction/parents",
+        "TestStructuralActivationReplayStorageRefusesCollisionAndAmbientTransaction/projection-claim"
+      ],
+      "eventCount": 7,
+      "fixture": "Real any-store transaction/metadata/close-reopen controls using detached small record data. No cryptographic authority fabricated.",
+      "package": "./internal/crdt",
+      "parentCount": 3,
+      "parents": [
+        "TestStructuralActivationReplayStorageAtomicColdObservation",
+        "TestStructuralActivationReplayStorageMetadataFailureRollsBack",
+        "TestStructuralActivationReplayStorageRefusesCollisionAndAmbientTransaction"
+      ],
+      "runRegexp": "^(TestStructuralActivationReplayStorageAtomicColdObservation|TestStructuralActivationReplayStorageMetadataFailureRollsBack|TestStructuralActivationReplayStorageRefusesCollisionAndAmbientTransaction)$",
+      "source": {
+        "bytes": 7670,
+        "gitBlob": "9a6a11497b5ea9d71d3a3c1ffeb7b30a1644d750",
+        "path": "internal/crdt/structural_activation_replay_test.go",
+        "sha256": "4f417482954c6cb89ceee09297e8fda91dae97d7e40c9ebbafe299fe8b029051"
+      }
+    }
+  ],
+  "mandatoryNoSkip": true,
+  "parentCount": 9,
+  "preservedPredecessor": {
+    "bytes": 4467,
+    "gitBlob": "0fbc840c12300e16fcc88b62c56e9d551d8e837d",
+    "sha256": "1f845d190075742dad5df371863ed4e157d0f59ccfd7bfdc160275556c517df4"
+  },
+  "remainingGates": [
+    "Independent source review of private Object hook and actual DB control observation",
+    "Exact changed-source/dependency admission and real compilation/test qualification",
+    "Structural epoch admission, actual compound operation projection and compatibility paths remain unsupported even after a verified control observation"
+  ],
+  "schema": "pinkha-protected-activation-replay9-selection-v2",
+  "status": "SOURCE_ONLY_NOT_PARSED_COMPILED_OR_RUN"
+}

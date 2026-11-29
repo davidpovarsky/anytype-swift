@@ -1,0 +1,235 @@
+{
+  "schema": "pinkha-protected-activation-replay-root-source-peer-v1",
+  "status": "SOURCE_CLEAR_SCOPED_SIGNED_REPLAY_HOOK_NOT_RUNTIME_OR_PROJECTION",
+  "repository": "davidpovarsky/anytype-swift",
+  "reviewer": "Root",
+  "basis": {
+    "proof": {
+      "git": "f6b1a1fa6a6369d5704f3387544835222b47afe2",
+      "bytes": 33946,
+      "sha256": "5190c7ad6e2809cf9ed32e225d1cbab6433b5aef20587f2f3b26dde17c442be6"
+    },
+    "databasePeer": {
+      "git": "cd9f583f0286cd66dc5a5f345a6bf2085ceb8968",
+      "bytes": 9350,
+      "sha256": "61d58e84057c1fafad91ba3c1130344a01e4639fb087b990c12d41f7b3d5ff3e"
+    },
+    "previousKDFPeer": "f21f12ffac51fec82ef0dfedf04505825b068f18"
+  },
+  "sources": [
+    {
+      "bytes": 10116,
+      "gitBlob": "002fdc9d5add7246ec77fc0bfff8fc7409144772",
+      "path": "internal/crdt/structural_activation_replay.go",
+      "sha256": "4fe0d902922de123e2176eee3eea3134565e6418de3934e9eca88384139f7707"
+    },
+    {
+      "bytes": 4767,
+      "gitBlob": "5e466b40991ca66aa436a4b3d243da2ce1b93ad3",
+      "path": "internal/object/structural_activation_replay.go",
+      "sha256": "27edcb4b5af5430a62ef07d11d3afa5f35ce84324385caf5a33c6336bcea2462"
+    },
+    {
+      "bytes": 18298,
+      "gitBlob": "5c17a7afe23a6fe3fe801213b46d37dc4c85e466",
+      "path": "internal/object/structural_history.go",
+      "sha256": "40fd8a58426f4f4f987470e2f0da4b1faca20564d37d3a728727d86dc484f80f"
+    },
+    {
+      "bytes": 13642,
+      "gitBlob": "cf657513333a8a2037e94294e8cae8ee118941bf",
+      "path": "internal/object/structural_activation_prefix.go",
+      "sha256": "3cb3527fd76cc8749ff6a85b6d714eeb458561bfcdb27f228b01649b9da1b88d"
+    },
+    {
+      "bytes": 52856,
+      "gitBlob": "8b569b1a0993d2c902ad27fcba8786f8b3147ed2",
+      "path": "internal/object/object.go",
+      "sha256": "899d7d7de2a5cca24aee22a9add24d4c680c8d5d76551434a44536e20d95d406"
+    },
+    {
+      "bytes": 12237,
+      "gitBlob": "b9f372db06361baf5c811a1878de9a125091e269",
+      "path": "internal/object/structural_activation_replay_test.go",
+      "sha256": "332b158c4f2481f806c4f723fd4dfb46cc66965391c3ddaf7265c117899d442a"
+    },
+    {
+      "bytes": 7670,
+      "gitBlob": "9a6a11497b5ea9d71d3a3c1ffeb7b30a1644d750",
+      "path": "internal/crdt/structural_activation_replay_test.go",
+      "sha256": "4f417482954c6cb89ceee09297e8fda91dae97d7e40c9ebbafe299fe8b029051"
+    }
+  ],
+  "readScope": {
+    "wholeBodyPinsVerified": 7,
+    "wholeSemanticBodies": [
+      "internal/object/structural_activation_replay.go",
+      "internal/object/structural_history.go",
+      "internal/object/structural_activation_prefix.go",
+      "internal/object/structural_activation_replay_test.go"
+    ],
+    "existingObjectSemanticContext": [
+      "New constructor, tree binding and owned callback lifetime",
+      "replayLocked complete convert/collect/apply/iteration/error/applyGap path"
+    ],
+    "existingObjectWholeDiff": "All10 exact edits reversed to original4c5e92ee and replayed forward to8b569b1a; unrelated body not independently re-reviewed.",
+    "databaseBoundary": "N cd9f scoped source peer, including corrected fixture9a6a, is reused; Root does not claim a second whole DB semantic audit."
+  },
+  "literalWholeForwardInverseChecks": [
+    {
+      "name": "native per-tree KDF",
+      "edits": 1,
+      "occurrences": 1,
+      "before": {
+        "bytes": 17772,
+        "gitBlob": "828f82ee5ee33292eb915dcd05b0a88315892a8e",
+        "sha256": "0c99eea31d44b4803022be0acdb0c25c559517d37235e468e1e697ea174523f1"
+      },
+      "after": {
+        "bytes": 18314,
+        "gitBlob": "9d565b1c5c113f5403c28693371dc85719a0cf29",
+        "sha256": "a5fff502b087a7cfc79b2008b7cebe0e81c350989b7c7a20853e890cf1fc1594"
+      },
+      "wholeInverseExact": true,
+      "wholeForwardExact": true
+    },
+    {
+      "name": "explicit prebind history owner",
+      "edits": 2,
+      "occurrences": 2,
+      "before": {
+        "bytes": 18314,
+        "gitBlob": "9d565b1c5c113f5403c28693371dc85719a0cf29",
+        "sha256": "a5fff502b087a7cfc79b2008b7cebe0e81c350989b7c7a20853e890cf1fc1594"
+      },
+      "after": {
+        "bytes": 18298,
+        "gitBlob": "5c17a7afe23a6fe3fe801213b46d37dc4c85e466",
+        "sha256": "40fd8a58426f4f4f987470e2f0da4b1faca20564d37d3a728727d86dc484f80f"
+      },
+      "wholeInverseExact": true,
+      "wholeForwardExact": true
+    },
+    {
+      "name": "explicit prebind prefix owner",
+      "edits": 3,
+      "occurrences": 3,
+      "before": {
+        "bytes": 13117,
+        "gitBlob": "43deffd590d3507b9a7221239bc193ad43e28096",
+        "sha256": "e8bc4c65ebc582a3ab3881a37ce0f92065dee22624c8b85cc682129c3dfcc115"
+      },
+      "after": {
+        "bytes": 13642,
+        "gitBlob": "cf657513333a8a2037e94294e8cae8ee118941bf",
+        "sha256": "3cb3527fd76cc8749ff6a85b6d714eeb458561bfcdb27f228b01649b9da1b88d"
+      },
+      "wholeInverseExact": true,
+      "wholeForwardExact": true
+    },
+    {
+      "name": "protected actual Object replay hook",
+      "edits": 10,
+      "occurrences": 10,
+      "before": {
+        "bytes": 51719,
+        "gitBlob": "4c5e92ee7cb9b6eb2ca2dda583605f47aec070c2",
+        "sha256": "b64ed050a02e495da5d2836635217c87a8bca59b33304c93e4a047180017d178"
+      },
+      "after": {
+        "bytes": 52856,
+        "gitBlob": "8b569b1a0993d2c902ad27fcba8786f8b3147ed2",
+        "sha256": "899d7d7de2a5cca24aee22a9add24d4c680c8d5d76551434a44536e20d95d406"
+      },
+      "wholeInverseExact": true,
+      "wholeForwardExact": true
+    },
+    {
+      "name": "signed fixture integer handler version",
+      "edits": 1,
+      "occurrences": 1,
+      "before": {
+        "bytes": 19643,
+        "gitBlob": "66728d530207061654bd8106e771d544c8289b28",
+        "sha256": "7a0aa7ee7d66cc768f254cf22b111971b43f80573f2a674cb9f6db55a8ca0d38"
+      },
+      "after": {
+        "bytes": 19626,
+        "gitBlob": "631f208e48265cfbfc2677126f8b03c76f302bf4",
+        "sha256": "746ccf150f731ffe40ab4723a2c6bfa8d373485f2edf69815361b1100c2c248b"
+      },
+      "wholeInverseExact": true,
+      "wholeForwardExact": true
+    },
+    {
+      "name": "cold reader integer handler version",
+      "edits": 1,
+      "occurrences": 1,
+      "before": {
+        "bytes": 12254,
+        "gitBlob": "ddbf336df8ad90cacc74aa6577dd81bea6299432",
+        "sha256": "fe1602c58e8ba128d7276672227579bb1fbd364dc6e162e348f5d7fd45700051"
+      },
+      "after": {
+        "bytes": 12237,
+        "gitBlob": "b9f372db06361baf5c811a1878de9a125091e269",
+        "sha256": "332b158c4f2481f806c4f723fd4dfb46cc66965391c3ddaf7265c117899d442a"
+      },
+      "wholeInverseExact": true,
+      "wholeForwardExact": true
+    },
+    {
+      "name": "isolate immutable body and local position refusal controls",
+      "edits": 2,
+      "occurrences": 2,
+      "before": {
+        "bytes": 7287,
+        "gitBlob": "3ed9ab42b6bccc34baa3a119819a9218ed9a2d9b",
+        "sha256": "83e133e7c253423389bc07af35953c03898faa780e6d416425c6e6e5e8d75542"
+      },
+      "after": {
+        "bytes": 7670,
+        "gitBlob": "9a6a11497b5ea9d71d3a3c1ffeb7b30a1644d750",
+        "sha256": "4f417482954c6cb89ceee09297e8fda91dae97d7e40c9ebbafe299fe8b029051"
+      },
+      "wholeInverseExact": true,
+      "wholeForwardExact": true
+    }
+  ],
+  "findings": {
+    "nativeKeyDerivation": "The preserved one-block fix uses the actual ACL read-key bytes and existing per-tree AnysyncTreePath derivation before decryption. Current5c17 retains it; no new cryptography.",
+    "prebindOwnership": "The sole private constructor buildingTree interval clears with defer. Explicit tree matches Controller.ObjectId, and native capture checks actual storage/header/root/Space, signed envelope and complete ancestry. Public methods still require bound tree; no temporary o.tree or external observation token is accepted.",
+    "historicalAuthority": "Each non-root envelope is independently decoded with signature verification, historical ACL CanWrite at its own ACLHead and actual native key; current signer, current writeGate, private journal and originating StoreID are absent from replay authority.",
+    "manifestAndBufferedItemBinding": "Closed prefix parser joins manifest account to actual signed creator, exact scope/native parents/covered prefix and replayed canonical legacy rows. The hook rejoins buffered CID/local OrderId/AddSeq/timestamp/payload bytes to that verified envelope before effects.",
+    "protectedDispatch": "Signed control DataType is bounded before retained buffer copy and intercepted before ordinary CRDT/gate dispatch. Empty/oversized/charge-invalid converter errors set fatalErr; disguised decoded control dataset under another signed DataType refuses. Fatal errors stop later applies and leave applyGap.",
+    "effects": "Only private observation and existing watermark transaction are delegated to Controller. No editor apply/subscriber event or extra native append occurs on this route. Post-commit cancellation/lifetime error remains a refusal; it is not used to assert absence of committed data.",
+    "localPosition": "Immutable local AddSeq is an observation position, not a replicated ordering or activation authority. Corrected DB fixture separates body collision from position collision.",
+    "unsupportedCurrentState": "Multiple activations, missing history and absent clone contract remain explicit refusals. Later/concurrent ordinary editor changes remain visible as unsupported conflicts; successful signed-prefix verification leaves CurrentProjectionQualified and CurrentWriterLeaseGranted false."
+  },
+  "prospectiveFixtureAssessment": {
+    "parents": 6,
+    "children": 0,
+    "realNativeComponents": "Real signed ACL/native tree/encrypted stored changes through original guarded append, separate projection DB, actual synchronous prebind replay.",
+    "reader": "nil SignKey, no originating journal and a refusing current writer callback counted as unused; original writer is removed only after record signing.",
+    "meaningfulNegatives": [
+      "False manifest author is validly encoded and actually signed/stored before replay refusal",
+      "Disguised control payload is actually appended under another signed DataType",
+      "No clone contract refuses with no private observation",
+      "Later real ordinary write remains reported and cannot certify current projection"
+    ],
+    "limits": "Synthetic stateless clone-capable editor, not actual ANY editor/whole Store/service/network lifecycle. Tests have not executed."
+  },
+  "activity": {
+    "compilerInvocations": 0,
+    "nativeInvocations": 0,
+    "cacheReads": 0,
+    "projectSourceMutation": 0,
+    "testAcceptance": 0
+  },
+  "remaining": [
+    "Actual selected9+4 replay tests and separate signed6 cohort are unrun.",
+    "SDK787 metadata is not covered by the older SDK767/594 result; changed test-package identities must be admitted separately.",
+    "Full structural activation/projection and actual ANY editor adapter remain outside this peer.",
+    "Native117, Swift23, N64, C16, Apple/ABI and release acceptance are not supplied."
+  ]
+}

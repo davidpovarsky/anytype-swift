@@ -1,0 +1,559 @@
+{
+  "acceptedReducer15": {
+    "excluded": [
+      "TestNativeEnvelopeAndBirthVector",
+      "TestAtomicGuardFailurePublishesNoPartialEffect",
+      "TestConcurrentEditVetoIsDeliveryInvariant",
+      "TestConcurrentStructuralConflictAndDisjointCommute",
+      "TestRejectedBirthCannotBeEdited",
+      "TestInverseRedoKeepsMarkerAndUsesFreshNativeIDs",
+      "TestInversePreservesUnrelatedFieldAndRefusesChangedField",
+      "TestPermanentDeleteConcurrentAndCausalRules",
+      "TestLegacyEpochConflictsNeverMutateProjection",
+      "TestMissingAncestryPendingAndParentRecovery",
+      "TestImmutableCIDAndPeerLocalVersionIndependence",
+      "TestForeignMarkerAndIncompleteMoveRefuse",
+      "TestBoundsAndCheckpointRefuseWithoutTruncation",
+      "TestCanonicalPayloadAndOwnedInverseBytes",
+      "TestCycleAndCausalWriterWitnessRefuse"
+    ],
+    "replayed": false,
+    "reusedEvidenceCommit": "36e36a44e04925019cc7837c0f821cfb5d68b94c"
+  },
+  "allSelectedMandatory": true,
+  "combinedPackages": [
+    {
+      "childCount": 14,
+      "children": [
+        "TestStructuralPrefixReplayRefusesInputsBeforeFactoryAndWorkingDB/change-count",
+        "TestStructuralPrefixReplayRefusesInputsBeforeFactoryAndWorkingDB/duplicate-version",
+        "TestStructuralPrefixReplayRefusesInputsBeforeFactoryAndWorkingDB/duplicate-cid",
+        "TestStructuralPrefixReplayRefusesInputsBeforeFactoryAndWorkingDB/reversed-causality",
+        "TestStructuralPrefixReplayRefusesInputsBeforeFactoryAndWorkingDB/foreign-scope",
+        "TestStructuralPrefixReplayRefusesInputsBeforeFactoryAndWorkingDB/non-v1",
+        "TestStructuralPrefixReplayRefusesInputsBeforeFactoryAndWorkingDB/oversized-value",
+        "TestStructuralPrefixReplayRefusesInputsBeforeFactoryAndWorkingDB/local-flag",
+        "TestStructuralPrefixReplayRejectsIntermediateOversizeAndAmbientContext/read",
+        "TestStructuralPrefixReplayRejectsIntermediateOversizeAndAmbientContext/write",
+        "TestStructuralActivationReplayStorageRefusesCollisionAndAmbientTransaction/author",
+        "TestStructuralActivationReplayStorageRefusesCollisionAndAmbientTransaction/payload",
+        "TestStructuralActivationReplayStorageRefusesCollisionAndAmbientTransaction/parents",
+        "TestStructuralActivationReplayStorageRefusesCollisionAndAmbientTransaction/projection-claim"
+      ],
+      "eventCount": 30,
+      "package": "./internal/crdt",
+      "parentCount": 16,
+      "parents": [
+        "TestStructuralProjectionAtomicCellsAndColdRead",
+        "TestStructuralProjectionWriteFailureRollsBackWholeBatch",
+        "TestStructuralProjectionCASAndLostACK",
+        "TestStructuralProjectionClosedInputAndCorruptionRefusal",
+        "TestStructuralProjectionLeavesOrdinaryTombstonesUntouched",
+        "TestStructuralProjectionInputLimitAndOwnedCanonicalIDs",
+        "TestStructuralLegacyReadOwnsWholeRowsAndTombstones",
+        "TestStructuralLegacyReadRefusesPartialBoundsAndAmbientTransactions",
+        "TestStructuralLegacyCanonicalValuePreservesTypedEscapedContent",
+        "TestStructuralPrefixReplayIsolatesLiveStateAndPreservesTombstones",
+        "TestStructuralPrefixReplayUsesOriginalLocalOrderUnderPermutation",
+        "TestStructuralPrefixReplayRefusesInputsBeforeFactoryAndWorkingDB",
+        "TestStructuralPrefixReplayRejectsIntermediateOversizeAndAmbientContext",
+        "TestStructuralActivationReplayStorageAtomicColdObservation",
+        "TestStructuralActivationReplayStorageMetadataFailureRollsBack",
+        "TestStructuralActivationReplayStorageRefusesCollisionAndAmbientTransaction"
+      ],
+      "runRegexp": "^(TestStructuralProjectionAtomicCellsAndColdRead|TestStructuralProjectionWriteFailureRollsBackWholeBatch|TestStructuralProjectionCASAndLostACK|TestStructuralProjectionClosedInputAndCorruptionRefusal|TestStructuralProjectionLeavesOrdinaryTombstonesUntouched|TestStructuralProjectionInputLimitAndOwnedCanonicalIDs|TestStructuralLegacyReadOwnsWholeRowsAndTombstones|TestStructuralLegacyReadRefusesPartialBoundsAndAmbientTransactions|TestStructuralLegacyCanonicalValuePreservesTypedEscapedContent|TestStructuralPrefixReplayIsolatesLiveStateAndPreservesTombstones|TestStructuralPrefixReplayUsesOriginalLocalOrderUnderPermutation|TestStructuralPrefixReplayRefusesInputsBeforeFactoryAndWorkingDB|TestStructuralPrefixReplayRejectsIntermediateOversizeAndAmbientContext|TestStructuralActivationReplayStorageAtomicColdObservation|TestStructuralActivationReplayStorageMetadataFailureRollsBack|TestStructuralActivationReplayStorageRefusesCollisionAndAmbientTransaction)$"
+    },
+    {
+      "childCount": 13,
+      "children": [
+        "TestStructuralActivationJournalCollisionDoesNotReplaceOriginal/payload",
+        "TestStructuralActivationJournalCollisionDoesNotReplaceOriginal/seed",
+        "TestStructuralActivationJournalCollisionDoesNotReplaceOriginal/object",
+        "TestStructuralActivationJournalCollisionDoesNotReplaceOriginal/parents",
+        "TestStructuralActivationJournalRejectsAmbientAndCancelledTransaction/read",
+        "TestStructuralActivationJournalRejectsAmbientAndCancelledTransaction/write",
+        "TestStructuralActivationJournalRejectsCorruptAndOversizedEntries/raw-bound",
+        "TestStructuralActivationJournalRejectsCorruptAndOversizedEntries/payload-bound",
+        "TestStructuralActivationJournalRejectsCorruptAndOversizedEntries/duplicate-parent",
+        "TestStructuralActivationJournalRejectsCorruptAndOversizedEntries/raw-digest",
+        "TestStructuralActivationJournalRejectsCorruptAndOversizedEntries/operation-id",
+        "TestStructuralActivationJournalRejectsCorruptAndOversizedEntries/unknown-member",
+        "TestStructuralActivationJournalRejectsCorruptAndOversizedEntries/duplicate-member"
+      ],
+      "eventCount": 18,
+      "package": "./internal/migrationintent",
+      "parentCount": 5,
+      "parents": [
+        "TestStructuralActivationJournalFirstEnvelopeAndColdRead",
+        "TestStructuralActivationJournalDurabilityFailureKeepsFirstReservation",
+        "TestStructuralActivationJournalCollisionDoesNotReplaceOriginal",
+        "TestStructuralActivationJournalRejectsAmbientAndCancelledTransaction",
+        "TestStructuralActivationJournalRejectsCorruptAndOversizedEntries"
+      ],
+      "runRegexp": "^(TestStructuralActivationJournalFirstEnvelopeAndColdRead|TestStructuralActivationJournalDurabilityFailureKeepsFirstReservation|TestStructuralActivationJournalCollisionDoesNotReplaceOriginal|TestStructuralActivationJournalRejectsAmbientAndCancelledTransaction|TestStructuralActivationJournalRejectsCorruptAndOversizedEntries)$"
+    },
+    {
+      "childCount": 42,
+      "children": [
+        "TestStructuralHistoryDecodeBoundUsesActualNativeCodec/plain",
+        "TestStructuralHistoryDecodeBoundUsesActualNativeCodec/compressed",
+        "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/oversized-decoded",
+        "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/malformed-s2-header",
+        "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/truncated-outer-header",
+        "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/outer-length-mismatch",
+        "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/outer-trailing-byte",
+        "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/encoded-size-over-cap",
+        "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata/unknown-version",
+        "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata/ambiguous-local-version",
+        "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata/writer-touched-other-row",
+        "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata/foreign-object",
+        "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata/trace-list-mismatch",
+        "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata/trace-nonstring",
+        "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata/explicit-clear-cannot-reappear",
+        "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata/stale-trace-writer",
+        "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata/unsupported-reserved-metadata",
+        "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata/whole-input-digest-mismatch",
+        "TestStructuralActivationPrefixSeparatesConcurrentLegacyEditsAndClosesParents/omitted-ancestor",
+        "TestStructuralActivationPrefixSeparatesConcurrentLegacyEditsAndClosesParents/unrelated-covered-id",
+        "TestStructuralActivationPrefixSeparatesConcurrentLegacyEditsAndClosesParents/false-direct-parent",
+        "TestStructuralActivationPrefixSeparatesConcurrentLegacyEditsAndClosesParents/cycle",
+        "TestStructuralActivationPrefixSeparatesConcurrentLegacyEditsAndClosesParents/duplicate-record",
+        "TestStructuralActivationPrefixSeparatesConcurrentLegacyEditsAndClosesParents/foreign-scope",
+        "TestStructuralActivationPrefixSeparatesConcurrentLegacyEditsAndClosesParents/unsupported-editor-version",
+        "TestStructuralActivationPrefixSeparatesConcurrentLegacyEditsAndClosesParents/oversized-parent-frontier",
+        "TestStructuralActivationPrefixRejectsRehashedFalseManifestRows/content",
+        "TestStructuralActivationPrefixRejectsRehashedFalseManifestRows/nested-writer",
+        "TestStructuralActivationPrefixRejectsRehashedFalseManifestRows/unknown-field",
+        "TestStructuralActivationPrefixRejectsRehashedFalseManifestRows/tombstone",
+        "TestStructuralActivationPrefixRejectsRehashedFalseManifestRows/missing-row",
+        "TestStructuralActivationPayloadRefusesNoncanonicalAndForeignIdentity/unknown-member",
+        "TestStructuralActivationPayloadRefusesNoncanonicalAndForeignIdentity/duplicate-member",
+        "TestStructuralActivationPayloadRefusesNoncanonicalAndForeignIdentity/wrong-owner",
+        "TestStructuralActivationPayloadRefusesNoncanonicalAndForeignIdentity/self-covered",
+        "TestStructuralActivationNativeSeedAndHeadRefusal/changed-before-prepare",
+        "TestStructuralActivationNativeSeedAndHeadRefusal/changed-after-prepare",
+        "TestStructuralActivationNativeAuthorityAndLifetimeRefusals/revoked-writer",
+        "TestStructuralActivationNativeAuthorityAndLifetimeRefusals/current-write-gate",
+        "TestStructuralActivationNativeAuthorityAndLifetimeRefusals/cancelled",
+        "TestStructuralActivationNativeAuthorityAndLifetimeRefusals/closed-object",
+        "TestStructuralActivationNativeAuthorityAndLifetimeRefusals/foreign-store"
+      ],
+      "eventCount": 63,
+      "package": "./internal/object",
+      "parentCount": 21,
+      "parents": [
+        "TestStructuralHistoryDecodeBoundUsesActualNativeCodec",
+        "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec",
+        "TestStructuralLegacySeedMapsAllNestedVersionsAndExactTraces",
+        "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata",
+        "TestStructuralLegacySeedRetainsPermanentIdentityAndRefusesPartialBounds",
+        "TestStructuralActivationPrefixReplaysRealDBAndErasesLocalVersionEncoding",
+        "TestStructuralActivationPrefixSeparatesConcurrentLegacyEditsAndClosesParents",
+        "TestStructuralActivationPrefixRejectsRehashedFalseManifestRows",
+        "TestStructuralActivationPayloadRefusesNoncanonicalAndForeignIdentity",
+        "TestStructuralActivationNativeSignedReservationAndStoredObservation",
+        "TestStructuralActivationNativeLostAppendAcknowledgment",
+        "TestStructuralActivationNativeSeedAndHeadRefusal",
+        "TestStructuralActivationNativeSignedWrongPayloadRefusal",
+        "TestStructuralActivationNativeAuthorityAndLifetimeRefusals",
+        "TestStructuralActivationNativeUnsupportedReplayHandler",
+        "TestStructuralActivationReplayColdReaderBeforeBinding",
+        "TestStructuralActivationReplayHotObservationHasNoEditorEvent",
+        "TestStructuralActivationReplaySignedAuthorMismatchRefuses",
+        "TestStructuralActivationReplaySignedDataTypeCannotHideControl",
+        "TestStructuralActivationReplayUnsupportedCloneKeepsGap",
+        "TestStructuralActivationReplayLaterLegacyEditIsNotCurrentProjection"
+      ],
+      "runRegexp": "^(TestStructuralHistoryDecodeBoundUsesActualNativeCodec|TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec|TestStructuralLegacySeedMapsAllNestedVersionsAndExactTraces|TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata|TestStructuralLegacySeedRetainsPermanentIdentityAndRefusesPartialBounds|TestStructuralActivationPrefixReplaysRealDBAndErasesLocalVersionEncoding|TestStructuralActivationPrefixSeparatesConcurrentLegacyEditsAndClosesParents|TestStructuralActivationPrefixRejectsRehashedFalseManifestRows|TestStructuralActivationPayloadRefusesNoncanonicalAndForeignIdentity|TestStructuralActivationNativeSignedReservationAndStoredObservation|TestStructuralActivationNativeLostAppendAcknowledgment|TestStructuralActivationNativeSeedAndHeadRefusal|TestStructuralActivationNativeSignedWrongPayloadRefusal|TestStructuralActivationNativeAuthorityAndLifetimeRefusals|TestStructuralActivationNativeUnsupportedReplayHandler|TestStructuralActivationReplayColdReaderBeforeBinding|TestStructuralActivationReplayHotObservationHasNoEditorEvent|TestStructuralActivationReplaySignedAuthorMismatchRefuses|TestStructuralActivationReplaySignedDataTypeCannotHideControl|TestStructuralActivationReplayUnsupportedCloneKeepsGap|TestStructuralActivationReplayLaterLegacyEditIsNotCurrentProjection)$"
+    },
+    {
+      "childCount": 0,
+      "children": [],
+      "eventCount": 6,
+      "package": "./internal/structural",
+      "parentCount": 6,
+      "parents": [
+        "TestNativeCausalWindowKeepsForeignParentIdentity",
+        "TestNativeCausalWindowRejectsIncompleteOrForgedJoins",
+        "TestNativeCausalWindowConcurrentEditorBehindForeignNode",
+        "TestNativeCausalWindowPermanentDeleteBehindForeignNode",
+        "TestNativeCausalWindowCannotInventActivationAncestry",
+        "TestNativeCausalWindowTransactionInputClosureAndBounds"
+      ],
+      "runRegexp": "^(TestNativeCausalWindowKeepsForeignParentIdentity|TestNativeCausalWindowRejectsIncompleteOrForgedJoins|TestNativeCausalWindowConcurrentEditorBehindForeignNode|TestNativeCausalWindowPermanentDeleteBehindForeignNode|TestNativeCausalWindowCannotInventActivationAncestry|TestNativeCausalWindowTransactionInputClosureAndBounds)$"
+    }
+  ],
+  "countBoundary": "These117 prospective structural events are not Native117. Native97+retained20, Swift23, N64, C16 and Apple gates are separate and unchanged.",
+  "counts": {
+    "children": 69,
+    "events": 117,
+    "parents": 48
+  },
+  "extraEventsFail": true,
+  "fixtureCaveats": [
+    "S2 and causal/legacy/prefix fixtures retain their detached synthetic scope.",
+    "Real signed6 and protected replay6 use disposable actual native ACL/tree/encryption plus a synthetic editor clone.",
+    "New DB replay3 uses real database transactions and detached observation data.",
+    "Store/service API sources are present but require their own compile/import closure and full Store integration before any activation claim."
+  ],
+  "graph": {
+    "bytes": 155086,
+    "gitBlob": "1f2c2bdeaae66c7a0b6efef3c4b0d04402287168",
+    "sha256": "9dd74866215fc3b958f7329b848c6b528e35f475c7738eb14e6c75ebd7cc34d8"
+  },
+  "groups": [
+    {
+      "childCount": 0,
+      "children": [],
+      "cohort": "transaction6-causal6-s2",
+      "eventCount": 6,
+      "package": "./internal/crdt",
+      "parentCount": 6,
+      "parents": [
+        "TestStructuralProjectionAtomicCellsAndColdRead",
+        "TestStructuralProjectionWriteFailureRollsBackWholeBatch",
+        "TestStructuralProjectionCASAndLostACK",
+        "TestStructuralProjectionClosedInputAndCorruptionRefusal",
+        "TestStructuralProjectionLeavesOrdinaryTombstonesUntouched",
+        "TestStructuralProjectionInputLimitAndOwnedCanonicalIDs"
+      ],
+      "runRegexp": "^(TestStructuralProjectionAtomicCellsAndColdRead|TestStructuralProjectionWriteFailureRollsBackWholeBatch|TestStructuralProjectionCASAndLostACK|TestStructuralProjectionClosedInputAndCorruptionRefusal|TestStructuralProjectionLeavesOrdinaryTombstonesUntouched|TestStructuralProjectionInputLimitAndOwnedCanonicalIDs)$",
+      "source": {
+        "bytes": 15624,
+        "gitBlob": "a0ab698e8534d8c8ec39d02e68059853576ff1ac",
+        "path": "internal/crdt/structural_projection_test.go",
+        "sha256": "09f6ec3d0dfd1e02c4d0b5646a7805d6638bc43440d7e4239834ee4b38566b97"
+      },
+      "status": "NOT_RUN"
+    },
+    {
+      "childCount": 0,
+      "children": [],
+      "cohort": "transaction6-causal6-s2",
+      "eventCount": 6,
+      "package": "./internal/structural",
+      "parentCount": 6,
+      "parents": [
+        "TestNativeCausalWindowKeepsForeignParentIdentity",
+        "TestNativeCausalWindowRejectsIncompleteOrForgedJoins",
+        "TestNativeCausalWindowConcurrentEditorBehindForeignNode",
+        "TestNativeCausalWindowPermanentDeleteBehindForeignNode",
+        "TestNativeCausalWindowCannotInventActivationAncestry",
+        "TestNativeCausalWindowTransactionInputClosureAndBounds"
+      ],
+      "runRegexp": "^(TestNativeCausalWindowKeepsForeignParentIdentity|TestNativeCausalWindowRejectsIncompleteOrForgedJoins|TestNativeCausalWindowConcurrentEditorBehindForeignNode|TestNativeCausalWindowPermanentDeleteBehindForeignNode|TestNativeCausalWindowCannotInventActivationAncestry|TestNativeCausalWindowTransactionInputClosureAndBounds)$",
+      "source": {
+        "bytes": 9640,
+        "gitBlob": "426f312f9b6695e76b6d475982021b9e9a12b25c",
+        "path": "internal/structural/native_window_test.go",
+        "sha256": "b43c4c89a1e487c41e3f85f620643f7620b96255b8cce77b9e54a6d3e0fd19b6"
+      },
+      "status": "NOT_RUN"
+    },
+    {
+      "childCount": 8,
+      "children": [
+        "TestStructuralHistoryDecodeBoundUsesActualNativeCodec/plain",
+        "TestStructuralHistoryDecodeBoundUsesActualNativeCodec/compressed",
+        "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/oversized-decoded",
+        "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/malformed-s2-header",
+        "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/truncated-outer-header",
+        "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/outer-length-mismatch",
+        "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/outer-trailing-byte",
+        "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/encoded-size-over-cap"
+      ],
+      "cohort": "transaction6-causal6-s2",
+      "eventCount": 10,
+      "package": "./internal/object",
+      "parentCount": 2,
+      "parents": [
+        "TestStructuralHistoryDecodeBoundUsesActualNativeCodec",
+        "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec"
+      ],
+      "runRegexp": "^(TestStructuralHistoryDecodeBoundUsesActualNativeCodec|TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec)$",
+      "source": {
+        "bytes": 4424,
+        "gitBlob": "400bf609f4e15e600c2f99b2e50e09a60a2ec373",
+        "path": "internal/object/structural_payload_bound_test.go",
+        "sha256": "202150a87f3e066cea4269271620ec203a2dccec999472ecf4edaaeae5a557e4"
+      },
+      "status": "NOT_RUN"
+    },
+    {
+      "childCount": 0,
+      "children": [],
+      "cohort": "legacy-seed6",
+      "eventCount": 3,
+      "package": "./internal/crdt",
+      "parentCount": 3,
+      "parents": [
+        "TestStructuralLegacyReadOwnsWholeRowsAndTombstones",
+        "TestStructuralLegacyReadRefusesPartialBoundsAndAmbientTransactions",
+        "TestStructuralLegacyCanonicalValuePreservesTypedEscapedContent"
+      ],
+      "runRegexp": "^(TestStructuralLegacyReadOwnsWholeRowsAndTombstones|TestStructuralLegacyReadRefusesPartialBoundsAndAmbientTransactions|TestStructuralLegacyCanonicalValuePreservesTypedEscapedContent)$",
+      "source": {
+        "bytes": 11657,
+        "gitBlob": "f772aa75d972f3e93c2c1e226c063b80fe1a3d08",
+        "path": "internal/crdt/structural_legacy_snapshot_test.go",
+        "sha256": "8bbe25ee356a31552d9f21e75cf94359af16abf1d35fce0b0444ed3afe6f1835"
+      },
+      "status": "NOT_RUN"
+    },
+    {
+      "childCount": 10,
+      "children": [
+        "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata/unknown-version",
+        "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata/ambiguous-local-version",
+        "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata/writer-touched-other-row",
+        "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata/foreign-object",
+        "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata/trace-list-mismatch",
+        "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata/trace-nonstring",
+        "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata/explicit-clear-cannot-reappear",
+        "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata/stale-trace-writer",
+        "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata/unsupported-reserved-metadata",
+        "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata/whole-input-digest-mismatch"
+      ],
+      "cohort": "legacy-seed6",
+      "eventCount": 13,
+      "package": "./internal/object",
+      "parentCount": 3,
+      "parents": [
+        "TestStructuralLegacySeedMapsAllNestedVersionsAndExactTraces",
+        "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata",
+        "TestStructuralLegacySeedRetainsPermanentIdentityAndRefusesPartialBounds"
+      ],
+      "runRegexp": "^(TestStructuralLegacySeedMapsAllNestedVersionsAndExactTraces|TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata|TestStructuralLegacySeedRetainsPermanentIdentityAndRefusesPartialBounds)$",
+      "source": {
+        "bytes": 12267,
+        "gitBlob": "0f9a1157ff1ee0475deed812572df00e3b14551d",
+        "path": "internal/object/structural_legacy_snapshot_test.go",
+        "sha256": "b4768e525b4254bc3b8e0a727509718541460b9864f16bc19c6c16c6346a2e12"
+      },
+      "status": "NOT_RUN"
+    },
+    {
+      "childCount": 10,
+      "children": [
+        "TestStructuralPrefixReplayRefusesInputsBeforeFactoryAndWorkingDB/change-count",
+        "TestStructuralPrefixReplayRefusesInputsBeforeFactoryAndWorkingDB/duplicate-version",
+        "TestStructuralPrefixReplayRefusesInputsBeforeFactoryAndWorkingDB/duplicate-cid",
+        "TestStructuralPrefixReplayRefusesInputsBeforeFactoryAndWorkingDB/reversed-causality",
+        "TestStructuralPrefixReplayRefusesInputsBeforeFactoryAndWorkingDB/foreign-scope",
+        "TestStructuralPrefixReplayRefusesInputsBeforeFactoryAndWorkingDB/non-v1",
+        "TestStructuralPrefixReplayRefusesInputsBeforeFactoryAndWorkingDB/oversized-value",
+        "TestStructuralPrefixReplayRefusesInputsBeforeFactoryAndWorkingDB/local-flag",
+        "TestStructuralPrefixReplayRejectsIntermediateOversizeAndAmbientContext/read",
+        "TestStructuralPrefixReplayRejectsIntermediateOversizeAndAmbientContext/write"
+      ],
+      "cohort": "signed-prefix8",
+      "eventCount": 14,
+      "package": "./internal/crdt",
+      "parentCount": 4,
+      "parents": [
+        "TestStructuralPrefixReplayIsolatesLiveStateAndPreservesTombstones",
+        "TestStructuralPrefixReplayUsesOriginalLocalOrderUnderPermutation",
+        "TestStructuralPrefixReplayRefusesInputsBeforeFactoryAndWorkingDB",
+        "TestStructuralPrefixReplayRejectsIntermediateOversizeAndAmbientContext"
+      ],
+      "runRegexp": "^(TestStructuralPrefixReplayIsolatesLiveStateAndPreservesTombstones|TestStructuralPrefixReplayUsesOriginalLocalOrderUnderPermutation|TestStructuralPrefixReplayRefusesInputsBeforeFactoryAndWorkingDB|TestStructuralPrefixReplayRejectsIntermediateOversizeAndAmbientContext)$",
+      "source": {
+        "bytes": 11164,
+        "gitBlob": "4c79807119ec787f76b7bb43d7676d819ecdd1ec",
+        "path": "internal/crdt/structural_legacy_replay_test.go",
+        "sha256": "fc8db8adb9d65c8b1a98e1c1313096f6084f990c1c82c7ed5d92e4d66ce3e03d"
+      },
+      "status": "NOT_RUN"
+    },
+    {
+      "childCount": 17,
+      "children": [
+        "TestStructuralActivationPrefixSeparatesConcurrentLegacyEditsAndClosesParents/omitted-ancestor",
+        "TestStructuralActivationPrefixSeparatesConcurrentLegacyEditsAndClosesParents/unrelated-covered-id",
+        "TestStructuralActivationPrefixSeparatesConcurrentLegacyEditsAndClosesParents/false-direct-parent",
+        "TestStructuralActivationPrefixSeparatesConcurrentLegacyEditsAndClosesParents/cycle",
+        "TestStructuralActivationPrefixSeparatesConcurrentLegacyEditsAndClosesParents/duplicate-record",
+        "TestStructuralActivationPrefixSeparatesConcurrentLegacyEditsAndClosesParents/foreign-scope",
+        "TestStructuralActivationPrefixSeparatesConcurrentLegacyEditsAndClosesParents/unsupported-editor-version",
+        "TestStructuralActivationPrefixSeparatesConcurrentLegacyEditsAndClosesParents/oversized-parent-frontier",
+        "TestStructuralActivationPrefixRejectsRehashedFalseManifestRows/content",
+        "TestStructuralActivationPrefixRejectsRehashedFalseManifestRows/nested-writer",
+        "TestStructuralActivationPrefixRejectsRehashedFalseManifestRows/unknown-field",
+        "TestStructuralActivationPrefixRejectsRehashedFalseManifestRows/tombstone",
+        "TestStructuralActivationPrefixRejectsRehashedFalseManifestRows/missing-row",
+        "TestStructuralActivationPayloadRefusesNoncanonicalAndForeignIdentity/unknown-member",
+        "TestStructuralActivationPayloadRefusesNoncanonicalAndForeignIdentity/duplicate-member",
+        "TestStructuralActivationPayloadRefusesNoncanonicalAndForeignIdentity/wrong-owner",
+        "TestStructuralActivationPayloadRefusesNoncanonicalAndForeignIdentity/self-covered"
+      ],
+      "cohort": "signed-prefix8",
+      "eventCount": 21,
+      "package": "./internal/object",
+      "parentCount": 4,
+      "parents": [
+        "TestStructuralActivationPrefixReplaysRealDBAndErasesLocalVersionEncoding",
+        "TestStructuralActivationPrefixSeparatesConcurrentLegacyEditsAndClosesParents",
+        "TestStructuralActivationPrefixRejectsRehashedFalseManifestRows",
+        "TestStructuralActivationPayloadRefusesNoncanonicalAndForeignIdentity"
+      ],
+      "runRegexp": "^(TestStructuralActivationPrefixReplaysRealDBAndErasesLocalVersionEncoding|TestStructuralActivationPrefixSeparatesConcurrentLegacyEditsAndClosesParents|TestStructuralActivationPrefixRejectsRehashedFalseManifestRows|TestStructuralActivationPayloadRefusesNoncanonicalAndForeignIdentity)$",
+      "source": {
+        "bytes": 17240,
+        "gitBlob": "8c37b11d831534308ad8688b1045595e3de8c84a",
+        "path": "internal/object/structural_activation_prefix_test.go",
+        "sha256": "60534692e227739e1c2cc752fe739426d9fd01c7194d8f68926790cdf1bee448"
+      },
+      "status": "NOT_RUN"
+    },
+    {
+      "childCount": 13,
+      "children": [
+        "TestStructuralActivationJournalCollisionDoesNotReplaceOriginal/payload",
+        "TestStructuralActivationJournalCollisionDoesNotReplaceOriginal/seed",
+        "TestStructuralActivationJournalCollisionDoesNotReplaceOriginal/object",
+        "TestStructuralActivationJournalCollisionDoesNotReplaceOriginal/parents",
+        "TestStructuralActivationJournalRejectsAmbientAndCancelledTransaction/read",
+        "TestStructuralActivationJournalRejectsAmbientAndCancelledTransaction/write",
+        "TestStructuralActivationJournalRejectsCorruptAndOversizedEntries/raw-bound",
+        "TestStructuralActivationJournalRejectsCorruptAndOversizedEntries/payload-bound",
+        "TestStructuralActivationJournalRejectsCorruptAndOversizedEntries/duplicate-parent",
+        "TestStructuralActivationJournalRejectsCorruptAndOversizedEntries/raw-digest",
+        "TestStructuralActivationJournalRejectsCorruptAndOversizedEntries/operation-id",
+        "TestStructuralActivationJournalRejectsCorruptAndOversizedEntries/unknown-member",
+        "TestStructuralActivationJournalRejectsCorruptAndOversizedEntries/duplicate-member"
+      ],
+      "cohort": "journal5",
+      "eventCount": 18,
+      "package": "./internal/migrationintent",
+      "parentCount": 5,
+      "parents": [
+        "TestStructuralActivationJournalFirstEnvelopeAndColdRead",
+        "TestStructuralActivationJournalDurabilityFailureKeepsFirstReservation",
+        "TestStructuralActivationJournalCollisionDoesNotReplaceOriginal",
+        "TestStructuralActivationJournalRejectsAmbientAndCancelledTransaction",
+        "TestStructuralActivationJournalRejectsCorruptAndOversizedEntries"
+      ],
+      "runRegexp": "^(TestStructuralActivationJournalFirstEnvelopeAndColdRead|TestStructuralActivationJournalDurabilityFailureKeepsFirstReservation|TestStructuralActivationJournalCollisionDoesNotReplaceOriginal|TestStructuralActivationJournalRejectsAmbientAndCancelledTransaction|TestStructuralActivationJournalRejectsCorruptAndOversizedEntries)$",
+      "source": {
+        "bytes": 13041,
+        "gitBlob": "172b4b6bd5574430ff3a232ed1d13cf1aff5a4a0",
+        "path": "internal/migrationintent/structural_activation_test.go",
+        "sha256": "19611c740c4ffa94c063084923596baf0787c70db7e69b1d5a4139cb6f877be9"
+      },
+      "status": "NOT_RUN"
+    },
+    {
+      "childCount": 7,
+      "children": [
+        "TestStructuralActivationNativeSeedAndHeadRefusal/changed-before-prepare",
+        "TestStructuralActivationNativeSeedAndHeadRefusal/changed-after-prepare",
+        "TestStructuralActivationNativeAuthorityAndLifetimeRefusals/revoked-writer",
+        "TestStructuralActivationNativeAuthorityAndLifetimeRefusals/current-write-gate",
+        "TestStructuralActivationNativeAuthorityAndLifetimeRefusals/cancelled",
+        "TestStructuralActivationNativeAuthorityAndLifetimeRefusals/closed-object",
+        "TestStructuralActivationNativeAuthorityAndLifetimeRefusals/foreign-store"
+      ],
+      "cohort": "signed-record6",
+      "eventCount": 13,
+      "package": "./internal/object",
+      "parentCount": 6,
+      "parents": [
+        "TestStructuralActivationNativeSignedReservationAndStoredObservation",
+        "TestStructuralActivationNativeLostAppendAcknowledgment",
+        "TestStructuralActivationNativeSeedAndHeadRefusal",
+        "TestStructuralActivationNativeSignedWrongPayloadRefusal",
+        "TestStructuralActivationNativeAuthorityAndLifetimeRefusals",
+        "TestStructuralActivationNativeUnsupportedReplayHandler"
+      ],
+      "runRegexp": "^(TestStructuralActivationNativeSignedReservationAndStoredObservation|TestStructuralActivationNativeLostAppendAcknowledgment|TestStructuralActivationNativeSeedAndHeadRefusal|TestStructuralActivationNativeSignedWrongPayloadRefusal|TestStructuralActivationNativeAuthorityAndLifetimeRefusals|TestStructuralActivationNativeUnsupportedReplayHandler)$",
+      "source": {
+        "bytes": 19626,
+        "gitBlob": "631f208e48265cfbfc2677126f8b03c76f302bf4",
+        "path": "internal/object/structural_activation_native_test.go",
+        "sha256": "746ccf150f731ffe40ab4723a2c6bfa8d373485f2edf69815361b1100c2c248b"
+      },
+      "status": "NOT_RUN"
+    },
+    {
+      "childCount": 0,
+      "children": [],
+      "cohort": "protected-replay9",
+      "eventCount": 6,
+      "package": "./internal/object",
+      "parentCount": 6,
+      "parents": [
+        "TestStructuralActivationReplayColdReaderBeforeBinding",
+        "TestStructuralActivationReplayHotObservationHasNoEditorEvent",
+        "TestStructuralActivationReplaySignedAuthorMismatchRefuses",
+        "TestStructuralActivationReplaySignedDataTypeCannotHideControl",
+        "TestStructuralActivationReplayUnsupportedCloneKeepsGap",
+        "TestStructuralActivationReplayLaterLegacyEditIsNotCurrentProjection"
+      ],
+      "runRegexp": "^(TestStructuralActivationReplayColdReaderBeforeBinding|TestStructuralActivationReplayHotObservationHasNoEditorEvent|TestStructuralActivationReplaySignedAuthorMismatchRefuses|TestStructuralActivationReplaySignedDataTypeCannotHideControl|TestStructuralActivationReplayUnsupportedCloneKeepsGap|TestStructuralActivationReplayLaterLegacyEditIsNotCurrentProjection)$",
+      "source": {
+        "bytes": 12237,
+        "gitBlob": "b9f372db06361baf5c811a1878de9a125091e269",
+        "path": "internal/object/structural_activation_replay_test.go",
+        "sha256": "332b158c4f2481f806c4f723fd4dfb46cc66965391c3ddaf7265c117899d442a"
+      },
+      "status": "NOT_RUN"
+    },
+    {
+      "childCount": 4,
+      "children": [
+        "TestStructuralActivationReplayStorageRefusesCollisionAndAmbientTransaction/author",
+        "TestStructuralActivationReplayStorageRefusesCollisionAndAmbientTransaction/payload",
+        "TestStructuralActivationReplayStorageRefusesCollisionAndAmbientTransaction/parents",
+        "TestStructuralActivationReplayStorageRefusesCollisionAndAmbientTransaction/projection-claim"
+      ],
+      "cohort": "protected-replay9",
+      "eventCount": 7,
+      "package": "./internal/crdt",
+      "parentCount": 3,
+      "parents": [
+        "TestStructuralActivationReplayStorageAtomicColdObservation",
+        "TestStructuralActivationReplayStorageMetadataFailureRollsBack",
+        "TestStructuralActivationReplayStorageRefusesCollisionAndAmbientTransaction"
+      ],
+      "runRegexp": "^(TestStructuralActivationReplayStorageAtomicColdObservation|TestStructuralActivationReplayStorageMetadataFailureRollsBack|TestStructuralActivationReplayStorageRefusesCollisionAndAmbientTransaction)$",
+      "source": {
+        "bytes": 7287,
+        "gitBlob": "3ed9ab42b6bccc34baa3a119819a9218ed9a2d9b",
+        "path": "internal/crdt/structural_activation_replay_test.go",
+        "sha256": "83e133e7c253423389bc07af35953c03898faa780e6d416425c6e6e5e8d75542"
+      },
+      "status": "NOT_RUN"
+    }
+  ],
+  "otherOldTestsSelected": false,
+  "schema": "pinkha-structural-sdk787-unrun-selection-catalog-v1",
+  "scope": "Six distinct unrun source cohorts combined only as an explicit future component selection. No existing runtime receipt is promoted to this changed graph.",
+  "selectedSkipFails": true,
+  "separateAnyEditorFourEvents": {
+    "childCount": 3,
+    "context": "ANY native root, separate from SDK",
+    "eventCount": 4,
+    "package": "./internal/editor",
+    "parentCount": 1,
+    "runRegex": "^(TestStructuralLegacyReplayCloneKeepsActualEditorValidation)$",
+    "source": {
+      "bytes": 2097,
+      "gitBlob": "6d1315b972a213c1bf6439835cfccab10dae9dc6",
+      "path": "internal/editor/structural_legacy_replay_test.go",
+      "sha256": "d986fa948e9341deaab8e51e03e9d4d8896e53b9405f066f19e120f6e8484305"
+    },
+    "tests": [
+      {
+        "children": [
+          "unknown-create-field",
+          "wrong-text-type",
+          "permanent-delete-policy"
+        ],
+        "name": "TestStructuralLegacyReplayCloneKeepsActualEditorValidation",
+        "status": "NOT_RUN"
+      }
+    ]
+  },
+  "sourceParentsValidatedAgainstWholeBodies": true,
+  "status": "SOURCE_ONLY_NOT_PARSED_COMPILED_OR_RUN"
+}

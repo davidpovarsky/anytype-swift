@@ -1,0 +1,47 @@
+{
+  "schema": "pinkha-structural-history-kdf-root-source-peer-v1",
+  "status": "SOURCE_CLEAR_ACTUAL_NATIVE_TEST_REQUIRED",
+  "source": {
+    "bytes": 18314,
+    "gitBlob": "9d565b1c5c113f5403c28693371dc85719a0cf29",
+    "sha256": "a5fff502b087a7cfc79b2008b7cebe0e81c350989b7c7a20853e890cf1fc1594"
+  },
+  "original": {
+    "bytes": 17772,
+    "gitBlob": "828f82ee5ee33292eb915dcd05b0a88315892a8e",
+    "sha256": "0c99eea31d44b4803022be0acdb0c25c559517d37235e468e1e697ea174523f1"
+  },
+  "definingNativeSource": {
+    "bytes": 6290,
+    "gitBlob": "4024de2feebec5e9045778e133e8a80ec64221d7",
+    "sha256": "13c4429c666d2450b6a1a544afec6a8b535549655437ca46fd5609e18ee16a1c"
+  },
+  "checks": {
+    "allThreeWholeBodiesAndGitIDsVerified": true,
+    "exactOneBlockForwardAndReverse": true,
+    "allOtherOriginalBytesUnchanged": true,
+    "exactExistingTreeSpecificKeyDerivation": true,
+    "actualTreeIDUsed": true,
+    "noNewCryptoOrParameters": true,
+    "historicalACLAtRecordUnchanged": true,
+    "noCurrentWriterGateAddedToHistory": true,
+    "boundsAndS2PredecodeGuardsUnchanged": true,
+    "privateKeysOrPlaintextPublished": false
+  },
+  "review": "The native authority module derives its payload encryption key from the ACL read key and crypto.AnysyncTreePath formatted with the actual locked tree.Id(). The successor now performs that same derivation before decrypting history. Existing scope identity checks bind this actual tree to the Object controller and native storage, and historical PermissionsAtRecord remains decisive. This corrects a source-level mismatch; it does not establish successful decoding of original156 encrypted snapshots or a complete native cold replay.",
+  "requiredActualControl": {
+    "description": "The already-frozen real disposable native Object fixture writes an actual encrypted signed editor change through LocalWriteCurrentWriter and requires CaptureStructuralLegacyState to succeed before any prepared-record control. All six parents/seven children remain unrun; this is a defining positive precondition, not new execution evidence.",
+    "selection": {
+      "bytes": 2852,
+      "gitBlob": "215b30d95d46756176d356ced21b26c41367ce51",
+      "sha256": "b3bb93d89b7b70c070a9883e751971c1e7780686074c7cf37495f4438910b18c"
+    },
+    "source": {
+      "bytes": 19643,
+      "gitBlob": "66728d530207061654bd8106e771d544c8289b28",
+      "sha256": "7a0aa7ee7d66cc768f254cf22b111971b43f80573f2a674cb9f6db55a8ca0d38"
+    }
+  },
+  "noParseCompilerOrTestInvoked": true,
+  "unclosed": "Native signed positive fixture and independent protected replay/activation remain required. SDK767 metadata and historical successful tests retain their original scopes."
+}

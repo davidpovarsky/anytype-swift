@@ -1,0 +1,64 @@
+{
+  "after": {
+    "bytes": 18314,
+    "gitBlob": "9d565b1c5c113f5403c28693371dc85719a0cf29",
+    "sha256": "a5fff502b087a7cfc79b2008b7cebe0e81c350989b7c7a20853e890cf1fc1594"
+  },
+  "before": {
+    "bytes": 17772,
+    "gitBlob": "828f82ee5ee33292eb915dcd05b0a88315892a8e",
+    "sha256": "0c99eea31d44b4803022be0acdb0c25c559517d37235e468e1e697ea174523f1"
+  },
+  "canonicalPath": "internal/object/structural_history.go",
+  "definingFunction": "commitguard.CheckPreparedPayload: ACL read-key Raw() -> crypto.NewKeyDeriver(fmt.Sprintf(crypto.AnysyncTreePath, tree.Id())).DeriveKey(...) -> derived.Decrypt(change.Data)",
+  "definingOriginal": {
+    "bytes": 6290,
+    "gitBlob": "4024de2feebec5e9045778e133e8a80ec64221d7",
+    "sha256": "13c4429c666d2450b6a1a544afec6a8b535549655437ca46fd5609e18ee16a1c"
+  },
+  "edits": [
+    {
+      "after": "\t\t// Native encrypted changes use the existing per-tree key derivation,\n\t\t// exactly as commitguard.CheckPreparedPayload. The ACL read key itself\n\t\t// is not the key used for change.Data; no new cryptographic scheme is\n\t\t// introduced and no private key/plaintext is emitted by this capture.\n\t\tkeyBytes, err := key.ReadKey.Raw()\n\t\tif err != nil { return StructuralHistorySnapshot{}, err }\n\t\tderived, err := crypto.NewKeyDeriver(fmt.Sprintf(crypto.AnysyncTreePath, tree.Id())).DeriveKey(keyBytes)\n\t\tif err != nil { return StructuralHistorySnapshot{}, err }\n\t\tplain, err := derived.Decrypt(ch.Data)\n\t\tif err != nil { return StructuralHistorySnapshot{}, err }\n",
+      "before": "\t\tplain, err := key.ReadKey.DecryptReuse(nil, ch.Data)\n\t\tif err != nil { return StructuralHistorySnapshot{}, err }\n",
+      "count": 1
+    }
+  ],
+  "effects": {
+    "children": 0,
+    "compilers": 0,
+    "hostReads": 0,
+    "nativeCapabilityEnabled": false,
+    "originalEvidenceMutation": false,
+    "originalSourceMutation": false,
+    "tests": 0
+  },
+  "finding": "The historical 828f capture directly decrypted native change.Data with the ACL read key. The actual prepared-payload verifier uses the existing tree-specific derived key. The direct-key path therefore does not establish the positive actual encrypted native capture and would fail that fixture.",
+  "positiveSourceControl": {
+    "description": "The already-frozen real disposable native Object fixture writes an actual encrypted signed editor change through LocalWriteCurrentWriter and requires CaptureStructuralLegacyState to succeed before any prepared-record control. All six parents/seven children remain unrun; this is a defining positive precondition, not new execution evidence.",
+    "selection": {
+      "bytes": 2852,
+      "gitBlob": "215b30d95d46756176d356ced21b26c41367ce51",
+      "sha256": "b3bb93d89b7b70c070a9883e751971c1e7780686074c7cf37495f4438910b18c"
+    },
+    "source": {
+      "bytes": 19643,
+      "gitBlob": "66728d530207061654bd8106e771d544c8289b28",
+      "sha256": "7a0aa7ee7d66cc768f254cf22b111971b43f80573f2a674cb9f6db55a8ca0d38"
+    }
+  },
+  "remaining": [
+    "Root source peer and actual native component build/test are required.",
+    "The published SDK767 metadata result binds only its exact original graph including 828f; it does not qualify this successor or the new signed fixtures.",
+    "The protected replay/cold-open integration is a separate source successor and remains unqualified.",
+    "Actual account payloads/keys are neither read nor published. Sources and disposable fixture declarations contain no original-account private data."
+  ],
+  "schema": "pinkha-structural-history-native-tree-key-correction-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_COMPILED_OR_RUN",
+  "unchanged": [
+    "Every line outside this one decryption block is byte-identical to preserved 828f.",
+    "Historical signature/CID/ACL-at-record, encrypted-only/native author, raw/input limits, predecode S2 bounds, closure, native current head and controller scope checks remain unchanged.",
+    "No signer/current-writer/private-journal requirement is added to historical capture.",
+    "No new cryptographic format, derivation algorithm, parameter or caller override is introduced."
+  ],
+  "wholeForwardInverseExact": true
+}
