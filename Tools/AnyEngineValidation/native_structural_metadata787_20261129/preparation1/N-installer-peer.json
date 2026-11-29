@@ -1,0 +1,65 @@
+{
+  "schema": "pinkha-sdk787-metadata-source-installer-N-peer-v1",
+  "status": "SOURCE_CLEAR_FIXED_TWO_FILE_INSTALLER_ONLY",
+  "reviewer": "N /root/network_files",
+  "repository": "davidpovarsky/anytype-swift",
+  "subject": {
+    "gitBlob": "9f1b2e1ffc79143c456bfc0de5d5bbacaa5a58db",
+    "bytes": 1444425,
+    "sha256": "8568bbb172eed5c73bd075898bb63f9cde58b759827e247c597715bc6d3e2721"
+  },
+  "scope": {
+    "wholeExecutableLinesRead": 128,
+    "embeddedPayloadsDecodedAndWholeComparedToActualGit": true,
+    "targetControllerExecutionReviewedHere": false,
+    "targetControllerAndSourceGraphReviewOwner": "Root and C",
+    "hostActions": 0,
+    "pythonParseImportExecution": 0,
+    "compilerChildren": 0,
+    "cacheOrAccountActions": 0
+  },
+  "embeddedSources": [
+    {
+      "name": "qualify_metadata787.py",
+      "gitBlob": "350557160d17757a18a468146173c3556ee7ea47",
+      "bytes": 42537,
+      "sha256": "9cee9275495f0128365e42d5970b1d2d5173029c96fe4f7c9c168af0ea5ded3b"
+    },
+    {
+      "name": "source-packet.json",
+      "gitBlob": "d5a6ef0c74b2c2c7a1a5cafb4013164d992cb17e",
+      "bytes": 1035015,
+      "sha256": "f613d75b1da9c6131392c7b6654b0f9ede2cb196c55ec776f738cfb037a9ca9d"
+    }
+  ],
+  "nestedSourcePins": [
+    {
+      "role": "ownerHelper",
+      "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+      "bytes": 9527,
+      "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+    },
+    {
+      "role": "readonlyWrapper",
+      "gitBlob": "ace7721ce08ed7f5302c434cc8f45723cb210eb3",
+      "bytes": 18249,
+      "sha256": "177c66da781df92a9b2daf7acd8b481defe7862ab451861a89df3a0d5950ca18"
+    }
+  ],
+  "findings": [],
+  "checks": [
+    "Exactly two fixed output names are decoded and joined to complete declared byte counts, SHA256 and Git blob identities before first mutation; total payload is exactly 1,077,552 bytes.",
+    "Only the fixed fresh /var/lib preparation directory and its two exclusive source files are created. The distinct execution output namespace must be absent before and after; exact /var/lib owner is joined before and after.",
+    "New root is private current-user 0700 on the observed parent device; files are O_EXCL/O_NOFOLLOW 0600, regular, single-link and current-user owned. File data and directory entries are fsynced.",
+    "Each installed file is whole-read through O_NOATIME/O_NOFOLLOW; before/after descriptor and path full eleven-field metadata are equal, and the final repeated observation is exactly equal to the first.",
+    "Initial and repeated resource checks preserve ROOT 1,140,850,688 plus 4,194,304 source reserve and memory 2,147,483,648. DEV is observed only; final own allocation must not exceed the same 4 MiB reserve.",
+    "The fixed source body and two pinned embedded helpers are AST-parsed and compiled only; none is imported or executed, and no child process API is used.",
+    "Limits are 20-second alarm/monotonic inner deadline, 256 MiB AS, 10 CPU seconds, 32 FDs, 2 MiB per-file FSIZE and zero core. Alarm remains active through final stdout flush.",
+    "Failure retains created partial artifacts and emits FAIL; success requires exact two-name membership, fresh execution namespace, final file identities, allocated cap and post-write resource check."
+  ],
+  "limits": [
+    "This peer is source evidence, not actual installation, syntax or runtime acceptance.",
+    "The embedded target metadata controller/graph has separate Root/C reviews; this record only joins its exact bytes and the installer's parse-only handling.",
+    "Publication/install original job qualification and any later metadata execution remain Root-owned. Native gates, source selections and account/cloud acceptance are unchanged."
+  ]
+}
