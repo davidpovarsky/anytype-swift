@@ -1,0 +1,158 @@
+{
+  "schema": "pinkha-sdk838-upload-controls-contract-v1",
+  "status": "SOURCE_ONLY_UNBOUND",
+  "scope": "Observe the metadata of exactly one genuinely returned SDK838 installer upload path, then bind and execute only its exact retained source in the same Python process.",
+  "repository": "davidpovarsky/anytype-swift",
+  "sourcePins": {
+    "bootstrapTemplate": {
+      "gitBlob": "85f37c6252b9e5217b812b67da8d46fb54f90e3e",
+      "bytes": 6554,
+      "sha256": "108232273f0049d2ce783ae451e6f923ffd58542021c88104d6628f2f45b845f"
+    },
+    "metadataObserver": {
+      "gitBlob": "641a2d0b536b312300636c229e750ffff50fdc39",
+      "bytes": 5787,
+      "sha256": "59acb32c6801d9e52d1fe8b582bf733bb67b9957a7804b21dd860c7a4cb6219b"
+    },
+    "installer": {
+      "gitBlob": "b2867dea32b2c603c51eb58582232fda6877bded",
+      "bytes": 819886,
+      "sha256": "c89333f668c7885760beac9fd5e4faecd9a564b15c73285e962c561cd8cd5286"
+    },
+    "entryDonor": {
+      "gitBlob": "aafcf7ee887e1abbf9b88520828d32dd7e0d7d36",
+      "bytes": 10111,
+      "sha256": "cf3dfedda22ef45cb803d10b57b1288371faaf89a47fc839974ac7da7e8f0004"
+    },
+    "closedDonorPeer": {
+      "gitBlob": "832db063fe41ec0c17699a3659a9a9cb504e09ef",
+      "bytes": 9485,
+      "sha256": "4b989a7fb3415f59b3d527062a26d38c77d89dba4d934009a854d5fe67c66d09"
+    }
+  },
+  "derivation": {
+    "gitBlob": "24380e1592a21376df999511e058282fd1ba6e50",
+    "bytes": 35112,
+    "sha256": "7cc680145e962bc6d805098be5313e7875514e60f671d11a8cb36f0672cd855d"
+  },
+  "history": {
+    "bootstrap": {
+      "gitBlob": "0338203e95e37a6c9911f6538bd525c52c466c46",
+      "bytes": 4235,
+      "sha256": "f2fe3e705f3e27d4cd20e01a19c0a8a99470ce7a7a0d45440c8ec90a0dd52a64"
+    },
+    "metadataObserver": {
+      "gitBlob": "8b553b25461494568f2a3747f82b643b1b984c16",
+      "bytes": 3200,
+      "sha256": "81972f469ad1f271a80f1baf5af8d8fe675495638b283129cbc1607822b1ec20"
+    },
+    "oldBootstrapProof": {
+      "gitBlob": "42b138a0a2762e3bdded913ec1f6668bc3331587",
+      "bytes": 6373,
+      "sha256": "216711d4c12b5f7c73ec043c3686862336e9209651620c2bbcfef1c4a971388a"
+    },
+    "preservedUnrunObserverDraft": {
+      "gitBlob": "a94b0f727233d573525667485a50bcd907cd57f3",
+      "bytes": 5885,
+      "sha256": "ca2e85750e2dbeab9897b2272f91a3e1194b48015addd038752500146d83ffe0",
+      "reason": "Unrun draft retained. Restored the exact original ten-second pre/post emission checks; any operation exception explicitly forces FAIL before final closure."
+    }
+  },
+  "actualUpload": {
+    "path": "/var/lib/sentinelx/uploads/pinkha-w1-sdk838-metadata-controls-20261129-transfer1/install_metadata838_controls.py",
+    "source": {
+      "gitBlob": "b2867dea32b2c603c51eb58582232fda6877bded",
+      "bytes": 819886,
+      "sha256": "c89333f668c7885760beac9fd5e4faecd9a564b15c73285e962c561cd8cd5286"
+    },
+    "reportedBy": "Root's actual successful upload handoff",
+    "uploadReceiptBodyPin": null,
+    "notAClaimOfIndependentHostObservation": true
+  },
+  "observer": {
+    "fixedPath": "/var/lib/sentinelx/uploads/pinkha-w1-sdk838-metadata-controls-20261129-transfer1/install_metadata838_controls.py",
+    "expectedLeafBytes": 819886,
+    "purpose": "Produce original full11 physical metadata and unchanged physical path-owner observations without reading the file payload.",
+    "argvOwner": "Root will choose the already-authorized fixed Python invocation; the source itself retains the donor Oracle predicate and does not newly assert an isolated argv.",
+    "limits": {
+      "AS": [
+        67108864,
+        67108864
+      ],
+      "CPU": [
+        2,
+        3
+      ],
+      "NOFILE": [
+        32,
+        32
+      ],
+      "FSIZE": [
+        0,
+        0
+      ],
+      "wallSeconds": 10,
+      "stdoutBytes": 65536,
+      "custodySlots": 32
+    },
+    "limitRule": "For each soft and hard component, apply min(inherited, original ceiling), treating RLIM_INFINITY as unbounded; verify exact getrlimit equality. Record before/requested/applied in the original JSON.",
+    "rootFirst5": [
+      "2049",
+      "2",
+      "16877",
+      "0",
+      "0"
+    ],
+    "opens": "O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_NOATIME|O_CLOEXEC on fixed directory chain; O_RDONLY|O_NOFOLLOW|O_NOATIME|O_CLOEXEC|O_NONBLOCK on the single regular one-link leaf.",
+    "payloadReadSyscalls": 0,
+    "children": 0,
+    "targetWrites": 0,
+    "checks": "Every directory is joined by before/open/named full11. Final directory owners remain equal and current names equal their retained descriptors; the exclusive leaf parent and the leaf retain complete original full11. No claim that every ancestor timestamp is globally frozen.",
+    "success": "Original provider exit0, exact bounded JSON status METADATA_OBSERVED_NO_PAYLOAD_OR_EXECUTION, allLifetimeChecksPassed=true, allOwnedDescriptorsClosed=true, empty cleanupErrors and unresolvedDescriptorCustody; complete raw original must be retained and qualified by Root.",
+    "failure": "Any operation exception forces FAIL. Cleanup is masked, skips uncertain descriptors and reports retained custody. Original ten-second pre/post output checks remain mandatory; no successful frame alone overrides a later provider failure."
+  },
+  "bootstrap": {
+    "invocation": "/usr/bin/python3 -I -B -c <exact genuinely bound source>",
+    "mandatoryUnboundFields": [
+      "OWNERS",
+      "SOURCE_META",
+      "PARENT_META"
+    ],
+    "bindingRule": "Replace only the three complete None assignments with actual canonical full observations from the successful fixed metadata reader. Preserve the template and a complete literal inverse. Never borrow historical upload ownership or manufacture a future inode.",
+    "limits": {
+      "AS": [
+        268435456,
+        4294967296
+      ],
+      "CPU": [
+        30,
+        40
+      ],
+      "NOFILE": [
+        64,
+        64
+      ],
+      "CORE": [
+        0,
+        0
+      ],
+      "wallSeconds": 10,
+      "custodySlots": 32
+    },
+    "limitRule": "Preserve tighter inherited soft and hard limits using component-wise minima at the original ceilings, then verify equality; the bootstrap does not claim an additional serialized limit receipt.",
+    "sourceChecks": "Exact current installer length, SHA256 and Git blob identity; source regular0644/root:root/single link on device2049; exact observed source and exclusive-parent full11; fixed observed ancestor first5 identities with before/open/name joins; original ROOT first5.",
+    "readCeilingBytes": 819887,
+    "acceptedPayloadBytes": 819886,
+    "fdCustody": "Each fixed os.open has a preallocated fixed-list ownership record under SIGALRM/SIGTERM/SIGINT masking. Mark uncertain before os.close; clear only after positive close and bookkeeping. Never retry uncertainty. Preserve original operation failure separately.",
+    "execution": "Compile only the exact verified bytes with dont_inherit=True,optimize=0. Same-process exec occurs only after every owned descriptor is positively closed and no cleanup errors or sticky failure remain. sys.argv becomes the exact uploaded source path and __file__ is that path.",
+    "sourceMutation": false,
+    "installerBodyChanged": false,
+    "newChild": false,
+    "downstream": "Unchanged b286 installer retains its own resource/capacity/control-creation policy and genuine original installation receipt. The separate aafcf metadata entry remains PIN=None until that installation succeeds and Root independently binds it."
+  },
+  "exclusions": [
+    "No upload, metadata observation, Python parse/import, installer execution, source staging, Go metadata query, test method, GNU action or native acceptance was performed by E.",
+    "The already-frozen SDK838 source manifest remains historical and unchanged; these transport controls require their own additive source/evidence lineage.",
+    "Current W3 selected1742 source and the two-root SDK838/ANY904 plan remain distinct from this one uploaded installer-source bootstrap."
+  ]
+}

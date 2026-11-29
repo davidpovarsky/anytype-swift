@@ -1,0 +1,51 @@
+{
+  "schema": "pinkha-sdk838-entry-genuine-installer-one-assignment-binding-v1",
+  "status": "BOUND_UNEXECUTED",
+  "template": {
+    "gitBlob": "aafcf7ee887e1abbf9b88520828d32dd7e0d7d36",
+    "bytes": 10111,
+    "sha256": "cf3dfedda22ef45cb803d10b57b1288371faaf89a47fc839974ac7da7e8f0004"
+  },
+  "bound": {
+    "gitBlob": "1af029291d763553c164eb603fc054e90896a7a8",
+    "bytes": 11003,
+    "sha256": "fefbb9b4a22a0d29408d0c9fa15356b2531b4fef2e91af7e187d1f97291c1807"
+  },
+  "actualProvider": {
+    "gitBlob": "489e10894104807fd480fd6cc13988f3081f360c",
+    "bytes": 3052,
+    "sha256": "ccb06707d0a1b736b06add54bd0eee365e6877ce7a8463f365cef09cae5bc9aa"
+  },
+  "actualStdout": {
+    "gitBlob": "33bd13a41489356b31f9410f485fa239e19f6c13",
+    "bytes": 2754,
+    "sha256": "7a227fd6c051f5462381d66cf97d3bc0c1f4bcd0dd1b0b0e8086b4a690bffdb4"
+  },
+  "rootQualification": {
+    "gitBlob": "3d0000cef1d204457fe3a965a9fca84e3f98248e",
+    "bytes": 6866,
+    "sha256": "a37880d8c318f7a6dab83123585325eeab31874fc5db315cd02cabe780cb1c8c"
+  },
+  "rules": [
+    {
+      "before": "PIN = None  # Root must bind the exact successful installer observation before dispatch.\n",
+      "after": "PIN = {\"parent\":[\"2049\",\"2911127\",\"16832\",\"0\",\"0\",\"2\",\"4096\",\"8\",\"1795989052167828457\",\"1795989052172828486\",\"1795989052172828486\"],\"files\":[{\"bytes\":45031,\"fullMetadata11\":[\"2049\",\"2911193\",\"33152\",\"0\",\"0\",\"1\",\"45031\",\"88\",\"1795989052167828457\",\"1795989052168919663\",\"1795989052168919663\"],\"gitBlob\":\"2f5ccf38e94ab24c9911e2de76ec28e77dea8ed1\",\"path\":\"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata-preparation1/qualify_metadata838.py\",\"sha256\":\"895b0e90b48048fec71e368219064d0eda8b1f51fa3d52e0d63843e0db025d95\"},{\"bytes\":562134,\"fullMetadata11\":[\"2049\",\"2911387\",\"33152\",\"0\",\"0\",\"1\",\"562134\",\"1104\",\"1795989052172828486\",\"1795989052172828486\",\"1795989052172828486\"],\"gitBlob\":\"045d5bdf99667ac3d337464b3153f0d794438f97\",\"path\":\"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata-preparation1/source-packet.json\",\"sha256\":\"679091c49aa87758a369e5f3190346fe2a39abb8ab0ed339e11e91405f4f87f9\"}]}  # Root must bind the exact successful installer observation before dispatch.\n",
+      "occurrences": 1
+    }
+  ],
+  "wholeForwardAndReverseExact": true,
+  "allOtherBytesUnchanged": true,
+  "metadataNumbersRemainStrings": true,
+  "invocation": {
+    "tool": "sentinel_exec",
+    "python": "/usr/bin/python3",
+    "flags": [
+      "-I",
+      "-B",
+      "-c"
+    ],
+    "providerTimeoutSeconds": 180,
+    "background": true
+  },
+  "scope": "Only exact successful preparation full11 and both current source full11/pins are bound. No inferred owner, source change, query or native-event credit."
+}

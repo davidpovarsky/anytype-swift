@@ -1,0 +1,164 @@
+{
+  "schema": "pinkha-sdk838-entry-genuine-installation-one-PIN-E-peer-v1",
+  "status": "SOURCE_CLEAR_ONE_ACTUAL_INSTALLATION_BINDING",
+  "scope": "Independent one-assignment binding review only; all remaining entry/controller/wrapper/installer source behavior reuses the whole Root832db peer and exact aafcf template.",
+  "source": {
+    "template": {
+      "gitBlob": "aafcf7ee887e1abbf9b88520828d32dd7e0d7d36",
+      "bytes": 10111,
+      "sha256": "cf3dfedda22ef45cb803d10b57b1288371faaf89a47fc839974ac7da7e8f0004"
+    },
+    "bound": {
+      "gitBlob": "1af029291d763553c164eb603fc054e90896a7a8",
+      "bytes": 11003,
+      "sha256": "fefbb9b4a22a0d29408d0c9fa15356b2531b4fef2e91af7e187d1f97291c1807"
+    },
+    "bindingProof": {
+      "gitBlob": "49b7ded4a811abd84f40b3f6a91c7b8ccd9857db",
+      "bytes": 2778,
+      "sha256": "f5368e43133d44c0753ff27579e2ade41e28e211c20734adb39ff379bb7659a6"
+    },
+    "controller": {
+      "gitBlob": "2f5ccf38e94ab24c9911e2de76ec28e77dea8ed1",
+      "bytes": 45031,
+      "sha256": "895b0e90b48048fec71e368219064d0eda8b1f51fa3d52e0d63843e0db025d95"
+    },
+    "packet": {
+      "gitBlob": "045d5bdf99667ac3d337464b3153f0d794438f97",
+      "bytes": 562134,
+      "sha256": "679091c49aa87758a369e5f3190346fe2a39abb8ab0ed339e11e91405f4f87f9"
+    },
+    "wholeControlPeer": {
+      "gitBlob": "832db063fe41ec0c17699a3659a9a9cb504e09ef",
+      "bytes": 9485,
+      "sha256": "4b989a7fb3415f59b3d527062a26d38c77d89dba4d934009a854d5fe67c66d09"
+    }
+  },
+  "actualOriginals": {
+    "provider": {
+      "gitBlob": "489e10894104807fd480fd6cc13988f3081f360c",
+      "bytes": 3052,
+      "sha256": "ccb06707d0a1b736b06add54bd0eee365e6877ce7a8463f365cef09cae5bc9aa"
+    },
+    "stdout": {
+      "gitBlob": "33bd13a41489356b31f9410f485fa239e19f6c13",
+      "bytes": 2754,
+      "sha256": "7a227fd6c051f5462381d66cf97d3bc0c1f4bcd0dd1b0b0e8086b4a690bffdb4"
+    },
+    "RootQualification": {
+      "gitBlob": "3d0000cef1d204457fe3a965a9fca84e3f98248e",
+      "bytes": 6866,
+      "sha256": "a37880d8c318f7a6dab83123585325eeab31874fc5db315cd02cabe780cb1c8c"
+    },
+    "priorBootstrapBindingPeer": {
+      "gitBlob": "1f02010363c5a8846fd26d04dce76270f12882a5",
+      "bytes": 6829,
+      "sha256": "b01ee5e860f5181dc22ecde21a4fe670a562e6a9765622ac9adad4d14a169826"
+    }
+  },
+  "independentlyChecked": {
+    "fiveNewBodiesWholeGitBytesSHA": true,
+    "providerExitCode": 0,
+    "providerSeconds": 0.15,
+    "installerSeconds": 0.06387077923864126,
+    "providerOutputEqualsExactRetainedStdout": true,
+    "oneWholeForwardInverseRule": {
+      "before": "PIN = None  # Root must bind the exact successful installer observation before dispatch.\n",
+      "after": "PIN = {\"parent\":[\"2049\",\"2911127\",\"16832\",\"0\",\"0\",\"2\",\"4096\",\"8\",\"1795989052167828457\",\"1795989052172828486\",\"1795989052172828486\"],\"files\":[{\"bytes\":45031,\"fullMetadata11\":[\"2049\",\"2911193\",\"33152\",\"0\",\"0\",\"1\",\"45031\",\"88\",\"1795989052167828457\",\"1795989052168919663\",\"1795989052168919663\"],\"gitBlob\":\"2f5ccf38e94ab24c9911e2de76ec28e77dea8ed1\",\"path\":\"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata-preparation1/qualify_metadata838.py\",\"sha256\":\"895b0e90b48048fec71e368219064d0eda8b1f51fa3d52e0d63843e0db025d95\"},{\"bytes\":562134,\"fullMetadata11\":[\"2049\",\"2911387\",\"33152\",\"0\",\"0\",\"1\",\"562134\",\"1104\",\"1795989052172828486\",\"1795989052172828486\",\"1795989052172828486\"],\"gitBlob\":\"045d5bdf99667ac3d337464b3153f0d794438f97\",\"path\":\"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata-preparation1/source-packet.json\",\"sha256\":\"679091c49aa87758a369e5f3190346fe2a39abb8ab0ed339e11e91405f4f87f9\"}]}  # Root must bind the exact successful installer observation before dispatch.\n",
+      "occurrences": 1
+    },
+    "wholeForwardEqualsBound": true,
+    "wholeReverseEqualsTemplate": true,
+    "allOtherSourceBytesUnchanged": true,
+    "PIN": {
+      "parent": [
+        "2049",
+        "2911127",
+        "16832",
+        "0",
+        "0",
+        "2",
+        "4096",
+        "8",
+        "1795989052167828457",
+        "1795989052172828486",
+        "1795989052172828486"
+      ],
+      "files": [
+        {
+          "bytes": 45031,
+          "fullMetadata11": [
+            "2049",
+            "2911193",
+            "33152",
+            "0",
+            "0",
+            "1",
+            "45031",
+            "88",
+            "1795989052167828457",
+            "1795989052168919663",
+            "1795989052168919663"
+          ],
+          "gitBlob": "2f5ccf38e94ab24c9911e2de76ec28e77dea8ed1",
+          "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata-preparation1/qualify_metadata838.py",
+          "sha256": "895b0e90b48048fec71e368219064d0eda8b1f51fa3d52e0d63843e0db025d95"
+        },
+        {
+          "bytes": 562134,
+          "fullMetadata11": [
+            "2049",
+            "2911387",
+            "33152",
+            "0",
+            "0",
+            "1",
+            "562134",
+            "1104",
+            "1795989052172828486",
+            "1795989052172828486",
+            "1795989052172828486"
+          ],
+          "gitBlob": "045d5bdf99667ac3d337464b3153f0d794438f97",
+          "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata-preparation1/source-packet.json",
+          "sha256": "679091c49aa87758a369e5f3190346fe2a39abb8ab0ed339e11e91405f4f87f9"
+        }
+      ]
+    },
+    "currentTwoWholeSourcePinsAnd607165BytesExact": true,
+    "completeCreatedSetExact": true,
+    "canonicalStringMetadataPreserved": true,
+    "parse3BodiesCorrectAndNotExecuted": true,
+    "originalResourceFloorsPassed": true,
+    "allFiveInheritedLimitMinimaExact": true,
+    "positiveCompleteDescriptorClosure": true,
+    "cleanupErrors": [],
+    "unresolvedCustody": [],
+    "observedChildren": 0,
+    "observedGoInvocations": 0,
+    "observedTestMethods": 0
+  },
+  "assessment": "No finding. The one PIN assignment contains the original successful installer's complete preparation full11 and two unchanged file rows in the exact expected order. Every byte outside this assignment is unchanged. The observed source hashes, modes0600, root ownership, single links, lengths and paths match the frozen controls; the parent is the genuine inode2911127 with mode0700 and exact eleven strings. The bootstrap did not run metadata or tests.",
+  "inheritedBoundary": "The same isolated nonoptimized entry must re-open and re-hash these exact controls, rejoin current named preparation/file full11 and positively close all fixed custody before same-PID controller execution. The original controller then owns fresh resource admission, exclusive source staging, one45-second metadata group, full input audits and terminal evidence. Provider180/background invocation does not itself grant success.",
+  "requiredInvocation": {
+    "tool": "sentinel_exec",
+    "python": "/usr/bin/python3",
+    "flags": [
+      "-I",
+      "-B",
+      "-c"
+    ],
+    "providerTimeoutSeconds": 180,
+    "background": true
+  },
+  "notClaimed": {
+    "hostActionByE": false,
+    "PythonParseByE": false,
+    "boundEntryExecutedAtPeerFreeze": false,
+    "SDK838MetadataQualified": false,
+    "SDK838CandidateIdentityAvailable": false,
+    "ANY904PhysicalBindingAvailable": false,
+    "nativeOrJournalBehaviorCredit": 0
+  },
+  "preservation": "Keep the original aafcf PIN=None source carrier and both actual bootstrap/installation histories intact; append this exact binding and peer normally."
+}
