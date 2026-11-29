@@ -22,7 +22,8 @@ import sys
 import time
 import uuid
 
-from clang_product_closure import export_clang_declarations
+from hosted_clang_product_closure import export_clang_declarations
+from hosted_hanlin_clang import retain_actual_clang_inputs
 from hosted_framework_profile import BRANCH, TARGET, blob, git, read_manifest, sha256, source_observation
 from framework_products import consumer_project, export_products, inventory, original_oracles, verify_observation, verify_public_surface
 from amplitude_simulator_signing import prepare_amplitude_simulator_export
@@ -405,6 +406,9 @@ def execute(args, receipt):
              '--root', str(root), '--derived', str(derived), '--evidence', str(evidence),
              '--sdk', sdk_path, '--output-dir', str(graph_directory)],
             root, evidence, 'actual-target-public-symbol-graph', 120)
+    clang_collection = json.loads((evidence / 'compiler-symbolgraph-collection.json').read_text())
+    retain_actual_clang_inputs(derived, clang_collection, before,
+        root / profile['package_resolved_path'], evidence, 'Debug-Anytype', 'iphonesimulator')
     graphs = sorted(graph_directory.glob('*.symbols.json'))
     require(graphs and (graph_directory / (TARGET + '.symbols.json')).is_file(),
             'Actual public module graph is absent')

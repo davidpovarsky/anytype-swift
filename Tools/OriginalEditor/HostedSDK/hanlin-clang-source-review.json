@@ -1,0 +1,100 @@
+{
+  "schema": "otzaria.independent-hosted-hanlin-clang-source-review/1",
+  "status": "SOURCE_REVIEW_CLEAR_NOT_SDK_QUALIFICATION",
+  "reviewed_at": "2026-11-29T16:24:06.437000+00:00",
+  "reviewer": "ChatGPT built-in wave2_library subagent",
+  "source_files": {
+    "Tools/OriginalEditor/hosted_hanlin_clang.py": {
+      "bytes": 16478,
+      "sha256": "5285b2e4078bce7ee8d1d1bd8b28ff257b31e2a46da82ad3cec4cda0ebc9a040"
+    },
+    "Tools/OriginalEditor/hosted_clang_product_closure.py": {
+      "bytes": 26738,
+      "sha256": "7721c199299885f4fa82a7afe84e00d11c521308eac57b8a7abf8e10f207e75d"
+    },
+    "Tools/OriginalEditor/HostedSDK/hanlin-clang-source.json": {
+      "bytes": 3139,
+      "sha256": "07dbaf87c80438556846764b13a6cebe8afeb845f6120344161762e02a10907a"
+    },
+    "Tools/OriginalEditor/HostedRelease/release_clang.py": {
+      "bytes": 11834,
+      "sha256": "9d0eaa2a37385dff6bd25fa0a59c899633982d4c90b44693f14da6e14c6d97ef"
+    },
+    "Tools/OriginalEditor/run_hosted_framework_acceptance.py": {
+      "bytes": 48236,
+      "sha256": "47679c2990e8d4b84c9d4246072ecd75a06b3f11b7516abe506118455925e260"
+    },
+    "Tools/OriginalEditor/HostedRelease/run_release.py": {
+      "bytes": 33903,
+      "sha256": "9beb987867a76fc190bd28474abdb569a9094a94053bbb04a860269a7d296895"
+    },
+    "Tools/OriginalEditor/HostedSDK/test_hanlin_clang_source.py": {
+      "bytes": 16589,
+      "sha256": "d6c2191e1a4ed8571fece7ece87746a98b417afc3d3574fe0431d360c0bd9da4"
+    },
+    "Tools/OriginalEditor/HostedSDK/CONTROL_ADAPTATION.json": {
+      "bytes": 81689,
+      "sha256": "550cd4dbda1db51a374c0dd0b846a8763cbb64244e18e9eb72632e678bbb5505"
+    }
+  },
+  "original_clang_helper_sha256": "059da9673a29e77b8ce281952409dc0e067b1d461401381f2309cab3957641b1",
+  "original_preparation_helper_sha256": "d6dd8c937cfe1be04d2ca52ac6373f79df0e9d71a2617c8623516b5e9285e5a2",
+  "original_source_pin_sha256": "7f4cfcdf39f5eb165ec4bcd82eb75c90b0b658c4724fa5dc52f653f040eb4a5e",
+  "hanlin_revision": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+  "verified_declaration_git_blobs_and_bytes": 7,
+  "scope": [
+    "Exact two native module maps, three actual header roots and seven tracked declarations from original pinned Hanlin; no broad source-root admission.",
+    "Original Package reader uses the genuine canonical Git checkout. Prepared source bytes, original source/preparation helper and marker are separately bound; explicit prepared-local source kind is retained.",
+    "All previous SwiftPM, generated-map, path containment, alias, tracked-byte, relocation inverse, declaration-only inventory and original reader checks remain. Both Debug and Release call early raw retention before API/export guards.",
+    "Raw source/run/attempt must match before creating retention output. Every observed module map is retained before root-admission refusal. Package writes now consume the aggregate byte budget before writing, with truthful partial retention on failure.",
+    "Export remains in the already accepted Clang/Packages namespace with exact original tracked bytes and explicit local-package proof. Complete original app/SDK admission still verifies the authentic distribution and full consumer header/module closure."
+  ],
+  "findings": [
+    {
+      "issue": "Aggregate raw-header retention limit was checked after Package.headers had already written each package.",
+      "resolution": "RetainedPackage.export now checks remaining aggregate bytes before the original exporter writes, records each successful file immediately, and preserves partial-failure evidence.",
+      "status": "CLOSED_SOURCE_REVIEWED_AND_FOCUSED_CONTROL_PASSED"
+    },
+    {
+      "issue": "Raw-retention receipt should bind actual compiler source/run/attempt before creation.",
+      "resolution": "Exact collection/source identity equality is required before the destination directory is created.",
+      "status": "CLOSED_SOURCE_REVIEWED_AND_FOCUSED_CONTROL_PASSED"
+    }
+  ],
+  "mechanical_controls": {
+    "receipt": "/home/ubuntu/otzaria-wave1-clang-controls-20261129/MECHANICAL_RESULT.json",
+    "sha256": "ef3ff7b4ce06aea5334bc41f91881c1a9201ceee2b1b3673adfb7ab72af8dc6c",
+    "observed_status": "PASS",
+    "tests": 18,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "scope": "SYNTHETIC_COMPILER_CONTEXT_WITH_ACTUAL_PINNED_GIT_DECLARATIONS",
+    "sdk_acceptance": false,
+    "actual_framework_builds": 0,
+    "native_tests_replayed": 0,
+    "reviewer_reexecuted_controls": false
+  },
+  "failed_donor_review": {
+    "source_sha": "65d60dfdcf876f0bdc529fcfdb19708d9b1e3f44",
+    "run_id": "46277782420",
+    "conclusion": "failure",
+    "collection_sha256": "d40aef2acb28d0929b6bf55f81a4c1ddf0424ec3609445f73398084c33834762",
+    "retained_index_sha256": "7e0f9d47b74ffbc8d60e621bcd0ec3852702a10f9b1ea489c9e34829374829b2",
+    "independent_readback_receipt_sha256": "5d50f1a0f0b669c4b1c39c374e8e8e8d4fe0ff4ea30d022812854c977e4253ef",
+    "retained_files": 2026,
+    "retained_bytes": 1745523912,
+    "compiler_graphs": 11,
+    "compiler_maps": 28,
+    "generated_maps_missing": 18,
+    "same_byte_continuation_possible_from_retained_closure": false
+  },
+  "review_constraints": {
+    "existing_consumer_and_mirror_qualification_guards_changed": false,
+    "sdk_or_native_acceptance_granted": false,
+    "mirror_executed": false,
+    "new_compilation_executed_by_reviewer": false,
+    "retained_binary_sealing_review": "OWNED_SEPARATELY_BY_WAVE3",
+    "fresh_qualified_framework_external_consumer_resource_and_release_gates_required": true
+  }
+}

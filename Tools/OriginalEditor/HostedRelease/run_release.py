@@ -162,6 +162,7 @@ def execute(args, receipt, execution, descriptor, control):
     from collect_release_graphs import collect
     from release_surface import verify_public_surface
     from release_clang import export_clang_declarations
+    from hosted_hanlin_clang import retain_actual_clang_inputs
     from release_consumer_project import consumer_project
     from release_ownership import verify_ownership
     from hosted_native_sdk_input import verify as verify_abi
@@ -221,6 +222,8 @@ def execute(args, receipt, execution, descriptor, control):
     # Preserve the original full compiler graphs/headers before export sealing.
     graph_dir = evidence / 'actual-public-symbol-graphs'
     collection = collect(root, derived, evidence, checked['sdk_path'], graph_dir, args.platform, context)
+    retain_actual_clang_inputs(derived, collection, context,
+        root / profile['package_resolved_path'], evidence, CONFIGURATION, args.platform)
     graphs = [json.loads(p.read_text()) for p in sorted(graph_dir.glob('*.symbols.json'))]
     contract = json.loads((root / 'Tools/OriginalEditor/public_host_contract.json').read_text())
     receipt['actual_public_surface'] = verify_public_surface(graphs, root, contract)

@@ -31,6 +31,8 @@ def export_clang_declarations(derived, exported, collection, source, lock_path, 
                     [('source_sha', 'head_sha'), ('run_id', 'run_id'), ('run_attempt', 'run_attempt')]),
             'Original Clang compiler receipt identity differs')
     maps, includes = clang_arguments(collection['compiler_arguments'])
+    from hosted_hanlin_clang import HanlinDeclarations
+    local = HanlinDeclarations(derived, exported, collection, source, lock_path)
     package_root = unaliased(derived / 'SourcePackages/checkouts', derived, True)
     generated = unaliased(derived / ('Build/Intermediates.noindex/GeneratedModuleMaps-' + platform_name), derived, True)
     product_include = derived / ('Build/Products/Release-Anytype-' + platform_name + '/include')
@@ -55,6 +57,8 @@ def export_clang_declarations(derived, exported, collection, source, lock_path, 
     for path in maps:
         if path.is_relative_to(package_root):
             source_packages.add(path.relative_to(package_root).parts[0])
+        elif local.is_map(path):
+            unaliased(path, local.prepared, False)
         else:
             require(path.parent == generated, 'Original module map is outside the package/build closure')
             unaliased(path, generated, False)
@@ -63,6 +67,9 @@ def export_clang_declarations(derived, exported, collection, source, lock_path, 
             source_packages.add(path.relative_to(package_root).parts[0])
             unaliased(path, package_root, True)
             exported_includes.append('Clang/Packages/' + path.relative_to(package_root).as_posix())
+        elif local.is_include(path):
+            unaliased(path, local.prepared, True)
+            exported_includes.append(local.relative_export(path))
         elif path == product_include:
             unaliased(path.parent, derived, True)
             if os.path.lexists(path):
@@ -95,12 +102,17 @@ def export_clang_declarations(derived, exported, collection, source, lock_path, 
         package.headers()
         packages[subpath] = package
 
+    require('hanlin-ai-prepared' not in packages, 'Prepared Hanlin export namespace collides')
+    local.export_headers()
+
     def mapped(path):
         require(path.is_absolute() and '..' not in path.parts, 'Ambiguous module map declaration path')
         if path.is_relative_to(package_root):
             relative = path.relative_to(package_root)
             require(relative.parts[0] in packages, 'Module map borrows an unrecorded package')
             return exported / 'Clang/Packages' / relative
+        if path.is_relative_to(local.prepared):
+            return local.mapped(path)
         if path.is_relative_to(product_include):
             return exported / 'Include' / path.relative_to(product_include)
         raise ValueError('Module map declaration escapes the original Clang closure')
@@ -125,6 +137,8 @@ def export_clang_declarations(derived, exported, collection, source, lock_path, 
                                 'source': str(source_map), 'original_sha256': hashlib.sha256(raw).hexdigest(),
                                 'exported_sha256': hashlib.sha256(raw).hexdigest(),
                                 'transformation': 'EXACT_ORIGINAL_TRACKED_BYTES'})
+        elif local.is_map(source_map):
+            map_records.append(local.export_map(source_map))
         else:
             raw = stable_bytes(source_map)
             require(len(raw) <= 65536, 'Oversized original generated module map')
@@ -165,5 +179,10 @@ def export_clang_declarations(derived, exported, collection, source, lock_path, 
     if source.get('execution_identity', {}).get('producer_kind') == 'local-mac':
         result.update(producer_kind='local-mac',
                       local_execution_sha256=source['execution_identity']['local_execution_sha256'])
+    result['prepared_local_hanlin_source'] = local.proof
+    result['packages']['hanlin-ai-prepared'] = {
+        'identity': 'hanlin-ai', 'revision': local.package.revision,
+        'source_kind': local.proof['source_kind'],
+        'original_tracked_declarations': local.package.records}
     write_new(exported / MANIFEST, (json.dumps(result, indent=2, sort_keys=True) + '\n').encode())
     return result
