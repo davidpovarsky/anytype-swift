@@ -1,0 +1,52 @@
+{
+  "allNotRun": true,
+  "childCount": 10,
+  "children": [
+    {
+      "names": [
+        "ordinary-reactivation",
+        "foreign-marker",
+        "empty-transition",
+        "write-and-consume"
+      ],
+      "parent": "TestStructuralEditorLifecycleDecoderKeepsClosedGrammarAndRowGuards"
+    },
+    {
+      "names": [
+        "retire-visible-marker",
+        "create-without-text",
+        "consume-without-transition"
+      ],
+      "parent": "TestStructuralEditorLifecycleRequiresMatchingSemanticEffects"
+    },
+    {
+      "names": [
+        "permanent-delete-refuses-restore",
+        "retired-identities-count-toward-limit",
+        "checkpoint-version"
+      ],
+      "parent": "TestStructuralEditorLifecyclePreservesPermanentAndCapacityBarriers"
+    }
+  ],
+  "eventCount": 18,
+  "mandatoryNoSkip": true,
+  "parentCount": 8,
+  "parents": [
+    "TestStructuralEditorLifecycleCaptureRetireAndExactInverse",
+    "TestStructuralEditorLifecycleUndoUsesFreshNativePhysicalIDs",
+    "TestStructuralEditorLifecycleDecoderKeepsClosedGrammarAndRowGuards",
+    "TestStructuralEditorLifecycleConcurrentCapturesChooseOneWholeIdentity",
+    "TestStructuralEditorLifecycleRequiresMatchingSemanticEffects",
+    "TestStructuralEditorLifecyclePreservesPermanentAndCapacityBarriers",
+    "TestStructuralEditorLifecycleEnvelopeVersionDoesNotUpgradeOldProtocol",
+    "TestStructuralEditorLifecycleInverseNeverRestoresUnrelatedNewerFields"
+  ],
+  "priorMethodsSelected": 0,
+  "schema": "pinkha-structural-editor-lifecycle-selection-v1",
+  "source": {
+    "bytes": 23560,
+    "gitBlob": "80491b17b61a2f06c68cdea2281b0d808f2abe70",
+    "path": "internal/object/structural_editor_lifecycle_test.go",
+    "sha256": "7e59490fa28a5ca8d4b009c6bb0f212ba756f78ea14d39b72542da3799e3ad31"
+  }
+}

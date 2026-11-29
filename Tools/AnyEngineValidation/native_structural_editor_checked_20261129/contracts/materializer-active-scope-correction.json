@@ -1,0 +1,20 @@
+{
+  "after": {
+    "bytes": 10197,
+    "gitBlob": "4c0ef573e730400ed089b4d1aa5c69407178b4a5",
+    "sha256": "0be219075355ae19556e01b1e52fb48d51db362bdfd7584d8b8e24ad8da84f99"
+  },
+  "before": {
+    "bytes": 9888,
+    "gitBlob": "b39756e933d6bb081e1dff2137717e5e61cb4686",
+    "sha256": "51e01c0eb1abe4aee81e69aacb8c50b92bea93d063ff92fd1b1e0e6bbac5800b"
+  },
+  "edits": [
+    {
+      "after": "All materialized ACTIVE-row cell paths, presence and canonical anyenc values are validated; the seed-metadata byte-equality and no-forged-metadata rules above also apply to this active materialization. INACTIVE rows receive identity, field-count/size/writer and lineage checks, but their full path/presence/canonical-cell/metadata grammar is not decoded by this helper. Active canonical field buffers reject top-level compressed/inverted/unknown tags before Parse; the exact original parser rejects nested compressed Values.",
+      "before": "All cell paths, presence and canonical anyenc values are validated. Canonical field buffers reject top-level compressed/inverted/unknown tags before Parse; the exact original parser rejects nested compressed Values."
+    }
+  ],
+  "forwardInverseExact": true,
+  "sourceAndTestsUnchanged": true
+}

@@ -1,0 +1,227 @@
+{
+  "schema": "pinkha-c-peer-native-seed-cells-six-controls-v1",
+  "status": "CLEAR_SCOPED_SOURCE_REVIEW_NOT_COMPILED_NOT_RUN",
+  "reviewer": "C migration owner",
+  "repository": "davidpovarsky/anytype-swift",
+  "scope": {
+    "production": "Complete 20,684-byte structural_projection_seed_cells.go; private seed representation, canonical roundtrip, native writer/default correspondence and refusal/budget paths.",
+    "tests": "Complete 11,716-byte test source, all six parent methods, all six named children, constructor helpers and intended refusal ordering.",
+    "definingBodies": "All ten defining source bodies were whole-byte/hash/Git joined. Review read the complete new bodies and the relevant inherited definitions, including the entire canonicalizer/normalizer and native causal adapter, original writer lookup, actual replay/fixture constructors and checkpoint validation. This is not a new broad review of unrelated inherited methods.",
+    "ownership": "E authors the implementation and retains the representation/editor integration decision with Root. C makes no production edit, parser/compiler invocation, database or account operation.",
+    "frozenSDK787": "No source was substituted into the frozen SDK787 metadata graph or its actual query evidence."
+  },
+  "inputs": {
+    "production": {
+      "bytes": 20684,
+      "gitBlob": "6b3a4f4cfeb9761a55bea5fd056eb33b991019b0",
+      "path": "internal/object/structural_projection_seed_cells.go",
+      "sha256": "726f0543a820f884f790b720cbe653d26c57f7531cad54a80620e012371bf0bf"
+    },
+    "tests": {
+      "bytes": 11716,
+      "gitBlob": "1d37af9d1b50911d52b98e90c3453fe4ea761921",
+      "path": "internal/object/structural_projection_seed_cells_test.go",
+      "sha256": "a0a708e04ed5315d1dbfffa5e078ba6b6822fc842db8e7b30c1026571fc5be27"
+    },
+    "proof": {
+      "gitBlob": "5d6945cb5ca62a52da3df34ccc580820abc88ca9",
+      "bytes": 7844,
+      "sha256": "8586d9254fe4a832fc8fdab1760711661ee3b06e3679273c313e5a3bd46436f0"
+    },
+    "definingSources": [
+      {
+        "path": "internal/crdt/versions.go",
+        "bytes": 13130,
+        "sha256": "56005a96fba33c821458e797528704db96f2c5d40fa8cd640b3921162453a033",
+        "gitBlob": "a1c0fe888bca05948e25142dba7401a1970b2a26"
+      },
+      {
+        "path": "internal/object/structural_activation_prefix.go",
+        "bytes": 13642,
+        "sha256": "3cb3527fd76cc8749ff6a85b6d714eeb458561bfcdb27f228b01649b9da1b88d",
+        "gitBlob": "cf657513333a8a2037e94294e8cae8ee118941bf"
+      },
+      {
+        "path": "internal/object/structural_activation_prefix_test.go",
+        "bytes": 17240,
+        "sha256": "60534692e227739e1c2cc752fe739426d9fd01c7194d8f68926790cdf1bee448",
+        "gitBlob": "8c37b11d831534308ad8688b1045595e3de8c84a"
+      },
+      {
+        "path": "internal/object/structural_legacy_snapshot.go",
+        "bytes": 16095,
+        "sha256": "70882e928b8fe9e86a502fa82c728f6d5337ab91a359ea2581b8e00b3b27b4e7",
+        "gitBlob": "b64ec84d966c20694cd972963eecd2243734d8e2"
+      },
+      {
+        "path": "internal/crdt/structural_legacy_snapshot.go",
+        "bytes": 12867,
+        "sha256": "32e500cd9c88931c2721ed41a8ce9a7db7a7ce79563f5ed2e7f3a8bf2fc738ed",
+        "gitBlob": "bdc3f6f4605572ffae54bb8e0d192f226be7d925"
+      },
+      {
+        "path": "internal/crdt/structural_legacy_replay.go",
+        "bytes": 10607,
+        "sha256": "cc9c78c577a7761396a71fc6e2111682c6cdcacc13e9550d3823c7fdcd3adde9",
+        "gitBlob": "ac4bcd8247ac70b7c1fe023c762389bac02577ea"
+      },
+      {
+        "path": "internal/object/structural_activation_record.go",
+        "bytes": 26321,
+        "sha256": "b1329c2fdd18e62ff49b47fd98a15af9d12f737549dac9f05cea38e7c6ffb018",
+        "gitBlob": "37eff67f5bd6eff1c91dd663865301860f39248d"
+      },
+      {
+        "path": "internal/structural/types.go",
+        "bytes": 8796,
+        "sha256": "43fd61f1f36a72cb972281b12c95984a05b9f10b80518ce56c8213dc071d87a5",
+        "gitBlob": "3870b86e2a26699b715f3bc0b4c997ea3b41d700"
+      },
+      {
+        "path": "internal/structural/reduce.go",
+        "bytes": 22640,
+        "sha256": "57d0d3c94aa95941f2bb7db53e04f5b85f408f4813c6a1e4c10b6db468302851",
+        "gitBlob": "19b21519d203754df4bf202485db6f7f3fb39819"
+      },
+      {
+        "path": "internal/structural/native_window.go",
+        "bytes": 11997,
+        "sha256": "049b4e270499fc3bda80d257bf8c515f1a40fe2916b4b35276fc26bd31fb20c6",
+        "gitBlob": "bc0a859bca9c2d87e554771bc82327aba1cb0a43"
+      }
+    ]
+  },
+  "independentDataJoins": {
+    "wholeInputsVerified": true,
+    "productionAndTestBodiesUnchanged": true,
+    "exactMethodDeclarations": [
+      "TestStructuralNativeSeedCellsRoundTripActualLegacyRows",
+      "TestStructuralNativeSeedCellsIgnorePeerLocalVersionsAndOwnBytes",
+      "TestStructuralNativeSeedCellsPreservePermanentTombstoneAndDefaults",
+      "TestStructuralNativeSeedCellsRefuseMissingWritersAndBounds",
+      "TestStructuralNativeSeedCellPathBytesAndExactInverseRefusal",
+      "TestStructuralNativeSeedCellWriterNeverChoosesCompositeMaximum"
+    ],
+    "exactNamedChildren": [
+      "TestStructuralNativeSeedCellsRefuseMissingWritersAndBounds/canonical-hash",
+      "TestStructuralNativeSeedCellsRefuseMissingWritersAndBounds/missing-birth",
+      "TestStructuralNativeSeedCellsRefuseMissingWritersAndBounds/omitted-version-index",
+      "TestStructuralNativeSeedCellsRefuseMissingWritersAndBounds/missing-writer-ancestor",
+      "TestStructuralNativeSeedCellsRefuseMissingWritersAndBounds/field-count",
+      "TestStructuralNativeSeedCellsRefuseMissingWritersAndBounds/field-bytes"
+    ],
+    "parentCount": 6,
+    "childCount": 6,
+    "eventCount": 12,
+    "runRegexp": "^(TestStructuralNativeSeedCellsRoundTripActualLegacyRows|TestStructuralNativeSeedCellsIgnorePeerLocalVersionsAndOwnBytes|TestStructuralNativeSeedCellsPreservePermanentTombstoneAndDefaults|TestStructuralNativeSeedCellsRefuseMissingWritersAndBounds|TestStructuralNativeSeedCellPathBytesAndExactInverseRefusal|TestStructuralNativeSeedCellWriterNeverChoosesCompositeMaximum)$",
+    "inheritedCompileOnlyFixturePrefix": {
+      "bytes": 6246,
+      "sha256": "33892ec7db4b26985c524bd9946ece26fa219aed6f1819716a29cc5307b6b0b2"
+    },
+    "originalNativeWriterLookup": {
+      "bytes": 703,
+      "sha256": "333bfeeea96205b3702703a67769605aac2924580480a21015911c0237b59065"
+    },
+    "oldMethodsSelected": 0,
+    "noSourceOrTestExecution": true
+  },
+  "findings": [],
+  "representationFindings": [
+    {
+      "subject": "Original writer and wildcard/default semantics",
+      "conclusion": "SOURCE_CLEAR",
+      "evidence": "Original internal/crdt/versions.go getVersion descends explicit objects, returns a collapsed ancestor string and falls back only to the current node's '*' string when an explicit child is absent. structuralSeedExactWriter follows those same path decisions, but deliberately refuses a consumed mixed subtree instead of using the original local-version maximum. A uniform subtree has one exact native CID. Scalar/array content retains that CID; object descendants are separately represented. No peer-local VersionId or lexical native-CID maximum is introduced."
+    },
+    {
+      "subject": "Complete provenance and immutable metadata",
+      "conclusion": "SOURCE_CLEAR",
+      "evidence": "structuralSeedVersionLeaves traverses every canonical _ver leaf in sorted byte-key path order and joins its complete path/writer sequence to source.Versions and the covered prefix. Omitted defaults/index leaves and noncovered writers cannot disappear through present-field selection. The entire _ver, normalized live _traces and _deletedAt values are encoded as immutable seed metadata. Original normalization maps local _ver values and trace keys to exact history CIDs while retaining ordered trace-list bytes. Only representation shape and these immutable metadata cells receive the activation writer."
+    },
+    {
+      "subject": "Canonical values, identity and exact inverse",
+      "conclusion": "SOURCE_CLEAR",
+      "evidence": "Each row is joined to its manifest ID, creation CID, tombstone flag, canonical bytes and SHA, then canonicalized again with the unchanged native encoder. Encoded cell names are ASCII representations of native key bytes; nil/empty/NUL/non-UTF8 and Unicode paths are not passed through lossy UTF-8 JSON content. Root/nested object-shape cells make scalar/array restoration unambiguous. Before returning any result, the private inverse must reproduce the entire original canonical row byte-for-byte, including all retained metadata. The inverse is explicitly a newly-built seed check, not an arbitrary public cell decoder or post-edit materializer."
+    },
+    {
+      "subject": "Tombstone and reducer admission",
+      "conclusion": "SOURCE_CLEAR",
+      "evidence": "ID and OriginID remain the original physical row ID, BirthCID and initial StateWriter remain CreationCID, and permanent rows are inactive and listed in PermanentIDs. The unchanged structural checkpoint validator joins all field writers to covered ancestors, exact identity and field/value/total bounds. ProjectNativeWindow with no events and the activation frontier preserves permanent state; no restored-ID or lineage rewrite is added."
+    },
+    {
+      "subject": "Ownership and finite bounds",
+      "conclusion": "SOURCE_CLEAR_WITH_DECLARED_SCOPE",
+      "evidence": "Path encodings are sized before JSON/base64 allocation; source canonical bytes, cell values, per-row field count, complete version leaves, ancestors and total retained data are bounded. Limits may only decrease. Native canonicalizer enforces value-node/depth/object/key/byte limits. Returned canonical native rows, version paths and field values are owned copies; deterministic row/permanent-ID/ancestor ordering and sorted map encoding support equal representation hashes across the fixture's distinct local VersionId spellings. These are logical/source bounds, not measured allocator or process-RSS qualification."
+    },
+    {
+      "subject": "Private scope and missing editor integration",
+      "conclusion": "SOURCE_CLEAR_NO_CAPABILITY_PROMOTION",
+      "evidence": "The returned type is private, the constructor consumes a private verified-prefix value, and no Object/public API, handler or transaction invokes it in this source addition. checkpoint.Bindings stays empty and requiresEditorSemantics is true. The activation label in detached fixtures is not a signed authority. Actual editor type/topology, inline markers and scoped bindings, future changed-field metadata, current native owner/ACL/frontier, commit and cloud convergence remain outside this representation."
+    }
+  ],
+  "fixtureJoins": {
+    "actualConstruction": "The unchanged 8c37 fixture opens a real disposable in-memory any-store DB and Controller with a dynamic editor_blocks dataset and a stateless DefaultHandler replay provider. Cleanup closes owned collection handles and DB. ReplayStructuralLegacyPrefix creates a separate fresh in-memory DB/Controller for each invocation, reuses the original ApplyChangeWithResult path, and obtains bounded canonical native rows. The source Controller is not used as a fabricated native account or signed tree.",
+    "payloadAndHistory": "The six fixture changes use exact row IDs, local VersionId strings, a native parent chain, NewCodec-encoded editor records, a nested style update, unknown binary/NUL-string content, ordered trace IDs, a permanent delete and a refused later upsert. Raw envelope labels remain detached synthetic data. The new helper sets a private activation label after replay; it does not exercise the public signature/ACL capture or activation append.",
+    "manifest": "activationPrefixFixtureManifest copies the complete normalized rows and sorted covered IDs and computes the real stable seed helper. structuralActivationRowsEqual compares ID, CreationCID, permanent flag, SHA and complete canonical bytes. Its deliberate absence of a Versions index explains why the omitted-index control reaches the new complete-leaf check.",
+    "deterministicPositive": "The normalizer sorts rows by exact ID, so row-a is the first row used by the owned-byte mutation test and contains a present nonempty text cell. Two replay calls through the same source fixture each construct an independent disposable replay DB, so different local VersionId prefixes do not share replay state."
+  },
+  "controls": [
+    {
+      "parent": "TestStructuralNativeSeedCellsRoundTripActualLegacyRows",
+      "trace": "Actual replay yields two canonical rows. Text, nested bold and inherited style fields retain cid-text, cid-style and cid-create respectively. Shape/_ver metadata uses activation only. Every source row is reconstructed byte-exactly; binary {0,255,1} and the NUL-bearing ordinary string are checked explicitly."
+    },
+    {
+      "parent": "TestStructuralNativeSeedCellsIgnorePeerLocalVersionsAndOwnBytes",
+      "trace": "Distinct peer-local VersionId prefixes produce equal checkpoint JSON and representation SHA. Mutating one returned cell and retained native-row copy leaves the input canonical row intact; rebuilding that input reproduces the second result."
+    },
+    {
+      "parent": "TestStructuralNativeSeedCellsPreservePermanentTombstoneAndDefaults",
+      "trace": "The actual deleted row remains inactive/permanent with original birth identity, _deletedAt, _ver.id=cid-retire and *=cid-delete. The unchanged no-event causal fold retains the permanent tombstone."
+    },
+    {
+      "parent": "TestStructuralNativeSeedCellsRefuseMissingWritersAndBounds",
+      "trace": "Positive construction is required first. Cloned fixtures then preserve unrelated inputs while each named mutation reaches its asserted typed gate.",
+      "children": [
+        {
+          "name": "canonical-hash",
+          "gate": "Both row/manifest SHA labels are changed so whole-row equality still passes; the source digest comparison rejects with ErrStructuralSeedCells."
+        },
+        {
+          "name": "missing-birth",
+          "gate": "Both row/manifest creation labels are changed; the noncovered CreationCID rejects with ErrStructuralSeedCells."
+        },
+        {
+          "name": "omitted-version-index",
+          "gate": "The first exact version-index leaf is removed while canonical row/manifest remain exact; the complete-leaf length comparison rejects with ErrStructuralSeedCells."
+        },
+        {
+          "name": "missing-writer-ancestor",
+          "gate": "cid-text alone is removed from CoveredInputIDs; canonical _ver traversal encounters it and returns ErrStructuralSeedCellWriter through errors.Join."
+        },
+        {
+          "name": "field-count",
+          "gate": "A valid positive limit is lowered to one field; the root shape consumes that slot and the next field/shape rejects with crdt.ErrStructuralSeedBound."
+        },
+        {
+          "name": "field-bytes",
+          "gate": "A valid positive limit is lowered to four bytes; the real binary/string or complete metadata value exceeds the native canonical cell byte bound and returns crdt.ErrStructuralSeedBound."
+        }
+      ]
+    },
+    {
+      "parent": "TestStructuralNativeSeedCellPathBytesAndExactInverseRefusal",
+      "trace": "The byte-path codec roundtrips nil, empty, embedded NUL, invalid-UTF8, Hebrew and emoji components exactly. Removing only the style object-shape cell from a positive result makes the private inverse reject before it can silently flatten descendants."
+    },
+    {
+      "parent": "TestStructuralNativeSeedCellWriterNeverChoosesCompositeMaximum",
+      "trace": "A mixed native subtree cannot be assigned a composite maximum; closest default and explicit child return their exact CIDs, and equal leaves/default return their one shared CID."
+    }
+  ],
+  "limitsAndRemainingWork": [
+    "All six parents and six children remain NOT_RUN; this review performed no Go parse, compile, test, native/capture/account/cache or host operation.",
+    "The existing prefix helper's old test methods remain compile-only and excluded. No old reducer15, Native117, Swift23, Apple or accepted metadata evidence is replayed or credited.",
+    "The pure path codec cases do not constitute a complete public-capture fixture with invalid-UTF8 keys. The mixed-subtree control directly exercises writer selection; it does not itself construct a mixed-writer native array through public capture. No such coverage is claimed.",
+    "Explicit absent-cell handling is source-traced but has no separately selected unset fixture in these six parents. Whole current fixture bytes and existing wildcard/tombstone cases are the actual claimed coverage.",
+    "Bindings/editor semantics and signed activation/current owner/ACL/replica convergence remain separate implementation and execution gates. No generic block-reference compatibility or full editor migration is accepted.",
+    "No changes were requested in this scoped review; source-policy decisions and integration belong to E/Root."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "actualRuntimeFailure": false,
+  "after": {
+    "bytes": 23560,
+    "gitBlob": "80491b17b61a2f06c68cdea2281b0d808f2abe70",
+    "path": "internal/object/structural_editor_lifecycle_test.go",
+    "sha256": "7e59490fa28a5ca8d4b009c6bb0f212ba756f78ea14d39b72542da3799e3ad31"
+  },
+  "before": {
+    "bytes": 23523,
+    "gitBlob": "c947af88417dfa13a2794cb547ae6e33202d956a",
+    "path": "internal/object/structural_editor_lifecycle_test.go",
+    "sha256": "9a8fe449d9d6bc8b3b3690110455eb694cb514540401429313c14414a26682a0"
+  },
+  "edits": [
+    {
+      "after": "!reflect.DeepEqual(got.fold.Checked.Projection.Bindings,append([]structural.Binding(nil),base.Bindings...))",
+      "before": "!reflect.DeepEqual(got.fold.Checked.Projection.Bindings,base.Bindings)",
+      "count": 1,
+      "scope": "Test-only equality normalizes the two zero-length slice representations; every element remains compared exactly. Actual seeded no-marker bindings are nonnil empty, while the fold emits nil when no bindings exist. No runtime failure or production change."
+    }
+  ],
+  "productionUnchanged": true,
+  "schema": "pinkha-structural-editor-lifecycle-pre-freeze-test-correction-v1"
+}

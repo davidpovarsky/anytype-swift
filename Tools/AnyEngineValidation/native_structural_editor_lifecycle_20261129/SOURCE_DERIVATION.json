@@ -1,0 +1,336 @@
+{
+  "boundary": [
+    "New marker requires actual binding-table absence under the same guarded group.",
+    "Retirement retains a causal Writer and empty target vector; it does not erase semantic identity.",
+    "Reactivation requires a receipt-exact Undo/Redo chain; ordinary create cannot reuse a retired marker.",
+    "Same-row Write+Consume exclusion, existing active whole guard, permanent tombstones and fresh native ID derivation remain unchanged.",
+    "Active and retired markers share the original finite binding limit.",
+    "Grammar/version tag is not authorization, signed activation, legacy exclusion, native-current view or runtime acceptance."
+  ],
+  "codec": {
+    "donor": {
+      "bytes": 10394,
+      "gitBlob": "6fc4c20d7c3259b619d70b4a5e03161568598840",
+      "path": "internal/structural/decode.go",
+      "sha256": "dd44e020be71dead2243b882cb9d153329e8db0cf38633f05ba7878fda9fab82"
+    },
+    "functions": [
+      {
+        "currentBytes": 981,
+        "currentSHA256": "5fa258c0ca385117074dd99fbafae50d41d19ffc3d7dfb491edd859cbd5c89c9",
+        "inverseExact": true,
+        "name": "EncodeRecords",
+        "originalBytes": 921,
+        "originalSHA256": "ed3d07d4d8f7611f45ff4bdfe91cef905a21b78458b456536acb2edcdfc35e1f",
+        "rules": [
+          {
+            "after": "func EncodeEditorLifecycleRecords(",
+            "before": "func EncodeRecords(",
+            "count": 1
+          },
+          {
+            "after": "validateEditorLifecycleGroup(",
+            "before": "validateGroup(",
+            "count": 1
+          },
+          {
+            "after": "editorLifecycleEventField",
+            "before": "eventField",
+            "count": 1
+          },
+          {
+            "after": "editorLifecycleBirthField",
+            "before": "birthField",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "currentBytes": 4325,
+        "currentSHA256": "f4ba51d5c569e456d95c4b61bd7f6e94405286881fa27850de82aabb81ea4968",
+        "inverseExact": true,
+        "name": "decode",
+        "originalBytes": 4250,
+        "originalSHA256": "1b91baf4b7dc99c4971c53d87ff9a1529915f9d4e7352f55bbf715909e5800cf",
+        "rules": [
+          {
+            "after": "func decodeEditorLifecycle(",
+            "before": "func decode(",
+            "count": 1
+          },
+          {
+            "after": "ch.DataVersion != EditorLifecycleDataVersion",
+            "before": "ch.DataVersion != DataVersion",
+            "count": 1
+          },
+          {
+            "after": "editorLifecycleEventField",
+            "before": "eventField",
+            "count": 1
+          },
+          {
+            "after": "editorLifecycleBirthField",
+            "before": "birthField",
+            "count": 1
+          },
+          {
+            "after": "validateEditorLifecycleGroup(",
+            "before": "validateGroup(",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "currentBytes": 4452,
+        "currentSHA256": "f6b99d1241b902059467c23e3ac0ceee71e0bf8f8cf0d956f25b58a76d1e6c54",
+        "inverseExact": true,
+        "name": "validateGroup",
+        "originalBytes": 3937,
+        "originalSHA256": "4e1d121d5adeb44d5b9ac17c93da338aa1b1c314108a14e954a127431c112c00",
+        "rules": [
+          {
+            "after": "func validateEditorLifecycleGroup(",
+            "before": "func validateGroup(",
+            "count": 1
+          },
+          {
+            "after": "\t\tif !markerBelongs(move.Marker, scope) || markers[move.Marker] ||\n\t\t\tlen(move.Before)>l.Targets || len(move.After)>l.Targets ||\n\t\t\t(len(move.Before)==0 && len(move.After)==0) { return bad() }\n\t\tif move.BeforeWriter==\"\" {\n\t\t\t// Only a new structural capture can request an absent identity.\n\t\t\t// applyEditorLifecycleGroup proves actual table absence atomically.\n\t\t\tif len(move.Before)!=0 || len(move.After)==0 || g.Kind!=Structural { return bad() }\n\t\t} else {\n\t\t\tif !validID(move.BeforeWriter) { return bad() }\n\t\t\t// A retained retired identity can only be reactivated through the\n\t\t\t// exact inverse of an applied receipt, never an ordinary capture.\n\t\t\tif len(move.Before)==0 && g.Kind!=Undo && g.Kind!=Redo { return bad() }\n\t\t}",
+            "before": "\t\tif !markerBelongs(move.Marker, scope) || markers[move.Marker] ||\n\t\t\t!validID(move.BeforeWriter) || len(move.Before) == 0 || len(move.Before) > l.Targets ||\n\t\t\tlen(move.After) == 0 || len(move.After) > l.Targets { return bad() }",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "originalRowAdmissionPreserved": true
+  },
+  "fold": {
+    "donors": {
+      "checked": {
+        "bytes": 8586,
+        "gitBlob": "8bcada3f99759a8163e2e06ec0c53e2ad3a319e6",
+        "path": "internal/structural/native_checked.go",
+        "sha256": "cef8abb3cb557616602bc87a12348af3fd723e68bba8ed24d8022606af04ea0e"
+      },
+      "native": {
+        "bytes": 11997,
+        "gitBlob": "bc0a859bca9c2d87e554771bc82327aba1cb0a43",
+        "path": "internal/structural/native_window.go",
+        "sha256": "049b4e270499fc3bda80d257bf8c515f1a40fe2916b4b35276fc26bd31fb20c6"
+      },
+      "reduce": {
+        "bytes": 22640,
+        "gitBlob": "19b21519d203754df4bf202485db6f7f3fb39819",
+        "path": "internal/structural/reduce.go",
+        "sha256": "57d0d3c94aa95941f2bb7db53e04f5b85f408f4813c6a1e4c10b6db468302851"
+      }
+    },
+    "functions": [
+      {
+        "currentBytes": 2631,
+        "currentSHA256": "e7435ebb202b22a846f1295664733a8a3e98960c7f70a2f992f030b0bad58283",
+        "inverseExact": true,
+        "name": "checkpoint",
+        "originalBytes": 2586,
+        "originalSHA256": "e0e7b96f3333b7f523d873249d70ab1c635bde5d210fdfb3baee762526c462b6",
+        "rules": [
+          {
+            "after": "func checkpointEditorLifecycle(",
+            "before": "func checkpoint(",
+            "count": 1
+          },
+          {
+            "after": "\t\t\tlen(b.Targets) > l.Targets { return bad() } // Empty means retained retired identity in v2 only.",
+            "before": "\t\t\tlen(b.Targets) == 0 || len(b.Targets) > l.Targets { return bad() }",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "currentBytes": 6220,
+        "currentSHA256": "44ab655c5c2faa60acc02d7798a7cc8ff970daf84c802d83a9a67fd35cabf06b",
+        "inverseExact": true,
+        "name": "applyGroup",
+        "originalBytes": 5845,
+        "originalSHA256": "9a4a31a2f11c2af0abef202dd2f0dbe421ba023a66a44d0c4b96ed9f477d88c3",
+        "rules": [
+          {
+            "after": "func applyEditorLifecycleGroup(",
+            "before": "func applyGroup(",
+            "count": 1
+          },
+          {
+            "after": "\tmoves := map[string]Move{}\n\tnewBindings:=0\n\tfor _, move := range g.Moves {",
+            "before": "\tmoves := map[string]Move{}\n\tfor _, move := range g.Moves {",
+            "count": 1
+          },
+          {
+            "after": "\t\tb, exists := s.bindings[move.Marker]\n\t\tif move.BeforeWriter==\"\" {\n\t\t\tif exists || len(move.Before)!=0 || g.Kind!=Structural { return empty,noReceipt,Precondition }\n\t\t\tnewBindings++\n\t\t} else {\n\t\t\tif !exists || b.Writer!=move.BeforeWriter || !knownWriter(move.BeforeWriter) ||\n\t\t\t\t!sameStrings(b.Targets,move.Before) { return empty,noReceipt,Precondition }\n\t\t\tif len(b.Targets)==0 && g.Kind!=Undo && g.Kind!=Redo {\n\t\t\t\treturn empty,noReceipt,InvalidInverse\n\t\t\t}\n\t\t}",
+            "before": "\t\tb, exists := s.bindings[move.Marker]\n\t\tif !exists || b.Writer != move.BeforeWriter || !knownWriter(move.BeforeWriter) ||\n\t\t\t!sameStrings(b.Targets, move.Before) { return empty, noReceipt, Precondition }",
+            "count": 1
+          },
+          {
+            "after": "\t\tmoves[move.Marker] = move\n\t}\n\tif len(s.bindings)+newBindings>l.Bindings { return empty,noReceipt,Precondition }\n\tfor marker, binding := range s.bindings {",
+            "before": "\t\tmoves[move.Marker] = move\n\t}\n\tfor marker, binding := range s.bindings {",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "currentBytes": 3012,
+        "currentSHA256": "e0c6be42ee7ad85daa3c01cd6eee4fa99cbc420bfd24b6486b70990a20601261",
+        "inverseExact": true,
+        "name": "admitNativeWindow",
+        "originalBytes": 2973,
+        "originalSHA256": "963017179220ac521c02bef329c5866f8df9c54ab8435bf0d2324feb0c49f381",
+        "rules": [
+          {
+            "after": "func admitEditorLifecycleWindow(",
+            "before": "func admitNativeWindow(",
+            "count": 1
+          },
+          {
+            "after": "checkpointEditorLifecycle(base, l)",
+            "before": "checkpoint(base, l)",
+            "count": 1
+          },
+          {
+            "after": "decodeEditorLifecycle(base.Scope, ch, l)",
+            "before": "decode(base.Scope, ch, l)",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "currentBytes": 5872,
+        "currentSHA256": "e660e30f7ef3a8ba430cae06eaa8b6b83cbac08c41d3476544ffb01590ed0fc3",
+        "inverseExact": true,
+        "name": "ProjectNativeWindowChecked",
+        "originalBytes": 5317,
+        "originalSHA256": "d002a447c0391fed28929f8667079af059dc4cef61ff1fcab9d97ff9c0f678be",
+        "rules": [
+          {
+            "after": "return EditorLifecycleProjection{},",
+            "before": "return CheckedNativeProjection{},",
+            "count": 14
+          },
+          {
+            "after": "func ProjectEditorLifecycleWindow(checkpoint EditorLifecycleCheckpoint, nodes []NativeCausalNode, nativeFrontier []string,\n\tlimits Limits, validate NativeStateValidator) (EditorLifecycleProjection, error) {\n\tif checkpoint.Version!=EditorLifecycleDataVersion { return EditorLifecycleProjection{},ErrInvalidCheckpoint }\n\tbase:=checkpoint.Base",
+            "before": "func ProjectNativeWindowChecked(base Checkpoint, nodes []NativeCausalNode, nativeFrontier []string,\n\tlimits Limits, validate NativeStateValidator) (CheckedNativeProjection, error) {",
+            "count": 1
+          },
+          {
+            "after": "admitEditorLifecycleWindow(base, nodes, nativeFrontier, limits)",
+            "before": "admitNativeWindow(base, nodes, nativeFrontier, limits)",
+            "count": 1
+          },
+          {
+            "after": "applyEditorLifecycleGroup(s, e, covered, graph.ancestors[id], concurrentDeletes(e, events, graph, dead), p.receipts, limits)",
+            "before": "applyGroup(s, e, covered, graph.ancestors[id], concurrentDeletes(e, events, graph, dead), p.receipts, limits)",
+            "count": 1
+          },
+          {
+            "after": "\t\tif !editorLifecycleBindingRoom(s,e,limits) { return EditorLifecycleProjection{},ErrLimit }\n\t\treceiptBytes := receiptSize(s, e)",
+            "before": "\t\treceiptBytes := receiptSize(s, e)",
+            "count": 1
+          },
+          {
+            "after": "\tchecked:=CheckedNativeProjection{Projection:p,FinalStateAccepted:finalAccepted,\n\t\tValidationCalls:checks,ValidationRowsCopied:copiedRows}\n\tretired:=make([]string,0)\n\tfor _,binding:=range p.Bindings {\n\t\tif len(binding.Targets)==0 { retired=append(retired,binding.Marker) }\n\t}\n\treturn EditorLifecycleProjection{Checked:checked,RetiredMarkers:retired,\n\t\tversion:EditorLifecycleDataVersion}, nil\n}",
+            "before": "\treturn CheckedNativeProjection{Projection:p,FinalStateAccepted:finalAccepted,\n\t\tValidationCalls:checks,ValidationRowsCopied:copiedRows}, nil\n}",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "inverseExact": true
+  },
+  "grammar": "pinkha-structural-editor-v2",
+  "object": {
+    "donor": {
+      "bytes": 5333,
+      "gitBlob": "56579c857bdda18db945a8046151ffc83e949aaa",
+      "path": "internal/object/structural_editor_checked.go",
+      "sha256": "b55905113e0464fbb9aafd60809a07c6f2f135df4bbf1a85307abc2caf1892a3"
+    },
+    "functions": [
+      {
+        "currentBytes": 2047,
+        "currentSHA256": "0a7cef7081d083074a744fb3e191dff18644016ee79d870ae43016d720dd3e0a",
+        "edits": [
+          {
+            "after": "func structuralEditorLifecycleBindingAgreement(",
+            "before": "func structuralEditorBindingAgreement(",
+            "count": 1
+          },
+          {
+            "after": "\t\tif seen[binding.Marker] || !structuralHistoryID(binding.Writer) ||\n\t\t\tlen(binding.Targets)>limits.Targets {",
+            "before": "\t\tif seen[binding.Marker] || !structuralHistoryID(binding.Writer) ||\n\t\t\tlen(binding.Targets)==0 || len(binding.Targets)>limits.Targets {",
+            "count": 1
+          }
+        ],
+        "inverseExact": true,
+        "name": "structuralEditorBindingAgreement",
+        "originalBytes": 2065,
+        "originalSHA256": "d9c90f48303ec74152c19b18814aa650ee824efc099245ee615cd4822a812e1b"
+      },
+      {
+        "currentBytes": 1458,
+        "currentSHA256": "8eac418ea016a67c522600b6581dc08b580eb4a181b96adfc5ed64ec776c92c6",
+        "edits": [
+          {
+            "after": "func structuralProjectNativeEditorLifecycleData(",
+            "before": "func structuralProjectNativeEditorData(",
+            "count": 1
+          },
+          {
+            "after": "structuralEditorLifecycleData",
+            "before": "structuralCheckedEditorData",
+            "count": 2
+          },
+          {
+            "after": "structuralEditorLifecycleBindingAgreement(",
+            "before": "structuralEditorBindingAgreement(",
+            "count": 1
+          },
+          {
+            "after": "structural.ProjectEditorLifecycleWindow(structural.EditorLifecycleCheckpoint{\n\t\tVersion:structural.EditorLifecycleDataVersion,Base:seed.cells.checkpoint},nodes,frontier,limits,validate)",
+            "before": "structural.ProjectNativeWindowChecked(seed.cells.checkpoint,nodes,frontier,limits,validate)",
+            "count": 1
+          },
+          {
+            "after": "!fold.Checked.FinalStateAccepted",
+            "before": "!fold.FinalStateAccepted",
+            "count": 1
+          }
+        ],
+        "inverseExact": true,
+        "name": "structuralProjectNativeEditorData",
+        "originalBytes": 1334,
+        "originalSHA256": "3f989bbf58e975dedde36047ca320a6ad1c1e5318f834e7b6c0da7505e3e8c2c"
+      }
+    ],
+    "inverseExact": true
+  },
+  "preserved": "All old files and v1 grammar/reducer/accepted15 stay byte-exact; new files are isolated and unregistered.",
+  "schema": "pinkha-structural-editor-lifecycle-v2-first-source-derivation",
+  "source": [
+    {
+      "bytes": 11639,
+      "gitBlob": "f4ab595b6fc0a220ebce56d836fa341f027bf048",
+      "path": "internal/structural/editor_lifecycle.go",
+      "sha256": "8e16378c647ccacd5d6114f07f732d3c49f1ae0a2f709f4790567d291a812c7a"
+    },
+    {
+      "bytes": 19019,
+      "gitBlob": "df4835dcc24be5861792b4876e8113a24aa7b525",
+      "path": "internal/structural/editor_lifecycle_fold.go",
+      "sha256": "0d512a188ee7d810199579e217c98e915c9e94271050472f822e15f6b6b81168"
+    },
+    {
+      "bytes": 4883,
+      "gitBlob": "6f6763f19f7cf822aaa91820d1d30cf89c8a5346",
+      "path": "internal/object/structural_editor_lifecycle.go",
+      "sha256": "0fc765460b98e2fb91547c77c91088e7e6a333d315aa0ab4eec3747d636d0340"
+    }
+  ],
+  "status": "SOURCE_CHECKPOINT_TESTS_IN_PREPARATION_NOT_PARSED_COMPILED_OR_RUN"
+}
