@@ -1,0 +1,90 @@
+{
+  "schema": "pinkha-gnu7-dependent-entry-custody-source-finding-v1",
+  "status": "CONCRETE_SOURCE_FINDING_ENTRY_NOT_ADMITTED",
+  "subject": {
+    "gitBlob": "8ac445e3af2cc71e3ee1845d368ffb91713c42da",
+    "bytes": 4606,
+    "sha256": "c74a07876ab5cf3ef0c46ec111952f01967d58e8b10983975e35410f5a95edb5"
+  },
+  "normalSourceCarrier": "bba55b95b827f96b4710b511abab8a62d0e84b1e",
+  "scope": "Only the current same-PID GNU7 entry's acquisition and cleanup lifecycle. Core and parent repairs remain separately source-qualified by Root7d515 and covered by the already-completed focused26 actual.",
+  "findings": [
+    {
+      "id": "ENTRY-UNCERTAIN-CLOSE-RETRY",
+      "sites": [
+        {
+          "lines": [
+            70,
+            74
+          ],
+          "operation": "open new; append new; os.close(old); remove old"
+        },
+        {
+          "lines": [
+            100,
+            102
+          ],
+          "operation": "finally closes all retained numeric descriptors in reverse order"
+        }
+      ],
+      "concretePath": "If os.close(old) raises, fds.remove(old) does not execute. The outer finally closes new and then calls os.close(old) again. The prior result may be uncertain whether the old number was already released.",
+      "implication": "An ambiguous close receives a second numeric close attempt. This is independent of any claim that the final job could qualify."
+    },
+    {
+      "id": "ENTRY-ACQUIRE-REGISTRATION-GAP",
+      "sites": [
+        {
+          "lines": [
+            66,
+            67
+          ]
+        },
+        {
+          "lines": [
+            70,
+            71
+          ]
+        },
+        {
+          "lines": [
+            80,
+            82
+          ]
+        }
+      ],
+      "concretePath": "The entry has an installed raising SIGALRM handler, but none of these os.open-return/fds.append intervals masks that signal or holds an emergency custody slot.",
+      "implication": "An exception after a successful open and before list registration leaves the new descriptor unavailable to the finally loop."
+    },
+    {
+      "id": "ENTRY-CLEANUP-STOPS-EARLY",
+      "sites": [
+        {
+          "lines": [
+            100,
+            102
+          ]
+        }
+      ],
+      "concretePath": "The cleanup loop does not catch and retain each individual close failure; the first raised close prevents attempts on other still-certain owned handles.",
+      "implication": "Independent handles can remain unattempted on the failed entry path."
+    }
+  ],
+  "exactAffectedSourceBlock": "fds = []\ntry:\n    fd = os.open('/',os.O_PATH | os.O_DIRECTORY | os.O_CLOEXEC)\n    fds.append(fd)\n    for index,name in enumerate(PATH.split('/')[1:-1]):\n        tick()\n        new = os.open(name,os.O_PATH | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC,dir_fd=fd)\n        fds.append(new)\n        os.close(fd)\n        fds.remove(fd)\n        fd = new\n        if index == 1:\n            require([str(x) for x in full11(os.fstat(fd))[:5]] ==\n                    ['2049','83657','16877','0','0'],'exact observed /var/lib owner')\n    require([str(x) for x in full11(os.fstat(fd))[:5]] == owner,\n            'same actually installed preparation directory')\n    source = os.open('gnu_seam.py',os.O_RDONLY | os.O_NOFOLLOW | os.O_NOATIME | os.O_CLOEXEC,\n                     dir_fd=fd)\n    fds.append(source)\n    before = os.fstat(source)\n    require(stat.S_ISREG(before.st_mode) and before.st_uid == before.st_gid == 0 and\n            before.st_nlink == 1 and stat.S_IMODE(before.st_mode) == 0o600 and\n            before.st_size == BYTES,'exact private whole source file')\n    raw = bytearray()\n    while len(raw) <= BYTES:\n        tick()\n        part = os.read(source,min(65536,BYTES-len(raw)+1))\n        if not part:\n            break\n        raw.extend(part)\n    require(len(raw) == BYTES and hashlib.sha256(raw).hexdigest() == SHA256 and\n            full11(os.fstat(source)) == full11(before) ==\n            full11(os.stat('gnu_seam.py',dir_fd=fd,follow_symlinks=False)),\n            'whole NOATIME source and complete discovery/open/final identity')\n    program = compile(bytes(raw),PATH,'exec')\n    tick()\nfinally:\n    for fd in reversed(fds):\n        os.close(fd)\n",
+  "limitsOfFinding": [
+    "This is a received-source review. No kernel close behavior, descriptor leak, or actual target failure was observed by N.",
+    "The code compiles the parent but executes it only after this finally completes; no successful GNU or native outcome is inferred from the source defect.",
+    "The existing whole source and both derivation chains are preserved. This finding does not modify the core, parent, installer, source set, policy or numerical gates."
+  ],
+  "correctionOwnership": {
+    "author": "C (/root/migration), assigned by Root after this concrete finding.",
+    "requiredSemantics": "Bound acquisition and registration as one masked ownership transition; preallocate emergency custody before acquisition; mark close uncertain before its sole attempt; retain uncertainty and continue independent certain cleanup; never transfer into parent execution after any failure.",
+    "focusedEvidence": "Only changed actual entry methods/call paths using a bounded received-source fake-I/O worker; reuse the reviewed scaffold and do not replay core/parent26 or shared64."
+  },
+  "authorActions": {
+    "GitAndReceivedSourceOnly": true,
+    "hostCalls": 0,
+    "PythonParsing": 0,
+    "children": 0,
+    "tests": 0
+  }
+}

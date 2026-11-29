@@ -1,0 +1,60 @@
+{
+  "schema": "pinkha-gnu7-run-action-executable-fd-custody-finding-v1",
+  "status": "CONCRETE_SOURCE_FINDING_SUPERVISOR_NOT_ADMITTED",
+  "subject": {
+    "gitBlob": "67cb17f04c4a716e8e9b33ee7ed8f1d981a7d369",
+    "bytes": 88386,
+    "sha256": "e02b1ee22a022606e384d305146865cd7de74ce419e6b7f9708cff722c46bc28"
+  },
+  "exactFunction": {
+    "gitBlob": "c907294888685c2909358f7bc8de38de421a8e51",
+    "bytes": 8265,
+    "sha256": "1ff1106237a785b8df218364804899a4741bc79d46b1aab1d03ab6038e24d618",
+    "source": "def run_action(spec, executable, inputs, kind=None):\n    global _total_original_output, _live_child, _child_launch_errors\n    check_time()\n    require(len(_attempts) < 34 and type(spec) is dict and\n            type(spec['argv']) is list and 1 <= len(spec['argv']) <= 64 and\n            all(type(x) is str and 0 < len(x) <= 4096 and '\\x00' not in x for x in spec['argv']),\n            'finite explicit action vector')\n    stdin = spec['stdinUTF8'].encode('utf-8')\n    require(len(stdin) <= 65536 and len(stdin) == spec['stdin']['bytes'] and\n            hashlib.sha256(stdin).hexdigest() == spec['stdin']['sha256'],\n            'exact fixed action stdin')\n    action_start = time.monotonic()\n    action_end = min(DEADLINE,action_start+5.0)\n    signal.setitimer(signal.ITIMER_REAL,max(.001,action_end-time.monotonic()))\n    row = {'sequence':len(_attempts),'label':spec['label'],'kind':kind or spec['kind'],\n           'argv':list(spec['argv']),'cwd':spec['cwd'],'stdin':dict(spec['stdin']),\n           'stdinWrittenBytes':0,'stdout':None,'stderr':None,'exitCode':None,\n           'pid':None,'processIdentity':None,'directReaped':False,'forcedCleanup':False,\n           'cleanupSignals':[],'cleanupErrors':[],'pipeEOF':{'stdout':False,'stderr':False},\n           'launchStarted':False,'launchReturnedHandle':False,'normalDirectCompletion':False,\n           'executable':as_pin(executable)}\n    _attempts.append(row)\n    out, err = bytearray(), bytearray()\n    process = None\n    identity = None\n    selector = None\n    execfd = None\n    original_error = None\n    try:\n        inputs.audit_preload_control()\n        enter_cwd(spec['cwd'],inputs)\n        temporary_empty()\n        execfd = inputs.open_executable(executable)\n        require(not os.get_inheritable(execfd),'fresh readonly executable starts CLOEXEC')\n        before_fds = self_fds()\n        require(set(before_fds) <= {0,1,2,execfd},'no unrelated supervisor handles at fork')\n        row['launchStarted'] = True\n        previous_mask = signal.pthread_sigmask(signal.SIG_BLOCK,{signal.SIGTERM,signal.SIGINT})\n        try:\n            process = subprocess.Popen(spec['argv'],executable='/proc/self/fd/%d'%execfd,\n                stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,\n                cwd=spec['cwd'],env=_environment,close_fds=True,pass_fds=(execfd,),\n                preexec_fn=lambda:child_limits(execfd),start_new_session=False)\n            _live_child = process\n            row['pid'] = process.pid\n            row['launchReturnedHandle'] = True\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK,previous_mask)\n        identity = cleanup_identity(process.pid)\n        require(identity['ppid'] == os.getpid() and\n                identity['pgid'] == identity['sid'] == os.getpgrp() and\n                identity['startTicks'] > 0,'actual unreaped direct child in sole f9 group')\n        row['processIdentity'] = identity\n        _known_children.append(dict(identity))\n        os.close(execfd)\n        execfd = None\n        selector = selectors.DefaultSelector()\n        for name,stream in (('stdout',process.stdout),('stderr',process.stderr)):\n            os.set_blocking(stream.fileno(),False)\n            selector.register(stream,selectors.EVENT_READ,name)\n        if stdin:\n            os.set_blocking(process.stdin.fileno(),False)\n            selector.register(process.stdin,selectors.EVENT_WRITE,'stdin')\n        else:\n            process.stdin.close()\n        while selector.get_map():\n            resource_check()\n            require(time.monotonic() < action_end,'five-second action and enclosing work deadline')\n            events = selector.select(min(.05,max(0.0,action_end-time.monotonic())))\n            for key,_mask in events:\n                check_time()\n                name, stream = key.data, key.fileobj\n                if name == 'stdin':\n                    at = row['stdinWrittenBytes']\n                    try:\n                        count = os.write(stream.fileno(),stdin[at:at+4096])\n                    except BlockingIOError:\n                        continue\n                    require(count > 0,'bounded stdin pipe progress')\n                    row['stdinWrittenBytes'] += count\n                    if row['stdinWrittenBytes'] == len(stdin):\n                        selector.unregister(stream)\n                        stream.close()\n                else:\n                    destination = out if name == 'stdout' else err\n                    remaining = min(MAX_ACTION_OUTPUT-len(destination),\n                                    MAX_ALL_ACTION_OUTPUT-_total_original_output-_retained_output_bytes)\n                    require(remaining > 0,'prospective pipe read/EOF allowance before syscall')\n                    try:\n                        data = os.read(stream.fileno(),min(65536,remaining))\n                    except BlockingIOError:\n                        continue\n                    if not data:\n                        row['pipeEOF'][name] = True\n                        selector.unregister(stream)\n                        stream.close()\n                    else:\n                        destination.extend(data)\n                        _total_original_output += len(data)\n                        require(len(destination) <= MAX_ACTION_OUTPUT and\n                                _total_original_output+_retained_output_bytes <= MAX_ALL_ACTION_OUTPUT,\n                                'actual original output counts within both caps')\n        require(row['stdinWrittenBytes'] == len(stdin) and all(row['pipeEOF'].values()),\n                'complete stdin and independent stdout/stderr EOF')\n        while os.waitid(os.P_PID,process.pid,os.WEXITED | os.WNOHANG | os.WNOWAIT) is None:\n            resource_check()\n            require(time.monotonic() < action_end,'direct action exit before both deadlines')\n            time.sleep(.01)\n        require(cleanup_identity(process.pid) == identity,'same unreaped child before normal reap')\n        remaining = min(action_end,DEADLINE)-time.monotonic()\n        require(remaining > 0,'bounded normal direct reap')\n        row['exitCode'] = process.wait(timeout=remaining)\n        row['directReaped'] = True\n        _live_child = None\n        require(row['exitCode'] == 0,'original GNU/loader action succeeded with exit zero')\n        require(time.monotonic() < action_end,'action complete inside five-second bound')\n        temporary_empty()\n        row['normalDirectCompletion'] = True\n    except BaseException as exc:\n        original_error = exc\n        row['error'] = {'type':type(exc).__name__,'message':str(exc)[:2048]}\n        if process is None and row['launchStarted']:\n            _child_launch_errors += 1\n            row['launchEffectUncertain'] = True\n    finally:\n        signal.setitimer(signal.ITIMER_REAL,max(.001,\n            (_final_deadline if original_error is not None else DEADLINE)-time.monotonic()))\n        if execfd is not None:\n            os.close(execfd)\n        if selector is not None:\n            selector.close()\n        if process is not None:\n            for stream in (process.stdin,process.stdout,process.stderr):\n                try:\n                    if stream is not None:\n                        stream.close()\n                except BaseException as exc:\n                    row['cleanupErrors'].append({'type':type(exc).__name__,'message':str(exc)[:512]})\n            if not row['directReaped']:\n                cleanup_direct(process,row,identity)\n            if row['directReaped']:\n                _live_child = None\n        for name,raw in (('stdout',out),('stderr',err)):\n            row[name] = {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),\n                         'base64':base64.b64encode(raw).decode('ascii')}\n        row['elapsedSeconds'] = time.monotonic()-action_start\n        row['retainedOriginalOutputComplete'] = all(row['pipeEOF'].values())\n    if original_error is not None:\n        raise original_error\n    require(row['directReaped'] and row['exitCode'] == 0 and not row['forcedCleanup'] and\n            not row['cleanupErrors'] and row['normalDirectCompletion'],\n            'complete normally reaped action only')\n    inputs.audit_preload_control()\n    return bytes(out),bytes(err),row\n\n"
+  },
+  "sites": {
+    "firstClose": [
+      998,
+      999
+    ],
+    "cleanup": [
+      1068,
+      1085
+    ]
+  },
+  "findings": [
+    {
+      "id": "ACTION-EXECUTABLE-CLOSE-RETRY",
+      "path": "After Popen succeeds, os.close(execfd) runs before execfd=None. If it raises, the except branch retains the same non-None execfd and the finally branch issues os.close(execfd) again.",
+      "implication": "A raw numeric executable descriptor whose first close result is uncertain receives another close syscall."
+    },
+    {
+      "id": "ACTION-CLEANUP-SHORT-CIRCUIT",
+      "path": "The executable close at the start of finally is not caught. If it raises, selector, pipe and direct-child cleanup statements below it do not run.",
+      "implication": "The local still-certain cleanup operations and result finalization are skipped. The outer unchanged f9 remains the final group owner, so a source fix must preserve that separate ownership and must not signal an uncertain unknown PID."
+    }
+  ],
+  "enclosingSafety": {
+    "outerF9": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+    "originalErrorPropagates": true,
+    "unresolvedLiveChildBlocksQualifiedSupervisor": true,
+    "noSuccessfulRuntimeBypassClaim": true,
+    "noActualKernelCloseObservation": true
+  },
+  "requiredMinimalCorrection": [
+    "Retain an explicit certain/uncertain executable descriptor state; mark before the sole close syscall.",
+    "Never retry a numeric FD after any ambiguous result, including immediate finally cleanup.",
+    "Attempt independent selector/pipe/direct-child cleanup despite executable-close failure, retaining all errors and forcing the original action to remain failed.",
+    "Keep actual action argv, environment, stdin, limits, child identity rules, no-old-PID rules and outer f9 ownership unchanged.",
+    "Propagate final supervisor bytes/SHA into both parent BOUNDARY_PIN and the embedded loader, then current parent/entry/installer tuples."
+  ],
+  "author": "N independent received-source review; C owns the assigned minimal implementation.",
+  "preservation": "Current67cb17 and both prior chains stay immutable.",
+  "focusedFaultScope": "Only the new actual entry methods and changed run_action cleanup paths, using one common bounded received-source fake-I/O worker. No core/parent26, shared64, accepted19, actual GNU or other-suite replay.",
+  "authorActivity": {
+    "hostCalls": 0,
+    "PythonParsing": 0,
+    "children": 0,
+    "tests": 0
+  }
+}
