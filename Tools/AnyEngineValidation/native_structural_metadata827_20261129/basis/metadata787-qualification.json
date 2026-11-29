@@ -1,0 +1,465 @@
+{
+  "schema": "pinkha-root-sdk787-complete-original-metadata-evidence-v1",
+  "status": "PASS_ACTUAL_GO_METADATA_ONLY_NO_TEST_ACCEPTANCE",
+  "repository": "davidpovarsky/anytype-swift",
+  "branch": "codex/chatgpt-wave15-w1-structural-metadata787-20261129",
+  "parentCommit": "55e1fe95bd976ac0313fc80abc9d7051aa91b4f6",
+  "parentTree": "fb0469d35da28b4915de1cef23382771711979e5",
+  "prefix": "Tools/AnyEngineValidation/native_structural_metadata787_20261129",
+  "originalSourcePublicationPreserved": true,
+  "actual": {
+    "acceptedTestsReplayed": false,
+    "commands": 2,
+    "commandsNormallyClosed": true,
+    "compilerToolClosureQualified": false,
+    "controlInputs": 7,
+    "currentController": {
+      "bytes": 42537,
+      "sha256": "9cee9275495f0128365e42d5970b1d2d5173029c96fe4f7c9c168af0ea5ded3b"
+    },
+    "dependencyBytesQualified": false,
+    "externalInputs": 2,
+    "freshPackageRecords": 14,
+    "futureSelectedChildren": 8,
+    "futureSelectedParents": 14,
+    "independentChecks": 80617,
+    "jobSeconds": 18.73,
+    "namespaceObservations": {
+      "allocatedBytes": 18866176,
+      "entries": 1788,
+      "includesFinalReceipts": true
+    },
+    "nativeSwiftAppleProjectionActivationAcceptance": false,
+    "originalInputs": 753,
+    "originalJob": "job_af24dc6d185b",
+    "originalsPreserved": true,
+    "reachableModuleCount": 70,
+    "reachablePackageCount": 596,
+    "resourceObservations": {
+      "MemAvailableBytes": 3334942720,
+      "developmentFreeBytes": 1684844544,
+      "rootFreeBytes": 1823694848
+    },
+    "retainedPackageRecords": 594,
+    "reusedDescriptionCount": 582,
+    "schema": "pinkha-sdk787-original-metadata-qualification-v1",
+    "sourcePacketSHA256": "f613d75b1da9c6131392c7b6654b0f9ede2cb196c55ec776f738cfb037a9ca9d",
+    "stagedBytes": 7223830,
+    "stagedInputs": 787,
+    "statistics": {
+      "maximumAllocatedBytes": 18866176,
+      "maximumEntries": 1788,
+      "maximumSampledGroupRSSBytes": 51281920
+    },
+    "status": "PASS_ORIGINAL_METADATA_ONLY",
+    "testMethodsExecuted": 0
+  },
+  "originalJob": {
+    "gitBlob": "c9698e4d7414d6b3fc973f3bc1e2e6f65ce111a2",
+    "bytes": 6839,
+    "sha256": "e313221cdcb022514d08d49d6eb4a020b71311f6d0437bfee3c2572364e2ea2d"
+  },
+  "originalStdout": {
+    "gitBlob": "a7fee8e001758d4339537d11e0ad93d9e50509f1",
+    "bytes": 5937,
+    "sha256": "0db4164e7b189a75eb73bc6215aea77533ceee0c067de9a6165cf6cca56aaf15"
+  },
+  "sourceInstallation": {
+    "gitBlob": "c748472732ed109728530a5a3cd97a90ade651ef",
+    "bytes": 2188,
+    "sha256": "79f033340a1e7a0f7f0a6f7f7680069a797fb13f645495e75e8377e4005f65eb"
+  },
+  "independentCapture": {
+    "source": {
+      "gitBlob": "3b276ce971ab624895ef93ecf049138b3aa93f83",
+      "bytes": 27837,
+      "sha256": "a986a082499ec6e82a4e1d4eba826b09501d8f41e9ff2e59277c2fe3e279d0b9"
+    },
+    "originalTool": {
+      "gitBlob": "918bdc87d81db5eb0a1a0ced89601fab1f5c5d80",
+      "bytes": 47115,
+      "sha256": "e73eb658ac62b2ee40da928f9855ed8edb1bb436a8873bebb26259b7322b922e"
+    },
+    "originalStdout": {
+      "gitBlob": "761948ac5dfaf3527e0ae1853b29e37c3fa60df6",
+      "bytes": 46534,
+      "sha256": "bc203839cfd958d305449f7336d3615a3da638b14546ccc2bdccf05641411815"
+    },
+    "durationSeconds": 0.31,
+    "checksBeforeArchive": 80617,
+    "wholeOperationChecks": 80666,
+    "compilerOrTestReplay": false
+  },
+  "originalArtifacts": [
+    {
+      "path": "result.json",
+      "bytes": 178382,
+      "sha256": "eb96928fd2d5f41a1e6123c0410bc521bdc997131eda85c8bb9e31c83ce49ea9",
+      "gitBlob": "7c4adc3d54a88066f8d8c33f1e87e7ab68d95f3b"
+    },
+    {
+      "path": "terminal-candidate.json",
+      "bytes": 1055,
+      "sha256": "86ef63fec2f6ee9eef35502d90977154119cc755b77149576e0c96d6649081ee",
+      "gitBlob": "06390ab09e2a26d1a5ead43c443073e82c745a22"
+    },
+    {
+      "path": "source-inputs-before.json",
+      "bytes": 721157,
+      "sha256": "11dec924e1b6e9c3b81a514d86cc3cf46c0ca49e37fdad8e76d7b904506e7d87",
+      "gitBlob": "eaa93f623ba900271ac7131a3c692e11f41ac476"
+    },
+    {
+      "path": "dependency-summary.json",
+      "bytes": 152581,
+      "sha256": "07d1e079f818ba63049bd2d61cc2ce839d6985e5a3e9423e3ef046d0ad306176",
+      "gitBlob": "49db93e41b554b9d7f41618f26d2b3b0cc506968"
+    },
+    {
+      "path": "commands/go-list-tests/started.json",
+      "bytes": 340,
+      "sha256": "f3cdbb988015be7669fbe0cb54031dc864cad5444a513aa94e0bdf52058e5436",
+      "gitBlob": "4ba3d2be4e4de18a4c6275b35b2326f999c756df"
+    },
+    {
+      "path": "commands/go-list-tests/result.json",
+      "bytes": 781,
+      "sha256": "377c6bf4bc08e9fcc74213f139da25bb6f9a162015643824ddcf020cdca6b237",
+      "gitBlob": "cc70d0da21427a44418566720a2381d3ea9a0a4c"
+    },
+    {
+      "path": "commands/go-list-tests/original.log",
+      "bytes": 164366,
+      "sha256": "65a6c9e416fd950e7765dbcd2b7d42fd875f4dfcf7d12bcf4c3a1cbaa7c36127",
+      "gitBlob": "fd35c2d36617304869930201c77339f9ef16ae52"
+    },
+    {
+      "path": "module-cache-view-tests-receipt.json",
+      "bytes": 4983,
+      "sha256": "b6758139f6d79c756b87b3901090806b8da1879c62ef14c409ce518550c13e83",
+      "gitBlob": "0878de45bcc17419e8532560f4bd991016902a5a"
+    },
+    {
+      "path": "commands/go-list-api/started.json",
+      "bytes": 338,
+      "sha256": "145fc6692d35bc859f794e8663dde850c03c59fedf28cdc8f90067e0f88f240c",
+      "gitBlob": "3980d6dab70b8a6b7bdde5cef7c757ec939fb642"
+    },
+    {
+      "path": "commands/go-list-api/result.json",
+      "bytes": 780,
+      "sha256": "9ca7ada49fbaf481bd5662800489f87bbbe0ef686befca412e133bd9a4f829f7",
+      "gitBlob": "5ede17fb0b17b6f3ed7858d284c42aadf0133337"
+    },
+    {
+      "path": "commands/go-list-api/original.log",
+      "bytes": 23894,
+      "sha256": "a4ef8977075ad78a482f6aad349a5ac1f83984b8e41cc9ce9215018e99601f2d",
+      "gitBlob": "bbcedacb04114d65eabcdaf1279b9793817300df"
+    },
+    {
+      "path": "module-cache-view-api-receipt.json",
+      "bytes": 4892,
+      "sha256": "4b02fe972c14a1203f60ea0ab1a7ef7f772c8484dc573555758b23fbf2527e14",
+      "gitBlob": "b190aebd227bca8fadd923269270cfe15f7b112d"
+    }
+  ],
+  "transport": {
+    "packedBytes": 216004,
+    "packedSHA256": "bc7cb939a7a38761411357283967c777a9f26eae951173d8c1eb6487a5c8ae32",
+    "uncompressedBytes": 1358817,
+    "uncompressedSHA256": "100f53f3d933594959b6b941c5de07e7e3b9330b061c07c3fc64410b34385bf2",
+    "completeChunks": 7,
+    "firstChunkSource": "retention1/capture.stdout.json",
+    "remainingOffsets": [
+      32768,
+      65536,
+      98304,
+      131072,
+      163840,
+      196608
+    ],
+    "allRawToolEnvelopesAndStdoutPreserved": true,
+    "missingChunkInitialError": "MCP internal error -32603 on one read-only request at98304; original error text retained. No successful first host result is asserted. Only this missing exact retained-file slice was read again.",
+    "independentV8WholeByteReassembly": true,
+    "zlibAdler32AndUncompressedSHA256Verified": true,
+    "all12OriginalWholeSizeSHA256AndGitBlobsVerified": true,
+    "originalNanosecondIdentities": "Preserved in complete raw original tool/stdout, manifest and artifact body strings. No rounded JavaScript metadata object is used as evidence.",
+    "hashHelper": {
+      "gitBlob": "5e5b24dfdc193b9051dbc0e2bae599cbc348a9f7",
+      "bytes": 3423,
+      "sha256": "52cabe40ccd5e5d4d3ba46de1f79e636bae94d25183da7c12027f27d27b171a5"
+    },
+    "analysisCorrection": "The first V8 caller supplied Uint8Array to the existing helper, whose binary hash API requires a plain array. Its mismatch stopped that analysis before acceptance. The caller was corrected with Array.from; no host action or producer rerun followed from this analysis error."
+  },
+  "acceptanceLimits": [
+    "Exactly two metadata queries,14 fresh records,596 reachable descriptions and70 modules.",
+    "Original compiler/module/Cgo/tool byte admission remains separate and not qualified by descriptions.",
+    "The14 parent/eight child component selection remains unrun; accepted reducer15 is never replayed.",
+    "No Native11/Swift4/C16/N64, cloud quota, migration-original156, current editor projection, Apple/app or release acceptance.",
+    "Original failed Native10, direct-lower failure and zero-write ordinary-copy source-install failure remain failures.",
+    "All original Native/Swift/storage/account/source/selector/finalization predicates remain unchanged."
+  ],
+  "resourceCoordination": {
+    "originalMetadataPeakNamespaceBytes": 18866176,
+    "originalMetadataMaximumSampledOwnedRSSBytes": 51281920,
+    "sourcePreparationAllocatedBytes": 1085440,
+    "laterCaptureRootFreeBytes": 1450217472,
+    "nativeAndCopyStillBelowTheirOriginalROOTFloors": true,
+    "noW1HeavyJobHeldAfterMetadataCompletion": true
+  },
+  "newFiles": [
+    {
+      "path": "preparation1/install_sources.py",
+      "gitBlob": "9f1b2e1ffc79143c456bfc0de5d5bbacaa5a58db",
+      "bytes": 1444425,
+      "sha256": "8568bbb172eed5c73bd075898bb63f9cde58b759827e247c597715bc6d3e2721"
+    },
+    {
+      "path": "preparation1/enter_metadata787.py",
+      "gitBlob": "73b11f10c067d7900566bc035f6130c5868b1af3",
+      "bytes": 8316,
+      "sha256": "e5263e8d93d375f740a14c88b899517f0dd9b544714c797793de7e2bd3565e1d"
+    },
+    {
+      "path": "preparation1/C-metadata-source-peer.json",
+      "gitBlob": "260caa982d547c3fab3d9452ad82e4da5edc1c02",
+      "bytes": 37405,
+      "sha256": "02972be0286030925d2302d9f5d880277d9e3fedbc39c1d0de490da0ac56f3f0"
+    },
+    {
+      "path": "preparation1/N-installer-peer.json",
+      "gitBlob": "8cc98b46a4d88cb8eec192a52dd3cf1ae49c55af",
+      "bytes": 3728,
+      "sha256": "20a5e330de3213d5ee650c4c8d27f4c22303f75001b518838f4f10924b86f0f5"
+    },
+    {
+      "path": "preparation1/N-entry-peer.json",
+      "gitBlob": "ad893127dbfa8fd9b1e2abeb90b7942e2446c44b",
+      "bytes": 3133,
+      "sha256": "ab6bdde099635c5567c7a3b6d0f1978ef5eba3a512e69d78fe5c847c4d8beed5"
+    },
+    {
+      "path": "preparation1/Root-source-installation-review.json",
+      "gitBlob": "49b1b4099ed9d4cfd8aa2e6d5098f0d50e1d608d",
+      "bytes": 6324,
+      "sha256": "08f665030d7154597305ca26d9f5a0fabb84141dd0e9b95ce27a3c836b37559a"
+    },
+    {
+      "path": "preparation1/installation.original-tool.json",
+      "gitBlob": "c748472732ed109728530a5a3cd97a90ade651ef",
+      "bytes": 2188,
+      "sha256": "79f033340a1e7a0f7f0a6f7f7680069a797fb13f645495e75e8377e4005f65eb"
+    },
+    {
+      "path": "preparation1/installation.stdout.json",
+      "gitBlob": "65317ae8b96c134f363dc2f3c6fcab3c1dca0146",
+      "bytes": 1717,
+      "sha256": "a01d573df6af11980a4a8633f94c5271d9c617c8017db953fc76fcc3c1805ae5"
+    },
+    {
+      "path": "actual1/dispatch.original-tool.json",
+      "gitBlob": "5452987d11a998678be276476a812148700560c6",
+      "bytes": 751,
+      "sha256": "d5372c89150cf181eb8350da37cbb260e806d496ce90a7005e2ed5a43e31f44e"
+    },
+    {
+      "path": "actual1/job.original-tool.json",
+      "gitBlob": "c9698e4d7414d6b3fc973f3bc1e2e6f65ce111a2",
+      "bytes": 6839,
+      "sha256": "e313221cdcb022514d08d49d6eb4a020b71311f6d0437bfee3c2572364e2ea2d"
+    },
+    {
+      "path": "actual1/job.stdout.json",
+      "gitBlob": "a7fee8e001758d4339537d11e0ad93d9e50509f1",
+      "bytes": 5937,
+      "sha256": "0db4164e7b189a75eb73bc6215aea77533ceee0c067de9a6165cf6cca56aaf15"
+    },
+    {
+      "path": "retention1/capture_originals.py",
+      "gitBlob": "3b276ce971ab624895ef93ecf049138b3aa93f83",
+      "bytes": 27837,
+      "sha256": "a986a082499ec6e82a4e1d4eba826b09501d8f41e9ff2e59277c2fe3e279d0b9"
+    },
+    {
+      "path": "retention1/read_transport_chunk.py",
+      "gitBlob": "0e61af34a57e98da52970b5d39c553a2b6f3499c",
+      "bytes": 50017,
+      "sha256": "0b52d55818d69e2f89e61c03b9a4001e5b3b8f874bf0a7efce2fdd60af84f071"
+    },
+    {
+      "path": "retention1/transport_codec.js",
+      "gitBlob": "548022b40ae0e70071933fb86878e07035962fb0",
+      "bytes": 5197,
+      "sha256": "5734a74545a1c2b1507d85911b516faf5e95dda0112d72cd9387b4c26f9b789e"
+    },
+    {
+      "path": "retention1/capture.original-tool.json",
+      "gitBlob": "918bdc87d81db5eb0a1a0ced89601fab1f5c5d80",
+      "bytes": 47115,
+      "sha256": "e73eb658ac62b2ee40da928f9855ed8edb1bb436a8873bebb26259b7322b922e"
+    },
+    {
+      "path": "retention1/capture.stdout.json",
+      "gitBlob": "761948ac5dfaf3527e0ae1853b29e37c3fa60df6",
+      "bytes": 46534,
+      "sha256": "bc203839cfd958d305449f7336d3615a3da638b14546ccc2bdccf05641411815"
+    },
+    {
+      "path": "retention1/manifest.json",
+      "gitBlob": "e4fab727607fba6c05d8d322c56acf635286ffb5",
+      "bytes": 8615,
+      "sha256": "84f0a3b6f2b6cc5a541296372619d476727e7a86824418ad44bc35e65786ff17"
+    },
+    {
+      "path": "retention1/chunks/98304.original-error.txt",
+      "gitBlob": "a5a317485c3b568c49b908b1a500355d741f7d3a",
+      "bytes": 130,
+      "sha256": "5cd8c7cc03ddf2c91b5e1937a64e6c5ebec4f9185d068a5aaa23f12b051dd8f3"
+    },
+    {
+      "path": "actual1/original/result.json",
+      "gitBlob": "7c4adc3d54a88066f8d8c33f1e87e7ab68d95f3b",
+      "bytes": 178382,
+      "sha256": "eb96928fd2d5f41a1e6123c0410bc521bdc997131eda85c8bb9e31c83ce49ea9"
+    },
+    {
+      "path": "actual1/original/terminal-candidate.json",
+      "gitBlob": "06390ab09e2a26d1a5ead43c443073e82c745a22",
+      "bytes": 1055,
+      "sha256": "86ef63fec2f6ee9eef35502d90977154119cc755b77149576e0c96d6649081ee"
+    },
+    {
+      "path": "actual1/original/source-inputs-before.json",
+      "gitBlob": "eaa93f623ba900271ac7131a3c692e11f41ac476",
+      "bytes": 721157,
+      "sha256": "11dec924e1b6e9c3b81a514d86cc3cf46c0ca49e37fdad8e76d7b904506e7d87"
+    },
+    {
+      "path": "actual1/original/dependency-summary.json",
+      "gitBlob": "49db93e41b554b9d7f41618f26d2b3b0cc506968",
+      "bytes": 152581,
+      "sha256": "07d1e079f818ba63049bd2d61cc2ce839d6985e5a3e9423e3ef046d0ad306176"
+    },
+    {
+      "path": "actual1/original/commands/go-list-tests/started.json",
+      "gitBlob": "4ba3d2be4e4de18a4c6275b35b2326f999c756df",
+      "bytes": 340,
+      "sha256": "f3cdbb988015be7669fbe0cb54031dc864cad5444a513aa94e0bdf52058e5436"
+    },
+    {
+      "path": "actual1/original/commands/go-list-tests/result.json",
+      "gitBlob": "cc70d0da21427a44418566720a2381d3ea9a0a4c",
+      "bytes": 781,
+      "sha256": "377c6bf4bc08e9fcc74213f139da25bb6f9a162015643824ddcf020cdca6b237"
+    },
+    {
+      "path": "actual1/original/commands/go-list-tests/original.log",
+      "gitBlob": "fd35c2d36617304869930201c77339f9ef16ae52",
+      "bytes": 164366,
+      "sha256": "65a6c9e416fd950e7765dbcd2b7d42fd875f4dfcf7d12bcf4c3a1cbaa7c36127"
+    },
+    {
+      "path": "actual1/original/module-cache-view-tests-receipt.json",
+      "gitBlob": "0878de45bcc17419e8532560f4bd991016902a5a",
+      "bytes": 4983,
+      "sha256": "b6758139f6d79c756b87b3901090806b8da1879c62ef14c409ce518550c13e83"
+    },
+    {
+      "path": "actual1/original/commands/go-list-api/started.json",
+      "gitBlob": "3980d6dab70b8a6b7bdde5cef7c757ec939fb642",
+      "bytes": 338,
+      "sha256": "145fc6692d35bc859f794e8663dde850c03c59fedf28cdc8f90067e0f88f240c"
+    },
+    {
+      "path": "actual1/original/commands/go-list-api/result.json",
+      "gitBlob": "5ede17fb0b17b6f3ed7858d284c42aadf0133337",
+      "bytes": 780,
+      "sha256": "9ca7ada49fbaf481bd5662800489f87bbbe0ef686befca412e133bd9a4f829f7"
+    },
+    {
+      "path": "actual1/original/commands/go-list-api/original.log",
+      "gitBlob": "bbcedacb04114d65eabcdaf1279b9793817300df",
+      "bytes": 23894,
+      "sha256": "a4ef8977075ad78a482f6aad349a5ac1f83984b8e41cc9ce9215018e99601f2d"
+    },
+    {
+      "path": "actual1/original/module-cache-view-api-receipt.json",
+      "gitBlob": "b190aebd227bca8fadd923269270cfe15f7b112d",
+      "bytes": 4892,
+      "sha256": "4b02fe972c14a1203f60ea0ab1a7ef7f772c8484dc573555758b23fbf2527e14"
+    },
+    {
+      "path": "retention1/chunks/32768.original-tool.json",
+      "gitBlob": "3f82dc49e0e9603ddeb67f935008dac9df8aaa35",
+      "bytes": 44513,
+      "sha256": "b475dd7b1384958478f1df7a5fcd4ff69794f8df30754265c638429e0cb1c085"
+    },
+    {
+      "path": "retention1/chunks/32768.stdout.json",
+      "gitBlob": "2afe61e3f8ce88fda7067f85dd8e06799aaf4f67",
+      "bytes": 44084,
+      "sha256": "545948dedbf3cab1d7e21d41e9352ca41618cd846fce8575361ba5ec9c4ef9ed"
+    },
+    {
+      "path": "retention1/chunks/65536.original-tool.json",
+      "gitBlob": "01f4bb4b0b8c01db23db6f74e597bb539c729b7e",
+      "bytes": 44513,
+      "sha256": "46ef91d2aefd46cca5c54e721d9d9478e25cb2057b5806544117a14c7a16c701"
+    },
+    {
+      "path": "retention1/chunks/65536.stdout.json",
+      "gitBlob": "a5f77da8c528286366d75b639353ffff4827b73a",
+      "bytes": 44084,
+      "sha256": "d42d185c97448a1956b63f6acad266f81f0e2b32f2cb66f62b43a717c9327cfc"
+    },
+    {
+      "path": "retention1/chunks/98304.original-tool.json",
+      "gitBlob": "9aa2f53339f4c95ed8a0c16b953d7681c1ec5269",
+      "bytes": 44513,
+      "sha256": "02e62dd5c50d01e3194416a3262589401b57c223cea13df28cf7317757ad7298"
+    },
+    {
+      "path": "retention1/chunks/98304.stdout.json",
+      "gitBlob": "f64015ad9e2c969379ef0f22ec8cc0ae1ef46db6",
+      "bytes": 44084,
+      "sha256": "1bcdbc4a9d350937d251b72f04e658eedb11507deb31f6914121ec771be7fa5f"
+    },
+    {
+      "path": "retention1/chunks/131072.original-tool.json",
+      "gitBlob": "3cf47bc51996f9ed7aed638fae2ec4dff9aa02e6",
+      "bytes": 44515,
+      "sha256": "8313ed1d4243bdafa07f535387fd8ae0c7669faad29ecc0ab67496b37423602b"
+    },
+    {
+      "path": "retention1/chunks/131072.stdout.json",
+      "gitBlob": "16ae44f33aa20ebaf7709076008763239b5c7c95",
+      "bytes": 44085,
+      "sha256": "100eee036140869fde561ede488de22b61546ce0fae16958d0071eaa84461238"
+    },
+    {
+      "path": "retention1/chunks/163840.original-tool.json",
+      "gitBlob": "31e9c717af96cb838da1e8564e25c56343f20f30",
+      "bytes": 44515,
+      "sha256": "17197d7d3b26b88ff7c551342de90eada9cf6d13694e3e656b225572ebb21fea"
+    },
+    {
+      "path": "retention1/chunks/163840.stdout.json",
+      "gitBlob": "c8a4646c4b3f5941d786d539869d8d63eb12d2f6",
+      "bytes": 44085,
+      "sha256": "2728acbaf35770d31f0de98ceeab4339146fe2237843926d5588ddc0be294a5f"
+    },
+    {
+      "path": "retention1/chunks/196608.original-tool.json",
+      "gitBlob": "69c56579f5972cfa2daf4154b861b32d4748d962",
+      "bytes": 37071,
+      "sha256": "12b457d4a0fdc59bfcb5540c0eeea4bb7c5aa1fde73f54908010c923b69aa018"
+    },
+    {
+      "path": "retention1/chunks/196608.stdout.json",
+      "gitBlob": "55804cb6c4542e590bf6423b2c1b85c773f68895",
+      "bytes": 35662,
+      "sha256": "d13593db4fb2c00238dbc91b9f180c7cd1edebd24e9153ab2fbab5da05f116b0"
+    }
+  ]
+}
