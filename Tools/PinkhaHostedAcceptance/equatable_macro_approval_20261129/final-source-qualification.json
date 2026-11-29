@@ -1,0 +1,148 @@
+{
+  "actualCheckoutAndApprovalJoin": {
+    "bytes": 2250,
+    "path": "/var/lib/pinkha-hosted-equatable-macro-approval-20261129-1/actual-checkout-approval-join.json",
+    "sha256": "d45ed528fe0f258fc39ab97cbe4b4b70d92dd44dce51eea67425713d1a4d6781"
+  },
+  "actualFailureLog": {
+    "bytes": 111880,
+    "exactRelevantLines": [
+      {
+        "line": 125,
+        "text": "ComputeTargetDependencyGraph"
+      },
+      {
+        "line": 126,
+        "text": "/Users/runner/work/_temp/pinkha-current-native-46238918040-1/app-derived/SourcePackages/checkouts/equatable/Package.swift:PACKAGE-TARGET:EquatableMacros: error: Macro \u201cEquatableMacros\u201d from package \u201cEquatable\u201d must be enabled before it can be used"
+      },
+      {
+        "line": 731,
+        "text": "        \u279c Explicit dependency on target 'EquatableMacros' in project 'Equatable'"
+      },
+      {
+        "line": 733,
+        "text": "        \u279c Explicit dependency on target 'EquatableMacros' in project 'Equatable'"
+      },
+      {
+        "line": 734,
+        "text": "    Target 'EquatableMacros' in project 'Equatable'"
+      },
+      {
+        "line": 1334,
+        "text": "\tComputeTargetDependencyGraph"
+      }
+    ],
+    "path": "/var/lib/pinkha-current-app-run-46238918040-20261129-1/originals/commands/app/original.log",
+    "sha256": "595c8caf65b10ca5d566dc03e16a55061b59d132a95d0c49dbd19e738f21aa4a"
+  },
+  "actualFailureResult": {
+    "bytes": 2274,
+    "path": "/var/lib/pinkha-current-app-run-46238918040-20261129-1/originals/commands/app/result.json",
+    "sha256": "f61370ab9a5c7cb484214c1e282e7cded19cf36bb405025d73e803e98ce7ab3a",
+    "value": {
+      "admissionFreeBytes": 39676878848,
+      "argv": [
+        "xcodebuild",
+        "build-for-testing",
+        "-project",
+        "/Users/runner/work/anytype-swift/anytype-swift/Anytype.xcodeproj",
+        "-scheme",
+        "Anytype",
+        "-configuration",
+        "Debug-Anytype",
+        "-destination",
+        "generic/platform=iOS Simulator",
+        "-derivedDataPath",
+        "/Users/runner/work/_temp/pinkha-current-native-46238918040-1/app-derived",
+        "-clonedSourcePackagesDirPath",
+        "/Users/runner/work/_temp/pinkha-current-native-46238918040-1/app-derived/SourcePackages",
+        "-resultBundlePath",
+        "/Users/runner/work/_temp/pinkha-current-native-46238918040-1/evidence/App.xcresult",
+        "-onlyUsePackageVersionsFromResolvedFile",
+        "-disableAutomaticPackageResolution",
+        "-jobs",
+        "2",
+        "OTHER_SWIFT_FLAGS=$(inherited) -D DEBUG -D PINKHA_DUAL_ENGINE_RUNTIME -D PINKHA_NATIVE_DERIVED -D PINKHA_NATIVE_T5_LOOKUP_V1 -D PINKHA_NATIVE_T2_AUTHORIZED_READ_V1 -D PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1",
+        "ENABLE_TESTABILITY=YES",
+        "ONLY_ACTIVE_ARCH=YES",
+        "ARCHS=arm64",
+        "SWIFT_OPTIMIZATION_LEVEL=-Onone",
+        "CODE_SIGN_IDENTITY=-",
+        "CODE_SIGNING_ALLOWED=YES",
+        "CODE_SIGNING_REQUIRED=YES",
+        "PROVISIONING_PROFILE_SPECIFIER="
+      ],
+      "cleanupErrors": [],
+      "controllerError": null,
+      "cwd": "/Users/runner/work/anytype-swift/anytype-swift",
+      "elapsedSeconds": 54.15811729200004,
+      "environment": {
+        "DEVELOPER_DIR": "/Applications/Xcode_27.app/Contents/Developer",
+        "PINKHA_ANY_NATIVE_ARTIFACT": "verified-unified-v1",
+        "PINKHA_NATIVE_T2_AUTHORIZED_READ_V1": "1"
+      },
+      "exitCode": 65,
+      "finishedAt": 1795938504.1620102,
+      "freeBytesAfter": 39718604800,
+      "logBytes": 111880,
+      "logSHA256": "595c8caf65b10ca5d566dc03e16a55061b59d132a95d0c49dbd19e738f21aa4a",
+      "minimumFreeBytes": 39636406272,
+      "name": "app",
+      "overallRemainingSecondsAtAdmission": 19881.741436165998,
+      "ownedGroupAbsent": true,
+      "pgid": 23155,
+      "phaseAllowanceBytes": 21474836480,
+      "pid": 23155,
+      "processExitReceiptSHA256": "4b82ef2dce8f4994c6198764c0042cc4605762cf75aad998c31573d2df324917",
+      "sourceCommit": "bd2e89c49ef5fa463e54324d9a9e24dd7254cd03",
+      "startedAt": 1795938450.003892,
+      "status": "FAIL",
+      "stopReason": null,
+      "termination": [],
+      "timeoutSeconds": 7200
+    }
+  },
+  "actualHostedSuccess": false,
+  "before": {
+    "bytes": 56744,
+    "path": "/var/lib/pinkha-hosted-equatable-macro-approval-20261129-1/before/build_current.py",
+    "sha256": "82ffc363b863e6d706420e4353e0a78f6702c6693a566df8dac3e54200f36382"
+  },
+  "closedStaticQualification": {
+    "bytes": 10382,
+    "path": "/var/lib/pinkha-hosted-equatable-macro-approval-20261129-1/source-qualification.json",
+    "sha256": "2c7ec5fa9f26d7943512a8ed114947a08d87245e2822fbd49bf9bfe8a9c4e4df"
+  },
+  "flagsTargetsNativeSDKLockResourceLifecycleLimitsChanged": false,
+  "fullSixOperationInverse": {
+    "bytes": 84889,
+    "path": "/var/lib/pinkha-hosted-equatable-macro-approval-20261129-1/full-source-inverse.json",
+    "sha256": "8a057f54c66006140fccecc8a50287b01d145d2daa9cf5c1b7b545a0716bdc8b"
+  },
+  "globalDefaultsChanged": false,
+  "globalMacroBypassAdded": false,
+  "originalAttempt": 1,
+  "originalFailedRun": 46238918040,
+  "originalModuleAssignmentsAndCommandASTsUnchanged": true,
+  "perMacroGate": "Exact Main56 pin and exact checked-out Package.swift are checked before absent-only creation or byte-exact reuse of the original147-byte approval. Existing different contents fail without overwrite. Rechecks after App and UI preserve the exact approval.",
+  "readerDiagnosticRetained": {
+    "bytes": 1261,
+    "path": "/var/lib/pinkha-hosted-equatable-macro-approval-20261129-1/primary/exact-missing-extracted-proof-read.original.json",
+    "sha256": "90306c58ebe3bc77809a1e1ec0ef284c9ad764cbb6f10197a5c548e14db1b8d2"
+  },
+  "rootOwnsPublicationAndNextCITrigger": true,
+  "schema": "pinkha-hosted-equatable-macro-final-source-qualification-v1",
+  "selectedController": {
+    "bytes": 63679,
+    "path": "/var/lib/pinkha-hosted-equatable-macro-approval-20261129-1/after/build_current.py",
+    "sha256": "ffbf2865466f8399cbafc66f880a89af0679e3a122f076edaf47c820e64f15d8"
+  },
+  "sourceExecuted": false,
+  "status": "PASS_SOURCE_ONLY_NO_SCOPED_BLOCKER",
+  "trustRecord": {
+    "fingerprint": "597c2bb34af0c51331eb3b5e705f942d8ee20daa",
+    "packageIdentity": "equatable",
+    "targetName": "EquatableMacros"
+  },
+  "unchangedOriginalDeclarations": 26
+}

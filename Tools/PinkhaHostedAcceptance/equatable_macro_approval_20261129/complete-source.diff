@@ -1,0 +1,160 @@
+--- before/build_current.py
++++ after/build_current.py
+@@ -15,6 +15,7 @@
+ import os
+ from pathlib import Path, PurePosixPath
+ import plistlib
++import pwd
+ import re
+ import shlex
+ import shutil
+@@ -830,6 +831,115 @@
+     return write(EVIDENCE / (label + "-compiler-input-originals.json"), result)
+ 
+ 
++def equatable_macro_approval(stage, original=None):
++    """Reuse only the owner's exact, commit-bound public macro approval."""
++    require(stage in ("before-app", "after-app", "after-ui"),
++            "Fixed Equatable macro approval stage required")
++    require((stage == "before-app") == (original is None),
++            "Initial approval and read-only rechecks must remain separate")
++    remaining("equatable-macro-approval:" + stage)
++    expected = {"fingerprint": "597c2bb34af0c51331eb3b5e705f942d8ee20daa",
++                "packageIdentity": "equatable", "targetName": "EquatableMacros"}
++    expected_pin = {"identity": "equatable", "kind": "remoteSourceControl",
++                    "location": "https://github.com/ordo-one/equatable",
++                    "state": {"revision": expected["fingerprint"], "version": "1.4.1"}}
++    lock_path = SOURCE / "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
++    lock_raw = read_regular(lock_path)
++    require(hashlib.sha256(lock_raw).hexdigest() == LOCK_SHA
++            and package_rows(lock_raw)["equatable"] == expected_pin,
++            "Only the exact original Equatable1.4.1 Main56 pin may be approved")
++    checkout_stage = "after-resolve" if stage == "before-app" else stage
++    checkout_path = EVIDENCE / ("main56-checkouts-" + checkout_stage + ".json")
++    checkout = json.loads(read_regular(checkout_path))["checkouts"]["equatable"]
++    checkout_root = physical(Path(checkout["path"]), directory=True)
++    require(checkout_root.parent == APP_DERIVED / "SourcePackages/checkouts"
++            and checkout["revision"] == expected["fingerprint"]
++            and checkout["packageRef"]["identity"] == "equatable"
++            and checkout["packageRef"]["location"] == expected_pin["location"],
++            "Actual resolved Equatable checkout or source location differs")
++    manifest = read_regular(checkout_root / "Package.swift")
++    require(hashlib.sha256(manifest).hexdigest() == "21f122fb50207cf54b2177b6fcf85841ad40371769ba0d6587828748cc8b60f3",
++            "Exact original manifest declaring EquatableMacros differs")
++    approval_raw = (json.dumps([expected], indent=2, sort_keys=True) + "\n").encode()
++    require(len(approval_raw) == 147 and hashlib.sha256(approval_raw).hexdigest()
++            == "7d1821befdef1327439a77047600813d40a3da350f4d1ab7cd6be01f1eebc39c",
++            "Whole previously approved public macro record differs")
++    home = physical(Path(pwd.getpwuid(os.getuid()).pw_dir), directory=True)
++    require(home == Path.home() and home.stat().st_uid == os.getuid(),
++            "Actual hosted runner's unchanged physical home required")
++    security = home / "Library/org.swift.swiftpm/security"
++    created = []
++    for directory in (home / "Library", home / "Library/org.swift.swiftpm", security):
++        if not os.path.lexists(directory):
++            require(stage == "before-app", "Approval parent disappeared after admission")
++            os.mkdir(directory, 0o700)
++            created.append(str(directory))
++        physical(directory, directory=True)
++        meta = directory.lstat()
++        require(meta.st_uid == os.getuid() and stat.S_IMODE(meta.st_mode) & 0o022 == 0,
++                "Per-user macro security parent ownership or permissions differ")
++    target = security / "macros.json"
++    existed = os.path.lexists(target)
++    prior = None
++    if existed:
++        raw = read_regular(target, 65536)
++        require(raw == approval_raw,
++                "Existing macro approvals differ; no approval is overwritten or broadened")
++        prior = {"path": str(target), "bytes": len(raw),
++                 "sha256": hashlib.sha256(raw).hexdigest()}
++    else:
++        require(stage == "before-app", "Previously admitted macro approval disappeared")
++        require(shutil.disk_usage(home).free >= FLOOR,
++                "Original live floor required for the bounded approval record")
++        physical(target)
++        fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
++        try:
++            view = memoryview(approval_raw)
++            while view:
++                remaining("equatable-macro-write")
++                written = os.write(fd, view)
++                require(written > 0, "Short macro approval write")
++                view = view[written:]
++            os.fsync(fd)
++        finally:
++            os.close(fd)
++        directory_fd = os.open(security, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
++        try:
++            os.fsync(directory_fd)
++        finally:
++            os.close(directory_fd)
++        raw = read_regular(target, 65536)
++        require(raw == approval_raw, "New macro approval readback differs")
++    meta = target.lstat()
++    require(stat.S_ISREG(meta.st_mode) and meta.st_uid == os.getuid()
++            and stat.S_IMODE(meta.st_mode) == 0o600 and meta.st_nlink == 1,
++            "One private physical macro approval file required")
++    approval = {"path": str(target), "bytes": len(raw),
++                "sha256": hashlib.sha256(raw).hexdigest()}
++    if original is not None:
++        require(approval == original["approval"] and json.loads(raw) == [expected]
++                and created == [], "Admitted per-macro approval changed during compilation")
++    proof = write(EVIDENCE / ("equatable-macro-approval-" + stage + ".json"), {
++        "schema": "pinkha-exact-equatable-macro-approval-v1",
++        "status": "EXACT_COMMIT_BOUND_APPROVAL_NOT_MACRO_VALIDATION_BYPASS",
++        "stage": stage, "sourceCommit": EXPECTED, "record": expected,
++        "originalApprovedMacFileSHA256": hashlib.sha256(approval_raw).hexdigest(),
++        "lock": file_ref(lock_path), "pin": expected_pin,
++        "actualCheckoutProof": file_ref(checkout_path), "actualCheckout": checkout,
++        "originalPackageManifest": file_ref(checkout_root / "Package.swift"),
++        "approval": approval, "approvalOriginalUTF8": raw.decode("utf-8"),
++        "approvalMetadata": {key: getattr(meta, key) for key in (
++            "st_dev", "st_ino", "st_size", "st_mode", "st_uid", "st_gid",
++            "st_nlink", "st_mtime_ns", "st_ctime_ns")},
++        "existingFileBefore": prior, "createdDirectories": created,
++        "createdApprovalFile": not existed, "otherApprovalRecords": 0,
++        "skipMacroValidationAdded": False, "globalDefaultsChanged": False,
++        "originalBuildFlagsChanged": False, "testsExecuted": 0,
++    })
++    remaining("equatable-macro-approval-complete:" + stage)
++    return {"approval": approval, "evidence": proof}
++
++
+ def main():
+     global SOURCE, ROOT, EVIDENCE, APP_DERIVED, ENV, EXPECTED, INITIAL_FREE, DEADLINE
+     DEADLINE = time.monotonic() + OVERALL_SECONDS
+@@ -913,6 +1023,7 @@
+                                     "-onlyUsePackageVersionsFromResolvedFile"], 1800, 5 * GIB)
+     verify_dependencies("after-resolve", expected_native, identity)
+     require(before == source_state("after-resolve"), "Source changed during frozen dependency resolution")
++    macro_approval = equatable_macro_approval("before-app")
+     settings = ["OTHER_SWIFT_FLAGS=" + FLAGS, "ENABLE_TESTABILITY=YES", "ONLY_ACTIVE_ARCH=YES",
+                 "ARCHS=arm64", "SWIFT_OPTIMIZATION_LEVEL=-Onone", "CODE_SIGN_IDENTITY=-",
+                 "CODE_SIGNING_ALLOWED=YES", "CODE_SIGNING_REQUIRED=YES", "PROVISIONING_PROFILE_SPECIFIER="]
+@@ -943,6 +1054,7 @@
+     native_compiler_originals = retain_actual_compiler_inputs(
+         "app", APP_DERIVED, SOURCE, membership["native"], before)
+     verify_dependencies("after-app", expected_native, identity)
++    macro_after_app = equatable_macro_approval("after-app", macro_approval)
+     require(before == source_state("after-app"), "Source changed during App compilation")
+     ui_source = ROOT / "ui-source"
+     ui_source.mkdir()
+@@ -992,6 +1104,7 @@
+             and generated_before["directories"] == generated_after["directories"]),
+         "testsExecuted": 0, "legacyWarmProducerSchemaClaimed": False})
+     verify_dependencies("after-ui", expected_native, identity)
++    macro_after_ui = equatable_macro_approval("after-ui", macro_approval)
+     require(before == source_state("after-ui"), "Source changed during UI compilation")
+     inventories = {}
+     for name in ("app-derived", "ui-derived"):
+@@ -1009,6 +1122,9 @@
+         "sdkMarkerSHA256": SDK_MARKER_SHA, "lockSHA256": LOCK_SHA,
+         "nativeIdentity": identity, "controllerSHA256": sha(Path(__file__)),
+         "commands": COMMANDS, "productsInventory": inventory_ref,
++        "equatableMacroApproval": {"beforeApp": macro_approval["evidence"],
++                                   "afterApp": macro_after_app["evidence"],
++                                   "afterUI": macro_after_ui["evidence"]},
+         "compilerInputRetention": {
+             "schema": "pinkha-hosted-runtime-compiler-originals-v1",
+             "sourceMembership": membership_record,
