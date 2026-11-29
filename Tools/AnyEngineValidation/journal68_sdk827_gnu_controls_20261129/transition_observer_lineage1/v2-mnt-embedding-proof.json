@@ -1,0 +1,121 @@
+{
+  "schema": "pinkha-gnu-transition-worker-current-mnt-embedding-and-composition-v1",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "current": {
+    "launcher": {
+      "gitBlob": "282e5c32b5b11dcd863f354bb5cd91e605fc51a9",
+      "bytes": 129199,
+      "sha256": "016efddd609955d7b27ca4a8ad7e90cdae1392194da543230dc4f20b52b3c8b3"
+    },
+    "bootstrap": {
+      "gitBlob": "0e6289aeecb0817cd670aa758fd4f367ec1b8a6d",
+      "bytes": 5447,
+      "sha256": "dee8fbd46957325142f9272d5219fd8cf9371b437be786ab1de0c9de2b3eff23"
+    },
+    "observer": {
+      "gitBlob": "be360e00cbd67bb69ef97c65eebad84f203e95b5",
+      "bytes": 73402,
+      "sha256": "1f3134617626ca960cdcf52fcf43e8c39af48786df26a8fe6a5125b26d70e44f"
+    },
+    "packet": {
+      "gitBlob": "edd7a8e1b92e06469ee510ac4e3e0733da33d576",
+      "bytes": 37816,
+      "sha256": "c8ddc4c9e3b813506df6ecbee113bac169adbc8f32a8bbaa10cf2e73e88c820b"
+    }
+  },
+  "preserved": {
+    "launcher": {
+      "gitBlob": "64db587aa7620976645ee01dfe61bc4e10d015a3",
+      "bytes": 127475,
+      "sha256": "3adf7b0cc918946bfdf2ffa0d75c0c588963c02933e45bd01e68629009f7be1c"
+    },
+    "bootstrap": {
+      "gitBlob": "9e453796b77587aec54a849cc24d8b44de33930c",
+      "bytes": 5447,
+      "sha256": "e0e289e13c00f2c7b8d7586b32ae8fdc99906d1ae6b20e68a7867b07710657ec"
+    },
+    "observer": {
+      "gitBlob": "18e5f8b1408128428875826cd7c9f9044cf9e94b",
+      "bytes": 72111,
+      "sha256": "4b880defd6f3027418ed99d3ced0a01d93f57e8dca0095acfaa22043017bf6c2"
+    },
+    "packet": {
+      "gitBlob": "add3a4a985b54e5e3b59c7cb9ea86cda8343cc31",
+      "bytes": 37605,
+      "sha256": "86d2bfbe69d02d3f5fa694a5701d7970ee87769b01d01c561a0d10152e71109b"
+    }
+  },
+  "immutableCurrentNamedWitness": {
+    "gitBlob": "45705714f92faf3a5aed3b3f3599157e4ca0323e",
+    "bytes": 2007,
+    "sha256": "4a1d54aad2136f118edfa680b4b4a2c18d90555c4abac915bfc9e67d48442c8e"
+  },
+  "proofs": {
+    "observerTenRules": {
+      "gitBlob": "d55f9da11b566e8efcb585a5dac3e99ee3715191",
+      "bytes": 107389,
+      "sha256": "2fe4ffb293d699bc563445a19d734ebc211514e1b9fa9394bfe25ed1023dcff5"
+    },
+    "workerSevenRules": {
+      "gitBlob": "3b87da3ffbd949acc773633926b8a46a3765b859",
+      "bytes": 210981,
+      "sha256": "ef02184e56a39bfc612cda5122c3d8260427f7fad35ed5892889cd6e725c1dc3"
+    },
+    "historicalLifecyclePeer": {
+      "gitBlob": "6d678c21860a01fd8744fad388f84a80eb3a90e7",
+      "bytes": 10180,
+      "sha256": "0d719fcc58c83a7a684ced90dca83208b326dd64a99b316d11b89b7548c98b13"
+    }
+  },
+  "exactChecks": {
+    "currentObserverBase64CompleteBytesSHA256Git": true,
+    "currentBootstrapLiteralWholeExact": true,
+    "currentSourcePacketBootstrapThreeFieldPins": true,
+    "allOriginalNamespacesUnchanged": true,
+    "onlyCurrentMntAtimeDataAdded": true,
+    "oldEtcCurrentTransitionExact": true,
+    "all50Files16Links77AliasesAndLimitsExact": true,
+    "noNanosecondIdentityConvertedToJSNumbers": true
+  },
+  "currentWorkerDefinitionMap": {
+    "completeDefinitions": 25,
+    "wholeUnchanged": [
+      "need",
+      "canonical",
+      "clock",
+      "work",
+      "alarm",
+      "arm",
+      "own_pipe",
+      "own_open",
+      "close_fd",
+      "current_identity",
+      "owned_identity",
+      "peek_exit",
+      "remember_identity",
+      "reap_ready",
+      "group_absence",
+      "child_setup",
+      "launch",
+      "read_pipe",
+      "pump",
+      "cleanup",
+      "unique_object",
+      "decode_one",
+      "original_stream",
+      "encoded_original_frame"
+    ],
+    "changed": [
+      {
+        "name": "qualify_frames",
+        "onlyChange": "required child observation schema v1 -> v2",
+        "inverseWholeExact": true
+      }
+    ]
+  },
+  "currentWorkerMainAndGlobalChanges": "Five exact current source/packet/bootstrap/embedded-source/embedded-bootstrap constant replacements only. The source-pin literal in the bootstrap changes once. No syscall/ownership/resource/pipeline/timeout/finalization code changes.",
+  "originalObservationScope": "Root's /mnt witness establishes only a current named ancestor equality, not final lifetime equality or cause. The current observer still performs its full exact lifetime checks under unchanged limits.",
+  "actualWorker": "NOT_RUN",
+  "runtimeAcceptance": false,
+  "GNUReuseAcceptance": false
+}

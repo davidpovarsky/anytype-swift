@@ -1,0 +1,24 @@
+{
+  "schema": "pinkha-gnu-transition-worker-frame-only-source-delta-v1",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "old": {
+    "gitBlob": "2caf53d96059c52d2a4b7ba2528830c675d7c7f6",
+    "bytes": 126661,
+    "sha256": "22e7e87485c724e456546b1939afec917f4710386ee6d015bed08af2f8fbd6e4"
+  },
+  "current": {
+    "gitBlob": "8d6d5c44f56b053333f7c05506c93eda5a93ea1f",
+    "bytes": 126764,
+    "sha256": "ee93b77abb513adb5a9d5679ad61fd678c9c422bf41a8197c552fe289513ad71"
+  },
+  "rules": [
+    {
+      "before": "wire = {\"schema\": \"pinkha-gnu-transition-worker-gzip-frame-v1\",\n        \"rawBytes\": len(raw), \"rawSHA256\": hashlib.sha256(raw).hexdigest(),\n        \"gzipBytes\": len(compressed), \"gzipSHA256\": hashlib.sha256(compressed).hexdigest(),\n        \"body\": base64.b64encode(compressed).decode(\"ascii\")}",
+      "after": "# The four-key envelope matches the already-retained received-byte decoder.\n# Its whole outer original and gzip CRC/ISIZE/raw SHA protect the transport;\n# a recipient may additionally compute the exact compressed SHA256.\nwire = {\"rawBytes\": len(raw), \"rawSHA256\": hashlib.sha256(raw).hexdigest(),\n        \"gzipBytes\": len(compressed),\n        \"body\": base64.b64encode(compressed).decode(\"ascii\")}",
+      "occurrences": 1
+    }
+  ],
+  "wholeReverseExact": true,
+  "wholeForwardExact": true,
+  "reason": "Reuse the exact existing four-key bounded received-frame decoding interface. The inner original streams, all worker/cap/lifecycle/input code and every child byte stay unchanged."
+}

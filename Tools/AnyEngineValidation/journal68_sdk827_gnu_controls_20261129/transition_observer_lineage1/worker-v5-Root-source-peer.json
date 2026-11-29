@@ -1,0 +1,167 @@
+{
+  "schema": "pinkha-w1-root-current-file-observer-source-review-v1",
+  "status": "SOURCE_REVIEW_CLOSED_ONE_CHANGED_CURRENT_FILE_NOT_GNU_OR_RUNTIME_ACCEPTANCE",
+  "current": {
+    "worker": {
+      "gitBlob": "55f10dc668b9300f833b5c73b6ef36f19d350de3",
+      "bytes": 162883,
+      "sha256": "235dd075dd0abb359cfea1eaf2480628e9eb3ff56d105c85c073d9c2ae3012a7"
+    },
+    "bootstrap": {
+      "gitBlob": "f74b6e5c3f37929dbd0b795e59aafe2332bbcd81",
+      "bytes": 5447,
+      "sha256": "71531a44ab61f20960e08ae9a8773c22461a6cf888dfdfb49add477e20ea1b6a"
+    },
+    "observer": {
+      "gitBlob": "6efe43d3766432818696b09322bde64ef20d9379",
+      "bytes": 98667,
+      "sha256": "4d5190da926f3d9425dfc82a34de0f6d2abb8db43eff40250d161a4e1844f7f7"
+    },
+    "packet": {
+      "gitBlob": "f93955ef22c9ff8c8064e02b5ea7ac49ff0d9bbd",
+      "bytes": 51713,
+      "sha256": "6dd3264f1827417810ff68dbdb20fee3a5dcdbdb2cdbe864dc1ad4c91557e3cd"
+    }
+  },
+  "originals": {
+    "diagnosticSource": {
+      "gitBlob": "fa18be8b58d8b5949fb4e1be0b7d79a6f248c0c0",
+      "bytes": 33237,
+      "sha256": "f0505a139703a1dc46d40f8ff33c6429ca8932e497c495d67bdd61153265e026"
+    },
+    "diagnosticTool": {
+      "gitBlob": "9c58111ec23f545b70a77895e1ad0a57f40e3d7c",
+      "bytes": 27913,
+      "sha256": "23f296d53bf9cede93a870ff5608437eba5a7448fb33f65c32981ffde7cb59f4"
+    },
+    "diagnosticStdout": {
+      "gitBlob": "4a76bbcc206a070139861f260e437710b6c60995",
+      "bytes": 24863,
+      "sha256": "f74f5227f8c4c31b6337ce031947668ef8081f974d750b052f67c40aacb181de"
+    },
+    "diagnosticQualification": {
+      "gitBlob": "9f7f02a1fa8fb7e60831a908c593621c7b81a361",
+      "bytes": 4346,
+      "sha256": "4985eb2d33963b6a86011fe04f40e351521fc1222a4280a1a592817dd81a197e"
+    }
+  },
+  "sourceJoins": {
+    "wholeForwardAndReverse": [
+      {
+        "label": "observer",
+        "rules": 11,
+        "forward": true,
+        "reverse": true
+      },
+      {
+        "label": "worker",
+        "rules": 6,
+        "forward": true,
+        "reverse": true
+      },
+      {
+        "label": "bootstrap",
+        "rules": 1,
+        "forward": true,
+        "reverse": true
+      }
+    ],
+    "wholePacketBase64": true,
+    "wholeObserverBase64": true,
+    "wholeBootstrapLiteral": true,
+    "original50RowsUnchanged": true,
+    "exactCurrent50RowsFromOriginalDiagnostic": true,
+    "all23Namespaces16Links77AliasesAndLimitsUnchanged": true,
+    "changedSourceRead": "Two metadata selectors now use separate exact current tuples; finite manifest validation hardcodes only the actual libpthread.a atime-only tuple and original8-byte hash. All full11 equality checks and current two-pass lifetime remain strict. Whole11-rule observer inverse and seven worker/bootstrap rules reviewed.",
+    "inheritedLifecycle": "Exact prior4676 and E6d678 lifecycle; every worker function unchanged except schema literal. Prior Root814a source review reused.",
+    "newLifetimeOrResourceMechanism": false
+  },
+  "actualDiagnostic": {
+    "returncode": 0,
+    "durationSeconds": 0.07,
+    "metadataFiles": 50,
+    "encounteredAncestors": 22,
+    "explicitCurrentFile": [
+      {
+        "bytes": 8,
+        "changedIndices": [
+          8
+        ],
+        "currentByteWitness": {
+          "beforeOpenAfterNamedFinalFull11Equal": true,
+          "bytes": 8,
+          "originalDiagnosticPin": {
+            "bytes": 24863,
+            "gitBlob": "4a76bbcc206a070139861f260e437710b6c60995",
+            "sha256": "f74f5227f8c4c31b6337ce031947668ef8081f974d750b052f67c40aacb181de"
+          },
+          "sha256": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5",
+          "wholeOriginalHashEqual": true
+        },
+        "currentExpectedMetadata11": [
+          "2049",
+          "102242",
+          "33188",
+          "0",
+          "0",
+          "1",
+          "8",
+          "8",
+          "1795959236624205326",
+          "1793899106000000000",
+          "1795391110165924956"
+        ],
+        "metadata11": [
+          "2049",
+          "102242",
+          "33188",
+          "0",
+          "0",
+          "1",
+          "8",
+          "8",
+          "1795837723641669500",
+          "1793899106000000000",
+          "1795391110165924956"
+        ],
+        "path": "/usr/lib/aarch64-linux-gnu/libpthread.a",
+        "roles": [
+          "link-metadata"
+        ],
+        "sha256": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5"
+      }
+    ],
+    "other49OriginalFull11Exact": true,
+    "actualWholePayloadBytes": 8,
+    "requestedIncludingEOF": 9,
+    "unchangedPayloadBytes": 0,
+    "allFDClosed": true,
+    "cleanupErrors": [],
+    "noChildrenOrTargetWrites": true,
+    "wholeOriginalOutputJoined": true
+  },
+  "reviewed": [
+    "Complete diagnostic body and original50 metadata rows including current/original byte witnesses",
+    "All eleven literal observer replacement rules; all seven worker/bootstrap rules, exact complete forward/reverse",
+    "Complete current packet; full original file rows and unchanged namespace/link/alias/control/limit fields",
+    "Strict current tuple validation plus the one separately rehashed original8-byte file witness"
+  ],
+  "bounds": {
+    "parentWall35": true,
+    "tool40": true,
+    "parentAS256MiB": true,
+    "parentRSS128MiB": true,
+    "workerOriginalAS128MiB": true,
+    "workerOriginalRSS64MiB": true,
+    "workerOriginalCPU3and4": true,
+    "workerFD32": true,
+    "workerFSIZE0": true,
+    "observerOnlyCachePayload50820": true
+  },
+  "next": "One exact Root-owned observation dispatch may proceed. Successful original tool exit, exact frames, child exit/reap/group absence/EOF, full current two passes and all original caps are still required. C cannot infer GNU completion from this source review.",
+  "priorFailurePreserved": true,
+  "cause": "NOT_ESTABLISHED",
+  "GNUActions": 0,
+  "originalNineteenReplayed": 0,
+  "runtimeAcceptance": false
+}

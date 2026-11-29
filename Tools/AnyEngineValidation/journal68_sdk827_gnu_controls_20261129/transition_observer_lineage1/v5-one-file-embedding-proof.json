@@ -1,0 +1,169 @@
+{
+  "schema": "pinkha-gnu4-one-current-file-worker-composition-v1",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "current": {
+    "launcher": {
+      "gitBlob": "55f10dc668b9300f833b5c73b6ef36f19d350de3",
+      "bytes": 162883,
+      "sha256": "235dd075dd0abb359cfea1eaf2480628e9eb3ff56d105c85c073d9c2ae3012a7"
+    },
+    "bootstrap": {
+      "gitBlob": "f74b6e5c3f37929dbd0b795e59aafe2332bbcd81",
+      "bytes": 5447,
+      "sha256": "71531a44ab61f20960e08ae9a8773c22461a6cf888dfdfb49add477e20ea1b6a"
+    },
+    "observer": {
+      "gitBlob": "6efe43d3766432818696b09322bde64ef20d9379",
+      "bytes": 98667,
+      "sha256": "4d5190da926f3d9425dfc82a34de0f6d2abb8db43eff40250d161a4e1844f7f7"
+    },
+    "packet": {
+      "gitBlob": "f93955ef22c9ff8c8064e02b5ea7ac49ff0d9bbd",
+      "bytes": 51713,
+      "sha256": "6dd3264f1827417810ff68dbdb20fee3a5dcdbdb2cdbe864dc1ad4c91557e3cd"
+    }
+  },
+  "exactInverse": {
+    "observerElevenRules": {
+      "gitBlob": "add4898da83408596d2ee2707dc87d05c57cee39",
+      "bytes": 131544,
+      "sha256": "12f7bced24c199b8c3b63e643aff0aaafb449c89ae77917b6cadd58a88b4fc35"
+    },
+    "workerSevenRules": {
+      "gitBlob": "2c77effddbc201b994124aa053d008b3957d1680",
+      "bytes": 257703,
+      "sha256": "f34283cac61b1335b32cfc9db5904468b2a65d2ad7b646aa45c60a2ede7833b8"
+    }
+  },
+  "actualFileDiagnosticQualification": {
+    "gitBlob": "9f7f02a1fa8fb7e60831a908c593621c7b81a361",
+    "bytes": 4346,
+    "sha256": "4985eb2d33963b6a86011fe04f40e351521fc1222a4280a1a592817dd81a197e"
+  },
+  "exactChecks": {
+    "wholeObserverBase64AndPins": true,
+    "wholeBootstrapLiteralAndPins": true,
+    "all50OriginalMetadataAndByteRowsPreserved": true,
+    "onlyOneExplicitCurrentFileAtime": true,
+    "wholeChanged8BytesOriginalSHAJoined": true,
+    "all23Namespaces16Links77AliasesLimitsAndCachePreloadExact": true,
+    "noNanosecondThroughJSNumber": true
+  },
+  "definitionMap": {
+    "workerWholeUnchanged": [
+      "need",
+      "canonical",
+      "clock",
+      "work",
+      "alarm",
+      "arm",
+      "own_pipe",
+      "own_open",
+      "close_fd",
+      "current_identity",
+      "owned_identity",
+      "peek_exit",
+      "remember_identity",
+      "reap_ready",
+      "group_absence",
+      "child_setup",
+      "launch",
+      "read_pipe",
+      "pump",
+      "cleanup",
+      "unique_object",
+      "decode_one",
+      "original_stream",
+      "encoded_original_frame"
+    ],
+    "workerOnlyChanged": "qualify_frames: schema-v4 -> schema-v5",
+    "observerWholeUnchanged": [
+      "need",
+      "tick",
+      "alarm",
+      "canonical",
+      "metadata",
+      "valid_metadata",
+      "normalized",
+      "own_open",
+      "close_one",
+      "close_trace",
+      "trace_exact",
+      "open_directory",
+      "directory_metadata",
+      "symlink_metadata",
+      "alias_metadata",
+      "observe_preload",
+      "metadata_pass"
+    ],
+    "observerChanged": [
+      "physical_file_metadata",
+      "fresh_cache_hash",
+      "load_manifest"
+    ],
+    "observerExplanation": "Two existing metadata lookups select separately pinned currentExpectedMetadata11; no syscall or equality check is relaxed. load_manifest joins the exact one-file atime/8-byte original SHA/current diagnostic tuple. Terminal globals expose that retained original/current evidence."
+  },
+  "exactChangedFile": {
+    "bytes": 8,
+    "changedIndices": [
+      8
+    ],
+    "currentByteWitness": {
+      "beforeOpenAfterNamedFinalFull11Equal": true,
+      "bytes": 8,
+      "originalDiagnosticPin": {
+        "bytes": 24863,
+        "gitBlob": "4a76bbcc206a070139861f260e437710b6c60995",
+        "sha256": "f74f5227f8c4c31b6337ce031947668ef8081f974d750b052f67c40aacb181de"
+      },
+      "sha256": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5",
+      "wholeOriginalHashEqual": true
+    },
+    "currentExpectedMetadata11": [
+      "2049",
+      "102242",
+      "33188",
+      "0",
+      "0",
+      "1",
+      "8",
+      "8",
+      "1795959236624205326",
+      "1793899106000000000",
+      "1795391110165924956"
+    ],
+    "metadata11": [
+      "2049",
+      "102242",
+      "33188",
+      "0",
+      "0",
+      "1",
+      "8",
+      "8",
+      "1795837723641669500",
+      "1793899106000000000",
+      "1795391110165924956"
+    ],
+    "path": "/usr/lib/aarch64-linux-gnu/libpthread.a",
+    "roles": [
+      "link-metadata"
+    ],
+    "sha256": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5"
+  },
+  "predecessorPeers": {
+    "E": {
+      "gitBlob": "6d678c21860a01fd8744fad388f84a80eb3a90e7",
+      "bytes": 10180,
+      "sha256": "0d719fcc58c83a7a684ced90dca83208b326dd64a99b316d11b89b7548c98b13"
+    },
+    "Root": {
+      "gitBlob": "814a52f5c4496b757f4f0a71398c936d3e863da2",
+      "bytes": 4580,
+      "sha256": "a5b112f510154350ad747794bdcb366d0fa7414bd5939cccdf08ec490c515c2f"
+    }
+  },
+  "actualCurrentWorker": "NOT_RUN",
+  "GNUActions": 0,
+  "originalNineteenReplay": 0
+}

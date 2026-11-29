@@ -1,0 +1,269 @@
+{
+  "schema": "pinkha-gnu4-fixed16-symlink-diagnostic-original-qualification-v1",
+  "status": "ACTUAL_FIXED16_LINK_OBSERVATION_QUALIFIED_NOT_GNU_REUSE_OR_RUNTIME",
+  "source": {
+    "gitBlob": "daaea69c755a1c9d2ea1198ee1737929435053b4",
+    "bytes": 12452,
+    "sha256": "0a5f597efc71bf255fe016c75af959ed80d383d3f71275d5597e665c7af46844"
+  },
+  "originalTool": {
+    "gitBlob": "38a8383fcfcb2acab9178cea0420c6810600a674",
+    "bytes": 16961,
+    "sha256": "5707ff7104e58f842ea19bcd3d02312234ba9af13235b0d7b7bc642b194fb1c2"
+  },
+  "originalStdout": {
+    "gitBlob": "a543d065fa54b6309a996523774cea4d2f60efee",
+    "bytes": 14527,
+    "sha256": "6bfa0b92488b21049f1b7f6cfce0e0a0e3c67b97c893b66d3ee73fc9a6c534ce"
+  },
+  "basis": {
+    "originalPacket": {
+      "gitBlob": "9e7a612a670161b182f800426b565a7eb123c2c3",
+      "bytes": 38220,
+      "sha256": "3b4b9a5d25a8a03d7646b072b65d308cd62fce8925491f7b77c4261b5f25c76e"
+    },
+    "failedWorkerSource": {
+      "gitBlob": "ac5e7ac5e84c7b7bfef74c1ff871c33d9f7080ce",
+      "bytes": 132323,
+      "sha256": "92d44318b4c1be75361de36926f61707f13560168b49c1ff7f3965b93d4b329a"
+    },
+    "originalFailedWorkerTool": {
+      "gitBlob": "518ba51636d318d279d9d26f3b4ee08559812f3e",
+      "bytes": 6167,
+      "sha256": "1a25e268cf56180c15067d626a3fb12674adeb5de550cca5e5646f8d76c58e45"
+    },
+    "originalFailedChildStdout": {
+      "gitBlob": "21da57e5c69657fad0e305b35dcfa35283e38c32",
+      "bytes": 3389,
+      "sha256": "c619c12ce8a8ebba183abe34f3cee8685459892d7c502933d60168da387c9a80"
+    }
+  },
+  "actual": {
+    "returncode": 0,
+    "durationSeconds": 0.04,
+    "status": "FIXED16_CURRENT_LINK_METADATA_OBSERVED_NO_REUSE_GRANT",
+    "exactLeaves": 16,
+    "readlinkCalls": 16,
+    "operations": 449,
+    "peakOwnedFDs": 5,
+    "payloadBytes": 0,
+    "children": 0,
+    "targetWrites": 0,
+    "directoryNamesEnumerated": 0,
+    "xattrReads": 0,
+    "explicitMetadataMutationCalls": 0,
+    "allOwnedDescriptorsClosed": true,
+    "cleanupErrors": [],
+    "completeFinalMetadataPass": true
+  },
+  "joins": {
+    "originalToolOutputIsExactOriginalStdout": true,
+    "all16OriginalRowsAndTargetsMatchPinnedPacket": true,
+    "allOriginalNonAtimeFieldsExact": true,
+    "allNamedBeforeDescriptorAndAfterReadChecksPassed": true,
+    "allPostReadToFinalFull11Exact": true,
+    "allFiveAncestorsEqualCurrentFourTransitionPacket": true,
+    "nanosecondMetadataAlwaysDecimalStrings": true,
+    "wholeOriginalSourceToolStdoutReadback": true
+  },
+  "measuredTransitions": [
+    {
+      "path": "/usr/lib/aarch64-linux-gnu/libisl.so.23",
+      "originalMetadata11": [
+        "2049",
+        "102269",
+        "41471",
+        "0",
+        "0",
+        "1",
+        "16",
+        "0",
+        "1795838902989511696",
+        "1727872850000000000",
+        "1795391110372926177"
+      ],
+      "currentBeforeMetadata11": [
+        "2049",
+        "102269",
+        "41471",
+        "0",
+        "0",
+        "1",
+        "16",
+        "0",
+        "1795961075918079713",
+        "1727872850000000000",
+        "1795391110372926177"
+      ],
+      "currentAfterReadMetadata11": [
+        "2049",
+        "102269",
+        "41471",
+        "0",
+        "0",
+        "1",
+        "16",
+        "0",
+        "1795961075918079713",
+        "1727872850000000000",
+        "1795391110372926177"
+      ],
+      "currentFinalMetadata11": [
+        "2049",
+        "102269",
+        "41471",
+        "0",
+        "0",
+        "1",
+        "16",
+        "0",
+        "1795961075918079713",
+        "1727872850000000000",
+        "1795391110372926177"
+      ],
+      "originalToBeforeChangedIndices": [
+        8
+      ],
+      "beforeToAfterReadChangedIndices": [],
+      "targetBase64": "bGliaXNsLnNvLjIzLjMuMA==",
+      "postReadToFinalFull11Exact": true
+    },
+    {
+      "path": "/usr/lib/aarch64-linux-gnu/libmpc.so.3",
+      "originalMetadata11": [
+        "2049",
+        "102275",
+        "41471",
+        "0",
+        "0",
+        "1",
+        "15",
+        "0",
+        "1795838902995511731",
+        "1727872851000000000",
+        "1795391110466926732"
+      ],
+      "currentBeforeMetadata11": [
+        "2049",
+        "102275",
+        "41471",
+        "0",
+        "0",
+        "1",
+        "15",
+        "0",
+        "1795838902995511731",
+        "1727872851000000000",
+        "1795391110466926732"
+      ],
+      "currentAfterReadMetadata11": [
+        "2049",
+        "102275",
+        "41471",
+        "0",
+        "0",
+        "1",
+        "15",
+        "0",
+        "1795961338342630564",
+        "1727872851000000000",
+        "1795391110466926732"
+      ],
+      "currentFinalMetadata11": [
+        "2049",
+        "102275",
+        "41471",
+        "0",
+        "0",
+        "1",
+        "15",
+        "0",
+        "1795961338342630564",
+        "1727872851000000000",
+        "1795391110466926732"
+      ],
+      "originalToBeforeChangedIndices": [],
+      "beforeToAfterReadChangedIndices": [
+        8
+      ],
+      "targetBase64": "bGlibXBjLnNvLjMuMy4x",
+      "postReadToFinalFull11Exact": true
+    },
+    {
+      "path": "/usr/lib/aarch64-linux-gnu/libresolv.so",
+      "originalMetadata11": [
+        "2049",
+        "102258",
+        "41471",
+        "0",
+        "0",
+        "1",
+        "14",
+        "0",
+        "1795838903330513683",
+        "1793899106000000000",
+        "1795391110165924956"
+      ],
+      "currentBeforeMetadata11": [
+        "2049",
+        "102258",
+        "41471",
+        "0",
+        "0",
+        "1",
+        "14",
+        "0",
+        "1795838903330513683",
+        "1793899106000000000",
+        "1795391110165924956"
+      ],
+      "currentAfterReadMetadata11": [
+        "2049",
+        "102258",
+        "41471",
+        "0",
+        "0",
+        "1",
+        "14",
+        "0",
+        "1795961338342630564",
+        "1793899106000000000",
+        "1795391110165924956"
+      ],
+      "currentFinalMetadata11": [
+        "2049",
+        "102258",
+        "41471",
+        "0",
+        "0",
+        "1",
+        "14",
+        "0",
+        "1795961338342630564",
+        "1793899106000000000",
+        "1795391110165924956"
+      ],
+      "originalToBeforeChangedIndices": [],
+      "beforeToAfterReadChangedIndices": [
+        8
+      ],
+      "targetBase64": "bGlicmVzb2x2LnNvLjI=",
+      "postReadToFinalFull11Exact": true
+    }
+  ],
+  "otherThirteenLinksOriginalFull11Exact": true,
+  "interpretation": {
+    "libisl": "Its atime already differed at this diagnostic's before observation. The preceding worker recorded an after-read refusal but did not retain its actual failing after-read tuple; neither source substitutes this later value for that unavailable row.",
+    "libmpcAndLibresolv": "Their before rows equal the old originals and after-read rows differ only at index8; the same rows remain exact at the later final metadata pass. This proves the ordered observations, not exclusive causal attribution to a particular access.",
+    "cause": "NOT_ESTABLISHED_BY_TIMING",
+    "currentInputAcceptance": "A future exact observer must use an explicitly reviewed current-link successor and still pass every full11 before/after/final check. These timestamps are not a generic exception.",
+    "historicalRows": "All original rows and failed results remain immutable.",
+    "limits": "This distinct ten-second metadata/readlink diagnostic uses AS64MiB/CPU2–3/FD32/FSIZE0/4096operations/32KiB stdout, matching the finite diagnostic scope. It neither modifies nor grants the actual observer's original64MiB RUSAGE_SELF gate."
+  },
+  "prohibitions": {
+    "noFurtherDiagnosticOrWorkerFromThisResult": true,
+    "noGNUActionOrNineteenReplay": true,
+    "noRuntimeAcceptance": true,
+    "noFilesystemConfigurationInventoryClaim": true
+  }
+}

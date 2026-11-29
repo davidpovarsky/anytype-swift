@@ -1,0 +1,122 @@
+{
+  "schema": "pinkha-gnu-transition-provider-self-rss-original-observation-qualification-v1",
+  "status": "QUALIFIED_SELF_ONLY_DIAGNOSTIC_NOT_OBSERVER_OR_GNU_ACCEPTANCE",
+  "authority": "Root explicitly delegated one exact default-provider python3 script_run with outer15; no further host activity is included.",
+  "source": {
+    "gitBlob": "47883f074fb035d46632be3256965e0d1ec1ebfd",
+    "bytes": 5551,
+    "sha256": "8570e3fbe5fcad704b76c67a881be054121a2dc3eb3ec71d3ebc65e5935e82a1"
+  },
+  "originalTool": {
+    "gitBlob": "19c373d3bafaf6491c5d5744f8f581d6cc2de8b3",
+    "bytes": 4542,
+    "sha256": "79f7ae604de39f4b1c3107528be7dc7297b8bc525ebd6cbe222ca142b9fb988b"
+  },
+  "originalStdout": {
+    "gitBlob": "fb8e8f65e73c461b6248ff96d01ba154aac380e4",
+    "bytes": 3915,
+    "sha256": "baf3aebc4a379f65b89aebee49362f8bfc2d26254eeae06f2d61a261e66639c3"
+  },
+  "originalInvocation": {
+    "link_id": "link_6b037fa8537081919acb0c7a2cb11e3e",
+    "host_id": "host_299cf75f6b338ecd",
+    "interpreter": "python3",
+    "filename": "provider_self_rss_diagnostic.py",
+    "timeoutSeconds": 15,
+    "background": false,
+    "cleanup": true,
+    "noEnvArgsCwdSudoOverride": true
+  },
+  "actual": {
+    "returncode": 0,
+    "durationSeconds": 0.04,
+    "ok": true,
+    "pid": 310230,
+    "python": {
+      "dontWriteBytecode": true,
+      "executable": "/usr/bin/python3",
+      "isolated": 0,
+      "noSite": 0,
+      "version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+    },
+    "observationStatus": "SELF_RUSAGE_AND_CURRENT_MM_STATUS_OBSERVED_NOT_ADMISSION",
+    "rows": [
+      {
+        "pid": 310230,
+        "rusageSelfAfterMaxRSSBytes": 74424320,
+        "rusageSelfAfterMaxRSSKiB": 72680,
+        "rusageSelfBeforeMaxRSSBytes": 74424320,
+        "rusageSelfBeforeMaxRSSKiB": 72680,
+        "sample": 1,
+        "status": {
+          "PPid": 2286072,
+          "Pid": 310230,
+          "Tgid": 310230,
+          "Threads": 1,
+          "VmHWMBytes": 14495744,
+          "VmRSSBytes": 14495744
+        },
+        "wholeStatusBytes": 1149,
+        "wholeStatusSHA256": "19398e79974f02ff8b1ca0bb17358da2990e20c4f6f886297e924483ae112f13"
+      },
+      {
+        "pid": 310230,
+        "rusageSelfAfterMaxRSSBytes": 74424320,
+        "rusageSelfAfterMaxRSSKiB": 72680,
+        "rusageSelfBeforeMaxRSSBytes": 74424320,
+        "rusageSelfBeforeMaxRSSKiB": 72680,
+        "sample": 2,
+        "status": {
+          "PPid": 2286072,
+          "Pid": 310230,
+          "Tgid": 310230,
+          "Threads": 1,
+          "VmHWMBytes": 14569472,
+          "VmRSSBytes": 14569472
+        },
+        "wholeStatusBytes": 1149,
+        "wholeStatusSHA256": "15af302309f3e334bd4ccbcb80c26c1f9ca4628d661424f0f694cc3e8b1d8ebf"
+      }
+    ],
+    "allOwnedDescriptorsClosed": true,
+    "cleanupErrors": [],
+    "children": 0,
+    "targetWrites": 0,
+    "projectOrConfigurationReads": 0
+  },
+  "exactChecks": {
+    "originalToolSavedBeforeDecoding": true,
+    "wholeToolAndStdoutReadback": true,
+    "toolOutputExactlyStdout": true,
+    "eachStatusRawUTF8ByteCountAndSHA256": true,
+    "twoSamePIDReadings": true,
+    "zeroProjectConfigPayloadOrMutation": true
+  },
+  "interpretation": [
+    "Actual RUSAGE_SELF lifetime maximum is 74,424,320 bytes in both samples; it exceeds the unchanged 67,108,864-byte observer gate.",
+    "The two current-mm /proc status VmRSS and VmHWM pairs are 14,495,744 and 14,569,472 bytes. The diagnostic establishes this difference, not which prior phase or operation produced the lifetime peak.",
+    "Both earlier observer executions refused at their first RUSAGE_SELF check before manifest passes or cache payload reads. Their original failed outcomes remain failed.",
+    "A separately owned new worker is a proposed topology change. It must actually satisfy the same original observer RUSAGE_SELF limit; no counter reset, metric substitution, source edit or aggregate GNU reuse is qualified."
+  ],
+  "unchangedObserver": {
+    "gitBlob": "18e5f8b1408128428875826cd7c9f9044cf9e94b",
+    "bytes": 72111,
+    "sha256": "4b880defd6f3027418ed99d3ced0a01d93f57e8dca0095acfaa22043017bf6c2"
+  },
+  "limits": {
+    "diagnosticSeconds": 5,
+    "cpuSoftSeconds": 2,
+    "cpuHardSeconds": 3,
+    "addressSpaceBytes": 268435456,
+    "fdLimit": 16,
+    "fileSizeBytes": 0,
+    "coreBytes": 0,
+    "statusBytesEach": 32768,
+    "stdoutBytes": 98304
+  },
+  "noGNUOrOriginal19Replay": true,
+  "observerAccepted": false,
+  "journalEvents": "68 NOT_RUN",
+  "runtimeAcceptance": false,
+  "futureWork": "Freeze and independently review one bounded isolated child/pipe/identity launcher; Root owns any eventual dispatch."
+}

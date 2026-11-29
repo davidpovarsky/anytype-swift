@@ -1,0 +1,152 @@
+{
+  "schema": "pinkha-root-four-current-namespace-transition-worker-source-qualification-v1",
+  "status": "SOURCE_QUALIFIED_ONE_BOUNDED_OBSERVATION_NOT_REUSE_OR_RUNTIME_ACCEPTANCE",
+  "current": {
+    "worker": {
+      "gitBlob": "ac5e7ac5e84c7b7bfef74c1ff871c33d9f7080ce",
+      "bytes": 132323,
+      "sha256": "92d44318b4c1be75361de36926f61707f13560168b49c1ff7f3965b93d4b329a"
+    },
+    "bootstrap": {
+      "gitBlob": "e9d713f91ded15b40f3571997fc0af780c8acd99",
+      "bytes": 5447,
+      "sha256": "856af9e42b737ed075d74c0adea29f134f5624f79b093128f8cf745bd17430d6"
+    },
+    "observer": {
+      "gitBlob": "d54e08f12da437c8410d0bd97098a848c47bc64a",
+      "bytes": 75745,
+      "sha256": "a86633bc7562ca8dca8bfb43f85cad81bf509cda7605b1ba228311c1506bab21"
+    },
+    "packet": {
+      "gitBlob": "9e7a612a670161b182f800426b565a7eb123c2c3",
+      "bytes": 38220,
+      "sha256": "3b4b9a5d25a8a03d7646b072b65d308cd62fce8925491f7b77c4261b5f25c76e"
+    }
+  },
+  "predecessorRootReview": {
+    "gitBlob": "33710b8bb9b8a9aee18ae399c232d5632310779c",
+    "bytes": 3151,
+    "sha256": "46ca4781eb89400d0813abc359cbd5783cec825636ffdea20c55effd1058d457"
+  },
+  "historicalLifecyclePeer": {
+    "gitBlob": "6d678c21860a01fd8744fad388f84a80eb3a90e7",
+    "bytes": 10180,
+    "sha256": "0d719fcc58c83a7a684ced90dca83208b326dd64a99b316d11b89b7548c98b13"
+  },
+  "exactWholeJoins": [
+    {
+      "name": "observer11",
+      "rules": 11,
+      "wholeForwardAndReverse": true
+    },
+    {
+      "name": "worker6",
+      "rules": 6,
+      "wholeForwardAndReverse": true
+    },
+    {
+      "name": "bootstrap1",
+      "rules": 1,
+      "wholeForwardAndReverse": true
+    },
+    {
+      "name": "wholeAll3Embeddings",
+      "equal": true
+    }
+  ],
+  "changedObserverSemanticRulesWholeRead": true,
+  "allWorkerLifecycleAndBootstrapLogicUnchanged": true,
+  "actualDiagnostic": {
+    "original": {
+      "gitBlob": "36b27a010379b5a8152af5035b82ebce0ad70664",
+      "bytes": 10248,
+      "sha256": "57b0c4d1c5bcabf696b5ad08146925cb8800f5165ea6f0b0e058466604d2a1ef"
+    },
+    "stdout": {
+      "gitBlob": "e89c63a8f127979931ac6793c47e2e856f6bdc41",
+      "bytes": 8665,
+      "sha256": "f4242dea711d38ab295b71069bc7da3b48f0137e0d6389443d0b694b939a5686"
+    },
+    "seconds": 0.07,
+    "exitCode": 0,
+    "rows": 23,
+    "originalExpectedRowsAllExact": true,
+    "allCurrentFull11AndChangedIndicesEqualPacket": true,
+    "rowsDiscoveryOpenFinalExact": true
+  },
+  "packetChangesOnly": [
+    "current expected metadata for /etc atime and the two library-directory atimes",
+    "unchanged namespace count21to19",
+    "schema version2to3",
+    "exact current diagnostic and qualification pins",
+    "explicit no namespace cause claim"
+  ],
+  "fourTransitions": [
+    {
+      "path": "/etc",
+      "indices": [
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "path": "/mnt",
+      "indices": [
+        8
+      ]
+    },
+    {
+      "path": "/usr/lib",
+      "indices": [
+        8
+      ]
+    },
+    {
+      "path": "/usr/lib/aarch64-linux-gnu",
+      "indices": [
+        8
+      ]
+    }
+  ],
+  "allOtherPacketFieldsExact": true,
+  "other19NamespacesFull11Exact": true,
+  "noTimestampExemption": true,
+  "cause": "NOT_OBSERVED",
+  "limitsUnchanged": {
+    "parentWorkSeconds": 27,
+    "parentTotalSeconds": 35,
+    "outer40": true,
+    "childIngressSeconds": 5,
+    "observerSeconds": 20,
+    "childASBytes": 134217728,
+    "childRUSAGEMaxRSSBytes": 67108864,
+    "childCPU": [
+      3,
+      4
+    ],
+    "FD": 32,
+    "FSIZE": 0,
+    "CORE": 0,
+    "cachePayload": 50820
+  },
+  "precedingActualFailure": {
+    "original": {
+      "name": "original",
+      "gitBlob": "e436fb5403ea665058c18dae82b0e3438ead25ca",
+      "bytes": 5549,
+      "sha256": "2f67e697b39d28b501c0025b5d998db1acc27596b4e8c0906e9ca1b1907c4763"
+    },
+    "duration": 0.1,
+    "exitCode": 1,
+    "reason": "current /etc identity mismatch before first pass",
+    "originalChildMaxRSSBytes": 17108992,
+    "payloadBytes": 0,
+    "passes": 0,
+    "allClosureComplete": true,
+    "status": "FAIL_UNCHANGED"
+  },
+  "scope": "Fresh bounded observation of current declared metadata/cache/preload only; no GNU, old19 replay, journal68, Native56 or runtime acceptance. The prior full source/lifecycle review is reused through exact whole inverse, not weakened.",
+  "priorCompilerWindow": "job_277169a14465 terminalPASS6.91s, all3ownedgroupsabsent before this dispatch",
+  "actual": "NOT_RUN_AT_FREEZE"
+}

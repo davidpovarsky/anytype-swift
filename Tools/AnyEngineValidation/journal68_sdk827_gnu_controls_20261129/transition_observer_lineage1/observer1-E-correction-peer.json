@@ -1,0 +1,70 @@
+{
+  "schema": "pinkha-e-gnu4-transition-observer-correction-peer-v1",
+  "status": "SOURCE_CLEAR_FOR_THE_TWO_REPORTED_FINDINGS_ONLY",
+  "sources": {
+    "predecessor": {
+      "gitBlob": "a5dca134990b76f69068635b750804f8c205f98f",
+      "bytes": 71061,
+      "sha256": "986ab27c73ea165d2f5695ad339e958ea5d117f54be2bd27778e7b48ebeef539"
+    },
+    "successor": {
+      "gitBlob": "18e5f8b1408128428875826cd7c9f9044cf9e94b",
+      "bytes": 72111,
+      "sha256": "4b880defd6f3027418ed99d3ced0a01d93f57e8dca0095acfaa22043017bf6c2"
+    },
+    "inverse": {
+      "gitBlob": "d255b2ed3989c1882f5d7494fc2dc70c22c5891a",
+      "bytes": 5170,
+      "sha256": "2a111c647ceeb969b00d1466726bf19e822bd9edaa034620206cc6f1af31420e"
+    },
+    "preservedFinding": {
+      "gitBlob": "a38f08b9fdd0b9963f68f8b5b552d74b61352306",
+      "bytes": 4722,
+      "sha256": "5254fe16a1949883ea839c8e1bfb9255329e722375d105894fb0874eb7f0feaa"
+    },
+    "unchangedPacket": {
+      "gitBlob": "add3a4a985b54e5e3b59c7cb9ea86cda8343cc31",
+      "bytes": 37605,
+      "sha256": "86d2bfbe69d02d3f5fa694a5701d7970ee87769b01d01c561a0d10152e71109b"
+    }
+  },
+  "method": {
+    "wholeBodiesHashAndGitJoined": true,
+    "independentForwardAndReverseLiteralApplication": true,
+    "ruleCount": 3,
+    "totalOccurrences": 3,
+    "wholeForwardEqualsSuccessor": true,
+    "wholeInverseEqualsOriginal": true,
+    "changedFunctionsAndCompleteFinalReportingContextRead": true,
+    "noPythonParseImportOrExecution": true,
+    "noHostAction": true
+  },
+  "findings": [
+    {
+      "original": "SIGALRM could interrupt descriptor acquisition before registration, or closure before ledger removal.",
+      "closure": "Both exact acquisition/registration and close/removal windows now mask only SIGALRM with pthread_sigmask and restore the prior mask in finally. The original absolute timer remains armed. A pending alarm delivered on restoration sees the completed descriptor ledger update; the existing outer cleanup still owns every registered descriptor.",
+      "scope": "Source closure of the reported asynchronous ownership window; no claim of runtime signal-injection verification."
+    },
+    {
+      "original": "The unconditional final tick repeated a failed RSS or operation-count predicate and could suppress a caught FAIL frame.",
+      "closure": "A successful result still performs the original pre-write check and mandatory post-flush check. The pre-write success check is now caught and converted to a bounded FAIL frame. FAIL-only emission does not repeat the failed RSS/operation gate; it checks the unchanged absolute deadline before and after output, retains all original hard limits and the armed timer, and exits1. A post-flush success-path refusal remains a nonzero original process outcome and cannot be accepted from stdout alone.",
+      "scope": "No RSS threshold, operation count, output cap, wall deadline, CPU, AS, descriptor or filesystem limit is raised."
+    }
+  ],
+  "unchanged": {
+    "allBytesOutsideThreeExactSubstitutions": true,
+    "packetBytes": true,
+    "full11AndNOFOLLOWNOATIMEPaths": true,
+    "finite50Files23Namespaces16Symlinks77Aliases": true,
+    "cachePayload50820BytesOnly": true,
+    "preloadLstatCurrentAbsenceOnly": true,
+    "noHistoricalPreloadOrCompleteConfigurationInventoryClaim": true,
+    "noChildTargetWriteOrDirectoryEnumeration": true
+  },
+  "originalOutcomeRequirement": "A later source invocation can qualify only with its actual original successful provider outcome and complete bounded output; this source peer does not supply that outcome.",
+  "limits": [
+    "The prior a38f finding and a5dca predecessor remain immutable.",
+    "The broader data/lifecycle review and actual dispatch belong to Root; no duplicate aggregate clearance is claimed.",
+    "No GNU reuse, compiler, test, native56 or runtime acceptance follows."
+  ]
+}

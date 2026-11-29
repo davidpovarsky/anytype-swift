@@ -1,0 +1,292 @@
+{
+  "schema": "pinkha-gnu-transition-one-fresh-worker-contract-v1",
+  "status": "FROZEN_SOURCE_ONLY_NOT_RUN_ROOT_REVIEW_AND_DISPATCH_PENDING",
+  "purpose": "Permit one real new observer process to be assessed under its unchanged lifetime RUSAGE_SELF maximum, after two same-process first-tick failures. This is a distinct ownership topology and not an automatic same-job retry.",
+  "current": {
+    "launcher": {
+      "gitBlob": "64db587aa7620976645ee01dfe61bc4e10d015a3",
+      "bytes": 127475,
+      "sha256": "3adf7b0cc918946bfdf2ffa0d75c0c588963c02933e45bd01e68629009f7be1c"
+    },
+    "isolatedBootstrap": {
+      "gitBlob": "9e453796b77587aec54a849cc24d8b44de33930c",
+      "bytes": 5447,
+      "sha256": "e0e289e13c00f2c7b8d7586b32ae8fdc99906d1ae6b20e68a7867b07710657ec"
+    },
+    "unchangedObserver": {
+      "gitBlob": "18e5f8b1408128428875826cd7c9f9044cf9e94b",
+      "bytes": 72111,
+      "sha256": "4b880defd6f3027418ed99d3ced0a01d93f57e8dca0095acfaa22043017bf6c2"
+    },
+    "unchangedInputPacket": {
+      "gitBlob": "add3a4a985b54e5e3b59c7cb9ea86cda8343cc31",
+      "bytes": 37605,
+      "sha256": "86d2bfbe69d02d3f5fa694a5701d7970ee87769b01d01c561a0d10152e71109b"
+    },
+    "embeddingProof": {
+      "gitBlob": "46574036004f08c1d2dbd17b6319bfef1830171f",
+      "bytes": 5269,
+      "sha256": "c20408f852e8e1bc9e383875dabb472132492ea6e285432608fa01351236702a"
+    }
+  },
+  "authorization": {
+    "owner": "Root",
+    "sourceAuthor": "C",
+    "scopedPeerOwner": "E",
+    "eventualInvocation": {
+      "service": "SentinelX sentinel_script_run",
+      "link_id": "link_6b037fa8537081919acb0c7a2cb11e3e",
+      "host_id": "host_299cf75f6b338ecd",
+      "interpreter": "python3",
+      "filename": "gnu4_transition_exact_worker1.py",
+      "timeoutSeconds": 40,
+      "background": false,
+      "cleanup": true
+    },
+    "exactSourceRequired": true,
+    "noAutomaticRetries": true,
+    "noCDispatchFromThisFreeze": true
+  },
+  "preservedActuals": {
+    "firstDefaultProviderFailure": {
+      "originalTool": {
+        "gitBlob": "9efa4dbe1af2f2fa40685d51ca7bfed89e591a9e",
+        "bytes": 1312,
+        "sha256": "cb31954a87f341bf15dd9955252062b094ace4cb81fc6b1569dac1be1a915fd9"
+      },
+      "originalStdout": {
+        "gitBlob": "5e424db03866d274ba89404dbde6b01f67c9626c",
+        "bytes": 813,
+        "sha256": "82b9fce7a12a0d3281e5169b41a5ebba000fd11f5459ca58ac05d253276c329d"
+      },
+      "actualReturncode": 1,
+      "durationSeconds": 0.06,
+      "observerPayloadBytes": 0,
+      "completedPasses": 0
+    },
+    "distinctSamePIDIsolatedFailure": {
+      "originalTool": {
+        "gitBlob": "742071230cdeeabc2732abcf6656a812934ac5e1",
+        "bytes": 1344,
+        "sha256": "9518c064cb45daab10412ff18c33eacf0d96304b931793d11df1a1f9ecef5aa6"
+      },
+      "originalStdout": {
+        "gitBlob": "3cef80c3798a4dd8889e4b32de73e343afcc24c2",
+        "bytes": 813,
+        "sha256": "36bea54033286d0285e05339ad8ca15bc233939a0419c87f7122a96acf808b8f"
+      },
+      "actualReturncode": 1,
+      "durationSeconds": 0.05,
+      "observerPayloadBytes": 0,
+      "completedPasses": 0
+    },
+    "actualSelfOnlyDiagnostic": {
+      "qualification": {
+        "gitBlob": "0ae8dac5c2f3a6b97b1e0a5b6fb0b8c7557c076f",
+        "bytes": 4632,
+        "sha256": "04df64caf680403dc0d8b1f6415c9651924eba4f3f9c78a9b743af09c93b8976"
+      },
+      "source": {
+        "gitBlob": "47883f074fb035d46632be3256965e0d1ec1ebfd",
+        "bytes": 5551,
+        "sha256": "8570e3fbe5fcad704b76c67a881be054121a2dc3eb3ec71d3ebc65e5935e82a1"
+      },
+      "originalTool": {
+        "gitBlob": "19c373d3bafaf6491c5d5744f8f581d6cc2de8b3",
+        "bytes": 4542,
+        "sha256": "79f7ae604de39f4b1c3107528be7dc7297b8bc525ebd6cbe222ca142b9fb988b"
+      },
+      "originalStdout": {
+        "gitBlob": "fb8e8f65e73c461b6248ff96d01ba154aac380e4",
+        "bytes": 3915,
+        "sha256": "baf3aebc4a379f65b89aebee49362f8bfc2d26254eeae06f2d61a261e66639c3"
+      },
+      "actualReturncode": 0,
+      "durationSeconds": 0.04,
+      "lifetimeRusageMaxRSSBytes": 74424320,
+      "currentMMRSSAndHWMBytes": [
+        14495744,
+        14569472
+      ]
+    },
+    "interpretation": "The actual lifetime/current-mm discrepancy is established. Attribution to a particular earlier provider/site/exec phase is not established. A new child is required to satisfy the real original counter; no low value is assumed or assigned."
+  },
+  "topology": {
+    "parent": "Provider Python process, using its own separately reported lifetime counter and supervision limits.",
+    "child": "Exactly one explicit os.fork followed by one os.execve of /usr/bin/python3 -I -S -B; no Popen preexec callback, shell or f9 file logger.",
+    "sourceIngress": "Parent and child independently require exact 72,111 bytes, SHA256 and Git blob SHA1 of 18e5. Child consumes those bytes and one EOF from its stdin pipe, compiles them without writing bytecode, and executes them in a new __main__ namespace. No observer function/global is replaced.",
+    "pipes": {
+      "sourceInput": 1,
+      "originalStdout": 1,
+      "originalStderr": 1,
+      "separateBootstrapReceipt": 1
+    },
+    "bootstrap": "One source-pinned receipt reports actual PID/PPID/PGID/SID, isolated flags, original hard limits and real initial/pre-observer RUSAGE_SELF maxima. Receipt fd is closed before observer execution.",
+    "descriptorBoundary": "Child setup closes the finite numeric descriptor range, then its bounded self-only /proc/<own-pid>/fd number census requires only 0,1,2 before executing the observer. No descriptor target, other process directory or project file is read by this census.",
+    "cwd": "Child /; parent unchanged.",
+    "environment": {
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "TZ": "UTC",
+      "HOME": "If present, copied verbatim from the parent under a 4,096-character/NUL bound; never printed or repurposed."
+    },
+    "noNewWorkerDescendants": "The exact observer and bootstrap have no child invocation. Actual final process-group absence is still mandatory; the parent never assumes closure solely from this source fact."
+  },
+  "resources": {
+    "parent": {
+      "addressSpaceBytes": 268435456,
+      "sampledLifetimeRSSBytes": 134217728,
+      "cpuSoftSeconds": 6,
+      "cpuHardSeconds": 8,
+      "descriptors": 32,
+      "peakOwnedDescriptorLedgerCap": 16,
+      "fileSizeBytes": 0,
+      "coreBytes": 0,
+      "workSeconds": 27,
+      "totalSeconds": 35,
+      "outerToolSeconds": 40
+    },
+    "worker": {
+      "addressSpaceBytes": 134217728,
+      "sampledLifetimeRSSBytes": 67108864,
+      "cpuSoftSeconds": 3,
+      "cpuHardSeconds": 4,
+      "descriptors": 32,
+      "fileSizeBytes": 0,
+      "coreBytes": 0,
+      "sourceIngressSeconds": 5,
+      "originalObserverSeconds": 20,
+      "wholeWorkerSeconds": 25
+    },
+    "distinction": "The parent policy is new and governs only ownership/transport. Every original observer limit remains byte-for-byte unchanged, including the RUSAGE_SELF metric. wait4 additionally records and checks the actual child's lifetime maximum.",
+    "timers": "All phase deadlines are absolute. Parent work and child completion end before the 35-second total. At most five bounded seconds are used for cleanup inside that total; terminal output remains under the same absolute total alarm. Original observer installs its unchanged 20-second alarm.",
+    "originalObserverScope": {
+      "operationCap": 20000,
+      "sourceCachePayloadBytes": 50820,
+      "sourceCacheProspectiveReadIncludingEOF": 50821,
+      "completeFixedMetadataPasses": 2,
+      "files": 50,
+      "namespaces": 23,
+      "symlinks": 16,
+      "logicalAliases": 77,
+      "preloadAbsenceChecks": 2,
+      "newPayloadFiles": 1
+    }
+  },
+  "ownership": {
+    "launch": "Signals are masked only around owned descriptor acquisition/registration, close/removal and fork/result registration. PID is stored before signals are unmasked.",
+    "observe": "Only the directly forked numeric PID is read through no-follow /proc and numeric PID directory descriptors. Each stat read is bounded to 8,193 requested bytes and at most 8,192 data bytes.",
+    "unreaped": "waitid(WNOWAIT) preserves the positive child identity. PID, PPID, process group, session and decimal-string startTicks are checked; the normal session/group leader must equal the actual new PID.",
+    "reap": "A ready direct exit is confirmed before the single nonblocking wait4 reap; registration is signal-masked. Actual wait status, exit code and child rusage are retained.",
+    "signals": "Only an unreaped positively identified direct child may receive cleanup signals. A confirmed new owned group may receive TERM/KILL while its leader identity is still present. An unestablished session permits only the positively owned direct PID, never the parent's group.",
+    "afterReap": "Only signal-zero absence checking occurs. No signal is delivered to a possibly reused PID/group after reap. Any surviving/uncertifiable group makes the parent FAIL.",
+    "completeness": "Exactly one fork, exact stdin completion, each pipe EOF, normal direct exit0, direct reap, group absence and zero cleanup errors/forced cleanup are jointly required for success."
+  },
+  "explicitReadsAndEffects": {
+    "launcherAdditionalReads": "Own/direct-child proc identity, the worker's self-only FD-number census and owned pipes. The original observer remains responsible for its fixed metadata/50,820-byte cache read. Standard Python runtime loading is not claimed as a hermetic I/O inventory.",
+    "targetFileWrites": 0,
+    "archiveOrCopyWrites": 0,
+    "cacheMutations": 0,
+    "projectOrCompilerActions": 0,
+    "GNUActions": 0,
+    "originalNineteenReplayed": 0,
+    "targetDirectoryEnumeration": 0,
+    "sourceTransportNote": "Sentinel's normal temporary script transport is separate from target artifact writes; no custom installation or target output directory is created by this source."
+  },
+  "output": {
+    "originalStreams": {
+      "stdoutDataBytes": 98304,
+      "stderrDataBytes": 8192,
+      "bootstrapDataBytes": 4096,
+      "eachTerminalEOFProbeBytes": 1
+    },
+    "originalPreservation": "Each complete child stdout/stderr/bootstrap byte string is retained as exact base64 plus byte count and SHA256. The observer stdout is never JSON-roundtripped to substitute for those original bytes.",
+    "innerParentRawMaxBytes": 196608,
+    "outerWireMaxBytes": 98304,
+    "outerEnvelopeKeys": [
+      "body",
+      "rawBytes",
+      "rawSHA256",
+      "gzipBytes"
+    ],
+    "compression": "gzip level9, mtime0; recipient verifies complete gzip CRC/ISIZE, exact raw count/hash, and may compute compressed SHA256 from the retained original outer bytes. Existing <=4MiB received-only decoder suffices for this smaller declared raw cap.",
+    "overflow": "A complete-frame overflow emits a bounded explicit FAIL with completeOriginalFramesRetained=false. It cannot qualify custody, the observer, GNU reuse or runtime. No cap is enlarged and no unchanged observer retry is automatic.",
+    "failure": "Caught child/parent resource or ownership refusals retain their original frames when bounded and complete. The failed resource predicate is not re-executed solely to emit the bounded FAIL. Any post-flush failure still forces original parent exit1."
+  },
+  "qualifiedOutcome": {
+    "parentStatus": "EXACT_CHILD_OBSERVATION_COMPLETE_NOT_GNU_REUSE_OR_RUNTIME_ACCEPTANCE",
+    "childStatus": "FIXED_CURRENT_TRANSITION_OBSERVED_NOT_REUSE_OR_RUNTIME_ACCEPTANCE",
+    "requires": [
+      "The original outer script_run result itself is complete/nontruncated and exit0, with exact frozen launcher source.",
+      "Whole original output frame is retained before decoding; all compressed/raw/original child byte pins and CRC/ISIZE join.",
+      "Actual one-child PID/new group/normal exit/reap/group absence joins and original stdout/stderr/bootstrap EOF are complete.",
+      "Actual child wait4 lifetime maximum is at most64MiB and unchanged observer's own original exit0 follows its post-flush check.",
+      "The child canonical status/packet/two passes/50,820-byte cache read/all-FD closure and no-child/no-target-write fields match the unchanged observer.",
+      "Parent's distinct RSS/deadline checks pass through terminal encoding and final stdout flush."
+    ],
+    "doesNotQualify": [
+      "old19 GNU actions as a new successful aggregate",
+      "a GNU continuation attempt",
+      "complete filesystem loader configuration inventory",
+      "historical preload absence",
+      "journal68 execution",
+      "Native11/C16/native56 runtime"
+    ]
+  },
+  "originalExpectationsImmutable": {
+    "etc": "Old and specifically diagnosed fresh /etc namespaces remain separate in the unchanged packet. No further timestamp or expected-identity substitution is allowed.",
+    "bytes": "Any unchanged input mismatch in the real worker remains a genuine failed observation, even if the new process's RSS is small.",
+    "source": {
+      "gitBlob": "97b7dc3d6fc75979e87f601c4ab465eb07ac32a4",
+      "bytes": 15005,
+      "sha256": "195e3dc99b1eac6c14707e56e493ca493fea4a66927eebb2f79c41885dd126aa"
+    },
+    "correctionPeer": {
+      "gitBlob": "7857b2d64d46b1091f3564985b740f80609d9767",
+      "bytes": 3853,
+      "sha256": "d991a46c183f3fd44e57e95fb7e60ff3bfe08d4a05fa91c79882d8e66e62c7e8"
+    }
+  },
+  "preservedSourceDrafts": [
+    {
+      "role": "first complete launcher",
+      "pin": {
+        "gitBlob": "2caf53d96059c52d2a4b7ba2528830c675d7c7f6",
+        "bytes": 126661,
+        "sha256": "22e7e87485c724e456546b1939afec917f4710386ee6d015bed08af2f8fbd6e4"
+      }
+    },
+    {
+      "role": "four-key frame version",
+      "pin": {
+        "gitBlob": "8d6d5c44f56b053333f7c05506c93eda5a93ea1f",
+        "bytes": 126764,
+        "sha256": "ee93b77abb513adb5a9d5679ad61fd678c9c422bf41a8197c552fe289513ad71"
+      }
+    },
+    {
+      "role": "exact frame-only inverse",
+      "pin": {
+        "gitBlob": "d0915ef761f01cbb8d043dd4804519c9001f830b",
+        "bytes": 1533,
+        "sha256": "955ee3ceb2f67de02e82c338ffb5a7863c9fd0323a26a491920ec7a7bdb31f78"
+      }
+    },
+    {
+      "role": "exact terminal-resource-only inverse",
+      "pin": {
+        "gitBlob": "77ed4e14d428a145ec211784ddc3165e1060f66a",
+        "bytes": 5298,
+        "sha256": "0df2d96b4f49858bc742541659990e44db33a3a2d28ebb3efc60176cdf0e166a"
+      }
+    }
+  ],
+  "reviewAndExecutionState": {
+    "CSourceEmbeddingChecked": true,
+    "ECompleteLifecyclePeer": "PENDING",
+    "RootSourceReview": "PENDING",
+    "actualWorker": "NOT_RUN",
+    "journalEvents": "68 NOT_RUN"
+  }
+}
