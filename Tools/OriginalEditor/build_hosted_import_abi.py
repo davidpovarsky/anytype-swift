@@ -131,9 +131,9 @@ def execute(args, result):
             and os.environ.get('GITHUB_ACTIONS') == 'true'
             and os.environ.get('GITHUB_REPOSITORY') == 'davidpovarsky/anytype-swift'
             and os.environ.get('GITHUB_EVENT_NAME') == 'push'
-            and os.environ.get('GITHUB_REF') == 'refs/heads/codex/otzaria-wave1-hosted-abi-20261129'
+            and os.environ.get('GITHUB_REF') == 'refs/heads/codex/otzaria-wave1-hosted-abi-retention-20261129'
             and os.environ.get('GITHUB_WORKFLOW_REF') ==
-                'davidpovarsky/anytype-swift/.github/workflows/otzaria-current-native-abi.yml@refs/heads/codex/otzaria-wave1-hosted-abi-20261129'
+                'davidpovarsky/anytype-swift/.github/workflows/otzaria-current-native-abi.yml@refs/heads/codex/otzaria-wave1-hosted-abi-retention-20261129'
             and identity['source_sha'] == git(root, 'rev-parse', 'HEAD')
             and re.fullmatch(r'[1-9][0-9]*', identity['run_id'] or '')
             and identity['run_attempt'] == '1'

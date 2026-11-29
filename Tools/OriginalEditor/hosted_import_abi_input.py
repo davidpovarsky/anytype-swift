@@ -41,7 +41,7 @@ def verify(root, path, digest, source):
     require(identity.get('producer_kind') == 'github-actions'
             and identity.get('repository') == 'davidpovarsky/anytype-swift'
             and identity.get('workflow_ref') ==
-                'davidpovarsky/anytype-swift/.github/workflows/otzaria-current-native-abi.yml@refs/heads/codex/otzaria-wave1-hosted-abi-20261129'
+                'davidpovarsky/anytype-swift/.github/workflows/otzaria-current-native-abi.yml@refs/heads/codex/otzaria-wave1-hosted-abi-retention-20261129'
             and identity.get('runner_os') == 'macOS' and identity.get('runner_arch') == 'ARM64' and identity.get('job') == 'native-abi'
             and re.fullmatch(r'[1-9][0-9]*', str(identity.get('run_id', '')))
             and identity.get('run_attempt') == '1'

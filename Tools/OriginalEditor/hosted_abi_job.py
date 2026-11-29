@@ -20,9 +20,10 @@ import time
 
 REPO = 'davidpovarsky/anytype-swift'
 BASE = '52a62b04817d279ed560396fa5f57a1662372ace'
+PRODUCER_PARENT = 'c8ebfb37bf153e15f02d1d8f6e399e2cb5d8496a'
 NATIVE = 'b18e6733605deb4086ee95aa4cf755404746cf51'
 NATIVE_TREE = '94805c1b5ac644d3ef4e12f554b9326d54286aeb'
-BRANCH = 'codex/otzaria-wave1-hosted-abi-20261129'
+BRANCH = 'codex/otzaria-wave1-hosted-abi-retention-20261129'
 WORKFLOW = '.github/workflows/otzaria-current-native-abi.yml'
 RELEASE = 462283820
 TAG = 'otzaria-hosted-abi-inputs-20261129-70cc7fe2'
@@ -130,7 +131,7 @@ def safe_extract(archive, destination, manifest_sha):
 
 
 def verify_source_adaptation(root):
-    require(git(root, 'rev-parse', 'HEAD^') == BASE
+    require(git(root, 'rev-parse', 'HEAD^') == PRODUCER_PARENT
             and sorted(git(root, 'diff', '--name-only', BASE, 'HEAD').splitlines()) == NEW_FILES
             and not git(root, 'status', '--porcelain', '--untracked-files=no'),
             'Hosted source must add only its five explicit producer files')
@@ -279,8 +280,107 @@ class Parts(io.RawIOBase):
             self.path.unlink()  # Only our closed, independently verified uploaded part.
 
 
+def reference_rows(value):
+    """Enumerate references without assigning current-state meaning to history.
+
+    PREPARED.json deliberately contains the generated go.mod preimage and the
+    unadmitted tidy state as well as the final pinned compiler inputs. The
+    original wrapper verifier knows which state is authoritative. A transport
+    collector must not reinterpret every historical row as a current invariant.
+    """
+    if isinstance(value, dict):
+        if set(('path', 'bytes', 'sha256')) <= value.keys() and str(value['path']).startswith('/'):
+            yield value
+        for item in value.values():
+            yield from reference_rows(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from reference_rows(item)
+
+
+def regular_files(folders):
+    selected = {}
+    for folder in folders:
+        for path in folder.rglob('*'):
+            if path.is_file() and not path.is_symlink():
+                path = path.resolve()
+                require('.git' not in path.parts and '.ssh' not in path.parts,
+                        'Credential or Git configuration directories cannot enter retention')
+                selected[str(path)] = path
+    return selected
+
+
+def archive_files(control, selected, suffix, scope):
+    """Archive actual current bytes; interpret no source qualification JSON."""
+    inventory = [{'original_path': name, 'member': 'files/' + name.lstrip('/'),
+                  'bytes': path.stat().st_size, 'sha256': sha(path)}
+                 for name, path in sorted(selected.items())]
+    index = control / (suffix + '-FILE_INDEX.json')
+    write(index, {'schema': 'otzaria.actual-hosted-file-transport/1',
+        'producer_source_sha': os.environ['GITHUB_SHA'], 'scope': scope,
+        'files': inventory, 'acceptance_inferred': False})
+    prefix = 'native-abi-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_SHA'][:12] + '-' + suffix
+    parts = Parts(control, prefix)
+    with tarfile.open(fileobj=parts, mode='w|gz', compresslevel=3) as archive:
+        for item in inventory:
+            path = Path(item['original_path'])
+            require(path.stat().st_size == item['bytes'] and sha(path) == item['sha256'],
+                    'Retained actual input changed while archiving: ' + str(path))
+            archive.add(path, arcname=item['member'], recursive=False)
+        archive.add(index, arcname=suffix + '-FILE_INDEX.json', recursive=False)
+    parts.finish_part()
+    return {'schema': 'otzaria.private-hosted-native-retention/2', 'release_id': RELEASE,
+            'draft': True, 'run_id': os.environ['GITHUB_RUN_ID'], 'source_sha': os.environ['GITHUB_SHA'],
+            'scope': scope, 'parts': parts.parts, 'compressed_bytes': parts.position,
+            'index_sha256': sha(index), 'file_count': len(inventory),
+            'uncompressed_bytes': sum(x['bytes'] for x in inventory),
+            'acceptance_inferred': False, 'full_sdk_accepted': False, 'editor_ui_accepted': False}
+
+
+def retain_terminal(root, control):
+    """Persist authentic terminal bytes independently of any JSON interpretation."""
+    prefix = 'native-abi-' + os.environ['GITHUB_RUN_ID'] + '-raw-'
+    assets, errors = [], []
+    for name, path in (
+        ('builder-RESULT.json', root / 'build/hosted-native-evidence/RESULT.json'),
+        ('ABI_INPUT.json', root / 'build/hosted-native-evidence/ABI_INPUT.json'),
+        ('COMMANDS.json', root / 'build/hosted-native-evidence/COMMANDS.json'),
+        ('controller-RESULT.json', control / 'RESULT.json'),
+        ('builder.stdout.log', control / 'builder.stdout.log'),
+        ('builder.stderr.log', control / 'builder.stderr.log')):
+        if path.is_file() and not path.is_symlink():
+            try:
+                assets.append(upload(path, prefix + name))
+            except Exception as error:
+                errors.append({'name': name, 'error_type': type(error).__name__, 'error': str(error)})
+    return {'assets': assets, 'errors': errors, 'qualification_json_parsed': False}
+
+
+def retain_raw(root, control):
+    """Protect logs and binaries even if the semantic collector later raises."""
+    selected = regular_files((root / 'build/hosted-native-evidence',
+        root / 'Dependencies/Middleware/Lib.xcframework',
+        root / 'build/hosted-heart/dist/ios/Lib.xcframework',
+        root / 'build/hosted-native-work/DerivedData/Build/Products'))
+    return archive_files(control, selected, 'RAW', 'ACTUAL_RAW_EVIDENCE_AND_BINARIES_NO_QUALIFICATION_PARSE')
+
+
+def verify_current_native(root):
+    from hosted_import_abi_input import verify
+    receipt = root / 'build/hosted-native-evidence/ABI_INPUT.json'
+    value = json.loads(receipt.read_bytes())
+    identity = value['github_execution']
+    require(identity['source_sha'] == git(root, 'rev-parse', 'HEAD') == os.environ['GITHUB_SHA']
+            and identity['run_id'] == os.environ['GITHUB_RUN_ID']
+            and identity['run_attempt'] == os.environ['GITHUB_RUN_ATTEMPT']
+            and identity['workflow_ref'] == os.environ['GITHUB_WORKFLOW_REF'],
+            'Current native receipt belongs to another actual execution')
+    return verify(root, receipt, sha(receipt),
+                  {'head_sha': identity['source_sha'], 'execution_identity': identity})
+
+
 def retain(root, control, success):
-    selected, missing = {}, []
+    selected, missing, errors, historical_differences = {}, [], [], []
 
     def add(path, expected=None):
         path = Path(path)
@@ -292,19 +392,24 @@ def retain(root, control, success):
         require('.git' not in path.parts and '.ssh' not in path.parts,
                 'Credential or Git configuration directories cannot enter retention')
         if expected:
-            require(path.stat().st_size == expected['bytes'] and sha(path) == expected['sha256'],
-                    'Retained actual compiler/source evidence changed')
+            if path.stat().st_size != expected['bytes'] or sha(path) != expected['sha256']:
+                errors.append({'path': str(path), 'reason': 'Required current inventory differs',
+                               'expected': expected, 'actual_bytes': path.stat().st_size,
+                               'actual_sha256': sha(path)})
         selected[str(path)] = path
 
-    def rows(value):
-        if isinstance(value, dict):
-            if set(('path', 'bytes', 'sha256')) <= value.keys() and str(value['path']).startswith('/'):
-                add(value['path'], value)
-            for item in value.values():
-                rows(item)
-        elif isinstance(value, list):
-            for item in value:
-                rows(item)
+    def references(path):
+        try:
+            for item in reference_rows(json.loads(path.read_bytes())):
+                candidate = Path(item['path'])
+                add(candidate)
+                if candidate.is_file() and not candidate.is_symlink() and (
+                        candidate.stat().st_size != item['bytes'] or sha(candidate) != item['sha256']):
+                    historical_differences.append({'receipt': str(path), 'referenced': item,
+                        'current_bytes': candidate.stat().st_size, 'current_sha256': sha(candidate),
+                        'classification': 'HISTORICAL_REFERENCE_NOT_A_CURRENT_INVARIANT'})
+        except Exception as error:
+            errors.append({'path': str(path), 'error_type': type(error).__name__, 'error': str(error)})
 
     # Full raw controller/input and builder evidence is private, including failures.
     evidence, work = root / 'build/hosted-native-evidence', root / 'build/hosted-native-work'
@@ -319,11 +424,11 @@ def retain(root, control, success):
             continue
         if path.name in ('RESULT.json', 'ABI_INPUT.json') and path.parent == evidence:
             continue  # Their embedded historical rows are not current producer paths.
-        rows(json.loads(path.read_bytes()))
+        references(path)
     for path in (work / 'pinned-go-launcher').glob('*'):
         add(path)
         if path.suffix == '.json':
-            rows(json.loads(path.read_bytes()))
+            references(path)
     for path in (evidence / 'pinned-wrapper').glob('*/PREPARED.json'):
         prepared = json.loads(path.read_bytes())
         for member in Path(prepared['source']).rglob('*'):
@@ -341,7 +446,18 @@ def retain(root, control, success):
                    work / 'DerivedData/Build/Products'):
         for path in folder.rglob('*'):
             add(path)
-    require(not success or not missing, 'A passing native producer has missing actual retention inputs')
+    qualification = {'status': 'NOT_RUN_BUILDER_DID_NOT_PASS'}
+    if success:
+        try:
+            qualification = verify_current_native(root)
+        except Exception as error:
+            qualification = {'status': 'FAIL', 'error_type': type(error).__name__, 'error': str(error)}
+            errors.append(qualification)
+    write(control / 'RETENTION_QUALIFICATION.json', {'original_verifier': qualification,
+        'historical_reference_differences': historical_differences,
+        'missing_required_current_files': sorted(set(missing)), 'collector_errors': errors,
+        'historical_receipts_modified': False})
+    add(control / 'RETENTION_QUALIFICATION.json')
     # Retain authentic Git objects without configuration, remotes or credentials.
     objects = [git(root, 'rev-parse', 'HEAD'), *git(root, 'rev-list', '--objects',
                '--no-object-names', 'HEAD^{tree}').splitlines()]
@@ -354,31 +470,12 @@ def retain(root, control, success):
         'tree': git(root, 'rev-parse', 'HEAD^{tree}'), 'pack_sha256': sha(pack),
         'shallow_source_transport': True, 'parent_not_rewritten': True})
     add(control / 'RETAINED_SOURCE.json')
-    inventory = []
-    for name, path in sorted(selected.items()):
-        inventory.append({'original_path': name, 'member': 'files/' + name.lstrip('/'),
-                          'bytes': path.stat().st_size, 'sha256': sha(path)})
-    index = control / 'RETAINED_FILE_INDEX.json'
-    write(index, {'schema': 'otzaria.complete-hosted-native-file-closure/1',
-        'producer_source_sha': git(root, 'rev-parse', 'HEAD'), 'files': inventory,
-        'missing_observed_files': sorted(set(missing)), 'native_producer_success': success,
-        'full_sdk_accepted': False, 'editor_ui_accepted': False})
-    prefix = 'native-abi-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_SHA'][:12]
-    parts = Parts(control, prefix)
-    with tarfile.open(fileobj=parts, mode='w|gz', compresslevel=3) as archive:
-        for item in inventory:
-            path = Path(item['original_path'])
-            require(path.stat().st_size == item['bytes'] and sha(path) == item['sha256'],
-                    'Retained actual input changed while archiving')
-            archive.add(path, arcname=item['member'], recursive=False)
-        archive.add(index, arcname='RETAINED_FILE_INDEX.json', recursive=False)
-    parts.finish_part()
-    return {'schema': 'otzaria.private-hosted-native-retention/1', 'release_id': RELEASE,
-            'draft': True, 'run_id': os.environ['GITHUB_RUN_ID'], 'source_sha': os.environ['GITHUB_SHA'],
-            'parts': parts.parts, 'compressed_bytes': parts.position,
-            'index_sha256': sha(index), 'file_count': len(inventory),
-            'uncompressed_bytes': sum(x['bytes'] for x in inventory),
-            'native_producer_success': success, 'full_sdk_accepted': False, 'editor_ui_accepted': False}
+    retained = archive_files(control, selected, 'CLOSURE', 'ACTUAL_ORIGINAL_NATIVE_COMPLETE_CLOSURE')
+    return {**retained, 'native_producer_success': success,
+            'qualification_status': 'PASS' if success and not missing and not errors else 'FAIL',
+            'missing_required_current_files': sorted(set(missing)), 'collector_errors': errors,
+            'historical_reference_difference_count': len(historical_differences),
+            'original_verifier_status': qualification['status']}
 
 
 def main():
@@ -423,11 +520,22 @@ def main():
         result['finished_unix'] = time.time()
         write(control / 'RESULT.json', result)
         print('Native producer status: ' + result['status'] + '; retaining private actual evidence.', flush=True)
+        result['terminal_retention'] = retain_terminal(root, control)
+        try:
+            raw = retain_raw(root, control)
+            write(control / 'RAW_RETENTION.json', raw)
+            result['raw_retention_asset'] = upload(control / 'RAW_RETENTION.json',
+                'native-abi-' + os.environ['GITHUB_RUN_ID'] + '-RAW_RETENTION.json')
+            print('Actual raw receipts and binaries retained privately before qualification parsing.', flush=True)
+        except BaseException as error:
+            result['raw_retention_error'] = {'type': type(error).__name__, 'error': str(error)}
         try:
             retention = retain(root, control, result['status'] == 'PASS_NATIVE_ABI')
             write(control / 'RETENTION.json', retention)
             retained = upload(control / 'RETENTION.json', 'native-abi-' + os.environ['GITHUB_RUN_ID'] + '-RETENTION.json')
             result['private_retention_asset'] = retained
+            require(retention['qualification_status'] == 'PASS',
+                    'Retained native closure failed original verification; raw bytes remain private')
         except BaseException as error:
             result.update(status='FAIL_RETENTION', retention_error_type=type(error).__name__, retention_error=str(error))
         write(control / 'FINAL.json', result)
