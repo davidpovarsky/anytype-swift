@@ -1,0 +1,516 @@
+{
+  "schema": "pinkha-root-native-epoch-current-read-replay-source-peer-v1",
+  "status": "CLEAR_SCOPED_SOURCE_AFTER_THREE_CORRECTIONS_NOT_RUNTIME_ADMISSION",
+  "reviewer": "Root",
+  "date": "2026-11-29",
+  "scope": "Independent whole-source review of E's private actual-Object signed epoch/current-read/protected replay tuple, exact original Object hooks/defining sources and C's two snapshot fixtures. This closes the source findings only; functional runtime acceptance remains open.",
+  "contract": {
+    "gitBlob": "856dc9097c90c3121cb660592bea0f7dd491c62e",
+    "bytes": 20680,
+    "sha256": "6c84e55e2ff5299e28fe31d07413f5e55a1c83edd2364a9814131af7f072fa99"
+  },
+  "derivation": {
+    "gitBlob": "152c747d83d989c13867248a611d871815b1cf0c",
+    "bytes": 29033,
+    "sha256": "c3653ac5d8f4c69116418229293da8a473f5c193de2b8858b05f468bb27b4c45"
+  },
+  "selection": {
+    "gitBlob": "fff02472bba4d7c7bdd0abe7218edd77fa15c8e9",
+    "bytes": 5663,
+    "sha256": "53d63912027a965a21ac580888767bb1f6d5292d3e4d3903b8736916007378b4"
+  },
+  "sources": [
+    {
+      "bytes": 5134,
+      "gitBlob": "e030f01cc754f3b08c3138e27d41bf21bcedfb26",
+      "path": "internal/structural/editor_lifecycle_projection.go",
+      "sha256": "4bbf7198e805d369c2dcb9106d5c6c883f37227871262bbcff93638c8fbbf088"
+    },
+    {
+      "bytes": 19178,
+      "gitBlob": "1b6e1a38c0b9ac38ed50e380e373226bed2ce41d",
+      "path": "internal/structural/editor_lifecycle_fold.go",
+      "sha256": "c712b04380f316f915be5d0ae40a2a22d401146371f01eff702a956ac24a41e5"
+    },
+    {
+      "bytes": 19047,
+      "gitBlob": "b8cda7a88387668be3a126c84064eb39220a054f",
+      "path": "internal/object/structural_history.go",
+      "sha256": "a1abd9d80dae0b741170aad3c57d7ac8ba16c7b5a5e17617759bc2f4dd5dcfde"
+    },
+    {
+      "bytes": 13734,
+      "gitBlob": "69b03145f15b2b62f16d401ba95b4863eec7c0f2",
+      "path": "internal/object/structural_editor_epoch.go",
+      "sha256": "b00d5cdd30d50625c388e4adc6bc6ab78f6bfec200913a26d9cb0d31a9a07ea5"
+    },
+    {
+      "bytes": 15007,
+      "gitBlob": "18e473048cd5dc1504bb5b937badc38b5ea2f9e0",
+      "path": "internal/object/structural_editor_epoch_prepared.go",
+      "sha256": "f33dc57c9d7ad19ac284c1daeeae123eeba5918312296ae4df564aff242eecbd"
+    },
+    {
+      "bytes": 10822,
+      "gitBlob": "95f5a79d374a8f203cbd79712eed7adb34384f0d",
+      "path": "internal/object/structural_editor_projection.go",
+      "sha256": "7ac30a359b097414b5082d717ce436dca3e1d8c29b3a90039352feb3f9a76c89"
+    },
+    {
+      "bytes": 6807,
+      "gitBlob": "00a67412ccf250fc50c0ba27553728403fe3d076",
+      "path": "internal/object/structural_editor_replay.go",
+      "sha256": "361334c6af83588fec0effa52dbf5e8fa83e7f5dfe2bd0075be28625d78e6b49"
+    },
+    {
+      "bytes": 54201,
+      "gitBlob": "c31aae637201dff01acd89eb13dac7498261ae9f",
+      "path": "internal/object/object.go",
+      "sha256": "76c0e8c3d5b9141a494a3124e00a79896adf2fbaf3394d9d6f6b863b3ac1b98b"
+    },
+    {
+      "bytes": 8457,
+      "gitBlob": "6ddaab62dd75674ea91a149c4d24382d4ff7025c",
+      "path": "internal/crdt/structural_editor_projection.go",
+      "sha256": "aa8d2037b2a2131978416440e950f38dafd50c806c8a81f98b47a3c3cb49bd37"
+    },
+    {
+      "bytes": 7339,
+      "gitBlob": "d3ba96a020d682f93c8910a8b42164db57dc6a0e",
+      "path": "internal/crdt/structural_editor_projection_replay.go",
+      "sha256": "5f8a68d292ab19ea930a7e5820ac235eebb465dc82e37e04d08f82cf61f57bf0"
+    },
+    {
+      "bytes": 718,
+      "gitBlob": "ecfa374805deae7e45e01a59cbfc155cbce0a87f",
+      "path": "internal/editor/structural_legacy_replay.go",
+      "sha256": "20e6848a4eaae5e89504a18b290d4238c5a4cd4fe95333e30a080f4f97c89ad9"
+    }
+  ],
+  "tests": [
+    {
+      "bytes": 17107,
+      "gitBlob": "f8240455a5baaef40895360e87474a189e31bdbe",
+      "path": "internal/object/structural_editor_epoch_test.go",
+      "sha256": "3caff04ed6f883edf13ecfb59a3a5b19c4c8e9e839c3dc9b2c27b4484d0c66ff"
+    },
+    {
+      "bytes": 17497,
+      "gitBlob": "de0446c99d5f10ff83472f978c14a2d13946ea9f",
+      "path": "internal/object/structural_editor_group_replay_test.go",
+      "sha256": "9da3a5e9f49d552cc073aa6b43fa8725d78a47ce240c0281d4d32e98dcc0a9e8"
+    },
+    {
+      "bytes": 2312,
+      "gitBlob": "a6610c91aea1a4b69f52f4b3dc1bfc9a3d19ce13",
+      "path": "internal/editor/structural_legacy_replay_test.go",
+      "sha256": "652115ca6327441179e3aee490ad9b0a3e1b465a8bc0091ffbcddc62addbb981"
+    },
+    {
+      "bytes": 21711,
+      "gitBlob": "db93a2c764141c3e26409f12db19d1df3d7779a3",
+      "path": "internal/object/structural_editor_snapshot_test.go",
+      "sha256": "c005702366455fdbfeca25b1bb58817abfff2d28e98f6a7528fb2a6cb9efd439"
+    }
+  ],
+  "originalFinding": {
+    "gitBlob": "7e2122bae350e307fc1c34566c618860b9b06e1f",
+    "bytes": 12144,
+    "sha256": "e668309e69f708845abf7e89de22f04ede22ad49176b46a4ce877f8e7558be4d"
+  },
+  "independentPredecessorInverses": {
+    "chains": [
+      {
+        "path": "internal/structural/editor_lifecycle_projection.go",
+        "before": {
+          "bytes": 4016,
+          "gitBlob": "5eb2475eb0b384fce1b5cd87a4dcd9b746d62c20",
+          "sha256": "ade248c332b6cfb5ea8e41ecc4f37a4431f27c445f7bb347716585715e9888b9"
+        },
+        "after": {
+          "bytes": 5134,
+          "gitBlob": "e030f01cc754f3b08c3138e27d41bf21bcedfb26",
+          "sha256": "4bbf7198e805d369c2dcb9106d5c6c883f37227871262bbcff93638c8fbbf088"
+        },
+        "wholeForward": true,
+        "wholeInverse": true,
+        "edits": [
+          {
+            "beforeBytes": 80,
+            "afterBytes": 1198
+          }
+        ]
+      },
+      {
+        "path": "internal/structural/editor_lifecycle_fold.go",
+        "before": {
+          "bytes": 19019,
+          "gitBlob": "df4835dcc24be5861792b4876e8113a24aa7b525",
+          "sha256": "0d512a188ee7d810199579e217c98e915c9e94271050472f822e15f6b6b81168"
+        },
+        "after": {
+          "bytes": 19178,
+          "gitBlob": "1b6e1a38c0b9ac38ed50e380e373226bed2ce41d",
+          "sha256": "c712b04380f316f915be5d0ae40a2a22d401146371f01eff702a956ac24a41e5"
+        },
+        "wholeForward": true,
+        "wholeInverse": true,
+        "edits": [
+          {
+            "beforeBytes": 302,
+            "afterBytes": 461
+          }
+        ]
+      },
+      {
+        "path": "internal/object/structural_history.go",
+        "before": {
+          "bytes": 18298,
+          "gitBlob": "5c17a7afe23a6fe3fe801213b46d37dc4c85e466",
+          "sha256": "40fd8a58426f4f4f987470e2f0da4b1faca20564d37d3a728727d86dc484f80f"
+        },
+        "after": {
+          "bytes": 18594,
+          "gitBlob": "aeca37fd7e4b2afeb7f5b8ad6c046d391b820b14",
+          "sha256": "0a61fdff7b84ee411dd375d765d859c8175656ad28c7fa4b72c4899602154569"
+        },
+        "wholeForward": true,
+        "wholeInverse": true,
+        "edits": [
+          {
+            "beforeBytes": 134,
+            "afterBytes": 430
+          }
+        ]
+      },
+      {
+        "path": "internal/object/structural_editor_epoch.go",
+        "before": {
+          "bytes": 13079,
+          "gitBlob": "7c1011fedc4bc8583780cf80be152cd9502cc274",
+          "sha256": "498a2574c322a9a05ed7330bcdc8d2637506b1d4a93e17de07aa9531086fac4d"
+        },
+        "after": {
+          "bytes": 13734,
+          "gitBlob": "69b03145f15b2b62f16d401ba95b4863eec7c0f2",
+          "sha256": "b00d5cdd30d50625c388e4adc6bc6ab78f6bfec200913a26d9cb0d31a9a07ea5"
+        },
+        "wholeForward": true,
+        "wholeInverse": true,
+        "edits": [
+          {
+            "beforeBytes": 99,
+            "afterBytes": 754
+          }
+        ]
+      },
+      {
+        "path": "internal/object/structural_editor_replay.go",
+        "before": {
+          "bytes": 6657,
+          "gitBlob": "a4f06f7dee6c20d7c0963eabe9527f1e92abdd0b",
+          "sha256": "2711171b4d539d3e46418224c7fade85a9be03d849541b1c1109fe12e97194df"
+        },
+        "after": {
+          "bytes": 6807,
+          "gitBlob": "00a67412ccf250fc50c0ba27553728403fe3d076",
+          "sha256": "361334c6af83588fec0effa52dbf5e8fa83e7f5dfe2bd0075be28625d78e6b49"
+        },
+        "wholeForward": true,
+        "wholeInverse": true,
+        "edits": [
+          {
+            "beforeBytes": 239,
+            "afterBytes": 307
+          },
+          {
+            "beforeBytes": 126,
+            "afterBytes": 264
+          },
+          {
+            "beforeBytes": 174,
+            "afterBytes": 47
+          },
+          {
+            "beforeBytes": 103,
+            "afterBytes": 174
+          }
+        ]
+      },
+      {
+        "path": "internal/object/object.go",
+        "before": {
+          "bytes": 54010,
+          "gitBlob": "9d84aee7b096be28356b07744921778567603f1d",
+          "sha256": "2ce5888fe28640fce3b7d555860140d038c3952bbba30ef23a84368aa7a3e5d8"
+        },
+        "after": {
+          "bytes": 54201,
+          "gitBlob": "c31aae637201dff01acd89eb13dac7498261ae9f",
+          "sha256": "76c0e8c3d5b9141a494a3124e00a79896adf2fbaf3394d9d6f6b863b3ac1b98b"
+        },
+        "wholeForward": true,
+        "wholeInverse": true,
+        "edits": [
+          {
+            "beforeBytes": 110,
+            "afterBytes": 169
+          },
+          {
+            "beforeBytes": 91,
+            "afterBytes": 167
+          },
+          {
+            "beforeBytes": 59,
+            "afterBytes": 115
+          }
+        ]
+      }
+    ],
+    "objectHook": {
+      "wholeForward": true,
+      "wholeInverse": true,
+      "edits": [
+        {
+          "beforeBytes": 100,
+          "afterBytes": 186
+        },
+        {
+          "beforeBytes": 197,
+          "afterBytes": 278
+        },
+        {
+          "beforeBytes": 107,
+          "afterBytes": 188
+        },
+        {
+          "beforeBytes": 88,
+          "afterBytes": 169
+        },
+        {
+          "beforeBytes": 162,
+          "afterBytes": 317
+        },
+        {
+          "beforeBytes": 124,
+          "afterBytes": 291
+        },
+        {
+          "beforeBytes": 69,
+          "afterBytes": 443
+        },
+        {
+          "beforeBytes": 78,
+          "afterBytes": 207
+        }
+      ]
+    },
+    "testCorrection": {
+      "wholeForward": true,
+      "wholeInverse": true,
+      "edits": [
+        {
+          "beforeBytes": 33,
+          "afterBytes": 283
+        }
+      ]
+    }
+  },
+  "independentFinalCorrections": [
+    {
+      "kind": "complete immutable first envelope equality",
+      "before": {
+        "bytes": 16960,
+        "gitBlob": "eddcebec807f50a350e79605a163406cdf3fa54e",
+        "sha256": "7fb9c33261a8f5bb3397d8364ec975cdc495b7e1e3f8e69752fdbacacf93e227"
+      },
+      "after": {
+        "bytes": 17107,
+        "gitBlob": "f8240455a5baaef40895360e87474a189e31bdbe",
+        "sha256": "3caff04ed6f883edf13ecfb59a3a5b19c4c8e9e839c3dc9b2c27b4484d0c66ff"
+      },
+      "forward": true,
+      "inverse": true
+    },
+    {
+      "kind": "valid empty view and permanent marker lineage",
+      "before": {
+        "bytes": 16017,
+        "gitBlob": "c033fd7b8c5721146b70cc6dee2a3656492b71c2",
+        "sha256": "86fe9fa79c799791627786a28707bc43ff6bb3a253ca0fcf6704d0cde64407c2"
+      },
+      "intermediate": {
+        "bytes": 16836,
+        "gitBlob": "92e0610af44da6a3c63edc6696e78c3595c11bfc",
+        "sha256": "d5f8a5670dd68abab4475d941468b8e70da4f45772b78e1767bf620ee8af236d"
+      },
+      "after": {
+        "bytes": 17497,
+        "gitBlob": "de0446c99d5f10ff83472f978c14a2d13946ea9f",
+        "sha256": "9da3a5e9f49d552cc073aa6b43fa8725d78a47ce240c0281d4d32e98dcc0a9e8"
+      },
+      "forward": true,
+      "inverse": true,
+      "productionChanged": false
+    },
+    {
+      "kind": "reserved v2 signed envelope rejects snapshot/nonroot base",
+      "before": {
+        "bytes": 18594,
+        "gitBlob": "aeca37fd7e4b2afeb7f5b8ad6c046d391b820b14",
+        "sha256": "0a61fdff7b84ee411dd375d765d859c8175656ad28c7fa4b72c4899602154569"
+      },
+      "after": {
+        "bytes": 19047,
+        "gitBlob": "b8cda7a88387668be3a126c84064eb39220a054f",
+        "sha256": "a1abd9d80dae0b741170aad3c57d7ac8ba16c7b5a5e17617759bc2f4dd5dcfde"
+      },
+      "forward": true,
+      "inverse": true,
+      "onlyNewV2Envelope": true
+    }
+  ],
+  "closedFindings": [
+    {
+      "id": "NATIVE-FIRST-ENVELOPE",
+      "finding": "The original fixture compared five fields rather than the complete PreparedStructuralActivation entry.",
+      "resolution": "f824 restores reflect.DeepEqual across the entire immutable entry while retaining field assertions and avoiding whole secret-envelope printing on failure.",
+      "productionUnchanged": true
+    },
+    {
+      "id": "PERMANENT-MARKER-VIEW",
+      "finding": "The unrun fixture expected an unavailable marker to invalidate an otherwise valid empty document.",
+      "evidence": [
+        "19b21519d203754df4bf202485db6f7f3fb39819 applyPermanent",
+        "080f03ca6950732dc9c0de08459fccace847257e materializer",
+        "6f6763f19f7cf822aaa91820d1d30cf89c8a5346 binding agreement",
+        "8bcada3f99759a8163e2e06ec0c53e2ad3a319e6 owned state view"
+      ],
+      "resolution": "de044 requires valid empty topology, exact permanent row/OriginID/BirthCID/StateWriter, unavailable but not retired binding, no lease and permanent inverse refusal. Production remains unchanged; original unrun erroneous expectation is preserved, not an observed test failure.",
+      "productionUnchanged": true
+    },
+    {
+      "id": "SIGNED-GROUP-SNAPSHOT",
+      "finding": "Independent group capture did not itself reject IsSnapshot or a signed nonroot SnapshotId for the new reserved v2 DataType.",
+      "resolution": "b8cda adds exactly453 bytes after complete native raw/attached/storage envelope joins and before group decryption/Codec allocation. Ordinary/legacy snapshot behavior remains unchanged.",
+      "productionChanged": true,
+      "fixtures": {
+        "source": {
+          "gitBlob": "db93a2c764141c3e26409f12db19d1df3d7779a3",
+          "bytes": 21711,
+          "sha256": "c005702366455fdbfeca25b1bb58817abfff2d28e98f6a7528fb2a6cb9efd439"
+        },
+        "contract": {
+          "gitBlob": "a383ed3808b7c048c6a6dcd6ac8fa3b55fab35b7",
+          "bytes": 15810,
+          "sha256": "889b02e2f3cd6cf7689fc8e65e39b9f1b5bb917739a2b0ede4fbb1faa0a8b6f7"
+        },
+        "NPeer": {
+          "gitBlob": "554551f59b4083ffa827ea7448db255aa3085f15",
+          "bytes": 16550,
+          "sha256": "3aeec4365c100d755aa27b09a012c097e627a250fe1bad64c652cdd4949234d1"
+        },
+        "parents": 2,
+        "children": 0,
+        "allNOT_RUN": true
+      }
+    }
+  ],
+  "reviewedBoundaries": [
+    {
+      "area": "Native authority and identity",
+      "conclusion": "Actual Object/tree/controller/space/header/storage ownership and encrypted-mode guards remain explicit. Complete signed native envelopes are unmarshaled with actual CID/signature verification; their historical ACL-at-record, per-tree derived key, parent closure and retained payload are independently joined. Decoded requests/private hashes are not native authority."
+    },
+    {
+      "area": "Seed and distinct signed epoch",
+      "conclusion": "The old activation remains a v1 seed. The new signed epoch has its own header/manifest/operation identity and binds the exact lossless seed checkpoint/CID/hash and scope. No old stored activation or original accepted wire grammar is reinterpreted."
+    },
+    {
+      "area": "Current writer versus historical reader",
+      "conclusion": "Prepare/commit/status require the actual current writer and private Store generation. Historical read-only/cold replay does not acquire current writer permission or require a private reservation. The real native deletion/catch-up fence remains separate from writer authority."
+    },
+    {
+      "area": "Header/body and resource bounds",
+      "conclusion": "New v2 signed DataType must agree with editor_blocks dataset, exact v2 grammar and epoch. New-group encoded/logical/S2 bounds precede new-group Codec allocation. Legacy/ordinary decoding is preserved; this is not an RSS guarantee or a bound on earlier native materialization/decryption."
+    },
+    {
+      "area": "Whole-group semantics",
+      "conclusion": "Actual seed, materializer and marker-binding agreement validate the complete fixed causal window and each candidate state. Semantic veto keeps the whole signed group out of accepted state/receipts. Permanent tombstones dominate; Undo creates new native physical rows with explicit lineage."
+    },
+    {
+      "area": "Current read and private projection",
+      "conclusion": "Under the real tree lock, GuardReadyLocked, complete native recapture and fixed semantic fold precede nonadvancing full-manifest atomic refresh/readback. Returned text/topology/lineage is owned, provisional and scoped to an exact signed frontier; no writer lease or global finality."
+    },
+    {
+      "area": "Protected replay",
+      "conclusion": "The actual native iterator routes reserved epoch/group records to the new guarded replay. Only the genuine trigger AddSeq advances; a read-ahead private cache position cannot become global replay progress. Original ordinary replay is preserved and may commit preceding legitimate rows before a later protected refusal."
+    },
+    {
+      "area": "Original generic mutation routes",
+      "conclusion": "Exact whole Object hook/changed-header inverses were independently recomputed. LocalWrite/LocalSet/InjectedSet/ApplyDecoded cannot smuggle new reserved control/grammar; ordinary routes remain in their original paths."
+    },
+    {
+      "area": "Exact persisted numeric domain",
+      "conclusion": "The separately closed e4cdf89 source peer applies min(2^53,GoMaxInt), inclusive, for lifecycle-only positions because original int persistence passes through float64. Existing allocator/v1 are unchanged. Numeric thirteen-event real-DB boundary/rollback/reopen controls remain NOT_RUN."
+    },
+    {
+      "area": "Real snapshot fixture reachability",
+      "conclusion": "C's S+B and S+B+G use genuine incoming signed/encrypted native batches and require exact original root/seed/epoch/ancestor attachment/storage, current heads and actual successful insertion before refusal. Actual body/signature/ACL/decryption/grammar witnesses distinguish the intended new envelope gate from a pruned-history or byte-bound false negative."
+    },
+    {
+      "area": "Scoped no mutation",
+      "conclusion": "Direct capture and direct actual stored-G protected handler leave measured ordinary rows/controller position/private projection/native append count unchanged. Public ColdRestore separately permits earlier ordinary catch-up and must refuse the protected group/current certification. No false whole-history atomicity is asserted."
+    },
+    {
+      "area": "ANY adapter",
+      "conclusion": "The whole actual blocksHandler clone adapter and public Handler aliases are joined. Its separate constructor control does not prove cold real-ANY/Store integration. The existing native fixture explicitly remains a DefaultHandler clone."
+    }
+  ],
+  "independentSyntaxEvidence": {
+    "qualification": {
+      "gitBlob": "727615be660d8e2cbd2de162cace3d14fe38fbda",
+      "bytes": 42198,
+      "sha256": "8f927f6b0399549b8f6378fd9fc6f1f64c10f6155f8a7d21003a8db140d62481"
+    },
+    "actualOracleSeconds": 0.22,
+    "actualExit": 0,
+    "sourceFiles": 16,
+    "allOwnedFormatterGroupsClosed": true,
+    "exact15ContractSourceTestFilesIncluded": true,
+    "extraNumericTestFile": "b17e10a8e9658526246ebc5157af65c89c512e3c",
+    "behaviorEvents": 0,
+    "formattedSourcesAdopted": false
+  },
+  "acceptedSourceReviewOnly": {
+    "nativeEpochAndGroupsAndSnapshots": {
+      "parents": 13,
+      "children": 14,
+      "events": 27,
+      "allNOT_RUN": true
+    },
+    "ANYClone": {
+      "parents": 1,
+      "children": 5,
+      "events": 6,
+      "allNOT_RUN": true
+    },
+    "numeric": {
+      "parents": 5,
+      "children": 8,
+      "events": 13,
+      "allNOT_RUN": true
+    }
+  },
+  "pending": [
+    "Actual compilation/import closure and the exact native27, numeric13 and ANY-clone6 behavioral cohorts.",
+    "Prepared GROUP producer/preflight/status and actual native controls are a separate tuple. Root found a Status durability gap there; its correction is not part of this source clearance.",
+    "Actual Store read/write lifetime/permission routing and integrated cold real-ANY/Store replay, then shared/public adapter contracts.",
+    "No current SDK source map, capability, public Space/HTTP/UI path or feature activation has been installed or accepted.",
+    "Finite full-history/prefix recomputation is the bounded initial design. Incremental checkpoints, per-keystroke performance, cross-checkpoint Undo and projection subscriptions remain unimplemented here.",
+    "Native11,C16,N64,Swift4,causal6, account/cloud/migration and Apple acceptance remain separate; accepted unchanged evidence is preserved."
+  ],
+  "runtimePermissions": false,
+  "featureCompletion": false,
+  "codeEditsByRoot": 0,
+  "findingsRemainingWithinReviewedTuple": []
+}

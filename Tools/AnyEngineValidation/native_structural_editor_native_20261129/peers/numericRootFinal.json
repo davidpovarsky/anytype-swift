@@ -1,0 +1,249 @@
+{
+  "schema": "pinkha-root-editor-lifecycle-advancing-transaction-final-source-peer-v1",
+  "status": "CLEAR_SCOPED_SOURCE_AFTER_EXACT_COUNTER_CORRECTION_ALL13_NOT_RUN",
+  "reviewer": "Root",
+  "repository": "davidpovarsky/anytype-swift",
+  "inputs": {
+    "refresh": {
+      "bytes": 8457,
+      "gitBlob": "6ddaab62dd75674ea91a149c4d24382d4ff7025c",
+      "path": "internal/crdt/structural_editor_projection.go",
+      "sha256": "aa8d2037b2a2131978416440e950f38dafd50c806c8a81f98b47a3c3cb49bd37"
+    },
+    "advancing": {
+      "bytes": 7339,
+      "gitBlob": "d3ba96a020d682f93c8910a8b42164db57dc6a0e",
+      "path": "internal/crdt/structural_editor_projection_replay.go",
+      "sha256": "5f8a68d292ab19ea930a7e5820ac235eebb465dc82e37e04d08f82cf61f57bf0"
+    },
+    "tests": {
+      "bytes": 12929,
+      "gitBlob": "b17e10a8e9658526246ebc5157af65c89c512e3c",
+      "path": "internal/crdt/structural_editor_projection_replay_test.go",
+      "sha256": "e9f174ad040ad7ca79254eec7764cc2c56357347e847b2c417087ed658a8eeff"
+    },
+    "inverse": {
+      "bytes": 12440,
+      "gitBlob": "14659699f9f3d9486fb5a89831b14beaa2e37eff",
+      "sha256": "2ddc0374dfd9aeec870e52d1439e58b856184ea893b6277056508fe064b8f1bc"
+    },
+    "contract": {
+      "gitBlob": "ff741ec87af0affa972cb2d4a74847de1148a452",
+      "bytes": 5503,
+      "sha256": "c59d105f858cca65753ff9f41b38473d136908d13e5832974d846121a469f01d"
+    },
+    "originalFinding": {
+      "git": "61bc5b705a045cb1e21a804eefc93a10c36aec9a",
+      "bytes": 6345,
+      "sha256": "71838b31b72cb69f0d967ed1fd2f7f94da949a3ec42d81b856cfecbff9303d2d"
+    },
+    "reusedRefreshPeer": {
+      "gitBlob": "0b74179aff6a33ba99d222194267def4bf8b5743",
+      "bytes": 14532,
+      "sha256": "46ea9e64b54b0e6d586d2213f65195c2d1b303c35fa575f07d19341265856f24"
+    },
+    "numericFinding": {
+      "gitBlob": "41ff330d3e8cced49b5c2ae4144d00acbdadbad9",
+      "bytes": 5599,
+      "sha256": "09556b37ff0fe150a3a793ae015330f981b4cc3e5c7df1a2e83a11c6b84b093f"
+    }
+  },
+  "verification": {
+    "originalAdvancingWholeDerivation": {
+      "completeDonorFoundExactlyOnce": true,
+      "reverse": [
+        {
+          "edit": 10,
+          "occurrences": 1
+        },
+        {
+          "edit": 9,
+          "occurrences": 1
+        },
+        {
+          "edit": 8,
+          "occurrences": 1
+        },
+        {
+          "edit": 7,
+          "occurrences": 1
+        },
+        {
+          "edit": 6,
+          "occurrences": 1
+        },
+        {
+          "edit": 5,
+          "occurrences": 1
+        },
+        {
+          "edit": 4,
+          "occurrences": 1
+        },
+        {
+          "edit": 3,
+          "occurrences": 1
+        },
+        {
+          "edit": 2,
+          "occurrences": 1
+        },
+        {
+          "edit": 1,
+          "occurrences": 1
+        }
+      ],
+      "forward": [
+        {
+          "edit": 1,
+          "occurrences": 1
+        },
+        {
+          "edit": 2,
+          "occurrences": 1
+        },
+        {
+          "edit": 3,
+          "occurrences": 1
+        },
+        {
+          "edit": 4,
+          "occurrences": 1
+        },
+        {
+          "edit": 5,
+          "occurrences": 1
+        },
+        {
+          "edit": 6,
+          "occurrences": 1
+        },
+        {
+          "edit": 7,
+          "occurrences": 1
+        },
+        {
+          "edit": 8,
+          "occurrences": 1
+        },
+        {
+          "edit": 9,
+          "occurrences": 1
+        },
+        {
+          "edit": 10,
+          "occurrences": 1
+        }
+      ],
+      "originalFunction": {
+        "bytes": 6534,
+        "sha256": "0fcd2acbbfbb92214cb4e7b5abf03703da9bd2b5378065ffe0c66191ce48487d"
+      },
+      "successorFunction": {
+        "bytes": 6248,
+        "sha256": "ef01ed148cc339d74737c3a245e2b7b97dd283c7ac0952da12af79ceef973e00"
+      },
+      "wholeSuccessorRebuilt": true,
+      "noGoParseOrExecution": true
+    },
+    "exactCorrection": [
+      {
+        "key": "sharedRefresh",
+        "editCount": 1,
+        "forwardExact": true,
+        "inverseExact": true,
+        "beforeGit": "48d68e053d8868a20b80022c1628afd8890c2bab",
+        "afterGit": "6ddaab62dd75674ea91a149c4d24382d4ff7025c"
+      },
+      {
+        "key": "production",
+        "editCount": 2,
+        "forwardExact": true,
+        "inverseExact": true,
+        "beforeGit": "fdd8c83219ec1bd9e3be56cb8612fe7474f88369",
+        "afterGit": "d3ba96a020d682f93c8910a8b42164db57dc6a0e"
+      },
+      {
+        "key": "tests",
+        "entireOldBodyExact": true,
+        "appendedBytes": 5593
+      }
+    ],
+    "contractCorrection": {
+      "prior": "714c51e47c647d83b945aa3b83e791df1b40dd27",
+      "successor": "ff741ec87af0affa972cb2d4a74847de1148a452",
+      "onlyAssertionZeroChanged": true,
+      "oldAssertion": "Refresh source48d68 remains exact and does not advance replay; this separate function explicitly advances one actual trigger.",
+      "newAssertion": "Refresh transaction and read bodies are unchanged from48d68 and do not advance replay; the shared lifecycle-only counter helper is strengthened to the exact domain in6dda. This separate replay function explicitly advances one actual trigger."
+    },
+    "wholeFinalProductionAndAllFiveParentTestBodiesRead": true,
+    "wholeInputByteSHA256Pins": true
+  },
+  "resolvedFinding": {
+    "id": "exact-native-progress-number-domain",
+    "resolution": "Both supplied position counters, trigger AddSeq and allocated ApplySeq are checked through the same lifecycle-only helper, before publishing original metadata/mirrors. The helper requires <=2^53 and <=GoMaxInt. The endpoint is inclusive; no reserved-successor fiction is introduced.",
+    "unchanged": "Original allocator, PersistMeta, ordinary and v1 routes remain exact. The original unsupported source and the signed-bound-only intermediate are retained, unaccepted. Original three parents/six children remain byte-identical.",
+    "guardPlacement": "Position before preparation, after acquiring owned writer, and before commit; trigger before writer; allocator output after Next and before head/metadata persistence. Earlier dirty cell changes remain under the deferred owned rollback.",
+    "sourceEvidence": "Original applyseq3a8b567592c31355fe447a913b86596c3568f802 and meta321fa4ef796759197d03988ec4adac9e9a361613 were read at exact called definitions. Four complete primary any-store v2.5.0 bodies were fetched/hash-joined, and the integer/float codec path was read. No installed-module byte comparison or runtime claim."
+  },
+  "transactionReview": [
+    "Scope rejects nil/closed controller, wrong fixed dataset/space/object, shared/keyed handler, missing metadata and ambient transaction.",
+    "Full batch and parent/input membership checks precede database writer; only owned canonical input slices are indexed, within inherited4352-input/8192-document limits.",
+    "Exact supplied current position and ch.AddSeq>position.AddSeq are required. A complete identical private manifest may survive read-ahead/reindex, but its local watermark is never copied into ordinary progress.",
+    "At one checkpoint, the complete prior native input set cannot be forgotten; implicit epoch/checkpoint replacement refuses. Different complete manifests require exact CAS.",
+    "All cell changes/removals, private head, optional original ApplySeq allocation and original PersistMeta use one owned WriteTx context. Complete private manifest/body/position readback occurs inside the writer.",
+    "Any failure returns no result and leaves deferred rollback active; rollback errors are joined. Controller mirrors advance only after outer commit.",
+    "Allocator is invoked only after acquiring the single database writer. Original allocator explicitly allows skipped numbers after rolled-back attempts; the patch does not rewind it.",
+    "Normal native replay must supply the authenticated next trigger under the Object tree lock. This private storage function cannot establish signature, ACL, complete signed frontier or capability by itself.",
+    "Ordinary rows/tombstones and source handlers are unchanged; private snapshots remain Provisional. The returned batch is data, not native-current or writer authorization."
+  ],
+  "fixtureReview": [
+    "Read-ahead control writes deliberately artificial cached positions100/200, then verifies exact trigger3 is persisted and unchanged ordinary row/cold database reopen. It is not a native history or actual reindex proof.",
+    "Actual metadata failure is injected after original transactional UpsertId; final-position race is injected at head write. Complete readback detects dirty updates, insertion, removal and original metadata leakage.",
+    "Original stale-position, unknown-trigger, missing-parent, ambient-transaction and duplicate-trigger controls are retained.",
+    "New real allocator seeds2^53-1 and successfully returns2^53; the fixture requires actual LoadMeta round-trip and exact controller position. Next2^53+1 must refuse after attempted dirty cells and leave complete old cells/head/metadata/mirrors unchanged.",
+    "New trigger and shared-refresh out-of-domain guards are exercised without weakening the allocator boundary.",
+    "Two real database close/reopen fixtures store exactly representable2^53+2 in original AddSeq or ApplySeq, verify constructor/LoadAndSeedMeta reopens those exact values, then require both new mutation APIs to refuse without normalization or creating projection data.",
+    "The two new domain parents explicitly require the declared64-bit target; no32-bit test/build support is credited."
+  ],
+  "selection": {
+    "parents": [
+      "TestEditorReplayProjectionCannotAdoptReadAheadCachePosition",
+      "TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata",
+      "TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger",
+      "TestEditorReplayProjectionExactFloat64MetadataBoundary",
+      "TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain"
+    ],
+    "children": [
+      "TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata/metadata-after-write",
+      "TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata/position-moved-after-cells",
+      "TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/stale-position",
+      "TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/unknown-trigger",
+      "TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/bad-parent",
+      "TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/ambient-write",
+      "TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain/add-seq",
+      "TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain/apply-seq"
+    ],
+    "eventCount": 13,
+    "exactNewParentBodies": true,
+    "originalThreeParentsAndSixChildrenBytesRetained": true,
+    "skipCalls": 0,
+    "parallelCalls": 0,
+    "nativeAuthority": false,
+    "goExecuted": false
+  },
+  "limits": {
+    "sourceOnly": true,
+    "goParse": false,
+    "goCompile": false,
+    "testsRun": 0,
+    "hostOperationsDuringPeer": 0,
+    "nativeAuthority": false,
+    "currentProjectionOrActivation": false,
+    "resourceAdmission": false,
+    "installedCodecByteAdmission": false,
+    "reuseScope": "N's earlier refresh peer remains valid for its unchanged transaction/read bodies only; Root independently reviewed the strengthened shared helper and the complete advancing function/fixtures.",
+    "additionalCallerRequirements": "Object must preserve tree lock, signed history, historical writer/ACL, complete current frontier, native deletion fence and protected epoch dispatch. Those future source/native fixtures remain separate."
+  },
+  "disposition": "No remaining concrete issue in this source tuple after the preserved code and contract corrections. Clear only for source integration review; all13 events remain NOT_RUN and all prior runtime/resource/authority gates remain mandatory."
+}

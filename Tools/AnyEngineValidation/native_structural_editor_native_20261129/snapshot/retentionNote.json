@@ -1,0 +1,138 @@
+{
+  "schema": "pinkha-v2-group-snapshot-retention-source-note-v1",
+  "status": "DEFINING_SOURCE_CLOSED_ACTUAL_FIXTURE_PEER_PENDING",
+  "provenance": {
+    "gitBlob": "42e9cda5f2b1b036609a5fb3c8dd5f1a70e9718a",
+    "bytes": 5734,
+    "sha256": "a69fa4dc4869786afe562b47ea9c6665a8fd469f1da79601048f07c29bae22ad"
+  },
+  "targetCapture": {
+    "gitBlob": "b8cda7a88387668be3a126c84064eb39220a054f",
+    "bytes": 19047,
+    "sha256": "a1abd9d80dae0b741170aad3c57d7ac8ba16c7b5a5e17617759bc2f4dd5dcfde"
+  },
+  "priorHeldBuilder": {
+    "gitBlob": "8f7e540b68cf5f91e9f2fbe298b7d316cc4beb62",
+    "bytes": 12291,
+    "sha256": "b473107b7a6c514cae9034f4b9593698e312e9c1b553860304a3177f20d8a57b"
+  },
+  "priorHeldProto": {
+    "gitBlob": "f8e57becbd140a1207183cc75d348524efcc6d10",
+    "bytes": 5086,
+    "sha256": "44deb4d3419da6b1b6edc6bb3d461f703695a0705c44bfd92f07927aa55b717c"
+  },
+  "unchangedSDKCommitGuard": {
+    "gitBlob": "d446c7a573bc79e588fc53bcfdff22025d3730ba",
+    "bytes": 10669,
+    "sha256": "7c1599c8af423ed00661f6f0eb02d429f6313fdf50c1770e1b9546140a00a258"
+  },
+  "actualDefiningSources": [
+    {
+      "name": "signablecontent.go",
+      "gitBlob": "5e671856e8089c7069f81d105bad2aa1e54dd092",
+      "bytes": 705,
+      "sha256": "a76d6bfbb300a6689b2d5c13f4eea22d45cdae63f13c262fe2c26e6fc20b4f0f"
+    },
+    {
+      "name": "change.go",
+      "gitBlob": "ba524ac0f5dcf5d97a3048ff7d05b94f730f8dad",
+      "bytes": 1909,
+      "sha256": "3b40b66779f670bee021d04810c8b23a131306075fee683f5eac90ef5faec5ee"
+    },
+    {
+      "name": "objecttree.go",
+      "gitBlob": "665e216847a94942a48260f59e3f734721bf03e3",
+      "bytes": 25152,
+      "sha256": "8e439c2a300e0cf089e59eb3cf9bb2e10a9a0fd80e37d6288f91902a69544766"
+    },
+    {
+      "name": "flusher.go",
+      "gitBlob": "d4ab7b9bf1c6a3b08fe9b82de00f8e0592898c25",
+      "bytes": 901,
+      "sha256": "046fead561fb454e862eddc513cb4e6f1622e3f78e8e8aad818e46bf838a49e3"
+    },
+    {
+      "name": "treereduce.go",
+      "gitBlob": "e494c1c323a2c37b9a42cef8f6b2f6730eaf874f",
+      "bytes": 4407,
+      "sha256": "a7fc5c7499820715165ee55cfcaaa67b2da1dc8082cdf6b04704dae89691bc92"
+    },
+    {
+      "name": "tree.go",
+      "gitBlob": "8c80b852fcc2b3caf503321caa224a708fe5be49",
+      "bytes": 14282,
+      "sha256": "7ff12f8e82ea6b8d9c85c7a86d20e9956a9dd1d69734a71b4510d9aba53acd56"
+    }
+  ],
+  "APIs": {
+    "SignableChangeContent": {
+      "Data": "[]byte",
+      "Key": "crypto.PrivKey",
+      "IsSnapshot": "bool",
+      "ShouldBeEncrypted": "bool",
+      "Timestamp": "int64",
+      "DataType": "string"
+    },
+    "PrepareChange": "ObjectTree.PrepareChange(content SignableChangeContent) (*treechangeproto.RawTreeChangeWithId, error)",
+    "PrepareChangeDerivation": "prepareBuilderContent checks current writer permission, obtains the actual current read key when encryption is requested, and binds TreeHeadIds=tree.Heads(), AclHeadId=acl.Head().Id, SnapshotBaseId=tree.RootId(), IsSnapshot and DataType from content. PrepareChange invokes the actual change builder without appending.",
+    "BuilderContentSnapshotFields": [
+      "TreeHeadIds",
+      "AclHeadId",
+      "SnapshotBaseId",
+      "ReadKeyId",
+      "IsSnapshot",
+      "Unencrypted",
+      "PrivKey",
+      "ReadKey",
+      "Content",
+      "Timestamp",
+      "DataType"
+    ],
+    "BuilderBuild": "Build marshals TreeChange, encrypts Content unless the explicit Unencrypted flag is set, signs the complete marshalled payload with PrivKey, wraps RawTreeChange, then derives its CID from all raw bytes.",
+    "ChangeFields": "Decoded native Change exposes PreviousIds, SnapshotId, IsSnapshot, IsDerived, Identity, Signature, DataType, ReadKeyId, AclHeadId and Data. SnapshotId maps TreeChange.snapshotBaseId.",
+    "RootDistinction": "NewChangeFromRoot marks the actual header root IsSnapshot=true. The new capture gate is only in the non-root node loop and requires the NEW v2 group DataType.",
+    "AddRawChanges": "ObjectTree.AddRawChanges(ctx, RawChangesPayload{NewHeads,RawChanges,SnapshotPath}) delegates to AddRawChangesWithUpdater with no updater; the native path verifies raw CIDs/signatures and invokes the existing tree validator.",
+    "HistoricalGuard": "The unchanged SDK nativeCommitTree/nativeCommitStorage wrappers forward incoming AddRawChanges/AddAll to the historical path when nativeGuard(ctx) is nil. This is an existing inbound route, not a prepared local-write token."
+  },
+  "retentionFacts": [
+    "GetChange only checks tree.attached and otherwise returns ErrNoChangeInTree. It does not fetch a retained change from storage.",
+    "CaptureStructuralHistory checks original Header/root ownership and root GetChange before walking other nodes; missing original root yields ErrStructuralHistoryTruncated before the new v2 snapshot envelope check.",
+    "AddRawChanges calls FlushAfterBuild and later Flush. defaultFlusher reduces in FlushAfterBuild; MarkNewChangeFlusher reduces in Flush.",
+    "For one snapshot head, reduceTree calls makeRootAndRemove on that head. makeRootAndRemove removes its ancestors from attached and changes the in-memory root.",
+    "For concurrent heads, reduceTree follows their SnapshotId chains to the latest common snapshot. If both paths meet only at the original root, makeRootAndRemove(originalRoot) returns without deleting anything.",
+    "Tree.Add requires attached PreviousIds and an attached SnapshotId. It updates heads from graph leaves; declared NewHeads alone is not proof of attachment.",
+    "snapshotNotInTree accepts a base equal to the current root or a snapshot newly included in the same incoming batch. A reference to an older attached non-root snapshot can still trigger the rebuild path, so the proposed non-root negative keeps the snapshot in the same new batch."
+  ],
+  "singleSnapshotNegative": {
+    "shape": "S and B are concurrent signed encrypted changes based on the same complete original frontier and original snapshot root. S has v2 group DataType and IsSnapshot=true; B is an otherwise valid ordinary encrypted sibling.",
+    "construction": "Prepare both actual raw changes before appending either, so the real PrepareChange uses identical original heads/root. Add both in one incoming batch with both heads.",
+    "retention": "Both head SnapshotId chains meet at the original root, preserving the root, activation and original ancestors.",
+    "distinction": "Do not use a sole snapshot head, a fake GetChange, disabled flusher/reduction, synthesized storage rows or direct mutation of the attached map."
+  },
+  "nonRootSnapshotBaseNegative": {
+    "shape": "Ordinary snapshot S and ordinary sibling B branch from the original frontier/root. New v2 group G has PreviousIds=[S.Id], SnapshotId=S.Id and IsSnapshot=false. Add S, B and G in one native batch, retaining heads G and B.",
+    "construction": "PrepareChange fixes SnapshotBaseId to the current root and therefore cannot directly choose the later snapshot base. Use the actual BuilderContent.Build contract or a complete TreeChange re-marshal/re-sign/raw-CID reconstruction while retaining legitimate encrypted payload and native identity.",
+    "retention": "S is in newSnapshotsBuf for the same batch; G can attach without the older-snapshot storage-rebuild route. G's snapshot path goes through S to the original root; B's goes directly to the original root.",
+    "validity": "S and B must use native codec-valid ordinary snapshot/change payloads. This source note does not invent their payload API or claim the future fixture succeeds."
+  },
+  "mandatoryFixtureReachabilityWitnesses": [
+    "The real native AddRawChanges call succeeds; both expected head IDs are actual graph heads and equal the retained storage heads.",
+    "tree.Root().Id remains the original tree.Id; original header/root, activation and every original ancestor are still returned by GetChange and join their actual stored rows.",
+    "Each tested raw envelope independently unmarshals with verify=true against the actual header, has the intended distinct IsSnapshot/SnapshotId condition, valid identity/signature/read key and exact parent vector.",
+    "Stored non-root rows have exact raw bytes, nonempty native OrderId and matching PrevIds; attached and decoded envelopes agree on the existing sameStructuralEnvelope fields.",
+    "Other capture preconditions (actual Object/tree ownership, encrypted editor dataset, limits, current retained heads, header and root/ACL) remain satisfied.",
+    "The expected refusal is the new v2 envelope condition; do not count an earlier missing-root/ancestor, signature, malformed-payload or ownership error as that negative.",
+    "Ordinary and legacy snapshot handling remains unchanged; no prepared-token or source gate is relaxed for the negative."
+  ],
+  "limitations": {
+    "actualFixtureBody": "NOT_YET_SUPPLIED",
+    "fixturePeer": "PENDING_C_FROZEN_BODY",
+    "installedAnySyncBytes": "UNKNOWN_TO_THIS_LOOKUP",
+    "runtimeStatus": "NOT_RUN",
+    "nativeAuthorityOrActivation": false,
+    "hostCalls": 0,
+    "compilerTests": 0,
+    "sourceEditsByN": 0,
+    "primarySources": "Exact tag-resolved official source only; original module checksums were supplied by Root and not recomputed here."
+  }
+}
