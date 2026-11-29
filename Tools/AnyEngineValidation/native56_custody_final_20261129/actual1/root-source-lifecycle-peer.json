@@ -1,0 +1,80 @@
+{
+  "schema": "pinkha-native56-received-custody-root-lifecycle-peer-v1",
+  "status": "SOURCE_CLEAR_FOR_ONE_BOUNDED_SYNTHETIC_RUN",
+  "reviewer": "Root",
+  "source": {
+    "gitBlob": "9d59748bd4eba576ee08d9c8bdca16f15a71768e",
+    "bytes": 521396,
+    "sha256": "24d5c4b1b29c906e04b72c977b0ef58406f412a63318b06c0e2bb4f7c3992f19"
+  },
+  "template": {
+    "gitBlob": "1fb147eb51e2bb892d324a6dd1e72f7a01de5fae",
+    "bytes": 51694,
+    "sha256": "cf0636b68e00f062fb29f1eb156be8e721dab854efe9cb17ea8657f97e46793c"
+  },
+  "contract": {
+    "gitBlob": "09150d64c4236fbfbba5f521cde2bd2ec75ba22c",
+    "bytes": 22814,
+    "sha256": "0df7c211d0567486776967475b25027303740c906390512d5c808a06b987dc6a"
+  },
+  "independentAssemblyDefinitionCasePeer": {
+    "gitBlob": "2e8ec88985f8b05f2257d212ac256b8192e6711c",
+    "bytes": 43139,
+    "sha256": "ee64fa037da9380545d2af169f9ac0ed72b61b640c514463772017cafb8fd879"
+  },
+  "review": {
+    "wholeFinalWorkerAndTemplate": true,
+    "exactLiteralAssembly": true,
+    "canonicalEmbeddedConfigAndBundlePins": true,
+    "priorCompleteLifecycleASTFixtureCaseReviewRetained": true,
+    "finalPathConstructorDelta": "The sole AST name changes PurePosixPath to the actual source spelling Path; the trusted evaluator still constructs inert PurePosixPath. No source import or full-module execution.",
+    "finalFlushDelta": "Post-flush checkpoint is retained immediately before SystemExit; only original returncode0 can qualify printed PASS.",
+    "sourceBoundary": "Six complete pinned received source bodies, exactly51 selected complete definitions,13 constants and22 inert original constructor assignments. Original module imports and main blocks never execute; restricted AST functions receive FakeOS/FakeSignal, inert path and fixed synthetic callbacks.",
+    "cases": "Ten actual-method custody scenarios per six roles and four resources/create_output scenarios. Faults cover open refusal, partially committed registration, uncertain close, borrowed descriptors, post-close bookkeeping, diagnostic errors, cleanup with pending uncertain ownership and descriptor ceiling. Exclusive new-root cases cover exact mutation order, identity drift, existing root and fchown failure.",
+    "custody": "Mark-before-close, sticky uncertainty and no numeric descriptor retry are asserted against simulated release-then-raise and numeric descriptor reuse. A prior operation failure stays a failure even when a later cleanup positively closes the owned descriptor.",
+    "resources": "Inherited limits are only lowered: CPU10/12seconds, AS256MiB, descriptors32, FSIZE/core0. Input bounds, AST100000, fake calls4096 and16KiB output are fixed. Original test/runtime floors remain unchanged.",
+    "deadline": "15seconds starts before receipt validation. Existing interval timer must be inactive. Finally cancels own timer and restores prior handler. Restoration failure, deadline overrun or final post-flush exception invalidates PASS. Provider timeout25 bounds the original run.",
+    "rss": "Initial/final ru_maxrss are expressly inherited process-lifetime high-water marks, not fresh-worker peak and not reset.",
+    "targetActivity": "No real target filesystem or descriptor operations, process child, network, Go, GNU, namespace or Native events. Stdlib/provider startup and result output exist outside the simulated target.",
+    "scope": "Tests validate the selected real methods using fake dependencies. They do not prove kernel SGID/close behavior, installed filesystem permissions, current source admission or any Native56 acceptance."
+  },
+  "configuration": {
+    "gitBlob": "474af8f4227a95db5f2f619e0fb0f80e56567429",
+    "bytes": 28382,
+    "sha256": "f20ba943260f8b3a5cb092279eb33468b304f3769bb541ee2d774615806597fe"
+  },
+  "bundle": {
+    "gitBlob": "38601a9c0016030ccb51438e8b94dd6f213e40ba",
+    "bytes": 441225,
+    "sha256": "99ea528251e6dac151b5d5008c749b96e5524a1a255a94829fd01d37eff27060"
+  },
+  "invocation": {
+    "tool": "SentinelX sentinel_script_run",
+    "host": "host_299cf75f6b338ecd",
+    "interpreter": "python3",
+    "filename": "native56_received_custody_faults.py",
+    "args": [],
+    "cwd": "/mnt/development/projects",
+    "timeout": 25,
+    "background": false,
+    "cleanup": true
+  },
+  "acceptance": {
+    "requires": [
+      "Exact original provider envelope and full nontruncated stdout",
+      "Original exit code 0 with no provider error",
+      "Exact current six source pins and configuration/bundle pins",
+      "All 64 exact names in their frozen order, all status PASS",
+      "All source/definition/constructor/constant inventories exact",
+      "No alarm-restoration errors and actual elapsed <15 seconds",
+      "Recorded limits do not raise inherited values",
+      "Result fits 16KiB and contains explicit non-native scope",
+      "Whole durable original bytes and Root independent qualification"
+    ],
+    "scope": "Only synthetic actual-method descriptor and exclusive-root operation-order behavior. All Native56 runtime prerequisites and the original native test cohort remain pending.",
+    "publication": "Preserve original helpers, initial four drafts, narrow bookkeeping refinements, original aggregate finding, all E narrow successors/inverses, the four-current source proof/contract and Root peer. Append the future actual result separately; never rewrite this pending-at-freeze contract."
+  },
+  "remainingConcreteFindings": 0,
+  "actualAtFreeze": null,
+  "noPriorWorkerExecution": true
+}

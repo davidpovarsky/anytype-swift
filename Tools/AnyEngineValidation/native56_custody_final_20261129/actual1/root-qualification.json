@@ -1,0 +1,220 @@
+{
+  "schema": "pinkha-native56-received-custody-root-actual-qualification-v1",
+  "status": "PASS_RECEIVED_CUSTODY_FAULTS_NOT_NATIVE_ACCEPTANCE",
+  "worker": {
+    "gitBlob": "9d59748bd4eba576ee08d9c8bdca16f15a71768e",
+    "bytes": 521396,
+    "sha256": "24d5c4b1b29c906e04b72c977b0ef58406f412a63318b06c0e2bb4f7c3992f19"
+  },
+  "contract": {
+    "gitBlob": "09150d64c4236fbfbba5f521cde2bd2ec75ba22c",
+    "bytes": 22814,
+    "sha256": "0df7c211d0567486776967475b25027303740c906390512d5c808a06b987dc6a"
+  },
+  "independentPeer": {
+    "gitBlob": "2e8ec88985f8b05f2257d212ac256b8192e6711c",
+    "bytes": 43139,
+    "sha256": "ee64fa037da9380545d2af169f9ac0ed72b61b640c514463772017cafb8fd879"
+  },
+  "lifecyclePeer": {
+    "gitBlob": "5c152a8aae7bcb4500b3e90b7e40a603927b48fe",
+    "bytes": 5468,
+    "sha256": "2a94f99c4392fb2230783e2d8d7b432c50eb09bd57561aa1a580056db9f93614"
+  },
+  "originalProvider": {
+    "gitBlob": "c7775a2b2012615dd93633b34bbaceb2a56f5513",
+    "bytes": 14968,
+    "sha256": "5d0be914827f4655db0ab2e85c08552c8ae5a174cde9e35e27ddde4d9c1c9cba"
+  },
+  "originalStdout": {
+    "gitBlob": "c1db49ecfb7c5b7aac7840b925d4f4fef4f68768",
+    "bytes": 13124,
+    "sha256": "aabbf3c41b977b02d6693d2396ca089366791ced85b59f3df570c14700f9e1d6"
+  },
+  "provider": {
+    "ok": true,
+    "returncode": 0,
+    "durationSeconds": 0.33,
+    "command": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_f3857f8d2ef9426abfa6a114494eae94/native56_received_custody_faults.py"
+    ],
+    "cleanup": true,
+    "explicitTimeoutOrTruncationField": "Not exposed by this synchronous provider; not invented. Full parsed original result joins all64 ordered expected cases, six exact subjects and all bounded inventories."
+  },
+  "observed": {
+    "syntheticCases": 64,
+    "allOrderedCasesPass": true,
+    "receivedRecords": 6,
+    "receivedBytes": 330007,
+    "actualFunctionDefinitions": 51,
+    "actualConstantDeclarations": 13,
+    "actualConstructorStateAssignments": 22,
+    "syntaxNodesVisited": 51063,
+    "simulatedOperationCount": 1069,
+    "elapsedSeconds": 0.17928091064095497,
+    "alarmRestorationErrors": [],
+    "appliedLimits": [
+      {
+        "applied": [
+          10,
+          12
+        ],
+        "before": [
+          -1,
+          -1
+        ],
+        "name": "CPU"
+      },
+      {
+        "applied": [
+          268435456,
+          268435456
+        ],
+        "before": [
+          -1,
+          -1
+        ],
+        "name": "AS"
+      },
+      {
+        "applied": [
+          0,
+          0
+        ],
+        "before": [
+          -1,
+          -1
+        ],
+        "name": "FSIZE"
+      },
+      {
+        "applied": [
+          0,
+          0
+        ],
+        "before": [
+          0,
+          -1
+        ],
+        "name": "CORE"
+      },
+      {
+        "applied": [
+          32,
+          32
+        ],
+        "before": [
+          1024,
+          524288
+        ],
+        "name": "NOFILE"
+      }
+    ],
+    "pythonFlags": {
+      "dontWriteBytecode": true,
+      "isolated": 0,
+      "noSite": 0,
+      "optimize": 0
+    },
+    "providerProcessLifetimeMaxRSSKiBBefore": 53316,
+    "providerProcessLifetimeMaxRSSKiBAfter": 53316,
+    "rssCounterScope": "Inherited process-lifetime high-water mark; not a fresh-worker peak and never reset."
+  },
+  "caseNames": [
+    "source/normal-registration-and-close",
+    "source/operation-failure-before-fd",
+    "source/registration-failure-cleanup",
+    "source/registration-failure-uncertain-cleanup",
+    "source/uncertain-close-immediate-finally",
+    "source/foreign-or-borrowed-fd-exclusion",
+    "source/bookkeeping-failure-after-close",
+    "source/other-cleanup-keeps-uncertain-custody",
+    "source/diagnostic-allocation-keeps-custody",
+    "source/prospective-fd-ceiling",
+    "resources/normal-registration-and-close",
+    "resources/operation-failure-before-fd",
+    "resources/registration-failure-cleanup",
+    "resources/registration-failure-uncertain-cleanup",
+    "resources/uncertain-close-immediate-finally",
+    "resources/foreign-or-borrowed-fd-exclusion",
+    "resources/bookkeeping-failure-after-close",
+    "resources/other-cleanup-keeps-uncertain-custody",
+    "resources/diagnostic-allocation-keeps-custody",
+    "resources/prospective-fd-ceiling",
+    "models/normal-registration-and-close",
+    "models/operation-failure-before-fd",
+    "models/registration-failure-cleanup",
+    "models/registration-failure-uncertain-cleanup",
+    "models/uncertain-close-immediate-finally",
+    "models/foreign-or-borrowed-fd-exclusion",
+    "models/bookkeeping-failure-after-close",
+    "models/other-cleanup-keeps-uncertain-custody",
+    "models/diagnostic-allocation-keeps-custody",
+    "models/prospective-fd-ceiling",
+    "osuserInputs/normal-registration-and-close",
+    "osuserInputs/operation-failure-before-fd",
+    "osuserInputs/registration-failure-cleanup",
+    "osuserInputs/registration-failure-uncertain-cleanup",
+    "osuserInputs/uncertain-close-immediate-finally",
+    "osuserInputs/foreign-or-borrowed-fd-exclusion",
+    "osuserInputs/bookkeeping-failure-after-close",
+    "osuserInputs/other-cleanup-keeps-uncertain-custody",
+    "osuserInputs/diagnostic-allocation-keeps-custody",
+    "osuserInputs/prospective-fd-ceiling",
+    "owned/normal-registration-and-close",
+    "owned/operation-failure-before-fd",
+    "owned/registration-failure-cleanup",
+    "owned/registration-failure-uncertain-cleanup",
+    "owned/uncertain-close-immediate-finally",
+    "owned/foreign-or-borrowed-fd-exclusion",
+    "owned/bookkeeping-failure-after-close",
+    "owned/other-cleanup-keeps-uncertain-custody",
+    "owned/diagnostic-allocation-keeps-custody",
+    "owned/prospective-fd-ceiling",
+    "aggregate/normal-registration-and-close",
+    "aggregate/operation-failure-before-fd",
+    "aggregate/registration-failure-cleanup",
+    "aggregate/registration-failure-uncertain-cleanup",
+    "aggregate/uncertain-close-immediate-finally",
+    "aggregate/foreign-or-borrowed-fd-exclusion",
+    "aggregate/bookkeeping-failure-after-close",
+    "aggregate/other-cleanup-keeps-uncertain-custody",
+    "aggregate/diagnostic-allocation-keeps-custody",
+    "aggregate/prospective-fd-ceiling",
+    "resources/new-exclusive-sgid-normalization",
+    "resources/changed-inode-refuses-normalization",
+    "resources/preexisting-output-refused",
+    "resources/fchown-failure-preserves-custody"
+  ],
+  "scope": {
+    "actualFilesystemPermissionsProven": false,
+    "actualSelectedConstructorStateExecuted": true,
+    "actualSelectedDefinitionsExecuted": true,
+    "allNativeEventsStillPending": true,
+    "capacityGuardsAreSyntheticCallbacks": true,
+    "completeSourceBodiesPinned": true,
+    "descriptorOperationsUseOnlyFakeOS": true,
+    "kernelCloseOrSGIDBehaviorProven": false,
+    "newRootCasesExerciseActualCreateOutput": true,
+    "onePureAggregateConstructorExecuted": true,
+    "originalModuleTopLevelExecuted": false,
+    "priorFailureIsNotOverriddenByPositiveDescriptorClosure": true,
+    "signalMasksUseOnlyFakeSignal": true
+  },
+  "activity": {
+    "GNUCommands": 0,
+    "GoCommands": 0,
+    "children": 0,
+    "installation": false,
+    "nativeEvents": 0,
+    "networkOperations": 0,
+    "realTargetDescriptorOperations": 0,
+    "realTargetReads": 0,
+    "realTargetWrites": 0,
+    "runtimeAcceptance": false
+  },
+  "acceptance": "Only the final9d597 received-source worker was dispatched once. All64 actual-method synthetic cases passed under exact source/config/bundle pins and nonraising limits. No previous worker draft was executed; no accepted suite replay, native runtime or installed-resource credit is claimed."
+}
