@@ -1,0 +1,973 @@
+{
+  "schema": "pinkha-heart17-metadata-descriptor-ownership-correction-v1",
+  "status": "COMPLETE_SOURCE_ONLY_UNBOUND_NO_HOST_OR_PARSE",
+  "finding": {
+    "reporter": "Root independent whole-source review",
+    "preservedOwner": {
+      "gitBlob": "31a84f89fd5e5fee62971b91620cdc45e5cc3c47",
+      "bytes": 71370,
+      "sha256": "81e19699435d89a02fe5092100be3fcc459551d3602a0dae2f33353e51502f5e"
+    },
+    "preservedWrapper": {
+      "gitBlob": "17ff08e95f61fd981e67d0f421b188ed8dc4fbf4",
+      "bytes": 29364,
+      "sha256": "3307838c102ee6396d7edb7274c0974f8de8f820dd5b2a56df7e379935fd7178"
+    },
+    "text": "An asynchronous raising SIGALRM, SIGTERM or SIGINT may arrive after os.open has acquired a descriptor but before track/fds.append registers it, or between os.close and registry removal. The former final empty registry did not positively account for such an acquisition.",
+    "scope": "Explicit owner and wrapper descriptors plus the owned directory iterator descriptors; unchanged f9 retains its separate reviewed ownership scope."
+  },
+  "current": {
+    "owner": {
+      "gitBlob": "28083e994a47cb84b8cf8924a1db28d5f294b039",
+      "bytes": 75744,
+      "sha256": "3230789761361bcf5c7baac0354f173f73efeaf78ca1288327a63513171231f7"
+    },
+    "wrapper": {
+      "gitBlob": "015fef8e3e90f9f879ffb404623a8e7dbdb91d13",
+      "bytes": 33552,
+      "sha256": "37e8f1e2e66288eb7c07d05129b465006e51b584e464f350b426ac1cbadeb6a9"
+    },
+    "packetTemplate": {
+      "gitBlob": "b3a1a1080882eec00741485b29060d6951701a7a",
+      "bytes": 110279,
+      "sha256": "6a4635856b4beca246f7c41c36b8b50ebdf138c124ed6347591315bff131c336"
+    },
+    "sharedOwnershipBlock": {
+      "gitBlob": "164bf63b58545184f975be2f1a2502e8e0a9d468",
+      "bytes": 4021,
+      "sha256": "44efb583d312d041afefbeed31f26aa2183757632508f84adb74edc12c77bc09"
+    }
+  },
+  "preserved": {
+    "packetTemplate": {
+      "gitBlob": "3aa5c1ff91d4e9297538c1f110c2ce2815042ada",
+      "bytes": 104695,
+      "sha256": "f796be4373b846cc7de8d381c41a5add13282d679cd03a8733b4c9b010e88737"
+    },
+    "sourceProof": {
+      "gitBlob": "5a48e1ed74ec067d727b9c520d0f4766417a8f0c",
+      "bytes": 22083,
+      "sha256": "ab74c3433c59dc8ea8eddbcd722f17a95622c553ad8dcd92a5b7ecffab332408"
+    },
+    "contract": {
+      "gitBlob": "1ec473226b0551027f39d1f0e46499860faf1307",
+      "bytes": 19231,
+      "sha256": "d992a78324a2823abbbc31182aa12d965363419295bf7999f3f7f7a940fd2cd5"
+    }
+  },
+  "exactLiteralEdits": {
+    "owner": [
+      {
+        "label": "context manager import",
+        "before": "import base64\n",
+        "after": "import base64\nimport contextlib\n",
+        "count": 1
+      },
+      {
+        "label": "ownership registries",
+        "before": "live_fds = set()\n",
+        "after": "live_fds = {}\nlive_scanners = {}\n",
+        "count": 1
+      },
+      {
+        "label": "atomic acquisition and close helpers",
+        "before": "def track(fd):\n    if len(live_fds) >= 24:\n        os.close(fd)\n        raise RuntimeError(\"bounded explicitly owned descriptors\")\n    live_fds.add(fd)\n    return fd\n\n\ndef close(fd):\n    os.close(fd)\n    live_fds.remove(fd)\n\n\n",
+        "after": "OWNERSHIP_SIGNALS = {signal.SIGALRM, signal.SIGTERM, signal.SIGINT}\nOWNED_HANDLE_LIMIT = 24\n\n\ndef fd_token(fd):\n    observed = os.fstat(fd)\n    return (observed.st_dev, observed.st_ino, stat.S_IFMT(observed.st_mode))\n\n\ndef open_owned(path, flags, mode=0o777, *, dir_fd=None):\n    previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNERSHIP_SIGNALS)\n    fd = None\n    try:\n        need(len(live_fds) + len(live_scanners) < OWNED_HANDLE_LIMIT,\n             \"prospective owned descriptor/iterator bound\")\n        fd = os.open(path, flags, mode, dir_fd=dir_fd)\n        try:\n            live_fds[fd] = {\"identity\": None, \"uncertainClose\": False}\n        except BaseException:\n            # Registration itself must not strand a successful acquisition.\n            os.close(fd)\n            raise\n        try:\n            live_fds[fd][\"identity\"] = fd_token(fd)\n        except BaseException:\n            try:\n                os.close(fd)\n            except BaseException:\n                live_fds[fd][\"uncertainClose\"] = True\n            else:\n                del live_fds[fd]\n            raise\n        return fd\n    finally:\n        # A pending handler can raise here, before the caller assigns its local\n        # variable. The global registry already owns the acquired descriptor.\n        signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n\n\ndef close_owned(fd):\n    previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNERSHIP_SIGNALS)\n    try:\n        need(fd in live_fds, \"only a registered owned descriptor may be closed\")\n        entry = live_fds[fd]\n        need(not entry[\"uncertainClose\"] and entry[\"identity\"] is not None,\n             \"never repeat an uncertain descriptor close\")\n        try:\n            need(fd_token(fd) == entry[\"identity\"], \"same owned descriptor inode/type\")\n        except BaseException:\n            entry[\"uncertainClose\"] = True\n            raise\n        try:\n            os.close(fd)\n        except BaseException:\n            entry[\"uncertainClose\"] = True\n            raise\n        del live_fds[fd]\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n\n\ndef close_scanner(key):\n    previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNERSHIP_SIGNALS)\n    try:\n        need(key in live_scanners, \"registered directory iterator\")\n        entry = live_scanners[key]\n        need(not entry[\"uncertainClose\"], \"never repeat an uncertain iterator close\")\n        try:\n            entry[\"iterator\"].close()\n        except BaseException:\n            entry[\"uncertainClose\"] = True\n            raise\n        del live_scanners[key]\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n\n\n@contextlib.contextmanager\ndef owned_entries(fd):\n    scanner = None\n    key = None\n    try:\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNERSHIP_SIGNALS)\n        try:\n            need(len(live_fds) + len(live_scanners) < OWNED_HANDLE_LIMIT,\n                 \"prospective directory iterator bound\")\n            scanner = os.scandir(fd)\n            key = id(scanner)\n            live_scanners[key] = {\"iterator\": scanner, \"uncertainClose\": False}\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n        yield scanner\n    finally:\n        if key is not None and key in live_scanners:\n            close_scanner(key)\n\n\ndef close_all_owned(keep=None):\n    previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNERSHIP_SIGNALS)\n    errors = []\n    try:\n        for key in list(live_scanners):\n            try:\n                close_scanner(key)\n            except BaseException as error:\n                errors.append(type(error).__name__ + \": \" + str(error))\n        for fd in reversed(list(live_fds)):\n            if fd == keep:\n                continue\n            try:\n                close_owned(fd)\n            except BaseException as error:\n                errors.append(type(error).__name__ + \": \" + str(error))\n        return errors\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n\n\nclose = close_owned\n\n\n",
+        "count": 1
+      },
+      {
+        "label": "owned open site 1",
+        "before": "track(os.open(\"/\", DIR_FLAGS))",
+        "after": "open_owned(\"/\", DIR_FLAGS)",
+        "count": 1
+      },
+      {
+        "label": "owned open site 2",
+        "before": "track(os.open(part, DIR_FLAGS, dir_fd=fd))",
+        "after": "open_owned(part, DIR_FLAGS, dir_fd=fd)",
+        "count": 1
+      },
+      {
+        "label": "owned open site 3",
+        "before": "track(os.open(name, FILE_FLAGS, dir_fd=parent_fd))",
+        "after": "open_owned(name, FILE_FLAGS, dir_fd=parent_fd)",
+        "count": 1
+      },
+      {
+        "label": "owned open site 4",
+        "before": "track(os.open(path.name, DIR_FLAGS, dir_fd=parent_fd))",
+        "after": "open_owned(path.name, DIR_FLAGS, dir_fd=parent_fd)",
+        "count": 1
+      },
+      {
+        "label": "owned open site 5",
+        "before": "track(os.open(path.name, os.O_WRONLY | os.O_CREAT | os.O_EXCL |\n                           os.O_NOFOLLOW | os.O_CLOEXEC, 0o600, dir_fd=parent_fd))",
+        "after": "open_owned(path.name, os.O_WRONLY | os.O_CREAT | os.O_EXCL |\n                           os.O_NOFOLLOW | os.O_CLOEXEC, 0o600, dir_fd=parent_fd)",
+        "count": 1
+      },
+      {
+        "label": "owned open site 6",
+        "before": "track(os.open(\"/proc/meminfo\", os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC))",
+        "after": "open_owned(\"/proc/meminfo\", os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)",
+        "count": 1
+      },
+      {
+        "label": "owned open site 7",
+        "before": "track(os.open(\"/proc/%d/stat\" % member,\n                               os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC))",
+        "after": "open_owned(\"/proc/%d/stat\" % member,\n                               os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)",
+        "count": 1
+      },
+      {
+        "label": "owned open site 8",
+        "before": "track(os.open(name, FILE_FLAGS, dir_fd=directory_fd))",
+        "after": "open_owned(name, FILE_FLAGS, dir_fd=directory_fd)",
+        "count": 1
+      },
+      {
+        "label": "owned open site 9",
+        "before": "track(os.open(\"/proc/self/ns/mnt\", os.O_RDONLY | os.O_CLOEXEC))",
+        "after": "open_owned(\"/proc/self/ns/mnt\", os.O_RDONLY | os.O_CLOEXEC)",
+        "count": 1
+      },
+      {
+        "label": "owned directory iterators",
+        "before": "with os.scandir(fd) as entries:",
+        "after": "with owned_entries(fd) as entries:",
+        "count": 4
+      },
+      {
+        "label": "truthful closure flags",
+        "before": "not live_fds",
+        "after": "not live_fds and not live_scanners",
+        "count": 6
+      },
+      {
+        "label": "bounded interrupted acquisition unwind",
+        "before": "    final_ok = False\n    try:\n        if files is not None",
+        "after": "    final_ok = False\n    try:\n        if live_fds or live_scanners:\n            unwind_errors = close_all_owned()\n            result[\"descriptorUnwindErrors\"] = unwind_errors\n            need(not unwind_errors and not live_fds and not live_scanners,\n                 \"all interrupted acquisitions closed without uncertainty\")\n    except BaseException as unwind_error:\n        remember(\"bounded-owned-descriptor-unwind\", unwind_error)\n    try:\n        if files is not None",
+        "count": 1
+      },
+      {
+        "label": "corrected wrapper exact pin",
+        "before": "    expected_wrapper = {\"gitBlob\":\"17ff08e95f61fd981e67d0f421b188ed8dc4fbf4\",\"bytes\":29364,\"sha256\":\"3307838c102ee6396d7edb7274c0974f8de8f820dd5b2a56df7e379935fd7178\"}\n",
+        "after": "    expected_wrapper = {\"gitBlob\":\"015fef8e3e90f9f879ffb404623a8e7dbdb91d13\",\"bytes\":33552,\"sha256\":\"37e8f1e2e66288eb7c07d05129b465006e51b584e464f350b426ac1cbadeb6a9\"}\n",
+        "count": 1
+      }
+    ],
+    "wrapper": [
+      {
+        "label": "context manager import",
+        "before": "import ctypes\n",
+        "after": "import ctypes\nimport contextlib\n",
+        "count": 1
+      },
+      {
+        "label": "owned descriptor and iterator registries",
+        "before": "fds = []\n",
+        "after": "live_fds = {}\nlive_scanners = {}\n",
+        "count": 1
+      },
+      {
+        "label": "global registry already owns kept directory",
+        "before": "    fd = open_directory(path)\n    fds.append(fd)\n    st = os.fstat(fd)\n",
+        "after": "    fd = open_directory(path)\n    st = os.fstat(fd)\n",
+        "count": 1
+      },
+      {
+        "label": "normal exact driver-only ownership",
+        "before": "    for fd in reversed(fds):\n        os.close(fd)\n    fds.clear()\n    root_fd = None\n",
+        "after": "    cleanup_errors = close_all_owned(keep=go_fd)\n    require(not cleanup_errors and set(live_fds) == {go_fd} and not live_scanners,\n            \"all pre-exec owned handles closed except exact Go descriptor\")\n    root_fd = None\n",
+        "count": 1
+      },
+      {
+        "label": "failure owns interrupted acquisitions and reports uncertain close",
+        "before": "    for fd in reversed(fds):\n        try:\n            os.close(fd)\n        except OSError:\n            pass\n    if go_fd is not None:\n        try:\n            os.close(go_fd)\n        except OSError:\n            pass\n",
+        "after": "    failure[\"cleanupErrors\"] = close_all_owned()\n    failure[\"allOwnedDescriptorsClosed\"] = not live_fds and not live_scanners\n",
+        "count": 1
+      },
+      {
+        "label": "every explicit acquisition",
+        "before": "os.open(",
+        "after": "open_owned(",
+        "count": 9
+      },
+      {
+        "label": "every explicit close",
+        "before": "os.close(",
+        "after": "close_owned(",
+        "count": 14
+      },
+      {
+        "label": "owned directory iterator",
+        "before": "with os.scandir(fd) as entries:",
+        "after": "with owned_entries(fd) as entries:",
+        "count": 1
+      },
+      {
+        "label": "identical signal-masked ownership helper",
+        "before": "def guard():\n",
+        "after": "need = require\n\n\nOWNERSHIP_SIGNALS = {signal.SIGALRM, signal.SIGTERM, signal.SIGINT}\nOWNED_HANDLE_LIMIT = 24\n\n\ndef fd_token(fd):\n    observed = os.fstat(fd)\n    return (observed.st_dev, observed.st_ino, stat.S_IFMT(observed.st_mode))\n\n\ndef open_owned(path, flags, mode=0o777, *, dir_fd=None):\n    previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNERSHIP_SIGNALS)\n    fd = None\n    try:\n        need(len(live_fds) + len(live_scanners) < OWNED_HANDLE_LIMIT,\n             \"prospective owned descriptor/iterator bound\")\n        fd = os.open(path, flags, mode, dir_fd=dir_fd)\n        try:\n            live_fds[fd] = {\"identity\": None, \"uncertainClose\": False}\n        except BaseException:\n            # Registration itself must not strand a successful acquisition.\n            os.close(fd)\n            raise\n        try:\n            live_fds[fd][\"identity\"] = fd_token(fd)\n        except BaseException:\n            try:\n                os.close(fd)\n            except BaseException:\n                live_fds[fd][\"uncertainClose\"] = True\n            else:\n                del live_fds[fd]\n            raise\n        return fd\n    finally:\n        # A pending handler can raise here, before the caller assigns its local\n        # variable. The global registry already owns the acquired descriptor.\n        signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n\n\ndef close_owned(fd):\n    previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNERSHIP_SIGNALS)\n    try:\n        need(fd in live_fds, \"only a registered owned descriptor may be closed\")\n        entry = live_fds[fd]\n        need(not entry[\"uncertainClose\"] and entry[\"identity\"] is not None,\n             \"never repeat an uncertain descriptor close\")\n        try:\n            need(fd_token(fd) == entry[\"identity\"], \"same owned descriptor inode/type\")\n        except BaseException:\n            entry[\"uncertainClose\"] = True\n            raise\n        try:\n            os.close(fd)\n        except BaseException:\n            entry[\"uncertainClose\"] = True\n            raise\n        del live_fds[fd]\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n\n\ndef close_scanner(key):\n    previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNERSHIP_SIGNALS)\n    try:\n        need(key in live_scanners, \"registered directory iterator\")\n        entry = live_scanners[key]\n        need(not entry[\"uncertainClose\"], \"never repeat an uncertain iterator close\")\n        try:\n            entry[\"iterator\"].close()\n        except BaseException:\n            entry[\"uncertainClose\"] = True\n            raise\n        del live_scanners[key]\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n\n\n@contextlib.contextmanager\ndef owned_entries(fd):\n    scanner = None\n    key = None\n    try:\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNERSHIP_SIGNALS)\n        try:\n            need(len(live_fds) + len(live_scanners) < OWNED_HANDLE_LIMIT,\n                 \"prospective directory iterator bound\")\n            scanner = os.scandir(fd)\n            key = id(scanner)\n            live_scanners[key] = {\"iterator\": scanner, \"uncertainClose\": False}\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n        yield scanner\n    finally:\n        if key is not None and key in live_scanners:\n            close_scanner(key)\n\n\ndef close_all_owned(keep=None):\n    previous = signal.pthread_sigmask(signal.SIG_BLOCK, OWNERSHIP_SIGNALS)\n    errors = []\n    try:\n        for key in list(live_scanners):\n            try:\n                close_scanner(key)\n            except BaseException as error:\n                errors.append(type(error).__name__ + \": \" + str(error))\n        for fd in reversed(list(live_fds)):\n            if fd == keep:\n                continue\n            try:\n                close_owned(fd)\n            except BaseException as error:\n                errors.append(type(error).__name__ + \": \" + str(error))\n        return errors\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n\n\ndef guard():\n",
+        "count": 1
+      }
+    ]
+  },
+  "packetInverse": {
+    "rule": "Replace readonlyWrapper with the selected whole source pin and canonical base64 of that exact source, then serialize identically.",
+    "beforeWrapper": {
+      "gitBlob": "17ff08e95f61fd981e67d0f421b188ed8dc4fbf4",
+      "bytes": 29364,
+      "sha256": "3307838c102ee6396d7edb7274c0974f8de8f820dd5b2a56df7e379935fd7178"
+    },
+    "afterWrapper": {
+      "gitBlob": "015fef8e3e90f9f879ffb404623a8e7dbdb91d13",
+      "bytes": 33552,
+      "sha256": "37e8f1e2e66288eb7c07d05129b465006e51b584e464f350b426ac1cbadeb6a9"
+    },
+    "allOtherFieldsIdentical": true
+  },
+  "wholeJoins": {
+    "owner": {
+      "rules": 16,
+      "occurrences": 24,
+      "wholeForward": true,
+      "wholeReverse": true
+    },
+    "wrapper": {
+      "rules": 9,
+      "occurrences": 30,
+      "wholeForward": true,
+      "wholeReverse": true
+    },
+    "packet": {
+      "singleChangedField": "readonlyWrapper",
+      "wholeForward": true,
+      "wholeReverse": true,
+      "canonicalSerialization": "JSON.stringify(value, null, 2) + LF"
+    }
+  },
+  "sharedBlock": {
+    "bytes": 4021,
+    "sha256": "44efb583d312d041afefbeed31f26aa2183757632508f84adb74edc12c77bc09",
+    "occurrencesInEachControl": 1,
+    "functions": [
+      "fd_token",
+      "open_owned",
+      "close_owned",
+      "close_scanner",
+      "owned_entries",
+      "close_all_owned"
+    ],
+    "dependencies": [
+      "os",
+      "signal",
+      "stat",
+      "contextlib",
+      "need(value,message)",
+      "live_fds dictionary",
+      "live_scanners dictionary"
+    ],
+    "registriesInitializedEmpty": true,
+    "signalSet": [
+      "SIGALRM",
+      "SIGTERM",
+      "SIGINT"
+    ],
+    "prospectiveCombinedHandleLimit": 24,
+    "maskRestoration": "Every acquisition/registration and close/removal critical section restores the previous mask. A pending raising handler may run before the caller receives its return; the global registry already owns the descriptor.",
+    "closeIdentity": "Device, inode and file type must equal the recorded acquired descriptor. Unknown, identity-ambiguous or uncertain-close entries remain failures and are not retried.",
+    "scanners": "Directory iterator creation and registration are under the same signal mask; context cleanup and global unwinding close the actual iterator object and report uncertain close.",
+    "boundedCleanup": "Only the bounded current registries are traversed. Failure paths preserve all partial file bytes; no output deletion is added."
+  },
+  "explicitSiteInventory": {
+    "owner": {
+      "opens": 9,
+      "scandirSites": 4,
+      "directDupSites": 0,
+      "ordinaryCloses": "Existing close() call sites use the close_owned alias; raw os.close occurs only in the shared block.",
+      "finalClosureFlagsIncludeBothRegistries": 6
+    },
+    "wrapper": {
+      "opens": 9,
+      "ordinaryCloses": 14,
+      "scandirSites": 1,
+      "directDupSites": 0,
+      "normalCleanup": "Close every registered handle except the positively admitted Go FD, then retain the existing exact 0..255 actual FD check.",
+      "failureCleanup": "Close all registered handles even if a pending signal prevented assignment to root_fd/go_fd/local fd; expose cleanup errors and both-registry closure."
+    }
+  },
+  "wholeFunctionComparisons": {
+    "method": "Each def starts at column0 and ends before the next nonblank column0 line. Retained trailing blank lines are included; whole literal inverses are authoritative for decorators/top-level code.",
+    "owner": {
+      "beforeFunctions": 45,
+      "afterFunctions": 49,
+      "unchanged": [
+        {
+          "name": "need",
+          "bytes": 82,
+          "sha256": "d723bb96b6c464c81dd83d700ef8a03660795c4c6b1c8680fc636c1370e18fda"
+        },
+        {
+          "name": "check_time",
+          "bytes": 92,
+          "sha256": "1b33e500fc26a8d0cda516d3282eb3fd3623b2ad25f0b6106a8ebec609d4d32d"
+        },
+        {
+          "name": "interrupted",
+          "bytes": 113,
+          "sha256": "9f6e2ac3195c7f206bbc0659115db47f53280035f3bec51f33b643b3c02e5840"
+        },
+        {
+          "name": "identity",
+          "bytes": 226,
+          "sha256": "038097c859b1913d20c0036eb593cfcfdd9d0119487343016fd3725636f2b09f"
+        },
+        {
+          "name": "owner5",
+          "bytes": 86,
+          "sha256": "e8eb2f1b1f6a08f8a23c52c15c02598f71cae4eb8dd78edcf35211ad8b6d37a3"
+        },
+        {
+          "name": "absolute",
+          "bytes": 355,
+          "sha256": "4c19a9de9aaa228bccc1a129f4a7a763a1801f99ae31af8f532b6b98af3c7b8a"
+        },
+        {
+          "name": "relative",
+          "bytes": 384,
+          "sha256": "25d9f77755a53855024d37d79f0939b43ddbed8a60dd558c1a2be878dd37e266"
+        },
+        {
+          "name": "stat_file",
+          "bytes": 220,
+          "sha256": "5c9635fb63e461326b297147eb3a741e2932268388ff040b5ca37e9a75070b8d"
+        },
+        {
+          "name": "unique_object",
+          "bytes": 172,
+          "sha256": "deb82711d2dab0f8488fc72d30a31abfdf15c67522069df66d18933702983a32"
+        },
+        {
+          "name": "reject_constant",
+          "bytes": 90,
+          "sha256": "5836107681a650247df7d9340fb89e634b27a997b56f1b198e64156871fb16d1"
+        },
+        {
+          "name": "parse_json",
+          "bytes": 115,
+          "sha256": "7efbdcbacf2e9e166149f249683aeb06b2bf378d29f18a8fb92a9b4cab03ec23"
+        },
+        {
+          "name": "canonical",
+          "bytes": 123,
+          "sha256": "36d372cd896e96dd95a5554069f7810001ae5545950fbe60cd198e7611177eab"
+        },
+        {
+          "name": "decoded_body",
+          "bytes": 545,
+          "sha256": "448f9ed92ef58de02ce407de50aa87f7a06da173fa4b621c30d3c720848f5b59"
+        },
+        {
+          "name": "sync_directory",
+          "bytes": 135,
+          "sha256": "d6004ea5a3e13d8b3185a14a48a1251e8f9f9caca7de9c425b5194d182d9bf15"
+        },
+        {
+          "name": "save",
+          "bytes": 287,
+          "sha256": "7914cf1d2230057074df68770afded1fe6c9c92147927c0405ec1ba1b0e0e9c9"
+        },
+        {
+          "name": "save_final",
+          "bytes": 1258,
+          "sha256": "d790d25decda166087ac95eb05f1a9aef77f27cc366ab56087016142828b9156"
+        },
+        {
+          "name": "floors",
+          "bytes": 296,
+          "sha256": "f57b2d32484616623fa1a209c932a0218e41a7762cf6c73394a15839d814e4d1"
+        },
+        {
+          "name": "census",
+          "bytes": 744,
+          "sha256": "9104512e72ab396fdc85c74b9ea4cd6ecc63dd4ba06e07fcca28c5fcfec0e9ce"
+        },
+        {
+          "name": "observe",
+          "bytes": 272,
+          "sha256": "4d0e13508b5c0966ec52d95b6f16959be8ae236bdfdfeffa247f264d88726f60"
+        },
+        {
+          "name": "closed_success",
+          "bytes": 338,
+          "sha256": "1ec3a9e358950a53bcac2f5b69ef85e95417b7baf11ff73c57b2967ae5563c15"
+        },
+        {
+          "name": "remember",
+          "bytes": 165,
+          "sha256": "6d930aafc24a0948c6c9f45ecb92d6b8352f2960151335855315a893bca59f3b"
+        },
+        {
+          "name": "same_input",
+          "bytes": 353,
+          "sha256": "18440d3bf071fc9277697cb226a9333dde3a181a52b22e1fbd71f82162e62752"
+        },
+        {
+          "name": "git_tree",
+          "bytes": 1553,
+          "sha256": "14b12d094e95979e6e11f743c5972da06ae25ea7a89411c856a3665934eeb651"
+        },
+        {
+          "name": "source_map_admission",
+          "bytes": 5177,
+          "sha256": "05a33c2cb48a57afb8e2ac68c16c5bb0bce2cef47391fe88e5727a99742120dd"
+        },
+        {
+          "name": "audit_source",
+          "bytes": 1664,
+          "sha256": "f5fb6f2bcec9fa7adca65711e3be513c0f8f1a69229a414127e2af18c650c4a4"
+        },
+        {
+          "name": "metadata_names",
+          "bytes": 311,
+          "sha256": "e6ff3d0fa5bc789aa8e36cc7fca54016e7daf917b03607c983b41cacc0b781f8"
+        },
+        {
+          "name": "parse_metadata",
+          "bytes": 823,
+          "sha256": "66c6989a1cf9d0c7d2fdb72a6db0ad1a30ca10e57caafd2fdc9023cb5b848e29"
+        },
+        {
+          "name": "qualify_descriptions",
+          "bytes": 6570,
+          "sha256": "6dae1c0f4e97fb18aa831ae38257f771077a6bb56a1fc0f5596a4f3ad00def1d"
+        },
+        {
+          "name": "qualify_views",
+          "bytes": 4613,
+          "sha256": "f3afed977e5f2318e147dc6fd88092492554ead5a0dd2fe549d02101c71eea3e"
+        },
+        {
+          "name": "retain_control",
+          "bytes": 346,
+          "sha256": "a9781e6e5309b961ac31f59cbfa3388e2635f82a77ea826f04079050c47bf098"
+        },
+        {
+          "name": "command_environment",
+          "bytes": 920,
+          "sha256": "2559c479007b2f9fff60ddde8010268f6505971a66153a7876d331034067c996"
+        }
+      ],
+      "changed": [
+        {
+          "name": "directory",
+          "before": {
+            "name": "directory",
+            "bytes": 1070,
+            "sha256": "5250112c59fd33d30a4e60fcf85adf06aa284205d939ed5fabf2f86db503f6dd"
+          },
+          "after": {
+            "name": "directory",
+            "bytes": 1062,
+            "sha256": "7606e6068180b895a3d51511251ef2c0a7f6f16fc652a4c518a3298cde8ba1f5"
+          }
+        },
+        {
+          "name": "read_file",
+          "before": {
+            "name": "read_file",
+            "bytes": 2334,
+            "sha256": "d54ac929799424171abbb650d41d0099d8f0d5d7f1a4ff2200cf6eae92bcfddf"
+          },
+          "after": {
+            "name": "read_file",
+            "bytes": 2330,
+            "sha256": "e23485d0afdd05c67e7bb62e4bba32838c43b16f91b8da240d15ad94e9b4785c"
+          }
+        },
+        {
+          "name": "private_directory",
+          "before": {
+            "name": "private_directory",
+            "bytes": 1771,
+            "sha256": "6af4238002e47d4f016227e19adfe2a326efdd3c9165c1446d0b591080c1ce31"
+          },
+          "after": {
+            "name": "private_directory",
+            "bytes": 1767,
+            "sha256": "c9b58558869e36dde5c4e5dd18030bf5367ec3acb11403a35a1499bd30ef5a7f"
+          }
+        },
+        {
+          "name": "write_new",
+          "before": {
+            "name": "write_new",
+            "bytes": 1526,
+            "sha256": "162738ce15987d7efe98705620fa0135e5e1bed66e083d510051291393825c52"
+          },
+          "after": {
+            "name": "write_new",
+            "bytes": 1522,
+            "sha256": "2906890e3bd1cbdb4497f58752aa47c3328ae9bc2bac4247d3bcb2d1f00ce9bc"
+          }
+        },
+        {
+          "name": "resources",
+          "before": {
+            "name": "resources",
+            "bytes": 682,
+            "sha256": "29505f068f2ceae56953deee0b2a8e5d4074ff0bfe4ed29e2253b2bb74f49a1a"
+          },
+          "after": {
+            "name": "resources",
+            "bytes": 678,
+            "sha256": "7677f14c9d92e6592a75cdf9259fcf68760507093928afb19642c5c8a854a3f5"
+          }
+        },
+        {
+          "name": "allocated_tree",
+          "before": {
+            "name": "allocated_tree",
+            "bytes": 2241,
+            "sha256": "28c26a556d1f83472a82071218ae5697bda640d9bd846aef122a52d1c3f7e285"
+          },
+          "after": {
+            "name": "allocated_tree",
+            "bytes": 2244,
+            "sha256": "e90609369ced51b7b48cf06b4c3e26d846c65c870371defc39b981a763c20663"
+          }
+        },
+        {
+          "name": "group_rss",
+          "before": {
+            "name": "group_rss",
+            "bytes": 1272,
+            "sha256": "34015fd0a0b1eb9ec568c7956fa4a53ad64e64f0a73faec0c8b24ed4687d5981"
+          },
+          "after": {
+            "name": "group_rss",
+            "bytes": 1268,
+            "sha256": "8cb4d1773ab7bd6556601b0753cd15fb224f380375d30511c1cbd8df428eadc4"
+          }
+        },
+        {
+          "name": "digest",
+          "before": {
+            "name": "digest",
+            "bytes": 1598,
+            "sha256": "9e28c7db83d998261d0fb5eba0b0cbfa5a36f9d983ba2743b3ff3340746b27e5"
+          },
+          "after": {
+            "name": "digest",
+            "bytes": 1594,
+            "sha256": "1f1551deaa2d53e0f1cdf4adc499daddcfa6f2125508ea18389cda390b9805fa"
+          }
+        },
+        {
+          "name": "mount_namespace",
+          "before": {
+            "name": "mount_namespace",
+            "bytes": 221,
+            "sha256": "818a1916f36a717f29c1f703cf006d293770912746969bf76268fa80096ff202"
+          },
+          "after": {
+            "name": "mount_namespace",
+            "bytes": 217,
+            "sha256": "a4aeeb17a46570532d8d5d3fecf80d74a32774b0bd3832767a1202a2f1666c09"
+          }
+        },
+        {
+          "name": "closed_source_names",
+          "before": {
+            "name": "closed_source_names",
+            "bytes": 2267,
+            "sha256": "c69f94a130c27d7efae4ea9d528fb0429dfc13ffc85e3029e086507c610ebb7c"
+          },
+          "after": {
+            "name": "closed_source_names",
+            "bytes": 2270,
+            "sha256": "5ec5b902375dd43321f047199656f75b7d61dbe09113dfb39ef7ddde9eafec7f"
+          }
+        },
+        {
+          "name": "admit_packet",
+          "before": {
+            "name": "admit_packet",
+            "bytes": 3879,
+            "sha256": "8ad7d87424d7f6cebba151567382df5f572b245b957e21d704d253383c1da42f"
+          },
+          "after": {
+            "name": "admit_packet",
+            "bytes": 3879,
+            "sha256": "569d510a5be968ae92e478272fe285f6d935805aa61c14a6a14fddaf679ae90a"
+          }
+        },
+        {
+          "name": "exact_private_preparation",
+          "before": {
+            "name": "exact_private_preparation",
+            "bytes": 1179,
+            "sha256": "19c802a9f5cfe739798656bfca1cf16afce94180d72cdf8e160b30eeb6090245"
+          },
+          "after": {
+            "name": "exact_private_preparation",
+            "bytes": 1182,
+            "sha256": "20e499c4423c7792d9da13a82a77863de8d3f24192e00138dae6a95d0980ee17"
+          }
+        }
+      ],
+      "removed": [
+        "track",
+        "close"
+      ],
+      "added": [
+        {
+          "name": "fd_token",
+          "bytes": 125,
+          "sha256": "322f867e69ac962b03de9842e69e31fea99f5d579439d9e02c11c6f8a1c3c18e"
+        },
+        {
+          "name": "open_owned",
+          "bytes": 1123,
+          "sha256": "eaa23e66d7b59049ab9365630c9a07fd528dd0704f7e8057bc897efba71a805e"
+        },
+        {
+          "name": "close_owned",
+          "bytes": 772,
+          "sha256": "21d83340a3b30829264ec637cb8244da88224d0c41a4adfb4f55164c1aed170d"
+        },
+        {
+          "name": "close_scanner",
+          "bytes": 546,
+          "sha256": "de0008d7c58b5cb69afb6be056f3aedd4bdf39faef95476e43d2f1e3cdf00148"
+        },
+        {
+          "name": "owned_entries",
+          "bytes": 639,
+          "sha256": "5585f0107ba7b33426ef38cf75cc1672587b2dc9621faf4fed0239fbeb34e415"
+        },
+        {
+          "name": "close_all_owned",
+          "bytes": 697,
+          "sha256": "7151f5bc3d84a65c1993f95723d5c7c46dabff07d0c5da5e7aef3fd69967f87d"
+        }
+      ]
+    },
+    "wrapper": {
+      "beforeFunctions": 25,
+      "afterFunctions": 31,
+      "unchanged": [
+        {
+          "name": "require",
+          "bytes": 92,
+          "sha256": "cf979107e3a10d4faa2bb6985ec7949c60692a6faeaab4eb1a600dd52f5827b0"
+        },
+        {
+          "name": "guard",
+          "bytes": 115,
+          "sha256": "cd25984ae889dd48e666db60e170bde2bfb3de4d838fff055873e6ac9c8d1a38"
+        },
+        {
+          "name": "alarm_handler",
+          "bytes": 94,
+          "sha256": "b69852ff9e28ecd4015fe708ec5b5af4dd1458b54e635fd651213452c8f3fd62"
+        },
+        {
+          "name": "identity",
+          "bytes": 87,
+          "sha256": "f47ed468ce60403a11f8f1451b17935092c4672b02e38ddbac15f96ee2b8dc25"
+        },
+        {
+          "name": "directory_details",
+          "bytes": 331,
+          "sha256": "7c6e80b6cc8d64ba78b90843bdb7dd33ce0cab77bc6d71945ecdabf3ab9cecc7"
+        },
+        {
+          "name": "unescape_mount_field",
+          "bytes": 296,
+          "sha256": "f1de45bc7bdd388fba8a6fcfadbc92f404e4895fe4b81f660d9a646bcabd48dd"
+        },
+        {
+          "name": "below",
+          "bytes": 97,
+          "sha256": "548f791d3e969497314f8d5c0e642bee78dabf7fad7e8433ff0a8cfe355b223c"
+        },
+        {
+          "name": "containing_mount",
+          "bytes": 234,
+          "sha256": "d857897580fd311b50e6872073b4640a0be875db3a5b323a9ca6a98b60614a87"
+        },
+        {
+          "name": "syscall_ok",
+          "bytes": 146,
+          "sha256": "a2edbe87f3dbd057958455e5f455f5d4a423be8f28cd99d9b78251c780cfa3af"
+        },
+        {
+          "name": "unique_object",
+          "bytes": 168,
+          "sha256": "a8025fab68e66a717c9ab18c2007960ba3f036224ef227b56b12be8bcd6d2f6a"
+        },
+        {
+          "name": "expected_bind_root",
+          "bytes": 189,
+          "sha256": "de285dede0b56cb1db58d0166da25748e04f6a66f81c2ea2902a3f1786243af7"
+        },
+        {
+          "name": "bind_view",
+          "bytes": 450,
+          "sha256": "fac3de80e7b45d62724cf72997ec4e9137f15abdd14a9b3969169aa0906211d6"
+        },
+        {
+          "name": "fixed_descriptors",
+          "bytes": 522,
+          "sha256": "328553cfa0a9dece927576a539a5ea5d9c388467c4b28013d4d72c91e7886ded"
+        }
+      ],
+      "changed": [
+        {
+          "name": "open_directory",
+          "before": {
+            "name": "open_directory",
+            "bytes": 597,
+            "sha256": "5a3af05785ed487472dcaa471d954f4f05989eb85f47d8ea0b1f8142da829ae1"
+          },
+          "after": {
+            "name": "open_directory",
+            "bytes": 609,
+            "sha256": "a65a855ecf585823f0216a81d11717a890cfcc163fd779e9f88a2570360448ab"
+          }
+        },
+        {
+          "name": "keep_directory",
+          "before": {
+            "name": "keep_directory",
+            "bytes": 293,
+            "sha256": "6387979cb06298bd32d6394a864926b8e8b04f805b6cb629e5e83db100173d8d"
+          },
+          "after": {
+            "name": "keep_directory",
+            "bytes": 274,
+            "sha256": "535b104eff43b9ab6d19904729dd6d40680eb398ca939dc38f0c10cc5cb70314"
+          }
+        },
+        {
+          "name": "same_path_directory",
+          "before": {
+            "name": "same_path_directory",
+            "bytes": 249,
+            "sha256": "c4cc5750d40e079b5f962f0b549d962c3097605510d13cabd3474138154ccab3"
+          },
+          "after": {
+            "name": "same_path_directory",
+            "bytes": 252,
+            "sha256": "71b42f875a0627bd12a3c204273369f6779cdda48a90a93dd96f47e8de42b562"
+          }
+        },
+        {
+          "name": "namespace",
+          "before": {
+            "name": "namespace",
+            "bytes": 312,
+            "sha256": "f96a1d0fff723ef688b3f5b1a77d97b51da247dd75de9e81ae863324986be6bd"
+          },
+          "after": {
+            "name": "namespace",
+            "bytes": 318,
+            "sha256": "3c7d5297cfcec4bd14ac84e10ac12a044c4184d1b03cf3840ae18d30746ba004"
+          }
+        },
+        {
+          "name": "mountinfo",
+          "before": {
+            "name": "mountinfo",
+            "bytes": 1439,
+            "sha256": "6aa253ac6a48deeacec0567e17c7caa34c4d3a2a9d824020b57b8665f2a602a2"
+          },
+          "after": {
+            "name": "mountinfo",
+            "bytes": 1445,
+            "sha256": "f491c992f2ec6b11d7bdccf202a178fdaa8a3223e0304d9892f5ef19ad3c7af8"
+          }
+        },
+        {
+          "name": "write_receipt",
+          "before": {
+            "name": "write_receipt",
+            "bytes": 1861,
+            "sha256": "5efcaf98bbd651116951beda71088ae99502f24182eb43d608f9680fba18c35e"
+          },
+          "after": {
+            "name": "write_receipt",
+            "bytes": 1867,
+            "sha256": "f0f070961c5b9cdb3f2595de055112b0d4da96d3b3cdef809685eaf6d7967e63"
+          }
+        },
+        {
+          "name": "read_regular",
+          "before": {
+            "name": "read_regular",
+            "bytes": 2499,
+            "sha256": "2e716cafb6eb68ac5a4c00c81a398e69a14386d9c2d4dd0c95f933ebf2a5dc37"
+          },
+          "after": {
+            "name": "read_regular",
+            "bytes": 2508,
+            "sha256": "40cd538a7e75478ec48590381e5552b72f74c5f6552ab75f7652a6c9686e81fd"
+          }
+        },
+        {
+          "name": "record_wrapper_source",
+          "before": {
+            "name": "record_wrapper_source",
+            "bytes": 1463,
+            "sha256": "4a154572160e611311f5b4f447499fe63965ce1760fdb85e7d497255f831a2a1"
+          },
+          "after": {
+            "name": "record_wrapper_source",
+            "bytes": 1472,
+            "sha256": "a727e29507fa018002b6a523f95b8b3fc67b93ad413ef494e01634cb0c37acbc"
+          }
+        },
+        {
+          "name": "empty_owned_view",
+          "before": {
+            "name": "empty_owned_view",
+            "bytes": 407,
+            "sha256": "e86b39a32f8e28c667947809e2f8d587d5b0bd8f2fea55461803916246482ad4"
+          },
+          "after": {
+            "name": "empty_owned_view",
+            "bytes": 410,
+            "sha256": "98e3723be27b53b864cc8a4a208debf39e0adb782756abb425775910bd860367"
+          }
+        },
+        {
+          "name": "verify_view",
+          "before": {
+            "name": "verify_view",
+            "bytes": 2064,
+            "sha256": "1cea04951ba50c768903efa1504e00647b9acf1465f99df270727fd3ee5e4ace"
+          },
+          "after": {
+            "name": "verify_view",
+            "bytes": 2067,
+            "sha256": "9b79d94f816f628b1a088683bffd3c6a183cdf31ae08420aa0fe34c004f14926"
+          }
+        },
+        {
+          "name": "admit_go",
+          "before": {
+            "name": "admit_go",
+            "bytes": 1275,
+            "sha256": "0bb1f17f6302a7fde98842757b8ebba94554b484f769b2e2cd8363e94c071ce4"
+          },
+          "after": {
+            "name": "admit_go",
+            "bytes": 1281,
+            "sha256": "a0eb430acaf049efcc556735639d34b340721096f871f8e5bf9f1c16549445e1"
+          }
+        },
+        {
+          "name": "main",
+          "before": {
+            "name": "main",
+            "bytes": 10739,
+            "sha256": "d2718f257377dc82abc21780f5f0fb5a081bda2f2a6bfdc928ca09a6e1f0b26f"
+          },
+          "after": {
+            "name": "main",
+            "bytes": 10890,
+            "sha256": "2c29b0f6b62580287440d82d28c552f6759e0779f8f2a594ca700f00655b9733"
+          }
+        }
+      ],
+      "removed": [],
+      "added": [
+        {
+          "name": "fd_token",
+          "bytes": 125,
+          "sha256": "322f867e69ac962b03de9842e69e31fea99f5d579439d9e02c11c6f8a1c3c18e"
+        },
+        {
+          "name": "open_owned",
+          "bytes": 1123,
+          "sha256": "eaa23e66d7b59049ab9365630c9a07fd528dd0704f7e8057bc897efba71a805e"
+        },
+        {
+          "name": "close_owned",
+          "bytes": 772,
+          "sha256": "21d83340a3b30829264ec637cb8244da88224d0c41a4adfb4f55164c1aed170d"
+        },
+        {
+          "name": "close_scanner",
+          "bytes": 546,
+          "sha256": "de0008d7c58b5cb69afb6be056f3aedd4bdf39faef95476e43d2f1e3cdf00148"
+        },
+        {
+          "name": "owned_entries",
+          "bytes": 639,
+          "sha256": "5585f0107ba7b33426ef38cf75cc1672587b2dc9621faf4fed0239fbeb34e415"
+        },
+        {
+          "name": "close_all_owned",
+          "bytes": 697,
+          "sha256": "7151f5bc3d84a65c1993f95723d5c7c46dabff07d0c5da5e7aef3fd69967f87d"
+        }
+      ]
+    }
+  },
+  "unchangedPolicy": {
+    "oneExactGoList": true,
+    "allSourceAndInputByteFull11Gates": true,
+    "allResourceFloorBudgetDeadlineGates": true,
+    "f9WholeSource": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+    "allProductionAndTestBodies": true,
+    "selection17NotRun": true,
+    "currentW3BindingStillNull": true
+  },
+  "exactPayloads": [
+    {
+      "role": "f9",
+      "path": null,
+      "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+      "bytes": 9527,
+      "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+    },
+    {
+      "role": "wrapper",
+      "path": null,
+      "gitBlob": "015fef8e3e90f9f879ffb404623a8e7dbdb91d13",
+      "bytes": 33552,
+      "sha256": "37e8f1e2e66288eb7c07d05129b465006e51b584e464f350b426ac1cbadeb6a9"
+    },
+    {
+      "role": "overlay0",
+      "path": "space/spacecore/storage/anystorage/storageservice.go",
+      "gitBlob": "0423d4b45be09ef98bdee276da2c22312dba1b82",
+      "bytes": 23115,
+      "sha256": "17ca6d89ffa047cf20f8654cc80fcac9984e22c88c5385245c9b1956fcc4c637"
+    },
+    {
+      "role": "overlay1",
+      "path": "space/spacecore/storage/anystorage/storageservice_orphan_wal_failure_test.go",
+      "gitBlob": "66c28b7333eefe91575bbd1f35a7d3bda76922a2",
+      "bytes": 11627,
+      "sha256": "e7a2cd9f2ee53e00751ed091a1592c61c12584ae06bb621f8583bfc9a79a43f6"
+    },
+    {
+      "role": "selection",
+      "path": null,
+      "gitBlob": "e0cdfa151b08229af4bc7c539fd3be7752d18678",
+      "bytes": 3647,
+      "sha256": "77dd89e696914fbabd8af90a1e3dac8595475444f5b448dade395bf3f4fc79ad"
+    }
+  ],
+  "decodedPayloadBytes": 81468,
+  "limitations": {
+    "pythonParseOrExecution": false,
+    "hostAction": false,
+    "goMetadataExecution": false,
+    "compilerOrTestExecution": false,
+    "admission": false,
+    "futureCurrentSourceMapAndPhysicalRootStillRequired": true
+  }
+}

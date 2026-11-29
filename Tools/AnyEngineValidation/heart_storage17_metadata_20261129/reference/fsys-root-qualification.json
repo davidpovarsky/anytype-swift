@@ -1,0 +1,96 @@
+{
+  "schema": "pinkha-root-heart17-installed-fsys-source-read-v1",
+  "status": "ACTUAL_FIXED_SOURCE_CAPTURE_NOT_METADATA_OR_RUNTIME_ACCEPTANCE",
+  "originals": {
+    "N-heart17-fsys-reader-source": {
+      "gitBlob": "2d28e0133b87709a88c6699095403d03addb16ef",
+      "bytes": 5930,
+      "sha256": "356286acf1ff8191a9959238476f2e74f2b6e3bb42e76ce58a87498fd724d161"
+    },
+    "N-heart17-fsys-tool-raw": {
+      "gitBlob": "ee8f7f6c2a5af0b2e6382910ec8cb23961371017",
+      "bytes": 11287,
+      "sha256": "68c3f10b3c28261e8b8892ee004cffbf079d3c815ede32efe9cce9a1406fa629"
+    },
+    "N-heart17-fsys-stdout-raw": {
+      "gitBlob": "a9da607f6847b25a8065add9753b871d1401f02c",
+      "bytes": 10885,
+      "sha256": "678a20d152d7b9e04e0a41b7bb4ceb76dd91024fe5459dec599ab0efb7dc65cd"
+    },
+    "N-heart17-fsys-record-raw": {
+      "gitBlob": "9b09c2733db6ef17d9bd6fcb66a5c2a3b1fcf94d",
+      "bytes": 26153,
+      "sha256": "273f2283c947b36ec3bcaeab982292e39c4d21d11932b77b0d4cb40442d266f3"
+    },
+    "N-heart17-fsys-source-raw": {
+      "gitBlob": "0e0821a35f0822085ae079791df144f6b4501190",
+      "bytes": 21704,
+      "sha256": "fb2a4ad0fcb9a4be756001a2123eae5273c7fdc7190f7544e8bb560f1c7eb458"
+    }
+  },
+  "actual": {
+    "returncode": 0,
+    "durationSeconds": 0.05,
+    "path": "/mnt/development/toolchains/go1.27.4/go/src/cmd/go/internal/fsys/fsys.go",
+    "payloadBytes": 21704,
+    "source": {
+      "gitBlob": "0e0821a35f0822085ae079791df144f6b4501190",
+      "bytes": 21704,
+      "sha256": "fb2a4ad0fcb9a4be756001a2123eae5273c7fdc7190f7544e8bb560f1c7eb458"
+    },
+    "fullMetadata11": [
+      "2064",
+      "4720690",
+      "33188",
+      "1001",
+      "1002",
+      "1",
+      "21704",
+      "48",
+      "1795620308915881510",
+      "1793651780000000000",
+      "1795390905690012660"
+    ],
+    "beforeOpenAfterFinalEqual": true,
+    "expectedBytesAndHashEqualAsOriginallyReported": false,
+    "allFDClosed": true,
+    "cleanupErrors": [],
+    "children": 0,
+    "targetWrites": 0
+  },
+  "sourceDerivation": {
+    "existingReviewedReaderOneSPECSBindingOnly": true,
+    "before": "SPECS=json.loads(\"[{\\\"path\\\":\\\"/var/lib/pinkha-w1-causal6-component-20261129-shm-attempt1/terminal-failure.json\\\",\\\"root\\\":\\\"/var/lib/pinkha-w1-causal6-component-20261129-shm-attempt1\\\",\\\"rootOwner\\\":null,\\\"fileDevice\\\":\\\"2049\\\",\\\"fileOwner\\\":[\\\"0\\\",\\\"0\\\"],\\\"expectedPermissions\\\":384,\\\"bytes\\\":2112,\\\"sha256\\\":\\\"39648de040bf358093744cd3f5c4b1ccf8023d46f4ec4064bcf1c639c0b21e23\\\",\\\"cap\\\":2112}]\")",
+    "after": "SPECS=json.loads(\"[{\\\"path\\\":\\\"/mnt/development/toolchains/go1.27.4/go/src/cmd/go/internal/fsys/fsys.go\\\",\\\"root\\\":\\\"/mnt/development/toolchains/go1.27.4/go\\\",\\\"rootOwner\\\":[\\\"2064\\\",\\\"4718596\\\",\\\"17917\\\",\\\"1001\\\",\\\"1002\\\"],\\\"fileDevice\\\":\\\"2064\\\",\\\"fileOwner\\\":[\\\"1001\\\",\\\"1002\\\"],\\\"expectedPermissions\\\":420,\\\"bytes\\\":null,\\\"sha256\\\":null,\\\"cap\\\":131072}]\")",
+    "base": {
+      "gitBlob": "494b149b4367fa81a4cac5aca2aab33f4e937690",
+      "bytes": 5967,
+      "sha256": "558140fb2cc70bbb385a318fc7b9a6d995a48165e16aa469079980066e5b63da"
+    },
+    "spec": [
+      {
+        "path": "/mnt/development/toolchains/go1.27.4/go/src/cmd/go/internal/fsys/fsys.go",
+        "root": "/mnt/development/toolchains/go1.27.4/go",
+        "rootOwner": [
+          "2064",
+          "4718596",
+          "17917",
+          "1001",
+          "1002"
+        ],
+        "fileDevice": "2064",
+        "fileOwner": [
+          "1001",
+          "1002"
+        ],
+        "expectedPermissions": 420,
+        "bytes": null,
+        "sha256": null,
+        "cap": 131072
+      }
+    ]
+  },
+  "identityScope": "Pinned Go-root first-five identity and root full11 lifetime, fixed physical no-follow ancestor ownership/descriptors, exact leaf before/open/after/final full11; no atime modification. Source bytes were deliberately unpinned discovery at this first finite capture, so original expectedBytesAndHashEqual=false is retained, not reinterpreted.",
+  "executionScope": "Single fixed installed fsys.go read only. No directory enumeration, package listing, filesystem overlay, Go/compiler/test invocation, account or W3 source edit.",
+  "next": "N may inspect the exact installed Go overlay defining implementation, especially visibility of a new test file and read-only original tree. Current complete W3 Heart source and runtime metadata admission remain separate."
+}

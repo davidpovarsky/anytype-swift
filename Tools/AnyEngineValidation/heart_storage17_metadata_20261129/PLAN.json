@@ -1,0 +1,340 @@
+{
+  "schema": "pinkha-heart-storage17-metadata-input-plan-v1",
+  "status": "FROZEN_SOURCE_PLAN_CURRENT_HEART_BINDING_PENDING_NOT_EXECUTABLE",
+  "goal": "One genuine current-Heart package/test dependency description query, with the exact storage-safety overlay, before preparing the real seventeen-event engine run.",
+  "sourceDelivery": {
+    "sourceCommit": "f33b0e0fc5f38e3f80c096550b3efd380092e7fb",
+    "evidenceCommit": "813225fc4e0acab82f39eb0cb15bdb6008edc5ef",
+    "overlay": {
+      "gitBlob": "ac0a910ab68bbaf2cc3c100b7e8d69fb72d445b5",
+      "bytes": 2932,
+      "sha256": "39aadf064d5489f5319568ab7f334bfdb334acab777959cb68911d9d8e68c8b8"
+    },
+    "sourceContract": {
+      "gitBlob": "ca2f887a8779bc8072c1814e45dee06f9b8866f5",
+      "bytes": 23027,
+      "sha256": "bc30fafa3f2e2cd20e06fb8bdabce62a6ddb082a9a2365f92c6ee2f6ee95573f"
+    },
+    "sourcePeer": {
+      "gitBlob": "3fd9f68cd4955c11c9d6dec81bc6c1b5580b287d",
+      "bytes": 7742,
+      "sha256": "1ac64e79005795a25a14f0336847f5ed99bed67ef2a15651c234f9747942fb77"
+    },
+    "recipe": {
+      "gitBlob": "dc8354bd134d66a49b76b4c6b46359bb7ca7166f",
+      "bytes": 13329,
+      "sha256": "40ab09c41def2ad4773c599620ac56ffaff5482baf659d7ebd0bc3085dda5e4c"
+    },
+    "selection": {
+      "gitBlob": "e0cdfa151b08229af4bc7c539fd3be7752d18678",
+      "bytes": 3647,
+      "sha256": "77dd89e696914fbabd8af90a1e3dac8595475444f5b448dade395bf3f4fc79ad"
+    }
+  },
+  "currentHeartBinding": null,
+  "latestReportedW3Milestone": {
+    "status": "ROOT_RELAYED_W3_MILESTONE_NOT_YET_WHOLE_JOINED_OR_ORACLE_BOUND",
+    "story": "1220974499492785",
+    "originalGenerationJob": "job_567b75568f1a",
+    "reportedSeconds": 49.28,
+    "reportedExitCode": 0,
+    "reportedFiles": 2808,
+    "reportedTree": "2e4f8e195da7a98da47faa4e62985e0390439d0c",
+    "reportedMapBytes": 1367075,
+    "reportedMapSHA256": "62fd70525d921bf70f918874ac3fa2ad17095718418b17b3d36b2615ffa92b22",
+    "oracleSourceRoot": null,
+    "oracleSourceOwner": null,
+    "oracleMapPath": null,
+    "oracleWholeSourceCustody": null
+  },
+  "namespaces": {
+    "preparation": "/var/lib/pinkha-n-heart-storage17-20261129-metadata-preparation1",
+    "output": "/var/lib/pinkha-n-heart-storage17-20261129-metadata1",
+    "sourceView": "/var/lib/pinkha-n-heart-storage17-20261129-metadata1/heart-source-view",
+    "moduleView": "/var/lib/pinkha-n-heart-storage17-20261129-metadata1/module-cache-view",
+    "overlayDirectory": "/var/lib/pinkha-n-heart-storage17-20261129-metadata1/overlay-sources",
+    "cache": "/var/lib/pinkha-n-heart-storage17-20261129-metadata1/cache",
+    "work": "/var/lib/pinkha-n-heart-storage17-20261129-metadata1/work",
+    "query": "/var/lib/pinkha-n-heart-storage17-20261129-metadata1/commands/go-list-storage"
+  },
+  "query": {
+    "count": 1,
+    "argv": [
+      "/mnt/development/toolchains/go1.27.4/go/bin/go",
+      "list",
+      "-json",
+      "-deps",
+      "-test",
+      "-mod=readonly",
+      "-overlay=/var/lib/pinkha-n-heart-storage17-20261129-metadata1/overlay.json",
+      "./space/spacecore/storage/anystorage"
+    ],
+    "cwd": "/var/lib/pinkha-n-heart-storage17-20261129-metadata1/heart-source-view",
+    "requestedExports": false,
+    "requestedCompiledFiles": false,
+    "requestedTests": false,
+    "requestedVet": false,
+    "futureDefaultVetUnchanged": true,
+    "deadlineSeconds": 45
+  },
+  "overlay": {
+    "keysExactly": [
+      "space/spacecore/storage/anystorage/storageservice.go",
+      "space/spacecore/storage/anystorage/storageservice_orphan_wal_failure_test.go"
+    ],
+    "production": {
+      "path": "space/spacecore/storage/anystorage/storageservice.go",
+      "pin": {
+        "gitBlob": "0423d4b45be09ef98bdee276da2c22312dba1b82",
+        "bytes": 23115,
+        "sha256": "17ca6d89ffa047cf20f8654cc80fcac9984e22c88c5385245c9b1956fcc4c637"
+      },
+      "before": {
+        "gitBlob": "e68121d8a277364314d882fe87c901c9fece473c",
+        "bytes": 22288,
+        "sha256": "238a8625b4627c95036db5fc851591451b1c2259c31198313ff4ae3d4dc47a12"
+      }
+    },
+    "newTest": {
+      "path": "space/spacecore/storage/anystorage/storageservice_orphan_wal_failure_test.go",
+      "pin": {
+        "gitBlob": "66c28b7333eefe91575bbd1f35a7d3bda76922a2",
+        "bytes": 11627,
+        "sha256": "e7a2cd9f2ee53e00751ed091a1592c61c12584ae06bb621f8583bfc9a79a43f6"
+      }
+    },
+    "definingSource": {
+      "gitBlob": "5793c0b2a15eda4e4d5d41deed8955962e42757a",
+      "bytes": 4600,
+      "sha256": "0fafe0d7287eb6d004c3e139a0fed06fcb691eebc428c836129c569f4dca22c0"
+    },
+    "newFileMayAlreadyExistInDeliveredTree": "Must be an explicit exact map entry in currentHeartBinding; both replacement byte pins remain fixed. No implicit absent beforeimage.",
+    "outsideSourceKeys": 0,
+    "overlayModuleCache": false,
+    "fullTreeCopy": false
+  },
+  "sourceAdmission": {
+    "mapMaximumBytes": 4194304,
+    "mapFilesMaximum": 4096,
+    "sourceLogicalBytesMaximum": 100663296,
+    "sourceFileMaximumBytes": 16777216,
+    "sourcePathMaximumBytes": 4096,
+    "sourceDepthMaximum": 32,
+    "sourceInputsReadBudgetBytes": 268435456,
+    "allFilesWholeHashBefore": true,
+    "allFilesWholeHashAfter": true,
+    "physicalSourceModes": "Explicit delivered physical mode authority, distinct from logical Git modes; never guessed from d43 or staging precedent.",
+    "sourceMetadata": "Record exact full11 as decimal strings before/open/after/final. Source is read through NOATIME parent descriptors and a child noatime RO mount; source full11 equality is required, not an implicit ten-field substitute.",
+    "directoryMembership": "Compute the closed set from the delivered map; incrementally enumerate only those exact source directories to require their immediate entries, ordinary single-link files and no unlisted files, symlinks or nested source mounts. No broad filesystem search.",
+    "sourceOwner": "Exact actual root and parent identities must be supplied by the qualified W3 Oracle handoff.",
+    "sourceCopyWrites": 0
+  },
+  "toolAndModuleInputs": {
+    "goDriver": {
+      "byteAdmission": "RETAINED_BYTE_PIN_CURRENT_FULL11_EXACT",
+      "bytes": 15863091,
+      "expectedBytes": 15863091,
+      "expectedMode": 493,
+      "expectedSHA256": "59c65090beeda377c09007eb8fae1c6aadf0a7b551e65ee13d461092d29e8005",
+      "identity": [
+        2064,
+        4718635,
+        33261,
+        1001,
+        1002,
+        1,
+        15863091,
+        30984,
+        "1795915058255312345",
+        "1793651780000000000",
+        "1795390904864710563"
+      ],
+      "path": "/mnt/development/toolchains/go1.27.4/go/bin/go",
+      "payloadBytesRead": 0,
+      "retainedByteReceiptSHA256": "45b9854e952b4a60a456aff5f980dca08f9e4da06d11460547e580a8e8b3e78c",
+      "role": "go-tool",
+      "sha256": "59c65090beeda377c09007eb8fae1c6aadf0a7b551e65ee13d461092d29e8005"
+    },
+    "goRoot": {
+      "path": "/mnt/development/toolchains/go1.27.4/go",
+      "previousOwner": [
+        2064,
+        4718596,
+        17917,
+        1001,
+        1002
+      ],
+      "currentAdmissionRequired": true
+    },
+    "moduleCache": {
+      "path": "/root/go/pkg/mod",
+      "previousOwner": [
+        2049,
+        529231,
+        16877,
+        0,
+        0
+      ],
+      "currentAdmissionRequired": true
+    },
+    "moduleVersionPolicy": "Fresh metadata from current Heart go.mod/go.sum governs. In the held donor these are any-store v1.0.3 and any-store/v2 v2.4.3; SDK v2.5.0 or journal MVS is not substituted.",
+    "previousDonorModulePins": [
+      {
+        "path": "go.mod",
+        "gitBlob": "fe4d5d916544c1020eef2139107e94c85a86beba",
+        "bytes": 16328,
+        "sha256": "865db403030a627a8712f39be9e5cb75a5ebf48ea8dc9f8ec0c9daf84b551661"
+      },
+      {
+        "path": "go.sum",
+        "gitBlob": "650c5217d646052dafaecbb4f2c5fe78399e1850",
+        "bytes": 133594,
+        "sha256": "e597dd7c68d229f55b6df5eb8309b00978315fc22235bcf216be37629fd62b80"
+      }
+    ],
+    "wholeExternalSourceQualification": false,
+    "compilerGNUByteQualification": false,
+    "noMissingFileDownload": true
+  },
+  "environment": {
+    "GOENV": "off",
+    "GOTOOLCHAIN": "local",
+    "GOWORK": "off",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GOFLAGS": "",
+    "GOOS": "linux",
+    "GOARCH": "arm64",
+    "CGO_ENABLED": "1",
+    "GOMAXPROCS": "2",
+    "GOMEMLIMIT": "256MiB",
+    "GOROOT": "/mnt/development/toolchains/go1.27.4/go",
+    "GOMODCACHE": "<fixed new read-only module view>",
+    "GOCACHE": "<fixed private metadata cache>",
+    "GOTMPDIR": "<fixed private metadata work>",
+    "TMPDIR": "<fixed private metadata work>",
+    "GOPATH": "<fixed private metadata gopath>",
+    "XDG_CACHE_HOME": "<fixed private metadata xdg-cache>",
+    "XDG_CONFIG_HOME": "<fixed private metadata xdg-config>",
+    "HOME": "Preserve the actual existing HOME if present; never repurpose it.",
+    "CC": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "CXX": "/usr/bin/aarch64-linux-gnu-g++-13"
+  },
+  "boundary": {
+    "f9": {
+      "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+      "bytes": 9527,
+      "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+    },
+    "metadataDonor": {
+      "gitBlob": "8a137825159ecc81173f0742e4cc8dbadf62b191",
+      "bytes": 46307,
+      "sha256": "e17e3ae5f88308ff0ab06b1d781c9f4b03cfe86b966530481cc7e74bb02ef1c8"
+    },
+    "readonlyWrapperDonor": {
+      "gitBlob": "4496ac6db4cfebbcf3899b3ebcb695f5b9b861a3",
+      "bytes": 18205,
+      "sha256": "522baf325f562767d72f558537035460f8889f0f8942a9e9d99921f7f8581fe9"
+    },
+    "oneNewMountNamespace": true,
+    "recursivePrivatePropagation": true,
+    "heartAndModulesReadOnlyNoatimeNosuidNodevNoexec": true,
+    "reopenMountedSourceAndFchdir": true,
+    "readyReceiptIsOnlyPreExecEvidence": true,
+    "samePIDGoExec": true,
+    "parentNamespaceMustRemainUnchanged": true,
+    "normalGroupClosureRequired": true,
+    "noNetworkIsolationClaim": true,
+    "offlineGoResolutionPolicy": true,
+    "noAutomaticRetry": true,
+    "noDeletion": true,
+    "rootOwnsDispatch": true
+  },
+  "limits": {
+    "policy": "A distinct proposed metadata-only policy reusing the existing metadata ceilings; it grants no Heart17 compiler/test or other-cohort acceptance.",
+    "rootInitialFreeBytes": 1140850688,
+    "rootLiveFreeBytes": 1073741824,
+    "developmentWrites": 0,
+    "developmentFreeObservedOnly": true,
+    "memInitialAvailableBytes": 2147483648,
+    "memLiveAvailableBytes": 1073741824,
+    "aggregatePreparationAndOutputAllocatedBytes": 67108864,
+    "preparationAllocatedCapBytes": 4194304,
+    "finalReceiptReserveBytes": 524288,
+    "logMaximumBytes": 8388608,
+    "descriptionMaximumCount": 4096,
+    "parentAddressSpaceSoftBytes": 268435456,
+    "parentAddressSpaceHardBytes": 4294967296,
+    "childAddressSpaceBytes": 4294967296,
+    "childCPUSeconds": 30,
+    "childFileSizeBytes": 8388608,
+    "childOpenFiles": 256,
+    "ownedGroupSampledRSSBytes": 536870912,
+    "mainSeconds": 90,
+    "finalizationSeconds": 30,
+    "absoluteSeconds": 150,
+    "outerProviderSeconds": 180,
+    "fitClaim": false,
+    "freshLiveAdmissionRequired": true,
+    "unrelatedNativeAndSwiftGatesUnchanged": true
+  },
+  "qualification": {
+    "expectedFreshRecords": null,
+    "expectedModuleCount": null,
+    "expectedCgoPackages": null,
+    "rawLogMustBeWhole": true,
+    "parseErrorsRefuse": true,
+    "uniqueExactImportPaths": true,
+    "importsAndDepsMustResolveInActualDescriptions": true,
+    "ordinaryAndForTestAndSyntheticMainRequired": true,
+    "newTestMustAppearInTestGoFiles": true,
+    "allTargetGoAndTestAndIgnoredFilesMustMatchCurrentMapAndOverlay": true,
+    "actualModulePathsAndVersionsRetained": true,
+    "externalBytesAreStillUnqualified": true,
+    "noOldSDKGraphReuse": true,
+    "retainedGeneratedTestmainIsMetadataOnly": true,
+    "requiredFinalSourceAndControlLifetime": true,
+    "sourceAtimeException": false,
+    "controlAndDriverAtimeException": "May be declared explicitly for Go/Python runtime reads only; full11 observations remain retained. No other field may change.",
+    "originalJobAndPrimaryAndTerminalJoinRequired": true
+  },
+  "laterInputClosure": {
+    "deriveFrom": "The successful actual current one-query descriptions, never the old 191/363/596 graph by assumption.",
+    "fileCategories": [
+      "GoFiles",
+      "CgoFiles",
+      "CFiles",
+      "CXXFiles",
+      "MFiles",
+      "HFiles",
+      "FFiles",
+      "SFiles",
+      "SwigFiles",
+      "SwigCXXFiles",
+      "SysoFiles",
+      "EmbedFiles",
+      "TestGoFiles",
+      "XTestGoFiles",
+      "TestEmbedFiles",
+      "XTestEmbedFiles",
+      "IgnoredGoFiles",
+      "IgnoredOtherFiles"
+    ],
+    "separateCompiledVsIgnoredAnalyzerInputs": true,
+    "generatedTestmainDeclarationInventoryRequired": true,
+    "perModuleMVSContextsRequired": true,
+    "physicalSourceTranslation": "Heart logical source-view paths map only to the delivered source root except the two exact overlay replacements. Module-view paths map only to actual /root/go/pkg/mod. GOROOT remains the admitted actual Go tree.",
+    "reuseRule": "Only positively held exact path/version/whole byte pins and current full11 equality may reuse a byte proof; all changed or missing proofs require a finite named source/tool capture. Retained SDK/ANY/journal acceptance does not transfer.",
+    "cgoRule": "Record actual Cgo packages and flags; separately join actual GNU/header/library closure. Do not infer pure Go.",
+    "realDBTempdirRule": "The later seventeen-event test uses an ordinary physical DEV temp directory. Any RAM compiler route must hand the real test its separately owned physical TMPDIR."
+  },
+  "acceptanceBoundary": {
+    "metadataOnly": true,
+    "heart17EventsExecuted": 0,
+    "allSeventeenEvents": "NOT_RUN",
+    "currentAccountsTouched": false,
+    "historicalT2LCauseClaim": false,
+    "engineIntegrationPass": false,
+    "sourceGateNotRuntimeGrant": true
+  }
+}

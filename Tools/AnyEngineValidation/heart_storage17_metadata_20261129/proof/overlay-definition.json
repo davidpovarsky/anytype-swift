@@ -1,0 +1,105 @@
+{
+  "schema": "pinkha-heart17-go-overlay-defining-source-note-v1",
+  "status": "SOURCE_ONLY_NEW_FILE_VISIBILITY_JOINED_NO_GO_EXECUTION",
+  "installedSource": {
+    "gitBlob": "0e0821a35f0822085ae079791df144f6b4501190",
+    "bytes": 21704,
+    "sha256": "fb2a4ad0fcb9a4be756001a2123eae5273c7fdc7190f7544e8bb560f1c7eb458"
+  },
+  "rootQualification": {
+    "gitBlob": "e2190ff0c06fde54742c71e2a7bd5758de1b8cbb",
+    "bytes": 4497,
+    "sha256": "58a876210fba027c940688a9fb8e30346309cbe25b73340443ad8e2dba878763"
+  },
+  "exactFunctions": [
+    {
+      "name": "Init",
+      "bytes": 285,
+      "sha256": "ed73d7a9881c64eb2bd60943fe3c751e6378afea1b10acd48cdb3f1bd9ddef15",
+      "startLine": 343
+    },
+    {
+      "name": "initFromJSON",
+      "bytes": 1139,
+      "sha256": "40246b31b6c82abe771b14d7a8c38943c4a8d4a97fbe219b69b004c2d9e60607",
+      "startLine": 361
+    },
+    {
+      "name": "stat",
+      "bytes": 2204,
+      "sha256": "88ba68cb0a8056f8f46d201a4a6d3e8db9e2ef3cd975c576197f5873286f082c",
+      "startLine": 183
+    },
+    {
+      "name": "children",
+      "bytes": 2741,
+      "sha256": "6148be867901ffbd1662cfb01cce60b259309d9c342b342be16c0e800d05b150",
+      "startLine": 248
+    },
+    {
+      "name": "ReadDir",
+      "bytes": 1577,
+      "sha256": "8f6b18273302f2d6ea6bd31f5c94dae6e91e799541434ace65e22361c659e5d2",
+      "startLine": 441
+    },
+    {
+      "name": "Open",
+      "bytes": 417,
+      "sha256": "69e4ba25f2a42b2e8b38c86b57782614b55f538298234cfd88cc0d8110d04178",
+      "startLine": 551
+    },
+    {
+      "name": "overlayStat",
+      "bytes": 895,
+      "sha256": "6d9c08438c8b3a1676f27beb150008508602a81bbf498a0ae34c89571a4288d7",
+      "startLine": 641
+    },
+    {
+      "name": "DirContainsReplacement",
+      "bytes": 652,
+      "sha256": "1beca137b8fdc593493032d279fe543fabe98c60a6ba560ae84b398cab2a7e83",
+      "startLine": 529
+    },
+    {
+      "name": "IsGoDir",
+      "bytes": 783,
+      "sha256": "7c279bd2a6015c4ec7744687d24c26cc14c666a979d32f917b0d1c6bc84391d4",
+      "startLine": 590
+    }
+  ],
+  "determination": [
+    "The installed Go fsys overlay supports replacing an existing file and adding an absent regular .go file in an existing package directory.",
+    "Init/initFromJSON loads Replace using ordinary json.Unmarshal and rejects canonical-path duplicates and file/descendant conflicts. Unknown top-level JSON fields and identical duplicate JSON keys are not rejected there; strict JSON keys and exactly two replacements are responsibilities of our concrete owner.",
+    "stat and children recognize parent directories implied by replacement entries. ReadDir merges those entries into the physical listing and supplies replacement file metadata under the logical name; the logical file need not already exist.",
+    "Open redirects the logical file to the replacement actual path. IsGoDir sees the merged Go entries. The future actual go-list result must still show the exact new test in TestGoFiles; source reasoning is not a metadata result.",
+    "The two overlay keys remain inside the Heart source view. No GOMODCACHE replacement is proposed; DirContainsReplacement documents that unsupported case."
+  ],
+  "proposedPaths": [
+    {
+      "logical": "<owned-readonly-Heart-view>/space/spacecore/storage/anystorage/storageservice.go",
+      "replacement": "<owned-metadata-root>/overlay-sources/storageservice.go",
+      "pin": {
+        "gitBlob": "0423d4b45be09ef98bdee276da2c22312dba1b82",
+        "bytes": 23115,
+        "sha256": "17ca6d89ffa047cf20f8654cc80fcac9984e22c88c5385245c9b1956fcc4c637"
+      }
+    },
+    {
+      "logical": "<owned-readonly-Heart-view>/space/spacecore/storage/anystorage/storageservice_orphan_wal_failure_test.go",
+      "replacement": "<owned-metadata-root>/overlay-sources/storageservice_orphan_wal_failure_test.go",
+      "pin": {
+        "gitBlob": "66c28b7333eefe91575bbd1f35a7d3bda76922a2",
+        "bytes": 11627,
+        "sha256": "e7a2cd9f2ee53e00751ed091a1592c61c12584ae06bb621f8583bfc9a79a43f6"
+      }
+    }
+  ],
+  "physicalQualification": "Both replacement files and the overlay JSON require exclusive ownership, exact whole byte/hash admission and before/after full11 checks. The source root and map must be the actual latest W3 delivered pair, separately bound before dispatch.",
+  "scopeLimits": [
+    "No installed module or Cgo byte closure is established by fsys.go.",
+    "No claim of hermetic resolver I/O or compiler execution is made.",
+    "No metadata, source mount, compiler or test has run in this task.",
+    "The old d43 donor tree is not substituted for W3's latest generated composition.",
+    "A delivered tree already containing either overlay body must be stated and joined explicitly to its map; no guessed absent beforeimage."
+  ]
+}

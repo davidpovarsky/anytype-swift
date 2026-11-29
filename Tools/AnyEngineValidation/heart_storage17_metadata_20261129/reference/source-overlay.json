@@ -1,0 +1,70 @@
+{
+  "schema": "pinkha-heart-preserve-storage-two-path-overlay-v1",
+  "status": "SOURCE_REVIEWED_BEHAVIOR_17_NOT_RUN",
+  "sourceContract": {
+    "gitBlob": "ca2f887a8779bc8072c1814e45dee06f9b8866f5",
+    "bytes": 23027,
+    "sha256": "bc30fafa3f2e2cd20e06fb8bdabce62a6ddb082a9a2365f92c6ee2f6ee95573f"
+  },
+  "rootSourcePeer": {
+    "gitBlob": "3fd9f68cd4955c11c9d6dec81bc6c1b5580b287d",
+    "bytes": 7742,
+    "sha256": "1ac64e79005795a25a14f0336847f5ed99bed67ef2a15651c234f9747942fb77"
+  },
+  "exactLiteralInverse": {
+    "gitBlob": "95b15a12daefede63e26345cc1bde1c27912f6a8",
+    "bytes": 16018,
+    "sha256": "f379cd4042ac5c14d0b336e51b7bd3dfc70f2d2ebd8ae97635f78f8cb1b764f3"
+  },
+  "paths": [
+    {
+      "path": "space/spacecore/storage/anystorage/storageservice.go",
+      "mode": "100644",
+      "before": {
+        "gitBlob": "e68121d8a277364314d882fe87c901c9fece473c",
+        "bytes": 22288,
+        "sha256": "238a8625b4627c95036db5fc851591451b1c2259c31198313ff4ae3d4dc47a12"
+      },
+      "after": {
+        "gitBlob": "0423d4b45be09ef98bdee276da2c22312dba1b82",
+        "bytes": 23115,
+        "sha256": "17ca6d89ffa047cf20f8654cc80fcac9984e22c88c5385245c9b1956fcc4c637"
+      },
+      "carrierBody": "after/space/spacecore/storage/anystorage/storageservice.go",
+      "precondition": "Exact existing whole Git blob, UTF-8 bytes and SHA256; refuse a changed preimage."
+    },
+    {
+      "path": "space/spacecore/storage/anystorage/storageservice_orphan_wal_failure_test.go",
+      "mode": "100644",
+      "before": null,
+      "after": {
+        "gitBlob": "66c28b7333eefe91575bbd1f35a7d3bda76922a2",
+        "bytes": 11627,
+        "sha256": "e7a2cd9f2ee53e00751ed091a1592c61c12584ae06bb621f8583bfc9a79a43f6"
+      },
+      "carrierBody": "after/space/spacecore/storage/anystorage/storageservice_orphan_wal_failure_test.go",
+      "precondition": "Path absent; refuse an existing unequal body."
+    }
+  ],
+  "donorMap": {
+    "gitBlob": "3a2c0e80d365b193fa54e9c43f1afacdf7c83e0b",
+    "bytes": 1349342,
+    "sha256": "d43c92a6180c09b7e7928a01a6a5ecf501510c33c6dcfd1f9ce8dd8632ad621a"
+  },
+  "prospectiveDonorMapInverse": {
+    "before": "9ec89c2278273af584ded95dda20829aa76d0689",
+    "after": "9328046cf05a33c85b7a1fe362502f4b3cd78075",
+    "beforePaths": 2776,
+    "afterPaths": 2777,
+    "existingModified": 1,
+    "added": 1,
+    "wholeInverse": true
+  },
+  "newerComposition": "W3 retains its latest native/proto/generated/source joins. This overlay changes only these two exact paths; it does not replace the module or active whole map.",
+  "postApplicationRequirements": [
+    "Recompute the actual current whole map and exact two-path inverse.",
+    "Keep all seven donor package defining bodies and freshly account for any later package additions.",
+    "Qualify the current real Heart metadata, source/tool/Cgo inputs and resource owner before the seventeen selected events."
+  ],
+  "runtimeGrant": false
+}

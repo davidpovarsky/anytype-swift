@@ -1,0 +1,24 @@
+{
+  "schema": "pinkha-heart17-fsys-note-precision-v1",
+  "status": "ONE_WORDING_RULE_NO_SOURCE_OR_RUNTIME_CHANGE",
+  "before": {
+    "gitBlob": "5793c0b2a15eda4e4d5d41deed8955962e42757a",
+    "bytes": 4600,
+    "sha256": "0fafe0d7287eb6d004c3e139a0fed06fcb691eebc428c836129c569f4dca22c0"
+  },
+  "after": {
+    "gitBlob": "0a8b34b7bd7ff58da8b05fb3373c183f5b753a36",
+    "bytes": 4765,
+    "sha256": "65441b771245e59137c98bde7e61580337eada86472509bdd537bc3ca7b40fa2"
+  },
+  "edits": [
+    {
+      "before": "Init/initFromJSON admits a closed Replace map, canonicalizes its paths, rejects canonical duplicates and inconsistent file/descendant mappings.",
+      "after": "Init/initFromJSON loads Replace using ordinary json.Unmarshal and rejects canonical-path duplicates and file/descendant conflicts. Unknown top-level JSON fields and identical duplicate JSON keys are not rejected there; strict JSON keys and exactly two replacements are responsibilities of our concrete owner.",
+      "count": 1
+    }
+  ],
+  "wholeForwardExact": true,
+  "wholeInverseExact": true,
+  "reason": "Root independently read all nine installed defining functions. Go json.Unmarshal itself does not provide our proposed strict closed JSON-key policy; the metadata owner must enforce it."
+}
