@@ -31,6 +31,12 @@ The corrected frozen source 9f26bc8bc73a2fbfbe1a4059fc3fc2e22a54a75b passed the 
 
 The authentic failed FINAL asset 812182523 is 1,733 bytes / SHA256 33c21a12a3c136e86bb3d8aa4b75bbac61d215bd2b1fac1c97daa86d1b7032d1. Its raw four-file packet asset 812182125 is 4,121 bytes / SHA256 48a90daa3647357b030ee2e187f2540405e1c942d8e3c9d73dcecb45e7034c9b. No SDK qualification is granted by this admission-only attempt.
 
+## Evidence location under the original producer contract
+
+Run 46402867277 at a613f3494a41fd4247e911209327686360385be6 passed the actual hosted inverse guard, then failed the unchanged original source-only admission because this evidence had been added outside the explicitly permitted producer area. Its source-admission receipt names the former top-level README path. No framework or native ABI build ran.
+
+The evidence now lives under the already permitted Tools/OriginalEditor/HostedSDK area, beside the producer's existing source-review evidence. All original source-admission predicates and permitted-path rules remain unchanged; the former paths remain in the failed commit history. The actual failed FINAL asset812267394 has SHA2566e5cfe1531e4522b792fee186efcb777f28a23693a8430dcf6e14daf2ab63148; the raw125-member packet asset812267012 is42591249bytes/SHA2567f1868c589a8b63fea2fcac848ec9b860589c30dbb5b063e3c150f353640cdb6. The source-only error is not native build evidence.
+
 ## Actual verification
 
 - **24 actual-binary controls PASS** on Xcode 27.0 / build 27A266a. Both prior parser failures were reproduced from authentic input. Eight real setup/signing/strict-verification/identity commands ran. The real original editor reseal and original AmplitudeCore first seal preserved every non-signature byte. Changed machine code, UUID, platform, SDK, command counts/bounds, missing members and changed resources were refused. Original inputs were unchanged.
