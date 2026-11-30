@@ -1,0 +1,129 @@
+{
+  "declarations": [
+    {
+      "path": "after/application_resolution_owner.py",
+      "exact": [
+        "require",
+        "sha",
+        "digest",
+        "raw",
+        "decode",
+        "write",
+        "write_bytes",
+        "error",
+        "inventory",
+        "pinned",
+        "Commands.__init__",
+        "Commands._terminate_owned_process",
+        "Commands._observe_exited_group",
+        "Commands.present",
+        "Commands.stop",
+        "source_admission",
+        "product_integrity",
+        "bind_descriptor",
+        "qualify_enumeration",
+        "qualify_execution",
+        "stage",
+        "app_file",
+        "continuation_ui",
+        "continuation_native",
+        "preserve_final_sandbox",
+        "qualify_external_producer",
+        "admit_and_clone_products",
+        "main"
+      ],
+      "changed": [
+        "Commands.run"
+      ],
+      "removed": [],
+      "added": []
+    },
+    {
+      "path": "after/application_resolution_inputs.py",
+      "exact": [
+        "require",
+        "digest",
+        "git_blob",
+        "decode",
+        "relative",
+        "full_pin",
+        "graph_rows",
+        "authored_seed",
+        "validate_application_record",
+        "same_inventory",
+        "ApplicationInputs.graph",
+        "ApplicationInputs.retain",
+        "ApplicationInputs.ref",
+        "ApplicationInputs.recheck_controls",
+        "ApplicationInputs.load_code",
+        "ApplicationInputs.verify_source",
+        "ApplicationInputs.join_committed_generation",
+        "ApplicationInputs.run_original",
+        "ApplicationInputs.physical_inventory",
+        "ApplicationInputs.capture",
+        "ApplicationInputs.install",
+        "ApplicationInputs.verify",
+        "ApplicationInputs.stage_seed",
+        "admit_application_product_inputs"
+      ],
+      "changed": [
+        "ApplicationInputs.__init__",
+        "ApplicationInputs.finish_materialization",
+        "ApplicationInputs.finish_resolution",
+        "ApplicationInputs.checkouts"
+      ],
+      "removed": [],
+      "added": [
+        "ApplicationInputs.retain_resolution_originals",
+        "ApplicationInputs.observed_graph",
+        "ApplicationInputs.preserve_materialization"
+      ]
+    },
+    {
+      "path": "after/resolve_application.py",
+      "exact": [
+        "require",
+        "remaining",
+        "sha",
+        "write",
+        "group_absent",
+        "terminate_owned",
+        "run",
+        "text_command",
+        "git",
+        "source_state",
+        "verify_source_contract",
+        "download_artifact",
+        "original_bytes",
+        "load_current_input_reader",
+        "verify_current_module_trees",
+        "load_native_provenance",
+        "unpack_native",
+        "physical",
+        "read_regular",
+        "file_ref",
+        "package_rows",
+        "retained_resolution_body",
+        "validate_application_graph",
+        "stage_application_seed",
+        "finish_application_resolution",
+        "checkout_proof",
+        "verify_dependencies",
+        "exact_function",
+        "product_inventory",
+        "retain_compiler_file",
+        "retain_generated_ui_project",
+        "retain_actual_compiler_inputs",
+        "equatable_macro_approval"
+      ],
+      "changed": [
+        "load_application_inputs",
+        "main"
+      ],
+      "removed": [],
+      "added": []
+    }
+  ],
+  "mainHasNoBuildForTesting": true,
+  "sourceOnly": true
+}

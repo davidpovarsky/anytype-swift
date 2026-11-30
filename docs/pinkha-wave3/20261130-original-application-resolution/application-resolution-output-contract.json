@@ -1,0 +1,403 @@
+{
+  "schema": "pinkha-original-application-resolution-output-contract-v1",
+  "ready": false,
+  "runtimeSource": [
+    {
+      "path": "after/resolve_application.py",
+      "target": "Tools/PinkhaHostedAcceptance/resolve_application.py",
+      "operation": "ADD_OR_REQUIRE_EXACT_EXISTING",
+      "mode": "100644",
+      "gitBlob": "990d043b259cc9bfa268a2f74523d3df428ab9b0",
+      "bytes": 65409,
+      "sha256": "ff5af8e1b0639e668059e21484a016e057fba6e6ed5354e101e06c902397b4c3",
+      "before": null
+    },
+    {
+      "path": "after/application_resolution_inputs.py",
+      "target": "Tools/PinkhaHostedAcceptance/application_resolution_inputs.py",
+      "operation": "ADD_OR_REQUIRE_EXACT_EXISTING",
+      "mode": "100644",
+      "gitBlob": "9e05827639be01cc15c8199ebb3ecac31112fb5d",
+      "bytes": 60624,
+      "sha256": "13e871cf3b26a3aa6ce46d9f7fdc8a4703426f7eea802454069ec61022172e80",
+      "before": null
+    },
+    {
+      "path": "after/application_resolution_owner.py",
+      "target": "Tools/PinkhaHostedAcceptance/application_resolution_owner.py",
+      "operation": "ADD_OR_REQUIRE_EXACT_EXISTING",
+      "mode": "100644",
+      "gitBlob": "2256337e4a307cb5569d53b5e3900905a0ba9ba5",
+      "bytes": 65846,
+      "sha256": "d83ba769374cdd9ba5bde464da1c97d49d75a5216d4d3b2b64fff7acf9fc1808",
+      "before": null
+    },
+    {
+      "path": "after/application-resolution-inputs.json",
+      "target": "Tools/PinkhaHostedAcceptance/application-resolution-inputs.json",
+      "operation": "ADD_OR_REQUIRE_EXACT_EXISTING",
+      "mode": "100644",
+      "gitBlob": "25c8bc521a06cee4de1d16ed28a90229c4a5d01a",
+      "bytes": 84762,
+      "sha256": "36b62556335b3d1fff490e5dbc85a0ed7b4d78d98974e0b6a3fe2c3ea8076df6",
+      "before": null
+    },
+    {
+      "path": "after/application-resolution-request.json",
+      "target": "Tools/PinkhaHostedAcceptance/application-resolution-request.json",
+      "operation": "ADD_OR_REQUIRE_EXACT_EXISTING",
+      "mode": "100644",
+      "gitBlob": "bc4fd0fefb46b810ec025d4ae6aa0d99c48e2736",
+      "bytes": 6191,
+      "sha256": "335be82a547ce8f2848ab50b9a2efc49db481f55e2fced3d2eea2893b63c8b6d",
+      "before": null
+    },
+    {
+      "path": "after/application-source.selected.json",
+      "target": "Tools/Hanlin/application-source.json",
+      "operation": "MODIFY",
+      "mode": "100644",
+      "gitBlob": "19a194518407ed8146c8d0aea1788e951434bf99",
+      "bytes": 4691,
+      "sha256": "1f6db850dfed9495ac861c9ca95b3f196b0a474476bf8d17a452c37488732453",
+      "before": {
+        "gitBlob": "5f3cbbc05652c761cc0fbda01b2b8e189aa21c59",
+        "bytes": 4654,
+        "sha256": "ec23b9c96d03cc180f231bd4675a7f4ce54671ddffe34d5748edaf36bce3fb67"
+      }
+    },
+    {
+      "path": "after/pinkha-application-resolution.yml",
+      "target": ".github/workflows/pinkha-application-resolution.yml",
+      "operation": "ADD_OR_REQUIRE_EXACT_EXISTING",
+      "mode": "100644",
+      "gitBlob": "97747b9a0ec36cddb33adecd7f1d40c321221ec8",
+      "bytes": 2380,
+      "sha256": "e523535acfd5ed4899fc41284db5aa5a5f70b0e100473f71ff3eea27fa3a7fca",
+      "before": null
+    }
+  ],
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "inputs": {
+    "consumerCommit": "41b822e13cb5a58e40ad71e5ef9bf914f69a5a2e",
+    "sdkCommit": "d07c467bd4f7fc18c81ab1a6ac543f3fc1e36830",
+    "nativeManifestSHA256": "49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35",
+    "nativeCatalog": {
+      "gitBlob": "4e35a7eed958b03bbd817208263dbc9f1161eb2d",
+      "bytes": 29918,
+      "sha256": "add212d25fd778de3fa12d9293baa1ea2e0505cd61167bb8e7d9755ade9625d7"
+    },
+    "normalGeneration": {
+      "status": "ROOT_QUALIFIED_AND_COMMITTED",
+      "sourceCommit": "d07c467bd4f7fc18c81ab1a6ac543f3fc1e36830",
+      "generationSourceCommit": "2819de8802adb6a658c2f9289fcb2c423bddee6f",
+      "generationSourceTree": "81e9d8f4a0950744a70eb2ff2be2b913a615fc0d",
+      "originalReceipt": {
+        "gitBlob": "3b075dfbcc184b7323b9022f6d38583fe2c2c415",
+        "bytes": 962464,
+        "sha256": "7f539d049c5736e5862e4e7e3957e50709abec75d484c6283891e93412a94ab6",
+        "repositoryPath": "docs/pinkha-wave3/20261130-h6-original-generator-actual/originals/receipt.json"
+      },
+      "committedOutputs": {
+        "Package.swift": {
+          "gitBlob": "52d5d0de543b0f8dac916587d98e8f2f8ee5f819",
+          "bytes": 88986,
+          "sha256": "593b442379bd32c1c5efadcb2cfcfdf1d4e7cab889b3c038c1d1a6ecfa80597a"
+        },
+        "docs/agent-sdk/unified-package-manifest.json": {
+          "gitBlob": "0d526b78a57827fc74997368fb9aa65d34ec239d",
+          "bytes": 4053,
+          "sha256": "d8b724b1314b58ccdab2736041e126fd20a7c61782faa89f30f88be5d5df9562"
+        }
+      },
+      "installerProfileClaimed": false,
+      "sourceContractGit": "9386108118e5aef15a20b3aaa72cc345a9e07b86",
+      "historicalSourceContractGit": "ccf5397c1bf7e634329a72588e4e91be53b89200",
+      "actualRun": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "runID": 46386554860,
+        "attempt": 1,
+        "jobID": 141738270949,
+        "workflowSourceCommit": "e32ff91374e1e833089d27aecc7fdf5f2a54bc52"
+      }
+    },
+    "selectedProducts": [
+      "HanlinAgentActivityCore",
+      "HanlinAgentActivityUI",
+      "HanlinAgentCore",
+      "HanlinApplication",
+      "HanlinChatCore",
+      "HanlinChatUI",
+      "HanlinHostContracts",
+      "HanlinMiniAppsBridge",
+      "HanlinMiniAppsPicker",
+      "HanlinPersistenceAdapters",
+      "HanlinPlatformContracts",
+      "HanlinPresentationKit",
+      "HanlinScriptUI"
+    ],
+    "authoredCandidateRemoteCount": 78,
+    "actualLocalPackages": null,
+    "actualResolvedLock": null,
+    "fourArtifactOrigins": {
+      "nativeOrigin": {
+        "repository": "davidpovarsky/anytype-swift",
+        "runId": "46315551122",
+        "runAttempt": "1",
+        "workflowSourceCommit": "6f857df53f1c3541a813ddce0b2d615740d8c62a",
+        "job": "current-native",
+        "memberPrefix": "pinkha-current-native-49d16088d173-46315551122-1/",
+        "originalRunRoot": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1",
+        "artifactId": 15331504467,
+        "artifactName": "pinkha-current-heart-native-evidence-46315551122-1",
+        "artifactBytes": 29417359,
+        "artifactSHA256": "0623b622e4eab5f29a6635b248e770c03806aa3a4de40e78b2b43f7143ea8645"
+      },
+      "nativeProductsOrigin": {
+        "repository": "davidpovarsky/anytype-swift",
+        "runId": "46315551122",
+        "runAttempt": "1",
+        "workflowSourceCommit": "6f857df53f1c3541a813ddce0b2d615740d8c62a",
+        "job": "current-native",
+        "memberPrefix": "pinkha-current-native-49d16088d173-46315551122-1/",
+        "originalRunRoot": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1",
+        "artifactId": 15332655389,
+        "artifactName": "pinkha-current-heart-native-products-46315551122-1",
+        "artifactBytes": 202712561,
+        "artifactSHA256": "5916761400eacf5a4fa31a0b72b1922222fdd9bad11d62bd9a0113843f04e1e5"
+      },
+      "swiftOrigin": {
+        "repository": "davidpovarsky/anytype-swift",
+        "runId": "46325261019",
+        "runAttempt": "1",
+        "workflowSourceCommit": "93ecff675de88b28cc06636feb55746252d7804e",
+        "job": "current-swift",
+        "artifactId": 15335634645,
+        "artifactName": "pinkha-current-original-swift-46325261019-1",
+        "artifactBytes": 12200346,
+        "artifactSHA256": "1cb4e948700facb95c83d1ff14bf64353d9340244befd861cfb77276805a4019",
+        "memberPrefix": "pinkha-current-native-49d16088d173-46325261019-1/",
+        "originalRunRoot": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46325261019-1"
+      },
+      "swiftOwnerOrigin": {
+        "repository": "davidpovarsky/anytype-swift",
+        "runId": "46325261019",
+        "runAttempt": "1",
+        "workflowSourceCommit": "93ecff675de88b28cc06636feb55746252d7804e",
+        "job": "current-swift",
+        "artifactId": 15336263097,
+        "artifactName": "pinkha-current-original-swift-owner-46325261019-1",
+        "artifactBytes": 1798097,
+        "artifactSHA256": "73bdb4c8ea3bf792777c5e2971754838f5a8704793fba17c1d3a5c94637ca814",
+        "memberPrefix": "pinkha-current-native-49d16088d173-46325261019-1/",
+        "originalRunRoot": "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46325261019-1"
+      }
+    },
+    "artifacts": {
+      "nativeEvidence": {
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15331504467/zip",
+        "bytes": 29417359,
+        "sha256": "0623b622e4eab5f29a6635b248e770c03806aa3a4de40e78b2b43f7143ea8645"
+      },
+      "nativeProducts": {
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15332655389/zip",
+        "bytes": 202712561,
+        "sha256": "5916761400eacf5a4fa31a0b72b1922222fdd9bad11d62bd9a0113843f04e1e5"
+      },
+      "swiftEvidence": {
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15335634645/zip",
+        "bytes": 12200346,
+        "sha256": "1cb4e948700facb95c83d1ff14bf64353d9340244befd861cfb77276805a4019"
+      },
+      "swiftOwner": {
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15336263097/zip",
+        "bytes": 1798097,
+        "sha256": "73bdb4c8ea3bf792777c5e2971754838f5a8704793fba17c1d3a5c94637ca814"
+      }
+    },
+    "moduleTrees": {
+      "Modules/AnytypeCore": "eaec0569367cada62e370d9365c1e18402028ce7",
+      "Modules/AppTarget": "d5aaab9b2e9f4cf07bb5c0003b733ff91ecd0691",
+      "Modules/Assets": "accc85da3789603414800cbb245fcc2c2fb3d2a6",
+      "Modules/AsyncTools": "0a494bb3e3b8f55b06f0a4839ac3d39a27735e17",
+      "Modules/DeepLinks": "2adbab31ee6d1f070b30c92f3325661d82638045",
+      "Modules/DesignKit": "904fd687ea517912f47fda535c7de25414a5f09d",
+      "Modules/LayoutKit": "95415f847cc6f4381e91b22730611fee018ee968",
+      "Modules/Loc": "e9adc2f46434a2510295125f5d034dc7cec3edd8",
+      "Modules/Logger": "81ab180c157a948cc4972fe5c0b31b2cd4b1dcb1",
+      "Modules/NotificationsCore": "ac0029fe20559cf289045213fe0d37bcc776bd4c",
+      "Modules/PinkhaAnyEngine": "7d957187c2164e751f6a7340db7f0caaa9999093",
+      "Modules/PinkhaAnyHanlin": "20cdc0c76d6781280d63d5ba3536d73ba870ef81",
+      "Modules/PinkhaAnyHost": "66036b3664eb5585b04efc871bdcac9e473511f9",
+      "Modules/PinkhaAnyIntegration": "dc5ad218fa53d4857ee9d6ea6680b8ae283ad0c0",
+      "Modules/PinkhaAnyNative": "22fbd84fed05087cc2a32a4edcb74a9cddcc2790",
+      "Modules/PinkhaAnyRuntime": "e3677c026b2ecd0f6b962fec7261d116af76c010",
+      "Modules/PinkhaAnyUI": "4dff81aef5bfbf780627da65967ee8797fc11119",
+      "Modules/PinkhaEngineHost": "8b9261bad98656e635b2f5e87e30321bde596742",
+      "Modules/PinkhaHeart": "59c0e8876344fbb1de5279825eac4e3f299b38d9",
+      "Modules/PinkhaHeartEngine": "31bb6d1cbc55d85f1f0e6ee01a6ee7e0f4faab22",
+      "Modules/PinkhaHeartNative": "896795558a4d2b67d5238117521a688247638e51",
+      "Modules/PinkhaKit": "9f21a55bf089e0898848dcde2bdc9cdcbaa09eee",
+      "Modules/PinkhaSharing": "35eb0575d7a9657f56458e7aee17dbca88afb6b5",
+      "Modules/PinkhaTorahPresentation": "87aafaf3c98c6a6d3c571c8f0457870f9d2a922b",
+      "Modules/ProtobufMessages": "18537310722a3e7335ff82e4be4c0a44ad1cdf3d",
+      "Modules/SecureService": "435acce4a3773f747e9e3f856dc67974229d8484",
+      "Modules/Services": "a83266a989497cee2fad5121fefa2c0a000693f2",
+      "Modules/SharedContentManager": "fc1cc31d6f714e0e5fd838ef6bdfc199c8186226",
+      "Modules/StoredHashMacro": "0b53de52de3772fc70276cd451ab11414dcd72f1"
+    }
+  },
+  "sequence": [
+    {
+      "role": "original source and input authentication",
+      "commands": "Unchanged source identity, toolchain, whole native/split Swift originals, module roots and source contracts"
+    },
+    {
+      "role": "selected13 installation",
+      "command": "python3 Tools/Hanlin/prepare_sdk.py --mode application-v1 --source <owned-canonical-bare> --application-contract <exact-selected-contract> --application-cache <owned-native-cache>",
+      "maximumSeconds": 1800,
+      "originalInstaller": "fc238f8e2f161d3ec75a31012f6de837785edf42",
+      "semantics": "Original two-stage selected-products generation/dump and native installation; no surrogate or full52-output substitution"
+    },
+    {
+      "role": "before check",
+      "command": "Original prepare_sdk.py --mode application-v1 --check --application-contract <exact-selected-contract>",
+      "maximumSeconds": 300
+    },
+    {
+      "role": "one genuine resolution",
+      "argv": [
+        "xcodebuild",
+        "-resolvePackageDependencies",
+        "-project",
+        "<SOURCE>/Anytype.xcodeproj",
+        "-scheme",
+        "Anytype",
+        "-clonedSourcePackagesDirPath",
+        "<ROOT>/app-derived/SourcePackages"
+      ],
+      "maximumSeconds": 1800,
+      "owner": "2256337e4a307cb5569d53b5e3900905a0ba9ba5",
+      "witnessedDescendants": true
+    },
+    {
+      "role": "after-resolve check",
+      "command": "Original prepare_sdk.py --mode application-v1 --check --application-contract <exact-selected-contract>",
+      "maximumSeconds": 300
+    },
+    {
+      "role": "whole resolution/source qualification",
+      "semantics": "Retain complete original lock and workspace state, exact actual remote checkout HEAD/clean state, canonical physical local paths and manifests, and all source before/after records"
+    },
+    {
+      "role": "bounded physical custody",
+      "maximumArchiveBytes": 5368709120,
+      "maximumLogicalFileBytes": 5234491392,
+      "maximumEntries": 100000,
+      "archiveCommandSeconds": 1200,
+      "eachInventoryMaximumSeconds": 600,
+      "roles": [
+        "Dependencies/Hanlin",
+        "SourcePackages"
+      ],
+      "acceptance": "Original archive command +whole archive hash +source inventories before/after; restoration/member verification remains required before reuse"
+    }
+  ],
+  "requiredEvidence": [
+    "admission.json",
+    "source-before.json",
+    "source-after-resolve.json",
+    "source-after-resolution-qualification.json",
+    "source-after-preservation.json",
+    "source-contract.json",
+    "application-seed-staging.json",
+    "resolution-terminal-originals.json",
+    "application-resolution.json",
+    "application-checkouts-after-resolve.json",
+    "application-materialization.json",
+    "materialization-preservation.json",
+    "receipt.json",
+    "application-originals/* complete original source/installer/native/marker/package/metadata/lock/workspace bodies",
+    "application-owned/* complete original command/start/process-exit/result/log/descendant traces and closure",
+    "commands/* complete unchanged outer command logs/results"
+  ],
+  "expectedReceipt": {
+    "schema": "pinkha-hosted-original-application-preparation-actual-v1",
+    "status": "PASS_ORIGINAL_SELECTED13_AND_GENUINE_RESOLUTION_NOT_BUILD_ADMISSION",
+    "genuineResolverInvocations": 1,
+    "selectedInstallerInvocations": 1,
+    "originalInstallerChecks": 2,
+    "appCompilerInvocations": 0,
+    "uiCompilerInvocations": 0,
+    "macroApprovalInvocations": 0,
+    "testsExecuted": 0,
+    "fullBuildAdmissionClaimed": false,
+    "runtimeAcceptance": false
+  },
+  "actualGraphReview": {
+    "authoredCandidateMayDiffer": true,
+    "completeRawOriginalsMustPrecedeComparison": true,
+    "noUnknownVersionInvented": true,
+    "noLocalTableBeforeObservation": true,
+    "noChangeToFullBuildGraphPredicate": true,
+    "rootMustSelectCompleteActualTableBeforeBuild": true
+  },
+  "preservation": {
+    "optionalCapacityAdmission": true,
+    "archive": "application-resolution-materialization.tar.gz",
+    "originalAbsoluteRolePathsRecorded": true,
+    "originalMarkerPathsNotRewritten": true,
+    "reuseAdmitted": false,
+    "futureRequirements": [
+      "Exact actual archive/member identities",
+      "Compatible selected SDK, catalog, native/Swift artifacts and consumer manifest/source identities",
+      "Exact original physical paths or a separately source-reviewed relocation preserving original receipts",
+      "Original installer/checkouts/source checks on restored bytes",
+      "No compilation from the authored seed or an unreviewed observed graph"
+    ]
+  },
+  "resources": {
+    "originalAdmissionBytes": 34896609280,
+    "liveFloorBytes": 2147483648,
+    "concurrentReserveBytes": 536870912,
+    "coldAllowanceBytes": 32212254720,
+    "distinctPhaseAllocationEstimateBytes": 13958643712,
+    "overallOwnerSeconds": 20400,
+    "terminalEvidenceSeconds": 300,
+    "workflowSeconds": 21600,
+    "sourceOnlyEstimateNotMeasured": true,
+    "memory": "Original hosted total-memory observation preserved; no new memory capacity is claimed",
+    "newHostAdmissionObserved": false
+  },
+  "toolchain": {
+    "developerDir": "/Applications/Xcode_27.app/Contents/Developer",
+    "requiredXcode": "Xcode 27.0\nBuild version 27A266a",
+    "swift": "Original actual --version plus unchanged split-Swift input qualification",
+    "runner": {
+      "GITHUB_ACTIONS": "true",
+      "RUNNER_OS": "macOS",
+      "RUNNER_ARCH": "ARM64",
+      "GITHUB_JOB": "application-resolution"
+    },
+    "sourceSHA": "Actual GITHUB_SHA must equal controller --expected-source; current module/manifest authority is independently41b"
+  },
+  "activation": {
+    "inputReady": false,
+    "requestReady": false,
+    "rootWindow": null,
+    "allowedFinalBindings": [
+      "application-resolution-inputs.json ready false→true",
+      "application-resolution-request.json readyForResolution false→true",
+      "application-resolution-request.json rootWindow exact new owner window",
+      "application-resolution-request.json applicationInputsSHA256 exact resulting spec hash"
+    ],
+    "sourceContractReadyMeaning": "Only selected SDK source binding; not installation, graph, App or runtime acceptance"
+  },
+  "noExecution": {
+    "installation": true,
+    "resolution": true,
+    "appCompilation": true,
+    "tests": true,
+    "runtime": true
+  }
+}

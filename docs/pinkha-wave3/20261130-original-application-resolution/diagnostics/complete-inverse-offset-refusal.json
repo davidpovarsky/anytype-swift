@@ -1,0 +1,18 @@
+{
+  "schema": "pinkha-source-inverse-construction-diagnostic-v1",
+  "status": "VERIFIER_REFUSAL_PRESERVED",
+  "literal": "Error: forward after/resolve_application.py",
+  "provisionalInverse": {
+    "gitBlob": "ed4dc02920f32085a76eabad4bfa796c666962da",
+    "bytes": 262379,
+    "sha256": "a8a138eee57f3bd457a6516976bba6af0dd58931380a39ad5c41d146d7df7756"
+  },
+  "reason": "A manual complete-inverse follower changed the earlier splice afterimage without advancing the later splice byte offset by174. The complete original derivation already emitted the correct offset; its whole output was recovered and all7 forward/reverse pairs were reverified.",
+  "correctedInverse": {
+    "gitBlob": "90192241aefc53187777c55115e5cd7d86c9b44a",
+    "bytes": 262379,
+    "sha256": "64ef83920836cc333c664e47ae11bfb3425e85686ba8b622662e430b049fe2ca"
+  },
+  "runtimeSourceUnchanged": true,
+  "runtimeInvocations": 0
+}

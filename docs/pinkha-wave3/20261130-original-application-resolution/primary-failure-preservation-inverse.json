@@ -1,0 +1,30 @@
+{
+  "schema": "pinkha-resolution-primary-failure-preservation-inverse-v1",
+  "status": "SOURCE_ONLY_PRE_EXECUTION",
+  "before": {
+    "gitBlob": "290df983e707c502ef0b6095c5df2b011dc58240",
+    "bytes": 65235,
+    "sha256": "aa14dfd7aa2cea7f4e76028adc66c2d1dd31aa57b97184db2f0b93d340b9735e"
+  },
+  "after": {
+    "gitBlob": "990d043b259cc9bfa268a2f74523d3df428ab9b0",
+    "bytes": 65409,
+    "sha256": "ff5af8e1b0639e668059e21484a016e057fba6e6ed5354e101e06c902397b4c3"
+  },
+  "operations": [
+    {
+      "offset": 60927,
+      "before": "write(EVIDENCE / \"resolution-output-retention-failure.json\", {\n                \"error\": str(error), \"type\": type(error).__name__,\n                \"primaryResolverFailurePreserved\": resolver_failure is not None})",
+      "after": "try:\n                write(EVIDENCE / \"resolution-output-retention-failure.json\", {\n                    \"error\": str(error), \"type\": type(error).__name__,\n                    \"primaryResolverFailurePreserved\": resolver_failure is not None})\n            except BaseException as record_error:\n                if resolver_failure is None:\n                    raise error from record_error"
+    }
+  ],
+  "wholeForward": true,
+  "wholeReverse": true,
+  "predecessorHandoff": {
+    "gitBlob": "e601087389c11d4fb9dfe4ebedd84000eeef6ef1",
+    "bytes": 7928,
+    "sha256": "fc57ec5527ceb92ae0fbb5fd9cd898dc50b734160ac6e2c0233793b509aaade2"
+  },
+  "scope": "Guard only the diagnostic write in the new resolver finally block; preserve an existing primary resolver exception. Commands/args/resources/source/runtime gates and all other definitions unchanged.",
+  "runtimeInvocations": 0
+}
