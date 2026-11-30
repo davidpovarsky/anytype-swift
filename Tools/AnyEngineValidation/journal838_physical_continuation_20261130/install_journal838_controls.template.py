@@ -3,6 +3,8 @@
 The two None literals are closed received-byte binding points, never defaults.
 The supplied provider script is not a member of the preparation directory.
 """
+import sys
+sys.dont_write_bytecode = True
 import base64
 import hashlib
 import json
@@ -13,7 +15,6 @@ import resource
 import signal
 import stat
 import struct
-import sys
 import time
 import zlib
 

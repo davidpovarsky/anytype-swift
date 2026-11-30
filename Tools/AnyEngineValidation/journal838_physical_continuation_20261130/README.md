@@ -4,13 +4,15 @@ This carrier supplies the previously missing seventeen-control installer and a p
 
 ## Current source
 
-- Installer template: `7197b8849014daf564a0825c64a7c84f356e606a`.
-- Pure binding and qualification module: `86fbdd6decd5ad4092bf3f487cc7c06f86ab5d09`.
+- Installer template: `11960a770833d0eeb201c23129acfc4a1e5c43fd`.
+- Pure binding and qualification module: `f03f71217662e70b0f75c2670b3b4194d73f1bb1`.
 - Static gzip packet: `d60a55cf2b0c12e4d5b35ca1627f0a874778ea37`.
 - Complete API, gates and exact future sequence: `contract.json`.
 - Complete source/donor/compression correspondence: `composition.json`.
 
-The initial installer and its independent SGID finding are preserved. The sole correction admits the exact inherited group1002 from the qualified SGID parent before normalization; the full named/opened identity check and final root:root/0700 owner remain mandatory.
+The initial installer and its independent SGID finding are preserved. That correction admits the exact inherited group1002 from the qualified SGID parent before normalization; the full named/opened identity check and final root:root/0700 owner remain mandatory.
+
+A second preserved source finding closes the new installer import boundary: it now imports sys first and immediately disables bytecode writes before its remaining standard-library imports. All32 installer functions and all30 pure continuation functions remain exact; the continuation only adopts the current template pin. No actual cache write or provider-startup behavior is inferred.
 
 ## Installed and external controls
 
@@ -18,7 +20,7 @@ Exactly thirteen static bodies total **2,812,546 bytes**. Four genuine dynamic J
 
 The exact107fb entry stays external; it is not an eighteenth preparation file. The local90,030-byte GNU body is admitted only for the six-function/two-constant ELF closure required by the shim. Shared GNU acceptance comes exclusively from the current82,285-byte5dd consumer and its six exact GNU8 controls.
 
-The static streams total578,033 compressed bytes. The whole static packet is774,718 bytes. Binding that packet makes the unbound installer809,109 bytes, leaving239,467 bytes for the actual dynamic literal increment. `assemble_installer` refuses any final provider source above1MiB. No worst-case dynamic-compression fit is claimed.
+The static streams total578,033 compressed bytes. The whole static packet is774,718 bytes. Binding that packet makes the unbound installer809,140 bytes, leaving239,436 bytes for the actual dynamic literal increment. `assemble_installer` refuses any final provider source above1MiB. No worst-case dynamic-compression fit is claimed.
 
 ## Exact continuation
 
