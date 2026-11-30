@@ -1,0 +1,36 @@
+{
+  "schema": "pinkha-gnu7-focused30-original-output-completeness-clarification-v1",
+  "status": "DOCUMENTARY_ONLY_NO_SOURCE_OR_GATE_CHANGE",
+  "contract": {
+    "gitBlob": "9517387acc9b4169cd618e53bfe550da8e60d36d",
+    "bytes": 15319,
+    "sha256": "5a0211cc2867d175c93494da1a634ca7874041877ae91147a5100ee3fc68f8e4"
+  },
+  "worker": {
+    "gitBlob": "bbdf7e708ccc537e532ffb9b8b2bc9ed4f746327",
+    "bytes": 282305,
+    "sha256": "0f17a13da1f172d83cdd420413a10824c2763bdcc52f78aa6b2580a4b247ea4f"
+  },
+  "preservedField": "resultAdmission.originalProviderTruncated = false",
+  "precision": "This denotes the requirement that the retained original stdout be complete. It is not a required or observed output_truncated field in sentinel_script_run's synchronous provider response. An absent provider field must remain absent and must never be synthesized as false.",
+  "positiveAdmission": [
+    "Retain the exact complete original provider response and its actual returncode0.",
+    "Retain the exact original stdout bytes, complete canonical JSON followed by exactly one LF, within the unchanged16KiB cap.",
+    "Independently join the closed success schema/status, all30 exact ordered PASS case rows, exact received source/configuration pins and byte counts, empty alarm-restoration errors, and the unchanged deadline/resource-result checks.",
+    "Use whole stdout byte/SHA/Git preservation and complete canonical decoding as the evidence of output completeness. Do not infer an explicit provider truncation flag."
+  ],
+  "unchanged": {
+    "worker": true,
+    "template": true,
+    "configuration": true,
+    "sourceBundle": true,
+    "caseNamesAndAssertions": true,
+    "limitsAndPostFlushCheckpoint": true,
+    "oneRootActualOnly": true
+  },
+  "activity": {
+    "hostCalls": 0,
+    "workerExecution": 0,
+    "oldSuiteReplay": 0
+  }
+}

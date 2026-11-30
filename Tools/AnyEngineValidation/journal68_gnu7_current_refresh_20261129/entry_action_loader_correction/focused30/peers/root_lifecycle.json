@@ -1,0 +1,219 @@
+{
+  "schema": "pinkha-root-gnu7-focused30-lifecycle-source-peer-v1",
+  "status": "ROOT_LIFECYCLE_SOURCE_CLEAR_C_SELECTED_DEFINITION_CASE_PEER_REQUIRED_BEFORE_ONE_ACTUAL",
+  "worker": {
+    "gitBlob": "bbdf7e708ccc537e532ffb9b8b2bc9ed4f746327",
+    "bytes": 282305,
+    "sha256": "0f17a13da1f172d83cdd420413a10824c2763bdcc52f78aa6b2580a4b247ea4f"
+  },
+  "sourceOnly": true,
+  "reviewedScope": "Independent bounded worker lifecycle/capability admission; C owns exact selected production spans, contexts and 30 case assertions. No duplicate prior suite or host execution.",
+  "inputs": {
+    "template": {
+      "gitBlob": "b89f4b1995fe94d6024c441ee819522eaa2ff2f2",
+      "bytes": 52239,
+      "sha256": "f40a862520dbd5ee5e492ca3f642fbfa5d00d4d0527bdf3978e7eed5ab93505c"
+    },
+    "worker": {
+      "gitBlob": "bbdf7e708ccc537e532ffb9b8b2bc9ed4f746327",
+      "bytes": 282305,
+      "sha256": "0f17a13da1f172d83cdd420413a10824c2763bdcc52f78aa6b2580a4b247ea4f"
+    },
+    "configuration": {
+      "gitBlob": "5c39ccd9cdd001603bb652b9df119cef5ee1e0be",
+      "bytes": 6658,
+      "sha256": "a3fca2379ca24f77e29103c4be221b89208eb15aec16bfb95b5751d5cc9d31da"
+    },
+    "bundle": {
+      "gitBlob": "6cbb37929449f6877f9be64a66d9be50cc8b5158",
+      "bytes": 223314,
+      "sha256": "2568ce3ccd2d4b89f8092d75976dc742056cf459a10a3a93d1e9bef0bb23ba2a"
+    },
+    "assembly": {
+      "gitBlobSha": "1b44549463ba2c3fd2d47d62548c0ba6ab0641da",
+      "bytes": 245982,
+      "sha256": "a41fa33416b253bdcf3017c8ebcd86444228a346c74767aa7b3572f7b8620455"
+    },
+    "contract": {
+      "gitBlobSha": "9517387acc9b4169cd618e53bfe550da8e60d36d",
+      "bytes": 15319,
+      "sha256": "5a0211cc2867d175c93494da1a634ca7874041877ae91147a5100ee3fc68f8e4"
+    },
+    "scaffoldDonor": {
+      "gitBlob": "26da41eed6d9df27f6dfa6e2e0040da847f49580",
+      "bytes": 42490,
+      "sha256": "ae97a45b5c63792c5362bda6c4b817fa35d6914e89bf5a2500e43c270deaf167"
+    }
+  },
+  "wholeByteChecks": {
+    "allSevenBodiesWholeGitAndSHAJoined": true,
+    "assemblyRules": 3,
+    "forwardAndReverseExact": true,
+    "wholeReceivedSources": [
+      {
+        "role": "entry",
+        "pin": {
+          "gitBlob": "20d30e5befa8b2b6626cca5a548d62681721d76d",
+          "bytes": 6844,
+          "sha256": "7c01c45dae854ead0aebc9738e0399a8fd8539772c30985cc5a47858312c373d"
+        }
+      },
+      {
+        "role": "supervisor",
+        "pin": {
+          "gitBlob": "f2c2a0878a4750890b97ce2ec60492b110e7a4b5",
+          "bytes": 90555,
+          "sha256": "0468a1573ba13ff0c2324b40f6729df72858a4ef271fd26dabee6a3692cd2a5e"
+        }
+      },
+      {
+        "role": "parent",
+        "pin": {
+          "gitBlob": "f35c730321451a635afc1d77cfc2d9bef0b5075e",
+          "bytes": 69621,
+          "sha256": "4cab5765ec43863565ff4553fee948adca6ca56ca078e561429a4c7935423a8a"
+        }
+      }
+    ],
+    "totalReceivedBytes": 167020,
+    "derivedLoaderSeparatelyCharged": true
+  },
+  "inheritedScaffold": {
+    "helpers": [
+      {
+        "name": "need",
+        "bytes": 111,
+        "sha256": "e72942dbf9a473eb7af20d708123e6eb8c1011c4acaab0afc42ea5a9e0e49144",
+        "exact": true
+      },
+      {
+        "name": "checkpoint",
+        "bytes": 90,
+        "sha256": "6e82a1139b89013c1e50d0bfb4302f99bebe9aa74ddeb1cc0d62a0b10f502ee1",
+        "exact": true
+      },
+      {
+        "name": "deadline_signal",
+        "bytes": 118,
+        "sha256": "a5522e5b4ccf097656747294ab52b7b22b1270199c9218e7f0ac546d4c53df47",
+        "exact": true
+      },
+      {
+        "name": "reject_constant",
+        "bytes": 110,
+        "sha256": "1dd6bd83e0b1a8cad98b7271bf3ba79e6b6f2151a55e0d5f36a54cc239b05f91",
+        "exact": true
+      },
+      {
+        "name": "canonical",
+        "bytes": 165,
+        "sha256": "e593abf8286cc0622e1c6f7981124f88b30c8c5aba51e6fd108f3080ae154046",
+        "exact": true
+      },
+      {
+        "name": "pin",
+        "bytes": 194,
+        "sha256": "5a3e5c328114e868c427193862f834ebb9293c04cb6b687fbbac48d7b735ef2f",
+        "exact": true
+      },
+      {
+        "name": "exact",
+        "bytes": 222,
+        "sha256": "2a059b7a0de688bd6146818281f1ccf8c6e899d7e29e225f7115add1b2310735",
+        "exact": true
+      },
+      {
+        "name": "unique_object",
+        "bytes": 182,
+        "sha256": "d01e5349772219c6e7f20c3afe61c6dfdec1c21f176c30deb16bfc49821d0bde",
+        "exact": true
+      },
+      {
+        "name": "harness_json",
+        "bytes": 116,
+        "sha256": "5958199f2011653be2c4840dda5e3b285513cea4fbbb44bae1160787c4390f47",
+        "exact": true
+      },
+      {
+        "name": "finite_min",
+        "bytes": 112,
+        "sha256": "c0e826f8b5c991a9458ebc6608e4f3a77f8d3511d8e9ca920092ed71506c57c4",
+        "exact": true
+      },
+      {
+        "name": "apply_limits",
+        "bytes": 945,
+        "sha256": "6ae3d3a4023ead107bfbf82ca0bdfd1b28fbd2186cf10c4c5bf24c6b1aa9e14e",
+        "exact": true
+      },
+      {
+        "name": "install_deadline",
+        "bytes": 410,
+        "sha256": "45a47db24c688e464d33a94a62f5744f739c7572d86d0cf765dd535739a4bf29",
+        "exact": true
+      },
+      {
+        "name": "span",
+        "bytes": 415,
+        "sha256": "3a0d3048bb162a20522bd5d75fb129c3f6cecd95cfda78fd5df7257b8363fcaf",
+        "exact": true
+      },
+      {
+        "name": "checked_function",
+        "bytes": 977,
+        "sha256": "41885af49f5189965b0873be0ba80ebd3bb650a0c969ab542fcef8ba52eb37c8",
+        "exact": true
+      }
+    ],
+    "importsWholeExact": true,
+    "tail": {
+      "threeRulesExact": true,
+      "wholeInverse": true,
+      "tailOnlyTwoTokenMappings": true,
+      "tailBytes": 2223,
+      "importsExact": true
+    },
+    "donorActualReused": "db9fc1e1c84ccb6cca4e4184062c703828e8b66d"
+  },
+  "lifecycle": {
+    "start": "Monotonic 15-second worker deadline after import and literal initialization; outer provider timeout25 bounds dispatch. No stronger whole-process isolated-runtime claim.",
+    "limits": "CPU min inherited10/12s, address space<=256MiB, nofiles<=32, FSIZE0, CORE0; no counter reset or inherited limit raised.",
+    "alarm": "Refuses a borrowed armed ITIMER_REAL; installs one deadline; independent cancellation and old-handler restoration; restoration errors force FAIL; post-output flush checkpoint retains original outer deadline behavior.",
+    "receivedSources": "Only received whole pinned strings are parsed; maximum three subject records167020B plus derived3707B, cumulative<=196608B and AST<=100000 nodes.",
+    "codeSelection": "Only exact plain functions with inert literal defaults and no annotations/decorators/type parameters; selected constants interpreted in a closed fake context; original module top-level imports/main never run. Two original handoff guards are compiled separately with enabled assertions.",
+    "capabilities": "Real scaffold imports only stdlib parsing, hashing, pure paths, resources, signals and clocks. Subject os/signal/Popen/selector/pipe/process interfaces are finite fake objects; builtins omit open, eval, exec, import and filesystem/process APIs. Actual selected run_action receives real hashlib/base64 only; time and I/O callbacks remain fake.",
+    "fakeBounds": "Every fake operation checks the actual deadline and4096-operation cap. Source callbacks cannot launch real children; preexec callback raises if executed. Every mutable custody and function namespace is fresh for each case.",
+    "output": "One canonical sorted ASCII JSON object plus LF,<=16384B. Full payload retained. Any exception, timeout, alarm restoration error or over-cap result prevents PASS; original provider returncode remains separately mandatory.",
+    "RSS": "Before/after ru_maxrss is explicitly inherited process-lifetime high-water, not a fresh worker peak.",
+    "providerFlags": "Only actual reported Python flags may be stated; no isolated/noSite inference. Sync tool has no documented explicit output_truncated field; qualify whole canonical bounded output and record field absence, never fabricate a false flag."
+  },
+  "acceptance": {
+    "filename": "gnu7_entry_action_loader_received_faults.py",
+    "args": [],
+    "outerTimeoutSeconds": 25,
+    "expectedSchema": "pinkha-gnu7-entry-action-loader-fault-result-v1",
+    "expectedStatus": "PASS_RECEIVED_ENTRY_ACTION_LOADER_FAULTS_NOT_GNU_ACCEPTANCE",
+    "exactOrderedCases": 30,
+    "expectedReceivedRecords": 3,
+    "expectedReceivedBytes": 167020,
+    "actualReturnCode": 0,
+    "alarmRestorationErrors": [],
+    "runtimeAcceptance": false,
+    "remainingGate": "C independent exact extraction/context/case peer plus one original actual result; no real GNU or native acceptance implied."
+  },
+  "preservation": {
+    "original26": true,
+    "original64": true,
+    "original19": true,
+    "original8": true,
+    "allFourSourceFindings": true,
+    "unchangedProductionCeilings": true
+  },
+  "rootActivity": {
+    "hostCalls": 0,
+    "PythonExecution": 0,
+    "sourceConstruction": "Three literal forward/inverse comparisons and whole received-byte checks only.",
+    "GNU": 0,
+    "Go": 0
+  }
+}

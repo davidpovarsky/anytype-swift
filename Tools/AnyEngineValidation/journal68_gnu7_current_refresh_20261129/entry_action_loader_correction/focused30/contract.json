@@ -1,0 +1,377 @@
+{
+  "schema": "pinkha-gnu7-entry-action-loader-focused-fault-contract-v1",
+  "status": "FROZEN_SOURCE_ONLY_ONE_ROOT_ACTUAL_PENDING",
+  "purpose": "Exercise only the three corrected descriptor/cleanup boundaries using their actual complete received definitions and exact handoff guards. This is no GNU, current-host, process-group, namespace or native acceptance.",
+  "sources": {
+    "worker": {
+      "gitBlob": "bbdf7e708ccc537e532ffb9b8b2bc9ed4f746327",
+      "bytes": 282305,
+      "sha256": "0f17a13da1f172d83cdd420413a10824c2763bdcc52f78aa6b2580a4b247ea4f"
+    },
+    "template": {
+      "gitBlob": "b89f4b1995fe94d6024c441ee819522eaa2ff2f2",
+      "bytes": 52239,
+      "sha256": "f40a862520dbd5ee5e492ca3f642fbfa5d00d4d0527bdf3978e7eed5ab93505c"
+    },
+    "config": {
+      "gitBlob": "5c39ccd9cdd001603bb652b9df119cef5ee1e0be",
+      "bytes": 6658,
+      "sha256": "a3fca2379ca24f77e29103c4be221b89208eb15aec16bfb95b5751d5cc9d31da"
+    },
+    "bundle": {
+      "gitBlob": "6cbb37929449f6877f9be64a66d9be50cc8b5158",
+      "bytes": 223314,
+      "sha256": "2568ce3ccd2d4b89f8092d75976dc742056cf459a10a3a93d1e9bef0bb23ba2a"
+    },
+    "assembly": {
+      "gitBlob": "1b44549463ba2c3fd2d47d62548c0ba6ab0641da",
+      "bytes": 245982,
+      "sha256": "a41fa33416b253bdcf3017c8ebcd86444228a346c74767aa7b3572f7b8620455"
+    },
+    "finalSourcePeer": {
+      "gitBlob": "c20d4eca5726aea7b8990edd50c636cbc8ee883f",
+      "bytes": 13799,
+      "sha256": "af73dbf9b6dc13cf55163f135e1f4587972b47084c8fff243b764d8c5ddc006f"
+    }
+  },
+  "sourceSubjects": {
+    "entry": {
+      "source": {
+        "gitBlob": "20d30e5befa8b2b6626cca5a548d62681721d76d",
+        "bytes": 6844,
+        "sha256": "7c01c45dae854ead0aebc9738e0399a8fd8539772c30985cc5a47858312c373d"
+      },
+      "functions": [
+        "require",
+        "entry_acquire",
+        "entry_cleanup"
+      ],
+      "inertState": "Exact ENTRY_SIGNALS and ENTRY_CUSTODY declarations are freshly interpreted for every case.",
+      "guard": {
+        "name": "entry-positive-handoff",
+        "startLine": 151,
+        "endLine": 153,
+        "bytes": 190,
+        "sha256": "7a40be83a19135a7bfd6045b69d5df01a2ae864fa828709d411da5990cbc8abd"
+      }
+    },
+    "loader": {
+      "parent": {
+        "gitBlob": "f35c730321451a635afc1d77cfc2d9bef0b5075e",
+        "bytes": 69621,
+        "sha256": "4cab5765ec43863565ff4553fee948adca6ca56ca078e561429a4c7935423a8a"
+      },
+      "completeLiteral": {
+        "name": "SUPERVISOR_LOADER",
+        "startLine": 750,
+        "endLine": 750,
+        "bytes": 3833,
+        "sha256": "582fafb6e847d5f335efb60c99af472cb1d2a1fdd77410e72a343b73beb6eebb"
+      },
+      "decodedSource": {
+        "gitBlob": "fb9e701ee532a7397390c93a3c3c3b7543b04324",
+        "bytes": 3707,
+        "sha256": "4f33f304fc184f616a871c70d1a7c979b22a014e2fe47589ca9e805188fd9e95"
+      },
+      "functions": [
+        "require",
+        "loader_acquire",
+        "loader_cleanup"
+      ],
+      "inertState": "Exact LOADER_SIGNALS and LOADER_CUSTODY declarations, with the same received-only fixture and new actual functions.",
+      "guard": {
+        "name": "loader-positive-handoff",
+        "startLine": 81,
+        "endLine": 81,
+        "bytes": 93,
+        "sha256": "3230b16da5d197cb8131c1c757765349e9e79a9f9bd22aa12fc005b388e85932"
+      }
+    },
+    "supervisor": {
+      "source": {
+        "gitBlob": "f2c2a0878a4750890b97ce2ec60492b110e7a4b5",
+        "bytes": 90555,
+        "sha256": "0468a1573ba13ff0c2324b40f6729df72858a4ef271fd26dabee6a3692cd2a5e"
+      },
+      "functions": [
+        "require",
+        "as_pin",
+        "run_action"
+      ],
+      "nestedHelpers": [
+        "acquire_executable",
+        "release_executable",
+        "cleanup_error"
+      ],
+      "actualRunAction": {
+        "gitBlob": "85efa5c583d7c02c6ccce3b6db874d5e94f08ed3",
+        "bytes": 10433,
+        "sha256": "1dfa917237edc21f619c6897a345273e1cf741f0430410d7906591664ccef264"
+      },
+      "inertConstants": "The original four output caps and three SIGNALS are selected unchanged. Explicit fresh counters, finite fake deadlines and closed fake callbacks are supplied by ActionFixture.extras."
+    }
+  },
+  "definitionBoundary": {
+    "completeRawPinsBeforeAST": true,
+    "sourceOrder": [
+      "entry",
+      "supervisor",
+      "parent"
+    ],
+    "receivedRecords": 3,
+    "receivedBytes": 167020,
+    "decodedLoaderBytes": 3707,
+    "loaderAlsoChargedToSourceAllowance": true,
+    "selectedCompleteSpans": 21,
+    "plainFunctionsOnly": true,
+    "decoratorsAnnotationsTypeParametersRefused": true,
+    "literalDefaultsOnly": true,
+    "parentStringReadFromASTConstantOnly": true,
+    "originalModuleImportsAssignmentsMainNotExecuted": true,
+    "actualSelectedFunctionBodiesExecuted": true,
+    "actualGuardsExecutedSeparately": true,
+    "allMutableCustodyStateFreshPerCase": true,
+    "wholeRunActionIncludingThreeNestedFunctionsExecuted": true,
+    "originalCoreParentOpenedAndOldCasesExcluded": true
+  },
+  "caseMatrix": {
+    "entryAndLoaderEach": [
+      {
+        "name": "normal-two-slot-transfer",
+        "meaning": "Successful predecessor closure, source-slot reuse, all certain descriptors closed, and exact original positive handoff guard succeeds."
+      },
+      {
+        "name": "predecessor-close-before-release",
+        "meaning": "Old close fails with descriptor still fake-live; new leaf closes independently, uncertain old number is not retried and guard refuses."
+      },
+      {
+        "name": "predecessor-close-after-release",
+        "meaning": "Old close reports failure after fake release; the same uncertain number remains recorded without retry and the guard refuses."
+      },
+      {
+        "name": "leaf-close-failure-independent-ancestor",
+        "meaning": "Leaf close failure does not stop ancestor cleanup; repeated finally retains uncertainty without another close syscall."
+      },
+      {
+        "name": "acquire-mask-restore-failure",
+        "meaning": "A successfully acquired descriptor remains registered when mask restoration raises; cleanup closes both certain records and sticky failure blocks handoff."
+      },
+      {
+        "name": "close-mask-restore-failure",
+        "meaning": "A completed close stays published despite restoration error; remaining certain leaf is cleaned without retry and guard refuses."
+      },
+      {
+        "name": "open-failure",
+        "meaning": "No invented leaf follows a failed open; the owned parent closes and sticky failure blocks further acquisition/handoff."
+      },
+      {
+        "name": "cleanup-mask-block-failure",
+        "meaning": "Failure before a close syscall leaves the leaf certain; another record closes independently, and later finally may close the previously unattempted leaf exactly once."
+      }
+    ],
+    "wholeRunAction": [
+      {
+        "name": "normal-success",
+        "meaning": "Whole original vector, fake executable handoff, fake pipe stdin/independent EOF, original counters, normal direct reap and successful returned tuple."
+      },
+      {
+        "name": "executable-acquisition-failure",
+        "meaning": "Acquisition fails before a handle, no Popen callback, no invented close; original error remains."
+      },
+      {
+        "name": "acquisition-mask-restore-failure",
+        "meaning": "Resolver returned handle remains in local preallocated custody despite failed restoration and is closed without a launch."
+      },
+      {
+        "name": "close-before-release",
+        "meaning": "First executable close fails before fake release; immediate finally issues no second numeric close, all streams/direct cleanup still run."
+      },
+      {
+        "name": "close-after-release",
+        "meaning": "First executable close fails after fake release; retained uncertainty remains even though no fake-live FD exists, with no retry."
+      },
+      {
+        "name": "close-mask-restore-failure",
+        "meaning": "A successful executable close is published before a restoration error; cleanup does not repeat it and action refuses."
+      },
+      {
+        "name": "launch-mask-restore-failure",
+        "meaning": "A returned process handle remains available for cleanup when launch mask restoration raises; no identity/reap result is invented."
+      },
+      {
+        "name": "launch-failure",
+        "meaning": "The exact no-returned-handle launch uncertainty branch is retained; executable closes and no invented process handle is cleaned."
+      },
+      {
+        "name": "final-timer-failure-with-operation-error",
+        "meaning": "Final timer error is retained without suppressing independent selector/pipe/direct cleanup or replacing original error."
+      },
+      {
+        "name": "selector-failure-with-operation-error",
+        "meaning": "Selector error does not stop any stream or direct-child cleanup."
+      },
+      {
+        "name": "pipe-failure-with-operation-error",
+        "meaning": "Both stdin/stdout failures are retained while stderr and direct-child cleanup still occur."
+      },
+      {
+        "name": "direct-cleanup-failure",
+        "meaning": "Failed direct cleanup retains the fake child handle and false directReaped state; no successful return."
+      },
+      {
+        "name": "final-cleanup-refuses-success",
+        "meaning": "Normal output/reap cannot be accepted when the final selector cleanup fails."
+      },
+      {
+        "name": "combined-independent-cleanup-failures",
+        "meaning": "Timer, selector, two streams and direct cleanup all fail independently; every error and the original operation error remain retained."
+      }
+    ],
+    "expectedOrderedNames": [
+      "entry/normal-two-slot-transfer",
+      "entry/predecessor-close-before-release",
+      "entry/predecessor-close-after-release",
+      "entry/leaf-close-failure-independent-ancestor",
+      "entry/acquire-mask-restore-failure",
+      "entry/close-mask-restore-failure",
+      "entry/open-failure",
+      "entry/cleanup-mask-block-failure",
+      "loader/normal-two-slot-transfer",
+      "loader/predecessor-close-before-release",
+      "loader/predecessor-close-after-release",
+      "loader/leaf-close-failure-independent-ancestor",
+      "loader/acquire-mask-restore-failure",
+      "loader/close-mask-restore-failure",
+      "loader/open-failure",
+      "loader/cleanup-mask-block-failure",
+      "action/normal-success",
+      "action/executable-acquisition-failure",
+      "action/acquisition-mask-restore-failure",
+      "action/close-before-release",
+      "action/close-after-release",
+      "action/close-mask-restore-failure",
+      "action/launch-mask-restore-failure",
+      "action/launch-failure",
+      "action/final-timer-failure-with-operation-error",
+      "action/selector-failure-with-operation-error",
+      "action/pipe-failure-with-operation-error",
+      "action/direct-cleanup-failure",
+      "action/final-cleanup-refuses-success",
+      "action/combined-independent-cleanup-failures"
+    ],
+    "total": 30,
+    "originalAccepted26Or64Replayed": false
+  },
+  "fakeBoundary": {
+    "realOSNotImportedBySelectedNamespace": true,
+    "realSubprocessNotAvailable": true,
+    "realSelectorNotAvailable": true,
+    "actualPreexecCallbackNeverCalled": true,
+    "borrowedDescriptor900Untouched": true,
+    "fakeCloseAttemptRecordedBeforeValidation": true,
+    "uncertainBeforeReleaseAndAfterReleaseDistinct": true,
+    "eachInjectionHasReachabilityAssertion": true,
+    "cleanupErrorRowsMustRetainEveryInjectedIndependentError": true,
+    "noKernelOrHistoricalInputIdentityClaim": true
+  },
+  "limits": {
+    "wallSeconds": 15,
+    "outerSeconds": 25,
+    "CPU": {
+      "softMaximumSeconds": 10,
+      "hardMaximumSeconds": 12
+    },
+    "ASMaximumBytes": 268435456,
+    "NOFILEMaximum": 32,
+    "FSIZEMaximumBytes": 0,
+    "COREMaximumBytes": 0,
+    "allLimitsMinWithInheritedValues": true,
+    "resourceCountersNeverReset": true,
+    "RSSScope": "Reported before/after ru_maxrss is the inherited provider process-lifetime high-water mark, never a fresh-worker peak.",
+    "maxBundleBytes": 327680,
+    "maxConfigBytes": 32768,
+    "maxSourceBytes": 131072,
+    "maxAggregateIncludingDerivedLoaderBytes": 196608,
+    "maxASTNodes": 100000,
+    "maxFakeOperations": 4096,
+    "maxStdoutBytes": 16384,
+    "realTargetIO": 0,
+    "realChildren": 0,
+    "realNetwork": 0
+  },
+  "resultAdmission": {
+    "mandatoryStatus": "PASS_RECEIVED_ENTRY_ACTION_LOADER_FAULTS_NOT_GNU_ACCEPTANCE",
+    "originalProviderExit": 0,
+    "originalProviderTruncated": false,
+    "allThirtyExactCaseNames": true,
+    "actualWholePinsExact": true,
+    "allOriginal14ScaffoldHelpersReused": true,
+    "timerRestorationErrorsEmpty": true,
+    "postFlushCheckpoint": true,
+    "expectedReceivedRecords": 3,
+    "expectedReceivedBytes": 167020,
+    "sourceOnlyUntilOneRootActual": true
+  },
+  "invocation": {
+    "owner": "Root",
+    "mode": "Existing Oracle bounded received-source Python script entry; actual flags are reported, not inferred.",
+    "filename": "gnu7_entry_action_loader_received_faults.py",
+    "args": [],
+    "outerTimeoutSeconds": 25,
+    "dispatchByN": false
+  },
+  "productionResourceSeparation": "No Oracle/GNU/native floors, lifetime audits, source pins, action selection, limits, installation or environmental acceptance are modified by this received-only worker.",
+  "preservation": {
+    "allFourSourceFindings": [
+      {
+        "gitBlob": "e352b7a1d249351a0d25ee02ab27b4715f371128",
+        "bytes": 5500,
+        "sha256": "fe0add2c6348db1667d0e92e91572f9bf85bad7e00bc30eeea9c8ebc7a40a4a4"
+      },
+      {
+        "gitBlob": "ccf735a36c88b5b17459f23281851beb32cbe4cc",
+        "bytes": 5395,
+        "sha256": "8ec78ffa1d267b0ad0b192396a11e0e6494f10a7615667d903458d1f68767d0e"
+      },
+      {
+        "gitBlob": "718e8b74f3f0f66ec02b982fe2c2afc21e61b66f",
+        "bytes": 11397,
+        "sha256": "74c89aefad6aeb477f00481bceff572b35df6f31da2334318c7d394264193224"
+      },
+      {
+        "gitBlob": "01a88b0744d2da5c9c4d3a2655f461687e2e2928",
+        "bytes": 4400,
+        "sha256": "f0c47bfd8393c8bbcf7636e3bc1466263fc0da70154f28a8138ed8e35133c400"
+      }
+    ],
+    "blockedCheckpoint": {
+      "gitBlob": "2bec698e7a16e66533ae295b4b4568ea07bbd982",
+      "bytes": 22904,
+      "sha256": "65d6fc707a8f8ae480fe39cce2d4464ee04440b2a84e9a2b581cc8cea38d0e02"
+    },
+    "clearSourceAddendum": {
+      "gitBlob": "c20d4eca5726aea7b8990edd50c636cbc8ee883f",
+      "bytes": 13799,
+      "sha256": "af73dbf9b6dc13cf55163f135e1f4587972b47084c8fff243b764d8c5ddc006f"
+    },
+    "coreAndParentIndependentSource": {
+      "gitBlob": "7d5152f2c5df985f421a5f2e0f4689d335cd4d27",
+      "bytes": 5701,
+      "sha256": "82d9c569fce5e1a768b7819105991683d4c8d89352181c40b2b53c35b2f0dca7"
+    },
+    "old26Actual": {
+      "gitBlob": "db9fc1e1c84ccb6cca4e4184062c703828e8b66d",
+      "bytes": 6327,
+      "sha256": "bd008197c68ad350161cc1295ae37e0095ea063d0632ccdd9dfe1c0506482e44"
+    }
+  },
+  "publicationOwner": "C will append the exact worker source/proof and Root original actual evidence to its normal corrected GNU7 carrier; N will not duplicate the carrier.",
+  "authorActivity": {
+    "hostCalls": 0,
+    "PythonOrSourceExecution": 0,
+    "children": 0,
+    "GNUActions": 0,
+    "oldSuites": 0,
+    "sourceOnly": true
+  }
+}
