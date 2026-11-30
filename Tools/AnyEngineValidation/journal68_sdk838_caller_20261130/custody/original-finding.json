@@ -1,0 +1,62 @@
+{
+  "schema": "pinkha-journal-caller-owned-descriptor-source-finding-v1",
+  "status": "SOURCE_OBSERVATION_NO_RUNTIME_FAILURE_CLAIM",
+  "predecessors": {
+    "parent": {
+      "gitBlob": "02bf599b07f548571622efa370f820f4f3d155ed",
+      "bytes": 75033,
+      "sha256": "13f892796ae9f385405d933e7d61b275c094ce3070015a40024ce66f2a5f6bf2"
+    },
+    "entry": {
+      "gitBlob": "e0b4d8360b9587049942ecc90f0daa699c965320",
+      "bytes": 5097,
+      "sha256": "fbdba6f8bbe6e8ffaa1495faee94a55c6de1427284839281b5b8553f501a4e62"
+    },
+    "bootstrap": {
+      "gitBlob": "3213eda433f63e18a9dab68b48af767eae83b79e",
+      "bytes": 1206,
+      "sha256": "ac7034132913a06458638f90021a57677e4b4def4127b34a83ae5eae77d03cc8"
+    }
+  },
+  "preservedPriorPeer": {
+    "gitBlob": "498166b91378ef14ad4590874466be1d6b569259",
+    "bytes": 22560,
+    "sha256": "5ff6fa706bbcf759c621ecb39485c6af47f665991190b8445746f465714eab4f"
+  },
+  "findings": [
+    {
+      "id": "parent-registry-and-uncertain-close",
+      "actualSource": "def owned_open(*args,**kwargs):\n    previous=signal.pthread_sigmask(signal.SIG_BLOCK,PARENT_SIGNALS)\n    fd=None\n    try:\n        fd=os.open(*args,**kwargs)\n        PARENT_FDS.append(fd)\n        os.set_inheritable(fd,False)\n        return fd\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK,previous)\ndef owned_close(fd):\n    previous=signal.pthread_sigmask(signal.SIG_BLOCK,PARENT_SIGNALS)\n    try:\n        need(fd in PARENT_FDS,'only this parent-owned descriptor may be closed')\n        try:os.close(fd)\n        finally:PARENT_FDS.remove(fd)\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n",
+      "observation": "The old parent appends an acquired fd to a dynamic list after open; registration failure can precede bookkeeping. owned_close removes the fd in finally even if os.close raises, so uncertainty loses custody."
+    },
+    {
+      "id": "parent-cancelled-physical-return",
+      "actualSource": "def physical(path, flags, mode=0o600):\n    path = Path(path)\n    need(path.is_absolute() and str(PurePosixPath(str(path))) == str(path) and\n         '..' not in path.parts and '\\\\' not in str(path),'canonical physical path')\n    if path == Path('/'):\n        return owned_open('/',flags|os.O_CLOEXEC|os.O_NOFOLLOW,mode)\n    fd = owned_open('/',os.O_PATH|os.O_DIRECTORY|os.O_CLOEXEC)\n    try:\n        for part in path.parts[1:-1]:\n            nxt = owned_open(part,os.O_PATH|os.O_DIRECTORY|os.O_CLOEXEC|os.O_NOFOLLOW,dir_fd=fd)\n            owned_close(fd)\n            fd=nxt\n        return owned_open(path.name,flags|os.O_CLOEXEC|os.O_NOFOLLOW,mode,dir_fd=fd)\n    finally:\n        owned_close(fd)\n",
+      "observation": "The next descriptor is acquired before old close. Close failure reaches a finally that can retry the old descriptor, while the result may never transfer. The global registry does not preserve close uncertainty."
+    },
+    {
+      "id": "independent-writer-and-terminal-cleanup",
+      "actualSource": "        owned_close(fd);fd=None\n        os.fsync(parent)\n        need(identity(os.fstat(parent))[:5]==parent_before[:5]==metadata(path.parent)[:5],\n             'same evidence parent descriptor/name owner after write')\n    finally:\n        if fd is not None:owned_close(fd)\n        owned_close(parent)\n    actual,pin=read_whole(path,maximum)\n    finally:\n        signal.setitimer(signal.ITIMER_REAL,0)\n        cleanup_errors=[]\n        if B is not None:\n            for close_method in (B.close_sockets,B.close_fds):\n                try:close_method()\n                except BaseException as exc:cleanup_errors.append(type(exc).__name__)\n        for fd in list(reversed(PARENT_FDS)):\n            try:owned_close(fd)\n            except BaseException as exc:cleanup_errors.append(type(exc).__name__)\n        if cleanup_errors:exit_code=1\n",
+      "observation": "The writer's finally attempts fd close before parent close, allowing an exception to suppress the independent parent attempt. A failure of the terminal timer cancellation can suppress all later cleanup. Final successful descriptor census has no independent sticky custody test."
+    },
+    {
+      "id": "entry-uncertain-close-and-stopped-finally",
+      "actualSource": "FDS=[]\nSIGNALS={signal.SIGALRM,signal.SIGTERM,signal.SIGINT}\ndef opened(*args,**kwargs):\n    previous=signal.pthread_sigmask(signal.SIG_BLOCK,SIGNALS)\n    try:\n        fd=os.open(*args,**kwargs)\n        FDS.append(fd)\n        os.set_inheritable(fd,False)\n        return fd\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n\ndef close(fd):\n    previous=signal.pthread_sigmask(signal.SIG_BLOCK,SIGNALS)\n    try:\n        require(fd in FDS,'owned entry descriptor')\n        try:os.close(fd)\n        finally:FDS.remove(fd)\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n\n",
+      "observation": "The entry has the same post-open registration and unconditional removal after a failing close. Its final loop stops on the first exception."
+    },
+    {
+      "id": "embedded-bootstrap-old-next-transfer",
+      "actualSource": "import os,sys,stat,hashlib\np=sys.argv[1];n=int(sys.argv[2]);h=sys.argv[3]\nassert sys.flags.isolated==1 and sys.dont_write_bytecode and 0<n<=131072\nassert p=='/mnt/development/projects/evidence/pinkha-c-journal68-sdk827-component-20261129-shm-preparation1/journal_boundary.py'\ndef ident(s):\n return [s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_nlink,s.st_size,s.st_blocks,s.st_atime_ns,s.st_mtime_ns,s.st_ctime_ns]\nd=os.open('/',os.O_PATH|os.O_DIRECTORY|os.O_CLOEXEC)\ntry:\n for part in p.split('/')[1:-1]:\n  q=os.open(part,os.O_PATH|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=d);os.close(d);d=q\n f=os.open(p.rsplit('/',1)[1],os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC,dir_fd=d)\n try:\n  m=ident(os.fstat(f));assert m[2:7]==[33152,0,0,1,n]\n  a=[];total=0\n  while True:\n   b=os.read(f,min(65536,n+1-total))\n   if not b: break\n   total+=len(b);assert total<=n;a.append(b)\n  raw=b''.join(a)\n  assert len(raw)==n and hashlib.sha256(raw).hexdigest()==h and ident(os.fstat(f))==m\n  assert ident(os.stat(p.rsplit('/',1)[1],dir_fd=d,follow_symlinks=False))==m\n finally: os.close(f)\nfinally: os.close(d)\nsys.argv=[p,*sys.argv[4:]]\nexec(compile(raw,p,'exec'),{'__name__':'__main__','__file__':p})\n",
+      "observation": "The decoded bootstrap executes new open, old close, then old-variable replacement. Old close failure can cause uncertain numeric retry and abandon the new result until process exit."
+    }
+  ],
+  "requiredBoundary": "Registration exists before acquisition can succeed; uncertainty is marked before every close; independent certain cleanup continues; no uncertain numeric fd is retried; successful terminal/exec handoff requires positive custody plus original gates.",
+  "scope": {
+    "sourceOnly": true,
+    "hostCalls": 0,
+    "PythonParsing": 0,
+    "execution": 0,
+    "unchangedActualResults": 0,
+    "policyChanges": 0
+  }
+}

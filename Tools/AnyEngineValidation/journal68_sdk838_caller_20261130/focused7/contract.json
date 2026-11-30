@@ -1,0 +1,199 @@
+{
+  "schema": "pinkha-journal838-seven-caller-context-contract-v1",
+  "status": "FROZEN_RECEIVED_SOURCE_ONLY_SEVEN_NEW_CONTEXTS_ACTUAL_PENDING",
+  "sourceOwner": "C /root/migration",
+  "worker": {
+    "gitBlob": "e8bfd2dbe9cc608c8de051336fec621f7918d5e3",
+    "bytes": 159350,
+    "sha256": "540645186e27c520da3c7eca8a0110c1323323b3664718f8f76f82ba4283edd6"
+  },
+  "template": {
+    "gitBlob": "838a962a9a0f91f470b41038f6adf2fb795c7005",
+    "bytes": 36596,
+    "sha256": "9364cfc27913d502d09b5d4c5bb8dabcc88a3882f1ccc6f87aefd791cf89b427"
+  },
+  "configuration": {
+    "gitBlob": "0dc498aa6489f91fb7fa45cef54051e3575ca188",
+    "bytes": 5026,
+    "sha256": "b8e71abe887bc5c32166bdab5856f8b95767a547a98bc280090f59c03951c3b8"
+  },
+  "bundle": {
+    "gitBlob": "4007378da1bcaa432ebae20a1fbe23d9b992c077",
+    "bytes": 117634,
+    "sha256": "75f2ee2ee699521448277053a194d3194f6a4322299e9d0df1a65d7134250af2"
+  },
+  "subjects": {
+    "parent": {
+      "gitBlob": "2a479eae48d48d1ac881722f7777b075c9a3ed6e",
+      "bytes": 81049,
+      "sha256": "0a12eb787c4950051cdb49622f3c0b4409f1198dd4a6bfe250ed7b311f65ba90"
+    },
+    "entry": {
+      "gitBlob": "d5662cf8d2fa50e6b29179ebdfb32cb4634b88e9",
+      "bytes": 6849,
+      "sha256": "c036170e645e780f7a201e2426434c8fb2eda29089117469742d04021685aab6"
+    }
+  },
+  "currentLocalBinding": {
+    "inverse": {
+      "gitBlob": "e2887aed9ea4a468c320010cc84b7755d39340af",
+      "bytes": 19727,
+      "sha256": "28436bcdaab413b9905efd47c50aa9141a038a4c35bb7ba113f990fa03081533"
+    },
+    "contract": {
+      "gitBlob": "edb2689ab4acbf476f3050cc6328d13e2b2a3371",
+      "bytes": 7747,
+      "sha256": "ab6a0a5a75dc97b26b7ad1e37fa451c37b351c08efd202c103de35e1b69a82ad"
+    },
+    "model": {
+      "gitBlob": "53f2ffd182c30743121f781ba2b52464a81cfe63",
+      "bytes": 1394120,
+      "sha256": "a25f97a992bed7ff9e4923eeff2ff28e1c914bbfba99a8cc0f8c32c35f15ecf7"
+    },
+    "modelPeer": {
+      "gitBlob": "96a787b4969254465f2a482b4dcac03cf42205d2",
+      "bytes": 10202,
+      "sha256": "cc1ec54c78234d2cfa3f126c9e7369843cce50b2d5fffc572f2b53505c0e17f1"
+    }
+  },
+  "custodyAuthority": {
+    "independentSourcePeer": {
+      "gitBlob": "b4260cd197b12cfe15cfd3f6a3a295cb50c59f1e",
+      "bytes": 20631,
+      "sha256": "2f8e27efe3e5dfbdc034c193464024ffa7856bddc44ef0ebf8f01dc01aaa001f"
+    },
+    "completeCustodyInverse": {
+      "gitBlob": "890fb09c820b4cb8c361c5997c4f2bf31e39177e",
+      "bytes": 44028,
+      "sha256": "c7e72f31d182bacd2657f63ba8bbe49877f629bdd1accf8395a3c8bddce1ec4f"
+    },
+    "custodyContract": {
+      "gitBlob": "cf2b794c3cce76ac9ec876e4726dc06385edc17f",
+      "bytes": 12336,
+      "sha256": "49e3ee96d7067e7bae4148855d1dfbcef998eb0eebc31d3cf599364804b89398"
+    },
+    "originalFinding": {
+      "gitBlob": "72e91748cef63f656c462a6aa95bae0b13f77820",
+      "bytes": 7047,
+      "sha256": "c70abd572c5076eacb0ec2c9a6913f5310e23adf8fef094d067db58d3c2abbf7"
+    }
+  },
+  "purpose": "Execute only the seven caller contexts newly identified by N b426 using exact actual received function bodies and original final statements. This does not rerun the old64/26/30 suites or any GNU/native process. Root owns source review, one actual dispatch and qualification.",
+  "extraction": {
+    "selectedFunctions": 11,
+    "contextFunctionsCheckedNotExecuted": 3,
+    "constantDeclarations": 4,
+    "originalPositiveGuards": 3,
+    "originalWriterFinallyStatements": 1,
+    "completeOriginalModulesExecuted": false,
+    "mainOrWriterPayloadPathExecuted": false,
+    "oldSuitesCalled": false
+  },
+  "wholeInput": {
+    "records": 2,
+    "bytes": 87898,
+    "sourceOrder": [
+      "parent",
+      "entry"
+    ],
+    "completeSourceBase64Canonical": true,
+    "fullWholeSHAAndGitBeforeAST": true,
+    "originalASTSpanBytesRequired": true,
+    "noFilesystemSourceRead": true
+  },
+  "interpretation": {
+    "expectedAbsence": "Only direct open ENOENT with no returned FD and successful mask restoration is recoverable; later actual physical/metadata use remains possible.",
+    "postAcquisitionAbsentPrecision": "The unchanged absent() may return True for a setter FileNotFoundError after an FD was returned. The case requires sticky failure, exact cleanup and no subsequent acquisition or positive handoff; that boolean is not reported as a recovered admission.",
+    "borrowedHandles": "physical's walk-local cleanup must exclude a pre-existing caller-owned handle; only the caller's explicit close may release it.",
+    "writerFinally": "The whole original write_new function is pinned as context. Only its exact actual finalbody statement owned_cleanup((fd,parent)) executes with actual fake handles; no write/fsync/evidence path is executed or credited.",
+    "uncertainAfterRelease": "A fake close may remove the underlying simulated FD then raise. The retained ambiguous record and sticky failure must reject the original positive gates even with a clean fake FD census; no physical closure is claimed.",
+    "loaderReuse": "The exact reviewed Journal bootstrap loader helper behavior differs only by diagnostic/path data from accepted focused30. It is deliberately not included in these seven cases."
+  },
+  "cases": [
+    {
+      "name": "direct-open-ENOENT-through-physical-and-absent",
+      "expected": "A genuine missing leaf returns absence; all newly acquired ancestors close; failed remains false; a subsequent legitimate acquisition and positive closure remain possible. Preserve pre-existing borrowed caller handles."
+    },
+    {
+      "name": "open-ENOENT-with-mask-restoration-failure",
+      "expected": "The restoration failure makes custody sticky/fatal; independent owned ancestors still receive cleanup; no later acquisition or final handoff is permitted. Do not normalize the error into a safe missing-path admission."
+    },
+    {
+      "name": "parent-post-acquisition-FileNotFoundError",
+      "expected": "Inject FileNotFoundError in the existing set_inheritable call only after a descriptor was returned. Its record must survive until cleanup, failed stays true, and no acquisition or terminal success is possible even if unchanged absent() returns True."
+    },
+    {
+      "name": "entry-post-acquisition-set_inheritable-failure",
+      "expected": "The actual added-to-donor setter call leaves its returned descriptor in the fixed slot and cleanup attempts it once. Sticky state and the exact positive gate forbid parent execution."
+    },
+    {
+      "name": "global-registry-cancelled-leaf-return-with-borrowed-handle",
+      "expected": "In the actual parent physical walk, an ancestor-close exception cancels the new leaf return. The new certain leaf closes, the uncertain ancestor is never reclosed, the pre-existing caller-owned handle is untouched by walk-local cleanup, and later final positive closure cannot be fabricated."
+    },
+    {
+      "name": "write-new-two-descriptor-finally",
+      "expected": "Exercise the exact actual writer finally with a leaf-close failure/uncertainty. The independent parent closes once and the failure remains fatal. This is the changed caller context, not a repeat of every original close-helper case."
+    },
+    {
+      "name": "caught-after-release-error-final-gate",
+      "expected": "With the fake underlying fd already released, an ambiguous close remains recorded and failed. Even after independent handles close and a fake OS census is clean, the actual initial/final sticky-custody predicate rejects. The original process exit is not replaced by stdout presence."
+    }
+  ],
+  "limits": {
+    "workAndFinalSeconds": 15,
+    "outerSeconds": 25,
+    "CPUSeconds": [
+      10,
+      12
+    ],
+    "addressSpaceBytes": 268435456,
+    "openFileSoftHard": [
+      32,
+      32
+    ],
+    "fileSizeBytes": 0,
+    "coreBytes": 0,
+    "sourcePerBodyBytes": 131072,
+    "sourceAggregateBytes": 98304,
+    "encodedBundleBytes": 131072,
+    "configurationBytes": 16384,
+    "ASTNodeVisits": 100000,
+    "simulatedOperations": 4096,
+    "stdoutBytes": 16384,
+    "resourceInheritance": "Exact actual readback after non-raising minima; inherited lifetime high-water RSS is reported honestly, not reset or treated as fresh process peak.",
+    "alarm": "Refuse borrowed active timer; use original15s deadline, restore original handler, check after final stdout flush before exit0."
+  },
+  "dispatch": {
+    "owner": "Root only",
+    "filename": "journal838_caller_custody_fault7.py",
+    "args": [],
+    "provider": "python3",
+    "timeoutSeconds": 25,
+    "cleanup": true,
+    "noCExecution": true
+  },
+  "originalResultQualification": {
+    "required": "Actual original provider exit0, complete original output, exact current source/config/bundle pins, all seven ordered PASS rows and resource/restoration/post-flush gates.",
+    "sourceEmits": "bounded canonical ASCII JSON plus LF",
+    "transport": "Preserve the exact actual provider-returned output; do not invent an LF, raw pipe transcript or truncation field. A provider-stripped final LF is separately documented from the source emission if observed.",
+    "noStandaloneStdoutPass": true
+  },
+  "remaining": [
+    "Independent selected-source/context/case peer by N",
+    "Distinct lifecycle/caps peer and sole actual by Root",
+    "Current838 input capture and E shared portable GNU success prerequisite; this harness grants neither",
+    "Real source/cache/namespace/f9/fixture/resource lifetime and exact68 events remain unrun"
+  ],
+  "activityByC": {
+    "hostCalls": 0,
+    "PythonParsing": 0,
+    "suppliedPythonExecution": 0,
+    "realDescriptorOperations": 0,
+    "children": 0,
+    "network": 0,
+    "GNU": 0,
+    "Go": 0,
+    "nativeEvents": 0,
+    "oldSuiteReplays": 0
+  }
+}

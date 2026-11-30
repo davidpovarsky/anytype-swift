@@ -1,0 +1,3094 @@
+{
+  "schema": "pinkha-journal68-sdk838-runtime-model-exact-inverse-v1",
+  "status": "SOURCE_DATA_PROJECTION_ONLY_NO_RUNTIME",
+  "before": {
+    "gitBlob": "2378088d8c96d9d38482a8d6be255c5a6316ff5e",
+    "bytes": 1392463,
+    "sha256": "8909621adfe2a8af8db074166a79184dd17284594bd913d3e15eaac7cc3e207e"
+  },
+  "after": {
+    "gitBlob": "53f2ffd182c30743121f781ba2b52464a81cfe63",
+    "bytes": 1394120,
+    "sha256": "a25f97a992bed7ff9e4923eeff2ff28e1c914bbfba99a8cc0f8c32c35f15ecf7"
+  },
+  "currentGraph": {
+    "gitBlob": "3b788b78b19e62dd1ce60734056c031fe7146ac6",
+    "bytes": 1341708,
+    "sha256": "2dae3fc40c1927773c6e83d597fcf53335041edc264d802c2d145879ffddf4a2"
+  },
+  "rules": [
+    {
+      "label": "current metadata-model schema",
+      "before": "  \"schema\": \"pinkha-journal68-sdk827-runtime-model-v1\"",
+      "after": "  \"schema\": \"pinkha-journal68-sdk838-runtime-model-v1\"",
+      "count": 1
+    },
+    {
+      "label": "precise source-only metadata projection status",
+      "before": "  \"status\": \"SOURCE_MODEL_ONLY_NOT_RUNTIME_OR_INPUT_ADMISSION\"",
+      "after": "  \"status\": \"CURRENT_QUALIFIED_METADATA_PROJECTION_SOURCE_ONLY_RUNTIME_NOT_RUN\"",
+      "count": 1
+    },
+    {
+      "label": "exact qualified current graph/raw-source authorities with old model retained",
+      "before": "  \"basis\": {\n    \"graph\": {\n      \"gitBlob\": \"7bfc9413db984ca8569e730820b7765dc5911c7d\",\n      \"bytes\": 1209638,\n      \"sha256\": \"971991ddcad58c1a84c1d6edd4d96c45d3871a9c5277e0f0af0a0871bf8ea0b0\"\n    },\n    \"selection\": {\n      \"gitBlob\": \"438b623ce14caf4f5803a4fd0dc92903fbe70c75\",\n      \"bytes\": 9788,\n      \"sha256\": \"dea71d0a02419c607ea6af32885d5bdf079d6c2625f2bc16b5283a3b17388fa1\"\n    },\n    \"goActionSources\": {\n      \"goExec\": {\n        \"gitBlob\": \"a1647e56a4a681919fa8acf37dea1bce56371c6b\",\n        \"bytes\": 116116,\n        \"sha256\": \"2fb323edc6a7643afd74aa757b01e528f6da4857de5984e8e1e66c461b29b534\"\n      },\n      \"goGC\": {\n        \"gitBlob\": \"83d971ca21ad528cac162aad5c9fa823f2edc802\",\n        \"bytes\": 25133,\n        \"sha256\": \"769c91042718a0a1899f16b7c43338641b743b122942dcdb707124571bc9c4fb\"\n      },\n      \"goLoadTest\": {\n        \"gitBlob\": \"8453cb2dc020b11efda7993355f64ed2db4b2863\",\n        \"bytes\": 27414,\n        \"sha256\": \"390bda50ce1c632b32cca052b58c85f74054f4bec1ba4c68832eca440059f6d8\"\n      }\n    },\n    \"goEnvironment\": {\n      \"gitBlob\": \"20ae06d67b4cb1b6883ec23baee945937dc92df8\",\n      \"bytes\": 1292,\n      \"sha256\": \"3b417dbc15296097d68068c7b697297dbe825bdd4dc0fa423a45a44d946d54c4\"\n    }\n  }",
+      "after": "  \"basis\": {\n    \"graph\": {\n      \"gitBlob\": \"3b788b78b19e62dd1ce60734056c031fe7146ac6\",\n      \"bytes\": 1341708,\n      \"sha256\": \"2dae3fc40c1927773c6e83d597fcf53335041edc264d802c2d145879ffddf4a2\"\n    },\n    \"selection\": {\n      \"gitBlob\": \"438b623ce14caf4f5803a4fd0dc92903fbe70c75\",\n      \"bytes\": 9788,\n      \"sha256\": \"dea71d0a02419c607ea6af32885d5bdf079d6c2625f2bc16b5283a3b17388fa1\"\n    },\n    \"goActionSources\": {\n      \"goExec\": {\n        \"gitBlob\": \"a1647e56a4a681919fa8acf37dea1bce56371c6b\",\n        \"bytes\": 116116,\n        \"sha256\": \"2fb323edc6a7643afd74aa757b01e528f6da4857de5984e8e1e66c461b29b534\"\n      },\n      \"goGC\": {\n        \"gitBlob\": \"83d971ca21ad528cac162aad5c9fa823f2edc802\",\n        \"bytes\": 25133,\n        \"sha256\": \"769c91042718a0a1899f16b7c43338641b743b122942dcdb707124571bc9c4fb\"\n      },\n      \"goLoadTest\": {\n        \"gitBlob\": \"8453cb2dc020b11efda7993355f64ed2db4b2863\",\n        \"bytes\": 27414,\n        \"sha256\": \"390bda50ce1c632b32cca052b58c85f74054f4bec1ba4c68832eca440059f6d8\"\n      }\n    },\n    \"goEnvironment\": {\n      \"gitBlob\": \"20ae06d67b4cb1b6883ec23baee945937dc92df8\",\n      \"bytes\": 1292,\n      \"sha256\": \"3b417dbc15296097d68068c7b697297dbe825bdd4dc0fa423a45a44d946d54c4\"\n    },\n    \"priorRuntimeModel\": {\n      \"gitBlob\": \"2378088d8c96d9d38482a8d6be255c5a6316ff5e\",\n      \"bytes\": 1392463,\n      \"sha256\": \"8909621adfe2a8af8db074166a79184dd17284594bd913d3e15eaac7cc3e207e\"\n    },\n    \"currentOriginalMetadata\": {\n      \"gitBlob\": \"7560da4c2d25d5b8bbe1e00c66bfed1ecf4fce1e\",\n      \"bytes\": 2228032,\n      \"sha256\": \"14922c260a1271a15b8331e9b6bc3d5a0d040b04d00179b7dffeb4174bc8f89e\"\n    },\n    \"currentSDKRootQualification\": {\n      \"gitBlob\": \"8b8b590421f7d7d4b91985e595aee6eb53152fb7\",\n      \"bytes\": 15376,\n      \"sha256\": \"a27f0ef848d93fb60744accfc2eb4870698ec436309af7a2563090d4da36d84b\"\n    },\n    \"currentModuleViewReceipt\": {\n      \"gitBlob\": \"eff48384bfada5aadbcac77f17aaac0907a7cbba\",\n      \"bytes\": 4924,\n      \"sha256\": \"e87a49e07f4f0304bb8fe19f53e42885ec7883f5f873b66d70571505a8a5e6d7\"\n    }\n  }",
+      "count": 1
+    },
+    {
+      "label": "one exact current SDK root substitution",
+      "before": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate",
+      "after": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate",
+      "count": 108
+    },
+    {
+      "label": "current SDK source role label",
+      "before": "\"role\": \"sdk827\"",
+      "after": "\"role\": \"sdk838\"",
+      "count": 50
+    },
+    {
+      "label": "actual current canonical description hash: filippo.io/edwards25519",
+      "before": "      \"metadataSHA256\": \"99577b08a4382be5a2671591bef3642d2b84480735adfccad1d043eae4f1873a\"",
+      "after": "      \"metadataSHA256\": \"0bf28d15b49d7b59ebbc19bf76d2049b42154db599776b66062e6a464b446713\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: filippo.io/edwards25519/field",
+      "before": "      \"metadataSHA256\": \"de10f2e34f99c94efcfd4fa07601702a8c837567091ebc22218500fa0673ffea\"",
+      "after": "      \"metadataSHA256\": \"69369b18333889dac1f35321638df3422a259bff29bc20b2969e225f0f340494\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/any-store/v2",
+      "before": "      \"metadataSHA256\": \"b551aa5fd0e330a39a2f370ebbd8e1e0fd9ade3850c66c755c5cdfbb8edfebc1\"",
+      "after": "      \"metadataSHA256\": \"5853f37a186a60a2dbcfa88bbd647ae8e24f017b05cf5e35a34b39528d5a0d21\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/any-store/v2/anyenc",
+      "before": "      \"metadataSHA256\": \"cc078998cb5ff3b3e5ee740e2b8e4b87d67274b3c0fc1ee48c7d857ca9c95ce7\"",
+      "after": "      \"metadataSHA256\": \"70873b1fdbab2d58425314ac2fde60703b75a43fb3afcc346239d1c9e3ab8534\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/any-store/v2/anyenc/anyencutil",
+      "before": "      \"metadataSHA256\": \"fa6b914d488e710dca46033001dca68da24d181b0e810942db016fdd6690b5af\"",
+      "after": "      \"metadataSHA256\": \"509d42e7ba5a671d77dcacd1b803922f0b3670e89fe807a972dc6f45edbf3ba9\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/any-store/v2/internal/aggregate",
+      "before": "      \"metadataSHA256\": \"8760347d59bab21c8384f1879cb7bb2d0041293a04d0893a299110fec2f84821\"",
+      "after": "      \"metadataSHA256\": \"766d122e999ff6d62a0f91ab3fbc3fd15f59b1b5e09e10f44d94d83fc2fba35b\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/any-store/v2/internal/btree",
+      "before": "      \"metadataSHA256\": \"45f4c0b5181e878e83f804a273174a5c5fa82fa711fef1a8757162b62dc7603d\"",
+      "after": "      \"metadataSHA256\": \"f9588f87bbcfe082a41c66ab40d6b8d231726a22cc09c057c70ae60f0238566b\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/any-store/v2/internal/buildpool",
+      "before": "      \"metadataSHA256\": \"0f5b34f9850ac1a303f4840f94390672d08b729e2ffe5fa79b56e7b4c1f0ab99\"",
+      "after": "      \"metadataSHA256\": \"d4595497737c6bbd665ad42cf98b14bbf84ff8769ce4c27e09a4c56df425d360\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/any-store/v2/internal/durability",
+      "before": "      \"metadataSHA256\": \"f20e013b236ec1b84e2ebc8906a7ca79f7454828073cd9c1226384530991dd7d\"",
+      "after": "      \"metadataSHA256\": \"50a9cc056e731c8bf0f8314179837b3dbc31126dd116b368ee771fc4eb97096c\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/any-store/v2/internal/durability/sentinel",
+      "before": "      \"metadataSHA256\": \"57db4185c6c6df6ea1b996e4b91f9877886ee04a7356beb5c9f27c7d02bff55b\"",
+      "after": "      \"metadataSHA256\": \"307fde6c3d8ebf031ce0ec1265c54a464fdc85e5562a6a427ed84c8d1a50840b\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/any-store/v2/internal/fts",
+      "before": "      \"metadataSHA256\": \"65a4b527d4d0edd0b34b2044610219fdf83373aca18a2926968861b485de46e7\"",
+      "after": "      \"metadataSHA256\": \"614876337aed0e5a139357a78468d047fd0defe94865cd6411a38d5056704f87\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/any-store/v2/internal/parser",
+      "before": "      \"metadataSHA256\": \"986cd00ecc692cf70d9609edc2fbefeba1fe0b70c4d2a946b4cbb814cd841066\"",
+      "after": "      \"metadataSHA256\": \"f2215b999208d428facb77c13829f4cc879462938d4e706757e76c47cab1d59b\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/any-store/v2/internal/qplanner",
+      "before": "      \"metadataSHA256\": \"cd6da1dbea10c49c42cbc2f282c6c6f8b35c2b7b4ab5ee3926153f8c55d28aaf\"",
+      "after": "      \"metadataSHA256\": \"3a78707a2e07b2cac01ae81f0bf9bbad2313542f945f08decea95669990e05ff\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/any-store/v2/internal/simd",
+      "before": "      \"metadataSHA256\": \"caaf2ae2127f54d545b8ec8b112397c2673721117ff85974e8671666e996a16b\"",
+      "after": "      \"metadataSHA256\": \"6563209d76fd30e85a82e4d1c32f363065cef066128f7b5ca581cae6686d4c10\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/any-store/v2/internal/simd/asm",
+      "before": "      \"metadataSHA256\": \"c252f7e98687ba25ba4f6db81f333083f0157c3c786f39dc60c257222115836a\"",
+      "after": "      \"metadataSHA256\": \"e0cfcaee0f81df76e73d81c3edc260b20784d80b36f92e25527092a026793571\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/any-store/v2/internal/vecf",
+      "before": "      \"metadataSHA256\": \"b7e17e900af3c18d02a3d40136347321de7c4cd58345d043058958bee5de0648\"",
+      "after": "      \"metadataSHA256\": \"5e621e6596c6b615252903a0d8f93586f919cbfc8933a78c58d9ee56bca842de\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/any-store/v2/internal/vindex",
+      "before": "      \"metadataSHA256\": \"2be56d8d1f68db64a4439c04ee4e7a279c0954c1cc95f93e9beccbee5f553aa9\"",
+      "after": "      \"metadataSHA256\": \"11ae0040eb6e5b82c2efc8d89c03a557ee9dffb3403134b1aa5e4c46bdca0767\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/any-store/v2/internal/vivf",
+      "before": "      \"metadataSHA256\": \"621ba9bd83b1eb0cbaa388a7cc7c027b2323a752658e1c1f5dee355b9ca05377\"",
+      "after": "      \"metadataSHA256\": \"c9adf7fb439c4c695cafde7881f0a39ca3e5f4850b01759f037d0e375825730e\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/any-store/v2/query",
+      "before": "      \"metadataSHA256\": \"57b4d0329d5eaa27c92b008cce4b68aeaec030e7ecb467c76d988d87ea4e5535\"",
+      "after": "      \"metadataSHA256\": \"9bf6fb8d9ea52fae715371bf2f6099fc71ef67b1f39d3dc85e58c6b0f4cfb5cf\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/any-store/v2/syncpool",
+      "before": "      \"metadataSHA256\": \"5a9571d8f92271fd999947bf5cf14c9acf0e64e2d5b58edad2cdc6cb359a5486\"",
+      "after": "      \"metadataSHA256\": \"754dfeb8cfeb4285dccfeb77c34a87b7667f27c43ee96e9c6182e444e053f017\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/any-sync-sdk/internal/anyencx",
+      "before": "      \"metadataSHA256\": \"5198cd9b234c569ca867d2fc7cb3afde6cf1a87958f01f8bd3c3da5a8256afe7\"",
+      "after": "      \"metadataSHA256\": \"ecdab68b75c284ae617502d972994e90ecefb74af8f2aad4ce69b2aafb537780\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/any-sync-sdk/internal/bookmarkcreate",
+      "before": "      \"metadataSHA256\": \"c459b3a383cf7d130d4d2429f860b0b496041f500eb7aefc50214fa049bf1a9b\"",
+      "after": "      \"metadataSHA256\": \"426cddf13c6e7f80894060ec47aa7b771195703a6d820bec50b5a0e8654d006a\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/any-sync-sdk/internal/crdt",
+      "before": "      \"metadataSHA256\": \"083ac02272f18ac11508c9ce02405fc3b68b32f93dd4e90f5466ccf99af86845\"",
+      "after": "      \"metadataSHA256\": \"982aaeaf678f932c2ae769d9284fb23a27a05906ab23c4273ad3762b5056e651\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]",
+      "before": "      \"metadataSHA256\": \"5e32b7188e14fe607d62feb8b7021332c832d0f4e170d096b150eaa14d629710\"",
+      "after": "      \"metadataSHA256\": \"d9750a5f3289223e2eb5e802cb3a77dab41186813f9ab49696c47dba96104295\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/any-sync-sdk/internal/migrationintent.test",
+      "before": "      \"metadataSHA256\": \"8987fd4631e87edfde539aa67ff47d7c79bfd1dd526346bcf4e8117aab0e5dcb\"",
+      "after": "      \"metadataSHA256\": \"0695491dff9b6e9ef9138c294d6c1a390f17be00231edc27fc7221064ce66744\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/any-sync-sdk/internal/payloads",
+      "before": "      \"metadataSHA256\": \"05ef402b814a2cfb72b554631432a613dee8e7c1858247e557a42e9f1af23316\"",
+      "after": "      \"metadataSHA256\": \"a924d8f3d5b3ec67c8cf0f77f126046c24050592c8d4e60027d1ac81fcd0a7f0\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/any-sync-sdk/internal/schema",
+      "before": "      \"metadataSHA256\": \"3b4bce2ce6e23d3ab1175009e08e1c395247c6ea6a00b1bf3fc468478ee228d0\"",
+      "after": "      \"metadataSHA256\": \"5da82d066683c8de53e48501798d235952588ef20900935743048c9222d609c5\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/any-sync/util/crc16",
+      "before": "      \"metadataSHA256\": \"4dd23a41cf04be25a4b2bed0364b5c3ecfd9c75e010e798b72a5653c41bbd3d0\"",
+      "after": "      \"metadataSHA256\": \"5cd53e8586c069aa23b67b6981e69d3e84224ca3c4464e7756e56b9b4260b273\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/any-sync/util/crypto",
+      "before": "      \"metadataSHA256\": \"43f07923be18d784e61eb83baaebb4bd117aa81bb6a1d8a6017f174feb1167b3\"",
+      "after": "      \"metadataSHA256\": \"9d01c133aaeccd58e32cff77a186bdfd98aa5c5a147bb2ea1f3481257bf93f42\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/any-sync/util/crypto/cryptoproto",
+      "before": "      \"metadataSHA256\": \"3936b1849d3053c917ae6737e1f3a76c81ec521b5432326505a6beb2d9d53be6\"",
+      "after": "      \"metadataSHA256\": \"cf1afd7bde549fce3b8785d6cf5753c58f53f6bc56d9d1f5e28d6c5548717633\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/any-sync/util/ethereum/accounts",
+      "before": "      \"metadataSHA256\": \"69c7b65b981d0698f0da7c011358f4b0cc9097e2478829c1d464148901d20a28\"",
+      "after": "      \"metadataSHA256\": \"e4aa62df391bbcd965cb652cb665001da15e8198dc292162f32e886ad73bdaed\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/any-sync/util/strkey",
+      "before": "      \"metadataSHA256\": \"da32257a42b97acf959632417ac8229b97df70561b51dc7f43f50c138dda6649\"",
+      "after": "      \"metadataSHA256\": \"f987a593b9522c023b906e10c9fde024d76aceb4075395e724a354705074d06d\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/go-bip39",
+      "before": "      \"metadataSHA256\": \"3eecd13e40bac58eb967d0eadab4054da0ccf2259bf23f920ba437caa7e343e2\"",
+      "after": "      \"metadataSHA256\": \"54329f9e02f9797102df2d1b613caec554b7545e500dcbb313e5f350a8e62e33\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/go-bip39/wordlists",
+      "before": "      \"metadataSHA256\": \"bb37e0d3dbfe9c1a47b688b3f06a966d89e4c6034ad5171505de23145a7898e2\"",
+      "after": "      \"metadataSHA256\": \"dd081b9d9f98fc261160aafd2500e71c160a2bb01e54e871ab9344618c977b91\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/go-slip10",
+      "before": "      \"metadataSHA256\": \"a9a675174f510d5209d04075109fa35bfa115015e0480b49a7ee939a495de1a9\"",
+      "after": "      \"metadataSHA256\": \"fa74d38a741e149849581c9dd4cab479062ad7510e3968583e54f80dad4056b2\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/go-slip21",
+      "before": "      \"metadataSHA256\": \"14a89525b74c545f872e8b7b0f837c0ff84ddbf348a3ffc5e30ae717de64bdf6\"",
+      "after": "      \"metadataSHA256\": \"b0575faa9f7d6c147ac73a69e066f155ca3ecafb11c772c8bcad118aefa0389c\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/anyproto/lexid",
+      "before": "      \"metadataSHA256\": \"db86f7bbc2c7d20f855009ab7586aed5e1599bc9b396753e31644804b65310a1\"",
+      "after": "      \"metadataSHA256\": \"edceb6d303a47eab2acd0419f568f9d66b54da385e16a358911ef12e71e80028\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/cespare/xxhash/v2",
+      "before": "      \"metadataSHA256\": \"f65d54e5e8cb0be53320908b7c62dccd3525e1abff143a0c9b5f2c67cc1b2302\"",
+      "after": "      \"metadataSHA256\": \"e8f232da055e150a130f07229af2b11aa94a661eed8057ba7c9c0e93858055c3\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/decred/dcrd/dcrec/secp256k1/v4",
+      "before": "      \"metadataSHA256\": \"4e4471e6661e01cea129ad3e14c657ab950551556ea21fa6c0083839fe00c6a2\"",
+      "after": "      \"metadataSHA256\": \"f8478fb980868de79c710c4ec8d9bdde247b54026724134568e36d6c52ddeb02\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/decred/dcrd/dcrec/secp256k1/v4/ecdsa",
+      "before": "      \"metadataSHA256\": \"dad6a62a18806e747c5dd70234487dc37bc75e19bb6927a1632681460ad878cc\"",
+      "after": "      \"metadataSHA256\": \"1515880ab1752ff44da1fbce12a9623838e993ee9991a5d7737adc9d3d338658\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/ipfs/go-cid",
+      "before": "      \"metadataSHA256\": \"84a63a9dfa64fec7c02f91486d5ae243824fd1382a4b6235c4f7cf42121f3d23\"",
+      "after": "      \"metadataSHA256\": \"32812e7aec9000b1acc48329c61cfebcedbc376a44faab97aecca411cac28336\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/klauspost/compress/internal/le",
+      "before": "      \"metadataSHA256\": \"e2d66c9cfc4b3046b06c4cba39e09a319fae045bcd6edfdf4a24baff21c6ded9\"",
+      "after": "      \"metadataSHA256\": \"89a09e6d15c663e743ac1e3072af721cc422a6acab59d27d999fedc37e10deb4\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/klauspost/compress/internal/race",
+      "before": "      \"metadataSHA256\": \"ee287a38d39a4041598430b5cd10345bccc4bb65fb543441df23eb213ed1ea8f\"",
+      "after": "      \"metadataSHA256\": \"590bcd25424aef4cfa632b2723a6afa1659ac052b3cb5fa45ef8b44ddc53e0a3\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/klauspost/compress/s2",
+      "before": "      \"metadataSHA256\": \"86d5a263a2a65dea1732897a5a27cbbebe8ba5961d73f65f0ba2a170dc8b3fd2\"",
+      "after": "      \"metadataSHA256\": \"2735269bcfdec13bbc62dd7b64421709a2f571c757a1fd414c953386d93ae553\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/klauspost/cpuid/v2",
+      "before": "      \"metadataSHA256\": \"9e5238e80adc6db9027862b696427f15eeb4d70cbd7dbfb0eac05e7deacdc5ce\"",
+      "after": "      \"metadataSHA256\": \"d3bb80bf08f0b5f367ef3d42209ea3e1ca1d75d8b3a28b85a90d9c7c8d859499\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/libp2p/go-buffer-pool",
+      "before": "      \"metadataSHA256\": \"46767d3eba44395cc6a96f7115a81e8939ece86a16be844b080258e0c751f7b0\"",
+      "after": "      \"metadataSHA256\": \"195b8605d0b8ec9bc33ba379beaacc813a9143ede8a9bfd97beb0b6dfdf546c2\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/libp2p/go-libp2p/core/crypto",
+      "before": "      \"metadataSHA256\": \"bdece22c54f4e7616955dd3cbb18c9b322e5574ed3d93222cc0ad30e97775d12\"",
+      "after": "      \"metadataSHA256\": \"f1fd791384763d8b9cb971a5f1253e1c859ae1a2f3e676fd5b05f5d10320df16\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/libp2p/go-libp2p/core/crypto/pb",
+      "before": "      \"metadataSHA256\": \"4dab225e7b941d6506339cd7a9f3d7d52f43344c1cb2332efa13e3b31a0d42d5\"",
+      "after": "      \"metadataSHA256\": \"c370f1bc7aed9e8a8f4cf34e58b826836b88d85e762d322f5bed755b1dcbcc86\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/libp2p/go-libp2p/core/internal/catch",
+      "before": "      \"metadataSHA256\": \"5c6fe6dab29967e4286d9241726f76eb1dc64954394440e84c23f53260dfcd0e\"",
+      "after": "      \"metadataSHA256\": \"b388cc2041bc87570c14d3ae1e4f396338c7823c0346cfd58875388908598582\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/libp2p/go-libp2p/core/peer",
+      "before": "      \"metadataSHA256\": \"46900dd4d82c705087e91ad08f7c3f2c71e8345df2e7d9d6c1d0e81894baaf65\"",
+      "after": "      \"metadataSHA256\": \"a6f0a10f6dda79b68a55bff9f0af43d3399a1b586348c1fc26686280ac4d482f\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/libp2p/go-libp2p/core/peer/pb",
+      "before": "      \"metadataSHA256\": \"fe5bceae8fe4cb71852bb7eb694c64c14e459fd451e28254cec74198f5f1c636\"",
+      "after": "      \"metadataSHA256\": \"4218e65b23dc4f57d1cb2e60749f30e71df93c8eb0a973c8e0dbfc77e2756531\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/libp2p/go-libp2p/core/record",
+      "before": "      \"metadataSHA256\": \"fbd7a2acda38331a94cb247fbf80e719381bb92c1764aa6d5bd9244d5192eb96\"",
+      "after": "      \"metadataSHA256\": \"ae28af68da4357c664ce0ab3d89e2a5bc1384a7fcea3bb686192bd248bc13581\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/libp2p/go-libp2p/core/record/pb",
+      "before": "      \"metadataSHA256\": \"2529e30d1ae349ce1531aafcbff636fc7f394b271709ca180f7e445a939e41dc\"",
+      "after": "      \"metadataSHA256\": \"4b7c4463b8ca1759b559884fb7e5a0683310f6caf44070bfeb090e9882967f8e\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/mr-tron/base58",
+      "before": "      \"metadataSHA256\": \"32196712399d9060ebf525a78b21f3a175eb2f154b01137510796b2f9b92ed89\"",
+      "after": "      \"metadataSHA256\": \"72a2823b3338065237587d4cd432325f84bf93544ed243fa94a51aa0b97c3f6b\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/mr-tron/base58/base58",
+      "before": "      \"metadataSHA256\": \"72b6827d4eeb85c91ee9e377ddf985311838d02f470364befef13500d27fbcae\"",
+      "after": "      \"metadataSHA256\": \"fefccc42f2c2735492dd832564cc0037b49dfd824d5a6cccb1d2f0c1ab82c238\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/multiformats/go-base32",
+      "before": "      \"metadataSHA256\": \"3da484fe2a7131d003426ebde215e5fd81d1fe2c57603bd9f9a4d6e77c5becdb\"",
+      "after": "      \"metadataSHA256\": \"8ec3277b637362b108a6de99a99734f1b23f3f1826c3f116e3fcc085f3168e96\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/multiformats/go-base36",
+      "before": "      \"metadataSHA256\": \"df79a351288b78d84453d9f42d52468b27f52fdb1067f6484f244350f177b703\"",
+      "after": "      \"metadataSHA256\": \"cd1f4aa0f8a6a81d91b8d51e6cb54c2c2af10a77e5f0fafed14e539d196badae\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/multiformats/go-multiaddr",
+      "before": "      \"metadataSHA256\": \"106afa3037dc374f890662d9c229a778208e4829bdc2cf8a912d5af3f44e1cda\"",
+      "after": "      \"metadataSHA256\": \"71369332c9ca1f1e0ec40f77203d90f74f37dbbfbbb5f6220a15dc91e7270e96\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/multiformats/go-multiaddr/x/meg",
+      "before": "      \"metadataSHA256\": \"c136ed4f03438646ee61e7925e2d65973b96d70dd881b9a01f1168600aaa9498\"",
+      "after": "      \"metadataSHA256\": \"e63e5b47d7e364526f704ddcf51de75a3e6297075de0bf16dc9b371bee3bfe49\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/multiformats/go-multibase",
+      "before": "      \"metadataSHA256\": \"5075b143713ab300b48a282ac6c8f254e2a779bb680a294519ab501de307b2c7\"",
+      "after": "      \"metadataSHA256\": \"765861f6fecfea1ceb98208628972c657a1e7066c93b622f5ef8cdca1fc44d54\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/multiformats/go-multicodec",
+      "before": "      \"metadataSHA256\": \"6d3d86d7ddea5dad85a615a4983c488150562c876863b7ce710fadaeae0d7189\"",
+      "after": "      \"metadataSHA256\": \"312041399511d8ae2dceafd320d3dbfc343645050f9ab8dd7d9e138275e8dd6f\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/multiformats/go-multihash",
+      "before": "      \"metadataSHA256\": \"6a9cf0311a384b7e6d620dcd573fecdc0013fcfd42cac99aef4a7dc5a5b1d7bf\"",
+      "after": "      \"metadataSHA256\": \"cfc2fce7c02c3bc08ca93b53c4a4892dec021349b664bbbcd9e611e06928fd48\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/multiformats/go-multihash/core",
+      "before": "      \"metadataSHA256\": \"79bc1afbf9701d06eafad4d671778fbdfcf79ccf60b6bbaaf6e926f3207b621d\"",
+      "after": "      \"metadataSHA256\": \"32a180c48fe8ed6eded2f6157c3aa420eaf5bdcf2c7407846f86ab8a27881d2e\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/multiformats/go-multihash/register/all",
+      "before": "      \"metadataSHA256\": \"655c3a32cbb98443afee4b8fdf4e19da881ef14d843929f1cf99fe814173d7d2\"",
+      "after": "      \"metadataSHA256\": \"269aaee280a05a64899e5893df98a519da43e6d821173770cd8b43af9fbd7433\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/multiformats/go-multihash/register/blake2",
+      "before": "      \"metadataSHA256\": \"63b8f285e9104c8899d7660fb99064e59267de2bf6e63977a0057c2f417797ec\"",
+      "after": "      \"metadataSHA256\": \"c2e43b3cce066c99ba16330cec6c0926458bfb4fdf0ed5266cc720be0982391f\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/multiformats/go-multihash/register/blake3",
+      "before": "      \"metadataSHA256\": \"ca391908530e8dcd7c248fdc41a9322999dd8c283477e2b85e5e7ba02c83ccfb\"",
+      "after": "      \"metadataSHA256\": \"6a4e8031a824038f23293de11d404e52f0dd3eb205b5e114809624388b075f63\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/multiformats/go-multihash/register/miniosha256",
+      "before": "      \"metadataSHA256\": \"3fc8a7c512374544d1c9a503d0d479f763d50ab6c046f20b580d3e7cdccc4b78\"",
+      "after": "      \"metadataSHA256\": \"c79dcbcbfeee67af020eabb1992f5ff2c1abbcade78f901408c1f8c48aa2f4c5\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/multiformats/go-multihash/register/murmur3",
+      "before": "      \"metadataSHA256\": \"e64ce6c22951b57ab899f93edfe41b43200443c18c8918fab62efbae07e3997d\"",
+      "after": "      \"metadataSHA256\": \"a978d77a182cbd182dde3f750e371a4418618926dc8ad9f3d523e912e2cf1268\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/multiformats/go-multihash/register/sha256",
+      "before": "      \"metadataSHA256\": \"67829d190b32e194fac54800064bcfe9b3cd353327aec86bbbd5fbff4f85ec09\"",
+      "after": "      \"metadataSHA256\": \"05ab3dc73854b2a9d613eb0b682866aa31b20b63b2479a9e4e1ab076839316b1\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/multiformats/go-multihash/register/sha3",
+      "before": "      \"metadataSHA256\": \"8648ac90c0d5b702937d4698f4fb97bc22d0ba9ffc694e619ef4e4590ef05351\"",
+      "after": "      \"metadataSHA256\": \"d7664822910fead0d17572f27b55c7edbe86a3a4b49f5c9897dbba3f865d925e\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/multiformats/go-varint",
+      "before": "      \"metadataSHA256\": \"bc33163c31658354f32c1f7a4cb9080d897e0d12a23298c000b5cddff8688cb5\"",
+      "after": "      \"metadataSHA256\": \"19acd914ad9a3a5802ed5d384096d50076e225b1b94e623e870477f9ce0d31d0\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/planetscale/vtprotobuf/protohelpers",
+      "before": "      \"metadataSHA256\": \"c64f7f9f1731de287345f5fb0cc6c415803d0f3d0b7bbc1e4238089de2c5dc3e\"",
+      "after": "      \"metadataSHA256\": \"d640d7e4f0122e61aba430bab356007ca4a811d3e5d2ac550180492e633af805\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/rivo/uniseg",
+      "before": "      \"metadataSHA256\": \"ab10b8f3f13bfefcf5a68c9e11dd5eaa67d07457a3a964a690fe166dfa4a6869\"",
+      "after": "      \"metadataSHA256\": \"b83cae1247bf1b8c9c489ac82760afa73ecbf2f6a9511ab368b494aa13247526\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/spaolacci/murmur3",
+      "before": "      \"metadataSHA256\": \"34eb06e40dc14bad800f1d06b83ba0198fb09fd4a790312b496b0e33912122a0\"",
+      "after": "      \"metadataSHA256\": \"a57d6f9653d4394d1330f786bb9f745545f9c811c864fc74e4997354409d784b\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/stretchr/testify/assert",
+      "before": "      \"metadataSHA256\": \"1a709702cec1a7b46fc606be6e054437d6ad02496c16ae80f8739b3762b0d5e4\"",
+      "after": "      \"metadataSHA256\": \"c7ae71d0c34ef7e641c7feb1493b0a0608256efd30778563c8024dfb35bcc225\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/stretchr/testify/assert/yaml",
+      "before": "      \"metadataSHA256\": \"354cf8e9bebd9eec31219350158e81f9e5cd956330a447b68418787aaae0c0f6\"",
+      "after": "      \"metadataSHA256\": \"c7a7945bf62854823510f401e302e99e019c33971ea80fd677b304fd4d32808b\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/stretchr/testify/internal/difflib",
+      "before": "      \"metadataSHA256\": \"b17dd454299f5d09230588200e80a254da317319235a19b818ec9df138f4eb56\"",
+      "after": "      \"metadataSHA256\": \"94d9602841208b6e197c01cca8e9233d3d7199546183a8bb9af4921d0efeb4ea\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/stretchr/testify/internal/spew",
+      "before": "      \"metadataSHA256\": \"5417985977a936f1058ed0eca1c192b4af79679ee3f31a3e2a327e17074bae41\"",
+      "after": "      \"metadataSHA256\": \"b86a2410599bd2b13eb604bf139b6ea9c12ec008dce75ca6f623ff2ee251bca6\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/stretchr/testify/require",
+      "before": "      \"metadataSHA256\": \"9c41932fff27d08a224899825fa06de3e357fa1a721b2cce6f59ad44fa1cf990\"",
+      "after": "      \"metadataSHA256\": \"f7e5388437c1b190895424b8d2b3912eddcb9830e469469d0c84223691284d5f\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/valyala/fastjson",
+      "before": "      \"metadataSHA256\": \"02e48ef94e6746bafee2ff62a5fc1c369813c79eef2cfeb74a5fe27b5a0fdac8\"",
+      "after": "      \"metadataSHA256\": \"e7a8677025b757abd077d81fad73df4e03dc82efba658a04cad26aa1685f14a0\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/valyala/fastjson/fastfloat",
+      "before": "      \"metadataSHA256\": \"4894c134b801da586302a01af501ee19a71c154f9b665da00302410ed9425472\"",
+      "after": "      \"metadataSHA256\": \"2d89c0ed28c31e88e98ff7a867abe2ee42c416735ee89c474ced218617d2dd71\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: github.com/zeebo/xxh3",
+      "before": "      \"metadataSHA256\": \"abd510b71247de198007d3422ef7257383e247b028b11bb5973eb58520cd9bef\"",
+      "after": "      \"metadataSHA256\": \"768d0707c5d96943e567695c0458123e735c2b8f2dce272981ac1fd928856231\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: go.yaml.in/yaml/v3",
+      "before": "      \"metadataSHA256\": \"0adff6b57544b77ec120d6f333bfa780e5b0e77fcf55feb9df2358bc7f73d61c\"",
+      "after": "      \"metadataSHA256\": \"5868f3796d383760c7a9313f55fa074dfdaad2b4f2cb74dda6a0c3280660ca0e\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: golang.org/x/crypto/blake2b",
+      "before": "      \"metadataSHA256\": \"a3a8be02f00b52aad08b692bb47a91ed5d30f9ef903191097aae5b3fe3f18f4c\"",
+      "after": "      \"metadataSHA256\": \"096e182a56511fb3f33282f285b8e8b618c61de99f10fa88d9b99032c87ff146\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: golang.org/x/crypto/blake2s",
+      "before": "      \"metadataSHA256\": \"1f0536f66dbe2c65a94f42db93f30b7e606a891e92be75722e5ac7d639f4d1e8\"",
+      "after": "      \"metadataSHA256\": \"0d987e49abbbcaddfcdd6083e0f6599f5a4f15bf95e0361e70c760b4f06b5d87\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: golang.org/x/crypto/chacha20",
+      "before": "      \"metadataSHA256\": \"762044a74866a80968bae05205d48e9234fe4bc8c3abd0c591949cc676740c24\"",
+      "after": "      \"metadataSHA256\": \"cb792f4f9bbc68ee181f9465a295c6d612f311dc2f8b423701b986255a46c112\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: golang.org/x/crypto/chacha20poly1305",
+      "before": "      \"metadataSHA256\": \"4dbdc1288484a66cde8449782abdb7b151dca333141d24f8315de725c9b557f8\"",
+      "after": "      \"metadataSHA256\": \"9b3df3bcc31218ed3f8acfe8e77cec9ebd424996c06e5574a38618a7f96bc478\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: golang.org/x/crypto/curve25519",
+      "before": "      \"metadataSHA256\": \"73387aaaabca60f2710d9e8585555fee34ad6db39f10635383efd43c269d43c6\"",
+      "after": "      \"metadataSHA256\": \"44c47f82f8599d5e639f4555d71c9f296037249f03cac57cf105a0ff486dc5e6\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: golang.org/x/crypto/hkdf",
+      "before": "      \"metadataSHA256\": \"9d1c995ccae66df611725e59faafa629b36e40bf311a9bbb63e34503263026dd\"",
+      "after": "      \"metadataSHA256\": \"24568d6cdb2e5dfbb7528a9ab1e33caba7f6d4dfbb4ac3b1601be3069d224f81\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: golang.org/x/crypto/internal/alias",
+      "before": "      \"metadataSHA256\": \"58d878c17bdf5c7afcf2a4d808ba578a73071bdca7f8738f5aa11ae2b262fa07\"",
+      "after": "      \"metadataSHA256\": \"d3bd61024c1872648e2b6198bd48b1a3809a70d77cdb09d2885a52a58a1c6118\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: golang.org/x/crypto/internal/poly1305",
+      "before": "      \"metadataSHA256\": \"b85a13be403d78a765d6a1d8318b24905a89f744e6b88f4ae9ba08e1ccfd0037\"",
+      "after": "      \"metadataSHA256\": \"ea688fb2104c184039bdcf101a4f95db0866a075fb9aa2058fb9dbe9b4a20906\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: golang.org/x/crypto/nacl/box",
+      "before": "      \"metadataSHA256\": \"edd1771fb219b20dccd180a9da690570a118d2f824edd873f1d3216d0f299413\"",
+      "after": "      \"metadataSHA256\": \"f86e129716c5acaaa27461cd09ff06ca760265498969d0f27104b893c7138e90\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: golang.org/x/crypto/nacl/secretbox",
+      "before": "      \"metadataSHA256\": \"3daabf07dc6a27615cdd65f2a63ec8c9681d63b7038ca52421e681e6e81fe41e\"",
+      "after": "      \"metadataSHA256\": \"0ebeb4b898410a55265edd165d130c1f49e9ee714ee0d7e2ff649951870739d7\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: golang.org/x/crypto/pbkdf2",
+      "before": "      \"metadataSHA256\": \"dd688d2869336be79f69697032ee1706d02ca7d183de5072b4e7b094e3cfd72c\"",
+      "after": "      \"metadataSHA256\": \"0412c2b27866fdd450feeb506a4995544656c99e6f2c75a0343609a72f96b478\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: golang.org/x/crypto/salsa20/salsa",
+      "before": "      \"metadataSHA256\": \"387065554ecb9afc2472f0b36e69125ace96fec72620519ffb04721d8016e6ac\"",
+      "after": "      \"metadataSHA256\": \"7386d9341a10bae164610ebdd27354fc6b8d2f796d763960395168c44c9fd108\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: golang.org/x/crypto/sha3",
+      "before": "      \"metadataSHA256\": \"a378c8bf4bdaa5fa3419aa3e05d77198071bfda67fa835cc9fc06b1af7125fb4\"",
+      "after": "      \"metadataSHA256\": \"a69ee7385d3c012413903b60e6d5896a6df7935d01820ba4df9ff3455b8e90e8\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: golang.org/x/exp/constraints",
+      "before": "      \"metadataSHA256\": \"d37b8f9aa751d6f909fd6ed97ae6fa4cd43f4f310504314a95f61ad076deffcd\"",
+      "after": "      \"metadataSHA256\": \"fdc8284b862a02aae177b5e6f49aa1fc167d1a6902b90fd0c786449c183a66c0\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: golang.org/x/exp/slices",
+      "before": "      \"metadataSHA256\": \"9d46924b4e557072bbfb3c2a44066ec1153403d965187709cb0a0e11d3746e37\"",
+      "after": "      \"metadataSHA256\": \"6aecca2bc9fc1fe1702647a100d95accb9c21442609ce796c4bc50f03ce42033\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: golang.org/x/sys/cpu",
+      "before": "      \"metadataSHA256\": \"220f4feb1721520ea3974718d69fd0f2a8c04830dc18cac246900f7d90f1ef60\"",
+      "after": "      \"metadataSHA256\": \"46d6cb241dc4fc24491b8cb4ed75807c2f813937c83580b08956bb2f1fec62d5\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: golang.org/x/text/cases",
+      "before": "      \"metadataSHA256\": \"1e38d52f059063d5f726720ed93dc406193ac6f5800a04e60ca116d53fd405c4\"",
+      "after": "      \"metadataSHA256\": \"fb126414932037bedbb3134f9b8ff2e19468a2b3f9c832751eca53ba9b7b4a69\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: golang.org/x/text/internal",
+      "before": "      \"metadataSHA256\": \"ef350e4a2d0b8e9f08e5b3e0453620901d51a0c9b2f556a0babe7bd5f5ece025\"",
+      "after": "      \"metadataSHA256\": \"7dc0913620f497ba0172b55b08c41827044411df94d9ecb0271169f3467e92df\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: golang.org/x/text/internal/language",
+      "before": "      \"metadataSHA256\": \"0c72748b8e00f36b11583580df78464a9fe6e4eec62e7518221d462a451e94cd\"",
+      "after": "      \"metadataSHA256\": \"8afa5e87f1c96585c94ca7a7753a93d02071667768cb2fbb44947f4c90f71ada\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: golang.org/x/text/internal/language/compact",
+      "before": "      \"metadataSHA256\": \"b09159770d306ed63f9f1188708edd410b97f78436fd763c252c60f291a605ea\"",
+      "after": "      \"metadataSHA256\": \"600a8a04061a9a56695c0d89d0ae83ed1996c908659986a76b14fcf82ee883d9\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: golang.org/x/text/internal/tag",
+      "before": "      \"metadataSHA256\": \"e13924b8f5731fb3e28c7c935a6af238c951a36e3d5b50228191b82efffa1759\"",
+      "after": "      \"metadataSHA256\": \"59b35b8a61699f2b53708d94140acc403ee54ff80dc3935c93134c0933c0cab7\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: golang.org/x/text/language",
+      "before": "      \"metadataSHA256\": \"bbc81d5316a369a43e3bfa4251c65f6963962c19d82e88469564bd3a76337bfe\"",
+      "after": "      \"metadataSHA256\": \"62cb8d843027ea49152183b0a29757c88ac13c5baafc99df2b77b2a4d1a742f5\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: golang.org/x/text/transform",
+      "before": "      \"metadataSHA256\": \"03c75f95f3fd3d2ac6c68bb83f934acd705aaba89860c785c9f22576da524031\"",
+      "after": "      \"metadataSHA256\": \"c7aef98dfe685da1e4b7efe13c40f6fdc8e1e9f8451788d19f0865fdd5890013\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: golang.org/x/text/unicode/norm",
+      "before": "      \"metadataSHA256\": \"2771f179a3b30438d8c58210853b3e5debb73c797c8d9bf62f30be52b9f2056b\"",
+      "after": "      \"metadataSHA256\": \"ee61421ca97471a84c1a779f8cdb2a95e45c2f5e2658c3470b25f8c4589cced4\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: google.golang.org/protobuf/encoding/prototext",
+      "before": "      \"metadataSHA256\": \"6fbe19292bb7c72bdcde2484bde57a219f8609d56d5e33c71475555ba4b1d723\"",
+      "after": "      \"metadataSHA256\": \"3efd784d97f408fadf84f0ff1e68bf262b6d80aace3bc90b8fd437ee32407fe0\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: google.golang.org/protobuf/encoding/protowire",
+      "before": "      \"metadataSHA256\": \"66037588eed72134e4c7226e0d0abd53138659bbf1f641e203ed14fac74dad84\"",
+      "after": "      \"metadataSHA256\": \"ae82e65fb7a1d2e11bea3f24f6113e7cec93770311d86dc54770695e104d4cba\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: google.golang.org/protobuf/internal/descfmt",
+      "before": "      \"metadataSHA256\": \"de5d6d5b875252f8e7a5eeb4cd1eef88bf8c109fd60a92427561913c099bb127\"",
+      "after": "      \"metadataSHA256\": \"f862984915c6c12895260b6a50ef1419ca83163daf3a6fb52e22b8b5f8d2c303\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: google.golang.org/protobuf/internal/descopts",
+      "before": "      \"metadataSHA256\": \"e0fce9d6284b730349e506194686af4e5adf8026c08e2fba3ee7888071a47a60\"",
+      "after": "      \"metadataSHA256\": \"4e87e98d143d23c0773c98e0c0e918d79bd2578631bf9a31d0193ae462b77430\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: google.golang.org/protobuf/internal/detrand",
+      "before": "      \"metadataSHA256\": \"635b7858ac3a95db1a995b61034698b8d779fe2a7344c8b77b0892eea7b52bb2\"",
+      "after": "      \"metadataSHA256\": \"8c65b33b3f371e0ffdb63dced2fbf8bc2a9740078e5cd02208f2e8c74ef3c546\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: google.golang.org/protobuf/internal/editiondefaults",
+      "before": "      \"metadataSHA256\": \"fa3166fb53abb95659825aea4f4afc3eea4bc66efb28e84cd25a18eae9854f03\"",
+      "after": "      \"metadataSHA256\": \"29db7c29c73718892d44b7febd5c11a47e3fdc6640818ef879fb688aecc8ef36\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: google.golang.org/protobuf/internal/encoding/defval",
+      "before": "      \"metadataSHA256\": \"4ce42e5f89c96ddf4bba4b7012981b7e8d0e778140d03f1967afae2eb3c46bb0\"",
+      "after": "      \"metadataSHA256\": \"259bb3d3582bdca88ccd406da4a725a9dd9d41563a425643de740e246f1bbf15\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: google.golang.org/protobuf/internal/encoding/messageset",
+      "before": "      \"metadataSHA256\": \"02757d42111edf2d00e1a47577c0fbdcab537069e9d6d9389cf8f02f8d51f462\"",
+      "after": "      \"metadataSHA256\": \"94005aa51a2989b81376d5f2dd587c41d2dc83dd6dd016d30a43d96fbd5c34e7\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: google.golang.org/protobuf/internal/encoding/tag",
+      "before": "      \"metadataSHA256\": \"eef9860e5059ca81d0b3c4bf9dbbbf9f1d2dbbd9b375710771708cf34464e5a0\"",
+      "after": "      \"metadataSHA256\": \"453ce7069ebe2bc966bf4aa5154999d86bfbaa690586340ab41a20c8ad8b074e\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: google.golang.org/protobuf/internal/encoding/text",
+      "before": "      \"metadataSHA256\": \"72e0ae7c4eaa997769af5fd611f8bf95159c1a33d7567a53545c86519d19df3c\"",
+      "after": "      \"metadataSHA256\": \"d6efede9e96b2427661f5da49205e238a80ebb8d172c8094ef2fc536be94e1ae\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: google.golang.org/protobuf/internal/errors",
+      "before": "      \"metadataSHA256\": \"3b04531d1b7433a47af05d9e85fbf6e65f768bc088c38019063065b79ae8a3d2\"",
+      "after": "      \"metadataSHA256\": \"204f0cca77249919d9bfd0659e4ef5dd3e0028671fa4f0f2f64b4c3c01f25dde\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: google.golang.org/protobuf/internal/filedesc",
+      "before": "      \"metadataSHA256\": \"49dd161d0197efc6b9696225082850b702b9d9cf64d32a3b25f030ad57df8706\"",
+      "after": "      \"metadataSHA256\": \"f632f0d30533a78a8c83a84dc6b9e836ceff9a1d545051476aea119d85cdc3ec\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: google.golang.org/protobuf/internal/filetype",
+      "before": "      \"metadataSHA256\": \"973b400430874113e89c858dd9cbe8056b224ccb1b665798e7dfc978e0b35e2b\"",
+      "after": "      \"metadataSHA256\": \"715c4e81595f200d0a9e098f041ff742bc9b5fbb3ea96a307ddf7b79f5016c71\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: google.golang.org/protobuf/internal/flags",
+      "before": "      \"metadataSHA256\": \"7982517f89fb846edc3c0e4849b3cdb0545ebfdcf77b771046efa9e2c7bb63f2\"",
+      "after": "      \"metadataSHA256\": \"59d93fef61eb83191d580c9d07747c007cf6aa0f04555974218ad18572725869\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: google.golang.org/protobuf/internal/genid",
+      "before": "      \"metadataSHA256\": \"891e162775bd170842c7dac2ad111b6c8dfdcf3a17b9dd89119ca3ba8c64d9c3\"",
+      "after": "      \"metadataSHA256\": \"f0a998b15979e632304cea16899bb44dda4ee43cf6c8a8c51e8cdf318102f350\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: google.golang.org/protobuf/internal/impl",
+      "before": "      \"metadataSHA256\": \"e1d1ed2c6919dc1cb3f265457b320dd3733cc5dc05c10b81759ec8b01d0a0148\"",
+      "after": "      \"metadataSHA256\": \"4e14fc6bffd6bd9b1cc5a538c44f441ea2ec4620aea61888b0e77a3f25df5698\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: google.golang.org/protobuf/internal/order",
+      "before": "      \"metadataSHA256\": \"2d1d0a6d7d58dfc136edb835e4a2781b72f74f4e782d5c79c5e9f7f3d8c219e5\"",
+      "after": "      \"metadataSHA256\": \"8910cc9f09c9421dabe02fd53f44a2e59d78742a1b475298cea576e1cbf71d36\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: google.golang.org/protobuf/internal/pragma",
+      "before": "      \"metadataSHA256\": \"a888274ac4811f8cfcf50aea15a3d349166d98a0562c5dd12487a2ba7d3ec417\"",
+      "after": "      \"metadataSHA256\": \"045de8894bf8ee665eb9b1cc656fa80ac5ef7bc900228f7df4c5d3617457c976\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: google.golang.org/protobuf/internal/protolazy",
+      "before": "      \"metadataSHA256\": \"b58640d40e5d30b2b7ebd7b9a22da5fa46a296093b6f2fd5144912ba3672dc73\"",
+      "after": "      \"metadataSHA256\": \"093a0196ed60b1e1547a4ad8247893693071c0ecd600d5d23a8d314eb312f5e9\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: google.golang.org/protobuf/internal/set",
+      "before": "      \"metadataSHA256\": \"86b27af9445fdbb550b83152d10d1b66106e135f25fd6e6500b32532b4be2db8\"",
+      "after": "      \"metadataSHA256\": \"eb7baf87762c76fa9cc842a62d38bd776a91e3a3b83475a69a7ddc6c19be3df2\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: google.golang.org/protobuf/internal/strs",
+      "before": "      \"metadataSHA256\": \"7c40f922e477fc24bf7a89466afcc608af6dce6f98e2dcfc8aa7eb844e63d7c7\"",
+      "after": "      \"metadataSHA256\": \"9cd9c4670831a8645b9afb79060599fbc14a1d4911f5767de1d66666ca5eb9e7\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: google.golang.org/protobuf/internal/version",
+      "before": "      \"metadataSHA256\": \"34c43000884873e88fe11f8cde7d082fd69a96432dc4ae064d8b2ffdb9e37309\"",
+      "after": "      \"metadataSHA256\": \"7b7ee6ae9fcc4da828cb6fc34523de878e732e20f03cdfe0c70b67020a4292ab\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: google.golang.org/protobuf/proto",
+      "before": "      \"metadataSHA256\": \"13116f59ed8dfd3e96761a0b0844c7d410f8f407dca9b4f2959808a22a059282\"",
+      "after": "      \"metadataSHA256\": \"e0128bb206894aac1f3962be2d1de0cc763aa7786526add17b9f2b716fc9e26f\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: google.golang.org/protobuf/reflect/protoreflect",
+      "before": "      \"metadataSHA256\": \"c66842d79fb6d740ced24bb4133bdf853a8b9825844240e60ca1a032a0b7b8c7\"",
+      "after": "      \"metadataSHA256\": \"8c162f3b2a5e0ab8778cdad7a7c9b8db2612d2d560a1e265c97956c6a2f26720\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: google.golang.org/protobuf/reflect/protoregistry",
+      "before": "      \"metadataSHA256\": \"ced9229c6e9ac0dffb74da351004f54cd5d1c092c33f59e86b11bdf17b753298\"",
+      "after": "      \"metadataSHA256\": \"d28dd11b4bf7d39db1ba85aba7db0a5aeae9b4fa2b622b1ccedd869aa5ad6fc2\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: google.golang.org/protobuf/runtime/protoiface",
+      "before": "      \"metadataSHA256\": \"c5209f9182d186021eb7d11ff992e827e9ea0e9799ed9e86c52645fe984f21c9\"",
+      "after": "      \"metadataSHA256\": \"d032d07b2289fc7fa2049f4976cc68e555109caba49056c04cc14dfab8feedf1\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: google.golang.org/protobuf/runtime/protoimpl",
+      "before": "      \"metadataSHA256\": \"dfe287354e9e0283aa003d419befcca63f0c3963449f81e25216522144d3907f\"",
+      "after": "      \"metadataSHA256\": \"6b95e1834ed8dbfa89aebd11eb55d0189c88767352bdc398c422311d58789589\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: lukechampine.com/blake3",
+      "before": "      \"metadataSHA256\": \"1f447b6ab917191547d71c9f14b5605aa2718df51f2fdf91eca31f04a5f93a17\"",
+      "after": "      \"metadataSHA256\": \"558c73dfeff69accd8d79ba3484ba96ca293201e528f8f12e57245a097a21f85\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: lukechampine.com/blake3/bao",
+      "before": "      \"metadataSHA256\": \"457111803110d8743c80430adc48279fb7b920690e387782fb364eb74a2f3c24\"",
+      "after": "      \"metadataSHA256\": \"852d377db844d639173eb0df390cff791ca0282390e281460147d0bcdf2ad595\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: lukechampine.com/blake3/guts",
+      "before": "      \"metadataSHA256\": \"c1069899d242f675cc3de2faaed6383c379eab4c2f3cd0e33acba16a41246af2\"",
+      "after": "      \"metadataSHA256\": \"293ab1a2ffa36b3afcdbf16c5a4194129de6744b72b00d0c0cdd2c45626ef99e\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: vendor/golang.org/x/crypto/chacha20",
+      "before": "      \"metadataSHA256\": \"d7433fd9eaa3b062e6c034486c6972aa37af12468b40a6bfaa6f653dbbfe1bc6\"",
+      "after": "      \"metadataSHA256\": \"c452e8c92842718749b86fb7911ecd6803b4cd3025ba74ba68bcc719edacf0d2\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: vendor/golang.org/x/crypto/chacha20poly1305",
+      "before": "      \"metadataSHA256\": \"f51c756aa3ced3b7aa942b91921ff91d503e12909a532742ccd2b781e0a24782\"",
+      "after": "      \"metadataSHA256\": \"fd5c4900bdc0e091baa5f06cc0a19d1256343b82a735d12601ce93ac796fee76\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: vendor/golang.org/x/crypto/internal/alias",
+      "before": "      \"metadataSHA256\": \"df2cd37559d8b168ba06bfc158b04f37d4142a071106caf4495a86e11ce34880\"",
+      "after": "      \"metadataSHA256\": \"0d5442c3cf36652243d327c12ece244e26e179de20db70b039dc7d4af1f4d401\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: vendor/golang.org/x/crypto/internal/poly1305",
+      "before": "      \"metadataSHA256\": \"23318a0558686d24830a4015728a275f2c5425a23486b45705e3e7d83671e779\"",
+      "after": "      \"metadataSHA256\": \"52ee86a110da593c4ed4c6ad1edf9733ed8e31aeb3cd890c03d3cf0bcea7581c\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: vendor/golang.org/x/text/transform",
+      "before": "      \"metadataSHA256\": \"2f1107f3441578875615fd5f4d7cec979a00a86458bd64266b2b4d5b3e38de99\"",
+      "after": "      \"metadataSHA256\": \"5e2957b0aec79a463395710f1ee7e3580a9bcce2288c519571d46aeb2e4e68ed\"",
+      "count": 1
+    },
+    {
+      "label": "actual current canonical description hash: vendor/golang.org/x/text/unicode/norm",
+      "before": "      \"metadataSHA256\": \"ff513cb1341eb1cde33385a1e9f2f51680b6cf03ddfb0df8f060e6ff821238bd\"",
+      "after": "      \"metadataSHA256\": \"d8684d448bce74e519bbee9f117d531a6f9a6e9d9385e54e6a50e49ca1b1494f\"",
+      "count": 1
+    },
+    {
+      "label": "one actual added rendition.go in journal ForTest GoFiles",
+      "before": "      \"goFiles\": [\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/definition.go\",\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/file.go\",\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/file_payload.go\",\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/inline_file.go\",\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/numbers.go\",\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/property_update.go\",\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/store.go\",\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/structural_activation.go\",\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/structural_editor_group.go\",\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/immutable_record_test.go\",\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/inline_file_test.go\",\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/numbers_test.go\",\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/store_test.go\",\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/structural_activation_test.go\",\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/structural_editor_group_test.go\"\n      ]",
+      "after": "      \"goFiles\": [\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/definition.go\",\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/file.go\",\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/file_payload.go\",\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/inline_file.go\",\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/numbers.go\",\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/property_update.go\",\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/rendition.go\",\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/store.go\",\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/structural_activation.go\",\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/structural_editor_group.go\",\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/immutable_record_test.go\",\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/inline_file_test.go\",\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/numbers_test.go\",\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/store_test.go\",\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/structural_activation_test.go\",\n        \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/structural_editor_group_test.go\"\n      ]",
+      "count": 1
+    },
+    {
+      "label": "one additional direct source path after exact retained2056 rows",
+      "before": "\n  ],\n  \"modules\": [",
+      "after": ",\n    {\n      \"path\": \"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/rendition.go\",\n      \"role\": \"sdk838\",\n      \"relativePath\": \"internal/migrationintent/rendition.go\",\n      \"metadataFields\": [\n        \"GoFiles\"\n      ],\n      \"packages\": [\n        \"github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]\"\n      ]\n    }\n  ],\n  \"modules\": [",
+      "count": 1
+    },
+    {
+      "label": "explicit current metadata scope and open runtime gates",
+      "before": "  \"scope\": \"Finite current SDK827 journal-only model. Actual GNU/output/source/cache/process/fixture/resource/final gates remain separate. Prior metadata-generated testmain path is not read or mounted. Observed actual action coverage may be a subset because only the three qualified ordinary cache lowers are reused.\"",
+      "after": "  \"scope\": \"Finite current SDK838 journal-only projection from the already-qualified single Object+journal metadata query. All363 package identities remain, with the real net/runtime-cgo dependency and the one new declared journal rendition source. Actual GNU/current source/tool/cache/process/fixture/resource and final lifetime gates remain separate. The metadata-generated testmain path is retained only in original descriptions, never read or mounted as a runtime input. Normal qualified ordinary cache hits remain allowed; no complete fresh-cache action coverage is asserted.\"",
+      "count": 1
+    }
+  ],
+  "ruleCount": 151,
+  "occurrenceCount": 307,
+  "serialization": "Complete UTF-8 JSON.stringify(value,null,2) plus one LF; both whole originals independently match this exact serialization. Literal replacements are counted and applied in forward order, reversed in reverse order.",
+  "checks": {
+    "wholeForwardExact": true,
+    "wholeReverseExact": true,
+    "packageIdentitySet363Exact": true,
+    "prior2056SourceRowsExactAfterOnlySDKRootRoleTranslation": true,
+    "onlyOneAddedRenditionSource": true,
+    "moduleRows36ExactAfterOnlySDKRootTranslation": true,
+    "selected8Parents60ChildrenAnd68NamesExact": true,
+    "declared28AndCompileOnly20Exact": true,
+    "allSixTestBytesExactCurrentQualifiedSDKMap": true,
+    "defaultVetAndCGOAndOrdinaryCachePolicyExact": true,
+    "noOldPrivateGeneratedMainSourceRead": true
+  },
+  "comparison": {
+    "packages": 363,
+    "sourceFiles": 2057,
+    "modules": 36,
+    "added": [
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/rendition.go",
+        "role": "sdk838",
+        "relativePath": "internal/migrationintent/rendition.go",
+        "metadataFields": [
+          "GoFiles"
+        ],
+        "packages": [
+          "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+        ]
+      }
+    ],
+    "removed": [],
+    "semanticChanges": [
+      {
+        "id": "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]",
+        "fields": [
+          "goFiles"
+        ],
+        "before": {
+          "goFiles": [
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/definition.go",
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/file.go",
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/file_payload.go",
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/inline_file.go",
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/numbers.go",
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/property_update.go",
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/store.go",
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/structural_activation.go",
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/structural_editor_group.go",
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/immutable_record_test.go",
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/inline_file_test.go",
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/numbers_test.go",
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/store_test.go",
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/structural_activation_test.go",
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/structural_editor_group_test.go"
+          ]
+        },
+        "after": {
+          "goFiles": [
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/definition.go",
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/file.go",
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/file_payload.go",
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/inline_file.go",
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/numbers.go",
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/property_update.go",
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/rendition.go",
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/store.go",
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/structural_activation.go",
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/structural_editor_group.go",
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/immutable_record_test.go",
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/inline_file_test.go",
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/numbers_test.go",
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/store_test.go",
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/structural_activation_test.go",
+            "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/structural_editor_group_test.go"
+          ]
+        }
+      }
+    ],
+    "metadataChanges": [
+      {
+        "id": "filippo.io/edwards25519",
+        "before": "99577b08a4382be5a2671591bef3642d2b84480735adfccad1d043eae4f1873a",
+        "after": "0bf28d15b49d7b59ebbc19bf76d2049b42154db599776b66062e6a464b446713"
+      },
+      {
+        "id": "filippo.io/edwards25519/field",
+        "before": "de10f2e34f99c94efcfd4fa07601702a8c837567091ebc22218500fa0673ffea",
+        "after": "69369b18333889dac1f35321638df3422a259bff29bc20b2969e225f0f340494"
+      },
+      {
+        "id": "github.com/anyproto/any-store/v2",
+        "before": "b551aa5fd0e330a39a2f370ebbd8e1e0fd9ade3850c66c755c5cdfbb8edfebc1",
+        "after": "5853f37a186a60a2dbcfa88bbd647ae8e24f017b05cf5e35a34b39528d5a0d21"
+      },
+      {
+        "id": "github.com/anyproto/any-store/v2/anyenc",
+        "before": "cc078998cb5ff3b3e5ee740e2b8e4b87d67274b3c0fc1ee48c7d857ca9c95ce7",
+        "after": "70873b1fdbab2d58425314ac2fde60703b75a43fb3afcc346239d1c9e3ab8534"
+      },
+      {
+        "id": "github.com/anyproto/any-store/v2/anyenc/anyencutil",
+        "before": "fa6b914d488e710dca46033001dca68da24d181b0e810942db016fdd6690b5af",
+        "after": "509d42e7ba5a671d77dcacd1b803922f0b3670e89fe807a972dc6f45edbf3ba9"
+      },
+      {
+        "id": "github.com/anyproto/any-store/v2/internal/aggregate",
+        "before": "8760347d59bab21c8384f1879cb7bb2d0041293a04d0893a299110fec2f84821",
+        "after": "766d122e999ff6d62a0f91ab3fbc3fd15f59b1b5e09e10f44d94d83fc2fba35b"
+      },
+      {
+        "id": "github.com/anyproto/any-store/v2/internal/btree",
+        "before": "45f4c0b5181e878e83f804a273174a5c5fa82fa711fef1a8757162b62dc7603d",
+        "after": "f9588f87bbcfe082a41c66ab40d6b8d231726a22cc09c057c70ae60f0238566b"
+      },
+      {
+        "id": "github.com/anyproto/any-store/v2/internal/buildpool",
+        "before": "0f5b34f9850ac1a303f4840f94390672d08b729e2ffe5fa79b56e7b4c1f0ab99",
+        "after": "d4595497737c6bbd665ad42cf98b14bbf84ff8769ce4c27e09a4c56df425d360"
+      },
+      {
+        "id": "github.com/anyproto/any-store/v2/internal/durability",
+        "before": "f20e013b236ec1b84e2ebc8906a7ca79f7454828073cd9c1226384530991dd7d",
+        "after": "50a9cc056e731c8bf0f8314179837b3dbc31126dd116b368ee771fc4eb97096c"
+      },
+      {
+        "id": "github.com/anyproto/any-store/v2/internal/durability/sentinel",
+        "before": "57db4185c6c6df6ea1b996e4b91f9877886ee04a7356beb5c9f27c7d02bff55b",
+        "after": "307fde6c3d8ebf031ce0ec1265c54a464fdc85e5562a6a427ed84c8d1a50840b"
+      },
+      {
+        "id": "github.com/anyproto/any-store/v2/internal/fts",
+        "before": "65a4b527d4d0edd0b34b2044610219fdf83373aca18a2926968861b485de46e7",
+        "after": "614876337aed0e5a139357a78468d047fd0defe94865cd6411a38d5056704f87"
+      },
+      {
+        "id": "github.com/anyproto/any-store/v2/internal/parser",
+        "before": "986cd00ecc692cf70d9609edc2fbefeba1fe0b70c4d2a946b4cbb814cd841066",
+        "after": "f2215b999208d428facb77c13829f4cc879462938d4e706757e76c47cab1d59b"
+      },
+      {
+        "id": "github.com/anyproto/any-store/v2/internal/qplanner",
+        "before": "cd6da1dbea10c49c42cbc2f282c6c6f8b35c2b7b4ab5ee3926153f8c55d28aaf",
+        "after": "3a78707a2e07b2cac01ae81f0bf9bbad2313542f945f08decea95669990e05ff"
+      },
+      {
+        "id": "github.com/anyproto/any-store/v2/internal/simd",
+        "before": "caaf2ae2127f54d545b8ec8b112397c2673721117ff85974e8671666e996a16b",
+        "after": "6563209d76fd30e85a82e4d1c32f363065cef066128f7b5ca581cae6686d4c10"
+      },
+      {
+        "id": "github.com/anyproto/any-store/v2/internal/simd/asm",
+        "before": "c252f7e98687ba25ba4f6db81f333083f0157c3c786f39dc60c257222115836a",
+        "after": "e0cfcaee0f81df76e73d81c3edc260b20784d80b36f92e25527092a026793571"
+      },
+      {
+        "id": "github.com/anyproto/any-store/v2/internal/vecf",
+        "before": "b7e17e900af3c18d02a3d40136347321de7c4cd58345d043058958bee5de0648",
+        "after": "5e621e6596c6b615252903a0d8f93586f919cbfc8933a78c58d9ee56bca842de"
+      },
+      {
+        "id": "github.com/anyproto/any-store/v2/internal/vindex",
+        "before": "2be56d8d1f68db64a4439c04ee4e7a279c0954c1cc95f93e9beccbee5f553aa9",
+        "after": "11ae0040eb6e5b82c2efc8d89c03a557ee9dffb3403134b1aa5e4c46bdca0767"
+      },
+      {
+        "id": "github.com/anyproto/any-store/v2/internal/vivf",
+        "before": "621ba9bd83b1eb0cbaa388a7cc7c027b2323a752658e1c1f5dee355b9ca05377",
+        "after": "c9adf7fb439c4c695cafde7881f0a39ca3e5f4850b01759f037d0e375825730e"
+      },
+      {
+        "id": "github.com/anyproto/any-store/v2/query",
+        "before": "57b4d0329d5eaa27c92b008cce4b68aeaec030e7ecb467c76d988d87ea4e5535",
+        "after": "9bf6fb8d9ea52fae715371bf2f6099fc71ef67b1f39d3dc85e58c6b0f4cfb5cf"
+      },
+      {
+        "id": "github.com/anyproto/any-store/v2/syncpool",
+        "before": "5a9571d8f92271fd999947bf5cf14c9acf0e64e2d5b58edad2cdc6cb359a5486",
+        "after": "754dfeb8cfeb4285dccfeb77c34a87b7667f27c43ee96e9c6182e444e053f017"
+      },
+      {
+        "id": "github.com/anyproto/any-sync-sdk/internal/anyencx",
+        "before": "5198cd9b234c569ca867d2fc7cb3afde6cf1a87958f01f8bd3c3da5a8256afe7",
+        "after": "ecdab68b75c284ae617502d972994e90ecefb74af8f2aad4ce69b2aafb537780"
+      },
+      {
+        "id": "github.com/anyproto/any-sync-sdk/internal/bookmarkcreate",
+        "before": "c459b3a383cf7d130d4d2429f860b0b496041f500eb7aefc50214fa049bf1a9b",
+        "after": "426cddf13c6e7f80894060ec47aa7b771195703a6d820bec50b5a0e8654d006a"
+      },
+      {
+        "id": "github.com/anyproto/any-sync-sdk/internal/crdt",
+        "before": "083ac02272f18ac11508c9ce02405fc3b68b32f93dd4e90f5466ccf99af86845",
+        "after": "982aaeaf678f932c2ae769d9284fb23a27a05906ab23c4273ad3762b5056e651"
+      },
+      {
+        "id": "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]",
+        "before": "5e32b7188e14fe607d62feb8b7021332c832d0f4e170d096b150eaa14d629710",
+        "after": "d9750a5f3289223e2eb5e802cb3a77dab41186813f9ab49696c47dba96104295"
+      },
+      {
+        "id": "github.com/anyproto/any-sync-sdk/internal/migrationintent.test",
+        "before": "8987fd4631e87edfde539aa67ff47d7c79bfd1dd526346bcf4e8117aab0e5dcb",
+        "after": "0695491dff9b6e9ef9138c294d6c1a390f17be00231edc27fc7221064ce66744"
+      },
+      {
+        "id": "github.com/anyproto/any-sync-sdk/internal/payloads",
+        "before": "05ef402b814a2cfb72b554631432a613dee8e7c1858247e557a42e9f1af23316",
+        "after": "a924d8f3d5b3ec67c8cf0f77f126046c24050592c8d4e60027d1ac81fcd0a7f0"
+      },
+      {
+        "id": "github.com/anyproto/any-sync-sdk/internal/schema",
+        "before": "3b4bce2ce6e23d3ab1175009e08e1c395247c6ea6a00b1bf3fc468478ee228d0",
+        "after": "5da82d066683c8de53e48501798d235952588ef20900935743048c9222d609c5"
+      },
+      {
+        "id": "github.com/anyproto/any-sync/util/crc16",
+        "before": "4dd23a41cf04be25a4b2bed0364b5c3ecfd9c75e010e798b72a5653c41bbd3d0",
+        "after": "5cd53e8586c069aa23b67b6981e69d3e84224ca3c4464e7756e56b9b4260b273"
+      },
+      {
+        "id": "github.com/anyproto/any-sync/util/crypto",
+        "before": "43f07923be18d784e61eb83baaebb4bd117aa81bb6a1d8a6017f174feb1167b3",
+        "after": "9d01c133aaeccd58e32cff77a186bdfd98aa5c5a147bb2ea1f3481257bf93f42"
+      },
+      {
+        "id": "github.com/anyproto/any-sync/util/crypto/cryptoproto",
+        "before": "3936b1849d3053c917ae6737e1f3a76c81ec521b5432326505a6beb2d9d53be6",
+        "after": "cf1afd7bde549fce3b8785d6cf5753c58f53f6bc56d9d1f5e28d6c5548717633"
+      },
+      {
+        "id": "github.com/anyproto/any-sync/util/ethereum/accounts",
+        "before": "69c7b65b981d0698f0da7c011358f4b0cc9097e2478829c1d464148901d20a28",
+        "after": "e4aa62df391bbcd965cb652cb665001da15e8198dc292162f32e886ad73bdaed"
+      },
+      {
+        "id": "github.com/anyproto/any-sync/util/strkey",
+        "before": "da32257a42b97acf959632417ac8229b97df70561b51dc7f43f50c138dda6649",
+        "after": "f987a593b9522c023b906e10c9fde024d76aceb4075395e724a354705074d06d"
+      },
+      {
+        "id": "github.com/anyproto/go-bip39",
+        "before": "3eecd13e40bac58eb967d0eadab4054da0ccf2259bf23f920ba437caa7e343e2",
+        "after": "54329f9e02f9797102df2d1b613caec554b7545e500dcbb313e5f350a8e62e33"
+      },
+      {
+        "id": "github.com/anyproto/go-bip39/wordlists",
+        "before": "bb37e0d3dbfe9c1a47b688b3f06a966d89e4c6034ad5171505de23145a7898e2",
+        "after": "dd081b9d9f98fc261160aafd2500e71c160a2bb01e54e871ab9344618c977b91"
+      },
+      {
+        "id": "github.com/anyproto/go-slip10",
+        "before": "a9a675174f510d5209d04075109fa35bfa115015e0480b49a7ee939a495de1a9",
+        "after": "fa74d38a741e149849581c9dd4cab479062ad7510e3968583e54f80dad4056b2"
+      },
+      {
+        "id": "github.com/anyproto/go-slip21",
+        "before": "14a89525b74c545f872e8b7b0f837c0ff84ddbf348a3ffc5e30ae717de64bdf6",
+        "after": "b0575faa9f7d6c147ac73a69e066f155ca3ecafb11c772c8bcad118aefa0389c"
+      },
+      {
+        "id": "github.com/anyproto/lexid",
+        "before": "db86f7bbc2c7d20f855009ab7586aed5e1599bc9b396753e31644804b65310a1",
+        "after": "edceb6d303a47eab2acd0419f568f9d66b54da385e16a358911ef12e71e80028"
+      },
+      {
+        "id": "github.com/cespare/xxhash/v2",
+        "before": "f65d54e5e8cb0be53320908b7c62dccd3525e1abff143a0c9b5f2c67cc1b2302",
+        "after": "e8f232da055e150a130f07229af2b11aa94a661eed8057ba7c9c0e93858055c3"
+      },
+      {
+        "id": "github.com/decred/dcrd/dcrec/secp256k1/v4",
+        "before": "4e4471e6661e01cea129ad3e14c657ab950551556ea21fa6c0083839fe00c6a2",
+        "after": "f8478fb980868de79c710c4ec8d9bdde247b54026724134568e36d6c52ddeb02"
+      },
+      {
+        "id": "github.com/decred/dcrd/dcrec/secp256k1/v4/ecdsa",
+        "before": "dad6a62a18806e747c5dd70234487dc37bc75e19bb6927a1632681460ad878cc",
+        "after": "1515880ab1752ff44da1fbce12a9623838e993ee9991a5d7737adc9d3d338658"
+      },
+      {
+        "id": "github.com/ipfs/go-cid",
+        "before": "84a63a9dfa64fec7c02f91486d5ae243824fd1382a4b6235c4f7cf42121f3d23",
+        "after": "32812e7aec9000b1acc48329c61cfebcedbc376a44faab97aecca411cac28336"
+      },
+      {
+        "id": "github.com/klauspost/compress/internal/le",
+        "before": "e2d66c9cfc4b3046b06c4cba39e09a319fae045bcd6edfdf4a24baff21c6ded9",
+        "after": "89a09e6d15c663e743ac1e3072af721cc422a6acab59d27d999fedc37e10deb4"
+      },
+      {
+        "id": "github.com/klauspost/compress/internal/race",
+        "before": "ee287a38d39a4041598430b5cd10345bccc4bb65fb543441df23eb213ed1ea8f",
+        "after": "590bcd25424aef4cfa632b2723a6afa1659ac052b3cb5fa45ef8b44ddc53e0a3"
+      },
+      {
+        "id": "github.com/klauspost/compress/s2",
+        "before": "86d5a263a2a65dea1732897a5a27cbbebe8ba5961d73f65f0ba2a170dc8b3fd2",
+        "after": "2735269bcfdec13bbc62dd7b64421709a2f571c757a1fd414c953386d93ae553"
+      },
+      {
+        "id": "github.com/klauspost/cpuid/v2",
+        "before": "9e5238e80adc6db9027862b696427f15eeb4d70cbd7dbfb0eac05e7deacdc5ce",
+        "after": "d3bb80bf08f0b5f367ef3d42209ea3e1ca1d75d8b3a28b85a90d9c7c8d859499"
+      },
+      {
+        "id": "github.com/libp2p/go-buffer-pool",
+        "before": "46767d3eba44395cc6a96f7115a81e8939ece86a16be844b080258e0c751f7b0",
+        "after": "195b8605d0b8ec9bc33ba379beaacc813a9143ede8a9bfd97beb0b6dfdf546c2"
+      },
+      {
+        "id": "github.com/libp2p/go-libp2p/core/crypto",
+        "before": "bdece22c54f4e7616955dd3cbb18c9b322e5574ed3d93222cc0ad30e97775d12",
+        "after": "f1fd791384763d8b9cb971a5f1253e1c859ae1a2f3e676fd5b05f5d10320df16"
+      },
+      {
+        "id": "github.com/libp2p/go-libp2p/core/crypto/pb",
+        "before": "4dab225e7b941d6506339cd7a9f3d7d52f43344c1cb2332efa13e3b31a0d42d5",
+        "after": "c370f1bc7aed9e8a8f4cf34e58b826836b88d85e762d322f5bed755b1dcbcc86"
+      },
+      {
+        "id": "github.com/libp2p/go-libp2p/core/internal/catch",
+        "before": "5c6fe6dab29967e4286d9241726f76eb1dc64954394440e84c23f53260dfcd0e",
+        "after": "b388cc2041bc87570c14d3ae1e4f396338c7823c0346cfd58875388908598582"
+      },
+      {
+        "id": "github.com/libp2p/go-libp2p/core/peer",
+        "before": "46900dd4d82c705087e91ad08f7c3f2c71e8345df2e7d9d6c1d0e81894baaf65",
+        "after": "a6f0a10f6dda79b68a55bff9f0af43d3399a1b586348c1fc26686280ac4d482f"
+      },
+      {
+        "id": "github.com/libp2p/go-libp2p/core/peer/pb",
+        "before": "fe5bceae8fe4cb71852bb7eb694c64c14e459fd451e28254cec74198f5f1c636",
+        "after": "4218e65b23dc4f57d1cb2e60749f30e71df93c8eb0a973c8e0dbfc77e2756531"
+      },
+      {
+        "id": "github.com/libp2p/go-libp2p/core/record",
+        "before": "fbd7a2acda38331a94cb247fbf80e719381bb92c1764aa6d5bd9244d5192eb96",
+        "after": "ae28af68da4357c664ce0ab3d89e2a5bc1384a7fcea3bb686192bd248bc13581"
+      },
+      {
+        "id": "github.com/libp2p/go-libp2p/core/record/pb",
+        "before": "2529e30d1ae349ce1531aafcbff636fc7f394b271709ca180f7e445a939e41dc",
+        "after": "4b7c4463b8ca1759b559884fb7e5a0683310f6caf44070bfeb090e9882967f8e"
+      },
+      {
+        "id": "github.com/mr-tron/base58",
+        "before": "32196712399d9060ebf525a78b21f3a175eb2f154b01137510796b2f9b92ed89",
+        "after": "72a2823b3338065237587d4cd432325f84bf93544ed243fa94a51aa0b97c3f6b"
+      },
+      {
+        "id": "github.com/mr-tron/base58/base58",
+        "before": "72b6827d4eeb85c91ee9e377ddf985311838d02f470364befef13500d27fbcae",
+        "after": "fefccc42f2c2735492dd832564cc0037b49dfd824d5a6cccb1d2f0c1ab82c238"
+      },
+      {
+        "id": "github.com/multiformats/go-base32",
+        "before": "3da484fe2a7131d003426ebde215e5fd81d1fe2c57603bd9f9a4d6e77c5becdb",
+        "after": "8ec3277b637362b108a6de99a99734f1b23f3f1826c3f116e3fcc085f3168e96"
+      },
+      {
+        "id": "github.com/multiformats/go-base36",
+        "before": "df79a351288b78d84453d9f42d52468b27f52fdb1067f6484f244350f177b703",
+        "after": "cd1f4aa0f8a6a81d91b8d51e6cb54c2c2af10a77e5f0fafed14e539d196badae"
+      },
+      {
+        "id": "github.com/multiformats/go-multiaddr",
+        "before": "106afa3037dc374f890662d9c229a778208e4829bdc2cf8a912d5af3f44e1cda",
+        "after": "71369332c9ca1f1e0ec40f77203d90f74f37dbbfbbb5f6220a15dc91e7270e96"
+      },
+      {
+        "id": "github.com/multiformats/go-multiaddr/x/meg",
+        "before": "c136ed4f03438646ee61e7925e2d65973b96d70dd881b9a01f1168600aaa9498",
+        "after": "e63e5b47d7e364526f704ddcf51de75a3e6297075de0bf16dc9b371bee3bfe49"
+      },
+      {
+        "id": "github.com/multiformats/go-multibase",
+        "before": "5075b143713ab300b48a282ac6c8f254e2a779bb680a294519ab501de307b2c7",
+        "after": "765861f6fecfea1ceb98208628972c657a1e7066c93b622f5ef8cdca1fc44d54"
+      },
+      {
+        "id": "github.com/multiformats/go-multicodec",
+        "before": "6d3d86d7ddea5dad85a615a4983c488150562c876863b7ce710fadaeae0d7189",
+        "after": "312041399511d8ae2dceafd320d3dbfc343645050f9ab8dd7d9e138275e8dd6f"
+      },
+      {
+        "id": "github.com/multiformats/go-multihash",
+        "before": "6a9cf0311a384b7e6d620dcd573fecdc0013fcfd42cac99aef4a7dc5a5b1d7bf",
+        "after": "cfc2fce7c02c3bc08ca93b53c4a4892dec021349b664bbbcd9e611e06928fd48"
+      },
+      {
+        "id": "github.com/multiformats/go-multihash/core",
+        "before": "79bc1afbf9701d06eafad4d671778fbdfcf79ccf60b6bbaaf6e926f3207b621d",
+        "after": "32a180c48fe8ed6eded2f6157c3aa420eaf5bdcf2c7407846f86ab8a27881d2e"
+      },
+      {
+        "id": "github.com/multiformats/go-multihash/register/all",
+        "before": "655c3a32cbb98443afee4b8fdf4e19da881ef14d843929f1cf99fe814173d7d2",
+        "after": "269aaee280a05a64899e5893df98a519da43e6d821173770cd8b43af9fbd7433"
+      },
+      {
+        "id": "github.com/multiformats/go-multihash/register/blake2",
+        "before": "63b8f285e9104c8899d7660fb99064e59267de2bf6e63977a0057c2f417797ec",
+        "after": "c2e43b3cce066c99ba16330cec6c0926458bfb4fdf0ed5266cc720be0982391f"
+      },
+      {
+        "id": "github.com/multiformats/go-multihash/register/blake3",
+        "before": "ca391908530e8dcd7c248fdc41a9322999dd8c283477e2b85e5e7ba02c83ccfb",
+        "after": "6a4e8031a824038f23293de11d404e52f0dd3eb205b5e114809624388b075f63"
+      },
+      {
+        "id": "github.com/multiformats/go-multihash/register/miniosha256",
+        "before": "3fc8a7c512374544d1c9a503d0d479f763d50ab6c046f20b580d3e7cdccc4b78",
+        "after": "c79dcbcbfeee67af020eabb1992f5ff2c1abbcade78f901408c1f8c48aa2f4c5"
+      },
+      {
+        "id": "github.com/multiformats/go-multihash/register/murmur3",
+        "before": "e64ce6c22951b57ab899f93edfe41b43200443c18c8918fab62efbae07e3997d",
+        "after": "a978d77a182cbd182dde3f750e371a4418618926dc8ad9f3d523e912e2cf1268"
+      },
+      {
+        "id": "github.com/multiformats/go-multihash/register/sha256",
+        "before": "67829d190b32e194fac54800064bcfe9b3cd353327aec86bbbd5fbff4f85ec09",
+        "after": "05ab3dc73854b2a9d613eb0b682866aa31b20b63b2479a9e4e1ab076839316b1"
+      },
+      {
+        "id": "github.com/multiformats/go-multihash/register/sha3",
+        "before": "8648ac90c0d5b702937d4698f4fb97bc22d0ba9ffc694e619ef4e4590ef05351",
+        "after": "d7664822910fead0d17572f27b55c7edbe86a3a4b49f5c9897dbba3f865d925e"
+      },
+      {
+        "id": "github.com/multiformats/go-varint",
+        "before": "bc33163c31658354f32c1f7a4cb9080d897e0d12a23298c000b5cddff8688cb5",
+        "after": "19acd914ad9a3a5802ed5d384096d50076e225b1b94e623e870477f9ce0d31d0"
+      },
+      {
+        "id": "github.com/planetscale/vtprotobuf/protohelpers",
+        "before": "c64f7f9f1731de287345f5fb0cc6c415803d0f3d0b7bbc1e4238089de2c5dc3e",
+        "after": "d640d7e4f0122e61aba430bab356007ca4a811d3e5d2ac550180492e633af805"
+      },
+      {
+        "id": "github.com/rivo/uniseg",
+        "before": "ab10b8f3f13bfefcf5a68c9e11dd5eaa67d07457a3a964a690fe166dfa4a6869",
+        "after": "b83cae1247bf1b8c9c489ac82760afa73ecbf2f6a9511ab368b494aa13247526"
+      },
+      {
+        "id": "github.com/spaolacci/murmur3",
+        "before": "34eb06e40dc14bad800f1d06b83ba0198fb09fd4a790312b496b0e33912122a0",
+        "after": "a57d6f9653d4394d1330f786bb9f745545f9c811c864fc74e4997354409d784b"
+      },
+      {
+        "id": "github.com/stretchr/testify/assert",
+        "before": "1a709702cec1a7b46fc606be6e054437d6ad02496c16ae80f8739b3762b0d5e4",
+        "after": "c7ae71d0c34ef7e641c7feb1493b0a0608256efd30778563c8024dfb35bcc225"
+      },
+      {
+        "id": "github.com/stretchr/testify/assert/yaml",
+        "before": "354cf8e9bebd9eec31219350158e81f9e5cd956330a447b68418787aaae0c0f6",
+        "after": "c7a7945bf62854823510f401e302e99e019c33971ea80fd677b304fd4d32808b"
+      },
+      {
+        "id": "github.com/stretchr/testify/internal/difflib",
+        "before": "b17dd454299f5d09230588200e80a254da317319235a19b818ec9df138f4eb56",
+        "after": "94d9602841208b6e197c01cca8e9233d3d7199546183a8bb9af4921d0efeb4ea"
+      },
+      {
+        "id": "github.com/stretchr/testify/internal/spew",
+        "before": "5417985977a936f1058ed0eca1c192b4af79679ee3f31a3e2a327e17074bae41",
+        "after": "b86a2410599bd2b13eb604bf139b6ea9c12ec008dce75ca6f623ff2ee251bca6"
+      },
+      {
+        "id": "github.com/stretchr/testify/require",
+        "before": "9c41932fff27d08a224899825fa06de3e357fa1a721b2cce6f59ad44fa1cf990",
+        "after": "f7e5388437c1b190895424b8d2b3912eddcb9830e469469d0c84223691284d5f"
+      },
+      {
+        "id": "github.com/valyala/fastjson",
+        "before": "02e48ef94e6746bafee2ff62a5fc1c369813c79eef2cfeb74a5fe27b5a0fdac8",
+        "after": "e7a8677025b757abd077d81fad73df4e03dc82efba658a04cad26aa1685f14a0"
+      },
+      {
+        "id": "github.com/valyala/fastjson/fastfloat",
+        "before": "4894c134b801da586302a01af501ee19a71c154f9b665da00302410ed9425472",
+        "after": "2d89c0ed28c31e88e98ff7a867abe2ee42c416735ee89c474ced218617d2dd71"
+      },
+      {
+        "id": "github.com/zeebo/xxh3",
+        "before": "abd510b71247de198007d3422ef7257383e247b028b11bb5973eb58520cd9bef",
+        "after": "768d0707c5d96943e567695c0458123e735c2b8f2dce272981ac1fd928856231"
+      },
+      {
+        "id": "go.yaml.in/yaml/v3",
+        "before": "0adff6b57544b77ec120d6f333bfa780e5b0e77fcf55feb9df2358bc7f73d61c",
+        "after": "5868f3796d383760c7a9313f55fa074dfdaad2b4f2cb74dda6a0c3280660ca0e"
+      },
+      {
+        "id": "golang.org/x/crypto/blake2b",
+        "before": "a3a8be02f00b52aad08b692bb47a91ed5d30f9ef903191097aae5b3fe3f18f4c",
+        "after": "096e182a56511fb3f33282f285b8e8b618c61de99f10fa88d9b99032c87ff146"
+      },
+      {
+        "id": "golang.org/x/crypto/blake2s",
+        "before": "1f0536f66dbe2c65a94f42db93f30b7e606a891e92be75722e5ac7d639f4d1e8",
+        "after": "0d987e49abbbcaddfcdd6083e0f6599f5a4f15bf95e0361e70c760b4f06b5d87"
+      },
+      {
+        "id": "golang.org/x/crypto/chacha20",
+        "before": "762044a74866a80968bae05205d48e9234fe4bc8c3abd0c591949cc676740c24",
+        "after": "cb792f4f9bbc68ee181f9465a295c6d612f311dc2f8b423701b986255a46c112"
+      },
+      {
+        "id": "golang.org/x/crypto/chacha20poly1305",
+        "before": "4dbdc1288484a66cde8449782abdb7b151dca333141d24f8315de725c9b557f8",
+        "after": "9b3df3bcc31218ed3f8acfe8e77cec9ebd424996c06e5574a38618a7f96bc478"
+      },
+      {
+        "id": "golang.org/x/crypto/curve25519",
+        "before": "73387aaaabca60f2710d9e8585555fee34ad6db39f10635383efd43c269d43c6",
+        "after": "44c47f82f8599d5e639f4555d71c9f296037249f03cac57cf105a0ff486dc5e6"
+      },
+      {
+        "id": "golang.org/x/crypto/hkdf",
+        "before": "9d1c995ccae66df611725e59faafa629b36e40bf311a9bbb63e34503263026dd",
+        "after": "24568d6cdb2e5dfbb7528a9ab1e33caba7f6d4dfbb4ac3b1601be3069d224f81"
+      },
+      {
+        "id": "golang.org/x/crypto/internal/alias",
+        "before": "58d878c17bdf5c7afcf2a4d808ba578a73071bdca7f8738f5aa11ae2b262fa07",
+        "after": "d3bd61024c1872648e2b6198bd48b1a3809a70d77cdb09d2885a52a58a1c6118"
+      },
+      {
+        "id": "golang.org/x/crypto/internal/poly1305",
+        "before": "b85a13be403d78a765d6a1d8318b24905a89f744e6b88f4ae9ba08e1ccfd0037",
+        "after": "ea688fb2104c184039bdcf101a4f95db0866a075fb9aa2058fb9dbe9b4a20906"
+      },
+      {
+        "id": "golang.org/x/crypto/nacl/box",
+        "before": "edd1771fb219b20dccd180a9da690570a118d2f824edd873f1d3216d0f299413",
+        "after": "f86e129716c5acaaa27461cd09ff06ca760265498969d0f27104b893c7138e90"
+      },
+      {
+        "id": "golang.org/x/crypto/nacl/secretbox",
+        "before": "3daabf07dc6a27615cdd65f2a63ec8c9681d63b7038ca52421e681e6e81fe41e",
+        "after": "0ebeb4b898410a55265edd165d130c1f49e9ee714ee0d7e2ff649951870739d7"
+      },
+      {
+        "id": "golang.org/x/crypto/pbkdf2",
+        "before": "dd688d2869336be79f69697032ee1706d02ca7d183de5072b4e7b094e3cfd72c",
+        "after": "0412c2b27866fdd450feeb506a4995544656c99e6f2c75a0343609a72f96b478"
+      },
+      {
+        "id": "golang.org/x/crypto/salsa20/salsa",
+        "before": "387065554ecb9afc2472f0b36e69125ace96fec72620519ffb04721d8016e6ac",
+        "after": "7386d9341a10bae164610ebdd27354fc6b8d2f796d763960395168c44c9fd108"
+      },
+      {
+        "id": "golang.org/x/crypto/sha3",
+        "before": "a378c8bf4bdaa5fa3419aa3e05d77198071bfda67fa835cc9fc06b1af7125fb4",
+        "after": "a69ee7385d3c012413903b60e6d5896a6df7935d01820ba4df9ff3455b8e90e8"
+      },
+      {
+        "id": "golang.org/x/exp/constraints",
+        "before": "d37b8f9aa751d6f909fd6ed97ae6fa4cd43f4f310504314a95f61ad076deffcd",
+        "after": "fdc8284b862a02aae177b5e6f49aa1fc167d1a6902b90fd0c786449c183a66c0"
+      },
+      {
+        "id": "golang.org/x/exp/slices",
+        "before": "9d46924b4e557072bbfb3c2a44066ec1153403d965187709cb0a0e11d3746e37",
+        "after": "6aecca2bc9fc1fe1702647a100d95accb9c21442609ce796c4bc50f03ce42033"
+      },
+      {
+        "id": "golang.org/x/sys/cpu",
+        "before": "220f4feb1721520ea3974718d69fd0f2a8c04830dc18cac246900f7d90f1ef60",
+        "after": "46d6cb241dc4fc24491b8cb4ed75807c2f813937c83580b08956bb2f1fec62d5"
+      },
+      {
+        "id": "golang.org/x/text/cases",
+        "before": "1e38d52f059063d5f726720ed93dc406193ac6f5800a04e60ca116d53fd405c4",
+        "after": "fb126414932037bedbb3134f9b8ff2e19468a2b3f9c832751eca53ba9b7b4a69"
+      },
+      {
+        "id": "golang.org/x/text/internal",
+        "before": "ef350e4a2d0b8e9f08e5b3e0453620901d51a0c9b2f556a0babe7bd5f5ece025",
+        "after": "7dc0913620f497ba0172b55b08c41827044411df94d9ecb0271169f3467e92df"
+      },
+      {
+        "id": "golang.org/x/text/internal/language",
+        "before": "0c72748b8e00f36b11583580df78464a9fe6e4eec62e7518221d462a451e94cd",
+        "after": "8afa5e87f1c96585c94ca7a7753a93d02071667768cb2fbb44947f4c90f71ada"
+      },
+      {
+        "id": "golang.org/x/text/internal/language/compact",
+        "before": "b09159770d306ed63f9f1188708edd410b97f78436fd763c252c60f291a605ea",
+        "after": "600a8a04061a9a56695c0d89d0ae83ed1996c908659986a76b14fcf82ee883d9"
+      },
+      {
+        "id": "golang.org/x/text/internal/tag",
+        "before": "e13924b8f5731fb3e28c7c935a6af238c951a36e3d5b50228191b82efffa1759",
+        "after": "59b35b8a61699f2b53708d94140acc403ee54ff80dc3935c93134c0933c0cab7"
+      },
+      {
+        "id": "golang.org/x/text/language",
+        "before": "bbc81d5316a369a43e3bfa4251c65f6963962c19d82e88469564bd3a76337bfe",
+        "after": "62cb8d843027ea49152183b0a29757c88ac13c5baafc99df2b77b2a4d1a742f5"
+      },
+      {
+        "id": "golang.org/x/text/transform",
+        "before": "03c75f95f3fd3d2ac6c68bb83f934acd705aaba89860c785c9f22576da524031",
+        "after": "c7aef98dfe685da1e4b7efe13c40f6fdc8e1e9f8451788d19f0865fdd5890013"
+      },
+      {
+        "id": "golang.org/x/text/unicode/norm",
+        "before": "2771f179a3b30438d8c58210853b3e5debb73c797c8d9bf62f30be52b9f2056b",
+        "after": "ee61421ca97471a84c1a779f8cdb2a95e45c2f5e2658c3470b25f8c4589cced4"
+      },
+      {
+        "id": "google.golang.org/protobuf/encoding/prototext",
+        "before": "6fbe19292bb7c72bdcde2484bde57a219f8609d56d5e33c71475555ba4b1d723",
+        "after": "3efd784d97f408fadf84f0ff1e68bf262b6d80aace3bc90b8fd437ee32407fe0"
+      },
+      {
+        "id": "google.golang.org/protobuf/encoding/protowire",
+        "before": "66037588eed72134e4c7226e0d0abd53138659bbf1f641e203ed14fac74dad84",
+        "after": "ae82e65fb7a1d2e11bea3f24f6113e7cec93770311d86dc54770695e104d4cba"
+      },
+      {
+        "id": "google.golang.org/protobuf/internal/descfmt",
+        "before": "de5d6d5b875252f8e7a5eeb4cd1eef88bf8c109fd60a92427561913c099bb127",
+        "after": "f862984915c6c12895260b6a50ef1419ca83163daf3a6fb52e22b8b5f8d2c303"
+      },
+      {
+        "id": "google.golang.org/protobuf/internal/descopts",
+        "before": "e0fce9d6284b730349e506194686af4e5adf8026c08e2fba3ee7888071a47a60",
+        "after": "4e87e98d143d23c0773c98e0c0e918d79bd2578631bf9a31d0193ae462b77430"
+      },
+      {
+        "id": "google.golang.org/protobuf/internal/detrand",
+        "before": "635b7858ac3a95db1a995b61034698b8d779fe2a7344c8b77b0892eea7b52bb2",
+        "after": "8c65b33b3f371e0ffdb63dced2fbf8bc2a9740078e5cd02208f2e8c74ef3c546"
+      },
+      {
+        "id": "google.golang.org/protobuf/internal/editiondefaults",
+        "before": "fa3166fb53abb95659825aea4f4afc3eea4bc66efb28e84cd25a18eae9854f03",
+        "after": "29db7c29c73718892d44b7febd5c11a47e3fdc6640818ef879fb688aecc8ef36"
+      },
+      {
+        "id": "google.golang.org/protobuf/internal/encoding/defval",
+        "before": "4ce42e5f89c96ddf4bba4b7012981b7e8d0e778140d03f1967afae2eb3c46bb0",
+        "after": "259bb3d3582bdca88ccd406da4a725a9dd9d41563a425643de740e246f1bbf15"
+      },
+      {
+        "id": "google.golang.org/protobuf/internal/encoding/messageset",
+        "before": "02757d42111edf2d00e1a47577c0fbdcab537069e9d6d9389cf8f02f8d51f462",
+        "after": "94005aa51a2989b81376d5f2dd587c41d2dc83dd6dd016d30a43d96fbd5c34e7"
+      },
+      {
+        "id": "google.golang.org/protobuf/internal/encoding/tag",
+        "before": "eef9860e5059ca81d0b3c4bf9dbbbf9f1d2dbbd9b375710771708cf34464e5a0",
+        "after": "453ce7069ebe2bc966bf4aa5154999d86bfbaa690586340ab41a20c8ad8b074e"
+      },
+      {
+        "id": "google.golang.org/protobuf/internal/encoding/text",
+        "before": "72e0ae7c4eaa997769af5fd611f8bf95159c1a33d7567a53545c86519d19df3c",
+        "after": "d6efede9e96b2427661f5da49205e238a80ebb8d172c8094ef2fc536be94e1ae"
+      },
+      {
+        "id": "google.golang.org/protobuf/internal/errors",
+        "before": "3b04531d1b7433a47af05d9e85fbf6e65f768bc088c38019063065b79ae8a3d2",
+        "after": "204f0cca77249919d9bfd0659e4ef5dd3e0028671fa4f0f2f64b4c3c01f25dde"
+      },
+      {
+        "id": "google.golang.org/protobuf/internal/filedesc",
+        "before": "49dd161d0197efc6b9696225082850b702b9d9cf64d32a3b25f030ad57df8706",
+        "after": "f632f0d30533a78a8c83a84dc6b9e836ceff9a1d545051476aea119d85cdc3ec"
+      },
+      {
+        "id": "google.golang.org/protobuf/internal/filetype",
+        "before": "973b400430874113e89c858dd9cbe8056b224ccb1b665798e7dfc978e0b35e2b",
+        "after": "715c4e81595f200d0a9e098f041ff742bc9b5fbb3ea96a307ddf7b79f5016c71"
+      },
+      {
+        "id": "google.golang.org/protobuf/internal/flags",
+        "before": "7982517f89fb846edc3c0e4849b3cdb0545ebfdcf77b771046efa9e2c7bb63f2",
+        "after": "59d93fef61eb83191d580c9d07747c007cf6aa0f04555974218ad18572725869"
+      },
+      {
+        "id": "google.golang.org/protobuf/internal/genid",
+        "before": "891e162775bd170842c7dac2ad111b6c8dfdcf3a17b9dd89119ca3ba8c64d9c3",
+        "after": "f0a998b15979e632304cea16899bb44dda4ee43cf6c8a8c51e8cdf318102f350"
+      },
+      {
+        "id": "google.golang.org/protobuf/internal/impl",
+        "before": "e1d1ed2c6919dc1cb3f265457b320dd3733cc5dc05c10b81759ec8b01d0a0148",
+        "after": "4e14fc6bffd6bd9b1cc5a538c44f441ea2ec4620aea61888b0e77a3f25df5698"
+      },
+      {
+        "id": "google.golang.org/protobuf/internal/order",
+        "before": "2d1d0a6d7d58dfc136edb835e4a2781b72f74f4e782d5c79c5e9f7f3d8c219e5",
+        "after": "8910cc9f09c9421dabe02fd53f44a2e59d78742a1b475298cea576e1cbf71d36"
+      },
+      {
+        "id": "google.golang.org/protobuf/internal/pragma",
+        "before": "a888274ac4811f8cfcf50aea15a3d349166d98a0562c5dd12487a2ba7d3ec417",
+        "after": "045de8894bf8ee665eb9b1cc656fa80ac5ef7bc900228f7df4c5d3617457c976"
+      },
+      {
+        "id": "google.golang.org/protobuf/internal/protolazy",
+        "before": "b58640d40e5d30b2b7ebd7b9a22da5fa46a296093b6f2fd5144912ba3672dc73",
+        "after": "093a0196ed60b1e1547a4ad8247893693071c0ecd600d5d23a8d314eb312f5e9"
+      },
+      {
+        "id": "google.golang.org/protobuf/internal/set",
+        "before": "86b27af9445fdbb550b83152d10d1b66106e135f25fd6e6500b32532b4be2db8",
+        "after": "eb7baf87762c76fa9cc842a62d38bd776a91e3a3b83475a69a7ddc6c19be3df2"
+      },
+      {
+        "id": "google.golang.org/protobuf/internal/strs",
+        "before": "7c40f922e477fc24bf7a89466afcc608af6dce6f98e2dcfc8aa7eb844e63d7c7",
+        "after": "9cd9c4670831a8645b9afb79060599fbc14a1d4911f5767de1d66666ca5eb9e7"
+      },
+      {
+        "id": "google.golang.org/protobuf/internal/version",
+        "before": "34c43000884873e88fe11f8cde7d082fd69a96432dc4ae064d8b2ffdb9e37309",
+        "after": "7b7ee6ae9fcc4da828cb6fc34523de878e732e20f03cdfe0c70b67020a4292ab"
+      },
+      {
+        "id": "google.golang.org/protobuf/proto",
+        "before": "13116f59ed8dfd3e96761a0b0844c7d410f8f407dca9b4f2959808a22a059282",
+        "after": "e0128bb206894aac1f3962be2d1de0cc763aa7786526add17b9f2b716fc9e26f"
+      },
+      {
+        "id": "google.golang.org/protobuf/reflect/protoreflect",
+        "before": "c66842d79fb6d740ced24bb4133bdf853a8b9825844240e60ca1a032a0b7b8c7",
+        "after": "8c162f3b2a5e0ab8778cdad7a7c9b8db2612d2d560a1e265c97956c6a2f26720"
+      },
+      {
+        "id": "google.golang.org/protobuf/reflect/protoregistry",
+        "before": "ced9229c6e9ac0dffb74da351004f54cd5d1c092c33f59e86b11bdf17b753298",
+        "after": "d28dd11b4bf7d39db1ba85aba7db0a5aeae9b4fa2b622b1ccedd869aa5ad6fc2"
+      },
+      {
+        "id": "google.golang.org/protobuf/runtime/protoiface",
+        "before": "c5209f9182d186021eb7d11ff992e827e9ea0e9799ed9e86c52645fe984f21c9",
+        "after": "d032d07b2289fc7fa2049f4976cc68e555109caba49056c04cc14dfab8feedf1"
+      },
+      {
+        "id": "google.golang.org/protobuf/runtime/protoimpl",
+        "before": "dfe287354e9e0283aa003d419befcca63f0c3963449f81e25216522144d3907f",
+        "after": "6b95e1834ed8dbfa89aebd11eb55d0189c88767352bdc398c422311d58789589"
+      },
+      {
+        "id": "lukechampine.com/blake3",
+        "before": "1f447b6ab917191547d71c9f14b5605aa2718df51f2fdf91eca31f04a5f93a17",
+        "after": "558c73dfeff69accd8d79ba3484ba96ca293201e528f8f12e57245a097a21f85"
+      },
+      {
+        "id": "lukechampine.com/blake3/bao",
+        "before": "457111803110d8743c80430adc48279fb7b920690e387782fb364eb74a2f3c24",
+        "after": "852d377db844d639173eb0df390cff791ca0282390e281460147d0bcdf2ad595"
+      },
+      {
+        "id": "lukechampine.com/blake3/guts",
+        "before": "c1069899d242f675cc3de2faaed6383c379eab4c2f3cd0e33acba16a41246af2",
+        "after": "293ab1a2ffa36b3afcdbf16c5a4194129de6744b72b00d0c0cdd2c45626ef99e"
+      },
+      {
+        "id": "vendor/golang.org/x/crypto/chacha20",
+        "before": "d7433fd9eaa3b062e6c034486c6972aa37af12468b40a6bfaa6f653dbbfe1bc6",
+        "after": "c452e8c92842718749b86fb7911ecd6803b4cd3025ba74ba68bcc719edacf0d2"
+      },
+      {
+        "id": "vendor/golang.org/x/crypto/chacha20poly1305",
+        "before": "f51c756aa3ced3b7aa942b91921ff91d503e12909a532742ccd2b781e0a24782",
+        "after": "fd5c4900bdc0e091baa5f06cc0a19d1256343b82a735d12601ce93ac796fee76"
+      },
+      {
+        "id": "vendor/golang.org/x/crypto/internal/alias",
+        "before": "df2cd37559d8b168ba06bfc158b04f37d4142a071106caf4495a86e11ce34880",
+        "after": "0d5442c3cf36652243d327c12ece244e26e179de20db70b039dc7d4af1f4d401"
+      },
+      {
+        "id": "vendor/golang.org/x/crypto/internal/poly1305",
+        "before": "23318a0558686d24830a4015728a275f2c5425a23486b45705e3e7d83671e779",
+        "after": "52ee86a110da593c4ed4c6ad1edf9733ed8e31aeb3cd890c03d3cf0bcea7581c"
+      },
+      {
+        "id": "vendor/golang.org/x/text/transform",
+        "before": "2f1107f3441578875615fd5f4d7cec979a00a86458bd64266b2b4d5b3e38de99",
+        "after": "5e2957b0aec79a463395710f1ee7e3580a9bcce2288c519571d46aeb2e4e68ed"
+      },
+      {
+        "id": "vendor/golang.org/x/text/unicode/norm",
+        "before": "ff513cb1341eb1cde33385a1e9f2f51680b6cf03ddfb0df8f060e6ff821238bd",
+        "after": "d8684d448bce74e519bbee9f117d531a6f9a6e9d9385e54e6a50e49ca1b1494f"
+      }
+    ],
+    "testByteJoins": [
+      {
+        "path": "internal/migrationintent/store_test.go",
+        "originalPin": {
+          "gitBlob": "a269d26bd0b60fc8c8f7e15dc4f4c45305d645c1",
+          "bytes": 8704,
+          "sha256": "364981062bac5c8e8ec9367cad80ea751c9dd997b262a94f82d33c559d90863e"
+        },
+        "currentMapRow": {
+          "bytes": 8704,
+          "sha256": "364981062bac5c8e8ec9367cad80ea751c9dd997b262a94f82d33c559d90863e"
+        },
+        "currentPrivateMode": 384,
+        "wholeBytePinEqual": true
+      },
+      {
+        "path": "internal/migrationintent/structural_activation_test.go",
+        "originalPin": {
+          "gitBlob": "172b4b6bd5574430ff3a232ed1d13cf1aff5a4a0",
+          "bytes": 13041,
+          "sha256": "19611c740c4ffa94c063084923596baf0787c70db7e69b1d5a4139cb6f877be9"
+        },
+        "currentMapRow": {
+          "bytes": 13041,
+          "sha256": "19611c740c4ffa94c063084923596baf0787c70db7e69b1d5a4139cb6f877be9"
+        },
+        "currentPrivateMode": 420,
+        "wholeBytePinEqual": true
+      },
+      {
+        "path": "internal/migrationintent/immutable_record_test.go",
+        "originalPin": {
+          "gitBlob": "f52724f2a590826c3a12b58d580bb6142e37de41",
+          "bytes": 2169,
+          "sha256": "eeab20310b931d6fcf5bfff6411658fc2a8778977d1f55476a366e500d3ce865"
+        },
+        "currentMapRow": {
+          "bytes": 2169,
+          "sha256": "eeab20310b931d6fcf5bfff6411658fc2a8778977d1f55476a366e500d3ce865"
+        },
+        "currentPrivateMode": 384,
+        "wholeBytePinEqual": true
+      },
+      {
+        "path": "internal/migrationintent/inline_file_test.go",
+        "originalPin": {
+          "gitBlob": "ba699dc770969d2187f847f6f2c0d38ccbaef1a0",
+          "bytes": 6210,
+          "sha256": "73943efd736b68a2d6c0d2ba1f9cc54528945fd8a8470a750a05c63ca2e26480"
+        },
+        "currentMapRow": {
+          "bytes": 6210,
+          "sha256": "73943efd736b68a2d6c0d2ba1f9cc54528945fd8a8470a750a05c63ca2e26480"
+        },
+        "currentPrivateMode": 384,
+        "wholeBytePinEqual": true
+      },
+      {
+        "path": "internal/migrationintent/numbers_test.go",
+        "originalPin": {
+          "gitBlob": "07c2e0d8907ca6c157d69534df09ab1e19fa6631",
+          "bytes": 615,
+          "sha256": "5443619e63e8ac86f9638dfdc5c91859d24f2a76b06f9f5542b82a7922f2fd14"
+        },
+        "currentMapRow": {
+          "bytes": 615,
+          "sha256": "5443619e63e8ac86f9638dfdc5c91859d24f2a76b06f9f5542b82a7922f2fd14"
+        },
+        "currentPrivateMode": 384,
+        "wholeBytePinEqual": true
+      },
+      {
+        "path": "internal/migrationintent/structural_editor_group_test.go",
+        "originalPin": {
+          "gitBlob": "5829c3c7c37cf7fed71473ca519c15092b0427a7",
+          "bytes": 26936,
+          "sha256": "07ecb20d8c95974bb32b4091377a32ab12a7cc76266c5507350ff1acc5e6fb15"
+        },
+        "currentMapRow": {
+          "bytes": 26936,
+          "sha256": "07ecb20d8c95974bb32b4091377a32ab12a7cc76266c5507350ff1acc5e6fb15"
+        },
+        "currentPrivateMode": 420,
+        "wholeBytePinEqual": true
+      }
+    ],
+    "sdkSourceJoins": [
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/anyencx/anyencx.go",
+        "relativePath": "internal/anyencx/anyencx.go",
+        "bytes": 1426,
+        "sha256": "ce50ac80125c6113c36cde8c73eec083a876901797990cc0243f179866d9fd88",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/bookmarkcreate/frame.go",
+        "relativePath": "internal/bookmarkcreate/frame.go",
+        "bytes": 7359,
+        "sha256": "d28dee6d85e232333b5924e97d1f72455103e452d683bb17b4efca6222c6ae81",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/apply.go",
+        "relativePath": "internal/crdt/apply.go",
+        "bytes": 18208,
+        "sha256": "7384c1ae73e0016b01b4e74e430f7092a30b4a07249edb97f873e39c885363f3",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/applyseq.go",
+        "relativePath": "internal/crdt/applyseq.go",
+        "bytes": 3335,
+        "sha256": "b1d59e38b4ea3deafd45b3d20707d07f520edba940d88a42616f4c834726f5fd",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/controller_copy.go",
+        "relativePath": "internal/crdt/controller_copy.go",
+        "bytes": 1298,
+        "sha256": "f0bd81ccb6d96728955240b4c08194e2b2ef53ff94986c46adb6dbf75a5372f6",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/controller.go",
+        "relativePath": "internal/crdt/controller.go",
+        "bytes": 78938,
+        "sha256": "db36be69bbeb90e1aabf3ba54df9367aa35d15d0fa24493aa303a98847037363",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/doc.go",
+        "relativePath": "internal/crdt/doc.go",
+        "bytes": 301,
+        "sha256": "cf9bd2b4b6cb32ba5130e0cbc3adc19a14460339c295e410249cf64df37f289e",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/handler.go",
+        "relativePath": "internal/crdt/handler.go",
+        "bytes": 15183,
+        "sha256": "1165b764a56d61df9999a0182385493af56145664bd9b7d45bc020a19e0a675a",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/idderive.go",
+        "relativePath": "internal/crdt/idderive.go",
+        "bytes": 729,
+        "sha256": "aa077941cdfa8d59d8f2bf46777a953286dff09dae85540ed702dfe445f8727c",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/localguard.go",
+        "relativePath": "internal/crdt/localguard.go",
+        "bytes": 5481,
+        "sha256": "3a2b10c4c63d673c446d12c9cc6cb478a93fe56e69a785da6775e4a0f404c8b4",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/meta.go",
+        "relativePath": "internal/crdt/meta.go",
+        "bytes": 22971,
+        "sha256": "edc5288b18925437cf20ee9b2e7d074451ece4eade012f1becf47c4955bc8d3f",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/objectprecondition.go",
+        "relativePath": "internal/crdt/objectprecondition.go",
+        "bytes": 1033,
+        "sha256": "c428721ee14eb4fcc6beef49f5717d0b7c57caac833cd8ac90d1145c7544e730",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/op.go",
+        "relativePath": "internal/crdt/op.go",
+        "bytes": 10245,
+        "sha256": "fd12a85594b8698c33123d8638341802b9268d6ef8737ae6fd6cc2b13a1524ed",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/precondition.go",
+        "relativePath": "internal/crdt/precondition.go",
+        "bytes": 2268,
+        "sha256": "b640a45c318a8002cda3e08eaee8abc4f02cfce908b2f595cb8cb3331beed96d",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/readtracking.go",
+        "relativePath": "internal/crdt/readtracking.go",
+        "bytes": 5842,
+        "sha256": "f673c73aa87f8921732a00c340c931fccb86eab27bbc08b07ea9fec835f3292e",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/reindex.go",
+        "relativePath": "internal/crdt/reindex.go",
+        "bytes": 10309,
+        "sha256": "008b3b9ae3d032db07acfb60083339a618fe1c825492e2a8f28876120405ec84",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/schemahandler.go",
+        "relativePath": "internal/crdt/schemahandler.go",
+        "bytes": 20897,
+        "sha256": "5689947d8b918cf40cb68addd01731f4ee366de4ec3d00c7953bde6cd8863210",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/structural_activation_replay.go",
+        "relativePath": "internal/crdt/structural_activation_replay.go",
+        "bytes": 10116,
+        "sha256": "4fe0d902922de123e2176eee3eea3134565e6418de3934e9eca88384139f7707",
+        "mode": 420
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/structural_legacy_replay.go",
+        "relativePath": "internal/crdt/structural_legacy_replay.go",
+        "bytes": 10607,
+        "sha256": "cc9c78c577a7761396a71fc6e2111682c6cdcacc13e9550d3823c7fdcd3adde9",
+        "mode": 420
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/structural_legacy_snapshot.go",
+        "relativePath": "internal/crdt/structural_legacy_snapshot.go",
+        "bytes": 12867,
+        "sha256": "32e500cd9c88931c2721ed41a8ce9a7db7a7ce79563f5ed2e7f3a8bf2fc738ed",
+        "mode": 420
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/structural_projection.go",
+        "relativePath": "internal/crdt/structural_projection.go",
+        "bytes": 22387,
+        "sha256": "9dfc58ecc6c31b0a2fc205ee2998684b0cb27f193f13fe00ca17729b46853e16",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/traces.go",
+        "relativePath": "internal/crdt/traces.go",
+        "bytes": 2883,
+        "sha256": "2afcc6fc4e91f73d8a071c01338d8af3d1568c205a72e1abf56e68329bf8a62a",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/validate.go",
+        "relativePath": "internal/crdt/validate.go",
+        "bytes": 3146,
+        "sha256": "6748b4acd21249c10c0eef0c208ca46e3c7ad3ab29fd3b58c8d43a77df0ea989",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/version.go",
+        "relativePath": "internal/crdt/version.go",
+        "bytes": 3569,
+        "sha256": "715882bcd7cc836084f8f6d3b965163f392d9d37f1fe8eece68e4b6861e8e92c",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/versions.go",
+        "relativePath": "internal/crdt/versions.go",
+        "bytes": 13130,
+        "sha256": "56005a96fba33c821458e797528704db96f2c5d40fa8cd640b3921162453a033",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/definition.go",
+        "relativePath": "internal/migrationintent/definition.go",
+        "bytes": 6093,
+        "sha256": "87112c1c3371466acdcb525b341e78237a337a37c0a199a6d82dcc026faa41fb",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/file_payload.go",
+        "relativePath": "internal/migrationintent/file_payload.go",
+        "bytes": 1016,
+        "sha256": "23b611a4a407a9b2fb0db3a2056580881d386a01f2131f072bb60561d11770af",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/file.go",
+        "relativePath": "internal/migrationintent/file.go",
+        "bytes": 8001,
+        "sha256": "da86fe4aff406aac7d9bbe9ab773e2ca4e618c0a1a2eca3963b4db444e87c964",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/immutable_record_test.go",
+        "relativePath": "internal/migrationintent/immutable_record_test.go",
+        "bytes": 2169,
+        "sha256": "eeab20310b931d6fcf5bfff6411658fc2a8778977d1f55476a366e500d3ce865",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/inline_file_test.go",
+        "relativePath": "internal/migrationintent/inline_file_test.go",
+        "bytes": 6210,
+        "sha256": "73943efd736b68a2d6c0d2ba1f9cc54528945fd8a8470a750a05c63ca2e26480",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/inline_file.go",
+        "relativePath": "internal/migrationintent/inline_file.go",
+        "bytes": 5536,
+        "sha256": "31072f04507163e06277893a7fe893ed51b81a3fef9696fac903c2b813fb00c3",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/numbers_test.go",
+        "relativePath": "internal/migrationintent/numbers_test.go",
+        "bytes": 615,
+        "sha256": "5443619e63e8ac86f9638dfdc5c91859d24f2a76b06f9f5542b82a7922f2fd14",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/numbers.go",
+        "relativePath": "internal/migrationintent/numbers.go",
+        "bytes": 1569,
+        "sha256": "825cf4c7b06f03a6e8738f7a9ef2e3afc6e52c2a1c7748809212b01aa2846ea7",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/property_update.go",
+        "relativePath": "internal/migrationintent/property_update.go",
+        "bytes": 6163,
+        "sha256": "987a645f0694fe1181ade0258283f4fcfca2493db686e2f8430ed13f7b9d57e3",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/store_test.go",
+        "relativePath": "internal/migrationintent/store_test.go",
+        "bytes": 8704,
+        "sha256": "364981062bac5c8e8ec9367cad80ea751c9dd997b262a94f82d33c559d90863e",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/store.go",
+        "relativePath": "internal/migrationintent/store.go",
+        "bytes": 14014,
+        "sha256": "5bfecfd33940b932907f6208398009bfd1ba90e597402c84467187384e4dda15",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/structural_activation_test.go",
+        "relativePath": "internal/migrationintent/structural_activation_test.go",
+        "bytes": 13041,
+        "sha256": "19611c740c4ffa94c063084923596baf0787c70db7e69b1d5a4139cb6f877be9",
+        "mode": 420
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/structural_activation.go",
+        "relativePath": "internal/migrationintent/structural_activation.go",
+        "bytes": 10078,
+        "sha256": "992f2cc9f6744eacf2e40f361beb5b990eba24bc79858d3ef908528e01c07449",
+        "mode": 420
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/payloads/handler.go",
+        "relativePath": "internal/payloads/handler.go",
+        "bytes": 9471,
+        "sha256": "04bb6b8ba0e10f10a916cab484458fb7d113a86620cadc2d2276bc2301dc8f1c",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/payloads/payloads.go",
+        "relativePath": "internal/payloads/payloads.go",
+        "bytes": 6638,
+        "sha256": "b80378e129dc93b2d66c76b5433a369f931eaba48a9d037d54af723f7dffa5c0",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/payloads/row.go",
+        "relativePath": "internal/payloads/row.go",
+        "bytes": 3747,
+        "sha256": "64f50750de96cb4099c3db5564487ad82f391a13e85bae0b6a25631d25970337",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/payloads/seal.go",
+        "relativePath": "internal/payloads/seal.go",
+        "bytes": 5203,
+        "sha256": "6f27e764b6694b3865d2e4a03b650f5e5c0b838630fdfb51757654a3c7732ab7",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/schema/dataset.go",
+        "relativePath": "internal/schema/dataset.go",
+        "bytes": 17370,
+        "sha256": "b465bd938ed06a556ccd50d039fc59626d21c1291e4681781be03a8d791e8f1b",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/schema/decl.go",
+        "relativePath": "internal/schema/decl.go",
+        "bytes": 5877,
+        "sha256": "696350d4baca14a2b2921b2e18f8178795aa9811ae4bb0bc0b2d6994dca5c8f9",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/schema/index.go",
+        "relativePath": "internal/schema/index.go",
+        "bytes": 5027,
+        "sha256": "734293e3a2df73a412ee2a6c3b852aa8cbd6df1b2266fed137b16af268e27d86",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/schema/schema.go",
+        "relativePath": "internal/schema/schema.go",
+        "bytes": 10069,
+        "sha256": "9e2fa0ef33a5deb89c7819854adb0a36f47bdfdebf77fc29101404471acc454a",
+        "mode": 384
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/structural_editor_projection.go",
+        "relativePath": "internal/crdt/structural_editor_projection.go",
+        "bytes": 8457,
+        "sha256": "aa8d2037b2a2131978416440e950f38dafd50c806c8a81f98b47a3c3cb49bd37",
+        "mode": 420
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/structural_editor_projection_replay.go",
+        "relativePath": "internal/crdt/structural_editor_projection_replay.go",
+        "bytes": 7339,
+        "sha256": "5f8a68d292ab19ea930a7e5820ac235eebb465dc82e37e04d08f82cf61f57bf0",
+        "mode": 420
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/structural_editor_group.go",
+        "relativePath": "internal/migrationintent/structural_editor_group.go",
+        "bytes": 12383,
+        "sha256": "82bb2a1ef60e2f6789838ee8ca180528728072180c8a039b25fa5ba453b2c2e6",
+        "mode": 420
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/structural_editor_group_test.go",
+        "relativePath": "internal/migrationintent/structural_editor_group_test.go",
+        "bytes": 26936,
+        "sha256": "07ecb20d8c95974bb32b4091377a32ab12a7cc76266c5507350ff1acc5e6fb15",
+        "mode": 420
+      },
+      {
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/rendition.go",
+        "relativePath": "internal/migrationintent/rendition.go",
+        "bytes": 15621,
+        "sha256": "49dc75deb3b864670f26f698fb5ba10d73d244b9ae2a934a1f07b65332fd0e45",
+        "mode": 384
+      }
+    ],
+    "moduleMapping": {
+      "view": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/module-cache-view",
+      "physicalSource": "/root/go/pkg/mod",
+      "receipt": {
+        "gitBlob": "eff48384bfada5aadbcac77f17aaac0907a7cbba",
+        "bytes": 4924,
+        "sha256": "e87a49e07f4f0304bb8fe19f53e42885ec7883f5f873b66d70571505a8a5e6d7"
+      },
+      "nanosecondFieldsNotRoundtripped": true
+    }
+  },
+  "activeSDKSourceProvenance": [
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/anyencx/anyencx.go",
+      "relativePath": "internal/anyencx/anyencx.go",
+      "bytes": 1426,
+      "sha256": "ce50ac80125c6113c36cde8c73eec083a876901797990cc0243f179866d9fd88",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 1426,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/anyencx/anyencx.go",
+        "relativePath": "internal/anyencx/anyencx.go",
+        "sha256": "ce50ac80125c6113c36cde8c73eec083a876901797990cc0243f179866d9fd88",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/bookmarkcreate/frame.go",
+      "relativePath": "internal/bookmarkcreate/frame.go",
+      "bytes": 7359,
+      "sha256": "d28dee6d85e232333b5924e97d1f72455103e452d683bb17b4efca6222c6ae81",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 7359,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/bookmarkcreate/frame.go",
+        "relativePath": "internal/bookmarkcreate/frame.go",
+        "sha256": "d28dee6d85e232333b5924e97d1f72455103e452d683bb17b4efca6222c6ae81",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/apply.go",
+      "relativePath": "internal/crdt/apply.go",
+      "bytes": 18208,
+      "sha256": "7384c1ae73e0016b01b4e74e430f7092a30b4a07249edb97f873e39c885363f3",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 18208,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/apply.go",
+        "relativePath": "internal/crdt/apply.go",
+        "sha256": "7384c1ae73e0016b01b4e74e430f7092a30b4a07249edb97f873e39c885363f3",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/applyseq.go",
+      "relativePath": "internal/crdt/applyseq.go",
+      "bytes": 3335,
+      "sha256": "b1d59e38b4ea3deafd45b3d20707d07f520edba940d88a42616f4c834726f5fd",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 3335,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/applyseq.go",
+        "relativePath": "internal/crdt/applyseq.go",
+        "sha256": "b1d59e38b4ea3deafd45b3d20707d07f520edba940d88a42616f4c834726f5fd",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/controller_copy.go",
+      "relativePath": "internal/crdt/controller_copy.go",
+      "bytes": 1298,
+      "sha256": "f0bd81ccb6d96728955240b4c08194e2b2ef53ff94986c46adb6dbf75a5372f6",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 1298,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/controller_copy.go",
+        "relativePath": "internal/crdt/controller_copy.go",
+        "sha256": "f0bd81ccb6d96728955240b4c08194e2b2ef53ff94986c46adb6dbf75a5372f6",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/controller.go",
+      "relativePath": "internal/crdt/controller.go",
+      "bytes": 78938,
+      "sha256": "db36be69bbeb90e1aabf3ba54df9367aa35d15d0fa24493aa303a98847037363",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 78938,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/controller.go",
+        "relativePath": "internal/crdt/controller.go",
+        "sha256": "db36be69bbeb90e1aabf3ba54df9367aa35d15d0fa24493aa303a98847037363",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/doc.go",
+      "relativePath": "internal/crdt/doc.go",
+      "bytes": 301,
+      "sha256": "cf9bd2b4b6cb32ba5130e0cbc3adc19a14460339c295e410249cf64df37f289e",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 301,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/doc.go",
+        "relativePath": "internal/crdt/doc.go",
+        "sha256": "cf9bd2b4b6cb32ba5130e0cbc3adc19a14460339c295e410249cf64df37f289e",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/handler.go",
+      "relativePath": "internal/crdt/handler.go",
+      "bytes": 15183,
+      "sha256": "1165b764a56d61df9999a0182385493af56145664bd9b7d45bc020a19e0a675a",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 15183,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/handler.go",
+        "relativePath": "internal/crdt/handler.go",
+        "sha256": "1165b764a56d61df9999a0182385493af56145664bd9b7d45bc020a19e0a675a",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/idderive.go",
+      "relativePath": "internal/crdt/idderive.go",
+      "bytes": 729,
+      "sha256": "aa077941cdfa8d59d8f2bf46777a953286dff09dae85540ed702dfe445f8727c",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 729,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/idderive.go",
+        "relativePath": "internal/crdt/idderive.go",
+        "sha256": "aa077941cdfa8d59d8f2bf46777a953286dff09dae85540ed702dfe445f8727c",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/localguard.go",
+      "relativePath": "internal/crdt/localguard.go",
+      "bytes": 5481,
+      "sha256": "3a2b10c4c63d673c446d12c9cc6cb478a93fe56e69a785da6775e4a0f404c8b4",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 5481,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/localguard.go",
+        "relativePath": "internal/crdt/localguard.go",
+        "sha256": "3a2b10c4c63d673c446d12c9cc6cb478a93fe56e69a785da6775e4a0f404c8b4",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/meta.go",
+      "relativePath": "internal/crdt/meta.go",
+      "bytes": 22971,
+      "sha256": "edc5288b18925437cf20ee9b2e7d074451ece4eade012f1becf47c4955bc8d3f",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 22971,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/meta.go",
+        "relativePath": "internal/crdt/meta.go",
+        "sha256": "edc5288b18925437cf20ee9b2e7d074451ece4eade012f1becf47c4955bc8d3f",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/objectprecondition.go",
+      "relativePath": "internal/crdt/objectprecondition.go",
+      "bytes": 1033,
+      "sha256": "c428721ee14eb4fcc6beef49f5717d0b7c57caac833cd8ac90d1145c7544e730",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 1033,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/objectprecondition.go",
+        "relativePath": "internal/crdt/objectprecondition.go",
+        "sha256": "c428721ee14eb4fcc6beef49f5717d0b7c57caac833cd8ac90d1145c7544e730",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/op.go",
+      "relativePath": "internal/crdt/op.go",
+      "bytes": 10245,
+      "sha256": "fd12a85594b8698c33123d8638341802b9268d6ef8737ae6fd6cc2b13a1524ed",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 10245,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/op.go",
+        "relativePath": "internal/crdt/op.go",
+        "sha256": "fd12a85594b8698c33123d8638341802b9268d6ef8737ae6fd6cc2b13a1524ed",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/precondition.go",
+      "relativePath": "internal/crdt/precondition.go",
+      "bytes": 2268,
+      "sha256": "b640a45c318a8002cda3e08eaee8abc4f02cfce908b2f595cb8cb3331beed96d",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 2268,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/precondition.go",
+        "relativePath": "internal/crdt/precondition.go",
+        "sha256": "b640a45c318a8002cda3e08eaee8abc4f02cfce908b2f595cb8cb3331beed96d",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/readtracking.go",
+      "relativePath": "internal/crdt/readtracking.go",
+      "bytes": 5842,
+      "sha256": "f673c73aa87f8921732a00c340c931fccb86eab27bbc08b07ea9fec835f3292e",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 5842,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/readtracking.go",
+        "relativePath": "internal/crdt/readtracking.go",
+        "sha256": "f673c73aa87f8921732a00c340c931fccb86eab27bbc08b07ea9fec835f3292e",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/reindex.go",
+      "relativePath": "internal/crdt/reindex.go",
+      "bytes": 10309,
+      "sha256": "008b3b9ae3d032db07acfb60083339a618fe1c825492e2a8f28876120405ec84",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 10309,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/reindex.go",
+        "relativePath": "internal/crdt/reindex.go",
+        "sha256": "008b3b9ae3d032db07acfb60083339a618fe1c825492e2a8f28876120405ec84",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/schemahandler.go",
+      "relativePath": "internal/crdt/schemahandler.go",
+      "bytes": 20897,
+      "sha256": "5689947d8b918cf40cb68addd01731f4ee366de4ec3d00c7953bde6cd8863210",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 20897,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/schemahandler.go",
+        "relativePath": "internal/crdt/schemahandler.go",
+        "sha256": "5689947d8b918cf40cb68addd01731f4ee366de4ec3d00c7953bde6cd8863210",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/structural_activation_replay.go",
+      "relativePath": "internal/crdt/structural_activation_replay.go",
+      "bytes": 10116,
+      "sha256": "4fe0d902922de123e2176eee3eea3134565e6418de3934e9eca88384139f7707",
+      "mode": 420,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 10116,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/structural_activation_replay.go",
+        "relativePath": "internal/crdt/structural_activation_replay.go",
+        "sha256": "4fe0d902922de123e2176eee3eea3134565e6418de3934e9eca88384139f7707",
+        "sourceMode": 420
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/structural_legacy_replay.go",
+      "relativePath": "internal/crdt/structural_legacy_replay.go",
+      "bytes": 10607,
+      "sha256": "cc9c78c577a7761396a71fc6e2111682c6cdcacc13e9550d3823c7fdcd3adde9",
+      "mode": 420,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 10607,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/structural_legacy_replay.go",
+        "relativePath": "internal/crdt/structural_legacy_replay.go",
+        "sha256": "cc9c78c577a7761396a71fc6e2111682c6cdcacc13e9550d3823c7fdcd3adde9",
+        "sourceMode": 420
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/structural_legacy_snapshot.go",
+      "relativePath": "internal/crdt/structural_legacy_snapshot.go",
+      "bytes": 12867,
+      "sha256": "32e500cd9c88931c2721ed41a8ce9a7db7a7ce79563f5ed2e7f3a8bf2fc738ed",
+      "mode": 420,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 12867,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/structural_legacy_snapshot.go",
+        "relativePath": "internal/crdt/structural_legacy_snapshot.go",
+        "sha256": "32e500cd9c88931c2721ed41a8ce9a7db7a7ce79563f5ed2e7f3a8bf2fc738ed",
+        "sourceMode": 420
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/structural_projection.go",
+      "relativePath": "internal/crdt/structural_projection.go",
+      "bytes": 22387,
+      "sha256": "9dfc58ecc6c31b0a2fc205ee2998684b0cb27f193f13fe00ca17729b46853e16",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 22387,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/structural_projection.go",
+        "relativePath": "internal/crdt/structural_projection.go",
+        "sha256": "9dfc58ecc6c31b0a2fc205ee2998684b0cb27f193f13fe00ca17729b46853e16",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/traces.go",
+      "relativePath": "internal/crdt/traces.go",
+      "bytes": 2883,
+      "sha256": "2afcc6fc4e91f73d8a071c01338d8af3d1568c205a72e1abf56e68329bf8a62a",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 2883,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/traces.go",
+        "relativePath": "internal/crdt/traces.go",
+        "sha256": "2afcc6fc4e91f73d8a071c01338d8af3d1568c205a72e1abf56e68329bf8a62a",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/validate.go",
+      "relativePath": "internal/crdt/validate.go",
+      "bytes": 3146,
+      "sha256": "6748b4acd21249c10c0eef0c208ca46e3c7ad3ab29fd3b58c8d43a77df0ea989",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 3146,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/validate.go",
+        "relativePath": "internal/crdt/validate.go",
+        "sha256": "6748b4acd21249c10c0eef0c208ca46e3c7ad3ab29fd3b58c8d43a77df0ea989",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/version.go",
+      "relativePath": "internal/crdt/version.go",
+      "bytes": 3569,
+      "sha256": "715882bcd7cc836084f8f6d3b965163f392d9d37f1fe8eece68e4b6861e8e92c",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 3569,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/version.go",
+        "relativePath": "internal/crdt/version.go",
+        "sha256": "715882bcd7cc836084f8f6d3b965163f392d9d37f1fe8eece68e4b6861e8e92c",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/versions.go",
+      "relativePath": "internal/crdt/versions.go",
+      "bytes": 13130,
+      "sha256": "56005a96fba33c821458e797528704db96f2c5d40fa8cd640b3921162453a033",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 13130,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/versions.go",
+        "relativePath": "internal/crdt/versions.go",
+        "sha256": "56005a96fba33c821458e797528704db96f2c5d40fa8cd640b3921162453a033",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/definition.go",
+      "relativePath": "internal/migrationintent/definition.go",
+      "bytes": 6093,
+      "sha256": "87112c1c3371466acdcb525b341e78237a337a37c0a199a6d82dcc026faa41fb",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 6093,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/definition.go",
+        "relativePath": "internal/migrationintent/definition.go",
+        "sha256": "87112c1c3371466acdcb525b341e78237a337a37c0a199a6d82dcc026faa41fb",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/file_payload.go",
+      "relativePath": "internal/migrationintent/file_payload.go",
+      "bytes": 1016,
+      "sha256": "23b611a4a407a9b2fb0db3a2056580881d386a01f2131f072bb60561d11770af",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 1016,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/file_payload.go",
+        "relativePath": "internal/migrationintent/file_payload.go",
+        "sha256": "23b611a4a407a9b2fb0db3a2056580881d386a01f2131f072bb60561d11770af",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/file.go",
+      "relativePath": "internal/migrationintent/file.go",
+      "bytes": 8001,
+      "sha256": "da86fe4aff406aac7d9bbe9ab773e2ca4e618c0a1a2eca3963b4db444e87c964",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 8001,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/file.go",
+        "relativePath": "internal/migrationintent/file.go",
+        "sha256": "da86fe4aff406aac7d9bbe9ab773e2ca4e618c0a1a2eca3963b4db444e87c964",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/immutable_record_test.go",
+      "relativePath": "internal/migrationintent/immutable_record_test.go",
+      "bytes": 2169,
+      "sha256": "eeab20310b931d6fcf5bfff6411658fc2a8778977d1f55476a366e500d3ce865",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 2169,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/immutable_record_test.go",
+        "relativePath": "internal/migrationintent/immutable_record_test.go",
+        "sha256": "eeab20310b931d6fcf5bfff6411658fc2a8778977d1f55476a366e500d3ce865",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/inline_file_test.go",
+      "relativePath": "internal/migrationintent/inline_file_test.go",
+      "bytes": 6210,
+      "sha256": "73943efd736b68a2d6c0d2ba1f9cc54528945fd8a8470a750a05c63ca2e26480",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 6210,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/inline_file_test.go",
+        "relativePath": "internal/migrationintent/inline_file_test.go",
+        "sha256": "73943efd736b68a2d6c0d2ba1f9cc54528945fd8a8470a750a05c63ca2e26480",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/inline_file.go",
+      "relativePath": "internal/migrationintent/inline_file.go",
+      "bytes": 5536,
+      "sha256": "31072f04507163e06277893a7fe893ed51b81a3fef9696fac903c2b813fb00c3",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 5536,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/inline_file.go",
+        "relativePath": "internal/migrationintent/inline_file.go",
+        "sha256": "31072f04507163e06277893a7fe893ed51b81a3fef9696fac903c2b813fb00c3",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/numbers_test.go",
+      "relativePath": "internal/migrationintent/numbers_test.go",
+      "bytes": 615,
+      "sha256": "5443619e63e8ac86f9638dfdc5c91859d24f2a76b06f9f5542b82a7922f2fd14",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 615,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/numbers_test.go",
+        "relativePath": "internal/migrationintent/numbers_test.go",
+        "sha256": "5443619e63e8ac86f9638dfdc5c91859d24f2a76b06f9f5542b82a7922f2fd14",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/numbers.go",
+      "relativePath": "internal/migrationintent/numbers.go",
+      "bytes": 1569,
+      "sha256": "825cf4c7b06f03a6e8738f7a9ef2e3afc6e52c2a1c7748809212b01aa2846ea7",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 1569,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/numbers.go",
+        "relativePath": "internal/migrationintent/numbers.go",
+        "sha256": "825cf4c7b06f03a6e8738f7a9ef2e3afc6e52c2a1c7748809212b01aa2846ea7",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/property_update.go",
+      "relativePath": "internal/migrationintent/property_update.go",
+      "bytes": 6163,
+      "sha256": "987a645f0694fe1181ade0258283f4fcfca2493db686e2f8430ed13f7b9d57e3",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 6163,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/property_update.go",
+        "relativePath": "internal/migrationintent/property_update.go",
+        "sha256": "987a645f0694fe1181ade0258283f4fcfca2493db686e2f8430ed13f7b9d57e3",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/store_test.go",
+      "relativePath": "internal/migrationintent/store_test.go",
+      "bytes": 8704,
+      "sha256": "364981062bac5c8e8ec9367cad80ea751c9dd997b262a94f82d33c559d90863e",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 8704,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/store_test.go",
+        "relativePath": "internal/migrationintent/store_test.go",
+        "sha256": "364981062bac5c8e8ec9367cad80ea751c9dd997b262a94f82d33c559d90863e",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/store.go",
+      "relativePath": "internal/migrationintent/store.go",
+      "bytes": 14014,
+      "sha256": "5bfecfd33940b932907f6208398009bfd1ba90e597402c84467187384e4dda15",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 14014,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/store.go",
+        "relativePath": "internal/migrationintent/store.go",
+        "sha256": "5bfecfd33940b932907f6208398009bfd1ba90e597402c84467187384e4dda15",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/structural_activation_test.go",
+      "relativePath": "internal/migrationintent/structural_activation_test.go",
+      "bytes": 13041,
+      "sha256": "19611c740c4ffa94c063084923596baf0787c70db7e69b1d5a4139cb6f877be9",
+      "mode": 420,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 13041,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/structural_activation_test.go",
+        "relativePath": "internal/migrationintent/structural_activation_test.go",
+        "sha256": "19611c740c4ffa94c063084923596baf0787c70db7e69b1d5a4139cb6f877be9",
+        "sourceMode": 420
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/structural_activation.go",
+      "relativePath": "internal/migrationintent/structural_activation.go",
+      "bytes": 10078,
+      "sha256": "992f2cc9f6744eacf2e40f361beb5b990eba24bc79858d3ef908528e01c07449",
+      "mode": 420,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 10078,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/structural_activation.go",
+        "relativePath": "internal/migrationintent/structural_activation.go",
+        "sha256": "992f2cc9f6744eacf2e40f361beb5b990eba24bc79858d3ef908528e01c07449",
+        "sourceMode": 420
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/payloads/handler.go",
+      "relativePath": "internal/payloads/handler.go",
+      "bytes": 9471,
+      "sha256": "04bb6b8ba0e10f10a916cab484458fb7d113a86620cadc2d2276bc2301dc8f1c",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 9471,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/payloads/handler.go",
+        "relativePath": "internal/payloads/handler.go",
+        "sha256": "04bb6b8ba0e10f10a916cab484458fb7d113a86620cadc2d2276bc2301dc8f1c",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/payloads/payloads.go",
+      "relativePath": "internal/payloads/payloads.go",
+      "bytes": 6638,
+      "sha256": "b80378e129dc93b2d66c76b5433a369f931eaba48a9d037d54af723f7dffa5c0",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 6638,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/payloads/payloads.go",
+        "relativePath": "internal/payloads/payloads.go",
+        "sha256": "b80378e129dc93b2d66c76b5433a369f931eaba48a9d037d54af723f7dffa5c0",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/payloads/row.go",
+      "relativePath": "internal/payloads/row.go",
+      "bytes": 3747,
+      "sha256": "64f50750de96cb4099c3db5564487ad82f391a13e85bae0b6a25631d25970337",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 3747,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/payloads/row.go",
+        "relativePath": "internal/payloads/row.go",
+        "sha256": "64f50750de96cb4099c3db5564487ad82f391a13e85bae0b6a25631d25970337",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/payloads/seal.go",
+      "relativePath": "internal/payloads/seal.go",
+      "bytes": 5203,
+      "sha256": "6f27e764b6694b3865d2e4a03b650f5e5c0b838630fdfb51757654a3c7732ab7",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 5203,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/payloads/seal.go",
+        "relativePath": "internal/payloads/seal.go",
+        "sha256": "6f27e764b6694b3865d2e4a03b650f5e5c0b838630fdfb51757654a3c7732ab7",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/schema/dataset.go",
+      "relativePath": "internal/schema/dataset.go",
+      "bytes": 17370,
+      "sha256": "b465bd938ed06a556ccd50d039fc59626d21c1291e4681781be03a8d791e8f1b",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 17370,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/schema/dataset.go",
+        "relativePath": "internal/schema/dataset.go",
+        "sha256": "b465bd938ed06a556ccd50d039fc59626d21c1291e4681781be03a8d791e8f1b",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/schema/decl.go",
+      "relativePath": "internal/schema/decl.go",
+      "bytes": 5877,
+      "sha256": "696350d4baca14a2b2921b2e18f8178795aa9811ae4bb0bc0b2d6994dca5c8f9",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 5877,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/schema/decl.go",
+        "relativePath": "internal/schema/decl.go",
+        "sha256": "696350d4baca14a2b2921b2e18f8178795aa9811ae4bb0bc0b2d6994dca5c8f9",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/schema/index.go",
+      "relativePath": "internal/schema/index.go",
+      "bytes": 5027,
+      "sha256": "734293e3a2df73a412ee2a6c3b852aa8cbd6df1b2266fed137b16af268e27d86",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 5027,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/schema/index.go",
+        "relativePath": "internal/schema/index.go",
+        "sha256": "734293e3a2df73a412ee2a6c3b852aa8cbd6df1b2266fed137b16af268e27d86",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/schema/schema.go",
+      "relativePath": "internal/schema/schema.go",
+      "bytes": 10069,
+      "sha256": "9e2fa0ef33a5deb89c7819854adb0a36f47bdfdebf77fc29101404471acc454a",
+      "mode": 384,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 10069,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/schema/schema.go",
+        "relativePath": "internal/schema/schema.go",
+        "sha256": "9e2fa0ef33a5deb89c7819854adb0a36f47bdfdebf77fc29101404471acc454a",
+        "sourceMode": 384
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/structural_editor_projection.go",
+      "relativePath": "internal/crdt/structural_editor_projection.go",
+      "bytes": 8457,
+      "sha256": "aa8d2037b2a2131978416440e950f38dafd50c806c8a81f98b47a3c3cb49bd37",
+      "mode": 420,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 8457,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/structural_editor_projection.go",
+        "relativePath": "internal/crdt/structural_editor_projection.go",
+        "sha256": "aa8d2037b2a2131978416440e950f38dafd50c806c8a81f98b47a3c3cb49bd37",
+        "sourceMode": 420
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/crdt/structural_editor_projection_replay.go",
+      "relativePath": "internal/crdt/structural_editor_projection_replay.go",
+      "bytes": 7339,
+      "sha256": "5f8a68d292ab19ea930a7e5820ac235eebb465dc82e37e04d08f82cf61f57bf0",
+      "mode": 420,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 7339,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/structural_editor_projection_replay.go",
+        "relativePath": "internal/crdt/structural_editor_projection_replay.go",
+        "sha256": "5f8a68d292ab19ea930a7e5820ac235eebb465dc82e37e04d08f82cf61f57bf0",
+        "sourceMode": 420
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/structural_editor_group.go",
+      "relativePath": "internal/migrationintent/structural_editor_group.go",
+      "bytes": 12383,
+      "sha256": "82bb2a1ef60e2f6789838ee8ca180528728072180c8a039b25fa5ba453b2c2e6",
+      "mode": 420,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 12383,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/structural_editor_group.go",
+        "relativePath": "internal/migrationintent/structural_editor_group.go",
+        "sha256": "82bb2a1ef60e2f6789838ee8ca180528728072180c8a039b25fa5ba453b2c2e6",
+        "sourceMode": 420
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/structural_editor_group_test.go",
+      "relativePath": "internal/migrationintent/structural_editor_group_test.go",
+      "bytes": 26936,
+      "sha256": "07ecb20d8c95974bb32b4091377a32ab12a7cc76266c5507350ff1acc5e6fb15",
+      "mode": 420,
+      "source": "qualified-current-copy-of-original-SDK827",
+      "original": {
+        "allowAccessTimeChange": false,
+        "bytes": 26936,
+        "mode": 384,
+        "origin": "SDK827",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/structural_editor_group_test.go",
+        "relativePath": "internal/migrationintent/structural_editor_group_test.go",
+        "sha256": "07ecb20d8c95974bb32b4091377a32ab12a7cc76266c5507350ff1acc5e6fb15",
+        "sourceMode": 420
+      }
+    },
+    {
+      "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1/candidate/internal/migrationintent/rendition.go",
+      "relativePath": "internal/migrationintent/rendition.go",
+      "bytes": 15621,
+      "sha256": "49dc75deb3b864670f26f698fb5ba10d73d244b9ae2a934a1f07b65332fd0e45",
+      "mode": 384,
+      "source": "supplied-whole-current-source",
+      "gitBlob": "8d51ba18050cad598eb7d2a280f323248f36d8ad",
+      "packetPath": "candidate/internal/migrationintent/rendition.go"
+    }
+  ],
+  "sourceBoundary": "Only received exact current592-record stream and retained source/model/map/selection/qualification bodies were used. No source/query/compiler/host or test action; old827 remains historical and current838 metadata does not by itself admit inputs/runtime."
+}

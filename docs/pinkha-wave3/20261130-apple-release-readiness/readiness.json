@@ -1,0 +1,996 @@
+{
+  "schema": "pinkha-current-apple-release-readiness-20261130-v1",
+  "status": "OBSERVATIONS_COMPLETE_RELEASE_BLOCKED",
+  "sourceCommit": "4ca92928403e3da34d5d4ca62aed31ab4b767396",
+  "activeAppCommit": "aa1d3d6352d8f9edfbdc062b3410bd29f3910968",
+  "exactSameSigningTrees": [
+    {
+      "path": "Config",
+      "tree": "052da102c4cf801bf29c548129b222bda1b1b2e4",
+      "activeTree": "052da102c4cf801bf29c548129b222bda1b1b2e4"
+    },
+    {
+      "path": "Distribution",
+      "tree": "f5c1c8cf91690251977a9e027c5f61d268549d97",
+      "activeTree": "f5c1c8cf91690251977a9e027c5f61d268549d97"
+    },
+    {
+      "path": "Anytype.xcodeproj",
+      "tree": "622e97de4613de650272c8b996fa7a075862fe8b",
+      "activeTree": "622e97de4613de650272c8b996fa7a075862fe8b"
+    }
+  ],
+  "currentSources": [
+    {
+      "path": "Config/Signing/AnytypeNotificationOwner.entitlements",
+      "bytes": 303,
+      "sha256": "f5a6f397b053dc4dc1b11e9b7792dfbd1c06295018226dd84d66289a7f48999e",
+      "gitBlob": "38f816fc9e965ed46ab5bb69f9c2728fb110554f"
+    },
+    {
+      "path": "Config/Signing/AnytypeOwner.entitlements",
+      "bytes": 703,
+      "sha256": "4a0e75a96f6766ed4a7fc0a52a5ad956fd279b09027938633901caca40e47b68",
+      "gitBlob": "366ef8e1cd1263622a1fc0233524ba58120a4c80"
+    },
+    {
+      "path": "Config/Signing/AnytypeShareOwner.entitlements",
+      "bytes": 303,
+      "sha256": "f5a6f397b053dc4dc1b11e9b7792dfbd1c06295018226dd84d66289a7f48999e",
+      "gitBlob": "38f816fc9e965ed46ab5bb69f9c2728fb110554f"
+    },
+    {
+      "path": "Config/Signing/MiniAppsOwner.xcconfig",
+      "bytes": 561,
+      "sha256": "52665954fca1f36a8f181a9ab2a50964eed2692198db6375c43bafcd8c2ff36a",
+      "gitBlob": "7a34b19238d7581e8fc157e5a1d61f6c4642b130"
+    },
+    {
+      "path": "Distribution/ExportOptions.plist",
+      "bytes": 279,
+      "sha256": "4af09b7aa1aa96887524b2a983e5f57377f7e1b25c03182d86c5e3b43b2563df",
+      "gitBlob": "b8650f1a916667d00c038a744e075344850d8161"
+    },
+    {
+      "path": "Anytype.xcodeproj/project.pbxproj",
+      "bytes": 164411,
+      "sha256": "25b450e6ad52bd5c32b1a6c592ca2fa14bd7024ec7e98fcddcc077657e073943",
+      "gitBlob": "948536b8f2dc5544f43ca99035c501f906809dce"
+    }
+  ],
+  "ownerDecisionCheck": {
+    "sources": {
+      "1220828323139535": {
+        "name": "[MINIAPPS-BRIDGE-06] אינטגרציה, חתימה משותפת ובדיקות Apple ממוקדות",
+        "modifiedAt": "2026-11-29T06:06:43.983Z",
+        "returnedComments": 40,
+        "latestComment": {
+          "gid": "1220972106233858",
+          "createdAt": "2026-11-29T06:06:43.983Z"
+        },
+        "newOwnerFinalBundleDecisionFound": false,
+        "newOwnerMulticastPortalDecisionFound": false
+      },
+      "1220709808645143": {
+        "name": "F — Apple build, קבלה מקצה לקצה ודוח מסירה",
+        "modifiedAt": "2026-11-29T23:51:41.851Z",
+        "returnedComments": 50,
+        "latestComment": {
+          "gid": "1221001744782858",
+          "createdAt": "2026-11-29T23:51:41.851Z"
+        },
+        "newOwnerFinalBundleDecisionFound": false,
+        "newOwnerMulticastPortalDecisionFound": false
+      },
+      "1220972745449584": {
+        "name": "[W3][HQ-51 המשך 29.11] אינטגרציה, קבלה ו־TestFlight — יומן המשך",
+        "modifiedAt": "2026-11-30T01:02:49.391Z",
+        "returnedComments": 50,
+        "latestComment": {
+          "gid": "1221011232985802",
+          "createdAt": "2026-11-30T01:02:49.390Z"
+        },
+        "newOwnerFinalBundleDecisionFound": false,
+        "newOwnerMulticastPortalDecisionFound": false
+      }
+    },
+    "authoritativeLatestSigningStory": "1220972106233858",
+    "authoritativeLatestSigningStoryAt": "2026-11-29T06:06:43.983Z",
+    "storyWasNotTask": true,
+    "ownerFinalBundleChoice": "UNCONFIRMED",
+    "multicastPortalState": "UNKNOWN",
+    "noNewDecision": true,
+    "emailSearchNotRepeated": true,
+    "browserNotUsed": true
+  },
+  "app": {
+    "attributes": {
+      "bundleId": "io.anytype.app.NA6HPWARQ2",
+      "name": "Pinkha Notes",
+      "primaryLocale": "en-US",
+      "sku": "pinkha-ios"
+    },
+    "id": "6839398256",
+    "type": "apps"
+  },
+  "builds": {
+    "complete": true,
+    "items": [],
+    "pagingTotal": 0
+  },
+  "mainProfile": {
+    "attributes": {
+      "expirationDate": "2027-09-07T07:25:00.000+00:00",
+      "name": "iTorah Integration App Store Pinkha Main 20261126 4ce34f33",
+      "profileState": "ACTIVE",
+      "profileType": "IOS_APP_STORE",
+      "uuid": "0a466cdf-7a7e-4153-a179-f4ee2f61385d"
+    },
+    "candidateApplicationIdentifierMatches": true,
+    "certificateSHA256": [
+      "5aefaf80b344410af7da85678fcb19de9a4be6885a846644df974b1ee38eba4b"
+    ],
+    "cmsBytes": 12959,
+    "cmsDecodeExit": 0,
+    "cmsSHA256": "5a10c348ff0cde6927f5f9ca0bca419422a63e45fe3e1d6fa5819da8bbae4b55",
+    "decoded": {
+      "Entitlements": {
+        "application-identifier": "NA6HPWARQ2.io.anytype.app.NA6HPWARQ2",
+        "aps-environment": "production",
+        "beta-reports-active": true,
+        "com.apple.developer.associated-domains": "*",
+        "com.apple.developer.team-identifier": "NA6HPWARQ2",
+        "com.apple.developer.usernotifications.communication": true,
+        "com.apple.security.application-groups": [
+          "group.io.anytype.app.NA6HPWARQ2",
+          "group.com.itorah.shared"
+        ],
+        "get-task-allow": false,
+        "keychain-access-groups": [
+          "NA6HPWARQ2.*",
+          "com.apple.token"
+        ]
+      },
+      "ExpirationDate": "2027-09-07 07:25:00",
+      "Name": "iTorah Integration App Store Pinkha Main 20261126 4ce34f33",
+      "TeamIdentifier": [
+        "NA6HPWARQ2"
+      ],
+      "UUID": "0a466cdf-7a7e-4153-a179-f4ee2f61385d"
+    },
+    "id": "9RF3H8H69R",
+    "isDistribution": true,
+    "requiredMulticastGranted": false,
+    "type": "profiles"
+  },
+  "extensionProfiles": [
+    {
+      "attributes": {
+        "expirationDate": "2027-09-07T07:25:00.000+00:00",
+        "name": "iTorah Integration App Store Pinkha Share 20261126 4ce34f33",
+        "profileState": "ACTIVE",
+        "profileType": "IOS_APP_STORE",
+        "uuid": "87260b2c-e4a1-4282-b22f-05a21bed7b07"
+      },
+      "bundleIdentifier": "io.anytype.app.NA6HPWARQ2.AnytypeShareExtension",
+      "certificateSHA1": [
+        "644940FCF25D1730DBD1BF7596AEBA7229E2B8FD"
+      ],
+      "certificateSHA256": [
+        "5aefaf80b344410af7da85678fcb19de9a4be6885a846644df974b1ee38eba4b"
+      ],
+      "cmsBytes": 12573,
+      "cmsDecodeExit": 0,
+      "cmsSHA256": "61e5be554263a7440d1bf7e4d2ed11b3eb8ba4858c312f103ad6662eef976e22",
+      "decoded": {
+        "Entitlements": {
+          "application-identifier": "NA6HPWARQ2.io.anytype.app.NA6HPWARQ2.AnytypeShareExtension",
+          "beta-reports-active": true,
+          "com.apple.developer.team-identifier": "NA6HPWARQ2",
+          "com.apple.security.application-groups": [
+            "group.io.anytype.app.NA6HPWARQ2"
+          ],
+          "get-task-allow": false,
+          "keychain-access-groups": [
+            "NA6HPWARQ2.*",
+            "com.apple.token"
+          ]
+        },
+        "ExpirationDate": "2027-09-07 07:25:00",
+        "Name": "iTorah Integration App Store Pinkha Share 20261126 4ce34f33",
+        "TeamIdentifier": [
+          "NA6HPWARQ2"
+        ],
+        "UUID": "87260b2c-e4a1-4282-b22f-05a21bed7b07"
+      },
+      "grantedAppGroups": [
+        "group.io.anytype.app.NA6HPWARQ2"
+      ],
+      "id": "229UX55GR2",
+      "isDistribution": true,
+      "mapCertificateMatches": true,
+      "mappedApplicationIdentifierMatches": true,
+      "mappedNameMatches": true,
+      "mappedTeamMatches": true,
+      "mappedUUIDMatches": true,
+      "notExpiredAtObservation": true,
+      "profileMatchesCurrentLiteralRequirements": true,
+      "requestedEntitlementChecks": {
+        "com.apple.security.application-groups": true
+      },
+      "requiredAppGroups": [
+        "group.io.anytype.app.NA6HPWARQ2"
+      ],
+      "requiredEntitlementsCovered": true,
+      "target": "AnytypeShareExtension",
+      "type": "profiles"
+    },
+    {
+      "attributes": {
+        "expirationDate": "2027-09-07T07:25:00.000+00:00",
+        "name": "iTorah Integration App Store Pinkha Notification 20261126 4ce34f33",
+        "profileState": "ACTIVE",
+        "profileType": "IOS_APP_STORE",
+        "uuid": "e4eed30f-dd96-4cdd-be87-c7a0f5444403"
+      },
+      "bundleIdentifier": "io.anytype.app.NA6HPWARQ2.AnytypeNotificationExtension",
+      "certificateSHA1": [
+        "644940FCF25D1730DBD1BF7596AEBA7229E2B8FD"
+      ],
+      "certificateSHA256": [
+        "5aefaf80b344410af7da85678fcb19de9a4be6885a846644df974b1ee38eba4b"
+      ],
+      "cmsBytes": 12637,
+      "cmsDecodeExit": 0,
+      "cmsSHA256": "ffdf2d7165059e8c4e1110bb1eb87a913174dcd9c7d29e9fb77d1178c13a0c9f",
+      "decoded": {
+        "Entitlements": {
+          "application-identifier": "NA6HPWARQ2.io.anytype.app.NA6HPWARQ2.AnytypeNotificationExtension",
+          "beta-reports-active": true,
+          "com.apple.developer.team-identifier": "NA6HPWARQ2",
+          "com.apple.security.application-groups": [
+            "group.io.anytype.app.NA6HPWARQ2"
+          ],
+          "get-task-allow": false,
+          "keychain-access-groups": [
+            "NA6HPWARQ2.*",
+            "com.apple.token"
+          ]
+        },
+        "ExpirationDate": "2027-09-07 07:25:00",
+        "Name": "iTorah Integration App Store Pinkha Notification 20261126 4ce34f33",
+        "TeamIdentifier": [
+          "NA6HPWARQ2"
+        ],
+        "UUID": "e4eed30f-dd96-4cdd-be87-c7a0f5444403"
+      },
+      "grantedAppGroups": [
+        "group.io.anytype.app.NA6HPWARQ2"
+      ],
+      "id": "38SUL7R597",
+      "isDistribution": true,
+      "mapCertificateMatches": true,
+      "mappedApplicationIdentifierMatches": true,
+      "mappedNameMatches": true,
+      "mappedTeamMatches": true,
+      "mappedUUIDMatches": true,
+      "notExpiredAtObservation": true,
+      "profileMatchesCurrentLiteralRequirements": true,
+      "requestedEntitlementChecks": {
+        "com.apple.security.application-groups": true
+      },
+      "requiredAppGroups": [
+        "group.io.anytype.app.NA6HPWARQ2"
+      ],
+      "requiredEntitlementsCovered": true,
+      "target": "AnytypeNotificationServiceExtension",
+      "type": "profiles"
+    },
+    {
+      "attributes": {
+        "expirationDate": "2027-09-07T07:25:00.000+00:00",
+        "name": "MiniApps owner readback anytype_widget 45297066926",
+        "profileState": "ACTIVE",
+        "profileType": "IOS_APP_STORE",
+        "uuid": "96311b3b-ceb3-461d-9f28-b343ca780c75"
+      },
+      "bundleIdentifier": "io.anytype.app.NA6HPWARQ2.homewidget",
+      "certificateSHA1": [
+        "644940FCF25D1730DBD1BF7596AEBA7229E2B8FD"
+      ],
+      "certificateSHA256": [
+        "5aefaf80b344410af7da85678fcb19de9a4be6885a846644df974b1ee38eba4b"
+      ],
+      "cmsBytes": 12405,
+      "cmsDecodeExit": 0,
+      "cmsSHA256": "57feb03c52900e7d312b748d1798456e3929308a6bac8aac608e4822b92a5694",
+      "decoded": {
+        "Entitlements": {
+          "application-identifier": "NA6HPWARQ2.io.anytype.app.NA6HPWARQ2.homewidget",
+          "beta-reports-active": true,
+          "com.apple.developer.team-identifier": "NA6HPWARQ2",
+          "com.apple.security.application-groups": [],
+          "get-task-allow": false,
+          "keychain-access-groups": [
+            "NA6HPWARQ2.*",
+            "com.apple.token"
+          ]
+        },
+        "ExpirationDate": "2027-09-07 07:25:00",
+        "Name": "MiniApps owner readback anytype_widget 45297066926",
+        "TeamIdentifier": [
+          "NA6HPWARQ2"
+        ],
+        "UUID": "96311b3b-ceb3-461d-9f28-b343ca780c75"
+      },
+      "grantedAppGroups": [],
+      "id": "NVG9HUHDN6",
+      "isDistribution": true,
+      "mapCertificateMatches": true,
+      "mappedApplicationIdentifierMatches": true,
+      "mappedNameMatches": true,
+      "mappedTeamMatches": true,
+      "mappedUUIDMatches": true,
+      "notExpiredAtObservation": true,
+      "profileMatchesCurrentLiteralRequirements": true,
+      "requestedEntitlementChecks": {},
+      "requiredAppGroups": [],
+      "requiredEntitlementsCovered": true,
+      "target": "AnytypeWidgetExtension",
+      "type": "profiles"
+    }
+  ],
+  "localIdentity": {
+    "commandObservation": {
+      "role": "identities",
+      "jobID": "job_610d2f6b85a9",
+      "startedAt": "2026-11-30T01:13:25.641856+00:00",
+      "finishedAt": "2026-11-30T01:13:26.867748+00:00",
+      "providerSeconds": 1.23,
+      "receipt": {
+        "bytes": 4026,
+        "path": "/Users/m1/builds/pinkha-apple-identities-readonly-20261130-1/receipt.json",
+        "sha256": "47faab2e3c8aa3e55a816dfad32ab110150d1cd0574df4113d7dcdb5b7b24fa4"
+      },
+      "originalOutput": {
+        "bytes": 126,
+        "path": "/Users/m1/builds/pinkha-apple-identities-readonly-20261130-1/commands/1-original-observation/original.log",
+        "sha256": "2646395d4de25af2e5dbfc51f2b16a70fba925cc6fdef4fe8f4ba0c820d262c2"
+      },
+      "command": {
+        "argv": [
+          "/bin/zsh",
+          "-f",
+          "-c",
+          "unsetopt XTRACE VERBOSE\nsource /Users/m1/.config/apple-signing/env.sh >/dev/null 2>&1\napple_env_code=$?\nif (( apple_env_code != 0 )); then\n  print -u2 -- APPLE_EXISTING_ENV_LOAD_FAILED\n  exit \"$apple_env_code\"\nfi\nexec /usr/bin/security find-identity -v -p codesigning \"$APPLE_SIGNING_KEYCHAIN\"\n"
+        ],
+        "cleanupErrors": [],
+        "commandStatus": "PASS_COMMAND",
+        "cwd": "/Users/m1/builds/pinkha-apple-identities-readonly-20261130-1",
+        "exitCode": 0,
+        "finishedAt": 1796001206.844579,
+        "freeBytesBefore": 8086278144,
+        "logBytes": 126,
+        "logSHA256": "2646395d4de25af2e5dbfc51f2b16a70fba925cc6fdef4fe8f4ba0c820d262c2",
+        "minimumFreeBytes": 8086245376,
+        "ownedGroupObservationStatus": "ABSENT_ESRCH",
+        "ownedGroupObservations": [
+          {
+            "at": 1796001206.845972,
+            "status": "ABSENT_ESRCH"
+          }
+        ],
+        "ownedGroupPresentAfterExit": false,
+        "pgid": 12234,
+        "pid": 12234,
+        "processExitReceipt": {
+          "bytes": 889,
+          "path": "/Users/m1/builds/pinkha-apple-identities-readonly-20261130-1/commands/1-original-observation/process-exit.json",
+          "sha256": "9e3a6656702c0befd8831b9459da6c53bfb661f97a0f00ac3de6d37b2bb7f8bb"
+        },
+        "startedAt": 1796001205.7670999,
+        "status": "PASS_COMMAND",
+        "termination": [],
+        "timeoutSeconds": 30
+      },
+      "resourcesBefore": {
+        "admissionAllowanceBytes": 8388608,
+        "aggregateGrowthContinuousEnforcementClaimed": false,
+        "boundaryLogBytes": 4194304,
+        "capacityGuardDuringCommand": "unchanged original73bb 2 GiB",
+        "freeBytes": 8086306816,
+        "liveFloorBytes": 2147483648
+      },
+      "resourcesAfter": {
+        "admissionAllowanceBytes": 8388608,
+        "aggregateGrowthContinuousEnforcementClaimed": false,
+        "boundaryLogBytes": 4194304,
+        "capacityGuardDuringCommand": "unchanged original73bb 2 GiB",
+        "freeBytes": 8069292032,
+        "liveFloorBytes": 2147483648
+      }
+    },
+    "expectedSHA1": "644940FCF25D1730DBD1BF7596AEBA7229E2B8FD",
+    "validIdentities": 1,
+    "expectedIdentityPresent": true,
+    "noUnlockOrSigning": true
+  },
+  "namedInstalledProfiles": [
+    {
+      "bundle": "io.anytype.app.NA6HPWARQ2.AnytypeShareExtension",
+      "expectedUUID": "87260B2C-E4A1-4282-B22F-05A21BED7B07",
+      "original": {
+        "bytes": 12573,
+        "metadata": {
+          "st_ctime_ns": "1795646251891689381",
+          "st_dev": 16777232,
+          "st_gid": 20,
+          "st_ino": 39206687,
+          "st_mode": 33152,
+          "st_mtime_ns": "1795646251891237924",
+          "st_nlink": 1,
+          "st_size": 12573,
+          "st_uid": 501
+        },
+        "path": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/87260B2C-E4A1-4282-B22F-05A21BED7B07.mobileprovision",
+        "sha256": "61e5be554263a7440d1bf7e4d2ed11b3eb8ba4858c312f103ad6662eef976e22"
+      },
+      "path": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/87260B2C-E4A1-4282-B22F-05A21BED7B07.mobileprovision",
+      "status": "PRESENT_WHOLE_HASHED_NO_CMS_REPLAY"
+    },
+    {
+      "bundle": "io.anytype.app.NA6HPWARQ2.AnytypeShareExtension",
+      "expectedUUID": "87260B2C-E4A1-4282-B22F-05A21BED7B07",
+      "path": "/Users/m1/Library/MobileDevice/Provisioning Profiles/87260B2C-E4A1-4282-B22F-05A21BED7B07.mobileprovision",
+      "status": "ABSENT"
+    },
+    {
+      "bundle": "io.anytype.app.NA6HPWARQ2.AnytypeNotificationExtension",
+      "expectedUUID": "E4EED30F-DD96-4CDD-BE87-C7A0F5444403",
+      "original": {
+        "bytes": 12637,
+        "metadata": {
+          "st_ctime_ns": "1795646254532473715",
+          "st_dev": 16777232,
+          "st_gid": 20,
+          "st_ino": 39211047,
+          "st_mode": 33152,
+          "st_mtime_ns": "1795646254531947758",
+          "st_nlink": 1,
+          "st_size": 12637,
+          "st_uid": 501
+        },
+        "path": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/E4EED30F-DD96-4CDD-BE87-C7A0F5444403.mobileprovision",
+        "sha256": "ffdf2d7165059e8c4e1110bb1eb87a913174dcd9c7d29e9fb77d1178c13a0c9f"
+      },
+      "path": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/E4EED30F-DD96-4CDD-BE87-C7A0F5444403.mobileprovision",
+      "status": "PRESENT_WHOLE_HASHED_NO_CMS_REPLAY"
+    },
+    {
+      "bundle": "io.anytype.app.NA6HPWARQ2.AnytypeNotificationExtension",
+      "expectedUUID": "E4EED30F-DD96-4CDD-BE87-C7A0F5444403",
+      "path": "/Users/m1/Library/MobileDevice/Provisioning Profiles/E4EED30F-DD96-4CDD-BE87-C7A0F5444403.mobileprovision",
+      "status": "ABSENT"
+    },
+    {
+      "bundle": "io.anytype.app.NA6HPWARQ2.homewidget",
+      "expectedUUID": "96311b3b-ceb3-461d-9f28-b343ca780c75",
+      "original": {
+        "bytes": 12405,
+        "metadata": {
+          "st_ctime_ns": "1795520754544320398",
+          "st_dev": 16777232,
+          "st_gid": 20,
+          "st_ino": 915474,
+          "st_mode": 33152,
+          "st_mtime_ns": "1795520754544303690",
+          "st_nlink": 1,
+          "st_size": 12405,
+          "st_uid": 501
+        },
+        "path": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/96311b3b-ceb3-461d-9f28-b343ca780c75.mobileprovision",
+        "sha256": "57feb03c52900e7d312b748d1798456e3929308a6bac8aac608e4822b92a5694"
+      },
+      "path": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/96311b3b-ceb3-461d-9f28-b343ca780c75.mobileprovision",
+      "status": "PRESENT_WHOLE_HASHED_NO_CMS_REPLAY"
+    },
+    {
+      "bundle": "io.anytype.app.NA6HPWARQ2.homewidget",
+      "expectedUUID": "96311b3b-ceb3-461d-9f28-b343ca780c75",
+      "original": {
+        "bytes": 12405,
+        "metadata": {
+          "st_ctime_ns": "1795520754544391690",
+          "st_dev": 16777232,
+          "st_gid": 20,
+          "st_ino": 915475,
+          "st_mode": 33152,
+          "st_mtime_ns": "1795520754544372273",
+          "st_nlink": 1,
+          "st_size": 12405,
+          "st_uid": 501
+        },
+        "path": "/Users/m1/Library/MobileDevice/Provisioning Profiles/96311b3b-ceb3-461d-9f28-b343ca780c75.mobileprovision",
+        "sha256": "57feb03c52900e7d312b748d1798456e3929308a6bac8aac608e4822b92a5694"
+      },
+      "path": "/Users/m1/Library/MobileDevice/Provisioning Profiles/96311b3b-ceb3-461d-9f28-b343ca780c75.mobileprovision",
+      "status": "PRESENT_WHOLE_HASHED_NO_CMS_REPLAY"
+    },
+    {
+      "bundle": "io.anytype.app.NA6HPWARQ2",
+      "expectedUUID": "0A466CDF-7A7E-4153-A179-F4EE2F61385D",
+      "path": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/0A466CDF-7A7E-4153-A179-F4EE2F61385D.mobileprovision",
+      "status": "ABSENT"
+    },
+    {
+      "bundle": "io.anytype.app.NA6HPWARQ2",
+      "expectedUUID": "0A466CDF-7A7E-4153-A179-F4EE2F61385D",
+      "path": "/Users/m1/Library/MobileDevice/Provisioning Profiles/0A466CDF-7A7E-4153-A179-F4EE2F61385D.mobileprovision",
+      "status": "ABSENT"
+    }
+  ],
+  "physicalDeviceAvailability": {
+    "observedAt": "2026-11-30T01:12:31.248927+00:00",
+    "devicesSectionEntries": [
+      "109bcd84-6a7a-475f-9c53-0cf427912d04 (225B67B3-1508-555B-9F40-808D25382398)"
+    ],
+    "physicalIPhoneOrIPadExposed": false,
+    "simulatorIsNotPhysicalAcceptance": true,
+    "protectedMigrationID": "2F225B23-3149-4384-906F-8865483CBE41",
+    "protectedMigrationListedAsSimulator": true,
+    "pairBootInstallOrFixtureAccess": 0,
+    "wholeOriginalPrivateInventoryRetained": {
+      "bytes": 5429,
+      "path": "/Users/m1/builds/pinkha-apple-devices-readonly-20261130-1/commands/1-original-observation/original.log",
+      "sha256": "179334263200614e4ac82241e326266c73a531b37b2ad7e5a21c19aa3952a3a4"
+    }
+  },
+  "observations": [
+    {
+      "role": "main",
+      "jobID": "job_73463e5170dc",
+      "startedAt": "2026-11-30T01:11:48.857159+00:00",
+      "finishedAt": "2026-11-30T01:11:53.189783+00:00",
+      "providerSeconds": 4.33,
+      "receipt": {
+        "bytes": 6476,
+        "path": "/Users/m1/builds/pinkha-apple-main-readonly-20261130-1/receipt.json",
+        "sha256": "4bf92d72c997a40d10ed9d8b0be5112e1ffbfd2e01c3d94961ee4a57f7e00cd9"
+      },
+      "originalOutput": {
+        "bytes": 7761,
+        "path": "/Users/m1/builds/pinkha-apple-main-readonly-20261130-1/commands/1-original-observation/original.log",
+        "sha256": "9a6c9a217959d99a9fc323fa555b83b25590f9c33b589291ecd5e0a7923bb6de"
+      },
+      "command": {
+        "argv": [
+          "/bin/zsh",
+          "-f",
+          "-c",
+          "unsetopt XTRACE VERBOSE\nsource /Users/m1/.config/apple-signing/env.sh >/dev/null 2>&1\napple_env_code=$?\nif (( apple_env_code != 0 )); then\n  print -u2 -- APPLE_EXISTING_ENV_LOAD_FAILED\n  exit \"$apple_env_code\"\nfi\nexec /opt/homebrew/bin/python3.12 -B /Users/m1/builds/pinkha-apple-release-readonly-controls-20261130-1/main/apple-readonly-controller79770.py\n"
+        ],
+        "cleanupErrors": [],
+        "commandStatus": "PASS_COMMAND",
+        "cwd": "/Users/m1/builds/pinkha-apple-main-readonly-20261130-1",
+        "exitCode": 0,
+        "finishedAt": 1796001113.161372,
+        "freeBytesBefore": 8108781568,
+        "logBytes": 7761,
+        "logSHA256": "9a6c9a217959d99a9fc323fa555b83b25590f9c33b589291ecd5e0a7923bb6de",
+        "minimumFreeBytes": 8108589056,
+        "ownedGroupObservationStatus": "ABSENT_ESRCH",
+        "ownedGroupObservations": [
+          {
+            "at": 1796001113.163671,
+            "status": "ABSENT_ESRCH"
+          }
+        ],
+        "ownedGroupPresentAfterExit": false,
+        "pgid": 11722,
+        "pid": 11722,
+        "processExitReceipt": {
+          "bytes": 945,
+          "path": "/Users/m1/builds/pinkha-apple-main-readonly-20261130-1/commands/1-original-observation/process-exit.json",
+          "sha256": "b86a4322eef60178089a1163d2eeebd9f33c5406aa5a0054401d491897319e96"
+        },
+        "startedAt": 1796001109.0025768,
+        "status": "PASS_COMMAND",
+        "termination": [],
+        "timeoutSeconds": 300
+      },
+      "resourcesBefore": {
+        "admissionAllowanceBytes": 75497472,
+        "aggregateGrowthContinuousEnforcementClaimed": false,
+        "boundaryLogBytes": 67108864,
+        "capacityGuardDuringCommand": "unchanged original73bb 2 GiB",
+        "freeBytes": 8108793856,
+        "liveFloorBytes": 2147483648
+      },
+      "resourcesAfter": {
+        "admissionAllowanceBytes": 75497472,
+        "aggregateGrowthContinuousEnforcementClaimed": false,
+        "boundaryLogBytes": 67108864,
+        "capacityGuardDuringCommand": "unchanged original73bb 2 GiB",
+        "freeBytes": 8108474368,
+        "liveFloorBytes": 2147483648
+      }
+    },
+    {
+      "role": "devices",
+      "jobID": "job_4c48f5a69873",
+      "startedAt": "2026-11-30T01:12:26.888415+00:00",
+      "finishedAt": "2026-11-30T01:12:31.248927+00:00",
+      "providerSeconds": 4.36,
+      "receipt": {
+        "bytes": 3670,
+        "path": "/Users/m1/builds/pinkha-apple-devices-readonly-20261130-1/receipt.json",
+        "sha256": "30b3ab4e00e7bf2cc8e56e2a06c7fce3ba04440394b190f45a5d2b30efb72573"
+      },
+      "originalOutput": {
+        "bytes": 5429,
+        "path": "/Users/m1/builds/pinkha-apple-devices-readonly-20261130-1/commands/1-original-observation/original.log",
+        "sha256": "179334263200614e4ac82241e326266c73a531b37b2ad7e5a21c19aa3952a3a4"
+      },
+      "command": {
+        "argv": [
+          "/usr/bin/xcrun",
+          "xctrace",
+          "list",
+          "devices"
+        ],
+        "cleanupErrors": [],
+        "commandStatus": "PASS_COMMAND",
+        "cwd": "/Users/m1/builds/pinkha-apple-devices-readonly-20261130-1",
+        "exitCode": 0,
+        "finishedAt": 1796001151.2366002,
+        "freeBytesBefore": 8110600192,
+        "logBytes": 5429,
+        "logSHA256": "179334263200614e4ac82241e326266c73a531b37b2ad7e5a21c19aa3952a3a4",
+        "minimumFreeBytes": 8110153728,
+        "ownedGroupObservationStatus": "ABSENT_ESRCH",
+        "ownedGroupObservations": [
+          {
+            "at": 1796001151.237288,
+            "status": "ABSENT_ESRCH"
+          }
+        ],
+        "ownedGroupPresentAfterExit": false,
+        "pgid": 11875,
+        "pid": 11875,
+        "processExitReceipt": {
+          "bytes": 602,
+          "path": "/Users/m1/builds/pinkha-apple-devices-readonly-20261130-1/commands/1-original-observation/process-exit.json",
+          "sha256": "a70a0aa6c2a5f4b7d8525633594da507d60009c5c8686be43ec0bf6299206000"
+        },
+        "startedAt": 1796001147.0553632,
+        "status": "PASS_COMMAND",
+        "termination": [],
+        "timeoutSeconds": 30
+      },
+      "resourcesBefore": {
+        "admissionAllowanceBytes": 8388608,
+        "aggregateGrowthContinuousEnforcementClaimed": false,
+        "boundaryLogBytes": 4194304,
+        "capacityGuardDuringCommand": "unchanged original73bb 2 GiB",
+        "freeBytes": 8110608384,
+        "liveFloorBytes": 2147483648
+      },
+      "resourcesAfter": {
+        "admissionAllowanceBytes": 8388608,
+        "aggregateGrowthContinuousEnforcementClaimed": false,
+        "boundaryLogBytes": 4194304,
+        "capacityGuardDuringCommand": "unchanged original73bb 2 GiB",
+        "freeBytes": 8109707264,
+        "liveFloorBytes": 2147483648
+      }
+    },
+    {
+      "role": "extensions",
+      "jobID": "job_c6fcf5442284",
+      "startedAt": "2026-11-30T01:12:49.402064+00:00",
+      "finishedAt": "2026-11-30T01:12:56.916209+00:00",
+      "providerSeconds": 7.51,
+      "receipt": {
+        "bytes": 23625,
+        "path": "/Users/m1/builds/pinkha-apple-extensions-readonly-20261130-1/receipt.json",
+        "sha256": "15c4943006b78ddf43047bcb062cc97781f207d51fec48ef6a18c41c8f507745"
+      },
+      "originalOutput": {
+        "bytes": 17896,
+        "path": "/Users/m1/builds/pinkha-apple-extensions-readonly-20261130-1/commands/1-original-observation/original.log",
+        "sha256": "733a6a78664bd092cf31d7850873bacd25696e2f8cce1b5ef16f1ff1ad7b8b5f"
+      },
+      "command": {
+        "argv": [
+          "/bin/zsh",
+          "-f",
+          "-c",
+          "unsetopt XTRACE VERBOSE\nsource /Users/m1/.config/apple-signing/env.sh >/dev/null 2>&1\napple_env_code=$?\nif (( apple_env_code != 0 )); then\n  print -u2 -- APPLE_EXISTING_ENV_LOAD_FAILED\n  exit \"$apple_env_code\"\nfi\nexec /opt/homebrew/bin/python3.12 -B /Users/m1/builds/pinkha-apple-release-readonly-controls-20261130-1/extensions/apple-mapped-extension-profiles.py\n"
+        ],
+        "cleanupErrors": [],
+        "commandStatus": "PASS_COMMAND",
+        "cwd": "/Users/m1/builds/pinkha-apple-extensions-readonly-20261130-1",
+        "exitCode": 0,
+        "finishedAt": 1796001176.8944168,
+        "freeBytesBefore": 8116379648,
+        "logBytes": 17896,
+        "logSHA256": "733a6a78664bd092cf31d7850873bacd25696e2f8cce1b5ef16f1ff1ad7b8b5f",
+        "minimumFreeBytes": 8116240384,
+        "ownedGroupObservationStatus": "ABSENT_ESRCH",
+        "ownedGroupObservations": [
+          {
+            "at": 1796001176.8964732,
+            "status": "ABSENT_ESRCH"
+          }
+        ],
+        "ownedGroupPresentAfterExit": false,
+        "pgid": 12085,
+        "pid": 12085,
+        "processExitReceipt": {
+          "bytes": 959,
+          "path": "/Users/m1/builds/pinkha-apple-extensions-readonly-20261130-1/commands/1-original-observation/process-exit.json",
+          "sha256": "98dcf2c2defb102526cf6e9a64259680c59ff749fa15e7bcb673b471eb80c57d"
+        },
+        "startedAt": 1796001169.599299,
+        "status": "PASS_COMMAND",
+        "termination": [],
+        "timeoutSeconds": 300
+      },
+      "resourcesBefore": {
+        "admissionAllowanceBytes": 75497472,
+        "aggregateGrowthContinuousEnforcementClaimed": false,
+        "boundaryLogBytes": 67108864,
+        "capacityGuardDuringCommand": "unchanged original73bb 2 GiB",
+        "freeBytes": 8116396032,
+        "liveFloorBytes": 2147483648
+      },
+      "resourcesAfter": {
+        "admissionAllowanceBytes": 75497472,
+        "aggregateGrowthContinuousEnforcementClaimed": false,
+        "boundaryLogBytes": 67108864,
+        "capacityGuardDuringCommand": "unchanged original73bb 2 GiB",
+        "freeBytes": 8116563968,
+        "liveFloorBytes": 2147483648
+      }
+    },
+    {
+      "role": "identities",
+      "jobID": "job_610d2f6b85a9",
+      "startedAt": "2026-11-30T01:13:25.641856+00:00",
+      "finishedAt": "2026-11-30T01:13:26.867748+00:00",
+      "providerSeconds": 1.23,
+      "receipt": {
+        "bytes": 4026,
+        "path": "/Users/m1/builds/pinkha-apple-identities-readonly-20261130-1/receipt.json",
+        "sha256": "47faab2e3c8aa3e55a816dfad32ab110150d1cd0574df4113d7dcdb5b7b24fa4"
+      },
+      "originalOutput": {
+        "bytes": 126,
+        "path": "/Users/m1/builds/pinkha-apple-identities-readonly-20261130-1/commands/1-original-observation/original.log",
+        "sha256": "2646395d4de25af2e5dbfc51f2b16a70fba925cc6fdef4fe8f4ba0c820d262c2"
+      },
+      "command": {
+        "argv": [
+          "/bin/zsh",
+          "-f",
+          "-c",
+          "unsetopt XTRACE VERBOSE\nsource /Users/m1/.config/apple-signing/env.sh >/dev/null 2>&1\napple_env_code=$?\nif (( apple_env_code != 0 )); then\n  print -u2 -- APPLE_EXISTING_ENV_LOAD_FAILED\n  exit \"$apple_env_code\"\nfi\nexec /usr/bin/security find-identity -v -p codesigning \"$APPLE_SIGNING_KEYCHAIN\"\n"
+        ],
+        "cleanupErrors": [],
+        "commandStatus": "PASS_COMMAND",
+        "cwd": "/Users/m1/builds/pinkha-apple-identities-readonly-20261130-1",
+        "exitCode": 0,
+        "finishedAt": 1796001206.844579,
+        "freeBytesBefore": 8086278144,
+        "logBytes": 126,
+        "logSHA256": "2646395d4de25af2e5dbfc51f2b16a70fba925cc6fdef4fe8f4ba0c820d262c2",
+        "minimumFreeBytes": 8086245376,
+        "ownedGroupObservationStatus": "ABSENT_ESRCH",
+        "ownedGroupObservations": [
+          {
+            "at": 1796001206.845972,
+            "status": "ABSENT_ESRCH"
+          }
+        ],
+        "ownedGroupPresentAfterExit": false,
+        "pgid": 12234,
+        "pid": 12234,
+        "processExitReceipt": {
+          "bytes": 889,
+          "path": "/Users/m1/builds/pinkha-apple-identities-readonly-20261130-1/commands/1-original-observation/process-exit.json",
+          "sha256": "9e3a6656702c0befd8831b9459da6c53bfb661f97a0f00ac3de6d37b2bb7f8bb"
+        },
+        "startedAt": 1796001205.7670999,
+        "status": "PASS_COMMAND",
+        "termination": [],
+        "timeoutSeconds": 30
+      },
+      "resourcesBefore": {
+        "admissionAllowanceBytes": 8388608,
+        "aggregateGrowthContinuousEnforcementClaimed": false,
+        "boundaryLogBytes": 4194304,
+        "capacityGuardDuringCommand": "unchanged original73bb 2 GiB",
+        "freeBytes": 8086306816,
+        "liveFloorBytes": 2147483648
+      },
+      "resourcesAfter": {
+        "admissionAllowanceBytes": 8388608,
+        "aggregateGrowthContinuousEnforcementClaimed": false,
+        "boundaryLogBytes": 4194304,
+        "capacityGuardDuringCommand": "unchanged original73bb 2 GiB",
+        "freeBytes": 8069292032,
+        "liveFloorBytes": 2147483648
+      }
+    }
+  ],
+  "stageReceipt": {
+    "path": "/Users/m1/builds/pinkha-apple-release-readonly-controls-20261130-1/staging-receipt.json",
+    "bytes": 25811,
+    "sha256": "561ed5445a5425793d76bc53a20c6c9ec0554b3810056a06517f8dc8666c4afb"
+  },
+  "sourceInverse": {
+    "schema": "pinkha-current-readonly-readiness-whole-inverse-v1",
+    "scope": "Path-only main/extensions successors; identity list command derived from original fixed device observation. No compiler, signing, upload, credential output or Apple mutations.",
+    "files": [
+      {
+        "role": "main",
+        "before": {
+          "bytes": 18810,
+          "sha256": "68ce6a81dcc9c2b0ccd0e2d9d79288b38406dcc57eb96eaae4cd6ab994954e8a"
+        },
+        "after": {
+          "bytes": 18817,
+          "sha256": "d6186d9d8f6825fb17ceba42f153951ba268da5849e6c001ab0972aff4e82ecd"
+        },
+        "operations": [
+          {
+            "before": "/Users/m1/builds/pinkha-apple-readonly-refresh-controls-20261128-1",
+            "after": "/Users/m1/builds/pinkha-apple-release-readonly-controls-20261130-1/main",
+            "occurrences": 2
+          },
+          {
+            "before": "/Users/m1/builds/pinkha-apple-readonly-refresh-20261128-1",
+            "after": "/Users/m1/builds/pinkha-apple-main-readonly-20261130-1",
+            "occurrences": 1
+          },
+          {
+            "before": "/Users/m1/builds/pinkha-apple-devices-readonly-20261128-1",
+            "after": "/Users/m1/builds/pinkha-apple-devices-readonly-20261130-1",
+            "occurrences": 1
+          }
+        ],
+        "wholeInverseExact": true
+      },
+      {
+        "role": "extensions",
+        "before": {
+          "bytes": 23161,
+          "sha256": "a4db561816f131d9695d4d12fd76df77b8fcc2e7608102991059730f42bcb32e"
+        },
+        "after": {
+          "bytes": 23180,
+          "sha256": "11f60c44d77a941df4f960a2ff53d2aa3e8e5e36413a7e235f37a182c31e81cb"
+        },
+        "operations": [
+          {
+            "before": "/Users/m1/builds/pinkha-apple-extension-readonly-controls-20261128-1",
+            "after": "/Users/m1/builds/pinkha-apple-release-readonly-controls-20261130-1/extensions",
+            "occurrences": 2
+          },
+          {
+            "before": "/Users/m1/builds/pinkha-apple-extension-readonly-20261128-1",
+            "after": "/Users/m1/builds/pinkha-apple-extensions-readonly-20261130-1",
+            "occurrences": 1
+          }
+        ],
+        "wholeInverseExact": true
+      },
+      {
+        "role": "identities",
+        "before": {
+          "bytes": 18810,
+          "sha256": "68ce6a81dcc9c2b0ccd0e2d9d79288b38406dcc57eb96eaae4cd6ab994954e8a"
+        },
+        "after": {
+          "bytes": 19173,
+          "sha256": "bd769da55f391bb21b4070291307ddb99695fda4e65cae7f7e5b30578c0da6ed"
+        },
+        "operations": [
+          {
+            "before": "/Users/m1/builds/pinkha-apple-readonly-refresh-controls-20261128-1",
+            "after": "/Users/m1/builds/pinkha-apple-release-readonly-controls-20261130-1/identities",
+            "occurrences": 2
+          },
+          {
+            "before": "/Users/m1/builds/pinkha-apple-readonly-refresh-20261128-1",
+            "after": "/Users/m1/builds/pinkha-apple-unused-get-not-authorized-20261130-1",
+            "occurrences": 1
+          },
+          {
+            "before": "/Users/m1/builds/pinkha-apple-devices-readonly-20261128-1",
+            "after": "/Users/m1/builds/pinkha-apple-identities-readonly-20261130-1",
+            "occurrences": 1
+          },
+          {
+            "before": "'devices'",
+            "after": "'identities'",
+            "occurrences": 6
+          },
+          {
+            "before": "'PASS_READ_ONLY_DEVICE_INVENTORY'",
+            "after": "'PASS_READ_ONLY_IDENTITY_INVENTORY'",
+            "occurrences": 1
+          },
+          {
+            "before": "argv = ['/usr/bin/xcrun','xctrace','list','identities']",
+            "after": "argv = ['/bin/zsh','-f','-c','unsetopt XTRACE VERBOSE\\nsource /Users/m1/.config/apple-signing/env.sh >/dev/null 2>&1\\napple_env_code=$?\\nif (( apple_env_code != 0 )); then\\n  print -u2 -- APPLE_EXISTING_ENV_LOAD_FAILED\\n  exit \"$apple_env_code\"\\nfi\\nexec /usr/bin/security find-identity -v -p codesigning \"$APPLE_SIGNING_KEYCHAIN\"\\n']",
+            "occurrences": 1
+          },
+          {
+            "before": "record['deviceCommandScope'] = 'original native inventory only; no parsing-based acceptance'",
+            "after": "record['identityCommandScope'] = 'configured existing signing keychain identity list only; no unlock, signing or mutation'",
+            "occurrences": 1
+          }
+        ],
+        "wholeInverseExact": true
+      }
+    ]
+  },
+  "preservation": {
+    "oldRecordsRetained": true,
+    "extensionObservationKeepsOriginal110974SourceBinding": true,
+    "current4caLiteralEntitlementSourcesMatchOriginalAcceptedBodies": true,
+    "originalAuthES256AndFixedOriginGETUnchanged": true,
+    "owner73bbAndCustodyB95Unchanged": true,
+    "originalResourceFloorsUnchanged": true,
+    "AppleMutations": 0,
+    "keychainMutations": 0,
+    "privateCredentialOutputs": 0,
+    "AppOrNativeBuilds": 0,
+    "simulatorTests": 0,
+    "artifactDownloads": 0,
+    "AppWatchers": 0,
+    "allFourGroupsClosed": true
+  },
+  "blockers": [
+    {
+      "id": "owner-bundle",
+      "status": "UNCONFIRMED",
+      "detail": "Candidate io.anytype.app.NA6HPWARQ2 exists in source and ASC, but no authoritative newer final owner designation was found."
+    },
+    {
+      "id": "multicast",
+      "status": "ABSENT_IN_ACTIVE_PROFILE_PORTAL_UNKNOWN",
+      "detail": "Required com.apple.developer.networking.multicast remains absent from exact active main9RF. XQ2TUWC284 status cannot be inferred from these APIs; no authenticated portal observation was made."
+    },
+    {
+      "id": "main-profile-installation",
+      "status": "ABSENT_AT_TWO_KNOWN_PATHS",
+      "detail": "The exact main0A466CDF profile is absent at both named installation paths. No directory-wide absence is claimed; neither profile was installed or replaced."
+    },
+    {
+      "id": "release-export",
+      "status": "NOT_BOUND",
+      "detail": "Current Distribution/ExportOptions.plist remains a template with teamID MyTeam. Verified signing map has no Anytype export_options entry and explicitly lists the main candidate as blocked."
+    },
+    {
+      "id": "physical-device",
+      "status": "NO_PHYSICAL_IOS_DEVICE_EXPOSED",
+      "detail": "Original xctrace Devices section exposes only the Mac host entry; iPhone/iPad entries are Simulators. No pairing or device acceptance."
+    }
+  ],
+  "releasePrerequisites": [
+    "Root receives and qualifies the actual single full App+UI run46332579136 outputs, then closes required mounted/runtime acceptance against the accepted source and native products.",
+    "Confirm the final Bundle designation through the owner; retain the existing candidate and Apple record until a real decision.",
+    "Obtain actual Apple Multicast grant evidence and an appropriate active main distribution profile covering it; retain both app groups and every extension requirement.",
+    "Bind an explicit owner Release-MiniAppsOwner archive/export configuration for all four bundles, with TeamNA6HPWARQ2, the exact valid Distribution identity, suitable installed profiles, and a unique approved build number. The checked-in default still shows marketing0.49.0/build0.",
+    "Freshly admit the exact Release/archive/export phase on the owner's Scaleway Mac, use existing signing helpers, and verify effective signatures, embedded profiles, APS production, app groups and required multicast in actual products.",
+    "Use a genuinely available physical iPhone/iPad for the physical acceptance requirements; current simulator inventory does not satisfy this.",
+    "After actual archive/export and Apple validation, perform only the authorized nonduplicate TestFlight upload and independently confirm processing/build identity."
+  ],
+  "limitations": [
+    "No Release archive, IPA, effective product signature, validation/upload/processing or physical device acceptance is claimed.",
+    "Existing successful component/native/typecheck evidence was not rerun.",
+    "No App artifacts were downloaded; Root owns active build watch."
+  ]
+}

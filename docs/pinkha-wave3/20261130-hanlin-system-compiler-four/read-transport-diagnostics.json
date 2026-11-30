@@ -1,0 +1,55 @@
+{
+  "runtimeRetried": false,
+  "sourceExecutionRetried": false,
+  "diagnostic": "Four parallel purpose-built reads returned Internal error; their exact originals were fetched once sequentially afterward. This is read transport only.",
+  "failures": [
+    {
+      "path": "commands/system-compiler-admission-four/result.json",
+      "provider": {
+        "content": [
+          {
+            "type": "text",
+            "text": "tool call error: tool call failed for `codex_apps/sentinelx.sentinel_read`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+          }
+        ],
+        "isError": true
+      }
+    },
+    {
+      "path": "commands/system-compiler-admission-four/process-exit.json",
+      "provider": {
+        "content": [
+          {
+            "type": "text",
+            "text": "tool call error: tool call failed for `codex_apps/sentinelx.sentinel_read`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+          }
+        ],
+        "isError": true
+      }
+    },
+    {
+      "path": "source-before.json",
+      "provider": {
+        "content": [
+          {
+            "type": "text",
+            "text": "tool call error: tool call failed for `codex_apps/sentinelx.sentinel_read`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+          }
+        ],
+        "isError": true
+      }
+    },
+    {
+      "path": "source-after.json",
+      "provider": {
+        "content": [
+          {
+            "type": "text",
+            "text": "tool call error: tool call failed for `codex_apps/sentinelx.sentinel_read`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+          }
+        ],
+        "isError": true
+      }
+    }
+  ]
+}

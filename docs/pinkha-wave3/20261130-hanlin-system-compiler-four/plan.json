@@ -1,0 +1,122 @@
+{
+  "schema": "pinkha-system-compiler-four-source-test-plan-v1",
+  "ready": true,
+  "root": "/Users/m1/builds/pinkha-hanlin-system-compiler-four-20261130-1",
+  "authority": "Root's explicit one-time four-new-method pure Python qualification task, 2026-11-30; no workflow or compiler authorization.",
+  "sourceRepository": "davidpovarsky/hanlin-ai",
+  "sourceBaseCommit": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+  "inputs": [
+    {
+      "path": "Scripts/Runtime/current_preparation_reuse.py",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "e4a1d6f319069f9518f7bd480fd393d3f36aa05d",
+      "bytes": 57258,
+      "sha256": "4fd1c9e28de98065fd0957ae5be858e0079bb8bd612d6b1f095ef272ad1d28cc"
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "b7d4ccd179edcf4f207befaf02a8d11b7eefdf15",
+      "bytes": 145525,
+      "sha256": "65ff9067de5058446572db50cdd0b6322c7b1750ae0f1a2d946494fe44e073fb"
+    },
+    {
+      "path": "Scripts/Runtime/Tests/test_system_compiler_admission.py",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "3a8714352ed9a1d62092b80f7af71aab90efe36d",
+      "bytes": 7536,
+      "sha256": "7c372ebd48d3f175159493c62391f6790fc0b939bcdad5a1604b5295bb8ff48c"
+    },
+    {
+      "path": "Scripts/Runtime/Tests/test_current_preparation_reuse.py",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "12316c756107cdfe33d4f1afd5308cb2ec3bd0bd",
+      "bytes": 4572,
+      "sha256": "aa6efc43562977d6d1702d293b0078a9f9e0f4e69f9e19e2f350de49b2cde3dc"
+    },
+    {
+      "path": "controls/owned73bb.py",
+      "repository": "davidpovarsky/anytype-swift",
+      "gitBlob": "84d83377bf23fa25e7b4cd598bcf3a6fd9159187",
+      "bytes": 63344,
+      "sha256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a"
+    }
+  ],
+  "inputCount": 5,
+  "inputBytes": 278235,
+  "resource": {
+    "freshAdmissionBytes": 2298478592,
+    "liveFloorBytes": 2147483648,
+    "concurrentReserveBytes": 134217728,
+    "ownedAllocationCapBytes": 16777216,
+    "sourceStagingSeconds": 45,
+    "ownedTestSeconds": 60,
+    "phaseSeconds": 120,
+    "providerSeconds": 180,
+    "childFileSizeLimitBytes": 2097152,
+    "providerTemporaryControlAllowanceBytes": 1048576,
+    "wrapperLiveFloorIncludingReserveBytes": 2281701376,
+    "wrapperLiveObservationSeconds": 0.25
+  },
+  "syntaxOnlySources": [
+    "Scripts/Runtime/current_preparation_reuse.py",
+    "Scripts/ProductSplit/sdk_mini_composition.py",
+    "Scripts/Runtime/Tests/test_system_compiler_admission.py"
+  ],
+  "command": {
+    "argv": [
+      "/opt/homebrew/opt/python@3.12/bin/python3.12",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "Scripts.Runtime.Tests.test_system_compiler_admission.SystemCompilerAdmissionTests.test_fixed_system_metadata_requires_exact_root_regular_size_and_positive_links",
+      "Scripts.Runtime.Tests.test_system_compiler_admission.SystemCompilerAdmissionTests.test_fixed_system_reader_refuses_metadata_changes_before_and_after_read",
+      "Scripts.Runtime.Tests.test_system_compiler_admission.SystemCompilerAdmissionTests.test_merged_swift_streams_preserve_both_originals_and_refuse_drift",
+      "Scripts.Runtime.Tests.test_system_compiler_admission.SystemCompilerAdmissionTests.test_current_child_keeps_b77_and_5fa_as_distinct_literal_ancestors"
+    ],
+    "label": "system-compiler-admission-four",
+    "cwd": "$ROOT/source",
+    "environmentOverrides": {
+      "TMPDIR": "$ROOT/fixtures",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": ""
+    }
+  },
+  "selectedTests": [
+    "test_fixed_system_metadata_requires_exact_root_regular_size_and_positive_links",
+    "test_fixed_system_reader_refuses_metadata_changes_before_and_after_read",
+    "test_merged_swift_streams_preserve_both_originals_and_refuse_drift",
+    "test_current_child_keeps_b77_and_5fa_as_distinct_literal_ancestors"
+  ],
+  "expectedCount": 4,
+  "preservation": {
+    "sourceReadbackBeforeAfter": true,
+    "sourceContentMutation": false,
+    "ownerWholeUnchanged": true,
+    "builderFloorUnchanged": true,
+    "originalLogsAndProcessRecords": true,
+    "createOnly": true,
+    "authorizationRetained": true
+  },
+  "executionRestrictions": {
+    "maxOwnedGroups": 1,
+    "sourceTransfersOnly": true,
+    "networkChildren": 0,
+    "compilerCommands": 0,
+    "nativeCommands": 0,
+    "productInputs": 0,
+    "gitMutations": 0,
+    "acceptedSuiteReplays": 0,
+    "automaticRetry": false,
+    "providerBootstrap": "Existing Sentinel Python process exec-replaced by exact /opt/homebrew/opt/python@3.12/bin/python3.12; no additional child",
+    "realSystemCompilerMetadataReads": 0,
+    "testDiscovery": false,
+    "sourceImports": {
+      "reviewedHelper": "e4a1d6f319069f9518f7bd480fd393d3f36aa05d",
+      "fixtureDataOnly": "12316c756107cdfe33d4f1afd5308cb2ec3bd0bd",
+      "ownerWholeUnchanged": "84d83377bf23fa25e7b4cd598bcf3a6fd9159187",
+      "controller": "AST_ONLY"
+    }
+  }
+}

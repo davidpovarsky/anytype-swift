@@ -1,0 +1,1149 @@
+{
+  "schema": "pinkha-gnu7-changed-nine-file-four-link-witness-whole-derivation-v1",
+  "status": "SOURCE_ONLY_COMPLETE_FORWARD_INVERSE_NO_HOST_RUN",
+  "scope": "Exact distinct received-current 9-file/4-link byte/target witness; all prior sources, original failed GNU7 result and accepted metadata observations remain unchanged.",
+  "donor": {
+    "source": {
+      "gitBlob": "1b744e94582f146c3552f3f0688bfbab0dd5f25e",
+      "bytes": 33378,
+      "sha256": "a347263dec9972168385200147958992fbeec41e6d70731f825c5c1143ecb58d"
+    },
+    "packet": {
+      "gitBlob": "b11b1eaf2f850f81e95c822d06137655784ca88e",
+      "bytes": 8530,
+      "sha256": "7839f0892f0d616dc80dd5f971f19ad35649936cab6cae65eb349bb044ba44c2"
+    },
+    "rootPeer": {
+      "gitBlob": "4328a3adef07585179d2e061c3538ae1bcc9ceef",
+      "bytes": 3658,
+      "sha256": "07d09aa38afcbd04661290ac1f38325c7b9e213475c1e9292340c9dec1f479bc"
+    }
+  },
+  "current": {
+    "source": {
+      "gitBlob": "e6319eb3a99694e0f2c51dc294d9b0d629a24e52",
+      "bytes": 38393,
+      "sha256": "d476355ccf64f1ce283fb9bcc2b0225642ee313b8d5f0421e9ea71dbd277fb0a"
+    },
+    "packet": {
+      "gitBlob": "7d143da05466dc2a2cf1a02038de13cc12af8553",
+      "bytes": 13109,
+      "sha256": "ddd8636175748e1b71e894f0bc3dfcdd42fcb3d9f5e73dcffb01fc9dc62eb2b5"
+    }
+  },
+  "wholeSourceDerivation": {
+    "ruleCount": 13,
+    "occurrenceCount": 13,
+    "ruleRepresentation": "Ordered complete UTF-8 literal replacements; all source bytes ASCII. Offsets are zero-based positions in each immediately preceding source. Intermediate pins are calculated whole-body identities, not claims that intermediate blobs were published.",
+    "rules": [
+      {
+        "label": "exact current thirteen-input and nine-ancestor packet",
+        "before": "PAYLOAD_TEXT = r'''{\n  \"schema\": \"pinkha-gnu7-exact-changed-four-file-four-link-byte-witness-inputs-v1\",\n  \"originalCurrentRows\": {\n    \"gitBlob\": \"eec42451cc7ba71f5f0bb4f0b1b2adab51b44bc8\",\n    \"bytes\": 54530,\n    \"sha256\": \"921138c8f49bd6c8002c3c5c610617a8c94d1010d5b4f2a06cffebeaa352b4f3\"\n  },\n  \"current66\": {\n    \"gitBlob\": \"b12895e4f7f90b441b023ac893a824e22ff62b4f\",\n    \"bytes\": 29942,\n    \"sha256\": \"268168b4a7e353ba414e507b72413d0ba4b6928cfc443ceae33de4f0fae4ba5d\"\n  },\n  \"current66RootQualification\": {\n    \"gitBlob\": \"2d96dd3da2cc438776866d53fb71f08ccc4986f2\",\n    \"bytes\": 10164,\n    \"sha256\": \"7e3c18c7145d11586099c07f7cf6f66659469738a25676af0c0a91f7b9defb6e\"\n  },\n  \"current23\": {\n    \"gitBlob\": \"3b3de9c189904b1ee32820534a4a4928147dbec2\",\n    \"bytes\": 10520,\n    \"sha256\": \"1a02fe42e64cde93509e2b5e60b5e0f2c500330b21408f40009326704ccf6281\"\n  },\n  \"current23RootQualification\": {\n    \"gitBlob\": \"413b5ff34c1cac164d7dce47bbcdf16b1043d16c\",\n    \"bytes\": 16719,\n    \"sha256\": \"eefe37e064d942e57fb8a2fd7a6dd11dd2803b4aef34c70772f3e106e17afcde\"\n  },\n  \"originalExpectationPreserved\": true,\n  \"files\": 4,\n  \"filePayloadBytes\": 3691896,\n  \"symlinks\": 4,\n  \"symlinkTargetBytes\": 77,\n  \"currentFull11RequiredExactly\": true,\n  \"currentReadlinkMayNotIgnoreAtime\": true,\n  \"noUnchangedFileOrSymlinkPayloadReads\": true,\n  \"noGNUOrOriginalNineteenReplay\": true,\n  \"rows\": [\n    {\n      \"path\": \"/usr/bin/aarch64-linux-gnu-ld.bfd\",\n      \"kind\": \"file\",\n      \"originalFull11\": [\n        \"2049\",\n        \"27339\",\n        \"33261\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"1710520\",\n        \"3352\",\n        \"1795880060549340764\",\n        \"1795561426000000000\",\n        \"1795761442344644166\"\n      ],\n      \"currentFull11\": [\n        \"2049\",\n        \"27339\",\n        \"33261\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"1710520\",\n        \"3352\",\n        \"1795973490697168121\",\n        \"1795561426000000000\",\n        \"1795761442344644166\"\n      ],\n      \"bytes\": 1710520,\n      \"sha256\": \"aac012933892966dfa15721410d78f79a8f90a67df939b1a0dd9fbe4c9f7c142\"\n    },\n    {\n      \"path\": \"/usr/lib/aarch64-linux-gnu/libbfd-2.42-system.so\",\n      \"kind\": \"file\",\n      \"originalFull11\": [\n        \"2049\",\n        \"27650\",\n        \"33188\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"1648264\",\n        \"3232\",\n        \"1795880060505340521\",\n        \"1795561426000000000\",\n        \"1795761442497645034\"\n      ],\n      \"currentFull11\": [\n        \"2049\",\n        \"27650\",\n        \"33188\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"1648264\",\n        \"3232\",\n        \"1795973490701168144\",\n        \"1795561426000000000\",\n        \"1795761442497645034\"\n      ],\n      \"bytes\": 1648264,\n      \"sha256\": \"f4d5f4c5d02754e67c9a28a6ded40f8c01c1d54a449caa3e773965559cf9da5f\"\n    },\n    {\n      \"path\": \"/usr/lib/aarch64-linux-gnu/libctf.so.0.0.0\",\n      \"kind\": \"file\",\n      \"originalFull11\": [\n        \"2049\",\n        \"27306\",\n        \"33188\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"265360\",\n        \"520\",\n        \"1795880060553340786\",\n        \"1795561426000000000\",\n        \"1795761441794641048\"\n      ],\n      \"currentFull11\": [\n        \"2049\",\n        \"27306\",\n        \"33188\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"265360\",\n        \"520\",\n        \"1795973490711168203\",\n        \"1795561426000000000\",\n        \"1795761441794641048\"\n      ],\n      \"bytes\": 265360,\n      \"sha256\": \"4702dd4f56a0d3cecb8fcfd999692c4cb1c2d465c86194a1cb6f8d545710e5b5\"\n    },\n    {\n      \"path\": \"/usr/lib/aarch64-linux-gnu/libsframe.so.1.0.0\",\n      \"kind\": \"file\",\n      \"originalFull11\": [\n        \"2049\",\n        \"29799\",\n        \"33188\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"67752\",\n        \"136\",\n        \"1795880060511340555\",\n        \"1795561426000000000\",\n        \"1795761442808646797\"\n      ],\n      \"currentFull11\": [\n        \"2049\",\n        \"29799\",\n        \"33188\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"67752\",\n        \"136\",\n        \"1795973490736168349\",\n        \"1795561426000000000\",\n        \"1795761442808646797\"\n      ],\n      \"bytes\": 67752,\n      \"sha256\": \"8e9034d71e37faa9dad221826db3f563c42bcb1a2a7c875a5b8b662612906673\"\n    },\n    {\n      \"path\": \"/usr/bin/aarch64-linux-gnu-ld\",\n      \"kind\": \"symlink\",\n      \"originalFull11\": [\n        \"2049\",\n        \"27640\",\n        \"41471\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"24\",\n        \"0\",\n        \"1795880060543340731\",\n        \"1795561426000000000\",\n        \"1795761442347644183\"\n      ],\n      \"currentFull11\": [\n        \"2049\",\n        \"27640\",\n        \"41471\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"24\",\n        \"0\",\n        \"1795973490664167928\",\n        \"1795561426000000000\",\n        \"1795761442347644183\"\n      ],\n      \"targetBase64\": \"YWFyY2g2NC1saW51eC1nbnUtbGQuYmZk\",\n      \"targetBytes\": 24,\n      \"targetSHA256\": \"9217abe3fa9d6679f564c3f09b29dfa3e5306350fadc68d1451c75ffd6a1b41e\"\n    },\n    {\n      \"path\": \"/usr/bin/ld\",\n      \"kind\": \"symlink\",\n      \"originalFull11\": [\n        \"2049\",\n        \"28933\",\n        \"41471\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"20\",\n        \"0\",\n        \"1795880060543340731\",\n        \"1795561426000000000\",\n        \"1795761442597645601\"\n      ],\n      \"currentFull11\": [\n        \"2049\",\n        \"28933\",\n        \"41471\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"20\",\n        \"0\",\n        \"1795973490664167928\",\n        \"1795561426000000000\",\n        \"1795761442597645601\"\n      ],\n      \"targetBase64\": \"YWFyY2g2NC1saW51eC1nbnUtbGQ=\",\n      \"targetBytes\": 20,\n      \"targetSHA256\": \"66d58a235bd16a87523430c25e29fa62a1ddec8b069a666a452a93e3d5d7791d\"\n    },\n    {\n      \"path\": \"/usr/lib/aarch64-linux-gnu/libctf.so.0\",\n      \"kind\": \"symlink\",\n      \"originalFull11\": [\n        \"2049\",\n        \"27307\",\n        \"41471\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"15\",\n        \"0\",\n        \"1795880060552340781\",\n        \"1795561426000000000\",\n        \"1795761441794641048\"\n      ],\n      \"currentFull11\": [\n        \"2049\",\n        \"27307\",\n        \"41471\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"15\",\n        \"0\",\n        \"1795973490710168197\",\n        \"1795561426000000000\",\n        \"1795761441794641048\"\n      ],\n      \"targetBase64\": \"bGliY3RmLnNvLjAuMC4w\",\n      \"targetBytes\": 15,\n      \"targetSHA256\": \"9767e74abed62ddd8e2418a7bc4a2f6292bb76233c41dbe6c9dcffc2ad594d00\"\n    },\n    {\n      \"path\": \"/usr/lib/aarch64-linux-gnu/libsframe.so.1\",\n      \"kind\": \"symlink\",\n      \"originalFull11\": [\n        \"2049\",\n        \"29800\",\n        \"41471\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"18\",\n        \"0\",\n        \"1795880060510340549\",\n        \"1795561426000000000\",\n        \"1795761442808646797\"\n      ],\n      \"currentFull11\": [\n        \"2049\",\n        \"29800\",\n        \"41471\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"18\",\n        \"0\",\n        \"1795973490716500634\",\n        \"1795561426000000000\",\n        \"1795761442808646797\"\n      ],\n      \"targetBase64\": \"bGlic2ZyYW1lLnNvLjEuMC4w\",\n      \"targetBytes\": 18,\n      \"targetSHA256\": \"f9b8d67bf129b1221c49fe7264d0ff97c6e55535399bbbd67f687138677da64c\"\n    }\n  ],\n  \"ancestors\": [\n    {\n      \"path\": \"/\",\n      \"metadata11\": [\n        \"2049\",\n        \"2\",\n        \"16877\",\n        \"0\",\n        \"0\",\n        \"24\",\n        \"4096\",\n        \"8\",\n        \"1795946849021999087\",\n        \"1795858723017323876\",\n        \"1795858723017323876\"\n      ]\n    },\n    {\n      \"path\": \"/usr\",\n      \"metadata11\": [\n        \"2049\",\n        \"1682\",\n        \"16877\",\n        \"0\",\n        \"0\",\n        \"12\",\n        \"4096\",\n        \"8\",\n        \"1795901764698181528\",\n        \"1788472945679386376\",\n        \"1788472945679386376\"\n      ]\n    },\n    {\n      \"path\": \"/usr/bin\",\n      \"metadata11\": [\n        \"2049\",\n        \"1683\",\n        \"16877\",\n        \"0\",\n        \"0\",\n        \"2\",\n        \"36864\",\n        \"72\",\n        \"1795935247023805985\",\n        \"1795761442614687537\",\n        \"1795761442614687537\"\n      ]\n    },\n    {\n      \"path\": \"/usr/lib\",\n      \"metadata11\": [\n        \"2049\",\n        \"4177\",\n        \"16877\",\n        \"0\",\n        \"0\",\n        \"88\",\n        \"4096\",\n        \"8\",\n        \"1795959236536204806\",\n        \"1795587855035194678\",\n        \"1795587855035194678\"\n      ]\n    },\n    {\n      \"path\": \"/usr/lib/aarch64-linux-gnu\",\n      \"metadata11\": [\n        \"2049\",\n        \"4852\",\n        \"16877\",\n        \"0\",\n        \"0\",\n        \"61\",\n        \"69632\",\n        \"144\",\n        \"1795959236535204800\",\n        \"1795761490787918986\",\n        \"1795761490787918986\"\n      ]\n    }\n  ]\n}\n'''",
+        "after": "PAYLOAD_TEXT = r'''{\n  \"schema\": \"pinkha-gnu7-exact-changed-nine-file-four-link-byte-witness-inputs-v1\",\n  \"originalCurrentRows\": {\n    \"gitBlob\": \"eec42451cc7ba71f5f0bb4f0b1b2adab51b44bc8\",\n    \"bytes\": 54530,\n    \"sha256\": \"921138c8f49bd6c8002c3c5c610617a8c94d1010d5b4f2a06cffebeaa352b4f3\"\n  },\n  \"current66\": {\n    \"gitBlob\": \"67eb269af75fee24ba09d31f3b6a0f7443c0d413\",\n    \"bytes\": 29946,\n    \"sha256\": \"9ad76b4b19891a9aefdb09595f356026e61536f47c44382fc95bfbd9d3a3eef9\"\n  },\n  \"current66RootQualification\": {\n    \"gitBlob\": \"35b09a5eaae3e47632e39d4d9c5a5b64d92770b4\",\n    \"bytes\": 8415,\n    \"sha256\": \"c3b4be263806f415236a3c678d1dd2257b61d6eb3db83b3b0b2ba7672556fe3c\"\n  },\n  \"current23\": {\n    \"gitBlob\": \"03948d5f1457c9c8fe3497d5bd25550ed792a616\",\n    \"bytes\": 10512,\n    \"sha256\": \"cb80ccc91b70d904b2b800238ed8d0650d7f7cab77048357921c67edee481eb0\"\n  },\n  \"current23RootQualification\": {\n    \"gitBlob\": \"acc1bf2c6cba7f5e5b1c15cd64b612595efbcdcf\",\n    \"bytes\": 12452,\n    \"sha256\": \"a8cfb7ad02d786ec87cb6ef2e2b2ba940c5c4a973d526d6b24c3688905bf09af\"\n  },\n  \"originalExpectationPreserved\": true,\n  \"files\": 9,\n  \"filePayloadBytes\": 39813936,\n  \"symlinks\": 4,\n  \"symlinkTargetBytes\": 50,\n  \"currentFull11RequiredExactly\": true,\n  \"currentReadlinkMayNotIgnoreAtime\": true,\n  \"noUnchangedFileOrSymlinkPayloadReads\": true,\n  \"noGNUOrOriginalNineteenReplay\": true,\n  \"rows\": [\n    {\n      \"path\": \"/usr/bin/aarch64-linux-gnu-as\",\n      \"kind\": \"file\",\n      \"originalFull11\": [\n        \"2049\",\n        \"27328\",\n        \"33261\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"464304\",\n        \"912\",\n        \"1795880060493340455\",\n        \"1795561426000000000\",\n        \"1795761442343644161\"\n      ],\n      \"currentFull11\": [\n        \"2049\",\n        \"27328\",\n        \"33261\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"464304\",\n        \"912\",\n        \"1795990780556007853\",\n        \"1795561426000000000\",\n        \"1795761442343644161\"\n      ],\n      \"bytes\": 464304,\n      \"sha256\": \"0a4b64d35e4e7a5498ce20c98b2eb8d9ff03e0734e2b822d19698e3e64f7a2df\"\n    },\n    {\n      \"path\": \"/usr/bin/python3.12\",\n      \"kind\": \"file\",\n      \"originalFull11\": [\n        \"2049\",\n        \"8118\",\n        \"33261\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"7845048\",\n        \"15328\",\n        \"1795904599677730172\",\n        \"1788171506000000000\",\n        \"1789108964073667889\"\n      ],\n      \"currentFull11\": [\n        \"2049\",\n        \"8118\",\n        \"33261\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"7845048\",\n        \"15328\",\n        \"1795990999451293676\",\n        \"1788171506000000000\",\n        \"1789108964073667889\"\n      ],\n      \"bytes\": 7845048,\n      \"sha256\": \"c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960\"\n    },\n    {\n      \"path\": \"/usr/lib/aarch64-linux-gnu/libisl.so.23.3.0\",\n      \"kind\": \"file\",\n      \"originalFull11\": [\n        \"2049\",\n        \"102267\",\n        \"33188\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"2104984\",\n        \"4112\",\n        \"1795838902990511701\",\n        \"1727872850000000000\",\n        \"1795391110372926177\"\n      ],\n      \"currentFull11\": [\n        \"2049\",\n        \"102267\",\n        \"33188\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"2104984\",\n        \"4112\",\n        \"1795990780388006866\",\n        \"1727872850000000000\",\n        \"1795391110372926177\"\n      ],\n      \"bytes\": 2104984,\n      \"sha256\": \"82214043361a89715b1bf57119ec4b1efb222e9be91a2d66f5a70de234a4ac99\"\n    },\n    {\n      \"path\": \"/usr/lib/aarch64-linux-gnu/libmpc.so.3.3.1\",\n      \"kind\": \"file\",\n      \"originalFull11\": [\n        \"2049\",\n        \"102274\",\n        \"33188\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"134232\",\n        \"264\",\n        \"1795838902997511742\",\n        \"1727872851000000000\",\n        \"1795391110466926732\"\n      ],\n      \"currentFull11\": [\n        \"2049\",\n        \"102274\",\n        \"33188\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"134232\",\n        \"264\",\n        \"1795990780394006901\",\n        \"1727872851000000000\",\n        \"1795391110466926732\"\n      ],\n      \"bytes\": 134232,\n      \"sha256\": \"be158750ea9bb031210a7c274f30c88a875f4c0440f27de81578f8ba90de490a\"\n    },\n    {\n      \"path\": \"/usr/lib/aarch64-linux-gnu/libopcodes-2.42-system.so\",\n      \"kind\": \"file\",\n      \"originalFull11\": [\n        \"2049\",\n        \"27653\",\n        \"33188\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"1381392\",\n        \"2712\",\n        \"1795880060499340488\",\n        \"1795561426000000000\",\n        \"1795761442497645034\"\n      ],\n      \"currentFull11\": [\n        \"2049\",\n        \"27653\",\n        \"33188\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"1381392\",\n        \"2712\",\n        \"1795990780561007882\",\n        \"1795561426000000000\",\n        \"1795761442497645034\"\n      ],\n      \"bytes\": 1381392,\n      \"sha256\": \"ada082f2f287f5481d54bf9601917156bf1b05b766bacc0251efaa2a543365d2\"\n    },\n    {\n      \"path\": \"/usr/lib/aarch64-linux-gnu/libseccomp.so.2.5.5\",\n      \"kind\": \"file\",\n      \"originalFull11\": [\n        \"2049\",\n        \"5157\",\n        \"33188\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"133296\",\n        \"264\",\n        \"1795904224016542845\",\n        \"1723170801000000000\",\n        \"1787399920938170025\"\n      ],\n      \"currentFull11\": [\n        \"2049\",\n        \"5157\",\n        \"33188\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"133296\",\n        \"264\",\n        \"1795990624669092276\",\n        \"1723170801000000000\",\n        \"1787399920938170025\"\n      ],\n      \"bytes\": 133296,\n      \"sha256\": \"3d128123b494ca9e88f3c237b0912397145af1754e86ea99f460af6857441f19\"\n    },\n    {\n      \"path\": \"/usr/lib/aarch64-linux-gnu/libzstd.so.1.5.5\",\n      \"kind\": \"file\",\n      \"originalFull11\": [\n        \"2049\",\n        \"4882\",\n        \"33188\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"657432\",\n        \"1288\",\n        \"1795903408157781731\",\n        \"1723170802000000000\",\n        \"1787399920898168656\"\n      ],\n      \"currentFull11\": [\n        \"2049\",\n        \"4882\",\n        \"33188\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"657432\",\n        \"1288\",\n        \"1795989885364744326\",\n        \"1723170802000000000\",\n        \"1787399920898168656\"\n      ],\n      \"bytes\": 657432,\n      \"sha256\": \"fe726238b170b83aa83bf1f8a79109b8b61b9eb45234304511d093bbe5f5fb20\"\n    },\n    {\n      \"path\": \"/usr/libexec/gcc/aarch64-linux-gnu/13/cc1\",\n      \"kind\": \"file\",\n      \"originalFull11\": [\n        \"2049\",\n        \"533225\",\n        \"33261\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"26761448\",\n        \"52280\",\n        \"1795880060365339748\",\n        \"1766091591000000000\",\n        \"1795391110832928891\"\n      ],\n      \"currentFull11\": [\n        \"2049\",\n        \"533225\",\n        \"33261\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"26761448\",\n        \"52280\",\n        \"1795990780379006813\",\n        \"1766091591000000000\",\n        \"1795391110832928891\"\n      ],\n      \"bytes\": 26761448,\n      \"sha256\": \"64edfe466dd55c4216c006e9fa237af012e4974281dd4d11640aacfc3b3693af\"\n    },\n    {\n      \"path\": \"/usr/libexec/gcc/aarch64-linux-gnu/13/collect2\",\n      \"kind\": \"file\",\n      \"originalFull11\": [\n        \"2049\",\n        \"533343\",\n        \"33261\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"331800\",\n        \"656\",\n        \"1795838903120512459\",\n        \"1766091591000000000\",\n        \"1795391112788940428\"\n      ],\n      \"currentFull11\": [\n        \"2049\",\n        \"533343\",\n        \"33261\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"331800\",\n        \"656\",\n        \"1795990781571013815\",\n        \"1766091591000000000\",\n        \"1795391112788940428\"\n      ],\n      \"bytes\": 331800,\n      \"sha256\": \"f116dad8aa42ff4feff154ccfb2db9ecc79edcccb5c2e34244aff80ad123ab19\"\n    },\n    {\n      \"path\": \"/bin\",\n      \"kind\": \"symlink\",\n      \"originalFull11\": [\n        \"2049\",\n        \"12\",\n        \"41471\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"7\",\n        \"0\",\n        \"1795903428448900120\",\n        \"1713791283000000000\",\n        \"1787399920529156026\"\n      ],\n      \"currentFull11\": [\n        \"2049\",\n        \"12\",\n        \"41471\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"7\",\n        \"0\",\n        \"1795989864082619060\",\n        \"1713791283000000000\",\n        \"1787399920529156026\"\n      ],\n      \"targetBase64\": \"dXNyL2Jpbg==\",\n      \"targetBytes\": 7,\n      \"targetSHA256\": \"51eb85985e2f36e92fb2e18d663412b7bb94839f546901884eda4936683d9481\"\n    },\n    {\n      \"path\": \"/lib\",\n      \"kind\": \"symlink\",\n      \"originalFull11\": [\n        \"2049\",\n        \"1665\",\n        \"41471\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"7\",\n        \"0\",\n        \"1795903402378748013\",\n        \"1713791283000000000\",\n        \"1787399920624159277\"\n      ],\n      \"currentFull11\": [\n        \"2049\",\n        \"1665\",\n        \"41471\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"7\",\n        \"0\",\n        \"1795989802797258286\",\n        \"1713791283000000000\",\n        \"1787399920624159277\"\n      ],\n      \"targetBase64\": \"dXNyL2xpYg==\",\n      \"targetBytes\": 7,\n      \"targetSHA256\": \"bb40df61b3e0947109adb2e4d4ec41261d2c50580463391f34d67b5f30712176\"\n    },\n    {\n      \"path\": \"/usr/bin/as\",\n      \"kind\": \"symlink\",\n      \"originalFull11\": [\n        \"2049\",\n        \"27693\",\n        \"41471\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"20\",\n        \"0\",\n        \"1795880060492340450\",\n        \"1795561426000000000\",\n        \"1795761442597645601\"\n      ],\n      \"currentFull11\": [\n        \"2049\",\n        \"27693\",\n        \"41471\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"20\",\n        \"0\",\n        \"1795990780555007847\",\n        \"1795561426000000000\",\n        \"1795761442597645601\"\n      ],\n      \"targetBase64\": \"YWFyY2g2NC1saW51eC1nbnUtYXM=\",\n      \"targetBytes\": 20,\n      \"targetSHA256\": \"540cec85f2e8fc08497a341c6c53e792d0527a3948330964cf8da07e70af31be\"\n    },\n    {\n      \"path\": \"/usr/lib/aarch64-linux-gnu/libzstd.so.1\",\n      \"kind\": \"symlink\",\n      \"originalFull11\": [\n        \"2049\",\n        \"4888\",\n        \"41471\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"16\",\n        \"0\",\n        \"1795903408157781731\",\n        \"1723170802000000000\",\n        \"1787399920899168690\"\n      ],\n      \"currentFull11\": [\n        \"2049\",\n        \"4888\",\n        \"41471\",\n        \"0\",\n        \"0\",\n        \"1\",\n        \"16\",\n        \"0\",\n        \"1795989885364744326\",\n        \"1723170802000000000\",\n        \"1787399920899168690\"\n      ],\n      \"targetBase64\": \"bGlienN0ZC5zby4xLjUuNQ==\",\n      \"targetBytes\": 16,\n      \"targetSHA256\": \"47219504e8c0116b3b30e7b3b7b4b38277b4156ea7e9167f13b95bc4803d89a3\"\n    }\n  ],\n  \"ancestors\": [\n    {\n      \"path\": \"/\",\n      \"metadata11\": [\n        \"2049\",\n        \"2\",\n        \"16877\",\n        \"0\",\n        \"0\",\n        \"24\",\n        \"4096\",\n        \"8\",\n        \"1795946849021999087\",\n        \"1795858723017323876\",\n        \"1795858723017323876\"\n      ]\n    },\n    {\n      \"path\": \"/usr\",\n      \"metadata11\": [\n        \"2049\",\n        \"1682\",\n        \"16877\",\n        \"0\",\n        \"0\",\n        \"12\",\n        \"4096\",\n        \"8\",\n        \"1795901764698181528\",\n        \"1788472945679386376\",\n        \"1788472945679386376\"\n      ]\n    },\n    {\n      \"path\": \"/usr/bin\",\n      \"metadata11\": [\n        \"2049\",\n        \"1683\",\n        \"16877\",\n        \"0\",\n        \"0\",\n        \"2\",\n        \"36864\",\n        \"72\",\n        \"1795935247023805985\",\n        \"1795761442614687537\",\n        \"1795761442614687537\"\n      ]\n    },\n    {\n      \"path\": \"/usr/lib\",\n      \"metadata11\": [\n        \"2049\",\n        \"4177\",\n        \"16877\",\n        \"0\",\n        \"0\",\n        \"88\",\n        \"4096\",\n        \"8\",\n        \"1795959236536204806\",\n        \"1795587855035194678\",\n        \"1795587855035194678\"\n      ]\n    },\n    {\n      \"path\": \"/usr/lib/aarch64-linux-gnu\",\n      \"metadata11\": [\n        \"2049\",\n        \"4852\",\n        \"16877\",\n        \"0\",\n        \"0\",\n        \"61\",\n        \"69632\",\n        \"144\",\n        \"1795959236535204800\",\n        \"1795761490787918986\",\n        \"1795761490787918986\"\n      ]\n    },\n    {\n      \"path\": \"/usr/libexec\",\n      \"metadata11\": [\n        \"2049\",\n        \"83609\",\n        \"16877\",\n        \"0\",\n        \"0\",\n        \"13\",\n        \"4096\",\n        \"8\",\n        \"1795901787352314470\",\n        \"1795391110555927257\",\n        \"1795391110555927257\"\n      ]\n    },\n    {\n      \"path\": \"/usr/libexec/gcc\",\n      \"metadata11\": [\n        \"2049\",\n        \"533222\",\n        \"16877\",\n        \"0\",\n        \"0\",\n        \"3\",\n        \"4096\",\n        \"8\",\n        \"1795901787358314505\",\n        \"1795391110555927257\",\n        \"1795391110555927257\"\n      ]\n    },\n    {\n      \"path\": \"/usr/libexec/gcc/aarch64-linux-gnu\",\n      \"metadata11\": [\n        \"2049\",\n        \"533223\",\n        \"16877\",\n        \"0\",\n        \"0\",\n        \"3\",\n        \"4096\",\n        \"8\",\n        \"1795901787359314511\",\n        \"1795391110555927257\",\n        \"1795391110555927257\"\n      ]\n    },\n    {\n      \"path\": \"/usr/libexec/gcc/aarch64-linux-gnu/13\",\n      \"metadata11\": [\n        \"2049\",\n        \"533224\",\n        \"16877\",\n        \"0\",\n        \"0\",\n        \"2\",\n        \"4096\",\n        \"8\",\n        \"1795901787359314511\",\n        \"1795391113939947216\",\n        \"1795391113939947216\"\n      ]\n    }\n  ]\n}\n'''",
+        "count": 1,
+        "beforeSource": {
+          "gitBlob": "1b744e94582f146c3552f3f0688bfbab0dd5f25e",
+          "bytes": 33378,
+          "sha256": "a347263dec9972168385200147958992fbeec41e6d70731f825c5c1143ecb58d"
+        },
+        "offset": 335,
+        "afterSource": {
+          "gitBlob": "6e49b93f4e12e6c8f4a58ce0e390fc25556a9e7b",
+          "bytes": 37957,
+          "sha256": "b18b9cdce6c95366e4a291e3a57583e424e2b3c935a16ccbb77c6270687631bb"
+        }
+      },
+      {
+        "label": "exact whole current packet pin",
+        "before": "PAYLOAD_PIN = {\"gitBlob\":\"b11b1eaf2f850f81e95c822d06137655784ca88e\",\"bytes\":8530,\"sha256\":\"7839f0892f0d616dc80dd5f971f19ad35649936cab6cae65eb349bb044ba44c2\"}",
+        "after": "PAYLOAD_PIN = {\"gitBlob\":\"7d143da05466dc2a2cf1a02038de13cc12af8553\",\"bytes\":13109,\"sha256\":\"ddd8636175748e1b71e894f0bc3dfcdd42fcb3d9f5e73dcffb01fc9dc62eb2b5\"}",
+        "count": 1,
+        "beforeSource": {
+          "gitBlob": "6e49b93f4e12e6c8f4a58ce0e390fc25556a9e7b",
+          "bytes": 37957,
+          "sha256": "b18b9cdce6c95366e4a291e3a57583e424e2b3c935a16ccbb77c6270687631bb"
+        },
+        "offset": 13467,
+        "afterSource": {
+          "gitBlob": "ddb05fb243ba13e94ecca1e74debf961077f823e",
+          "bytes": 37958,
+          "sha256": "41695bf15e7460050af16568c27381d821d02ba4b9400725704bbc62558f7d4d"
+        }
+      },
+      {
+        "label": "nine-file subject documentation",
+        "before": "Exactly four changed regular-file hashes and four changed raw symlink targets.",
+        "after": "Exactly nine changed regular-file hashes and four changed raw symlink targets.",
+        "count": 1,
+        "beforeSource": {
+          "gitBlob": "ddb05fb243ba13e94ecca1e74debf961077f823e",
+          "bytes": 37958,
+          "sha256": "41695bf15e7460050af16568c27381d821d02ba4b9400725704bbc62558f7d4d"
+        },
+        "offset": 3,
+        "afterSource": {
+          "gitBlob": "0dc9f7fc2dea1a8843a1e7e8912b8d81b3c976f3",
+          "bytes": 37958,
+          "sha256": "e8f742780dc5cfc26faa91b616d6fc93232f74711767a603c8a8a48b36c5cc8f"
+        }
+      },
+      {
+        "label": "specific read budget and read-call ceiling",
+        "before": "def read_chunk(fd,count):\n    global READ_REQUESTED,READ_BYTES,READ_CALLS\n    check_time()\n    need(type(count) is int and 0<count<=65536 and READ_CALLS<128 and\n         READ_REQUESTED+count<=4194304,\"prospective four-file streaming/EOF bound\")\n    READ_REQUESTED+=count\n    READ_CALLS+=1\n    value=counted(os.read,fd,count)\n    READ_BYTES+=len(value)\n    need(READ_BYTES<=3691900,\"four exact payloads plus at most four EOF probe bytes\")\n    return value\n",
+        "after": "def read_chunk(fd,count):\n    global READ_REQUESTED,READ_BYTES,READ_CALLS\n    check_time()\n    need(type(count) is int and 0<count<=65536 and READ_CALLS<624 and\n         READ_REQUESTED+count<=39813945,\"prospective exact nine-file streaming/EOF bound\")\n    READ_REQUESTED+=count\n    READ_CALLS+=1\n    value=counted(os.read,fd,count)\n    READ_BYTES+=len(value)\n    need(READ_BYTES<=39813945,\"nine exact payloads plus at most nine EOF probe bytes\")\n    return value\n",
+        "count": 1,
+        "beforeSource": {
+          "gitBlob": "0dc9f7fc2dea1a8843a1e7e8912b8d81b3c976f3",
+          "bytes": 37958,
+          "sha256": "e8f742780dc5cfc26faa91b616d6fc93232f74711767a603c8a8a48b36c5cc8f"
+        },
+        "offset": 19670,
+        "afterSource": {
+          "gitBlob": "31f54a530a8fb5639c54173988e7c2b61a475b00",
+          "bytes": 37966,
+          "sha256": "9768ede30a53981f525bf15e4c96053093832df7cd48b8b1d53f1640278e5d35"
+        }
+      },
+      {
+        "label": "current13 result schema",
+        "before": "\"schema\":\"pinkha-gnu7-fixed-changed-filelink8-byte-witness-v1\"",
+        "after": "\"schema\":\"pinkha-gnu7-fixed-changed-filelink13-byte-witness-v1\"",
+        "count": 1,
+        "beforeSource": {
+          "gitBlob": "31f54a530a8fb5639c54173988e7c2b61a475b00",
+          "bytes": 37966,
+          "sha256": "9768ede30a53981f525bf15e4c96053093832df7cd48b8b1d53f1640278e5d35"
+        },
+        "offset": 27332,
+        "afterSource": {
+          "gitBlob": "1c1a1716949fbc81c18a6c466142b6dd762c959e",
+          "bytes": 37967,
+          "sha256": "574c51012b48a1d156b95784294b5617a617d07c4cfe516b62790f28ef146aba"
+        }
+      },
+      {
+        "label": "projection diagnostic name",
+        "before": "exact immutable received changed-eight projection",
+        "after": "exact immutable received changed-thirteen projection",
+        "count": 1,
+        "beforeSource": {
+          "gitBlob": "1c1a1716949fbc81c18a6c466142b6dd762c959e",
+          "bytes": 37967,
+          "sha256": "574c51012b48a1d156b95784294b5617a617d07c4cfe516b62790f28ef146aba"
+        },
+        "offset": 28412,
+        "afterSource": {
+          "gitBlob": "3455ae0a322e2230d31de797d489c70d99d5f71f",
+          "bytes": 37970,
+          "sha256": "d3e3b9eff4fa997a76aa9116945d91a4443e407284fde020113a60b8afdee6e0"
+        }
+      },
+      {
+        "label": "closed specific13 validation",
+        "before": "    need(set(payload)=={\"schema\",\"originalCurrentRows\",\"current66\",\"current66RootQualification\",\n         \"current23\",\"current23RootQualification\",\"originalExpectationPreserved\",\n         \"files\",\"filePayloadBytes\",\"symlinks\",\"symlinkTargetBytes\",\n         \"currentFull11RequiredExactly\",\"currentReadlinkMayNotIgnoreAtime\",\n         \"noUnchangedFileOrSymlinkPayloadReads\",\"noGNUOrOriginalNineteenReplay\",\n         \"rows\",\"ancestors\"} and\n         payload[\"schema\"]==\"pinkha-gnu7-exact-changed-four-file-four-link-byte-witness-inputs-v1\" and\n         all(payload[key] is True for key in (\"originalExpectationPreserved\",\n             \"currentFull11RequiredExactly\",\"currentReadlinkMayNotIgnoreAtime\",\n             \"noUnchangedFileOrSymlinkPayloadReads\",\"noGNUOrOriginalNineteenReplay\")) and\n         (payload[\"files\"],payload[\"filePayloadBytes\"],payload[\"symlinks\"],\n          payload[\"symlinkTargetBytes\"])==(4,3691896,4,77),\n         \"closed exact original/current provenance and four-plus-four scope\")\n    rows=payload[\"rows\"]\n    expected_paths=[\n        \"/usr/bin/aarch64-linux-gnu-ld.bfd\",\n        \"/usr/lib/aarch64-linux-gnu/libbfd-2.42-system.so\",\n        \"/usr/lib/aarch64-linux-gnu/libctf.so.0.0.0\",\n        \"/usr/lib/aarch64-linux-gnu/libsframe.so.1.0.0\",\n        \"/usr/bin/aarch64-linux-gnu-ld\",\n        \"/usr/bin/ld\",\n        \"/usr/lib/aarch64-linux-gnu/libctf.so.0\",\n        \"/usr/lib/aarch64-linux-gnu/libsframe.so.1\"]\n    need(type(rows) is list and len(rows)==8 and\n         [row[\"path\"] for row in rows]==expected_paths and\n         [row[\"kind\"] for row in rows]==[\"file\"]*4+[\"symlink\"]*4,\n         \"only eight exact predetermined physical leaves\")\n    for row in rows:\n        check_time()\n        wanted=row[\"currentFull11\"]\n        original=row[\"originalFull11\"]\n        need(all(type(value) is list and len(value)==11 and\n             all(type(x) is str and x.isascii() and x.isdecimal() and x==str(int(x))\n                 for x in value) for value in (wanted,original)) and\n             [i for i in range(11) if wanted[i]!=original[i]]==[8] and\n             wanted[0]==\"2049\" and wanted[3:6]==[\"0\",\"0\",\"1\"],\n             \"genuine original/current atime-only transition; no live atime exception\")\n        if row[\"kind\"]==\"file\":\n            need(set(row)=={\"path\",\"kind\",\"originalFull11\",\"currentFull11\",\"bytes\",\"sha256\"} and\n                 stat.S_ISREG(int(wanted[2])) and type(row[\"bytes\"]) is int and\n                 0<row[\"bytes\"]<=1710520 and row[\"bytes\"]==int(wanted[6]) and\n                 type(row[\"sha256\"]) is str and len(row[\"sha256\"])==64 and\n                 all(c in \"0123456789abcdef\" for c in row[\"sha256\"]),\n                 \"one exact current ordinary file and retained complete SHA256\")\n        else:\n            need(set(row)=={\"path\",\"kind\",\"originalFull11\",\"currentFull11\",\"targetBase64\",\n                            \"targetBytes\",\"targetSHA256\"} and\n                 stat.S_ISLNK(int(wanted[2])) and type(row[\"targetBytes\"]) is int and\n                 0<row[\"targetBytes\"]<=128 and row[\"targetBytes\"]==int(wanted[6]) and\n                 type(row[\"targetBase64\"]) is str and len(row[\"targetBase64\"])<=172,\n                 \"one exact current symlink and finite original raw target\")\n            target=base64.b64decode(row[\"targetBase64\"],validate=True)\n            need(len(target)==row[\"targetBytes\"] and b\"\\0\" not in target and\n                 base64.b64encode(target).decode(\"ascii\")==row[\"targetBase64\"] and\n                 hashlib.sha256(target).hexdigest()==row[\"targetSHA256\"],\n                 \"canonical original complete raw target and SHA256\")\n    need(sum(row[\"bytes\"] for row in rows[:4])==3691896 and\n         sum(row[\"targetBytes\"] for row in rows[4:])==77,\n         \"exact complete four-file/four-target byte declarations\")\n    parent_rows=payload[\"ancestors\"]\n    need(type(parent_rows) is list and len(parent_rows)==5 and\n         [row[\"path\"] for row in parent_rows]==[\n             \"/\",\"/usr\",\"/usr/bin\",\"/usr/lib\",\"/usr/lib/aarch64-linux-gnu\"],\n         \"only the five physically necessary accepted-current ancestors\")\n    for row in parent_rows:\n        need(set(row)=={\"path\",\"metadata11\"} and type(row[\"metadata11\"]) is list and\n             len(row[\"metadata11\"])==11 and\n             all(type(x) is str and x.isascii() and x.isdecimal() and x==str(int(x))\n                 for x in row[\"metadata11\"]) and\n             stat.S_ISDIR(int(row[\"metadata11\"][2])) and\n             row[\"metadata11\"][3:5]==[\"0\",\"0\"],\n             \"complete current ordinary ancestor full11\")\n        ANCESTORS[row[\"path\"]]=list(row[\"metadata11\"])\n",
+        "after": "    need(set(payload)=={\"schema\",\"originalCurrentRows\",\"current66\",\"current66RootQualification\",\n         \"current23\",\"current23RootQualification\",\"originalExpectationPreserved\",\n         \"files\",\"filePayloadBytes\",\"symlinks\",\"symlinkTargetBytes\",\n         \"currentFull11RequiredExactly\",\"currentReadlinkMayNotIgnoreAtime\",\n         \"noUnchangedFileOrSymlinkPayloadReads\",\"noGNUOrOriginalNineteenReplay\",\n         \"rows\",\"ancestors\"} and\n         payload[\"schema\"]==\"pinkha-gnu7-exact-changed-nine-file-four-link-byte-witness-inputs-v1\" and\n         all(payload[key] is True for key in (\"originalExpectationPreserved\",\n             \"currentFull11RequiredExactly\",\"currentReadlinkMayNotIgnoreAtime\",\n             \"noUnchangedFileOrSymlinkPayloadReads\",\"noGNUOrOriginalNineteenReplay\")) and\n         (payload[\"files\"],payload[\"filePayloadBytes\"],payload[\"symlinks\"],\n          payload[\"symlinkTargetBytes\"])==(9,39813936,4,50),\n         \"closed exact original/current provenance and nine-plus-four scope\")\n    rows=payload[\"rows\"]\n    expected_paths=[\n        \"/usr/bin/aarch64-linux-gnu-as\",\n        \"/usr/bin/python3.12\",\n        \"/usr/lib/aarch64-linux-gnu/libisl.so.23.3.0\",\n        \"/usr/lib/aarch64-linux-gnu/libmpc.so.3.3.1\",\n        \"/usr/lib/aarch64-linux-gnu/libopcodes-2.42-system.so\",\n        \"/usr/lib/aarch64-linux-gnu/libseccomp.so.2.5.5\",\n        \"/usr/lib/aarch64-linux-gnu/libzstd.so.1.5.5\",\n        \"/usr/libexec/gcc/aarch64-linux-gnu/13/cc1\",\n        \"/usr/libexec/gcc/aarch64-linux-gnu/13/collect2\",\n        \"/bin\",\n        \"/lib\",\n        \"/usr/bin/as\",\n        \"/usr/lib/aarch64-linux-gnu/libzstd.so.1\"]\n    need(type(rows) is list and len(rows)==13 and\n         [row[\"path\"] for row in rows]==expected_paths and\n         [row[\"kind\"] for row in rows]==[\"file\"]*9+[\"symlink\"]*4,\n         \"only thirteen exact predetermined physical leaves\")\n    for row in rows:\n        check_time()\n        wanted=row[\"currentFull11\"]\n        original=row[\"originalFull11\"]\n        need(all(type(value) is list and len(value)==11 and\n             all(type(x) is str and x.isascii() and x.isdecimal() and x==str(int(x))\n                 for x in value) for value in (wanted,original)) and\n             [i for i in range(11) if wanted[i]!=original[i]]==[8] and\n             wanted[0]==\"2049\" and wanted[3:6]==[\"0\",\"0\",\"1\"],\n             \"genuine original/current atime-only transition; no live atime exception\")\n        if row[\"kind\"]==\"file\":\n            need(set(row)=={\"path\",\"kind\",\"originalFull11\",\"currentFull11\",\"bytes\",\"sha256\"} and\n                 stat.S_ISREG(int(wanted[2])) and type(row[\"bytes\"]) is int and\n                 0<row[\"bytes\"]<=26761448 and row[\"bytes\"]==int(wanted[6]) and\n                 type(row[\"sha256\"]) is str and len(row[\"sha256\"])==64 and\n                 all(c in \"0123456789abcdef\" for c in row[\"sha256\"]),\n                 \"one exact current ordinary file and retained complete SHA256\")\n        else:\n            need(set(row)=={\"path\",\"kind\",\"originalFull11\",\"currentFull11\",\"targetBase64\",\n                            \"targetBytes\",\"targetSHA256\"} and\n                 stat.S_ISLNK(int(wanted[2])) and type(row[\"targetBytes\"]) is int and\n                 0<row[\"targetBytes\"]<=128 and row[\"targetBytes\"]==int(wanted[6]) and\n                 type(row[\"targetBase64\"]) is str and len(row[\"targetBase64\"])<=172,\n                 \"one exact current symlink and finite original raw target\")\n            target=base64.b64decode(row[\"targetBase64\"],validate=True)\n            need(len(target)==row[\"targetBytes\"] and b\"\\0\" not in target and\n                 base64.b64encode(target).decode(\"ascii\")==row[\"targetBase64\"] and\n                 hashlib.sha256(target).hexdigest()==row[\"targetSHA256\"],\n                 \"canonical original complete raw target and SHA256\")\n    need(sum(row[\"bytes\"] for row in rows[:9])==39813936 and\n         sum(row[\"targetBytes\"] for row in rows[9:])==50,\n         \"exact complete nine-file/four-target byte declarations\")\n    parent_rows=payload[\"ancestors\"]\n    need(type(parent_rows) is list and len(parent_rows)==9 and\n         [row[\"path\"] for row in parent_rows]==[\n             \"/\",\n             \"/usr\",\n             \"/usr/bin\",\n             \"/usr/lib\",\n             \"/usr/lib/aarch64-linux-gnu\",\n             \"/usr/libexec\",\n             \"/usr/libexec/gcc\",\n             \"/usr/libexec/gcc/aarch64-linux-gnu\",\n             \"/usr/libexec/gcc/aarch64-linux-gnu/13\"],\n         \"only the nine physically necessary accepted-current ancestors\")\n    for row in parent_rows:\n        need(set(row)=={\"path\",\"metadata11\"} and type(row[\"metadata11\"]) is list and\n             len(row[\"metadata11\"])==11 and\n             all(type(x) is str and x.isascii() and x.isdecimal() and x==str(int(x))\n                 for x in row[\"metadata11\"]) and\n             stat.S_ISDIR(int(row[\"metadata11\"][2])) and\n             row[\"metadata11\"][3:5]==[\"0\",\"0\"],\n             \"complete current ordinary ancestor full11\")\n        ANCESTORS[row[\"path\"]]=list(row[\"metadata11\"])\n",
+        "count": 1,
+        "beforeSource": {
+          "gitBlob": "3455ae0a322e2230d31de797d489c70d99d5f71f",
+          "bytes": 37970,
+          "sha256": "d3e3b9eff4fa997a76aa9116945d91a4443e407284fde020113a60b8afdee6e0"
+        },
+        "offset": 28495,
+        "afterSource": {
+          "gitBlob": "ff0827a362360bf520445b603c678654d83237bc",
+          "bytes": 38392,
+          "sha256": "cf6e182a783f535e642c997ca0bfe101a56a2ca50b79fd452846d884bd6c0ec8"
+        }
+      },
+      {
+        "label": "all13 admitted before payload diagnostic",
+        "before": "all eight current leaves admitted before payload",
+        "after": "all thirteen current leaves admitted before payload",
+        "count": 1,
+        "beforeSource": {
+          "gitBlob": "ff0827a362360bf520445b603c678654d83237bc",
+          "bytes": 38392,
+          "sha256": "cf6e182a783f535e642c997ca0bfe101a56a2ca50b79fd452846d884bd6c0ec8"
+        },
+        "offset": 33974,
+        "afterSource": {
+          "gitBlob": "8c4b8e34fc8dc5aadb6876501c562d00eecb23c2",
+          "bytes": 38395,
+          "sha256": "7f21d6245b1b81b1c3c9c135504686f2f10db2e49327f4c52fe332507d850858"
+        }
+      },
+      {
+        "label": "all9 ancestors before payload diagnostic",
+        "before": "all five current ancestors joined before any payload",
+        "after": "all nine current ancestors joined before any payload",
+        "count": 1,
+        "beforeSource": {
+          "gitBlob": "8c4b8e34fc8dc5aadb6876501c562d00eecb23c2",
+          "bytes": 38395,
+          "sha256": "7f21d6245b1b81b1c3c9c135504686f2f10db2e49327f4c52fe332507d850858"
+        },
+        "offset": 34391,
+        "afterSource": {
+          "gitBlob": "981b787538dcf44047135d1852621bd4f25c5b5b",
+          "bytes": 38395,
+          "sha256": "44c559273fd4534d50c8f7b7fbfd7e08b812cb5afa7196885d74e839070390f6"
+        }
+      },
+      {
+        "label": "exact successful complete payload/target totals",
+        "before": "    need(len(HASH_OBSERVATIONS)==4 and len(LINK_OBSERVATIONS)==4 and\n         READ_BYTES==3691896 and 3691900<=READ_REQUESTED<=4194304 and\n         READ_CALLS<=128 and READLINK_CALLS==4 and TARGET_BYTES==77,\n         \"only four complete file hashes and four exact original link targets\")\n",
+        "after": "    need(len(HASH_OBSERVATIONS)==9 and len(LINK_OBSERVATIONS)==4 and\n         READ_BYTES==39813936 and READ_REQUESTED==39813945 and\n         READ_CALLS<=624 and READLINK_CALLS==4 and TARGET_BYTES==50,\n         \"only nine complete file hashes and four exact original link targets\")\n",
+        "count": 1,
+        "beforeSource": {
+          "gitBlob": "981b787538dcf44047135d1852621bd4f25c5b5b",
+          "bytes": 38395,
+          "sha256": "44c559273fd4534d50c8f7b7fbfd7e08b812cb5afa7196885d74e839070390f6"
+        },
+        "offset": 34738,
+        "afterSource": {
+          "gitBlob": "112bb647015d51c3fcab8a6598525043a125b5c2",
+          "bytes": 38388,
+          "sha256": "3884e91352297a17e5a1cbea935ff322912074ee7392d7966728602b345653d3"
+        }
+      },
+      {
+        "label": "complete13 final metadata diagnostic",
+        "before": "complete final eight-leaf metadata pass remains exactly current",
+        "after": "complete final thirteen-leaf metadata pass remains exactly current",
+        "count": 1,
+        "beforeSource": {
+          "gitBlob": "112bb647015d51c3fcab8a6598525043a125b5c2",
+          "bytes": 38388,
+          "sha256": "3884e91352297a17e5a1cbea935ff322912074ee7392d7966728602b345653d3"
+        },
+        "offset": 35172,
+        "afterSource": {
+          "gitBlob": "a0e1ba525efeca681a74d841f4fe047753f731f8",
+          "bytes": 38391,
+          "sha256": "f824271aa48e0f49eee03af5e76d1d14df8949309e0e10910faf4c4128059ade"
+        }
+      },
+      {
+        "label": "specific maximum owned descriptors for libexec depth",
+        "before": "    need(set(ANCESTOR_OBSERVATIONS)==set(ANCESTORS) and PEAK_FDS<=6,\n         \"exact five ancestor paths and statically bounded six owned descriptors\")\n",
+        "after": "    need(set(ANCESTOR_OBSERVATIONS)==set(ANCESTORS) and PEAK_FDS<=8,\n         \"exact nine ancestor paths and statically bounded eight owned descriptors\")\n",
+        "count": 1,
+        "beforeSource": {
+          "gitBlob": "a0e1ba525efeca681a74d841f4fe047753f731f8",
+          "bytes": 38391,
+          "sha256": "f824271aa48e0f49eee03af5e76d1d14df8949309e0e10910faf4c4128059ade"
+        },
+        "offset": 35310,
+        "afterSource": {
+          "gitBlob": "253acf27d46bae0e3799ad7d03c6035b9a120902",
+          "bytes": 38393,
+          "sha256": "5caf992f3e6ac2309f607c3e822656f8a4cc9bab6b9f3a16220f668bd5928b1f"
+        }
+      },
+      {
+        "label": "success scope name",
+        "before": "EXACT_CHANGED4_FILES4_TARGETS_VERIFIED_NO_GNU_REUSE_GRANT",
+        "after": "EXACT_CHANGED9_FILES4_TARGETS_VERIFIED_NO_GNU_REUSE_GRANT",
+        "count": 1,
+        "beforeSource": {
+          "gitBlob": "253acf27d46bae0e3799ad7d03c6035b9a120902",
+          "bytes": 38393,
+          "sha256": "5caf992f3e6ac2309f607c3e822656f8a4cc9bab6b9f3a16220f668bd5928b1f"
+        },
+        "offset": 35500,
+        "afterSource": {
+          "gitBlob": "e6319eb3a99694e0f2c51dc294d9b0d629a24e52",
+          "bytes": 38393,
+          "sha256": "d476355ccf64f1ce283fb9bcc2b0225642ee313b8d5f0421e9ea71dbd277fb0a"
+        }
+      }
+    ],
+    "forwardExact": true,
+    "reverseExact": true
+  },
+  "innerValidationDerivation": {
+    "outerRuleLabel": "closed specific13 validation",
+    "before": {
+      "gitBlob": "923d201e607831b01795adb6b3000c95ecbe8bd5",
+      "bytes": 4601,
+      "sha256": "00eeec0e927f2dc98b2ae6a109f8f01b6f053e0dba6472716bd4879ac42f3359"
+    },
+    "after": {
+      "gitBlob": "1c3450d87f3478e3ef4b0a4e23917a4058b6450b",
+      "bytes": 5023,
+      "sha256": "fbdf02bbd39b542af224743028b70e11fcdec958b7fb303019715a594d864013"
+    },
+    "rules": [
+      {
+        "label": "specific thirteen-row schema",
+        "before": "pinkha-gnu7-exact-changed-four-file-four-link-byte-witness-inputs-v1",
+        "after": "pinkha-gnu7-exact-changed-nine-file-four-link-byte-witness-inputs-v1",
+        "count": 1
+      },
+      {
+        "label": "exact declared payload totals",
+        "before": "==(4,3691896,4,77)",
+        "after": "==(9,39813936,4,50)",
+        "count": 1
+      },
+      {
+        "label": "scope label",
+        "before": "closed exact original/current provenance and four-plus-four scope",
+        "after": "closed exact original/current provenance and nine-plus-four scope",
+        "count": 1
+      },
+      {
+        "label": "exact current thirteen changed paths",
+        "before": "    expected_paths=[\n        \"/usr/bin/aarch64-linux-gnu-ld.bfd\",\n        \"/usr/lib/aarch64-linux-gnu/libbfd-2.42-system.so\",\n        \"/usr/lib/aarch64-linux-gnu/libctf.so.0.0.0\",\n        \"/usr/lib/aarch64-linux-gnu/libsframe.so.1.0.0\",\n        \"/usr/bin/aarch64-linux-gnu-ld\",\n        \"/usr/bin/ld\",\n        \"/usr/lib/aarch64-linux-gnu/libctf.so.0\",\n        \"/usr/lib/aarch64-linux-gnu/libsframe.so.1\"]",
+        "after": "    expected_paths=[\n        \"/usr/bin/aarch64-linux-gnu-as\",\n        \"/usr/bin/python3.12\",\n        \"/usr/lib/aarch64-linux-gnu/libisl.so.23.3.0\",\n        \"/usr/lib/aarch64-linux-gnu/libmpc.so.3.3.1\",\n        \"/usr/lib/aarch64-linux-gnu/libopcodes-2.42-system.so\",\n        \"/usr/lib/aarch64-linux-gnu/libseccomp.so.2.5.5\",\n        \"/usr/lib/aarch64-linux-gnu/libzstd.so.1.5.5\",\n        \"/usr/libexec/gcc/aarch64-linux-gnu/13/cc1\",\n        \"/usr/libexec/gcc/aarch64-linux-gnu/13/collect2\",\n        \"/bin\",\n        \"/lib\",\n        \"/usr/bin/as\",\n        \"/usr/lib/aarch64-linux-gnu/libzstd.so.1\"]",
+        "count": 1
+      },
+      {
+        "label": "only thirteen rows",
+        "before": "len(rows)==8",
+        "after": "len(rows)==13",
+        "count": 1
+      },
+      {
+        "label": "nine ordinary files",
+        "before": "[\"file\"]*4+[\"symlink\"]*4",
+        "after": "[\"file\"]*9+[\"symlink\"]*4",
+        "count": 1
+      },
+      {
+        "label": "thirteen scope label",
+        "before": "only eight exact predetermined physical leaves",
+        "after": "only thirteen exact predetermined physical leaves",
+        "count": 1
+      },
+      {
+        "label": "specific maximum cc1 size",
+        "before": "0<row[\"bytes\"]<=1710520",
+        "after": "0<row[\"bytes\"]<=26761448",
+        "count": 1
+      },
+      {
+        "label": "nine payload sum",
+        "before": "sum(row[\"bytes\"] for row in rows[:4])==3691896",
+        "after": "sum(row[\"bytes\"] for row in rows[:9])==39813936",
+        "count": 1
+      },
+      {
+        "label": "four exact target sum",
+        "before": "sum(row[\"targetBytes\"] for row in rows[4:])==77",
+        "after": "sum(row[\"targetBytes\"] for row in rows[9:])==50",
+        "count": 1
+      },
+      {
+        "label": "declaration label",
+        "before": "exact complete four-file/four-target byte declarations",
+        "after": "exact complete nine-file/four-target byte declarations",
+        "count": 1
+      },
+      {
+        "label": "nine ancestors",
+        "before": "len(parent_rows)==5",
+        "after": "len(parent_rows)==9",
+        "count": 1
+      },
+      {
+        "label": "specific ancestor membership",
+        "before": "         [row[\"path\"] for row in parent_rows]==[\n             \"/\",\"/usr\",\"/usr/bin\",\"/usr/lib\",\"/usr/lib/aarch64-linux-gnu\"],",
+        "after": "         [row[\"path\"] for row in parent_rows]==[\n             \"/\",\n             \"/usr\",\n             \"/usr/bin\",\n             \"/usr/lib\",\n             \"/usr/lib/aarch64-linux-gnu\",\n             \"/usr/libexec\",\n             \"/usr/libexec/gcc\",\n             \"/usr/libexec/gcc/aarch64-linux-gnu\",\n             \"/usr/libexec/gcc/aarch64-linux-gnu/13\"],",
+        "count": 1
+      },
+      {
+        "label": "ancestor label",
+        "before": "only the five physically necessary accepted-current ancestors",
+        "after": "only the nine physically necessary accepted-current ancestors",
+        "count": 1
+      }
+    ],
+    "forwardExact": true,
+    "reverseMethod": "Apply the same complete literals in reverse order, swapping before/after; outer whole inverse also preserves this entire block."
+  },
+  "completeHelperMap": {
+    "count": 19,
+    "unchanged": 18,
+    "changed": [
+      "read_chunk"
+    ],
+    "spanHashesAreCalculatedNotSeparatePublishedArtifacts": true,
+    "functions": [
+      {
+        "name": "check_time",
+        "beforeLine": 413,
+        "afterLine": 637,
+        "before": {
+          "gitBlob": "1ffc9ef33dd67e97c918c94dbf7c5b88ca442399",
+          "bytes": 96,
+          "sha256": "abb9519c1ba2958d6b0361978cf814551a5c86cbd7bb72f0511028f605561f60"
+        },
+        "after": {
+          "gitBlob": "1ffc9ef33dd67e97c918c94dbf7c5b88ca442399",
+          "bytes": 96,
+          "sha256": "abb9519c1ba2958d6b0361978cf814551a5c86cbd7bb72f0511028f605561f60"
+        },
+        "exact": true
+      },
+      {
+        "name": "need",
+        "beforeLine": 416,
+        "afterLine": 640,
+        "before": {
+          "gitBlob": "3eec8d94553f5863e2b3df8d39af509bb506911c",
+          "bytes": 79,
+          "sha256": "133bc66d99fdea89da422157f7ec81323ba7e9e3ffbb4412f39873eb37a6c167"
+        },
+        "after": {
+          "gitBlob": "3eec8d94553f5863e2b3df8d39af509bb506911c",
+          "bytes": 79,
+          "sha256": "133bc66d99fdea89da422157f7ec81323ba7e9e3ffbb4412f39873eb37a6c167"
+        },
+        "exact": true
+      },
+      {
+        "name": "close_error",
+        "beforeLine": 420,
+        "afterLine": 644,
+        "before": {
+          "gitBlob": "96a7456873b73b460757d92d59270fbde8b3c449",
+          "bytes": 142,
+          "sha256": "165cdfefa588d21ee6b41f58c9dfa65ab5e18edb72062e3353cb78dd94c0b744"
+        },
+        "after": {
+          "gitBlob": "96a7456873b73b460757d92d59270fbde8b3c449",
+          "bytes": 142,
+          "sha256": "165cdfefa588d21ee6b41f58c9dfa65ab5e18edb72062e3353cb78dd94c0b744"
+        },
+        "exact": true
+      },
+      {
+        "name": "custody",
+        "beforeLine": 424,
+        "afterLine": 648,
+        "before": {
+          "gitBlob": "bb84caecb7ee4496d51b4b99382c743f64294128",
+          "bytes": 512,
+          "sha256": "f6d475d2a2a8a8d3a15192340d5355ff9e492df74d65740f87f12632d54d1f5e"
+        },
+        "after": {
+          "gitBlob": "bb84caecb7ee4496d51b4b99382c743f64294128",
+          "bytes": 512,
+          "sha256": "f6d475d2a2a8a8d3a15192340d5355ff9e492df74d65740f87f12632d54d1f5e"
+        },
+        "exact": true
+      },
+      {
+        "name": "own_open",
+        "beforeLine": 433,
+        "afterLine": 657,
+        "before": {
+          "gitBlob": "ed4cfc9b8ba402b6687eb133aac505c4bdc2f2e5",
+          "bytes": 955,
+          "sha256": "918359eee46f1347349ded7e55e356476717eb0da1176abf8fcb7c12f8ecc663"
+        },
+        "after": {
+          "gitBlob": "ed4cfc9b8ba402b6687eb133aac505c4bdc2f2e5",
+          "bytes": 955,
+          "sha256": "918359eee46f1347349ded7e55e356476717eb0da1176abf8fcb7c12f8ecc663"
+        },
+        "exact": true
+      },
+      {
+        "name": "close",
+        "beforeLine": 464,
+        "afterLine": 688,
+        "before": {
+          "gitBlob": "96876f9435fd47a3007f00582dd5881da95ad70c",
+          "bytes": 590,
+          "sha256": "a2c9aa5b541ddf6610fe952ecb6ea877d7aa321be4e2ee45d71a6b473b1b2183"
+        },
+        "after": {
+          "gitBlob": "96876f9435fd47a3007f00582dd5881da95ad70c",
+          "bytes": 590,
+          "sha256": "a2c9aa5b541ddf6610fe952ecb6ea877d7aa321be4e2ee45d71a6b473b1b2183"
+        },
+        "exact": true
+      },
+      {
+        "name": "close_scanner",
+        "beforeLine": 483,
+        "afterLine": 707,
+        "before": {
+          "gitBlob": "903d1421232607a2f0ad17abdc541333e224728e",
+          "bytes": 549,
+          "sha256": "f865b49595d275be608078191349a935876fc0f9d275511c8f0876dd7d954197"
+        },
+        "after": {
+          "gitBlob": "903d1421232607a2f0ad17abdc541333e224728e",
+          "bytes": 549,
+          "sha256": "f865b49595d275be608078191349a935876fc0f9d275511c8f0876dd7d954197"
+        },
+        "exact": true
+      },
+      {
+        "name": "cleanup",
+        "beforeLine": 501,
+        "afterLine": 725,
+        "before": {
+          "gitBlob": "bf4bb4b0ab292b1a3d91418e8a546282c2c7e96f",
+          "bytes": 577,
+          "sha256": "2ca50d9f3a444692c793c29c0e6bbaa9d007e87dadd2b332fbbd25e1b799aaac"
+        },
+        "after": {
+          "gitBlob": "bf4bb4b0ab292b1a3d91418e8a546282c2c7e96f",
+          "bytes": 577,
+          "sha256": "2ca50d9f3a444692c793c29c0e6bbaa9d007e87dadd2b332fbbd25e1b799aaac"
+        },
+        "exact": true
+      },
+      {
+        "name": "preserve_inherited_limits",
+        "beforeLine": 517,
+        "afterLine": 741,
+        "before": {
+          "gitBlob": "54e6e18ff822f455652cc5d4bb10c923ecf51886",
+          "bytes": 1207,
+          "sha256": "9022cb6f8b543186e44120067916cac9aef490838a6a43b57edd010489274ad7"
+        },
+        "after": {
+          "gitBlob": "54e6e18ff822f455652cc5d4bb10c923ecf51886",
+          "bytes": 1207,
+          "sha256": "9022cb6f8b543186e44120067916cac9aef490838a6a43b57edd010489274ad7"
+        },
+        "exact": true
+      },
+      {
+        "name": "counted",
+        "beforeLine": 539,
+        "afterLine": 763,
+        "before": {
+          "gitBlob": "8f52289e83272fea5b836c1fb92d933de5d5ef14",
+          "bytes": 204,
+          "sha256": "897fd388cddafc2f6d296b69142898c4b6a46c3a5df1e7c8852881178efe1212"
+        },
+        "after": {
+          "gitBlob": "8f52289e83272fea5b836c1fb92d933de5d5ef14",
+          "bytes": 204,
+          "sha256": "897fd388cddafc2f6d296b69142898c4b6a46c3a5df1e7c8852881178efe1212"
+        },
+        "exact": true
+      },
+      {
+        "name": "meta",
+        "beforeLine": 546,
+        "afterLine": 770,
+        "before": {
+          "gitBlob": "e200fee4ed6f6010cef154e7da19292a0c896348",
+          "bytes": 222,
+          "sha256": "442941cafab1eaa0a549a8c953824d27ba9040cd6df51f980d521b984658a14d"
+        },
+        "after": {
+          "gitBlob": "e200fee4ed6f6010cef154e7da19292a0c896348",
+          "bytes": 222,
+          "sha256": "442941cafab1eaa0a549a8c953824d27ba9040cd6df51f980d521b984658a14d"
+        },
+        "exact": true
+      },
+      {
+        "name": "open_dir",
+        "beforeLine": 550,
+        "afterLine": 774,
+        "before": {
+          "gitBlob": "8103b623653b5df41391d142b9c38ec6959479e5",
+          "bytes": 214,
+          "sha256": "3e7fe360e77a0c493cd897c355f9a0c4f2d9895035345414756a8bbf33d5662d"
+        },
+        "after": {
+          "gitBlob": "8103b623653b5df41391d142b9c38ec6959479e5",
+          "bytes": 214,
+          "sha256": "3e7fe360e77a0c493cd897c355f9a0c4f2d9895035345414756a8bbf33d5662d"
+        },
+        "exact": true
+      },
+      {
+        "name": "open_leaf",
+        "beforeLine": 557,
+        "afterLine": 781,
+        "before": {
+          "gitBlob": "c724d34b918a89280821ce76a18868e8829c71e4",
+          "bytes": 195,
+          "sha256": "e3edbcce6551b6ac4002bd7a8fdfc54d15be68f5b720be0ff3f4a303ed247c09"
+        },
+        "after": {
+          "gitBlob": "c724d34b918a89280821ce76a18868e8829c71e4",
+          "bytes": 195,
+          "sha256": "e3edbcce6551b6ac4002bd7a8fdfc54d15be68f5b720be0ff3f4a303ed247c09"
+        },
+        "exact": true
+      },
+      {
+        "name": "read_chunk",
+        "beforeLine": 564,
+        "afterLine": 788,
+        "before": {
+          "gitBlob": "130f65369975c59e19bcba0f689649113f479342",
+          "bytes": 455,
+          "sha256": "bf375a295ca9bdded83f7e62d7168ae1ab65b5a9f1e8a50f321622d855cd04fc"
+        },
+        "after": {
+          "gitBlob": "a0de19c13dfe74a10f1836858fd42999c91320b9",
+          "bytes": 463,
+          "sha256": "c3d83e175861a5e560001807260f39154ca61562e6b26eb782cc036af3d585e4"
+        },
+        "exact": false
+      },
+      {
+        "name": "hash_file",
+        "beforeLine": 576,
+        "afterLine": 800,
+        "before": {
+          "gitBlob": "e7035e3a7d150ee68190d23c44ce8d9621d9587e",
+          "bytes": 2108,
+          "sha256": "54e9b15a7ac9d279713e8ba44299c65cd8a197e32412d80285e1bf648b67572f"
+        },
+        "after": {
+          "gitBlob": "e7035e3a7d150ee68190d23c44ce8d9621d9587e",
+          "bytes": 2108,
+          "sha256": "54e9b15a7ac9d279713e8ba44299c65cd8a197e32412d80285e1bf648b67572f"
+        },
+        "exact": true
+      },
+      {
+        "name": "read_target",
+        "beforeLine": 615,
+        "afterLine": 839,
+        "before": {
+          "gitBlob": "4adfcaae662bb15e6f5033d9fb8eabdf739e0df5",
+          "bytes": 1523,
+          "sha256": "9cf59a7fb68dcd10400878289eb5f8c4035ff5d9db157563d23135f46be42d77"
+        },
+        "after": {
+          "gitBlob": "4adfcaae662bb15e6f5033d9fb8eabdf739e0df5",
+          "bytes": 1523,
+          "sha256": "9cf59a7fb68dcd10400878289eb5f8c4035ff5d9db157563d23135f46be42d77"
+        },
+        "exact": true
+      },
+      {
+        "name": "observe",
+        "beforeLine": 643,
+        "afterLine": 867,
+        "before": {
+          "gitBlob": "d83fe7b67235a241d38eb5bff5a4b02eded4e353",
+          "bytes": 2613,
+          "sha256": "59a28b2c7f1acb0e0abf75243637614d133fcc8ed86c17004a0adde51792b384"
+        },
+        "after": {
+          "gitBlob": "d83fe7b67235a241d38eb5bff5a4b02eded4e353",
+          "bytes": 2613,
+          "sha256": "59a28b2c7f1acb0e0abf75243637614d133fcc8ed86c17004a0adde51792b384"
+        },
+        "exact": true
+      },
+      {
+        "name": "encode_frame",
+        "beforeLine": 696,
+        "afterLine": 920,
+        "before": {
+          "gitBlob": "6eb67274149c11c7e11707bde2e8cb58bca6ac6c",
+          "bytes": 845,
+          "sha256": "426bf97195524a083b23922530f696bdfb765ea446931768be7b979ef4c0af61"
+        },
+        "after": {
+          "gitBlob": "6eb67274149c11c7e11707bde2e8cb58bca6ac6c",
+          "bytes": 845,
+          "sha256": "426bf97195524a083b23922530f696bdfb765ea446931768be7b979ef4c0af61"
+        },
+        "exact": true
+      },
+      {
+        "name": "stopped",
+        "beforeLine": 711,
+        "afterLine": 935,
+        "before": {
+          "gitBlob": "05f0dc2c1827351c4f302f07368f80c3ee580048",
+          "bytes": 99,
+          "sha256": "19ededf633d42bee0326c80d734dec7bc4cfbb9295f82bf20a00c4c661b4c47c"
+        },
+        "after": {
+          "gitBlob": "05f0dc2c1827351c4f302f07368f80c3ee580048",
+          "bytes": 99,
+          "sha256": "19ededf633d42bee0326c80d734dec7bc4cfbb9295f82bf20a00c4c661b4c47c"
+        },
+        "exact": true
+      }
+    ]
+  },
+  "originalToCurrentEvidence": {
+    "originalCurrentRows": {
+      "gitBlob": "eec42451cc7ba71f5f0bb4f0b1b2adab51b44bc8",
+      "bytes": 54530,
+      "sha256": "921138c8f49bd6c8002c3c5c610617a8c94d1010d5b4f2a06cffebeaa352b4f3"
+    },
+    "current66": {
+      "gitBlob": "67eb269af75fee24ba09d31f3b6a0f7443c0d413",
+      "bytes": 29946,
+      "sha256": "9ad76b4b19891a9aefdb09595f356026e61536f47c44382fc95bfbd9d3a3eef9"
+    },
+    "current66RootQualification": {
+      "gitBlob": "35b09a5eaae3e47632e39d4d9c5a5b64d92770b4",
+      "bytes": 8415,
+      "sha256": "c3b4be263806f415236a3c678d1dd2257b61d6eb3db83b3b0b2ba7672556fe3c"
+    },
+    "current23": {
+      "gitBlob": "03948d5f1457c9c8fe3497d5bd25550ed792a616",
+      "bytes": 10512,
+      "sha256": "cb80ccc91b70d904b2b800238ed8d0650d7f7cab77048357921c67edee481eb0"
+    },
+    "current23RootQualification": {
+      "gitBlob": "acc1bf2c6cba7f5e5b1c15cd64b612595efbcdcf",
+      "bytes": 12452,
+      "sha256": "a8cfb7ad02d786ec87cb6ef2e2b2ba940c5c4a973d526d6b24c3688905bf09af"
+    },
+    "all66Rows": 66,
+    "changed13Rows": 13,
+    "unchanged53Rows": 53,
+    "selectedChangesExactlyField8": true,
+    "all23NamespacesUnchanged": true,
+    "selectedNineAncestorRowsExactlyOriginalQualifiedCurrent23": true,
+    "selectionExhaustsAllChangedCurrent66Rows": true,
+    "fileProof": [
+      {
+        "path": "/usr/bin/aarch64-linux-gnu-as",
+        "bytes": 464304,
+        "sha256": "0a4b64d35e4e7a5498ce20c98b2eb8d9ff03e0734e2b822d19698e3e64f7a2df",
+        "originalFull11Exact": true,
+        "currentFull11Exact": true,
+        "changedIndices": [
+          8
+        ],
+        "fullChunkCalls": 8,
+        "eofCalls": 1,
+        "requestedBytes": 464305
+      },
+      {
+        "path": "/usr/bin/python3.12",
+        "bytes": 7845048,
+        "sha256": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960",
+        "originalFull11Exact": true,
+        "currentFull11Exact": true,
+        "changedIndices": [
+          8
+        ],
+        "fullChunkCalls": 120,
+        "eofCalls": 1,
+        "requestedBytes": 7845049
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libisl.so.23.3.0",
+        "bytes": 2104984,
+        "sha256": "82214043361a89715b1bf57119ec4b1efb222e9be91a2d66f5a70de234a4ac99",
+        "originalFull11Exact": true,
+        "currentFull11Exact": true,
+        "changedIndices": [
+          8
+        ],
+        "fullChunkCalls": 33,
+        "eofCalls": 1,
+        "requestedBytes": 2104985
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libmpc.so.3.3.1",
+        "bytes": 134232,
+        "sha256": "be158750ea9bb031210a7c274f30c88a875f4c0440f27de81578f8ba90de490a",
+        "originalFull11Exact": true,
+        "currentFull11Exact": true,
+        "changedIndices": [
+          8
+        ],
+        "fullChunkCalls": 3,
+        "eofCalls": 1,
+        "requestedBytes": 134233
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libopcodes-2.42-system.so",
+        "bytes": 1381392,
+        "sha256": "ada082f2f287f5481d54bf9601917156bf1b05b766bacc0251efaa2a543365d2",
+        "originalFull11Exact": true,
+        "currentFull11Exact": true,
+        "changedIndices": [
+          8
+        ],
+        "fullChunkCalls": 22,
+        "eofCalls": 1,
+        "requestedBytes": 1381393
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libseccomp.so.2.5.5",
+        "bytes": 133296,
+        "sha256": "3d128123b494ca9e88f3c237b0912397145af1754e86ea99f460af6857441f19",
+        "originalFull11Exact": true,
+        "currentFull11Exact": true,
+        "changedIndices": [
+          8
+        ],
+        "fullChunkCalls": 3,
+        "eofCalls": 1,
+        "requestedBytes": 133297
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libzstd.so.1.5.5",
+        "bytes": 657432,
+        "sha256": "fe726238b170b83aa83bf1f8a79109b8b61b9eb45234304511d093bbe5f5fb20",
+        "originalFull11Exact": true,
+        "currentFull11Exact": true,
+        "changedIndices": [
+          8
+        ],
+        "fullChunkCalls": 11,
+        "eofCalls": 1,
+        "requestedBytes": 657433
+      },
+      {
+        "path": "/usr/libexec/gcc/aarch64-linux-gnu/13/cc1",
+        "bytes": 26761448,
+        "sha256": "64edfe466dd55c4216c006e9fa237af012e4974281dd4d11640aacfc3b3693af",
+        "originalFull11Exact": true,
+        "currentFull11Exact": true,
+        "changedIndices": [
+          8
+        ],
+        "fullChunkCalls": 409,
+        "eofCalls": 1,
+        "requestedBytes": 26761449
+      },
+      {
+        "path": "/usr/libexec/gcc/aarch64-linux-gnu/13/collect2",
+        "bytes": 331800,
+        "sha256": "f116dad8aa42ff4feff154ccfb2db9ecc79edcccb5c2e34244aff80ad123ab19",
+        "originalFull11Exact": true,
+        "currentFull11Exact": true,
+        "changedIndices": [
+          8
+        ],
+        "fullChunkCalls": 6,
+        "eofCalls": 1,
+        "requestedBytes": 331801
+      }
+    ],
+    "linkProof": [
+      {
+        "path": "/bin",
+        "targetBytes": 7,
+        "targetBase64": "dXNyL2Jpbg==",
+        "targetSHA256": "51eb85985e2f36e92fb2e18d663412b7bb94839f546901884eda4936683d9481",
+        "originalFull11Exact": true,
+        "currentFull11Exact": true,
+        "changedIndices": [
+          8
+        ]
+      },
+      {
+        "path": "/lib",
+        "targetBytes": 7,
+        "targetBase64": "dXNyL2xpYg==",
+        "targetSHA256": "bb40df61b3e0947109adb2e4d4ec41261d2c50580463391f34d67b5f30712176",
+        "originalFull11Exact": true,
+        "currentFull11Exact": true,
+        "changedIndices": [
+          8
+        ]
+      },
+      {
+        "path": "/usr/bin/as",
+        "targetBytes": 20,
+        "targetBase64": "YWFyY2g2NC1saW51eC1nbnUtYXM=",
+        "targetSHA256": "540cec85f2e8fc08497a341c6c53e792d0527a3948330964cf8da07e70af31be",
+        "originalFull11Exact": true,
+        "currentFull11Exact": true,
+        "changedIndices": [
+          8
+        ]
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu/libzstd.so.1",
+        "targetBytes": 16,
+        "targetBase64": "bGlienN0ZC5zby4xLjUuNQ==",
+        "targetSHA256": "47219504e8c0116b3b30e7b3b7b4b38277b4156ea7e9167f13b95bc4803d89a3",
+        "originalFull11Exact": true,
+        "currentFull11Exact": true,
+        "changedIndices": [
+          8
+        ]
+      }
+    ],
+    "ancestors": [
+      {
+        "path": "/",
+        "metadata11": [
+          "2049",
+          "2",
+          "16877",
+          "0",
+          "0",
+          "24",
+          "4096",
+          "8",
+          "1795946849021999087",
+          "1795858723017323876",
+          "1795858723017323876"
+        ]
+      },
+      {
+        "path": "/usr",
+        "metadata11": [
+          "2049",
+          "1682",
+          "16877",
+          "0",
+          "0",
+          "12",
+          "4096",
+          "8",
+          "1795901764698181528",
+          "1788472945679386376",
+          "1788472945679386376"
+        ]
+      },
+      {
+        "path": "/usr/bin",
+        "metadata11": [
+          "2049",
+          "1683",
+          "16877",
+          "0",
+          "0",
+          "2",
+          "36864",
+          "72",
+          "1795935247023805985",
+          "1795761442614687537",
+          "1795761442614687537"
+        ]
+      },
+      {
+        "path": "/usr/lib",
+        "metadata11": [
+          "2049",
+          "4177",
+          "16877",
+          "0",
+          "0",
+          "88",
+          "4096",
+          "8",
+          "1795959236536204806",
+          "1795587855035194678",
+          "1795587855035194678"
+        ]
+      },
+      {
+        "path": "/usr/lib/aarch64-linux-gnu",
+        "metadata11": [
+          "2049",
+          "4852",
+          "16877",
+          "0",
+          "0",
+          "61",
+          "69632",
+          "144",
+          "1795959236535204800",
+          "1795761490787918986",
+          "1795761490787918986"
+        ]
+      },
+      {
+        "path": "/usr/libexec",
+        "metadata11": [
+          "2049",
+          "83609",
+          "16877",
+          "0",
+          "0",
+          "13",
+          "4096",
+          "8",
+          "1795901787352314470",
+          "1795391110555927257",
+          "1795391110555927257"
+        ]
+      },
+      {
+        "path": "/usr/libexec/gcc",
+        "metadata11": [
+          "2049",
+          "533222",
+          "16877",
+          "0",
+          "0",
+          "3",
+          "4096",
+          "8",
+          "1795901787358314505",
+          "1795391110555927257",
+          "1795391110555927257"
+        ]
+      },
+      {
+        "path": "/usr/libexec/gcc/aarch64-linux-gnu",
+        "metadata11": [
+          "2049",
+          "533223",
+          "16877",
+          "0",
+          "0",
+          "3",
+          "4096",
+          "8",
+          "1795901787359314511",
+          "1795391110555927257",
+          "1795391110555927257"
+        ]
+      },
+      {
+        "path": "/usr/libexec/gcc/aarch64-linux-gnu/13",
+        "metadata11": [
+          "2049",
+          "533224",
+          "16877",
+          "0",
+          "0",
+          "2",
+          "4096",
+          "8",
+          "1795901787359314511",
+          "1795391113939947216",
+          "1795391113939947216"
+        ]
+      }
+    ],
+    "currentPayloadBytesNotYetRead": true,
+    "oldPayloadHashesAreComparisonExpectationsOnly": true,
+    "unobservedCause": null
+  },
+  "independentCaps": {
+    "explicitNewWitnessScope": {
+      "fileCount": {
+        "before": 4,
+        "after": 9
+      },
+      "maxSingleRegularFileBytes": {
+        "before": 1710520,
+        "after": 26761448
+      },
+      "filePayloadBytes": {
+        "before": 3691896,
+        "after": 39813936
+      },
+      "maxRequestedPayloadBytes": {
+        "before": 4194304,
+        "after": 39813945
+      },
+      "maxReadCalls": {
+        "before": 128,
+        "after": 624
+      },
+      "exactTargetBytes": {
+        "before": 77,
+        "after": 50
+      },
+      "fixedAncestorCount": {
+        "before": 5,
+        "after": 9
+      },
+      "computedFinalPeakOwnedFDLimit": {
+        "before": 6,
+        "after": 8
+      }
+    },
+    "unchanged": {
+      "internalSeconds": 10,
+      "outerSeconds": 15,
+      "rlimitASBytes": [
+        67108864,
+        67108864
+      ],
+      "rlimitCPUSeconds": [
+        2,
+        3
+      ],
+      "rlimitNOFILE": [
+        32,
+        32
+      ],
+      "rlimitFSIZE": [
+        0,
+        0
+      ],
+      "rlimitCORE": [
+        0,
+        0
+      ],
+      "limitsOnlyMinInherited": true,
+      "operationLimit": 8192,
+      "streamChunkBytes": 65536,
+      "packetBytesMax": 16384,
+      "canonicalOutputRawBytesMax": 65536,
+      "canonicalEnvelopeBytesMaxExcludingEmittedLF": 32768,
+      "oneLinkTargetBytesMax": 128,
+      "linkTargetTotalGuardBytes": 512
+    },
+    "derivedNormalArithmetic": {
+      "filePayloadBytes": 39813936,
+      "rawTargetBytes": 50,
+      "readCallsIncludingNineEOF": 624,
+      "requestedPayloadBytes": 39813945,
+      "readlinkCalls": 4,
+      "pathComponentDepthSum": 47,
+      "namedOpenStatReadOperations": 1796,
+      "maxLiveOwnedFDs": 8
+    },
+    "shortReadPolicy": "Counts and requested bytes are prospective and remain strict. A short read can consume the exact-call/request budget early and cause refusal; there is no automatic extra allowance or retry.",
+    "separateGNUAccounting": {
+      "currentCore": {
+        "gitBlob": "8a94cb603657bbdbedec23333a9dec510815f7b0",
+        "bytes": 120332,
+        "sha256": "e632975889a648c48e68be03d71dcb5b84768f76753b511a5b3b8265d54b1e34"
+      },
+      "priorChargedBytes": 66739629,
+      "proposedAdditionalBytes": 39813986,
+      "proposedChargedBytes": 106553615,
+      "unchangedCumulativeLimit": 234881024,
+      "unchangedToolPerFileLimit": 67108864,
+      "uncommittedUntilActualQualification": true,
+      "newRawCapsuleInstallerOrRuntimeFitClaim": false
+    }
+  },
+  "preservedBehavior": {
+    "allOtherSourceBytesExactViaWholeInverse": true,
+    "hashFileFullBodyExact": true,
+    "readTargetFullBodyExact": true,
+    "observeFullBodyExact": true,
+    "custodyFullBodiesExact": true,
+    "inheritedLimitsFullBodyExact": true,
+    "encoderAndFinalDeadlineTailExact": true,
+    "noTargetWrites": true,
+    "noChildren": true,
+    "noGNUReplay": true,
+    "noUnchangedPayloadReads": true,
+    "noDirectoryEnumeration": true,
+    "noNetwork": true,
+    "noXattrs": true,
+    "noAtimeWaiver": true,
+    "noReuseOrRuntimeAuthority": true
+  },
+  "verification": {
+    "pureJSReceivedSourceOnly": true,
+    "wholeDonorAndCurrentPinsExact": true,
+    "packetFullUTF8SHA256GitExact": true,
+    "all13RulesWholeForwardReverse": true,
+    "all19HelperSpanHashesRecomputed": true,
+    "allOriginalCurrentMetadataJoinedAsStrings": true,
+    "allByteTargetExpectationsJoined": true,
+    "currentSourceSyntaxOrExecutionClaim": false,
+    "rootIndependentReviewPending": true
+  }
+}

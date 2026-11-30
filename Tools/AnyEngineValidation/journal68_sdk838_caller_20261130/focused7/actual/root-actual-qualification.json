@@ -1,0 +1,315 @@
+{
+  "schema": "pinkha-journal838-seven-caller-context-original-root-qualification-v1",
+  "status": "PASS_SEVEN_NEW_RECEIVED_CALLER_CONTEXTS_NOT_KERNEL_OR_NATIVE_ACCEPTANCE",
+  "worker": {
+    "gitBlob": "e8bfd2dbe9cc608c8de051336fec621f7918d5e3",
+    "bytes": 159350,
+    "sha256": "540645186e27c520da3c7eca8a0110c1323323b3664718f8f76f82ba4283edd6"
+  },
+  "template": {
+    "gitBlob": "838a962a9a0f91f470b41038f6adf2fb795c7005",
+    "bytes": 36596,
+    "sha256": "9364cfc27913d502d09b5d4c5bb8dabcc88a3882f1ccc6f87aefd791cf89b427"
+  },
+  "configuration": {
+    "gitBlob": "0dc498aa6489f91fb7fa45cef54051e3575ca188",
+    "bytes": 5026,
+    "sha256": "b8e71abe887bc5c32166bdab5856f8b95767a547a98bc280090f59c03951c3b8"
+  },
+  "bundle": {
+    "gitBlob": "4007378da1bcaa432ebae20a1fbe23d9b992c077",
+    "bytes": 117634,
+    "sha256": "75f2ee2ee699521448277053a194d3194f6a4322299e9d0df1a65d7134250af2"
+  },
+  "subjects": {
+    "parent": {
+      "gitBlob": "2a479eae48d48d1ac881722f7777b075c9a3ed6e",
+      "bytes": 81049,
+      "sha256": "0a12eb787c4950051cdb49622f3c0b4409f1198dd4a6bfe250ed7b311f65ba90"
+    },
+    "entry": {
+      "gitBlob": "d5662cf8d2fa50e6b29179ebdfb32cb4634b88e9",
+      "bytes": 6849,
+      "sha256": "c036170e645e780f7a201e2426434c8fb2eda29089117469742d04021685aab6"
+    }
+  },
+  "assembly": {
+    "gitBlob": "684c2953c11257426016b44687730b89f8839370",
+    "bytes": 167688,
+    "sha256": "d18bc10cd219eff901d3ff749110a7bcc8723d0cd2a5002b4f70d40bb7b799d4"
+  },
+  "contract": {
+    "gitBlob": "1b9376afbfe0227f27f292c497d2118e02c17fbe",
+    "bytes": 9665,
+    "sha256": "0541ff1c540965306a538eb768fbf0498d0c7a5b83699573bb6ac6688bd394fd"
+  },
+  "independentCasePeer": {
+    "gitBlob": "757d7f7d6659f3d3de344d02950758cfcfe329bb",
+    "bytes": 31509,
+    "sha256": "3daf428774164c657a14230759151ff99cb234eb56444ad18879bb1f9dc06284"
+  },
+  "rootLifecyclePeer": {
+    "gitBlob": "3370591a60aaf05e68a07ca86d20b30dcd0ef2b2",
+    "bytes": 8493,
+    "sha256": "f6974d66901b541a59776c0b88500a8db3dc3de1ae81de8c8a792dfcf44da442"
+  },
+  "originals": {
+    "provider": {
+      "gitBlob": "3f02134a948b90e19cfb8c7e3e09a59674b601ac",
+      "bytes": 5667,
+      "sha256": "a46f5fa678d54165933b5ec3c89a228eaddef377663f6f602b3c25eaf765baca"
+    },
+    "stdout": {
+      "gitBlob": "78f914277b2ec4412609bc63b5dfe549df62f370",
+      "bytes": 4843,
+      "sha256": "f6775560c23986fe98d9aa45377c0a51e4b2deda36116f573ec73f772a7c0636"
+    }
+  },
+  "providerObserved": {
+    "ok": true,
+    "returncode": 0,
+    "duration": 0.12,
+    "command": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ca6c969a38a24775b8e135d6fd116faa/journal838_caller_custody_fault7.py"
+    ],
+    "cleanup": true,
+    "outputTruncatedFieldPresent": false,
+    "noAbsentFlagInvented": true
+  },
+  "outputRepresentation": {
+    "completeCanonicalReturnedJSON": true,
+    "bytes": 4843,
+    "returnedLF": false,
+    "sourceEmitsJSONPlusLF": true,
+    "noAppendedLFOrRawPipeClaim": true
+  },
+  "actual": {
+    "cases": 7,
+    "passed": 7,
+    "simulatedOperations": 160,
+    "syntaxNodesVisited": 16004,
+    "receivedSources": 2,
+    "receivedBytes": 87898,
+    "actualDefinitionRoots": 11,
+    "contextDefinitionsNotExecuted": 3,
+    "inertDeclarations": 4,
+    "actualPositiveGuards": 3,
+    "actualWriterFinallyStatements": 1,
+    "elapsedSeconds": 0.05032189562916756,
+    "alarmRestorationErrors": [],
+    "noOldSuiteReplay": true
+  },
+  "cases": [
+    {
+      "absenceResult": true,
+      "actualSourceRole": "parent",
+      "borrowedHandlePreservedUntilCallerClose": true,
+      "closeCalls": 6,
+      "guardNames": [
+        "initial-positive-custody",
+        "final-positive-custody"
+      ],
+      "laterPresentMetadataResult": true,
+      "name": "direct-open-ENOENT-through-physical-and-absent",
+      "noNumericRetry": true,
+      "retainedUncertain": 0,
+      "returnedFDs": 6,
+      "status": "PASS",
+      "stickyFailure": false,
+      "syntheticStillLive": 0
+    },
+    {
+      "actualSourceRole": "parent",
+      "closeCalls": 2,
+      "guardNames": [
+        "initial-positive-custody",
+        "final-positive-custody"
+      ],
+      "name": "open-ENOENT-with-mask-restoration-failure",
+      "noNumericRetry": true,
+      "restorationReplacedENOENT": true,
+      "retainedUncertain": 0,
+      "returnedFDs": 2,
+      "status": "PASS",
+      "stickyFailure": true,
+      "syntheticStillLive": 0
+    },
+    {
+      "absenceBooleanMayBeTrue": true,
+      "actualSourceRole": "parent",
+      "closeCalls": 3,
+      "guardNames": [
+        "initial-positive-custody",
+        "final-positive-custody"
+      ],
+      "name": "parent-post-acquisition-FileNotFoundError",
+      "noNumericRetry": true,
+      "postAcquisitionFailureRemainsFatal": true,
+      "retainedUncertain": 0,
+      "returnedFDs": 3,
+      "status": "PASS",
+      "stickyFailure": true,
+      "syntheticStillLive": 0
+    },
+    {
+      "actualAddedSetterCallCovered": true,
+      "actualSourceRole": "entry",
+      "closeCalls": 1,
+      "guardNames": [
+        "entry-positive-custody"
+      ],
+      "name": "entry-post-acquisition-set_inheritable-failure",
+      "noNumericRetry": true,
+      "retainedUncertain": 0,
+      "returnedFDs": 1,
+      "status": "PASS",
+      "stickyFailure": true,
+      "syntheticStillLive": 0
+    },
+    {
+      "actualSourceRole": "parent",
+      "borrowedHandlePreservedUntilCallerClose": true,
+      "closeCalls": 4,
+      "guardNames": [
+        "initial-positive-custody",
+        "final-positive-custody"
+      ],
+      "leafReturnCancelled": true,
+      "name": "global-registry-cancelled-leaf-return-with-borrowed-handle",
+      "noNumericRetry": true,
+      "retainedUncertain": 1,
+      "returnedFDs": 4,
+      "status": "PASS",
+      "stickyFailure": true,
+      "syntheticStillLive": 1
+    },
+    {
+      "actualSourceRole": "parent",
+      "actualWriterFinallyExecuted": true,
+      "closeCalls": 2,
+      "guardNames": [
+        "initial-positive-custody",
+        "final-positive-custody"
+      ],
+      "name": "write-new-two-descriptor-finally",
+      "noNumericRetry": true,
+      "retainedUncertain": 1,
+      "returnedFDs": 2,
+      "status": "PASS",
+      "stickyFailure": true,
+      "syntheticStillLive": 1,
+      "wholeWriterPayloadPathExecuted": false
+    },
+    {
+      "actualSourceRole": "parent",
+      "closeCalls": 2,
+      "guardNames": [
+        "initial-positive-custody",
+        "final-positive-custody"
+      ],
+      "kernelCensusCleanButCustodyUncertain": true,
+      "name": "caught-after-release-error-final-gate",
+      "noNumericRetry": true,
+      "retainedUncertain": 1,
+      "returnedFDs": 2,
+      "status": "PASS",
+      "stickyFailure": true,
+      "syntheticStillLive": 0
+    }
+  ],
+  "limits": [
+    {
+      "applied": [
+        10,
+        12
+      ],
+      "before": [
+        -1,
+        -1
+      ],
+      "name": "CPU"
+    },
+    {
+      "applied": [
+        268435456,
+        268435456
+      ],
+      "before": [
+        -1,
+        -1
+      ],
+      "name": "AS"
+    },
+    {
+      "applied": [
+        0,
+        0
+      ],
+      "before": [
+        -1,
+        -1
+      ],
+      "name": "FSIZE"
+    },
+    {
+      "applied": [
+        0,
+        0
+      ],
+      "before": [
+        0,
+        -1
+      ],
+      "name": "CORE"
+    },
+    {
+      "applied": [
+        32,
+        32
+      ],
+      "before": [
+        1024,
+        524288
+      ],
+      "name": "NOFILE"
+    }
+  ],
+  "pythonFlags": {
+    "dontWriteBytecode": true,
+    "isolated": 0,
+    "noSite": 0,
+    "optimize": 0
+  },
+  "resourceCounterScope": {
+    "beforeKiB": 57000,
+    "afterKiB": 57000,
+    "scope": "Inherited process-lifetime high-water mark; not a fresh-worker peak and never reset.",
+    "noFreshWorkerPeakClaim": true
+  },
+  "activity": {
+    "GNU": 0,
+    "Go": 0,
+    "children": 0,
+    "installation": false,
+    "nativeEvents": 0,
+    "network": 0,
+    "realDescriptorOperations": 0,
+    "runtimeAcceptance": false,
+    "targetReads": 0,
+    "targetWrites": 0
+  },
+  "precisions": [
+    "The three deliberately uncertain-close cases retain one ambiguous fake custody record. The two before-release failures keep one fake handle live; the after-release case has no fake handle live but still refuses all original positive custody gates. No physical/kernel closure is inferred.",
+    "Only true direct-open ENOENT with successful mask restoration remains recoverable. The unchanged absent boolean may beTrue after a post-acquisition FileNotFoundError, while sticky failure and subsequent actual gates remain fatal.",
+    "The writer case executes its exact original finalbody statement only, with two fake owned descriptors. The whole writer payload, evidence persistence, full main and full final_retention paths were not executed.",
+    "The original64/26/30/19/8 suites were not selected or repeated. These are exactly the seven independently identified missing caller contexts on the full pinned current838 parent/entry sources."
+  ],
+  "remaining": [
+    "Current838 physical input witness and explicit current shared GNU adapter plus a genuine successful original current GNU result.",
+    "Whole real host descriptor/namespace/source/cache/fixture/f9/resource lifetimes and68 native Journal events.",
+    "Original current capacity floors remain unchanged; no compiler or full Journal runtime was launched."
+  ]
+}

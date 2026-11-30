@@ -1,0 +1,208 @@
+{
+  "schema": "pinkha-system-compiler-four-source-qualification-v1",
+  "status": "PASS_FOUR_NEW_SOURCE_REGRESSIONS_AND_THREE_REAL_AST_PARSES",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceCandidateHandoff": "4b7db8f9ca07b32a4afc59a297d1187c46a20003",
+  "sourceBaseCommit": "b77a1aad9e32be4449095cd1cdda1be586db2792",
+  "sourceCandidateUnmodified": true,
+  "actual": {
+    "jobID": "job_13ba0c35dd9b",
+    "startedAt": "2026-11-30T01:17:21.874986+00:00",
+    "finishedAt": "2026-11-30T01:17:23.109704+00:00",
+    "providerSeconds": 1.23,
+    "providerExitCode": 0,
+    "testSeconds": 0.014,
+    "methodsRequested": 4,
+    "methodsPassed": 4,
+    "skipped": 0,
+    "failed": 0,
+    "extraMethods": 0,
+    "selectedMethods": [
+      "test_fixed_system_metadata_requires_exact_root_regular_size_and_positive_links",
+      "test_fixed_system_reader_refuses_metadata_changes_before_and_after_read",
+      "test_merged_swift_streams_preserve_both_originals_and_refuse_drift",
+      "test_current_child_keeps_b77_and_5fa_as_distinct_literal_ancestors"
+    ],
+    "processGroup": 13608,
+    "processExitCode": 0,
+    "groupClosure": "ABSENT_ESRCH",
+    "terminationSignals": [],
+    "cleanupErrors": []
+  },
+  "inputs": [
+    {
+      "path": "Scripts/Runtime/current_preparation_reuse.py",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "e4a1d6f319069f9518f7bd480fd393d3f36aa05d",
+      "bytes": 57258,
+      "sha256": "4fd1c9e28de98065fd0957ae5be858e0079bb8bd612d6b1f095ef272ad1d28cc"
+    },
+    {
+      "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "b7d4ccd179edcf4f207befaf02a8d11b7eefdf15",
+      "bytes": 145525,
+      "sha256": "65ff9067de5058446572db50cdd0b6322c7b1750ae0f1a2d946494fe44e073fb"
+    },
+    {
+      "path": "Scripts/Runtime/Tests/test_system_compiler_admission.py",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "3a8714352ed9a1d62092b80f7af71aab90efe36d",
+      "bytes": 7536,
+      "sha256": "7c372ebd48d3f175159493c62391f6790fc0b939bcdad5a1604b5295bb8ff48c"
+    },
+    {
+      "path": "Scripts/Runtime/Tests/test_current_preparation_reuse.py",
+      "repository": "davidpovarsky/hanlin-ai",
+      "gitBlob": "12316c756107cdfe33d4f1afd5308cb2ec3bd0bd",
+      "bytes": 4572,
+      "sha256": "aa6efc43562977d6d1702d293b0078a9f9e0f4e69f9e19e2f350de49b2cde3dc"
+    },
+    {
+      "path": "controls/owned73bb.py",
+      "repository": "davidpovarsky/anytype-swift",
+      "gitBlob": "84d83377bf23fa25e7b4cd598bcf3a6fd9159187",
+      "bytes": 63344,
+      "sha256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a"
+    }
+  ],
+  "sourceClosure": {
+    "wholeBeforeAfterEqual": true,
+    "physicalInputCount": 5,
+    "totalInputBytes": 278235,
+    "bytecodeDisabled": true,
+    "namespaceCaseExact": true,
+    "unchangedFixtureImportedFor": "FIXTURE data only",
+    "acceptedFixtureMethodExecuted": false,
+    "ownerOriginalWholeSHA256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a"
+  },
+  "actualASTSources": [
+    {
+      "bytes": 57258,
+      "path": "Scripts/Runtime/current_preparation_reuse.py",
+      "result": "PASS_REAL_AST_PARSE",
+      "sha256": "4fd1c9e28de98065fd0957ae5be858e0079bb8bd612d6b1f095ef272ad1d28cc"
+    },
+    {
+      "bytes": 145525,
+      "path": "Scripts/ProductSplit/sdk_mini_composition.py",
+      "result": "PASS_REAL_AST_PARSE",
+      "sha256": "65ff9067de5058446572db50cdd0b6322c7b1750ae0f1a2d946494fe44e073fb"
+    },
+    {
+      "bytes": 7536,
+      "path": "Scripts/Runtime/Tests/test_system_compiler_admission.py",
+      "result": "PASS_REAL_AST_PARSE",
+      "sha256": "7c372ebd48d3f175159493c62391f6790fc0b939bcdad5a1604b5295bb8ff48c"
+    }
+  ],
+  "wrapperAdaptation": {
+    "basisRepository": "davidpovarsky/anytype-swift",
+    "basisBlob": "d944cacd3f7ab77b040893782a2f57f63f5ee769",
+    "sourceSplices": 21,
+    "fullForwardInversePASS": true,
+    "ownerSourceChanged": false,
+    "changes": [
+      "Exact source path, input count, four method selectors and result scope",
+      "Explicit Darwin arm64 identity and current authorization retention",
+      "Provider control allowance charged within unchanged 16 MiB cap",
+      "Additional 250 ms wrapper live-floor observation preserving original owner floor and cleanup",
+      "Initial before=None preserves a staging failure as an explicit failed readback"
+    ]
+  },
+  "resources": {
+    "freshAdmissionBytes": 2298478592,
+    "liveFloorBytes": 2147483648,
+    "concurrentReserveBytes": 134217728,
+    "ownedAllocationCapBytes": 16777216,
+    "sourceStagingSeconds": 45,
+    "ownedTestSeconds": 60,
+    "phaseSeconds": 120,
+    "providerSeconds": 180,
+    "childFileSizeLimitBytes": 2097152,
+    "providerTemporaryControlAllowanceBytes": 1048576,
+    "wrapperLiveFloorIncludingReserveBytes": 2281701376,
+    "wrapperLiveObservationSeconds": 0.25,
+    "observedFreshFreeBytes": 7997251584,
+    "observedOwnerMinimumFreeBytes": 7996403712,
+    "observedFinalFreeBytes": 7996280832,
+    "recordedRootAllocatedBeforeFinalReceiptBytes": 843776,
+    "recordedChargedBeforeFinalReceiptBytes": 1892352,
+    "existingLocksReleasedWithWholeMetadataUnchanged": true,
+    "freeDeltaAttribution": "No exclusive attribution claimed"
+  },
+  "scope": {
+    "qualificationType": "Pure Python predicate, stream, and lineage regressions using mocks; not a compiler or application acceptance",
+    "realCompilerOrCompilerMetadataRead": false,
+    "compilerCommands": 0,
+    "nativeCommands": 0,
+    "installerCommands": 0,
+    "artifactDownloads": 0,
+    "acceptedTestReplays": 0,
+    "ownedTestInvocations": 1,
+    "automaticRetry": false,
+    "sourceOrRefMutations": false,
+    "stillPending": [
+      "Actual fixed /usr/bin/swiftc metadata and byte identity on the hosted runner",
+      "Exact current physical prerequisites and Swift merged-stream admission",
+      "Lifetime five and paired/current companion work",
+      "Application/device acceptance"
+    ]
+  },
+  "diagnostics": {
+    "testFailure": false,
+    "authoringLiteralAssertions": "Two V8-only source-splice assertions were corrected before any invocation and are preserved",
+    "retentionTransport": "Four purpose-built reads initially returned Internal error; sequential read-only recovery succeeded; test was not rerun"
+  },
+  "originals": [
+    {
+      "path": "provider.original.json",
+      "gitBlob": "f4a97b3fc278bfdef82a2c8df2bfe109029aee18",
+      "bytes": 2593,
+      "sha256": "0a88296784e28e3874e5234507f80878b5500110d95d8645139adc636d356ca8"
+    },
+    {
+      "path": "invocation.original.json",
+      "gitBlob": "18be28dcbefe7e7e867416c7498f2c9290a90355",
+      "bytes": 1696,
+      "sha256": "b8a3c60d4825782e22b904e2028bf3e458d49110b01c2ad26fbab58e7ff2b223"
+    },
+    {
+      "path": "capabilities.original.json",
+      "gitBlob": "b495a54dba704a80e447e8f813b7f5350299df64",
+      "bytes": 4561,
+      "sha256": "d7cfc46c73bc9d1a871b307d0f3e319c06a11a319215a5a9ce83ca51b3aa6b05"
+    },
+    {
+      "path": "receipt.original.json",
+      "gitBlob": "c361fd698ca62ffd5fd9799ab46080ad8d0c7565",
+      "bytes": 4151,
+      "sha256": "bfbb964a2b982f9de83a412522ab3665894374a15cab79f570388f258af96205"
+    },
+    {
+      "path": "commands/system-compiler-admission-four/original.log",
+      "gitBlob": "8921d18e257b7e9576ad47a04daea7b0e111331d",
+      "bytes": 1032,
+      "sha256": "46f7c6e5ca64576b9824af41184bc4f4de71c3d786ff7d6cf475c35e29cf3f82"
+    },
+    {
+      "path": "syntax.original.json",
+      "gitBlob": "cf3b8f3bb2af419862388052be7ae66bc11bf0f6",
+      "bytes": 635,
+      "sha256": "5a385fcf1c1a67236261290a6b2de3ee6bd50a8ea87b14957b049f32f8ed2e07"
+    },
+    {
+      "path": "source-before.json",
+      "gitBlob": "90d912a60ae17c4d73ae2dcb61bf217ec1b82729",
+      "bytes": 2435,
+      "sha256": "81d6a232a4a0c878ecc5c83891f5201bfb6bda5fb5b47bf2a245ad5e6d45a62f"
+    },
+    {
+      "path": "source-after.json",
+      "gitBlob": "90d912a60ae17c4d73ae2dcb61bf217ec1b82729",
+      "bytes": 2435,
+      "sha256": "81d6a232a4a0c878ecc5c83891f5201bfb6bda5fb5b47bf2a245ad5e6d45a62f"
+    }
+  ],
+  "noApplicationCredit": true
+}
