@@ -1,0 +1,307 @@
+--- /dev/null
++++ b/.runtime-artifacts/sdk-source/internal/spaceimpl/managed_document.go
+@@ -0,0 +1,37 @@
++package spaceimpl
++
++import (
++	"context"
++	"fmt"
++
++	"github.com/anyproto/any-sync-sdk/internal/crdt"
++	"github.com/anyproto/any-sync-sdk/internal/spaceobjects"
++	"github.com/anyproto/any-sync-sdk/space"
++)
++
++// Keep ordinary object creation byte-for-byte equivalent. A managed root is
++// only minted for a new explicit page, not copies or existing encrypted trees.
++// The intentionally narrow bootstrap avoids copying arbitrary private metadata.
++func managedDocumentCreateOpts(opts space.CreateObjectOpts) (spaceobjects.CreateOpts, error) {
++	if !opts.ManagedPlaintext {
++		return spaceobjects.CreateOpts{ChangeType: objectChangeType}, nil
++	}
++	if opts.Type != "page" || opts.From != "" || len(opts.Collections) != 0 {
++		return spaceobjects.CreateOpts{}, fmt.Errorf("%w: managed plaintext requires a new plain page", crdt.ErrValidation)
++	}
++	for owner, patch := range opts.InitialProperties {
++		for field := range patch {
++			if owner != "any" || field != "name" {
++				return spaceobjects.CreateOpts{}, fmt.Errorf("%w: managed plaintext bootstrap allows only the page name", crdt.ErrValidation)
++			}
++		}
++	}
++	return spaceobjects.CreateOpts{ChangeType: spaceobjects.ManagedDocumentChangeType, Unencrypted: true}, nil
++}
++
++func (o *objectService) IsManagedPlaintextDocument(ctx context.Context, id string) (bool, error) {
++	if _, err := o.Get(ctx, id); err != nil {
++		return false, err
++	}
++	return o.parent.store.IsManagedPlaintextDocument(ctx, id)
++}
+--- /dev/null
++++ b/.runtime-artifacts/sdk-source/internal/spaceimpl/managed_document_test.go
+@@ -0,0 +1,29 @@
++package spaceimpl
++
++import (
++	"testing"
++
++	"github.com/anyproto/any-sync-sdk/internal/spaceobjects"
++	"github.com/anyproto/any-sync-sdk/space"
++)
++
++func TestManagedDocumentCreationPolicy(t *testing.T) {
++	ordinary, err := managedDocumentCreateOpts(space.CreateObjectOpts{Type: "page"})
++	if err != nil || ordinary.Unencrypted || ordinary.ChangeType != objectChangeType {
++		t.Fatalf("ordinary root changed: %+v, %v", ordinary, err)
++	}
++	good, err := managedDocumentCreateOpts(space.CreateObjectOpts{Type: "page", ManagedPlaintext: true, InitialProperties: map[string]map[string]any{"any": {"name": "synthetic"}}})
++	if err != nil || !good.Unencrypted || good.ChangeType != spaceobjects.ManagedDocumentChangeType {
++		t.Fatalf("managed root missing: %+v, %v", good, err)
++	}
++	for _, opts := range []space.CreateObjectOpts{
++		{Type: "other", ManagedPlaintext: true},
++		{Type: "page", ManagedPlaintext: true, From: "existing-private"},
++		{Type: "page", ManagedPlaintext: true, Collections: []string{"private"}},
++		{Type: "page", ManagedPlaintext: true, InitialProperties: map[string]map[string]any{"any": {"description": "private"}}},
++	} {
++		if _, err := managedDocumentCreateOpts(opts); err == nil {
++			t.Fatalf("unexpected allowed bootstrap: %+v", opts)
++		}
++	}
++}
+--- a/.runtime-artifacts/sdk-source/internal/spaceimpl/object_create_current_writer.go
++++ b/.runtime-artifacts/sdk-source/internal/spaceimpl/object_create_current_writer.go
+@@ -21,7 +21,11 @@
+ 	if properties.IsMetaType(opts.Type) {
+ 		return result, space.ErrMetaType
+ 	}
+-	_, state, err := o.parent.store.CreateCurrentWriter(ctx, spaceobjects.CreateOpts{ChangeType: objectChangeType})
++	treeOpts, err := managedDocumentCreateOpts(opts)
++	if err != nil {
++		return result, err
++	}
++	_, state, err := o.parent.store.CreateCurrentWriter(ctx, treeOpts)
+ 	result.ObjectID = state.ObjectID
+ 	if state.ObjectID != "" {
+ 		result.CreationStage = "root-prepared"
+--- a/.runtime-artifacts/sdk-source/internal/spaceimpl/objects.go
++++ b/.runtime-artifacts/sdk-source/internal/spaceimpl/objects.go
+@@ -107,6 +107,9 @@
+ // bootstrap modify (membership + InitialProperties) in one extra
+ // change, and returns the new objectId.
+ func (o *objectService) Create(ctx context.Context, opts space.CreateObjectOpts) (string, error) {
++	if opts.ManagedPlaintext {
++		return "", fmt.Errorf("%w: managed plaintext requires the native current-writer route", crdt.ErrValidation)
++	}
+ 	var src *copySource
+ 	if opts.From != "" {
+ 		var err error
+--- /dev/null
++++ b/.runtime-artifacts/sdk-source/internal/spaceobjects/managed_document.go
+@@ -0,0 +1,46 @@
++package spaceobjects
++
++import (
++	"context"
++	"errors"
++
++	"github.com/anyproto/any-sync-sdk/space"
++)
++
++// Classify the immutable verified native root, not an editable property.
++func (s *Store) IsManagedPlaintextDocument(ctx context.Context, id string) (bool, error) {
++	entry, err := s.TreeEntry(ctx, id)
++	if err != nil {
++		return false, err
++	}
++	if entry.Deleted {
++		return false, space.ErrObjectDeleted
++	}
++	if !entry.Present {
++		return false, space.ErrObjectNotFound
++	}
++	handle, err := s.app.GetSpace(ctx, s.spaceId)
++	if err != nil {
++		return false, err
++	}
++	storage := handle.Inner().Storage()
++	if storage == nil {
++		return false, errors.New("spaceobjects: space storage unavailable")
++	}
++	tree, err := storage.TreeStorage(ctx, id)
++	if err != nil {
++		return false, err
++	}
++	change, err := tree.Root(ctx)
++	if err != nil {
++		return false, err
++	}
++	root, err := parseVerifiedRoot(change.RawTreeChangeWithId())
++	if err != nil {
++		return false, err
++	}
++	if root.SpaceId != s.spaceId || root.IsDerived || root.ParentId != "" {
++		return false, nil
++	}
++	return root.ChangeType == ManagedDocumentChangeType, nil
++}
+--- /dev/null
++++ b/.runtime-artifacts/sdk-source/internal/spaceobjects/managed_document_test.go
+@@ -0,0 +1,24 @@
++package spaceobjects
++
++import "testing"
++
++func TestManagedDocumentPlaintextRegistration(t *testing.T) {
++	spec, ok := plaintextSpecs[ManagedDocumentChangeType]
++	if !ok || len(spec.Datasets) != 2 {
++		t.Fatal("managed class must have exactly two permitted datasets")
++	}
++	for _, dataset := range []string{"objects", "editor_blocks"} {
++		if _, ok := spec.Datasets[dataset]; !ok {
++			t.Fatalf("missing dataset %s", dataset)
++		}
++	}
++	if _, ok := plaintextSpecs["object"]; ok {
++		t.Fatal("ordinary objects became plaintext")
++	}
++	if validateEncryptionClass("object", false) != nil || validateEncryptionClass("object", true) == nil {
++		t.Fatal("ordinary encryption policy changed")
++	}
++	if validateEncryptionClass(ManagedDocumentChangeType, true) != nil || validateEncryptionClass(ManagedDocumentChangeType, false) == nil {
++		t.Fatal("managed encryption flag mismatch")
++	}
++}
+--- a/.runtime-artifacts/sdk-source/internal/spaceobjects/store.go
++++ b/.runtime-artifacts/sdk-source/internal/spaceobjects/store.go
+@@ -88,8 +88,13 @@
+ // changes unencrypted and may carry ONLY the payloads dataset —
+ // LocalWrite hard-errors on anything else and inbound replay skips it
+ // (see object.PlaintextSpec).
++// ManagedDocumentChangeType is a separate, immutable tree class. Never use
++// the ordinary object root for unencrypted writes or reclassify existing trees.
++const ManagedDocumentChangeType = "itorah-managed-document-v1"
++
+ var plaintextSpecs = map[string]object.PlaintextSpec{
+-	payloads.ChangeType: {Datasets: map[string]struct{}{payloads.Dataset: {}}},
++	ManagedDocumentChangeType: {Datasets: map[string]struct{}{properties.Dataset: {}, "editor_blocks": {}}},
++	payloads.ChangeType:       {Datasets: map[string]struct{}{payloads.Dataset: {}}},
+ }
+ 
+ // validateEncryptionClass pins the tree-encryption invariant: a tree
+--- /dev/null
++++ b/.runtime-artifacts/sdk-source/space/managed_document.go
+@@ -0,0 +1,20 @@
++package space
++
++import "context"
++
++type managedPlaintextDocumentReader interface {
++	IsManagedPlaintextDocument(context.Context, string) (bool, error)
++}
++
++// IsManagedPlaintextDocument reports the signed root class, not inferred
++// encryption state, and fails closed when the candidate runtime is unavailable.
++func IsManagedPlaintextDocument(ctx context.Context, sp Space, objectID string) (bool, error) {
++	if sp == nil {
++		return false, ErrCurrentWriterUnavailable
++	}
++	reader, ok := sp.Objects().(managedPlaintextDocumentReader)
++	if !ok {
++		return false, ErrCurrentWriterUnavailable
++	}
++	return reader.IsManagedPlaintextDocument(ctx, objectID)
++}
+--- a/.runtime-artifacts/sdk-source/space/objects.go
++++ b/.runtime-artifacts/sdk-source/space/objects.go
+@@ -71,6 +71,10 @@
+ 
+ // CreateObjectOpts is the input to ObjectService.Create.
+ type CreateObjectOpts struct {
++	// ManagedPlaintext explicitly creates a new node-readable page through the
++	// native current-writer route. It is never inferred from an existing page.
++	// The caller must obtain consent for server-readable document content.
++	ManagedPlaintext bool
+ 	// Type is the object's one type (`any.type`). Required: every
+ 	// object has exactly one type (ErrTypeRequired otherwise). A meta
+ 	// id is refused (ErrMetaType).
+--- a/internal/api/doc_models.go
++++ b/internal/api/doc_models.go
+@@ -16,6 +16,9 @@
+ // unknown-field rejection from these json tags — this is the whole
+ // create vocabulary.
+ type ObjectCreateRequest struct {
++	// ManagedPlaintext explicitly opts a newly created plain page into
++	// server-readable content on the native Pinkha current-writer route only.
++	ManagedPlaintext bool `json:"managedPlaintext,omitempty"`
+ 	// Type is the object's one type — what it IS: its parts, its layout
+ 	// and one column group. Required unless `from` is set (400
+ 	// request.missing_field); `page` is the plain document. Nothing is
+--- /dev/null
++++ b/internal/server/handlers_managed_document.go
+@@ -0,0 +1,20 @@
++package server
++
++import (
++	"net/http"
++
++	"github.com/anyproto/any-sync-sdk/space"
++	"github.com/labstack/echo/v4"
++)
++
++func (d *deps) pinkhaManagedDocument(c echo.Context) error {
++	sp, objectID, errResp, done := d.resolveSpaceObject(c)
++	if done {
++		return errResp
++	}
++	managed, err := space.IsManagedPlaintextDocument(c.Request().Context(), sp, objectID)
++	if err != nil {
++		return sdkOpError(c, err, map[string]any{"spaceId": sp.Id(), "objectId": objectID})
++	}
++	return c.JSON(http.StatusOK, map[string]any{"objectId": objectID, "spaceId": sp.Id(), "managedPlaintext": managed})
++}
+--- a/internal/server/handlers_objects.go
++++ b/internal/server/handlers_objects.go
+@@ -97,6 +97,12 @@
+ 		if v := root.Get("from"); v != nil && v.Type() != fastjson.TypeNull && v.Type() != fastjson.TypeString {
+ 			return writeError(c, http.StatusBadRequest, "request.schema",
+ 				"from must be the id of the object to copy", nil)
++		}
++		if v := root.Get("managedPlaintext"); v != nil {
++			if v.Type() != fastjson.TypeTrue && v.Type() != fastjson.TypeFalse {
++				return writeError(c, http.StatusBadRequest, "request.schema", "managedPlaintext must be a boolean", nil)
++			}
++			opts.ManagedPlaintext = v.Type() == fastjson.TypeTrue
+ 		}
+ 		opts.Type = string(root.GetStringBytes("type"))
+ 		opts.From = string(root.GetStringBytes("from"))
+@@ -129,6 +135,10 @@
+ 		}
+ 	}
+ 
++	if opts.ManagedPlaintext && (!currentWriter || opts.Type != "page" || opts.From != "" || len(opts.Collections) != 0) {
++		return writeError(c, http.StatusBadRequest, "pinkha.managed_document_requires_new_page", "managed plaintext requires a new page on the current-writer route", nil)
++	}
++
+ 	// Membership is pre-flighted the way the …/type and …/collections
+ 	// routes do it — a wrong slot or an unknown id answers a typed 4xx
+ 	// instead of a refused bootstrap on a minted tree. Every object has
+--- a/internal/server/handlers_pinkha.go
++++ b/internal/server/handlers_pinkha.go
+@@ -19,6 +19,7 @@
+ 	v1.GET("/pinkha/capabilities", d.pinkhaCapabilities)
+ 	v1.POST("/spaces/:spaceId/pinkha/install", d.pinkhaInstall)
+ 	v1.POST("/spaces/:spaceId/pinkha/objects", d.pinkhaObjectCreate)
++	v1.GET("/spaces/:spaceId/pinkha/managed-documents/:objectId", d.pinkhaManagedDocument)
+ 	v1.POST("/spaces/:spaceId/pinkha/objects/:objectId/editor/:collection/blocks", d.pinkhaBlocksCreate)
+ 	v1.GET("/spaces/:spaceId/pinkha/targets/:objectId", d.pinkhaTarget)
+ 	v1.GET("/spaces/:spaceId/pinkha/document-types/:typeId", d.pinkhaDocumentType)
+@@ -59,6 +60,7 @@
+ 		"conditionalBlockPatch":              1,
+ 		"conditionalBlockCurrentWriterFence": 1,
+ 		"currentWriterObjectCreate":          1,
++		"managedPlaintextDocuments":          1,
+ 		"currentWriterBlockCreate":           1,
+ 		"mobileManagedTokenGateway":          d.pinkhaMobileManagedGatewayVersion(),
+ 		"conditionalPropertiesSet":           1,
