@@ -1,0 +1,396 @@
+{
+  "schema": "pinkha-original-application-adoption-source-index-v1",
+  "status": "INACTIVE_SOURCE_REVIEW_PACKET",
+  "ready": false,
+  "basis": {
+    "anytype": {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "c51d304a3a825fb3589350b7472f59c3cfbc5bc7",
+      "tree": "311e51e262c174bdeeb12e224f2d0f84b0d30828"
+    },
+    "sdk": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "648130787fb9cdf1b893635dd9f3931bd9b5eaba",
+      "tree": "da0a2cc7986ec0cecd7ef67c3af49fddca5b5502"
+    },
+    "currentPackagesModeSDK": "2aeabcff4035ae1c2b2171a884e977faea7005c5"
+  },
+  "sourceCount": 17,
+  "sourceBytes": 463900,
+  "counts": {
+    "anytypeFiles": 13,
+    "SDKFiles": 4,
+    "existingFiles": 12,
+    "newFiles": 5,
+    "deletedFiles": 0
+  },
+  "sources": [
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "path": "Tools/Hanlin/prepare_sdk.py",
+      "before": {
+        "gitBlob": "a9984c45773809ec552e013a1c2d3bba87df877b",
+        "bytes": 4915,
+        "sha256": "234f597c629da30045392f74e2b6d204f2bbc6349b70bdccd5562dc0db491fe2"
+      },
+      "after": {
+        "gitBlob": "ac58286168c4ca314eb7672dc0b4b8f99a76eaea",
+        "bytes": 5624,
+        "sha256": "61de77144b53886136569d916395f61a9fa6a5c9facb5e780f24c97e8c36ff25"
+      },
+      "primaryReadback": "PASS_WHOLE_BYTES",
+      "gitMode": "100644",
+      "operation": "MODIFY"
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "path": "Tools/Hanlin/application_source.py",
+      "before": null,
+      "after": {
+        "gitBlob": "6ee696cad110e9d867dc0a02420927bb2642575c",
+        "bytes": 16701,
+        "sha256": "21c4f2ac6f247d5756058d12b40282cdf05e92adb32cdbf5330514a9e2e3aa71"
+      },
+      "primaryReadback": "PASS_WHOLE_BYTES",
+      "gitMode": "100644",
+      "operation": "ADD"
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "path": "Tools/Hanlin/application-source.json",
+      "before": null,
+      "after": {
+        "gitBlob": "ddbfdd068fe03774b743b907a467c1ae9f32271e",
+        "bytes": 4653,
+        "sha256": "1d2d728ce3acaf590b74292df212f267267dd9630e6b154f26fd0506036df864"
+      },
+      "primaryReadback": "PASS_WHOLE_BYTES",
+      "gitMode": "100644",
+      "operation": "ADD"
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "path": "Modules/PinkhaAnyHanlin/Package.swift",
+      "before": {
+        "gitBlob": "820a95f9a40734f6f9bf3f8c10fe67b4dd14d56b",
+        "bytes": 4635,
+        "sha256": "f51304a92ce788e90587ebaa6e6ec5750aa5a78b48c84bbd43c9e744e888dd0b"
+      },
+      "after": {
+        "bytes": 4360,
+        "sha256": "a91403919d9a797ede3c4d05e951250fcb4e09966ef761a9e03fe0ef1727330c",
+        "gitBlob": "e64e9d080505771cbc8d737f4b0eb289dd0e00dc"
+      },
+      "primaryReadback": "PASS_WHOLE_BYTES",
+      "gitMode": "100644",
+      "operation": "MODIFY"
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "path": "Modules/PinkhaAnyNative/Package.swift",
+      "before": {
+        "gitBlob": "3e986ee4a55d889992eb94dc087fdb26d1537787",
+        "bytes": 2344,
+        "sha256": "4092b25e24c927b26f0b364bb36e61b2e3cd137f73f9bb25f4e16c0aeacd38f6"
+      },
+      "after": {
+        "gitBlob": "0a12df572d03ab267182388ea517d4d8096558dc",
+        "bytes": 2160,
+        "sha256": "19f851b1168dd50f73782ea0bd0bf7884f759de7b1baa087c76f0c5bc588551e"
+      },
+      "primaryReadback": "PASS_WHOLE_BYTES",
+      "gitMode": "100644",
+      "operation": "MODIFY"
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "path": "Modules/PinkhaAnyUI/Package.swift",
+      "before": {
+        "gitBlob": "cd0a5db5212bf907b65723a3e28c89eef822fb81",
+        "bytes": 2441,
+        "sha256": "2615c502ab6331cefd92f7d368b7e3a93c7a7176ad3ea6efb323f36d2ec89287"
+      },
+      "after": {
+        "gitBlob": "3f96ed1f18b809293052de13700687ebf5b7cffd",
+        "bytes": 2420,
+        "sha256": "646934eb2b728de0f6797ad0d41b05d0c5274e1429f94e90b5de5c6015dab984"
+      },
+      "primaryReadback": "PASS_WHOLE_BYTES",
+      "gitMode": "100644",
+      "operation": "MODIFY"
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "path": "Anytype.xcodeproj/project.pbxproj",
+      "before": {
+        "gitBlob": "1f991446c6022b203a2f498c814b1dd24a70ca8b",
+        "bytes": 165429,
+        "sha256": "658a2a88329640716c3daa859d3f50a896878334ada60781ced43daa79610733"
+      },
+      "after": {
+        "gitBlob": "a680f42634ae298369a63733bccbba94b0a55292",
+        "bytes": 164434,
+        "sha256": "f4da3e7e6885c6a943bdd92d3aca3774011b92e80188ca0903c0a894a5aa9891"
+      },
+      "primaryReadback": "PASS_WHOLE_BYTES",
+      "gitMode": "100644",
+      "operation": "MODIFY"
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinApplicationCatalog.swift",
+      "before": null,
+      "after": {
+        "gitBlob": "40fa13e9640602a4dd4774459e0837f32025bcab",
+        "bytes": 1833,
+        "sha256": "1af8d00c9575a94aa630970d34a9eb70e70885109d03dc7315e3b3aeb31b57c2"
+      },
+      "primaryReadback": "PASS_WHOLE_BYTES",
+      "gitMode": "100644",
+      "operation": "ADD"
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinCatalogControls.swift",
+      "before": null,
+      "after": {
+        "gitBlob": "b2b6415e0032cfccbe349190252a0be82c453725",
+        "bytes": 4595,
+        "sha256": "b414672f87c6bba451e54affb843a9f8c6b494f27d702ffa2eebfbadc6692c9a"
+      },
+      "primaryReadback": "PASS_WHOLE_BYTES",
+      "gitMode": "100644",
+      "operation": "ADD"
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinChatPresentation.swift",
+      "before": {
+        "gitBlob": "7c6d6cc2fee1aa29fd7d9189752ad33f29311b03",
+        "bytes": 34505,
+        "sha256": "d28d7947c84020e21a2effc08b77f249c4fb992ba837ecf47a6ef6fbb44c39de"
+      },
+      "after": {
+        "gitBlob": "da177e28affc7e352ee1c932bf4dcbab5bb33d41",
+        "bytes": 39989,
+        "sha256": "264bc90f44040551b800b0bf762c5dd11de2af958c64fccce891cea6f1624f29"
+      },
+      "primaryReadback": "PASS_WHOLE_BYTES",
+      "gitMode": "100644",
+      "operation": "MODIFY"
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinChatView.swift",
+      "before": {
+        "gitBlob": "9ec594dc3021aeee39d49ba641f7be3919f475ad",
+        "bytes": 21227,
+        "sha256": "b60b4a02c5ca8e282016e07af5aa753bb0e438e662f8b95529ccfda1789e746a"
+      },
+      "after": {
+        "gitBlob": "1710dedd40e36b3c4f929ef5fc6c6c67a2a595aa",
+        "bytes": 21254,
+        "sha256": "9e8b897058d912c8fa7b2b69f031661ddbbb095bf0e7940599944bca4b5b9820"
+      },
+      "primaryReadback": "PASS_WHOLE_BYTES",
+      "gitMode": "100644",
+      "operation": "MODIFY"
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaHanlinStrings.swift",
+      "before": {
+        "gitBlob": "5ec41e6fc776f875b6e8ae3c4d34554d8acd4f5d",
+        "bytes": 3930,
+        "sha256": "cac1e3c95dd6af6c496b5a996326dcc471c1c10bed164fabc455da96a0fab32d"
+      },
+      "after": {
+        "gitBlob": "7cf8b5143440547b1fd3700801beae2ef97d693d",
+        "bytes": 4884,
+        "sha256": "a48bfb4a2200f5694743b7c3123dc07c548e3816e511376462c7ca619d14114d"
+      },
+      "primaryReadback": "PASS_WHOLE_BYTES",
+      "gitMode": "100644",
+      "operation": "MODIFY"
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/Resources/PinkhaHanlin.xcstrings",
+      "before": {
+        "gitBlob": "b54643471bd98fd457e3cf2592e7982b1b1b7218",
+        "bytes": 11526,
+        "sha256": "ac3532ca63a8bfeb25785eea990df925981c7baefe8c9f97c4714eeb36fb382f"
+      },
+      "after": {
+        "gitBlob": "beb96ef3fbc9c77fbad05642b24b808629e3f6f9",
+        "bytes": 14508,
+        "sha256": "b14ff60298565aa7f4d2b9a5348b66743e1932f283f2114ba5a5d282675b8b93"
+      },
+      "primaryReadback": "PASS_WHOLE_BYTES",
+      "gitMode": "100644",
+      "operation": "MODIFY"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationHostModel.swift",
+      "before": null,
+      "after": {
+        "gitBlob": "86830d0755890e72c663d4ddf6c909dc3d325e3f",
+        "bytes": 8583,
+        "sha256": "0de7fe14ace0fd986cde5f0c663c25d50b0bb274d281ae6d7a6e8e694024851a"
+      },
+      "primaryReadback": "PASS_WHOLE_BYTES",
+      "gitMode": "100644",
+      "operation": "ADD"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift",
+      "before": {
+        "gitBlob": "3504aa6af0daf0e108f59adda5afdf0a7c2c5623",
+        "bytes": 43491,
+        "sha256": "6250956df652fea945aba0c93978ce3a0889d36ad822425db7142d71c440269f"
+      },
+      "after": {
+        "gitBlob": "558154ac5c39cb4519b568e55c2b4084db1ed51d",
+        "bytes": 44190,
+        "sha256": "d3df3aa5d174769a45a42196cf06131138810d03bbf89871baa528cb93de2c7a"
+      },
+      "primaryReadback": "PASS_WHOLE_BYTES",
+      "gitMode": "100644",
+      "operation": "MODIFY"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinAgentSDK/Tests/HanlinAgentCoreTests/AgentSessionTests.swift",
+      "before": {
+        "gitBlob": "c3ed43461b02260523e7c6811f0cde0995a4aec0",
+        "bytes": 112570,
+        "sha256": "2531d30583101ee9e3a86642eaf8b6ec1a0c3f9ad2090727578ca0fc2ad95a15"
+      },
+      "after": {
+        "gitBlob": "8e89f487f87897ed05956f0bf2a44f0589f12b94",
+        "bytes": 118518,
+        "sha256": "865fe57436f2dae8ea0bba1089ef3526b96f6e5bf93c556976625b9a2c27a0d0"
+      },
+      "primaryReadback": "PASS_WHOLE_BYTES",
+      "gitMode": "100644",
+      "operation": "MODIFY"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "AI_HLYTests/ProviderModelCatalogTests.swift",
+      "before": {
+        "gitBlob": "1c4beed3f418c0b245713e5086b8a0ae14de99de",
+        "bytes": 1372,
+        "sha256": "fc30c9c4da9503c032ae51744db5249561f820feb37e2082920570277af0263f"
+      },
+      "after": {
+        "gitBlob": "773140528a74d6fe9049bab91fc70bea95a69ca7",
+        "bytes": 5194,
+        "sha256": "3f871c377196b89ea15e3491644b982a91cf9bd9d36e9373250b971794666a75"
+      },
+      "primaryReadback": "PASS_WHOLE_BYTES",
+      "gitMode": "100644",
+      "operation": "MODIFY"
+    }
+  ],
+  "evidence": [
+    {
+      "name": "full-inverse.json",
+      "repository": "davidpovarsky/anytype-swift",
+      "gitBlob": "6a131ab83cb396832f1bf92ead1f25035efd00b8",
+      "bytes": 87841,
+      "sha256": "2682f2e208b878899e5a8a954547651fceb245ebd1bf41539239d49575432000",
+      "primaryReadback": "PASS_WHOLE_BYTES"
+    },
+    {
+      "name": "verify_source.py",
+      "repository": "davidpovarsky/anytype-swift",
+      "gitBlob": "62b9b35fcf3727cc322475b488d41cc8c21c86f7",
+      "bytes": 7862,
+      "sha256": "384a02c3bf64f208387376fd004d3d9a36a1f3a40bf1ade38ab9c22624f68dc5",
+      "primaryReadback": "PASS_WHOLE_BYTES"
+    },
+    {
+      "name": "mechanical-proof.json",
+      "repository": "davidpovarsky/anytype-swift",
+      "gitBlob": "dd6751092ede719bce8f703e0aab1d60a955f989",
+      "bytes": 8847,
+      "sha256": "e32ce4dca46094b8f0bdcfe845d1a4f038f37a52ecf796e69cf4022ad01ea60b",
+      "primaryReadback": "PASS_WHOLE_BYTES"
+    },
+    {
+      "name": "renderer-source-join.json",
+      "repository": "davidpovarsky/anytype-swift",
+      "gitBlob": "b269876045a357fa228848edbd4802724cd1f0c8",
+      "bytes": 4963,
+      "sha256": "2ec0be7ce2e080dcf656f90d6a3699013905a05811729602028f2cb663c4a863",
+      "primaryReadback": "PASS_WHOLE_BYTES"
+    },
+    {
+      "name": "ownership-review.json",
+      "repository": "davidpovarsky/anytype-swift",
+      "gitBlob": "ce76c91b5c04c6ad5114a0e9754a9cb86ee79250",
+      "bytes": 10939,
+      "sha256": "9b90f31a3ef9ffc9dfcfda334ce5ad212d3afe8538086fa9bc6fb79bb63f0df7",
+      "primaryReadback": "PASS_WHOLE_BYTES"
+    },
+    {
+      "name": "validation-plan.json",
+      "repository": "davidpovarsky/anytype-swift",
+      "gitBlob": "72ea4489c8d4deae7212e8d6f2a03c2f91ac6970",
+      "bytes": 14079,
+      "sha256": "b3579c0272f19883ece14391c6df9f0e8c35ebe9bdd311472320bb7b081531e1",
+      "primaryReadback": "PASS_WHOLE_BYTES"
+    },
+    {
+      "name": "renderer-forward.original.json",
+      "repository": "davidpovarsky/anytype-swift",
+      "gitBlob": "19b98b3c1f1bc6f026b8b7f95914fa50c3fd2577",
+      "bytes": 40430,
+      "sha256": "1c791c7ae547fa835fdb878dd9be91188c016ddfefd2526614524ef17ac818f2",
+      "primaryReadback": "PASS_WHOLE_BYTES"
+    },
+    {
+      "name": "renderer-reverse.original.json",
+      "repository": "davidpovarsky/anytype-swift",
+      "gitBlob": "8fb4f37c561f41b06dceac4737cb4ec0611249d3",
+      "bytes": 7998,
+      "sha256": "d40e1a2cf9b6170bda927e5dfea970011ef88559d543bbc3115b6ac217aa7e40",
+      "primaryReadback": "PASS_WHOLE_BYTES"
+    }
+  ],
+  "selectedCorrections": {
+    "renderer": {
+      "selectedAnytypePackage": "e64e9d080505771cbc8d737f4b0eb289dd0e00dc",
+      "diagnosticPriorDraft": "fd4779e661add5215e2ef3bf186f312a97ed34ce",
+      "originalH6Renderer": "3233b4965317b73f68567b08e8509e4b7205da67",
+      "sourceJoin": {
+        "name": "renderer-source-join.json",
+        "repository": "davidpovarsky/anytype-swift",
+        "gitBlob": "b269876045a357fa228848edbd4802724cd1f0c8",
+        "bytes": 4963,
+        "sha256": "2ec0be7ce2e080dcf656f90d6a3699013905a05811729602028f2cb663c4a863",
+        "primaryReadback": "PASS_WHOLE_BYTES"
+      }
+    }
+  },
+  "performed": {
+    "wholePrimaryReads": true,
+    "wholeInverse": true,
+    "localPythonAST": 2,
+    "SwiftTests": 0,
+    "SwiftCompiler": 0,
+    "installer": 0,
+    "generator": 0,
+    "resolver": 0,
+    "artifactDownloads": 0,
+    "branchOrRefWrites": 0
+  },
+  "notes": [
+    "All selected source bodies exist as exact Git blobs with full primary GET readback.",
+    "This is not a committed tree or product. Root alone composes and activates.",
+    "Source-derived API and renderer compatibility do not replace genuine generator, resolver, compiler and mounted runtime acceptance."
+  ]
+}

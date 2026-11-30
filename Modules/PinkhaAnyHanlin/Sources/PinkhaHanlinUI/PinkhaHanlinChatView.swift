@@ -28,10 +28,11 @@ public struct PinkhaHanlinChatView: View {
                 if let error = presentation.errorMessage {
                     HanlinChatErrorBanner(errorMessage: error)
                 }
+                PinkhaHanlinCatalogControls(presentation: presentation)
                 if presentation.isConfigured {
                     chat
                 } else {
-                    PinkhaHanlinConnectionView(presentation: presentation)
+                    Spacer()
                 }
             }
             .navigationTitle(PinkhaHanlinStrings.title)
@@ -444,3 +445,4 @@ public final class PinkhaHanlinChatController: UIHostingController<PinkhaHanlinC
 }
 
 #endif
+

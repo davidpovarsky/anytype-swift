@@ -3,6 +3,13 @@ import Foundation
 
 /// Feature-local catalog; generated upstream localization files remain untouched.
 public enum PinkhaHanlinStrings {
+    public static var catalogTitle: String { String(localized: "pinkha.hanlin.catalogTitle", table: "PinkhaHanlin", bundle: .module) }
+    public static var chooseModel: String { String(localized: "pinkha.hanlin.chooseModel", table: "PinkhaHanlin", bundle: .module) }
+    public static var manageModels: String { String(localized: "pinkha.hanlin.manageModels", table: "PinkhaHanlin", bundle: .module) }
+    public static var manageProviders: String { String(localized: "pinkha.hanlin.manageProviders", table: "PinkhaHanlin", bundle: .module) }
+    public static var preparingModel: String { String(localized: "pinkha.hanlin.preparingModel", table: "PinkhaHanlin", bundle: .module) }
+    public static var retryCatalog: String { String(localized: "pinkha.hanlin.retryCatalog", table: "PinkhaHanlin", bundle: .module) }
+    public static var catalogScope: String { String(localized: "pinkha.hanlin.catalogScope", table: "PinkhaHanlin", bundle: .module) }
     public static var title: String { String(localized: "pinkha.hanlin.title", table: "PinkhaHanlin", bundle: .module) }
     public static var close: String { String(localized: "pinkha.hanlin.close", table: "PinkhaHanlin", bundle: .module) }
     public static var stop: String { String(localized: "pinkha.hanlin.stop", table: "PinkhaHanlin", bundle: .module) }
@@ -36,3 +43,4 @@ public enum PinkhaHanlinStrings {
 }
 
 #endif
+

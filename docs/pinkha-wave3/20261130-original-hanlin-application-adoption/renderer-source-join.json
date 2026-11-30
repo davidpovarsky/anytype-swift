@@ -1,0 +1,134 @@
+{
+  "schema": "pinkha-original-application-renderer-source-join-v1",
+  "status": "SOURCE_ONLY_INACTIVE",
+  "repository": "davidpovarsky/hanlin-streaming-markdown",
+  "originalAnytypeRevision": "33b9b65bd58200cc64eee382efb30cd0ae68eb83",
+  "selectedOriginalH6Revision": "3233b4965317b73f68567b08e8509e4b7205da67",
+  "primaryCompare": {
+    "status": "ahead",
+    "aheadBy": 4,
+    "behindBy": 0,
+    "mergeBase": "33b9b65bd58200cc64eee382efb30cd0ae68eb83",
+    "commits": [
+      {
+        "sha": "602842ce186a2e6c320a4d3243696ed30630baf1",
+        "parents": [
+          "33b9b65bd58200cc64eee382efb30cd0ae68eb83"
+        ],
+        "message": "Avoid duplicate separators when copying Markdown code blocks"
+      },
+      {
+        "sha": "85482240a8eb6e94f29528724d4d685c0b0c8b49",
+        "parents": [
+          "602842ce186a2e6c320a4d3243696ed30630baf1"
+        ],
+        "message": "Fix English quote punctuation in RTL paragraph layout"
+      },
+      {
+        "sha": "0517786be8f59ef7de64c21a610474e5743df4f5",
+        "parents": [
+          "85482240a8eb6e94f29528724d4d685c0b0c8b49"
+        ],
+        "message": "Use canonical citation marker in quote regression fixture"
+      },
+      {
+        "sha": "3233b4965317b73f68567b08e8509e4b7205da67",
+        "parents": [
+          "0517786be8f59ef7de64c21a610474e5743df4f5"
+        ],
+        "message": "test: preserve literal quote fixtures and capture native text layers"
+      }
+    ],
+    "changedPaths": [
+      {
+        "path": "Sources/MarkdownText/Models/MarkdownSelectionDocument.swift",
+        "status": "modified",
+        "gitBlob": "ba4d032fcde1aed88edee213c436e055a741f079"
+      },
+      {
+        "path": "Sources/MarkdownText/UI/Paragraph/MarkdownParagraphLayout.swift",
+        "status": "modified",
+        "gitBlob": "ea64666201c72bfc09a786524f09ace3c5d91981"
+      },
+      {
+        "path": "Tests/MarkdownTextTests/ParagraphQuotationDirectionTests.swift",
+        "status": "added",
+        "gitBlob": "f5710f30c1d4888e03358d3a292529a51bea1948"
+      }
+    ]
+  },
+  "wholeBodies": [
+    {
+      "path": "Sources/MarkdownText/Models/MarkdownSelectionDocument.swift",
+      "side": "after",
+      "sha": "ba4d032fcde1aed88edee213c436e055a741f079",
+      "gitBlob": "ba4d032fcde1aed88edee213c436e055a741f079",
+      "bytes": 8092,
+      "sha256": "ddbd8b4a4643c5bb611e87a59bcc5e1c306c1874577e181aa4840d6f76760b79"
+    },
+    {
+      "path": "Sources/MarkdownText/UI/Paragraph/MarkdownParagraphLayout.swift",
+      "side": "after",
+      "sha": "ea64666201c72bfc09a786524f09ace3c5d91981",
+      "gitBlob": "ea64666201c72bfc09a786524f09ace3c5d91981",
+      "bytes": 4512,
+      "sha256": "9fed898e8bd50140d35e0d88708bdcf1e17d14cc7500ea09b4771e188cfe6e89"
+    },
+    {
+      "path": "Tests/MarkdownTextTests/ParagraphQuotationDirectionTests.swift",
+      "side": "after",
+      "sha": "f5710f30c1d4888e03358d3a292529a51bea1948",
+      "gitBlob": "f5710f30c1d4888e03358d3a292529a51bea1948",
+      "bytes": 12478,
+      "sha256": "4dc7590ecbb504cb95c5120c66ccae311d8e2e350ef20618ce1371e8d062ba9d"
+    },
+    {
+      "path": "Sources/MarkdownText/Models/MarkdownSelectionDocument.swift",
+      "side": "before",
+      "sha": null,
+      "gitBlob": "96849f7a10001938202b5b98a15d8dd7274344f8",
+      "bytes": 7814,
+      "sha256": "8256c23fbe0ed8f70a999d4107cd45d8e4021da124bcdc700afd37b0192f2b5d"
+    },
+    {
+      "path": "Sources/MarkdownText/UI/Paragraph/MarkdownParagraphLayout.swift",
+      "side": "before",
+      "sha": null,
+      "gitBlob": "7fc1cde875087b205753f9ac0c7e1775bd7092c4",
+      "bytes": 2534,
+      "sha256": "3d66d78b47dd281abad57e2a85cbc9ef57b8650675691dac6b6c177570fd7c76"
+    }
+  ],
+  "publicAPIChange": false,
+  "sourceExplanation": "Only a terminal LF copy-text projection and private quotation embedding helpers change production bodies; original public API definitions and all other renderer files remain selected.",
+  "consumerFollower": {
+    "repository": "davidpovarsky/anytype-swift",
+    "path": "Modules/PinkhaAnyHanlin/Package.swift",
+    "before": {
+      "gitBlob": "fd4779e661add5215e2ef3bf186f312a97ed34ce",
+      "bytes": 4360,
+      "sha256": "6b98a5eebb1342bd8dac23b8c6622343a9d28ed48b86511537360585d54b0b0e"
+    },
+    "after": {
+      "bytes": 4360,
+      "sha256": "a91403919d9a797ede3c4d05e951250fcb4e09966ef761a9e03fe0ef1727330c",
+      "gitBlob": "e64e9d080505771cbc8d737f4b0eb289dd0e00dc"
+    },
+    "operations": [
+      {
+        "offset": 1217,
+        "before": "33b9b65bd58200cc64eee382efb30cd0ae68eb83",
+        "after": "3233b4965317b73f68567b08e8509e4b7205da67"
+      }
+    ],
+    "fullForwardAndReverse": true
+  },
+  "diagnosticPriorConsumerDraft": {
+    "gitBlob": "fd4779e661add5215e2ef3bf186f312a97ed34ce",
+    "bytes": 4360,
+    "sha256": "6b98a5eebb1342bd8dac23b8c6622343a9d28ed48b86511537360585d54b0b0e"
+  },
+  "testsExecuted": 0,
+  "resolverInvoked": false,
+  "rendererRuntimeAcceptance": "NOT_RUN_FOR_THIS_PROPOSAL"
+}

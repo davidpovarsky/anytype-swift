@@ -10,7 +10,7 @@ let package = Package(
     products: [.library(name: "PinkhaAnyNative", targets: ["PinkhaAnyNative"])],
     dependencies: [
         .package(path: "../PinkhaSharing"),
-        .package(path: "../../Dependencies/Hanlin/Packages/HanlinMiniAppsBridge"),
+        .package(name: "HanlinSDK", path: "../../Dependencies/Hanlin"),
         .package(path: "../PinkhaAnyRuntime"),
         .package(path: "../PinkhaAnyUI"),
         .package(path: "../PinkhaAnyHost"),
@@ -21,8 +21,6 @@ let package = Package(
         .package(url: "https://github.com/davidpovarsky/TorahInspectorKit.git",
                  revision: "6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de"),
         .package(path: "../PinkhaAnyHanlin"),
-        .package(path: "../../Dependencies/Hanlin/Packages/HanlinAgentSDK"),
-        .package(path: "../../Dependencies/Hanlin/Packages/HanlinPlatform")
     ],
     targets: [
         .target(name: "PinkhaAnyNative", dependencies: ["PinkhaSharing", "PinkhaAnyRuntime", "PinkhaAnyUI",
@@ -35,9 +33,10 @@ let package = Package(
             .product(name: "PinkhaAnyHanlin", package: "PinkhaAnyHanlin"),
             .product(name: "PinkhaHanlinCore", package: "PinkhaAnyHanlin"),
             .product(name: "PinkhaHanlinUI", package: "PinkhaAnyHanlin"),
-            .product(name: "HanlinMiniAppsBridge", package: "HanlinMiniAppsBridge"),
-            .product(name: "HanlinHostContracts", package: "HanlinAgentSDK"),
-            .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")],
+            .product(name: "HanlinMiniAppsBridge", package: "HanlinSDK"),
+            .product(name: "HanlinHostContracts", package: "HanlinSDK"),
+            .product(name: "HanlinPlatformContracts", package: "HanlinSDK")],
             swiftSettings: unifiedRuntime ? [.define("PINKHA_DUAL_ENGINE_RUNTIME")] : [])
     ]
 )
+
