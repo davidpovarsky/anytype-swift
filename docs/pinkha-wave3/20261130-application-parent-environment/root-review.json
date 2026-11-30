@@ -1,0 +1,46 @@
+{
+  "schema": "pinkha-root-developer-dir-workflow-review-v1",
+  "sourceParent": "1b99d7261cb7e4b0da5335d33ba3c0beb8aae497",
+  "sourceParentTree": "e6a3593198f8fef335c891e51a13e34ac6f3c072",
+  "packet": {
+    "handoff": "b2619213a3fd69d3dfacc06921f08b827a93becb",
+    "index": "51a92b2d2c81df8ccc7e2220ae3835153e542633",
+    "wholePrimaryPayloads": 14,
+    "bytes": 61807
+  },
+  "actualFailure": {
+    "runID": "46403694451",
+    "jobID": "141796419280",
+    "originalFailure": "2a39144af4d07e4f1a852ce18162adced2c365fb",
+    "type": "KeyError",
+    "error": "'DEVELOPER_DIR'",
+    "previousCommands": 15,
+    "allPreviousExit0AndOwnedGroupsAbsent": true,
+    "installerInvocations": 0,
+    "resolverInvocations": 0,
+    "compilerInvocations": 0
+  },
+  "correction": "One explicit DEVELOPER_DIR: /Applications/Xcode_27.app/Contents/Developer environment line in each existing manual workflow. Matches both unchanged original caller ENV constants and actual Xcode27.0/27A266a observation.",
+  "rootWholeInverse": [
+    {
+      "path": ".github/workflows/pinkha-application-resolution.yml",
+      "ops": 1,
+      "wholeForward": true,
+      "wholeReverse": true
+    },
+    {
+      "path": ".github/workflows/pinkha-application-build.yml",
+      "ops": 1,
+      "wholeForward": true,
+      "wholeReverse": true
+    }
+  ],
+  "currentBeforeImagesPrimaryMatched": true,
+  "sourcePinsUnchanged": true,
+  "ownerAndToolchainGuardsUnchanged": true,
+  "resourceAndProcessBoundsUnchanged": true,
+  "fullApplicationStillInactive": true,
+  "requestFilesUnchanged": true,
+  "newExecution": "Not yet dispatched",
+  "defaultRegistration": "Existing resolution workflow is already registered on develop; branch-target dispatch reads this corrected branch source."
+}

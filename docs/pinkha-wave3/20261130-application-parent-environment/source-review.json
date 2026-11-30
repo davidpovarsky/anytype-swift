@@ -1,0 +1,142 @@
+{
+  "schema": "pinkha-selected13-pre-installer-failure-and-parent-env-review-v1",
+  "status": "SOURCE_ONLY_CORRECTION_ACTUAL_FAILURE_RETAINED",
+  "actual": {
+    "runID": 46403694451,
+    "attempt": 1,
+    "jobID": 141796419280,
+    "source": "1b99d7261cb7e4b0da5335d33ba3c0beb8aae497",
+    "artifact": {
+      "id": 15370013697,
+      "node_id": "MDg6QXJ0aWZhY3QxNTM3MDAxMzY5Nw==",
+      "name": "pinkha-application-resolution-evidence-46403694451-1",
+      "size_in_bytes": 443557272,
+      "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15370013697",
+      "archive_download_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15370013697/zip",
+      "expired": false,
+      "digest": "sha256:3abec8fa2c5bddc327a4295ce3807d92cc80087e1f73f2370903d031b281c600",
+      "created_at": "2026-11-30T10:52:21Z",
+      "updated_at": "2026-11-30T10:52:21Z",
+      "expires_at": "2026-12-14T10:52:04Z",
+      "workflow_run": {
+        "id": 46403694451,
+        "repository_id": 1289863025,
+        "head_repository_id": 1289863025,
+        "head_branch": "codex/chatgpt-wave15-final-20261125",
+        "head_sha": "1b99d7261cb7e4b0da5335d33ba3c0beb8aae497"
+      }
+    },
+    "failure": {
+      "gitBlob": "2a39144af4d07e4f1a852ce18162adced2c365fb",
+      "bytes": 23828,
+      "sha256": "65ce294a889185dfcaf44a40c61b8864a387d7dd5dfcf013f69ef242af5cf4b3"
+    },
+    "literalError": "'DEVELOPER_DIR'",
+    "literalType": "KeyError",
+    "literalTraceback": "Traceback (most recent call last):\n  File \"/Users/runner/work/anytype-swift/anytype-swift/Tools/PinkhaHostedAcceptance/resolve_application.py\", line 1173, in <module>\n    main()\n  File \"/Users/runner/work/anytype-swift/anytype-swift/Tools/PinkhaHostedAcceptance/resolve_application.py\", line 1102, in main\n    APPLICATION.install(bare)\n  File \"/Users/runner/work/anytype-swift/anytype-swift/Tools/PinkhaHostedAcceptance/application_resolution_inputs.py\", line 484, in install\n    command = self.run_original(\"original-application-install\", [sys.executable,\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/runner/work/anytype-swift/anytype-swift/Tools/PinkhaHostedAcceptance/application_resolution_inputs.py\", line 353, in run_original\n    self.owner = owner.Commands(self.evidence / \"application-owned\", self.source)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/runner/work/anytype-swift/anytype-swift/Tools/PinkhaHostedAcceptance/application_resolution_owner.py\", line 167, in __init__\n    self.environment = dict(os.environ, DEVELOPER_DIR=os.environ[\"DEVELOPER_DIR\"])\n                                                      ~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"<frozen os>\", line 714, in __getitem__\nKeyError: 'DEVELOPER_DIR'\n",
+    "completedCommands": 15,
+    "allRecordedGroupsClosed": true,
+    "allRecordedCommandsExit0": true,
+    "signals": 0,
+    "installerInvocations": 0,
+    "resolverInvocations": 0,
+    "compilerInvocations": 0,
+    "physicalMaterializationAccepted": false
+  },
+  "exactEnvironmentJoin": {
+    "developerDir": "/Applications/Xcode_27.app/Contents/Developer",
+    "observedVersion": "Xcode 27.0\nBuild version 27A266a\n",
+    "observedSwiftVersion": "swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "resolutionCaller": {
+      "gitBlob": "990d043b259cc9bfa268a2f74523d3df428ab9b0",
+      "bytes": 65409,
+      "sha256": "ff5af8e1b0639e668059e21484a016e057fba6e6ed5354e101e06c902397b4c3"
+    },
+    "applicationCaller": {
+      "gitBlob": "434c289d3721b6807d1726849607f6ed67e7d3c7",
+      "bytes": 72218,
+      "sha256": "8fecd01bc74dadd081de11414563ca2c334ab5435a3036f39d1df15c58f46d54"
+    },
+    "pendingStageCustodyCaller": {
+      "gitBlob": "710611daae87411f3d4aab5d18a156c169f6132c",
+      "bytes": 72218,
+      "sha256": "720eb8d5c4f8534c5f81ddf4530a2a5ab511818572dab3fba51b1c80941d6d79"
+    },
+    "originalResolutionOwner": {
+      "gitBlob": "2256337e4a307cb5569d53b5e3900905a0ba9ba5",
+      "bytes": 65846,
+      "sha256": "d83ba769374cdd9ba5bde464da1c97d49d75a5216d4d3b2b64fff7acf9fc1808"
+    },
+    "bothCallerENVPathLiteralExact": true,
+    "originalStrictVersionPredicatesExact": true,
+    "constructorRequiresInheritedParentVariable": true,
+    "originalCallerChildEnvironmentWasAlreadyCorrect": true
+  },
+  "fix": {
+    "pairs": [
+      {
+        "role": "resolution",
+        "path": ".github/workflows/pinkha-application-resolution.yml",
+        "before": {
+          "gitBlob": "97747b9a0ec36cddb33adecd7f1d40c321221ec8",
+          "bytes": 2380,
+          "sha256": "e523535acfd5ed4899fc41284db5aa5a5f70b0e100473f71ff3eea27fa3a7fca"
+        },
+        "after": {
+          "gitBlob": "09c8b58322e37fd9c4653b09c63d08230a08e231",
+          "bytes": 2451,
+          "sha256": "af43d140ff84e1ecec40006444f282e9f8f1c29a539ee073ba7b35d5c9384a72"
+        },
+        "operations": [
+          {
+            "offset": 782,
+            "before": "        env:\n          PINKHA_CI_SOURCE:",
+            "after": "        env:\n          DEVELOPER_DIR: /Applications/Xcode_27.app/Contents/Developer\n          PINKHA_CI_SOURCE:"
+          }
+        ]
+      },
+      {
+        "role": "application",
+        "path": ".github/workflows/pinkha-application-build.yml",
+        "before": {
+          "gitBlob": "4ff7e73304a76de44bd1822d3aa9e57b7ae7e30c",
+          "bytes": 2205,
+          "sha256": "80116a294913867c596109dd53d692932d71ccab160df4eb40169026136caf77"
+        },
+        "after": {
+          "gitBlob": "0e041eb4bd731309557cf0cc314378972318309b",
+          "bytes": 2276,
+          "sha256": "790cf4408d80c27243114f8a59c6c7b72eaa259c74e0b71ebc56d212e542ef51"
+        },
+        "operations": [
+          {
+            "offset": 744,
+            "before": "        env:\n          PINKHA_CI_SOURCE:",
+            "after": "        env:\n          DEVELOPER_DIR: /Applications/Xcode_27.app/Contents/Developer\n          PINKHA_CI_SOURCE:"
+          }
+        ]
+      }
+    ],
+    "workflowTriggersUnchanged": "workflow_dispatch only",
+    "concurrencyUnchanged": true,
+    "sourcePinsUnchanged": true,
+    "artifactPinsUnchanged": true,
+    "resourceFloorsUnchanged": true,
+    "originalOwnerUnchanged": true,
+    "childrenStartedByThisReview": 0
+  },
+  "intake": {
+    "root": "/workspace/scratch/ae335eba85e3/apple_release/selected13-original-custody",
+    "wholeZIPBytes": 443557272,
+    "wholeZIPSHA256": "3abec8fa2c5bddc327a4295ce3807d92cc80087e1f73f2370903d031b281c600",
+    "allMemberCRCAndSHA": true,
+    "memberCount": 153,
+    "upstreamArtifactDownloads": 1,
+    "connectorFileReads": 1,
+    "originalFileID": "file_00000000cd348210900409ae12b67022",
+    "peakResidentBytes": 904790016,
+    "elapsedSeconds": 27.687640971998917
+  },
+  "runtimeAcceptance": false,
+  "newRuns": 0
+}

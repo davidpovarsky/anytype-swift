@@ -1,0 +1,59 @@
+name: Pinkha Original Application Resolution
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pinkha-application-resolution-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  application-resolution:
+    permissions:
+      contents: read
+      actions: read
+    runs-on: xcode-27
+    timeout-minutes: 360
+    steps:
+      - name: Checkout exact integration source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Select Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install original selected13 and resolve the complete Application graph
+        env:
+          DEVELOPER_DIR: /Applications/Xcode_27.app/Contents/Developer
+          PINKHA_CI_SOURCE: ${{ github.workspace }}
+          PINKHA_CI_WORK: ${{ runner.temp }}/pinkha-application-resolution-${{ github.run_id }}-${{ github.run_attempt }}
+          PINKHA_CI_EXPECTED: ${{ github.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python3 Tools/PinkhaHostedAcceptance/resolve_application.py
+          --source "$PINKHA_CI_SOURCE"
+          --work "$PINKHA_CI_WORK"
+          --request Tools/PinkhaHostedAcceptance/application-resolution-request.json
+          --expected-source "$PINKHA_CI_EXPECTED"
+      - name: Preserve complete original installation and resolution evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pinkha-application-resolution-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pinkha-application-resolution-${{ github.run_id }}-${{ github.run_attempt }}/evidence
+          if-no-files-found: error
+          retention-days: 14
+      - name: Preserve admitted original physical SDK and SourcePackages
+        if: success()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pinkha-application-resolution-materialization-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pinkha-application-resolution-${{ github.run_id }}-${{ github.run_attempt }}/application-resolution-materialization.tar.gz
+          compression-level: 0
+          if-no-files-found: warn
+          retention-days: 14

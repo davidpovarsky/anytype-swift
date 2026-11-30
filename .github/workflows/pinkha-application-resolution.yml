@@ -29,6 +29,7 @@ jobs:
           python-version: '3.12'
       - name: Install original selected13 and resolve the complete Application graph
         env:
+          DEVELOPER_DIR: /Applications/Xcode_27.app/Contents/Developer
           PINKHA_CI_SOURCE: ${{ github.workspace }}
           PINKHA_CI_WORK: ${{ runner.temp }}/pinkha-application-resolution-${{ github.run_id }}-${{ github.run_attempt }}
           PINKHA_CI_EXPECTED: ${{ github.sha }}
