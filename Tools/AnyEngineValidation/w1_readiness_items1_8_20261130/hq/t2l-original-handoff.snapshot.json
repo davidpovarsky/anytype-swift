@@ -1,0 +1,24 @@
+{
+  "taskId": "1219610263458741",
+  "name": "[P0][PARTIAL] T2-L native single-writer — doc/block race fixed in CI, real-device acceptance OPEN",
+  "modifiedAt": "2026-11-21T22:29:20.528Z",
+  "completed": false,
+  "permalink": "https://app.asana.com/1/1219597879016953/project/1219604672449660/task/1219610263458741",
+  "comments": [
+    {
+      "gid": "1219668674770239",
+      "created_at": "2026-10-19T17:38:16.244Z",
+      "text": "[נועם | DEV] [MAIN_SESSION]\n\nT2-L — עדכון שער ראיות (IN PROGRESS; UI עדיין חסום)\n\nריצה 39286528380 על SHA 0942e075b58361fec564aaaf66b5034b27a13c42 הסתיימה ב-FAIL:\n- בדיקות repository: PASS, 5/5\n- Phase 1 native write/readback: PASS, 1/1\n- force-terminate: PASS\n- Phase 2 cold relaunch: FAIL עקב timeout של 20 דקות\n- validator: FAIL כנדרש, ולכן השער לא נפתח\n- artifact: pinkha-t2l-native-evidence-39286528380 (ID 12206249637)\n\nראיית הלוג: walletRecovery כבר פתר את הכשל הקודם; AccountSelect התחיל cold start אך נשאר ב-client.space startup עם \"space storage missing\". ה-probe ביקש preferredSpaceId של ה-Space החד-פעמי, בניגוד למסלול cold-start הרגיל של האפליקציה שבו preferredSpaceId ריק ללא deep link.\n\nתיקון ממוקד נדחף ב-SHA b446a4c6c15c8098062d2df2279dc2892bec4d5e: מסלול Phase 2 משתמש ב-preferredSpaceId ריק, לאחר השלמת AccountSelect פותח את ה-Space במפורש, ונוספו סמני שלב דטרמיניסטיים.\n\nריצת אימות חדשה: https://github.com/davidpovarsky/anytype-swift/actions/runs/39295768767\n\nאין טענת PASS ואין התחלת UI עד 5/5 + 1/1 + 1/1 בפועל."
+    },
+    {
+      "gid": "1219674870908574",
+      "created_at": "2026-10-19T18:53:26.036Z",
+      "text": "[נועם | DEV] [MAIN_SESSION]\n\nT2-L — עדכון ראיות נוסף (IN PROGRESS; UI עדיין חסום)\n\nריצה 39295768767 על SHA b446a4c6c15c8098062d2df2279dc2892bec4d5e הסתיימה ב-FAIL:\n- repository: PASS 5/5\n- Phase 1: PASS 1/1\n- force-terminate: PASS\n- Phase 2: timeout / FAIL\n- artifact: pinkha-t2l-native-evidence-39295768767 (ID 12213956450)\n\nסמני ה-probe הוכיחו: state-loaded ו-wallet-recovered הושלמו; account-selected לא הושלם. לכן החסימה היא בתוך AccountSelect. preferredSpaceId ריק לא פתר אותה. הלוג מציג שני Space stores פנימיים חסרים ו-client.space שנשאר ב-startup.\n\nנמצא גם פער בהוכחת force-relaunch: Phase 1 ביצע AccountStop(removeData:false) לפני שלב ה-simctl terminate. ב-SHA החדש 1a1bb3606721edb1586f77074950d1305d434b40:\n- נוספה קריאה native ל-AccountPreloadRemainingSpaces כדי לחומר את כל ה-Space stores של החשבון החד-פעמי ללא תלות ב-peer.\n- הוסר AccountStop משלב 1; לאחר כתיבת state ה-workflow הוא שמבצע force-terminate אמיתי.\n- מסלול Phase 2 נשאר cold walletRecovery -> AccountSelect -> WorkspaceOpen -> exact readback.\n\nריצת אימות חדשה: https://github.com/davidpovarsky/anytype-swift/actions/runs/39306273085\n\nאין טענת PASS ואין התחלת UI לפני validator מלא 5/5 + 1/1 + 1/1."
+    },
+    {
+      "gid": "1219682234054229",
+      "created_at": "2026-10-19T20:05:16.164Z",
+      "text": "[נועם | DEV] [MAIN_SESSION]\n\nT2-L — FINAL GATE HANDOFF: BLOCKED\n\nFinal native evidence:\n- Run: https://github.com/davidpovarsky/anytype-swift/actions/runs/39306273085\n- Tested SHA: 1a1bb3606721edb1586f77074950d1305d434b40\n- Artifact: pinkha-t2l-native-evidence-39306273085 (ID 12218585026)\n- Repository: PASS 5/5\n- Native Phase 1: PASS 1/1, כולל AccountPreloadRemainingSpaces וסמני state לפני force termination\n- Force-terminate: בוצע על host פעיל\n- Native Phase 2: FAIL / timeout בתוך AccountSelect\n- Validator: FAIL כנדרש\n\nגבול הכשל המדויק: state-loaded ו-wallet-recovered הושלמו; account-selected לא הושלם. middleware דיווח \"space storage missing\" והשאיר client.space ב-components start in progress עד timeout של 20 דקות. שלוש ריצות אבחון לאחר תיקון wallet recovery שחזרו את אותה חסימה.\n\nבהתאם להוראת ה-STOP המחייבת במסמך הביצוע:\n- Kit/UI ו-T3-L/T4-L/T5-L לא הותחלו.\n- רישום ה-repository ב-application DI הוסר כדי למנוע שימוש בקוד שלא עבר gate.\n- קוד ההוכחה, codecs, queue, tests וה-artifacts נשמרו.\n- תיעוד BLOCKED, מטריצת acceptance וחלופות בעלים נדחפו ב-final branch SHA 0c14bcf4ac.\n\nחלופה מומלצת לבעלים: לתקן/לעדכן את ה-middleware כך שחשבון local-only חד-פעמי ישלים walletRecovery → AccountSelect אחרי forced process restart, ואז להריץ מחדש את אותו שער 5/5 + 1/1 + 1/1. חלופה אחרת דורשת RFC/API native מאושר; אין fallback של SQLite/UserDefaults/hidden pages.\n\nהמשימה נשארת פתוחה ומסומנת BLOCKED; אין טענת PASS או השלמה."
+    }
+  ]
+}

@@ -1,0 +1,710 @@
+{
+  "schema": "pinkha-root-gnu-attempt3-original-failure-and-19-observations-v1",
+  "status": "ORIGINAL_FAILURE_PRESERVED_19_CLOSED_ACTIONS_NOT_COMPLETE_GNU_CLOSURE",
+  "sourceCarrier": "e669cc19bbb396174c855289b46fb919eb9242c5",
+  "sourceReview": {
+    "gitBlob": "4d4b5fe592c295a8ff4a9f1ca292849e7b6fe525",
+    "bytes": 6601,
+    "sha256": "90ad05b229072c1ab9c13a32a0ffcd186e5dd6b1455c14c549992cbaa906560e"
+  },
+  "sourceInstallation": {
+    "tool-raw": {
+      "gitBlob": "b0c1a4ba17c92dc571e093bd5a01feb2094e43b5",
+      "bytes": 3939,
+      "sha256": "24a72a09fa7e8e57499794b71fe7c2d83c98b9a17395463811b019db56963c60"
+    },
+    "stdout-raw": {
+      "gitBlob": "bae7cc45cccc58277ffbdfea1255601aa61f29de",
+      "bytes": 3207,
+      "sha256": "9a92c6348cfa901738e665ca57cd7866408547b813deb17d998ac0a251097ddb"
+    },
+    "qualification": {
+      "gitBlob": "c77881afb8a126c802269ebf6b2ee258a84329d1",
+      "bytes": 3973,
+      "sha256": "4d8d56c4d1cc2bac73262e0fb071b219e641bdb1ebac0441a1e33e885da86d6c"
+    }
+  },
+  "originalJob": {
+    "id": "job_dcccb60fd76d",
+    "startedAt": "2026-11-29T11:44:48.672343+00:00",
+    "finishedAt": "2026-11-29T11:44:49.377357+00:00",
+    "durationSeconds": 0.71,
+    "exitCode": 1,
+    "outputTruncated": false
+  },
+  "checks": {
+    "originalFailure": true,
+    "originalF9Join": true,
+    "startedJoin": true,
+    "positiveAbsence": true,
+    "supervisorLogHash": true,
+    "readyWholeJoin": true,
+    "gzipWholeIdentityJoin": true,
+    "wholeRawPartial": true,
+    "allActualReaders": true,
+    "actual19AllClosed": true,
+    "allFinalSupervisorChecks": true,
+    "unadmittedEmpty": true,
+    "noAggregateSuccess": true
+  },
+  "originalGroup": {
+    "absenceObservedAtSeconds": 0.49938848055899143,
+    "argv": [
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-c",
+      "import hashlib,os,stat,sys,time\np=sys.argv[1]\nassert len(sys.argv)==5 and p==\"/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation3/gnu_boundary_probe.py\"\nassert sys.flags.isolated==1 and sys.flags.optimize==0 and sys.dont_write_bytecode\nd=os.open(\"/\",os.O_PATH|os.O_DIRECTORY|os.O_CLOEXEC)\ntry:\n for x in p.split(\"/\")[1:-1]:\n  n=os.open(x,os.O_PATH|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=d)\n  os.close(d);d=n\n f=os.open(p.rsplit(\"/\",1)[1],os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC,dir_fd=d)\n try:\n  s=os.fstat(f)\n  ident=lambda v:(v.st_dev,v.st_ino,v.st_mode,v.st_uid,v.st_gid,v.st_nlink,v.st_size,v.st_blocks,v.st_atime_ns,v.st_mtime_ns,v.st_ctime_ns)\n  assert stat.S_ISREG(s.st_mode) and s.st_uid==s.st_gid==0 and s.st_nlink==1 and stat.S_IMODE(s.st_mode)==0o600 and s.st_size==83570\n  raw=bytearray()\n  while len(raw)<=83570:\n   part=os.read(f,min(65536,83571-len(raw)))\n   if not part:break\n   raw.extend(part)\n  assert len(raw)==83570 and hashlib.sha256(raw).hexdigest()==\"b87800b4eed34025e05ddc74bf6ee86396052e0ddc1f3cb7c1e1307d7e76145c\"\n  assert ident(os.fstat(f))==ident(s)==ident(os.stat(p.rsplit(\"/\",1)[1],dir_fd=d,follow_symlinks=False))\n finally:os.close(f)\nfinally:os.close(d)\nsys.argv=sys.argv[1:]\nexec(compile(bytes(raw),p,\"exec\"),{\"__name__\":\"__main__\",\"__file__\":p})\n",
+      "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation3/gnu_boundary_probe.py",
+      "/var/lib/pinkha-c-journal68-gnu-seam-20261129-attempt3/request.json",
+      "3211",
+      "a08e0b6068c372dc3c5d5eba02d6d2827d7832140aaaeacb5ba87ac3c5412c9d"
+    ],
+    "cleanupErrors": [],
+    "cwd": "/var/lib",
+    "exitCode": 1,
+    "forcedCleanup": false,
+    "logSHA256": "b4597b4341bda9305fcd02b6e673069dbcf65e67ca19953e9b1889201849d16a",
+    "pgid": 77450,
+    "pid": 77450,
+    "processGroupAbsent": true,
+    "seconds": 0.49939060024917126,
+    "signals": [],
+    "stopReason": null,
+    "unreapedLeaderDuringGroupCleanup": true
+  },
+  "actualActionRows": [
+    {
+      "sequence": 0,
+      "label": "target",
+      "pid": 77451,
+      "kind": "gcc-metadata",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-dumpmachine"
+      ],
+      "exitCode": 0,
+      "normalDirectCompletion": true,
+      "directReaped": true,
+      "pipeEOF": {
+        "stderr": true,
+        "stdout": true
+      },
+      "stdout": {
+        "base64": "YWFyY2g2NC1saW51eC1nbnUK",
+        "bytes": 18,
+        "sha256": "811b17aa02eb472140fbd7c338e99ac8770181c999ed2ea78797163dfd0fbd5b"
+      },
+      "stderr": {
+        "base64": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "sequence": 1,
+      "label": "full-version",
+      "pid": 77452,
+      "kind": "gcc-metadata",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-dumpfullversion"
+      ],
+      "exitCode": 0,
+      "normalDirectCompletion": true,
+      "directReaped": true,
+      "pipeEOF": {
+        "stderr": true,
+        "stdout": true
+      },
+      "stdout": {
+        "base64": "MTMuMy4wCg==",
+        "bytes": 7,
+        "sha256": "bb6aade8c4ca40cae9cb1be8abe12377f651fccd82954af74ec61703b6608fc5"
+      },
+      "stderr": {
+        "base64": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "sequence": 2,
+      "label": "search-directories",
+      "pid": 77453,
+      "kind": "gcc-metadata",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-print-search-dirs"
+      ],
+      "exitCode": 0,
+      "normalDirectCompletion": true,
+      "directReaped": true,
+      "pipeEOF": {
+        "stderr": true,
+        "stdout": true
+      },
+      "stdout": {
+        "base64": "aW5zdGFsbDogL3Vzci9saWIvZ2NjL2FhcmNoNjQtbGludXgtZ251LzEzLwpwcm9ncmFtczogPS91c3IvbGliZXhlYy9nY2MvYWFyY2g2NC1saW51eC1nbnUvMTMvOi91c3IvbGliZXhlYy9nY2MvYWFyY2g2NC1saW51eC1nbnUvMTMvOi91c3IvbGliZXhlYy9nY2MvYWFyY2g2NC1saW51eC1nbnUvOi91c3IvbGliL2djYy9hYXJjaDY0LWxpbnV4LWdudS8xMy86L3Vzci9saWIvZ2NjL2FhcmNoNjQtbGludXgtZ251LzovdXNyL2xpYi9nY2MvYWFyY2g2NC1saW51eC1nbnUvMTMvLi4vLi4vLi4vLi4vYWFyY2g2NC1saW51eC1nbnUvYmluL2FhcmNoNjQtbGludXgtZ251LzEzLzovdXNyL2xpYi9nY2MvYWFyY2g2NC1saW51eC1nbnUvMTMvLi4vLi4vLi4vLi4vYWFyY2g2NC1saW51eC1nbnUvYmluL2FhcmNoNjQtbGludXgtZ251LzovdXNyL2xpYi9nY2MvYWFyY2g2NC1saW51eC1nbnUvMTMvLi4vLi4vLi4vLi4vYWFyY2g2NC1saW51eC1nbnUvYmluLwpsaWJyYXJpZXM6ID0vdXNyL2xpYi9nY2MvYWFyY2g2NC1saW51eC1nbnUvMTMvOi91c3IvbGliL2djYy9hYXJjaDY0LWxpbnV4LWdudS8xMy8uLi8uLi8uLi8uLi9hYXJjaDY0LWxpbnV4LWdudS9saWIvYWFyY2g2NC1saW51eC1nbnUvMTMvOi91c3IvbGliL2djYy9hYXJjaDY0LWxpbnV4LWdudS8xMy8uLi8uLi8uLi8uLi9hYXJjaDY0LWxpbnV4LWdudS9saWIvYWFyY2g2NC1saW51eC1nbnUvOi91c3IvbGliL2djYy9hYXJjaDY0LWxpbnV4LWdudS8xMy8uLi8uLi8uLi8uLi9hYXJjaDY0LWxpbnV4LWdudS9saWIvLi4vbGliLzovdXNyL2xpYi9nY2MvYWFyY2g2NC1saW51eC1nbnUvMTMvLi4vLi4vLi4vYWFyY2g2NC1saW51eC1nbnUvMTMvOi91c3IvbGliL2djYy9hYXJjaDY0LWxpbnV4LWdudS8xMy8uLi8uLi8uLi9hYXJjaDY0LWxpbnV4LWdudS86L3Vzci9saWIvZ2NjL2FhcmNoNjQtbGludXgtZ251LzEzLy4uLy4uLy4uLy4uL2xpYi86L2xpYi9hYXJjaDY0LWxpbnV4LWdudS8xMy86L2xpYi9hYXJjaDY0LWxpbnV4LWdudS86L2xpYi8uLi9saWIvOi91c3IvbGliL2FhcmNoNjQtbGludXgtZ251LzEzLzovdXNyL2xpYi9hYXJjaDY0LWxpbnV4LWdudS86L3Vzci9saWIvLi4vbGliLzovdXNyL2xpYi9nY2MvYWFyY2g2NC1saW51eC1nbnUvMTMvLi4vLi4vLi4vLi4vYWFyY2g2NC1saW51eC1nbnUvbGliLzovdXNyL2xpYi9nY2MvYWFyY2g2NC1saW51eC1nbnUvMTMvLi4vLi4vLi4vOi9saWIvOi91c3IvbGliLwo=",
+        "bytes": 1229,
+        "sha256": "3a6692898f2a3fac61e990992062e915f5b5af0b89a5fee8a4221e1e39664ea8"
+      },
+      "stderr": {
+        "base64": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "sequence": 3,
+      "label": "program-cc1",
+      "pid": 77454,
+      "kind": "gcc-metadata",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-print-prog-name=cc1"
+      ],
+      "exitCode": 0,
+      "normalDirectCompletion": true,
+      "directReaped": true,
+      "pipeEOF": {
+        "stderr": true,
+        "stdout": true
+      },
+      "stdout": {
+        "base64": "L3Vzci9saWJleGVjL2djYy9hYXJjaDY0LWxpbnV4LWdudS8xMy9jYzEK",
+        "bytes": 42,
+        "sha256": "64100c02e42bb883018a5b1899a6a041a9148e9eaa2272b266f59442fb76e81f"
+      },
+      "stderr": {
+        "base64": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "sequence": 4,
+      "label": "program-as",
+      "pid": 77455,
+      "kind": "gcc-metadata",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-print-prog-name=as"
+      ],
+      "exitCode": 0,
+      "normalDirectCompletion": true,
+      "directReaped": true,
+      "pipeEOF": {
+        "stderr": true,
+        "stdout": true
+      },
+      "stdout": {
+        "base64": "YXMK",
+        "bytes": 3,
+        "sha256": "8b97bca79750847558d488e2ea4de79903c9c71c9af27ecf1b3dff5dba2abdd9"
+      },
+      "stderr": {
+        "base64": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "sequence": 5,
+      "label": "program-collect2",
+      "pid": 77457,
+      "kind": "gcc-metadata",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-print-prog-name=collect2"
+      ],
+      "exitCode": 0,
+      "normalDirectCompletion": true,
+      "directReaped": true,
+      "pipeEOF": {
+        "stderr": true,
+        "stdout": true
+      },
+      "stdout": {
+        "base64": "L3Vzci9saWJleGVjL2djYy9hYXJjaDY0LWxpbnV4LWdudS8xMy9jb2xsZWN0Mgo=",
+        "bytes": 47,
+        "sha256": "4b4b15d1de92fb69e39e13f15facb69e1a978a9b802ebfdda8231a16cebd55e1"
+      },
+      "stderr": {
+        "base64": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "sequence": 6,
+      "label": "program-ld",
+      "pid": 77475,
+      "kind": "gcc-metadata",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-print-prog-name=ld"
+      ],
+      "exitCode": 0,
+      "normalDirectCompletion": true,
+      "directReaped": true,
+      "pipeEOF": {
+        "stderr": true,
+        "stdout": true
+      },
+      "stdout": {
+        "base64": "bGQK",
+        "bytes": 3,
+        "sha256": "3b6cb8ae51045d062a7c7de7cc488ad8785144cfbc0a7fc9546ed52429e0d97f"
+      },
+      "stderr": {
+        "base64": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "sequence": 7,
+      "label": "file-libgcc_a",
+      "pid": 77478,
+      "kind": "gcc-metadata",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-print-file-name=libgcc.a"
+      ],
+      "exitCode": 0,
+      "normalDirectCompletion": true,
+      "directReaped": true,
+      "pipeEOF": {
+        "stderr": true,
+        "stdout": true
+      },
+      "stdout": {
+        "base64": "L3Vzci9saWIvZ2NjL2FhcmNoNjQtbGludXgtZ251LzEzL2xpYmdjYy5hCg==",
+        "bytes": 43,
+        "sha256": "bf993427aa1f8387a376f60c6027e68e729cdeca7eaddb997f74ccf3ab507af5"
+      },
+      "stderr": {
+        "base64": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "sequence": 8,
+      "label": "file-libgcc_s_so",
+      "pid": 77479,
+      "kind": "gcc-metadata",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-print-file-name=libgcc_s.so"
+      ],
+      "exitCode": 0,
+      "normalDirectCompletion": true,
+      "directReaped": true,
+      "pipeEOF": {
+        "stderr": true,
+        "stdout": true
+      },
+      "stdout": {
+        "base64": "L3Vzci9saWIvZ2NjL2FhcmNoNjQtbGludXgtZ251LzEzL2xpYmdjY19zLnNvCg==",
+        "bytes": 46,
+        "sha256": "71f379bdd2bccbe47d0e25803057953f4f050968c6f1ec1ab9fae8bfad774758"
+      },
+      "stderr": {
+        "base64": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "sequence": 9,
+      "label": "file-libc_so",
+      "pid": 77480,
+      "kind": "gcc-metadata",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-print-file-name=libc.so"
+      ],
+      "exitCode": 0,
+      "normalDirectCompletion": true,
+      "directReaped": true,
+      "pipeEOF": {
+        "stderr": true,
+        "stdout": true
+      },
+      "stdout": {
+        "base64": "L3Vzci9saWIvZ2NjL2FhcmNoNjQtbGludXgtZ251LzEzLy4uLy4uLy4uL2FhcmNoNjQtbGludXgtZ251L2xpYmMuc28K",
+        "bytes": 69,
+        "sha256": "5f69541bcad1f0f531ef628bb3920fb8120ead3567f9377dbdf2cea7b4df9a55"
+      },
+      "stderr": {
+        "base64": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "sequence": 10,
+      "label": "file-libpthread_so",
+      "pid": 77481,
+      "kind": "gcc-metadata",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-print-file-name=libpthread.so"
+      ],
+      "exitCode": 0,
+      "normalDirectCompletion": true,
+      "directReaped": true,
+      "pipeEOF": {
+        "stderr": true,
+        "stdout": true
+      },
+      "stdout": {
+        "base64": "bGlicHRocmVhZC5zbwo=",
+        "bytes": 14,
+        "sha256": "fe1faf677697e430a58f1db2887a13c541770a69e08a41280e13325beee4cfe7"
+      },
+      "stderr": {
+        "base64": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "sequence": 11,
+      "label": "file-libpthread_a",
+      "pid": 77482,
+      "kind": "gcc-metadata",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-print-file-name=libpthread.a"
+      ],
+      "exitCode": 0,
+      "normalDirectCompletion": true,
+      "directReaped": true,
+      "pipeEOF": {
+        "stderr": true,
+        "stdout": true
+      },
+      "stdout": {
+        "base64": "L3Vzci9saWIvZ2NjL2FhcmNoNjQtbGludXgtZ251LzEzLy4uLy4uLy4uL2FhcmNoNjQtbGludXgtZ251L2xpYnB0aHJlYWQuYQo=",
+        "bytes": 74,
+        "sha256": "35705af4f7e36850861c5dd04d5abb5482977b6ca25564a89eaaab74f0e9d0eb"
+      },
+      "stderr": {
+        "base64": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "sequence": 12,
+      "label": "file-libresolv_so",
+      "pid": 77483,
+      "kind": "gcc-metadata",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-print-file-name=libresolv.so"
+      ],
+      "exitCode": 0,
+      "normalDirectCompletion": true,
+      "directReaped": true,
+      "pipeEOF": {
+        "stderr": true,
+        "stdout": true
+      },
+      "stdout": {
+        "base64": "L3Vzci9saWIvZ2NjL2FhcmNoNjQtbGludXgtZ251LzEzLy4uLy4uLy4uL2FhcmNoNjQtbGludXgtZ251L2xpYnJlc29sdi5zbwo=",
+        "bytes": 74,
+        "sha256": "773b7217fcf42b927a4c4d0777fbea104b7f919ce8c6ad9440931368c03e85ea"
+      },
+      "stderr": {
+        "base64": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "sequence": 13,
+      "label": "loader-list-driver",
+      "pid": 77484,
+      "kind": "target-bound-loader-list",
+      "argv": [
+        "/lib/ld-linux-aarch64.so.1",
+        "--list",
+        "/usr/bin/aarch64-linux-gnu-gcc-13"
+      ],
+      "exitCode": 0,
+      "normalDirectCompletion": true,
+      "directReaped": true,
+      "pipeEOF": {
+        "stderr": true,
+        "stdout": true
+      },
+      "stdout": {
+        "base64": "CWxpbnV4LXZkc28uc28uMSAoMHgwMDAwZmM4Y2Q3NGVjMDAwKQoJbGliYy5zby42ID0+IC9saWIvYWFyY2g2NC1saW51eC1nbnUvbGliYy5zby42ICgweDAwMDBmYzhjZDcyZjAwMDApCgkvbGliL2xkLWxpbnV4LWFhcmNoNjQuc28uMSAoMHgwMDAwZmM4Y2Q3NGIwMDAwKQo=",
+        "bytes": 155,
+        "sha256": "f4bc928ae31450530b2673e93ed80c8ea42a945e77ba221b58047c1abff56c3a"
+      },
+      "stderr": {
+        "base64": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "sequence": 14,
+      "label": "loader-list-cc1",
+      "pid": 77485,
+      "kind": "target-bound-loader-list",
+      "argv": [
+        "/lib/ld-linux-aarch64.so.1",
+        "--list",
+        "/usr/libexec/gcc/aarch64-linux-gnu/13/cc1"
+      ],
+      "exitCode": 0,
+      "normalDirectCompletion": true,
+      "directReaped": true,
+      "pipeEOF": {
+        "stderr": true,
+        "stdout": true
+      },
+      "stdout": {
+        "base64": "CWxpbnV4LXZkc28uc28uMSAoMHgwMDAwZTFhNjU2NjdjMDAwKQoJbGliaXNsLnNvLjIzID0+IC9saWIvYWFyY2g2NC1saW51eC1nbnUvbGliaXNsLnNvLjIzICgweDAwMDBlMWE2NTY0MjAwMDApCglsaWJtcGMuc28uMyA9PiAvbGliL2FhcmNoNjQtbGludXgtZ251L2xpYm1wYy5zby4zICgweDAwMDBlMWE2NTYzZTAwMDApCglsaWJtcGZyLnNvLjYgPT4gL2xpYi9hYXJjaDY0LWxpbnV4LWdudS9saWJtcGZyLnNvLjYgKDB4MDAwMGUxYTY1NjMyMDAwMCkKCWxpYmdtcC5zby4xMCA9PiAvbGliL2FhcmNoNjQtbGludXgtZ251L2xpYmdtcC5zby4xMCAoMHgwMDAwZTFhNjU2MjgwMDAwKQoJbGliei5zby4xID0+IC9saWIvYWFyY2g2NC1saW51eC1nbnUvbGliei5zby4xICgweDAwMDBlMWE2NTYyNDAwMDApCglsaWJ6c3RkLnNvLjEgPT4gL2xpYi9hYXJjaDY0LWxpbnV4LWdudS9saWJ6c3RkLnNvLjEgKDB4MDAwMGUxYTY1NjE4MDAwMCkKCWxpYmMuc28uNiA9PiAvbGliL2FhcmNoNjQtbGludXgtZ251L2xpYmMuc28uNiAoMHgwMDAwZTFhNjU1ZmMwMDAwKQoJL2xpYi9sZC1saW51eC1hYXJjaDY0LnNvLjEgKDB4MDAwMGUxYTY1NjY0MDAwMCkKCWxpYm0uc28uNiA9PiAvbGliL2FhcmNoNjQtbGludXgtZ251L2xpYm0uc28uNiAoMHgwMDAwZTFhNjU1ZjEwMDAwKQo=",
+        "bytes": 659,
+        "sha256": "4452faf61af0d36607d14d75de667d00af4db042bde626a12f5ce4329d99202e"
+      },
+      "stderr": {
+        "base64": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "sequence": 15,
+      "label": "loader-list-as",
+      "pid": 77486,
+      "kind": "target-bound-loader-list",
+      "argv": [
+        "/lib/ld-linux-aarch64.so.1",
+        "--list",
+        "/usr/bin/aarch64-linux-gnu-as"
+      ],
+      "exitCode": 0,
+      "normalDirectCompletion": true,
+      "directReaped": true,
+      "pipeEOF": {
+        "stderr": true,
+        "stdout": true
+      },
+      "stdout": {
+        "base64": "CWxpbnV4LXZkc28uc28uMSAoMHgwMDAwZTk0NGE3OWNiMDAwKQoJbGlib3Bjb2Rlcy0yLjQyLXN5c3RlbS5zbyA9PiAvbGliL2FhcmNoNjQtbGludXgtZ251L2xpYm9wY29kZXMtMi40Mi1zeXN0ZW0uc28gKDB4MDAwMGU5NDRhNzc3MDAwMCkKCWxpYmJmZC0yLjQyLXN5c3RlbS5zbyA9PiAvbGliL2FhcmNoNjQtbGludXgtZ251L2xpYmJmZC0yLjQyLXN5c3RlbS5zbyAoMHgwMDAwZTk0NGE3NWMwMDAwKQoJbGliei5zby4xID0+IC9saWIvYWFyY2g2NC1saW51eC1nbnUvbGliei5zby4xICgweDAwMDBlOTQ0YTc1ODAwMDApCglsaWJ6c3RkLnNvLjEgPT4gL2xpYi9hYXJjaDY0LWxpbnV4LWdudS9saWJ6c3RkLnNvLjEgKDB4MDAwMGU5NDRhNzRjMDAwMCkKCWxpYmMuc28uNiA9PiAvbGliL2FhcmNoNjQtbGludXgtZ251L2xpYmMuc28uNiAoMHgwMDAwZTk0NGE3MzAwMDAwKQoJL2xpYi9sZC1saW51eC1hYXJjaDY0LnNvLjEgKDB4MDAwMGU5NDRhNzk4MDAwMCkKCWxpYnNmcmFtZS5zby4xID0+IC9saWIvYWFyY2g2NC1saW51eC1nbnUvbGlic2ZyYW1lLnNvLjEgKDB4MDAwMGU5NDRhNzJkMDAwMCkK",
+        "bytes": 567,
+        "sha256": "cbacc9772cd022d389ee68c53ac4980f4bae688659dd17e8e7ded3aafbb1aef5"
+      },
+      "stderr": {
+        "base64": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "sequence": 16,
+      "label": "loader-list-collect2",
+      "pid": 77487,
+      "kind": "target-bound-loader-list",
+      "argv": [
+        "/lib/ld-linux-aarch64.so.1",
+        "--list",
+        "/usr/libexec/gcc/aarch64-linux-gnu/13/collect2"
+      ],
+      "exitCode": 0,
+      "normalDirectCompletion": true,
+      "directReaped": true,
+      "pipeEOF": {
+        "stderr": true,
+        "stdout": true
+      },
+      "stdout": {
+        "base64": "CWxpbnV4LXZkc28uc28uMSAoMHgwMDAwZTM5MjdmZTZjMDAwKQoJbGliYy5zby42ID0+IC9saWIvYWFyY2g2NC1saW51eC1nbnUvbGliYy5zby42ICgweDAwMDBlMzkyN2ZjNjAwMDApCgkvbGliL2xkLWxpbnV4LWFhcmNoNjQuc28uMSAoMHgwMDAwZTM5MjdmZTIwMDAwKQo=",
+        "bytes": 155,
+        "sha256": "c05fd05fc5a1b23246f463ac94c391fdc6bfcd89ee8a23d988617534c99687b7"
+      },
+      "stderr": {
+        "base64": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "sequence": 17,
+      "label": "loader-list-ld",
+      "pid": 77488,
+      "kind": "target-bound-loader-list",
+      "argv": [
+        "/lib/ld-linux-aarch64.so.1",
+        "--list",
+        "/usr/bin/aarch64-linux-gnu-ld.bfd"
+      ],
+      "exitCode": 0,
+      "normalDirectCompletion": true,
+      "directReaped": true,
+      "pipeEOF": {
+        "stderr": true,
+        "stdout": true
+      },
+      "stdout": {
+        "base64": "CWxpbnV4LXZkc28uc28uMSAoMHgwMDAwZjg0Y2U3MWZjMDAwKQoJbGliYmZkLTIuNDItc3lzdGVtLnNvID0+IC9saWIvYWFyY2g2NC1saW51eC1nbnUvbGliYmZkLTIuNDItc3lzdGVtLnNvICgweDAwMDBmODRjZTZlNjAwMDApCglsaWJjdGYuc28uMCA9PiAvbGliL2FhcmNoNjQtbGludXgtZ251L2xpYmN0Zi5zby4wICgweDAwMDBmODRjZTZlMDAwMDApCglsaWJqYW5zc29uLnNvLjQgPT4gL2xpYi9hYXJjaDY0LWxpbnV4LWdudS9saWJqYW5zc29uLnNvLjQgKDB4MDAwMGY4NGNlNmRkMDAwMCkKCWxpYmMuc28uNiA9PiAvbGliL2FhcmNoNjQtbGludXgtZ251L2xpYmMuc28uNiAoMHgwMDAwZjg0Y2U2YzEwMDAwKQoJL2xpYi9sZC1saW51eC1hYXJjaDY0LnNvLjEgKDB4MDAwMGY4NGNlNzFjMDAwMCkKCWxpYnouc28uMSA9PiAvbGliL2FhcmNoNjQtbGludXgtZ251L2xpYnouc28uMSAoMHgwMDAwZjg0Y2U2YmQwMDAwKQoJbGlienN0ZC5zby4xID0+IC9saWIvYWFyY2g2NC1saW51eC1nbnUvbGlienN0ZC5zby4xICgweDAwMDBmODRjZTZiMTAwMDApCglsaWJzZnJhbWUuc28uMSA9PiAvbGliL2FhcmNoNjQtbGludXgtZ251L2xpYnNmcmFtZS5zby4xICgweDAwMDBmODRjZTZhZTAwMDApCg==",
+        "bytes": 619,
+        "sha256": "99c2dfc8ea59e7572e2d74563e1f3b32eb670dd0637b1df385beac1c96926918"
+      },
+      "stderr": {
+        "base64": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "sequence": 18,
+      "label": "dry-run-net",
+      "pid": 77489,
+      "kind": "gcc-metadata",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-###",
+        "-v",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/net",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-fno-stack-protector",
+        "-x",
+        "c",
+        "-",
+        "-o",
+        "/dev/null",
+        "-O2",
+        "-g",
+        "-lresolv"
+      ],
+      "exitCode": 0,
+      "normalDirectCompletion": true,
+      "directReaped": true,
+      "pipeEOF": {
+        "stderr": true,
+        "stdout": true
+      },
+      "stdout": {
+        "base64": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "base64": "VXNpbmcgYnVpbHQtaW4gc3BlY3MuCkNPTExFQ1RfR0NDPS91c3IvYmluL2FhcmNoNjQtbGludXgtZ251LWdjYy0xMwpDT0xMRUNUX0xUT19XUkFQUEVSPS91c3IvbGliZXhlYy9nY2MvYWFyY2g2NC1saW51eC1nbnUvMTMvbHRvLXdyYXBwZXIKT0ZGTE9BRF9UQVJHRVRfTkFNRVM9bnZwdHgtbm9uZQpPRkZMT0FEX1RBUkdFVF9ERUZBVUxUPTEKVGFyZ2V0OiBhYXJjaDY0LWxpbnV4LWdudQpDb25maWd1cmVkIHdpdGg6IC4uL3NyYy9jb25maWd1cmUgLXYgLS13aXRoLXBrZ3ZlcnNpb249J1VidW50dSAxMy4zLjAtNnVidW50dTJ+MjQuMDQuMScgLS13aXRoLWJ1Z3VybD1maWxlOi8vL3Vzci9zaGFyZS9kb2MvZ2NjLTEzL1JFQURNRS5CdWdzIC0tZW5hYmxlLWxhbmd1YWdlcz1jLGFkYSxjKyssZ28sZCxmb3J0cmFuLG9iamMsb2JqLWMrKyxtMiAtLXByZWZpeD0vdXNyIC0td2l0aC1nY2MtbWFqb3ItdmVyc2lvbi1vbmx5IC0tcHJvZ3JhbS1zdWZmaXg9LTEzIC0tcHJvZ3JhbS1wcmVmaXg9YWFyY2g2NC1saW51eC1nbnUtIC0tZW5hYmxlLXNoYXJlZCAtLWVuYWJsZS1saW5rZXItYnVpbGQtaWQgLS1saWJleGVjZGlyPS91c3IvbGliZXhlYyAtLXdpdGhvdXQtaW5jbHVkZWQtZ2V0dGV4dCAtLWVuYWJsZS10aHJlYWRzPXBvc2l4IC0tbGliZGlyPS91c3IvbGliIC0tZW5hYmxlLW5scyAtLWVuYWJsZS1ib290c3RyYXAgLS1lbmFibGUtY2xvY2FsZT1nbnUgLS1lbmFibGUtbGlic3RkY3h4LWRlYnVnIC0tZW5hYmxlLWxpYnN0ZGN4eC10aW1lPXllcyAtLXdpdGgtZGVmYXVsdC1saWJzdGRjeHgtYWJpPW5ldyAtLWVuYWJsZS1saWJzdGRjeHgtYmFja3RyYWNlIC0tZW5hYmxlLWdudS11bmlxdWUtb2JqZWN0IC0tZGlzYWJsZS1saWJxdWFkbWF0aCAtLWRpc2FibGUtbGlicXVhZG1hdGgtc3VwcG9ydCAtLWVuYWJsZS1wbHVnaW4gLS1lbmFibGUtZGVmYXVsdC1waWUgLS13aXRoLXN5c3RlbS16bGliIC0tZW5hYmxlLWxpYnBob2Jvcy1jaGVja2luZz1yZWxlYXNlIC0td2l0aC10YXJnZXQtc3lzdGVtLXpsaWI9YXV0byAtLWVuYWJsZS1vYmpjLWdjPWF1dG8gLS1lbmFibGUtbXVsdGlhcmNoIC0tZW5hYmxlLWZpeC1jb3J0ZXgtYTUzLTg0MzQxOSAtLWRpc2FibGUtd2Vycm9yIC0tZW5hYmxlLW9mZmxvYWQtdGFyZ2V0cz1udnB0eC1ub25lPS9idWlsZC9nY2MtMTMtZjlwQUVpL2djYy0xMy0xMy4zLjAvZGViaWFuL3RtcC1udnB0eC91c3IgLS1lbmFibGUtb2ZmbG9hZC1kZWZhdWx0ZWQgLS13aXRob3V0LWN1ZGEtZHJpdmVyIC0tZW5hYmxlLWNoZWNraW5nPXJlbGVhc2UgLS1idWlsZD1hYXJjaDY0LWxpbnV4LWdudSAtLWhvc3Q9YWFyY2g2NC1saW51eC1nbnUgLS10YXJnZXQ9YWFyY2g2NC1saW51eC1nbnUgLS13aXRoLWJ1aWxkLWNvbmZpZz1ib290c3RyYXAtbHRvLWxlYW4gLS1lbmFibGUtbGluay1zZXJpYWxpemF0aW9uPTQKVGhyZWFkIG1vZGVsOiBwb3NpeApTdXBwb3J0ZWQgTFRPIGNvbXByZXNzaW9uIGFsZ29yaXRobXM6IHpsaWIgenN0ZApnY2MgdmVyc2lvbiAxMy4zLjAgKFVidW50dSAxMy4zLjAtNnVidW50dTJ+MjQuMDQuMSkgCkNPTExFQ1RfR0NDX09QVElPTlM9Jy12JyAnLUknICcvbW50L2RldmVsb3BtZW50L3Rvb2xjaGFpbnMvZ28xLjI3LjQvZ28vc3JjL25ldCcgJy1mUElDJyAnLXB0aHJlYWQnICctZm1lc3NhZ2UtbGVuZ3RoPTAnICctTzInICctZycgJy1mbm8tc3RhY2stcHJvdGVjdG9yJyAnLW8nICcvZGV2L251bGwnICctTzInICctZycgJy1tbGl0dGxlLWVuZGlhbicgJy1tYWJpPWxwNjQnICctZHVtcGRpcicgJ2EtJwogL3Vzci9saWJleGVjL2djYy9hYXJjaDY0LWxpbnV4LWdudS8xMy9jYzEgLXF1aWV0IC12IC1JIC9tbnQvZGV2ZWxvcG1lbnQvdG9vbGNoYWlucy9nbzEuMjcuNC9nby9zcmMvbmV0IC1pbXVsdGlhcmNoIGFhcmNoNjQtbGludXgtZ251IC1EX1JFRU5UUkFOVCAtICItRF9GT1JUSUZZX1NPVVJDRT0zIiAtcXVpZXQgLWR1bXBkaXIgYS0gLWR1bXBiYXNlIC0gLW1saXR0bGUtZW5kaWFuICItbWFiaT1scDY0IiAtZyAtZyAtTzIgLU8yIC12ZXJzaW9uIC1mUElDICItZm1lc3NhZ2UtbGVuZ3RoPTAiIC1mbm8tc3RhY2stcHJvdGVjdG9yIC1mYXN5bmNocm9ub3VzLXVud2luZC10YWJsZXMgLVdmb3JtYXQgLVdmb3JtYXQtc2VjdXJpdHkgLWZzdGFjay1jbGFzaC1wcm90ZWN0aW9uIC1vIC92YXIvbGliL3BpbmtoYS1jLWpvdXJuYWw2OC1nbnUtc2VhbS0yMDI2MTEyOS1hdHRlbXB0My90ZW1wb3JhcnkvY2NpMEpNM2YucwpDT0xMRUNUX0dDQ19PUFRJT05TPSctdicgJy1JJyAnL21udC9kZXZlbG9wbWVudC90b29sY2hhaW5zL2dvMS4yNy40L2dvL3NyYy9uZXQnICctZlBJQycgJy1wdGhyZWFkJyAnLWZtZXNzYWdlLWxlbmd0aD0wJyAnLU8yJyAnLWcnICctZm5vLXN0YWNrLXByb3RlY3RvcicgJy1vJyAnL2Rldi9udWxsJyAnLU8yJyAnLWcnICctbWxpdHRsZS1lbmRpYW4nICctbWFiaT1scDY0JyAnLWR1bXBkaXInICdhLScKIGFzIC12IC1JIC9tbnQvZGV2ZWxvcG1lbnQvdG9vbGNoYWlucy9nbzEuMjcuNC9nby9zcmMvbmV0IC0tZ2R3YXJmLTUgLUVMICItbWFiaT1scDY0IiAtbyAvdmFyL2xpYi9waW5raGEtYy1qb3VybmFsNjgtZ251LXNlYW0tMjAyNjExMjktYXR0ZW1wdDMvdGVtcG9yYXJ5L2NjbEZZMFdQLm8gL3Zhci9saWIvcGlua2hhLWMtam91cm5hbDY4LWdudS1zZWFtLTIwMjYxMTI5LWF0dGVtcHQzL3RlbXBvcmFyeS9jY2kwSk0zZi5zCkNPTVBJTEVSX1BBVEg9L3Vzci9saWJleGVjL2djYy9hYXJjaDY0LWxpbnV4LWdudS8xMy86L3Vzci9saWJleGVjL2djYy9hYXJjaDY0LWxpbnV4LWdudS8xMy86L3Vzci9saWJleGVjL2djYy9hYXJjaDY0LWxpbnV4LWdudS86L3Vzci9saWIvZ2NjL2FhcmNoNjQtbGludXgtZ251LzEzLzovdXNyL2xpYi9nY2MvYWFyY2g2NC1saW51eC1nbnUvCkxJQlJBUllfUEFUSD0vdXNyL2xpYi9nY2MvYWFyY2g2NC1saW51eC1nbnUvMTMvOi91c3IvbGliL2djYy9hYXJjaDY0LWxpbnV4LWdudS8xMy8uLi8uLi8uLi9hYXJjaDY0LWxpbnV4LWdudS86L3Vzci9saWIvZ2NjL2FhcmNoNjQtbGludXgtZ251LzEzLy4uLy4uLy4uLy4uL2xpYi86L2xpYi9hYXJjaDY0LWxpbnV4LWdudS86L2xpYi8uLi9saWIvOi91c3IvbGliL2FhcmNoNjQtbGludXgtZ251LzovdXNyL2xpYi8uLi9saWIvOi91c3IvbGliL2djYy9hYXJjaDY0LWxpbnV4LWdudS8xMy8uLi8uLi8uLi86L2xpYi86L3Vzci9saWIvCkNPTExFQ1RfR0NDX09QVElPTlM9Jy12JyAnLUknICcvbW50L2RldmVsb3BtZW50L3Rvb2xjaGFpbnMvZ28xLjI3LjQvZ28vc3JjL25ldCcgJy1mUElDJyAnLXB0aHJlYWQnICctZm1lc3NhZ2UtbGVuZ3RoPTAnICctTzInICctZycgJy1mbm8tc3RhY2stcHJvdGVjdG9yJyAnLW8nICcvZGV2L251bGwnICctTzInICctZycgJy1tbGl0dGxlLWVuZGlhbicgJy1tYWJpPWxwNjQnICctZHVtcGRpcicgJ2EuJwogL3Vzci9saWJleGVjL2djYy9hYXJjaDY0LWxpbnV4LWdudS8xMy9jb2xsZWN0MiAtcGx1Z2luIC91c3IvbGliZXhlYy9nY2MvYWFyY2g2NC1saW51eC1nbnUvMTMvbGlibHRvX3BsdWdpbi5zbyAiLXBsdWdpbi1vcHQ9L3Vzci9saWJleGVjL2djYy9hYXJjaDY0LWxpbnV4LWdudS8xMy9sdG8td3JhcHBlciIgIi1wbHVnaW4tb3B0PS1mcmVzb2x1dGlvbj0vdmFyL2xpYi9waW5raGEtYy1qb3VybmFsNjgtZ251LXNlYW0tMjAyNjExMjktYXR0ZW1wdDMvdGVtcG9yYXJ5L2NjYlhiYXVmLnJlcyIgIi1wbHVnaW4tb3B0PS1wYXNzLXRocm91Z2g9LWxnY2MiICItcGx1Z2luLW9wdD0tcGFzcy10aHJvdWdoPS1sZ2NjX3MiICItcGx1Z2luLW9wdD0tcGFzcy10aHJvdWdoPS1scHRocmVhZCIgIi1wbHVnaW4tb3B0PS1wYXNzLXRocm91Z2g9LWxjIiAiLXBsdWdpbi1vcHQ9LXBhc3MtdGhyb3VnaD0tbGdjYyIgIi1wbHVnaW4tb3B0PS1wYXNzLXRocm91Z2g9LWxnY2NfcyIgLS1idWlsZC1pZCAtLWVoLWZyYW1lLWhkciAiLS1oYXNoLXN0eWxlPWdudSIgLS1hcy1uZWVkZWQgLWR5bmFtaWMtbGlua2VyIC9saWIvbGQtbGludXgtYWFyY2g2NC5zby4xIC1YIC1FTCAtbWFhcmNoNjRsaW51eCAtLWZpeC1jb3J0ZXgtYTUzLTg0MzQxOSAtcGllIC16IG5vdyAteiByZWxybyAtbyAvZGV2L251bGwgL3Vzci9saWIvZ2NjL2FhcmNoNjQtbGludXgtZ251LzEzLy4uLy4uLy4uL2FhcmNoNjQtbGludXgtZ251L1NjcnQxLm8gL3Vzci9saWIvZ2NjL2FhcmNoNjQtbGludXgtZ251LzEzLy4uLy4uLy4uL2FhcmNoNjQtbGludXgtZ251L2NydGkubyAvdXNyL2xpYi9nY2MvYWFyY2g2NC1saW51eC1nbnUvMTMvY3J0YmVnaW5TLm8gLUwvdXNyL2xpYi9nY2MvYWFyY2g2NC1saW51eC1nbnUvMTMgLUwvdXNyL2xpYi9nY2MvYWFyY2g2NC1saW51eC1nbnUvMTMvLi4vLi4vLi4vYWFyY2g2NC1saW51eC1nbnUgLUwvdXNyL2xpYi9nY2MvYWFyY2g2NC1saW51eC1nbnUvMTMvLi4vLi4vLi4vLi4vbGliIC1ML2xpYi9hYXJjaDY0LWxpbnV4LWdudSAtTC9saWIvLi4vbGliIC1ML3Vzci9saWIvYWFyY2g2NC1saW51eC1nbnUgLUwvdXNyL2xpYi8uLi9saWIgLUwvdXNyL2xpYi9nY2MvYWFyY2g2NC1saW51eC1nbnUvMTMvLi4vLi4vLi4gL3Zhci9saWIvcGlua2hhLWMtam91cm5hbDY4LWdudS1zZWFtLTIwMjYxMTI5LWF0dGVtcHQzL3RlbXBvcmFyeS9jY2xGWTBXUC5vIC1scmVzb2x2IC1sZ2NjIC0tcHVzaC1zdGF0ZSAtLWFzLW5lZWRlZCAtbGdjY19zIC0tcG9wLXN0YXRlIC1scHRocmVhZCAtbGMgLWxnY2MgLS1wdXNoLXN0YXRlIC0tYXMtbmVlZGVkIC1sZ2NjX3MgLS1wb3Atc3RhdGUgL3Vzci9saWIvZ2NjL2FhcmNoNjQtbGludXgtZ251LzEzL2NydGVuZFMubyAvdXNyL2xpYi9nY2MvYWFyY2g2NC1saW51eC1nbnUvMTMvLi4vLi4vLi4vYWFyY2g2NC1saW51eC1nbnUvY3J0bi5vCkNPTExFQ1RfR0NDX09QVElPTlM9Jy12JyAnLUknICcvbW50L2RldmVsb3BtZW50L3Rvb2xjaGFpbnMvZ28xLjI3LjQvZ28vc3JjL25ldCcgJy1mUElDJyAnLXB0aHJlYWQnICctZm1lc3NhZ2UtbGVuZ3RoPTAnICctTzInICctZycgJy1mbm8tc3RhY2stcHJvdGVjdG9yJyAnLW8nICcvZGV2L251bGwnICctTzInICctZycgJy1tbGl0dGxlLWVuZGlhbicgJy1tYWJpPWxwNjQnICctZHVtcGRpcicgJ2EuJwo=",
+        "bytes": 5117,
+        "sha256": "3f0d5be4a62711362add941cdb3771ce0b84fdd14e8a5349f01f8df3817fd793"
+      }
+    }
+  ],
+  "actualLedger": {
+    "files": 50,
+    "namespaces": 23,
+    "symlinks": 16,
+    "unadmittedLeaves": [],
+    "actualReadBytes": 62996828,
+    "cc1WholeEntry": {
+      "beforeOpenAfterFinalFull11Equal": true,
+      "bytes": 26761448,
+      "elf": {
+        "class": 64,
+        "declaredDynamicStrings": {},
+        "dynamicStringTable": {
+          "addressedRangeBytes": 32776,
+          "addressedRanges": 8,
+          "declaredBytes": 1293706,
+          "fileOffset": 919256
+        },
+        "dynamicStringsAreNotFilesystemDiscovery": true,
+        "endianness": "little",
+        "interpreter": "/lib/ld-linux-aarch64.so.1",
+        "machine": 183,
+        "neededNames": [
+          "libisl.so.23",
+          "libmpc.so.3",
+          "libmpfr.so.6",
+          "libgmp.so.10",
+          "libz.so.1",
+          "libzstd.so.1",
+          "libc.so.6",
+          "ld-linux-aarch64.so.1"
+        ],
+        "programHeaders": 10,
+        "type": 2
+      },
+      "first16BytesBase64": "f0VMRgIBAQMAAAAAAAAAAA==",
+      "metadata11": [
+        "2049",
+        "533225",
+        "33261",
+        "0",
+        "0",
+        "1",
+        "26761448",
+        "52280",
+        "1795880060365339748",
+        "1766091591000000000",
+        "1795391110832928891"
+      ],
+      "path": "/usr/libexec/gcc/aarch64-linux-gnu/13/cc1",
+      "requestedPaths": [
+        "/usr/libexec/gcc/aarch64-linux-gnu/13/cc1"
+      ],
+      "roles": [
+        "cc1"
+      ],
+      "sha256": "64edfe466dd55c4216c006e9fa237af012e4974281dd4d11640aacfc3b3693af",
+      "wholeBytesHashed": true
+    }
+  },
+  "exactFailure": {
+    "message": "GNU finite inputs: only a matching explicit GCC program result, never a header/library or directory",
+    "stage": "fixed-GNU-actions",
+    "type": "RuntimeError"
+  },
+  "finalSupervisorChecks": {
+    "inputAudit": true,
+    "noResidualGroupMembers": true,
+    "postWriteInputAudit": true,
+    "postWriteResources": true,
+    "postWriteSources": true,
+    "samePolicy": true,
+    "sourceControls": true,
+    "temporaryEmpty": true
+  },
+  "originalPartialPrePersistenceChecks": {
+    "inputAudit": true,
+    "noResidualGroupMembers": true,
+    "postWriteInputAudit": false,
+    "postWriteResources": false,
+    "postWriteSources": false,
+    "samePolicy": true,
+    "sourceControls": true,
+    "temporaryEmpty": true
+  },
+  "provenance": "The pre-persistence false post-write fields in the raw partial are retained unchanged. Distinct complete final supervisor stdout supplies its actual later checks; the original owner job is still failed.",
+  "reuseCandidate": {
+    "successfulOriginalDriverQueries": 13,
+    "successfulOriginalLoaderLists": 5,
+    "successfulOriginalDryRunNet": 1,
+    "total": 19,
+    "missingDryRunRuntimeCgo": 1,
+    "missingDependencyActions": 33,
+    "rootRequirement": "Successor must preserve and explicitly join all original raw outputs, exact source/packet/role derivation and current physical lifetime before reuse; no assumed whole completion."
+  },
+  "noCompilerObjectOrGoTestAcceptance": true,
+  "noAutomaticRetry": true
+}

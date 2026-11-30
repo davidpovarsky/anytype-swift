@@ -1,0 +1,59 @@
+--- a/.runtime-artifacts/sdk-source/internal/structural/reduce.go
++++ b/.runtime-artifacts/sdk-source/internal/structural/reduce.go
+@@ -184,9 +184,14 @@
+ 		if size > l.TotalBytes { return state{}, nil, 0, ErrLimit }
+ 		s.rows[r.ID] = cloneRow(r)
+ 	}
++	activeOrigins := map[string]bool{}
+ 	for _, r := range s.rows {
+ 		origin, found := s.rows[r.OriginID]
+ 		if !found || origin.OriginID != origin.ID { return bad() }
++		if r.Active {
++			if activeOrigins[r.OriginID] { return bad() }
++			activeOrigins[r.OriginID] = true
++		}
+ 	}
+ 	for _, b := range base.Bindings {
+ 		if !markerBelongs(b.Marker, base.Scope) || !covered[b.Writer] ||
+@@ -305,6 +310,15 @@
+ 	if g.Kind == Undo || g.Kind == Redo {
+ 		target, ok := receipts[g.InverseOf]
+ 		if !ok || !ancestors[g.InverseOf] { return empty, noReceipt, RejectedOrigin }
++		// An exact applied receipt has one inverse successor. Reusing the old
++		// target after that successor is consumed must not mint another copy
++		// of its logical lineage. Undo/Redo continue by inverting the new
++		// current receipt, never by replaying an earlier inverse target.
++		for _, prior := range receipts {
++			if prior.group.InverseOf == g.InverseOf {
++				return empty, noReceipt, InvalidInverse
++			}
++		}
+ 		inverse, err := inverseGroup(target, g.Epoch, g.Kind)
+ 		if err != nil { return empty, noReceipt, InvalidInverse }
+ 		a, _ := json.Marshal(inverse)
+@@ -372,17 +386,25 @@
+ 	}
+ 	if len(s.rows)+len(g.Births) > l.Records { return empty, noReceipt, Precondition }
+ 	originsDead := deadOrigins(s, dead)
++	activeOrigins := map[string]bool{}
++	for id, row := range s.rows {
++		if row.Active && !consumed[id] { activeOrigins[row.OriginID] = true }
++	}
+ 	for i, birth := range g.Births {
+ 		id := e.birthIDs[i]
+ 		if _, exists := s.rows[id]; exists { return empty, noReceipt, Precondition }
+ 		if dead[id] { return empty, noReceipt, Permanent }
++		originID := id
+ 		if birth.RestoreOf != "" {
+ 			origin, exists := s.rows[birth.RestoreOf]
+ 			if !exists || origin.Active { return empty, noReceipt, InvalidInverse }
+ 			if origin.PermanentlyDeleted || originsDead[origin.OriginID] {
+ 				return empty, noReceipt, Permanent
+ 			}
++			originID = origin.OriginID
+ 		}
++		if activeOrigins[originID] { return empty, noReceipt, InvalidInverse }
++		activeOrigins[originID] = true
+ 	}
+ 	next := cloneState(s)
+ 	rec := receipt{id: e.id, group: g, before: map[string]Row{}, after: map[string]Row{},

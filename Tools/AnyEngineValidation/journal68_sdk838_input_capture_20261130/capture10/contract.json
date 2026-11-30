@@ -1,0 +1,394 @@
+{
+  "schema": "pinkha-journal838-capture-context10-contract-v1",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "purpose": "Execute only the ten newly identified custody/scanner/evidence-epoch groups against exact current capture functions and a bounded in-memory fixture. This is not input capture, GNU qualification, Journal68 runtime, or proof of physical filesystem/kernel behavior.",
+  "sources": {
+    "currentCapture": {
+      "gitBlob": "163da324af78a0132620d3d7e4d991328b511091",
+      "bytes": 978819,
+      "sha256": "4efeca6955178927fcde89b1fce25873c89dbfaab9d5bd50b89df7731e57cd91"
+    },
+    "preservedInitialCapture": {
+      "gitBlob": "9d6120ca5312a2a038d04a3aa0728da6e14b8eb5",
+      "bytes": 977958,
+      "sha256": "664079896f38f2fb67477c014b3af461a744c869d95a6a9967765ed88c7b2483"
+    },
+    "outputNormalizationInverse": {
+      "gitBlob": "6449be6d97d1e1205580f057848314dd20fdf0f4",
+      "bytes": 8945,
+      "sha256": "a65e8382d0cdbd37913d21de41233a6dbf7254f314c8b40c0bb635dc766cc726"
+    },
+    "originalNormalizationFinding": {
+      "gitBlob": "7b9b261fd497d18b3cdbdf0ba47b2fd2d2663ec1",
+      "bytes": 5315,
+      "sha256": "7e166b77784391e44dbbbb9400d221416cfe4e4e9881cba57682b7f7070e0513"
+    },
+    "rootDataIdentityPeer": {
+      "gitBlob": "3aa5740caf24e05d15b185bb079312f7367966ca",
+      "bytes": 10973,
+      "sha256": "c790e8cc3a7e6e562366df763320a381b90947774cc906163c5cfec99e5bd015"
+    },
+    "nCustodyOutputPeer": {
+      "gitBlob": "ec22f262443a28c9c3cc6eaae1cc965bd43b03a3",
+      "bytes": 34352,
+      "sha256": "802076b3ed387fc60d1a8ae6a3b37032f25d5cbbf76ea76ba41af6a05a5f543f"
+    },
+    "lifecycleDonorTemplate": {
+      "gitBlob": "838a962a9a0f91f470b41038f6adf2fb795c7005",
+      "bytes": 36596,
+      "sha256": "9364cfc27913d502d09b5d4c5bb8dabcc88a3882f1ccc6f87aefd791cf89b427"
+    },
+    "collection": {
+      "gitBlob": "edb8ec3e98e2cc97ec9906a787a13452b29a38bd",
+      "bytes": 20559,
+      "sha256": "f4c2924fe48aa2ed50e7638549324214560f4b3e3174b23276cd7d782af52eae"
+    },
+    "extractionProof": {
+      "gitBlob": "7d99d205c850cdfbe3e35cd08efb57eda4703296",
+      "bytes": 16709,
+      "sha256": "e278879748ca73cbb2605742bf065ff9e0cce19a0fc6b774c98ff6419836e4bd"
+    },
+    "template": {
+      "gitBlob": "87eb52bde94e6846ebae85c9f2d7182209fd8210",
+      "bytes": 56274,
+      "sha256": "8ca4f40f06d80be424c27cad711c6b31d93d30595bebcf0b3314adca3b7839d4"
+    },
+    "configuration": {
+      "gitBlob": "f16c7292ade404b2e97366d8813fdc315d0a854f",
+      "bytes": 8564,
+      "sha256": "7a74621d3f65253ccd191bb4aab14d36d5f1ad6e909804115b93f228c9739218"
+    },
+    "bundle": {
+      "gitBlob": "b948a6268834e854529003c2b5474bec7769894f",
+      "bytes": 27683,
+      "sha256": "a2a611386762a5c31a67809b61d055982b477f642c317e1f1cb0387ba6217476"
+    },
+    "worker": {
+      "gitBlob": "5cdb10df156f0723f205014c7d42e5deb054b97b",
+      "bytes": 92615,
+      "sha256": "52f8f944aa5ac459db4b86741b0f236c88dc79ecdd64d9a1a687a9dedcbdc3b2"
+    },
+    "assembly": {
+      "gitBlob": "7175fdca3fa8fde09b2f1de71b561d7623817016",
+      "bytes": 68493,
+      "sha256": "f94d0fa642dc3a384120b487521bd6d885a8a7ae1c9e790872add7cd8a5ab382"
+    }
+  },
+  "extraction": {
+    "originalWholeSourceReadByThisWorker": false,
+    "receivedSourceRecords": 1,
+    "receivedSourceBytes": 20559,
+    "completeActualDefinitions": 21,
+    "exactInertDeclarations": 27,
+    "functionNames": [
+      "demand",
+      "canonical",
+      "identity",
+      "check",
+      "custody_error",
+      "custody",
+      "open_owned",
+      "close_owned",
+      "close_scanner",
+      "cleanup_owned",
+      "scan_names",
+      "remember_directory",
+      "directory_flags",
+      "parent_fd",
+      "root_output_guard",
+      "output_parent",
+      "output_absent",
+      "output_preflight",
+      "owned_output_state",
+      "persist_capture",
+      "final_capture"
+    ],
+    "declarationNames": [
+      "MAX_RSS",
+      "MAX_RAW",
+      "MAX_NAMESPACES",
+      "DEADLINE",
+      "CAPTURE_CUSTODY",
+      "OWNED_SIGNALS",
+      "SCANNER",
+      "NAMESPACES",
+      "ANCHOR_META",
+      "ANCHORS",
+      "EXPECTED_NAMESPACES",
+      "SDK_ROOT",
+      "CLOSE_ERRORS",
+      "OUTPUT_ROOT",
+      "OUTPUT_NAME",
+      "OUTPUT_FILE",
+      "OUTPUT_PARENT_OWNER",
+      "ROOT_LIVE_FLOOR",
+      "OUTPUT_RESERVE",
+      "MAX_GZIP",
+      "OUTPUT_ADMITTED",
+      "OUTPUT_LAST_GUARD",
+      "OUTPUT_ANCESTORS",
+      "OUTPUT_CREATED",
+      "OUTPUT_ROOT_OWNER",
+      "OUTPUT_ROOT_BEFORE_CONTENT",
+      "OUTPUT_CREATION_ATTEMPTS"
+    ],
+    "wholeSourceProvenance": "Each declaration/function has an exact original-source offset, complete line range, byte length and SHA in the extraction and assembly. Independent reviewers join these to the pinned 978819-byte source. The worker receives, hashes and parses only the complete 20559-byte collection, not that whole source.",
+    "loader": "One bounded AST parse verifies every original collection span, plain function shape, no undeclared nested definitions, and the exact closed 48-node top-level inventory. It compiles only the 21 complete FunctionDefs, evaluates only 27 trusted inert assignment expressions, and recreates the namespace and actual24 independent records for every fixture.",
+    "context": "The fixture supplies only FakeKernel/FakeSignal, pure hash/JSON/gzip functions, pure stat predicates/constants and synthetic clock/self-resource functions. No original imports, packet, main, source scans, input hashing or limit-mutating function is included. All selected free names must exist in the closed namespace or explicit builtins before any case.",
+    "syntheticCallerInitialization": {
+      "deadline": 100,
+      "clock": 0,
+      "expectedNamespaces": "Only three in-memory nodes /, /var and /var/lib, each with explicit synthetic metadata; not current host identities. The original fixed /var/lib owner literal is satisfied by a synthetic inode83657 solely to reach the actual path/owner gates."
+    },
+    "collectionPrecedent": "Uses the same whole-source/selected-declaration distinction as the already accepted GNU installer10 helper extraction. No original installer10 case or result is replayed or transferred to these new methods."
+  },
+  "assembly": {
+    "exactThreeLiteralForwardInverse": true,
+    "unchangedWholeScaffoldHelpers": 16,
+    "configBytes": 8564,
+    "bundleBytes": 27683,
+    "workerBytes": 92615,
+    "originalTailChanges": "Only result schema/status label literals; actual alarm restoration, elapsed check, 16KiB fallback, stdout flush and post-flush checkpoint are exact donor bytes.",
+    "allOriginalCaseBodiesExcluded": true
+  },
+  "contexts": [
+    {
+      "assertions": [
+        "Normal acquisition is registered through set_inheritable and mask restoration; normal close is positive.",
+        "The one scanner counts toward24 before a new open/scandir. Overflow performs no such syscall.",
+        "Only the preallocated records and one scanner are used."
+      ],
+      "id": "capture-normal-fixed24-and-combined-scanner-bound",
+      "subjects": [
+        "open_owned",
+        "close_owned",
+        "scan_names",
+        "close_scanner",
+        "cleanup_owned",
+        "custody"
+      ]
+    },
+    {
+      "assertions": [
+        "Inject only after the actual iterator is returned and stored.",
+        "The scanner remains reachable and closes once during cleanup; independent certain descriptors also close.",
+        "Failure is sticky, blocks acquisition and prevents allClosed even if resources were later released."
+      ],
+      "id": "capture-returned-scanner-mask-restore-failure",
+      "subjects": [
+        "scan_names",
+        "cleanup_owned",
+        "custody"
+      ]
+    },
+    {
+      "assertions": [
+        "Close throws before fake release; the scanner stays registered and uncertain.",
+        "Immediate final cleanup never retries it but closes other certain descriptors.",
+        "Positive final closure remains false."
+      ],
+      "id": "capture-uncertain-scanner-close-before-release",
+      "subjects": [
+        "close_scanner",
+        "cleanup_owned",
+        "custody"
+      ]
+    },
+    {
+      "assertions": [
+        "Close throws after fake release; that is still uncertainty.",
+        "The scanner is never retried and other certain cleanup runs.",
+        "The released fake resource does not justify clearing the uncertainty."
+      ],
+      "id": "capture-uncertain-scanner-close-after-release",
+      "subjects": [
+        "close_scanner",
+        "cleanup_owned",
+        "custody"
+      ]
+    },
+    {
+      "assertions": [
+        "Apply one shared fault context separately to both actual walkers.",
+        "An old-ancestor close failure cancels return, closes the certain next handle once and preserves the old uncertainty.",
+        "Records occupied at walker entry remain with the caller; unrelated borrowed handles are not closed."
+      ],
+      "id": "capture-walker-cancelled-return-preserves-existing-handles",
+      "subjects": [
+        "parent_fd",
+        "output_parent",
+        "cleanup_owned",
+        "custody"
+      ]
+    },
+    {
+      "assertions": [
+        "Created-before named full11 differs from opened/current-name full11.",
+        "Refusal occurs before either fchown or fchmod and before source-epoch admission.",
+        "All certain local descriptors are independently cleaned."
+      ],
+      "id": "capture-output-root-mismatch-before-normalization",
+      "subjects": [
+        "output_preflight",
+        "cleanup_owned"
+      ]
+    },
+    {
+      "assertions": [
+        "Device/inode or named identity changes after normalization.",
+        "Refusal precedes OUTPUT_ADMITTED and a successful source-epoch return.",
+        "Creation attempts remain recorded; no source payload observation begins."
+      ],
+      "id": "capture-output-root-mismatch-after-normalization",
+      "subjects": [
+        "output_preflight",
+        "cleanup_owned"
+      ]
+    },
+    {
+      "assertions": [
+        "Exercise actual helper bodies with a bounded in-memory filesystem fixture.",
+        "Exclusive directory creation, identity checks, empty census and directory/parent fsync precede returned post-creation parent11.",
+        "Persistence reuses that exact empty directory, creates only the fixed file and never mkdirs again.",
+        "Whole write/readback/fsync and cleanup are positive; before-creation and source-epoch metadata remain distinct."
+      ],
+      "id": "capture-empty-directory-source-epoch-single-file-order",
+      "subjects": [
+        "output_preflight",
+        "persist_capture",
+        "final_capture",
+        "custody"
+      ]
+    },
+    {
+      "assertions": [
+        "Change the admitted empty output directory full11 before persistence.",
+        "Its exact baseline gate refuses before O_CREAT or payload write; cleanup remains independent.",
+        "This does not assert every external source change is caught before writing; Root owns the separate final source audit."
+      ],
+      "id": "capture-output-epoch-drift-before-file-create",
+      "subjects": [
+        "persist_capture",
+        "cleanup_owned"
+      ]
+    },
+    {
+      "assertions": [
+        "Inject failure of the initial cleanup mask.",
+        "No unsafe close is attempted; all records remain held, failure is sticky and allClosed is false.",
+        "Observe the actual current function rather than a duplicate masking implementation."
+      ],
+      "id": "capture-cleanup-mask-failure-retains-positive-accounting",
+      "subjects": [
+        "cleanup_owned",
+        "custody"
+      ]
+    }
+  ],
+  "fixtureGrouping": {
+    "groups": 10,
+    "freshFixtures": 13,
+    "group1": "Three fresh fixtures: normal positive open/scanner/close;24 occupied records refusing scanner/open before syscall;23 descriptors with actual returned scanner blocking the next open.",
+    "group5": "Two independent fresh fixtures execute actual parent_fd and output_parent cancelled-return paths with a pre-existing caller handle.",
+    "otherGroups": "One fresh fixture per group; each exact injection is positively asserted."
+  },
+  "fixtureSemantics": {
+    "descriptorRegistry": "Sequential in-memory integers start at40. Fake open/setter/close assert actual signal masks and registration/uncertain state. Every close attempt is counted; repeated numeric close is a fixture violation. No real descriptor is opened or closed.",
+    "scanners": "Actual SCANNER global holds a fake returned iterator. Restore failure is injected only after it is stored. Close-before-release and close-after-release both retain actual uncertainty; cleanup never retries the iterator and independently closes certain descriptors.",
+    "borrowedScope": "The walker fixtures create one pre-existing actual registry entry owned by the synthetic caller. Both actual walkers leave it untouched while cancelling their own return. Only the caller then closes that handle.",
+    "output": "Only synthetic /var/lib and the declared output directory/file are mutable. Exact original preflight/persist/final_capture bodies run, including compression, checks, writes/readback, fsync calls and final metadata comparison. Every syscall-like operation is a bounded fake method; none accesses a physical path.",
+    "preNormalizationMismatch": "Named directory stat is captured, then fake open replaces the named inode. Actual before/open/name gate refuses before fchown/fchmod.",
+    "postNormalizationMismatch": "Fake fchmod replaces the named inode while the opened handle retains the original. Actual same-created-inode/full-name gate refuses before source-epoch admission.",
+    "epoch": "The one successful fixture changes synthetic /var/lib mtime/ctime at mkdir, records both original and new values, checks normalization/census/fsync order before the returned epoch, retains that parent row, and proves one directory/one file with whole gzip write/readback/final capture. This is only that bounded synthetic correspondence, not the full2931/701 source audit.",
+    "epochDrift": "After successful preflight, a synthetic empty output-directory timestamp changes. The actual persistence full11 gate refuses before O_CREAT or output bytes. No claim that every external source drift is detected before writing.",
+    "uncertainClosure": "Some cases intentionally retain simulated uncertain or still-certain records after a sticky refusal. Simulated fake release is not physical closure proof. No PASS row asserts all resources closed when actual custody is unresolved.",
+    "fixtureFailures": "A separate FixtureViolation exception is checked through chained exceptions and cannot satisfy an intended source refusal. Each intended refusal is tied to an exact message and injected-path/side-effect assertions.",
+    "bodyBounds": "The synthetic evidence body is a fixed small JSON object marked no-current-input-or-runtime-authority; its in-memory compressed payload cannot exceed65536B. Original production MAX_RAW/MAX_GZIP remain4MiB and are not increased."
+  },
+  "bounds": {
+    "workDeadlineSeconds": 15,
+    "outerProviderSeconds": 25,
+    "cpuSoftCeilingSeconds": 10,
+    "cpuHardCeilingSeconds": 12,
+    "addressSpaceSoftHardBytes": 268435456,
+    "fileSizeSoftHardBytes": 0,
+    "coreDumpSoftHardBytes": 0,
+    "noFileSoftHard": 32,
+    "inheritedTighterLimitsPreserved": true,
+    "actualAppliedReadbackRequired": true,
+    "maxConfigurationBytes": 16384,
+    "maxBundleBytes": 131072,
+    "maxSingleReceivedSubjectBytes": 131072,
+    "maxAggregateReceivedSubjectBytes": 98304,
+    "actualReceivedSubjectBytes": 20559,
+    "maxASTNodes": 100000,
+    "maxSimulatedOperationCalls": 4096,
+    "maxStdoutBytes": 16384,
+    "maxFakeEventsPerFixture": 1024,
+    "oneRealProcessNoChildren": true,
+    "metric": "Provider process-lifetime ru_maxrss is reported unchanged, not reset or presented as a fresh worker peak. The selected source check sees an explicitly synthetic bounded resource record; this does not qualify real capture admission."
+  },
+  "dispatch": {
+    "owner": "Root only after independent source peers and normal publication",
+    "suggestedFilename": "journal838_capture_context10.py",
+    "language": "python",
+    "args": [],
+    "timeoutSeconds": 25,
+    "cleanup": true,
+    "status": "NOT_RUN"
+  },
+  "expectedActual": {
+    "providerExitCode": 0,
+    "fullReturnedResultRequired": true,
+    "sourceEmitsCanonicalASCIIJSONPlusLF": true,
+    "transport": "Preserve exact original provider and returned text. Any transport removal of the source-emitted LF must be established from the actual returned bytes; never append a fictitious LF or invent a truncation flag. A provisional PASS string without successful final provider exit cannot qualify.",
+    "schema": "pinkha-journal838-capture-context-fault-result-v1",
+    "status": "PASS_RECEIVED_CAPTURE_CONTEXTS_NOT_INPUT_OR_RUNTIME_ACCEPTANCE",
+    "contextGroups": 10,
+    "freshFixtures": 13,
+    "orderedCaseNames": [
+      "capture-normal-fixed24-and-combined-scanner-bound",
+      "capture-returned-scanner-mask-restore-failure",
+      "capture-uncertain-scanner-close-before-release",
+      "capture-uncertain-scanner-close-after-release",
+      "capture-walker-cancelled-return-preserves-existing-handles",
+      "capture-output-root-mismatch-before-normalization",
+      "capture-output-root-mismatch-after-normalization",
+      "capture-empty-directory-source-epoch-single-file-order",
+      "capture-output-epoch-drift-before-file-create",
+      "capture-cleanup-mask-failure-retains-positive-accounting"
+    ],
+    "receivedRecords": 1,
+    "receivedBytes": 20559,
+    "actualDefinitionRoots": 21,
+    "actualInertDeclarations": 27,
+    "requireAllOrderedRowsPASS": true,
+    "requireAppliedLimitsAndAlarmRestoration": true,
+    "requireElapsedBelow15IncludingPostFlush": true,
+    "forbiddenCredits": [
+      "physical target reads/writes",
+      "real descriptor-close behavior",
+      "current input membership/hash qualification",
+      "GNU metadata or new34 actions",
+      "Journal68 test events",
+      "native runtime acceptance",
+      "old7/10/26/30/64/19/8 suite replay"
+    ]
+  },
+  "captureAdmissionUnchanged": {
+    "rootOnlyInitialBytes": 1082130432,
+    "rootLiveBytes": 1073741824,
+    "noDevMinimumIntroduced": true,
+    "captureSourceWorkSeconds": 45,
+    "captureAlarmSeconds": 50,
+    "captureProviderSeconds": 60,
+    "captureCombinedOwnedFDAndScannerLimit": 24,
+    "captureInputRequestedBytes": 134217728,
+    "currentMaxPayloadPlusEOF": 115182050,
+    "files": 2931,
+    "sdkFiles": 838,
+    "directories": 701,
+    "finalOrdering": "GNU8 direct /var/lib preparation/output root creation precedes the final capture. Root coordinates the subsequent writer window. This synthetic witness grants neither creation nor dispatch."
+  },
+  "originalAndPendingEvidence": "Original failed drafts and their findings remain unchanged; Root3aa/Nec22 are source-only. Actual status remains NOT_RUN at this contract freeze. Add later original provider/output/qualification as separate evidence."
+}

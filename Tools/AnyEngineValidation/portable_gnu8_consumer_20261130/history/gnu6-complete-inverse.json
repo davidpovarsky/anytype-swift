@@ -1,0 +1,580 @@
+{
+  "schema": "pinkha-gnu6-reader-custody-literal-inverse-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_OR_RUN",
+  "predecessor": {
+    "gitBlob": "9e58efd4165df5879815affef56d6b193f1c4859",
+    "bytes": 54139,
+    "sha256": "dc304968fe35094cc1876d3d02fc6872a9b20d5441239c70112d02526c07fec5"
+  },
+  "successor": {
+    "gitBlob": "1e78b09c26b603e9977af186c4a88f09c05e4546",
+    "bytes": 62783,
+    "sha256": "4099c043c93961c3d58f847a6c1a3f5034e015dbbf939384951c2def028c1674"
+  },
+  "rules": [
+    {
+      "label": "Import signal for owned transition masks",
+      "before": "import re\nimport stat\n",
+      "after": "import re\nimport signal\nimport stat\n",
+      "count": 1
+    },
+    {
+      "label": "Replace complete Reader class with retained custody and scoped callers",
+      "before": "class Reader:\n    def __init__(self,checkpoint):\n        require(callable(checkpoint),'explicit caller checkpoint')\n        self.checkpoint=checkpoint\n        self.pins={}\n        self.read_bytes=0\n\n    def tick(self):\n        require(self.checkpoint() is None,'checkpoint returns None or raises')\n\n    def opened(self,path,flags):\n        path=Path(path)\n        require(path.is_absolute() and len(path.parts)<=64 and\n                '..' not in path.parts and '.' not in path.parts and\n                '\\\\' not in str(path),'bounded physical absolute path')\n        fd=os.open('/',os.O_PATH|os.O_DIRECTORY|os.O_CLOEXEC)\n        try:\n            if str(path)=='/':\n                result,fd=fd,None\n                return result\n            for name in path.parts[1:-1]:\n                self.tick()\n                nxt=os.open(name,os.O_PATH|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=fd)\n                os.close(fd)\n                fd=nxt\n            return os.open(path.name,flags|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=fd)\n        finally:\n            if fd is not None:\n                os.close(fd)\n\n    def meta(self,path,directory=False):\n        fd=self.opened(path,os.O_PATH|(os.O_DIRECTORY if directory else 0))\n        try:\n            result=full11(os.fstat(fd))\n            metadata_shape(result)\n            return result\n        finally:\n            os.close(fd)\n\n    def read(self,pin,private=True,register=True,expected=None):\n        pin=pin3(pin)\n        self.tick()\n        require(len(self.pins)<256 or pin['path'] in self.pins,'bounded immutable controls')\n        before=self.meta(pin['path'])\n        fd=self.opened(pin['path'],os.O_RDONLY|os.O_NOATIME|os.O_NONBLOCK)\n        try:\n            st=os.fstat(fd)\n            require(full11(st)==before and stat.S_ISREG(st.st_mode) and st.st_nlink==1 and\n                    st.st_size==pin['bytes'] and\n                    (not private or st.st_uid==st.st_gid==0 and stat.S_IMODE(st.st_mode)==0o600),\n                    'exact regular control before/open identity and optional private ownership')\n            wanted=expected or self.pins.get(pin['path'],{}).get('metadata11')\n            require(wanted is None or before==wanted,'same prior full control metadata')\n            raw=bytearray()\n            while len(raw)<=pin['bytes']:\n                self.tick()\n                count=min(65536,pin['bytes']-len(raw)+1)\n                require(self.read_bytes+count<=READ_LIMIT,'prospective total control read bound')\n                part=os.read(fd,count)\n                self.read_bytes+=len(part)\n                if not part:\n                    break\n                raw.extend(part)\n            require(len(raw)==pin['bytes'] and hashlib.sha256(raw).hexdigest()==pin['sha256']\n                    and full11(os.fstat(fd))==before==self.meta(pin['path']),\n                    'whole NOATIME control hash and before/open/after/name identity')\n        finally:\n            os.close(fd)\n        out={**pin,'metadata11':before}\n        if register:\n            previous=self.pins.get(pin['path'])\n            require(previous is None or previous==out,'one immutable pin per current path')\n            self.pins[pin['path']]=out\n        return bytes(raw),out\n\n    def fixed(self,name):\n        expected=PINS[name]\n        raw,pin=self.read(only_pin(expected))\n        require('gitBlob' not in expected or git_hash(raw)==expected['gitBlob'],\n                'fixed complete Git source/control identity')\n        return raw,pin\n\n    def audit(self):\n        # At most two lifetime whole-control audits; source/cache payloads are\n        # represented separately and are never fed to this routine.\n        for pin in list(self.pins.values()):\n            self.read(only_pin(pin),private=False,expected=pin['metadata11'])\n        return {'files':len(self.pins),'allWholeHashesAndFull11Equal':True}\n\n",
+      "after": "class Reader:\n    \"\"\"Own every handle returned by opened until release or bounded close.\n\n    Returned integers are borrowed from this serial Reader.  They never transfer\n    close ownership to a caller.  Normal observations use a scope; cleanup does\n    not re-enter a failed resource checkpoint or retry an uncertain numeric FD.\n    \"\"\"\n    def __init__(self,checkpoint):\n        require(callable(checkpoint),'explicit caller checkpoint')\n        self.checkpoint=checkpoint\n        self.pins={}\n        self.read_bytes=0\n        self._owned={}\n        self._pending=None\n        self._close_errors=[]\n        self._failed=False\n        self._closed=False\n        self._signals={signal.SIGALRM,signal.SIGTERM,signal.SIGINT}\n\n    def tick(self):\n        try:\n            require(not self._closed and not self._failed,\n                    'live unfailed GNU reader')\n            require(self.checkpoint() is None,'checkpoint returns None or raises')\n            require(not self._closed and not self._failed,\n                    'checkpoint preserves live GNU reader')\n        except BaseException:\n            self._failed=True\n            raise\n\n    def _error(self,label,error):\n        self._failed=True\n        if len(self._close_errors)<32:\n            try:\n                message=type(error).__name__+': '+str(error)[:256]\n            except BaseException:\n                message='unprintable cleanup exception'\n            self._close_errors.append(label+': '+message)\n\n    def _restore_mask(self,previous):\n        try:\n            signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n        except BaseException as error:\n            self._error('signal-mask restoration',error)\n            raise\n\n    def _acquire(self,path,flags,dir_fd=None):\n        self.tick()\n        require(self._pending is None and len(self._owned)<8,\n                'at most eight owned GNU reader descriptors')\n        entry={'fd':None,'path':str(path),'uncertainClose':False}\n        previous=signal.pthread_sigmask(signal.SIG_BLOCK,self._signals)\n        try:\n            self._pending=entry\n            try:\n                fd=os.open(path,flags|os.O_CLOEXEC,dir_fd=dir_fd)\n            except BaseException:\n                self._pending=None\n                self._failed=True\n                raise\n            entry['fd']=fd\n            try:\n                self._owned[fd]=entry\n            except BaseException:\n                self._failed=True\n                entry['uncertainClose']=True\n                try:\n                    os.close(fd)\n                except BaseException as error:\n                    self._error('registration cleanup',error)\n                else:\n                    self._pending=None\n                raise\n            self._pending=None\n            return fd\n        finally:\n            self._restore_mask(previous)\n\n    def release(self,fd):\n        \"\"\"Close only a currently registered, never previously uncertain handle.\"\"\"\n        previous=signal.pthread_sigmask(signal.SIG_BLOCK,self._signals)\n        try:\n            require(type(fd) is int and fd in self._owned,\n                    'release only this reader registered descriptor')\n            entry=self._owned[fd]\n            require(not entry['uncertainClose'],\n                    'never retry an uncertain numeric GNU reader descriptor')\n            entry['uncertainClose']=True\n            try:\n                os.close(fd)\n            except BaseException as error:\n                self._error('owned descriptor',error)\n                raise\n            else:\n                del self._owned[fd]\n        except BaseException:\n            self._failed=True\n            raise\n        finally:\n            self._restore_mask(previous)\n\n    def _mark(self):\n        return tuple(self._owned.values())\n\n    def _cleanup_since(self,mark,leave=None):\n        # Finite housekeeping only: no opens, reads, observations or callbacks.\n        # Existing records are compared by object identity, not a reused FD value.\n        previous=None\n        masked=False\n        try:\n            previous=signal.pthread_sigmask(signal.SIG_BLOCK,self._signals)\n            masked=True\n            for fd,entry in tuple(self._owned.items()):\n                if entry is leave or any(entry is old for old in mark):\n                    continue\n                if entry['uncertainClose']:\n                    continue\n                try:\n                    self.release(fd)\n                except BaseException as error:\n                    if fd not in self._owned or not entry['uncertainClose']:\n                        self._error('descriptor cleanup bookkeeping',error)\n        except BaseException as error:\n            self._error('bounded cleanup',error)\n        finally:\n            if masked:\n                try:\n                    self._restore_mask(previous)\n                except BaseException:\n                    pass\n\n    def _finish_scope(self,mark,succeeded,leave=None):\n        self._cleanup_since(mark,leave if succeeded else None)\n        if succeeded and self._failed:\n            # A return value must not escape after cleanup/mask restoration failed.\n            self._cleanup_since(mark)\n            raise RuntimeError('journal prerequisites: GNU reader scope cleanup failed')\n\n    def custody(self):\n        held=list(self._owned.values())\n        if self._pending is not None and not any(self._pending is row for row in held):\n            held.append(self._pending)\n        return {'schema':'pinkha-gnu6-reader-descriptor-custody-v1',\n            'ownedDescriptors':len(held),\n            'pendingRegistration':self._pending is not None,\n            'uncertainDescriptors':[{'fd':row['fd'],'path':row['path']}\n                for row in held if row['uncertainClose']],\n            'closeErrors':list(self._close_errors),\n            'failed':self._failed,'closed':self._closed,\n            'allClosed':not held and not self._close_errors,\n            'maximumOwnedDescriptors':8,\n            'scope':'Reader-created descriptors only; retained core resolver custody is separate'}\n\n    def close(self):\n        \"\"\"Stop work and make one bounded cleanup pass; retain every uncertainty.\"\"\"\n        self._closed=True\n        self._cleanup_since(())\n        return self.custody()\n\n    def opened(self,path,flags):\n        mark=self._mark()\n        succeeded=False\n        leave=None\n        try:\n            self.tick()\n            path=Path(path)\n            require(path.is_absolute() and len(path.parts)<=64 and\n                    '..' not in path.parts and '.' not in path.parts and\n                    '\\\\' not in str(path),'bounded physical absolute path')\n            fd=self._acquire('/',os.O_PATH|os.O_DIRECTORY|os.O_CLOEXEC)\n            if str(path)=='/':\n                leave=self._owned[fd]\n                succeeded=True\n                return fd\n            for name in path.parts[1:-1]:\n                self.tick()\n                nxt=self._acquire(name,os.O_PATH|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,\n                                  dir_fd=fd)\n                self.release(fd)\n                fd=nxt\n            result=self._acquire(path.name,flags|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=fd)\n            leave=self._owned[result]\n            self.release(fd)\n            succeeded=True\n            return result\n        except BaseException:\n            self._failed=True\n            raise\n        finally:\n            self._finish_scope(mark,succeeded,leave)\n\n    def meta(self,path,directory=False):\n        mark=self._mark()\n        succeeded=False\n        try:\n            fd=self.opened(path,os.O_PATH|(os.O_DIRECTORY if directory else 0))\n            result=full11(os.fstat(fd))\n            metadata_shape(result)\n            succeeded=True\n            return result\n        except BaseException:\n            self._failed=True\n            raise\n        finally:\n            self._finish_scope(mark,succeeded)\n\n    def read(self,pin,private=True,register=True,expected=None):\n        pin=pin3(pin)\n        self.tick()\n        require(len(self.pins)<256 or pin['path'] in self.pins,'bounded immutable controls')\n        before=self.meta(pin['path'])\n        mark=self._mark()\n        succeeded=False\n        try:\n            fd=self.opened(pin['path'],os.O_RDONLY|os.O_NOATIME|os.O_NONBLOCK)\n            st=os.fstat(fd)\n            require(full11(st)==before and stat.S_ISREG(st.st_mode) and st.st_nlink==1 and\n                    st.st_size==pin['bytes'] and\n                    (not private or st.st_uid==st.st_gid==0 and stat.S_IMODE(st.st_mode)==0o600),\n                    'exact regular control before/open identity and optional private ownership')\n            wanted=expected or self.pins.get(pin['path'],{}).get('metadata11')\n            require(wanted is None or before==wanted,'same prior full control metadata')\n            raw=bytearray()\n            while len(raw)<=pin['bytes']:\n                self.tick()\n                count=min(65536,pin['bytes']-len(raw)+1)\n                require(self.read_bytes+count<=READ_LIMIT,'prospective total control read bound')\n                part=os.read(fd,count)\n                self.read_bytes+=len(part)\n                if not part:\n                    break\n                raw.extend(part)\n            require(len(raw)==pin['bytes'] and hashlib.sha256(raw).hexdigest()==pin['sha256']\n                    and full11(os.fstat(fd))==before==self.meta(pin['path']),\n                    'whole NOATIME control hash and before/open/after/name identity')\n            succeeded=True\n        except BaseException:\n            self._failed=True\n            raise\n        finally:\n            self._finish_scope(mark,succeeded)\n        out={**pin,'metadata11':before}\n        if register:\n            previous=self.pins.get(pin['path'])\n            require(previous is None or previous==out,'one immutable pin per current path')\n            self.pins[pin['path']]=out\n        return bytes(raw),out\n\n    def fixed(self,name):\n        expected=PINS[name]\n        raw,pin=self.read(only_pin(expected))\n        require('gitBlob' not in expected or git_hash(raw)==expected['gitBlob'],\n                'fixed complete Git source/control identity')\n        return raw,pin\n\n    def audit(self):\n        # Every whole-control audit consumes the same cumulative 64 MiB budget.\n        # Source/cache payloads are never fed to this routine.\n        self.tick()\n        require(self.custody()['allClosed'],'no outstanding reader handle before audit')\n        for pin in list(self.pins.values()):\n            self.read(only_pin(pin),private=False,expected=pin['metadata11'])\n        require(self.custody()['allClosed'],'positive reader closure after audit')\n        return {'files':len(self.pins),'allWholeHashesAndFull11Equal':True}\n\n",
+      "count": 1
+    },
+    {
+      "label": "Explicit symlink-parent opened caller uses Reader-owned scope",
+      "before": "            pfd = opened(path.parent,os.O_PATH | os.O_DIRECTORY)\n            try:\n                before = os.stat(path.name,dir_fd=pfd,follow_symlinks=False)\n                require(stat.S_ISLNK(before.st_mode) and full11(before) == row['metadata11'],\n                        'same explicit symlink full11 before readlink')\n                target = os.readlink(path.name,dir_fd=pfd)\n                require(base64.b64encode(os.fsencode(target)).decode('ascii') == row['targetBase64']\n                        and full11(os.stat(path.name,dir_fd=pfd,follow_symlinks=False)) == row['metadata11'],\n                        'same exact symlink text and complete metadata')\n            finally:\n                os.close(pfd)",
+      "after": "            mark = reader._mark()\n            succeeded = False\n            try:\n                pfd = opened(path.parent,os.O_PATH | os.O_DIRECTORY)\n                before = os.stat(path.name,dir_fd=pfd,follow_symlinks=False)\n                require(stat.S_ISLNK(before.st_mode) and full11(before) == row['metadata11'],\n                        'same explicit symlink full11 before readlink')\n                target = os.readlink(path.name,dir_fd=pfd)\n                require(base64.b64encode(os.fsencode(target)).decode('ascii') == row['targetBase64']\n                        and full11(os.stat(path.name,dir_fd=pfd,follow_symlinks=False)) == row['metadata11'],\n                        'same exact symlink text and complete metadata')\n                succeeded = True\n            except BaseException:\n                reader._failed = True\n                raise\n            finally:\n                reader._finish_scope(mark,succeeded)",
+      "count": 1
+    },
+    {
+      "label": "Constructor guards qualification and reports unresolved Reader custody",
+      "before": "    def __init__(self,inputs,checkpoint):\n        self.reader=Reader(checkpoint)\n        self._failed=False\n        self._active=False\n        self._completed=0\n        self._before=None\n        self._after=None\n        self._inputs=copy.deepcopy(inputs)\n        self.reader.tick()\n        (self._qualified,self._value,self._core,self._packet,self._retained,\n         self._input_ledger,self._supervisor)=_qualify_gnu6(self.reader,self._inputs)\n        self._owners=copy.deepcopy(self._qualified['ownedDirectories'])\n        self.reader.tick()\n",
+      "after": "    def __init__(self,inputs,checkpoint):\n        self.reader=Reader(checkpoint)\n        self._failed=False\n        self._closed=False\n        self._active=False\n        self._completed=0\n        self._before=None\n        self._after=None\n        try:\n            self._inputs=copy.deepcopy(inputs)\n            self.reader.tick()\n            (self._qualified,self._value,self._core,self._packet,self._retained,\n             self._input_ledger,self._supervisor)=_qualify_gnu6(self.reader,self._inputs)\n            self._owners=copy.deepcopy(self._qualified['ownedDirectories'])\n            self.reader.tick()\n        except BaseException as error:\n            self._failure_cleanup(error)\n            raise\n\n    def _failure_cleanup(self,error):\n        self._failed=True\n        self._closed=True\n        custody=self.reader.close()\n        if not custody['allClosed']:\n            failure=RuntimeError('journal prerequisites: unresolved Reader custody: '+\n                                 canonical(custody).decode('ascii'))\n            failure.gnu_reader_custody=custody\n            raise failure from error\n",
+      "count": 1
+    },
+    {
+      "label": "Before-pair refuses a closed observation",
+      "before": "        require(not self._active and self._completed==0 and not self._failed,\n                'one bounded GNU6 current-input pair before caller work')",
+      "after": "        require(not self._closed and not self._active and self._completed==0 and not self._failed,\n                'one bounded GNU6 current-input pair before caller work')",
+      "count": 1
+    },
+    {
+      "label": "Before-pair failure closes Reader-owned handles",
+      "before": "        except BaseException:\n            self._failed=True\n            raise\n\n    def verify_after(self):\n        require(self._active and self._completed==0,'one required GNU6 current-input after-pass')",
+      "after": "        except BaseException as error:\n            self._failure_cleanup(error)\n            raise\n\n    def verify_after(self):\n        require(not self._closed and self._active and self._completed==0,\n                'one required GNU6 current-input after-pass')",
+      "count": 1
+    },
+    {
+      "label": "After-pair failure closes Reader-owned handles",
+      "before": "        if error is not None:\n            self._failed=True\n            raise error\n        self._completed=1",
+      "after": "        if error is not None:\n            self._failure_cleanup(error)\n            raise error\n        self._completed=1",
+      "count": 1
+    },
+    {
+      "label": "Control-audit failure and explicit final close API",
+      "before": "    def audit_controls(self):\n        try:\n            return self.reader.audit()\n        except BaseException:\n            self._failed=True\n            raise\n\n    def summary(self):\n        return {'schema':'pinkha-gnu6-qualified-observation-reuse-v1',\n            'status':'PAIRED_CURRENT_GNU6_METADATA_COMPLETE_NOT_RUNTIME_ACCEPTANCE' if\n                self._completed==1 and not self._failed else 'UNQUALIFIED_CURRENT_REUSE',",
+      "after": "    def audit_controls(self):\n        try:\n            return self.reader.audit()\n        except BaseException as error:\n            self._failure_cleanup(error)\n            raise\n\n    def close(self):\n        \"\"\"Explicit Reader cleanup; never substitutes for the required after-pass.\"\"\"\n        self._closed=True\n        custody=self.reader.close()\n        if not custody['allClosed'] or self._active or self._completed!=1:\n            self._failed=True\n        return {'schema':'pinkha-gnu6-observation-reader-close-v1',\n            'closed':self._closed,'descriptorCustody':custody,\n            'completedPairs':self._completed,'awaitingAfter':self._active,\n            'failed':self._failed,'runtimeOrTestAcceptance':False,\n            'scope':'Reader-created descriptors only; retained core resolver custody is separate'}\n\n    def summary(self):\n        custody=self.reader.custody()\n        failed=self._failed or custody['failed'] or not custody['allClosed']\n        return {'schema':'pinkha-gnu6-qualified-observation-reuse-v1',\n            'status':'PAIRED_CURRENT_GNU6_METADATA_COMPLETE_NOT_RUNTIME_ACCEPTANCE' if\n                self._completed==1 and not failed else 'UNQUALIFIED_CURRENT_REUSE',",
+      "count": 1
+    },
+    {
+      "label": "Summary includes actual Reader custody and explicit close state",
+      "before": "            'completedPairs':self._completed,'failed':self._failed,'awaitingAfter':self._active,\n            'controlReadBytes':self.reader.read_bytes,'controlReadLimitBytes':READ_LIMIT,",
+      "after": "            'completedPairs':self._completed,'failed':failed,'awaitingAfter':self._active,\n            'closed':self._closed,'readerDescriptorCustody':custody,\n            'controlReadBytes':self.reader.read_bytes,'controlReadLimitBytes':READ_LIMIT,",
+      "count": 1
+    }
+  ],
+  "ruleCount": 9,
+  "occurrenceCount": 9,
+  "wholeForwardReproducesSuccessor": true,
+  "wholeReverseReproducesPredecessor": true,
+  "scope": "Reader-owned descriptor custody, three opened caller scopes and GNU6Observation cleanup/reporting only. Every other byte is retained by the exact whole inverse.",
+  "preservedExact": {
+    "GNU_LOADER": {
+      "rawSourceLine": {
+        "gitBlob": "757435753901c7f540ae3d4eac20527d6de1a14f",
+        "bytes": 1369,
+        "sha256": "27dfdf038ff60f058c50a93da15cc7c9de3f427901ae9f2844479298ddfb64eb"
+      },
+      "equal": true
+    },
+    "sourcePinsLine": {
+      "pin": {
+        "gitBlob": "5f91d4e1a22bcf84cf64d4e8b828d0fb3cbcb960",
+        "bytes": 1493,
+        "sha256": "10c978e006a3ea255cb44c0125e2afddadef379609d8f5309b151bcf3662416e"
+      },
+      "equal": true
+    },
+    "READ_LIMIT": 67108864,
+    "wholeFixedCurrentDefinitions": {
+      "topLevel": {
+        "unchanged": [
+          {
+            "name": "require",
+            "pin": {
+              "gitBlob": "457d7380055660275a2a5db4c465f93c94752276",
+              "bytes": 108,
+              "sha256": "284ad7f9d32f42d183cd56977e43d321c18a2647251bbb154cde89a950a58a93"
+            }
+          },
+          {
+            "name": "canonical",
+            "pin": {
+              "gitBlob": "e741058d7627d488673c04fd87513d740b7251a8",
+              "bytes": 160,
+              "sha256": "ea2ab04a2cc20aa2416d1fc41ae625b1c864beb075bd0df217d9e0ddc82cbe26"
+            }
+          },
+          {
+            "name": "digest",
+            "pin": {
+              "gitBlob": "982b0e5d14965aac50589db6328326b812b77d1e",
+              "bytes": 75,
+              "sha256": "a7d211785f19198a3e2b300d840216af606dc4660c5b6eccc1cf05cf54813050"
+            }
+          },
+          {
+            "name": "full11",
+            "pin": {
+              "gitBlob": "605027f59f7be6095924aef680462551621cc178",
+              "bytes": 230,
+              "sha256": "4cfb3c2d69af1dc717857a3886c5fddbe80e2d0c3e1c598c224ba732b6cfe08a"
+            }
+          },
+          {
+            "name": "metadata_shape",
+            "pin": {
+              "gitBlob": "f9a16e259da2921ba66c0edb008b74c2e8654d41",
+              "bytes": 231,
+              "sha256": "deced16bf08b4548568891d33c57a760afe4a954fc35cde11f429d81bd4fec23"
+            }
+          },
+          {
+            "name": "unique",
+            "pin": {
+              "gitBlob": "763b7ec1e9439503cb642d596c0b5b5d6ce26dd3",
+              "bytes": 164,
+              "sha256": "ff2044798b7c906c6298e003b7ec776eb14c39c619ef7b449289e8a70c66c888"
+            }
+          },
+          {
+            "name": "parse",
+            "pin": {
+              "gitBlob": "925f2ae4ec96125513342a1f1958a4ac433b3e03",
+              "bytes": 256,
+              "sha256": "8ce900cb3cbc11cbaac52bd8bd4b45cee2da0883ce52f38743038af2e9e600f4"
+            }
+          },
+          {
+            "name": "original_envelope",
+            "pin": {
+              "gitBlob": "a1ba059c0345f29ce9a4cbc73d10ab959050116a",
+              "bytes": 527,
+              "sha256": "dec91e932fca7ec6f9122ad0256af365acdd3f08900fc08a7d783b2ad38e33be"
+            }
+          },
+          {
+            "name": "record",
+            "pin": {
+              "gitBlob": "f0aa78139874900a59b83c2d8175bde01729b65e",
+              "bytes": 360,
+              "sha256": "91ef19371c4a23484203f9fabb1718b4fdda1a6873a30800a9a9c6038430f39f"
+            }
+          },
+          {
+            "name": "pin3",
+            "pin": {
+              "gitBlob": "bfebf693f6e72e70c1b23b8119111e9f39052d6e",
+              "bytes": 578,
+              "sha256": "792d010e209888a163df4b75bf06af8e0ff9f2b2501212132685e3b540576fd7"
+            }
+          },
+          {
+            "name": "only_pin",
+            "pin": {
+              "gitBlob": "b3a0b945d0edff3a2e0baab5e31e398c58405df7",
+              "bytes": 86,
+              "sha256": "afaf59667ab88fd80420e8db10d52b2356930005e3934a42d209a45997d92679"
+            }
+          },
+          {
+            "name": "git_hash",
+            "pin": {
+              "gitBlob": "04dfe125655e214b622db025aff743e0a70a71ff",
+              "bytes": 98,
+              "sha256": "ff0b3e59a04ff771f9cc2e1da5fd81901152ff001ee6090a9aee0c47fc506e9d"
+            }
+          },
+          {
+            "name": "load_library",
+            "pin": {
+              "gitBlob": "3bc75fb0f7625c2c47ab7892f29c2641cd1678ec",
+              "bytes": 200,
+              "sha256": "1bb5fb22e43089e309e1eec3dc37be9c961f3436a3b493c6dff55477f7b0d41d"
+            }
+          },
+          {
+            "name": "inflate",
+            "pin": {
+              "gitBlob": "2829aa2469aabfc994b7516e1448bb9db7e38260",
+              "bytes": 885,
+              "sha256": "f60ac250521522a40c6f8a660066407588398781ad15a3bb30dab0763fdf2ade"
+            }
+          },
+          {
+            "name": "background",
+            "pin": {
+              "gitBlob": "a5e73b8d05ebf12a05cc55f325fda6084f02b43c",
+              "bytes": 1180,
+              "sha256": "66478bbbd43003805214b6c8662d8caf0507dc809aa3309b1e2314201f68e491"
+            }
+          },
+          {
+            "name": "normal_f9",
+            "pin": {
+              "gitBlob": "6bde171c6d5a42056af8229c70543eaaedd146a7",
+              "bytes": 610,
+              "sha256": "52bf42743b2f757db12ecaacd673911add33a1fd312aef6c199cdf987a2b085d"
+            }
+          },
+          {
+            "name": "reparse_retained_dry_run",
+            "pin": {
+              "gitBlob": "670e7dbfdb6704e667d6d5dd025d66b7095c0bcc",
+              "bytes": 2542,
+              "sha256": "23cad5c1901a8c20e98ca2e12f7b5aece9d13440b0b2ba9f4807de54275672d9"
+            }
+          },
+          {
+            "name": "qualify_observation",
+            "pin": {
+              "gitBlob": "39c7a6424a1d8deb27a897abf9e81dfaf2451d8e",
+              "bytes": 9083,
+              "sha256": "4e820315240009a8c8564d01c5c168d9a54d2f984d39839cc7de0cdd77577c41"
+            }
+          },
+          {
+            "name": "owned_directories",
+            "pin": {
+              "gitBlob": "171a3b6a987eb35460624f7cdc7299216859ae50",
+              "bytes": 760,
+              "sha256": "f827b7665d8ece102ce46d9c8d987007514c223465506f91919dd5521aa15be7"
+            }
+          },
+          {
+            "name": "received_context",
+            "pin": {
+              "gitBlob": "ca922829b8618478b951fcf767585a765f035856",
+              "bytes": 7795,
+              "sha256": "f50b12007e07ee3fa7ffd98ba2006981c5f274332c511e874d18cdd3d27a930a"
+            }
+          },
+          {
+            "name": "_qualify_gnu6",
+            "pin": {
+              "gitBlob": "3507f4e99b973bd2511f01cd92b501786e5abaee",
+              "bytes": 7802,
+              "sha256": "0bf117689a0144ced36a43b0ccc3919b07de4faf984223547ebe6e6d906c988b"
+            }
+          }
+        ],
+        "changed": [
+          "audit_gnu"
+        ]
+      },
+      "Reader": {
+        "unchanged": [
+          "fixed"
+        ],
+        "changed": [
+          "__init__",
+          "tick",
+          "opened",
+          "meta",
+          "read",
+          "audit"
+        ],
+        "added": [
+          "_error",
+          "_restore_mask",
+          "_acquire",
+          "release",
+          "_mark",
+          "_cleanup_since",
+          "_finish_scope",
+          "custody",
+          "close"
+        ],
+        "current": [
+          {
+            "name": "__init__",
+            "pin": {
+              "gitBlob": "be2d083ec77bc3d247664130e4092f0c92dcc463",
+              "bytes": 386,
+              "sha256": "bdd815d6031554cc7805139a0e6250af4d904bbe9ea8fa73ff9198cc0b0cd8f7"
+            }
+          },
+          {
+            "name": "tick",
+            "pin": {
+              "gitBlob": "50de883b585ebd4a97a9f6c814cf2e0f162585aa",
+              "bytes": 420,
+              "sha256": "64b9d7fd54859641e481dfa66ecad8b3317e971a147e1c689cd586d490c9d8e8"
+            }
+          },
+          {
+            "name": "_error",
+            "pin": {
+              "gitBlob": "a4c44a008d690a1fbe8860bdfdcbdfeabe78596f",
+              "bytes": 331,
+              "sha256": "46f443887a5a95757f1c53d2f9b90def24aee8f74e52127c1949b763d8f7bc23"
+            }
+          },
+          {
+            "name": "_restore_mask",
+            "pin": {
+              "gitBlob": "c22bfbc9d66f85e308b8ede0d0661085aa29530c",
+              "bytes": 229,
+              "sha256": "f55841799eaa7659e9ecff4516754ce6b2f07e1daa2bb3a9cd919dc9d0002436"
+            }
+          },
+          {
+            "name": "_acquire",
+            "pin": {
+              "gitBlob": "9f5daf90c1eba16d09d75febfa443be5c04daee9",
+              "bytes": 1134,
+              "sha256": "20c329f8292fa7891cd59e631958053f22f30bf4735af87d880f9cb44aed52fa"
+            }
+          },
+          {
+            "name": "release",
+            "pin": {
+              "gitBlob": "f388babca25145b77a6c68f98f61e3eaccfaed1d",
+              "bytes": 881,
+              "sha256": "0bced0e7214c4e59315c182a5d2a4327e86c226df4106ff503d5443e8ca6e62d"
+            }
+          },
+          {
+            "name": "_mark",
+            "pin": {
+              "gitBlob": "e867a2abb3630fdf643b6aa1b16bbb365c6909dd",
+              "bytes": 64,
+              "sha256": "55e60c67d7be403a8dd94211a77931b13e7d9ecf61a75082cc342720b77b87ca"
+            }
+          },
+          {
+            "name": "_cleanup_since",
+            "pin": {
+              "gitBlob": "ec8103c6c91b983f8d40d353e3e21f70aa5368d3",
+              "bytes": 1114,
+              "sha256": "db3a9455f060481736276615cd06dd4af2cdb14d08089391526308fca23fffbf"
+            }
+          },
+          {
+            "name": "_finish_scope",
+            "pin": {
+              "gitBlob": "ebb3865769d7476cc938cfee077271cf79ef0c62",
+              "bytes": 368,
+              "sha256": "15bf3af80c474eab3724b76b409b6e3e8a71c514df373b0da481879a24f91c4b"
+            }
+          },
+          {
+            "name": "custody",
+            "pin": {
+              "gitBlob": "0cf5342eec6516c19c3e192872f92a95a76db09e",
+              "bytes": 803,
+              "sha256": "21fba2c3b5cd9619eb6b77e5b7b4c1d872c7e09dbaa1bbc3c79332b8774086cf"
+            }
+          },
+          {
+            "name": "close",
+            "pin": {
+              "gitBlob": "f890fdb41a2144a8478556e8d348576b07ef67f1",
+              "bytes": 194,
+              "sha256": "074b06b7a65f1c4046237e0fd99bf961989a05479286d3d86b239993a31e0c27"
+            }
+          },
+          {
+            "name": "opened",
+            "pin": {
+              "gitBlob": "beaabfd6a86d64ad486390592f6f3d340296b97e",
+              "bytes": 1199,
+              "sha256": "9a0dccd035732e3853d72278e428d71cb42de75dcd40cdbcbf0ccb2df32717d3"
+            }
+          },
+          {
+            "name": "meta",
+            "pin": {
+              "gitBlob": "4d25ca7231009da557dd384f5b38b31e4c0bcce5",
+              "bytes": 454,
+              "sha256": "d125f85be8be078e629dc2ec6f9dc6a828b834fee323515d0cca75e7b817d026"
+            }
+          },
+          {
+            "name": "read",
+            "pin": {
+              "gitBlob": "008bd0a64959b53df0e298e0fb7d60212263be62",
+              "bytes": 2031,
+              "sha256": "ed60e39ff496f9be0d6ecaf3bda5da4314d0d3a2694c241b31e7efea611098f1"
+            }
+          },
+          {
+            "name": "fixed",
+            "pin": {
+              "gitBlob": "aace1942ed6926c51fc2e2addf67e759e8f813fb",
+              "bytes": 266,
+              "sha256": "3ce4b95558fa4f593dd0859a17c57835af545c15edc632bb043b1ef1ae3c1ec4"
+            }
+          },
+          {
+            "name": "audit",
+            "pin": {
+              "gitBlob": "060ad49faceef0545343985d2bea5ff01d5022b0",
+              "bytes": 555,
+              "sha256": "66311f0b0cf2e9745250f3df72bc426cb487cedd85dc1e58dd11a95d0c116d82"
+            }
+          }
+        ]
+      },
+      "GNU6Observation": {
+        "unchanged": [
+          "_audit_inputs",
+          "input_pins",
+          "observation",
+          "packet",
+          "files",
+          "input_ledger",
+          "current_transition",
+          "qualified_original",
+          "needs_after"
+        ],
+        "changed": [
+          "__init__",
+          "verify_before",
+          "verify_after",
+          "audit_controls",
+          "summary"
+        ],
+        "added": [
+          "_failure_cleanup",
+          "close"
+        ],
+        "current": [
+          {
+            "name": "__init__",
+            "pin": {
+              "gitBlob": "60c750732b2e25070778b04a503a1a3ecbedf582",
+              "bytes": 706,
+              "sha256": "3057bf7d57234cadaadc527a8c3bad60ad6561a1428621af66a06effd1e0fc1d"
+            }
+          },
+          {
+            "name": "_failure_cleanup",
+            "pin": {
+              "gitBlob": "1904739279cddbf3d176d90374423f03914591dc",
+              "bytes": 403,
+              "sha256": "55172e16f7fc9ac6b003dce3b409fab924d4ce9b0dd0d771a29878de84243b78"
+            }
+          },
+          {
+            "name": "_audit_inputs",
+            "pin": {
+              "gitBlob": "81c57096915959a85522142cdeffadc7f7211915",
+              "bytes": 431,
+              "sha256": "ea05fc9d216e6436c01b165d7496d76c28c7569eb28455712933a9897c843842"
+            }
+          },
+          {
+            "name": "input_pins",
+            "pin": {
+              "gitBlob": "d6f70ffb88fd95520284ee3960a04124dfd7b365",
+              "bytes": 73,
+              "sha256": "bea3f3d7d00ee6cca17f458c3e05f66d97e89892d35b9662e36d5df6d790aef1"
+            }
+          },
+          {
+            "name": "observation",
+            "pin": {
+              "gitBlob": "ec3151bc55384f123b50be7f55655b23af27c831",
+              "bytes": 69,
+              "sha256": "0f39eba17b9d7beed24538df61784ecd373f9eb9e72011d4148e1e547c0bc3a5"
+            }
+          },
+          {
+            "name": "packet",
+            "pin": {
+              "gitBlob": "f19ebf0769e5b8d593fc7462808cafc221e703e2",
+              "bytes": 65,
+              "sha256": "66cbd55501ea92fb72a28be0d4c012bf88cb86bf5f36e1c9e6f0c01c2a2dc4e9"
+            }
+          },
+          {
+            "name": "files",
+            "pin": {
+              "gitBlob": "b4f91f3cb3fa97c157d28f00e60ee1fdc2ea8fb2",
+              "bytes": 110,
+              "sha256": "2713fe01b5581d2ae97bf0aff95848b088e2263140cb8feb8307d4e4b976ea9c"
+            }
+          },
+          {
+            "name": "input_ledger",
+            "pin": {
+              "gitBlob": "583fa8526e09097789283ac61083d27d2307f303",
+              "bytes": 85,
+              "sha256": "329ff3037d21cf7b38e952e7303f3b7601607a10c3aa18ce72c81394743e707d"
+            }
+          },
+          {
+            "name": "current_transition",
+            "pin": {
+              "gitBlob": "438a98155ba267f0ebd2f7aff896edab23bb8a36",
+              "bytes": 100,
+              "sha256": "9c8f843527d0222626e77100beafde8c93557a84434389292862c8716fa134aa"
+            }
+          },
+          {
+            "name": "qualified_original",
+            "pin": {
+              "gitBlob": "8b79bf7968ad13af7295440847f97eaf68f69054",
+              "bytes": 80,
+              "sha256": "6877e66b1f532af954179ef6f8e0fda607577f719d15240c7738096ad6d538d6"
+            }
+          },
+          {
+            "name": "needs_after",
+            "pin": {
+              "gitBlob": "0ca6e25951c68c05d78337c9512661ab438d5dcc",
+              "bytes": 55,
+              "sha256": "534471fbe3e50767dbd3c4d71c2fe053b353701d2fdd7e20845384380f719908"
+            }
+          },
+          {
+            "name": "verify_before",
+            "pin": {
+              "gitBlob": "d0bd3ba7adc46c1837daa2989bf9753076a35f1b",
+              "bytes": 551,
+              "sha256": "4b43df2f04a74f9e62c5e7c3ecc64f8c30baea0c93d234079fb7eca0024035ab"
+            }
+          },
+          {
+            "name": "verify_after",
+            "pin": {
+              "gitBlob": "25864a20d37b3191940c91b61ea5b09d3ccf7607",
+              "bytes": 735,
+              "sha256": "f6e761899114622438204946e41542713e1b45653c39fbfee2021c7887dcf4fb"
+            }
+          },
+          {
+            "name": "audit_controls",
+            "pin": {
+              "gitBlob": "0b75745d16862bdb3b58707db221b604a2d6722f",
+              "bytes": 180,
+              "sha256": "01794715d1626ba5e2eead24d594b1ae5e0e2987252a5bf4504818d64bf3381c"
+            }
+          },
+          {
+            "name": "close",
+            "pin": {
+              "gitBlob": "dd8e584c8a2497663f9d11a751fb6e943f0aa7ee",
+              "bytes": 646,
+              "sha256": "ed2da86e765c6f199fe5699df7b194dcdb3a8a70f0039409ff35420144f6ea68"
+            }
+          },
+          {
+            "name": "summary",
+            "pin": {
+              "gitBlob": "e078166fcfe1af2600d3b7091d4c06d5e78ec9a5",
+              "bytes": 1084,
+              "sha256": "571a926f0e5c8ce0872b01297fd9d7269e635eeab3f8525b4704226c8e3837a9"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "separateInheritedBoundary": "The loaded original core.Inputs.resolve_open, _recorded_directory, audit and audit_preload_control retain their own raw descriptor operations. This correction does not silently substitute those source bodies, and Reader custody claims explicitly exclude them."
+}

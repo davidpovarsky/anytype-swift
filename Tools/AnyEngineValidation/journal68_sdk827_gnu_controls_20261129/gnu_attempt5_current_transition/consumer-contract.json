@@ -1,0 +1,483 @@
+{
+  "schema": "pinkha-gnu5-portable-success-consumer-contract-v1",
+  "status": "SOURCE_ONLY_SUCCESSFUL_GNU5_ORIGINAL_ABSENT",
+  "source": {
+    "gitBlob": "668dd3c9423042b995710378c418afc0d50c9395",
+    "bytes": 54139,
+    "sha256": "4583aec5479a51d5f5409931b7f1d0fe3856786af99d2aade1d109a623ceffee"
+  },
+  "derivation": {
+    "bytes": 87003,
+    "sha256": "ee7eaebb2871d9482a7274d3b0985e9ff064c63548a1a59b6963d0837bec9ceb",
+    "gitBlob": "706bd82bd93d686abb0a33a2df5eccace2371cb6"
+  },
+  "controlContract": {
+    "gitBlob": "93808ed4ff7bb2c52d1b868a4af6ca5d14a2e85f",
+    "bytes": 29278,
+    "sha256": "a9b177402bf6d3d770eff633bae8792e06584e25c50de914ccb45f24751bce73"
+  },
+  "donor": {
+    "historicalPrerequisite": {
+      "gitBlob": "7df555744c2ece6aec113d7d7b6e5945d64d11c9",
+      "bytes": 55639,
+      "sha256": "8778a270f2ba046a344b3ec4bd2b3fef1af6e669efb399cde10904293f73bd3a"
+    },
+    "currentParent": {
+      "gitBlob": "15c868129812ccd13127cd48c6a4dca16eb965d6",
+      "bytes": 63081,
+      "sha256": "1149330b57bc436be3c51bcd136f48d05b976143d031ec8d32e6dec5fd7b741c"
+    },
+    "currentSupervisor": {
+      "gitBlob": "4200bb4954ee75b8b61583014bbeec09da90a2bd",
+      "bytes": 87914,
+      "sha256": "12bedcbac7dcfaf122aa03943c46fd6a3b8b88ca785d8acd170aeed64a368df9"
+    },
+    "currentCore": {
+      "gitBlob": "4af4a30eb1f1c915362c42ec07ebd9976f2f43d5",
+      "bytes": 90030,
+      "sha256": "49d224d2dad61d603648dc200d7e1e1ed123920e1e7ffbc88455a05750f00a05"
+    }
+  },
+  "reuse": {
+    "unchangedCompleteBlocks": 17,
+    "adaptedWholeFunctions": 4,
+    "exactContextRules": 17,
+    "exactContextOccurrences": 17,
+    "unchangedBlocks": [
+      "require",
+      "canonical",
+      "digest",
+      "full11",
+      "metadata_shape",
+      "unique",
+      "parse",
+      "original_envelope",
+      "record",
+      "pin3",
+      "only_pin",
+      "git_hash",
+      "load_library",
+      "inflate",
+      "background",
+      "normal_f9",
+      "Reader"
+    ],
+    "adaptations": {
+      "audit_gnu": "Exact current parent audit_observed_inputs body with Reader callbacks and explicit retained/input-ledger arguments.",
+      "reparse_retained_dry_run": "Exact current parent received dry-run reparse body with explicit retained/supervisor arguments.",
+      "qualify_observation": "Exact current parent v2 observation/terminal/vector qualification with explicit original artifacts; replace current process probes only with original leader/request/sample joins already used in historical7df.",
+      "_qualify_gnu5": "Historical whole original-job/artifact join extended to six fixed controls, current capsules, v2 schemas and current parent qualifiers."
+    },
+    "newCode": [
+      "owned_directories",
+      "received_context",
+      "GNU5Observation"
+    ],
+    "wholeSourcesParsedOrImported": false
+  },
+  "publicAPI": {
+    "constructor": "GNU5Observation(inputs, checkpoint)",
+    "inputs": {
+      "closedKeys": [
+        "originalJob",
+        "expectedJob",
+        "terminalCandidate",
+        "observation"
+      ],
+      "originalJob": {
+        "shape": "{path,bytes,sha256}",
+        "path": "Caller-supplied exact absolute private original notifications_get-envelope file; maximum65,536 bytes. Caller owns custody and the correctness of the independently supplied pin.",
+        "metadata": "0600 root-owned regular nlink1; full11 before/open/after/named, O_NOFOLLOW/O_NOATIME, whole SHA256."
+      },
+      "expectedJob": {
+        "closedKeys": [
+          "id",
+          "timeoutSeconds"
+        ],
+        "id": "Required independently supplied actual job_[0-9a-f]+ identifier; no future ID is guessed.",
+        "timeoutSeconds": 90
+      },
+      "terminalCandidate": {
+        "shape": "{path,bytes,sha256}",
+        "path": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-attempt5/terminal-candidate.json",
+        "maximumBytes": 8388608
+      },
+      "observation": {
+        "shape": "{path,bytes,sha256}",
+        "path": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-attempt5/gnu-observation.json.gz",
+        "maximumBytes": 4194304
+      }
+    },
+    "checkpoint": {
+      "signature": "checkpoint() -> None, or raises",
+      "obligation": "Caller provides one finite deadline, memory/FD/resource admission and lifecycle. This library never extends the checkpoint or installs a new timer."
+    },
+    "ownedCopyProperties": {
+      "files": "dict mapping exact physical path to the complete qualified input row",
+      "input_ledger": "complete v4 finite input ledger",
+      "observation": "complete v2 historical received observation including literal retained19 and fresh34 rows",
+      "packet": "exact unchanged shared GNU23 command/source packet",
+      "qualified_original": "original-job/whole-artifact qualification and initial current metadata audit",
+      "current_transition": "separate explicit current-observation qualification",
+      "input_pins": "all physical control pins with complete metadata11",
+      "needs_after": "boolean current pair state"
+    },
+    "methods": {
+      "verify_before": "Exactly once before later caller work. Current owned directory owners, two complete file/namespace/symlink/alias/preload metadata passes, then whole immutable-control hash/full11 audit. Returns an owned copy; failure is sticky.",
+      "verify_after": "Required after the before-pass, including when caller work failed. Attempts metadata and control audits under the same checkpoint; no process, replay or writes. Returns an owned copy on success; failure remains unqualified.",
+      "audit_controls": "Optional bounded immutable-control revalidation using the same cumulative64MiB control-read cap; failure is sticky.",
+      "summary": "Owned copy with qualified-original provenance, exact paired before/after state, counters and explicit runtimeOrTestAcceptance=false."
+    }
+  },
+  "actualResultRequirements": {
+    "provider": "Exact original {ok,job} notifications_get envelope from script_run@host_299cf75f6b338ecd",
+    "status": "succeeded",
+    "exitCode": 0,
+    "error": null,
+    "outputTruncated": false,
+    "timeoutSeconds": 90,
+    "soleCanonicalOwnerStdout": true,
+    "original19": {
+      "count": 19,
+      "statusOfOriginalOwner": "failed",
+      "exitCodeOfOriginalOwner": 1,
+      "reexecuted": false,
+      "rewritten": false,
+      "oldPIDProbed": false,
+      "wholeOriginalCapsule": {
+        "gitBlob": "56eca29b0cacbbfb490ca477eaa597439211d696",
+        "bytes": 205280,
+        "sha256": "baf551078c91df350acc807e89dbc641334725c8976fee33b81106213731c263"
+      }
+    },
+    "new34": {
+      "count": 34,
+      "normalDirectCompletion": true,
+      "directReaped": true,
+      "allPipeEOF": true,
+      "forcedCleanup": false,
+      "signals": [],
+      "cleanupErrors": [],
+      "maximumPerActionSeconds": 5
+    },
+    "commandFamilies": {
+      "gccMetadataAndDryRuns": 15,
+      "targetBoundRetainedLoaderLists": 5,
+      "dependencyPreprocessor": 33,
+      "totalHistoricalPlusFresh": 53
+    },
+    "originalF9": {
+      "oneNormalOwnedGroup": true,
+      "startedResultLogWholeJoined": true,
+      "positiveAbsence": true,
+      "noForcedCleanup": true,
+      "noSignals": true,
+      "noCleanupErrors": true
+    },
+    "exactSixSources": [
+      {
+        "name": "gnu_seam.py",
+        "bytes": 63081,
+        "sha256": "1149330b57bc436be3c51bcd136f48d05b976143d031ec8d32e6dec5fd7b741c",
+        "gitBlob": "15c868129812ccd13127cd48c6a4dca16eb965d6",
+        "mode": 384
+      },
+      {
+        "name": "gnu_boundary_probe.py",
+        "bytes": 87914,
+        "sha256": "12bedcbac7dcfaf122aa03943c46fd6a3b8b88ca785d8acd170aeed64a368df9",
+        "gitBlob": "4200bb4954ee75b8b61583014bbeec09da90a2bd",
+        "mode": 384
+      },
+      {
+        "name": "gnu_inputs.py",
+        "bytes": 90030,
+        "sha256": "49d224d2dad61d603648dc200d7e1e1ed123920e1e7ffbc88455a05750f00a05",
+        "gitBlob": "4af4a30eb1f1c915362c42ec07ebd9976f2f43d5",
+        "mode": 384
+      },
+      {
+        "name": "gnu-packet.json",
+        "bytes": 152926,
+        "sha256": "263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1",
+        "gitBlob": "3ae427536cdb2de7d72bde27047cfb2973c958e3",
+        "mode": 384
+      },
+      {
+        "name": "gnu-retained-attempt3.json",
+        "bytes": 205280,
+        "sha256": "baf551078c91df350acc807e89dbc641334725c8976fee33b81106213731c263",
+        "gitBlob": "56eca29b0cacbbfb490ca477eaa597439211d696",
+        "mode": 384
+      },
+      {
+        "name": "gnu-current-transition.json",
+        "bytes": 125470,
+        "sha256": "51c9b7f46f2cfc55f76fcec398de314108c91ca2a377788317f414f5b1e6b328",
+        "gitBlob": "c34d8aab3ec458de3afcfb86c93d55fba1221d57",
+        "mode": 384
+      }
+    ],
+    "artifacts": [
+      "request.json",
+      "boundary-ready.json",
+      "commands/gnu-metadata/original.log",
+      "commands/gnu-metadata/started.json",
+      "commands/gnu-metadata/result.json",
+      "gnu-observation.json.gz"
+    ],
+    "allArtifactWholeHashesAndFull11": true,
+    "independentCandidateAndObservationPinsRequired": true,
+    "completeGzip": {
+      "maxCompressedBytes": 4194304,
+      "maxRawBytes": 4194304,
+      "oneMember": true,
+      "wholeSHA256": true,
+      "CRC32": true,
+      "ISIZE": true,
+      "canonicalLF": true
+    },
+    "candidateProvisionalUntilOriginalJobAndFinalStream": true,
+    "schemas": {
+      "ownerStdout": "pinkha-journal68-gnu-owner-continuation-qualified-stdout-v2",
+      "candidate": "pinkha-journal68-gnu-owner-continuation-candidate-v2",
+      "request": "pinkha-journal68-gnu-continuation-boundary-request-v2",
+      "observation": "pinkha-journal68-gnu-continuation-observation-v2",
+      "supervisorTerminal": "pinkha-journal68-gnu-supervisor-continuation-terminal-v2",
+      "inputLedger": "pinkha-journal68-gnu-finite-public-inputs-v4"
+    }
+  },
+  "currentInputRequirements": {
+    "capsule": {
+      "gitBlob": "c34d8aab3ec458de3afcfb86c93d55fba1221d57",
+      "bytes": 125470,
+      "sha256": "51c9b7f46f2cfc55f76fcec398de314108c91ca2a377788317f414f5b1e6b328"
+    },
+    "original50FilesAnd23DirectoriesAnd16LinksAnd77Aliases": true,
+    "onlyExplicitTransitions": {
+      "namespaces": [
+        {
+          "path": "/etc",
+          "indices": [
+            8,
+            9,
+            10
+          ],
+          "values": [
+            "2049",
+            "38",
+            "16877",
+            "0",
+            "0",
+            "132",
+            "12288",
+            "24",
+            "1795956272870669761",
+            "1795955311563043295",
+            "1795955311563043295"
+          ]
+        },
+        {
+          "path": "/mnt",
+          "indices": [
+            8
+          ],
+          "values": [
+            "2049",
+            "1668",
+            "16877",
+            "0",
+            "0",
+            "3",
+            "4096",
+            "8",
+            "1795958765418413264",
+            "1795381952609938289",
+            "1795381952609938289"
+          ]
+        },
+        {
+          "path": "/usr/lib",
+          "indices": [
+            8
+          ],
+          "values": [
+            "2049",
+            "4177",
+            "16877",
+            "0",
+            "0",
+            "88",
+            "4096",
+            "8",
+            "1795959236536204806",
+            "1795587855035194678",
+            "1795587855035194678"
+          ]
+        },
+        {
+          "path": "/usr/lib/aarch64-linux-gnu",
+          "indices": [
+            8
+          ],
+          "values": [
+            "2049",
+            "4852",
+            "16877",
+            "0",
+            "0",
+            "61",
+            "69632",
+            "144",
+            "1795959236535204800",
+            "1795761490787918986",
+            "1795761490787918986"
+          ]
+        }
+      ],
+      "symlinks": [
+        {
+          "path": "/usr/lib/aarch64-linux-gnu/libisl.so.23",
+          "indices": [
+            8
+          ],
+          "values": [
+            "2049",
+            "102269",
+            "41471",
+            "0",
+            "0",
+            "1",
+            "16",
+            "0",
+            "1795961075918079713",
+            "1727872850000000000",
+            "1795391110372926177"
+          ]
+        },
+        {
+          "path": "/usr/lib/aarch64-linux-gnu/libmpc.so.3",
+          "indices": [
+            8
+          ],
+          "values": [
+            "2049",
+            "102275",
+            "41471",
+            "0",
+            "0",
+            "1",
+            "15",
+            "0",
+            "1795961338342630564",
+            "1727872851000000000",
+            "1795391110466926732"
+          ]
+        },
+        {
+          "path": "/usr/lib/aarch64-linux-gnu/libresolv.so",
+          "indices": [
+            8
+          ],
+          "values": [
+            "2049",
+            "102258",
+            "41471",
+            "0",
+            "0",
+            "1",
+            "14",
+            "0",
+            "1795961338342630564",
+            "1793899106000000000",
+            "1795391110165924956"
+          ]
+        }
+      ],
+      "files": [
+        {
+          "path": "/usr/lib/aarch64-linux-gnu/libpthread.a",
+          "indices": [
+            8
+          ],
+          "values": [
+            "2049",
+            "102242",
+            "33188",
+            "0",
+            "0",
+            "1",
+            "8",
+            "8",
+            "1795959236624205326",
+            "1793899106000000000",
+            "1795391110165924956"
+          ]
+        }
+      ]
+    },
+    "wholeCurrent50AndFutureNewFilesMetadataExact": true,
+    "currentPreloadNamedAbsenceRequired": true,
+    "currentPreloadDoesNotProveHistoricalConfiguration": true,
+    "wholePublicFilePayloadRehash": false,
+    "ELFRangeReads": false,
+    "namespaceEnumeration": false,
+    "newPathsDiscovered": false,
+    "oldPIDProbe": false,
+    "countsBeforeFreshGNUReads": {
+      "original": 62996828,
+      "currentTransition": 50828,
+      "total": 63047656
+    },
+    "totalGNUReadCapUnchanged": 234881024
+  },
+  "ownership": {
+    "fixedPrep": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation5",
+    "fixedOutput": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-attempt5",
+    "fixedTemporary": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-attempt5/temporary",
+    "actualOwners": "Required complete five-field owners from genuinely successful originals, freshly matched root device2049/private0700/uid0/gid0/inode. No current unknown inode is guessed.",
+    "sourceControlsAndArtifacts": "Whole byte/hash/private0600/full11 controls are registered and revalidated; historical/public input byte witnesses are revalidated by current full11 and names only.",
+    "noMutableReturnedProofRows": true,
+    "rawNanoseconds": "Parsed by Python integer/string logic only; original bytes preserved. JS publication never roundtrips nanosecond originals through numbers."
+  },
+  "limits": {
+    "totalControlBytesRead": 67108864,
+    "maximumRegisteredControls": 256,
+    "maximumPhysicalPathComponents": 64,
+    "readChunkBytes": 65536,
+    "maximumGenericControlBytes": 8388608,
+    "inheritedInputFileLimit": 1175,
+    "inheritedNamespaceLimit": 1024,
+    "inheritedLinkLimit": 1024,
+    "inheritedAliasLimit": 4096,
+    "constructorAndEachPairHook": "Two current metadata passes in audit_gnu; constructor additionally performs the exact inherited core restore/audit of the original50. This is metadata-only, not GNU stage replay.",
+    "importTimeIO": false,
+    "children": 0,
+    "writes": 0,
+    "GNUActionsExecuted": 0,
+    "sourceCachePayloadReplayed": 0
+  },
+  "returns": {
+    "originalQualificationSchema": "pinkha-gnu5-original-result-qualification-v1",
+    "originalQualificationStatus": "ORIGINAL_GNU5_RESULT_QUALIFIED_NOT_BUILD_OR_TEST_ACCEPTANCE",
+    "summarySchema": "pinkha-gnu5-qualified-observation-reuse-v1",
+    "pairedStatus": "PAIRED_CURRENT_GNU5_METADATA_COMPLETE_NOT_RUNTIME_ACCEPTANCE",
+    "otherStatus": "UNQUALIFIED_CURRENT_REUSE",
+    "fieldsWithContext": "controlReadBytes counts actual private proof/control reads. sourceAndCachePayloadBytesRead=0 refers only to selected project/public input and cache payload; it does not exclude the explicitly counted control-source reads."
+  },
+  "consumerObligations": [
+    "Pin and whole-read this exact consumer source and all outer runtime controls; this library does not audit its own physical source file.",
+    "Preserve the original provider envelope whole and independently supply the exact actual job ID, candidate and gzip pins. No provisional status or separate Root note substitutes for the original successful job.",
+    "Use verify_before and the required verify_after within the caller's existing deadline/resource policy; final caller acceptance must require one successful completed pair and failed=false.",
+    "Use the returned owned copies to derive the caller's exact declared inputs only. The shared23 source packet covers net/runtime-cgo; os/user's two extra Cgo sources remain a separate actual dependency obligation.",
+    "This source grants no compiler, linker, cache, journal68, native56 or behavioral acceptance and no authority to run or retry GNU."
+  ],
+  "historicalState": {
+    "sevenDF555": "PRESERVED; its GNU1 path/schema implementation remains incompatible with GNU5v2.",
+    "latestActualGNU5": "INSTALLER_REFUSED_CAPACITY_BEFORE_SOURCE_ADMISSION; preparation5 absent and no34 action dispatched.",
+    "installerRefusalOriginalTool": "f6156604bc0e65cbe48ab5713dcb1bf73b0a8a7f",
+    "finalSuccessfulCurrentObserver": "a33cbcec4bf1854175920c47654ea783a14b4ebd",
+    "sourcePeerStatus": "PENDING_DISTINCT_CONSUMER_PEER"
+  },
+  "scope": "Source-only shared v2 consumer. No actual consumer invocation or successful GNU5 result exists at this freeze."
+}

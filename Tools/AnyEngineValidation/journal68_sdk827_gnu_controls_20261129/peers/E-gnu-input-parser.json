@@ -1,0 +1,163 @@
+{
+  "schema": "pinkha-gnu-finite-inputs-E-source-peer-v1",
+  "reviewer": "E /root/cutover",
+  "status": "SOURCE_CLEAR_IN_FINITE_LIBRARY_AND_PARSER_SCOPE_NOT_EXECUTED",
+  "repository": "davidpovarsky/anytype-swift",
+  "scope": {
+    "currentSource": {
+      "gitBlob": "5abcdf7471f3e4730ff3655c40985f7a0a05e61e",
+      "bytes": 34772,
+      "sha256": "14825ad338802500a19c477b387f3fa3886e62a5565912e60c51a38e5b2f857e"
+    },
+    "requestedOriginal": {
+      "gitBlob": "2cece7b7146934b1179bdba31648329c80ed693d",
+      "bytes": 33291,
+      "sha256": "1079761d23b975fcf63779a150bd86d97b98efa3e31c380f07bf7cc72f01e7c3"
+    },
+    "wholeLibraryRead": true,
+    "exactChangedBlocksIndependentlyRead": true,
+    "pythonParsed": false,
+    "pythonImported": false,
+    "hostRead": false,
+    "gnuExecution": false,
+    "compilerExecution": false,
+    "controllerLifecycleReviewed": false
+  },
+  "retainedSources": {
+    "initialDraft": {
+      "gitBlob": "e8b234f642883576fa9276bd61c42ecc801431f8",
+      "bytes": 28738,
+      "sha256": "80667fffd98beb86b69c0af2438e1e4cdf6324680fb4945b3f0eed6cb02895fb"
+    },
+    "originalSelfReviewInverse": {
+      "gitBlob": "9f6604df1d9c13a80ec728242f266649a934c003",
+      "bytes": 13103,
+      "sha256": "8980d8fa93f84d1b4a79c9ca056c4003cb4d098aae17e272663dfde600ce8b1d"
+    },
+    "firstReviewedSource": {
+      "gitBlob": "2cece7b7146934b1179bdba31648329c80ed693d",
+      "bytes": 33291,
+      "sha256": "1079761d23b975fcf63779a150bd86d97b98efa3e31c380f07bf7cc72f01e7c3"
+    },
+    "categoryCorrectedSource": {
+      "gitBlob": "218d4a75ad4fcce639c71779466bb1dabfb0faf4",
+      "bytes": 34102,
+      "sha256": "91d145220e7144c97a2aaa5263e44bd46996abdf249feea289ef3d5f76736c05"
+    },
+    "categoryCorrectionProof": {
+      "gitBlob": "a36300458a10e12555bd73f54e1fdc4a8c183444",
+      "bytes": 3914,
+      "sha256": "7b1e7dd7ec836a67c9a731f026b1ce7165f3164edb25edd328951ba690445fd3"
+    },
+    "currentSource": {
+      "gitBlob": "5abcdf7471f3e4730ff3655c40985f7a0a05e61e",
+      "bytes": 34772,
+      "sha256": "14825ad338802500a19c477b387f3fa3886e62a5565912e60c51a38e5b2f857e"
+    },
+    "totalReadCorrectionProof": {
+      "gitBlob": "f4c741c28dea4de1d9f9ff75b1e5c5b32e3795c0",
+      "bytes": 4080,
+      "sha256": "7e6f6cb4f5edd28f62dbde5c5b91a685fbf458f7cbb3aed7ff304352b9fd2c68"
+    }
+  },
+  "independentInverseChecks": [
+    {
+      "before": "e8b234f642883576fa9276bd61c42ecc801431f8",
+      "after": "2cece7b7146934b1179bdba31648329c80ed693d",
+      "proof": "9f6604df1d9c13a80ec728242f266649a934c003",
+      "rules": 9,
+      "occurrences": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "wholeForwardExact": true,
+      "wholeInverseExact": true
+    },
+    {
+      "before": "2cece7b7146934b1179bdba31648329c80ed693d",
+      "after": "218d4a75ad4fcce639c71779466bb1dabfb0faf4",
+      "proof": "a36300458a10e12555bd73f54e1fdc4a8c183444",
+      "rules": 3,
+      "occurrences": 3,
+      "wholeForwardExact": true,
+      "wholeInverseExact": true
+    },
+    {
+      "before": "218d4a75ad4fcce639c71779466bb1dabfb0faf4",
+      "after": "5abcdf7471f3e4730ff3655c40985f7a0a05e61e",
+      "proof": "f4c741c28dea4de1d9f9ff75b1e5c5b32e3795c0",
+      "rules": 12,
+      "occurrences": 12,
+      "wholeForwardExact": true,
+      "wholeInverseExact": true
+    }
+  ],
+  "findingsAndCorrections": [
+    {
+      "status": "CORRECTED_IN_CURRENT_SOURCE",
+      "before": "2cece7b7146934b1179bdba31648329c80ed693d",
+      "description": "Aggregate category count/bytes were checked only after the whole payload read or same-ledger ELF metadata upgrade. A seventeenth distinct1MiB header could be read before the16MiB header cap refused; a65th tool could be read before the64-tool cap refused. The independent total-read ceiling remained finite.",
+      "correction": "_reserve_role computes prospective unique canonical physical-path count/bytes before either new whole-payload or bounded ELF-upgrade reads. Existing same-category physical aliases add zero; _register_role retains before/after checks.",
+      "proof": "a36300458a10e12555bd73f54e1fdc4a8c183444",
+      "limitsExpanded": false
+    },
+    {
+      "status": "CORRECTED_IN_CURRENT_SOURCE",
+      "before": "218d4a75ad4fcce639c71779466bb1dabfb0faf4",
+      "description": "The global234881024-byte read ceiling was charged after read/pread returned, so a final syscall chunk could be consumed before refusing the crossing.",
+      "correction": "reserve_read validates every requested syscall length against remaining global allowance before os.read or os.pread, including EOF probes. Actual returned bytes are charged afterward. The callback is threaded through all five ELF range sites and both elf_metadata callsites.",
+      "proof": "f4c741c28dea4de1d9f9ff75b1e5c5b32e3795c0",
+      "limitsExpanded": false
+    }
+  ],
+  "sourceAndPathAdmission": {
+    "observedSourceCounts": {
+      "declaredSelectedSources": 23,
+      "declaredSelectedBytes": 44029
+    },
+    "entry": "Construction takes the caller's fixed23 pin rows plus one checkpoint callback. Count, sum, canonical path, source namespace, SHA shape and complete eleven-field metadata are checked; each retained pin is copied through canonical JSON.",
+    "scopeLimit": "Exact packet membership/provenance and the checkpoint's actual deadline/resource policy remain caller-owned. This library peer did not re-qualify the external23 original source bodies or certify installed bytes.",
+    "namespaces": "Explicit /usr/bin,/bin,/usr/lib,/lib,/lib64,/usr/include and /etc/ld.so.cache plus the two fixed Go net/runtime-cgo source roots. Paths are normalized, control/NUL/backslash/ambiguous-root forms refused, and components/path bytes bounded.",
+    "resolution": "The resolver walks physical directory descriptors with O_PATH|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC. A symlink is read explicitly, its full11 and raw target are rejoined, its complete replacement path remains in admitted namespaces, and a fresh root walk is performed. Eight hops,32 components,1024 namespace/link ledger bounds and4096 logical aliases remain finite.",
+    "regularFiles": "Payload descriptors use RDONLY|NOFOLLOW|NOATIME|CLOEXEC|NONBLOCK. Discovery/open/path/full11 are joined. New unpinned system files must be root-owned, free of setid/sticky and group/other write bits; exact selected sources use their pinned full11/size/SHA.",
+    "byteAdmission": "Individual role size, prospective category budget and prospective global syscall allowance precede content reads. Whole bytes are hashed, exact retained pins compared, and final descriptor/name identity rechecked. Canonical-path aliases do not consume another same-category file allowance; hard links under different canonical paths may be conservatively counted separately.",
+    "ownedResults": "Admit/summary return canonical JSON copies. The internal admitted record includes exact path/size/SHA/full11/magic and descriptive roles/aliases; metadata-only reuse is permitted only from this same ledger's prior whole-byte admission."
+  },
+  "ELFAndExecutableBoundary": {
+    "format": "The parser requires a bounded64-byte ELF header, ELF64 little-endian AArch64 ET_EXEC/ET_DYN, exact program-header shape, at most128 headers and in-file extents. Every pread range is size-bounded and charged with prospective total allowance.",
+    "interpreter": "At most one PT_INTERP; bounded4096-byte terminated string without interior NUL, decoded/normalized and constrained to public system namespaces.",
+    "dynamic": "At most one bounded PT_DYNAMIC, at most4096 tags, explicit terminator, at most128 DT_NEEDED offsets, unique selected dynamic string tags, one unambiguous file-backed string table≤1MiB, bounded NUL-terminated UTF8 strings.",
+    "roleUpgrade": "A reused header/link record becomes a tool role only with retained ELF magic, system namespace, prospective category budget and a bounded actual ELF parse. Executable roles additionally require execute permission; these are not relabeled metadata-only reuses.",
+    "fdHandoff": "open_executable binds exact held path/bytes/SHA/full11/ELF and an admitted executable role, reopens through the final named path, requires ST_RDONLY on that returned descriptor and noninheritable initial state. It does not itself mount, drop capabilities, execute or qualify tool behavior.",
+    "limits": "ELF metadata is not a proof of arbitrary runtime compatibility, all relocation semantics, future dlopen closure or installed dependency completeness. RPATH/RUNPATH/SONAME strings are recorded metadata, not new filesystem discovery."
+  },
+  "parsers": {
+    "dependencyOutput": "Input bytes are capped131072; target is the exact fixed pinkha_journal68_gnu_XX grammar and cwd one of two fixed packages. It accepts one continued make rule, closed make escapes/doubled dollar, refuses expansion/comments/second-rule/control forms, bounds token count and length, normalizes only explicit reported paths into allowed namespaces and records stdin markers separately. It hashes the exact original output. It claims reported dependencies only, not retroactive read tracing.",
+    "loaderOutput": "Input bytes are capped131072 and parsed as at most128 nonempty recognized rows. Kernel vdso is separately non-file; resolved/direct paths must have complete address suffixes, unambiguous whitespace-free path spelling and allowed normalized system namespace. Missing libraries, unknown row forms and empty output refuse. It records original bytes/SHA and startup resolution only.",
+    "callerRequirements": "Original command identity/argv/stdin, exit0, complete nontruncated stdout/stderr, dependency-source correlation and loader executable selection remain with the future controller. A parser result alone cannot authorize execution."
+  },
+  "finalAuditAndLifetime": {
+    "audit": "Every admitted file, logical alias, recorded namespace and symlink is reopened/rejoined without replaying payload bytes. This includes namespace/link rows left by an optional absent path. The final census lengths cannot discover new input.",
+    "descriptorOwnership": "Temporary file/directory descriptors are released in finally blocks; successful executable transfer returns one explicit owned FD. Close or identity errors propagate. The parent must retain process/group cleanup and final descriptor qualification; the library does not create a child or own the outer lifecycle.",
+    "serialOwner": "Prospective checks and final registration are coherent for the intended single-owner serial use. This is not a concurrent reservation/locking API.",
+    "deadline": "Loops call the injected checkpoint; bounded parsing has fixed input/table/token limits. No autonomous deadline, memory or process-isolation claim follows from the import-safe library alone.",
+    "import": "The module defines constants/functions/class and imports standard modules. It does not call admit/audit/exec, scan directories, open payloads, write files or authorize a future runtime at import."
+  },
+  "conclusion": {
+    "remainingConcreteSourceBlockerInReviewedLibrary": false,
+    "bothReportedOrderingFindingsClosed": true,
+    "limitsAndNamespacesUnchanged": true,
+    "actualGNUInputsAdmitted": false,
+    "childMountSeccompFDExecReviewed": false,
+    "parentDeadlineCleanupReviewed": false,
+    "compilerOrBehaviorAcceptance": false,
+    "hostActionByE": false
+  }
+}

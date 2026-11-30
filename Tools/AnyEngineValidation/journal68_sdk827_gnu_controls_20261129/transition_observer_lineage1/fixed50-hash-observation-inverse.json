@@ -1,0 +1,33 @@
+{
+  "schema": "pinkha-fixed50-diagnostic-complete-hash-observation-source-delta-v1",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "before": {
+    "gitBlob": "36395bbb8a7d67b0662a0e83c314c556fb844291",
+    "bytes": 33000,
+    "sha256": "88404be3da175e1ecaf4198071bbe5e832dfff8f0055ee29b88fb3039b209571"
+  },
+  "after": {
+    "gitBlob": "fa18be8b58d8b5949fb4e1be0b7d79a6f248c0c0",
+    "bytes": 33237,
+    "sha256": "f0505a139703a1dc46d40f8ff33c6429ca8932e497c495d67bdd61153265e026"
+  },
+  "rules": [
+    {
+      "before": "CLEANUP=[];HANDLED={signal.SIGALRM,signal.SIGTERM,signal.SIGINT}",
+      "after": "CLEANUP=[];HASH_OBSERVATIONS=[];HANDLED={signal.SIGALRM,signal.SIGTERM,signal.SIGINT}",
+      "occurrences": 1
+    },
+    {
+      "before": " actual=h.hexdigest()\n need(count==row[\"bytes\"] and actual==row[\"sha256\"],\"changed leaf whole original bytes/SHA256 exact\")",
+      "after": " actual=h.hexdigest()\n HASH_OBSERVATIONS.append({\"path\":row[\"path\"],\"bytes\":count,\"sha256\":actual,\"originalSizeEqual\":count==row[\"bytes\"],\"originalSHA256Equal\":actual==row[\"sha256\"]})\n need(count==row[\"bytes\"] and actual==row[\"sha256\"],\"changed leaf whole original bytes/SHA256 exact\")",
+      "occurrences": 1
+    },
+    {
+      "before": "OUT[\"payloadBytesRead\"]=READ_BYTES;OUT[\"payloadRequestedBytes\"]=READ_REQUESTED",
+      "after": "OUT[\"payloadBytesRead\"]=READ_BYTES;OUT[\"payloadRequestedBytes\"]=READ_REQUESTED\nOUT[\"changedWholeHashObservations\"]=HASH_OBSERVATIONS",
+      "occurrences": 1
+    }
+  ],
+  "wholeForwardReverseExact": true,
+  "reason": "Retain bounded actual changed-file hash even if it disagrees; a mismatch remains refusal, and unchanged-file bytes remain unread."
+}

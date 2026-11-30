@@ -1,0 +1,249 @@
+{
+  "schema": "pinkha-n-structural-legacy-boundary-source-findings-v1",
+  "status": "NO_SUFFICIENT_LEGACY_DENIAL_BOUNDARY_ESTABLISHED_IN_REVIEWED_SOURCE",
+  "repository": "davidpovarsky/anytype-swift",
+  "reviewer": "N /root/network_files",
+  "scope": "Only E's requested legacy reader/writer feasibility seam. No implementation, replay/conflict design approval, engine-map change or runtime.",
+  "inputs": {
+    "contract": {
+      "blob": "1d5d0eb037d1d116823aef93beb69e7d6d889e30",
+      "bytes": 17853,
+      "sha256": "2ebc62f00408bf7129bd144b84c38d597543104819aeb746a8fa54377a393355"
+    },
+    "witnessPacket": {
+      "blob": "2a72aacd15c1c2d47320d539404854aee1c930ec",
+      "bytes": 409477,
+      "sha256": "863e844f82cd2d5f02396b8f9d69acb6aafe0f64e8ae4f34c5c3029ace2a40c0"
+    },
+    "runtime18Base": {
+      "gitBlob": "1bb7c086f3d28a8e7c2aedee26656a2ba40b71b3",
+      "bytes": 369957,
+      "sha256": "3552d6f65350c1eba2e9763c7f9a9daa64ada0335f64020ad585fff4a0e286e4"
+    },
+    "publishedNative64": {
+      "gitBlob": "4387f42b1e4787bc7683c8cfc6e4892dac87ec30",
+      "bytes": 372320,
+      "sha256": "437ded56616ae2c342076aaad30e8bf56c0a6d5e2033a9146de1676985027c66"
+    }
+  },
+  "sourceChecks": {
+    "all19EmbeddedRuntime18BodiesWholeSHAAndBytesJoinedTo3552": true,
+    "all19ModesMatch3552": true,
+    "semanticReviewLimitedToListedDeclarations": true,
+    "sources": [
+      {
+        "path": "internal/editor/api.go",
+        "bytes": 14840,
+        "sha256": "8e6a1d170e07fe4aee50598f0884353cd10046606ea1996d93e8f765b901cf3d",
+        "mode": 384,
+        "reviewedSymbols": [
+          "list",
+          "recordToBlock",
+          "Create/create",
+          "Patch",
+          "Delete"
+        ],
+        "sourceContainerGitBlob": "2a72aacd15c1c2d47320d539404854aee1c930ec"
+      },
+      {
+        "path": "internal/editor/handler.go",
+        "bytes": 9440,
+        "sha256": "0b37d586c59644d146ec0e1587b0b13273b29edd0b20f0852cb3b22a12d53d02",
+        "mode": 384,
+        "reviewedSymbols": [
+          "BeforeCreate",
+          "BeforeModify",
+          "BeforeDelete"
+        ],
+        "sourceContainerGitBlob": "2a72aacd15c1c2d47320d539404854aee1c930ec"
+      },
+      {
+        "path": "internal/editor/blocks.go",
+        "bytes": 7731,
+        "sha256": "598969f260645641a9daf5dd482de97b3da8c1609ec5dc584c1150d388b286d5",
+        "mode": 384,
+        "reviewedSymbols": [
+          "Module/Dataset/dataVersion",
+          "NewModule",
+          "datasetSchema declaration"
+        ],
+        "sourceContainerGitBlob": "2a72aacd15c1c2d47320d539404854aee1c930ec"
+      },
+      {
+        "path": "internal/server/handlers_editor.go",
+        "bytes": 1611,
+        "sha256": "8297f8fa915859d7ecec2a8c474587c434c5d2374b9a09e232aada14e83a1426",
+        "mode": 384,
+        "reviewedSymbols": [
+          "editorCollection"
+        ],
+        "sourceContainerGitBlob": "2a72aacd15c1c2d47320d539404854aee1c930ec"
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/spaceimpl/space.go",
+        "bytes": 37455,
+        "sha256": "1e6312fdcd16fbbffc3ba1144890d10f79889c3d7b788691770b0a1b9d5206d4",
+        "mode": 384,
+        "reviewedSymbols": [
+          "Query/QueryDataset/Aggregate constructors",
+          "checkPublicDataset",
+          "checkDatasetMembership",
+          "Modify/ModifyCurrentWriter/modifyWithWriter"
+        ],
+        "sourceContainerGitBlob": "2a72aacd15c1c2d47320d539404854aee1c930ec"
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/controller.go",
+        "bytes": 78938,
+        "sha256": "db36be69bbeb90e1aabf3ba54df9367aa35d15d0fa24493aa303a98847037363",
+        "mode": 384,
+        "reviewedSymbols": [
+          "registerHandler",
+          "openForRead",
+          "Collection/PeekCollection",
+          "Get/Lookup/GetStored/LookupStored",
+          "ValidateChange",
+          "PreValidateLocal",
+          "ApplyChangeWithResult header"
+        ],
+        "sourceContainerGitBlob": "2a72aacd15c1c2d47320d539404854aee1c930ec"
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/handler.go",
+        "bytes": 15183,
+        "sha256": "1165b764a56d61df9999a0182385493af56145664bd9b7d45bc020a19e0a675a",
+        "mode": 384,
+        "reviewedSymbols": [
+          "ErrUnknownDataset contract",
+          "Handler",
+          "HandlerReg"
+        ],
+        "sourceContainerGitBlob": "2a72aacd15c1c2d47320d539404854aee1c930ec"
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/object/object.go",
+        "bytes": 50727,
+        "sha256": "eef8857406a3bff8d16f08050e6f1fba42123386ba116113ae8b37db369700df",
+        "mode": 384,
+        "reviewedSymbols": [
+          "ApplyGate contract",
+          "localWriteIf validation/admission",
+          "replayLocked decode/schema/apply handling"
+        ],
+        "sourceContainerGitBlob": "2a72aacd15c1c2d47320d539404854aee1c930ec"
+      }
+    ]
+  },
+  "concreteHoles": [
+    {
+      "id": "old-editor-representation",
+      "finding": "Reusing the canonical editor_blocks or a namespaced dataset still registered as module editor does not deny the old editor projection. list skips only ordinary _deletedAt tombstones and recordToBlock requires only a nonempty id, then projects type/text/style/nav. It has no structural active-membership test. Old blocksHandler still accepts its ordinary core-field updates and BeforeDelete accepts every tombstone. A new retirement/event field is not a supported refusal boundary.",
+      "paths": [
+        "internal/editor/api.go",
+        "internal/editor/handler.go",
+        "internal/server/handlers_editor.go"
+      ]
+    },
+    {
+      "id": "dataversion",
+      "finding": "Both Controller.ValidateChange and ApplyChangeWithResult check DataVersion only for nonempty. HandlerReg stores handler Version/schema metadata, not an accepted protocol-version equality test. The Object ApplyGate may park unknown schema shortIds; that is not proof of a typed reader/writer protocol refusal. Therefore a changed nonempty DataVersion cannot be treated as an enforced compatibility floor.",
+      "paths": [
+        ".runtime-artifacts/sdk-source/internal/crdt/controller.go",
+        ".runtime-artifacts/sdk-source/internal/crdt/handler.go",
+        ".runtime-artifacts/sdk-source/internal/object/object.go"
+      ]
+    },
+    {
+      "id": "generic-writer",
+      "finding": "The public Modify shared admission rejects only the named SDK-internal payloads, bundles and identityKeys datasets before normal shape/type-membership/schema/current-authority validation. Type ownership answers whether an object may hold a dataset, not whether the caller/runtime understands structural membership. Existing generic modification of a known editor dataset remains available; a new HTTP structural route or capability header does not revoke that path.",
+      "paths": [
+        ".runtime-artifacts/sdk-source/internal/spaceimpl/space.go"
+      ]
+    },
+    {
+      "id": "unknown-dataset-not-reader-proof",
+      "finding": "An unknown dataset can be refused by local ValidateChange as ErrUnknownDataset, but controller read semantics differ: openForRead returns nil,nil when no handler is registered; Lookup and LookupStored then return nil,nil and Collection returns nil. These are absence semantics, not a typed protocol refusal. The complete public Query and module loader are not in the supplied body packet, so no claim is made that every public read necessarily reaches this branch, nor that a distinct module can never hard-fail elsewhere.",
+      "paths": [
+        ".runtime-artifacts/sdk-source/internal/crdt/controller.go"
+      ]
+    },
+    {
+      "id": "unfamiliar-wire-not-hard-open-refusal",
+      "finding": "Existing replay silently skips undecodable foreign/non-CRDT payloads and can park changes through ApplyGate. Encoding new content so an old reader cannot interpret it is not itself an explicit unsupported-document error. This observation is scoped to replay; the independent root/object loader is not exhaustively reviewed.",
+      "paths": [
+        ".runtime-artifacts/sdk-source/internal/object/object.go"
+      ]
+    }
+  ],
+  "caseDistinction": [
+    {
+      "case": "Old HTTP client connected to a future upgraded engine",
+      "minimum": "A new engine could reject legacy generic routes for the new object/dataset through one mandatory shared admission and expose only the versioned projection/operation API. This is a new implementation requirement, not an existing source capability."
+    },
+    {
+      "case": "Old SDK or old engine runtime with direct access to the same store/replica",
+      "minimum": "A new HTTP route/header cannot change that binary's behavior. A previously implemented and qualified lower object/store-format/authorization boundary must already make it refuse, or compatibility-floor deployment and enforced access exclusion are prerequisites. Merely documenting an old engine as unsupported does not satisfy the requested actual old-path negative controls."
+    },
+    {
+      "case": "Fresh distinct module/dataset",
+      "minimum": "May prevent old local writes if no handler is registered. Full module registration/object-open/public Query behavior must be established from exact bodies before crediting explicit read denial. Empty-looking success is prohibited by the design contract."
+    }
+  ],
+  "minimalPrerequisite": {
+    "decision": "Keep structural capability unsupported until a concrete enforceable version/capability floor is implemented or an existing lower strict refusal is found and qualified.",
+    "requiredCoverage": [
+      "Authentic immutable object/store/dataset protocol binding before access, not a caller advisory field.",
+      "All generic reads, aggregation, subscription, history/export and raw/direct SDK access included in the supported boundary, not only the structural HTTP route.",
+      "Generic Modify/Delete and inbound replay/projection must not mutate or expose the protected representation through legacy semantics.",
+      "Actual retained old reader and writer negative controls must distinguish typed refusal from empty results, partial projection, ignored unknown fields or persisted-but-unapplied changes.",
+      "Old unupgraded runtimes cannot be assumed to obey a newly added check. Any store-open/format/credential or deployment exclusion must be specified and actually qualified separately."
+    ],
+    "notAProposedAction": "No account revocation, key change, store migration, old binary modification or runtime experiment is authorized by this source note."
+  },
+  "unexaminedExactMapRows": [
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/spaceimpl/query.go",
+      "bytes": 29095,
+      "sha256": "c00bc0341f41f99f4bb6ae548c135676ef994c1ba342af76b7022547a4fbecc0"
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/space/query.go",
+      "bytes": 6774,
+      "sha256": "141d6f38254f231ea07cdc0135c7bacf8a38fbf8e6b6deeb8d4b896a1a1dd6d5"
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/types/modules.go",
+      "bytes": 4344,
+      "sha256": "4042e01d4419b52a1b6e562c681dcc4eea796d26bee81336b1c9a52f78c727b6"
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/types/registry.go",
+      "bytes": 2302,
+      "sha256": "32cc007149b03f3552e09288d27029ec1a4e1905a95e50f5a84a0bc394140e5b"
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/schema/dataset.go",
+      "bytes": 17370,
+      "sha256": "b465bd938ed06a556ccd50d039fc59626d21c1291e4681781be03a8d791e8f1b"
+    }
+  ],
+  "limits": {
+    "wholeRepositoryImpossibilityClaim": false,
+    "publicUnknownModuleQueryResultProved": false,
+    "actualStructuralImplementation": false,
+    "legacyNegativeTestsExecuted": false,
+    "sourceOrEngineMapMutations": 0,
+    "OracleOrMacCommands": 0,
+    "compilerOrNativeInvocations": 0,
+    "privateAccountOrCacheReads": 0,
+    "oldPIDProbes": 0,
+    "scopeNotReopened": [
+      "queue fix",
+      "published native64",
+      "E replicated conflict design",
+      "cloud/quota acceptance",
+      "runtime resource guards"
+    ]
+  },
+  "pureReadHandling": "The markdown contract was initially mistaken for JSON after its whole SHA/length check; JSON parsing refused before any mutation. The body was fetched again and retained as markdown. No source or runtime assertion was inferred from that parsing failure."
+}

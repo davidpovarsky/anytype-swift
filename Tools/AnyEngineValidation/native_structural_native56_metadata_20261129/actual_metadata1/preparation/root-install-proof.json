@@ -1,0 +1,151 @@
+{
+  "schema": "pinkha-root-native56-actual-install-entry-binding-v1",
+  "scope": "Exact successful install and sole PIN binding only; no metadata or Native runtime accepted",
+  "actual": {
+    "duration": 0.18,
+    "exitCode": 0,
+    "status": "PASS_EXACT_TWO_CONTROL_INSTALL_PARSE3_NO_EXECUTION",
+    "children": 0,
+    "GoInvocations": 0,
+    "testMethods": 0,
+    "parsedPython": [
+      {
+        "bytes": 61900,
+        "executed": false,
+        "name": "qualify_native56_metadata.py",
+        "sha256": "cfbf10919de2b9803bea1f46d3e5b6bfdb34fde2d6bc12f5256618c748ba17a4"
+      },
+      {
+        "bytes": 23442,
+        "executed": false,
+        "name": "module_cache_readonly.py",
+        "sha256": "12dff7841cdd9d49d08ee163b2a3825674b45f63a97da7494b30cafbab5986d7"
+      },
+      {
+        "bytes": 9527,
+        "executed": false,
+        "name": "owned_commands.py",
+        "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+      }
+    ],
+    "allOwnedDescriptorsClosed": true,
+    "before": {
+      "MemAvailableBytes": 3740884992,
+      "installationReservation": 2232320,
+      "rootFreeBytes": 1621123072
+    },
+    "after": {
+      "MemAvailableBytes": 3738075136,
+      "rootFreeBytes": 1618956288
+    },
+    "created": [
+      "/var/lib/pinkha-w1-structural-native56-20261129-metadata-preparation1",
+      "/var/lib/pinkha-w1-structural-native56-20261129-metadata-preparation1/qualify_native56_metadata.py",
+      "/var/lib/pinkha-w1-structural-native56-20261129-metadata-preparation1/source-packet.json"
+    ]
+  },
+  "executedInstallerSource": {
+    "gitBlob": "0259f6831968ee27b4704e6b993e163488e1e71c",
+    "bytes": 2878235,
+    "sha256": "1487c4f70b866a2f0143712de2cc2cd0d03faa2b192ef22f1dbfa7d8565ee9ff"
+  },
+  "executedInstallerBootstrap": {
+    "gitBlob": "0338203e95e37a6c9911f6538bd525c52c466c46",
+    "bytes": 4235,
+    "sha256": "f2fe3e705f3e27d4cd20e01a19c0a8a99470ce7a7a0d45440c8ec90a0dd52a64"
+  },
+  "bootstrapPeer": {
+    "gitBlob": "8b8b9eb4e225137f66da70abda22abdce14a822b",
+    "bytes": 6981,
+    "sha256": "5733934aed72191ec3d56c0554a34dee76d7cb1dafd82b69f8210588e928242c"
+  },
+  "entryTemplate": {
+    "gitBlob": "a154c8e1fbe117fbc1c44beb4a565c2dfac881c5",
+    "bytes": 6931,
+    "sha256": "20e351f452dad4bfae6df339a27643222735f7f676cdde4597a6d598893cde9b"
+  },
+  "entry": {
+    "path": "bound-entry.py",
+    "gitBlob": "2955c2443fcec054c88ba57044abf1f9534425ba",
+    "bytes": 7874,
+    "sha256": "136f9d38c3e09fcfcf4e9940d4b5b7bec7df201e8b302c8f3f726e85594e6383"
+  },
+  "rules": [
+    {
+      "before": "PIN = None  # Root must bind the exact successful installer observation before dispatch.",
+      "after": "PIN = json.loads(\"{\\\"parent\\\":[\\\"2049\\\",\\\"2902248\\\",\\\"16832\\\",\\\"0\\\",\\\"0\\\",\\\"2\\\",\\\"4096\\\",\\\"8\\\",\\\"1795947908625280515\\\",\\\"1795947908630280544\\\",\\\"1795947908630280544\\\"],\\\"files\\\":[{\\\"bytes\\\":61900,\\\"fullMetadata11\\\":[\\\"2049\\\",\\\"2902249\\\",\\\"33152\\\",\\\"0\\\",\\\"0\\\",\\\"1\\\",\\\"61900\\\",\\\"128\\\",\\\"1795947908625280515\\\",\\\"1795947908626335441\\\",\\\"1795947908626335441\\\"],\\\"gitBlob\\\":\\\"dbd35b6e0a2153685d52e40fa037d18ed68b4393\\\",\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-native56-20261129-metadata-preparation1/qualify_native56_metadata.py\\\",\\\"sha256\\\":\\\"cfbf10919de2b9803bea1f46d3e5b6bfdb34fde2d6bc12f5256618c748ba17a4\\\"},{\\\"bytes\\\":2091019,\\\"fullMetadata11\\\":[\\\"2049\\\",\\\"2902250\\\",\\\"33152\\\",\\\"0\\\",\\\"0\\\",\\\"1\\\",\\\"2091019\\\",\\\"4096\\\",\\\"1795947908630280544\\\",\\\"1795947908631280550\\\",\\\"1795947908631280550\\\"],\\\"gitBlob\\\":\\\"43e3dcf3f58c33d2b329087d581c166bed9ec6ab\\\",\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-native56-20261129-metadata-preparation1/source-packet.json\\\",\\\"sha256\\\":\\\"12bfd264d375e26a1b2a41828c98edc4d0d0346afdeb0b6c21c4602f700644df\\\"}]}\")",
+      "count": 1
+    }
+  ],
+  "wholeInverseExact": true,
+  "binding": {
+    "parent": [
+      "2049",
+      "2902248",
+      "16832",
+      "0",
+      "0",
+      "2",
+      "4096",
+      "8",
+      "1795947908625280515",
+      "1795947908630280544",
+      "1795947908630280544"
+    ],
+    "files": [
+      {
+        "bytes": 61900,
+        "fullMetadata11": [
+          "2049",
+          "2902249",
+          "33152",
+          "0",
+          "0",
+          "1",
+          "61900",
+          "128",
+          "1795947908625280515",
+          "1795947908626335441",
+          "1795947908626335441"
+        ],
+        "gitBlob": "dbd35b6e0a2153685d52e40fa037d18ed68b4393",
+        "path": "/var/lib/pinkha-w1-structural-native56-20261129-metadata-preparation1/qualify_native56_metadata.py",
+        "sha256": "cfbf10919de2b9803bea1f46d3e5b6bfdb34fde2d6bc12f5256618c748ba17a4"
+      },
+      {
+        "bytes": 2091019,
+        "fullMetadata11": [
+          "2049",
+          "2902250",
+          "33152",
+          "0",
+          "0",
+          "1",
+          "2091019",
+          "4096",
+          "1795947908630280544",
+          "1795947908631280550",
+          "1795947908631280550"
+        ],
+        "gitBlob": "43e3dcf3f58c33d2b329087d581c166bed9ec6ab",
+        "path": "/var/lib/pinkha-w1-structural-native56-20261129-metadata-preparation1/source-packet.json",
+        "sha256": "12bfd264d375e26a1b2a41828c98edc4d0d0346afdeb0b6c21c4602f700644df"
+      }
+    ]
+  },
+  "originals": [
+    {
+      "path": "original-install-tool.json",
+      "gitBlob": "dae1f2b7e6bee6adcb7497220ae8491723725cc6",
+      "bytes": 2294,
+      "sha256": "9cc7206ccd7e11040114c9ea0a581b9918160b4a8f34b826d92030adc5560395"
+    },
+    {
+      "path": "original-install-stdout.json",
+      "gitBlob": "e3b1964598837c59e7bc6476adc407abf0a3d9ee",
+      "bytes": 2058,
+      "sha256": "e8dec5fcfc7b9b17a4629e5c59ec26c942dfd8ee04ab4456c3204cde7de3b755"
+    }
+  ],
+  "intendedInvocation": "/usr/bin/python3 -I -B -c <entire exact bound source as one POSIX single-quoted argument>; len(argv)==1; outer180s; no other source/argument changes"
+}

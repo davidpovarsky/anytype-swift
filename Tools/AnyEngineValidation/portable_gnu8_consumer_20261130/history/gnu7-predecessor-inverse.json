@@ -1,0 +1,1090 @@
+{
+  "schema": "pinkha-native56-portable-gnu7-original-result-consumer-derivation-v1",
+  "status": "SOURCE_ONLY_COMPLETE_LITERAL_PROOF_NOT_PYTHON_PARSED_NOT_RUN",
+  "current": {
+    "gitBlob": "24acd1dffbaf1c8018d20549ee236d2aaaee6714",
+    "bytes": 79080,
+    "sha256": "f840ae39845bb71be2ba65d612e05c71733cf4168fee64a0d3673ee6193850a5"
+  },
+  "predecessor": {
+    "gitBlob": "1e78b09c26b603e9977af186c4a88f09c05e4546",
+    "bytes": 62783,
+    "sha256": "4099c043c93961c3d58f847a6c1a3f5034e015dbbf939384951c2def028c1674"
+  },
+  "retainedSourceStages": [
+    {
+      "stage": "consumer6",
+      "pin": {
+        "gitBlob": "1e78b09c26b603e9977af186c4a88f09c05e4546",
+        "bytes": 62783,
+        "sha256": "4099c043c93961c3d58f847a6c1a3f5034e015dbbf939384951c2def028c1674"
+      },
+      "wholeReadBack": true
+    },
+    {
+      "stage": "formatDraft",
+      "pin": {
+        "gitBlob": "4b9ac1a29a9ede705739811888aeb83ea56fc113",
+        "bytes": 67438,
+        "sha256": "71ef15ff4f1b7e7accf65315db834433fc45426cfbbe5bde65fcd9bb9b641283"
+      },
+      "wholeReadBack": true
+    },
+    {
+      "stage": "ownershipDraft",
+      "pin": {
+        "gitBlob": "1445c10bba067ba19ca713b61c344f8fe348bc21",
+        "bytes": 79059,
+        "sha256": "b7a2f2ee7d4b482f369ee5650b59417dc8f9d185fe4b0a4e8e680827701b956e"
+      },
+      "wholeReadBack": true
+    },
+    {
+      "stage": "current",
+      "pin": {
+        "gitBlob": "24acd1dffbaf1c8018d20549ee236d2aaaee6714",
+        "bytes": 79080,
+        "sha256": "f840ae39845bb71be2ba65d612e05c71733cf4168fee64a0d3673ee6193850a5"
+      },
+      "wholeReadBack": true
+    }
+  ],
+  "stages": [
+    {
+      "name": "format",
+      "source": {
+        "gitBlob": "4b9ac1a29a9ede705739811888aeb83ea56fc113",
+        "bytes": 67438,
+        "sha256": "71ef15ff4f1b7e7accf65315db834433fc45426cfbbe5bde65fcd9bb9b641283"
+      },
+      "predecessor": {
+        "gitBlob": "1e78b09c26b603e9977af186c4a88f09c05e4546",
+        "bytes": 62783,
+        "sha256": "4099c043c93961c3d58f847a6c1a3f5034e015dbbf939384951c2def028c1674"
+      },
+      "rules": 26,
+      "occurrences": 45,
+      "wholeForward": true,
+      "wholeInverse": true,
+      "allIntermediateSHA256": true,
+      "wholeReadBack": true,
+      "literalRules": [
+        {
+          "label": "Versioned GNU7 names only",
+          "before": "GNU6",
+          "after": "GNU7",
+          "count": 14,
+          "priorSHA256": "4099c043c93961c3d58f847a6c1a3f5034e015dbbf939384951c2def028c1674",
+          "nextSHA256": "03dabf127355df19b2c925890dfc5b10c8c507c1b10e464778ba5d8600369b5c"
+        },
+        {
+          "label": "Versioned lowercase GNU7 labels only",
+          "before": "gnu6",
+          "after": "gnu7",
+          "count": 7,
+          "priorSHA256": "03dabf127355df19b2c925890dfc5b10c8c507c1b10e464778ba5d8600369b5c",
+          "nextSHA256": "8df8bb59ba11147e395a9c56d53019ab36fc509b6195f6a7d3b31b94aaa6e9ea"
+        },
+        {
+          "label": "Exact preparation7 root",
+          "before": "GNU_PREP=Path(\"/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation6\")",
+          "after": "GNU_PREP=Path(\"/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation7\")",
+          "count": 1,
+          "priorSHA256": "8df8bb59ba11147e395a9c56d53019ab36fc509b6195f6a7d3b31b94aaa6e9ea",
+          "nextSHA256": "a3474a5287670448544c71263cccba318c16c79277b3129f0116f09e52de3d17"
+        },
+        {
+          "label": "Exact attempt7 output root",
+          "before": "GNU_OUTPUT=Path(\"/var/lib/pinkha-c-journal68-gnu-seam-20261129-attempt6\")",
+          "after": "GNU_OUTPUT=Path(\"/var/lib/pinkha-c-journal68-gnu-seam-20261129-attempt7\")",
+          "count": 1,
+          "priorSHA256": "a3474a5287670448544c71263cccba318c16c79277b3129f0116f09e52de3d17",
+          "nextSHA256": "0f97bfaa62415104d8408317587d5d76dd339fec5530aad1700d89f277522ee0"
+        },
+        {
+          "label": "Exact six current source pins plus separately named prior transition capsule",
+          "before": "PINS={\"GNU_PARENT\":{\"path\":\"/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation6/gnu_seam.py\",\"bytes\":63081,\"sha256\":\"250ed02c02b60064032cb338fca69a55d471304c7ecef18060d143738d5632ce\",\"gitBlob\":\"eb7c45465e205323c45477960e7339f2d511106a\"},\"GNU_SUPERVISOR\":{\"path\":\"/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation6/gnu_boundary_probe.py\",\"bytes\":87914,\"sha256\":\"30e98949436f973fd192d969ad676ebeef16cc11a605180eb42edfc2535df9c5\",\"gitBlob\":\"c0abc255041f54897e5a8f33fddc143889119c05\"},\"GNU_CORE\":{\"path\":\"/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation6/gnu_inputs.py\",\"bytes\":90022,\"sha256\":\"cbd56ac982b104659d75131e5bf46c72459d7a3bcd7069edacb3f1a809f59995\",\"gitBlob\":\"0f78ea58d565c48bbfc6fa4590b5e3e2e75bb568\"},\"GNU_PACKET\":{\"path\":\"/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation6/gnu-packet.json\",\"bytes\":152926,\"sha256\":\"263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1\",\"gitBlob\":\"3ae427536cdb2de7d72bde27047cfb2973c958e3\"},\"GNU_RETAINED\":{\"path\":\"/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation6/gnu-retained-attempt3.json\",\"bytes\":205280,\"sha256\":\"baf551078c91df350acc807e89dbc641334725c8976fee33b81106213731c263\",\"gitBlob\":\"56eca29b0cacbbfb490ca477eaa597439211d696\"},\"GNU_TRANSITION\":{\"path\":\"/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation6/gnu-current-transition.json\",\"bytes\":125470,\"sha256\":\"51c9b7f46f2cfc55f76fcec398de314108c91ca2a377788317f414f5b1e6b328\",\"gitBlob\":\"c34d8aab3ec458de3afcfb86c93d55fba1221d57\"}}",
+          "after": "PINS={\"GNU_PARENT\":{\"path\":\"/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation7/gnu_seam.py\",\"bytes\":69621,\"sha256\":\"4cab5765ec43863565ff4553fee948adca6ca56ca078e561429a4c7935423a8a\",\"gitBlob\":\"f35c730321451a635afc1d77cfc2d9bef0b5075e\"},\"GNU_SUPERVISOR\":{\"path\":\"/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation7/gnu_boundary_probe.py\",\"bytes\":90555,\"sha256\":\"0468a1573ba13ff0c2324b40f6729df72858a4ef271fd26dabee6a3692cd2a5e\",\"gitBlob\":\"f2c2a0878a4750890b97ce2ec60492b110e7a4b5\"},\"GNU_CORE\":{\"path\":\"/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation7/gnu_inputs.py\",\"bytes\":120332,\"sha256\":\"e632975889a648c48e68be03d71dcb5b84768f76753b511a5b3b8265d54b1e34\",\"gitBlob\":\"8a94cb603657bbdbedec23333a9dec510815f7b0\"},\"GNU_PACKET\":{\"path\":\"/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation7/gnu-packet.json\",\"bytes\":152926,\"sha256\":\"263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1\",\"gitBlob\":\"3ae427536cdb2de7d72bde27047cfb2973c958e3\"},\"GNU_RETAINED\":{\"path\":\"/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation7/gnu-retained-attempt3.json\",\"bytes\":205280,\"sha256\":\"baf551078c91df350acc807e89dbc641334725c8976fee33b81106213731c263\",\"gitBlob\":\"56eca29b0cacbbfb490ca477eaa597439211d696\"},\"GNU_TRANSITION\":{\"path\":\"/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation7/gnu-current-transition.json\",\"bytes\":187990,\"sha256\":\"b2ae60578f635ed087333ea5c3ee68daf511d8796054e4c36b9b9c758b47a263\",\"gitBlob\":\"ff0d597ce5009d4f0b20c46ba5b856295301dbcd\"}}\nPRIOR_TRANSITION_PIN={\"gitBlob\":\"c34d8aab3ec458de3afcfb86c93d55fba1221d57\",\"bytes\":125470,\"sha256\":\"51c9b7f46f2cfc55f76fcec398de314108c91ca2a377788317f414f5b1e6b328\"}",
+          "count": 1,
+          "priorSHA256": "0f97bfaa62415104d8408317587d5d76dd339fec5530aad1700d89f277522ee0",
+          "nextSHA256": "2d369bf066e81c9a79821f3a6aee1c47dd454c120d4541a9f28c1eabdc61d69c"
+        },
+        {
+          "label": "Exact whole current actual supervisor loader source",
+          "before": "GNU_LOADER=\"import hashlib,os,stat,sys,time\\np=sys.argv[1]\\nassert len(sys.argv)==5 and p==\\\"/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation6/gnu_boundary_probe.py\\\"\\nassert sys.flags.isolated==1 and sys.flags.optimize==0 and sys.dont_write_bytecode\\nd=os.open(\\\"/\\\",os.O_PATH|os.O_DIRECTORY|os.O_CLOEXEC)\\ntry:\\n for x in p.split(\\\"/\\\")[1:-1]:\\n  n=os.open(x,os.O_PATH|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=d)\\n  os.close(d);d=n\\n f=os.open(p.rsplit(\\\"/\\\",1)[1],os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC,dir_fd=d)\\n try:\\n  s=os.fstat(f)\\n  ident=lambda v:(v.st_dev,v.st_ino,v.st_mode,v.st_uid,v.st_gid,v.st_nlink,v.st_size,v.st_blocks,v.st_atime_ns,v.st_mtime_ns,v.st_ctime_ns)\\n  assert stat.S_ISREG(s.st_mode) and s.st_uid==s.st_gid==0 and s.st_nlink==1 and stat.S_IMODE(s.st_mode)==0o600 and s.st_size==87914\\n  raw=bytearray()\\n  while len(raw)<=87914:\\n   part=os.read(f,min(65536,87915-len(raw)))\\n   if not part:break\\n   raw.extend(part)\\n  assert len(raw)==87914 and hashlib.sha256(raw).hexdigest()==\\\"30e98949436f973fd192d969ad676ebeef16cc11a605180eb42edfc2535df9c5\\\"\\n  assert ident(os.fstat(f))==ident(s)==ident(os.stat(p.rsplit(\\\"/\\\",1)[1],dir_fd=d,follow_symlinks=False))\\n finally:os.close(f)\\nfinally:os.close(d)\\nsys.argv=sys.argv[1:]\\nexec(compile(bytes(raw),p,\\\"exec\\\"),{\\\"__name__\\\":\\\"__main__\\\",\\\"__file__\\\":p})\\n\"",
+          "after": "GNU_LOADER=\"import hashlib,os,stat,sys,time,signal\\np=sys.argv[1]\\nassert len(sys.argv)==5 and p==\\\"/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation7/gnu_boundary_probe.py\\\"\\nassert sys.flags.isolated==1 and sys.flags.optimize==0 and sys.dont_write_bytecode\\ndef require(value,message):\\n    if not value:\\n        raise RuntimeError('GNU supervisor loader: '+message)\\n\\nLOADER_SIGNALS = (signal.SIGALRM,signal.SIGTERM,signal.SIGINT)\\nLOADER_CUSTODY = {'failed':False,'records':[[None,False,None],[None,False,None]]}\\n\\ndef loader_acquire(name,flags,parent=None):\\n    require(not LOADER_CUSTODY['failed'],'no acquisition after loader custody failure')\\n    records = LOADER_CUSTODY['records']\\n    record = records[0] if records[0][0] is None else records[1]\\n    require(record[0] is None,'bounded two-descriptor supervisor loader')\\n    record[1] = False\\n    record[2] = None\\n    try:\\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK,LOADER_SIGNALS)\\n        try:\\n            record[0] = os.open(name,flags,dir_fd=parent)\\n            return record[0]\\n        finally:\\n            signal.pthread_sigmask(signal.SIG_SETMASK,previous)\\n    except BaseException:\\n        LOADER_CUSTODY['failed'] = True\\n        raise\\n\\ndef loader_cleanup(keep=None):\\n    first_error = None\\n    for record in reversed(LOADER_CUSTODY['records']):\\n        fd = record[0]\\n        if fd is None or (keep is not None and fd == keep):\\n            continue\\n        if record[1]:\\n            if first_error is None:\\n                first_error = record[2] or RuntimeError('uncertain loader descriptor is not retried')\\n            continue\\n        try:\\n            previous = signal.pthread_sigmask(signal.SIG_BLOCK,LOADER_SIGNALS)\\n            try:\\n                record[1] = True\\n                os.close(fd)\\n                record[0] = None\\n            finally:\\n                signal.pthread_sigmask(signal.SIG_SETMASK,previous)\\n        except BaseException as error:\\n            LOADER_CUSTODY['failed'] = True\\n            if record[2] is None:\\n                record[2] = error\\n            if first_error is None:\\n                first_error = error\\n    if first_error is not None:\\n        LOADER_CUSTODY['failed'] = True\\n        failure = RuntimeError('GNU supervisor loader: descriptor cleanup failed; '\\n                               'descriptor/uncertain/error records ' +\\n                               repr(LOADER_CUSTODY['records']))\\n        failure.gnu_loader_custody = LOADER_CUSTODY\\n        raise failure from first_error\\n\\ntry:\\n d=loader_acquire(\\\"/\\\",os.O_PATH|os.O_DIRECTORY|os.O_CLOEXEC)\\n for x in p.split(\\\"/\\\")[1:-1]:\\n  n=loader_acquire(x,os.O_PATH|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,parent=d)\\n  loader_cleanup(keep=n);d=n\\n f=loader_acquire(p.rsplit(\\\"/\\\",1)[1],os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC,parent=d)\\n try:\\n  s=os.fstat(f)\\n  ident=lambda v:(v.st_dev,v.st_ino,v.st_mode,v.st_uid,v.st_gid,v.st_nlink,v.st_size,v.st_blocks,v.st_atime_ns,v.st_mtime_ns,v.st_ctime_ns)\\n  assert stat.S_ISREG(s.st_mode) and s.st_uid==s.st_gid==0 and s.st_nlink==1 and stat.S_IMODE(s.st_mode)==0o600 and s.st_size==90555\\n  raw=bytearray()\\n  while len(raw)<=90555:\\n   part=os.read(f,min(65536,90556-len(raw)))\\n   if not part:break\\n   raw.extend(part)\\n  assert len(raw)==90555 and hashlib.sha256(raw).hexdigest()==\\\"0468a1573ba13ff0c2324b40f6729df72858a4ef271fd26dabee6a3692cd2a5e\\\"\\n  assert ident(os.fstat(f))==ident(s)==ident(os.stat(p.rsplit(\\\"/\\\",1)[1],dir_fd=d,follow_symlinks=False))\\n finally:loader_cleanup(keep=d)\\nfinally:loader_cleanup()\\nassert not LOADER_CUSTODY['failed'] and all(r[0] is None for r in LOADER_CUSTODY['records'])\\nsys.argv=sys.argv[1:]\\nexec(compile(bytes(raw),p,\\\"exec\\\"),{\\\"__name__\\\":\\\"__main__\\\",\\\"__file__\\\":p})\\n\"",
+          "count": 1,
+          "priorSHA256": "2d369bf066e81c9a79821f3a6aee1c47dd454c120d4541a9f28c1eabdc61d69c",
+          "nextSHA256": "0a162bfd81c149b68b3fc20315184226e6631f38847aafeccbbd84849e7d9b8e"
+        },
+        {
+          "label": "Current v5 observed public ledger",
+          "before": "ledger['schema'] == 'pinkha-journal68-gnu-finite-public-inputs-v4'",
+          "after": "ledger['schema'] == 'pinkha-journal68-gnu-finite-public-inputs-v5'",
+          "count": 1,
+          "priorSHA256": "0a162bfd81c149b68b3fc20315184226e6631f38847aafeccbbd84849e7d9b8e",
+          "nextSHA256": "9c643b7d66defdca970124c0fc8f2bf322ecda82287e55f967796302fa57c3d3"
+        },
+        {
+          "label": "Observed ledger retains separate current refresh qualification and byte charge",
+          "before": "            ledger['currentTransitionQualification'] == _retained['currentTransition'] and\n            ledger['retainedTransitionPayloadBytes'] == core.CURRENT_TRANSITION_INPUT_BYTES and",
+          "after": "            ledger['currentTransitionQualification'] == _retained['currentTransition'] and\n            ledger['currentRefreshQualification'] == _retained['currentRefresh'] and\n            ledger['retainedRefreshPayloadBytes'] == core.CURRENT_REFRESH_INPUT_BYTES and\n            ledger['retainedTransitionPayloadBytes'] == core.CURRENT_TRANSITION_INPUT_BYTES and",
+          "count": 1,
+          "priorSHA256": "9c643b7d66defdca970124c0fc8f2bf322ecda82287e55f967796302fa57c3d3",
+          "nextSHA256": "2aee7fb56b3ffabf5cb1356a88f57f9c18bb6faee959a504e34cc052bf06dafc"
+        },
+        {
+          "label": "Observed ledger whole original/transition/refresh/fresh arithmetic",
+          "before": "                core.CURRENT_TRANSITION_INPUT_BYTES+ledger['freshPayloadAndELFRangeBytesRead'] <= 234881024,",
+          "after": "                core.CURRENT_TRANSITION_INPUT_BYTES+core.CURRENT_REFRESH_INPUT_BYTES+\n                ledger['freshPayloadAndELFRangeBytesRead'] <= 234881024,",
+          "count": 1,
+          "priorSHA256": "2aee7fb56b3ffabf5cb1356a88f57f9c18bb6faee959a504e34cc052bf06dafc",
+          "nextSHA256": "88a30754cc7c898a658cb8d8421ad4f6b2ab7e7e0345cfe8f70a72c54c29adfb"
+        },
+        {
+          "label": "Current audit returns explicit refresh capsule",
+          "before": "    return {'currentTransitionCapsule':core.CURRENT_TRANSITION_CAPSULE_PIN,\n            'currentPreloadAbsence':preload_recheck",
+          "after": "    return {'currentTransitionCapsule':core.CURRENT_TRANSITION_CAPSULE_PIN,\n            'currentRefreshCapsule':core.CURRENT_REFRESH_CAPSULE_PIN,\n            'currentPreloadAbsence':preload_recheck",
+          "count": 1,
+          "priorSHA256": "88a30754cc7c898a658cb8d8421ad4f6b2ab7e7e0345cfe8f70a72c54c29adfb",
+          "nextSHA256": "c7d1004bc8448891962fd006b558a62a3a9871c0254ec01985e88ffc213aec00"
+        },
+        {
+          "label": "Whole current defining producer qualification with only explicit received context adaptations",
+          "before": "def qualify_observation(value,terminal,packet,request_pin,controls,row,request,candidate,\n                        core,retained,supervisor):\n    _retained=retained\n    _controls=controls\n    b=supervisor\n    require(value['schema'] == 'pinkha-journal68-gnu-continuation-observation-v2' and\n            value['status'] == 'PROVISIONAL_GNU_OBSERVATION_CANDIDATE_NOT_JOB_ACCEPTANCE' and\n            value['completed'] is True and value['error'] is None and not value['finalErrors'] and\n            value['allDirectChildrenReaped'] is True and\n            value['childLaunchEffectUncertainCount'] == 0,'complete actual provisional observation')\n    require(terminal['schema'] == 'pinkha-journal68-gnu-supervisor-continuation-terminal-v2' and\n            terminal['status'] == 'SUPERVISOR_OBSERVATION_COMPLETE_REQUIRES_ORIGINAL_F9_AND_JOB' and\n            terminal['qualifiedSupervisorOnly'] is True and terminal['error'] is None and\n            terminal['allExplicitFDsClosed'] is True and\n            all(x is True for x in terminal['finalChecks'].values()),\n            'exact qualified supervisor stream after persistence')\n    policy = value['policy']\n    require(policy['sourceControls'] == value['sourceControls'] and\n            policy['sourceControls'] == [request_pin,*_controls] and\n            policy['syscallRuleCount'] == 50 and policy['syscallRulesSHA256'] == b.RULE_SHA256 and\n            len(policy['negativeControls']) == 15 and\n            all(x['passed'] is True for x in policy['negativeControls']) and\n            all(int(policy['restrictedStatus'][k],16) == 0 for k in\n                ('CapInh','CapPrm','CapEff','CapBnd','CapAmb')) and\n            policy['restrictedStatus']['NoNewPrivs'] == '1','original complete policy/source join')\n    require(policy['leader']['pid'] == policy['leader']['pgid'] == policy['leader']['sid'] == row['pid']\n            and policy['leader']['ppid'] == request['parentProcess']['pid'] and\n            policy['parentProcess'] == request['parentProcess'] and\n            policy['leader']['startTicks'] > 0 and\n            policy['leader'] in candidate['observedOwnedIdentities'] and\n            candidate['positiveGroupAbsenceLatched'] is True,\n            'original independently sampled leader/parent and latched normal absence; no old PID probe')\n    require(_retained is not None and\n            value['retainedPrefixQualification'] == _retained['summary'] and\n            value['currentTransitionQualification'] == _retained['currentTransition'] and\n            terminal['currentTransitionCapsule'] == core.CURRENT_TRANSITION_CAPSULE_PIN and\n            terminal['retainedTransitionPayloadBytes'] == core.CURRENT_TRANSITION_INPUT_BYTES and\n            value['retainedAttempts'] == _retained['observation']['attempts'] and\n            terminal['retainedSuccessfulActions'] == 19 and\n            value['retainedOriginalOutputBytes'] == terminal['retainedOriginalOutputBytes'] ==\n                core.RETAINED_OUTPUT_BYTES,\n            'the original19 successful rows and failed original owner remain unchanged')\n    fresh = value['attempts']\n    require(type(fresh) is list and len(fresh) == 34 and\n            terminal['actualAttempts'] == terminal['actualDirectChildren'] == len(fresh) and\n            value['actualDirectChildrenWithHandles'] == len(fresh) and\n            value['observedDirectChildIdentities'] == [x['processIdentity'] for x in fresh],\n            'exactly34 new actual direct children, never19 synthetic process entries')\n    attempts = value['retainedAttempts'] + fresh\n    metadata = [x for x in attempts if x['kind'] == 'gcc-metadata']\n    dependencies = [x for x in attempts if x['kind'] == 'dependency-preprocessor']\n    loaders = [x for x in attempts if x['kind'] == 'target-bound-loader-list']\n    require(len(metadata) == 15 and len(dependencies) == 33 and len(loaders) == 5,\n            'all fixed48 GCC vectors plus bounded genuine loader actions')\n    for expected,actual in zip(packet['metadataCommands'],metadata):\n        require(all(actual[k] == expected[k] for k in ('label','argv','cwd','stdin')),\n                'unchanged original ordered metadata/dry-run vector')\n    for expected,actual in zip(packet['dependencyCommands'],dependencies):\n        require(all(actual[k] == expected[k] for k in ('label','argv','cwd','stdin')),\n                'unchanged original ordered dependency vector')\n    expected_kinds = ['gcc-metadata']*13+['target-bound-loader-list']*len(loaders)+\\\n                     ['gcc-metadata']*2+['dependency-preprocessor']*33\n    require([x['kind'] for x in attempts] == expected_kinds,'exact serial command-family order')\n    files = {x['path']:x for x in value['inputLedger']['files']}\n    total = 0\n    for index,actual in enumerate(attempts):\n        require(actual['sequence'] == (index if index < 19 else index-19) and actual['exitCode'] == 0 and\n                actual['directReaped'] is True and actual['normalDirectCompletion'] is True and\n                actual['forcedCleanup'] is False and not actual['cleanupSignals'] and\n                not actual['cleanupErrors'] and all(actual['pipeEOF'].values()) and\n                actual['stdinWrittenBytes'] == actual['stdin']['bytes'] and\n                0 <= actual['elapsedSeconds'] <= 5,\n                'actual normal action/EOF/reap/time proof')\n        child = actual['processIdentity']\n        owner_pid = 77450 if index < 19 else row['pid']\n        require(child['pid'] == actual['pid'] and child['ppid'] == owner_pid and\n                child['pgid'] == child['sid'] == owner_pid and child['startTicks'] > 0,\n                'retained and fresh children each bind their own original group; no old PID probe')\n        for field in ('stdout','stderr'):\n            original = actual[field]\n            raw = base64.b64decode(original['base64'],validate=True)\n            require(len(raw) == original['bytes'] <= 131072 and\n                    hashlib.sha256(raw).hexdigest() == original['sha256'],\n                    'complete reversible original command output')\n            total += len(raw)\n        exe = actual['executable']\n        require(exe['path'] in files and all(files[exe['path']][k] == exe[k]\n                for k in ('bytes','sha256','metadata11')),'actual executed file wholepin in final ledger')\n    fresh_total = sum(x[stream]['bytes'] for x in fresh for stream in ('stdout','stderr'))\n    require(fresh_total == terminal['originalOutputBytes'] == value['actualOriginalActionOutputBytes']\n            and total == fresh_total+core.RETAINED_OUTPUT_BYTES ==\n                terminal['combinedOriginalOutputBytes'] == value['combinedOriginalActionOutputBytes']\n            and total <= 2097152,'exact retained/fresh output counts under the original combined cap')\n    for actual in loaders:\n        parsed = actual['parsed']\n        target,loader = parsed['target'],parsed['loader']\n        require(parsed['targetRole'] in ('driver','cc1','as','collect2','ld') and\n                target['path'] in files and loader['path'] in files and\n                actual['argv'] == [files[target['path']]['elf']['interpreter'],'--list',target['path']]\n                and actual['executable'] == loader and actual['cwd'] == '/var/lib',\n                'loader invocation bound to that exact target own PT_INTERP')\n    require(value['scope'] == {'gnuMetadataAndDependencyActionsOnly':True,'goInvocations':0,\n             'cCompilations':0,'assemblerOrLinkerEntries':0,'testEvents':0,\n             'sourceOrCacheMutationAuthorized':False,'futureBuildAcceptance':False,\n             'reportedNewBytesArePostProbeWitnesses':True},'explicit no-compile/no-test scope')\n    expected_summary = {'metadataActions':13,'loaderRoleRows':5,'retainedLoaderInvocations':5,\n        'actualLoaderInvocations':0,'dryRunActions':2,'dependencyActions':33,\n        'fixedGCCActions':48,'retainedTopLevelActions':19,'freshTopLevelActions':34,\n        'combinedTopLevelActions':53,'actualTopLevelActions':34}\n    require(value['commandSummary'] == expected_summary,\n            'closed combined coverage without relabeling retained observations as new invocations')\n    dry_join = reparse_retained_dry_run(value,core,retained,supervisor)\n    return {'fixedGCCActions':48,'retainedLoaderActions':5,'actualLoaderActions':0,\n            'retainedSuccessfulActions':19,'actualActions':34,'combinedActions':53,\n            'currentTransitionCapsule':core.CURRENT_TRANSITION_CAPSULE_PIN,\n            'currentLedgerSHA256':_retained['currentTransition']['currentLedgerSHA256'],\n            'retainedTransitionPayloadBytes':core.CURRENT_TRANSITION_INPUT_BYTES,\n            'currentPreloadAbsenceRequired':True,\n            'retainedOriginalJobStatus':'failed','retainedOriginalExitCode':1,\n            'originalOutputBytes':fresh_total,'retainedOutputBytes':core.RETAINED_OUTPUT_BYTES,\n            'combinedOriginalOutputBytes':total,'originalF9NormalClosure':True,\n            'retainedOriginalGroupClosedNormally':True,'retainedDryRunReparsed':dry_join,\n            'allActualVectorsJoined':True,'noFutureRuntimeAcceptance':True}\n\n",
+          "after": "def qualify_observation(value,terminal,packet,request_pin,controls,row,request,candidate,\n                        core,retained,supervisor):\n    _retained=retained\n    _controls=controls\n    b=supervisor\n    require(value['schema'] == 'pinkha-journal68-gnu-continuation-observation-v3' and\n            value['status'] == 'PROVISIONAL_GNU_OBSERVATION_CANDIDATE_NOT_JOB_ACCEPTANCE' and\n            value['completed'] is True and value['error'] is None and not value['finalErrors'] and\n            value['allDirectChildrenReaped'] is True and\n            value['childLaunchEffectUncertainCount'] == 0,'complete actual provisional observation')\n    require(terminal['schema'] == 'pinkha-journal68-gnu-supervisor-continuation-terminal-v3' and\n            terminal['status'] == 'SUPERVISOR_OBSERVATION_COMPLETE_REQUIRES_ORIGINAL_F9_AND_JOB' and\n            terminal['qualifiedSupervisorOnly'] is True and terminal['error'] is None and\n            terminal['allExplicitFDsClosed'] is True and\n            all(x is True for x in terminal['finalChecks'].values()),\n            'exact qualified supervisor stream after persistence')\n    policy = value['policy']\n    require(policy['sourceControls'] == value['sourceControls'] and\n            policy['sourceControls'] == [request_pin,*_controls] and\n            policy['syscallRuleCount'] == 50 and policy['syscallRulesSHA256'] == b.RULE_SHA256 and\n            len(policy['negativeControls']) == 15 and\n            all(x['passed'] is True for x in policy['negativeControls']) and\n            all(int(policy['restrictedStatus'][k],16) == 0 for k in\n                ('CapInh','CapPrm','CapEff','CapBnd','CapAmb')) and\n            policy['restrictedStatus']['NoNewPrivs'] == '1','original complete policy/source join')\n    require(policy['leader']['pid'] == policy['leader']['pgid'] == policy['leader']['sid'] == row['pid']\n            and policy['leader']['ppid'] == request['parentProcess']['pid'] and\n            policy['parentProcess'] == request['parentProcess'] and\n            policy['leader']['startTicks'] > 0 and\n            policy['leader'] in candidate['observedOwnedIdentities'] and\n            candidate['positiveGroupAbsenceLatched'] is True,\n            'original independently sampled leader/parent and latched normal absence; no old PID probe')\n    require(_retained is not None and\n            value['retainedPrefixQualification'] == _retained['summary'] and\n            value['currentTransitionQualification'] == _retained['currentTransition'] and\n            value['currentRefreshQualification'] == _retained['currentRefresh'] and\n            terminal['currentRefreshCapsule'] == core.CURRENT_REFRESH_CAPSULE_PIN and\n            terminal['retainedRefreshPayloadBytes'] == core.CURRENT_REFRESH_INPUT_BYTES and\n            terminal['currentTransitionCapsule'] == core.CURRENT_TRANSITION_CAPSULE_PIN and\n            terminal['retainedTransitionPayloadBytes'] == core.CURRENT_TRANSITION_INPUT_BYTES and\n            value['retainedAttempts'] == _retained['observation']['attempts'] and\n            terminal['retainedSuccessfulActions'] == 19 and\n            value['retainedOriginalOutputBytes'] == terminal['retainedOriginalOutputBytes'] ==\n                core.RETAINED_OUTPUT_BYTES,\n            'the original19 successful rows and failed original owner remain unchanged')\n    fresh = value['attempts']\n    require(type(fresh) is list and len(fresh) == 34 and\n            terminal['actualAttempts'] == terminal['actualDirectChildren'] == len(fresh) and\n            value['actualDirectChildrenWithHandles'] == len(fresh) and\n            value['observedDirectChildIdentities'] == [x['processIdentity'] for x in fresh],\n            'exactly34 new actual direct children, never19 synthetic process entries')\n    attempts = value['retainedAttempts'] + fresh\n    metadata = [x for x in attempts if x['kind'] == 'gcc-metadata']\n    dependencies = [x for x in attempts if x['kind'] == 'dependency-preprocessor']\n    loaders = [x for x in attempts if x['kind'] == 'target-bound-loader-list']\n    require(len(metadata) == 15 and len(dependencies) == 33 and len(loaders) == 5,\n            'all fixed48 GCC vectors plus bounded genuine loader actions')\n    for expected,actual in zip(packet['metadataCommands'],metadata):\n        require(all(actual[k] == expected[k] for k in ('label','argv','cwd','stdin')),\n                'unchanged original ordered metadata/dry-run vector')\n    for expected,actual in zip(packet['dependencyCommands'],dependencies):\n        require(all(actual[k] == expected[k] for k in ('label','argv','cwd','stdin')),\n                'unchanged original ordered dependency vector')\n    expected_kinds = ['gcc-metadata']*13+['target-bound-loader-list']*len(loaders)+\\\n                     ['gcc-metadata']*2+['dependency-preprocessor']*33\n    require([x['kind'] for x in attempts] == expected_kinds,'exact serial command-family order')\n    files = {x['path']:x for x in value['inputLedger']['files']}\n    total = 0\n    for index,actual in enumerate(attempts):\n        require(actual['sequence'] == (index if index < 19 else index-19) and actual['exitCode'] == 0 and\n                actual['directReaped'] is True and actual['normalDirectCompletion'] is True and\n                actual['forcedCleanup'] is False and not actual['cleanupSignals'] and\n                not actual['cleanupErrors'] and all(actual['pipeEOF'].values()) and\n                actual['stdinWrittenBytes'] == actual['stdin']['bytes'] and\n                0 <= actual['elapsedSeconds'] <= 5,\n                'actual normal action/EOF/reap/time proof')\n        child = actual['processIdentity']\n        owner_pid = 77450 if index < 19 else row['pid']\n        require(child['pid'] == actual['pid'] and child['ppid'] == owner_pid and\n                child['pgid'] == child['sid'] == owner_pid and child['startTicks'] > 0,\n                'retained and fresh children each bind their own original group; no old PID probe')\n        for field in ('stdout','stderr'):\n            original = actual[field]\n            raw = base64.b64decode(original['base64'],validate=True)\n            require(len(raw) == original['bytes'] <= 131072 and\n                    hashlib.sha256(raw).hexdigest() == original['sha256'],\n                    'complete reversible original command output')\n            total += len(raw)\n        exe = actual['executable']\n        require(exe['path'] in files and all(files[exe['path']][k] == exe[k]\n                for k in ('bytes','sha256','metadata11')),'actual executed file wholepin in final ledger')\n    fresh_total = sum(x[stream]['bytes'] for x in fresh for stream in ('stdout','stderr'))\n    require(fresh_total == terminal['originalOutputBytes'] == value['actualOriginalActionOutputBytes']\n            and total == fresh_total+core.RETAINED_OUTPUT_BYTES ==\n                terminal['combinedOriginalOutputBytes'] == value['combinedOriginalActionOutputBytes']\n            and total <= 2097152,'exact retained/fresh output counts under the original combined cap')\n    for actual in loaders:\n        parsed = actual['parsed']\n        target,loader = parsed['target'],parsed['loader']\n        require(parsed['targetRole'] in ('driver','cc1','as','collect2','ld') and\n                target['path'] in files and loader['path'] in files and\n                actual['argv'] == [files[target['path']]['elf']['interpreter'],'--list',target['path']]\n                and actual['executable'] == loader and actual['cwd'] == '/var/lib',\n                'loader invocation bound to that exact target own PT_INTERP')\n    require(value['scope'] == {'gnuMetadataAndDependencyActionsOnly':True,'goInvocations':0,\n             'cCompilations':0,'assemblerOrLinkerEntries':0,'testEvents':0,\n             'sourceOrCacheMutationAuthorized':False,'futureBuildAcceptance':False,\n             'reportedNewBytesArePostProbeWitnesses':True},'explicit no-compile/no-test scope')\n    expected_summary = {'metadataActions':13,'loaderRoleRows':5,'retainedLoaderInvocations':5,\n        'actualLoaderInvocations':0,'dryRunActions':2,'dependencyActions':33,\n        'fixedGCCActions':48,'retainedTopLevelActions':19,'freshTopLevelActions':34,\n        'combinedTopLevelActions':53,'actualTopLevelActions':34}\n    require(value['commandSummary'] == expected_summary,\n            'closed combined coverage without relabeling retained observations as new invocations')\n    dry_join = reparse_retained_dry_run(value,core,retained,supervisor)\n    return {'fixedGCCActions':48,'retainedLoaderActions':5,'actualLoaderActions':0,\n            'retainedSuccessfulActions':19,'actualActions':34,'combinedActions':53,\n            'currentTransitionCapsule':core.CURRENT_TRANSITION_CAPSULE_PIN,\n            'priorCurrentLedgerSHA256':_retained['currentTransition']['currentLedgerSHA256'],\n            'currentRefreshCapsule':core.CURRENT_REFRESH_CAPSULE_PIN,\n            'currentLedgerSHA256':_retained['currentRefresh']['currentLedgerSHA256'],\n            'retainedRefreshPayloadBytes':core.CURRENT_REFRESH_INPUT_BYTES,\n            'retainedTransitionPayloadBytes':core.CURRENT_TRANSITION_INPUT_BYTES,\n            'currentPreloadAbsenceRequired':True,\n            'retainedOriginalJobStatus':'failed','retainedOriginalExitCode':1,\n            'originalOutputBytes':fresh_total,'retainedOutputBytes':core.RETAINED_OUTPUT_BYTES,\n            'combinedOriginalOutputBytes':total,'originalF9NormalClosure':True,\n            'retainedOriginalGroupClosedNormally':True,'retainedDryRunReparsed':dry_join,\n            'allActualVectorsJoined':True,'noFutureRuntimeAcceptance':True}\n\n",
+          "count": 1,
+          "priorSHA256": "c7d1004bc8448891962fd006b558a62a3a9871c0254ec01985e88ffc213aec00",
+          "nextSHA256": "09b02328cd270314c930421c375de2bb18bb885bcde34b2ec95338ad78ce6e78"
+        },
+        {
+          "label": "Closed candidate adds exact three producer refresh fields",
+          "before": "            'freshInputReadBytes','retainedPrefixQualification','currentTransitionQualification',\n            'elapsedBeforeCandidateSeconds','limits','scope'},",
+          "after": "            'freshInputReadBytes','retainedPrefixQualification','currentTransitionQualification',\n            'exactCurrentRefreshCapsule','retainedRefreshInputReadBytes','currentRefreshQualification',\n            'elapsedBeforeCandidateSeconds','limits','scope'},",
+          "count": 1,
+          "priorSHA256": "09b02328cd270314c930421c375de2bb18bb885bcde34b2ec95338ad78ce6e78",
+          "nextSHA256": "107dda4cc8336256b002ff6abec4d078bdcd70d9bb16ffce92b9d3b79ad2ac9b"
+        },
+        {
+          "label": "Closed request adds genuine current refresh qualification",
+          "before": "            'retainedPrefixQualification','currentTransitionQualification'} and\n            request['schema']=='pinkha-journal68-gnu-continuation-boundary-request-v2',",
+          "after": "            'retainedPrefixQualification','currentTransitionQualification','currentRefreshQualification'} and\n            request['schema']=='pinkha-journal68-gnu-continuation-boundary-request-v3',",
+          "count": 1,
+          "priorSHA256": "107dda4cc8336256b002ff6abec4d078bdcd70d9bb16ffce92b9d3b79ad2ac9b",
+          "nextSHA256": "9bbaa1df8ea33f8f4818444193d8a8f8f8638b0c4fdcbb83fbc4c7e888aab5b2"
+        },
+        {
+          "label": "Source-role request joins both transition and refresh",
+          "before": "            request['currentTransitionQualification']==retained['currentTransition'],",
+          "after": "            request['currentTransitionQualification']==retained['currentTransition'] and\n            request['currentRefreshQualification']==retained['currentRefresh'],",
+          "count": 1,
+          "priorSHA256": "9bbaa1df8ea33f8f4818444193d8a8f8f8638b0c4fdcbb83fbc4c7e888aab5b2",
+          "nextSHA256": "f2542f20c98d12c9cbf5abac5790249b3713f44d0aaa5764d7eba8a753ae1382"
+        },
+        {
+          "label": "Current original parent ledger schema",
+          "before": "initial['schema']=='pinkha-journal68-gnu-finite-public-inputs-v4'",
+          "after": "initial['schema']=='pinkha-journal68-gnu-finite-public-inputs-v5'",
+          "count": 1,
+          "priorSHA256": "f2542f20c98d12c9cbf5abac5790249b3713f44d0aaa5764d7eba8a753ae1382",
+          "nextSHA256": "6020369502926f496480ba02d69e2f3d433fc013d0d84b57286c9e8f97a9c0b0"
+        },
+        {
+          "label": "Current parent initial refresh provenance and read accounting",
+          "before": "            initial['currentTransitionQualification']==retained['currentTransition'] and\n            initial['retainedPayloadAndELFRangeBytesRead']==core.RETAINED_INPUT_BYTES and",
+          "after": "            initial['currentTransitionQualification']==retained['currentTransition'] and\n            initial['currentRefreshQualification']==retained['currentRefresh'] and\n            initial['retainedRefreshPayloadBytes']==core.CURRENT_REFRESH_INPUT_BYTES and\n            initial['retainedPayloadAndELFRangeBytesRead']==core.RETAINED_INPUT_BYTES and",
+          "count": 1,
+          "priorSHA256": "6020369502926f496480ba02d69e2f3d433fc013d0d84b57286c9e8f97a9c0b0",
+          "nextSHA256": "ed48e31500d162ed109a67fcd9bb26306dc50d0d6cc92c94b6a486255b9e9728"
+        },
+        {
+          "label": "Initial cumulative budget includes current refresh without enlarging it",
+          "before": "                core.CURRENT_TRANSITION_INPUT_BYTES+request['parentInputReadBytes']<=234881024 and",
+          "after": "                core.CURRENT_TRANSITION_INPUT_BYTES+core.CURRENT_REFRESH_INPUT_BYTES+\n                request['parentInputReadBytes']<=234881024 and",
+          "count": 1,
+          "priorSHA256": "ed48e31500d162ed109a67fcd9bb26306dc50d0d6cc92c94b6a486255b9e9728",
+          "nextSHA256": "5b321f778263e443279c575089ae955c1c7004f44e758253ae252a08e3c03e44"
+        },
+        {
+          "label": "Candidate retains exact current refresh bytes",
+          "before": "            candidate['retainedTransitionInputReadBytes']==core.CURRENT_TRANSITION_INPUT_BYTES and\n            candidate['freshInputReadBytes']==current['freshPayloadAndELFRangeBytesRead'],",
+          "after": "            candidate['retainedTransitionInputReadBytes']==core.CURRENT_TRANSITION_INPUT_BYTES and\n            candidate['retainedRefreshInputReadBytes']==core.CURRENT_REFRESH_INPUT_BYTES and\n            candidate['freshInputReadBytes']==current['freshPayloadAndELFRangeBytesRead'],",
+          "count": 1,
+          "priorSHA256": "5b321f778263e443279c575089ae955c1c7004f44e758253ae252a08e3c03e44",
+          "nextSHA256": "580466c40eb38e86b522f450b2994349a8e502b623d89d5ff5fd41654c4cdc89"
+        },
+        {
+          "label": "Original parent metadata check binds exact refresh capsule",
+          "before": "    require(oldcheck['currentTransitionCapsule']==core.CURRENT_TRANSITION_CAPSULE_PIN and\n",
+          "after": "    require(oldcheck['currentTransitionCapsule']==core.CURRENT_TRANSITION_CAPSULE_PIN and\n            oldcheck['currentRefreshCapsule']==core.CURRENT_REFRESH_CAPSULE_PIN and\n",
+          "count": 1,
+          "priorSHA256": "580466c40eb38e86b522f450b2994349a8e502b623d89d5ff5fd41654c4cdc89",
+          "nextSHA256": "e7070b2d7b0364d056d6b4c3efd9c63ea40764332f7354ecccdaff9d805e103d"
+        },
+        {
+          "label": "Current successful original final stdout schema",
+          "before": "final['schema']=='pinkha-journal68-gnu-owner-continuation-qualified-stdout-v2'",
+          "after": "final['schema']=='pinkha-journal68-gnu-owner-continuation-qualified-stdout-v3'",
+          "count": 1,
+          "priorSHA256": "e7070b2d7b0364d056d6b4c3efd9c63ea40764332f7354ecccdaff9d805e103d",
+          "nextSHA256": "74e17ef3447243e56c12cb83086812dfdb4b98d6a7d273f01372f339bec84c37"
+        },
+        {
+          "label": "Current received candidate schema",
+          "before": "candidate['schema']=='pinkha-journal68-gnu-owner-continuation-candidate-v2'",
+          "after": "candidate['schema']=='pinkha-journal68-gnu-owner-continuation-candidate-v3'",
+          "count": 1,
+          "priorSHA256": "74e17ef3447243e56c12cb83086812dfdb4b98d6a7d273f01372f339bec84c37",
+          "nextSHA256": "6443661093ab0ecc7f6d1a50ac119ec73e82f74ef9b59e97c60484aa8dd173a7"
+        },
+        {
+          "label": "Independent exact prior transition and current refresh capsule pins",
+          "before": "            candidate['exactCurrentTransitionCapsule']=={k:PINS['GNU_TRANSITION'][k] for k in ('bytes','sha256','gitBlob')} and",
+          "after": "            candidate['exactCurrentTransitionCapsule']==PRIOR_TRANSITION_PIN and\n            candidate['exactCurrentRefreshCapsule']=={k:PINS['GNU_TRANSITION'][k] for k in ('bytes','sha256','gitBlob')} and",
+          "count": 1,
+          "priorSHA256": "6443661093ab0ecc7f6d1a50ac119ec73e82f74ef9b59e97c60484aa8dd173a7",
+          "nextSHA256": "083f00e97fc9736fdeaa8bb15677a97f7050827ec795ebe7a5064746380ee6a1"
+        },
+        {
+          "label": "Loaded exact core constants agree with the two separately pinned capsules",
+          "before": "    packet=parse(decoded['GNU_PACKET'])\n",
+          "after": "    require(core.CURRENT_TRANSITION_CAPSULE_PIN==PRIOR_TRANSITION_PIN and\n            core.CURRENT_REFRESH_CAPSULE_PIN=={k:PINS['GNU_TRANSITION'][k] for k in ('bytes','sha256','gitBlob')},\n            'exact loaded core prior-transition and current-refresh constants')\n    packet=parse(decoded['GNU_PACKET'])\n",
+          "count": 1,
+          "priorSHA256": "083f00e97fc9736fdeaa8bb15677a97f7050827ec795ebe7a5064746380ee6a1",
+          "nextSHA256": "c1118561ad446456c68d83ee499907fd83fef6be3aada2d4034b1a182046c51a"
+        },
+        {
+          "label": "Whole current candidate joins refresh independently of old19",
+          "before": "            candidate['currentTransitionQualification']==retained['currentTransition'],",
+          "after": "            candidate['currentTransitionQualification']==retained['currentTransition'] and\n            candidate['currentRefreshQualification']==retained['currentRefresh'],",
+          "count": 1,
+          "priorSHA256": "c1118561ad446456c68d83ee499907fd83fef6be3aada2d4034b1a182046c51a",
+          "nextSHA256": "ef80f13f69f8c9792a61627b0f613c2c7620dbb9cb4f0cffd0bc2df34c13561b"
+        },
+        {
+          "label": "Qualified original summary retains both metadata transitions",
+          "before": "        'currentTransitionQualification':copy.deepcopy(retained['currentTransition']),\n",
+          "after": "        'currentTransitionQualification':copy.deepcopy(retained['currentTransition']),\n        'currentRefreshQualification':copy.deepcopy(retained['currentRefresh']),\n",
+          "count": 1,
+          "priorSHA256": "ef80f13f69f8c9792a61627b0f613c2c7620dbb9cb4f0cffd0bc2df34c13561b",
+          "nextSHA256": "e28a8d4bf5c1d1b7851f996804fd8399ae5dc12af3db5133fad35ef0757ac768"
+        },
+        {
+          "label": "Read-only current refresh API",
+          "before": "    @property\n    def qualified_original(self):",
+          "after": "    @property\n    def current_refresh(self):\n        return copy.deepcopy(self._retained['currentRefresh'])\n\n    @property\n    def qualified_original(self):",
+          "count": 1,
+          "priorSHA256": "e28a8d4bf5c1d1b7851f996804fd8399ae5dc12af3db5133fad35ef0757ac768",
+          "nextSHA256": "71ef15ff4f1b7e7accf65315db834433fc45426cfbbe5bde65fcd9bb9b641283"
+        }
+      ]
+    },
+    {
+      "name": "ownership",
+      "source": {
+        "gitBlob": "1445c10bba067ba19ca713b61c344f8fe348bc21",
+        "bytes": 79059,
+        "sha256": "b7a2f2ee7d4b482f369ee5650b59417dc8f9d185fe4b0a4e8e680827701b956e"
+      },
+      "predecessor": {
+        "gitBlob": "4b9ac1a29a9ede705739811888aeb83ea56fc113",
+        "bytes": 67438,
+        "sha256": "71ef15ff4f1b7e7accf65315db834433fc45426cfbbe5bde65fcd9bb9b641283"
+      },
+      "rules": 10,
+      "occurrences": 10,
+      "wholeForward": true,
+      "wholeInverse": true,
+      "allIntermediateSHA256": true,
+      "wholeReadBack": true,
+      "literalRules": [
+        {
+          "label": "Metadata-only inherited core audit dependency",
+          "before": "from pathlib import Path\n",
+          "after": "from pathlib import Path\nimport posixpath\n",
+          "count": 1,
+          "priorSHA256": "71ef15ff4f1b7e7accf65315db834433fc45426cfbbe5bde65fcd9bb9b641283",
+          "nextSHA256": "41cfa99def9cd998abc47888ed1ccc7234b35d71f85dd4bd9341c50a7996711c"
+        },
+        {
+          "label": "Fixed preallocated registry for the one restoration plus six metadata checkers",
+          "before": "        self._signals={signal.SIGALRM,signal.SIGTERM,signal.SIGINT}\n",
+          "after": "        self._signals={signal.SIGALRM,signal.SIGTERM,signal.SIGINT}\n        self._core_owners=[None]*7\n",
+          "count": 1,
+          "priorSHA256": "41cfa99def9cd998abc47888ed1ccc7234b35d71f85dd4bd9341c50a7996711c",
+          "nextSHA256": "49a097a88ec0e89ce364ba52c86f886e002bcaec3d7bd2725e4eb2051f07aa14"
+        },
+        {
+          "label": "Owned metadata result transfer and retained core uncertainty helpers",
+          "before": "    def release(self,fd):\n",
+          "after": "    def register_core(self,instance,base):\n        \"\"\"Retain each metadata-only core owner before its first possible open.\"\"\"\n        self.tick()\n        require(not any(row is not None and row[0] is instance for row in self._core_owners),\n                'one registration per received-input owner')\n        slot=next((i for i,row in enumerate(self._core_owners) if row is None),None)\n        require(slot is not None,'one restored owner plus six fixed metadata checkers')\n        self._core_owners[slot]=[instance,base]\n\n    def acquire_core_result(self,instance,requested,flags,directory=False,recorded=False):\n        \"\"\"Atomically own a return from either of two exact core path helpers.\"\"\"\n        self.tick()\n        matches=[row for row in self._core_owners if row is not None and row[0] is instance]\n        require(len(matches)==1 and type(directory) is bool and type(recorded) is bool and\n                flags==os.O_PATH and type(requested) is str,\n                'registered core, metadata-only O_PATH request and closed helper selector')\n        require(self._pending is None and len(self._owned)<8,\n                'at most eight Reader-owned controls or returned metadata descriptors')\n        base=matches[0][1]\n        entry={'fd':None,'path':requested,'uncertainClose':False}\n        previous=signal.pthread_sigmask(signal.SIG_BLOCK,self._signals)\n        try:\n            self._pending=entry\n            try:\n                if recorded:\n                    answer=base._recorded_directory(instance,requested)\n                    fd=answer\n                else:\n                    answer=base.resolve_open(instance,requested,flags,directory=directory)\n                    fd=answer[0]\n            except BaseException:\n                # The exact core retains any unreturned/uncertain internal record.\n                self._pending=None\n                self._failed=True\n                raise\n            entry['fd']=fd\n            try:\n                self._owned[fd]=entry\n            except BaseException:\n                self._failed=True\n                entry['uncertainClose']=True\n                try:\n                    os.close(fd)\n                except BaseException as error:\n                    self._error('core-return registration cleanup',error)\n                else:\n                    self._pending=None\n                raise\n            self._pending=None\n            return answer\n        finally:\n            self._restore_mask(previous)\n\n    def _core_custody(self):\n        held=[]\n        failed=False\n        count=0\n        for index,row in enumerate(self._core_owners):\n            if row is None:\n                continue\n            count+=1\n            instance,_base=row\n            failed=failed or bool(getattr(instance,'_resolver_failed',False))\n            handles=getattr(instance,'_resolver_handles',())\n            require(type(handles) in (list,tuple) and len(handles)<=33,\n                    'same fixed core root/component custody bound')\n            for record in handles:\n                require(type(record) is list and len(record)==3,\n                        'exact core descriptor/uncertain/transferred record')\n                fd,uncertain,transferred=record\n                require((fd is None or type(fd) is int) and\n                        type(uncertain) is bool and type(transferred) is bool,\n                        'typed exact source-owned resolver record')\n                if fd is not None and not transferred:\n                    held.append({'owner':index,'fd':fd,'uncertainClose':uncertain})\n        return {'registeredOwners':count,'maximumOwners':7,\n                'maximumResolverRecordsPerOwner':33,\n                'untransferredDescriptors':held,'failed':failed,\n                'allClosed':not held}\n\n    def _cleanup_cores(self):\n        \"\"\"Close only certain, untransferred core handles in bounded housekeeping.\"\"\"\n        for row in self._core_owners:\n            if row is None:\n                continue\n            instance,base=row\n            try:\n                handles=getattr(instance,'_resolver_handles',())\n                require(type(handles) in (list,tuple) and len(handles)<=33,\n                        'bounded retained core cleanup records')\n                certain=[record for record in handles\n                         if record[0] is not None and not record[1] and not record[2]]\n                if certain:\n                    base._resolver_cleanup(instance,certain)\n            except BaseException as error:\n                self._error('retained core descriptor cleanup',error)\n\n    def release(self,fd):\n",
+          "count": 1,
+          "priorSHA256": "49a097a88ec0e89ce364ba52c86f886e002bcaec3d7bd2725e4eb2051f07aa14",
+          "nextSHA256": "e0b8a0ddc319a2a2a16551d72658b6335562b639984ea5429839e57ce330fe84"
+        },
+        {
+          "label": "Complete two-domain custody, no universal Reader-only relabel",
+          "before": "    def custody(self):\n        held=list(self._owned.values())\n        if self._pending is not None and not any(self._pending is row for row in held):\n            held.append(self._pending)\n        return {'schema':'pinkha-gnu7-reader-descriptor-custody-v1',\n            'ownedDescriptors':len(held),\n            'pendingRegistration':self._pending is not None,\n            'uncertainDescriptors':[{'fd':row['fd'],'path':row['path']}\n                for row in held if row['uncertainClose']],\n            'closeErrors':list(self._close_errors),\n            'failed':self._failed,'closed':self._closed,\n            'allClosed':not held and not self._close_errors,\n            'maximumOwnedDescriptors':8,\n            'scope':'Reader-created descriptors only; retained core resolver custody is separate'}\n\n",
+          "after": "    def custody(self):\n        held=list(self._owned.values())\n        if self._pending is not None and not any(self._pending is row for row in held):\n            held.append(self._pending)\n        core=self._core_custody()\n        return {'schema':'pinkha-gnu7-reader-descriptor-custody-v2',\n            'ownedDescriptors':len(held),\n            'pendingRegistration':self._pending is not None,\n            'uncertainDescriptors':[{'fd':row['fd'],'path':row['path']}\n                for row in held if row['uncertainClose']],\n            'closeErrors':list(self._close_errors),\n            'failed':self._failed or core['failed'],'closed':self._closed,\n            'allClosed':not held and not self._close_errors and core['allClosed'],\n            'maximumOwnedDescriptors':8,'coreResolverCustody':core,\n            'scope':'Reader controls and returned metadata leaves plus retained internal core resolver records'}\n\n",
+          "count": 1,
+          "priorSHA256": "e0b8a0ddc319a2a2a16551d72658b6335562b639984ea5429839e57ce330fe84",
+          "nextSHA256": "49a3ea7ce5aa538e6c03f237e4a382db07bb3293ca14cd5c8bc5e09400aee024"
+        },
+        {
+          "label": "Final cleanup retains both independent descriptor owners",
+          "before": "        self._closed=True\n        self._cleanup_since(())\n        return self.custody()\n",
+          "after": "        self._closed=True\n        self._cleanup_since(())\n        self._cleanup_cores()\n        return self.custody()\n",
+          "count": 1,
+          "priorSHA256": "49a3ea7ce5aa538e6c03f237e4a382db07bb3293ca14cd5c8bc5e09400aee024",
+          "nextSHA256": "b195740ff2b36bb1376d7170321db5b9a998a41f57dca6dfc26d45427b1155c8"
+        },
+        {
+          "label": "Exact two core audit bodies with ownership-only close adaptation",
+          "before": "def audit_gnu(reader,ledger,core,packet,retained,input_ledger):\n",
+          "after": "def owned_input_type(reader,core):\n    \"\"\"Use exact core metadata predicates with explicit returned-FD ownership.\n\n    No core globals, resolver source, role policy or payload method is changed.\n    Only these two audit bodies route their final leaf closes to this Reader.\n    \"\"\"\n    require(core.LIMITS['components']==32,'unchanged current core component cap')\n    base=core.Inputs\n    class OwnedInputs(base):\n        def __init__(self,selected_sources,checkpoint):\n            base.__init__(self,selected_sources,checkpoint)\n            reader.register_core(self,base)\n\n        def resolve_open(self,requested,leaf_flags,directory=False):\n            return reader.acquire_core_result(self,requested,leaf_flags,directory=directory)\n\n        def _recorded_directory(self,path):\n            return reader.acquire_core_result(self,path,os.O_PATH,recorded=True)\n\n        def audit_preload_control(self):\n            \"\"\"One new current absence control; no historical configuration-inventory claim.\"\"\"\n            self.tick()\n            require(self.current_transition is not None and \"/etc\" in self.namespaces,\n                    \"preload control requires the exact qualified current transition\")\n            fd = self._recorded_directory(\"/etc\")\n            try:\n                require(full11(os.fstat(fd)) == self.namespaces[\"/etc\"],\n                        \"current preload parent full11 before the absent name\")\n                try:\n                    os.stat(\"ld.so.preload\", dir_fd=fd, follow_symlinks=False)\n                except FileNotFoundError:\n                    pass\n                else:\n                    raise RuntimeError(\"GNU finite inputs: current /etc/ld.so.preload must remain absent\")\n                require(full11(os.fstat(fd)) == self.namespaces[\"/etc\"],\n                        \"current preload parent full11 after the absent name\")\n                check = self._recorded_directory(\"/etc\")\n                try:\n                    require(full11(os.fstat(check)) == self.namespaces[\"/etc\"],\n                            \"current preload parent final named full11\")\n                finally:\n                    reader.release(check)\n                self.tick()\n                self.preload_checks += 1\n            finally:\n                reader.release(fd)\n            return {\"path\":\"/etc/ld.so.preload\", \"state\":\"ABSENT\",\n                    \"parentFull11\":list(self.namespaces[\"/etc\"]),\n                    \"completedCurrentChecks\":self.preload_checks,\n                    \"payloadBytesRead\":0, \"symlinkFollowed\":False,\n                    \"historicalAbsenceClaim\":False, \"configurationInventoryComplete\":False}\n\n        def audit(self):\n            self.tick()\n            before_files, before_namespaces, before_links = len(self.files), len(self.namespaces), len(self.symlinks)\n            before_unadmitted = len(self.unadmitted_leaves)\n            for path, record in list(self.files.items()):\n                fd, physical = self.resolve_open(path, os.O_PATH)\n                try:\n                    require(physical == path and full11(os.fstat(fd)) == record[\"metadata11\"],\n                            \"every admitted file final exact full11\")\n                finally:\n                    reader.release(fd)\n            for path, wanted in list(self.unadmitted_leaves.items()):\n                require(path not in self.files and path not in self.namespaces,\n                        \"unadmitted leaf has no file/namespace admission\")\n                fd, physical = self.resolve_open(path, os.O_PATH)\n                try:\n                    require(physical == path and full11(os.fstat(fd)) == wanted,\n                            \"every observed unadmitted leaf final exact full11\")\n                finally:\n                    reader.release(fd)\n            for requested, expected in list(self.aliases.items()):\n                directory = expected in self.namespaces and expected not in self.files\n                if directory:\n                    wanted = self.namespaces[expected]\n                elif expected in self.files:\n                    wanted = self.files[expected][\"metadata11\"]\n                else:\n                    require(expected in self.unadmitted_leaves,\n                            \"every observed alias has an explicit physical metadata owner\")\n                    wanted = self.unadmitted_leaves[expected]\n                fd, physical = self.resolve_open(requested, os.O_PATH, directory=directory)\n                try:\n                    require(physical == expected and full11(os.fstat(fd)) == wanted,\n                            \"all logical alias/current physical bindings unchanged\")\n                finally:\n                    reader.release(fd)\n            # Also audit namespaces and links from an explicitly attempted optional\n            # path that was absent; do not pretend only successful files cover them.\n            for path in list(self.namespaces):\n                fd = self._recorded_directory(path)\n                try:\n                    require(full11(os.fstat(fd)) == self.namespaces[path], \"every recorded namespace final full11\")\n                finally:\n                    reader.release(fd)\n            for path, record in list(self.symlinks.items()):\n                parent = posixpath.dirname(path)\n                name = posixpath.basename(path)\n                fd = self._recorded_directory(parent)\n                try:\n                    before = os.stat(name, dir_fd=fd, follow_symlinks=False)\n                    require(stat.S_ISLNK(before.st_mode) and full11(before) == record[\"metadata11\"],\n                            \"every explicit link final exact identity\")\n                    target = os.readlink(name, dir_fd=fd)\n                    require(base64.b64encode(os.fsencode(target)).decode(\"ascii\") == record[\"targetBase64\"]\n                            and full11(os.stat(name, dir_fd=fd, follow_symlinks=False)) == record[\"metadata11\"],\n                            \"every explicit link final raw target/full11\")\n                finally:\n                    reader.release(fd)\n            require((len(self.files), len(self.namespaces), len(self.symlinks), len(self.unadmitted_leaves)) ==\n                    (before_files, before_namespaces, before_links, before_unadmitted),\n                    \"final audit discovers no new file, namespace, link or unadmitted leaf\")\n            if self.current_transition is not None:\n                self.audit_preload_control()\n            return {\"files\": before_files, \"namespaces\": before_namespaces, \"symlinks\": before_links,\n                    \"unadmittedLeaves\": before_unadmitted,\n                    \"allCurrentNamesAndFull11Equal\": True, \"payloadBytesReplayed\": 0}\n\n    return OwnedInputs\n\ndef audit_gnu(reader,ledger,core,packet,retained,input_ledger):\n",
+          "count": 1,
+          "priorSHA256": "b195740ff2b36bb1376d7170321db5b9a998a41f57dca6dfc26d45427b1155c8",
+          "nextSHA256": "6843abb45a17ad565e280c768fafea2d4b328a649e6398ffb86b95399842c432"
+        },
+        {
+          "label": "Use the same registered metadata-only input type for both checker passes",
+          "before": "        checker = core.Inputs(packet['selectedSources'],input_checkpoint)\n",
+          "after": "        checker = type(input_ledger)(packet['selectedSources'],input_checkpoint)\n",
+          "count": 1,
+          "priorSHA256": "6843abb45a17ad565e280c768fafea2d4b328a649e6398ffb86b95399842c432",
+          "nextSHA256": "30d5242c43023ab709094db1e68f14424d88ce7e5d7c29b089afb4e27d7ec6fc"
+        },
+        {
+          "label": "Both received-ledger file/alias leaf closes retain Reader custody",
+          "before": "def audit_gnu(reader,ledger,core,packet,retained,input_ledger):\n    tick=reader.tick\n    opened=reader.opened\n    public_meta=reader.meta\n    input_checkpoint=reader.tick\n    _retained=retained\n    _input_ledger=input_ledger\n    require(type(ledger) is dict and ledger['schema'] == 'pinkha-journal68-gnu-finite-public-inputs-v5'\n            and ledger['unadmittedLeaves'] == [] and\n            ledger['limits'] == core.LIMITS and\n            ledger['futureBuildInputQualification'] is False and\n            ledger['retainedPayloadAndELFRangeBytesRead'] == core.RETAINED_INPUT_BYTES and\n            ledger['retainedPrefixQualification'] == _retained['summary'] and\n            ledger['currentTransitionQualification'] == _retained['currentTransition'] and\n            ledger['currentRefreshQualification'] == _retained['currentRefresh'] and\n            ledger['retainedRefreshPayloadBytes'] == core.CURRENT_REFRESH_INPUT_BYTES and\n            ledger['retainedTransitionPayloadBytes'] == core.CURRENT_TRANSITION_INPUT_BYTES and\n            0 <= ledger['freshPayloadAndELFRangeBytesRead'] and\n            ledger['actualPayloadAndELFRangeBytesRead'] == core.RETAINED_INPUT_BYTES+\n                core.CURRENT_TRANSITION_INPUT_BYTES+core.CURRENT_REFRESH_INPUT_BYTES+\n                ledger['freshPayloadAndELFRangeBytesRead'] <= 234881024,\n            'reviewed ledger with original, current-transition and genuinely new bytes separately charged')\n    preload = ledger['currentPreloadControl']\n    current_ns = {row['path']:row['metadata11'] for row in _retained['currentLedger']['namespaces']}\n    require(type(preload['completedCurrentChecks']) is int and preload['completedCurrentChecks'] >= 68\n            and preload == {'path':'/etc/ld.so.preload','state':'ABSENT_AT_COMPLETED_CHECKS',\n                'parentFull11':current_ns['/etc'],'completedCurrentChecks':preload['completedCurrentChecks'],\n                'payloadBytesRead':0,'symlinkFollowed':False,'historicalAbsenceClaim':False,\n                'configurationInventoryComplete':False},\n            'fresh fixed preload absence checks surround all34 actually completed child actions')\n    files = ledger['files']\n    namespaces = ledger['namespaces']\n    links = ledger['symlinks']\n    aliases = ledger['logicalAliases']\n    require(type(files) is list and len(files) <= 1175 and\n            type(namespaces) is list and len(namespaces) <= 1024 and\n            type(links) is list and len(links) <= 1024 and\n            type(aliases) is list and len(aliases) <= 4096,'finite actual witness counts')\n    filemap = {}\n    for row in files:\n        core.require_pin(row)\n        require(row['path'] not in filemap and core.path_allowed(row['path']),\n                'unique closed observed physical file path')\n        filemap[row['path']] = row\n    for old in _retained['currentLedger']['files']:\n        require(old['path'] in filemap and all(filemap[old['path']][k] == old[k]\n                for k in ('bytes','sha256','metadata11','first16BytesBase64','elf',\n                          'retainedOriginalMetadata11','currentMetadataObservationPin')) and\n                set(old['roles']) <= set(filemap[old['path']]['roles']) and\n                set(old['requestedPaths']) <= set(filemap[old['path']]['requestedPaths']),\n                'all50 retained byte/ELF witnesses retain separate original and exact current full11 provenance')\n    for source in packet['selectedSources']:\n        require(source['path'] in filemap and all(filemap[source['path']][k] == source[k]\n                for k in ('bytes','sha256','metadata11')),'all23 exact selected original sources')\n    nsmap = {}\n    for row in namespaces:\n        require(set(row) == {'path','metadata11'} and row['path'] not in nsmap,\n                'unique whole namespace witness')\n        core.metadata_shape(row['metadata11'])\n        path = row['path']\n        allowed_ancestors = (*core.SYSTEM_ROOTS,*core.SYSTEM_FILES,*core.PACKAGE_ROOTS,\n                             core.GCC_PROGRAM_ROOT)\n        require(path == '/' or core.path_allowed(path) or\n                any(root.startswith(path+'/') for root in allowed_ancestors),\n                'only declared input namespace/ancestor metadata')\n        nsmap[path] = row['metadata11']\n    require(len({x['path'] for x in links}) == len(links) and\n            len({x['path'] for x in aliases}) == len(aliases),'unique links/logical aliases')\n    retained_ledger = _retained['currentLedger']\n    for old in retained_ledger['namespaces']:\n        require(nsmap.get(old['path']) == old['metadata11'],'all23 separately qualified current namespace full11 exact')\n    for old in retained_ledger['symlinks']:\n        require(old in links,'all16 separately qualified current symlink full11/text rows exact')\n    for old in retained_ledger['logicalAliases']:\n        require(old in aliases,'all77 retained logical-to-physical mappings exact')\n    # This is explicit metadata revalidation of the actual child byte witness.\n    # It does not seed a new accepted byte ledger or replay GNU/header payloads.\n    for _pass in range(2):\n        tick()\n        checker = type(input_ledger)(packet['selectedSources'],input_checkpoint)\n        for row in files:\n            fd,physical = checker.resolve_open(row['path'],os.O_PATH)\n            try:\n                require(physical == row['path'] and full11(os.fstat(fd)) == row['metadata11'],\n                        'all observed files same full11 in final parent namespace')\n            finally:\n                os.close(fd)\n        for row in aliases:\n            require(set(row) == {'path','physicalPath'},'closed actual alias row')\n            physical = row['physicalPath']\n            is_dir = physical in nsmap and physical not in filemap\n            fd,resolved = checker.resolve_open(row['path'],os.O_PATH,directory=is_dir)\n            try:\n                expected = nsmap[physical] if is_dir else filemap[physical]['metadata11']\n                require(resolved == physical and full11(os.fstat(fd)) == expected,\n                        'every recorded logical path still resolves to exact actual input')\n            finally:\n                os.close(fd)\n        for row in links:\n            require(set(row) == {'path','metadata11','targetBase64'} and\n                    core.normalized(row['path']) == row['path'],'closed explicit symlink witness')\n            core.metadata_shape(row['metadata11'])\n            path = Path(row['path'])\n            mark = reader._mark()\n            succeeded = False\n            try:\n                pfd = opened(path.parent,os.O_PATH | os.O_DIRECTORY)\n                before = os.stat(path.name,dir_fd=pfd,follow_symlinks=False)\n                require(stat.S_ISLNK(before.st_mode) and full11(before) == row['metadata11'],\n                        'same explicit symlink full11 before readlink')\n                target = os.readlink(path.name,dir_fd=pfd)\n                require(base64.b64encode(os.fsencode(target)).decode('ascii') == row['targetBase64']\n                        and full11(os.stat(path.name,dir_fd=pfd,follow_symlinks=False)) == row['metadata11'],\n                        'same exact symlink text and complete metadata')\n                succeeded = True\n            except BaseException:\n                reader._failed = True\n                raise\n            finally:\n                reader._finish_scope(mark,succeeded)\n        for path,meta in nsmap.items():\n            require(public_meta(path,True) == meta,'all full11 namespace witnesses unchanged')\n        preload_recheck = _input_ledger.audit_preload_control()\n    return {'currentTransitionCapsule':core.CURRENT_TRANSITION_CAPSULE_PIN,\n            'currentRefreshCapsule':core.CURRENT_REFRESH_CAPSULE_PIN,\n            'currentPreloadAbsence':preload_recheck,'mode':'TWO_METADATA_NAME_SYMLINK_PASSES_OF_ACTUAL_CHILD_BYTE_WITNESS',\n            'files':len(files),'namespaces':len(namespaces),'symlinks':len(links),\n            'aliases':len(aliases),'payloadBytesReread':0,'complete':True}\n\n",
+          "after": "def audit_gnu(reader,ledger,core,packet,retained,input_ledger):\n    tick=reader.tick\n    opened=reader.opened\n    public_meta=reader.meta\n    input_checkpoint=reader.tick\n    _retained=retained\n    _input_ledger=input_ledger\n    require(type(ledger) is dict and ledger['schema'] == 'pinkha-journal68-gnu-finite-public-inputs-v5'\n            and ledger['unadmittedLeaves'] == [] and\n            ledger['limits'] == core.LIMITS and\n            ledger['futureBuildInputQualification'] is False and\n            ledger['retainedPayloadAndELFRangeBytesRead'] == core.RETAINED_INPUT_BYTES and\n            ledger['retainedPrefixQualification'] == _retained['summary'] and\n            ledger['currentTransitionQualification'] == _retained['currentTransition'] and\n            ledger['currentRefreshQualification'] == _retained['currentRefresh'] and\n            ledger['retainedRefreshPayloadBytes'] == core.CURRENT_REFRESH_INPUT_BYTES and\n            ledger['retainedTransitionPayloadBytes'] == core.CURRENT_TRANSITION_INPUT_BYTES and\n            0 <= ledger['freshPayloadAndELFRangeBytesRead'] and\n            ledger['actualPayloadAndELFRangeBytesRead'] == core.RETAINED_INPUT_BYTES+\n                core.CURRENT_TRANSITION_INPUT_BYTES+core.CURRENT_REFRESH_INPUT_BYTES+\n                ledger['freshPayloadAndELFRangeBytesRead'] <= 234881024,\n            'reviewed ledger with original, current-transition and genuinely new bytes separately charged')\n    preload = ledger['currentPreloadControl']\n    current_ns = {row['path']:row['metadata11'] for row in _retained['currentLedger']['namespaces']}\n    require(type(preload['completedCurrentChecks']) is int and preload['completedCurrentChecks'] >= 68\n            and preload == {'path':'/etc/ld.so.preload','state':'ABSENT_AT_COMPLETED_CHECKS',\n                'parentFull11':current_ns['/etc'],'completedCurrentChecks':preload['completedCurrentChecks'],\n                'payloadBytesRead':0,'symlinkFollowed':False,'historicalAbsenceClaim':False,\n                'configurationInventoryComplete':False},\n            'fresh fixed preload absence checks surround all34 actually completed child actions')\n    files = ledger['files']\n    namespaces = ledger['namespaces']\n    links = ledger['symlinks']\n    aliases = ledger['logicalAliases']\n    require(type(files) is list and len(files) <= 1175 and\n            type(namespaces) is list and len(namespaces) <= 1024 and\n            type(links) is list and len(links) <= 1024 and\n            type(aliases) is list and len(aliases) <= 4096,'finite actual witness counts')\n    filemap = {}\n    for row in files:\n        core.require_pin(row)\n        require(row['path'] not in filemap and core.path_allowed(row['path']),\n                'unique closed observed physical file path')\n        filemap[row['path']] = row\n    for old in _retained['currentLedger']['files']:\n        require(old['path'] in filemap and all(filemap[old['path']][k] == old[k]\n                for k in ('bytes','sha256','metadata11','first16BytesBase64','elf',\n                          'retainedOriginalMetadata11','currentMetadataObservationPin')) and\n                set(old['roles']) <= set(filemap[old['path']]['roles']) and\n                set(old['requestedPaths']) <= set(filemap[old['path']]['requestedPaths']),\n                'all50 retained byte/ELF witnesses retain separate original and exact current full11 provenance')\n    for source in packet['selectedSources']:\n        require(source['path'] in filemap and all(filemap[source['path']][k] == source[k]\n                for k in ('bytes','sha256','metadata11')),'all23 exact selected original sources')\n    nsmap = {}\n    for row in namespaces:\n        require(set(row) == {'path','metadata11'} and row['path'] not in nsmap,\n                'unique whole namespace witness')\n        core.metadata_shape(row['metadata11'])\n        path = row['path']\n        allowed_ancestors = (*core.SYSTEM_ROOTS,*core.SYSTEM_FILES,*core.PACKAGE_ROOTS,\n                             core.GCC_PROGRAM_ROOT)\n        require(path == '/' or core.path_allowed(path) or\n                any(root.startswith(path+'/') for root in allowed_ancestors),\n                'only declared input namespace/ancestor metadata')\n        nsmap[path] = row['metadata11']\n    require(len({x['path'] for x in links}) == len(links) and\n            len({x['path'] for x in aliases}) == len(aliases),'unique links/logical aliases')\n    retained_ledger = _retained['currentLedger']\n    for old in retained_ledger['namespaces']:\n        require(nsmap.get(old['path']) == old['metadata11'],'all23 separately qualified current namespace full11 exact')\n    for old in retained_ledger['symlinks']:\n        require(old in links,'all16 separately qualified current symlink full11/text rows exact')\n    for old in retained_ledger['logicalAliases']:\n        require(old in aliases,'all77 retained logical-to-physical mappings exact')\n    # This is explicit metadata revalidation of the actual child byte witness.\n    # It does not seed a new accepted byte ledger or replay GNU/header payloads.\n    for _pass in range(2):\n        tick()\n        checker = type(input_ledger)(packet['selectedSources'],input_checkpoint)\n        for row in files:\n            fd,physical = checker.resolve_open(row['path'],os.O_PATH)\n            try:\n                require(physical == row['path'] and full11(os.fstat(fd)) == row['metadata11'],\n                        'all observed files same full11 in final parent namespace')\n            finally:\n                reader.release(fd)\n        for row in aliases:\n            require(set(row) == {'path','physicalPath'},'closed actual alias row')\n            physical = row['physicalPath']\n            is_dir = physical in nsmap and physical not in filemap\n            fd,resolved = checker.resolve_open(row['path'],os.O_PATH,directory=is_dir)\n            try:\n                expected = nsmap[physical] if is_dir else filemap[physical]['metadata11']\n                require(resolved == physical and full11(os.fstat(fd)) == expected,\n                        'every recorded logical path still resolves to exact actual input')\n            finally:\n                reader.release(fd)\n        for row in links:\n            require(set(row) == {'path','metadata11','targetBase64'} and\n                    core.normalized(row['path']) == row['path'],'closed explicit symlink witness')\n            core.metadata_shape(row['metadata11'])\n            path = Path(row['path'])\n            mark = reader._mark()\n            succeeded = False\n            try:\n                pfd = opened(path.parent,os.O_PATH | os.O_DIRECTORY)\n                before = os.stat(path.name,dir_fd=pfd,follow_symlinks=False)\n                require(stat.S_ISLNK(before.st_mode) and full11(before) == row['metadata11'],\n                        'same explicit symlink full11 before readlink')\n                target = os.readlink(path.name,dir_fd=pfd)\n                require(base64.b64encode(os.fsencode(target)).decode('ascii') == row['targetBase64']\n                        and full11(os.stat(path.name,dir_fd=pfd,follow_symlinks=False)) == row['metadata11'],\n                        'same exact symlink text and complete metadata')\n                succeeded = True\n            except BaseException:\n                reader._failed = True\n                raise\n            finally:\n                reader._finish_scope(mark,succeeded)\n        for path,meta in nsmap.items():\n            require(public_meta(path,True) == meta,'all full11 namespace witnesses unchanged')\n        preload_recheck = _input_ledger.audit_preload_control()\n    return {'currentTransitionCapsule':core.CURRENT_TRANSITION_CAPSULE_PIN,\n            'currentRefreshCapsule':core.CURRENT_REFRESH_CAPSULE_PIN,\n            'currentPreloadAbsence':preload_recheck,'mode':'TWO_METADATA_NAME_SYMLINK_PASSES_OF_ACTUAL_CHILD_BYTE_WITNESS',\n            'files':len(files),'namespaces':len(namespaces),'symlinks':len(links),\n            'aliases':len(aliases),'payloadBytesReread':0,'complete':True}\n\n",
+          "count": 1,
+          "priorSHA256": "30d5242c43023ab709094db1e68f14424d88ce7e5d7c29b089afb4e27d7ec6fc",
+          "nextSHA256": "16ed8b9c5997a64d7c3aa3a1b6c3375ddf71ec24c0037bd9f3471e195a2929ae"
+        },
+        {
+          "label": "Original restoration uses the same context-bound owned metadata type",
+          "before": "    input_ledger=core.Inputs(packet['selectedSources'],reader.tick)\n",
+          "after": "    input_type=owned_input_type(reader,core)\n    input_ledger=input_type(packet['selectedSources'],reader.tick)\n",
+          "count": 1,
+          "priorSHA256": "16ed8b9c5997a64d7c3aa3a1b6c3375ddf71ec24c0037bd9f3471e195a2929ae",
+          "nextSHA256": "c2e8021fa5a4950d278436690bcd0e16c67f587a076822b7c712e1afc1a6828d"
+        },
+        {
+          "label": "Close report covers both physical ownership domains",
+          "before": "            'scope':'Reader-created descriptors only; retained core resolver custody is separate'}",
+          "after": "            'scope':'Reader controls/returned metadata leaves and retained core internal resolver custody'}",
+          "count": 1,
+          "priorSHA256": "c2e8021fa5a4950d278436690bcd0e16c67f587a076822b7c712e1afc1a6828d",
+          "nextSHA256": "b7a2f2ee7d4b482f369ee5650b59417dc8f9d185fe4b0a4e8e680827701b956e"
+        }
+      ]
+    },
+    {
+      "name": "fatal-close",
+      "source": {
+        "gitBlob": "24acd1dffbaf1c8018d20549ee236d2aaaee6714",
+        "bytes": 79080,
+        "sha256": "f840ae39845bb71be2ba65d612e05c71733cf4168fee64a0d3673ee6193850a5"
+      },
+      "predecessor": {
+        "gitBlob": "1445c10bba067ba19ca713b61c344f8fe348bc21",
+        "bytes": 79059,
+        "sha256": "b7a2f2ee7d4b482f369ee5650b59417dc8f9d185fe4b0a4e8e680827701b956e"
+      },
+      "rules": 1,
+      "occurrences": 1,
+      "wholeForward": true,
+      "wholeInverse": true,
+      "allIntermediateSHA256": true,
+      "wholeReadBack": true,
+      "literalRules": [
+        {
+          "label": "Explicit component failure remains fatal even after physical cleanup",
+          "before": "        if not custody['allClosed'] or self._active or self._completed!=1:\n",
+          "after": "        if custody['failed'] or not custody['allClosed'] or self._active or self._completed!=1:\n",
+          "count": 1,
+          "priorSHA256": "b7a2f2ee7d4b482f369ee5650b59417dc8f9d185fe4b0a4e8e680827701b956e",
+          "nextSHA256": "f840ae39845bb71be2ba65d612e05c71733cf4168fee64a0d3673ee6193850a5"
+        }
+      ]
+    }
+  ],
+  "totalRules": 37,
+  "totalOccurrences": 56,
+  "wholeChainForwardAndReverse": true,
+  "definitionMapMethod": "Exact line/indentation/text spans only; no Python parse or import. Top-level spans include adjacent constants and separators until the next top-level definition.",
+  "topLevelSpans": {
+    "previous": [
+      {
+        "name": "require",
+        "start": 33,
+        "end": 36,
+        "bytes": 108,
+        "sha256": "284ad7f9d32f42d183cd56977e43d321c18a2647251bbb154cde89a950a58a93"
+      },
+      {
+        "name": "canonical",
+        "start": 37,
+        "end": 40,
+        "bytes": 160,
+        "sha256": "ea2ab04a2cc20aa2416d1fc41ae625b1c864beb075bd0df217d9e0ddc82cbe26"
+      },
+      {
+        "name": "digest",
+        "start": 41,
+        "end": 43,
+        "bytes": 75,
+        "sha256": "a7d211785f19198a3e2b300d840216af606dc4660c5b6eccc1cf05cf54813050"
+      },
+      {
+        "name": "full11",
+        "start": 44,
+        "end": 48,
+        "bytes": 230,
+        "sha256": "4cfb3c2d69af1dc717857a3886c5fddbe80e2d0c3e1c598c224ba732b6cfe08a"
+      },
+      {
+        "name": "metadata_shape",
+        "start": 49,
+        "end": 53,
+        "bytes": 231,
+        "sha256": "deced16bf08b4548568891d33c57a760afe4a954fc35cde11f429d81bd4fec23"
+      },
+      {
+        "name": "unique",
+        "start": 54,
+        "end": 60,
+        "bytes": 164,
+        "sha256": "ff2044798b7c906c6298e003b7ec776eb14c39c619ef7b449289e8a70c66c888"
+      },
+      {
+        "name": "parse",
+        "start": 61,
+        "end": 65,
+        "bytes": 256,
+        "sha256": "8ce900cb3cbc11cbaac52bd8bd4b45cee2da0883ce52f38743038af2e9e600f4"
+      },
+      {
+        "name": "original_envelope",
+        "start": 66,
+        "end": 76,
+        "bytes": 527,
+        "sha256": "dec91e932fca7ec6f9122ad0256af365acdd3f08900fc08a7d783b2ad38e33be"
+      },
+      {
+        "name": "record",
+        "start": 77,
+        "end": 85,
+        "bytes": 360,
+        "sha256": "91ef19371c4a23484203f9fabb1718b4fdda1a6873a30800a9a9c6038430f39f"
+      },
+      {
+        "name": "pin3",
+        "start": 86,
+        "end": 95,
+        "bytes": 578,
+        "sha256": "792d010e209888a163df4b75bf06af8e0ff9f2b2501212132685e3b540576fd7"
+      },
+      {
+        "name": "only_pin",
+        "start": 96,
+        "end": 98,
+        "bytes": 86,
+        "sha256": "afaf59667ab88fd80420e8db10d52b2356930005e3934a42d209a45997d92679"
+      },
+      {
+        "name": "git_hash",
+        "start": 99,
+        "end": 101,
+        "bytes": 98,
+        "sha256": "ff0b3e59a04ff771f9cc2e1da5fd81901152ff001ee6090a9aee0c47fc506e9d"
+      },
+      {
+        "name": "load_library",
+        "start": 102,
+        "end": 107,
+        "bytes": 200,
+        "sha256": "1bb5fb22e43089e309e1eec3dc37be9c961f3436a3b493c6dff55477f7b0d41d"
+      },
+      {
+        "name": "inflate",
+        "start": 108,
+        "end": 123,
+        "bytes": 885,
+        "sha256": "f60ac250521522a40c6f8a660066407588398781ad15a3bb30dab0763fdf2ade"
+      },
+      {
+        "name": "background",
+        "start": 124,
+        "end": 142,
+        "bytes": 1180,
+        "sha256": "66478bbbd43003805214b6c8662d8caf0507dc809aa3309b1e2314201f68e491"
+      },
+      {
+        "name": "normal_f9",
+        "start": 143,
+        "end": 151,
+        "bytes": 610,
+        "sha256": "52bf42743b2f757db12ecaacd673911add33a1fd312aef6c199cdf987a2b085d"
+      },
+      {
+        "name": "Reader",
+        "start": 152,
+        "end": 416,
+        "bytes": 10783,
+        "sha256": "7c46e6e255bbdbbea4bc841aead83e675a3fe7a93a06160731aedaa8c3f351db"
+      },
+      {
+        "name": "audit_gnu",
+        "start": 417,
+        "end": 541,
+        "bytes": 7718,
+        "sha256": "4c5cf2915f017fb2e74e60c6786e828d083570286863d739fdfd084e4451a457"
+      },
+      {
+        "name": "reparse_retained_dry_run",
+        "start": 542,
+        "end": 580,
+        "bytes": 2542,
+        "sha256": "23cad5c1901a8c20e98ca2e12f7b5aece9d13440b0b2ba9f4807de54275672d9"
+      },
+      {
+        "name": "qualify_observation",
+        "start": 581,
+        "end": 709,
+        "bytes": 9408,
+        "sha256": "c45ecc68e6a7e140718744ebe4d1a80cc9e3d4f449c912d573e2e54677aac279"
+      },
+      {
+        "name": "owned_directories",
+        "start": 710,
+        "end": 724,
+        "bytes": 760,
+        "sha256": "f827b7665d8ece102ce46d9c8d987007514c223465506f91919dd5521aa15be7"
+      },
+      {
+        "name": "received_context",
+        "start": 725,
+        "end": 824,
+        "bytes": 7795,
+        "sha256": "f50b12007e07ee3fa7ffd98ba2006981c5f274332c511e874d18cdd3d27a930a"
+      },
+      {
+        "name": "_qualify_gnu6",
+        "start": 825,
+        "end": 936,
+        "bytes": 7802,
+        "sha256": "0bf117689a0144ced36a43b0ccc3919b07de4faf984223547ebe6e6d906c988b"
+      },
+      {
+        "name": "GNU6Observation",
+        "start": 937,
+        "end": 1083,
+        "bytes": 5930,
+        "sha256": "badb89f29e4e35ccab0ebaf776113852bcac9c9677af30b4484db4d6a41eb91e"
+      }
+    ],
+    "current": [
+      {
+        "name": "require",
+        "start": 35,
+        "end": 38,
+        "bytes": 108,
+        "sha256": "284ad7f9d32f42d183cd56977e43d321c18a2647251bbb154cde89a950a58a93",
+        "wholeExactPredecessor": true,
+        "wholeExactFormatStage": true
+      },
+      {
+        "name": "canonical",
+        "start": 39,
+        "end": 42,
+        "bytes": 160,
+        "sha256": "ea2ab04a2cc20aa2416d1fc41ae625b1c864beb075bd0df217d9e0ddc82cbe26",
+        "wholeExactPredecessor": true,
+        "wholeExactFormatStage": true
+      },
+      {
+        "name": "digest",
+        "start": 43,
+        "end": 45,
+        "bytes": 75,
+        "sha256": "a7d211785f19198a3e2b300d840216af606dc4660c5b6eccc1cf05cf54813050",
+        "wholeExactPredecessor": true,
+        "wholeExactFormatStage": true
+      },
+      {
+        "name": "full11",
+        "start": 46,
+        "end": 50,
+        "bytes": 230,
+        "sha256": "4cfb3c2d69af1dc717857a3886c5fddbe80e2d0c3e1c598c224ba732b6cfe08a",
+        "wholeExactPredecessor": true,
+        "wholeExactFormatStage": true
+      },
+      {
+        "name": "metadata_shape",
+        "start": 51,
+        "end": 55,
+        "bytes": 231,
+        "sha256": "deced16bf08b4548568891d33c57a760afe4a954fc35cde11f429d81bd4fec23",
+        "wholeExactPredecessor": true,
+        "wholeExactFormatStage": true
+      },
+      {
+        "name": "unique",
+        "start": 56,
+        "end": 62,
+        "bytes": 164,
+        "sha256": "ff2044798b7c906c6298e003b7ec776eb14c39c619ef7b449289e8a70c66c888",
+        "wholeExactPredecessor": true,
+        "wholeExactFormatStage": true
+      },
+      {
+        "name": "parse",
+        "start": 63,
+        "end": 67,
+        "bytes": 256,
+        "sha256": "8ce900cb3cbc11cbaac52bd8bd4b45cee2da0883ce52f38743038af2e9e600f4",
+        "wholeExactPredecessor": true,
+        "wholeExactFormatStage": true
+      },
+      {
+        "name": "original_envelope",
+        "start": 68,
+        "end": 78,
+        "bytes": 527,
+        "sha256": "dec91e932fca7ec6f9122ad0256af365acdd3f08900fc08a7d783b2ad38e33be",
+        "wholeExactPredecessor": true,
+        "wholeExactFormatStage": true
+      },
+      {
+        "name": "record",
+        "start": 79,
+        "end": 87,
+        "bytes": 360,
+        "sha256": "91ef19371c4a23484203f9fabb1718b4fdda1a6873a30800a9a9c6038430f39f",
+        "wholeExactPredecessor": true,
+        "wholeExactFormatStage": true
+      },
+      {
+        "name": "pin3",
+        "start": 88,
+        "end": 97,
+        "bytes": 578,
+        "sha256": "792d010e209888a163df4b75bf06af8e0ff9f2b2501212132685e3b540576fd7",
+        "wholeExactPredecessor": true,
+        "wholeExactFormatStage": true
+      },
+      {
+        "name": "only_pin",
+        "start": 98,
+        "end": 100,
+        "bytes": 86,
+        "sha256": "afaf59667ab88fd80420e8db10d52b2356930005e3934a42d209a45997d92679",
+        "wholeExactPredecessor": true,
+        "wholeExactFormatStage": true
+      },
+      {
+        "name": "git_hash",
+        "start": 101,
+        "end": 103,
+        "bytes": 98,
+        "sha256": "ff0b3e59a04ff771f9cc2e1da5fd81901152ff001ee6090a9aee0c47fc506e9d",
+        "wholeExactPredecessor": true,
+        "wholeExactFormatStage": true
+      },
+      {
+        "name": "load_library",
+        "start": 104,
+        "end": 109,
+        "bytes": 200,
+        "sha256": "1bb5fb22e43089e309e1eec3dc37be9c961f3436a3b493c6dff55477f7b0d41d",
+        "wholeExactPredecessor": true,
+        "wholeExactFormatStage": true
+      },
+      {
+        "name": "inflate",
+        "start": 110,
+        "end": 125,
+        "bytes": 885,
+        "sha256": "f60ac250521522a40c6f8a660066407588398781ad15a3bb30dab0763fdf2ade",
+        "wholeExactPredecessor": true,
+        "wholeExactFormatStage": true
+      },
+      {
+        "name": "background",
+        "start": 126,
+        "end": 144,
+        "bytes": 1180,
+        "sha256": "66478bbbd43003805214b6c8662d8caf0507dc809aa3309b1e2314201f68e491",
+        "wholeExactPredecessor": true,
+        "wholeExactFormatStage": true
+      },
+      {
+        "name": "normal_f9",
+        "start": 145,
+        "end": 153,
+        "bytes": 610,
+        "sha256": "52bf42743b2f757db12ecaacd673911add33a1fd312aef6c199cdf987a2b085d",
+        "wholeExactPredecessor": true,
+        "wholeExactFormatStage": true
+      },
+      {
+        "name": "Reader",
+        "start": 154,
+        "end": 518,
+        "bytes": 15561,
+        "sha256": "e328663379a45a47b7d6b7ffa441e248d9c3139d1c092a6e9d0136076a75a185",
+        "wholeExactPredecessor": false,
+        "wholeExactFormatStage": false
+      },
+      {
+        "name": "owned_input_type",
+        "start": 519,
+        "end": 639,
+        "bytes": 6753,
+        "sha256": "2825c7a33f4c6f8a9480ce7c29f56d74a8c9a53cfe35b4a71ff48147a0328de5",
+        "wholeExactPredecessor": false,
+        "wholeExactFormatStage": false
+      },
+      {
+        "name": "audit_gnu",
+        "start": 640,
+        "end": 768,
+        "bytes": 8032,
+        "sha256": "52dd7a29fff5be1d72c086254c5d9a7cb2d5d433a932293d989e549c97e2f237",
+        "wholeExactPredecessor": false,
+        "wholeExactFormatStage": false
+      },
+      {
+        "name": "reparse_retained_dry_run",
+        "start": 769,
+        "end": 807,
+        "bytes": 2542,
+        "sha256": "23cad5c1901a8c20e98ca2e12f7b5aece9d13440b0b2ba9f4807de54275672d9",
+        "wholeExactPredecessor": true,
+        "wholeExactFormatStage": true
+      },
+      {
+        "name": "qualify_observation",
+        "start": 808,
+        "end": 942,
+        "bytes": 9907,
+        "sha256": "91e1643e4eaa576b9e05aac69cc6286b3f1607bc5950a1774fc3ad53569203db",
+        "wholeExactPredecessor": false,
+        "wholeExactFormatStage": true
+      },
+      {
+        "name": "owned_directories",
+        "start": 943,
+        "end": 957,
+        "bytes": 760,
+        "sha256": "051243ad8c93178759d4e6bc07ae97a0211bb0dd3c41b6f0fdcfa0f5b7f4c321",
+        "wholeExactPredecessor": false,
+        "wholeExactFormatStage": true
+      },
+      {
+        "name": "received_context",
+        "start": 958,
+        "end": 1064,
+        "bytes": 8411,
+        "sha256": "bbba9857bec93303afa2896231f9f158ba462c7114cf550d9ff2019cd630eca5",
+        "wholeExactPredecessor": false,
+        "wholeExactFormatStage": true
+      },
+      {
+        "name": "_qualify_gnu7",
+        "start": 1065,
+        "end": 1183,
+        "bytes": 8359,
+        "sha256": "01123db6b9947d5568e542ece87f8afd9485f574fb07ae66cee2cda11c3e0f78",
+        "wholeExactPredecessor": false,
+        "wholeExactFormatStage": false
+      },
+      {
+        "name": "GNU7Observation",
+        "start": 1184,
+        "end": 1334,
+        "bytes": 6069,
+        "sha256": "2dc351411bdb83db22719fdcdde6b1c3d1c4838be110c10bd5f87ea1a425f646",
+        "wholeExactPredecessor": false,
+        "wholeExactFormatStage": false
+      }
+    ]
+  },
+  "sourceHeader": {
+    "bytes": 3357,
+    "sha256": "2dc2ccb76b061d9b56c5fcb89408493eca0afa07cbe979e3ae34c43c35e98a5e"
+  },
+  "definingJoins": {
+    "source": {
+      "gitBlob": "24acd1dffbaf1c8018d20549ee236d2aaaee6714",
+      "bytes": 79080,
+      "sha256": "f840ae39845bb71be2ba65d612e05c71733cf4168fee64a0d3673ee6193850a5"
+    },
+    "producer": {
+      "gitBlob": "f35c730321451a635afc1d77cfc2d9bef0b5075e",
+      "bytes": 69621,
+      "sha256": "4cab5765ec43863565ff4553fee948adca6ca56ca078e561429a4c7935423a8a"
+    },
+    "producerQualifier": {
+      "donor": {
+        "computedGitBlob": "e60e6b97bb9ce8145d10e29bb98ebefb6c698cfb",
+        "bytes": 9383,
+        "sha256": "94e7a631c83e7640c5baa5a1d17f8e808ea2707c830696519a4ab1740c2e9fdb",
+        "remoteBlobCreated": false
+      },
+      "current": {
+        "computedGitBlob": "14978d143b10ead194831d413fbe5b86c387032f",
+        "bytes": 9583,
+        "sha256": "e40ff0ad7635c0e9ec6cce5e03ba41ea80e475e0533a01124083c61e6e8c5cd7",
+        "remoteBlobCreated": false
+      },
+      "rules": [
+        {
+          "label": "Explicit current received context, exact predicates inherited",
+          "before": "def qualify_observation(value,terminal,packet,request_pin,core):\n",
+          "after": "def qualify_observation(value,terminal,packet,request_pin,controls,row,request,candidate,\n                        core,retained,supervisor):\n    _retained=retained\n    _controls=controls\n    b=supervisor\n",
+          "count": 1
+        },
+        {
+          "label": "Actual retained original identity joins replace forbidden old-PID lookup",
+          "before": "    row = _ledger[0]\n    require(policy['leader']['pid'] == policy['leader']['pgid'] == policy['leader']['sid'] == row['pid']\n            and policy['leader']['ppid'] == os.getpid() and\n            policy['parentProcess'] == b.process_identity(os.getpid()),\n            'actual original f9 leader and current parent')\n    leader_key = str(row['pid'])+':'+str(policy['leader']['startTicks'])\n    require(_observed_group.get(leader_key) == policy['leader'],'independently sampled actual leader identity')\n",
+          "after": "    require(policy['leader']['pid'] == policy['leader']['pgid'] == policy['leader']['sid'] == row['pid']\n            and policy['leader']['ppid'] == request['parentProcess']['pid'] and\n            policy['parentProcess'] == request['parentProcess'] and\n            policy['leader']['startTicks'] > 0 and\n            policy['leader'] in candidate['observedOwnedIdentities'] and\n            candidate['positiveGroupAbsenceLatched'] is True,\n            'original independently sampled leader/parent and latched normal absence; no old PID probe')\n",
+          "count": 1
+        },
+        {
+          "label": "Source-pinned retained dry-run context",
+          "before": "dry_join = reparse_retained_dry_run(value,core)",
+          "after": "dry_join = reparse_retained_dry_run(value,core,retained,supervisor)",
+          "count": 1
+        }
+      ],
+      "wholeForward": true,
+      "wholeInverse": true
+    },
+    "wholeSupervisorLoader": {
+      "pin": {
+        "computedGitBlob": "fb9e701ee532a7397390c93a3c3c3b7543b04324",
+        "bytes": 3707,
+        "sha256": "4f33f304fc184f616a871c70d1a7c979b22a014e2fe47589ca9e805188fd9e95",
+        "remoteBlobCreated": false
+      },
+      "literalEqual": true
+    },
+    "coreAuditDefinitions": [
+      {
+        "name": "Inputs.audit_preload_control",
+        "donorSource": {
+          "gitBlob": "8a94cb603657bbdbedec23333a9dec510815f7b0",
+          "bytes": 120332,
+          "sha256": "e632975889a648c48e68be03d71dcb5b84768f76753b511a5b3b8265d54b1e34"
+        },
+        "donorDefinition": {
+          "computedGitBlob": "1473d11c22e4ffaf86df96d7148e11359db43c40",
+          "bytes": 1645,
+          "sha256": "aa3ed7331bd4506d5d5dd52bfd1a05b4763bb010e294d7188ca8c3c22233388b",
+          "remoteBlobCreated": false
+        },
+        "currentUnindentedDefinition": {
+          "computedGitBlob": "518e17efc09b19214cf7a7a3bc5f1399a98004b7",
+          "bytes": 1657,
+          "sha256": "6e75cc1c276fef2b8519273dcae647b9974b632fc3ef4d7e60c7f29ab40b6a34",
+          "remoteBlobCreated": false
+        },
+        "closeSites": 2,
+        "wholeDonorExact": true,
+        "wholeCloseInverse": true,
+        "wholeIndentedEmbedded": true
+      },
+      {
+        "name": "Inputs.audit",
+        "donorSource": {
+          "gitBlob": "8a94cb603657bbdbedec23333a9dec510815f7b0",
+          "bytes": 120332,
+          "sha256": "e632975889a648c48e68be03d71dcb5b84768f76753b511a5b3b8265d54b1e34"
+        },
+        "donorDefinition": {
+          "computedGitBlob": "b338e62534a99716159e0f69adadf60ff71838f1",
+          "bytes": 3788,
+          "sha256": "b57820831ddaea585ccaf2d7420e3ea2989734181e97e0393c569e31875feb84",
+          "remoteBlobCreated": false
+        },
+        "currentUnindentedDefinition": {
+          "computedGitBlob": "746612f992a7828e95ceef020ff6ae94c4408c41",
+          "bytes": 3818,
+          "sha256": "62d93d822056d8db0f01a11531e1740a025c040b3b6d518ba48cb3b3ebe1bd96",
+          "remoteBlobCreated": false
+        },
+        "closeSites": 5,
+        "wholeDonorExact": true,
+        "wholeCloseInverse": true,
+        "wholeIndentedEmbedded": true
+      }
+    ],
+    "localLocatorCorrection": {
+      "priorDelimiter": "def main(",
+      "correctDelimiter": "SUPERVISOR_LOADER = ",
+      "reason": "The parent loader constant follows the whole qualifier before main; the prior text selector accidentally included it.",
+      "sourceChanged": false
+    }
+  },
+  "completeCoreAuditAdaptations": [
+    {
+      "name": "Inputs.audit_preload_control",
+      "donorSource": {
+        "gitBlob": "8a94cb603657bbdbedec23333a9dec510815f7b0",
+        "bytes": 120332,
+        "sha256": "e632975889a648c48e68be03d71dcb5b84768f76753b511a5b3b8265d54b1e34"
+      },
+      "before": "    def audit_preload_control(self):\n        \"\"\"One new current absence control; no historical configuration-inventory claim.\"\"\"\n        self.tick()\n        require(self.current_transition is not None and \"/etc\" in self.namespaces,\n                \"preload control requires the exact qualified current transition\")\n        fd = self._recorded_directory(\"/etc\")\n        try:\n            require(full11(os.fstat(fd)) == self.namespaces[\"/etc\"],\n                    \"current preload parent full11 before the absent name\")\n            try:\n                os.stat(\"ld.so.preload\", dir_fd=fd, follow_symlinks=False)\n            except FileNotFoundError:\n                pass\n            else:\n                raise RuntimeError(\"GNU finite inputs: current /etc/ld.so.preload must remain absent\")\n            require(full11(os.fstat(fd)) == self.namespaces[\"/etc\"],\n                    \"current preload parent full11 after the absent name\")\n            check = self._recorded_directory(\"/etc\")\n            try:\n                require(full11(os.fstat(check)) == self.namespaces[\"/etc\"],\n                        \"current preload parent final named full11\")\n            finally:\n                os.close(check)\n            self.tick()\n            self.preload_checks += 1\n        finally:\n            os.close(fd)\n        return {\"path\":\"/etc/ld.so.preload\", \"state\":\"ABSENT\",\n                \"parentFull11\":list(self.namespaces[\"/etc\"]),\n                \"completedCurrentChecks\":self.preload_checks,\n                \"payloadBytesRead\":0, \"symlinkFollowed\":False,\n                \"historicalAbsenceClaim\":False, \"configurationInventoryComplete\":False}\n\n",
+      "after": "    def audit_preload_control(self):\n        \"\"\"One new current absence control; no historical configuration-inventory claim.\"\"\"\n        self.tick()\n        require(self.current_transition is not None and \"/etc\" in self.namespaces,\n                \"preload control requires the exact qualified current transition\")\n        fd = self._recorded_directory(\"/etc\")\n        try:\n            require(full11(os.fstat(fd)) == self.namespaces[\"/etc\"],\n                    \"current preload parent full11 before the absent name\")\n            try:\n                os.stat(\"ld.so.preload\", dir_fd=fd, follow_symlinks=False)\n            except FileNotFoundError:\n                pass\n            else:\n                raise RuntimeError(\"GNU finite inputs: current /etc/ld.so.preload must remain absent\")\n            require(full11(os.fstat(fd)) == self.namespaces[\"/etc\"],\n                    \"current preload parent full11 after the absent name\")\n            check = self._recorded_directory(\"/etc\")\n            try:\n                require(full11(os.fstat(check)) == self.namespaces[\"/etc\"],\n                        \"current preload parent final named full11\")\n            finally:\n                reader.release(check)\n            self.tick()\n            self.preload_checks += 1\n        finally:\n            reader.release(fd)\n        return {\"path\":\"/etc/ld.so.preload\", \"state\":\"ABSENT\",\n                \"parentFull11\":list(self.namespaces[\"/etc\"]),\n                \"completedCurrentChecks\":self.preload_checks,\n                \"payloadBytesRead\":0, \"symlinkFollowed\":False,\n                \"historicalAbsenceClaim\":False, \"configurationInventoryComplete\":False}\n\n",
+      "closeSites": 2
+    },
+    {
+      "name": "Inputs.audit",
+      "donorSource": {
+        "gitBlob": "8a94cb603657bbdbedec23333a9dec510815f7b0",
+        "bytes": 120332,
+        "sha256": "e632975889a648c48e68be03d71dcb5b84768f76753b511a5b3b8265d54b1e34"
+      },
+      "before": "    def audit(self):\n        self.tick()\n        before_files, before_namespaces, before_links = len(self.files), len(self.namespaces), len(self.symlinks)\n        before_unadmitted = len(self.unadmitted_leaves)\n        for path, record in list(self.files.items()):\n            fd, physical = self.resolve_open(path, os.O_PATH)\n            try:\n                require(physical == path and full11(os.fstat(fd)) == record[\"metadata11\"],\n                        \"every admitted file final exact full11\")\n            finally:\n                os.close(fd)\n        for path, wanted in list(self.unadmitted_leaves.items()):\n            require(path not in self.files and path not in self.namespaces,\n                    \"unadmitted leaf has no file/namespace admission\")\n            fd, physical = self.resolve_open(path, os.O_PATH)\n            try:\n                require(physical == path and full11(os.fstat(fd)) == wanted,\n                        \"every observed unadmitted leaf final exact full11\")\n            finally:\n                os.close(fd)\n        for requested, expected in list(self.aliases.items()):\n            directory = expected in self.namespaces and expected not in self.files\n            if directory:\n                wanted = self.namespaces[expected]\n            elif expected in self.files:\n                wanted = self.files[expected][\"metadata11\"]\n            else:\n                require(expected in self.unadmitted_leaves,\n                        \"every observed alias has an explicit physical metadata owner\")\n                wanted = self.unadmitted_leaves[expected]\n            fd, physical = self.resolve_open(requested, os.O_PATH, directory=directory)\n            try:\n                require(physical == expected and full11(os.fstat(fd)) == wanted,\n                        \"all logical alias/current physical bindings unchanged\")\n            finally:\n                os.close(fd)\n        # Also audit namespaces and links from an explicitly attempted optional\n        # path that was absent; do not pretend only successful files cover them.\n        for path in list(self.namespaces):\n            fd = self._recorded_directory(path)\n            try:\n                require(full11(os.fstat(fd)) == self.namespaces[path], \"every recorded namespace final full11\")\n            finally:\n                os.close(fd)\n        for path, record in list(self.symlinks.items()):\n            parent = posixpath.dirname(path)\n            name = posixpath.basename(path)\n            fd = self._recorded_directory(parent)\n            try:\n                before = os.stat(name, dir_fd=fd, follow_symlinks=False)\n                require(stat.S_ISLNK(before.st_mode) and full11(before) == record[\"metadata11\"],\n                        \"every explicit link final exact identity\")\n                target = os.readlink(name, dir_fd=fd)\n                require(base64.b64encode(os.fsencode(target)).decode(\"ascii\") == record[\"targetBase64\"]\n                        and full11(os.stat(name, dir_fd=fd, follow_symlinks=False)) == record[\"metadata11\"],\n                        \"every explicit link final raw target/full11\")\n            finally:\n                os.close(fd)\n        require((len(self.files), len(self.namespaces), len(self.symlinks), len(self.unadmitted_leaves)) ==\n                (before_files, before_namespaces, before_links, before_unadmitted),\n                \"final audit discovers no new file, namespace, link or unadmitted leaf\")\n        if self.current_transition is not None:\n            self.audit_preload_control()\n        return {\"files\": before_files, \"namespaces\": before_namespaces, \"symlinks\": before_links,\n                \"unadmittedLeaves\": before_unadmitted,\n                \"allCurrentNamesAndFull11Equal\": True, \"payloadBytesReplayed\": 0}\n\n",
+      "after": "    def audit(self):\n        self.tick()\n        before_files, before_namespaces, before_links = len(self.files), len(self.namespaces), len(self.symlinks)\n        before_unadmitted = len(self.unadmitted_leaves)\n        for path, record in list(self.files.items()):\n            fd, physical = self.resolve_open(path, os.O_PATH)\n            try:\n                require(physical == path and full11(os.fstat(fd)) == record[\"metadata11\"],\n                        \"every admitted file final exact full11\")\n            finally:\n                reader.release(fd)\n        for path, wanted in list(self.unadmitted_leaves.items()):\n            require(path not in self.files and path not in self.namespaces,\n                    \"unadmitted leaf has no file/namespace admission\")\n            fd, physical = self.resolve_open(path, os.O_PATH)\n            try:\n                require(physical == path and full11(os.fstat(fd)) == wanted,\n                        \"every observed unadmitted leaf final exact full11\")\n            finally:\n                reader.release(fd)\n        for requested, expected in list(self.aliases.items()):\n            directory = expected in self.namespaces and expected not in self.files\n            if directory:\n                wanted = self.namespaces[expected]\n            elif expected in self.files:\n                wanted = self.files[expected][\"metadata11\"]\n            else:\n                require(expected in self.unadmitted_leaves,\n                        \"every observed alias has an explicit physical metadata owner\")\n                wanted = self.unadmitted_leaves[expected]\n            fd, physical = self.resolve_open(requested, os.O_PATH, directory=directory)\n            try:\n                require(physical == expected and full11(os.fstat(fd)) == wanted,\n                        \"all logical alias/current physical bindings unchanged\")\n            finally:\n                reader.release(fd)\n        # Also audit namespaces and links from an explicitly attempted optional\n        # path that was absent; do not pretend only successful files cover them.\n        for path in list(self.namespaces):\n            fd = self._recorded_directory(path)\n            try:\n                require(full11(os.fstat(fd)) == self.namespaces[path], \"every recorded namespace final full11\")\n            finally:\n                reader.release(fd)\n        for path, record in list(self.symlinks.items()):\n            parent = posixpath.dirname(path)\n            name = posixpath.basename(path)\n            fd = self._recorded_directory(parent)\n            try:\n                before = os.stat(name, dir_fd=fd, follow_symlinks=False)\n                require(stat.S_ISLNK(before.st_mode) and full11(before) == record[\"metadata11\"],\n                        \"every explicit link final exact identity\")\n                target = os.readlink(name, dir_fd=fd)\n                require(base64.b64encode(os.fsencode(target)).decode(\"ascii\") == record[\"targetBase64\"]\n                        and full11(os.stat(name, dir_fd=fd, follow_symlinks=False)) == record[\"metadata11\"],\n                        \"every explicit link final raw target/full11\")\n            finally:\n                reader.release(fd)\n        require((len(self.files), len(self.namespaces), len(self.symlinks), len(self.unadmitted_leaves)) ==\n                (before_files, before_namespaces, before_links, before_unadmitted),\n                \"final audit discovers no new file, namespace, link or unadmitted leaf\")\n        if self.current_transition is not None:\n            self.audit_preload_control()\n        return {\"files\": before_files, \"namespaces\": before_namespaces, \"symlinks\": before_links,\n                \"unadmittedLeaves\": before_unadmitted,\n                \"allCurrentNamesAndFull11Equal\": True, \"payloadBytesReplayed\": 0}\n\n",
+      "closeSites": 5
+    }
+  ],
+  "inheritedReaderPeer": {
+    "gitBlob": "4d35f51fb945f2f55a05079261d608b7d4f98ce7",
+    "bytes": 3177,
+    "sha256": "68f7a1f5bf392bbf57eab49acff5cb9590fe3c77bcd5b480f72eb13a6f55bac7"
+  },
+  "sourceContext": {
+    "core": {
+      "gitBlob": "8a94cb603657bbdbedec23333a9dec510815f7b0",
+      "bytes": 120332,
+      "sha256": "e632975889a648c48e68be03d71dcb5b84768f76753b511a5b3b8265d54b1e34"
+    },
+    "supervisor": {
+      "gitBlob": "f2c2a0878a4750890b97ce2ec60492b110e7a4b5",
+      "bytes": 90555,
+      "sha256": "0468a1573ba13ff0c2324b40f6729df72858a4ef271fd26dabee6a3692cd2a5e"
+    },
+    "parent": {
+      "gitBlob": "f35c730321451a635afc1d77cfc2d9bef0b5075e",
+      "bytes": 69621,
+      "sha256": "4cab5765ec43863565ff4553fee948adca6ca56ca078e561429a4c7935423a8a"
+    },
+    "producerContract": {
+      "gitBlob": "b2ef650fc6407b37465ad8ce889da5a2bbb069f2",
+      "bytes": 38813,
+      "sha256": "1d0be39b5f1a0b22fd28054311f241dd21620d1fcf222cf2af17d92f7695b8b9"
+    },
+    "fixedControls": {
+      "GNU_PARENT": {
+        "path": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation7/gnu_seam.py",
+        "bytes": 69621,
+        "sha256": "4cab5765ec43863565ff4553fee948adca6ca56ca078e561429a4c7935423a8a",
+        "gitBlob": "f35c730321451a635afc1d77cfc2d9bef0b5075e"
+      },
+      "GNU_SUPERVISOR": {
+        "path": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation7/gnu_boundary_probe.py",
+        "bytes": 90555,
+        "sha256": "0468a1573ba13ff0c2324b40f6729df72858a4ef271fd26dabee6a3692cd2a5e",
+        "gitBlob": "f2c2a0878a4750890b97ce2ec60492b110e7a4b5"
+      },
+      "GNU_CORE": {
+        "path": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation7/gnu_inputs.py",
+        "bytes": 120332,
+        "sha256": "e632975889a648c48e68be03d71dcb5b84768f76753b511a5b3b8265d54b1e34",
+        "gitBlob": "8a94cb603657bbdbedec23333a9dec510815f7b0"
+      },
+      "GNU_PACKET": {
+        "path": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation7/gnu-packet.json",
+        "bytes": 152926,
+        "sha256": "263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1",
+        "gitBlob": "3ae427536cdb2de7d72bde27047cfb2973c958e3"
+      },
+      "GNU_RETAINED": {
+        "path": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation7/gnu-retained-attempt3.json",
+        "bytes": 205280,
+        "sha256": "baf551078c91df350acc807e89dbc641334725c8976fee33b81106213731c263",
+        "gitBlob": "56eca29b0cacbbfb490ca477eaa597439211d696"
+      },
+      "GNU_TRANSITION": {
+        "path": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation7/gnu-current-transition.json",
+        "bytes": 187990,
+        "sha256": "b2ae60578f635ed087333ea5c3ee68daf511d8796054e4c36b9b9c758b47a263",
+        "gitBlob": "ff0d597ce5009d4f0b20c46ba5b856295301dbcd"
+      }
+    }
+  },
+  "ownershipChanges": {
+    "newPhysicalCallTargets": [
+      "base.resolve_open(instance,requested,os.O_PATH,directory=directory)",
+      "base._recorded_directory(instance,requested)"
+    ],
+    "fixedRegisteredCoreOwners": 7,
+    "readerOwnedDescriptorCap": 8,
+    "coreInternalRecordsPerOwner": 33,
+    "modifiedCoreModule": false,
+    "adapterIsExplicitSubclass": true,
+    "publicPayloadReadsAdded": 0,
+    "signalMask": [
+      "SIGALRM",
+      "SIGTERM",
+      "SIGINT"
+    ],
+    "retainedCoreInternalUncertainty": true,
+    "transferredLeavesOwnedByReader": true,
+    "noUncertainCloseRetry": true,
+    "closeIsMandatoryAndFailureSticky": true,
+    "knownNewCaseScope": "The transfer between exact core and Reader, internal failed cleanup, registration failures, post-close bookkeeping and no-retry cases require their own finite source-bound witness; prior64/30 are not credited."
+  },
+  "inheritedHelperContext": {
+    "require": "Same truth predicate and RuntimeError as the core; diagnostic prefix is the portable consumer's journal prerequisites prefix.",
+    "full11": "Same ordered eleven str(stat-field) values as the exact core, independently read as source.",
+    "standardModules": "base64/os/stat/posixpath are the same standard module bindings; core self.tick and all exact metadata/source/alias/preload predicates are retained.",
+    "coreMethods": "The two copied whole core audit bodies change only seven final close callsites and lexical indentation; they are not claimed byte-identical after adaptation."
+  },
+  "actualStatus": {
+    "originalGNU7ReportedOutcome": "FAIL before GNU actions; current source requires a successful original and cannot accept that failure.",
+    "originalFailureQualificationLocator": "0e486a17b0ac43a7f61976342d742c17a35bf4ae",
+    "authority": "Root report; this derivation does not create or reinterpret runtime evidence.",
+    "new13Transition": "N-owned successor remains separate; current source deliberately binds ff0d/v5 only.",
+    "pythonParse": false,
+    "pythonExecution": false,
+    "hostCalls": false,
+    "goCalls": false,
+    "tests": false,
+    "namespaceActions": false
+  },
+  "selfReview": {
+    "allNewMethodsAndFullCallerPathRead": true,
+    "wholeQualifyObservationSourceJoined": true,
+    "wholeCoreAuditBodiesJoined": true,
+    "allOriginalFull11AndSuccessGatesPreserved": true,
+    "finalCloseFailedFlagCorrection": {
+      "preservedDraft": {
+        "gitBlob": "1445c10bba067ba19ca713b61c344f8fe348bc21",
+        "bytes": 79059,
+        "sha256": "b7a2f2ee7d4b482f369ee5650b59417dc8f9d185fe4b0a4e8e680827701b956e"
+      },
+      "current": {
+        "gitBlob": "24acd1dffbaf1c8018d20549ee236d2aaaee6714",
+        "bytes": 79080,
+        "sha256": "f840ae39845bb71be2ba65d612e05c71733cf4168fee64a0d3673ee6193850a5"
+      },
+      "reason": "Retain the underlying Reader/core sticky failure even if no live numeric FD remains."
+    },
+    "localSelectorCorrection": {
+      "expectedChars": 13417,
+      "actualChars": 9583,
+      "firstDifference": 9583,
+      "expectedContext": "osure':True,\n            'retainedOriginalGroupClosedNormally':True,'retainedDryRunReparsed':dry_join,\n            'allActualVectorsJoined':True,'noFutureRuntimeAcceptance':True}\n\nSUPERVISOR_LOADER = \"import hashlib,os,stat,sys,time,signal\\np=sys.argv[1]\\nassert len(sys.argv)==5 and p==\\\"/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation7/gnu_boundary_probe.py\\\"\\nassert sys.flags.isolated==1 and sys.flags.optimize==0 an",
+      "actualContext": "osure':True,\n            'retainedOriginalGroupClosedNormally':True,'retainedDryRunReparsed':dry_join,\n            'allActualVectorsJoined':True,'noFutureRuntimeAcceptance':True}\n\n",
+      "equalTrimEnd": false,
+      "sourceEdit": false
+    }
+  }
+}

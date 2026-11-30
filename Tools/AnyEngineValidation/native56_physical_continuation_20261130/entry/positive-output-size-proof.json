@@ -1,0 +1,378 @@
+{
+  "schema": "pinkha-native56-entry-positive-source-size-ledger-v1",
+  "status": "PURE_SOURCE_ARITHMETIC_NOT_AN_ORIGINAL_RECEIPT",
+  "source": {
+    "gitBlob": "dbdcd538a06729dafd6ca74d645f73b1dad2cffd",
+    "bytes": 47065,
+    "sha256": "16e010af5d414322a53bcbc60cd0cbbb33b3be5bc0ff8c63f739b8b19fb54a47"
+  },
+  "owner": {
+    "gitBlob": "13f37cf2e2ac07836f83b76b5a063e5c6a342b7d",
+    "bytes": 110213,
+    "sha256": "3695f97694a697a62f33db1cd5a47778e06f29310e7304eb7c41aa0a9b89df96"
+  },
+  "resources": {
+    "gitBlob": "448c8e9c85a91b7527c7cfa01dd07ac5831524d1",
+    "bytes": 64566,
+    "sha256": "c5f4356d2427b662464f88d1cf97404dae451d09ec6ee040b25b07f314146edb"
+  },
+  "meaning": "Only the actual closed positive return grammar is bounded here. The generic 96 KiB owner cap plus 16 KiB entry cap alone would not imply outer fit. This ledger is not a fabricated output, fixture, installed identity, successful closure, or a host measurement. No owner evidence is omitted or re-encoded differently.",
+  "serialization": {
+    "asciiOnly": true,
+    "compactSortedObjectKeys": true,
+    "allKnownKeysASCII": true,
+    "keyBytes": "JSON-string byte length + one colon",
+    "objectBytes": "2 + sum(keyWithColonBytes + valueUpperBytes) + memberCount - 1",
+    "arrayBytes": "2 + sum(element JSON widths) + elementCount - 1",
+    "LFBytes": 1,
+    "base64Bytes": "4 * ceil(rawBytes / 3)",
+    "base64CharactersNeedNoJSONEscaping": true
+  },
+  "widthDerivation": [
+    {
+      "field": "entry actual metadata11",
+      "maximumCharacters": 30,
+      "authority": "entry.metadata_identity explicitly accepts only canonical ASCII decimal strings of length 1..30. Fixed file device/mode/uid/gid/link/size fields and fixed directory device/mode/uid/gid are tighter and used exactly."
+    },
+    {
+      "field": "entry originalInstallation pin.bytes",
+      "maximumValue": 67108864,
+      "maximumJSONCharacters": 8,
+      "authority": "parse_argument calls pin(value, 64*MIB) for exactly installerSource/originalProvider/originalStdout/rootQualification. Each pin has only 40-hex gitBlob, positive bounded bytes and 64-hex sha256."
+    },
+    {
+      "field": "binding and metadata projection pin.bytes",
+      "maximumValue": 65536,
+      "maximumJSONCharacters": 5,
+      "authority": "canonical binding argument <=65536 bytes; its complete files and directories JSON subvalues cannot be larger. Whole pins do not embed those rows again."
+    },
+    {
+      "field": "owner source pin",
+      "authority": "exact fixed whole110213-byte13f37 source, not a caller-variable source"
+    },
+    {
+      "field": "actual entry owner/configuration rows",
+      "authority": "fixed owner110213; entry<=131072 and invocation<=8388608; input metadata widths as above. Calculated actualOwnerBinding upper bound1917 bytes includes two 32-byte float positions."
+    },
+    {
+      "field": "positive primary and terminal physical rows",
+      "authority": "resource448c8e.final_retention returns read_owned_file result for exact result.json and terminal.json; each exact dictionary has path/bytes/gitBlob/sha256 and four equal full11 lists. Sizes <=8388608, regular mode0600, uid=gid=0, link count1. The known output paths are ASCII."
+    },
+    {
+      "field": "remaining native stat scalar widths",
+      "maximumJSONCharacters": 20,
+      "authority": "Actual os.stat_result fields on the explicitly required Linux/aarch64 ABI, not arbitrary JSON integers. 64-bit signed or unsigned scalar decimal widths fit20 characters. st_size is separately <=8MiB and mode/uid/gid/nlink are exact."
+    },
+    {
+      "field": "native nanosecond timestamp string widths",
+      "maximumJSONCharacters": 32,
+      "authority": "Conservative overbound for a signed64-bit seconds value multiplied by10^9 plus a native64-bit subsecond value, including a possible minus sign. This is an ABI source premise, not a historical/current timestamp-equality exemption."
+    },
+    {
+      "field": "native getrlimit and PID scalar widths",
+      "maximumJSONCharacters": 20,
+      "authority": "Native rlimit/rlimit64 and native PID results; all ten entries in each of three limit maps are pessimistically charged20 bytes even though temporary/core actual values are much smaller. Entry's inherited limits are not replaced or relaxed."
+    },
+    {
+      "field": "finite floating fields",
+      "maximumJSONCharacters": 32,
+      "authority": "Native finite binary64 float rendering fits within32 characters (padded beyond its usual <=24 bound). Two actualOwnerBinding fields, three outer entry receipt fields and ownerReturnedAtMonotonic use32 each. None is replaced in production."
+    },
+    {
+      "field": "positive custody",
+      "authority": "Entry positively requires no live descriptor records, scanner=None, failed=False, closeErrors=[], allClosed=True; fixedDescriptorSlots32 and peakRecords<=32. The failure grammar is deliberately not treated as positive."
+    },
+    {
+      "field": "owner positive counters",
+      "authority": "Actual source gates give nativeParents24/nativeChildren32/nativeEvents56/publicCompletePasses3/GNUCompletedPairs1. Self census is bounded to256 entries."
+    },
+    {
+      "field": "closure frame",
+      "maximumCompressedBytes": 49152,
+      "maximumBase64Bytes": 65536,
+      "maximumRawBytes": 2097152,
+      "authority": "Exact owner.run_installed_owner gzip9/mtime0 frame; both whole pins and all body bytes are retained."
+    },
+    {
+      "field": "returned/requested read counters",
+      "maximumValue": 16777216,
+      "maximumJSONCharacters": 8,
+      "authority": "Entry cumulative READ_CAP and prospective request admission. Upper bound permits both counts to hit cap although three actual reads are smaller."
+    }
+  ],
+  "primaryTypeReferences": [
+    {
+      "url": "https://github.com/torvalds/linux/blob/v6.12/include/uapi/asm-generic/stat.h",
+      "bytes": 2633,
+      "sha256": "8c8b66ab62a09ed42e8793c82edbf4a18ba4362891f1ed91026933e1a6c8cedf",
+      "role": "64-bit stat member types"
+    },
+    {
+      "url": "https://github.com/torvalds/linux/blob/v6.12/include/uapi/asm-generic/posix_types.h",
+      "bytes": 2402,
+      "sha256": "059c34f03abc8247a9ad9fbbfc86b12f56b9b620a81fa3b84c0c7dd9214068ab",
+      "role": "native PID/integer types"
+    },
+    {
+      "url": "https://github.com/torvalds/linux/blob/v6.12/arch/arm64/include/uapi/asm/bitsperlong.h",
+      "bytes": 841,
+      "sha256": "84fc9dd6bb62530cda94516a8cc023483dcfc29ba55566c0a551b98159da400e",
+      "role": "arm64 64-bit long"
+    },
+    {
+      "url": "https://github.com/torvalds/linux/blob/v6.12/include/uapi/linux/resource.h",
+      "bytes": 2610,
+      "sha256": "42f158b8dbdb7ad125a7d8c294e58a7f1a0a14107522fbaa2bb7fd92f1ba1922",
+      "role": "native and explicit 64-bit resource limits"
+    },
+    {
+      "url": "https://github.com/python/cpython/blob/v3.13.0/Include/cpython/floatobject.h",
+      "bytes": 900,
+      "sha256": "f1c53f5b87f221db66004b836aa2fc9462aa46c2fbe46b417a8ddc803ce2f585",
+      "role": "float object stores C double"
+    },
+    {
+      "url": "https://github.com/python/cpython/blob/v3.13.0/Lib/json/encoder.py",
+      "bytes": 16074,
+      "sha256": "3c9263358ba86870d71c52d64a64889ca968c54083ba690dd79c4c0e03f13e8d",
+      "role": "finite JSON float rendering uses native float representation"
+    }
+  ],
+  "typeReferenceScope": "Primary Linux v6.12 UAPI and CPython v3.13.0 source corroborate stable native representation facts. They are not identified as the installed kernel or interpreter source versions and do not grant any installed-tool identity. The entry explicitly checks root identities, node torah-social, machine aarch64, isolated/no-bytecode Python flags and its -c argument form. Linux/aarch64 is the already assigned Oracle execution route; this note does not invent an additional sysname or installed-version check. Its real original remains pending.",
+  "fieldLedgers": {
+    "owner": {
+      "schema": {
+        "keyWithColonBytes": 9,
+        "valueUpperBytes": 38
+      },
+      "status": {
+        "keyWithColonBytes": 9,
+        "valueUpperBytes": 55
+      },
+      "source": {
+        "keyWithColonBytes": 9,
+        "valueUpperBytes": 145
+      },
+      "primary": {
+        "keyWithColonBytes": 10,
+        "valueUpperBytes": 1108
+      },
+      "terminal": {
+        "keyWithColonBytes": 11,
+        "valueUpperBytes": 1110
+      },
+      "allFourNativeOriginalGroupsClosed": {
+        "keyWithColonBytes": 36,
+        "valueUpperBytes": 4
+      },
+      "allSevenDependencyOriginalGroupsClosed": {
+        "keyWithColonBytes": 41,
+        "valueUpperBytes": 4
+      },
+      "nativeParents": {
+        "keyWithColonBytes": 16,
+        "valueUpperBytes": 2
+      },
+      "nativeChildren": {
+        "keyWithColonBytes": 17,
+        "valueUpperBytes": 2
+      },
+      "nativeEvents": {
+        "keyWithColonBytes": 15,
+        "valueUpperBytes": 2
+      },
+      "publicCompletePasses": {
+        "keyWithColonBytes": 23,
+        "valueUpperBytes": 1
+      },
+      "GNUCompletedPairs": {
+        "keyWithColonBytes": 20,
+        "valueUpperBytes": 1
+      },
+      "closures": {
+        "keyWithColonBytes": 11,
+        "valueUpperBytes": 65889
+      },
+      "selfDescriptors": {
+        "keyWithColonBytes": 18,
+        "valueUpperBytes": 99
+      },
+      "originalSuccessfulProviderAndWholeReceiptsStillRequired": {
+        "keyWithColonBytes": 58,
+        "valueUpperBytes": 4
+      },
+      "standaloneRuntimeAcceptance": {
+        "keyWithColonBytes": 30,
+        "valueUpperBytes": 5
+      }
+    },
+    "entryReceipt": {
+      "schema": {
+        "keyWithColonBytes": 9,
+        "valueUpperBytes": 46
+      },
+      "binding": {
+        "keyWithColonBytes": 10,
+        "valueUpperBytes": 144
+      },
+      "originalInstallation": {
+        "keyWithColonBytes": 23,
+        "valueUpperBytes": 667
+      },
+      "actualOwnerBinding": {
+        "keyWithColonBytes": 21,
+        "valueUpperBytes": 1917
+      },
+      "currentCompleteFileMetadataProjection": {
+        "keyWithColonBytes": 40,
+        "valueUpperBytes": 144
+      },
+      "currentCompleteDirectoryMetadataProjection": {
+        "keyWithColonBytes": 45,
+        "valueUpperBytes": 144
+      },
+      "allSeventyEightInstalledFileMetadataExact": {
+        "keyWithColonBytes": 44,
+        "valueUpperBytes": 4
+      },
+      "directoryMembership": {
+        "keyWithColonBytes": 22,
+        "valueUpperBytes": 51
+      },
+      "wholeFilesRead": {
+        "keyWithColonBytes": 17,
+        "valueUpperBytes": 59
+      },
+      "wholeReadBytes": {
+        "keyWithColonBytes": 17,
+        "valueUpperBytes": 8
+      },
+      "prospectivelyRequestedReadBytes": {
+        "keyWithColonBytes": 34,
+        "valueUpperBytes": 8
+      },
+      "fixedFileDeclarations": {
+        "keyWithColonBytes": 24,
+        "valueUpperBytes": 2
+      },
+      "otherSeventyFiveFilesAreMetadataOnlyInThisEntry": {
+        "keyWithColonBytes": 50,
+        "valueUpperBytes": 4
+      },
+      "ownerAndIndependentModelReadersStillRequireTheirOwnWholeReads": {
+        "keyWithColonBytes": 64,
+        "valueUpperBytes": 4
+      },
+      "inheritedUmask": {
+        "keyWithColonBytes": 17,
+        "valueUpperBytes": 3
+      },
+      "establishedUmask": {
+        "keyWithColonBytes": 19,
+        "valueUpperBytes": 2
+      },
+      "initialPID": {
+        "keyWithColonBytes": 13,
+        "valueUpperBytes": 20
+      },
+      "initialPPID": {
+        "keyWithColonBytes": 14,
+        "valueUpperBytes": 20
+      },
+      "ownerSourceCompileOnly": {
+        "keyWithColonBytes": 25,
+        "valueUpperBytes": 4
+      },
+      "originalDispatchBodyPinMustIndependentlyEqualPhysicalEntryPin": {
+        "keyWithColonBytes": 64,
+        "valueUpperBytes": 4
+      },
+      "noStandaloneNativeOrPrerequisiteAcceptance": {
+        "keyWithColonBytes": 45,
+        "valueUpperBytes": 4
+      },
+      "custody": {
+        "keyWithColonBytes": 10,
+        "valueUpperBytes": 125
+      },
+      "limitsBefore": {
+        "keyWithColonBytes": 15,
+        "valueUpperBytes": 256
+      },
+      "limitsTemporary": {
+        "keyWithColonBytes": 18,
+        "valueUpperBytes": 256
+      },
+      "limitsRestored": {
+        "keyWithColonBytes": 17,
+        "valueUpperBytes": 256
+      },
+      "setupElapsedSeconds": {
+        "keyWithColonBytes": 22,
+        "valueUpperBytes": 32
+      },
+      "originalMainDeadline": {
+        "keyWithColonBytes": 23,
+        "valueUpperBytes": 32
+      },
+      "originalFinalDeadline": {
+        "keyWithColonBytes": 24,
+        "valueUpperBytes": 32
+      }
+    },
+    "outer": {
+      "schema": {
+        "keyWithColonBytes": 9,
+        "valueUpperBytes": 52
+      },
+      "status": {
+        "keyWithColonBytes": 9,
+        "valueUpperBytes": 57
+      },
+      "entry": {
+        "keyWithColonBytes": 8,
+        "valueUpperBytes": 5023
+      },
+      "ownerReturn": {
+        "keyWithColonBytes": 14,
+        "valueUpperBytes": 91971
+      },
+      "ownerExitCode": {
+        "keyWithColonBytes": 16,
+        "valueUpperBytes": 1
+      },
+      "samePIDAfterOwner": {
+        "keyWithColonBytes": 20,
+        "valueUpperBytes": 20
+      },
+      "ownerReturnedAtMonotonic": {
+        "keyWithColonBytes": 27,
+        "valueUpperBytes": 32
+      },
+      "standaloneRuntimeAcceptance": {
+        "keyWithColonBytes": 30,
+        "valueUpperBytes": 5
+      }
+    }
+  },
+  "totals": {
+    "ownerCanonicalJSONBytes": 68819,
+    "ownerCanonicalJSONWithLFBytes": 68820,
+    "ownerBase64Bytes": 91760,
+    "entryReceiptBytes": 5023,
+    "outerCanonicalJSONWithLFBytes": 97304,
+    "outerCapBytes": 98304,
+    "marginBytes": 1000
+  },
+  "conclusion": "The fixed positive owner shape fits without raising STDOUT_CAP or changing encoding: 91760 owner-base64 +5023 complete entry receipt +521 remaining outer bytes =97304; margin1000. Arbitrary/failing owner returns can still refuse the unchanged outer bound. A failure or oversize never qualifies from an inner positive fragment.",
+  "activity": {
+    "targetExecution": false,
+    "pythonParseOrImport": false,
+    "physicalIO": false,
+    "oracleCalls": 0,
+    "oldSuiteReplay": false,
+    "syntheticRuntimeCases": 0,
+    "sourceMutation": false,
+    "work": "Pure V8 integer/string-length arithmetic and immutable source/declaration reads only."
+  }
+}

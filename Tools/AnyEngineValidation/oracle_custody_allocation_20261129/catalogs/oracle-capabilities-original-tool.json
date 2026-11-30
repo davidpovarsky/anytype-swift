@@ -1,0 +1,110 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"agent\":\"sentinelx-cloud-core\",\"version\":\"0.23.60\",\"host\":{\"hostname\":\"torah-social\",\"label\":\"tora-social-oracle\",\"kernel\":\"6.17.0-1020-oracle\",\"arch\":\"aarch64\"},\"ops_supported\":[\"capabilities\",\"chmod\",\"chown\",\"copy\",\"delete\",\"edit\",\"edit_upload_complete\",\"edit_upload_file\",\"edit_upload_init\",\"exec\",\"file_export_chunk\",\"file_export_complete\",\"file_export_init\",\"git\",\"help\",\"list\",\"move\",\"ping\",\"project_snapshot\",\"read\",\"read_audit\",\"restart\",\"script_run\",\"search\",\"service\",\"state\",\"upload_chunk\",\"upload_complete\",\"upload_file\",\"upload_init\"],\"limits\":{\"exec_timeout_default\":60,\"exec_timeout_max\":600},\"upload_base\":\"/var/lib/sentinelx/uploads\",\"file_ops_limits\":{\"max_read_bytes\":65536,\"max_list_entries\":1000,\"max_search_results\":200},\"policy_summary\":{\"allowed_commands\":86,\"services\":4,\"locations\":1,\"playbooks\":13,\"file_ops_paths\":1,\"writable_paths\":1,\"trusted_fetch_hosts\":2},\"query_contract\":{\"help\":[\"topic\",\"path\",\"playbook\",\"offset\",\"limit\"],\"capabilities_detail\":[\"summary\",\"full\"],\"max_page_limit\":100,\"legacy_empty_payload\":\"full\"},\"next\":{\"help_index\":{\"backend_operation\":\"help\",\"payload\":{\"topic\":\"index\"}},\"playbook\":{\"backend_operation\":\"help\",\"payload\":{\"playbook\":\"<name>\"}},\"full_capabilities\":{\"backend_operation\":\"capabilities\",\"payload\":{\"detail\":\"full\"}}},\"hub_features\":{\"async_jobs\":\"Long exec/script_run (and compute create) can run with background=true: the call returns a job_id at once and the result lands in the notifications pool, read with notifications_check. Optional notify_telegram / notify_resend push when the job finishes.\",\"compute\":\"Cloud VMs can be listed, created (with auto-enroll), powered, snapshotted and destroyed via the compute tool, e.g. compute(operation='create', ...).\"}}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "agent": "sentinelx-cloud-core",
+    "version": "0.23.60",
+    "host": {
+      "hostname": "torah-social",
+      "label": "tora-social-oracle",
+      "kernel": "6.17.0-1020-oracle",
+      "arch": "aarch64"
+    },
+    "ops_supported": [
+      "capabilities",
+      "chmod",
+      "chown",
+      "copy",
+      "delete",
+      "edit",
+      "edit_upload_complete",
+      "edit_upload_file",
+      "edit_upload_init",
+      "exec",
+      "file_export_chunk",
+      "file_export_complete",
+      "file_export_init",
+      "git",
+      "help",
+      "list",
+      "move",
+      "ping",
+      "project_snapshot",
+      "read",
+      "read_audit",
+      "restart",
+      "script_run",
+      "search",
+      "service",
+      "state",
+      "upload_chunk",
+      "upload_complete",
+      "upload_file",
+      "upload_init"
+    ],
+    "limits": {
+      "exec_timeout_default": 60,
+      "exec_timeout_max": 600
+    },
+    "upload_base": "/var/lib/sentinelx/uploads",
+    "file_ops_limits": {
+      "max_read_bytes": 65536,
+      "max_list_entries": 1000,
+      "max_search_results": 200
+    },
+    "policy_summary": {
+      "allowed_commands": 86,
+      "services": 4,
+      "locations": 1,
+      "playbooks": 13,
+      "file_ops_paths": 1,
+      "writable_paths": 1,
+      "trusted_fetch_hosts": 2
+    },
+    "query_contract": {
+      "help": [
+        "topic",
+        "path",
+        "playbook",
+        "offset",
+        "limit"
+      ],
+      "capabilities_detail": [
+        "summary",
+        "full"
+      ],
+      "max_page_limit": 100,
+      "legacy_empty_payload": "full"
+    },
+    "next": {
+      "help_index": {
+        "backend_operation": "help",
+        "payload": {
+          "topic": "index"
+        }
+      },
+      "playbook": {
+        "backend_operation": "help",
+        "payload": {
+          "playbook": "<name>"
+        }
+      },
+      "full_capabilities": {
+        "backend_operation": "capabilities",
+        "payload": {
+          "detail": "full"
+        }
+      }
+    },
+    "hub_features": {
+      "async_jobs": "Long exec/script_run (and compute create) can run with background=true: the call returns a job_id at once and the result lands in the notifications pool, read with notifications_check. Optional notify_telegram / notify_resend push when the job finishes.",
+      "compute": "Cloud VMs can be listed, created (with auto-enroll), powered, snapshotted and destroyed via the compute tool, e.g. compute(operation='create', ...)."
+    }
+  },
+  "isError": false
+}

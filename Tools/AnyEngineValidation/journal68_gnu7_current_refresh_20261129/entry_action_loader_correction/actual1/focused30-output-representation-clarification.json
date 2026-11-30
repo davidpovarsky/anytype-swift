@@ -1,0 +1,83 @@
+{
+  "schema": "pinkha-gnu7-focused30-emitted-versus-returned-frame-clarification-v1",
+  "status": "DOCUMENTARY_ONLY_ORIGINAL_ACTUAL_PRESERVED_WORKER_UNCHANGED",
+  "preservedContract": {
+    "gitBlob": "9517387acc9b4169cd618e53bfe550da8e60d36d",
+    "bytes": 15319,
+    "sha256": "5a0211cc2867d175c93494da1a634ca7874041877ae91147a5100ee3fc68f8e4"
+  },
+  "preservedPreviousClarification": {
+    "gitBlob": "e2efabb8ae9fa9e0ce9f682945b3a6e866f93d5f",
+    "bytes": 1840,
+    "sha256": "66285375a5238c03414f822e3161cad82756fe642901416a809d698d29e248c4"
+  },
+  "unchangedWorker": {
+    "gitBlob": "bbdf7e708ccc537e532ffb9b8b2bc9ed4f746327",
+    "bytes": 282305,
+    "sha256": "0f17a13da1f172d83cdd420413a10824c2763bdcc52f78aa6b2580a4b247ea4f"
+  },
+  "originals": {
+    "provider": {
+      "gitBlob": "1b16a1830448fad15a5fcf0665cd799ce155646c",
+      "bytes": 12668,
+      "sha256": "206942e7f0818e48ab9a915342c1e4ee97c5559e18316199cdf8d6335bb9a6c9"
+    },
+    "returnedOutput": {
+      "gitBlob": "a6b36b780594b3526a2a77efa03f72a583eed0d6",
+      "bytes": 11258,
+      "sha256": "cf013b6c618c6e407d708fddf80ae3afe420cbe1709adaff42be959b4d377ab4"
+    }
+  },
+  "representation": {
+    "sourceEmittedFrame": "The frozen worker constructs canonical(result)+b'\\n', writes that frame to sys.stdout, flushes, checks the original deadline, and exits with its actual result code.",
+    "capturedProviderField": "The exact returned provider.output string is complete canonical JSON with no trailing LF. This exact returned representation is what the output blob preserves.",
+    "noByteMutation": "Do not append an LF, normalize, replace, or relabel the retained original provider/output bytes.",
+    "scope": "These receipts preserve the returned connector field. They are not a byte-for-byte capture of the raw stdout pipe. The absence of the emitted LF in the returned field is observed; no unsupported claim about the connector's internal processing is needed.",
+    "truncation": "The provider has no output_truncated field; retain that absence. Whole returned canonical JSON, the exact closed schema and all30 expected rows, alongside the original successful returncode, establish complete returned payload."
+  },
+  "independentReceivedJoins": {
+    "providerWholeUTF8SHAAndGit": true,
+    "outputWholeUTF8SHAAndGit": true,
+    "providerOutputEqualsRetainedOutputExactly": true,
+    "returnedOutputFinalByte": 125,
+    "returnedOutputEndsLF": false,
+    "returnedWholeCanonicalJSONExact": true,
+    "returnedOutputBytes": 11258,
+    "underUnchanged16KiB": true,
+    "providerReturncode": 0,
+    "providerOK": true,
+    "actualSchema": "pinkha-gnu7-entry-action-loader-fault-result-v1",
+    "actualStatus": "PASS_RECEIVED_ENTRY_ACTION_LOADER_FAULTS_NOT_GNU_ACCEPTANCE",
+    "actualSyntheticCases": 30,
+    "allThirtyRowsPASS": true,
+    "actualElapsedSeconds": 0.08533580228686333,
+    "actualFakeOperations": 717,
+    "actualASTNodes": 29212,
+    "alarmRestorationErrors": [],
+    "actualPythonFlags": {
+      "dontWriteBytecode": true,
+      "isolated": 0,
+      "noSite": 0,
+      "optimize": 0
+    }
+  },
+  "admissionPrecision": "The earlier documentary JSON+LF wording applies to the emitted source frame. Original returned-output custody and completeness must be checked in its actual no-LF representation, with the original successful provider result and the unchanged worker assertions. No absent LF or absent truncation flag may be fabricated.",
+  "unchanged": {
+    "source": true,
+    "template": true,
+    "configuration": true,
+    "bundle": true,
+    "thirtyCases": true,
+    "assertions": true,
+    "resourceLimits": true,
+    "postFlushDeadlineCheckpoint": true
+  },
+  "activity": {
+    "newHostAction": 0,
+    "workerRerun": 0,
+    "oldSuiteReplay": 0,
+    "sourceModification": 0,
+    "sourceOnlyDocument": true
+  },
+  "acceptanceLimit": "This one received-only fake-I/O result is not current-host/GNU/native acceptance and does not replay the accepted19,26 or64 scopes."
+}

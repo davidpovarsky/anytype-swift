@@ -1,0 +1,128 @@
+{
+  "schema": "pinkha-journal838-timer-ownership-exact-inverse-v1",
+  "status": "SOURCE_ONLY_CURRENT_INSTALLER_TIMER_ORDER",
+  "preservedNormalHead": "c7d8f673bd61c0fde16f71ec817695d790dedd42",
+  "before": {
+    "installer": {
+      "gitBlob": "11960a770833d0eeb201c23129acfc4a1e5c43fd",
+      "bytes": 34423,
+      "sha256": "d9588ecb513ffda2d66285cef17b2835b61c8dcfac5d4983d625de06bc9ae4f2"
+    },
+    "continuation": {
+      "gitBlob": "f03f71217662e70b0f75c2670b3b4194d73f1bb1",
+      "bytes": 70697,
+      "sha256": "838f66c3128846f8e82b1da55cf681194bc3689d26bd8ec696bbd94b561d5987"
+    },
+    "composition": {
+      "gitBlob": "ea96899c998db8f5ac9fc61718178992871ab86c",
+      "bytes": 39513,
+      "sha256": "1b52f7542ffb9627ed4d40184a1a94b0b97391c3eda0e5a9bb85f82fc51a6686"
+    },
+    "contract": {
+      "gitBlob": "5b85ee517591d48bc4acca9ad8092d24afc7684d",
+      "bytes": 27539,
+      "sha256": "fed6128a0a9419b7667edfd51f3bd882a2d016e684eb8e03c5c87804c43fa0d9"
+    }
+  },
+  "after": {
+    "installer": {
+      "gitBlob": "9ae1f1ee76f186f8cabbff942ff06ec16a1dc625",
+      "bytes": 34423,
+      "sha256": "ce6c2d44610c9c7cf60a9adc75b9f88d5ddb999cffb78f73173a5b0ee91a839a"
+    },
+    "continuation": {
+      "gitBlob": "37d25bf9f25f9f28c83e7fd8107dd663a839e64b",
+      "bytes": 70697,
+      "sha256": "cb5c3017ae63e864125050713ec48af1281cd8490b898101735a4bbe89132551"
+    }
+  },
+  "rules": [
+    {
+      "subject": "installer",
+      "name": "claim empty real-timer custody before arming",
+      "occurrences": 1,
+      "before": "        signal.setitimer(signal.ITIMER_REAL,max(.001,ABSOLUTE-time.monotonic()))\n        timer_owned=True\n",
+      "after": "        timer_owned=True\n        signal.setitimer(signal.ITIMER_REAL,max(.001,ABSOLUTE-time.monotonic()))\n"
+    },
+    {
+      "subject": "continuation",
+      "name": "template Git pin",
+      "occurrences": 1,
+      "before": "11960a770833d0eeb201c23129acfc4a1e5c43fd",
+      "after": "9ae1f1ee76f186f8cabbff942ff06ec16a1dc625"
+    },
+    {
+      "subject": "continuation",
+      "name": "template SHA pin",
+      "occurrences": 1,
+      "before": "d9588ecb513ffda2d66285cef17b2835b61c8dcfac5d4983d625de06bc9ae4f2",
+      "after": "ce6c2d44610c9c7cf60a9adc75b9f88d5ddb999cffb78f73173a5b0ee91a839a"
+    }
+  ],
+  "completeWholeForwardAndReverse": true,
+  "changedWholeCoverage": {
+    "installer": [
+      {
+        "kind": "definition",
+        "name": "main",
+        "start": 32321,
+        "end": 34369,
+        "before": {
+          "gitBlob": "f4a68c091ca99dd048f82f6fb9a1e9d7c1c23fe6",
+          "bytes": 2048,
+          "sha256": "9c089aab011cf78b3566a9c2a767c783f92ce5f4c3dde42e3d07e8b14e0c091f"
+        },
+        "after": {
+          "gitBlob": "b8b5007d9b56d9bc298a3384d4199eaf1d81f308",
+          "bytes": 2048,
+          "sha256": "7e802f697ff48514f62e1a2669830e5b47cf240ff65c682963a50a0b7ea7dcee"
+        }
+      }
+    ],
+    "continuation": [
+      {
+        "kind": "module-prefix",
+        "name": null,
+        "start": 0,
+        "end": 10680,
+        "before": {
+          "gitBlob": "24ce5ed4641229ccdad39c6de09037a1e94429eb",
+          "bytes": 10680,
+          "sha256": "5d765d4c0ae420f6dfbd187933d0c15362e8a975c52ecec5bcbaa3a8294d322c"
+        },
+        "after": {
+          "gitBlob": "9718b20107fabdaa7013f23d1226ff705df71a78",
+          "bytes": 10680,
+          "sha256": "f4d5189d78f2b88793ccaf892acd2ab75fd14df0e264672030efd5118e79ef12"
+        }
+      }
+    ]
+  },
+  "unchanged": {
+    "installerOther31Definitions": true,
+    "installerModulePrefixAndTail": true,
+    "continuationAll30Definitions": true,
+    "staticPayload": {
+      "gitBlob": "d60a55cf2b0c12e4d5b35ca1627f0a874778ea37",
+      "bytes": 774718,
+      "sha256": "daa2dc60d3eebb4f2dab7aace87df53c0ecff819386d849c8f13b4f7464f39b2"
+    },
+    "all13InstalledStaticBodies": true,
+    "externalEntry": true,
+    "dynamicOriginalRules": true,
+    "allBoundsAndFloors": true,
+    "sourceLengths": {
+      "installer": 34423,
+      "continuation": 70697
+    }
+  },
+  "reason": "After the existing exact inactive-timer admission and owned-handler setup, mark timer_owned before setitimer. If a signal or error interrupts after the timer is armed, finally still attempts disarm. If interrupted after the ownership flag but before arming, disarming the already-proven empty timer is safe. The existing bounded cleanup, original absolute timer/deadline and positive exit conditions remain unchanged.",
+  "evidenceLimit": "Source-ordering risk only: no actual timer leak, provider reuse or successful-result bypass was observed. The original script_run provider starts a dedicated Python runpy process; no broader inherited-provider claim is made.",
+  "activity": {
+    "host": false,
+    "pythonParse": false,
+    "pythonExecution": false,
+    "oldSuiteReplay": false,
+    "sourceMutationOnly": true
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "schema": "pinkha-structural-editor-group-source-derivation-v1",
+  "status": "ISOLATED_SOURCE_CANDIDATE_NOT_PARSED_NOT_COMPILED_NOT_RUN",
+  "contract": {
+    "gitBlob": "03a5cbec0c0a78d5b52b0dfe3025b63f4b7470d4",
+    "bytes": 7726,
+    "sha256": "41399ac241c7a63918c3788808ef182ed5012bac269889c036b52e95415d2ef8"
+  },
+  "before": {
+    "gitBlob": "d03305bbc5f2e7e8b69db364f2f5758d365ab709",
+    "bytes": 10078,
+    "sha256": "992f2cc9f6744eacf2e40f361beb5b990eba24bc79858d3ef908528e01c07449"
+  },
+  "newFile": "internal/migrationintent/structural_editor_group.go",
+  "after": {
+    "gitBlob": "7d66abc23eb44fb272287bce9222b47a916ac2b9",
+    "bytes": 12383,
+    "sha256": "82bb2a1ef60e2f6789838ee8ca180528728072180c8a039b25fa5ba453b2c2e6"
+  },
+  "edits": [
+    {
+      "before": "StructuralActivation",
+      "after": "StructuralEditorGroup",
+      "occurrences": 62
+    },
+    {
+      "before": "structuralActivation",
+      "after": "structuralEditorGroup",
+      "occurrences": 14
+    },
+    {
+      "before": "structural activation",
+      "after": "structural editor group",
+      "occurrences": 5
+    },
+    {
+      "before": "\t\"fmt\"\n\t\"sort\"\n\t\"strings\"",
+      "after": "\t\"fmt\"\n\t\"strings\"",
+      "occurrences": 1
+    },
+    {
+      "before": "const StructuralEditorGroupJournalContract = \"pinkha-structural-activation-journal-v1\"\nconst StructuralEditorGroupDataset = \"pinkha_structural_activation\"\nconst StructuralEditorGroupDataVersion = \"pinkha-structural-activation-v1\"\n\nconst StructuralEditorGroupPayloadBytes = 512 << 10\nconst StructuralEditorGroupRawBytes = 1 << 20",
+      "after": "const StructuralEditorGroupJournalContract = \"pinkha-structural-editor-group-journal-v2\"\nconst StructuralEditorGroupGrammar = \"pinkha-structural-editor-v2\"\n\nconst StructuralEditorGroupPayloadBytes = 1 << 20\nconst StructuralEditorGroupRawBytes = 1 << 20\nconst StructuralEditorGroupEntryBytes = 4 << 20\nconst StructuralEditorGroupIDBytes = 1024\nconst StructuralEditorGroupParentCount = 32",
+      "occurrences": 1
+    },
+    {
+      "before": "\tContract string `json:\"contract\"`\n\tBinding StructuralEditorGroupBinding `json:\"binding\"`",
+      "after": "\tContract string `json:\"contract\"`\n\tGrammar string `json:\"grammar\"`\n\tBinding StructuralEditorGroupBinding `json:\"binding\"`",
+      "occurrences": 1
+    },
+    {
+      "before": "\tSeedSHA256 string `json:\"seedSHA256\"`\n\tNativeParents []string `json:\"nativeParents\"`",
+      "after": "\tEpochCID string `json:\"epochCID\"`\n\tSeedActivationCID string `json:\"seedActivationCID\"`\n\tSeedSHA256 string `json:\"seedSHA256\"`\n\tExpectedProjectionSHA256 string `json:\"expectedProjectionSHA256\"`\n\tNativeParents []string `json:\"nativeParents\"`",
+      "occurrences": 1
+    },
+    {
+      "before": "len(value) <= 1024",
+      "after": "len(value) <= StructuralEditorGroupIDBytes",
+      "occurrences": 1
+    },
+    {
+      "before": "func structuralEditorGroupParents(parents []string) bool {\n\tif len(parents) == 0 || len(parents) > 32 || !sort.StringsAreSorted(parents) {\n\t\treturn false\n\t}\n\tfor i, id := range parents {\n\t\tif !structuralEditorGroupID(id) || (i != 0 && parents[i-1] == id) { return false }\n\t}\n\treturn true\n}\n\n",
+      "after": "func structuralEditorGroupParents(parents []string) bool {\n\tif len(parents) == 0 || len(parents) > StructuralEditorGroupParentCount {\n\t\treturn false\n\t}\n\tfor i, id := range parents {\n\t\tif !structuralEditorGroupID(id) || (i != 0 && parents[i-1] >= id) {\n\t\t\treturn false\n\t\t}\n\t}\n\treturn true\n}\n\nfunc structuralEditorGroupCheckpoint(binding StructuralEditorGroupBinding,\n\tepochCID, seedActivationCID, seedSHA256, expectedProjectionSHA256 string) bool {\n\treturn structuralEditorGroupID(epochCID) && structuralEditorGroupID(seedActivationCID) &&\n\t\tepochCID != binding.ObjectID && seedActivationCID != binding.ObjectID &&\n\t\tepochCID != seedActivationCID && validHex(seedSHA256) && validHex(expectedProjectionSHA256)\n}\n\n",
+      "occurrences": 1
+    },
+    {
+      "before": "func (s *Store) StructuralEditorGroupFingerprint(binding StructuralEditorGroupBinding,\n\tseedSHA string, parents []string, payload []byte) (string, error) {\n\tif err := s.CheckStructuralEditorGroupBinding(binding); err != nil { return \"\", err }\n\tif !validHex(seedSHA) || !structuralEditorGroupParents(parents) ||\n\t\tlen(payload) == 0 || len(payload) > StructuralEditorGroupPayloadBytes {\n\t\treturn \"\", ErrStructuralEditorGroupJournal\n\t}\n\tinput := struct {\n\t\tContract string\n\t\tBinding StructuralEditorGroupBinding\n\t\tSeedSHA256 string\n\t\tNativeParents []string\n\t\tPayloadSHA256 string\n\t}{StructuralEditorGroupJournalContract, binding, seedSHA, parents, Digest(payload)}\n\traw, err := json.Marshal(input)\n\tif err != nil { return \"\", err }\n\treturn Digest(raw), nil\n}\n\n",
+      "after": "func (s *Store) StructuralEditorGroupFingerprint(binding StructuralEditorGroupBinding,\n\tepochCID string, seedActivationCID string, seedSHA256 string,\n\texpectedProjectionSHA256 string, nativeParents []string, payload []byte) (string, error) {\n\tif err := s.CheckStructuralEditorGroupBinding(binding); err != nil { return \"\", err }\n\tif !structuralEditorGroupCheckpoint(binding, epochCID, seedActivationCID,\n\t\tseedSHA256, expectedProjectionSHA256) || !structuralEditorGroupParents(nativeParents) ||\n\t\tlen(payload) == 0 || len(payload) > StructuralEditorGroupPayloadBytes {\n\t\treturn \"\", ErrStructuralEditorGroupJournal\n\t}\n\tinput := struct {\n\t\tContract string\n\t\tGrammar string\n\t\tBinding StructuralEditorGroupBinding\n\t\tEpochCID string\n\t\tSeedActivationCID string\n\t\tSeedSHA256 string\n\t\tExpectedProjectionSHA256 string\n\t\tNativeParents []string\n\t\tPayloadSHA256 string\n\t}{StructuralEditorGroupJournalContract, StructuralEditorGroupGrammar, binding,\n\t\tepochCID, seedActivationCID, seedSHA256, expectedProjectionSHA256,\n\t\tnativeParents, Digest(payload)}\n\traw, err := json.Marshal(input)\n\tif err != nil { return \"\", err }\n\treturn Digest(raw), nil\n}\n\n",
+      "occurrences": 1
+    },
+    {
+      "before": "func (s *Store) validateStructuralEditorGroup(entry *PreparedStructuralEditorGroup) error {\n\tif entry == nil || entry.Contract != StructuralEditorGroupJournalContract ||\n\t\ts.CheckStructuralEditorGroupBinding(entry.Binding) != nil ||\n\t\t!validHex(entry.Fingerprint) || !validHex(entry.SeedSHA256) ||\n\t\t!structuralEditorGroupParents(entry.NativeParents) ||\n\t\t!structuralEditorGroupID(entry.ChangeID) || entry.ChangeID == entry.Binding.ObjectID ||\n\t\tentry.Timestamp <= 0 || len(entry.Raw) == 0 ||\n\t\tlen(entry.Raw) > StructuralEditorGroupRawBytes ||\n\t\tlen(entry.Payload) == 0 || len(entry.Payload) > StructuralEditorGroupPayloadBytes ||\n\t\tentry.RawSHA256 != Digest(entry.Raw) || entry.PayloadSHA256 != Digest(entry.Payload) {\n\t\treturn ErrStructuralEditorGroupJournal\n\t}\n\tfor _, parent := range entry.NativeParents {\n\t\tif parent == entry.ChangeID { return ErrStructuralEditorGroupJournal }\n\t}\n\tfp, err := s.StructuralEditorGroupFingerprint(entry.Binding, entry.SeedSHA256,\n\t\tentry.NativeParents, entry.Payload)\n\tif err != nil || fp != entry.Fingerprint { return ErrStructuralEditorGroupJournal }\n\treturn nil\n}\n\n",
+      "after": "func (s *Store) validateStructuralEditorGroup(entry *PreparedStructuralEditorGroup) error {\n\tif entry == nil { return ErrStructuralEditorGroupJournal }\n\tif err := s.CheckStructuralEditorGroupBinding(entry.Binding); err != nil { return err }\n\t// Every caller-controlled vector, identity and hash is bounded before\n\t// canonical encoding or any copy of caller buffers.\n\tif entry.Contract != StructuralEditorGroupJournalContract ||\n\t\tentry.Grammar != StructuralEditorGroupGrammar || !validHex(entry.Fingerprint) ||\n\t\t!structuralEditorGroupCheckpoint(entry.Binding, entry.EpochCID,\n\t\t\tentry.SeedActivationCID, entry.SeedSHA256, entry.ExpectedProjectionSHA256) ||\n\t\t!structuralEditorGroupParents(entry.NativeParents) ||\n\t\t!structuralEditorGroupID(entry.ChangeID) || entry.ChangeID == entry.Binding.ObjectID ||\n\t\tentry.ChangeID == entry.EpochCID || entry.ChangeID == entry.SeedActivationCID ||\n\t\tentry.Timestamp <= 0 || len(entry.Raw) == 0 || len(entry.Raw) > StructuralEditorGroupRawBytes ||\n\t\tlen(entry.Payload) == 0 || len(entry.Payload) > StructuralEditorGroupPayloadBytes ||\n\t\t!validHex(entry.RawSHA256) || !validHex(entry.PayloadSHA256) {\n\t\treturn ErrStructuralEditorGroupJournal\n\t}\n\tfor _, parent := range entry.NativeParents {\n\t\tif parent == entry.ChangeID { return ErrStructuralEditorGroupJournal }\n\t}\n\tif entry.RawSHA256 != Digest(entry.Raw) || entry.PayloadSHA256 != Digest(entry.Payload) {\n\t\treturn ErrStructuralEditorGroupJournal\n\t}\n\tfp, err := s.StructuralEditorGroupFingerprint(entry.Binding, entry.EpochCID,\n\t\tentry.SeedActivationCID, entry.SeedSHA256, entry.ExpectedProjectionSHA256,\n\t\tentry.NativeParents, entry.Payload)\n\tif err != nil || fp != entry.Fingerprint { return ErrStructuralEditorGroupJournal }\n\treturn nil\n}\n\n",
+      "occurrences": 1
+    },
+    {
+      "before": "return \"structural-activation/\" + operationID, nil",
+      "after": "return \"structural-editor-group-v2/\" + operationID, nil",
+      "occurrences": 1
+    },
+    {
+      "before": "len(body) > maxEntryBytes",
+      "after": "len(body) > StructuralEditorGroupEntryBytes",
+      "occurrences": 1
+    },
+    {
+      "before": "if err := json.Unmarshal(body, &entry); err != nil { return nil, ErrStructuralEditorGroupJournal }\n\t// The stored canonical body",
+      "after": "if !utf8.Valid(body) || json.Unmarshal(body, &entry) != nil { return nil, ErrStructuralEditorGroupJournal }\n\tif err := s.validateStructuralEditorGroup(&entry); err != nil { return nil, err }\n\t// The stored canonical body",
+      "occurrences": 1
+    },
+    {
+      "before": "if err != nil || !bytes.Equal(canonical, body) { return nil, ErrStructuralEditorGroupJournal }\n\tif err := s.validateStructuralEditorGroup(&entry); err != nil { return nil, err }",
+      "after": "if err != nil || !bytes.Equal(canonical, body) { return nil, ErrStructuralEditorGroupJournal }",
+      "occurrences": 1
+    },
+    {
+      "before": "len(encoded) > maxEntryBytes",
+      "after": "len(encoded) > StructuralEditorGroupEntryBytes",
+      "occurrences": 1
+    },
+    {
+      "before": "if stored.Fingerprint != owned.Fingerprint || stored.SeedSHA256 != owned.SeedSHA256 ||",
+      "after": "if stored.Binding != owned.Binding || stored.Contract != owned.Contract || stored.Grammar != owned.Grammar ||\n\t\tstored.Fingerprint != owned.Fingerprint || stored.EpochCID != owned.EpochCID ||\n\t\tstored.SeedActivationCID != owned.SeedActivationCID || stored.SeedSHA256 != owned.SeedSHA256 ||\n\t\tstored.ExpectedProjectionSHA256 != owned.ExpectedProjectionSHA256 ||\n\t\tstored.PayloadSHA256 != owned.PayloadSHA256 ||",
+      "occurrences": 1
+    },
+    {
+      "before": "// returns the original envelope instead of minting a second native identity.\n",
+      "after": "// returns the original envelope instead of minting a second native identity.\n// Epoch, activation seed and expected projection are independent immutable\n// inputs. This row never establishes their native identity or current authority.\n",
+      "occurrences": 1
+    }
+  ],
+  "fullForwardInverseExact": true,
+  "originalFileModified": false
+}

@@ -1,0 +1,79 @@
+{
+  "schema": "pinkha-e-legacy-seed-strict-open-correction-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_COMPILED_OR_RUN",
+  "finding": "Original PeekCollection folds ErrCollectionNotFound matches, including closed handles and retry-exhausted resolution, into nil. That nil did not establish an empty native collection.",
+  "decision": "Call DB.OpenCollection directly under own read transaction; propagate all errors, including genuine absence, as typed refusal. Existing empty collections remain readable. No unbounded catalog listing or ordinary API change.",
+  "files": [
+    {
+      "before": {
+        "gitBlob": "8cae48ad27431617b0558fa0ce582aac73a8f328",
+        "bytes": 12263,
+        "sha256": "81c37ffd16f4fa74ec62f7a409578d313abe374af4e7b4363beadb696b4ef574"
+      },
+      "after": {
+        "gitBlob": "bdc3f6f4605572ffae54bb8e0d192f226be7d925",
+        "bytes": 12867,
+        "sha256": "32e500cd9c88931c2721ed41a8ce9a7db7a7ce79563f5ed2e7f3a8bf2fc738ed"
+      },
+      "literalEdits": [
+        {
+          "old": "// creates/reconciles a collection, omits tombstones, or converts an unknown\n// dataset or failed read to an empty success. A known missing collection is\n// explicitly distinguished. All writes and current authority remain outside\n// this data reader; its Object caller joins the native causal frontier.",
+          "new": "// creates/reconciles a collection, omits tombstones, or converts an unknown\n// dataset or failed read to an empty success. A missing collection is refused:\n// the public open error cannot distinguish catalog absence from exhausted\n// handle resolution. An existing empty collection can prove an empty snapshot.\n// All writes and current authority remain outside this data reader; its Object\n// caller joins the native causal frontier."
+        },
+        {
+          "old": "\tcollection, err := c.PeekCollection(tx.Context(), \"editor_blocks\")\n\tif err != nil { return nil, err }\n",
+          "new": "\t// Do not use PeekCollection here: it deliberately folds errors matching\n\t// ErrCollectionNotFound, including ErrCollectionClosed, into nil. Even\n\t// direct error equality is insufficient because any-store can return the\n\t// same sentinel after handle-resolution retry exhaustion. Propagate every\n\t// open error; neither a cache nor a failed open proves catalog absence.\n\tcollection, err := c.db.OpenCollection(tx.Context(), c.objectId+\"_editor_blocks\")\n\tif err != nil { return nil, errors.Join(ErrStructuralSeedRead,err) }\n\tif collection == nil { return nil, ErrStructuralSeedRead }\n"
+        },
+        {
+          "old": "\t\tCollectionPresent:collection != nil, MaxAddSeq:beforeAdd, MaxApplySeq:beforeApply,\n",
+          "new": "\t\tCollectionPresent:true, MaxAddSeq:beforeAdd, MaxApplySeq:beforeApply,\n"
+        },
+        {
+          "old": "\t\t// A read-only peek must not populate the ordinary dataset cache: doing\n",
+          "new": "\t\t// This read-only open must not populate the ordinary dataset cache: doing\n"
+        }
+      ],
+      "wholeForwardInverse": true
+    },
+    {
+      "before": {
+        "gitBlob": "36a3cdd81ab6e7e255a9b9bed5f0c90aedd53b67",
+        "bytes": 9378,
+        "sha256": "9357269408ada71863389db79124de396134f0496e7aa8f6f129ce2fb7d17439"
+      },
+      "after": {
+        "gitBlob": "f772aa75d972f3e93c2c1e226c063b80fe1a3d08",
+        "bytes": 11657,
+        "sha256": "8bbe25ee356a31552d9f21e75cf94359af16abf1d35fce0b0444ed3afe6f1835"
+      },
+      "literalEdits": [
+        {
+          "old": "func TestStructuralLegacyReadRefusesPartialBoundsAndAmbientTransactions(t *testing.T) {",
+          "new": "// Inject only the public open-error boundary around a real temporary DB.\n// The Controller, read transaction and subsequent successful reads remain real.\ntype structuralSeedOpenFailureDB struct {\n\tanystore.DB\n\topenError error\n}\n\nfunc (db structuralSeedOpenFailureDB) OpenCollection(context.Context,string) (anystore.Collection,error) {\n\treturn nil,db.openError\n}\n\nfunc TestStructuralLegacyReadRefusesPartialBoundsAndAmbientTransactions(t *testing.T) {"
+        },
+        {
+          "old": "\tempty,err:=controller.ReadStructuralLegacyRows(context.Background(),DefaultStructuralSeedLimits())\n\tif err!=nil || empty==nil || empty.CollectionPresent || len(empty.Rows)!=0 {\n\t\tt.Fatalf(\"known missing collection must be explicit: %#v %v\",empty,err)\n\t}\n",
+          "new": "\tmissing,err:=controller.ReadStructuralLegacyRows(context.Background(),DefaultStructuralSeedLimits())\n\tif missing!=nil || !errors.Is(err,ErrStructuralSeedRead) || !errors.Is(err,anystore.ErrCollectionNotFound) {\n\t\tt.Fatalf(\"missing/open-refused collection must not certify an empty snapshot: %#v %v\",missing,err)\n\t}\n"
+        },
+        {
+          "old": "\tstructuralSeedCreate(t,controller,\"block-a\",\"local-a\",1)\n\tstructuralSeedCreate(t,controller,\"block-b\",\"local-b\",2)\n\tfull,err:=controller.ReadStructuralLegacyRows(context.Background(),DefaultStructuralSeedLimits())\n\tif err!=nil { t.Fatal(err) }\n",
+          "new": "\t// Use the original native write-side constructor only in fixture setup.\n\t// The reader then proves an existing empty collection without creating it.\n\tif handle,err:=controller.collectionForWrite(context.Background(),\"editor_blocks\");err!=nil || handle==nil {\n\t\tt.Fatal(\"create actual empty fixture collection\",err)\n\t}\n\tempty,err:=controller.ReadStructuralLegacyRows(context.Background(),DefaultStructuralSeedLimits())\n\tif err!=nil || empty==nil || !empty.CollectionPresent || len(empty.Rows)!=0 {\n\t\tt.Fatalf(\"existing empty collection was not read exactly: %#v %v\",empty,err)\n\t}\n\tstructuralSeedCreate(t,controller,\"block-a\",\"local-a\",1)\n\tstructuralSeedCreate(t,controller,\"block-b\",\"local-b\",2)\n\tfull,err:=controller.ReadStructuralLegacyRows(context.Background(),DefaultStructuralSeedLimits())\n\tif err!=nil { t.Fatal(err) }\n\t// A second actual Controller has no resident editor handle. The old peek\n\t// would fold either injected error into a false empty success despite\n\t// these two existing rows. Each error must now survive as a refusal.\n\tfresh,err:=NewController(context.Background(),\"object\",db,HandlerReg{\n\t\tName:\"editor_blocks\",Handler:DefaultHandler{},Schema:schema.Dataset{Dynamic:true},\n\t})\n\tif err!=nil { t.Fatal(err) }\n\tfresh.SetSpaceId(\"space\")\n\tt.Cleanup(func(){ if err:=fresh.CloseOwnedCollections();err!=nil { t.Errorf(\"close fresh handles: %v\",err) } })\n\tfor _,openErr:=range []error{anystore.ErrCollectionClosed,anystore.ErrCollectionNotFound} {\n\t\tfresh.db=structuralSeedOpenFailureDB{DB:db,openError:openErr}\n\t\tresult,readErr:=fresh.ReadStructuralLegacyRows(context.Background(),DefaultStructuralSeedLimits())\n\t\tfresh.db=db\n\t\tif result!=nil || !errors.Is(readErr,ErrStructuralSeedRead) || !errors.Is(readErr,openErr) {\n\t\t\tt.Fatalf(\"open error became a snapshot: %#v %v (want %v)\",result,readErr,openErr)\n\t\t}\n\t}\n\tverified,err:=fresh.ReadStructuralLegacyRows(context.Background(),DefaultStructuralSeedLimits())\n\tif err!=nil || verified==nil || len(verified.Rows)!=2 || !verified.CollectionPresent {\n\t\tt.Fatalf(\"open-error injection changed actual rows: %#v %v\",verified,err)\n\t}\n"
+        }
+      ],
+      "wholeForwardInverse": true
+    }
+  ],
+  "control": "Within the existing refusal method: direct missing-collection refusal, actual native-created empty collection positive, second real Controller over same two-row DB with only public OpenCollection errors injected, then actual full-row positive after injection. ErrCollectionClosed and exact ErrCollectionNotFound must preserve their errors and produce nil snapshots.",
+  "methodSelectionUnchanged": true,
+  "parents": 6,
+  "children": 10,
+  "events": 16,
+  "originalObjectBodiesUnchanged": true,
+  "earlierSourceContract": {
+    "gitBlob": "36da1c179b43f3cdc51292bb71406169e35aaed0",
+    "bytes": 13415,
+    "sha256": "c8dd2c44bab3fdd40de0f81d31eaee9decc492650535531fbfe9a60422f73cf3"
+  },
+  "metadataCorrection": "Two CRDT methods use real DB/Controller; the third only exercises Arena/canonicalizer. Prior wording that all three construct DBs is preserved in old36da and corrected in successor.",
+  "priorAnyStoreMaterializationAndRSSBoundClaim": false
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "pinkha-native56-uploaded-installer-bootstrap-E-peer-v1",
+  "status": "CLEAR_SCOPED_SOURCE_ONLY_NOT_RUN",
+  "reviewer": "E /root/cutover",
+  "source": {
+    "gitBlob": "0f7d6877d4c4bc8881827ff7883526d5f5ee2384",
+    "bytes": 3501,
+    "sha256": "ecce7d5d15d371fda68902244a4e38d1cf343fde2f1045d2cdae8bc2d8acfea3"
+  },
+  "unchangedInstaller": {
+    "gitBlob": "0259f6831968ee27b4704e6b993e163488e1e71c",
+    "bytes": 2878235,
+    "sha256": "1487c4f70b866a2f0143712de2cc2cd0d03faa2b192ef22f1dbfa7d8565ee9ff"
+  },
+  "requestedScope": "Anchored physical read, complete source/hash/Git identity, FD closure and same-PID handoff for the exact Root-returned transfer2 path.",
+  "fixedUploadPath": "/var/lib/sentinelx/uploads/var/lib/sentinelx/uploads/pinkha-w1-native56-metadata-controls-20261129-transfer2/install_native56_metadata_controls.py",
+  "independentChecks": [
+    "Whole bootstrap bytes/SHA256/Git ID joined. Whole original0259 source rehashed independently and every expected byte/SHA/Git literal in bootstrap matches.",
+    "The literal upload path exactly matches Root's observed transfer2 destination; the double sentinelx/uploads prefix is preserved, not normalized away.",
+    "Require isolated unoptimized no-bytecode root Linux aarch64 on the named Oracle host and exactly one argv item.",
+    "Walk every fixed path component from an open root descriptor with O_DIRECTORY|O_NOFOLLOW|O_NOATIME|O_CLOEXEC; no directory search or other payload read.",
+    "Ancestor before/open/name full11 is initially equal. Final shared-ancestor owner device/inode/mode/uid/gid and current pathname-to-descriptor binding remain equal. The exclusive final upload parent has exact original full11.",
+    "Leaf must be device2049, regular0600 root-owned one-link and exact2,878,235B before opening; NOFOLLOW/NOATIME/CLOEXEC/NONBLOCK descriptor matches complete full11.",
+    "Bounded streaming read admits exactlyN bytes with at most one-byte EOF/growth probe; SHA256 and Git blob identity must both match the frozen installer.",
+    "Leaf descriptor and leaf pathname complete full11 are rechecked after whole read. No source-byte, permission, timestamp or xattr restoration/mutation exists.",
+    "Compile only those exact raw bytes with dont_inherit=True and optimize=0 after all source joins. This is source inspection, not an E compile execution.",
+    "Normal success closes every tracked descriptor before resetting the bootstrap alarm and execing the compiled exact source in the same PID with sys.argv=[P] and __file__=P. No subprocess or shell is created by bootstrap.",
+    "Every exception before the final exec prevents installer entry. A descriptor-close failure also prevents handoff; no retry or alternate target path exists."
+  ],
+  "resourceAndDeadline": {
+    "bootstrapSeconds": 10,
+    "installerAbsoluteSeconds": 30,
+    "requiredOuterSeconds": 45,
+    "bootstrapASSoft": 268435456,
+    "bootstrapASHard": 4294967296,
+    "bootstrapCPU": [
+      30,
+      40
+    ],
+    "bootstrapFD": [
+      64,
+      64
+    ],
+    "core": 0,
+    "installerOriginalCPU": [
+      8,
+      9
+    ],
+    "installerOriginalWorkSeconds": 25,
+    "interpretation": "The original installer resets its own stricter CPU and original25/30 deadlines. This source peer neither raises those installer gates nor claims current capacity."
+  },
+  "preservedHistory": {
+    "transfer1": "Root-reported checksum refusal before installer execution; source0259 unchanged. This peer does not relabel or independently qualify that transport.",
+    "transfer2": "Root-reported exact successful upload. Its original tool/whole transfer qualification remains Root-owned.",
+    "noInstalledControlOrMetadataOutcomeClaim": true
+  },
+  "limits": [
+    "This is a source review of the bootstrap, not a host or parser execution.",
+    "Final shared-ancestor timestamp immutability is not claimed: the code instead retains the physical owner and pathname/descriptor binding, with full11 at the private source parent and leaf.",
+    "Source integrity does not itself authorize installation; Root owns the original installer source peer, fresh unchanged resource gates and actual dispatch.",
+    "The later a154 native56 metadata entry remains a separate actual-PIN-only successor requiring its own genuine installer observation and isolated invocation."
+  ],
+  "noConcreteFindingInRequestedSlice": true,
+  "effects": {
+    "hostCalls": 0,
+    "pythonParse": 0,
+    "pythonExecution": 0,
+    "filesystemWrites": 0
+  }
+}

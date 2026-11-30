@@ -1,0 +1,156 @@
+{
+  "schema": "pinkha-native56-upload-bootstrap-actual-identities-independent-source-peer-v1",
+  "status": "CLEAR_SCOPED_SOURCE_IDENTITY_CORRECTION_NOT_EXECUTED_BY_PEER",
+  "repository": "davidpovarsky/anytype-swift",
+  "subject": {
+    "gitBlob": "0338203e95e37a6c9911f6538bd525c52c466c46",
+    "bytes": 4235,
+    "sha256": "f2fe3e705f3e27d4cd20e01a19c0a8a99470ce7a7a0d45440c8ec90a0dd52a64"
+  },
+  "exactCorrection": {
+    "gitBlob": "42b138a0a2762e3bdded913ec1f6668bc3331587",
+    "bytes": 6373,
+    "sha256": "216711d4c12b5f7c73ec043c3686862336e9209651620c2bbcfef1c4a971388a",
+    "rules": 5,
+    "wholeForwardExact": true,
+    "wholeReverseExact": true
+  },
+  "predecessor": {
+    "gitBlob": "0f7d6877d4c4bc8881827ff7883526d5f5ee2384",
+    "bytes": 3501,
+    "sha256": "ecce7d5d15d371fda68902244a4e38d1cf343fde2f1045d2cdae8bc2d8acfea3"
+  },
+  "priorSourcePeer": {
+    "gitBlob": "69d94c2b7fb78fe36168d945481b382442cb005e",
+    "bytes": 4501,
+    "sha256": "4b70cb3c9c985f4d480f93b833529e1c1a073cf4e0f5c5a73805af2391727bcc"
+  },
+  "unchangedExecutedSource": {
+    "gitBlob": "0259f6831968ee27b4704e6b993e163488e1e71c",
+    "bytes": 2878235,
+    "sha256": "1487c4f70b866a2f0143712de2cc2cd0d03faa2b192ef22f1dbfa7d8565ee9ff"
+  },
+  "actualOriginals": [
+    {
+      "path": "original-bootstrap-failure-tool.json",
+      "gitBlob": "4903d88a58cfabf33f46cd7e1430ba482b60cfab",
+      "bytes": 246,
+      "sha256": "c7b1db33a870b0b854727e7c7203aaaa6e9521323e06ec992783dd585faa275e"
+    },
+    {
+      "path": "original-bootstrap-failure-stdout.txt",
+      "gitBlob": "1bc353b1dc90aa8029a4b918a5c01ddebeef5c1a",
+      "bytes": 185,
+      "sha256": "5918e234f5d2e87a5979f91a89cc20b7b2f35b558b9334f6c076c4b26ca3949b"
+    },
+    {
+      "path": "path-reader.py",
+      "gitBlob": "8b553b25461494568f2a3747f82b643b1b984c16",
+      "bytes": 3200,
+      "sha256": "81972f469ad1f271a80f1baf5af8d8fe675495638b283129cbc1607822b1ec20"
+    },
+    {
+      "path": "original-path-read-tool.json",
+      "gitBlob": "6b900417fc9d4ca4994d1f74f28df0d1231b1f1d",
+      "bytes": 3055,
+      "sha256": "f00928213f9a96685076611117f815f2a4d849d211da77d55aa9bb2df811fa12"
+    },
+    {
+      "path": "original-path-read-stdout.json",
+      "gitBlob": "2f23225ffc9873967e5f329a24d43bd15aa75245",
+      "bytes": 2330,
+      "sha256": "a4c0741e4d147800f6891dec916609449e97e915a9ee0ab28a7a9e3e5e69cd8e"
+    }
+  ],
+  "actualIdentityJoins": {
+    "originalPathReadProviderExitCode": 0,
+    "providerDurationSeconds": 0.05,
+    "originalToolOutputEqualsWholeStdout": true,
+    "completePhysicalPath": "/var/lib/sentinelx/uploads/var/lib/sentinelx/uploads/pinkha-w1-native56-metadata-controls-20261129-transfer2/install_native56_metadata_controls.py",
+    "rootOwner": [
+      "2049",
+      "2",
+      "16877",
+      "0",
+      "0"
+    ],
+    "allNineAncestorPathsAndOwner5IndependentlyJoined": true,
+    "serviceOwnedPaths": [
+      {
+        "path": "/var/lib/sentinelx",
+        "owner5": [
+          "2049",
+          "2884912",
+          "16877",
+          "995",
+          "986"
+        ]
+      },
+      {
+        "path": "/var/lib/sentinelx/uploads",
+        "owner5": [
+          "2049",
+          "2884913",
+          "16877",
+          "995",
+          "986"
+        ]
+      }
+    ],
+    "sourceFull11": [
+      "2049",
+      "2902183",
+      "33188",
+      "0",
+      "0",
+      "1",
+      "2878235",
+      "5624",
+      "1795947369002086223",
+      "1795947369006086246",
+      "1795947369006086246"
+    ],
+    "exclusiveParentFull11": [
+      "2049",
+      "2902182",
+      "16877",
+      "0",
+      "0",
+      "2",
+      "4096",
+      "8",
+      "1795947369002086223",
+      "1795947369006086246",
+      "1795947369006086246"
+    ],
+    "sourceAndParentConstantsEqualActualWholeReadback": true,
+    "metadataObservationReadPayloadBytes": 0,
+    "metadataObservationChildren": 0,
+    "metadataObservationWrites": 0
+  },
+  "review": [
+    "Read the complete corrected 4,235-byte bootstrap and complete 6,373-byte proof. Independently applied all five single-occurrence literals to whole 0f7d and reversed all five in reverse order; exact bytes and Git blob IDs matched in both directions.",
+    "Fetched all five original failure/metadata-observation members and independently joined complete byte lengths, SHA256, and Git blob IDs. The path observation's original provider output equals the retained stdout verbatim.",
+    "Joined all nine actual ancestor paths to the exact path components and each full owner5 constant. Only the two specified Sentinel service directories use uid/gid 995:986. The source remains root-owned regular 0644 with one link and exact whole source size; this is an observed fixed mode, not a generic admitted mode set.",
+    "Each anchored parent lookup uses no-follow stat, no-follow/no-atime directory open, and exact before/open/named full11 equality. Final ancestor FD owners remain the original owner5 and each current named full11 equals its live descriptor. Shared ancestor timestamps are not claimed globally unchanged. The exclusive uploaded parent is additionally bound to its complete observed full11.",
+    "The leaf must equal its exact observed full11 before opening, on the opened descriptor, after the bounded whole read, and at the final named lookup. SHA256 and Git blob checks bind the exact unchanged installer bytes. Root directory identity is rejoined before handoff.",
+    "No chmod, write, replacement, alternate upload path, service-owner wildcard, child process, or Native/ACL/resource policy change is introduced by these five edits. All read loops, deadline and resource limits, descriptor cleanup and same-PID compile/exec behavior are unchanged.",
+    "All owned descriptors close through finally before the direct exec of the exact compiled installer in the same Python PID. The preserved final deadline check precedes alarm cancellation and sys.argv binding. The installer remains responsible for its own unchanged admission and resource limits."
+  ],
+  "preservedFailure": {
+    "providerExitCode": 1,
+    "providerDurationSeconds": 0.15,
+    "gate": "physical owned ancestor",
+    "originalSourceHadUngroundedAllRootAncestorAnd0600LeafAssumptions": true,
+    "originalAttemptRemainsFail": true,
+    "installerNotExecuted": true,
+    "leafNotRead": true,
+    "transfer1ChecksumRefusalRemainsSeparateAndUnchanged": true
+  },
+  "limits": [
+    "Source peer only: no Python parse/import, host read, bootstrap invocation, installer execution, metadata query, compiler or test execution by E.",
+    "The actual metadata-only observation proves the fixed identities at that observation; the successor must recheck them at actual invocation. It is not an installation result.",
+    "Root retains original provider result/resource/installation qualification and dispatch ownership. No Native56 or broader feature acceptance follows.",
+    "Existing source-peer claims remain historical and do not convert the original runtime refusal into a pass."
+  ]
+}

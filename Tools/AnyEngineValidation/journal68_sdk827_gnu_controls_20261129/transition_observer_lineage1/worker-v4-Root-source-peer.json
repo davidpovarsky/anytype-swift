@@ -1,0 +1,133 @@
+{
+  "schema": "pinkha-root-current-link-transition-worker-source-qualification-v1",
+  "status": "SOURCE_QUALIFIED_ONE_FIXED_CURRENT_OBSERVATION_NOT_GNU_REUSE_OR_RUNTIME",
+  "current": {
+    "worker": {
+      "gitBlob": "4676f1a57d1c16ccbd0274ac570bdd29d4e182e2",
+      "bytes": 140791,
+      "sha256": "84ff6ee4b0587fc87e5cbf285738f6b43696e4f46c5192aa4572c13001a49bd0"
+    },
+    "bootstrap": {
+      "gitBlob": "46da78c2c848df0233a545813643f784266f93d5",
+      "bytes": 5447,
+      "sha256": "9f1ca2c2cddf6f5b85b67b26b4d06a5f67d2c7aa5545a714eb1147a734719afc"
+    },
+    "observer": {
+      "gitBlob": "e617d01abe05e94ec190b678091867d257fed8d5",
+      "bytes": 82098,
+      "sha256": "c43baa756cc80d0eacbe6e48b87940e5c620a531661307a275ff7003cb1e2432"
+    },
+    "packet": {
+      "gitBlob": "e7001740bd6d61971441adc5d340a3483a0f7f6f",
+      "bytes": 41242,
+      "sha256": "840bf629f4ed2ff51875a87014e36b008186efdf63792081a45f74845399c5bc"
+    }
+  },
+  "priorRootReview": {
+    "gitBlob": "46e27a97cdf4601a20221050ec46d114df6c84f6",
+    "bytes": 4456,
+    "sha256": "2284351317e319ff8aca7b1cddf867e0445a1f0279cb375b1e90827c2e8f6c56"
+  },
+  "wholeInverseJoins": [
+    {
+      "name": "observer9",
+      "rules": 9,
+      "wholeForwardReverse": true
+    },
+    {
+      "name": "worker6",
+      "rules": 6,
+      "wholeForwardReverse": true
+    },
+    {
+      "name": "bootstrap1",
+      "rules": 1,
+      "wholeForwardReverse": true
+    },
+    {
+      "name": "all3Embeddings",
+      "equal": true
+    }
+  ],
+  "allNineChangedObserverRulesRead": true,
+  "workerLifecycleAndBootstrapLogicUnchanged": true,
+  "diagnostic": {
+    "source": {
+      "gitBlob": "daaea69c755a1c9d2ea1198ee1737929435053b4",
+      "bytes": 12452,
+      "sha256": "0a5f597efc71bf255fe016c75af959ed80d383d3f71275d5597e665c7af46844"
+    },
+    "original": {
+      "gitBlob": "38a8383fcfcb2acab9178cea0420c6810600a674",
+      "bytes": 16961,
+      "sha256": "5707ff7104e58f842ea19bcd3d02312234ba9af13235b0d7b7bc642b194fb1c2"
+    },
+    "stdout": {
+      "gitBlob": "a543d065fa54b6309a996523774cea4d2f60efee",
+      "bytes": 14527,
+      "sha256": "6bfa0b92488b21049f1b7f6cfce0e0a0e3c67b97c893b66d3ee73fc9a6c534ce"
+    },
+    "qualification": {
+      "gitBlob": "6390bddbc0657a78d414cba4d87ee58b921e20ca",
+      "bytes": 7739,
+      "sha256": "0e7975dbc3173307d7254edf5e65da510f889c34a7bcc5a982f53f2b0c9d39ae"
+    },
+    "sourceWholeReadByRoot": true,
+    "actualSeconds": 0.04,
+    "exitCode": 0,
+    "links": 16,
+    "targetsExact": true,
+    "allOriginalNonAtimeFieldsExact": true,
+    "allFinalFull11EqualMeasuredPostRead": true,
+    "allFiveCurrentAncestorsEqualCurrentPacket": true,
+    "originalToolOutputExactlyEqualsRetainedStdout": true,
+    "allOwnedFDsClosed": true
+  },
+  "dataChangesOnly": {
+    "threeExactCurrentSymlinkAtimes": [
+      "/usr/lib/aarch64-linux-gnu/libisl.so.23",
+      "/usr/lib/aarch64-linux-gnu/libmpc.so.3",
+      "/usr/lib/aarch64-linux-gnu/libresolv.so"
+    ],
+    "other13LinksOriginalFull11Exact": true,
+    "all23NamespaceRowsUnchanged": true,
+    "all50FileRowsUnchanged": true,
+    "all77AliasRoutesUnchanged": true,
+    "allOriginalTargetsAndOriginalLinkRowsRetained": true,
+    "countsAndVersionAndExplicitProvenanceOnly": true
+  },
+  "identityGate": "Every current link still requires full11 equality before and after each readlink; current directory/file/alias checks and two complete passes remain exact. No wildcard timestamp or identity exception.",
+  "sourceScope": "All previous lifecycle/source reviews retained through whole inverse and exact embedded-body joins. No source replacement, no old19 GNU replay, no cache reset or metadata timestamp mutation.",
+  "limitsUnchanged": {
+    "parentWorkSeconds": 27,
+    "parentTotalSeconds": 35,
+    "outerSeconds": 40,
+    "childIngressSeconds": 5,
+    "observerSeconds": 20,
+    "childAS": 134217728,
+    "childActualRUSAGEMaxRSS": 67108864,
+    "childCPU": [
+      3,
+      4
+    ],
+    "FD": 32,
+    "FSIZE": 0,
+    "cachePayloadBytes": 50820
+  },
+  "previousFailure": {
+    "original": {
+      "name": "original",
+      "gitBlob": "518ba51636d318d279d9d26f3b4ee08559812f3e",
+      "bytes": 6167,
+      "sha256": "1a25e268cf56180c15067d626a3fb12674adeb5de550cca5e5646f8d76c58e45"
+    },
+    "seconds": 0.15,
+    "exitCode": 1,
+    "status": "FAIL_RETAINED",
+    "reason": "symlink after-read full11 mismatch",
+    "payloadBytes": 0,
+    "groupsClosed": true
+  },
+  "cause": "Ordered diagnostic observations are proved; exclusive access-time causal attribution is not claimed.",
+  "actual": "NOT_RUN_AT_FREEZE"
+}

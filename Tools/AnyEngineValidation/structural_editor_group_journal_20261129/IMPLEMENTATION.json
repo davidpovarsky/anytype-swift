@@ -1,0 +1,160 @@
+{
+  "schema": "pinkha-structural-editor-group-journal-implementation-v1",
+  "status": "COMPLETE_SOURCE_CANDIDATE_NOT_PARSED_NOT_COMPILED_NOT_RUN",
+  "implementationRequest": {
+    "gitBlob": "03a5cbec0c0a78d5b52b0dfe3025b63f4b7470d4",
+    "bytes": 7726,
+    "sha256": "41399ac241c7a63918c3788808ef182ed5012bac269889c036b52e95415d2ef8"
+  },
+  "additions": [
+    {
+      "path": "internal/migrationintent/structural_editor_group.go",
+      "gitBlob": "7d66abc23eb44fb272287bce9222b47a916ac2b9",
+      "bytes": 12383,
+      "sha256": "82bb2a1ef60e2f6789838ee8ca180528728072180c8a039b25fa5ba453b2c2e6"
+    },
+    {
+      "path": "internal/migrationintent/structural_editor_group_test.go",
+      "gitBlob": "5829c3c7c37cf7fed71473ca519c15092b0427a7",
+      "bytes": 26936,
+      "sha256": "07ecb20d8c95974bb32b4091377a32ab12a7cc76266c5507350ff1acc5e6fb15"
+    }
+  ],
+  "derivation": {
+    "gitBlob": "93e349b519b4bd0e26b835424b62c16fc855c7d0",
+    "bytes": 11481,
+    "sha256": "ac44c7d41adaf08f61582f95b2d3102a864c1aed5e5f3002572fee9ef701db27"
+  },
+  "preservedTestDraft": {
+    "gitBlob": "db8b0ed673ada8b283c148fe39f24f9480a4435d",
+    "bytes": 26457,
+    "sha256": "aca743388774c52aa8d8af79701525ffd727a4b800df79e303116bf049e012b4"
+  },
+  "testCorrection": {
+    "gitBlob": "0fb0e43447a1d897fb7380374fa033621f3fe66e",
+    "bytes": 2620,
+    "sha256": "cbd17995d120b2134ebc7f56c8c06845032b263af020cd7c49ec14f2240d560f"
+  },
+  "selection": {
+    "gitBlob": "438b623ce14caf4f5803a4fd0dc92903fbe70c75",
+    "bytes": 9788,
+    "sha256": "dea71d0a02419c607ea6af32885d5bdf079d6c2625f2bc16b5283a3b17388fa1"
+  },
+  "dependencyBodies": [
+    {
+      "bytes": 14014,
+      "gitBlob": "06ac9ddc614311023c0cef882788cb200c27d0f9",
+      "path": "internal/migrationintent/store.go",
+      "sha256": "5bfecfd33940b932907f6208398009bfd1ba90e597402c84467187384e4dda15"
+    },
+    {
+      "bytes": 10078,
+      "gitBlob": "d03305bbc5f2e7e8b69db364f2f5758d365ab709",
+      "path": "internal/migrationintent/structural_activation.go",
+      "sha256": "992f2cc9f6744eacf2e40f361beb5b990eba24bc79858d3ef908528e01c07449"
+    },
+    {
+      "bytes": 13041,
+      "gitBlob": "172b4b6bd5574430ff3a232ed1d13cf1aff5a4a0",
+      "path": "internal/migrationintent/structural_activation_test.go",
+      "sha256": "19611c740c4ffa94c063084923596baf0787c70db7e69b1d5a4139cb6f877be9"
+    },
+    {
+      "repo": "anyproto/any-store",
+      "gitBlob": "4d5d57b5f8178ef45d6972f8fd0e701d6f5bc940",
+      "bytes": 918,
+      "sha256": "df6d827d4c9c1865bfc80cbac1b4100eaa3bd344c24b88fb15689b2167e62f7f",
+      "path": "context.go"
+    },
+    {
+      "repo": "davidpovarsky/anytype-swift",
+      "gitBlob": "1b66c4d2727a680f5e11958d56c8450b7bcd0458",
+      "bytes": 14295,
+      "sha256": "c6548cbe90adbb89264b593de3e123c7c6d526e4a3e49738795805da4ca97c5d",
+      "path": "any-store/config.go"
+    },
+    {
+      "repository": "anyproto/any-store",
+      "commit": "ae3a6a7ffb6b8ffe036f1f5ae0ab1079ac20c3b3",
+      "gitBlob": "0628ede5583f6ed4827a3453f57b20266c05b9ce",
+      "bytes": 86950,
+      "sha256": "5d202c443db3d3c75da7cf6de206f49c70af0d8724b7cd28975397e29208c4ad",
+      "path": "db.go"
+    },
+    {
+      "repository": "anyproto/any-store",
+      "commit": "ae3a6a7ffb6b8ffe036f1f5ae0ab1079ac20c3b3",
+      "gitBlob": "c2611c33160192c06bd54343ac0d4f0fe5d0cc53",
+      "bytes": 33954,
+      "sha256": "d8b6662f33b7a9542a1465e1f9201314a6a0e20671574ae35ef3f0efeb58be81",
+      "path": "tx.go"
+    }
+  ],
+  "publicAPI": {
+    "bindingType": "StructuralEditorGroupBinding",
+    "errors": [
+      "ErrStructuralEditorGroupBinding",
+      "ErrStructuralEditorGroupJournal",
+      "ErrStructuralEditorGroupCollision",
+      "ErrStructuralEditorGroupTransaction"
+    ],
+    "fields": [
+      "Contract string; Grammar string; Binding StructuralEditorGroupBinding; Fingerprint string",
+      "EpochCID string; SeedActivationCID string; SeedSHA256 string; ExpectedProjectionSHA256 string",
+      "NativeParents []string; ChangeID string; Raw []byte; RawSHA256 string; Payload []byte; PayloadSHA256 string; Timestamp int64"
+    ],
+    "methods": [
+      "CheckStructuralEditorGroupBinding(binding StructuralEditorGroupBinding) error",
+      "StructuralEditorGroupFingerprint(binding StructuralEditorGroupBinding, epochCID string, seedActivationCID string, seedSHA256 string, expectedProjectionSHA256 string, nativeParents []string, payload []byte) (string,error)",
+      "LoadStructuralEditorGroup(ctx context.Context, binding StructuralEditorGroupBinding) (*PreparedStructuralEditorGroup,error)",
+      "ReserveStructuralEditorGroup(ctx context.Context, proposed *PreparedStructuralEditorGroup) (*PreparedStructuralEditorGroup,error)"
+    ],
+    "noStageMutation": true,
+    "preparedType": "PreparedStructuralEditorGroup",
+    "reusedSentinels": [
+      "ErrNotFound"
+    ]
+  },
+  "invariantContract": {
+    "encodedEntryBytes": 4194304,
+    "idBytes": 1024,
+    "identities": "nonempty valid UTF8 without NUL; StoreID/OperationID/all SHA256 fields lowercase canonical64 hex; EpochCID and SeedActivationCID distinct from object/root and from each other; ChangeID distinct from object, epoch, seed and every parent",
+    "parentOrder": "nonempty, sorted, unique, individually valid; no parent equals proposed ChangeID",
+    "parents": 32,
+    "payloadBytes": 1048576,
+    "rawBytes": 1048576,
+    "timestamp": "positive int64; native producer separately proves original signed timestamp correspondence",
+    "wholeBeforeAllocation": "Check every individual byte-vector/count/ID bound before canonical encoding or caller-vector copies. These are owned allocation bounds, not any-store FindId materialization or RSS bounds."
+  },
+  "sourceSemantics": [
+    "Only two new SDK files. Original Store06ac, activationd033, every old test, current source graph and runtime source remain unchanged.",
+    "The disjoint structural-editor-group-v2/<operationID> key uses the existing private Space/account Store collection, without any new CRDT dataset.",
+    "Store/Account/Space/Object/Operation are the exact named binding. EpochCID, SeedActivationCID, SeedSHA256 and ExpectedProjectionSHA256 are independently retained; none is overloaded.",
+    "The fixed contract/grammar/binding/checkpoint/parents/payload SHA form the immutable fingerprint. Whole payload/parents and every immutable field are also directly compared inside the real owned WriteTx.",
+    "ChangeID/raw/raw SHA/timestamp are excluded from fingerprint, but every proposed envelope remains bounded and hash-consistent. A duplicate valid immutable request returns the first exact stored envelope and repeats EnsureDurable.",
+    "All caller byte/count/ID bounds precede JSON encoding and caller-vector copies. On read, the 4MiB stored-body check precedes decoding, and decoded field validation precedes canonical re-encoding.",
+    "Canonical whole-body equality rejects unknown/duplicate/case-alias/noncanonical fields, including nested binding members. The private string body preserves int64 timestamps exactly; it is not an anyenc numeric timestamp.",
+    "Load owns and closes ReadTx and returns decoded owned slices without a durability claim. Reserve owns WriteTx, refuses all ambient transactions, rolls back on uncommitted exits, commits before the repeated original full-checkpoint barrier.",
+    "The native DataType choice pinkha_structural_editor_group_v2, signed payload/editor_blocks correspondence, current heads/ACL/epoch, semantic inverse and append/status are exclusively Object responsibilities. The journal provides no such proof."
+  ],
+  "controls": {
+    "parents": 8,
+    "children": 60,
+    "events": 68,
+    "realDatabase": "any-store/v2 with original Open and explicit FlushModeCheckpointFull; no fake Store authority",
+    "failures": "Flush wrapper returns the injected error only after actual WriteTx.Commit. Load observes the first row but does not erase the failed barrier. Retry retains it and invokes Flush again.",
+    "collisionReachability": "Seven changed immutable inputs recompute all hashes/fingerprint and pass full proposed validation before colliding at the same operation key.",
+    "boundedRefusals": "Invalid immutable constructor cases call Fingerprint directly before Reserve; raw and identity errors are tested before any read/write/Flush counter moves.",
+    "encodedBoundary": "The oversized stored body is valid JSON plus trailing whitespace, exactly 4MiB+1. Its source path refuses before decode; full valid canonical entries cannot reach that aggregate size while all individual bounds hold. This is a corrupt-store size control, not a claim of a valid 4MiB entry.",
+    "inclusivity": "Exact 1MiB raw and payload, 32 parents, 1024-byte IDs and MaxInt64 positive timestamp roundtrip through the real DB.",
+    "namespace": "The existing activation API can retain the same operation ID under its old key; another new operation gets its own entry; another real DB cannot adopt the old Store generation.",
+    "scope": "Graceful cold reopen and injected durability-error controls only. No kill/power-loss experiment, native signature/ACL proof, live account, native append or capability activation."
+  },
+  "currentGraphChanged": false,
+  "originalTestsSelected": false,
+  "hostCalls": false,
+  "parsed": false,
+  "compiled": false,
+  "executed": false,
+  "independentPeer": "PENDING"
+}

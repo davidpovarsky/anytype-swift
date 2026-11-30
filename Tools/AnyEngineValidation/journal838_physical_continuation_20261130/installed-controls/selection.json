@@ -1,0 +1,210 @@
+{
+  "schema": "pinkha-structural-editor-group-journal-eight-selection-v1",
+  "status": "NOT_RUN_SOURCE_SELECTION_ONLY",
+  "package": "./internal/migrationintent",
+  "source": {
+    "gitBlob": "7d66abc23eb44fb272287bce9222b47a916ac2b9",
+    "bytes": 12383,
+    "sha256": "82bb2a1ef60e2f6789838ee8ca180528728072180c8a039b25fa5ba453b2c2e6"
+  },
+  "tests": {
+    "gitBlob": "5829c3c7c37cf7fed71473ca519c15092b0427a7",
+    "bytes": 26936,
+    "sha256": "07ecb20d8c95974bb32b4091377a32ab12a7cc76266c5507350ff1acc5e6fb15"
+  },
+  "groups": [
+    {
+      "method": "TestStructuralEditorGroupJournalFirstEnvelopeAndColdRead",
+      "children": [],
+      "events": [
+        "TestStructuralEditorGroupJournalFirstEnvelopeAndColdRead"
+      ]
+    },
+    {
+      "method": "TestStructuralEditorGroupJournalDurabilityFailureKeepsFirst",
+      "children": [],
+      "events": [
+        "TestStructuralEditorGroupJournalDurabilityFailureKeepsFirst"
+      ]
+    },
+    {
+      "method": "TestStructuralEditorGroupJournalImmutableCollisions",
+      "children": [
+        "epoch",
+        "seed-activation",
+        "seed-hash",
+        "projection-hash",
+        "parents",
+        "payload",
+        "object"
+      ],
+      "events": [
+        "TestStructuralEditorGroupJournalImmutableCollisions",
+        "TestStructuralEditorGroupJournalImmutableCollisions/epoch",
+        "TestStructuralEditorGroupJournalImmutableCollisions/seed-activation",
+        "TestStructuralEditorGroupJournalImmutableCollisions/seed-hash",
+        "TestStructuralEditorGroupJournalImmutableCollisions/projection-hash",
+        "TestStructuralEditorGroupJournalImmutableCollisions/parents",
+        "TestStructuralEditorGroupJournalImmutableCollisions/payload",
+        "TestStructuralEditorGroupJournalImmutableCollisions/object"
+      ]
+    },
+    {
+      "method": "TestStructuralEditorGroupJournalOwnTransactionAndCancellation",
+      "children": [
+        "ambient-read",
+        "ambient-write",
+        "ended-read",
+        "cancelled",
+        "nil-context"
+      ],
+      "events": [
+        "TestStructuralEditorGroupJournalOwnTransactionAndCancellation",
+        "TestStructuralEditorGroupJournalOwnTransactionAndCancellation/ambient-read",
+        "TestStructuralEditorGroupJournalOwnTransactionAndCancellation/ambient-write",
+        "TestStructuralEditorGroupJournalOwnTransactionAndCancellation/ended-read",
+        "TestStructuralEditorGroupJournalOwnTransactionAndCancellation/cancelled",
+        "TestStructuralEditorGroupJournalOwnTransactionAndCancellation/nil-context"
+      ]
+    },
+    {
+      "method": "TestStructuralEditorGroupJournalBindingAndValueRefusals",
+      "children": [
+        "foreign-store",
+        "foreign-account",
+        "foreign-space",
+        "operation-hex",
+        "object-id-bound",
+        "object-id-nul",
+        "wrong-contract",
+        "wrong-grammar",
+        "fingerprint",
+        "epoch-empty",
+        "epoch-object",
+        "epoch-seed",
+        "epoch-id-bound",
+        "seed-empty",
+        "seed-object",
+        "seed-utf8",
+        "seed-sha",
+        "projection-sha",
+        "parents-empty",
+        "parents-count",
+        "parents-order",
+        "parents-duplicate",
+        "parent-id-bound",
+        "raw-empty",
+        "raw-bound",
+        "raw-digest",
+        "raw-sha-canonical",
+        "payload-empty",
+        "payload-bound",
+        "payload-digest",
+        "change-object",
+        "change-epoch",
+        "change-seed",
+        "change-parent",
+        "timestamp-zero",
+        "timestamp-negative"
+      ],
+      "events": [
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/foreign-store",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/foreign-account",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/foreign-space",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/operation-hex",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/object-id-bound",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/object-id-nul",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/wrong-contract",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/wrong-grammar",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/fingerprint",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/epoch-empty",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/epoch-object",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/epoch-seed",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/epoch-id-bound",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/seed-empty",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/seed-object",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/seed-utf8",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/seed-sha",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/projection-sha",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/parents-empty",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/parents-count",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/parents-order",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/parents-duplicate",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/parent-id-bound",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/raw-empty",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/raw-bound",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/raw-digest",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/raw-sha-canonical",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/payload-empty",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/payload-bound",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/payload-digest",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/change-object",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/change-epoch",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/change-seed",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/change-parent",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/timestamp-zero",
+        "TestStructuralEditorGroupJournalBindingAndValueRefusals/timestamp-negative"
+      ]
+    },
+    {
+      "method": "TestStructuralEditorGroupJournalCanonicalStoredBody",
+      "children": [
+        "unknown-member",
+        "duplicate-member",
+        "case-alias-member",
+        "nested-duplicate-binding",
+        "nested-unknown-binding",
+        "trailing-data",
+        "noncanonical-whitespace",
+        "invalid-utf8",
+        "wrong-contract",
+        "wrong-grammar",
+        "complete-binding",
+        "encoded-store-bound"
+      ],
+      "events": [
+        "TestStructuralEditorGroupJournalCanonicalStoredBody",
+        "TestStructuralEditorGroupJournalCanonicalStoredBody/unknown-member",
+        "TestStructuralEditorGroupJournalCanonicalStoredBody/duplicate-member",
+        "TestStructuralEditorGroupJournalCanonicalStoredBody/case-alias-member",
+        "TestStructuralEditorGroupJournalCanonicalStoredBody/nested-duplicate-binding",
+        "TestStructuralEditorGroupJournalCanonicalStoredBody/nested-unknown-binding",
+        "TestStructuralEditorGroupJournalCanonicalStoredBody/trailing-data",
+        "TestStructuralEditorGroupJournalCanonicalStoredBody/noncanonical-whitespace",
+        "TestStructuralEditorGroupJournalCanonicalStoredBody/invalid-utf8",
+        "TestStructuralEditorGroupJournalCanonicalStoredBody/wrong-contract",
+        "TestStructuralEditorGroupJournalCanonicalStoredBody/wrong-grammar",
+        "TestStructuralEditorGroupJournalCanonicalStoredBody/complete-binding",
+        "TestStructuralEditorGroupJournalCanonicalStoredBody/encoded-store-bound"
+      ]
+    },
+    {
+      "method": "TestStructuralEditorGroupJournalInclusiveLimits",
+      "children": [],
+      "events": [
+        "TestStructuralEditorGroupJournalInclusiveLimits"
+      ]
+    },
+    {
+      "method": "TestStructuralEditorGroupJournalOperationNamespaceAndForeignStore",
+      "children": [],
+      "events": [
+        "TestStructuralEditorGroupJournalOperationNamespaceAndForeignStore"
+      ]
+    }
+  ],
+  "parentCount": 8,
+  "childCount": 60,
+  "totalEvents": 68,
+  "anchoredFilter": "^(TestStructuralEditorGroupJournalFirstEnvelopeAndColdRead|TestStructuralEditorGroupJournalDurabilityFailureKeepsFirst|TestStructuralEditorGroupJournalImmutableCollisions|TestStructuralEditorGroupJournalOwnTransactionAndCancellation|TestStructuralEditorGroupJournalBindingAndValueRefusals|TestStructuralEditorGroupJournalCanonicalStoredBody|TestStructuralEditorGroupJournalInclusiveLimits|TestStructuralEditorGroupJournalOperationNamespaceAndForeignStore)$",
+  "oldActivationMethodsExcluded": [
+    "TestStructuralActivationJournalFirstEnvelopeAndColdRead",
+    "TestStructuralActivationJournalDurabilityFailureKeepsFirstReservation",
+    "TestStructuralActivationJournalCollisionDoesNotReplaceOriginal",
+    "TestStructuralActivationJournalRejectsAmbientAndCancelledTransaction",
+    "TestStructuralActivationJournalRejectsCorruptAndOversizedEntries"
+  ],
+  "selectionRules": "All eight new parents and all declared children are mandatory, serial, no skips. Every other package test is excluded. No parser/compiler/test execution has occurred. Future package compilation must use the exact current complete dependency graph; this source packet does not supply a runtime controller.",
+  "parallelCalls": 0
+}

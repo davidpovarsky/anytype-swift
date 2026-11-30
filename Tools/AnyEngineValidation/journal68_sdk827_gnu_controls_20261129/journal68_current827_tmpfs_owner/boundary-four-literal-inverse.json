@@ -1,0 +1,297 @@
+{
+  "schema": "pinkha-journal68-gnu5-fixed-libexec-boundary-successor-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_IMPORTED_OR_RUN",
+  "donor": {
+    "gitBlob": "6c0054eb4f32ca7c9d4ee11dde2b97b711f8d8e0",
+    "bytes": 60605,
+    "sha256": "143d9c56850e2309414b1228a89877911d6b101ec8198d179f63a9cb56d486b1"
+  },
+  "current": {
+    "gitBlob": "23a6364d695e4c302086e0298becfa56cdda17ba",
+    "bytes": 60715,
+    "sha256": "f29c09cb6661857a2a359298cb9f65ee1d9835cd3d1a852d50fe677cad47053e"
+  },
+  "rules": [
+    {
+      "old": "\"\"\"One journal68 command: private readonly inputs, ordinary cache lowers, no sockets.",
+      "new": "\"\"\"One journal68 command with GNU5 roots: private inputs/cache lowers, no sockets.",
+      "count": 1
+    },
+    {
+      "old": "require(type(specs) is list and 2<=len(specs)<=5,'finite observed GNU physical roots')",
+      "new": "require(type(specs) is list and 2<=len(specs)<=6,'finite observed GNU5 physical roots')",
+      "count": 1
+    },
+    {
+      "old": "    allowed={'/usr/bin':True,'/usr/lib':True,'/usr/lib64':True,\n             '/usr/include':False,'/etc/ld.so.cache':False}",
+      "new": "    allowed={'/usr/bin':True,'/usr/lib':True,'/usr/lib64':True,\n             '/usr/libexec/gcc/aarch64-linux-gnu/13':True,\n             '/usr/include':False,'/etc/ld.so.cache':False}",
+      "count": 1
+    },
+    {
+      "old": "            {'/usr/bin','/usr/lib','/usr/include'}<={x['path'] for x in specs},",
+      "new": "            {'/usr/bin','/usr/lib','/usr/include','/usr/libexec/gcc/aarch64-linux-gnu/13'}\n            <={x['path'] for x in specs},",
+      "count": 1
+    }
+  ],
+  "ruleCount": 4,
+  "occurrences": 4,
+  "wholeForwardExact": true,
+  "wholeInverseExact": true,
+  "unchangedFunctions": [
+    {
+      "name": "require",
+      "bytes": 83,
+      "sha256": "8b14f7d5eb0d9a9cafc6d1aaa990a73bad9c261d2c3c97d6713ed7fa789c829b"
+    },
+    {
+      "name": "check_time",
+      "bytes": 130,
+      "sha256": "472c4fdf25b2c5dee05051d05bd05398fcd453f81ce15cd33cb8d28dfb5552aa"
+    },
+    {
+      "name": "interrupted",
+      "bytes": 109,
+      "sha256": "60f1484f698a9775f7c20755d9728d56e532df2477dd5f2b3fa327d715e5eadd"
+    },
+    {
+      "name": "acquired_fd",
+      "bytes": 276,
+      "sha256": "b4dcc0600822e8edb35cb390abf9b6ceb8aa2b06d36fefa211808223fc87e458"
+    },
+    {
+      "name": "close_fd",
+      "bytes": 118,
+      "sha256": "6b61576c68f5bfc28d84157455adae763ab0c01d14d211cd3ace87c2e4f9b679"
+    },
+    {
+      "name": "owned_socket",
+      "bytes": 356,
+      "sha256": "ca6e5b91b425aeec5900a71dee227872a9d4fffecc98e332addf97755960e178"
+    },
+    {
+      "name": "close_sockets",
+      "bytes": 283,
+      "sha256": "703eed92e7d4d9a70a89ea151a56c62b68e97aded7bf3bdb9836dfd325a2ee0c"
+    },
+    {
+      "name": "close_fds",
+      "bytes": 312,
+      "sha256": "bf0c898a52a621e73e5f74da1844d00f4a3a52281a60005265ecaefa89156003"
+    },
+    {
+      "name": "bounded_names",
+      "bytes": 278,
+      "sha256": "690b52eecfdaf83a038e1537abb805779f8266c1e3f7300563cbe672828e81af"
+    },
+    {
+      "name": "self_fds",
+      "bytes": 379,
+      "sha256": "ee1773e2790f6961eddb773fdeb3aac0ed1a3f3946487544d3fd1822a732f6dc"
+    },
+    {
+      "name": "no_inherited_descriptors",
+      "bytes": 1375,
+      "sha256": "a20ae31ead62d1f567dc53b3bb55dfdef7a88e79538a3be7680100f960fcd510"
+    },
+    {
+      "name": "physical_open",
+      "bytes": 873,
+      "sha256": "8512c3a35770e64a40b2d37a4cd57e87a6a21ad391deb8e8ec631ece32494415"
+    },
+    {
+      "name": "directory_identity",
+      "bytes": 252,
+      "sha256": "5f7a0ad35aba071f38cb4e631ddb09a27ec987dbb6ecd39c029e6d4b920f7eb6"
+    },
+    {
+      "name": "proc_read",
+      "bytes": 491,
+      "sha256": "cf6c62bd9dd9c9ad7ff4801c2a1ba33ed3fa4adcaee2a469c82deb82c9ab8de4"
+    },
+    {
+      "name": "status_fields",
+      "bytes": 891,
+      "sha256": "0b8222bc12242bab892005ef507247070622b2d11701bc03bef291fdd7f5c1db"
+    },
+    {
+      "name": "checked_zero",
+      "bytes": 97,
+      "sha256": "fd4765a219e6fe254c5aa4450668881a736796950793a52b518e69239cae9124"
+    },
+    {
+      "name": "libc_interface",
+      "bytes": 721,
+      "sha256": "6eb0523c6d4e97fcc8c7047f11d00882e556698c9bc195941688e476cae6123f"
+    },
+    {
+      "name": "restrict_capabilities",
+      "bytes": 1483,
+      "sha256": "9fec7f03d8f6b5bdb47ccdb42c9d86d9eb6a292745eba9bc637deb1f616eb4f5"
+    },
+    {
+      "name": "expect_errno",
+      "bytes": 388,
+      "sha256": "53f2f6c55b5b60392eff3ff68d74439d24f1ef7666be8affca35c9e1dbc2760a"
+    },
+    {
+      "name": "native_errno",
+      "bytes": 342,
+      "sha256": "b1160501dba606923a3b09f065a75de49cb89d5bc396172ff0d2380b182dbe45"
+    },
+    {
+      "name": "unescape_mount_field",
+      "bytes": 295,
+      "sha256": "42828f3b333ca3da6011338214eb3d9cf76853c8635b2e7dcf368cbd9688cc6a"
+    },
+    {
+      "name": "mountinfo",
+      "bytes": 1438,
+      "sha256": "fea9864b36ac895d4e77b51e2405f4480c5a6122d4242ab7e829bd9882f36765"
+    },
+    {
+      "name": "below",
+      "bytes": 96,
+      "sha256": "31a55c9bea2d994fe12c026554856dc8d949cfa83cd2b43d6143ebf517b3b300"
+    },
+    {
+      "name": "containing_mount",
+      "bytes": 233,
+      "sha256": "a63f6ac23db63574a113f198bfa61a449415507189fa0af317b6b43adb471eb4"
+    },
+    {
+      "name": "private_mount",
+      "bytes": 158,
+      "sha256": "c0514866a9cc3c0396e51dee04937039cb120fefa466b21dccca386e7d49bfcf"
+    },
+    {
+      "name": "expected_bind_root",
+      "bytes": 183,
+      "sha256": "ffbbf07bde3e01744514f8d10d6d15ef989b9337d475c566054c76b3d9f6b3ff"
+    },
+    {
+      "name": "load_filter",
+      "bytes": 3005,
+      "sha256": "dd23a8383884d8aa6a2c45918c0868af9ff9e01db0da1e23ec61c8e3299a8c0d"
+    },
+    {
+      "name": "full_identity",
+      "bytes": 202,
+      "sha256": "9e05cb18ae691dc5ed857476e2cffd0d2257b919359ee05dd06c791a80811271"
+    },
+    {
+      "name": "exact_pin",
+      "bytes": 536,
+      "sha256": "feb82ec1fbde3fc3cdf0665a7cf55631d87c11da730513b55d9df7c4e5d99e6c"
+    },
+    {
+      "name": "without_atime",
+      "bytes": 195,
+      "sha256": "4fa3f37a5e52083921bfb84a7ba7a1bdf6aac1e123819b0bc0e82ded19ef3a9c"
+    },
+    {
+      "name": "unique",
+      "bytes": 155,
+      "sha256": "6221f1b2bbe2a177ba7144d7337d60435ef81caa2a9f516e3666234513f29016"
+    },
+    {
+      "name": "parse",
+      "bytes": 206,
+      "sha256": "adafc303c124bbceedcd0e12bc27c3652096286464cbd99812647ba477dcb95e"
+    },
+    {
+      "name": "read_control",
+      "bytes": 1234,
+      "sha256": "b813c12deb72715e87f800d5213f77c586d5ed6155dae401f742393448d66aa9"
+    },
+    {
+      "name": "hash_elf",
+      "bytes": 1335,
+      "sha256": "e050c99c9a2c3d021abbff635983c3531e731cc02b484ede96fc721b84914564"
+    },
+    {
+      "name": "namespace_ids",
+      "bytes": 389,
+      "sha256": "ad6cb919ba7364d6e2ed52fb4d0dec002dd784411667f5f6067489c36779cfb3"
+    },
+    {
+      "name": "process_identity",
+      "bytes": 457,
+      "sha256": "e7d80c96abbe03eae84435be57279c82211b6df4a7e5965998d9fa1ca1f5d33b"
+    },
+    {
+      "name": "ipv4_route_table_is_empty",
+      "bytes": 358,
+      "sha256": "093eb74b6ffd2259abd3fd6feed2bd40a30224be886599ffd83bb799d8759362"
+    },
+    {
+      "name": "closed_network_snapshot",
+      "bytes": 1676,
+      "sha256": "3f4e8f1523a66cb03ddb5fe7a2eac70a3a443e8e4aa7c46d48cca3d066b354cd"
+    },
+    {
+      "name": "negative_controls",
+      "bytes": 1464,
+      "sha256": "3445e76a8ea0fa903cf08904de193974416ae919215e0d12fd954a70520b79cf"
+    },
+    {
+      "name": "source_mounts",
+      "bytes": 3050,
+      "sha256": "f3aa4d0877bd7739a4c89fa1d50d9c5fc750734d7d8a468b55ff7b32bc3645ca"
+    },
+    {
+      "name": "journal_logical_argv",
+      "bytes": 696,
+      "sha256": "52eb062576ed51b8142cb7e76fedf9ba1f867d2d90c9d3fd3e82e5a8384b39b4"
+    },
+    {
+      "name": "writable_bind",
+      "bytes": 1879,
+      "sha256": "0ea745352e77c0856248bbaa43489f9660b52538cb75c563716374110c736bce"
+    },
+    {
+      "name": "cache_overlay",
+      "bytes": 1083,
+      "sha256": "b7241bb4bf90d03c02187a8fa0cb4346f40650ccf342eff58178d7ea7eb2ffb3"
+    },
+    {
+      "name": "verify_cache_overlay",
+      "bytes": 2546,
+      "sha256": "804bb3c67c7286032be33dfeb1066364dff527a975cc2bb6660a471304131104"
+    },
+    {
+      "name": "write_ready",
+      "bytes": 1719,
+      "sha256": "e24b23f7dddf02f5549750f353cc2661200a0ff2d2d329f5eea0d2182a2cc5a8"
+    },
+    {
+      "name": "main",
+      "bytes": 17204,
+      "sha256": "5483f6b9b728aab579deebd8c50459df68c378380e44e512e579330685acc948"
+    }
+  ],
+  "changedFunctions": [
+    "system_mounts"
+  ],
+  "exactAddedRoot": {
+    "path": "/usr/libexec/gcc/aarch64-linux-gnu/13",
+    "directory": true,
+    "executable": true,
+    "source": "Exact GNU5 admitted namespace, full11 required from new prerequisite adapter"
+  },
+  "preserved": [
+    "all existing source/cache/physical fixture/tmpfs paths and owners",
+    "same readonly/noatime/nosuid/nodev bound-descriptor checks",
+    "same deny-all50-syscall/capability/network policy and exact route predicate",
+    "same12freshdirectory request and one-Go/8+60 argv",
+    "same fixed source/control/library/driver hashing and same-PID final exec",
+    "same overlay ordered three lower roots and all options",
+    "same post-READY final mounted descriptors and resource checks"
+  ],
+  "notClaimed": [
+    "lost abbreviated newer caller equivalence",
+    "whole journal parent/entry approval",
+    "GNU5 successful original result",
+    "runtime or68event acceptance"
+  ],
+  "kernelWorkDescendant": "This child's unchanged verify_cache_overlay checks the owned upper/work roots only. The future parent census must separately preserve actual kernel-created cache-work/work mode0000 and trusted owner/path restrictions; no blanket directory-mode allowance is introduced here."
+}

@@ -1,0 +1,90 @@
+{
+  "schema": "pinkha-any904-entry-genuine-installation-one-pin-inverse-v1",
+  "before": {
+    "gitBlob": "0c97ee0efd57505478017c9cdc7143d619a650d4",
+    "bytes": 10170,
+    "sha256": "b4fb92734ed4e802c492fb706b636de2118f63fbed4aaf254e105a47dd546edd"
+  },
+  "after": {
+    "gitBlob": "cc7760c15306971138ccb6b6a08126a7c331420f",
+    "bytes": 11080,
+    "sha256": "ee112100618f28bbbbca3fee4c182adb06ed194d84ff7d5893e07bd2933a3d35"
+  },
+  "rule": {
+    "before": "PIN = None  # Root must bind the exact successful installer observation before dispatch.",
+    "after": "PIN = {\"parent\":[\"2049\",\"2911152\",\"16832\",\"0\",\"0\",\"2\",\"4096\",\"8\",\"1795992589504636098\",\"1795992589508636122\",\"1795992589508636122\"],\"files\":[{\"bytes\":56178,\"fullMetadata11\":[\"2049\",\"2911181\",\"33152\",\"0\",\"0\",\"1\",\"56178\",\"112\",\"1795992589504636098\",\"1795992589505823145\",\"1795992589505823145\"],\"gitBlob\":\"414321c9d11dbbdc47edf64b8d0edfdb32eeae88\",\"path\":\"/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata-preparation1/qualify_metadata_any904.py\",\"sha256\":\"2841aad13d6aa736a38c5e7d3b98a0284de020ca39de1fd2535acdbd588dc015\"},{\"bytes\":2090781,\"fullMetadata11\":[\"2049\",\"2911231\",\"33152\",\"0\",\"0\",\"1\",\"2090781\",\"4088\",\"1795992589508636122\",\"1795992589509636127\",\"1795992589509636127\"],\"gitBlob\":\"bfe9b60edd9a0e97d907f3ec721b248318488b07\",\"path\":\"/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata-preparation1/source-packet.json\",\"sha256\":\"06bf6643b6ed449cf3c92b71f907803a5abb8ca7d583b5d4a401ef11bb8d2d7a\"}]}  # Genuine original successful ANY904 installer observation.",
+    "offset": 97,
+    "count": 1
+  },
+  "wholeForward": true,
+  "wholeReverse": true,
+  "allOtherBytesUnchanged": true,
+  "genuineOriginalProvider": {
+    "name": "provider",
+    "gitBlob": "25b55ad4593ff5b13e873eaa22904f027c061028",
+    "bytes": 3154,
+    "sha256": "b8adc82ec7b196bd74c26751286faf777891208d5a6dbfe97a2d84d705fdc044"
+  },
+  "genuineOriginalStdout": {
+    "name": "stdout",
+    "gitBlob": "01d7d5a37c660f9e210bee72d34ef0bbf1046e6f",
+    "bytes": 2856,
+    "sha256": "3cd059d4914c126769036bbdf12df6da6c04516a6cb7a042d301d08d03cc2528"
+  },
+  "actualPin": {
+    "parent": [
+      "2049",
+      "2911152",
+      "16832",
+      "0",
+      "0",
+      "2",
+      "4096",
+      "8",
+      "1795992589504636098",
+      "1795992589508636122",
+      "1795992589508636122"
+    ],
+    "files": [
+      {
+        "bytes": 56178,
+        "fullMetadata11": [
+          "2049",
+          "2911181",
+          "33152",
+          "0",
+          "0",
+          "1",
+          "56178",
+          "112",
+          "1795992589504636098",
+          "1795992589505823145",
+          "1795992589505823145"
+        ],
+        "gitBlob": "414321c9d11dbbdc47edf64b8d0edfdb32eeae88",
+        "path": "/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata-preparation1/qualify_metadata_any904.py",
+        "sha256": "2841aad13d6aa736a38c5e7d3b98a0284de020ca39de1fd2535acdbd588dc015"
+      },
+      {
+        "bytes": 2090781,
+        "fullMetadata11": [
+          "2049",
+          "2911231",
+          "33152",
+          "0",
+          "0",
+          "1",
+          "2090781",
+          "4088",
+          "1795992589508636122",
+          "1795992589509636127",
+          "1795992589509636127"
+        ],
+        "gitBlob": "bfe9b60edd9a0e97d907f3ec721b248318488b07",
+        "path": "/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata-preparation1/source-packet.json",
+        "sha256": "06bf6643b6ed449cf3c92b71f907803a5abb8ca7d583b5d4a401ef11bb8d2d7a"
+      }
+    ]
+  },
+  "metadataQueryNotRun": true
+}

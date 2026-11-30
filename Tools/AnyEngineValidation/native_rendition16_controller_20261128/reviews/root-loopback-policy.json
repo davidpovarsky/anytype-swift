@@ -1,0 +1,78 @@
+{
+  "schema": "pinkha-root-c16-loopback-source-and-parent-join-peer-v1",
+  "status": "SOURCE_CLEAR_FOR_FIXED_NATIVE4_FIXTURE_GROUP_NOT_RUNTIME_ACCEPTANCE",
+  "reviewer": "Wave1 Root",
+  "wrapper": {
+    "basename": "native_loopback_only.py",
+    "gitBlob": "e53c119f0438c5d39cddd3fbf5fdf93b25b1050f",
+    "bytes": 34205,
+    "sha256": "7a856daff7923e7f1b2e39610620b1a6f1e2d7c44e95c6df83ec82fdbbebabd1",
+    "wholeReadback": true
+  },
+  "contract": {
+    "gitBlob": "3058aac4239a1b75bb943a494e597c49276547e2",
+    "bytes": 39065,
+    "sha256": "85011ec764089e8c5036a2282c2de860743441ee844b61f63412c2e4b2174711"
+  },
+  "parent": {
+    "gitBlob": "46d93ddd88f6aa722b7157a58d01995089f2aace",
+    "bytes": 97464,
+    "sha256": "7af7e01baef5b360239d6575e13d2515b32c59735b6b736b5b459c3dcde7ba71",
+    "reviewScope": "Whole source received and pinned; independently read policy_input_identity, policy_parent_state, policy_topology and qualify_loopback. E separately reviews the complete C16 lifecycle."
+  },
+  "wholeWrapperRead": true,
+  "independentRuleDerivation": {
+    "count": 109,
+    "bytes": 6876,
+    "sha256": "fd40bf0af597b39519f87243ca03767475e873e608354bb8058bd67a65c8b4a3",
+    "matchesDeclaredCompleteManifest": true
+  },
+  "primaryInterfacesIndependentlyRead": [
+    {
+      "key": "seccomp",
+      "bytes": 25571,
+      "sha256": "b09c74515147beab1d6e59a07aca84053b2c12a01cc724dd0802c54e26c28a17",
+      "url": "https://github.com/seccomp/libseccomp/blob/v2.5.5/include/seccomp.h.in"
+    },
+    {
+      "key": "securebits",
+      "bytes": 2719,
+      "sha256": "25a7f7acb44f17118787fd0ed33d0ffb6371853a6ab745f5852db8d770acef00",
+      "url": "https://github.com/torvalds/linux/blob/v6.8/include/uapi/linux/securebits.h"
+    },
+    {
+      "key": "prctl",
+      "bytes": 10671,
+      "sha256": "6feff68eef81225d5885ed3dd6e0644b6ec4881591e219041fcec87a67040e42",
+      "url": "https://github.com/torvalds/linux/blob/v6.8/include/uapi/linux/prctl.h"
+    }
+  ],
+  "checks": [
+    "Fixed isolated Python invocation, nineteen exact CLI arguments, mandatory original Runtime18 driver pin, exact four-parent native selector and constrained disposable-fixture environment.",
+    "All inherited descriptors above stderr close before setup. Standard descriptors must be DEVNULL stdin and the same fresh owned regular original.log for stdout/stderr; sockets and namespace handles cannot be inherited.",
+    "Creates only one child network namespace while preserving its f9 process group/session; no child, signal to another process, service change, or account/cloud operation is performed by setup.",
+    "Only lo exists; it is brought up before privileges are dropped. IPv4 and IPv6 route/address metadata must contain only loopback or the IPv6 kernel unreachable sentinel, with no external interface/gateway.",
+    "Locks securebits0xEF and no_new_privs, removes bounding/ambient/permitted/effective/inheritable capabilities, then verifies all five capability sets are zero.",
+    "Pinned libseccomp2.5.5/native-aarch64 policy denies namespace/process-group escape, host socket families, raw IP, all socketpair, io_uring, ptrace/process_vm, pidfd_getfd, mount and capability restoration paths. Native clone namespace bits are blocked; clone3 returns ENOSYS.",
+    "Root reconstructed all109 ordered rules, canonical6876-byte encoding and exact SHA256 from the implementation loops; the three checked primary headers confirm comparator/action/attribute and securebit/prctl constants.",
+    "Both IPv4/IPv6 TCP round-trip and UDP controls plus all14 exact errno negatives execute only after namespace/capability/filter setup. Topology, namespaces, capabilities and filter count are checked again afterward.",
+    "The exact freshly hashed Go ELF remains on a held fd; after receipt fsync every other owned fd closes and fd-exec launches that same executable. The setup alarm is removed without changing the f9 runtime deadline.",
+    "The parent requires actual normal f9 closure and positive complete group absence before admitting the receipt; it independently checks every control, exact raw topology derivation, driver/library identity, source, argv, inherited namespace join, filter increment and fixture environment.",
+    "The immutable 32KiB preexec policy receipt explicitly claims zero exec count and never confers test/native acceptance by itself."
+  ],
+  "actual": {
+    "parsed": false,
+    "installed": false,
+    "executed": false,
+    "positiveControlsPassed": 0,
+    "negativeControlsPassed": 0,
+    "nativeTestsPassed": 0
+  },
+  "limits": [
+    "No filesystem sandbox, host-administrator defense, cloud acceptance, current native engine, or App acceptance claim.",
+    "The four C16 native parents and every parent/child event still require actual current source/toolchain/fixture/result qualification.",
+    "Existing deny-all network helper remains unchanged for the other C16 groups. No legacy N64 or accepted queue methods are selected by this wrapper.",
+    "Native9 cache-growth failure remains a failure and releases neither E nor N/C runtime."
+  ],
+  "remainingRuntimeGates": "Original E117/Swift23 and C16 source/toolchain/cache/resources/lifecycle/event acceptance remain unchanged. Oracle SentinelX is offline. This peer releases no host execution."
+}

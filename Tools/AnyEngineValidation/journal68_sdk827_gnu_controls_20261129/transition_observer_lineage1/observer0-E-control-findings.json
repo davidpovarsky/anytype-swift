@@ -1,0 +1,72 @@
+{
+  "schema": "pinkha-gnu4-exact-transition-observer-source-findings-v1",
+  "status": "CORRECTIONS_REQUIRED_BEFORE_SOURCE_CLEARANCE",
+  "observer": {
+    "gitBlob": "a5dca134990b76f69068635b750804f8c205f98f",
+    "bytes": 71061,
+    "sha256": "986ab27c73ea165d2f5695ad339e958ea5d117f54be2bd27778e7b48ebeef539"
+  },
+  "packet": {
+    "gitBlob": "add3a4a985b54e5e3b59c7cb9ea86cda8343cc31",
+    "bytes": 37605,
+    "sha256": "86d2bfbe69d02d3f5fa694a5701d7970ee87769b01d01c561a0d10152e71109b"
+  },
+  "basisAssessment": {
+    "gitBlob": "875e56f27a28c6d0a2e94eff51a5770b1b9c4174",
+    "bytes": 9257,
+    "sha256": "7f7ef837d8bb8ae90e487656abc8723cd95b29436ba4a7ea2aa64cfc9937d320"
+  },
+  "actualDirectoryDiagnostic": {
+    "gitBlob": "fd17f4ff0428caf8f844a87b19b872ad3c26ada4",
+    "bytes": 8659,
+    "sha256": "04d3f5b3843a7b1183a71a676c2f079fbf51e04d2eba88f92bc5ec87defb22ed"
+  },
+  "wholeRawDataChecks": {
+    "all50SourceRowsEqual": true,
+    "all23OriginalNamespacesEqual": true,
+    "all23CurrentNamespacesFromExactDiagnostic": true,
+    "all16SymlinksExact": true,
+    "all77LogicalAliasesExact": true,
+    "onlyKnownCachePayload": true,
+    "preloadIsNewCurrentAbsenceOnly": true,
+    "noOldLedgerMutation": true,
+    "noChildOrMutatorSource": true
+  },
+  "findings": [
+    {
+      "id": "E-GNU4-OBS-ALARM-FD",
+      "function": "own_open / close_one",
+      "classification": "descriptor ownership under the already installed raising SIGALRM",
+      "exactBefore": "fd = os.open(path, flags) if parent is None else os.open(path, flags, dir_fd=parent)\n    FDS.append(fd)",
+      "reasoning": "The 20-second ITIMER_REAL alarm is installed before any own_open. A raised handler between the successful open and FDS registration leaves a descriptor outside both local handle ownership and the global FDS cleanup ledger. Terminal allOwnedDescriptorsClosed only inspects that ledger. The close-before-remove pair has the analogous interrupt boundary and can produce a spurious second close.",
+      "requestedCorrection": "Mask SIGALRM only around open plus immediate registration and around close plus removal, restore the prior mask, keep the original absolute timer running, and ensure all successfully acquired handles remain globally recoverable before an exception is delivered.",
+      "actualOccurrenceClaim": false
+    },
+    {
+      "id": "E-GNU4-OBS-FAIL-EMIT",
+      "function": "top-level caught failure and terminal emission",
+      "classification": "recursive failure suppression",
+      "exactBefore": "raw = canonical(OUT) + b\"\\n\"\nneed(len(raw) <= 98304, \"complete original result below96KiB wire; never partial PASS\")\ntick()\nsys.stdout.buffer.write(raw)\nsys.stdout.buffer.flush()\ntick()",
+      "reasoning": "A source-level failure of tick's RSS or operation-count guard is caught and correctly recorded in OUT, but the unconditional pre-stdout tick immediately repeats the same failing condition. The original failure JSON is therefore never emitted. A second unconditional tick can also fail after an emitted frame, which must still remain unqualified without provider exit0.",
+      "requestedCorrection": "Keep normal PASS checks before and after emission. Provide a bounded FAIL-only serialization/emission path that does not re-enter the original failing resource/operation guard, preserves the unchanged hard limits, absolute deadline, stdout cap and exit1, and never labels a partial PASS accepted.",
+      "capIncreaseRequested": false,
+      "resourceMetricChangeRequested": false,
+      "actualOccurrenceClaim": false
+    }
+  ],
+  "retainedClearDataScope": [
+    "Exactly original 50 file identities, 23 original namespace identities, 16 raw link records and 77 logical aliases are joined from the old ledger.",
+    "Only /etc namespace indices9/10 use the separately observed current values. Original rows are retained separately and unchanged.",
+    "Exactly one 50,820-byte cache payload read plus a one-byte EOF probe; all other leaves use O_PATH metadata handles.",
+    "Two full metadata/alias passes bracket the cache read; two fixed ld.so.preload lstat-only absence checks, with present metadata retained and refusal without payload/link following.",
+    "No child, file mutation, directory enumeration, automatic repeat, runtime grant or complete configuration-inventory claim."
+  ],
+  "limitations": [
+    "This note identifies source defects only; no observer was executed by E.",
+    "No blanket source clearance is granted until the exact corrected body is joined.",
+    "The observer is current evidence collection, not GNU reuse acceptance, and the old nineteen observations remain historical."
+  ],
+  "hostActions": 0,
+  "sourceEdits": 0,
+  "pythonExecution": false
+}

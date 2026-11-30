@@ -1,0 +1,49 @@
+{
+  "schema": "pinkha-any904-received-data-qualifier-draft-resolution-v1",
+  "priorDraft": {
+    "git": "c67b5b63bd9040d6cf2d711a3f41353f4abf66c3",
+    "bytes": 14840,
+    "sha256": "21ea9af5688a986e342434d7ecaea2cff52310edf7a2c73b135f82b9f7a63cb0"
+  },
+  "successor": {
+    "git": "91aae6a87a82c0885d86c3783a4a296dad754f21",
+    "bytes": 15062,
+    "sha256": "c9e36bf9ba536eabbd58eb0074e10687c456363037c30824afa32cd480bae586"
+  },
+  "rules": [
+    {
+      "before": "const row=supplied.get(action.path);",
+      "after": "const row=supplied.get(\"candidate/\"+action.path);"
+    },
+    {
+      "before": "need(supplied.size===24&&packet.sourceComposition.ANYActions.length===24,\"24 supplies\");",
+      "after": "need(supplied.size===24&&packet.sourceComposition.ANYActions.length===24&&packet.files.every(r=>r.path.startsWith(\"candidate/\")&&!r.path.split(\"/\").includes(\"..\")),\"24 exact candidate supplies\");"
+    },
+    {
+      "before": "row.gitBlobSHA===action.after.gitBlob&&combinedMap.modes[action.path]===action.after.mode",
+      "after": "row.gitBlobSHA===action.after.gitBlob&&row.sourceMode===action.after.mode&&combinedMap.modes[action.path]===action.after.mode"
+    },
+    {
+      "before": "const before=mount[prefix+\"SourceBefore\"],after=mount[prefix+\"SourceAfter\"];",
+      "after": "const before=mount[prefix===\"SDK\"?\"SDKSourceBefore\":\"sourceBefore\"],after=mount[prefix===\"SDK\"?\"SDKSourceAfter\":\"sourceAfter\"];"
+    },
+    {
+      "before": "need(eq(before,after)&&mount[prefix===\"SDK\"?\"SDKViewSTReadonly\":\"viewSTReadonly\"]===true",
+      "after": "need(before&&after&&eq(before,after)&&mount[prefix===\"SDK\"?\"SDKViewSTReadonly\":\"viewSTReadonly\"]===true"
+    }
+  ],
+  "wholeForwardExact": true,
+  "wholeReverseExact": true,
+  "originalLocalRefusal": {
+    "git": "38fa9e17f8c8e4f6164a60d0fb2da06518d0e135",
+    "bytes": 585,
+    "sha256": "6e2a7c987041694c4c3361e4d6ea36420174a61f5ed59deb0851d1641299fa9f"
+  },
+  "findings": [
+    "The first preliminary audit loop incorrectly assumed uid/gid0 and a source mode field for retained Go tools. All three actual tool rows are instead whole-exact to the original SDK838 audit, including uid1001/gid1002/mode33261; source roles retain exact separate owner checks.",
+    "The first saved helper used action-relative keys against explicitly candidate/-prefixed supplied payload rows and failed before acceptance. The successor uses the exact prefix and strengthens namespace/source-mode checks.",
+    "Static review before the successful invocation corrected lowercase sourceBefore/sourceAfter selection for the ordinary mount and requires both metadata objects to exist. No host/query or producer assertion changed.",
+    "A later transport analysis used order-sensitive JSON.stringify for an evidence-pin object, rejected equivalent key order, and was corrected to structural canonical comparison. All exact raw source SHA and byte joins remained independently required."
+  ],
+  "effect": "Only received original evidence is processed. Original provider stdout, artifacts, source guards, source resource floors and test selection remain exact; no metadata query, capture, kernel action or test was rerun."
+}

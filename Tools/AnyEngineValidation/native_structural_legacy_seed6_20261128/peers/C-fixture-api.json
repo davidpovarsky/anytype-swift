@@ -1,0 +1,277 @@
+{
+  "schema": "pinkha-c-independent-e-legacy-seed-six-fixture-source-peer-v1",
+  "status": "CLEAR_BOUNDED_CONSTRUCTOR_FIXTURE_TYPED_REFUSAL_SOURCE_ONLY",
+  "reviewer": "C migration owner; independent peer of E's new six-control candidate",
+  "repository": "davidpovarsky/anytype-swift",
+  "currentSources": [
+    {
+      "name": "crdt2",
+      "repository": "davidpovarsky/anytype-swift",
+      "gitBlob": "bdc3f6f4605572ffae54bb8e0d192f226be7d925",
+      "bytes": 12867,
+      "sha256": "32e500cd9c88931c2721ed41a8ce9a7db7a7ce79563f5ed2e7f3a8bf2fc738ed"
+    },
+    {
+      "name": "object",
+      "gitBlob": "93a42064a5411d35295523055d6ef550cb51c3a8",
+      "bytes": 15504,
+      "sha256": "abbffeebbf8204cb7f8a1bab1bd2cd700df3e430b34bdb825635b960a214472a"
+    },
+    {
+      "name": "dbtests2",
+      "repository": "davidpovarsky/anytype-swift",
+      "gitBlob": "f772aa75d972f3e93c2c1e226c063b80fe1a3d08",
+      "bytes": 11657,
+      "sha256": "8bbe25ee356a31552d9f21e75cf94359af16abf1d35fce0b0444ed3afe6f1835"
+    },
+    {
+      "name": "detached",
+      "gitBlob": "0f9a1157ff1ee0475deed812572df00e3b14551d",
+      "bytes": 12267,
+      "sha256": "b4768e525b4254bc3b8e0a727509718541460b9864f16bc19c6c16c6346a2e12"
+    }
+  ],
+  "contract": {
+    "name": "contract2",
+    "repository": "davidpovarsky/anytype-swift",
+    "gitBlob": "ca556c100c9f73a2a2ce930c006ef639d834553c",
+    "bytes": 14482,
+    "sha256": "87247d51809ef71d912b08263b0c0a8e0c4633d58259ecde1a032c3b5c82fb68"
+  },
+  "correctionProof": {
+    "name": "delta",
+    "repository": "davidpovarsky/anytype-swift",
+    "gitBlob": "923aaa2834e65ffbf5431814b7c21698aaf97e94",
+    "bytes": 8318,
+    "sha256": "c43bb47e9983954c5872ec64a6522a22fce7469c2d93a62373dd52b7d221ebd5"
+  },
+  "preservedPredecessors": [
+    {
+      "name": "crdt",
+      "gitBlob": "8cae48ad27431617b0558fa0ce582aac73a8f328",
+      "bytes": 12263,
+      "sha256": "81c37ffd16f4fa74ec62f7a409578d313abe374af4e7b4363beadb696b4ef574"
+    },
+    {
+      "name": "dbtests",
+      "gitBlob": "36a3cdd81ab6e7e255a9b9bed5f0c90aedd53b67",
+      "bytes": 9378,
+      "sha256": "9357269408ada71863389db79124de396134f0496e7aa8f6f129ce2fb7d17439"
+    },
+    {
+      "gitBlob": "36da1c179b43f3cdc51292bb71406169e35aaed0",
+      "bytes": 13415,
+      "sha256": "c8dd2c44bab3fdd40de0f81d31eaee9decc492650535531fbfe9a60422f73cf3"
+    }
+  ],
+  "independentChecks": {
+    "wholeTargetBytesAndSHA256": true,
+    "wholeReaderAndBothTestBodiesRead": true,
+    "completeObjectBodyReadForPrivateNormalizerAndCalledDataTypes": true,
+    "exactLiteralReaderForwardAndInverse": 4,
+    "exactLiteralDBTestForwardAndInverse": 3,
+    "entireBeforeimagesRecovered": true,
+    "objectProductionAndDetachedTestsUnchanged": true,
+    "finalParentNamesMatchActualDeclarations": [
+      "TestStructuralLegacyReadOwnsWholeRowsAndTombstones",
+      "TestStructuralLegacyReadRefusesPartialBoundsAndAmbientTransactions",
+      "TestStructuralLegacyCanonicalValuePreservesTypedEscapedContent",
+      "TestStructuralLegacySeedMapsAllNestedVersionsAndExactTraces",
+      "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata",
+      "TestStructuralLegacySeedRetainsPermanentIdentityAndRefusesPartialBounds"
+    ],
+    "exactChildren": [
+      "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata/unknown-version",
+      "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata/ambiguous-local-version",
+      "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata/writer-touched-other-row",
+      "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata/foreign-object",
+      "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata/trace-list-mismatch",
+      "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata/trace-nonstring",
+      "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata/explicit-clear-cannot-reappear",
+      "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata/stale-trace-writer",
+      "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata/unsupported-reserved-metadata",
+      "TestStructuralLegacySeedRefusesUnprovedWriterAndTraceMetadata/whole-input-digest-mismatch"
+    ],
+    "selectedParents": 6,
+    "selectedChildren": 10,
+    "requiredFutureRunPassEvents": 16,
+    "oldMethodsSelected": 0,
+    "skipsPermitted": 0
+  },
+  "sourceFindingsAndResolution": [
+    {
+      "owner": "Root",
+      "finding": "The old PeekCollection path could turn errors matching ErrCollectionNotFound, including closed/retry-exhausted handle resolution, into a nil collection.",
+      "resolution": "Current bdc3 calls the actual DB.OpenCollection under its own read transaction, propagates every open error with ErrStructuralSeedRead, refuses nil, and accepts empty only after a successful actual collection open. No original Controller API was changed.",
+      "coverage": "Within the existing refusal method, a real missing collection refuses and remains absent; the original write-side constructor creates a genuine empty fixture; the reader accepts that. A second real Controller over the same two-row DB receives only injected OpenCollection errors, preserving both Closed and NotFound as typed refusals; a subsequent ordinary read still returns the two real rows."
+    },
+    {
+      "owner": "C",
+      "finding": "Predecessor contract called all three CRDT methods DB/Controller fixtures.",
+      "resolution": "Current ca556 correctly says two actual DB/Controller methods plus one pure Arena/canonicalizer method. No test assertion was relaxed."
+    }
+  ],
+  "constructorAndCoverage": [
+    {
+      "scope": "Real CRDT setup",
+      "evidence": "Pinned anystore.Open accepts nil default Config; NewController registers the Dynamic DefaultHandler lazily; SetSpaceId binds the fixture; nonempty explicit record IDs pass through ResolveRecordIds. The existing ApplyChangeWithResult uses a write transaction, preserves the synthetic payload's ordinary fields and advances AddSeq after commit. DefaultHandler permits these operations.",
+      "controls": "Create two rows, delete one through the actual apply path, retain the full live/tombstone row set and exact unknown Unicode/binary/NUL data; mutate returned bytes and reread unchanged DB state."
+    },
+    {
+      "scope": "Owned fixture cleanup and refusal order",
+      "evidence": "The fixture registers Controller.CloseOwnedCollections and DB.Close after successful construction, before TempDir cleanup. The second Controller registers its own close immediately. The reader owns ReadTx; iterator cleanup precedes read transaction Commit and a cleanup error removes the result.",
+      "controls": "Exact row and row-byte limits, ambient transaction, cancellation and unknown dataset reach their asserted typed errors without partial result. Open error injection changes only the public method result around the same actual DB, then restores the real DB before assertions. No closure-race/crash execution is claimed."
+    },
+    {
+      "scope": "Canonical typed value",
+      "evidence": "Exact native Value.MarshalTo and estimateSize/IsSizeBigger bodies confirm the vector scalar's size formula; escaped string/key costs and the original empty-key/0x1f collision are independently joined to escape.go. Arena constructors copy binary/vector data and retain typed datetime/vector tags.",
+      "controls": "Opposite object insertion order yields identical canonical bytes; original borrowed values remain unchanged; Unicode/NUL/empty keys and binary/date/vector types remain. Exact RowBytes admits, one byte less refuses; bounded nested array and reserved key collision refuse. No native parser or these controls were executed by C."
+    },
+    {
+      "scope": "Detached Object normalization",
+      "evidence": "Exact StructuralHistoryRecord, StructuralHistorySnapshot and NativeCausalNode field declarations join the fixture. The helper intentionally accepts detached data only, not a current authority token. VersionId is a peer-local string; every nested _ver leaf including '*' maps via exact same-object writer/record identity to the fixture CID, and actual _traces rules retain only the writer's exact ordered nonempty list.",
+      "controls": "Two different local version labels, history enumeration orders and local watermarks normalize to the same whole result. Five exact version leaves and trace ordering are asserted; unknown ordinary fields remain; original input and returned path/byte ownership are checked."
+    },
+    {
+      "scope": "Typed detached negatives",
+      "evidence": "All ten cases start from the positive fixture. Unknown/ambiguous version, writer on another row, foreign object, mismatched/nonstring/cleared/stale traces reach ErrStructuralLegacyWriter. Unsupported reserved _co reaches ErrStructuralLegacyMetadata; tampered bytes reach the per-row digest check and ErrStructuralLegacyState before parse.",
+      "controls": "The final separate method retains the exact permanent record ID and creation/delete writer distinction, then verifies total-byte, row-byte and history-touch limits return no partial state."
+    }
+  ],
+  "primaryJoins": [
+    {
+      "name": "controller",
+      "repository": "davidpovarsky/anytype-swift",
+      "path": ".runtime-artifacts/sdk-source/internal/crdt/controller.go",
+      "gitBlob": "ddc16a87d06fde66d68cc48399a25ce48656b9be",
+      "bytes": 78938,
+      "sha256": "db36be69bbeb90e1aabf3ba54df9367aa35d15d0fa24493aa303a98847037363"
+    },
+    {
+      "name": "handler",
+      "repository": "davidpovarsky/anytype-swift",
+      "path": ".runtime-artifacts/sdk-source/internal/crdt/handler.go",
+      "gitBlob": "f59d26c48a3975433e5f6a02845c5cd58509ce1b",
+      "bytes": 15183,
+      "sha256": "1165b764a56d61df9999a0182385493af56145664bd9b7d45bc020a19e0a675a"
+    },
+    {
+      "name": "apply",
+      "repository": "davidpovarsky/anytype-swift",
+      "path": ".runtime-artifacts/sdk-source/internal/crdt/apply.go",
+      "gitBlob": "a20ca63bcf7f16f625b4dec35d33914c49e80fca",
+      "bytes": 18208,
+      "sha256": "7384c1ae73e0016b01b4e74e430f7092a30b4a07249edb97f873e39c885363f3"
+    },
+    {
+      "name": "versions",
+      "repository": "davidpovarsky/anytype-swift",
+      "path": ".runtime-artifacts/sdk-source/internal/crdt/versions.go",
+      "gitBlob": "a1c0fe888bca05948e25142dba7401a1970b2a26",
+      "bytes": 13130,
+      "sha256": "56005a96fba33c821458e797528704db96f2c5d40fa8cd640b3921162453a033"
+    },
+    {
+      "name": "meta",
+      "repository": "davidpovarsky/anytype-swift",
+      "path": ".runtime-artifacts/sdk-source/internal/crdt/meta.go",
+      "gitBlob": "321fa4ef796759197d03988ec4adac9e9a361613",
+      "bytes": 22971,
+      "sha256": "edc5288b18925437cf20ee9b2e7d074451ece4eade012f1becf47c4955bc8d3f"
+    },
+    {
+      "name": "applyseq",
+      "repository": "davidpovarsky/anytype-swift",
+      "path": ".runtime-artifacts/sdk-source/internal/crdt/applyseq.go",
+      "gitBlob": "3a8b567592c31355fe447a913b86596c3568f802",
+      "bytes": 3335,
+      "sha256": "b1d59e38b4ea3deafd45b3d20707d07f520edba940d88a42616f4c834726f5fd"
+    },
+    {
+      "name": "anyenc_arena",
+      "repository": "anyproto/any-store",
+      "path": "anyenc/arena.go",
+      "gitBlob": "8a94b236450638adc96d6592c19c1c4f22f2b47d",
+      "bytes": 5167,
+      "sha256": "9deaa796978eb6ec133101e1b03ff4fba8528367afa0ed944c5e8b8a02fab6a0"
+    },
+    {
+      "name": "anyenc_object",
+      "repository": "anyproto/any-store",
+      "path": "anyenc/object.go",
+      "gitBlob": "ead7a4f8ea9b04531d7cd5e675493376cd8dde35",
+      "bytes": 1131,
+      "sha256": "736667c2246b763d5a1c32cf289199cecf76d527563714a8b9ca2455518beee3"
+    },
+    {
+      "name": "anyenc_escape",
+      "repository": "anyproto/any-store",
+      "path": "anyenc/escape.go",
+      "gitBlob": "c1502d267336881c9c3512fd33d1a1cc4a70ebbe",
+      "bytes": 6108,
+      "sha256": "afb321ddbf38608bad8bf3641e0be9f0f7f57c94a537a620de2afc6914dda402"
+    },
+    {
+      "name": "any_store_db",
+      "repository": "anyproto/any-store",
+      "path": "db.go",
+      "gitBlob": "0628ede5583f6ed4827a3453f57b20266c05b9ce",
+      "bytes": 86950,
+      "sha256": "5d202c443db3d3c75da7cf6de206f49c70af0d8724b7cd28975397e29208c4ad"
+    },
+    {
+      "name": "any_store_tx",
+      "repository": "anyproto/any-store",
+      "path": "tx.go",
+      "gitBlob": "c2611c33160192c06bd54343ac0d4f0fe5d0cc53",
+      "bytes": 33954,
+      "sha256": "d8b6662f33b7a9542a1465e1f9201314a6a0e20671574ae35ef3f0efeb58be81"
+    },
+    {
+      "name": "structural_history",
+      "repository": "davidpovarsky/anytype-swift",
+      "path": ".runtime-artifacts/sdk-source/internal/object/structural_history.go",
+      "gitBlob": "828f82ee5ee33292eb915dcd05b0a88315892a8e",
+      "bytes": 17772,
+      "sha256": "0c99eea31d44b4803022be0acdb0c25c559517d37235e468e1e697ea174523f1"
+    },
+    {
+      "name": "native_window",
+      "repository": "davidpovarsky/anytype-swift",
+      "path": ".runtime-artifacts/sdk-source/internal/structural/native_window.go",
+      "gitBlob": "bc0a859bca9c2d87e554771bc82327aba1cb0a43",
+      "bytes": 11997,
+      "sha256": "049b4e270499fc3bda80d257bf8c515f1a40fe2916b4b35276fc26bd31fb20c6"
+    },
+    {
+      "name": "dep_version",
+      "repository": "davidpovarsky/anytype-swift",
+      "gitBlob": "b094cb264f08bbded98fe986f9d840e39238fd39",
+      "bytes": 3569,
+      "sha256": "715882bcd7cc836084f8f6d3b965163f392d9d37f1fe8eece68e4b6861e8e92c"
+    },
+    {
+      "name": "dep_value",
+      "repository": "anyproto/any-store",
+      "gitBlob": "ff15d277f4667577516fc00eec140d3c5f39227f",
+      "bytes": 15213,
+      "sha256": "2ead392d20ad1c2260795d37121100f1fc9876c872efc84c058393b8b0939922"
+    },
+    {
+      "name": "traces",
+      "gitBlob": "6fcff2370c1aa5d49b3c67b71058dfca19f66bcf",
+      "bytes": 2883,
+      "sha256": "2afcc6fc4e91f73d8a071c01338d8af3d1568c205a72e1abf56e68329bf8a62a"
+    }
+  ],
+  "readScope": "Whole new production/test bytes and all current correction literals were read. In larger unchanged primary bodies, semantic review was limited to the actual constructor, field declarations, writer-ID, apply/tombstone, transaction/open, canonical-encoding and trace dependencies named above; this is not a duplicate complete native Object/ACL review.",
+  "limits": [
+    "All six parent methods and ten children remain NOT_RUN. C made no parser/compiler/Go/native/Oracle/account/cache calls.",
+    "Two tests use real temporary DB/Controller fixtures; the pure canonicalizer and three Object-normalizer tests use detached synthetic values. CID-shaped labels, raw strings, creator and ACL labels are not signed native evidence.",
+    "No test here invokes CaptureStructuralLegacyState, actual cryptographic Object capture, current-writer admission, signed activation, replay hooks or App integration.",
+    "The public reader has a closed-controller refusal branch, but this six-method selection does not directly exercise a closed-controller positive/negative race; no such executed coverage is claimed.",
+    "Root retains complete handle-identity/lifetime and real Object source authority review. Limits bound the new traversal/retained encodings, not prior any-store materialization or measured process RSS.",
+    "Original reducer15 and earlier structural/production source and acceptance remain unchanged."
+  ],
+  "concreteBlockingFindingInRequestedFinalScope": null
+}

@@ -1,0 +1,547 @@
+{
+  "schema": "pinkha-c-native-rendition16-controller-publication-result-v1",
+  "status": "PASS_SOURCE_PUBLICATION_ONLY_NOT_INSTALLED_NOT_PARSED_NOT_RUN",
+  "repository": "davidpovarsky/anytype-swift",
+  "branch": "codex/chatgpt-wave15-w1-native-rendition16-controller-20261128",
+  "prefix": "Tools/AnyEngineValidation/native_rendition16_controller_20261128",
+  "source": {
+    "commit": "554860ce30d8b04466eb547c70c7670efe479002",
+    "tree": "1a01eb21dab0e03d243e8782647ae1dc9b7a6482",
+    "soleParent": "53523ab734903fa8c284b697bcebf63b07fe1c84",
+    "parentTree": "d63065f42a2865d549efcd8182bd49f250d60b4a",
+    "packageTree": "985318ec4bbe91151c3618ca9d5e2b9e0c34abca",
+    "files": 57,
+    "bytes": 3088091
+  },
+  "sourceRef": {
+    "ref": "refs/heads/codex/chatgpt-wave15-w1-native-rendition16-controller-20261128",
+    "object": {
+      "sha": "554860ce30d8b04466eb547c70c7670efe479002",
+      "type": "commit",
+      "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/commits/554860ce30d8b04466eb547c70c7670efe479002"
+    }
+  },
+  "manifest": {
+    "gitBlob": "114c80039f983f097b1d9c7a1264e4308f5259f5",
+    "bytes": 26689,
+    "sha256": "a8b784323771b83da51931546fc3e1d4334ea7b2a90779f5232283af38c5ab43"
+  },
+  "preparationInventory": {
+    "gitBlob": "55c96ee5372ec76b847f69d6366027c014017f73",
+    "bytes": 17034,
+    "sha256": "4c60567fef3e27c654cf1795ea6339689f015176289aaa47b938ebe79aea58cb"
+  },
+  "readback": {
+    "wholeBlobCount": 57,
+    "allWholeBytesExact": true,
+    "scope": "All57 exact immutable member blobs were fully fetched and compared with held expected UTF-8 byte counts and SHA256; the prior54 unchanged immutable-body readbacks are retained and joined to the final tree. Root peer, N peer and manifest have separate final whole readbacks.",
+    "files": [
+      {
+        "path": "controls/qualify_native_rendition16.py",
+        "gitBlob": "46d93ddd88f6aa722b7157a58d01995089f2aace",
+        "bytes": 97464,
+        "sha256": "7af7e01baef5b360239d6575e13d2515b32c59735b6b736b5b459c3dcde7ba71"
+      },
+      {
+        "path": "controls/QUALIFICATION_PLAN.json",
+        "gitBlob": "55a0f0df947b63fc9ed95198d5b100fe2328920d",
+        "bytes": 17853,
+        "sha256": "77e3a2c5c47d924e05baef6fee9269ca4f6f07be13185f783e648f3db5675ddd"
+      },
+      {
+        "path": "controls/rendition_union_inputs.py",
+        "gitBlob": "382be147ec5fcbd2550dd1ac7d982dcedd73b24e",
+        "bytes": 34788,
+        "sha256": "d164e16467bc6d5a54a44a1576bf73f5f080a35a56bf6e4426969bf1fa77844f"
+      },
+      {
+        "path": "controls/native_rendition16_qualification.py",
+        "gitBlob": "8f7c69271e7ec05e9a14390d6a596669b33a6c9d",
+        "bytes": 10578,
+        "sha256": "d824e13d9a264db99dce2670b09f251ca05dffff19c7e1f1388c4bb070b7c2e0"
+      },
+      {
+        "path": "controls/native_loopback_only.py",
+        "gitBlob": "e53c119f0438c5d39cddd3fbf5fdf93b25b1050f",
+        "bytes": 34205,
+        "sha256": "7a856daff7923e7f1b2e39610620b1a6f1e2d7c44e95c6df83ec82fdbbebabd1"
+      },
+      {
+        "path": "controls/union/overlay/sdk/internal/migrationintent/rendition.go",
+        "gitBlob": "8d51ba18050cad598eb7d2a280f323248f36d8ad",
+        "bytes": 15621,
+        "sha256": "49dc75deb3b864670f26f698fb5ba10d73d244b9ae2a934a1f07b65332fd0e45"
+      },
+      {
+        "path": "controls/union/overlay/sdk/space/migration_rendition.go",
+        "gitBlob": "3840667d520b6d65143321e2c0eb27cae10f265c",
+        "bytes": 2541,
+        "sha256": "6231d5644061e829b2581451e8dced1450dafd8bd98ed35299ab3764a978bd97"
+      },
+      {
+        "path": "controls/union/overlay/sdk/internal/commitguard/prepared_rendition.go",
+        "gitBlob": "2fe0dd83cfd67e7e3272e08f6f784ec4ff1061f3",
+        "bytes": 7254,
+        "sha256": "db4b6ad8d4ae43b9cf478e9c57abcc15e7e7aa045ce876b115a932c1f4fc6b28"
+      },
+      {
+        "path": "controls/union/overlay/sdk/internal/commitguard/guard.go",
+        "gitBlob": "90a30bcdb34dc713332fd3fbdc5853e3daea313f",
+        "bytes": 11328,
+        "sha256": "e55f754e839707e8b03493bb6e8fdabc5e788743895b06feb365902b75bab990"
+      },
+      {
+        "path": "controls/union/overlay/sdk/internal/object/migration_rendition.go",
+        "gitBlob": "95f63a3cff9cac821623d4ec96dc19e6f01071e9",
+        "bytes": 12671,
+        "sha256": "8814ee33063ef191b2ef9ae73ec1fdb1b3bfdf0c5660a7c5d190f1a20fc61116"
+      },
+      {
+        "path": "controls/union/overlay/sdk/internal/spaceobjects/migration_rendition.go",
+        "gitBlob": "ab2c5b88fc818336245cafe5139124c4d093c7c4",
+        "bytes": 8139,
+        "sha256": "adf0e89e8d1273bf8fe27cedbd9020c8f5f32f917a1d44fd87ae202982ed7ac8"
+      },
+      {
+        "path": "controls/union/overlay/sdk/internal/spaceimpl/migration_rendition.go",
+        "gitBlob": "ab90fe8740242e96e5e401ec34bb95adb0f1fb65",
+        "bytes": 11572,
+        "sha256": "98de4c1520b7961aac66d27acd762aef2e15395215269f613d580235adbcb3b4"
+      },
+      {
+        "path": "controls/union/overlay/any/internal/api/pinkha_migration_rendition.go",
+        "gitBlob": "dccb28626d96ae32a5cbe7b6a636fd6a0c420619",
+        "bytes": 1623,
+        "sha256": "7e36c8699a07554568db03dc5f261ce644469ccc42d1c8d4f3ed4f59f779c360"
+      },
+      {
+        "path": "controls/union/overlay/any/internal/server/handlers_pinkha_migration_rendition.go",
+        "gitBlob": "b4c60743d8c8987d91456aba05999d7c789e4cbc",
+        "bytes": 7952,
+        "sha256": "09be6d954b0c596233238f9ab0ea8683d786de647730fbf5491a873b46f2b4b9"
+      },
+      {
+        "path": "controls/union/overlay/any/internal/server/routes.go",
+        "gitBlob": "773a9e32faaa318010e30b37242c3f5407ed8c14",
+        "bytes": 12678,
+        "sha256": "457295694b8aee9454444dd7bc89a38d73b04abeba2a8fa1b7413560811357b2"
+      },
+      {
+        "path": "controls/union/overlay/any/internal/server/engine_binding.go",
+        "gitBlob": "0add285f6cc29aebda015a8f3f50264e2f1ab544",
+        "bytes": 9536,
+        "sha256": "7ba54c7dc2addb5901dd27cfe2b22b7c7e9a28bd870c5e8dbe85d9f8b746cb04"
+      },
+      {
+        "path": "controls/union/overlay/any/internal/pinkha/migrationnative/rendition_test.go",
+        "gitBlob": "ed3d299092a1cb41637d662b789266526f8b292e",
+        "bytes": 23114,
+        "sha256": "b953fcf9b14ce8f78600379c00f5202064ee9e1d8f8324bcae1590d21a73384b"
+      },
+      {
+        "path": "controls/union/overlay/sdk/internal/migrationintent/rendition_test.go",
+        "gitBlob": "508f90840de6eb17daabbf5a1b6d11b3aa5dd4d9",
+        "bytes": 10457,
+        "sha256": "6ba8070ead5e322d8ed4239bdefd6d7c9fae79d5ef3d3dc9d0a1ee6f79f6e52f"
+      },
+      {
+        "path": "controls/union/overlay/sdk/internal/commitguard/prepared_rendition_test.go",
+        "gitBlob": "afbfb52db5d9115c2ecc76830d76e889b390a3df",
+        "bytes": 10590,
+        "sha256": "07f0ed75f9cfd628bb59ed59e6e4900080ce199006d976c9b204b2ddfe0c515d"
+      },
+      {
+        "path": "controls/union/overlay/any/internal/server/handlers_pinkha_migration_rendition_test.go",
+        "gitBlob": "fc8ff5ba0a4c3274225a9ad4c98668b440239b6c",
+        "bytes": 20792,
+        "sha256": "35bd24c5b6713f2d2f9fab2a31bcf62562edc1e05c014be735b3212a4ce08272"
+      },
+      {
+        "path": "controls/union/retained/any/internal/server/engine_binding_test.go",
+        "gitBlob": "a1ef226390cb016e9650fa027f5456402e511114",
+        "bytes": 11342,
+        "sha256": "c75c8e751a907c350c67f1d9ebc92ef86ad839f79a7295e25c6f492380a0309d"
+      },
+      {
+        "path": "controls/union/before/sdk/internal/commitguard/guard.go",
+        "gitBlob": "d446c7a573bc79e588fc53bcfdff22025d3730ba",
+        "bytes": 10669,
+        "sha256": "7c1599c8af423ed00661f6f0eb02d429f6313fdf50c1770e1b9546140a00a258"
+      },
+      {
+        "path": "controls/union/before/any/internal/server/routes.go",
+        "gitBlob": "2ccbdb15dcec66326ac644a225a3ecd61314b0ce",
+        "bytes": 12555,
+        "sha256": "339f7e0ac87b1a49cc0ac351661c0071be228cdff3c8d9d07f396150c1948af2"
+      },
+      {
+        "path": "controls/union/before/any/internal/server/engine_binding.go",
+        "gitBlob": "422f2428e57f9434342f6458435224d79e2bec57",
+        "bytes": 9246,
+        "sha256": "ae881af5bc244d6814e06b18f2c0e5a03d231479641f0ed29adb31f34e2b777c"
+      },
+      {
+        "path": "controls/union/maps/NATIVE_PRODUCTION_SOURCE_MAP.json",
+        "gitBlob": "ab06110ff9c47ee68a451f68d21f1e42f18dc2b7",
+        "bytes": 374407,
+        "sha256": "bd57710a631eaa201572b408f2e378f4c3136a104c7906b2a33ad008a3d06805"
+      },
+      {
+        "path": "controls/union/maps/NATIVE_QUALIFICATION_SOURCE_MAP.json",
+        "gitBlob": "8eec06322c734b760e5e5c1e956b24217e69f92e",
+        "bytes": 377878,
+        "sha256": "9170a3c1e61d68241aa72019c327751703323d2003da90c1f47e1aa67ebb9ac9"
+      },
+      {
+        "path": "controls/union/maps/SDK_PRODUCTION_SOURCE_MAP.json",
+        "gitBlob": "89a9e84818b85dd3606f8fd84ef88a1cb27ce0a9",
+        "bytes": 149267,
+        "sha256": "8896376521f890f91caee0698942bf0d343e8cfa4d84fe8e00c829cd8171d39d"
+      },
+      {
+        "path": "controls/union/maps/SDK_QUALIFICATION_SOURCE_MAP.json",
+        "gitBlob": "ce6d9d169d1da5121c0c71b49f5215c3c7c1af72",
+        "bytes": 150411,
+        "sha256": "e82e95ddb4bc66303e5d0be3183dc4ad55bc8d4b1dc654116c164546254aad5c"
+      },
+      {
+        "path": "controls/union/SOURCE_COMPOSITION.json",
+        "gitBlob": "ea9ea09b610b21879ad25755d41899ba1e2964d9",
+        "bytes": 102110,
+        "sha256": "5be4630fe110a62472868541764c2137113559a49b71b7dc6d7e08574e8e8268"
+      },
+      {
+        "path": "controls/union/inputs/C16_SOURCE_COMPOSITION.json",
+        "gitBlob": "ab8c9c903d9ef4f7e74b0810945533a63af2a464",
+        "bytes": 13120,
+        "sha256": "b9c0d0dbbc72df57b78607f96cf76784d6bffbbab0b32b76c3929ee6d80fcbf3"
+      },
+      {
+        "path": "controls/union/inputs/C16_QUALIFICATION_SOURCE_MAP.json",
+        "gitBlob": "38fcd8c65e1707d955eed5fae00e17d4c2ba0280",
+        "bytes": 375672,
+        "sha256": "8c8fbea7fd2dd2741e62dc8c07832d659f354c2219b49843b2443af1a787269d"
+      },
+      {
+        "path": "controls/union/selection/NATIVE64_METHOD_SELECTION.json",
+        "gitBlob": "b350a9cdc8ceac5c2d834d55fefd0f3f7fe76942",
+        "bytes": 24225,
+        "sha256": "e58943629c5c6524e9b4ebe1a0b418842b1a87a4b8d9ebc81dfecafc7aaa1c07"
+      },
+      {
+        "path": "controls/union/selection/RENDITION16_METHOD_SELECTION.json",
+        "gitBlob": "dcb363fd4757d92077d0155404f1b707573fbef8",
+        "bytes": 8276,
+        "sha256": "91fbcd3f0560ded4a7f7fbbacefa1f767d40ad54e090e6637ad9bf7c4d7f0582"
+      },
+      {
+        "path": "controls/union/ADOPTION_MAP.json",
+        "gitBlob": "25ea545696f5f37f8fee202db98ca7ad071bd006",
+        "bytes": 15581,
+        "sha256": "24f455389be63a0344a376e16344f664bd062a593905de4972b28df74d5d8377"
+      },
+      {
+        "path": "controls/METHOD_SELECTION.json",
+        "gitBlob": "9641d369783b7a5189ba692c41e02f9dc6de16e7",
+        "bytes": 21609,
+        "sha256": "89470b880535d80cecbf637abd9e302ec053e17a864b1b88929b3ddbe284b867"
+      },
+      {
+        "path": "controls/maps/native-qualification-source.json",
+        "gitBlob": "46799bd8d8b9720141483547cb613dc45cc75dc9",
+        "bytes": 377878,
+        "sha256": "6e15091ff57b069006aaf983ff71d4518ccdc9fc798208e075ad888cbfda9f29"
+      },
+      {
+        "path": "controls/maps/sdk-qualification-source.json",
+        "gitBlob": "2a38268123de0d212d1dc0617400cf9b44143d49",
+        "bytes": 150411,
+        "sha256": "bc4781e842fa18669fbcde2e09b59debeb2ff77d2b019ee2e22e8adac15b0307"
+      },
+      {
+        "path": "controls/corrections/ledger-close/rendition_test.go",
+        "gitBlob": "a893fa0d590adb3a119f9503e32d98a9e9a50b67",
+        "bytes": 10477,
+        "sha256": "6bd0fc13f8e130823479cb6e81097a58ac6320042d8232135d79d5c437005bcc"
+      },
+      {
+        "path": "controls/corrections/ledger-close/proof.json",
+        "gitBlob": "4221dd5b4721f021a4676b2c452cc464849c5bb1",
+        "bytes": 1932,
+        "sha256": "e526b640a010e789a92bf5b4d84357c6a4dadafe83d25e194064e4ea99d3b0ba"
+      },
+      {
+        "path": "provenance/controller-full-inverse.json",
+        "gitBlob": "0fd19e152a2dfc975785512d65517bfe8dd14683",
+        "bytes": 157707,
+        "sha256": "a96ccc4dd4e45a4f9d81e5598081391e5d230f0ba2bbf803f3c49f51b3fffffa"
+      },
+      {
+        "path": "provenance/network-wrapper-contract.json",
+        "gitBlob": "3058aac4239a1b75bb943a494e597c49276547e2",
+        "bytes": 39065,
+        "sha256": "85011ec764089e8c5036a2282c2de860743441ee844b61f63412c2e4b2174711"
+      },
+      {
+        "path": "provenance/union-admission-contract.json",
+        "gitBlob": "609cdadd90f227471f8c4e27dfc5cbf7990023dc",
+        "bytes": 23529,
+        "sha256": "b1ac335b03dab2406cbe9a7daaee11a93f3c413e0f518cb90ae3f191886eb7a8"
+      },
+      {
+        "path": "reviews/c-union-admission.json",
+        "gitBlob": "8f73a63c314448d8467ff632b4706608add9e832",
+        "bytes": 5025,
+        "sha256": "837a3207bad96cc3821d8eb17589bfafa6e6098c9fcbdb98e8668656f3e64787"
+      },
+      {
+        "path": "beforeimages/N-native64-controller.py",
+        "gitBlob": "be5dffe09558353c0cbdc8bf350d32d789d8686e",
+        "bytes": 53466,
+        "sha256": "886ce148ac5ad24267b234edca38cd4c8e3feb26e4eb0f51886b2ff6750e5f76"
+      },
+      {
+        "path": "beforeimages/N-QUALIFICATION_PLAN.json",
+        "gitBlob": "97286f164f47179f1471d063494bdd10b34e91c3",
+        "bytes": 18276,
+        "sha256": "257c8fe3959d01cccab845f3f9e0c708bf9b1535b64df1b8757c84b7d2513627"
+      },
+      {
+        "path": "reviews/ledger4.json",
+        "gitBlob": "bf2e8248d352035da92d453c33666196d3b8a599",
+        "bytes": 10005,
+        "sha256": "a71318f9f25392b88f7bf2137b47d74812aac30867fc640618a7a52fa97094a4"
+      },
+      {
+        "path": "reviews/guard4.json",
+        "gitBlob": "a1aea575a71e5f0c64ecc5c9c6ed90b1268bfe5b",
+        "bytes": 8964,
+        "sha256": "997930d9b4043d017fa3ca36c396e0d44ab5bd2eacf9463d80155d0132c80df5"
+      },
+      {
+        "path": "reviews/native4.json",
+        "gitBlob": "a6659ce19c17307975202c82b1be7908021642cc",
+        "bytes": 10375,
+        "sha256": "185fbeb5b41f70ab20541f71c8218d3e06a44c7aa3c332299e03f03e7dd4a9cc"
+      },
+      {
+        "path": "reviews/http4.json",
+        "gitBlob": "a06e14d4d8d36637765e71e2a028518081aab850",
+        "bytes": 10292,
+        "sha256": "926a3534f74fc33f976489f7e62cd0a54f5201d381665270562227c009272705"
+      },
+      {
+        "path": "beforeimages/C16-before-lifecycle-correction.py",
+        "gitBlob": "8d781adbdd5e41579ff9628e9196cd1e1195ed38",
+        "bytes": 91635,
+        "sha256": "d4036bde7055d45e9556c265d088baceb893595dcae1297c357da8139d970568"
+      },
+      {
+        "path": "provenance/finalization-successor.json",
+        "gitBlob": "3ab6750e3d66ec3e521097dcf3620cb126892919",
+        "bytes": 17260,
+        "sha256": "e25c35fb87b6e1c7c0d1418c63328347e082c9821a4e9f3685ff37bc1e9ff94a"
+      },
+      {
+        "path": "README.md",
+        "gitBlob": "743657c3cc4338ad978a6ea1a4c2c7b420b450d4",
+        "bytes": 9721,
+        "sha256": "8d9ed69ab6126a01edbd567189c908e5f9ee8942426248ddc75023f2841f1ba6"
+      },
+      {
+        "path": "PREPARATION_FILE_MANIFEST.json",
+        "gitBlob": "55c96ee5372ec76b847f69d6366027c014017f73",
+        "bytes": 17034,
+        "sha256": "4c60567fef3e27c654cf1795ea6339689f015176289aaa47b938ebe79aea58cb"
+      },
+      {
+        "path": "reviews/e-controller-lifecycle.json",
+        "gitBlob": "a2fc223a39bd881f9e71e999ef884b90978de20d",
+        "bytes": 15861,
+        "sha256": "78c7e15d3fbd5ab5684ada7130c71dfef3e9caf3c3f9cf604a46b993795bc71d"
+      },
+      {
+        "path": "reviews/root-loopback-policy.json",
+        "gitBlob": "89c452bf4a8890c2f83d8f69d6bc4976871fda96",
+        "bytes": 5278,
+        "sha256": "f343295ac0963f4af443699808c22f7b50faf60b0426576479210bbf4e92c083"
+      },
+      {
+        "path": "reviews/n-qualification-selection.json",
+        "gitBlob": "98a17a844a0410f1643da2c49dd825d919b3854c",
+        "bytes": 10087,
+        "sha256": "85ddaa67246243190885587529d47baf4db2dabbceafabf4b1483bcd113ecc58"
+      },
+      {
+        "path": "PUBLICATION_MANIFEST.json",
+        "gitBlob": "114c80039f983f097b1d9c7a1264e4308f5259f5",
+        "bytes": 26689,
+        "sha256": "a8b784323771b83da51931546fc3e1d4334ea7b2a90779f5232283af38c5ab43"
+      }
+    ]
+  },
+  "treeChecks": {
+    "allDeclaredLeafPathsAndModesExact": true,
+    "onlyNewPrefixAdded": true,
+    "completeInverseDeleteOnlyPrefix": "d63065f42a2865d549efcd8182bd49f250d60b4a",
+    "expectedParent": "d63065f42a2865d549efcd8182bd49f250d60b4a",
+    "allUndeclaredParentEntriesPreserved": true,
+    "chain": [
+      {
+        "tree": "1a01eb21dab0e03d243e8782647ae1dc9b7a6482",
+        "segment": "Tools",
+        "child": "4a79b556b7984036e4793c40aa00936c1476baba"
+      },
+      {
+        "tree": "4a79b556b7984036e4793c40aa00936c1476baba",
+        "segment": "AnyEngineValidation",
+        "child": "41853518b3c4bca125c234b952ce16cd68cb88fb"
+      },
+      {
+        "tree": "41853518b3c4bca125c234b952ce16cd68cb88fb",
+        "segment": "native_rendition16_controller_20261128",
+        "child": "985318ec4bbe91151c3618ca9d5e2b9e0c34abca"
+      }
+    ]
+  },
+  "ownership": {
+    "sourceBranchWasAbsentBeforeCreate": true,
+    "normalCreateOnly": true,
+    "force": false,
+    "activeAppSourceChanges": 0,
+    "activeNativeMapChanges": 0,
+    "installedN64ControllerChanges": 0,
+    "productionRuntimeChanges": 0
+  },
+  "currentController": {
+    "file": "qualify_native_rendition16.py",
+    "gitBlob": "46d93ddd88f6aa722b7157a58d01995089f2aace",
+    "bytes": 97464,
+    "sha256": "7af7e01baef5b360239d6575e13d2515b32c59735b6b736b5b459c3dcde7ba71",
+    "mode": 384
+  },
+  "unchangedPlan": {
+    "file": "QUALIFICATION_PLAN.json",
+    "bytes": 17853,
+    "sha256": "77e3a2c5c47d924e05baef6fee9269ca4f6f07be13185f783e648f3db5675ddd",
+    "mode": 384,
+    "gitBlob": "55a0f0df947b63fc9ed95198d5b100fe2328920d"
+  },
+  "cohort": {
+    "parents": 16,
+    "namedChildren": 101,
+    "requiredRunPassEvents": 117,
+    "separateFromE117": true,
+    "oldN64TestsReplayed": 0,
+    "acceptedQueue10Replayed": 0
+  },
+  "reviews": [
+    {
+      "scope": "Current controller full lifecycle/selection/finalization",
+      "pin": {
+        "gitBlob": "a2fc223a39bd881f9e71e999ef884b90978de20d",
+        "bytes": 15861,
+        "sha256": "78c7e15d3fbd5ab5684ada7130c71dfef3e9caf3c3f9cf604a46b993795bc71d"
+      }
+    },
+    {
+      "scope": "Loopback wrapper and current parent policy receipt join",
+      "pin": {
+        "gitBlob": "89c452bf4a8890c2f83d8f69d6bc4976871fda96",
+        "bytes": 5278,
+        "sha256": "f343295ac0963f4af443699808c22f7b50faf60b0426576479210bbf4e92c083"
+      }
+    },
+    {
+      "scope": "Qualification-only ledger correction, maps and exact16/101 selection",
+      "pin": {
+        "gitBlob": "98a17a844a0410f1643da2c49dd825d919b3854c",
+        "bytes": 10087,
+        "sha256": "85ddaa67246243190885587529d47baf4db2dabbceafabf4b1483bcd113ecc58"
+      }
+    },
+    {
+      "scope": "N pure union source admission",
+      "pin": {
+        "gitBlob": "8f73a63c314448d8467ff632b4706608add9e832",
+        "bytes": 5025,
+        "sha256": "837a3207bad96cc3821d8eb17589bfafa6e6098c9fcbdb98e8668656f3e64787"
+      }
+    },
+    {
+      "scope": "reviews/ledger4.json",
+      "pin": {
+        "gitBlob": "bf2e8248d352035da92d453c33666196d3b8a599",
+        "bytes": 10005,
+        "sha256": "a71318f9f25392b88f7bf2137b47d74812aac30867fc640618a7a52fa97094a4"
+      }
+    },
+    {
+      "scope": "reviews/guard4.json",
+      "pin": {
+        "gitBlob": "a1aea575a71e5f0c64ecc5c9c6ed90b1268bfe5b",
+        "bytes": 8964,
+        "sha256": "997930d9b4043d017fa3ca36c396e0d44ab5bd2eacf9463d80155d0132c80df5"
+      }
+    },
+    {
+      "scope": "reviews/native4.json",
+      "pin": {
+        "gitBlob": "a6659ce19c17307975202c82b1be7908021642cc",
+        "bytes": 10375,
+        "sha256": "185fbeb5b41f70ab20541f71c8218d3e06a44c7aa3c332299e03f03e7dd4a9cc"
+      }
+    },
+    {
+      "scope": "reviews/http4.json",
+      "pin": {
+        "gitBlob": "a06e14d4d8d36637765e71e2a028518081aab850",
+        "bytes": 10292,
+        "sha256": "926a3534f74fc33f976489f7e62cd0a54f5201d381665270562227c009272705"
+      }
+    }
+  ],
+  "preserved": {
+    "oldUnrunC16": {
+      "file": "qualify_native_rendition16.py",
+      "bytes": 91635,
+      "sha256": "d4036bde7055d45e9556c265d088baceb893595dcae1297c357da8139d970568",
+      "mode": 384,
+      "gitBlob": "8d781adbdd5e41579ff9628e9196cd1e1195ed38"
+    },
+    "donorInverse": {
+      "gitBlob": "0fd19e152a2dfc975785512d65517bfe8dd14683",
+      "bytes": 157707,
+      "sha256": "a96ccc4dd4e45a4f9d81e5598081391e5d230f0ba2bbf803f3c49f51b3fffffa"
+    },
+    "sixEditLifecycleCorrection": {
+      "gitBlob": "3ab6750e3d66ec3e521097dcf3620cb126892919",
+      "bytes": 17260,
+      "sha256": "e25c35fb87b6e1c7c0d1418c63328347e082c9821a4e9f3685ff37bc1e9ff94a"
+    },
+    "ledgerQualificationOnlyCorrection": "controls/corrections/ledger-close/proof.json",
+    "native9FailureRemainsFailed": true
+  },
+  "actual": {
+    "physicalInstall": false,
+    "pythonParse": false,
+    "pythonImport": false,
+    "GoParse": false,
+    "GoCompile": false,
+    "nativeTests": false,
+    "networkNamespace": false,
+    "accountAccess": false,
+    "cacheMutation": false,
+    "resourceGrant": false
+  },
+  "remaining": "Original E Native97+retained20, Swift23, Root exclusive cache release and all exact physical source/toolchain/input/resource/event/finalization gates remain required. A changed E receipt/controller path requires a separately reviewed release-source successor; this source carrier does not silently admit one.",
+  "evidenceChildPolicy": "The next normal child adds only this complete source-publication receipt. It does not change any source/control/plan/selection or supply runtime acceptance.",
+  "localPublicationDiagnostic": {
+    "kind": "RESOLVED_LOCAL_HELD_VALUE_SHAPE",
+    "earlierError": "Compared tree SHA string to held complete tree object; assertion refused before any mutation.",
+    "resolution": "Exact same returned commit.tree.sha equals held complete tree.sha.",
+    "parent": "53523ab734903fa8c284b697bcebf63b07fe1c84",
+    "tree": "d63065f42a2865d549efcd8182bd49f250d60b4a",
+    "effect": "No source, ref or host change."
+  }
+}

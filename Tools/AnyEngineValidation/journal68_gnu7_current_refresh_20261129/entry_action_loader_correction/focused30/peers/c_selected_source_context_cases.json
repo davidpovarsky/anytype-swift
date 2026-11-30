@@ -1,0 +1,822 @@
+{
+  "schema": "pinkha-gnu7-focused30-independent-extraction-context-case-peer-v1",
+  "status": "SOURCE_CLEAR_SCOPED_RECEIVED_ONLY_ROOT_ACTUAL_PENDING",
+  "reviewer": "C /root/migration",
+  "scope": "Independent complete assembly, actual selected definitions and inert declarations, closed globals/callback context, exact original handoff guards, and the thirty new case paths. Root owns the disjoint resource/lifetime/output and actual-run qualification.",
+  "exactInputs": {
+    "worker": {
+      "gitBlob": "bbdf7e708ccc537e532ffb9b8b2bc9ed4f746327",
+      "bytes": 282305,
+      "sha256": "0f17a13da1f172d83cdd420413a10824c2763bdcc52f78aa6b2580a4b247ea4f"
+    },
+    "template": {
+      "gitBlob": "b89f4b1995fe94d6024c441ee819522eaa2ff2f2",
+      "bytes": 52239,
+      "sha256": "f40a862520dbd5ee5e492ca3f642fbfa5d00d4d0527bdf3978e7eed5ab93505c"
+    },
+    "config": {
+      "gitBlob": "5c39ccd9cdd001603bb652b9df119cef5ee1e0be",
+      "bytes": 6658,
+      "sha256": "a3fca2379ca24f77e29103c4be221b89208eb15aec16bfb95b5751d5cc9d31da"
+    },
+    "bundle": {
+      "gitBlob": "6cbb37929449f6877f9be64a66d9be50cc8b5158",
+      "bytes": 223314,
+      "sha256": "2568ce3ccd2d4b89f8092d75976dc742056cf459a10a3a93d1e9bef0bb23ba2a"
+    },
+    "assembly": {
+      "gitBlob": "1b44549463ba2c3fd2d47d62548c0ba6ab0641da",
+      "bytes": 245982,
+      "sha256": "a41fa33416b253bdcf3017c8ebcd86444228a346c74767aa7b3572f7b8620455"
+    },
+    "contract": {
+      "gitBlob": "9517387acc9b4169cd618e53bfe550da8e60d36d",
+      "bytes": 15319,
+      "sha256": "5a0211cc2867d175c93494da1a634ca7874041877ae91147a5100ee3fc68f8e4"
+    },
+    "handoff": {
+      "gitBlob": "5e9b8e9369b3c5cb064b6827518da313c7f2b67e",
+      "bytes": 2340,
+      "sha256": "d23c619d79314c77630837e5fe035ae0ce957b0046627fd85dea0e9c96fa4166"
+    }
+  },
+  "originalCorrectedSubjects": {
+    "entry": {
+      "gitBlob": "20d30e5befa8b2b6626cca5a548d62681721d76d",
+      "bytes": 6844,
+      "sha256": "7c01c45dae854ead0aebc9738e0399a8fd8539772c30985cc5a47858312c373d"
+    },
+    "supervisor": {
+      "gitBlob": "f2c2a0878a4750890b97ce2ec60492b110e7a4b5",
+      "bytes": 90555,
+      "sha256": "0468a1573ba13ff0c2324b40f6729df72858a4ef271fd26dabee6a3692cd2a5e"
+    },
+    "parent": {
+      "gitBlob": "f35c730321451a635afc1d77cfc2d9bef0b5075e",
+      "bytes": 69621,
+      "sha256": "4cab5765ec43863565ff4553fee948adca6ca56ca078e561429a4c7935423a8a"
+    }
+  },
+  "parentDecodedLoader": {
+    "gitBlob": "fb9e701ee532a7397390c93a3c3c3b7543b04324",
+    "bytes": 3707,
+    "sha256": "4f33f304fc184f616a871c70d1a7c979b22a014e2fe47589ca9e805188fd9e95"
+  },
+  "wholeJoins": {
+    "artifacts": 7,
+    "allWholeLengthSHA256Git": true,
+    "threeAssemblyRules": [
+      {
+        "label": "closed exact configuration pin",
+        "occurrences": 1,
+        "beforeBytes": 19,
+        "afterBytes": 143,
+        "afterSHA256": "b226ac28b92d59e16e11513764f1fe24ad77d2b154dfdd9205676943dcaee40c"
+      },
+      {
+        "label": "whole exact received configuration",
+        "occurrences": 1,
+        "beforeBytes": 15,
+        "afterBytes": 6658,
+        "afterSHA256": "a3fca2379ca24f77e29103c4be221b89208eb15aec16bfb95b5751d5cc9d31da"
+      },
+      {
+        "label": "whole exact received source bundle",
+        "occurrences": 1,
+        "beforeBytes": 15,
+        "afterBytes": 223314,
+        "afterSHA256": "2568ce3ccd2d4b89f8092d75976dc742056cf459a10a3a93d1e9bef0bb23ba2a"
+      }
+    ],
+    "exactForwardWholeWorker": true,
+    "exactReverseWholeTemplate": true,
+    "allThreeCanonicalBase64Bodies": true,
+    "receivedBytes": 167020,
+    "derivedLoaderBytes": 3707,
+    "aggregateIncludingDerivedLoader": 170727,
+    "parentLiteralIsCompleteExactASTConstant": true,
+    "parentDeclaration": {
+      "name": "SUPERVISOR_LOADER",
+      "startLine": 750,
+      "endLine": 750,
+      "bytes": 3833,
+      "sha256": "582fafb6e847d5f335efb60c99af472cb1d2a1fdd77410e72a343b73beb6eebb"
+    },
+    "selectedSpans": [
+      {
+        "role": "entry",
+        "name": "require",
+        "startLine": 39,
+        "endLine": 41,
+        "bytes": 103,
+        "sha256": "1e3b7e44c7bb7260465409cf5fea453d85b080edf67c8bb4c91c28fe849f4d14",
+        "wholeJoined": true
+      },
+      {
+        "role": "entry",
+        "name": "entry_acquire",
+        "startLine": 53,
+        "endLine": 69,
+        "bytes": 688,
+        "sha256": "121830c463957c1d5d7d1c88ab3f98f3cbccf13bc79e356916a83ba6787428b7",
+        "wholeJoined": true
+      },
+      {
+        "role": "entry",
+        "name": "entry_cleanup",
+        "startLine": 71,
+        "endLine": 101,
+        "bytes": 1278,
+        "sha256": "bb20aa622b2e95f85f27f9b769b1c645697a9bd94bb517ce9b4a2cadc3924871",
+        "wholeJoined": true
+      },
+      {
+        "role": "entry",
+        "name": "ENTRY_SIGNALS",
+        "startLine": 50,
+        "endLine": 50,
+        "bytes": 62,
+        "sha256": "43e568177057ecf1046f7f807e4b53b72d719c6af3d5a587e64572d50d9ed876",
+        "wholeJoined": true
+      },
+      {
+        "role": "entry",
+        "name": "ENTRY_CUSTODY",
+        "startLine": 51,
+        "endLine": 51,
+        "bytes": 81,
+        "sha256": "0ac4ecb08eee1d18747a65719030cf12f95a9400b6fdfca993a6d66cc13c5677",
+        "wholeJoined": true
+      },
+      {
+        "role": "entry",
+        "name": "entry-positive-handoff",
+        "startLine": 151,
+        "endLine": 153,
+        "bytes": 190,
+        "sha256": "7a40be83a19135a7bfd6045b69d5df01a2ae864fa828709d411da5990cbc8abd",
+        "wholeJoined": true
+      },
+      {
+        "role": "supervisor",
+        "name": "require",
+        "startLine": 86,
+        "endLine": 88,
+        "bytes": 104,
+        "sha256": "b1f5d0b5c7aeeaeaa173789e463119217ad143491af6193bd0bbf71b59cab1e2",
+        "wholeJoined": true
+      },
+      {
+        "role": "supervisor",
+        "name": "as_pin",
+        "startLine": 587,
+        "endLine": 588,
+        "bytes": 99,
+        "sha256": "a57d4098b2bd16caf6487db6808c2cfd9c120c4be082a76fe72394f8f74371d2",
+        "wholeJoined": true
+      },
+      {
+        "role": "supervisor",
+        "name": "run_action",
+        "startLine": 944,
+        "endLine": 1150,
+        "bytes": 10433,
+        "sha256": "1dfa917237edc21f619c6897a345273e1cf741f0430410d7906591664ccef264",
+        "wholeJoined": true
+      },
+      {
+        "role": "supervisor",
+        "name": "acquire_executable",
+        "startLine": 976,
+        "endLine": 982,
+        "bytes": 304,
+        "sha256": "d27228ef631ffda9e72427b27cd5202f89c71189d25f5b1388ac2eebc37e587d",
+        "wholeJoined": true
+      },
+      {
+        "role": "supervisor",
+        "name": "release_executable",
+        "startLine": 984,
+        "endLine": 1008,
+        "bytes": 1170,
+        "sha256": "1f5e91691e59e7967fcacb9d3a56d63fba939ef15b200a2cc9dfe5129cedc7b8",
+        "wholeJoined": true
+      },
+      {
+        "role": "supervisor",
+        "name": "cleanup_error",
+        "startLine": 1010,
+        "endLine": 1011,
+        "bytes": 124,
+        "sha256": "e7c9ad4540783f228f6aef02136d8c694d286ced9de217f30a82d592494c6d2b",
+        "wholeJoined": true
+      },
+      {
+        "role": "supervisor",
+        "name": "action-output-caps",
+        "startLine": 68,
+        "endLine": 68,
+        "bytes": 96,
+        "sha256": "000dccddfa1d4da609b1524e154afa8e5b8bc53cf7e76a2dfb01c9efaba3f692",
+        "wholeJoined": true
+      },
+      {
+        "role": "supervisor",
+        "name": "SIGNALS",
+        "startLine": 69,
+        "endLine": 69,
+        "bytes": 58,
+        "sha256": "b5de515dba275318d9c771003d7ab384c615ead7f937f3a5ee408dde616306d7",
+        "wholeJoined": true
+      },
+      {
+        "role": "loader",
+        "name": "require",
+        "startLine": 5,
+        "endLine": 7,
+        "bytes": 108,
+        "sha256": "e2bf1c0842f1dc9febda0e75c1567c6f81b36df92939b30235692218505f44c8",
+        "wholeJoined": true
+      },
+      {
+        "role": "loader",
+        "name": "loader_acquire",
+        "startLine": 12,
+        "endLine": 28,
+        "bytes": 699,
+        "sha256": "b6eb8516440db4f9c071f4aae6f1819f177395e1202970a42d6616feb52b44d4",
+        "wholeJoined": true
+      },
+      {
+        "role": "loader",
+        "name": "loader_cleanup",
+        "startLine": 30,
+        "endLine": 60,
+        "bytes": 1292,
+        "sha256": "6fbbff3c00ed92ceba688ab26c2533bba2330bba9b115c75b1f9cf9cc2fd525d",
+        "wholeJoined": true
+      },
+      {
+        "role": "loader",
+        "name": "LOADER_SIGNALS",
+        "startLine": 9,
+        "endLine": 9,
+        "bytes": 63,
+        "sha256": "158db24b156189c2faa82462bb44d9aad31ef9c3bcd4112453d50050a8d9fb4b",
+        "wholeJoined": true
+      },
+      {
+        "role": "loader",
+        "name": "LOADER_CUSTODY",
+        "startLine": 10,
+        "endLine": 10,
+        "bytes": 82,
+        "sha256": "b8586fcc94bb60d1e0b35613d15a7b28579f43a0ba7f1d53878dcc716b94b618",
+        "wholeJoined": true
+      },
+      {
+        "role": "loader",
+        "name": "loader-positive-handoff",
+        "startLine": 81,
+        "endLine": 81,
+        "bytes": 93,
+        "sha256": "3230b16da5d197cb8131c1c757765349e9e79a9f9bd22aa12fc005b388e85932",
+        "wholeJoined": true
+      },
+      {
+        "role": "parent",
+        "name": "SUPERVISOR_LOADER",
+        "startLine": 750,
+        "endLine": 750,
+        "bytes": 3833,
+        "sha256": "582fafb6e847d5f335efb60c99af472cb1d2a1fdd77410e72a343b73beb6eebb",
+        "wholeJoined": true
+      }
+    ],
+    "moduleDefinitionRoots": 9,
+    "nestedActualHelpers": 3,
+    "inertDeclarations": 6,
+    "originalPositiveGuards": 2,
+    "parentLiteralCount": 1,
+    "totalCompleteSpans": 21
+  },
+  "selectedCodeBoundary": {
+    "originalImportsOrMainNotExecuted": true,
+    "actualCompleteFunctionsSelected": true,
+    "fullRunActionIncludingNestedHelpersSelected": true,
+    "annotationsDecoratorsTypeParametersRefused": true,
+    "literalDefaultsOnly": true,
+    "constantsInterpretedAsFreshClosedLiterals": true,
+    "setTupleDictListAndThreeSignalAttributesOnly": true,
+    "constantsNotExecutedAsArbitraryStatements": true,
+    "compileCachesCodeObjectsOnly": true,
+    "eachCaseExecutesDefinitionsInFreshNamespace": true,
+    "exactNamespaceDeltaChecked": true,
+    "guardSeparateOriginalStatement": true,
+    "noSubstituteProductionImplementation": true,
+    "noCoreInputsOrParentOpenedIncluded": true
+  },
+  "globalsAndMethods": {
+    "entry": {
+      "actualFunctions": [
+        "require",
+        "entry_acquire",
+        "entry_cleanup"
+      ],
+      "actualInertGlobals": [
+        "ENTRY_SIGNALS",
+        "ENTRY_CUSTODY"
+      ],
+      "fixtureGlobals": [
+        "os=FakeKernel",
+        "signal=FakeSignal"
+      ],
+      "usedBuiltins": [
+        "RuntimeError",
+        "BaseException",
+        "reversed",
+        "repr",
+        "all"
+      ],
+      "originalGuard": "Exact require expression, compiled separately with enabled assertions. Its globals are the same freshly created namespace."
+    },
+    "loader": {
+      "actualFunctions": [
+        "require",
+        "loader_acquire",
+        "loader_cleanup"
+      ],
+      "actualInertGlobals": [
+        "LOADER_SIGNALS",
+        "LOADER_CUSTODY"
+      ],
+      "fixtureGlobals": [
+        "os=FakeKernel",
+        "signal=FakeSignal"
+      ],
+      "usedBuiltins": [
+        "RuntimeError",
+        "BaseException",
+        "reversed",
+        "repr",
+        "all"
+      ],
+      "originalGuard": "Exact assert expression, with sys.flags.optimize==0 required before any case."
+    },
+    "supervisor": {
+      "actualFunctions": [
+        "require",
+        "as_pin",
+        "run_action"
+      ],
+      "nestedActualFunctions": [
+        "acquire_executable",
+        "release_executable",
+        "cleanup_error"
+      ],
+      "actualInertGlobals": [
+        "MAX_RAW",
+        "MAX_GZIP",
+        "MAX_ACTION_OUTPUT",
+        "MAX_ALL_ACTION_OUTPUT",
+        "SIGNALS"
+      ],
+      "fixtureGlobals": [
+        "os=FakeKernel",
+        "signal=FakeSignal",
+        "hashlib",
+        "base64",
+        "time=FakeClock",
+        "subprocess.Popen=ActionFixture.popen",
+        "subprocess.PIPE=-1",
+        "selectors.DefaultSelector=ActionFixture.selector_factory",
+        "selectors.EVENT_READ=1",
+        "selectors.EVENT_WRITE=2",
+        "check_time",
+        "enter_cwd",
+        "temporary_empty",
+        "self_fds",
+        "cleanup_identity",
+        "resource_check",
+        "cleanup_direct",
+        "child_limits",
+        "DEADLINE=110.0",
+        "_final_deadline=115.0",
+        "_environment={'LC_ALL':'C'}",
+        "_attempts=[]",
+        "_known_children=[]",
+        "_total_original_output=0",
+        "_retained_output_bytes=0",
+        "_live_child=None",
+        "_child_launch_errors=0"
+      ],
+      "usedBuiltins": [
+        "len",
+        "type",
+        "dict",
+        "list",
+        "all",
+        "str",
+        "min",
+        "max",
+        "bytearray",
+        "RuntimeError",
+        "BaseException",
+        "repr",
+        "set",
+        "BlockingIOError",
+        "bytes"
+      ],
+      "suppliedArgumentMethods": [
+        "inputs.open_executable",
+        "inputs.audit_preload_control"
+      ],
+      "calledFixtureInterfaces": [
+        "FakeKernel.get_inheritable/getpid/getpgrp/set_blocking/read/write/waitid/close",
+        "FakeSignal.pthread_sigmask/setitimer and constants",
+        "FakeClock.monotonic/sleep",
+        "FakeSelector.register/unregister/get_map/select/close",
+        "FakeProcess.pid/stdin/stdout/stderr/wait",
+        "FakeStream.fileno/close",
+        "ActionFixture cleanup/cwd/resource/preload/descriptor callbacks"
+      ],
+      "sourceTypeBoundary": "Actual source uses no import, open builtin, eval or real subprocess binding in the selected definition namespace. hashlib/base64 operate only on supplied bytes."
+    }
+  },
+  "fakeBoundary": {
+    "kernelAndSignalObjectsInSelectedNamespaceAreFakes": true,
+    "fakeMethodsUseWorkerCheckpointAnd4096OperationCounter": true,
+    "borrowed900NeverPassedToClose": true,
+    "closeAttemptRecordedBeforeValidation": true,
+    "beforeReleaseAndAfterReleaseUncertaintyKeptSeparate": true,
+    "openingAndNumericCloseRequireAllThreeFakeSignalMasks": true,
+    "PopenChecksActualKwargsAndSourceArgv": true,
+    "PopenCreatesOnlyInMemoryObjects": true,
+    "preexecLambdaNeverExecuted": true,
+    "unexpectedFakeClockSleepRefuses": true,
+    "noClaimOfKernelFDOrProcessBehavior": true
+  },
+  "cases": {
+    "declaredArraysIndependentlyJoinedToConfig": true,
+    "uniqueOrderedNames": [
+      "entry/normal-two-slot-transfer",
+      "entry/predecessor-close-before-release",
+      "entry/predecessor-close-after-release",
+      "entry/leaf-close-failure-independent-ancestor",
+      "entry/acquire-mask-restore-failure",
+      "entry/close-mask-restore-failure",
+      "entry/open-failure",
+      "entry/cleanup-mask-block-failure",
+      "loader/normal-two-slot-transfer",
+      "loader/predecessor-close-before-release",
+      "loader/predecessor-close-after-release",
+      "loader/leaf-close-failure-independent-ancestor",
+      "loader/acquire-mask-restore-failure",
+      "loader/close-mask-restore-failure",
+      "loader/open-failure",
+      "loader/cleanup-mask-block-failure",
+      "action/normal-success",
+      "action/executable-acquisition-failure",
+      "action/acquisition-mask-restore-failure",
+      "action/close-before-release",
+      "action/close-after-release",
+      "action/close-mask-restore-failure",
+      "action/launch-mask-restore-failure",
+      "action/launch-failure",
+      "action/final-timer-failure-with-operation-error",
+      "action/selector-failure-with-operation-error",
+      "action/pipe-failure-with-operation-error",
+      "action/direct-cleanup-failure",
+      "action/final-cleanup-refuses-success",
+      "action/combined-independent-cleanup-failures"
+    ],
+    "slotCases": [
+      {
+        "name": "normal-two-slot-transfer",
+        "appliesTo": [
+          "entry",
+          "loader"
+        ],
+        "assertions": "cleanup(keep=leaf) must close only the predecessor; acquisition reuses the freed record for source; final cleanup requires three distinct close attempts, no owned live descriptor, failed=False and the exact original handoff guard returns.",
+        "negativeHandoffRequired": false
+      },
+      {
+        "name": "predecessor-close-before-release",
+        "appliesTo": [
+          "entry",
+          "loader"
+        ],
+        "assertions": "The parent close raises before FakeKernel releases it. The exception must expose the same custody object, preserve the parent as uncertain/live, and two subsequent cleanups must never retry its number while closing the certain leaf exactly once.",
+        "negativeHandoffRequired": true
+      },
+      {
+        "name": "predecessor-close-after-release",
+        "appliesTo": [
+          "entry",
+          "loader"
+        ],
+        "assertions": "The parent close raises after FakeKernel removes it. The same uncertainty and no-retry requirements remain, even though the fake-live set differs. The original guard must refuse.",
+        "negativeHandoffRequired": true
+      },
+      {
+        "name": "leaf-close-failure-independent-ancestor",
+        "appliesTo": [
+          "entry",
+          "loader"
+        ],
+        "assertions": "Reverse cleanup reaches the leaf failure first, then must still close the ancestor; the repeated cleanup issues no second leaf syscall, and the leaf remains explicitly fake-live/uncertain.",
+        "negativeHandoffRequired": true
+      },
+      {
+        "name": "acquire-mask-restore-failure",
+        "appliesTo": [
+          "entry",
+          "loader"
+        ],
+        "assertions": "The fake restoration exception occurs after leaf acquisition, before the function can return. Both descriptor records must remain registered; cleanup closes each once and the failed state blocks handoff.",
+        "negativeHandoffRequired": true
+      },
+      {
+        "name": "close-mask-restore-failure",
+        "appliesTo": [
+          "entry",
+          "loader"
+        ],
+        "assertions": "The parent close succeeds before restoration raises. The parent must already be absent from both custody and fake-live state; later cleanup closes only the remaining leaf.",
+        "negativeHandoffRequired": true
+      },
+      {
+        "name": "open-failure",
+        "appliesTo": [
+          "entry",
+          "loader"
+        ],
+        "assertions": "The injected leaf open fails before descriptor allocation. The open trigger and exact two attempted opens must be observed; only the parent is closed.",
+        "negativeHandoffRequired": true
+      },
+      {
+        "name": "cleanup-mask-block-failure",
+        "appliesTo": [
+          "entry",
+          "loader"
+        ],
+        "assertions": "The first mask operation fails before a leaf close syscall; the still-certain leaf remains owned, the independent parent closes, and a later cleanup may close that previously unattempted leaf exactly once.",
+        "negativeHandoffRequired": true
+      }
+    ],
+    "fullActionCases": [
+      {
+        "name": "normal-success",
+        "assertions": "Actual run_action must return the exact stdout/stderr bytes and its own row; complete stdin and both EOFs, zero exit, normal direct completion/reap, no cleanup errors/forced cleanup, two preload audits, no direct cleanup callback, no live owned descriptor/child.",
+        "acceptedReturn": true
+      },
+      {
+        "name": "executable-acquisition-failure",
+        "assertions": "The fake open trigger must fire, launch_calls must stay zero, no executable close syscall occurs, and the original action row/output fields still exist.",
+        "acceptedReturn": false
+      },
+      {
+        "name": "acquisition-mask-restore-failure",
+        "assertions": "Restoration must fail after executable acquisition; launch_calls remains zero and the registered executable closes once, leaving only the borrowed descriptor.",
+        "acceptedReturn": false
+      },
+      {
+        "name": "close-before-release",
+        "assertions": "The raised actual helper error must expose [100, True, error]; compiler remains fake-live, one final uncertainty error is retained, no numeric retry occurs and direct-child cleanup is attempted.",
+        "acceptedReturn": false
+      },
+      {
+        "name": "close-after-release",
+        "assertions": "The same exposed uncertainty/no-retry and independent cleanup assertions hold, while descriptor100 has already left fake-live state.",
+        "acceptedReturn": false
+      },
+      {
+        "name": "close-mask-restore-failure",
+        "assertions": "Actual custody must already be [None, False, error] after a successful close and restoration exception; direct cleanup must run without repeating the close.",
+        "acceptedReturn": false
+      },
+      {
+        "name": "launch-mask-restore-failure",
+        "assertions": "The Popen handle and launchReturnedHandle flag must survive failed mask restoration; processIdentity remains None because the next step was not reached, and the retained handle receives direct cleanup.",
+        "acceptedReturn": false
+      },
+      {
+        "name": "launch-failure",
+        "assertions": "The Popen failure trigger, one child-launch uncertainty counter and launchEffectUncertain must remain; no process handle or direct cleanup is invented.",
+        "acceptedReturn": false
+      },
+      {
+        "name": "final-timer-failure-with-operation-error",
+        "assertions": "The original exact SyntheticFault from resource_check must be re-raised, final timer injection observed, and selector/streams/direct cleanup all attempted. The one cleanup error must remain.",
+        "acceptedReturn": false
+      },
+      {
+        "name": "selector-failure-with-operation-error",
+        "assertions": "The original operation error remains while the final selector close fails; all stream and direct cleanup paths must still execute, retaining that error.",
+        "acceptedReturn": false
+      },
+      {
+        "name": "pipe-failure-with-operation-error",
+        "assertions": "Both stdin/stdout cleanup injections must fire, stderr must close independently, direct cleanup must execute, and both errors remain beside the exact original operation error.",
+        "acceptedReturn": false
+      },
+      {
+        "name": "direct-cleanup-failure",
+        "assertions": "Direct cleanup injection must fire; directReaped stays false and _live_child remains the exact retained fake process, with the original operation error and cleanup error retained.",
+        "acceptedReturn": false
+      },
+      {
+        "name": "final-cleanup-refuses-success",
+        "assertions": "Output, zero exit and normal direct completion can finish, but injected final selector failure must cause the actual success require to refuse; no accepted tuple may return.",
+        "acceptedReturn": false
+      },
+      {
+        "name": "combined-independent-cleanup-failures",
+        "assertions": "Final timer, selector, stdin, stdout and direct cleanup all fail. All five cleanup errors and all corresponding triggers are required, stderr still closes, the child handle remains unreaped, and the original exact operation error is preserved.",
+        "acceptedReturn": false
+      }
+    ],
+    "commonSlotAssertions": "All negative cases require sticky custody failure, no further acquire syscall, and exact original handoff refusal. Positive cases require no owned descriptor and the exact guard return. Every case protects borrowed900.",
+    "commonActionAssertions": "Exactly one actual _attempts row, exact vector/stdin projection, at most one executable close (zero on preallocation failure), bounded original output fields, both actual timer branches, and no accepted return on any negative case. Every retained stream receives an independent cleanup attempt; only a positive fake reap clears its handle.",
+    "normalReturns": 3,
+    "requiredNegativeReturns": 27,
+    "total": 30,
+    "observedActualCasesAtPeerFreeze": null,
+    "noPrior26Or64Or19Or8Replay": true
+  },
+  "scaffoldReuse": {
+    "donorTemplate": {
+      "gitBlob": "26da41eed6d9df27f6dfa6e2e0040da847f49580",
+      "bytes": 42490,
+      "sha256": "ae97a45b5c63792c5362bda6c4b817fa35d6914e89bf5a2500e43c270deaf167"
+    },
+    "exactFourteenCompleteFunctions": [
+      {
+        "name": "need",
+        "bytes": 111,
+        "sha256": "e72942dbf9a473eb7af20d708123e6eb8c1011c4acaab0afc42ea5a9e0e49144",
+        "wholeExact": true,
+        "startLine": 33,
+        "endLine": 36
+      },
+      {
+        "name": "checkpoint",
+        "bytes": 90,
+        "sha256": "6e82a1139b89013c1e50d0bfb4302f99bebe9aa74ddeb1cc0d62a0b10f502ee1",
+        "wholeExact": true,
+        "startLine": 37,
+        "endLine": 39
+      },
+      {
+        "name": "deadline_signal",
+        "bytes": 118,
+        "sha256": "a5522e5b4ccf097656747294ab52b7b22b1270199c9218e7f0ac546d4c53df47",
+        "wholeExact": true,
+        "startLine": 40,
+        "endLine": 42
+      },
+      {
+        "name": "reject_constant",
+        "bytes": 110,
+        "sha256": "1dd6bd83e0b1a8cad98b7271bf3ba79e6b6f2151a55e0d5f36a54cc239b05f91",
+        "wholeExact": true,
+        "startLine": 43,
+        "endLine": 45
+      },
+      {
+        "name": "canonical",
+        "bytes": 165,
+        "sha256": "e593abf8286cc0622e1c6f7981124f88b30c8c5aba51e6fd108f3080ae154046",
+        "wholeExact": true,
+        "startLine": 46,
+        "endLine": 49
+      },
+      {
+        "name": "pin",
+        "bytes": 194,
+        "sha256": "5a3e5c328114e868c427193862f834ebb9293c04cb6b687fbbac48d7b735ef2f",
+        "wholeExact": true,
+        "startLine": 50,
+        "endLine": 53
+      },
+      {
+        "name": "exact",
+        "bytes": 222,
+        "sha256": "2a059b7a0de688bd6146818281f1ccf8c6e899d7e29e225f7115add1b2310735",
+        "wholeExact": true,
+        "startLine": 54,
+        "endLine": 58
+      },
+      {
+        "name": "unique_object",
+        "bytes": 182,
+        "sha256": "d01e5349772219c6e7f20c3afe61c6dfdec1c21f176c30deb16bfc49821d0bde",
+        "wholeExact": true,
+        "startLine": 59,
+        "endLine": 65
+      },
+      {
+        "name": "harness_json",
+        "bytes": 116,
+        "sha256": "5958199f2011653be2c4840dda5e3b285513cea4fbbb44bae1160787c4390f47",
+        "wholeExact": true,
+        "startLine": 66,
+        "endLine": 68
+      },
+      {
+        "name": "finite_min",
+        "bytes": 112,
+        "sha256": "c0e826f8b5c991a9458ebc6608e4f3a77f8d3511d8e9ca920092ed71506c57c4",
+        "wholeExact": true,
+        "startLine": 69,
+        "endLine": 71
+      },
+      {
+        "name": "apply_limits",
+        "bytes": 945,
+        "sha256": "6ae3d3a4023ead107bfbf82ca0bdfd1b28fbd2186cf10c4c5bf24c6b1aa9e14e",
+        "wholeExact": true,
+        "startLine": 72,
+        "endLine": 92
+      },
+      {
+        "name": "install_deadline",
+        "bytes": 410,
+        "sha256": "45a47db24c688e464d33a94a62f5744f739c7572d86d0cf765dd535739a4bf29",
+        "wholeExact": true,
+        "startLine": 93,
+        "endLine": 101
+      },
+      {
+        "name": "span",
+        "bytes": 415,
+        "sha256": "3a0d3048bb162a20522bd5d75fb129c3f6cecd95cfda78fd5df7257b8363fcaf",
+        "wholeExact": true,
+        "startLine": 102,
+        "endLine": 110
+      },
+      {
+        "name": "checked_function",
+        "bytes": 977,
+        "sha256": "41885af49f5189965b0873be0ba80ebd3bb650a0c969ab542fcef8ba52eb37c8",
+        "wholeExact": true,
+        "startLine": 111,
+        "endLine": 130
+      }
+    ],
+    "importsAndInitialCountersUnchanged": true,
+    "lifecycleOwner": "Root",
+    "finalPostFlushCheckpointPresent": true
+  },
+  "findings": [],
+  "correctionsRequested": [],
+  "preservation": {
+    "correctedProductionSourcePeer": {
+      "gitBlob": "c20d4eca5726aea7b8990edd50c636cbc8ee883f",
+      "bytes": 13799,
+      "sha256": "af73dbf9b6dc13cf55163f135e1f4587972b47084c8fff243b764d8c5ddc006f"
+    },
+    "allFourOriginalSourceFindings": [
+      {
+        "gitBlob": "e352b7a1d249351a0d25ee02ab27b4715f371128",
+        "bytes": 5500,
+        "sha256": "fe0add2c6348db1667d0e92e91572f9bf85bad7e00bc30eeea9c8ebc7a40a4a4"
+      },
+      {
+        "gitBlob": "ccf735a36c88b5b17459f23281851beb32cbe4cc",
+        "bytes": 5395,
+        "sha256": "8ec78ffa1d267b0ad0b192396a11e0e6494f10a7615667d903458d1f68767d0e"
+      },
+      {
+        "gitBlob": "718e8b74f3f0f66ec02b982fe2c2afc21e61b66f",
+        "bytes": 11397,
+        "sha256": "74c89aefad6aeb477f00481bceff572b35df6f31da2334318c7d394264193224"
+      },
+      {
+        "gitBlob": "01a88b0744d2da5c9c4d3a2655f461687e2e2928",
+        "bytes": 4400,
+        "sha256": "f0c47bfd8393c8bbcf7636e3bc1466263fc0da70154f28a8138ed8e35133c400"
+      }
+    ],
+    "old26Actual": {
+      "gitBlob": "db9fc1e1c84ccb6cca4e4184062c703828e8b66d",
+      "bytes": 6327,
+      "sha256": "bd008197c68ad350161cc1295ae37e0095ea063d0632ccdd9dfe1c0506482e44"
+    },
+    "priorSourceAndFailureEvidenceUnchanged": true
+  },
+  "reviewActivity": {
+    "pureV8TextAndHashAnalysis": true,
+    "wholeGitReadbacks": true,
+    "PythonParsing": false,
+    "PythonExecution": false,
+    "OracleCalls": 0,
+    "hostSourceReads": 0,
+    "children": 0,
+    "GNUActions": 0,
+    "GoTests": 0,
+    "namespaceActions": 0,
+    "sourceEdits": 0
+  },
+  "practicalLimits": "This peer confirms the received-only worker can call the intended actual methods with the stated fakes and meaningful assertions. It grants no kernel descriptor semantics, current input identity, GNU action, native test, installation, runtime or resource admission. Root must qualify the single original worker result separately."
+}

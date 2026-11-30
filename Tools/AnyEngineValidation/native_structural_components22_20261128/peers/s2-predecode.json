@@ -1,0 +1,159 @@
+{
+  "schema": "pinkha-n-structural-s2-predecode-independent-source-peer-v1",
+  "status": "CLEAR_SCOPED_SOURCE_ONLY_NOT_PARSED_COMPILED_OR_RUN",
+  "reviewer": "N /root/network_files",
+  "inputs": [
+    {
+      "role": "capture",
+      "repository": "davidpovarsky/anytype-swift",
+      "gitBlob": "828f82ee5ee33292eb915dcd05b0a88315892a8e",
+      "bytes": 17772,
+      "sha256": "0c99eea31d44b4803022be0acdb0c25c559517d37235e468e1e697ea174523f1"
+    },
+    {
+      "role": "helper",
+      "repository": "davidpovarsky/anytype-swift",
+      "gitBlob": "a2a8e09ea7b6b7a3b9d7ba9d6b8bb16df8ca7ee1",
+      "bytes": 1694,
+      "sha256": "50a1f871d7f6efbf140c6c34252efa7f96664dc37a5a7638bfcea5d3d30e68aa"
+    },
+    {
+      "role": "tests",
+      "repository": "davidpovarsky/anytype-swift",
+      "gitBlob": "400bf609f4e15e600c2f99b2e50e09a60a2ec373",
+      "bytes": 4424,
+      "sha256": "202150a87f3e066cea4269271620ec203a2dccec999472ecf4edaaeae5a557e4"
+    },
+    {
+      "role": "proof",
+      "repository": "davidpovarsky/anytype-swift",
+      "gitBlob": "9f65b4c34ae308de00256a15027896dde1bb2968",
+      "bytes": 26817,
+      "sha256": "dfbc9defa7f286b546c998b1087251c96d1548bd39026a2bec6e7bb61f7f1836"
+    },
+    {
+      "role": "wire",
+      "repository": "davidpovarsky/anytype-swift",
+      "gitBlob": "d3281d02887ca9951af7cc8ffb32a739f57f717b",
+      "bytes": 6228,
+      "sha256": "0291cb807c76a559de0262bbd0e2b88db7689e30286acef9a289f6d8f2c9ae84"
+    }
+  ],
+  "primarySourceBodies": [
+    {
+      "repository": "anyproto/any-store",
+      "commit": "ae3a6a7ffb6b8ffe036f1f5ae0ab1079ac20c3b3",
+      "path": "anyenc/parser.go",
+      "gitBlob": "70f349231824e25ca49b7899ab326e54de032aee",
+      "bytes": 16096,
+      "sha256": "573d198546f0c2f28058e6d872e23dee11b6dd054192ca8375287f0376f26680"
+    },
+    {
+      "repository": "anyproto/any-store",
+      "commit": "ae3a6a7ffb6b8ffe036f1f5ae0ab1079ac20c3b3",
+      "path": "anyenc/type.go",
+      "gitBlob": "c61c72c82077075500716d4422067332f1b619b4",
+      "bytes": 3039,
+      "sha256": "2373e46f6a9064007aa1636a43969f22e6f122a849af6e108c2322af702e9b90"
+    },
+    {
+      "repository": "anyproto/any-store",
+      "commit": "ae3a6a7ffb6b8ffe036f1f5ae0ab1079ac20c3b3",
+      "path": "anyenc/value.go",
+      "gitBlob": "ff15d277f4667577516fc00eec140d3c5f39227f",
+      "bytes": 15213,
+      "sha256": "2ead392d20ad1c2260795d37121100f1fc9876c872efc84c058393b8b0939922"
+    },
+    {
+      "repository": "klauspost/compress",
+      "commit": "b946d41b75cee10ea255ced85179e5224748a023",
+      "path": "s2/decode.go",
+      "gitBlob": "17abb515a598217b496e817f106dfebea7dd38d5",
+      "bytes": 12107,
+      "sha256": "2114d63fb2fa99d94599ca838c1d63c7a11060512d1808e67e2e248e6edde1be"
+    }
+  ],
+  "preservedBefore": {
+    "wholeBeforeGit": "e4972f3b094a656037f474aa12aeba883d9ac8af",
+    "bytes": 17466,
+    "sha256": "0741cb641f340d8c01ef28d52b7d743441b1d6f0752661d61f7ebf2e23f9e619",
+    "forward": true,
+    "reverse": true,
+    "edits": 2
+  },
+  "inverse": {
+    "exactTwoCaptureSplices": true,
+    "forwardWholeBytes": true,
+    "reverseWholeBytes": true,
+    "unchangedOutsideCommentAndPredecodeCharge": true,
+    "helperAndTestsAddedOnly": true
+  },
+  "scope": "Only the capture-specific predecode retained-buffer admission, actual Codec/anyenc/S2 grammar and two small test parents. The broader Object capture/authentication/causal/activation implementation is not re-qualified by this peer.",
+  "checks": {
+    "actualCodec": "Unchanged wire.go NewCodec.Decode calls its own anyenc.Parser.Parse. Encode marshals through anyenc.Value.MarshalCompressed, with exact short wire keys. The test constructs the real Codec's small caller-payload format; envelope authority fields are not encoded by this codec.",
+    "wireGrammar": "anyenc.TypeCompressedObjectS2 is tag 9. MarshalCompressed writes tag + four-byte big-endian compressed length + one S2 block; high-entropy data may remain a normal object. Parser.Parse requires no top-level tail. The helper's exact outer length equality therefore agrees with complete-document parsing while rejecting trailing/mismatched frames before decoding.",
+    "noNestedExpansion": "The actual parseValue implementation refuses compressed values at nonzero depth and refuses inverted tags when decoding a Value. Inspecting the first byte is sufficient to find the decoder's only accepted compressed allocation path; a nested or inverted compressed marker does not cause another S2 expansion.",
+    "decodedLength": "Pinned s2.DecodedLen only parses the unsigned-varint block length, rejecting malformed, oversized-width and unsupported platform lengths. It performs no decompression. The helper rejects zero decoded length and values above the original RawChangeBytes ceiling before the unchanged Codec can allocate its S2 decoded buffer.",
+    "admissionOrder": "The helper checks positive and no-larger-than-default maximum, encoded length and complete outer header before inspecting the S2 length. Its length sum is at most two times 1,048,576, safely representable even in 32-bit int. No limits were enlarged.",
+    "aggregate": "Capture invokes the helper immediately after decryption, before NewCodec/Decode. It adds owned plaintext length plus codec encoded-copy charge plus possible decoded-byte charge to the existing total, and refuses above the unchanged total before decoding. Both editor and transparent foreign records pass this same predecode admission.",
+    "ownership": "Each retained node still receives its own Codec; the original parser/operation payload lifetime is unchanged. The new helper reads only, performs no mutation and never substitutes decoded content or authority.",
+    "bounds": "Default limits remain 4352 nodes, 32 parents, 1 MiB encoded/decoded per-record ceiling and 8 MiB logical accounted total. Logical buffer lengths are not a measurement of actual allocator capacity, parser Value/record/path objects, transient Storage.Get/decryption allocations or process RSS."
+  },
+  "tests": {
+    "parents": [
+      "TestStructuralHistoryDecodeBoundUsesActualNativeCodec",
+      "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec"
+    ],
+    "children": [
+      "TestStructuralHistoryDecodeBoundUsesActualNativeCodec/plain",
+      "TestStructuralHistoryDecodeBoundUsesActualNativeCodec/compressed",
+      "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/oversized-decoded",
+      "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/malformed-s2-header",
+      "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/truncated-outer-header",
+      "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/outer-length-mismatch",
+      "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/outer-trailing-byte",
+      "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/encoded-size-over-cap"
+    ],
+    "parentsCount": 2,
+    "childCount": 8,
+    "eventCount": 10,
+    "allNotRun": true,
+    "oldTestsSelected": false,
+    "purpose": [
+      "Two small fixtures use real NewCodec.Encode/Decode to distinguish plain and compressed encodings, verify exact roundtrip fields and preserve caller bytes.",
+      "A valid compressed fixture proves the decoded ceiling can refuse one byte below its decoded size even when encoded bytes are small.",
+      "Tiny synthetic headers refuse oversized decoded claims, malformed S2 length, truncated outer header, outer length mismatch, outer trailing byte and encoded-size overflow before any Codec.Decode.",
+      "Hostile headers are never sent to S2 Decode or Codec.Decode by these tests."
+    ],
+    "notClaimed": [
+      "Measured allocations or peak memory",
+      "Signed native history, ACL grant or current writer",
+      "Actual account or source capture",
+      "Native/Apple/module acceptance",
+      "Runtime integration or feature activation"
+    ],
+    "actualExecutedParents": 0,
+    "actualExecutedChildren": 0
+  },
+  "unchangedBoundaries": [
+    "Ordinary Codec, anyenc and S2 implementations remain untouched.",
+    "No reducer15, transaction6, causal6, native map, installed runtime controller, cache, account or authority mutation.",
+    "Malformed or unsupported compressed foreign payload refuses this bounded capture; it is not silently skipped as verified history.",
+    "The 1 GiB anyenc built-in decompression allowance remains unchanged; this capture adds its own stricter predecode bound.",
+    "Installed package/source closure and any future compiler/test controller remain separate admission requirements."
+  ],
+  "reviewActivity": {
+    "wholeGitAndSHAIdentityChecks": true,
+    "fullNewHelperAndTestBodiesRead": true,
+    "exactCaptureDeltaAndCallSiteRead": true,
+    "relevantPrimaryCodecBodiesRead": true,
+    "oracle": 0,
+    "compiler": 0,
+    "parse": 0,
+    "test": 0,
+    "native": 0,
+    "account": 0,
+    "cacheMutation": 0
+  },
+  "conclusion": "No concrete defect found in this requested predecode-buffer/grammar scope. CLEAR applies only to the exact 828f82/a2a8/400b tuple and preserved proof, with all ten selected test events still NOT_RUN."
+}

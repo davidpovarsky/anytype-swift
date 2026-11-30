@@ -1,0 +1,94 @@
+{
+  "schema": "pinkha-root-gnu5-installation-capacity-refusal-v1",
+  "status": "ACTUAL_INSTALLER_REFUSED_BEFORE_ANY_OWNED_OUTPUT",
+  "installer": {
+    "gitBlob": "775679924f7e2195c2af215040bc93a2dcedcbff",
+    "bytes": 983945,
+    "sha256": "e821e5055e7ccdba85d46c576e280c2001825076e98b3a01b6d2a7f2c1362f62"
+  },
+  "sourceReview": {
+    "gitBlob": "a279db9481b48ca16fb6702bf9815b6d01ddf97e",
+    "bytes": 9711,
+    "sha256": "957ee72c88e78c1deb92f013d7086fae272ddc643ceef441a9e14697d0f168cd"
+  },
+  "originalInstallerTool": {
+    "gitBlob": "f6156604bc0e65cbe48ab5713dcb1bf73b0a8a7f",
+    "bytes": 1111,
+    "sha256": "33f0c43aef8266f731af7cc8b5ce95b5d0b579c6f77f9dc671590ced09e36a05"
+  },
+  "originalInstallerStdout": {
+    "gitBlob": "a97cce7f3fbb5658711ceed87a29c7c6add87716",
+    "bytes": 468,
+    "sha256": "1ad2f96827c0e9018fc26c841a6527a0e28eb498b1451197d180b35b28100c08"
+  },
+  "originalInstaller": {
+    "returncode": 1,
+    "durationSeconds": 0.1,
+    "phase": "before source admission",
+    "failure": "RuntimeError: unchanged GNU DEV live floor",
+    "created": [],
+    "completeFiles": [],
+    "preparationOwner": null,
+    "childrenStarted": 0,
+    "compilerInvocations": 0,
+    "testEvents": 0,
+    "allFDsClosed": true,
+    "sourceSelfAdmission": null,
+    "sourceSyntaxOrRuntimeQualification": false
+  },
+  "separateCurrentCapacityObservation": {
+    "source": {
+      "gitBlob": "eba90a4e860fcd2f70ba591cd01b19d71e67324c",
+      "bytes": 667,
+      "sha256": "78a38b7843af0fbaf9ba98a45c4a14f6a050e08c8e3628db457db4da52bcb573"
+    },
+    "originalTool": {
+      "gitBlob": "4fb7a2e0e9c666604466de9d8ce8e1e729070f25",
+      "bytes": 771,
+      "sha256": "387861308723d9739829ad371bbe7fefba886ecf2666cd45485d14e198e967e6"
+    },
+    "originalStdout": {
+      "gitBlob": "0eccab55706a1e27498739077080e2166f6f9a42",
+      "bytes": 344,
+      "sha256": "21bb1e0c3470672abcc08a964c2355eb5506ffddee811def4271eece501caddc"
+    },
+    "returncode": 0,
+    "durationSeconds": 0.07,
+    "schema": "pinkha-root-capacity-after-gnu5-install-refusal-v1",
+    "atNs": "1795965029854038739",
+    "rows": [
+      {
+        "path": "/",
+        "availableBytes": "530403328",
+        "freeBytes": "547180544",
+        "blockSize": "4096"
+      },
+      {
+        "path": "/mnt/development",
+        "availableBytes": "415219712",
+        "freeBytes": "431996928",
+        "blockSize": "4096"
+      }
+    ],
+    "payloadBytesRead": 0,
+    "childrenStarted": 0,
+    "targetWrites": 0
+  },
+  "unchangedFloors": {
+    "rootInitialBytes": 1090519040,
+    "rootLiveBytes": 1073741824,
+    "developmentLiveBytes": 536870912
+  },
+  "interpretation": {
+    "installerFailureIsDEVFloorOnly": true,
+    "separateLaterObservationShowsBothROOTAndDEVBelowFloors": true,
+    "installerDidNotReportExactFreeBytes": true,
+    "noCapacityCauseOrOwningWriterAttributed": true,
+    "noSourceCorrectionOrGateChangeJustifiedByThisFailure": true,
+    "preparationFiveCreated": false,
+    "gnu34Started": false,
+    "original19Replayed": false,
+    "immediateRetry": false
+  },
+  "nextRequired": "Concrete capacity restored above unchanged original floors, coordinated with W3. Only then a new original installer invocation may be considered. All unique/retained-account data and original evidence preserved."
+}

@@ -1,0 +1,454 @@
+{
+  "schema": "pinkha-native56-current1742-base-constructor-complete-inverse-v1",
+  "source": {
+    "gitBlob": "50fd4b45f9efc4d1c79cf6ee8c94b583aac43fac",
+    "bytes": 30799,
+    "sha256": "4be72efb7a4be6dc91d6801dfd83fdf6cc59f223d43368a70d8f8e56432c15ea"
+  },
+  "predecessor": {
+    "gitBlob": "9b5fc54ce38197860870b371528af275d13417da",
+    "bytes": 22847,
+    "sha256": "e6f4b8b13bce8ed56b9c3b896c5648d2ae2b421ba5d6423ab5760ba5b4c15fa0"
+  },
+  "SDKCompatibility": {
+    "gitBlob": "94622ca7e2ab9890180b110ab942e35cfda16f37",
+    "bytes": 24154,
+    "sha256": "74dddefee70dd1765c90d9683ec869153971906402824beed1f7ca661b1f4de4"
+  },
+  "ruleCount": 20,
+  "rules": [
+    {
+      "label": "current constructor and explicit compatibility source argument",
+      "before": "(function buildNative56Models(inputs,H) {",
+      "after": "(function buildCurrentNative56Models(inputs,H,sdkCompatibilitySource) {",
+      "occurrences": 1,
+      "beforeSHA256": "e6f4b8b13bce8ed56b9c3b896c5648d2ae2b421ba5d6423ab5760ba5b4c15fa0",
+      "afterSHA256": "8993ed12804360d3fb72f0179124146f487740295b567e94a582e4330083a65e"
+    },
+    {
+      "label": "closed current inputs and compatibility constructor pin",
+      "before": "const INPUTS={\n  \"primary\": {\n    \"gitBlob\": \"24251b49f4fd94904528c55b744c339662fd7512\",\n    \"bytes\": 337853,\n    \"sha256\": \"7ba07b49471996166bec69e52e388620b57baa7d42c1294de6ed72d28a5a47d3\"\n  },\n  \"terminal\": {\n    \"gitBlob\": \"5d088fa1956659fa5c684cbcd7cf1d2cc6518ede\",\n    \"bytes\": 1152,\n    \"sha256\": \"1abc6fada67eb732bf4ce8bba49c922a283ffd80304e9de74134a5351eb4c38c\"\n  },\n  \"notification\": {\n    \"gitBlob\": \"2611386e30af7a3d74074dfe04ea7b3f4956e372\",\n    \"bytes\": 12030,\n    \"sha256\": \"f414a6b95edbdd69896d7a4b26fde7ad5d3d6864b56494dd63b81bef66e14943\"\n  },\n  \"stdout\": {\n    \"gitBlob\": \"010d9aa645a3981034a42579de36aac145b9ee53\",\n    \"bytes\": 10800,\n    \"sha256\": \"5c94984e7b3f2d8755abac8ef1e7074b617b2738b6fb26db04d812055596e780\"\n  },\n  \"sdk_tests\": {\n    \"gitBlob\": \"95334335d34d33dfc136b9119e542b15f2ca90e4\",\n    \"bytes\": 110238,\n    \"sha256\": \"ddef21ec43d541f7c922bfc807e307ce29add40252a79d02a976ec1c6b9954cd\"\n  },\n  \"sdk_space\": {\n    \"gitBlob\": \"c3dd433bbddba2972d0b67e759bf701cd8d6eb78\",\n    \"bytes\": 17633,\n    \"sha256\": \"ad999cbf1ee8e2e23d2527cec7753c4cad497c7020329753923b92ad58343805\"\n  },\n  \"any\": {\n    \"gitBlob\": \"f1ffb89f4c3011de9cf006b7a333aedbeba8781c\",\n    \"bytes\": 4941476,\n    \"sha256\": \"5ed552d984d72ee61cee62a2fe507cf2240966b6dc28591b57049274705d1572\"\n  },\n  \"packet\": {\n    \"gitBlob\": \"43e3dcf3f58c33d2b329087d581c166bed9ec6ab\",\n    \"bytes\": 2091019,\n    \"sha256\": \"12bfd264d375e26a1b2a41828c98edc4d0d0346afdeb0b6c21c4602f700644df\"\n  },\n  \"retained594\": {\n    \"gitBlob\": \"709decad6e0f1bdaf0d395cd1a7dd8b61f152deb\",\n    \"bytes\": 2241722,\n    \"sha256\": \"b86bde38f5c70b652f85db633976455c0e9b520276f0973fa91321df971109ba\"\n  },\n  \"sdk787Tests12\": {\n    \"gitBlob\": \"fd35c2d36617304869930201c77339f9ef16ae52\",\n    \"bytes\": 164366,\n    \"sha256\": \"65a6c9e416fd950e7765dbcd2b7d42fd875f4dfcf7d12bcf4c3a1cbaa7c36127\"\n  },\n  \"sdk787API2\": {\n    \"gitBlob\": \"bbcedacb04114d65eabcdaf1279b9793817300df\",\n    \"bytes\": 23894,\n    \"sha256\": \"a4ef8977075ad78a482f6aad349a5ac1f83984b8e41cc9ce9215018e99601f2d\"\n  },\n  \"sdk827Tests6\": {\n    \"gitBlob\": \"bdb4fef54a1be1c1494ccddaccbe504299da2520\",\n    \"bytes\": 58121,\n    \"sha256\": \"48064f22d677e50f0155cc1046681956268de043532642a3059f822f073ea477\"\n  },\n  \"sdk827Dependency1\": {\n    \"gitBlob\": \"5b2e0282acbadf50e0f8475a5c2910cd183e4956\",\n    \"bytes\": 8405,\n    \"sha256\": \"8684846ffada9b1fe3622bd1d8432ab8cf5cdf6d107b062b3adad985e474c648\"\n  },\n  \"go_action\": {\n    \"gitBlob\": \"8b3897e215ed57ab303b040a786bc3945c80b505\",\n    \"bytes\": 42515,\n    \"sha256\": \"7e264948cdf181f50560cbb21c95b2c526611923ea2e11d859a60f0962e786ec\"\n  }\n};\n",
+      "after": "const INPUTS={\n  \"currentLog\": {\n    \"gitBlob\": \"7560da4c2d25d5b8bbe1e00c66bfed1ecf4fce1e\",\n    \"bytes\": 2228032,\n    \"sha256\": \"14922c260a1271a15b8331e9b6bc3d5a0d040b04d00179b7dffeb4174bc8f89e\"\n  },\n  \"currentPrimary\": {\n    \"gitBlob\": \"68ca66b48d877bb592973784ad076eb60b3d9bee\",\n    \"bytes\": 99032,\n    \"sha256\": \"b96c32a4c62b6f37adedf471278f0c79f167abb3f1f7c7844522dd5ce6dc2759\"\n  },\n  \"currentTerminal\": {\n    \"gitBlob\": \"9946304898b3ccdba0e8f52584ee22fee0e62cec\",\n    \"bytes\": 1146,\n    \"sha256\": \"cec0c087723dc72b3714710f1000bf556bf5e8d626a4946ec9007febc1d900b4\"\n  },\n  \"currentNotification\": {\n    \"gitBlob\": \"7dfd7499e7312b04b7f3e126633a77e1556b92d0\",\n    \"bytes\": 4747,\n    \"sha256\": \"6ce4542faa133536dc676ed441782dc4c93177b1df70aafca2c200f32248dfac\"\n  },\n  \"currentStdout\": {\n    \"gitBlob\": \"e229849b3b2b34793bc3b7a4a2cf2a9653ed272b\",\n    \"bytes\": 3994,\n    \"sha256\": \"baea3e19f25e0c98ef41d6d3b7588515635e1307a566f6a889da253a7989366b\"\n  },\n  \"currentQualification\": {\n    \"gitBlob\": \"8b8b590421f7d7d4b91985e595aee6eb53152fb7\",\n    \"bytes\": 15376,\n    \"sha256\": \"a27f0ef848d93fb60744accfc2eb4870698ec436309af7a2563090d4da36d84b\"\n  },\n  \"currentSourceAudit\": {\n    \"gitBlob\": \"694321dadb644154d3998573b4cbdb1bf6de71d5\",\n    \"bytes\": 739697,\n    \"sha256\": \"b5e951e341fd6891988492d05ad831294c39420522100345500fb9e76b7123d8\"\n  },\n  \"currentMap\": {\n    \"gitBlob\": \"c8ef22cd5cb1774a1ae4e7ffdcd933381afb3e95\",\n    \"bytes\": 166640,\n    \"sha256\": \"9f3915e3d8d8c48dba82d518883126b5ecbdca6200ab0622ae10f8fcfa40442f\"\n  },\n  \"retainedLog\": {\n    \"gitBlob\": \"95334335d34d33dfc136b9119e542b15f2ca90e4\",\n    \"bytes\": 110238,\n    \"sha256\": \"ddef21ec43d541f7c922bfc807e307ce29add40252a79d02a976ec1c6b9954cd\"\n  },\n  \"retainedPrimary\": {\n    \"gitBlob\": \"24251b49f4fd94904528c55b744c339662fd7512\",\n    \"bytes\": 337853,\n    \"sha256\": \"7ba07b49471996166bec69e52e388620b57baa7d42c1294de6ed72d28a5a47d3\"\n  },\n  \"retainedTerminal\": {\n    \"gitBlob\": \"5d088fa1956659fa5c684cbcd7cf1d2cc6518ede\",\n    \"bytes\": 1152,\n    \"sha256\": \"1abc6fada67eb732bf4ce8bba49c922a283ffd80304e9de74134a5351eb4c38c\"\n  },\n  \"retainedNotification\": {\n    \"gitBlob\": \"2611386e30af7a3d74074dfe04ea7b3f4956e372\",\n    \"bytes\": 12030,\n    \"sha256\": \"f414a6b95edbdd69896d7a4b26fde7ad5d3d6864b56494dd63b81bef66e14943\"\n  },\n  \"retainedStdout\": {\n    \"gitBlob\": \"010d9aa645a3981034a42579de36aac145b9ee53\",\n    \"bytes\": 10800,\n    \"sha256\": \"5c94984e7b3f2d8755abac8ef1e7074b617b2738b6fb26db04d812055596e780\"\n  },\n  \"retainedQualification\": {\n    \"gitBlob\": \"d2dd2848d5fdbb835bac7bfca182eb35f7fdcd7d\",\n    \"bytes\": 340750,\n    \"sha256\": \"f33cb4a65f69a7c69dde615df5c11c75c092cd3c25d146c29df4b62a2c5da81b\"\n  },\n  \"retainedSourceAudit\": {\n    \"gitBlob\": \"c1e871276b28fa9e915e9eedba1a5bb27e85e190\",\n    \"bytes\": 1596592,\n    \"sha256\": \"d2140d21dfd4621d688264912888dd7c955f6422868c22b0adde272c21c75b22\"\n  },\n  \"retainedMap\": {\n    \"gitBlob\": \"99c640567edea4134e0bea3eae2460353eb1e9b1\",\n    \"bytes\": 164235,\n    \"sha256\": \"beaab7a0f5f97d1dbcb3e0cbb526663ffc652c4df22fb0a8ac18c12773963425\"\n  },\n  \"anyPrimary\": {\n    \"gitBlob\": \"3ae362877cb95f1ba19322ea5936610939625afa\",\n    \"bytes\": 145446,\n    \"sha256\": \"12b29386abdf079cae022a2bd4add88faecee3eaecf3079344cc5d0231e066ba\"\n  },\n  \"anyTerminal\": {\n    \"gitBlob\": \"0bdb9a56972be05517cc790a379504ea8b4500c3\",\n    \"bytes\": 1164,\n    \"sha256\": \"2f07d3e71b07121c898e1de10593efc65db4715ac875532a38129060574ad3ad\"\n  },\n  \"anyNotification\": {\n    \"gitBlob\": \"9857f366bca14db2a83aaa916d9be08592e23a98\",\n    \"bytes\": 5823,\n    \"sha256\": \"8bcb76cceff692284008943412304134b3deb3dc75837b5c9b11b0c94c982846\"\n  },\n  \"anyStdout\": {\n    \"gitBlob\": \"9e5a7fc81453cca985f7b7861cc4c4135f17664d\",\n    \"bytes\": 5009,\n    \"sha256\": \"b7ce010fa3ebdd91e4a7c0792ed1470aea0e304eb8371a2fbde29784d04e7eea\"\n  },\n  \"anyLog\": {\n    \"gitBlob\": \"af484fb1777e5a55bcb4ec1a8666e5f94f3c39a7\",\n    \"bytes\": 4976395,\n    \"sha256\": \"c1259e05878b68ebaf97966e4f7afb113930aa8da8bca987cba313557894e5d7\"\n  },\n  \"anySourceAudit\": null,\n  \"anyQualification\": null,\n  \"packet\": {\n    \"gitBlob\": \"bfe9b60edd9a0e97d907f3ec721b248318488b07\",\n    \"bytes\": 2090781,\n    \"sha256\": \"06bf6643b6ed449cf3c92b71f907803a5abb8ca7d583b5d4a401ef11bb8d2d7a\"\n  },\n  \"go_action\": {\n    \"gitBlob\": \"8b3897e215ed57ab303b040a786bc3945c80b505\",\n    \"bytes\": 42515,\n    \"sha256\": \"7e264948cdf181f50560cbb21c95b2c526611923ea2e11d859a60f0962e786ec\"\n  },\n  \"previousSummary\": {\n    \"gitBlob\": \"4f4fcd6ebc0ada17e7b63f60a9b2b3224c17d912\",\n    \"bytes\": 23429,\n    \"sha256\": \"7e13b3e0151f0fb0ad195f0edbc2689151c1cb9076cead44d977b9b0b7c18693\"\n  }\n};\nconst SDK_COMPATIBILITY_PIN={\"gitBlob\":\"94622ca7e2ab9890180b110ab942e35cfda16f37\",\"bytes\":24154,\"sha256\":\"74dddefee70dd1765c90d9683ec869153971906402824beed1f7ca661b1f4de4\"};\n",
+      "occurrences": 1,
+      "beforeSHA256": "8993ed12804360d3fb72f0179124146f487740295b567e94a582e4330083a65e",
+      "afterSHA256": "a2fd0864b56505da276f601bf044668466fffe2bc6691061ef6cfcb8188e88c4"
+    },
+    {
+      "label": "derive callback gets pinned compatibility source",
+      "before": "function derive(inputs,H,INPUTS,split,canonical) {",
+      "after": "function derive(inputs,H,INPUTS,split,canonical,sdkCompatibilitySource) {",
+      "occurrences": 1,
+      "beforeSHA256": "a2fd0864b56505da276f601bf044668466fffe2bc6691061ef6cfcb8188e88c4",
+      "afterSHA256": "e6090388c138e9b9a6ee4f28beac975ac523d9d00a9b7d780793c8f65106d07d"
+    },
+    {
+      "label": "whole pin guard retains pending refusal",
+      "before": "for(const [k,v] of Object.entries(INPUTS))need(typeof inputs[k]===\"string\"&&H.utf8(inputs[k]).length===v.bytes&&H.sha256(inputs[k])===v.sha256&&H.gitBlobSHA(inputs[k])===v.gitBlob,\"whole pin \"+k);",
+      "after": " for(const [k,v] of Object.entries(INPUTS))need(v&&typeof inputs[k]===\"string\"&&Number.isSafeInteger(v.bytes)&&v.bytes<=8388608&&H.utf8(inputs[k]).length===v.bytes&&H.sha256(inputs[k])===v.sha256&&H.gitBlobSHA(inputs[k])===v.gitBlob,\"whole current pin \"+k);\n need(typeof sdkCompatibilitySource===\"string\"&&H.utf8(sdkCompatibilitySource).length===SDK_COMPATIBILITY_PIN.bytes&&H.sha256(sdkCompatibilitySource)===SDK_COMPATIBILITY_PIN.sha256&&H.gitBlobSHA(sdkCompatibilitySource)===SDK_COMPATIBILITY_PIN.gitBlob,\"complete fixed SDK compatibility source\");\n const sdkInputNames=[\"currentLog\",\"currentPrimary\",\"currentTerminal\",\"currentNotification\",\"currentStdout\",\"currentQualification\",\"currentSourceAudit\",\"currentMap\",\"retainedLog\",\"retainedPrimary\",\"retainedTerminal\",\"retainedNotification\",\"retainedStdout\",\"retainedQualification\",\"retainedSourceAudit\",\"retainedMap\"];\n const sdkBuilt=eval(sdkCompatibilitySource)(Object.fromEntries(sdkInputNames.map(k=>[k,inputs[k]])),H);\n const sdkPrimary=JSON.parse(inputs.currentPrimary),sdkQualification=JSON.parse(inputs.currentQualification);",
+      "occurrences": 1,
+      "beforeSHA256": "e6090388c138e9b9a6ee4f28beac975ac523d9d00a9b7d780793c8f65106d07d",
+      "afterSHA256": "8fcdab153ba3e4fffdca3f1e871076ae0f1bcf6e940e40358aef408d31b463cf"
+    },
+    {
+      "label": "current genuine ANY one-query envelope and independent SDK authority",
+      "before": " const packet=JSON.parse(inputs.packet),primary=JSON.parse(inputs.primary),terminal=JSON.parse(inputs.terminal),original=JSON.parse(inputs.notification),out=JSON.parse(inputs.stdout);\n const ROOT=\"/var/lib/pinkha-w1-structural-native56-20261129-metadata1\",ANY=ROOT+\"/candidate\",VIEW=ANY+\"/.runtime-artifacts/sdk-source\",SDK=packet.sdkRoot,MOD=packet.moduleCache,GO=packet.goRoot;\n [ROOT,ANY,VIEW,SDK,MOD,GO].forEach(absolute);\n need(packet.schema===\"pinkha-native56-offline-missing-target-metadata-inputs-v1\"&&packet.selection.parentCount===24&&packet.selection.childCount===32&&packet.selection.eventCount===56&&packet.selection.allMandatory===true&&packet.selection.oldTestsSelected===0,\"source/selection\");\n const job=original.job;\n need(original.ok===true&&job.id===\"job_b28f61b6bc97\"&&job.type===\"job_result\"&&job.tool===\"exec\"&&job.source===\"exec@host_299cf75f6b338ecd\"&&job.host===\"host_299cf75f6b338ecd\"&&job.status===\"succeeded\"&&job.exit_code===0&&job.error===null&&job.output_truncated===false&&job.timeout_s===180&&job.duration_s>=0&&job.duration_s<=180&&job.output===inputs.stdout,\"original successful metadata envelope\");\n need(out.status===\"PASS_GO_DEPENDENCY_METADATA_ONLY\"&&out.terminalReceiptQualified===true&&out.testMethodsExecuted===0&&out.dependencyPackageCount===943&&out.errors.length===0&&out.output===ROOT,\"metadata-only final stdout\");\n for(const k of [\"controlInputAuditQualified\",\"dependencyDescriptionsQualified\",\"externalInputAuditQualified\",\"originalInputAuditQualified\",\"readonlyModuleViewQualified\",\"stagedInputAuditQualified\"])need(out[k]===true,\"final flag \"+k);\n for(const [k,v]of[[\"primary\",out.primary],[\"terminal\",out.terminalCandidate]])need(v.bytes===INPUTS[k].bytes&&v.sha256===INPUTS[k].sha256,\"qualified final artifact \"+k);\n need(primary.status===\"PROVISIONAL_NO_ACCEPTANCE\"&&primary.terminalReceiptQualified===false&&primary.computedOutcome===\"PASS_GO_DEPENDENCY_METADATA_ONLY\"&&primary.testMethodsExecuted===0&&primary.errors.length===0&&terminal.status===\"QUALIFICATION_CANDIDATE_NO_STANDALONE_ACCEPTANCE\"&&terminal.terminalReceiptQualified===false&&terminal.commandsNormallyClosed===true&&terminal.primary.bytes===INPUTS.primary.bytes&&terminal.primary.sha256===INPUTS.primary.sha256,\"provisional primary/terminal with original final qualification\");\n for(const x of [out,primary,terminal])need(x.sourcePacketSHA256===INPUTS.packet.sha256,\"same source packet\");\n need(primary.commands.length===3&&out.commands.length===3,\"three commands\");\n primary.commands.forEach((c,i)=>need(c.exitCode===0&&c.processGroupAbsent===true&&!c.forcedCleanup&&c.signals.length===0&&c.cleanupErrors.length===0&&c.stopReason===null&&c.logSHA256===out.commands[i].logSHA256,\"normal original command \"+i));\n",
+      "after": " const packet=JSON.parse(inputs.packet),primary=JSON.parse(inputs.anyPrimary),terminal=JSON.parse(inputs.anyTerminal),original=JSON.parse(inputs.anyNotification),out=JSON.parse(inputs.anyStdout),anyQualification=JSON.parse(inputs.anyQualification);\n const ROOT=\"/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1\",ANY=ROOT+\"/candidate\",VIEW=ANY+\"/.runtime-artifacts/sdk-source\",SDK=packet.sdkRoot,MOD=packet.moduleCache,GO=packet.goRoot;\n const SDK_ROOT=\"/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1\",RETAINED_ROOT=\"/var/lib/pinkha-w1-structural-native56-20261129-metadata1\";\n [ROOT,ANY,VIEW,SDK,MOD,GO].forEach(absolute);\n need(packet.schema===\"pinkha-native56-current1742-any904-metadata-inputs-v1\"&&packet.selection.parentCount===24&&packet.selection.childCount===32&&packet.selection.eventCount===56&&packet.selection.allMandatory===true&&packet.selection.oldTestsSelected===0,\"current source/unchanged selection\");\n const job=original.job;\n need(original.ok===true&&job.id===\"job_14231d286207\"&&job.type===\"job_result\"&&job.tool===\"exec\"&&job.source===\"exec@host_299cf75f6b338ecd\"&&job.host===\"host_299cf75f6b338ecd\"&&job.status===\"succeeded\"&&job.exit_code===0&&job.error===null&&job.output_truncated===false&&job.timeout_s===180&&job.duration_s>=0&&job.duration_s<=180&&job.output===inputs.anyStdout,\"original successful ANY metadata envelope\");\n need(out.status===\"PASS_GO_DEPENDENCY_METADATA_ONLY\"&&out.terminalReceiptQualified===true&&out.testMethodsExecuted===0&&out.dependencyPackageCount===936&&out.errors.length===0&&out.output===ROOT,\"metadata-only final ANY stdout\");\n for(const k of [\"controlInputAuditQualified\",\"dependencyDescriptionsQualified\",\"externalInputAuditQualified\",\"originalInputAuditQualified\",\"readonlyModuleViewQualified\",\"stagedInputAuditQualified\"])need(out[k]===true&&primary[k]===true,\"final current ANY flag \"+k);\n for(const [k,v]of[[\"anyPrimary\",out.primary],[\"anyTerminal\",out.terminalCandidate]])need(v.bytes===INPUTS[k].bytes&&v.sha256===INPUTS[k].sha256,\"qualified final artifact \"+k);\n need(primary.status===\"PROVISIONAL_NO_ACCEPTANCE\"&&primary.terminalReceiptQualified===false&&primary.computedOutcome===\"PASS_GO_DEPENDENCY_METADATA_ONLY\"&&primary.testMethodsExecuted===0&&primary.errors.length===0&&terminal.status===\"QUALIFICATION_CANDIDATE_NO_STANDALONE_ACCEPTANCE\"&&terminal.terminalReceiptQualified===false&&terminal.commandsNormallyClosed===true&&terminal.primary.bytes===INPUTS.anyPrimary.bytes&&terminal.primary.sha256===INPUTS.anyPrimary.sha256,\"provisional ANY primary/terminal with original final qualification\");\n for(const x of [out,primary,terminal])need(x.sourcePacketSHA256===INPUTS.packet.sha256,\"same current ANY packet\");\n need(primary.commands.length===1&&out.commands.length===1,\"one ANY query command\");\n primary.commands.forEach((c,i)=>need(c.exitCode===0&&c.processGroupAbsent===true&&!c.forcedCleanup&&c.signals.length===0&&c.cleanupErrors.length===0&&c.stopReason===null&&c.logSHA256===out.commands[i].logSHA256,\"normal original ANY command \"+i));\n need(primary.SDKFilesCopied===0&&primary.SDKReusedSourceFiles===838&&primary.retainedSDKMetadataLogsRead===0,\"exact already-qualified SDK reuse, no SDK query or copy replay\");\n need(packet.sdkOriginalQualification.gitBlob===INPUTS.currentQualification.gitBlob&&packet.sdkOriginalQualification.bytes===INPUTS.currentQualification.bytes&&packet.sdkOriginalQualification.sha256===INPUTS.currentQualification.sha256,\"packet binds genuine current SDK qualification\");\n need(primary.sourceInputBefore.bytes===INPUTS.anySourceAudit.bytes&&primary.sourceInputBefore.sha256===INPUTS.anySourceAudit.sha256,\"whole current ANY source audit\");\n const actualMetadataJobs={SDK:sdkBuilt.proof.currentAuthority.jobID,ANY:job.id};\n const metadataRootQualifications={SDK:pin(\"currentQualification\"),ANY:pin(\"anyQualification\")};\n const sourceAuditPins={SDK:pin(\"currentSourceAudit\"),ANY:pin(\"anySourceAudit\")};\n",
+      "occurrences": 1,
+      "beforeSHA256": "8fcdab153ba3e4fffdca3f1e871076ae0f1bcf6e940e40358aef408d31b463cf",
+      "afterSHA256": "cf7c4b064d99303e5d3020f18c548cde7301804109974f725cf8a72651eb1b85"
+    },
+    {
+      "label": "current whole source map counts",
+      "before": "need(Object.keys(maps.SDK.files).length===827&&Object.keys(maps.combined.files).length===1724&&packet.sourceComposition.stageMode===384,\"exact stage/source maps\");",
+      "after": "need(Object.keys(maps.SDK.files).length===838&&Object.keys(maps.combined.files).length===1742&&packet.sourceComposition.stageMode===384,\"exact current 838+904 stage/source maps\");",
+      "occurrences": 1,
+      "beforeSHA256": "cf7c4b064d99303e5d3020f18c548cde7301804109974f725cf8a72651eb1b85",
+      "afterSHA256": "694b77c07129d97e98d7f53c63965ac28569c96b45a757b8797c9d0d4784bb98"
+    },
+    {
+      "label": "SDK index comes from explicit current/retained proof",
+      "before": "const logs={},indices={SDK:Object.create(null),ANY:Object.create(null)};",
+      "after": "const logs={},indices={SDK:sdkBuilt.index,ANY:Object.create(null)};",
+      "occurrences": 1,
+      "beforeSHA256": "694b77c07129d97e98d7f53c63965ac28569c96b45a757b8797c9d0d4784bb98",
+      "afterSHA256": "742c24fe002511f334a86ab9fbc2a6c254817262343c2526db43c7984ec3d694"
+    },
+    {
+      "label": "fresh ANY records only and exact raw log join",
+      "before": " for(const p of packet.retainedMetadata.logs){need(eq(pin(p.label),{gitBlob:p.gitBlob,bytes:p.bytes,sha256:p.sha256}),\"retained raw authority\");for(const r of readLog(p.label,p.expectedRecords))indices.SDK[r.value.ImportPath]=r;}\n need(Object.keys(indices.SDK).length===596,\"retained596\");\n const retained=Object.assign(Object.create(null),indices.SDK),fresh=[...readLog(\"sdk_tests\",6),...readLog(\"sdk_space\",1)];\n for(const r of fresh)indices.SDK[r.value.ImportPath]=r;\n for(const r of readLog(\"any\",936))indices.ANY[r.value.ImportPath]=r;\n need(Object.keys(indices.SDK).length===596,\"seven exact replacements\");\n for(const [k,q,c,n]of[[\"sdk_tests\",\"sdk-tests\",\"SDK\",6],[\"sdk_space\",\"sdk-space\",\"SDK\",1],[\"any\",\"any-tests\",\"ANY\",936]]){const r=primary.dependencySummary.rawLogs.find(x=>x.query===q);need(r&&r.moduleContext===c&&r.packageRecords===n&&r.bytes===INPUTS[k].bytes&&r.sha256===INPUTS[k].sha256&&r.path===ROOT+\"/commands/go-list-\"+q+\"/original.log\",\"original raw log join \"+k);}\n",
+      "after": " for(const r of readLog(\"anyLog\",936))indices.ANY[r.value.ImportPath]=r;\n need(Object.keys(indices.SDK).length===594,\"592 fresh SDK records plus only two compatible retained CRDT variants\");\n const declaredLog=primary.dependencySummary.rawLogs.filter(x=>x.query===\"any-tests\");\n need(declaredLog.length===1&&declaredLog[0].moduleContext===\"ANY\"&&declaredLog[0].packageRecords===936&&declaredLog[0].bytes===INPUTS.anyLog.bytes&&declaredLog[0].sha256===INPUTS.anyLog.sha256&&declaredLog[0].path===ROOT+\"/commands/go-list-any-tests/original.log\",\"current ANY raw log and original query join\");\n",
+      "occurrences": 1,
+      "beforeSHA256": "742c24fe002511f334a86ab9fbc2a6c254817262343c2526db43c7984ec3d694",
+      "afterSHA256": "6093aec3008a6b7858a5c8ae883345f7f0d1b91fd60b267287a28a74bce19e2b"
+    },
+    {
+      "label": "only explicit observed historical/current root translations",
+      "before": " for(const old of packet.retainedMetadata.oldRoots){need(old.endsWith(\"/candidate\"),\"old source suffix\");add(old,SDK,\"sdk\");add(old.slice(0,-10)+\"/module-cache-view\",MOD,\"module\");}",
+      "after": " add(RETAINED_ROOT+\"/candidate/.runtime-artifacts/sdk-source\",SDK,\"sdk\");add(RETAINED_ROOT+\"/module-cache-view\",MOD,\"module\");add(SDK_ROOT+\"/module-cache-view\",MOD,\"module\");",
+      "occurrences": 1,
+      "beforeSHA256": "6093aec3008a6b7858a5c8ae883345f7f0d1b91fd60b267287a28a74bce19e2b",
+      "afterSHA256": "71b93dd711e746c3950c1315378ef7589191f35edb7a76f8e7b4759ca60c564f"
+    },
+    {
+      "label": "same four selectors with separate current module-context graphs",
+      "before": " const targets=packet.targetPackages.filter(x=>x.testMetadata);\n need(targets.length===4&&targets.filter(x=>x.module===\"SDK\").length===2&&targets.filter(x=>x.module===\"ANY\").length===2,\"four commands\");\n const walks={SDK:walk(\"SDK\",fresh.map(x=>x.value.ImportPath)),ANY:walk(\"ANY\",targets.filter(t=>t.module===\"ANY\").flatMap(t=>[t.importPath,t.importPath+\".test\"]))};\n for(const c of [\"SDK\",\"ANY\"]){const s=primary.dependencySummary.contexts[c],w=walks[c];need(w.ids.length===s.reachablePackageCount&&w.edges===s.dependencyEdges&&eq(w.ids.filter(id=>(indices[c][id].value.CgoFiles||[]).length),s.packagesWithCgo),\"original graph/count/Cgo \"+c);}\n need(eq(walks.ANY.ids,Object.keys(indices.ANY).sort()),\"complete ANY graph\");\n const reused=walks.SDK.ids.filter(id=>!fresh.some(r=>r.value.ImportPath===id)).map(id=>({importPath:id,canonicalDescriptionSHA256:retained[id].canonicalDescriptionSHA256}));\n need(reused.length===585&&eq(reused,primary.dependencySummary.contexts.SDK.reusedDescriptions),\"all585 canonical description joins\");\n const commands=targets.map(t=>{const w=walk(t.module,[t.importPath,t.importPath+\".test\"]);return{moduleContext:t.module,target:t.importPath,relativePackage:\"./\"+t.relative,selectedParents:[...t.selectedParents],selectedChildren:[...t.selectedChildren],exactAdmittedPackageIdentities:w.ids,metadataDependencyEdges:w.edges,selectedEvents:t.selectedParents.length+t.selectedChildren.length};});\n need(commands.reduce((n,c)=>n+c.selectedParents.length,0)===24&&commands.reduce((n,c)=>n+c.selectedChildren.length,0)===32,\"unchanged24+32\");\n",
+      "after": " const previous=JSON.parse(inputs.previousSummary);\n need(eq(packet.selection,previous.selection),\"complete unchanged historical 24-parent/32-child selection packet\");\n const targetSpecs=[[\"SDK\",\"internal/object\"],[\"SDK\",\"internal/crdt\"],[\"ANY\",\"internal/editor\"],[\"ANY\",\"internal/pinkha/migrationnative\"]];\n const targets=targetSpecs.map(([module,relative])=>{const importPath=(module===\"SDK\"?\"github.com/anyproto/any-sync-sdk/\":\"github.com/anyproto/any/\")+relative,cs=packet.selection.cohorts.filter(c=>c.module===module&&c.package===importPath);need(cs.length>0,\"exact selected cohorts\");return{module,relative,importPath,testMetadata:true,selectedParents:cs.flatMap(c=>c.parents),selectedChildren:cs.flatMap(c=>c.children)};});\n const walks={SDK:walk(\"SDK\",targets.filter(t=>t.module===\"SDK\").flatMap(t=>[t.importPath,t.importPath+\".test\"])),ANY:walk(\"ANY\",targets.filter(t=>t.module===\"ANY\").flatMap(t=>[t.importPath,t.importPath+\".test\"]))};\n need(eq(walks.SDK,sdkBuilt.nativeWalk),\"complete independently-qualified current SDK native graph\");\n const s=primary.dependencySummary.contexts.ANY,w=walks.ANY;\n need(w.ids.length===s.reachablePackageCount&&w.edges===s.dependencyEdges&&eq(w.ids.filter(id=>(indices.ANY[id].value.CgoFiles||[]).length),s.packagesWithCgo),\"original current ANY graph/count/Cgo\");\n need(eq(walks.ANY.ids,Object.keys(indices.ANY).sort()),\"complete current ANY graph\");\n const commands=targets.map(t=>{const w=walk(t.module,[t.importPath,t.importPath+\".test\"]);return{moduleContext:t.module,target:t.importPath,relativePackage:\"./\"+t.relative,selectedParents:[...t.selectedParents],selectedChildren:[...t.selectedChildren],exactAdmittedPackageIdentities:w.ids,metadataDependencyEdges:w.edges,selectedEvents:t.selectedParents.length+t.selectedChildren.length};});\n need(commands.reduce((n,c)=>n+c.selectedParents.length,0)===24&&commands.reduce((n,c)=>n+c.selectedChildren.length,0)===32,\"unchanged24+32\");\n",
+      "occurrences": 1,
+      "beforeSHA256": "71b93dd711e746c3950c1315378ef7589191f35edb7a76f8e7b4759ca60c564f",
+      "afterSHA256": "fa9dd8c011539106674aec2205fc3e12e6489dcb8a24b997c2ca922e6dcc8d4f"
+    },
+    {
+      "label": "historical generated main paths are provenance only",
+      "before": "    if(generated){if(field===\"GoFiles\"){need(values.length===1&&values[0].startsWith(ROOT+\"/cache/\")&&/^[0-9a-f]{2}\\/[0-9a-f]{64}-d$/.test(values[0].slice((ROOT+\"/cache/\").length)),\"metadata generated cache path only\");generatedNames.push(...values);}else need(values.length===0,\"closed generated source fields\");}",
+      "after": "    if(generated){if(field===\"GoFiles\"){const cacheRoot=entry.origin===\"retainedLog\"?RETAINED_ROOT:context===\"SDK\"?SDK_ROOT:ROOT;need(values.length===1&&values[0].startsWith(cacheRoot+\"/cache/\")&&/^[0-9a-f]{2}\\/[0-9a-f]{64}-d$/.test(values[0].slice((cacheRoot+\"/cache/\").length)),\"metadata generated cache path only, never a cache read\");generatedNames.push(...values);}else need(values.length===0,\"closed generated source fields\");}",
+      "occurrences": 1,
+      "beforeSHA256": "fa9dd8c011539106674aec2205fc3e12e6489dcb8a24b997c2ca922e6dcc8d4f",
+      "afterSHA256": "af718c1b21f6a9869fdde6878af1b5df7aa366717779c6004072c268f34aa50f"
+    },
+    {
+      "label": "module count is checked in its own actual context",
+      "before": "need(modules.length===primary.dependencySummary.contexts[context].reachableModules.length,\"module count\");",
+      "after": "need(modules.length===(context===\"SDK\"?sdkPrimary.dependencySummary.reachableModules:primary.dependencySummary.contexts.ANY.reachableModules).length,\"separate actual module count\");",
+      "occurrences": 1,
+      "beforeSHA256": "af718c1b21f6a9869fdde6878af1b5df7aa366717779c6004072c268f34aa50f",
+      "afterSHA256": "2908ea85a83a3fd623ccfa10188fe1d8a6261e609fcd2b4fcc72169a01067710"
+    },
+    {
+      "label": "current model original job is per context",
+      "before": "actualMetadataJob:job.id,wholeInputPins:INPUTS",
+      "after": "actualMetadataJob:actualMetadataJobs[context],wholeInputPins:INPUTS",
+      "occurrences": 1,
+      "beforeSHA256": "2908ea85a83a3fd623ccfa10188fe1d8a6261e609fcd2b4fcc72169a01067710",
+      "afterSHA256": "532e36eed708ad11be819a37c4fae5d1f7065e566f020d3cc7788fa0d369916b"
+    },
+    {
+      "label": "current model initial schema",
+      "before": "schema:\"pinkha-native56-separated-compiler-input-model-v1\"",
+      "after": "schema:\"pinkha-native56-current1742-separated-compiler-input-model-v1\"",
+      "occurrences": 1,
+      "beforeSHA256": "532e36eed708ad11be819a37c4fae5d1f7065e566f020d3cc7788fa0d369916b",
+      "afterSHA256": "7e4e920beb7c4719cbc3c86ee16f5a2be46e4571fe1b4cdba3ce926324f659c9"
+    },
+    {
+      "label": "summary distinguishes both original jobs and retained variants",
+      "before": " return{models,summary:{schema:\"pinkha-native56-separated-model-derivation-v1\",status:\"PURE_DATA_RECONSTRUCTION_NOT_RUNTIME_ACCEPTANCE\",inputPins:INPUTS,completeRetainedSDKCanonicalJoins:585,originalFreshMetadataRecords:943,contexts:Object.fromEntries([\"SDK\",\"ANY\"].map(c=>[c,{packages:models[c].packageCount,modules:models[c].moduleCount,sourceFiles:models[c].sourceFiles.length,ignoredAnalyzerFiles:models[c].ignoredAnalyzerFiles.length,generatedTestMains:models[c].packages.filter(x=>x.generatedTestMain).length,metadataOnlyBuiltins:models[c].packages.filter(x=>x.metadataOnlyBuiltin).map(x=>x.id),cgoPackages:models[c].packages.filter(x=>x.files.CgoFiles.length).map(x=>x.id),byRole:Object.fromEntries([\"sdk\",\"any\",\"module\",\"goroot\"].map(r=>[r,models[c].sourceFiles.filter(x=>x.role===r).length]))}])),perCommand:commands.map(x=>({moduleContext:x.moduleContext,target:x.target,packageIdentities:x.exactAdmittedPackageIdentities.length,selectedEvents:x.selectedEvents})),combinedUniqueDirectSourceFiles:all.size,moduleContextDifferences:differences,selection:packet.selection,noContextSubstitution:true,noHostOrCompilerOperation:true,noSourceOrResourcePolicyMutation:true,testsExecuted:0}};",
+      "after": " return{models,metadataAuthority:{schema:\"pinkha-native56-current1742-two-context-metadata-authority-v1\",status:\"PURE_QUALIFIED_DESCRIPTION_COMPOSITION_NOT_RUNTIME_ADMISSION\",originalJobs:actualMetadataJobs,originalRootQualifications:metadataRootQualifications,sourceAudits:sourceAuditPins,retainedCRDTCompatibility:{source:SDK_COMPATIBILITY_PIN,proof:sdkBuilt.proof},sourceMaps:models.SDK.sourceMaps,recordCounts:{currentSDK:592,currentANY:936,retainedCRDTVariants:2,nativeSDK:592},noQueryReplay:true,testEvents:0},summary:{schema:\"pinkha-native56-current1742-separated-model-derivation-v1\",status:\"PURE_DATA_RECONSTRUCTION_NOT_RUNTIME_ACCEPTANCE\",inputPins:INPUTS,completeRetainedCRDTVariants:2,originalFreshMetadataRecords:1528,metadataOriginalJobs:actualMetadataJobs,contexts:Object.fromEntries([\"SDK\",\"ANY\"].map(c=>[c,{packages:models[c].packageCount,modules:models[c].moduleCount,sourceFiles:models[c].sourceFiles.length,ignoredAnalyzerFiles:models[c].ignoredAnalyzerFiles.length,generatedTestMains:models[c].packages.filter(x=>x.generatedTestMain).length,metadataOnlyBuiltins:models[c].packages.filter(x=>x.metadataOnlyBuiltin).map(x=>x.id),cgoPackages:models[c].packages.filter(x=>x.files.CgoFiles.length).map(x=>x.id),byRole:Object.fromEntries([\"sdk\",\"any\",\"module\",\"goroot\"].map(r=>[r,models[c].sourceFiles.filter(x=>x.role===r).length]))}])),perCommand:commands.map(x=>({moduleContext:x.moduleContext,target:x.target,packageIdentities:x.exactAdmittedPackageIdentities.length,selectedEvents:x.selectedEvents})),combinedUniqueDirectSourceFiles:all.size,moduleContextDifferences:differences,selection:packet.selection,noContextSubstitution:true,noHostOrCompilerOperation:true,noSourceOrResourcePolicyMutation:true,testsExecuted:0}};",
+      "occurrences": 1,
+      "beforeSHA256": "7e4e920beb7c4719cbc3c86ee16f5a2be46e4571fe1b4cdba3ce926324f659c9",
+      "afterSHA256": "426e7bb4af182dc9efffc6501294e6414ca2b769e0fb5c7d0a37c853291f3fdc"
+    },
+    {
+      "label": "pass exact compatibility source to derive",
+      "before": "return derive(inputs,H,INPUTS,split,canonical);",
+      "after": "return derive(inputs,H,INPUTS,split,canonical,sdkCompatibilitySource);",
+      "occurrences": 1,
+      "beforeSHA256": "426e7bb4af182dc9efffc6501294e6414ca2b769e0fb5c7d0a37c853291f3fdc",
+      "afterSHA256": "1dbddc6f2c07c1a8d3b746d82251ad259876c22c3a9d6d13d3d87cfeeddc3eab"
+    },
+    {
+      "label": "exact actual current ANY904 packet schema",
+      "before": "packet.schema===\"pinkha-native56-current1742-any904-metadata-inputs-v1\"",
+      "after": "packet.schema===\"pinkha-current1742-any904-offline-metadata-inputs-v1\"",
+      "occurrences": 1,
+      "beforeSHA256": "1dbddc6f2c07c1a8d3b746d82251ad259876c22c3a9d6d13d3d87cfeeddc3eab",
+      "afterSHA256": "b689de8533526700e629a46fc0065718efdec19a851f0b91d827230ae74d5ef3"
+    },
+    {
+      "label": "all genuine current ANY audit and final qualification pins",
+      "before": "const INPUTS={\n  \"currentLog\": {\n    \"gitBlob\": \"7560da4c2d25d5b8bbe1e00c66bfed1ecf4fce1e\",\n    \"bytes\": 2228032,\n    \"sha256\": \"14922c260a1271a15b8331e9b6bc3d5a0d040b04d00179b7dffeb4174bc8f89e\"\n  },\n  \"currentPrimary\": {\n    \"gitBlob\": \"68ca66b48d877bb592973784ad076eb60b3d9bee\",\n    \"bytes\": 99032,\n    \"sha256\": \"b96c32a4c62b6f37adedf471278f0c79f167abb3f1f7c7844522dd5ce6dc2759\"\n  },\n  \"currentTerminal\": {\n    \"gitBlob\": \"9946304898b3ccdba0e8f52584ee22fee0e62cec\",\n    \"bytes\": 1146,\n    \"sha256\": \"cec0c087723dc72b3714710f1000bf556bf5e8d626a4946ec9007febc1d900b4\"\n  },\n  \"currentNotification\": {\n    \"gitBlob\": \"7dfd7499e7312b04b7f3e126633a77e1556b92d0\",\n    \"bytes\": 4747,\n    \"sha256\": \"6ce4542faa133536dc676ed441782dc4c93177b1df70aafca2c200f32248dfac\"\n  },\n  \"currentStdout\": {\n    \"gitBlob\": \"e229849b3b2b34793bc3b7a4a2cf2a9653ed272b\",\n    \"bytes\": 3994,\n    \"sha256\": \"baea3e19f25e0c98ef41d6d3b7588515635e1307a566f6a889da253a7989366b\"\n  },\n  \"currentQualification\": {\n    \"gitBlob\": \"8b8b590421f7d7d4b91985e595aee6eb53152fb7\",\n    \"bytes\": 15376,\n    \"sha256\": \"a27f0ef848d93fb60744accfc2eb4870698ec436309af7a2563090d4da36d84b\"\n  },\n  \"currentSourceAudit\": {\n    \"gitBlob\": \"694321dadb644154d3998573b4cbdb1bf6de71d5\",\n    \"bytes\": 739697,\n    \"sha256\": \"b5e951e341fd6891988492d05ad831294c39420522100345500fb9e76b7123d8\"\n  },\n  \"currentMap\": {\n    \"gitBlob\": \"c8ef22cd5cb1774a1ae4e7ffdcd933381afb3e95\",\n    \"bytes\": 166640,\n    \"sha256\": \"9f3915e3d8d8c48dba82d518883126b5ecbdca6200ab0622ae10f8fcfa40442f\"\n  },\n  \"retainedLog\": {\n    \"gitBlob\": \"95334335d34d33dfc136b9119e542b15f2ca90e4\",\n    \"bytes\": 110238,\n    \"sha256\": \"ddef21ec43d541f7c922bfc807e307ce29add40252a79d02a976ec1c6b9954cd\"\n  },\n  \"retainedPrimary\": {\n    \"gitBlob\": \"24251b49f4fd94904528c55b744c339662fd7512\",\n    \"bytes\": 337853,\n    \"sha256\": \"7ba07b49471996166bec69e52e388620b57baa7d42c1294de6ed72d28a5a47d3\"\n  },\n  \"retainedTerminal\": {\n    \"gitBlob\": \"5d088fa1956659fa5c684cbcd7cf1d2cc6518ede\",\n    \"bytes\": 1152,\n    \"sha256\": \"1abc6fada67eb732bf4ce8bba49c922a283ffd80304e9de74134a5351eb4c38c\"\n  },\n  \"retainedNotification\": {\n    \"gitBlob\": \"2611386e30af7a3d74074dfe04ea7b3f4956e372\",\n    \"bytes\": 12030,\n    \"sha256\": \"f414a6b95edbdd69896d7a4b26fde7ad5d3d6864b56494dd63b81bef66e14943\"\n  },\n  \"retainedStdout\": {\n    \"gitBlob\": \"010d9aa645a3981034a42579de36aac145b9ee53\",\n    \"bytes\": 10800,\n    \"sha256\": \"5c94984e7b3f2d8755abac8ef1e7074b617b2738b6fb26db04d812055596e780\"\n  },\n  \"retainedQualification\": {\n    \"gitBlob\": \"d2dd2848d5fdbb835bac7bfca182eb35f7fdcd7d\",\n    \"bytes\": 340750,\n    \"sha256\": \"f33cb4a65f69a7c69dde615df5c11c75c092cd3c25d146c29df4b62a2c5da81b\"\n  },\n  \"retainedSourceAudit\": {\n    \"gitBlob\": \"c1e871276b28fa9e915e9eedba1a5bb27e85e190\",\n    \"bytes\": 1596592,\n    \"sha256\": \"d2140d21dfd4621d688264912888dd7c955f6422868c22b0adde272c21c75b22\"\n  },\n  \"retainedMap\": {\n    \"gitBlob\": \"99c640567edea4134e0bea3eae2460353eb1e9b1\",\n    \"bytes\": 164235,\n    \"sha256\": \"beaab7a0f5f97d1dbcb3e0cbb526663ffc652c4df22fb0a8ac18c12773963425\"\n  },\n  \"anyPrimary\": {\n    \"gitBlob\": \"3ae362877cb95f1ba19322ea5936610939625afa\",\n    \"bytes\": 145446,\n    \"sha256\": \"12b29386abdf079cae022a2bd4add88faecee3eaecf3079344cc5d0231e066ba\"\n  },\n  \"anyTerminal\": {\n    \"gitBlob\": \"0bdb9a56972be05517cc790a379504ea8b4500c3\",\n    \"bytes\": 1164,\n    \"sha256\": \"2f07d3e71b07121c898e1de10593efc65db4715ac875532a38129060574ad3ad\"\n  },\n  \"anyNotification\": {\n    \"gitBlob\": \"9857f366bca14db2a83aaa916d9be08592e23a98\",\n    \"bytes\": 5823,\n    \"sha256\": \"8bcb76cceff692284008943412304134b3deb3dc75837b5c9b11b0c94c982846\"\n  },\n  \"anyStdout\": {\n    \"gitBlob\": \"9e5a7fc81453cca985f7b7861cc4c4135f17664d\",\n    \"bytes\": 5009,\n    \"sha256\": \"b7ce010fa3ebdd91e4a7c0792ed1470aea0e304eb8371a2fbde29784d04e7eea\"\n  },\n  \"anyLog\": {\n    \"gitBlob\": \"af484fb1777e5a55bcb4ec1a8666e5f94f3c39a7\",\n    \"bytes\": 4976395,\n    \"sha256\": \"c1259e05878b68ebaf97966e4f7afb113930aa8da8bca987cba313557894e5d7\"\n  },\n  \"anySourceAudit\": null,\n  \"anyQualification\": null,\n  \"packet\": {\n    \"gitBlob\": \"bfe9b60edd9a0e97d907f3ec721b248318488b07\",\n    \"bytes\": 2090781,\n    \"sha256\": \"06bf6643b6ed449cf3c92b71f907803a5abb8ca7d583b5d4a401ef11bb8d2d7a\"\n  },\n  \"go_action\": {\n    \"gitBlob\": \"8b3897e215ed57ab303b040a786bc3945c80b505\",\n    \"bytes\": 42515,\n    \"sha256\": \"7e264948cdf181f50560cbb21c95b2c526611923ea2e11d859a60f0962e786ec\"\n  },\n  \"previousSummary\": {\n    \"gitBlob\": \"4f4fcd6ebc0ada17e7b63f60a9b2b3224c17d912\",\n    \"bytes\": 23429,\n    \"sha256\": \"7e13b3e0151f0fb0ad195f0edbc2689151c1cb9076cead44d977b9b0b7c18693\"\n  }\n};\n",
+      "after": "const INPUTS={\n  \"currentLog\": {\n    \"gitBlob\": \"7560da4c2d25d5b8bbe1e00c66bfed1ecf4fce1e\",\n    \"bytes\": 2228032,\n    \"sha256\": \"14922c260a1271a15b8331e9b6bc3d5a0d040b04d00179b7dffeb4174bc8f89e\"\n  },\n  \"currentPrimary\": {\n    \"gitBlob\": \"68ca66b48d877bb592973784ad076eb60b3d9bee\",\n    \"bytes\": 99032,\n    \"sha256\": \"b96c32a4c62b6f37adedf471278f0c79f167abb3f1f7c7844522dd5ce6dc2759\"\n  },\n  \"currentTerminal\": {\n    \"gitBlob\": \"9946304898b3ccdba0e8f52584ee22fee0e62cec\",\n    \"bytes\": 1146,\n    \"sha256\": \"cec0c087723dc72b3714710f1000bf556bf5e8d626a4946ec9007febc1d900b4\"\n  },\n  \"currentNotification\": {\n    \"gitBlob\": \"7dfd7499e7312b04b7f3e126633a77e1556b92d0\",\n    \"bytes\": 4747,\n    \"sha256\": \"6ce4542faa133536dc676ed441782dc4c93177b1df70aafca2c200f32248dfac\"\n  },\n  \"currentStdout\": {\n    \"gitBlob\": \"e229849b3b2b34793bc3b7a4a2cf2a9653ed272b\",\n    \"bytes\": 3994,\n    \"sha256\": \"baea3e19f25e0c98ef41d6d3b7588515635e1307a566f6a889da253a7989366b\"\n  },\n  \"currentQualification\": {\n    \"gitBlob\": \"8b8b590421f7d7d4b91985e595aee6eb53152fb7\",\n    \"bytes\": 15376,\n    \"sha256\": \"a27f0ef848d93fb60744accfc2eb4870698ec436309af7a2563090d4da36d84b\"\n  },\n  \"currentSourceAudit\": {\n    \"gitBlob\": \"694321dadb644154d3998573b4cbdb1bf6de71d5\",\n    \"bytes\": 739697,\n    \"sha256\": \"b5e951e341fd6891988492d05ad831294c39420522100345500fb9e76b7123d8\"\n  },\n  \"currentMap\": {\n    \"gitBlob\": \"c8ef22cd5cb1774a1ae4e7ffdcd933381afb3e95\",\n    \"bytes\": 166640,\n    \"sha256\": \"9f3915e3d8d8c48dba82d518883126b5ecbdca6200ab0622ae10f8fcfa40442f\"\n  },\n  \"retainedLog\": {\n    \"gitBlob\": \"95334335d34d33dfc136b9119e542b15f2ca90e4\",\n    \"bytes\": 110238,\n    \"sha256\": \"ddef21ec43d541f7c922bfc807e307ce29add40252a79d02a976ec1c6b9954cd\"\n  },\n  \"retainedPrimary\": {\n    \"gitBlob\": \"24251b49f4fd94904528c55b744c339662fd7512\",\n    \"bytes\": 337853,\n    \"sha256\": \"7ba07b49471996166bec69e52e388620b57baa7d42c1294de6ed72d28a5a47d3\"\n  },\n  \"retainedTerminal\": {\n    \"gitBlob\": \"5d088fa1956659fa5c684cbcd7cf1d2cc6518ede\",\n    \"bytes\": 1152,\n    \"sha256\": \"1abc6fada67eb732bf4ce8bba49c922a283ffd80304e9de74134a5351eb4c38c\"\n  },\n  \"retainedNotification\": {\n    \"gitBlob\": \"2611386e30af7a3d74074dfe04ea7b3f4956e372\",\n    \"bytes\": 12030,\n    \"sha256\": \"f414a6b95edbdd69896d7a4b26fde7ad5d3d6864b56494dd63b81bef66e14943\"\n  },\n  \"retainedStdout\": {\n    \"gitBlob\": \"010d9aa645a3981034a42579de36aac145b9ee53\",\n    \"bytes\": 10800,\n    \"sha256\": \"5c94984e7b3f2d8755abac8ef1e7074b617b2738b6fb26db04d812055596e780\"\n  },\n  \"retainedQualification\": {\n    \"gitBlob\": \"d2dd2848d5fdbb835bac7bfca182eb35f7fdcd7d\",\n    \"bytes\": 340750,\n    \"sha256\": \"f33cb4a65f69a7c69dde615df5c11c75c092cd3c25d146c29df4b62a2c5da81b\"\n  },\n  \"retainedSourceAudit\": {\n    \"gitBlob\": \"c1e871276b28fa9e915e9eedba1a5bb27e85e190\",\n    \"bytes\": 1596592,\n    \"sha256\": \"d2140d21dfd4621d688264912888dd7c955f6422868c22b0adde272c21c75b22\"\n  },\n  \"retainedMap\": {\n    \"gitBlob\": \"99c640567edea4134e0bea3eae2460353eb1e9b1\",\n    \"bytes\": 164235,\n    \"sha256\": \"beaab7a0f5f97d1dbcb3e0cbb526663ffc652c4df22fb0a8ac18c12773963425\"\n  },\n  \"anyPrimary\": {\n    \"gitBlob\": \"3ae362877cb95f1ba19322ea5936610939625afa\",\n    \"bytes\": 145446,\n    \"sha256\": \"12b29386abdf079cae022a2bd4add88faecee3eaecf3079344cc5d0231e066ba\"\n  },\n  \"anyTerminal\": {\n    \"gitBlob\": \"0bdb9a56972be05517cc790a379504ea8b4500c3\",\n    \"bytes\": 1164,\n    \"sha256\": \"2f07d3e71b07121c898e1de10593efc65db4715ac875532a38129060574ad3ad\"\n  },\n  \"anyNotification\": {\n    \"gitBlob\": \"9857f366bca14db2a83aaa916d9be08592e23a98\",\n    \"bytes\": 5823,\n    \"sha256\": \"8bcb76cceff692284008943412304134b3deb3dc75837b5c9b11b0c94c982846\"\n  },\n  \"anyStdout\": {\n    \"gitBlob\": \"9e5a7fc81453cca985f7b7861cc4c4135f17664d\",\n    \"bytes\": 5009,\n    \"sha256\": \"b7ce010fa3ebdd91e4a7c0792ed1470aea0e304eb8371a2fbde29784d04e7eea\"\n  },\n  \"anyLog\": {\n    \"gitBlob\": \"af484fb1777e5a55bcb4ec1a8666e5f94f3c39a7\",\n    \"bytes\": 4976395,\n    \"sha256\": \"c1259e05878b68ebaf97966e4f7afb113930aa8da8bca987cba313557894e5d7\"\n  },\n  \"anySourceAudit\": {\n    \"gitBlob\": \"ee982cc561bb9b2c9032e717521c29970563a602\",\n    \"bytes\": 1618725,\n    \"sha256\": \"9e358f223535eb85e3aafe8d2de3df8c7160dcfe2bb080831440bd6fde22c88e\"\n  },\n  \"anyQualification\": {\n    \"gitBlob\": \"63263773c726e86b39597475334423edd329a04a\",\n    \"bytes\": 21600,\n    \"sha256\": \"6d83a5daec427f5e6f851b0a46b7a07f8dd691fbf5853a0d8264f52545397ca3\"\n  },\n  \"packet\": {\n    \"gitBlob\": \"bfe9b60edd9a0e97d907f3ec721b248318488b07\",\n    \"bytes\": 2090781,\n    \"sha256\": \"06bf6643b6ed449cf3c92b71f907803a5abb8ca7d583b5d4a401ef11bb8d2d7a\"\n  },\n  \"go_action\": {\n    \"gitBlob\": \"8b3897e215ed57ab303b040a786bc3945c80b505\",\n    \"bytes\": 42515,\n    \"sha256\": \"7e264948cdf181f50560cbb21c95b2c526611923ea2e11d859a60f0962e786ec\"\n  },\n  \"previousSummary\": {\n    \"gitBlob\": \"4f4fcd6ebc0ada17e7b63f60a9b2b3224c17d912\",\n    \"bytes\": 23429,\n    \"sha256\": \"7e13b3e0151f0fb0ad195f0edbc2689151c1cb9076cead44d977b9b0b7c18693\"\n  }\n};\n",
+      "occurrences": 1,
+      "beforeSHA256": "b689de8533526700e629a46fc0065718efdec19a851f0b91d827230ae74d5ef3",
+      "afterSHA256": "d1aa3eb884a09b3108a6c4bf5e7efb96f062bba5671f24a20c15b2c43b5d33d5"
+    },
+    {
+      "label": "complete current ANY Root qualification and original artifact joins",
+      "before": " const maps={};",
+      "after": " need(anyQualification.schema===\"pinkha-any904-current1742-metadata-root-actual-qualification-v1\"&&anyQualification.status===\"PASS_ONE_CURRENT_ANY904_METADATA_QUERY_NOT_NATIVE_ACCEPTANCE\"&&anyQualification.job.id===job.id&&anyQualification.job.exitCode===0&&anyQualification.job.error===null&&anyQualification.job.outputTruncated===false&&anyQualification.job.providerTimeoutSeconds===180,\"exact current ANY Root qualification\");\n for(const key of [\"currentANY904SourceComposition\",\"current1742CombinedSourceMap\",\"currentANYMainModuleDependencyDescriptions\",\"SDK838ReadOnlySourceReuse\",\"currentTargetTestFileMetadata\",\"oneOwnedMetadataGroupNormallyClosed\",\"originalArtifactsDurablyRetained\"])need(anyQualification.acceptedScopes[key]===true,\"current qualified scope \"+key);\n need(anyQualification.independentDataChecks.records===936&&anyQualification.independentDataChecks.edges===126851&&anyQualification.independentDataChecks.moduleCount===123&&anyQualification.independentDataChecks.metadataQueries===1&&anyQualification.independentDataChecks.testMethodsExecuted===0&&anyQualification.sourceIdentityScope.producerFieldCount===10,\"exact current ANY data and ten-field source scope\");\n for(const[name,path]of[[\"anyPrimary\",\"result.json\"],[\"anyTerminal\",\"terminal-candidate.json\"],[\"anySourceAudit\",\"source-inputs-before.json\"],[\"anyLog\",\"commands/go-list-any-tests/original.log\"]]){\n  const rows=anyQualification.artifacts.filter(r=>r.path===ROOT+\"/\"+path);need(rows.length===1&&rows[0].git===INPUTS[name].gitBlob&&rows[0].bytes===INPUTS[name].bytes&&rows[0].sha256===INPUTS[name].sha256,\"current Root whole artifact \"+name);\n }\n for(const[name,kind]of[[\"anyNotification\",\"notification\"],[\"anyStdout\",\"stdout\"]]){const rows=anyQualification.originalJob.filter(r=>r.name===kind);need(rows.length===1&&rows[0].gitBlob===INPUTS[name].gitBlob&&rows[0].bytes===INPUTS[name].bytes&&rows[0].sha256===INPUTS[name].sha256,\"current Root original \"+name);}\n need(eq(anyQualification.actualQuery.argv,[GO+\"/bin/go\",\"list\",\"-deps\",\"-test\",\"-json\",\"./internal/editor\",\"./internal/pinkha/migrationnative\"])&&anyQualification.actualQuery.cwd===ANY&&anyQualification.actualQuery.SDKMetadataSubstitutedForANYMVS===false&&anyQualification.actualQuery.SDKMetadataQueryReplayed===false&&anyQualification.actualQuery.SDKSourceFilesCopied===0,\"current exact ANY query and context isolation\");\n const maps={};",
+      "occurrences": 1,
+      "beforeSHA256": "d1aa3eb884a09b3108a6c4bf5e7efb96f062bba5671f24a20c15b2c43b5d33d5",
+      "afterSHA256": "c020f67f74ee3161618587024e76d6db312ddf13d5940917a60472ec65c63f82"
+    },
+    {
+      "label": "closed received raw input total remains bounded",
+      "before": "  for(const [k,v] of Object.entries(INPUTS))need(v&&typeof inputs[k]===\"string\"&&Number.isSafeInteger(v.bytes)&&v.bytes<=8388608&&H.utf8(inputs[k]).length===v.bytes&&H.sha256(inputs[k])===v.sha256&&H.gitBlobSHA(inputs[k])===v.gitBlob,\"whole current pin \"+k);",
+      "after": " need(Object.values(INPUTS).every(p=>p&&Number.isSafeInteger(p.bytes)&&p.bytes>=0)&&Object.values(INPUTS).reduce((n,p)=>n+p.bytes,0)<=16777216,\"fixed complete raw input total within16MiB\");\n  for(const [k,v] of Object.entries(INPUTS))need(v&&typeof inputs[k]===\"string\"&&Number.isSafeInteger(v.bytes)&&v.bytes<=8388608&&H.utf8(inputs[k]).length===v.bytes&&H.sha256(inputs[k])===v.sha256&&H.gitBlobSHA(inputs[k])===v.gitBlob,\"whole current pin \"+k);",
+      "occurrences": 1,
+      "beforeSHA256": "c020f67f74ee3161618587024e76d6db312ddf13d5940917a60472ec65c63f82",
+      "afterSHA256": "4be72efb7a4be6dc91d6801dfd83fdf6cc59f223d43368a70d8f8e56432c15ea"
+    }
+  ],
+  "completeForwardAndReverse": true,
+  "wholeInputs": {
+    "currentLog": {
+      "gitBlob": "7560da4c2d25d5b8bbe1e00c66bfed1ecf4fce1e",
+      "bytes": 2228032,
+      "sha256": "14922c260a1271a15b8331e9b6bc3d5a0d040b04d00179b7dffeb4174bc8f89e"
+    },
+    "currentPrimary": {
+      "gitBlob": "68ca66b48d877bb592973784ad076eb60b3d9bee",
+      "bytes": 99032,
+      "sha256": "b96c32a4c62b6f37adedf471278f0c79f167abb3f1f7c7844522dd5ce6dc2759"
+    },
+    "currentTerminal": {
+      "gitBlob": "9946304898b3ccdba0e8f52584ee22fee0e62cec",
+      "bytes": 1146,
+      "sha256": "cec0c087723dc72b3714710f1000bf556bf5e8d626a4946ec9007febc1d900b4"
+    },
+    "currentNotification": {
+      "gitBlob": "7dfd7499e7312b04b7f3e126633a77e1556b92d0",
+      "bytes": 4747,
+      "sha256": "6ce4542faa133536dc676ed441782dc4c93177b1df70aafca2c200f32248dfac"
+    },
+    "currentStdout": {
+      "gitBlob": "e229849b3b2b34793bc3b7a4a2cf2a9653ed272b",
+      "bytes": 3994,
+      "sha256": "baea3e19f25e0c98ef41d6d3b7588515635e1307a566f6a889da253a7989366b"
+    },
+    "currentQualification": {
+      "gitBlob": "8b8b590421f7d7d4b91985e595aee6eb53152fb7",
+      "bytes": 15376,
+      "sha256": "a27f0ef848d93fb60744accfc2eb4870698ec436309af7a2563090d4da36d84b"
+    },
+    "currentSourceAudit": {
+      "gitBlob": "694321dadb644154d3998573b4cbdb1bf6de71d5",
+      "bytes": 739697,
+      "sha256": "b5e951e341fd6891988492d05ad831294c39420522100345500fb9e76b7123d8"
+    },
+    "currentMap": {
+      "gitBlob": "c8ef22cd5cb1774a1ae4e7ffdcd933381afb3e95",
+      "bytes": 166640,
+      "sha256": "9f3915e3d8d8c48dba82d518883126b5ecbdca6200ab0622ae10f8fcfa40442f"
+    },
+    "retainedLog": {
+      "gitBlob": "95334335d34d33dfc136b9119e542b15f2ca90e4",
+      "bytes": 110238,
+      "sha256": "ddef21ec43d541f7c922bfc807e307ce29add40252a79d02a976ec1c6b9954cd"
+    },
+    "retainedPrimary": {
+      "gitBlob": "24251b49f4fd94904528c55b744c339662fd7512",
+      "bytes": 337853,
+      "sha256": "7ba07b49471996166bec69e52e388620b57baa7d42c1294de6ed72d28a5a47d3"
+    },
+    "retainedTerminal": {
+      "gitBlob": "5d088fa1956659fa5c684cbcd7cf1d2cc6518ede",
+      "bytes": 1152,
+      "sha256": "1abc6fada67eb732bf4ce8bba49c922a283ffd80304e9de74134a5351eb4c38c"
+    },
+    "retainedNotification": {
+      "gitBlob": "2611386e30af7a3d74074dfe04ea7b3f4956e372",
+      "bytes": 12030,
+      "sha256": "f414a6b95edbdd69896d7a4b26fde7ad5d3d6864b56494dd63b81bef66e14943"
+    },
+    "retainedStdout": {
+      "gitBlob": "010d9aa645a3981034a42579de36aac145b9ee53",
+      "bytes": 10800,
+      "sha256": "5c94984e7b3f2d8755abac8ef1e7074b617b2738b6fb26db04d812055596e780"
+    },
+    "retainedQualification": {
+      "gitBlob": "d2dd2848d5fdbb835bac7bfca182eb35f7fdcd7d",
+      "bytes": 340750,
+      "sha256": "f33cb4a65f69a7c69dde615df5c11c75c092cd3c25d146c29df4b62a2c5da81b"
+    },
+    "retainedSourceAudit": {
+      "gitBlob": "c1e871276b28fa9e915e9eedba1a5bb27e85e190",
+      "bytes": 1596592,
+      "sha256": "d2140d21dfd4621d688264912888dd7c955f6422868c22b0adde272c21c75b22"
+    },
+    "retainedMap": {
+      "gitBlob": "99c640567edea4134e0bea3eae2460353eb1e9b1",
+      "bytes": 164235,
+      "sha256": "beaab7a0f5f97d1dbcb3e0cbb526663ffc652c4df22fb0a8ac18c12773963425"
+    },
+    "anyPrimary": {
+      "gitBlob": "3ae362877cb95f1ba19322ea5936610939625afa",
+      "bytes": 145446,
+      "sha256": "12b29386abdf079cae022a2bd4add88faecee3eaecf3079344cc5d0231e066ba"
+    },
+    "anyTerminal": {
+      "gitBlob": "0bdb9a56972be05517cc790a379504ea8b4500c3",
+      "bytes": 1164,
+      "sha256": "2f07d3e71b07121c898e1de10593efc65db4715ac875532a38129060574ad3ad"
+    },
+    "anyNotification": {
+      "gitBlob": "9857f366bca14db2a83aaa916d9be08592e23a98",
+      "bytes": 5823,
+      "sha256": "8bcb76cceff692284008943412304134b3deb3dc75837b5c9b11b0c94c982846"
+    },
+    "anyStdout": {
+      "gitBlob": "9e5a7fc81453cca985f7b7861cc4c4135f17664d",
+      "bytes": 5009,
+      "sha256": "b7ce010fa3ebdd91e4a7c0792ed1470aea0e304eb8371a2fbde29784d04e7eea"
+    },
+    "anyLog": {
+      "gitBlob": "af484fb1777e5a55bcb4ec1a8666e5f94f3c39a7",
+      "bytes": 4976395,
+      "sha256": "c1259e05878b68ebaf97966e4f7afb113930aa8da8bca987cba313557894e5d7"
+    },
+    "anySourceAudit": {
+      "gitBlob": "ee982cc561bb9b2c9032e717521c29970563a602",
+      "bytes": 1618725,
+      "sha256": "9e358f223535eb85e3aafe8d2de3df8c7160dcfe2bb080831440bd6fde22c88e"
+    },
+    "anyQualification": {
+      "gitBlob": "63263773c726e86b39597475334423edd329a04a",
+      "bytes": 21600,
+      "sha256": "6d83a5daec427f5e6f851b0a46b7a07f8dd691fbf5853a0d8264f52545397ca3"
+    },
+    "packet": {
+      "gitBlob": "bfe9b60edd9a0e97d907f3ec721b248318488b07",
+      "bytes": 2090781,
+      "sha256": "06bf6643b6ed449cf3c92b71f907803a5abb8ca7d583b5d4a401ef11bb8d2d7a"
+    },
+    "go_action": {
+      "gitBlob": "8b3897e215ed57ab303b040a786bc3945c80b505",
+      "bytes": 42515,
+      "sha256": "7e264948cdf181f50560cbb21c95b2c526611923ea2e11d859a60f0962e786ec"
+    },
+    "previousSummary": {
+      "gitBlob": "4f4fcd6ebc0ada17e7b63f60a9b2b3224c17d912",
+      "bytes": 23429,
+      "sha256": "7e13b3e0151f0fb0ad195f0edbc2689151c1cb9076cead44d977b9b0b7c18693"
+    }
+  },
+  "API": "buildCurrentNative56Models(rawInputs,H,exactSDKCompatibilitySource)",
+  "scope": "Pure received current metadata and source-map construction only. Final historical source witnesses, os/user source provenance and final model binding are supplied by the separately pinned finalizer.",
+  "pureResult": {
+    "contexts": {
+      "SDK": {
+        "packages": 592,
+        "modules": 70,
+        "sourceFiles": 3240,
+        "ignoredAnalyzerFiles": 2512,
+        "generatedTestMains": 2,
+        "metadataOnlyBuiltins": [
+          "unsafe"
+        ],
+        "cgoPackages": [
+          "net",
+          "os/user",
+          "runtime/cgo"
+        ],
+        "byRole": {
+          "sdk": 237,
+          "any": 0,
+          "module": 1612,
+          "goroot": 1391
+        }
+      },
+      "ANY": {
+        "packages": 936,
+        "modules": 123,
+        "sourceFiles": 5018,
+        "ignoredAnalyzerFiles": 2817,
+        "generatedTestMains": 2,
+        "metadataOnlyBuiltins": [
+          "unsafe"
+        ],
+        "cgoPackages": [
+          "net",
+          "os/user",
+          "runtime/cgo"
+        ],
+        "byRole": {
+          "sdk": 398,
+          "any": 109,
+          "module": 3076,
+          "goroot": 1435
+        }
+      }
+    },
+    "perCommand": [
+      {
+        "moduleContext": "SDK",
+        "target": "github.com/anyproto/any-sync-sdk/internal/object",
+        "packageIdentities": 590,
+        "selectedEvents": 34
+      },
+      {
+        "moduleContext": "SDK",
+        "target": "github.com/anyproto/any-sync-sdk/internal/crdt",
+        "packageIdentities": 275,
+        "selectedEvents": 13
+      },
+      {
+        "moduleContext": "ANY",
+        "target": "github.com/anyproto/any/internal/editor",
+        "packageIdentities": 444,
+        "selectedEvents": 6
+      },
+      {
+        "moduleContext": "ANY",
+        "target": "github.com/anyproto/any/internal/pinkha/migrationnative",
+        "packageIdentities": 934,
+        "selectedEvents": 3
+      }
+    ],
+    "combinedUniqueDirectSourceFiles": 5130,
+    "moduleContextDifferences": [
+      {
+        "module": "github.com/anyproto/any-sync-sdk",
+        "SDK": {
+          "version": null,
+          "replace": null,
+          "replaceVersion": null,
+          "main": true
+        },
+        "ANY": {
+          "version": "v0.8.0",
+          "replace": "./.runtime-artifacts/sdk-source",
+          "replaceVersion": null,
+          "main": false
+        }
+      },
+      {
+        "module": "github.com/planetscale/vtprotobuf",
+        "SDK": {
+          "version": "v0.6.0",
+          "replace": null,
+          "replaceVersion": null,
+          "main": false
+        },
+        "ANY": {
+          "version": "v0.6.1-0.20240319094008-0393e58bdf10",
+          "replace": null,
+          "replaceVersion": null,
+          "main": false
+        }
+      },
+      {
+        "module": "github.com/valyala/fastjson",
+        "SDK": {
+          "version": "v1.6.10",
+          "replace": null,
+          "replaceVersion": null,
+          "main": false
+        },
+        "ANY": {
+          "version": "v1.6.10",
+          "replace": "github.com/rupayon123/fastjson",
+          "replaceVersion": "v1.6.11-0.20260923141322-367520c10fb6",
+          "main": false
+        }
+      },
+      {
+        "module": "golang.org/x/image",
+        "SDK": {
+          "version": "v0.21.0",
+          "replace": null,
+          "replaceVersion": null,
+          "main": false
+        },
+        "ANY": {
+          "version": "v0.40.0",
+          "replace": null,
+          "replaceVersion": null,
+          "main": false
+        }
+      }
+    ]
+  },
+  "hostOperations": 0,
+  "metadataQueries": 0,
+  "testEvents": 0
+}

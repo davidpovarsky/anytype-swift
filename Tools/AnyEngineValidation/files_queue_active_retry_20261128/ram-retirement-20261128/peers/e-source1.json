@@ -1,0 +1,33 @@
+{
+  "schema": "pinkha-e-queue-ram-retirement-lifecycle-source-peer-v1",
+  "result": "SOURCE_CLEAR_IN_REQUESTED_OWNERSHIP_LIFECYCLE_SCOPE",
+  "repository": "davidpovarsky/anytype-swift",
+  "controller": {
+    "gitBlob": "d70e78d52327dad8c3d840d14d49c7df0d7e20c6",
+    "bytes": 147199,
+    "sha256": "a7c25ceb91c0d2cd2b0795d2294c54386b3415d649e75a5ad0b484447ed0a1b9"
+  },
+  "scope": "Whole executable body after PACKET_RAW, including all declarations and main/finalization; embedded packet read only for structure. Root independently owns complete embedded census/producer/scope/resource-policy admission.",
+  "findings": [
+    "First output-directory ownership is latched in the existing signal-masked setup. The registered signal handlers only record stop flags; they do not raise during descriptor ownership handoff.",
+    "Each target is anchored through physical no-follow/no-atime directory descriptors. Whole manifest, exact current metadata/xattrs and two fresh use/mount censuses precede effects.",
+    "Each unlink/rmdir is bracketed by a fsynced preledger and immediate in-memory attribution, parent fsync, named-absence check, updated exact parent metadata and fsynced postledger under the same signal mask. Empty-directory removal uses reverse-depth order.",
+    "A failure retains its primary error and partial effects. Final survivor membership must equal the entire original manifest minus attributed removals; files are fully reread/hashed and surviving directories must match the recorded own-mutation state.",
+    "The retained candidate upper, all protected ROOT evidence, separate source-input manifest, executed source and parent mount namespace are checked again. No future cache reuse is granted.",
+    "Output names and inodes are owned and bounded. The primary receipt is explicitly provisional and requires qualified stdout after final output/resource checks. A final persistence/floor/stop failure retains an unqualified terminal and attempts a separate failure artifact."
+  ],
+  "verdict": "No concrete blocker found in this bounded source scope.",
+  "limitations": [
+    "No independent full embedded census/provenance/resource-policy approval is claimed.",
+    "No Python parsing, staging, runtime dispatch, child process, deletion, cache use or mutation was performed by E.",
+    "This note does not certify the separate actual retirement result. Terminal receipt, exact stdout and actual partial-state outcome remain independently required."
+  ],
+  "actions": {
+    "gitRead": true,
+    "inMemorySourceReview": true,
+    "codeChanges": false,
+    "oracle": false,
+    "parser": false,
+    "execution": false
+  }
+}

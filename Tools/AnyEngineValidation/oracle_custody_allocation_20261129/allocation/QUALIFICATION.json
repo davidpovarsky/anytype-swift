@@ -1,0 +1,398 @@
+{
+  "schema": "pinkha-three-root-allocation-observation-qualification-v1",
+  "status": "INCOMPLETE_SINGLE_PASS_NO_CURRENT_RECLAIMABLE_BYTES_QUALIFIED",
+  "source": {
+    "gitBlob": "3b5d31b09838bfd876573d6354c3d3d065992418",
+    "bytes": 13356,
+    "sha256": "9917695e833f38bd094bf20c9f85e45499be240de87ae76d1cf05e66036934df"
+  },
+  "preservedSourceDraft": {
+    "gitBlob": "b12720859e68fdc7364ef29bec42d513339a5877",
+    "bytes": 13296,
+    "sha256": "45c22f096d456cce80406f3661008e80813926cad41ba9a55b24c27908edd69b"
+  },
+  "exactOneLiteralMemoryReserveProof": {
+    "gitBlob": "93a5920f4b354cbb463f2c92cb328e6eb5a93bf5",
+    "bytes": 1021,
+    "sha256": "9488d132c785e9c0180f8b8a68111ff1f4cf10f06c25152eb18b736cf01b5db2"
+  },
+  "originalTool": {
+    "gitBlob": "800ce9f5bac9a707d1b1df94cb1c53df09261361",
+    "bytes": 14228,
+    "sha256": "91e63abf0ef33fb83c78bf06b4492eb5902417aaf9b50c49823ac01aed9cb490"
+  },
+  "originalStdout": {
+    "gitBlob": "a6f73bd38e003ee8d96b2acdbc3a2b2a58285e68",
+    "bytes": 6823,
+    "sha256": "437392549604ade825d9e0810ef1ebfa47179bcd3a0c2cec472ab9c6a1e71894"
+  },
+  "exactDecodedJSON": {
+    "gitBlob": "5feb0a28e1e59f33c91a67a70f8ba01e8c317b90",
+    "bytes": 38178,
+    "sha256": "4099c4d2d8c2704b74914ec514775419c4dae9e84c3ad22b2495709913464241"
+  },
+  "actual": {
+    "sentinelOK": true,
+    "returncode": 1,
+    "durationSeconds": 0.19,
+    "singleHostPass": true,
+    "subsequentHostPasses": 0,
+    "status": "INCOMPLETE_BOUNDED_OBSERVATION_NOT_ADMISSION"
+  },
+  "allowedScope": [
+    "/root/go",
+    "/opt",
+    "/var/lib/sentinelx/uploads"
+  ],
+  "device": 2049,
+  "limits": {
+    "wallSeconds": 20,
+    "scanSeconds": 18,
+    "finalOutputReserveSeconds": 2,
+    "entries": 100000,
+    "addressSpaceBytes": 134217728,
+    "fileDescriptors": 32,
+    "depth": 20,
+    "buckets": 128,
+    "pendingPathBytes": 8388608
+  },
+  "limitsInterpretation": "The authorized count/time/depth/AS/FD caps were retained. A stricter independent 128-bucket response bound terminated this single pass before those larger caps. This limitation is preserved, not treated as a completed inventory.",
+  "entriesExamined": 522,
+  "entriesAccounted": 521,
+  "countDifference": "The next entry was counted immediately before its new bucket would exceed the bound; that entry was not accounted. The raw result therefore contains 522 examined versus 521 accounted entries.",
+  "pendingDirectories": 91,
+  "activeUnfinishedDirectory": {
+    "root": "/var/lib/sentinelx/uploads",
+    "path": "/var/lib/sentinelx/uploads/.sentinelx_uploads"
+  },
+  "stopReasons": [
+    {
+      "type": "StopScan",
+      "message": "128 depth-two bucket bound"
+    }
+  ],
+  "uniqueAllocatedBytesObserved": 47931392,
+  "pathAllocatedBytesObserved": 47931392,
+  "rootSummaries": [
+    {
+      "path": "/root/go",
+      "entries": 4,
+      "allocatedBytesObserved": 16384,
+      "completedDirectories": 2,
+      "pendingDirectories": 2,
+      "rootIdentityUnchanged": true,
+      "rootFullMetadataUnchanged": true
+    },
+    {
+      "path": "/opt",
+      "entries": 72,
+      "allocatedBytesObserved": 831488,
+      "completedDirectories": 10,
+      "pendingDirectories": 29,
+      "rootIdentityUnchanged": true,
+      "rootFullMetadataUnchanged": true
+    },
+    {
+      "path": "/var/lib/sentinelx/uploads",
+      "entries": 445,
+      "allocatedBytesObserved": 47083520,
+      "completedDirectories": 24,
+      "pendingDirectories": 60,
+      "rootIdentityUnchanged": true,
+      "rootFullMetadataUnchanged": true
+    }
+  ],
+  "largestBuckets": [
+    {
+      "root": "/var/lib/sentinelx/uploads",
+      "relativeDirectory": ".",
+      "entries": 313,
+      "pathAllocatedBytes": 43036672,
+      "uniqueAllocatedBytes": 43036672,
+      "regularFileLogicalBytesByPath": 42349581,
+      "ordinaryFiles": 312,
+      "directories": 1,
+      "symlinks": 0,
+      "otherEntries": 0
+    },
+    {
+      "root": "/var/lib/sentinelx/uploads",
+      "relativeDirectory": "pinkha-fd99-host7-canonical-20261129",
+      "entries": 22,
+      "pathAllocatedBytes": 1974272,
+      "uniqueAllocatedBytes": 1974272,
+      "regularFileLogicalBytesByPath": 1967763,
+      "ordinaryFiles": 21,
+      "directories": 1,
+      "symlinks": 0,
+      "otherEntries": 0
+    },
+    {
+      "root": "/opt",
+      "relativeDirectory": "sentinelx-cloud-core",
+      "entries": 13,
+      "pathAllocatedBytes": 376832,
+      "uniqueAllocatedBytes": 376832,
+      "regularFileLogicalBytesByPath": 345531,
+      "ordinaryFiles": 12,
+      "directories": 1,
+      "symlinks": 0,
+      "otherEntries": 0
+    },
+    {
+      "root": "/var/lib/sentinelx/uploads",
+      "relativeDirectory": "pinkha-c-bookmark-install-20261127",
+      "entries": 2,
+      "pathAllocatedBytes": 290816,
+      "uniqueAllocatedBytes": 290816,
+      "regularFileLogicalBytesByPath": 286152,
+      "ordinaryFiles": 1,
+      "directories": 1,
+      "symlinks": 0,
+      "otherEntries": 0
+    },
+    {
+      "root": "/var/lib/sentinelx/uploads",
+      "relativeDirectory": "cherri-rp39-operation-darwin-20261127-01",
+      "entries": 2,
+      "pathAllocatedBytes": 212992,
+      "uniqueAllocatedBytes": 212992,
+      "regularFileLogicalBytesByPath": 205379,
+      "ordinaryFiles": 1,
+      "directories": 1,
+      "symlinks": 0,
+      "otherEntries": 0
+    },
+    {
+      "root": "/opt",
+      "relativeDirectory": "unified-monitoring-agent",
+      "entries": 5,
+      "pathAllocatedBytes": 176128,
+      "uniqueAllocatedBytes": 176128,
+      "regularFileLogicalBytesByPath": 163452,
+      "ordinaryFiles": 4,
+      "directories": 1,
+      "symlinks": 0,
+      "otherEntries": 0
+    },
+    {
+      "root": "/var/lib/sentinelx/uploads",
+      "relativeDirectory": "w1-studio-editor-5cd29884-r2",
+      "entries": 3,
+      "pathAllocatedBytes": 172032,
+      "uniqueAllocatedBytes": 172032,
+      "regularFileLogicalBytesByPath": 166531,
+      "ordinaryFiles": 2,
+      "directories": 1,
+      "symlinks": 0,
+      "otherEntries": 0
+    },
+    {
+      "root": "/var/lib/sentinelx/uploads",
+      "relativeDirectory": ".sentinelx_uploads",
+      "entries": 1,
+      "pathAllocatedBytes": 143360,
+      "uniqueAllocatedBytes": 143360,
+      "regularFileLogicalBytesByPath": 0,
+      "ordinaryFiles": 0,
+      "directories": 1,
+      "symlinks": 0,
+      "otherEntries": 0
+    },
+    {
+      "root": "/var/lib/sentinelx/uploads",
+      "relativeDirectory": "w1-studio-editor-5cd29884-r1",
+      "entries": 2,
+      "pathAllocatedBytes": 135168,
+      "uniqueAllocatedBytes": 135168,
+      "regularFileLogicalBytesByPath": 128346,
+      "ordinaryFiles": 1,
+      "directories": 1,
+      "symlinks": 0,
+      "otherEntries": 0
+    },
+    {
+      "root": "/var/lib/sentinelx/uploads",
+      "relativeDirectory": "tmp",
+      "entries": 2,
+      "pathAllocatedBytes": 131072,
+      "uniqueAllocatedBytes": 131072,
+      "regularFileLogicalBytesByPath": 123852,
+      "ordinaryFiles": 1,
+      "directories": 1,
+      "symlinks": 0,
+      "otherEntries": 0
+    },
+    {
+      "root": "/var/lib/sentinelx/uploads",
+      "relativeDirectory": "wave2-cache-custody-20261127",
+      "entries": 2,
+      "pathAllocatedBytes": 126976,
+      "uniqueAllocatedBytes": 126976,
+      "regularFileLogicalBytesByPath": 119617,
+      "ordinaryFiles": 1,
+      "directories": 1,
+      "symlinks": 0,
+      "otherEntries": 0
+    },
+    {
+      "root": "/opt",
+      "relativeDirectory": "torah-social-pds",
+      "entries": 13,
+      "pathAllocatedBytes": 102400,
+      "uniqueAllocatedBytes": 102400,
+      "regularFileLogicalBytesByPath": 65321,
+      "ordinaryFiles": 12,
+      "directories": 1,
+      "symlinks": 0,
+      "otherEntries": 0
+    },
+    {
+      "root": "/var/lib/sentinelx/uploads",
+      "relativeDirectory": "pinkha-c-bookmark-bodyless-install-20261127",
+      "entries": 2,
+      "pathAllocatedBytes": 86016,
+      "uniqueAllocatedBytes": 86016,
+      "regularFileLogicalBytesByPath": 80265,
+      "ordinaryFiles": 1,
+      "directories": 1,
+      "symlinks": 0,
+      "otherEntries": 0
+    },
+    {
+      "root": "/var/lib/sentinelx/uploads",
+      "relativeDirectory": "pinkha-c-bookmark-format-20261127",
+      "entries": 2,
+      "pathAllocatedBytes": 81920,
+      "uniqueAllocatedBytes": 81920,
+      "regularFileLogicalBytesByPath": 74408,
+      "ordinaryFiles": 1,
+      "directories": 1,
+      "symlinks": 0,
+      "otherEntries": 0
+    },
+    {
+      "root": "/var/lib/sentinelx/uploads",
+      "relativeDirectory": "pinkha-sdk385-inputs",
+      "entries": 5,
+      "pathAllocatedBytes": 77824,
+      "uniqueAllocatedBytes": 77824,
+      "regularFileLogicalBytesByPath": 63691,
+      "ordinaryFiles": 4,
+      "directories": 1,
+      "symlinks": 0,
+      "otherEntries": 0
+    }
+  ],
+  "largestFiles": [
+    {
+      "path": "/var/lib/sentinelx/uploads/otzaria-wave3-primary-bookinfo-proposals-20261128.zip",
+      "device": 2049,
+      "inode": 2936402,
+      "mode": 33188,
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "logicalBytes": 5683581,
+      "allocatedBytes": 5685248,
+      "classification": "PROTECTED_UNTIL_EXACT_CONSUMER_AND_ORIGIN_REVIEW"
+    },
+    {
+      "path": "/var/lib/sentinelx/uploads/pinkha-sdk-promise-metadata-intents-payload.json.gz",
+      "device": 2049,
+      "inode": 2934218,
+      "mode": 33188,
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "logicalBytes": 2492634,
+      "allocatedBytes": 2494464,
+      "classification": "PROTECTED_UNTIL_EXACT_CONSUMER_AND_ORIGIN_REVIEW"
+    },
+    {
+      "path": "/var/lib/sentinelx/uploads/pinkha-c14-source-payload-20261128-1.json",
+      "device": 2049,
+      "inode": 2892443,
+      "mode": 33188,
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "logicalBytes": 2190137,
+      "allocatedBytes": 2191360,
+      "classification": "PROTECTED_UNTIL_EXACT_CONSUMER_AND_ORIGIN_REVIEW"
+    },
+    {
+      "path": "/var/lib/sentinelx/uploads/pinkha-root-e-properties-app10-t5-source-payload.json.gz",
+      "device": 2049,
+      "inode": 2934206,
+      "mode": 33188,
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "logicalBytes": 2165915,
+      "allocatedBytes": 2166784,
+      "classification": "PROTECTED_UNTIL_EXACT_CONSUMER_AND_ORIGIN_REVIEW"
+    },
+    {
+      "path": "/var/lib/sentinelx/uploads/pinkha-root-w2-bookmark-language171-source-payload.json.gz",
+      "device": 2049,
+      "inode": 2885085,
+      "mode": 33188,
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "logicalBytes": 2004273,
+      "allocatedBytes": 2007040,
+      "classification": "PROTECTED_UNTIL_EXACT_CONSUMER_AND_ORIGIN_REVIEW"
+    },
+    {
+      "path": "/var/lib/sentinelx/uploads/pinkha-sdk-mcp-title-window-payload.json.gz",
+      "device": 2049,
+      "inode": 2891481,
+      "mode": 33188,
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "logicalBytes": 1839262,
+      "allocatedBytes": 1843200,
+      "classification": "PROTECTED_UNTIL_EXACT_CONSUMER_AND_ORIGIN_REVIEW"
+    },
+    {
+      "path": "/var/lib/sentinelx/uploads/pinkha-root-shared62-c13-source-payload.json.gz",
+      "device": 2049,
+      "inode": 2936346,
+      "mode": 33188,
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "logicalBytes": 1605717,
+      "allocatedBytes": 1609728,
+      "classification": "PROTECTED_UNTIL_EXACT_CONSUMER_AND_ORIGIN_REVIEW"
+    },
+    {
+      "path": "/var/lib/sentinelx/uploads/gsd-lorvex-controller-r3f-aa709fe5.tar.gz",
+      "device": 2049,
+      "inode": 2941045,
+      "mode": 33188,
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "logicalBytes": 1190526,
+      "allocatedBytes": 1191936,
+      "classification": "PROTECTED_UNTIL_EXACT_CONSUMER_AND_ORIGIN_REVIEW"
+    }
+  ],
+  "eligibility": "All named files remain protected pending exact owner, origin and consumer checks. Large source uploads, modules, toolchains, services, unrelated project files and W2 files are not cleanup candidates from this observation. A filename or archive suffix is insufficient evidence of duplication or inactivity.",
+  "noNewEffects": {
+    "ordinaryFilePayloadBytesRead": 0,
+    "xattrReads": 0,
+    "writesRequested": 0,
+    "childrenCreated": 0,
+    "compilerOrNativeInvocations": 0,
+    "transfers": 0,
+    "deletions": 0
+  },
+  "reclaimableBytesQualified": 0,
+  "publicationOnly": "Git preservation and local transport decoding are separate from the single Oracle metadata pass. No cache/runtime floor or original admission predicate changed.",
+  "finalInterpretation": "Partial point-in-time space attribution only. Root handles any separately reviewed custody or retirement decision; no current move or deletion is authorized by this report."
+}

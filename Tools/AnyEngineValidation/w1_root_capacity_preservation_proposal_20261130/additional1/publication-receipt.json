@@ -1,0 +1,110 @@
+{
+  "schema": "pinkha-w1-additional-capacity-publication-receipt-v1",
+  "status": "EXACT_ADDITIVE_SOURCE_AND_ORIGINAL_RETENTION_VERIFIED",
+  "repository": "davidpovarsky/anytype-swift",
+  "branch": "codex/chatgpt-wave15-w1-root-capacity-additional-observations-20261130",
+  "prefix": "Tools/AnyEngineValidation/w1_root_capacity_preservation_proposal_20261130/additional1",
+  "soleBase": "f92c2053a5f6a33435faa617994e5615e531a962",
+  "sourceCommit": "b36b97f28650d3b10c8869da553f818bf357aea0",
+  "sourceTree": "f8cdc23d9b3351199e67b2f0795f724349c8d79f",
+  "sourceManifest": {
+    "gitBlob": "ac7c62de290732c7df3dedc655fb6ba952b69858",
+    "bytes": 5058,
+    "sha256": "2115d6ab4a07e0d41b427a5d97268d597a0462abf67aa0ac941fd076cefdcc43"
+  },
+  "sourceMembers": 15,
+  "sourceBytes": 126646,
+  "wholeSourceOriginalAndDocumentationReadbacks": true,
+  "providerOutputJoins": [
+    {
+      "name": "root-standard-cache-size",
+      "wholeOutputFieldEqualsPreservedOutput": true,
+      "returncode": 0,
+      "duration": 0.02
+    },
+    {
+      "name": "root-docker-images",
+      "wholeOutputFieldEqualsPreservedOutput": true,
+      "returncode": 0,
+      "duration": 0.71
+    },
+    {
+      "name": "root-docker-containers",
+      "wholeOutputFieldEqualsPreservedOutput": true,
+      "returncode": 0,
+      "duration": 0.16
+    },
+    {
+      "name": "root-project-docker-metadata",
+      "wholeOutputFieldEqualsPreservedOutput": true,
+      "returncode": 0,
+      "duration": 0.08
+    },
+    {
+      "name": "root-project-log-stat",
+      "wholeOutputFieldEqualsPreservedOutput": true,
+      "returncode": 0,
+      "duration": 0.05
+    }
+  ],
+  "treeVerification": {
+    "sourceCommit": "b36b97f28650d3b10c8869da553f818bf357aea0",
+    "soleParent": "f92c2053a5f6a33435faa617994e5615e531a962",
+    "tree": "f8cdc23d9b3351199e67b2f0795f724349c8d79f",
+    "ancestorChecks": [
+      {
+        "path": "/",
+        "oldTree": "75668fb93155c7add207a4500f7fe71fa2d00fa5",
+        "newTree": "f8cdc23d9b3351199e67b2f0795f724349c8d79f",
+        "onlyChangedChild": "Tools",
+        "allOtherEntriesExact": true
+      },
+      {
+        "path": "Tools",
+        "oldTree": "f41f121dde8497ac82eb44b3c2827ae906ff18a3",
+        "newTree": "6a9526f8a2e41fec211201d90b190b6ef2d33c19",
+        "onlyChangedChild": "AnyEngineValidation",
+        "allOtherEntriesExact": true
+      },
+      {
+        "path": "Tools/AnyEngineValidation",
+        "oldTree": "02d3100b3740b768328e3fe9e3da6dfe3f88e5c7",
+        "newTree": "60043b4787ac53d1fe266486468461c886fd44fc",
+        "onlyChangedChild": "w1_root_capacity_preservation_proposal_20261130",
+        "allOtherEntriesExact": true
+      },
+      {
+        "path": "Tools/AnyEngineValidation/w1_root_capacity_preservation_proposal_20261130",
+        "oldTree": "1c0d1e11a3167f417560afe5a7c924041785ebeb",
+        "newTree": "fcbbbf3ece6f7545cc9da32349b5ce1acb5a1203",
+        "onlyChangedChild": "additional1",
+        "allOtherEntriesExact": true
+      }
+    ],
+    "subtree": "88ffadcd88468fdc100781d2ba5860e37590078d",
+    "leafCount": 15,
+    "leafBytes": 126646,
+    "completeNewPrefixExact": true,
+    "fullPriorTreeRestoredByDeletingOnlyAdditionalPrefix": true
+  },
+  "sourceRefObserved": {
+    "ref": "refs/heads/codex/chatgpt-wave15-w1-root-capacity-additional-observations-20261130",
+    "sha": "b36b97f28650d3b10c8869da553f818bf357aea0"
+  },
+  "protectedPredecessorRefObserved": {
+    "ref": "refs/heads/codex/chatgpt-wave15-w1-root-capacity-preservation-proposal-20261130",
+    "sha": "f92c2053a5f6a33435faa617994e5615e531a962"
+  },
+  "receiptBoundary": "This receipt is the only next additive leaf. The final commit/ref is reported in a separate whole-pinned handoff after final tree and leased-ref readback; no self-reference is invented.",
+  "scope": {
+    "newHostObservations": 0,
+    "newlyQualifiedReclaimableBytes": 0,
+    "copy": false,
+    "release": false,
+    "deletion": false,
+    "mutationOfDocker": false,
+    "runtimeAdmission": false,
+    "oldAcceptedSuiteReplay": false
+  },
+  "retainedMeaning": "All five original diagnostics completed, but their source/metadata does not prove recoverability, current free capacity, external source adoption or permission to mutate protected logs/accounts/caches."
+}

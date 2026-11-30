@@ -1,0 +1,603 @@
+{
+  "schema": "pinkha-oracle-archive-candidate-immediate-catalog-v1",
+  "status": "OBSERVED_VISIBLE_IMMEDIATE_CHILD_METADATA_NO_PAYLOAD_CUSTODY_OR_RETIREMENT",
+  "scope": {
+    "directories": 7,
+    "depth": 1,
+    "showHidden": true,
+    "eachDirectoryListedOnce": true,
+    "recursion": false,
+    "filePayloadReads": 0,
+    "transfers": 0,
+    "archiveCreation": 0,
+    "mutationsRequested": 0,
+    "retirement": 0,
+    "excluded": "No W2, account/user data or other active native roots were traversed. A visible native build-directory name and symlink are metadata only and are not proposed for retirement.",
+    "toolLimit": "sentinel_list skips common noise directories even with show_hidden=true; max_list_entries1000. Every returned list says truncated=false, but no exhaustive subtree/name census is claimed.",
+    "metadataLimit": "Entry size/second-resolution mtime/type only. No full ns/owner/link-count/xattr/hash identity was observed; directory sizes are not recursive allocation. NOATIME is not a capability claimed for this purpose-built listing."
+  },
+  "originalTopObservation": {
+    "gitBlob": "b3b9edd1ff568519efe4d51a053d5ef39143bedf",
+    "bytes": 4659,
+    "sha256": "eff92ea217ee6bba4115a5867dd9e4d22ac8514cfdd0ffab625bdbc0980016e1"
+  },
+  "host": {
+    "linkID": "link_6b037fa8537081919acb0c7a2cb11e3e",
+    "hostID": "host_299cf75f6b338ecd",
+    "hostname": "torah-social",
+    "stateObservedUTC": "2026-11-29T02:54:50.502199+00:00"
+  },
+  "counts": {
+    "visibleEntries": 35,
+    "regularFiles": 15,
+    "regularFileLogicalBytes": 40052,
+    "directories": 19,
+    "symlinks": 1
+  },
+  "catalogs": [
+    {
+      "index": 0,
+      "path": "/var/lib/pinkha-root-archive-custody-20261126",
+      "pin": {
+        "gitBlob": "f9e345ebe63219824e939206c2dfcd330f987ef2",
+        "bytes": 575,
+        "sha256": "062385e41218e8db597f4756b94ea960ee2e55944e32a6a52af34449652d943b"
+      },
+      "envelopePin": {
+        "gitBlob": "54e7b61b7da2b5486a5cc76022d16d7e88cc2d5d",
+        "bytes": 1505,
+        "sha256": "eafd0885a66dc4b5dcc1300a141a5197910ceb5da1d2d57ff68610973de45e41"
+      },
+      "wholeReadback": true,
+      "additionalTextBlocks": 1,
+      "ok": true,
+      "truncated": false,
+      "entries": [
+        {
+          "name": "manifest.json",
+          "type": "file",
+          "size": 9806,
+          "mtime": "2026-11-26T06:47:38+0000"
+        },
+        {
+          "name": "retirement-before.json",
+          "type": "file",
+          "size": 431,
+          "mtime": "2026-11-26T07:20:07+0000"
+        },
+        {
+          "name": "retirement-progress.json",
+          "type": "file",
+          "size": 2247,
+          "mtime": "2026-11-26T07:20:07+0000"
+        },
+        {
+          "name": "retirement.json",
+          "type": "file",
+          "size": 2398,
+          "mtime": "2026-11-26T07:20:07+0000"
+        },
+        {
+          "name": "windows-custody-qualified.json",
+          "type": "file",
+          "size": 12335,
+          "mtime": "2026-11-26T07:20:07+0000"
+        }
+      ],
+      "total": 5,
+      "error": null
+    },
+    {
+      "index": 1,
+      "path": "/var/lib/pinkha-root-device8ac-custody-20261126",
+      "pin": {
+        "gitBlob": "04c8a63608458a021c94b3ecc2191972af62bc11",
+        "bytes": 468,
+        "sha256": "7e3face07c7f9c0920ba9a7067f97812aff9ac054a9017c2c7100d992052c6e2"
+      },
+      "envelopePin": {
+        "gitBlob": "0f5095a0c4b35a6185eef4ea218f0060c8d29e16",
+        "bytes": 1081,
+        "sha256": "0acd84c2fbd61c3d2360fd840dd9b0f538f28525133e4c8fdc4ce38343aec5a8"
+      },
+      "wholeReadback": true,
+      "additionalTextBlocks": 0,
+      "ok": true,
+      "truncated": false,
+      "entries": [
+        {
+          "name": "manifest.json",
+          "type": "file",
+          "size": 2804,
+          "mtime": "2026-11-26T07:46:29+0000"
+        },
+        {
+          "name": "retirement-before.json",
+          "type": "file",
+          "size": 732,
+          "mtime": "2026-11-26T07:56:05+0000"
+        },
+        {
+          "name": "retirement.json",
+          "type": "file",
+          "size": 829,
+          "mtime": "2026-11-26T07:56:05+0000"
+        },
+        {
+          "name": "windows-custody.json",
+          "type": "file",
+          "size": 3333,
+          "mtime": "2026-11-26T07:56:05+0000"
+        }
+      ],
+      "total": 4,
+      "error": null
+    },
+    {
+      "index": 2,
+      "path": "/var/lib/pinkha-w1-offhost-custody-20261127",
+      "pin": {
+        "gitBlob": "1e53e5520825e2aee2342bb2536fad74bc388dd7",
+        "bytes": 736,
+        "sha256": "9db70b6b335496962e69a0de9e605d8372c9fcbb72824f5b13d0b90dbc3f401c"
+      },
+      "envelopePin": {
+        "gitBlob": "33be41f1c1736e06684941e4b705d337ca66c88a",
+        "bytes": 1659,
+        "sha256": "49b52851e608e4032a1da70e393cee60fd70ce512f7eb713cbbf28255f45e61d"
+      },
+      "wholeReadback": true,
+      "additionalTextBlocks": 0,
+      "ok": true,
+      "truncated": false,
+      "entries": [
+        {
+          "name": "controllers-v1",
+          "type": "dir",
+          "size": 4096,
+          "mtime": "2026-11-27T07:16:03+0000"
+        },
+        {
+          "name": "controllers-v2",
+          "type": "dir",
+          "size": 4096,
+          "mtime": "2026-11-27T07:21:57+0000"
+        },
+        {
+          "name": "controllers-v3",
+          "type": "dir",
+          "size": 4096,
+          "mtime": "2026-11-27T07:56:54+0000"
+        },
+        {
+          "name": "four-frozen-e-attempt1",
+          "type": "dir",
+          "size": 4096,
+          "mtime": "2026-11-27T07:16:51+0000"
+        },
+        {
+          "name": "four-frozen-e-attempt2",
+          "type": "dir",
+          "size": 4096,
+          "mtime": "2026-11-27T07:27:28+0000"
+        },
+        {
+          "name": "four-frozen-e-attempt3",
+          "type": "dir",
+          "size": 4096,
+          "mtime": "2026-11-27T08:05:03+0000"
+        },
+        {
+          "name": "sftp-boundary-probe1",
+          "type": "dir",
+          "size": 4096,
+          "mtime": "2026-11-27T07:58:37+0000"
+        }
+      ],
+      "total": 7,
+      "error": null
+    },
+    {
+      "index": 3,
+      "path": "/var/lib/pinkha-w1-root-swift-offhost-custody-20261127",
+      "pin": {
+        "gitBlob": "5a074e25a7bf99c5dbe17948d929ed22d6d8f94e",
+        "bytes": 447,
+        "sha256": "87b5fa546e886810ff64bc631cecc648fcf136c6bbb4cbc3facd059604f59bd4"
+      },
+      "envelopePin": {
+        "gitBlob": "f77904e2f00a9cfa79b7aa069a8eb017faec48fc",
+        "bytes": 1039,
+        "sha256": "7372378798193da4dbaad68de0dbe97a03947bcadf3ab19291fcbbf06f28cfd4"
+      },
+      "wholeReadback": true,
+      "additionalTextBlocks": 0,
+      "ok": true,
+      "truncated": false,
+      "entries": [
+        {
+          "name": "attempt1",
+          "type": "dir",
+          "size": 4096,
+          "mtime": "2026-11-27T08:16:39+0000"
+        },
+        {
+          "name": "attempt2",
+          "type": "dir",
+          "size": 4096,
+          "mtime": "2026-11-27T08:24:26+0000"
+        },
+        {
+          "name": "controls-sftp1",
+          "type": "dir",
+          "size": 4096,
+          "mtime": "2026-11-27T08:16:15+0000"
+        },
+        {
+          "name": "controls-sftp2",
+          "type": "dir",
+          "size": 4096,
+          "mtime": "2026-11-27T08:20:31+0000"
+        }
+      ],
+      "total": 4,
+      "error": null
+    },
+    {
+      "index": 4,
+      "path": "/var/lib/pinkha-e-engine-retained-root-relocation-20261127",
+      "pin": {
+        "gitBlob": "06af7c98efd8c8dad294c794c21972fe26a69b55",
+        "bytes": 207,
+        "sha256": "923b221e653b6eef8258aa9732b6e3a53b30cc284c234c790702fc422c9e4ccd"
+      },
+      "envelopePin": {
+        "gitBlob": "25dcf0e8dc9b7d2eaa7452dc1a05ef6eddca0744",
+        "bytes": 517,
+        "sha256": "b26d532d9b38121787335760d3cccd00a4ddff8a80c66f52096a80739917f15c"
+      },
+      "wholeReadback": true,
+      "additionalTextBlocks": 0,
+      "ok": true,
+      "truncated": false,
+      "entries": [
+        {
+          "name": "controls-4ddaa92",
+          "type": "dir",
+          "size": 4096,
+          "mtime": "2026-11-27T08:40:59+0000"
+        }
+      ],
+      "total": 1,
+      "error": null
+    },
+    {
+      "index": 5,
+      "path": "/var/lib/pinkha-c-native-preservation-20261126",
+      "pin": {
+        "gitBlob": "c2af00991fd08a6109e87101ed55efc20644ca54",
+        "bytes": 1001,
+        "sha256": "53539305bd98237392768f3ef6a64494c83efabcad06653c04cf3f360752303f"
+      },
+      "envelopePin": {
+        "gitBlob": "8351ca8e5317bb6c688629cbad8869c5f78627c3",
+        "bytes": 2217,
+        "sha256": "5e0b1aeb43b1abb13f79beed3fbad62238c9d6a56e53e1c2580a8a0cc8915e74"
+      },
+      "wholeReadback": true,
+      "additionalTextBlocks": 0,
+      "ok": true,
+      "truncated": false,
+      "entries": [
+        {
+          "name": "bookmark-emitter-controls1",
+          "type": "dir",
+          "size": 4096,
+          "mtime": "2026-11-26T08:18:43+0000"
+        },
+        {
+          "name": "bookmark-emitter-source",
+          "type": "dir",
+          "size": 4096,
+          "mtime": "2026-11-26T07:36:35+0000"
+        },
+        {
+          "name": "controls-linux1",
+          "type": "dir",
+          "size": 4096,
+          "mtime": "2026-11-26T07:27:27+0000"
+        },
+        {
+          "name": "linux-authority-qualification1",
+          "type": "dir",
+          "size": 4096,
+          "mtime": "2026-11-26T07:27:28+0000"
+        },
+        {
+          "name": "linux-offline-policy-qualification1",
+          "type": "dir",
+          "size": 4096,
+          "mtime": "2026-11-26T07:23:22+0000"
+        },
+        {
+          "name": "linux-resume-attempt1",
+          "type": "dir",
+          "size": 4096,
+          "mtime": "2026-11-26T07:34:54+0000"
+        },
+        {
+          "name": "native-shared-build-linux1",
+          "type": "dir",
+          "size": 4096,
+          "mtime": "2026-11-26T07:25:47+0000"
+        },
+        {
+          "name": "retained-preservation-products-d3f",
+          "type": "link",
+          "size": 102,
+          "mtime": "2026-11-27T08:32:25+0000"
+        },
+        {
+          "name": "linux-resume-attempt1-preflight.json",
+          "type": "file",
+          "size": 397,
+          "mtime": "2026-11-26T07:32:30+0000"
+        }
+      ],
+      "total": 9,
+      "error": null
+    },
+    {
+      "index": 6,
+      "path": "/var/lib/pinkha-root-t2-linux-custody-20261126",
+      "pin": {
+        "gitBlob": "e2ed3877b05305c5fc8c2d1de7025082ff6f4ad0",
+        "bytes": 519,
+        "sha256": "5c19f8db9bde195521e690494ca4fc7721269398a711cf05d84a9473eb03aac3"
+      },
+      "envelopePin": {
+        "gitBlob": "e9dbba046621171ef81f0bbc0037def7e0a6627d",
+        "bytes": 1197,
+        "sha256": "760175052b4e81557c8ba272e6bfe9de6b4552e37a8224238888e53016c01284"
+      },
+      "wholeReadback": true,
+      "additionalTextBlocks": 0,
+      "ok": true,
+      "truncated": false,
+      "entries": [
+        {
+          "name": "cache-retirement.json",
+          "type": "file",
+          "size": 368,
+          "mtime": "2026-11-26T05:58:12+0000"
+        },
+        {
+          "name": "launch.json",
+          "type": "file",
+          "size": 104,
+          "mtime": "2026-11-26T05:39:58+0000"
+        },
+        {
+          "name": "retain.py",
+          "type": "file",
+          "size": 3387,
+          "mtime": "2026-11-26T05:39:58+0000"
+        },
+        {
+          "name": "stderr",
+          "type": "file",
+          "size": 0,
+          "mtime": "2026-11-26T05:39:58+0000"
+        },
+        {
+          "name": "stdout",
+          "type": "file",
+          "size": 881,
+          "mtime": "2026-11-26T05:40:25+0000"
+        }
+      ],
+      "total": 5,
+      "error": null
+    }
+  ],
+  "concreteManifestCandidates": [
+    {
+      "path": "/var/lib/pinkha-root-archive-custody-20261126/manifest.json",
+      "name": "manifest.json",
+      "type": "file",
+      "size": 9806,
+      "mtime": "2026-11-26T06:47:38+0000"
+    },
+    {
+      "path": "/var/lib/pinkha-root-archive-custody-20261126/retirement-before.json",
+      "name": "retirement-before.json",
+      "type": "file",
+      "size": 431,
+      "mtime": "2026-11-26T07:20:07+0000"
+    },
+    {
+      "path": "/var/lib/pinkha-root-archive-custody-20261126/retirement-progress.json",
+      "name": "retirement-progress.json",
+      "type": "file",
+      "size": 2247,
+      "mtime": "2026-11-26T07:20:07+0000"
+    },
+    {
+      "path": "/var/lib/pinkha-root-archive-custody-20261126/retirement.json",
+      "name": "retirement.json",
+      "type": "file",
+      "size": 2398,
+      "mtime": "2026-11-26T07:20:07+0000"
+    },
+    {
+      "path": "/var/lib/pinkha-root-archive-custody-20261126/windows-custody-qualified.json",
+      "name": "windows-custody-qualified.json",
+      "type": "file",
+      "size": 12335,
+      "mtime": "2026-11-26T07:20:07+0000"
+    },
+    {
+      "path": "/var/lib/pinkha-root-device8ac-custody-20261126/manifest.json",
+      "name": "manifest.json",
+      "type": "file",
+      "size": 2804,
+      "mtime": "2026-11-26T07:46:29+0000"
+    },
+    {
+      "path": "/var/lib/pinkha-root-device8ac-custody-20261126/retirement-before.json",
+      "name": "retirement-before.json",
+      "type": "file",
+      "size": 732,
+      "mtime": "2026-11-26T07:56:05+0000"
+    },
+    {
+      "path": "/var/lib/pinkha-root-device8ac-custody-20261126/retirement.json",
+      "name": "retirement.json",
+      "type": "file",
+      "size": 829,
+      "mtime": "2026-11-26T07:56:05+0000"
+    },
+    {
+      "path": "/var/lib/pinkha-root-device8ac-custody-20261126/windows-custody.json",
+      "name": "windows-custody.json",
+      "type": "file",
+      "size": 3333,
+      "mtime": "2026-11-26T07:56:05+0000"
+    },
+    {
+      "path": "/var/lib/pinkha-root-t2-linux-custody-20261126/cache-retirement.json",
+      "name": "cache-retirement.json",
+      "type": "file",
+      "size": 368,
+      "mtime": "2026-11-26T05:58:12+0000"
+    }
+  ],
+  "remainingContainers": [
+    {
+      "path": "/var/lib/pinkha-w1-offhost-custody-20261127/controllers-v1",
+      "subtreeBytes": "UNKNOWN",
+      "subtreeFiles": "UNKNOWN",
+      "retirementEligibility": "UNQUALIFIED"
+    },
+    {
+      "path": "/var/lib/pinkha-w1-offhost-custody-20261127/controllers-v2",
+      "subtreeBytes": "UNKNOWN",
+      "subtreeFiles": "UNKNOWN",
+      "retirementEligibility": "UNQUALIFIED"
+    },
+    {
+      "path": "/var/lib/pinkha-w1-offhost-custody-20261127/controllers-v3",
+      "subtreeBytes": "UNKNOWN",
+      "subtreeFiles": "UNKNOWN",
+      "retirementEligibility": "UNQUALIFIED"
+    },
+    {
+      "path": "/var/lib/pinkha-w1-offhost-custody-20261127/four-frozen-e-attempt1",
+      "subtreeBytes": "UNKNOWN",
+      "subtreeFiles": "UNKNOWN",
+      "retirementEligibility": "UNQUALIFIED"
+    },
+    {
+      "path": "/var/lib/pinkha-w1-offhost-custody-20261127/four-frozen-e-attempt2",
+      "subtreeBytes": "UNKNOWN",
+      "subtreeFiles": "UNKNOWN",
+      "retirementEligibility": "UNQUALIFIED"
+    },
+    {
+      "path": "/var/lib/pinkha-w1-offhost-custody-20261127/four-frozen-e-attempt3",
+      "subtreeBytes": "UNKNOWN",
+      "subtreeFiles": "UNKNOWN",
+      "retirementEligibility": "UNQUALIFIED"
+    },
+    {
+      "path": "/var/lib/pinkha-w1-offhost-custody-20261127/sftp-boundary-probe1",
+      "subtreeBytes": "UNKNOWN",
+      "subtreeFiles": "UNKNOWN",
+      "retirementEligibility": "UNQUALIFIED"
+    },
+    {
+      "path": "/var/lib/pinkha-w1-root-swift-offhost-custody-20261127/attempt1",
+      "subtreeBytes": "UNKNOWN",
+      "subtreeFiles": "UNKNOWN",
+      "retirementEligibility": "UNQUALIFIED"
+    },
+    {
+      "path": "/var/lib/pinkha-w1-root-swift-offhost-custody-20261127/attempt2",
+      "subtreeBytes": "UNKNOWN",
+      "subtreeFiles": "UNKNOWN",
+      "retirementEligibility": "UNQUALIFIED"
+    },
+    {
+      "path": "/var/lib/pinkha-w1-root-swift-offhost-custody-20261127/controls-sftp1",
+      "subtreeBytes": "UNKNOWN",
+      "subtreeFiles": "UNKNOWN",
+      "retirementEligibility": "UNQUALIFIED"
+    },
+    {
+      "path": "/var/lib/pinkha-w1-root-swift-offhost-custody-20261127/controls-sftp2",
+      "subtreeBytes": "UNKNOWN",
+      "subtreeFiles": "UNKNOWN",
+      "retirementEligibility": "UNQUALIFIED"
+    },
+    {
+      "path": "/var/lib/pinkha-e-engine-retained-root-relocation-20261127/controls-4ddaa92",
+      "subtreeBytes": "UNKNOWN",
+      "subtreeFiles": "UNKNOWN",
+      "retirementEligibility": "UNQUALIFIED"
+    },
+    {
+      "path": "/var/lib/pinkha-c-native-preservation-20261126/bookmark-emitter-controls1",
+      "subtreeBytes": "UNKNOWN",
+      "subtreeFiles": "UNKNOWN",
+      "retirementEligibility": "UNQUALIFIED"
+    },
+    {
+      "path": "/var/lib/pinkha-c-native-preservation-20261126/bookmark-emitter-source",
+      "subtreeBytes": "UNKNOWN",
+      "subtreeFiles": "UNKNOWN",
+      "retirementEligibility": "UNQUALIFIED"
+    },
+    {
+      "path": "/var/lib/pinkha-c-native-preservation-20261126/controls-linux1",
+      "subtreeBytes": "UNKNOWN",
+      "subtreeFiles": "UNKNOWN",
+      "retirementEligibility": "UNQUALIFIED"
+    },
+    {
+      "path": "/var/lib/pinkha-c-native-preservation-20261126/linux-authority-qualification1",
+      "subtreeBytes": "UNKNOWN",
+      "subtreeFiles": "UNKNOWN",
+      "retirementEligibility": "UNQUALIFIED"
+    },
+    {
+      "path": "/var/lib/pinkha-c-native-preservation-20261126/linux-offline-policy-qualification1",
+      "subtreeBytes": "UNKNOWN",
+      "subtreeFiles": "UNKNOWN",
+      "retirementEligibility": "UNQUALIFIED"
+    },
+    {
+      "path": "/var/lib/pinkha-c-native-preservation-20261126/linux-resume-attempt1",
+      "subtreeBytes": "UNKNOWN",
+      "subtreeFiles": "UNKNOWN",
+      "retirementEligibility": "UNQUALIFIED"
+    },
+    {
+      "path": "/var/lib/pinkha-c-native-preservation-20261126/native-shared-build-linux1",
+      "subtreeBytes": "UNKNOWN",
+      "subtreeFiles": "UNKNOWN",
+      "retirementEligibility": "UNQUALIFIED"
+    }
+  ],
+  "symlinksNotFollowed": [
+    {
+      "path": "/var/lib/pinkha-c-native-preservation-20261126/retained-preservation-products-d3f",
+      "name": "retained-preservation-products-d3f",
+      "type": "link",
+      "size": 102,
+      "mtime": "2026-11-27T08:32:25+0000"
+    }
+  ],
+  "interpretation": "No large archive payload is visible at the requested depth. The manifests/Windows custody/retirement records are concrete small next-read candidates; their contents are not inferred from names. Nested containers remain uninspected. Existing retirement-looking filenames do not prove completed retirement.",
+  "envelopeNote": "First Sentinel result included a second advisory text block. The local one-text assertion stopped after that successful response; the same stored response was then preserved and parsed without repeating the host call. Each raw primary JSON body is exact; each complete tool envelope is separately serialized once with all text blocks unchanged and whole-read-back.",
+  "nextBoundary": "Root owns dependent manifest reads, any later exact deeper catalogs, archive selection, transfer/custody and retirement. No payload or next-level read is authorized by this catalog alone."
+}

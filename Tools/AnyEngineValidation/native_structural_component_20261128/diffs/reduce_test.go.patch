@@ -1,0 +1,69 @@
+--- a/.runtime-artifacts/sdk-source/internal/structural/reduce_test.go
++++ b/.runtime-artifacts/sdk-source/internal/structural/reduce_test.go
+@@ -335,6 +335,66 @@
+ 		projectedRow(t, p2, u2ids[1]).OriginID != "b" {
+ 		t.Fatal("repeated inverse did not use a fresh native birth with exact origin")
+ 	}
++	// Unbound consume-only rows do not gain a guard from a marker move or a
++	// surviving text write. They must still have exactly one inverse successor.
++	consume := native(t, b, "consume-unbound", []string{b.Activation}, Group{
++		Epoch: b.Activation, Kind: Structural,
++		Guards: []Guard{wholeGuard(baseRow(t, b, "c"))}, Consumes: []string{"c"},
++	})
++	pc := project(t, b, consume)
++	restore, err := Inverse(pc, consume.ChangeId, Undo)
++	if err != nil { t.Fatal(err) }
++	first := native(t, b, "a-first-restore", []string{consume.ChangeId}, restore)
++	second := native(t, b, "z-second-restore", []string{first.ChangeId}, restore)
++	firstIDs, err := crdt.ResolveRecordIds(first)
++	if err != nil || len(firstIDs) != 2 { t.Fatalf("restore IDs: %v %v", firstIDs, err) }
++	activeCount := func(p Projection) int {
++		n := 0
++		for _, row := range p.Rows {
++			if row.Active && row.OriginID == "c" { n++ }
++		}
++		return n
++	}
++	sequential := project(t, b, second, consume, first)
++	outcome(t, sequential, first.ChangeId, Applied, "")
++	outcome(t, sequential, second.ChangeId, Conflict, InvalidInverse)
++	if activeCount(sequential) != 1 { t.Fatal("sequential inverse cloned one lineage") }
++	concurrentSecond := native(t, b, "z-concurrent-restore", []string{consume.ChangeId}, restore)
++	concurrent := project(t, b, consume, first, concurrentSecond)
++	outcome(t, concurrent, first.ChangeId, Applied, "")
++	outcome(t, concurrent, concurrentSecond.ChangeId, Conflict, InvalidInverse)
++	if activeCount(concurrent) != 1 { t.Fatal("concurrent inverse cloned one lineage") }
++	for _, order := range permutations([]crdt.Change{consume, first, concurrentSecond}) {
++		requireSame(t, concurrent, project(t, b, order...))
++	}
++	// Re-delivery of the exact immutable inverse is idempotent, while a
++	// distinct native CID targeting that same receipt remains a conflict.
++	requireSame(t, concurrent, project(t, b, consume, first, concurrentSecond, first))
++	// Retiring the first successor does not make the old inverse target
++	// current again. Its new retirement receipt is the only eligible target.
++	retire := native(t, b, "retire-restored", []string{first.ChangeId}, Group{
++		Epoch: b.Activation, Kind: Structural,
++		Guards: []Guard{wholeGuard(projectedRow(t, concurrent, firstIDs[1]))},
++		Consumes: []string{firstIDs[1]},
++	})
++	replay := native(t, b, "replay-old-target", []string{retire.ChangeId}, restore)
++	retired := project(t, b, replay, retire, consume, first)
++	outcome(t, retired, retire.ChangeId, Applied, "")
++	outcome(t, retired, replay.ChangeId, Conflict, InvalidInverse)
++	if activeCount(retired) != 0 { t.Fatal("old inverse bypassed later retirement") }
++	currentInverse, err := Inverse(retired, retire.ChangeId, Undo)
++	if err != nil { t.Fatal(err) }
++	current := native(t, b, "undo-current-retirement", []string{replay.ChangeId}, currentInverse)
++	currentProjection := project(t, b, current, replay, retire, consume, first)
++	outcome(t, currentProjection, current.ChangeId, Applied, "")
++	if activeCount(currentProjection) != 1 { t.Fatal("current inverse did not preserve one lineage") }
++	badCheckpoint := fixture()
++	duplicate := cloneRow(baseRow(t, badCheckpoint, "c"))
++	duplicate.ID = "other-active-physical-c"
++	badCheckpoint.Rows = append(badCheckpoint.Rows, duplicate)
++	if _, err := Project(badCheckpoint, nil, DefaultLimits()); !errors.Is(err, ErrInvalidCheckpoint) {
++		t.Fatalf("ambiguous active checkpoint lineage accepted: %v", err)
++	}
+ }
+ 
+ func TestInversePreservesUnrelatedFieldAndRefusesChangedField(t *testing.T) {

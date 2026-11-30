@@ -1,0 +1,85 @@
+{
+  "schema": "pinkha-w1-new-source-syntax-worker-preexecution-correction-v1",
+  "status": "SOURCE_ONLY_N_WARNING_FINDING_AND_ROOT_CLOCK_CORRECTION",
+  "predecessor": {
+    "gitBlob": "ef8110c99f465edd322eb16789d73718c7714a64",
+    "bytes": 7957,
+    "sha256": "860151c01ef9fe0e51b9355b4d38f91af540341385902b671936743d3843cc3f"
+  },
+  "current": {
+    "gitBlob": "9122a9a4a6d9bdc053754facb501a1440c9429a3",
+    "bytes": 8145,
+    "sha256": "a3f36a9e35f1d15c141473897f19e6fbbe725c5fcbad22b3a197ff2f662d7f15"
+  },
+  "findings": [
+    {
+      "author": "N",
+      "issue": "AST parsing or module compilation can emit warnings through the default handler, outside the controlled16KiB terminal and possibly consulting synthetic source filenames.",
+      "observedWarningOrFileRead": false,
+      "fix": "Scoped warning-as-error contexts cover both parse and compile, with automatic restoration; warning text is retained only by the bounded ordinary failure path."
+    },
+    {
+      "author": "N",
+      "issue": "ru_maxrss is process-lifetime high water, including provider history.",
+      "fix": "Output key explicitly says processLifetimeMaxRSSBytes; same numeric predicate and cap."
+    },
+    {
+      "author": "Root",
+      "issue": "Binding CASES to json.loads at the old placeholder would precede START.",
+      "fix": "Set START before the sole CASES placeholder; provider/interpreter startup remains outside the source clock."
+    }
+  ],
+  "rules": [
+    {
+      "label": "First source clock before bound case parsing, with warnings import after bytecode suppression",
+      "before": "import time\n\nCASES = None\nSTART = time.monotonic()\n",
+      "after": "import time\nimport warnings\n\nSTART = time.monotonic()\nCASES = None\n",
+      "occurrences": 1,
+      "intermediateSHA256": "8b6fb62531f3ca7fbbcfbfa64b3207faba668a2b5f401e074c062aed88f20ac3"
+    },
+    {
+      "label": "AST warning emission becomes a scoped exception without source-line output",
+      "before": "    tree = ast.parse(raw, filename=filename, mode=\"exec\")\n",
+      "after": "    with warnings.catch_warnings():\n        warnings.simplefilter(\"error\")\n        tree = ast.parse(raw, filename=filename, mode=\"exec\")\n",
+      "occurrences": 1,
+      "intermediateSHA256": "7e6f998dd157b764bf9bd279813a890225356ce8e0d8f9272604adf28dba5280"
+    },
+    {
+      "label": "Module compilation uses the same scoped warning policy",
+      "before": "    code = compile(tree, filename, \"exec\", dont_inherit=True, optimize=0)\n",
+      "after": "    with warnings.catch_warnings():\n        warnings.simplefilter(\"error\")\n        code = compile(tree, filename, \"exec\", dont_inherit=True, optimize=0)\n",
+      "occurrences": 1,
+      "intermediateSHA256": "f3225f31f52b9e2dcdbaa52b1db07ddc63a48401190713c8469d044fd427393c"
+    },
+    {
+      "label": "Describe process-lifetime RSS high water honestly",
+      "before": "            \"peakRSSBytes\": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024}",
+      "after": "            \"processLifetimeMaxRSSBytes\": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024}",
+      "occurrences": 1,
+      "intermediateSHA256": "a3f36a9e35f1d15c141473897f19e6fbbe725c5fcbad22b3a197ff2f662d7f15"
+    }
+  ],
+  "wholeForwardAndInverse": true,
+  "unchanged": {
+    "caseCount": 8,
+    "individualBytes": 262144,
+    "aggregateBytes": 1048576,
+    "workSeconds": 15,
+    "providerSeconds": 25,
+    "CPUSoftHard": [
+      10,
+      12
+    ],
+    "ASBytes": 268435456,
+    "RSSLifetimeBytes": 134217728,
+    "NOFILE": 32,
+    "FSIZE": 0,
+    "CORE": 0,
+    "stdoutBytes": 16384,
+    "targetExecution": 0,
+    "targetImports": 0,
+    "hostActions": 0,
+    "acceptedSuitesReplayed": 0
+  },
+  "actualStatus": "Neither predecessor nor successor has been parsed or run; genuine final source packet remains unbound."
+}

@@ -1,0 +1,355 @@
+{
+  "schema": "pinkha-e-structural-prototype-source-manifest-v1",
+  "status": "EVIDENCE_ONLY_PURE_MODEL_OBSERVED_NATIVE_ACTIVATION_UNSUPPORTED",
+  "repository": "davidpovarsky/anytype-swift",
+  "prefix": "Tools/AnyEngineValidation/structural_event_projection_20261128",
+  "parentCommit": "412d8e77e54ddd4c8f138643d4d4bab18c684aec",
+  "parentTree": "4ac294f9df284ba0c72c4ee50f657df89c5a9eea",
+  "sourceMaps": {
+    "baseRuntime18": {
+      "gitBlob": "1bb7c086f3d28a8e7c2aedee26656a2ba40b71b3",
+      "sha256": "3552d6f65350c1eba2e9763c7f9a9daa64ada0335f64020ad585fff4a0e286e4"
+    },
+    "currentNative64Production": {
+      "gitBlob": "4387f42b1e4787bc7683c8cfc6e4892dac87ec30",
+      "sha256": "437ded56616ae2c342076aaad30e8bf56c0a6d5e2033a9146de1676985027c66"
+    },
+    "changed": false
+  },
+  "totals": {
+    "primaryArtifacts": 12,
+    "unchangedFrozenIndex": 1,
+    "wholeNativeWitnesses": 11,
+    "observerOrRawArtifacts": 16,
+    "readme": 1,
+    "manifest": 1,
+    "files": 42,
+    "listedFiles": 41,
+    "listedBytes": 1172096
+  },
+  "artifacts": {
+    "actual-pure-result.json": {
+      "bytes": 3340,
+      "sha256": "adff639fd120038d95fc9838588490215459e362471ded0263b038ba125e0e23",
+      "gitBlob": "72c59cc2b52e2345cff545c1b0917cabe8dcd233",
+      "mode": "100644",
+      "role": "frozen-primary"
+    },
+    "fixture-correction.json": {
+      "bytes": 1357,
+      "sha256": "acd646f385e1029176538c92219d48f083b33fa20a85b6fa5dad9aebcfd1f303",
+      "gitBlob": "8622df92e5d9c16d1fabae74ad66c8595852efae",
+      "mode": "100644",
+      "role": "frozen-primary"
+    },
+    "legacy-source-closure.json": {
+      "bytes": 14363,
+      "sha256": "64d0424d5ff920e0b7663d089bb11c50dcf2ae42c126de66986a3c4846dd8eb7",
+      "gitBlob": "7a801a56422767017584ad4747851b494d956949",
+      "mode": "100644",
+      "role": "frozen-primary"
+    },
+    "observations/read10-observer.py": {
+      "bytes": 3866,
+      "sha256": "120885b5fa313b27d474a0607f7f6beee174463c89de0618f436f58ff90dcef5",
+      "gitBlob": "d2e1579cc8f2321113f67712f2a1fe0794cb412c",
+      "mode": "100644",
+      "role": "executed-read-only-source-observer"
+    },
+    "observations/read10-raw.json": {
+      "bytes": 5955,
+      "sha256": "e0f7aeaf5ed4905bea1d0bc7734021de876c7778a82a0500c34194861c97b4f1",
+      "gitBlob": "4ab601864bbd29497822b76c5e68e70f9408e3c0",
+      "mode": "100644",
+      "role": "actual-verbatim-read-only-observation"
+    },
+    "observations/read11-observer.py": {
+      "bytes": 3660,
+      "sha256": "362560ddd1454c91814d0b9a419e8edb7043d7f1d26cc81b6fe5b098464a3fea",
+      "gitBlob": "34bdf68cf1119ba8121054dadee18e57760035f3",
+      "mode": "100644",
+      "role": "executed-read-only-source-observer"
+    },
+    "observations/read11-slice0-observer.py": {
+      "bytes": 4015,
+      "sha256": "38409293cfea7632fa6e139f070f22b6bb6a3ec6ed6d134b98818b12bad5a5f8",
+      "gitBlob": "b5ded98bd6916302c318064e766d526161c38122",
+      "mode": "100644",
+      "role": "executed-bounded-recovery-observer"
+    },
+    "observations/read11-slice0-raw.json": {
+      "bytes": 75579,
+      "sha256": "8056eecae620a2c35dd983bcd993617feecde1a7a4070aedf1652bdb2ed30079",
+      "gitBlob": "939942aa8013e3cf447c5c493ed5830e42b3c6cb",
+      "mode": "100644",
+      "role": "actual-verbatim-bounded-recovery-observation"
+    },
+    "observations/read11-slice1-observer.py": {
+      "bytes": 4015,
+      "sha256": "0385b3b19371d23976f7ec611d7a81c0cc06345d1eccf16199b74513e31fb6fc",
+      "gitBlob": "3f3e152cff4fa167a9689700f43dc4415cdf5332",
+      "mode": "100644",
+      "role": "executed-bounded-recovery-observer"
+    },
+    "observations/read11-slice1-raw.json": {
+      "bytes": 75278,
+      "sha256": "d2bf68f9b33e7a2732f49c97f9f4fc317d76059e28b5654d798ee70b4b1e1975",
+      "gitBlob": "b8353dc0535f614b676b16f6aecb8afec24d7a19",
+      "mode": "100644",
+      "role": "actual-verbatim-bounded-recovery-observation"
+    },
+    "observations/read11-transport-failure.txt": {
+      "bytes": 116952,
+      "sha256": "1eb08e74de212984351839f8a7daa6213ecc8c5a05f82d20eb2f8f61a88a1097",
+      "gitBlob": "41973b97e19efaa8d40b73e6838e940859314e06",
+      "mode": "100644",
+      "role": "preserved-actual-transport-truncation"
+    },
+    "observations/read12-observer.py": {
+      "bytes": 3680,
+      "sha256": "4fcb54165c7508092c358be878b6efaa09138f925dce88898caf895b1ffe854c",
+      "gitBlob": "8285eaa19258afd0842230f43c168b44b864908e",
+      "mode": "100644",
+      "role": "executed-read-only-source-observer"
+    },
+    "observations/read12-raw.json": {
+      "bytes": 9768,
+      "sha256": "5b66870e2efcb576150004f57f7bfe55dc5df03a4564b2d62c2a9ab8889e24a1",
+      "gitBlob": "8e25bdceb9fed1718af88113492cd0d877bcedff",
+      "mode": "100644",
+      "role": "actual-verbatim-read-only-observation"
+    },
+    "observations/read13-observer.py": {
+      "bytes": 3675,
+      "sha256": "6d34da64be01e7dd1a5f04ddbd87bf03e100ad12b49375a3c0b68d60bf929ab9",
+      "gitBlob": "c1487733391985df2ce2fb69aaacdccb66d4a530",
+      "mode": "100644",
+      "role": "executed-read-only-source-observer"
+    },
+    "observations/read13-raw.json": {
+      "bytes": 11727,
+      "sha256": "f6fe51d2e66ebf02af78c17f2fd10177b8759b39ad8a0734c650dcb6dd13ddc6",
+      "gitBlob": "952e3ef74bfceba34f4dbc58f493954659de5d54",
+      "mode": "100644",
+      "role": "actual-verbatim-read-only-observation"
+    },
+    "observations/read14-observer.py": {
+      "bytes": 3667,
+      "sha256": "cd97a53ed0bd0b7f736d5991d2309c97ded85452af87153bc8c6040505119214",
+      "gitBlob": "b5765398ae78864329f2f19a044de034192ddfb6",
+      "mode": "100644",
+      "role": "executed-read-only-source-observer"
+    },
+    "observations/read14-raw.json": {
+      "bytes": 13285,
+      "sha256": "bfcd567998309abac25900652ce77923e9aa9a6897a24b1be1608c1035bb2ada",
+      "gitBlob": "eb83cc516c79461f33cd7488b03c51c59f577210",
+      "mode": "100644",
+      "role": "actual-verbatim-read-only-observation"
+    },
+    "observations/read9-observer.py": {
+      "bytes": 4309,
+      "sha256": "5af99aac0cff3d668b6f7c1ddedcd56f4cc367d8108941954e14457f04ca573e",
+      "gitBlob": "acc2097b37ef308fb8c4735e9192ec24e37dcae4",
+      "mode": "100644",
+      "role": "executed-read-only-source-observer"
+    },
+    "observations/read9-raw.json": {
+      "bytes": 65909,
+      "sha256": "d867814bb50f4ac8454e0440a5fff1e9602e76ab7f531a08194dd84e884e2085",
+      "gitBlob": "82a32f4cf257f68357f4c4ecbc0e395ea55b9e58",
+      "mode": "100644",
+      "role": "actual-verbatim-read-only-observation"
+    },
+    "preserved-actual-failure.json": {
+      "bytes": 879,
+      "sha256": "b70d772b8cc671791c5fb116f62095fd8b988f7ba36e753e945cd2f26f0a8ad2",
+      "gitBlob": "f74522f03e8c19710ea16491e8e8ad5e9d15b762",
+      "mode": "100644",
+      "role": "frozen-primary"
+    },
+    "preserved-controls-v1.js": {
+      "bytes": 13501,
+      "sha256": "de1907606d992fed736339ea316150c9e5c582e927a9a469b07c17172f409bf4",
+      "gitBlob": "ca39acc5d963c0fd9c6e27e1bae56d85569085b7",
+      "mode": "100644",
+      "role": "frozen-primary"
+    },
+    "prior-c-contract-peer.json": {
+      "bytes": 5779,
+      "sha256": "1cabf5df3d7de229c363418ca63015d7b30130cad7d7f6167ddb2e49dc3d9f37",
+      "gitBlob": "d15a7ae33198c80acbd5d276ee8a9084eb6e6fbc",
+      "mode": "100644",
+      "role": "frozen-primary"
+    },
+    "prior-contract.md": {
+      "bytes": 17853,
+      "sha256": "2ebc62f00408bf7129bd144b84c38d597543104819aeb746a8fa54377a393355",
+      "gitBlob": "1d5d0eb037d1d116823aef93beb69e7d6d889e30",
+      "mode": "100644",
+      "role": "frozen-primary"
+    },
+    "prior-n-legacy-source-peer.json": {
+      "bytes": 12427,
+      "sha256": "83ba9fd08d6d277ecbc91fd2a478bac62232b47f25e6df86e31eb6684f5991b1",
+      "gitBlob": "71db51704aa3cc4dfaaf2366198e215b7806bbfc",
+      "mode": "100644",
+      "role": "frozen-primary"
+    },
+    "prior-native-witness.json": {
+      "bytes": 409477,
+      "sha256": "863e844f82cd2d5f02396b8f9d69acb6aafe0f64e8ae4f34c5c3029ace2a40c0",
+      "gitBlob": "2a72aacd15c1c2d47320d539404854aee1c930ec",
+      "mode": "100644",
+      "role": "frozen-primary"
+    },
+    "protocol-supplement.md": {
+      "bytes": 17377,
+      "sha256": "58ff4b21d966266855511b10a8312fdc2ec6a60f0c568be0ba1fb73e036eb656",
+      "gitBlob": "63788f90ac2a74d84a85023c8fea269f91e63ed1",
+      "mode": "100644",
+      "role": "frozen-primary"
+    },
+    "README.md": {
+      "bytes": 4253,
+      "sha256": "02daa8e38e8fb8c50e1c94240db0ed06f233ffd962cfc58a5cc9cd8b54b910b4",
+      "mode": "100644",
+      "role": "publication-scope-and-provenance"
+    },
+    "REVIEW_PACKET.json": {
+      "bytes": 3833,
+      "sha256": "52ebe29d9480e608a2ecb3e5cd13c461ce573c3dedcacdc124be44577e6d1956",
+      "gitBlob": "01b22b81aea730d0b7923bd10dd96c2f7b892b0c",
+      "mode": "100644",
+      "role": "frozen-review-index"
+    },
+    "structural_event_controls.js": {
+      "bytes": 13633,
+      "sha256": "be8f4eb1efd5c1abfe3ddd2f6a4514811dd4aa89161a4d4a64c21568039a167f",
+      "gitBlob": "cff998a93a51d0006dbaa34c0729e526b7f61f6c",
+      "mode": "100644",
+      "role": "frozen-primary"
+    },
+    "structural_event_model.js": {
+      "bytes": 13102,
+      "sha256": "ba1f4893afa84b05293a596bc4c3d687792b80b245dfeb1ac156ec3f7a806f99",
+      "gitBlob": "55a7310cbf42eaa93d8775c1367177ff98fee506",
+      "mode": "100644",
+      "role": "frozen-primary"
+    },
+    "witnesses/sdk/internal/schema/dataset.go": {
+      "bytes": 17370,
+      "sha256": "b465bd938ed06a556ccd50d039fc59626d21c1291e4681781be03a8d791e8f1b",
+      "gitBlob": "de4368e26482b238278b83cd0c624e599d00ea23",
+      "mode": "100644",
+      "role": "whole-native-source-witness",
+      "originalRelativePath": ".runtime-artifacts/sdk-source/internal/schema/dataset.go",
+      "observedSourceMode": 384
+    },
+    "witnesses/sdk/internal/spaceimpl/query.go": {
+      "bytes": 29095,
+      "sha256": "c00bc0341f41f99f4bb6ae548c135676ef994c1ba342af76b7022547a4fbecc0",
+      "gitBlob": "fa28812ab5d78d4eb0066ad93062ada3285bea38",
+      "mode": "100644",
+      "role": "whole-native-source-witness",
+      "originalRelativePath": ".runtime-artifacts/sdk-source/internal/spaceimpl/query.go",
+      "observedSourceMode": 384
+    },
+    "witnesses/sdk/internal/spaceobjects/localguard.go": {
+      "bytes": 11556,
+      "sha256": "e4f1baad8fb823264059add3e62f5b1147c4c43c17b9adbdd8aab29afe403d1a",
+      "gitBlob": "11e17d6d97c4e12b1193c5aa070024bf97a4b558",
+      "mode": "100644",
+      "role": "whole-native-source-witness",
+      "originalRelativePath": ".runtime-artifacts/sdk-source/internal/spaceobjects/localguard.go",
+      "observedSourceMode": 384,
+      "sourceObservation": "root_e_structural_native_read14_raw"
+    },
+    "witnesses/sdk/internal/spaceobjects/native_definition_policy.go": {
+      "bytes": 3033,
+      "sha256": "fb5e3b50d9ecd7286d1f91e590cd5da6446e2ae25d8363fca0b5143efed6af7c",
+      "gitBlob": "557203df5fb2aa431fb11cc158281e13097b3328",
+      "mode": "100644",
+      "role": "whole-native-source-witness",
+      "originalRelativePath": ".runtime-artifacts/sdk-source/internal/spaceobjects/native_definition_policy.go",
+      "observedSourceMode": 384
+    },
+    "witnesses/sdk/internal/spaceobjects/native_definitions.go": {
+      "bytes": 9910,
+      "sha256": "2e74ff9361d1b93103f0794582959183014c02e791ed5debd7620ecb5fa72a8a",
+      "gitBlob": "ffcb716ad592d7e2b8a8c92b9cdb7903e24f0d4d",
+      "mode": "100644",
+      "role": "whole-native-source-witness",
+      "originalRelativePath": ".runtime-artifacts/sdk-source/internal/spaceobjects/native_definitions.go",
+      "observedSourceMode": 384,
+      "sourceObservation": "root_e_structural_native_read13_raw"
+    },
+    "witnesses/sdk/internal/spaceobjects/native_part_policy.go": {
+      "bytes": 1447,
+      "sha256": "c6f8bb9654a911ed5d70cc7ade01d9082d03e3d92e52dced5bbb9e28a73b121f",
+      "gitBlob": "7734a062d004aaeae821c0da0f1e7b0aa9f4e764",
+      "mode": "100644",
+      "role": "whole-native-source-witness",
+      "originalRelativePath": ".runtime-artifacts/sdk-source/internal/spaceobjects/native_part_policy.go",
+      "observedSourceMode": 384
+    },
+    "witnesses/sdk/internal/spaceobjects/readmaterialize.go": {
+      "bytes": 8302,
+      "sha256": "1318e099881b3ad6579f85907b698ce863b944e3441e33f67c1e707ee5ebdefc",
+      "gitBlob": "16a5d69e519be5e6fd7ca6c5862077f6de4cdf17",
+      "mode": "100644",
+      "role": "whole-native-source-witness",
+      "originalRelativePath": ".runtime-artifacts/sdk-source/internal/spaceobjects/readmaterialize.go",
+      "observedSourceMode": 384,
+      "sourceObservation": "root_e_structural_native_read12_raw"
+    },
+    "witnesses/sdk/internal/spaceobjects/store.go": {
+      "bytes": 141449,
+      "sha256": "8a05a490df571b13f1159ce6fd80b1329eb188cd7ebb94c3ae27cecdd6537c17",
+      "gitBlob": "c33f86ba18a47e1fe9c5cdacbca55ee93c039497",
+      "mode": "100644",
+      "role": "whole-native-source-witness",
+      "originalRelativePath": ".runtime-artifacts/sdk-source/internal/spaceobjects/store.go",
+      "observedSourceMode": 384
+    },
+    "witnesses/sdk/internal/types/modules.go": {
+      "bytes": 4344,
+      "sha256": "4042e01d4419b52a1b6e562c681dcc4eea796d26bee81336b1c9a52f78c727b6",
+      "gitBlob": "75f6b84cc70ba6c3180ca4f1b6f7fd530619c719",
+      "mode": "100644",
+      "role": "whole-native-source-witness",
+      "originalRelativePath": ".runtime-artifacts/sdk-source/internal/types/modules.go",
+      "observedSourceMode": 384
+    },
+    "witnesses/sdk/internal/types/registry.go": {
+      "bytes": 2302,
+      "sha256": "32cc007149b03f3552e09288d27029ec1a4e1905a95e50f5a84a0bc394140e5b",
+      "gitBlob": "cc9887269d300a1f848e337570cd58cd6d11999a",
+      "mode": "100644",
+      "role": "whole-native-source-witness",
+      "originalRelativePath": ".runtime-artifacts/sdk-source/internal/types/registry.go",
+      "observedSourceMode": 384
+    },
+    "witnesses/sdk/space/query.go": {
+      "bytes": 6774,
+      "sha256": "141d6f38254f231ea07cdc0135c7bacf8a38fbf8e6b6deeb8d4b896a1a1dd6d5",
+      "gitBlob": "46b1f3b9cc281b4b1fc87606bd81e5d9ab0a3a8b",
+      "mode": "100644",
+      "role": "whole-native-source-witness",
+      "originalRelativePath": ".runtime-artifacts/sdk-source/space/query.go",
+      "observedSourceMode": 384
+    }
+  },
+  "inverse": "Remove only the new prefix and require exact parent tree equality. All existing source paths, source maps, packages, controllers and branches are outside this publication delta.",
+  "resultBoundary": {
+    "v8Cases": 20,
+    "v8Assertions": 429,
+    "deliveryOrders": 82,
+    "nativeCalls": 0,
+    "compilerCalls": 0,
+    "externalProcesses": 0,
+    "engineSourceEdits": 0,
+    "nativeActivation": false
+  },
+  "limitation": "The frozen exact-ID protocol is a proposed mechanism. The later framing/open trace and authoritative physical-versus-semantic identity analysis are separate; no existing assertion is weakened by this publication."
+}

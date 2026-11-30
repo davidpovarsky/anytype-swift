@@ -1,0 +1,1412 @@
+{
+  "schema": "pinkha-journal68-gnu-retained-continuation-source-delta-v1",
+  "status": "COMPLETE_SOURCE_ONLY_NOT_PARSED_INSTALLED_OR_EXECUTED",
+  "sourceAuthority": "C source author; Root owns actual review/admission/installation/execution",
+  "originalFailedAttemptPreserved": true,
+  "sourceMutationOnly": "New Git blobs, no host or original physical changes",
+  "rawOriginalCapsule": {
+    "gitBlob": "56eca29b0cacbbfb490ca477eaa597439211d696",
+    "bytes": 205280,
+    "sha256": "baf551078c91df350acc807e89dbc641334725c8976fee33b81106213731c263"
+  },
+  "fixedPacket": {
+    "gitBlob": "3ae427536cdb2de7d72bde27047cfb2973c958e3",
+    "bytes": 152926,
+    "sha256": "263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1"
+  },
+  "scope": "Core, supervisor and owner retained-prefix continuation; all original 19 action rows remain separate and unchanged; only 34 actual missing actions may later execute",
+  "roles": [
+    {
+      "role": "core",
+      "prior": {
+        "gitBlob": "11cc37d78b152405679679292c117179e6e84b36",
+        "bytes": 38954,
+        "sha256": "a488d010edc4a3c17abb0a9ea0b94deb8401f5617bc3413304d1f9355305c70a"
+      },
+      "current": {
+        "gitBlob": "a2351dca5a2158402cd31bab6c1dcb722b1aa22e",
+        "bytes": 60348,
+        "sha256": "62f43d4600a9e555ba1ea205021fa25f4e5033ea49d44b375dc17906190d62ad"
+      },
+      "rules": 10,
+      "occurrences": 10,
+      "edits": [
+        {
+          "name": "two exact non-executable GCC metadata leaves",
+          "from": "GCC_PROGRAM_PATHS = {role: GCC_PROGRAM_ROOT + \"/\" + role\n                     for role in (\"cc1\", \"as\", \"collect2\", \"ld\")}\n",
+          "to": "GCC_PROGRAM_PATHS = {role: GCC_PROGRAM_ROOT + \"/\" + role\n                     for role in (\"cc1\", \"as\", \"collect2\", \"ld\")}\nGCC_METADATA_PATHS = {\n    \"gcc-lto-wrapper-metadata\": GCC_PROGRAM_ROOT + \"/lto-wrapper\",\n    \"gcc-link-plugin-metadata\": GCC_PROGRAM_ROOT + \"/liblto_plugin.so\"\n}\n",
+          "count": 1
+        },
+        {
+          "name": "metadata-only category roles",
+          "from": "CATEGORIES.update({role: \"tool\" for role in TOOL_ROLES})\n",
+          "to": "CATEGORIES.update({role: \"tool\" for role in TOOL_ROLES})\nCATEGORIES.update({role: \"link\" for role in GCC_METADATA_PATHS})\n",
+          "count": 1
+        },
+        {
+          "name": "exact closed public metadata paths",
+          "from": "            or path == GCC_PROGRAM_ROOT or path in GCC_PROGRAM_PATHS.values())",
+          "to": "            or path == GCC_PROGRAM_ROOT or path in GCC_PROGRAM_PATHS.values()\n            or path in GCC_METADATA_PATHS.values())",
+          "count": 1
+        },
+        {
+          "name": "prospective physical role remains exact",
+          "from": "            require(physical == GCC_PROGRAM_PATHS.get(role),\n                    \"reported GCC physical program leaf has only its matching declared role\")",
+          "to": "            require(physical == GCC_PROGRAM_PATHS.get(role)\n                    or physical == GCC_METADATA_PATHS.get(role),\n                    \"reported GCC physical leaf has only its matching declared program or metadata role\")",
+          "count": 1
+        },
+        {
+          "name": "exact requested metadata role before physical open",
+          "from": "        if beneath(requested, GCC_PROGRAM_ROOT):\n            require(requested == GCC_PROGRAM_PATHS.get(role),\n                    \"only a matching explicit GCC program result, never a header/library or directory\")",
+          "to": "        if role in GCC_METADATA_PATHS:\n            require(requested == GCC_METADATA_PATHS[role],\n                    \"only this exact explicitly printed non-executable GCC metadata leaf\")\n        if beneath(requested, GCC_PROGRAM_ROOT):\n            require(requested == GCC_PROGRAM_PATHS.get(role)\n                    or requested == GCC_METADATA_PATHS.get(role),\n                    \"only a matching explicit GCC program or two-leaf metadata role, never a directory/header\")",
+          "count": 1
+        },
+        {
+          "name": "sealed original-failure qualifier before pure ELF helpers",
+          "from": "def pread_exact(fd, count, offset, size, tick, charge, reserve):",
+          "to": "RETAINED_CAPSULE_PIN = {\"gitBlob\":\"56eca29b0cacbbfb490ca477eaa597439211d696\",\"bytes\":205280,\"sha256\":\"baf551078c91df350acc807e89dbc641334725c8976fee33b81106213731c263\"}\nRETAINED_ORIGINAL_PINS = {\"original-runtime-dispatch.json\":{\"gitBlob\":\"0f478a7e8204e6153ab9b72583533425a20c62bc\",\"bytes\":751,\"sha256\":\"90b17236626e18a9f8e56f36ce8ea0765d89ee6e92a1ab774e5544a8a6364c22\"},\"original-runtime-job.json\":{\"gitBlob\":\"12225be3e72fbc0782a01ef57513b60c6fee1019\",\"bytes\":3431,\"sha256\":\"c26b95cafa45afbb2fba8c2982f285dbfc965ca323771a6f6974298899306eb8\"},\"original-runtime-stdout.json\":{\"gitBlob\":\"d0d0cb99396fbb4465dca48bfc5e26001b195d1a\",\"bytes\":2772,\"sha256\":\"6af75503a131e2d8a2b35520f35dd3a9865f2178829fb4b64d30b05f6a15985e\"},\"request.json\":{\"gitBlob\":\"00b8602e1aed3067b4f424912464bb824077a307\",\"bytes\":3211,\"sha256\":\"a08e0b6068c372dc3c5d5eba02d6d2827d7832140aaaeacb5ba87ac3c5412c9d\"},\"started.json\":{\"gitBlob\":\"211bb09756c8f160fc535c8484cd77bf5efb3202\",\"bytes\":1686,\"sha256\":\"a78bb2e32ec0a66931582b7fd0adbb00439f3faa307375999dd3794b3d1df0a5\"},\"result.json\":{\"gitBlob\":\"455e7cef9588f58d9d284b02a24bfe1ec07b00c2\",\"bytes\":1982,\"sha256\":\"bb55cf7a2dff1a04bcba562b7e89930587b25e519166bc250bf0836ca732c689\"},\"supervisor-original.log\":{\"gitBlob\":\"e0f8f82c2e4ff369427a39518b8d50293693b496\",\"bytes\":1647,\"sha256\":\"b4597b4341bda9305fcd02b6e673069dbcf65e67ca19953e9b1889201849d16a\"},\"boundary-ready.json\":{\"gitBlob\":\"4dbef62f4d24b0a638246b7135915b2abbcd9abd\",\"bytes\":12754,\"sha256\":\"69df47a5843b9619c07bee7761a3816265f5f41fb11cc2c7098f05a4a85f5a29\"},\"gnu-observation.json\":{\"gitBlob\":\"4c883632e3f5f1a51e10faad59a94ef7f3f6257d\",\"bytes\":124711,\"sha256\":\"43fa4ab45a1687461175c3b69932a8ef676c1b79561e70362499df1d0153d1d6\"},\"root-actual-failure-qualification.json\":{\"gitBlob\":\"e87ddc51118582490b676eb864cbc2657f3b401b\",\"bytes\":32513,\"sha256\":\"e6100d497669046dca979143de45ee6a5529a8e5b8caaad5d188bd4278a343c8\"}}\nRETAINED_PACKET_PIN = {\"bytes\":152926,\"sha256\":\"263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1\",\"gitBlob\":\"3ae427536cdb2de7d72bde27047cfb2973c958e3\"}\nRETAINED_LEDGER_SHA256 = \"c1b754bed2df0febcbe3710fd677809966b9cc5d141fe9a15b33988a51f9d7db\"\nRETAINED_OUTPUT = \"/var/lib/pinkha-c-journal68-gnu-seam-20261129-attempt3\"\nRETAINED_PREP = \"/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation3\"\nRETAINED_INPUT_BYTES = 62996828\nRETAINED_OUTPUT_BYTES = 8941\n\ndef exact_raw_pin(raw, pin):\n    require(type(raw) is bytes and len(raw) == pin[\"bytes\"]\n            and hashlib.sha256(raw).hexdigest() == pin[\"sha256\"]\n            and hashlib.sha1(b\"blob \" + str(len(raw)).encode(\"ascii\") + b\"\\0\" + raw).hexdigest()\n                == pin[\"gitBlob\"], \"whole exact immutable original bytes/SHA256/Git\")\n\n\ndef qualify_retained_prefix(raw, packet_raw):\n    \"\"\"Read only received immutable originals; never relabel the failed owner.\"\"\"\n    exact_raw_pin(raw, RETAINED_CAPSULE_PIN)\n    exact_raw_pin(packet_raw, RETAINED_PACKET_PIN)\n    capsule = json.loads(raw)\n    require(set(capsule) == {\"schema\", \"status\", \"originalJobId\", \"originalOutputRoot\",\n                             \"originalPreparationRoot\", \"originals\"}\n            and capsule[\"schema\"] == \"pinkha-journal68-gnu-retained-attempt3-capsule-v1\"\n            and capsule[\"status\"] ==\n                \"SEALED_ORIGINAL_FAILURE_WITH_19_CLOSED_SUCCESSFUL_ACTIONS_NOT_AGGREGATE_ACCEPTANCE\"\n            and capsule[\"originalJobId\"] == \"job_dcccb60fd76d\"\n            and capsule[\"originalOutputRoot\"] == RETAINED_OUTPUT\n            and capsule[\"originalPreparationRoot\"] == RETAINED_PREP\n            and set(capsule[\"originals\"]) == set(RETAINED_ORIGINAL_PINS),\n            \"one closed independently pinned original-failure capsule\")\n    originals, bodies = {}, {}\n    for name, pin in RETAINED_ORIGINAL_PINS.items():\n        item = capsule[\"originals\"][name]\n        require(set(item) == {\"gitBlob\", \"bytes\", \"sha256\", \"utf8\"}\n                and all(item[k] == pin[k] for k in pin) and type(item[\"utf8\"]) is str,\n                \"closed original member and independent whole pin\")\n        body = item[\"utf8\"].encode(\"utf-8\")\n        exact_raw_pin(body, pin)\n        bodies[name] = body\n        originals[name] = json.loads(body)\n    packet = json.loads(packet_raw)\n    envelope = originals[\"original-runtime-job.json\"]\n    job = envelope[\"job\"]\n    require(envelope[\"ok\"] is True and job[\"id\"] == \"job_dcccb60fd76d\"\n            and job[\"tool\"] == \"script_run\" and job[\"host\"] == \"host_299cf75f6b338ecd\"\n            and job[\"status\"] == \"failed\" and job[\"exit_code\"] == 1\n            and job[\"timeout_s\"] == 90 and job[\"error\"] is None\n            and job[\"output_truncated\"] is False\n            and 0 <= job[\"duration_s\"] <= 90,\n            \"the original failed, complete, non-timeout Sentinel job remains failed\")\n    dispatch = originals[\"original-runtime-dispatch.json\"]\n    require(dispatch[\"ok\"] is True and dispatch[\"job_id\"] == job[\"id\"]\n            and dispatch[\"tool\"] == job[\"tool\"] and dispatch[\"host\"] == job[\"host\"],\n            \"original dispatch and original job identity join\")\n    owner = originals[\"original-runtime-stdout.json\"]\n    require(job[\"output\"].encode(\"utf-8\") ==\n                bodies[\"original-runtime-stdout.json\"]\n            and owner[\"schema\"] == \"pinkha-journal68-gnu-owner-failure-v1\"\n            and owner[\"status\"] == \"FAIL\" and owner[\"originalJobQualification\"] is False\n            and owner[\"terminalCandidate\"] is None and owner[\"observation\"] is None,\n            \"exact original failure stdout is not a successful owner receipt\")\n    result, started = originals[\"result.json\"], originals[\"started.json\"]\n    require(owner[\"originalF9Rows\"] == [result]\n            and result[\"pid\"] == result[\"pgid\"] == started[\"pid\"] == 77450\n            and result[\"argv\"] == started[\"argv\"] and result[\"cwd\"] == started[\"cwd\"] == \"/var/lib\"\n            and result[\"exitCode\"] == 1 and result[\"forcedCleanup\"] is False\n            and result[\"processGroupAbsent\"] is True and result[\"signals\"] == []\n            and result[\"cleanupErrors\"] == [] and result[\"stopReason\"] is None\n            and result[\"unreapedLeaderDuringGroupCleanup\"] is True\n            and 0 <= result[\"absenceObservedAtSeconds\"] <= result[\"seconds\"] <= 75\n            and result[\"logSHA256\"] == RETAINED_ORIGINAL_PINS[\"supervisor-original.log\"][\"sha256\"],\n            \"original normal f9 closure and whole supervisor log join\")\n    terminal = originals[\"supervisor-original.log\"]\n    value = originals[\"gnu-observation.json\"]\n    ready, request = originals[\"boundary-ready.json\"], originals[\"request.json\"]\n    require(bodies[\"supervisor-original.log\"] == canonical(terminal) + b\"\\n\"\n            and bodies[\"gnu-observation.json\"] == canonical(value) + b\"\\n\"\n            and terminal[\"schema\"] == \"pinkha-journal68-gnu-supervisor-terminal-v1\"\n            and terminal[\"status\"] == \"FAIL_UNQUALIFIED_GNU_OBSERVATION\"\n            and terminal[\"qualifiedSupervisorOnly\"] is False\n            and terminal[\"allExplicitFDsClosed\"] is True\n            and set(terminal[\"finalChecks\"]) == {\n                \"inputAudit\", \"noResidualGroupMembers\", \"postWriteInputAudit\", \"postWriteResources\",\n                \"postWriteSources\", \"samePolicy\", \"sourceControls\", \"temporaryEmpty\"}\n            and all(v is True for v in terminal[\"finalChecks\"].values())\n            and terminal[\"rawBytes\"] == RETAINED_ORIGINAL_PINS[\"gnu-observation.json\"][\"bytes\"]\n            and terminal[\"rawSHA256\"] == RETAINED_ORIGINAL_PINS[\"gnu-observation.json\"][\"sha256\"],\n            \"whole provisional observation plus separate successful final audit, no status rewrite\")\n    wanted_error = {\"message\":\n        \"GNU finite inputs: only a matching explicit GCC program result, never a header/library or directory\",\n        \"stage\": \"fixed-GNU-actions\", \"type\": \"RuntimeError\"}\n    require(value[\"completed\"] is False and value[\"error\"] == terminal[\"error\"] == wanted_error\n            and value[\"finalErrors\"] == [] and value[\"childLaunchEffectUncertainCount\"] == 0\n            and value[\"allDirectChildrenReaped\"] is True\n            and value[\"commandSummary\"] is None\n            and value[\"inputReferencePaths\"] == [],\n            \"the exact later parser refusal leaves no unresolved child or failed final audit\")\n    policy = value[\"policy\"]\n    request_pin = {\"path\": RETAINED_OUTPUT + \"/request.json\",\n                   \"bytes\": RETAINED_ORIGINAL_PINS[\"request.json\"][\"bytes\"],\n                   \"sha256\": RETAINED_ORIGINAL_PINS[\"request.json\"][\"sha256\"]}\n    require(ready[\"schema\"] == \"pinkha-journal68-gnu-boundary-ready-v1\"\n            and ready[\"status\"] == \"POLICY_ARMED_BEFORE_GNU_NOT_ACTION_OR_JOB_ACCEPTANCE\"\n            and all(ready[\"request\"][k] == v for k, v in request_pin.items())\n            and ready[\"policy\"] == policy\n            and policy[\"sourceControls\"] == value[\"sourceControls\"]\n            and policy[\"sourceControls\"] == [ready[\"request\"], *request[\"sources\"].values()]\n            and policy[\"leader\"] == {\"pid\":77450, \"ppid\":77449, \"pgid\":77450,\n                                      \"sid\":77450, \"startTicks\":747976068}\n            and policy[\"parentProcess\"] == request[\"parentProcess\"]\n            and policy[\"syscallRuleCount\"] == 50\n            and policy[\"syscallRulesSHA256\"] ==\n                \"252544bde5cb70f0d11ae322100896c84a112bced086c627c4851cabe65b048c\"\n            and len(policy[\"negativeControls\"]) == 15\n            and all(v[\"passed\"] is True for v in policy[\"negativeControls\"])\n            and all(int(policy[\"restrictedStatus\"][k], 16) == 0 for k in\n                    (\"CapInh\", \"CapPrm\", \"CapEff\", \"CapBnd\", \"CapAmb\"))\n            and policy[\"restrictedStatus\"][\"NoNewPrivs\"] == \"1\"\n            and policy[\"networkBefore\"][\"stableTopology\"] ==\n                policy[\"networkAfter\"][\"stableTopology\"],\n            \"exact source/request/READY and original denied-network boundary\")\n    require(value[\"boundaryReady\"] == terminal[\"boundaryReady\"]\n            and value[\"boundaryReady\"][\"path\"] == RETAINED_OUTPUT + \"/boundary-ready.json\"\n            and value[\"boundaryReady\"][\"bytes\"] == RETAINED_ORIGINAL_PINS[\"boundary-ready.json\"][\"bytes\"]\n            and value[\"boundaryReady\"][\"sha256\"] == RETAINED_ORIGINAL_PINS[\"boundary-ready.json\"][\"sha256\"],\n            \"the original complete READY bytes join both final producers\")\n    ledger = value[\"inputLedger\"]\n    require(ledger[\"schema\"] == \"pinkha-journal68-gnu-finite-public-inputs-v2\"\n            and ledger[\"limits\"] == LIMITS and ledger[\"unadmittedLeaves\"] == []\n            and hashlib.sha256(canonical(ledger)).hexdigest() == RETAINED_LEDGER_SHA256\n            and (len(ledger[\"files\"]), len(ledger[\"namespaces\"]), len(ledger[\"symlinks\"]),\n                 len(ledger[\"logicalAliases\"])) == (50, 23, 16, 77)\n            and ledger[\"actualPayloadAndELFRangeBytesRead\"] == RETAINED_INPUT_BYTES,\n            \"one complete source-qualified original byte ledger, including all raw full11 strings\")\n    files = {v[\"path\"]: v for v in ledger[\"files\"]}\n    require(len(files) == 50, \"unique retained physical file witnesses\")\n    for source in packet[\"selectedSources\"]:\n        require(source[\"path\"] in files and all(files[source[\"path\"]][k] == source[k]\n                for k in (\"bytes\", \"sha256\", \"metadata11\")),\n                \"all23 exact original selected source byte and metadata witnesses\")\n    rows = value[\"attempts\"]\n    expected_labels = [v[\"label\"] for v in packet[\"metadataCommands\"][:13]] + [\n        \"loader-list-driver\", \"loader-list-cc1\", \"loader-list-as\",\n        \"loader-list-collect2\", \"loader-list-ld\", \"dry-run-net\"]\n    require(type(rows) is list and len(rows) == 19\n            and [v[\"label\"] for v in rows] == expected_labels\n            and [v[\"kind\"] for v in rows] ==\n                [\"gcc-metadata\"] * 13 + [\"target-bound-loader-list\"] * 5 + [\"gcc-metadata\"]\n            and terminal[\"actualAttempts\"] == terminal[\"actualDirectChildren\"] ==\n                value[\"actualDirectChildrenWithHandles\"] == 19,\n            \"exact original thirteen driver queries, five loader lists and one dry-run output\")\n    total = 0\n    for index, row in enumerate(rows):\n        require(row[\"sequence\"] == index and row[\"exitCode\"] == 0\n                and row[\"launchStarted\"] is True and row[\"launchReturnedHandle\"] is True\n                and row[\"directReaped\"] is True and row[\"normalDirectCompletion\"] is True\n                and row[\"forcedCleanup\"] is False and row[\"cleanupSignals\"] == []\n                and row[\"cleanupErrors\"] == [] and row[\"pipeEOF\"] == {\"stdout\":True, \"stderr\":True}\n                and row[\"retainedOriginalOutputComplete\"] is True\n                and row[\"stdinWrittenBytes\"] == row[\"stdin\"][\"bytes\"]\n                and 0 <= row[\"elapsedSeconds\"] <= 5,\n                \"all19 original child success, EOF, byte, deadline and direct-reap obligations\")\n        child = row[\"processIdentity\"]\n        require(child[\"pid\"] == row[\"pid\"] and child[\"ppid\"] == child[\"pgid\"] ==\n                    child[\"sid\"] == 77450 and child[\"startTicks\"] > 0,\n                \"original child identity belongs only to the original unreplayed group\")\n        executable = row[\"executable\"]\n        require(executable[\"path\"] in files and all(files[executable[\"path\"]][k] == executable[k]\n                for k in (\"bytes\", \"sha256\", \"metadata11\")),\n                \"every actual original executable belongs to the complete final byte ledger\")\n        for stream in (\"stdout\", \"stderr\"):\n            output = row[stream]\n            payload = base64.b64decode(output[\"base64\"], validate=True)\n            require(len(payload) == output[\"bytes\"] <= LIMITS[\"commandOutputBytes\"]\n                    and hashlib.sha256(payload).hexdigest() == output[\"sha256\"],\n                    \"whole reversible original action stdout/stderr\")\n            total += len(payload)\n        if index < 13 or index == 18:\n            spec = packet[\"metadataCommands\"][13 if index == 18 else index]\n            require(all(row[k] == spec[k] for k in (\"label\", \"argv\", \"cwd\", \"stdin\")),\n                    \"exact retained fixed command vector, without executing it\")\n        else:\n            parsed = row[\"parsed\"]\n            target, loader = parsed[\"target\"], parsed[\"loader\"]\n            role = (\"driver\", \"cc1\", \"as\", \"collect2\", \"ld\")[index - 13]\n            require(parsed[\"targetRole\"] == role and target[\"path\"] in files\n                    and loader[\"path\"] in files and row[\"executable\"] == loader\n                    and row[\"argv\"] == [files[target[\"path\"]][\"elf\"][\"interpreter\"],\n                                        \"--list\", target[\"path\"]]\n                    and row[\"cwd\"] == \"/var/lib\"\n                    and all(files[target[\"path\"]][k] == target[k]\n                            for k in (\"bytes\", \"sha256\", \"metadata11\")),\n                    \"five retained genuine loader resolutions each bind their actual target\")\n        require((\"parsed\" in row) == (index != 18),\n                \"only the final dry-run byte stream awaits corrected parsing\")\n    require(total == value[\"actualOriginalActionOutputBytes\"] ==\n                terminal[\"originalOutputBytes\"] == RETAINED_OUTPUT_BYTES\n            and value[\"observedDirectChildIdentities\"] == [v[\"processIdentity\"] for v in rows],\n            \"exact original aggregate output and complete child identity ledger\")\n    qualification = originals[\"root-actual-failure-qualification.json\"]\n    require(all(v is True for v in qualification[\"checks\"].values())\n            and qualification[\"noCompilerObjectOrGoTestAcceptance\"] is True,\n            \"independently retained complete original qualification, without an acceptance grant\")\n    summary = {\"schema\":\"pinkha-journal68-gnu-retained-prefix-qualification-v1\",\n        \"capsule\":dict(RETAINED_CAPSULE_PIN), \"originalJobId\":job[\"id\"],\n        \"originalJobStatus\":\"failed\", \"originalExitCode\":1,\n        \"retainedSuccessfulActions\":19, \"retainedDriverQueries\":13,\n        \"retainedLoaderLists\":5, \"retainedDryRunOutputs\":1,\n        \"retainedOutputBytes\":total, \"retainedInputReadBytes\":RETAINED_INPUT_BYTES,\n        \"originalGroupClosedNormally\":True, \"originalFinalChecks\":terminal[\"finalChecks\"],\n        \"originalAggregateQualified\":False, \"requiresCurrentFull11BeforeAndAfter\":True,\n        \"retainedJobAndRowsUnmodified\":True, \"originals\":RETAINED_ORIGINAL_PINS}\n    return {\"summary\":json.loads(canonical(summary)),\n            \"observation\":json.loads(canonical(value)), \"packet\":packet}\n\n\ndef pread_exact(fd, count, offset, size, tick, charge, reserve):",
+          "count": 1
+        },
+        {
+          "name": "explicit retained read accounting",
+          "from": "        self.read_bytes = 0\n",
+          "to": "        self.read_bytes = 0\n        self.retained_read_bytes = 0\n        self.retained_prefix = None\n",
+          "count": 1
+        },
+        {
+          "name": "single sealed metadata-only restoration method",
+          "from": "    def tick(self):\n",
+          "to": "    def restore_retained_prefix(self, capsule_raw, packet_raw):\n        \"\"\"Admit exactly one sealed original ledger by current metadata, never replay bytes.\"\"\"\n        self.tick()\n        require(not self.files and not self.namespaces and not self.symlinks\n                and not self.aliases and not self.unadmitted_leaves\n                and self.read_bytes == self.retained_read_bytes == 0\n                and self.retained_prefix is None,\n                \"sealed restore occurs only once into a completely empty ledger\")\n        retained = qualify_retained_prefix(capsule_raw, packet_raw)\n        require({v[\"path\"]:v for v in retained[\"packet\"][\"selectedSources\"]} == self.sources,\n                \"restored original source members equal this constructor's exact packet\")\n        old = retained[\"observation\"][\"inputLedger\"]\n        for row in old[\"namespaces\"]:\n            require(set(row) == {\"path\", \"metadata11\"}\n                    and normalized(row[\"path\"]) == row[\"path\"]\n                    and row[\"path\"] not in self.namespaces, \"unique retained namespace\")\n            self.namespaces[row[\"path\"]] = list(metadata_shape(row[\"metadata11\"]))\n        for row in old[\"symlinks\"]:\n            require(set(row) == {\"path\", \"metadata11\", \"targetBase64\"}\n                    and normalized(row[\"path\"]) == row[\"path\"]\n                    and row[\"path\"] not in self.symlinks, \"unique retained symlink\")\n            metadata_shape(row[\"metadata11\"])\n            base64.b64decode(row[\"targetBase64\"], validate=True)\n            self.symlinks[row[\"path\"]] = json.loads(canonical(row))\n        for row in old[\"files\"]:\n            require_pin(row)\n            require(row[\"path\"] not in self.files and path_allowed(row[\"path\"])\n                    and row[\"wholeBytesHashed\"] is True\n                    and row[\"beforeOpenAfterFinalFull11Equal\"] is True\n                    and row[\"roles\"] and len(set(row[\"roles\"])) == len(row[\"roles\"])\n                    and row[\"requestedPaths\"] and len(set(row[\"requestedPaths\"])) ==\n                        len(row[\"requestedPaths\"]), \"complete original ordinary byte witness\")\n            require(stat.S_ISREG(int(row[\"metadata11\"][2]))\n                    and row[\"bytes\"] == int(row[\"metadata11\"][6])\n                    and len(base64.b64decode(row[\"first16BytesBase64\"], validate=True)) ==\n                        min(16, row[\"bytes\"]), \"retained file type/size/first16 identity\")\n            self.files[row[\"path\"]] = json.loads(canonical(row))\n            for role in row[\"roles\"]:\n                self._category(role, row[\"path\"], row[\"bytes\"])\n                self._register_role(row[\"path\"], role, row[\"bytes\"])\n        for row in old[\"logicalAliases\"]:\n            require(set(row) == {\"path\", \"physicalPath\"}\n                    and normalized(row[\"path\"]) == row[\"path\"]\n                    and path_allowed(row[\"path\"]) and row[\"path\"] not in self.aliases\n                    and row[\"physicalPath\"] in set(self.files) | set(self.namespaces),\n                    \"unique retained logical-to-admitted physical identity\")\n            self.aliases[row[\"path\"]] = row[\"physicalPath\"]\n        require({k:len(v) for k,v in self.category_files.items()} == old[\"categoryFiles\"]\n                and self.category_bytes == old[\"categoryBytes\"],\n                \"all original physical category allowances are already charged\")\n        self.read_bytes = self.retained_read_bytes = RETAINED_INPUT_BYTES\n        self.retained_prefix = json.loads(canonical(retained[\"summary\"]))\n        baseline_aliases = dict(self.aliases)\n        current = self.audit()\n        require(current == {\"files\":50, \"namespaces\":23, \"symlinks\":16,\n                             \"unadmittedLeaves\":0, \"allCurrentNamesAndFull11Equal\":True,\n                             \"payloadBytesReplayed\":0}\n                and self.aliases == baseline_aliases,\n                \"all original physical/full11/namespace/link/alias identities freshly join without reads\")\n        return retained\n\n    def tick(self):\n",
+          "count": 1
+        },
+        {
+          "name": "explicit continued ledger schema",
+          "from": "            \"schema\": \"pinkha-journal68-gnu-finite-public-inputs-v2\",",
+          "to": "            \"schema\": \"pinkha-journal68-gnu-finite-public-inputs-v3\",",
+          "count": 1
+        },
+        {
+          "name": "separate retained and fresh read counters",
+          "from": "            \"actualPayloadAndELFRangeBytesRead\": self.read_bytes,\n",
+          "to": "            \"actualPayloadAndELFRangeBytesRead\": self.read_bytes,\n            \"retainedPayloadAndELFRangeBytesRead\": self.retained_read_bytes,\n            \"freshPayloadAndELFRangeBytesRead\": self.read_bytes - self.retained_read_bytes,\n            \"retainedPrefixQualification\": self.retained_prefix,\n",
+          "count": 1
+        }
+      ],
+      "forwardWholeSourceEqual": true,
+      "reverseWholeSourceEqual": true
+    },
+    {
+      "role": "supervisor",
+      "prior": {
+        "gitBlob": "fac21fafad2f2b6c27896bfb36d379563e3bbf49",
+        "bytes": 83570,
+        "sha256": "b87800b4eed34025e05ddc74bf6ee86396052e0ddc1f3cb7c1e1307d7e76145c"
+      },
+      "current": {
+        "gitBlob": "1e89fe3392b352c44b2ec6beeb68445465d2b213",
+        "bytes": 86660,
+        "sha256": "38dbf8345bf07ca8ae075d05d214c30549357cd27ee4d5f43503982fc919d019"
+      },
+      "rules": 25,
+      "occurrences": 26,
+      "edits": [
+        {
+          "name": "fresh preparation4",
+          "from": "pinkha-c-journal68-gnu-seam-20261129-preparation3",
+          "to": "pinkha-c-journal68-gnu-seam-20261129-preparation4",
+          "count": 1
+        },
+        {
+          "name": "fresh output4",
+          "from": "pinkha-c-journal68-gnu-seam-20261129-attempt3",
+          "to": "pinkha-c-journal68-gnu-seam-20261129-attempt4",
+          "count": 1
+        },
+        {
+          "name": "retained source-control path",
+          "from": "PACKET = PREP/\"gnu-packet.json\"\n",
+          "to": "PACKET = PREP/\"gnu-packet.json\"\nRETAINED = PREP/\"gnu-retained-attempt3.json\"\n",
+          "count": 1
+        },
+        {
+          "name": "current core bytes",
+          "from": "CORE_BYTES = 38954",
+          "to": "CORE_BYTES = 60348",
+          "count": 1
+        },
+        {
+          "name": "current core SHA",
+          "from": "CORE_SHA256 = \"a488d010edc4a3c17abb0a9ea0b94deb8401f5617bc3413304d1f9355305c70a\"",
+          "to": "CORE_SHA256 = \"62f43d4600a9e555ba1ea205021fa25f4e5033ea49d44b375dc17906190d62ad\"",
+          "count": 1
+        },
+        {
+          "name": "fixed capsule pin",
+          "from": "ROOT_FLOOR, DEV_FLOOR = 1073741824, 536870912",
+          "to": "RETAINED_BYTES = 205280\nRETAINED_SHA256 = \"baf551078c91df350acc807e89dbc641334725c8976fee33b81106213731c263\"\nROOT_FLOOR, DEV_FLOOR = 1073741824, 536870912",
+          "count": 1
+        },
+        {
+          "name": "separate retained state",
+          "from": "_total_original_output = 0\n",
+          "to": "_total_original_output = 0\n_retained, _retained_dry_run = None, None\n_retained_output_bytes = 0\n",
+          "count": 1
+        },
+        {
+          "name": "only missing child limit",
+          "from": "require(len(_attempts) < 53 and type(spec) is dict and",
+          "to": "require(len(_attempts) < 34 and type(spec) is dict and",
+          "count": 1
+        },
+        {
+          "name": "prospective combined output cap",
+          "from": "MAX_ALL_ACTION_OUTPUT-_total_original_output)",
+          "to": "MAX_ALL_ACTION_OUTPUT-_total_original_output-_retained_output_bytes)",
+          "count": 1
+        },
+        {
+          "name": "actual combined output cap",
+          "from": "_total_original_output <= MAX_ALL_ACTION_OUTPUT,",
+          "to": "_total_original_output+_retained_output_bytes <= MAX_ALL_ACTION_OUTPUT,",
+          "count": 1
+        },
+        {
+          "name": "exact role-bound retained/new dry-run parser",
+          "from": "def dry_run_files(raw, inputs, tools, core):\n    # -### itself does not dispatch the printed stages. Only exact recognized\n    # command lines and two explicitly named GCC metadata-file directives\n    # contribute file observations; retained informational text is not a claim\n    # of a complete link/compile or arbitrary plugin closure.\n    text = raw.decode('utf-8','strict')\n    require('\\x00' not in text and '\\r' not in text and len(text.splitlines()) <= 256,\n            'bounded complete GCC dry-run diagnostics')\n    commands, files, synthetic, metadata_files = [], [], [], []\n    for line in text.splitlines():\n        check_time()\n        require(len(line) <= 32768,'finite dry-run diagnostic line')\n        if line.startswith('COLLECT_LTO_WRAPPER='):\n            value = line[len('COLLECT_LTO_WRAPPER='):]\n            require(value.startswith('/'),'absolute reported LTO wrapper metadata')\n            metadata_files.append(value)\n            continue\n        if line.startswith('Reading specs from '):\n            metadata_files.append(line[len('Reading specs from '):])\n            continue\n        if not line.startswith((' /',' \"/',' as ',' collect2 ',' cc1 ',' ld ')):\n            continue\n        tokens = shlex.split(line,posix=True)\n        require(1 <= len(tokens) <= 512 and all(len(x) <= 4096 for x in tokens),\n                'finite printed stage argv')\n        first = tokens[0]\n        match = None\n        for role in ('cc1','as','collect2','ld'):\n            record = tools[role]\n            if first in record['requestedPaths'] or first == record['path'] or first == role:\n                match = role\n                break\n        if match is None and first.startswith('/'):\n            candidate = inputs.admit(core.normalized(first),'link-metadata')\n            for role in ('cc1','as','collect2','ld'):\n                if all(candidate[k] == tools[role][k] for k in ('path','bytes','sha256','metadata11')):\n                    match = role\n                    break\n        require(match is not None,'printed command is an already admitted explicit GNU stage')\n        commands.append({'role':match,'argv':tokens,'dispatched':False})\n        for index,token in enumerate(tokens[1:],1):\n            if not token.startswith('/'):\n                if token.startswith('-fplugin=') and token != '-fplugin=':\n                    raise RuntimeError('unexpected GCC compiler plugin argument')\n                continue\n            normalized = core.normalized(token)\n            if normalized == '/dev/null':\n                continue\n            if normalized.startswith(str(TEMPORARY)+'/'):\n                require(len(synthetic) < 128,'bounded synthetic dry-run temporaries')\n                synthetic.append(normalized)\n                continue\n            previous = tokens[index-1]\n            if previous in ('-I','-L','-isystem','-iquote','-idirafter','--sysroot'):\n                # Search directories are diagnostic strings, never recursively\n                # scanned or counted as observed file payloads.\n                require(core.path_allowed(normalized) or normalized == '/',\n                        'printed directory remains in fixed scope')\n                continue\n            require(len(files) < 64,'bounded explicitly printed file arguments')\n            record = inputs.admit(normalized,'link-metadata')\n            files.append(as_pin(record))\n    for value in metadata_files:\n        require(len(files) < 64,'bounded explicit GCC metadata files')\n        files.append(as_pin(inputs.admit(core.normalized(value),'link-metadata')))\n    require(commands and any(x['role'] == 'cc1' for x in commands) and\n            any(x['role'] in ('collect2','ld') for x in commands),\n            'dry run retains the expected frontend and link-selection diagnostics')\n    return {'printedCommands':commands,'explicitFilePins':files,\n            'syntheticTemporaryPaths':synthetic,'printedStagesDispatched':0,\n            'futureCompileOrLinkAcceptance':False}\n\n",
+          "to": "def dry_run_files(raw, inputs, tools, core, temporary_root):\n    # A retained dry-run is parsed from its exact original bytes. Its printed\n    # synthetic paths retain their old owner; they are never opened or executed.\n    require(temporary_root in (str(TEMPORARY),core.RETAINED_OUTPUT+'/temporary'),\n            'only the new owned temporary root or the exact retained original root')\n    text = raw.decode('utf-8','strict')\n    require('\\x00' not in text and '\\r' not in text and len(text.splitlines()) <= 256,\n            'bounded complete GCC dry-run diagnostics')\n    commands, files, synthetic, metadata_files = [], [], [], []\n    wrapper_seen = False\n    for line in text.splitlines():\n        check_time()\n        require(len(line) <= 32768,'finite dry-run diagnostic line')\n        if line.startswith('COLLECT_LTO_WRAPPER='):\n            value = line[len('COLLECT_LTO_WRAPPER='):]\n            require(not wrapper_seen and value ==\n                    core.GCC_METADATA_PATHS['gcc-lto-wrapper-metadata'],\n                    'one exact explicitly printed LTO-wrapper metadata directive')\n            wrapper_seen = True\n            metadata_files.append(('gcc-lto-wrapper-metadata',value))\n            continue\n        if line.startswith('Reading specs from '):\n            metadata_files.append(('link-metadata',line[len('Reading specs from '):]))\n            continue\n        if not line.startswith((' /',' \"/',' as ',' collect2 ',' cc1 ',' ld ')):\n            continue\n        tokens = shlex.split(line,posix=True)\n        require(1 <= len(tokens) <= 512 and all(len(x) <= 4096 for x in tokens),\n                'finite printed stage argv')\n        first = tokens[0]\n        match = None\n        for role in ('cc1','as','collect2','ld'):\n            record = tools[role]\n            if first in record['requestedPaths'] or first == record['path'] or first == role:\n                match = role\n                break\n        if match is None and first.startswith('/'):\n            candidate = inputs.admit(core.normalized(first),'link-metadata')\n            for role in ('cc1','as','collect2','ld'):\n                if all(candidate[k] == tools[role][k] for k in ('path','bytes','sha256','metadata11')):\n                    match = role\n                    break\n        require(match is not None,'printed command is an already admitted explicit GNU stage')\n        commands.append({'role':match,'argv':tokens,'dispatched':False})\n        for index,token in enumerate(tokens[1:],1):\n            if not token.startswith('/'):\n                if token.startswith('-fplugin=') and token != '-fplugin=':\n                    raise RuntimeError('unexpected GCC compiler plugin argument')\n                if token.startswith('-plugin-opt=/'):\n                    require(match == 'collect2' and token[len('-plugin-opt='):] ==\n                            core.GCC_METADATA_PATHS['gcc-lto-wrapper-metadata'],\n                            'only the exactly printed metadata wrapper option, never an executed stage')\n                continue\n            normalized = core.normalized(token)\n            if normalized == '/dev/null':\n                continue\n            if normalized.startswith(temporary_root+'/'):\n                require(len(synthetic) < 128,'bounded synthetic dry-run temporaries')\n                synthetic.append(normalized)\n                continue\n            previous = tokens[index-1]\n            if previous in ('-I','-L','-isystem','-iquote','-idirafter','--sysroot'):\n                require(core.path_allowed(normalized) or normalized == '/',\n                        'printed directory remains in fixed scope')\n                continue\n            require(len(files) < 64,'bounded explicitly printed file arguments')\n            metadata_role = 'link-metadata'\n            if previous == '-plugin':\n                require(match == 'collect2' and normalized ==\n                        core.GCC_METADATA_PATHS['gcc-link-plugin-metadata'],\n                        'only the exact explicitly printed collect2 plugin metadata file')\n                metadata_role = 'gcc-link-plugin-metadata'\n            record = inputs.admit(normalized,metadata_role)\n            files.append(as_pin(record))\n    for role,value in metadata_files:\n        require(len(files) < 64,'bounded explicit GCC metadata files')\n        files.append(as_pin(inputs.admit(core.normalized(value),role)))\n    require(commands and any(x['role'] == 'cc1' for x in commands) and\n            any(x['role'] in ('collect2','ld') for x in commands),\n            'dry run retains the expected frontend and link-selection diagnostics')\n    return {'printedCommands':commands,'explicitFilePins':files,\n            'syntheticTemporaryPaths':synthetic,'printedStagesDispatched':0,\n            'futureCompileOrLinkAcceptance':False}\n\n",
+          "count": 1
+        },
+        {
+          "name": "revalidate19 retained and execute only34 missing actions",
+          "from": "def observe_commands(packet, inputs, core, driver):\n    tools = {'driver':driver}\n    results = {'metadata':[],'loaders':[],'dryRuns':[],'dependencies':[]}\n    for spec in packet['metadataCommands'][:13]:\n        out,err,row = run_action(spec,driver,inputs)\n        require(not err,'metadata query stderr must be empty')\n        index = spec['index']\n        if index == 0:\n            require(one_line(out,'target') == 'aarch64-linux-gnu','actual GNU target')\n            value = {'target':'aarch64-linux-gnu'}\n        elif index == 1:\n            version = one_line(out,'version')\n            require(re.fullmatch('13(?:\\\\.[0-9]+){1,3}',version),'actual configured GCC13 version')\n            value = {'version':version}\n        elif index == 2:\n            value = parse_search_directories(out)\n        elif index in (3,4,5,6):\n            role = ('cc1','as','collect2','ld')[index-3]\n            tools[role] = resolve_named_program(one_line(out,role),role,inputs,core)\n            value = {'role':role,'input':as_pin(tools[role])}\n        else:\n            literal = one_line(out,'link-file')\n            requested = spec['argv'][1].split('=',1)[1]\n            if literal == requested:\n                value = {'requested':requested,'reportedNotFound':True,'input':None}\n            else:\n                require(literal.startswith('/'),'absolute GCC-reported link metadata file')\n                value = {'requested':requested,'reportedNotFound':False,\n                         'input':as_pin(inputs.admit(core.normalized(literal),'link-metadata'))}\n        row['parsed'] = value\n        results['metadata'].append(value)\n    seen = set()\n    for role in ('driver','cc1','as','collect2','ld'):\n        target = tools[role]\n        identity = (target['path'],target['sha256'],tuple(target['metadata11']))\n        if identity in seen:\n            results['loaders'].append({'role':role,'target':as_pin(target),'deduplicated':True})\n            continue\n        seen.add(identity)\n        interpreter_path = target['elf']['interpreter']\n        if interpreter_path is None:\n            require(not target['elf']['neededNames'],'static executable has no dynamic needed names')\n            results['loaders'].append({'role':role,'target':as_pin(target),'staticELF':True})\n            continue\n        interpreter = inputs.admit(interpreter_path,'interpreter')\n        require(not interpreter['elf']['interpreter'],'direct dynamic loader has no nested PT_INTERP')\n        spec = {'label':'loader-list-'+role,'kind':'target-bound-loader-list',\n                'argv':[interpreter_path,'--list',target['path']],'cwd':'/var/lib',\n                'stdinUTF8':'','stdin':{'bytes':0,'sha256':hashlib.sha256(b'').hexdigest()}}\n        out,err,row = run_action(spec,interpreter,inputs,'target-bound-loader-list')\n        require(not err,'complete successful loader stderr')\n        parsed = core.parse_loader_output(out)\n        resolved = [as_pin(inputs.admit(path,'resolved-library')) for path in parsed['paths']]\n        row['parsed'] = {'targetRole':role,'target':as_pin(target),'loader':as_pin(interpreter),\n                         'resolution':parsed,'postProbeResolvedPins':resolved}\n        results['loaders'].append(row['parsed'])\n    for spec in packet['metadataCommands'][13:]:\n        out,err,row = run_action(spec,driver,inputs)\n        require(not out,'dry-run diagnostic stdout stays empty')\n        value = dry_run_files(err,inputs,tools,core)\n        row['parsed'] = value\n        results['dryRuns'].append(value)\n    for spec in packet['dependencyCommands']:\n        out,err,row = run_action(spec,driver,inputs)\n        require(not err,'dependency preprocessor stderr must be empty')\n        parsed = core.parse_dependency_output(out,spec['target'],spec['cwd'])\n        headers = [input_reference(inputs.admit(path,'header')) for path in parsed['paths']]\n        value = {'label':spec['label'],'target':spec['target'],\n                 'completeOriginalBytes':parsed['completeOriginalBytes'],\n                 'originalSHA256':parsed['originalSHA256'],'stdinMarkers':parsed['stdinMarkers'],\n                 'reportedDependencyCount':len(parsed['paths']),\n                 'postProbeHeaderReferences':headers,'retroactiveConsumedByteClaim':False}\n        row['parsed'] = value\n        results['dependencies'].append(value)\n    require(len(results['metadata']) == 13 and len(results['dryRuns']) == 2 and\n            len(results['dependencies']) == 33 and len(seen) <= 5 and\n            48 <= len(_attempts) <= 53 and\n            sum(x['kind'] == 'dependency-preprocessor' for x in _attempts) == 33 and\n            all(x['normalDirectCompletion'] for x in _attempts),\n            'all48 fixed GCC and at most five target-bound loader actions complete')\n    return {'metadataActions':len(results['metadata']),'loaderRoleRows':len(results['loaders']),\n            'actualLoaderInvocations':sum(x['kind'] == 'target-bound-loader-list' for x in _attempts),\n            'dryRunActions':len(results['dryRuns']),'dependencyActions':len(results['dependencies']),\n            'fixedGCCActions':48,'actualTopLevelActions':len(_attempts)}\n\n",
+          "to": "def observe_commands(packet, inputs, core, driver):\n    global _retained_dry_run\n    require(_retained is not None and _retained_output_bytes == core.RETAINED_OUTPUT_BYTES\n            and not _attempts and not _known_children,\n            'one admitted original prefix before any genuinely missing action')\n    prior = _retained['observation']['attempts']\n    tools = {'driver':driver}\n    results = {'metadata':[],'loaders':[],'dryRuns':[],'dependencies':[]}\n    # Revalidate the exact received query outputs and original parsed fields.\n    # No driver query or loader-list process is invoked again.\n    for spec,row in zip(packet['metadataCommands'][:13],prior[:13]):\n        out = base64.b64decode(row['stdout']['base64'],validate=True)\n        err = base64.b64decode(row['stderr']['base64'],validate=True)\n        require(not err,'retained successful metadata query stderr stays empty')\n        index = spec['index']\n        if index == 0:\n            require(one_line(out,'target') == 'aarch64-linux-gnu','actual retained GNU target')\n            value = {'target':'aarch64-linux-gnu'}\n        elif index == 1:\n            version = one_line(out,'version')\n            require(re.fullmatch('13(?:\\\\.[0-9]+){1,3}',version),'actual retained configured GCC13 version')\n            value = {'version':version}\n        elif index == 2:\n            value = parse_search_directories(out)\n        elif index in (3,4,5,6):\n            role = ('cc1','as','collect2','ld')[index-3]\n            tools[role] = resolve_named_program(one_line(out,role),role,inputs,core)\n            value = {'role':role,'input':as_pin(tools[role])}\n        else:\n            literal = one_line(out,'link-file')\n            requested = spec['argv'][1].split('=',1)[1]\n            if literal == requested:\n                value = {'requested':requested,'reportedNotFound':True,'input':None}\n            else:\n                require(literal.startswith('/'),'absolute retained GCC-reported link metadata file')\n                value = {'requested':requested,'reportedNotFound':False,\n                         'input':as_pin(inputs.admit(core.normalized(literal),'link-metadata'))}\n        require(value == row['parsed'],'retained original query parsing and current byte-identity join')\n        results['metadata'].append(value)\n    for role,row in zip(('driver','cc1','as','collect2','ld'),prior[13:18]):\n        target = tools[role]\n        interpreter_path = target['elf']['interpreter']\n        require(interpreter_path is not None,'all five original targets have genuine loader observations')\n        interpreter = inputs.admit(interpreter_path,'interpreter')\n        require(not interpreter['elf']['interpreter'],'same original direct dynamic loader')\n        out = base64.b64decode(row['stdout']['base64'],validate=True)\n        require(row['stderr']['bytes'] == 0,'retained complete successful loader stderr')\n        parsed = core.parse_loader_output(out)\n        resolved = [as_pin(inputs.admit(path,'resolved-library')) for path in parsed['paths']]\n        value = {'targetRole':role,'target':as_pin(target),'loader':as_pin(interpreter),\n                 'resolution':parsed,'postProbeResolvedPins':resolved}\n        require(value == row['parsed'],'retained loader output and every current physical library pin')\n        results['loaders'].append(value)\n    old_dry = prior[18]\n    require(old_dry['stdout']['bytes'] == 0,'retained dry-run stdout remains empty')\n    _retained_dry_run = dry_run_files(base64.b64decode(old_dry['stderr']['base64'],validate=True),\n                                    inputs,tools,core,core.RETAINED_OUTPUT+'/temporary')\n    results['dryRuns'].append(_retained_dry_run)\n    # Exactly one unobserved dry run and the original 33 dependency-only inputs.\n    spec = packet['metadataCommands'][14]\n    out,err,row = run_action(spec,driver,inputs)\n    require(not out,'fresh dry-run diagnostic stdout stays empty')\n    value = dry_run_files(err,inputs,tools,core,str(TEMPORARY))\n    row['parsed'] = value\n    results['dryRuns'].append(value)\n    for spec in packet['dependencyCommands']:\n        out,err,row = run_action(spec,driver,inputs)\n        require(not err,'dependency preprocessor stderr must be empty')\n        parsed = core.parse_dependency_output(out,spec['target'],spec['cwd'])\n        headers = [input_reference(inputs.admit(path,'header')) for path in parsed['paths']]\n        value = {'label':spec['label'],'target':spec['target'],\n                 'completeOriginalBytes':parsed['completeOriginalBytes'],\n                 'originalSHA256':parsed['originalSHA256'],'stdinMarkers':parsed['stdinMarkers'],\n                 'reportedDependencyCount':len(parsed['paths']),\n                 'postProbeHeaderReferences':headers,'retroactiveConsumedByteClaim':False}\n        row['parsed'] = value\n        results['dependencies'].append(value)\n    require(len(results['metadata']) == 13 and len(results['loaders']) == 5\n            and len(results['dryRuns']) == 2 and len(results['dependencies']) == 33\n            and len(_attempts) == 34 and\n            [x['kind'] for x in _attempts] == ['gcc-metadata']+['dependency-preprocessor']*33\n            and all(x['normalDirectCompletion'] for x in _attempts),\n            'exact19 retained and34 fresh actions cover fixed48 GCC plus five original loader lists')\n    return {'metadataActions':13,'loaderRoleRows':5,'retainedLoaderInvocations':5,\n            'actualLoaderInvocations':0,'dryRunActions':2,'dependencyActions':33,\n            'fixedGCCActions':48,'retainedTopLevelActions':19,'freshTopLevelActions':34,\n            'combinedTopLevelActions':53,'actualTopLevelActions':34}\n\n",
+          "count": 1
+        },
+        {
+          "name": "request retained qualification field",
+          "from": "'parentInputReadBytes','parentInputSummarySHA256','parentWorkDeadline'}",
+          "to": "'parentInputReadBytes','parentInputSummarySHA256','parentWorkDeadline',\n            'retainedPrefixQualification'}",
+          "count": 1
+        },
+        {
+          "name": "five source roles",
+          "from": "set(request['sources']) == {'parent','supervisor','core','packet'},\n            'four independently pinned source controls')",
+          "to": "set(request['sources']) == {'parent','supervisor','core','packet','retained'},\n            'five independently pinned source controls including sealed original evidence')",
+          "count": 1
+        },
+        {
+          "name": "capsule exact fixed path",
+          "from": "('core',CORE),('packet',PACKET)):\n",
+          "to": "('core',CORE),('packet',PACKET),('retained',RETAINED)):\n",
+          "count": 1
+        },
+        {
+          "name": "capsule bytes SHA cross-source join",
+          "from": "request['sources']['packet']['sha256'] == PACKET_SHA256,\n            'fixed whole reviewed input-library and command packet')",
+          "to": "request['sources']['packet']['sha256'] == PACKET_SHA256 and\n            request['sources']['retained']['bytes'] == RETAINED_BYTES and\n            request['sources']['retained']['sha256'] == RETAINED_SHA256,\n            'fixed whole reviewed input-library, command packet and original capsule')",
+          "count": 1
+        },
+        {
+          "name": "continuation observation schema",
+          "from": "'schema':'pinkha-journal68-gnu-observation-v1',",
+          "to": "'schema':'pinkha-journal68-gnu-continuation-observation-v1',",
+          "count": 1
+        },
+        {
+          "name": "retained rows remain separate and unchanged",
+          "from": "'commandSummary':command_summary,'attempts':_attempts,\n",
+          "to": "'commandSummary':command_summary,'attempts':_attempts,\n        'retainedPrefixQualification':None if _retained is None else _retained['summary'],\n        'retainedAttempts':[] if _retained is None else _retained['observation']['attempts'],\n        'retainedDryRunNetParsed':_retained_dry_run,\n        'retainedOriginalOutputBytes':_retained_output_bytes,\n        'combinedOriginalActionOutputBytes':_retained_output_bytes+_total_original_output,\n",
+          "count": 1
+        },
+        {
+          "name": "continuation supervisor terminal schema",
+          "from": "pinkha-journal68-gnu-supervisor-terminal-v1",
+          "to": "pinkha-journal68-gnu-supervisor-continuation-terminal-v1",
+          "count": 2
+        },
+        {
+          "name": "terminal separate retained and actual counts",
+          "from": "'actualDirectChildren':len(_known_children),'originalOutputBytes':_total_original_output,\n",
+          "to": "'actualDirectChildren':len(_known_children),'originalOutputBytes':_total_original_output,\n            'retainedSuccessfulActions':0 if _retained is None else 19,\n            'retainedOriginalOutputBytes':_retained_output_bytes,\n            'combinedOriginalOutputBytes':_retained_output_bytes+_total_original_output,\n",
+          "count": 1
+        },
+        {
+          "name": "main retained global ownership",
+          "from": "global _parent_input_read_bytes,_parent_input_sha,_final_errors\n",
+          "to": "global _parent_input_read_bytes,_parent_input_sha,_final_errors\n    global _retained,_retained_dry_run,_retained_output_bytes\n",
+          "count": 1
+        },
+        {
+          "name": "main retained state initialized once",
+          "from": "_parent_input_read_bytes,_parent_input_sha = 0,None\n",
+          "to": "_parent_input_read_bytes,_parent_input_sha = 0,None\n    _retained,_retained_dry_run,_retained_output_bytes = None,None,0\n",
+          "count": 1
+        },
+        {
+          "name": "restore exact original metadata before new boundary",
+          "from": "inputs = core.Inputs(packet['selectedSources'],input_checkpoint)\n        _parent_input_read_bytes = request['parentInputReadBytes']",
+          "to": "inputs = core.Inputs(packet['selectedSources'],input_checkpoint)\n        _retained = inputs.restore_retained_prefix(source_bytes['retained'],source_bytes['packet'])\n        require(request['retainedPrefixQualification'] == _retained['summary'],\n                'parent and child independently join the same original failed prefix')\n        _retained_output_bytes = core.RETAINED_OUTPUT_BYTES\n        _parent_input_read_bytes = request['parentInputReadBytes']",
+          "count": 1
+        },
+        {
+          "name": "documentation retained/fresh scope",
+          "from": "qualification. The fixed packet alone defines the48 GCC diagnostic actions;\nup to five actual target-bound loader --list calls are separately labeled.",
+          "to": "qualification. The fixed packet still defines48 GCC diagnostic actions. This\ncontinuation retains19 original successful action outputs and executes only the\nmissing34 actions; all five original loader lists remain independently labeled.",
+          "count": 1
+        },
+        {
+          "name": "explicit continuation request schema",
+          "from": "request['schema'] == 'pinkha-journal68-gnu-boundary-request-v1'",
+          "to": "request['schema'] == 'pinkha-journal68-gnu-continuation-boundary-request-v1'",
+          "count": 1
+        }
+      ],
+      "forwardWholeSourceEqual": true,
+      "reverseWholeSourceEqual": true
+    },
+    {
+      "role": "parent",
+      "prior": {
+        "gitBlob": "1dde006ed985e8527ac42e1b6d2edec2f6f823ca",
+        "bytes": 53465,
+        "sha256": "e801b954bcd9a5d2838163717d573782e3a4cf50608a684ecfa02212aad655b9"
+      },
+      "current": {
+        "gitBlob": "e702d3fd64f2e6ea3c3f7438b7291a37236e3680",
+        "bytes": 60201,
+        "sha256": "184ae96ae1d3638887cca92a0f30319be4c4926cf303769cff2f7c45d2865d5d"
+      },
+      "rules": 27,
+      "occurrences": 29,
+      "edits": [
+        {
+          "name": "fresh preparation4",
+          "from": "pinkha-c-journal68-gnu-seam-20261129-preparation3",
+          "to": "pinkha-c-journal68-gnu-seam-20261129-preparation4",
+          "count": 2
+        },
+        {
+          "name": "fresh output4",
+          "from": "pinkha-c-journal68-gnu-seam-20261129-attempt3",
+          "to": "pinkha-c-journal68-gnu-seam-20261129-attempt4",
+          "count": 1
+        },
+        {
+          "name": "capsule path",
+          "from": "PACKET = PREP/'gnu-packet.json'\n",
+          "to": "PACKET = PREP/'gnu-packet.json'\nRETAINED = PREP/'gnu-retained-attempt3.json'\n",
+          "count": 1
+        },
+        {
+          "name": "new core pin",
+          "from": "CORE_PIN = {'bytes':38954,'sha256':'a488d010edc4a3c17abb0a9ea0b94deb8401f5617bc3413304d1f9355305c70a',\n            'gitBlob':'11cc37d78b152405679679292c117179e6e84b36'}",
+          "to": "CORE_PIN = {\"gitBlob\":\"a2351dca5a2158402cd31bab6c1dcb722b1aa22e\",\"bytes\":60348,\"sha256\":\"62f43d4600a9e555ba1ea205021fa25f4e5033ea49d44b375dc17906190d62ad\"}\nRETAINED_PIN = {\"gitBlob\":\"56eca29b0cacbbfb490ca477eaa597439211d696\",\"bytes\":205280,\"sha256\":\"baf551078c91df350acc807e89dbc641334725c8976fee33b81106213731c263\"}",
+          "count": 1
+        },
+        {
+          "name": "new supervisor pin",
+          "from": "BOUNDARY_PIN = {\"gitBlob\":\"fac21fafad2f2b6c27896bfb36d379563e3bbf49\",\"bytes\":83570,\"sha256\":\"b87800b4eed34025e05ddc74bf6ee86396052e0ddc1f3cb7c1e1307d7e76145c\"}",
+          "to": "BOUNDARY_PIN = {\"gitBlob\":\"f3b62ff52286601f81bec687b4a4589a864395ea\",\"bytes\":86647,\"sha256\":\"d732832e5b35514a5671656f26ffd577b17dec859ce91380fc8be463da7faab6\"}",
+          "count": 1
+        },
+        {
+          "name": "five closed preparation controls",
+          "from": "['gnu-packet.json','gnu_boundary_probe.py','gnu_inputs.py','gnu_seam.py']",
+          "to": "['gnu-packet.json','gnu-retained-attempt3.json','gnu_boundary_probe.py','gnu_inputs.py','gnu_seam.py']",
+          "count": 2
+        },
+        {
+          "name": "exact five source description",
+          "from": "'exact four exclusively installed source controls'",
+          "to": "'exact five exclusively installed source and retained-original controls'",
+          "count": 1
+        },
+        {
+          "name": "parent retains admitted prefix object",
+          "from": "_input_ledger = None\n",
+          "to": "_input_ledger = None\n_retained = None\n",
+          "count": 1
+        },
+        {
+          "name": "current explicit continuation ledger schema",
+          "from": "pinkha-journal68-gnu-finite-public-inputs-v2",
+          "to": "pinkha-journal68-gnu-finite-public-inputs-v3",
+          "count": 1
+        },
+        {
+          "name": "strict retained and fresh read accounting",
+          "from": "            0 <= ledger['actualPayloadAndELFRangeBytesRead'] <= 234881024,\n            'reviewed complete actual input-ledger schema and counters')",
+          "to": "            ledger['retainedPayloadAndELFRangeBytesRead'] == core.RETAINED_INPUT_BYTES and\n            ledger['retainedPrefixQualification'] == _retained['summary'] and\n            0 <= ledger['freshPayloadAndELFRangeBytesRead'] and\n            ledger['actualPayloadAndELFRangeBytesRead'] ==\n                core.RETAINED_INPUT_BYTES+ledger['freshPayloadAndELFRangeBytesRead'] <= 234881024,\n            'reviewed complete continued input ledger and separately charged retained/fresh bytes')",
+          "count": 1
+        },
+        {
+          "name": "all original file witnesses survive the union",
+          "from": "        filemap[row['path']] = row\n    for source in packet['selectedSources']:",
+          "to": "        filemap[row['path']] = row\n    for old in _retained['observation']['inputLedger']['files']:\n        require(old['path'] in filemap and all(filemap[old['path']][k] == old[k]\n                for k in ('bytes','sha256','metadata11','first16BytesBase64','elf')) and\n                set(old['roles']) <= set(filemap[old['path']]['roles']) and\n                set(old['requestedPaths']) <= set(filemap[old['path']]['requestedPaths']),\n                'all50 retained byte/full11/ELF witnesses survive without substitution')\n    for source in packet['selectedSources']:",
+          "count": 1
+        },
+        {
+          "name": "all original namespace link and alias witnesses survive",
+          "from": "    require(len({x['path'] for x in links}) == len(links) and\n            len({x['path'] for x in aliases}) == len(aliases),'unique links/logical aliases')",
+          "to": "    require(len({x['path'] for x in links}) == len(links) and\n            len({x['path'] for x in aliases}) == len(aliases),'unique links/logical aliases')\n    retained_ledger = _retained['observation']['inputLedger']\n    for old in retained_ledger['namespaces']:\n        require(nsmap.get(old['path']) == old['metadata11'],'all23 retained namespace full11 exact')\n    for old in retained_ledger['symlinks']:\n        require(old in links,'all16 retained symlink full11/text rows exact')\n    for old in retained_ledger['logicalAliases']:\n        require(old in aliases,'all77 retained logical-to-physical mappings exact')",
+          "count": 1
+        },
+        {
+          "name": "complete retained/fresh original-job qualifier",
+          "from": "def qualify_observation(value,terminal,packet,request_pin):\n    require(value['schema'] == 'pinkha-journal68-gnu-observation-v1' and\n            value['status'] == 'PROVISIONAL_GNU_OBSERVATION_CANDIDATE_NOT_JOB_ACCEPTANCE' and\n            value['completed'] is True and value['error'] is None and not value['finalErrors'] and\n            value['allDirectChildrenReaped'] is True and\n            value['childLaunchEffectUncertainCount'] == 0,'complete actual provisional observation')\n    require(terminal['schema'] == 'pinkha-journal68-gnu-supervisor-terminal-v1' and\n            terminal['status'] == 'SUPERVISOR_OBSERVATION_COMPLETE_REQUIRES_ORIGINAL_F9_AND_JOB' and\n            terminal['qualifiedSupervisorOnly'] is True and terminal['error'] is None and\n            terminal['allExplicitFDsClosed'] is True and\n            all(x is True for x in terminal['finalChecks'].values()),\n            'exact qualified supervisor stream after persistence')\n    policy = value['policy']\n    require(policy['sourceControls'] == value['sourceControls'] and\n            policy['sourceControls'] == [request_pin,*_controls] and\n            policy['syscallRuleCount'] == 50 and policy['syscallRulesSHA256'] == b.RULE_SHA256 and\n            len(policy['negativeControls']) == 15 and\n            all(x['passed'] is True for x in policy['negativeControls']) and\n            all(int(policy['restrictedStatus'][k],16) == 0 for k in\n                ('CapInh','CapPrm','CapEff','CapBnd','CapAmb')) and\n            policy['restrictedStatus']['NoNewPrivs'] == '1','original complete policy/source join')\n    row = _ledger[0]\n    require(policy['leader']['pid'] == policy['leader']['pgid'] == policy['leader']['sid'] == row['pid']\n            and policy['leader']['ppid'] == os.getpid() and\n            policy['parentProcess'] == b.process_identity(os.getpid()),\n            'actual original f9 leader and current parent')\n    leader_key = str(row['pid'])+':'+str(policy['leader']['startTicks'])\n    require(_observed_group.get(leader_key) == policy['leader'],'independently sampled actual leader identity')\n    attempts = value['attempts']\n    require(type(attempts) is list and 48 <= len(attempts) <= 53 and\n            terminal['actualAttempts'] == terminal['actualDirectChildren'] == len(attempts) and\n            value['actualDirectChildrenWithHandles'] == len(attempts),\n            'complete actual serial action counts')\n    metadata = [x for x in attempts if x['kind'] == 'gcc-metadata']\n    dependencies = [x for x in attempts if x['kind'] == 'dependency-preprocessor']\n    loaders = [x for x in attempts if x['kind'] == 'target-bound-loader-list']\n    require(len(metadata) == 15 and len(dependencies) == 33 and len(loaders) <= 5,\n            'all fixed48 GCC vectors plus bounded genuine loader actions')\n    for expected,actual in zip(packet['metadataCommands'],metadata):\n        require(all(actual[k] == expected[k] for k in ('label','argv','cwd','stdin')),\n                'unchanged original ordered metadata/dry-run vector')\n    for expected,actual in zip(packet['dependencyCommands'],dependencies):\n        require(all(actual[k] == expected[k] for k in ('label','argv','cwd','stdin')),\n                'unchanged original ordered dependency vector')\n    expected_kinds = ['gcc-metadata']*13+['target-bound-loader-list']*len(loaders)+\\\n                     ['gcc-metadata']*2+['dependency-preprocessor']*33\n    require([x['kind'] for x in attempts] == expected_kinds,'exact serial command-family order')\n    files = {x['path']:x for x in value['inputLedger']['files']}\n    total = 0\n    for index,actual in enumerate(attempts):\n        require(actual['sequence'] == index and actual['exitCode'] == 0 and\n                actual['directReaped'] is True and actual['normalDirectCompletion'] is True and\n                actual['forcedCleanup'] is False and not actual['cleanupSignals'] and\n                not actual['cleanupErrors'] and all(actual['pipeEOF'].values()) and\n                actual['stdinWrittenBytes'] == actual['stdin']['bytes'] and\n                0 <= actual['elapsedSeconds'] <= 5,\n                'actual normal action/EOF/reap/time proof')\n        child = actual['processIdentity']\n        require(child['pid'] == actual['pid'] and child['ppid'] == row['pid'] and\n                child['pgid'] == child['sid'] == row['pid'] and child['startTicks'] > 0,\n                'direct GNU child belongs to exact original group')\n        for field in ('stdout','stderr'):\n            original = actual[field]\n            raw = base64.b64decode(original['base64'],validate=True)\n            require(len(raw) == original['bytes'] <= 131072 and\n                    hashlib.sha256(raw).hexdigest() == original['sha256'],\n                    'complete reversible original command output')\n            total += len(raw)\n        exe = actual['executable']\n        require(exe['path'] in files and all(files[exe['path']][k] == exe[k]\n                for k in ('bytes','sha256','metadata11')),'actual executed file wholepin in final ledger')\n    require(total == terminal['originalOutputBytes'] == value['actualOriginalActionOutputBytes']\n            and total <= 2097152,'exact complete combined original output count')\n    for actual in loaders:\n        parsed = actual['parsed']\n        target,loader = parsed['target'],parsed['loader']\n        require(parsed['targetRole'] in ('driver','cc1','as','collect2','ld') and\n                target['path'] in files and loader['path'] in files and\n                actual['argv'] == [files[target['path']]['elf']['interpreter'],'--list',target['path']]\n                and actual['executable'] == loader and actual['cwd'] == '/var/lib',\n                'loader invocation bound to that exact target own PT_INTERP')\n    require(value['scope'] == {'gnuMetadataAndDependencyActionsOnly':True,'goInvocations':0,\n             'cCompilations':0,'assemblerOrLinkerEntries':0,'testEvents':0,\n             'sourceOrCacheMutationAuthorized':False,'futureBuildAcceptance':False,\n             'reportedNewBytesArePostProbeWitnesses':True},'explicit no-compile/no-test scope')\n    return {'fixedGCCActions':48,'loaderActions':len(loaders),'actualActions':len(attempts),\n            'originalOutputBytes':total,'originalF9NormalClosure':True,\n            'allActualVectorsJoined':True,'noFutureRuntimeAcceptance':True}\n",
+          "to": "def reparse_retained_dry_run(value,core):\n    \"\"\"Only derive claims from retained bytes and the final physically audited ledger.\"\"\"\n    files = {row['path']:row for row in value['inputLedger']['files']}\n    aliases = {row['path']:row['physicalPath'] for row in value['inputLedger']['logicalAliases']}\n    class Claims:\n        def admit(self,requested,role,expected=None):\n            requested = core.normalized(requested)\n            require(expected is None and requested in aliases,'only an actual final explicit file alias')\n            physical = aliases[requested]\n            require(physical in files,'printed metadata points to a fully admitted final file')\n            record = files[physical]\n            require(role in record['roles'],'the original parser assigned this exact final input role')\n            if role in core.GCC_METADATA_PATHS:\n                require(requested == core.GCC_METADATA_PATHS[role],\n                        'same exact metadata-only reported GCC leaf')\n            if core.beneath(requested,core.GCC_PROGRAM_ROOT):\n                require(requested == core.GCC_PROGRAM_PATHS.get(role) or\n                        requested == core.GCC_METADATA_PATHS.get(role),\n                        'closed requested GNU program/metadata role')\n            if core.beneath(physical,core.GCC_PROGRAM_ROOT):\n                require(physical == core.GCC_PROGRAM_PATHS.get(role) or\n                        physical == core.GCC_METADATA_PATHS.get(role),\n                        'closed physical GNU program/metadata role')\n            return json.loads(canonical(record))\n    original = _retained['observation']\n    tools = {'driver':files[original['policy']['driver']['path']]}\n    for row in original['attempts'][3:7]:\n        tools[row['parsed']['role']] = files[row['parsed']['input']['path']]\n    retained_raw = base64.b64decode(original['attempts'][18]['stderr']['base64'],validate=True)\n    parsed = b.dry_run_files(retained_raw,Claims(),tools,core,core.RETAINED_OUTPUT+'/temporary')\n    require(value['retainedDryRunNetParsed'] == parsed,\n            'exact original dry-run output independently reparses under only the two metadata roles')\n    return {'retainedDryRunOutputSHA256':original['attempts'][18]['stderr']['sha256'],\n            'parsedMetadataFiles':len(parsed['explicitFilePins']),\n            'printedStagesDispatched':0,'payloadBytesReread':0}\n\ndef qualify_observation(value,terminal,packet,request_pin,core):\n    require(value['schema'] == 'pinkha-journal68-gnu-continuation-observation-v1' and\n            value['status'] == 'PROVISIONAL_GNU_OBSERVATION_CANDIDATE_NOT_JOB_ACCEPTANCE' and\n            value['completed'] is True and value['error'] is None and not value['finalErrors'] and\n            value['allDirectChildrenReaped'] is True and\n            value['childLaunchEffectUncertainCount'] == 0,'complete actual provisional observation')\n    require(terminal['schema'] == 'pinkha-journal68-gnu-supervisor-continuation-terminal-v1' and\n            terminal['status'] == 'SUPERVISOR_OBSERVATION_COMPLETE_REQUIRES_ORIGINAL_F9_AND_JOB' and\n            terminal['qualifiedSupervisorOnly'] is True and terminal['error'] is None and\n            terminal['allExplicitFDsClosed'] is True and\n            all(x is True for x in terminal['finalChecks'].values()),\n            'exact qualified supervisor stream after persistence')\n    policy = value['policy']\n    require(policy['sourceControls'] == value['sourceControls'] and\n            policy['sourceControls'] == [request_pin,*_controls] and\n            policy['syscallRuleCount'] == 50 and policy['syscallRulesSHA256'] == b.RULE_SHA256 and\n            len(policy['negativeControls']) == 15 and\n            all(x['passed'] is True for x in policy['negativeControls']) and\n            all(int(policy['restrictedStatus'][k],16) == 0 for k in\n                ('CapInh','CapPrm','CapEff','CapBnd','CapAmb')) and\n            policy['restrictedStatus']['NoNewPrivs'] == '1','original complete policy/source join')\n    row = _ledger[0]\n    require(policy['leader']['pid'] == policy['leader']['pgid'] == policy['leader']['sid'] == row['pid']\n            and policy['leader']['ppid'] == os.getpid() and\n            policy['parentProcess'] == b.process_identity(os.getpid()),\n            'actual original f9 leader and current parent')\n    leader_key = str(row['pid'])+':'+str(policy['leader']['startTicks'])\n    require(_observed_group.get(leader_key) == policy['leader'],'independently sampled actual leader identity')\n    require(_retained is not None and\n            value['retainedPrefixQualification'] == _retained['summary'] and\n            value['retainedAttempts'] == _retained['observation']['attempts'] and\n            terminal['retainedSuccessfulActions'] == 19 and\n            value['retainedOriginalOutputBytes'] == terminal['retainedOriginalOutputBytes'] ==\n                core.RETAINED_OUTPUT_BYTES,\n            'the original19 successful rows and failed original owner remain unchanged')\n    fresh = value['attempts']\n    require(type(fresh) is list and len(fresh) == 34 and\n            terminal['actualAttempts'] == terminal['actualDirectChildren'] == len(fresh) and\n            value['actualDirectChildrenWithHandles'] == len(fresh) and\n            value['observedDirectChildIdentities'] == [x['processIdentity'] for x in fresh],\n            'exactly34 new actual direct children, never19 synthetic process entries')\n    attempts = value['retainedAttempts'] + fresh\n    metadata = [x for x in attempts if x['kind'] == 'gcc-metadata']\n    dependencies = [x for x in attempts if x['kind'] == 'dependency-preprocessor']\n    loaders = [x for x in attempts if x['kind'] == 'target-bound-loader-list']\n    require(len(metadata) == 15 and len(dependencies) == 33 and len(loaders) == 5,\n            'all fixed48 GCC vectors plus bounded genuine loader actions')\n    for expected,actual in zip(packet['metadataCommands'],metadata):\n        require(all(actual[k] == expected[k] for k in ('label','argv','cwd','stdin')),\n                'unchanged original ordered metadata/dry-run vector')\n    for expected,actual in zip(packet['dependencyCommands'],dependencies):\n        require(all(actual[k] == expected[k] for k in ('label','argv','cwd','stdin')),\n                'unchanged original ordered dependency vector')\n    expected_kinds = ['gcc-metadata']*13+['target-bound-loader-list']*len(loaders)+\\\n                     ['gcc-metadata']*2+['dependency-preprocessor']*33\n    require([x['kind'] for x in attempts] == expected_kinds,'exact serial command-family order')\n    files = {x['path']:x for x in value['inputLedger']['files']}\n    total = 0\n    for index,actual in enumerate(attempts):\n        require(actual['sequence'] == (index if index < 19 else index-19) and actual['exitCode'] == 0 and\n                actual['directReaped'] is True and actual['normalDirectCompletion'] is True and\n                actual['forcedCleanup'] is False and not actual['cleanupSignals'] and\n                not actual['cleanupErrors'] and all(actual['pipeEOF'].values()) and\n                actual['stdinWrittenBytes'] == actual['stdin']['bytes'] and\n                0 <= actual['elapsedSeconds'] <= 5,\n                'actual normal action/EOF/reap/time proof')\n        child = actual['processIdentity']\n        owner_pid = 77450 if index < 19 else row['pid']\n        require(child['pid'] == actual['pid'] and child['ppid'] == owner_pid and\n                child['pgid'] == child['sid'] == owner_pid and child['startTicks'] > 0,\n                'retained and fresh children each bind their own original group; no old PID probe')\n        for field in ('stdout','stderr'):\n            original = actual[field]\n            raw = base64.b64decode(original['base64'],validate=True)\n            require(len(raw) == original['bytes'] <= 131072 and\n                    hashlib.sha256(raw).hexdigest() == original['sha256'],\n                    'complete reversible original command output')\n            total += len(raw)\n        exe = actual['executable']\n        require(exe['path'] in files and all(files[exe['path']][k] == exe[k]\n                for k in ('bytes','sha256','metadata11')),'actual executed file wholepin in final ledger')\n    fresh_total = sum(x[stream]['bytes'] for x in fresh for stream in ('stdout','stderr'))\n    require(fresh_total == terminal['originalOutputBytes'] == value['actualOriginalActionOutputBytes']\n            and total == fresh_total+core.RETAINED_OUTPUT_BYTES ==\n                terminal['combinedOriginalOutputBytes'] == value['combinedOriginalActionOutputBytes']\n            and total <= 2097152,'exact retained/fresh output counts under the original combined cap')\n    for actual in loaders:\n        parsed = actual['parsed']\n        target,loader = parsed['target'],parsed['loader']\n        require(parsed['targetRole'] in ('driver','cc1','as','collect2','ld') and\n                target['path'] in files and loader['path'] in files and\n                actual['argv'] == [files[target['path']]['elf']['interpreter'],'--list',target['path']]\n                and actual['executable'] == loader and actual['cwd'] == '/var/lib',\n                'loader invocation bound to that exact target own PT_INTERP')\n    require(value['scope'] == {'gnuMetadataAndDependencyActionsOnly':True,'goInvocations':0,\n             'cCompilations':0,'assemblerOrLinkerEntries':0,'testEvents':0,\n             'sourceOrCacheMutationAuthorized':False,'futureBuildAcceptance':False,\n             'reportedNewBytesArePostProbeWitnesses':True},'explicit no-compile/no-test scope')\n    expected_summary = {'metadataActions':13,'loaderRoleRows':5,'retainedLoaderInvocations':5,\n        'actualLoaderInvocations':0,'dryRunActions':2,'dependencyActions':33,\n        'fixedGCCActions':48,'retainedTopLevelActions':19,'freshTopLevelActions':34,\n        'combinedTopLevelActions':53,'actualTopLevelActions':34}\n    require(value['commandSummary'] == expected_summary,\n            'closed combined coverage without relabeling retained observations as new invocations')\n    dry_join = reparse_retained_dry_run(value,core)\n    return {'fixedGCCActions':48,'retainedLoaderActions':5,'actualLoaderActions':0,\n            'retainedSuccessfulActions':19,'actualActions':34,'combinedActions':53,\n            'retainedOriginalJobStatus':'failed','retainedOriginalExitCode':1,\n            'originalOutputBytes':fresh_total,'retainedOutputBytes':core.RETAINED_OUTPUT_BYTES,\n            'combinedOriginalOutputBytes':total,'originalF9NormalClosure':True,\n            'retainedOriginalGroupClosedNormally':True,'retainedDryRunReparsed':dry_join,\n            'allActualVectorsJoined':True,'noFutureRuntimeAcceptance':True}\n",
+          "count": 1
+        },
+        {
+          "name": "main owns retained object",
+          "from": "global b,_owned,_input_ledger,_controls,_output_created,_setup_prep_allocation",
+          "to": "global b,_owned,_input_ledger,_controls,_output_created,_setup_prep_allocation,_retained",
+          "count": 1
+        },
+        {
+          "name": "capsule constants joined to supervisor",
+          "from": "                b.PACKET_BYTES == PACKET_PIN['bytes'] and b.PACKET_SHA256 == PACKET_PIN['sha256'],\n                'whole reviewed library/packet constants reused')",
+          "to": "                b.PACKET_BYTES == PACKET_PIN['bytes'] and b.PACKET_SHA256 == PACKET_PIN['sha256'] and\n                b.RETAINED_BYTES == RETAINED_PIN['bytes'] and\n                b.RETAINED_SHA256 == RETAINED_PIN['sha256'],\n                'whole reviewed library/packet/capsule constants reused')",
+          "count": 1
+        },
+        {
+          "name": "whole capsule source read",
+          "from": "        packet_raw,packet_pin = source_read(PACKET,PACKET_PIN['bytes'],PACKET_PIN['sha256'])\n",
+          "to": "        packet_raw,packet_pin = source_read(PACKET,PACKET_PIN['bytes'],PACKET_PIN['sha256'])\n        retained_raw,retained_pin = source_read(RETAINED,RETAINED_PIN['bytes'],RETAINED_PIN['sha256'])\n",
+          "count": 1
+        },
+        {
+          "name": "capsule independent Git pin and fifth control",
+          "from": "        require(git_hash(core_raw) == CORE_PIN['gitBlob'] and\n                git_hash(packet_raw) == PACKET_PIN['gitBlob'],'whole fixed core/packet Git identities')\n        source_map = {'parent':own_pin,'supervisor':boundary_pin,'core':core_pin,'packet':packet_pin}",
+          "to": "        require(git_hash(core_raw) == CORE_PIN['gitBlob'] and\n                git_hash(packet_raw) == PACKET_PIN['gitBlob'] and\n                git_hash(retained_raw) == RETAINED_PIN['gitBlob'],\n                'whole fixed core/packet/capsule Git identities')\n        source_map = {'parent':own_pin,'supervisor':boundary_pin,'core':core_pin,\n                      'packet':packet_pin,'retained':retained_pin}",
+          "count": 1
+        },
+        {
+          "name": "fresh metadata join before any owned outputs",
+          "from": "        _input_ledger = core.Inputs(packet['selectedSources'],input_checkpoint)\n        for source in packet['selectedSources']:",
+          "to": "        _input_ledger = core.Inputs(packet['selectedSources'],input_checkpoint)\n        _retained = _input_ledger.restore_retained_prefix(retained_raw,packet_raw)\n        for source in packet['selectedSources']:",
+          "count": 1
+        },
+        {
+          "name": "charge only new parent reads over the inherited total",
+          "from": "            'parentInputReadBytes':parent_inputs['actualPayloadAndELFRangeBytesRead'],",
+          "to": "            'parentInputReadBytes':parent_inputs['freshPayloadAndELFRangeBytesRead'],\n            'retainedPrefixQualification':_retained['summary'],",
+          "count": 1
+        },
+        {
+          "name": "complete qualifier core argument",
+          "from": "qualification = qualify_observation(value,terminal,packet,request_pin)",
+          "to": "qualification = qualify_observation(value,terminal,packet,request_pin,core)",
+          "count": 1
+        },
+        {
+          "name": "explicit continuation candidate schema",
+          "from": "pinkha-journal68-gnu-owner-candidate-v1",
+          "to": "pinkha-journal68-gnu-owner-continuation-candidate-v1",
+          "count": 1
+        },
+        {
+          "name": "candidate preserves original-failure provenance",
+          "from": "            'actualInputReadBytes':value['inputLedger']['actualPayloadAndELFRangeBytesRead'],",
+          "to": "            'actualInputReadBytes':value['inputLedger']['actualPayloadAndELFRangeBytesRead'],\n            'retainedInputReadBytes':core.RETAINED_INPUT_BYTES,\n            'freshInputReadBytes':value['inputLedger']['freshPayloadAndELFRangeBytesRead'],\n            'retainedPrefixQualification':_retained['summary'],",
+          "count": 1
+        },
+        {
+          "name": "explicit continuation final stdout schema",
+          "from": "pinkha-journal68-gnu-owner-qualified-stdout-v1",
+          "to": "pinkha-journal68-gnu-owner-continuation-qualified-stdout-v1",
+          "count": 1
+        },
+        {
+          "name": "whole same-PID loader count/hash successor",
+          "from": "SUPERVISOR_LOADER = \"import hashlib,os,stat,sys,time\\np=sys.argv[1]\\nassert len(sys.argv)==5 and p==\\\"/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation4/gnu_boundary_probe.py\\\"\\nassert sys.flags.isolated==1 and sys.flags.optimize==0 and sys.dont_write_bytecode\\nd=os.open(\\\"/\\\",os.O_PATH|os.O_DIRECTORY|os.O_CLOEXEC)\\ntry:\\n for x in p.split(\\\"/\\\")[1:-1]:\\n  n=os.open(x,os.O_PATH|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=d)\\n  os.close(d);d=n\\n f=os.open(p.rsplit(\\\"/\\\",1)[1],os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC,dir_fd=d)\\n try:\\n  s=os.fstat(f)\\n  ident=lambda v:(v.st_dev,v.st_ino,v.st_mode,v.st_uid,v.st_gid,v.st_nlink,v.st_size,v.st_blocks,v.st_atime_ns,v.st_mtime_ns,v.st_ctime_ns)\\n  assert stat.S_ISREG(s.st_mode) and s.st_uid==s.st_gid==0 and s.st_nlink==1 and stat.S_IMODE(s.st_mode)==0o600 and s.st_size==83570\\n  raw=bytearray()\\n  while len(raw)<=83570:\\n   part=os.read(f,min(65536,83571-len(raw)))\\n   if not part:break\\n   raw.extend(part)\\n  assert len(raw)==83570 and hashlib.sha256(raw).hexdigest()==\\\"b87800b4eed34025e05ddc74bf6ee86396052e0ddc1f3cb7c1e1307d7e76145c\\\"\\n  assert ident(os.fstat(f))==ident(s)==ident(os.stat(p.rsplit(\\\"/\\\",1)[1],dir_fd=d,follow_symlinks=False))\\n finally:os.close(f)\\nfinally:os.close(d)\\nsys.argv=sys.argv[1:]\\nexec(compile(bytes(raw),p,\\\"exec\\\"),{\\\"__name__\\\":\\\"__main__\\\",\\\"__file__\\\":p})\\n\"",
+          "to": "SUPERVISOR_LOADER = \"import hashlib,os,stat,sys,time\\np=sys.argv[1]\\nassert len(sys.argv)==5 and p==\\\"/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation4/gnu_boundary_probe.py\\\"\\nassert sys.flags.isolated==1 and sys.flags.optimize==0 and sys.dont_write_bytecode\\nd=os.open(\\\"/\\\",os.O_PATH|os.O_DIRECTORY|os.O_CLOEXEC)\\ntry:\\n for x in p.split(\\\"/\\\")[1:-1]:\\n  n=os.open(x,os.O_PATH|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=d)\\n  os.close(d);d=n\\n f=os.open(p.rsplit(\\\"/\\\",1)[1],os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC,dir_fd=d)\\n try:\\n  s=os.fstat(f)\\n  ident=lambda v:(v.st_dev,v.st_ino,v.st_mode,v.st_uid,v.st_gid,v.st_nlink,v.st_size,v.st_blocks,v.st_atime_ns,v.st_mtime_ns,v.st_ctime_ns)\\n  assert stat.S_ISREG(s.st_mode) and s.st_uid==s.st_gid==0 and s.st_nlink==1 and stat.S_IMODE(s.st_mode)==0o600 and s.st_size==86647\\n  raw=bytearray()\\n  while len(raw)<=86647:\\n   part=os.read(f,min(65536,86648-len(raw)))\\n   if not part:break\\n   raw.extend(part)\\n  assert len(raw)==86647 and hashlib.sha256(raw).hexdigest()==\\\"d732832e5b35514a5671656f26ffd577b17dec859ce91380fc8be463da7faab6\\\"\\n  assert ident(os.fstat(f))==ident(s)==ident(os.stat(p.rsplit(\\\"/\\\",1)[1],dir_fd=d,follow_symlinks=False))\\n finally:os.close(f)\\nfinally:os.close(d)\\nsys.argv=sys.argv[1:]\\nexec(compile(bytes(raw),p,\\\"exec\\\"),{\\\"__name__\\\":\\\"__main__\\\",\\\"__file__\\\":p})\\n\"",
+          "count": 1
+        },
+        {
+          "name": "explicit continuation request schema",
+          "from": "request = {'schema':'pinkha-journal68-gnu-boundary-request-v1'",
+          "to": "request = {'schema':'pinkha-journal68-gnu-continuation-boundary-request-v1'",
+          "count": 1
+        },
+        {
+          "name": "final explicit-schema supervisor pin",
+          "from": "BOUNDARY_PIN = {\"gitBlob\":\"f3b62ff52286601f81bec687b4a4589a864395ea\",\"bytes\":86647,\"sha256\":\"d732832e5b35514a5671656f26ffd577b17dec859ce91380fc8be463da7faab6\"}",
+          "to": "BOUNDARY_PIN = {\"gitBlob\":\"1e89fe3392b352c44b2ec6beeb68445465d2b213\",\"bytes\":86660,\"sha256\":\"38dbf8345bf07ca8ae075d05d214c30549357cd27ee4d5f43503982fc919d019\"}",
+          "count": 1
+        },
+        {
+          "name": "whole final explicit-schema supervisor loader",
+          "from": "SUPERVISOR_LOADER = \"import hashlib,os,stat,sys,time\\np=sys.argv[1]\\nassert len(sys.argv)==5 and p==\\\"/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation4/gnu_boundary_probe.py\\\"\\nassert sys.flags.isolated==1 and sys.flags.optimize==0 and sys.dont_write_bytecode\\nd=os.open(\\\"/\\\",os.O_PATH|os.O_DIRECTORY|os.O_CLOEXEC)\\ntry:\\n for x in p.split(\\\"/\\\")[1:-1]:\\n  n=os.open(x,os.O_PATH|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=d)\\n  os.close(d);d=n\\n f=os.open(p.rsplit(\\\"/\\\",1)[1],os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC,dir_fd=d)\\n try:\\n  s=os.fstat(f)\\n  ident=lambda v:(v.st_dev,v.st_ino,v.st_mode,v.st_uid,v.st_gid,v.st_nlink,v.st_size,v.st_blocks,v.st_atime_ns,v.st_mtime_ns,v.st_ctime_ns)\\n  assert stat.S_ISREG(s.st_mode) and s.st_uid==s.st_gid==0 and s.st_nlink==1 and stat.S_IMODE(s.st_mode)==0o600 and s.st_size==86647\\n  raw=bytearray()\\n  while len(raw)<=86647:\\n   part=os.read(f,min(65536,86648-len(raw)))\\n   if not part:break\\n   raw.extend(part)\\n  assert len(raw)==86647 and hashlib.sha256(raw).hexdigest()==\\\"d732832e5b35514a5671656f26ffd577b17dec859ce91380fc8be463da7faab6\\\"\\n  assert ident(os.fstat(f))==ident(s)==ident(os.stat(p.rsplit(\\\"/\\\",1)[1],dir_fd=d,follow_symlinks=False))\\n finally:os.close(f)\\nfinally:os.close(d)\\nsys.argv=sys.argv[1:]\\nexec(compile(bytes(raw),p,\\\"exec\\\"),{\\\"__name__\\\":\\\"__main__\\\",\\\"__file__\\\":p})\\n\"",
+          "to": "SUPERVISOR_LOADER = \"import hashlib,os,stat,sys,time\\np=sys.argv[1]\\nassert len(sys.argv)==5 and p==\\\"/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation4/gnu_boundary_probe.py\\\"\\nassert sys.flags.isolated==1 and sys.flags.optimize==0 and sys.dont_write_bytecode\\nd=os.open(\\\"/\\\",os.O_PATH|os.O_DIRECTORY|os.O_CLOEXEC)\\ntry:\\n for x in p.split(\\\"/\\\")[1:-1]:\\n  n=os.open(x,os.O_PATH|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=d)\\n  os.close(d);d=n\\n f=os.open(p.rsplit(\\\"/\\\",1)[1],os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC,dir_fd=d)\\n try:\\n  s=os.fstat(f)\\n  ident=lambda v:(v.st_dev,v.st_ino,v.st_mode,v.st_uid,v.st_gid,v.st_nlink,v.st_size,v.st_blocks,v.st_atime_ns,v.st_mtime_ns,v.st_ctime_ns)\\n  assert stat.S_ISREG(s.st_mode) and s.st_uid==s.st_gid==0 and s.st_nlink==1 and stat.S_IMODE(s.st_mode)==0o600 and s.st_size==86660\\n  raw=bytearray()\\n  while len(raw)<=86660:\\n   part=os.read(f,min(65536,86661-len(raw)))\\n   if not part:break\\n   raw.extend(part)\\n  assert len(raw)==86660 and hashlib.sha256(raw).hexdigest()==\\\"38dbf8345bf07ca8ae075d05d214c30549357cd27ee4d5f43503982fc919d019\\\"\\n  assert ident(os.fstat(f))==ident(s)==ident(os.stat(p.rsplit(\\\"/\\\",1)[1],dir_fd=d,follow_symlinks=False))\\n finally:os.close(f)\\nfinally:os.close(d)\\nsys.argv=sys.argv[1:]\\nexec(compile(bytes(raw),p,\\\"exec\\\"),{\\\"__name__\\\":\\\"__main__\\\",\\\"__file__\\\":p})\\n\"",
+          "count": 1
+        }
+      ],
+      "forwardWholeSourceEqual": true,
+      "reverseWholeSourceEqual": true
+    }
+  ],
+  "functionMap": [
+    {
+      "role": "core",
+      "method": "Textual whole top-level definition bodies through their next nonindented statement, trailing empty separator lines excluded; not Python parsing or semantic execution.",
+      "unchanged": [
+        {
+          "name": "require",
+          "kind": "def",
+          "gitBlob": "4968ee74e8dbd121ba1d134bb661d9163432175b",
+          "bytes": 107,
+          "sha256": "29bff3b66091a12cfe6af2d66eded044e4a6a8e3f397370ef2bab21357dacce1"
+        },
+        {
+          "name": "canonical",
+          "kind": "def",
+          "gitBlob": "88cba6f009d54e4e66c2676a5e3f1d7becd44648",
+          "bytes": 164,
+          "sha256": "ec53536b8145270dcd3250022d38d061c249d1da0ea48d909ee0783cfc00a420"
+        },
+        {
+          "name": "full11",
+          "kind": "def",
+          "gitBlob": "c87f57f52de00c3f2ab050035848f55efd72d303",
+          "bytes": 238,
+          "sha256": "10f07025b5ecb3966be9da00f60e0207ae7e641a0c9a76c773c09fade14c97df"
+        },
+        {
+          "name": "metadata_shape",
+          "kind": "def",
+          "gitBlob": "ebdbb816e2b733b8b33cdb28a82ae502934e2c4c",
+          "bytes": 363,
+          "sha256": "3c536e477899e499bc319cb5ca94f453de5493fb94259861ca25acf7b4e2ed11"
+        },
+        {
+          "name": "sha_shape",
+          "kind": "def",
+          "gitBlob": "53cbaae8a99ce2e011f062098c716fc8f6eeae62",
+          "bytes": 130,
+          "sha256": "2d88e1f158416578512a7246aba405c8a5d9413536ff06547c74404c45ee65fe"
+        },
+        {
+          "name": "normalized",
+          "kind": "def",
+          "gitBlob": "7ced65493b7740278d1d9c8b0a4e8e4c1cce5c69",
+          "bytes": 562,
+          "sha256": "62470448096628c3a745b3f615d0f01d9493659538c9733da39c67235401caaf"
+        },
+        {
+          "name": "beneath",
+          "kind": "def",
+          "gitBlob": "b0da8b0e610bdb9637d644ce8a826874d7ee5f0a",
+          "bytes": 80,
+          "sha256": "862b8caf7cb6f865415d3bd196068dd9118d9358db93842f1a24564106509e61"
+        },
+        {
+          "name": "source_path",
+          "kind": "def",
+          "gitBlob": "b44472a1448e5f4781afeb12d3223a5c6f5e9ad8",
+          "bytes": 85,
+          "sha256": "f7d88743cc295a99a9aa0a397d55334e4f7a5853550ecb6440e26f1047e8e4dd"
+        },
+        {
+          "name": "path_allowed",
+          "kind": "def",
+          "gitBlob": "eccf9c40ea8851a8d1c3774d9856032ef263abe1",
+          "bytes": 74,
+          "sha256": "ff975808ef4c1e5ef9cb94469d48c6a022172907c50b124efe37c8277e422780"
+        },
+        {
+          "name": "require_pin",
+          "kind": "def",
+          "gitBlob": "f509a3372c1af9a2d52526bd4f20ef8f05e20130",
+          "bytes": 464,
+          "sha256": "b304f421802d9a1192cbd2ddaf14f4abe2b562e29c8f8f17b5f994b33acd299c"
+        },
+        {
+          "name": "pread_exact",
+          "kind": "def",
+          "gitBlob": "bd61b7e49c11eca5e466edf1c67012bed0b90d5e",
+          "bytes": 606,
+          "sha256": "be20a82fafe800559dc2fd207972abe3e9423adc564e8c45f0c31f93298d43e3"
+        },
+        {
+          "name": "elf_metadata",
+          "kind": "def",
+          "gitBlob": "2c7ebec751a2caa2119129c6e95ce16fd1e1b490",
+          "bytes": 4792,
+          "sha256": "f080991afdd994810aafbbf5335dbec980dd6e7dfcbfc99bb8f4669fb84fad35"
+        },
+        {
+          "name": "parse_dependency_output",
+          "kind": "def",
+          "gitBlob": "b4661988515a49f14918a2f097482e9ea28a9b89",
+          "bytes": 2399,
+          "sha256": "c529df66c8542fe45dd9338b61565cbd2692343521b1be46fc2b4508074e0bbe"
+        },
+        {
+          "name": "parse_loader_output",
+          "kind": "def",
+          "gitBlob": "53d6c1b052519ddc79ea21bcea5793a5aae11588",
+          "bytes": 1947,
+          "sha256": "79210da66d4a4a22a7d307eee3224286413d18a57f67f50a757a8ec840288cb6"
+        }
+      ],
+      "changed": [
+        {
+          "name": "system_path",
+          "kind": "def",
+          "before": {
+            "gitBlob": "b8b25800b153e77110bd30b607d1311a0d814d9e",
+            "bytes": 188,
+            "sha256": "9a9490154061653dd47e8dfa9d685c0ab46fe6119f50cf082e20b16e0248cf3c"
+          },
+          "after": {
+            "gitBlob": "8d05e9397b5823b44b97294b55face214dcc9188",
+            "bytes": 239,
+            "sha256": "4546a73803bd6f6a8e97e1a731e4faa073d4ca706930db4a9f74792a6d46fba7"
+          }
+        },
+        {
+          "name": "Inputs",
+          "kind": "class",
+          "before": {
+            "gitBlob": "3e2d916aa0506bb960bf830001c345414d4cfb98",
+            "bytes": 24894,
+            "sha256": "632a9d1efe312ff5118ae131f0bb9a18ea40580e4ed8e9835b660d9876fb76be"
+          },
+          "after": {
+            "gitBlob": "2c7a3d368c5266b9877ad9a60ac7f0e41b4ae202",
+            "bytes": 29545,
+            "sha256": "174bc5c2ed4947cc60cfbd598c98acbdac10558fbe88db0c9c1c9158d98c8220"
+          }
+        }
+      ],
+      "added": [
+        {
+          "name": "exact_raw_pin",
+          "kind": "def",
+          "gitBlob": "e72ec9152f113c91ca20956501c138a6d3ad726b",
+          "bytes": 337,
+          "sha256": "6f1957c8f909e027332b40b827fd922e51e36f842e77685db794c9f40ddbf715"
+        },
+        {
+          "name": "qualify_retained_prefix",
+          "kind": "def",
+          "gitBlob": "f9595e688828613fd0b1142e4702aa0079f9c1b0",
+          "bytes": 13762,
+          "sha256": "5e46a2da3203fcab45634e57dc645adcacd1c2ed1a6d2de99fa9277e63ad008e"
+        }
+      ],
+      "removed": [],
+      "sourceChangesOutsideDefinitionsIncludedInFullLiteralInverse": true
+    },
+    {
+      "role": "supervisor",
+      "method": "Textual whole top-level definition bodies through their next nonindented statement, trailing empty separator lines excluded; not Python parsing or semantic execution.",
+      "unchanged": [
+        {
+          "name": "require",
+          "kind": "def",
+          "gitBlob": "5fc6d0658e3628eb350939576d248394d19f5197",
+          "bytes": 104,
+          "sha256": "b1f5d0b5c7aeeaeaa173789e463119217ad143491af6193bd0bbf71b59cab1e2"
+        },
+        {
+          "name": "check_time",
+          "kind": "def",
+          "gitBlob": "9365a6e5484c51f95c428d20a655a8d0b7c6826e",
+          "bytes": 117,
+          "sha256": "523985851338d40b5cf64d7e5c7047a6f53ce5997b16aa42eeb3a4a07f4962c7"
+        },
+        {
+          "name": "interrupted",
+          "kind": "def",
+          "gitBlob": "c5cac0c42ed192dc3d7dcee868d87bf3e81c7292",
+          "bytes": 111,
+          "sha256": "67b97466c357e409410762ab57550938b375b90e433708f6658550490024fd04"
+        },
+        {
+          "name": "CapHeader",
+          "kind": "class",
+          "gitBlob": "8494625bbeec20987865f2a9e656601ddb166d65",
+          "bytes": 104,
+          "sha256": "1b751b8b0ce376a8f040cde5831aba3a012a17eedc096ce54e57751472d33bfc"
+        },
+        {
+          "name": "CapData",
+          "kind": "class",
+          "gitBlob": "b8e2135af9573e64b5763b72494cbd3513e4dfbe",
+          "bytes": 163,
+          "sha256": "ecf61c27711be39aa54156d2007a6fa422d57d004debe6db22581ca5bdbfab0f"
+        },
+        {
+          "name": "Comparison",
+          "kind": "class",
+          "gitBlob": "ef21d2d9bf361389ca9219baef043a0290149214",
+          "bytes": 174,
+          "sha256": "38f99ab28522ad10e406ee90218e3a90fb02c580cf2cfd86822b3db7816bd12e"
+        },
+        {
+          "name": "SeccompVersion",
+          "kind": "class",
+          "gitBlob": "92bc8f2b372913d1a80d3b79e17a119fc472ce85",
+          "bytes": 134,
+          "sha256": "29c16a98ad9d4cb339a13769bfb79423ef321c2bf6286162aeeea8d3a7838cc1"
+        },
+        {
+          "name": "acquired_fd",
+          "kind": "def",
+          "gitBlob": "98a4653fae674b90ae8493afa2f4a63ff8e4ab63",
+          "bytes": 276,
+          "sha256": "b4dcc0600822e8edb35cb390abf9b6ceb8aa2b06d36fefa211808223fc87e458"
+        },
+        {
+          "name": "close_fd",
+          "kind": "def",
+          "gitBlob": "972b199b8d2d8e62c87312223babef1dc24b6edb",
+          "bytes": 118,
+          "sha256": "6b61576c68f5bfc28d84157455adae763ab0c01d14d211cd3ace87c2e4f9b679"
+        },
+        {
+          "name": "owned_socket",
+          "kind": "def",
+          "gitBlob": "c7ae0bc8caa2060b514d54cbed6afbc828c9aa99",
+          "bytes": 356,
+          "sha256": "ca6e5b91b425aeec5900a71dee227872a9d4fffecc98e332addf97755960e178"
+        },
+        {
+          "name": "close_sockets",
+          "kind": "def",
+          "gitBlob": "cc0b2c4744ca7f6214de41b4ea31c12d0089a2bc",
+          "bytes": 283,
+          "sha256": "703eed92e7d4d9a70a89ea151a56c62b68e97aded7bf3bdb9836dfd325a2ee0c"
+        },
+        {
+          "name": "close_fds",
+          "kind": "def",
+          "gitBlob": "28f3dc432e8a722a6594dd1f71e87e75821fe8d3",
+          "bytes": 312,
+          "sha256": "bf0c898a52a621e73e5f74da1844d00f4a3a52281a60005265ecaefa89156003"
+        },
+        {
+          "name": "bounded_names",
+          "kind": "def",
+          "gitBlob": "00b5559e1bdc3ca728f5c451b406c1fb18c1f5d9",
+          "bytes": 278,
+          "sha256": "690b52eecfdaf83a038e1537abb805779f8266c1e3f7300563cbe672828e81af"
+        },
+        {
+          "name": "self_fds",
+          "kind": "def",
+          "gitBlob": "248d67a014a049aeb19fe8f131dc83b084623750",
+          "bytes": 379,
+          "sha256": "ee1773e2790f6961eddb773fdeb3aac0ed1a3f3946487544d3fd1822a732f6dc"
+        },
+        {
+          "name": "no_inherited_descriptors",
+          "kind": "def",
+          "gitBlob": "ec9056bbab2a788c2ae75f9fa91be70b60982e72",
+          "bytes": 1375,
+          "sha256": "a20ae31ead62d1f567dc53b3bb55dfdef7a88e79538a3be7680100f960fcd510"
+        },
+        {
+          "name": "physical_open",
+          "kind": "def",
+          "gitBlob": "08454d105df97ee34a9c6552a676cf9aa0120c6b",
+          "bytes": 873,
+          "sha256": "8512c3a35770e64a40b2d37a4cd57e87a6a21ad391deb8e8ec631ece32494415"
+        },
+        {
+          "name": "proc_read",
+          "kind": "def",
+          "gitBlob": "8c9d37a77d66757e09d48e2c66edaf6778c6305c",
+          "bytes": 491,
+          "sha256": "cf6c62bd9dd9c9ad7ff4801c2a1ba33ed3fa4adcaee2a469c82deb82c9ab8de4"
+        },
+        {
+          "name": "status_fields",
+          "kind": "def",
+          "gitBlob": "fa09b3f7442934f161be777561e22a3e44c69913",
+          "bytes": 312,
+          "sha256": "e7f9aead8a3982163d61b29d7b8c55c7c94bbdafd8a4cef03c5a5c61ccdcdf1b"
+        },
+        {
+          "name": "checked_zero",
+          "kind": "def",
+          "gitBlob": "2f950942c7c454b2898371e3ee27c18bb5b31602",
+          "bytes": 97,
+          "sha256": "fd4765a219e6fe254c5aa4450668881a736796950793a52b518e69239cae9124"
+        },
+        {
+          "name": "libc_interface",
+          "kind": "def",
+          "gitBlob": "6f7168370860616f837c395e9801811d357d48c1",
+          "bytes": 721,
+          "sha256": "6eb0523c6d4e97fcc8c7047f11d00882e556698c9bc195941688e476cae6123f"
+        },
+        {
+          "name": "restrict_capabilities",
+          "kind": "def",
+          "gitBlob": "8c05b24b6ad64d8436530187fe39d21391823211",
+          "bytes": 1483,
+          "sha256": "9fec7f03d8f6b5bdb47ccdb42c9d86d9eb6a292745eba9bc637deb1f616eb4f5"
+        },
+        {
+          "name": "expect_errno",
+          "kind": "def",
+          "gitBlob": "b82b2813d5b8305c9dad35d3a54a880b7efda457",
+          "bytes": 388,
+          "sha256": "53f2f6c55b5b60392eff3ff68d74439d24f1ef7666be8affca35c9e1dbc2760a"
+        },
+        {
+          "name": "native_errno",
+          "kind": "def",
+          "gitBlob": "5bd760acdbafe63eefa780f700250907043c04db",
+          "bytes": 322,
+          "sha256": "b06408cb60421897f78bcce79bf5e50fde3ab3c93b89d9eac758fcab0238c0fb"
+        },
+        {
+          "name": "unescape_mount_field",
+          "kind": "def",
+          "gitBlob": "2ef7379050c2610fc519eddf041e56ba113d7fe1",
+          "bytes": 295,
+          "sha256": "42828f3b333ca3da6011338214eb3d9cf76853c8635b2e7dcf368cbd9688cc6a"
+        },
+        {
+          "name": "mountinfo",
+          "kind": "def",
+          "gitBlob": "5e8b81d34767bce68a7fddaf1528b117050717a9",
+          "bytes": 1438,
+          "sha256": "fea9864b36ac895d4e77b51e2405f4480c5a6122d4242ab7e829bd9882f36765"
+        },
+        {
+          "name": "below",
+          "kind": "def",
+          "gitBlob": "47361475ff7eeac8cd1f3a044001d9af2f3f7aa4",
+          "bytes": 96,
+          "sha256": "31a55c9bea2d994fe12c026554856dc8d949cfa83cd2b43d6143ebf517b3b300"
+        },
+        {
+          "name": "containing_mount",
+          "kind": "def",
+          "gitBlob": "f3606234fc2b1a84501f99b05878de783c262a67",
+          "bytes": 233,
+          "sha256": "a63f6ac23db63574a113f198bfa61a449415507189fa0af317b6b43adb471eb4"
+        },
+        {
+          "name": "private_mount",
+          "kind": "def",
+          "gitBlob": "10ff72ca0a65c9b876c904a9e49b625500729b97",
+          "bytes": 158,
+          "sha256": "c0514866a9cc3c0396e51dee04937039cb120fefa466b21dccca386e7d49bfcf"
+        },
+        {
+          "name": "expected_bind_root",
+          "kind": "def",
+          "gitBlob": "55dddeb3d9b819f7dc90169cb1462d4b2606c28c",
+          "bytes": 183,
+          "sha256": "ffbbf07bde3e01744514f8d10d6d15ef989b9337d475c566054c76b3d9f6b3ff"
+        },
+        {
+          "name": "load_filter",
+          "kind": "def",
+          "gitBlob": "72f70261eb5d2dbd0daef19ee34355a37e27d009",
+          "bytes": 3005,
+          "sha256": "dd23a8383884d8aa6a2c45918c0868af9ff9e01db0da1e23ec61c8e3299a8c0d"
+        },
+        {
+          "name": "full_identity",
+          "kind": "def",
+          "gitBlob": "2fc8ffdb43b3f51349076b22f3b310fb2d513a56",
+          "bytes": 202,
+          "sha256": "9e05cb18ae691dc5ed857476e2cffd0d2257b919359ee05dd06c791a80811271"
+        },
+        {
+          "name": "unique",
+          "kind": "def",
+          "gitBlob": "b7c44cd164b844de1684daab6c7c23bbca633003",
+          "bytes": 155,
+          "sha256": "6221f1b2bbe2a177ba7144d7337d60435ef81caa2a9f516e3666234513f29016"
+        },
+        {
+          "name": "parse",
+          "kind": "def",
+          "gitBlob": "0f1ebd8a1a5eec17e06e5b40b8f39a23193cc7e4",
+          "bytes": 206,
+          "sha256": "adafc303c124bbceedcd0e12bc27c3652096286464cbd99812647ba477dcb95e"
+        },
+        {
+          "name": "read_control",
+          "kind": "def",
+          "gitBlob": "f54e513f67db38c3f4712b15d6bef0b31e542ab4",
+          "bytes": 1234,
+          "sha256": "b813c12deb72715e87f800d5213f77c586d5ed6155dae401f742393448d66aa9"
+        },
+        {
+          "name": "namespace_ids",
+          "kind": "def",
+          "gitBlob": "8a55afdb76f3ef01ae0dfbb97b119944738bc628",
+          "bytes": 389,
+          "sha256": "ad6cb919ba7364d6e2ed52fb4d0dec002dd784411667f5f6067489c36779cfb3"
+        },
+        {
+          "name": "process_identity",
+          "kind": "def",
+          "gitBlob": "f7ca056b6038919983e465ae45cdab3457780da0",
+          "bytes": 457,
+          "sha256": "e7d80c96abbe03eae84435be57279c82211b6df4a7e5965998d9fa1ca1f5d33b"
+        },
+        {
+          "name": "ipv4_route_table_is_empty",
+          "kind": "def",
+          "gitBlob": "717597f81388fff07f0abaf90c48c5c4194000c0",
+          "bytes": 358,
+          "sha256": "093eb74b6ffd2259abd3fd6feed2bd40a30224be886599ffd83bb799d8759362"
+        },
+        {
+          "name": "closed_network_snapshot",
+          "kind": "def",
+          "gitBlob": "13992b95f2cd6db01b0c39368258ae8e24c6ac6d",
+          "bytes": 1676,
+          "sha256": "3f4e8f1523a66cb03ddb5fe7a2eac70a3a443e8e4aa7c46d48cca3d066b354cd"
+        },
+        {
+          "name": "negative_controls",
+          "kind": "def",
+          "gitBlob": "45877fbf429c601eac8b207fb517755b17de9c91",
+          "bytes": 1627,
+          "sha256": "32cb9584552eb0d2ca9ec11093e49b52b35ab69e878ae6c77e0e9c14921a49fc"
+        },
+        {
+          "name": "canonical",
+          "kind": "def",
+          "gitBlob": "235a74788688252ff3998b626c0f21aba01af9bb",
+          "bytes": 160,
+          "sha256": "a8c2166fed47700ebd5e713da93af84cb4ed131cf1c9469fce39f53855046053"
+        },
+        {
+          "name": "strings",
+          "kind": "def",
+          "gitBlob": "a8dc4d6409606f1d59b69430bcd556236087fe2c",
+          "bytes": 72,
+          "sha256": "407dbbd0d7479ff5cfb19fe914c220f38cffc45d2dc48262ede7ded61e718e4b"
+        },
+        {
+          "name": "owner",
+          "kind": "def",
+          "gitBlob": "cf787387092f1d7311f763980117c9b065a6a8b0",
+          "bytes": 42,
+          "sha256": "0a2d3746dddcc17803ae46307b195cb7c9347add11f7e16a3740b8643185699c"
+        },
+        {
+          "name": "closed_pin",
+          "kind": "def",
+          "gitBlob": "5f95afd7b8b60a029444c3852f5a35a65b2c9b11",
+          "bytes": 694,
+          "sha256": "a8eb3f26c718da9600e73c68d2d29024574ba2a5354b38eedb19bfab4c8b1f65"
+        },
+        {
+          "name": "as_pin",
+          "kind": "def",
+          "gitBlob": "3cc3bb9137d586e6ce3a6a7c29cc0617031aa574",
+          "bytes": 99,
+          "sha256": "a57d4098b2bd16caf6487db6808c2cfd9c120c4be082a76fe72394f8f74371d2"
+        },
+        {
+          "name": "read_fixed",
+          "kind": "def",
+          "gitBlob": "002447a930032bf62248c3c83bafe7655db6d048",
+          "bytes": 255,
+          "sha256": "141de59e526ef95caaee55f8f8168e138befd68b198f268876b554f8d213cb8f"
+        },
+        {
+          "name": "audit_control",
+          "kind": "def",
+          "gitBlob": "740b810786c3a4ed4e43f485a333c8e393f9458c",
+          "bytes": 217,
+          "sha256": "970c1a46ee73b6ddd6fd6d774ca9639b4e15267caea6bfdefa9d1198dd49bfc4"
+        },
+        {
+          "name": "owned_directory",
+          "kind": "def",
+          "gitBlob": "212aa077dc91cdb8398e77a724265c1e4571416a",
+          "bytes": 495,
+          "sha256": "796add2f21c4c0b00a4ea915c4a44dd44079ae37cb2a2d628e9c2aa16d59bdb5"
+        },
+        {
+          "name": "allocation",
+          "kind": "def",
+          "gitBlob": "c7151ca6c5623d3425dea3b4a9ec7c134107ead9",
+          "bytes": 2239,
+          "sha256": "5fcc9b37c050cd70f2b94b0e86076564f2d966e2a03f10fa162b1104ae1ff826"
+        },
+        {
+          "name": "resource_check",
+          "kind": "def",
+          "gitBlob": "613deb8c58ac4053b133eb5aec06deae20b7c9b5",
+          "bytes": 1303,
+          "sha256": "5dbd9cb7fdd2b366fac0ed083724c1bef27772873528ad690b20c9519370f79e"
+        },
+        {
+          "name": "input_checkpoint",
+          "kind": "def",
+          "gitBlob": "d054cfc5cbe5467a390f788d9c3135a04bd08376",
+          "bytes": 61,
+          "sha256": "f871ed31a25ee5de1b0899977e6a466bbb1ebacf418b1c43e46110c610330b4e"
+        },
+        {
+          "name": "reserve_encoding",
+          "kind": "def",
+          "gitBlob": "3a25925f15eb4d101eb07ddc829e3f58724b4e88",
+          "bytes": 350,
+          "sha256": "7f733212509b24ef87b449d3fb4a32e97045e32d075923294beb11b83e12ee1c"
+        },
+        {
+          "name": "exclusive_bytes",
+          "kind": "def",
+          "gitBlob": "c5f43f08b99c9f9b6aa7909547542a9e6a37e227",
+          "bytes": 2318,
+          "sha256": "9ea5c50d81d2d4b69870e90c03aa88efe087198d934a9c2a08832c5a849274e8"
+        },
+        {
+          "name": "temporary_empty",
+          "kind": "def",
+          "gitBlob": "412279be684af24e3c6ca2fe78ca2012498bf4ea",
+          "bytes": 450,
+          "sha256": "141bac75f322b4be0f2a2fc7d84ceaadfac93e91180ba37cda1719763dbaec58"
+        },
+        {
+          "name": "limit_headroom",
+          "kind": "def",
+          "gitBlob": "4a2bd7dc4bbe4074fa36868263092536863bc628",
+          "bytes": 408,
+          "sha256": "988c9c39cf665f01d9381bed876fbf501ba79a2b032f1cd3ee02ab18b6823835"
+        },
+        {
+          "name": "core_module",
+          "kind": "def",
+          "gitBlob": "eb35ce0bd63af51f03ff971ab0e4eb85f084fe71",
+          "bytes": 351,
+          "sha256": "c494b1ee3e9b2f0b1cb3b330bf452d82cb52c5a15f5919b327ac556995c73c79"
+        },
+        {
+          "name": "readonly_mounts",
+          "kind": "def",
+          "gitBlob": "6998df6af74c39048024bfc15161e6ab831571ab",
+          "bytes": 4638,
+          "sha256": "9916f8c49818f42ee8cc4edb4115d79c837304b8c75b1a2dfee7b52e9cf977e7"
+        },
+        {
+          "name": "enter_cwd",
+          "kind": "def",
+          "gitBlob": "9d133837283c7840a4f5234aae1ad98f2b00d70e",
+          "bytes": 936,
+          "sha256": "f06d5bbd1be063e0582641bd49395847e22f2da416525e58ca0ac7d2e222a575"
+        },
+        {
+          "name": "child_limits",
+          "kind": "def",
+          "gitBlob": "92ab7b3c0b5fef125540026767d0250f6383a5cf",
+          "bytes": 858,
+          "sha256": "b8d70291f7043b9603993df6a28e65087c40beaa8b250c0c997c11df19fc459e"
+        },
+        {
+          "name": "cleanup_identity",
+          "kind": "def",
+          "gitBlob": "4b19225112b5cbdee706b78f5c1f0c5d8c6d147c",
+          "bytes": 693,
+          "sha256": "e2ccff320444c03554007664b5b0e070bee53c2151d63a7ef27a9f2fe66383ff"
+        },
+        {
+          "name": "cleanup_direct",
+          "kind": "def",
+          "gitBlob": "41f4416a2e08640c6a34e40984ca9b8a1edfdc0f",
+          "bytes": 1781,
+          "sha256": "160b00cf8f94b6f0107886052b2ef4bd966132a3789c3701bb377c9066ec2572"
+        },
+        {
+          "name": "one_line",
+          "kind": "def",
+          "gitBlob": "f3dc5c483cf0fe8225b1b7e6dfc1dacc4aea2790",
+          "bytes": 396,
+          "sha256": "ee3d146bd3ac43b7f5ca6c3cee18ad587fafc41c1b2458e5541d63a81a5c0607"
+        },
+        {
+          "name": "resolve_named_program",
+          "kind": "def",
+          "gitBlob": "f64ed1299f95dda54ec15c0e477cd0e08e8b17e4",
+          "bytes": 731,
+          "sha256": "e12993bdad842b86077062d7a239fd35b7bb1d9fe9e68e4843b36cd273aeba61"
+        },
+        {
+          "name": "parse_search_directories",
+          "kind": "def",
+          "gitBlob": "a4accee8ecfbbc74f3769a39b9ac116177867759",
+          "bytes": 696,
+          "sha256": "566d15a5b2da304097d92569d946eb0f770487526a2fe09b77f4a620339bd8ae"
+        },
+        {
+          "name": "input_reference",
+          "kind": "def",
+          "gitBlob": "6eb513e2980d6a9db57c7b30ecd2e30fe5aa2d3b",
+          "bytes": 253,
+          "sha256": "0dbc3fbd331f868be06603aba23088638ed10b027a56b3ef277d422cc36b1393"
+        },
+        {
+          "name": "group_references",
+          "kind": "def",
+          "gitBlob": "f07263b95306de56a39a66ef21df28be778204f1",
+          "bytes": 953,
+          "sha256": "3f787e9439f8f2f45d1cb4778ca015a35b525cc41b66f1bc5440f3389901dcbb"
+        },
+        {
+          "name": "packet_shape",
+          "kind": "def",
+          "gitBlob": "a84886b795a2dc7f2297d7a8b99736a8a495ba07",
+          "bytes": 1582,
+          "sha256": "1eda5017a123dbe6dcee7121722794effc7f696a03014ff68f7e59d3a2bedd21"
+        },
+        {
+          "name": "admit_parent_pin",
+          "kind": "def",
+          "gitBlob": "e084522590da9fd1889962cefd402b97d3f94006",
+          "bytes": 383,
+          "sha256": "6ee1e0deebc40d08bdef526a875b02a5dfe1994b87bc7a86d1831ea8ab1f1d3a"
+        }
+      ],
+      "changed": [
+        {
+          "name": "run_action",
+          "kind": "def",
+          "before": {
+            "gitBlob": "6ca6c2a253da8d5216428279cbed6ea45a9cfcbe",
+            "bytes": 8144,
+            "sha256": "0e32e2c7fcaa3291a1f3bcf38bc03f7ee9571ffa4cd3ddd9e9a643029341a857"
+          },
+          "after": {
+            "gitBlob": "26340d40c55e36029ccce3958a40753ed85d6ce3",
+            "bytes": 8190,
+            "sha256": "eecec45ea263f656b23a89908e733a47c8bcca2245dbc83e05104e47bab3d7ca"
+          }
+        },
+        {
+          "name": "dry_run_files",
+          "kind": "def",
+          "before": {
+            "gitBlob": "9750d027e98f2c4d7ce7bd93643974870c2d9ee3",
+            "bytes": 3995,
+            "sha256": "8f81ea75fabe06dc525016e0d0b46b90a71f7519666a96af177d25c20858998e"
+          },
+          "after": {
+            "gitBlob": "c1f768ddaa3ba77135cfd348335efbf7f02f3397",
+            "bytes": 4813,
+            "sha256": "0d9977d9652bade8395b48ba1df08bb90793af6a234c577e3c90c389fdf88f28"
+          }
+        },
+        {
+          "name": "observe_commands",
+          "kind": "def",
+          "before": {
+            "gitBlob": "ccf8c3a2954e8b28724f019e5c54723b2e5a5d5a",
+            "bytes": 5136,
+            "sha256": "9e70b46580cba3463fbabd8433d8185f4bff4b96426a548bc3b84694a7259e5d"
+          },
+          "after": {
+            "gitBlob": "e8023f5b813666fd5b1060f43a2fc7c07e796498",
+            "bytes": 5646,
+            "sha256": "da7bc099e7c514d3e5da801560ddbb8b69277a928c72dedc4d475a0e3ca4bff2"
+          }
+        },
+        {
+          "name": "validate_request",
+          "kind": "def",
+          "before": {
+            "gitBlob": "5252a70e74d9f1e63ca5f9c97d52824770c05d13",
+            "bytes": 3500,
+            "sha256": "d429ad2c3d2e661d7bba27ae503b5cc6e38f98342f5a78319d920261c9f874d3"
+          },
+          "after": {
+            "gitBlob": "80ea697f3f3bdc4346bc1f9193d9c8e70e760169",
+            "bytes": 3792,
+            "sha256": "7fd8cb91ab5bd73be8568e78aea40be60f34a59617853baccf07278e4a7fb848"
+          }
+        },
+        {
+          "name": "complete_observation",
+          "kind": "def",
+          "before": {
+            "gitBlob": "9af52a84b447e12afe7c6b2efd8ae52255b5edb7",
+            "bytes": 5531,
+            "sha256": "4e996431cb62c0f1b4fd27d6e09fd0b101c4a4461e3a79a14dcffce89938d52f"
+          },
+          "after": {
+            "gitBlob": "c56622c53fed840501eb927dfeaf83e5e1ac5dbb",
+            "bytes": 6175,
+            "sha256": "e5da3d25571386d5aa319005a8fed0e55b96d66520934990fa66a2510b1109c5"
+          }
+        },
+        {
+          "name": "main",
+          "kind": "def",
+          "before": {
+            "gitBlob": "8012074e600e5e9855cf2c8cc96145b0d4369fb4",
+            "bytes": 9994,
+            "sha256": "836f66f36bf000b78f9810811ceb99211ee11ab6d21353d638b5bebbe66c808a"
+          },
+          "after": {
+            "gitBlob": "4232585c5518f77131ce380172c9aaa5b061fecb",
+            "bytes": 10465,
+            "sha256": "c62b186e05ff633d820e2d7332445592dcffbf1f8f48535f32decbe2dffcde21"
+          }
+        }
+      ],
+      "added": [],
+      "removed": [],
+      "sourceChangesOutsideDefinitionsIncludedInFullLiteralInverse": true
+    },
+    {
+      "role": "parent",
+      "method": "Textual whole top-level definition bodies through their next nonindented statement, trailing empty separator lines excluded; not Python parsing or semantic execution.",
+      "unchanged": [
+        {
+          "name": "require",
+          "kind": "def",
+          "gitBlob": "5bde9503f617f5f7d3aad8fefe640620fd44176f",
+          "bytes": 96,
+          "sha256": "c5ad3df6ebced94efa278d40511c9eb9ba0da84cdd2934f7361b55be7c8aebdb"
+        },
+        {
+          "name": "tick",
+          "kind": "def",
+          "gitBlob": "8ac179a07284f7b42c4f76a3f76a6413bd13fb3d",
+          "bytes": 91,
+          "sha256": "18d5e2bad4e62887f034729f68171f00c7e788cfc9191141caa91744739312b1"
+        },
+        {
+          "name": "interrupted",
+          "kind": "def",
+          "gitBlob": "69fe78329ddc5669b2556b91989f40ccb14d3646",
+          "bytes": 103,
+          "sha256": "64e4424c2c6044db212df9d7df9d75504abeb726c0978db8ca51d20c80f02af0"
+        },
+        {
+          "name": "canonical",
+          "kind": "def",
+          "gitBlob": "235a74788688252ff3998b626c0f21aba01af9bb",
+          "bytes": 160,
+          "sha256": "a8c2166fed47700ebd5e713da93af84cb4ed131cf1c9469fce39f53855046053"
+        },
+        {
+          "name": "full11",
+          "kind": "def",
+          "gitBlob": "c815b0ef00da62477757a07e0f1a288b4be33d25",
+          "bytes": 242,
+          "sha256": "d23a2d2da4381a2f7398f3f90513799a8d353846c542b92986346fbfe043dc13"
+        },
+        {
+          "name": "opened",
+          "kind": "def",
+          "gitBlob": "ba6983d157d3aaf65979279bc175b6fc1016797b",
+          "bytes": 700,
+          "sha256": "f7392ff7db8d0c2255084315df586cf69511da07b2b792c30bad2cfc46fad924"
+        },
+        {
+          "name": "source_read",
+          "kind": "def",
+          "gitBlob": "e0047ce97f7b69e7fc3c00ec4ce7e7da616669ff",
+          "bytes": 1230,
+          "sha256": "0aed8fcfcd9117bcd4d8fd10dd5273a7c4dd14704c63240c12e9151c9d85f08e"
+        },
+        {
+          "name": "source_audit",
+          "kind": "def",
+          "gitBlob": "68c65dad3115129359e003134702d191c9e064f8",
+          "bytes": 195,
+          "sha256": "612f2d12bb211b890f8a65f6d0c6a8923a7a4f37f963025ca037c86434b15cd1"
+        },
+        {
+          "name": "public_meta",
+          "kind": "def",
+          "gitBlob": "c35e080dfa5f228c98343cdc445018da8e97ce41",
+          "bytes": 189,
+          "sha256": "a052a4183e91b94455943303dcd976d3fe25e40d2097570c22ad2990b0d0d584"
+        },
+        {
+          "name": "private_owner",
+          "kind": "def",
+          "gitBlob": "f4feef212ca4a3c05bd405f42bebb00b224deafc",
+          "bytes": 243,
+          "sha256": "d66520f498ce992efc5a1c3d59663c6793ddf048d38cdf0908f8f135bcd8d126"
+        },
+        {
+          "name": "names",
+          "kind": "def",
+          "gitBlob": "f7745bb3a85527dcc277d8a09def266a17be8f08",
+          "bytes": 520,
+          "sha256": "2f556227a4072aaba6f8edcf2e495d2b1ff61ef12643e04937637430096a5122"
+        },
+        {
+          "name": "initial_resources",
+          "kind": "def",
+          "gitBlob": "ea219d97b6f1d5899fa4e40c5f7c7f1003535226",
+          "bytes": 1006,
+          "sha256": "fcec319bdf007c4b13e6b65c35bbaf6179d90b56196feeae2f91f157d16296c1"
+        },
+        {
+          "name": "group_sample",
+          "kind": "def",
+          "gitBlob": "9367f307194d83259225b94a7a07769e3d13ff26",
+          "bytes": 2101,
+          "sha256": "8d9c51d1e5e613a4201aa52ef7c2f2553a781f4add34c8943eb06ea398a3edf3"
+        },
+        {
+          "name": "check_resources",
+          "kind": "def",
+          "gitBlob": "d577433f9adfa10d841e1bfa9073d181b7dc5a3b",
+          "bytes": 1456,
+          "sha256": "687fc9b197ef1b13029f978a3bc3d0d36c5f77c568439fdbed1cb31065dc3465"
+        },
+        {
+          "name": "input_checkpoint",
+          "kind": "def",
+          "gitBlob": "dbcf442e2d0e2a88345f7fd18bb4a8263c9521c6",
+          "bytes": 170,
+          "sha256": "9a5f08ea9a5272451a79e5f31b8d7eb53fecce9e5218bd8c8efaa604ad0f782e"
+        },
+        {
+          "name": "create_directory",
+          "kind": "def",
+          "gitBlob": "1e44b9e5bbf8afa83b9b6bb0fcd5c7fb9dce1905",
+          "bytes": 607,
+          "sha256": "86a02f078ada6d4266a6f523ceb73140a8b7243150647d73143e0d8c06407273"
+        },
+        {
+          "name": "write_owned",
+          "kind": "def",
+          "gitBlob": "4aea59797e07848d44753f94969319c36402a124",
+          "bytes": 1272,
+          "sha256": "3051c4c6aa2564940c9ff8b54548878b01ac20b560a0c8577e620dbc8885e1dd"
+        },
+        {
+          "name": "f9_save",
+          "kind": "def",
+          "gitBlob": "ad3d197966fabd4fe1ba5ad1554fc6983ed1d714",
+          "bytes": 83,
+          "sha256": "17fba9ae6458613dfaa8c1a76d36e2173d6b2d3a620ca16f8ecdb3398a43b525"
+        },
+        {
+          "name": "digest",
+          "kind": "def",
+          "gitBlob": "717feddd0ad272d8d7a89aadf3c7bc3aaf5e9eed",
+          "bytes": 906,
+          "sha256": "c6bd0712bb8f52fa878cad3bc346d2bd7b0cd2b502f80b4f0ba25d4f322eeae0"
+        },
+        {
+          "name": "observe",
+          "kind": "def",
+          "gitBlob": "a1736a1e0a04d03c43d25245f1e455bb2fbdaf0c",
+          "bytes": 269,
+          "sha256": "5a72816026ba854c144c454623dd1cb8098d7be84d6cded59a837532c3a0a7f2"
+        },
+        {
+          "name": "load_source",
+          "kind": "def",
+          "gitBlob": "9d0820a62fad8e2d654b528011bf3e6b27589a57",
+          "bytes": 174,
+          "sha256": "5242cfa901d87c1d21e2572d3e67c6d6fe252be20e09da7287585bae03a6b1a9"
+        },
+        {
+          "name": "git_hash",
+          "kind": "def",
+          "gitBlob": "04dfe125655e214b622db025aff743e0a70a71ff",
+          "bytes": 98,
+          "sha256": "ff0b3e59a04ff771f9cc2e1da5fd81901152ff001ee6090a9aee0c47fc506e9d"
+        },
+        {
+          "name": "declared_environment",
+          "kind": "def",
+          "gitBlob": "2a6776bc43b0593b14c4241f56c9d1643e306cdd",
+          "bytes": 933,
+          "sha256": "36b10646f4d81e0003530278fa074331a9bc6c366d2e0ab8ffa67e3044c52543"
+        },
+        {
+          "name": "inflate_observation",
+          "kind": "def",
+          "gitBlob": "5690abd8d171b9d0cae88a5cbc3b52d64e5c408e",
+          "bytes": 900,
+          "sha256": "c0a809386e22e14af07c534fa4d775c07efecbbdaa52302f73b70657c3308575"
+        }
+      ],
+      "changed": [
+        {
+          "name": "current_sources_audit",
+          "kind": "def",
+          "before": {
+            "gitBlob": "380811d8f208c233b0f16e39043fa026f2e42bc5",
+            "bytes": 549,
+            "sha256": "d5f1dbf25a78886161db728adf5aa5692ac7a12c41c5bb6a777abc8650c067b8"
+          },
+          "after": {
+            "gitBlob": "a579e7e395610edc489a7edd4a0b11b2a82c7ab6",
+            "bytes": 578,
+            "sha256": "6260092824616eca694a4cbb746edc664bc0ad816398c820981f162343f17b8b"
+          }
+        },
+        {
+          "name": "audit_observed_inputs",
+          "kind": "def",
+          "before": {
+            "gitBlob": "95e7e628dd7aaff81bec601f085529f786a2a4bb",
+            "bytes": 4782,
+            "sha256": "851a326111db2cb008018d0686fa082f3b37ccfba9334bfd7029dcb129e14482"
+          },
+          "after": {
+            "gitBlob": "b89c925aec4b59c6a89994e5d46e759b8473650f",
+            "bytes": 6081,
+            "sha256": "3cea56f520343a055d6848a5c5d2bb43eb17328c622ef41ebdc135da16bf4b77"
+          }
+        },
+        {
+          "name": "qualify_observation",
+          "kind": "def",
+          "before": {
+            "gitBlob": "7b2f98c963ed8b4b255f97699ee2eada551acd96",
+            "bytes": 6348,
+            "sha256": "3fa6a7e96156647a688b7a90a0d342360d990d5541e544b24913f4a04024931f"
+          },
+          "after": {
+            "gitBlob": "559c541bc59d44c8f92d8a601b410605b2c6f146",
+            "bytes": 8306,
+            "sha256": "4bc8b9d9960d102dcfdc49b09430b35409a71c2757492b807ed171362f8849c2"
+          }
+        },
+        {
+          "name": "main",
+          "kind": "def",
+          "before": {
+            "gitBlob": "57b0738eaf106aa20e2a75236895bce9cbe938d7",
+            "bytes": 14526,
+            "sha256": "a9e04b6b5c804d9691ae955aec9e7b91511c534abdf9772277b8e3c4f35e77b5"
+          },
+          "after": {
+            "gitBlob": "528ed64ef0402c96cbeda5acd70b15e7a8fb3cdb",
+            "bytes": 15376,
+            "sha256": "90954fb02be959df5c9ac2aa093615c06eda8e0b84518872a92c13491e520edc"
+          }
+        }
+      ],
+      "added": [
+        {
+          "name": "reparse_retained_dry_run",
+          "kind": "def",
+          "gitBlob": "fcd3d9583687c0dbd8c7f5e5745d6df2b7623c26",
+          "bytes": 2389,
+          "sha256": "a5d25da662166f0c07a7da7d52f19b40951d05239a22ac855c633654214d2de9"
+        }
+      ],
+      "removed": [],
+      "sourceChangesOutsideDefinitionsIncludedInFullLiteralInverse": true
+    }
+  ],
+  "totalRules": 62,
+  "totalOccurrences": 65
+}

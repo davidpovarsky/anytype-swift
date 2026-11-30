@@ -1,0 +1,65 @@
+{
+  "schema": "pinkha-retained-queue-candidate-cache-prospective-composition-v1",
+  "status": "NO_CACHE_REUSE_OR_MOUNT_AUTHORIZATION_FROM_RETIREMENT",
+  "actualRetirementReceipt": {
+    "gitBlob": "85260e5ff65641df4b28e1993df80e7c39081cd0",
+    "bytes": 8824,
+    "sha256": "6c5c021eb70065fe261902bc03fd5235edaca99c8840fc51cd6a2eb4defd239b"
+  },
+  "orderedProspectiveLowerLayers": [
+    {
+      "order": 0,
+      "path": "/run/pinkha-w1-files-queue-component-20261128-attempt1/cache-upper/candidate",
+      "identity": [
+        28,
+        2997207,
+        16832,
+        0,
+        0
+      ],
+      "allocatedBytes": 161349632,
+      "files": 2528,
+      "directories": 257,
+      "completeManifestSHA256": "172101ef58c0cb3af6f2b5096cf42893388cbde6b7f673b6a5a742f51ebaeb1e",
+      "completeManifestLocator": {
+        "bytes": 1302229,
+        "identityExact": [
+          "2049",
+          "2887288",
+          "33152",
+          "0",
+          "0",
+          "1",
+          "1302229",
+          "2544",
+          "1795885510216970097",
+          "1795885510218138623",
+          "1795885510218138623"
+        ],
+        "path": "/var/lib/pinkha-w1-files-queue-ram-retirement-20261128-attempt2/survivors.jsonl",
+        "sha256": "172101ef58c0cb3af6f2b5096cf42893388cbde6b7f673b6a5a742f51ebaeb1e"
+      },
+      "role": "retained immutable candidate upper, proposed first lower only",
+      "existingOverlayXattrs": "trusted.overlay.origin on257 directories, trusted.overlay.impure on1 and trusted.overlay.uuid on1; preserve all exact original bytes/metadata."
+    },
+    {
+      "order": 1,
+      "path": "/mnt/development/projects/caches/pinkha-w1-t2-go-cache-20261127",
+      "identity": [
+        2064,
+        168240,
+        16832,
+        0,
+        0
+      ],
+      "role": "original physical warm lower; existing qualified queue mount record, fresh separate admission required"
+    }
+  ],
+  "requires": "Future separate Root-owned workload must bind both current identities, private read-only/noatime mounts, fresh owned upper/work/merged paths, source/toolchain provenance, bounded combined allocation and current-use checks; none is granted by this evidence.",
+  "limits": [
+    "The retained upper alone is not a complete cache.",
+    "No whole-cache or hermetic source closure is claimed; Go owns hash-keyed cache selection.",
+    "No original cache contents were modified by retirement.",
+    "No native/Files gate or cloud/account status changed."
+  ]
+}

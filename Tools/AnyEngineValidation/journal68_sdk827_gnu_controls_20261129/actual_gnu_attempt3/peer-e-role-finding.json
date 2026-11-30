@@ -1,0 +1,98 @@
+{
+  "schema": "pinkha-e-gnu-attempt3-dryrun-role-callsite-finding-v1",
+  "status": "CONCRETE_SOURCE_AND_RETAINED_OUTPUT_FINDING_NO_EXECUTION",
+  "scope": "Only exact failed dry_run_files role/callsite ordering against the current core and original retained partial. No new leaf admission, whitelist, alias waiver, live metadata, replay, or runtime acceptance.",
+  "sources": {
+    "core": {
+      "gitBlob": "11cc37d78b152405679679292c117179e6e84b36",
+      "bytes": 38954,
+      "sha256": "a488d010edc4a3c17abb0a9ea0b94deb8401f5617bc3413304d1f9355305c70a"
+    },
+    "supervisor": {
+      "gitBlob": "fac21fafad2f2b6c27896bfb36d379563e3bbf49",
+      "bytes": 83570,
+      "sha256": "b87800b4eed34025e05ddc74bf6ee86396052e0ddc1f3cb7c1e1307d7e76145c"
+    },
+    "partial": {
+      "gitBlob": "4c883632e3f5f1a51e10faad59a94ef7f3f6257d",
+      "bytes": 124711,
+      "sha256": "43fa4ab45a1687461175c3b69932a8ef676c1b79561e70362499df1d0153d1d6"
+    }
+  },
+  "actual": {
+    "attempts": 19,
+    "allNineteenOriginalRowsExitZeroAndNormallyReaped": true,
+    "lastAction": {
+      "index": 18,
+      "label": "dry-run-net",
+      "argv": [
+        "/usr/bin/aarch64-linux-gnu-gcc-13",
+        "-###",
+        "-v",
+        "-I",
+        "/mnt/development/toolchains/go1.27.4/go/src/net",
+        "-fPIC",
+        "-pthread",
+        "-fmessage-length=0",
+        "-O2",
+        "-g",
+        "-fno-stack-protector",
+        "-x",
+        "c",
+        "-",
+        "-o",
+        "/dev/null",
+        "-O2",
+        "-g",
+        "-lresolv"
+      ],
+      "exitCode": 0,
+      "stderr": {
+        "bytes": 5117,
+        "sha256": "3f0d5be4a62711362add941cdb3771ce0b84fdd14e8a5349f01f8df3817fd793"
+      }
+    },
+    "error": {
+      "message": "GNU finite inputs: only a matching explicit GCC program result, never a header/library or directory",
+      "stage": "fixed-GNU-actions",
+      "type": "RuntimeError"
+    },
+    "finalErrors": [],
+    "unadmittedLeaves": [],
+    "partialChecksBeforePersistence": {
+      "inputAudit": true,
+      "noResidualGroupMembers": true,
+      "postWriteInputAudit": false,
+      "postWriteResources": false,
+      "postWriteSources": false,
+      "samePolicy": true,
+      "sourceControls": true,
+      "temporaryEmpty": true
+    }
+  },
+  "finding": {
+    "firstReachableRejectedLogicalFile": "/usr/libexec/gcc/aarch64-linux-gnu/13/liblto_plugin.so",
+    "caller": "dry_run_files: exact recognized collect2 command has -plugin followed by this absolute filename; the generic absolute-file argument path calls inputs.admit(normalized, 'link-metadata').",
+    "guard": "Inputs.admit first requires any requested path beneath GCC_PROGRAM_ROOT to equal GCC_PROGRAM_PATHS.get(role). There is no link-metadata entry in the four-role mapping, so the observed filename deterministically refuses before resolve_open or payload.",
+    "notAnExistingProgramAlias": "The cc1 and collect2 first tokens already equal the requestedPaths/path of admitted current rows and are recognized without the unmatched-command fallback. The rejected plugin file is distinct from these program-role leaves.",
+    "additionalExplicitPendingMetadata": "The same complete original stderr contains COLLECT_LTO_WRAPPER=/usr/libexec/gcc/aarch64-linux-gnu/13/lto-wrapper. That exact string is collected early but processed only after all printed command arguments; it is a separate later observation, not the first refusal.",
+    "noImplicitAuthority": "Neither plugin nor lto-wrapper is an admitted file in the partial ledger. Neither has a current payload/ELF/hash witness in this finding. Printed metadata alone grants no executable role and no arbitrary plugin closure.",
+    "preservedBehavior": "The four program-role restriction worked as authored. The caller's explicitly printed link-metadata route and the closed libexec-directory role policy do not currently compose for these actual diagnostics."
+  },
+  "sourceTrace": [
+    "Original attempt18 stdout is empty and the entire 5117-byte stderr is retained. Its base64 decodes to the declared bytes/SHA.",
+    "cc1 and collect2 paths are present in inputLedger.files with roles ['cc1'] and ['collect2']; their first tokens match directly.",
+    "The earlier cc1/as absolute arguments are selected include directories or owned synthetic temporaries, not public metadata leaves.",
+    "The first collect2 absolute argument after the command itself is the -plugin operand. It reaches the link-metadata admission line before the later dynamic-linker/startup objects or accumulated COLLECT_LTO_WRAPPER.",
+    "Inputs.admit rejects this role/path before resolve_open, consistent with the observed empty unadmittedLeaves and no secondary finalErrors."
+  ],
+  "ownerNextBoundary": "C owns any exact metadata-only successor and retained-observation continuation. A future source must explicitly bind each newly permitted leaf and role to the complete original emitted context, preserve prospective count/byte/global read checks and physical/full11/RO joins, and must not authorize execution from these diagnostic records. No recommendation to replay the 19 completed actions.",
+  "verification": {
+    "wholeSourcePinsJoined": true,
+    "wholeOriginalPartialReadBack": true,
+    "originalStderrDecodedAndHashJoined": true,
+    "pythonOrSourceExecuted": false,
+    "hostAction": false,
+    "sourceEdited": false
+  }
+}

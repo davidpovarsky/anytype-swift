@@ -1,0 +1,56 @@
+{
+  "schema": "pinkha-gnu7-entry-custody-only-inverse-v1",
+  "status": "SOURCE_ONLY_DEPENDENT_PARENT_PIN_UPDATE_PENDING",
+  "before": {
+    "gitBlob": "8ac445e3af2cc71e3ee1845d368ffb91713c42da",
+    "bytes": 4606,
+    "sha256": "c74a07876ab5cf3ef0c46ec111952f01967d58e8b10983975e35410f5a95edb5"
+  },
+  "after": {
+    "gitBlob": "2e6f380fd887d864a6ee6d6770eb21498badf194",
+    "bytes": 6844,
+    "sha256": "40e7f4b45e5bf44d961a9be22b8b7608f8a30f8d76ca036576d3115217b0f46a"
+  },
+  "finding": {
+    "gitBlob": "e352b7a1d249351a0d25ee02ab27b4715f371128",
+    "bytes": 5500,
+    "sha256": "fe0add2c6348db1667d0e92e91572f9bf85bad7e00bc30eeea9c8ebc7a40a4a4"
+  },
+  "rules": [
+    {
+      "label": "preallocated masked source-entry custody helpers",
+      "before": "tick()\nrequire(sys.platform",
+      "after": "ENTRY_SIGNALS = (signal.SIGALRM,signal.SIGTERM,signal.SIGINT)\nENTRY_CUSTODY = {'failed':False,'records':[[None,False,None],[None,False,None]]}\n\ndef entry_acquire(name,flags,parent=None):\n    require(not ENTRY_CUSTODY['failed'],'no acquisition after entry custody failure')\n    records = ENTRY_CUSTODY['records']\n    record = records[0] if records[0][0] is None else records[1]\n    require(record[0] is None,'bounded two-descriptor source entry')\n    record[1] = False\n    record[2] = None\n    try:\n        previous = signal.pthread_sigmask(signal.SIG_BLOCK,ENTRY_SIGNALS)\n        try:\n            record[0] = os.open(name,flags,dir_fd=parent)\n            return record[0]\n        finally:\n            signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n    except BaseException:\n        ENTRY_CUSTODY['failed'] = True\n        raise\n\ndef entry_cleanup(keep=None):\n    first_error = None\n    for record in reversed(ENTRY_CUSTODY['records']):\n        fd = record[0]\n        if fd is None or (keep is not None and fd == keep):\n            continue\n        if record[1]:\n            if first_error is None:\n                first_error = record[2] or RuntimeError('uncertain entry descriptor is not retried')\n            continue\n        try:\n            previous = signal.pthread_sigmask(signal.SIG_BLOCK,ENTRY_SIGNALS)\n            try:\n                record[1] = True\n                os.close(fd)\n                record[0] = None\n            finally:\n                signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n        except BaseException as error:\n            ENTRY_CUSTODY['failed'] = True\n            if record[2] is None:\n                record[2] = error\n            if first_error is None:\n                first_error = error\n    if first_error is not None:\n        ENTRY_CUSTODY['failed'] = True\n        failure = RuntimeError('GNU source entry: descriptor cleanup failed; '\n                               'descriptor/uncertain/error records ' +\n                               repr(ENTRY_CUSTODY['records']))\n        failure.gnu_entry_custody = ENTRY_CUSTODY\n        raise failure from first_error\n\ntick()\nrequire(sys.platform",
+      "count": 1
+    },
+    {
+      "label": "registered root acquisition",
+      "before": "fds = []\ntry:\n    fd = os.open('/',os.O_PATH | os.O_DIRECTORY | os.O_CLOEXEC)\n    fds.append(fd)\n",
+      "after": "try:\n    fd = entry_acquire('/',os.O_PATH | os.O_DIRECTORY | os.O_CLOEXEC)\n",
+      "count": 1
+    },
+    {
+      "label": "incremental registered next descriptor; old uncertainty retained",
+      "before": "        new = os.open(name,os.O_PATH | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC,dir_fd=fd)\n        fds.append(new)\n        os.close(fd)\n        fds.remove(fd)\n        fd = new\n",
+      "after": "        new = entry_acquire(name,os.O_PATH | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC,\n                            parent=fd)\n        entry_cleanup(keep=new)\n        fd = new\n",
+      "count": 1
+    },
+    {
+      "label": "registered source acquisition",
+      "before": "    source = os.open('gnu_seam.py',os.O_RDONLY | os.O_NOFOLLOW | os.O_NOATIME | os.O_CLOEXEC,\n                     dir_fd=fd)\n    fds.append(source)\n",
+      "after": "    source = entry_acquire('gnu_seam.py',os.O_RDONLY | os.O_NOFOLLOW | os.O_NOATIME | os.O_CLOEXEC,\n                           parent=fd)\n",
+      "count": 1
+    },
+    {
+      "label": "independent cleanup and positive empty-custody handoff",
+      "before": "finally:\n    for fd in reversed(fds):\n        os.close(fd)\nsys.argv = [PATH,*args]\n",
+      "after": "finally:\n    entry_cleanup()\nrequire(not ENTRY_CUSTODY['failed'] and\n        all(record[0] is None for record in ENTRY_CUSTODY['records']),\n        'positive complete source-descriptor closure before parent execution')\nsys.argv = [PATH,*args]\n",
+      "count": 1
+    }
+  ],
+  "verified": {
+    "wholeForward": true,
+    "wholeReverse": true
+  },
+  "scope": "Only descriptor acquisition, registration, uncertain-close custody, independent cleanup and positive no-descriptor parent handoff. PATH/BYTES/SHA256 and all original host/argument/deadline/source checks are exact at this checkpoint. Later dependent parent source-pin substitutions are separate."
+}

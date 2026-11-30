@@ -1,0 +1,195 @@
+{
+  "schema": "pinkha-gnu4-etc-retained-source-dependency-assessment-v1",
+  "status": "SOURCE_SCOPE_ASSESSMENT_CURRENT_AFFECTED_INPUT_ADMISSION_PENDING",
+  "scope": "Existing held core/parent/supervisor and sealed nineteen-row GNU3 observation only; exact current directory diagnostic and actual zero-action GNU4 failure. No host, payload read, new process, source edit or restart by E.",
+  "sourcePins": {
+    "core": {
+      "gitBlob": "98d1852183df5163235aad65e5cb5f8baf7cb3c4",
+      "bytes": 60531,
+      "sha256": "491bfd869b7f9b20a1df6318bee77d4b46f3d25b1adee1522ce675b5dca7fed8"
+    },
+    "parent": {
+      "gitBlob": "bd1b4a1c3f583276512d7f6590e07f90dd33c099",
+      "bytes": 60294,
+      "sha256": "21256588e9f0c4d65580d9e3bedcdef1831b63f3fba31ca7eadeeb7f10f4453d"
+    },
+    "supervisor": {
+      "gitBlob": "2279c3328aa8e05cc72dfee31a5638e9d9383a4e",
+      "bytes": 86660,
+      "sha256": "a2f44c75637b990df527461fba96ab3b886d4a11884ab1ec59753b41d1ff211e"
+    },
+    "sealedOriginalCapsule": {
+      "gitBlob": "56eca29b0cacbbfb490ca477eaa597439211d696",
+      "bytes": 205280,
+      "sha256": "baf551078c91df350acc807e89dbc641334725c8976fee33b81106213731c263"
+    },
+    "priorScopedPeer": {
+      "gitBlob": "cf375a3956666b86ac6ffc96e1998e0b4937a72d",
+      "bytes": 13449,
+      "sha256": "0dbfcb228317caf8bb7428a322ba5592a6be60ecc40dc671219fa3ad61261a05"
+    }
+  },
+  "actualNewEvidence": {
+    "directoryDiagnostic": {
+      "gitBlob": "fd17f4ff0428caf8f844a87b19b872ad3c26ada4",
+      "bytes": 8659,
+      "sha256": "04d3f5b3843a7b1183a71a676c2f079fbf51e04d2eba88f92bc5ec87defb22ed"
+    },
+    "originalFailedJob": {
+      "gitBlob": "f0f8d0851c084ee29308b45faf2aaa9a7360d729",
+      "bytes": 948,
+      "sha256": "5262553076f99ba2c6749b2ee0d7ed728c5bace653e03550e86449ac80e5f64a"
+    },
+    "originalFailedStdout": {
+      "gitBlob": "486deba9fb8041fe23df3f7355fc72fae3cdf5b0",
+      "bytes": 414,
+      "sha256": "c8311d438e810e98015b2327e887255e6625b21c023a660e452011261e4a11d5"
+    }
+  },
+  "exactActualFinding": {
+    "changedNamespace": {
+      "changedIndices": [
+        9,
+        10
+      ],
+      "currentDiscoveryOpenFinalExact": true,
+      "currentFull11": [
+        "2049",
+        "38",
+        "16877",
+        "0",
+        "0",
+        "132",
+        "12288",
+        "24",
+        "1795896637082383748",
+        "1795955311563043295",
+        "1795955311563043295"
+      ],
+      "originalFull11": [
+        "2049",
+        "38",
+        "16877",
+        "0",
+        "0",
+        "132",
+        "12288",
+        "24",
+        "1795896637082383748",
+        "1795761490879919508",
+        "1795761490879919508"
+      ],
+      "path": "/etc"
+    },
+    "otherNamespaces": 22,
+    "payloadBytesReadByDiagnostic": 0,
+    "directoryNamesEnumerated": 0,
+    "newChildren": 0,
+    "targetWrites": 0,
+    "originalExpectedMetadataUnmodified": true,
+    "failedOwnerCreatedArtifacts": [],
+    "failedOwnerActualOwnedCommandRows": 0,
+    "failedOwnerObservation": null,
+    "failedOwnerOriginalJobQualification": false,
+    "causeOfNamespaceChange": "NOT_OBSERVED"
+  },
+  "soleRecordedEtcLeaf": {
+    "beforeOpenAfterFinalFull11Equal": true,
+    "bytes": 50820,
+    "elf": null,
+    "first16BytesBase64": "Z2xpYmMtbGQuc28uY2FjaA==",
+    "metadata11": [
+      "2049",
+      "4821",
+      "33188",
+      "0",
+      "0",
+      "1",
+      "50820",
+      "104",
+      "1795934290379218040",
+      "1795761490876919491",
+      "1795761490879919508"
+    ],
+    "path": "/etc/ld.so.cache",
+    "requestedPaths": [
+      "/etc/ld.so.cache"
+    ],
+    "roles": [
+      "link-metadata"
+    ],
+    "sha256": "bc06adaa30983361a63a84fcd250a00aa8a833a48c5f260906671129cdc49418",
+    "wholeBytesHashed": true
+  },
+  "originalObservationMembership": {
+    "files": 50,
+    "namespaces": 23,
+    "symlinks": 16,
+    "logicalAliases": 77,
+    "unadmittedLeaves": 0,
+    "retainedActions": 19,
+    "driverQueryActions": 13,
+    "loaderListActions": 5,
+    "netDryRunActions": 1
+  },
+  "definingSourceJoins": [
+    {
+      "source": "core",
+      "function": "system_path / SYSTEM_FILES",
+      "finding": "The only named /etc regular input is /etc/ld.so.cache; fixed GCC program/metadata leaves live under /usr/libexec and all other admitted source/tool roots are separately declared."
+    },
+    {
+      "source": "core",
+      "function": "restore_retained_prefix",
+      "finding": "Original namespace full11 is restored literally, then audit immediately requires equality. Therefore the current directory mismatch correctly refuses before a child or output; silently replacing that namespace row would not be the reviewed source."
+    },
+    {
+      "source": "core",
+      "function": "audit",
+      "finding": "Every admitted file and logical alias has its exact full11/physical binding checked, followed by all namespaces and raw link targets. The existing full-identity audit may be reused for all unaffected identities; it cannot itself create an affected-namespace re-admission proof."
+    },
+    {
+      "source": "supervisor",
+      "function": "readonly_mounts",
+      "finding": "The exact cache file is a read-only/no-atime single-file bind when present. This does not mount all /etc read-only or establish the absence of other configuration files."
+    },
+    {
+      "source": "parent",
+      "function": "declared_environment",
+      "finding": "Explicit compiler include/path/spec overrides and GLIBC_TUNABLES are refused; LD_*, DYLD_* and GCC_* names are refused. The child environment is the exact closed PATH/LC_ALL/LANG/TZ/CC/TMPDIR set plus optional inherited HOME."
+    },
+    {
+      "source": "supervisor",
+      "function": "validate_request",
+      "finding": "The whole current environment must equal the request's closed environment before setup. This remains required for any successor and is not established by the old output alone."
+    },
+    {
+      "source": "retained dry-run-net",
+      "finding": "Complete original stderr begins 'Using built-in specs.' and contains no 'Reading specs from ' row. It identifies tool/search/library paths under the separately retained namespaces. No /etc specs source is named in this observation."
+    },
+    {
+      "source": "core",
+      "function": "parse_loader_output",
+      "finding": "The five original --list results are explicitly startupResolutionOnly and not an arbitrary dlopen closure claim; preserve that limit."
+    }
+  ],
+  "necessaryNarrowCurrentControls": [
+    "Keep the original GNU4 failure and GNU3 capsule unchanged; retain a separate actual old-to-current /etc namespace witness with every field, exact changed indices and no inferred cause.",
+    "Perform one explicitly bounded current admission of the sole affected known regular input /etc/ld.so.cache: exact physical no-follow path, full11 before/open/after/name, complete 50,820 bytes, original SHA256 bc06adaa30983361a63a84fcd250a00aa8a833a48c5f260906671129cdc49418, same declared role and alias. The 23-directory diagnostic did not read or stat that leaf.",
+    "Revalidate the remaining 22 namespaces, 16 raw symlinks, 77 aliases and all other 49 admitted files under the unchanged original full11 rules. Charge any genuinely fresh affected-input read separately; retain original 62,996,828 read bytes once.",
+    "Keep actual executable/ELF/interpreter/needed-library records and the closed request environment exact. A changed tool/library/source or unresolved alias cannot be repaired by the /etc directory witness.",
+    "A source successor may join the separate current affected-path record before restoring/reusing historical observations; it must not mutate the original ledger in its capsule or relabel nineteen old processes as freshly executed.",
+    "Before each new action and at final qualification, re-audit the newly admitted current /etc namespace and affected leaf against their new records, along with every retained unaffected identity. No global timestamp exception, timestamp reset or broad namespace wildcard.",
+    "State any extra current loader-configuration control explicitly. The supplied held ledger contains no /etc/ld.so.preload observation or defining loader configuration-inventory proof; it does not justify claiming that cache equality proves every possible filesystem loader configuration unchanged. If that stronger current claim is necessary, the owner needs a separately justified bounded control or a narrower claim; no new probe is authorized by this note."
+  ],
+  "limitations": [
+    "The current cache leaf is not yet observed; this is not a reuse or dispatch grant.",
+    "The exact source establishes finite input and startup-list observations, not a complete GNU installation/configuration survey.",
+    "The original nineteen observations remain valid historical evidence only. Current continuation acceptance requires the concrete successor's complete affected-input and final integrity checks plus the successful original future job.",
+    "No necessity to replay all nineteen existing actions follows from the directory diagnostic; no assertion that a particular extra configuration file exists, changed, or caused the failure is made."
+  ],
+  "sourceEdits": 0,
+  "hostActions": 0,
+  "processes": 0,
+  "parserOrCompilerExecution": false
+}

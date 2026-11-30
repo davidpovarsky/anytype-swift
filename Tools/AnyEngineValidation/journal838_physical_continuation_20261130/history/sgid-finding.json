@@ -1,0 +1,60 @@
+{
+  "schema": "pinkha-journal838-installer-prenormalization-group-finding-v1",
+  "status": "SOURCE_FINDING_NO_EXECUTION",
+  "reviewer": "N /root/network_files",
+  "source": {
+    "gitBlob": "ce1da8a5d701a0ba6506bf6d181ad975d83997f2",
+    "bytes": 34380,
+    "sha256": "c3d1738bd4fc08e2fdb7fde622c5a4f72201a91769b4a4d73be61ff2659f2bdd"
+  },
+  "definingFunction": {
+    "name": "perform",
+    "gitBlob": "efe6106a9b8ddf56986bf6add781113b095dc45f",
+    "bytes": 7325,
+    "sha256": "92bc1400a2f87a247d85bd2c9a7af0418a3f4d3f51542d6fff96552a35a456ca"
+  },
+  "declaredParent": {
+    "path": "/mnt/development/projects/evidence",
+    "identityFirst5": [
+      "2064",
+      "28196",
+      "17917",
+      "1001",
+      "1002"
+    ],
+    "modeDecimal": 17917,
+    "modeOctal": "042775",
+    "sgid": true,
+    "group": 1002
+  },
+  "exactSource": {
+    "newDirectory": "os.mkdir(name,0o700,dir_fd=parent)",
+    "preNormalization": "demand(stat.S_ISDIR(int(named[2])) and named[0]==\"2064\" and named[3:5]==[\"0\",\"0\"],\n               \"newly named private preparation before normalization\")",
+    "normalization": [
+      "os.fchown(directory,0,0)",
+      "os.fchmod(directory,0o700)"
+    ]
+  },
+  "finding": "The just-created directory can inherit gid1002 from this exact declared SGID parent. The current pre-normalization uid/gid0:0 assertion rejects that genuine inherited state before the intended descriptor-bound ownership normalization. No actual Journal installation has been performed by this review.",
+  "knownPriorClass": {
+    "qualification": "aa2dc697197d829a7acf62f330f9c18f1314ae6a",
+    "originalFailedJob": "job_dcba15b3fbfb",
+    "scope": "Previously observed new-directory SGID inheritance; different namespace. Reused only as evidence of this behavior, not current Journal metadata."
+  },
+  "minimalCorrection": "Preserve ce1da. Require the newly named directory's exact expected inherited group from the admitted parent, then retain the existing pre-normalization full FD/name equality, same-device/inode continuity and mandatory post-fchown uid/gid0:0 and0700. C owns implementation; Root owns source/actual admission.",
+  "unchanged": [
+    "parent first5 identity",
+    "exclusive mkdir",
+    "directory type/device checks",
+    "pre-normalization opened/named full11 equality",
+    "post-normalization same inode/name and0:0/0700",
+    "all17 controls and bounds",
+    "no overwrite of any existing root"
+  ],
+  "activity": {
+    "hostCalls": 0,
+    "pythonExecution": 0,
+    "productionEdits": 0,
+    "runtimeAcceptance": false
+  }
+}

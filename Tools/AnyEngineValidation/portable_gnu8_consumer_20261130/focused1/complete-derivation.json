@@ -1,0 +1,2072 @@
+{
+  "schema": "pinkha-gnu8-portable-received-witness-composition-v1",
+  "status": "WHOLE_SOURCE_COMPOSITION_AND_INVERSES_VERIFIED_IN_V8_PYTHON_UNPARSED_UNRUN",
+  "worker": {
+    "gitBlob": "4ab33722b78a9a08f10e2461ef9b8c79aee43593",
+    "bytes": 943664,
+    "sha256": "a9ba223f6fabfcfaa5d642a15a32c188a2b1590fa33af2abc217bf14ff24e9ee"
+  },
+  "template": {
+    "gitBlob": "768f8c146a1c2a4c581549cf0a27d8e5bd8e5a13",
+    "bytes": 49534,
+    "sha256": "204d4605a8b35013abf7211017de6c2be16790afe642719e10e348a29642d44d"
+  },
+  "configuration": {
+    "gitBlob": "972ce408f998d4aef6ddb54f7fa3166211f3fb29",
+    "bytes": 20570,
+    "sha256": "7de1c12f905cff7b91a449798046c03290bc8c420ec7f47c875f9e363cd5553e"
+  },
+  "sourceBundle": {
+    "gitBlob": "80668fd422b3df2ac17740bd3f82b4387cf5242d",
+    "bytes": 192324,
+    "sha256": "f48a2140793b4f1379f7d7f5044745ac93c7df0ffb207328dca7d4867183f602"
+  },
+  "genuineDataBundle": {
+    "gitBlob": "b832221360198d685c0e890ecb7089837e9a9f83",
+    "bytes": 681154,
+    "sha256": "985966dc5d90d7e6c689e8ab7d731e5a52426308097889a5cfa2a5c2ad74466f"
+  },
+  "sourceExcerpts": {
+    "core": {
+      "gitBlob": "126c33d79c5cc9bba6e6d93c27b41c1c4f425bd5",
+      "bytes": 118594,
+      "sha256": "e875dac4e27e40038b6334120700387d12d9f124ea3a645f84bb5afd26fb98d8"
+    },
+    "consumer": {
+      "gitBlob": "147884bbe423e2b725bdb3131daea1da4f32164b",
+      "bytes": 25323,
+      "sha256": "afea9a914153b31034144cc4266a9b4c3eac5524eb11efe5d69f66cf331db016"
+    }
+  },
+  "templateDerivation": {
+    "donor": {
+      "gitBlob": "26da41eed6d9df27f6dfa6e2e0040da847f49580",
+      "bytes": 42490,
+      "sha256": "ae97a45b5c63792c5362bda6c4b817fa35d6914e89bf5a2500e43c270deaf167"
+    },
+    "current": {
+      "gitBlob": "768f8c146a1c2a4c581549cf0a27d8e5bd8e5a13",
+      "bytes": 49534,
+      "sha256": "204d4605a8b35013abf7211017de6c2be16790afe642719e10e348a29642d44d"
+    },
+    "rules": [
+      {
+        "label": "bounded witness header",
+        "before": "\"\"\"One bounded received-only check of exact GNU resolver custody methods.\"\"\"",
+        "after": "\"\"\"One bounded received-only GNU8 transfer/retirement and additional-refresh witness.\"\"\"",
+        "occurrences": 1,
+        "beforeSHA256": "ae97a45b5c63792c5362bda6c4b817fa35d6914e89bf5a2500e43c270deaf167",
+        "afterSHA256": "85d72d9a2f14a1c4437b20d50ccbf1cba291ce66d4a6891313b7845d9c5d2276"
+      },
+      {
+        "label": "pure decode modules",
+        "before": "import posixpath\n",
+        "after": "import posixpath\nimport re\nimport struct\nimport zlib\n",
+        "occurrences": 1,
+        "beforeSHA256": "85d72d9a2f14a1c4437b20d50ccbf1cba291ce66d4a6891313b7845d9c5d2276",
+        "afterSHA256": "bedf3c90570b8e8cdd88ebe93be757828946dd4a41336a290e083fbba48d0dbe"
+      },
+      {
+        "label": "separate received data placeholder",
+        "before": "BUNDLE_TEXT = r'''__BUNDLE_TEXT__'''",
+        "after": "BUNDLE_TEXT = r'''__BUNDLE_TEXT__'''\nDATA_TEXT = r'''__DATA_TEXT__'''",
+        "occurrences": 1,
+        "beforeSHA256": "bedf3c90570b8e8cdd88ebe93be757828946dd4a41336a290e083fbba48d0dbe",
+        "afterSHA256": "6374c66efecc6bf5725b5e6b576e57296eb849e4bf879f4fb170cbc70183d47f"
+      },
+      {
+        "label": "exact selected consumer/core loader and separate lane",
+        "before": "PURE_BUILTINS = {\n    \"__build_class__\": __build_class__, \"object\": object, \"type\": type,\n    \"str\": str, \"int\": int, \"bool\": bool, \"bytes\": bytes,\n    \"len\": len, \"list\": list, \"tuple\": tuple, \"dict\": dict, \"set\": set,\n    \"range\": range, \"enumerate\": enumerate, \"reversed\": reversed,\n    \"getattr\": getattr, \"any\": any, \"all\": all, \"ord\": ord, \"repr\": repr,\n    \"RuntimeError\": RuntimeError, \"BaseException\": BaseException,\n}\n\ndef pure_expression(node, values, fake_os):\n    if type(node) is ast.Constant:\n        need(type(node.value) in (str, int, bool, type(None)), \"inert actual constant\")\n        return node.value\n    if type(node) in (ast.Tuple, ast.List):\n        parts = [pure_expression(x, values, fake_os) for x in node.elts]\n        return tuple(parts) if type(node) is ast.Tuple else parts\n    if type(node) is ast.Dict:\n        need(all(x is not None for x in node.keys), \"no constant dictionary expansion\")\n        keys = [pure_expression(x, values, fake_os) for x in node.keys]\n        vals = [pure_expression(x, values, fake_os) for x in node.values]\n        need(len(set(keys)) == len(keys), \"unique constant dictionary keys\")\n        return dict(zip(keys, vals))\n    if type(node) is ast.Name:\n        need(node.id in values, \"only prior admitted constant names\")\n        return values[node.id]\n    if type(node) is ast.Attribute:\n        need(type(node.value) is ast.Name and node.value.id == \"os\"\n             and node.attr in FakeOS.CONSTANTS, \"only fixed simulated OS flag constants\")\n        return FakeOS.CONSTANTS[node.attr]\n    if type(node) is ast.BinOp:\n        left = pure_expression(node.left, values, fake_os)\n        right = pure_expression(node.right, values, fake_os)\n        if type(node.op) is ast.Add:\n            need(type(left) is type(right) and type(left) in (str, int),\n                 \"pure constant addition\")\n            return left + right\n        need(type(node.op) is ast.BitOr and type(left) is type(right) is int,\n             \"pure constant bitwise flags\")\n        return left | right\n    if type(node) is ast.DictComp:\n        need(len(node.generators) == 1, \"one actual constant dictionary generator\")\n        gen = node.generators[0]\n        need(type(gen.target) is ast.Name and gen.target.id == \"role\"\n             and not gen.ifs and not gen.is_async, \"fixed inert role binding\")\n        choices = pure_expression(gen.iter, values, fake_os)\n        need(type(choices) is tuple and choices == (\"cc1\", \"as\", \"collect2\", \"ld\"),\n             \"four exact actual GNU role strings\")\n        result = {}\n        for choice in choices:\n            scope = dict(values)\n            scope[\"role\"] = choice\n            key = pure_expression(node.key, scope, fake_os)\n            value = pure_expression(node.value, scope, fake_os)\n            need(type(key) is type(value) is str and key not in result,\n                 \"unique pure GNU role mapping\")\n            result[key] = value\n        return result\n    raise RuntimeError(\"received resolver faults: non-inert constant expression\")\n\nSUBJECT_PLANS = {}\n\ndef prepare_subject(raw, role, spec, fake_os):\n    global AST_NODES\n    checkpoint()\n    exact(raw, spec[\"source\"], role + \" received source\")\n    need(len(raw) <= 131072 and raw.decode(\"utf-8\").encode(\"utf-8\") == raw,\n         \"bounded exact UTF-8 source\")\n    tree = ast.parse(raw.decode(\"utf-8\"), filename=\"<received-\" + role + \">\")\n    for index, unused in enumerate(ast.walk(tree)):\n        AST_NODES += 1\n        need(AST_NODES <= 100000, \"bounded cumulative AST node visits\")\n        if index % 256 == 0:\n            checkpoint()\n    raw_lines = raw.splitlines(keepends=True)\n    top_functions = {node.name: node for node in tree.body if type(node) is ast.FunctionDef}\n    classes = {node.name: node for node in tree.body if type(node) is ast.ClassDef}\n    assignments = {}\n    constant_names = {x[\"name\"] for x in spec[\"constants\"]}\n    for node in tree.body:\n        if (type(node) is ast.Assign and len(node.targets) == 1\n                and type(node.targets[0]) is ast.Name and node.targets[0].id in constant_names):\n            need(node.targets[0].id not in assignments, \"unique selected constant name\")\n            assignments[node.targets[0].id] = node\n    values = {}\n    for wanted in spec[\"constants\"]:\n        need(wanted[\"name\"] in assignments, \"actual constant declaration exists\")\n        node = assignments[wanted[\"name\"]]\n        span(raw_lines, node, wanted, role + \" constant \" + wanted[\"name\"])\n        values[wanted[\"name\"]] = pure_expression(node.value, values, fake_os)\n    module_nodes, methods = [], []\n    for wanted in spec[\"definitions\"]:\n        if wanted[\"scope\"] == \"module\":\n            node = top_functions[wanted[\"name\"]]\n            module_nodes.append(checked_function(raw_lines, node, wanted, role + \"/\" + wanted[\"name\"]))\n        else:\n            need(role == \"core\" and wanted[\"scope\"] == \"Inputs\" and \"Inputs\" in classes,\n                 \"one exact original resolver class\")\n            original = classes[\"Inputs\"]\n            need(not original.bases and not original.keywords and not original.decorator_list,\n                 \"plain original class declaration\")\n            selected = [x for x in original.body if type(x) is ast.FunctionDef and x.name == wanted[\"name\"]]\n            need(len(selected) == 1, \"one exact original resolver method\")\n            methods.append(checked_function(raw_lines, selected[0], wanted, role + \"/\" + wanted[\"name\"]))\n    initializer = None\n    if role == \"core\":\n        original = classes[\"Inputs\"]\n        matches = [x for x in original.body if type(x) is ast.FunctionDef and x.name == \"__init__\"]\n        need(len(matches) == 1, \"one actual constructor witness\")\n        constructor = checked_function(raw_lines, matches[0], spec[\"constructor\"],\n                                       \"original constructor witness only\")\n        assignments = []\n        expected_targets = [(\"checkpoint\",), (\"files\", \"namespaces\", \"symlinks\"),\n                            (\"aliases\",), (\"unadmitted_leaves\",)]\n        need(len(spec[\"initializerAssignments\"]) == 4, \"four actual inert fixture assignments\")\n        for index, wanted in enumerate(spec[\"initializerAssignments\"]):\n            matched = [x for x in constructor.body if type(x) is ast.Assign and x.lineno == wanted[\"startLine\"]]\n            need(len(matched) == 1 and len(matched[0].targets) == 1,\n                 \"one exact direct constructor state assignment\")\n            node = matched[0]\n            span(raw_lines, node, wanted, \"actual inert fixture assignment\")\n            target = node.targets[0]\n            targets = target.elts if type(target) is ast.Tuple else [target]\n            need(all(type(t) is ast.Attribute and type(t.value) is ast.Name and t.value.id == \"self\"\n                     for t in targets) and tuple(t.attr for t in targets) == expected_targets[index],\n                 \"closed actual self-state targets\")\n            if index == 0:\n                need(type(node.value) is ast.Name and node.value.id == \"checkpoint\",\n                     \"explicit synthetic checkpoint callback\")\n            else:\n                values_to_check = node.value.elts if type(node.value) is ast.Tuple else [node.value]\n                need(len(values_to_check) == len(targets) and\n                     all(type(x) is ast.Dict and not x.keys and not x.values for x in values_to_check),\n                     \"only actual empty dictionaries are initialized\")\n            assignments.append(node)\n        initializer = ast.FunctionDef(\n            name=\"_received_fixture_init\",\n            args=ast.arguments(posonlyargs=[], args=[ast.arg(arg=\"self\"), ast.arg(arg=\"checkpoint\")],\n                               vararg=None, kwonlyargs=[], kw_defaults=[], kwarg=None, defaults=[]),\n            body=assignments + [ast.Return(value=ast.Constant(value=None))],\n            decorator_list=[], returns=None, type_comment=None)\n        if \"type_params\" in ast.FunctionDef._fields:\n            initializer.type_params = []\n        ast.copy_location(initializer, constructor)\n        ast.copy_location(initializer.body[-1], constructor)\n    else:\n        need(spec[\"constructor\"] is None and spec[\"initializerAssignments\"] == [],\n             \"parent state is initialized only by the actual opened function\")\n    if methods:\n        isolated_class = ast.ClassDef(name=\"Inputs\", bases=[], keywords=[],\n                                     body=methods, decorator_list=[])\n        if \"type_params\" in ast.ClassDef._fields:\n            isolated_class.type_params = []\n        ast.copy_location(isolated_class, classes[\"Inputs\"])\n        module_nodes.append(isolated_class)\n    if initializer is not None:\n        module_nodes.append(initializer)\n    code = ast.fix_missing_locations(ast.Module(body=module_nodes, type_ignores=[]))\n    defined = {x[\"name\"] for x in spec[\"definitions\"] if x[\"scope\"] == \"module\"}\n    if methods:\n        defined.add(\"Inputs\")\n    if initializer is not None:\n        defined.add(\"_received_fixture_init\")\n    return (compile(code, \"<selected-\" + role + \"-definitions>\", \"exec\"), values, defined)\n\ndef load_subject(raw, role, spec, fake_os, fake_signal, tick):\n    checkpoint()\n    if role not in SUBJECT_PLANS:\n        SUBJECT_PLANS[role] = prepare_subject(raw, role, spec, fake_os)\n    code, values, defined = SUBJECT_PLANS[role]\n    namespace = {\"__builtins__\": PURE_BUILTINS, \"__name__\": \"received_resolver_\" + role,\n                 \"os\": fake_os, \"signal\": fake_signal, \"stat\": stat,\n                 \"base64\": base64, \"posixpath\": posixpath, \"Path\": PurePosixPath, \"tick\": tick}\n    namespace.update(values)\n    # Definition-only code creates fresh functions; no constructor/main/import runs.\n    exec(code, namespace)\n    need(set(namespace) == {\"__builtins__\", \"__name__\", \"os\", \"signal\", \"stat\",\n                           \"base64\", \"posixpath\", \"Path\", \"tick\", *values, *defined},\n         \"closed exact definition-only namespace\")\n    return namespace\n\ndef load_bundle(config):\n    raw = BUNDLE_TEXT.encode(\"ascii\")\n    need(len(raw) <= 327680, \"received bundle byte ceiling\")\n    exact(raw, config[\"bundle\"], \"bundle\")\n    value = harness_json(raw)\n    need(set(value) == {\"schema\", \"sources\"} and\n         value[\"schema\"] == \"pinkha-gnu-resolver-fault-source-bundle-v1\"\n         and type(value[\"sources\"]) is list and len(value[\"sources\"]) == 2,\n         \"closed two-source received bundle\")\n    result = {}\n    for row, role in zip(value[\"sources\"], (\"core\", \"parent\")):\n        need(set(row) == {\"role\", \"pin\", \"base64\"} and row[\"role\"] == role\n             and row[\"pin\"] == config[\"subjects\"][role][\"source\"],\n             \"fixed received source order and pin\")\n        need(type(row[\"base64\"]) is str and len(row[\"base64\"]) <= 174764,\n             \"bounded source base64 before decode\")\n        decoded = base64.b64decode(row[\"base64\"], validate=True)\n        need(base64.b64encode(decoded).decode(\"ascii\") == row[\"base64\"],\n             \"canonical exact source base64\")\n        exact(decoded, row[\"pin\"], role)\n        result[role] = decoded\n    need(sum(len(x) for x in result.values()) == config[\"receivedBytes\"] <= 196608,\n         \"exact aggregate received source bytes\")\n    return result\n\n",
+        "after": "PURE_BUILTINS = {\n    \"__build_class__\": __build_class__, \"object\": object, \"type\": type,\n    \"str\": str, \"int\": int, \"bool\": bool, \"bytes\": bytes,\n    \"len\": len, \"list\": list, \"tuple\": tuple, \"dict\": dict, \"set\": set,\n    \"range\": range, \"enumerate\": enumerate, \"reversed\": reversed,\n    \"getattr\": getattr, \"hasattr\": hasattr, \"callable\": callable,\n    \"any\": any, \"all\": all, \"ord\": ord, \"repr\": repr, \"sum\": sum,\n    \"zip\": zip, \"next\": next, \"sorted\": sorted, \"min\": min, \"max\": max,\n    \"RuntimeError\": RuntimeError, \"BaseException\": BaseException,\n    \"FileNotFoundError\": FileNotFoundError,\n}\n\ndef pure_expression(node, values, fake_os):\n    if type(node) is ast.Constant:\n        need(type(node.value) in (str, int, bool, type(None)), \"inert actual constant\")\n        return node.value\n    if type(node) in (ast.Tuple, ast.List, ast.Set):\n        parts = [pure_expression(x, values, fake_os) for x in node.elts]\n        return tuple(parts) if type(node) is ast.Tuple else (\n               set(parts) if type(node) is ast.Set else parts)\n    if type(node) is ast.Dict:\n        need(all(x is not None for x in node.keys), \"no constant dictionary expansion\")\n        keys = [pure_expression(x, values, fake_os) for x in node.keys]\n        vals = [pure_expression(x, values, fake_os) for x in node.values]\n        need(len(set(keys)) == len(keys), \"unique constant dictionary keys\")\n        return dict(zip(keys, vals))\n    if type(node) is ast.Name:\n        need(node.id in values, \"only prior admitted constant names\")\n        return values[node.id]\n    if type(node) is ast.Attribute:\n        need(type(node.value) is ast.Name and node.value.id == \"os\"\n             and node.attr in FakeOS.CONSTANTS, \"only fixed simulated OS flag constants\")\n        return FakeOS.CONSTANTS[node.attr]\n    if type(node) is ast.BinOp:\n        left = pure_expression(node.left, values, fake_os)\n        right = pure_expression(node.right, values, fake_os)\n        if type(node.op) is ast.Add:\n            need(type(left) is type(right) and type(left) in (str, int),\n                 \"pure constant addition\")\n            return left + right\n        need(type(node.op) is ast.BitOr and type(left) is type(right) is int,\n             \"pure constant bitwise flags\")\n        return left | right\n    if type(node) is ast.DictComp:\n        need(len(node.generators) == 1, \"one actual constant dictionary generator\")\n        gen = node.generators[0]\n        need(type(gen.target) is ast.Name and gen.target.id == \"role\"\n             and not gen.ifs and not gen.is_async, \"fixed inert role binding\")\n        choices = pure_expression(gen.iter, values, fake_os)\n        need(type(choices) is tuple and choices == (\"cc1\", \"as\", \"collect2\", \"ld\"),\n             \"four exact actual GNU role strings\")\n        result = {}\n        for choice in choices:\n            scope = dict(values)\n            scope[\"role\"] = choice\n            key = pure_expression(node.key, scope, fake_os)\n            value = pure_expression(node.value, scope, fake_os)\n            need(type(key) is type(value) is str and key not in result,\n                 \"unique pure GNU role mapping\")\n            result[key] = value\n        return result\n    raise RuntimeError(\"received portable faults: non-inert constant expression\")\n\nSUBJECT_PLANS = {}\n\ndef prepare_subject(raw, role, spec, fake_os):\n    global AST_NODES\n    checkpoint()\n    exact(raw, spec[\"source\"], role + \" received source\")\n    need(len(raw) <= 131072 and raw.decode(\"utf-8\").encode(\"utf-8\") == raw,\n         \"bounded exact UTF-8 source\")\n    tree = ast.parse(raw.decode(\"utf-8\"), filename=\"<received-\" + role + \">\")\n    for index, unused in enumerate(ast.walk(tree)):\n        AST_NODES += 1\n        need(AST_NODES <= 100000, \"bounded cumulative AST node visits\")\n        if index % 256 == 0:\n            checkpoint()\n    raw_lines = raw.splitlines(keepends=True)\n    top_functions = {node.name: node for node in tree.body if type(node) is ast.FunctionDef}\n    classes = {node.name: node for node in tree.body if type(node) is ast.ClassDef}\n    constant_groups = {tuple(x[\"names\"]) for x in spec[\"constants\"]}\n    need(len(constant_groups) == len(spec[\"constants\"]), \"unique selected constant groups\")\n    assignments = {}\n    for node in tree.body:\n        if type(node) is not ast.Assign or len(node.targets) != 1:\n            continue\n        target = node.targets[0]\n        if type(target) is ast.Name:\n            names = (target.id,)\n        elif type(target) is ast.Tuple and all(type(x) is ast.Name for x in target.elts):\n            names = tuple(x.id for x in target.elts)\n        else:\n            continue\n        if names in constant_groups:\n            need(names not in assignments, \"unique selected constant declaration\")\n            assignments[names] = node\n    values = {}\n    for wanted in spec[\"constants\"]:\n        names = tuple(wanted[\"names\"])\n        need(names in assignments and not any(name in values for name in names),\n             \"actual constant declaration exists once\")\n        node = assignments[names]\n        span(raw_lines, node, wanted, role + \" constants \" + \",\".join(names))\n        value = pure_expression(node.value, values, fake_os)\n        if type(node.targets[0]) is ast.Tuple:\n            need(type(value) is tuple and len(value) == len(names),\n                 \"exact inert actual tuple unpack\")\n            values.update(zip(names, value))\n        else:\n            need(len(names) == 1, \"one plain inert constant target\")\n            values[names[0]] = value\n    class_name = \"Inputs\" if role == \"core\" else \"Reader\"\n    need(role in (\"core\", \"consumer\") and class_name in classes,\n         \"one fixed original source class\")\n    original = classes[class_name]\n    need(not original.bases and not original.keywords and not original.decorator_list,\n         \"plain exact original class declaration\")\n    module_nodes, methods, selected = [], [], set()\n    for wanted in spec[\"definitions\"]:\n        key = (wanted[\"scope\"], wanted[\"name\"])\n        need(key not in selected, \"one exact selected definition\")\n        selected.add(key)\n        if wanted[\"scope\"] == \"module\":\n            need(wanted[\"name\"] in top_functions, \"named actual module definition exists\")\n            node = top_functions[wanted[\"name\"]]\n            module_nodes.append(checked_function(raw_lines, node, wanted, role + \"/\" + wanted[\"name\"]))\n        else:\n            need(wanted[\"scope\"] == class_name, \"closed exact class method scope\")\n            candidates = [x for x in original.body if type(x) is ast.FunctionDef\n                          and x.name == wanted[\"name\"]]\n            need(len(candidates) == 1, \"one exact actual class method\")\n            methods.append(checked_function(raw_lines, candidates[0], wanted,\n                                            role + \"/\" + wanted[\"name\"]))\n    need(sum(node.name == \"__init__\" for node in methods) == 1,\n         \"complete original pure constructor selected once\")\n    isolated_class = ast.ClassDef(name=class_name, bases=[], keywords=[],\n                                 body=methods, decorator_list=[])\n    if \"type_params\" in ast.ClassDef._fields:\n        isolated_class.type_params = []\n    ast.copy_location(isolated_class, original)\n    module_nodes.append(isolated_class)\n    code = ast.fix_missing_locations(ast.Module(body=module_nodes, type_ignores=[]))\n    defined = {x[\"name\"] for x in spec[\"definitions\"] if x[\"scope\"] == \"module\"}\n    defined.add(class_name)\n    return (compile(code, \"<selected-\" + role + \"-definitions>\", \"exec\"), values, defined)\n\ndef load_subject(raw, role, spec, fake_os, fake_signal):\n    checkpoint()\n    if role not in SUBJECT_PLANS:\n        SUBJECT_PLANS[role] = prepare_subject(raw, role, spec, fake_os)\n    code, values, defined = SUBJECT_PLANS[role]\n    namespace = {\"__builtins__\": PURE_BUILTINS, \"__name__\": \"received_portable_\" + role,\n                 \"os\": fake_os, \"signal\": fake_signal, \"stat\": stat,\n                 \"base64\": base64, \"posixpath\": posixpath, \"Path\": PurePosixPath,\n                 \"hashlib\": hashlib, \"json\": json, \"re\": re, \"struct\": struct, \"zlib\": zlib}\n    namespace.update(values)\n    # Only source-pinned definitions are executed. Source imports, assignments,\n    # main, restoration, admission, payload methods and module calls are excluded.\n    exec(code, namespace)\n    need(set(namespace) == {\"__builtins__\", \"__name__\", \"os\", \"signal\", \"stat\",\n                           \"base64\", \"posixpath\", \"Path\", \"hashlib\", \"json\", \"re\",\n                           \"struct\", \"zlib\", *values, *defined},\n         \"closed exact definition-only namespace\")\n    return namespace\n\ndef load_bundle(config):\n    raw = BUNDLE_TEXT.encode(\"ascii\")\n    need(len(raw) <= 327680, \"inherited received source-bundle byte ceiling\")\n    exact(raw, config[\"bundle\"], \"source bundle\")\n    value = harness_json(raw)\n    need(set(value) == {\"schema\", \"sources\"} and\n         value[\"schema\"] == \"pinkha-gnu8-portable-fault-source-bundle-v1\"\n         and type(value[\"sources\"]) is list and len(value[\"sources\"]) == 2,\n         \"closed two-source received bundle\")\n    result = {}\n    for row, role in zip(value[\"sources\"], (\"core\", \"consumer\")):\n        need(set(row) == {\"role\", \"pin\", \"base64\"} and row[\"role\"] == role\n             and row[\"pin\"] == config[\"subjects\"][role][\"source\"],\n             \"fixed received source order and pin\")\n        need(type(row[\"base64\"]) is str and len(row[\"base64\"]) <= 174764,\n             \"bounded source base64 before decode\")\n        decoded = base64.b64decode(row[\"base64\"], validate=True)\n        need(base64.b64encode(decoded).decode(\"ascii\") == row[\"base64\"],\n             \"canonical exact source base64\")\n        exact(decoded, row[\"pin\"], role)\n        result[role] = decoded\n    need(sum(len(x) for x in result.values()) == config[\"receivedSourceBytes\"] <= 196608,\n         \"exact aggregate received source bytes\")\n    return result\n\ndef load_data_bundle(config):\n    raw = DATA_TEXT.encode(\"ascii\")\n    need(len(raw) <= 704512, \"new finite received-data armour ceiling\")\n    exact(raw, config[\"dataBundle\"], \"genuine data bundle\")\n    value = harness_json(raw)\n    need(set(value) == {\"schema\", \"data\"} and\n         value[\"schema\"] == \"pinkha-gnu8-portable-genuine-data-bundle-v1\"\n         and type(value[\"data\"]) is list and len(value[\"data\"]) == 3,\n         \"closed new three-original received-data lane\")\n    result = {}\n    total = 0\n    for row, role in zip(value[\"data\"], (\"retained\", \"packet\", \"additional\")):\n        need(set(row) == {\"role\", \"pin\", \"base64\"} and row[\"role\"] == role\n             and row[\"pin\"] == config[\"dataPins\"][role],\n             \"fixed genuine data order and whole pin\")\n        expected_size = row[\"pin\"][\"bytes\"]\n        need(type(expected_size) is int and 0 < expected_size <= 205280\n             and total + expected_size <= 524288,\n             \"prospective new received-data cap separate from source allowance\")\n        need(type(row[\"base64\"]) is str and\n             len(row[\"base64\"]) == 4 * ((expected_size + 2) // 3),\n             \"exact finite data armour before decode\")\n        decoded = base64.b64decode(row[\"base64\"], validate=True)\n        need(base64.b64encode(decoded).decode(\"ascii\") == row[\"base64\"],\n             \"canonical whole genuine data base64\")\n        exact(decoded, row[\"pin\"], role)\n        total += len(decoded)\n        result[role] = decoded\n    need(total == config[\"receivedDataBytes\"] == 510397 <= 524288,\n         \"exact three-original total in newly declared received-data lane\")\n    return result\n\n",
+        "occurrences": 1,
+        "beforeSHA256": "6374c66efecc6bf5725b5e6b576e57296eb849e4bf879f4fb170cbc70183d47f",
+        "afterSHA256": "194c66187043340b9007a90d98803e0b5590191143876a068a038d0193d93aa1"
+      },
+      {
+        "label": "fixed synthetic outer restoration controls",
+        "before": "        self.calls = []\n",
+        "after": "        self.calls = []\n        self.reader = None\n        self.fail_outer_restore = False\n",
+        "occurrences": 1,
+        "beforeSHA256": "194c66187043340b9007a90d98803e0b5590191143876a068a038d0193d93aa1",
+        "afterSHA256": "2b9b827177544bee33d5aa8bb388a6a7c44f47d636e2c5e0233a6c0947942373"
+      },
+      {
+        "label": "fault only after complete outer registration",
+        "before": "        if how == self.SIG_SETMASK and self.restore_after and not self.injected:\n",
+        "after": "        if (how == self.SIG_SETMASK and not proposed and self.fail_outer_restore\n                and self.reader is not None and self.reader._owned and not self.injected):\n            self.injected = True\n            raise SyntheticFault(\"injected outer restoration after actual return registration\")\n        if how == self.SIG_SETMASK and self.restore_after and not self.injected:\n",
+        "occurrences": 1,
+        "beforeSHA256": "2b9b827177544bee33d5aa8bb388a6a7c44f47d636e2c5e0233a6c0947942373",
+        "afterSHA256": "3998e43c845bba126bda910c80cb1255039ad4990a515dd1c976c78f903d7a60"
+      },
+      {
+        "label": "new focused cases only",
+        "before": "class RejectAppend(list):\n    def append(self, value):\n        raise SyntheticFault(\"injected registration append failure\")\n\n\nCORE_CASES = [\n    \"resolve/normal-file-transfer\", \"recorded/normal-directory-transfer\",\n    \"resolve/ancestor-close-before-release\", \"recorded/ancestor-close-before-release\",\n    \"resolve/ancestor-close-after-release\", \"recorded/ancestor-close-after-release\",\n    \"resolve/leaf-close-failure\", \"recorded/leaf-close-failure\",\n    \"resolve/open-failure\", \"recorded/open-failure\",\n    \"resolve/metadata-failure\", \"recorded/metadata-failure\",\n    \"resolve/acquisition-mask-restoration-failure\", \"recorded/acquisition-mask-restoration-failure\",\n    \"resolve/cleanup-mask-restoration-failure\", \"recorded/cleanup-mask-restoration-failure\",\n    \"resolve/symlink-restart\", \"helper/pre-open-registration-failure\",\n]\nPARENT_CASES = [\n    \"normal-root-transfer\", \"normal-file-transfer\",\n    \"old-close-before-release\", \"old-close-after-release\",\n    \"final-ancestor-close-failure\", \"final-leaf-close-failure\",\n    \"acquisition-mask-restoration-failure\", \"cleanup-mask-restoration-failure\",\n]\n\nclass Fixture:\n    def __init__(self, role, raw, spec, close_faults=None, open_fault=None,\n                 metadata_fault=None, restore_after=None):\n        self.role = role\n        self.os = FakeOS(close_faults, open_fault, metadata_fault)\n        self.signal = FakeSignal(self.os, restore_after)\n        self.namespace = load_subject(raw, role, spec, self.os, self.signal, self.tick)\n        self.object = None\n        self.returned = False\n        self.error = None\n        if role == \"core\":\n            self.object = self.namespace[\"Inputs\"]()\n            # Run only four exact inert assignments from the original constructor.\n            # Its 23-source admission, calls and remaining body are never executed.\n            self.namespace[\"_received_fixture_init\"](self.object, self.tick)\n\n    def tick(self):\n        fake_call(\"checkpoint\")\n        return None\n\n    def seed_directories(self):\n        full = self.namespace[\"full11\"]\n        for path in (\"/\", \"/usr\", \"/usr/bin\"):\n            self.object.namespaces[path] = full(self.os.nodes[path])\n\n    def invoke(self, method, path):\n        if self.role == \"parent\":\n            return self.namespace[\"opened\"](path, self.os.O_RDONLY)\n        if method == \"recorded\":\n            self.seed_directories()\n            return self.object._recorded_directory(path)\n        return self.object.resolve_open(path, self.os.O_RDONLY)\n\n    def records(self):\n        if self.role == \"parent\":\n            return getattr(self.namespace[\"opened\"], \"_custody\", {}).get(\"records\", [])\n        return getattr(self.object, \"_resolver_handles\", [])\n\n    def failed(self):\n        if self.role == \"parent\":\n            return getattr(self.namespace[\"opened\"], \"_custody\", {}).get(\"failed\", False)\n        return getattr(self.object, \"_resolver_failed\", False)\n\n    def unchanged_borrower(self):\n        need(self.os.active.get(900) == \"/borrowed\" and 900 not in self.os.close_counts,\n             \"borrowed descriptor excluded from every actual cleanup\")\n\n    def assert_every_owned_close_attempted_once(self):\n        need(set(self.os.close_counts) == set(self.os.all_opened)\n             and all(x == 1 for x in self.os.close_counts.values()),\n             \"every acquired descriptor independently closed exactly once or remains uncertain after its one attempt\")\n        self.unchanged_borrower()\n\n    def assert_failure_state(self, expected_uncertain_paths, active_paths, sticky):\n        need(self.error is not None and not self.returned, \"failed actual method returns no descriptor\")\n        self.assert_every_owned_close_attempted_once()\n        need({path for fd, path in self.os.active.items() if fd != 900} == set(active_paths),\n             \"exact actual simulated leftover descriptors\")\n        live = [entry for entry in self.records() if entry[0] is not None]\n        need(all(entry[1] is True and entry[2] is False for entry in live),\n             \"every unresolved owned record is uncertain and not transferred\")\n        need({self.os.all_opened[entry[0]] for entry in live} == set(expected_uncertain_paths),\n             \"exact uncertainty retention even if the fake kernel released the descriptor\")\n        need(self.failed() is sticky, \"exact sticky cleanup-failure state\")\n        need(self.signal.blocked == frozenset(), \"previous simulated signal mask restored\")\n\n    def capture_failure(self, method, path):\n        try:\n            self.invoke(method, path)\n            self.returned = True\n        except BaseException as error:\n            self.error = error\n\n    def refuse_after_cleanup_failure(self, method, path):\n        before = (len(self.os.open_attempts), len(self.os.close_attempts))\n        if self.role == \"core\":\n            try:\n                self.object._resolver_cleanup(self.records())\n            except BaseException:\n                pass\n            need((len(self.os.open_attempts), len(self.os.close_attempts)) == before,\n                 \"an immediate extra cleanup never retries uncertain numeric descriptors\")\n        try:\n            self.invoke(method, path)\n        except RuntimeError as error:\n            need(\"no new\" in str(error), \"sticky failure guard reached before new opens\")\n        else:\n            raise RuntimeError(\"received resolver faults: failed owner accepted another scope\")\n        need((len(self.os.open_attempts), len(self.os.close_attempts)) == before,\n             \"failed owner creates or closes no new descriptor\")\n\ndef finish_normal(fixture, method, path, result, physical=None):\n    fixture.returned = True\n    fd = result[0] if fixture.role == \"core\" and method == \"resolve\" else result\n    if physical is not None:\n        need(type(result) is tuple and result == (fd, physical), \"exact physical resolver result\")\n    need(type(fd) is int and fixture.os.active.get(fd) ==\n         (physical if physical is not None else path), \"normal transferred leaf is actually live\")\n    records = fixture.records()\n    held = [entry for entry in records if entry[0] is not None]\n    need(len(held) == 1 and held[0][0] == fd and held[0][1] is False\n         and held[0][2] is True and not fixture.failed(),\n         \"only the normally returned descriptor is marked transferred\")\n    need(set(fixture.os.active) == {900, fd}, \"all ancestors closed before normal transfer\")\n    need(fd not in fixture.os.close_counts, \"owner has not closed the returned descriptor\")\n    fixture.os.close(fd)  # Simulated caller owns this normal-return descriptor now.\n    fixture.assert_every_owned_close_attempted_once()\n    need(set(fixture.os.active) == {900} and fixture.signal.blocked == frozenset(),\n         \"caller closes the normal transfer; borrowed FD and old signal mask remain\")\n    return fd\n\ndef core_case(raw, spec, name):\n    method, short = name.split(\"/\", 1)\n    need(name in CORE_CASES, \"closed core case\")\n    path = \"/usr/bin\" if method == \"recorded\" else \"/usr/bin/tool\"\n    ancestor = \"/usr\" if method == \"recorded\" else \"/usr/bin\"\n    close_faults = {}\n    open_fault = metadata_fault = restore_after = None\n    expected_uncertain = set()\n    active = set()\n    sticky = False\n    if short.startswith(\"ancestor-close-\"):\n        timing = \"before\" if short == \"ancestor-close-before-release\" else \"after\"\n        close_faults[ancestor] = timing\n        expected_uncertain = {ancestor}\n        active = {ancestor} if timing == \"before\" else set()\n        sticky = True\n    elif short == \"leaf-close-failure\":\n        metadata_fault = path\n        close_faults[path] = \"before\"\n        expected_uncertain = active = {path}\n        sticky = True\n    elif short == \"open-failure\":\n        open_fault = \"/usr/bin\"\n    elif short == \"metadata-failure\":\n        metadata_fault = path\n    elif short == \"acquisition-mask-restoration-failure\":\n        restore_after = (\"open\", \"/\")\n    elif short == \"cleanup-mask-restoration-failure\":\n        restore_after = (\"close\", ancestor)\n        sticky = True\n    fixture = Fixture(\"core\", raw, spec, close_faults, open_fault, metadata_fault, restore_after)\n    if short in (\"normal-file-transfer\", \"normal-directory-transfer\", \"symlink-restart\"):\n        requested = \"/usr/bin/link\" if short == \"symlink-restart\" else path\n        result = fixture.invoke(method, requested)\n        finish_normal(fixture, method, requested, result,\n                      \"/usr/bin/tool\" if method == \"resolve\" else None)\n        if short == \"symlink-restart\":\n            kinds = [(kind, p) for kind, unused, p in fixture.os.events[:7]]\n            need(kinds == [(\"open\", \"/\"), (\"open\", \"/usr\"), (\"open\", \"/usr/bin\"),\n                           (\"close\", \"/usr/bin\"), (\"close\", \"/usr\"), (\"close\", \"/\"),\n                           (\"open\", \"/\")],\n                 \"all old-hop descriptors close before restarting the actual symlink walk\")\n            need(set(fixture.object.symlinks) == {\"/usr/bin/link\"} and\n                 fixture.object.aliases[\"/usr/bin/link\"] == \"/usr/bin/tool\",\n                 \"actual unchanged symlink and alias observations remain\")\n    elif short == \"pre-open-registration-failure\":\n        handles = RejectAppend()\n        fixture.object._resolver_handles = handles\n        try:\n            fixture.object._resolver_acquire(handles, \"/\", fixture.namespace[\"DIR_FLAGS\"])\n        except SyntheticFault as error:\n            need(str(error) == \"injected registration append failure\", \"actual append fault reached\")\n        else:\n            raise RuntimeError(\"received resolver faults: injected registration did not fail\")\n        need(not fixture.os.open_attempts and not fixture.os.close_attempts\n             and not fixture.signal.calls and handles == [],\n             \"registration refusal precedes OS acquisition and masking\")\n        fixture.object._resolver_cleanup(handles)\n        fixture.unchanged_borrower()\n    else:\n        fixture.capture_failure(method, path)\n        if close_faults:\n            need(fixture.os.injected_closes == set(close_faults), \"every intended real-method close fault reached\")\n        if open_fault:\n            need(fixture.os.injected_open, \"intended real-method open fault reached\")\n        if metadata_fault:\n            need(fixture.os.metadata_injected, \"intended actual metadata comparison reached\")\n        if restore_after:\n            need(fixture.signal.injected, \"intended actual mask restoration reached\")\n        fixture.assert_failure_state(expected_uncertain, active, sticky)\n        if sticky:\n            fixture.refuse_after_cleanup_failure(method, path)\n    checkpoint()\n    return {\"name\": \"core/\" + name, \"status\": \"PASS\",\n            \"simulatedOpens\": len(fixture.os.all_opened),\n            \"simulatedCloseAttempts\": len(fixture.os.close_attempts),\n            \"uncertainRecords\": sum(1 for e in fixture.records() if e[0] is not None and e[1]),\n            \"borrowedDescriptorUntouched\": True, \"actualHostFDOperations\": 0}\n\ndef parent_case(raw, spec, name):\n    need(name in PARENT_CASES, \"closed parent case\")\n    path = \"/\" if name == \"normal-root-transfer\" else \"/usr/bin/tool\"\n    close_faults = {}\n    restore_after = None\n    expected_uncertain = set()\n    active = set()\n    sticky = False\n    if name in (\"old-close-before-release\", \"old-close-after-release\"):\n        timing = \"before\" if name.endswith(\"before-release\") else \"after\"\n        close_faults[\"/\"] = timing\n        expected_uncertain = {\"/\"}\n        active = {\"/\"} if timing == \"before\" else set()\n        sticky = True\n    elif name == \"final-ancestor-close-failure\":\n        close_faults[\"/usr/bin\"] = \"before\"\n        expected_uncertain = active = {\"/usr/bin\"}\n        sticky = True\n    elif name == \"final-leaf-close-failure\":\n        close_faults = {\"/usr/bin\": \"before\", \"/usr/bin/tool\": \"before\"}\n        expected_uncertain = active = set(close_faults)\n        sticky = True\n    elif name == \"acquisition-mask-restoration-failure\":\n        restore_after = (\"open\", \"/\")\n    elif name == \"cleanup-mask-restoration-failure\":\n        restore_after = (\"close\", \"/\")\n        sticky = True\n    fixture = Fixture(\"parent\", raw, spec, close_faults=close_faults, restore_after=restore_after)\n    if name.startswith(\"normal-\"):\n        result = fixture.invoke(\"parent\", path)\n        finish_normal(fixture, \"parent\", path, result)\n    else:\n        fixture.capture_failure(\"parent\", path)\n        need(fixture.os.injected_closes == set(close_faults), \"all intended parent close faults reached\")\n        if restore_after:\n            need(fixture.signal.injected, \"actual parent mask restoration reached\")\n        fixture.assert_failure_state(expected_uncertain, active, sticky)\n        if sticky:\n            fixture.refuse_after_cleanup_failure(\"parent\", path)\n    checkpoint()\n    return {\"name\": \"parent/\" + name, \"status\": \"PASS\",\n            \"simulatedOpens\": len(fixture.os.all_opened),\n            \"simulatedCloseAttempts\": len(fixture.os.close_attempts),\n            \"uncertainRecords\": sum(1 for e in fixture.records() if e[0] is not None and e[1]),\n            \"borrowedDescriptorUntouched\": True, \"actualHostFDOperations\": 0}\n\n\n",
+        "after": "class RejectRegistration(dict):\n    def __init__(self, after_insert):\n        dict.__init__(self)\n        self.after_insert = after_insert\n        self.injected = False\n\n    def __setitem__(self, key, value):\n        if not self.injected:\n            self.injected = True\n            if self.after_insert:\n                dict.__setitem__(self, key, value)\n            raise SyntheticFault(\"injected returned-descriptor registration\")\n        dict.__setitem__(self, key, value)\n\nclass RejectRemoval(dict):\n    def __init__(self):\n        dict.__init__(self)\n        self.injected = False\n\n    def __delitem__(self, key):\n        if not self.injected:\n            self.injected = True\n            raise SyntheticFault(\"injected post-close registration removal\")\n        dict.__delitem__(self, key)\n\ndef expected_failure(operation, fragment=None):\n    try:\n        operation()\n    except BaseException as error:\n        need(isinstance(error, RuntimeError), \"expected bounded actual-method refusal type\")\n        if fragment is not None:\n            need(fragment in str(error), \"expected refusal reaches the declared layer\")\n        return {\"type\": type(error).__name__, \"message\": str(error)[:180]}\n    raise RuntimeError(\"received portable faults: intended adverse call returned\")\n\nclass Fixture:\n    def __init__(self, sources, specs, selected_sources, close_faults=None):\n        self.os = FakeOS(close_faults=close_faults)\n        self.signal = FakeSignal(self.os)\n        self.core = load_subject(sources[\"core\"], \"core\", specs[\"core\"], self.os, self.signal)\n        self.consumer = load_subject(sources[\"consumer\"], \"consumer\", specs[\"consumer\"],\n                                     self.os, self.signal)\n        self.reader = self.consumer[\"Reader\"](checkpoint)\n        self.signal.reader = self.reader\n        self.owned_type = self.consumer[\"owned_input_type\"](\n            self.reader, SimpleNamespace(**self.core))\n        self.selected_sources = selected_sources\n        self.original = self.owned_type(selected_sources, checkpoint)\n        need(self.reader._core_owners[0][0] is self.original\n             and len(self.reader._core_owners) == 7,\n             \"actual first restored-owner position and unchanged seven slots\")\n        self.peak_owners = 1\n\n    def temporary(self):\n        value = self.owned_type(self.selected_sources, checkpoint)\n        self.peak_owners = max(self.peak_owners,\n            sum(row is not None for row in self.reader._core_owners))\n        return value\n\n    def resolve(self, owner=None):\n        target = self.original if owner is None else owner\n        answer = target.resolve_open(\"/usr/bin/tool\", self.os.O_PATH)\n        need(type(answer) is tuple and len(answer) == 2 and answer[1] == \"/usr/bin/tool\"\n             and answer[0] in self.reader._owned\n             and self.reader._owned[answer[0]][\"uncertainClose\"] is False,\n             \"actual resolved answer is owned by the existing Reader\")\n        return answer[0]\n\n    def report(self):\n        return self.reader.custody()\n\n    def finish(self, expected_failed, expected_closed, expected_active):\n        before = dict(self.os.close_counts)\n        report = self.reader.close()\n        need(report[\"closed\"] is True and report[\"failed\"] is expected_failed\n             and report[\"allClosed\"] is expected_closed,\n             \"expected final sticky failure and positive descriptor closure\")\n        need(len(self.os.active) - 1 == expected_active and self.os.active[900] == \"/borrowed\",\n             \"expected residual uncertainty and untouched borrowed descriptor\")\n        held = {row[\"fd\"] for row in self.reader._owned.values()}\n        if self.reader._pending is not None:\n            held.add(self.reader._pending[\"fd\"])\n        held.update(row[\"fd\"] for row in\n                    report[\"coreResolverCustody\"][\"untransferredDescriptors\"])\n        need(set(self.os.active) - {900} <= held,\n             \"every still-active synthetic handle has retained actual ownership\")\n        need(all(self.os.close_counts.get(fd) == 1 for fd in self.os.all_opened)\n             and all(fd != 900 for fd, unused in self.os.close_attempts),\n             \"one close attempt per acquired numeric descriptor and no borrowed close\")\n        need(self.signal.blocked == frozenset(), \"outer synthetic signal mask restored\")\n        after = dict(self.os.close_counts)\n        again = self.reader.close()\n        need(self.os.close_counts == after and again == report,\n             \"repeated bounded owner cleanup never retries uncertainty\")\n        need(self.reader._core_owners[0][0] is self.original\n             and len(self.reader._core_owners) == 7,\n             \"permanent owner position and original fixed registry retained\")\n        return report\n\nCUSTODY_CASES = [\n    \"returned-file-transfer\",\n    \"recorded-directory-transfer\",\n    \"registration-before-insert\",\n    \"registration-after-insert\",\n    \"registration-cleanup-close-before-effect\",\n    \"registration-cleanup-close-after-effect\",\n    \"outer-mask-restore-after-registration\",\n    \"unreturned-core-ancestor-close\",\n    \"uncertain-return-plus-independent-return\",\n    \"post-close-bookkeeping-failure\",\n    \"original-owner-cannot-retire\",\n    \"temporary-owner-with-return-cannot-retire\",\n    \"uncertain-core-owner-cannot-retire\",\n    \"failed-empty-core-owner-cannot-retire\",\n    \"forty-four-positive-temporary-retirements\",\n]\nGENUINE_CASE = \"genuine-additional-refresh-originals\"\n\ndef custody_case(sources, specs, selected_sources, name):\n    checkpoint()\n    close_faults = None\n    if name == \"registration-cleanup-close-before-effect\":\n        close_faults = {\"/usr/bin/tool\": \"before\"}\n    elif name == \"registration-cleanup-close-after-effect\":\n        close_faults = {\"/usr/bin/tool\": \"after\"}\n    elif name == \"unreturned-core-ancestor-close\":\n        close_faults = {\"/usr/bin\": \"before\"}\n    elif name == \"uncertain-return-plus-independent-return\":\n        close_faults = {\"/usr/bin/tool\": \"before\"}\n    fixture = Fixture(sources, specs, selected_sources, close_faults)\n    reader = fixture.reader\n    expected_failed, expected_closed, expected_active = False, True, 0\n    refusals = []\n    retirements = 0\n    if name == \"returned-file-transfer\":\n        fd = fixture.resolve()\n        need(fixture.report()[\"ownedDescriptors\"] == 1 and reader._pending is None,\n             \"returned leaf transferred exactly once\")\n        reader.release(fd)\n        # Invoke the current copied audit through its actual Reader close routes.\n        result = fixture.original.audit()\n        need(result[\"unadmittedLeaves\"] == 1 and result[\"files\"] == 0\n             and result[\"allCurrentNamesAndFull11Equal\"] is True,\n             \"metadata-only actual audit leaves byte admission absent\")\n    elif name == \"recorded-directory-transfer\":\n        fixture.original.namespaces = {\n            path: fixture.core[\"full11\"](fixture.os.nodes[path])\n            for path in (\"/\", \"/usr\", \"/usr/bin\")}\n        fd = fixture.original._recorded_directory(\"/usr/bin\")\n        need(fd in reader._owned and fixture.os.active[fd] == \"/usr/bin\",\n             \"recorded-directory return joined the same Reader\")\n        reader.release(fd)\n    elif name in (\"registration-before-insert\", \"registration-after-insert\",\n                  \"registration-cleanup-close-before-effect\",\n                  \"registration-cleanup-close-after-effect\"):\n        after_insert = name == \"registration-after-insert\"\n        reader._owned = RejectRegistration(after_insert)\n        refusals.append(expected_failure(lambda: fixture.resolve(),\n                                         \"returned-descriptor registration\"))\n        need(reader._owned.injected, \"actual returned registration reached fault\")\n        expected_failed = True\n        expected_closed = name == \"registration-before-insert\"\n        expected_active = 1 if name == \"registration-cleanup-close-before-effect\" else 0\n        need(reader._pending is None if expected_closed or after_insert else\n             reader._pending is not None, \"actual pending registration ownership state\")\n        if after_insert:\n            need(len(reader._owned) == 1 and\n                 next(iter(reader._owned.values()))[\"uncertainClose\"] is True,\n                 \"partial insertion remains uncertain after its single cleanup close\")\n    elif name == \"outer-mask-restore-after-registration\":\n        fixture.signal.fail_outer_restore = True\n        refusals.append(expected_failure(lambda: fixture.resolve(),\n                                         \"outer restoration\"))\n        need(fixture.signal.injected and len(reader._owned) == 1\n             and reader._pending is None,\n             \"failed outer restoration cannot escape or lose registered return\")\n        expected_failed, expected_closed = True, False\n    elif name == \"unreturned-core-ancestor-close\":\n        refusals.append(expected_failure(lambda: fixture.resolve(),\n                                         \"failed resolver cleanup\"))\n        report = fixture.report()\n        need(not reader._owned and reader._pending is None and\n             len(report[\"coreResolverCustody\"][\"untransferredDescriptors\"]) == 1\n             and report[\"coreResolverCustody\"][\"failed\"] is True,\n             \"core retains failed ancestor while unreturned leaf closes once\")\n        expected_failed, expected_closed, expected_active = True, False, 1\n    elif name == \"uncertain-return-plus-independent-return\":\n        first = fixture.resolve()\n        second = fixture.resolve()\n        refusals.append(expected_failure(lambda: reader.release(first),\n                                         \"injected close failure\"))\n        need(first in reader._owned and reader._owned[first][\"uncertainClose\"] is True\n             and second in reader._owned and reader._owned[second][\"uncertainClose\"] is False,\n             \"first uncertain return cannot replace independent certain ownership\")\n        expected_failed, expected_closed, expected_active = True, False, 1\n    elif name == \"post-close-bookkeeping-failure\":\n        reader._owned = RejectRemoval()\n        fd = fixture.resolve()\n        refusals.append(expected_failure(lambda: reader.release(fd),\n                                         \"post-close registration removal\"))\n        need(reader._owned.injected and fd in reader._owned and\n             reader._owned[fd][\"uncertainClose\"] is True and fd not in fixture.os.active,\n             \"positive OS close with failed removal remains non-retryable\")\n        expected_failed, expected_closed = True, False\n    elif name == \"original-owner-cannot-retire\":\n        refusals.append(expected_failure(lambda: reader.release_core(fixture.original),\n                                         \"retain the original restored owner\"))\n        expected_failed = True\n    elif name == \"temporary-owner-with-return-cannot-retire\":\n        temporary = fixture.temporary()\n        fixture.resolve(temporary)\n        refusals.append(expected_failure(lambda: reader.release_core(temporary),\n                                         \"positive whole Reader/core closure\"))\n        need(reader._core_owners[1][0] is temporary and len(reader._owned) == 1,\n             \"temporary owner remains registered until its returned handle closes\")\n        expected_failed = True\n    elif name in (\"uncertain-core-owner-cannot-retire\", \"failed-empty-core-owner-cannot-retire\"):\n        temporary = fixture.temporary()\n        # This list is the exact private scope passed to the real resolver methods.\n        # No constructor, resolver-return predicate or cleanup body is replaced.\n        handles = []\n        temporary._resolver_handles = handles\n        temporary._resolver_acquire(handles, \"/\", fixture.core[\"DIR_FLAGS\"])\n        if name == \"uncertain-core-owner-cannot-retire\":\n            fixture.os.close_faults[\"/\"] = \"before\"\n        else:\n            fixture.signal.restore_after = (\"close\", \"/\")\n        refusals.append(expected_failure(lambda: temporary._resolver_cleanup(handles),\n                                         \"failed resolver cleanup\"))\n        need(reader._failed is False and temporary._resolver_failed is True,\n             \"the core failure is independently visible before Reader retirement\")\n        refusals.append(expected_failure(lambda: reader.release_core(temporary),\n                                         \"positive whole Reader/core closure\"))\n        need(reader._core_owners[1][0] is temporary,\n             \"failed temporary core is never positively retired\")\n        expected_failed = True\n        if name == \"uncertain-core-owner-cannot-retire\":\n            expected_closed, expected_active = False, 1\n        else:\n            need(all(row[0] is None for row in handles),\n                 \"empty physical core custody does not erase its failed status\")\n    elif name == \"forty-four-positive-temporary-retirements\":\n        for index in range(44):\n            checkpoint()\n            temporary = fixture.temporary()\n            need(reader._core_owners[1][0] is temporary,\n                 \"serial temporary checker reuses only a positively vacant slot\")\n            fd = fixture.resolve(temporary)\n            reader.release(fd)\n            reader.release_core(temporary)\n            retirements += 1\n            need(sum(row is not None for row in reader._core_owners) == 1\n                 and reader._core_owners[0][0] is fixture.original,\n                 \"each successful checker releases its exact nonzero owner slot\")\n        need(retirements == 44 and fixture.peak_owners == 2,\n             \"four explicit eleven-checker phases fit without adding live slots\")\n    else:\n        raise RuntimeError(\"unknown closed custody case\")\n    if expected_failed:\n        opens = len(fixture.os.open_attempts)\n        refusals.append(expected_failure(lambda: fixture.resolve(),\n                                         \"live unfailed GNU reader\"))\n        need(len(fixture.os.open_attempts) == opens,\n             \"sticky failure prevents new synthetic descriptor work\")\n    report = fixture.finish(expected_failed, expected_closed, expected_active)\n    return {\"name\": \"custody/\" + name, \"status\": \"PASS\",\n            \"kind\": \"SYNTHETIC_ACTUAL_METHOD_FAULT_OR_TRANSFER\",\n            \"acquiredDescriptors\": len(fixture.os.all_opened),\n            \"closeAttempts\": len(fixture.os.close_attempts),\n            \"remainingActiveSyntheticDescriptors\": expected_active,\n            \"retainedReaderDescriptors\": report[\"ownedDescriptors\"],\n            \"retainedCoreDescriptors\": len(report[\"coreResolverCustody\"][\"untransferredDescriptors\"]),\n            \"stickyFailed\": report[\"failed\"], \"positiveAllClosed\": report[\"allClosed\"],\n            \"maximumLiveCoreOwners\": fixture.peak_owners,\n            \"successfulTemporaryRetirements\": retirements,\n            \"observedRefusals\": len(refusals),\n            \"borrowedDescriptorUntouched\": True, \"secondCloseAttempts\": 0,\n            \"actualTargetIO\": 0}\n\ndef genuine_case(sources, specs, data, config):\n    checkpoint()\n    fake_os = FakeOS()\n    fake_signal = FakeSignal(fake_os)\n    core = load_subject(sources[\"core\"], \"core\", specs[\"core\"], fake_os, fake_signal)\n    before_calls = FAKE_CALLS\n    before = {name: pin(raw) for name, raw in data.items()}\n    retained = core[\"qualify_retained_prefix\"](data[\"retained\"], data[\"packet\"])\n    additional = core[\"qualify_additional_refresh\"](data[\"additional\"], retained)\n    summary = additional[\"summary\"]\n    require_keys = {\"summary\", \"priorRefresh\", \"currentLedger\"}\n    need(set(additional) == require_keys\n         and retained[\"summary\"][\"originalJobStatus\"] == \"failed\"\n         and retained[\"summary\"][\"originalExitCode\"] == 1\n         and retained[\"summary\"][\"originalAggregateQualified\"] is False\n         and retained[\"summary\"][\"retainedSuccessfulActions\"] == 19,\n         \"genuine original failed aggregate and original nineteen remain unchanged\")\n    need(summary[\"currentLedgerSHA256\"] == config[\"expectedCurrentLedgerSHA256\"]\n         and hashlib.sha256(canonical(additional[\"currentLedger\"])).hexdigest() ==\n             config[\"expectedCurrentLedgerSHA256\"]\n         and summary[\"priorRefreshedLedgerSHA256\"] == config[\"expectedPriorLedgerSHA256\"]\n         and additional[\"priorRefresh\"][\"summary\"][\"currentLedgerSHA256\"] ==\n             config[\"expectedPriorLedgerSHA256\"],\n         \"actual new qualifier returns exact separate historical and current projections\")\n    need((summary[\"files\"], summary[\"namespaces\"], summary[\"symlinks\"], summary[\"logicalAliases\"])\n             == (50, 23, 16, 77)\n         and len(summary[\"fileTransitions\"]) == 9\n         and len(summary[\"symlinkTransitions\"]) == 4\n         and len(summary[\"namespaceTransitions\"]) == 0\n         and summary[\"retainedAdditionalRefreshFileBytes\"] == 39813936\n         and summary[\"retainedAdditionalRefreshTargetBytes\"] == 50\n         and summary[\"retainedAdditionalRefreshPayloadBytes\"] == 39813986\n         and summary[\"chargedBeforeFreshReads\"] == 106553615,\n         \"genuine nine-file/four-link accounting under unchanged global bounds\")\n    need(summary[\"priorRefreshCapsule\"] == core[\"CURRENT_REFRESH_CAPSULE_PIN\"]\n         and summary[\"priorRefreshGzip\"] == core[\"ADDITIONAL_REFRESH_PRIOR_GZIP_PIN\"]\n         and summary[\"priorRefreshWholeBytesRetained\"] is True\n         and summary[\"oldRefreshNotRelabeled\"] is True\n         and summary[\"currentObservationIsNotGNUOrRuntimeAcceptance\"] is True,\n         \"exact old compressed member and honest metadata-only authority\")\n    need(before == config[\"dataPins\"] == {name: pin(raw) for name, raw in data.items()}\n         and FAKE_CALLS == before_calls and not fake_os.open_attempts\n         and not fake_os.close_attempts and fake_os.active == {900: \"/borrowed\"}\n         and fake_signal.calls == [],\n         \"pure actual qualifiers perform zero real or synthetic target operations\")\n    checkpoint()\n    return {\"name\": \"genuine/\" + GENUINE_CASE, \"status\": \"PASS\",\n            \"kind\": \"GENUINE_RECEIVED_DATA_EXACT_NEW_QUALIFIER\",\n            \"decodedOriginalBytes\": sum(len(raw) for raw in data.values()),\n            \"currentLedgerSHA256\": summary[\"currentLedgerSHA256\"],\n            \"priorRefreshedLedgerSHA256\": summary[\"priorRefreshedLedgerSHA256\"],\n            \"priorRefreshGzip\": summary[\"priorRefreshGzip\"],\n            \"retainedSuccessfulActions\": 19, \"originalAggregateQualified\": False,\n            \"newFileTransitions\": 9, \"newSymlinkTransitions\": 4,\n            \"additionalChargedBytes\": 39813986, \"totalBeforeFreshReads\": 106553615,\n            \"simulatedTargetOperations\": 0, \"actualTargetIO\": 0,\n            \"runtimeAcceptance\": False}\n\n",
+        "occurrences": 1,
+        "beforeSHA256": "3998e43c845bba126bda910c80cb1255039ad4990a515dd1c976c78f903d7a60",
+        "afterSHA256": "aa05de5b58ed8f955af7c0cd88565245a4bfdd387a4ce53190c237700c0a4fac"
+      },
+      {
+        "label": "closed new witness entry",
+        "before": "def perform():\n    global ACTIVE\n    need(sys.platform == \"linux\", \"resource-counter units are Linux KiB\")\n    apply_limits()\n    install_deadline()\n    config_raw = CONFIG_TEXT.encode(\"ascii\")\n    need(len(config_raw) <= 32768, \"closed configuration byte ceiling\")\n    exact(config_raw, harness_json(CONFIG_PIN_TEXT), \"configuration\")\n    config = harness_json(config_raw)\n    need(set(config) == {\n        \"schema\", \"bundle\", \"sourceOrder\", \"subjects\", \"coreCaseNames\",\n        \"parentCaseNames\", \"expectedCaseNames\", \"receivedRecords\", \"receivedBytes\",\n        \"selectedDefinitionRoots\", \"constantDeclarations\", \"constructorAssignments\",\n        \"maxBundleBytes\", \"maxConfigBytes\", \"maxSourceBytes\", \"maxAggregateSourceBytes\",\n        \"maxASTNodes\", \"maxFakeCalls\", \"wallSeconds\", \"outerSeconds\", \"maxOutputBytes\"\n    }, \"closed received-only configuration\")\n    need(config[\"schema\"] == \"pinkha-gnu7-resolver-received-fault-config-v1\"\n         and config[\"sourceOrder\"] == [\"core\", \"parent\"]\n         and set(config[\"subjects\"]) == {\"core\", \"parent\"}\n         and (config[\"maxBundleBytes\"], config[\"maxConfigBytes\"], config[\"maxSourceBytes\"],\n              config[\"maxAggregateSourceBytes\"], config[\"maxASTNodes\"], config[\"maxFakeCalls\"],\n              config[\"wallSeconds\"], config[\"outerSeconds\"], config[\"maxOutputBytes\"]) ==\n             (327680, 32768, 131072, 196608, 100000, 4096, 15, 25, 16384),\n         \"fixed two-source, received-byte and worker bounds\")\n    for role in (\"core\", \"parent\"):\n        spec = config[\"subjects\"][role]\n        need(set(spec) == {\"source\", \"definitions\", \"constants\", \"constructor\", \"initializerAssignments\"},\n             \"closed exact source subject\")\n    need(config[\"coreCaseNames\"] == CORE_CASES and config[\"parentCaseNames\"] == PARENT_CASES\n         and len(CORE_CASES) == 18 and len(PARENT_CASES) == 8\n         and config[\"expectedCaseNames\"] ==\n             [\"core/\" + name for name in CORE_CASES] + [\"parent/\" + name for name in PARENT_CASES],\n         \"exact26 finite new-case names\")\n    need(config[\"receivedRecords\"] == 2 and config[\"receivedBytes\"] == 187498\n         and config[\"selectedDefinitionRoots\"] ==\n             sum(len(s[\"definitions\"]) for s in config[\"subjects\"].values()) == 17\n         and config[\"constantDeclarations\"] ==\n             sum(len(s[\"constants\"]) for s in config[\"subjects\"].values()) == 8\n         and config[\"constructorAssignments\"] ==\n             sum(len(s[\"initializerAssignments\"]) for s in config[\"subjects\"].values()) == 4,\n         \"exact whole source and actual-definition inventory\")\n    ACTIVE = \"whole received source bodies\"\n    sources = load_bundle(config)\n    for name in CORE_CASES:\n        ACTIVE = \"core/\" + name\n        ROWS.append(core_case(sources[\"core\"], config[\"subjects\"][\"core\"], name))\n    for name in PARENT_CASES:\n        ACTIVE = \"parent/\" + name\n        ROWS.append(parent_case(sources[\"parent\"], config[\"subjects\"][\"parent\"], name))\n    need(len(ROWS) == 26 and [row[\"name\"] for row in ROWS] == config[\"expectedCaseNames\"]\n         and all(row[\"status\"] == \"PASS\" for row in ROWS) and set(SUBJECT_PLANS) == {\"core\", \"parent\"},\n         \"all26 exact actual-method synthetic cases completed\")\n    checkpoint()\n    ACTIVE = \"complete\"\n    return {\n        \"schema\": \"pinkha-gnu7-resolver-received-fault-result-v1\",\n        \"status\": \"PASS_RECEIVED_GNU_RESOLVER_FAULTS_NOT_GNU_ACCEPTANCE\",\n        \"configuration\": harness_json(CONFIG_PIN_TEXT), \"bundle\": config[\"bundle\"],\n        \"sources\": [{\"role\": role, \"pin\": config[\"subjects\"][role][\"source\"]}\n                    for role in config[\"sourceOrder\"]],\n        \"receivedRecords\": 2, \"receivedBytes\": 187498,\n        \"selectedActualDefinitionRoots\": 17,\n        \"nestedActualHelpersWithinParentOpened\": 2,\n        \"actualConstantDeclarations\": 8,\n        \"actualInertConstructorAssignments\": 4,\n        \"syntheticCases\": 26, \"cases\": ROWS,\n        \"syntaxNodesVisited\": AST_NODES, \"simulatedOperationCount\": FAKE_CALLS,\n        \"scope\": {\n            \"completeSourceBodiesPinned\": True, \"originalModuleTopLevelExecuted\": False,\n            \"actualSelectedDefinitionsExecuted\": True, \"freshDefinitionObjectsPerCase\": True,\n            \"wholeOriginalConstructorExecuted\": False,\n            \"descriptorOperationsUseOnlyFakeOS\": True, \"signalMasksUseOnlyFakeSignal\": True,\n            \"ancestorCleanupCancelsFailedTransfer\": True,\n            \"uncertainCloseNeverReportedAsPositiveClosure\": True,\n            \"kernelCloseBehaviorProven\": False, \"actualFilesystemIdentityProven\": False,\n            \"prior64Or19Or8Or37Replayed\": False,\n        },\n        \"activity\": {\n            \"realTargetReads\": 0, \"realTargetWrites\": 0, \"realTargetDescriptorOperations\": 0,\n            \"children\": 0, \"networkOperations\": 0, \"GoCommands\": 0, \"GNUCommands\": 0,\n            \"nativeEvents\": 0, \"installation\": False, \"runtimeAcceptance\": False,\n        },\n    }\n\n",
+        "after": "def perform():\n    global ACTIVE\n    need(sys.platform == \"linux\", \"resource-counter units are Linux KiB\")\n    apply_limits()\n    install_deadline()\n    config_raw = CONFIG_TEXT.encode(\"ascii\")\n    need(len(config_raw) <= 32768, \"inherited closed configuration byte ceiling\")\n    exact(config_raw, harness_json(CONFIG_PIN_TEXT), \"configuration\")\n    config = harness_json(config_raw)\n    need(set(config) == {\n        \"schema\", \"bundle\", \"dataBundle\", \"sourceOrder\", \"subjects\", \"dataPins\",\n        \"custodyCaseNames\", \"genuineCaseName\", \"expectedCaseNames\",\n        \"receivedSourceRecords\", \"receivedSourceBytes\", \"receivedDataRecords\",\n        \"receivedDataBytes\", \"selectedDefinitionRoots\", \"constantDeclarations\",\n        \"constantNames\", \"maxBundleBytes\", \"maxConfigBytes\", \"maxSourceBytes\",\n        \"maxAggregateSourceBytes\", \"maxDataArmourBytes\", \"maxDataBytes\",\n        \"maxASTNodes\", \"maxFakeCalls\", \"wallSeconds\", \"outerSeconds\", \"maxOutputBytes\",\n        \"expectedCurrentLedgerSHA256\", \"expectedPriorLedgerSHA256\"\n    }, \"closed received-only configuration\")\n    need(config[\"schema\"] == \"pinkha-gnu8-portable-received-witness-config-v1\"\n         and config[\"sourceOrder\"] == [\"core\", \"consumer\"]\n         and set(config[\"subjects\"]) == {\"core\", \"consumer\"}\n         and set(config[\"dataPins\"]) == {\"retained\", \"packet\", \"additional\"}\n         and (config[\"maxBundleBytes\"], config[\"maxConfigBytes\"], config[\"maxSourceBytes\"],\n              config[\"maxAggregateSourceBytes\"], config[\"maxASTNodes\"], config[\"maxFakeCalls\"],\n              config[\"wallSeconds\"], config[\"outerSeconds\"], config[\"maxOutputBytes\"]) ==\n             (327680, 32768, 131072, 196608, 100000, 4096, 15, 25, 16384)\n         and (config[\"maxDataArmourBytes\"], config[\"maxDataBytes\"]) == (704512, 524288),\n         \"inherited source/resource caps and separate newly bounded data lane\")\n    for role in (\"core\", \"consumer\"):\n        spec = config[\"subjects\"][role]\n        need(set(spec) == {\"source\", \"origin\", \"definitions\", \"constants\"},\n             \"closed exact source subject with defining whole origin\")\n    need(config[\"custodyCaseNames\"] == CUSTODY_CASES\n         and config[\"genuineCaseName\"] == GENUINE_CASE and len(CUSTODY_CASES) == 15\n         and config[\"expectedCaseNames\"] ==\n             [\"custody/\" + name for name in CUSTODY_CASES] + [\"genuine/\" + GENUINE_CASE],\n         \"exact fifteen custody cases plus one genuine positive\")\n    need(config[\"receivedSourceRecords\"] == 2\n         and config[\"receivedSourceBytes\"] == 143917\n         and config[\"receivedDataRecords\"] == 3 and config[\"receivedDataBytes\"] == 510397\n         and config[\"selectedDefinitionRoots\"] ==\n             sum(len(s[\"definitions\"]) for s in config[\"subjects\"].values()) == 63\n         and config[\"constantDeclarations\"] ==\n             sum(len(s[\"constants\"]) for s in config[\"subjects\"].values()) == 45\n         and config[\"constantNames\"] ==\n             sum(len(x[\"names\"]) for s in config[\"subjects\"].values()\n                 for x in s[\"constants\"]) == 46,\n         \"whole exact source/data and complete actual-definition inventory\")\n    ACTIVE = \"whole received source and original data bytes\"\n    sources = load_bundle(config)\n    data = load_data_bundle(config)\n    selected_sources = harness_json(data[\"packet\"])[\"selectedSources\"]\n    need(type(selected_sources) is list and len(selected_sources) == 23,\n         \"actual original fixed source selection for the pure constructors\")\n    for name in CUSTODY_CASES:\n        ACTIVE = \"custody/\" + name\n        ROWS.append(custody_case(sources, config[\"subjects\"], selected_sources, name))\n    ACTIVE = \"genuine/\" + GENUINE_CASE\n    ROWS.append(genuine_case(sources, config[\"subjects\"], data, config))\n    need(len(ROWS) == 16 and [row[\"name\"] for row in ROWS] == config[\"expectedCaseNames\"]\n         and all(row[\"status\"] == \"PASS\" for row in ROWS)\n         and set(SUBJECT_PLANS) == {\"core\", \"consumer\"},\n         \"all sixteen exact new checks completed\")\n    checkpoint()\n    ACTIVE = \"complete\"\n    return {\n        \"schema\": \"pinkha-gnu8-portable-received-witness-result-v1\",\n        \"status\": \"PASS_RECEIVED_GNU8_PORTABLE_WITNESS_NOT_RUNTIME_ACCEPTANCE\",\n        \"configuration\": harness_json(CONFIG_PIN_TEXT), \"bundle\": config[\"bundle\"],\n        \"dataBundle\": config[\"dataBundle\"],\n        \"sources\": [{\"role\": role, \"pin\": config[\"subjects\"][role][\"source\"],\n                     \"origin\": config[\"subjects\"][role][\"origin\"]}\n                    for role in config[\"sourceOrder\"]],\n        \"genuineOriginals\": config[\"dataPins\"],\n        \"receivedSourceRecords\": 2, \"receivedSourceBytes\": 143917,\n        \"newReceivedDataLane\": {\"records\": 3, \"decodedBytes\": 510397,\n                                \"decodedCap\": 524288, \"armourCap\": 704512,\n                                \"inheritedSourceAllowanceChanged\": False},\n        \"selectedDefinitionRoots\": 63, \"constantDeclarations\": 45, \"constantNames\": 46,\n        \"cases\": ROWS, \"passedCases\": 16, \"syntheticCustodyCases\": 15,\n        \"genuineAdditionalQualifierPositives\": 1,\n        \"simulatedOperationCount\": FAKE_CALLS, \"astNodeVisits\": AST_NODES,\n        \"sourceModuleImportsExecuted\": 0, \"sourceMainExecuted\": 0,\n        \"targetFilesystemOperations\": 0, \"children\": 0, \"namespaceChanges\": 0,\n        \"gnuActions\": 0, \"goCommands\": 0, \"nativeTestEvents\": 0,\n        \"previous64Or26Or30SuitesReplayed\": False,\n        \"genuineOriginalFailureRelabeled\": False, \"runtimeAcceptance\": False,\n        \"scope\": \"Exact new transfer/retirement methods with simulated OS/signal faults, plus the genuine received additional-refresh qualifier; no physical input or GNU/native acceptance.\",\n    }\n\n",
+        "occurrences": 1,
+        "beforeSHA256": "aa05de5b58ed8f955af7c0cd88565245a4bfdd387a4ce53190c237700c0a4fac",
+        "afterSHA256": "c27ed0c8e6fc1cdf42f0cd94bbe6052163e316f5aa6ef8b49febfcd0f6d30af3"
+      },
+      {
+        "label": "same final hard gates with current labels",
+        "before": "result = None\nexit_code = 1\ntry:\n    result = perform()\n    exit_code = 0\nexcept BaseException as exc:\n    result = {\n        \"schema\": \"pinkha-gnu7-resolver-received-fault-result-v1\",\n        \"status\": \"FAIL_RECEIVED_GNU_RESOLVER_FAULTS\",\n        \"phase\": ACTIVE, \"error\": {\"type\": type(exc).__name__, \"message\": str(exc)[:800]},\n        \"completedCases\": ROWS,\n        \"simulatedOperationCount\": FAKE_CALLS,\n        \"runtimeAcceptance\": False,\n    }\nfinally:\n    if TIMER_INSTALLED:\n        try:\n            signal.setitimer(signal.ITIMER_REAL, 0.0)\n        except BaseException as exc:\n            RESTORATION_ERRORS.append(\"cancel alarm: \" + type(exc).__name__)\n        try:\n            signal.signal(signal.SIGALRM, OLD_HANDLER)\n        except BaseException as exc:\n            RESTORATION_ERRORS.append(\"restore handler: \" + type(exc).__name__)\n\nif RESTORATION_ERRORS:\n    exit_code = 1\n    result[\"status\"] = \"FAIL_RECEIVED_GNU_RESOLVER_FAULTS\"\nresult[\"alarmRestorationErrors\"] = RESTORATION_ERRORS\nresult[\"appliedLimits\"] = LIMIT_ROWS\nresult[\"elapsedSeconds\"] = time.monotonic() - START\nresult[\"providerProcessLifetimeMaxRSSKiBBefore\"] = INITIAL_LIFETIME_RSS_KIB\nresult[\"providerProcessLifetimeMaxRSSKiBAfter\"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss\nresult[\"rssCounterScope\"] = \"Inherited process-lifetime high-water mark; not a fresh-worker peak and never reset.\"\nresult[\"pythonFlags\"] = {\n    \"isolated\": sys.flags.isolated, \"noSite\": sys.flags.no_site,\n    \"dontWriteBytecode\": sys.dont_write_bytecode, \"optimize\": sys.flags.optimize,\n}\nif result[\"elapsedSeconds\"] >= 15.0:\n    exit_code = 1\n    result[\"status\"] = \"FAIL_RECEIVED_GNU_RESOLVER_FAULTS\"\n    result[\"deadlineExceeded\"] = True\nwire = canonical(result) + b\"\\n\"\nif len(wire) > 16384:\n    exit_code = 1\n    wire = canonical({\n        \"schema\": \"pinkha-gnu7-resolver-received-fault-result-v1\",\n        \"status\": \"FAIL_RECEIVED_GNU_RESOLVER_FAULTS\",\n        \"error\": \"bounded original result exceeded16KiB; no partial PASS\",\n        \"originalResultBytes\": len(wire), \"runtimeAcceptance\": False,\n    }) + b\"\\n\"\nsys.stdout.write(wire.decode(\"ascii\"))\nsys.stdout.flush()\ncheckpoint()\nraise SystemExit(exit_code)\n",
+        "after": "result = None\nexit_code = 1\ntry:\n    result = perform()\n    exit_code = 0\nexcept BaseException as exc:\n    result = {\n        \"schema\": \"pinkha-gnu8-portable-received-witness-result-v1\",\n        \"status\": \"FAIL_RECEIVED_GNU8_PORTABLE_WITNESS\",\n        \"phase\": ACTIVE, \"error\": {\"type\": type(exc).__name__, \"message\": str(exc)[:800]},\n        \"completedCases\": ROWS,\n        \"simulatedOperationCount\": FAKE_CALLS,\n        \"runtimeAcceptance\": False,\n    }\nfinally:\n    if TIMER_INSTALLED:\n        try:\n            signal.setitimer(signal.ITIMER_REAL, 0.0)\n        except BaseException as exc:\n            RESTORATION_ERRORS.append(\"cancel alarm: \" + type(exc).__name__)\n        try:\n            signal.signal(signal.SIGALRM, OLD_HANDLER)\n        except BaseException as exc:\n            RESTORATION_ERRORS.append(\"restore handler: \" + type(exc).__name__)\n\nif RESTORATION_ERRORS:\n    exit_code = 1\n    result[\"status\"] = \"FAIL_RECEIVED_GNU8_PORTABLE_WITNESS\"\nresult[\"alarmRestorationErrors\"] = RESTORATION_ERRORS\nresult[\"appliedLimits\"] = LIMIT_ROWS\nresult[\"elapsedSeconds\"] = time.monotonic() - START\nresult[\"providerProcessLifetimeMaxRSSKiBBefore\"] = INITIAL_LIFETIME_RSS_KIB\nresult[\"providerProcessLifetimeMaxRSSKiBAfter\"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss\nresult[\"rssCounterScope\"] = \"Inherited process-lifetime high-water mark; not a fresh-worker peak and never reset.\"\nresult[\"pythonFlags\"] = {\n    \"isolated\": sys.flags.isolated, \"noSite\": sys.flags.no_site,\n    \"dontWriteBytecode\": sys.dont_write_bytecode, \"optimize\": sys.flags.optimize,\n}\nif result[\"elapsedSeconds\"] >= 15.0:\n    exit_code = 1\n    result[\"status\"] = \"FAIL_RECEIVED_GNU8_PORTABLE_WITNESS\"\n    result[\"deadlineExceeded\"] = True\nwire = canonical(result) + b\"\\n\"\nif len(wire) > 16384:\n    exit_code = 1\n    wire = canonical({\n        \"schema\": \"pinkha-gnu8-portable-received-witness-result-v1\",\n        \"status\": \"FAIL_RECEIVED_GNU8_PORTABLE_WITNESS\",\n        \"error\": \"bounded original result exceeded16KiB; no partial PASS\",\n        \"originalResultBytes\": len(wire), \"runtimeAcceptance\": False,\n    }) + b\"\\n\"\nsys.stdout.write(wire.decode(\"ascii\"))\nsys.stdout.flush()\ncheckpoint()\nraise SystemExit(exit_code)\n",
+        "occurrences": 1,
+        "beforeSHA256": "c27ed0c8e6fc1cdf42f0cd94bbe6052163e316f5aa6ef8b49febfcd0f6d30af3",
+        "afterSHA256": "204d4605a8b35013abf7211017de6c2be16790afe642719e10e348a29642d44d"
+      }
+    ],
+    "wholeForward": true,
+    "wholeInverse": true
+  },
+  "excerptComposition": {
+    "composition": {
+      "core": {
+        "origin": {
+          "gitBlob": "2e6fd638bada995921c0080c341b0800863cfb99",
+          "bytes": 148730,
+          "sha256": "0ee4b11ff0973504ddb6fd320eeb40cec1532d6d5105f78a2693ae82f1db0a45"
+        },
+        "excerpt": {
+          "gitBlob": "126c33d79c5cc9bba6e6d93c27b41c1c4f425bd5",
+          "bytes": 118594,
+          "sha256": "e875dac4e27e40038b6334120700387d12d9f124ea3a645f84bb5afd26fb98d8"
+        },
+        "pieces": [
+          {
+            "kind": "sourceSlice",
+            "label": "complete unchanged pure prefix",
+            "source": {
+              "gitBlob": "2e6fd638bada995921c0080c341b0800863cfb99",
+              "bytes": 148730,
+              "sha256": "0ee4b11ff0973504ddb6fd320eeb40cec1532d6d5105f78a2693ae82f1db0a45"
+            },
+            "originOffset": 0,
+            "targetOffset": 0,
+            "bytes": 101646,
+            "sha256": "f91619c225a4e83259a0208eb4ff7230d290e6c2de26fbcc1587c1563d69cebe"
+          },
+          {
+            "kind": "sourceSlice",
+            "label": "original class declaration",
+            "source": {
+              "gitBlob": "2e6fd638bada995921c0080c341b0800863cfb99",
+              "bytes": 148730,
+              "sha256": "0ee4b11ff0973504ddb6fd320eeb40cec1532d6d5105f78a2693ae82f1db0a45"
+            },
+            "originOffset": 107046,
+            "targetOffset": 101646,
+            "bytes": 14,
+            "sha256": "dd199c9584a96fd5f1311024e2ccb078250bcabf8a983db2e60412872fe08b31"
+          },
+          {
+            "kind": "sourceSlice",
+            "label": "__init__",
+            "source": {
+              "gitBlob": "2e6fd638bada995921c0080c341b0800863cfb99",
+              "bytes": 148730,
+              "sha256": "0ee4b11ff0973504ddb6fd320eeb40cec1532d6d5105f78a2693ae82f1db0a45"
+            },
+            "originOffset": 107142,
+            "targetOffset": 101660,
+            "bytes": 1518,
+            "sha256": "65c7bd3130fe40c18aa3e7081a6ebb9396f446e6ccb79bbabbf6ecfbf0a1ece0"
+          },
+          {
+            "kind": "separator",
+            "targetOffset": 103178,
+            "raw": "\n\n",
+            "bytes": 2
+          },
+          {
+            "kind": "sourceSlice",
+            "label": "tick",
+            "source": {
+              "gitBlob": "2e6fd638bada995921c0080c341b0800863cfb99",
+              "bytes": 148730,
+              "sha256": "0ee4b11ff0973504ddb6fd320eeb40cec1532d6d5105f78a2693ae82f1db0a45"
+            },
+            "originOffset": 114255,
+            "targetOffset": 103180,
+            "bytes": 90,
+            "sha256": "5274fed9c6238aeb6d226dfd6d4404f70787aa5251f34e95253b2a67191ef337"
+          },
+          {
+            "kind": "separator",
+            "targetOffset": 103270,
+            "raw": "\n\n",
+            "bytes": 2
+          },
+          {
+            "kind": "sourceSlice",
+            "label": "note_directory",
+            "source": {
+              "gitBlob": "2e6fd638bada995921c0080c341b0800863cfb99",
+              "bytes": 148730,
+              "sha256": "0ee4b11ff0973504ddb6fd320eeb40cec1532d6d5105f78a2693ae82f1db0a45"
+            },
+            "originOffset": 114920,
+            "targetOffset": 103272,
+            "bytes": 443,
+            "sha256": "3a8a53291342f349602bc2e6bbcd3492b82e1b1b82c963ae7fe69344853cfb73"
+          },
+          {
+            "kind": "separator",
+            "targetOffset": 103715,
+            "raw": "\n\n",
+            "bytes": 2
+          },
+          {
+            "kind": "sourceSlice",
+            "label": "note_link",
+            "source": {
+              "gitBlob": "2e6fd638bada995921c0080c341b0800863cfb99",
+              "bytes": 148730,
+              "sha256": "0ee4b11ff0973504ddb6fd320eeb40cec1532d6d5105f78a2693ae82f1db0a45"
+            },
+            "originOffset": 115364,
+            "targetOffset": 103717,
+            "bytes": 571,
+            "sha256": "f53292e2b1b4eb23025c13eb954276042127642631109bd3c2caefbd70745639"
+          },
+          {
+            "kind": "separator",
+            "targetOffset": 104288,
+            "raw": "\n\n",
+            "bytes": 2
+          },
+          {
+            "kind": "sourceSlice",
+            "label": "note_unadmitted_leaf",
+            "source": {
+              "gitBlob": "2e6fd638bada995921c0080c341b0800863cfb99",
+              "bytes": 148730,
+              "sha256": "0ee4b11ff0973504ddb6fd320eeb40cec1532d6d5105f78a2693ae82f1db0a45"
+            },
+            "originOffset": 115936,
+            "targetOffset": 104290,
+            "bytes": 781,
+            "sha256": "15c53732f4b88c7112994571bd4c37f94b57fa5d55d302d8db751f12382b37c7"
+          },
+          {
+            "kind": "separator",
+            "targetOffset": 105071,
+            "raw": "\n\n",
+            "bytes": 2
+          },
+          {
+            "kind": "sourceSlice",
+            "label": "_resolver_acquire",
+            "source": {
+              "gitBlob": "2e6fd638bada995921c0080c341b0800863cfb99",
+              "bytes": 148730,
+              "sha256": "0ee4b11ff0973504ddb6fd320eeb40cec1532d6d5105f78a2693ae82f1db0a45"
+            },
+            "originOffset": 116718,
+            "targetOffset": 105073,
+            "bytes": 687,
+            "sha256": "95ad79fb7f65f93297ee2f2abd720d86c04e75e665e3eea017c87808fe2f60fe"
+          },
+          {
+            "kind": "separator",
+            "targetOffset": 105760,
+            "raw": "\n\n",
+            "bytes": 2
+          },
+          {
+            "kind": "sourceSlice",
+            "label": "_resolver_cleanup",
+            "source": {
+              "gitBlob": "2e6fd638bada995921c0080c341b0800863cfb99",
+              "bytes": 148730,
+              "sha256": "0ee4b11ff0973504ddb6fd320eeb40cec1532d6d5105f78a2693ae82f1db0a45"
+            },
+            "originOffset": 117406,
+            "targetOffset": 105762,
+            "bytes": 1436,
+            "sha256": "ef8199fd09a315391a7c0d748993f75aa75f9a6af882beddb601c5cee316ebeb"
+          },
+          {
+            "kind": "separator",
+            "targetOffset": 107198,
+            "raw": "\n\n",
+            "bytes": 2
+          },
+          {
+            "kind": "sourceSlice",
+            "label": "resolve_open",
+            "source": {
+              "gitBlob": "2e6fd638bada995921c0080c341b0800863cfb99",
+              "bytes": 148730,
+              "sha256": "0ee4b11ff0973504ddb6fd320eeb40cec1532d6d5105f78a2693ae82f1db0a45"
+            },
+            "originOffset": 118843,
+            "targetOffset": 107200,
+            "bytes": 4324,
+            "sha256": "c8a87c2ef0095fed2e987f80809fad135b77f79a96e1d8b18899cf678ab79db4"
+          },
+          {
+            "kind": "separator",
+            "targetOffset": 111524,
+            "raw": "\n\n\n",
+            "bytes": 3
+          },
+          {
+            "kind": "sourceSlice",
+            "label": "_recorded_directory",
+            "source": {
+              "gitBlob": "2e6fd638bada995921c0080c341b0800863cfb99",
+              "bytes": 148730,
+              "sha256": "0ee4b11ff0973504ddb6fd320eeb40cec1532d6d5105f78a2693ae82f1db0a45"
+            },
+            "originOffset": 134790,
+            "targetOffset": 111527,
+            "bytes": 1630,
+            "sha256": "e368d248d20c9333461127732e1bd9ef50ce0a60bc77262f728dba217b992ae5"
+          },
+          {
+            "kind": "separator",
+            "targetOffset": 113157,
+            "raw": "\n\n\n",
+            "bytes": 3
+          },
+          {
+            "kind": "sourceSlice",
+            "label": "audit_preload_control",
+            "source": {
+              "gitBlob": "2e6fd638bada995921c0080c341b0800863cfb99",
+              "bytes": 148730,
+              "sha256": "0ee4b11ff0973504ddb6fd320eeb40cec1532d6d5105f78a2693ae82f1db0a45"
+            },
+            "originOffset": 136422,
+            "targetOffset": 113160,
+            "bytes": 1644,
+            "sha256": "606d4356bc3039dd8967c1a069e5581f85d6826b874791ee576ff2f5ee68c6e2"
+          },
+          {
+            "kind": "separator",
+            "targetOffset": 114804,
+            "raw": "\n\n",
+            "bytes": 2
+          },
+          {
+            "kind": "sourceSlice",
+            "label": "audit",
+            "source": {
+              "gitBlob": "2e6fd638bada995921c0080c341b0800863cfb99",
+              "bytes": 148730,
+              "sha256": "0ee4b11ff0973504ddb6fd320eeb40cec1532d6d5105f78a2693ae82f1db0a45"
+            },
+            "originOffset": 138067,
+            "targetOffset": 114806,
+            "bytes": 3787,
+            "sha256": "cd393554180ffb448f5101cd590871c5595575346d2c2af7457452d56aaac7d2"
+          },
+          {
+            "kind": "separator",
+            "targetOffset": 118593,
+            "raw": "\n",
+            "bytes": 1
+          }
+        ],
+        "wholeReconstructionEqual": true,
+        "onlySyntheticSourceBytes": "LF separators only"
+      },
+      "consumer": {
+        "origin": {
+          "gitBlob": "5dd382c5e3fe755847babc5703f64d70ed2c068a",
+          "bytes": 82285,
+          "sha256": "89116a0e236e5613b2769b263bfc1e6134d4d3fddeee755ea14bd87c008fd816"
+        },
+        "excerpt": {
+          "gitBlob": "147884bbe423e2b725bdb3131daea1da4f32164b",
+          "bytes": 25323,
+          "sha256": "afea9a914153b31034144cc4266a9b4c3eac5524eb11efe5d69f66cf331db016"
+        },
+        "pieces": [
+          {
+            "kind": "sourceSlice",
+            "label": "READ_LIMIT",
+            "source": {
+              "gitBlob": "5dd382c5e3fe755847babc5703f64d70ed2c068a",
+              "bytes": 82285,
+              "sha256": "89116a0e236e5613b2769b263bfc1e6134d4d3fddeee755ea14bd87c008fd816"
+            },
+            "originOffset": 3233,
+            "targetOffset": 0,
+            "bytes": 20,
+            "sha256": "f3b8d061f35220f9be5dd6188dd2c32bd0f164e90634a2fcea822e06fadbe58c"
+          },
+          {
+            "kind": "sourceSlice",
+            "label": "require",
+            "source": {
+              "gitBlob": "5dd382c5e3fe755847babc5703f64d70ed2c068a",
+              "bytes": 82285,
+              "sha256": "89116a0e236e5613b2769b263bfc1e6134d4d3fddeee755ea14bd87c008fd816"
+            },
+            "originOffset": 7078,
+            "targetOffset": 20,
+            "bytes": 108,
+            "sha256": "284ad7f9d32f42d183cd56977e43d321c18a2647251bbb154cde89a950a58a93"
+          },
+          {
+            "kind": "separator",
+            "targetOffset": 128,
+            "raw": "\n\n",
+            "bytes": 2
+          },
+          {
+            "kind": "sourceSlice",
+            "label": "canonical",
+            "source": {
+              "gitBlob": "5dd382c5e3fe755847babc5703f64d70ed2c068a",
+              "bytes": 82285,
+              "sha256": "89116a0e236e5613b2769b263bfc1e6134d4d3fddeee755ea14bd87c008fd816"
+            },
+            "originOffset": 7187,
+            "targetOffset": 130,
+            "bytes": 160,
+            "sha256": "ea2ab04a2cc20aa2416d1fc41ae625b1c864beb075bd0df217d9e0ddc82cbe26"
+          },
+          {
+            "kind": "separator",
+            "targetOffset": 290,
+            "raw": "\n\n",
+            "bytes": 2
+          },
+          {
+            "kind": "sourceSlice",
+            "label": "digest",
+            "source": {
+              "gitBlob": "5dd382c5e3fe755847babc5703f64d70ed2c068a",
+              "bytes": 82285,
+              "sha256": "89116a0e236e5613b2769b263bfc1e6134d4d3fddeee755ea14bd87c008fd816"
+            },
+            "originOffset": 7348,
+            "targetOffset": 292,
+            "bytes": 75,
+            "sha256": "a7d211785f19198a3e2b300d840216af606dc4660c5b6eccc1cf05cf54813050"
+          },
+          {
+            "kind": "separator",
+            "targetOffset": 367,
+            "raw": "\n\n",
+            "bytes": 2
+          },
+          {
+            "kind": "sourceSlice",
+            "label": "full11",
+            "source": {
+              "gitBlob": "5dd382c5e3fe755847babc5703f64d70ed2c068a",
+              "bytes": 82285,
+              "sha256": "89116a0e236e5613b2769b263bfc1e6134d4d3fddeee755ea14bd87c008fd816"
+            },
+            "originOffset": 7424,
+            "targetOffset": 369,
+            "bytes": 230,
+            "sha256": "4cfb3c2d69af1dc717857a3886c5fddbe80e2d0c3e1c598c224ba732b6cfe08a"
+          },
+          {
+            "kind": "separator",
+            "targetOffset": 599,
+            "raw": "\n\n",
+            "bytes": 2
+          },
+          {
+            "kind": "sourceSlice",
+            "label": "metadata_shape",
+            "source": {
+              "gitBlob": "5dd382c5e3fe755847babc5703f64d70ed2c068a",
+              "bytes": 82285,
+              "sha256": "89116a0e236e5613b2769b263bfc1e6134d4d3fddeee755ea14bd87c008fd816"
+            },
+            "originOffset": 7655,
+            "targetOffset": 601,
+            "bytes": 231,
+            "sha256": "deced16bf08b4548568891d33c57a760afe4a954fc35cde11f429d81bd4fec23"
+          },
+          {
+            "kind": "separator",
+            "targetOffset": 832,
+            "raw": "\n\n",
+            "bytes": 2
+          },
+          {
+            "kind": "sourceSlice",
+            "label": "unique",
+            "source": {
+              "gitBlob": "5dd382c5e3fe755847babc5703f64d70ed2c068a",
+              "bytes": 82285,
+              "sha256": "89116a0e236e5613b2769b263bfc1e6134d4d3fddeee755ea14bd87c008fd816"
+            },
+            "originOffset": 7887,
+            "targetOffset": 834,
+            "bytes": 164,
+            "sha256": "ff2044798b7c906c6298e003b7ec776eb14c39c619ef7b449289e8a70c66c888"
+          },
+          {
+            "kind": "separator",
+            "targetOffset": 998,
+            "raw": "\n\n",
+            "bytes": 2
+          },
+          {
+            "kind": "sourceSlice",
+            "label": "parse",
+            "source": {
+              "gitBlob": "5dd382c5e3fe755847babc5703f64d70ed2c068a",
+              "bytes": 82285,
+              "sha256": "89116a0e236e5613b2769b263bfc1e6134d4d3fddeee755ea14bd87c008fd816"
+            },
+            "originOffset": 8052,
+            "targetOffset": 1000,
+            "bytes": 256,
+            "sha256": "8ce900cb3cbc11cbaac52bd8bd4b45cee2da0883ce52f38743038af2e9e600f4"
+          },
+          {
+            "kind": "separator",
+            "targetOffset": 1256,
+            "raw": "\n\n",
+            "bytes": 2
+          },
+          {
+            "kind": "sourceSlice",
+            "label": "pin3",
+            "source": {
+              "gitBlob": "5dd382c5e3fe755847babc5703f64d70ed2c068a",
+              "bytes": 82285,
+              "sha256": "89116a0e236e5613b2769b263bfc1e6134d4d3fddeee755ea14bd87c008fd816"
+            },
+            "originOffset": 9198,
+            "targetOffset": 1258,
+            "bytes": 578,
+            "sha256": "792d010e209888a163df4b75bf06af8e0ff9f2b2501212132685e3b540576fd7"
+          },
+          {
+            "kind": "separator",
+            "targetOffset": 1836,
+            "raw": "\n\n",
+            "bytes": 2
+          },
+          {
+            "kind": "sourceSlice",
+            "label": "only_pin",
+            "source": {
+              "gitBlob": "5dd382c5e3fe755847babc5703f64d70ed2c068a",
+              "bytes": 82285,
+              "sha256": "89116a0e236e5613b2769b263bfc1e6134d4d3fddeee755ea14bd87c008fd816"
+            },
+            "originOffset": 9777,
+            "targetOffset": 1838,
+            "bytes": 86,
+            "sha256": "afaf59667ab88fd80420e8db10d52b2356930005e3934a42d209a45997d92679"
+          },
+          {
+            "kind": "separator",
+            "targetOffset": 1924,
+            "raw": "\n\n",
+            "bytes": 2
+          },
+          {
+            "kind": "sourceSlice",
+            "label": "git_hash",
+            "source": {
+              "gitBlob": "5dd382c5e3fe755847babc5703f64d70ed2c068a",
+              "bytes": 82285,
+              "sha256": "89116a0e236e5613b2769b263bfc1e6134d4d3fddeee755ea14bd87c008fd816"
+            },
+            "originOffset": 9864,
+            "targetOffset": 1926,
+            "bytes": 98,
+            "sha256": "ff0b3e59a04ff771f9cc2e1da5fd81901152ff001ee6090a9aee0c47fc506e9d"
+          },
+          {
+            "kind": "separator",
+            "targetOffset": 2024,
+            "raw": "\n",
+            "bytes": 1
+          },
+          {
+            "kind": "sourceSlice",
+            "label": "whole Reader plus whole owned_input_type",
+            "source": {
+              "gitBlob": "5dd382c5e3fe755847babc5703f64d70ed2c068a",
+              "bytes": 82285,
+              "sha256": "89116a0e236e5613b2769b263bfc1e6134d4d3fddeee755ea14bd87c008fd816"
+            },
+            "originOffset": 12842,
+            "targetOffset": 2025,
+            "bytes": 23298,
+            "sha256": "610d8c601edf73c562db3a3ad8aa7166280eaca79130a3af38a2c665ced5bb10"
+          }
+        ],
+        "wholeReconstructionEqual": true,
+        "onlySyntheticSourceBytes": "LF separators only"
+      }
+    },
+    "definitions": [
+      {
+        "role": "core",
+        "name": "require",
+        "scope": "module",
+        "startLine": 48,
+        "endLine": 50,
+        "bytes": 107,
+        "sha256": "29bff3b66091a12cfe6af2d66eded044e4a6a8e3f397370ef2bab21357dacce1",
+        "originOffset": 2100,
+        "originStartLine": 48,
+        "originEndLine": 50,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "name": "canonical",
+        "scope": "module",
+        "startLine": 52,
+        "endLine": 54,
+        "bytes": 164,
+        "sha256": "ec53536b8145270dcd3250022d38d061c249d1da0ea48d909ee0783cfc00a420",
+        "originOffset": 2208,
+        "originStartLine": 52,
+        "originEndLine": 54,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "name": "full11",
+        "scope": "module",
+        "startLine": 56,
+        "endLine": 59,
+        "bytes": 238,
+        "sha256": "10f07025b5ecb3966be9da00f60e0207ae7e641a0c9a76c773c09fade14c97df",
+        "originOffset": 2373,
+        "originStartLine": 56,
+        "originEndLine": 59,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "name": "metadata_shape",
+        "scope": "module",
+        "startLine": 61,
+        "endLine": 66,
+        "bytes": 363,
+        "sha256": "3c536e477899e499bc319cb5ca94f453de5493fb94259861ca25acf7b4e2ed11",
+        "originOffset": 2612,
+        "originStartLine": 61,
+        "originEndLine": 66,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "name": "sha_shape",
+        "scope": "module",
+        "startLine": 68,
+        "endLine": 70,
+        "bytes": 130,
+        "sha256": "2d88e1f158416578512a7246aba405c8a5d9413536ff06547c74404c45ee65fe",
+        "originOffset": 2976,
+        "originStartLine": 68,
+        "originEndLine": 70,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "name": "normalized",
+        "scope": "module",
+        "startLine": 72,
+        "endLine": 80,
+        "bytes": 562,
+        "sha256": "62470448096628c3a745b3f615d0f01d9493659538c9733da39c67235401caaf",
+        "originOffset": 3107,
+        "originStartLine": 72,
+        "originEndLine": 80,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "name": "beneath",
+        "scope": "module",
+        "startLine": 82,
+        "endLine": 83,
+        "bytes": 80,
+        "sha256": "862b8caf7cb6f865415d3bd196068dd9118d9358db93842f1a24564106509e61",
+        "originOffset": 3670,
+        "originStartLine": 82,
+        "originEndLine": 83,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "name": "system_path",
+        "scope": "module",
+        "startLine": 85,
+        "endLine": 88,
+        "bytes": 239,
+        "sha256": "4546a73803bd6f6a8e97e1a731e4faa073d4ca706930db4a9f74792a6d46fba7",
+        "originOffset": 3751,
+        "originStartLine": 85,
+        "originEndLine": 88,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "name": "source_path",
+        "scope": "module",
+        "startLine": 90,
+        "endLine": 91,
+        "bytes": 85,
+        "sha256": "f7d88743cc295a99a9aa0a397d55334e4f7a5853550ecb6440e26f1047e8e4dd",
+        "originOffset": 3991,
+        "originStartLine": 90,
+        "originEndLine": 91,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "name": "path_allowed",
+        "scope": "module",
+        "startLine": 93,
+        "endLine": 94,
+        "bytes": 74,
+        "sha256": "ff975808ef4c1e5ef9cb94469d48c6a022172907c50b124efe37c8277e422780",
+        "originOffset": 4077,
+        "originStartLine": 93,
+        "originEndLine": 94,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "name": "require_pin",
+        "scope": "module",
+        "startLine": 96,
+        "endLine": 103,
+        "bytes": 464,
+        "sha256": "b304f421802d9a1192cbd2ddaf14f4abe2b562e29c8f8f17b5f994b33acd299c",
+        "originOffset": 4152,
+        "originStartLine": 96,
+        "originEndLine": 103,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "name": "exact_raw_pin",
+        "scope": "module",
+        "startLine": 114,
+        "endLine": 118,
+        "bytes": 337,
+        "sha256": "6f1957c8f909e027332b40b827fd922e51e36f842e77685db794c9f40ddbf715",
+        "originOffset": 6978,
+        "originStartLine": 114,
+        "originEndLine": 118,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "name": "qualify_retained_prefix",
+        "scope": "module",
+        "startLine": 121,
+        "endLine": 319,
+        "bytes": 13762,
+        "sha256": "5e46a2da3203fcab45634e57dc645adcacd1c2ed1a6d2de99fa9277e63ad008e",
+        "originOffset": 7317,
+        "originStartLine": 121,
+        "originEndLine": 319,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "name": "qualify_current_transition",
+        "scope": "module",
+        "startLine": 328,
+        "endLine": 621,
+        "bytes": 20901,
+        "sha256": "03eab36528cd462614b41cacf5e0078a9cf31d0ab8d490f8de2ba988ff8f82bc",
+        "originOffset": 25458,
+        "originStartLine": 328,
+        "originEndLine": 621,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "name": "refresh_original_result",
+        "scope": "module",
+        "startLine": 633,
+        "endLine": 677,
+        "bytes": 2813,
+        "sha256": "26ba512ca4dd001a506568e1fe98c590afe8b56dc4d7eae3303b6141a4e95348",
+        "originOffset": 52249,
+        "originStartLine": 633,
+        "originEndLine": 677,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "name": "refresh_observation_limits",
+        "scope": "module",
+        "startLine": 680,
+        "endLine": 720,
+        "bytes": 2566,
+        "sha256": "5183fe6d34897a3110a4028bcc850cb4bc89c42ae84005fc6392f0edb73db909",
+        "originOffset": 55064,
+        "originStartLine": 680,
+        "originEndLine": 720,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "name": "qualify_current_refresh",
+        "scope": "module",
+        "startLine": 723,
+        "endLine": 945,
+        "bytes": 15409,
+        "sha256": "24cc6405cb901b9d7ba135282acc0d2d907e92a25633f11ac4913f8d3c88e1db",
+        "originOffset": 57632,
+        "originStartLine": 723,
+        "originEndLine": 945,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "name": "additional_refresh_prior_bytes",
+        "scope": "module",
+        "startLine": 961,
+        "endLine": 988,
+        "bytes": 1852,
+        "sha256": "48af91e9fb2756331398238ab73244ccebdff88c855536d668e476f1bbb97a8a",
+        "originOffset": 78838,
+        "originStartLine": 961,
+        "originEndLine": 988,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "name": "qualify_additional_refresh",
+        "scope": "module",
+        "startLine": 991,
+        "endLine": 1278,
+        "bytes": 19977,
+        "sha256": "8977e13bf1b70bd74c25eaa2aeb54e6d2a2d423715f092d2c4705720ef809064",
+        "originOffset": 80692,
+        "originStartLine": 991,
+        "originEndLine": 1278,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "name": "current_retained_claim",
+        "scope": "module",
+        "startLine": 1280,
+        "endLine": 1297,
+        "bytes": 974,
+        "sha256": "e838f80d8830539e2d7e65bfffdecc9f972d19f8a5ff01cb8cdb1bfc5ecf9998",
+        "originOffset": 100670,
+        "originStartLine": 1280,
+        "originEndLine": 1297,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "name": "__init__",
+        "scope": "Inputs",
+        "startLine": 1301,
+        "endLine": 1331,
+        "bytes": 1518,
+        "sha256": "65c7bd3130fe40c18aa3e7081a6ebb9396f446e6ccb79bbabbf6ecfbf0a1ece0",
+        "originOffset": 107142,
+        "originStartLine": 1396,
+        "originEndLine": 1426,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "name": "tick",
+        "scope": "Inputs",
+        "startLine": 1334,
+        "endLine": 1335,
+        "bytes": 90,
+        "sha256": "5274fed9c6238aeb6d226dfd6d4404f70787aa5251f34e95253b2a67191ef337",
+        "originOffset": 114255,
+        "originStartLine": 1509,
+        "originEndLine": 1510,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "name": "note_directory",
+        "scope": "Inputs",
+        "startLine": 1338,
+        "endLine": 1347,
+        "bytes": 443,
+        "sha256": "3a8a53291342f349602bc2e6bbcd3492b82e1b1b82c963ae7fe69344853cfb73",
+        "originOffset": 114920,
+        "originStartLine": 1523,
+        "originEndLine": 1532,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "name": "note_link",
+        "scope": "Inputs",
+        "startLine": 1350,
+        "endLine": 1357,
+        "bytes": 571,
+        "sha256": "f53292e2b1b4eb23025c13eb954276042127642631109bd3c2caefbd70745639",
+        "originOffset": 115364,
+        "originStartLine": 1534,
+        "originEndLine": 1541,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "name": "note_unadmitted_leaf",
+        "scope": "Inputs",
+        "startLine": 1360,
+        "endLine": 1372,
+        "bytes": 781,
+        "sha256": "15c53732f4b88c7112994571bd4c37f94b57fa5d55d302d8db751f12382b37c7",
+        "originOffset": 115936,
+        "originStartLine": 1543,
+        "originEndLine": 1555,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "name": "_resolver_acquire",
+        "scope": "Inputs",
+        "startLine": 1375,
+        "endLine": 1387,
+        "bytes": 687,
+        "sha256": "95ad79fb7f65f93297ee2f2abd720d86c04e75e665e3eea017c87808fe2f60fe",
+        "originOffset": 116718,
+        "originStartLine": 1557,
+        "originEndLine": 1569,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "name": "_resolver_cleanup",
+        "scope": "Inputs",
+        "startLine": 1390,
+        "endLine": 1420,
+        "bytes": 1436,
+        "sha256": "ef8199fd09a315391a7c0d748993f75aa75f9a6af882beddb601c5cee316ebeb",
+        "originOffset": 117406,
+        "originStartLine": 1571,
+        "originEndLine": 1601,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "name": "resolve_open",
+        "scope": "Inputs",
+        "startLine": 1423,
+        "endLine": 1498,
+        "bytes": 4324,
+        "sha256": "c8a87c2ef0095fed2e987f80809fad135b77f79a96e1d8b18899cf678ab79db4",
+        "originOffset": 118843,
+        "originStartLine": 1603,
+        "originEndLine": 1678,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "name": "_recorded_directory",
+        "scope": "Inputs",
+        "startLine": 1502,
+        "endLine": 1533,
+        "bytes": 1630,
+        "sha256": "e368d248d20c9333461127732e1bd9ef50ce0a60bc77262f728dba217b992ae5",
+        "originOffset": 134790,
+        "originStartLine": 1878,
+        "originEndLine": 1909,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "name": "audit_preload_control",
+        "scope": "Inputs",
+        "startLine": 1537,
+        "endLine": 1568,
+        "bytes": 1644,
+        "sha256": "606d4356bc3039dd8967c1a069e5581f85d6826b874791ee576ff2f5ee68c6e2",
+        "originOffset": 136422,
+        "originStartLine": 1912,
+        "originEndLine": 1943,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "name": "audit",
+        "scope": "Inputs",
+        "startLine": 1571,
+        "endLine": 1636,
+        "bytes": 3787,
+        "sha256": "cd393554180ffb448f5101cd590871c5595575346d2c2af7457452d56aaac7d2",
+        "originOffset": 138067,
+        "originStartLine": 1945,
+        "originEndLine": 2010,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "require",
+        "scope": "module",
+        "startLine": 2,
+        "endLine": 4,
+        "bytes": 108,
+        "sha256": "284ad7f9d32f42d183cd56977e43d321c18a2647251bbb154cde89a950a58a93",
+        "originOffset": 7078,
+        "originStartLine": 36,
+        "originEndLine": 38,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "canonical",
+        "scope": "module",
+        "startLine": 7,
+        "endLine": 9,
+        "bytes": 160,
+        "sha256": "ea2ab04a2cc20aa2416d1fc41ae625b1c864beb075bd0df217d9e0ddc82cbe26",
+        "originOffset": 7187,
+        "originStartLine": 40,
+        "originEndLine": 42,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "digest",
+        "scope": "module",
+        "startLine": 12,
+        "endLine": 13,
+        "bytes": 75,
+        "sha256": "a7d211785f19198a3e2b300d840216af606dc4660c5b6eccc1cf05cf54813050",
+        "originOffset": 7348,
+        "originStartLine": 44,
+        "originEndLine": 45,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "full11",
+        "scope": "module",
+        "startLine": 16,
+        "endLine": 19,
+        "bytes": 230,
+        "sha256": "4cfb3c2d69af1dc717857a3886c5fddbe80e2d0c3e1c598c224ba732b6cfe08a",
+        "originOffset": 7424,
+        "originStartLine": 47,
+        "originEndLine": 50,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "metadata_shape",
+        "scope": "module",
+        "startLine": 22,
+        "endLine": 25,
+        "bytes": 231,
+        "sha256": "deced16bf08b4548568891d33c57a760afe4a954fc35cde11f429d81bd4fec23",
+        "originOffset": 7655,
+        "originStartLine": 52,
+        "originEndLine": 55,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "unique",
+        "scope": "module",
+        "startLine": 28,
+        "endLine": 33,
+        "bytes": 164,
+        "sha256": "ff2044798b7c906c6298e003b7ec776eb14c39c619ef7b449289e8a70c66c888",
+        "originOffset": 7887,
+        "originStartLine": 57,
+        "originEndLine": 62,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "parse",
+        "scope": "module",
+        "startLine": 36,
+        "endLine": 39,
+        "bytes": 256,
+        "sha256": "8ce900cb3cbc11cbaac52bd8bd4b45cee2da0883ce52f38743038af2e9e600f4",
+        "originOffset": 8052,
+        "originStartLine": 64,
+        "originEndLine": 67,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "pin3",
+        "scope": "module",
+        "startLine": 42,
+        "endLine": 50,
+        "bytes": 578,
+        "sha256": "792d010e209888a163df4b75bf06af8e0ff9f2b2501212132685e3b540576fd7",
+        "originOffset": 9198,
+        "originStartLine": 89,
+        "originEndLine": 97,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "only_pin",
+        "scope": "module",
+        "startLine": 53,
+        "endLine": 54,
+        "bytes": 86,
+        "sha256": "afaf59667ab88fd80420e8db10d52b2356930005e3934a42d209a45997d92679",
+        "originOffset": 9777,
+        "originStartLine": 99,
+        "originEndLine": 100,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "git_hash",
+        "scope": "module",
+        "startLine": 57,
+        "endLine": 58,
+        "bytes": 98,
+        "sha256": "ff0b3e59a04ff771f9cc2e1da5fd81901152ff001ee6090a9aee0c47fc506e9d",
+        "originOffset": 9864,
+        "originStartLine": 102,
+        "originEndLine": 103,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "__init__",
+        "scope": "Reader",
+        "startLine": 67,
+        "endLine": 78,
+        "bytes": 421,
+        "sha256": "b7f7088953f910af2323642e103dae7b0a8bf99cd1fff78ec949d76e604db80e",
+        "originOffset": 13181,
+        "originStartLine": 162,
+        "originEndLine": 173,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "tick",
+        "scope": "Reader",
+        "startLine": 80,
+        "endLine": 89,
+        "bytes": 420,
+        "sha256": "64b9d7fd54859641e481dfa66ecad8b3317e971a147e1c689cd586d490c9d8e8",
+        "originOffset": 13603,
+        "originStartLine": 175,
+        "originEndLine": 184,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "_error",
+        "scope": "Reader",
+        "startLine": 91,
+        "endLine": 98,
+        "bytes": 331,
+        "sha256": "46f443887a5a95757f1c53d2f9b90def24aee8f74e52127c1949b763d8f7bc23",
+        "originOffset": 14024,
+        "originStartLine": 186,
+        "originEndLine": 193,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "_restore_mask",
+        "scope": "Reader",
+        "startLine": 100,
+        "endLine": 105,
+        "bytes": 229,
+        "sha256": "f55841799eaa7659e9ecff4516754ce6b2f07e1daa2bb3a9cd919dc9d0002436",
+        "originOffset": 14356,
+        "originStartLine": 195,
+        "originEndLine": 200,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "_acquire",
+        "scope": "Reader",
+        "startLine": 107,
+        "endLine": 137,
+        "bytes": 1134,
+        "sha256": "20c329f8292fa7891cd59e631958053f22f30bf4735af87d880f9cb44aed52fa",
+        "originOffset": 14586,
+        "originStartLine": 202,
+        "originEndLine": 232,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "register_core",
+        "scope": "Reader",
+        "startLine": 139,
+        "endLine": 146,
+        "bytes": 518,
+        "sha256": "fd346c00b222e2b0f11d9d542a85a6f9e2fbb3a3fb43e0c221d9f1cb8e11be8e",
+        "originOffset": 15721,
+        "originStartLine": 234,
+        "originEndLine": 241,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "release_core",
+        "scope": "Reader",
+        "startLine": 148,
+        "endLine": 166,
+        "bytes": 985,
+        "sha256": "78dfce01f68934e54562f2ac51ca8a563eb13ed032a9472cad8bbbe8362865ef",
+        "originOffset": 16240,
+        "originStartLine": 243,
+        "originEndLine": 261,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "acquire_core_result",
+        "scope": "Reader",
+        "startLine": 168,
+        "endLine": 210,
+        "bytes": 1960,
+        "sha256": "438ccf44e8b4b5d951657090ba3444ecfba44b0c2ff78233a182ae916ff1d616",
+        "originOffset": 17226,
+        "originStartLine": 263,
+        "originEndLine": 305,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "_core_custody",
+        "scope": "Reader",
+        "startLine": 212,
+        "endLine": 237,
+        "bytes": 1309,
+        "sha256": "34b5cac6d1cf3b47d2386458c0e78135c47e2146efbedc9c8897d6e51360d887",
+        "originOffset": 19187,
+        "originStartLine": 307,
+        "originEndLine": 332,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "_cleanup_cores",
+        "scope": "Reader",
+        "startLine": 239,
+        "endLine": 254,
+        "bytes": 803,
+        "sha256": "a43152a2edd810ee95b339c726f83303a909d14d1a4c0a4a8fbda459ad028eac",
+        "originOffset": 20497,
+        "originStartLine": 334,
+        "originEndLine": 349,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "release",
+        "scope": "Reader",
+        "startLine": 256,
+        "endLine": 277,
+        "bytes": 881,
+        "sha256": "0bced0e7214c4e59315c182a5d2a4327e86c226df4106ff503d5443e8ca6e62d",
+        "originOffset": 21301,
+        "originStartLine": 351,
+        "originEndLine": 372,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "_mark",
+        "scope": "Reader",
+        "startLine": 279,
+        "endLine": 280,
+        "bytes": 64,
+        "sha256": "55e60c67d7be403a8dd94211a77931b13e7d9ecf61a75082cc342720b77b87ca",
+        "originOffset": 22183,
+        "originStartLine": 374,
+        "originEndLine": 375,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "_cleanup_since",
+        "scope": "Reader",
+        "startLine": 282,
+        "endLine": 307,
+        "bytes": 1114,
+        "sha256": "db3a9455f060481736276615cd06dd4af2cdb14d08089391526308fca23fffbf",
+        "originOffset": 22248,
+        "originStartLine": 377,
+        "originEndLine": 402,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "_finish_scope",
+        "scope": "Reader",
+        "startLine": 309,
+        "endLine": 314,
+        "bytes": 368,
+        "sha256": "15bf3af80c474eab3724b76b409b6e3e8a71c514df373b0da481879a24f91c4b",
+        "originOffset": 23363,
+        "originStartLine": 404,
+        "originEndLine": 409,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "custody",
+        "scope": "Reader",
+        "startLine": 316,
+        "endLine": 330,
+        "bytes": 918,
+        "sha256": "1d5cdfd26e3cbc2089a7b3b69e44a5ab7c3c3da04847b520e23a6304d7808289",
+        "originOffset": 23732,
+        "originStartLine": 411,
+        "originEndLine": 425,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "close",
+        "scope": "Reader",
+        "startLine": 332,
+        "endLine": 337,
+        "bytes": 224,
+        "sha256": "5531deac9a88896e4454d5c4ac2c3d123d05b62b5956a8f436a8f5602bc3e681",
+        "originOffset": 24651,
+        "originStartLine": 427,
+        "originEndLine": 432,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "opened",
+        "scope": "Reader",
+        "startLine": 339,
+        "endLine": 369,
+        "bytes": 1199,
+        "sha256": "9a0dccd035732e3853d72278e428d71cb42de75dcd40cdbcbf0ccb2df32717d3",
+        "originOffset": 24876,
+        "originStartLine": 434,
+        "originEndLine": 464,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "meta",
+        "scope": "Reader",
+        "startLine": 371,
+        "endLine": 384,
+        "bytes": 454,
+        "sha256": "d125f85be8be078e629dc2ec6f9dc6a828b834fee323515d0cca75e7b817d026",
+        "originOffset": 26076,
+        "originStartLine": 466,
+        "originEndLine": 479,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "read",
+        "scope": "Reader",
+        "startLine": 386,
+        "endLine": 426,
+        "bytes": 2031,
+        "sha256": "ed60e39ff496f9be0d6ecaf3bda5da4314d0d3a2694c241b31e7efea611098f1",
+        "originOffset": 26531,
+        "originStartLine": 481,
+        "originEndLine": 521,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "fixed",
+        "scope": "Reader",
+        "startLine": 428,
+        "endLine": 433,
+        "bytes": 266,
+        "sha256": "3ce4b95558fa4f593dd0859a17c57835af545c15edc632bb043b1ef1ae3c1ec4",
+        "originOffset": 28563,
+        "originStartLine": 523,
+        "originEndLine": 528,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "audit",
+        "scope": "Reader",
+        "startLine": 435,
+        "endLine": 443,
+        "bytes": 555,
+        "sha256": "66311f0b0cf2e9745250f3df72bc426cb487cedd85dc1e58dd11a95d0c116d82",
+        "originOffset": 28830,
+        "originStartLine": 530,
+        "originEndLine": 538,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "name": "owned_input_type",
+        "scope": "module",
+        "startLine": 445,
+        "endLine": 564,
+        "bytes": 6753,
+        "sha256": "2825c7a33f4c6f8a9480ce7c29f56d74a8c9a53cfe35b4a71ff48147a0328de5",
+        "originOffset": 29386,
+        "originStartLine": 540,
+        "originEndLine": 659,
+        "wholeBodyEqual": true
+      }
+    ],
+    "constants": [
+      {
+        "role": "core",
+        "names": [
+          "SYSTEM_ROOTS"
+        ],
+        "startLine": 18,
+        "endLine": 18,
+        "bytes": 82,
+        "sha256": "4e195fb0feb1fe64bc0e397a0903d7dfeae80794e2728f35dd3030e27a951f09",
+        "originOffset": 439,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "SYSTEM_FILES"
+        ],
+        "startLine": 19,
+        "endLine": 19,
+        "bytes": 37,
+        "sha256": "1d258c4d80b709d3fd56442079f3e5595764081a9959c63e1db991ed7735779b",
+        "originOffset": 521,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "GCC_PROGRAM_ROOT"
+        ],
+        "startLine": 20,
+        "endLine": 20,
+        "bytes": 59,
+        "sha256": "4afa239a08f58e5abf4aa42e6057732603b1570ef9f1f017bae70df5580ef6a3",
+        "originOffset": 558,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "GCC_PROGRAM_PATHS"
+        ],
+        "startLine": 21,
+        "endLine": 22,
+        "bytes": 123,
+        "sha256": "a25495a50e14e1fd0dd054cc33ce13fe46ae01ef7a123e101f39c1a290ee6f8f",
+        "originOffset": 617,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "GCC_METADATA_PATHS"
+        ],
+        "startLine": 23,
+        "endLine": 26,
+        "bytes": 163,
+        "sha256": "d7ec3b858f1f969ee901f1226ef7d1b7e7c70bd8cd609e5016acfb44b3e99f85",
+        "originOffset": 740,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "PACKAGE_ROOTS"
+        ],
+        "startLine": 27,
+        "endLine": 28,
+        "bytes": 144,
+        "sha256": "0b03e0d44af15aef6ba21a9df0012c2a77e257544c4736d691b02ffff3edc5ac",
+        "originOffset": 903,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "LIMITS"
+        ],
+        "startLine": 29,
+        "endLine": 38,
+        "bytes": 523,
+        "sha256": "b28c9f41750a2a1918795e5fd7227657096b4515808e238b640fb5ecd04b535b",
+        "originOffset": 1047,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "SOURCE_COUNT",
+          "SOURCE_BYTES"
+        ],
+        "startLine": 39,
+        "endLine": 39,
+        "bytes": 39,
+        "sha256": "0e56bd107e20745341a5c37883972b93e8d0214a80c68d4ef6ddde26abfa5e32",
+        "originOffset": 1570,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "DIR_FLAGS"
+        ],
+        "startLine": 40,
+        "endLine": 40,
+        "bytes": 70,
+        "sha256": "cea3e5e775b86ce1882603bbf6fda12eeab0e8ed6fefcab92841203cf640c1c0",
+        "originOffset": 1609,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "LEAF_FLAGS"
+        ],
+        "startLine": 41,
+        "endLine": 41,
+        "bytes": 87,
+        "sha256": "0c326d2563866a6e1f9ba5344710e788338a472c4daa96caacd96b713d352c9d",
+        "originOffset": 1679,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "TOOL_ROLES"
+        ],
+        "startLine": 42,
+        "endLine": 43,
+        "bytes": 132,
+        "sha256": "3cb8e384cf12bff8ab4e4007f4e9fc7982b1204af0358b87f088deabcd70db99",
+        "originOffset": 1766,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "RETAINED_CAPSULE_PIN"
+        ],
+        "startLine": 105,
+        "endLine": 105,
+        "bytes": 169,
+        "sha256": "8ab5864187dedbc37f4e096ae2ba10fddd21c3966486fb53825abe335f040b94",
+        "originOffset": 4617,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "RETAINED_ORIGINAL_PINS"
+        ],
+        "startLine": 106,
+        "endLine": 106,
+        "bytes": 1718,
+        "sha256": "1892ad1f9607fed0e4298a8faa04c5ec60b900f2d19c767579f765fe341f4648",
+        "originOffset": 4786,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "RETAINED_PACKET_PIN"
+        ],
+        "startLine": 107,
+        "endLine": 107,
+        "bytes": 168,
+        "sha256": "6c62b1f8c390b83af468e097659b7963a95ab869c0532b508f3ca7b3f2a974e7",
+        "originOffset": 6504,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "RETAINED_LEDGER_SHA256"
+        ],
+        "startLine": 108,
+        "endLine": 108,
+        "bytes": 92,
+        "sha256": "02f122cb9b7464de7746af25f6e97de4c563b600253e887cdeb921fbf9bfda82",
+        "originOffset": 6672,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "RETAINED_OUTPUT"
+        ],
+        "startLine": 109,
+        "endLine": 109,
+        "bytes": 75,
+        "sha256": "265a1aad8b33e1c52bd4e1890b3462b86bd6fbf472905e2354d7848e8a48d1eb",
+        "originOffset": 6764,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "RETAINED_PREP"
+        ],
+        "startLine": 110,
+        "endLine": 110,
+        "bytes": 77,
+        "sha256": "4abd0346116909148c39b7d8ef2cefced42fdb1eac279643bd49ba490ec2a6e1",
+        "originOffset": 6839,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "RETAINED_INPUT_BYTES"
+        ],
+        "startLine": 111,
+        "endLine": 111,
+        "bytes": 32,
+        "sha256": "a2ee4b1e145b95a69f88859d2ba33230ea20cda13fb335f2af387c5fa211a9d9",
+        "originOffset": 6916,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "RETAINED_OUTPUT_BYTES"
+        ],
+        "startLine": 112,
+        "endLine": 112,
+        "bytes": 29,
+        "sha256": "711e92c07f7b8d28fc5769c426154bdd94099019fe16d6fde4bafb16d01c3d8b",
+        "originOffset": 6948,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "CURRENT_TRANSITION_CAPSULE_PIN"
+        ],
+        "startLine": 322,
+        "endLine": 322,
+        "bytes": 179,
+        "sha256": "795068662b097211c33acf71b21c12d52260e33722bb17a4606cce7992329d8b",
+        "originOffset": 21081,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "CURRENT_TRANSITION_ORIGINAL_PINS"
+        ],
+        "startLine": 323,
+        "endLine": 323,
+        "bytes": 925,
+        "sha256": "7e72a6d9a121be3f5914c842949a0f0afeb79db32879edb1131abae88115853d",
+        "originOffset": 21260,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "CURRENT_TRANSITION_RESULT_PINS"
+        ],
+        "startLine": 324,
+        "endLine": 324,
+        "bytes": 1772,
+        "sha256": "9e067eadab3c9e2e836cc4bb3ccadb7ac4b73890309cbaa9e1295b30b1a3ebfe",
+        "originOffset": 22185,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "CURRENT_TRANSITION_CHANGES"
+        ],
+        "startLine": 325,
+        "endLine": 325,
+        "bytes": 1461,
+        "sha256": "5280a01445489ec19c805654ab040187a47bfae1af52add632b3708e3454c9df",
+        "originOffset": 23957,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "CURRENT_TRANSITION_INPUT_BYTES"
+        ],
+        "startLine": 326,
+        "endLine": 326,
+        "bytes": 39,
+        "sha256": "b582abbf2abbefa57da1e52d7e751d500f50fecdbe84108067567f89aa678d08",
+        "originOffset": 25418,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "CURRENT_REFRESH_CAPSULE_PIN"
+        ],
+        "startLine": 624,
+        "endLine": 624,
+        "bytes": 176,
+        "sha256": "c5497088f2bbca4533f136312a217412b656ea6c151577850700f78730b73910",
+        "originOffset": 46361,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "CURRENT_REFRESH_ORIGINAL_PINS"
+        ],
+        "startLine": 625,
+        "endLine": 625,
+        "bytes": 1091,
+        "sha256": "189026d18929e58468a8d51d837e3dd15056048683ef0bb353a2b8f6a1932fd1",
+        "originOffset": 46537,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "CURRENT_REFRESH_RESULT_PINS"
+        ],
+        "startLine": 626,
+        "endLine": 626,
+        "bytes": 825,
+        "sha256": "0f9bfb003bbac51590f0c4e39cd91d4970cd02ecc06745194cf25df61df77bc8",
+        "originOffset": 47628,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "CURRENT_REFRESH_PROJECTION_PINS"
+        ],
+        "startLine": 627,
+        "endLine": 627,
+        "bytes": 507,
+        "sha256": "8d10afaea726a843284b1490787a32e13a6f345799c409cfa4da428ed795687c",
+        "originOffset": 48453,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "CURRENT_REFRESH_CHANGES"
+        ],
+        "startLine": 628,
+        "endLine": 628,
+        "bytes": 3129,
+        "sha256": "7b2dac5dc4b77170ec31d984ec9ca484384c14a01900540f4f6929f2c94c9994",
+        "originOffset": 48960,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "CURRENT_REFRESH_FILE_BYTES"
+        ],
+        "startLine": 629,
+        "endLine": 629,
+        "bytes": 37,
+        "sha256": "8857c7cb944131827e634d3150a6398bfe06bad6e1f2da81fd6bcb5f9c9adeaa",
+        "originOffset": 52089,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "CURRENT_REFRESH_TARGET_BYTES"
+        ],
+        "startLine": 630,
+        "endLine": 630,
+        "bytes": 34,
+        "sha256": "b7e14861eeb4d296eebf3541f840504572da236780da6ea781297c1c980cd22d",
+        "originOffset": 52126,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "CURRENT_REFRESH_INPUT_BYTES"
+        ],
+        "startLine": 631,
+        "endLine": 631,
+        "bytes": 88,
+        "sha256": "184e9a2a6d7c4c7a43924b0c7f4b0390f243962d20bcad064a0a621d8cc40d56",
+        "originOffset": 52160,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "ADDITIONAL_REFRESH_CAPSULE_PIN"
+        ],
+        "startLine": 947,
+        "endLine": 947,
+        "bytes": 179,
+        "sha256": "41990b501abf943dd35d10f63bceee35de093a034e3f839a7ca953672d7242f5",
+        "originOffset": 73042,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "ADDITIONAL_REFRESH_PRIOR_GZIP_PIN"
+        ],
+        "startLine": 948,
+        "endLine": 948,
+        "bytes": 181,
+        "sha256": "6249a6b919f8ad9f3e8f5f9faed19da0a7d19016fdd4c9d0e6c5665c091c5f71",
+        "originOffset": 73221,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "ADDITIONAL_REFRESH_ORIGINAL_PINS"
+        ],
+        "startLine": 949,
+        "endLine": 949,
+        "bytes": 1096,
+        "sha256": "39fb87a36350d3ae0cd9bd8ae977364d2d6bab77805de296193f26a9c80dbbb1",
+        "originOffset": 73402,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "ADDITIONAL_REFRESH_RESULT_PINS"
+        ],
+        "startLine": 950,
+        "endLine": 950,
+        "bytes": 830,
+        "sha256": "77a1aa6e03d1cdecff0fb0c3cb3baed0703b0d8ba168bd72ea041b3c11da9dcf",
+        "originOffset": 74498,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "ADDITIONAL_REFRESH_PROJECTION_PINS"
+        ],
+        "startLine": 951,
+        "endLine": 951,
+        "bytes": 512,
+        "sha256": "576399998a1549fe9c6ab0c3c17e678abda6f1f36cdee6835d3fb325d5277ff0",
+        "originOffset": 75328,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "ADDITIONAL_REFRESH_CHANGES"
+        ],
+        "startLine": 952,
+        "endLine": 952,
+        "bytes": 2460,
+        "sha256": "f14898dea41e1d64555203454fb72ab00c987b6375af1a207b620fa98b2724ce",
+        "originOffset": 75840,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "ADDITIONAL_REFRESH_FILE_BYTES"
+        ],
+        "startLine": 953,
+        "endLine": 953,
+        "bytes": 41,
+        "sha256": "50e793962d994c7836eef7e043eb55e4381b7747cc428eea06fc474f432d2a80",
+        "originOffset": 78300,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "ADDITIONAL_REFRESH_TARGET_BYTES"
+        ],
+        "startLine": 954,
+        "endLine": 954,
+        "bytes": 37,
+        "sha256": "f66b0444f7ce51c18e643f6ccd89c77103617f777f259b5a75ea7a631f950917",
+        "originOffset": 78341,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "ADDITIONAL_REFRESH_INPUT_BYTES"
+        ],
+        "startLine": 955,
+        "endLine": 955,
+        "bytes": 42,
+        "sha256": "4e42e066a70aa99fd6e4ffd3803a75661930706edea2793d90f0622728c542c5",
+        "originOffset": 78378,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "ADDITIONAL_REFRESH_ANCESTORS"
+        ],
+        "startLine": 956,
+        "endLine": 956,
+        "bytes": 206,
+        "sha256": "67ec77f634f7e585e216613a4cf94a6c307c17fadf86c587769834a28bab962a",
+        "originOffset": 78420,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "ADDITIONAL_REFRESH_PRIOR_LEDGER_SHA256"
+        ],
+        "startLine": 957,
+        "endLine": 957,
+        "bytes": 108,
+        "sha256": "efef2c39a17de498548df11c6f4c3b5c4cab62c7b649633d1dfc055e551fcdee",
+        "originOffset": 78626,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "core",
+        "names": [
+          "ADDITIONAL_REFRESH_LEDGER_SHA256"
+        ],
+        "startLine": 958,
+        "endLine": 958,
+        "bytes": 102,
+        "sha256": "59de712d92d1bfbc838903f0dccdc5b185def29b851cf8d649c693e20857e92e",
+        "originOffset": 78734,
+        "wholeBodyEqual": true
+      },
+      {
+        "role": "consumer",
+        "names": [
+          "READ_LIMIT"
+        ],
+        "startLine": 1,
+        "endLine": 1,
+        "bytes": 20,
+        "sha256": "f3b8d061f35220f9be5dd6188dd2c32bd0f164e90634a2fcea822e06fadbe58c",
+        "originOffset": 3233,
+        "wholeBodyEqual": true
+      }
+    ]
+  },
+  "workerSubstitutions": [
+    {
+      "placeholder": "__CONFIG_PIN_TEXT__",
+      "targetOffset": 381,
+      "insertedBytes": 144,
+      "insertedSHA256": "2d58e638e1e53fdcf067777226a5700b63fcf9a05a24e0bc9b3bc20e4e2a1186"
+    },
+    {
+      "placeholder": "__CONFIG_TEXT__",
+      "targetOffset": 547,
+      "insertedBytes": 20570,
+      "insertedSHA256": "7de1c12f905cff7b91a449798046c03290bc8c420ec7f47c875f9e363cd5553e"
+    },
+    {
+      "placeholder": "__BUNDLE_TEXT__",
+      "targetOffset": 21139,
+      "insertedBytes": 192324,
+      "insertedSHA256": "f48a2140793b4f1379f7d7f5044745ac93c7df0ffb207328dca7d4867183f602"
+    },
+    {
+      "placeholder": "__DATA_TEXT__",
+      "targetOffset": 213483,
+      "insertedBytes": 681154,
+      "insertedSHA256": "985966dc5d90d7e6c689e8ab7d731e5a52426308097889a5cfa2a5c2ad74466f"
+    }
+  ],
+  "workerWholeForward": true,
+  "workerWholeInverse": true,
+  "sourceBundleCanonicalWholeRoundtrips": true,
+  "sourceDecodedTotal": 143917,
+  "dataDecodedTotal": 510397,
+  "dataPins": {
+    "retained": {
+      "gitBlob": "56eca29b0cacbbfb490ca477eaa597439211d696",
+      "bytes": 205280,
+      "sha256": "baf551078c91df350acc807e89dbc641334725c8976fee33b81106213731c263"
+    },
+    "packet": {
+      "gitBlob": "3ae427536cdb2de7d72bde27047cfb2973c958e3",
+      "bytes": 152926,
+      "sha256": "263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1"
+    },
+    "additional": {
+      "gitBlob": "4d10ca447cd11da9a78801a406de9db1c8621ac8",
+      "bytes": 152191,
+      "sha256": "059d91ff44566a29512915bb4305905475a544d4bbda8a033424b8626bad062e"
+    }
+  },
+  "sourceOriginPeers": {
+    "consumer": {
+      "gitBlob": "ae4ebdf853bb82cd7aeae59df719d5b49bface6b",
+      "bytes": 17220,
+      "sha256": "1b5e16ea9b34a7355d53adec382c51ed61b3486b0231a3a4bc7553d0aa6e3405"
+    },
+    "custody": {
+      "gitBlob": "0fab5719fa43d728edd4a1144969c00065276837",
+      "bytes": 17829,
+      "sha256": "85e3744fe62947ea4ab73260c35e369e7dd9edbe05f316789db198fd4f15a13d"
+    },
+    "core": {
+      "gitBlob": "ceda16c75cb83fa2012dbd40eacf01003831a993",
+      "bytes": 13047,
+      "sha256": "7d6393c9d01ddff47be4e5fa81665d6bb1043b7b4b0d0ac818782fdc0880f099"
+    },
+    "producer": {
+      "gitBlob": "341fd1415590a6d8b6a19290ad85f7b2b4a25ea2",
+      "bytes": 25941,
+      "sha256": "0581308e7e5f51ff713fb329b52f148328f6bba2b2a07b907925ad403d6a76dd"
+    }
+  },
+  "retainedLocalProofDiagnostic": {
+    "scope": "Pure V8 proof assembly only; target template unchanged.",
+    "originalError": "reverse count current terminal schema",
+    "reason": "The new perform result already used the successor schema, so global replacement did not uniquely invert the tail-only change.",
+    "resolution": "One complete exact tail block substitutes only old tail/current tail; all nine complete forward/intermediate/reverse rules now exact.",
+    "pythonExecution": false,
+    "hostAction": false
+  },
+  "newDataLane": {
+    "decodedCap": 524288,
+    "armourCap": 704512,
+    "expectedDecodedBytes": 510397,
+    "expectedArmourBytes": 681154,
+    "scope": "Three whole already-received original capsules/packet; explicitly new bounded lane, not a source-limit exception or target-read budget."
+  },
+  "validation": {
+    "pythonParsing": false,
+    "pythonExecution": false,
+    "actualTargetIO": false,
+    "compilerOrMetadataReplay": false,
+    "actualResult": null
+  }
+}

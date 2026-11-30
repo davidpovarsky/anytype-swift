@@ -1,0 +1,246 @@
+{
+  "schema": "pinkha-w1-consumer-item7-readiness-map-v1",
+  "status": "SOURCE_COMPATIBILITY_MAPPED_RUNTIME_GATES_EXPLICIT",
+  "commit": "4fd6067478d80e1cc60465357e4a3265c1d0a665",
+  "scope": "Finite current-source consumer handoff; existing evidence reused at original scope; no app or engine edits.",
+  "consumerInterfaces": [
+    {
+      "id": "hanlin-heart",
+      "adoption": "CURRENT_CENTRAL_CALL_SITES_OBSERVED",
+      "sources": [
+        {
+          "path": "Anytype/Sources/Pinkha/AI/PinkhaHanlinChatPresentation.swift",
+          "gitBlob": "99ba54505e1935a2824ca1f43001587d89a201cf",
+          "url": "https://github.com/davidpovarsky/anytype-swift/blob/4fd6067478d80e1cc60465357e4a3265c1d0a665/Anytype/Sources/Pinkha/AI/PinkhaHanlinChatPresentation.swift"
+        },
+        {
+          "path": "Anytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift",
+          "gitBlob": "185bdd1cec0418464cdee1ec4959774fc72b3eb1",
+          "url": "https://github.com/davidpovarsky/anytype-swift/blob/4fd6067478d80e1cc60465357e4a3265c1d0a665/Anytype/Sources/Pinkha/AI/PinkhaHanlinNativeAccess.swift"
+        },
+        {
+          "path": "Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift",
+          "gitBlob": "cb77c90a4aeee72a8927cfe8d8d6e117734628a9",
+          "url": "https://github.com/davidpovarsky/anytype-swift/blob/4fd6067478d80e1cc60465357e4a3265c1d0a665/Anytype/Sources/Pinkha/AI/Write/PinkhaHanlinReadWriteHost.swift"
+        }
+      ],
+      "requiredContext": [
+        "engine",
+        "account",
+        "Space",
+        "generation",
+        "scene",
+        "object",
+        "selection",
+        "source revision"
+      ],
+      "authority": "Original mounted owner and current native account/member/document checks; explicit consent; one-way revocation.",
+      "runtimeAcceptance": "NOT_GRANTED_BY_SOURCE_MAP"
+    },
+    {
+      "id": "hanlin-any",
+      "adoption": "CURRENT_CENTRAL_CALL_SITES_OBSERVED",
+      "sources": [
+        {
+          "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaAnyHanlin/AnyHanlinHost.swift",
+          "gitBlob": "6cc9dbc0e3ce1b43d6b23b7261598243397c9aa5",
+          "url": "https://github.com/davidpovarsky/anytype-swift/blob/4fd6067478d80e1cc60465357e4a3265c1d0a665/Modules/PinkhaAnyHanlin/Sources/PinkhaAnyHanlin/AnyHanlinHost.swift"
+        },
+        {
+          "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaAnyHanlin/AnyHanlinScope.swift",
+          "gitBlob": "71d312ebdcc52e003067b536ed4163a63ea11a66",
+          "url": "https://github.com/davidpovarsky/anytype-swift/blob/4fd6067478d80e1cc60465357e4a3265c1d0a665/Modules/PinkhaAnyHanlin/Sources/PinkhaAnyHanlin/AnyHanlinScope.swift"
+        },
+        {
+          "path": "Modules/PinkhaAnyHanlin/Sources/PinkhaAnyHanlin/AnyHanlinNativeAccess.swift",
+          "gitBlob": "494f11ee7ad9092a7a78330879c075e145f97d03",
+          "url": "https://github.com/davidpovarsky/anytype-swift/blob/4fd6067478d80e1cc60465357e4a3265c1d0a665/Modules/PinkhaAnyHanlin/Sources/PinkhaAnyHanlin/AnyHanlinNativeAccess.swift"
+        }
+      ],
+      "authority": "Owned AnyApplicationSession, original mounted owner/native document services, original journal scope.",
+      "runtimeAcceptance": "NOT_GRANTED_BY_SOURCE_MAP"
+    },
+    {
+      "id": "miniapps-heart",
+      "adoption": "CURRENT_CENTRAL_CALL_SITES_OBSERVED",
+      "sources": [
+        {
+          "path": "Anytype/Sources/Pinkha/MiniApps/PinkhaMiniAppsCoordinator.swift",
+          "gitBlob": "21f34173f16d957f4584f76970fd95af3bef7f9a",
+          "url": "https://github.com/davidpovarsky/anytype-swift/blob/4fd6067478d80e1cc60465357e4a3265c1d0a665/Anytype/Sources/Pinkha/MiniApps/PinkhaMiniAppsCoordinator.swift"
+        },
+        {
+          "path": "Anytype/Sources/Pinkha/MiniApps/PinkhaMiniAppsContext.swift",
+          "gitBlob": "141ccdef7646d6c0f1ff61feefeabfc3609fb705",
+          "url": "https://github.com/davidpovarsky/anytype-swift/blob/4fd6067478d80e1cc60465357e4a3265c1d0a665/Anytype/Sources/Pinkha/MiniApps/PinkhaMiniAppsContext.swift"
+        },
+        {
+          "path": "Anytype/Sources/Pinkha/MiniApps/PinkhaMiniAppsResultApplier.swift",
+          "gitBlob": "0448032a760a88f372b6f42dd84a1bdc7bbf4b5c",
+          "url": "https://github.com/davidpovarsky/anytype-swift/blob/4fd6067478d80e1cc60465357e4a3265c1d0a665/Anytype/Sources/Pinkha/MiniApps/PinkhaMiniAppsResultApplier.swift"
+        }
+      ],
+      "authority": "URL selects a stored original request; account/Space/document/scene/permission and operation checks precede native application; ACK follows native completion/readback.",
+      "runtimeAcceptance": "CURRENT_MOUNTED_AND_PAIRED_GATES_SEPARATE"
+    },
+    {
+      "id": "miniapps-any",
+      "adoption": "CURRENT_CENTRAL_CALL_SITES_OBSERVED",
+      "sources": [
+        {
+          "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeMiniApps.swift",
+          "gitBlob": "a68acdf48c61a71f8bef855b686c2c3073b95dee",
+          "url": "https://github.com/davidpovarsky/anytype-swift/blob/4fd6067478d80e1cc60465357e4a3265c1d0a665/Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeMiniApps.swift"
+        },
+        {
+          "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyMiniAppsContext.swift",
+          "gitBlob": "db73c83a7e1a6a95f00e7db48cba865a9f89cda3",
+          "url": "https://github.com/davidpovarsky/anytype-swift/blob/4fd6067478d80e1cc60465357e4a3265c1d0a665/Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyMiniAppsContext.swift"
+        },
+        {
+          "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyMiniAppsResultApplier.swift",
+          "gitBlob": "c5f55cca1e9e36d2e13740f234cb5dc9f0b36809",
+          "url": "https://github.com/davidpovarsky/anytype-swift/blob/4fd6067478d80e1cc60465357e4a3265c1d0a665/Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyMiniAppsResultApplier.swift"
+        }
+      ],
+      "authority": "Original request, native session and mounted document owner; native prepared migration and durable plan/readback; separate from ordinary attachment creator.",
+      "runtimeAcceptance": "CURRENT_MOUNTED_AND_PAIRED_GATES_SEPARATE"
+    },
+    {
+      "id": "otzaria",
+      "adoption": "UNPROVEN_EXTERNAL_REPO_REF_ADAPTER_NOT_SUPPLIED",
+      "reusableContracts": [
+        {
+          "path": "Modules/PinkhaKit/Package.swift",
+          "gitBlob": "da8f7c453df4dbca5691589d53b8fa3a820a6038",
+          "url": "https://github.com/davidpovarsky/anytype-swift/blob/4fd6067478d80e1cc60465357e4a3265c1d0a665/Modules/PinkhaKit/Package.swift"
+        },
+        {
+          "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahAuthorizedOperationRead.swift",
+          "gitBlob": "c63665796d822b3eb0196e2572a500973fb3def8",
+          "url": "https://github.com/davidpovarsky/anytype-swift/blob/4fd6067478d80e1cc60465357e4a3265c1d0a665/Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahAuthorizedOperationRead.swift"
+        },
+        {
+          "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahSemanticAnchorAssociation.swift",
+          "gitBlob": "f85e966ca65a4142a0433201cc6bcf54f8c1fb32",
+          "url": "https://github.com/davidpovarsky/anytype-swift/blob/4fd6067478d80e1cc60465357e4a3265c1d0a665/Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahSemanticAnchorAssociation.swift"
+        },
+        {
+          "path": "Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaSemanticTextAnchor.swift",
+          "gitBlob": "494f878ad9901d8ea07874ec6727732521e7c27e",
+          "url": "https://github.com/davidpovarsky/anytype-swift/blob/4fd6067478d80e1cc60465357e4a3265c1d0a665/Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaSemanticTextAnchor.swift"
+        }
+      ],
+      "kitRevision": "6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de",
+      "needed": [
+        "external repository",
+        "exact commit/ref",
+        "actual adapter path",
+        "caller/ownership evidence"
+      ],
+      "operationalFixtureNamesDoNotProveSourceAdoption": true
+    }
+  ],
+  "commonContracts": {
+    "identity": "Keep original engine/account/Space/document/generation; preserve native identifiers without normalization; use actual adapter byte checks; no universal Swift String-equality claim.",
+    "lifetime": "Revoke admission before draining tracked work and replacing the native owner. Failed close does not activate the destination.",
+    "permissions": "Native member/target authority plus current consumer scope; UI/sync caches are not grants.",
+    "cancellation": "Sticky before admission and cooperative after admission; original native completion/receipt survives independent awaiter cancellation.",
+    "writes": "Persist original intent and genuine native ACK before publication; uncertain outcomes reconcile original scope and are not automatically retried.",
+    "files": "Separate ordinary attachment and MiniApps prepared-file contracts; local cache, native receipt, cloud durability and quota are separate.",
+    "history": "Original workspace/object/session/start-bound cursor; unavailable or incomplete history is not reconstructed from current content.",
+    "anchors": "Versioned native text marker; resolved/missing/ambiguous; unsupported metadata does not silently fall back.",
+    "structural": "Current client requires runtimeQualified and keyboardActivated true; native service bodies not re-reviewed here."
+  },
+  "evidence": [
+    {
+      "id": "swift8",
+      "kind": "ACTUAL_REUSED_EXACT_SOURCE",
+      "source": "evidence/swift8-root-qualification.json",
+      "gitBlob": "aa2dc697197d829a7acf62f330f9c18f1314ae6a",
+      "claim": "8 bounded original-helper controls passed on Oracle Swift6.4.3; exact current production/test pins.",
+      "excludes": [
+        "native RPC cancellation",
+        "Apple/App acceptance",
+        "exhaustive scheduling",
+        "qualified toolchain dependency closure"
+      ]
+    },
+    {
+      "id": "w3-native-products",
+      "kind": "ACTUAL_ORIGINAL_PRODUCT_QUALIFICATION",
+      "source": "https://github.com/davidpovarsky/anytype-swift/blob/4fd6067478d80e1cc60465357e4a3265c1d0a665/docs/pinkha-wave3/20261129-current-native-qualified/qualification-summary.json",
+      "gitBlob": "2930d85b52cbf9f9d7bf333c56c2ce6738afdf71",
+      "claim": "Exact 5133 source membership, two-arm ABI and whole products in the original W3 qualification.",
+      "excludes": [
+        "whole App acceptance",
+        "mounted Hanlin/MiniApps",
+        "native behavioral cohorts",
+        "cloud"
+      ]
+    },
+    {
+      "id": "hosted-request",
+      "kind": "CURRENT_SOURCE_BINDING",
+      "source": "https://github.com/davidpovarsky/anytype-swift/blob/4fd6067478d80e1cc60465357e4a3265c1d0a665/Tools/PinkhaHostedAcceptance/request.json",
+      "gitBlob": "73e4945f9a86ddc124d2b0fde60a4278482bce30",
+      "claim": "All29 module trees join central; SDK/Kit/native artifact origins bound.",
+      "appBuildAccepted": false,
+      "releaseAccepted": false
+    },
+    {
+      "id": "app-copy-fix",
+      "kind": "SOURCE_FIX_WITH_ORIGINAL_FAILURE",
+      "source": "https://github.com/davidpovarsky/anytype-swift/blob/4fd6067478d80e1cc60465357e4a3265c1d0a665/docs/pinkha-wave3/20261130-hanlin-copy-compiler-fix/root-source-review.json",
+      "claim": "Original App46346122871 failure preserved; minimal copy-action source fix reviewed.",
+      "actualNewCompilerPass": false
+    },
+    {
+      "id": "hanlin-five",
+      "kind": "ACTUAL_SOURCE_ADMISSION_ONLY",
+      "source": "https://github.com/davidpovarsky/anytype-swift/blob/4fd6067478d80e1cc60465357e4a3265c1d0a665/docs/pinkha-wave3/20261130-hanlin-fixture-five/actual-qualification.json",
+      "claim": "Five Python source regressions and AST checks.",
+      "excludes": [
+        "five Swift lifecycle methods",
+        "mounted native consumers"
+      ]
+    },
+    {
+      "id": "miniapps-current",
+      "kind": "SOURCE_PRESENT_EXECUTION_INACTIVE_PLAN",
+      "source": "https://github.com/davidpovarsky/anytype-swift/blob/4fd6067478d80e1cc60465357e4a3265c1d0a665/docs/pinkha-wave3/20261129-mounted-miniapps-current/validation-plan.ready-false.json",
+      "ready": false,
+      "claim": "Current mounted ownership source joined; exact product/runner/companion and actual run still required by the retained plan."
+    },
+    {
+      "id": "filesv2-quota",
+      "kind": "HISTORICAL_NUMERIC_OBSERVATION_CURRENT_UNKNOWN",
+      "source": "evidence/quota-capability-review.json",
+      "gitBlob": "cad70d9f9bd342a9ca02af24fc38c8742d25220e",
+      "lastActualUTC": "2026-11-28T17:49:48.30434928Z",
+      "storageLimitBytes": 0,
+      "storageUsageBytes": 21070,
+      "sharedSpacesLimit": 3,
+      "current": "UNKNOWN",
+      "observer": "Startup and Limits may write native store/queue/cache; no qualified strict read-only observer.",
+      "originalMinimumFreeBytes": {
+        "ROOT": 2281701376,
+        "DEV": 570425344
+      }
+    }
+  ],
+  "newEngineAdapterDefectEstablished": false,
+  "productionChangesRequiredByThisReview": false,
+  "missingExternalBindingIsNotAnEngineDefect": true,
+  "activity": {
+    "gitReads": true,
+    "gitDocumentationPublication": true,
+    "host": false,
+    "appEdits": false,
+    "engineEdits": false,
+    "tests": false,
+    "accounts": false,
+    "secrets": false,
+    "provider": false
+  }
+}

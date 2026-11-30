@@ -1,0 +1,100 @@
+{
+  "protocol": "pinkha-native64-queue-two-action-map-derivation-v1",
+  "status": "SOURCE_ONLY_NOT_MATERIALIZED_NOT_TESTED",
+  "actions": [
+    {
+      "action": "replace",
+      "scope": "production-and-qualification",
+      "targetPath": ".runtime-artifacts/sdk-source/internal/files/status/queue.go",
+      "mode": 384,
+      "before": {
+        "carrierPath": "before/queue.go",
+        "gitBlob": "d3709091d751d3d08f8a78dca74c47cb808ac77d",
+        "bytes": 15094,
+        "sha256": "eecc2056e398e2ce31ffa017ca377f5a88b5e34fd650bfc8c677d946f303ce8c"
+      },
+      "after": {
+        "carrierPath": "sources/queue.go",
+        "gitBlob": "bb51b481a41a4b4bf36443a804debb08686a3919",
+        "bytes": 16661,
+        "sha256": "1cd616f5a0b6b99c4ea1e39197a971787e69ff9cf73f25206a53405884a16378"
+      }
+    },
+    {
+      "action": "add",
+      "scope": "qualification-only",
+      "targetPath": ".runtime-artifacts/sdk-source/internal/files/status/queue_retry_generation_test.go",
+      "mode": 384,
+      "priorPathMustBeAbsent": true,
+      "after": {
+        "carrierPath": "sources/queue_retry_generation_test.go",
+        "gitBlob": "6f14e1470313235163e52293721b3b01290a0933",
+        "bytes": 8907,
+        "sha256": "78bf66cc15a8a60e399d3500bac9949a494010ea21024adf9b4d3eee9e40c257"
+      }
+    }
+  ],
+  "sourceCounts": {
+    "base": 1638,
+    "production": 1648,
+    "qualification": 1658,
+    "sdkProduction": 755,
+    "sdkQualification": 758,
+    "effectiveOverlay": 32,
+    "orderedOverlayActions": 33
+  },
+  "maps": {
+    "nativeProduction": {
+      "file": "native-production-source.json",
+      "bytes": 372320,
+      "sha256": "c948a53320f45cbfebb942c119256a92d323104bae0ec9578011b39953d1e8d6",
+      "files": 1648,
+      "base": {
+        "blob": "4387f42b1e4787bc7683c8cfc6e4892dac87ec30",
+        "bytes": 372320,
+        "sha256": "437ded56616ae2c342076aaad30e8bf56c0a6d5e2033a9146de1676985027c66"
+      },
+      "wholeInverse": true
+    },
+    "nativeQualification": {
+      "file": "native-qualification-source.json",
+      "bytes": 374737,
+      "sha256": "4a31ca1a1179347edb5eb45c2b2784b96312c1d44808ba117edbd0b0e32a628e",
+      "files": 1658,
+      "base": {
+        "blob": "19bc28422f3983224048cb6ed88187bb1aeda5a9",
+        "bytes": 374439,
+        "sha256": "0b581b558f1750e62aeb3eb5aa1370fcced7aff03d2613085406ca7a05db4d14"
+      },
+      "wholeInverse": true
+    },
+    "sdkProduction": {
+      "file": "sdk-production-source.json",
+      "bytes": 148000,
+      "sha256": "7cac078bba4b77c7cfff2403ca2f146b662e8c5644644ac68d6efd9bc3995ca9",
+      "files": 755,
+      "base": {
+        "blob": "77642a14d39cec2e797bb1fc16dbf0e76aab4bf6",
+        "bytes": 148000,
+        "sha256": "95f841431592083020a4ec0d3283f475e4cdb0b45dbe8c3b3ad44b24be75f096"
+      },
+      "wholeInverse": true
+    },
+    "sdkQualification": {
+      "file": "sdk-qualification-source.json",
+      "bytes": 148696,
+      "sha256": "434a3cff65edaeb48944ef5328621a131068f36be73326c825cccfbbed72a9ce",
+      "files": 758,
+      "base": {
+        "blob": "cd0baedf2d9094024ca06376c09830687100229b",
+        "bytes": 148458,
+        "sha256": "0f9600abbc7bc4ebab349e4e49704471f0f6f5bafc5cf34c2350dee4006fa5de"
+      },
+      "wholeInverse": true
+    }
+  },
+  "completeSDKProjections": true,
+  "sourceActionsOnly": 2,
+  "new64SelectionUnchanged": true,
+  "retainedQueue10NotSelectedAgain": true
+}

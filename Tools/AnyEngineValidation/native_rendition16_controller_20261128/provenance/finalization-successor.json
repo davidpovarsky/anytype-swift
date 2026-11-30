@@ -1,0 +1,144 @@
+{
+  "schema": "pinkha-c-native-rendition16-bounded-finalization-successor-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_NOT_INSTALLED_NOT_RUN",
+  "before": {
+    "file": "qualify_native_rendition16.py",
+    "bytes": 91635,
+    "sha256": "d4036bde7055d45e9556c265d088baceb893595dcae1297c357da8139d970568",
+    "mode": 384,
+    "gitBlob": "8d781adbdd5e41579ff9628e9196cd1e1195ed38"
+  },
+  "after": {
+    "file": "qualify_native_rendition16.py",
+    "gitBlob": "46d93ddd88f6aa722b7157a58d01995089f2aace",
+    "bytes": 97464,
+    "sha256": "7af7e01baef5b360239d6575e13d2515b32c59735b6b736b5b459c3dcde7ba71",
+    "mode": 384
+  },
+  "priorCompleteDonorInverse": {
+    "gitBlob": "0fd19e152a2dfc975785512d65517bfe8dd14683",
+    "bytes": 157707,
+    "sha256": "a96ccc4dd4e45a4f9d81e5598081391e5d230f0ba2bbf803f3c49f51b3fffffa"
+  },
+  "planUnchanged": {
+    "file": "QUALIFICATION_PLAN.json",
+    "bytes": 17853,
+    "sha256": "77e3a2c5c47d924e05baef6fee9269ca4f6f07be13185f783e648f3db5675ddd",
+    "mode": 384,
+    "gitBlob": "55a0f0df947b63fc9ed95198d5b100fe2328920d"
+  },
+  "selectionUnchanged": {
+    "path": "METHOD_SELECTION.json",
+    "gitBlob": "9641d369783b7a5189ba692c41e02f9dc6de16e7",
+    "bytes": 21609,
+    "sha256": "89470b880535d80cecbf637abd9e302ec053e17a864b1b88929b3ddbe284b867"
+  },
+  "findings": [
+    {
+      "scope": "directory-discovery",
+      "sourceReviewer": "E",
+      "before": "Three scandir paths built unbounded lists before entry/deadline checks.",
+      "after": "Each scandir loop checks the same existing source10000, allocation100000/8s, or fixture64 limit during discovery; source and fixture loops call the existing checkpoint before appending. Allocation counts observed entries even if they disappear before lstat, never relaxing the old bound."
+    },
+    {
+      "scope": "terminal-persistence",
+      "sourceReviewer": "E",
+      "before": "The final save could allocate after the final resource guard and still printPASS.",
+      "after": "The exact encoded<=8MiB receipt receives a pre-write budget of two block-rounded encoded sizes plus two actual filesystem allocation units, in addition to already-counted existing output. Original output/cache caps and root/development floors are checked beforewriting; after EXCL staging/replace/fsync and complete byte+JSON readback, a fresh bounded output/cache/floor/deadline audit is mandatory before normal success stdout. This is an observation/reservation calculation, not a filesystem quota or atomic host resource lease."
+    }
+  ],
+  "literalEdits": [
+    {
+      "name": "source-discovery-cap-and-deadline",
+      "before": "            with os.scandir(fd) as rows:\n                names = sorted(row.name for row in rows)\n        finally:\n            os.close(fd)\n        for name in names:\n            checkpoint()",
+      "after": "            with os.scandir(fd) as rows:\n                names = []\n                for row in rows:\n                    checkpoint()\n                    require(count+len(names) < 10000, 'bounded source discovery')\n                    names.append(row.name)\n                names.sort()\n        finally:\n            os.close(fd)\n        for name in names:\n            checkpoint()"
+    },
+    {
+      "name": "allocation-discovery-budget",
+      "before": "        try:\n            with os.scandir(fd) as rows:\n                names = [row.name for row in rows]\n        finally:\n            os.close(fd)\n        for name in [None]+names:",
+      "after": "        try:\n            count += 1\n            require(count <= 100000 and time.monotonic()-began <= 8, 'finite allocation census')\n            with os.scandir(fd) as rows:\n                names = []\n                for row in rows:\n                    count += 1\n                    require(count <= 100000 and time.monotonic()-began <= 8,\n                            'finite allocation discovery')\n                    names.append(row.name)\n        finally:\n            os.close(fd)\n        for name in [None]+names:"
+    },
+    {
+      "name": "allocation-processed-deadline-without-double-count",
+      "before": "            count += 1\n            require(count <= 100000 and time.monotonic()-began <= 8, 'finite allocation census')\n    return total",
+      "after": "            require(time.monotonic()-began <= 8, 'finite allocation census')\n    return total"
+    },
+    {
+      "name": "fixture-discovery-cap-and-deadline",
+      "before": "            with os.scandir(fd) as rows:\n                names = sorted(row.name for row in rows)\n        finally:\n            os.close(fd)\n        require(len(names) <= 64, 'finite immediate disposable test fixture directories')",
+      "after": "            with os.scandir(fd) as rows:\n                names = []\n                for row in rows:\n                    checkpoint()\n                    require(len(names) < 64, 'finite immediate disposable test fixture directories')\n                    names.append(row.name)\n                names.sort()\n        finally:\n            os.close(fd)\n        require(len(names) <= 64, 'finite immediate disposable test fixture directories')"
+    },
+    {
+      "name": "new-terminal-persistence-and-bounded-failure",
+      "before": "    def policy_input_identity(path):\n",
+      "after": "    def terminal_resources(reserve_bytes=0):\n        # This is a fresh observation, not a filesystem quota or atomic host-space lease.\n        # It deliberately leaves the receipt object unchanged after it is encoded.\n        require(owned_output and type(reserve_bytes) is int and 0 <= reserve_bytes <= OUTPUT_CAP,\n                'owned bounded terminal reservation')\n        require(time.monotonic() < (final_deadline if final_deadline is not None else began+MAIN_SECONDS),\n                'finite terminal persistence')\n        require(not (output/'abort').exists(), 'owned abort requested')\n        output_info = physical(output, True)\n        require(output_info.st_uid == os.geteuid() and stat.S_IMODE(output_info.st_mode) == 0o700,\n                'same private owned terminal namespace')\n        used = allocation(output, mutable=True)\n        require(used+reserve_bytes <= OUTPUT_CAP, 'terminal staging and replacement fit output cap')\n        resources = {'ownedOutputBytes': used, 'reservedAdditionalBytes': reserve_bytes,\n                     'ownedOutputCapBytes': OUTPUT_CAP}\n        if cache_before is not None:\n            require(cache_identity() == cache_anchor, 'same released cache during terminal persistence')\n            now_allocated = allocation(CACHE, mutable=True)\n            growth = max(0, now_allocated-cache_before)\n            require(growth <= CACHE_CAP, 'terminal shared-cache growth cap')\n            resources.update(cacheAllocationBytes=now_allocated, cacheGrowthBytes=growth,\n                             cacheGrowthCapBytes=CACHE_CAP)\n        free = {'root': shutil.disk_usage('/').free,\n                'development': shutil.disk_usage('/mnt/development').free}\n        require(free['root'] >= ROOT_FLOOR and free['development'] >= DEV_FLOOR+reserve_bytes,\n                'terminal unchanged root/development floors with receipt reservation')\n        require(time.monotonic() < (final_deadline if final_deadline is not None else began+MAIN_SECONDS),\n                'finite terminal resource observation')\n        require(not (output/'abort').exists(), 'owned abort requested')\n        resources['freeBytes'] = free\n        return resources\n\n    def persist_terminal(value):\n        nonlocal serial\n        require(owned_output, 'terminal persistence never writes unowned output')\n        raw = (json.dumps(value, sort_keys=True, indent=2)+'\\n').encode()\n        require(len(raw) <= 8*MIB, 'bounded terminal receipt content')\n        geometry = os.statvfs(output)\n        block = max(512, geometry.f_bsize, geometry.f_frsize)\n        require(type(block) is int and block > 0, 'actual output filesystem allocation unit')\n        rounded = ((len(raw)+block-1)//block)*block\n        # Existing receipt blocks are already counted. This extra conservative\n        # budget covers encoded staging/replacement plus two directory units.\n        reserve = 2*rounded+2*block\n        before_write = terminal_resources(reserve)\n        serial += 1\n        path = output/'result.json'\n        stage = path.with_name(path.name+'.pending-'+str(serial))\n        exclusive(stage, raw)\n        os.replace(stage, path)\n        sync_directory(output)\n        retained = frozen(path, 8*MIB)\n        require(retained == raw and json.loads(retained) == value,\n                'complete terminal receipt exact readback')\n        after_readback = terminal_resources()\n        return retained, {'beforeWrite': before_write, 'afterReadback': after_readback,\n                          'encodedReceiptBytes': len(raw), 'allocationUnitBytes': block,\n                          'reservationIsFilesystemQuota': False,\n                          'qualifiedAfterCompleteReadback': True}\n\n    def terminal_failure(error, phase):\n        # One small failure-retention attempt under the same budget/deadline.\n        # If that cannot fit or persist, stdout is the terminal failure record;\n        # any earlier RUNNING/PASS file and partial stage remain unqualified.\n        failure = {\n            'protocol': 'pinkha-c-native-rendition16-terminal-failure-v1',\n            'status': 'FAIL_NATIVE_RENDITION16_QUALIFICATION_PRESERVED',\n            'phase': phase, 'controllerSHA256': args.self_sha256,\n            'outputOwned': owned_output, 'output': str(output),\n            'retainedCandidateReceiptQualified': False,\n            'runtimeAcceptance': False,\n            'error': {'type': type(error).__name__, 'message': str(error)[:1024]},\n            'priorErrors': len(result['errors']),\n            'priorCompletionErrors': len(result['completionErrors']),\n            'allOwnedGroupsPositivelyAbsent': result.get('allOwnedGroupsPositivelyAbsent', False),\n            'ownedGroupsStarted': result.get('ownedGroupsStarted', 0)}\n        require(len(json.dumps(failure, sort_keys=True).encode()) <= 32768,\n                'bounded terminal failure summary')\n        summary = {'retention': 'STDOUT_TERMINAL_FAILURE', 'result': failure}\n        if owned_output:\n            try:\n                failure_raw, resource_check = persist_terminal(failure)\n                summary['failureReceipt'] = {'path': str(output/'result.json'), **identity(failure_raw)}\n                summary['failureReceiptResourceCheck'] = resource_check\n            except BaseException as secondary:\n                summary['failureRetentionError'] = {\n                    'type': type(secondary).__name__, 'message': str(secondary)[:1024]}\n        require(len(json.dumps(summary, sort_keys=True).encode()) <= 65536,\n                'bounded terminal failure output')\n        print(json.dumps(summary, sort_keys=True), flush=True)\n        return 1\n\n    def policy_input_identity(path):\n"
+    },
+    {
+      "name": "final-reserved-persistence-readback-resource-qualification",
+      "before": "        if owned_output:\n            try:\n                save()\n            except BaseException as error:\n                result['status'] = 'FAIL_NATIVE_RENDITION16_QUALIFICATION_PRESERVED'\n                result['completionErrors'].append({'scope': 'receipt-retention',\n                                                   'type': type(error).__name__, 'message': str(error)})\n                print(json.dumps({'retention': 'STDOUT_FAILURE_FALLBACK', 'result': result}, sort_keys=True), flush=True)\n                return 1\n        else:\n            result['status'] = 'FAIL_NATIVE_RENDITION16_QUALIFICATION_PRESERVED'\n            print(json.dumps({'retention': 'NO_OUTPUT_OWNERSHIP_STDOUT_ONLY', 'result': result}, sort_keys=True), flush=True)\n            return 1\n    try:\n        raw = frozen(output/'result.json', 8*MIB)\n        require(json.loads(raw) == result, 'final retained receipt exact readback')\n        print(json.dumps({'path': str(output/'result.json'), 'status': result['status'], **identity(raw),\n            'allOwnedGroupsPositivelyAbsent': result['allOwnedGroupsPositivelyAbsent'],\n            'newRunPassEvents': result.get('actualMethods'),\n            'C16Groups': result.get('C16Groups'),\n            'retainedQueueComponent': result.get('retainedQueueComponent'), 'errors': result['errors'],\n            'completionErrors': result['completionErrors']}, sort_keys=True), flush=True)\n        return 0 if result['status'].startswith('PASS_') else 1\n    except BaseException as error:\n        result['status'] = 'FAIL_NATIVE_RENDITION16_QUALIFICATION_PRESERVED'\n        result['completionErrors'].append({'scope': 'terminal-readback',\n                                           'type': type(error).__name__, 'message': str(error)})\n        print(json.dumps({'retention': 'TERMINAL_READBACK_STDOUT_FAILURE', 'result': result}, sort_keys=True), flush=True)\n        return 1\n",
+      "after": "        if not owned_output:\n            result['status'] = 'FAIL_NATIVE_RENDITION16_QUALIFICATION_PRESERVED'\n            return terminal_failure(RuntimeError('no output ownership'), 'before-output-ownership')\n    try:\n        result['seconds'] = time.monotonic()-began\n        raw, terminal_check = persist_terminal(result)\n        print(json.dumps({'path': str(output/'result.json'), 'status': result['status'], **identity(raw),\n            'allOwnedGroupsPositivelyAbsent': result['allOwnedGroupsPositivelyAbsent'],\n            'newRunPassEvents': result.get('actualMethods'),\n            'C16Groups': result.get('C16Groups'),\n            'retainedQueueComponent': result.get('retainedQueueComponent'), 'errors': result['errors'],\n            'completionErrors': result['completionErrors'],\n            'postPersistenceResourceCheck': terminal_check,\n            'receiptQualifiedAfterPostWriteResourceCheck': True}, sort_keys=True), flush=True)\n        return 0 if result['status'].startswith('PASS_') else 1\n    except BaseException as error:\n        result['status'] = 'FAIL_NATIVE_RENDITION16_QUALIFICATION_PRESERVED'\n        result['completionErrors'].append({'scope': 'terminal-persistence-readback-resources',\n                                           'type': type(error).__name__, 'message': str(error)})\n        return terminal_failure(error, 'terminal-persistence-readback-resources')\n"
+    }
+  ],
+  "wholeForwardAndInverseExact": true,
+  "unchangedLiteralChecks": {
+    "C16_CONTROLS =": true,
+    "OWNER_CONTROLS =": true,
+    "GROUPS =": true,
+    "SUBCASES =": true,
+    "ROOT_FLOOR,": true,
+    "OUTPUT_CAP,": true,
+    "MAIN_SECONDS,": true
+  },
+  "unchangedExecutionScope": {
+    "commands": 7,
+    "parents": 16,
+    "children": 101,
+    "events": 117,
+    "selectedNative64Methods": 0,
+    "replayedQueueMethods": 0,
+    "productionAndQualificationSourceChanges": 0,
+    "EPrerequisiteAndRootReleaseUnchanged": true,
+    "allOriginalNumericResourcesUnchanged": true
+  },
+  "terminalFailure": "One bounded small FAIL receipt attempt under the same resource/deadline rules; if persistence or space is unavailable, bounded stdout returns1 and explicitly marks any retained candidate/partial receipt unqualified. No partial evidence deletion, resource waiver, fallback PASS or infinite retry.",
+  "newReceiptQualification": "The terminal stdout includes the exact receipt identity and postPersistenceResourceCheck only after complete readback and resource success. A retainedPASS file without that normal successful terminal result is not accepted.",
+  "preservedHistory": {
+    "donorN64": {
+      "sourceCommit": "c5a05c8c92d3d41808d95f5c716df938c760339e",
+      "evidenceCommit": "6f05d004c4826b07c3ee4d5468526d01d89cad35",
+      "preparation": "/mnt/development/projects/evidence/pinkha-n-native64-queue-preparation-20261128-attempt2",
+      "main": {
+        "gitBlob": "be5dffe09558353c0cbdc8bf350d32d789d8686e",
+        "bytes": 53466,
+        "sha256": "886ce148ac5ad24267b234edca38cd4c8e3feb26e4eb0f51886b2ff6750e5f76"
+      },
+      "plan": {
+        "gitBlob": "97286f164f47179f1471d063494bdd10b34e91c3",
+        "bytes": 18276,
+        "sha256": "257c8fe3959d01cccab845f3f9e0c708bf9b1535b64df1b8757c84b7d2513627"
+      },
+      "selectionUnchangedButNotExecuted": true
+    },
+    "earlierC16SourceUnchanged": true,
+    "assemblyDiagnostic": {
+      "status": "STOPPED_BEFORE_SOURCE_STORAGE_OR_PUBLICATION",
+      "reason": "Pure JS assembly guard detected double-escaped newline in the new encoded-receipt expression. No Python parse/host/runtime effect; corrected source uses literal String.raw.",
+      "priorTarget": {
+        "file": "qualify_native_rendition16.py",
+        "bytes": 91635,
+        "sha256": "d4036bde7055d45e9556c265d088baceb893595dcae1297c357da8139d970568",
+        "mode": 384,
+        "gitBlob": "8d781adbdd5e41579ff9628e9196cd1e1195ed38"
+      }
+    }
+  },
+  "actions": {
+    "GitPublicSourceOnly": true,
+    "Oracle": false,
+    "PythonParse": false,
+    "SourceInstall": false,
+    "Compiler": false,
+    "Native": false,
+    "TestExecution": false
+  }
+}

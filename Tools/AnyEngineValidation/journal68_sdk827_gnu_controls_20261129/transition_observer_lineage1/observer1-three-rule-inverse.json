@@ -1,0 +1,64 @@
+{
+  "schema": "pinkha-gnu4-transition-observer-finite-closure-inverse-v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "predecessor": {
+    "gitBlob": "a5dca134990b76f69068635b750804f8c205f98f",
+    "bytes": 71061,
+    "sha256": "986ab27c73ea165d2f5695ad339e958ea5d117f54be2bd27778e7b48ebeef539"
+  },
+  "successor": {
+    "gitBlob": "18e5f8b1408128428875826cd7c9f9044cf9e94b",
+    "bytes": 72111,
+    "sha256": "4b880defd6f3027418ed99d3ced0a01d93f57e8dca0095acfaa22043017bf6c2"
+  },
+  "packetUnchanged": {
+    "gitBlob": "add3a4a985b54e5e3b59c7cb9ea86cda8343cc31",
+    "bytes": 37605,
+    "sha256": "86d2bfbe69d02d3f5fa694a5701d7970ee87769b01d01c561a0d10152e71109b"
+  },
+  "rules": [
+    {
+      "label": "atomic alarm-masked descriptor acquisition and ownership registration",
+      "before": "def own_open(path, flags, parent=None):\n    global PEAK_OWNED_FDS\n    tick()\n    need(len(FDS) < 28, \"owned descriptors leave the standard descriptors within32\")\n    fd = os.open(path, flags) if parent is None else os.open(path, flags, dir_fd=parent)\n    FDS.append(fd)\n    PEAK_OWNED_FDS = max(PEAK_OWNED_FDS, len(FDS))\n    return fd\n",
+      "after": "def own_open(path, flags, parent=None):\n    global PEAK_OWNED_FDS\n    tick()\n    need(len(FDS) < 28, \"owned descriptors leave the standard descriptors within32\")\n    previous = signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGALRM})\n    try:\n        fd = os.open(path, flags) if parent is None else os.open(path, flags, dir_fd=parent)\n        FDS.append(fd)\n        PEAK_OWNED_FDS = max(PEAK_OWNED_FDS, len(FDS))\n        return fd\n    finally:\n        # The absolute timer is never paused; a pending alarm sees the FD ledger.\n        signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n",
+      "occurrences": 1
+    },
+    {
+      "label": "atomic alarm-masked descriptor close and ownership removal",
+      "before": "def close_one(fd):\n    if fd in FDS:\n        os.close(fd)\n        FDS.remove(fd)\n",
+      "after": "def close_one(fd):\n    previous = signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGALRM})\n    try:\n        if fd in FDS:\n            os.close(fd)\n            FDS.remove(fd)\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK, previous)\n",
+      "occurrences": 1
+    },
+    {
+      "label": "bounded failure reporting does not repeat a failed RSS or operation gate",
+      "before": "raw = canonical(OUT) + b\"\\n\"\nneed(len(raw) <= 98304, \"complete original result below96KiB wire; never partial PASS\")\ntick()\nsys.stdout.buffer.write(raw)\nsys.stdout.buffer.flush()\ntick()\nsignal.setitimer(signal.ITIMER_REAL, 0)\nraise SystemExit(0 if OUT[\"status\"] ==\n                 \"FIXED_CURRENT_TRANSITION_OBSERVED_NOT_REUSE_OR_RUNTIME_ACCEPTANCE\" else 1)\n",
+      "after": "raw = canonical(OUT) + b\"\\n\"\nneed(len(raw) <= 98304, \"complete original result below96KiB wire; never partial PASS\")\nsuccess = OUT[\"status\"] == \"FIXED_CURRENT_TRANSITION_OBSERVED_NOT_REUSE_OR_RUNTIME_ACCEPTANCE\"\nif success:\n    try:\n        tick()\n    except BaseException as error:\n        success = False\n        OUT[\"status\"] = \"FAIL\"\n        OUT[\"error\"] = {\"type\": type(error).__name__, \"message\": str(error)[:1500]}\n        raw = canonical(OUT) + b\"\\n\"\n        need(len(raw) <= 98304, \"complete bounded failure result\")\nif not success:\n    # Reporting a caught RSS/operation refusal is not another admission attempt.\n    # All hard limits and the original absolute alarm still apply; no extension.\n    if time.monotonic() >= DEADLINE:\n        raise SystemExit(1)\nsys.stdout.buffer.write(raw)\nsys.stdout.buffer.flush()\nif success:\n    tick()\nelif time.monotonic() >= DEADLINE:\n    raise SystemExit(1)\nsignal.setitimer(signal.ITIMER_REAL, 0)\nraise SystemExit(0 if success else 1)\n",
+      "occurrences": 1
+    }
+  ],
+  "ruleCount": 3,
+  "totalOccurrences": 3,
+  "wholeForwardAndInverseExact": true,
+  "otherSourceBytesExact": true,
+  "preserveAbsoluteTimerAndHardLimits": true,
+  "noDataScopeOrThresholdChange": true,
+  "noHostParseImportOrExecution": true,
+  "selfReviewCheckpoint": {
+    "source": {
+      "gitBlob": "f1567c8bb206b8ae5cbf1bccdfc1e6541d70a21f",
+      "bytes": 72020,
+      "sha256": "e6aa7aa07cc56d03c906c41df20867e82549e5f97e65ad372e44d6daab81527c"
+    },
+    "proof": {
+      "gitBlob": "3c4de3cb72e6306c9c3479ed0b90b68267f3b8af",
+      "bytes": 4405,
+      "sha256": "14643ced77127ad6f49a51b1345bbca49ff269fe6abd5eede2412d162690f0ac"
+    },
+    "reason": "The final reporting block also catches the success-path pre-write tick after full encoding, eliminating a second uncaught pre-write resource-refusal route. The intermediate was never dispatched or sent as the final successor."
+  },
+  "limitations": [
+    "SIGALRM remains armed while briefly blocked for descriptor ownership bookkeeping; pending delivery sees a complete owned-FD ledger.",
+    "Failure emission does not repeat a caught RSS/operation gate. It remains within the original hard limits and20-second deadline.",
+    "A post-flush PASS-path failure makes the original process exit nonzero and cannot qualify stdout alone."
+  ]
+}

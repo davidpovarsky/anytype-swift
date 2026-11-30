@@ -1,0 +1,125 @@
+{
+  "schema": "pinkha-any904-primary-derived-audit-reader-root-peer-v1",
+  "status": "SOURCE_CLEAR_FOR_EXACT_ONE_AUDIT_CAPTURE",
+  "source": {
+    "gitBlob": "d07f575327711787ecf2fa7f7fbc86e6581d05bc",
+    "bytes": 10516,
+    "sha256": "bbb34891fd26116b55896de9b5a4881fb8952ddc4c39435aa3faa6b37273f255"
+  },
+  "predecessor": {
+    "gitBlob": "1d1634b5ae8460275fcb538e292e36879cc07af4",
+    "bytes": 10922,
+    "sha256": "34668bcc9fb2c5c40ecfe4773353365070fa4c32953ef7b9c3f24f34b14c4144"
+  },
+  "inverse": {
+    "git": "12af63d3b1fc88d5bff2c35a352b2830378a30fe",
+    "bytes": 5815,
+    "sha256": "7a4e36da37ebc7ddacd60114d58af85ac88694ad35222883deb2b776b9c0e415"
+  },
+  "inheritedWholeLifecyclePeer": {
+    "git": "841e66add1c354c21dbd2ab0738832e97d983a66",
+    "scope": "Strict capture lifecycle previously reviewed; only three exact data/schema substitutions, all other bytes unchanged."
+  },
+  "mechanical": {
+    "rules": [
+      {
+        "id": "one-primary-derived-audit-specification",
+        "offset": 114,
+        "occurrences": 1,
+        "afterSHA256": "e18f9e9120140c265497ceca84f7d4b00862d9149267801ad2f6391272171f45"
+      },
+      {
+        "id": "exact-audit-specification-digest",
+        "offset": 345,
+        "occurrences": 1,
+        "afterSHA256": "9c46fddd7a4554b52914516404a861d6b53c54ba8e241bde967e591b2217fa6f"
+      },
+      {
+        "id": "audit-only-outer-schema",
+        "offset": 8332,
+        "occurrences": 1,
+        "afterSHA256": "bbb34891fd26116b55896de9b5a4881fb8952ddc4c39435aa3faa6b37273f255"
+      }
+    ],
+    "wholeForward": true,
+    "wholeReverse": true,
+    "allOtherBytesExact": true
+  },
+  "primary": {
+    "git": "3ae362877cb95f1ba19322ea5936610939625afa",
+    "bytes": 145446,
+    "sha256": "12b29386abdf079cae022a2bd4add88faecee3eaecf3079344cc5d0231e066ba",
+    "path": "/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/result.json",
+    "fullMetadata11": [
+      "2049",
+      "2916127",
+      "33152",
+      "0",
+      "0",
+      "1",
+      "145446",
+      "288",
+      "1795992815369959567",
+      "1795992815369959567",
+      "1795992815369959567"
+    ]
+  },
+  "exactAudit": {
+    "bytes": 1618725,
+    "identity": [
+      2049,
+      2914893,
+      33152,
+      0,
+      0,
+      1,
+      1618725,
+      "1795992800531872663",
+      "1795992800531872663",
+      "1795992800531872663"
+    ],
+    "path": "/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1/source-inputs-before.json",
+    "sha256": "9e358f223535eb85e3aafe8d2de3df8c7160dcfe2bb080831440bd6fde22c88e"
+  },
+  "producerIdentityInterpretation": "identity10; unsafe integer timestamps parsed lexically as exact decimal strings; original bytes untouched",
+  "outputOwner": [
+    "2049",
+    "2910983",
+    "16832",
+    "0",
+    "0"
+  ],
+  "unchangedCaps": {
+    "sourceFileBytes": 3145728,
+    "sumPayloadBytes": 4194304,
+    "readRequestedBytes": 4194432,
+    "readCalls": 128,
+    "descriptorSlots": 32,
+    "AS": 67108864,
+    "CPU": [
+      4,
+      5
+    ],
+    "deadlineSeconds": 10,
+    "outerSeconds": 15,
+    "rawEnvelopeBytes": 8388608,
+    "gzipEnvelopeBytes": 4194304,
+    "chunkBytes": 32768,
+    "stdoutBytes": 65536
+  },
+  "futureQualification": [
+    "Exact successful original provider/stdout for each frame",
+    "Canonical chunk base64 and SHA; contiguous full gzip with exact CRC/EOF/ISIZE and SHA",
+    "Strict entire before/open/after/named full11, joined to original producer10 without blocks invention or timestamp waiver",
+    "Exact authoritative audit body bytes/SHA/Git and output owner"
+  ],
+  "hostActions": 0,
+  "testEvents": 0,
+  "queryReplay": 0,
+  "priorDraft": {
+    "git": "9ab1b45b9eaf49a0bf6ac91d2124c43dad55f377",
+    "bytes": 3637,
+    "sha256": "0b090412e038dc2de75451cb6dc38a7c36ab47e535d534abed07adf2ccf32738",
+    "correction": "The documentary prospective read-request ceiling is 4194432, as literally enforced by unchanged reader line105. Initial peer draft transcribed4194320; no source or runtime gate was changed and no audit capture had occurred."
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "journalPacket": {
+    "gitBlob": "3ae427536cdb2de7d72bde27047cfb2973c958e3",
+    "bytes": 152926,
+    "sha256": "263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1"
+  },
+  "sharedPackages": [
+    "net",
+    "runtime/cgo"
+  ],
+  "additionalPackages": [
+    "os/user"
+  ],
+  "allThreeWholeDescriptionsEqualBetweenSDKAndANY": true,
+  "sharedSourceCount": 23,
+  "sharedSourceBytes": 44029,
+  "extraCgoSourcePaths": [
+    "/mnt/development/toolchains/go1.27.4/go/src/os/user/cgo_lookup_cgo.go",
+    "/mnt/development/toolchains/go1.27.4/go/src/os/user/getgrouplist_unix.go"
+  ],
+  "knownExtraBytePins": [
+    {
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/os/user/cgo_lookup_cgo.go",
+      "metadataField": "CgoFiles",
+      "gitBlob": "4f78dcad23dbd9ff547a1e759a34c771e8a1b59b",
+      "bytes": 3526,
+      "sha256": "9ed2800b5271dcaa260b4d335dc0b65c45c3ac7a3dc359ce69126f660a19035f",
+      "bodyWitness": {
+        "qualification": {
+          "gitBlob": "907f3efadbe88ae7e38bcc081642d959ad4bfa1f",
+          "bytes": 3757,
+          "sha256": "f6454f047ea0abe7c8b6e7bc507f62187947dd2dd21b0bd97228319b07ffd852"
+        },
+        "originalPath": "/mnt/development/toolchains/go1.27.4/go/src/os/user/cgo_lookup_cgo.go",
+        "originalFullMetadata11": [
+          "2064",
+          "4729586",
+          "33188",
+          "1001",
+          "1002",
+          "1",
+          "3526",
+          "8",
+          "1795915070726389306",
+          "1793651780000000000",
+          "1795390907741457233"
+        ]
+      },
+      "authority": "RETAINED_ORIGINAL_OSUSER_SOURCE_READ_NOT_CURRENT_NATIVE56_BYTE_ADMISSION"
+    },
+    {
+      "path": "/mnt/development/toolchains/go1.27.4/go/src/os/user/getgrouplist_unix.go",
+      "metadataField": "CgoFiles",
+      "gitBlob": "9b033b89815e31f9226a6715b6a75efbcd7c175f",
+      "bytes": 601,
+      "sha256": "c3270991ecea12944ee46ce9633f7df85b7181dcd1e0bf1a7f2213c877e8f674",
+      "bodyWitness": {
+        "qualification": {
+          "gitBlob": "907f3efadbe88ae7e38bcc081642d959ad4bfa1f",
+          "bytes": 3757,
+          "sha256": "f6454f047ea0abe7c8b6e7bc507f62187947dd2dd21b0bd97228319b07ffd852"
+        },
+        "originalPath": "/mnt/development/toolchains/go1.27.4/go/src/os/user/getgrouplist_unix.go",
+        "originalFullMetadata11": [
+          "2064",
+          "4729592",
+          "33188",
+          "1001",
+          "1002",
+          "1",
+          "601",
+          "8",
+          "1795915070732389343",
+          "1793651780000000000",
+          "1795390907742501560"
+        ]
+      },
+      "authority": "RETAINED_ORIGINAL_OSUSER_SOURCE_READ_NOT_CURRENT_NATIVE56_BYTE_ADMISSION"
+    }
+  ],
+  "contexts": {
+    "SDK": {
+      "perCommand": [
+        {
+          "target": "github.com/anyproto/any-sync-sdk/internal/object",
+          "cgoPackageIds": [
+            "net",
+            "os/user",
+            "runtime/cgo"
+          ]
+        },
+        {
+          "target": "github.com/anyproto/any-sync-sdk/internal/crdt",
+          "cgoPackageIds": [
+            "net",
+            "runtime/cgo"
+          ]
+        }
+      ],
+      "allGNUInputs": 25,
+      "missingOriginalBytePins": 0,
+      "plainGoAssemblerInputs": [
+        "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/asm_arm64.s"
+      ]
+    },
+    "ANY": {
+      "perCommand": [
+        {
+          "target": "github.com/anyproto/any/internal/editor",
+          "cgoPackageIds": [
+            "net",
+            "runtime/cgo"
+          ]
+        },
+        {
+          "target": "github.com/anyproto/any/internal/pinkha/migrationnative",
+          "cgoPackageIds": [
+            "net",
+            "os/user",
+            "runtime/cgo"
+          ]
+        }
+      ],
+      "allGNUInputs": 25,
+      "missingOriginalBytePins": 0,
+      "plainGoAssemblerInputs": [
+        "/mnt/development/toolchains/go1.27.4/go/src/runtime/cgo/asm_arm64.s"
+      ]
+    }
+  },
+  "reusePolicy": "After the current shared GNU observation succeeds and its original job, whole artifacts and current input identities are qualified by the explicit current portable consumer, reuse its shared tool/input closure. Do not replay already-retained shared observations. The two os/user source/current-byte/preamble/header/generated-input obligations remain a separate delta; no metadata replay is needed.",
+  "compilerOrGNUAdmission": false
+}

@@ -1,0 +1,118 @@
+{
+  "childCount": 8,
+  "children": [
+    "TestStructuralHistoryDecodeBoundUsesActualNativeCodec/plain",
+    "TestStructuralHistoryDecodeBoundUsesActualNativeCodec/compressed",
+    "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/oversized-decoded",
+    "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/malformed-s2-header",
+    "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/truncated-outer-header",
+    "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/outer-length-mismatch",
+    "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/outer-trailing-byte",
+    "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/encoded-size-over-cap"
+  ],
+  "eventCount": 22,
+  "excludedReducer15": {
+    "parents": [
+      "TestNativeEnvelopeAndBirthVector",
+      "TestAtomicGuardFailurePublishesNoPartialEffect",
+      "TestConcurrentEditVetoIsDeliveryInvariant",
+      "TestConcurrentStructuralConflictAndDisjointCommute",
+      "TestRejectedBirthCannotBeEdited",
+      "TestInverseRedoKeepsMarkerAndUsesFreshNativeIDs",
+      "TestInversePreservesUnrelatedFieldAndRefusesChangedField",
+      "TestPermanentDeleteConcurrentAndCausalRules",
+      "TestLegacyEpochConflictsNeverMutateProjection",
+      "TestMissingAncestryPendingAndParentRecovery",
+      "TestImmutableCIDAndPeerLocalVersionIndependence",
+      "TestForeignMarkerAndIncompleteMoveRefuse",
+      "TestBoundsAndCheckpointRefuseWithoutTruncation",
+      "TestCanonicalPayloadAndOwnedInverseBytes",
+      "TestCycleAndCausalWriterWitnessRefuse"
+    ],
+    "role": "Compile helper definitions only; no old selector, benchmark or example is scheduled",
+    "source": "internal/structural/reduce_test.go"
+  },
+  "groups": [
+    {
+      "childCount": 0,
+      "children": [],
+      "eventCount": 6,
+      "package": "github.com/anyproto/any-sync-sdk/internal/crdt",
+      "parentCount": 6,
+      "parents": [
+        "TestStructuralProjectionAtomicCellsAndColdRead",
+        "TestStructuralProjectionWriteFailureRollsBackWholeBatch",
+        "TestStructuralProjectionCASAndLostACK",
+        "TestStructuralProjectionClosedInputAndCorruptionRefusal",
+        "TestStructuralProjectionLeavesOrdinaryTombstonesUntouched",
+        "TestStructuralProjectionInputLimitAndOwnedCanonicalIDs"
+      ],
+      "runRegexp": "^(TestStructuralProjectionAtomicCellsAndColdRead|TestStructuralProjectionWriteFailureRollsBackWholeBatch|TestStructuralProjectionCASAndLostACK|TestStructuralProjectionClosedInputAndCorruptionRefusal|TestStructuralProjectionLeavesOrdinaryTombstonesUntouched|TestStructuralProjectionInputLimitAndOwnedCanonicalIDs)$",
+      "source": "internal/crdt/structural_projection_test.go"
+    },
+    {
+      "childCount": 0,
+      "children": [],
+      "eventCount": 6,
+      "package": "github.com/anyproto/any-sync-sdk/internal/structural",
+      "parentCount": 6,
+      "parents": [
+        "TestNativeCausalWindowKeepsForeignParentIdentity",
+        "TestNativeCausalWindowRejectsIncompleteOrForgedJoins",
+        "TestNativeCausalWindowConcurrentEditorBehindForeignNode",
+        "TestNativeCausalWindowPermanentDeleteBehindForeignNode",
+        "TestNativeCausalWindowCannotInventActivationAncestry",
+        "TestNativeCausalWindowTransactionInputClosureAndBounds"
+      ],
+      "runRegexp": "^(TestNativeCausalWindowKeepsForeignParentIdentity|TestNativeCausalWindowRejectsIncompleteOrForgedJoins|TestNativeCausalWindowConcurrentEditorBehindForeignNode|TestNativeCausalWindowPermanentDeleteBehindForeignNode|TestNativeCausalWindowCannotInventActivationAncestry|TestNativeCausalWindowTransactionInputClosureAndBounds)$",
+      "source": "internal/structural/native_window_test.go"
+    },
+    {
+      "childCount": 8,
+      "children": [
+        "TestStructuralHistoryDecodeBoundUsesActualNativeCodec/plain",
+        "TestStructuralHistoryDecodeBoundUsesActualNativeCodec/compressed",
+        "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/oversized-decoded",
+        "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/malformed-s2-header",
+        "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/truncated-outer-header",
+        "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/outer-length-mismatch",
+        "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/outer-trailing-byte",
+        "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec/encoded-size-over-cap"
+      ],
+      "eventCount": 10,
+      "package": "github.com/anyproto/any-sync-sdk/internal/object",
+      "parentCount": 2,
+      "parents": [
+        "TestStructuralHistoryDecodeBoundUsesActualNativeCodec",
+        "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec"
+      ],
+      "runRegexp": "^(TestStructuralHistoryDecodeBoundUsesActualNativeCodec|TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec)$",
+      "source": "internal/object/structural_payload_bound_test.go"
+    }
+  ],
+  "legacySeed6Included": false,
+  "mandatoryNoSkip": true,
+  "methodsRun": 0,
+  "nativeActivationClaim": false,
+  "oldTestsSelected": 0,
+  "parentCount": 14,
+  "parents": [
+    "TestStructuralProjectionAtomicCellsAndColdRead",
+    "TestStructuralProjectionWriteFailureRollsBackWholeBatch",
+    "TestStructuralProjectionCASAndLostACK",
+    "TestStructuralProjectionClosedInputAndCorruptionRefusal",
+    "TestStructuralProjectionLeavesOrdinaryTombstonesUntouched",
+    "TestStructuralProjectionInputLimitAndOwnedCanonicalIDs",
+    "TestNativeCausalWindowKeepsForeignParentIdentity",
+    "TestNativeCausalWindowRejectsIncompleteOrForgedJoins",
+    "TestNativeCausalWindowConcurrentEditorBehindForeignNode",
+    "TestNativeCausalWindowPermanentDeleteBehindForeignNode",
+    "TestNativeCausalWindowCannotInventActivationAncestry",
+    "TestNativeCausalWindowTransactionInputClosureAndBounds",
+    "TestStructuralHistoryDecodeBoundUsesActualNativeCodec",
+    "TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec"
+  ],
+  "regexp": "^(TestStructuralProjectionAtomicCellsAndColdRead|TestStructuralProjectionWriteFailureRollsBackWholeBatch|TestStructuralProjectionCASAndLostACK|TestStructuralProjectionClosedInputAndCorruptionRefusal|TestStructuralProjectionLeavesOrdinaryTombstonesUntouched|TestStructuralProjectionInputLimitAndOwnedCanonicalIDs|TestNativeCausalWindowKeepsForeignParentIdentity|TestNativeCausalWindowRejectsIncompleteOrForgedJoins|TestNativeCausalWindowConcurrentEditorBehindForeignNode|TestNativeCausalWindowPermanentDeleteBehindForeignNode|TestNativeCausalWindowCannotInventActivationAncestry|TestNativeCausalWindowTransactionInputClosureAndBounds|TestStructuralHistoryDecodeBoundUsesActualNativeCodec|TestStructuralHistoryDecodeBoundRefusesHostileHeadersBeforeCodec)$",
+  "schema": "pinkha-structural-integration22-selection-v1",
+  "status": "SOURCE_ONLY_ALL_SELECTED_NOT_RUN"
+}

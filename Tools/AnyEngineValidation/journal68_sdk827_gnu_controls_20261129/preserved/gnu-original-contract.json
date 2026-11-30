@@ -1,0 +1,614 @@
+{
+  "schema": "pinkha-journal68-gnu-complete-owner-contract-v1",
+  "status": "COMPLETE_SOURCE_ONLY_UNPARSED_UNRUN_PENDING_CONTROLLER_PEERS",
+  "repository": "davidpovarsky/anytype-swift",
+  "author": "C /root/migration",
+  "objective": "Observe the actual configured GNU13 AArch64 tool, target-bound startup loader resolution and exact source-derived net/runtime-cgo dependencies before a separately admitted journal68 component. This does not run Go, compile C objects, invoke assembler/linker application entries, or run tests.",
+  "source": {
+    "owner": {
+      "gitBlob": "0159df59e62b73bab92a6129b924887ae5dd8335",
+      "bytes": 53364,
+      "sha256": "47c79ca6962241a0cf7c88341cce27e2d2f62533b726ff72edf44bb3cec23b29"
+    },
+    "supervisor": {
+      "gitBlob": "ff6af15410c20db2eb218c423b2743a413f356c1",
+      "bytes": 83067,
+      "sha256": "3c5f21ea8f6a633b4af1f69b7f942040a6a4b6604e37e86e2465911f1b0ac1d2"
+    },
+    "samePIDEntry": {
+      "gitBlob": "533d80c7ffc1a3f24185514733a43e81b6f04dc6",
+      "bytes": 4606,
+      "sha256": "f86165a25c7e521fe4742a53a29b3fe24fbd5132ae901e337f74a8a13dcc1f21"
+    },
+    "finiteInputs": {
+      "gitBlob": "5abcdf7471f3e4730ff3655c40985f7a0a05e61e",
+      "bytes": 34772,
+      "sha256": "14825ad338802500a19c477b387f3fa3886e62a5565912e60c51a38e5b2f857e"
+    },
+    "exactPacket": {
+      "bytes": 152926,
+      "sha256": "263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1",
+      "gitBlob": "3ae427536cdb2de7d72bde27047cfb2973c958e3"
+    },
+    "currentProposal": {
+      "gitBlob": "46a35cff834f1234d4ca2e75661aeda0de1ec2ee",
+      "bytes": 23583,
+      "sha256": "aef801dd4a4642fa6c0be0b90770f4dc153de1ea308ee1b37861d7b5143eabea"
+    },
+    "proposalInverse": {
+      "gitBlob": "88e49a9b248f36176359c50ce6f57f9d47b32269",
+      "bytes": 1413,
+      "sha256": "13ae477da579a09f8ce5009b5fc7180e16456ac9001dacaada35d5de5608cb3e"
+    },
+    "completeSourceMapAndPrefixInverse": {
+      "gitBlob": "ce237484f38c309cbd11bfae5e0a85e1a7ce3789",
+      "bytes": 74696,
+      "sha256": "c7f01bab1e85bf03ddeb99039e4922a988f2583d1a035ca955c922fefb256a20"
+    }
+  },
+  "reused": {
+    "inputParserPeer": {
+      "gitBlob": "4cbe67f164e91ef2a3f0072f466e03186b18a91f",
+      "bytes": 11424,
+      "sha256": "f78149a0525b603b44c2c17169cd0288448991dc9e43d997c89895ed8babf496"
+    },
+    "correctedNamespaceDonor": {
+      "gitBlob": "3e688f8e43fa9830e61ae3b13376940704298a39",
+      "bytes": 46624,
+      "sha256": "224f5001d5acf3315e9beb4f70c3037a4b5ccf96fe1ad8411de271dd02f17a67"
+    },
+    "namespaceDonorPeer": {
+      "gitBlob": "31f5fc4955ed42c792bb3cbeabe7e40e0950f077",
+      "bytes": 10055,
+      "sha256": "4038a5fc3f5881b822b99b9990bd7bf9640f085f20eb8b3bbdb9fb8f0989bf6b"
+    },
+    "exactCopiedSupervisorFunctions": 31,
+    "exactCopiedSupervisorClasses": 4,
+    "wholeF9": {
+      "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+      "bytes": 9527,
+      "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+    },
+    "wholeF9EmbeddedWithoutChanges": true,
+    "fixedGCCActions": 48,
+    "maximumTargetBoundLoaderActions": 5,
+    "genuinePublicSources": 23,
+    "genuineSourceBytes": 44029,
+    "fixedStdinBytes": 49818,
+    "current827Membership": {
+      "gitBlob": "1f3939d962a00f64834708d31f9badf84c5bb2e7",
+      "bytes": 49257,
+      "sha256": "ccd866c3128e8d0276248620d833c5ab71c779d8c7e628374ce030350a4df483"
+    },
+    "current827PacketProjectionJoin": {
+      "gitBlob": "c1aa4a14d666aea94b1cb6119f7131d749e616f1",
+      "bytes": 4090,
+      "sha256": "0ab60ffcfa37943de929f6ee34a598cc5c9fc75285b7270f031cfed802efe7da"
+    },
+    "current827ProjectionFieldsPerPackage": 13,
+    "originalPublicSourceQualification": {
+      "gitBlob": "8c625d83ce7979905492c4611e23e94b0c95c521",
+      "bytes": 3742,
+      "sha256": "6e4529cb1ced40201b8784122fec92d0fd470556dec30f5c1fb8e2c17e7ad374"
+    }
+  },
+  "independentReviewMap": {
+    "supervisorNewFunctions": [
+      {
+        "name": "require",
+        "line": 77
+      },
+      {
+        "name": "check_time",
+        "line": 81
+      },
+      {
+        "name": "interrupted",
+        "line": 84
+      },
+      {
+        "name": "canonical",
+        "line": 546
+      },
+      {
+        "name": "strings",
+        "line": 550
+      },
+      {
+        "name": "owner",
+        "line": 553
+      },
+      {
+        "name": "closed_pin",
+        "line": 556
+      },
+      {
+        "name": "as_pin",
+        "line": 568
+      },
+      {
+        "name": "read_fixed",
+        "line": 571
+      },
+      {
+        "name": "audit_control",
+        "line": 576
+      },
+      {
+        "name": "owned_directory",
+        "line": 582
+      },
+      {
+        "name": "allocation",
+        "line": 595
+      },
+      {
+        "name": "resource_check",
+        "line": 636
+      },
+      {
+        "name": "input_checkpoint",
+        "line": 662
+      },
+      {
+        "name": "reserve_encoding",
+        "line": 666
+      },
+      {
+        "name": "exclusive_bytes",
+        "line": 673
+      },
+      {
+        "name": "temporary_empty",
+        "line": 727
+      },
+      {
+        "name": "limit_headroom",
+        "line": 738
+      },
+      {
+        "name": "core_module",
+        "line": 745
+      },
+      {
+        "name": "readonly_mounts",
+        "line": 753
+      },
+      {
+        "name": "enter_cwd",
+        "line": 838
+      },
+      {
+        "name": "child_limits",
+        "line": 858
+      },
+      {
+        "name": "cleanup_identity",
+        "line": 874
+      },
+      {
+        "name": "cleanup_direct",
+        "line": 890
+      },
+      {
+        "name": "run_action",
+        "line": 924
+      },
+      {
+        "name": "one_line",
+        "line": 1077
+      },
+      {
+        "name": "resolve_named_program",
+        "line": 1085
+      },
+      {
+        "name": "parse_search_directories",
+        "line": 1101
+      },
+      {
+        "name": "dry_run_files",
+        "line": 1115
+      },
+      {
+        "name": "observe_commands",
+        "line": 1187
+      },
+      {
+        "name": "input_reference",
+        "line": 1272
+      },
+      {
+        "name": "group_references",
+        "line": 1279
+      },
+      {
+        "name": "validate_request",
+        "line": 1303
+      },
+      {
+        "name": "packet_shape",
+        "line": 1359
+      },
+      {
+        "name": "admit_parent_pin",
+        "line": 1384
+      },
+      {
+        "name": "complete_observation",
+        "line": 1392
+      },
+      {
+        "name": "main",
+        "line": 1482
+      }
+    ],
+    "parentFunctions": [
+      {
+        "name": "require",
+        "line": 60
+      },
+      {
+        "name": "tick",
+        "line": 64
+      },
+      {
+        "name": "interrupted",
+        "line": 67
+      },
+      {
+        "name": "canonical",
+        "line": 70
+      },
+      {
+        "name": "full11",
+        "line": 74
+      },
+      {
+        "name": "opened",
+        "line": 79
+      },
+      {
+        "name": "source_read",
+        "line": 98
+      },
+      {
+        "name": "source_audit",
+        "line": 126
+      },
+      {
+        "name": "public_meta",
+        "line": 131
+      },
+      {
+        "name": "private_owner",
+        "line": 138
+      },
+      {
+        "name": "names",
+        "line": 144
+      },
+      {
+        "name": "initial_resources",
+        "line": 159
+      },
+      {
+        "name": "group_sample",
+        "line": 181
+      },
+      {
+        "name": "check_resources",
+        "line": 225
+      },
+      {
+        "name": "input_checkpoint",
+        "line": 253
+      },
+      {
+        "name": "create_directory",
+        "line": 259
+      },
+      {
+        "name": "write_owned",
+        "line": 273
+      },
+      {
+        "name": "f9_save",
+        "line": 305
+      },
+      {
+        "name": "digest",
+        "line": 308
+      },
+      {
+        "name": "observe",
+        "line": 331
+      },
+      {
+        "name": "load_source",
+        "line": 343
+      },
+      {
+        "name": "git_hash",
+        "line": 349
+      },
+      {
+        "name": "declared_environment",
+        "line": 352
+      },
+      {
+        "name": "current_sources_audit",
+        "line": 367
+      },
+      {
+        "name": "audit_observed_inputs",
+        "line": 380
+      },
+      {
+        "name": "inflate_observation",
+        "line": 461
+      },
+      {
+        "name": "qualify_observation",
+        "line": 478
+      },
+      {
+        "name": "main",
+        "line": 569
+      }
+    ],
+    "exactDonorBodies": "All31 functions/four classes have exact per-body length/SHA and current locations in the source map, plus a whole prefix forward/inverse. Do not substitute the uncorrected pre-mount descriptor donor.",
+    "parentReuse": "The parent whole-pins and loads the supervisor as helpers under a non-main module name. It never calls supervisor.main in the parent and never isolates the host parent. It embeds exactly the original9527-byte f9 module and calls f9.run once.",
+    "E": "Pipe/action ownership, actual private mounts/FD reentry, per-action and enclosing deadlines, reaping/cleanup and terminal persistence. Input/parser5abc is already separately cleared.",
+    "Root": "Parent/entry/source bindings, final artifact/vector/original-job joins and actual admission; source peer is required before installation/dispatch."
+  },
+  "physical": {
+    "host": "torah-social",
+    "architecture": "linux/aarch64",
+    "parent": {
+      "path": "/var/lib",
+      "first5": [
+        "2049",
+        "83657",
+        "16877",
+        "0",
+        "0"
+      ]
+    },
+    "preparation": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation1",
+    "preparationNames": [
+      "gnu-packet.json",
+      "gnu_boundary_probe.py",
+      "gnu_inputs.py",
+      "gnu_seam.py"
+    ],
+    "evidence": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-attempt1",
+    "evidenceRootNames": [
+      "boundary-ready.json",
+      "commands",
+      "gnu-observation.json.gz",
+      "request.json",
+      "temporary",
+      "terminal-candidate.json"
+    ],
+    "commandSubdirectory": "commands/gnu-metadata",
+    "originalF9Names": [
+      "original.log",
+      "result.json",
+      "started.json"
+    ],
+    "temporaryMustRemainEmpty": true,
+    "privateModes": {
+      "directory": "0700",
+      "file": "0600"
+    },
+    "actualPreparationOwner": null,
+    "actualEvidenceOwner": null,
+    "creation": "Root exclusively installs the four exact source bodies after review. The parent requires independently supplied actual PREP first5, all four exact bodies and membership; it creates the fresh evidence and temporary directories once. No existing output is overwritten, removed or retried."
+  },
+  "cli": {
+    "entry": "Execute the exact frozen entry through the original Sentinel Python3 script job, outer timeout90. No other command is dispatched by the source entry.",
+    "parentTokens": [
+      "--preparation-owner-base64",
+      "<base64 of exact actual five decimal-string fields>",
+      "--controller-bytes",
+      "53364",
+      "--controller-sha256",
+      "47c79ca6962241a0cf7c88341cce27e2d2f62533b726ff72edf44bb3cec23b29"
+    ],
+    "ownerInput": "Must come from the successful exclusive installation receipt, not a discovered/default/guessed inode. Null above is not accepted at runtime.",
+    "bootstrap": "At most one same-PID os.execv with -I -B. The six user-supplied owner/source tokens remain byte-for-byte unchanged. A private one-use deadline marker carries the same at-most5-second entry interval across the bootstrap and is stripped only by entry. Optimized Python is refused.",
+    "entrySourceRead": "NOFOLLOW every physical ancestor, exact /var/lib and PREP first5, NOATIME whole parent bytes/SHA/full11 before/open/after/final; compile the exact bytes and invoke once in the same process.",
+    "child": "One exact f9 Python -I -B -c source loader with whole fixed supervisor SHA/bytes and NOFOLLOW/NOATIME before/open/final source identity; supervisor receives exactly SELF, REQUEST, bytes, SHA.",
+    "f9Binding": "Original started.json/result.json/original.log, original launch argv and cwd, actual leader PID/startTicks/session/group and normal absence are mandatory.",
+    "noActualRuntimePinsSupplied": true
+  },
+  "actionProtocol": {
+    "fixedPacketAuthenticity": "All152926 bytes, SHA256 and Git blob are required. Fixed stdin bytes/SHA/Git, ordered indices and48-vector counts are rechecked.",
+    "order": [
+      "Before any new namespace/output, Root qualifies the frozen future controller/packet/helper sources, host torah-social, fixed parent ownership, absence, proposed independent resource reserve and exact current source identities.",
+      "Admit the configured CC path and its bounded explicit symlink chain, whole ELF bytes, full current metadata and PT_INTERP. No guessed GCC hash, loader path or inode is a source constant.",
+      "Enter one f9-owned group and reviewed child-private mount/network namespace. Close unrelated inherited descriptors, reopen all admitted executable/source/CWD descriptors only after read-only/noatime remount, set explicit limits, drop all capability sets and apply no_new_privs plus deny-all-network policy.",
+      "Run the first thirteen fixed driver metadata queries in order. Resolve only their named tool/library results under the closed path rules; retain raw output and all current whole input pins.",
+      "For at most the five deduplicated ELF roles driver/cc1/as/collect2/ld, invoke that target's own admitted PT_INTERP with exactly --list and the admitted target path. A truly static ELF is recorded as static without a loader invocation. Do not run ldd, ldconfig, the assembler, collect2 or ld application entry.",
+      "Run the two fixed -### -v vectors. They print tool/startup/link arguments only. Read only explicitly reported bounded public files; no printed stage command is dispatched.",
+      "Run the thirty-three fixed -M -E -MF - -MT target dependency commands with the exact packet stdin body and cwd. Record original stdout/stderr, exit, timing, process identity, byte counts and hash for every attempted action. Stop on the first failure; do not retry or substitute flags.",
+      "Parse only complete successful dependency outputs and read/hash the finite reported public headers. These are post-probe byte witnesses, not a retroactive claim of every byte GCC read. They become usable future input pins only with an independent before/after join around the future component command.",
+      "Recheck every admitted namespace/symlink/full file identity, write and fsync the bounded complete evidence, whole NOATIME read it back, and qualify terminal output only after fresh resource checks and positive ordinary group closure."
+    ],
+    "environment": {
+      "retainHOME": true,
+      "set": {
+        "PATH": "/usr/bin:/bin",
+        "LC_ALL": "C",
+        "LANG": "C",
+        "TZ": "UTC",
+        "CC": "/usr/bin/aarch64-linux-gnu-gcc-13"
+      },
+      "forbiddenInheritedPrefixes": [
+        "LD_",
+        "DYLD_",
+        "GCC_"
+      ],
+      "forbiddenInheritedNames": [
+        "CPATH",
+        "C_INCLUDE_PATH",
+        "CPLUS_INCLUDE_PATH",
+        "OBJC_INCLUDE_PATH",
+        "COMPILER_PATH",
+        "LIBRARY_PATH",
+        "DEPENDENCIES_OUTPUT",
+        "SUNPRO_DEPENDENCIES",
+        "GCC_EXEC_PREFIX",
+        "GCC_COMPARE_DEBUG",
+        "GCC_COLORS",
+        "SOURCE_DATE_EPOCH",
+        "GLIBC_TUNABLES",
+        "CGO_CFLAGS",
+        "CGO_CPPFLAGS",
+        "CGO_CXXFLAGS",
+        "CGO_FFLAGS",
+        "CGO_LDFLAGS",
+        "GOCACHEPROG"
+      ],
+      "childTemporary": "Use the fixed newly-owned empty temporary directory only; no GCC command requests a regular output or saved intermediate. Child FSIZE0 remains active. The directory must remain empty in terminal audit; any actual member is a failed no-output claim, preserved without cleanup.",
+      "noCXX": true,
+      "noGoEnvironmentExecution": true
+    },
+    "metadata": "Exactly13 original GCC metadata queries in order; target must be aarch64-linux-gnu and GCC major13. Only the four reported tool roles and six reported link metadata paths are admitted. A missing optional -print-file-name result remains an explicit not-found observation.",
+    "loader": {
+      "roles": [
+        "driver",
+        "cc1",
+        "as",
+        "collect2",
+        "ld"
+      ],
+      "targetBinding": "One of the five admitted whole AArch64 ELF tool roles only; no path taken from an unrecognized stderr line or arbitrary file tree.",
+      "interpreterBinding": "Parse the finite ELF program-header table without spawning readelf/objdump. Require one absolute PT_INTERP for dynamic executables; record and whole-pin the interpreter and all explicit symlink hops before invoking it.",
+      "argv": [
+        "<that target's exact admitted PT_INTERP path>",
+        "--list",
+        "<that exact admitted target path>"
+      ],
+      "env": "Same closed environment as GCC; no LD_PRELOAD, LD_AUDIT, LD_LIBRARY_PATH, LD_DEBUG, GLIBC_TUNABLES or loader option override.",
+      "admissibleOutput": "Complete zero-exit list with no 'not found'; retain exact raw lines. Exclude only the named kernel vDSO from file hashing and label it non-file. Every resolved ordinary shared object is whole-hashed and has full current metadata/symlink provenance.",
+      "noProgramExecutionClaim": "The --list action observes startup dependencies and does not dispatch the target's application entry. It is still a genuine dynamic-loader invocation, not a pure read-only Python capture.",
+      "exclusions": "No --list-diagnostics/environment dump, --preload, --audit, --library-path, --inhibit-cache, linker invocation, speculative DT_NEEDED search or recursive shared-object survey.",
+      "futureLimit": "The finite reported startup set is not a claim about arbitrary dlopen/plugin behavior. GCC plugins and user injection are disabled by the closed environment/argv; any future actual action outside these admitted roles requires its own explicit source decision."
+    },
+    "dryRuns": "Two exact -### -v vectors. Printed stages are never dispatched; recognized stage paths must join the already admitted tool roles. Only explicit public file arguments or named GCC metadata-file directives are read. Private synthetic paths and search-directory strings do not become physical input claims.",
+    "dependencies": "33 exact -M -E -MF - -MT vectors with packet stdin and actual source flags. The reviewed make parser joins the exact target and bounded public header paths. Header full bytes are post-probe witnesses, not retroactive consumed-byte proofs.",
+    "allCommandOutput": "Every reached action retains exact argv/cwd/stdin pin, original bounded stdout/stderr base64/bytes/SHA, PID/startTicks/session/group, elapsed time, EOF, exit and direct reap. The first error stops the sequence; no replacement flags or action retry.",
+    "directChildren": "GNU and loader children inherit the sole f9 group. Only pipe standard descriptors survive exec; the admitted executable descriptor is reopened through the final readonly mount and CLOEXEC rearmed before exec. GNU FSIZE is0; supervisor original log/evidence descriptors are closed in subprocesses.",
+    "cleanup": "Direct signals require the same positively identified unreaped actual child. Any forced cleanup or uncertain launch/remaining group is failure. The unchanged outer f9 retains its unreaped group leader while handling residual members and positively latches final absence. No old PID signal or foreign service action.",
+    "allInputReadAccounting": "Child ledger explicitly charges the parent's actual prior input/ELF read count before its own reads. Both category prospective counts/bytes and per-syscall total allowance are checked before payload reads. The unchanged224MiB total includes both current public-input passes, but owned evidence and source controls have their own explicit bounds."
+  },
+  "isolation": {
+    "namespace": "Only fresh child mount/network namespaces, private propagation. Same user/PID/IPC/UTS/cgroup namespaces are required.",
+    "mounts": "Only fixed public system tool/include roots, the two exact Go Cgo source directories, PREP and optional exact /etc/ld.so.cache are bound readonly/noatime. Explicit aliases deduplicate actual physical roots. No nested source mount is silently accepted.",
+    "descriptorCorrection": "All mounted-path checks reopen descriptors after remount. Package CWD is entered through the final readonly mounted path; metadata-only /var/lib CWD uses its exact observed owner. No old source mount FD is used to prove readonly execution.",
+    "capabilities": "All five capability sets zero, securebits0xEF locked, no_new_privs1 and exactly one extra seccomp filter. Every socket family and socketpair is denied; no C16 loopback acceptance.",
+    "ruleCount": 50,
+    "ruleSHA256": "252544bde5cb70f0d11ae322100896c84a112bced086c627c4851cabe65b048c",
+    "requiredNegativeControls": 15,
+    "topology": "Only DOWN lo, no IPv4 route or IPv6 address, only the kernel unreachable IPv6 sentinel; before/after invariant topology equality.",
+    "noSourceOrCacheWriteAuthority": true,
+    "noHostGlobalRemount": true
+  },
+  "limits": {
+    "outerSentinelTimeoutSeconds": 90,
+    "controllerDeadlineSeconds": 75,
+    "controllerHardAlarmSeconds": 85,
+    "singleF9GroupWallSeconds": 60,
+    "innerProbeWorkDeadlineSeconds": 50,
+    "perTopLevelActionWallSeconds": 5,
+    "finalizationReserveSeconds": 15,
+    "cleanupReserveSeconds": 10,
+    "initialROOTFreeBytes": 1090519040,
+    "ROOTLiveFloorBytes": 1073741824,
+    "DEVLiveFloorBytes": 536870912,
+    "maximumOwnedPreparationAndEvidenceAllocationBytes": 16777216,
+    "initialMemAvailableBytes": 1073741824,
+    "parentSampledRSSBytes": 268435456,
+    "ownedGroupSampledRSSBytes": 536870912,
+    "parentAS": {
+      "softBytes": 268435456,
+      "hardBytes": 1073741824
+    },
+    "childAS": {
+      "softBytes": 1073741824,
+      "hardBytes": 1073741824
+    },
+    "parentFD": {
+      "soft": 64,
+      "hard": 128
+    },
+    "childFD": {
+      "soft": 64,
+      "hard": 128
+    },
+    "childCPUSeconds": {
+      "soft": 4,
+      "hard": 5
+    },
+    "supervisorEvidenceFSIZEBytes": 8388608,
+    "childFSIZEBytes": 0,
+    "fileSizeBoundary": "The f9-owned Python supervisor may retain bounded regular evidence under its8MiB per-file ceiling and the unchanged16MiB total owned cap. Each GNU/loader subprocess separately lowers soft and hard FSIZE to0 before exec and inherits only stdin/stdout/stderr pipes, never the supervisor regular log or evidence descriptors.",
+    "coreBytes": 0,
+    "maximumOneActionStdoutBytes": 131072,
+    "maximumOneActionStderrBytes": 131072,
+    "maximumCombinedOriginalActionOutputBytes": 2097152,
+    "maximumCompleteObservationRawBytes": 4194304,
+    "maximumCompleteObservationGzipBytes": 4194304,
+    "maximumFinalTransportBytes": 16384,
+    "maximumOwnedEntries": 128,
+    "maximumOwnedDepth": 5,
+    "accounting": "Charge max(logical size, blocks*512) plus directories for all preparation/evidence/staging, reserve final writes before effect, and recheck actual allocation/floors after complete readback. No directory list is accumulated before count/deadline checks.",
+    "memoryQualification": "RSS is sampled and explicitly reported as such, not instantaneous hard enforcement. Address-space/CPU/FD/FSIZE limits remain kernel bounds. Hard inherited limits must be raised before capability drop, never by assuming CAP_SYS_RESOURCE afterward.",
+    "independentPolicy": "These are proposed distinct metadata/preprocessor limits for review, not a waiver of journal/Native11/C16/N64/Swift/causal6 compiler or storage gates."
+  },
+  "timingClarification": {
+    "entry": "At most5 seconds across the optional same-PID bootstrap.",
+    "parent": "75-second controller checks; hard alarm85, original Sentinel outer90. The sole f9 work deadline is capped by parent START+60, leaving the original final interval. The unchanged f9 cleanup remains separately bounded and any exceeded parent check is failure.",
+    "supervisor": "Setup checked/alarmed at at most10 seconds; work at most50 seconds from supervisor START and per-action alarm at most5. Finalization uses only remaining fixed at-most58-second supervisor/parent-work interval. It is not an extra58 seconds.",
+    "originalJob": "A qualified stdout written before a later deadline/flush failure is not accepted: the original job must still be succeeded/exit0/nontruncated/error-null."
+  },
+  "artifactProtocol": {
+    "readySchema": "pinkha-journal68-gnu-boundary-ready-v1",
+    "readyStatus": "POLICY_ARMED_BEFORE_GNU_NOT_ACTION_OR_JOB_ACCEPTANCE",
+    "observationSchema": "pinkha-journal68-gnu-observation-v1",
+    "observationStatus": "PROVISIONAL_GNU_OBSERVATION_CANDIDATE_NOT_JOB_ACCEPTANCE",
+    "supervisorTerminalSchema": "pinkha-journal68-gnu-supervisor-terminal-v1",
+    "supervisorTerminalStatus": "SUPERVISOR_OBSERVATION_COMPLETE_REQUIRES_ORIGINAL_F9_AND_JOB",
+    "ownerCandidateSchema": "pinkha-journal68-gnu-owner-candidate-v1",
+    "ownerCandidateStatus": "PROVISIONAL_GNU_METADATA_CANDIDATE_NOT_ORIGINAL_JOB_ACCEPTANCE",
+    "finalSchema": "pinkha-journal68-gnu-owner-qualified-stdout-v1",
+    "finalStatus": "GNU_METADATA_AND_DEPENDENCY_OBSERVATION_COMPLETE_NOT_COMPILE_OR_TEST_ACCEPTANCE",
+    "completeObservation": "One exclusive gzip<=4MiB representing one canonical raw JSON<=4MiB, whole raw SHA256 and gzip CRC/ISIZE. fsync file+directory and complete NOATIME persisted readback. No partial PASS after overflow.",
+    "integerSafety": "All public/control full11 tuples use eleven canonical decimal strings. Actual process/group counters and bounded byte counts remain integers. Nanosecond fields are not round-tripped through imprecise JS numbers.",
+    "parentQualification": "One complete original supervisor JSON line; original f9 start/result/log whole joins; exact48 original vectors, at most5 target-bound loader argv; every output base64/hash/length; all normal direct reap and ordinary original group closure.",
+    "finalInputs": "Parent makes two explicit metadata/name/symlink passes of every actual child input witness and repeats after candidate persistence. These checks do not rehash payloads or seed a fabricated accepted byte ledger. All source controls and original artifacts are whole-read again under their actual full11 pins.",
+    "terminal": "Candidate remains immutable/provisional. Final stdout joins complete candidate+gzip+READY+f9 pins only after closed membership, persisted bytes, full input metadata, source and resource checks. Original successful job is still mandatory.",
+    "retrieval": "Root can retain the small original final record and read the exact pinned gzip in bounded NOATIME chunks without replaying any GNU action. Whole compressed SHA/gzip CRC/raw SHA and all member fields must join before durable custody/qualification.",
+    "failures": "Reached original action outputs remain in a bounded unqualified observation when persistence is admissible. Otherwise an explicit bounded failure indicates incomplete retained outputs. Every partial file remains; no cleanup, overwrite or automatic retry."
+  },
+  "remainingGates": [
+    "Independent supervisor/parent/entry source review; installer may perform the one syntax-only parse of exact final controls.",
+    "Root-exclusive source installation and actual PREP owner; original new output absence.",
+    "Fresh unchanged resource admission and exclusive coordination with causal/compiler work.",
+    "Original one90-second Sentinel job and all complete physical artifacts; no actual pins exist now.",
+    "A separately derived current827 journal68 input/tool/cache/fixture/runtime controller before any68 behavior-event credit."
+  ],
+  "execution": {
+    "hostCallsByC": 0,
+    "sourceParsed": false,
+    "sourceImported": false,
+    "sourceInstalled": false,
+    "gnuInvocations": 0,
+    "goInvocations": 0,
+    "compiledObjects": 0,
+    "testEvents": 0,
+    "archiveOrRetirementActions": 0
+  }
+}

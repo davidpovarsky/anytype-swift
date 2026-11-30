@@ -1,0 +1,127 @@
+{
+  "schema": "pinkha-root-legacy-seed-read-boundary-review-v1",
+  "status": "SOURCE_REVIEW_CLEAR_STRICT_NATIVE_READ_BOUNDARY_NOT_RUNTIME",
+  "reviewed": [
+    {
+      "gitBlob": "bdc3f6f4605572ffae54bb8e0d192f226be7d925",
+      "bytes": 12867,
+      "sha256": "32e500cd9c88931c2721ed41a8ce9a7db7a7ce79563f5ed2e7f3a8bf2fc738ed",
+      "scope": "whole current CRDT reader and exact four-edit inverse"
+    },
+    {
+      "gitBlob": "f772aa75d972f3e93c2c1e226c063b80fe1a3d08",
+      "bytes": 11657,
+      "sha256": "8bbe25ee356a31552d9f21e75cf94359af16abf1d35fce0b0444ed3afe6f1835",
+      "scope": "whole real-DB tests and exact three-edit inverse"
+    },
+    {
+      "gitBlob": "93a42064a5411d35295523055d6ef550cb51c3a8",
+      "bytes": 15504,
+      "sha256": "abbffeebbf8204cb7f8a1bab1bd2cd700df3e430b34bdb825635b960a214472a",
+      "scope": "whole unchanged Object legacy-state capture and canonical writer conversion"
+    },
+    {
+      "gitBlob": "923aaa2834e65ffbf5431814b7c21698aaf97e94",
+      "bytes": 8318,
+      "sha256": "c43bb47e9983954c5872ec64a6522a22fce7469c2d93a62373dd52b7d221ebd5"
+    },
+    {
+      "gitBlob": "ca556c100c9f73a2a2ce930c006ef639d834553c",
+      "bytes": 14482,
+      "sha256": "87247d51809ef71d912b08263b0c0a8e0c4633d58259ecde1a032c3b5c82fb68"
+    }
+  ],
+  "exactInverse": [
+    {
+      "path": "crdt reader",
+      "beforeWhole": true,
+      "afterWhole": true,
+      "forward": true,
+      "inverse": true
+    },
+    {
+      "path": "real DB tests",
+      "beforeWhole": true,
+      "afterWhole": true,
+      "forward": true,
+      "inverse": true
+    }
+  ],
+  "definingSources": [
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "gitBlob": "ddc16a87d06fde66d68cc48399a25ce48656b9be",
+      "bytes": 78938,
+      "sha256": "db36be69bbeb90e1aabf3ba54df9367aa35d15d0fa24493aa303a98847037363",
+      "functions": [
+        "PeekCollection",
+        "openForRead",
+        "CloseOwnedCollections",
+        "collectionForWrite"
+      ]
+    },
+    {
+      "repository": "anyproto/any-store",
+      "commit": "ae3a6a7ffb6b8ffe036f1f5ae0ab1079ac20c3b3",
+      "path": "db.go",
+      "gitBlob": "0628ede5583f6ed4827a3453f57b20266c05b9ce",
+      "bytes": 86950,
+      "sha256": "5d202c443db3d3c75da7cf6de206f49c70af0d8724b7cd28975397e29208c4ad"
+    },
+    {
+      "repository": "anyproto/any-store",
+      "commit": "ae3a6a7ffb6b8ffe036f1f5ae0ab1079ac20c3b3",
+      "path": "collection.go",
+      "gitBlob": "6b014e88758a697846263a5dee6efb10e9acff45",
+      "bytes": 61537,
+      "sha256": "983f0fd88fb1946bf69f273c1ff15f250fb664b43f93a8352817b1f3197b0e21"
+    },
+    {
+      "repository": "anyproto/any-store",
+      "commit": "ae3a6a7ffb6b8ffe036f1f5ae0ab1079ac20c3b3",
+      "path": "tx.go",
+      "gitBlob": "c2611c33160192c06bd54343ac0d4f0fe5d0cc53",
+      "bytes": 33954,
+      "sha256": "d8b6662f33b7a9542a1465e1f9201314a6a0e20671574ae35ef3f0efeb58be81"
+    }
+  ],
+  "finding": {
+    "original": "PeekCollection folds errors.Is(ErrCollectionNotFound), including original ErrCollectionClosed and retry-exhausted handle resolution, to nil. A missing collection was previously admitted as an empty snapshot without a positive catalog-absence proof.",
+    "resolution": "The new reader calls the original DB.OpenCollection under its own read transaction and propagates every error, preserving ErrStructuralSeedRead and original cause. A nil successful result is separately refused. Existing genuinely empty collections remain readable; absent collections are explicitly unsupported in this seam.",
+    "originalControllerChanged": false,
+    "originalAnystoreChanged": false,
+    "sourceBeforePreserved": true
+  },
+  "handleOwnership": {
+    "sharedRegistryConfirmed": true,
+    "idempotentCloseCASConfirmed": true,
+    "readAliasPurpose": "Owned alias joins Object eviction without populating ordinary dataset cache or bypassing later index reconciliation.",
+    "objectTreeLockRequired": true
+  },
+  "newControlScope": {
+    "realDB": true,
+    "realReadTransaction": true,
+    "onlyOpenBoundaryInjected": [
+      "ErrCollectionClosed",
+      "ErrCollectionNotFound"
+    ],
+    "missingCollectionRefused": true,
+    "realExistingEmptyCollectionPositive": true,
+    "realTwoRowsAfterInjectionPositive": true,
+    "ordinaryDataUnchangedRequired": true,
+    "testExecution": false
+  },
+  "otherReviewedProperties": [
+    "Full original typed rows, unknown ordinary fields and tombstones are retained; no lossy JSON-only conversion.",
+    "Owned exact encoded-size bounds precede MarshalTo; arbitrary prior page materialization or RSS is not claimed.",
+    "All nested _ver paths including * are mapped to exact authenticated native writer CIDs; peer-local sequence/version labels never become global writer identity.",
+    "Trace keys map to live native CIDs, preserve ordered native trace lists and refuse stale/mismatched metadata.",
+    "Object capture retains the existing tree lock and rejects closed/deleted/gap/replay state; activation and current-writer authority stay explicitly false.",
+    "Frontier, local watermark and writer-data checks supplement source closure; no signed activation grammar or actual activation transaction is claimed."
+  ],
+  "limitation": "This peer closes the identified strict read/error boundary and reviews the complete production seed-reader surfaces. It does not execute compiler/tests, prove complete actor-independent end-to-end snapshot semantics, activate structural features, authorize the current writer, or replace the pending actual component/native gates.",
+  "commands": 0,
+  "compiler": 0,
+  "runtime": 0,
+  "original15Replayed": false
+}

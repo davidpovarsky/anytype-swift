@@ -1,0 +1,67 @@
+{
+  "schema": "pinkha-any904-exact-log-received-decoder-source-peer-v1",
+  "status": "SOURCE_CLEAR_FOR_EXACT_RECEIVED_LOG_ENVELOPE_ONLY",
+  "source": {
+    "gitBlob": "0eb3cbe8af384a8a61a4f1021c42d3df10decd10",
+    "bytes": 5139,
+    "sha256": "62c54686c697e9a1b8f71bf6898b992e9566df7deed4f9294d0abf3ed04d1477"
+  },
+  "predecessor": {
+    "gitBlob": "0691c5d21685732103e65f2dd904066936e52f99",
+    "bytes": 5141,
+    "sha256": "d15f1bff947b2b86116ba11db49c81bd5a54a905e3aaa82b3c0a0fd8fa09f4c9"
+  },
+  "inverse": {
+    "gitBlob": "147be60d54de40f832b953abddcd01b5f7c2d3a0",
+    "bytes": 1555,
+    "sha256": "0e2e78cc0579be35a973d058c9f68fb27c5a44a3275fea53e38416bec9aa2b4e"
+  },
+  "review": {
+    "entirePredecessorRead": true,
+    "wholeForwardAndReverseReconstructed": true,
+    "exactSingleGuardChange": true,
+    "safeIntegerAndNonnegativeChecksUnchanged": true,
+    "outputAllocationExactly6635750": true,
+    "storedLiteralAndBackreferenceOutputBoundsUnchanged": true,
+    "fixedGzipHeaderUnchanged": true,
+    "dynamicAndFixedHuffmanLogicUnchanged": true,
+    "exactDeflateCompletionAndNoExtraCompleteBytesUnchanged": true,
+    "gzipISIZEAndCRC32Unchanged": true,
+    "returnType": "Uint8Array",
+    "result": "No concrete source defect in the exact size-guard adaptation."
+  },
+  "binding": {
+    "artifact": "current ANY904 metadata original.log received payload envelope",
+    "physicalFileBytes": 4976395,
+    "physicalFileSHA256": "c1259e05878b68ebaf97966e4f7afb113930aa8da8bca987cba313557894e5d7",
+    "receivedEnvelope": {
+      "bytes": 6635750,
+      "sha256": "a9e77fa08fa6afb8fe8d5d158592fe9efe4f3392290224955af38f6806d2d6c5"
+    },
+    "compressedStream": {
+      "bytes": 825494,
+      "sha256": "22d1a4ef212129b20eff8fdabe7f000be04371657fd15a0ef30bb451110808bc"
+    },
+    "captureSource": {
+      "gitBlob": "cfcec6149de06697d72967f17a2c0bea996cb4a0",
+      "bytes": 10528,
+      "sha256": "2e1dde41954cccc552ad152b560a8d470f48f2cae0f15b5c90d5e804dba029a8"
+    },
+    "captureRawCapBytes": 8388608
+  },
+  "callerObligations": [
+    "Join every original capture invocation's successful, nontruncated provider result and exact current source pin.",
+    "Assemble exact ordered 32-KiB-offset chunks without gaps, duplicates or conflicting envelope/source/full11 metadata.",
+    "Validate canonical base64 by decoding and re-encoding, then require exactly 825494 compressed bytes and the frozen whole compressed SHA256 before calling this helper.",
+    "Call this exact helper with expectedBytes equal to 6635750; no other expected size is admitted.",
+    "After the helper returns, require exactly 6635750 decoded bytes and the frozen whole raw SHA256 before strict UTF-8/JSON envelope qualification.",
+    "Qualify the physical log's own exact bytes/SHA and complete capture full11/root observations from the decoded envelope separately."
+  ],
+  "limitations": [
+    "The helper's inherited base64 grammar is not itself a canonical-base64 check or compressed-input byte cap; those are mandatory caller admission checks.",
+    "The sole guard narrows this successor to one exact received-envelope size. It does not introduce a generic larger decoder.",
+    "This source review neither executes the helper nor qualifies any received chunk or whole compressed stream.",
+    "No metadata query, host input read, native event, GNU action, test or old-suite replay occurred in this authoring/review.",
+    "This artifact-read adaptation does not alter runtime resource floors, build/test selection or acceptance."
+  ]
+}

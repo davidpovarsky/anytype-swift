@@ -1,0 +1,270 @@
+{
+  "schema": "pinkha-w1-additional-capacity-metadata-qualification-v1",
+  "status": "ORIGINAL_READ_ONLY_DIAGNOSTICS_CLOSED_NO_QUALIFIED_CAPACITY_RELEASE",
+  "scope": "Five already completed original observations. This received-only qualification performs no host action and supplies no new capacity admission.",
+  "originalDispatches": {
+    "gitBlob": "7b6fae75aa35dccf115b5ad313915a93d03daadf",
+    "bytes": 13143,
+    "sha256": "80e48389cb3f9763d1e77a62de02abdecc2ddf258fbfe505240d6cb5381184cc"
+  },
+  "originals": [
+    {
+      "name": "root-standard-cache-size",
+      "provider": {
+        "gitBlob": "73b66d80090f376976861254436f68af6cadda72",
+        "bytes": 113,
+        "sha256": "5ef7956fc1e6e49ea23e388116c41e3e1732a41e069d0cabc4757973015fedbf"
+      },
+      "output": {
+        "gitBlob": "e875c115b207115ff2986b93e98224308fa6968b",
+        "bytes": 56,
+        "sha256": "d8216f1e387d3cb0ab74e0d653348bd2173b32c118e9185f213318cb4e478991"
+      },
+      "originalKeys": [
+        "ok",
+        "output",
+        "duration",
+        "returncode"
+      ],
+      "returncode": 0,
+      "duration": 0.02,
+      "wholeReadback": true
+    },
+    {
+      "name": "root-docker-images",
+      "provider": {
+        "gitBlob": "83a23cb320218e13b25bbde218edc321cac15855",
+        "bytes": 5637,
+        "sha256": "e638b229218cf4faebc0cb2f9672138010114af361613362cc203f4cedf28ef2"
+      },
+      "output": {
+        "gitBlob": "928c092c73349631e02aa9601877b285e34f3121",
+        "bytes": 4896,
+        "sha256": "355d0e481528c90745b4252aaf29461842473c6c81db38897fc2ab5d420f738d"
+      },
+      "originalKeys": [
+        "ok",
+        "output",
+        "duration",
+        "returncode"
+      ],
+      "returncode": 0,
+      "duration": 0.71,
+      "wholeReadback": true
+    },
+    {
+      "name": "root-docker-containers",
+      "provider": {
+        "gitBlob": "8fa4ff5daea3f01b06f08e9421776cbfbbc7fdfe",
+        "bytes": 7094,
+        "sha256": "8456c88d8eca0887db270a8746d7c049ea3c369bca361a9be9b9534e538add71"
+      },
+      "output": {
+        "gitBlob": "668d2e5be00736183d183d0d78957aa403d3dbfc",
+        "bytes": 6745,
+        "sha256": "9b3ae65924d4faec4e468c1f17b95eed04573aa60c8d501623a76b17764ea3cd"
+      },
+      "originalKeys": [
+        "ok",
+        "output",
+        "duration",
+        "returncode",
+        "_notice"
+      ],
+      "returncode": 0,
+      "duration": 0.16,
+      "wholeReadback": true
+    },
+    {
+      "name": "root-project-docker-metadata",
+      "provider": {
+        "gitBlob": "81e1158dba0be83a16e6ccf560cecc3f6c8e8a5c",
+        "bytes": 23214,
+        "sha256": "da891d59549317eaf03eabcd316475de1dc4a503b90e2dc88079ce53c137ec3e"
+      },
+      "output": {
+        "gitBlob": "44444451e867824156af2cb9e93935acf5ec83a9",
+        "bytes": 21647,
+        "sha256": "8328fa292c8177ad82c7336c68a53bb93ffa5522e55dd9621a7dd851ace90a26"
+      },
+      "originalKeys": [
+        "ok",
+        "output",
+        "duration",
+        "returncode"
+      ],
+      "returncode": 0,
+      "duration": 0.08,
+      "wholeReadback": true
+    },
+    {
+      "name": "root-project-log-stat",
+      "provider": {
+        "gitBlob": "0fac69f3bd28ff4e6532469a73ecda66fa97c20c",
+        "bytes": 10398,
+        "sha256": "9f10f9479ddccd1883767800091bd622e40b6ce4fbbc60d9a93bc6f1b3d59aea"
+      },
+      "output": {
+        "gitBlob": "423e23b2f9921ed8e08c7f385cdf35182b83efa7",
+        "bytes": 9468,
+        "sha256": "d9f9646c3a86dc61cb509e9ebb387f461f6162b1f2d82a121179bd57790d18e9"
+      },
+      "originalKeys": [
+        "ok",
+        "output",
+        "duration",
+        "returncode"
+      ],
+      "returncode": 0,
+      "duration": 0.05,
+      "wholeReadback": true
+    }
+  ],
+  "logObserverSource": {
+    "gitBlob": "fe6eb8da407764e386ad51a0486935f0187375c0",
+    "bytes": 7997,
+    "sha256": "cedfd8b2e4d74e38f1497ad997ccf268a3e2ae73b176cdbf4ed4d1ad1c37a1eb"
+  },
+  "standardCaches": {
+    "paths": [
+      {
+        "path": "/root/.cache/go-build",
+        "observedAllocatedBytes": 4096
+      },
+      {
+        "path": "/var/cache/apt/archives",
+        "observedAllocatedBytes": 28672
+      }
+    ],
+    "sum": 32768,
+    "excluded": [
+      "/root/go/pkg/mod",
+      "all named Pinkha and T2 shared caches",
+      "accounts, spaces and evidence roots"
+    ],
+    "release": false
+  },
+  "docker": {
+    "imageRows": 16,
+    "uniqueImageIDs": 15,
+    "anyprotoImages": [
+      {
+        "id": "sha256:229f1fc369bf0fa639eb88b199a316ec9940d0d2726db439a6d68c411e1dcc33",
+        "repository": "ghcr.io/anyproto/any-sync-filenode",
+        "tag": "v0.13.0",
+        "containerReferences": 3
+      },
+      {
+        "id": "sha256:488c96b9c57935919ae33bc500c8497df5576f7b9d16e3905bfa6c6608433cc6",
+        "repository": "ghcr.io/anyproto/any-sync-coordinator",
+        "tag": "v0.13.0",
+        "containerReferences": 4
+      },
+      {
+        "id": "sha256:39e747c6c14ffe4eb94e1c96fbf9ffbe9aacf2289a6e02cc1fc78d7673b28f09",
+        "repository": "ghcr.io/anyproto/any-sync-consensusnode",
+        "tag": "v0.13.0",
+        "containerReferences": 3
+      },
+      {
+        "id": "sha256:91ca6c1998bed3e4fb72b905dc56df3379a3ac2567e4880947497082f3484db4",
+        "repository": "ghcr.io/anyproto/any-sync-node",
+        "tag": "v0.13.1",
+        "containerReferences": 9
+      },
+      {
+        "id": "sha256:ee6cf65958ee4e9b558c3973802b7fbd64b3a66c7cf78d64d1a08fb9de0af510",
+        "repository": "ghcr.io/anyproto/any-sync-tools",
+        "tag": "latest",
+        "containerReferences": 7
+      }
+    ],
+    "zeroContainerImages": [
+      {
+        "id": "sha256:0026d69f3bf185cafb6dcece30894c272febc36c98f2af0de870b689042476bb",
+        "repository": "torah-social-web",
+        "tag": "latest",
+        "reportedVirtualSize": "328MB",
+        "scope": "outside W1",
+        "uniqueBytesKnown": false,
+        "restorabilityQualified": false,
+        "release": false
+      }
+    ],
+    "selectedContainers": 34,
+    "pinkhaSelected": 19,
+    "pinkhaAllRunning": true,
+    "otzariaSelected": 15,
+    "scope": "Selected metadata only: id/name/state/image/log path/log config/compose locations. No environment, commands, secrets, volumes, payloads, container health or native protocol acceptance."
+  },
+  "logs": {
+    "originalObservedAtUnixNS": "1796014198875634490",
+    "containers": 19,
+    "fixedSuffixes": [
+      "",
+      ".1",
+      ".2",
+      ".3",
+      ".gz",
+      ".1.gz",
+      ".2.gz",
+      ".3.gz"
+    ],
+    "fixedCandidates": 152,
+    "missing": 133,
+    "existingCurrentRegular": 19,
+    "existingFixedRotatedNames": 0,
+    "logicalBytes": 215229155,
+    "allocatedBytes": 215334912,
+    "allRowsJoinOriginalRunningContainerIDsNamesPaths": true,
+    "originalFull11PreservedAsDecimalStrings": true,
+    "allCurrentLogsProtected": true,
+    "scope": "Fixed-name metadata observation only; not an exhaustive absence statement about all possible rotation names or an atomic lifetime proof.",
+    "payloadBytesRead": 0,
+    "writes": 0,
+    "DockerMutations": 0,
+    "signals": 0,
+    "releaseGranted": false
+  },
+  "logObserverLimits": {
+    "cpuSoft": 3,
+    "cpuHard": 5,
+    "addressSpace": 134217728,
+    "descriptors": 16,
+    "fileSize": 0,
+    "core": 0,
+    "innerSeconds": 8,
+    "providerSeconds": 15,
+    "inheritedMinima": true,
+    "sourceWholePinned": true
+  },
+  "existingCapacity": {
+    "qualification": "da7288e6768a9696a91dc217af6ca5f43453b431",
+    "normalCarrier": "f92c2053a5f6a33435faa617994e5615e531a962",
+    "rootDiagnosticBytes": 821719040,
+    "developmentDiagnosticBytes": 1871159296,
+    "reobserved": false,
+    "atomicAdmission": false
+  },
+  "decision": {
+    "newlyQualifiedReclaimableBytes": 0,
+    "copy": false,
+    "release": false,
+    "deletion": false,
+    "rotation": false,
+    "signals": false,
+    "stopsRestarts": false,
+    "prune": false,
+    "resize": false,
+    "cloudPurchase": false,
+    "currentRuntimeAdmission": false,
+    "protected": "All active Pinkha logs; retained Otzaria fixtures; all account/space/user stores; unique evidence; borrowed shared T2/Native caches. The unrelated zero-container image remains outside W1."
+  },
+  "limitsOnMeaning": [
+    "Exit0 supports completion of each original diagnostic only.",
+    "Image virtual sizes and container counts do not prove uniquely reclaimable bytes or restored payloads.",
+    "Otzaria operational fixtures do not establish a source adapter, external repo/ref, or runtime adoption.",
+    "All observations are separate originals; no additional live capacity or protocol status inferred.",
+    "No accepted engine, network, ACL, P2P, FilesV2, migration or portable suite was replayed."
+  ]
+}

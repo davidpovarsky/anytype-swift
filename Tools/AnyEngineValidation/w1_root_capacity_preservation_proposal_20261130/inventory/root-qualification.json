@@ -1,0 +1,1376 @@
+{
+  "schema": "pinkha-w1-root-inventory-root-actual-qualification-v1",
+  "decision": "QUALIFIED_BOUNDED_READ_ONLY_METADATA_OBSERVATION_ONLY",
+  "singleActualInvocation": true,
+  "source": {
+    "gitBlob": "b790ac7ab739fc7b33ec89b83d62a21769f79188",
+    "bytes": 28464,
+    "sha256": "1bde4f3b048646f36da36e0c671bb39a7907631ffbe3709c7a7795904ada28ba"
+  },
+  "dispatch": {
+    "tool": "sentinel_exec",
+    "link_id": "link_6b037fa8537081919acb0c7a2cb11e3e",
+    "host_id": "host_299cf75f6b338ecd",
+    "commandPin": {
+      "gitBlob": "7a1058040b699689526b9a981cd753b4a94f289e",
+      "bytes": 28492,
+      "sha256": "d20812c34d4bd5cfe1e6bd2f9505e3cb755108ecdae010d9b977ef840302d990"
+    },
+    "timeout": 40,
+    "background": false,
+    "notify_resend": false,
+    "notify_telegram": false,
+    "source": {
+      "gitBlob": "b790ac7ab739fc7b33ec89b83d62a21769f79188",
+      "bytes": 28464,
+      "sha256": "1bde4f3b048646f36da36e0c671bb39a7907631ffbe3709c7a7795904ada28ba"
+    },
+    "sourcePeers": {
+      "root": {
+        "gitBlob": "373db2fecf25a3491f280a768b9f620a2bb82644",
+        "bytes": 12087,
+        "sha256": "5be368b9a77997e2c713a9db5ec29281ba7f54ae48c561b472cfb7ef8faa14bb"
+      },
+      "network": {
+        "gitBlob": "c3c38ea631c9d51859d9ec66d546a6e090d6dca7",
+        "bytes": 20481,
+        "sha256": "31244cb4fb78048f78a4a653f7e0bfedf925fe1abe968d3f49098dfe771a7064"
+      }
+    },
+    "actualInvocationAuthorized": true,
+    "plannedRunCount": 1,
+    "commandExactWholeReadback": true
+  },
+  "originalProvider": {
+    "pin": {
+      "gitBlob": "8c8ac4cb211389e699b0449b1ffe5e851dc4e7e6",
+      "bytes": 21719,
+      "sha256": "fe7d5dcd366f862d70f5126fc425ac1b0d36ecaafe5bf090a688ce3d403d39fe"
+    },
+    "fields": [
+      "ok",
+      "output",
+      "duration",
+      "returncode",
+      "_notice"
+    ],
+    "ok": true,
+    "returncode": 0,
+    "durationSeconds": 2.37,
+    "noticePreserved": true,
+    "noInventedJobOrHostTimestamps": true
+  },
+  "originalOutput": {
+    "gitBlob": "2aa8b018e27cbbf07296802cfdb098afcfa5351d",
+    "bytes": 21503,
+    "sha256": "6271e6947549f432dc908715aa97ab2cd039a641a3ab7f40b5dc13a2cfaecf97"
+  },
+  "decodedData": {
+    "gitBlob": "d7543ac4aa3cc170c3d4766d172efad752e87c5b",
+    "bytes": 98293,
+    "sha256": "c4fa7843899075f131b6353d4c40db117af287028eaf7c701d568fb8f0154013"
+  },
+  "frame": {
+    "schema": "pinkha-w1-root-staging-metadata-inventory-frame-v1",
+    "status": "OBSERVED_BOUNDED_METADATA_REVIEW_ONLY",
+    "exitCode": 0,
+    "seconds": 2.3018413009122014,
+    "rawBytes": 98293,
+    "rawSHA256": "c4fa7843899075f131b6353d4c40db117af287028eaf7c701d568fb8f0154013",
+    "gzipBytes": 15823,
+    "gzipSHA256": "b6b9572a00c724594ca0899a3c74a6c5ada2273a3026088b5058616cc67c5afb",
+    "allOwnedDescriptorsAndIteratorsClosed": true
+  },
+  "wholeOriginalChecks": {
+    "originals": [
+      {
+        "key": "provider",
+        "gitBlob": "8c8ac4cb211389e699b0449b1ffe5e851dc4e7e6",
+        "bytes": 21719,
+        "sha256": "fe7d5dcd366f862d70f5126fc425ac1b0d36ecaafe5bf090a688ce3d403d39fe",
+        "wholeReadback": true
+      },
+      {
+        "key": "output",
+        "gitBlob": "2aa8b018e27cbbf07296802cfdb098afcfa5351d",
+        "bytes": 21503,
+        "sha256": "6271e6947549f432dc908715aa97ab2cd039a641a3ab7f40b5dc13a2cfaecf97",
+        "wholeReadback": true
+      },
+      {
+        "key": "decoded",
+        "gitBlob": "d7543ac4aa3cc170c3d4766d172efad752e87c5b",
+        "bytes": 98293,
+        "sha256": "c4fa7843899075f131b6353d4c40db117af287028eaf7c701d568fb8f0154013",
+        "wholeReadback": true
+      }
+    ],
+    "countsRecomputed": {
+      "directories": 2081,
+      "inodesSeenInEarlierRoot": 0,
+      "multipleLinkRegularEntries": 4,
+      "observedEntries": 12953,
+      "regularFiles": 10858,
+      "special": 0,
+      "symlinks": 14,
+      "uniqueInRootInodes": 12951
+    },
+    "states": {
+      "EXCLUDED_ROOT_METADATA_ONLY": 6,
+      "COMPLETE_DIRECTORY_METADATA": 36,
+      "DIRECTORY_WITH_EXPLICIT_EXCLUSIONS": 14
+    },
+    "totalsRecomputed": {
+      "allocated": "307806208",
+      "charged": "307806258",
+      "firstObservedAcrossRootsAllocated": "307798016",
+      "logical": "280287160",
+      "uniqueInRootAllocated": "307798016"
+    },
+    "sourceReportedUniqueObservedInodes": 12951,
+    "fullDescendantSetUnavailableForIndependentInodeRecount": true,
+    "limits": [
+      {
+        "applied": [
+          268435456,
+          268435456
+        ],
+        "before": [
+          -1,
+          -1
+        ],
+        "name": "AS",
+        "requested": [
+          268435456,
+          268435456
+        ]
+      },
+      {
+        "applied": [
+          20,
+          25
+        ],
+        "before": [
+          -1,
+          -1
+        ],
+        "name": "CPU",
+        "requested": [
+          20,
+          25
+        ]
+      },
+      {
+        "applied": [
+          32,
+          32
+        ],
+        "before": [
+          1024,
+          524288
+        ],
+        "name": "NOFILE",
+        "requested": [
+          32,
+          32
+        ]
+      },
+      {
+        "applied": [
+          0,
+          0
+        ],
+        "before": [
+          -1,
+          -1
+        ],
+        "name": "FSIZE",
+        "requested": [
+          0,
+          0
+        ]
+      },
+      {
+        "applied": [
+          0,
+          0
+        ],
+        "before": [
+          0,
+          -1
+        ],
+        "name": "CORE",
+        "requested": [
+          0,
+          0
+        ]
+      }
+    ],
+    "bounds": {
+      "depthBelowSelectedRoot": 16,
+      "directVarLibNames": 8192,
+      "metadataHashStreamBytes": 67108864,
+      "observedEntries": 100000,
+      "ownedDescriptors": 32,
+      "ownedScanners": 1,
+      "relativePathBytes": 4096,
+      "retainedSkipSamples": 32,
+      "selectedRoots": 256
+    },
+    "guards": 113583,
+    "metadataHashStreamBytes": 3011288,
+    "scopeNoEffectsVerified": true,
+    "allOriginalsGzipFrameDataJoined": true,
+    "shortfalls": {
+      "gnuInitial": 174383104,
+      "captureInitial": 165994496,
+      "rootLive1GiB": 157605888,
+      "native56Initial": 1264902144,
+      "native11CopyInitial": 1902436352
+    }
+  },
+  "observation": {
+    "schema": "pinkha-w1-root-staging-metadata-inventory-v1",
+    "status": "OBSERVED_BOUNDED_METADATA_REVIEW_ONLY",
+    "seconds": 2.2987183229997754,
+    "base": "/var/lib",
+    "selectionPrefixes": [
+      "pinkha-c-",
+      "pinkha-e-",
+      "pinkha-w1-"
+    ],
+    "rootDevice": "2049",
+    "baseEnumeration": {
+      "canonicalNamesPin": {
+        "bytes": 13692,
+        "gitBlob": "afa8b7ada02bd0757876b00cabd309325df25fad",
+        "sha256": "e8352127cb53e054715b76ffdcf14cb30dac0f6bfe6a20acc86ea1b545763b2e"
+      },
+      "completeSelectedNamesInOutput": true,
+      "count": 299,
+      "omittedSelectedNames": 0,
+      "selectedCount": 56,
+      "selectedNamesWithinRootBound": [
+        "pinkha-c-filesv2-20261126",
+        "pinkha-c-journal68-gnu-seam-20261129-attempt1",
+        "pinkha-c-journal68-gnu-seam-20261129-attempt2",
+        "pinkha-c-journal68-gnu-seam-20261129-attempt3",
+        "pinkha-c-journal68-gnu-seam-20261129-preparation1",
+        "pinkha-c-journal68-gnu-seam-20261129-preparation2",
+        "pinkha-c-journal68-gnu-seam-20261129-preparation3",
+        "pinkha-c-journal68-gnu-seam-20261129-preparation4",
+        "pinkha-c-journal68-gnu-seam-20261129-preparation5",
+        "pinkha-c-journal68-gnu-seam-20261129-preparation6",
+        "pinkha-c-journal68-gnu-seam-20261129-preparation7",
+        "pinkha-c-journal68-input-delta-20261129-capture1",
+        "pinkha-c-native-preservation-20261126",
+        "pinkha-e-engine-retained-root-relocation-20261127",
+        "pinkha-w1-causal112-carrier-intake-20261129-1",
+        "pinkha-w1-causal6-component-20261129-attempt2-postclosure1",
+        "pinkha-w1-causal6-component-20261129-attempt2-postclosure2",
+        "pinkha-w1-causal6-component-20261129-inputs1",
+        "pinkha-w1-causal6-component-20261129-inputs827-1",
+        "pinkha-w1-causal6-component-20261129-postclosure-preparation1",
+        "pinkha-w1-causal6-component-20261129-postclosure-preparation2",
+        "pinkha-w1-causal6-component-20261129-shm-attempt1",
+        "pinkha-w1-causal6-component-20261129-shm-attempt2",
+        "pinkha-w1-causal6-component-20261129-shm-preparation1",
+        "pinkha-w1-causal6-component-20261129-shm-preparation2",
+        "pinkha-w1-closed-comparer-root-custody-20261127",
+        "pinkha-w1-cloud-filesv2-20261127",
+        "pinkha-w1-engine-contracts-20261127",
+        "pinkha-w1-files-queue-component-20261128-attempt1",
+        "pinkha-w1-files-queue-component-20261128-inputs1",
+        "pinkha-w1-files-queue-ram-retirement-20261128-attempt2",
+        "pinkha-w1-functional-migration-20261127",
+        "pinkha-w1-journal68-inverse10-intake-20261129-1",
+        "pinkha-w1-native-preserving-root-review-20261129-1",
+        "pinkha-w1-native-preserving-source-composition-20261129-prepared1",
+        "pinkha-w1-offhost-custody-20261127",
+        "pinkha-w1-original156-retirement-20261127",
+        "pinkha-w1-root-swift-offhost-custody-20261127",
+        "pinkha-w1-sdk827-56-carrier-intake-20261129-1",
+        "pinkha-w1-structural-component-20261128-attempt1",
+        "pinkha-w1-structural-component-20261128-inputs2",
+        "pinkha-w1-structural-component-20261128-metadata1",
+        "pinkha-w1-structural-component-20261128-retained-qualification1",
+        "pinkha-w1-structural-integrations22-20261128-metadata1",
+        "pinkha-w1-structural-native56-20261129-metadata-preparation1",
+        "pinkha-w1-structural-native56-20261129-metadata1",
+        "pinkha-w1-structural-native56-current1742-20261129-metadata-preparation1",
+        "pinkha-w1-structural-native56-current1742-20261129-metadata1",
+        "pinkha-w1-structural-replay787-20261129-metadata-preparation1",
+        "pinkha-w1-structural-replay787-20261129-metadata1",
+        "pinkha-w1-structural-replay787-20261129-retention1",
+        "pinkha-w1-structural-sdk827-20261129-metadata-preparation1",
+        "pinkha-w1-structural-sdk827-20261129-metadata1",
+        "pinkha-w1-structural-sdk838-20261129-metadata-preparation1",
+        "pinkha-w1-structural-sdk838-20261129-metadata1",
+        "pinkha-w1-structural-source-intake-20261129-1"
+      ],
+      "unselectedCount": 243,
+      "unselectedNamesRetained": false
+    },
+    "baseAfterNamesPin": {
+      "bytes": 13692,
+      "gitBlob": "afa8b7ada02bd0757876b00cabd309325df25fad",
+      "sha256": "e8352127cb53e054715b76ffdcf14cb30dac0f6bfe6a20acc86ea1b545763b2e"
+    },
+    "baseNameSetUnchanged": true,
+    "anchorLineage": [
+      {
+        "metadata11After": [
+          "2049",
+          "2",
+          "16877",
+          "0",
+          "0",
+          "24",
+          "4096",
+          "8",
+          "1795946849021999087",
+          "1795858723017323876",
+          "1795858723017323876"
+        ],
+        "metadata11Before": [
+          "2049",
+          "2",
+          "16877",
+          "0",
+          "0",
+          "24",
+          "4096",
+          "8",
+          "1795946849021999087",
+          "1795858723017323876",
+          "1795858723017323876"
+        ],
+        "nameAndDescriptorJoined": true,
+        "path": "/"
+      },
+      {
+        "metadata11After": [
+          "2049",
+          "83656",
+          "16877",
+          "0",
+          "0",
+          "14",
+          "4096",
+          "8",
+          "1795998274033857064",
+          "1795618960596079288",
+          "1795618960596079288"
+        ],
+        "metadata11Before": [
+          "2049",
+          "83656",
+          "16877",
+          "0",
+          "0",
+          "14",
+          "4096",
+          "8",
+          "1795998274033857064",
+          "1795618960596079288",
+          "1795618960596079288"
+        ],
+        "nameAndDescriptorJoined": true,
+        "path": "/var"
+      },
+      {
+        "metadata11After": [
+          "2049",
+          "83657",
+          "16877",
+          "0",
+          "0",
+          "299",
+          "24576",
+          "48",
+          "1795995800107486367",
+          "1796003972772252909",
+          "1796003972772252909"
+        ],
+        "metadata11Before": [
+          "2049",
+          "83657",
+          "16877",
+          "0",
+          "0",
+          "299",
+          "24576",
+          "48",
+          "1795995800107486367",
+          "1796003972772252909",
+          "1796003972772252909"
+        ],
+        "nameAndDescriptorJoined": true,
+        "path": "/var/lib"
+      }
+    ],
+    "counts": {
+      "completeRecursiveInventoryRoots": 36,
+      "directoriesWithExclusions": 14,
+      "excludedRootMetadataOnly": 6,
+      "incompleteRoots": 0,
+      "observedEntries": 12953,
+      "selectedRoots": 56,
+      "uniqueObservedInodes": 12951
+    },
+    "observedTotals": {
+      "allocatedBytesFirstObservedAcrossSelectedRoots": "307798016",
+      "observedPathAllocatedBytes": "307806208",
+      "observedPathChargedBytes": "307806258",
+      "observedPathLogicalBytes": "280287160"
+    },
+    "roots": [
+      {
+        "name": "pinkha-c-filesv2-20261126",
+        "path": "/var/lib/pinkha-c-filesv2-20261126",
+        "counts": {
+          "directories": 1,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 1,
+          "regularFiles": 0,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 1
+        }
+      },
+      {
+        "name": "pinkha-c-journal68-gnu-seam-20261129-attempt1",
+        "path": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-attempt1",
+        "counts": {
+          "directories": 4,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 10,
+          "regularFiles": 6,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 10
+        }
+      },
+      {
+        "name": "pinkha-c-journal68-gnu-seam-20261129-attempt2",
+        "path": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-attempt2",
+        "counts": {
+          "directories": 4,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 10,
+          "regularFiles": 6,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 10
+        }
+      },
+      {
+        "name": "pinkha-c-journal68-gnu-seam-20261129-attempt3",
+        "path": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-attempt3",
+        "counts": {
+          "directories": 4,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 10,
+          "regularFiles": 6,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 10
+        }
+      },
+      {
+        "name": "pinkha-c-journal68-gnu-seam-20261129-preparation1",
+        "path": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation1",
+        "counts": {
+          "directories": 1,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 5,
+          "regularFiles": 4,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 5
+        }
+      },
+      {
+        "name": "pinkha-c-journal68-gnu-seam-20261129-preparation2",
+        "path": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation2",
+        "counts": {
+          "directories": 1,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 5,
+          "regularFiles": 4,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 5
+        }
+      },
+      {
+        "name": "pinkha-c-journal68-gnu-seam-20261129-preparation3",
+        "path": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation3",
+        "counts": {
+          "directories": 1,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 5,
+          "regularFiles": 4,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 5
+        }
+      },
+      {
+        "name": "pinkha-c-journal68-gnu-seam-20261129-preparation4",
+        "path": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation4",
+        "counts": {
+          "directories": 1,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 6,
+          "regularFiles": 5,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 6
+        }
+      },
+      {
+        "name": "pinkha-c-journal68-gnu-seam-20261129-preparation5",
+        "path": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation5",
+        "counts": {
+          "directories": 1,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 7,
+          "regularFiles": 6,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 7
+        }
+      },
+      {
+        "name": "pinkha-c-journal68-gnu-seam-20261129-preparation6",
+        "path": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation6",
+        "counts": {
+          "directories": 1,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 7,
+          "regularFiles": 6,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 7
+        }
+      },
+      {
+        "name": "pinkha-c-journal68-gnu-seam-20261129-preparation7",
+        "path": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation7",
+        "counts": {
+          "directories": 1,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 7,
+          "regularFiles": 6,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 7
+        }
+      },
+      {
+        "name": "pinkha-c-journal68-input-delta-20261129-capture1",
+        "path": "/var/lib/pinkha-c-journal68-input-delta-20261129-capture1",
+        "counts": {
+          "directories": 1,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 2,
+          "regularFiles": 1,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 2
+        }
+      },
+      {
+        "name": "pinkha-c-native-preservation-20261126",
+        "path": "/var/lib/pinkha-c-native-preservation-20261126",
+        "counts": {
+          "directories": 44,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 383,
+          "regularFiles": 338,
+          "special": 0,
+          "symlinks": 1,
+          "uniqueInRootInodes": 383
+        }
+      },
+      {
+        "name": "pinkha-e-engine-retained-root-relocation-20261127",
+        "path": "/var/lib/pinkha-e-engine-retained-root-relocation-20261127",
+        "counts": {
+          "directories": 2,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 3,
+          "regularFiles": 1,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 3
+        }
+      },
+      {
+        "name": "pinkha-w1-causal112-carrier-intake-20261129-1",
+        "path": "/var/lib/pinkha-w1-causal112-carrier-intake-20261129-1",
+        "counts": {
+          "directories": 19,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 109,
+          "regularFiles": 90,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 109
+        }
+      },
+      {
+        "name": "pinkha-w1-causal6-component-20261129-attempt2-postclosure1",
+        "path": "/var/lib/pinkha-w1-causal6-component-20261129-attempt2-postclosure1",
+        "counts": {
+          "directories": 2,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 312,
+          "regularFiles": 310,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 312
+        }
+      },
+      {
+        "name": "pinkha-w1-causal6-component-20261129-attempt2-postclosure2",
+        "path": "/var/lib/pinkha-w1-causal6-component-20261129-attempt2-postclosure2",
+        "counts": {
+          "directories": 2,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 373,
+          "regularFiles": 371,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 373
+        }
+      },
+      {
+        "name": "pinkha-w1-causal6-component-20261129-inputs1",
+        "path": "/var/lib/pinkha-w1-causal6-component-20261129-inputs1",
+        "counts": {
+          "directories": 1,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 3,
+          "regularFiles": 2,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 3
+        }
+      },
+      {
+        "name": "pinkha-w1-causal6-component-20261129-inputs827-1",
+        "path": "/var/lib/pinkha-w1-causal6-component-20261129-inputs827-1",
+        "counts": {
+          "directories": 1,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 3,
+          "regularFiles": 2,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 3
+        }
+      },
+      {
+        "name": "pinkha-w1-causal6-component-20261129-postclosure-preparation1",
+        "path": "/var/lib/pinkha-w1-causal6-component-20261129-postclosure-preparation1",
+        "counts": {
+          "directories": 1,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 2,
+          "regularFiles": 1,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 2
+        }
+      },
+      {
+        "name": "pinkha-w1-causal6-component-20261129-postclosure-preparation2",
+        "path": "/var/lib/pinkha-w1-causal6-component-20261129-postclosure-preparation2",
+        "counts": {
+          "directories": 1,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 2,
+          "regularFiles": 1,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 2
+        }
+      },
+      {
+        "name": "pinkha-w1-causal6-component-20261129-shm-attempt1",
+        "path": "/var/lib/pinkha-w1-causal6-component-20261129-shm-attempt1",
+        "counts": {
+          "directories": 2,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 7,
+          "regularFiles": 5,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 7
+        }
+      },
+      {
+        "name": "pinkha-w1-causal6-component-20261129-shm-attempt2",
+        "path": "/var/lib/pinkha-w1-causal6-component-20261129-shm-attempt2",
+        "counts": {
+          "directories": 2,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 8,
+          "regularFiles": 6,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 8
+        }
+      },
+      {
+        "name": "pinkha-w1-causal6-component-20261129-shm-preparation1",
+        "path": "/var/lib/pinkha-w1-causal6-component-20261129-shm-preparation1",
+        "counts": {
+          "directories": 1,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 8,
+          "regularFiles": 7,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 8
+        }
+      },
+      {
+        "name": "pinkha-w1-causal6-component-20261129-shm-preparation2",
+        "path": "/var/lib/pinkha-w1-causal6-component-20261129-shm-preparation2",
+        "counts": {
+          "directories": 1,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 8,
+          "regularFiles": 7,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 8
+        }
+      },
+      {
+        "name": "pinkha-w1-closed-comparer-root-custody-20261127",
+        "path": "/var/lib/pinkha-w1-closed-comparer-root-custody-20261127",
+        "counts": {
+          "directories": 2,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 14,
+          "regularFiles": 10,
+          "special": 0,
+          "symlinks": 2,
+          "uniqueInRootInodes": 14
+        }
+      },
+      {
+        "name": "pinkha-w1-cloud-filesv2-20261127",
+        "path": "/var/lib/pinkha-w1-cloud-filesv2-20261127",
+        "counts": {
+          "directories": 1,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 1,
+          "regularFiles": 0,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 1
+        }
+      },
+      {
+        "name": "pinkha-w1-engine-contracts-20261127",
+        "path": "/var/lib/pinkha-w1-engine-contracts-20261127",
+        "counts": {
+          "directories": 49,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 219,
+          "regularFiles": 169,
+          "special": 0,
+          "symlinks": 1,
+          "uniqueInRootInodes": 219
+        }
+      },
+      {
+        "name": "pinkha-w1-files-queue-component-20261128-attempt1",
+        "path": "/var/lib/pinkha-w1-files-queue-component-20261128-attempt1",
+        "counts": {
+          "directories": 11,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 53,
+          "regularFiles": 42,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 53
+        }
+      },
+      {
+        "name": "pinkha-w1-files-queue-component-20261128-inputs1",
+        "path": "/var/lib/pinkha-w1-files-queue-component-20261128-inputs1",
+        "counts": {
+          "directories": 1,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 3,
+          "regularFiles": 2,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 3
+        }
+      },
+      {
+        "name": "pinkha-w1-files-queue-ram-retirement-20261128-attempt2",
+        "path": "/var/lib/pinkha-w1-files-queue-ram-retirement-20261128-attempt2",
+        "counts": {
+          "directories": 1,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 14,
+          "regularFiles": 13,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 14
+        }
+      },
+      {
+        "name": "pinkha-w1-functional-migration-20261127",
+        "path": "/var/lib/pinkha-w1-functional-migration-20261127",
+        "counts": {
+          "directories": 86,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 310,
+          "regularFiles": 216,
+          "special": 0,
+          "symlinks": 8,
+          "uniqueInRootInodes": 310
+        }
+      },
+      {
+        "name": "pinkha-w1-journal68-inverse10-intake-20261129-1",
+        "path": "/var/lib/pinkha-w1-journal68-inverse10-intake-20261129-1",
+        "counts": {
+          "directories": 2,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 11,
+          "regularFiles": 9,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 11
+        }
+      },
+      {
+        "name": "pinkha-w1-native-preserving-root-review-20261129-1",
+        "path": "/var/lib/pinkha-w1-native-preserving-root-review-20261129-1",
+        "counts": {
+          "directories": 1,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 2,
+          "regularFiles": 1,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 2
+        }
+      },
+      {
+        "name": "pinkha-w1-native-preserving-source-composition-20261129-prepared1",
+        "path": "/var/lib/pinkha-w1-native-preserving-source-composition-20261129-prepared1",
+        "counts": {
+          "directories": 42,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 149,
+          "regularFiles": 107,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 149
+        }
+      },
+      {
+        "name": "pinkha-w1-offhost-custody-20261127",
+        "path": "/var/lib/pinkha-w1-offhost-custody-20261127",
+        "counts": {
+          "directories": 8,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 27,
+          "regularFiles": 19,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 27
+        }
+      },
+      {
+        "name": "pinkha-w1-original156-retirement-20261127",
+        "path": "/var/lib/pinkha-w1-original156-retirement-20261127",
+        "counts": {
+          "directories": 5,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 24,
+          "regularFiles": 19,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 24
+        }
+      },
+      {
+        "name": "pinkha-w1-root-swift-offhost-custody-20261127",
+        "path": "/var/lib/pinkha-w1-root-swift-offhost-custody-20261127",
+        "counts": {
+          "directories": 13,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 4,
+          "observedEntries": 43,
+          "regularFiles": 28,
+          "special": 0,
+          "symlinks": 2,
+          "uniqueInRootInodes": 41
+        }
+      },
+      {
+        "name": "pinkha-w1-sdk827-56-carrier-intake-20261129-1",
+        "path": "/var/lib/pinkha-w1-sdk827-56-carrier-intake-20261129-1",
+        "counts": {
+          "directories": 7,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 55,
+          "regularFiles": 48,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 55
+        }
+      },
+      {
+        "name": "pinkha-w1-structural-component-20261128-attempt1",
+        "path": "/var/lib/pinkha-w1-structural-component-20261128-attempt1",
+        "counts": {
+          "directories": 123,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 1632,
+          "regularFiles": 1509,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 1632
+        }
+      },
+      {
+        "name": "pinkha-w1-structural-component-20261128-inputs2",
+        "path": "/var/lib/pinkha-w1-structural-component-20261128-inputs2",
+        "counts": {
+          "directories": 1,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 6,
+          "regularFiles": 5,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 6
+        }
+      },
+      {
+        "name": "pinkha-w1-structural-component-20261128-metadata1",
+        "path": "/var/lib/pinkha-w1-structural-component-20261128-metadata1",
+        "counts": {
+          "directories": 319,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 1529,
+          "regularFiles": 1210,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 1529
+        }
+      },
+      {
+        "name": "pinkha-w1-structural-component-20261128-retained-qualification1",
+        "path": "/var/lib/pinkha-w1-structural-component-20261128-retained-qualification1",
+        "counts": {
+          "directories": 1,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 4,
+          "regularFiles": 3,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 4
+        }
+      },
+      {
+        "name": "pinkha-w1-structural-integrations22-20261128-metadata1",
+        "path": "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1",
+        "counts": {
+          "directories": 319,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 1842,
+          "regularFiles": 1523,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 1842
+        }
+      },
+      {
+        "name": "pinkha-w1-structural-native56-20261129-metadata-preparation1",
+        "path": "/var/lib/pinkha-w1-structural-native56-20261129-metadata-preparation1",
+        "counts": {
+          "directories": 1,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 3,
+          "regularFiles": 2,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 3
+        }
+      },
+      {
+        "name": "pinkha-w1-structural-native56-20261129-metadata1",
+        "path": "/var/lib/pinkha-w1-structural-native56-20261129-metadata1",
+        "counts": {
+          "directories": 340,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 2238,
+          "regularFiles": 1898,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 2238
+        }
+      },
+      {
+        "name": "pinkha-w1-structural-native56-current1742-20261129-metadata-preparation1",
+        "path": "/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata-preparation1",
+        "counts": {
+          "directories": 1,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 1,
+          "regularFiles": 0,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 1
+        }
+      },
+      {
+        "name": "pinkha-w1-structural-native56-current1742-20261129-metadata1",
+        "path": "/var/lib/pinkha-w1-structural-native56-current1742-20261129-metadata1",
+        "counts": {
+          "directories": 1,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 1,
+          "regularFiles": 0,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 1
+        }
+      },
+      {
+        "name": "pinkha-w1-structural-replay787-20261129-metadata-preparation1",
+        "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata-preparation1",
+        "counts": {
+          "directories": 1,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 3,
+          "regularFiles": 2,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 3
+        }
+      },
+      {
+        "name": "pinkha-w1-structural-replay787-20261129-metadata1",
+        "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1",
+        "counts": {
+          "directories": 320,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 1773,
+          "regularFiles": 1453,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 1773
+        }
+      },
+      {
+        "name": "pinkha-w1-structural-replay787-20261129-retention1",
+        "path": "/var/lib/pinkha-w1-structural-replay787-20261129-retention1",
+        "counts": {
+          "directories": 1,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 3,
+          "regularFiles": 2,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 3
+        }
+      },
+      {
+        "name": "pinkha-w1-structural-sdk827-20261129-metadata-preparation1",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata-preparation1",
+        "counts": {
+          "directories": 1,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 3,
+          "regularFiles": 2,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 3
+        }
+      },
+      {
+        "name": "pinkha-w1-structural-sdk827-20261129-metadata1",
+        "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1",
+        "counts": {
+          "directories": 320,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 1687,
+          "regularFiles": 1367,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 1687
+        }
+      },
+      {
+        "name": "pinkha-w1-structural-sdk838-20261129-metadata-preparation1",
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata-preparation1",
+        "counts": {
+          "directories": 1,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 1,
+          "regularFiles": 0,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 1
+        }
+      },
+      {
+        "name": "pinkha-w1-structural-sdk838-20261129-metadata1",
+        "path": "/var/lib/pinkha-w1-structural-sdk838-20261129-metadata1",
+        "counts": {
+          "directories": 1,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 1,
+          "regularFiles": 0,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 1
+        }
+      },
+      {
+        "name": "pinkha-w1-structural-source-intake-20261129-1",
+        "path": "/var/lib/pinkha-w1-structural-source-intake-20261129-1",
+        "counts": {
+          "directories": 1,
+          "inodesSeenInEarlierRoot": 0,
+          "multipleLinkRegularEntries": 0,
+          "observedEntries": 5,
+          "regularFiles": 4,
+          "special": 0,
+          "symlinks": 0,
+          "uniqueInRootInodes": 5
+        }
+      }
+    ],
+    "capacityBefore": {
+      "availableBytes": "916148224",
+      "fragmentBytes": "4096",
+      "freeBytes": "932925440",
+      "source": "actual anchored Root fstatvfs"
+    },
+    "capacityAfter": {
+      "availableBytes": "916135936",
+      "fragmentBytes": "4096",
+      "freeBytes": "932913152",
+      "source": "actual anchored Root fstatvfs"
+    }
+  },
+  "custody": {
+    "allOwnedDescriptorsAndIteratorsClosed": true,
+    "cleanupErrors": [],
+    "uncertainOwnedDescriptors": [],
+    "uncertainIterator": null,
+    "descriptorFailure": false,
+    "error": null
+  },
+  "boundaries": {
+    "bounds": {
+      "depthBelowSelectedRoot": 16,
+      "directVarLibNames": 8192,
+      "metadataHashStreamBytes": 67108864,
+      "observedEntries": 100000,
+      "ownedDescriptors": 32,
+      "ownedScanners": 1,
+      "relativePathBytes": 4096,
+      "retainedSkipSamples": 32,
+      "selectedRoots": 256
+    },
+    "limits": [
+      {
+        "applied": [
+          268435456,
+          268435456
+        ],
+        "before": [
+          -1,
+          -1
+        ],
+        "name": "AS",
+        "requested": [
+          268435456,
+          268435456
+        ]
+      },
+      {
+        "applied": [
+          20,
+          25
+        ],
+        "before": [
+          -1,
+          -1
+        ],
+        "name": "CPU",
+        "requested": [
+          20,
+          25
+        ]
+      },
+      {
+        "applied": [
+          32,
+          32
+        ],
+        "before": [
+          1024,
+          524288
+        ],
+        "name": "NOFILE",
+        "requested": [
+          32,
+          32
+        ]
+      },
+      {
+        "applied": [
+          0,
+          0
+        ],
+        "before": [
+          -1,
+          -1
+        ],
+        "name": "FSIZE",
+        "requested": [
+          0,
+          0
+        ]
+      },
+      {
+        "applied": [
+          0,
+          0
+        ],
+        "before": [
+          0,
+          -1
+        ],
+        "name": "CORE",
+        "requested": [
+          0,
+          0
+        ]
+      }
+    ],
+    "workSecondsLimit": 25,
+    "finalizationAbsoluteSecondsLimit": 30,
+    "requiredOuterSeconds": 40,
+    "guards": 113583,
+    "metadataHashStreamBytes": 3011288,
+    "filePayloadBytesRead": 0,
+    "symlinkTargetsRead": 0,
+    "symlinksFollowed": 0,
+    "filesystemWriteCalls": 0,
+    "filesDeleted": 0,
+    "directoriesDeleted": 0,
+    "signalsSentToOtherProcesses": 0,
+    "processCensusPerformed": false,
+    "mountTopologySurveyPerformed": false,
+    "sameDeviceBindAliasesIndependentlyExcluded": false,
+    "procFilesRead": 0,
+    "compilers": 0,
+    "GoQueries": 0,
+    "children": 0,
+    "testEvents": 0,
+    "timersInstalled": 0,
+    "signalHandlersInstalled": 0,
+    "crossDeviceDescents": 0,
+    "disposableBytesEstablished": false,
+    "recoveryOrDuplicateBytesEstablished": false,
+    "borrowerAbsenceEstablished": false,
+    "disposalAuthorizedByThisInventory": false,
+    "reclaimedBytes": 0,
+    "fullDescendantMetadataManifestRetained": false,
+    "metadataStreamsAreHashesOfObservedMetadataOnly": true,
+    "snapshotScope": "per-entry metadata pairs and before/after directory names/full11; not an atomic global content or allocation snapshot",
+    "requiredLaterReview": "Select exact historical roots, retain original complete ownership and terminal evidence, prove current members and recovery/nonunique status, and obtain a fresh bounded borrower/activity check plus exact owner release before any disposal."
+  },
+  "conclusions": [
+    "The single original provider returned ok=true, returncode=0 and duration=2.37 seconds. Both frame and decoded observation retain their exact scope-only status. All three original blobs were fetched whole and joined by bytes, SHA-256 and Git blob identity; gzip CRC, EOF, ISIZE, raw bytes and raw hash were checked.",
+    "56 selected direct /var/lib roots were observed. Source root states are 36 complete metadata traversals, 14 traversals with explicit exclusions and 6 root-metadata-only exclusions; no incomplete roots are reported. Root independently summed 12,953 observed metadata entries and per-root counts and allocation totals.",
+    "The source reports 12,951 distinct observed inodes. A complete descendant metadata set is not retained, so Root does not claim a second independent reconstruction of that unique-inode cardinality. The retained stream hashes are metadata evidence, not a recovery manifest or file-content duplicate proof.",
+    "All selected root before/after full-11 metadata pairs, the complete /var/lib name-set pin and the three anchor-lineage full-11 pairs were checked equal. Names/metadata of expressly protected descendants can be excluded. No file payload, symlink target, process census or mount topology was read.",
+    "After available ROOT bytes are 916,135,936; before were 916,148,224. The -12,288 difference is observed without attribution. Available bytes do not meet GNU initial 1,090,519,040: the remaining gap is 174,383,104. No GNU installation, build, actual capture or Native run is authorized by this inventory alone.",
+    "No deletion, filesystem write, child, compiler, Go query, test event, signal to another process or reclaimed byte occurred within the source's observed target actions. Interpreter startup and SentinelX transport/audit are outside the target-I/O claim.",
+    "Requested rlimits are ceilings; applied values were recomputed against inherited minima. AS=256 MiB, CPU=20/25 seconds, NOFILE=32, FSIZE=0 and CORE=0 were verified. Actual owned descriptors and scanner are all closed; no uncertain ownership or cleanup errors remain.",
+    "Observed allocation is not reclaimable capacity. Prefix selection and root uid do not establish lifecycle ownership, borrower absence, byte-complete preservation, absence of same-device bind aliases, or permission to discard any artifact. Current SDK838, Native1742, Heart17, account/space/store data, C native-preservation and functional-migration roots remain protected.",
+    "Any historical staging relocation must separately establish the exact complete source set, current-consumer and borrower state, destination capacity, complete copy and readback, protected-data exclusions and a bounded source-release plan. The inventory provides leads only.",
+    "No accepted migration, network, ACL, P2P, prior synthetic suite, Native10 observer, account reopen or cloud operation was repeated."
+  ],
+  "fullSuccessOrReleaseClaim": false,
+  "pendingPhysicalPrerequisites": [
+    "Original migration156 secure key/device backup",
+    "FilesV2 current cloud capacity or authorized operating quota path",
+    "Oracle ROOT capacity for unchanged GNU/capture/Native gates",
+    "New actual Journal11 and Native56 caller8 witnesses after source review",
+    "GNU8 install/run, final capture, Journal68, Native117/Swift23/Native56/Heart17 and coordinated Apple gates"
+  ]
+}

@@ -1,0 +1,353 @@
+{
+  "schema": "pinkha-gnu7-dependent-chain-corrected-source-peer-v1",
+  "status": "SOURCE_CLEAR_FOCUSED_NEW_RECEIVED_FAULTS_PENDING",
+  "reviewer": "N /root/network_files",
+  "implementationOwner": "C /root/migration",
+  "actualDispatchOwner": "Root /root",
+  "predecessorBlockedReview": {
+    "gitBlob": "2bec698e7a16e66533ae295b4b4568ea07bbd982",
+    "bytes": 22904,
+    "sha256": "65d6fc707a8f8ae480fe39cce2d4464ee04440b2a84e9a2b581cc8cea38d0e02"
+  },
+  "completeHistoricalInverses": {
+    "original50": {
+      "gitBlob": "6867ab468340fba636d7ca059e1c326603448833",
+      "bytes": 2025461,
+      "sha256": "a537c59d233d0256351959ae2f35e1c53bb3dc10f6cff981aaa9945a457a27c3"
+    },
+    "dependent13": {
+      "gitBlob": "df3e6187d28501ae96732cf717ee61a0b4cf0999",
+      "bytes": 1887945,
+      "sha256": "9c4fbe90ff0c8ef489b5ca22e5c690d158f92be994c988eede5b5b2d45c551be"
+    },
+    "verified": "Complete whole forward/reverse and all 151 declared top-level spans were independently closed in the preserved blocked review; unchanged bodies are reused without replay."
+  },
+  "current": {
+    "core": {
+      "gitBlob": "8a94cb603657bbdbedec23333a9dec510815f7b0",
+      "bytes": 120332,
+      "sha256": "e632975889a648c48e68be03d71dcb5b84768f76753b511a5b3b8265d54b1e34"
+    },
+    "supervisor": {
+      "gitBlob": "f2c2a0878a4750890b97ce2ec60492b110e7a4b5",
+      "bytes": 90555,
+      "sha256": "0468a1573ba13ff0c2324b40f6729df72858a4ef271fd26dabee6a3692cd2a5e"
+    },
+    "parent": {
+      "gitBlob": "f35c730321451a635afc1d77cfc2d9bef0b5075e",
+      "bytes": 69621,
+      "sha256": "4cab5765ec43863565ff4553fee948adca6ca56ca078e561429a4c7935423a8a"
+    },
+    "entry": {
+      "gitBlob": "20d30e5befa8b2b6626cca5a548d62681721d76d",
+      "bytes": 6844,
+      "sha256": "7c01c45dae854ead0aebc9738e0399a8fd8539772c30985cc5a47858312c373d"
+    },
+    "installer": {
+      "gitBlob": "6096d6f2d8e6efd01b5f9d2700c80e092e5d3cde",
+      "bytes": 959933,
+      "sha256": "0c01b37c197733f8035602f14f4e606ad8cb37a96b8f1c4639074d94410fda0b"
+    },
+    "decodedSupervisorLoader": {
+      "gitBlob": "fb9e701ee532a7397390c93a3c3c3b7543b04324",
+      "bytes": 3707,
+      "sha256": "4f33f304fc184f616a871c70d1a7c979b22a014e2fe47589ca9e805188fd9e95"
+    },
+    "runAction": {
+      "gitBlob": "85efa5c583d7c02c6ccce3b6db874d5e94f08ed3",
+      "bytes": 10433,
+      "sha256": "1dfa917237edc21f619c6897a345273e1cf741f0430410d7906591664ccef264"
+    },
+    "inverse": {
+      "gitBlob": "67fc72861f31cfc55a6ffdb411a6cfcd461ba259",
+      "bytes": 888416,
+      "sha256": "cbadacd8fbb1a2db2a69d181142b7e7a0bdec0d594ea3b2b7f53f193bd4de21b"
+    },
+    "contract": {
+      "gitBlob": "b2ef650fc6407b37465ad8ce889da5a2bbb069f2",
+      "bytes": 38813,
+      "sha256": "1d0be39b5f1a0b22fd28054311f241dd21620d1fcf222cf2af17d92f7695b8b9"
+    }
+  },
+  "findings": [
+    {
+      "gitBlob": "e352b7a1d249351a0d25ee02ab27b4715f371128",
+      "bytes": 5500,
+      "sha256": "fe0add2c6348db1667d0e92e91572f9bf85bad7e00bc30eeea9c8ebc7a40a4a4"
+    },
+    {
+      "gitBlob": "ccf735a36c88b5b17459f23281851beb32cbe4cc",
+      "bytes": 5395,
+      "sha256": "8ec78ffa1d267b0ad0b192396a11e0e6494f10a7615667d903458d1f68767d0e"
+    },
+    {
+      "gitBlob": "718e8b74f3f0f66ec02b982fe2c2afc21e61b66f",
+      "bytes": 11397,
+      "sha256": "74c89aefad6aeb477f00481bceff572b35df6f31da2334318c7d394264193224"
+    },
+    {
+      "gitBlob": "01a88b0744d2da5c9c4d3a2655f461687e2e2928",
+      "bytes": 4400,
+      "sha256": "f0c47bfd8393c8bbcf7636e3bc1466263fc0da70154f28a8138ed8e35133c400"
+    }
+  ],
+  "checks": {
+    "wholeNewReadbacks": true,
+    "completeDirectInverse": {
+      "sources": [
+        {
+          "role": "supervisor",
+          "rules": 1,
+          "occurrences": 1,
+          "forward": true,
+          "reverse": true
+        },
+        {
+          "role": "parent",
+          "rules": 2,
+          "occurrences": 2,
+          "forward": true,
+          "reverse": true
+        },
+        {
+          "role": "entry",
+          "rules": 7,
+          "occurrences": 7,
+          "forward": true,
+          "reverse": true
+        },
+        {
+          "role": "installer",
+          "rules": 5,
+          "occurrences": 5,
+          "forward": true,
+          "reverse": true
+        }
+      ],
+      "decodedLoader": {
+        "rules": 8,
+        "forward": true,
+        "reverse": true
+      }
+    },
+    "completeEntryFiveRuleCustodyInverse": {
+      "checks": [
+        {
+          "role": "entry",
+          "rules": 5,
+          "forward": true,
+          "reverse": true
+        },
+        {
+          "role": "supervisor",
+          "rules": 5,
+          "forward": true,
+          "reverse": true
+        }
+      ],
+      "runActionOnlyWholeFunction": true,
+      "changedFunction": {
+        "gitBlob": "85efa5c583d7c02c6ccce3b6db874d5e94f08ed3",
+        "bytes": 10433,
+        "sha256": "1dfa917237edc21f619c6897a345273e1cf741f0430410d7906591664ccef264"
+      }
+    },
+    "exactEightRuleWholeHelperContext": {
+      "rules": 8,
+      "occurrences": 19,
+      "donorBlock": {
+        "gitBlob": "224df48389d840b0bc47694010880321396653f5",
+        "bytes": 2112,
+        "sha256": "779ec10a84455f164548c66aebbf542d4231d174f701a43a334df3c89d8a39d1"
+      },
+      "loaderBlock": {
+        "gitBlob": "e5a27bfc6074b1787268092ec13e044c171becfa",
+        "bytes": 2139,
+        "sha256": "38bf8fe91cf0d60c078ff995ec9ffbb03dbda8dd849330997128ed72133c66c8"
+      },
+      "forward": true,
+      "reverse": true
+    },
+    "sixWholeControls": {
+      "payload": {
+        "gitBlob": "5a1e3919fcc807220c38cda425af321191101088",
+        "bytes": 936635,
+        "sha256": "e6b7fccc7535ffebc40ff33a51c1c01ce3381831d038d3333308f1392b47089a"
+      },
+      "rows": [
+        {
+          "name": "gnu_seam.py",
+          "pin": {
+            "gitBlob": "f35c730321451a635afc1d77cfc2d9bef0b5075e",
+            "bytes": 69621,
+            "sha256": "4cab5765ec43863565ff4553fee948adca6ca56ca078e561429a4c7935423a8a"
+          },
+          "mode": 384,
+          "encoding": "base64"
+        },
+        {
+          "name": "gnu_boundary_probe.py",
+          "pin": {
+            "gitBlob": "f2c2a0878a4750890b97ce2ec60492b110e7a4b5",
+            "bytes": 90555,
+            "sha256": "0468a1573ba13ff0c2324b40f6729df72858a4ef271fd26dabee6a3692cd2a5e"
+          },
+          "mode": 384,
+          "encoding": "base64"
+        },
+        {
+          "name": "gnu_inputs.py",
+          "pin": {
+            "gitBlob": "8a94cb603657bbdbedec23333a9dec510815f7b0",
+            "bytes": 120332,
+            "sha256": "e632975889a648c48e68be03d71dcb5b84768f76753b511a5b3b8265d54b1e34"
+          },
+          "mode": 384,
+          "encoding": "base64"
+        },
+        {
+          "name": "gnu-packet.json",
+          "pin": {
+            "name": "gnu-packet.json",
+            "bytes": 152926,
+            "sha256": "263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1",
+            "gitBlob": "3ae427536cdb2de7d72bde27047cfb2973c958e3",
+            "mode": 384
+          },
+          "mode": 384,
+          "encoding": "base64"
+        },
+        {
+          "name": "gnu-retained-attempt3.json",
+          "pin": {
+            "name": "gnu-retained-attempt3.json",
+            "bytes": 205280,
+            "sha256": "baf551078c91df350acc807e89dbc641334725c8976fee33b81106213731c263",
+            "gitBlob": "56eca29b0cacbbfb490ca477eaa597439211d696",
+            "mode": 384
+          },
+          "mode": 384,
+          "encoding": "base64"
+        },
+        {
+          "name": "gnu-current-transition.json",
+          "pin": {
+            "name": "gnu-current-transition.json",
+            "bytes": 187990,
+            "sha256": "b2ae60578f635ed087333ea5c3ee68daf511d8796054e4c36b9b9c758b47a263",
+            "gitBlob": "ff0d597ce5009d4f0b20c46ba5b856295301dbcd",
+            "mode": 384,
+            "encoding": "gzip-base64-fixed",
+            "gzipBytes": 62706,
+            "gzipSHA256": "5d5b3a12509b519ec6f1c8713abfa7bee0639bd41a05f35d9bafb71387156417"
+          },
+          "mode": 384,
+          "encoding": "unchanged already whole-decoded gzip"
+        }
+      ],
+      "totalBytes": 826704,
+      "roundedFileBytes": 839680,
+      "directoryAndParentReserve": 131072,
+      "reservation": 970752,
+      "unchangedFourRows": true,
+      "numericPolicyExact": true
+    },
+    "entryParentBytes": 69621,
+    "entryParentSHA256": "4cab5765ec43863565ff4553fee948adca6ca56ca078e561429a4c7935423a8a",
+    "loaderSourceBytes": 90555,
+    "loaderOneByteEOFCeiling": 90556,
+    "loaderSourceSHA256": "0468a1573ba13ff0c2324b40f6729df72858a4ef271fd26dabee6a3692cd2a5e",
+    "loaderSizeChecks": 3,
+    "loaderWholeHashChecks": 1,
+    "allFourOtherRawRowsUnchanged": true,
+    "fixedGzipBytesReusedFromIndependentOriginalRoundtrip": true,
+    "installationLimitsExact": true,
+    "runtimeLimitsExact": true
+  },
+  "sourceReview": {
+    "entry": [
+      "Read both complete new helpers and their exact original top-level caller substitutions.",
+      "Two preallocated descriptor/uncertainty/error records exist before acquisition. ALRM/TERM/INT are masked over open/publication and close/publication.",
+      "An ambiguous numeric close is retained and never retried. Cleanup proceeds across remaining certain records and latches failure.",
+      "Positive empty custody plus no prior failure is mandatory before original same-PID parent exec; all original source/owner/full11/argument/five-second guards remain."
+    ],
+    "runAction": [
+      "Read the entire 10,433-byte actual function and five complete inner rules, not a replacement verifier.",
+      "Executable custody is allocated before the actual resolver return, is masked through publication, and marks uncertainty before os.close.",
+      "A first close failure is retained and the immediate finally performs no second close syscall on that descriptor.",
+      "Timer, executable, selector, each stream, and direct-child cleanup have separate catches. Any original error or cleanup error remains fatal.",
+      "The unchanged event loop, child identity/waitid/reap gates, source input policy, argv/environment/stdin and per-action/enclosing bounds remain exact."
+    ],
+    "loader": [
+      "Read the complete 3,707-byte embedded source and all original and changed statements.",
+      "Both acquired path-walk descriptors stay in fixed custody; predecessor close failure cannot transfer the new descriptor or retry the uncertain predecessor.",
+      "The source and parent are independently closed through nested cleanup; no compile/exec is reached before positive complete closure.",
+      "All three size assertions, one-byte EOF reservation and whole SHA bind the final 90,555-byte supervisor; original argument/flags/path/full11/read guards remain."
+    ],
+    "parentAndInstaller": [
+      "The parent changes only BOUNDARY_PIN and the complete embedded loader; all other algorithms including Root-reviewed opened() and exact F9 stay unchanged.",
+      "The installer changes only the complete parent/supervisor rows, measured raw totals and canonical payload hash; all installation/custody/decompression/resource algorithms remain exact.",
+      "Current six raw bodies, five canonical base64 representations, unchanged sixth gzip body, exact aggregate and per-file reservations, source cap and payload cap are independently joined."
+    ]
+  },
+  "closedExecutableInventory": [
+    {
+      "role": "entry",
+      "scope": "Same-PID isolated re-entry and whole pinned parent exec.",
+      "review": "Whole original plus exact corrections."
+    },
+    {
+      "role": "parent",
+      "scope": "Whole source module loader, exact F9_SOURCE and SUPERVISOR_LOADER.",
+      "review": "Whole original, exact F9 identity reuse and complete corrected loader."
+    },
+    {
+      "role": "supervisor",
+      "scope": "Whole pinned core module loader and sole run_action child boundary.",
+      "review": "Whole original plus complete corrected function."
+    },
+    {
+      "role": "core",
+      "scope": "Received-source qualifiers and Inputs implementation.",
+      "review": "Independent Root core custody source peer and accepted focused26 reused; N does not self-clear its own core changes."
+    },
+    {
+      "role": "installer",
+      "scope": "Three Python source parse operations, three JSON data parse operations; no child execution.",
+      "review": "Complete original executable body plus exact five data/pin substitutions."
+    }
+  ],
+  "reusedIndependentAuthority": {
+    "coreAndParentCustody": {
+      "gitBlob": "7d5152f2c5df985f421a5f2e0f4689d335cd4d27",
+      "bytes": 5701,
+      "sha256": "82d9c569fce5e1a768b7819105991683d4c8d89352181c40b2b53c35b2f0dca7"
+    },
+    "actual26": {
+      "gitBlob": "db9fc1e1c84ccb6cca4e4184062c703828e8b66d",
+      "bytes": 6327,
+      "sha256": "bd008197c68ad350161cc1295ae37e0095ea063d0632ccdd9dfe1c0506482e44"
+    },
+    "f9": {
+      "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+      "bytes": 9527,
+      "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+    }
+  },
+  "remainingGate": {
+    "oneFocusedWorker": "Pending frozen received-only entry/loader/full-run_action fake-I/O worker and Root's one actual result.",
+    "oldAcceptedSuites": "The original26/64/19/8 are not replayed.",
+    "hostAdmission": "Root must still close actual fresh resource/current-input/installation/original-job gates. This peer is no host or runtime authorization."
+  },
+  "activity": {
+    "targetFilesystemReads": 0,
+    "targetWrites": 0,
+    "children": 0,
+    "networkToOracle": 0,
+    "PythonParseOrExecution": 0,
+    "Go": 0,
+    "GNU": 0,
+    "sourceTransforms": "Pure received-byte JavaScript and Git whole readbacks only.",
+    "runtimeAcceptance": false
+  }
+}

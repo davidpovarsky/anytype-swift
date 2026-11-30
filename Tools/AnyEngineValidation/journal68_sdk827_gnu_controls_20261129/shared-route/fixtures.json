@@ -1,0 +1,304 @@
+{
+  "schema": "pinkha-empty-ipv4-route-fixtures-v1",
+  "helper": {
+    "gitBlob": "717597f81388fff07f0abaf90c48c5c4194000c0",
+    "bytes": 358,
+    "sha256": "093eb74b6ffd2259abd3fd6feed2bd40a30224be886599ffd83bb799d8759362"
+  },
+  "expectedHeader": {
+    "base64": "SWZhY2UJRGVzdGluYXRpb24JR2F0ZXdheSAJRmxhZ3MJUmVmQ250CVVzZQlNZXRyaWMJTWFzawkJTVRVCVdpbmRvdwlJUlRUICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAo=",
+    "bytes": 128,
+    "sha256": "9bfb5e4beb5b2844bc6a69d6d480a47995940f888d810efdb2afbf2e8cc5292e",
+    "columns": [
+      "Iface",
+      "Destination",
+      "Gateway",
+      "Flags",
+      "RefCnt",
+      "Use",
+      "Metric",
+      "Mask",
+      "MTU",
+      "Window",
+      "IRTT"
+    ]
+  },
+  "actualEmptyDiagnostic": {
+    "gitBlob": "355bd9223825269a871f3c721ec30e22a406eab3",
+    "bytes": 3736,
+    "sha256": "f35edf6969b7203a04ee96ebc5ac8d2a38e0d6cc3967ce7a8ba13025bdf24763"
+  },
+  "upstreamPrimary": {
+    "repository": "torvalds/linux",
+    "ref": "v6.17",
+    "path": "net/ipv4/fib_trie.c",
+    "gitBlob": "59a6f0a9638f99a50f89d0903b16922ebf4d8bae",
+    "bytes": 74519,
+    "sha256": "58663298697b0d25d4b885d19890edc01e6e7a5fa1a9ee36e7bbb5baa86502e9",
+    "url": "https://raw.githubusercontent.com/torvalds/linux/v6.17/net/ipv4/fib_trie.c"
+  },
+  "cases": [
+    {
+      "name": "actual-fresh-namespace-zero-byte-table",
+      "type": "str",
+      "base64": "",
+      "expected": true
+    },
+    {
+      "name": "upstream-exact-padded-header-only",
+      "type": "str",
+      "base64": "SWZhY2UJRGVzdGluYXRpb24JR2F0ZXdheSAJRmxhZ3MJUmVmQ250CVVzZQlNZXRyaWMJTWFzawkJTVRVCVdpbmRvdwlJUlRUICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAo=",
+      "expected": true
+    },
+    {
+      "name": "space-only",
+      "type": "str",
+      "base64": "IA==",
+      "expected": false
+    },
+    {
+      "name": "tab-only",
+      "type": "str",
+      "base64": "CQ==",
+      "expected": false
+    },
+    {
+      "name": "lf-only",
+      "type": "str",
+      "base64": "Cg==",
+      "expected": false
+    },
+    {
+      "name": "cr-only",
+      "type": "str",
+      "base64": "DQ==",
+      "expected": false
+    },
+    {
+      "name": "crlf-only",
+      "type": "str",
+      "base64": "DQo=",
+      "expected": false
+    },
+    {
+      "name": "128-spaces",
+      "type": "str",
+      "base64": "ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA=",
+      "expected": false
+    },
+    {
+      "name": "vertical-tab-only",
+      "type": "str",
+      "base64": "Cw==",
+      "expected": false
+    },
+    {
+      "name": "form-feed-only",
+      "type": "str",
+      "base64": "DA==",
+      "expected": false
+    },
+    {
+      "name": "nul-only",
+      "type": "str",
+      "base64": "AA==",
+      "expected": false
+    },
+    {
+      "name": "header-no-final-lf",
+      "type": "str",
+      "base64": "SWZhY2UJRGVzdGluYXRpb24JR2F0ZXdheSAJRmxhZ3MJUmVmQ250CVVzZQlNZXRyaWMJTWFzawkJTVRVCVdpbmRvdwlJUlRUICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIA==",
+      "expected": false
+    },
+    {
+      "name": "header-unpadded-lf",
+      "type": "str",
+      "base64": "SWZhY2UJRGVzdGluYXRpb24JR2F0ZXdheSAJRmxhZ3MJUmVmQ250CVVzZQlNZXRyaWMJTWFzawkJTVRVCVdpbmRvdwlJUlRUCg==",
+      "expected": false
+    },
+    {
+      "name": "header-126-columns",
+      "type": "str",
+      "base64": "SWZhY2UJRGVzdGluYXRpb24JR2F0ZXdheSAJRmxhZ3MJUmVmQ250CVVzZQlNZXRyaWMJTWFzawkJTVRVCVdpbmRvdwlJUlRUICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCg==",
+      "expected": false
+    },
+    {
+      "name": "header-128-columns",
+      "type": "str",
+      "base64": "SWZhY2UJRGVzdGluYXRpb24JR2F0ZXdheSAJRmxhZ3MJUmVmQ250CVVzZQlNZXRyaWMJTWFzawkJTVRVCVdpbmRvdwlJUlRUICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAK",
+      "expected": false
+    },
+    {
+      "name": "header-extra-lf",
+      "type": "str",
+      "base64": "SWZhY2UJRGVzdGluYXRpb24JR2F0ZXdheSAJRmxhZ3MJUmVmQ250CVVzZQlNZXRyaWMJTWFzawkJTVRVCVdpbmRvdwlJUlRUICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAoK",
+      "expected": false
+    },
+    {
+      "name": "leading-lf-header",
+      "type": "str",
+      "base64": "CklmYWNlCURlc3RpbmF0aW9uCUdhdGV3YXkgCUZsYWdzCVJlZkNudAlVc2UJTWV0cmljCU1hc2sJCU1UVQlXaW5kb3cJSVJUVCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAK",
+      "expected": false
+    },
+    {
+      "name": "leading-space-header",
+      "type": "str",
+      "base64": "IElmYWNlCURlc3RpbmF0aW9uCUdhdGV3YXkgCUZsYWdzCVJlZkNudAlVc2UJTWV0cmljCU1hc2sJCU1UVQlXaW5kb3cJSVJUVCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAK",
+      "expected": false
+    },
+    {
+      "name": "header-crlf",
+      "type": "str",
+      "base64": "SWZhY2UJRGVzdGluYXRpb24JR2F0ZXdheSAJRmxhZ3MJUmVmQ250CVVzZQlNZXRyaWMJTWFzawkJTVRVCVdpbmRvdwlJUlRUICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIA0K",
+      "expected": false
+    },
+    {
+      "name": "header-extra-space-after-lf",
+      "type": "str",
+      "base64": "SWZhY2UJRGVzdGluYXRpb24JR2F0ZXdheSAJRmxhZ3MJUmVmQ250CVVzZQlNZXRyaWMJTWFzawkJTVRVCVdpbmRvdwlJUlRUICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAog",
+      "expected": false
+    },
+    {
+      "name": "header-swapped-field-names",
+      "type": "str",
+      "base64": "SWZhY2UJRGVzdGluYXRpb24JR2F0ZXdheSAJRmxhZ3MJVXNlCVJlZkNudAlNZXRyaWMJTWFzawkJTVRVCVdpbmRvdwlJUlRUICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAo=",
+      "expected": false
+    },
+    {
+      "name": "header-misspelled-field",
+      "type": "str",
+      "base64": "SWZhY2UJRGVzdGluYXRpb24JR2F0ZXdheiAJRmxhZ3MJUmVmQ250CVVzZQlNZXRyaWMJTWFzawkJTVRVCVdpbmRvdwlJUlRUICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAo=",
+      "expected": false
+    },
+    {
+      "name": "old-prefix-only",
+      "type": "str",
+      "base64": "SWZhY2U=",
+      "expected": false
+    },
+    {
+      "name": "old-prefix-malformed",
+      "type": "str",
+      "base64": "SWZhY2Ugbm90IGEgcm91dGUgaGVhZGVyCg==",
+      "expected": false
+    },
+    {
+      "name": "header-noncanonical-horizontal-padding",
+      "type": "str",
+      "base64": "SWZhY2UgRGVzdGluYXRpb24JR2F0ZXdheSAJRmxhZ3MJUmVmQ250CVVzZQlNZXRyaWMJTWFzawkJTVRVCVdpbmRvdwlJUlRUICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAo=",
+      "expected": false
+    },
+    {
+      "name": "header-embedded-nul",
+      "type": "str",
+      "base64": "SWZhY2UJRGVzdGluYXRpb24JR2F0ZXdheSAJRmxhAHMJUmVmQ250CVVzZQlNZXRyaWMJTWFzawkJTVRVCVdpbmRvdwlJUlRUICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAo=",
+      "expected": false
+    },
+    {
+      "name": "header-unicode-space",
+      "type": "str",
+      "base64": "SWZhY2UJRGVzdGluYXRpb24JR2F0ZXdhecKgCUZsYWdzCVJlZkNudAlVc2UJTWV0cmljCU1hc2sJCU1UVQlXaW5kb3cJSVJUVCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAK",
+      "expected": false
+    },
+    {
+      "name": "external-route-with-header",
+      "type": "str",
+      "base64": "SWZhY2UJRGVzdGluYXRpb24JR2F0ZXdheSAJRmxhZ3MJUmVmQ250CVVzZQlNZXRyaWMJTWFzawkJTVRVCVdpbmRvdwlJUlRUICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIApldGgwCTAwMDAwMDAwCTAxMDEwMTAxCTAwMDMJMAkwCTEwMAkwMDAwMDAwMAkwCTAJMAo=",
+      "expected": false
+    },
+    {
+      "name": "external-route-without-header",
+      "type": "str",
+      "base64": "ZXRoMAkwMDAwMDAwMAkwMTAxMDEwMQkwMDAzCTAJMAkxMDAJMDAwMDAwMDAJMAkwCTAK",
+      "expected": false
+    },
+    {
+      "name": "loopback-route-with-header",
+      "type": "str",
+      "base64": "SWZhY2UJRGVzdGluYXRpb24JR2F0ZXdheSAJRmxhZ3MJUmVmQ250CVVzZQlNZXRyaWMJTWFzawkJTVRVCVdpbmRvdwlJUlRUICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIApsbwkwMDAwMDAwMAkwMDAwMDAwMAkwMDAxCTAJMAkwCTAwMDAwMDAwCTAJMAkwCg==",
+      "expected": false
+    },
+    {
+      "name": "loopback-route-without-header",
+      "type": "str",
+      "base64": "bG8JMDAwMDAwMDAJMDAwMDAwMDAJMDAwMQkwCTAJMAkwMDAwMDAwMAkwCTAJMAo=",
+      "expected": false
+    },
+    {
+      "name": "header-and-whitespace-row",
+      "type": "str",
+      "base64": "SWZhY2UJRGVzdGluYXRpb24JR2F0ZXdheSAJRmxhZ3MJUmVmQ250CVVzZQlNZXRyaWMJTWFzawkJTVRVCVdpbmRvdwlJUlRUICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogCSAK",
+      "expected": false
+    },
+    {
+      "name": "data-before-header",
+      "type": "str",
+      "base64": "ZXRoMAkwMDAwMDAwMAkwMTAxMDEwMQkwMDAzCTAJMAkxMDAJMDAwMDAwMDAJMAkwCTAKSWZhY2UJRGVzdGluYXRpb24JR2F0ZXdheSAJRmxhZ3MJUmVmQ250CVVzZQlNZXRyaWMJTWFzawkJTVRVCVdpbmRvdwlJUlRUICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAo=",
+      "expected": false
+    },
+    {
+      "name": "two-headers",
+      "type": "str",
+      "base64": "SWZhY2UJRGVzdGluYXRpb24JR2F0ZXdheSAJRmxhZ3MJUmVmQ250CVVzZQlNZXRyaWMJTWFzawkJTVRVCVdpbmRvdwlJUlRUICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIApJZmFjZQlEZXN0aW5hdGlvbglHYXRld2F5IAlGbGFncwlSZWZDbnQJVXNlCU1ldHJpYwlNYXNrCQlNVFUJV2luZG93CUlSVFQgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCg==",
+      "expected": false
+    },
+    {
+      "name": "none",
+      "type": "none",
+      "value": null,
+      "expected": false
+    },
+    {
+      "name": "integer-zero",
+      "type": "int",
+      "value": 0,
+      "expected": false
+    },
+    {
+      "name": "boolean-false",
+      "type": "bool",
+      "value": false,
+      "expected": false
+    },
+    {
+      "name": "bytes-empty",
+      "type": "bytes",
+      "base64": "",
+      "expected": false
+    },
+    {
+      "name": "bytes-header",
+      "type": "bytes",
+      "base64": "SWZhY2UJRGVzdGluYXRpb24JR2F0ZXdheSAJRmxhZ3MJUmVmQ250CVVzZQlNZXRyaWMJTWFzawkJTVRVCVdpbmRvdwlJUlRUICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAo=",
+      "expected": false
+    },
+    {
+      "name": "bytearray-header",
+      "type": "bytearray",
+      "base64": "SWZhY2UJRGVzdGluYXRpb24JR2F0ZXdheSAJRmxhZ3MJUmVmQ250CVVzZQlNZXRyaWMJTWFzawkJTVRVCVdpbmRvdwlJUlRUICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAo=",
+      "expected": false
+    },
+    {
+      "name": "str-subclass-empty",
+      "type": "str-subclass",
+      "base64": "",
+      "expected": false
+    },
+    {
+      "name": "str-subclass-header",
+      "type": "str-subclass",
+      "base64": "SWZhY2UJRGVzdGluYXRpb24JR2F0ZXdheSAJRmxhZ3MJUmVmQ250CVVzZQlNZXRyaWMJTWFzawkJTVRVCVdpbmRvdwlJUlRUICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAo=",
+      "expected": false
+    },
+    {
+      "name": "equality-spoof-object",
+      "type": "equality-spoof",
+      "value": null,
+      "expected": false
+    }
+  ],
+  "caseCount": 43,
+  "acceptCount": 2,
+  "rejectCount": 41,
+  "scope": "Pure representation predicate only; no namespace, socket, capability, route reachability, host or Go acceptance."
+}

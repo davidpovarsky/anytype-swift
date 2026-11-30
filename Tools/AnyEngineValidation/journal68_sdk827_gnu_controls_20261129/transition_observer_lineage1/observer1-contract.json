@@ -1,0 +1,415 @@
+{
+  "schema": "pinkha-gnu4-exact-configuration-transition-observer-contract-v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED_NO_REUSE_OR_RUNTIME_ACCEPTANCE",
+  "repository": "davidpovarsky/anytype-swift",
+  "observer": {
+    "gitBlob": "18e5f8b1408128428875826cd7c9f9044cf9e94b",
+    "bytes": 72111,
+    "sha256": "4b880defd6f3027418ed99d3ced0a01d93f57e8dca0095acfaa22043017bf6c2"
+  },
+  "packet": {
+    "gitBlob": "add3a4a985b54e5e3b59c7cb9ea86cda8343cc31",
+    "bytes": 37605,
+    "sha256": "86d2bfbe69d02d3f5fa694a5701d7970ee87769b01d01c561a0d10152e71109b"
+  },
+  "sourceProvenance": {
+    "originalGNU3Capsule": {
+      "gitBlob": "56eca29b0cacbbfb490ca477eaa597439211d696",
+      "bytes": 205280,
+      "sha256": "baf551078c91df350acc807e89dbc641334725c8976fee33b81106213731c263"
+    },
+    "originalObservation": {
+      "bytes": 124711,
+      "gitBlob": "4c883632e3f5f1a51e10faad59a94ef7f3f6257d",
+      "sha256": "43fa4ab45a1687461175c3b69932a8ef676c1b79561e70362499df1d0153d1d6"
+    },
+    "originalLedgerSHA256": "c1b754bed2df0febcbe3710fd677809966b9cc5d141fe9a15b33988a51f9d7db",
+    "actualGNU4Failure": {
+      "gitBlob": "f0f8d0851c084ee29308b45faf2aaa9a7360d729",
+      "bytes": 948,
+      "sha256": "5262553076f99ba2c6749b2ee0d7ed728c5bace653e03550e86449ac80e5f64a"
+    },
+    "exact23DiagnosticSource": {
+      "gitBlob": "2daa0c5b22465536bb2f0628f48094ec027c356d",
+      "bytes": 7698,
+      "sha256": "c9f71eceff20649f31801ddec6cf5ecc50e5a3f3957bf6da7c6f2bec2e538e7f"
+    },
+    "exact23DiagnosticStdout": {
+      "gitBlob": "fd17f4ff0428caf8f844a87b19b872ad3c26ada4",
+      "bytes": 8659,
+      "sha256": "04d3f5b3843a7b1183a71a676c2f079fbf51e04d2eba88f92bc5ec87defb22ed"
+    },
+    "rootFailureQualification": {
+      "gitBlob": "1b79fe1a712dad84f722e0b4a442fbdda725be0e",
+      "bytes": 6021,
+      "sha256": "1b2dc0b6380d009c9ff07a4d55a0f24991c22866e3cf6d7c1e8eb4f96248c815"
+    },
+    "complementaryRetainedSourceAssessment": {
+      "gitBlob": "875e56f27a28c6d0a2e94eff51a5770b1b9c4174",
+      "bytes": 9257,
+      "sha256": "7f7ef837d8bb8ae90e487656abc8723cd95b29436ba4a7ea2aa64cfc9937d320"
+    },
+    "assessmentIsNotObserverSourcePeer": true,
+    "controlFinding": {
+      "gitBlob": "a38f08b9fdd0b9963f68f8b5b552d74b61352306",
+      "bytes": 4722,
+      "sha256": "5254fe16a1949883ea839c8e1bfb9255329e722375d105894fb0874eb7f0feaa"
+    }
+  },
+  "reason": "GNU4 failed before every output/group/action because strict original full11 namespaces included /etc. Root's separate exact23 diagnostic observed only /etc mtime/ctime changes; it did not inspect ld.so.cache. This new observer records an explicit current transition without rewriting or accepting the failed run.",
+  "fixedScope": {
+    "host": "torah-social",
+    "machine": "aarch64",
+    "uid": 0,
+    "euid": 0,
+    "files": 50,
+    "logicalAliases": 77,
+    "namespaces": 23,
+    "newAbsentControls": 1,
+    "symlinks": 16,
+    "unchangedNamespaces": 22,
+    "sourceDevices": [
+      "2049",
+      "2064"
+    ],
+    "onlyPayloadPath": "/etc/ld.so.cache",
+    "expectedPayloadBytes": 50820,
+    "allOther49PayloadBytesRead": 0,
+    "ordinaryFilesRequireNlink1": true,
+    "newControl": {
+      "acceptanceRequires": "ABSENT_AT_BOTH_CURRENT_PASSES",
+      "historicalObservation": "NOT_OBSERVED_BY_ORIGINAL_GNU3_LEDGER",
+      "path": "/etc/ld.so.preload",
+      "presentState": "RECORD_LSTAT_METADATA_WITHOUT_PAYLOAD_OR_LINK_FOLLOW_THEN_REFUSE"
+    },
+    "physicalDirectoriesMustUseExactKnownAncestorRows": true,
+    "retainedAliasesRequireTheirExactOriginalPhysicalNodes": true,
+    "symlinksRequireOriginalRawTargetAndAll11Fields": true
+  },
+  "namespaceTransition": {
+    "path": "/etc",
+    "originalFull11": [
+      "2049",
+      "38",
+      "16877",
+      "0",
+      "0",
+      "132",
+      "12288",
+      "24",
+      "1795896637082383748",
+      "1795761490879919508",
+      "1795761490879919508"
+    ],
+    "currentExpectedFull11": [
+      "2049",
+      "38",
+      "16877",
+      "0",
+      "0",
+      "132",
+      "12288",
+      "24",
+      "1795896637082383748",
+      "1795955311563043295",
+      "1795955311563043295"
+    ],
+    "changedIndices": [
+      9,
+      10
+    ],
+    "first9Exact": true,
+    "currentFull11IsExactDiagnosticPinNotArbitraryDiscovery": true,
+    "all22OtherRowsAreOriginalFull11": true,
+    "noTimestampRestoration": true,
+    "noClaimOriginalEtcRemainedUnchanged": true
+  },
+  "freshPayloadAdmission": {
+    "bytes": 50820,
+    "first16BytesBase64": "Z2xpYmMtbGQuc28uY2FjaA==",
+    "path": "/etc/ld.so.cache",
+    "sha256": "bc06adaa30983361a63a84fcd250a00aa8a833a48c5f260906671129cdc49418",
+    "originalMetadata11": [
+      "2049",
+      "4821",
+      "33188",
+      "0",
+      "0",
+      "1",
+      "50820",
+      "104",
+      "1795934290379218040",
+      "1795761490876919491",
+      "1795761490879919508"
+    ],
+    "readFlags": [
+      "O_RDONLY",
+      "O_NOFOLLOW",
+      "O_NOATIME",
+      "O_CLOEXEC",
+      "O_NONBLOCK"
+    ],
+    "beforeOpenAfterAndFinalMetadataPassAll11MustEqualOriginal": true,
+    "wholeHashMustEqualOriginal": true,
+    "onlyHeaderComparedInternallyNoPayloadExport": true,
+    "maxReadRequestBytes": 16384,
+    "prospectiveAggregateSyscallBudgetIncludesOneEOFByte": 50821,
+    "successfulActualPayloadBytes": 50820,
+    "noELFReparse": true
+  },
+  "currentPreloadControl": {
+    "path": "/etc/ld.so.preload",
+    "method": "fstatat no-follow relative to exact held /etc directory; no open/read/readlink/resolve of this control",
+    "required": "ENOENT at both complete current passes with exact /etc metadata around each",
+    "present": "retain exact observed no-follow metadata, no payload/link follow, then fail; no automatic parser or broader path admission",
+    "historicalAbsenceClaim": false,
+    "completeLoaderConfigurationInventoryClaim": false
+  },
+  "sequence": [
+    "verify exact immutable packet bytes/SHA256/Git and all closed projections",
+    "first full23 directory /16 symlink /50 physical file /77 alias metadata and raw-link-target pass",
+    "first fixed new preload absence observation",
+    "hash the sole50,820-byte loader cache through exact NOATIME descriptor and one bounded EOF probe",
+    "second complete23/16/50/77 current pass and second fixed new preload absence observation",
+    "require both complete current result vectors equal and cache final full11 joined",
+    "close all owned descriptors, bound complete original JSON and retain alarm through stdout flush and post-flush deadline check"
+  ],
+  "bounds": {
+    "addressSpaceBytes": 134217728,
+    "cpuHardSeconds": 4,
+    "cpuSoftSeconds": 3,
+    "innerWallSeconds": 20,
+    "maxRSSBytes": 67108864,
+    "openFDs": 32,
+    "operations": 20000,
+    "outerRecommendedSeconds": 30,
+    "pathComponents": 32,
+    "payloadExpectedBytes": 50820,
+    "payloadReadSyscallBudget": 50821,
+    "symlinkHops": 8,
+    "wireBytes": 98304
+  },
+  "resourcePolicy": {
+    "addressSpaceSoftAndHard": 134217728,
+    "RSSMaximumFromGetrusage": 67108864,
+    "CPU": [
+      3,
+      4
+    ],
+    "FDSoftAndHard": 32,
+    "FSIZESoftAndHard": 0,
+    "CORESoftAndHard": 0,
+    "wallAlarmSeconds": 20,
+    "recommendedSentinelOuterSeconds": 30,
+    "noNewRuntimeResourcePolicy": true,
+    "wallAlarmRemainsThroughFinalFlush": true,
+    "ownedFDSoftCount": 28,
+    "standardDescriptorsReserved": 3,
+    "failureEmissionPolicy": "A caught resource/operation refusal remains FAIL/exit1; bounded reporting uses the same absolute deadline, active alarm, hard AS/CPU/FD/FSIZE and96KiB wire cap, without calling the failed soft predicate again. The PASS path retains its pre-write and post-flush checks."
+  },
+  "output": {
+    "schema": "pinkha-gnu4-exact-configuration-transition-observation-v1",
+    "successStatus": "FIXED_CURRENT_TRANSITION_OBSERVED_NOT_REUSE_OR_RUNTIME_ACCEPTANCE",
+    "failureStatus": "FAIL",
+    "completeWireBytesMaximum": 98304,
+    "currentRowsCounts": {
+      "namespaces": 23,
+      "symlinks": 16,
+      "files": 50,
+      "logicalAliases": 77
+    },
+    "allMetadataNumbersAreCanonicalDecimalStrings": true,
+    "metadataRowsEmittedOnceAfterTwoEqualPasses": true,
+    "fullOriginalAndFreshEtcRowsBothEmitted": true,
+    "originalPinsAndPacketPinEmitted": true,
+    "preloadRows": 2,
+    "fullCacheSHAAndBytesEmitted": true,
+    "noPayloadExport": true,
+    "noPartialPASSIfOutputDoesNotFit": true,
+    "originalSuccessfulNontruncatedZeroErrorExit0JobAndWholeLastStdoutMandatoryForObservationQualification": true,
+    "stdoutAloneIsNotQualification": true,
+    "postFlushFailureCannotQualifyFromPrintedStatus": true
+  },
+  "unchangedOriginals": {
+    "capsuleAndAll10RawOriginalsUnchanged": true,
+    "original19ActionsNotReplayed": true,
+    "originalGNU3AndGNU4AggregateFailuresRemainFailures": true,
+    "originalLedgerNotMutated": true,
+    "sourceInstallationIsNotRuntimeAcceptance": true
+  },
+  "negativeEffects": {
+    "children": 0,
+    "producerImports": 0,
+    "GNUCalls": 0,
+    "GoCalls": 0,
+    "compilerOrTests": 0,
+    "targetWrites": 0,
+    "directoryEnumeration": 0,
+    "xattrReads": 0,
+    "processScans": 0,
+    "archiveOrTransferOrDeletion": 0
+  },
+  "futureOwnerObligations": [
+    "qualify the original observer job and whole exact output independently",
+    "retain the exact original namespace and this separately qualified current transition",
+    "do not relabel original nineteen processes as fresh or replace any original raw bytes",
+    "recheck all50 file identities,23 current directories,16 raw symlinks,77 aliases and the one current preload absence for the runtime lifetime",
+    "keep all existing GNU packet, source, environment, limits, mounts, seccomp, process ownership and final original-job gates",
+    "no successor consumes this source-only proposal or the unqualified pending observer result"
+  ],
+  "independentConstructionChecks": {
+    "wholeEmbeddedPacketExact": true,
+    "all50FileProjectionsExact": true,
+    "all23OriginalNamespaceProjectionsExact": true,
+    "all23DiagnosticCurrentRowsExact": true,
+    "all16RawSymlinkRowsExact": true,
+    "all77AliasRowsExact": true,
+    "originalLedgerCanonicalSHARecomputed": true,
+    "filesProjectionSHA256": "f0ea5717bf93a126c2e76eaa10625b169d54ea678c7b580ae693b2a2cd089d40",
+    "namespaceTransitionVectorSHA256": "cc63373052f9308480adfefb2bba2e82b92a742832beef49c03655a01972009f",
+    "symlinkVectorSHA256": "8403074c36cd16651060aae489ee1e56e89a444f9247bbc1c4bb8a78b03d3004",
+    "logicalAliasVectorSHA256": "672b05b4766444a92f8a896a7ffa66138ab4f50c4c6fd2d29d33a1a28424a3d9",
+    "metadataValuesNeverRoundtrippedThroughJSNumbers": true,
+    "sourceFunctionNames": [
+      "need",
+      "tick",
+      "alarm",
+      "canonical",
+      "metadata",
+      "valid_metadata",
+      "normalized",
+      "own_open",
+      "close_one",
+      "close_trace",
+      "trace_exact",
+      "open_directory",
+      "directory_metadata",
+      "physical_file_metadata",
+      "symlink_metadata",
+      "alias_metadata",
+      "observe_preload",
+      "metadata_pass",
+      "fresh_cache_hash",
+      "load_manifest"
+    ],
+    "noPythonParseImportOrHostExecution": true,
+    "completeUnchangedFunctions": [
+      {
+        "name": "need",
+        "bytes": 121,
+        "sha256": "fb1acea0c5425f6372e93002d6d6027a536a54cc247e8dc73aa3d263ff0b5dc8"
+      },
+      {
+        "name": "tick",
+        "bytes": 289,
+        "sha256": "05883e2ef0c90b17794b7d3612974d55fc4201ae1d4cc12598ad7c1797aee694"
+      },
+      {
+        "name": "alarm",
+        "bytes": 116,
+        "sha256": "94bb39be23d4ab637cfff45cbea368d20ed6f843192e85f3f93897cec7c18c4a"
+      },
+      {
+        "name": "canonical",
+        "bytes": 164,
+        "sha256": "ec53536b8145270dcd3250022d38d061c249d1da0ea48d909ee0783cfc00a420"
+      },
+      {
+        "name": "metadata",
+        "bytes": 265,
+        "sha256": "aeb027150879f7c7e230e6fa554e134b2de1df30a07b72a9c5a9d0edcf64ec1d"
+      },
+      {
+        "name": "valid_metadata",
+        "bytes": 278,
+        "sha256": "8c736952b9205da3fe90a3a65add8d40487dbd032647fd10490b912890de7117"
+      },
+      {
+        "name": "normalized",
+        "bytes": 426,
+        "sha256": "a31e65841a47f7205ce62e170bb5a8b9c89905b178dbaf35d73fc9026e8b410d"
+      },
+      {
+        "name": "close_trace",
+        "bytes": 119,
+        "sha256": "3d48884f4c3f5faeeee078a42876b97a5482471a7676f895032e4e1f18f969f3"
+      },
+      {
+        "name": "trace_exact",
+        "bytes": 406,
+        "sha256": "7adb26c7940eb77ebc62bbccbfd9e35a0aeef8a1930e10e649b39b17452acaf2"
+      },
+      {
+        "name": "open_directory",
+        "bytes": 1339,
+        "sha256": "4f98d6938cd180d7318ef7c0a0601516726674547c3c0e17a5b1158ce3021186"
+      },
+      {
+        "name": "directory_metadata",
+        "bytes": 288,
+        "sha256": "97c9401e50115276e243a96ec723d56451e35aa45afc27740b097ab8dac56ba9"
+      },
+      {
+        "name": "physical_file_metadata",
+        "bytes": 1057,
+        "sha256": "bceb814a2d1dec412aac849a0903b773551970f360913afbc89a6344eb3a18c0"
+      },
+      {
+        "name": "symlink_metadata",
+        "bytes": 1055,
+        "sha256": "382d786e38a9c4d5b6fa191fb77888ad07ffb5fe10f39446f7b720a2c4dd772a"
+      },
+      {
+        "name": "alias_metadata",
+        "bytes": 1655,
+        "sha256": "eed7353bebd0d2f1ecb32be7ae841e9814bde845c6b30393d4b2025e538b70a6"
+      },
+      {
+        "name": "observe_preload",
+        "bytes": 1299,
+        "sha256": "1439fed77dc7fc642fdddecf80f819fb147dba75bbf3914d576cda83b4b43c14"
+      },
+      {
+        "name": "metadata_pass",
+        "bytes": 891,
+        "sha256": "46c2abf47e38d7407fa8a79874f8386b313741254c9df7f3f857b065385c8891"
+      },
+      {
+        "name": "fresh_cache_hash",
+        "bytes": 2788,
+        "sha256": "a5b43ad246b66882b5c096d533f5f07dd7eba98200a9e726adeca82eb020fbac"
+      },
+      {
+        "name": "load_manifest",
+        "bytes": 3696,
+        "sha256": "b853a30e1dc1df7ee5edcae314a8e41894b6d1da0c06dadc9b0d720018e4f62c"
+      }
+    ],
+    "onlyTwoFunctionsAndTerminalBlockChanged": true,
+    "exact3RulesForwardInverse": true
+  },
+  "sourceRevision": {
+    "preservedPredecessor": {
+      "gitBlob": "a5dca134990b76f69068635b750804f8c205f98f",
+      "bytes": 71061,
+      "sha256": "986ab27c73ea165d2f5695ad339e958ea5d117f54be2bd27778e7b48ebeef539"
+    },
+    "preservedContract": {
+      "gitBlob": "a8ad1ca0fd7301bb3715484cdc47e51911b07e4d",
+      "bytes": 10551,
+      "sha256": "08adfc79ef11aa5afa3bf8dc1a5fe583ba891bbfc79c2449899f04c0fdf6c807"
+    },
+    "exactThreeBlockInverse": {
+      "gitBlob": "d255b2ed3989c1882f5d7494fc2dc70c22c5891a",
+      "bytes": 5170,
+      "sha256": "2a111c647ceeb969b00d1466726bf19e822bd9edaa034620206cc6f1af31420e"
+    },
+    "onlyChanges": [
+      "SIGALRM-masked open plus owned-FD registration",
+      "SIGALRM-masked close plus owned-FD removal",
+      "distinct bounded FAIL emission which does not repeat a caught RSS/operation gate"
+    ],
+    "absoluteTimerNeverPaused": true,
+    "allPayloadPathsAndThresholdsUnchanged": true
+  }
+}

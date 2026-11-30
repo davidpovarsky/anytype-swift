@@ -1,0 +1,75 @@
+{
+  "schema": "pinkha-c-structural-membership-contract-peer-v1",
+  "status": "CLEAR_IN_BOUNDED_DESIGN_SCOPE_NOT_IMPLEMENTED_OR_QUALIFIED",
+  "repository": "davidpovarsky/anytype-swift",
+  "target": {
+    "blob": "1d5d0eb037d1d116823aef93beb69e7d6d889e30",
+    "bytes": 17853,
+    "sha256": "2ebc62f00408bf7129bd144b84c38d597543104819aeb746a8fa54377a393355"
+  },
+  "witness": {
+    "blob": "2a72aacd15c1c2d47320d539404854aee1c930ec",
+    "bytes": 409477,
+    "sha256": "863e844f82cd2d5f02396b8f9d69acb6aafe0f64e8ae4f34c5c3029ace2a40c0",
+    "memberHashVerification": "All 19 original and 3 published successor complete bodies match their declared byte lengths and SHA256 within the exact packet; this is not a new current physical admission."
+  },
+  "requestedScope": "Compatibility/refusal, exact-ID inverse and permanent tombstone distinction. Review of requirements only; Root owns the implementation decision.",
+  "semanticReads": [
+    "Whole 17,853-byte proposal, all sections and declared limitations.",
+    "Original CRDT newTombstone and recordModifier.Modify branches, including deletion, sticky non-delete absorption and per-op/record rejection continuation.",
+    "Original ValidateChange and PreValidateLocal: nonempty-only DataVersion and original error-collapsing getter distinction.",
+    "Original object.localWriteIf lock/admission seam and preparedWriteLocked/checkPreparedParent explicit single-record editor limitation.",
+    "Original editor Delete contract and named current editor handler/query entry-point definitions; the entire 409,477-byte packet is not represented as a full semantic audit."
+  ],
+  "conclusions": [
+    {
+      "boundary": "Permanent deletion",
+      "finding": "The original tombstone contains identity/version/traces/sequence metadata and discards ordinary block payload. Non-delete operations against an existing tombstone are rejected/absorbed. Sections1/5 correctly refuse generic resurrection and require ordinary delete-wins behavior to remain exact.",
+      "implication": "Same-ID merge Undo cannot be implemented by DELETE plus POST, clearing _deletedAt, or treating a reduced DTO as the saved original."
+    },
+    {
+      "boundary": "Exact-ID inverse",
+      "finding": "The proposed inverse requires the authenticated original structural retirement receipt, exact full scope/current version and retained original ID vector/beforeimage. Redo cites the actual successful Undo; permanent tombstone, foreign/stale/mismatched state and later affected edits refuse.",
+      "implication": "This avoids silently assigning a fresh identity or overwriting later state. The actual receipt representation, storage and inverse algorithm remain unimplemented gates."
+    },
+    {
+      "boundary": "Unknown fields and payload",
+      "finding": "Whole native beforeimages and only declared field/membership changes are required; the reduced editor.Block DTO cannot round-trip a record. Unknown/unrelated fields must remain byte-for-byte, unsupported native syntax/topology must refuse before append.",
+      "implication": "The document does not authorize treating an unrecognized field as absent or harmless. Future controls must include unknown fields on survivor, consumed/retired block and untouched neighbors."
+    },
+    {
+      "boundary": "Legacy compatibility",
+      "finding": "The proposal requires a new explicitly versioned module/dataset with positive reader and writer capability, no silent conversion, and actual retained legacy read/write rejection. It explicitly says current DataVersion/header strings do not enforce this.",
+      "implication": "A visibility flag inside editor_blocks-v1, an empty-looking fallback read, or generic mutation bypass would fail the written contract. Native, query/export/subscription/history/anchor and direct SDK consumers all remain a required compatibility gate."
+    },
+    {
+      "boundary": "Local atomicity versus replay",
+      "finding": "The proposal distinguishes original partial-rejection semantics from a new whole-group interpreter. It requires deterministic replay/conflict rules, native transactional projection/receipt and subscriber visibility, and refuses capability until replica convergence is qualified.",
+      "implication": "No local tree-lock or single signed change is presented as sufficient proof of replicated atomicity. The convergence algorithm still needs design and executable tests before an implementation can advertise support."
+    },
+    {
+      "boundary": "Uncertain outcomes",
+      "finding": "Prepared/CID/status identity survives lost replies and post-append I/O failures. Status cannot append or mint replacement IDs and current authority remains required.",
+      "implication": "A reservation is not an edit; uncertainty cannot be converted into an uncommitted success or optimistic saved state."
+    }
+  ],
+  "blockingFindingsInRequestedDesignScope": [],
+  "requiredFutureGates": [
+    "Explicit protocol/schema, bounded durable exact-CID preparation/status and full-group local and replay interpreter.",
+    "Actual permanent-delete negative, same-ID cold Undo/Redo and exact unknown-field preservation controls.",
+    "Legacy/new reader/writer rejection across every direct path; no dataVersion-only claim.",
+    "Multi-peer concurrent structural/ordinary change convergence and whole subscription/projection visibility.",
+    "Current authority/store/run/lease, cancellation, lost-reply and uncertain-I/O qualification."
+  ],
+  "limits": {
+    "sourceEdits": 0,
+    "OracleReads": 0,
+    "compilerInvocations": 0,
+    "testInvocations": 0,
+    "nativeInvocations": 0,
+    "publications": 0,
+    "noExistingNativeCapabilityClaim": true,
+    "noNewProtocolImplementationClearance": true,
+    "noRuntimeResourceGrant": true
+  }
+}

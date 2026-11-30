@@ -1,0 +1,942 @@
+{
+  "schema": "pinkha-w1-readiness-final-status-addendum-v1",
+  "status": "SOURCE_AND_ACTUAL_SYNTAX_MILESTONE_RECORDED_FUNCTIONAL_GATES_REMAIN_OPEN",
+  "dateUTC": "2026-11-30",
+  "historicalSnapshot": {
+    "commit": "5248a8e1d0d2dccf3eb1d674ae2cb01d243efcd3",
+    "tree": "4f611f1571ccba5678ac7fcb67b8994bb320dee4",
+    "readme": {
+      "gitBlob": "50268558fdce028aa1161b242bea66ae2ac3ac6a",
+      "bytes": 12710,
+      "sha256": "e68ff2dbd050de95b5839ab53fb19ccfab39cc99d4976462fac51519518cea29"
+    },
+    "map": {
+      "gitBlob": "e3ef1057a4ec263d702d8044413f50cf65adf085",
+      "bytes": 14573,
+      "sha256": "6ad2f47d00580886e77ea27ac9f39ee4efe8f7ad5af933e9833ff22685fe6431"
+    },
+    "handoff": {
+      "gitBlob": "c309b4d35e4e25fd0e15b34cb1aba0d311328ad9",
+      "bytes": 3225,
+      "sha256": "8e083fa01a32970a7d978fc760553b5cca61831f72110a6abd5f8ebce383935b"
+    },
+    "unchanged": true
+  },
+  "scope": "Narrow updates to formerly unfinished validation tooling and newly positive item7 external source mapping. This is not a repeated source/task inventory or functional completion.",
+  "publication": {
+    "repository": "davidpovarsky/anytype-swift",
+    "ownedBranch": "codex/chatgpt-wave15-w1-readiness-items1-8-20261130",
+    "soleSourceParent": "5248a8e1d0d2dccf3eb1d674ae2cb01d243efcd3",
+    "prefix": "Tools/AnyEngineValidation/w1_readiness_items1_8_20261130/final_status_addendum1",
+    "method": "Additive subtree only; source/final commit and leased-ref proof are recorded separately in publication receipt and final handoff to avoid a self-pin cycle."
+  },
+  "sourceChanges": {
+    "productionEngineOrAppEditsByThisAddendum": 0,
+    "journal": {
+      "completeNormalHandoff": {
+        "gitBlob": "9493d755a81a985026ba7ea7ed64cc10e603e171",
+        "bytes": 3112,
+        "sha256": "347ab9d5846bb5b6778585263bc5531435715ea6f1618ef328cf6cb340e4dd2d"
+      },
+      "currentInstaller": {
+        "gitBlob": "9ae1f1ee76f186f8cabbff942ff06ec16a1dc625",
+        "bytes": 34423,
+        "sha256": "ce6c2d44610c9c7cf60a9adc75b9f88d5ddb999cffb78f73173a5b0ee91a839a"
+      },
+      "currentContinuation": {
+        "gitBlob": "37d25bf9f25f9f28c83e7fd8107dd663a839e64b",
+        "bytes": 70697,
+        "sha256": "cb5c3017ae63e864125050713ec48af1281cd8490b898101735a4bbe89132551"
+      },
+      "finalDocumentaryCorrection": {
+        "gitBlob": "10f28cf15c6db1550e36105da82097dfbaf4c1f4",
+        "bytes": 2736,
+        "sha256": "2485a2fc65e7cab10035186f18d0b7a3c1f024de90bded29da4c6c74eac32adc"
+      },
+      "status": "CURRENT_PHYSICAL_SOURCE_NORMALLY_PUBLISHED_AND_HANDOFF_WHOLE_JOINED_NO_RUNTIME",
+      "unchangedBoundary": "Seventeen installed members (13 static plus4 genuine dynamic JSONs); external entry is not an eighteenth member. Actual GNU8/final capture/binding/install/Journal68 still require originals.",
+      "currentContract": {
+        "gitBlob": "08784badee314e77e63108b0fbfdda239b59d29e",
+        "bytes": 30714,
+        "sha256": "a458f3b571bd9f7da1289a1efed482b448db1aa8de88e755692e0175f7d910ea"
+      },
+      "timerSourcePeer": {
+        "gitBlob": "2349170deb48c8f63943f86db63a9514b8eef124",
+        "bytes": 5465,
+        "sha256": "3a6e52be9fe119a1a56060610a9c39ee0223f4532b6da9d35e60990db1fa9d0f"
+      },
+      "delta": "A narrow provisional timer-ownership ordering correction, corresponding template pins and three active documentary locators; all production inputs, static payloads, numerical bounds and genuine original requirements remain unchanged.",
+      "normalCommit": "cfb94e4d2dd79156dcdd01c49d718ecfbd2e9a54"
+    },
+    "native56": {
+      "entry": {
+        "gitBlob": "dbdcd538a06729dafd6ca74d645f73b1dad2cffd",
+        "bytes": 47065,
+        "sha256": "16e010af5d414322a53bcbc60cd0cbbb33b3be5bc0ff8c63f739b8b19fb54a47"
+      },
+      "installer": {
+        "gitBlob": "b42d15de2eeaf40f467180be24d9d8877551e4c9",
+        "bytes": 58473,
+        "sha256": "0f4e4fbd627e83e5918011408cc1a49ee97291514dd82863a87cf4c5e0d50d3e"
+      },
+      "assembler": {
+        "gitBlob": "9cfd534a80ea4b138b0c837fe6e4f60101d96199",
+        "bytes": 31363,
+        "sha256": "86503d523223a6b12af15dae13139f3ed784e92225d1a639dda0a18948f2dd7e"
+      },
+      "bridge": {
+        "gitBlob": "dfaf7d268c042199aa1c665d01a8b51f2cfb6472",
+        "bytes": 14160,
+        "sha256": "be48d0490bdd388c409430e217a1725325db0096a481e481edc4a411fc0fef13"
+      },
+      "bridgeComposer": {
+        "gitBlob": "e38282ce3578cd1dac5ef3e417b1bb6f9fd1266e",
+        "bytes": 13998,
+        "sha256": "171792b8ea5726c54b17ec8359972cc8dc4b5e05c1ba5ecb37da1ad31983a150"
+      },
+      "qualifier": {
+        "gitBlob": "84c885cfd2236e027bdfba958cb6a7c4bff5df34",
+        "bytes": 121996,
+        "sha256": "1043d0d06431aa8e61e9165da3e191c321b4d9f8728c919c1c87ce1237347b2e"
+      },
+      "qualifierContract": {
+        "gitBlob": "8c3815d5c2dc337ca5ed9a80e59584ef45a65ffb",
+        "bytes": 12750,
+        "sha256": "91ae234c52e62591f7037bde7b8612db809f30e73b83521c6e7156e11f63f9e6"
+      },
+      "NPeers": {
+        "installer": {
+          "gitBlob": "1597a70e6a852eea0769aa4585eeee6539e8e264",
+          "bytes": 14593,
+          "sha256": "8650704d5815ebdb419ccf9a0f35be0831eec831eee704194c3f83250280786f"
+        },
+        "bridge": {
+          "gitBlob": "f09707aa2ffa2cb600bd4251abf6fb2bb7f308f1",
+          "bytes": 11583,
+          "sha256": "f4578f7bfed289d1f66f6023761aeab1c8a521acda774bf3e43bc0499ed703a5"
+        },
+        "qualifier": {
+          "gitBlob": "9ae7a208edefcfcac7b986ea2564ecd7efa3004f",
+          "bytes": 27339,
+          "sha256": "f59d36c25bfa9bff2d3c8c22a402ca8a6a9476189d19ab8bd5531532b7c40ff5"
+        }
+      },
+      "finalNormalCarrier": {
+        "sourceMilestoneCommit": "4314e0dfd60ba8bfed8fbb2f764394679be45fe7",
+        "sourceCommit": "2c67ed21871ea4f5572ebdaa7ed5e771bb08cefe",
+        "branch": "codex/chatgpt-wave15-w1-native56-physical-continuation-20261130",
+        "prefix": "Tools/AnyEngineValidation/native56_physical_continuation_20261130",
+        "handoff": {
+          "gitBlob": "d53fcb0fe911f890d8ae983522c74fe48f59c4b0",
+          "bytes": 3823,
+          "sha256": "cd90cd58fed851279982b798bfe231faf2e7c9c4a52fc45e3fb490e71d588a6c"
+        },
+        "manifest": {
+          "bytes": 17160,
+          "gitBlob": "65da28cc3df9096b2f73a448e299cf5f609fdc3f",
+          "sha256": "be46f7f08a98abe13e95b501682717bbb134926e20c006498287f49c0be0250f"
+        },
+        "receipt": {
+          "bytes": 16568,
+          "gitBlob": "af8917a218e8fef0a6c1e13483b92bde62d8c8db",
+          "sha256": "53cf413d5bd98d86b3226804df1fb9a33a6144c0ba4cf9b90d5201c528931dd1"
+        },
+        "files": 52,
+        "logicalBytes": 2172630,
+        "syntaxAtMilestone": "NOT_RUN_AT_THIS_SOURCE_MILESTONE",
+        "finalActualEvidenceChild": {
+          "commit": "b9e5679e69755f9b51139cceecc15fb8f2007d05",
+          "sourceCommit": "01cfa906669a1a43c2aab85b6e5282682682dccd",
+          "sourceParent": "4314e0dfd60ba8bfed8fbb2f764394679be45fe7",
+          "handoff": {
+            "gitBlob": "cf99c6785a3e228a8c84de22064a76ce51561cf4",
+            "bytes": 2556,
+            "sha256": "b9bf486f194518c6320161604b780fe3dac3b404766c4215f33de2feb248abc9"
+          },
+          "manifest": {
+            "bytes": 3645,
+            "gitBlob": "8ee17da857a4928e2401ac942730223ff95abbd0",
+            "sha256": "1b5c89f0124ddc1488b3d56af6f8c75ae03042f26033a6a2178f9e9918e521b2"
+          },
+          "receipt": {
+            "bytes": 5225,
+            "gitBlob": "3713071dee7fafa918938b63da21b2b9322cb587",
+            "sha256": "a75e8408a0453f1c2409ed03278d16f44b4c4c3ba5a643ac57a740403723bd36"
+          },
+          "prior52FilesUnchanged": true,
+          "files": 61,
+          "logicalBytes": 2735522
+        }
+      },
+      "sourceStatus": "NORMAL_SOURCE_AND_ACTUAL_SYNTAX_CLOSED_REAL_EXECUTION_NOT_ACCEPTED",
+      "distinction": "The prior checkpoint's unfinished Native56 installer/result-qualifier implementation has concrete frozen source now. This closes that identified verification-tooling code gap only, subject to final packet/source custody; it does not establish native event completion.",
+      "runtimeStatus": "NOT_RUN_AND_NOT_ACCEPTED",
+      "originalBoundaries": [
+        "75 fixed plus entry plus2 genuine dynamic documents =78 members",
+        "Pre-transfer ROOT admission includes all provider staging overhead before upload; post-upload check cannot authorize a prior transfer",
+        "Actual GNU8/native-Swift/root-cache-release/current-input and physical installation evidence required",
+        "Four native commands /24 parents /32 children /56 events and7 dependency observations remain unchanged",
+        "New pure final qualifier requires original successful exec/entry/owner/receipt linkage and explicitly preserves wider original command/build/input evidence"
+      ],
+      "EMechanicalPeerReportedByOwner": {
+        "gitBlob": "b72ede3248c6dde194e4aad3a04418ff55eefd2f",
+        "bytes": 23435,
+        "sha256": "cadbf2ea1a8a78ad0835f519799321fc56719c5ca239cad40853154666a10814"
+      }
+    }
+  },
+  "syntax": {
+    "Python": {
+      "expectedSubjects": 6,
+      "expectedWholeSubjectBytes": 346814,
+      "sourceOnlyStatus": "FROZEN_NORMAL_SOURCE_AND_PACKET_PEER_CLOSED",
+      "actualProvider": {
+        "gitBlob": "dbbae633fcdd7c5501de80811620f5a3e2627cc5",
+        "bytes": 6794,
+        "sha256": "3e64c9b4ae50db9aee52f7de2e5febb1a480cdf206bc24bf992994a6f7a93220"
+      },
+      "actualReturnedOutput": {
+        "gitBlob": "95ad65cc952aa989d488d225825a8675daed3e40",
+        "bytes": 5647,
+        "sha256": "14e3f29914f292eb332b2a3d2291e1f3f26f30f32356d7c60364521dd0337b6d"
+      },
+      "rootQualification": {
+        "gitBlob": "80b6d280a3eefe3755c50bce7cb1845fc87782ff",
+        "bytes": 16868,
+        "sha256": "fe9f8b8dee236f45a9ca4a15831d2ae2dba76af1b51da4ce1368cf30f33f13b5"
+      },
+      "status": "ACTUAL_ONE_PASS_SOURCE_SYNTAX_ONLY",
+      "limit": "Received source AST/compile checks only; no original control import/execution, target input or runtime acceptance.",
+      "packet": {
+        "bytes": 463624,
+        "gitBlob": "059d1068034746add53feca23f5bceeed4c15ca4",
+        "sha256": "b5e1de844664ff34f8ff1e9a2b4ba3b92620218cffc36af09945502b1c5960c7"
+      },
+      "packetPeer": {
+        "bytes": 8699,
+        "gitBlob": "3f402902c5c35c495e95c19820fb6ab113ada785",
+        "sha256": "51acf9b18247ba30ede98ac03937bf8ff605af9f55b498c94fe8f27cc2ffffd3"
+      },
+      "templatePeer": {
+        "bytes": 10193,
+        "gitBlob": "393e71c0dd6d6b3a9839a2394d2214754d0ab938",
+        "sha256": "67a888e39177f5c8a00bcae964c9ce4570860ede6d28b814322b6df65d6821b4"
+      },
+      "exactSubjects": [
+        {
+          "gitBlob": "9ae1f1ee76f186f8cabbff942ff06ec16a1dc625",
+          "bytes": 34423,
+          "sha256": "ce6c2d44610c9c7cf60a9adc75b9f88d5ddb999cffb78f73173a5b0ee91a839a"
+        },
+        {
+          "gitBlob": "37d25bf9f25f9f28c83e7fd8107dd663a839e64b",
+          "bytes": 70697,
+          "sha256": "cb5c3017ae63e864125050713ec48af1281cd8490b898101735a4bbe89132551"
+        },
+        {
+          "gitBlob": "dbdcd538a06729dafd6ca74d645f73b1dad2cffd",
+          "bytes": 47065,
+          "sha256": "16e010af5d414322a53bcbc60cd0cbbb33b3be5bc0ff8c63f739b8b19fb54a47"
+        },
+        {
+          "gitBlob": "b42d15de2eeaf40f467180be24d9d8877551e4c9",
+          "bytes": 58473,
+          "sha256": "0f4e4fbd627e83e5918011408cc1a49ee97291514dd82863a87cf4c5e0d50d3e"
+        },
+        {
+          "gitBlob": "dfaf7d268c042199aa1c665d01a8b51f2cfb6472",
+          "bytes": 14160,
+          "sha256": "be48d0490bdd388c409430e217a1725325db0096a481e481edc4a411fc0fef13"
+        },
+        {
+          "gitBlob": "84c885cfd2236e027bdfba958cb6a7c4bff5df34",
+          "bytes": 121996,
+          "sha256": "1043d0d06431aa8e61e9165da3e191c321b4d9f8728c919c1c87ce1237347b2e"
+        }
+      ],
+      "actual": {
+        "dispatch": {
+          "gitBlob": "1edcf7ac86ccfc9a15712f2c7d9abaf38032377f",
+          "bytes": 472730,
+          "sha256": "45e004032989d7ea64727c95508403377eaa1a56c8aeab41bbbe826d5489c73e"
+        },
+        "dispatchTime": "2026-11-30 06:41:32 UTC",
+        "providerDurationSeconds": 0.24,
+        "providerReturncode": 0,
+        "sourceSeconds": 0.1794827412813902,
+        "results": [
+          {
+            "ASTNodes": 6535,
+            "case": "journal838_installer",
+            "moduleBytecodeBytes": 874,
+            "source": {
+              "bytes": 34423,
+              "gitBlob": "9ae1f1ee76f186f8cabbff942ff06ec16a1dc625",
+              "sha256": "ce6c2d44610c9c7cf60a9adc75b9f88d5ddb999cffb78f73173a5b0ee91a839a"
+            },
+            "syntaxCompiled": true,
+            "targetCodeExecuted": false,
+            "topLevelDefinitions": [
+              "demand",
+              "identity",
+              "custody_error",
+              "custody",
+              "open_owned",
+              "close_owned",
+              "close_scanner",
+              "cleanup_owned",
+              "scan_names",
+              "check",
+              "canonical",
+              "unique",
+              "parse",
+              "git_blob",
+              "raw_pin",
+              "exact",
+              "preserve_inherited_limits",
+              "physical",
+              "metadata",
+              "absent",
+              "request_read",
+              "whole",
+              "memory_available",
+              "charged",
+              "resources",
+              "inflate_row",
+              "decoded_controls",
+              "rounded",
+              "perform",
+              "emit",
+              "interrupted",
+              "main"
+            ]
+          },
+          {
+            "ASTNodes": 11162,
+            "case": "journal838_continuation",
+            "moduleBytecodeBytes": 498,
+            "source": {
+              "bytes": 70697,
+              "gitBlob": "37d25bf9f25f9f28c83e7fd8107dd663a839e64b",
+              "sha256": "cb5c3017ae63e864125050713ec48af1281cd8490b898101735a4bbe89132551"
+            },
+            "syntaxCompiled": true,
+            "targetCodeExecuted": false,
+            "topLevelDefinitions": [
+              "require",
+              "canonical",
+              "unique",
+              "parse",
+              "raw_pin",
+              "exact",
+              "path_pin",
+              "original_envelope",
+              "record",
+              "pin3",
+              "only_pin",
+              "background",
+              "capture_job",
+              "capture_closed_custody",
+              "capture_limit_proof",
+              "gzip_row",
+              "bind_originals",
+              "assemble_installer",
+              "terminal_record",
+              "full11",
+              "limit_rows",
+              "foreground",
+              "binding_bodies",
+              "qualify_installation",
+              "journal_job",
+              "positive_prerequisite_close",
+              "resource_sample",
+              "observed_events",
+              "qualify_original_result",
+              "inspect_original_failure"
+            ]
+          },
+          {
+            "ASTNodes": 6053,
+            "case": "native56_entry",
+            "moduleBytecodeBytes": 920,
+            "source": {
+              "bytes": 47065,
+              "gitBlob": "dbdcd538a06729dafd6ca74d645f73b1dad2cffd",
+              "sha256": "16e010af5d414322a53bcbc60cd0cbbb33b3be5bc0ff8c63f739b8b19fb54a47"
+            },
+            "syntaxCompiled": true,
+            "targetCodeExecuted": false,
+            "topLevelDefinitions": [
+              "need",
+              "check_time",
+              "alarm",
+              "whole_pin",
+              "plain",
+              "canonical",
+              "unique",
+              "metadata_identity",
+              "pin",
+              "parse_argument",
+              "limit_pair",
+              "apply_temporary_limits",
+              "restore_handoff_limits",
+              "full",
+              "acquire",
+              "release",
+              "close_scanner",
+              "exact_names",
+              "open_directory",
+              "locate",
+              "file_metadata",
+              "whole_file",
+              "expected_members",
+              "current_installation",
+              "cleanup_entry",
+              "custody",
+              "setup",
+              "finish_setup",
+              "failure_output",
+              "main"
+            ]
+          },
+          {
+            "ASTNodes": 8566,
+            "case": "native56_installer",
+            "moduleBytecodeBytes": 1598,
+            "source": {
+              "bytes": 58473,
+              "gitBlob": "b42d15de2eeaf40f467180be24d9d8877551e4c9",
+              "sha256": "0f4e4fbd627e83e5918011408cc1a49ee97291514dd82863a87cf4c5e0d50d3e"
+            },
+            "syntaxCompiled": true,
+            "targetCodeExecuted": false,
+            "topLevelDefinitions": [
+              "need",
+              "check_time",
+              "alarm",
+              "whole_pin",
+              "canonical",
+              "unique",
+              "parse_json",
+              "metadata",
+              "pin",
+              "parse_argument",
+              "apply_limits",
+              "full",
+              "acquire",
+              "release",
+              "close_scanner",
+              "exact_names",
+              "expected_members",
+              "custody",
+              "seen",
+              "named",
+              "read_bytes",
+              "open_bound_directory",
+              "input_metadata",
+              "open_input",
+              "read_whole_input",
+              "memory_available",
+              "capacity",
+              "reserve_effect",
+              "hashers",
+              "hashed_pin",
+              "stream_read",
+              "stream_exact",
+              "read_header",
+              "payload",
+              "finish_stream",
+              "new_stream",
+              "prerequisite_shape",
+              "require_absent",
+              "directory_parent",
+              "normalize_new_directory",
+              "make_directory",
+              "new_file",
+              "installed_parent",
+              "file_owner",
+              "write_file",
+              "verify_ancestors",
+              "verify_destination",
+              "perform",
+              "cleanup",
+              "main"
+            ]
+          },
+          {
+            "ASTNodes": 2911,
+            "case": "native56_upload_metadata",
+            "moduleBytecodeBytes": 856,
+            "source": {
+              "bytes": 14160,
+              "gitBlob": "dfaf7d268c042199aa1c665d01a8b51f2cfb6472",
+              "sha256": "be48d0490bdd388c409430e217a1725325db0096a481e481edc4a411fc0fef13"
+            },
+            "syntaxCompiled": true,
+            "targetCodeExecuted": false,
+            "topLevelDefinitions": [
+              "need",
+              "check_time",
+              "alarm",
+              "canonical",
+              "unique",
+              "checked_pin",
+              "request",
+              "limits",
+              "full",
+              "acquire",
+              "release",
+              "custody",
+              "whole_pin",
+              "actual_stat",
+              "actual_fd",
+              "location",
+              "observe_directory",
+              "observe_file",
+              "observe",
+              "cleanup",
+              "main"
+            ]
+          },
+          {
+            "ASTNodes": 12826,
+            "case": "native56_original_qualifier",
+            "moduleBytecodeBytes": 1274,
+            "source": {
+              "bytes": 121996,
+              "gitBlob": "84c885cfd2236e027bdfba958cb6a7c4bff5df34",
+              "sha256": "1043d0d06431aa8e61e9165da3e191c321b4d9f8728c919c1c87ce1237347b2e"
+            },
+            "syntaxCompiled": true,
+            "targetCodeExecuted": false,
+            "topLevelDefinitions": [
+              "need",
+              "_pin",
+              "_path_pin",
+              "_bound_inputs",
+              "_logical_argv",
+              "_owned_argv",
+              "_environment",
+              "_normal",
+              "canonical",
+              "unique",
+              "original_envelope",
+              "git_hash",
+              "_checkpoint",
+              "_keys",
+              "_integer",
+              "_number",
+              "_tree",
+              "_raw_pin",
+              "_pin_bound",
+              "_same_pin",
+              "_received",
+              "_decoded",
+              "_json",
+              "_b64",
+              "_metadata",
+              "_private_file",
+              "_physical",
+              "_capture",
+              "_expected_job",
+              "_original",
+              "_installation",
+              "_limits",
+              "_entry",
+              "_exact",
+              "_reader_custody",
+              "_mount_table",
+              "_namespace",
+              "_closure",
+              "_owner",
+              "_f9",
+              "_events",
+              "_commands",
+              "_source",
+              "_public",
+              "_gnu",
+              "_cgo",
+              "_osuser",
+              "_resources",
+              "_primary_terminal",
+              "qualify_native56_original"
+            ]
+          }
+        ],
+        "ASTNodes": 48053,
+        "topLevelDefinitions": 213,
+        "processLifetimeMaxRSSBytes": 62054400,
+        "interpreter": {
+          "dontWriteBytecode": true,
+          "implementation": "cpython",
+          "isolated": 0,
+          "noSite": 0,
+          "optimize": 0,
+          "version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+        },
+        "resourceLimits": [
+          {
+            "applied": [
+              "268435456",
+              "268435456"
+            ],
+            "before": [
+              "-1",
+              "-1"
+            ],
+            "name": "AS",
+            "requested": [
+              "268435456",
+              "268435456"
+            ]
+          },
+          {
+            "applied": [
+              "10",
+              "12"
+            ],
+            "before": [
+              "-1",
+              "-1"
+            ],
+            "name": "CPU",
+            "requested": [
+              "10",
+              "12"
+            ]
+          },
+          {
+            "applied": [
+              "32",
+              "32"
+            ],
+            "before": [
+              "1024",
+              "524288"
+            ],
+            "name": "NOFILE",
+            "requested": [
+              "32",
+              "32"
+            ]
+          },
+          {
+            "applied": [
+              "0",
+              "0"
+            ],
+            "before": [
+              "-1",
+              "-1"
+            ],
+            "name": "FSIZE",
+            "requested": [
+              "0",
+              "0"
+            ]
+          },
+          {
+            "applied": [
+              "0",
+              "0"
+            ],
+            "before": [
+              "0",
+              "-1"
+            ],
+            "name": "CORE",
+            "requested": [
+              "0",
+              "0"
+            ]
+          }
+        ],
+        "returnedFinalLF": false,
+        "noLFAppended": true,
+        "providerFieldsAbsent": [
+          "job_id",
+          "output_truncated",
+          "error"
+        ],
+        "scope": {
+          "sourceSyntaxOnly": true,
+          "OracleProviderTemporarySourceStagingAndCleanup": "Provider's ordinary script_run mechanism; complete temporary input survives in Git and exact original request. The worker does not access target source paths.",
+          "targetCodeExecutions": 0,
+          "targetModuleImports": 0,
+          "targetFilesystemReads": 0,
+          "targetFilesystemWrites": 0,
+          "childProcesses": 0,
+          "nativeCompilerInvocations": 0,
+          "nativeTestEvents": 0,
+          "JavaScriptFactoryInvocations": 0,
+          "bundleAssemblies": 0,
+          "bindingCompositions": 0,
+          "Native56PhysicalInstallations": 0,
+          "actualPrerequisiteAdmission": 0
+        }
+      },
+      "worker": {
+        "bytes": 471784,
+        "gitBlob": "3cf03825ebd0bff8e0f2b9e3fcbb81ecfaf3884d",
+        "sha256": "577950b8332f1e76948bf28efdc48e94492c697601c5ed3d0bb19ac7c815c46e"
+      }
+    },
+    "JavaScript": {
+      "subjects": [
+        {
+          "gitBlob": "9cfd534a80ea4b138b0c837fe6e4f60101d96199",
+          "bytes": 31363,
+          "sha256": "86503d523223a6b12af15dae13139f3ed784e92225d1a639dda0a18948f2dd7e"
+        },
+        {
+          "gitBlob": "e38282ce3578cd1dac5ef3e417b1bb6f9fd1266e",
+          "bytes": 13998,
+          "sha256": "171792b8ea5726c54b17ec8359972cc8dc4b5e05c1ba5ecb37da1ad31983a150"
+        }
+      ],
+      "expectedSubjects": 2,
+      "actualReceipt": {
+        "gitBlob": "07f2f0e439f391cd39efcab628cedc9933ccda37",
+        "bytes": 1309,
+        "sha256": "bf9a69452c592783f6160d2cbb63dc72bd97268eb33a5918e5fbd3df5a7493f7"
+      },
+      "rootQualification": {
+        "gitBlob": "80b6d280a3eefe3755c50bce7cb1845fc87782ff",
+        "bytes": 16868,
+        "sha256": "fe9f8b8dee236f45a9ca4a15831d2ae2dba76af1b51da4ce1368cf30f33f13b5"
+      },
+      "status": "ACTUAL_ONE_PASS_NON_INVOKING_SYNTAX_ONLY",
+      "limit": "Non-invoking V8 syntax only; no factory, builder, binder or installation action.",
+      "gateSource": {
+        "bytes": 1914,
+        "gitBlob": "83afa941e4fad51ccffeb085c97c41815c6e2437",
+        "sha256": "ee8cdc4be9a08de49a6649b0520daa4d6ba2c579fbf5fd8413cbaa503c016f4f"
+      },
+      "actual": {
+        "dispatch": {
+          "gitBlob": "24c21c128f80d34db4ca7c4d02e1efcf08994efd",
+          "bytes": 48445,
+          "sha256": "b804f6dfe9ff7981705bcbbf9023b816ddd07a764c99f671f9416205a5fdafd0"
+        },
+        "schema": "pinkha-w1-received-javascript-factory-syntax-v1",
+        "status": "PASS_RECEIVED_FACTORY_SYNTAX_ONLY",
+        "runtime": "functions.exec V8 isolate",
+        "method": "Function constructor parses the complete exact factory expression inside an uncalled wrapper; neither wrapper nor factory is invoked.",
+        "results": [
+          {
+            "case": "native56_bundle_assembler",
+            "source": {
+              "gitBlob": "9cfd534a80ea4b138b0c837fe6e4f60101d96199",
+              "bytes": 31363,
+              "sha256": "86503d523223a6b12af15dae13139f3ed784e92225d1a639dda0a18948f2dd7e"
+            },
+            "wrapper": {
+              "gitBlob": "fbd197e115aa5b9537e3708661285fe3edcc0da6",
+              "bytes": 31390,
+              "sha256": "7b35302e60da42f519c78cc770d0b5e9c1def3e3c697ed99c8f99a179678d49c"
+            },
+            "syntaxAccepted": true,
+            "targetFactoryInvoked": false
+          },
+          {
+            "case": "native56_metadata_composer",
+            "source": {
+              "gitBlob": "e38282ce3578cd1dac5ef3e417b1bb6f9fd1266e",
+              "bytes": 13998,
+              "sha256": "171792b8ea5726c54b17ec8359972cc8dc4b5e05c1ba5ecb37da1ad31983a150"
+            },
+            "wrapper": {
+              "gitBlob": "ff1a5fe8a9e3d14c5e5e690edbfa60c9c7ff4e57",
+              "bytes": 14025,
+              "sha256": "a91fd5e07f5e47b04f26348feddfeeee7c73154abff0c9a3b4e3fc1a1b8bc726"
+            },
+            "syntaxAccepted": true,
+            "targetFactoryInvoked": false
+          }
+        ],
+        "sourceBytes": 45361,
+        "elapsedMilliseconds": 154,
+        "targetFactoryInvocations": 0,
+        "wrapperInvocations": 0,
+        "targetHostCalls": 0,
+        "filesystemOperations": 0,
+        "bundleAssemblies": 0,
+        "bindingCompositions": 0,
+        "nativeAcceptance": false
+      }
+    }
+  },
+  "item7": {
+    "checkpoint": {
+      "gitBlob": "61b15f5bf395a1d709861e04f1c6646225338036",
+      "bytes": 14224,
+      "sha256": "925da6a70bed41419710aa3fda36cb4baae1ba4d2c6dd36bf9a487964c8c670e"
+    },
+    "W3AuditSource": "947f95730a7e45a1a3fc39cba369004fcfcd45d7",
+    "W3Carrier": "c51d304a3a825fb3589350b7472f59c3cfbc5bc7",
+    "originalExternal": {
+      "repository": "davidpovarsky/Maktabah",
+      "ref": "codex/otzaria-release-completion-20261129",
+      "commit": "16ecd00cebed29727cf86368da66668434f14839",
+      "tree": "47368bd7c84df88e1be5e5bfad3c91d1e87ac1d9"
+    },
+    "fourDefiningRows": [
+      {
+        "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+        "gitBlob": "acad57d089e3c14c7e2ed4ec779a513663723942",
+        "bytes": 52774,
+        "sha256": "4691b555290e0863664346ebbccbd9d95d7f69f0d5c09c2701d186451efaf3ba"
+      },
+      {
+        "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorMount.swift",
+        "gitBlob": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+        "bytes": 21971,
+        "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+      },
+      {
+        "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift",
+        "gitBlob": "2bf9ec508b79d37c342cacae3eb8f9e3ff33a0d3",
+        "bytes": 38732,
+        "sha256": "3ae359d9695a990db6d5d8388358f70eb29f4837888e5157183cccfdd297a6a1"
+      },
+      {
+        "path": "Maktabah.xcodeproj/project.pbxproj",
+        "gitBlob": "805141949c93d201a6b2679da4355740978b2504",
+        "bytes": 663276,
+        "sha256": "a87b523840725bf02f7c77ed4f018ce168239af09ff3efcddf2a63e2220ef760"
+      }
+    ],
+    "newEstablishedFact": "A guarded real Otzaria iOS OriginalEditor SDK adapter and target membership are positively source-mapped. ProductionUI -> Mount -> AnytypeOriginalEditor, actual snapshot/save/CAS, then matching mutationID+annotationUUID committed receipt before ACK.",
+    "authority": "Reuses exact W3 report and its independent four-whole-file review. N cross-joined the published seven report bodies and four row mappings, without rereading four external production bodies or the prior67 files.",
+    "guard": "#if os(iOS) && canImport(AnytypeOriginalEditor)",
+    "acceptanceStillMissing": [
+      "Current qualified App/UI and exact companion source/receipt bindings",
+      "SDK65bc native runtime acceptance",
+      "Current5000 applicability",
+      "Live CloudKit and two-client offline/recovery synchronization",
+      "Separate full mounted/device/locale/performance/release gates"
+    ],
+    "newW3GuardPaths": [
+      "AnyDocumentPresentation.swift",
+      "NativeDocumentPublicationTests.swift",
+      "MiniAppsNativeAcceptanceUITests.swift",
+      "AnyMiniAppsResultApplier.swift",
+      "AnyNativeAttachments.swift"
+    ],
+    "W3App6": {
+      "status": "FAIL_REPORTED_BY_W3_ONLY",
+      "task": "1220972745449584",
+      "story": "1221001807983321",
+      "storyCreatedAt": "2026-11-30T06:10:10.812Z",
+      "readByRootAt": "2026-11-30T06:13Z",
+      "cause": "Not qualified; W3 said the compilation reason was still under one source investigation and no rerun.",
+      "NArtifactIntake": false,
+      "RootArtifactRequalification": false
+    },
+    "latestW3IntegrationReported": {
+      "commit": "1c248e66a2bde6cd128612c95939471613067f15",
+      "soleParent": "c51d304a3a825fb3589350b7472f59c3cfbc5bc7",
+      "story": "1221011287094823",
+      "storyCreatedAt": "2026-11-30T06:20:53.789Z",
+      "reportReadBy": "Root directly read W3 HQ; N received that exact locator/status",
+      "reportedDelta": "97 evidence additions only; product/request/all shipping pins identical to c51d",
+      "NNewProductReview": false,
+      "NWholeDiffReinspection": false
+    }
+  },
+  "unchangedRemainingGates": {
+    "fullMigrationOriginal156": "Secure-key authority and genuine full original-data semantic proof remain separate; no missing production mapper is inferred from absent acceptance.",
+    "preservation": "Accepted182operations/159heads/156snapshots/332archives and OS-network-blocked reopen remain at their original scope.",
+    "FilesV2": "Retained continuation, original account/store/queue/resource authority and full current end-to-end proof remain. Last Nov28 entitlement observation is historical; current quota is unknown. Startup/Limits is not reclassified read-only.",
+    "T2": "Accepted12network/2ACL/2P2P plus scoped causal/cancellation evidence remain. Historical forced-relaunch AccountSelect Phase2 FAIL remains; no attribution or replacement success.",
+    "Heart17Journal68Native56": "Actual missing real cohorts and Native/Swift prerequisites remain unaccepted.",
+    "currentProductPerformanceSecurity": "No new final-product or cross-engine integration sign-off is created by syntax/source evidence.",
+    "capacity": {
+      "historicalRootAvailableBytes": 821719040,
+      "historicalDevelopmentAvailableBytes": 1871159296,
+      "notCurrentAdmission": true,
+      "noNewSafeLead": true,
+      "copyDeleteResizeOrProbe": 0
+    },
+    "keyQuota": "No new key/quota evidence, account search, secret read or bypass."
+  },
+  "activity": {
+    "N": {
+      "work": "Readiness source/evidence joins and additive documentation",
+      "hostCalls": 0,
+      "PythonParseOrExecution": 0,
+      "JSFactoryInvocation": 0,
+      "targetIO": 0,
+      "appEdits": 0,
+      "GitSourceAndEvidencePublication": true
+    },
+    "Root": {
+      "OracleSyntaxActual": {
+        "original": {
+          "gitBlob": "dbbae633fcdd7c5501de80811620f5a3e2627cc5",
+          "bytes": 6794,
+          "sha256": "3e64c9b4ae50db9aee52f7de2e5febb1a480cdf206bc24bf992994a6f7a93220"
+        },
+        "qualification": {
+          "gitBlob": "80b6d280a3eefe3755c50bce7cb1845fc87782ff",
+          "bytes": 16868,
+          "sha256": "fe9f8b8dee236f45a9ca4a15831d2ae2dba76af1b51da4ce1368cf30f33f13b5"
+        },
+        "once": true,
+        "sourceSyntaxOnly": true,
+        "targetCodeExecutions": 0,
+        "targetModuleImports": 0,
+        "targetFilesystemReads": 0,
+        "targetFilesystemWrites": 0,
+        "providerTemporaryStagingAndCleanup": "Original script_run mechanism; explicitly separate from target IO."
+      },
+      "V8NonInvokingSyntaxActual": {
+        "result": {
+          "gitBlob": "07f2f0e439f391cd39efcab628cedc9933ccda37",
+          "bytes": 1309,
+          "sha256": "bf9a69452c592783f6160d2cbb63dc72bd97268eb33a5918e5fbd3df5a7493f7"
+        },
+        "once": true,
+        "wrapperInvocations": 0,
+        "factoryInvocations": 0,
+        "bundleAssemblies": 0,
+        "bindingCompositions": 0
+      },
+      "nativeRuntimeAcceptance": false
+    },
+    "distinction": "Future actual syntax evidence will be attributed to Root separately; N's zero-host statement describes N's work only.",
+    "excluded": {
+      "productionOrAppEdits": 0,
+      "oldSuitesReplayed": 0,
+      "resourceProbes": 0,
+      "accountOrStoreReads": 0,
+      "secretSearches": 0,
+      "physicalInstallations": 0,
+      "nativeRuntimeAcceptance": false
+    }
+  },
+  "newFunctionalAcceptance": false,
+  "finalizationEvidence": {
+    "JournalWholeHandoffAndCurrentPinsJoined": true,
+    "NativeWholeSourceAndActualHandoffsJoined": true,
+    "PythonWholeOriginalAndSixRowsJoined": true,
+    "V8WholeOriginalAndTwoRowsJoined": true,
+    "exactNoLFRepresentationPreserved": true,
+    "noFutureRuntimeReceiptsInvented": true,
+    "finalSourceAndSyntaxEvidenceBound": true
+  },
+  "preservedDrafts": {
+    "readme": {
+      "gitBlob": "1ab4db456459a8d26f2341e497e6d62960869867",
+      "bytes": 5403,
+      "sha256": "9ba02ea203de9708c44f809ba61dee6f3c7e514bcbb7c19b3e26401786dfe831"
+    },
+    "status": {
+      "gitBlob": "48467ad5a41d687e995b8645afb8d23d111d45f5",
+      "bytes": 13801,
+      "sha256": "57e6aae93be46df3f3dce03166dd4a06978a61b375521597b063f41771733b7f"
+    },
+    "meaning": "These drafts truthfully predate the syntax actuals/final carrier. Their pending/null fields are preserved as history, not used as final acceptance."
+  },
+  "finalStatusExplanation": "The identified Native56 preparation/result tooling implementation gap is closed as source plus narrowly scoped actual syntax. No new real functional, installation, prerequisite, cloud, app, performance or security acceptance is created."
+}

@@ -1,0 +1,130 @@
+{
+  "schema": "pinkha-gnu4-fixed50-current-file-diagnostic-qualification-v1",
+  "status": "ACTUAL_FIXED50_METADATA_AND_ONE8BYTE_REHASH_QUALIFIED_NOT_GNU_REUSE_OR_RUNTIME",
+  "source": {
+    "gitBlob": "fa18be8b58d8b5949fb4e1be0b7d79a6f248c0c0",
+    "bytes": 33237,
+    "sha256": "f0505a139703a1dc46d40f8ff33c6429ca8932e497c495d67bdd61153265e026"
+  },
+  "sourcePredecessor": {
+    "gitBlob": "36395bbb8a7d67b0662a0e83c314c556fb844291",
+    "bytes": 33000,
+    "sha256": "88404be3da175e1ecaf4198071bbe5e832dfff8f0055ee29b88fb3039b209571"
+  },
+  "sourceHashObservationInverse": {
+    "gitBlob": "c3536762e88b6f4cb88728030934d7e6407bc1a9",
+    "bytes": 1710,
+    "sha256": "60f9ded727247f6f1f147dd6183db1eb1ac7369903b7b201d80816916a5e96a1"
+  },
+  "originalTool": {
+    "gitBlob": "9c58111ec23f545b70a77895e1ad0a57f40e3d7c",
+    "bytes": 27913,
+    "sha256": "23f296d53bf9cede93a870ff5608437eba5a7448fb33f65c32981ffde7cb59f4"
+  },
+  "originalStdout": {
+    "gitBlob": "4a76bbcc206a070139861f260e437710b6c60995",
+    "bytes": 24863,
+    "sha256": "f74f5227f8c4c31b6337ce031947668ef8081f974d750b052f67c40aacb181de"
+  },
+  "originalPacket": {
+    "gitBlob": "e7001740bd6d61971441adc5d340a3483a0f7f6f",
+    "bytes": 41242,
+    "sha256": "840bf629f4ed2ff51875a87014e36b008186efdf63792081a45f74845399c5bc"
+  },
+  "precedingFailedWorker": {
+    "source": {
+      "gitBlob": "4676f1a57d1c16ccbd0274ac570bdd29d4e182e2",
+      "bytes": 140791,
+      "sha256": "84ff6ee4b0587fc87e5cbf285738f6b43696e4f46c5192aa4572c13001a49bd0"
+    },
+    "originalTool": {
+      "gitBlob": "21ba26d2b058448e6de20c8712a10c38a1ebeb64",
+      "bytes": 7254,
+      "sha256": "cc06b4464f9c560b68915b0e8f8f5361a801a7029e8cf1f977afbe9cd3ad2b33"
+    },
+    "originalChildStdout": {
+      "gitBlob": "b8f00e8938e57720863679afd55732acc0074d33",
+      "bytes": 5021,
+      "sha256": "4a59d2c6bf3dcdc2e3b98c0de9e9e17e23f8e7ec169a30d7cd3531735d1c6bac"
+    },
+    "status": "FAIL before-open ordinary file full11; no payload; no historical row altered"
+  },
+  "actual": {
+    "returncode": 0,
+    "durationSeconds": 0.07,
+    "files": 50,
+    "changedFiles": 1,
+    "unchangedFiles": 49,
+    "wholeFilesRehashed": 1,
+    "actualPayloadBytes": 8,
+    "requestedReadBytesIncludingEOF": 9,
+    "originalWholeFilePayloadSum": 51699546,
+    "hardRequestedReadCap": 62996828,
+    "metadataFirstAndFinalComplete": true,
+    "allFDClosed": true,
+    "cleanupErrors": [],
+    "children": 0,
+    "targetWrites": 0,
+    "payloadContentExported": false,
+    "directoryEnumeration": 0,
+    "xattrs": 0,
+    "encounteredAncestors": 22
+  },
+  "exactChangedRow": {
+    "path": "/usr/lib/aarch64-linux-gnu/libpthread.a",
+    "originalMetadata11": [
+      "2049",
+      "102242",
+      "33188",
+      "0",
+      "0",
+      "1",
+      "8",
+      "8",
+      "1795837723641669500",
+      "1793899106000000000",
+      "1795391110165924956"
+    ],
+    "currentMetadata11": [
+      "2049",
+      "102242",
+      "33188",
+      "0",
+      "0",
+      "1",
+      "8",
+      "8",
+      "1795959236624205326",
+      "1793899106000000000",
+      "1795391110165924956"
+    ],
+    "changedIndices": [
+      8
+    ],
+    "freshWholeHash": {
+      "beforeOpenAfterNamedFinalFull11Equal": true,
+      "bytes": 8,
+      "sha256": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5",
+      "wholeOriginalHashEqual": true
+    },
+    "initialBeforeOpenNamedFinalFull11Equal": true,
+    "finalFull11Equal": true
+  },
+  "independentJoins": {
+    "all50SourceRowsAndOrdinalPathsExact": true,
+    "allOriginalNonAtimeFieldsExact": true,
+    "other49OriginalFull11Exact": true,
+    "wholeChangedFileMatchesOriginal8ByteSHA256": true,
+    "zeroUnchangedPayloadBytes": true,
+    "all22EncounteredAncestorsEqualCurrentPacket": true,
+    "noUnvisited23rdAncestorClaim": true,
+    "allNanosecondFieldsRemainStrings": true,
+    "wholeOriginalSourceToolStdoutReadback": true
+  },
+  "lifetimeMeaning": "The one current diagnostic proves its complete before/open/named/final span and the one unchanged-content rehash. A later observer and GNU owner still require all current full11 lifetime checks; this is not a future stability guarantee.",
+  "cause": "NOT_ESTABLISHED",
+  "configurationInventoryComplete": false,
+  "original19ActionsReplayed": 0,
+  "workerOrGNUReexecutionFromThisResult": false,
+  "runtimeAcceptance": false
+}

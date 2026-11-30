@@ -1,0 +1,715 @@
+{
+  "schema": "pinkha-existing-custody-dependency-assessment-v1",
+  "status": "BOUNDED_CONTROL_READS_PASS_HISTORICAL_CUSTODY_REUSED_NO_NEW_ARCHIVE_CANDIDATE_QUALIFIED",
+  "repository": "davidpovarsky/anytype-swift",
+  "reviewer": "C /root/migration",
+  "windowsAvailabilityPublication": {
+    "branch": "codex/chatgpt-wave15-w1-windows-archive-availability-20261129",
+    "prefix": "Tools/AnyEngineValidation/windows_archive_availability_20261129",
+    "sourceCommit": "26f1316f481f2c73a0a28e51fe7740e00f015b69",
+    "evidenceCommit": "63dd22a2d9ec569208b4fee4e1e8b3c9b729724d",
+    "tree": "1adea9562d1e8f57369df238d00a786678c24289",
+    "files": 12,
+    "totalBytes": 30210,
+    "assessment": {
+      "gitBlob": "be42a97c4bd9ba6efc6d30e30178dbb3c9117a9c",
+      "bytes": 8254,
+      "sha256": "284402e7c5e19a4f71768f77dd684dfb0a47f53fb61a89ec164cf2b29827d432"
+    },
+    "receipt": {
+      "gitBlob": "a09e6177b7d210d2927e49b211cf879f34ca5690",
+      "bytes": 5647,
+      "sha256": "2540c1463511668d966bcdc64c203f542da783e7262f1dbff7c8e852e6c82e5e"
+    }
+  },
+  "readScope": {
+    "authorization": "Root's seven explicit immediate-child catalogs, then six exact observed manifests, then three exact dependent immediate-child catalogs, then five exact observed READY/map/result records. Each adaptive phase followed the prior results.",
+    "directoryCatalogCalls": 10,
+    "catalogDepthPerCall": 1,
+    "recursiveWalks": 0,
+    "controlReadInvocations": 2,
+    "controlFilesRead": 11,
+    "controlBytesRead": 124466,
+    "archiveOrAccountPayloadReads": 0,
+    "newWindowsHostCalls": 0,
+    "transfers": 0,
+    "archiveFilesCreated": 0,
+    "sourceMutationsRequested": 0,
+    "retirements": 0,
+    "compilerOrNativeTestInvocations": 0,
+    "noNewResourceOrRuntimeGrant": true,
+    "catalogLimit": "sentinel_list reports type/entry-size/second-resolution mtime and omits common noise directories. Every returned list is nontruncated, but this is not a complete subtree/size/xattr/owner census.",
+    "readPolicy": "Two standalone Python -I -B exec calls;10-second inner/20-second outer,128MiB address space,32FDs,CPU5s,FSIZE0. Exact fixed paths/byte lengths; descriptor-relative O_NOFOLLOW|O_NOATIME file and ancestor opens; complete file/ancestor before-open, after and final eleven-field identities. No staged reader file or directory enumeration.",
+    "noLivePIDProbe": true,
+    "metadataHandling": "All current before/open/after/final nanoseconds are decimal strings and independently compared exactly. All historic JSON raw bodies, including CRLF and large numeric nanoseconds, are retained without reserialization. Historic ns values parsed for display are not used as fresh identity proof."
+  },
+  "catalogEvidence": {
+    "initialSeven": {
+      "gitBlob": "e05ebf2b909f47e11de459d847acc65222aacecb",
+      "bytes": 19224,
+      "sha256": "07b4e99a7ecdda6d277098c368a69c64eaed6b024eaea398768ffc9e1fa81cd2"
+    },
+    "dependentThree": [
+      {
+        "path": "/var/lib/pinkha-w1-offhost-custody-20261127/four-frozen-e-attempt3",
+        "pin": {
+          "gitBlob": "0580a0cb475220d354825b385e8ff05bda3efbe9",
+          "bytes": 597,
+          "sha256": "ce7aced338e9c8eb2527b4760690b786a83de8b89b3fdccdd6efcc42aea4e1cc"
+        },
+        "envelopePin": {
+          "gitBlob": "7d682b68e471e7289c199713aa32d332cc6076a0",
+          "bytes": 1353,
+          "sha256": "87e756fa5480f1f267704da0481e22df5a80e3fb83399d9b044fee56438454a8"
+        },
+        "ok": true,
+        "truncated": false,
+        "total": 5,
+        "entries": [
+          {
+            "name": "offhost_frozen_blobs.py",
+            "type": "file",
+            "size": 46063,
+            "mtime": "2026-11-27T08:01:05+0000"
+          },
+          {
+            "name": "READY-TO-RETIRE.json",
+            "type": "file",
+            "size": 915,
+            "mtime": "2026-11-27T08:04:41+0000"
+          },
+          {
+            "name": "restoration-map.json",
+            "type": "file",
+            "size": 7378,
+            "mtime": "2026-11-27T08:01:05+0000"
+          },
+          {
+            "name": "restore_offhost_frozen_blob.py",
+            "type": "file",
+            "size": 8957,
+            "mtime": "2026-11-27T08:01:17+0000"
+          },
+          {
+            "name": "result.json",
+            "type": "file",
+            "size": 53468,
+            "mtime": "2026-11-27T08:05:03+0000"
+          }
+        ],
+        "error": null,
+        "wholeReadback": true
+      },
+      {
+        "path": "/var/lib/pinkha-w1-root-swift-offhost-custody-20261127/attempt2",
+        "pin": {
+          "gitBlob": "0f404b600719f5b981b17b2700ef38c87fbf3895",
+          "bytes": 1381,
+          "sha256": "b4b55607306222d9b6b6efdfa54600e9d8ac66574ec3fb3899f4ef9ab0124759"
+        },
+        "envelopePin": {
+          "gitBlob": "76c7a76c95077021c993273c50778e8e0eab175a",
+          "bytes": 3033,
+          "sha256": "df98f592d93370f08c98738d9ccfbea728bb528250645e1613605c42d0226308"
+        },
+        "ok": true,
+        "truncated": false,
+        "total": 13,
+        "entries": [
+          {
+            "name": "tiny-original",
+            "type": "dir",
+            "size": 4096,
+            "mtime": "2026-11-27T08:20:51+0000"
+          },
+          {
+            "name": "tiny-restored",
+            "type": "dir",
+            "size": 4096,
+            "mtime": "2026-11-27T08:20:51+0000"
+          },
+          {
+            "name": "frozen_sftp_custody_adapter.py",
+            "type": "file",
+            "size": 2263,
+            "mtime": "2026-11-27T08:22:04+0000"
+          },
+          {
+            "name": "journal-roundtrip.json",
+            "type": "file",
+            "size": 95,
+            "mtime": "2026-11-27T08:20:51+0000"
+          },
+          {
+            "name": "offhost_root_swift_caches.py",
+            "type": "file",
+            "size": 16151,
+            "mtime": "2026-11-27T08:21:39+0000"
+          },
+          {
+            "name": "READY-TO-RETIRE.json",
+            "type": "file",
+            "size": 817,
+            "mtime": "2026-11-27T08:24:02+0000"
+          },
+          {
+            "name": "restoration-map.json",
+            "type": "file",
+            "size": 2792310,
+            "mtime": "2026-11-27T08:21:30+0000"
+          },
+          {
+            "name": "restore_offhost_root_swift_caches.py",
+            "type": "file",
+            "size": 8143,
+            "mtime": "2026-11-27T08:21:45+0000"
+          },
+          {
+            "name": "result.json",
+            "type": "file",
+            "size": 30383,
+            "mtime": "2026-11-27T08:24:26+0000"
+          },
+          {
+            "name": "root_swift_archive_format.py",
+            "type": "file",
+            "size": 16571,
+            "mtime": "2026-11-27T08:21:52+0000"
+          },
+          {
+            "name": "root_swift_archive_transport.py",
+            "type": "file",
+            "size": 46063,
+            "mtime": "2026-11-27T08:21:58+0000"
+          },
+          {
+            "name": "source-manifest.json",
+            "type": "file",
+            "size": 2622192,
+            "mtime": "2026-11-27T08:21:02+0000"
+          },
+          {
+            "name": "source-race-identities.json",
+            "type": "file",
+            "size": 1599311,
+            "mtime": "2026-11-27T08:21:02+0000"
+          }
+        ],
+        "error": null,
+        "wholeReadback": true
+      },
+      {
+        "path": "/var/lib/pinkha-e-engine-retained-root-relocation-20261127/controls-4ddaa92",
+        "pin": {
+          "gitBlob": "223e99246e01d5039a17f5452079a984ef83cc07",
+          "bytes": 238,
+          "sha256": "78756524efee7d963bae2d68b72f58f4718829b9afd02ae725b820f1aff05dfc"
+        },
+        "envelopePin": {
+          "gitBlob": "1611a4e7ddb836571165eb06585af8742d6641be",
+          "bytes": 579,
+          "sha256": "d08bfb9aed5ef6e34caa03860151694bc690079eaeee90300afd0230423617dc"
+        },
+        "ok": true,
+        "truncated": false,
+        "total": 1,
+        "entries": [
+          {
+            "name": "relocate_e_retained_roots.py",
+            "type": "file",
+            "size": 25582,
+            "mtime": "2026-11-27T08:40:59+0000"
+          }
+        ],
+        "error": null,
+        "wholeReadback": true
+      }
+    ]
+  },
+  "sixControlRead": {
+    "source": {
+      "gitBlob": "a85ea339285080ab80a0451751e9e89856b7dccc",
+      "bytes": 7230,
+      "sha256": "e876b73344f8bd82e3511d024ca6b2822c3d2aa7ce2ac20eb4cabdac0ff63f5d"
+    },
+    "originalTool": {
+      "gitBlob": "6f4fbfa52a73cb2c555fd3a4ec5f1c4896135896",
+      "bytes": 47087,
+      "sha256": "51481eea68bf5a50a534990a13e0a3473ad6dea27930dc5cc5fc1bc5e006497f"
+    },
+    "originalStdout": {
+      "gitBlob": "eeb622f75575c2997f710700021e8a2886b9d436",
+      "bytes": 41852,
+      "sha256": "f474edb899a24fa57225f05defca411f4afb138a8ec4fccdea990c84e9c87e80"
+    },
+    "returncode": 0,
+    "durationSeconds": 0.06,
+    "files": 6,
+    "bytes": 31505,
+    "fullFileAndAncestorMetadataExact": true,
+    "members": [
+      {
+        "path": "/var/lib/pinkha-root-archive-custody-20261126/manifest.json",
+        "gitBlob": "c58a823376e1a367229d313b1ab1262f572aadb2",
+        "bytes": 9806,
+        "sha256": "edaa9f5ae4f028e270b486cf5aa1566c4b5fdae9eff65ded5ea3233dda33ee77"
+      },
+      {
+        "path": "/var/lib/pinkha-root-archive-custody-20261126/windows-custody-qualified.json",
+        "gitBlob": "5264087c93b7043dc78a3e328c2c2456a523595f",
+        "bytes": 12335,
+        "sha256": "c19bd72ac64330c1a3dc956578dc9f0a3ba3128d1981dd42fb3a747d12ff5735"
+      },
+      {
+        "path": "/var/lib/pinkha-root-archive-custody-20261126/retirement.json",
+        "gitBlob": "938062a4f5eb7c452910a0813927803bef3eaf5a",
+        "bytes": 2398,
+        "sha256": "ae3d4144cb7bb721d9645250665ab7600a2ee5f041c350d5e5a0aca244368fc0"
+      },
+      {
+        "path": "/var/lib/pinkha-root-device8ac-custody-20261126/manifest.json",
+        "gitBlob": "184e4fdee04534738e66050bae2f81e314a844c5",
+        "bytes": 2804,
+        "sha256": "861ee842d59fa501456e0c035dad5490c6aa7df7c52744cdfff113622a3f43fd"
+      },
+      {
+        "path": "/var/lib/pinkha-root-device8ac-custody-20261126/windows-custody.json",
+        "gitBlob": "0302b3ce6ddaeef56fbe8bca6f99b79c422c846e",
+        "bytes": 3333,
+        "sha256": "967358da13c18c5cfaebe585a35c97370a6be41fdf1ec40226a5c70d8260a686"
+      },
+      {
+        "path": "/var/lib/pinkha-root-device8ac-custody-20261126/retirement.json",
+        "gitBlob": "7b21e3e88090f12967e315e94782a4de99bc118d",
+        "bytes": 829,
+        "sha256": "f286bafcb2c27c8962ee2898e66fcdc023edc6fe5cdcb27ec793d35003d04886"
+      }
+    ]
+  },
+  "fiveControlRead": {
+    "source": {
+      "gitBlob": "2c3ae71219611a6fbf9159e0c22ddbb2b92d46d3",
+      "bytes": 7821,
+      "sha256": "48d08c015b34ac0226f593d17fb8bcfcb53099aca83e49e9765e0e8c811ecce6"
+    },
+    "exactNineEditInverse": {
+      "gitBlob": "9ec51f0c22bf8cd6bf961b7d6a81c2fb2471843f",
+      "bytes": 4172,
+      "sha256": "9c433db20beeeb908260455a54efcc021ac02154f7682ec4e562f3a41e1ca4bf"
+    },
+    "originalTool": {
+      "gitBlob": "bc154b758d0708bcee52d98b218c2045fcec2909",
+      "bytes": 20235,
+      "sha256": "8ccc39929ed192114c6ccefa880d13f69e83d590a23f0affcb79c5dff0daedba"
+    },
+    "originalTransportStdout": {
+      "gitBlob": "69a0306245159e95e920b78c3743392ffdeb5f98",
+      "bytes": 20157,
+      "sha256": "23f0d229d1348e5d4efad5973e2abef35074a3474ad6a4fc492bd53c8fb1c914"
+    },
+    "exactDecodedObservation": {
+      "gitBlob": "97f220d48bfe35717b8ad04103a6c7106facfad1",
+      "bytes": 109219,
+      "sha256": "150d02bfb3883b4f424b81d55b19dc226d7bb1372b3c18a31e02c2eb871003c4"
+    },
+    "returncode": 0,
+    "durationSeconds": 0.06,
+    "files": 5,
+    "bytes": 92961,
+    "fullFileAndAncestorMetadataExact": true,
+    "members": [
+      {
+        "path": "/var/lib/pinkha-w1-offhost-custody-20261127/four-frozen-e-attempt3/READY-TO-RETIRE.json",
+        "gitBlob": "b1a9ff1d4b9d0a0be14836026fa85b336bb1ff9f",
+        "bytes": 915,
+        "sha256": "2753bc5c979dd3241e8502442352e30d20370f663fa2921a840b2f0e4465cd74"
+      },
+      {
+        "path": "/var/lib/pinkha-w1-offhost-custody-20261127/four-frozen-e-attempt3/restoration-map.json",
+        "gitBlob": "e392cf7e43425bfdbca6e10cfabb00488ecbb6b8",
+        "bytes": 7378,
+        "sha256": "072ac0d3e9d06b05c534780aa2fde6c3639e55d40a33ddc5fdb7826cfb20ab06"
+      },
+      {
+        "path": "/var/lib/pinkha-w1-offhost-custody-20261127/four-frozen-e-attempt3/result.json",
+        "gitBlob": "fc24d00b00d69d229236ac49575f9797cff73e25",
+        "bytes": 53468,
+        "sha256": "bfc0895098b9d60d350c5dc446dde5c36852e4e4b636e6a7199bf2cbdd691b20"
+      },
+      {
+        "path": "/var/lib/pinkha-w1-root-swift-offhost-custody-20261127/attempt2/READY-TO-RETIRE.json",
+        "gitBlob": "b37f650f04acbbffc9720c62d6d6c935000f08d5",
+        "bytes": 817,
+        "sha256": "3a3c40ff7a4247c871486f146252ad45c75923cb20a398464b369d71d910ba00"
+      },
+      {
+        "path": "/var/lib/pinkha-w1-root-swift-offhost-custody-20261127/attempt2/result.json",
+        "gitBlob": "40c9846240a1b62e3269214dd746cbf9fd7f3496",
+        "bytes": 30383,
+        "sha256": "8ce0290ab631634c4e5d9d21af9c9e5eed34e476366cd7c25beeff61f48125b0"
+      }
+    ],
+    "transport": "Only the in-memory observation JSON was gzip/base64 framed, capped at64KiB wire/256KiB decoded. Original20,157-byte stdout frame and20,235-byte original tool body are retained. A separate local in-memory zlib decoder checked compressed length/SHA, exact gzip EOF/no trailing data and109,219-byte decoded SHA before interpretation. No extra Oracle read or archive file was created."
+  },
+  "olderAppAndDeviceArchives": {
+    "sourceManifestCustodyRetirementAllHashJoined": true,
+    "exactHistoricalSourceDestinationRows": 27,
+    "totalHistoricalCustodyBytes": 2342980838,
+    "historicallyRetiredArchiveCount": 5,
+    "historicallyRetiredLogicalBytes": 2333876705,
+    "historicallyRetiredArchives": [
+      {
+        "group": "App14/11619",
+        "source": "/mnt/development/projects/evidence/native-d-final-20261125/app14-original-retention1/original-build-retention1/originals.tar.gz",
+        "destination": "C:\\Users\\DAVID\\AppData\\Local\\PinkhaEvidence\\App14-Native11619-20261126\\app14-original-build-retention1-originals.tar.gz",
+        "bytes": 1052653727,
+        "sha256": "97e1eb1a94111196e80a5fd7a0e6d7f0b67d20bad875664caee5144eee6a9a55",
+        "kind": "archive"
+      },
+      {
+        "group": "App14/11619",
+        "source": "/mnt/development/projects/evidence/native-d-final-20261125/native-immutable-20261126/simulator-original-retention1/simulator11619-originals.tar.gz",
+        "destination": "C:\\Users\\DAVID\\AppData\\Local\\PinkhaEvidence\\App14-Native11619-20261126\\sim11619-simulator-original-retention1-simulator11619-originals.tar.gz",
+        "bytes": 282495530,
+        "sha256": "fa01a0ed290c82be3296f2b6d8a95f3bab1153f4c367fdbe7a96e83158ff3b07",
+        "kind": "archive"
+      },
+      {
+        "group": "App14/11619",
+        "source": "/mnt/development/projects/evidence/native-d-final-20261125/native-immutable-20261126/device-original-retention1/device11619-originals.tar.gz",
+        "destination": "C:\\Users\\DAVID\\AppData\\Local\\PinkhaEvidence\\App14-Native11619-20261126\\device11619-device-original-retention1-device11619-originals.tar.gz",
+        "bytes": 245905845,
+        "sha256": "b6b49557877a6d0cb2b98f2c72ca82e726e5b37e8d2830d609b589b25c56cb0c",
+        "kind": "archive"
+      },
+      {
+        "group": "App14/11619",
+        "source": "/mnt/development/projects/evidence/native-d-final-20261125/native-immutable-20261126/assembly-original-retention1/Lib.xcframework.zip",
+        "destination": "C:\\Users\\DAVID\\AppData\\Local\\PinkhaEvidence\\App14-Native11619-20261126\\assembly11619-assembly-original-retention1-Lib.xcframework.zip",
+        "bytes": 196835275,
+        "sha256": "daaddb5a6f23cebb5c2d3c0efb1b18d221a4a1f55f3e0e451b5e64e755ec02d3",
+        "kind": "archive"
+      },
+      {
+        "group": "Device8ac",
+        "source": "/var/lib/pinkha-evidence/native-d-20261126/device8ac-original-retention1/device8ac-originals.tar.gz",
+        "destination": "C:\\Users\\DAVID\\AppData\\Local\\PinkhaEvidence\\Native8ac-Device-20261126\\device8ac-originals.tar.gz",
+        "bytes": 555986328,
+        "sha256": "c45b77b0159ed893f37e838f2ee795f0598cc0db435a64029c747778aee64931",
+        "kind": "archive"
+      }
+    ],
+    "historicRemainingNonArchiveRowCount": 22,
+    "historicRemainingNonArchiveBytes": 9104133,
+    "historicRemainingNonArchiveRows": [
+      {
+        "group": "App14/11619",
+        "source": "/mnt/development/projects/evidence/native-d-final-20261125/app14-original-retention1/original-build-retention1/members-after.json",
+        "destination": "C:\\Users\\DAVID\\AppData\\Local\\PinkhaEvidence\\App14-Native11619-20261126\\app14-original-build-retention1-members-after.json",
+        "bytes": 2220318,
+        "sha256": "4562ad8166a0b64cb81a42f871851de0462da32428e3b0d5f08794b224f07803",
+        "kind": "receipt"
+      },
+      {
+        "group": "App14/11619",
+        "source": "/mnt/development/projects/evidence/native-d-final-20261125/app14-original-retention1/original-build-retention1/members-before.json",
+        "destination": "C:\\Users\\DAVID\\AppData\\Local\\PinkhaEvidence\\App14-Native11619-20261126\\app14-original-build-retention1-members-before.json",
+        "bytes": 2220318,
+        "sha256": "4562ad8166a0b64cb81a42f871851de0462da32428e3b0d5f08794b224f07803",
+        "kind": "receipt"
+      },
+      {
+        "group": "App14/11619",
+        "source": "/mnt/development/projects/evidence/native-d-final-20261125/app14-original-retention1/original-build-retention1/receipt.json",
+        "destination": "C:\\Users\\DAVID\\AppData\\Local\\PinkhaEvidence\\App14-Native11619-20261126\\app14-original-build-retention1-receipt.json",
+        "bytes": 1346,
+        "sha256": "f99556f2870f519502e9da3fe2686b6f182cf238e1f04f75678ef31bcf497086",
+        "kind": "receipt"
+      },
+      {
+        "group": "App14/11619",
+        "source": "/mnt/development/projects/evidence/native-d-final-20261125/app14-original-retention1/receipt.json",
+        "destination": "C:\\Users\\DAVID\\AppData\\Local\\PinkhaEvidence\\App14-Native11619-20261126\\app14-app14-original-retention1-receipt.json",
+        "bytes": 1865,
+        "sha256": "9bfeb16b5735906ba70af9221429655ea59bdb719588fa2356af3691ae27a05c",
+        "kind": "receipt"
+      },
+      {
+        "group": "App14/11619",
+        "source": "/mnt/development/projects/evidence/native-d-final-20261125/native-immutable-20261126/simulator-original-retention1/members-before.json",
+        "destination": "C:\\Users\\DAVID\\AppData\\Local\\PinkhaEvidence\\App14-Native11619-20261126\\sim11619-simulator-original-retention1-members-before.json",
+        "bytes": 1163090,
+        "sha256": "78ac4fdd32063829d678e5fc52a3020153c494e33aa5cb608fde1002eeff30e5",
+        "kind": "receipt"
+      },
+      {
+        "group": "App14/11619",
+        "source": "/mnt/development/projects/evidence/native-d-final-20261125/native-immutable-20261126/simulator-original-retention1/offhost-receipt.json",
+        "destination": "C:\\Users\\DAVID\\AppData\\Local\\PinkhaEvidence\\App14-Native11619-20261126\\sim11619-simulator-original-retention1-offhost-receipt.json",
+        "bytes": 790,
+        "sha256": "e67f1002eb124c7d64aa2b34140b7802ddd908454c8d01f64eea639c674bfca2",
+        "kind": "receipt"
+      },
+      {
+        "group": "App14/11619",
+        "source": "/mnt/development/projects/evidence/native-d-final-20261125/native-immutable-20261126/simulator-original-retention1/retention.json",
+        "destination": "C:\\Users\\DAVID\\AppData\\Local\\PinkhaEvidence\\App14-Native11619-20261126\\sim11619-simulator-original-retention1-retention.json",
+        "bytes": 778,
+        "sha256": "44dd8248b245a588407011d7f70cfc59c592586355add8c16f502aabe983aec6",
+        "kind": "receipt"
+      },
+      {
+        "group": "App14/11619",
+        "source": "/mnt/development/projects/evidence/native-d-final-20261125/native-immutable-20261126/device-original-retention1/members-before.json",
+        "destination": "C:\\Users\\DAVID\\AppData\\Local\\PinkhaEvidence\\App14-Native11619-20261126\\device11619-device-original-retention1-members-before.json",
+        "bytes": 1143155,
+        "sha256": "5b9c4d10a13d2e84dba8d0023a6c5861dced88611155526b4cc125994a63767a",
+        "kind": "receipt"
+      },
+      {
+        "group": "App14/11619",
+        "source": "/mnt/development/projects/evidence/native-d-final-20261125/native-immutable-20261126/device-original-retention1/offhost-receipt.json",
+        "destination": "C:\\Users\\DAVID\\AppData\\Local\\PinkhaEvidence\\App14-Native11619-20261126\\device11619-device-original-retention1-offhost-receipt.json",
+        "bytes": 787,
+        "sha256": "c42ba3227b17995be97501a1401eb2823e6f88afcd914c5c4e3d40271482b7a1",
+        "kind": "receipt"
+      },
+      {
+        "group": "App14/11619",
+        "source": "/mnt/development/projects/evidence/native-d-final-20261125/native-immutable-20261126/device-original-retention1/retention.json",
+        "destination": "C:\\Users\\DAVID\\AppData\\Local\\PinkhaEvidence\\App14-Native11619-20261126\\device11619-device-original-retention1-retention.json",
+        "bytes": 769,
+        "sha256": "dba9ab48e9607fa0a9ba1829c883fba10121faf82f064bf9d61ba90a3e211e09",
+        "kind": "receipt"
+      },
+      {
+        "group": "App14/11619",
+        "source": "/mnt/development/projects/evidence/native-d-final-20261125/native-immutable-20261126/assembly-original-retention1/create-xcframework.log",
+        "destination": "C:\\Users\\DAVID\\AppData\\Local\\PinkhaEvidence\\App14-Native11619-20261126\\assembly11619-assembly-original-retention1-create-xcframework.log",
+        "bytes": 126,
+        "sha256": "7888ee447f90606614b8a09f6e364cedd83b0800f45d05aa6075c7fbe81e87e5",
+        "kind": "receipt"
+      },
+      {
+        "group": "App14/11619",
+        "source": "/mnt/development/projects/evidence/native-d-final-20261125/native-immutable-20261126/assembly-original-retention1/create-xcframework.result.json",
+        "destination": "C:\\Users\\DAVID\\AppData\\Local\\PinkhaEvidence\\App14-Native11619-20261126\\assembly11619-assembly-original-retention1-create-xcframework.result.json",
+        "bytes": 757,
+        "sha256": "a82141731098d73fdbf5ec209d96d6a796f4930bf29549b779ebde80073033b9",
+        "kind": "receipt"
+      },
+      {
+        "group": "App14/11619",
+        "source": "/mnt/development/projects/evidence/native-d-final-20261125/native-immutable-20261126/assembly-original-retention1/create-xcframework.started.json",
+        "destination": "C:\\Users\\DAVID\\AppData\\Local\\PinkhaEvidence\\App14-Native11619-20261126\\assembly11619-assembly-original-retention1-create-xcframework.started.json",
+        "bytes": 617,
+        "sha256": "ad1b6357716e95566970c0b4b0d20554e3541ba9b8924d932e1950fba3dd938f",
+        "kind": "receipt"
+      },
+      {
+        "group": "App14/11619",
+        "source": "/mnt/development/projects/evidence/native-d-final-20261125/native-immutable-20261126/assembly-original-retention1/framework-files.json",
+        "destination": "C:\\Users\\DAVID\\AppData\\Local\\PinkhaEvidence\\App14-Native11619-20261126\\assembly11619-assembly-original-retention1-framework-files.json",
+        "bytes": 2986,
+        "sha256": "c745a177f7d4239d31484a1a287db3debe016ec2e6064b78c5b13d8ae280817b",
+        "kind": "receipt"
+      },
+      {
+        "group": "App14/11619",
+        "source": "/mnt/development/projects/evidence/native-d-final-20261125/native-immutable-20261126/assembly-original-retention1/offhost-retention.json",
+        "destination": "C:\\Users\\DAVID\\AppData\\Local\\PinkhaEvidence\\App14-Native11619-20261126\\assembly11619-assembly-original-retention1-offhost-retention.json",
+        "bytes": 2690,
+        "sha256": "fe005e8ddec02c939b5e05dce560aa89695f44335d51300c735ca0a32794fc2c",
+        "kind": "receipt"
+      },
+      {
+        "group": "App14/11619",
+        "source": "/mnt/development/projects/evidence/native-d-final-20261125/native-immutable-20261126/assembly-original-retention1/receipt.json",
+        "destination": "C:\\Users\\DAVID\\AppData\\Local\\PinkhaEvidence\\App14-Native11619-20261126\\assembly11619-assembly-original-retention1-receipt.json",
+        "bytes": 5055,
+        "sha256": "a27b5f2f955d85b31157d7aedf7733e7d32e0acdac59920c0bd142ed304484bd",
+        "kind": "receipt"
+      },
+      {
+        "group": "Device8ac",
+        "source": "/var/lib/pinkha-evidence/native-d-20261126/device8ac-original-retention1/members-after.json",
+        "destination": "C:\\Users\\DAVID\\AppData\\Local\\PinkhaEvidence\\Native8ac-Device-20261126\\members-after.json",
+        "bytes": 1167761,
+        "sha256": "f238c711d4b342623cae086adbb1b404261ce728af82ab9c132e0af5aeb1b922",
+        "kind": "original-evidence"
+      },
+      {
+        "group": "Device8ac",
+        "source": "/var/lib/pinkha-evidence/native-d-20261126/device8ac-original-retention1/members-before.json",
+        "destination": "C:\\Users\\DAVID\\AppData\\Local\\PinkhaEvidence\\Native8ac-Device-20261126\\members-before.json",
+        "bytes": 1167761,
+        "sha256": "f238c711d4b342623cae086adbb1b404261ce728af82ab9c132e0af5aeb1b922",
+        "kind": "original-evidence"
+      },
+      {
+        "group": "Device8ac",
+        "source": "/var/lib/pinkha-evidence/native-d-20261126/device8ac-original-retention1/offhost-receipt.json",
+        "destination": "C:\\Users\\DAVID\\AppData\\Local\\PinkhaEvidence\\Native8ac-Device-20261126\\offhost-receipt.json",
+        "bytes": 949,
+        "sha256": "e6104b685988b02f9ab004305e82f9580281d8768bac2a21e2c48e9610c5ca02",
+        "kind": "original-evidence"
+      },
+      {
+        "group": "Device8ac",
+        "source": "/var/lib/pinkha-evidence/native-d-20261126/device8ac-original-retention1/retention.json",
+        "destination": "C:\\Users\\DAVID\\AppData\\Local\\PinkhaEvidence\\Native8ac-Device-20261126\\retention.json",
+        "bytes": 1087,
+        "sha256": "6ad534380b0fb5f9cd2092782437a32808157efc902785c18484f037c8829567",
+        "kind": "original-evidence"
+      },
+      {
+        "group": "Device8ac",
+        "source": "/var/lib/pinkha-evidence/native-d-20261126/device8ac-original-retention1/stream-stderr.log",
+        "destination": "C:\\Users\\DAVID\\AppData\\Local\\PinkhaEvidence\\Native8ac-Device-20261126\\stream-stderr.log",
+        "bytes": 124,
+        "sha256": "dbfa9a4382e265957bcec455cbbf242d215f5efd48f705b5a5d1df4a890f2414",
+        "kind": "original-evidence"
+      },
+      {
+        "group": "Device8ac",
+        "source": "/var/lib/pinkha-evidence/native-d-20261126/device8ac-original-retention1/transfer-started.json",
+        "destination": "C:\\Users\\DAVID\\AppData\\Local\\PinkhaEvidence\\Native8ac-Device-20261126\\transfer-started.json",
+        "bytes": 1004,
+        "sha256": "d95db75df026c18085acf780356cfebc936a6b933f8a7d7a361c5acc9deb827f",
+        "kind": "original-evidence"
+      }
+    ],
+    "meaning": "The Nov26 terminal retirement records name these five archives as already retired after Windows custody. Earlier manifest/custody originalsDeleted=false fields describe their earlier pre-retirement stages; they are preserved literally. The22 other rows are receipts/evidence, not newly qualified cleanup candidates.",
+    "currentOriginalArchivePresence": "NOT_PROBED",
+    "currentWindowsCustodyPresence": "NOT_PROBED",
+    "currentNonArchivePresenceOrDependencies": "NOT_QUALIFIED"
+  },
+  "fourFrozenEBinaries": {
+    "status": "PASS_FOUR_BLOBS_OFFHOST_CUSTODY_AND_DUPLICATE_RETIREMENT_NO_NATIVE_ACCEPTANCE",
+    "windowsRoot": "C:\\Users\\DAVID\\AppData\\Local\\SentinelX\\anytapy-immutable-evidence\\pinkha-frozen-e-20261127-3b39893fffa1496ab2ff1f96509f9db8",
+    "restorePrerequisite": "Restore the exact compressed blob to its exact original Oracle path before invoking its existing native-product restore script. No stable old blob path is promised after retirement.",
+    "restoreHelperSHA256": "b4a7c1b8d4b27a56368498fe9fc8efbf339f9b59848dc6b6d9dd41bec37428f8",
+    "rows": [
+      {
+        "name": "attempt2-cutover-core.test.xz",
+        "bytes": 63324388,
+        "sha256": "a42de5bbe39b11191e6157e8a958fd8b5c53874eaabdb300b4449a7528aedd33",
+        "source": "/mnt/development/projects/evidence/pinkha-e-failed-binary-custody-relocated-20261127/retained/attempt2-cutover-core.test.xz",
+        "windowsPath": "C:\\Users\\DAVID\\AppData\\Local\\SentinelX\\anytapy-immutable-evidence\\pinkha-frozen-e-20261127-3b39893fffa1496ab2ff1f96509f9db8\\attempt2-cutover-core.test.xz",
+        "historicalSourceAbsent": true,
+        "historicalAllocatedBytesRecovered": 63332352
+      },
+      {
+        "name": "attempt4-cutover-core.test.xz",
+        "bytes": 63314432,
+        "sha256": "8f565b8a8e0e6c42b474ca6b6a1ba50a1b73feb1356f66a67ec69ee92d75b587",
+        "source": "/mnt/development/projects/evidence/pinkha-e-failed-binary-custody-relocated-20261127/retained/attempt4-cutover-core.test.xz",
+        "windowsPath": "C:\\Users\\DAVID\\AppData\\Local\\SentinelX\\anytapy-immutable-evidence\\pinkha-frozen-e-20261127-3b39893fffa1496ab2ff1f96509f9db8\\attempt4-cutover-core.test.xz",
+        "historicalSourceAbsent": true,
+        "historicalAllocatedBytesRecovered": 63320064
+      },
+      {
+        "name": "attempt5-cutover-core.test.xz",
+        "bytes": 63326424,
+        "sha256": "8e81e08b84ce221b2c627e3d916461b637a53b50708fe001fafe1e33e88353b7",
+        "source": "/mnt/development/projects/evidence/pinkha-e-failed-binary-custody-relocated-20261127/retained/attempt5-cutover-core.test.xz",
+        "windowsPath": "C:\\Users\\DAVID\\AppData\\Local\\SentinelX\\anytapy-immutable-evidence\\pinkha-frozen-e-20261127-3b39893fffa1496ab2ff1f96509f9db8\\attempt5-cutover-core.test.xz",
+        "historicalSourceAbsent": true,
+        "historicalAllocatedBytesRecovered": 63332352
+      },
+      {
+        "name": "cutover-core.test.gz",
+        "bytes": 81769778,
+        "sha256": "42cffc27d6a08905966f74828d6741d0abc37be6a486ca669b2837a05f76e4b8",
+        "source": "/mnt/development/projects/evidence/pinkha-e-core40-binary-custody-20261127/cutover-core.test.gz",
+        "windowsPath": "C:\\Users\\DAVID\\AppData\\Local\\SentinelX\\anytapy-immutable-evidence\\pinkha-frozen-e-20261127-3b39893fffa1496ab2ff1f96509f9db8\\cutover-core.test.gz",
+        "historicalSourceAbsent": true,
+        "historicalAllocatedBytesRecovered": 81776640
+      }
+    ],
+    "logicalBytes": 271735022,
+    "historicalAllocatedBytesRecovered": 271761408,
+    "protectedNativePins": {
+      "/mnt/development/projects/caches/pinkha-e-cutover-rpc-core-attempt5-20261127/cutover-core.test": "bbd8d9f28d7a948684d9771c5b0effe25abb00570ac0383b0324a56cb6ce1f75",
+      "/var/lib/pinkha-c-filesv2-20261126/lan-progress-native1/any": "0796b939145f98fd3436b40c3ae3c7c9daec239b54f8c1fa237fb20a349d0b07",
+      "/var/lib/pinkha-root-t2-linux-20261126/build1/current/any": "1dc1803c656da2215760477dadd26bf0e829b6ee592e337db6fa0295a6ed9636"
+    },
+    "controlPins": {
+      "/mnt/development/projects/evidence/pinkha-e-core40-binary-custody-20261127/gzip-original.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/mnt/development/projects/evidence/pinkha-e-core40-binary-custody-20261127/receipt.json": "b9fb7c110d2d619522c418122e7d6d582cf754e63b59c4bb5774434966df4d30",
+      "/mnt/development/projects/evidence/pinkha-e-core40-binary-custody-20261127/restore.json": "6378a655ec0a8c96c22010e7fef473c597b6fd4c15d0a54c157e2595c545485f",
+      "/mnt/development/projects/evidence/pinkha-e-core40-binary-custody-20261127/started.json": "85cf81a5e28eb3efa5209ea9988911c6a164c8a72d9693ea90ae991a606f4eae",
+      "/mnt/development/projects/evidence/pinkha-e-core40-binary-custody-20261127/verified-custody-before-retirement.json": "ba0e83a20c9e46ac045180f6a6a2d258ecb0aa59abe733c840c6fdff51f44bc5",
+      "/mnt/development/projects/evidence/pinkha-e-failed-binary-custody-relocated-20261127/relocation-receipt.json": "f05188217a3b6b4c554dfc4ed88112bd12ac73562bcbb017759f77b3d5e04f2e",
+      "/mnt/development/projects/evidence/pinkha-e-failed-binary-custody-relocated-20261127/retained/attempt2-completed.json": "9d19390881cd014be2f10b483a778eabaaad6644dde4b38b0120c3bb41f6c73b",
+      "/mnt/development/projects/evidence/pinkha-e-failed-binary-custody-relocated-20261127/retained/attempt2-verified-custody.json": "1da7e4578ffb0c95e4494f816cdd4de09c90a790fdfca9210347cb232804e3c8",
+      "/mnt/development/projects/evidence/pinkha-e-failed-binary-custody-relocated-20261127/retained/attempt4-completed.json": "3704640d6567bdab3ecd62ea59cf7a086343ea24156fcf0c9d0ec5ca1ba58371",
+      "/mnt/development/projects/evidence/pinkha-e-failed-binary-custody-relocated-20261127/retained/attempt4-verified-custody.json": "acc2c13983d4aca3c7f3cedb1f3f8b757f636e9b0c50ef3bddfa9da78b3151c6",
+      "/mnt/development/projects/evidence/pinkha-e-failed-binary-custody-relocated-20261127/retained/attempt5-completed.json": "62ca183b4ce52282bd689ed01eb1bf5b4ec92f8edb3c4686ad878a71d01fd7cc",
+      "/mnt/development/projects/evidence/pinkha-e-failed-binary-custody-relocated-20261127/retained/attempt5-verified-custody.json": "e89748c16bec709ac46d6b21456e552eb44dd56a3d2e791cbebbada1fc8d36cc",
+      "/mnt/development/projects/evidence/pinkha-e-failed-binary-custody-relocated-20261127/retained/original-manifest.json": "8534bda6cdd579b7f294f7679bb59899c37dc58486296c44999e1f64d001bea7",
+      "/mnt/development/projects/evidence/pinkha-e-failed-binary-custody-relocated-20261127/retained/receipt.json": "5e1843f8943a8c88c82e1b53b97dacc3a6bf5b4cf60923bab083f6d6c4df7ee9"
+    }
+  },
+  "closedSwiftRoots": {
+    "status": "PASS_EXACT_CLOSED_BUILDS_OFFHOST_CUSTODY_ORIGINAL_PATHS_REQUIRE_RESTORE",
+    "completedUTC": "2026-11-27T08:24:26Z",
+    "windowsArchivePath": "C:\\Users\\DAVID\\AppData\\Local\\SentinelX\\anytapy-immutable-evidence\\pinkha-root-closed-builds-20261127-1814d2c9baae4449afa5c6a9e824d980\\closed-builds.tar.gz",
+    "archive": {
+      "bytes": 165911489,
+      "encoding": "gzip-level-1-tar-pax",
+      "sha256": "01212cd01bb90f504f95f9008a2b5a56e413aaacc5744fa18f28e589b559dd9b",
+      "tarBytes": 391424000,
+      "tarSHA256": "022873d055739d1c591fbe2bd8c244c7dfa3a2940019a9006f7f7a2fb66db72b",
+      "zlibCompileVersion": "1.3",
+      "zlibRuntimeVersion": "1.3"
+    },
+    "rootPaths": {
+      "cache": "/tmp/pinkha-w1-engine-contracts-cache-20261127",
+      "indexed": "/tmp/pinkha-w1-engine-contracts-indexed-20261127",
+      "legacy": "/var/lib/pinkha-root-t2-linux-20261126/build1/legacy"
+    },
+    "retiredLabels": [
+      "indexed",
+      "cache",
+      "legacy"
+    ],
+    "historicalSourceAllocatedBytes": 396021760,
+    "entryCount": 6672,
+    "restorationMapPath": "/var/lib/pinkha-w1-root-swift-offhost-custody-20261127/attempt2/restoration-map.json",
+    "restorationMapObservedBytes": 2792310,
+    "restorationMapReferencedSHA256": "036cfca31ab550e3a8a7df71924330da5b5ca53fd91436f50fa8c2e9b77d21ef",
+    "restorationMapWholeBodyNotRead": true,
+    "protectedPins": {
+      "/mnt/development/projects/caches/pinkha-e-cutover-rpc-core-attempt5-20261127/cutover-core.test": "bbd8d9f28d7a948684d9771c5b0effe25abb00570ac0383b0324a56cb6ce1f75",
+      "/mnt/development/projects/worktrees/anytype-engine-contracts-20261127/Modules/PinkhaAnyEngine/Package.resolved": "50ddc3fc5398afb197e62f3cd8aa251315dbdd8d9d1d67e0dc665862ef3258af",
+      "/var/lib/pinkha-c-filesv2-20261126/lan-progress-native1/any": "0796b939145f98fd3436b40c3ae3c7c9daec239b54f8c1fa237fb20a349d0b07",
+      "/var/lib/pinkha-root-t2-linux-20261126/build1/current/any": "1dc1803c656da2215760477dadd26bf0e829b6ee592e337db6fa0295a6ed9636",
+      "/var/lib/pinkha-w1-engine-contracts-20261127/markdown-body-components2/result.json": "25a6c48dfb95dec2689682bdf80da6798dabb1a670f769f740e2357de7c8882e",
+      "/var/lib/pinkha-w1-engine-contracts-20261127/native-related-functional1/result.json": "9e26b39507fcaf32fed97cc10f9ad8ff23e0c7a6f35fcde993ae831d6ea59f9c"
+    },
+    "originalPathsRequireRestore": true
+  },
+  "historicalBoundaries": {
+    "fourFrozenResult": "PASS_FOUR_BLOBS_OFFHOST_CUSTODY_AND_DUPLICATE_RETIREMENT_NO_NATIVE_ACCEPTANCE",
+    "fourFrozenNotes": "All four recorded sourceAbsent=true rows join READY, the exact restoration map, terminal blobs and destination readback acknowledgments. The record reports a complete four-object barrier and two full readbacks before retirement; no new transfer/custody test was run.",
+    "closedSwiftResult": "PASS_EXACT_CLOSED_BUILDS_OFFHOST_CUSTODY_ORIGINAL_PATHS_REQUIRE_RESTORE",
+    "closedSwiftNotes": "The terminal record reports cache/indexed/legacy retired,6,672 entries,396,021,760 source allocated bytes, first/second complete stream readbacks and zero unique bytes lost. The165,911,489-byte archive is an existing historical Windows artifact; its present payload was not read.",
+    "historicalResourceFloors": "Old recovery/emergency figures and free-space deltas belong only to their original jobs. They neither replace current resource floors nor authorize a replay.",
+    "protected": "Existing current native binary/source/receipt pins in both records remain explicit exclusions. No relationship is established to current Native10 failed cache-upper, current Native11 lower, SDK787 metadata caches, user/account data, W2 or Docker state."
+  },
+  "restoreAndDependencyBoundary": {
+    "fourFrozen": "Restore the exact compressed blob to its exact original Oracle path, using the pinned restore helper, before invoking its existing native-product restore script. Recorded inode/device/ctime are not recreatable identities; metadataRestored in the map names mode/uid/gid/atime/mtime/xattrs.",
+    "closedSwift": "The READY and terminal record match the exact archive/root map. The current directory catalog identifies restoration-map.json2,792,310B, source-manifest.json2,622,192B, source-race-identities.json1,599,311B and restore_offhost_root_swift_caches.py8,143B. Their whole bodies were not read. The restoration-map SHA036cfca31ab550e3a8a7df71924330da5b5ca53fd91436f50fa8c2e9b77d21ef is a historical reference, not a new whole-body admission.",
+    "eRelocation": "The allowed controls-4ddaa92 directory contains only relocate_e_retained_roots.py25,582B. Its source was not read, so no relocated payload root or current duplicate is inferred.",
+    "directorySizes": "All4,096-byte directory entries remain entry metadata only, never a claim about subtree allocation.",
+    "symlink": "The102-byte retained-preservation-products-d3f link was not followed or used as an archival/retirement target."
+  },
+  "conclusion": {
+    "canExistingCustodyAvoidNewTransfer": "Yes for the exact historically qualified old objects named here, subject to any future current custody/restore admission. They were already retired in their terminal records, so they are not a newly demonstrated source of disk recovery.",
+    "newCurrentArchiveCandidateQualified": false,
+    "newCurrentReclaimableBytesProven": 0,
+    "interpretationOfZero": "Zero qualified recovery in this bounded evidence set; not a claim that no other eligible generated artifact exists.",
+    "nextActionOwner": "Root owns any further exact path check, current Windows verification, restore, transfer, byte custody or retirement. C stops host work here."
+  }
+}

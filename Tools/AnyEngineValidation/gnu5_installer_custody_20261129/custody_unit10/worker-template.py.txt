@@ -1,0 +1,335 @@
+#!/usr/bin/python3
+"""Ten focused synthetic controls for exact GNU installer custody helpers."""
+import base64
+import builtins
+import hashlib
+import json
+import resource
+import signal as real_signal
+import sys
+import time
+
+START=time.monotonic()
+DEADLINE=START+8.0
+MAX_STDOUT=24576
+HELPER_PIN=__HELPER_PIN__
+SOURCE_PIN=__SOURCE_PIN__
+HELPER_BASE64="__HELPER_BASE64__"
+REAL_LIMITS=[]
+RESULT={"schema":"pinkha-gnu5-installer-custody-synthetic10-v1",
+        "status":"FAIL_SYNTHETIC_CUSTODY_CONTROLS","source":SOURCE_PIN,
+        "helpers":HELPER_PIN,"cases":[],"syntheticOnly":True,
+        "actualInstallerInvoked":False,"actualTargetFiles":0,"children":0,
+        "GNUCommands":0,"runtimeGrant":False}
+
+def require(value,message):
+    if not value: raise RuntimeError("GNU synthetic controls: "+message)
+
+def tick():
+    require(time.monotonic()<DEADLINE,"original eight-second deadline")
+
+def interrupted(number,_frame):
+    raise RuntimeError("synthetic control signal "+str(number))
+
+def apply_real_limits():
+    for name,kind,cap in (("AS",resource.RLIMIT_AS,268435456),
+                          ("CPU",resource.RLIMIT_CPU,6),
+                          ("FSIZE",resource.RLIMIT_FSIZE,0),
+                          ("CORE",resource.RLIMIT_CORE,0),
+                          ("NOFILE",resource.RLIMIT_NOFILE,32)):
+        old=resource.getrlimit(kind)
+        hard=cap if old[1]==resource.RLIM_INFINITY else min(old[1],cap)
+        soft=hard if old[0]==resource.RLIM_INFINITY else min(old[0],hard)
+        resource.setrlimit(kind,(soft,hard))
+        require(resource.getrlimit(kind)==(soft,hard),"non-raising actual "+name)
+        REAL_LIMITS.append({"name":name,"before":[str(x) for x in old],
+                            "applied":[str(soft),str(hard)]})
+
+class RegistrationFailure(MemoryError): pass
+class CloseFailure(OSError): pass
+class MaskFailure(RuntimeError): pass
+class IterationFailure(RuntimeError): pass
+class ScannerCloseFailure(OSError): pass
+
+class RejectRegistration(dict):
+    def __setitem__(self,key,value):
+        raise RegistrationFailure("injected registration failure")
+
+class FakeSignal:
+    SIGALRM,SIGTERM,SIGINT=14,15,2
+    SIG_BLOCK,SIG_SETMASK=0,2
+    def __init__(self):
+        self.current=set()
+        self.fail_restore=False
+    def pthread_sigmask(self,how,value):
+        tick()
+        old=set(self.current)
+        require(how in (self.SIG_BLOCK,self.SIG_SETMASK),"closed fake mask operation")
+        require(set(value)<={14,15,2},"only three fake ownership signals")
+        if how==self.SIG_BLOCK: self.current.update(value)
+        else:
+            self.current=set(value)
+            if self.fail_restore:
+                self.fail_restore=False
+                raise MaskFailure("injected pending restore failure")
+        return old
+
+class FakeEntry:
+    def __init__(self,name): self.name=name
+
+class FakeScanner:
+    def __init__(self,owner):
+        self.owner=owner
+        self.index=0
+        self.closed=False
+    def __iter__(self): return self
+    def __next__(self):
+        tick()
+        require(not self.closed,"scanner not already closed")
+        if self.owner.fail_iteration and self.index==1:
+            raise IterationFailure("injected iterator failure")
+        if self.index>=2: raise StopIteration
+        self.index+=1
+        return FakeEntry("item"+str(self.index))
+    def close(self):
+        tick()
+        require(not self.closed,"no retry of possibly closed scanner")
+        self.closed=True
+        self.owner.scanner_closes+=1
+        if self.owner.fail_scanner_close:
+            raise ScannerCloseFailure("injected uncertain scanner close")
+
+class FakeOS:
+    O_CLOEXEC=524288
+    def __init__(self,signals):
+        self.signals=signals
+        self.live=set()
+        self.opens=[]
+        self.closes=[]
+        self.fail_close=set()
+        self.scanners=[]
+        self.scanner_closes=0
+        self.fail_iteration=False
+        self.fail_scanner_close=False
+        self.fail_mask_after_scandir=False
+    def open(self,path,flags,mode=0o600,dir_fd=None):
+        tick()
+        require(path=="declared-input" and dir_fd==3 and
+                flags & self.O_CLOEXEC and mode==0o600,"closed fake open")
+        fd=100+len(self.opens)
+        self.opens.append(fd)
+        self.live.add(fd)
+        return fd
+    def close(self,fd):
+        tick()
+        require(fd in self.live,"only a live owned fake FD; no repeated or foreign close")
+        self.closes.append(fd)
+        self.live.remove(fd)
+        if fd in self.fail_close:
+            raise CloseFailure("injected uncertain descriptor close")
+    def scandir(self,fd):
+        tick()
+        require(fd in self.live,"fake scanner uses the actual owned parent")
+        scanner=FakeScanner(self)
+        self.scanners.append(scanner)
+        if self.fail_mask_after_scandir:
+            self.signals.fail_restore=True
+        return scanner
+    def __getattr__(self,name):
+        raise RuntimeError("unpermitted actual OS surface: "+name)
+
+class FakeResource:
+    RLIM_INFINITY=-1
+    RLIMIT_AS,RLIMIT_CPU,RLIMIT_NOFILE,RLIMIT_FSIZE,RLIMIT_CORE=1,2,3,4,5
+    def __init__(self):
+        self.pairs={1:(134217728,201326592),2:(4,10),3:(8,16),4:(-1,-1),5:(0,-1)}
+        self.sets=[]
+        self.corrupt_readback=False
+    def getrlimit(self,kind):
+        tick()
+        if self.corrupt_readback and self.sets and self.sets[-1][0]==kind:
+            pair=self.pairs[kind]
+            return (pair[0]+1,pair[1]+1)
+        return self.pairs[kind]
+    def setrlimit(self,kind,pair):
+        tick()
+        require(kind in self.pairs,"fixed fake resource")
+        self.sets.append((kind,pair))
+        self.pairs[kind]=pair
+
+def forbidden(*args,**kwargs):
+    raise RuntimeError("no imports or target file/code surfaces in selected helpers")
+
+def load_helpers():
+    tick()
+    raw=base64.b64decode(HELPER_BASE64,validate=True)
+    require(base64.b64encode(raw).decode("ascii")==HELPER_BASE64 and
+            len(raw)==HELPER_PIN["bytes"] and
+            hashlib.sha256(raw).hexdigest()==HELPER_PIN["sha256"] and
+            hashlib.sha1(b"blob "+str(len(raw)).encode("ascii")+b"\0"+raw).hexdigest()
+            ==HELPER_PIN["gitBlob"],"whole pinned helper bytes")
+    return compile(raw,"<exact-gnu-installer-custody-helpers>","exec")
+
+PROGRAM=None
+
+def fresh(reject=False):
+    signals=FakeSignal()
+    operating=FakeOS(signals)
+    limits=FakeResource()
+    safe=dict(vars(builtins))
+    safe.update({"__import__":forbidden,"open":forbidden,"exec":forbidden,
+                 "eval":forbidden,"input":forbidden})
+    scope={"__name__":"gnu_custody_synthetic_controls","__builtins__":safe,
+           "os":operating,"signal":signals,"resource":limits,"time":time,
+           "DEADLINE":DEADLINE,"FDS":RejectRegistration() if reject else {},
+           "ORPHAN":None,"SCANNER":None,"CLOSE_ERRORS":[],"LIMIT_OBSERVATIONS":[],
+           "OWNED_SIGNALS":{14,15,2}}
+    exec(PROGRAM,scope,scope)
+    return scope,operating,signals,limits
+
+def expect(kind,call):
+    try: call()
+    except BaseException as error:
+        require(type(error) is kind,"exact expected exception "+kind.__name__)
+        return error
+    raise RuntimeError("missing expected "+kind.__name__)
+
+def opened(scope):
+    return scope["own_open"]("declared-input",0,0o600,dir_fd=3)
+
+def finish(name,scope,operating,signals,expected_calls,expected_fds,expected_scanners):
+    tick()
+    state=scope["custody"]()
+    require(operating.closes==expected_calls and
+            state["ownedDescriptors"]==expected_fds and
+            state["ownedScanners"]==expected_scanners and
+            not signals.current,"exact custody, close sequence and mask restoration")
+    require(3 not in operating.closes,"foreign synthetic parent never closed")
+    RESULT["cases"].append({"name":name,"status":"PASS_SYNTHETIC_ONLY",
+        "openCalls":list(operating.opens),"closeCalls":list(operating.closes),
+        "scannerCreations":len(operating.scanners),"scannerCloseCalls":operating.scanner_closes,
+        "custody":state,"limitObservations":scope["LIMIT_OBSERVATIONS"]})
+
+def successful_owned_cleanup():
+    s,o,g,r=fresh()
+    require(opened(s)==100 and opened(s)==101,"two distinct owned opens")
+    s["cleanup"]();s["cleanup"]()
+    require(s["custody"]()["allClosed"] and not o.live,"successful exact closure")
+    finish("successful_owned_cleanup",s,o,g,[100,101],0,0)
+
+def failed_registration_closes_once():
+    s,o,g,r=fresh(True)
+    expect(RegistrationFailure,lambda:opened(s))
+    s["cleanup"]();s["cleanup"]()
+    require(s["custody"]()["allClosed"] and not o.live,"registration failure closed once")
+    finish("failed_registration_closes_once",s,o,g,[100],0,0)
+
+def registration_and_close_uncertainty():
+    s,o,g,r=fresh(True);o.fail_close.add(100)
+    expect(RegistrationFailure,lambda:opened(s))
+    s["cleanup"]();s["cleanup"]()
+    state=s["custody"]()
+    require(not state["allClosed"] and len(state["uncertainDescriptors"])==1
+            and len(state["closeErrors"])==1,"unregistered uncertainty remains")
+    finish("registration_and_close_uncertainty",s,o,g,[100],1,0)
+
+def normal_close_uncertainty():
+    s,o,g,r=fresh();fd=opened(s);o.fail_close.add(fd)
+    expect(CloseFailure,lambda:s["close"](fd))
+    s["cleanup"]();s["cleanup"]()
+    state=s["custody"]()
+    require(not state["allClosed"] and len(state["uncertainDescriptors"])==1
+            and len(state["closeErrors"])==1,"normal uncertainty remains")
+    finish("normal_close_uncertainty",s,o,g,[100],1,0)
+
+def foreign_descriptor_refuses():
+    s,o,g,r=fresh()
+    error=expect(RuntimeError,lambda:s["close"](3))
+    require("only close a registered" in str(error),"actual foreign-FD refusal")
+    s["cleanup"]()
+    require(s["custody"]()["allClosed"],"foreign descriptor untouched")
+    finish("foreign_descriptor_refuses",s,o,g,[],0,0)
+
+def pending_open_mask_failure_keeps_custody():
+    s,o,g,r=fresh();g.fail_restore=True
+    expect(MaskFailure,lambda:opened(s))
+    require(100 in s["FDS"] and s["ORPHAN"] is None and not o.closes,
+            "pending exception delivered after open registration")
+    s["cleanup"]()
+    require(s["custody"]()["allClosed"],"registered pending open closed")
+    finish("pending_open_mask_failure_keeps_custody",s,o,g,[100],0,0)
+
+def iterator_failure_closes_once():
+    s,o,g,r=fresh();fd=opened(s);o.fail_iteration=True
+    expect(IterationFailure,lambda:s["names"](fd))
+    require(o.scanner_closes==1 and s["SCANNER"] is None,"failed iterator closes once")
+    s["cleanup"]()
+    require(s["custody"]()["allClosed"],"iterator failure has no lost custody")
+    finish("iterator_failure_closes_once",s,o,g,[100],0,0)
+
+def uncertain_scanner_close_never_repeats():
+    s,o,g,r=fresh();fd=opened(s);o.fail_scanner_close=True
+    expect(ScannerCloseFailure,lambda:s["names"](fd))
+    s["cleanup"]();s["cleanup"]()
+    state=s["custody"]()
+    require(o.scanner_closes==1 and state["uncertainScannerClose"] and
+            not state["allClosed"] and len(state["closeErrors"])==1,
+            "uncertain scanner preserved without retry")
+    finish("uncertain_scanner_close_never_repeats",s,o,g,[100],0,1)
+
+def pending_scanner_mask_failure_keeps_custody():
+    s,o,g,r=fresh();fd=opened(s);o.fail_mask_after_scandir=True
+    expect(MaskFailure,lambda:s["names"](fd))
+    require(s["SCANNER"] is not None and o.scanner_closes==0,
+            "pending exception after scanner registration")
+    s["cleanup"]()
+    require(o.scanner_closes==1 and s["custody"]()["allClosed"],"registered scanner closed")
+    finish("pending_scanner_mask_failure_keeps_custody",s,o,g,[100],0,0)
+
+def inherited_limits_and_actual_readback():
+    s,o,g,r=fresh()
+    original=dict(r.pairs)
+    s["preserve_inherited_limits"]()
+    expected=[(1,(134217728,201326592)),(2,(4,10)),(3,(8,16)),
+              (4,(262144,262144)),(5,(0,0))]
+    require(r.sets==expected,"tighter inherited values retained; unbounded values capped")
+    require(len(s["LIMIT_OBSERVATIONS"])==5 and all(
+        row["requested"]==row["applied"] for row in s["LIMIT_OBSERVATIONS"]),
+        "all exact applied limit observations")
+    bad,bo,bg,br=fresh();br.corrupt_readback=True
+    error=expect(RuntimeError,bad["preserve_inherited_limits"])
+    require("exact applied non-raising" in str(error) and len(br.sets)==1,
+            "wrong actual limit readback refuses before remaining sets")
+    require(s["custody"]()["allClosed"] and not bad["custody"]()["ownedDescriptors"],
+            "limit controls have no target descriptors")
+    finish("inherited_limits_and_actual_readback",s,o,g,[],0,0)
+
+try:
+    apply_real_limits()
+    for number in (real_signal.SIGALRM,real_signal.SIGTERM,real_signal.SIGINT):
+        real_signal.signal(number,interrupted)
+    real_signal.setitimer(real_signal.ITIMER_REAL,max(.001,DEADLINE-time.monotonic()))
+    PROGRAM=load_helpers()
+    for case in (successful_owned_cleanup,failed_registration_closes_once,
+                 registration_and_close_uncertainty,normal_close_uncertainty,
+                 foreign_descriptor_refuses,pending_open_mask_failure_keeps_custody,
+                 iterator_failure_closes_once,uncertain_scanner_close_never_repeats,
+                 pending_scanner_mask_failure_keeps_custody,inherited_limits_and_actual_readback):
+        tick();case()
+    require(len(RESULT["cases"])==10,"all ten exact focused controls")
+    tick()
+    RESULT["status"]="PASS_SYNTHETIC_CUSTODY_CONTROLS_ONLY"
+except BaseException as error:
+    RESULT["error"]=type(error).__name__+": "+str(error)[:1024]
+finally:
+    RESULT["resourceLimits"]=REAL_LIMITS
+    RESULT["seconds"]=time.monotonic()-START
+    if RESULT["seconds"]>=8:
+        RESULT["status"]="FAIL_SYNTHETIC_CUSTODY_CONTROLS"
+        RESULT.setdefault("error","absolute deadline")
+    encoded=(json.dumps(RESULT,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode("utf-8")
+    require(len(encoded)<=MAX_STDOUT,"bounded original JSON stdout")
+    sys.stdout.buffer.write(encoded);sys.stdout.flush()
+if RESULT["status"]!="PASS_SYNTHETIC_CUSTODY_CONTROLS_ONLY":raise SystemExit(1)
+tick()
+real_signal.setitimer(real_signal.ITIMER_REAL,0)

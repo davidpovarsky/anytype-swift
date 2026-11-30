@@ -1,0 +1,107 @@
+{
+  "schema": "pinkha-root-gnu5-original-runtime-refusal-qualification-v1",
+  "status": "ORIGINAL_FAILURE_PRESERVED_NO_GNU_ACTIONS_ACCEPTED",
+  "originalNotification": {
+    "gitBlob": "d5a211176b3360da2f68ca9044406d52821bc5b0",
+    "bytes": 972,
+    "sha256": "d5452cf5a60896e9deb908ef01f67492db48022ed22cb9bd8a8be2390efba9b0"
+  },
+  "originalOwnerStdout": {
+    "gitBlob": "28993aac76e0324787d74d341d0c071326bca8bc",
+    "bytes": 439,
+    "sha256": "47555fc2d9c0dc2ed9361910862cdea0dc8bf3fc2822280ac74d3d61b90e6815"
+  },
+  "originalDispatch": {
+    "gitBlob": "d2b6480c14ad0985fb4d994353925633065466ce",
+    "bytes": 751,
+    "sha256": "1c2cbf7b1bb13ee69756d04d70e0c482b8d5586d5931a515da4223638b7c8938"
+  },
+  "job": {
+    "id": "job_ca4187ca1280",
+    "status": "failed",
+    "exitCode": 1,
+    "error": null,
+    "outputTruncated": false,
+    "startedAt": "2026-11-29T19:51:48.823373+00:00",
+    "finishedAt": "2026-11-29T19:51:49.020843+00:00",
+    "durationSeconds": 0.2,
+    "timeoutSeconds": 90
+  },
+  "actualFailure": {
+    "actualKnownGroupIDs": [],
+    "actualOwnedCommandRows": 0,
+    "createdArtifacts": [],
+    "declaredOwnedCommands": 1,
+    "elapsedSeconds": 0.07403471879661083,
+    "error": {
+      "message": "GNU finite inputs: genuine exact isolated new-worker source, ingress and packet",
+      "type": "RuntimeError"
+    },
+    "observation": null,
+    "originalF9Rows": [],
+    "originalJobQualification": false,
+    "schema": "pinkha-journal68-gnu-owner-failure-v1",
+    "status": "FAIL",
+    "terminalCandidate": null,
+    "testEvents": 0
+  },
+  "installedPreparation": {
+    "owner": [
+      "2049",
+      "2911023",
+      "16832",
+      "0",
+      "0"
+    ],
+    "path": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation5",
+    "originalProvider": "ea40daafdd2109f7eb82555c215008c439e5c0f5",
+    "qualification": "6d6ff29bc4fcb390e40174df9a83bd415223e373",
+    "allSixFilesPreserved": true
+  },
+  "source": {
+    "entry": "97be95aecf54f9ae111208ed647502e65b4df9d9",
+    "parent": "15c868129812ccd13127cd48c6a4dca16eb965d6",
+    "supervisor": "4200bb4954ee75b8b61583014bbeec09da90a2bd",
+    "core": "4af4a30eb1f1c915362c42ec07ebd9976f2f43d5",
+    "args": [
+      "--preparation-owner-base64",
+      "WyIyMDQ5IiwiMjkxMTAyMyIsIjE2ODMyIiwiMCIsIjAiXQ==",
+      "--controller-bytes",
+      "63081",
+      "--controller-sha256",
+      "1149330b57bc436be3c51bcd136f48d05b976143d031ec8d32e6dec5fd7b741c"
+    ]
+  },
+  "rootDiagnosis": {
+    "location": "core.qualify_current_transition: first decoded parent-record predicate",
+    "record": {
+      "gitBlob": "b89494bba7e5e5e7b461a5a054e1940448ba0ad5",
+      "bytes": 76278,
+      "sha256": "8c0e803fb3a5129dfc4877bde0a28eebf10cc42f07cbf925984c995b329ceb45"
+    },
+    "observedLastByte": 125,
+    "recordEndsWithLF": false,
+    "allOtherFirstConjunctsIndependentlyMatch": true,
+    "incorrectPredicate": "parent_raw == canonical(parent) + b\"\\n\"",
+    "meaning": "The exact pinned original framed parent record has no LF. Every other conjunct in this failing require matches its genuine record, so the extra newline requirement is the isolated incompatible condition. C is checking the defining producer and owns the minimal source correction; no substitute original or loosened pin is accepted."
+  },
+  "closure": {
+    "originalJobTerminal": true,
+    "actualKnownGNUOrF9Groups": [],
+    "actualOwnedCommandRows": 0,
+    "originalF9Rows": [],
+    "noOwnedGroupStartedAccordingToOriginalFailure": true,
+    "noPositiveGroupReapClaimForANonexistentGroup": true,
+    "compilerWindowNoLongerRunning": true,
+    "notAFullSixControlFinalAudit": true
+  },
+  "preservation": {
+    "noRetry": true,
+    "noInstalledFileOverwritten": true,
+    "noOriginalRemoved": true,
+    "noInputOrResourceAssertionWeakened": true,
+    "accepted19NotReplayed": true,
+    "missing34StillNotRun": true
+  },
+  "next": "Preserve this actual failure, normally publish a concrete unique preparation6/attempt6 successor with exact producer-format proof, run a focused pure genuine-capsule regression, return the finite source delta to W3, then use a separately coordinated fresh runtime admission. No source change or new runtime success is inferred here."
+}

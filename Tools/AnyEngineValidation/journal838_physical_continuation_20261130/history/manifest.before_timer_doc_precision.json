@@ -1,0 +1,448 @@
+{
+  "schema": "pinkha-journal838-physical-timer-source-manifest-v1",
+  "repository": "davidpovarsky/anytype-swift",
+  "branch": "codex/chatgpt-wave15-w1-journal838-physical-continuation-20261130",
+  "prefix": "Tools/AnyEngineValidation/journal838_physical_continuation_20261130",
+  "soleParent": "c7d8f673bd61c0fde16f71ec817695d790dedd42",
+  "members": [
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "gitBlob": "bf3edf29abc82302d1848134cc87a13bb141de18",
+      "bytes": 5907,
+      "sha256": "4344188470a242a063c0a2ae7f557ba2a9da62b1e68a12a9ac4962134c35b452",
+      "role": "Current correction and historical source guide."
+    },
+    {
+      "path": "analysis/gzip_decoder.js",
+      "mode": "100644",
+      "gitBlob": "0691c5d21685732103e65f2dd904066936e52f99",
+      "bytes": 5141,
+      "sha256": "d15f1bff947b2b86116ba11db49c81bd5a54a905e3aaa82b3c0a0fd8fa09f4c9",
+      "role": "Exact held gzip/CRC/ISIZE decoder used for independent roundtrips."
+    },
+    {
+      "path": "analysis/gzip_fixed_compressor.js",
+      "mode": "100644",
+      "gitBlob": "8f5d868bb9faa91045263663050db0cd51271b58",
+      "bytes": 3057,
+      "sha256": "4d450350829ccb0ffc9524252f4e01f2febec791fe6702e804dec94bc3238ec5",
+      "role": "Exact held deterministic source-only gzip compressor."
+    },
+    {
+      "path": "analysis/sha_utf8_base64.js",
+      "mode": "100644",
+      "gitBlob": "59e0c8cba0718dabbe64da63856139d2d3b23370",
+      "bytes": 5786,
+      "sha256": "ff43c3b60cb513328185e687ddee3d0bf01098d48fdd39aaebf3bbc2dd40f8b2",
+      "role": "Durable vector-checked exact pure V8 helper used only for source composition."
+    },
+    {
+      "path": "composition.json",
+      "mode": "100644",
+      "gitBlob": "6dad02da4538a95bc45769ebe7b0dadfcaf080cb",
+      "bytes": 41934,
+      "sha256": "c1592b3bbbd1dd966272d50f9c8a1c26f6cb26cc17ad24cc2640715ca0fb7566",
+      "role": "Current complete whole coverage and accounting."
+    },
+    {
+      "path": "contract.json",
+      "mode": "100644",
+      "gitBlob": "41ba86bbbd0734c2b8c090576d3912ebb6c67ac2",
+      "bytes": 30678,
+      "sha256": "14e4b16d83100a45f36faf7081b2e169d7b26610f74d7d22d678fa4d895eb357",
+      "role": "Current exact execution sequence and pending actual-original gates."
+    },
+    {
+      "path": "external-entry.py",
+      "mode": "100644",
+      "gitBlob": "107fbfc2b73c7d8512d5c5a4cfb5c1282412345c",
+      "bytes": 6849,
+      "sha256": "13eaf0b144eb70ad5061c4cd8e99a68925ec593d7c057a1b8d9369ee9cc491df",
+      "role": "Exact107fb entry is external provider source, never an18th installed member."
+    },
+    {
+      "path": "historical-no-installer-contract.json",
+      "mode": "100644",
+      "gitBlob": "a1e4abe82d9e7a2ca7305606969d28cece82afbb",
+      "bytes": 33334,
+      "sha256": "38fac3174a00a742f0298234d03e2807a7084f5b7bf5c0ee5081ec8e4551c822",
+      "role": "Exact retained a1e4 contract states no Journal installer/preparation owner admitted."
+    },
+    {
+      "path": "history/README.before_timer.md",
+      "mode": "100644",
+      "gitBlob": "a77b9d725b152afc63f0a7b338e28839a18e609a",
+      "bytes": 4717,
+      "sha256": "5af27950bfafbd761ec1f7e804ff22e6312fe5664f89906ef47e1b84911f8277",
+      "role": "Complete exact preserved predecessor at c7d8."
+    },
+    {
+      "path": "history/composition.before_bytecode.json",
+      "mode": "100644",
+      "gitBlob": "d4b902f30c668c27550629590e4df73ec2ba2baf",
+      "bytes": 37896,
+      "sha256": "20502d2275c0ef79a59f372336283aa51b538e3b0d0557faaa9a4387bdb4a344",
+      "role": "Preserved d4b902 complete source composition."
+    },
+    {
+      "path": "history/composition.before_timer.json",
+      "mode": "100644",
+      "gitBlob": "ea96899c998db8f5ac9fc61718178992871ab86c",
+      "bytes": 39513,
+      "sha256": "1b52f7542ffb9627ed4d40184a1a94b0b97391c3eda0e5a9bb85f82fc51a6686",
+      "role": "Complete exact preserved predecessor at c7d8."
+    },
+    {
+      "path": "history/contract.before_bytecode.json",
+      "mode": "100644",
+      "gitBlob": "b0777c3bb019dd396474af7101d87aa45024bb57",
+      "bytes": 25526,
+      "sha256": "5710634d96b9ba24570f39b110a0793d12015d163ac488b9bc8700f3af9cbaf7",
+      "role": "Preserved b077 closed original source contract."
+    },
+    {
+      "path": "history/contract.before_timer.json",
+      "mode": "100644",
+      "gitBlob": "5b85ee517591d48bc4acca9ad8092d24afc7684d",
+      "bytes": 27539,
+      "sha256": "fed6128a0a9419b7667edfd51f3bd882a2d016e684eb8e03c5c87804c43fa0d9",
+      "role": "Complete exact preserved predecessor at c7d8."
+    },
+    {
+      "path": "history/import-bytecode-correction.inverse.json",
+      "mode": "100644",
+      "gitBlob": "d2f7cbaedd3e6861704b1f2081f860acd3378ea0",
+      "bytes": 3714,
+      "sha256": "792df3fe4ee7b51e199a9e62ad5d513ce1bce91486112e046d9792ac737e4f92",
+      "role": "Whole one import-block/one template-pin forward and reverse; all32+30 definitions exact."
+    },
+    {
+      "path": "history/import-bytecode-finding.json",
+      "mode": "100644",
+      "gitBlob": "1fc60a819726f490cd67162d8707565647e69c1f",
+      "bytes": 4231,
+      "sha256": "6a9caaa2ac659941965d18325f339560f68b21efcc0b7cee567819c9b15850af",
+      "role": "Root original source-only bytecode import-boundary finding; no observed write."
+    },
+    {
+      "path": "history/install_journal838_controls.before_bytecode.py",
+      "mode": "100644",
+      "gitBlob": "7197b8849014daf564a0825c64a7c84f356e606a",
+      "bytes": 34392,
+      "sha256": "608697c63acc53e6b163b9a20de38200d09b234c4336a2c36f98727bfc9569fa",
+      "role": "Exact7197 predecessor; original N source peer54913 scope."
+    },
+    {
+      "path": "history/install_journal838_controls.before_sgid.py",
+      "mode": "100644",
+      "gitBlob": "ce1da8a5d701a0ba6506bf6d181ad975d83997f2",
+      "bytes": 34380,
+      "sha256": "c3d1738bd4fc08e2fdb7fde622c5a4f72201a91769b4a4d73be61ff2659f2bdd",
+      "role": "Preserved original unrun installer with named SGID finding."
+    },
+    {
+      "path": "history/install_journal838_controls.before_timer.py",
+      "mode": "100644",
+      "gitBlob": "11960a770833d0eeb201c23129acfc4a1e5c43fd",
+      "bytes": 34423,
+      "sha256": "d9588ecb513ffda2d66285cef17b2835b61c8dcfac5d4983d625de06bc9ae4f2",
+      "role": "Complete exact preserved predecessor at c7d8."
+    },
+    {
+      "path": "history/journal838_physical_continuation.before_bytecode.py",
+      "mode": "100644",
+      "gitBlob": "86fbdd6decd5ad4092bf3f487cc7c06f86ab5d09",
+      "bytes": 70697,
+      "sha256": "09245f6ef764f894b74a5af6fd35a4bbb7ae54fd3c31c145e27b6469cfff2d2b",
+      "role": "Exact86fb predecessor before template-pin-only import correction."
+    },
+    {
+      "path": "history/journal838_physical_continuation.before_sgid.py",
+      "mode": "100644",
+      "gitBlob": "df0ee2be7a88f8adb46a5dfa28d432ae79cc1cb0",
+      "bytes": 70697,
+      "sha256": "865def2944a9da0e8dac025bbaac88923c8f0586f319a2cabdab734ff88ffa7f",
+      "role": "Preserved original unrun template pin."
+    },
+    {
+      "path": "history/journal838_physical_continuation.before_timer.py",
+      "mode": "100644",
+      "gitBlob": "f03f71217662e70b0f75c2670b3b4194d73f1bb1",
+      "bytes": 70697,
+      "sha256": "838f66c3128846f8e82b1da55cf681194bc3689d26bd8ec696bbd94b561d5987",
+      "role": "Complete exact preserved predecessor at c7d8."
+    },
+    {
+      "path": "history/manifest.before_timer.json",
+      "mode": "100644",
+      "gitBlob": "c2e3c07c66b0a9c6affcfd26e7e01b56556a2e5e",
+      "bytes": 13937,
+      "sha256": "5214f4ed9170470d3a4327480889688e2acb25bf3d6516c4ca5d62f060df94cb",
+      "role": "Complete exact preserved predecessor at c7d8."
+    },
+    {
+      "path": "history/sgid-correction.inverse.json",
+      "mode": "100644",
+      "gitBlob": "283add792d7795539a9396b97ce6d58653339278",
+      "bytes": 2659,
+      "sha256": "9b3067f390bc2cf3b9faf2877442fb901614aaca7d1ae2f271af49342563e7fc",
+      "role": "One installer predicate and one dependent template pin; full forward/reverse."
+    },
+    {
+      "path": "history/sgid-finding.json",
+      "mode": "100644",
+      "gitBlob": "31f4176171f2ab60e4cb0f3a38e5b6291743a9e9",
+      "bytes": 2555,
+      "sha256": "24b2e65a64873f067685c91879cdadcddfda0c8e682084670873aa95ffacab8d",
+      "role": "Independent N original source finding."
+    },
+    {
+      "path": "history/timer-ownership.inverse.json",
+      "mode": "100644",
+      "gitBlob": "1f5ea040dd54682027904263d3c1c0b69ee56147",
+      "bytes": 4865,
+      "sha256": "2fdddca84fce1de111578672b4c1dd762d270ee906b5f0babf9e4ac560da77c7",
+      "role": "Exact three-rule two-subject forward and reverse proof."
+    },
+    {
+      "path": "history/timer-related-N-finding.json",
+      "mode": "100644",
+      "gitBlob": "c98ac186fbd95ffedacab38c6fd92d9b187ecff9",
+      "bytes": 4103,
+      "sha256": "ad590123259092d0a7312db97cb245558372484fa7861bcd25fdc1a513766fdd",
+      "role": "Exact related source-level finding, no observed timer leak."
+    },
+    {
+      "path": "history/timer-related-Root-context.json",
+      "mode": "100644",
+      "gitBlob": "2b14813a31b1bc69055907c6d82c981359830430",
+      "bytes": 2240,
+      "sha256": "261d6d431fede2307de505eba101cf3b5c8101ccc026ac96ef325b2a14b78f59",
+      "role": "Exact Root context and narrow correction provenance."
+    },
+    {
+      "path": "install_journal838_controls.template.py",
+      "mode": "100644",
+      "gitBlob": "9ae1f1ee76f186f8cabbff942ff06ec16a1dc625",
+      "bytes": 34423,
+      "sha256": "ce6c2d44610c9c7cf60a9adc75b9f88d5ddb999cffb78f73173a5b0ee91a839a",
+      "role": "Current unbound installer; timer ownership before arming."
+    },
+    {
+      "path": "installed-controls/cache-origin-original-job.json",
+      "mode": "100644",
+      "gitBlob": "abfbcb566bc764de950249304e33004bf645df62",
+      "bytes": 1031,
+      "sha256": "e4170ebc7567a4d53ea3ba7ec00e5a2817dcb7dad6411be506e809f7dae5edcf",
+      "role": "Whole exact unchanged current installed static control."
+    },
+    {
+      "path": "installed-controls/cache-origin-qualification.json",
+      "mode": "100644",
+      "gitBlob": "75d8b8367a56a38ad852c597298b825542a0235b",
+      "bytes": 9397,
+      "sha256": "7b65ca5b8d011c920f7b8c0a8c14b2fedac0e04dbfef67d70ad9e5875bb64acb",
+      "role": "Whole exact unchanged current installed static control."
+    },
+    {
+      "path": "installed-controls/capture-packet.json",
+      "mode": "100644",
+      "gitBlob": "6665c7fce614671d727cdb73f9b5372387a89740",
+      "bytes": 926704,
+      "sha256": "aac8abedf8a85b6cfb6b3294a4864a67beaff8dd9bac3e483bcd276a5a0178a8",
+      "role": "Whole exact unchanged current installed static control."
+    },
+    {
+      "path": "installed-controls/gnu8_qualified_observation.py",
+      "mode": "100644",
+      "gitBlob": "5dd382c5e3fe755847babc5703f64d70ed2c068a",
+      "bytes": 82285,
+      "sha256": "89116a0e236e5613b2769b263bfc1e6134d4d3fddeee755ea14bd87c008fd816",
+      "role": "Whole exact unchanged current installed static control."
+    },
+    {
+      "path": "installed-controls/gnu_inputs.py",
+      "mode": "100644",
+      "gitBlob": "4af4a30eb1f1c915362c42ec07ebd9976f2f43d5",
+      "bytes": 90030,
+      "sha256": "49d224d2dad61d603648dc200d7e1e1ed123920e1e7ffbc88455a05750f00a05",
+      "role": "Whole exact unchanged current installed static control."
+    },
+    {
+      "path": "installed-controls/journal_boundary.py",
+      "mode": "100644",
+      "gitBlob": "3a646825a6687a17b7f7af60dcfbedfbebd03633",
+      "bytes": 60715,
+      "sha256": "809d2ee4eb12c051fe0bc28ed3b6f722aeb2728e4197ef21f7403b55465694dd",
+      "role": "Whole exact unchanged current installed static control."
+    },
+    {
+      "path": "installed-controls/journal_build_audit.py",
+      "mode": "100644",
+      "gitBlob": "7f5dbed0d25329c0c429eadce1a91c2ff396c230",
+      "bytes": 54459,
+      "sha256": "2e196d8f64b1864e20f1c1edbabecf4e063321a920eeadbbee15b1bd7b250854",
+      "role": "Whole exact unchanged current installed static control."
+    },
+    {
+      "path": "installed-controls/journal_prerequisites.py",
+      "mode": "100644",
+      "gitBlob": "652116b7cbc9e8fda72ee962e879a2de4b4a279b",
+      "bytes": 68920,
+      "sha256": "9cc2530133850e7ef04e1101cae01892d9adf214a9895a7d2765ee27d4088bcc",
+      "role": "Whole exact unchanged current installed static control."
+    },
+    {
+      "path": "installed-controls/journal_test_exec.py",
+      "mode": "100644",
+      "gitBlob": "c53d5e35df710d6c87a28ec18635431977d41caf",
+      "bytes": 22177,
+      "sha256": "f2f8d5d627e36855bce2c35885063ec633c9d46b2d9218aab29bf2a1b442d5ad",
+      "role": "Whole exact unchanged current installed static control."
+    },
+    {
+      "path": "installed-controls/owned_commands.py",
+      "mode": "100644",
+      "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+      "bytes": 9527,
+      "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56",
+      "role": "Whole exact unchanged current installed static control."
+    },
+    {
+      "path": "installed-controls/qualify_journal68.py",
+      "mode": "100644",
+      "gitBlob": "c44d2b1da373720daa6bbb7836fc7227f3d7159a",
+      "bytes": 83393,
+      "sha256": "1e85399c3a568a4f74751f878bb08d94d0dfc8ebb8e9fff3a51aa4de53cc4a08",
+      "role": "Whole exact unchanged current installed static control."
+    },
+    {
+      "path": "installed-controls/runtime-model.json",
+      "mode": "100644",
+      "gitBlob": "53f2ffd182c30743121f781ba2b52464a81cfe63",
+      "bytes": 1394120,
+      "sha256": "a25f97a992bed7ff9e4923eeff2ff28e1c914bbfba99a8cc0f8c32c35f15ecf7",
+      "role": "Whole exact unchanged current installed static control."
+    },
+    {
+      "path": "installed-controls/selection.json",
+      "mode": "100644",
+      "gitBlob": "438b623ce14caf4f5803a4fd0dc92903fbe70c75",
+      "bytes": 9788,
+      "sha256": "dea71d0a02419c607ea6af32885d5bdf079d6c2625f2bc16b5283a3b17388fa1",
+      "role": "Whole exact unchanged current installed static control."
+    },
+    {
+      "path": "journal838_physical_continuation.py",
+      "mode": "100644",
+      "gitBlob": "37d25bf9f25f9f28c83e7fd8107dd663a839e64b",
+      "bytes": 70697,
+      "sha256": "cb5c3017ae63e864125050713ec48af1281cd8490b898101735a4bbe89132551",
+      "role": "Current pure continuation; exact template-pin propagation only."
+    },
+    {
+      "path": "peers/N_bytecode_prefix_delta.json",
+      "mode": "100644",
+      "gitBlob": "187d149f26604cd03c8b951fd3f1ec2c0c3dc602",
+      "bytes": 4740,
+      "sha256": "df8ce04981b9d6ff9b57e4b88233c36d045cc872e4eabe0252a66521183ddfb7",
+      "role": "Preserved narrow import-prefix peer."
+    },
+    {
+      "path": "peers/N_original_binding_and_qualification.json",
+      "mode": "100644",
+      "gitBlob": "54913cb3b6db3b440c9297696dd75c41527a0b84",
+      "bytes": 32451,
+      "sha256": "cb31bfec7a27e09f335f2f0fb27e32c9ad3bea266d8e9dedbb6b04bf4e4fab87",
+      "role": "Complete independent N source-only peer54913 at preserved7197/86fb; later finite prefix adoption separate."
+    },
+    {
+      "path": "peers/Root_installer_lifecycle.json",
+      "mode": "100644",
+      "gitBlob": "bc84a34c59b6d25555b4069c9405c71bd9f0ab2d",
+      "bytes": 12861,
+      "sha256": "02f444dc8bf460cd4ccbb612057c3a110032d6bfd46319043b9b79ea9a785c05",
+      "role": "Preserved original source lifecycle peer."
+    },
+    {
+      "path": "prerequisites/final-capture.py",
+      "mode": "100644",
+      "gitBlob": "163da324af78a0132620d3d7e4d991328b511091",
+      "bytes": 978819,
+      "sha256": "4efeca6955178927fcde89b1fce25873c89dbfaab9d5bd50b89df7731e57cd91",
+      "role": "Exact current163da ROOT-only final capture prerequisite, not run in this carrier."
+    },
+    {
+      "path": "prerequisites/local-elf-closure.json",
+      "mode": "100644",
+      "gitBlob": "7c3bae73b6344978b8a0d3bb74aa18a49193b2c4",
+      "bytes": 11772,
+      "sha256": "784f34be67466a517b649300eb00a0c59855cb658466381b38446fbf732b6338",
+      "role": "Exact unchanged old4af six-function/two-constant ELF-only closure; no old GNU acceptance."
+    },
+    {
+      "path": "provenance/six-historical-root-declarations.json",
+      "mode": "100644",
+      "gitBlob": "e6b756d5ea4d5916354b96b9922d146ac49f9afc",
+      "bytes": 2223,
+      "sha256": "e2604502dfda4b84e018b08ad7dbd3cd20711078372568910d73d429ec9112c7",
+      "role": "Bounded five-source no-literal check; no global borrower/disposal assertion."
+    },
+    {
+      "path": "publication-receipt.json",
+      "mode": "100644",
+      "gitBlob": "1b6b725b982b0830c911a999ef334e0b30e4efc5",
+      "bytes": 5755,
+      "sha256": "0ff0ca75147b1cad731afa2bca745d9204622f1e1a14fc347616cbfa5b6e0d21",
+      "role": "Preserved complete original publication record."
+    },
+    {
+      "path": "static-controls.gzip.json",
+      "mode": "100644",
+      "gitBlob": "d60a55cf2b0c12e4d5b35ca1627f0a874778ea37",
+      "bytes": 774718,
+      "sha256": "daa2dc60d3eebb4f2dab7aace87df53c0ecff819386d849c8f13b4f7464f39b2",
+      "role": "Thirteen exact raw controls transported as independently bounded whole-pinned gzip members."
+    }
+  ],
+  "memberCount": 50,
+  "memberBytes": 5362472,
+  "manifestExcludedFromOwnCount": true,
+  "current": {
+    "installer": {
+      "gitBlob": "9ae1f1ee76f186f8cabbff942ff06ec16a1dc625",
+      "bytes": 34423,
+      "sha256": "ce6c2d44610c9c7cf60a9adc75b9f88d5ddb999cffb78f73173a5b0ee91a839a"
+    },
+    "continuation": {
+      "gitBlob": "37d25bf9f25f9f28c83e7fd8107dd663a839e64b",
+      "bytes": 70697,
+      "sha256": "cb5c3017ae63e864125050713ec48af1281cd8490b898101735a4bbe89132551"
+    },
+    "inverse": {
+      "gitBlob": "1f5ea040dd54682027904263d3c1c0b69ee56147",
+      "bytes": 4865,
+      "sha256": "2fdddca84fce1de111578672b4c1dd762d270ee906b5f0babf9e4ac560da77c7"
+    },
+    "composition": {
+      "gitBlob": "6dad02da4538a95bc45769ebe7b0dadfcaf080cb",
+      "bytes": 41934,
+      "sha256": "c1592b3bbbd1dd966272d50f9c8a1c26f6cb26cc17ad24cc2640715ca0fb7566"
+    },
+    "contract": {
+      "gitBlob": "41ba86bbbd0734c2b8c090576d3912ebb6c67ac2",
+      "bytes": 30678,
+      "sha256": "14e4b16d83100a45f36faf7081b2e169d7b26610f74d7d22d678fa4d895eb357"
+    }
+  },
+  "preservedStatus": "All c7d8 bodies and peers remain exact at current or history paths; the only behavior change is premarking owned empty timer before arming.",
+  "actualStatus": {
+    "physicalInstall": "NOT_RUN",
+    "physicalCapture": "NOT_RUN",
+    "successfulGNU8": "NOT_ADMITTED",
+    "journal68": "NOT_RUN",
+    "oldSuiteReplay": false
+  },
+  "timerDeltaPeer": "PENDING_AT_FREEZE"
+}

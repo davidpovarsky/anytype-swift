@@ -1,0 +1,524 @@
+{
+  "schema": "pinkha-root-journal838-capture10-original-qualification-v1",
+  "status": "QUALIFIED_ONE_ACTUAL_CAPTURE10_PASS_NOT_PHYSICAL_INPUT_OR_RUNTIME_ACCEPTANCE",
+  "qualifiedAtUTC": "2026-11-30 02:51:45 UTC",
+  "source": {
+    "gitBlob": "5cdb10df156f0723f205014c7d42e5deb054b97b",
+    "bytes": 92615,
+    "sha256": "52f8f944aa5ac459db4b86741b0f236c88dc79ecdd64d9a1a687a9dedcbdc3b2"
+  },
+  "contract": {
+    "gitBlob": "19b4a3b220fbfdc583cfd6ec1951766711de8706",
+    "bytes": 19051,
+    "sha256": "6731c3c28ccbd3eb6428fcbea54b77ae4350e94cf499b6d5abf42eb3eddcf840"
+  },
+  "assembly": {
+    "gitBlob": "7175fdca3fa8fde09b2f1de71b561d7623817016",
+    "bytes": 68493,
+    "sha256": "f94d0fa642dc3a384120b487521bd6d885a8a7ae1c9e790872add7cd8a5ab382"
+  },
+  "normalSourceHandoff": {
+    "gitBlob": "78248d44f447097d34923f98c4fc3ef4b1d822bb",
+    "bytes": 2568,
+    "sha256": "ffd2d8f10ddae164fdcb0a9cb421d6704f1a0291c900eb9a4dc8148c9a4d0820"
+  },
+  "normalSourceHead": "1dc9715d705df643e44c07b26ee3c26c4b572ef3",
+  "rootLifecycle": {
+    "gitBlob": "6792067fc1ee4e2b1a042bda516b7ca2df571818",
+    "bytes": 13538,
+    "sha256": "2d8004a07844cf77c501374eebecc58dddc43748f5df7847333d3556d55331bd"
+  },
+  "independentCases": {
+    "gitBlob": "e7313c73e3de973e4bdaa97e1a5f496f9855b5b1",
+    "bytes": 23784,
+    "sha256": "80b889417500c933a4ac6bbb8a355f67f65a98fd4d81016f6fff9740840adc7b"
+  },
+  "originalProvider": {
+    "gitBlob": "2cc6e74711cf4eaca9db4c1152037cead0022480",
+    "bytes": 9397,
+    "sha256": "80647e26bd7a1ac8a0a17d66326f7d657684450bcb3aacb07c88a6cf79c5accb"
+  },
+  "completeReturnedOutput": {
+    "gitBlob": "07e8fb8dced31080c2bd85f419d3ba97aa8f3d28",
+    "bytes": 8337,
+    "sha256": "9555c19df5c61d1f137ef35a95f6c215d88d886f5a5d5470bd7c2a41ee66ae49"
+  },
+  "originalInvocation": {
+    "link_id": "link_6b037fa8537081919acb0c7a2cb11e3e",
+    "host_id": "host_299cf75f6b338ecd",
+    "interpreter": "python3",
+    "filename": "journal838_capture_context10.py",
+    "args": [],
+    "cwd": "/mnt/development/projects",
+    "timeout": 25,
+    "background": false,
+    "cleanup": true,
+    "notify_resend": false,
+    "notify_telegram": false,
+    "sourcePin": {
+      "gitBlob": "5cdb10df156f0723f205014c7d42e5deb054b97b",
+      "bytes": 92615,
+      "sha256": "52f8f944aa5ac459db4b86741b0f236c88dc79ecdd64d9a1a687a9dedcbdc3b2"
+    },
+    "sourceCommit": "1dc9715d705df643e44c07b26ee3c26c4b572ef3"
+  },
+  "independentChecks": {
+    "allChecksPassed": true,
+    "providerDurationSeconds": 0.15,
+    "returncode": 0,
+    "originalProviderKeys": [
+      "ok",
+      "interpreter",
+      "sudo",
+      "cwd",
+      "cleanup",
+      "command",
+      "output",
+      "duration",
+      "returncode"
+    ],
+    "returnedBytes": 8337,
+    "returnedTrailingLF": false,
+    "unprovidedTransportFlags": [
+      "truncated",
+      "error",
+      "timeout"
+    ],
+    "contextStateFields": [
+      "failed",
+      "allClosed",
+      "ownedDescriptors",
+      "ownedScanners",
+      "simulatedLiveDescriptors",
+      "simulatedLiveScanners",
+      "uncertainDescriptorCount",
+      "uncertainScannerClose"
+    ],
+    "contexts": [
+      {
+        "name": "capture-normal-fixed24-and-combined-scanner-bound",
+        "fixtureCount": 3,
+        "operations": 356,
+        "states": [
+          [
+            false,
+            true,
+            0,
+            0,
+            0,
+            0,
+            0,
+            false
+          ],
+          [
+            true,
+            false,
+            0,
+            0,
+            0,
+            0,
+            0,
+            false
+          ],
+          [
+            true,
+            false,
+            0,
+            0,
+            0,
+            0,
+            0,
+            false
+          ]
+        ],
+        "injections": [
+          [],
+          [],
+          []
+        ],
+        "checks": [
+          "normal-registered-acquisition-and-positive-close",
+          "twenty-four-handles-refuse-open-and-scanner-before-syscalls",
+          "twenty-three-descriptors-plus-returned-scanner-is-full"
+        ]
+      },
+      {
+        "name": "capture-returned-scanner-mask-restore-failure",
+        "fixtureCount": 1,
+        "operations": 22,
+        "states": [
+          [
+            true,
+            false,
+            0,
+            0,
+            0,
+            0,
+            0,
+            false
+          ]
+        ],
+        "injections": [
+          [
+            "returned-scanner-mask-restore"
+          ]
+        ],
+        "checks": [
+          "returned-iterator-remains-reachable",
+          "scanner-and-independent-fds-close-once",
+          "failure-remains-sticky-after-release"
+        ]
+      },
+      {
+        "name": "capture-uncertain-scanner-close-before-release",
+        "fixtureCount": 1,
+        "operations": 24,
+        "states": [
+          [
+            true,
+            false,
+            0,
+            1,
+            0,
+            1,
+            0,
+            true
+          ]
+        ],
+        "injections": [
+          [
+            "scanner-close-before-release"
+          ]
+        ],
+        "checks": [
+          "injected-before-release-close-reached",
+          "uncertain-scanner-retained-without-retry",
+          "independent-descriptors-closed"
+        ]
+      },
+      {
+        "name": "capture-uncertain-scanner-close-after-release",
+        "fixtureCount": 1,
+        "operations": 24,
+        "states": [
+          [
+            true,
+            false,
+            0,
+            1,
+            0,
+            0,
+            0,
+            true
+          ]
+        ],
+        "injections": [
+          [
+            "scanner-close-after-release"
+          ]
+        ],
+        "checks": [
+          "injected-after-release-close-reached",
+          "uncertain-scanner-retained-without-retry",
+          "independent-descriptors-closed"
+        ]
+      },
+      {
+        "name": "capture-walker-cancelled-return-preserves-existing-handles",
+        "fixtureCount": 2,
+        "operations": 56,
+        "states": [
+          [
+            true,
+            false,
+            1,
+            0,
+            1,
+            0,
+            1,
+            false
+          ],
+          [
+            true,
+            false,
+            1,
+            0,
+            1,
+            0,
+            1,
+            false
+          ]
+        ],
+        "injections": [
+          [
+            "fd-close-before-release:41"
+          ],
+          [
+            "fd-close-before-release:41"
+          ]
+        ],
+        "checks": [
+          "parent_fd-cancelled-return-protects-caller-handle",
+          "output_parent-cancelled-return-protects-caller-handle"
+        ]
+      },
+      {
+        "name": "capture-output-root-mismatch-before-normalization",
+        "fixtureCount": 1,
+        "operations": 47,
+        "states": [
+          [
+            false,
+            true,
+            0,
+            0,
+            0,
+            0,
+            0,
+            false
+          ]
+        ],
+        "injections": [
+          [
+            "named-open-directory-replacement"
+          ]
+        ],
+        "checks": [
+          "before-normalization-mismatch-reached",
+          "no-normalization-or-payload",
+          "created-directory-preserved-and-certain-cleanup-complete"
+        ]
+      },
+      {
+        "name": "capture-output-root-mismatch-after-normalization",
+        "fixtureCount": 1,
+        "operations": 52,
+        "states": [
+          [
+            false,
+            true,
+            0,
+            0,
+            0,
+            0,
+            0,
+            false
+          ]
+        ],
+        "injections": [
+          [
+            "post-normalization-directory-replacement"
+          ]
+        ],
+        "checks": [
+          "post-normalization-inode-mismatch-reached",
+          "no-source-epoch-or-payload",
+          "creation-evidence-and-independent-cleanup-retained"
+        ]
+      },
+      {
+        "name": "capture-empty-directory-source-epoch-single-file-order",
+        "fixtureCount": 1,
+        "operations": 211,
+        "states": [
+          [
+            false,
+            true,
+            0,
+            0,
+            0,
+            0,
+            0,
+            false
+          ]
+        ],
+        "injections": [
+          []
+        ],
+        "checks": [
+          "new-parent-epoch-follows-empty-directory-fsyncs",
+          "one-fixed-file-reuses-admitted-directory",
+          "actual-complete-gzip-write-readback-and-final-capture",
+          "positive-custody-and-original-epoch-retained"
+        ]
+      },
+      {
+        "name": "capture-output-epoch-drift-before-file-create",
+        "fixtureCount": 1,
+        "operations": 106,
+        "states": [
+          [
+            false,
+            true,
+            0,
+            0,
+            0,
+            0,
+            0,
+            false
+          ]
+        ],
+        "injections": [
+          []
+        ],
+        "checks": [
+          "actual-empty-root-full11-drift-reached",
+          "refused-before-file-create-and-write",
+          "independent-cleanup-complete"
+        ]
+      },
+      {
+        "name": "capture-cleanup-mask-failure-retains-positive-accounting",
+        "fixtureCount": 1,
+        "operations": 5,
+        "states": [
+          [
+            true,
+            false,
+            1,
+            0,
+            1,
+            0,
+            0,
+            false
+          ]
+        ],
+        "injections": [
+          [
+            "cleanup-mask-before-change"
+          ]
+        ],
+        "checks": [
+          "initial-cleanup-mask-failure-reached",
+          "no-close-and-all-records-retained",
+          "sticky-state-refuses-new-work"
+        ]
+      }
+    ],
+    "operations": 903,
+    "ASTNodes": 3946,
+    "elapsedSeconds": 0.07228657882660627,
+    "limits": [
+      {
+        "applied": [
+          10,
+          12
+        ],
+        "before": [
+          -1,
+          -1
+        ],
+        "name": "CPU"
+      },
+      {
+        "applied": [
+          268435456,
+          268435456
+        ],
+        "before": [
+          -1,
+          -1
+        ],
+        "name": "AS"
+      },
+      {
+        "applied": [
+          0,
+          0
+        ],
+        "before": [
+          -1,
+          -1
+        ],
+        "name": "FSIZE"
+      },
+      {
+        "applied": [
+          0,
+          0
+        ],
+        "before": [
+          0,
+          -1
+        ],
+        "name": "CORE"
+      },
+      {
+        "applied": [
+          32,
+          32
+        ],
+        "before": [
+          1024,
+          524288
+        ],
+        "name": "NOFILE"
+      }
+    ],
+    "alarmRestorationErrors": [],
+    "RSSLifetimeKiB": {
+      "before": 60996,
+      "after": 60996,
+      "scope": "Inherited process-lifetime high-water mark; not a fresh-worker peak and never reset."
+    },
+    "pythonFlags": {
+      "dontWriteBytecode": true,
+      "isolated": 0,
+      "noSite": 0,
+      "optimize": 0
+    },
+    "scope": {
+      "actualPersistenceFunctionsUseOnlyInMemoryFilesystem": true,
+      "actualSelectedDefinitionsExecuted": true,
+      "completeReceivedCollectionPinned": true,
+      "currentHostInputQualification": false,
+      "failedCleanupDoesNotClaimPositiveClosure": true,
+      "freshStatePerFixture": true,
+      "kernelBehaviorProven": false,
+      "noNumericUncertainCloseRetry": true,
+      "old7Or10Or26Or30Or64Or19Or8Replayed": false,
+      "originalModuleTopLevelExecuted": false,
+      "originalPacketOrMainExecuted": false,
+      "originalWholeSourceQualifiedBySeparateSourcePeers": true,
+      "originalWholeSourceReadByWorker": false,
+      "sourceIdentityOrPayloadMembershipQualifiedByWorker": false,
+      "uncertainScannerNeverRetried": true
+    },
+    "activity": {
+      "GNU": 0,
+      "Go": 0,
+      "children": 0,
+      "installation": false,
+      "nativeEvents": 0,
+      "network": 0,
+      "realDescriptorOperations": 0,
+      "runtimeAcceptance": false,
+      "targetReads": 0,
+      "targetWrites": 0
+    }
+  },
+  "interpretation": [
+    "ONE original synchronous Oracle invocation0.15s/exit0, ten current groups/thirteen fresh fixtures PASS.903 simulated operations/3946 AST visits; internal0.07228657882660627 seconds.",
+    "Exact actual current21 functions and27 inert declarations run only with finite in-memory kernel fixtures. Original978819-byte capture packet/main were not executed or read by this worker; exact selection joins remain separate.",
+    "Two walker fixtures retain one uncertain live fake descriptor each, cleanup-mask failure retains one still-certain live fake descriptor, and scanner-close-before-effect retains one live uncertain fake iterator. A close-after-effect scanner remains uncertain even with no physical fake iterator. None is retried or falsely claimed positively closed.",
+    "Metadata mismatch cases refuse admission while still closing certain synthetic custody. Their clean custody result is not acceptance of the failed operation.",
+    "The successful epoch fixture executes original empty-directory preparation, single fixed gzip persistence/readback and final capture under the fake filesystem; it does not substitute for the actual2931/701 physical capture.",
+    "All original code/data/source-stage status records remain immutable; actual evidence is an additive qualification. No old7/10/26/30/64/19/8 suite, metadata query, compiler or native test was replayed.",
+    "The source emitted LF but the connector returned exactly8337 canonical JSON bytes without LF. Preserve these exact returned bytes and absent optional flags. Original returncode0 and whole expected frame jointly qualify this result."
+  ],
+  "readbacks": {
+    "originalProviderWhole": true,
+    "returnedOutputWhole": true,
+    "sourceWholeBeforeDispatch": true,
+    "normalHandoffWhole": true
+  },
+  "remaining": {
+    "physicalCapture": "NOT_RUN; own ROOT floor and ordered namespace epoch still required",
+    "GNU34": "NOT_RUN",
+    "Journal68": "NOT_RUN",
+    "nativeAcceptance": false,
+    "semanticMigrationComplete": false,
+    "releaseReady": false
+  },
+  "nextOwner": "C appends exact original/provider/qualification to the isolated normal capture branch; Root retains physical dispatch after actual GNU8 and fresh ordered capture gates."
+}

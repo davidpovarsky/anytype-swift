@@ -1,0 +1,390 @@
+{
+  "schema": "pinkha-w1-e-gnu-supervisor-pipe-mount-lifecycle-source-peer-v1",
+  "status": "CLEAR_SCOPED_SOURCE_ONLY_NOT_PARSED_IMPORTED_INSTALLED_OR_EXECUTED",
+  "repository": "davidpovarsky/anytype-swift",
+  "reviewer": "E /root/cutover",
+  "sources": {
+    "supervisor": {
+      "gitBlob": "ff6af15410c20db2eb218c423b2743a413f356c1",
+      "bytes": 83067,
+      "sha256": "3c5f21ea8f6a633b4af1f69b7f942040a6a4b6604e37e86e2465911f1b0ac1d2"
+    },
+    "parent": {
+      "gitBlob": "0159df59e62b73bab92a6129b924887ae5dd8335",
+      "bytes": 53364,
+      "sha256": "47c79ca6962241a0cf7c88341cce27e2d2f62533b726ff72edf44bb3cec23b29"
+    },
+    "entry": {
+      "gitBlob": "533d80c7ffc1a3f24185514733a43e81b6f04dc6",
+      "bytes": 4606,
+      "sha256": "f86165a25c7e521fe4742a53a29b3fe24fbd5132ae901e337f74a8a13dcc1f21"
+    },
+    "contract": {
+      "gitBlob": "77aeee0a92c2d4c3d61102d947bded22d96ff5c9",
+      "bytes": 28078,
+      "sha256": "9cdf2a7200d51e488a409161d0ad9e71fc494efeb4448aa03940ea26c1f7e0a8"
+    },
+    "derivation": {
+      "gitBlob": "ce237484f38c309cbd11bfae5e0a85e1a7ce3789",
+      "bytes": 74696,
+      "sha256": "c7f01bab1e85bf03ddeb99039e4922a988f2583d1a035ca955c922fefb256a20"
+    }
+  },
+  "inherited": {
+    "inputParser": {
+      "gitBlob": "5abcdf7471f3e4730ff3655c40985f7a0a05e61e",
+      "bytes": 34772,
+      "sha256": "14825ad338802500a19c477b387f3fa3886e62a5565912e60c51a38e5b2f857e"
+    },
+    "inputParserPeer": {
+      "gitBlob": "4cbe67f164e91ef2a3f0072f466e03186b18a91f",
+      "bytes": 11424,
+      "sha256": "f78149a0525b603b44c2c17169cd0288448991dc9e43d997c89895ed8babf496"
+    },
+    "namespacePolicyDonor": {
+      "gitBlob": "3e688f8e43fa9830e61ae3b13376940704298a39",
+      "bytes": 46624,
+      "sha256": "224f5001d5acf3315e9beb4f70c3037a4b5ccf96fe1ad8411de271dd02f17a67"
+    },
+    "unchangedOwnedGroupHelper": {
+      "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+      "bytes": 9527,
+      "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+    },
+    "originalPrefix": {
+      "gitBlob": "a37f5c930972be32571e15d45d6c485942aef00c",
+      "bytes": 23200,
+      "sha256": "e815d03132651f9e7192d209eb894868dfd6c48c2e10eea4785a38a877cbca08"
+    }
+  },
+  "scope": {
+    "independent": "New supervisor and parent interfaces for namespace and read-only mount setup, descriptor lifetime, serial GNU pipe ownership, direct-child and outer-group cleanup, deadlines, bounded persistence/readback and terminal qualification.",
+    "reused": "The exact 5abc input library and E 4cbe parser/bounds peer are reused. Its two earlier read-reservation findings remain closed by their preserved successors. The 3e688 cap/seccomp/network functions and four classes are reused only after whole literal-body equality.",
+    "rootBoundary": "Root retains original-job admission, exact source installation, actual host/resource authorization, aggregate parent/entry qualification and any future runtime/build acceptance. This source report creates no runtime receipt.",
+    "effectPolicy": "No host read, shell, parser, import, compiler, GNU action, source installation, output mutation or test run occurred in this review. All comparisons were in-memory text/hash/Git operations."
+  },
+  "wholePinChecks": {
+    "allFiveCurrentBlobsWholeRead": true,
+    "allCurrentBytesSHA256AndGitBlobIDsExact": true,
+    "allInheritedWholePinsExact": true
+  },
+  "exactDerivation": {
+    "copiedFunctions": 31,
+    "copiedClasses": 4,
+    "all35WholeBodiesEqual": true,
+    "all35DeclaredByteCountsAndSHA256Exact": true,
+    "extractedFunctionPolicy": "Top-level textual def/class body through the next top-level declaration/comment; trailing separation removed and exactly one terminating LF retained. No Python parser was invoked.",
+    "embeddedF9WholeTextEqual": true,
+    "embeddedF9RunCallCount": 1,
+    "prefixForwardRules": 2,
+    "prefixForwardOccurrences": 2,
+    "appendedSuffixBytes": 59765,
+    "appendedSuffixSHA256": "5716b041bd36a2be27d7d2f970b2f0e7a3aa0082bce4643bd4221ad6b66f3808",
+    "completeForwardEqual": true,
+    "completeReverseEqual": true,
+    "declaredCopiedBodyChecks": [
+      {
+        "name": "acquired_fd",
+        "bytes": 276,
+        "sha256": "b4dcc0600822e8edb35cb390abf9b6ceb8aa2b06d36fefa211808223fc87e458",
+        "equal": true
+      },
+      {
+        "name": "close_fd",
+        "bytes": 118,
+        "sha256": "6b61576c68f5bfc28d84157455adae763ab0c01d14d211cd3ace87c2e4f9b679",
+        "equal": true
+      },
+      {
+        "name": "owned_socket",
+        "bytes": 356,
+        "sha256": "ca6e5b91b425aeec5900a71dee227872a9d4fffecc98e332addf97755960e178",
+        "equal": true
+      },
+      {
+        "name": "close_sockets",
+        "bytes": 283,
+        "sha256": "703eed92e7d4d9a70a89ea151a56c62b68e97aded7bf3bdb9836dfd325a2ee0c",
+        "equal": true
+      },
+      {
+        "name": "close_fds",
+        "bytes": 312,
+        "sha256": "bf0c898a52a621e73e5f74da1844d00f4a3a52281a60005265ecaefa89156003",
+        "equal": true
+      },
+      {
+        "name": "bounded_names",
+        "bytes": 278,
+        "sha256": "690b52eecfdaf83a038e1537abb805779f8266c1e3f7300563cbe672828e81af",
+        "equal": true
+      },
+      {
+        "name": "self_fds",
+        "bytes": 379,
+        "sha256": "ee1773e2790f6961eddb773fdeb3aac0ed1a3f3946487544d3fd1822a732f6dc",
+        "equal": true
+      },
+      {
+        "name": "no_inherited_descriptors",
+        "bytes": 1375,
+        "sha256": "a20ae31ead62d1f567dc53b3bb55dfdef7a88e79538a3be7680100f960fcd510",
+        "equal": true
+      },
+      {
+        "name": "physical_open",
+        "bytes": 873,
+        "sha256": "8512c3a35770e64a40b2d37a4cd57e87a6a21ad391deb8e8ec631ece32494415",
+        "equal": true
+      },
+      {
+        "name": "proc_read",
+        "bytes": 491,
+        "sha256": "cf6c62bd9dd9c9ad7ff4801c2a1ba33ed3fa4adcaee2a469c82deb82c9ab8de4",
+        "equal": true
+      },
+      {
+        "name": "status_fields",
+        "bytes": 312,
+        "sha256": "e7f9aead8a3982163d61b29d7b8c55c7c94bbdafd8a4cef03c5a5c61ccdcdf1b",
+        "equal": true
+      },
+      {
+        "name": "checked_zero",
+        "bytes": 97,
+        "sha256": "fd4765a219e6fe254c5aa4450668881a736796950793a52b518e69239cae9124",
+        "equal": true
+      },
+      {
+        "name": "libc_interface",
+        "bytes": 721,
+        "sha256": "6eb0523c6d4e97fcc8c7047f11d00882e556698c9bc195941688e476cae6123f",
+        "equal": true
+      },
+      {
+        "name": "restrict_capabilities",
+        "bytes": 1483,
+        "sha256": "9fec7f03d8f6b5bdb47ccdb42c9d86d9eb6a292745eba9bc637deb1f616eb4f5",
+        "equal": true
+      },
+      {
+        "name": "expect_errno",
+        "bytes": 388,
+        "sha256": "53f2f6c55b5b60392eff3ff68d74439d24f1ef7666be8affca35c9e1dbc2760a",
+        "equal": true
+      },
+      {
+        "name": "native_errno",
+        "bytes": 322,
+        "sha256": "b06408cb60421897f78bcce79bf5e50fde3ab3c93b89d9eac758fcab0238c0fb",
+        "equal": true
+      },
+      {
+        "name": "unescape_mount_field",
+        "bytes": 295,
+        "sha256": "42828f3b333ca3da6011338214eb3d9cf76853c8635b2e7dcf368cbd9688cc6a",
+        "equal": true
+      },
+      {
+        "name": "mountinfo",
+        "bytes": 1438,
+        "sha256": "fea9864b36ac895d4e77b51e2405f4480c5a6122d4242ab7e829bd9882f36765",
+        "equal": true
+      },
+      {
+        "name": "below",
+        "bytes": 96,
+        "sha256": "31a55c9bea2d994fe12c026554856dc8d949cfa83cd2b43d6143ebf517b3b300",
+        "equal": true
+      },
+      {
+        "name": "containing_mount",
+        "bytes": 233,
+        "sha256": "a63f6ac23db63574a113f198bfa61a449415507189fa0af317b6b43adb471eb4",
+        "equal": true
+      },
+      {
+        "name": "private_mount",
+        "bytes": 158,
+        "sha256": "c0514866a9cc3c0396e51dee04937039cb120fefa466b21dccca386e7d49bfcf",
+        "equal": true
+      },
+      {
+        "name": "expected_bind_root",
+        "bytes": 183,
+        "sha256": "ffbbf07bde3e01744514f8d10d6d15ef989b9337d475c566054c76b3d9f6b3ff",
+        "equal": true
+      },
+      {
+        "name": "load_filter",
+        "bytes": 3005,
+        "sha256": "dd23a8383884d8aa6a2c45918c0868af9ff9e01db0da1e23ec61c8e3299a8c0d",
+        "equal": true
+      },
+      {
+        "name": "full_identity",
+        "bytes": 202,
+        "sha256": "9e05cb18ae691dc5ed857476e2cffd0d2257b919359ee05dd06c791a80811271",
+        "equal": true
+      },
+      {
+        "name": "unique",
+        "bytes": 155,
+        "sha256": "6221f1b2bbe2a177ba7144d7337d60435ef81caa2a9f516e3666234513f29016",
+        "equal": true
+      },
+      {
+        "name": "parse",
+        "bytes": 206,
+        "sha256": "adafc303c124bbceedcd0e12bc27c3652096286464cbd99812647ba477dcb95e",
+        "equal": true
+      },
+      {
+        "name": "read_control",
+        "bytes": 1234,
+        "sha256": "b813c12deb72715e87f800d5213f77c586d5ed6155dae401f742393448d66aa9",
+        "equal": true
+      },
+      {
+        "name": "namespace_ids",
+        "bytes": 389,
+        "sha256": "ad6cb919ba7364d6e2ed52fb4d0dec002dd784411667f5f6067489c36779cfb3",
+        "equal": true
+      },
+      {
+        "name": "process_identity",
+        "bytes": 457,
+        "sha256": "e7d80c96abbe03eae84435be57279c82211b6df4a7e5965998d9fa1ca1f5d33b",
+        "equal": true
+      },
+      {
+        "name": "closed_network_snapshot",
+        "bytes": 1715,
+        "sha256": "ff05859a57d2f629a1f43aae24aef7336e4bbf7575527f19119b98f69fa130e3",
+        "equal": true
+      },
+      {
+        "name": "negative_controls",
+        "bytes": 1464,
+        "sha256": "3445e76a8ea0fa903cf08904de193974416ae919215e0d12fd954a70520b79cf",
+        "equal": true
+      },
+      {
+        "name": "CapHeader",
+        "bytes": 104,
+        "sha256": "1b751b8b0ce376a8f040cde5831aba3a012a17eedc096ce54e57751472d33bfc",
+        "equal": true
+      },
+      {
+        "name": "CapData",
+        "bytes": 163,
+        "sha256": "ecf61c27711be39aa54156d2007a6fa422d57d004debe6db22581ca5bdbfab0f",
+        "equal": true
+      },
+      {
+        "name": "Comparison",
+        "bytes": 174,
+        "sha256": "38f99ab28522ad10e406ee90218e3a90fb02c580cf2cfd86822b3db7816bd12e",
+        "equal": true
+      },
+      {
+        "name": "SeccompVersion",
+        "bytes": 134,
+        "sha256": "29c16a98ad9d4cb339a13769bfb79423ef321c2bf6286162aeeea8d3a7838cc1",
+        "equal": true
+      }
+    ]
+  },
+  "findings": [],
+  "checks": [
+    {
+      "boundary": "Closed source and same-PID entry",
+      "evidence": "The 533d entry reads only the fixed parent under anchored NOFOLLOW/NOATIME descriptors, checks the actual PREP owner, exact byte/SHA pin and all eleven file fields, closes descriptors and enters the pinned parent in the same PID. Its optional -I -B bootstrap carries the original monotonic deadline; unoptimized isolated execution is mandatory. Parent source controls have exact membership and full readback, and the one supervisor bootstrap reads exact ff6af before same-PID compile/exec.",
+      "result": "No source/interface defect found in the finite entry and request joins. Actual installed ownership and CLI remain future admission inputs."
+    },
+    {
+      "boundary": "Fresh mounted descriptors",
+      "evidence": "Supervisor readonly_mounts deduplicates only the explicit finite GNU roots and original source directories, rejects hidden nested mounts, creates private mount/network namespaces and binds/remounts each declared path. Every path is reopened after the remount and ST_RDONLY is tested on the newly mounted descriptor; physical identity and mountinfo roles also join. Source cwd is entered through the mounted descriptor and rechecked. The policy library is reopened after the final mount. Inputs.open_executable independently reopens each exact admitted executable through the final read-only path and requires all eleven fields and ST_RDONLY.",
+      "result": "The earlier writable-mount descriptor hazard is not reintroduced. The review covers the declared mounted sources and fixed commands, not a universal filesystem-write sandbox."
+    },
+    {
+      "boundary": "Caps, network and executable FD",
+      "evidence": "All 31 reused functions/four classes equal corrected 3e688, including explicit FD accounting, capability drop, NNP, the fifty-rule seccomp policy, fifteen negative controls and topology checks. The final pre-command descriptor census allows only stdin/stdout/stderr. Each GNU child receives exactly its admitted ELF descriptor through pass_fds; the child hook sets CLOEXEC before ELF exec, preserving descriptor execution through /proc/self/fd without leaking that descriptor into the program. Child CPU, AS, FD, CORE and zero FSIZE limits are set from adequate parent hard limits.",
+      "result": "Source joins support the intended inherited boundary; no actual kernel/control result is claimed."
+    },
+    {
+      "boundary": "Serial action pipes and positive child ownership",
+      "evidence": "run_action records each bounded fixed argv/stdin before launch, uses separate nonblocking stdin/stdout/stderr pipes and prospective per-stream plus aggregate read allowance, requires complete stdin and both independent EOFs, and samples the direct child identity while unreaped. Normal reap follows WNOWAIT and an exact current ppid/pgid/sid/start-tick join. Failure signals only a positively matched unreaped direct child; any uncertain launch or unresolved direct/descendant state prevents qualification. The unchanged outer f9 remains the sole owner of the complete session/group and proves final absence.",
+      "result": "No arbitrary or historical PID is treated as signal authority. All 48 fixed actions and at most five target-bound loader actions must finish normally in the exact family order. Output exactly exhausting a read allowance may fail closed before an EOF probe; no such maximum-size success is promised."
+    },
+    {
+      "boundary": "Independent work and cleanup budgets",
+      "evidence": "Entry has at most five seconds, parent checks an absolute 75-second deadline under its 85-second hard alarm and requires a 90-second original provider job. Its only f9 entry is capped by parent START+60. Supervisor setup is at most ten seconds, action work at most fifty seconds, each direct action at most five seconds, and its fixed final deadline is at most 58 seconds and never later than the parent's remaining work deadline. Cleanup is bounded; exceeding any check makes the result fail. No retry loop exists.",
+      "result": "The contract correctly distinguishes remaining finalization time from additional time. A terminal stream emitted before a later error cannot override a nonzero or unsuccessful original provider result."
+    },
+    {
+      "boundary": "Bounded owned output and full readback",
+      "evidence": "Only fixed exclusive files/directories are created. Discovery checks entry/depth limits incrementally; allocation charges max(logical size, blocks*512) including directories and complete preparation. Encoded writes reserve prospective space before effect, fsync file and directory, read back all bytes with exact metadata, then recheck live floors and allocation. The gzip observation is capped at four MiB raw/compressed, is one complete member, and its raw SHA, CRC and ISIZE are joined. Original command outputs remain reversible base64 with exact lengths/hashes.",
+      "result": "No overwrite, removal, payload transfer or cache mutation is introduced. Failed/partial effects remain explicitly unqualified and are preserved."
+    },
+    {
+      "boundary": "Provisional artifact versus actual success",
+      "evidence": "The policy-ready record precedes GNU entry and is not action acceptance. The supervisor's persisted observation is provisional; only its post-write source/input/resource/group/FD checks can qualify the final stream. Parent requires its one original f9 start/result/log, normal exit zero, no signals/forced cleanup/retention error, group absence, exact request/policy/argv/stdin/output joins and two metadata/name/symlink passes of the actual child ledger. It writes a never-rewritten provisional candidate, repeats final audits and membership/resource checks after full persistence, then emits a bounded final stdout under deadline.",
+      "result": "A source-only peer, a provisional JSON file, READY, or a nominal terminal string alone cannot qualify the action. Original successful nontruncated provider completion remains required."
+    },
+    {
+      "boundary": "Metadata-only GNU scope",
+      "evidence": "The pinned packet contains fifteen GCC metadata/dry-run vectors and thirty-three dependency-only preprocessors. Loader --list calls are bound to each admitted ELF's own PT_INTERP and one of five fixed target roles. Dry-run compiler/assembler/linker stages are parsed, not dispatched. Newly reported header/loader bytes are explicitly post-probe observations; parent revalidates their full metadata without asserting prior byte admission.",
+      "result": "This is a proposed GNU observation prerequisite, not C compilation, linkage, Go execution, journal68 behavior, Native/Swift acceptance or future toolchain input qualification."
+    }
+  ],
+  "reviewedLimits": {
+    "outerSeconds": 90,
+    "parentCheckedSeconds": 75,
+    "parentHardAlarmSeconds": 85,
+    "maximumF9GroupWorkSeconds": 60,
+    "supervisorSetupSeconds": 10,
+    "supervisorWorkSeconds": 50,
+    "supervisorFixedTotalSeconds": 58,
+    "perActionSeconds": 5,
+    "ownedPreparationAndEvidenceBytes": 16777216,
+    "rootLiveBytes": 1073741824,
+    "developmentLiveBytes": 536870912,
+    "initialMemAvailableBytes": 1073741824,
+    "parentSampledRSSBytes": 268435456,
+    "groupSampledRSSBytes": 536870912,
+    "childASBytes": 1073741824,
+    "childCPUSeconds": [
+      4,
+      5
+    ],
+    "childFDSoftHard": [
+      64,
+      128
+    ],
+    "childFSIZEBytes": 0,
+    "actionStdoutBytes": 131072,
+    "actionStderrBytes": 131072,
+    "combinedOriginalActionOutputBytes": 2097152,
+    "observationRawAndGzipBytes": 4194304,
+    "finalWireBytes": 16384,
+    "ownedEntryCount": 128,
+    "ownedDepth": 5
+  },
+  "limitations": [
+    "No actual source installation, parse/import, GNU invocation, kernel negative control, observed output, host capacity or process cleanup is proved by this review.",
+    "RSS checks are sampled, whereas AS/CPU/FD/FSIZE are proposed kernel bounds; no instantaneous RSS proof is inferred.",
+    "The fixed command set and finite read-only mounts are the scoped protection. Post-probe header and loader witnesses are not retroactive build-input authority.",
+    "Current827 journal68 still requires its distinct exact source/input/tool/cache/fixture/runtime composition and actual admission. All68 behavior events remain NOT_RUN.",
+    "Root's independently scoped parent/entry and original-job qualification remain separate from this complementary source peer."
+  ],
+  "execution": {
+    "hostActions": 0,
+    "sourceParsed": false,
+    "sourceImported": false,
+    "sourceInstalled": false,
+    "gnuActions": 0,
+    "goInvocations": 0,
+    "testEvents": 0
+  }
+}

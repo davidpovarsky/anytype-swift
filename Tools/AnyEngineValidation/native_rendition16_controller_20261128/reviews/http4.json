@@ -1,0 +1,193 @@
+{
+  "schema": "N_PREPARED_RENDITION_HTTP_CAPTURED_BINDING_PEER_V1",
+  "status": "SOURCE_REVIEW_CLEAR_NOT_EXECUTED",
+  "repository": "davidpovarsky/anytype-swift",
+  "reviewer": "network_files",
+  "dateUTC": "2026-11-28",
+  "scope": "Independent bounded source review of the prepared-rendition HTTP adapter, four exact routes, strict wire/parser join, existing captured-engine/current-reader machinery and the four proposed HTTP controls. No SDK service/ledger requalification, build, account, HTTP or native operation.",
+  "preservedInitialFindings": {
+    "gitBlob": "5e9baabf23baac3760858db68512d7df08e4d488",
+    "bytes": 5710,
+    "sha256": "45b588660c6e318f2c6ffc666412ca21dc2269261996bccfdc9ae50929873585",
+    "status": "CHANGES_REQUIRED_SOURCE_ONLY",
+    "corrections": [
+      {
+        "id": "R1",
+        "prior": "New paths missed engineBindingRoute and were registered after the process-global tech-space guard.",
+        "current": "All four exact path templates are added to the existing binding predicate; registration is before the legacy tech-space guard; every new handler calls unchanged prepareBoundSpace."
+      },
+      {
+        "id": "R2",
+        "prior": "Prepare's direct ErrMigrationFileContent branch preceded canceled-context mapping.",
+        "current": "Content mapping is inside renditionError after the context error check; Prepare uses that common mapper, preserving live 400 and ambiguity 409 while canceled/deadline context maps through existing sdkOpError to 503."
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "role": "handler2",
+      "gitBlob": "b4c60743d8c8987d91456aba05999d7c789e4cbc",
+      "bytes": 7952,
+      "sha256": "09be6d954b0c596233238f9ab0ea8683d786de647730fbf5491a873b46f2b4b9"
+    },
+    {
+      "role": "wire",
+      "gitBlob": "dccb28626d96ae32a5cbe7b6a636fd6a0c420619",
+      "bytes": 1623,
+      "sha256": "7e36c8699a07554568db03dc5f261ce644469ccc42d1c8d4f3ed4f59f779c360"
+    },
+    {
+      "role": "binding2",
+      "gitBlob": "0add285f6cc29aebda015a8f3f50264e2f1ab544",
+      "bytes": 9536,
+      "sha256": "7ba54c7dc2addb5901dd27cfe2b22b7c7e9a28bd870c5e8dbe85d9f8b746cb04"
+    },
+    {
+      "role": "routes2",
+      "gitBlob": "773a9e32faaa318010e30b37242c3f5407ed8c14",
+      "bytes": 12678,
+      "sha256": "457295694b8aee9454444dd7bc89a38d73b04abeba2a8fa1b7413560811357b2"
+    },
+    {
+      "role": "tests2",
+      "gitBlob": "fc8ff5ba0a4c3274225a9ad4c98668b440239b6c",
+      "bytes": 20792,
+      "sha256": "35bd24c5b6713f2d2f9fab2a31bcf62562edc1e05c014be735b3212a4ce08272"
+    },
+    {
+      "role": "proof2",
+      "gitBlob": "1c2a7ec12d22de25123c9eda5c1179d1745d4680",
+      "bytes": 19972,
+      "sha256": "f325fb498e04ab6e2f97b7f0e757c3c1e3b35f09c29f785306c48d7f94680f66"
+    },
+    {
+      "role": "handler",
+      "gitBlob": "21e88534621ef899c7047a3a513e40b5bfdef41e",
+      "bytes": 7935,
+      "sha256": "10855043089869a00f4857ae2d177f1ad64135ecd680fc755b2f5d67b758284d"
+    },
+    {
+      "role": "binding",
+      "gitBlob": "422f2428e57f9434342f6458435224d79e2bec57",
+      "bytes": 9246,
+      "sha256": "ae881af5bc244d6814e06b18f2c0e5a03d231479641f0ed29adb31f34e2b777c"
+    },
+    {
+      "role": "routes",
+      "gitBlob": "ca4227cebbfb2424766e43c3fbbe82c43a0e3bd7",
+      "bytes": 12678,
+      "sha256": "d9e1d72698b3563d9150fb94082792d293c933b321c7c5377a03223ddd1fa602"
+    },
+    {
+      "role": "routes_before",
+      "gitBlob": "2ccbdb15dcec66326ac644a225a3ecd61314b0ce",
+      "bytes": 12555,
+      "sha256": "339f7e0ac87b1a49cc0ac351661c0071be228cdff3c8d9d07f396150c1948af2"
+    },
+    {
+      "role": "tests_before",
+      "gitBlob": "3dbfe0f038845a9a23553043c767c595fe5138af",
+      "bytes": 13782,
+      "sha256": "1cfd5df574ffac11cd1f2ec8f853c9946179147f78735e7cc870c90da24071bb"
+    },
+    {
+      "role": "strict",
+      "gitBlob": "fc3b048221aedcbc8bcd019a0e4c02f2d7d92210",
+      "bytes": 10682,
+      "sha256": "f6f0c31778978bef54bd2c1945bc2b9c1b73f692db3a149d514a2b8ce57f016d"
+    },
+    {
+      "role": "common",
+      "gitBlob": "7228cdf39d8d2f9110126a7fcd9c3ad8e77171c0",
+      "bytes": 23790,
+      "sha256": "f7313af6f34f425d8bcdf5811d3d89cfd4d5f4759daed0443c5538f0cb837431"
+    },
+    {
+      "role": "gate_test_helpers",
+      "gitBlob": "a1ef226390cb016e9650fa027f5456402e511114",
+      "bytes": 11342,
+      "sha256": "c75c8e751a907c350c67f1d9ebc92ef86ad839f79a7295e25c6f492380a0309d"
+    },
+    {
+      "role": "original_fixture",
+      "gitBlob": "d268b911ca3641817f7ad7d8a8349b9aff9d9722",
+      "bytes": 14099,
+      "sha256": "b8db3ae2cff32d78a3968482f9636a088122fa01b322e755e8d94defe15e288c"
+    },
+    {
+      "role": "inline_fixture",
+      "gitBlob": "41acb202da4bab693bae9ecf2d8a98fa388a0f27",
+      "bytes": 13921,
+      "sha256": "9782d6700f73626fd8bd0821ce8f22016cf0227b9cf771aa98aec58245eb9626"
+    }
+  ],
+  "independentWholeStringProof": {
+    "schema": "N_C_RENDITION_HTTP_WHOLE_LITERAL_INVERSE_V1",
+    "production": [
+      {
+        "role": "handler",
+        "edits": 3,
+        "forward": true,
+        "inverse": true,
+        "sha256": "09be6d954b0c596233238f9ab0ea8683d786de647730fbf5491a873b46f2b4b9"
+      },
+      {
+        "role": "binding",
+        "edits": 1,
+        "forward": true,
+        "inverse": true,
+        "sha256": "7ba54c7dc2addb5901dd27cfe2b22b7c7e9a28bd870c5e8dbe85d9f8b746cb04"
+      },
+      {
+        "role": "routes",
+        "edits": 2,
+        "forward": true,
+        "inverse": true,
+        "sha256": "457295694b8aee9454444dd7bc89a38d73b04abeba2a8fa1b7413560811357b2"
+      }
+    ],
+    "testEdits": 9,
+    "appendBytes": 4996,
+    "wholeTestForwardInverse": true,
+    "metadataMethodExact": true,
+    "testNames": [
+      "TestPreparedRenditionHTTPStrictMetadataBeforeAnyBodyRead",
+      "TestPreparedRenditionHTTPNativeReceiptAndAmbiguity",
+      "TestPreparedRenditionHTTPExpectedBindingRoutesRejectBeforeBody",
+      "TestPreparedRenditionHTTPCancellationPrecedesContentAndAmbiguity"
+    ],
+    "routesCurrentN64WholeInverse": true,
+    "sourceOnly": true,
+    "execution": false
+  },
+  "sourceConclusions": [
+    "Existing expected-account and expected-run validation compares the requested tuple and claims one engine generation under the original gate mutex. The admitted request receives captured account/run response headers and engine-owned cancellation; the new routes do not use mutable d.sdk to resolve their Space.",
+    "prepareBoundSpace rejects the captured engine's TechSpace, resolves through captured eng.sdk and requires the original CurrentReaderAuthority check before provider metadata access. Native Writer, same-plan original, content, signed-current-state and duplicate-tag checks remain the SDK service's responsibility.",
+    "The raw Prepare route is the only added raw-body exemption. The rest of the current N64 routes body is byte-exact after removing the two declared additions. Existing migration strict JSON, duplicate-key checking, exact field recursion, bounded canonical base64/header/spec parsing and body length/content-type checks remain in force.",
+    "The corrected HTTP body never reads the binary stream while parsing metadata. A successful prepared-rendition capability reports its explicit contract, same-plan original and observed unique tag; NetworkVerified remains false and ImageType remains zero.",
+    "Metadata parser validation alone is not authority. Captured generation admission is route middleware; current Reader is checked by prepareBoundSpace; actual mutations and their current Writer/owner/plan/store authority remain delegated to the original native service interfaces."
+  ],
+  "testSourceConclusions": [
+    "All four complete proposed method bodies were read. The original strict-metadata method is text-identical to the preserved two-method draft. The second original draft method retains native receipt/retry/bodyless retry/local content and ambiguity assertions, with explicit binding added to each new endpoint call.",
+    "Exact inlineHTTPFixture 41ac requires the isolated local nodeconf bytes, obtains a real SDK/Space/native inline capability and registers existing teardown. Exact newTestDeps d268 creates newEngine with real SDK/account and a pinned network in deps but leaves run/network publication unfinished. The new test fills only those engine fields, mints one run token, closes/drains the old gate and publishes that same engine.",
+    "Temporarily nil d.sdk is confined to the positive capabilities call and restored with defer; it tests resolution through the captured engine. It does not manufacture a native receipt or claim successful runtime validation.",
+    "The new binding control checks four exact routes against missing, duplicate account, duplicate run, foreign account and stale run, with a counting body and nil process-global SDK. After gate close it separately requires 401. These tests use existing N24 source helper constructors but do not select or credit old N24 methods.",
+    "The new cancellation control covers live/canceled/deadline context for typed content and ambiguity errors, preserving live status/code and requiring canceled/deadline 503 without reading a body."
+  ],
+  "limits": [
+    "All four proposed HTTP methods and the larger proposed 16-method cohort are NOT_RUN. Source review is not compiler, test, native, cloud, nonempty Heart capture or Image Type acceptance.",
+    "The actual native fixture has real SDK/file effects if later run. Its local configuration, process/resource ownership, all selected-event completion and no-skip acceptance require a separately admitted controller.",
+    "The current Reader gate and existing engine lifecycle were reused unchanged. This peer does not requalify their original test cohort or claim atomic cross-device rendition tag uniqueness.",
+    "Original fixture files and existing test helpers were read only for the named constructor/error/cleanup joins. No retained account or private payload was opened.",
+    "The initial draft and its source-only failure findings remain preserved; no current source map or native product was replaced."
+  ],
+  "activity": {
+    "wholeGitBlobReads": true,
+    "heldTextForwardAndInverse": true,
+    "oracleCommands": 0,
+    "compilerInvocations": 0,
+    "testsRun": 0,
+    "nativeRuns": 0,
+    "sourceEdits": 0
+  }
+}

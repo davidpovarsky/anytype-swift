@@ -1,0 +1,48 @@
+{
+  "schema": "pinkha-gnu7-embedded-supervisor-loader-custody-finding-v1",
+  "status": "SOURCE_ONLY_CONCRETE_FINDING_NO_HOST_OR_EXECUTION",
+  "scope": "Decoded SUPERVISOR_LOADER incremental directory walk only; distinct from the previously retained stale source-pin literals.",
+  "parent": {
+    "gitBlob": "46cd9966c3fde74b04ea1aa6927f8ad6d326ffcd",
+    "bytes": 67166,
+    "sha256": "285dace4111a6bfb1469f8618036b7ffab0532254b1d164eca27f7a3ed82f12c"
+  },
+  "loader": {
+    "gitBlob": "acdd8fa3ea02bcdea0437a24aa84ae768ae58bcc",
+    "bytes": 1310,
+    "sha256": "4e545f0ac4dae02966068d148b64de36ff7740e103a651fc903b8532e8bf4477"
+  },
+  "completeLoaderSource": "import hashlib,os,stat,sys,time\np=sys.argv[1]\nassert len(sys.argv)==5 and p==\"/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation7/gnu_boundary_probe.py\"\nassert sys.flags.isolated==1 and sys.flags.optimize==0 and sys.dont_write_bytecode\nd=os.open(\"/\",os.O_PATH|os.O_DIRECTORY|os.O_CLOEXEC)\ntry:\n for x in p.split(\"/\")[1:-1]:\n  n=os.open(x,os.O_PATH|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=d)\n  os.close(d);d=n\n f=os.open(p.rsplit(\"/\",1)[1],os.O_RDONLY|os.O_NOFOLLOW|os.O_NOATIME|os.O_CLOEXEC,dir_fd=d)\n try:\n  s=os.fstat(f)\n  ident=lambda v:(v.st_dev,v.st_ino,v.st_mode,v.st_uid,v.st_gid,v.st_nlink,v.st_size,v.st_blocks,v.st_atime_ns,v.st_mtime_ns,v.st_ctime_ns)\n  assert stat.S_ISREG(s.st_mode) and s.st_uid==s.st_gid==0 and s.st_nlink==1 and stat.S_IMODE(s.st_mode)==0o600 and s.st_size==87914\n  raw=bytearray()\n  while len(raw)<=87914:\n   part=os.read(f,min(65536,87915-len(raw)))\n   if not part:break\n   raw.extend(part)\n  assert len(raw)==87914 and hashlib.sha256(raw).hexdigest()==\"30e98949436f973fd192d969ad676ebeef16cc11a605180eb42edfc2535df9c5\"\n  assert ident(os.fstat(f))==ident(s)==ident(os.stat(p.rsplit(\"/\",1)[1],dir_fd=d,follow_symlinks=False))\n finally:os.close(f)\nfinally:os.close(d)\nsys.argv=sys.argv[1:]\nexec(compile(bytes(raw),p,\"exec\"),{\"__name__\":\"__main__\",\"__file__\":p})\n",
+  "relatedFindings": {
+    "staleLiterals": {
+      "gitBlob": "ccf735a36c88b5b17459f23281851beb32cbe4cc",
+      "bytes": 5395,
+      "sha256": "8ec78ffa1d267b0ad0b192396a11e0e6494f10a7615667d903458d1f68767d0e"
+    },
+    "entry": {
+      "gitBlob": "e352b7a1d249351a0d25ee02ab27b4715f371128",
+      "bytes": 5500,
+      "sha256": "fe0add2c6348db1667d0e92e91572f9bf85bad7e00bc30eeea9c8ebc7a40a4a4"
+    }
+  },
+  "evidence": {
+    "acquisition": "n=os.open(x,os.O_PATH|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=d)",
+    "transition": "os.close(d);d=n",
+    "outerFinally": "finally:os.close(d)",
+    "failurePath": [
+      "The new directory descriptor n is acquired while d still denotes the predecessor.",
+      "If os.close(d) raises before or after releasing the underlying descriptor, d is not reassigned.",
+      "The enclosing finally unconditionally invokes os.close(d) again, retrying an uncertain numeric descriptor.",
+      "The newly acquired n has no owned-finally cleanup on that path. The loader aborts; the process/f9 owner remains responsible for eventual process closure."
+    ]
+  },
+  "limits": [
+    "No assertion that this path occurred in an original runtime.",
+    "No claim that the finally error allows supervisor execution or a qualified successful result.",
+    "No need to broaden resource caps, source identity checks, argv, f9 group policy, original GNU19 accepted scope, or current 34-action selection.",
+    "No edit, parse, fake fault execution, host input, child or GNU action was performed by this finding."
+  ],
+  "minimalProposedCorrection": "Keep both directory descriptors in fixed owned slots until predecessor closure succeeds; mark uncertainty before a close, never retry uncertain numeric descriptors, attempt remaining certain owned cleanup independently, and permit compile/exec only after positive empty custody. Reuse the already reviewed entry custody semantics where exact source composition is possible.",
+  "reviewRelation": "The prior complete blocked checkpoint 2bec698e7a16e66533ae295b4b4568ea07bbd982 remains preserved. This additive finding was identified during the dependent correction review and does not alter any original source or accepted evidence.",
+  "ownership": "C owns any isolated loader source correction after Root assigns scope; N owns independent review and narrowly necessary received-only faults."
+}

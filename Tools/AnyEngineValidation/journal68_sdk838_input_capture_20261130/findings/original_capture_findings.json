@@ -1,0 +1,48 @@
+{
+  "schema": "pinkha-journal838-historical-capture-binding-findings-v1",
+  "status": "SOURCE_FINDINGS_NO_HOST_OBSERVATION",
+  "subjects": {
+    "capture": {
+      "gitBlob": "8bf96e1569fe6f6892007dae17782b9c1f4455ea",
+      "bytes": 966400,
+      "sha256": "7d8521b290ab992d745beb3fb7e83237611917c2ddb2d38321a68075de099e5b"
+    },
+    "adapter": {
+      "gitBlob": "e25ee7a720916a5c6cc17dc53f0895f74380fefb",
+      "bytes": 39718,
+      "sha256": "1aec4733240dd7d7f2e92f721c82d7eb7cfa04b19e73e67c1ecb366d592ecc0b"
+    }
+  },
+  "findings": [
+    {
+      "id": "namespace-owner5-versus-consumer-full11",
+      "producer": "def remember_directory(path, meta):\n    demand(stat.S_ISDIR(int(meta[2])), \"non-directory ancestor\")\n    owner = meta[:5]\n    demand(path in EXPECTED_NAMESPACES and\n           owner == EXPECTED_NAMESPACES[path], \"qualified namespace owner mismatch: \" + path)\n    if path not in NAMESPACES:\n        demand(len(NAMESPACES) < MAX_NAMESPACES, \"namespace identity count bound\")\n        NAMESPACES[path] = owner\n    demand(NAMESPACES[path] == owner, \"ancestor ownership changed: \" + path)\n    if path in ANCHORS:\n        demand(owner == ANCHORS[path], \"fixed source root owner mismatch: \" + path)\n        if path not in ANCHOR_META:\n            ANCHOR_META[path] = meta\n        demand(ANCHOR_META[path] == meta, \"source root full metadata changed: \" + path)\n",
+      "consumer": "    ns=dict(value['namespaces'])\n    require(len(ns)==len(value['namespaces'])==701 and\n            set(ns)=={x[0] for x in packet['namespaces']},'all finite captured namespaces')\n    for path,owner in packet['namespaces']:\n        metadata_shape(ns[path])\n        require(ns[path][:5]==owner,'same retained namespace owner')\n",
+      "conclusion": "The producer stores owner5 rows in NAMESPACES and serializes those rows; the consumer applies metadata_shape(full11) and joins SDK full11. No actual capture is relabelled accepted."
+    },
+    {
+      "id": "unmasked-open-registration",
+      "producer": "def open_owned(path, flags, dir_fd=None, mode=0o777):\n    check()\n    demand(len(OWNED_FDS) < 24, \"owned descriptor bound\")\n    fd = os.open(path, flags, mode, dir_fd=dir_fd)\n    OWNED_FDS.add(fd)\n    return fd\n",
+      "conclusion": "An owned raising alarm may interrupt after the open returns and before set registration; the new descriptor is then absent from cleanup custody."
+    },
+    {
+      "id": "uncertain-close-custody-discard",
+      "producer": "def close_owned(fd):\n    if fd in OWNED_FDS:\n        try:\n            os.close(fd)\n        except BaseException as exc:\n            # Never report positive closure after a close error. Do not retry an\n            # uncertifiable descriptor number that might already be reusable.\n            CLOSE_ERRORS.append(type(exc).__name__ + \": \" + str(exc)[:160])\n            raise\n        finally:\n            OWNED_FDS.discard(fd)\n",
+      "conclusion": "A failed close is retained in CLOSE_ERRORS, so no successful descriptor-closure result is established; nevertheless unconditional discard loses the uncertain descriptor record."
+    },
+    {
+      "id": "output-epoch-before-full-namespace-lifetime",
+      "producer": "def output_preflight():\n    global OUTPUT_ADMITTED\n    parent = output_parent()\n    try:\n        output_absent(parent)\n        before = identity(os.fstat(parent))\n        free = root_output_guard(OUTPUT_RESERVE)\n        OUTPUT_ADMITTED = True\n        return {\"path\":OUTPUT_ROOT,\"parentMetadata11Before\":before,\n                \"parentOwner5\":OUTPUT_PARENT_OWNER,\"initialRootFreeBytes\":free,\n                \"initialRequiredFreeBytes\":ROOT_LIVE_FLOOR + OUTPUT_RESERVE,\n                \"absentBeforeSourcePayload\":True,\"created\":False}\n    finally:\n        close_owned(parent)\n",
+      "persistence": "def persist_capture(result):\n    global OUTPUT_ROOT_OWNER\n    check()\n    raw = canonical(result)\n    demand(len(raw) <= MAX_RAW, \"complete raw result exceeds4MiB\")\n    zipped = gzip.compress(raw, compresslevel=9, mtime=0)\n    demand(len(zipped) <= MAX_GZIP, \"complete gzip exceeds4MiB\")\n    gzip_hash = hashlib.sha256(zipped).hexdigest()\n    raw_hash = hashlib.sha256(raw).hexdigest()\n    reserve = ((len(zipped) + 4095) // 4096) * 4096 + 65536\n    demand(reserve <= OUTPUT_RESERVE, \"bounded staging reservation\")\n    root_output_guard(reserve)\n    parent = output_parent()\n    directory = None\n    writer = None\n    reader = None\n    try:\n        output_absent(parent)\n        os.mkdir(OUTPUT_NAME, 0o700, dir_fd=parent)\n        OUTPUT_CREATED.append(OUTPUT_ROOT)\n        directory = open_owned(OUTPUT_NAME, directory_flags(), parent)\n        os.fchown(directory, 0, 0)\n        os.fchmod(directory, 0o700)\n        root_meta = identity(os.fstat(directory))\n        demand(root_meta[0] == \"2049\" and root_meta[2] == str(stat.S_IFDIR | 0o700)\n               and root_meta[3:5] == [\"0\",\"0\"], \"new capture root mode/device/owner\")\n        OUTPUT_ROOT_OWNER = root_meta[:5]\n        writer = open_owned(OUTPUT_FILE, os.O_WRONLY | os.O_CREAT | os.O_EXCL |\n                            os.O_NOFOLLOW | os.O_NOATIME | os.O_CLOEXEC,\n                            directory, 0o600)\n        OUTPUT_CREATED.append(OUTPUT_ROOT + \"/\" + OUTPUT_FILE)\n        os.fchown(writer, 0, 0)\n        os.fchmod(writer, 0o600)\n        offset = 0\n        while offset < len(zipped):\n            check()\n            remaining = len(zipped) - offset\n            root_output_guard(((remaining + 4095) // 4096) * 4096)\n            written = os.write(writer, zipped[offset:offset + 65536])\n            demand(written > 0, \"short gzip write\")\n            offset += written\n        os.fsync(writer)\n        written_meta = identity(os.fstat(writer))\n        demand(int(written_meta[6]) == len(zipped), \"complete gzip file length\")\n        close_owned(writer)\n        writer = None\n        os.fsync(directory)\n        os.fsync(parent)\n        reader = open_owned(OUTPUT_FILE, os.O_RDONLY | os.O_NOFOLLOW |\n                            os.O_NOATIME | os.O_CLOEXEC, directory)\n        demand(identity(os.fstat(reader)) == written_meta, \"gzip before/open full11\")\n        h = hashlib.sha256()\n        seen = 0\n        while True:\n            check()\n            data = os.read(reader, min(65536, len(zipped) - seen + 1))\n            if not data:\n                break\n            seen += len(data)\n            demand(seen <= len(zipped), \"gzip readback grew\")\n            h.update(data)\n        demand(seen == len(zipped) and h.hexdigest() == gzip_hash,\n               \"whole gzip NOATIME readback\")\n        demand(identity(os.fstat(reader)) == written_meta, \"gzip after-read full11\")\n        close_owned(reader)\n        reader = None\n        root_meta, file_meta, charged = owned_output_state(directory)\n        demand(file_meta == written_meta, \"gzip path/readback full11\")\n        root_output_guard()\n        return {\"path\":OUTPUT_ROOT + \"/\" + OUTPUT_FILE,\"bytes\":len(zipped),\n                \"sha256\":gzip_hash,\"metadata11\":file_meta,\"rawBytes\":len(raw),\n                \"rawSHA256\":raw_hash,\"codec\":\"gzip\",\n                \"directoryMetadata11\":root_meta,\"rootOwner5\":OUTPUT_ROOT_OWNER,\n                \"ownedAllocatedBytes\":charged,\"readbackBytes\":seen,\n                \"fsyncFileDirectoryAndParent\":True,\n                \"wholeNOATIMEReadbackAndMetadataEqual\":True}\n    finally:\n        for fd in (reader, writer, directory, parent):\n            if fd is not None:\n                close_owned(fd)\n",
+      "conclusion": "The old preflight leaves the output root absent, and persist_capture creates it beneath /var/lib after source observation. A new full11 namespace lifetime must begin after the exclusive empty-root creation; retaining old pre-creation /var/lib metadata as unchanged through that write would be false."
+    }
+  ],
+  "requiredSuccessor": {
+    "historicalSDKIdentity10": "Preserve all ten original fields exactly. st_blocks is first observed separately in current11, never inferred as historical.",
+    "payloadReuse": "Only unchanged recorded identities reuse already qualified whole-byte pins. Explicit timestamp-only changes require whole fixed-leaf hash equality under original prospective cumulative cap.",
+    "namespaceEpoch": "Known owner5 rows remain strict. All current11 source namespace baselines start after exclusive output-directory creation and remain exact through final persistence audit.",
+    "custody": "Preallocated masked acquisition/registration; explicit uncertain custody; no uncertain numeric-fd retry; independent certain cleanup; sticky failure and honest bounded reports."
+  },
+  "originalRuntimeStatus": "No new capture, Python parse/import, filesystem read or host action occurred in this finding.",
+  "hostCalls": 0
+}

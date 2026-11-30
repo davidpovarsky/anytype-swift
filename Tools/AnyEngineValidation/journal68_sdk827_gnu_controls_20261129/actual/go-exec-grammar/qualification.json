@@ -1,0 +1,505 @@
+{
+  "schema": "pinkha-root-go-exec-grammar-read-qualification-v1",
+  "status": "WHOLE_TWO_FIXED_SOURCE_READ_QUALIFIED_NO_RUNTIME_ACCEPTANCE",
+  "purpose": "Provide exact current Go1.27.4 work.FindExecCmd and base.StringsFlag definitions for the C journal68 runtime source review. No compile, test, cache scan or target write.",
+  "reader": {
+    "gitBlob": "da23f9778bea9f90bea84781e2224c5b4bde0c16",
+    "bytes": 6182,
+    "sha256": "1c3cbe4ccc95627405bf5273e2b8d65b38c2f95c713b562654ec7e45592c3a91",
+    "donor": {
+      "gitBlob": "494b149b4367fa81a4cac5aca2aab33f4e937690",
+      "bytes": 5967,
+      "sha256": "558140fb2cc70bbb385a318fc7b9a6d995a48165e16aa469079980066e5b63da"
+    },
+    "delta": "One SPECS literal only; all reader code and limits unchanged.",
+    "originalRuntimeRequest": "d39570578df5db7f6d81e6d67458f2b37a799407",
+    "rootOwner": [
+      "2064",
+      "4718596",
+      "17917",
+      "1001",
+      "1002"
+    ]
+  },
+  "provider": {
+    "ok": true,
+    "interpreter": "python3",
+    "cwd": "/mnt/development/projects",
+    "command": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_727866f1f7ae4d018d0bfb40f69f5fc1/read_go_exec_grammar.py"
+    ],
+    "duration": 0.06,
+    "returncode": 0,
+    "cleanup": true,
+    "completeOriginalTextRetained": true
+  },
+  "observation": {
+    "seconds": 0.007424124516546726,
+    "payloadBytesRead": 36899,
+    "children": 0,
+    "targetWrites": 0,
+    "allOwnedDescriptorsClosed": true,
+    "cleanupErrors": [],
+    "rows": [
+      {
+        "ancestorRows": [
+          [
+            "/",
+            [
+              "2049",
+              "2",
+              "16877",
+              "0",
+              "0",
+              "24",
+              "4096",
+              "8",
+              "1795858747598466564",
+              "1795858723017323876",
+              "1795858723017323876"
+            ]
+          ],
+          [
+            "/mnt",
+            [
+              "2049",
+              "1668",
+              "16877",
+              "0",
+              "0",
+              "3",
+              "4096",
+              "8",
+              "1795872359901719370",
+              "1795381952609938289",
+              "1795381952609938289"
+            ]
+          ],
+          [
+            "/mnt/development",
+            [
+              "2064",
+              "2",
+              "17917",
+              "1001",
+              "1002",
+              "20",
+              "4096",
+              "8",
+              "1795884587770614625",
+              "1795776906848091757",
+              "1795776906848091757"
+            ]
+          ],
+          [
+            "/mnt/development/toolchains",
+            [
+              "2064",
+              "4718593",
+              "17917",
+              "1001",
+              "1002",
+              "4",
+              "4096",
+              "8",
+              "1795884590442630158",
+              "1795391244183714286",
+              "1795391244183714286"
+            ]
+          ],
+          [
+            "/mnt/development/toolchains/go1.27.4",
+            [
+              "2064",
+              "4718595",
+              "17917",
+              "1001",
+              "1002",
+              "3",
+              "4096",
+              "8",
+              "1795884590444630170",
+              "1795390904753709904",
+              "1795390909220736411"
+            ]
+          ],
+          [
+            "/mnt/development/toolchains/go1.27.4/go",
+            [
+              "2064",
+              "4718596",
+              "17917",
+              "1001",
+              "1002",
+              "10",
+              "4096",
+              "8",
+              "1795884590445630176",
+              "1793651780000000000",
+              "1795390909220736411"
+            ]
+          ],
+          [
+            "/mnt/development/toolchains/go1.27.4/go/src",
+            [
+              "2064",
+              "4718725",
+              "17917",
+              "1001",
+              "1002",
+              "58",
+              "4096",
+              "8",
+              "1795884590450630205",
+              "1793651780000000000",
+              "1795390909218736399"
+            ]
+          ],
+          [
+            "/mnt/development/toolchains/go1.27.4/go/src/cmd",
+            [
+              "2064",
+              "4718896",
+              "17917",
+              "1001",
+              "1002",
+              "28",
+              "4096",
+              "8",
+              "1795905006827055756",
+              "1793651780000000000",
+              "1795390909218736399"
+            ]
+          ],
+          [
+            "/mnt/development/toolchains/go1.27.4/go/src/cmd/go",
+            [
+              "2064",
+              "4720604",
+              "17917",
+              "1001",
+              "1002",
+              "4",
+              "4096",
+              "8",
+              "1795905007236058107",
+              "1793651780000000000",
+              "1795390909194736256"
+            ]
+          ],
+          [
+            "/mnt/development/toolchains/go1.27.4/go/src/cmd/go/internal",
+            [
+              "2064",
+              "4720614",
+              "17917",
+              "1001",
+              "1002",
+              "47",
+              "4096",
+              "8",
+              "1795905007238058119",
+              "1793651780000000000",
+              "1795390909194736256"
+            ]
+          ],
+          [
+            "/mnt/development/toolchains/go1.27.4/go/src/cmd/go/internal/work",
+            [
+              "2064",
+              "4720965",
+              "17917",
+              "1001",
+              "1002",
+              "2",
+              "4096",
+              "8",
+              "1795905007276058337",
+              "1793651780000000000",
+              "1795390909189736227"
+            ]
+          ]
+        ],
+        "beforeOpenAfterFinalEqual": true,
+        "expectedBytesAndHashEqual": false,
+        "fullMetadata11": [
+          "2064",
+          "4720967",
+          "33188",
+          "1001",
+          "1002",
+          "1",
+          "34654",
+          "72",
+          "1795620308681880157",
+          "1793651780000000000",
+          "1795390905752935794"
+        ],
+        "path": "/mnt/development/toolchains/go1.27.4/go/src/cmd/go/internal/work/build.go",
+        "sourceBytes": 34654,
+        "sourceGitBlob": "969e0029c3e294c4507d83bdbd225fbb317c3355",
+        "sourceSHA256": "42ee70dc662499a36dc527b7590ae4df2e55bdc43c3a6ecea6cf06f3e838a353"
+      },
+      {
+        "ancestorRows": [
+          [
+            "/",
+            [
+              "2049",
+              "2",
+              "16877",
+              "0",
+              "0",
+              "24",
+              "4096",
+              "8",
+              "1795858747598466564",
+              "1795858723017323876",
+              "1795858723017323876"
+            ]
+          ],
+          [
+            "/mnt",
+            [
+              "2049",
+              "1668",
+              "16877",
+              "0",
+              "0",
+              "3",
+              "4096",
+              "8",
+              "1795872359901719370",
+              "1795381952609938289",
+              "1795381952609938289"
+            ]
+          ],
+          [
+            "/mnt/development",
+            [
+              "2064",
+              "2",
+              "17917",
+              "1001",
+              "1002",
+              "20",
+              "4096",
+              "8",
+              "1795884587770614625",
+              "1795776906848091757",
+              "1795776906848091757"
+            ]
+          ],
+          [
+            "/mnt/development/toolchains",
+            [
+              "2064",
+              "4718593",
+              "17917",
+              "1001",
+              "1002",
+              "4",
+              "4096",
+              "8",
+              "1795884590442630158",
+              "1795391244183714286",
+              "1795391244183714286"
+            ]
+          ],
+          [
+            "/mnt/development/toolchains/go1.27.4",
+            [
+              "2064",
+              "4718595",
+              "17917",
+              "1001",
+              "1002",
+              "3",
+              "4096",
+              "8",
+              "1795884590444630170",
+              "1795390904753709904",
+              "1795390909220736411"
+            ]
+          ],
+          [
+            "/mnt/development/toolchains/go1.27.4/go",
+            [
+              "2064",
+              "4718596",
+              "17917",
+              "1001",
+              "1002",
+              "10",
+              "4096",
+              "8",
+              "1795884590445630176",
+              "1793651780000000000",
+              "1795390909220736411"
+            ]
+          ],
+          [
+            "/mnt/development/toolchains/go1.27.4/go/src",
+            [
+              "2064",
+              "4718725",
+              "17917",
+              "1001",
+              "1002",
+              "58",
+              "4096",
+              "8",
+              "1795884590450630205",
+              "1793651780000000000",
+              "1795390909218736399"
+            ]
+          ],
+          [
+            "/mnt/development/toolchains/go1.27.4/go/src/cmd",
+            [
+              "2064",
+              "4718896",
+              "17917",
+              "1001",
+              "1002",
+              "28",
+              "4096",
+              "8",
+              "1795905006827055756",
+              "1793651780000000000",
+              "1795390909218736399"
+            ]
+          ],
+          [
+            "/mnt/development/toolchains/go1.27.4/go/src/cmd/go",
+            [
+              "2064",
+              "4720604",
+              "17917",
+              "1001",
+              "1002",
+              "4",
+              "4096",
+              "8",
+              "1795905007236058107",
+              "1793651780000000000",
+              "1795390909194736256"
+            ]
+          ],
+          [
+            "/mnt/development/toolchains/go1.27.4/go/src/cmd/go/internal",
+            [
+              "2064",
+              "4720614",
+              "17917",
+              "1001",
+              "1002",
+              "47",
+              "4096",
+              "8",
+              "1795905007238058119",
+              "1793651780000000000",
+              "1795390909194736256"
+            ]
+          ],
+          [
+            "/mnt/development/toolchains/go1.27.4/go/src/cmd/go/internal/base",
+            [
+              "2064",
+              "4720625",
+              "17917",
+              "1001",
+              "1002",
+              "2",
+              "4096",
+              "8",
+              "1795905007241058136",
+              "1793651780000000000",
+              "1795390909194736256"
+            ]
+          ]
+        ],
+        "beforeOpenAfterFinalEqual": true,
+        "expectedBytesAndHashEqual": false,
+        "fullMetadata11": [
+          "2064",
+          "4720630",
+          "33188",
+          "1001",
+          "1002",
+          "1",
+          "2245",
+          "8",
+          "1795620308912881493",
+          "1793651780000000000",
+          "1795390905676975783"
+        ],
+        "path": "/mnt/development/toolchains/go1.27.4/go/src/cmd/go/internal/base/flag.go",
+        "sourceBytes": 2245,
+        "sourceGitBlob": "74e1275cfd077f59f19f2bb5e0813d6252dfe28a",
+        "sourceSHA256": "7159cbe30af03d3c689b35f74e9b79d6805339d6bbee67a425620ca73eca7e6d"
+      }
+    ]
+  },
+  "verification": {
+    "gzipCRC_ISIZE_ExactEOF": true,
+    "frameRawBytes": 44485,
+    "frameRawSHA256": "139c581d7a2e68974782f68d2e953334bfa0105726c359a7917747fa69abbdc0",
+    "allWholeSourceSHA256AndGitIdentities": true,
+    "allMetadataElevenDecimalStrings": true,
+    "beforeOpenAfterFinalEqual": true,
+    "noExpectedPayloadHashWasClaimedBeforeFirstObservation": true,
+    "noPriorAcceptedProofReplayed": true
+  },
+  "files": [
+    {
+      "path": "reader.py",
+      "gitBlob": "da23f9778bea9f90bea84781e2224c5b4bde0c16",
+      "bytes": 6182,
+      "sha256": "1c3cbe4ccc95627405bf5273e2b8d65b38c2f95c713b562654ec7e45592c3a91"
+    },
+    {
+      "path": "original-tool.json",
+      "gitBlob": "98745ead54e1ac2be6306f282c88229bc23f4fb8",
+      "bytes": 19556,
+      "sha256": "43dfdbd176306ea8665e60d63f6b7c136cd5f410868a8ad1bda3c0ceeec01fdc"
+    },
+    {
+      "path": "original-stdout.json",
+      "gitBlob": "dd338cea3f081317be14661610f88b6f819cf546",
+      "bytes": 19162,
+      "sha256": "0bda8b04e2bbe09d85c4f149ca0eec93fad940ffd2a4e3a5d478b2b0aa5395dd"
+    },
+    {
+      "path": "decoded-observation.json",
+      "gitBlob": "9af4b49081d859709c51c65a6ad3429154435dcb",
+      "bytes": 44485,
+      "sha256": "139c581d7a2e68974782f68d2e953334bfa0105726c359a7917747fa69abbdc0"
+    },
+    {
+      "path": "goroot/work-build.go",
+      "gitBlob": "969e0029c3e294c4507d83bdbd225fbb317c3355",
+      "bytes": 34654,
+      "sha256": "42ee70dc662499a36dc527b7590ae4df2e55bdc43c3a6ecea6cf06f3e838a353"
+    },
+    {
+      "path": "goroot/base-flag.go",
+      "gitBlob": "74e1275cfd077f59f19f2bb5e0813d6252dfe28a",
+      "bytes": 2245,
+      "sha256": "7159cbe30af03d3c689b35f74e9b79d6805339d6bbee67a425620ca73eca7e6d"
+    }
+  ],
+  "notClaimed": [
+    "Go runtime behavior",
+    "compiler or native acceptance",
+    "original shell execution semantics",
+    "any new cache observation"
+  ],
+  "notes": [
+    "A prior Git recovery request used an invalid incomplete-reader locator and returned404 before source recovery. The authoritative complete reader pin was then recovered from retained failure manifest4ecd44919b6cabed0064c8c0ec65059614715c20; no failed fetch was treated as source.",
+    "A V8 runtime reset lost transient stores at09:34; original Git evidence was recovered without host replay. Original nanosecond fields above are strings from the actual reader."
+  ]
+}

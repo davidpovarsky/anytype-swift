@@ -1,0 +1,129 @@
+{
+  "schema": "pinkha-c-gnu6-current23-diagnostic-scaffold-source-peer-v1",
+  "status": "SOURCE_CLEAR_SCOPED_NOT_RUN",
+  "reviewer": "C /root/migration",
+  "subject": {
+    "gitBlob": "793baafceddedaa628538223de7be700038ea502",
+    "bytes": 19749,
+    "sha256": "280636a993eb747a161dc7d6a1052081d58992c28d9200e0e1392f925997ecfd"
+  },
+  "sourceProof": {
+    "gitBlob": "3633657570d64c2b86a459994087b0bddd24b242",
+    "bytes": 5926,
+    "sha256": "6a2896fdf4766a54ca7aa2e7f1cd5acb209eb2a3e402f7b3431c1c6b27954669"
+  },
+  "scope": "Whole new diagnostic scaffold and exact received expected namespace data; unchanged accepted custody functions are joined mechanically, not claimed as newly executed.",
+  "independentJoin": {
+    "projection": {
+      "gitBlob": "5a68200411054d7d5958525d8e9770e424d15f3e",
+      "bytes": 7505,
+      "sha256": "c659e25f94a3854ac84f2f7543cc1f6d80137ed8926116b38df056f399487334"
+    },
+    "literalEqualsPriorExtraction": true,
+    "paths": 23,
+    "allMetadataStrings": true,
+    "pathAncestorsClosed": true,
+    "maximumDepth": 8,
+    "normalOpenStatOperations": 1236,
+    "normalPeakOwnedFds": 9,
+    "helperSpanTerminalLFs": 2,
+    "helpers": [
+      {
+        "name": "need",
+        "pin": {
+          "gitBlob": "cbd61000674c16be9a4856a712ddbe824a9b2f8e",
+          "bytes": 80,
+          "sha256": "e3cfffa7c6fdc7253a9b8e6a787be4abe2d9944bbb99306c72955582cdc3e2e0"
+        },
+        "same": true
+      },
+      {
+        "name": "close_error",
+        "pin": {
+          "gitBlob": "89b53c1efcd51740e31de75ab18e16f4987b1585",
+          "bytes": 143,
+          "sha256": "5807facd5e9feaba82bfae8fc52e9e5fc01ecb516a8c21442bcbce672af9aa61"
+        },
+        "same": true
+      },
+      {
+        "name": "custody",
+        "pin": {
+          "gitBlob": "1e0bf439532d695a01486301a5739c1ec64757a8",
+          "bytes": 513,
+          "sha256": "1e8769c2c6eddc480e035add8f5741b78e7f244a50f7a24872e490dbb1df9194"
+        },
+        "same": true
+      },
+      {
+        "name": "own_open",
+        "pin": {
+          "gitBlob": "17468c6021588fd92941a9f3d23cb63f7f3056e9",
+          "bytes": 956,
+          "sha256": "b602de9348df92548542833894cdc19da07c31b334711262871265fedc90cf67"
+        },
+        "same": true
+      },
+      {
+        "name": "close",
+        "pin": {
+          "gitBlob": "00cfbc74a143e06b8e9851aba323076c9fe5d3a7",
+          "bytes": 591,
+          "sha256": "c4ecdf3cafd647a089b78224b991b42f76d9d1c154a302645da92047cee298db"
+        },
+        "same": true
+      },
+      {
+        "name": "close_scanner",
+        "pin": {
+          "gitBlob": "36bd6d3697a0632d63dfc39eeae11232b04a9a45",
+          "bytes": 550,
+          "sha256": "d5cc9c7ff0cad441957c944bea1feedb796fa709b3739f905a2d816a17ef541e"
+        },
+        "same": true
+      },
+      {
+        "name": "cleanup",
+        "pin": {
+          "gitBlob": "79d9bdf4c7962510f52443cdf50417c5e01315b1",
+          "bytes": 578,
+          "sha256": "e3e18577e0e6a24b7b1ca9c1c5b51e3e9053f2889753851a4d3a112e98d76b10"
+        },
+        "same": true
+      }
+    ],
+    "currentLimitPin": {
+      "gitBlob": "90f36eeecdb5847a4155ad78767bd69cefb43d14",
+      "bytes": 1208,
+      "sha256": "1fbd81528a98d57983854dc49bcb322a007d3eb5bbf0d1cb1f86feb5e3320c18"
+    },
+    "inverseLimitPin": {
+      "gitBlob": "162df38648335dec3887b3d7859526305bcb3017",
+      "bytes": 1222,
+      "sha256": "827e9f1555b622ae4379aeaa990599c5e85eeae103f0901349c6f700fb1ed152"
+    },
+    "currentLimitMatches": true,
+    "inverseLimitMatches": true
+  },
+  "wholeSourceRead": true,
+  "findings": [],
+  "sourceConclusions": [
+    "PAYLOAD_TEXT is the complete exact 7,505-byte prior 5a682 extraction, including its terminal LF. Its Git blob identity and SHA-256 are recomputed before any traversal. All metadata11 values remain canonical decimal strings; no nanosecond value is round-tripped through JavaScript Number.",
+    "The 23 fixed paths are unique and ancestor-closed. The root and each component are opened with O_PATH|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC. No directory enumeration, readlink, payload/read/pread, xattr, child, network or target-writing call is introduced. The allowed exact physical path graph is provided by the pinned literal, not a filesystem discovery.",
+    "Every traversed component joins before-name, descriptor and repeated no-follow named full11 metadata; the root joins descriptor/name before and after each path. The complete second pass requires each of the 23 current full11 tuples to equal the corresponding first-pass tuple. Historical differences are retained as exact changed indices without editing the original expectation or admitting reuse.",
+    "Normal traversal counts are derived from 6+6*depth open/stat calls per path and two full passes: 1,236, below the prospective 2,048 named-call bound. The deepest fixed path has eight components, so root plus its live chain peaks at nine owned descriptors, below the actual capped NOFILE 32. No source expands the accepted helper's ownership capacity.",
+    "All seven declared complete donor function spans match their exact recorded pins with the proof's two-terminal-LF span convention. The resource helper's only change is the declared lowered AS 64 MiB, CPU soft/hard 2/3 seconds, NOFILE 32, FSIZE 0 and CORE 0 ceiling tuple. Its complete inverse reproduces the original donor helper.",
+    "Own-open/close cleanup retains registered and emergency custody, never retries an uncertain numeric FD, and reports closure only after positive successful closure without closeErrors. Each path's finally cleanup must report allClosed before another path can proceed. A caught discovery/identity/cap/deadline failure retains bounded FAIL output and partial rows honestly.",
+    "The ten-second absolute deadline starts before validation. A nonzero borrowed ITIMER_REAL is refused, not replaced. The installed handler is cancelled/restored during finalization; restoration errors or unresolved custody force failure. The hard outer provider bound remains Root-owned.",
+    "Complete stdout is bounded to 32 KiB; a compact refusal replaces an oversized frame rather than claiming a partial PASS. The final check_time occurs after stdout flush, so the original successful provider exit code remains mandatory even if a provisional success frame was emitted earlier.",
+    "Source status EXACT23_METADATA_OBSERVED_NO_REUSE_GRANT is diagnostic only. runtimeOrReuseAcceptance remains false, originalExpectedMetadataUnmodified true, and causeAttributed false."
+  ],
+  "notEstablished": [
+    "No C execution, parsing, import, host read or current metadata observation was performed.",
+    "No GNU/GCC/Go/test process, repeated original nineteen observations, mutation, permission change or runtime admission is authorized or claimed.",
+    "The diagnostic observes bounded time-separated metadata equality; it is not a lock against later writers and does not prove why any timestamp changed.",
+    "The accepted custody suite and previous observations retain their own exact historical outcome; this peer does not rerun or extend those tests."
+  ],
+  "actualDispatchOwner": "Root",
+  "originalExitZeroRequired": true
+}

@@ -1,0 +1,150 @@
+{
+  "schema": "pinkha-root-gnu-attempt3-original-source-installation-qualified-v1",
+  "status": "QUALIFIED_SOURCE_INSTALLATION_ONLY",
+  "original": {
+    "tool-raw": {
+      "gitBlob": "b0c1a4ba17c92dc571e093bd5a01feb2094e43b5",
+      "bytes": 3939,
+      "sha256": "24a72a09fa7e8e57499794b71fe7c2d83c98b9a17395463811b019db56963c60"
+    },
+    "stdout-raw": {
+      "gitBlob": "bae7cc45cccc58277ffbdfea1255601aa61f29de",
+      "bytes": 3207,
+      "sha256": "9a92c6348cfa901738e665ca57cd7866408547b813deb17d998ac0a251097ddb"
+    }
+  },
+  "checks": {
+    "originalSuccess": true,
+    "exactOutcome": true,
+    "sourcePin": true,
+    "fourExactRows": true,
+    "closedMembership": true,
+    "completeSourceLifetime": true,
+    "actualPreparation": true,
+    "exactLogicalSum": true,
+    "sourceOnly": true,
+    "resourceGates": true
+  },
+  "sourcePeer": {
+    "gitBlob": "4d4b5fe592c295a8ff4a9f1ca292849e7b6fe525",
+    "bytes": 6601,
+    "sha256": "90ad05b229072c1ab9c13a32a0ffcd186e5dd6b1455c14c549992cbaa906560e"
+  },
+  "originalDurationSeconds": 0.15,
+  "originalExitCode": 0,
+  "logicalControlBytes": 328915,
+  "allocatedControlBytes": 344064,
+  "actualPreparationOwner": [
+    2049,
+    2904583,
+    16832,
+    0,
+    0
+  ],
+  "actualPreparationIdentity": [
+    2049,
+    2904583,
+    16832,
+    0,
+    0,
+    2,
+    4096,
+    8,
+    "1795952660482460692",
+    "1795952660499460793",
+    "1795952660499460793"
+  ],
+  "actualFiles": [
+    {
+      "bytes": 53465,
+      "gitBlob": "1dde006ed985e8527ac42e1b6d2edec2f6f823ca",
+      "identity": [
+        2049,
+        2904953,
+        33152,
+        0,
+        0,
+        1,
+        53465,
+        112,
+        "1795952660487460722",
+        "1795952660488460728",
+        "1795952660488460728"
+      ],
+      "path": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation3/gnu_seam.py",
+      "sha256": "e801b954bcd9a5d2838163717d573782e3a4cf50608a684ecfa02212aad655b9"
+    },
+    {
+      "bytes": 83570,
+      "gitBlob": "fac21fafad2f2b6c27896bfb36d379563e3bbf49",
+      "identity": [
+        2049,
+        2904954,
+        33152,
+        0,
+        0,
+        1,
+        83570,
+        168,
+        "1795952660491460746",
+        "1795952660492133750",
+        "1795952660492133750"
+      ],
+      "path": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation3/gnu_boundary_probe.py",
+      "sha256": "b87800b4eed34025e05ddc74bf6ee86396052e0ddc1f3cb7c1e1307d7e76145c"
+    },
+    {
+      "bytes": 38954,
+      "gitBlob": "11cc37d78b152405679679292c117179e6e84b36",
+      "identity": [
+        2049,
+        2904955,
+        33152,
+        0,
+        0,
+        1,
+        38954,
+        80,
+        "1795952660495460770",
+        "1795952660495952012",
+        "1795952660495952012"
+      ],
+      "path": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation3/gnu_inputs.py",
+      "sha256": "a488d010edc4a3c17abb0a9ea0b94deb8401f5617bc3413304d1f9355305c70a"
+    },
+    {
+      "bytes": 152926,
+      "gitBlob": "3ae427536cdb2de7d72bde27047cfb2973c958e3",
+      "identity": [
+        2049,
+        2904956,
+        33152,
+        0,
+        0,
+        1,
+        152926,
+        304,
+        "1795952660499460793",
+        "1795952660500460799",
+        "1795952660500460799"
+      ],
+      "path": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation3/gnu-packet.json",
+      "sha256": "263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1"
+    }
+  ],
+  "resourceBefore": {
+    "MemAvailableBytes": 3704799232,
+    "developmentFreeBytes": 775462912,
+    "ownedAllocationBytes": 0,
+    "remainingReservationBytes": 0,
+    "rootFreeBytes": 1410314240
+  },
+  "resourceAfter": {
+    "MemAvailableBytes": 3704012800,
+    "developmentFreeBytes": 775462912,
+    "ownedAllocationBytes": 344064,
+    "remainingReservationBytes": 0,
+    "rootFreeBytes": 1409966080
+  },
+  "scope": "Three Python compile-only/one JSON parse. Zero GNU, Go or test invocations. Runtime is a separate original job."
+}

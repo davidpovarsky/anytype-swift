@@ -1,0 +1,86 @@
+{
+  "schema": "pinkha-c-gnu-attempt3-core-addressed-strings-unadmitted-ledger-inverse-v1",
+  "status": "CORE_SOURCE_CHECKPOINT_NOT_EXECUTED_NOT_GNU_ACCEPTANCE",
+  "from": {
+    "gitBlob": "3bc111154f7dd679409d54c0b8c74684df1e6ac8",
+    "bytes": 35452,
+    "sha256": "e2adad447dd2dd2f0ed65a0e5e191e02af6a9c9ac3703f487e396659f899b7d3"
+  },
+  "to": {
+    "gitBlob": "11cc37d78b152405679679292c117179e6e84b36",
+    "bytes": 38954,
+    "sha256": "a488d010edc4a3c17abb0a9ea0b94deb8401f5617bc3413304d1f9355305c70a"
+  },
+  "edits": [
+    {
+      "before": "    needed, strings = [], {}\n",
+      "after": "    needed, strings, string_table = [], {}, None\n"
+    },
+    {
+      "before": "        if needed or any(tag in tags for tag in (14, 15, 29)):\n            require(5 in tags and 10 in tags and 0 < tags[10] <= LIMITS[\"elfStringTableBytes\"],\n                    \"finite complete dynamic string table\")\n            candidates = [row[2] + tags[5] - row[3] for row in loads\n                          if row[3] <= tags[5] and tags[5] - row[3] <= row[5]\n                          and tags[10] <= row[5] - (tags[5] - row[3])]\n            require(len(candidates) == 1, \"unambiguous file-backed string table\")\n            raw_strings = pread_exact(fd, tags[10], candidates[0], size, tick, charge, reserve)\n            def string_at(offset):\n                require(offset < len(raw_strings), \"dynamic string offset\")\n                end = raw_strings.find(b\"\\x00\", offset, min(len(raw_strings), offset + 4097))\n                require(end >= offset, \"terminated bounded dynamic string\")\n                return raw_strings[offset:end].decode(\"utf-8\", \"strict\")\n            needed = [string_at(offset) for offset in needed]\n            for tag, label in ((14, \"soname\"), (15, \"rpath\"), (29, \"runpath\")):\n                if tag in tags:\n                    strings[label] = string_at(tags[tag])\n",
+      "after": "        if needed or any(tag in tags for tag in (14, 15, 29)):\n            require(5 in tags and 10 in tags and 0 < tags[10] <= size,\n                    \"complete positive dynamic string selectors within the whole ELF\")\n            candidates = [row[2] + tags[5] - row[3] for row in loads\n                          if row[3] <= tags[5] and tags[5] - row[3] <= row[5]\n                          and tags[10] <= row[5] - (tags[5] - row[3])]\n            require(len(candidates) == 1, \"unambiguous complete file-backed string table\")\n            string_table = {\"fileOffset\": candidates[0], \"declaredBytes\": tags[10],\n                            \"addressedRangeBytes\": 0, \"addressedRanges\": 0}\n            # The full declared extent is validated above. Only explicitly\n            # referenced strings are read; unreferenced symbol names are opaque.\n            # The original 1 MiB allowance limits all actual string range reads,\n            # not the size of a wholly file-backed table that is never copied.\n            def string_at(offset):\n                require(type(offset) is int and 0 <= offset < tags[10],\n                        \"dynamic string offset within the complete declared table\")\n                count = min(4097, tags[10] - offset)\n                require(string_table[\"addressedRangeBytes\"] + count <= LIMITS[\"elfStringTableBytes\"],\n                        \"aggregate addressed dynamic-string allowance before any read\")\n                raw_string = pread_exact(fd, count, candidates[0] + offset, size,\n                                         tick, charge, reserve)\n                string_table[\"addressedRangeBytes\"] += len(raw_string)\n                string_table[\"addressedRanges\"] += 1\n                end = raw_string.find(b\"\\x00\")\n                require(end >= 0, \"terminated dynamic string within4097 original bytes\")\n                return raw_string[:end].decode(\"utf-8\", \"strict\")\n            needed = [string_at(offset) for offset in needed]\n            for tag, label in ((14, \"soname\"), (15, \"rpath\"), (29, \"runpath\")):\n                if tag in tags:\n                    strings[label] = string_at(tags[tag])\n"
+    },
+    {
+      "before": "            \"neededNames\": needed, \"declaredDynamicStrings\": strings,\n",
+      "after": "            \"neededNames\": needed, \"declaredDynamicStrings\": strings,\n            \"dynamicStringTable\": string_table,\n"
+    },
+    {
+      "before": "        self.aliases = {}\n",
+      "after": "        self.aliases = {}\n        self.unadmitted_leaves = {}\n"
+    },
+    {
+      "before": "    def resolve_open(self, requested, leaf_flags, directory=False):\n",
+      "after": "    def note_unadmitted_leaf(self, path, s):\n        \"\"\"Physical metadata observation alone grants no byte or executable admission.\"\"\"\n        require(stat.S_ISREG(s.st_mode), \"observed leaf is an ordinary file\")\n        value = full11(s)\n        if path in self.files:\n            require(self.files[path][\"metadata11\"] == value,\n                    \"already admitted leaf still has the complete recorded identity\")\n            return\n        old = self.unadmitted_leaves.get(path)\n        require(old is None or old == value, \"observed unadmitted leaf full11 unchanged\")\n        require(old is not None or len(self.unadmitted_leaves) < LIMITS[\"logicalPaths\"],\n                \"bounded physically observed unadmitted leaf identities\")\n        self.unadmitted_leaves[path] = value\n\n    def resolve_open(self, requested, leaf_flags, directory=False):\n"
+    },
+    {
+      "before": "                    self.aliases[requested] = work\n",
+      "after": "                    if not directory:\n                        self.note_unadmitted_leaf(work, os.fstat(result))\n                    self.aliases[requested] = work\n"
+    },
+    {
+      "before": "            self._register_role(physical, role, total)\n            return json.loads(canonical(record))\n",
+      "after": "            self._register_role(physical, role, total)\n            # Commit admission only after whole bytes, ELF/role and all current\n            # descriptor/name identities have joined. A failed admission leaves\n            # its metadata-only observation in the separate unadmitted ledger.\n            self.unadmitted_leaves.pop(physical, None)\n            return json.loads(canonical(record))\n"
+    },
+    {
+      "before": "    def audit(self):\n        self.tick()\n        before_files, before_namespaces, before_links = len(self.files), len(self.namespaces), len(self.symlinks)\n        for path, record in list(self.files.items()):\n            fd, physical = self.resolve_open(path, os.O_PATH)\n            try:\n                require(physical == path and full11(os.fstat(fd)) == record[\"metadata11\"],\n                        \"every admitted file final exact full11\")\n            finally:\n                os.close(fd)\n        for requested, expected in list(self.aliases.items()):\n            directory = expected in self.namespaces and expected not in self.files\n            fd, physical = self.resolve_open(requested, os.O_PATH, directory=directory)\n            try:\n                wanted = self.namespaces[expected] if directory else self.files[expected][\"metadata11\"]\n                require(physical == expected and full11(os.fstat(fd)) == wanted,\n                        \"all logical alias/current physical bindings unchanged\")\n            finally:\n                os.close(fd)\n        # Also audit namespaces and links from an explicitly attempted optional\n        # path that was absent; do not pretend only successful files cover them.\n        for path in list(self.namespaces):\n            fd = self._recorded_directory(path)\n            try:\n                require(full11(os.fstat(fd)) == self.namespaces[path], \"every recorded namespace final full11\")\n            finally:\n                os.close(fd)\n        for path, record in list(self.symlinks.items()):\n            parent = posixpath.dirname(path)\n            name = posixpath.basename(path)\n            fd = self._recorded_directory(parent)\n            try:\n                before = os.stat(name, dir_fd=fd, follow_symlinks=False)\n                require(stat.S_ISLNK(before.st_mode) and full11(before) == record[\"metadata11\"],\n                        \"every explicit link final exact identity\")\n                target = os.readlink(name, dir_fd=fd)\n                require(base64.b64encode(os.fsencode(target)).decode(\"ascii\") == record[\"targetBase64\"]\n                        and full11(os.stat(name, dir_fd=fd, follow_symlinks=False)) == record[\"metadata11\"],\n                        \"every explicit link final raw target/full11\")\n            finally:\n                os.close(fd)\n        require((len(self.files), len(self.namespaces), len(self.symlinks)) ==\n                (before_files, before_namespaces, before_links), \"final audit discovers no new input\")\n        return {\"files\": before_files, \"namespaces\": before_namespaces, \"symlinks\": before_links,\n                \"allCurrentNamesAndFull11Equal\": True, \"payloadBytesReplayed\": 0}\n\n",
+      "after": "    def audit(self):\n        self.tick()\n        before_files, before_namespaces, before_links = len(self.files), len(self.namespaces), len(self.symlinks)\n        before_unadmitted = len(self.unadmitted_leaves)\n        for path, record in list(self.files.items()):\n            fd, physical = self.resolve_open(path, os.O_PATH)\n            try:\n                require(physical == path and full11(os.fstat(fd)) == record[\"metadata11\"],\n                        \"every admitted file final exact full11\")\n            finally:\n                os.close(fd)\n        for path, wanted in list(self.unadmitted_leaves.items()):\n            require(path not in self.files and path not in self.namespaces,\n                    \"unadmitted leaf has no file/namespace admission\")\n            fd, physical = self.resolve_open(path, os.O_PATH)\n            try:\n                require(physical == path and full11(os.fstat(fd)) == wanted,\n                        \"every observed unadmitted leaf final exact full11\")\n            finally:\n                os.close(fd)\n        for requested, expected in list(self.aliases.items()):\n            directory = expected in self.namespaces and expected not in self.files\n            if directory:\n                wanted = self.namespaces[expected]\n            elif expected in self.files:\n                wanted = self.files[expected][\"metadata11\"]\n            else:\n                require(expected in self.unadmitted_leaves,\n                        \"every observed alias has an explicit physical metadata owner\")\n                wanted = self.unadmitted_leaves[expected]\n            fd, physical = self.resolve_open(requested, os.O_PATH, directory=directory)\n            try:\n                require(physical == expected and full11(os.fstat(fd)) == wanted,\n                        \"all logical alias/current physical bindings unchanged\")\n            finally:\n                os.close(fd)\n        # Also audit namespaces and links from an explicitly attempted optional\n        # path that was absent; do not pretend only successful files cover them.\n        for path in list(self.namespaces):\n            fd = self._recorded_directory(path)\n            try:\n                require(full11(os.fstat(fd)) == self.namespaces[path], \"every recorded namespace final full11\")\n            finally:\n                os.close(fd)\n        for path, record in list(self.symlinks.items()):\n            parent = posixpath.dirname(path)\n            name = posixpath.basename(path)\n            fd = self._recorded_directory(parent)\n            try:\n                before = os.stat(name, dir_fd=fd, follow_symlinks=False)\n                require(stat.S_ISLNK(before.st_mode) and full11(before) == record[\"metadata11\"],\n                        \"every explicit link final exact identity\")\n                target = os.readlink(name, dir_fd=fd)\n                require(base64.b64encode(os.fsencode(target)).decode(\"ascii\") == record[\"targetBase64\"]\n                        and full11(os.stat(name, dir_fd=fd, follow_symlinks=False)) == record[\"metadata11\"],\n                        \"every explicit link final raw target/full11\")\n            finally:\n                os.close(fd)\n        require((len(self.files), len(self.namespaces), len(self.symlinks), len(self.unadmitted_leaves)) ==\n                (before_files, before_namespaces, before_links, before_unadmitted),\n                \"final audit discovers no new file, namespace, link or unadmitted leaf\")\n        return {\"files\": before_files, \"namespaces\": before_namespaces, \"symlinks\": before_links,\n                \"unadmittedLeaves\": before_unadmitted,\n                \"allCurrentNamesAndFull11Equal\": True, \"payloadBytesReplayed\": 0}\n\n"
+    },
+    {
+      "before": "\"schema\": \"pinkha-journal68-gnu-finite-public-inputs-v1\",",
+      "after": "\"schema\": \"pinkha-journal68-gnu-finite-public-inputs-v2\","
+    },
+    {
+      "before": "            \"files\": [self.files[path] for path in sorted(self.files)],\n",
+      "after": "            \"files\": [self.files[path] for path in sorted(self.files)],\n            \"unadmittedLeaves\": [{\"path\": path, \"metadata11\": self.unadmitted_leaves[path],\n                                  \"wholeByteAdmission\": False, \"executableAdmission\": False}\n                                 for path in sorted(self.unadmitted_leaves)],\n"
+    }
+  ],
+  "ruleCount": 10,
+  "forwardWholeEqual": true,
+  "reverseWholeEqual": true,
+  "actualDiagnostic": {
+    "gitBlob": "c8167bc5ee86ceef8d3c2f78b19191e0a5d9941e",
+    "bytes": 3065,
+    "sha256": "ec8289df238b287e007d7d50d98741b43fe2bd445f9378e94040041d4a21f750"
+  },
+  "secondaryFinding": {
+    "gitBlob": "d93dc4d668a81001f6c608d2784c39704ed9af7e",
+    "bytes": 4873,
+    "sha256": "4381ac191607be8e238b698c7e1764d4e3bb8fd48ccb07345736df011103fb5c"
+  },
+  "actualPartial": {
+    "gitBlob": "79c825bf6e1650b3d3d82e808f7b6331e06c3717",
+    "bytes": 48941,
+    "sha256": "ed77b816aea6e97720147f3f1b5c0f667782d54395a019ee03fbee0a66946012"
+  },
+  "bounds": {
+    "numericLimitsUnchanged": true,
+    "maximumReferencedStrings": 131,
+    "maximumBytesPerStringIncludingNul": 4097,
+    "maximumAddressedStringBytesFromCount": 536707,
+    "retainedStringReadAllowance": 1048576,
+    "completeDeclaredExtentMustBeFileBacked": true,
+    "actualWholeFileHashAndFull11StillRequired": true,
+    "unreferencedStringsOpaque": true,
+    "unadmittedLeavesNeverExecutable": true
+  },
+  "scope": "Only source correction. No actual string bytes, executable admission, loader action or new original GNU job."
+}

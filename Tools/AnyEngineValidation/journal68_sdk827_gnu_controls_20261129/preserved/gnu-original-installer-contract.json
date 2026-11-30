@@ -1,0 +1,187 @@
+{
+  "schema": "pinkha-journal68-gnu-four-control-installer-contract-v1",
+  "status": "SOURCE_ONLY_NOT_INSTALLED_NOT_GNU_ADMISSION",
+  "repository": "davidpovarsky/anytype-swift",
+  "source": {
+    "gitBlob": "810bc3c5aef7e919a11212e1f817243ea0298dd6",
+    "bytes": 449380,
+    "sha256": "3b901f103bb56443da8110f2cb4f817e6a7b68d76c506628d64092fde45b552d"
+  },
+  "payload": {
+    "gitBlob": "69c5b7c4128b2aafb3ff940e1d832c4d69599f59",
+    "bytes": 433035,
+    "sha256": "20fb9896ea9195f63ce618f2d0eb8d1bfdfbc042cc350b631f5fedee1802f780"
+  },
+  "donor": {
+    "gitBlob": "e98e36ec1327b08882a0c272639a0723a44e441c",
+    "bytes": 3159477,
+    "sha256": "0f9053129ce721b2ad289a3b079095dfc421df2a1857f9468726259e3fe78101"
+  },
+  "sourceDefinition": {
+    "basename": "install_journal68_gnu_controls.py",
+    "controlBytes": 324129,
+    "controlCount": 4,
+    "controlNames": [
+      {
+        "name": "gnu_seam.py",
+        "bytes": 53364,
+        "sha256": "47c79ca6962241a0cf7c88341cce27e2d2f62533b726ff72edf44bb3cec23b29",
+        "gitBlob": "0159df59e62b73bab92a6129b924887ae5dd8335",
+        "mode": 384
+      },
+      {
+        "name": "gnu_boundary_probe.py",
+        "bytes": 83067,
+        "sha256": "3c5f21ea8f6a633b4af1f69b7f942040a6a4b6604e37e86e2465911f1b0ac1d2",
+        "gitBlob": "ff6af15410c20db2eb218c423b2743a413f356c1",
+        "mode": 384
+      },
+      {
+        "name": "gnu_inputs.py",
+        "bytes": 34772,
+        "sha256": "14825ad338802500a19c477b387f3fa3886e62a5565912e60c51a38e5b2f857e",
+        "gitBlob": "5abcdf7471f3e4730ff3655c40985f7a0a05e61e",
+        "mode": 384
+      },
+      {
+        "name": "gnu-packet.json",
+        "bytes": 152926,
+        "sha256": "263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1",
+        "gitBlob": "3ae427536cdb2de7d72bde27047cfb2973c958e3",
+        "mode": 384
+      }
+    ],
+    "pythonSyntaxOnly": [
+      "gnu_seam.py",
+      "gnu_boundary_probe.py",
+      "gnu_inputs.py"
+    ],
+    "jsonOnly": [
+      "gnu-packet.json"
+    ],
+    "sourceImported": false,
+    "sourceExecuted": false,
+    "noPythonModuleInstallation": true
+  },
+  "invocation": {
+    "sentinelOuterTimeoutSeconds": 30,
+    "argv": [
+      "--source-bytes",
+      "449380",
+      "--source-sha256",
+      "3b901f103bb56443da8110f2cb4f817e6a7b68d76c506628d64092fde45b552d",
+      "--source-git-blob",
+      "810bc3c5aef7e919a11212e1f817243ea0298dd6"
+    ],
+    "mustPreserveOriginalJob": true,
+    "expectedOriginalJob": "succeeded with returncode0, nontruncated complete stdout and no provider error",
+    "successSchema": "pinkha-journal68-gnu-four-control-installation-v1",
+    "successStatus": "PASS_EXCLUSIVE_FOUR_GNU_CONTROLS_SYNTAX_ONLY"
+  },
+  "physical": {
+    "host": "torah-social",
+    "platform": "linux/aarch64",
+    "uid": 0,
+    "gid": 0,
+    "parent": "/var/lib",
+    "parentFirst5": [
+      2049,
+      83657,
+      16877,
+      0,
+      0
+    ],
+    "preparation": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-preparation1",
+    "runtimeOutputMustRemainAbsent": "/var/lib/pinkha-c-journal68-gnu-seam-20261129-attempt1",
+    "rootAndAncestors": "Each fixed original /, /var and /var/lib first5 is joined through NOFOLLOW physical descriptors; no unrelated listing.",
+    "freshOwner": "Derived only from exclusive mkdir and fd/path metadata. Inode and complete owner are not invented in source.",
+    "modes": {
+      "root": "0700",
+      "files": "0600",
+      "uid": 0,
+      "gid": 0
+    },
+    "sameFilesystemDevice": 2049,
+    "names": "Exactly four, checked incrementally before each append; PREP must be absent before admission and again immediately before mkdir.",
+    "mutations": "Only the fresh PREP and four exact files; exclusive O_EXCL writes, explicit mode/owner, source and directory fsync. No overwrite or deletion.",
+    "temporaryOrCacheWrites": false
+  },
+  "limits": {
+    "workSeconds": 18,
+    "totalSeconds": 20,
+    "outerSeconds": 30,
+    "cpuSoftSeconds": 15,
+    "cpuHardSeconds": 18,
+    "addressSpaceBytes": 268435456,
+    "descriptorHardLimit": 64,
+    "trackedLiveDescriptors": 48,
+    "perFileFSIZEBytes": 262144,
+    "maximumSourceBytes": 1048576,
+    "maximumPayloadJSONBytes": 1048576,
+    "maximumIndividualControlBytes": 262144,
+    "maximumOwnedAllocationBytes": 1048576,
+    "directoryReservationBytes": 65536,
+    "parentReservationBytes": 65536,
+    "maximumStdoutBytes": 32768,
+    "rootInitialFreeBytes": 1090519040,
+    "rootLiveFreeBytes": 1073741824,
+    "developmentLiveFreeBytes": 536870912,
+    "initialAndLiveMemAvailableBytes": 1073741824
+  },
+  "resourceMeaning": "Uses the distinct GNU proposal's original ROOT admission/live, DEV live and initial memory values, with a separate finite one-MiB source-installation cap. The GNU run still needs fresh original90s admission; this source installation neither grants that run nor changes journal/causal/native gates.",
+  "bytesAndMetadata": {
+    "embeddedMemberChecks": [
+      "exact order/names/mode/closed keys",
+      "base64 validate",
+      "complete bytes",
+      "SHA256",
+      "Git blob SHA1"
+    ],
+    "selfChecks": "Mandatory independently supplied source tuple plus self NOATIME whole read and final eleven-field metadata; the external original job joins the frozen source.",
+    "beforeEffects": "All embedded bytes and three compile-only Python bodies plus JSON object parse close before any target write.",
+    "readback": "Every completed control is whole-read NOATIME and checked against bytes/SHA/Git and all eleven raw integer metadata fields, then checked again after every write is complete.",
+    "full11Fields": [
+      "dev",
+      "ino",
+      "mode",
+      "uid",
+      "gid",
+      "nlink",
+      "size",
+      "blocks",
+      "atime_ns",
+      "mtime_ns",
+      "ctime_ns"
+    ],
+    "preserveRawIntegers": "Retain original raw stdout before JSON handling; do not reserialize nanoseconds through unsafe JavaScript numeric conversions."
+  },
+  "ownerHandoff": {
+    "source": "Only the actual successful installation.preparationOwner array.",
+    "conversion": "The five small first5 values are converted to decimal strings, serialized as exact JSON list and base64 encoded. This is passed to the already-frozen533d same-PID entry; no new owner or source pin is discovered from arbitrary files.",
+    "entry": {
+      "gitBlob": "533d80c7ffc1a3f24185514733a43e81b6f04dc6",
+      "bytes": 4606,
+      "sha256": "f86165a25c7e521fe4742a53a29b3fe24fbd5132ae901e337f74a8a13dcc1f21"
+    },
+    "entryArguments": [
+      "--preparation-owner-base64",
+      "<base64 of actual five decimal-string fields>",
+      "--controller-bytes",
+      "53364",
+      "--controller-sha256",
+      "47c79ca6962241a0cf7c88341cce27e2d2f62533b726ff72edf44bb3cec23b29"
+    ]
+  },
+  "finalQualification": "Original successful job plus the exact complete final installation stdout, four full pins and fresh owner are required. Source-only records, parsed bytes, or a provisional file alone supply no GNU/compiler/test acceptance. Root owns review/dispatch and exact actual stdout retention.",
+  "failure": "Bounded original FAIL, phase, created paths and completed-file records retained. Partial artifacts are preserved. No automatic retry, removal, overwrite or inferred completed file after an error. Any nonzero original exit or truncation remains unqualified.",
+  "runtimeScope": {
+    "hostActionByAuthor": false,
+    "pythonParsedByAuthor": false,
+    "gnuInvocations": 0,
+    "goInvocations": 0,
+    "testEvents": 0,
+    "mounts": 0,
+    "children": 0,
+    "release": false
+  }
+}

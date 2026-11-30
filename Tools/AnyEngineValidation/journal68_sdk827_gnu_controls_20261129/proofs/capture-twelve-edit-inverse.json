@@ -1,0 +1,503 @@
+{
+  "schema": "pinkha-journal68-sdk827-capture-exact-source-and-packet-proof-v1",
+  "status": "SOURCE_COMPLETE_UNPARSED_UNRUN",
+  "originalDonor": {
+    "gitBlob": "682c255a03271e654a0128f52426984fee6d3f11",
+    "bytes": 483867,
+    "sha256": "8028f699d858453f2d1648ca88aec79f15307644ea4eadfa02f5ec87ff37529b"
+  },
+  "currentSource": {
+    "gitBlob": "8bf96e1569fe6f6892007dae17782b9c1f4455ea",
+    "bytes": 966400,
+    "sha256": "7d8521b290ab992d745beb3fb7e83237611917c2ddb2d38321a68075de099e5b"
+  },
+  "originalPacket": {
+    "gitBlob": "740c608a7cf91b8ace292819ba32af85424743a7",
+    "bytes": 451904,
+    "sha256": "8e477668b17dd3f2e517265893956966d43bf24b2cf7d794b7902403e3a4796c"
+  },
+  "currentPacket": {
+    "gitBlob": "dd7cd0aa89ecf56719802f9b9244e66e80e5279b",
+    "bytes": 927162,
+    "sha256": "8569554a1907090332a613bc132d6bdb5c2c689f27bd8148a8e2f7b8ed10e641"
+  },
+  "reconstruction": "Apply all12 literal rules in order with the exact declared occurrence count. ArtifactLiteral means substitute the exact whole UTF-8 blob including terminal LF. Reverse order with before/after swapped restores the whole original682c body. No parser or project source execution was used.",
+  "literalRules": [
+    {
+      "label": "exact embedded current packet bytes",
+      "count": 1,
+      "kind": "artifactLiteral",
+      "before": {
+        "gitBlob": "740c608a7cf91b8ace292819ba32af85424743a7",
+        "bytes": 451904,
+        "sha256": "8e477668b17dd3f2e517265893956966d43bf24b2cf7d794b7902403e3a4796c"
+      },
+      "after": {
+        "gitBlob": "dd7cd0aa89ecf56719802f9b9244e66e80e5279b",
+        "bytes": 927162,
+        "sha256": "8569554a1907090332a613bc132d6bdb5c2c689f27bd8148a8e2f7b8ed10e641"
+      }
+    },
+    {
+      "label": "exact packet bytes",
+      "before": "PACKET_BYTES = 451904",
+      "after": "PACKET_BYTES = 927162",
+      "count": 1,
+      "kind": "inlineLiteral"
+    },
+    {
+      "label": "exact packet SHA256",
+      "before": "PACKET_SHA256 = \"8e477668b17dd3f2e517265893956966d43bf24b2cf7d794b7902403e3a4796c\"",
+      "after": "PACKET_SHA256 = \"8569554a1907090332a613bc132d6bdb5c2c689f27bd8148a8e2f7b8ed10e641\"",
+      "count": 1,
+      "kind": "inlineLiteral"
+    },
+    {
+      "label": "fresh distinct current827 evidence namespace",
+      "before": "pinkha-c-journal68-input-delta-20261129-capture1",
+      "after": "pinkha-c-journal68-sdk827-inputs-20261129-capture1",
+      "count": 2,
+      "kind": "inlineLiteral"
+    },
+    {
+      "label": "fixed current source globals",
+      "before": "ANCHORS = {}\nBYTES_READ",
+      "after": "ANCHORS = {}\nEXPECTED_NAMESPACES = {}\nSDK_DIRECTORY_META = {}\nGOROOT = \"/mnt/development/toolchains/go1.27.4/go\"\nMODULE_ROOT = \"/root/go/pkg/mod\"\nSDK_ROOT = \"/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate\"\nBYTES_READ",
+      "count": 1,
+      "kind": "inlineLiteral"
+    },
+    {
+      "label": "remove obsolete unused ten-field converter with fixed next declaration",
+      "before": "def old10(meta):\n    return meta[:7] + meta[8:]\n\n\ndef check():\n",
+      "after": "def check():\n",
+      "count": 1,
+      "kind": "inlineLiteral"
+    },
+    {
+      "label": "complete remember_directory successor",
+      "before": "def remember_directory(path, meta):\n    demand(stat.S_ISDIR(int(meta[2])), \"non-directory ancestor\")\n    owner = meta[:5]\n    if path not in NAMESPACES:\n        demand(len(NAMESPACES) < MAX_NAMESPACES, \"namespace identity count bound\")\n        NAMESPACES[path] = owner\n    demand(NAMESPACES[path] == owner, \"ancestor ownership changed: \" + path)\n    if path in ANCHORS:\n        demand(owner == ANCHORS[path], \"fixed source root owner mismatch: \" + path)\n        if path not in ANCHOR_META:\n            ANCHOR_META[path] = meta\n        demand(ANCHOR_META[path] == meta, \"source root full metadata changed: \" + path)\n",
+      "after": "def remember_directory(path, meta):\n    demand(stat.S_ISDIR(int(meta[2])), \"non-directory ancestor\")\n    owner = meta[:5]\n    demand(path in EXPECTED_NAMESPACES and\n           owner == EXPECTED_NAMESPACES[path], \"qualified namespace owner mismatch: \" + path)\n    if path not in NAMESPACES:\n        demand(len(NAMESPACES) < MAX_NAMESPACES, \"namespace identity count bound\")\n        NAMESPACES[path] = owner\n    demand(NAMESPACES[path] == owner, \"ancestor ownership changed: \" + path)\n    if path in ANCHORS:\n        demand(owner == ANCHORS[path], \"fixed source root owner mismatch: \" + path)\n        if path not in ANCHOR_META:\n            ANCHOR_META[path] = meta\n        demand(ANCHOR_META[path] == meta, \"source root full metadata changed: \" + path)\n",
+      "count": 1,
+      "kind": "inlineLiteral"
+    },
+    {
+      "label": "complete scan_one successor",
+      "before": "def scan_one(index, row):\n    global FAILURE_CONTEXT\n    path, role, expected_size, expected_hash, retained10, mod_sum = row\n    FAILURE_CONTEXT = {\"inputIndex\": index, \"phase\": \"initial-metadata\"}\n    parent, name = parent_fd(path)\n    fd = None\n    try:\n        before = identity(os.stat(name, dir_fd=parent, follow_symlinks=False))\n        FAILURE_CONTEXT[\"currentMetadata11\"] = before\n        demand(stat.S_ISREG(int(before[2])) and before[5] == \"1\",\n               \"input is not regular nlink1: \" + path)\n        demand(int(before[6]) <= MAX_ONE, \"single input size bound\")\n        demand(before[0] == (\"2064\" if path.startswith(\"/mnt/\") else \"2049\"),\n               \"unexpected source filesystem\")\n        if expected_size is not None:\n            demand(int(before[6]) == expected_size, \"pinned input size mismatch\")\n        changed = []\n        if retained10 is not None:\n            # Only timestamp fields may be refreshed, after actual byte hashing.\n            # Device/inode/mode/uid/gid/nlink/size never acquire a waiver.\n            demand(before[:7] == retained10[:7],\n                   \"retained stable identity changed: \" + path)\n            current10 = old10(before)\n            changed = [i for i in (7, 8, 9) if current10[i] != retained10[i]]\n            demand(all(current10[i] == retained10[i]\n                       for i in range(10) if i not in changed),\n                   \"unclassified retained identity change\")\n        fd = open_owned(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NOATIME |\n                        os.O_CLOEXEC, parent)\n        demand(identity(os.fstat(fd)) == before, \"initial metadata lstat/open mismatch\")\n        demand(identity(os.stat(name, dir_fd=parent, follow_symlinks=False)) == before,\n               \"initial metadata path changed\")\n        return before, changed\n    finally:\n        if fd is not None:\n            close_owned(fd)\n        close_owned(parent)\n",
+      "after": "def scan_one(index, row):\n    global FAILURE_CONTEXT\n    path, role, expected_size, expected_hash, retained11, mod_sum, witness = row\n    FAILURE_CONTEXT = {\"inputIndex\": index, \"phase\": \"initial-metadata\"}\n    parent, name = parent_fd(path)\n    fd = None\n    try:\n        before = identity(os.stat(name, dir_fd=parent, follow_symlinks=False))\n        FAILURE_CONTEXT[\"currentMetadata11\"] = before\n        demand(stat.S_ISREG(int(before[2])) and before[5] == \"1\",\n               \"input is not regular nlink1: \" + path)\n        demand(int(before[6]) <= MAX_ONE, \"single input size bound\")\n        demand(before[0] == (\"2064\" if path.startswith(\"/mnt/\") else \"2049\"),\n               \"unexpected source filesystem\")\n        demand(int(before[6]) == expected_size, \"pinned input size mismatch\")\n        # Every body already has a qualified whole-byte witness. Only exact\n        # timestamp changes may trigger a new read; all first8 stay strict.\n        demand(before[:8] == retained11[:8],\n               \"retained stable identity or blocks changed: \" + path)\n        changed = [i for i in (8, 9, 10) if before[i] != retained11[i]]\n        demand(all(before[i] == retained11[i] for i in range(11) if i not in changed),\n               \"unclassified retained identity change\")\n        fd = open_owned(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NOATIME |\n                        os.O_CLOEXEC, parent)\n        demand(identity(os.fstat(fd)) == before, \"initial metadata lstat/open mismatch\")\n        demand(identity(os.stat(name, dir_fd=parent, follow_symlinks=False)) == before,\n               \"initial metadata path changed\")\n        return before, changed\n    finally:\n        if fd is not None:\n            close_owned(fd)\n        close_owned(parent)\n",
+      "count": 1,
+      "kind": "inlineLiteral"
+    },
+    {
+      "label": "complete read_one successor",
+      "before": "def read_one(index, row, initial, changed):\n    global BYTES_READ, FAILURE_CONTEXT\n    path, role, expected_size, expected_hash, retained10, mod_sum = row\n    FAILURE_CONTEXT = {\"inputIndex\": index, \"phase\": \"byte-or-metadata-admission\",\n                       \"initialMetadata11\": initial}\n    parent, name = parent_fd(path)\n    fd = None\n    try:\n        before = identity(os.stat(name, dir_fd=parent, follow_symlinks=False))\n        FAILURE_CONTEXT[\"currentMetadata11\"] = before\n        demand(before == initial, \"input changed after complete initial metadata scan\")\n        if retained10 is not None:\n            demand(before[:7] == retained10[:7], \"retained stable identity changed\")\n            current10 = old10(before)\n            actual_changed = [i for i in (7, 8, 9)\n                              if current10[i] != retained10[i]]\n            demand(actual_changed == changed, \"exact planned timestamp refresh changed\")\n            if not changed:\n                demand(current10 == retained10, \"unchanged retained full10 mismatch\")\n        else:\n            demand(not changed, \"new input cannot be a retained timestamp refresh\")\n        fd = open_owned(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NOATIME |\n                        os.O_CLOEXEC, parent)\n        demand(identity(os.fstat(fd)) == before, \"input before/open full11 mismatch\")\n        if retained10 is not None and not changed:\n            observed_size = expected_size\n            observed_hash = expected_hash\n        else:\n            demand(BYTES_READ + int(before[6]) <= MAX_READ, \"total source-read byte bound\")\n            h = hashlib.sha256()\n            observed_size = 0\n            while True:\n                check()\n                remaining = int(before[6]) - observed_size\n                data = os.read(fd, min(65536, remaining + 1))\n                if not data:\n                    break\n                observed_size += len(data)\n                BYTES_READ += len(data)\n                demand(observed_size <= int(before[6]) and BYTES_READ <= MAX_READ,\n                       \"input changed size while read\")\n                h.update(data)\n            observed_hash = h.hexdigest()\n            FAILURE_CONTEXT[\"actualBytes\"] = observed_size\n            FAILURE_CONTEXT[\"actualSHA256\"] = observed_hash\n            demand(observed_size == int(before[6]), \"short fixed input read\")\n            if expected_hash is not None:\n                demand(observed_hash == expected_hash,\n                       \"refreshed or pinned input whole-byte hash mismatch\")\n        demand(identity(os.fstat(fd)) == before, \"input after-read full11 mismatch\")\n        demand(identity(os.stat(name, dir_fd=parent, follow_symlinks=False)) == before,\n               \"input path changed after read\")\n        if mod_sum is not None:\n            actual_mod_sum = \"h1:\" + base64.b64encode(hashlib.sha256(\n                (observed_hash + \"  go.mod\\n\").encode(\"ascii\")).digest()).decode(\"ascii\")\n            demand(actual_mod_sum == mod_sum, \"retained GoModSum mismatch\")\n        return before, observed_size, observed_hash\n    finally:\n        if fd is not None:\n            close_owned(fd)\n        close_owned(parent)\n",
+      "after": "def read_one(index, row, initial, changed):\n    global BYTES_READ, FAILURE_CONTEXT\n    path, role, expected_size, expected_hash, retained11, mod_sum, witness = row\n    FAILURE_CONTEXT = {\"inputIndex\": index, \"phase\": \"byte-or-metadata-admission\",\n                       \"initialMetadata11\": initial}\n    parent, name = parent_fd(path)\n    fd = None\n    try:\n        before = identity(os.stat(name, dir_fd=parent, follow_symlinks=False))\n        FAILURE_CONTEXT[\"currentMetadata11\"] = before\n        demand(before == initial, \"input changed after complete initial metadata scan\")\n        demand(before[:8] == retained11[:8], \"retained stable identity or blocks changed\")\n        actual_changed = [i for i in (8, 9, 10) if before[i] != retained11[i]]\n        demand(actual_changed == changed, \"exact planned timestamp refresh changed\")\n        if not changed:\n            demand(before == retained11, \"unchanged retained full11 mismatch\")\n        fd = open_owned(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NOATIME |\n                        os.O_CLOEXEC, parent)\n        demand(identity(os.fstat(fd)) == before, \"input before/open full11 mismatch\")\n        if not changed:\n            observed_size, observed_hash = expected_size, expected_hash\n        else:\n            demand(BYTES_READ + int(before[6]) + 1 <= MAX_READ,\n                   \"complete source refresh and EOF-request reservation\")\n            h = hashlib.sha256()\n            observed_size = 0\n            while True:\n                check()\n                remaining = expected_size - observed_size\n                wanted = min(65536, remaining) if remaining else 1\n                demand(wanted > 0 and BYTES_READ + wanted <= MAX_READ,\n                       \"requested source read must fit before syscall\")\n                data = os.read(fd, wanted)\n                if not data:\n                    break\n                observed_size += len(data)\n                BYTES_READ += len(data)\n                demand(observed_size <= expected_size and BYTES_READ <= MAX_READ,\n                       \"input changed size while read\")\n                h.update(data)\n            observed_hash = h.hexdigest()\n            FAILURE_CONTEXT[\"actualBytes\"] = observed_size\n            FAILURE_CONTEXT[\"actualSHA256\"] = observed_hash\n            demand(observed_size == expected_size, \"short fixed input read\")\n            demand(observed_hash == expected_hash,\n                   \"refreshed input differs from its qualified whole-byte hash\")\n        demand(identity(os.fstat(fd)) == before, \"input after-read full11 mismatch\")\n        demand(identity(os.stat(name, dir_fd=parent, follow_symlinks=False)) == before,\n               \"input path changed after read\")\n        if mod_sum is not None:\n            actual_mod_sum = \"h1:\" + base64.b64encode(hashlib.sha256(\n                (observed_hash + \"  go.mod\\n\").encode(\"ascii\")).digest()).decode(\"ascii\")\n            demand(actual_mod_sum == mod_sum, \"retained GoModSum mismatch\")\n        return before, observed_size, observed_hash\n    finally:\n        if fd is not None:\n            close_owned(fd)\n        close_owned(parent)\n",
+      "count": 1,
+      "kind": "inlineLiteral"
+    },
+    {
+      "label": "complete validate_packet successor",
+      "before": "def validate_packet(packet):\n    demand(set(packet) == {\"schema\", \"status\", \"priorWitness\", \"toolInventory\",\n        \"currentMetadata\", \"graph\", \"selection\", \"anchors\", \"rowFields\", \"counts\",\n        \"rows\", \"excluded\", \"captureOnly\"}, \"packet shape\")\n    demand(packet[\"schema\"] == \"pinkha-c-journal68-delta-observer-input-v1\",\n           \"packet schema\")\n    demand(packet[\"counts\"] == {\"paths\":2087,\"directNew\":719,\"directReuse\":1287,\n        \"moduleNew\":57,\"moduleReuse\":12,\"toolReuse\":10,\"headerNew\":2,\n        \"reuse\":1309,\"new\":778}, \"closed source counts\")\n    rows = packet[\"rows\"]\n    demand(len(rows) == 2087, \"fixed row count\")\n    previous = None\n    counts = {}\n    for row in rows:\n        check()\n        demand(type(row) is list and len(row) == 6, \"input row shape\")\n        path, role, size, sha, retained, mod_sum = row\n        demand(type(path) is str and (previous is None or previous < path),\n               \"ordered unique input paths\")\n        previous = path\n        demand(path.startswith(\"/mnt/development/toolchains/go1.27.4/go/\") or\n               path.startswith(\"/root/go/pkg/mod/\"), \"fixed source path scope\")\n        demand(role in (\"direct\", \"module\", \"tool\", \"include\"), \"input role\")\n        demand(size is None or type(size) is int and 0 <= size <= MAX_ONE,\n               \"expected byte count\")\n        demand(sha is None or type(sha) is str and len(sha) == 64 and\n               all(c in \"0123456789abcdef\" for c in sha), \"expected hash\")\n        demand((size is None) == (sha is None), \"size/hash pair\")\n        demand(retained is None or type(retained) is list and len(retained) == 10 and\n               all(type(v) is str and v.isdigit() for v in retained), \"exact retained10\")\n        demand(retained is None or size is not None, \"retained whole-byte binding\")\n        demand((role == \"module\") == (mod_sum is not None), \"module-control binding\")\n        if mod_sum is not None:\n            demand(type(mod_sum) is str and mod_sum.startswith(\"h1:\") and\n                   len(base64.b64decode(mod_sum[3:], validate=True)) == 32,\n                   \"retained module checksum shape\")\n        key = role + (\"Reuse\" if retained is not None else \"New\")\n        counts[key] = counts.get(key, 0) + 1\n    demand(counts == {\"directNew\":719,\"directReuse\":1287,\"moduleNew\":57,\n        \"moduleReuse\":12,\"toolReuse\":10,\"includeNew\":2}, \"actual closed role counts\")\n",
+      "after": "def validate_packet(packet):\n    demand(type(packet) is dict and set(packet) == {\"schema\", \"status\", \"witnesses\",\n        \"graph\", \"selection\", \"currentProposal\", \"sdk\", \"anchors\", \"namespaces\",\n        \"rowFields\", \"counts\", \"rows\", \"exclusions\", \"captureOnly\"}, \"packet shape\")\n    demand(packet[\"schema\"] == \"pinkha-c-journal68-sdk827-reuse-capture-input-v1\" and\n           packet[\"captureOnly\"] is True, \"packet schema and scope\")\n    demand(packet[\"counts\"] == {\"paths\":2920,\n        \"metadataWitnesses\":{\"priorJournal\":779,\"currentCausal\":2141},\n        \"roleCounts\":{\"direct\":2006,\"module\":69,\"tool\":10,\"include\":5,\n                      \"toolSupport\":3,\"sdk\":827},\n        \"newUnprovenBodies\":0,\"namespaces\":701}, \"closed source counts\")\n    demand(len(packet[\"witnesses\"]) == 2 and\n           [r[\"index\"] for r in packet[\"witnesses\"]] == [0, 1], \"two qualified witnesses\")\n    demand(packet[\"rowFields\"] == [\"path\",\"role\",\"expectedBytes\",\"expectedSHA256\",\n        \"retainedMetadata11Strings\",\"goModSumOrNull\",\"qualifiedWitnessIndex\"],\n        \"exact seven-field row protocol\")\n    demand(packet[\"sdk\"][\"root\"] == SDK_ROOT and packet[\"sdk\"][\"files\"] == 827 and\n           packet[\"sdk\"][\"directories\"] == 57 and packet[\"sdk\"][\"childEntries\"] == 883 and\n           packet[\"sdk\"][\"stagedFileMode\"] == 0o600 and\n           packet[\"sdk\"][\"stagedDirectoryMode\"] == 0o700 and\n           packet[\"sdk\"][\"wholeBytes\"] == 7738111, \"whole current827 SDK authority\")\n    rows = packet[\"rows\"]\n    demand(type(rows) is list and len(rows) == 2920, \"fixed row count\")\n    previous = None\n    counts, witness_counts, needed_directories = {}, {0:0, 1:0}, {\"/\"}\n    for row in rows:\n        check()\n        demand(type(row) is list and len(row) == 7, \"input row shape\")\n        path, role, size, sha, retained, mod_sum, witness = row\n        demand(type(path) is str and (previous is None or previous < path) and\n               path.startswith(\"/\") and \"//\" not in path and\n               all(p not in (\"\", \".\", \"..\") for p in path.split(\"/\")[1:]),\n               \"ordered unique canonical input paths\")\n        previous = path\n        demand(path.startswith(GOROOT + \"/\") or path.startswith(MODULE_ROOT + \"/\") or\n               path.startswith(SDK_ROOT + \"/\"), \"fixed source path scope\")\n        demand(role in (\"direct\", \"module\", \"tool\", \"include\", \"toolSupport\", \"sdk\"),\n               \"input role\")\n        demand((role == \"sdk\") == path.startswith(SDK_ROOT + \"/\"), \"SDK role and path\")\n        demand(type(size) is int and 0 <= size <= MAX_ONE, \"expected byte count\")\n        demand(type(sha) is str and len(sha) == 64 and\n               all(c in \"0123456789abcdef\" for c in sha), \"expected hash\")\n        demand(type(retained) is list and len(retained) == 11 and\n               all(type(v) is str and v and all(c in \"0123456789\" for c in v)\n                   for v in retained), \"exact retained full11 strings\")\n        demand(stat.S_ISREG(int(retained[2])) and retained[5] == \"1\" and\n               int(retained[6]) == size, \"qualified regular whole-byte binding\")\n        if role == \"sdk\":\n            demand(retained[0] == \"2049\" and retained[2:6] == [\"33152\",\"0\",\"0\",\"1\"],\n                   \"actual private SDK file mode/owner separate from provenance modes\")\n        demand(type(witness) is int and witness in (0, 1), \"qualified witness index\")\n        witness_counts[witness] += 1\n        demand((role == \"module\") == (mod_sum is not None), \"module-control binding\")\n        if mod_sum is not None:\n            demand(type(mod_sum) is str and mod_sum.startswith(\"h1:\") and\n                   len(base64.b64decode(mod_sum[3:], validate=True)) == 32,\n                   \"retained module checksum shape\")\n        counts[role] = counts.get(role, 0) + 1\n        built = \"\"\n        for part in path.split(\"/\")[1:-1]:\n            built += \"/\" + part\n            needed_directories.add(built)\n    demand(counts == packet[\"counts\"][\"roleCounts\"] and\n           witness_counts == {0:779, 1:2141}, \"actual closed role/witness counts\")\n    namespace_rows = packet[\"namespaces\"]\n    demand(type(namespace_rows) is list and len(namespace_rows) == 701,\n           \"fixed namespace count\")\n    previous = None\n    namespace_paths = set()\n    for pair in namespace_rows:\n        check()\n        demand(type(pair) is list and len(pair) == 2, \"namespace row\")\n        path, owner = pair\n        demand(type(path) is str and (previous is None or previous < path),\n               \"ordered unique namespace paths\")\n        previous = path\n        demand(type(owner) is list and len(owner) == 5 and\n               all(type(v) is str and v and all(c in \"0123456789\" for c in v)\n                   for v in owner) and stat.S_ISDIR(int(owner[2])), \"namespace owner\")\n        namespace_paths.add(path)\n    demand(namespace_paths == needed_directories, \"exact finite ancestor union\")\n    demand(packet[\"anchors\"] == [\n        [GOROOT,[\"2064\",\"4718596\",\"17917\",\"1001\",\"1002\"]],\n        [MODULE_ROOT,[\"2049\",\"529231\",\"16877\",\"0\",\"0\"]],\n        [SDK_ROOT,[\"2049\",\"2898352\",\"16832\",\"0\",\"0\"]]], \"three fixed observed root owners\")\n",
+      "count": 1,
+      "kind": "inlineLiteral"
+    },
+    {
+      "label": "complete main successor",
+      "before": "def main():\n    global START, DEADLINE, ANCHORS, FAILURE_CONTEXT\n    START = time.monotonic()\n    DEADLINE = START + WORK_SECONDS\n    signal.signal(signal.SIGALRM, alarm_handler)\n    signal.setitimer(signal.ITIMER_REAL, OUTER_SECONDS)\n    resource.setrlimit(resource.RLIMIT_AS, (MAX_AS, MAX_AS))\n    resource.setrlimit(resource.RLIMIT_CPU, (43, 45))\n    resource.setrlimit(resource.RLIMIT_NOFILE, (32, 32))\n    resource.setrlimit(resource.RLIMIT_FSIZE, (MAX_GZIP, MAX_GZIP))\n    result = {\"schema\":\"pinkha-c-journal68-public-input-delta-observation-v2\",\n        \"status\":\"FAIL_NO_INPUT_ADMISSION\",\"packet\":{\"bytes\":PACKET_BYTES,\n        \"sha256\":PACKET_SHA256},\"payloadBytesRead\":0,\"newRows\":[],\n        \"newRowFields\":[\"inputIndex\",\"bytes\",\"sha256\",\"fullMetadata11\"],\n        \"reusedRows\":[],\"reusedRowFields\":[\"inputIndex\",\"observedBlocks\"],\n        \"refreshedRows\":[],\n        \"refreshedRowFields\":[\"inputIndex\",\"fullMetadata11\",\"changedMetadata10Indices\"],\n        \"metadata11Fields\":META_FIELDS,\"scannedRows\":0,\"completedRows\":0,\n        \"metadataScanComplete\":False,\"beforeOpenAfterFinalEqual\":False,\n        \"cachePayloadBytesRead\":0,\"compilerInvocations\":0,\"testMethodsExecuted\":0,\n        \"children\":0,\"targetOutputFiles\":[],\"runtimeAdmission\":False,\n        \"retainedIdentityFieldsIgnored\":False}\n    failure = None\n    success = False\n    try:\n        check()\n        demand(sys.platform == \"linux\" and os.uname().nodename == \"torah-social\",\n               \"fixed Oracle host\")\n        demand(os.geteuid() == 0, \"NOATIME source-reader owner\")\n        raw_packet = PACKET.encode(\"ascii\")\n        demand(len(raw_packet) == PACKET_BYTES and\n               hashlib.sha256(raw_packet).hexdigest() == PACKET_SHA256,\n               \"exact embedded source manifest\")\n        packet = json.loads(raw_packet)\n        validate_packet(packet)\n        ANCHORS = dict(packet[\"anchors\"])\n        demand(set(ANCHORS) == {\"/mnt/development/toolchains/go1.27.4/go\",\n                               \"/root/go/pkg/mod\"}, \"fixed root anchors\")\n        result[\"capturePlacement\"] = output_preflight()\n        result[\"snapshotPhase\"] = \"RAW_INPUT_DATA_BEFORE_OWNED_CAPTURE_WRITE\"\n        result[\"resourcesBefore\"] = resources()\n        result[\"priorWitness\"] = packet[\"priorWitness\"]\n        result[\"toolInventory\"] = packet[\"toolInventory\"]\n        result[\"fixedPathVectorSHA256\"] = digest([r[0] for r in packet[\"rows\"]])\n        initial_rows = []\n        changed_rows = []\n        planned = 0\n        result[\"plannedRefreshes\"] = []\n        for i, row in enumerate(packet[\"rows\"]):\n            check()\n            meta, changed = scan_one(i, row)\n            initial_rows.append(meta)\n            changed_rows.append(changed)\n            if row[4] is None or changed:\n                planned += int(meta[6])\n            if changed:\n                result[\"plannedRefreshes\"].append([i, meta, changed])\n            result[\"scannedRows\"] += 1\n            FAILURE_CONTEXT = None\n        result[\"metadataScanComplete\"] = True\n        result[\"plannedPayloadBytes\"] = planned\n        result[\"plannedRefreshedCount\"] = len(result[\"plannedRefreshes\"])\n        demand(planned <= MAX_READ, \"complete planned new+refresh bytes exceed128MiB\")\n        # No source payload has been read before the complete fixed metadata scan\n        # and this aggregate reservation check. No per-row automatic retry exists.\n        observed = []\n        all_pins = []\n        reused_pins = []\n        refreshed_pins = []\n        new_bytes = 0\n        refreshed_bytes = 0\n        for i, row in enumerate(packet[\"rows\"]):\n            check()\n            meta, size, sha = read_one(i, row, initial_rows[i], changed_rows[i])\n            observed.append(meta)\n            pin = [i, size, sha, meta]\n            all_pins.append(pin)\n            if row[4] is None:\n                result[\"newRows\"].append(pin)\n                new_bytes += size\n            elif changed_rows[i]:\n                # Actual rehash has already matched the fixed old byte/SHA pair.\n                # The packet retains those values, so do not repeat them on wire.\n                result[\"refreshedRows\"].append([i, meta, changed_rows[i]])\n                refreshed_pins.append(pin)\n                refreshed_bytes += size\n            else:\n                result[\"reusedRows\"].append([i, meta[7]])\n                reused_pins.append(pin)\n            result[\"completedRows\"] += 1\n            FAILURE_CONTEXT = None\n        for i, row in enumerate(packet[\"rows\"]):\n            FAILURE_CONTEXT = {\"inputIndex\":i,\"phase\":\"final-metadata\",\n                               \"initialMetadata11\":initial_rows[i]}\n            final_file(row[0], observed[i])\n        FAILURE_CONTEXT = None\n        final_directories()\n        demand(set(ANCHOR_META) == set(ANCHORS), \"both fixed roots observed\")\n        demand(len(result[\"newRows\"]) == 778 and\n               len(result[\"reusedRows\"]) + len(result[\"refreshedRows\"]) == 1309,\n               \"complete new/unchanged/refresh partition\")\n        demand(len(result[\"refreshedRows\"]) == result[\"plannedRefreshedCount\"],\n               \"every planned refresh genuinely byte-checked\")\n        demand(BYTES_READ == planned and new_bytes + refreshed_bytes == planned,\n               \"exact complete planned byte accounting\")\n        result.pop(\"plannedRefreshes\")\n        result[\"namespaces\"] = sorted(NAMESPACES.items())\n        result[\"sourceRootMetadata11\"] = [[p, ANCHOR_META[p]] for p in sorted(ANCHOR_META)]\n        result[\"allInputPinsSHA256\"] = digest(all_pins)\n        result[\"reusedInputPinsSHA256\"] = digest(reused_pins)\n        result[\"refreshedInputPinsSHA256\"] = digest(refreshed_pins)\n        result[\"newPayloadBytesRead\"] = new_bytes\n        result[\"refreshedPayloadBytesRead\"] = refreshed_bytes\n        result[\"beforeOpenAfterFinalEqual\"] = True\n        result[\"initialScanThroughFinalFull11Equal\"] = True\n        result[\"retainedUnchangedFull10Exact\"] = True\n        result[\"retainedStableIdentityAndExpectedBytesSHAExact\"] = True\n        result[\"refreshedOldAndCurrentMetadataExplicit\"] = True\n        result[\"refreshedExpectedBytesAndHashesEqual\"] = True\n        result[\"all69GoModSumChecksEqual\"] = True\n        result[\"headerCopiesEqualPinnedRuntimeBodies\"] = True\n        result[\"scope\"] = \"Fixed public input observation only; explicit timestamp refresh requires a whole expected-byte/hash check. No GNU/loader/include closure, compiler, test, cache admission or runtime release.\"\n        result[\"status\"] = \"PASS_PUBLIC_INPUT_DELTA_NOT_RUNTIME_ACCEPTANCE\"\n        check()\n        success = True\n    except BaseException as exc:\n        failure = type(exc).__name__ + \": \" + str(exc)[:1200]\n    finally:\n        for fd in sorted(OWNED_FDS):\n            try:\n                close_owned(fd)\n            except BaseException as exc:\n                CLOSE_ERRORS.append(type(exc).__name__ + \": \" + str(exc)[:160])\n    if CLOSE_ERRORS or OWNED_FDS:\n        failure = \"descriptor closure failed\"\n        success = False\n    result[\"descriptorCleanupErrors\"] = CLOSE_ERRORS\n    result[\"allOwnedDescriptorsClosed\"] = not OWNED_FDS and not CLOSE_ERRORS\n    result[\"payloadBytesRead\"] = BYTES_READ\n    result[\"secondsBeforeTerminalFrame\"] = time.monotonic() - START\n    result[\"resourcesAfter\"] = resources()\n    if failure is not None:\n        result[\"status\"] = \"FAIL_NO_INPUT_ADMISSION\"\n        result[\"error\"] = failure\n        result[\"failureContext\"] = FAILURE_CONTEXT\n        success = False\n    capture = None\n    post_capture_inputs = False\n    terminal_error = None\n    try:\n        demand(OUTPUT_ADMITTED, \"capture placement never admitted\")\n        check()\n        capture = persist_capture(result)\n        if success:\n            # Recheck every immutable source identity through the actual evidence\n            # write, not only through encoding the provisional raw data.\n            for i, row in enumerate(packet[\"rows\"]):\n                final_file(row[0], observed[i])\n            final_directories()\n            post_capture_inputs = True\n        final_capture(capture)\n        check()\n        root_output_guard()\n    except BaseException as exc:\n        success = False\n        terminal_error = type(exc).__name__ + \": \" + str(exc)[:1200]\n    finally:\n        for fd in sorted(OWNED_FDS):\n            try:\n                close_owned(fd)\n            except BaseException as exc:\n                CLOSE_ERRORS.append(type(exc).__name__ + \": \" + str(exc)[:160])\n    if CLOSE_ERRORS or OWNED_FDS:\n        success = False\n        terminal_error = \"capture descriptor closure failed\"\n    pointer = {\"schema\":\"pinkha-c-journal68-owned-input-capture-v1\",\n        \"status\":\"PASS_PUBLIC_INPUT_DELTA_CAPTURE_NOT_RUNTIME_ACCEPTANCE\" if success\n                 else \"FAIL_CAPTURE_UNQUALIFIED\",\n        \"rawResultStatus\":result[\"status\"],\"packet\":result[\"packet\"],\n        \"capture\":capture,\"created\":OUTPUT_CREATED,\n        \"outputAncestorOwners\":sorted(OUTPUT_ANCESTORS.items()),\n        \"postCaptureInputAudit\":post_capture_inputs,\n        \"allOwnedDescriptorsClosed\":not OWNED_FDS and not CLOSE_ERRORS,\n        \"descriptorCleanupErrors\":CLOSE_ERRORS,\"error\":terminal_error,\n        \"sourcePayloadBytesRead\":BYTES_READ,\"runtimeAdmission\":False,\n        \"compilerInvocations\":0,\"testMethodsExecuted\":0,\"children\":0,\n        \"secondsBeforeFinalStdout\":time.monotonic() - START,\n        \"resourcesAfter\":resources()}\n    wire = canonical(pointer) + b\"\\n\"\n    demand(len(wire) <= MAX_WIRE, \"small pointer stdout bound\")\n    if success:\n        check()\n        root_output_guard()\n    sys.stdout.buffer.write(wire)\n    sys.stdout.buffer.flush()\n    if success:\n        check()\n        root_output_guard()\n    demand(time.monotonic() < START + OUTER_SECONDS, \"outer terminal deadline\")\n    signal.setitimer(signal.ITIMER_REAL, 0)\n    return 0 if success else 1\n",
+      "after": "def main():\n    global START, DEADLINE, ANCHORS, EXPECTED_NAMESPACES, FAILURE_CONTEXT\n    START = time.monotonic()\n    DEADLINE = START + WORK_SECONDS\n    signal.signal(signal.SIGALRM, alarm_handler)\n    signal.setitimer(signal.ITIMER_REAL, OUTER_SECONDS)\n    resource.setrlimit(resource.RLIMIT_AS, (MAX_AS, MAX_AS))\n    resource.setrlimit(resource.RLIMIT_CPU, (43, 45))\n    resource.setrlimit(resource.RLIMIT_NOFILE, (32, 32))\n    resource.setrlimit(resource.RLIMIT_FSIZE, (MAX_GZIP, MAX_GZIP))\n    result = {\"schema\":\"pinkha-c-journal68-sdk827-full11-reuse-observation-v1\",\n        \"status\":\"FAIL_NO_INPUT_ADMISSION\",\"packet\":{\"bytes\":PACKET_BYTES,\n        \"sha256\":PACKET_SHA256},\"payloadBytesRead\":0,\"newRows\":[],\n        \"newRowFields\":[\"inputIndex\",\"bytes\",\"sha256\",\"fullMetadata11\"],\n        \"reusedRows\":[],\"reusedRowFields\":[\"inputIndex\"],\n        \"refreshedRows\":[],\n        \"refreshedRowFields\":[\"inputIndex\",\"fullMetadata11\",\"changedMetadata11Indices\"],\n        \"metadata11Fields\":META_FIELDS,\"scannedRows\":0,\"completedRows\":0,\n        \"metadataScanComplete\":False,\"beforeOpenAfterFinalEqual\":False,\n        \"cachePayloadBytesRead\":0,\"compilerInvocations\":0,\"testMethodsExecuted\":0,\n        \"children\":0,\"targetOutputFiles\":[],\"runtimeAdmission\":False,\n        \"retainedIdentityFieldsIgnored\":False}\n    failure = None\n    success = False\n    try:\n        check()\n        demand(sys.platform == \"linux\" and os.uname().nodename == \"torah-social\",\n               \"fixed Oracle host\")\n        demand(os.geteuid() == 0, \"NOATIME source-reader owner\")\n        raw_packet = PACKET.encode(\"ascii\")\n        demand(len(raw_packet) == PACKET_BYTES and\n               hashlib.sha256(raw_packet).hexdigest() == PACKET_SHA256,\n               \"exact embedded source manifest\")\n        packet = json.loads(raw_packet)\n        validate_packet(packet)\n        ANCHORS = dict(packet[\"anchors\"])\n        EXPECTED_NAMESPACES = dict(packet[\"namespaces\"])\n        demand(set(ANCHORS) == {GOROOT, MODULE_ROOT, SDK_ROOT}, \"three fixed root anchors\")\n        result[\"capturePlacement\"] = output_preflight()\n        result[\"snapshotPhase\"] = \"RAW_INPUT_DATA_BEFORE_OWNED_CAPTURE_WRITE\"\n        result[\"resourcesBefore\"] = resources()\n        result[\"qualifiedPriorWitnesses\"] = packet[\"witnesses\"]\n        result[\"currentGraph\"] = packet[\"graph\"]\n        result[\"currentSelection\"] = packet[\"selection\"]\n        result[\"SDKBefore\"] = scan_sdk_names(packet)\n        result[\"fixedPathVectorSHA256\"] = digest([r[0] for r in packet[\"rows\"]])\n        initial_rows = []\n        changed_rows = []\n        planned = 0\n        result[\"plannedRefreshes\"] = []\n        for i, row in enumerate(packet[\"rows\"]):\n            check()\n            meta, changed = scan_one(i, row)\n            initial_rows.append(meta)\n            changed_rows.append(changed)\n            if changed:\n                planned += int(meta[6])\n            if changed:\n                result[\"plannedRefreshes\"].append([i, meta, changed])\n            result[\"scannedRows\"] += 1\n            FAILURE_CONTEXT = None\n        result[\"metadataScanComplete\"] = True\n        result[\"plannedPayloadBytes\"] = planned\n        result[\"plannedRefreshedCount\"] = len(result[\"plannedRefreshes\"])\n        result[\"plannedReadAllowanceIncludingEOF\"] = planned + result[\"plannedRefreshedCount\"]\n        demand(result[\"plannedReadAllowanceIncludingEOF\"] <= MAX_READ,\n               \"complete planned refresh plus EOF requests exceed128MiB\")\n        # No source payload has been read before the complete fixed metadata scan\n        # and this aggregate reservation check. No per-row automatic retry exists.\n        observed = []\n        all_pins = []\n        reused_pins = []\n        refreshed_pins = []\n        new_bytes = 0\n        refreshed_bytes = 0\n        for i, row in enumerate(packet[\"rows\"]):\n            check()\n            meta, size, sha = read_one(i, row, initial_rows[i], changed_rows[i])\n            observed.append(meta)\n            pin = [i, size, sha, meta]\n            all_pins.append(pin)\n            if changed_rows[i]:\n                # Actual rehash has already matched the fixed old byte/SHA pair.\n                # The packet retains those values, so do not repeat them on wire.\n                result[\"refreshedRows\"].append([i, meta, changed_rows[i]])\n                refreshed_pins.append(pin)\n                refreshed_bytes += size\n            else:\n                result[\"reusedRows\"].append([i])\n                reused_pins.append(pin)\n            result[\"completedRows\"] += 1\n            FAILURE_CONTEXT = None\n        for i, row in enumerate(packet[\"rows\"]):\n            FAILURE_CONTEXT = {\"inputIndex\":i,\"phase\":\"final-metadata\",\n                               \"initialMetadata11\":initial_rows[i]}\n            final_file(row[0], observed[i])\n        FAILURE_CONTEXT = None\n        result[\"SDKBeforeRetention\"] = scan_sdk_names(packet)\n        demand(result[\"SDKBeforeRetention\"] == result[\"SDKBefore\"],\n               \"same complete SDK names/full directory identities before retention\")\n        final_directories()\n        demand(set(ANCHOR_META) == set(ANCHORS) and len(NAMESPACES) == 701,\n               \"all three roots and exact finite namespaces observed\")\n        demand(len(result[\"newRows\"]) == 0 and\n               len(result[\"reusedRows\"]) + len(result[\"refreshedRows\"]) == 2920,\n               \"complete unchanged/refresh partition; no unproven bodies\")\n        demand(len(result[\"refreshedRows\"]) == result[\"plannedRefreshedCount\"],\n               \"every planned refresh genuinely byte-checked\")\n        demand(BYTES_READ == planned and new_bytes + refreshed_bytes == planned,\n               \"exact complete planned byte accounting\")\n        result.pop(\"plannedRefreshes\")\n        result[\"namespaces\"] = sorted(NAMESPACES.items())\n        result[\"sourceRootMetadata11\"] = [[p, ANCHOR_META[p]] for p in sorted(ANCHOR_META)]\n        result[\"allInputPinsSHA256\"] = digest(all_pins)\n        result[\"reusedInputPinsSHA256\"] = digest(reused_pins)\n        result[\"refreshedInputPinsSHA256\"] = digest(refreshed_pins)\n        result[\"newPayloadBytesRead\"] = new_bytes\n        result[\"refreshedPayloadBytesRead\"] = refreshed_bytes\n        result[\"beforeOpenAfterFinalEqual\"] = True\n        result[\"initialScanThroughFinalFull11Equal\"] = True\n        result[\"retainedUnchangedFull11Exact\"] = True\n        result[\"retainedStableIdentityAndExpectedBytesSHAExact\"] = True\n        result[\"refreshedOldAndCurrentMetadataExplicit\"] = True\n        result[\"refreshedExpectedBytesAndHashesEqual\"] = True\n        result[\"all69GoModSumChecksEqual\"] = True\n        result[\"allFivePkgIncludeInputsJoined\"] = True\n        result[\"allSDK827NamesAndCurrentIdentitiesJoined\"] = True\n        result[\"scope\"] = \"Fixed public input observation only; explicit timestamp refresh requires a whole expected-byte/hash check. No GNU/loader/include closure, compiler, test, cache admission or runtime release.\"\n        result[\"status\"] = \"PASS_SDK827_PUBLIC_INPUT_REUSE_NOT_RUNTIME_ACCEPTANCE\"\n        check()\n        success = True\n    except BaseException as exc:\n        failure = type(exc).__name__ + \": \" + str(exc)[:1200]\n    finally:\n        for fd in sorted(OWNED_FDS):\n            try:\n                close_owned(fd)\n            except BaseException as exc:\n                CLOSE_ERRORS.append(type(exc).__name__ + \": \" + str(exc)[:160])\n    if CLOSE_ERRORS or OWNED_FDS:\n        failure = \"descriptor closure failed\"\n        success = False\n    result[\"descriptorCleanupErrors\"] = CLOSE_ERRORS\n    result[\"allOwnedDescriptorsClosed\"] = not OWNED_FDS and not CLOSE_ERRORS\n    result[\"payloadBytesRead\"] = BYTES_READ\n    result[\"secondsBeforeTerminalFrame\"] = time.monotonic() - START\n    result[\"resourcesAfter\"] = resources()\n    if failure is not None:\n        result[\"status\"] = \"FAIL_NO_INPUT_ADMISSION\"\n        result[\"error\"] = failure\n        result[\"failureContext\"] = FAILURE_CONTEXT\n        success = False\n    capture = None\n    post_capture_inputs = False\n    terminal_error = None\n    try:\n        demand(OUTPUT_ADMITTED, \"capture placement never admitted\")\n        check()\n        capture = persist_capture(result)\n        if success:\n            # Recheck every immutable source identity through the actual evidence\n            # write, not only through encoding the provisional raw data.\n            for i, row in enumerate(packet[\"rows\"]):\n                final_file(row[0], observed[i])\n            sdk_after_write = scan_sdk_names(packet)\n            demand(sdk_after_write == result[\"SDKBefore\"],\n                   \"complete SDK names/full directory identities survived evidence write\")\n            final_directories()\n            post_capture_inputs = True\n        final_capture(capture)\n        check()\n        root_output_guard()\n    except BaseException as exc:\n        success = False\n        terminal_error = type(exc).__name__ + \": \" + str(exc)[:1200]\n    finally:\n        for fd in sorted(OWNED_FDS):\n            try:\n                close_owned(fd)\n            except BaseException as exc:\n                CLOSE_ERRORS.append(type(exc).__name__ + \": \" + str(exc)[:160])\n    if CLOSE_ERRORS or OWNED_FDS:\n        success = False\n        terminal_error = \"capture descriptor closure failed\"\n    pointer = {\"schema\":\"pinkha-c-journal68-sdk827-owned-input-capture-v1\",\n        \"status\":\"PASS_SDK827_PUBLIC_INPUT_CAPTURE_NOT_RUNTIME_ACCEPTANCE\" if success\n                 else \"FAIL_CAPTURE_UNQUALIFIED\",\n        \"rawResultStatus\":result[\"status\"],\"packet\":result[\"packet\"],\n        \"capture\":capture,\"created\":OUTPUT_CREATED,\n        \"outputAncestorOwners\":sorted(OUTPUT_ANCESTORS.items()),\n        \"postCaptureInputAudit\":post_capture_inputs,\n        \"postCaptureSDKMembershipAudit\":post_capture_inputs,\n        \"expectedInputCount\":2920,\"expectedSDKFiles\":827,\n        \"allOwnedDescriptorsClosed\":not OWNED_FDS and not CLOSE_ERRORS,\n        \"descriptorCleanupErrors\":CLOSE_ERRORS,\"error\":terminal_error,\n        \"sourcePayloadBytesRead\":BYTES_READ,\"runtimeAdmission\":False,\n        \"compilerInvocations\":0,\"testMethodsExecuted\":0,\"children\":0,\n        \"secondsBeforeFinalStdout\":time.monotonic() - START,\n        \"resourcesAfter\":resources()}\n    wire = canonical(pointer) + b\"\\n\"\n    demand(len(wire) <= MAX_WIRE, \"small pointer stdout bound\")\n    if success:\n        check()\n        root_output_guard()\n    sys.stdout.buffer.write(wire)\n    sys.stdout.buffer.flush()\n    if success:\n        check()\n        root_output_guard()\n    demand(time.monotonic() < START + OUTER_SECONDS, \"outer terminal deadline\")\n    signal.setitimer(signal.ITIMER_REAL, 0)\n    return 0 if success else 1\n",
+      "count": 1,
+      "kind": "inlineLiteral"
+    },
+    {
+      "label": "bounded SDK name census before existing output guard",
+      "before": "def root_output_guard(reserve=0):\n",
+      "after": "def scan_sdk_names(packet):\n    expected = {SDK_ROOT:{}}\n    file_count, whole_bytes = 0, 0\n    for row in packet[\"rows\"]:\n        check()\n        if row[1] != \"sdk\":\n            continue\n        file_count += 1\n        whole_bytes += row[2]\n        parts = row[0][len(SDK_ROOT) + 1:].split(\"/\")\n        path = SDK_ROOT\n        for index, name in enumerate(parts):\n            kind = \"file\" if index + 1 == len(parts) else \"directory\"\n            old = expected[path].get(name)\n            demand(old is None or old == kind, \"SDK file/directory collision\")\n            expected[path][name] = kind\n            if kind == \"directory\":\n                path += \"/\" + name\n                expected.setdefault(path, {})\n    demand(file_count == 827 and whole_bytes == 7738111 and len(expected) == 57 and\n           sum(len(v) for v in expected.values()) == 883, \"closed SDK member construction\")\n    observed_entries = 0\n    names_rows = []\n    for path in sorted(expected):\n        check()\n        parent, name = parent_fd(path)\n        fd = None\n        try:\n            before = identity(os.stat(name, dir_fd=parent, follow_symlinks=False))\n            demand(before[0] == \"2049\" and before[2:5] == [\"16832\",\"0\",\"0\"],\n                   \"private SDK directory owner/mode\")\n            fd = open_owned(name, directory_flags(), parent)\n            demand(identity(os.fstat(fd)) == before, \"SDK directory before/open full11\")\n            remember_directory(path, before)\n            if path not in SDK_DIRECTORY_META:\n                demand(len(SDK_DIRECTORY_META) < 57, \"SDK directory discovery bound\")\n                SDK_DIRECTORY_META[path] = before\n            demand(SDK_DIRECTORY_META[path] == before, \"SDK directory changed since first census\")\n            found = set()\n            with os.scandir(fd) as entries:\n                for entry in entries:\n                    check()\n                    demand(observed_entries < 883 and len(found) < len(expected[path]),\n                           \"SDK entry bound checked before collection\")\n                    demand(entry.name in expected[path] and entry.name not in found,\n                           \"unexpected or duplicate SDK member\")\n                    child = identity(os.stat(entry.name, dir_fd=fd, follow_symlinks=False))\n                    if expected[path][entry.name] == \"directory\":\n                        demand(child[0] == \"2049\" and child[2:5] == [\"16832\",\"0\",\"0\"],\n                               \"SDK directory member is not original private directory\")\n                    else:\n                        demand(child[0] == \"2049\" and child[2:6] == [\"33152\",\"0\",\"0\",\"1\"],\n                               \"SDK file member is not original private regular nlink1\")\n                    found.add(entry.name)\n                    observed_entries += 1\n            demand(found == set(expected[path]), \"complete exact SDK directory membership\")\n            demand(identity(os.fstat(fd)) == before ==\n                   identity(os.stat(name, dir_fd=parent, follow_symlinks=False)),\n                   \"SDK directory census before/open/after/path full11\")\n            names_rows.append([path, sorted(found)])\n        finally:\n            if fd is not None:\n                close_owned(fd)\n            close_owned(parent)\n    demand(observed_entries == 883 and len(SDK_DIRECTORY_META) == 57,\n           \"complete bounded SDK census\")\n    return {\"files\":827,\"directories\":57,\"childEntries\":883,\n            \"directoryNamesSHA256\":digest(names_rows),\n            \"directoryMetadata11\":[[p, SDK_DIRECTORY_META[p]] for p in sorted(SDK_DIRECTORY_META)],\n            \"allNamesAndDirectoryMetadataExact\":True}\n\ndef root_output_guard(reserve=0):\n",
+      "count": 1,
+      "kind": "inlineLiteral"
+    }
+  ],
+  "wholeForward": true,
+  "wholeInverse": true,
+  "functions": {
+    "unchanged": [
+      {
+        "name": "demand",
+        "pin": {
+          "gitBlob": "98b0fa5da9b8b61f6804270c7658f960f70f9b10",
+          "bytes": 76,
+          "sha256": "7b3486ea202116280350c368da215dd560ca324445b44cfaa310d0a68361d741"
+        }
+      },
+      {
+        "name": "canonical",
+        "pin": {
+          "gitBlob": "3e31d53b9d24a5f939381bb1354de8c17c97529b",
+          "bytes": 147,
+          "sha256": "f90c1112c11d2a09301d5c789e5bbbaaab140ab6d4b996557476b5344a89e8a7"
+        }
+      },
+      {
+        "name": "digest",
+        "pin": {
+          "gitBlob": "982b0e5d14965aac50589db6328326b812b77d1e",
+          "bytes": 75,
+          "sha256": "a7d211785f19198a3e2b300d840216af606dc4660c5b6eccc1cf05cf54813050"
+        }
+      },
+      {
+        "name": "identity",
+        "pin": {
+          "gitBlob": "87ed918a9832f332b3254b1c2488f1897358731c",
+          "bytes": 215,
+          "sha256": "de5750cf4ed644fca278fbaf0d9c545ee295b049ad907a2ae238297759e8416f"
+        }
+      },
+      {
+        "name": "check",
+        "pin": {
+          "gitBlob": "58c6c3072ad52c2d39c0a229ea3af51569cb19b7",
+          "bytes": 326,
+          "sha256": "531f93fc119968e6c3358bc04e4106e680c77e1413049423235f8eb0795c4a08"
+        }
+      },
+      {
+        "name": "alarm_handler",
+        "pin": {
+          "gitBlob": "13c06269f86e232496ed244f23129fe07871d4fd",
+          "bytes": 101,
+          "sha256": "2e34b1fc333dfdc99341315a4a4512095e4013bec97516911e7d4ed7a9f710cb"
+        }
+      },
+      {
+        "name": "open_owned",
+        "pin": {
+          "gitBlob": "764658c6715603a0ae1870f92b7eec2469a001bb",
+          "bytes": 211,
+          "sha256": "49473a5aad98228117e54eacba4e0cb12b5dcb8f0e0d850c90d7c985c74d336e"
+        }
+      },
+      {
+        "name": "close_owned",
+        "pin": {
+          "gitBlob": "c6543035e2129b9943a6effcfa4725294c472017",
+          "bytes": 424,
+          "sha256": "dacbad6b6f67b52f39aa67fde547371111ec687d670d82aa7b44c7be4c26b2c1"
+        }
+      },
+      {
+        "name": "directory_flags",
+        "pin": {
+          "gitBlob": "d188fedeafcab054c30f39f161aa3f7967885142",
+          "bytes": 109,
+          "sha256": "52102ba381b7dae14bac7ae400c1d1c01d27bb8749f7288f73c3e408db85e757"
+        }
+      },
+      {
+        "name": "parent_fd",
+        "pin": {
+          "gitBlob": "f5540e9001c9c1b544ee62e3d85f7b8c34399210",
+          "bytes": 1123,
+          "sha256": "638f8b02d21498d5af4e33581ee839d529230066fe1e39e62d8c1e93e9934187"
+        }
+      },
+      {
+        "name": "final_file",
+        "pin": {
+          "gitBlob": "d7818dcd2cab0be4e66d54ec601d41b0d1df5bae",
+          "bytes": 287,
+          "sha256": "5e0dfe19c90212e9ca6761a5e33aa9cad9c7c9c5f2674ec6e8982a1c53587693"
+        }
+      },
+      {
+        "name": "final_directories",
+        "pin": {
+          "gitBlob": "cfc8dc47371e3df73ee1f2a3f3d15dcdb40b8a5a",
+          "bytes": 1091,
+          "sha256": "a2e03dded82ef389dd59e873afb3e5392cfef0b62fb5b2862c320f43ce936515"
+        }
+      },
+      {
+        "name": "resources",
+        "pin": {
+          "gitBlob": "cb5ff864d92068dc8891471b1903897c8e02c9c4",
+          "bytes": 302,
+          "sha256": "2f825041d855e9597a1aed635d36030e8e0ce6b642787db8319d25d593af4d43"
+        }
+      },
+      {
+        "name": "root_output_guard",
+        "pin": {
+          "gitBlob": "a080ad202fffd4fa4c3257a6dd786a30132222e7",
+          "bytes": 296,
+          "sha256": "5630619ede2532d85f78288f3089249fd01671429ec711ace459efc1ca56d173"
+        }
+      },
+      {
+        "name": "output_parent",
+        "pin": {
+          "gitBlob": "21e2b3b14efc44f5f9af6935898ecef8855c15bd",
+          "bytes": 1386,
+          "sha256": "abedfbddc8edb0efcc0492cf56975746a3bac22893b94476e76724ade234dac4"
+        }
+      },
+      {
+        "name": "output_absent",
+        "pin": {
+          "gitBlob": "89c39f34ca6fc91843b7085c466fa36595bd81e1",
+          "bytes": 212,
+          "sha256": "dbe3151648523a633f90cad585abbc974251898b3d527ed8eed6470829159e66"
+        }
+      },
+      {
+        "name": "output_preflight",
+        "pin": {
+          "gitBlob": "b0c1edebbd13461629672fa725ef3f900f8ff48f",
+          "bytes": 575,
+          "sha256": "eb56c88695895aaccc1672aae81fd96381cc16487f44561d2fcb8aff816f2420"
+        }
+      },
+      {
+        "name": "owned_output_state",
+        "pin": {
+          "gitBlob": "6fc2fa200bb87bab09e8466ad075d7e618bfbd53",
+          "bytes": 1032,
+          "sha256": "5b585786d43171c7f875f9fbb8e335d4d782cc84d18e3900219b4a5884e414b0"
+        }
+      },
+      {
+        "name": "persist_capture",
+        "pin": {
+          "gitBlob": "4e0b11cf665167a501616893465368706dba9e1d",
+          "bytes": 3660,
+          "sha256": "1bb1f9f54d178cf3ab46b0e44f7977352a453b8f5b77aa482a8ece2fdda468a4"
+        }
+      },
+      {
+        "name": "final_capture",
+        "pin": {
+          "gitBlob": "f19c1dad889fdc8c9fabc523205960299a2bd7f5",
+          "bytes": 860,
+          "sha256": "cf746d3805ddf68fa35e2ab507b5540dfa1eee0c7b3f8e555656cc5e1cf41fe7"
+        }
+      }
+    ],
+    "changed": [
+      "remember_directory",
+      "scan_one",
+      "read_one",
+      "validate_packet",
+      "main"
+    ],
+    "removed": [
+      "old10"
+    ],
+    "added": [
+      "scan_sdk_names"
+    ]
+  },
+  "inheritedActualQualification": {
+    "gitBlob": "7f313c75ab398431be1983f70c1308464b9ca1ab",
+    "bytes": 6709,
+    "sha256": "f7bdc3abd3cad10a697792467dc3e0f37060d141d886ae3dab74d9ca9908a027"
+  },
+  "priorByteEvidence": [
+    {
+      "index": 0,
+      "role": "prior-journal-external2087",
+      "rows": {
+        "gitBlob": "49149c890e0271e0f1b0240e0f69dda503d44778",
+        "bytes": 947610,
+        "sha256": "6ce8a5887d3f78f4b45b1ece5ea49cc8ebe5d634c842133172dcf5a2b9fc0d15"
+      },
+      "originalRaw": {
+        "gitBlob": "4bcf43115d1f5812cba837a83787b28a2cbfe7f3",
+        "bytes": 352443,
+        "sha256": "116589fbe7f4990eb329aaeaab4a04b8f8da4f3f37c5f88af05ca414ef5c21be"
+      },
+      "qualification": {
+        "gitBlob": "7f313c75ab398431be1983f70c1308464b9ca1ab",
+        "bytes": 6709,
+        "sha256": "f7bdc3abd3cad10a697792467dc3e0f37060d141d886ae3dab74d9ca9908a027"
+      }
+    },
+    {
+      "index": 1,
+      "role": "qualified-causal827-full2141",
+      "primary": {
+        "gitBlob": "ef39327a781edde80eaef52a87cad83d35c053fc",
+        "bytes": 1434344,
+        "sha256": "161a2e8a0647633d214dc8f8800b0c23aea1a74aabece62fa0ec53edec011bc1"
+      },
+      "qualification": {
+        "gitBlob": "826107dfad88876b4787105c70adc599b08f1075",
+        "bytes": 10365,
+        "sha256": "82109d494fab78830fc0d2fdcf39680b13ea7c8e840d58cf7262b76651b38adf"
+      }
+    }
+  ],
+  "union": {
+    "oldCPaths": 2087,
+    "newerQualifiedCausalPaths": 2141,
+    "sharedPaths": 1308,
+    "sharedWholeBytesAndHashesEqual": true,
+    "oldCOnly": 779,
+    "newerCausalOnly": 833,
+    "unionPaths": 2920,
+    "allBodiesAlreadyProven": true,
+    "unprovenBodies": 0,
+    "sharedOlderToNewerMetadataDifferences": [
+      {
+        "path": "/mnt/development/toolchains/go1.27.4/go/src/crypto/internal/fips140/pbkdf2/cast.go",
+        "oldMetadata11": [
+          "2064",
+          "4724683",
+          "33188",
+          "1001",
+          "1002",
+          "1",
+          "1158",
+          "8",
+          "1795838888864429346",
+          "1793651780000000000",
+          "1795390906599662658"
+        ],
+        "newerQualifiedMetadata11": [
+          "2064",
+          "4724683",
+          "33188",
+          "1001",
+          "1002",
+          "1",
+          "1158",
+          "8",
+          "1795936965546141131",
+          "1793651780000000000",
+          "1795390906599662658"
+        ]
+      },
+      {
+        "path": "/mnt/development/toolchains/go1.27.4/go/src/crypto/internal/fips140/pbkdf2/pbkdf2.go",
+        "oldMetadata11": [
+          "2064",
+          "4724684",
+          "33188",
+          "1001",
+          "1002",
+          "1",
+          "2530",
+          "8",
+          "1795838888865429352",
+          "1793651780000000000",
+          "1795390906599848419"
+        ],
+        "newerQualifiedMetadata11": [
+          "2064",
+          "4724684",
+          "33188",
+          "1001",
+          "1002",
+          "1",
+          "2530",
+          "8",
+          "1795936965547141137",
+          "1793651780000000000",
+          "1795390906599848419"
+        ]
+      }
+    ],
+    "differencesAreAlreadyQualifiedAtimeRefreshes": true,
+    "authorityForSharedPaths": "Use the entire newer qualified causal full11, never splice fields from two observations.",
+    "roles": {
+      "direct": 2006,
+      "module": 69,
+      "tool": 10,
+      "include": 5,
+      "toolSupport": 3,
+      "sdk": 827
+    },
+    "currentFullNamespaceFirst5Union": 701,
+    "fullNamespaceOverlapEqual": true,
+    "directGraphJoin": {
+      "graph": {
+        "gitBlob": "7bfc9413db984ca8569e730820b7765dc5911c7d",
+        "bytes": 1209638,
+        "sha256": "971991ddcad58c1a84c1d6edd4d96c45d3871a9c5277e0f0af0a0871bf8ea0b0"
+      },
+      "descriptions": 363,
+      "declaredDependencies": 362,
+      "directFiles": 2056,
+      "goroot": 1336,
+      "module": 670,
+      "sdk": 50,
+      "allFixedCurrentPathsPresent": true
+    },
+    "currentSDK": {
+      "map": {
+        "gitBlob": "99c640567edea4134e0bea3eae2460353eb1e9b1",
+        "bytes": 164235,
+        "sha256": "beaab7a0f5f97d1dbcb3e0cbb526663ffc652c4df22fb0a8ac18c12773963425"
+      },
+      "files": 827,
+      "bytes": 7738111,
+      "allBytePinsEqual": true,
+      "sourceModeCounts": {
+        "0600": 762,
+        "0644": 65
+      },
+      "allActualStagedMode0600": true,
+      "directories": 57,
+      "childEntries": 883,
+      "allQualifiedDirectoryOwnerModes0700": true
+    },
+    "moduleChecks": 69,
+    "originalChecksumsRetainedExact": true,
+    "toolRows": 10,
+    "additionalSupport": [
+      "go.env",
+      "src/go.mod",
+      "src/go.sum"
+    ],
+    "pkgIncludeRows": [
+      "asm_amd64.h",
+      "asm_ppc64x.h",
+      "asm_riscv64.h",
+      "funcdata.h",
+      "textflag.h"
+    ],
+    "architectureScope": "The three non-arm64 pkg/include rows are existing finite directory support, not evidence that arm64 compilation consumes those headers.",
+    "GNUAndLoaderInputsNotAdded": true
+  },
+  "correctionsAndLimits": {
+    "old10ConverterRemoved": true,
+    "full11Reuse": true,
+    "stableFields": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "onlyRefreshableFields": [
+      8,
+      9,
+      10
+    ],
+    "prospectiveWholeRefreshAndEOFRequestsAdmittedBeforeAnyPayload": true,
+    "eachReadRequestedBytesAdmittedBeforeSyscall": true,
+    "allReturnedBytesActuallyCharged": true,
+    "noSameIdentityPayloadReplay": true,
+    "SDKClosedMembershipAudits": [
+      "before all-source metadata admission",
+      "after input reads and before evidence encoding",
+      "after evidence readback"
+    ],
+    "allFileMetadataFinalAfterActualWrite": true,
+    "wholeEvidencePersistenceFunctionsUnchanged": true,
+    "sourcePathsAndOutputDifferent": true,
+    "noCurrentCacheOrSourceMutation": true,
+    "sourceOnlyValidation": "Exact V8 string/map/hash/inverse analysis only; Python syntax/import/host execution not performed."
+  }
+}

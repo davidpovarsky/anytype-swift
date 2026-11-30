@@ -1,0 +1,3342 @@
+{
+  "schema": "pinkha-c-journal68-sdk827-graph-exact-derivation-v1",
+  "status": "SOURCE_DATA_ONLY_NOT_RUNTIME_ACCEPTANCE",
+  "predecessor": {
+    "gitBlob": "be82401f4699ef7afdff59661027bce762b4a58a",
+    "bytes": 1200562,
+    "sha256": "3bab37cecbd14979c10ca33498273605b0f1524d9a93df97b8228375826829d5"
+  },
+  "current": {
+    "gitBlob": "7bfc9413db984ca8569e730820b7765dc5911c7d",
+    "bytes": 1209638,
+    "sha256": "971991ddcad58c1a84c1d6edd4d96c45d3871a9c5277e0f0af0a0871bf8ea0b0"
+  },
+  "counts": {
+    "descriptionReplacements": 3,
+    "unchangedDescriptions": 360,
+    "moduleMetadataReplacements": 1,
+    "retainedModules": 35,
+    "priorSDKRows": 46,
+    "currentSDKRows": 50,
+    "appendedSDKRows": 4,
+    "unchangedExternalRows": 2006
+  },
+  "encoding": "Both whole JSON bodies are UTF8 JSON.stringify(value,null,2) plus one LF; all old array order retained, four new source rows appended in ascending canonical path order.",
+  "topLevel": {
+    "before": {
+      "schema": "pinkha-c-journal68-current596-compact-closure-v1",
+      "status": "RETAINED_METADATA_MAPPING_ONLY_NOT_SOURCE_BYTE_OR_COMPILER_ADMISSION",
+      "inputs": [
+        {
+          "role": "retained594",
+          "gitBlob": "709decad6e0f1bdaf0d395cd1a7dd8b61f152deb",
+          "bytes": 2241722,
+          "sha256": "b86bde38f5c70b652f85db633976455c0e9b520276f0973fa91321df971109ba"
+        },
+        {
+          "role": "freshTest",
+          "gitBlob": "fd35c2d36617304869930201c77339f9ef16ae52",
+          "bytes": 164366,
+          "sha256": "65a6c9e416fd950e7765dbcd2b7d42fd875f4dfcf7d12bcf4c3a1cbaa7c36127"
+        },
+        {
+          "role": "freshAPI",
+          "gitBlob": "bbcedacb04114d65eabcdaf1279b9793817300df",
+          "bytes": 23894,
+          "sha256": "a4ef8977075ad78a482f6aad349a5ac1f83984b8e41cc9ce9215018e99601f2d"
+        },
+        {
+          "role": "summary",
+          "gitBlob": "49db93e41b554b9d7f41618f26d2b3b0cc506968",
+          "bytes": 152581,
+          "sha256": "07d1e079f818ba63049bd2d61cc2ce839d6985e5a3e9423e3ef046d0ad306176"
+        },
+        {
+          "role": "primary",
+          "gitBlob": "7c4adc3d54a88066f8d8c33f1e87e7ab68d95f3b",
+          "bytes": 178382,
+          "sha256": "eb96928fd2d5f41a1e6123c0410bc521bdc997131eda85c8bb9e31c83ce49ea9"
+        },
+        {
+          "role": "map787",
+          "gitBlob": "ab9be5fffac239e0a007a068a7c737e3f72ae445",
+          "bytes": 155086,
+          "sha256": "9706fa448795c313dd290c20376e43c9964006d5dee7b09123dd5f3e19f28126"
+        },
+        {
+          "role": "bundle787",
+          "gitBlob": "e4a542e54d13866e21cb741e4d3e1c078fc01636",
+          "bytes": 1167865,
+          "sha256": "502ac0f38456166b3f43b9d069ac5676ae82c50da385383fd007b5cb29ed8eaf"
+        }
+      ],
+      "rootPackage": "github.com/anyproto/any-sync-sdk/internal/migrationintent",
+      "syntheticTestEntry": "github.com/anyproto/any-sync-sdk/internal/migrationintent.test",
+      "construction": {
+        "currentRecords": 596,
+        "freshRecords": 14,
+        "reusedRecords": 582,
+        "oldRecords": 594,
+        "overriddenOldIdentities": 12,
+        "rootDeclaredDependencyCount": 362,
+        "directImportExpansionCount": 362,
+        "implicitBuildDependency": "runtime/cgo",
+        "closedDescriptionCount": 363,
+        "rule": "Start with actual synthetic testmain; admit its entire explicit Deps including implicit runtime/cgo, join all identities to current596, and check every direct import via its ImportMap. No dependency guessing."
+      },
+      "counts": {
+        "existingPhysicalSourceFiles": 2052,
+        "goToolchainFiles": 1336,
+        "moduleCacheFiles": 670,
+        "sdk787Files": 46,
+        "sdk787DirectBytes": 431139,
+        "moduleIdentitiesIncludingSDK": 36,
+        "sourceAdditions": 2,
+        "proposedDirectPhysicalSourceFiles": 2054,
+        "proposedCompleteSDKFiles": 789,
+        "proposedCompleteSDKBytes": 7264315
+      },
+      "generatedTestEntry": [
+        {
+          "path": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/cache/f3/f370f5982d5b4ef2e10e245bb4cee6a842886fe3b549d55795bd5e58af730c55-d",
+          "field": "GoFiles",
+          "producer": "go test generates the test entrypoint; retained metadata path is not an admitted original input"
+        }
+      ],
+      "pathTranslation": {
+        "sdkDescriptionRoots": [
+          "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/candidate",
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate"
+        ],
+        "sdkByteAuthority": {
+          "gitBlob": "ab9be5fffac239e0a007a068a7c737e3f72ae445",
+          "bytes": 155086,
+          "sha256": "9706fa448795c313dd290c20376e43c9964006d5dee7b09123dd5f3e19f28126"
+        },
+        "moduleDescriptionRoots": [
+          "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/module-cache-view",
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/module-cache-view"
+        ],
+        "modulePhysicalOrigin": "/root/go/pkg/mod",
+        "goRoot": "/mnt/development/toolchains/go1.27.4/go",
+        "meaning": "Historical descriptions are translated only by these exact roots; SDK bytes join current787. External module/toolchain bytes remain a future physical admission."
+      },
+      "additions": [
+        {
+          "path": "internal/migrationintent/structural_editor_group.go",
+          "gitBlob": "bfe9915ddeab40537ae9c53bb6e25bfddf1b8609",
+          "bytes": 13137,
+          "sha256": "eaf4e32141be25d9816c60d4aa18ca46cddd11b4fbcf82be4f180dce4c0841a4"
+        },
+        {
+          "path": "internal/migrationintent/structural_editor_group_test.go",
+          "gitBlob": "cdba285279801ce5b5753ba4fb4f3abc202647e9",
+          "bytes": 27348,
+          "sha256": "6d54e9d9e41ad8917e56a4d2e67a2913e8d5b5950d1e5aefa13b6fe4646af4c0"
+        }
+      ],
+      "limitations": [
+        "Description closure does not qualify current file bytes, symlink targets, C compiler headers/libraries, installed toolchain or cached artifacts.",
+        "The generated testmain is evidence of the actual metadata identity only; it will be regenerated by Go and is not copied as an original source.",
+        "No host observation, parse, compile, test, cache-hit or resource-fit claim."
+      ],
+      "expandedCheckpoint": {
+        "gitBlob": "7b2e430bddbff8b5ce75dd8535f1cc2b763443a9",
+        "bytes": 1878158,
+        "sha256": "26c6686b1643742af10fc99d17607a272753a13941630278f1d954db1ed067cb"
+      },
+      "rootDeclaredDependencies": [
+        "bufio",
+        "bytes",
+        "cmp",
+        "compress/flate",
+        "compress/gzip",
+        "compress/zlib",
+        "container/list",
+        "context",
+        "crypto",
+        "crypto/aes",
+        "crypto/cipher",
+        "crypto/des",
+        "crypto/dsa",
+        "crypto/ecdh",
+        "crypto/ecdsa",
+        "crypto/ed25519",
+        "crypto/elliptic",
+        "crypto/fips140",
+        "crypto/hkdf",
+        "crypto/hmac",
+        "crypto/hpke",
+        "crypto/internal/boring",
+        "crypto/internal/boring/bbig",
+        "crypto/internal/boring/sig",
+        "crypto/internal/constanttime",
+        "crypto/internal/entropy/v1.0.0",
+        "crypto/internal/fips140",
+        "crypto/internal/fips140/aes",
+        "crypto/internal/fips140/aes/gcm",
+        "crypto/internal/fips140/alias",
+        "crypto/internal/fips140/bigmod",
+        "crypto/internal/fips140/check",
+        "crypto/internal/fips140/drbg",
+        "crypto/internal/fips140/ecdh",
+        "crypto/internal/fips140/ecdsa",
+        "crypto/internal/fips140/ed25519",
+        "crypto/internal/fips140/edwards25519",
+        "crypto/internal/fips140/edwards25519/field",
+        "crypto/internal/fips140/hkdf",
+        "crypto/internal/fips140/hmac",
+        "crypto/internal/fips140/mldsa",
+        "crypto/internal/fips140/mlkem",
+        "crypto/internal/fips140/nistec",
+        "crypto/internal/fips140/nistec/fiat",
+        "crypto/internal/fips140/pbkdf2",
+        "crypto/internal/fips140/rsa",
+        "crypto/internal/fips140/sha256",
+        "crypto/internal/fips140/sha3",
+        "crypto/internal/fips140/sha512",
+        "crypto/internal/fips140/subtle",
+        "crypto/internal/fips140/tls12",
+        "crypto/internal/fips140/tls13",
+        "crypto/internal/fips140cache",
+        "crypto/internal/fips140deps/byteorder",
+        "crypto/internal/fips140deps/cpu",
+        "crypto/internal/fips140deps/godebug",
+        "crypto/internal/fips140deps/time",
+        "crypto/internal/fips140hash",
+        "crypto/internal/fips140only",
+        "crypto/internal/impl",
+        "crypto/internal/rand",
+        "crypto/internal/randutil",
+        "crypto/internal/sysrand",
+        "crypto/md5",
+        "crypto/mldsa",
+        "crypto/mlkem",
+        "crypto/pbkdf2",
+        "crypto/rand",
+        "crypto/rc4",
+        "crypto/rsa",
+        "crypto/sha1",
+        "crypto/sha256",
+        "crypto/sha3",
+        "crypto/sha512",
+        "crypto/subtle",
+        "crypto/tls",
+        "crypto/tls/internal/fips140tls",
+        "crypto/x509",
+        "crypto/x509/pkix",
+        "embed",
+        "encoding",
+        "encoding/asn1",
+        "encoding/base32",
+        "encoding/base64",
+        "encoding/binary",
+        "encoding/hex",
+        "encoding/json",
+        "encoding/json/internal",
+        "encoding/json/internal/jsonflags",
+        "encoding/json/internal/jsonopts",
+        "encoding/json/internal/jsonwire",
+        "encoding/json/jsontext",
+        "encoding/json/v2",
+        "encoding/pem",
+        "errors",
+        "filippo.io/edwards25519",
+        "filippo.io/edwards25519/field",
+        "flag",
+        "fmt",
+        "github.com/anyproto/any-store/v2",
+        "github.com/anyproto/any-store/v2/anyenc",
+        "github.com/anyproto/any-store/v2/anyenc/anyencutil",
+        "github.com/anyproto/any-store/v2/internal/aggregate",
+        "github.com/anyproto/any-store/v2/internal/btree",
+        "github.com/anyproto/any-store/v2/internal/buildpool",
+        "github.com/anyproto/any-store/v2/internal/durability",
+        "github.com/anyproto/any-store/v2/internal/durability/sentinel",
+        "github.com/anyproto/any-store/v2/internal/fts",
+        "github.com/anyproto/any-store/v2/internal/parser",
+        "github.com/anyproto/any-store/v2/internal/qplanner",
+        "github.com/anyproto/any-store/v2/internal/simd",
+        "github.com/anyproto/any-store/v2/internal/simd/asm",
+        "github.com/anyproto/any-store/v2/internal/vecf",
+        "github.com/anyproto/any-store/v2/internal/vindex",
+        "github.com/anyproto/any-store/v2/internal/vivf",
+        "github.com/anyproto/any-store/v2/query",
+        "github.com/anyproto/any-store/v2/syncpool",
+        "github.com/anyproto/any-sync-sdk/internal/anyencx",
+        "github.com/anyproto/any-sync-sdk/internal/bookmarkcreate",
+        "github.com/anyproto/any-sync-sdk/internal/crdt",
+        "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]",
+        "github.com/anyproto/any-sync-sdk/internal/payloads",
+        "github.com/anyproto/any-sync-sdk/internal/schema",
+        "github.com/anyproto/any-sync/util/crc16",
+        "github.com/anyproto/any-sync/util/crypto",
+        "github.com/anyproto/any-sync/util/crypto/cryptoproto",
+        "github.com/anyproto/any-sync/util/ethereum/accounts",
+        "github.com/anyproto/any-sync/util/strkey",
+        "github.com/anyproto/go-bip39",
+        "github.com/anyproto/go-bip39/wordlists",
+        "github.com/anyproto/go-slip10",
+        "github.com/anyproto/go-slip21",
+        "github.com/anyproto/lexid",
+        "github.com/cespare/xxhash/v2",
+        "github.com/decred/dcrd/dcrec/secp256k1/v4",
+        "github.com/decred/dcrd/dcrec/secp256k1/v4/ecdsa",
+        "github.com/ipfs/go-cid",
+        "github.com/klauspost/compress/internal/le",
+        "github.com/klauspost/compress/internal/race",
+        "github.com/klauspost/compress/s2",
+        "github.com/klauspost/cpuid/v2",
+        "github.com/libp2p/go-buffer-pool",
+        "github.com/libp2p/go-libp2p/core/crypto",
+        "github.com/libp2p/go-libp2p/core/crypto/pb",
+        "github.com/libp2p/go-libp2p/core/internal/catch",
+        "github.com/libp2p/go-libp2p/core/peer",
+        "github.com/libp2p/go-libp2p/core/peer/pb",
+        "github.com/libp2p/go-libp2p/core/record",
+        "github.com/libp2p/go-libp2p/core/record/pb",
+        "github.com/mr-tron/base58",
+        "github.com/mr-tron/base58/base58",
+        "github.com/multiformats/go-base32",
+        "github.com/multiformats/go-base36",
+        "github.com/multiformats/go-multiaddr",
+        "github.com/multiformats/go-multiaddr/x/meg",
+        "github.com/multiformats/go-multibase",
+        "github.com/multiformats/go-multicodec",
+        "github.com/multiformats/go-multihash",
+        "github.com/multiformats/go-multihash/core",
+        "github.com/multiformats/go-multihash/register/all",
+        "github.com/multiformats/go-multihash/register/blake2",
+        "github.com/multiformats/go-multihash/register/blake3",
+        "github.com/multiformats/go-multihash/register/miniosha256",
+        "github.com/multiformats/go-multihash/register/murmur3",
+        "github.com/multiformats/go-multihash/register/sha256",
+        "github.com/multiformats/go-multihash/register/sha3",
+        "github.com/multiformats/go-varint",
+        "github.com/planetscale/vtprotobuf/protohelpers",
+        "github.com/rivo/uniseg",
+        "github.com/spaolacci/murmur3",
+        "github.com/stretchr/testify/assert",
+        "github.com/stretchr/testify/assert/yaml",
+        "github.com/stretchr/testify/internal/difflib",
+        "github.com/stretchr/testify/internal/spew",
+        "github.com/stretchr/testify/require",
+        "github.com/valyala/fastjson",
+        "github.com/valyala/fastjson/fastfloat",
+        "github.com/zeebo/xxh3",
+        "go.yaml.in/yaml/v3",
+        "go/ast",
+        "go/build/constraint",
+        "go/parser",
+        "go/scanner",
+        "go/token",
+        "golang.org/x/crypto/blake2b",
+        "golang.org/x/crypto/blake2s",
+        "golang.org/x/crypto/chacha20",
+        "golang.org/x/crypto/chacha20poly1305",
+        "golang.org/x/crypto/curve25519",
+        "golang.org/x/crypto/hkdf",
+        "golang.org/x/crypto/internal/alias",
+        "golang.org/x/crypto/internal/poly1305",
+        "golang.org/x/crypto/nacl/box",
+        "golang.org/x/crypto/nacl/secretbox",
+        "golang.org/x/crypto/pbkdf2",
+        "golang.org/x/crypto/salsa20/salsa",
+        "golang.org/x/crypto/sha3",
+        "golang.org/x/exp/constraints",
+        "golang.org/x/exp/slices",
+        "golang.org/x/sys/cpu",
+        "golang.org/x/text/cases",
+        "golang.org/x/text/internal",
+        "golang.org/x/text/internal/language",
+        "golang.org/x/text/internal/language/compact",
+        "golang.org/x/text/internal/tag",
+        "golang.org/x/text/language",
+        "golang.org/x/text/transform",
+        "golang.org/x/text/unicode/norm",
+        "google.golang.org/protobuf/encoding/prototext",
+        "google.golang.org/protobuf/encoding/protowire",
+        "google.golang.org/protobuf/internal/descfmt",
+        "google.golang.org/protobuf/internal/descopts",
+        "google.golang.org/protobuf/internal/detrand",
+        "google.golang.org/protobuf/internal/editiondefaults",
+        "google.golang.org/protobuf/internal/encoding/defval",
+        "google.golang.org/protobuf/internal/encoding/messageset",
+        "google.golang.org/protobuf/internal/encoding/tag",
+        "google.golang.org/protobuf/internal/encoding/text",
+        "google.golang.org/protobuf/internal/errors",
+        "google.golang.org/protobuf/internal/filedesc",
+        "google.golang.org/protobuf/internal/filetype",
+        "google.golang.org/protobuf/internal/flags",
+        "google.golang.org/protobuf/internal/genid",
+        "google.golang.org/protobuf/internal/impl",
+        "google.golang.org/protobuf/internal/order",
+        "google.golang.org/protobuf/internal/pragma",
+        "google.golang.org/protobuf/internal/protolazy",
+        "google.golang.org/protobuf/internal/set",
+        "google.golang.org/protobuf/internal/strs",
+        "google.golang.org/protobuf/internal/version",
+        "google.golang.org/protobuf/proto",
+        "google.golang.org/protobuf/reflect/protoreflect",
+        "google.golang.org/protobuf/reflect/protoregistry",
+        "google.golang.org/protobuf/runtime/protoiface",
+        "google.golang.org/protobuf/runtime/protoimpl",
+        "hash",
+        "hash/adler32",
+        "hash/crc32",
+        "hash/fnv",
+        "internal/abi",
+        "internal/asan",
+        "internal/bisect",
+        "internal/bytealg",
+        "internal/byteorder",
+        "internal/chacha8rand",
+        "internal/coverage/rtcov",
+        "internal/cpu",
+        "internal/filepathlite",
+        "internal/fmtsort",
+        "internal/fuzz",
+        "internal/gate",
+        "internal/goarch",
+        "internal/godebug",
+        "internal/godebugs",
+        "internal/goexperiment",
+        "internal/goos",
+        "internal/msan",
+        "internal/nettest",
+        "internal/nettrace",
+        "internal/oserror",
+        "internal/poll",
+        "internal/profilerecord",
+        "internal/race",
+        "internal/reflectlite",
+        "internal/runtime/atomic",
+        "internal/runtime/cgroup",
+        "internal/runtime/exithook",
+        "internal/runtime/gc",
+        "internal/runtime/gc/scan",
+        "internal/runtime/maps",
+        "internal/runtime/math",
+        "internal/runtime/pprof/label",
+        "internal/runtime/sys",
+        "internal/runtime/syscall/linux",
+        "internal/saferio",
+        "internal/singleflight",
+        "internal/strconv",
+        "internal/stringslite",
+        "internal/sync",
+        "internal/synctest",
+        "internal/syscall/execenv",
+        "internal/syscall/unix",
+        "internal/sysinfo",
+        "internal/testlog",
+        "internal/trace/tracev2",
+        "internal/unsafeheader",
+        "io",
+        "io/fs",
+        "io/ioutil",
+        "iter",
+        "log",
+        "log/internal",
+        "lukechampine.com/blake3",
+        "lukechampine.com/blake3/bao",
+        "lukechampine.com/blake3/guts",
+        "maps",
+        "math",
+        "math/big",
+        "math/bits",
+        "math/rand",
+        "math/rand/v2",
+        "mime",
+        "mime/multipart",
+        "mime/quotedprintable",
+        "net",
+        "net/http",
+        "net/http/httptest",
+        "net/http/httptrace",
+        "net/http/internal",
+        "net/http/internal/ascii",
+        "net/http/internal/http2",
+        "net/http/internal/httpcommon",
+        "net/http/internal/httpsfv",
+        "net/http/internal/testcert",
+        "net/netip",
+        "net/textproto",
+        "net/url",
+        "os",
+        "os/exec",
+        "os/signal",
+        "path",
+        "path/filepath",
+        "reflect",
+        "regexp",
+        "regexp/syntax",
+        "runtime",
+        "runtime/cgo",
+        "runtime/debug",
+        "runtime/pprof",
+        "runtime/trace",
+        "slices",
+        "sort",
+        "strconv",
+        "strings",
+        "sync",
+        "sync/atomic",
+        "syscall",
+        "testing",
+        "testing/internal/testdeps",
+        "text/tabwriter",
+        "time",
+        "unicode",
+        "unicode/utf16",
+        "unicode/utf8",
+        "unique",
+        "unsafe",
+        "vendor/golang.org/x/crypto/chacha20",
+        "vendor/golang.org/x/crypto/chacha20poly1305",
+        "vendor/golang.org/x/crypto/cryptobyte",
+        "vendor/golang.org/x/crypto/cryptobyte/asn1",
+        "vendor/golang.org/x/crypto/internal/alias",
+        "vendor/golang.org/x/crypto/internal/poly1305",
+        "vendor/golang.org/x/net/dns/dnsmessage",
+        "vendor/golang.org/x/net/http/httpguts",
+        "vendor/golang.org/x/net/http/httpproxy",
+        "vendor/golang.org/x/net/http2/hpack",
+        "vendor/golang.org/x/net/idna",
+        "vendor/golang.org/x/text/secure/bidirule",
+        "vendor/golang.org/x/text/transform",
+        "vendor/golang.org/x/text/unicode/bidi",
+        "vendor/golang.org/x/text/unicode/norm",
+        "weak"
+      ]
+    },
+    "after": {
+      "schema": "pinkha-c-journal68-sdk827-closed-metadata-graph-v2",
+      "status": "SOURCE_DATA_ONLY_CURRENT827_METADATA_AND_RETAINED_BYTE_WITNESS_JOIN_NOT_RUNTIME_ADMISSION",
+      "inputs": [
+        {
+          "role": "retained594",
+          "gitBlob": "709decad6e0f1bdaf0d395cd1a7dd8b61f152deb",
+          "bytes": 2241722,
+          "sha256": "b86bde38f5c70b652f85db633976455c0e9b520276f0973fa91321df971109ba"
+        },
+        {
+          "role": "freshTest",
+          "gitBlob": "fd35c2d36617304869930201c77339f9ef16ae52",
+          "bytes": 164366,
+          "sha256": "65a6c9e416fd950e7765dbcd2b7d42fd875f4dfcf7d12bcf4c3a1cbaa7c36127"
+        },
+        {
+          "role": "freshAPI",
+          "gitBlob": "bbcedacb04114d65eabcdaf1279b9793817300df",
+          "bytes": 23894,
+          "sha256": "a4ef8977075ad78a482f6aad349a5ac1f83984b8e41cc9ce9215018e99601f2d"
+        },
+        {
+          "role": "summary",
+          "gitBlob": "49db93e41b554b9d7f41618f26d2b3b0cc506968",
+          "bytes": 152581,
+          "sha256": "07d1e079f818ba63049bd2d61cc2ce839d6985e5a3e9423e3ef046d0ad306176"
+        },
+        {
+          "role": "primary",
+          "gitBlob": "7c4adc3d54a88066f8d8c33f1e87e7ab68d95f3b",
+          "bytes": 178382,
+          "sha256": "eb96928fd2d5f41a1e6123c0410bc521bdc997131eda85c8bb9e31c83ce49ea9"
+        },
+        {
+          "role": "map787",
+          "gitBlob": "ab9be5fffac239e0a007a068a7c737e3f72ae445",
+          "bytes": 155086,
+          "sha256": "9706fa448795c313dd290c20376e43c9964006d5dee7b09123dd5f3e19f28126"
+        },
+        {
+          "role": "bundle787",
+          "gitBlob": "e4a542e54d13866e21cb741e4d3e1c078fc01636",
+          "bytes": 1167865,
+          "sha256": "502ac0f38456166b3f43b9d069ac5676ae82c50da385383fd007b5cb29ed8eaf"
+        },
+        {
+          "role": "predecessorGraph",
+          "gitBlob": "be82401f4699ef7afdff59661027bce762b4a58a",
+          "bytes": 1200562,
+          "sha256": "3bab37cecbd14979c10ca33498273605b0f1524d9a93df97b8228375826829d5"
+        },
+        {
+          "role": "current827Tests",
+          "gitBlob": "bdb4fef54a1be1c1494ccddaccbe504299da2520",
+          "bytes": 58121,
+          "sha256": "48064f22d677e50f0155cc1046681956268de043532642a3059f822f073ea477"
+        },
+        {
+          "role": "current827CRDT",
+          "gitBlob": "5b2e0282acbadf50e0f8475a5c2910cd183e4956",
+          "bytes": 8405,
+          "sha256": "8684846ffada9b1fe3622bd1d8432ab8cf5cdf6d107b062b3adad985e474c648"
+        },
+        {
+          "role": "current827Map",
+          "gitBlob": "99c640567edea4134e0bea3eae2460353eb1e9b1",
+          "bytes": 164235,
+          "sha256": "beaab7a0f5f97d1dbcb3e0cbb526663ffc652c4df22fb0a8ac18c12773963425"
+        },
+        {
+          "role": "current827SourceAudit",
+          "gitBlob": "2ee6025efdf1a3df6a778bc1f78d0ef73f074be3",
+          "bytes": 719437,
+          "sha256": "7ad1029ee83eeab85b5a55b1d4894551cd3d1c525713c639b1c81fd66add85a8"
+        },
+        {
+          "role": "current827RootQualification",
+          "gitBlob": "b81499d14fd389fcda1e6cd3d70734ab4da6822e",
+          "bytes": 10450,
+          "sha256": "4a0ba7f7cd1fb5330183766e50d55e48c6ddd0082c15a91b4c1c785ce134e404"
+        },
+        {
+          "role": "sharedCurrent827Membership",
+          "gitBlob": "1f3939d962a00f64834708d31f9badf84c5bb2e7",
+          "bytes": 49257,
+          "sha256": "ccd866c3128e8d0276248620d833c5ab71c779d8c7e628374ce030350a4df483"
+        },
+        {
+          "role": "priorPublicInputWitness",
+          "gitBlob": "49149c890e0271e0f1b0240e0f69dda503d44778",
+          "bytes": 947610,
+          "sha256": "6ce8a5887d3f78f4b45b1ece5ea49cc8ebe5d634c842133172dcf5a2b9fc0d15"
+        },
+        {
+          "role": "priorPublicInputRootQualification",
+          "gitBlob": "7f313c75ab398431be1983f70c1308464b9ca1ab",
+          "bytes": 6709,
+          "sha256": "f7bdc3abd3cad10a697792467dc3e0f37060d141d886ae3dab74d9ca9908a027"
+        },
+        {
+          "role": "unchangedJournalSelection",
+          "gitBlob": "438b623ce14caf4f5803a4fd0dc92903fbe70c75",
+          "bytes": 9788,
+          "sha256": "dea71d0a02419c607ea6af32885d5bdf079d6c2625f2bc16b5283a3b17388fa1"
+        }
+      ],
+      "rootPackage": "github.com/anyproto/any-sync-sdk/internal/migrationintent",
+      "syntheticTestEntry": "github.com/anyproto/any-sync-sdk/internal/migrationintent.test",
+      "construction": {
+        "retainedDescriptionPool": 596,
+        "actualFreshRecords": 7,
+        "freshReachableRecords": 3,
+        "unchangedReachableDescriptions": 360,
+        "rootDeclaredDependencyCount": 362,
+        "directImportExpansionCount": 362,
+        "implicitBuildDependency": "runtime/cgo",
+        "closedDescriptionCount": 363,
+        "ordinaryMigrationintentDescriptionReachable": false,
+        "rule": "Retain the exact old363 identities; require the new actual synthetic testmain.Deps to equal all362 old declared dependencies. Replace only the three reachable current827 descriptions, resolve every direct import through its own ImportMap, and retain runtime/cgo as the explicit implicit build dependency. The separately returned ordinary migrationintent row is not substituted for its real ForTest variant."
+      },
+      "counts": {
+        "physicalDirectSourceFiles": 2056,
+        "goToolchainFiles": 1336,
+        "moduleCacheFiles": 670,
+        "sdk827Files": 50,
+        "sdk827DirectBytes": 486254,
+        "moduleIdentitiesIncludingSDK": 36,
+        "oldSDKDirectFilesRetainedExactly": 46,
+        "currentSDKDirectAdditions": 4,
+        "completeSDKFiles": 827,
+        "completeSDKBytes": 7738111,
+        "currentInputWitnessRows": 2087,
+        "compiledExternalSourceWitnessRows": 2006,
+        "moduleModControlWitnessRows": 69,
+        "goPkgIncludeWitnessRows": 2,
+        "driverVersionAndGoToolWitnessRows": 10
+      },
+      "generatedTestEntry": [
+        {
+          "path": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/cache/eb/eb27824435d57518a3fec99d5cf45198ae3ad363eb0138f3ad120500be3ad71f-d",
+          "field": "GoFiles",
+          "producer": "The exact current827 metadata-generated testmain path is retained only as metadata. The future one Go test invocation generates and audits its own testmain; this old cache file is not copied, read, mounted as source, or credited."
+        }
+      ],
+      "pathTranslation": {
+        "sdkDescriptionRoots": [
+          "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/candidate",
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate",
+          "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate"
+        ],
+        "sdkByteAuthority": {
+          "gitBlob": "99c640567edea4134e0bea3eae2460353eb1e9b1",
+          "bytes": 164235,
+          "sha256": "beaab7a0f5f97d1dbcb3e0cbb526663ffc652c4df22fb0a8ac18c12773963425"
+        },
+        "sdkCurrentObservedCandidate": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate",
+        "sdkCurrentObservedOwner": [
+          "2049",
+          "2898352",
+          "16832",
+          "0",
+          "0"
+        ],
+        "moduleDescriptionRoots": [
+          "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/module-cache-view",
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/module-cache-view",
+          "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/module-cache-view"
+        ],
+        "modulePhysicalOrigin": "/root/go/pkg/mod",
+        "goRoot": "/mnt/development/toolchains/go1.27.4/go",
+        "meaning": "Historical descriptions retain their original raw paths. SDK source names join the complete current827 map and actual source audit; external paths translate only through the explicit retained roots to the already-qualified2087-input witness. Source provenance modes are distinct from the current0600 private physical stage. Future runtime must freshly bind complete metadata and its owned copies."
+      },
+      "additions": [],
+      "limitations": [
+        "The current827 metadata/source qualification and retained public-input witness are actual earlier observations, not a fresh runtime full11 admission or permission to compile.",
+        "All original8 parents and60 children remain NOT_RUN; ordinary package initialization still executes in any future test binary, while all old test methods remain unselected.",
+        "The current complete SDK827 graph retains authored7d66/5829 bytes. The prior isolated789 graph used distinct actual gofmt outputs; no byte identity or accepted runtime status is transferred between them.",
+        "The two genuine Cgo packages and all external direct sources/control witnesses remain unchanged. The separately reviewed GNU probe still requires Root's original successful runtime and complete artifact qualification; no C compiler/header/linker acceptance is inferred here.",
+        "The generated current testmain is metadata only and no completed metadata-cache payload is a future input.",
+        "Current source audit retains original ten-field metadata and explicit atime-only exceptions; st_blocks is absent. Future runtime must obtain and preserve its own complete eleven-field identities. No field is invented.",
+        "No host action, Python/Go parsing, GNU action, compiler, test, source mutation or cache acceptance occurred in this derivation."
+      ],
+      "expandedCheckpoint": {
+        "gitBlob": "7b2e430bddbff8b5ce75dd8535f1cc2b763443a9",
+        "bytes": 1878158,
+        "sha256": "26c6686b1643742af10fc99d17607a272753a13941630278f1d954db1ed067cb",
+        "scope": "Preserved historical787 expansion only; not substituted for current827 source authority."
+      },
+      "rootDeclaredDependencies": [
+        "bufio",
+        "bytes",
+        "cmp",
+        "compress/flate",
+        "compress/gzip",
+        "compress/zlib",
+        "container/list",
+        "context",
+        "crypto",
+        "crypto/aes",
+        "crypto/cipher",
+        "crypto/des",
+        "crypto/dsa",
+        "crypto/ecdh",
+        "crypto/ecdsa",
+        "crypto/ed25519",
+        "crypto/elliptic",
+        "crypto/fips140",
+        "crypto/hkdf",
+        "crypto/hmac",
+        "crypto/hpke",
+        "crypto/internal/boring",
+        "crypto/internal/boring/bbig",
+        "crypto/internal/boring/sig",
+        "crypto/internal/constanttime",
+        "crypto/internal/entropy/v1.0.0",
+        "crypto/internal/fips140",
+        "crypto/internal/fips140/aes",
+        "crypto/internal/fips140/aes/gcm",
+        "crypto/internal/fips140/alias",
+        "crypto/internal/fips140/bigmod",
+        "crypto/internal/fips140/check",
+        "crypto/internal/fips140/drbg",
+        "crypto/internal/fips140/ecdh",
+        "crypto/internal/fips140/ecdsa",
+        "crypto/internal/fips140/ed25519",
+        "crypto/internal/fips140/edwards25519",
+        "crypto/internal/fips140/edwards25519/field",
+        "crypto/internal/fips140/hkdf",
+        "crypto/internal/fips140/hmac",
+        "crypto/internal/fips140/mldsa",
+        "crypto/internal/fips140/mlkem",
+        "crypto/internal/fips140/nistec",
+        "crypto/internal/fips140/nistec/fiat",
+        "crypto/internal/fips140/pbkdf2",
+        "crypto/internal/fips140/rsa",
+        "crypto/internal/fips140/sha256",
+        "crypto/internal/fips140/sha3",
+        "crypto/internal/fips140/sha512",
+        "crypto/internal/fips140/subtle",
+        "crypto/internal/fips140/tls12",
+        "crypto/internal/fips140/tls13",
+        "crypto/internal/fips140cache",
+        "crypto/internal/fips140deps/byteorder",
+        "crypto/internal/fips140deps/cpu",
+        "crypto/internal/fips140deps/godebug",
+        "crypto/internal/fips140deps/time",
+        "crypto/internal/fips140hash",
+        "crypto/internal/fips140only",
+        "crypto/internal/impl",
+        "crypto/internal/rand",
+        "crypto/internal/randutil",
+        "crypto/internal/sysrand",
+        "crypto/md5",
+        "crypto/mldsa",
+        "crypto/mlkem",
+        "crypto/pbkdf2",
+        "crypto/rand",
+        "crypto/rc4",
+        "crypto/rsa",
+        "crypto/sha1",
+        "crypto/sha256",
+        "crypto/sha3",
+        "crypto/sha512",
+        "crypto/subtle",
+        "crypto/tls",
+        "crypto/tls/internal/fips140tls",
+        "crypto/x509",
+        "crypto/x509/pkix",
+        "embed",
+        "encoding",
+        "encoding/asn1",
+        "encoding/base32",
+        "encoding/base64",
+        "encoding/binary",
+        "encoding/hex",
+        "encoding/json",
+        "encoding/json/internal",
+        "encoding/json/internal/jsonflags",
+        "encoding/json/internal/jsonopts",
+        "encoding/json/internal/jsonwire",
+        "encoding/json/jsontext",
+        "encoding/json/v2",
+        "encoding/pem",
+        "errors",
+        "filippo.io/edwards25519",
+        "filippo.io/edwards25519/field",
+        "flag",
+        "fmt",
+        "github.com/anyproto/any-store/v2",
+        "github.com/anyproto/any-store/v2/anyenc",
+        "github.com/anyproto/any-store/v2/anyenc/anyencutil",
+        "github.com/anyproto/any-store/v2/internal/aggregate",
+        "github.com/anyproto/any-store/v2/internal/btree",
+        "github.com/anyproto/any-store/v2/internal/buildpool",
+        "github.com/anyproto/any-store/v2/internal/durability",
+        "github.com/anyproto/any-store/v2/internal/durability/sentinel",
+        "github.com/anyproto/any-store/v2/internal/fts",
+        "github.com/anyproto/any-store/v2/internal/parser",
+        "github.com/anyproto/any-store/v2/internal/qplanner",
+        "github.com/anyproto/any-store/v2/internal/simd",
+        "github.com/anyproto/any-store/v2/internal/simd/asm",
+        "github.com/anyproto/any-store/v2/internal/vecf",
+        "github.com/anyproto/any-store/v2/internal/vindex",
+        "github.com/anyproto/any-store/v2/internal/vivf",
+        "github.com/anyproto/any-store/v2/query",
+        "github.com/anyproto/any-store/v2/syncpool",
+        "github.com/anyproto/any-sync-sdk/internal/anyencx",
+        "github.com/anyproto/any-sync-sdk/internal/bookmarkcreate",
+        "github.com/anyproto/any-sync-sdk/internal/crdt",
+        "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]",
+        "github.com/anyproto/any-sync-sdk/internal/payloads",
+        "github.com/anyproto/any-sync-sdk/internal/schema",
+        "github.com/anyproto/any-sync/util/crc16",
+        "github.com/anyproto/any-sync/util/crypto",
+        "github.com/anyproto/any-sync/util/crypto/cryptoproto",
+        "github.com/anyproto/any-sync/util/ethereum/accounts",
+        "github.com/anyproto/any-sync/util/strkey",
+        "github.com/anyproto/go-bip39",
+        "github.com/anyproto/go-bip39/wordlists",
+        "github.com/anyproto/go-slip10",
+        "github.com/anyproto/go-slip21",
+        "github.com/anyproto/lexid",
+        "github.com/cespare/xxhash/v2",
+        "github.com/decred/dcrd/dcrec/secp256k1/v4",
+        "github.com/decred/dcrd/dcrec/secp256k1/v4/ecdsa",
+        "github.com/ipfs/go-cid",
+        "github.com/klauspost/compress/internal/le",
+        "github.com/klauspost/compress/internal/race",
+        "github.com/klauspost/compress/s2",
+        "github.com/klauspost/cpuid/v2",
+        "github.com/libp2p/go-buffer-pool",
+        "github.com/libp2p/go-libp2p/core/crypto",
+        "github.com/libp2p/go-libp2p/core/crypto/pb",
+        "github.com/libp2p/go-libp2p/core/internal/catch",
+        "github.com/libp2p/go-libp2p/core/peer",
+        "github.com/libp2p/go-libp2p/core/peer/pb",
+        "github.com/libp2p/go-libp2p/core/record",
+        "github.com/libp2p/go-libp2p/core/record/pb",
+        "github.com/mr-tron/base58",
+        "github.com/mr-tron/base58/base58",
+        "github.com/multiformats/go-base32",
+        "github.com/multiformats/go-base36",
+        "github.com/multiformats/go-multiaddr",
+        "github.com/multiformats/go-multiaddr/x/meg",
+        "github.com/multiformats/go-multibase",
+        "github.com/multiformats/go-multicodec",
+        "github.com/multiformats/go-multihash",
+        "github.com/multiformats/go-multihash/core",
+        "github.com/multiformats/go-multihash/register/all",
+        "github.com/multiformats/go-multihash/register/blake2",
+        "github.com/multiformats/go-multihash/register/blake3",
+        "github.com/multiformats/go-multihash/register/miniosha256",
+        "github.com/multiformats/go-multihash/register/murmur3",
+        "github.com/multiformats/go-multihash/register/sha256",
+        "github.com/multiformats/go-multihash/register/sha3",
+        "github.com/multiformats/go-varint",
+        "github.com/planetscale/vtprotobuf/protohelpers",
+        "github.com/rivo/uniseg",
+        "github.com/spaolacci/murmur3",
+        "github.com/stretchr/testify/assert",
+        "github.com/stretchr/testify/assert/yaml",
+        "github.com/stretchr/testify/internal/difflib",
+        "github.com/stretchr/testify/internal/spew",
+        "github.com/stretchr/testify/require",
+        "github.com/valyala/fastjson",
+        "github.com/valyala/fastjson/fastfloat",
+        "github.com/zeebo/xxh3",
+        "go.yaml.in/yaml/v3",
+        "go/ast",
+        "go/build/constraint",
+        "go/parser",
+        "go/scanner",
+        "go/token",
+        "golang.org/x/crypto/blake2b",
+        "golang.org/x/crypto/blake2s",
+        "golang.org/x/crypto/chacha20",
+        "golang.org/x/crypto/chacha20poly1305",
+        "golang.org/x/crypto/curve25519",
+        "golang.org/x/crypto/hkdf",
+        "golang.org/x/crypto/internal/alias",
+        "golang.org/x/crypto/internal/poly1305",
+        "golang.org/x/crypto/nacl/box",
+        "golang.org/x/crypto/nacl/secretbox",
+        "golang.org/x/crypto/pbkdf2",
+        "golang.org/x/crypto/salsa20/salsa",
+        "golang.org/x/crypto/sha3",
+        "golang.org/x/exp/constraints",
+        "golang.org/x/exp/slices",
+        "golang.org/x/sys/cpu",
+        "golang.org/x/text/cases",
+        "golang.org/x/text/internal",
+        "golang.org/x/text/internal/language",
+        "golang.org/x/text/internal/language/compact",
+        "golang.org/x/text/internal/tag",
+        "golang.org/x/text/language",
+        "golang.org/x/text/transform",
+        "golang.org/x/text/unicode/norm",
+        "google.golang.org/protobuf/encoding/prototext",
+        "google.golang.org/protobuf/encoding/protowire",
+        "google.golang.org/protobuf/internal/descfmt",
+        "google.golang.org/protobuf/internal/descopts",
+        "google.golang.org/protobuf/internal/detrand",
+        "google.golang.org/protobuf/internal/editiondefaults",
+        "google.golang.org/protobuf/internal/encoding/defval",
+        "google.golang.org/protobuf/internal/encoding/messageset",
+        "google.golang.org/protobuf/internal/encoding/tag",
+        "google.golang.org/protobuf/internal/encoding/text",
+        "google.golang.org/protobuf/internal/errors",
+        "google.golang.org/protobuf/internal/filedesc",
+        "google.golang.org/protobuf/internal/filetype",
+        "google.golang.org/protobuf/internal/flags",
+        "google.golang.org/protobuf/internal/genid",
+        "google.golang.org/protobuf/internal/impl",
+        "google.golang.org/protobuf/internal/order",
+        "google.golang.org/protobuf/internal/pragma",
+        "google.golang.org/protobuf/internal/protolazy",
+        "google.golang.org/protobuf/internal/set",
+        "google.golang.org/protobuf/internal/strs",
+        "google.golang.org/protobuf/internal/version",
+        "google.golang.org/protobuf/proto",
+        "google.golang.org/protobuf/reflect/protoreflect",
+        "google.golang.org/protobuf/reflect/protoregistry",
+        "google.golang.org/protobuf/runtime/protoiface",
+        "google.golang.org/protobuf/runtime/protoimpl",
+        "hash",
+        "hash/adler32",
+        "hash/crc32",
+        "hash/fnv",
+        "internal/abi",
+        "internal/asan",
+        "internal/bisect",
+        "internal/bytealg",
+        "internal/byteorder",
+        "internal/chacha8rand",
+        "internal/coverage/rtcov",
+        "internal/cpu",
+        "internal/filepathlite",
+        "internal/fmtsort",
+        "internal/fuzz",
+        "internal/gate",
+        "internal/goarch",
+        "internal/godebug",
+        "internal/godebugs",
+        "internal/goexperiment",
+        "internal/goos",
+        "internal/msan",
+        "internal/nettest",
+        "internal/nettrace",
+        "internal/oserror",
+        "internal/poll",
+        "internal/profilerecord",
+        "internal/race",
+        "internal/reflectlite",
+        "internal/runtime/atomic",
+        "internal/runtime/cgroup",
+        "internal/runtime/exithook",
+        "internal/runtime/gc",
+        "internal/runtime/gc/scan",
+        "internal/runtime/maps",
+        "internal/runtime/math",
+        "internal/runtime/pprof/label",
+        "internal/runtime/sys",
+        "internal/runtime/syscall/linux",
+        "internal/saferio",
+        "internal/singleflight",
+        "internal/strconv",
+        "internal/stringslite",
+        "internal/sync",
+        "internal/synctest",
+        "internal/syscall/execenv",
+        "internal/syscall/unix",
+        "internal/sysinfo",
+        "internal/testlog",
+        "internal/trace/tracev2",
+        "internal/unsafeheader",
+        "io",
+        "io/fs",
+        "io/ioutil",
+        "iter",
+        "log",
+        "log/internal",
+        "lukechampine.com/blake3",
+        "lukechampine.com/blake3/bao",
+        "lukechampine.com/blake3/guts",
+        "maps",
+        "math",
+        "math/big",
+        "math/bits",
+        "math/rand",
+        "math/rand/v2",
+        "mime",
+        "mime/multipart",
+        "mime/quotedprintable",
+        "net",
+        "net/http",
+        "net/http/httptest",
+        "net/http/httptrace",
+        "net/http/internal",
+        "net/http/internal/ascii",
+        "net/http/internal/http2",
+        "net/http/internal/httpcommon",
+        "net/http/internal/httpsfv",
+        "net/http/internal/testcert",
+        "net/netip",
+        "net/textproto",
+        "net/url",
+        "os",
+        "os/exec",
+        "os/signal",
+        "path",
+        "path/filepath",
+        "reflect",
+        "regexp",
+        "regexp/syntax",
+        "runtime",
+        "runtime/cgo",
+        "runtime/debug",
+        "runtime/pprof",
+        "runtime/trace",
+        "slices",
+        "sort",
+        "strconv",
+        "strings",
+        "sync",
+        "sync/atomic",
+        "syscall",
+        "testing",
+        "testing/internal/testdeps",
+        "text/tabwriter",
+        "time",
+        "unicode",
+        "unicode/utf16",
+        "unicode/utf8",
+        "unique",
+        "unsafe",
+        "vendor/golang.org/x/crypto/chacha20",
+        "vendor/golang.org/x/crypto/chacha20poly1305",
+        "vendor/golang.org/x/crypto/cryptobyte",
+        "vendor/golang.org/x/crypto/cryptobyte/asn1",
+        "vendor/golang.org/x/crypto/internal/alias",
+        "vendor/golang.org/x/crypto/internal/poly1305",
+        "vendor/golang.org/x/net/dns/dnsmessage",
+        "vendor/golang.org/x/net/http/httpguts",
+        "vendor/golang.org/x/net/http/httpproxy",
+        "vendor/golang.org/x/net/http2/hpack",
+        "vendor/golang.org/x/net/idna",
+        "vendor/golang.org/x/text/secure/bidirule",
+        "vendor/golang.org/x/text/transform",
+        "vendor/golang.org/x/text/unicode/bidi",
+        "vendor/golang.org/x/text/unicode/norm",
+        "weak"
+      ],
+      "selection": {
+        "gitBlob": "438b623ce14caf4f5803a4fd0dc92903fbe70c75",
+        "bytes": 9788,
+        "sha256": "dea71d0a02419c607ea6af32885d5bdf079d6c2625f2bc16b5283a3b17388fa1",
+        "parents": 8,
+        "children": 60,
+        "events": 68,
+        "anchoredFilter": "^(TestStructuralEditorGroupJournalFirstEnvelopeAndColdRead|TestStructuralEditorGroupJournalDurabilityFailureKeepsFirst|TestStructuralEditorGroupJournalImmutableCollisions|TestStructuralEditorGroupJournalOwnTransactionAndCancellation|TestStructuralEditorGroupJournalBindingAndValueRefusals|TestStructuralEditorGroupJournalCanonicalStoredBody|TestStructuralEditorGroupJournalInclusiveLimits|TestStructuralEditorGroupJournalOperationNamespaceAndForeignStore)$",
+        "status": "NOT_RUN",
+        "authoredSource": {
+          "gitBlob": "7d66abc23eb44fb272287bce9222b47a916ac2b9",
+          "bytes": 12383,
+          "sha256": "82bb2a1ef60e2f6789838ee8ca180528728072180c8a039b25fa5ba453b2c2e6"
+        },
+        "authoredTests": {
+          "gitBlob": "5829c3c7c37cf7fed71473ca519c15092b0427a7",
+          "bytes": 26936,
+          "sha256": "07ecb20d8c95974bb32b4091377a32ab12a7cc76266c5507350ff1acc5e6fb15"
+        },
+        "oldMethodsExcluded": true
+      },
+      "physicalWitnessJoin": {
+        "publicInputs": {
+          "gitBlob": "49149c890e0271e0f1b0240e0f69dda503d44778",
+          "bytes": 947610,
+          "sha256": "6ce8a5887d3f78f4b45b1ece5ea49cc8ebe5d634c842133172dcf5a2b9fc0d15"
+        },
+        "originalSuccessfulQualification": {
+          "gitBlob": "7f313c75ab398431be1983f70c1308464b9ca1ab",
+          "bytes": 6709,
+          "sha256": "f7bdc3abd3cad10a697792467dc3e0f37060d141d886ae3dab74d9ca9908a027"
+        },
+        "scope": "Exactly2006 external direct sources +69 external.mod controls +2 pkg/include headers +actual8 Go tools, driver and VERSION. No standalone test2json. Reuse prior byte proof only with a fresh strict full11/name/mode/xattr where required join; any current mismatch refuses or requires a separately reviewed explicit refresh.",
+        "sourceAudit": {
+          "gitBlob": "2ee6025efdf1a3df6a778bc1f78d0ef73f074be3",
+          "bytes": 719437,
+          "sha256": "7ad1029ee83eeab85b5a55b1d4894551cd3d1c525713c639b1c81fd66add85a8"
+        },
+        "sourceRootQualification": {
+          "gitBlob": "b81499d14fd389fcda1e6cd3d70734ab4da6822e",
+          "bytes": 10450,
+          "sha256": "4a0ba7f7cd1fb5330183766e50d55e48c6ddd0082c15a91b4c1c785ce134e404"
+        },
+        "sourceAuditMetadataFields": 10,
+        "futureComplete11Required": true
+      }
+    }
+  },
+  "packageReplacements": [
+    {
+      "index": 119,
+      "before": {
+        "importPath": "github.com/anyproto/any-sync-sdk/internal/crdt",
+        "forTest": null,
+        "descriptionDir": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/crdt",
+        "standard": false,
+        "module": "github.com/anyproto/any-sync-sdk",
+        "imports": [
+          "bytes",
+          "cmp",
+          "context",
+          "crypto/rand",
+          "crypto/sha256",
+          "encoding/base64",
+          "encoding/binary",
+          "encoding/hex",
+          "encoding/json",
+          "errors",
+          "fmt",
+          "github.com/anyproto/any-store/v2",
+          "github.com/anyproto/any-store/v2/anyenc",
+          "github.com/anyproto/any-store/v2/anyenc/anyencutil",
+          "github.com/anyproto/any-store/v2/query",
+          "github.com/anyproto/any-sync-sdk/internal/anyencx",
+          "github.com/anyproto/any-sync-sdk/internal/bookmarkcreate",
+          "github.com/anyproto/any-sync-sdk/internal/schema",
+          "github.com/anyproto/lexid",
+          "github.com/mr-tron/base58",
+          "github.com/zeebo/xxh3",
+          "regexp",
+          "slices",
+          "sort",
+          "strconv",
+          "strings",
+          "sync",
+          "sync/atomic",
+          "time",
+          "unicode/utf8"
+        ],
+        "importMap": {},
+        "cgoFiles": [],
+        "cgoFlags": {
+          "CFLAGS": [],
+          "CPPFLAGS": [],
+          "LDFLAGS": []
+        }
+      },
+      "after": {
+        "importPath": "github.com/anyproto/any-sync-sdk/internal/crdt",
+        "forTest": null,
+        "descriptionDir": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt",
+        "standard": false,
+        "module": "github.com/anyproto/any-sync-sdk",
+        "imports": [
+          "bytes",
+          "cmp",
+          "context",
+          "crypto/rand",
+          "crypto/sha256",
+          "encoding/base64",
+          "encoding/binary",
+          "encoding/hex",
+          "encoding/json",
+          "errors",
+          "fmt",
+          "github.com/anyproto/any-store/v2",
+          "github.com/anyproto/any-store/v2/anyenc",
+          "github.com/anyproto/any-store/v2/anyenc/anyencutil",
+          "github.com/anyproto/any-store/v2/query",
+          "github.com/anyproto/any-sync-sdk/internal/anyencx",
+          "github.com/anyproto/any-sync-sdk/internal/bookmarkcreate",
+          "github.com/anyproto/any-sync-sdk/internal/schema",
+          "github.com/anyproto/lexid",
+          "github.com/mr-tron/base58",
+          "github.com/zeebo/xxh3",
+          "regexp",
+          "slices",
+          "sort",
+          "strconv",
+          "strings",
+          "sync",
+          "sync/atomic",
+          "time",
+          "unicode/utf8"
+        ],
+        "importMap": {},
+        "cgoFiles": [],
+        "cgoFlags": {
+          "CFLAGS": [],
+          "CPPFLAGS": [],
+          "LDFLAGS": []
+        }
+      }
+    },
+    {
+      "index": 120,
+      "before": {
+        "importPath": "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]",
+        "forTest": "github.com/anyproto/any-sync-sdk/internal/migrationintent",
+        "descriptionDir": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/migrationintent",
+        "standard": false,
+        "module": "github.com/anyproto/any-sync-sdk",
+        "imports": [
+          "bytes",
+          "context",
+          "encoding/json",
+          "errors",
+          "github.com/anyproto/any-store/v2",
+          "github.com/anyproto/any-store/v2/anyenc",
+          "github.com/stretchr/testify/require",
+          "path/filepath",
+          "strings",
+          "sync",
+          "testing",
+          "time",
+          "bytes",
+          "context",
+          "crypto/rand",
+          "crypto/sha256",
+          "encoding/binary",
+          "encoding/hex",
+          "encoding/json",
+          "errors",
+          "fmt",
+          "github.com/anyproto/any-store/v2",
+          "github.com/anyproto/any-store/v2/anyenc",
+          "github.com/anyproto/any-sync-sdk/internal/payloads",
+          "github.com/ipfs/go-cid",
+          "io",
+          "math",
+          "math/big",
+          "sort",
+          "strconv",
+          "strings",
+          "unicode/utf8"
+        ],
+        "importMap": {},
+        "cgoFiles": [],
+        "cgoFlags": {
+          "CFLAGS": [],
+          "CPPFLAGS": [],
+          "LDFLAGS": []
+        }
+      },
+      "after": {
+        "importPath": "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]",
+        "forTest": "github.com/anyproto/any-sync-sdk/internal/migrationintent",
+        "descriptionDir": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent",
+        "standard": false,
+        "module": "github.com/anyproto/any-sync-sdk",
+        "imports": [
+          "bytes",
+          "context",
+          "encoding/json",
+          "errors",
+          "fmt",
+          "github.com/anyproto/any-store/v2",
+          "github.com/anyproto/any-store/v2/anyenc",
+          "github.com/stretchr/testify/require",
+          "path/filepath",
+          "reflect",
+          "strings",
+          "sync",
+          "testing",
+          "time",
+          "bytes",
+          "context",
+          "crypto/rand",
+          "crypto/sha256",
+          "encoding/binary",
+          "encoding/hex",
+          "encoding/json",
+          "errors",
+          "fmt",
+          "github.com/anyproto/any-store/v2",
+          "github.com/anyproto/any-store/v2/anyenc",
+          "github.com/anyproto/any-sync-sdk/internal/payloads",
+          "github.com/ipfs/go-cid",
+          "io",
+          "math",
+          "math/big",
+          "sort",
+          "strconv",
+          "strings",
+          "unicode/utf8"
+        ],
+        "importMap": {},
+        "cgoFiles": [],
+        "cgoFlags": {
+          "CFLAGS": [],
+          "CPPFLAGS": [],
+          "LDFLAGS": []
+        }
+      }
+    },
+    {
+      "index": 121,
+      "before": {
+        "importPath": "github.com/anyproto/any-sync-sdk/internal/migrationintent.test",
+        "forTest": null,
+        "descriptionDir": "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/migrationintent",
+        "standard": false,
+        "module": "github.com/anyproto/any-sync-sdk",
+        "imports": [
+          "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]",
+          "os",
+          "reflect",
+          "testing",
+          "testing/internal/testdeps"
+        ],
+        "importMap": {
+          "github.com/anyproto/any-sync-sdk/internal/migrationintent": "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+        },
+        "cgoFiles": [],
+        "cgoFlags": {
+          "CFLAGS": [],
+          "CPPFLAGS": [],
+          "LDFLAGS": []
+        }
+      },
+      "after": {
+        "importPath": "github.com/anyproto/any-sync-sdk/internal/migrationintent.test",
+        "forTest": null,
+        "descriptionDir": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent",
+        "standard": false,
+        "module": "github.com/anyproto/any-sync-sdk",
+        "imports": [
+          "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]",
+          "os",
+          "reflect",
+          "testing",
+          "testing/internal/testdeps"
+        ],
+        "importMap": {
+          "github.com/anyproto/any-sync-sdk/internal/migrationintent": "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+        },
+        "cgoFiles": [],
+        "cgoFlags": {
+          "CFLAGS": [],
+          "CPPFLAGS": [],
+          "LDFLAGS": []
+        }
+      }
+    }
+  ],
+  "moduleReplacements": [
+    {
+      "index": 2,
+      "before": {
+        "Path": "github.com/anyproto/any-sync-sdk",
+        "Main": true,
+        "Dir": "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/candidate",
+        "GoMod": "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/candidate/go.mod",
+        "GoVersion": "1.26.2"
+      },
+      "after": {
+        "Path": "github.com/anyproto/any-sync-sdk",
+        "Main": true,
+        "Dir": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate",
+        "GoMod": "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/go.mod",
+        "GoVersion": "1.26.2"
+      }
+    }
+  ],
+  "oldSDKRows": [
+    {
+      "index": 2006,
+      "row": {
+        "canonical": "sdk/internal/anyencx/anyencx.go",
+        "origin": "sdk787",
+        "relative": "internal/anyencx/anyencx.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/candidate/internal/anyencx/anyencx.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/anyencx"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 1426,
+        "sha256": "ce50ac80125c6113c36cde8c73eec083a876901797990cc0243f179866d9fd88",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2007,
+      "row": {
+        "canonical": "sdk/internal/bookmarkcreate/frame.go",
+        "origin": "sdk787",
+        "relative": "internal/bookmarkcreate/frame.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/candidate/internal/bookmarkcreate/frame.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/bookmarkcreate"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 7359,
+        "sha256": "d28dee6d85e232333b5924e97d1f72455103e452d683bb17b4efca6222c6ae81",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2008,
+      "row": {
+        "canonical": "sdk/internal/crdt/apply.go",
+        "origin": "sdk787",
+        "relative": "internal/crdt/apply.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/crdt/apply.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/crdt"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 18208,
+        "sha256": "7384c1ae73e0016b01b4e74e430f7092a30b4a07249edb97f873e39c885363f3",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2009,
+      "row": {
+        "canonical": "sdk/internal/crdt/applyseq.go",
+        "origin": "sdk787",
+        "relative": "internal/crdt/applyseq.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/crdt/applyseq.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/crdt"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 3335,
+        "sha256": "b1d59e38b4ea3deafd45b3d20707d07f520edba940d88a42616f4c834726f5fd",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2010,
+      "row": {
+        "canonical": "sdk/internal/crdt/controller_copy.go",
+        "origin": "sdk787",
+        "relative": "internal/crdt/controller_copy.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/crdt/controller_copy.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/crdt"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 1298,
+        "sha256": "f0bd81ccb6d96728955240b4c08194e2b2ef53ff94986c46adb6dbf75a5372f6",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2011,
+      "row": {
+        "canonical": "sdk/internal/crdt/controller.go",
+        "origin": "sdk787",
+        "relative": "internal/crdt/controller.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/crdt/controller.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/crdt"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 78938,
+        "sha256": "db36be69bbeb90e1aabf3ba54df9367aa35d15d0fa24493aa303a98847037363",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2012,
+      "row": {
+        "canonical": "sdk/internal/crdt/doc.go",
+        "origin": "sdk787",
+        "relative": "internal/crdt/doc.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/crdt/doc.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/crdt"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 301,
+        "sha256": "cf9bd2b4b6cb32ba5130e0cbc3adc19a14460339c295e410249cf64df37f289e",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2013,
+      "row": {
+        "canonical": "sdk/internal/crdt/handler.go",
+        "origin": "sdk787",
+        "relative": "internal/crdt/handler.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/crdt/handler.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/crdt"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 15183,
+        "sha256": "1165b764a56d61df9999a0182385493af56145664bd9b7d45bc020a19e0a675a",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2014,
+      "row": {
+        "canonical": "sdk/internal/crdt/idderive.go",
+        "origin": "sdk787",
+        "relative": "internal/crdt/idderive.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/crdt/idderive.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/crdt"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 729,
+        "sha256": "aa077941cdfa8d59d8f2bf46777a953286dff09dae85540ed702dfe445f8727c",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2015,
+      "row": {
+        "canonical": "sdk/internal/crdt/localguard.go",
+        "origin": "sdk787",
+        "relative": "internal/crdt/localguard.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/crdt/localguard.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/crdt"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 5481,
+        "sha256": "3a2b10c4c63d673c446d12c9cc6cb478a93fe56e69a785da6775e4a0f404c8b4",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2016,
+      "row": {
+        "canonical": "sdk/internal/crdt/meta.go",
+        "origin": "sdk787",
+        "relative": "internal/crdt/meta.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/crdt/meta.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/crdt"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 22971,
+        "sha256": "edc5288b18925437cf20ee9b2e7d074451ece4eade012f1becf47c4955bc8d3f",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2017,
+      "row": {
+        "canonical": "sdk/internal/crdt/objectprecondition.go",
+        "origin": "sdk787",
+        "relative": "internal/crdt/objectprecondition.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/crdt/objectprecondition.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/crdt"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 1033,
+        "sha256": "c428721ee14eb4fcc6beef49f5717d0b7c57caac833cd8ac90d1145c7544e730",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2018,
+      "row": {
+        "canonical": "sdk/internal/crdt/op.go",
+        "origin": "sdk787",
+        "relative": "internal/crdt/op.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/crdt/op.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/crdt"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 10245,
+        "sha256": "fd12a85594b8698c33123d8638341802b9268d6ef8737ae6fd6cc2b13a1524ed",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2019,
+      "row": {
+        "canonical": "sdk/internal/crdt/precondition.go",
+        "origin": "sdk787",
+        "relative": "internal/crdt/precondition.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/crdt/precondition.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/crdt"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 2268,
+        "sha256": "b640a45c318a8002cda3e08eaee8abc4f02cfce908b2f595cb8cb3331beed96d",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2020,
+      "row": {
+        "canonical": "sdk/internal/crdt/readtracking.go",
+        "origin": "sdk787",
+        "relative": "internal/crdt/readtracking.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/crdt/readtracking.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/crdt"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 5842,
+        "sha256": "f673c73aa87f8921732a00c340c931fccb86eab27bbc08b07ea9fec835f3292e",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2021,
+      "row": {
+        "canonical": "sdk/internal/crdt/reindex.go",
+        "origin": "sdk787",
+        "relative": "internal/crdt/reindex.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/crdt/reindex.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/crdt"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 10309,
+        "sha256": "008b3b9ae3d032db07acfb60083339a618fe1c825492e2a8f28876120405ec84",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2022,
+      "row": {
+        "canonical": "sdk/internal/crdt/schemahandler.go",
+        "origin": "sdk787",
+        "relative": "internal/crdt/schemahandler.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/crdt/schemahandler.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/crdt"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 20897,
+        "sha256": "5689947d8b918cf40cb68addd01731f4ee366de4ec3d00c7953bde6cd8863210",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2023,
+      "row": {
+        "canonical": "sdk/internal/crdt/structural_activation_replay.go",
+        "origin": "sdk787",
+        "relative": "internal/crdt/structural_activation_replay.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/crdt/structural_activation_replay.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/crdt"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 10116,
+        "sha256": "4fe0d902922de123e2176eee3eea3134565e6418de3934e9eca88384139f7707",
+        "mode": 420
+      }
+    },
+    {
+      "index": 2024,
+      "row": {
+        "canonical": "sdk/internal/crdt/structural_legacy_replay.go",
+        "origin": "sdk787",
+        "relative": "internal/crdt/structural_legacy_replay.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/crdt/structural_legacy_replay.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/crdt"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 10607,
+        "sha256": "cc9c78c577a7761396a71fc6e2111682c6cdcacc13e9550d3823c7fdcd3adde9",
+        "mode": 420
+      }
+    },
+    {
+      "index": 2025,
+      "row": {
+        "canonical": "sdk/internal/crdt/structural_legacy_snapshot.go",
+        "origin": "sdk787",
+        "relative": "internal/crdt/structural_legacy_snapshot.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/crdt/structural_legacy_snapshot.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/crdt"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 12867,
+        "sha256": "32e500cd9c88931c2721ed41a8ce9a7db7a7ce79563f5ed2e7f3a8bf2fc738ed",
+        "mode": 420
+      }
+    },
+    {
+      "index": 2026,
+      "row": {
+        "canonical": "sdk/internal/crdt/structural_projection.go",
+        "origin": "sdk787",
+        "relative": "internal/crdt/structural_projection.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/crdt/structural_projection.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/crdt"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 22387,
+        "sha256": "9dfc58ecc6c31b0a2fc205ee2998684b0cb27f193f13fe00ca17729b46853e16",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2027,
+      "row": {
+        "canonical": "sdk/internal/crdt/traces.go",
+        "origin": "sdk787",
+        "relative": "internal/crdt/traces.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/crdt/traces.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/crdt"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 2883,
+        "sha256": "2afcc6fc4e91f73d8a071c01338d8af3d1568c205a72e1abf56e68329bf8a62a",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2028,
+      "row": {
+        "canonical": "sdk/internal/crdt/validate.go",
+        "origin": "sdk787",
+        "relative": "internal/crdt/validate.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/crdt/validate.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/crdt"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 3146,
+        "sha256": "6748b4acd21249c10c0eef0c208ca46e3c7ad3ab29fd3b58c8d43a77df0ea989",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2029,
+      "row": {
+        "canonical": "sdk/internal/crdt/version.go",
+        "origin": "sdk787",
+        "relative": "internal/crdt/version.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/crdt/version.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/crdt"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 3569,
+        "sha256": "715882bcd7cc836084f8f6d3b965163f392d9d37f1fe8eece68e4b6861e8e92c",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2030,
+      "row": {
+        "canonical": "sdk/internal/crdt/versions.go",
+        "origin": "sdk787",
+        "relative": "internal/crdt/versions.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/crdt/versions.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/crdt"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 13130,
+        "sha256": "56005a96fba33c821458e797528704db96f2c5d40fa8cd640b3921162453a033",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2031,
+      "row": {
+        "canonical": "sdk/internal/migrationintent/definition.go",
+        "origin": "sdk787",
+        "relative": "internal/migrationintent/definition.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/migrationintent/definition.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 6093,
+        "sha256": "87112c1c3371466acdcb525b341e78237a337a37c0a199a6d82dcc026faa41fb",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2032,
+      "row": {
+        "canonical": "sdk/internal/migrationintent/file_payload.go",
+        "origin": "sdk787",
+        "relative": "internal/migrationintent/file_payload.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/migrationintent/file_payload.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 1016,
+        "sha256": "23b611a4a407a9b2fb0db3a2056580881d386a01f2131f072bb60561d11770af",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2033,
+      "row": {
+        "canonical": "sdk/internal/migrationintent/file.go",
+        "origin": "sdk787",
+        "relative": "internal/migrationintent/file.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/migrationintent/file.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 8001,
+        "sha256": "da86fe4aff406aac7d9bbe9ab773e2ca4e618c0a1a2eca3963b4db444e87c964",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2034,
+      "row": {
+        "canonical": "sdk/internal/migrationintent/immutable_record_test.go",
+        "origin": "sdk787",
+        "relative": "internal/migrationintent/immutable_record_test.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/migrationintent/immutable_record_test.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 2169,
+        "sha256": "eeab20310b931d6fcf5bfff6411658fc2a8778977d1f55476a366e500d3ce865",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2035,
+      "row": {
+        "canonical": "sdk/internal/migrationintent/inline_file_test.go",
+        "origin": "sdk787",
+        "relative": "internal/migrationintent/inline_file_test.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/migrationintent/inline_file_test.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 6210,
+        "sha256": "73943efd736b68a2d6c0d2ba1f9cc54528945fd8a8470a750a05c63ca2e26480",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2036,
+      "row": {
+        "canonical": "sdk/internal/migrationintent/inline_file.go",
+        "origin": "sdk787",
+        "relative": "internal/migrationintent/inline_file.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/migrationintent/inline_file.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 5536,
+        "sha256": "31072f04507163e06277893a7fe893ed51b81a3fef9696fac903c2b813fb00c3",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2037,
+      "row": {
+        "canonical": "sdk/internal/migrationintent/numbers_test.go",
+        "origin": "sdk787",
+        "relative": "internal/migrationintent/numbers_test.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/migrationintent/numbers_test.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 615,
+        "sha256": "5443619e63e8ac86f9638dfdc5c91859d24f2a76b06f9f5542b82a7922f2fd14",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2038,
+      "row": {
+        "canonical": "sdk/internal/migrationintent/numbers.go",
+        "origin": "sdk787",
+        "relative": "internal/migrationintent/numbers.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/migrationintent/numbers.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 1569,
+        "sha256": "825cf4c7b06f03a6e8738f7a9ef2e3afc6e52c2a1c7748809212b01aa2846ea7",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2039,
+      "row": {
+        "canonical": "sdk/internal/migrationintent/property_update.go",
+        "origin": "sdk787",
+        "relative": "internal/migrationintent/property_update.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/migrationintent/property_update.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 6163,
+        "sha256": "987a645f0694fe1181ade0258283f4fcfca2493db686e2f8430ed13f7b9d57e3",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2040,
+      "row": {
+        "canonical": "sdk/internal/migrationintent/store_test.go",
+        "origin": "sdk787",
+        "relative": "internal/migrationintent/store_test.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/migrationintent/store_test.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 8704,
+        "sha256": "364981062bac5c8e8ec9367cad80ea751c9dd997b262a94f82d33c559d90863e",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2041,
+      "row": {
+        "canonical": "sdk/internal/migrationintent/store.go",
+        "origin": "sdk787",
+        "relative": "internal/migrationintent/store.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/migrationintent/store.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 14014,
+        "sha256": "5bfecfd33940b932907f6208398009bfd1ba90e597402c84467187384e4dda15",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2042,
+      "row": {
+        "canonical": "sdk/internal/migrationintent/structural_activation_test.go",
+        "origin": "sdk787",
+        "relative": "internal/migrationintent/structural_activation_test.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/migrationintent/structural_activation_test.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 13041,
+        "sha256": "19611c740c4ffa94c063084923596baf0787c70db7e69b1d5a4139cb6f877be9",
+        "mode": 420
+      }
+    },
+    {
+      "index": 2043,
+      "row": {
+        "canonical": "sdk/internal/migrationintent/structural_activation.go",
+        "origin": "sdk787",
+        "relative": "internal/migrationintent/structural_activation.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/candidate/internal/migrationintent/structural_activation.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 10078,
+        "sha256": "992f2cc9f6744eacf2e40f361beb5b990eba24bc79858d3ef908528e01c07449",
+        "mode": 420
+      }
+    },
+    {
+      "index": 2044,
+      "row": {
+        "canonical": "sdk/internal/payloads/handler.go",
+        "origin": "sdk787",
+        "relative": "internal/payloads/handler.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/candidate/internal/payloads/handler.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/payloads"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 9471,
+        "sha256": "04bb6b8ba0e10f10a916cab484458fb7d113a86620cadc2d2276bc2301dc8f1c",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2045,
+      "row": {
+        "canonical": "sdk/internal/payloads/payloads.go",
+        "origin": "sdk787",
+        "relative": "internal/payloads/payloads.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/candidate/internal/payloads/payloads.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/payloads"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 6638,
+        "sha256": "b80378e129dc93b2d66c76b5433a369f931eaba48a9d037d54af723f7dffa5c0",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2046,
+      "row": {
+        "canonical": "sdk/internal/payloads/row.go",
+        "origin": "sdk787",
+        "relative": "internal/payloads/row.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/candidate/internal/payloads/row.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/payloads"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 3747,
+        "sha256": "64f50750de96cb4099c3db5564487ad82f391a13e85bae0b6a25631d25970337",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2047,
+      "row": {
+        "canonical": "sdk/internal/payloads/seal.go",
+        "origin": "sdk787",
+        "relative": "internal/payloads/seal.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/candidate/internal/payloads/seal.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/payloads"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 5203,
+        "sha256": "6f27e764b6694b3865d2e4a03b650f5e5c0b838630fdfb51757654a3c7732ab7",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2048,
+      "row": {
+        "canonical": "sdk/internal/schema/dataset.go",
+        "origin": "sdk787",
+        "relative": "internal/schema/dataset.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/candidate/internal/schema/dataset.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/schema"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 17370,
+        "sha256": "b465bd938ed06a556ccd50d039fc59626d21c1291e4681781be03a8d791e8f1b",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2049,
+      "row": {
+        "canonical": "sdk/internal/schema/decl.go",
+        "origin": "sdk787",
+        "relative": "internal/schema/decl.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/candidate/internal/schema/decl.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/schema"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 5877,
+        "sha256": "696350d4baca14a2b2921b2e18f8178795aa9811ae4bb0bc0b2d6994dca5c8f9",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2050,
+      "row": {
+        "canonical": "sdk/internal/schema/index.go",
+        "origin": "sdk787",
+        "relative": "internal/schema/index.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/candidate/internal/schema/index.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/schema"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 5027,
+        "sha256": "734293e3a2df73a412ee2a6c3b852aa8cbd6df1b2266fed137b16af268e27d86",
+        "mode": 384
+      }
+    },
+    {
+      "index": 2051,
+      "row": {
+        "canonical": "sdk/internal/schema/schema.go",
+        "origin": "sdk787",
+        "relative": "internal/schema/schema.go",
+        "fields": [
+          "GoFiles"
+        ],
+        "descriptionPaths": [
+          "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/candidate/internal/schema/schema.go"
+        ],
+        "importPaths": [
+          "github.com/anyproto/any-sync-sdk/internal/schema"
+        ],
+        "module": "github.com/anyproto/any-sync-sdk",
+        "bytes": 10069,
+        "sha256": "9e2fa0ef33a5deb89c7819854adb0a36f47bdfdebf77fc29101404471acc454a",
+        "mode": 384
+      }
+    }
+  ],
+  "currentSDKRows": [
+    {
+      "canonical": "sdk/internal/anyencx/anyencx.go",
+      "origin": "sdk827",
+      "relative": "internal/anyencx/anyencx.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/candidate/internal/anyencx/anyencx.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/anyencx"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 1426,
+      "sha256": "ce50ac80125c6113c36cde8c73eec083a876901797990cc0243f179866d9fd88",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/bookmarkcreate/frame.go",
+      "origin": "sdk827",
+      "relative": "internal/bookmarkcreate/frame.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/candidate/internal/bookmarkcreate/frame.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/bookmarkcreate"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 7359,
+      "sha256": "d28dee6d85e232333b5924e97d1f72455103e452d683bb17b4efca6222c6ae81",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/crdt/apply.go",
+      "origin": "sdk827",
+      "relative": "internal/crdt/apply.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/apply.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/crdt"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 18208,
+      "sha256": "7384c1ae73e0016b01b4e74e430f7092a30b4a07249edb97f873e39c885363f3",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/crdt/applyseq.go",
+      "origin": "sdk827",
+      "relative": "internal/crdt/applyseq.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/applyseq.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/crdt"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 3335,
+      "sha256": "b1d59e38b4ea3deafd45b3d20707d07f520edba940d88a42616f4c834726f5fd",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/crdt/controller_copy.go",
+      "origin": "sdk827",
+      "relative": "internal/crdt/controller_copy.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/controller_copy.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/crdt"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 1298,
+      "sha256": "f0bd81ccb6d96728955240b4c08194e2b2ef53ff94986c46adb6dbf75a5372f6",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/crdt/controller.go",
+      "origin": "sdk827",
+      "relative": "internal/crdt/controller.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/controller.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/crdt"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 78938,
+      "sha256": "db36be69bbeb90e1aabf3ba54df9367aa35d15d0fa24493aa303a98847037363",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/crdt/doc.go",
+      "origin": "sdk827",
+      "relative": "internal/crdt/doc.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/doc.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/crdt"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 301,
+      "sha256": "cf9bd2b4b6cb32ba5130e0cbc3adc19a14460339c295e410249cf64df37f289e",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/crdt/handler.go",
+      "origin": "sdk827",
+      "relative": "internal/crdt/handler.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/handler.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/crdt"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 15183,
+      "sha256": "1165b764a56d61df9999a0182385493af56145664bd9b7d45bc020a19e0a675a",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/crdt/idderive.go",
+      "origin": "sdk827",
+      "relative": "internal/crdt/idderive.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/idderive.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/crdt"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 729,
+      "sha256": "aa077941cdfa8d59d8f2bf46777a953286dff09dae85540ed702dfe445f8727c",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/crdt/localguard.go",
+      "origin": "sdk827",
+      "relative": "internal/crdt/localguard.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/localguard.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/crdt"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 5481,
+      "sha256": "3a2b10c4c63d673c446d12c9cc6cb478a93fe56e69a785da6775e4a0f404c8b4",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/crdt/meta.go",
+      "origin": "sdk827",
+      "relative": "internal/crdt/meta.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/meta.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/crdt"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 22971,
+      "sha256": "edc5288b18925437cf20ee9b2e7d074451ece4eade012f1becf47c4955bc8d3f",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/crdt/objectprecondition.go",
+      "origin": "sdk827",
+      "relative": "internal/crdt/objectprecondition.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/objectprecondition.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/crdt"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 1033,
+      "sha256": "c428721ee14eb4fcc6beef49f5717d0b7c57caac833cd8ac90d1145c7544e730",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/crdt/op.go",
+      "origin": "sdk827",
+      "relative": "internal/crdt/op.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/op.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/crdt"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 10245,
+      "sha256": "fd12a85594b8698c33123d8638341802b9268d6ef8737ae6fd6cc2b13a1524ed",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/crdt/precondition.go",
+      "origin": "sdk827",
+      "relative": "internal/crdt/precondition.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/precondition.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/crdt"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 2268,
+      "sha256": "b640a45c318a8002cda3e08eaee8abc4f02cfce908b2f595cb8cb3331beed96d",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/crdt/readtracking.go",
+      "origin": "sdk827",
+      "relative": "internal/crdt/readtracking.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/readtracking.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/crdt"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 5842,
+      "sha256": "f673c73aa87f8921732a00c340c931fccb86eab27bbc08b07ea9fec835f3292e",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/crdt/reindex.go",
+      "origin": "sdk827",
+      "relative": "internal/crdt/reindex.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/reindex.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/crdt"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 10309,
+      "sha256": "008b3b9ae3d032db07acfb60083339a618fe1c825492e2a8f28876120405ec84",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/crdt/schemahandler.go",
+      "origin": "sdk827",
+      "relative": "internal/crdt/schemahandler.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/schemahandler.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/crdt"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 20897,
+      "sha256": "5689947d8b918cf40cb68addd01731f4ee366de4ec3d00c7953bde6cd8863210",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/crdt/structural_activation_replay.go",
+      "origin": "sdk827",
+      "relative": "internal/crdt/structural_activation_replay.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/structural_activation_replay.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/crdt"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 10116,
+      "sha256": "4fe0d902922de123e2176eee3eea3134565e6418de3934e9eca88384139f7707",
+      "mode": 420
+    },
+    {
+      "canonical": "sdk/internal/crdt/structural_legacy_replay.go",
+      "origin": "sdk827",
+      "relative": "internal/crdt/structural_legacy_replay.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/structural_legacy_replay.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/crdt"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 10607,
+      "sha256": "cc9c78c577a7761396a71fc6e2111682c6cdcacc13e9550d3823c7fdcd3adde9",
+      "mode": 420
+    },
+    {
+      "canonical": "sdk/internal/crdt/structural_legacy_snapshot.go",
+      "origin": "sdk827",
+      "relative": "internal/crdt/structural_legacy_snapshot.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/structural_legacy_snapshot.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/crdt"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 12867,
+      "sha256": "32e500cd9c88931c2721ed41a8ce9a7db7a7ce79563f5ed2e7f3a8bf2fc738ed",
+      "mode": 420
+    },
+    {
+      "canonical": "sdk/internal/crdt/structural_projection.go",
+      "origin": "sdk827",
+      "relative": "internal/crdt/structural_projection.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/structural_projection.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/crdt"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 22387,
+      "sha256": "9dfc58ecc6c31b0a2fc205ee2998684b0cb27f193f13fe00ca17729b46853e16",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/crdt/traces.go",
+      "origin": "sdk827",
+      "relative": "internal/crdt/traces.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/traces.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/crdt"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 2883,
+      "sha256": "2afcc6fc4e91f73d8a071c01338d8af3d1568c205a72e1abf56e68329bf8a62a",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/crdt/validate.go",
+      "origin": "sdk827",
+      "relative": "internal/crdt/validate.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/validate.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/crdt"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 3146,
+      "sha256": "6748b4acd21249c10c0eef0c208ca46e3c7ad3ab29fd3b58c8d43a77df0ea989",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/crdt/version.go",
+      "origin": "sdk827",
+      "relative": "internal/crdt/version.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/version.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/crdt"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 3569,
+      "sha256": "715882bcd7cc836084f8f6d3b965163f392d9d37f1fe8eece68e4b6861e8e92c",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/crdt/versions.go",
+      "origin": "sdk827",
+      "relative": "internal/crdt/versions.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/versions.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/crdt"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 13130,
+      "sha256": "56005a96fba33c821458e797528704db96f2c5d40fa8cd640b3921162453a033",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/migrationintent/definition.go",
+      "origin": "sdk827",
+      "relative": "internal/migrationintent/definition.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/definition.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 6093,
+      "sha256": "87112c1c3371466acdcb525b341e78237a337a37c0a199a6d82dcc026faa41fb",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/migrationintent/file_payload.go",
+      "origin": "sdk827",
+      "relative": "internal/migrationintent/file_payload.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/file_payload.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 1016,
+      "sha256": "23b611a4a407a9b2fb0db3a2056580881d386a01f2131f072bb60561d11770af",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/migrationintent/file.go",
+      "origin": "sdk827",
+      "relative": "internal/migrationintent/file.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/file.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 8001,
+      "sha256": "da86fe4aff406aac7d9bbe9ab773e2ca4e618c0a1a2eca3963b4db444e87c964",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/migrationintent/immutable_record_test.go",
+      "origin": "sdk827",
+      "relative": "internal/migrationintent/immutable_record_test.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/immutable_record_test.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 2169,
+      "sha256": "eeab20310b931d6fcf5bfff6411658fc2a8778977d1f55476a366e500d3ce865",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/migrationintent/inline_file_test.go",
+      "origin": "sdk827",
+      "relative": "internal/migrationintent/inline_file_test.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/inline_file_test.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 6210,
+      "sha256": "73943efd736b68a2d6c0d2ba1f9cc54528945fd8a8470a750a05c63ca2e26480",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/migrationintent/inline_file.go",
+      "origin": "sdk827",
+      "relative": "internal/migrationintent/inline_file.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/inline_file.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 5536,
+      "sha256": "31072f04507163e06277893a7fe893ed51b81a3fef9696fac903c2b813fb00c3",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/migrationintent/numbers_test.go",
+      "origin": "sdk827",
+      "relative": "internal/migrationintent/numbers_test.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/numbers_test.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 615,
+      "sha256": "5443619e63e8ac86f9638dfdc5c91859d24f2a76b06f9f5542b82a7922f2fd14",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/migrationintent/numbers.go",
+      "origin": "sdk827",
+      "relative": "internal/migrationintent/numbers.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/numbers.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 1569,
+      "sha256": "825cf4c7b06f03a6e8738f7a9ef2e3afc6e52c2a1c7748809212b01aa2846ea7",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/migrationintent/property_update.go",
+      "origin": "sdk827",
+      "relative": "internal/migrationintent/property_update.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/property_update.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 6163,
+      "sha256": "987a645f0694fe1181ade0258283f4fcfca2493db686e2f8430ed13f7b9d57e3",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/migrationintent/store_test.go",
+      "origin": "sdk827",
+      "relative": "internal/migrationintent/store_test.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/store_test.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 8704,
+      "sha256": "364981062bac5c8e8ec9367cad80ea751c9dd997b262a94f82d33c559d90863e",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/migrationintent/store.go",
+      "origin": "sdk827",
+      "relative": "internal/migrationintent/store.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/store.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 14014,
+      "sha256": "5bfecfd33940b932907f6208398009bfd1ba90e597402c84467187384e4dda15",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/migrationintent/structural_activation_test.go",
+      "origin": "sdk827",
+      "relative": "internal/migrationintent/structural_activation_test.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/structural_activation_test.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 13041,
+      "sha256": "19611c740c4ffa94c063084923596baf0787c70db7e69b1d5a4139cb6f877be9",
+      "mode": 420
+    },
+    {
+      "canonical": "sdk/internal/migrationintent/structural_activation.go",
+      "origin": "sdk827",
+      "relative": "internal/migrationintent/structural_activation.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/structural_activation.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 10078,
+      "sha256": "992f2cc9f6744eacf2e40f361beb5b990eba24bc79858d3ef908528e01c07449",
+      "mode": 420
+    },
+    {
+      "canonical": "sdk/internal/payloads/handler.go",
+      "origin": "sdk827",
+      "relative": "internal/payloads/handler.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/candidate/internal/payloads/handler.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/payloads"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 9471,
+      "sha256": "04bb6b8ba0e10f10a916cab484458fb7d113a86620cadc2d2276bc2301dc8f1c",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/payloads/payloads.go",
+      "origin": "sdk827",
+      "relative": "internal/payloads/payloads.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/candidate/internal/payloads/payloads.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/payloads"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 6638,
+      "sha256": "b80378e129dc93b2d66c76b5433a369f931eaba48a9d037d54af723f7dffa5c0",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/payloads/row.go",
+      "origin": "sdk827",
+      "relative": "internal/payloads/row.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/candidate/internal/payloads/row.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/payloads"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 3747,
+      "sha256": "64f50750de96cb4099c3db5564487ad82f391a13e85bae0b6a25631d25970337",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/payloads/seal.go",
+      "origin": "sdk827",
+      "relative": "internal/payloads/seal.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/candidate/internal/payloads/seal.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/payloads"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 5203,
+      "sha256": "6f27e764b6694b3865d2e4a03b650f5e5c0b838630fdfb51757654a3c7732ab7",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/schema/dataset.go",
+      "origin": "sdk827",
+      "relative": "internal/schema/dataset.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/candidate/internal/schema/dataset.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/schema"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 17370,
+      "sha256": "b465bd938ed06a556ccd50d039fc59626d21c1291e4681781be03a8d791e8f1b",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/schema/decl.go",
+      "origin": "sdk827",
+      "relative": "internal/schema/decl.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/candidate/internal/schema/decl.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/schema"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 5877,
+      "sha256": "696350d4baca14a2b2921b2e18f8178795aa9811ae4bb0bc0b2d6994dca5c8f9",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/schema/index.go",
+      "origin": "sdk827",
+      "relative": "internal/schema/index.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/candidate/internal/schema/index.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/schema"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 5027,
+      "sha256": "734293e3a2df73a412ee2a6c3b852aa8cbd6df1b2266fed137b16af268e27d86",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/schema/schema.go",
+      "origin": "sdk827",
+      "relative": "internal/schema/schema.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/candidate/internal/schema/schema.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/schema"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 10069,
+      "sha256": "9e2fa0ef33a5deb89c7819854adb0a36f47bdfdebf77fc29101404471acc454a",
+      "mode": 384
+    },
+    {
+      "canonical": "sdk/internal/crdt/structural_editor_projection.go",
+      "origin": "sdk827",
+      "relative": "internal/crdt/structural_editor_projection.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/structural_editor_projection.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/crdt"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 8457,
+      "sha256": "aa8d2037b2a2131978416440e950f38dafd50c806c8a81f98b47a3c3cb49bd37",
+      "mode": 420
+    },
+    {
+      "canonical": "sdk/internal/crdt/structural_editor_projection_replay.go",
+      "origin": "sdk827",
+      "relative": "internal/crdt/structural_editor_projection_replay.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/structural_editor_projection_replay.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/crdt"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 7339,
+      "sha256": "5f8a68d292ab19ea930a7e5820ac235eebb465dc82e37e04d08f82cf61f57bf0",
+      "mode": 420
+    },
+    {
+      "canonical": "sdk/internal/migrationintent/structural_editor_group.go",
+      "origin": "sdk827",
+      "relative": "internal/migrationintent/structural_editor_group.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/structural_editor_group.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 12383,
+      "sha256": "82bb2a1ef60e2f6789838ee8ca180528728072180c8a039b25fa5ba453b2c2e6",
+      "mode": 420
+    },
+    {
+      "canonical": "sdk/internal/migrationintent/structural_editor_group_test.go",
+      "origin": "sdk827",
+      "relative": "internal/migrationintent/structural_editor_group_test.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/structural_editor_group_test.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 26936,
+      "sha256": "07ecb20d8c95974bb32b4091377a32ab12a7cc76266c5507350ff1acc5e6fb15",
+      "mode": 420
+    }
+  ],
+  "appendedSDKRows": [
+    {
+      "canonical": "sdk/internal/crdt/structural_editor_projection.go",
+      "origin": "sdk827",
+      "relative": "internal/crdt/structural_editor_projection.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/structural_editor_projection.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/crdt"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 8457,
+      "sha256": "aa8d2037b2a2131978416440e950f38dafd50c806c8a81f98b47a3c3cb49bd37",
+      "mode": 420
+    },
+    {
+      "canonical": "sdk/internal/crdt/structural_editor_projection_replay.go",
+      "origin": "sdk827",
+      "relative": "internal/crdt/structural_editor_projection_replay.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/crdt/structural_editor_projection_replay.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/crdt"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 7339,
+      "sha256": "5f8a68d292ab19ea930a7e5820ac235eebb465dc82e37e04d08f82cf61f57bf0",
+      "mode": 420
+    },
+    {
+      "canonical": "sdk/internal/migrationintent/structural_editor_group.go",
+      "origin": "sdk827",
+      "relative": "internal/migrationintent/structural_editor_group.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/structural_editor_group.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 12383,
+      "sha256": "82bb2a1ef60e2f6789838ee8ca180528728072180c8a039b25fa5ba453b2c2e6",
+      "mode": 420
+    },
+    {
+      "canonical": "sdk/internal/migrationintent/structural_editor_group_test.go",
+      "origin": "sdk827",
+      "relative": "internal/migrationintent/structural_editor_group_test.go",
+      "fields": [
+        "GoFiles"
+      ],
+      "descriptionPaths": [
+        "/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate/internal/migrationintent/structural_editor_group_test.go"
+      ],
+      "importPaths": [
+        "github.com/anyproto/any-sync-sdk/internal/migrationintent [github.com/anyproto/any-sync-sdk/internal/migrationintent.test]"
+      ],
+      "module": "github.com/anyproto/any-sync-sdk",
+      "bytes": 26936,
+      "sha256": "07ecb20d8c95974bb32b4091377a32ab12a7cc76266c5507350ff1acc5e6fb15",
+      "mode": 420
+    }
+  ],
+  "unchangedExternalRowsSHA256": "0bb37a784d3f5774fdfcf8577e9410a8f98c2ac740e3abded6f5601e786bcc82",
+  "verification": {
+    "completeForwardByteExact": true,
+    "completeInverseByteExact": true,
+    "allOld362DeclaredDependenciesExact": true,
+    "all360UnchangedReachableDescriptionsExact": true,
+    "all2006ExternalSourceRowsExact": true,
+    "all46OldSDKBytesSHAAndSourceModesExact": true,
+    "ordinaryPackageNotSubstitutedForForTest": true,
+    "runtimeCgoStillExplicit": true,
+    "selected8Plus60Unchanged": true
+  },
+  "runtime": {
+    "hostCalls": 0,
+    "parses": 0,
+    "compiler": 0,
+    "tests": 0
+  }
+}

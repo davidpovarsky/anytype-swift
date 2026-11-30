@@ -1,0 +1,23 @@
+{
+  "schema": "pinkha-allocation-reader-output-memory-reserve-delta-v1",
+  "before": {
+    "gitBlob": "b12720859e68fdc7364ef29bec42d513339a5877",
+    "bytes": 13296,
+    "sha256": "45c22f096d456cce80406f3661008e80813926cad41ba9a55b24c27908edd69b"
+  },
+  "after": {
+    "gitBlob": "3b5d31b09838bfd876573d6354c3d3d065992418",
+    "bytes": 13356,
+    "sha256": "9917695e833f38bd094bf20c9f85e45499be240de87ae76d1cf05e66036934df"
+  },
+  "edits": [
+    {
+      "before": "    R[\"pendingPathBytes\"] = queue_bytes\n    for root in roots:",
+      "after": "    R[\"pendingPathBytes\"] = queue_bytes\n    queue.clear()\n    seen.clear()\n    visited_dirs.clear()\n    for root in roots:",
+      "occurrences": 1
+    }
+  ],
+  "fullForwardInverseExact": true,
+  "purpose": "Release bounded in-memory queue/inode sets after recording their counters so a resource-bound partial observation retains memory for its bounded final response. No filesystem, scope, count, deadline or allocation policy change.",
+  "hostExecution": false
+}

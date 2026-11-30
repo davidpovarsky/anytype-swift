@@ -1,0 +1,139 @@
+{
+  "schema": "pinkha-c-native-causal-window-six-control-source-peer-v1",
+  "status": "CLEAR_SCOPED_SOURCE_REVIEW_NOT_PARSED_COMPILED_OR_RUN",
+  "reviewer": "C /root/migration",
+  "reviewedTargets": [
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/structural/native_window.go",
+      "gitBlob": "bc0a859bca9c2d87e554771bc82327aba1cb0a43",
+      "bytes": 11997,
+      "sha256": "049b4e270499fc3bda80d257bf8c515f1a40fe2916b4b35276fc26bd31fb20c6",
+      "semanticRead": "Complete11997-byte adapter body."
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/structural/native_window_test.go",
+      "gitBlob": "426f312f9b6695e76b6d475982021b9e9a12b25c",
+      "bytes": 9640,
+      "sha256": "b43c4c89a1e487c41e3f85f620643f7620b96255b8cce77b9e54a6d3e0fd19b6",
+      "semanticRead": "Complete9640-byte six-control file and every negative branch."
+    }
+  ],
+  "context": [
+    {
+      "path": "source-contract.json",
+      "gitBlob": "a58a492018f4472514a1ba5d0d44d50ec1d15967",
+      "bytes": 14291,
+      "sha256": "b4a431fc01d18b7813de47fd3ad1b5e2090e4d80bd1f7c719f50fa7b92c82955",
+      "semanticRead": "Complete source contract; only causal adapter/fixture claims cleared here. Its separate old Object e497 capture is not cleared by this review."
+    },
+    {
+      "path": "source-derivation.json",
+      "gitBlob": "748335c48e269801c4c75f85321055d8fef2435d",
+      "bytes": 32347,
+      "sha256": "34d8ab2f2eba410e9304f31a2768460073560bdac74667ce9aa3ff9bbae32b17",
+      "semanticRead": "Exact fold derivation and original/current source pins."
+    },
+    {
+      "gitBlob": "3870b86e2a26699b715f3bc0b4c997ea3b41d700",
+      "bytes": 8796,
+      "sha256": "43fd61f1f36a72cb972281b12c95984a05b9f10b80518ce56c8213dc071d87a5",
+      "path": ".runtime-artifacts/sdk-source/internal/structural/types.go",
+      "semanticRead": "Actual called constructor/codec/data API."
+    },
+    {
+      "gitBlob": "6fc4c20d7c3259b619d70b4a5e03161568598840",
+      "bytes": 10394,
+      "sha256": "dd44e020be71dead2243b882cb9d153329e8db0cf38633f05ba7878fda9fab82",
+      "path": ".runtime-artifacts/sdk-source/internal/structural/decode.go",
+      "semanticRead": "Actual called constructor/codec/data API."
+    },
+    {
+      "gitBlob": "19b21519d203754df4bf202485db6f7f3fb39819",
+      "bytes": 22640,
+      "sha256": "57d0d3c94aa95941f2bb7db53e04f5b85f408f4813c6a1e4c10b6db468302851",
+      "path": ".runtime-artifacts/sdk-source/internal/structural/reduce.go",
+      "semanticRead": "Exact copied fold, checkpoint, causal ordering, concurrent-edit/permanent refusal and group guard definitions; no rerun of the old reducer cohort."
+    },
+    {
+      "gitBlob": "4f7f061ea57846cf799d424682ac12939fb12423",
+      "bytes": 4062,
+      "sha256": "5982147b44722fee17f973799ad4b29563460fe3a1e9a4a28d628a1d1056bb10",
+      "path": ".runtime-artifacts/sdk-source/internal/structural/native_projection.go",
+      "semanticRead": "Actual called constructor/codec/data API."
+    },
+    {
+      "gitBlob": "ef7097b3ad0b2eb33a251c9133d2711c171ea845",
+      "bytes": 22008,
+      "sha256": "65e0c38f40da39c39c698cecff8072f9f56693bacf1021e0a2ad4d85ae87ca9c",
+      "path": ".runtime-artifacts/sdk-source/internal/crdt/structural_projection.go",
+      "semanticRead": "Batch/document DTO and admission shape only; storage transaction lifecycle is N/Root scope."
+    },
+    {
+      "path": ".runtime-artifacts/sdk-source/internal/structural/reduce_test.go",
+      "gitBlob": "caaeea5ee787784f2e885dbdc00d95ef559a6537",
+      "bytes": 26656,
+      "sha256": "1808e2d077f044a9d198564306c4ae4bf4790f2afaf85eee1f7379642d8561a0",
+      "semanticRead": "Whole bytes hash-verified; shared fixture/native/legacy/merge/project/outcome/projection-comparison helpers traced. The15 old methods remain excluded and are not newly reviewed as tests."
+    }
+  ],
+  "pureChecks": {
+    "fullReadbacksAndPins": true,
+    "donorFoldSpanUnique": true,
+    "derivedFoldSpanUnique": true,
+    "literalEdits": 2,
+    "forwardAndInverseExact": true,
+    "originalReducerWholeBodyUntouched": true,
+    "selectedSixNamesExact": true,
+    "oldHelperMethods": 15,
+    "executionCount": 0
+  },
+  "findings": [
+    {
+      "area": "Constructor and data authority",
+      "result": "CLEAR",
+      "reason": "Fixture checkpoint uses valid exact scope/marker, seed and activation coverage, unique active origins and covered field/binding writers. native() supplies actual EncodeRecords plus matching crdt.Change envelope; the detached NativeCausalNode copies its exact CID, creator, ACL, dataset and ordered parent vector. Digests are explicit synthetic lowercase strings. No test asserts they authenticate a signed envelope."
+    },
+    {
+      "area": "Foreign ancestry and editor joins",
+      "result": "CLEAR",
+      "reason": "Every node has bounded unique identity and parents; every parent must be covered or supplied. Editor DTO must be nonnil exactly for the selected dataset and join the actual envelope before decode. Foreign nodes preserve causal edges but have no editor group or outcome. Omitted foreign parent, hidden/opaque editor, changed creator/parent, invalid digest spelling and duplicate CID reach the asserted typed errors."
+    },
+    {
+      "area": "Full frontier and activation",
+      "result": "CLEAR",
+      "reason": "Closed admission plus deterministic order builds the complete head set, and the whole set must equal nativeFrontier after duplicate/head admission. A branch from seed remains outside activation causality even when its group claims the epoch. Empty and foreign-only windows preserve base rows without invented editor semantics."
+    },
+    {
+      "area": "Copied reducer semantics",
+      "result": "CLEAR",
+      "reason": "Independent literal forward/inverse of the2 fold edits is exact to v2 Project. New code skips foreign nodes as editor outcomes and requires the final exact frontier; original reservation, permanent tombstones, whole-group conflict, candidate publication and receipt behavior remain literal. No local row-lock or provisional output is claimed to be replica finality."
+    },
+    {
+      "area": "Concurrent edit/permanent delete controls",
+      "result": "CLEAR",
+      "reason": "Each3-node case enumerates all6 deliveries; comparison covers rows, bindings, unavailable markers, permanent IDs, frontier, outcomes and provisional status. Concurrent editor veto retains the whole original group; concurrent delete remains permanent and cannot partially merge or resurrect a consumed record."
+    },
+    {
+      "area": "Batch/data boundary",
+      "result": "CLEAR_WITH_EXPLICIT_LIMIT",
+      "reason": "BuildNativeCausalProjectionBatch recomputes the window rather than accepting caller Projection. NativeInputIDs include seed, activation, foreign and editor CID; checkpoint/receipt cells and exact scope/frontier are checked by the new test. The synthetic dataset is editor, not production editor_blocks; these tests intentionally do not invoke or qualify the real DB transaction admission."
+    }
+  ],
+  "methods": [
+    "TestNativeCausalWindowKeepsForeignParentIdentity",
+    "TestNativeCausalWindowRejectsIncompleteOrForgedJoins",
+    "TestNativeCausalWindowConcurrentEditorBehindForeignNode",
+    "TestNativeCausalWindowPermanentDeleteBehindForeignNode",
+    "TestNativeCausalWindowCannotInventActivationAncestry",
+    "TestNativeCausalWindowTransactionInputClosureAndBounds"
+  ],
+  "limits": [
+    "Only source review and pure text/row comparisons were performed; no Go parse/typecheck/compiler/test/native/Oracle operation.",
+    "These6 tests construct detached synthetic nodes and hashes. Native signature/ACL/decryption/tree ownership and immutable Editor-to-payload hashing remain the separately owned Object capture responsibility.",
+    "The later Object predecode bound correction is outside this peer; old e497 is retained provenance, not approved activation.",
+    "Actual storage transactions, verified checkpoint/activation grammar, signed prepared write, current writer/read admission, dispatch integration and native capability activation remain separate.",
+    "All15 older reducer methods and5 separate transaction methods remain outside this six-method selection; helper calls do not credit a prior cohort rerun.",
+    "No current account data, private key, real native history, App editor operation or runtime source-map mutation occurred."
+  ],
+  "scopeConclusion": "No concrete source blocker found in the requested complete-ancestry/full-frontier/fixture-refusal scope. Source clearance does not establish actual native capture or execution."
+}

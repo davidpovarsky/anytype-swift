@@ -1,0 +1,66 @@
+{
+  "schema": "pinkha-journal68-caller-contract-root-count-clarification-v1",
+  "status": "METADATA_ONLY_IMPLEMENTED_SOURCE_UNCHANGED",
+  "sourceContract": {
+    "gitBlob": "a1e4abe82d9e7a2ca7305606969d28cece82afbb",
+    "bytes": 33334,
+    "sha256": "38fac3174a00a742f0298234d03e2807a7084f5b7bf5c0ee5081ec8e4551c822"
+  },
+  "parent": {
+    "gitBlob": "02bf599b07f548571622efa370f820f4f3d155ed",
+    "bytes": 75033,
+    "sha256": "13f892796ae9f385405d933e7d61b275c094ce3070015a40024ce66f2a5f6bf2"
+  },
+  "boundary": {
+    "gitBlob": "23a6364d695e4c302086e0298becfa56cdda17ba",
+    "bytes": 60715,
+    "sha256": "f29c09cb6661857a2a359298cb9f65ee1d9835cd3d1a852d50fe677cad47053e"
+  },
+  "preciseField": "runtime.sixGNUReadonlyRootsRequired",
+  "preservedOriginalValue": true,
+  "implementedRule": {
+    "maximumRoots": 6,
+    "mandatoryPaths": [
+      "/usr/bin",
+      "/usr/lib",
+      "/usr/include",
+      "/usr/libexec/gcc/aarch64-linux-gnu/13"
+    ],
+    "optionalOnlyWhenPresentInQualifiedGNU5Ledger": [
+      "/usr/lib64",
+      "/etc/ld.so.cache"
+    ],
+    "exactActualMetadataAndMountRolesRequired": true
+  },
+  "reason": "The six-root field in the preserved contract overstates cardinality. The exact reviewed child/adapter/caller implements four required paths and up to two further roots grounded in the successful GNU5 ledger; no optional root or current metadata is invented.",
+  "completeSourcePeer": {
+    "gitBlob": "498166b91378ef14ad4590874466be1d6b569259",
+    "bytes": 22560,
+    "sha256": "5ff6fa706bbcf759c621ecb39485c6af47f665991190b8445746f465714eab4f"
+  },
+  "peerAlreadyRecordsImplementedRule": true,
+  "sourceChanges": 0,
+  "controlPinChanges": 0,
+  "policyChanges": 0,
+  "hostActions": 0,
+  "runtimeGrant": false,
+  "currentPeerCheckpoint": {
+    "NCallerChildShim": {
+      "gitBlob": "498166b91378ef14ad4590874466be1d6b569259",
+      "bytes": 22560,
+      "sha256": "5ff6fa706bbcf759c621ecb39485c6af47f665991190b8445746f465714eab4f"
+    },
+    "EJournalCgo": {
+      "gitBlob": "a04873bb563ae81fe40489a7351c8fb641269d2a",
+      "bytes": 14349,
+      "sha256": "24a97d0cc8d37d695933afdf98d2f1548e69532cd5d012851ade58d247117093"
+    },
+    "RootPrerequisiteAdapter": {
+      "gitBlob": "db66dac6c3309452d7825cd16d421256b803e23a",
+      "bytes": 5505,
+      "sha256": "be61b70befc538e7959ef600516b2ecfc7f61d72fc38075321864f0e4a34279d"
+    },
+    "all68BehaviorEvents": "NOT_RUN",
+    "actualGNU5": "Installer capacity refusal; no preparation5 and no missing34 actions dispatched"
+  }
+}

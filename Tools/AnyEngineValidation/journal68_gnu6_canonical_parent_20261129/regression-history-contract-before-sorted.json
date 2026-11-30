@@ -1,0 +1,302 @@
+{
+  "schema": "pinkha-gnu6-pure-received-original-regression-contract-v1",
+  "status": "FROZEN_SOURCE_ONLY_ALL_EIGHT_REGRESSION_CASES_NOT_RUN",
+  "purpose": "Call the actual complete corrected core qualification functions over exact genuine received artifacts; reproduce the old wrong-LF refusal and reject four specific immutable-byte format changes before any GNU6 execution.",
+  "controls": {
+    "worker": {
+      "gitBlob": "a00f1d9370b5714c91d39cfa65a180bc4d9e0f47",
+      "bytes": 1023050,
+      "sha256": "42f06e44478653f5726eec88cf3b9dc70a0f93bf9cab748bad7357db29b5776a"
+    },
+    "configuration": {
+      "gitBlob": "891b2e57a2e834dc325bb1e6d8c57298fe34e822",
+      "bytes": 15255,
+      "sha256": "a21aca0104f35340fa20174f69eec4fdf5baaa87b8dabeaba17bead080072332"
+    },
+    "bundle": {
+      "gitBlob": "2768c99cf4166f10f707652fbda80d380a23c0a9",
+      "bytes": 987890,
+      "sha256": "f4044daf4721bafa06ed8a885054c792f662cfdb11c188803dd7b8184c4158af"
+    },
+    "template": {
+      "gitBlob": "0f84718085f88b94a3173cd3b637171a41e994dc",
+      "bytes": 19935,
+      "sha256": "343aad7af956a1c172d489a032350f90baf5d55f3e7dfc9187988baf82221bec"
+    }
+  },
+  "correction": {
+    "gitBlob": "6749d6d3052a07ce5c332513794984488a4fa42a",
+    "bytes": 4042,
+    "sha256": "daa83be7acda27a38c6651496004d2254e0ef8a8ad23037512568b03b07bfd37"
+  },
+  "originalRecords": [
+    {
+      "role": "original-core",
+      "pin": {
+        "gitBlob": "4af4a30eb1f1c915362c42ec07ebd9976f2f43d5",
+        "bytes": 90030,
+        "sha256": "49d224d2dad61d603648dc200d7e1e1ed123920e1e7ffbc88455a05750f00a05"
+      }
+    },
+    {
+      "role": "corrected-core",
+      "pin": {
+        "gitBlob": "0f78ea58d565c48bbfc6fa4590b5e3e2e75bb568",
+        "bytes": 90022,
+        "sha256": "cbd56ac982b104659d75131e5bf46c72459d7a3bcd7069edacb3f1a809f59995"
+      }
+    },
+    {
+      "role": "packet",
+      "pin": {
+        "gitBlob": "3ae427536cdb2de7d72bde27047cfb2973c958e3",
+        "bytes": 152926,
+        "sha256": "263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1"
+      }
+    },
+    {
+      "role": "retained-capsule",
+      "pin": {
+        "gitBlob": "56eca29b0cacbbfb490ca477eaa597439211d696",
+        "bytes": 205280,
+        "sha256": "baf551078c91df350acc807e89dbc641334725c8976fee33b81106213731c263"
+      }
+    },
+    {
+      "role": "current-capsule",
+      "pin": {
+        "gitBlob": "c34d8aab3ec458de3afcfb86c93d55fba1221d57",
+        "bytes": 125470,
+        "sha256": "51c9b7f46f2cfc55f76fcec398de314108c91ca2a377788317f414f5b1e6b328"
+      }
+    },
+    {
+      "role": "original-parent",
+      "pin": {
+        "gitBlob": "b89494bba7e5e5e7b461a5a054e1940448ba0ad5",
+        "bytes": 76278,
+        "sha256": "8c0e803fb3a5129dfc4877bde0a28eebf10cc42f07cbf925984c995b329ceb45"
+      }
+    }
+  ],
+  "originalInputSummary": {
+    "records": 6,
+    "rawBytes": 740006,
+    "capBytes": 786432,
+    "bundleBytes": 987890,
+    "bundleCapBytes": 1048576,
+    "completeCoreCapBytes": 98304,
+    "exactWholeUTF8SHA256GitBeforeExecution": true
+  },
+  "executionBoundary": {
+    "actualModuleImport": false,
+    "originalTopLevelImportsOrAssignmentsOrMain": false,
+    "actualPureDefinitions": [
+      "require",
+      "canonical",
+      "metadata_shape",
+      "exact_raw_pin",
+      "qualify_retained_prefix",
+      "qualify_current_transition"
+    ],
+    "completeFunctionsPerCore": 6,
+    "literalGlobalsPerCore": 14,
+    "selectedConstants": [
+      "LIMITS",
+      "RETAINED_CAPSULE_PIN",
+      "RETAINED_ORIGINAL_PINS",
+      "RETAINED_PACKET_PIN",
+      "RETAINED_LEDGER_SHA256",
+      "RETAINED_OUTPUT",
+      "RETAINED_PREP",
+      "RETAINED_INPUT_BYTES",
+      "RETAINED_OUTPUT_BYTES",
+      "CURRENT_TRANSITION_CAPSULE_PIN",
+      "CURRENT_TRANSITION_ORIGINAL_PINS",
+      "CURRENT_TRANSITION_RESULT_PINS",
+      "CURRENT_TRANSITION_CHANGES",
+      "CURRENT_TRANSITION_INPUT_BYTES"
+    ],
+    "definitionOnlyLoader": "ast.parse each whole pinned core; identify exact six function AST nodes and fourteen literal assignments, verify complete source spans and byte/SHA/Git pins, evaluate only the fourteen literal values, then compile/exec an AST module containing those six undecorated function definitions. Reject decorators, defaults, annotations, type parameters and type comments. Bind only pure standard modules plus a closed builtin set.",
+    "excluded": "No Inputs constructor, original class, original imports, original main, file/input reader, process launcher, namespace or network routine is installed or invoked. The imported standard-library runtime is not claimed to be a fresh isolated process.",
+    "callbacksAreActualCoreBodies": true,
+    "replacementVerifier": false,
+    "negativeFixturesDoNotRebindPinsOrMutateOriginalGlobals": true,
+    "negativeFixturesDoNotNormalizeWhitespace": true
+  },
+  "cases": [
+    {
+      "name": "predecessor_retained_prefix_returns_exact_19",
+      "expected": "RETURN",
+      "kind": "genuine received-original whole-function qualification",
+      "call": "original.qualify_retained_prefix(retained, packet)",
+      "expectedMessage": null
+    },
+    {
+      "name": "predecessor_transition_reproduces_parent_lf_refusal",
+      "expected": "EXACT_RUNTIMEERROR",
+      "kind": "historical source defect reproduction",
+      "call": "original.qualify_current_transition(current, originalRetained)",
+      "expectedMessage": "GNU finite inputs: genuine exact isolated new-worker source, ingress and packet"
+    },
+    {
+      "name": "corrected_retained_prefix_preserves_exact_return",
+      "expected": "RETURN",
+      "kind": "genuine received-original whole-function qualification",
+      "call": "corrected.qualify_retained_prefix(retained, packet)",
+      "expectedMessage": null
+    },
+    {
+      "name": "corrected_transition_returns_exact_current_projection",
+      "expected": "RETURN",
+      "kind": "genuine received-original whole-function qualification",
+      "call": "corrected.qualify_current_transition(current, correctedRetained)",
+      "expectedMessage": null
+    },
+    {
+      "name": "retained_capsule_missing_final_lf_is_refused",
+      "expected": "EXACT_RUNTIMEERROR",
+      "kind": "one exact byte serialization mutation",
+      "call": "corrected.qualify_retained_prefix(retained[:-1], packet)",
+      "expectedMessage": "GNU finite inputs: whole exact immutable original bytes/SHA256/Git"
+    },
+    {
+      "name": "packet_extra_final_lf_is_refused",
+      "expected": "EXACT_RUNTIMEERROR",
+      "kind": "one exact byte serialization mutation",
+      "call": "corrected.qualify_retained_prefix(retained, packet + LF)",
+      "expectedMessage": "GNU finite inputs: whole exact immutable original bytes/SHA256/Git"
+    },
+    {
+      "name": "current_capsule_extra_final_lf_is_refused",
+      "expected": "EXACT_RUNTIMEERROR",
+      "kind": "one exact byte serialization mutation",
+      "call": "corrected.qualify_current_transition(current + LF, correctedRetained)",
+      "expectedMessage": "GNU finite inputs: whole exact immutable original bytes/SHA256/Git"
+    },
+    {
+      "name": "parent_record_added_lf_is_refused_by_original_pin",
+      "expected": "EXACT_RUNTIMEERROR",
+      "kind": "one exact byte serialization mutation",
+      "call": "corrected.exact_raw_pin(originalParent + LF, currentParentPin)",
+      "expectedMessage": "GNU finite inputs: whole exact immutable original bytes/SHA256/Git"
+    }
+  ],
+  "requiredChecks": {
+    "exactCaseOrder": true,
+    "caseCount": 8,
+    "expectedReturns": 3,
+    "expectedRefusals": 5,
+    "completeOneLiteralForwardAndInverse": true,
+    "oldAndCorrectedRetainedReturnCanonicalBytesEqual": true,
+    "wholeRetainedContextUnchangedAfterOldFailureCurrentReturnAndAllNegatives": true,
+    "completeCurrentSummaryCounts": {
+      "files": 50,
+      "namespaces": 23,
+      "symlinks": 16,
+      "logicalAliases": 77
+    },
+    "originalFailedOwnerAndNineteenSuccessfulActionScopePreserved": true,
+    "currentObservationStillRequiresFreshFull11AndPreloadAbsence": true,
+    "configurationInventoryComplete": false,
+    "gnuOrRuntimeAcceptance": false,
+    "exactlyFiveOriginalCanonicalRepresentationsChecked": true,
+    "onlyParentOmitsFinalLF": true,
+    "anyUnexpectedReturnRefusalOrErrorIsFailure": true
+  },
+  "numericalPolicy": {
+    "wallSeconds": 15,
+    "outerToolSeconds": 25,
+    "cpuSoftSeconds": 10,
+    "cpuHardSeconds": 12,
+    "addressSpaceBytes": 268435456,
+    "fileSizeBytes": 0,
+    "coreBytes": 0,
+    "descriptors": 32,
+    "outputBytes": 16384
+  },
+  "resourceSemantics": {
+    "noRlimitRaises": "For each CPU/AS/FSIZE/CORE/NOFILE limit, take min(current soft, own soft ceiling, new hard) and min(current hard, own hard ceiling), treating infinity explicitly, then read back exact applied pair.",
+    "borrowedAlarm": "Refuse an already active ITIMER_REAL; preserve/restore the existing inactive SIGALRM handler, with restoration errors fatal.",
+    "deadline": "Fifteen seconds from initialized START, checked before/between bounded operations and by SIGALRM once armed; twenty-five-second external bound remains Root-owned.",
+    "rss": "Report initial and final ru_maxrss as inherited process-lifetime high-water marks only. Never label them a fresh-worker peak, subtract or reset them. AS is the memory ceiling.",
+    "output": "At most sixteen KiB complete canonical JSON; oversized result is replaced by a bounded explicit failure, never a partial PASS.",
+    "existingGNUHeartNativeFloorsAndCaps": "Unchanged. This received-byte analysis is a separate small pure scope, not a new GNU/metadata/native admission."
+  },
+  "originalStatusPreserved": {
+    "retainedOriginalJob": "job_dcccb60fd76d remains failed; nineteen original successful actions are received evidence only.",
+    "newOriginalJob": "Root-reported job_ca4187ca1280 remains failed before GNU children/artifacts. This worker cannot relabel it.",
+    "actualGNUCommands": 0,
+    "actualGoCommands": 0,
+    "childProcesses": 0,
+    "targetInputReads": 0,
+    "targetWrites": 0,
+    "networkOperations": 0,
+    "acceptedNineteenReplayed": 0
+  },
+  "rootDispatch": {
+    "authorizedHere": false,
+    "workerArguments": [],
+    "outerTimeoutSeconds": 25,
+    "invocation": "Exactly the frozen received-source worker, once after Root source review; no replacement sources and no project/runtime imports.",
+    "capture": "Preserve the complete original tool response and stdout before interpretation, then join exact eight case names/outcomes, all six input pins, same core correction, final limits/deadline/restoration status and original status limitations."
+  },
+  "sourceInspectionOnly": [
+    {
+      "name": "retained terminal",
+      "pin": {
+        "gitBlob": "e0f8f82c2e4ff369427a39518b8d50293693b496",
+        "bytes": 1647,
+        "sha256": "b4597b4341bda9305fcd02b6e673069dbcf65e67ca19953e9b1889201849d16a"
+      },
+      "endsLF": true,
+      "sortedJSONEqual": false,
+      "sortedJSONPlusLFEqual": true
+    },
+    {
+      "name": "retained observation",
+      "pin": {
+        "gitBlob": "4c883632e3f5f1a51e10faad59a94ef7f3f6257d",
+        "bytes": 124711,
+        "sha256": "43fa4ab45a1687461175c3b69932a8ef676c1b79561e70362499df1d0153d1d6"
+      },
+      "endsLF": true,
+      "sortedJSONEqual": false,
+      "sortedJSONPlusLFEqual": true
+    },
+    {
+      "name": "current parent",
+      "pin": {
+        "gitBlob": "b89494bba7e5e5e7b461a5a054e1940448ba0ad5",
+        "bytes": 76278,
+        "sha256": "8c0e803fb3a5129dfc4877bde0a28eebf10cc42f07cbf925984c995b329ceb45"
+      },
+      "endsLF": false,
+      "sortedJSONEqual": true,
+      "sortedJSONPlusLFEqual": false
+    },
+    {
+      "name": "current bootstrap",
+      "pin": {
+        "gitBlob": "eeb01b9fee8157ce5d491530bb10ae8f17cce477",
+        "bytes": 693,
+        "sha256": "ba2f883eb32753ff092f248a9962e356419d3b6b2a8fdb574b369272420a43e6"
+      },
+      "endsLF": true,
+      "sortedJSONEqual": false,
+      "sortedJSONPlusLFEqual": true
+    },
+    {
+      "name": "current stdout",
+      "pin": {
+        "gitBlob": "eec42451cc7ba71f5f0bb4f0b1b2adab51b44bc8",
+        "bytes": 54530,
+        "sha256": "921138c8f49bd6c8002c3c5c610617a8c94d1010d5b4f2a06cffebeaa352b4f3"
+      },
+      "endsLF": true,
+      "sortedJSONEqual": false,
+      "sortedJSONPlusLFEqual": true
+    }
+  ],
+  "priorActualScopesNotImported": "Historical GNU19, current observer physical identities and source correction provenance remain their original scopes. A future pure PASS qualifies only this received-byte regression, never current host inputs or GNU/native behavior."
+}

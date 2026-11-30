@@ -1,0 +1,2184 @@
+{
+  "schema": "pinkha-native56-missing-metadata-complete-source-derivation-v1",
+  "status": "SOURCE_ONLY_UNPARSED_UNEXECUTED_SELF_CHECKED_NOT_INDEPENDENTLY_PEERED",
+  "purpose": "Finite exact inverse and source-graph correspondence for SDK827 readonly reuse plus ANY897 staging and three previously unqualified metadata queries.",
+  "sources": {
+    "controller": {
+      "gitBlob": "dbd35b6e0a2153685d52e40fa037d18ed68b4393",
+      "bytes": 61900,
+      "sha256": "cfbf10919de2b9803bea1f46d3e5b6bfdb34fde2d6bc12f5256618c748ba17a4"
+    },
+    "wrapper": {
+      "gitBlob": "48d9bf7d39e35baaf1e3ee137d56a64a5ef7c0fc",
+      "bytes": 23442,
+      "sha256": "12dff7841cdd9d49d08ee163b2a3825674b45f63a97da7494b30cafbab5986d7"
+    },
+    "packet": {
+      "gitBlob": "43e3dcf3f58c33d2b329087d581c166bed9ec6ab",
+      "bytes": 2091019,
+      "sha256": "12bfd264d375e26a1b2a41828c98edc4d0d0346afdeb0b6c21c4602f700644df"
+    },
+    "inputContract": {
+      "gitBlob": "cc798fbc1a3b7d5bbcb3dde1ee9740bb2a9f272b",
+      "bytes": 32056,
+      "sha256": "7b644fef87642a7eef7dff013734fe169a10b82415f310ed9b6053f0656406d0"
+    },
+    "processOwner": {
+      "gitBlob": "e2155f395e5839ba0f8ed41e1057b9a228415f2c",
+      "bytes": 9527,
+      "sha256": "f9de18c0fdc879ff916ba34e9afa0da9d6b91444eebfa1e5a8d6a50d3523ca56"
+    }
+  },
+  "donors": {
+    "controller": {
+      "gitBlob": "8a137825159ecc81173f0742e4cc8dbadf62b191",
+      "bytes": 46307,
+      "sha256": "e17e3ae5f88308ff0ab06b1d781c9f4b03cfe86b966530481cc7e74bb02ef1c8"
+    },
+    "wrapper": {
+      "gitBlob": "4496ac6db4cfebbcf3899b3ebcb695f5b9b861a3",
+      "bytes": 18205,
+      "sha256": "522baf325f562767d72f558537035460f8889f0f8942a9e9d99921f7f8581fe9"
+    },
+    "originalMetadataPlan": {
+      "gitBlob": "5f25e441b74b2be3edeb5f0d4cc62324914c4d4e",
+      "bytes": 15202,
+      "sha256": "72493eecea6409f1428419e1d6298522d69da1ff37c825bef08e6dfd258fdd7e"
+    }
+  },
+  "controller": {
+    "before": {
+      "gitBlob": "8a137825159ecc81173f0742e4cc8dbadf62b191",
+      "bytes": 46307,
+      "sha256": "e17e3ae5f88308ff0ab06b1d781c9f4b03cfe86b966530481cc7e74bb02ef1c8"
+    },
+    "after": {
+      "gitBlob": "dbd35b6e0a2153685d52e40fa037d18ed68b4393",
+      "bytes": 61900,
+      "sha256": "cfbf10919de2b9803bea1f46d3e5b6bfdb34fde2d6bc12f5256618c748ba17a4"
+    },
+    "literalEdits": [
+      {
+        "old": "PACKET_SOURCE=Path(\"/var/lib/pinkha-w1-structural-sdk827-20261129-metadata-preparation1/source-packet.json\")",
+        "new": "PACKET_SOURCE=Path(\"/var/lib/pinkha-w1-structural-native56-20261129-metadata-preparation1/source-packet.json\")",
+        "occurrences": 1
+      },
+      {
+        "old": "PACKET_BYTES=1199797",
+        "new": "PACKET_BYTES=2091019",
+        "occurrences": 1
+      },
+      {
+        "old": "PACKET_SHA=\"96df5d46af15f9d9147f5a6e4d80def942ac8a841a72e127c5005a17f09d7e1d\"",
+        "new": "PACKET_SHA=\"12bfd264d375e26a1b2a41828c98edc4d0d0346afdeb0b6c21c4602f700644df\"",
+        "occurrences": 1
+      },
+      {
+        "old": "ROOT=Path(\"/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1\")",
+        "new": "ROOT=Path(\"/var/lib/pinkha-w1-structural-native56-20261129-metadata1\")",
+        "occurrences": 1
+      },
+      {
+        "old": "SOURCE_LIMIT=16777216",
+        "new": "SOURCE_LIMIT=25165824",
+        "occurrences": 1
+      },
+      {
+        "old": "\"schema\":\"pinkha-sdk827-offline-metadata-refresh-observation-v1\"",
+        "new": "\"schema\":\"pinkha-native56-offline-missing-metadata-observation-v1\"",
+        "occurrences": 1
+      },
+      {
+        "old": "source_files<=827 and source_logical<=7738111",
+        "new": "source_files<=897 and source_logical<=10776951",
+        "occurrences": 1
+      },
+      {
+        "old": "\"fixed SDK827 source payload and allocation cap\"",
+        "new": "\"fixed outer ANY897 source payload and allocation cap\"",
+        "occurrences": 1
+      },
+      {
+        "old": "\"SDK827 source subtree allocation cap\"",
+        "new": "\"outer ANY897 source subtree allocation cap\"",
+        "occurrences": 1
+      },
+      {
+        "old": "def qualify_module_view(query):\n check_time()\n path=ROOT/(\"module-cache-view-\"+query[\"name\"]+\"-receipt.json\");metadata=path.lstat()\n need(metadata.st_size<=16384 and stat.S_IMODE(metadata.st_mode)==0o600 and metadata.st_uid==os.geteuid(),\"bounded private mount receipt\")\n observation,raw=file_read(path,metadata.st_size,body=True)\n item=json.loads(raw)\n need(item.get(\"schema\")==\"pinkha-structural-sdk827-metadata-readonly-module-view-v1\" and item.get(\"status\")==\"READY_READONLY_MODULE_VIEW_NOT_GO_EXECUTION\" and item.get(\"stage\")==\"verified-preexec\",\"verified wrapper receipt\")\n expected_argv=[packet[\"goRoot\"]+\"/bin/go\"]+query[\"argv\"]\n need(item.get(\"root\")==str(ROOT) and item.get(\"source\")==packet[\"moduleCache\"] and item.get(\"view\")==str(ROOT/\"module-cache-view\") and item.get(\"cwd\")==str(ROOT/\"candidate\") and item.get(\"argv\")==expected_argv,\"fixed wrapper scope/argv\")\n own=item.get(\"wrapperSource\",{})\n need(own.get(\"path\")==str(ROOT/\"module_cache_readonly.py\") and own.get(\"bytes\")==packet[\"readonlyWrapper\"][\"bytes\"] and own.get(\"sha256\")==packet[\"readonlyWrapper\"][\"sha256\"],\"exact wrapper source receipt\")\n def directory_key(value):\n  need(isinstance(value,dict),\"directory metadata object\")\n  return [value.get(k) for k in (\"device\",\"inode\",\"mode\",\"uid\",\"gid\")]\n need(item.get(\"sourceExpectedIdentity\")==result[\"moduleCacheBefore\"],\"fixed source receipt identity\")\n need(item.get(\"sourceBefore\")==item.get(\"sourceAfter\") and directory_key(item.get(\"sourceBefore\"))==result[\"moduleCacheBefore\"] and directory_key(item.get(\"viewAfter\"))==result[\"moduleCacheBefore\"],\"whole source metadata/view identity\")\n need(directory_key(item.get(\"rootBefore\"))==root_identity and directory_key(item.get(\"candidateBefore\"))==result[\"candidateIdentity\"],\"wrapper owned root/candidate join\")\n need(item.get(\"originalNamespace\")==result[\"parentMountNamespaceBefore\"] and item.get(\"isolatedNamespace\")!=item.get(\"originalNamespace\"),\"child namespace changed from actual parent\")\n for key in (\"viewSTReadonly\",\"sourceViewIdentityEqual\",\"sourceMetadataUnchanged\",\"namespaceChangedBeforeMount\",\"propagationMadePrivateRecursively\",\"noChildBeforeExec\",\"noCleanupOrDeletion\"):\n  need(item.get(key) is True,\"wrapper positive boundary: \"+key)\n for key in (\"nestedSourceOrViewMounts\",\"goExecutionClaim\",\"parentNamespaceUnchangedClaim\"):\n  need(item.get(key) is False,\"wrapper narrow claim: \"+key)\n required={\"ro\",\"nosuid\",\"nodev\",\"noexec\",\"noatime\"}\n need(set(item.get(\"requiredMountOptions\",[]))==required and item.get(\"bindFlags\")==4096 and item.get(\"readonlyRemountFlags\")==5167,\"exact wrapper mount policy\")\n selected=item.get(\"verifiedMount\",{});source=item.get(\"sourceContainingMountBefore\",{})\n need(selected.get(\"mountPoint\")==str(ROOT/\"module-cache-view\") and required.issubset(set(selected.get(\"options\",[]))) and \"rw\" not in selected.get(\"options\",[]),\"actual read-only mount options\")\n need(selected.get(\"majorMinor\")==source.get(\"majorMinor\") and selected.get(\"fileSystemType\")==source.get(\"fileSystemType\"),\"source mount device/type\")\n point=source.get(\"mountPoint\");source_root=source.get(\"root\")\n need(isinstance(point,str) and isinstance(source_root,str) and (packet[\"moduleCache\"]==point or packet[\"moduleCache\"].startswith(point.rstrip(\"/\")+\"/\")),\"source containing mount\")\n relative=packet[\"moduleCache\"][len(point.rstrip(\"/\")):].lstrip(\"/\")\n expected_root=source_root.rstrip(\"/\")+\"/\"+relative\n need(selected.get(\"root\")==expected_root and not any(x.startswith((\"shared:\",\"master:\",\"propagate_from:\")) for x in selected.get(\"optionalFields\",[])),\"exact private source bind\")\n need(item.get(\"wrapperDeadlineSeconds\")==10.0 and item.get(\"receiptMaximumBytes\")==16384 and 0<=item.get(\"wrapperElapsedSecondsBeforeReceipt\",11)<10,\"bounded wrapper receipt\")\n controls.append(observation)\n result.setdefault(\"moduleViewReceipts\",{})[query[\"name\"]]={**observation,\"isolatedNamespace\":item[\"isolatedNamespace\"],\"originalNamespace\":item[\"originalNamespace\"],\"sourceViewIdentity\":result[\"moduleCacheBefore\"],\"verifiedMount\":selected,\"goExecutionClaim\":False}\n need(set(result[\"moduleViewReceipts\"]).issubset({\"tests\",\"dependency\"}),\"closed per-query module receipts\")\n result[\"readonlyModuleViewQualified\"]=set(result[\"moduleViewReceipts\"])=={\"tests\",\"dependency\"}\n",
+        "new": "def qualify_module_view(query):\n check_time()\n path=ROOT/(\"module-cache-view-\"+query[\"name\"]+\"-receipt.json\");metadata=path.lstat()\n need(metadata.st_size<=16384 and stat.S_IMODE(metadata.st_mode)==0o600 and metadata.st_uid==os.geteuid(),\"bounded private mount receipt\")\n observation,raw=file_read(path,metadata.st_size,body=True)\n item=json.loads(raw)\n need(item.get(\"schema\")==\"pinkha-structural-native56-metadata-readonly-views-v1\" and item.get(\"status\")==\"READY_READONLY_MODULE_VIEW_NOT_GO_EXECUTION\" and item.get(\"stage\")==\"verified-preexec\",\"verified wrapper receipt\")\n expected_argv=[packet[\"goRoot\"]+\"/bin/go\"]+query[\"argv\"]\n need(item.get(\"root\")==str(ROOT) and item.get(\"source\")==packet[\"moduleCache\"] and item.get(\"view\")==str(ROOT/\"module-cache-view\") and item.get(\"cwd\")==query[\"cwd\"] and item.get(\"argv\")==expected_argv,\"fixed wrapper scope/argv\")\n own=item.get(\"wrapperSource\",{})\n need(own.get(\"path\")==str(ROOT/\"module_cache_readonly.py\") and own.get(\"bytes\")==packet[\"readonlyWrapper\"][\"bytes\"] and own.get(\"sha256\")==packet[\"readonlyWrapper\"][\"sha256\"],\"exact wrapper source receipt\")\n def directory_key(value):\n  need(isinstance(value,dict),\"directory metadata object\")\n  return [value.get(k) for k in (\"device\",\"inode\",\"mode\",\"uid\",\"gid\")]\n need(item.get(\"sourceExpectedIdentity\")==result[\"moduleCacheBefore\"],\"fixed source receipt identity\")\n need(item.get(\"sourceBefore\")==item.get(\"sourceAfter\") and directory_key(item.get(\"sourceBefore\"))==result[\"moduleCacheBefore\"] and directory_key(item.get(\"viewAfter\"))==result[\"moduleCacheBefore\"],\"whole source metadata/view identity\")\n need(directory_key(item.get(\"rootBefore\"))==root_identity and directory_key(item.get(\"candidateBefore\"))==result[\"candidateIdentity\"],\"wrapper owned root/candidate join\")\n need(item.get(\"originalNamespace\")==result[\"parentMountNamespaceBefore\"] and item.get(\"isolatedNamespace\")!=item.get(\"originalNamespace\"),\"child namespace changed from actual parent\")\n for key in (\"viewSTReadonly\",\"sourceViewIdentityEqual\",\"sourceMetadataUnchanged\",\"namespaceChangedBeforeMount\",\"propagationMadePrivateRecursively\",\"noChildBeforeExec\",\"noCleanupOrDeletion\"):\n  need(item.get(key) is True,\"wrapper positive boundary: \"+key)\n for key in (\"nestedSourceOrViewMounts\",\"goExecutionClaim\",\"parentNamespaceUnchangedClaim\"):\n  need(item.get(key) is False,\"wrapper narrow claim: \"+key)\n required={\"ro\",\"nosuid\",\"nodev\",\"noexec\",\"noatime\"}\n need(set(item.get(\"requiredMountOptions\",[]))==required and item.get(\"bindFlags\")==4096 and item.get(\"readonlyRemountFlags\")==5167,\"exact wrapper mount policy\")\n selected=item.get(\"verifiedMount\",{});source=item.get(\"sourceContainingMountBefore\",{})\n need(selected.get(\"mountPoint\")==str(ROOT/\"module-cache-view\") and required.issubset(set(selected.get(\"options\",[]))) and \"rw\" not in selected.get(\"options\",[]),\"actual read-only mount options\")\n need(selected.get(\"majorMinor\")==source.get(\"majorMinor\") and selected.get(\"fileSystemType\")==source.get(\"fileSystemType\"),\"source mount device/type\")\n point=source.get(\"mountPoint\");source_root=source.get(\"root\")\n need(isinstance(point,str) and isinstance(source_root,str) and (packet[\"moduleCache\"]==point or packet[\"moduleCache\"].startswith(point.rstrip(\"/\")+\"/\")),\"source containing mount\")\n relative=packet[\"moduleCache\"][len(point.rstrip(\"/\")):].lstrip(\"/\")\n expected_root=source_root.rstrip(\"/\")+\"/\"+relative\n need(selected.get(\"root\")==expected_root and not any(x.startswith((\"shared:\",\"master:\",\"propagate_from:\")) for x in selected.get(\"optionalFields\",[])),\"exact private source bind\")\n need(item.get(\"wrapperDeadlineSeconds\")==10.0 and item.get(\"receiptMaximumBytes\")==16384 and 0<=item.get(\"wrapperElapsedSecondsBeforeReceipt\",11)<10,\"bounded wrapper receipt\")\n sdk_mount=item.get(\"SDKVerifiedMount\",{});sdk_origin=item.get(\"SDKSourceContainingMountBefore\",{})\n need(item.get(\"SDKSource\")==packet[\"sdkRoot\"] and item.get(\"SDKView\")==str(ROOT/\"candidate\"/\".runtime-artifacts\"/\"sdk-source\") and item.get(\"SDKSourceExpectedIdentity\")==packet[\"sdkOwner\"],\"exact reused SDK827 source/view role\")\n need(item.get(\"SDKSourceBefore\")==item.get(\"SDKSourceAfter\")==item.get(\"SDKViewAfter\") and directory_key(item.get(\"SDKSourceBefore\"))==packet[\"sdkOwner\"],\"whole qualified SDK directory metadata/view identity\")\n for key in (\"SDKViewSTReadonly\",\"SDKSourceMetadataUnchanged\",\"SDKSourceViewIdentityEqual\"):need(item.get(key) is True,\"positive SDK readonly boundary: \"+key)\n need(item.get(\"SDKNestedSourceOrViewMounts\") is False and item.get(\"SDKSourceCopiedOrModified\") is False,\"no SDK nested mounts/copy or source mutation\")\n need(sdk_mount.get(\"mountPoint\")==str(ROOT/\"candidate\"/\".runtime-artifacts\"/\"sdk-source\") and required.issubset(set(sdk_mount.get(\"options\",[]))) and \"rw\" not in sdk_mount.get(\"options\",[]),\"actual SDK readonly mount options\")\n need(sdk_mount.get(\"majorMinor\")==sdk_origin.get(\"majorMinor\") and sdk_mount.get(\"fileSystemType\")==sdk_origin.get(\"fileSystemType\"),\"SDK source mount device/type\")\n sdk_point=sdk_origin.get(\"mountPoint\");sdk_origin_root=sdk_origin.get(\"root\")\n need(isinstance(sdk_point,str) and isinstance(sdk_origin_root,str) and (packet[\"sdkRoot\"]==sdk_point or packet[\"sdkRoot\"].startswith(sdk_point.rstrip(\"/\")+\"/\")),\"SDK containing mount\")\n sdk_relative=packet[\"sdkRoot\"][len(sdk_point.rstrip(\"/\")):].lstrip(\"/\")\n need(sdk_mount.get(\"root\")==sdk_origin_root.rstrip(\"/\")+\"/\"+sdk_relative and not any(x.startswith((\"shared:\",\"master:\",\"propagate_from:\")) for x in sdk_mount.get(\"optionalFields\",[])),\"exact private qualified SDK bind\")\n controls.append(observation)\n result.setdefault(\"moduleViewReceipts\",{})[query[\"name\"]]={**observation,\"isolatedNamespace\":item[\"isolatedNamespace\"],\"originalNamespace\":item[\"originalNamespace\"],\"sourceViewIdentity\":result[\"moduleCacheBefore\"],\"verifiedMount\":selected,\"SDKSourceViewIdentity\":packet[\"sdkOwner\"],\"SDKVerifiedMount\":sdk_mount,\"goExecutionClaim\":False}\n need(set(result[\"moduleViewReceipts\"]).issubset({\"sdk-tests\",\"sdk-space\",\"any-tests\"}),\"closed per-query module receipts\")\n result[\"readonlyModuleViewQualified\"]=set(result[\"moduleViewReceipts\"])=={\"sdk-tests\",\"sdk-space\",\"any-tests\"}\n",
+        "occurrences": 1
+      },
+      {
+        "old": "def join_dependency_descriptions(previous,current):\n need(len(previous)==596 and 0<len(current)<=16,\"fixed retained596 and bounded fresh current package counts\")\n prior={};fresh={}\n for rows,index,label in ((previous,prior,\"retained\"),(current,fresh,\"fresh\")):\n  for row in rows:\n   check_time();name=row.get(\"ImportPath\")\n   need(isinstance(name,str) and 0<len(name)<=4096 and \"\\x00\" not in name and name not in index,\"unique \"+label+\" import identity\")\n   need(isinstance(row.get(\"Name\"),str) and row[\"Name\"],\"package name\")\n   index[name]=row\n targets={x[\"importPath\"]:x for x in packet[\"targetPackages\"]}\n test_targets={name for name,x in targets.items() if x[\"testMetadata\"]}\n need(set(targets).issubset(fresh),\"all three current reachable SDK packages refreshed\")\n for name,row in fresh.items():\n  check_time();for_test=row.get(\"ForTest\")\n  if name in targets:\n   need(not for_test and row.get(\"Dir\")==str(ROOT/\"candidate\"/targets[name][\"relative\"]),\"fresh production package directory\")\n  elif for_test:\n   need(for_test in test_targets and name in (for_test+\" [\"+for_test+\".test]\",for_test+\"_test [\"+for_test+\".test]\"),\"closed test variant identity\")\n   need(row.get(\"Dir\")==str(ROOT/\"candidate\"/targets[for_test][\"relative\"]),\"test variant source directory\")\n  else:\n   need(name.endswith(\".test\") and name[:-5] in test_targets and row.get(\"Name\")==\"main\",\"closed generated test-main identity\")\n  module=row.get(\"Module\")\n  need(isinstance(module,dict) and module.get(\"Path\")==\"github.com/anyproto/any-sync-sdk\" and module.get(\"Main\") is True and not module.get(\"Replace\") and not module.get(\"Version\"),\"unchanged main-module identity\")\n  need(module.get(\"Dir\")==str(ROOT/\"candidate\") and module.get(\"GoMod\")==str(ROOT/\"candidate\"/\"go.mod\"),\"fresh main-module location\")\n union=dict(prior);union.update(fresh)\n changed={str(Path(path).parent) for path in packet[\"sourceComposition\"][\"changedSince787\"] if path.endswith(\".go\")}\n old_sdk_roots=[root.rstrip(\"/\")+\"/\" for root in packet[\"retainedMetadata\"][\"oldRoots\"]]\n queue=list(fresh);queued=set(fresh);seen=set();edges=0;retained=[];cgo=[]\n while queue:\n  check_time();name=queue.pop()\n  if name in seen:continue\n  need(len(seen)<1024,\"dependency-description node cap\");seen.add(name)\n  need(name in union,\"unresolved dependency identity: \"+name)\n  row=union[name]\n  if name not in fresh:\n   directory=row.get(\"Dir\",\"\")\n   if isinstance(directory,str):\n    for old_sdk in old_sdk_roots:\n     if directory.startswith(old_sdk):\n      relative=directory[len(old_sdk):]\n      need(relative not in changed,\"changed SDK dependency was not refreshed: \"+relative)\n   retained.append({\"importPath\":name,\"canonicalDescriptionSHA256\":hashlib.sha256((json.dumps(row,sort_keys=True,separators=(\",\",\":\"))+\"\\n\").encode(\"utf-8\")).hexdigest()})\n  if row.get(\"CgoFiles\"):cgo.append(name)\n  mapping=row.get(\"ImportMap\",{})\n  need(isinstance(mapping,dict) and len(mapping)<=4096 and all(isinstance(k,str) and isinstance(v,str) and len(k)<=4096 and len(v)<=4096 for k,v in mapping.items()),\"bounded import map\")\n  dependencies=metadata_names(row,\"Imports\")+metadata_names(row,\"Deps\")\n  edges+=len(dependencies);need(edges<=131072,\"dependency-description edge cap\")\n  for dependency in dependencies:\n   resolved=mapping.get(dependency,dependency)\n   if resolved==\"C\":\n    need(bool(row.get(\"CgoFiles\")),\"C import only with declared Cgo source\")\n    continue\n   need(resolved in union,\"unresolved dependency identity: \"+resolved)\n   if resolved not in queued:\n    need(len(queued)<1024,\"dependency worklist admission before append\")\n    queued.add(resolved);queue.append(resolved)\n modules={}\n for name in seen:\n  m=union[name].get(\"Module\")\n  if m:\n   need(isinstance(m,dict),\"module description\")\n   key=(m.get(\"Path\"),m.get(\"Version\"))\n   modules[key]=m\n s2=union.get(\"github.com/klauspost/compress/s2\")\n need(s2 is not None and s2.get(\"Module\",{}).get(\"Path\")==\"github.com/klauspost/compress\" and s2[\"Module\"].get(\"Version\")==\"v1.20.3\",\"retained exact S2 description\")\n return {\"schema\":\"pinkha-sdk827-reused-dependency-descriptions-v1\",\"freshPackageRecords\":len(fresh),\"retainedPackageRecords\":596,\n  \"reachablePackageCount\":len(seen),\"reusedDescriptionCount\":len(retained),\"reusedDescriptions\":sorted(retained,key=lambda x:x[\"importPath\"]),\n  \"freshImportIdentities\":sorted(fresh),\"reachableModules\":list(modules.values()),\"packagesWithCgo\":sorted(cgo),\n  \"retainedRawLogs\":packet[\"retainedMetadata\"][\"logs\"],\"noUnresolvedDependencyIdentity\":True,\n  \"externalDependencyBytesQualified\":False,\"compilerToolClosureQualified\":False,\n  \"descriptionsOnlyNoCompilerOrTestAcceptance\":True,\"optionalStoreServicePackagesQualified\":False}\n",
+        "new": "def metadata_index(rows,label,maximum):\n need(0<len(rows)<=maximum,\"bounded \"+label+\" package descriptions\")\n index={}\n for row in rows:\n  check_time();name=row.get(\"ImportPath\")\n  need(isinstance(name,str) and 0<len(name)<=4096 and \"\\x00\" not in name and name not in index,\"unique \"+label+\" import identity\")\n  need(isinstance(row.get(\"Name\"),str) and row[\"Name\"],\"package name\")\n  index[name]=row\n return index\ndef dependency_walk(index,starts,label,maximum_edges):\n need(0<len(starts)<=1024,\"bounded dependency starting identities\")\n queue=list(starts);queued=set(starts);seen=set();edges=0;cgo=[]\n while queue:\n  check_time();name=queue.pop()\n  if name in seen:continue\n  need(len(seen)<1024 and name in index,\"bounded resolved dependency identity: \"+name);seen.add(name)\n  row=index[name]\n  if row.get(\"CgoFiles\"):cgo.append(name)\n  mapping=row.get(\"ImportMap\",{})\n  need(isinstance(mapping,dict) and len(mapping)<=4096 and all(isinstance(k,str) and isinstance(v,str) and len(k)<=4096 and len(v)<=4096 for k,v in mapping.items()),\"bounded import map\")\n  dependencies=metadata_names(row,\"Imports\")+metadata_names(row,\"Deps\")\n  edges+=len(dependencies);need(edges<=maximum_edges,\"bounded \"+label+\" dependency edges\")\n  for dependency in dependencies:\n   resolved=mapping.get(dependency,dependency)\n   if resolved==\"C\":\n    need(bool(row.get(\"CgoFiles\")),\"C import only with declared Cgo source\");continue\n   need(resolved in index,\"unresolved \"+label+\" dependency identity: \"+resolved)\n   if resolved not in queued:\n    need(len(queued)<1024,\"dependency worklist admission before append\")\n    queued.add(resolved);queue.append(resolved)\n return seen,edges,sorted(cgo)\ndef join_sdk_descriptions(previous,current):\n need(len(previous)==596 and 0<len(current)<=13,\"retained596 plus bounded new SDK rows\")\n prior=metadata_index(previous,\"retained SDK\",596);fresh=metadata_index(current,\"fresh SDK\",13)\n targets={x[\"importPath\"]:x for x in packet[\"targetPackages\"] if x[\"module\"]==\"SDK\"}\n test_targets={name for name,x in targets.items() if x[\"testMetadata\"]}\n need(set(targets).issubset(fresh),\"fresh Object/CRDT and required space production rows\")\n sdk_view=str(ROOT/\"candidate\"/\".runtime-artifacts\"/\"sdk-source\")\n for name,row in fresh.items():\n  check_time();for_test=row.get(\"ForTest\")\n  if name in targets:\n   need(not for_test and row.get(\"Dir\")==str(Path(sdk_view)/targets[name][\"relative\"]),\"current SDK production directory\")\n  elif for_test:\n   need(for_test in test_targets and name in (for_test+\" [\"+for_test+\".test]\",for_test+\"_test [\"+for_test+\".test]\"),\"closed SDK test variant\")\n   need(row.get(\"Dir\")==str(Path(sdk_view)/targets[for_test][\"relative\"]),\"current SDK test directory\")\n  else:\n   need(name.endswith(\".test\") and name[:-5] in test_targets and row.get(\"Name\")==\"main\",\"closed SDK generated test-main identity\")\n  module=row.get(\"Module\")\n  need(isinstance(module,dict) and module.get(\"Path\")==\"github.com/anyproto/any-sync-sdk\" and module.get(\"Main\") is True and not module.get(\"Replace\") and not module.get(\"Version\"),\"SDK command retains its own main module\")\n  need(module.get(\"Dir\")==sdk_view and module.get(\"GoMod\")==str(Path(sdk_view)/\"go.mod\"),\"SDK command uses exact readonly source view\")\n union=dict(prior);union.update(fresh)\n seen,edges,cgo=dependency_walk(union,list(fresh),\"SDK\",131072)\n changed={str(Path(path).parent) for path in packet[\"sourceComposition\"][\"changedSDKSince787\"] if path.endswith(\".go\")}\n current_production=set(packet[\"retainedMetadata\"][\"current827ProductionIdentities\"])\n old_roots=[root.rstrip(\"/\")+\"/\" for root in packet[\"retainedMetadata\"][\"oldRoots\"]]\n retained=[]\n for name in sorted(seen):\n  if name in fresh:continue\n  row=union[name];directory=row.get(\"Dir\",\"\")\n  if isinstance(directory,str):\n   for old_root in old_roots:\n    if directory.startswith(old_root):\n     relative=directory[len(old_root):]\n     if relative in changed:\n      need(name in current_production and directory==packet[\"sdkRoot\"]+\"/\"+relative and not row.get(\"ForTest\"),\"changed reachable SDK package lacks a current production description: \"+name)\n  retained.append({\"importPath\":name,\"canonicalDescriptionSHA256\":hashlib.sha256((json.dumps(row,sort_keys=True,separators=(\",\",\":\"))+\"\\n\").encode(\"utf-8\")).hexdigest()})\n modules={}\n for name in seen:\n  m=union[name].get(\"Module\")\n  if m:\n   need(isinstance(m,dict),\"SDK module description\")\n   modules[(m.get(\"Path\"),m.get(\"Version\"))]=m\n s2=union.get(\"github.com/klauspost/compress/s2\")\n need(s2 is not None and s2.get(\"Module\",{}).get(\"Path\")==\"github.com/klauspost/compress\" and s2[\"Module\"].get(\"Version\")==\"v1.20.3\",\"exact retained SDK S2 identity\")\n return {\"context\":\"SDK_MAIN_MODULE\",\"freshPackageRecords\":len(fresh),\"retainedPackageRecords\":596,\"reachablePackageCount\":len(seen),\"dependencyEdges\":edges,\"reusedDescriptionCount\":len(retained),\"reusedDescriptions\":retained,\"freshImportIdentities\":sorted(fresh),\"reachableModules\":list(modules.values()),\"packagesWithCgo\":cgo,\"retainedRawLogs\":packet[\"retainedMetadata\"][\"logs\"],\"noUnresolvedDependencyIdentity\":True,\"externalDependencyBytesQualified\":False,\"compilerToolClosureQualified\":False}\ndef join_any_descriptions(rows):\n fresh=metadata_index(rows,\"fresh ANY dependency graph\",1024)\n targets={x[\"importPath\"]:x for x in packet[\"targetPackages\"] if x[\"module\"]==\"ANY\"}\n need(set(targets).issubset(fresh),\"both actual ANY target production records\")\n main_root=str(ROOT/\"candidate\");sdk_view=str(ROOT/\"candidate\"/\".runtime-artifacts\"/\"sdk-source\")\n main_module=\"github.com/anyproto/any\";sdk_module=\"github.com/anyproto/any-sync-sdk\"\n starts=[]\n for name,row in fresh.items():\n  check_time();for_test=row.get(\"ForTest\");logical_name=name\n  if for_test:\n   need(for_test in targets and name.endswith(\" [\"+for_test+\".test]\") and name.count(\" [\")==1,\"only variants of the two requested ANY tests\")\n   logical_name=name.split(\" [\",1)[0]\n   need(logical_name and \" \" not in logical_name,\"closed actual variant base import identity\")\n   if logical_name==for_test+\"_test\":logical_name=for_test\n  elif name.endswith(\".test\"):\n   need(name[:-5] in targets and row.get(\"Name\")==\"main\",\"only requested ANY generated test mains\")\n   starts.append(name)\n  elif name in targets:starts.append(name)\n  module=row.get(\"Module\")\n  if module is None:\n   need(row.get(\"Standard\") is True or row.get(\"Goroot\") is True,\"module-less records are actual standard packages\")\n   directory=row.get(\"Dir\",\"\")\n   need(isinstance(directory,str) and (directory==packet[\"goRoot\"]+\"/src\" or directory.startswith(packet[\"goRoot\"]+\"/src/\")),\"standard package uses exact GOROOT\")\n   continue\n  need(isinstance(module,dict) and isinstance(module.get(\"Path\"),str),\"actual complete ANY module record\")\n  if module[\"Path\"]==main_module:\n   need(module.get(\"Main\") is True and not module.get(\"Replace\") and not module.get(\"Version\") and module.get(\"Dir\")==main_root and module.get(\"GoMod\")==main_root+\"/go.mod\",\"unchanged original ANY main module\")\n   if not name.endswith(\".test\"):\n    need(logical_name==main_module or logical_name.startswith(main_module+\"/\"),\"ANY package import scope\")\n    relative=\"\" if logical_name==main_module else logical_name[len(main_module)+1:]\n    need(row.get(\"Dir\")==str(Path(main_root)/relative),\"ANY package directory matches original module layout\")\n  elif module[\"Path\"]==sdk_module:\n   replacement=module.get(\"Replace\")\n   need(module.get(\"Main\") is not True and module.get(\"Version\")==\"v0.8.0\" and isinstance(replacement,dict) and replacement.get(\"Path\")==\"./.runtime-artifacts/sdk-source\" and not replacement.get(\"Version\"),\"original ANY local SDK replacement unchanged\")\n   need(module.get(\"Dir\")==sdk_view and module.get(\"GoMod\")==sdk_view+\"/go.mod\" and replacement.get(\"Dir\")==sdk_view and replacement.get(\"GoMod\")==sdk_view+\"/go.mod\",\"SDK replacement resolves only to qualified readonly827\")\n   need(logical_name==sdk_module or logical_name.startswith(sdk_module+\"/\"),\"SDK replacement import scope\")\n   relative=\"\" if logical_name==sdk_module else logical_name[len(sdk_module)+1:]\n   need(row.get(\"Dir\")==str(Path(sdk_view)/relative),\"actual SDK dependency source directory\")\n  else:\n   need(module.get(\"Main\") is not True,\"no other ambient main module\")\n   replacement=module.get(\"Replace\")\n   if replacement:\n    need(module[\"Path\"]==\"github.com/valyala/fastjson\" and replacement.get(\"Path\")==\"github.com/rupayon123/fastjson\" and replacement.get(\"Version\")==\"v1.6.11-0.20260923141322-367520c10fb6\",\"only original ANY fastjson external replacement\")\n   effective=replacement or module\n   directory=row.get(\"Dir\",\"\")\n   need(isinstance(effective.get(\"Version\"),str) and effective[\"Version\"] and isinstance(directory,str) and directory.startswith(str(ROOT/\"module-cache-view\")+\"/\"),\"external ANY source stays in readonly module view\")\n for target in targets:\n  need(target+\" [\"+target+\".test]\" in fresh and target+\".test\" in fresh,\"actual ANY internal test and generated-main variants\")\n seen,edges,cgo=dependency_walk(fresh,starts,\"ANY\",262144)\n need(seen==set(fresh),\"complete -deps output is exactly the requested reachable ANY graph\")\n modules={}\n for name in sorted(seen):\n  m=fresh[name].get(\"Module\")\n  if m:modules[(m.get(\"Path\"),m.get(\"Version\"))]=m\n return {\"context\":\"ANY_MAIN_MODULE\",\"freshPackageRecords\":len(fresh),\"retainedPackageRecords\":0,\"reachablePackageCount\":len(seen),\"dependencyEdges\":edges,\"reusedDescriptionCount\":0,\"freshImportIdentities\":sorted(fresh),\"reachableModules\":list(modules.values()),\"packagesWithCgo\":cgo,\"noUnresolvedDependencyIdentity\":True,\"originalModuleRoutingVerified\":True,\"SDKMetadataNotSubstitutedForANYMVS\":True,\"externalDependencyBytesQualified\":False,\"compilerToolClosureQualified\":False}\ndef qualify_target(declared,packages,source_map,root):\n relative=declared[\"relative\"];target_import=declared[\"importPath\"]\n target=[p for p in packages if p.get(\"ImportPath\")==target_import and not p.get(\"ForTest\")]\n need(len(target)==1 and target[0].get(\"Dir\")==str(root/relative),\"exact real package target\")\n target=target[0]\n declared_go={Path(path).name for path in source_map[\"files\"] if str(Path(path).parent)==relative and path.endswith(\".go\")}\n selected_categories={name:target.get(name,[]) for name in (\"GoFiles\",\"CgoFiles\",\"TestGoFiles\",\"XTestGoFiles\",\"IgnoredGoFiles\")}\n all_names=[name for names in selected_categories.values() for name in names]\n need(all(isinstance(name,str) and Path(name).name==name for name in all_names) and len(all_names)==len(set(all_names)) and set(all_names)==declared_go,\"complete declared target Go source membership\")\n need(not target.get(\"CgoFiles\") and not target.get(\"InvalidGoFiles\"),\"no unadmitted target Cgo or invalid source\")\n changed=packet[\"sourceComposition\"][\"changedSDKSince787\"] if declared[\"module\"]==\"SDK\" else [a[\"path\"] for a in packet[\"sourceComposition\"][\"ANYActions\"]]\n supplied_here=[path for path in changed if str(Path(path).parent)==relative and path.endswith(\".go\")]\n need(all(Path(path).name in target.get(\"TestGoFiles\" if path.endswith(\"_test.go\") else \"GoFiles\",[]) for path in supplied_here),\"every current changed target source selected by real metadata\")\n return {\"moduleContext\":declared[\"module\"],\"importPath\":target_import,\"dir\":target[\"Dir\"],**selected_categories,\"selectedParentsForLaterComponentOnly\":declared[\"selectedParents\"],\"selectedChildrenForLaterComponentOnly\":declared[\"selectedChildren\"],\"testExecutionClaim\":False,\"testMetadataRequested\":declared[\"testMetadata\"]}\n",
+        "occurrences": 1
+      },
+      {
+        "old": " packet=json.loads(PACKET_RAW)\n need(packet[\"schema\"]==\"pinkha-sdk827-offline-current-metadata-inputs-v1\" and len(packet[\"files\"])==42 and len(packet[\"originals\"])==790,\"closed SDK827 metadata packet\")\n expected_retained=json.loads(\"[{\\\"label\\\":\\\"retained594\\\",\\\"maximumRecords\\\":594,\\\"expectedRecords\\\":594,\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/commands/go-list/original.log\\\",\\\"gitBlob\\\":\\\"709decad6e0f1bdaf0d395cd1a7dd8b61f152deb\\\",\\\"bytes\\\":2241722,\\\"sha256\\\":\\\"b86bde38f5c70b652f85db633976455c0e9b520276f0973fa91321df971109ba\\\"},{\\\"label\\\":\\\"sdk787Tests12\\\",\\\"maximumRecords\\\":12,\\\"expectedRecords\\\":12,\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/commands/go-list-tests/original.log\\\",\\\"gitBlob\\\":\\\"fd35c2d36617304869930201c77339f9ef16ae52\\\",\\\"bytes\\\":164366,\\\"sha256\\\":\\\"65a6c9e416fd950e7765dbcd2b7d42fd875f4dfcf7d12bcf4c3a1cbaa7c36127\\\"},{\\\"label\\\":\\\"sdk787API2\\\",\\\"maximumRecords\\\":2,\\\"expectedRecords\\\":2,\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/commands/go-list-api/original.log\\\",\\\"gitBlob\\\":\\\"bbcedacb04114d65eabcdaf1279b9793817300df\\\",\\\"bytes\\\":23894,\\\"sha256\\\":\\\"a4ef8977075ad78a482f6aad349a5ac1f83984b8e41cc9ce9215018e99601f2d\\\"}]\")\n need(packet[\"retainedMetadata\"][\"logs\"]==expected_retained and packet[\"retainedMetadata\"][\"packageCount\"]==596,\"three exact previously qualified metadata logs\")\n retained_union={};retained_observations=[]\n for retained_pin in expected_retained:\n  check_time()\n  observation,retained_raw=file_read(retained_pin[\"path\"],retained_pin[\"bytes\"],retained_pin[\"sha256\"],True)\n  external.append(observation);retained_observations.append(observation)\n  rows=parse_metadata(retained_raw,retained_pin[\"label\"],retained_pin[\"maximumRecords\"])\n  need(len(rows)==retained_pin[\"expectedRecords\"],\"exact retained metadata record count\")\n  names=[row.get(\"ImportPath\") for row in rows]\n  need(all(isinstance(name,str) and name for name in names) and len(set(names))==len(names),\"unique identities within each original metadata log\")\n  for row in rows:retained_union[row[\"ImportPath\"]]=row\n need(len(retained_union)==596,\"exact594 plus12 plus2 description replacement union\")\n previous_packages=list(retained_union.values())\n result[\"retainedMetadataInputs\"]=retained_observations\n sdk_rows=[r for r in packet[\"originals\"] if \"relativePath\" in r]\n need(len(sdk_rows)==787 and sum(r[\"bytes\"] for r in sdk_rows)==7223830,\"complete787 previously staged SDK slice\")\n need(len({r[\"relativePath\"] for r in sdk_rows})==787,\"unique original SDK paths\")\n sdk_root=Path(packet[\"sdkRoot\"])\n need(sdk_root.is_absolute() and sdk_root.resolve(strict=True)==sdk_root and namespace_identity(sdk_root.lstat())==packet[\"sourceOwner\"]==[2049,2894345,16832,0,0],\"physical original SDK787 root and actual owner\")\n for r in sdk_rows:\n  relative=Path(r[\"relativePath\"])\n  need(not relative.is_absolute() and all(p not in (\"\",\".\",\"..\") for p in relative.parts) and str(sdk_root/relative)==r[\"path\"],\"closed original SDK source path\")\n  need(r[\"mode\"]==0o600 and r[\"sourceMode\"] in (0o600,0o644),\"uniform private staged mode separately from logical source provenance\")\n source_contract=packet[\"sourceContract\"];contract_raw=source_contract[\"raw\"].encode(\"utf-8\")\n need(len(contract_raw)==source_contract[\"bytes\"] and hashlib.sha256(contract_raw).hexdigest()==source_contract[\"sha256\"],\"exact SDK827 metadata source contract\")\n composition=packet[\"sourceComposition\"]\n need(composition[\"schema\"]==\"pinkha-sdk787-to827-direct-exact-composition-v1\" and composition[\"originalFiles\"]==787 and composition[\"copiedOriginalFiles\"]==785 and composition[\"suppliedFiles\"]==42 and composition[\"stagedFiles\"]==827 and composition[\"stagedBytes\"]==7738111 and composition[\"stageMode\"]==0o600 and composition[\"sourceAllocationLimit\"]==SOURCE_LIMIT and composition[\"sourceDirectoryCount\"]==57,\"fixed SDK827 composition\")\n need(len(composition[\"actions\"])==42 and len(composition[\"changedSince787\"])==42 and composition[\"changedSince787\"]==[row[\"path\"] for row in composition[\"actions\"]],\"finite exact current source action set\")\n payload_by_path={}\n for row in packet[\"files\"]:\n  relative=Path(row[\"path\"])\n  need(not relative.is_absolute() and len(relative.parts)>=3 and relative.parts[0]==\"candidate\" and all(part not in (\"\",\".\",\"..\") for part in relative.parts),\"safe supplied source path\")\n  need(row[\"path\"] not in payload_by_path,\"unique supplied source path\")\n  payload_by_path[row[\"path\"]]=row\n final_source_map={\"files\":{row[\"relativePath\"]:{\"bytes\":row[\"bytes\"],\"sha256\":row[\"sha256\"]} for row in sdk_rows},\"modes\":{row[\"relativePath\"]:row[\"sourceMode\"] for row in sdk_rows}}\n original_map_raw=(json.dumps(final_source_map,sort_keys=True,indent=2)+\"\\n\").encode(\"utf-8\")\n need(len(original_map_raw)==composition[\"prior787Map\"][\"bytes\"] and hashlib.sha256(original_map_raw).hexdigest()==composition[\"prior787Map\"][\"sha256\"],\"whole original787 source provenance map before actions\")\n replaced_original_paths=set();supplied_paths=set()\n for action in composition[\"actions\"]:\n  check_time();relative=action[\"path\"];before=action[\"before\"];after=action[\"after\"]\n  current=final_source_map[\"files\"].get(relative)\n  actual_before=None if current is None else {**current,\"mode\":final_source_map[\"modes\"][relative]}\n  need(actual_before==before and action[\"operation\"]==(\"add\" if before is None else \"replace\"),\"whole declared original beforeimage\")\n  if before is not None:replaced_original_paths.add(relative)\n  need(relative not in supplied_paths,\"distinct declared source action\");supplied_paths.add(relative)\n  payload=payload_by_path.get(\"candidate/\"+relative)\n  need(payload is not None and payload[\"bytes\"]==after[\"bytes\"] and payload[\"sha256\"]==after[\"sha256\"] and payload[\"sourceMode\"]==after[\"mode\"] and payload[\"gitBlobSHA\"]==after[\"gitBlob\"],\"final source body exact declared payload\")\n  final_source_map[\"files\"][relative]={\"bytes\":after[\"bytes\"],\"sha256\":after[\"sha256\"]}\n  final_source_map[\"modes\"][relative]=after[\"mode\"]\n final_source_map_raw=(json.dumps(final_source_map,sort_keys=True,indent=2)+\"\\n\").encode(\"utf-8\")\n need(len(replaced_original_paths)==2 and len(supplied_paths)==42 and set(payload_by_path)=={\"candidate/\"+path for path in supplied_paths},\"closed replacements and supplied path set\")\n need(len(final_source_map[\"files\"])==827 and sum(row[\"bytes\"] for row in final_source_map[\"files\"].values())==7738111 and len(final_source_map_raw)==composition[\"finalMap\"][\"bytes\"] and hashlib.sha256(final_source_map_raw).hexdigest()==composition[\"finalMap\"][\"sha256\"],\"whole final SDK827 source map\")\n need(json.loads(contract_raw)[\"selection\"]==packet[\"selection\"] and packet[\"selection\"][\"parentCount\"]==14 and packet[\"selection\"][\"childCount\"]==60 and packet[\"selection\"][\"oldTestsSelected\"]==0,\"current future causal6 and journal68 selection only, no test execution\")\n need(packet[\"queryPlan\"]==json.loads(\"[{\\\"name\\\":\\\"tests\\\",\\\"targets\\\":[\\\"internal/structural\\\",\\\"internal/migrationintent\\\"],\\\"test\\\":true,\\\"argv\\\":[\\\"list\\\",\\\"-test\\\",\\\"-json\\\",\\\"./internal/structural\\\",\\\"./internal/migrationintent\\\"]},{\\\"name\\\":\\\"dependency\\\",\\\"targets\\\":[\\\"internal/crdt\\\"],\\\"test\\\":false,\\\"argv\\\":[\\\"list\\\",\\\"-json\\\",\\\"./internal/crdt\\\"]}]\"),\"exact two current-only no-deps metadata queries\")\n need([row[\"relative\"] for row in packet[\"targetPackages\"]]==[\"internal/structural\",\"internal/migrationintent\",\"internal/crdt\"],\"three exact current component packages\")\n result[\"sourceCompositionQualified\"]=True\n result[\"finalSourceMap\"]={**composition[\"finalMap\"],\"files\":827,\"bytesOfSources\":7738111}\n result[\"selectedParentCount\"]=14;result[\"selectedChildCount\"]=60;result[\"acceptedReducer15Rerun\"]=False\n",
+        "new": " packet=json.loads(PACKET_RAW)\n need(packet[\"schema\"]==\"pinkha-native56-offline-missing-target-metadata-inputs-v1\" and len(packet[\"files\"])==17 and len(packet[\"originals\"])==1718,\"closed native56 metadata packet\")\n expected_retained=json.loads(\"[{\\\"bytes\\\":2241722,\\\"expectedRecords\\\":594,\\\"gitBlob\\\":\\\"709decad6e0f1bdaf0d395cd1a7dd8b61f152deb\\\",\\\"label\\\":\\\"retained594\\\",\\\"maximumRecords\\\":594,\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-integrations22-20261128-metadata1/commands/go-list/original.log\\\",\\\"sha256\\\":\\\"b86bde38f5c70b652f85db633976455c0e9b520276f0973fa91321df971109ba\\\"},{\\\"bytes\\\":164366,\\\"expectedRecords\\\":12,\\\"gitBlob\\\":\\\"fd35c2d36617304869930201c77339f9ef16ae52\\\",\\\"label\\\":\\\"sdk787Tests12\\\",\\\"maximumRecords\\\":12,\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/commands/go-list-tests/original.log\\\",\\\"sha256\\\":\\\"65a6c9e416fd950e7765dbcd2b7d42fd875f4dfcf7d12bcf4c3a1cbaa7c36127\\\"},{\\\"bytes\\\":23894,\\\"expectedRecords\\\":2,\\\"gitBlob\\\":\\\"bbcedacb04114d65eabcdaf1279b9793817300df\\\",\\\"label\\\":\\\"sdk787API2\\\",\\\"maximumRecords\\\":2,\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-replay787-20261129-metadata1/commands/go-list-api/original.log\\\",\\\"sha256\\\":\\\"a4ef8977075ad78a482f6aad349a5ac1f83984b8e41cc9ce9215018e99601f2d\\\"},{\\\"label\\\":\\\"sdk827Tests6\\\",\\\"maximumRecords\\\":6,\\\"expectedRecords\\\":6,\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/commands/go-list-tests/original.log\\\",\\\"gitBlob\\\":\\\"bdb4fef54a1be1c1494ccddaccbe504299da2520\\\",\\\"bytes\\\":58121,\\\"sha256\\\":\\\"48064f22d677e50f0155cc1046681956268de043532642a3059f822f073ea477\\\"},{\\\"label\\\":\\\"sdk827Dependency1\\\",\\\"maximumRecords\\\":1,\\\"expectedRecords\\\":1,\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/commands/go-list-dependency/original.log\\\",\\\"gitBlob\\\":\\\"5b2e0282acbadf50e0f8475a5c2910cd183e4956\\\",\\\"bytes\\\":8405,\\\"sha256\\\":\\\"8684846ffada9b1fe3622bd1d8432ab8cf5cdf6d107b062b3adad985e474c648\\\"}]\")\n need(packet[\"retainedMetadata\"][\"logs\"]==expected_retained and packet[\"retainedMetadata\"][\"packageCount\"]==596,\"five exact previously qualified SDK metadata logs\")\n retained_union={};retained_observations=[]\n for retained_pin in expected_retained:\n  check_time()\n  observation,retained_raw=file_read(retained_pin[\"path\"],retained_pin[\"bytes\"],retained_pin[\"sha256\"],True)\n  external.append(observation);retained_observations.append(observation)\n  rows=parse_metadata(retained_raw,retained_pin[\"label\"],retained_pin[\"maximumRecords\"])\n  need(len(rows)==retained_pin[\"expectedRecords\"],\"exact retained metadata record count\")\n  names=[row.get(\"ImportPath\") for row in rows]\n  need(all(isinstance(name,str) and name for name in names) and len(set(names))==len(names),\"unique original log identities\")\n  for row in rows:retained_union[row[\"ImportPath\"]]=row\n need(len(retained_union)==596,\"exact prior596 plus actual827 seven-description replacement union\")\n previous_packages=list(retained_union.values());result[\"retainedMetadataInputs\"]=retained_observations\n map_values={}\n for label in (\"original\",\"SDK\",\"combined\"):\n  entry=packet[\"maps\"][label];body=entry[\"raw\"].encode(\"utf-8\")\n  need(len(body)==entry[\"bytes\"] and hashlib.sha256(body).hexdigest()==entry[\"sha256\"] and hashlib.sha1(b\"blob \"+str(len(body)).encode()+b\"\\0\"+body).hexdigest()==entry[\"gitBlob\"],\"whole pinned \"+label+\" source map\")\n  value=json.loads(body)\n  need(set(value)=={\"files\",\"modes\"} and set(value[\"files\"])==set(value[\"modes\"]),\"closed complete source map\")\n  map_values[label]=value\n original_map=map_values[\"original\"];sdk_map=map_values[\"SDK\"];combined_map=map_values[\"combined\"]\n need(len(original_map[\"files\"])==1638 and len(sdk_map[\"files\"])==827 and len(combined_map[\"files\"])==1724,\"fixed source map membership counts\")\n need(sum(x[\"bytes\"] for x in sdk_map[\"files\"].values())==7738111 and sum(x[\"bytes\"] for x in combined_map[\"files\"].values())==18515062,\"complete current source byte counts\")\n sdk_rows=[r for r in packet[\"originals\"] if r[\"origin\"]==\"SDK827\"]\n any_rows=[r for r in packet[\"originals\"] if r[\"origin\"]==\"ANYOriginal\"]\n tool_rows=[r for r in packet[\"originals\"] if r[\"origin\"]==\"tool\"]\n need(len(sdk_rows)==827 and len(any_rows)==888 and len(tool_rows)==3,\"exact reused SDK/original ANY/tool source roles\")\n sdk_root=Path(packet[\"sdkRoot\"]);any_root=Path(packet[\"anyOriginalRoot\"])\n need(sdk_root==Path(\"/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate\") and sdk_root.resolve(strict=True)==sdk_root and namespace_identity(sdk_root.lstat())==packet[\"sdkOwner\"]==[2049,2898352,16832,0,0],\"physical actual qualified827 source owner\")\n need(any_root==Path(\"/mnt/development/projects/evidence/pinkha-w1-fresh-files-open-20261127/attempt7/source\") and any_root.resolve(strict=True)==any_root and namespace_identity(any_root.lstat())==packet[\"anyOriginalOwner\"]==[2064,918732,16832,0,0],\"physical original outer ANY source owner\")\n result[\"SDKSourceOwner\"]=packet[\"sdkOwner\"];result[\"originalANYSourceOwner\"]=packet[\"anyOriginalOwner\"]\n original_any={\"files\":{k:v for k,v in original_map[\"files\"].items() if not k.startswith(\".runtime-artifacts/sdk-source/\")},\"modes\":{k:v for k,v in original_map[\"modes\"].items() if not k.startswith(\".runtime-artifacts/sdk-source/\")}}\n need(len(original_any[\"files\"])==888 and sum(x[\"bytes\"] for x in original_any[\"files\"].values())==10710945,\"complete original outer ANY beforeimage\")\n for rows,origin,mapping in ((sdk_rows,sdk_root,sdk_map),(any_rows,any_root,original_any)):\n  need(len({r[\"relativePath\"] for r in rows})==len(rows) and {r[\"relativePath\"] for r in rows}==set(mapping[\"files\"]),\"complete unique original role paths\")\n  for r in rows:\n   relative=Path(r[\"relativePath\"])\n   need(not relative.is_absolute() and all(part not in (\"\",\".\",\"..\") for part in relative.parts) and str(origin/relative)==r[\"path\"],\"closed declared physical source path\")\n   need({\"bytes\":r[\"bytes\"],\"sha256\":r[\"sha256\"]}==mapping[\"files\"][r[\"relativePath\"]] and r[\"sourceMode\"]==mapping[\"modes\"][r[\"relativePath\"]],\"original complete body/map provenance\")\n   need(r[\"mode\"]==(0o600 if r[\"origin\"]==\"SDK827\" else r[\"sourceMode\"]) and r[\"allowAccessTimeChange\"] is False,\"physical source modes and immutable NOATIME reads\")\n audit_pin=packet[\"sdkHistoricalAudit\"]\n need(audit_pin==json.loads(\"{\\\"path\\\":\\\"/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/source-inputs-before.json\\\",\\\"gitBlob\\\":\\\"2ee6025efdf1a3df6a778bc1f78d0ef73f074be3\\\",\\\"bytes\\\":719437,\\\"sha256\\\":\\\"7ad1029ee83eeab85b5a55b1d4894551cd3d1c525713c639b1c81fd66add85a8\\\"}\"),\"exact retained current827 original source-audit input\")\n audit_observation,audit_raw=file_read(audit_pin[\"path\"],audit_pin[\"bytes\"],audit_pin[\"sha256\"],True)\n external.append(audit_observation);sdk_audit=json.loads(audit_raw)\n sdk_pin={k:v for k,v in packet[\"maps\"][\"SDK\"].items() if k!=\"raw\"}\n need(sdk_audit[\"finalSDK827Map\"]==sdk_pin and sdk_audit[\"currentSDK827Map\"]==sdk_pin and len(sdk_audit[\"staged\"])==827,\"actual historical complete current827 staged map\")\n historical_sdk={x[\"path\"]:x for x in sdk_audit[\"staged\"]}\n need(len(historical_sdk)==827 and set(historical_sdk)=={x[\"path\"] for x in sdk_rows},\"complete historical current827 path membership\")\n for r in sdk_rows:\n  old=historical_sdk[r[\"path\"]]\n  need(old[\"bytes\"]==r[\"bytes\"] and old[\"sha256\"]==r[\"sha256\"] and len(old[\"identity\"])==10,\"whole original current827 body/hash and unrounded ten-field producer record\")\n source_contract=packet[\"sourceContract\"];contract_raw=source_contract[\"raw\"].encode(\"utf-8\")\n need(len(contract_raw)==source_contract[\"bytes\"] and hashlib.sha256(contract_raw).hexdigest()==source_contract[\"sha256\"],\"exact native56 input/selection contract\")\n composition=packet[\"sourceComposition\"]\n need(composition[\"schema\"]==\"pinkha-sdk827-readonly-plus-any897-composition-v1\" and composition[\"ANYOriginalFiles\"]==888 and composition[\"ANYCopiedFiles\"]==880 and composition[\"ANYStagedFiles\"]==897 and composition[\"ANYStagedBytes\"]==10776951 and composition[\"SDKFiles\"]==827 and composition[\"SDKBytes\"]==7738111 and composition[\"combinedFiles\"]==1724 and composition[\"combinedBytes\"]==18515062 and composition[\"stageMode\"]==0o600 and composition[\"sourceAllocationLimit\"]==SOURCE_LIMIT and composition[\"sourceDirectoryCount\"]==76,\"fixed readonly827 plus outer897 composition\")\n need(len(composition[\"ANYActions\"])==17,\"exact seventeen current outer source bodies\")\n payload_by_path={}\n for row in packet[\"files\"]:\n  relative=Path(row[\"path\"])\n  need(not relative.is_absolute() and relative.parts[0]==\"candidate\" and len(relative.parts)>2 and all(part not in (\"\",\".\",\"..\") for part in relative.parts) and not str(relative).startswith(\"candidate/.runtime-artifacts/\"),\"closed outer-only supplied path\")\n  need(row[\"path\"] not in payload_by_path,\"unique supplied source path\");payload_by_path[row[\"path\"]]=row\n final_source_map={\"files\":dict(original_any[\"files\"]),\"modes\":dict(original_any[\"modes\"])}\n replaced_original_paths=set();supplied_paths=set()\n for action in composition[\"ANYActions\"]:\n  check_time();relative=action[\"path\"];before=action[\"before\"];after=action[\"after\"]\n  current=final_source_map[\"files\"].get(relative)\n  actual_before=None if current is None else {**current,\"mode\":final_source_map[\"modes\"][relative]}\n  need(actual_before==before and action[\"operation\"]==(\"add\" if before is None else \"replace\"),\"exact whole original ANY beforeimage\")\n  if before is not None:replaced_original_paths.add(relative)\n  need(relative not in supplied_paths,\"distinct current outer action\");supplied_paths.add(relative)\n  payload=payload_by_path.get(\"candidate/\"+relative)\n  need(payload is not None and payload[\"bytes\"]==after[\"bytes\"] and payload[\"sha256\"]==after[\"sha256\"] and payload[\"sourceMode\"]==after[\"mode\"] and payload[\"gitBlobSHA\"]==after[\"gitBlob\"],\"exact current outer payload pin\")\n  final_source_map[\"files\"][relative]={\"bytes\":after[\"bytes\"],\"sha256\":after[\"sha256\"]};final_source_map[\"modes\"][relative]=after[\"mode\"]\n need(len(replaced_original_paths)==8 and len(supplied_paths)==17 and len(final_source_map[\"files\"])==897 and sum(x[\"bytes\"] for x in final_source_map[\"files\"].values())==10776951,\"exact eight replacements and nine additions\")\n need(set(payload_by_path)=={\"candidate/\"+x for x in supplied_paths} and set(composition[\"ANYCopyPaths\"])==set(original_any[\"files\"])-replaced_original_paths and len(composition[\"ANYCopyPaths\"])==880,\"closed copied/supplied outer membership\")\n rebuilt={\"files\":dict(final_source_map[\"files\"]),\"modes\":dict(final_source_map[\"modes\"])}\n for relative,value in sdk_map[\"files\"].items():\n  key=\".runtime-artifacts/sdk-source/\"+relative\n  need(key not in rebuilt[\"files\"],\"SDK view cannot overlap outer source\")\n  rebuilt[\"files\"][key]=value;rebuilt[\"modes\"][key]=sdk_map[\"modes\"][relative]\n rebuilt_raw=(json.dumps(rebuilt,sort_keys=True,indent=2)+\"\\n\").encode(\"utf-8\")\n need(rebuilt==combined_map and len(rebuilt_raw)==packet[\"maps\"][\"combined\"][\"bytes\"] and hashlib.sha256(rebuilt_raw).hexdigest()==packet[\"maps\"][\"combined\"][\"sha256\"],\"whole coherent1724 composition from actual827 and exact outer delta\")\n need(json.loads(contract_raw)[\"selection\"]==packet[\"selection\"] and packet[\"selection\"][\"parentCount\"]==24 and packet[\"selection\"][\"childCount\"]==32 and packet[\"selection\"][\"eventCount\"]==56 and packet[\"selection\"][\"oldTestsSelected\"]==0,\"unchanged native46/inverse10 selections only, no behavior execution\")\n need(packet[\"queryPlan\"]==json.loads(\"[{\\\"name\\\":\\\"sdk-tests\\\",\\\"module\\\":\\\"SDK\\\",\\\"cwd\\\":\\\"/var/lib/pinkha-w1-structural-native56-20261129-metadata1/candidate/.runtime-artifacts/sdk-source\\\",\\\"test\\\":true,\\\"deps\\\":false,\\\"targets\\\":[\\\"internal/object\\\",\\\"internal/crdt\\\"],\\\"argv\\\":[\\\"list\\\",\\\"-test\\\",\\\"-json\\\",\\\"./internal/object\\\",\\\"./internal/crdt\\\"],\\\"maximumRecords\\\":12},{\\\"name\\\":\\\"sdk-space\\\",\\\"module\\\":\\\"SDK\\\",\\\"cwd\\\":\\\"/var/lib/pinkha-w1-structural-native56-20261129-metadata1/candidate/.runtime-artifacts/sdk-source\\\",\\\"test\\\":false,\\\"deps\\\":false,\\\"targets\\\":[\\\"space\\\"],\\\"argv\\\":[\\\"list\\\",\\\"-json\\\",\\\"./space\\\"],\\\"maximumRecords\\\":1},{\\\"name\\\":\\\"any-tests\\\",\\\"module\\\":\\\"ANY\\\",\\\"cwd\\\":\\\"/var/lib/pinkha-w1-structural-native56-20261129-metadata1/candidate\\\",\\\"test\\\":true,\\\"deps\\\":true,\\\"targets\\\":[\\\"internal/editor\\\",\\\"internal/pinkha/migrationnative\\\"],\\\"argv\\\":[\\\"list\\\",\\\"-deps\\\",\\\"-test\\\",\\\"-json\\\",\\\"./internal/editor\\\",\\\"./internal/pinkha/migrationnative\\\"],\\\"maximumRecords\\\":1024}]\"),\"exact three missing-target metadata queries\")\n need([(x[\"module\"],x[\"relative\"]) for x in packet[\"targetPackages\"]]==[(\"SDK\",\"internal/object\"),(\"SDK\",\"internal/crdt\"),(\"SDK\",\"space\"),(\"ANY\",\"internal/editor\"),(\"ANY\",\"internal/pinkha/migrationnative\")],\"five fixed target/dependency records\")\n result[\"sourceCompositionQualified\"]=True\n result[\"finalSourceMap\"]={k:v for k,v in packet[\"maps\"][\"combined\"].items() if k!=\"raw\"}\n result[\"reusedSDKMap\"]=sdk_pin\n result[\"selectedParentCount\"]=24;result[\"selectedChildCount\"]=32;result[\"selectedFutureEvents\"]=56;result[\"acceptedReducer15Rerun\"]=False\n",
+        "occurrences": 1
+      },
+      {
+        "old": "  if \"mode\" in row:need(stat.S_IMODE(observation[\"identity\"][2])==row[\"mode\"],\"original SDK file mode\")\n  originals.append((row,observation))",
+        "new": "  if \"mode\" in row:need(stat.S_IMODE(observation[\"identity\"][2])==row[\"mode\"],\"exact original role file mode\")\n  if row[\"origin\"]==\"SDK827\":need(compare_identity(historical_sdk[row[\"path\"]][\"identity\"],observation[\"identity\"],True),\"historical SDK producer non-atime fields join fresh whole read\")\n  originals.append((row,observation))",
+        "occurrences": 1
+      },
+      {
+        "old": "+57*4*source_block",
+        "new": "+76*4*source_block",
+        "occurrences": 1
+      },
+      {
+        "old": "\"fixed827 source allocation reservation within16MiB\"",
+        "new": "\"outer897 source allocation reservation within24MiB\"",
+        "occurrences": 1
+      },
+      {
+        "old": "\"logicalBytes\":7738111,\"files\":827,\"directories\":57",
+        "new": "\"logicalBytes\":10776951,\"files\":897,\"directories\":76",
+        "occurrences": 1
+      },
+      {
+        "old": " source_directories={\"candidate/internal\",\"candidate/internal/structural\"}",
+        "new": " source_directories={\"candidate/.runtime-artifacts\",\"candidate/.runtime-artifacts/sdk-source\"}",
+        "occurrences": 1
+      },
+      {
+        "old": "need(len(source_directories)==56 and len(source_directories)<=512,\"exact56 SDK subdirectories plus candidate root\")",
+        "new": "need(len(source_directories)==75 and len(source_directories)<=512,\"exact75 outer/source-view subdirectories plus candidate root\")",
+        "occurrences": 1
+      },
+      {
+        "old": " for row in sdk_rows:\n  if row[\"relativePath\"] in replaced_original_paths:continue",
+        "new": " for row in any_rows:\n  if row[\"relativePath\"] in replaced_original_paths:continue",
+        "occurrences": 1
+      },
+      {
+        "old": "need(len(staged)==785 and sum(row[\"bytes\"] for row,before in staged)==7152676,\"exact unchanged SDK787 copy set\")",
+        "new": "need(len(staged)==880 and sum(row[\"bytes\"] for row,before in staged)==10605748,\"exact unchanged outer ANY copy set\")",
+        "occurrences": 1
+      },
+      {
+        "old": " result[\"originalSDKFilesCopied\"]=785\n result[\"originalSDKBytesCopied\"]=7152676",
+        "new": " result[\"originalANYFilesCopied\"]=880\n result[\"originalANYBytesCopied\"]=10605748\n result[\"SDKFilesCopied\"]=0\n result[\"SDKReusedSourceFiles\"]=827",
+        "occurrences": 1
+      },
+      {
+        "old": "need(len(raw)==row[\"bytes\"] and hashlib.sha256(raw).hexdigest()==row[\"sha256\"],\"staged payload identity\")",
+        "new": "need(len(raw)==row[\"bytes\"] and hashlib.sha256(raw).hexdigest()==row[\"sha256\"] and hashlib.sha1(b\"blob \"+str(len(raw)).encode()+b\"\\0\"+raw).hexdigest()==row[\"gitBlobSHA\"],\"whole exact supplied payload Git/bytes/SHA identity\")",
+        "occurrences": 1
+      },
+      {
+        "old": "need(len(staged)==827 and {row[\"path\"] for row,before in staged}=={\"candidate/\"+path for path in final_source_map[\"files\"]} and sum(row[\"bytes\"] for row,before in staged)==7738111,\"complete staged source graph\")",
+        "new": "need(len(staged)==897 and {row[\"path\"] for row,before in staged}=={\"candidate/\"+path for path in final_source_map[\"files\"]} and sum(row[\"bytes\"] for row,before in staged)==10776951,\"complete staged outer ANY source graph\")",
+        "occurrences": 1
+      },
+      {
+        "old": "need(result[\"sourceStageBudget\"][\"sourceFiles\"]==827 and result[\"sourceStageBudget\"][\"sourceLogicalBytes\"]==7738111 and result[\"sourceStageBudget\"][\"sourceAllocatedBytes\"]<=SOURCE_LIMIT,\"exact complete source payload and allocated bound before any Go\")",
+        "new": "need(result[\"sourceStageBudget\"][\"sourceFiles\"]==897 and result[\"sourceStageBudget\"][\"sourceLogicalBytes\"]==10776951 and result[\"sourceStageBudget\"][\"sourceAllocatedBytes\"]<=SOURCE_LIMIT,\"exact outer source payload and allocated bound before any Go\")\n result[\"SDKViewMountpointIdentity\"]=namespace_identity((ROOT/\"candidate\"/\".runtime-artifacts\"/\"sdk-source\").lstat())",
+        "occurrences": 1
+      },
+      {
+        "old": " source_audit=save(ROOT/\"source-inputs-before.json\",{\"schema\":\"pinkha-sdk827-metadata-exact-source-audit-v1\",\"originals\":[before for row,before in originals],\"staged\":[before for row,before in staged],\"currentSDK827Map\":packet[\"sourceMap\"],\"priorSDK787Map\":composition[\"prior787Map\"],\"finalSDK827Map\":composition[\"finalMap\"],\"externalReadonlyInputs\":external,\"correctedContract\":{k:v for k,v in packet[\"sourceContract\"].items() if k!=\"raw\"},\"selectedParents\":packet[\"selection\"][\"parents\"],\"allOtherSDKTestsUnselected\":True,\"compilationOrTestAcceptance\":False})",
+        "new": " source_audit=save(ROOT/\"source-inputs-before.json\",{\"schema\":\"pinkha-native56-metadata-exact-source-audit-v1\",\"originals\":[{\"origin\":row[\"origin\"],**before} for row,before in originals],\"stagedOuterANY\":[before for row,before in staged],\"reusedSDK827\":[before for row,before in originals if row[\"origin\"]==\"SDK827\"],\"currentSDK827Map\":sdk_pin,\"originalCombined1638Map\":{k:v for k,v in packet[\"maps\"][\"original\"].items() if k!=\"raw\"},\"finalCombined1724Map\":result[\"finalSourceMap\"],\"SDKHistoricalAudit\":audit_observation,\"externalReadonlyInputs\":external,\"sourceContract\":{k:v for k,v in source_contract.items() if k!=\"raw\"},\"selectedParents\":packet[\"selection\"][\"parents\"],\"allOtherTestsUnselected\":True,\"compilationOrTestAcceptance\":False,\"identityFieldCount\":10,\"SDKSourceCopied\":False})",
+        "occurrences": 1
+      },
+      {
+        "old": " packages=[];raw_log_records=[]\n for query in packet[\"queryPlan\"]:\n  check_time()\n  if result[\"commands\"]:need(closed_success(result[\"commands\"][-1]),\"prior metadata group positively closed\")\n  argv=[\"/usr/bin/python3\",str(ROOT/\"module_cache_readonly.py\"),str(ROOT),query[\"name\"]]\n  phase=\"go-metadata-\"+query[\"name\"]\n  log,row=owner[\"run\"](ROOT/\"commands\"/(\"go-list-\"+query[\"name\"]),argv,ROOT/\"candidate\",env,45,observe,save,digest,result[\"commands\"],result[\"statistics\"])\n  need(closed_success(row),\"normal metadata command closure\")\n  qualify_module_view(query)\n  closed_log=logs.get(str(log));need(closed_log is not None and closed_log[\"sha256\"]==row[\"logSHA256\"],\"closed bounded log join\")\n  _,raw=file_read(log,closed_log[\"bytes\"],row[\"logSHA256\"],True)\n  phase=\"metadata-decoding-\"+query[\"name\"]\n  rows=parse_metadata(raw,query[\"name\"],16)\n  need(len(packages)+len(rows)<=16,\"combined fresh metadata object bound\")\n  packages.extend(rows)\n  raw_log_records.append({\"query\":query[\"name\"],\"path\":str(log),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest(),\"packageRecords\":len(rows)})\n phase=\"dependency-description-join\"\n description_join=join_dependency_descriptions(previous_packages,packages)\n qualified_targets=[]\n for declared in packet[\"targetPackages\"]:\n  check_time();relative=declared[\"relative\"];target_import=declared[\"importPath\"]\n  need(target_import==\"github.com/anyproto/any-sync-sdk/\"+relative,\"actual module import path\")\n  target=[p for p in packages if p.get(\"ImportPath\")==target_import and not p.get(\"ForTest\")]\n  need(len(target)==1 and target[0].get(\"Dir\")==str(ROOT/\"candidate\"/relative),\"exact real package target\")\n  target=target[0]\n  declared_go={Path(path).name for path in final_source_map[\"files\"] if str(Path(path).parent)==relative and path.endswith(\".go\")}\n  selected_categories={name:target.get(name,[]) for name in (\"GoFiles\",\"TestGoFiles\",\"XTestGoFiles\",\"IgnoredGoFiles\")}\n  all_names=[name for names in selected_categories.values() for name in names]\n  need(all(isinstance(name,str) and Path(name).name==name for name in all_names) and len(all_names)==len(set(all_names)) and set(all_names)==declared_go,\"complete declared Go source membership\")\n  need(not target.get(\"CgoFiles\") and not target.get(\"InvalidGoFiles\"),\"no unadmitted target Cgo or invalid source\")\n  supplied_here=[action[\"path\"] for action in composition[\"actions\"] if str(Path(action[\"path\"]).parent)==relative]\n  need(all(Path(path).name in target.get(\"TestGoFiles\" if path.endswith(\"_test.go\") else \"GoFiles\",[]) for path in supplied_here),\"every supplied whole target body selected by actual Go metadata\")\n  qualified_targets.append({\"importPath\":target_import,\"dir\":target[\"Dir\"],**selected_categories,\"selectedParentsForLaterComponentOnly\":declared[\"selectedParents\"],\"selectedChildrenForLaterComponentOnly\":declared[\"selectedChildren\"],\"testExecutionClaim\":False,\"testMetadataRequested\":declared[\"testMetadata\"]})\n result[\"qualifiedTargets\"]=qualified_targets\n summary={**description_join,\"qualifiedTargets\":qualified_targets,\"rawLogs\":raw_log_records,\"finalSourceMap\":result[\"finalSourceMap\"]}\n save(ROOT/\"dependency-summary.json\",summary);result[\"dependencySummary\"]=summary\n result[\"dependencyDescriptionsQualified\"]=True\n",
+        "new": " packages={\"SDK\":[],\"ANY\":[]};raw_log_records=[]\n for query in packet[\"queryPlan\"]:\n  check_time()\n  if result[\"commands\"]:need(closed_success(result[\"commands\"][-1]),\"prior metadata group positively closed\")\n  argv=[\"/usr/bin/python3\",str(ROOT/\"module_cache_readonly.py\"),str(ROOT),query[\"name\"]]\n  phase=\"go-metadata-\"+query[\"name\"]\n  log,row=owner[\"run\"](ROOT/\"commands\"/(\"go-list-\"+query[\"name\"]),argv,ROOT/\"candidate\",env,30,observe,save,digest,result[\"commands\"],result[\"statistics\"])\n  need(closed_success(row),\"normal metadata command closure\")\n  qualify_module_view(query)\n  need(not os.path.ismount(ROOT/\"candidate\"/\".runtime-artifacts\"/\"sdk-source\") and namespace_identity((ROOT/\"candidate\"/\".runtime-artifacts\"/\"sdk-source\").lstat())==result[\"SDKViewMountpointIdentity\"],\"SDK bind belongs only to the closed child namespace\")\n  with os.scandir(ROOT/\"candidate\"/\".runtime-artifacts\"/\"sdk-source\") as entries:need(next(entries,None) is None,\"parent SDK view remains its new empty mount point\")\n  closed_log=logs.get(str(log));need(closed_log is not None and closed_log[\"sha256\"]==row[\"logSHA256\"],\"closed bounded log join\")\n  _,body=file_read(log,closed_log[\"bytes\"],row[\"logSHA256\"],True)\n  phase=\"metadata-decoding-\"+query[\"name\"]\n  rows=parse_metadata(body,query[\"name\"],query[\"maximumRecords\"])\n  need(len(packages[query[\"module\"]])+len(rows)<=(13 if query[\"module\"]==\"SDK\" else 1024),\"separate bounded module-context record counts\")\n  if query[\"name\"]==\"sdk-space\":need(len(rows)==1 and rows[0].get(\"ImportPath\")==\"github.com/anyproto/any-sync-sdk/space\" and not rows[0].get(\"ForTest\"),\"one current production space row only\")\n  packages[query[\"module\"]].extend(rows)\n  raw_log_records.append({\"query\":query[\"name\"],\"moduleContext\":query[\"module\"],\"path\":str(log),\"bytes\":len(body),\"sha256\":hashlib.sha256(body).hexdigest(),\"packageRecords\":len(rows)})\n phase=\"dependency-description-joins\"\n sdk_description=join_sdk_descriptions(previous_packages,packages[\"SDK\"])\n any_description=join_any_descriptions(packages[\"ANY\"])\n qualified_targets=[]\n for declared in packet[\"targetPackages\"]:\n  check_time()\n  is_sdk=declared[\"module\"]==\"SDK\"\n  expected_prefix=\"github.com/anyproto/any-sync-sdk/\" if is_sdk else \"github.com/anyproto/any/\"\n  need(declared[\"importPath\"]==expected_prefix+declared[\"relative\"],\"closed real target import path\")\n  source_map=sdk_map if is_sdk else final_source_map\n  target_root=ROOT/\"candidate\"/\".runtime-artifacts\"/\"sdk-source\" if is_sdk else ROOT/\"candidate\"\n  qualified_targets.append(qualify_target(declared,packages[declared[\"module\"]],source_map,target_root))\n result[\"qualifiedTargets\"]=qualified_targets\n summary={\"schema\":\"pinkha-native56-separated-module-metadata-v1\",\"freshPackageRecords\":len(packages[\"SDK\"])+len(packages[\"ANY\"]),\"recordCountIsPerModuleContext\":True,\"contexts\":{\"SDK\":sdk_description,\"ANY\":any_description},\"qualifiedTargets\":qualified_targets,\"rawLogs\":raw_log_records,\"finalSourceMap\":result[\"finalSourceMap\"],\"reusedSDKMap\":sdk_pin,\"descriptionsOnlyNoCompilerOrTestAcceptance\":True,\"externalDependencyBytesQualified\":False,\"compilerToolClosureQualified\":False,\"metadataDoesNotQualifyAnyBehaviorEvents\":True}\n save(ROOT/\"dependency-summary.json\",summary);result[\"dependencySummary\"]=summary\n result[\"dependencyDescriptionsQualified\"]=True\n",
+        "occurrences": 1
+      },
+      {
+        "old": " union=dict(prior);union.update(fresh)\n",
+        "new": " for target in test_targets:\n  need(target+\" [\"+target+\".test]\" in fresh and target+\".test\" in fresh,\"actual current SDK test and generated-main variants\")\n union=dict(prior);union.update(fresh)\n",
+        "occurrences": 1
+      },
+      {
+        "old": "result[\"originalInputAuditQualified\"]=len(originals)==790",
+        "new": "result[\"originalInputAuditQualified\"]=len(originals)==1718",
+        "occurrences": 1
+      },
+      {
+        "old": "result[\"externalInputAuditQualified\"]=len(external)==4",
+        "new": "result[\"externalInputAuditQualified\"]=len(external)==7",
+        "occurrences": 1
+      },
+      {
+        "old": "result[\"stagedInputAuditQualified\"]=len(staged)==827",
+        "new": "result[\"stagedInputAuditQualified\"]=len(staged)==897",
+        "occurrences": 1
+      },
+      {
+        "old": "result[\"controlInputAuditQualified\"]=len(controls)==7",
+        "new": "result[\"controlInputAuditQualified\"]=len(controls)==8",
+        "occurrences": 1
+      },
+      {
+        "old": "need(not os.path.ismount(ROOT/\"module-cache-view\"),\"child mount leaked into parent\")",
+        "new": "need(not os.path.ismount(ROOT/\"module-cache-view\") and not os.path.ismount(ROOT/\"candidate\"/\".runtime-artifacts\"/\"sdk-source\"),\"child source/module mount leaked into parent\")\n   need(namespace_identity(Path(packet[\"sdkRoot\"]).lstat())==packet[\"sdkOwner\"] and namespace_identity(Path(packet[\"anyOriginalRoot\"]).lstat())==packet[\"anyOriginalOwner\"],\"same original input roots after queries\")\n   need(namespace_identity((ROOT/\"candidate\"/\".runtime-artifacts\"/\"sdk-source\").lstat())==result[\"SDKViewMountpointIdentity\"],\"same empty SDK mountpoint owner\")\n   with os.scandir(ROOT/\"candidate\"/\".runtime-artifacts\"/\"sdk-source\") as entries:need(next(entries,None) is None,\"no SDK copy or write in parent view\")",
+        "occurrences": 1
+      },
+      {
+        "old": "len(result[\"commands\"])==2",
+        "new": "len(result[\"commands\"])==3",
+        "occurrences": 2
+      },
+      {
+        "old": " print(json.dumps(output,sort_keys=True),flush=True)\n",
+        "new": " print(json.dumps(output,sort_keys=True),flush=True)\n check_time()\n",
+        "occurrences": 1
+      }
+    ],
+    "checks": {
+      "rules": 34,
+      "occurrences": 35,
+      "forwardExact": true,
+      "inverseExact": true,
+      "beforeFunctions": 25,
+      "afterFunctions": 29,
+      "unchanged": [
+        {
+          "name": "need",
+          "bytes": 68,
+          "sha256": "2f35716a95c511fbb89aa8b93ac8751a841830b57ffd7f813ea0c645f8ce15a9"
+        },
+        {
+          "name": "check_time",
+          "bytes": 80,
+          "sha256": "f710e1fbe6ca23bdabd1fde5084b511ac471ecb00d0356d16691830a265822a3"
+        },
+        {
+          "name": "interrupted",
+          "bytes": 110,
+          "sha256": "ca1ff6efa693c593733bc904119b61335874c63ab0acda5a167cc89b264d1729"
+        },
+        {
+          "name": "identity",
+          "bytes": 136,
+          "sha256": "1eb3f992544c4ac550bf1268b5c397a7be6d275e4e6eda6311d2a7ca2294c66d"
+        },
+        {
+          "name": "namespace_identity",
+          "bytes": 83,
+          "sha256": "4b92324fecc6baf841c62426a5245ba55ebfbd6fc703edd7e16a5df59444e708"
+        },
+        {
+          "name": "file_read",
+          "bytes": 961,
+          "sha256": "d2010183f5f356e4a5e93ee68752d5454ed0a2d0c733095bb1cccf52a0b31099"
+        },
+        {
+          "name": "sync_directory",
+          "bytes": 165,
+          "sha256": "9ba6700839da6a762277c24f2156945cbfeac910292bdca2087c910aef738f6b"
+        },
+        {
+          "name": "private_directory",
+          "bytes": 1081,
+          "sha256": "12fb8579c49f18854235009b80f7c4ccc5eebdd3930320e02a5bdf5cdc5d875e"
+        },
+        {
+          "name": "write_new",
+          "bytes": 468,
+          "sha256": "7c8ebff34b4526a77cbdb05b787cacb80ae7baf0f724090b4f388135aa9ffe7f"
+        },
+        {
+          "name": "save",
+          "bytes": 212,
+          "sha256": "bedbf52e65a7a2bbdaeef8c04ebb90dba6ee0354a8e2c9894cf53710303de4ca"
+        },
+        {
+          "name": "save_final",
+          "bytes": 1233,
+          "sha256": "fd48fee953a917c68a744df0abb4f0d2001ed71e246291aeac43fe72f2bb7b25"
+        },
+        {
+          "name": "digest",
+          "bytes": 195,
+          "sha256": "54d478a63b2daf11bac2dd1dfea45c0d5c56c9e1aeaab86a38b7a0d8ed9938c4"
+        },
+        {
+          "name": "resources",
+          "bytes": 403,
+          "sha256": "663d673d431a2357726fa8a285b4438cc063678dcb2fa7e8927ed26beae98a51"
+        },
+        {
+          "name": "enforce_floors",
+          "bytes": 408,
+          "sha256": "3c9a4cc4f25dc67ca94c7955b606712f18a303ecf9a6906caabad439f9dcdb54"
+        },
+        {
+          "name": "group_rss",
+          "bytes": 932,
+          "sha256": "d23809523e2dcc563af7eb97b29b2e41554d1268ee0864775953ff6fcccb886d"
+        },
+        {
+          "name": "observe",
+          "bytes": 210,
+          "sha256": "8a38da9724a01a586170b30c37dc7e6fc849d6ad811bd25ae91d70f4b4a46ec3"
+        },
+        {
+          "name": "mount_namespace",
+          "bytes": 198,
+          "sha256": "382000c611c051fe126459d839ce6e16286848f28581c98b1e91d4e3bad540b8"
+        },
+        {
+          "name": "compare_identity",
+          "bytes": 129,
+          "sha256": "fd5bda8b220587de4caa21a5a688470a8a19c12bdc93103e5c2056ca64c62b7b"
+        },
+        {
+          "name": "remember",
+          "bytes": 106,
+          "sha256": "f93dda7b3f072c17411190cfb790db2d1a206dbee6a62f02117ffff0f4e8c5c9"
+        },
+        {
+          "name": "closed_success",
+          "bytes": 293,
+          "sha256": "e8daa17869e3a44bf72f75c3a6f5d6bb3747aba73ea27080cc4159f6d32893e2"
+        },
+        {
+          "name": "parse_metadata",
+          "bytes": 678,
+          "sha256": "65047e7e0dff5fc1a9bfea1206d33b7aee0dae6c6db6ff53b2e2689a95309d1a"
+        },
+        {
+          "name": "metadata_names",
+          "bytes": 263,
+          "sha256": "76abf6c8a6af133c593e36d120ac34e525a1c5442907487d21a1f821f667c1d0"
+        }
+      ],
+      "changed": [
+        "census",
+        "qualify_module_view"
+      ],
+      "added": [
+        "metadata_index",
+        "dependency_walk",
+        "join_sdk_descriptions",
+        "join_any_descriptions",
+        "qualify_target"
+      ],
+      "removed": [
+        "join_dependency_descriptions"
+      ]
+    }
+  },
+  "wrapper": {
+    "before": {
+      "gitBlob": "4496ac6db4cfebbcf3899b3ebcb695f5b9b861a3",
+      "bytes": 18205,
+      "sha256": "522baf325f562767d72f558537035460f8889f0f8942a9e9d99921f7f8581fe9"
+    },
+    "after": {
+      "gitBlob": "48d9bf7d39e35baaf1e3ee137d56a64a5ef7c0fc",
+      "bytes": 23442,
+      "sha256": "12dff7841cdd9d49d08ee163b2a3825674b45f63a97da7494b30cafbab5986d7"
+    },
+    "literalEdits": [
+      {
+        "old": "ROOT = \"/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1\"",
+        "new": "ROOT = \"/var/lib/pinkha-w1-structural-native56-20261129-metadata1\"",
+        "occurrences": 1
+      },
+      {
+        "old": "CANDIDATE = ROOT + \"/candidate\"\n",
+        "new": "CANDIDATE = ROOT + \"/candidate\"\nSDK_SOURCE = \"/var/lib/pinkha-w1-structural-sdk827-20261129-metadata1/candidate\"\nSDK_VIEW = CANDIDATE + \"/.runtime-artifacts/sdk-source\"\nSDK_SOURCE_IDENTITY = (2049, 2898352, 16832, 0, 0)\n",
+        "occurrences": 1
+      },
+      {
+        "old": "PHASES = {\n    \"tests\": (GO, \"list\", \"-test\", \"-json\", \"./internal/structural\", \"./internal/migrationintent\"),\n    \"dependency\": (GO, \"list\", \"-json\", \"./internal/crdt\"),\n}",
+        "new": "PHASES = {\n    \"sdk-tests\": (GO, \"list\", \"-test\", \"-json\", \"./internal/object\", \"./internal/crdt\"),\n    \"sdk-space\": (GO, \"list\", \"-json\", \"./space\"),\n    \"any-tests\": (GO, \"list\", \"-deps\", \"-test\", \"-json\", \"./internal/editor\", \"./internal/pinkha/migrationnative\"),\n}",
+        "occurrences": 1
+      },
+      {
+        "old": "raise RuntimeError(\"one of two fixed metadata-only phases required\")",
+        "new": "raise RuntimeError(\"one of three fixed metadata-only phases required\")",
+        "occurrences": 1
+      },
+      {
+        "old": "ARGV = PHASES[PHASE]\n",
+        "new": "ARGV = PHASES[PHASE]\nQUERY_CWD = SDK_VIEW if PHASE.startswith(\"sdk-\") else CANDIDATE\n",
+        "occurrences": 1
+      },
+      {
+        "old": "\"schema\": \"pinkha-structural-sdk827-metadata-readonly-module-view-v1\",",
+        "new": "\"schema\": \"pinkha-structural-native56-metadata-readonly-views-v1\",",
+        "occurrences": 1
+      },
+      {
+        "old": "\"cwd\": CANDIDATE, \"argv\": list(ARGV),",
+        "new": "\"cwd\": QUERY_CWD, \"argv\": list(ARGV),\n    \"SDKSource\": SDK_SOURCE, \"SDKView\": SDK_VIEW,\n    \"SDKSourceExpectedIdentity\": list(SDK_SOURCE_IDENTITY),",
+        "occurrences": 1
+      },
+      {
+        "old": "def write_receipt(status):\n",
+        "new": "def verify_sdk_view(source_fd, source_before, source_mount, ns):\n    guard()\n    require(namespace() == ns, \"same isolated SDK-view namespace\")\n    same_path_directory(SDK_SOURCE, SDK_SOURCE_IDENTITY)\n    require(identity(os.fstat(source_fd)) == SDK_SOURCE_IDENTITY and\n            directory_details(os.fstat(source_fd)) == directory_details(source_before),\n            \"whole original qualified SDK directory unchanged\")\n    fd = open_directory(SDK_VIEW)\n    try:\n        mounted = os.fstat(fd)\n        require(identity(mounted) == SDK_SOURCE_IDENTITY and\n                directory_details(mounted) == directory_details(source_before),\n                \"fresh mounted SDK descriptor is the actual qualified source\")\n        require(bool(os.fstatvfs(fd).f_flag & os.ST_RDONLY),\n                \"fresh mounted SDK descriptor is readonly\")\n    finally:\n        os.close(fd)\n    rows = mountinfo()\n    selected = [row for row in rows if row[\"mountPoint\"] == SDK_VIEW]\n    require(len(selected) == 1, \"exactly one fixed SDK source bind\")\n    actual = selected[0]\n    relative = SDK_SOURCE[len(source_mount[\"mountPoint\"].rstrip(\"/\")):].lstrip(\"/\")\n    expected_root = source_mount[\"root\"].rstrip(\"/\") + \"/\" + relative\n    require(actual[\"majorMinor\"] == source_mount[\"majorMinor\"] and\n            actual[\"fileSystemType\"] == source_mount[\"fileSystemType\"] and\n            actual[\"root\"] == expected_root and\n            REQUIRED_OPTIONS.issubset(set(actual[\"options\"])) and\n            \"rw\" not in actual[\"options\"],\n            \"exact qualified SDK readonly mount origin\")\n    require(not any(x.startswith((\"shared:\", \"master:\", \"propagate_from:\"))\n                    for x in actual[\"optionalFields\"]), \"private SDK-view propagation\")\n    for path in (SDK_SOURCE, SDK_VIEW):\n        require(not any(row[\"mountPoint\"] != path and below(row[\"mountPoint\"], path)\n                        for row in rows), \"no nested qualified SDK source/view mount\")\n    return actual, directory_details(mounted)\n\n\ndef write_receipt(status):\n",
+        "occurrences": 1
+      },
+      {
+        "old": "    source_mount = containing_mount(source_mounts, SOURCE)\n",
+        "new": "    source_mount = containing_mount(source_mounts, SOURCE)\n    sdk_fd, sdk_before = keep_directory(SDK_SOURCE, private=True)\n    require(identity(sdk_before) == SDK_SOURCE_IDENTITY, \"exact current827 source owner\")\n    sdk_view_fd, sdk_view_before = keep_directory(SDK_VIEW, private=True)\n    require(sdk_view_before.st_dev == root_before.st_dev,\n            \"SDK target is inside the fresh owned source filesystem\")\n    with os.scandir(sdk_view_fd) as entries:\n        require(next(entries, None) is None, \"SDK target is a new empty mount point\")\n    require(not any(row[\"mountPoint\"] == SDK_VIEW for row in source_mounts),\n            \"SDK view initially unmounted\")\n    require(not any(row[\"mountPoint\"] != SDK_SOURCE and below(row[\"mountPoint\"], SDK_SOURCE)\n                    for row in source_mounts), \"qualified SDK source has no nested mount\")\n    sdk_source_mount = containing_mount(source_mounts, SDK_SOURCE)\n    record[\"SDKSourceBefore\"] = directory_details(sdk_before)\n    record[\"SDKViewBefore\"] = directory_details(sdk_view_before)\n    record[\"SDKSourceContainingMountBefore\"] = sdk_source_mount\n",
+        "occurrences": 1
+      },
+      {
+        "old": "    stage = \"verified-preexec\"\n",
+        "new": "    same_path_directory(SDK_SOURCE, SDK_SOURCE_IDENTITY)\n    same_path_directory(SDK_VIEW, identity(sdk_view_before))\n    stage = \"qualified-sdk-bind\"\n    guard()\n    syscall_ok(libc.mount(SDK_SOURCE.encode(\"ascii\"), SDK_VIEW.encode(\"ascii\"), None,\n                         MS_BIND, None), \"private exact current827 SDK bind\")\n    guard()\n    syscall_ok(libc.mount(None, SDK_VIEW.encode(\"ascii\"), None, readonly_flags, None),\n               \"current827 SDK read-only remount\")\n    sdk_selected, sdk_after = verify_sdk_view(\n        sdk_fd, sdk_before, sdk_source_mount, child_namespace)\n    record.update({\n        \"SDKVerifiedMount\": sdk_selected, \"SDKViewAfter\": sdk_after,\n        \"SDKSourceAfter\": directory_details(os.fstat(sdk_fd)),\n        \"SDKViewSTReadonly\": True, \"SDKSourceMetadataUnchanged\": True,\n        \"SDKSourceViewIdentityEqual\": True, \"SDKNestedSourceOrViewMounts\": False,\n        \"SDKSourceCopiedOrModified\": False,\n    })\n    stage = \"verified-preexec\"\n",
+        "occurrences": 1
+      },
+      {
+        "old": "    require(verified_again == selected, \"same exact mount after durable receipt\")\n",
+        "new": "    require(verified_again == selected, \"same exact mount after durable receipt\")\n    sdk_again, _ = verify_sdk_view(sdk_fd, sdk_before, sdk_source_mount, child_namespace)\n    require(sdk_again == sdk_selected, \"same exact SDK mount after durable receipt\")\n    cwd_fd = open_directory(QUERY_CWD)\n    try:\n        require(identity(os.fstat(cwd_fd)) == (SDK_SOURCE_IDENTITY if PHASE.startswith(\"sdk-\")\n                else identity(candidate_before)), \"fixed actual metadata module cwd\")\n        if PHASE.startswith(\"sdk-\"):\n            require(bool(os.fstatvfs(cwd_fd).f_flag & os.ST_RDONLY),\n                    \"SDK cwd enters through final readonly mount\")\n        os.fchdir(cwd_fd)\n        require(identity(os.stat(\".\", follow_symlinks=False)) == identity(os.fstat(cwd_fd)),\n                \"same mounted metadata cwd after fchdir\")\n    finally:\n        os.close(cwd_fd)\n",
+        "occurrences": 1
+      }
+    ],
+    "checks": {
+      "rules": 11,
+      "occurrences": 11,
+      "forwardExact": true,
+      "inverseExact": true,
+      "beforeFunctions": 19,
+      "afterFunctions": 20,
+      "unchanged": [
+        {
+          "name": "require",
+          "bytes": 91,
+          "sha256": "01ead212f2d2d8e5ff5888ace6d7b135a95e36bc19bff5231a515f0d30faa9d6"
+        },
+        {
+          "name": "guard",
+          "bytes": 114,
+          "sha256": "159d0c4844f7877b458edcbb53b66b28b0f5bdb56b786b6fddd682b5de10edb6"
+        },
+        {
+          "name": "alarm_handler",
+          "bytes": 93,
+          "sha256": "4d9f817cd6b6bcea3859cddd9625c2df6dcedc31a77bbb1c7aad00b63b201e02"
+        },
+        {
+          "name": "identity",
+          "bytes": 86,
+          "sha256": "378a7a70cfacef6572a996871e15cd5a2e3be2b628e1d758550882db032eee05"
+        },
+        {
+          "name": "directory_details",
+          "bytes": 330,
+          "sha256": "a4c8e999bf4b715171cc8d6e245803cfb347d7b6d5436580df88361c90dd6ef3"
+        },
+        {
+          "name": "open_directory",
+          "bytes": 596,
+          "sha256": "ca409867d0002e87578b78ce1912b4f3dfc6db89c797ffdfe7826c90d2f5bfe4"
+        },
+        {
+          "name": "keep_directory",
+          "bytes": 292,
+          "sha256": "bc20ec2bc143e939c5825e5d1fcc0774073cece5b58d6ae332828c1926b20445"
+        },
+        {
+          "name": "record_wrapper_source",
+          "bytes": 1160,
+          "sha256": "d87d589934429286ed2534cd61000eabddf5493205a6ba7d3c063bf6151722f0"
+        },
+        {
+          "name": "same_path_directory",
+          "bytes": 248,
+          "sha256": "96c475e9577bb88114b0f800a1eed55bc213574175c6ae01194434ab4725298c"
+        },
+        {
+          "name": "namespace",
+          "bytes": 311,
+          "sha256": "3b4091ef76053d8f9a1fee57222905ddfef46615368354814bf7996abfbc465c"
+        },
+        {
+          "name": "unescape_mount_field",
+          "bytes": 295,
+          "sha256": "42828f3b333ca3da6011338214eb3d9cf76853c8635b2e7dcf368cbd9688cc6a"
+        },
+        {
+          "name": "mountinfo",
+          "bytes": 1438,
+          "sha256": "fea9864b36ac895d4e77b51e2405f4480c5a6122d4242ab7e829bd9882f36765"
+        },
+        {
+          "name": "below",
+          "bytes": 96,
+          "sha256": "31a55c9bea2d994fe12c026554856dc8d949cfa83cd2b43d6143ebf517b3b300"
+        },
+        {
+          "name": "containing_mount",
+          "bytes": 233,
+          "sha256": "a63f6ac23db63574a113f198bfa61a449415507189fa0af317b6b43adb471eb4"
+        },
+        {
+          "name": "expected_bind_root",
+          "bytes": 179,
+          "sha256": "02cfcee83bf272e1eb262ed1f2545fd938ad4ae774df504f73e8054e9a2ae8c2"
+        },
+        {
+          "name": "verify_view",
+          "bytes": 2011,
+          "sha256": "59c577b04d07740022a0aa6adf48d97669138f9ee6bde33a5f4e0704ac4fad06"
+        },
+        {
+          "name": "write_receipt",
+          "bytes": 1860,
+          "sha256": "059b439464d4eeaea94f6c12f9fb5f9daf20e33e68ea2b35d6b572d8c0d16984"
+        },
+        {
+          "name": "syscall_ok",
+          "bytes": 145,
+          "sha256": "7647105d1ad3760f97fd699e2e0dee0be9ee72e7c2e1195917e95e3a4f16e66e"
+        }
+      ],
+      "changed": [
+        "main"
+      ],
+      "added": [
+        "verify_sdk_view"
+      ],
+      "removed": []
+    }
+  },
+  "sourceComposition": {
+    "originalMap": {
+      "gitBlob": "1bb7c086f3d28a8e7c2aedee26656a2ba40b71b3",
+      "bytes": 369957,
+      "sha256": "3552d6f65350c1eba2e9763c7f9a9daa64ada0335f64020ad585fff4a0e286e4"
+    },
+    "SDK827Map": {
+      "gitBlob": "99c640567edea4134e0bea3eae2460353eb1e9b1",
+      "bytes": 164235,
+      "sha256": "beaab7a0f5f97d1dbcb3e0cbb526663ffc652c4df22fb0a8ac18c12773963425"
+    },
+    "combined1724Map": {
+      "gitBlob": "b7fd27ae1e4dc17371d609f35ab0e26a17aa4492",
+      "bytes": 393850,
+      "sha256": "7b5c94e607f51234d0841103d07d66d8770c3fe2bb109e661a9bdd44d796b7f2"
+    },
+    "copyPlan": {
+      "gitBlob": "3f03cc41b10ce1dfeb4a9193bafe016cb217a357",
+      "bytes": 116121,
+      "sha256": "0d28afcf6a9aa1c8a2419ef0fd68efac1e4b3397f5509e2d6cfe1b7aac4c490b"
+    },
+    "manifest": {
+      "gitBlob": "840d03342a4f285fcb7f0b0bd03521ebd64dd4ed",
+      "bytes": 86329,
+      "sha256": "02cad96c05a3db7fb7939e36bedc31079573c928b54092949b9896449012eb98"
+    },
+    "moduleContext": {
+      "gitBlob": "90d96e335f303b0caea2b5ca22ddfa9d5299d24c",
+      "bytes": 8883,
+      "sha256": "c1a2c8cbec015167843743815112a308e44581f9efe1c2b19b17db617180da24"
+    },
+    "schema": "pinkha-sdk827-readonly-plus-any897-composition-v1",
+    "sourceDirectoryCount": 76,
+    "sourceAllocationLimit": 25165824,
+    "stageMode": 384,
+    "ANYOriginalFiles": 888,
+    "ANYStagedFiles": 897,
+    "ANYStagedBytes": 10776951,
+    "ANYCopiedFiles": 880,
+    "ANYCopiedBytes": 10605748,
+    "ANYActions": [
+      {
+        "path": "internal/api/engine_binding.go",
+        "operation": "add",
+        "before": null,
+        "after": {
+          "bytes": 810,
+          "sha256": "3077bbfadbc4dc83ad06492ac98cc9e1c93df60a298cd381f17e05c833b1450d",
+          "mode": 420,
+          "gitBlob": "52952c03ada22d568b2af9ec0e5bd604d636680c"
+        }
+      },
+      {
+        "path": "internal/editor/structural_legacy_replay.go",
+        "operation": "add",
+        "before": null,
+        "after": {
+          "bytes": 718,
+          "sha256": "20e6848a4eaae5e89504a18b290d4238c5a4cd4fe95333e30a080f4f97c89ad9",
+          "mode": 420,
+          "gitBlob": "ecfa374805deae7e45e01a59cbfc155cbce0a87f"
+        }
+      },
+      {
+        "path": "internal/editor/structural_legacy_replay_test.go",
+        "operation": "add",
+        "before": null,
+        "after": {
+          "bytes": 2312,
+          "sha256": "652115ca6327441179e3aee490ad9b0a3e1b465a8bc0091ffbcddc62addbb981",
+          "mode": 420,
+          "gitBlob": "a6610c91aea1a4b69f52f4b3dc1bfc9a3d19ce13"
+        }
+      },
+      {
+        "path": "internal/embedded/embedded.go",
+        "operation": "replace",
+        "before": {
+          "bytes": 15460,
+          "sha256": "a1b52dda8a4232d544242f27bf13bc8a6f4b4832be5d90be2baf0ffa222c2088",
+          "mode": 384
+        },
+        "after": {
+          "bytes": 16440,
+          "sha256": "7e04af3c356e2b7596540e69b54b7b1e390d00610e2cf2202e8356b1e17a9154",
+          "mode": 384,
+          "gitBlob": "734e9312c1a3c57c399ec05da5221de498327fb5"
+        }
+      },
+      {
+        "path": "internal/embedded/network_binding.go",
+        "operation": "add",
+        "before": null,
+        "after": {
+          "bytes": 2162,
+          "sha256": "df3e4bdd15dfedbda827cf53f6b65c1179a6b63a3c74617302b8ae91432992a6",
+          "mode": 420,
+          "gitBlob": "d0437ce8b317ef84b16815642ffe50baf05f5087"
+        }
+      },
+      {
+        "path": "internal/pinkha/migrationnative/structural_editor_inverse_test.go",
+        "operation": "add",
+        "before": null,
+        "after": {
+          "bytes": 16058,
+          "sha256": "4c1a62c85a4bb9b27eb28a2d908a39609e6fb58c7f38082f63964e9b14af8788",
+          "mode": 420,
+          "gitBlob": "7890ca68ee0837566aa2a3cb0a6ba3e78b3d9d78"
+        }
+      },
+      {
+        "path": "internal/pinkha/migrationnative/structural_editor_store_test.go",
+        "operation": "add",
+        "before": null,
+        "after": {
+          "bytes": 27993,
+          "sha256": "a3e81a4c01b155b564e84b5ea88c15797a07a5692091bb58eb82cc070b53a50e",
+          "mode": 420,
+          "gitBlob": "dab0c7d7a1b402305bfee92cd5255cd69f2933af"
+        }
+      },
+      {
+        "path": "internal/server/engine.go",
+        "operation": "replace",
+        "before": {
+          "bytes": 28285,
+          "sha256": "cd9565844855978c32b72fb6e350b7645e66c093173cfd086c0d02ec254baf97",
+          "mode": 384
+        },
+        "after": {
+          "bytes": 28553,
+          "sha256": "833d21f4fb220ff933ad70a0d9fe32addeb90e235232079a60b95beaaece53f3",
+          "mode": 384,
+          "gitBlob": "c4d104872fc2ed2486b0c4d0d673131eae3b2e82"
+        }
+      },
+      {
+        "path": "internal/server/engine_binding.go",
+        "operation": "add",
+        "before": null,
+        "after": {
+          "bytes": 9246,
+          "sha256": "ae881af5bc244d6814e06b18f2c0e5a03d231479641f0ed29adb31f34e2b777c",
+          "mode": 420,
+          "gitBlob": "422f2428e57f9434342f6458435224d79e2bec57"
+        }
+      },
+      {
+        "path": "internal/server/gate.go",
+        "operation": "replace",
+        "before": {
+          "bytes": 2821,
+          "sha256": "56daf9b982281f7b6ee8d5aac3a1ef8c22bb587ca44b494afd1bf2d6e3a3ccee",
+          "mode": 384
+        },
+        "after": {
+          "bytes": 2908,
+          "sha256": "0a94be21b5eb72b856720643dba9320f09b7891d1f40bdae61a7aee5aeab2249",
+          "mode": 384,
+          "gitBlob": "000715d9c0a491a08dc4fdefeecc151fddd44dd3"
+        }
+      },
+      {
+        "path": "internal/server/handlers_acl_common.go",
+        "operation": "replace",
+        "before": {
+          "bytes": 4823,
+          "sha256": "cdd3fdc0fe9deb8e4f4500ff12e37c260e8348861b24e43a41b0fccd292eb848",
+          "mode": 384
+        },
+        "after": {
+          "bytes": 5297,
+          "sha256": "dd8b72a0c7500dd5b0506ece53d2561214aa3edb4328bbe829ecc9e667919d91",
+          "mode": 384,
+          "gitBlob": "5ead3e3068da45d59784f7031efda50af5d96759"
+        }
+      },
+      {
+        "path": "internal/server/handlers_common.go",
+        "operation": "replace",
+        "before": {
+          "bytes": 23461,
+          "sha256": "e666fc600dd92d32f99ef70c3a729c9ea9b11bf43f9cedb9d02a195f5decbdd6",
+          "mode": 384
+        },
+        "after": {
+          "bytes": 23790,
+          "sha256": "f7313af6f34f425d8bcdf5811d3d89cfd4d5f4759daed0443c5538f0cb837431",
+          "mode": 384,
+          "gitBlob": "7228cdf39d8d2f9110126a7fcd9c3ad8e77171c0"
+        }
+      },
+      {
+        "path": "internal/server/handlers_properties.go",
+        "operation": "replace",
+        "before": {
+          "bytes": 14401,
+          "sha256": "b1279dbd52ec09c65e4e8ddb1653f938c955f25dca7f834c16ec7c7d012f74ad",
+          "mode": 384
+        },
+        "after": {
+          "bytes": 14954,
+          "sha256": "c022fc9227938077583f930d004e4ce0e73f0d0f7164684eacca9a0e1c50670b",
+          "mode": 384,
+          "gitBlob": "41f3f7b876a6dc9e532226a87a960650df956c87"
+        }
+      },
+      {
+        "path": "internal/server/handlers_settings.go",
+        "operation": "replace",
+        "before": {
+          "bytes": 3811,
+          "sha256": "82c1126394ee5edb69a126d721ecc7a2e072f9aa259664797dd4f709d47b9202",
+          "mode": 384
+        },
+        "after": {
+          "bytes": 4304,
+          "sha256": "d4ee86af6b28730e976990a099ed48693d802c69faedcc67b288b220fb054999",
+          "mode": 384,
+          "gitBlob": "231ca7cf58700dfbbec5d4002cb4a316fc7a7eb0"
+        }
+      },
+      {
+        "path": "internal/server/routes.go",
+        "operation": "replace",
+        "before": {
+          "bytes": 12135,
+          "sha256": "66d5fcae45a26c8b3fec976c993827ed546971d6b69f8dd8167f9add633a2edd",
+          "mode": 384
+        },
+        "after": {
+          "bytes": 12555,
+          "sha256": "339f7e0ac87b1a49cc0ac351661c0071be228cdff3c8d9d07f396150c1948af2",
+          "mode": 384,
+          "gitBlob": "2ccbdb15dcec66326ac644a225a3ecd61314b0ce"
+        }
+      },
+      {
+        "path": "mobile/android/network_binding.go",
+        "operation": "add",
+        "before": null,
+        "after": {
+          "bytes": 1137,
+          "sha256": "6850eb04ff0ae46c7a14da7495047d1f58aa399964d8baf97aa74ec4ef7c3e21",
+          "mode": 420,
+          "gitBlob": "5a95756f00e71be678993a3c344bdc39f0b4676c"
+        }
+      },
+      {
+        "path": "mobile/ios/anylib_binding.go",
+        "operation": "add",
+        "before": null,
+        "after": {
+          "bytes": 1966,
+          "sha256": "9ec543d57dfd550aedff75c561f55e1297d37d4d43f8a177a6e12e53d3442ec5",
+          "mode": 420,
+          "gitBlob": "980413e8f7fa039bc6b7b7eecbe94af706e7686c"
+        }
+      }
+    ],
+    "SDKFiles": 827,
+    "SDKBytes": 7738111,
+    "combinedFiles": 1724,
+    "combinedBytes": 18515062,
+    "changedSDKSince787": [
+      "internal/crdt/structural_editor_projection.go",
+      "internal/crdt/structural_editor_projection_replay.go",
+      "internal/crdt/structural_editor_projection_replay_test.go",
+      "internal/migrationintent/structural_editor_group.go",
+      "internal/migrationintent/structural_editor_group_test.go",
+      "internal/object/object.go",
+      "internal/object/structural_editor_checked.go",
+      "internal/object/structural_editor_checked_test.go",
+      "internal/object/structural_editor_epoch.go",
+      "internal/object/structural_editor_epoch_prepared.go",
+      "internal/object/structural_editor_epoch_test.go",
+      "internal/object/structural_editor_group_prepared.go",
+      "internal/object/structural_editor_group_prepared_test.go",
+      "internal/object/structural_editor_group_replay_test.go",
+      "internal/object/structural_editor_group_source.go",
+      "internal/object/structural_editor_group_source_test.go",
+      "internal/object/structural_editor_inline.go",
+      "internal/object/structural_editor_inverse.go",
+      "internal/object/structural_editor_inverse_test.go",
+      "internal/object/structural_editor_lifecycle.go",
+      "internal/object/structural_editor_lifecycle_test.go",
+      "internal/object/structural_editor_materialize.go",
+      "internal/object/structural_editor_materialize_test.go",
+      "internal/object/structural_editor_projection.go",
+      "internal/object/structural_editor_replay.go",
+      "internal/object/structural_editor_seed.go",
+      "internal/object/structural_editor_seed_test.go",
+      "internal/object/structural_editor_snapshot_test.go",
+      "internal/object/structural_history.go",
+      "internal/object/structural_projection_seed_cells.go",
+      "internal/object/structural_projection_seed_cells_test.go",
+      "internal/spaceimpl/structural_editor.go",
+      "internal/spaceimpl/structural_editor_inverse.go",
+      "internal/spaceobjects/structural_editor.go",
+      "internal/spaceobjects/structural_editor_inverse.go",
+      "internal/structural/editor_lifecycle.go",
+      "internal/structural/editor_lifecycle_fold.go",
+      "internal/structural/editor_lifecycle_prepared.go",
+      "internal/structural/editor_lifecycle_projection.go",
+      "internal/structural/native_checked.go",
+      "space/structural_editor.go",
+      "space/structural_editor_inverse.go"
+    ],
+    "ANYCopyPaths": [
+      ".claude/commands/start.md",
+      ".claude/commands/stop.md",
+      ".github/actions/go-private-auth/action.yml",
+      ".github/workflows/_build-any.yml",
+      ".github/workflows/nightly-any.yml",
+      ".github/workflows/pr-checks.yml",
+      ".github/workflows/release-any.yml",
+      ".github/workflows/windows-any.yml",
+      ".gitignore",
+      ".swaggo",
+      "CLAUDE.md",
+      "LICENSE",
+      "Makefile",
+      "README.md",
+      "anyuri/anyuri.go",
+      "anyuri/anyuri_test.go",
+      "anyuri/links.go",
+      "anyuri/links_test.go",
+      "anyuri/mentions.go",
+      "anyuri/mentions_test.go",
+      "cmd/any/main.go",
+      "cmd/anydocs/check_site.py",
+      "cmd/anydocs/client_js_test.mjs",
+      "cmd/anydocs/client_python_test.py",
+      "cmd/anydocs/main.go",
+      "cmd/anydocs/main_test.go",
+      "docs/00-overview.md",
+      "docs/01-cli.md",
+      "docs/02-server.md",
+      "docs/03-api.md",
+      "docs/04-events.md",
+      "docs/05-config.md",
+      "docs/06-errors.md",
+      "docs/08-clients.md",
+      "docs/09-query.md",
+      "docs/11-agent-memory.md",
+      "docs/13-index.md",
+      "docs/14-aggregation.md",
+      "docs/16-chat.md",
+      "docs/17-files.md",
+      "docs/18-ci.md",
+      "docs/19-links.md",
+      "docs/20-push.md",
+      "docs/21-events.md",
+      "docs/22-processes.md",
+      "docs/23-devices.md",
+      "docs/24-data-views.md",
+      "docs/25-favorites.md",
+      "docs/26-local-store.md",
+      "docs/27-descriptors.md",
+      "docs/28-well-known-bundles.md",
+      "docs/29-client-model.md",
+      "docs/30-global-p2p.md",
+      "docs/31-templates.md",
+      "docs/pinkha-prepared-definitions.md",
+      "docs/pinkha-prepared-property-updates.md",
+      "docs/search/README.md",
+      "docs/validation/20261124-prepared-property-updates.json",
+      "docs/validation/20261126-native-acl-boundary/README.md",
+      "docs/validation/20261126-native-acl-boundary/run_unit1.py",
+      "docs/validation/20261126-native-acl-boundary/source-admission.json",
+      "docs/validation/20261126-native-acl-boundary/unit-original.jsonl",
+      "docs/validation/20261126-native-acl-boundary/unit-result.json",
+      "flake.lock",
+      "flake.nix",
+      "go.mod",
+      "go.sum",
+      "internal/api/account.go",
+      "internal/api/aggregate.go",
+      "internal/api/auth.go",
+      "internal/api/backlinks.go",
+      "internal/api/blocks.go",
+      "internal/api/bundle.go",
+      "internal/api/catalog.go",
+      "internal/api/chat.go",
+      "internal/api/datasets.go",
+      "internal/api/debug.go",
+      "internal/api/device.go",
+      "internal/api/doc_models.go",
+      "internal/api/errors.go",
+      "internal/api/event.go",
+      "internal/api/files.go",
+      "internal/api/history.go",
+      "internal/api/identity.go",
+      "internal/api/listen.go",
+      "internal/api/local.go",
+      "internal/api/markdown.go",
+      "internal/api/members.go",
+      "internal/api/meta.go",
+      "internal/api/meta_entry.go",
+      "internal/api/modify.go",
+      "internal/api/objects.go",
+      "internal/api/pinkha_migration.go",
+      "internal/api/pinkha_migration_definition.go",
+      "internal/api/pinkha_migration_file.go",
+      "internal/api/pinkha_migration_inline_file.go",
+      "internal/api/pinkha_operation_read.go",
+      "internal/api/process.go",
+      "internal/api/properties.go",
+      "internal/api/push.go",
+      "internal/api/query.go",
+      "internal/api/readstate.go",
+      "internal/api/runtime_state.go",
+      "internal/api/search.go",
+      "internal/api/spaces.go",
+      "internal/api/subscribe.go",
+      "internal/api/swagger_shapes_test.go",
+      "internal/api/sync_status.go",
+      "internal/api/typedatasets.go",
+      "internal/api/typedatasets_test.go",
+      "internal/api/types.go",
+      "internal/api/upsert.go",
+      "internal/bin/bin.go",
+      "internal/bundles/bundles.go",
+      "internal/bundles/bundles_test.go",
+      "internal/bundles/uninstall_test.go",
+      "internal/catalog/bookmarks_test.go",
+      "internal/catalog/catalog.go",
+      "internal/catalog/catalog.yml",
+      "internal/catalog/catalog_test.go",
+      "internal/catalog/cmd/catalog-validate/main.go",
+      "internal/chat/api.go",
+      "internal/chat/chat.go",
+      "internal/chat/chunker.go",
+      "internal/chat/chunker_test.go",
+      "internal/chat/handler.go",
+      "internal/chat/handler_test.go",
+      "internal/chat/links_test.go",
+      "internal/chat/mentions_test.go",
+      "internal/chat/reading.go",
+      "internal/chat/reading_test.go",
+      "internal/cli/account.go",
+      "internal/cli/aggregate.go",
+      "internal/cli/auth.go",
+      "internal/cli/bundles.go",
+      "internal/cli/catalog.go",
+      "internal/cli/chat.go",
+      "internal/cli/collections.go",
+      "internal/cli/commands_test.go",
+      "internal/cli/datasets.go",
+      "internal/cli/debug.go",
+      "internal/cli/devices.go",
+      "internal/cli/editor.go",
+      "internal/cli/embed_worker.go",
+      "internal/cli/embed_worker_off.go",
+      "internal/cli/events.go",
+      "internal/cli/exit.go",
+      "internal/cli/exit_test.go",
+      "internal/cli/files.go",
+      "internal/cli/flags.go",
+      "internal/cli/identities.go",
+      "internal/cli/init.go",
+      "internal/cli/json.go",
+      "internal/cli/links.go",
+      "internal/cli/local.go",
+      "internal/cli/local_discovery.go",
+      "internal/cli/objects.go",
+      "internal/cli/onetoone.go",
+      "internal/cli/process.go",
+      "internal/cli/push.go",
+      "internal/cli/readstate.go",
+      "internal/cli/root.go",
+      "internal/cli/root_test.go",
+      "internal/cli/run.go",
+      "internal/cli/search.go",
+      "internal/cli/shared_dataset_test.go",
+      "internal/cli/sharing.go",
+      "internal/cli/spaces.go",
+      "internal/cli/status.go",
+      "internal/cli/stop.go",
+      "internal/cli/subscribe.go",
+      "internal/cli/sync_status.go",
+      "internal/cli/typeparts.go",
+      "internal/cli/types.go",
+      "internal/cli/upsert.go",
+      "internal/cli/version.go",
+      "internal/cli/writefile.go",
+      "internal/cli/writefile_test.go",
+      "internal/client/account.go",
+      "internal/client/aggregate.go",
+      "internal/client/auth.go",
+      "internal/client/blocks.go",
+      "internal/client/bundles.go",
+      "internal/client/catalog.go",
+      "internal/client/chat.go",
+      "internal/client/chat_test.go",
+      "internal/client/client.go",
+      "internal/client/collections.go",
+      "internal/client/collections_test.go",
+      "internal/client/connrefused_other.go",
+      "internal/client/connrefused_windows.go",
+      "internal/client/debug.go",
+      "internal/client/devices.go",
+      "internal/client/errors.go",
+      "internal/client/errors_test.go",
+      "internal/client/events.go",
+      "internal/client/files.go",
+      "internal/client/identities.go",
+      "internal/client/links.go",
+      "internal/client/local.go",
+      "internal/client/local_discovery.go",
+      "internal/client/local_test.go",
+      "internal/client/members.go",
+      "internal/client/objects.go",
+      "internal/client/objects_test.go",
+      "internal/client/processes.go",
+      "internal/client/push.go",
+      "internal/client/readstate.go",
+      "internal/client/readstate_test.go",
+      "internal/client/search.go",
+      "internal/client/spaces.go",
+      "internal/client/subscribe.go",
+      "internal/client/subscribe_test.go",
+      "internal/client/sync_status.go",
+      "internal/client/types.go",
+      "internal/config/access_prod.go",
+      "internal/config/access_prod_test.go",
+      "internal/config/config.go",
+      "internal/config/load.go",
+      "internal/config/load_test.go",
+      "internal/config/local_discovery.go",
+      "internal/config/mode.go",
+      "internal/config/nodeconf-placeholder.yml",
+      "internal/config/nodeconf-prod.yml",
+      "internal/config/nodeconf.go",
+      "internal/config/nodeconf_embed_test.go",
+      "internal/config/p2p_global_prod.go",
+      "internal/config/p2p_global_prod_test.go",
+      "internal/config/passkey.go",
+      "internal/config/paths.go",
+      "internal/config/paths_test.go",
+      "internal/config/push_prod.go",
+      "internal/config/push_prod_test.go",
+      "internal/dataview/dataview.go",
+      "internal/e2e/chat_test.go",
+      "internal/e2e/collections_test.go",
+      "internal/e2e/datasets_lifecycle_test.go",
+      "internal/e2e/derived_spaces_test.go",
+      "internal/e2e/desktop_contract_test.go",
+      "internal/e2e/e2e_test.go",
+      "internal/e2e/editor_blocks_test.go",
+      "internal/e2e/files_test.go",
+      "internal/e2e/local_store_test.go",
+      "internal/e2e/managed_lifecycle_test.go",
+      "internal/e2e/modules_test.go",
+      "internal/e2e/multidevice_overview_test.go",
+      "internal/e2e/multidevice_techbundle_test.go",
+      "internal/e2e/multidevice_techspace_test.go",
+      "internal/e2e/multipeer_avatar_test.go",
+      "internal/e2e/multipeer_bin_test.go",
+      "internal/e2e/multipeer_bundle_type_test.go",
+      "internal/e2e/multipeer_bundles_test.go",
+      "internal/e2e/multipeer_cancel_join_test.go",
+      "internal/e2e/multipeer_catalog_test.go",
+      "internal/e2e/multipeer_chat_mentions_test.go",
+      "internal/e2e/multipeer_chat_reading_test.go",
+      "internal/e2e/multipeer_chat_test.go",
+      "internal/e2e/multipeer_chat_unread_feed_test.go",
+      "internal/e2e/multipeer_dataview_test.go",
+      "internal/e2e/multipeer_devices_test.go",
+      "internal/e2e/multipeer_events_test.go",
+      "internal/e2e/multipeer_files_latency_test.go",
+      "internal/e2e/multipeer_identities_test.go",
+      "internal/e2e/multipeer_invite_errors_test.go",
+      "internal/e2e/multipeer_links_test.go",
+      "internal/e2e/multipeer_markdown_test.go",
+      "internal/e2e/multipeer_modified_by_test.go",
+      "internal/e2e/multipeer_onetoone_names_test.go",
+      "internal/e2e/multipeer_onetoone_test.go",
+      "internal/e2e/multipeer_overview_test.go",
+      "internal/e2e/multipeer_p2p_test.go",
+      "internal/e2e/multipeer_processes_test.go",
+      "internal/e2e/multipeer_realtime_test.go",
+      "internal/e2e/multipeer_test.go",
+      "internal/e2e/objects_modified_at_test.go",
+      "internal/e2e/properties_validation_test.go",
+      "internal/e2e/property_patch_test.go",
+      "internal/e2e/push_test.go",
+      "internal/e2e/stamp_test.go",
+      "internal/editor/api.go",
+      "internal/editor/blocks.go",
+      "internal/editor/chunker.go",
+      "internal/editor/chunker_test.go",
+      "internal/editor/handler.go",
+      "internal/editor/handler_test.go",
+      "internal/editor/lexids.go",
+      "internal/editor/links.go",
+      "internal/editor/links_test.go",
+      "internal/editor/migration_prepared.go",
+      "internal/editor/pinkha_patch.go",
+      "internal/editor/window.go",
+      "internal/embedded/codes.go",
+      "internal/embedded/codes_test.go",
+      "internal/embedded/config_p2p_test.go",
+      "internal/embedded/embedded_serve_test.go",
+      "internal/embedded/embedded_test.go",
+      "internal/index/index.go",
+      "internal/index/links.go",
+      "internal/index/links_test.go",
+      "internal/index/module.go",
+      "internal/index/prop.go",
+      "internal/index/prop_test.go",
+      "internal/index/registry.go",
+      "internal/index/schema.go",
+      "internal/index/schema_test.go",
+      "internal/index/scope.go",
+      "internal/index/stream.go",
+      "internal/index/stream_test.go",
+      "internal/indexer/append_scaling_test.go",
+      "internal/indexer/beir_test.go",
+      "internal/indexer/bench_local_off_test.go",
+      "internal/indexer/bench_local_test.go",
+      "internal/indexer/bench_test.go",
+      "internal/indexer/chunk.go",
+      "internal/indexer/chunk_bound_test.go",
+      "internal/indexer/chunk_snippet_regress_test.go",
+      "internal/indexer/chunk_test.go",
+      "internal/indexer/coreml/coreml.go",
+      "internal/indexer/coreml/coreml_darwin.go",
+      "internal/indexer/coreml/coreml_darwin_test.go",
+      "internal/indexer/coreml/coreml_other.go",
+      "internal/indexer/coreml/coreml_other_test.go",
+      "internal/indexer/coreml/coreml_test.go",
+      "internal/indexer/cutoff_bench_test.go",
+      "internal/indexer/cutoff_leak_test.go",
+      "internal/indexer/eg2_head.f32",
+      "internal/indexer/embed.go",
+      "internal/indexer/embed_ane.go",
+      "internal/indexer/embed_ane_host_darwin.go",
+      "internal/indexer/embed_ane_host_other.go",
+      "internal/indexer/embed_ane_local_test.go",
+      "internal/indexer/embed_ane_spec.go",
+      "internal/indexer/embed_ane_spec_test.go",
+      "internal/indexer/embed_ane_test.go",
+      "internal/indexer/embed_backfill.go",
+      "internal/indexer/embed_backfill_test.go",
+      "internal/indexer/embed_factory.go",
+      "internal/indexer/embed_factory_off_test.go",
+      "internal/indexer/embed_factory_test.go",
+      "internal/indexer/embed_fallback.go",
+      "internal/indexer/embed_fallback_test.go",
+      "internal/indexer/embed_land_test.go",
+      "internal/indexer/embed_local.go",
+      "internal/indexer/embed_local_bound_test.go",
+      "internal/indexer/embed_local_download.go",
+      "internal/indexer/embed_local_download_test.go",
+      "internal/indexer/embed_local_hw.go",
+      "internal/indexer/embed_local_hw_test.go",
+      "internal/indexer/embed_local_off.go",
+      "internal/indexer/embed_local_test.go",
+      "internal/indexer/embed_model.go",
+      "internal/indexer/embed_model_test.go",
+      "internal/indexer/embed_ollama.go",
+      "internal/indexer/embed_openai.go",
+      "internal/indexer/embed_start_test.go",
+      "internal/indexer/embed_test.go",
+      "internal/indexer/embed_title_test.go",
+      "internal/indexer/embed_worker.go",
+      "internal/indexer/embed_worker_latency_test.go",
+      "internal/indexer/embed_worker_prio_bsd.go",
+      "internal/indexer/embed_worker_prio_linux.go",
+      "internal/indexer/embed_worker_prio_other.go",
+      "internal/indexer/embed_worker_prio_unix.go",
+      "internal/indexer/embed_worker_prio_windows.go",
+      "internal/indexer/embed_worker_proto.go",
+      "internal/indexer/embed_worker_serve.go",
+      "internal/indexer/embed_worker_test.go",
+      "internal/indexer/errors.go",
+      "internal/indexer/errors_test.go",
+      "internal/indexer/eval_test.go",
+      "internal/indexer/filter_modes_bench_test.go",
+      "internal/indexer/fusion.go",
+      "internal/indexer/fusion_test.go",
+      "internal/indexer/generation_test.go",
+      "internal/indexer/host_filter.go",
+      "internal/indexer/host_filter_test.go",
+      "internal/indexer/indexer.go",
+      "internal/indexer/links.go",
+      "internal/indexer/links_store.go",
+      "internal/indexer/links_store_test.go",
+      "internal/indexer/live_probe_test.go",
+      "internal/indexer/llama_libdir_other.go",
+      "internal/indexer/llama_libdir_windows.go",
+      "internal/indexer/llamacpp_release.go",
+      "internal/indexer/partial_embed_test.go",
+      "internal/indexer/process_report.go",
+      "internal/indexer/process_test.go",
+      "internal/indexer/rrf.go",
+      "internal/indexer/rrf_test.go",
+      "internal/indexer/search_budget_test.go",
+      "internal/indexer/search_terms_test.go",
+      "internal/indexer/snippet.go",
+      "internal/indexer/snippet_test.go",
+      "internal/indexer/spawn_retry_test.go",
+      "internal/indexer/startup_test.go",
+      "internal/indexer/stopwords.go",
+      "internal/indexer/stopwords_test.go",
+      "internal/indexer/store.go",
+      "internal/indexer/store_durability_test.go",
+      "internal/indexer/store_embedder_test.go",
+      "internal/indexer/store_name_test.go",
+      "internal/indexer/store_test.go",
+      "internal/indexer/testdata/format5.db.gz",
+      "internal/indexer/titles.go",
+      "internal/indexer/titles_test.go",
+      "internal/indexer/vector_mode_bench_test.go",
+      "internal/indexer/vector_restart_test.go",
+      "internal/indexer/worker.go",
+      "internal/localstore/export.go",
+      "internal/localstore/export_test.go",
+      "internal/localstore/localstore.go",
+      "internal/localstore/localstore_test.go",
+      "internal/markdown/api.go",
+      "internal/markdown/convert.go",
+      "internal/markdown/convert_test.go",
+      "internal/markdown/diff.go",
+      "internal/markdown/diff_test.go",
+      "internal/markdown/doc.go",
+      "internal/markdown/edit.go",
+      "internal/markdown/frontmatter_test.go",
+      "internal/markdown/join.go",
+      "internal/markdown/list_number_test.go",
+      "internal/markdown/match.go",
+      "internal/markdown/match_test.go",
+      "internal/markdown/pinkha_version.go",
+      "internal/markdown/split.go",
+      "internal/markdown/split_test.go",
+      "internal/markdown/stylekeys_test.go",
+      "internal/markdown/version.go",
+      "internal/markdown/version_test.go",
+      "internal/miniapp/miniapp.go",
+      "internal/page/page.go",
+      "internal/pinkha/claims/contract_test.go",
+      "internal/pinkha/claims/document_policy.go",
+      "internal/pinkha/claims/module.go",
+      "internal/pinkha/claims/object_snapshot.go",
+      "internal/pinkha/claims/object_snapshot_test.go",
+      "internal/pinkha/claims/operation.go",
+      "internal/pinkha/claims/operation_read.go",
+      "internal/pinkha/claims/operation_read_test.go",
+      "internal/pinkha/claims/presentation.go",
+      "internal/pinkha/claims/read.go",
+      "internal/pinkha/claims/record.go",
+      "internal/pinkha/claims/related.go",
+      "internal/pinkha/claims/semantic.go",
+      "internal/pinkha/claims/semantic_test.go",
+      "internal/pinkha/claims/snapshot.go",
+      "internal/pinkha/derived/bound_claim.go",
+      "internal/pinkha/derived/projection.go",
+      "internal/pinkha/derived/properties.go",
+      "internal/pinkha/derived/readiness.go",
+      "internal/pinkha/migrationnative/definition_crash_test.go",
+      "internal/pinkha/migrationnative/definition_test.go",
+      "internal/pinkha/migrationnative/file_test.go",
+      "internal/pinkha/migrationnative/immutable_record_test.go",
+      "internal/pinkha/migrationnative/inline_file_test.go",
+      "internal/pinkha/migrationnative/native_test.go",
+      "internal/pinkha/migrationnative/part_crash_test.go",
+      "internal/pinkha/migrationnative/part_test.go",
+      "internal/pinkha/migrationnative/peer_test.go",
+      "internal/pinkha/migrationnative/property_update_crash_test.go",
+      "internal/pinkha/migrationnative/property_update_test.go",
+      "internal/pinkha/migrationnative/testdata/local.yml",
+      "internal/push/chatpush.go",
+      "internal/push/chatpush_test.go",
+      "internal/push/push.go",
+      "internal/push/push_test.go",
+      "internal/push/token.go",
+      "internal/push/token_test.go",
+      "internal/push/topics.go",
+      "internal/push/topics_test.go",
+      "internal/server/bootfailure.go",
+      "internal/server/bootfailure_other.go",
+      "internal/server/bootfailure_windows.go",
+      "internal/server/bootfailure_windows_test.go",
+      "internal/server/catalog.go",
+      "internal/server/control.go",
+      "internal/server/derivedsetup.go",
+      "internal/server/derivedspaces.go",
+      "internal/server/descriptor.go",
+      "internal/server/descriptor_builtins_test.go",
+      "internal/server/descriptor_test.go",
+      "internal/server/devicekey.go",
+      "internal/server/devicekey_test.go",
+      "internal/server/doc.go",
+      "internal/server/docs/docs.go",
+      "internal/server/docs/swagger.json",
+      "internal/server/docs/swagger.yaml",
+      "internal/server/errors.go",
+      "internal/server/events_bridge.go",
+      "internal/server/events_bridge_test.go",
+      "internal/server/events_hub.go",
+      "internal/server/events_hub_test.go",
+      "internal/server/events_topics.go",
+      "internal/server/events_topics_test.go",
+      "internal/server/files_mime.go",
+      "internal/server/files_mime_test.go",
+      "internal/server/gate_test.go",
+      "internal/server/handlers_access.go",
+      "internal/server/handlers_access_test.go",
+      "internal/server/handlers_account.go",
+      "internal/server/handlers_account_icon.go",
+      "internal/server/handlers_account_icon_test.go",
+      "internal/server/handlers_account_limits_test.go",
+      "internal/server/handlers_acl.go",
+      "internal/server/handlers_acl_cancel_join_test.go",
+      "internal/server/handlers_acl_limit_test.go",
+      "internal/server/handlers_aggregate.go",
+      "internal/server/handlers_aggregate_test.go",
+      "internal/server/handlers_auth.go",
+      "internal/server/handlers_auth_booterr_test.go",
+      "internal/server/handlers_auth_straggler_test.go",
+      "internal/server/handlers_auth_test.go",
+      "internal/server/handlers_backlinks.go",
+      "internal/server/handlers_blocks.go",
+      "internal/server/handlers_blocks_test.go",
+      "internal/server/handlers_builtin_types_test.go",
+      "internal/server/handlers_bundles.go",
+      "internal/server/handlers_bundles_test.go",
+      "internal/server/handlers_bundles_uninstall_test.go",
+      "internal/server/handlers_catalog.go",
+      "internal/server/handlers_catalog_bookmarks_test.go",
+      "internal/server/handlers_catalog_handle_test.go",
+      "internal/server/handlers_catalog_test.go",
+      "internal/server/handlers_chat.go",
+      "internal/server/handlers_chat_mentions_test.go",
+      "internal/server/handlers_chat_push_test.go",
+      "internal/server/handlers_chat_test.go",
+      "internal/server/handlers_collections.go",
+      "internal/server/handlers_common_test.go",
+      "internal/server/handlers_cors_test.go",
+      "internal/server/handlers_data_test.go",
+      "internal/server/handlers_dataset_indexes_test.go",
+      "internal/server/handlers_dataset_query.go",
+      "internal/server/handlers_datasets.go",
+      "internal/server/handlers_dataview_burn_test.go",
+      "internal/server/handlers_dataview_merge_test.go",
+      "internal/server/handlers_dataview_test.go",
+      "internal/server/handlers_debug.go",
+      "internal/server/handlers_debug_test.go",
+      "internal/server/handlers_delete_records_undeletable_test.go",
+      "internal/server/handlers_derived_spaces.go",
+      "internal/server/handlers_devices.go",
+      "internal/server/handlers_devices_test.go",
+      "internal/server/handlers_editor.go",
+      "internal/server/handlers_events.go",
+      "internal/server/handlers_events_test.go",
+      "internal/server/handlers_favorites_test.go",
+      "internal/server/handlers_files.go",
+      "internal/server/handlers_files_test.go",
+      "internal/server/handlers_general_chat_test.go",
+      "internal/server/handlers_history.go",
+      "internal/server/handlers_history_test.go",
+      "internal/server/handlers_identities.go",
+      "internal/server/handlers_identities_test.go",
+      "internal/server/handlers_index_memory_test.go",
+      "internal/server/handlers_index_schema_test.go",
+      "internal/server/handlers_index_test.go",
+      "internal/server/handlers_indexer_test.go",
+      "internal/server/handlers_invite_state_test.go",
+      "internal/server/handlers_invites.go",
+      "internal/server/handlers_invites_test.go",
+      "internal/server/handlers_links_test.go",
+      "internal/server/handlers_local.go",
+      "internal/server/handlers_local_projection_test.go",
+      "internal/server/handlers_local_test.go",
+      "internal/server/handlers_markdown.go",
+      "internal/server/handlers_markdown_edit_test.go",
+      "internal/server/handlers_markdown_empty_test.go",
+      "internal/server/handlers_markdown_frontmatter_test.go",
+      "internal/server/handlers_markdown_list_test.go",
+      "internal/server/handlers_markdown_version_test.go",
+      "internal/server/handlers_markdown_write_test.go",
+      "internal/server/handlers_members.go",
+      "internal/server/handlers_members_test.go",
+      "internal/server/handlers_meta.go",
+      "internal/server/handlers_modify.go",
+      "internal/server/handlers_modify_scope_test.go",
+      "internal/server/handlers_modify_unknown_dataset_test.go",
+      "internal/server/handlers_native_acl_error_test.go",
+      "internal/server/handlers_object_notfound_test.go",
+      "internal/server/handlers_object_shortid_test.go",
+      "internal/server/handlers_objects.go",
+      "internal/server/handlers_onetoone_test.go",
+      "internal/server/handlers_pinkha.go",
+      "internal/server/handlers_pinkha_block_cas_test.go",
+      "internal/server/handlers_pinkha_bookmark_create.go",
+      "internal/server/handlers_pinkha_bookmark_json_test.go",
+      "internal/server/handlers_pinkha_bookmark_native_test.go",
+      "internal/server/handlers_pinkha_create_test.go",
+      "internal/server/handlers_pinkha_document_metadata_test.go",
+      "internal/server/handlers_pinkha_document_policy.go",
+      "internal/server/handlers_pinkha_document_policy_test.go",
+      "internal/server/handlers_pinkha_migration.go",
+      "internal/server/handlers_pinkha_migration_collection_owner_test.go",
+      "internal/server/handlers_pinkha_migration_definition.go",
+      "internal/server/handlers_pinkha_migration_definition_test.go",
+      "internal/server/handlers_pinkha_migration_file.go",
+      "internal/server/handlers_pinkha_migration_file_test.go",
+      "internal/server/handlers_pinkha_migration_immutable_record.go",
+      "internal/server/handlers_pinkha_migration_immutable_record_test.go",
+      "internal/server/handlers_pinkha_migration_inline_file.go",
+      "internal/server/handlers_pinkha_migration_inline_file_bridge_test.go",
+      "internal/server/handlers_pinkha_migration_inline_file_recovery_child_test.go",
+      "internal/server/handlers_pinkha_migration_inline_file_recovery_test.go",
+      "internal/server/handlers_pinkha_migration_inline_file_test.go",
+      "internal/server/handlers_pinkha_migration_part_test.go",
+      "internal/server/handlers_pinkha_migration_property_update.go",
+      "internal/server/handlers_pinkha_migration_property_update_test.go",
+      "internal/server/handlers_pinkha_migration_test.go",
+      "internal/server/handlers_pinkha_object_snapshot.go",
+      "internal/server/handlers_pinkha_operation_read.go",
+      "internal/server/handlers_pinkha_operation_read_test.go",
+      "internal/server/handlers_pinkha_property_cas_test.go",
+      "internal/server/handlers_pinkha_property_noop_test.go",
+      "internal/server/handlers_pinkha_snapshot.go",
+      "internal/server/handlers_processes.go",
+      "internal/server/handlers_processes_test.go",
+      "internal/server/handlers_projection_test.go",
+      "internal/server/handlers_properties_attach_test.go",
+      "internal/server/handlers_push.go",
+      "internal/server/handlers_push_test.go",
+      "internal/server/handlers_query.go",
+      "internal/server/handlers_query_deleted_projection_test.go",
+      "internal/server/handlers_query_deleted_test.go",
+      "internal/server/handlers_query_filter_error_test.go",
+      "internal/server/handlers_query_subscribe.go",
+      "internal/server/handlers_query_subscribe_deleted_test.go",
+      "internal/server/handlers_query_subscribe_open_test.go",
+      "internal/server/handlers_readstate.go",
+      "internal/server/handlers_readstate_test.go",
+      "internal/server/handlers_request_schema_test.go",
+      "internal/server/handlers_runtime_state.go",
+      "internal/server/handlers_runtime_state_test.go",
+      "internal/server/handlers_search.go",
+      "internal/server/handlers_search_test.go",
+      "internal/server/handlers_settings_test.go",
+      "internal/server/handlers_shared_datasets_test.go",
+      "internal/server/handlers_spaces.go",
+      "internal/server/handlers_spaces_error_test.go",
+      "internal/server/handlers_spaces_pending_test.go",
+      "internal/server/handlers_spaces_query.go",
+      "internal/server/handlers_spaces_test.go",
+      "internal/server/handlers_sse_keepalive_test.go",
+      "internal/server/handlers_staticparts_test.go",
+      "internal/server/handlers_subscribe.go",
+      "internal/server/handlers_sync_status.go",
+      "internal/server/handlers_sync_status_test.go",
+      "internal/server/handlers_techspace_test.go",
+      "internal/server/handlers_templates_test.go",
+      "internal/server/handlers_test.go",
+      "internal/server/handlers_typedatasets.go",
+      "internal/server/handlers_typedatasets_test.go",
+      "internal/server/handlers_typeparts.go",
+      "internal/server/handlers_types.go",
+      "internal/server/handlers_types_test.go",
+      "internal/server/handlers_unimplemented.go",
+      "internal/server/held.go",
+      "internal/server/identity.go",
+      "internal/server/identity_test.go",
+      "internal/server/identitykeys_fence.go",
+      "internal/server/identitykeys_fence_test.go",
+      "internal/server/jsonpool.go",
+      "internal/server/listen.go",
+      "internal/server/listen_test.go",
+      "internal/server/local_discovery.go",
+      "internal/server/local_discovery_test.go",
+      "internal/server/logger_echo.go",
+      "internal/server/mnemonic.go",
+      "internal/server/modules_test.go",
+      "internal/server/networkpin.go",
+      "internal/server/networkpin_test.go",
+      "internal/server/nodeconf_test.go",
+      "internal/server/objectid.go",
+      "internal/server/openapi.go",
+      "internal/server/openapi_mobile.go",
+      "internal/server/openapi_test.go",
+      "internal/server/openindexer_test.go",
+      "internal/server/pidlock.go",
+      "internal/server/pidlock_acquire.go",
+      "internal/server/pidlock_acquire_mobile.go",
+      "internal/server/pidlock_acquire_mobile_test.go",
+      "internal/server/pidlock_acquire_test.go",
+      "internal/server/pidlock_test.go",
+      "internal/server/pinkha_create.go",
+      "internal/server/pinkha_gateway.go",
+      "internal/server/pinkha_gateway_desktop.go",
+      "internal/server/pinkha_gateway_mobile.go",
+      "internal/server/pinkha_gateway_test.go",
+      "internal/server/pinkha_presentation.go",
+      "internal/server/pinkha_presentation_test.go",
+      "internal/server/pinkha_property_condition.go",
+      "internal/server/pinkha_property_validated.go",
+      "internal/server/pinkha_property_validated_test.go",
+      "internal/server/processes.go",
+      "internal/server/processes_test.go",
+      "internal/server/projection.go",
+      "internal/server/projection_bench_test.go",
+      "internal/server/projection_e2e_bench_test.go",
+      "internal/server/projection_fixes_test.go",
+      "internal/server/projection_round2_test.go",
+      "internal/server/projection_shape.go",
+      "internal/server/projection_test.go",
+      "internal/server/reserved_carrier.go",
+      "internal/server/routes_json_body_test.go",
+      "internal/server/running.go",
+      "internal/server/running_test.go",
+      "internal/server/sdk.go",
+      "internal/server/sdk_p2p_test.go",
+      "internal/server/server.go",
+      "internal/server/teardown_write_test.go",
+      "internal/server/techspace.go",
+      "internal/server/techspace_routes_test.go",
+      "internal/server/unicode_json_test.go",
+      "internal/server/wallet.go",
+      "internal/server/wallet_test.go",
+      "internal/server/web.go",
+      "internal/server/web/index.html",
+      "internal/server/web_test.go",
+      "internal/version/version.go",
+      "makefiles/android.mk",
+      "mobile/android/mobile.go",
+      "mobile/android/mobile_test.go",
+      "mobile/android/tools.go",
+      "mobile/ios/anylib.go",
+      "mobile/ios/anylib_test.go",
+      "mobile/ios/module.modulemap",
+      "scripts/build-any.sh",
+      "scripts/build-xcframework.sh",
+      "scripts/clangwrap-ios.sh",
+      "scripts/clangwrap-iossim.sh",
+      "scripts/fetch-llamacpp.sh",
+      "scripts/llamacpp-version.sh",
+      "scripts/release-fanin.sh",
+      "scripts/release-fanin.test.sh",
+      "staging.yml",
+      "third_party/llamacpp/README.md",
+      "website/01-understanding/architecture.md",
+      "website/01-understanding/best-practices.md",
+      "website/01-understanding/crdt-and-consistency.md",
+      "website/01-understanding/dev-workflow.md",
+      "website/01-understanding/encryption.md",
+      "website/01-understanding/index.md",
+      "website/01-understanding/local-first.md",
+      "website/01-understanding/preview.md",
+      "website/01-understanding/programs-and-effects.md",
+      "website/01-understanding/record-crdt.md",
+      "website/01-understanding/spaces-and-trees.md",
+      "website/01-understanding/tech-space.md",
+      "website/01-understanding/versioning-and-reindex.md",
+      "website/01-understanding/zen-of-any.md",
+      "website/02-quickstart/android.md",
+      "website/02-quickstart/anyrt.md",
+      "website/02-quickstart/cli.md",
+      "website/02-quickstart/curl.md",
+      "website/02-quickstart/index.md",
+      "website/02-quickstart/install.md",
+      "website/02-quickstart/ios.md",
+      "website/02-quickstart/javascript.md",
+      "website/02-quickstart/networks.md",
+      "website/02-quickstart/python.md",
+      "website/03-tutorial/apps.md",
+      "website/03-tutorial/datasets.md",
+      "website/03-tutorial/index.md",
+      "website/03-tutorial/objects.md",
+      "website/03-tutorial/properties.md",
+      "website/04-database/aggregation.md",
+      "website/04-database/collections.md",
+      "website/04-database/data-model.md",
+      "website/04-database/data-types.md",
+      "website/04-database/derived-objects.md",
+      "website/04-database/index.md",
+      "website/04-database/indexes.md",
+      "website/04-database/markdown-import-export.md",
+      "website/04-database/objects.md",
+      "website/04-database/property-lifecycle.md",
+      "website/04-database/reading-data.md",
+      "website/04-database/runtime-datasets.md",
+      "website/04-database/spaces.md",
+      "website/04-database/system-fields.md",
+      "website/04-database/templates.md",
+      "website/04-database/types-and-properties.md",
+      "website/04-database/upsert.md",
+      "website/04-database/version-history.md",
+      "website/04-database/writing-data.md",
+      "website/05-realtime/event-bus.md",
+      "website/05-realtime/index.md",
+      "website/05-realtime/space-list.md",
+      "website/05-realtime/subscribe.md",
+      "website/05-realtime/sync-status.md",
+      "website/06-auth/accounts.md",
+      "website/06-auth/devices.md",
+      "website/06-auth/identities.md",
+      "website/06-auth/index.md",
+      "website/06-auth/profile.md",
+      "website/07-collaboration/acl.md",
+      "website/07-collaboration/bundles.md",
+      "website/07-collaboration/derived-spaces.md",
+      "website/07-collaboration/index.md",
+      "website/07-collaboration/invites.md",
+      "website/07-collaboration/members-and-roles.md",
+      "website/07-collaboration/one-to-one.md",
+      "website/08-types/chat.md",
+      "website/08-types/editor.md",
+      "website/08-types/index.md",
+      "website/08-types/links.md",
+      "website/08-types/page.md",
+      "website/09-files/cache.md",
+      "website/09-files/deleting.md",
+      "website/09-files/downloading.md",
+      "website/09-files/index.md",
+      "website/09-files/status-and-durability.md",
+      "website/09-files/uploading.md",
+      "website/10-search/embedders.md",
+      "website/10-search/evaluation.md",
+      "website/10-search/full-text.md",
+      "website/10-search/hybrid.md",
+      "website/10-search/index.md",
+      "website/10-search/indexing.md",
+      "website/10-search/vector.md",
+      "website/11-notifications/index.md",
+      "website/11-notifications/processes.md",
+      "website/11-notifications/push.md",
+      "website/12-programs/credentials.md",
+      "website/12-programs/effects.md",
+      "website/12-programs/index.md",
+      "website/12-programs/limits.md",
+      "website/12-programs/modules-and-overlays.md",
+      "website/12-programs/testing.md",
+      "website/12-programs/traces-and-replay.md",
+      "website/12-programs/writing-a-program.md",
+      "website/13-scheduling/cron.md",
+      "website/13-scheduling/device-pins.md",
+      "website/13-scheduling/event-triggers.md",
+      "website/13-scheduling/index.md",
+      "website/13-scheduling/once.md",
+      "website/13-scheduling/runs-and-monitoring.md",
+      "website/14-agents/agent-data.md",
+      "website/14-agents/connectors.md",
+      "website/14-agents/conversations.md",
+      "website/14-agents/embedding-anyrt.md",
+      "website/14-agents/index.md",
+      "website/14-agents/memory.md",
+      "website/14-agents/progress-and-ui.md",
+      "website/14-agents/subagents.md",
+      "website/14-agents/tools.md",
+      "website/15-operations/builds-and-ci.md",
+      "website/15-operations/configuration.md",
+      "website/15-operations/data-dir.md",
+      "website/15-operations/debugging.md",
+      "website/15-operations/index.md",
+      "website/15-operations/networks.md",
+      "website/15-operations/security-model.md",
+      "website/15-operations/server.md",
+      "website/16-testing/any-e2e.md",
+      "website/16-testing/anybao-harness.md",
+      "website/16-testing/index.md",
+      "website/17-reference/anybao-toml.md",
+      "website/17-reference/anyrt-cli.md",
+      "website/17-reference/cli.md",
+      "website/17-reference/config.md",
+      "website/17-reference/effects-catalog.md",
+      "website/17-reference/errors.md",
+      "website/17-reference/events.md",
+      "website/17-reference/glossary.md",
+      "website/17-reference/http-api.md",
+      "website/17-reference/index.md",
+      "website/17-reference/trigger-schema.md",
+      "website/README.md",
+      "website/_check.py",
+      "website/assets/comfy-bold.woff2",
+      "website/assets/comfy-italic.woff2",
+      "website/assets/comfy-medium.woff2",
+      "website/assets/comfy-regular.woff2",
+      "website/assets/favicon.svg",
+      "website/assets/inter-italic.woff2",
+      "website/assets/inter-normal.woff2",
+      "website/assets/site.css",
+      "website/assets/site.js",
+      "website/index.md"
+    ],
+    "wholePayloads": [
+      {
+        "path": "internal/api/engine_binding.go",
+        "gitBlob": "52952c03ada22d568b2af9ec0e5bd604d636680c",
+        "bytes": 810,
+        "sha256": "3077bbfadbc4dc83ad06492ac98cc9e1c93df60a298cd381f17e05c833b1450d",
+        "operation": "add"
+      },
+      {
+        "path": "internal/editor/structural_legacy_replay.go",
+        "gitBlob": "ecfa374805deae7e45e01a59cbfc155cbce0a87f",
+        "bytes": 718,
+        "sha256": "20e6848a4eaae5e89504a18b290d4238c5a4cd4fe95333e30a080f4f97c89ad9",
+        "operation": "add"
+      },
+      {
+        "path": "internal/editor/structural_legacy_replay_test.go",
+        "gitBlob": "a6610c91aea1a4b69f52f4b3dc1bfc9a3d19ce13",
+        "bytes": 2312,
+        "sha256": "652115ca6327441179e3aee490ad9b0a3e1b465a8bc0091ffbcddc62addbb981",
+        "operation": "add"
+      },
+      {
+        "path": "internal/embedded/embedded.go",
+        "gitBlob": "734e9312c1a3c57c399ec05da5221de498327fb5",
+        "bytes": 16440,
+        "sha256": "7e04af3c356e2b7596540e69b54b7b1e390d00610e2cf2202e8356b1e17a9154",
+        "operation": "replace"
+      },
+      {
+        "path": "internal/embedded/network_binding.go",
+        "gitBlob": "d0437ce8b317ef84b16815642ffe50baf05f5087",
+        "bytes": 2162,
+        "sha256": "df3e4bdd15dfedbda827cf53f6b65c1179a6b63a3c74617302b8ae91432992a6",
+        "operation": "add"
+      },
+      {
+        "path": "internal/pinkha/migrationnative/structural_editor_inverse_test.go",
+        "gitBlob": "7890ca68ee0837566aa2a3cb0a6ba3e78b3d9d78",
+        "bytes": 16058,
+        "sha256": "4c1a62c85a4bb9b27eb28a2d908a39609e6fb58c7f38082f63964e9b14af8788",
+        "operation": "add"
+      },
+      {
+        "path": "internal/pinkha/migrationnative/structural_editor_store_test.go",
+        "gitBlob": "dab0c7d7a1b402305bfee92cd5255cd69f2933af",
+        "bytes": 27993,
+        "sha256": "a3e81a4c01b155b564e84b5ea88c15797a07a5692091bb58eb82cc070b53a50e",
+        "operation": "add"
+      },
+      {
+        "path": "internal/server/engine.go",
+        "gitBlob": "c4d104872fc2ed2486b0c4d0d673131eae3b2e82",
+        "bytes": 28553,
+        "sha256": "833d21f4fb220ff933ad70a0d9fe32addeb90e235232079a60b95beaaece53f3",
+        "operation": "replace"
+      },
+      {
+        "path": "internal/server/engine_binding.go",
+        "gitBlob": "422f2428e57f9434342f6458435224d79e2bec57",
+        "bytes": 9246,
+        "sha256": "ae881af5bc244d6814e06b18f2c0e5a03d231479641f0ed29adb31f34e2b777c",
+        "operation": "add"
+      },
+      {
+        "path": "internal/server/gate.go",
+        "gitBlob": "000715d9c0a491a08dc4fdefeecc151fddd44dd3",
+        "bytes": 2908,
+        "sha256": "0a94be21b5eb72b856720643dba9320f09b7891d1f40bdae61a7aee5aeab2249",
+        "operation": "replace"
+      },
+      {
+        "path": "internal/server/handlers_acl_common.go",
+        "gitBlob": "5ead3e3068da45d59784f7031efda50af5d96759",
+        "bytes": 5297,
+        "sha256": "dd8b72a0c7500dd5b0506ece53d2561214aa3edb4328bbe829ecc9e667919d91",
+        "operation": "replace"
+      },
+      {
+        "path": "internal/server/handlers_common.go",
+        "gitBlob": "7228cdf39d8d2f9110126a7fcd9c3ad8e77171c0",
+        "bytes": 23790,
+        "sha256": "f7313af6f34f425d8bcdf5811d3d89cfd4d5f4759daed0443c5538f0cb837431",
+        "operation": "replace"
+      },
+      {
+        "path": "internal/server/handlers_properties.go",
+        "gitBlob": "41f3f7b876a6dc9e532226a87a960650df956c87",
+        "bytes": 14954,
+        "sha256": "c022fc9227938077583f930d004e4ce0e73f0d0f7164684eacca9a0e1c50670b",
+        "operation": "replace"
+      },
+      {
+        "path": "internal/server/handlers_settings.go",
+        "gitBlob": "231ca7cf58700dfbbec5d4002cb4a316fc7a7eb0",
+        "bytes": 4304,
+        "sha256": "d4ee86af6b28730e976990a099ed48693d802c69faedcc67b288b220fb054999",
+        "operation": "replace"
+      },
+      {
+        "path": "internal/server/routes.go",
+        "gitBlob": "2ccbdb15dcec66326ac644a225a3ecd61314b0ce",
+        "bytes": 12555,
+        "sha256": "339f7e0ac87b1a49cc0ac351661c0071be228cdff3c8d9d07f396150c1948af2",
+        "operation": "replace"
+      },
+      {
+        "path": "mobile/android/network_binding.go",
+        "gitBlob": "5a95756f00e71be678993a3c344bdc39f0b4676c",
+        "bytes": 1137,
+        "sha256": "6850eb04ff0ae46c7a14da7495047d1f58aa399964d8baf97aa74ec4ef7c3e21",
+        "operation": "add"
+      },
+      {
+        "path": "mobile/ios/anylib_binding.go",
+        "gitBlob": "980413e8f7fa039bc6b7b7eecbe94af706e7686c",
+        "bytes": 1966,
+        "sha256": "9ec543d57dfd550aedff75c561f55e1297d37d4d43f8a177a6e12e53d3442ec5",
+        "operation": "add"
+      }
+    ],
+    "all17PayloadsGitBytesSHA256Verified": true,
+    "all17BeforeimagesAndWholeInverseVerified": true,
+    "SDKPayloadBytesNotRecopied": true,
+    "sourceProvenanceModesPreserved": true,
+    "physicalANYStageMode": 384
+  },
+  "preFreezeMetadataRefinement": {
+    "beforeContract": {
+      "gitBlob": "ee9585e1a94ab22580a0acea25c16a65858aaa3f",
+      "bytes": 31772,
+      "sha256": "dc086eea60ab8ad2936bf86b1662b39057be5f08d996c37b712ba8df674ecb3c"
+    },
+    "afterContract": {
+      "gitBlob": "cc798fbc1a3b7d5bbcb3dde1ee9740bb2a9f272b",
+      "bytes": 32056,
+      "sha256": "7b644fef87642a7eef7dff013734fe169a10b82415f310ed9b6053f0656406d0"
+    },
+    "contractChangedFields": [
+      "status",
+      "metadata.ANYVariantPolicy"
+    ],
+    "allOtherContractFieldsExact": true,
+    "beforePacket": {
+      "gitBlob": "0777d018bcc816dab840746ed9d993391f83e0ad",
+      "bytes": 2090730,
+      "sha256": "b206d7789c5e85b118b8d257d2971338d6ecc718efc9ba7fb72e0cef2718f4c1"
+    },
+    "afterPacket": {
+      "gitBlob": "43e3dcf3f58c33d2b329087d581c166bed9ec6ab",
+      "bytes": 2091019,
+      "sha256": "12bfd264d375e26a1b2a41828c98edc4d0d0346afdeb0b6c21c4602f700644df"
+    },
+    "packetChangedFields": [
+      "sourceContract"
+    ],
+    "allOtherPacketFieldsExact": true,
+    "reason": "The complete ANY -deps output may include dependency variants in a requested ForTest context; the closed variant base/module/source checks and reachability remain mandatory. The complete controller was then frozen."
+  },
+  "queries": [
+    {
+      "name": "sdk-tests",
+      "module": "SDK",
+      "cwd": "/var/lib/pinkha-w1-structural-native56-20261129-metadata1/candidate/.runtime-artifacts/sdk-source",
+      "test": true,
+      "deps": false,
+      "targets": [
+        "internal/object",
+        "internal/crdt"
+      ],
+      "argv": [
+        "list",
+        "-test",
+        "-json",
+        "./internal/object",
+        "./internal/crdt"
+      ],
+      "maximumRecords": 12
+    },
+    {
+      "name": "sdk-space",
+      "module": "SDK",
+      "cwd": "/var/lib/pinkha-w1-structural-native56-20261129-metadata1/candidate/.runtime-artifacts/sdk-source",
+      "test": false,
+      "deps": false,
+      "targets": [
+        "space"
+      ],
+      "argv": [
+        "list",
+        "-json",
+        "./space"
+      ],
+      "maximumRecords": 1
+    },
+    {
+      "name": "any-tests",
+      "module": "ANY",
+      "cwd": "/var/lib/pinkha-w1-structural-native56-20261129-metadata1/candidate",
+      "test": true,
+      "deps": true,
+      "targets": [
+        "internal/editor",
+        "internal/pinkha/migrationnative"
+      ],
+      "argv": [
+        "list",
+        "-deps",
+        "-test",
+        "-json",
+        "./internal/editor",
+        "./internal/pinkha/migrationnative"
+      ],
+      "maximumRecords": 1024
+    }
+  ],
+  "selection": {
+    "cohorts": [
+      {
+        "name": "native27",
+        "module": "SDK",
+        "package": "github.com/anyproto/any-sync-sdk/internal/object",
+        "packageTarget": "./internal/object",
+        "parents": [
+          "TestStructuralEditorEpochSignedReservationAndCurrentProjection",
+          "TestStructuralEditorEpochLostAppendReplyRetainsFirstEnvelope",
+          "TestStructuralEditorEpochColdReaderUsesHistoricalAuthority",
+          "TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar",
+          "TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes",
+          "TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch",
+          "TestStructuralEditorNativeGroupsKeepSemanticLineageThroughInverse",
+          "TestStructuralEditorNativeSemanticVetoRejectsWholeSignedGroup",
+          "TestStructuralEditorNativeHeaderBodyAndEpochMustAgree",
+          "TestStructuralEditorNativeCompressedGroupRefusesBeforeCodec",
+          "TestStructuralEditorNativePermanentDeleteStillWins",
+          "TestStructuralEditorNativeSnapshotGroupEnvelopeIsRefused",
+          "TestStructuralEditorNativeGroupNonrootSnapshotBaseIsRefused"
+        ],
+        "children": [
+          "TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/changed-before-prepare",
+          "TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/changed-after-prepare",
+          "TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/old-operation-id",
+          "TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/root-is-not-seed",
+          "TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes/epoch-control",
+          "TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes/versioned-group",
+          "TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/author",
+          "TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/seed-checkpoint",
+          "TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/foreign-data-type",
+          "TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/competing-epoch",
+          "TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/legacy-header",
+          "TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/foreign-header",
+          "TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/wrong-grammar",
+          "TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/wrong-epoch"
+        ],
+        "existingRunRegexp": "^(TestStructuralEditorEpochSignedReservationAndCurrentProjection|TestStructuralEditorEpochLostAppendReplyRetainsFirstEnvelope|TestStructuralEditorEpochColdReaderUsesHistoricalAuthority|TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar|TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes|TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch|TestStructuralEditorNativeGroupsKeepSemanticLineageThroughInverse|TestStructuralEditorNativeSemanticVetoRejectsWholeSignedGroup|TestStructuralEditorNativeHeaderBodyAndEpochMustAgree|TestStructuralEditorNativeCompressedGroupRefusesBeforeCodec|TestStructuralEditorNativePermanentDeleteStillWins|TestStructuralEditorNativeSnapshotGroupEnvelopeIsRefused|TestStructuralEditorNativeGroupNonrootSnapshotBaseIsRefused)$",
+        "selectionAuthority": "fff02472bba4d7c7bdd0abe7218edd77fa15c8e9",
+        "metadata": "Current827 Object test variants and their complete new dependency closure remain unobserved.",
+        "harnessOwner": "E source owner; a native46 executable controller/resource contract is not frozen. Root owns any future admission/execution.",
+        "parentCount": 13,
+        "childCount": 14,
+        "eventCount": 27,
+        "behavior": "NOT_RUN"
+      },
+      {
+        "name": "inverse7",
+        "module": "SDK",
+        "package": "github.com/anyproto/any-sync-sdk/internal/object",
+        "packageTarget": "./internal/object",
+        "parents": [
+          "TestStructuralEditorInverseSourceOwnsExactReceiptWithoutLocalWriter",
+          "TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects"
+        ],
+        "children": [
+          "TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/missing-receipt",
+          "TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/epoch-is-not-group",
+          "TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/wrong-kind",
+          "TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/redo-of-structural",
+          "TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/cancelled"
+        ],
+        "existingRunRegexp": "^(TestStructuralEditorInverseSourceOwnsExactReceiptWithoutLocalWriter|TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects)$",
+        "selectionAuthority": "5864f79a1124e092fc4785468db725c651839616",
+        "metadata": "Same missing current827 Object test-variant dependency join.",
+        "harnessOwner": "E source owner; an inverse10 executable controller/resource contract is not frozen. Root owns any future admission/execution.",
+        "parentCount": 2,
+        "childCount": 5,
+        "eventCount": 7,
+        "behavior": "NOT_RUN"
+      },
+      {
+        "name": "numeric13",
+        "module": "SDK",
+        "package": "github.com/anyproto/any-sync-sdk/internal/crdt",
+        "packageTarget": "./internal/crdt",
+        "parents": [
+          "TestEditorReplayProjectionCannotAdoptReadAheadCachePosition",
+          "TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata",
+          "TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger",
+          "TestEditorReplayProjectionExactFloat64MetadataBoundary",
+          "TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain"
+        ],
+        "children": [
+          "TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata/metadata-after-write",
+          "TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata/position-moved-after-cells",
+          "TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/stale-position",
+          "TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/unknown-trigger",
+          "TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/bad-parent",
+          "TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/ambient-write",
+          "TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain/add-seq",
+          "TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain/apply-seq"
+        ],
+        "existingRunRegexp": null,
+        "selectionAuthority": "ff741ec87af0affa972cb2d4a74847de1148a452",
+        "metadata": "Current827 production CRDT was queried. Its current test variants were not queried.",
+        "harnessOwner": "E source owner; part of the missing native46 harness.",
+        "parentCount": 5,
+        "childCount": 8,
+        "eventCount": 13,
+        "behavior": "NOT_RUN"
+      },
+      {
+        "name": "ANY-clone6",
+        "module": "ANY",
+        "package": "github.com/anyproto/any/internal/editor",
+        "packageTarget": "./internal/editor",
+        "parents": [
+          "TestStructuralLegacyReplayUsesActualStatelessEditor"
+        ],
+        "children": [
+          "TestStructuralLegacyReplayUsesActualStatelessEditor/native-valid",
+          "TestStructuralLegacyReplayUsesActualStatelessEditor/empty-position",
+          "TestStructuralLegacyReplayUsesActualStatelessEditor/unknown-root",
+          "TestStructuralLegacyReplayUsesActualStatelessEditor/reserved-metadata",
+          "TestStructuralLegacyReplayUsesActualStatelessEditor/ordinary-tombstone"
+        ],
+        "existingRunRegexp": null,
+        "selectionAuthority": "a6610c91aea1a4b69f52f4b3dc1bfc9a3d19ce13",
+        "metadata": "Current ANY897 outer source was not staged or queried by SDK827 metadata; exact editor test variants remain missing.",
+        "harnessOwner": "E source owner; part of the missing native46 harness.",
+        "parentCount": 1,
+        "childCount": 5,
+        "eventCount": 6,
+        "behavior": "NOT_RUN"
+      },
+      {
+        "name": "ANY-inverse3",
+        "module": "ANY",
+        "package": "github.com/anyproto/any/internal/pinkha/migrationnative",
+        "packageTarget": "./internal/pinkha/migrationnative",
+        "parents": [
+          "TestStructuralEditorInverseServiceBuildsDurableUndoRedoAcrossColdStore",
+          "TestStructuralEditorInverseServiceKeepsReceiptGuardsAndPreservesNewerField",
+          "TestStructuralEditorInverseServiceCannotRestorePermanentNativeTarget"
+        ],
+        "children": [],
+        "existingRunRegexp": "^(TestStructuralEditorInverseServiceBuildsDurableUndoRedoAcrossColdStore|TestStructuralEditorInverseServiceKeepsReceiptGuardsAndPreservesNewerField|TestStructuralEditorInverseServiceCannotRestorePermanentNativeTarget)$",
+        "selectionAuthority": "5864f79a1124e092fc4785468db725c651839616",
+        "metadata": "Current ANY897 outer source and migrationnative test variants remain missing from SDK827 metadata.",
+        "harnessOwner": "E source owner; part of the missing inverse10 harness.",
+        "parentCount": 3,
+        "childCount": 0,
+        "eventCount": 3,
+        "behavior": "NOT_RUN"
+      }
+    ],
+    "parents": [
+      "TestStructuralEditorEpochSignedReservationAndCurrentProjection",
+      "TestStructuralEditorEpochLostAppendReplyRetainsFirstEnvelope",
+      "TestStructuralEditorEpochColdReaderUsesHistoricalAuthority",
+      "TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar",
+      "TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes",
+      "TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch",
+      "TestStructuralEditorNativeGroupsKeepSemanticLineageThroughInverse",
+      "TestStructuralEditorNativeSemanticVetoRejectsWholeSignedGroup",
+      "TestStructuralEditorNativeHeaderBodyAndEpochMustAgree",
+      "TestStructuralEditorNativeCompressedGroupRefusesBeforeCodec",
+      "TestStructuralEditorNativePermanentDeleteStillWins",
+      "TestStructuralEditorNativeSnapshotGroupEnvelopeIsRefused",
+      "TestStructuralEditorNativeGroupNonrootSnapshotBaseIsRefused",
+      "TestStructuralEditorInverseSourceOwnsExactReceiptWithoutLocalWriter",
+      "TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects",
+      "TestEditorReplayProjectionCannotAdoptReadAheadCachePosition",
+      "TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata",
+      "TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger",
+      "TestEditorReplayProjectionExactFloat64MetadataBoundary",
+      "TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain",
+      "TestStructuralLegacyReplayUsesActualStatelessEditor",
+      "TestStructuralEditorInverseServiceBuildsDurableUndoRedoAcrossColdStore",
+      "TestStructuralEditorInverseServiceKeepsReceiptGuardsAndPreservesNewerField",
+      "TestStructuralEditorInverseServiceCannotRestorePermanentNativeTarget"
+    ],
+    "children": [
+      "TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/changed-before-prepare",
+      "TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/changed-after-prepare",
+      "TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/old-operation-id",
+      "TestStructuralEditorEpochRefusesChangedPrefixHeadAndOldJournalGrammar/root-is-not-seed",
+      "TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes/epoch-control",
+      "TestStructuralEditorEpochAndGroupsRefuseGenericMutationRoutes/versioned-group",
+      "TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/author",
+      "TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/seed-checkpoint",
+      "TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/foreign-data-type",
+      "TestStructuralEditorEpochReplayRefusesFalseSignedClaimsAndCompetingEpoch/competing-epoch",
+      "TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/legacy-header",
+      "TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/foreign-header",
+      "TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/wrong-grammar",
+      "TestStructuralEditorNativeHeaderBodyAndEpochMustAgree/wrong-epoch",
+      "TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/missing-receipt",
+      "TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/epoch-is-not-group",
+      "TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/wrong-kind",
+      "TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/redo-of-structural",
+      "TestStructuralEditorInverseSourceRejectsUnsupportedReceiptsWithoutEffects/cancelled",
+      "TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata/metadata-after-write",
+      "TestEditorReplayProjectionRollsBackCellsHeadAndOrdinaryMetadata/position-moved-after-cells",
+      "TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/stale-position",
+      "TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/unknown-trigger",
+      "TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/bad-parent",
+      "TestEditorReplayProjectionRequiresActualNextPositionAndClosedTrigger/ambient-write",
+      "TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain/add-seq",
+      "TestEditorLifecycleRefusesUnsupportedHistoricalCounterDomain/apply-seq",
+      "TestStructuralLegacyReplayUsesActualStatelessEditor/native-valid",
+      "TestStructuralLegacyReplayUsesActualStatelessEditor/empty-position",
+      "TestStructuralLegacyReplayUsesActualStatelessEditor/unknown-root",
+      "TestStructuralLegacyReplayUsesActualStatelessEditor/reserved-metadata",
+      "TestStructuralLegacyReplayUsesActualStatelessEditor/ordinary-tombstone"
+    ],
+    "parentCount": 24,
+    "childCount": 32,
+    "eventCount": 56,
+    "allMandatory": true,
+    "allNOT_RUN": true,
+    "oldTestsSelected": 0,
+    "noBehavioralAssertionChanges": true,
+    "metadataDoesNotExecuteSelections": true
+  },
+  "observations": {
+    "wholeSourcePinsVerified": true,
+    "mechanicalForwardInverseOnly": true,
+    "noPythonParsingOrImport": true,
+    "noGoOrHostAction": true,
+    "noTestsExecuted": true,
+    "noSourceOrCapabilityMapAdoption": true
+  },
+  "finiteReviewNotes": [
+    "The wrapper adds a private readonly bind of the already qualified SDK827 candidate. Each source/view identity and required readonly mount flag is rechecked using a fresh descriptor after remount, before cwd entry and same-PID exec.",
+    "All18 old wrapper functions except main remain verbatim; verify_sdk_view is the one new helper. The old module-view boundary remains verbatim.",
+    "The controller retains22 complete helper bodies. census changes only to charge the declared outer ANY source; qualify_module_view additionally joins SDK readonly evidence.",
+    "Every SDK827 byte is read and hashed freshly, then joined to the original raw ten-field historical audit without floating-point reserialization. Current10-field before/open/after/final identities retain the old explicit atime policy. Namespace owner fields and wrapper directory full11 are separately attributed.",
+    "SDK and ANY graph indices are separate. SDK uses exact retained596 descriptions plus fresh Object/CRDT tests and changed space production. ANY uses a complete new graph for exactly editor and migrationnative test targets under its original module replacements.",
+    "The source has no readiness retry, source deletion, cache clearing or runtime test entry. All56 preserved behavior events remain NOT_RUN.",
+    "The donor90s work/30s final/150s absolute and180s outer,64MiB namespace,512MiB group RSS and ROOT/memory floors remain. The new24MiB source subcap is justified only for the larger outer ANY897 source and does not change any Native/Swift gate."
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "schema": "pinkha-w1-new-source-syntax-worker-n-source-findings-v1",
+  "reviewer": "N /root/network_files",
+  "original": {
+    "gitBlob": "ef8110c99f465edd322eb16789d73718c7714a64",
+    "bytes": 7957,
+    "sha256": "860151c01ef9fe0e51b9355b4d38f91af540341385902b671936743d3843cc3f"
+  },
+  "firstCorrected": {
+    "gitBlob": "9122a9a4a6d9bdc053754facb501a1440c9429a3",
+    "bytes": 8145,
+    "sha256": "a3f36a9e35f1d15c141473897f19e6fbbe725c5fcbad22b3a197ff2f662d7f15"
+  },
+  "actualExecution": false,
+  "sourceParsedByPython": false,
+  "hostCalls": 0,
+  "findings": [
+    {
+      "id": "unbounded-compiler-warning-path",
+      "subject": {
+        "gitBlob": "ef8110c99f465edd322eb16789d73718c7714a64",
+        "bytes": 7957,
+        "sha256": "860151c01ef9fe0e51b9355b4d38f91af540341385902b671936743d3843cc3f"
+      },
+      "sourceFunction": "compile_one",
+      "issue": "ast.parse/compile could emit warnings through the inherited default handler outside the bounded JSON emitter, including source-line lookup for the synthetic filename.",
+      "actualWarningOrTargetReadObserved": false,
+      "resolution": "Root's first corrected source wraps both operations in separate warnings.catch_warnings contexts with simplefilter('error'); exception unwinding restores each filter context.",
+      "resolvedBy": {
+        "gitBlob": "9122a9a4a6d9bdc053754facb501a1440c9429a3",
+        "bytes": 8145,
+        "sha256": "a3f36a9e35f1d15c141473897f19e6fbbe725c5fcbad22b3a197ff2f662d7f15"
+      }
+    },
+    {
+      "id": "rss-description",
+      "subject": {
+        "gitBlob": "ef8110c99f465edd322eb16789d73718c7714a64",
+        "bytes": 7957,
+        "sha256": "860151c01ef9fe0e51b9355b4d38f91af540341385902b671936743d3843cc3f"
+      },
+      "sourceFunction": "perform",
+      "issue": "ru_maxrss describes process-lifetime high water, which can include inherited provider/import history; it is not a fresh source-worker peak.",
+      "resolution": "Root renamed the output to processLifetimeMaxRSSBytes without weakening the same128MiB predicate.",
+      "resolvedBy": {
+        "gitBlob": "9122a9a4a6d9bdc053754facb501a1440c9429a3",
+        "bytes": 8145,
+        "sha256": "a3f36a9e35f1d15c141473897f19e6fbbe725c5fcbad22b3a197ff2f662d7f15"
+      }
+    },
+    {
+      "id": "provisional-timer-ownership",
+      "subject": {
+        "gitBlob": "9122a9a4a6d9bdc053754facb501a1440c9429a3",
+        "bytes": 8145,
+        "sha256": "a3f36a9e35f1d15c141473897f19e6fbbe725c5fcbad22b3a197ff2f662d7f15"
+      },
+      "sourceFunction": "main",
+      "exactSpan": "        signal.setitimer(signal.ITIMER_REAL, max(.001, START + WORK_SECONDS - time.monotonic()))\n        timer_owned = True\n",
+      "issue": "After setitimer returns but before timer_owned becomes true, a handled SIGTERM/SIGINT can raise. The exception path leaves exit_code1 but finally skips timer disarm and restores the borrowed SIGALRM handler over a still-active owned timer.",
+      "scope": "Negative setup-cleanup path only; no false positive or actual timer leak is claimed.",
+      "proposedMinimalCorrection": "After positively requiring no active inherited real timer, set provisional timer_owned=True immediately before attempting setitimer so finally disarms every attempted owned installation.",
+      "resolvedBy": null
+    }
+  ],
+  "rootClockCorrection": "START now precedes the sole CASES placeholder, so future json.loads binding is inside the source clock; interpreter startup and prior imports remain outside it.",
+  "otherReviewedBoundaries": "Exact pin/canonical-base64/closed-row and case-count checks; prospective bytes and AST count; no exec/eval/import of targets; inherited-min resource application; bounded output and post-flush positive checkpoint; original exit-code prerequisite. No other concrete source finding.",
+  "futureBindingStillRequired": "Exact final new-source list, one literal replacement/inverse, worker whole size<=1MiB, independent source/schema qualification, sole Root provider25s dispatch and exact complete original output+returncode. No actual acceptance from this source record."
+}

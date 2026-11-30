@@ -1,0 +1,160 @@
+{
+  "schema": "pinkha-E-independent-gnu-transition-worker-source-peer-v1",
+  "status": "SOURCE_CLEAR_IN_ONE_WORKER_PIPE_LIFETIME_AND_TERMINAL_SCOPE_NOT_RUNTIME_ADMISSION",
+  "reviewer": "E / cutover",
+  "owner": "C / migration",
+  "hostDispatchOwner": "Root",
+  "target": {
+    "worker": {
+      "gitBlob": "64db587aa7620976645ee01dfe61bc4e10d015a3",
+      "bytes": 127475,
+      "sha256": "3adf7b0cc918946bfdf2ffa0d75c0c588963c02933e45bd01e68629009f7be1c"
+    },
+    "bootstrap": {
+      "gitBlob": "9e453796b77587aec54a849cc24d8b44de33930c",
+      "bytes": 5447,
+      "sha256": "e0e289e13c00f2c7b8d7586b32ae8fdc99906d1ae6b20e68a7867b07710657ec"
+    },
+    "contract": {
+      "gitBlob": "2384e924c0684a6c55390780bafe922410b70393",
+      "bytes": 14630,
+      "sha256": "08f7d85037d395278bec3ca41b4a964232ee2653b35f5884afe99cc70322a09a"
+    },
+    "embeddingProof": {
+      "gitBlob": "46574036004f08c1d2dbd17b6319bfef1830171f",
+      "bytes": 5269,
+      "sha256": "c20408f852e8e1bc9e383875dabb472132492ea6e285432608fa01351236702a"
+    }
+  },
+  "wholeSourceReadback": "Each complete target and both predecessor/inverse bodies was fetched from the repository and independently checked for exact UTF-8 byte count, SHA256 and Git blob SHA1.",
+  "preserved": {
+    "firstComplete": {
+      "gitBlob": "2caf53d96059c52d2a4b7ba2528830c675d7c7f6",
+      "bytes": 126661,
+      "sha256": "22e7e87485c724e456546b1939afec917f4710386ee6d015bed08af2f8fbd6e4"
+    },
+    "fourKeyTransport": {
+      "gitBlob": "8d6d5c44f56b053333f7c05506c93eda5a93ea1f",
+      "bytes": 126764,
+      "sha256": "ee93b77abb513adb5a9d5679ad61fd678c9c422bf41a8197c552fe289513ad71"
+    },
+    "transportInverse": {
+      "gitBlob": "d0915ef761f01cbb8d043dd4804519c9001f830b",
+      "bytes": 1533,
+      "sha256": "955ee3ceb2f67de02e82c338ffb5a7863c9fd0323a26a491920ec7a7bdb31f78"
+    },
+    "terminalInverse": {
+      "gitBlob": "77ed4e14d428a145ec211784ddc3165e1060f66a",
+      "bytes": 5298,
+      "sha256": "0df2d96b4f49858bc742541659990e44db33a3a2d28ebb3efc60176cdf0e166a"
+    }
+  },
+  "independentMechanicalChecks": [
+    {
+      "old": "2caf53d96059c52d2a4b7ba2528830c675d7c7f6",
+      "current": "8d6d5c44f56b053333f7c05506c93eda5a93ea1f",
+      "rules": 1,
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    },
+    {
+      "old": "8d6d5c44f56b053333f7c05506c93eda5a93ea1f",
+      "current": "64db587aa7620976645ee01dfe61bc4e10d015a3",
+      "rules": 1,
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    },
+    {
+      "embeddedSource": {
+        "bytes": 72111,
+        "sha256": "4b880defd6f3027418ed99d3ced0a01d93f57e8dca0095acfaa22043017bf6c2",
+        "gitBlob": "18e5f8b1408128428875826cd7c9f9044cf9e94b",
+        "equalsHeld": true
+      },
+      "embeddedBootstrap": {
+        "bytes": 5447,
+        "sha256": "e0e289e13c00f2c7b8d7586b32ae8fdc99906d1ae6b20e68a7867b07710657ec",
+        "gitBlob": "9e453796b77587aec54a849cc24d8b44de33930c",
+        "equalsHeld": true
+      }
+    }
+  ],
+  "sourceScope": [
+    "All 25 worker definitions, full top-level launch/qualification/failure/finalization and complete separate bootstrap were read.",
+    "The original observer 18e5 and packet add3 remain identical. The embedded observer has no argv/file-path dependency; no function, resource counter or observer global is replaced.",
+    "The exact child code has one explicit fork and one execve of /usr/bin/python3 -I -S -B, then exact-source compile/exec in the new interpreter without another child.",
+    "The review is complementary to the previously frozen observer correction peer, not a second full qualification of the original fixed input data."
+  ],
+  "joins": [
+    {
+      "area": "first effect and process registration",
+      "finding": "No concrete blocker found.",
+      "reason": "Host/root/machine and parent resource checks plus complete observer/bootstrap hashes precede the only fork. ALRM/TERM/INT are blocked around pipe acquisition and fork/result registration; the new PID enters the ownership ledger before unmasking. Failure before a child exists closes acquired descriptors."
+    },
+    {
+      "area": "child setup and source ingress",
+      "finding": "No concrete blocker found.",
+      "reason": "The child establishes its own session, changes only its own cwd, restores default signal dispositions, lowers original hard limits and binds only the four pipe roles. It closes other descriptor ranges, then the source-pinned bootstrap verifies its actual isolated invocation, PPID/PID/PGID/SID, pipe kinds and exact hard limits. It reads exactly 72,111 bytes plus one EOF, hashes before compile and closes its receipt descriptor before the self-only bounded FD-number census requires only 0,1,2."
+    },
+    {
+      "area": "independent parent and original child resources",
+      "finding": "No concrete blocker found.",
+      "reason": "The parent is separately bounded by 256 MiB AS, 128 MiB sampled lifetime RSS, CPU 6/8, FD 32, FSIZE/core zero and 27/35-second work/total deadlines. The child retains 128 MiB AS, 64 MiB sampled lifetime RSS, CPU 3/4, FD 32, FSIZE/core zero, five-second ingress and unchanged 20-second observer. The parent additionally refuses any actual wait4 child maximum above 64 MiB. No measured child result is invented."
+    },
+    {
+      "area": "bounded simultaneous pipes",
+      "finding": "No concrete blocker found.",
+      "reason": "The parent uses nonblocking pipe ends and finite select waits. Source writes are at most 4,096 bytes; output reads reserve no more than their remaining fixed capacity plus a single terminal overrun/EOF allowance. stdout/stderr/bootstrap limits are 98,304/8,192/4,096 bytes. The normal path requires complete source delivery, each original stream EOF and an observed child exit, preventing success from a partial frame."
+    },
+    {
+      "area": "unreaped identity and signals",
+      "finding": "No concrete blocker found.",
+      "reason": "Only the directly forked numeric PID is observed through no-follow /proc/PID/stat with an 8,193-byte request cap. startTicks is a positive decimal string from the correct field. WNOWAIT retains the leader; PID/PPID/PGID/SID/startTicks are compared before wait4 and before each possible cleanup signal. A group signal requires a positively established new session/group; an unestablished session permits only the still-owned direct PID. No cleanup signal is sent after reap."
+    },
+    {
+      "area": "reap and closure",
+      "finding": "No concrete blocker found.",
+      "reason": "wait4 is nonblocking after positive WNOWAIT exit and is signal-masked through ownership registration. Exact wait status/exit code and rusage are retained. Post-reap signal-zero is solely an absence observation, never a destructive signal. A surviving or uncertifiable group fails. Forced cleanup, cleanup errors, incomplete EOF or remaining owned descriptors forbid success."
+    },
+    {
+      "area": "deadlines and cleanup",
+      "finding": "No concrete blocker found.",
+      "reason": "The 25-second whole child and 27-second parent work bounds are absolute. Cleanup is at most five seconds within the original 35-second total, using the current unreaped identity and preserving complete failure streams when possible. Final output is under the remaining absolute total, not a new duration. CPU/AS/FD/FSIZE hard limits remain active."
+    },
+    {
+      "area": "original frames and acceptance",
+      "finding": "No concrete blocker found.",
+      "reason": "The parent retains exact child stdout/stderr/bootstrap byte strings as base64, length and SHA256 rather than substituting reserialized observer output. Both canonical source-pinned frames, actual child exit0, empty stderr, complete normal closure and exact original observer limited status must join. A bootstrap READY receipt alone cannot qualify the observation."
+    },
+    {
+      "area": "terminal and overflow behavior",
+      "finding": "No concrete blocker found.",
+      "reason": "The raw parent record is capped at 196,608 bytes and final wire at 98,304. Deterministic gzip uses the already-retained four-key transport shape. An overflow emits explicit incomplete-custody FAIL. A caught pre-emission parent RSS refusal re-encodes FAIL without repeating the failed sampled predicate. PASS checks RSS after encoding and again after stdout flush; any post-flush failure remains a nonzero original parent result and cannot be accepted from a prior-looking stdout alone."
+    }
+  ],
+  "contractCorrespondence": {
+    "originalSourceExact": true,
+    "bootstrapSourceExact": true,
+    "onlyOneWorker": true,
+    "all25DefinitionsListed": true,
+    "twoExactSourceDeltasReproducedBothDirections": true,
+    "noProjectFileWrites": true,
+    "noGNUActionSource": true,
+    "noOldNineteenReplaySource": true,
+    "standardPythonRuntimeLoadingHermeticInventory": false
+  },
+  "limits": [
+    "Source review and V8 string/hash/inverse checks only; no Python parse/import, worker, observer, GNU process, host read or test was performed by this reviewer.",
+    "Original two same-process RSS refusals and the separate self-only diagnostic remain historical, separately attributed evidence. This peer does not relabel them or predict a new worker RSS value.",
+    "C and Root have since reported a newly observed /mnt namespace atime change. This peer freezes only the exact historical 64db/18e5 lifecycle tuple; its input expectations are not current dispatch authority. Any explicit input/source-pin successor requires its own exact delta and positive current evidence.",
+    "Original outer provider success, complete original transport, actual child/source/resource/metadata joins and Root qualification are still required. No GNU reuse, complete loader configuration inventory, journal68, Native11/C16/native56 runtime or W3 adoption follows.",
+    "The worker source is not a replacement for the native56 aggregate owner or its original capacity gates."
+  ],
+  "result": {
+    "concreteSourceCorrectionsRequested": 0,
+    "sourceOnly": true,
+    "actualWorker": "NOT_RUN_BY_REVIEWER",
+    "currentInputReadiness": "NOT_ESTABLISHED",
+    "runtimeAccepted": false
+  }
+}

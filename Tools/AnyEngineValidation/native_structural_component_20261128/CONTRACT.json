@@ -1,0 +1,331 @@
+{
+  "schema": "pinkha-e-native-structural-component-source-candidate-v2",
+  "status": "SOURCE_ONLY_NOT_PARSED_NOT_COMPILED_NOT_RUN",
+  "repository": "davidpovarsky/anytype-swift",
+  "package": {
+    "importPath": "github.com/anyproto/any-sync-sdk/internal/structural",
+    "modulePath": ".runtime-artifacts/sdk-source",
+    "newPackageOnly": true,
+    "currentPackageAbsentInBothMaps": true,
+    "files": [
+      {
+        "key": "types",
+        "path": ".runtime-artifacts/sdk-source/internal/structural/types.go",
+        "gitBlob": "3870b86e2a26699b715f3bc0b4c997ea3b41d700",
+        "bytes": 8796,
+        "sha256": "43fd61f1f36a72cb972281b12c95984a05b9f10b80518ce56c8213dc071d87a5"
+      },
+      {
+        "key": "decode",
+        "path": ".runtime-artifacts/sdk-source/internal/structural/decode.go",
+        "gitBlob": "6fc4c20d7c3259b619d70b4a5e03161568598840",
+        "bytes": 10394,
+        "sha256": "dd44e020be71dead2243b882cb9d153329e8db0cf38633f05ba7878fda9fab82"
+      },
+      {
+        "key": "reduce",
+        "path": ".runtime-artifacts/sdk-source/internal/structural/reduce.go",
+        "gitBlob": "19b21519d203754df4bf202485db6f7f3fb39819",
+        "bytes": 22640,
+        "sha256": "57d0d3c94aa95941f2bb7db53e04f5b85f408f4813c6a1e4c10b6db468302851"
+      },
+      {
+        "key": "tests",
+        "path": ".runtime-artifacts/sdk-source/internal/structural/reduce_test.go",
+        "gitBlob": "caaeea5ee787784f2e885dbdc00d95ef559a6537",
+        "bytes": 26656,
+        "sha256": "1808e2d077f044a9d198564306c4ae4bf4790f2afaf85eee1f7379642d8561a0"
+      }
+    ],
+    "sourceBytes": 68486
+  },
+  "nativeContext": {
+    "physicalSourceRoot": "/mnt/development/projects/evidence/pinkha-w1-fresh-files-open-20261127/attempt7/source",
+    "baseMap": {
+      "gitBlob": "1bb7c086f3d28a8e7c2aedee26656a2ba40b71b3",
+      "bytes": 369957,
+      "sha256": "3552d6f65350c1eba2e9763c7f9a9daa64ada0335f64020ad585fff4a0e286e4"
+    },
+    "prospectiveNative64Map": {
+      "gitBlob": "4387f42b1e4787bc7683c8cfc6e4892dac87ec30",
+      "bytes": 372320,
+      "sha256": "437ded56616ae2c342076aaad30e8bf56c0a6d5e2033a9146de1676985027c66"
+    },
+    "modules": [
+      {
+        "path": ".runtime-artifacts/sdk-source/go.mod",
+        "bytes": 6001,
+        "sha256": "c1b547a1f77dc3382e074d64b2247e8a71d83d2905f9f8e989facabf2e90f825"
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/go.sum",
+        "bytes": 34431,
+        "sha256": "1056c0d902304995ac2d2acb16a361996b644ff93f322dcabcc1b101c361d052"
+      }
+    ],
+    "directExternalImports": [
+      "github.com/anyproto/any-store/v2/anyenc",
+      "github.com/anyproto/any-sync-sdk/internal/crdt"
+    ],
+    "standardImports": [
+      "bytes",
+      "encoding/base64",
+      "encoding/json",
+      "errors",
+      "fmt",
+      "io",
+      "reflect",
+      "sort",
+      "strings",
+      "testing",
+      "unicode/utf8"
+    ],
+    "crdtPackageSourceRows": [
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/apply.go",
+        "bytes": 18208,
+        "sha256": "7384c1ae73e0016b01b4e74e430f7092a30b4a07249edb97f873e39c885363f3",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/applyseq.go",
+        "bytes": 3335,
+        "sha256": "b1d59e38b4ea3deafd45b3d20707d07f520edba940d88a42616f4c834726f5fd",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/controller.go",
+        "bytes": 78938,
+        "sha256": "db36be69bbeb90e1aabf3ba54df9367aa35d15d0fa24493aa303a98847037363",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/controller_copy.go",
+        "bytes": 1298,
+        "sha256": "f0bd81ccb6d96728955240b4c08194e2b2ef53ff94986c46adb6dbf75a5372f6",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/doc.go",
+        "bytes": 301,
+        "sha256": "cf9bd2b4b6cb32ba5130e0cbc3adc19a14460339c295e410249cf64df37f289e",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/handler.go",
+        "bytes": 15183,
+        "sha256": "1165b764a56d61df9999a0182385493af56145664bd9b7d45bc020a19e0a675a",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/idderive.go",
+        "bytes": 729,
+        "sha256": "aa077941cdfa8d59d8f2bf46777a953286dff09dae85540ed702dfe445f8727c",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/localguard.go",
+        "bytes": 5481,
+        "sha256": "3a2b10c4c63d673c446d12c9cc6cb478a93fe56e69a785da6775e4a0f404c8b4",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/meta.go",
+        "bytes": 22971,
+        "sha256": "edc5288b18925437cf20ee9b2e7d074451ece4eade012f1becf47c4955bc8d3f",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/objectprecondition.go",
+        "bytes": 1033,
+        "sha256": "c428721ee14eb4fcc6beef49f5717d0b7c57caac833cd8ac90d1145c7544e730",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/op.go",
+        "bytes": 10245,
+        "sha256": "fd12a85594b8698c33123d8638341802b9268d6ef8737ae6fd6cc2b13a1524ed",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/precondition.go",
+        "bytes": 2268,
+        "sha256": "b640a45c318a8002cda3e08eaee8abc4f02cfce908b2f595cb8cb3331beed96d",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/readtracking.go",
+        "bytes": 5842,
+        "sha256": "f673c73aa87f8921732a00c340c931fccb86eab27bbc08b07ea9fec835f3292e",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/reindex.go",
+        "bytes": 10309,
+        "sha256": "008b3b9ae3d032db07acfb60083339a618fe1c825492e2a8f28876120405ec84",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/schemahandler.go",
+        "bytes": 20897,
+        "sha256": "5689947d8b918cf40cb68addd01731f4ee366de4ec3d00c7953bde6cd8863210",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/traces.go",
+        "bytes": 2883,
+        "sha256": "2afcc6fc4e91f73d8a071c01338d8af3d1568c205a72e1abf56e68329bf8a62a",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/validate.go",
+        "bytes": 3146,
+        "sha256": "6748b4acd21249c10c0eef0c208ca46e3c7ad3ab29fd3b58c8d43a77df0ea989",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/version.go",
+        "bytes": 3569,
+        "sha256": "715882bcd7cc836084f8f6d3b965163f392d9d37f1fe8eece68e4b6861e8e92c",
+        "mode": 384,
+        "base3552Identical": true
+      },
+      {
+        "path": ".runtime-artifacts/sdk-source/internal/crdt/versions.go",
+        "bytes": 13130,
+        "sha256": "56005a96fba33c821458e797528704db96f2c5d40fa8cd640b3921162453a033",
+        "mode": 384,
+        "base3552Identical": true
+      }
+    ],
+    "crdtPackageSourceBytes": 219766,
+    "crdtTestsSelected": false,
+    "transitiveGoDependencyClosure": "NOT OBSERVED for this new package. The 19 rows are exact complete mapped non-test Go candidates in internal/crdt, not a claimed compiler-selected full transitive import closure. Root must resolve/admit the actual dependency graph using the exact module context and actual toolchain before build.",
+    "noStubOrReplacementOfCRDT": true
+  },
+  "selection": {
+    "parents": [
+      "TestNativeEnvelopeAndBirthVector",
+      "TestAtomicGuardFailurePublishesNoPartialEffect",
+      "TestConcurrentEditVetoIsDeliveryInvariant",
+      "TestConcurrentStructuralConflictAndDisjointCommute",
+      "TestRejectedBirthCannotBeEdited",
+      "TestInverseRedoKeepsMarkerAndUsesFreshNativeIDs",
+      "TestInversePreservesUnrelatedFieldAndRefusesChangedField",
+      "TestPermanentDeleteConcurrentAndCausalRules",
+      "TestLegacyEpochConflictsNeverMutateProjection",
+      "TestMissingAncestryPendingAndParentRecovery",
+      "TestImmutableCIDAndPeerLocalVersionIndependence",
+      "TestForeignMarkerAndIncompleteMoveRefuse",
+      "TestBoundsAndCheckpointRefuseWithoutTruncation",
+      "TestCanonicalPayloadAndOwnedInverseBytes",
+      "TestCycleAndCausalWriterWitnessRefuse"
+    ],
+    "parentCount": 15,
+    "childCount": 0,
+    "methodsRun": 0,
+    "regexp": "^(TestNativeEnvelopeAndBirthVector|TestAtomicGuardFailurePublishesNoPartialEffect|TestConcurrentEditVetoIsDeliveryInvariant|TestConcurrentStructuralConflictAndDisjointCommute|TestRejectedBirthCannotBeEdited|TestInverseRedoKeepsMarkerAndUsesFreshNativeIDs|TestInversePreservesUnrelatedFieldAndRefusesChangedField|TestPermanentDeleteConcurrentAndCausalRules|TestLegacyEpochConflictsNeverMutateProjection|TestMissingAncestryPendingAndParentRecovery|TestImmutableCIDAndPeerLocalVersionIndependence|TestForeignMarkerAndIncompleteMoveRefuse|TestBoundsAndCheckpointRefuseWithoutTruncation|TestCanonicalPayloadAndOwnedInverseBytes|TestCycleAndCausalWriterWitnessRefuse)$",
+    "oldTestsSelected": 0,
+    "mandatoryNoSkip": true
+  },
+  "nativeCausalWitness": {
+    "currentObject": {
+      "gitBlob": "4c5e92ee7cb9b6eb2ca2dda583605f47aec070c2",
+      "bytes": 51719,
+      "sha256": "b64ed050a02e495da5d2836635217c87a8bca59b33304c93e4a047180017d178"
+    },
+    "priorObject": {
+      "bytes": 50727,
+      "sha256": "eef8857406a3bff8d16f08050e6f1fba42123386ba116113ae8b37db369700df",
+      "wholeBodyContainer": "2a72aacd15c1c2d47320d539404854aee1c930ec"
+    },
+    "chain": [
+      "Native AddContent returns StorageChange.Id and peer-local OrderId. localWriteIf stamps ChangeId/VersionId and calls applyDecodedLocked.",
+      "replayLocked convert copies decrypted payload to replayItem; collect separately copies Id/OrderId/AddSeq/Timestamp. replayItem still has no PrevIds member.",
+      "After codec.Decode and native envelope fill, replayLocked calls stampObjectMetaFromTree(&decoded, tree) BEFORE its schema gate and applyDecodedLocked.",
+      "stampObjectMetaFromTree uses tree.GetChange(ch.ChangeId); when ch.PrevIds is nil and the exact native lookup succeeds, it assigns tc.PreviousIds. applyDecodedLocked also calls stampObjectMeta on local writes.",
+      "Existing tree.GetChange errors/nil trees/root are tolerated by the original code. This candidate returns Pending for missing/nil/empty ancestry; it never treats missing ancestry as a root or uses local delivery counters."
+    ],
+    "typeRead": {
+      "observer": {
+        "gitBlob": "085bc34fb302c4a7c332b305bbfb48e531d94ba8",
+        "bytes": 3830,
+        "sha256": "fb5792440ad90b632f596826b452dd24041054599b1ec0fa6adb9f422e354dce"
+      },
+      "actualRaw": {
+        "gitBlob": "3b5703d1365e85255dcacb57e582f8ec9a5763bf",
+        "bytes": 5519,
+        "sha256": "79e61b22513a2a478034d3a5c7a4003811126d08955ed68c5f5a6b068049e3d5"
+      }
+    },
+    "stableIdentities": "Only native ChangeId and verified PrevIds decide replicated order and stable writer preconditions. Native VersionId is accepted as a required local envelope witness but never compared across changes. version.go explicitly documents it as peer-local.",
+    "nativeBirths": "Decode invokes actual crdt.ResolveRecordIds on the complete native record vector. Event record is index0; births are indexes1..N. Native ID collisions refuse. Ordinary permanent-delete semantics are unchanged."
+  },
+  "algorithm": {
+    "ordering": "Finite complete-window Kahn topological order, exact native CID lexical tie among ready events; never arrival/AddSeq/ApplySeq/peer-local VersionId.",
+    "atomicity": "Every proposed compound group validates all guards, exact inverse obligations and every effect against a private candidate. A late effect error discards the entire candidate and emits no inverse receipt.",
+    "concurrentOrdinary": "A syntactically valid concurrent v1 edit touching any structural read witness conservatively vetoes the entire structural group regardless of delivery/CID position; even an edit intent that later conflicts can veto. This conservative policy is explicit, not hidden winner selection.",
+    "structuralOverlap": "Canonical earlier applicable group changes stable writer witnesses; later overlapping stale groups conflict wholly. Disjoint groups commute.",
+    "legacy": "Unsupported legacy edits before learning or after activation remain raw-history conflicts and do not alter this projection. Native OpDelete remains absorbing. A declared epoch string without actual causal ancestry is insufficient.",
+    "permanentDelete": "Concurrent deletion vetoes any group requiring the physical record/origin; causally later deletion applies later and preserves earlier unrelated effects. Consumed originals remain in history. Inverse births preserve logical origin and cannot bypass a permanent deletion of that origin.",
+    "lineage": "Exact existing Swift-v1 ASCII marker spelling (base64url UTF8 Space/object + lowercase UUID), fixed marker identity and exact old binding are checked. Ordered current physical target vectors may change explicitly. Undo/Redo creates fresh native IDs and retains original unknown field bytes; it never sets a tombstone back to live. At most one physical row per OriginID may be active in a checkpoint or after any complete group's consumptions and restore births.",
+    "inverse": "Only an applied current-window receipt can generate Undo/Redo, and each target receipt can have at most one applied inverse successor. The new payload must equal the entire expected inverse. Exact duplicate native CID delivery is idempotent; a distinct inverse CID targeting the same receipt conflicts. Continue Undo/Redo through each new current receipt, not by reusing an earlier target after later retirement. Stable field writer guards prevent restoring over newer fields; unrelated unguarded fields are not rolled back.",
+    "projection": "Always Provisional=true. Missing ancestry/parents are typed pending. Conflicts are explicit. A local append or component result never certifies final global conflict acceptance or exact current native editor state.",
+    "bounds": "Default <=256 events,32 parents/event,2048 retained rows,128 fields/row,1024 bindings,32 targets,256KiB group JSON,64KiB value,8MiB charged inputs and 8MiB additional retained receipts. Limits can only be reduced. This first reference fold replays a bounded window; checkpoint verification/incremental production integration is NOT implemented."
+  },
+  "requiredFutureIntegration": [
+    "Authenticate the complete immutable native DAG envelope and ACL/current-writer condition using existing native guards; checkpoint data is not an authority token.",
+    "Bind the initial activation/checkpoint and covered prefix to exact original editor projection and signed native ancestry. No caller-created boolean grant is accepted.",
+    "Validate actual editor topology, text/mark schemas, Unicode/grapheme/UTF16 operations, original unknown/read-only field restrictions, and real marker-fragment correspondence before any new native event can be prepared.",
+    "Register a strict operation/capability version and deny unsupported write/projection certification through actual native routes; old generic raw history remains authorized under existing ACL.",
+    "Retain exact prepared bytes/CID across uncertain replies; persist event/projection/lineage/status atomically under existing native tree/current-writer and any-store transaction seams.",
+    "Implement bounded verified checkpoint/dirty dependency integration and replay equivalence before keystroke activation."
+  ],
+  "unchanged": {
+    "native64Maps": true,
+    "ordinaryCRDTAPIs": true,
+    "ordinaryTombstones": true,
+    "existingTests": true,
+    "nativeCapabilityActivationDisabled": true,
+    "oracleSourceInstall": false,
+    "compilerNativeTestsRun": false
+  },
+  "sourceCorrection": {
+    "previousContract": {
+      "gitBlob": "15f073ebe3ec8199bcece1931e11fc8710926cce",
+      "bytes": 16239,
+      "sha256": "36f62c2f71b7f6b7cd1b109a20828d436893aa8c0868c1de9af29cca72f9a363"
+    },
+    "proof": {
+      "gitBlob": "e1baade8f6b65619a605a6b36bb1212da2b694ea",
+      "bytes": 20443,
+      "sha256": "7772bc15bd0e6659fc05d4bcb2927783063a5a38f96d97b656c0171064ca493d"
+    },
+    "changedDeclarations": [
+      "checkpoint",
+      "applyGroup",
+      "TestInverseRedoKeepsMarkerAndUsesFreshNativeIDs"
+    ],
+    "sourceOnly": true,
+    "oldTuplePreserved": true,
+    "selectionUnchanged": true,
+    "dependencyRowsUnchanged": true
+  }
+}

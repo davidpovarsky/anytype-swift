@@ -1,0 +1,36 @@
+{
+  "schema": "pinkha-editor-group-journal-fixture-correction-v1",
+  "before": {
+    "gitBlob": "db8b0ed673ada8b283c148fe39f24f9480a4435d",
+    "bytes": 26457,
+    "sha256": "aca743388774c52aa8d8af79701525ffd727a4b800df79e303116bf049e012b4"
+  },
+  "after": {
+    "gitBlob": "5829c3c7c37cf7fed71473ca519c15092b0427a7",
+    "bytes": 26936,
+    "sha256": "07ecb20d8c95974bb32b4091377a32ab12a7cc76266c5507350ff1acc5e6fb15"
+  },
+  "edits": [
+    {
+      "before": "\tt.Run(\"ended-read\", func(t *testing.T) {\n\t\ttx, err := f.db.ReadTx(ctx)\n\t\tif err != nil { t.Fatal(err) }\n\t\tdefer func() { if err := tx.Commit(); err != nil { t.Error(err) } }()\n\t\theld := tx.Context()\n\t\tif err := tx.Commit(); err != nil { t.Fatal(err) }\n\t\tcheckRefusal(t, held, ErrStructuralEditorGroupTransaction)\n\t})",
+      "after": "\tt.Run(\"ended-read\", func(t *testing.T) {\n\t\ttx, err := f.db.ReadTx(ctx)\n\t\tif err != nil { t.Fatal(err) }\n\t\tclosed := false\n\t\tdefer func() {\n\t\t\tif !closed { if err := tx.Commit(); err != nil { t.Error(err) } }\n\t\t}()\n\t\theld := tx.Context()\n\t\tif err := tx.Commit(); err != nil { t.Fatal(err) }\n\t\tclosed = true\n\t\tcheckRefusal(t, held, ErrStructuralEditorGroupTransaction)\n\t})",
+      "occurrences": 1
+    },
+    {
+      "before": "\t\t{\"trailing-data\", append(append([]byte(nil), canonical...), []byte(\"{}\")...), ErrStructuralEditorGroupJournal},",
+      "after": "\t\t{\"nested-duplicate-binding\", bytes.Replace(canonical,\n\t\t\t[]byte(fmt.Sprintf(\"\\\"storeId\\\":%q\", first.Binding.StoreID)),\n\t\t\t[]byte(fmt.Sprintf(\"\\\"storeId\\\":%q,\\\"storeId\\\":%q\", first.Binding.StoreID, first.Binding.StoreID)), 1), ErrStructuralEditorGroupJournal},\n\t\t{\"nested-unknown-binding\", bytes.Replace(canonical, []byte(\"\\\"operationId\\\":\"), []byte(\"\\\"extra\\\":true,\\\"operationId\\\":\"), 1), ErrStructuralEditorGroupJournal},\n\t\t{\"trailing-data\", append(append([]byte(nil), canonical...), []byte(\"{}\")...), ErrStructuralEditorGroupJournal},",
+      "occurrences": 1
+    }
+  ],
+  "fullForwardInverseExact": true,
+  "changes": [
+    "Avoid a second Commit call on the ended read-transaction fixture while retaining cleanup on the first failure.",
+    "Add two reachable nested binding canonical-body refusals; duplicate has the identical value and unknown field leaves all interpreted values valid."
+  ],
+  "productionUnchanged": {
+    "gitBlob": "7d66abc23eb44fb272287bce9222b47a916ac2b9",
+    "bytes": 12383,
+    "sha256": "82bb2a1ef60e2f6789838ee8ca180528728072180c8a039b25fa5ba453b2c2e6"
+  },
+  "execution": "NOT_PARSED_NOT_COMPILED_NOT_RUN"
+}

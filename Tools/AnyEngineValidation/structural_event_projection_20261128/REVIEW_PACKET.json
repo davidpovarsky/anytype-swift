@@ -1,0 +1,85 @@
+{
+  "schema": "pinkha-e-structural-prototype-review-packet-v1",
+  "status": "PURE_PROTOTYPE_REVIEW_READY_NATIVE_CAPABILITY_UNSUPPORTED",
+  "repository": "davidpovarsky/anytype-swift",
+  "artifacts": {
+    "protocol-supplement.md": {
+      "gitBlob": "63788f90ac2a74d84a85023c8fea269f91e63ed1",
+      "bytes": 17377,
+      "sha256": "58ff4b21d966266855511b10a8312fdc2ec6a60f0c568be0ba1fb73e036eb656"
+    },
+    "legacy-source-closure.json": {
+      "gitBlob": "7a801a56422767017584ad4747851b494d956949",
+      "bytes": 14363,
+      "sha256": "64d0424d5ff920e0b7663d089bb11c50dcf2ae42c126de66986a3c4846dd8eb7"
+    },
+    "structural_event_model.js": {
+      "gitBlob": "55a7310cbf42eaa93d8775c1367177ff98fee506",
+      "bytes": 13102,
+      "sha256": "ba1f4893afa84b05293a596bc4c3d687792b80b245dfeb1ac156ec3f7a806f99"
+    },
+    "structural_event_controls.js": {
+      "gitBlob": "cff998a93a51d0006dbaa34c0729e526b7f61f6c",
+      "bytes": 13633,
+      "sha256": "be8f4eb1efd5c1abfe3ddd2f6a4514811dd4aa89161a4d4a64c21568039a167f"
+    },
+    "actual-pure-result.json": {
+      "gitBlob": "72c59cc2b52e2345cff545c1b0917cabe8dcd233",
+      "bytes": 3340,
+      "sha256": "adff639fd120038d95fc9838588490215459e362471ded0263b038ba125e0e23"
+    },
+    "preserved-controls-v1.js": {
+      "gitBlob": "ca39acc5d963c0fd9c6e27e1bae56d85569085b7",
+      "bytes": 13501,
+      "sha256": "de1907606d992fed736339ea316150c9e5c582e927a9a469b07c17172f409bf4"
+    },
+    "preserved-actual-failure.json": {
+      "gitBlob": "f74522f03e8c19710ea16491e8e8ad5e9d15b762",
+      "bytes": 879,
+      "sha256": "b70d772b8cc671791c5fb116f62095fd8b988f7ba36e753e945cd2f26f0a8ad2"
+    },
+    "fixture-correction.json": {
+      "gitBlob": "8622df92e5d9c16d1fabae74ad66c8595852efae",
+      "bytes": 1357,
+      "sha256": "acd646f385e1029176538c92219d48f083b33fa20a85b6fa5dad9aebcfd1f303"
+    },
+    "prior-contract.md": {
+      "gitBlob": "1d5d0eb037d1d116823aef93beb69e7d6d889e30",
+      "bytes": 17853,
+      "sha256": "2ebc62f00408bf7129bd144b84c38d597543104819aeb746a8fa54377a393355"
+    },
+    "prior-native-witness.json": {
+      "gitBlob": "2a72aacd15c1c2d47320d539404854aee1c930ec",
+      "bytes": 409477,
+      "sha256": "863e844f82cd2d5f02396b8f9d69acb6aafe0f64e8ae4f34c5c3029ace2a40c0"
+    },
+    "prior-n-legacy-source-peer.json": {
+      "gitBlob": "71db51704aa3cc4dfaaf2366198e215b7806bbfc",
+      "bytes": 12427,
+      "sha256": "83ba9fd08d6d277ecbc91fd2a478bac62232b47f25e6df86e31eb6684f5991b1"
+    },
+    "prior-c-contract-peer.json": {
+      "gitBlob": "d15a7ae33198c80acbd5d276ee8a9084eb6e6fbc",
+      "bytes": 5779,
+      "sha256": "1cabf5df3d7de229c363418ca63015d7b30130cad7d7f6167ddb2e49dc3d9f37"
+    }
+  },
+  "actualObservation": {
+    "environment": "V8 only",
+    "cases": 20,
+    "assertions": 429,
+    "deliveryOrders": 82,
+    "nativeInvocations": 0,
+    "compilerInvocations": 0,
+    "externalProcesses": 0,
+    "engineSourceMapChanges": 0
+  },
+  "activation": {
+    "supported": false,
+    "reason": "No enforceable actual legacy runtime admission boundary has been identified in the reviewed native seams.",
+    "newNativeImplementation": false,
+    "oldAPIsAndSemanticsUnchanged": true
+  },
+  "reviewInstructions": "Review the exact admitted-input assumptions, deterministic canonical reducer, whole-group rollback, inverse identity/version rules and boundedness limitations. The source closure is a concrete negative compatibility finding, not a complete global impossibility proof. Do not promote abstract V8 observations to native/ACL/storage/Unicode/topology qualification.",
+  "pureReproduction": "The model text evaluates to an object; the controls text evaluates to a function. The prior actual observation evaluated the latter with the former inside V8. Reproduction is optional and creates no native/runtime qualification."
+}

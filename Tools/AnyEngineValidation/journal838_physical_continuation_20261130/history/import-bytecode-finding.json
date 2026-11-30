@@ -1,0 +1,87 @@
+{
+  "schema": "pinkha-root-journal838-installer-bytecode-boundary-finding-v1",
+  "status": "PRE_EXECUTION_SOURCE_FINDING_NO_OBSERVED_PYC_WRITE",
+  "subject": {
+    "blob": "7197b8849014daf564a0825c64a7c84f356e606a",
+    "bytes": 34392,
+    "sha256": "608697c63acc53e6b163b9a20de38200d09b234c4336a2c36f98727bfc9569fa"
+  },
+  "continuation": {
+    "blob": "86fbdd6decd5ad4092bf3f487cc7c06f86ab5d09",
+    "bytes": 70697,
+    "sha256": "09245f6ef764f894b74a5af6fd35a4bbb7ae54fd3c31c145e27b6469cfff2d2b"
+  },
+  "contract": {
+    "blob": "b0777c3bb019dd396474af7101d87aa45024bb57",
+    "bytes": 25526,
+    "sha256": "5710634d96b9ba24570f39b110a0793d12015d163ac488b9bc8700f3af9cbaf7"
+  },
+  "normalPreservedSource": "48325813d9a4c78ae80edc4a07251cda2cd65f26",
+  "finding": {
+    "originalPrefix": "#!/usr/bin/python3\n\"\"\"Install the seventeen exact Journal838 controls; no target execution.\nThe two None literals are closed received-byte binding points, never defaults.\nThe supplied provider script is not a member of the preparation directory.\n\"\"\"\nimport base64\nimport hashlib\nimport json\nimport os\nfrom pathlib import PurePosixPath\nimport re\nimport resource\nimport signal\nimport stat\nimport struct\nimport sys\nimport time\nimport zlib\n\n",
+    "noDontWriteBytecodeAssignment": true,
+    "declaredProvider": "Existing python3 runpy foreground route; original dispatch contract does not require -B.",
+    "issue": "The new installer imports standard Python modules without first suppressing bytecode caching. Its closed17-file preparation model therefore does not itself exclude an imported missing or stale cache being written outside that preparation.",
+    "limits": "No physical installation, cache mutation or inherited flag value has been observed or inferred for this new installer. Python provider startup imports precede the script and are not retrospectively covered by a script-level correction."
+  },
+  "requestedCorrection": "Move import sys to the first import and set sys.dont_write_bytecode=True immediately before all remaining unchanged imports. Remove the later duplicate sys import. Preserve every function, actual input/member/cap/resource gate and provider route; change only the necessary dependent source pins/maps/contracts.",
+  "reviewAlreadyClosed": {
+    "schema": "pinkha-root-journal838-installer-received-assembly-checks-v1",
+    "source": {
+      "gitBlob": "7197b8849014daf564a0825c64a7c84f356e606a",
+      "bytes": 34392,
+      "sha256": "608697c63acc53e6b163b9a20de38200d09b234c4336a2c36f98727bfc9569fa"
+    },
+    "continuation": {
+      "gitBlob": "86fbdd6decd5ad4092bf3f487cc7c06f86ab5d09",
+      "bytes": 70697,
+      "sha256": "09245f6ef764f894b74a5af6fd35a4bbb7ae54fd3c31c145e27b6469cfff2d2b"
+    },
+    "packet": {
+      "gitBlob": "d60a55cf2b0c12e4d5b35ca1627f0a874778ea37",
+      "bytes": 774718,
+      "sha256": "daa2dc60d3eebb4f2dab7aace87df53c0ecff819386d849c8f13b4f7464f39b2"
+    },
+    "coverage": [
+      {
+        "subject": "installer",
+        "bytes": 34392,
+        "spans": 34,
+        "definitions": 32,
+        "complete": true
+      },
+      {
+        "subject": "continuation",
+        "bytes": 70697,
+        "spans": 31,
+        "definitions": 30,
+        "complete": true
+      }
+    ],
+    "unchangedCustodyDonors": 9,
+    "unchangedPureHelpers": 8,
+    "staticStreams": 13,
+    "staticRawBytes": 2812546,
+    "staticGzipBytes": 578033,
+    "staticAllocation4096": 2842624,
+    "maximumAllocationWithDynamicsAndReserves": 3235840,
+    "sgidWholeForwardInverseSubjects": 2,
+    "staticBoundSource": {
+      "gitBlob": "dbcc841054dba68b989bb71b9c5e4fa7017aa8d0",
+      "bytes": 809109,
+      "sha256": "dc14f9b9d19caef5bff6c7463fc6f64377040ff1ab4984b05a836858c0554a45"
+    },
+    "remainingLiteralIncrement": 239467,
+    "dynamicBinding": false,
+    "pythonParseExecution": false,
+    "hostActions": 0
+  },
+  "requiredNext": "Exact prefix/pin inverse, complete current map, immutable ordinary correction carrier and source-level peer addendum; no broad suite replay or physical admission credit.",
+  "scope": {
+    "hostCalls": 0,
+    "PythonExecution": 0,
+    "realDescriptors": 0,
+    "acceptedSuitesReplayed": 0,
+    "engineRuntimeCredit": false
+  }
+}

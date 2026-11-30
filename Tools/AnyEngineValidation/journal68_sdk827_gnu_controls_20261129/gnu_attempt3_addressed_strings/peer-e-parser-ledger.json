@@ -1,0 +1,180 @@
+{
+  "schema": "pinkha.w1.gnu-attempt3.addressed-string-and-unadmitted-ledger-peer.v1",
+  "status": "SOURCE_CLEAR_IN_NARROW_CORRECTION_SCOPE",
+  "scope": "The new dynamic-string addressing parser, failed-admission metadata ownership, and explicit success guards. Root retains full supervisor/parent lifecycle and entry/installer review.",
+  "reviewed": [
+    {
+      "role": "preserved core predecessor",
+      "gitBlob": "3bc111154f7dd679409d54c0b8c74684df1e6ac8",
+      "bytes": 35452,
+      "sha256": "e2adad447dd2dd2f0ed65a0e5e191e02af6a9c9ac3703f487e396659f899b7d3",
+      "wholeReadBack": true
+    },
+    {
+      "role": "current core",
+      "gitBlob": "11cc37d78b152405679679292c117179e6e84b36",
+      "bytes": 38954,
+      "sha256": "a488d010edc4a3c17abb0a9ea0b94deb8401f5617bc3413304d1f9355305c70a",
+      "wholeReadBack": true
+    },
+    {
+      "role": "ten-rule core inverse",
+      "gitBlob": "9f11066762f849d812638fcb4f6b115286cfe82d",
+      "bytes": 14863,
+      "sha256": "f0eccae05a16b4b63b79677967af4bc3d5a949906b3a6f52662d7070bcfb550c",
+      "wholeReadBack": true
+    },
+    {
+      "role": "current supervisor; empty-unadmitted success guard only",
+      "gitBlob": "fac21fafad2f2b6c27896bfb36d379563e3bbf49",
+      "bytes": 83570,
+      "sha256": "b87800b4eed34025e05ddc74bf6ee86396052e0ddc1f3cb7c1e1307d7e76145c",
+      "wholeReadBack": true
+    },
+    {
+      "role": "current parent; v2/empty-unadmitted gate only",
+      "gitBlob": "1dde006ed985e8527ac42e1b6d2edec2f6f823ca",
+      "bytes": 53465,
+      "sha256": "e801b954bcd9a5d2838163717d573782e3a4cf50608a684ecfa02212aad655b9",
+      "wholeReadBack": true
+    },
+    {
+      "role": "current correction contract",
+      "gitBlob": "a68409e0eaf097c133ff1923a62584ee089a2539",
+      "bytes": 8371,
+      "sha256": "2a8696517ed12ad37205b8ea6c1a5225babc669204fa0dd1b3ab68daed1dde3a",
+      "wholeReadBack": true
+    },
+    {
+      "role": "Root header-only diagnostic qualification",
+      "gitBlob": "c8167bc5ee86ceef8d3c2f78b19191e0a5d9941e",
+      "bytes": 3065,
+      "sha256": "ec8289df238b287e007d7d50d98741b43fe2bd445f9378e94040041d4a21f750",
+      "wholeReadBack": true
+    },
+    {
+      "role": "original failed attempt2 partial",
+      "gitBlob": "79c825bf6e1650b3d3d82e808f7b6331e06c3717",
+      "bytes": 48941,
+      "sha256": "ed77b816aea6e97720147f3f1b5c0f667782d54395a019ee03fbee0a66946012",
+      "wholeReadBack": true
+    },
+    {
+      "role": "preserved secondary ledger finding",
+      "gitBlob": "d93dc4d668a81001f6c608d2784c39704ed9af7e",
+      "bytes": 4873,
+      "sha256": "4381ac191607be8e238b698c7e1764d4e3bb8fd48ccb07345736df011103fb5c",
+      "wholeReadBack": true
+    }
+  ],
+  "inverse": {
+    "rules": [
+      {
+        "rule": 1,
+        "occurrences": 1
+      },
+      {
+        "rule": 2,
+        "occurrences": 1
+      },
+      {
+        "rule": 3,
+        "occurrences": 1
+      },
+      {
+        "rule": 4,
+        "occurrences": 1
+      },
+      {
+        "rule": 5,
+        "occurrences": 1
+      },
+      {
+        "rule": 6,
+        "occurrences": 1
+      },
+      {
+        "rule": 7,
+        "occurrences": 1
+      },
+      {
+        "rule": 8,
+        "occurrences": 1
+      },
+      {
+        "rule": 9,
+        "occurrences": 1
+      },
+      {
+        "rule": 10,
+        "occurrences": 1
+      }
+    ],
+    "forwardWholeExact": true,
+    "reverseWholeExact": true
+  },
+  "sourceConclusions": [
+    {
+      "topic": "Measured primary refusal retained",
+      "detail": "The exact Root diagnostic reports a unique positive DT_STRSZ of 1,293,706 in a complete unambiguous file-backed extent. That exceeds the predecessor's 1,048,576 declared-table-size predicate. This diagnostic observed 1,200 header/dynamic bytes only; it did not admit cc1 payload or replacement parser behavior."
+    },
+    {
+      "topic": "Addressed-string extent",
+      "detail": "The successor still requires unique DT_STRTAB and DT_STRSZ selectors when a dynamic string is needed, a positive declared table bounded by the whole file, and exactly one PT_LOAD file extent containing the complete table. Program segments remain bounded by the actual whole file. Unreferenced table bytes are opaque."
+    },
+    {
+      "topic": "Prospective byte bounds",
+      "detail": "Each referenced offset is an in-range nonnegative integer. The requested range is min(4,097, remaining table bytes), reserved against the unchanged 1 MiB aggregate string-read allowance before pread. The inherited pread_exact also reserves each syscall against the unchanged 234,881,024-byte total and checks the full file range. Returned bytes remain charged afterward."
+    },
+    {
+      "topic": "Finite total and string grammar",
+      "detail": "At most 128 DT_NEEDED strings plus soname/rpath/runpath produce 131 addressed reads, hence at most 536,707 string-range bytes. Each must contain a NUL in its admitted range and decode as strict UTF-8. The original table-size restriction is replaced by complete extent validation plus this bounded addressed-read policy; it is not described as an unchanged predicate or an earlier pass."
+    },
+    {
+      "topic": "Observed but unadmitted metadata",
+      "detail": "resolve_open records a regular leaf's full11 in the separate bounded unadmitted_leaves map before publishing its alias. Existing admitted leaves must still match their admitted full11. Metadata observation alone grants neither whole-byte nor executable admission."
+    },
+    {
+      "topic": "Completed admission",
+      "detail": "New admission still requires the complete byte hash, ELF/role/expected-pin checks, final descriptor identity and named-path join. Its unadmitted row is removed after file/role installation. open_executable is byte-identical to the predecessor and requires the file to be in self.files with exact recorded hash/identity/ELF and an executable role; the separate metadata map cannot authorize it."
+    },
+    {
+      "topic": "Final audit owns every alias",
+      "detail": "audit explicitly distinguishes namespaces, admitted files and unadmitted leaves. Every unadmitted leaf is reopened metadata-only and must match its retained full11; each alias must resolve to an explicit owner. All original namespace/link checks remain and the final count check includes unadmitted leaves. The actual cc1 failed-admission state is therefore a defined metadata audit state rather than an absent dictionary key."
+    },
+    {
+      "topic": "Failed evidence remains failed",
+      "detail": "summary declares the v2 schema and labels every unadmitted leaf with wholeByteAdmission=false and executableAdmission=false. It may retain a prior failure without fabricating a successful file record. Existing error and original-job requirements are not relaxed."
+    },
+    {
+      "topic": "Two independent success gates",
+      "detail": "The supervisor requires no unadmitted leaves after the fixed action sequence. The parent requires the exact v2 ledger and an empty unadmittedLeaves list before qualifying its observed input ledger. A failed leaf cannot be converted into aggregate success by final metadata stability."
+    }
+  ],
+  "unchangedChecks": {
+    "numericLIMITSBody": true,
+    "allReadReserveFunction": true,
+    "categoryReserveFunction": true,
+    "openExecutableFunction": true,
+    "sourceCount": 23,
+    "sourceBytes": 44029
+  },
+  "actualFailurePreservation": {
+    "originalAttempt2Pass": false,
+    "originalDynamicStringRefusalRetained": true,
+    "secondaryKeyErrorFindingRetained": true,
+    "sourceCorrectionDoesNotRetroactivelyQualifyOriginal": true
+  },
+  "limits": {
+    "newGNUJobObservedByPeer": false,
+    "newStringBytesReadByPeer": false,
+    "PythonParserOrImportOrExecution": false,
+    "hostCalls": false,
+    "sourceEdits": false,
+    "broaderCgoOrNative56Admission": false,
+    "fullSupervisorLifecycleReview": false,
+    "entryInstallerReview": false
+  },
+  "downstream": "The old journal prerequisite reader remains a separate frozen scope. It must explicitly bind the later successful attempt, current source pins and v2 ledger before consuming any future GNU result; this peer supplies no implicit runtime rebind.",
+  "concreteNewFindings": []
+}

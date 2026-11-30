@@ -1,0 +1,120 @@
+{
+  "schema": "pinkha-e-gnu-attempt2-explicit-libexec-role-mount-peer-v1",
+  "status": "SOURCE_CLEAR_FINITE_PATH_ROLE_MOUNT_DELTA_NOT_EXECUTED",
+  "reviewer": "E /root/cutover",
+  "current": {
+    "core": {
+      "gitBlob": "3bc111154f7dd679409d54c0b8c74684df1e6ac8",
+      "bytes": 35452,
+      "sha256": "e2adad447dd2dd2f0ed65a0e5e191e02af6a9c9ac3703f487e396659f899b7d3"
+    },
+    "supervisor": {
+      "gitBlob": "849f29cfa45f14956f41d554b7ac42db30f8244e",
+      "bytes": 83443,
+      "sha256": "95da122958950ddc0b297ae40f5adbdbf0a27a7cf2a142eaa73d291fcbd580d4"
+    },
+    "parent": {
+      "gitBlob": "4d95bed35623d29fc4e2c9180c5c483db896483c",
+      "bytes": 53416,
+      "sha256": "b925608b8c7d20a66fa6e88c5ac606112ea9e62752ec736069671e486cb2b23a"
+    }
+  },
+  "preserved": {
+    "core": {
+      "gitBlob": "5abcdf7471f3e4730ff3655c40985f7a0a05e61e",
+      "bytes": 34772,
+      "sha256": "14825ad338802500a19c477b387f3fa3886e62a5565912e60c51a38e5b2f857e"
+    },
+    "supervisor": {
+      "gitBlob": "611b360ee1aff0a029b11423315c9973d9dd55fa",
+      "bytes": 83387,
+      "sha256": "c471e28840abfe3f32c11eaa628a545cf4f37ed6dc8a6dfb258ff80d4a4d1450"
+    },
+    "parent": {
+      "gitBlob": "d3a1ef5e79a7569b2791044e642504b87e09a145",
+      "bytes": 53364,
+      "sha256": "96bc0d3ade06b5597012fd9f3f7804870c69e77a36ff5dde8792d5869a6f82f9"
+    }
+  },
+  "completeProof": {
+    "gitBlob": "838bd920d288642934cbbb39edec22c072fc4232",
+    "bytes": 881633,
+    "sha256": "8cadfce01931faa88a01c45fc58953c78635697e0d89c360c06daecb11ae4967"
+  },
+  "actualFailure": {
+    "originalJob": {
+      "gitBlob": "1319bc4235435aa59749ac8d49790b1747ce553e",
+      "bytes": 3435,
+      "sha256": "85d17e207672484a0b4e249e6ccd599930c3985902fbba8e95959befc1f3c2ff"
+    },
+    "partialObservation": {
+      "gitBlob": "1c1664075665cc51a82b5767dc3d62c02b15c91a",
+      "bytes": 47216,
+      "sha256": "b6cd99b640aeab89b751b541c518c8f349ae8a2bf1752c92dee53040971d5cdf"
+    },
+    "status": "PRESERVED_FAILED_JOB_NOT_GNU_ACCEPTANCE",
+    "completedActions": 4,
+    "fourthLabel": "program-cc1",
+    "fourthArgv": [
+      "/usr/bin/aarch64-linux-gnu-gcc-13",
+      "-print-prog-name=cc1"
+    ],
+    "fourthExitCode": 0,
+    "reportedProgram": "/usr/libexec/gcc/aarch64-linux-gnu/13/cc1\n",
+    "exactOriginalOutputBytes": 42,
+    "exactOriginalOutputSHA256": "64100c02e42bb883018a5b1899a6a041a9148e9eaa2272b266f59442fb76e81f",
+    "originalError": {
+      "message": "GNU finite inputs: only a fixed or explicitly reported public path",
+      "stage": "fixed-GNU-actions",
+      "type": "RuntimeError"
+    }
+  },
+  "independentInverseChecks": [
+    {
+      "role": "core",
+      "rules": 4,
+      "wholeForwardExact": true,
+      "wholeInverseExact": true
+    },
+    {
+      "role": "supervisor",
+      "rules": 5,
+      "wholeForwardExact": true,
+      "wholeInverseExact": true
+    },
+    {
+      "role": "parent",
+      "rules": 6,
+      "wholeForwardExact": true,
+      "wholeInverseExact": true
+    }
+  ],
+  "findings": [],
+  "reviewed": [
+    "All three current and predecessor bodies were whole hash/Git joined. Each of the 4 core, 5 supervisor and 6 parent literal rules has one occurrence, reconstructs the current complete body forward and restores its complete predecessor in reverse.",
+    "The actual partial observation retains a successful fourth -print-prog-name=cc1 action with the exact 42-byte /usr/libexec/gcc/aarch64-linux-gnu/13/cc1 LF output. Its later path-policy refusal and failed original job remain failures. No unknown old source bytes or new runtime success are inferred.",
+    "system_path adds exactly the fixed target/version directory and four named cc1/as/collect2/ld leaves. It does not admit a general /usr/libexec subtree, arbitrary children, new driver role, header role or library role there.",
+    "admit checks a requested path beneath that fixed directory against the matching already-declared role before resolving/opening it. _reserve_role separately checks the final resolved physical path before any new whole payload read or ELF metadata upgrade, including aliases into the new namespace. Existing category and global requested-byte reservations remain unchanged.",
+    "resolve_named_program remains unchanged: only four fixed declared roles are accepted and each resolved path comes from an actual one-line driver result. The new source does not assert that the other three leaves exist at this directory or that those actions already completed.",
+    "readonly_mounts adds only the exact target/version directory. Existing physical resolution, bounded namespace set, no hidden nested mount condition, same-source private bind, ro/nosuid/nodev/noatime flags, fresh mounted descriptor, ST_RDONLY, mountinfo and metadata joins remain exact. The new program directory receives executable mount permission by the existing explicit program namespace rule.",
+    "The parent adds only the new exact root's ancestors to its metadata revalidation grammar and updates the immutable current core/supervisor/loader and fresh attempt2 paths. Other metadata/source qualification, child ownership, action selection, pipe/deadline and finalization functions remain unchanged under the whole inverse.",
+    "The two preserved pre-freeze source corrections in the proof remain documentary predecessors: replacing an out-of-scope core reference with the fixed mount literal and correcting installer payload arithmetic. No aggregate installer/entry review is claimed by E."
+  ],
+  "preservedLimits": {
+    "categoryAndTotalReadCapsUnchanged": true,
+    "original23SourcePinsUnchanged": true,
+    "original48FixedActionsAndMaximum5LoaderActionsUnchanged": true,
+    "readonlyNoatimeAndCurrentFull11Unchanged": true,
+    "networkCapabilitySeccompAndFDPolicyUnchanged": true,
+    "originalAttempt1Preserved": true,
+    "sourceOnlyNoHostParseImportOrExecution": true,
+    "rootOwnsEntryInstallerAndDispatch": true
+  },
+  "scopeLimitations": [
+    "This peer is complementary to the prior input/parser and supervisor lifecycle peers. It does not duplicate Root's current entry/installer aggregate review.",
+    "No new public program byte identity is admitted merely by a path string or the previous driver's output. The successor must perform its unchanged current physical/hash/ELF/mode checks.",
+    "The new supervisor, parent and controls have not been parsed, imported or executed by E. Successful original GNU metadata evidence remains absent at this peer's freeze.",
+    "GNU metadata is not C compilation, Go compilation, journal68 behavior, native56 behavior or native activation acceptance.",
+    "The journal prerequisite reader must explicitly advance its fixed source/path pins before using a future successful attempt2; unchanged 7df555 continues to name the preserved attempt1."
+  ]
+}

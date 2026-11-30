@@ -1,0 +1,163 @@
+{
+  "schema": "pinkha-e-native-structural-one-inverse-successor-source-correction-v1",
+  "status": "SOURCE_ONLY_NOT_PARSED_NOT_COMPILED_NOT_RUN",
+  "repository": "davidpovarsky/anytype-swift",
+  "previousContract": {
+    "gitBlob": "15f073ebe3ec8199bcece1931e11fc8710926cce",
+    "bytes": 16239,
+    "sha256": "36f62c2f71b7f6b7cd1b109a20828d436893aa8c0868c1de9af29cca72f9a363"
+  },
+  "current": {
+    "reduce": {
+      "gitBlob": "19b21519d203754df4bf202485db6f7f3fb39819",
+      "bytes": 22640,
+      "sha256": "57d0d3c94aa95941f2bb7db53e04f5b85f408f4813c6a1e4c10b6db468302851",
+      "path": ".runtime-artifacts/sdk-source/internal/structural/reduce.go"
+    },
+    "tests": {
+      "gitBlob": "caaeea5ee787784f2e885dbdc00d95ef559a6537",
+      "bytes": 26656,
+      "sha256": "1808e2d077f044a9d198564306c4ae4bf4790f2afaf85eee1f7379642d8561a0",
+      "path": ".runtime-artifacts/sdk-source/internal/structural/reduce_test.go"
+    }
+  },
+  "preserved": {
+    "reduce": {
+      "gitBlob": "fe684251791127385b7b18811af8e35850a1c45a",
+      "bytes": 21789,
+      "sha256": "8ccc39befcf114de3ca988650c632362ed493d59229c7ce16e224942f9febfbe",
+      "path": ".runtime-artifacts/sdk-source/internal/structural/reduce.go"
+    },
+    "tests": {
+      "gitBlob": "d6f84a422b9a4a79a117eec1afdc8b1a813ab16d",
+      "bytes": 23254,
+      "sha256": "6daf6eb271530cf200a1f4061a810d718f9830cd37a070885c91a2daf3c7bf17",
+      "path": ".runtime-artifacts/sdk-source/internal/structural/reduce_test.go"
+    },
+    "types": {
+      "gitBlob": "3870b86e2a26699b715f3bc0b4c997ea3b41d700",
+      "bytes": 8796,
+      "sha256": "43fd61f1f36a72cb972281b12c95984a05b9f10b80518ce56c8213dc071d87a5",
+      "path": ".runtime-artifacts/sdk-source/internal/structural/types.go"
+    },
+    "decode": {
+      "gitBlob": "6fc4c20d7c3259b619d70b4a5e03161568598840",
+      "bytes": 10394,
+      "sha256": "dd44e020be71dead2243b882cb9d153329e8db0cf38633f05ba7878fda9fab82",
+      "path": ".runtime-artifacts/sdk-source/internal/structural/decode.go"
+    }
+  },
+  "finding": "Source inspection found that an allowed consume-only group on an unbound row has no surviving field or marker guard in its inverse. The old applyGroup can therefore admit two different Undo CIDs restoring that one logical lineage. Active-lineage uniqueness alone would still allow reuse of the old target after a later group consumes the first restored row. These are source-derived paths, not observed Go executions.",
+  "correction": [
+    "A checkpoint may contain at most one active physical row per OriginID; contradictory checkpoint data is rejected.",
+    "An applied receipt can have at most one applied inverse successor in the current bounded projection. A second native CID targeting that same receipt yields InvalidInverse. Exact re-delivery of the same CID is still deduplicated by the unchanged immutable-envelope comparison before folding.",
+    "Restore-birth admission calculates active origins after this entire group's consumptions and rejects any birth that would duplicate an active origin, including another birth within the group.",
+    "Undo/Redo continue from the new current receipt. Ordinary S -> Undo(S) -> Redo(Undo) -> Undo(Redo) remains possible; the old target does not become eligible again after a later retirement."
+  ],
+  "invariants": {
+    "ordinaryCRDTAndPermanentDeleteUnchanged": true,
+    "physicalSameIDResurrection": false,
+    "scopeAndEpochRulesUnchanged": true,
+    "typesAndDecodeWholeByteEqual": true,
+    "methodSelectionUnchanged": true,
+    "methods": 15,
+    "subtests": 0,
+    "methodsRun": 0,
+    "sourceMapsUnchanged": true,
+    "activationDisabled": true
+  },
+  "sourceComparisons": {
+    "literalEdits": 5,
+    "reduceDeclarations": 15,
+    "testAndHelperDeclarations": 31,
+    "changedReducerDeclarations": [
+      "checkpoint",
+      "applyGroup"
+    ],
+    "changedTestDeclarations": [
+      "TestInverseRedoKeepsMarkerAndUsesFreshNativeIDs"
+    ],
+    "allOtherDeclarationsWholeByteEqual": true,
+    "literalForwardAndInverse": true,
+    "fullUnifiedForwardAndInverse": true
+  },
+  "edits": {
+    "reduce": [
+      {
+        "before": "\tfor _, r := range s.rows {\n\t\torigin, found := s.rows[r.OriginID]\n\t\tif !found || origin.OriginID != origin.ID { return bad() }\n\t}\n",
+        "after": "\tactiveOrigins := map[string]bool{}\n\tfor _, r := range s.rows {\n\t\torigin, found := s.rows[r.OriginID]\n\t\tif !found || origin.OriginID != origin.ID { return bad() }\n\t\tif r.Active {\n\t\t\tif activeOrigins[r.OriginID] { return bad() }\n\t\t\tactiveOrigins[r.OriginID] = true\n\t\t}\n\t}\n"
+      },
+      {
+        "before": "\tif g.Kind == Undo || g.Kind == Redo {\n\t\ttarget, ok := receipts[g.InverseOf]\n\t\tif !ok || !ancestors[g.InverseOf] { return empty, noReceipt, RejectedOrigin }\n\t\tinverse, err := inverseGroup(target, g.Epoch, g.Kind)\n",
+        "after": "\tif g.Kind == Undo || g.Kind == Redo {\n\t\ttarget, ok := receipts[g.InverseOf]\n\t\tif !ok || !ancestors[g.InverseOf] { return empty, noReceipt, RejectedOrigin }\n\t\t// An exact applied receipt has one inverse successor. Reusing the old\n\t\t// target after that successor is consumed must not mint another copy\n\t\t// of its logical lineage. Undo/Redo continue by inverting the new\n\t\t// current receipt, never by replaying an earlier inverse target.\n\t\tfor _, prior := range receipts {\n\t\t\tif prior.group.InverseOf == g.InverseOf {\n\t\t\t\treturn empty, noReceipt, InvalidInverse\n\t\t\t}\n\t\t}\n\t\tinverse, err := inverseGroup(target, g.Epoch, g.Kind)\n"
+      },
+      {
+        "before": "\toriginsDead := deadOrigins(s, dead)\n\tfor i, birth := range g.Births {\n",
+        "after": "\toriginsDead := deadOrigins(s, dead)\n\tactiveOrigins := map[string]bool{}\n\tfor id, row := range s.rows {\n\t\tif row.Active && !consumed[id] { activeOrigins[row.OriginID] = true }\n\t}\n\tfor i, birth := range g.Births {\n"
+      },
+      {
+        "before": "\t\tif dead[id] { return empty, noReceipt, Permanent }\n\t\tif birth.RestoreOf != \"\" {\n\t\t\torigin, exists := s.rows[birth.RestoreOf]\n\t\t\tif !exists || origin.Active { return empty, noReceipt, InvalidInverse }\n\t\t\tif origin.PermanentlyDeleted || originsDead[origin.OriginID] {\n\t\t\t\treturn empty, noReceipt, Permanent\n\t\t\t}\n\t\t}\n\t}\n\tnext := cloneState(s)\n",
+        "after": "\t\tif dead[id] { return empty, noReceipt, Permanent }\n\t\toriginID := id\n\t\tif birth.RestoreOf != \"\" {\n\t\t\torigin, exists := s.rows[birth.RestoreOf]\n\t\t\tif !exists || origin.Active { return empty, noReceipt, InvalidInverse }\n\t\t\tif origin.PermanentlyDeleted || originsDead[origin.OriginID] {\n\t\t\t\treturn empty, noReceipt, Permanent\n\t\t\t}\n\t\t\toriginID = origin.OriginID\n\t\t}\n\t\tif activeOrigins[originID] { return empty, noReceipt, InvalidInverse }\n\t\tactiveOrigins[originID] = true\n\t}\n\tnext := cloneState(s)\n"
+      }
+    ],
+    "tests": [
+      {
+        "before": "\tif u2ids[1] == uids[1] || u2ids[1] == \"b\" ||\n\t\tprojectedRow(t, p2, u2ids[1]).OriginID != \"b\" {\n\t\tt.Fatal(\"repeated inverse did not use a fresh native birth with exact origin\")\n\t}\n}\n",
+        "after": "\tif u2ids[1] == uids[1] || u2ids[1] == \"b\" ||\n\t\tprojectedRow(t, p2, u2ids[1]).OriginID != \"b\" {\n\t\tt.Fatal(\"repeated inverse did not use a fresh native birth with exact origin\")\n\t}\n\t// Unbound consume-only rows do not gain a guard from a marker move or a\n\t// surviving text write. They must still have exactly one inverse successor.\n\tconsume := native(t, b, \"consume-unbound\", []string{b.Activation}, Group{\n\t\tEpoch: b.Activation, Kind: Structural,\n\t\tGuards: []Guard{wholeGuard(baseRow(t, b, \"c\"))}, Consumes: []string{\"c\"},\n\t})\n\tpc := project(t, b, consume)\n\trestore, err := Inverse(pc, consume.ChangeId, Undo)\n\tif err != nil { t.Fatal(err) }\n\tfirst := native(t, b, \"a-first-restore\", []string{consume.ChangeId}, restore)\n\tsecond := native(t, b, \"z-second-restore\", []string{first.ChangeId}, restore)\n\tfirstIDs, err := crdt.ResolveRecordIds(first)\n\tif err != nil || len(firstIDs) != 2 { t.Fatalf(\"restore IDs: %v %v\", firstIDs, err) }\n\tactiveCount := func(p Projection) int {\n\t\tn := 0\n\t\tfor _, row := range p.Rows {\n\t\t\tif row.Active && row.OriginID == \"c\" { n++ }\n\t\t}\n\t\treturn n\n\t}\n\tsequential := project(t, b, second, consume, first)\n\toutcome(t, sequential, first.ChangeId, Applied, \"\")\n\toutcome(t, sequential, second.ChangeId, Conflict, InvalidInverse)\n\tif activeCount(sequential) != 1 { t.Fatal(\"sequential inverse cloned one lineage\") }\n\tconcurrentSecond := native(t, b, \"z-concurrent-restore\", []string{consume.ChangeId}, restore)\n\tconcurrent := project(t, b, consume, first, concurrentSecond)\n\toutcome(t, concurrent, first.ChangeId, Applied, \"\")\n\toutcome(t, concurrent, concurrentSecond.ChangeId, Conflict, InvalidInverse)\n\tif activeCount(concurrent) != 1 { t.Fatal(\"concurrent inverse cloned one lineage\") }\n\tfor _, order := range permutations([]crdt.Change{consume, first, concurrentSecond}) {\n\t\trequireSame(t, concurrent, project(t, b, order...))\n\t}\n\t// Re-delivery of the exact immutable inverse is idempotent, while a\n\t// distinct native CID targeting that same receipt remains a conflict.\n\trequireSame(t, concurrent, project(t, b, consume, first, concurrentSecond, first))\n\t// Retiring the first successor does not make the old inverse target\n\t// current again. Its new retirement receipt is the only eligible target.\n\tretire := native(t, b, \"retire-restored\", []string{first.ChangeId}, Group{\n\t\tEpoch: b.Activation, Kind: Structural,\n\t\tGuards: []Guard{wholeGuard(projectedRow(t, concurrent, firstIDs[1]))},\n\t\tConsumes: []string{firstIDs[1]},\n\t})\n\treplay := native(t, b, \"replay-old-target\", []string{retire.ChangeId}, restore)\n\tretired := project(t, b, replay, retire, consume, first)\n\toutcome(t, retired, retire.ChangeId, Applied, \"\")\n\toutcome(t, retired, replay.ChangeId, Conflict, InvalidInverse)\n\tif activeCount(retired) != 0 { t.Fatal(\"old inverse bypassed later retirement\") }\n\tcurrentInverse, err := Inverse(retired, retire.ChangeId, Undo)\n\tif err != nil { t.Fatal(err) }\n\tcurrent := native(t, b, \"undo-current-retirement\", []string{replay.ChangeId}, currentInverse)\n\tcurrentProjection := project(t, b, current, replay, retire, consume, first)\n\toutcome(t, currentProjection, current.ChangeId, Applied, \"\")\n\tif activeCount(currentProjection) != 1 { t.Fatal(\"current inverse did not preserve one lineage\") }\n\tbadCheckpoint := fixture()\n\tduplicate := cloneRow(baseRow(t, badCheckpoint, \"c\"))\n\tduplicate.ID = \"other-active-physical-c\"\n\tbadCheckpoint.Rows = append(badCheckpoint.Rows, duplicate)\n\tif _, err := Project(badCheckpoint, nil, DefaultLimits()); !errors.Is(err, ErrInvalidCheckpoint) {\n\t\tt.Fatalf(\"ambiguous active checkpoint lineage accepted: %v\", err)\n\t}\n}\n"
+      }
+    ],
+    "fullInverse": true,
+    "selected": [
+      "TestNativeEnvelopeAndBirthVector",
+      "TestAtomicGuardFailurePublishesNoPartialEffect",
+      "TestConcurrentEditVetoIsDeliveryInvariant",
+      "TestConcurrentStructuralConflictAndDisjointCommute",
+      "TestRejectedBirthCannotBeEdited",
+      "TestInverseRedoKeepsMarkerAndUsesFreshNativeIDs",
+      "TestInversePreservesUnrelatedFieldAndRefusesChangedField",
+      "TestPermanentDeleteConcurrentAndCausalRules",
+      "TestLegacyEpochConflictsNeverMutateProjection",
+      "TestMissingAncestryPendingAndParentRecovery",
+      "TestImmutableCIDAndPeerLocalVersionIndependence",
+      "TestForeignMarkerAndIncompleteMoveRefuse",
+      "TestBoundsAndCheckpointRefuseWithoutTruncation",
+      "TestCanonicalPayloadAndOwnedInverseBytes",
+      "TestCycleAndCausalWriterWitnessRefuse"
+    ]
+  },
+  "unifiedPatches": [
+    {
+      "file": ".runtime-artifacts/sdk-source/internal/structural/reduce.go",
+      "raw": "--- a/.runtime-artifacts/sdk-source/internal/structural/reduce.go\n+++ b/.runtime-artifacts/sdk-source/internal/structural/reduce.go\n@@ -184,9 +184,14 @@\n \t\tif size > l.TotalBytes { return state{}, nil, 0, ErrLimit }\n \t\ts.rows[r.ID] = cloneRow(r)\n \t}\n+\tactiveOrigins := map[string]bool{}\n \tfor _, r := range s.rows {\n \t\torigin, found := s.rows[r.OriginID]\n \t\tif !found || origin.OriginID != origin.ID { return bad() }\n+\t\tif r.Active {\n+\t\t\tif activeOrigins[r.OriginID] { return bad() }\n+\t\t\tactiveOrigins[r.OriginID] = true\n+\t\t}\n \t}\n \tfor _, b := range base.Bindings {\n \t\tif !markerBelongs(b.Marker, base.Scope) || !covered[b.Writer] ||\n@@ -305,6 +310,15 @@\n \tif g.Kind == Undo || g.Kind == Redo {\n \t\ttarget, ok := receipts[g.InverseOf]\n \t\tif !ok || !ancestors[g.InverseOf] { return empty, noReceipt, RejectedOrigin }\n+\t\t// An exact applied receipt has one inverse successor. Reusing the old\n+\t\t// target after that successor is consumed must not mint another copy\n+\t\t// of its logical lineage. Undo/Redo continue by inverting the new\n+\t\t// current receipt, never by replaying an earlier inverse target.\n+\t\tfor _, prior := range receipts {\n+\t\t\tif prior.group.InverseOf == g.InverseOf {\n+\t\t\t\treturn empty, noReceipt, InvalidInverse\n+\t\t\t}\n+\t\t}\n \t\tinverse, err := inverseGroup(target, g.Epoch, g.Kind)\n \t\tif err != nil { return empty, noReceipt, InvalidInverse }\n \t\ta, _ := json.Marshal(inverse)\n@@ -372,17 +386,25 @@\n \t}\n \tif len(s.rows)+len(g.Births) > l.Records { return empty, noReceipt, Precondition }\n \toriginsDead := deadOrigins(s, dead)\n+\tactiveOrigins := map[string]bool{}\n+\tfor id, row := range s.rows {\n+\t\tif row.Active && !consumed[id] { activeOrigins[row.OriginID] = true }\n+\t}\n \tfor i, birth := range g.Births {\n \t\tid := e.birthIDs[i]\n \t\tif _, exists := s.rows[id]; exists { return empty, noReceipt, Precondition }\n \t\tif dead[id] { return empty, noReceipt, Permanent }\n+\t\toriginID := id\n \t\tif birth.RestoreOf != \"\" {\n \t\t\torigin, exists := s.rows[birth.RestoreOf]\n \t\t\tif !exists || origin.Active { return empty, noReceipt, InvalidInverse }\n \t\t\tif origin.PermanentlyDeleted || originsDead[origin.OriginID] {\n \t\t\t\treturn empty, noReceipt, Permanent\n \t\t\t}\n+\t\t\toriginID = origin.OriginID\n \t\t}\n+\t\tif activeOrigins[originID] { return empty, noReceipt, InvalidInverse }\n+\t\tactiveOrigins[originID] = true\n \t}\n \tnext := cloneState(s)\n \trec := receipt{id: e.id, group: g, before: map[string]Row{}, after: map[string]Row{},\n",
+      "bytes": 2420,
+      "sha256": "9e14ab3620f932fb393eec7f74231ac48ba58e6f2ec2fab393220f9766b7d998"
+    },
+    {
+      "file": ".runtime-artifacts/sdk-source/internal/structural/reduce_test.go",
+      "raw": "--- a/.runtime-artifacts/sdk-source/internal/structural/reduce_test.go\n+++ b/.runtime-artifacts/sdk-source/internal/structural/reduce_test.go\n@@ -335,6 +335,66 @@\n \t\tprojectedRow(t, p2, u2ids[1]).OriginID != \"b\" {\n \t\tt.Fatal(\"repeated inverse did not use a fresh native birth with exact origin\")\n \t}\n+\t// Unbound consume-only rows do not gain a guard from a marker move or a\n+\t// surviving text write. They must still have exactly one inverse successor.\n+\tconsume := native(t, b, \"consume-unbound\", []string{b.Activation}, Group{\n+\t\tEpoch: b.Activation, Kind: Structural,\n+\t\tGuards: []Guard{wholeGuard(baseRow(t, b, \"c\"))}, Consumes: []string{\"c\"},\n+\t})\n+\tpc := project(t, b, consume)\n+\trestore, err := Inverse(pc, consume.ChangeId, Undo)\n+\tif err != nil { t.Fatal(err) }\n+\tfirst := native(t, b, \"a-first-restore\", []string{consume.ChangeId}, restore)\n+\tsecond := native(t, b, \"z-second-restore\", []string{first.ChangeId}, restore)\n+\tfirstIDs, err := crdt.ResolveRecordIds(first)\n+\tif err != nil || len(firstIDs) != 2 { t.Fatalf(\"restore IDs: %v %v\", firstIDs, err) }\n+\tactiveCount := func(p Projection) int {\n+\t\tn := 0\n+\t\tfor _, row := range p.Rows {\n+\t\t\tif row.Active && row.OriginID == \"c\" { n++ }\n+\t\t}\n+\t\treturn n\n+\t}\n+\tsequential := project(t, b, second, consume, first)\n+\toutcome(t, sequential, first.ChangeId, Applied, \"\")\n+\toutcome(t, sequential, second.ChangeId, Conflict, InvalidInverse)\n+\tif activeCount(sequential) != 1 { t.Fatal(\"sequential inverse cloned one lineage\") }\n+\tconcurrentSecond := native(t, b, \"z-concurrent-restore\", []string{consume.ChangeId}, restore)\n+\tconcurrent := project(t, b, consume, first, concurrentSecond)\n+\toutcome(t, concurrent, first.ChangeId, Applied, \"\")\n+\toutcome(t, concurrent, concurrentSecond.ChangeId, Conflict, InvalidInverse)\n+\tif activeCount(concurrent) != 1 { t.Fatal(\"concurrent inverse cloned one lineage\") }\n+\tfor _, order := range permutations([]crdt.Change{consume, first, concurrentSecond}) {\n+\t\trequireSame(t, concurrent, project(t, b, order...))\n+\t}\n+\t// Re-delivery of the exact immutable inverse is idempotent, while a\n+\t// distinct native CID targeting that same receipt remains a conflict.\n+\trequireSame(t, concurrent, project(t, b, consume, first, concurrentSecond, first))\n+\t// Retiring the first successor does not make the old inverse target\n+\t// current again. Its new retirement receipt is the only eligible target.\n+\tretire := native(t, b, \"retire-restored\", []string{first.ChangeId}, Group{\n+\t\tEpoch: b.Activation, Kind: Structural,\n+\t\tGuards: []Guard{wholeGuard(projectedRow(t, concurrent, firstIDs[1]))},\n+\t\tConsumes: []string{firstIDs[1]},\n+\t})\n+\treplay := native(t, b, \"replay-old-target\", []string{retire.ChangeId}, restore)\n+\tretired := project(t, b, replay, retire, consume, first)\n+\toutcome(t, retired, retire.ChangeId, Applied, \"\")\n+\toutcome(t, retired, replay.ChangeId, Conflict, InvalidInverse)\n+\tif activeCount(retired) != 0 { t.Fatal(\"old inverse bypassed later retirement\") }\n+\tcurrentInverse, err := Inverse(retired, retire.ChangeId, Undo)\n+\tif err != nil { t.Fatal(err) }\n+\tcurrent := native(t, b, \"undo-current-retirement\", []string{replay.ChangeId}, currentInverse)\n+\tcurrentProjection := project(t, b, current, replay, retire, consume, first)\n+\toutcome(t, currentProjection, current.ChangeId, Applied, \"\")\n+\tif activeCount(currentProjection) != 1 { t.Fatal(\"current inverse did not preserve one lineage\") }\n+\tbadCheckpoint := fixture()\n+\tduplicate := cloneRow(baseRow(t, badCheckpoint, \"c\"))\n+\tduplicate.ID = \"other-active-physical-c\"\n+\tbadCheckpoint.Rows = append(badCheckpoint.Rows, duplicate)\n+\tif _, err := Project(badCheckpoint, nil, DefaultLimits()); !errors.Is(err, ErrInvalidCheckpoint) {\n+\t\tt.Fatalf(\"ambiguous active checkpoint lineage accepted: %v\", err)\n+\t}\n }\n \n func TestInversePreservesUnrelatedFieldAndRefusesChangedField(t *testing.T) {\n",
+      "bytes": 3846,
+      "sha256": "eae01a7604dd3ce63f045fbb68658357c622b17518cc612eaaa97336d994bcad"
+    }
+  ],
+  "newAssertionsInExistingParent": [
+    "The unbound consume-only original is actually applied and its inverse payload comes from Inverse of that applied receipt.",
+    "Two causally ordered inverse CIDs produce exactly one active OriginID and an explicit InvalidInverse for the second.",
+    "Two concurrent inverse CIDs are compared over all six complete delivery permutations; deterministic native CID ordering selects one and the other conflicts.",
+    "Re-delivery of the exact same immutable inverse CID preserves the complete comparison projection.",
+    "After a later group consumes the first restored physical record, retrying the old inverse target still conflicts and does not reopen the lineage.",
+    "Inverting the new retirement receipt remains valid and creates exactly one active successor.",
+    "A checkpoint containing two active physical IDs for one OriginID is rejected as ErrInvalidCheckpoint.",
+    "All prior same-marker/fresh-ID/opaque-field and normal chained Undo/Redo assertions remain unchanged."
+  ],
+  "limits": "The applied receipt set is already bounded by the unchanged event/receipt limits. The additional search is over that bounded current-window set. Undo across a checkpoint that no longer retains the target receipt remains unsupported; no durable native receipt authority or integration is claimed.",
+  "execution": {
+    "inMemoryTextComparison": true,
+    "goParser": false,
+    "gofmt": false,
+    "goList": false,
+    "compile": false,
+    "test": false,
+    "native": false,
+    "oracleWrite": false
+  }
+}

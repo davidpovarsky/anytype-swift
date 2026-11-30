@@ -1,0 +1,45 @@
+{
+  "schema": "pinkha-any904-exact-log-received-decoder-one-literal-inverse-v1",
+  "repository": "davidpovarsky/anytype-swift",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "predecessor": {
+    "gitBlob": "0691c5d21685732103e65f2dd904066936e52f99",
+    "bytes": 5141,
+    "sha256": "d15f1bff947b2b86116ba11db49c81bd5a54a905e3aaa82b3c0a0fd8fa09f4c9"
+  },
+  "successor": {
+    "gitBlob": "0eb3cbe8af384a8a61a4f1021c42d3df10decd10",
+    "bytes": 5139,
+    "sha256": "62c54686c697e9a1b8f71bf6898b992e9566df7deed4f9294d0abf3ed04d1477"
+  },
+  "rules": [
+    {
+      "id": "exact-current-envelope-size",
+      "occurrences": 1,
+      "byteOffset": 108,
+      "before": "expectedBytes>4*1024*1024",
+      "after": "expectedBytes!==6635750"
+    }
+  ],
+  "exactForward": true,
+  "exactReverse": true,
+  "unchangedPrefix": {
+    "bytes": 108,
+    "sha256": "451c7a04acdcc1285d26a87e5cf893573e9bfefbfb01dd81dd5df12013f62f9f"
+  },
+  "unchangedSuffix": {
+    "bytes": 5008,
+    "sha256": "081c2321f8ea0ae46852241951f960838d348a4479b664b071a2c9c3e22a3bcd"
+  },
+  "expectedCompressed": {
+    "bytes": 825494,
+    "sha256": "22d1a4ef212129b20eff8fdabe7f000be04371657fd15a0ef30bb451110808bc"
+  },
+  "expectedDecoded": {
+    "bytes": 6635750,
+    "sha256": "a9e77fa08fa6afb8fe8d5d158592fe9efe4f3392290224955af38f6806d2d6c5"
+  },
+  "preserved": "Every byte outside the sole expectedBytes guard is unchanged, including all fixed-header, deflate, output bounds, exact completion, ISIZE and CRC32 logic.",
+  "originalIsUnchanged": true,
+  "noHostOrQueryOrDecoderExecution": true
+}
