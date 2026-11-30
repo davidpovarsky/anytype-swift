@@ -1,0 +1,42 @@
+{
+  "schema": "pinkha-engine-callback-future-receiver-inverse-v1",
+  "status": "INACTIVE_FOLLOWER_NOT_AUTOMATICALLY_SELECTED",
+  "repositoryPath": "Tools/MiniApps/current_mounted_admission.py",
+  "before": {
+    "gitBlob": "8f18b037d1c7899fd56c9b18eae3b6b836b29380",
+    "bytes": 70508,
+    "sha256": "6f9a49f3c6a6201f466db9569c398688487e531ac28728cbdbb3acf66a10396a"
+  },
+  "after": {
+    "gitBlob": "bf7d7aba3169c6d3e77cdbd7fa1baf2c2d314dd6",
+    "bytes": 70508,
+    "sha256": "1b05c891616b9cf2337dd5c1de5885de7fb362d8158261df13c47fdada7d21fd"
+  },
+  "literalSplices": [
+    {
+      "before": "APP_CALLER_SHA = \"b4e08b799dd85e9761c53d1707d51ba434830152cd2ee04f435950b5e868899c\"",
+      "after": "APP_CALLER_SHA = \"37e13ad4e1913d8ee9fa139243a21865eb414cd7ad7cc8d747bc1579ccd8675a\""
+    },
+    {
+      "before": "MEMBERSHIP_SHA = \"7a2501bcebc8ba2e30daacf1bb6a5b780cf6dc4a7c7e272daaf3c9aa1da8b0cb\"",
+      "after": "MEMBERSHIP_SHA = \"ffd88b515e649ae6b35a9749bf33ec182cd9898fed4324934a1b322fe1581d0f\""
+    },
+    {
+      "before": "    require(len(membership[\"native\"]) == 63 and len(membership[\"ui\"]) == 10,\n            \"All original 62+1 native and 10 UI sources required\")",
+      "after": "    require(len(membership[\"native\"]) == 64 and len(membership[\"ui\"]) == 10,\n            \"All original 62+2 native and 10 UI sources required\")"
+    }
+  ],
+  "preserved": {
+    "originalMini8": true,
+    "allHanlinFamilyFixtureAndPhysical1025Checks": true,
+    "realPlatformLockException": true,
+    "all73bbLimits": true,
+    "allAppAndUIProductReceipts": true,
+    "allNativeSDKAndGeneratedSwiftOrigins": true
+  },
+  "requires": [
+    "Root selects the prepared family/App7 layer, not only a hash substitution on central historical a3a9.",
+    "Root binds the actual selected current App source commit/tree and fixture checkout after publication.",
+    "Root must bind real qualified App/UI products and a real current companion; all artifact refs remain null here."
+  ]
+}

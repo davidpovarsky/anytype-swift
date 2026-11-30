@@ -637,7 +637,7 @@ private final class MountedAttachmentHTTPFixture: @unchecked Sendable {
     }
 
     func stop() async throws {
-        try await withCheckedThrowingContinuation { continuation in
+        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, any Error>) in
             queue.async {
                 guard self.stopWaiter == nil, !self.stopping else {
                     continuation.resume(throwing: MountedAttachmentFixtureFailure.invalid("duplicate stop")); return

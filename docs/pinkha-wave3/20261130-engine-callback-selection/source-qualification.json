@@ -1,0 +1,126 @@
+{
+  "schema": "pinkha-engine-callback-source-qualification-v1",
+  "status": "PASS_SOURCE_ONLY_RUNTIME_NOT_RUN",
+  "baseCommit": "415b3a196d1bb3f45e20a1c2dc788d736f6e7dd7",
+  "baseTree": "bcce0cdb5fb483518e2c9a4152a5131a0c530450",
+  "rows": [
+    {
+      "path": "Anytype/Sources/Pinkha/Bootstrap/PinkhaEngineSceneView.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 37602,
+        "sha256": "f3e80202d5509e9529507bda731273186694ab24a2ac3c89d7b8c3489a6b292f",
+        "gitBlob": "1d44782ca9d6d27f1d19f60e6b0b95558f1fa308"
+      },
+      "after": {
+        "bytes": 40808,
+        "sha256": "d0404dace85948e5f51f82a415b699ed544a35f7b47367cc4dc5e5bb06561775",
+        "gitBlob": "31be704106c46c74dce3f50eb532ceb4739c9235"
+      }
+    },
+    {
+      "path": "AnyTypeTests/Pinkha/PinkhaEngineCallbackSelectionTests.swift",
+      "mode": "100644",
+      "before": null,
+      "after": {
+        "bytes": 11700,
+        "sha256": "4d3547b2526a35a30ac7b69fa973ae6d07281cdb6abcce51d8521eb233c688cf",
+        "gitBlob": "bd6c2783954c5c83767c8b8b7347495f30fbe344"
+      }
+    },
+    {
+      "path": "Tools/PinkhaHostedAcceptance/current-source-membership.json",
+      "mode": "100644",
+      "before": {
+        "bytes": 6892,
+        "sha256": "7a2501bcebc8ba2e30daacf1bb6a5b780cf6dc4a7c7e272daaf3c9aa1da8b0cb",
+        "gitBlob": "204d69d453621d123e13617c3b48f0537e856e26"
+      },
+      "after": {
+        "bytes": 7028,
+        "sha256": "ffd88b515e649ae6b35a9749bf33ec182cd9898fed4324934a1b322fe1581d0f",
+        "gitBlob": "6afd7c53b4e00d3f177085b3cea1b5ee0177598b"
+      }
+    },
+    {
+      "path": "Tools/PinkhaHostedAcceptance/build_current.py",
+      "mode": "100644",
+      "before": {
+        "bytes": 82768,
+        "sha256": "b4e08b799dd85e9761c53d1707d51ba434830152cd2ee04f435950b5e868899c",
+        "gitBlob": "3ddb46a8a64a7e639bc8a725bfa66c6cc95131bd"
+      },
+      "after": {
+        "bytes": 82873,
+        "sha256": "37e13ad4e1913d8ee9fa139243a21865eb414cd7ad7cc8d747bc1579ccd8675a",
+        "gitBlob": "a3f081ecfee793922804b7720e3787164f53a37b"
+      }
+    }
+  ],
+  "modifiedPairs": 3,
+  "wholeAdditions": 1,
+  "byteSplices": 17,
+  "authoredSceneSplices": 7,
+  "wholeForwardReverseExact": true,
+  "callerActualASTParses": 2,
+  "swiftCompilation": "NOT_RUN",
+  "newBoundaryMethods": [
+    "oppositeEngineCallbackWaitsForDrain",
+    "sameEngineCallbackDoesNotRepeatTransition",
+    "callbackDuringCallbackTransitionResumesAfterCompletion",
+    "failedTransitionRequiresANewExplicitAction",
+    "cancelledTransitionDoesNotResumePendingSelection",
+    "accountChangeDoesNotTurnEngineSelectionIntoAccountSelection",
+    "coldAndReleasedSceneKeepTheirNavigationBoundary",
+    "manualSelectionSupersedesTheQueuedEngineHint"
+  ],
+  "boundaryExecution": "NOT_RUN",
+  "nativeMiniAppsAcceptance": "NOT_RUN",
+  "existingMini8Selectors": "UNCHANGED; new eight navigation component methods are a separate scope",
+  "nativeMembershipBefore": 63,
+  "nativeMembershipAfter": 64,
+  "uiMembership": 10,
+  "newExactCasePath": "AnyTypeTests/Pinkha/PinkhaEngineCallbackSelectionTests.swift",
+  "newPathAbsentUnderCaseFoldedPrimaryExistingLeaves": true,
+  "synchronizedGroupIsOnlyDiscoveryProof": true,
+  "actualCompilerFileListAndMemberHashStillRequired": true,
+  "sourceRetentionMap": {
+    "bytes": 267028,
+    "sha256": "6a09fac4cc1d58baf8cb5d03382f2579f54abea9a20ac2f347047cb21eed34dc",
+    "gitBlob": "6ecac5c7c4e97eb531668d965c558aea26a25189"
+  },
+  "sourceRetentionMapChanged": false,
+  "moduleTrees": {
+    "Modules/AnytypeCore": "eaec0569367cada62e370d9365c1e18402028ce7",
+    "Modules/AppTarget": "d5aaab9b2e9f4cf07bb5c0003b733ff91ecd0691",
+    "Modules/Assets": "accc85da3789603414800cbb245fcc2c2fb3d2a6",
+    "Modules/AsyncTools": "0a494bb3e3b8f55b06f0a4839ac3d39a27735e17",
+    "Modules/DeepLinks": "2adbab31ee6d1f070b30c92f3325661d82638045",
+    "Modules/DesignKit": "904fd687ea517912f47fda535c7de25414a5f09d",
+    "Modules/LayoutKit": "95415f847cc6f4381e91b22730611fee018ee968",
+    "Modules/Loc": "e9adc2f46434a2510295125f5d034dc7cec3edd8",
+    "Modules/Logger": "34a010bc4bf3c1775fe8f94f782355d794c0e1c0",
+    "Modules/NotificationsCore": "ac0029fe20559cf289045213fe0d37bcc776bd4c",
+    "Modules/PinkhaAnyEngine": "7d957187c2164e751f6a7340db7f0caaa9999093",
+    "Modules/PinkhaAnyHanlin": "65b501f17ab53bda0e89fbe6430fe31588611557",
+    "Modules/PinkhaAnyHost": "66036b3664eb5585b04efc871bdcac9e473511f9",
+    "Modules/PinkhaAnyIntegration": "dc5ad218fa53d4857ee9d6ea6680b8ae283ad0c0",
+    "Modules/PinkhaAnyNative": "2cc340f9b6006fcd580d6c0a9a50b89ecf455c96",
+    "Modules/PinkhaAnyRuntime": "e3677c026b2ecd0f6b962fec7261d116af76c010",
+    "Modules/PinkhaAnyUI": "9b0b5db238aea81886068c97e453fdb446476f68",
+    "Modules/PinkhaEngineHost": "8b9261bad98656e635b2f5e87e30321bde596742",
+    "Modules/PinkhaHeart": "59c0e8876344fbb1de5279825eac4e3f299b38d9",
+    "Modules/PinkhaHeartEngine": "31bb6d1cbc55d85f1f0e6ee01a6ee7e0f4faab22",
+    "Modules/PinkhaHeartNative": "896795558a4d2b67d5238117521a688247638e51",
+    "Modules/PinkhaKit": "9f21a55bf089e0898848dcde2bdc9cdcbaa09eee",
+    "Modules/PinkhaSharing": "35eb0575d7a9657f56458e7aee17dbca88afb6b5",
+    "Modules/PinkhaTorahPresentation": "87aafaf3c98c6a6d3c571c8f0457870f9d2a922b",
+    "Modules/ProtobufMessages": "18537310722a3e7335ff82e4be4c0a44ad1cdf3d",
+    "Modules/SecureService": "435acce4a3773f747e9e3f856dc67974229d8484",
+    "Modules/Services": "a83266a989497cee2fad5121fefa2c0a000693f2",
+    "Modules/SharedContentManager": "fc1cc31d6f714e0e5fd838ef6bdfc199c8186226",
+    "Modules/StoredHashMacro": "0b53de52de3772fc70276cd451ab11414dcd72f1"
+  },
+  "all29ModuleRootsUnchanged": true,
+  "sourceOrProductClaim": "No old App, companion, native response, store migration or 5000-record acceptance is relabeled."
+}

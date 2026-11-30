@@ -1,0 +1,518 @@
+--- before/Anytype/Sources/Pinkha/Bootstrap/PinkhaEngineSceneView.swift
++++ after/Anytype/Sources/Pinkha/Bootstrap/PinkhaEngineSceneView.swift
+@@ -16,6 +16,54 @@
+     var name: String { self == .heart ? "Heart" : "Any" }
+ }
+ 
++
++/// Keeps only the latest requested engine navigation. The original MiniApps
++/// routers retain every authenticated request and still own account matching,
++/// document routing, result application and acknowledgement.
++@MainActor
++final class PinkhaEngineCallbackSelection {
++    struct Selection: Equatable {
++        let engine: PinkhaAppEngine
++        let scene: String
++    }
++
++    private(set) var pending: Selection?
++
++    func retain(_ engine: PinkhaAppEngine, for scene: String) {
++        guard !scene.isEmpty else { return }
++        pending = Selection(engine: engine, scene: scene)
++    }
++
++    func discard() { pending = nil }
++
++    func discard(for scene: String) {
++        if pending?.scene == scene { pending = nil }
++    }
++
++    /// The original transition owns serialization. Take nothing while its
++    /// native drain is busy or the callback's receiving scene is unavailable.
++    func drain(
++        transitionBusy: @MainActor () -> Bool,
++        sceneVisible: @MainActor (String) -> Bool,
++        select: @MainActor (PinkhaAppEngine, String) async -> Void
++    ) async {
++        guard !Task.isCancelled, !transitionBusy(),
++              let selection = pending, sceneVisible(selection.scene) else { return }
++        pending = nil
++        await select(selection.engine, selection.scene)
++    }
++
++    /// Failure/cancellation stops automatic navigation, without removing the
++    /// original callback from either engine's account-scoped result queue.
++    func transitionFinished(succeeded: Bool, cancelled: Bool) -> Bool {
++        guard succeeded, !cancelled else {
++            pending = nil
++            return false
++        }
++        return pending != nil
++    }
++}
++
+ /// There is one native Any controller per process and one presentation lease.
+ /// Existing Heart scenes retain their coordinator, editor state and native account.
+ @MainActor @Observable
+@@ -31,6 +79,7 @@
+     private var restored = false
+     private var visibleScenes = Set<String>()
+     private var heartMiniAppsHold: UUID?
++    @ObservationIgnored private let callbackSelection = PinkhaEngineCallbackSelection()
+ 
+     // One source review owns one actual Full wallet session until native close
+     // succeeds. A failed close retains that ownership for a visible retry.
+@@ -422,15 +471,43 @@
+     func restore(for scene: String) async {
+         visibleScenes.insert(scene)
+         await refreshSourceSelection()
+-        guard !restored else { return }
+-        restored = true
+-        if UserDefaults.standard.string(forKey: Self.preferenceKey) == PinkhaAppEngine.any.rawValue {
+-            await select(.any, for: scene)
+-        }
++        if !restored {
++            restored = true
++            // A cold callback can arrive before this scene is registered.
++            // Its engine intent takes precedence over the saved preference.
++            if callbackSelection.pending?.scene != scene,
++               UserDefaults.standard.string(forKey: Self.preferenceKey) == PinkhaAppEngine.any.rawValue {
++                await select(.any, for: scene, retainingSource: nil)
++            }
++        }
++        await drainCallbackSelection()
+     }
+ 
+     func select(_ selected: PinkhaAppEngine, for scene: String) async {
++        // An explicit user selection supersedes only the queued navigation.
++        // Original MiniApps results remain retained by their existing owners.
++        callbackSelection.discard()
+         await select(selected, for: scene, retainingSource: nil)
++    }
++
++    func selectForOpenURL(_ selected: PinkhaAppEngine, for scene: String) async {
++        callbackSelection.retain(selected, for: scene)
++        await drainCallbackSelection()
++    }
++
++    private func drainCallbackSelection() async {
++        await callbackSelection.drain(
++            transitionBusy: { self.switching },
++            sceneVisible: { self.visibleScenes.contains($0) },
++            select: { selected, scene in
++                await self.select(selected, for: scene, retainingSource: nil)
++            })
++    }
++
++    private func finishEngineTransition(succeeded: Bool) {
++        switching = false
++        guard callbackSelection.transitionFinished(succeeded: succeeded, cancelled: Task.isCancelled) else { return }
++        Task { [weak self] in await self?.drainCallbackSelection() }
+     }
+ 
+     private func select(_ selected: PinkhaAppEngine, for scene: String,
+@@ -438,7 +515,8 @@
+         guard !switching, !scene.isEmpty,
+               selected != engine || (selected == .any && anyWindow != scene) || problem != nil else { return }
+         switching = true
+-        defer { switching = false }
++        var completed = false
++        defer { finishEngineTransition(succeeded: completed) }
+         UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder),
+                                         to: nil, from: nil, for: nil)
+         do {
+@@ -496,6 +574,7 @@
+             }
+             UserDefaults.standard.set(selected.rawValue, forKey: Self.preferenceKey)
+             problem = nil
++            completed = true
+         } catch {
+             // Never reinterpret an incomplete transition as a successful engine switch.
+             // Data and native account credentials stay in their existing private stores.
+@@ -522,6 +601,7 @@
+     }
+ 
+     func releaseWindow(_ scene: String) async {
++        callbackSelection.discard(for: scene)
+         visibleScenes.remove(scene)
+         if importedWindow == scene || anyWindow == scene {
+             await dismissImportedDocuments()
+@@ -532,7 +612,7 @@
+         }
+         guard anyWindow == scene, !switching else { return }
+         switching = true
+-        defer { switching = false }
++        defer { finishEngineTransition(succeeded: problem == nil) }
+         await anyPresentation?.suspendAndWait()
+         if anyWindow == scene { anyWindow = nil }
+     }
+@@ -632,7 +712,7 @@
+             // An Any return is admitted only from its immutable local SDK request.
+             // Other existing links keep the original Heart routing.
+             let target: PinkhaAppEngine = PinkhaEmbeddedAnyMiniAppsReturnRouter.shared.receive(url) ? .any : .heart
+-            Task { await owner.select(target, for: scene) }
++            Task { await owner.selectForOpenURL(target, for: scene) }
+         }
+     }
+ 
+--- before/AnyTypeTests/Pinkha/PinkhaEngineCallbackSelectionTests.swift
++++ after/AnyTypeTests/Pinkha/PinkhaEngineCallbackSelectionTests.swift
+@@ -0,0 +1,306 @@
++#if DEBUG && PINKHA_DUAL_ENGINE_RUNTIME && targetEnvironment(simulator)
++import Foundation
++import PinkhaHanlinCore
++import Testing
++@testable import Anytype
++
++/// Component coverage for the production engine-navigation relay. The driver
++/// parks only the engine transition boundary; it does not create a native
++/// account, apply a MiniApp result or acknowledge a bridge request.
++@Suite("MiniApps callback engine navigation", .serialized)
++@MainActor
++struct PinkhaEngineCallbackSelectionTests {
++    @Test("An opposite-engine callback waits for the existing transition")
++    func oppositeEngineCallbackWaitsForDrain() async throws {
++        let driver = EngineCallbackBoundaryDriver()
++        let gate = EngineCallbackBoundaryGate()
++        try await driver.run {
++            driver.startManualTransition(to: .any, gate: gate)
++            await gate.waitUntilEntered()
++            await driver.receive(.heart)
++            #expect(driver.busy)
++            #expect(driver.relay.pending?.engine == .heart)
++            #expect(driver.transitions == [.any])
++            gate.release()
++            await driver.join()
++            #expect(driver.engine == .heart)
++            #expect(driver.transitions == [.any, .heart])
++            #expect(driver.maximumActive == 1)
++            #expect(driver.relay.pending == nil)
++        }
++    }
++
++    @Test("A callback for the completing engine does not repeat its transition")
++    func sameEngineCallbackDoesNotRepeatTransition() async throws {
++        let driver = EngineCallbackBoundaryDriver()
++        let gate = EngineCallbackBoundaryGate()
++        try await driver.run {
++            driver.startManualTransition(to: .any, gate: gate)
++            await gate.waitUntilEntered()
++            await driver.receive(.any)
++            #expect(driver.relay.pending?.engine == .any)
++            gate.release()
++            await driver.join()
++            #expect(driver.engine == .any)
++            #expect(driver.transitions == [.any])
++            #expect(driver.selections == [.any, .any])
++            #expect(driver.relay.pending == nil)
++        }
++    }
++
++    @Test("Callbacks during a callback transition retain the latest engine intent")
++    func callbackDuringCallbackTransitionResumesAfterCompletion() async throws {
++        let driver = EngineCallbackBoundaryDriver()
++        let gate = EngineCallbackBoundaryGate()
++        try await driver.run {
++            driver.nextGate = gate
++            driver.startCallback(.any)
++            await gate.waitUntilEntered()
++            await driver.receive(.any)
++            await driver.receive(.heart)
++            #expect(driver.transitions == [.any])
++            #expect(driver.relay.pending?.engine == .heart)
++            gate.release()
++            await driver.join()
++            #expect(driver.transitions == [.any, .heart])
++            #expect(driver.maximumActive == 1)
++            #expect(driver.relay.pending == nil)
++        }
++    }
++
++    @Test("A failed transition never retries a queued callback automatically")
++    func failedTransitionRequiresANewExplicitAction() async throws {
++        let driver = EngineCallbackBoundaryDriver()
++        let gate = EngineCallbackBoundaryGate()
++        try await driver.run {
++            driver.startManualTransition(to: .any, gate: gate, succeeds: false)
++            await gate.waitUntilEntered()
++            await driver.receive(.any)
++            gate.release()
++            await driver.join()
++            #expect(driver.engine == .heart)
++            #expect(driver.transitions == [.any])
++            #expect(driver.relay.pending == nil)
++            await driver.receive(.any)
++            await driver.join()
++            #expect(driver.engine == .any)
++            #expect(driver.transitions == [.any, .any])
++        }
++    }
++
++    @Test("Cancellation does not schedule a pending opposite-engine transition")
++    func cancelledTransitionDoesNotResumePendingSelection() async throws {
++        let driver = EngineCallbackBoundaryDriver()
++        let gate = EngineCallbackBoundaryGate()
++        try await driver.run {
++            let task = driver.startManualTransition(to: .any, gate: gate)
++            await gate.waitUntilEntered()
++            await driver.receive(.heart)
++            task.cancel()
++            gate.release()
++            await driver.join()
++            #expect(driver.transitions == [.any])
++            #expect(driver.relay.pending == nil)
++            #expect(driver.maximumActive == 1)
++        }
++    }
++
++    @Test("Account changes keep the original callback scoped and unconsumed")
++    func accountChangeDoesNotTurnEngineSelectionIntoAccountSelection() async throws {
++        let driver = EngineCallbackBoundaryDriver()
++        let gate = EngineCallbackBoundaryGate()
++        let returns = PinkhaMiniAppsReturnQueue()
++        let engineID = PinkhaMiniAppsEngineScope.any.rawValue
++        let target = PinkhaMiniAppsReturnQueue.Target(
++            requestID: UUID(), engineID: engineID, accountID: "account-A",
++            spaceID: "space-A", documentID: "document-A", sceneID: driver.scene)
++        try #require(returns.retain(target))
++        try await driver.run {
++            driver.startManualTransition(to: .any, gate: gate)
++            await gate.waitUntilEntered()
++            returns.suspendNavigation()
++            driver.currentAccount = "account-B"
++            await driver.receive(.any)
++            gate.release()
++            await driver.join()
++            #expect(driver.currentAccount == "account-B")
++            #expect(returns.nextNavigation(engineID: engineID, accountID: "account-B",
++                                           spaceID: "space-A", ready: true) == nil)
++            #expect(returns.nextNavigation(engineID: engineID, accountID: "account-A",
++                                           spaceID: "space-A", ready: true) == target)
++            #expect(returns.pending(engineID: engineID, accountID: "account-A") == [target])
++        }
++    }
++
++    @Test("A cold callback waits for its scene and a released scene is not selected")
++    func coldAndReleasedSceneKeepTheirNavigationBoundary() async throws {
++        let driver = EngineCallbackBoundaryDriver()
++        try await driver.run {
++            driver.visible.remove(driver.scene)
++            await driver.receive(.any)
++            #expect(driver.selections.isEmpty)
++            #expect(driver.relay.pending?.scene == driver.scene)
++            driver.visible.insert(driver.scene)
++            await driver.drain()
++            await driver.join()
++            #expect(driver.engine == .any)
++
++            driver.busy = true
++            await driver.receive(.heart)
++            driver.relay.discard(for: driver.scene)
++            driver.visible.remove(driver.scene)
++            driver.busy = false
++            if driver.relay.transitionFinished(succeeded: true, cancelled: false) {
++                await driver.drain()
++            }
++            #expect(driver.transitions == [.any])
++            #expect(driver.relay.pending == nil)
++        }
++    }
++
++    @Test("An explicit manual choice supersedes only the pending navigation")
++    func manualSelectionSupersedesTheQueuedEngineHint() async throws {
++        let driver = EngineCallbackBoundaryDriver()
++        let gate = EngineCallbackBoundaryGate()
++        try await driver.run {
++            driver.startManualTransition(to: .any, gate: gate)
++            await gate.waitUntilEntered()
++            await driver.receive(.heart)
++            await driver.manual(.any)
++            #expect(driver.relay.pending == nil)
++            gate.release()
++            await driver.join()
++            #expect(driver.engine == .any)
++            #expect(driver.transitions == [.any])
++            #expect(driver.maximumActive == 1)
++        }
++    }
++}
++
++@MainActor
++private final class EngineCallbackBoundaryGate {
++    private var entered = false
++    private var released = false
++    private var entryWaiters: [CheckedContinuation<Void, Never>] = []
++    private var releaseWaiter: CheckedContinuation<Void, Never>?
++
++    func wait() async {
++        entered = true
++        let waiters = entryWaiters
++        entryWaiters.removeAll()
++        for waiter in waiters { waiter.resume() }
++        guard !released else { return }
++        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
++            releaseWaiter = continuation
++        }
++    }
++
++    func waitUntilEntered() async {
++        guard !entered else { return }
++        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
++            entryWaiters.append(continuation)
++        }
++    }
++
++    func release() {
++        released = true
++        let waiter = releaseWaiter
++        releaseWaiter = nil
++        waiter?.resume()
++    }
++}
++
++@MainActor
++private final class EngineCallbackBoundaryDriver {
++    let relay = PinkhaEngineCallbackSelection()
++    let scene = "callback-scene"
++    var visible: Set<String> = ["callback-scene"]
++    var busy = false
++    var engine = PinkhaAppEngine.heart
++    var currentAccount = "account-A"
++    var selections: [PinkhaAppEngine] = []
++    var transitions: [PinkhaAppEngine] = []
++    var nextGate: EngineCallbackBoundaryGate?
++    var nextSucceeds = true
++    private var active = 0
++    private(set) var maximumActive = 0
++    private var tasks: [Task<Void, Never>] = []
++    private var gates: [EngineCallbackBoundaryGate] = []
++
++    func receive(_ selected: PinkhaAppEngine) async {
++        relay.retain(selected, for: scene)
++        await drain()
++    }
++
++    func drain() async {
++        await relay.drain(transitionBusy: { self.busy },
++                          sceneVisible: { self.visible.contains($0) },
++                          select: { selected, scene in await self.transition(selected, scene: scene) })
++    }
++
++    func manual(_ selected: PinkhaAppEngine) async {
++        relay.discard()
++        await transition(selected, scene: scene)
++    }
++
++    @discardableResult
++    func startManualTransition(to selected: PinkhaAppEngine,
++                               gate: EngineCallbackBoundaryGate, succeeds: Bool = true) -> Task<Void, Never> {
++        nextGate = gate
++        nextSucceeds = succeeds
++        gates.append(gate)
++        let task = Task { await self.manual(selected) }
++        tasks.append(task)
++        return task
++    }
++
++    func startCallback(_ selected: PinkhaAppEngine) {
++        if let nextGate { gates.append(nextGate) }
++        let task = Task { await self.receive(selected) }
++        tasks.append(task)
++    }
++
++    private func transition(_ selected: PinkhaAppEngine, scene: String) async {
++        guard !busy, !scene.isEmpty else { return }
++        selections.append(selected)
++        guard selected != engine else { return }
++        busy = true
++        active += 1
++        maximumActive = max(maximumActive, active)
++        transitions.append(selected)
++        let gate = nextGate
++        let succeeds = nextSucceeds
++        nextGate = nil
++        nextSucceeds = true
++        if let gate { await gate.wait() }
++        if succeeds { engine = selected }
++        active -= 1
++        busy = false
++        if relay.transitionFinished(succeeded: succeeds, cancelled: Task.isCancelled) {
++            let task = Task { await self.drain() }
++            tasks.append(task)
++        }
++    }
++
++    func join() async {
++        var index = 0
++        while index < tasks.count {
++            let task = tasks[index]
++            index += 1
++            await task.value
++        }
++    }
++
++    func run(_ operation: @MainActor () async throws -> Void) async throws {
++        do {
++            try await operation()
++            for gate in gates { gate.release() }
++            await join()
++        } catch {
++            for gate in gates { gate.release() }
++            await join()
++            throw error
++        }
++    }
++}
++#endif
+--- before/Tools/PinkhaHostedAcceptance/current-source-membership.json
++++ after/Tools/PinkhaHostedAcceptance/current-source-membership.json
+@@ -35,6 +35,7 @@
+     "AnyTypeTests/Pinkha/HanlinSaveMessageWorkerTests.swift",
+     "AnyTypeTests/Pinkha/HanlinSelectionAcceptancePreparationTests.swift",
+     "AnyTypeTests/Pinkha/PinkhaBootstrapStateManagerTests.swift",
++    "AnyTypeTests/Pinkha/PinkhaEngineCallbackSelectionTests.swift",
+     "AnyTypeTests/Pinkha/PinkhaHanlinHeartSaveBodyTests.swift",
+     "AnyTypeTests/Pinkha/PinkhaHanlinSaveMessageConversionTests.swift",
+     "AnyTypeTests/Pinkha/PinkhaHanlinSaveMessageStateTests.swift",
+@@ -103,6 +104,7 @@
+   "originalNativeCount": 62,
+   "originalUICount": 10,
+   "addedNativePaths": [
++    "AnyTypeTests/Pinkha/PinkhaEngineCallbackSelectionTests.swift",
+     "Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyStructuralUIKitBoundaryTests.swift"
+   ],
+   "appBuildAccepted": false,
+--- before/Tools/PinkhaHostedAcceptance/build_current.py
++++ after/Tools/PinkhaHostedAcceptance/build_current.py
+@@ -45,7 +45,7 @@
+ CURRENT_MODES_SHA = "3fd4ab804dbeaf0538deaa23a3bbe97b773edbca7d872461626628ea5e135239"
+ CURRENT_INPUT_HELPER_SHA = "db63f0e3aa0baab5ed0f2c0fc58aad1b0824e31814861bfcf98eec47c868634d"
+ CURRENT_MEMBERSHIP_PATH = "Tools/PinkhaHostedAcceptance/current-source-membership.json"
+-CURRENT_MEMBERSHIP_SHA = "7a2501bcebc8ba2e30daacf1bb6a5b780cf6dc4a7c7e272daaf3c9aa1da8b0cb"
++CURRENT_MEMBERSHIP_SHA = "ffd88b515e649ae6b35a9749bf33ec182cd9898fed4324934a1b322fe1581d0f"
+ SDK_IMPORTER_SHA = "234f597c629da30045392f74e2b6d204f2bbc6349b70bdccd5562dc0db491fe2"
+ SDK_SOURCE_SHA = "f15ee2c5f36f23ebf310261e7df8a6f45ba8ef4cbd689ee0b131d696ae34a9b0"
+ RUNTIME_HELPER_SHA = "780bf72cf3c3671351261e25f8f7325f1853aea60e4d1e714e86bf925579aa48"
+@@ -1301,13 +1301,16 @@
+     require(hashlib.sha256(membership_raw).hexdigest() == CURRENT_MEMBERSHIP_SHA,
+             "Frozen current complete compiler membership differs")
+     membership = json.loads(membership_raw)
+-    extra_source = "Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyStructuralUIKitBoundaryTests.swift"
++    extra_sources = [
++        "AnyTypeTests/Pinkha/PinkhaEngineCallbackSelectionTests.swift",
++        "Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyStructuralUIKitBoundaryTests.swift",
++    ]
+     require(membership["schema"] == "pinkha-hosted-current-source-membership-v1"
+-            and membership["native"] == sorted(original_membership["native"] + [extra_source])
++            and membership["native"] == sorted(original_membership["native"] + extra_sources)
+             and membership["ui"] == original_membership["ui"]
+-            and membership["addedNativePaths"] == [extra_source]
+-            and len(membership["native"]) == 63 and len(membership["ui"]) == 10,
+-            "All original App62 and Stage1UI10 inputs plus the current structural UIKit source required")
++            and membership["addedNativePaths"] == extra_sources
++            and len(membership["native"]) == 64 and len(membership["ui"]) == 10,
++            "All original App62 and Stage1UI10 inputs plus the structural UIKit and callback navigation sources required")
+     membership_record, _ = retain_compiler_file(membership_path,
+         EVIDENCE / "compiler-originals/runtime-source-membership.json", SOURCE,
+         {"deadline": min(DEADLINE, time.monotonic() + 120), "files": 0, "bytes": 0})

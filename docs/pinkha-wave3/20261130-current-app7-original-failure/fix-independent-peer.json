@@ -1,0 +1,68 @@
+{
+  "schema": "app7-continuation-type-independent-source-review-v1",
+  "status": "PASS_SOURCE_ONLY_NOT_COMPILED",
+  "originalRun": {
+    "id": 46368741556,
+    "attempt": 1,
+    "source": "415b3a196d1bb3f45e20a1c2dc788d736f6e7dd7",
+    "job": 141680404463,
+    "status": "FAIL"
+  },
+  "path": "AnyTypeTests/Pinkha/AnyNativeAttachmentMountedRecoveryTests.swift",
+  "compilerStagingPath": "AnytypeTests/Pinkha/AnyNativeAttachmentMountedRecoveryTests.swift",
+  "before": {
+    "path": "AnyTypeTests/Pinkha/AnyNativeAttachmentMountedRecoveryTests.swift",
+    "gitBlob": "20420e0576cf0634fb6a266eaf53c97a25d93265",
+    "bytes": 55563,
+    "sha256": "05767e33a0e169e7e8beb4a4c29137f59c33d74e1794e74c7837dbd52575d0bc",
+    "commit": "415b3a196d1bb3f45e20a1c2dc788d736f6e7dd7"
+  },
+  "after": {
+    "gitBlob": "32d0e2753b0ccf0ccb0fddd6a9fa231da9220896",
+    "bytes": 55603,
+    "sha256": "20c2724d91e7c57203294dd7b0293977c2e37dbca4006841d623da1a206a39cd"
+  },
+  "operations": [
+    {
+      "before": "    func stop() async throws {\n        try await withCheckedThrowingContinuation { continuation in",
+      "after": "    func stop() async throws {\n        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, any Error>) in"
+    }
+  ],
+  "wholeForwardReverse": true,
+  "changedLines": 1,
+  "originalCompiler": {
+    "logBytes": 13734296,
+    "logSHA256": "ad779e7808ef3477b9ae0b2579dae7770e3aa319261720cfac30249b2f4c8a21",
+    "diagnosticLogLine": 64709,
+    "sourceLine": 640,
+    "sourceColumn": 13,
+    "diagnostic": "failed to produce diagnostic for expression; please submit a bug report",
+    "distinctGenuineErrors": 1
+  },
+  "typeJoin": {
+    "propertyLine": 347,
+    "originalDeclaration": "private var stopWaiter: CheckedContinuation<Void, any Error>?",
+    "matchingParameterType": true,
+    "completeMethodLines": [
+      639,
+      656
+    ],
+    "resumeAndCloseLines": [
+      681,
+      691
+    ]
+  },
+  "preserved": {
+    "wholeOtherBytes": true,
+    "queueOrdering": true,
+    "duplicateStopRefusal": true,
+    "waiterAssignment": true,
+    "listenerAndConnectionCancellation": true,
+    "finishStopIfClosed": true,
+    "fiveSecondDeadline": true,
+    "firstErrorAndCleanup": true,
+    "assertionsAndTestSelection": true,
+    "productionAndAPI": true
+  },
+  "validationBoundary": "Whole source/primary compiler evidence only; no Swift compilation, test execution or new build. Root retains sole source/request publication."
+}

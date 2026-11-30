@@ -1,0 +1,175 @@
+{
+  "schema": "pinkha-root-app8-integration-source-review-v1",
+  "baseCommit": "4f6c8b39c62f38e1dc7aa8db31299c1c75c2039a",
+  "baseTree": "d888dc485a96a082b0d40df1c86d901f9cdfc890",
+  "status": "SOURCE_ACCEPTED_FOR_ONE_APP_UI_BUILD_NOT_RUNTIME_ACCEPTANCE",
+  "app7": {
+    "run": 46368741556,
+    "job": 141680404463,
+    "status": "FAIL",
+    "errorCount": 1,
+    "before": "20420e0576cf0634fb6a266eaf53c97a25d93265",
+    "after": "32d0e2753b0ccf0ccb0fddd6a9fa231da9220896",
+    "independentPeer": "cd6d4b50bb4f8847524deac86c5b4dfd490f2635",
+    "minimalChange": "Explicit existing Void continuation type; every other byte exact",
+    "originalHandoff": "5d582ee6fea84db00f4038963215bcf8ad397da3",
+    "originalIndex": "686c14484c89a4c8037a57776339fd507925686c",
+    "wholeOriginalZIPCustody": {
+      "operation": "create_library_file",
+      "status": "succeeded",
+      "path": "/pinkha-app7-evidence-46368741556.zip",
+      "file_id": "file_000000000ac881f4976632d2237bf6b7",
+      "library_file_id": "libfile_fde3_f-03c8aa2380188191a06165274a96f967_d52b211aea588191a4774fdc87e8f421",
+      "file_name": "pinkha-app7-evidence-46368741556.zip",
+      "current_version_number": 0,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "directory_id": "personal-root:v1",
+      "mime_type": "application/zip",
+      "library_artifact_type": "other",
+      "file_size_bytes": 446517188,
+      "external_connectors_accessed": false
+    }
+  },
+  "callback": {
+    "handoff": "d745c051c5e2da74dfd4628028989d5ade855d41",
+    "index": "e925821561f80db310df0a4b4c0c7bfcfc239844",
+    "all20WholeFilesReadAndHashedByRoot": true,
+    "independentWholeInverse": [
+      {
+        "path": "Anytype/Sources/Pinkha/Bootstrap/PinkhaEngineSceneView.swift",
+        "operations": 11,
+        "forward": true,
+        "reverse": true
+      },
+      {
+        "path": "AnyTypeTests/Pinkha/PinkhaEngineCallbackSelectionTests.swift",
+        "wholeAddedFile": true
+      },
+      {
+        "path": "Tools/PinkhaHostedAcceptance/current-source-membership.json",
+        "operations": 2,
+        "forward": true,
+        "reverse": true
+      },
+      {
+        "path": "Tools/PinkhaHostedAcceptance/build_current.py",
+        "operations": 4,
+        "forward": true,
+        "reverse": true
+      }
+    ],
+    "reviewedBehavior": [
+      "The MainActor relay holds only latest engine and scene; original per-account result queues remain owners.",
+      "Cold callbacks wait for a visible receiving scene; original preference restoration remains.",
+      "Original engine transition completes its account/native/migration drains before pending navigation resumes.",
+      "Failure and cancellation suppress automatic retry; explicit manual selection discards only navigation hint.",
+      "Released-scene hints are removed; same-engine completion does not repeat native transition.",
+      "Original twenty scene methods, native service ordering, CAS, result applier, account IDs and ACK are preserved."
+    ],
+    "testsAdded": 8,
+    "testExecution": "NOT_RUN",
+    "membership": {
+      "native": 64,
+      "ui": 10,
+      "allOriginal73PathsPreserved": true
+    },
+    "pythonAST": "Reused actual peer two original/changed caller AST parses; no unnecessary repeat",
+    "futureMini8AndEditorConsumerFollowers": "Retained inactive as source evidence; not selected or relabeled as current accepted products"
+  },
+  "pins": {
+    "all29ModuleTrees": {
+      "Modules/AnytypeCore": "eaec0569367cada62e370d9365c1e18402028ce7",
+      "Modules/AppTarget": "d5aaab9b2e9f4cf07bb5c0003b733ff91ecd0691",
+      "Modules/Assets": "accc85da3789603414800cbb245fcc2c2fb3d2a6",
+      "Modules/AsyncTools": "0a494bb3e3b8f55b06f0a4839ac3d39a27735e17",
+      "Modules/DeepLinks": "2adbab31ee6d1f070b30c92f3325661d82638045",
+      "Modules/DesignKit": "904fd687ea517912f47fda535c7de25414a5f09d",
+      "Modules/LayoutKit": "95415f847cc6f4381e91b22730611fee018ee968",
+      "Modules/Loc": "e9adc2f46434a2510295125f5d034dc7cec3edd8",
+      "Modules/Logger": "34a010bc4bf3c1775fe8f94f782355d794c0e1c0",
+      "Modules/NotificationsCore": "ac0029fe20559cf289045213fe0d37bcc776bd4c",
+      "Modules/PinkhaAnyEngine": "7d957187c2164e751f6a7340db7f0caaa9999093",
+      "Modules/PinkhaAnyHanlin": "65b501f17ab53bda0e89fbe6430fe31588611557",
+      "Modules/PinkhaAnyHost": "66036b3664eb5585b04efc871bdcac9e473511f9",
+      "Modules/PinkhaAnyIntegration": "dc5ad218fa53d4857ee9d6ea6680b8ae283ad0c0",
+      "Modules/PinkhaAnyNative": "2cc340f9b6006fcd580d6c0a9a50b89ecf455c96",
+      "Modules/PinkhaAnyRuntime": "e3677c026b2ecd0f6b962fec7261d116af76c010",
+      "Modules/PinkhaAnyUI": "9b0b5db238aea81886068c97e453fdb446476f68",
+      "Modules/PinkhaEngineHost": "8b9261bad98656e635b2f5e87e30321bde596742",
+      "Modules/PinkhaHeart": "59c0e8876344fbb1de5279825eac4e3f299b38d9",
+      "Modules/PinkhaHeartEngine": "31bb6d1cbc55d85f1f0e6ee01a6ee7e0f4faab22",
+      "Modules/PinkhaHeartNative": "896795558a4d2b67d5238117521a688247638e51",
+      "Modules/PinkhaKit": "9f21a55bf089e0898848dcde2bdc9cdcbaa09eee",
+      "Modules/PinkhaSharing": "35eb0575d7a9657f56458e7aee17dbca88afb6b5",
+      "Modules/PinkhaTorahPresentation": "87aafaf3c98c6a6d3c571c8f0457870f9d2a922b",
+      "Modules/ProtobufMessages": "18537310722a3e7335ff82e4be4c0a44ad1cdf3d",
+      "Modules/SecureService": "435acce4a3773f747e9e3f856dc67974229d8484",
+      "Modules/Services": "a83266a989497cee2fad5121fefa2c0a000693f2",
+      "Modules/SharedContentManager": "fc1cc31d6f714e0e5fd838ef6bdfc199c8186226",
+      "Modules/StoredHashMacro": "0b53de52de3772fc70276cd451ab11414dcd72f1"
+    },
+    "sdkRevision": "2aeabcff4035ae1c2b2171a884e977faea7005c5",
+    "sdkMarker": "e37fdae17371773f0238f4e4bcd6975ad49b9e8410c5c265a07674cd2dc9bb90",
+    "torahInspectorKit": "6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de",
+    "nativeManifest": "49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35",
+    "artifacts": [
+      15331504467,
+      15332655389,
+      15335634645,
+      15336263097
+    ],
+    "sourceRetentionMap153Rows": "6ecac5c7c4e97eb531668d965c558aea26a25189"
+  },
+  "request": {
+    "before": "1e5cebfb9556584ab79a75db9d24ed3ee6ac6850",
+    "after": "dea6cc43509b8dc7b9de3fa618306e10f14bbc16",
+    "onlyChangedField": "rootWindow",
+    "change": {
+      "before": "root-current-full-app-ui-49d16088-20261130-7; sole Root activation after actual App46360703055 linked main original products and failed in two original test files; extract seven mutating observe evaluations before SwiftTesting macros, address original generated Status.statusType, and integrate reviewed MiniApps structural-authority and native-file loaded-state fixes with genuine Any FileWorkshop coverage; update exactly AnyUI and AnyNative module tree identities, preserve other27 modules, Main56, SDK2ae, Kit6da/native49d and four artifact origins; preserve2 jobs,30GiB cold allowance,2GiB live floor,512MiB reserve and20400-second bound; App/UI compilation only, no runtime, Release or TestFlight acceptance",
+      "after": "root-current-full-app-ui-49d16088-20261130-8; sole Root activation on complete W1 history base4f6 after actual App7 exit65; make existing attachment stop continuation Void type explicit and integrate original engine-scene deferred MiniApps callback navigation with eight new boundary methods and exact64 native/10 UI compiler membership; preserve all original account/drain/migration/CAS/ACK services, all29 Modules, Main56, SDK2ae, Kit6da/native49d and four artifact origins; preserve2 jobs,30GiB cold allowance,2GiB live floor,512MiB reserve and20400-second bound; App/UI compilation only, no runtime, Release or TestFlight acceptance"
+    },
+    "active": true,
+    "compilationOnly": true
+  },
+  "canonical": {
+    "initialFFProvider": "job_945438d4eec0",
+    "reportedPass": true,
+    "providerOmittedBytes": 203359,
+    "partialOriginalRetained": true,
+    "freshReadOnlyReceipt": "canonical-current-read.original.json",
+    "freshExactSourceAndUntrackedVerified": true
+  },
+  "boundaries": {
+    "fullApplicationSDKAdoption": "Separate pending source; not adopted here",
+    "fiveHanlinDiagnosticTests": "NOT_RUN",
+    "originalMini8": "NOT_RUN",
+    "physicalDevice": "UNAVAILABLE",
+    "release": false,
+    "testFlight": false,
+    "appleFinalBundleSelection": "UNCONFIRMED",
+    "multicast": "UNKNOWN"
+  },
+  "sourceModeCorrection": {
+    "schema": "root-source-file-mode-correction-v1",
+    "path": "Tools/PinkhaHostedAcceptance/build_current.py",
+    "originalTree": "d44181a1f417dc7b9d4ae46df7cf9c6ed2d02cee",
+    "originalBlob": "3ddb46a8a64a7e639bc8a725bfa66c6cc95131bd",
+    "candidateBlob": "a3f081ecfee793922804b7720e3787164f53a37b",
+    "originalActualMode": "100755",
+    "proposalMode": "100644",
+    "rootSelectedMode": "100755",
+    "contentChange": "NONE beyond separately reviewed source",
+    "firstUnpublishedCandidateTree": "921274340dad0fa548333ef0cc2e1c1faeba9799",
+    "firstWholeInverse": "dda67b646be4be5092a242b61281821e7c81be6a",
+    "expectedWholeInverse": "d888dc485a96a082b0d40df1c86d901f9cdfc890",
+    "diagnostic": "All root entries restored except Tools/PinkhaHostedAcceptance/build_current.py mode; original755 preserved in corrected candidate.",
+    "originalProposalPreserved": true,
+    "refsChangedDuringFinding": false
+  }
+}

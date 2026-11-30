@@ -1,0 +1,341 @@
+{
+  "schema": "pinkha-engine-callback-original-method-preservation-v1",
+  "originalOwnerMethodCount": 24,
+  "unchangedOwnerMethods": [
+    {
+      "signature": "private func selectionStore() throws -> PinkhaMigrationSelectionStore",
+      "bytes": 340,
+      "sha256": "c067132464876a61ec1bb6c9133f5970146b9668a84f66435f8c4686978df640",
+      "gitBlob": "aa9eee3a4ce8f06fe076e1f9bd1489e07e21689f"
+    },
+    {
+      "signature": "func chooseMigrationDestination(for scene: String) async",
+      "bytes": 906,
+      "sha256": "27ff48ecf08bc8baa68c35c1320a996ad9148337427b0f3d769e937ce63d6211",
+      "gitBlob": "974846adcaefff89bf143dd37f42bca65dcd999b"
+    },
+    {
+      "signature": "func reviewMigrationDestination(for scene: String) async",
+      "bytes": 1424,
+      "sha256": "4551bbc8df7d4e4b1b2dd816731206c8af9d5f1ae92c5847035f0ab2e1c06f78",
+      "gitBlob": "703a7e553c66c3a761c9fc898880f662c9439021"
+    },
+    {
+      "signature": "func chooseAnotherMigrationDestination()",
+      "bytes": 199,
+      "sha256": "39153ead0fb38de1ade5a5ea0babc7035bb4a42c69d5f9a92c41295359ece41e",
+      "gitBlob": "719c13450c53b3d6c87356b256fc7314f0a2a50c"
+    },
+    {
+      "signature": "private static func sameDestination(_ first: PinkhaEmbeddedAnyDestinationSelection,\n                                        _ second: PinkhaEmbeddedAnyDestinationSelection) -> Bool",
+      "bytes": 401,
+      "sha256": "927bbb792a65ca52c46316cb1fb662f37ac62ad6f5336db9ba26213fd5f8b065",
+      "gitBlob": "c328127884ecf57beb85f13307ecde93c84b76f2"
+    },
+    {
+      "signature": "func confirmMigration(for scene: String) async",
+      "bytes": 3638,
+      "sha256": "e5e151635967d06aff3f9d3e27c2c374020c0fa3727ba676d2b65f80f51c6d99",
+      "gitBlob": "5f36009851af7b143227bee1d3a682ab9fb40be0"
+    },
+    {
+      "signature": "func cancelMigration() async",
+      "bytes": 163,
+      "sha256": "04e7a4b32de649005de72b4b29bd040f22a5ceee72969f41fa367564938692d0",
+      "gitBlob": "24d2c2e3b3f5d5a7e2f5baeea3d142d165ebe1ac"
+    },
+    {
+      "signature": "func dismissMigrationNotice()",
+      "bytes": 60,
+      "sha256": "0cc258db4ae509d90306caa00ba7de53aebe54c7ce88f971ea13aa2ed85735ad",
+      "gitBlob": "51ea27087bb2c17d60e87143954c6d958608eb63"
+    },
+    {
+      "signature": "func showSavedImports(for scene: String) async",
+      "bytes": 1353,
+      "sha256": "e29aafc6cfcb394c470753e43e16ac7c43015d22ecb85744c210a397a8dfff34",
+      "gitBlob": "e2ace5fcece1c8d17ff4869df65198fbafb1de87"
+    },
+    {
+      "signature": "func dismissImportedDocuments() async",
+      "bytes": 381,
+      "sha256": "71506da93fd335d1138d7a5d0b4033bc1d65b76352cf149e79b3ad23e185338d",
+      "gitBlob": "aeb33f96827940bc37e4867616c0cdfa18150cd4"
+    },
+    {
+      "signature": "func suspendMigration(for scene: String) async",
+      "bytes": 327,
+      "sha256": "a54ae47b747bf339aa518cb3f8cb9225960505e2e54fac50a09b58075b95348d",
+      "gitBlob": "8d53e1c3393065a6e1d9ecbcb966063ccf2e4372"
+    },
+    {
+      "signature": "func captureSource(for scene: String) async",
+      "bytes": 2298,
+      "sha256": "06cbe6afa35c5ef4994116f12d2a27964a6643ef3c45541e08be5b6da69a41a9",
+      "gitBlob": "cd22015192a9fdcc71965a7c2747f3a40a0104b5"
+    },
+    {
+      "signature": "private func endSourceReview(_ reason: SourceEnd) async throws",
+      "bytes": 2734,
+      "sha256": "fcaeae0273b5f34d85f4d838a616b581af862613c5d0141783baab56f692e901",
+      "gitBlob": "0762e9c06a82eb4604a2715ee409ab6e2f09e257"
+    },
+    {
+      "signature": "func dismissSourceReview() async",
+      "bytes": 166,
+      "sha256": "a89db46dc76881e1b54d7b056790ce78d1cbe361831bcd8dcc50728a452d01c3",
+      "gitBlob": "9a01da6d9b642df91166e149821a4b0a93ad40a2"
+    },
+    {
+      "signature": "func prepareHeartAccountChange() async throws",
+      "bytes": 109,
+      "sha256": "5536c9d109d4a6b9173ff063ad4288b74bb18e164326113a1c5e0af5051f6990",
+      "gitBlob": "7dfddba97da05bec93bbb48e25f329656be8fa84"
+    },
+    {
+      "signature": "private static func sameSource(_ first: PinkhaHeartSourceSelection,\n                                   _ second: PinkhaHeartSourceSelection?) -> Bool",
+      "bytes": 351,
+      "sha256": "e41b49553c87aba4fdfb52e328575b3b8152b4ec011b4ebee0b14190632d5ff1",
+      "gitBlob": "0049f78c9bf7009927b60a604b721449e4b74d98"
+    },
+    {
+      "signature": "func refreshSourceSelection() async",
+      "bytes": 329,
+      "sha256": "4d6c157e00d6744ddaddb2b3235f663aca6a6481e4aa9a7860e2a3d656f3ae8d",
+      "gitBlob": "c79402bd02b2a4d0191050ce53e25ed51bb9da97"
+    },
+    {
+      "signature": "func observeHeartAccount() async",
+      "bytes": 263,
+      "sha256": "efadfa0baad4b8407b6a4c9e2b3ff6606e0a879939456e00a077bd0dcec61209",
+      "gitBlob": "8b0dd3e8175e769329bfda6e680c148d51927a62"
+    },
+    {
+      "signature": "func observeHeartSpace() async",
+      "bytes": 261,
+      "sha256": "53b73977c4681eb1194e6c6e1d738b2738a2e9ded7d5d465d60a3db37e32fdfc",
+      "gitBlob": "912ec9609d61fc6553bb43d7167a189aba743424"
+    },
+    {
+      "signature": "private func resumeHeartServices() async throws",
+      "bytes": 526,
+      "sha256": "5eeb36a5c1b7a4fabc47c2379b89cdf1303df068dccef9b763b9a3ffd9f7c43a",
+      "gitBlob": "d0fbfa43ba97811a6eb08ccce9d556b21ed5d78c"
+    }
+  ],
+  "modifiedOwnerSignatures": [
+    "func releaseWindow(_ scene: String) async",
+    "func restore(for scene: String) async",
+    "func select(_ selected: PinkhaAppEngine, for scene: String) async",
+    "private func select(_ selected: PinkhaAppEngine, for scene: String,\n                        retainingSource: UUID?) async"
+  ],
+  "originalPrivateTransitionWholeBodyExactAfterRemovingCompletionMarker": true,
+  "originalReleaseWholeBodyExactAfterRemovingNavigationMarker": true,
+  "originalURLAuthenticationAndClassificationWholeLineExact": true,
+  "callerUnchangedDeclarations": [
+    {
+      "name": "require",
+      "bytes": 89,
+      "sha256": "2337885606a3fa062bb302f58bb4e68ba082d19eff8cb54de91c4148f8ec14e2",
+      "gitBlob": "158caeca5451f808f95388a6a9c3dea32a364eba"
+    },
+    {
+      "name": "remaining",
+      "bytes": 302,
+      "sha256": "0a0f82894d9969293909ada8ebeb135a1ead97e3d9d8c508bf0e870de8be5e2f",
+      "gitBlob": "8d03c4302928a4dba2241d4b68dc03f1c6395723"
+    },
+    {
+      "name": "sha",
+      "bytes": 436,
+      "sha256": "aa1986a10fd48e38f379815a026ba9bda33ceb222a1afb1021b0667fc41fc33d",
+      "gitBlob": "d22f504c33522ea98cfcbe1a5a8294c097d2acae"
+    },
+    {
+      "name": "write",
+      "bytes": 365,
+      "sha256": "1502761d5ff3ffa2d4c2d824ed7e09adcc9e0859b801b9115bdede97895a4f83",
+      "gitBlob": "190902033dbf3bbafd53de2656df2f9c6904816d"
+    },
+    {
+      "name": "group_absent",
+      "bytes": 132,
+      "sha256": "5bfd89f323d08e40057f6f4053dd93b93334eb3924493813d2a3a0f0adf6a028",
+      "gitBlob": "e433178e0d402e2fa650c96e7cec2a8a132cb6df"
+    },
+    {
+      "name": "terminate_owned",
+      "bytes": 703,
+      "sha256": "ef3ac6768504016d1dc13570f713043652b8f1823a13c1f8caa1aad8bbccebb4",
+      "gitBlob": "7648c44e441d8558fc2ac31277e3d6227569d1ef"
+    },
+    {
+      "name": "run",
+      "bytes": 6570,
+      "sha256": "071c9d3c4daa69a1820d043106592f3f5fb133c424eb68b0b2204e3d35548fa5",
+      "gitBlob": "08b3085746432427b8aff4cc1fa81a8773deb89f"
+    },
+    {
+      "name": "text_command",
+      "bytes": 297,
+      "sha256": "bcae88907bf924708badd28ebe5a581da39a176203fc43c6a277f76b34f80c16",
+      "gitBlob": "607b7f61e92f0cdf5dc9fa1457aff1d37ffe964b"
+    },
+    {
+      "name": "git",
+      "bytes": 206,
+      "sha256": "eca5d608eba70751c6aa39fda3e4ad1447a905e4559ae9bf759563b10e49a0b6",
+      "gitBlob": "e41ef0b820cc2aade3a840c3dee43808a6d6f36a"
+    },
+    {
+      "name": "source_state",
+      "bytes": 1449,
+      "sha256": "7acfdf28172b8463e5ec0bf3319f3b25266f90b7c274f4c4005beb614218745c",
+      "gitBlob": "667b943053f87da9517ba3a4c1a0b517c93ac36b"
+    },
+    {
+      "name": "verify_source_contract",
+      "bytes": 2255,
+      "sha256": "e21f1e50ee39c778ea3176a4431c9362ec6420da36aa5e159fddb32f21864749",
+      "gitBlob": "44b0d3f6cc7c778b1c6c2470695f671c2eb944c7"
+    },
+    {
+      "name": "download_artifact",
+      "bytes": 4274,
+      "sha256": "65ebbb369502d3adc9cf1764ee760f507effacec1588ff649eee66c71ef90b7a",
+      "gitBlob": "3211994cb9ff31903168e9e1b74e17971818aa71"
+    },
+    {
+      "name": "original_bytes",
+      "bytes": 434,
+      "sha256": "dd78fef7f6e2df83462839e5539eea7e47f5730b5f3572c1ae2c2b357132dfa2",
+      "gitBlob": "910ec900e90136601b389c3ab0a4d4a0c710b509"
+    },
+    {
+      "name": "load_current_input_reader",
+      "bytes": 402,
+      "sha256": "b45deabda90b560127341d3261b76ac54e934c900fcdd610c838a8b0c7f04b38",
+      "gitBlob": "bec422b1bba8c5052ec8d887611841cdc057581e"
+    },
+    {
+      "name": "verify_current_module_trees",
+      "bytes": 1258,
+      "sha256": "ff76c8a2e72f3887867e02265ac19fb19b733324aa3df449593bb900485ee021",
+      "gitBlob": "5002be84df4fbf74b6a7dd24b0de9771d57d0dd2"
+    },
+    {
+      "name": "load_native_provenance",
+      "bytes": 751,
+      "sha256": "91b0411bb2d78d28d9496352bb72e30372b6f663fbeda276f3529c98fc905855",
+      "gitBlob": "49703c8c7e19a4f6dd0cbf72aa04c03027907a15"
+    },
+    {
+      "name": "unpack_native",
+      "bytes": 3281,
+      "sha256": "870e41033a6cd694e738775a8e9ecb311e6224f3d31b4053d263ff3732c9b8d7",
+      "gitBlob": "bb3aaa005d7bf2fa7fb37ad5edb4a43f9e05ddaa"
+    },
+    {
+      "name": "physical",
+      "bytes": 446,
+      "sha256": "61a4c10ec993d1747c6dab8d9f8c2aa80889d4a90aa9c6727a45c4ecdd145f09",
+      "gitBlob": "8e85c1b5473f8017e105e436e9af67846c1a7e86"
+    },
+    {
+      "name": "read_regular",
+      "bytes": 909,
+      "sha256": "98abe5f5f9e2769e49787e7bd2c116073344039c4a8aecb6b359c4e5551122c0",
+      "gitBlob": "1e2cbc0f41da60f755669102e6905262028ae37b"
+    },
+    {
+      "name": "file_ref",
+      "bytes": 145,
+      "sha256": "09f1b76ebd5afb33af1d2a5da53e4ff092cf796917ad33f28e677360d21ae73c",
+      "gitBlob": "9dd0d61d8e87a2f49512a5b9f83f78afc6b88310"
+    },
+    {
+      "name": "package_rows",
+      "bytes": 218,
+      "sha256": "ccf47613bd9d270f69b4396f72f33c6e2314989cc029b29e89b8fc049a66cfc7",
+      "gitBlob": "896b13e1ec923d2bf6e408ae710f0ec67768fb9e"
+    },
+    {
+      "name": "retained_resolution_body",
+      "bytes": 726,
+      "sha256": "4f9c50ff894828c148f09b9d5fcd9d7fb84c15dcb1e074c49116817da72dc2bf",
+      "gitBlob": "9d81fea3944b0fa420b67c5ede79021a32a1e2ab"
+    },
+    {
+      "name": "validate_main56",
+      "bytes": 1253,
+      "sha256": "6ffc386a430afab6068ab030a873bc5527293057f2c4d3562be1b90b4bbb8bf8",
+      "gitBlob": "fa13a3be56e92fe9e0724ee3b97d765ff24d96d7"
+    },
+    {
+      "name": "stage_main56_seed",
+      "bytes": 4476,
+      "sha256": "81d9d5c5c6bf0b5532bd64957f926f99c9b1ab6aff826492574cdfae98b095c4",
+      "gitBlob": "b78bf2b3aa0927980acfaef0e17c037bd9a24b06"
+    },
+    {
+      "name": "finish_main56_resolution",
+      "bytes": 2371,
+      "sha256": "89d6c1d40fe0b9710a29987902b0bbaffa9915add77d6ecd6f313a906b0ed424",
+      "gitBlob": "e05c94ce0d483da788af39dc432535f4c39f41c8"
+    },
+    {
+      "name": "checkout_proof",
+      "bytes": 2973,
+      "sha256": "9898de7f9c09ede9066baba0f49ddaba08640a2e6d6354f90964967c5dc3b924",
+      "gitBlob": "a88c99bd43a99d519758519f0abbbc2e66e03ff4"
+    },
+    {
+      "name": "verify_dependencies",
+      "bytes": 1677,
+      "sha256": "d00e0366f2414dfac93d05b6862fc8b098287492332feb1576c4ac3be4d3afcd",
+      "gitBlob": "2f4755b70448a81e6743afffab08cf6bc19c14ec"
+    },
+    {
+      "name": "exact_function",
+      "bytes": 499,
+      "sha256": "f9f4ddf07d6046d32bcf4526e88c3fde9d55fde4a92d1a091415b1e45037a8e5",
+      "gitBlob": "c51e90b73102029882a99102efbc45feaf2d9f25"
+    },
+    {
+      "name": "product_inventory",
+      "bytes": 1012,
+      "sha256": "1adb85569ce3cda07d2a2fc30cef57f37afc1257cc6f11f9f7ca3489addae766",
+      "gitBlob": "343997800131e277d6833c96a5d0e41b43dc0fe2"
+    },
+    {
+      "name": "retain_compiler_file",
+      "bytes": 1986,
+      "sha256": "54bd2a73862b21503f772be9bf63ac0f92b5ca970ec955662fd80ac6d58ad0a2",
+      "gitBlob": "792a3ca21a87114261e797c7db6162df02b1fa56"
+    },
+    {
+      "name": "retain_generated_ui_project",
+      "bytes": 2618,
+      "sha256": "483a976874494c45e29e5d4d83df6c74cafa3a684d5b5dd1e095a1f29e7d4aca",
+      "gitBlob": "3a714d6fab42485ddb1d33021b7400c40c0f4caa"
+    },
+    {
+      "name": "retain_actual_compiler_inputs",
+      "bytes": 6963,
+      "sha256": "5df2cfcd632f2405d87de15bcd39b9b1d517c8e7fb474fa82d73b1162e5c8b88",
+      "gitBlob": "fc5cdede1c1c26869e4d68072bf3dc529bb1ba1a"
+    },
+    {
+      "name": "equatable_macro_approval",
+      "bytes": 6540,
+      "sha256": "3d9a4101743b24c96dfc3d7443bb481107cd3596d7b12b2907c289c520512432",
+      "gitBlob": "83b188366ffd8b0d71d8a6cfd13f5b7ab8c6a940"
+    }
+  ],
+  "callerChangedDeclarations": [
+    "main"
+  ],
+  "callerChangedConstants": [
+    "CURRENT_MEMBERSHIP_SHA"
+  ]
+}

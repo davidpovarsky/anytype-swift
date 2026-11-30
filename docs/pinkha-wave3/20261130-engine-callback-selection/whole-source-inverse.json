@@ -1,0 +1,178 @@
+{
+  "schema": "pinkha-engine-callback-whole-source-inverse-v1",
+  "baseCommit": "415b3a196d1bb3f45e20a1c2dc788d736f6e7dd7",
+  "baseTree": "bcce0cdb5fb483518e2c9a4152a5131a0c530450",
+  "pairs": [
+    {
+      "path": "Anytype/Sources/Pinkha/Bootstrap/PinkhaEngineSceneView.swift",
+      "mode": "100644",
+      "before": {
+        "bytes": 37602,
+        "sha256": "f3e80202d5509e9529507bda731273186694ab24a2ac3c89d7b8c3489a6b292f",
+        "gitBlob": "1d44782ca9d6d27f1d19f60e6b0b95558f1fa308"
+      },
+      "after": {
+        "bytes": 40808,
+        "sha256": "d0404dace85948e5f51f82a415b699ed544a35f7b47367cc4dc5e5bb06561775",
+        "gitBlob": "31be704106c46c74dce3f50eb532ceb4739c9235"
+      },
+      "splices": [
+        {
+          "beforeOffset": 391,
+          "afterOffset": 391,
+          "before": "",
+          "after": "\n/// Keeps only the latest requested engine navigation. The original MiniApps\n/// routers retain every authenticated request and still own account matching,\n/// document routing, result application and acknowledgement.\n@MainActor\nfinal class PinkhaEngineCallbackSelection {\n    struct Selection: Equatable {\n        let engine: PinkhaAppEngine\n        let scene: String\n    }\n\n    private(set) var pending: Selection?\n\n    func retain(_ engine: PinkhaAppEngine, for scene: String) {\n        guard !scene.isEmpty else { return }\n        pending = Selection(engine: engine, scene: scene)\n    }\n\n    func discard() { pending = nil }\n\n    func discard(for scene: String) {\n        if pending?.scene == scene { pending = nil }\n    }\n\n    /// The original transition owns serialization. Take nothing while its\n    /// native drain is busy or the callback's receiving scene is unavailable.\n    func drain(\n        transitionBusy: @MainActor () -> Bool,\n        sceneVisible: @MainActor (String) -> Bool,\n        select: @MainActor (PinkhaAppEngine, String) async -> Void\n    ) async {\n        guard !Task.isCancelled, !transitionBusy(),\n              let selection = pending, sceneVisible(selection.scene) else { return }\n        pending = nil\n        await select(selection.engine, selection.scene)\n    }\n\n    /// Failure/cancellation stops automatic navigation, without removing the\n    /// original callback from either engine's account-scoped result queue.\n    func transitionFinished(succeeded: Bool, cancelled: Bool) -> Bool {\n        guard succeeded, !cancelled else {\n            pending = nil\n            return false\n        }\n        return pending != nil\n    }\n}\n\n"
+        },
+        {
+          "beforeOffset": 1081,
+          "afterOffset": 2750,
+          "before": "",
+          "after": "    @ObservationIgnored private let callbackSelection = PinkhaEngineCallbackSelection()\n"
+        },
+        {
+          "beforeOffset": 19326,
+          "afterOffset": 21083,
+          "before": "        guard !restored else { return }\n        restored = true\n        if UserDefaults.standard.string(forKey: Self.preferenceKey) == PinkhaAppEngine.any.rawValue {\n            await select(.any, for: scene)\n",
+          "after": "        if !restored {\n            restored = true\n            // A cold callback can arrive before this scene is registered.\n            // Its engine intent takes precedence over the saved preference.\n            if callbackSelection.pending?.scene != scene,\n               UserDefaults.standard.string(forKey: Self.preferenceKey) == PinkhaAppEngine.any.rawValue {\n                await select(.any, for: scene, retainingSource: nil)\n            }\n"
+        },
+        {
+          "beforeOffset": 19545,
+          "afterOffset": 21543,
+          "before": "",
+          "after": "        await drainCallbackSelection()\n"
+        },
+        {
+          "beforeOffset": 19624,
+          "afterOffset": 21661,
+          "before": "",
+          "after": "        // An explicit user selection supersedes only the queued navigation.\n        // Original MiniApps results remain retained by their existing owners.\n        callbackSelection.discard()\n"
+        },
+        {
+          "beforeOffset": 19689,
+          "afterOffset": 21918,
+          "before": "",
+          "after": "    }\n\n    func selectForOpenURL(_ selected: PinkhaAppEngine, for scene: String) async {\n        callbackSelection.retain(selected, for: scene)\n        await drainCallbackSelection()\n    }\n\n    private func drainCallbackSelection() async {\n        await callbackSelection.drain(\n            transitionBusy: { self.switching },\n            sceneVisible: { self.visibleScenes.contains($0) },\n            select: { selected, scene in\n                await self.select(selected, for: scene, retainingSource: nil)\n            })\n    }\n\n    private func finishEngineTransition(succeeded: Bool) {\n        switching = false\n        guard callbackSelection.transitionFinished(succeeded: succeeded, cancelled: Task.isCancelled) else { return }\n        Task { [weak self] in await self?.drainCallbackSelection() }\n"
+        },
+        {
+          "beforeOffset": 20002,
+          "afterOffset": 23034,
+          "before": "        defer { switching = false }\n",
+          "after": "        var completed = false\n        defer { finishEngineTransition(succeeded: completed) }\n"
+        },
+        {
+          "beforeOffset": 23097,
+          "afterOffset": 26186,
+          "before": "",
+          "after": "            completed = true\n"
+        },
+        {
+          "beforeOffset": 24287,
+          "afterOffset": 27405,
+          "before": "",
+          "after": "        callbackSelection.discard(for: scene)\n"
+        },
+        {
+          "beforeOffset": 24688,
+          "afterOffset": 27852,
+          "before": "        defer { switching = false }\n",
+          "after": "        defer { finishEngineTransition(succeeded: problem == nil) }\n"
+        },
+        {
+          "beforeOffset": 29648,
+          "afterOffset": 32844,
+          "before": "            Task { await owner.select(target, for: scene) }\n",
+          "after": "            Task { await owner.selectForOpenURL(target, for: scene) }\n"
+        }
+      ],
+      "forwardWholeExact": true,
+      "reverseWholeExact": true
+    },
+    {
+      "path": "AnyTypeTests/Pinkha/PinkhaEngineCallbackSelectionTests.swift",
+      "mode": "100644",
+      "before": null,
+      "after": {
+        "bytes": 11700,
+        "sha256": "4d3547b2526a35a30ac7b69fa973ae6d07281cdb6abcce51d8521eb233c688cf",
+        "gitBlob": "bd6c2783954c5c83767c8b8b7347495f30fbe344"
+      },
+      "operation": "whole-addition",
+      "inverse": "remove-exact-added-leaf"
+    },
+    {
+      "path": "Tools/PinkhaHostedAcceptance/current-source-membership.json",
+      "mode": "100644",
+      "before": {
+        "bytes": 6892,
+        "sha256": "7a2501bcebc8ba2e30daacf1bb6a5b780cf6dc4a7c7e272daaf3c9aa1da8b0cb",
+        "gitBlob": "204d69d453621d123e13617c3b48f0537e856e26"
+      },
+      "after": {
+        "bytes": 7028,
+        "sha256": "ffd88b515e649ae6b35a9749bf33ec182cd9898fed4324934a1b322fe1581d0f",
+        "gitBlob": "6afd7c53b4e00d3f177085b3cea1b5ee0177598b"
+      },
+      "splices": [
+        {
+          "beforeOffset": 2324,
+          "afterOffset": 2324,
+          "before": "",
+          "after": "    \"AnyTypeTests/Pinkha/PinkhaEngineCallbackSelectionTests.swift\",\n"
+        },
+        {
+          "beforeOffset": 6740,
+          "afterOffset": 6808,
+          "before": "",
+          "after": "    \"AnyTypeTests/Pinkha/PinkhaEngineCallbackSelectionTests.swift\",\n"
+        }
+      ],
+      "forwardWholeExact": true,
+      "reverseWholeExact": true
+    },
+    {
+      "path": "Tools/PinkhaHostedAcceptance/build_current.py",
+      "mode": "100644",
+      "before": {
+        "bytes": 82768,
+        "sha256": "b4e08b799dd85e9761c53d1707d51ba434830152cd2ee04f435950b5e868899c",
+        "gitBlob": "3ddb46a8a64a7e639bc8a725bfa66c6cc95131bd"
+      },
+      "after": {
+        "bytes": 82873,
+        "sha256": "37e13ad4e1913d8ee9fa139243a21865eb414cd7ad7cc8d747bc1579ccd8675a",
+        "gitBlob": "a3f081ecfee793922804b7720e3787164f53a37b"
+      },
+      "splices": [
+        {
+          "beforeOffset": 1461,
+          "afterOffset": 1461,
+          "before": "CURRENT_MEMBERSHIP_SHA = \"7a2501bcebc8ba2e30daacf1bb6a5b780cf6dc4a7c7e272daaf3c9aa1da8b0cb\"\n",
+          "after": "CURRENT_MEMBERSHIP_SHA = \"ffd88b515e649ae6b35a9749bf33ec182cd9898fed4324934a1b322fe1581d0f\"\n"
+        },
+        {
+          "beforeOffset": 73687,
+          "afterOffset": 73687,
+          "before": "    extra_source = \"Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyStructuralUIKitBoundaryTests.swift\"\n",
+          "after": "    extra_sources = [\n        \"AnyTypeTests/Pinkha/PinkhaEngineCallbackSelectionTests.swift\",\n        \"Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyStructuralUIKitBoundaryTests.swift\",\n    ]\n"
+        },
+        {
+          "beforeOffset": 73870,
+          "afterOffset": 73960,
+          "before": "            and membership[\"native\"] == sorted(original_membership[\"native\"] + [extra_source])\n",
+          "after": "            and membership[\"native\"] == sorted(original_membership[\"native\"] + extra_sources)\n"
+        },
+        {
+          "beforeOffset": 74027,
+          "afterOffset": 74116,
+          "before": "            and membership[\"addedNativePaths\"] == [extra_source]\n            and len(membership[\"native\"]) == 63 and len(membership[\"ui\"]) == 10,\n            \"All original App62 and Stage1UI10 inputs plus the current structural UIKit source required\")\n",
+          "after": "            and membership[\"addedNativePaths\"] == extra_sources\n            and len(membership[\"native\"]) == 64 and len(membership[\"ui\"]) == 10,\n            \"All original App62 and Stage1UI10 inputs plus the structural UIKit and callback navigation sources required\")\n"
+        }
+      ],
+      "forwardWholeExact": true,
+      "reverseWholeExact": true
+    }
+  ],
+  "modifiedPairs": 3,
+  "wholeAdditions": 1,
+  "allForwardReverseExact": true
+}

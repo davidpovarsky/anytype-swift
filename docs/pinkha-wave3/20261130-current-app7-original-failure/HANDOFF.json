@@ -1,0 +1,134 @@
+{
+  "schema": "app7-original-custody-causal-source-handoff-v1",
+  "repository": "davidpovarsky/anytype-swift",
+  "status": "ACTUAL_APP_COMMAND_FAIL_ORIGINAL_CUSTODY_AND_SOURCE_PEER_CLOSED",
+  "run": 46368741556,
+  "attempt": 1,
+  "source": {
+    "path": "source.original.swift",
+    "git": "20420e0576cf0634fb6a266eaf53c97a25d93265",
+    "bytes": 55563,
+    "sha256": "05767e33a0e169e7e8beb4a4c29137f59c33d74e1794e74c7837dbd52575d0bc"
+  },
+  "job": 141680404463,
+  "index": {
+    "git": "686c14484c89a4c8037a57776339fd507925686c",
+    "bytes": 13271,
+    "sha256": "9e0aac795b12125efcbfdfdf20f7b9e9902b2a7b4fbc70157284016787201bce"
+  },
+  "proposedAdditivePrefix": "docs/pinkha-wave3/20261130-current-app7-original-failure",
+  "packet": {
+    "files": 51,
+    "bytes": 1198257,
+    "uniqueGitBodies": 49,
+    "allWholePrimaryReadbacks": true
+  },
+  "actualArtifact": {
+    "id": 15355450874,
+    "name": "pinkha-current-native-evidence-46368741556-1",
+    "bytes": 446517188,
+    "sha256": "2b6bab6806d411a58086056477a09a52f082ef0dc1cc72122c0524af2974ac5f",
+    "expires": "2026-12-14T07:18:12Z",
+    "connectorFileID": "file_00000000572481f49ba972a2319622af",
+    "originalDownloads": 1,
+    "localPath": "/workspace/scratch/ae335eba85e3/apple_release/app7-original-custody/app.evidence.original.zip",
+    "wholeMembers": 758,
+    "expandedBytes": 484256927,
+    "wholeZipAndMemberHashCRCQualified": true,
+    "libraryCustody": "ROOT_OWNED_ROUTE_NOT_YET_CONFIRMED_TO_THIS_CUSTODIAN"
+  },
+  "originalCompilerLog": {
+    "zipMember": "commands/app/original.log",
+    "localPath": "/workspace/scratch/ae335eba85e3/apple_release/app7-original-custody/app.compiler.original.log",
+    "bytes": 13734296,
+    "sha256": "ad779e7808ef3477b9ae0b2579dae7770e3aa319261720cfac30249b2f4c8a21",
+    "lines": 64894,
+    "completeRetained": true
+  },
+  "qualification": {
+    "path": "qualification.json",
+    "git": "c5e3473afe30c646382443abe1fa81be21e65399",
+    "bytes": 28262,
+    "sha256": "8c7b92a73094602da79141fcd3e778e0f9d29794bb964995395e7f1e36dc8e80"
+  },
+  "actualIntake": {
+    "path": "intake/receipt.json",
+    "git": "8e5a30fa9ffce3bef34ffb8c01753105c432a133",
+    "bytes": 1706,
+    "sha256": "eeb73123d92c4d5af50c61b5d89686d42981240865f3e9dbcc12afe1501dbead"
+  },
+  "originalAppResult": {
+    "path": "originals/commands/app/result.json",
+    "git": "14c5162a0f9b3820215721001c6879797edd1bac",
+    "bytes": 2274,
+    "sha256": "437d2cb2e8d00a88cc39924e0854e66e70ae5760965208ce8cfdb7de3eca554f"
+  },
+  "completeCompilerContexts": {
+    "path": "intake/causal-contexts.original.json",
+    "git": "2af0440a92645d9112d584d5226791cd5cd1046d",
+    "bytes": 70379,
+    "sha256": "08afcbc4e6b6064d6edcdd4b596af31c50fb3be63715f339d1967e8506c026b7"
+  },
+  "actualFailure": {
+    "path": "originals/failure.json",
+    "git": "de205efe391e3c89d6a6fb970bbbdc96c2c6af06",
+    "bytes": 209345,
+    "sha256": "49d414676daa905baef38609597ea60f0a4008d191bb65470f0438056df24045"
+  },
+  "wholeZIPIndex": {
+    "path": "intake/app.zip-members.original.json",
+    "git": "82d926cb8694f00e4c317377202d7858940d427c",
+    "bytes": 174633,
+    "sha256": "e18b2fc178452139cddd1d5fbef1a4730f4e1f9a12e5c0fd946381b41b1624a0"
+  },
+  "sourcePeer": {
+    "path": "fix-independent-peer.json",
+    "git": "cd6d4b50bb4f8847524deac86c5b4dfd490f2635",
+    "bytes": 2470,
+    "sha256": "13881a2cd5f44171fa355e772ece176b9115a4fa7032633128a0d2d95c8ed8a6"
+  },
+  "causal": {
+    "uniqueGenuineCompilerErrors": 1,
+    "repositoryPath": "AnyTypeTests/Pinkha/AnyNativeAttachmentMountedRecoveryTests.swift",
+    "line": 640,
+    "column": 13,
+    "diagnostic": "failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)",
+    "method": "MountedAttachmentHTTPFixture.stop() async throws",
+    "expression": "try await withCheckedThrowingContinuation { continuation in",
+    "sourceBeforeGit": "20420e0576cf0634fb6a266eaf53c97a25d93265",
+    "rootAuthoredAfterGit": "32d0e2753b0ccf0ccb0fddd6a9fa231da9220896",
+    "fix": "Explicit CheckedContinuation<Void, any Error> parameter, matching the existing stopWaiter field; every other source byte remains unchanged.",
+    "fixAcceptance": "SOURCE_ONLY_NOT_COMPILED"
+  },
+  "ownership": {
+    "originalCommands": 133,
+    "allFinalGroupsAbsent": true,
+    "allNoSignals": true,
+    "allNoCleanupErrors": true,
+    "appExitCode": 65,
+    "appPGID": 23397
+  },
+  "scope": {
+    "mainLinkAndFrameworkSigningObserved": true,
+    "wholeAppAcceptance": false,
+    "UIBuildAcceptance": false,
+    "testsExecuted": 0,
+    "reusableProductUpload": "SKIPPED",
+    "noGeneratorNativeCompilerReplay": true,
+    "noRefPublicationOrDispatch": true
+  },
+  "preparationDiagnostics": {
+    "path": "preparation-diagnostics.json",
+    "git": "fe672384bc4d1b832debef0e58203e8d74fcf0b3",
+    "bytes": 998,
+    "sha256": "5bd364619957ecb7afc64ae8ffdf4ace0c9d83af6bb75e532ee4e5cfcbb6fa64"
+  },
+  "providerOriginals": {
+    "path": "providers.original.json",
+    "git": "65097f262ee6d227dd013332f47d3661487633e6",
+    "bytes": 95711,
+    "sha256": "9607ca6d128240356ac4ecaae334c3596043f715ecea575c7c468ec7598db8f4"
+  },
+  "privateCapabilityPolicy": "No capability URL or credential is included. Exact private provider body is retained locally with its whole SHA in public provenance.",
+  "next": "Root may integrate the additive originals and independently reviewed one-line fix together with its other source-ready changes. Any next full App build remains Root-owned."
+}

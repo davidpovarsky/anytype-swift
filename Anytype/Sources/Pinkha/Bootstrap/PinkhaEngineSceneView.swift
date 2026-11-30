@@ -16,6 +16,54 @@ enum PinkhaAppEngine: String, CaseIterable, Identifiable {
     var name: String { self == .heart ? "Heart" : "Any" }
 }
 
+
+/// Keeps only the latest requested engine navigation. The original MiniApps
+/// routers retain every authenticated request and still own account matching,
+/// document routing, result application and acknowledgement.
+@MainActor
+final class PinkhaEngineCallbackSelection {
+    struct Selection: Equatable {
+        let engine: PinkhaAppEngine
+        let scene: String
+    }
+
+    private(set) var pending: Selection?
+
+    func retain(_ engine: PinkhaAppEngine, for scene: String) {
+        guard !scene.isEmpty else { return }
+        pending = Selection(engine: engine, scene: scene)
+    }
+
+    func discard() { pending = nil }
+
+    func discard(for scene: String) {
+        if pending?.scene == scene { pending = nil }
+    }
+
+    /// The original transition owns serialization. Take nothing while its
+    /// native drain is busy or the callback's receiving scene is unavailable.
+    func drain(
+        transitionBusy: @MainActor () -> Bool,
+        sceneVisible: @MainActor (String) -> Bool,
+        select: @MainActor (PinkhaAppEngine, String) async -> Void
+    ) async {
+        guard !Task.isCancelled, !transitionBusy(),
+              let selection = pending, sceneVisible(selection.scene) else { return }
+        pending = nil
+        await select(selection.engine, selection.scene)
+    }
+
+    /// Failure/cancellation stops automatic navigation, without removing the
+    /// original callback from either engine's account-scoped result queue.
+    func transitionFinished(succeeded: Bool, cancelled: Bool) -> Bool {
+        guard succeeded, !cancelled else {
+            pending = nil
+            return false
+        }
+        return pending != nil
+    }
+}
+
 /// There is one native Any controller per process and one presentation lease.
 /// Existing Heart scenes retain their coordinator, editor state and native account.
 @MainActor @Observable
@@ -31,6 +79,7 @@ final class PinkhaEngineSceneOwner {
     private var restored = false
     private var visibleScenes = Set<String>()
     private var heartMiniAppsHold: UUID?
+    @ObservationIgnored private let callbackSelection = PinkhaEngineCallbackSelection()
 
     // One source review owns one actual Full wallet session until native close
     // succeeds. A failed close retains that ownership for a visible retry.
@@ -422,15 +471,43 @@ final class PinkhaEngineSceneOwner {
     func restore(for scene: String) async {
         visibleScenes.insert(scene)
         await refreshSourceSelection()
-        guard !restored else { return }
-        restored = true
-        if UserDefaults.standard.string(forKey: Self.preferenceKey) == PinkhaAppEngine.any.rawValue {
-            await select(.any, for: scene)
+        if !restored {
+            restored = true
+            // A cold callback can arrive before this scene is registered.
+            // Its engine intent takes precedence over the saved preference.
+            if callbackSelection.pending?.scene != scene,
+               UserDefaults.standard.string(forKey: Self.preferenceKey) == PinkhaAppEngine.any.rawValue {
+                await select(.any, for: scene, retainingSource: nil)
+            }
         }
+        await drainCallbackSelection()
     }
 
     func select(_ selected: PinkhaAppEngine, for scene: String) async {
+        // An explicit user selection supersedes only the queued navigation.
+        // Original MiniApps results remain retained by their existing owners.
+        callbackSelection.discard()
         await select(selected, for: scene, retainingSource: nil)
+    }
+
+    func selectForOpenURL(_ selected: PinkhaAppEngine, for scene: String) async {
+        callbackSelection.retain(selected, for: scene)
+        await drainCallbackSelection()
+    }
+
+    private func drainCallbackSelection() async {
+        await callbackSelection.drain(
+            transitionBusy: { self.switching },
+            sceneVisible: { self.visibleScenes.contains($0) },
+            select: { selected, scene in
+                await self.select(selected, for: scene, retainingSource: nil)
+            })
+    }
+
+    private func finishEngineTransition(succeeded: Bool) {
+        switching = false
+        guard callbackSelection.transitionFinished(succeeded: succeeded, cancelled: Task.isCancelled) else { return }
+        Task { [weak self] in await self?.drainCallbackSelection() }
     }
 
     private func select(_ selected: PinkhaAppEngine, for scene: String,
@@ -438,7 +515,8 @@ final class PinkhaEngineSceneOwner {
         guard !switching, !scene.isEmpty,
               selected != engine || (selected == .any && anyWindow != scene) || problem != nil else { return }
         switching = true
-        defer { switching = false }
+        var completed = false
+        defer { finishEngineTransition(succeeded: completed) }
         UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder),
                                         to: nil, from: nil, for: nil)
         do {
@@ -496,6 +574,7 @@ final class PinkhaEngineSceneOwner {
             }
             UserDefaults.standard.set(selected.rawValue, forKey: Self.preferenceKey)
             problem = nil
+            completed = true
         } catch {
             // Never reinterpret an incomplete transition as a successful engine switch.
             // Data and native account credentials stay in their existing private stores.
@@ -522,6 +601,7 @@ final class PinkhaEngineSceneOwner {
     }
 
     func releaseWindow(_ scene: String) async {
+        callbackSelection.discard(for: scene)
         visibleScenes.remove(scene)
         if importedWindow == scene || anyWindow == scene {
             await dismissImportedDocuments()
@@ -532,7 +612,7 @@ final class PinkhaEngineSceneOwner {
         }
         guard anyWindow == scene, !switching else { return }
         switching = true
-        defer { switching = false }
+        defer { finishEngineTransition(succeeded: problem == nil) }
         await anyPresentation?.suspendAndWait()
         if anyWindow == scene { anyWindow = nil }
     }
@@ -632,7 +712,7 @@ struct PinkhaEngineSceneView<HeartContent: View>: View {
             // An Any return is admitted only from its immutable local SDK request.
             // Other existing links keep the original Heart routing.
             let target: PinkhaAppEngine = PinkhaEmbeddedAnyMiniAppsReturnRouter.shared.receive(url) ? .any : .heart
-            Task { await owner.select(target, for: scene) }
+            Task { await owner.selectForOpenURL(target, for: scene) }
         }
     }
 

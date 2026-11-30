@@ -45,7 +45,7 @@ CURRENT_MODES_PATH = "Tools/AnyEngineValidation/w3_current_heart_native_hosted_2
 CURRENT_MODES_SHA = "3fd4ab804dbeaf0538deaa23a3bbe97b773edbca7d872461626628ea5e135239"
 CURRENT_INPUT_HELPER_SHA = "db63f0e3aa0baab5ed0f2c0fc58aad1b0824e31814861bfcf98eec47c868634d"
 CURRENT_MEMBERSHIP_PATH = "Tools/PinkhaHostedAcceptance/current-source-membership.json"
-CURRENT_MEMBERSHIP_SHA = "7a2501bcebc8ba2e30daacf1bb6a5b780cf6dc4a7c7e272daaf3c9aa1da8b0cb"
+CURRENT_MEMBERSHIP_SHA = "ffd88b515e649ae6b35a9749bf33ec182cd9898fed4324934a1b322fe1581d0f"
 SDK_IMPORTER_SHA = "234f597c629da30045392f74e2b6d204f2bbc6349b70bdccd5562dc0db491fe2"
 SDK_SOURCE_SHA = "f15ee2c5f36f23ebf310261e7df8a6f45ba8ef4cbd689ee0b131d696ae34a9b0"
 RUNTIME_HELPER_SHA = "780bf72cf3c3671351261e25f8f7325f1853aea60e4d1e714e86bf925579aa48"
@@ -1301,13 +1301,16 @@ def main():
     require(hashlib.sha256(membership_raw).hexdigest() == CURRENT_MEMBERSHIP_SHA,
             "Frozen current complete compiler membership differs")
     membership = json.loads(membership_raw)
-    extra_source = "Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyStructuralUIKitBoundaryTests.swift"
+    extra_sources = [
+        "AnyTypeTests/Pinkha/PinkhaEngineCallbackSelectionTests.swift",
+        "Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyStructuralUIKitBoundaryTests.swift",
+    ]
     require(membership["schema"] == "pinkha-hosted-current-source-membership-v1"
-            and membership["native"] == sorted(original_membership["native"] + [extra_source])
+            and membership["native"] == sorted(original_membership["native"] + extra_sources)
             and membership["ui"] == original_membership["ui"]
-            and membership["addedNativePaths"] == [extra_source]
-            and len(membership["native"]) == 63 and len(membership["ui"]) == 10,
-            "All original App62 and Stage1UI10 inputs plus the current structural UIKit source required")
+            and membership["addedNativePaths"] == extra_sources
+            and len(membership["native"]) == 64 and len(membership["ui"]) == 10,
+            "All original App62 and Stage1UI10 inputs plus the structural UIKit and callback navigation sources required")
     membership_record, _ = retain_compiler_file(membership_path,
         EVIDENCE / "compiler-originals/runtime-source-membership.json", SOURCE,
         {"deadline": min(DEADLINE, time.monotonic() + 120), "files": 0, "bytes": 0})

@@ -1,0 +1,170 @@
+{
+  "schema": "pinkha-engine-callback-source-handoff-v1",
+  "repository": "davidpovarsky/anytype-swift",
+  "status": "SOURCE_PROPOSAL_SEALED_NOT_ACTIVATED",
+  "sourceBase": "415b3a196d1bb3f45e20a1c2dc788d736f6e7dd7",
+  "sourceBaseTree": "bcce0cdb5fb483518e2c9a4152a5131a0c530450",
+  "index": {
+    "gitBlob": "e925821561f80db310df0a4b4c0c7bfcfc239844",
+    "bytes": 9537,
+    "sha256": "974e9368c926ffd08f99ef056f63e714b0680e57cb88ebce6b206786c3f8a7b7"
+  },
+  "indexedFiles": 20,
+  "indexedWholeBytes": 439404,
+  "allWholePrimaryReadback": true,
+  "selectedTreeElements": [
+    {
+      "path": "Anytype/Sources/Pinkha/Bootstrap/PinkhaEngineSceneView.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31be704106c46c74dce3f50eb532ceb4739c9235"
+    },
+    {
+      "path": "AnyTypeTests/Pinkha/PinkhaEngineCallbackSelectionTests.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd6c2783954c5c83767c8b8b7347495f30fbe344"
+    },
+    {
+      "path": "Tools/PinkhaHostedAcceptance/current-source-membership.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6afd7c53b4e00d3f177085b3cea1b5ee0177598b"
+    },
+    {
+      "path": "Tools/PinkhaHostedAcceptance/build_current.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a3f081ecfee793922804b7720e3787164f53a37b"
+    }
+  ],
+  "preservation": {
+    "wholeInverse": {
+      "path": "whole-source-inverse.json",
+      "mode": "100644",
+      "bytes": 10080,
+      "sha256": "05011712a6c0bc7558fd4d7eafadf9a691873e7f7b674fe2885a6e037e832491",
+      "gitBlob": "64f98476a3c148067740f83909088d3fa55e0eff",
+      "wholePrimaryReadback": true,
+      "readbackOrigin": "new immutable whole primary readback"
+    },
+    "modifiedPairs": 3,
+    "wholeAddition": 1,
+    "forwardReverseByteSplices": 17,
+    "authoredSceneSpliceGroups": 7,
+    "methodPreservation": {
+      "path": "method-preservation.json",
+      "mode": "100644",
+      "bytes": 12911,
+      "sha256": "1d2b5e515603b664f81cc0584ebf13cb96fb61f67f67c11ccb8e1cea62f7a301",
+      "gitBlob": "0424214a855a155c283e7e6622ae2af25d615133",
+      "wholePrimaryReadback": true,
+      "readbackOrigin": "new immutable whole primary readback"
+    },
+    "unchangedSceneOwnerMethods": 20,
+    "unchangedAppCallerDeclarations": 33,
+    "originalTransitionBody": "Whole exact after removing only new completed marker and completion-defer follower; original guards and all native/migration services remain in original order.",
+    "sourceRetentionMap": "Unchanged 6ecac5c7c4e97eb531668d965c558aea26a25189,153 rows; no existing EngineScene row.",
+    "all29ModuleRootsUnchanged": true,
+    "originalSourceProjectAndEntitlementsUnchanged": true,
+    "originalAnyHeartCallbackAuthenticationQueuesCASCancellationACK": "UNCHANGED"
+  },
+  "sourceQualification": {
+    "path": "source-qualification.json",
+    "mode": "100644",
+    "bytes": 5799,
+    "sha256": "bf079465bfe8d6dadea41213f8b3bb522b9f00ee54d2fa23381c177cafb3374e",
+    "gitBlob": "347c008236550ca8fef028cd1e7221095e957418",
+    "wholePrimaryReadback": true,
+    "readbackOrigin": "new immutable whole primary readback"
+  },
+  "validation": {
+    "path": "validation-plan.ready-false.json",
+    "mode": "100644",
+    "bytes": 5407,
+    "sha256": "2764e47c02873ddabc668fa062b33449ebd5968fa2df3ff4bf98731c185952eb",
+    "gitBlob": "c90b61f4fdaa4f09060e79effd6b57e567fa0054",
+    "wholePrimaryReadback": true,
+    "readbackOrigin": "new immutable whole primary readback"
+  },
+  "sourceInputs": {
+    "path": "source-inputs.json",
+    "mode": "100644",
+    "bytes": 8634,
+    "sha256": "43b4d028b724f324d273f6bb31fa9236d905cd52da5e5e346b03ff2e8af4d61e",
+    "gitBlob": "dfd1ad79501cc72bbdd8f5d9e2df5212205c1a12",
+    "wholePrimaryReadback": true,
+    "readbackOrigin": "new immutable whole primary readback"
+  },
+  "diff": {
+    "path": "complete-source.diff",
+    "mode": "100644",
+    "bytes": 22139,
+    "sha256": "c62265080331aa2922481033fc226030641e1cc770b07845ea39f250a3e715b0",
+    "gitBlob": "cad64196b1f4e1ab13b23c84aed6b4e44ead525b",
+    "wholePrimaryReadback": true,
+    "readbackOrigin": "new immutable whole primary readback"
+  },
+  "scope": {
+    "problem": "During an awaited engine transition, the original URL handler retains the callback but loses its engine-navigation intent at the switching guard.",
+    "repair": "Retain only latest engine/scene navigation, resume after the actual transition completes, honor visible scene and cold restoration, stop automatic navigation on failure/cancellation, and preserve explicit manual selection.",
+    "tests": "Eight deterministic production-relay component methods, not original Mini8/native/companion acceptance.",
+    "testPath": "AnyTypeTests/Pinkha/PinkhaEngineCallbackSelectionTests.swift",
+    "originalMethodsAndAssertionsTouched": false,
+    "compilerMembership": "All original63 native and10 UI source paths preserved plus exactly the new callback test=64/10; actual FileLists and retained whole source inputs remain required."
+  },
+  "actualStaticChecks": {
+    "callerASTParses": 2,
+    "separateInactiveFutureReceiverASTParses": 1,
+    "SwiftASTOrCompile": "NOT_RUN",
+    "newEightUnitMethods": "NOT_RUN",
+    "allProductRuntime": "NOT_RUN"
+  },
+  "futureConsumer": {
+    "map": {
+      "path": "consumer-followers.ready-false.json",
+      "mode": "100644",
+      "bytes": 3492,
+      "sha256": "196890b81a7e9cdeaddd8f26cd785d7e73d808666d483e14f91713c1c0c3c296",
+      "gitBlob": "ddbbc9d4582a27cfd7ea3070c2244e721bf3986b",
+      "wholePrimaryReadback": true,
+      "readbackOrigin": "new immutable whole primary readback"
+    },
+    "exactInactiveMini8Receiver": {
+      "path": "followers/future_mounted_admission.py",
+      "mode": "100644",
+      "bytes": 70508,
+      "sha256": "1b05c891616b9cf2337dd5c1de5885de7fb362d8158261df13c47fdada7d21fd",
+      "gitBlob": "bf7d7aba3169c6d3e77cdbd7fa1baf2c2d314dd6",
+      "wholePrimaryReadback": true,
+      "readbackOrigin": "new immutable whole primary readback"
+    },
+    "exactInverse": {
+      "path": "followers/future-mounted-admission-inverse.json",
+      "mode": "100644",
+      "bytes": 1989,
+      "sha256": "38cbf7bf914b8c7974f620b8e48eb6e53032394afbd336ba9ed222496533965c",
+      "gitBlob": "0cc59243fda9e9fb5d2790a57ac13c451d7d30b0",
+      "wholePrimaryReadback": true,
+      "readbackOrigin": "new immutable whole primary readback"
+    },
+    "selectedInThisFourPathProposal": false,
+    "requiresRootBoundFinalSourceAndActualProducts": true,
+    "productRefs": null,
+    "companionRefs": null,
+    "existingMini8SelectorsChanged": false,
+    "editor4ScopeChanged": false
+  },
+  "originalCheckerRefusal": {
+    "path": "qualification-attempt1.refusal.json",
+    "mode": "100644",
+    "bytes": 502,
+    "sha256": "0c117bc8aeb0f3501f2767c06c224d2c0c416757996a0acd6afb5c56dbf22fef",
+    "gitBlob": "c7ee539299c26a0aa9dfb7f2ff76bb7528c9b03f",
+    "wholePrimaryReadback": true,
+    "readbackOrigin": "new immutable whole primary readback"
+  },
+  "rootComposition": "Root owns the current final lease and may compose these four exact paths over its later additive central source alongside its independent App7 continuation annotation. No refs or active requests were changed here.",
+  "Otzaria": "External positive adoption/source mapping remains060a6c6f/e499cc18. No external5000 migration, producer SDK65bc, native artifact or named Anytype adoption credit is inferred from this routing repair.",
+  "ready": false
+}
