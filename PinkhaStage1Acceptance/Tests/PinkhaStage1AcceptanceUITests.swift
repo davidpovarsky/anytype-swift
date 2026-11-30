@@ -1,4 +1,5 @@
 import CryptoKit
+import NaturalLanguage
 import XCTest
 
 @MainActor
@@ -1060,7 +1061,7 @@ final class PinkhaStage1AcceptanceUITests: XCTestCase {
         XCTAssertTrue(written.waitForExistence(timeout: 30))
         let blockIdentifier = written.identifier
         XCTAssertTrue(blockIdentifier.hasPrefix("pinkha.stage1.body."))
-        assertRuntimeDirection(on: written, document: .pinkha)
+        assertRuntimeDirection(on: written, document: .pinkha, content: marker)
         let objectID = try XCTUnwrap(fixtureObjectIDs[.pinkha])
         let editorIdentifier = "pinkha-ui27-editor:\(fixtureSpaceID):\(objectID)"
         let editor = app.otherElements[editorIdentifier]
@@ -1098,7 +1099,7 @@ final class PinkhaStage1AcceptanceUITests: XCTestCase {
         let retained = editorBody(containing: marker)
         XCTAssertTrue(retained.waitForExistence(timeout: 30))
         XCTAssertEqual(retained.identifier, blockIdentifier)
-        assertRuntimeDirection(on: retained, document: .pinkha)
+        assertRuntimeDirection(on: retained, document: .pinkha, content: marker)
         attachScreenshot(named: "unified-heart-after-switch")
 
         launch(document: .pinkha)
@@ -1108,7 +1109,7 @@ final class PinkhaStage1AcceptanceUITests: XCTestCase {
         XCTAssertEqual(reopened.identifier, blockIdentifier)
         XCTAssertTrue(app.otherElements[editorIdentifier].isHittable)
         XCTAssertEqual(app.buttons["pinkha.engine.selector"].value as? String, "Heart")
-        assertRuntimeDirection(on: reopened, document: .pinkha)
+        assertRuntimeDirection(on: reopened, document: .pinkha, content: marker)
         attachScreenshot(named: "unified-heart-cold-reopen")
     }
 
@@ -1128,7 +1129,7 @@ final class PinkhaStage1AcceptanceUITests: XCTestCase {
             let typedRow = editorBody(containing: line)
             XCTAssertTrue(typedRow.waitForExistence(timeout: 20), "Entered line missing: \(line)")
             XCTAssertTrue(typedBlockIDs.insert(typedRow.identifier).inserted, "Enter reused a previously typed block")
-            assertRuntimeDirection(on: typedRow, document: kind)
+            assertRuntimeDirection(on: typedRow, document: kind, content: line)
             if index > 0 {
                 let direction = expectsRTL ? "rtl" : "ltr"
                 expectation(for: NSPredicate(format: "label CONTAINS %@", "accepted-first-insertion-\(direction)"), evaluatedWith: typedRow)
@@ -1161,7 +1162,7 @@ final class PinkhaStage1AcceptanceUITests: XCTestCase {
             let row = editorBody(containing: line)
             XCTAssertTrue(row.waitForExistence(timeout: 60), "Line did not survive relaunch: \(line)")
             XCTAssertTrue(reopenedIDs.insert(row.identifier).inserted)
-            assertRuntimeDirection(on: row, document: kind)
+            assertRuntimeDirection(on: row, document: kind, content: line)
         }
         XCTAssertEqual(reopenedIDs, typedBlockIDs, "Enter-created block identities changed after relaunch")
         attachScreenshot(named: "\(directionName)-\(kind.rawValue)-multiblock-reopened")
@@ -1189,7 +1190,7 @@ final class PinkhaStage1AcceptanceUITests: XCTestCase {
         body = editorBody(containing: enteredText)
         XCTAssertTrue(body.waitForExistence(timeout: 20))
 
-        assertRuntimeDirection(on: body, document: kind)
+        assertRuntimeDirection(on: body, document: kind, content: enteredText)
         attachScreenshot(named: "\(directionName)-\(kind.rawValue)-entry")
 
         let window = app.windows.firstMatch
@@ -1207,7 +1208,7 @@ final class PinkhaStage1AcceptanceUITests: XCTestCase {
         openDocumentIfNeeded(kind)
         let bodyAfterFullScreenPop = editorBody(containing: enteredText)
         XCTAssertTrue(bodyAfterFullScreenPop.waitForExistence(timeout: 60))
-        assertRuntimeDirection(on: bodyAfterFullScreenPop, document: kind)
+        assertRuntimeDirection(on: bodyAfterFullScreenPop, document: kind, content: enteredText)
 
         performInteractiveBack(
             in: app.windows.firstMatch,
@@ -1222,7 +1223,7 @@ final class PinkhaStage1AcceptanceUITests: XCTestCase {
         openDocumentIfNeeded(kind)
         let reopenedBody = editorBody(containing: enteredText)
         XCTAssertTrue(reopenedBody.waitForExistence(timeout: 60), "\(kind.rawValue) did not reopen")
-        assertRuntimeDirection(on: reopenedBody, document: kind)
+        assertRuntimeDirection(on: reopenedBody, document: kind, content: enteredText)
         XCTAssertTrue(
             String(describing: reopenedBody.value).contains(enteredText),
             "Entered text did not survive close and reopen for \(kind.rawValue)"
@@ -1295,10 +1296,24 @@ final class PinkhaStage1AcceptanceUITests: XCTestCase {
 
     private func assertRuntimeDirection(
         on body: XCUIElement,
-        document kind: DocumentKind
+        document kind: DocumentKind,
+        content: String? = nil
     ) {
         let direction = expectsRTL ? "rtl" : "ltr"
-        let alignment = expectsRTL ? "right" : "left"
+        let interfaceAlignment = expectsRTL ? "right" : "left"
+        let alignment: String
+        // Derive the expectation from the original fixture text, never from the
+        // App's reported alignment. Mixed-language fixtures keep their exact bytes.
+        if let content, !content.isEmpty,
+           let language = NLLanguageRecognizer.dominantLanguage(for: content)?.rawValue {
+            switch NSLocale.characterDirection(forLanguage: language) {
+            case .rightToLeft: alignment = "right"
+            case .leftToRight: alignment = "left"
+            default: alignment = interfaceAlignment
+            }
+        } else {
+            alignment = interfaceAlignment
+        }
         let requiredFragments = [
             "document-\(kind.rawValue)",
             "app-language-\(appLanguage)",

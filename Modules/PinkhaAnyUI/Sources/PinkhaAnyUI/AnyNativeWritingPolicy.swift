@@ -4,6 +4,8 @@ import PinkhaAnyHost
 
 /// The preserved application writing policy owns automatic alignment. Native
 /// direction/alignment keys are storage bindings; rendering never writes them.
+/// An explicit native base direction remains separate from automatic alignment,
+/// which follows recognized visible content or falls back to the interface.
 public enum AnyNativeWritingPolicy {
     public static func resolve(block: AnyEditorBlock, visibleText: String,
                                interfaceDirection: PinkhaLayoutDirection,
@@ -24,7 +26,7 @@ public enum AnyNativeWritingPolicy {
         }
         let decision = PinkhaWritingDirectionPolicy.resolve(.init(
             isEmpty: visibleText.isEmpty, interfaceDirection: interfaceDirection,
-            detectedTextDirection: explicitDirection ?? detectedTextDirection,
+            detectedTextDirection: detectedTextDirection,
             persistedAlignment: persisted,
             alignmentWasExplicit: block.native["style"]?["pinkhaAlignmentWasExplicit"]?.bool == true))
         return .init(baseWritingDirection: explicitDirection ?? decision.baseWritingDirection,

@@ -20,17 +20,57 @@ struct PinkhaWritingDirectionPolicyTests {
         #expect(decision.alignment == alignment)
     }
 
-    @Test("Content direction is respected without changing the application default alignment")
+    @Test("Recognized content owns automatic alignment across both interface directions")
     func contentDirectionDoesNotOwnDefaultAlignment() {
+        // Keep the original selector while replacing its superseded policy expectation.
+        for interface in [PinkhaLayoutDirection.leftToRight, .rightToLeft] {
+            for content in [PinkhaLayoutDirection.leftToRight, .rightToLeft] {
+                for stored in [PinkhaParagraphAlignment?.none, .left, .right, .natural] {
+                    let decision = resolve(
+                        isEmpty: false,
+                        interfaceDirection: interface,
+                        detectedTextDirection: content,
+                        persistedAlignment: stored
+                    )
+
+                    #expect(decision.baseWritingDirection == content)
+                    #expect(decision.alignment == (content == .rightToLeft ? .right : .left))
+                }
+            }
+        }
+    }
+
+    @Test("Unresolved non-empty content falls back to the current interface", arguments: [
+        PinkhaLayoutDirection.leftToRight, .rightToLeft
+    ])
+    func unresolvedContentUsesInterfaceDirection(direction: PinkhaLayoutDirection) {
+        for stored in [PinkhaParagraphAlignment?.none, .left, .right, .natural] {
+            let decision = resolve(
+                isEmpty: false,
+                interfaceDirection: direction,
+                detectedTextDirection: nil,
+                persistedAlignment: stored
+            )
+
+            #expect(decision.baseWritingDirection == direction)
+            #expect(decision.alignment == (direction == .rightToLeft ? .right : .left))
+        }
+    }
+
+    @Test("Cleared content cannot retain an earlier detected direction", arguments: [
+        PinkhaLayoutDirection.leftToRight, .rightToLeft
+    ])
+    func emptyContentIgnoresEarlierDetection(direction: PinkhaLayoutDirection) {
+        let previous: PinkhaLayoutDirection = direction == .rightToLeft ? .leftToRight : .rightToLeft
         let decision = resolve(
-            isEmpty: false,
-            interfaceDirection: .leftToRight,
-            detectedTextDirection: .rightToLeft,
-            persistedAlignment: .right
+            isEmpty: true,
+            interfaceDirection: direction,
+            detectedTextDirection: previous,
+            persistedAlignment: previous == .rightToLeft ? .right : .left
         )
 
-        #expect(decision.baseWritingDirection == .rightToLeft)
-        #expect(decision.alignment == .left)
+        #expect(decision.baseWritingDirection == direction)
+        #expect(decision.alignment == (direction == .rightToLeft ? .right : .left))
     }
 
     @Test("Explicit user alignment survives every application direction", arguments: [
@@ -54,7 +94,7 @@ struct PinkhaWritingDirectionPolicyTests {
         #expect(decision.alignment == alignment)
     }
 
-    @Test("Ambiguous old left and right values follow the current app language", arguments: [
+    @Test("Ambiguous old left and right values follow recognized content for display", arguments: [
         (PinkhaParagraphAlignment.left, PinkhaLayoutDirection.rightToLeft, PinkhaParagraphAlignment.right),
         (PinkhaParagraphAlignment.right, PinkhaLayoutDirection.leftToRight, PinkhaParagraphAlignment.left)
     ])

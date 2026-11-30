@@ -1,0 +1,333 @@
+{
+  "schema": "pinkha-ui02-source-pins-inverse-v1",
+  "baseCommit": "f7ce4474e94c9afe9456c5a51f64f03d7347f6d5",
+  "pairs": [
+    {
+      "path": "Tools/PinkhaCurrentProductEditor/current_editor_admission.py",
+      "mode": "100644",
+      "purpose": "Exact current Application Stage1 successor; all legacy source checks retained",
+      "before": {
+        "bytes": 64571,
+        "sha256": "50bffa95cf602ba0d0f0cea3877c36ba12b20cf694242d1d8b43a6fd6c1949ca",
+        "gitBlob": "4ba18eb07a7f34e8bc9ec65cf69c34ee652d0a60"
+      },
+      "after": {
+        "bytes": 65026,
+        "sha256": "0758c7316441fde657dd2431af4c97a7fb7f0bcdcc45f5c295cfe7a9f165bfc5",
+        "gitBlob": "d71e30ac1538f7d675a5425d753859b3406484b0"
+      },
+      "operations": [
+        {
+          "beforeOffset": 3805,
+          "beforeBytes": 0,
+          "afterOffset": 3805,
+          "afterBytes": 368,
+          "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "afterSHA256": "5cc53196ad95b6b79f93129733b9eef2116e8789a2df564fcdea312d2cc87379",
+          "beforeUTF8": "",
+          "afterUTF8": "}\n# UI02 changes only the current Application Stage1 expectation source.\n# The complete packages-v1 witness dictionary and validator stay unchanged.\nREQUIRED_APPLICATION_EDITOR_SOURCES = {\n    **REQUIRED_EDITOR_SOURCES,\n    \"PinkhaStage1Acceptance/Tests/PinkhaStage1AcceptanceUITests.swift\":\n        \"4a88371fc0f14ac24b55cbf7270a227434385468abca6d8b235cdd17cc38dd1f\",\n"
+        },
+        {
+          "beforeOffset": 56124,
+          "beforeBytes": 89,
+          "afterOffset": 56492,
+          "afterBytes": 176,
+          "beforeSHA256": "dcabb9feeb80a6cb75883e05edd653ee7302d168c67eb0cd1b41bbb2923dceea",
+          "afterSHA256": "cd78430e1109881895a2598a9d0a58f917c12984c71246591a2f90b5fa539625",
+          "beforeUTF8": "    application_base = dict(globals(), REQUIRED_MOUNTED_SOURCES=REQUIRED_EDITOR_SOURCES)\n",
+          "afterUTF8": "    application_base = dict(globals(), REQUIRED_MOUNTED_SOURCES=(\n        REQUIRED_APPLICATION_EDITOR_SOURCES if source_mode == \"application-v1\" else REQUIRED_EDITOR_SOURCES))\n"
+        }
+      ],
+      "wholeForwardExact": true,
+      "wholeInverseExact": true
+    },
+    {
+      "path": "Tools/PinkhaCurrentProductEditor/requests/current-editor.application.inactive.json",
+      "mode": "100644",
+      "purpose": "Inactive exact transitive reader pins and current UI02 Stage1 witness",
+      "before": {
+        "bytes": 21635,
+        "sha256": "f9dfe4bb43d9413317ccfe525523accaa5130e72279a8948b24ae50dc5289a3d",
+        "gitBlob": "a03ba77ae391bb2f5dacab96200d76d89025ad22"
+      },
+      "after": {
+        "bytes": 21635,
+        "sha256": "791f08a8af6c8ad2a03026ff735a12220041c9c0a8e3406d31419a65e4cbcd04",
+        "gitBlob": "9b3114807e7a2a9f27355051f3792c09acfbe4b6"
+      },
+      "operations": [
+        {
+          "beforeOffset": 2108,
+          "beforeBytes": 173,
+          "afterOffset": 2108,
+          "afterBytes": 173,
+          "beforeSHA256": "053b92abb80939bc069582991cfbefd2d73e5854183d71f89c75d18c4f30eb43",
+          "afterSHA256": "0564467192a513b75a39929ebbb4bbe2ac304974d2c4a472064b8a9ada6c79e1",
+          "beforeUTF8": "        \"bytes\": 103720,\n        \"gitBlob\": \"9e1766d81529f1716f13ffb8a5f146dc4ade8e43\",\n        \"sha256\": \"c1e37371ce061cfec1ec6d30fc2f55a0df0e477f9727ffd96d635f46e91e0906\"\n",
+          "afterUTF8": "        \"bytes\": 104568,\n        \"gitBlob\": \"8f1c652879662a21f8f2f275830a499afb133c09\",\n        \"sha256\": \"4a88371fc0f14ac24b55cbf7270a227434385468abca6d8b235cdd17cc38dd1f\"\n"
+        },
+        {
+          "beforeOffset": 5562,
+          "beforeBytes": 166,
+          "afterOffset": 5562,
+          "afterBytes": 166,
+          "beforeSHA256": "8cb995ebc687c99bb3683f02658e5b95bdc085a2a54e5fae674663967f1ce35c",
+          "afterSHA256": "0c20301abd39e6065bd3b960affe73ea06ec688bb1f6c702773d72da1bdd1bf7",
+          "beforeUTF8": "      \"bytes\": 64571,\n      \"sha256\": \"50bffa95cf602ba0d0f0cea3877c36ba12b20cf694242d1d8b43a6fd6c1949ca\",\n      \"gitBlob\": \"4ba18eb07a7f34e8bc9ec65cf69c34ee652d0a60\"\n",
+          "afterUTF8": "      \"bytes\": 65026,\n      \"sha256\": \"0758c7316441fde657dd2431af4c97a7fb7f0bcdcc45f5c295cfe7a9f165bfc5\",\n      \"gitBlob\": \"d71e30ac1538f7d675a5425d753859b3406484b0\"\n"
+        },
+        {
+          "beforeOffset": 10341,
+          "beforeBytes": 172,
+          "afterOffset": 10341,
+          "afterBytes": 172,
+          "beforeSHA256": "fabc6419b5fb33752dff5194ed09aac9152b568fa799fdd9b955c147dde1b471",
+          "afterSHA256": "2b5198ce4ef7edd517311cb9e8373dd45a7e9b97db3acbb67af43d477a46d76e",
+          "beforeUTF8": "        \"bytes\": 64571,\n        \"sha256\": \"50bffa95cf602ba0d0f0cea3877c36ba12b20cf694242d1d8b43a6fd6c1949ca\",\n        \"gitBlob\": \"4ba18eb07a7f34e8bc9ec65cf69c34ee652d0a60\"\n",
+          "afterUTF8": "        \"bytes\": 65026,\n        \"sha256\": \"0758c7316441fde657dd2431af4c97a7fb7f0bcdcc45f5c295cfe7a9f165bfc5\",\n        \"gitBlob\": \"d71e30ac1538f7d675a5425d753859b3406484b0\"\n"
+        }
+      ],
+      "wholeForwardExact": true,
+      "wholeInverseExact": true
+    },
+    {
+      "path": "Tools/PinkhaCurrentProductEditor/requests/current-editor.inactive.json",
+      "mode": "100644",
+      "purpose": "Inactive exact transitive reader pins; legacy source selection whole",
+      "before": {
+        "bytes": 18321,
+        "sha256": "8653e69c4dc75ce6ecfec3abe8409e31e829370a65e476b88ad096e0687a6e97",
+        "gitBlob": "96c25f0bfe9de6210fbdf505390893f119c29337"
+      },
+      "after": {
+        "bytes": 18321,
+        "sha256": "79577e658c1f4776f5768a4b80eb26073c9b27e03afc4b14329c3d083ac79954",
+        "gitBlob": "291055013e2c5687861b43930cfe0f01c71ee55b"
+      },
+      "operations": [
+        {
+          "beforeOffset": 5544,
+          "beforeBytes": 166,
+          "afterOffset": 5544,
+          "afterBytes": 166,
+          "beforeSHA256": "8cb995ebc687c99bb3683f02658e5b95bdc085a2a54e5fae674663967f1ce35c",
+          "afterSHA256": "0c20301abd39e6065bd3b960affe73ea06ec688bb1f6c702773d72da1bdd1bf7",
+          "beforeUTF8": "      \"bytes\": 64571,\n      \"sha256\": \"50bffa95cf602ba0d0f0cea3877c36ba12b20cf694242d1d8b43a6fd6c1949ca\",\n      \"gitBlob\": \"4ba18eb07a7f34e8bc9ec65cf69c34ee652d0a60\"\n",
+          "afterUTF8": "      \"bytes\": 65026,\n      \"sha256\": \"0758c7316441fde657dd2431af4c97a7fb7f0bcdcc45f5c295cfe7a9f165bfc5\",\n      \"gitBlob\": \"d71e30ac1538f7d675a5425d753859b3406484b0\"\n"
+        },
+        {
+          "beforeOffset": 10324,
+          "beforeBytes": 172,
+          "afterOffset": 10324,
+          "afterBytes": 172,
+          "beforeSHA256": "fabc6419b5fb33752dff5194ed09aac9152b568fa799fdd9b955c147dde1b471",
+          "afterSHA256": "2b5198ce4ef7edd517311cb9e8373dd45a7e9b97db3acbb67af43d477a46d76e",
+          "beforeUTF8": "        \"bytes\": 64571,\n        \"sha256\": \"50bffa95cf602ba0d0f0cea3877c36ba12b20cf694242d1d8b43a6fd6c1949ca\",\n        \"gitBlob\": \"4ba18eb07a7f34e8bc9ec65cf69c34ee652d0a60\"\n",
+          "afterUTF8": "        \"bytes\": 65026,\n        \"sha256\": \"0758c7316441fde657dd2431af4c97a7fb7f0bcdcc45f5c295cfe7a9f165bfc5\",\n        \"gitBlob\": \"d71e30ac1538f7d675a5425d753859b3406484b0\"\n"
+        }
+      ],
+      "wholeForwardExact": true,
+      "wholeInverseExact": true
+    },
+    {
+      "path": "Tools/PinkhaHostedAcceptance/application-request.json",
+      "mode": "100644",
+      "purpose": "Two exact UI02 module roots; explicit inactive build request",
+      "before": {
+        "bytes": 6227,
+        "sha256": "df1a4dd525ff02c2924501dcc9961a78b10ea5e81aae5490067fcf019296f906",
+        "gitBlob": "2de00adc93593bb98b9755ebd6dccdd3296ff89e"
+      },
+      "after": {
+        "bytes": 6228,
+        "sha256": "235d5b3fb648c29b38b6bcfe9ec154bbe4aed964f3631b2b856e2e4575bdb1fb",
+        "gitBlob": "c45f846629397f4d8722a865aa2887b893f2222b"
+      },
+      "operations": [
+        {
+          "beforeOffset": 69,
+          "beforeBytes": 25,
+          "afterOffset": 69,
+          "afterBytes": 26,
+          "beforeSHA256": "5a196edc3ae8469d135e203991c925a839b53d9bc30c8be547e6585192e2afde",
+          "afterSHA256": "1f2a307cec5cc4e9d2c10528e5c6bc9b1f400b487216cdcd446afbbdfa37bde0",
+          "beforeUTF8": "  \"readyForBuild\": true,\n",
+          "afterUTF8": "  \"readyForBuild\": false,\n"
+        },
+        {
+          "beforeOffset": 4333,
+          "beforeBytes": 71,
+          "afterOffset": 4334,
+          "afterBytes": 71,
+          "beforeSHA256": "445f39eeecd60c40cce78746f28fd89ea91089baeaf30ce8d56ec432f0bb3309",
+          "afterSHA256": "0a84bb42f4b34dc08e30261c74099cb1224eb4f2502b8dd7cef3632e4db29188",
+          "beforeUTF8": "    \"Modules/PinkhaAnyUI\": \"4dff81aef5bfbf780627da65967ee8797fc11119\",\n",
+          "afterUTF8": "    \"Modules/PinkhaAnyUI\": \"b67b75103d75ab1cd667ba42ec0372e05873f430\",\n"
+        },
+        {
+          "beforeOffset": 4705,
+          "beforeBytes": 69,
+          "afterOffset": 4706,
+          "afterBytes": 69,
+          "beforeSHA256": "8c33e6992ac42a5df85c361a6ab0898dd34fbfb73fb0897043d447c6bc273d3a",
+          "afterSHA256": "fd80398689ed0800099a91e8166aa9f551094ad0124ff40964e116fc1a6ea461",
+          "beforeUTF8": "    \"Modules/PinkhaKit\": \"9f21a55bf089e0898848dcde2bdc9cdcbaa09eee\",\n",
+          "afterUTF8": "    \"Modules/PinkhaKit\": \"6f910ead857d146a3222941b4b648d231214e63b\",\n"
+        }
+      ],
+      "wholeForwardExact": true,
+      "wholeInverseExact": true
+    }
+  ],
+  "jsonLeafChanges": [
+    {
+      "path": "Tools/PinkhaCurrentProductEditor/requests/current-editor.application.inactive.json",
+      "leafChanges": [
+        {
+          "path": "/controlFiles/current_editor_admission.py/bytes",
+          "before": 64571,
+          "after": 65026
+        },
+        {
+          "path": "/controlFiles/current_editor_admission.py/gitBlob",
+          "before": "4ba18eb07a7f34e8bc9ec65cf69c34ee652d0a60",
+          "after": "d71e30ac1538f7d675a5425d753859b3406484b0"
+        },
+        {
+          "path": "/controlFiles/current_editor_admission.py/sha256",
+          "before": "50bffa95cf602ba0d0f0cea3877c36ba12b20cf694242d1d8b43a6fd6c1949ca",
+          "after": "0758c7316441fde657dd2431af4c97a7fb7f0bcdcc45f5c295cfe7a9f165bfc5"
+        },
+        {
+          "path": "/productContract/controls/admission/bytes",
+          "before": 64571,
+          "after": 65026
+        },
+        {
+          "path": "/productContract/controls/admission/gitBlob",
+          "before": "4ba18eb07a7f34e8bc9ec65cf69c34ee652d0a60",
+          "after": "d71e30ac1538f7d675a5425d753859b3406484b0"
+        },
+        {
+          "path": "/productContract/controls/admission/sha256",
+          "before": "50bffa95cf602ba0d0f0cea3877c36ba12b20cf694242d1d8b43a6fd6c1949ca",
+          "after": "0758c7316441fde657dd2431af4c97a7fb7f0bcdcc45f5c295cfe7a9f165bfc5"
+        },
+        {
+          "path": "/selection/sources/1/bytes",
+          "before": 103720,
+          "after": 104568
+        },
+        {
+          "path": "/selection/sources/1/gitBlob",
+          "before": "9e1766d81529f1716f13ffb8a5f146dc4ade8e43",
+          "after": "8f1c652879662a21f8f2f275830a499afb133c09"
+        },
+        {
+          "path": "/selection/sources/1/sha256",
+          "before": "c1e37371ce061cfec1ec6d30fc2f55a0df0e477f9727ffd96d635f46e91e0906",
+          "after": "4a88371fc0f14ac24b55cbf7270a227434385468abca6d8b235cdd17cc38dd1f"
+        }
+      ],
+      "ready": false,
+      "allOtherFieldsUnchanged": true,
+      "legacySelectionUnchanged": false
+    },
+    {
+      "path": "Tools/PinkhaCurrentProductEditor/requests/current-editor.inactive.json",
+      "leafChanges": [
+        {
+          "path": "/controlFiles/current_editor_admission.py/bytes",
+          "before": 64571,
+          "after": 65026
+        },
+        {
+          "path": "/controlFiles/current_editor_admission.py/gitBlob",
+          "before": "4ba18eb07a7f34e8bc9ec65cf69c34ee652d0a60",
+          "after": "d71e30ac1538f7d675a5425d753859b3406484b0"
+        },
+        {
+          "path": "/controlFiles/current_editor_admission.py/sha256",
+          "before": "50bffa95cf602ba0d0f0cea3877c36ba12b20cf694242d1d8b43a6fd6c1949ca",
+          "after": "0758c7316441fde657dd2431af4c97a7fb7f0bcdcc45f5c295cfe7a9f165bfc5"
+        },
+        {
+          "path": "/productContract/controls/admission/bytes",
+          "before": 64571,
+          "after": 65026
+        },
+        {
+          "path": "/productContract/controls/admission/gitBlob",
+          "before": "4ba18eb07a7f34e8bc9ec65cf69c34ee652d0a60",
+          "after": "d71e30ac1538f7d675a5425d753859b3406484b0"
+        },
+        {
+          "path": "/productContract/controls/admission/sha256",
+          "before": "50bffa95cf602ba0d0f0cea3877c36ba12b20cf694242d1d8b43a6fd6c1949ca",
+          "after": "0758c7316441fde657dd2431af4c97a7fb7f0bcdcc45f5c295cfe7a9f165bfc5"
+        }
+      ],
+      "ready": false,
+      "allOtherFieldsUnchanged": true,
+      "legacySelectionUnchanged": true
+    },
+    {
+      "path": "Tools/PinkhaHostedAcceptance/application-request.json",
+      "leafChanges": [
+        {
+          "path": "/moduleTrees/Modules/PinkhaAnyUI",
+          "before": "4dff81aef5bfbf780627da65967ee8797fc11119",
+          "after": "b67b75103d75ab1cd667ba42ec0372e05873f430"
+        },
+        {
+          "path": "/moduleTrees/Modules/PinkhaKit",
+          "before": "9f21a55bf089e0898848dcde2bdc9cdcbaa09eee",
+          "after": "6f910ead857d146a3222941b4b648d231214e63b"
+        },
+        {
+          "path": "/readyForBuild",
+          "before": true,
+          "after": false
+        }
+      ],
+      "readyForBuild": false,
+      "moduleRootsChanged": 2,
+      "moduleRootsUnchanged": 27,
+      "allOtherFieldsUnchanged": true,
+      "note": "Source proposal only. Root must compose only these exact two module roots with any separately reviewed 27.2 producer request; this historical request is not activated."
+    }
+  ],
+  "unchangedFunctions": [
+    "require",
+    "digest",
+    "git_blob",
+    "relative",
+    "original_path",
+    "physical",
+    "pin",
+    "stable_read",
+    "__init__",
+    "local",
+    "read",
+    "json",
+    "recheck",
+    "load_control",
+    "command",
+    "artifact_origin",
+    "full56",
+    "source_and_resolution",
+    "compiler_inputs",
+    "native_and_generated",
+    "sdk_materialization",
+    "companion"
+  ],
+  "changedFunctions": [
+    "admit"
+  ],
+  "legacyRequiredSourcesWhole": true,
+  "legacySourceAndResolutionWhole": true,
+  "originalAssertionsAndValidatorsRemoved": 0,
+  "newCodeDefinitions": 0,
+  "runtimeExecuted": false,
+  "compilerOrASTExecuted": false
+}

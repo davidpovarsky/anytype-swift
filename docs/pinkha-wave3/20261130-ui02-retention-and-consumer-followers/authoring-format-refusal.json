@@ -1,0 +1,12 @@
+{
+  "schema": "pinkha-ui02-json-authoring-format-refusal-v1",
+  "phase": "LOCAL_SOURCE_DERIVATION",
+  "status": "REFUSED_BEFORE_REQUEST_OUTPUT_SELECTION",
+  "cause": "Default JSON reserialization did not preserve two original literal Unicode escape sequences.",
+  "originalDerivation": "derive_followers.before-format-fix.py",
+  "preservingSuccessor": "derive_followers.py",
+  "correction": "Choose only the encoder whose whole serialization exactly reproduces the original beforeimage, then apply the named field changes.",
+  "sourceOrRuntimeExecution": false,
+  "sourceArtifactWritesOnly": true,
+  "productionOrTestExecution": 0
+}

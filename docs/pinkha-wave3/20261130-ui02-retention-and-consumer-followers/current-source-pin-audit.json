@@ -1,0 +1,157 @@
+{
+  "schema": "pinkha-ui02-current-consumer-pin-audit-v1",
+  "sourceCommit": "f7ce4474e94c9afe9456c5a51f64f03d7347f6d5",
+  "sourceProposalHandoff": "9cdc891f8bf9b877a3840c735882e3a0b2919f16",
+  "sourceProposalInverse": "64b299fd2377e9051277e9e2e3c1ad9f7a89fc4c",
+  "changedProductSourceFiles": 7,
+  "FullApp": {
+    "builder": {
+      "path": "Tools/PinkhaHostedAcceptance/build_application.py",
+      "gitBlob": "15b0f09c7b9560ee363934d567b88719aac53f49",
+      "changed": false
+    },
+    "originalInputReader": {
+      "gitBlob": "d82f216013eabf51c275fa38e5ecde51e914f0c3",
+      "changed": false
+    },
+    "membership": {
+      "path": "Tools/PinkhaHostedAcceptance/current-source-membership.json",
+      "gitBlob": "6afd7c53b4e00d3f177085b3cea1b5ee0177598b",
+      "native": 64,
+      "ui": 10,
+      "pathOnly": true,
+      "changed": false
+    },
+    "frozenSourceChecksAffected": false,
+    "moduleRequest": {
+      "before": {
+        "Modules/AnytypeCore": "eaec0569367cada62e370d9365c1e18402028ce7",
+        "Modules/AppTarget": "d5aaab9b2e9f4cf07bb5c0003b733ff91ecd0691",
+        "Modules/Assets": "accc85da3789603414800cbb245fcc2c2fb3d2a6",
+        "Modules/AsyncTools": "0a494bb3e3b8f55b06f0a4839ac3d39a27735e17",
+        "Modules/DeepLinks": "2adbab31ee6d1f070b30c92f3325661d82638045",
+        "Modules/DesignKit": "904fd687ea517912f47fda535c7de25414a5f09d",
+        "Modules/LayoutKit": "95415f847cc6f4381e91b22730611fee018ee968",
+        "Modules/Loc": "e9adc2f46434a2510295125f5d034dc7cec3edd8",
+        "Modules/Logger": "81ab180c157a948cc4972fe5c0b31b2cd4b1dcb1",
+        "Modules/NotificationsCore": "ac0029fe20559cf289045213fe0d37bcc776bd4c",
+        "Modules/PinkhaAnyEngine": "7d957187c2164e751f6a7340db7f0caaa9999093",
+        "Modules/PinkhaAnyHanlin": "20cdc0c76d6781280d63d5ba3536d73ba870ef81",
+        "Modules/PinkhaAnyHost": "66036b3664eb5585b04efc871bdcac9e473511f9",
+        "Modules/PinkhaAnyIntegration": "dc5ad218fa53d4857ee9d6ea6680b8ae283ad0c0",
+        "Modules/PinkhaAnyNative": "22fbd84fed05087cc2a32a4edcb74a9cddcc2790",
+        "Modules/PinkhaAnyRuntime": "e3677c026b2ecd0f6b962fec7261d116af76c010",
+        "Modules/PinkhaAnyUI": "4dff81aef5bfbf780627da65967ee8797fc11119",
+        "Modules/PinkhaEngineHost": "8b9261bad98656e635b2f5e87e30321bde596742",
+        "Modules/PinkhaHeart": "59c0e8876344fbb1de5279825eac4e3f299b38d9",
+        "Modules/PinkhaHeartEngine": "31bb6d1cbc55d85f1f0e6ee01a6ee7e0f4faab22",
+        "Modules/PinkhaHeartNative": "896795558a4d2b67d5238117521a688247638e51",
+        "Modules/PinkhaKit": "9f21a55bf089e0898848dcde2bdc9cdcbaa09eee",
+        "Modules/PinkhaSharing": "35eb0575d7a9657f56458e7aee17dbca88afb6b5",
+        "Modules/PinkhaTorahPresentation": "87aafaf3c98c6a6d3c571c8f0457870f9d2a922b",
+        "Modules/ProtobufMessages": "18537310722a3e7335ff82e4be4c0a44ad1cdf3d",
+        "Modules/SecureService": "435acce4a3773f747e9e3f856dc67974229d8484",
+        "Modules/Services": "a83266a989497cee2fad5121fefa2c0a000693f2",
+        "Modules/SharedContentManager": "fc1cc31d6f714e0e5fd838ef6bdfc199c8186226",
+        "Modules/StoredHashMacro": "0b53de52de3772fc70276cd451ab11414dcd72f1"
+      },
+      "required": {
+        "Modules/AnytypeCore": "eaec0569367cada62e370d9365c1e18402028ce7",
+        "Modules/AppTarget": "d5aaab9b2e9f4cf07bb5c0003b733ff91ecd0691",
+        "Modules/Assets": "accc85da3789603414800cbb245fcc2c2fb3d2a6",
+        "Modules/AsyncTools": "0a494bb3e3b8f55b06f0a4839ac3d39a27735e17",
+        "Modules/DeepLinks": "2adbab31ee6d1f070b30c92f3325661d82638045",
+        "Modules/DesignKit": "904fd687ea517912f47fda535c7de25414a5f09d",
+        "Modules/LayoutKit": "95415f847cc6f4381e91b22730611fee018ee968",
+        "Modules/Loc": "f1bf0e9612a5037fea97e2ce031fc3ee3e7fba56",
+        "Modules/Logger": "81ab180c157a948cc4972fe5c0b31b2cd4b1dcb1",
+        "Modules/NotificationsCore": "ac0029fe20559cf289045213fe0d37bcc776bd4c",
+        "Modules/PinkhaAnyEngine": "7d957187c2164e751f6a7340db7f0caaa9999093",
+        "Modules/PinkhaAnyHanlin": "20cdc0c76d6781280d63d5ba3536d73ba870ef81",
+        "Modules/PinkhaAnyHost": "66036b3664eb5585b04efc871bdcac9e473511f9",
+        "Modules/PinkhaAnyIntegration": "dc5ad218fa53d4857ee9d6ea6680b8ae283ad0c0",
+        "Modules/PinkhaAnyNative": "22fbd84fed05087cc2a32a4edcb74a9cddcc2790",
+        "Modules/PinkhaAnyRuntime": "e3677c026b2ecd0f6b962fec7261d116af76c010",
+        "Modules/PinkhaAnyUI": "b67b75103d75ab1cd667ba42ec0372e05873f430",
+        "Modules/PinkhaEngineHost": "8b9261bad98656e635b2f5e87e30321bde596742",
+        "Modules/PinkhaHeart": "59c0e8876344fbb1de5279825eac4e3f299b38d9",
+        "Modules/PinkhaHeartEngine": "31bb6d1cbc55d85f1f0e6ee01a6ee7e0f4faab22",
+        "Modules/PinkhaHeartNative": "896795558a4d2b67d5238117521a688247638e51",
+        "Modules/PinkhaKit": "6f910ead857d146a3222941b4b648d231214e63b",
+        "Modules/PinkhaSharing": "35eb0575d7a9657f56458e7aee17dbca88afb6b5",
+        "Modules/PinkhaTorahPresentation": "87aafaf3c98c6a6d3c571c8f0457870f9d2a922b",
+        "Modules/ProtobufMessages": "18537310722a3e7335ff82e4be4c0a44ad1cdf3d",
+        "Modules/SecureService": "435acce4a3773f747e9e3f856dc67974229d8484",
+        "Modules/Services": "a83266a989497cee2fad5121fefa2c0a000693f2",
+        "Modules/SharedContentManager": "fc1cc31d6f714e0e5fd838ef6bdfc199c8186226",
+        "Modules/StoredHashMacro": "0b53de52de3772fc70276cd451ab11414dcd72f1"
+      },
+      "UI02ChangedRoots": [
+        "Modules/PinkhaKit",
+        "Modules/PinkhaAnyUI"
+      ],
+      "previousHE18Drift": "Modules/Loc",
+      "unchanged26": true
+    },
+    "selectedRequestOperand": "c45f846629397f4d8722a865aa2887b893f2222b",
+    "requestReady": false,
+    "integration": "Only the source module literals are reusable in Apple's separately authored 27.2 successor. Do not overwrite its new controls/toolchain/input fields."
+  },
+  "Stage1": {
+    "path": "PinkhaStage1Acceptance/Tests/PinkhaStage1AcceptanceUITests.swift",
+    "before": {
+      "gitBlob": "9e1766d81529f1716f13ffb8a5f146dc4ade8e43",
+      "bytes": 103720,
+      "sha256": "c1e37371ce061cfec1ec6d30fc2f55a0df0e477f9727ffd96d635f46e91e0906"
+    },
+    "after": {
+      "gitBlob": "8f1c652879662a21f8f2f275830a499afb133c09",
+      "bytes": 104568,
+      "sha256": "4a88371fc0f14ac24b55cbf7270a227434385468abca6d8b235cdd17cc38dd1f"
+    },
+    "generator": {
+      "path": "Tools/PinkhaNativeDerived/rerun_original_ui.py",
+      "sha256": "7bf69636b42875aa7dd0fa39c11393e02e6760ef502cf68ef47b740f3bd066c0",
+      "changed": false
+    },
+    "sourceCopy": "build_application main copies every tracked PinkhaStage1Acceptance source and verifies the actual current generated project, compiler FileLists and whole originals; no generator or source-membership change is required.",
+    "methods": 4,
+    "newJourneyMethods": 0
+  },
+  "Common": {
+    "prefix": "Tools/PinkhaDualEngineRuntime/hosted_application_components",
+    "directSourceWitnessChanges": 0,
+    "currentSupportChanges": 0,
+    "testLineageChanges": 0,
+    "selectedMethodBodiesAffectedByUI02SourceEdits": 0,
+    "moduleTreesStayNullInInactiveRequests": true,
+    "activation": "Require the exact actual full App source/29 roots and complete product/compiler inventories after UI02. Empty-row/interface selector semantics and every original method/case remain unchanged.",
+    "currentNativeUI": "Separate genuine NativeUI remains mandatory for dependent cohorts. No old product/compiler proof is relabeled.",
+    "controlBodiesChanged": 0
+  },
+  "Editor": {
+    "admissionBefore": "4ba18eb07a7f34e8bc9ec65cf69c34ee652d0a60",
+    "admissionAfter": "d71e30ac1538f7d675a5425d753859b3406484b0",
+    "applicationSourceWitnesses": "One exact Stage1 afterimage; three other editor witnesses unchanged",
+    "legacyDictionaryWhole": true,
+    "legacySourceAndResolutionWhole": true,
+    "changedFunctions": [
+      "admit"
+    ],
+    "unchangedFunctions": 22,
+    "applicationRequest": "9b3114807e7a2a9f27355051f3792c09acfbe4b6",
+    "legacyRequest": "291055013e2c5687861b43930cfe0f01c71ee55b",
+    "legacyRequestChanges": "Only six control identity values; its historical source selection, SDK/source mode and entire product gates remain unchanged.",
+    "selectorsPreserved": 4,
+    "preparationPreserved": 1,
+    "resourceAndOwnerChanges": 0,
+    "allReadyFalse": true
+  },
+  "RootOwnership": {
+    "toolchain27_2": "Apple owns producer/shared readers/Common/NativeUI/Native23. Later Editor-only followers can compose onto this exact UI02 source.",
+    "refsAndRuntime": "Root alone"
+  },
+  "noActualProductsBound": true,
+  "testsExecuted": 0,
+  "compilerOrASTExecuted": 0
+}

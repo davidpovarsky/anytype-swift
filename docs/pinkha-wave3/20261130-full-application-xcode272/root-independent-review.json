@@ -1,0 +1,111 @@
+{
+  "schema": "pinkha-root-full-application272-review-v1",
+  "wholePrimaryBodies": 20,
+  "bytes": 559381,
+  "gitSHA1AndSHA256AndByteCounts": "PASS",
+  "inverse": [
+    {
+      "path": "Tools/PinkhaHostedAcceptance/application_current_inputs.py",
+      "operations": 4,
+      "wholeForwardInverse": true
+    },
+    {
+      "path": "Tools/PinkhaHostedAcceptance/build_application.py",
+      "operations": 10,
+      "wholeForwardInverse": true
+    },
+    {
+      "path": ".github/workflows/pinkha-application-build.yml",
+      "operations": 1,
+      "wholeForwardInverse": true
+    },
+    {
+      "path": "Tools/PinkhaHostedAcceptance/application-request.json",
+      "operations": 2,
+      "wholeForwardInverse": true
+    }
+  ],
+  "declarations": [
+    {
+      "basis": "before/Tools/PinkhaHostedAcceptance/build_application.py",
+      "after": "after/Tools/PinkhaHostedAcceptance/build_application.py",
+      "unchanged": [
+        "a2ui_schema_plugin_approval",
+        "checkout_proof",
+        "download_artifact",
+        "equatable_macro_approval",
+        "exact_function",
+        "file_ref",
+        "finish_application_resolution",
+        "git",
+        "group_absent",
+        "load_application_inputs",
+        "load_native_provenance",
+        "original_bytes",
+        "package_rows",
+        "physical",
+        "product_inventory",
+        "read_regular",
+        "remaining",
+        "require",
+        "retain_actual_compiler_inputs",
+        "retain_compiler_file",
+        "retain_generated_ui_project",
+        "retained_resolution_body",
+        "run",
+        "sha",
+        "source_state",
+        "stage_application_seed",
+        "terminate_owned",
+        "text_command",
+        "unpack_native",
+        "validate_application_graph",
+        "verify_current_module_trees",
+        "verify_dependencies",
+        "write"
+      ],
+      "changed": [
+        "load_current_input_reader",
+        "main",
+        "verify_source_contract"
+      ],
+      "removed": [],
+      "added": [
+        "observe_application_toolchain"
+      ]
+    },
+    {
+      "basis": "before/Tools/PinkhaHostedAcceptance/current_inputs.py",
+      "after": "after/Tools/PinkhaHostedAcceptance/application_current_inputs.py",
+      "unchanged": [
+        "OriginalArchive",
+        "admit_native",
+        "adopted_source_bytes",
+        "body_matches",
+        "closed_owner_command",
+        "configure",
+        "decoded",
+        "digest",
+        "git_mode",
+        "in_generated_scope",
+        "pulse",
+        "relative",
+        "require",
+        "retain",
+        "simple",
+        "verify_collection",
+        "verify_generated_checkout",
+        "verify_swift_predecessor"
+      ],
+      "changed": [
+        "admit_generated_swift"
+      ],
+      "removed": [],
+      "added": []
+    }
+  ],
+  "parser": "AST_PARSE_ONLY",
+  "runtimeExecuted": false,
+  "historicalCompilerAcceptanceRecredited": false,
+  "requestsActivated": false
+}

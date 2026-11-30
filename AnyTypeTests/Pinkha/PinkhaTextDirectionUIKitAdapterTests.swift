@@ -40,7 +40,7 @@ struct PinkhaTextDirectionUIKitAdapterTests {
         textView.textStorage.delegate = observer
         textView.semanticContentAttribute = .forceRightToLeft
         let hostParagraphStyle = NSMutableParagraphStyle()
-        hostParagraphStyle.alignment = .left
+        hostParagraphStyle.alignment = .right
         hostParagraphStyle.lineSpacing = 5
         hostParagraphStyle.paragraphSpacing = 3
         textView.attributedText = NSAttributedString(
@@ -75,9 +75,9 @@ struct PinkhaTextDirectionUIKitAdapterTests {
             effectiveRange: nil
         )
 
-        #expect(PinkhaTextDirectionUIKitAdapter.visualAlignment(for: textView) == .right)
-        #expect(abs(used.maxX - fragment.maxX) < 0.5)
-        #expect(fragment.minX + textView.layoutManager.location(forGlyphAt: glyphRange.location).x > textView.bounds.midX,
+        #expect(PinkhaTextDirectionUIKitAdapter.visualAlignment(for: textView) == .left)
+        #expect(abs(used.minX - fragment.minX) < 0.5)
+        #expect(fragment.minX + textView.layoutManager.location(forGlyphAt: glyphRange.location).x < textView.bounds.midX,
                 "A reported used rect is insufficient: the rendered glyph origin must move")
         expectOnlyPresentationAlignmentChanged(before: attributedBefore, after: textView.attributedText)
         #expect(textView.selectedRange == selectionBefore)
@@ -85,6 +85,7 @@ struct PinkhaTextDirectionUIKitAdapterTests {
         #expect(observer.textChangeCount == 0)
         #expect(observer.characterEditCount == 0)
         #expect(textView.testUndoManager.canUndo == couldUndoBefore)
+        let displayedAfterContentAlignment = textView.attributedText
 
         textView.semanticContentAttribute = .forceLeftToRight
         PinkhaTextDirectionUIKitAdapter.apply(context: automaticContext, to: textView)
@@ -96,7 +97,7 @@ struct PinkhaTextDirectionUIKitAdapterTests {
         #expect(PinkhaTextDirectionUIKitAdapter.visualAlignment(for: textView) == .left)
         #expect(abs(leftUsed.minX - fragment.minX) < 0.5)
         #expect(fragment.minX + textView.layoutManager.location(forGlyphAt: glyphRange.location).x < textView.bounds.midX)
-        #expect(textView.attributedText == attributedBefore)
+        #expect(textView.attributedText == displayedAfterContentAlignment)
         #expect(observer.textChangeCount == 0)
         #expect(observer.characterEditCount == 0)
 
@@ -104,7 +105,7 @@ struct PinkhaTextDirectionUIKitAdapterTests {
         #expect(undoFlag.reached)
     }
 
-    @Test("Original native layout manager draws and hits the actual glyphs on the default side",
+    @Test("Original native layout manager draws and hits glyphs on the recognized content side",
           arguments: [false, true], ["English text", "English\nabc אבג\nHi 👩🏽‍💻"])
     func nativeGlyphRenderingAndHitTesting(hostUsesRight: Bool, text: String) throws {
         let wrapper = CustomTextView()
@@ -172,7 +173,8 @@ struct PinkhaTextDirectionUIKitAdapterTests {
             }
             let ink = try darkPixelBounds(of: #require(image.cgImage))
             print("PINKHA_NATIVE_GLYPHS hostRight=\(hostUsesRight) rtl=\(rtl) ink=\(ink) firstX=\(fragment.minX + first.x)")
-            #expect(rtl ? ink.minX > textView.bounds.midX : ink.maxX < textView.bounds.midX)
+            #expect(PinkhaTextDirectionUIKitAdapter.visualAlignment(for: textView) == .left)
+            #expect(ink.maxX < textView.bounds.midX)
             #expect(ink.minX >= 0 && ink.maxX <= textView.bounds.width)
             manager.ensureLayout(for: textView.textContainer)
             #expect(manager.location(forGlyphAt: range.location) == first, "A repeated layout query must not accumulate a shift")
@@ -374,7 +376,7 @@ struct PinkhaTextDirectionUIKitAdapterTests {
         #expect(!context.alignmentWasExplicit)
     }
 
-    @Test("Content direction stays natural while default alignment follows app language")
+    @Test("Recognized content owns automatic alignment when the interface direction differs")
     func contentDirectionAndDefaultAlignmentAreIndependent() {
         let textView = UITextView()
         textView.semanticContentAttribute = .forceLeftToRight
@@ -382,7 +384,7 @@ struct PinkhaTextDirectionUIKitAdapterTests {
 
         PinkhaTextDirectionUIKitAdapter.apply(context: automaticContext, to: textView)
 
-        #expect(PinkhaTextDirectionUIKitAdapter.visualAlignment(for: textView) == .left)
+        #expect(PinkhaTextDirectionUIKitAdapter.visualAlignment(for: textView) == .right)
         #expect(PinkhaTextDirectionUIKitAdapter.detectedDirection(
             for: textView.text,
             fallback: .leftToRight

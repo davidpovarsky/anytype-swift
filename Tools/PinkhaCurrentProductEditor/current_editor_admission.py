@@ -60,6 +60,13 @@ REQUIRED_EDITOR_SOURCES = {
     "PinkhaStage1Acceptance/Tests/PinkhaTorahQuoteAcceptanceUITests.swift":
         "66c18c084ed66baf9b58d45b094e985127e77f8b627fc924f67be7201125f219",
 }
+# UI02 changes only the current Application Stage1 expectation source.
+# The complete packages-v1 witness dictionary and validator stay unchanged.
+REQUIRED_APPLICATION_EDITOR_SOURCES = {
+    **REQUIRED_EDITOR_SOURCES,
+    "PinkhaStage1Acceptance/Tests/PinkhaStage1AcceptanceUITests.swift":
+        "4a88371fc0f14ac24b55cbf7270a227434385468abca6d8b235cdd17cc38dd1f",
+}
 
 def require(ok, message):
     if not ok:
@@ -824,7 +831,8 @@ def admit(contract_path, expected_sha, pulse):
     application = application_state = None
     # Reuse the whole original admission while retaining this editor's exact
     # four source witnesses. No MiniApps companion or callback is accepted here.
-    application_base = dict(globals(), REQUIRED_MOUNTED_SOURCES=REQUIRED_EDITOR_SOURCES)
+    application_base = dict(globals(), REQUIRED_MOUNTED_SOURCES=(
+        REQUIRED_APPLICATION_EDITOR_SOURCES if source_mode == "application-v1" else REQUIRED_EDITOR_SOURCES))
     if source_mode == "application-v1":
         application = load_control(contract["controls"]["sourceAdmissions"]["application"],
             APPLICATION_ADMISSION_SHA, "current_editor_original_application_admission", pulse)

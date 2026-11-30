@@ -66,8 +66,8 @@ enum PinkhaTextDirectionUIKitAdapter {
                 isTitle: isTitle
             )
         case .automatic:
-            // Old automatic markers are historical defaults. The current application
-            // language now owns the display default, and no migration write is generated.
+            // Old automatic markers are historical defaults. The shared content/UI fallback
+            // policy owns the display default, and no migration write is generated.
             return PinkhaTextBlockWritingContext(
                 origin: .existingParagraph,
                 persistedAlignment: hostAlignment.pinkhaAlignment,

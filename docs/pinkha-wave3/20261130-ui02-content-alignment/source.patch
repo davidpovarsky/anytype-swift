@@ -1,0 +1,381 @@
+--- a/AnyTypeTests/Pinkha/PinkhaTextDirectionUIKitAdapterTests.swift
++++ b/AnyTypeTests/Pinkha/PinkhaTextDirectionUIKitAdapterTests.swift
+@@ -40,7 +40,7 @@
+         textView.textStorage.delegate = observer
+         textView.semanticContentAttribute = .forceRightToLeft
+         let hostParagraphStyle = NSMutableParagraphStyle()
+-        hostParagraphStyle.alignment = .left
++        hostParagraphStyle.alignment = .right
+         hostParagraphStyle.lineSpacing = 5
+         hostParagraphStyle.paragraphSpacing = 3
+         textView.attributedText = NSAttributedString(
+@@ -75,9 +75,9 @@
+             effectiveRange: nil
+         )
+ 
+-        #expect(PinkhaTextDirectionUIKitAdapter.visualAlignment(for: textView) == .right)
+-        #expect(abs(used.maxX - fragment.maxX) < 0.5)
+-        #expect(fragment.minX + textView.layoutManager.location(forGlyphAt: glyphRange.location).x > textView.bounds.midX,
++        #expect(PinkhaTextDirectionUIKitAdapter.visualAlignment(for: textView) == .left)
++        #expect(abs(used.minX - fragment.minX) < 0.5)
++        #expect(fragment.minX + textView.layoutManager.location(forGlyphAt: glyphRange.location).x < textView.bounds.midX,
+                 "A reported used rect is insufficient: the rendered glyph origin must move")
+         expectOnlyPresentationAlignmentChanged(before: attributedBefore, after: textView.attributedText)
+         #expect(textView.selectedRange == selectionBefore)
+@@ -85,6 +85,7 @@
+         #expect(observer.textChangeCount == 0)
+         #expect(observer.characterEditCount == 0)
+         #expect(textView.testUndoManager.canUndo == couldUndoBefore)
++        let displayedAfterContentAlignment = textView.attributedText
+ 
+         textView.semanticContentAttribute = .forceLeftToRight
+         PinkhaTextDirectionUIKitAdapter.apply(context: automaticContext, to: textView)
+@@ -96,7 +97,7 @@
+         #expect(PinkhaTextDirectionUIKitAdapter.visualAlignment(for: textView) == .left)
+         #expect(abs(leftUsed.minX - fragment.minX) < 0.5)
+         #expect(fragment.minX + textView.layoutManager.location(forGlyphAt: glyphRange.location).x < textView.bounds.midX)
+-        #expect(textView.attributedText == attributedBefore)
++        #expect(textView.attributedText == displayedAfterContentAlignment)
+         #expect(observer.textChangeCount == 0)
+         #expect(observer.characterEditCount == 0)
+ 
+@@ -104,7 +105,7 @@
+         #expect(undoFlag.reached)
+     }
+ 
+-    @Test("Original native layout manager draws and hits the actual glyphs on the default side",
++    @Test("Original native layout manager draws and hits glyphs on the recognized content side",
+           arguments: [false, true], ["English text", "English\nabc אבג\nHi 👩🏽‍💻"])
+     func nativeGlyphRenderingAndHitTesting(hostUsesRight: Bool, text: String) throws {
+         let wrapper = CustomTextView()
+@@ -172,7 +173,8 @@
+             }
+             let ink = try darkPixelBounds(of: #require(image.cgImage))
+             print("PINKHA_NATIVE_GLYPHS hostRight=\(hostUsesRight) rtl=\(rtl) ink=\(ink) firstX=\(fragment.minX + first.x)")
+-            #expect(rtl ? ink.minX > textView.bounds.midX : ink.maxX < textView.bounds.midX)
++            #expect(PinkhaTextDirectionUIKitAdapter.visualAlignment(for: textView) == .left)
++            #expect(ink.maxX < textView.bounds.midX)
+             #expect(ink.minX >= 0 && ink.maxX <= textView.bounds.width)
+             manager.ensureLayout(for: textView.textContainer)
+             #expect(manager.location(forGlyphAt: range.location) == first, "A repeated layout query must not accumulate a shift")
+@@ -374,7 +376,7 @@
+         #expect(!context.alignmentWasExplicit)
+     }
+ 
+-    @Test("Content direction stays natural while default alignment follows app language")
++    @Test("Recognized content owns automatic alignment when the interface direction differs")
+     func contentDirectionAndDefaultAlignmentAreIndependent() {
+         let textView = UITextView()
+         textView.semanticContentAttribute = .forceLeftToRight
+@@ -382,7 +384,7 @@
+ 
+         PinkhaTextDirectionUIKitAdapter.apply(context: automaticContext, to: textView)
+ 
+-        #expect(PinkhaTextDirectionUIKitAdapter.visualAlignment(for: textView) == .left)
++        #expect(PinkhaTextDirectionUIKitAdapter.visualAlignment(for: textView) == .right)
+         #expect(PinkhaTextDirectionUIKitAdapter.detectedDirection(
+             for: textView.text,
+             fallback: .leftToRight
+--- a/Anytype/Sources/Pinkha/RTL/PinkhaTextDirectionUIKitAdapter.swift
++++ b/Anytype/Sources/Pinkha/RTL/PinkhaTextDirectionUIKitAdapter.swift
+@@ -66,8 +66,8 @@
+                 isTitle: isTitle
+             )
+         case .automatic:
+-            // Old automatic markers are historical defaults. The current application
+-            // language now owns the display default, and no migration write is generated.
++            // Old automatic markers are historical defaults. The shared content/UI fallback
++            // policy owns the display default, and no migration write is generated.
+             return PinkhaTextBlockWritingContext(
+                 origin: .existingParagraph,
+                 persistedAlignment: hostAlignment.pinkhaAlignment,
+--- a/Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeWritingPolicy.swift
++++ b/Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeWritingPolicy.swift
+@@ -4,6 +4,8 @@
+ 
+ /// The preserved application writing policy owns automatic alignment. Native
+ /// direction/alignment keys are storage bindings; rendering never writes them.
++/// An explicit native base direction remains separate from automatic alignment,
++/// which follows recognized visible content or falls back to the interface.
+ public enum AnyNativeWritingPolicy {
+     public static func resolve(block: AnyEditorBlock, visibleText: String,
+                                interfaceDirection: PinkhaLayoutDirection,
+@@ -24,7 +26,7 @@
+         }
+         let decision = PinkhaWritingDirectionPolicy.resolve(.init(
+             isEmpty: visibleText.isEmpty, interfaceDirection: interfaceDirection,
+-            detectedTextDirection: explicitDirection ?? detectedTextDirection,
++            detectedTextDirection: detectedTextDirection,
+             persistedAlignment: persisted,
+             alignmentWasExplicit: block.native["style"]?["pinkhaAlignmentWasExplicit"]?.bool == true))
+         return .init(baseWritingDirection: explicitDirection ?? decision.baseWritingDirection,
+--- a/Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyNativeWritingPolicyTests.swift
++++ b/Modules/PinkhaAnyUI/Tests/PinkhaAnyUITests/AnyNativeWritingPolicyTests.swift
+@@ -45,8 +45,41 @@
+         let result = AnyNativeWritingPolicy.resolve(block: value, visibleText: "English",
+             interfaceDirection: .rightToLeft, detectedTextDirection: .leftToRight)
+         #expect(result.baseWritingDirection == .leftToRight)
+-        #expect(result.alignment == .right)
++        #expect(result.alignment == .left)
++        let hebrew = AnyNativeWritingPolicy.resolve(block: value, visibleText: "עברית",
++            interfaceDirection: .leftToRight, detectedTextDirection: .rightToLeft)
++        #expect(hebrew.baseWritingDirection == .rightToLeft)
++        #expect(hebrew.alignment == .right)
+         #expect(value.native == original)
++    }
++    @Test("Explicit native base direction does not choose automatic alignment", arguments: [false, true])
++    func nativeBaseDirectionAndAutomaticAlignmentRemainSeparate(contentIsRTL: Bool) throws {
++        let value = try block(alignment: contentIsRTL ? "left" : "right",
++            direction: contentIsRTL ? "leftToRight" : "rightToLeft")
++        let original = value.native
++        let result = AnyNativeWritingPolicy.resolve(block: value,
++            visibleText: contentIsRTL ? "עברית" : "English",
++            interfaceDirection: contentIsRTL ? .leftToRight : .rightToLeft,
++            detectedTextDirection: contentIsRTL ? .rightToLeft : .leftToRight)
++
++        #expect(result.baseWritingDirection == (contentIsRTL ? .leftToRight : .rightToLeft))
++        #expect(result.alignment == (contentIsRTL ? .right : .left))
++        #expect(value.native == original)
++    }
++    @Test("Empty and unresolved native text use interface alignment without storage writes", arguments: [false, true])
++    func emptyAndUnresolvedNativeTextUseInterfaceAlignment(interfaceIsRTL: Bool) throws {
++        let value = try block(alignment: interfaceIsRTL ? "left" : "right",
++            direction: interfaceIsRTL ? "leftToRight" : "rightToLeft")
++        let original = value.native
++        for visibleText in ["", "123 😀"] {
++            let result = AnyNativeWritingPolicy.resolve(block: value, visibleText: visibleText,
++                interfaceDirection: interfaceIsRTL ? .rightToLeft : .leftToRight,
++                detectedTextDirection: nil)
++
++            #expect(result.baseWritingDirection == (interfaceIsRTL ? .leftToRight : .rightToLeft))
++            #expect(result.alignment == (interfaceIsRTL ? .right : .left))
++            #expect(value.native == original)
++        }
+     }
+     @Test func explicitAlignmentAndUnambiguousCenterSurviveLocaleChanges() throws {
+         let explicit = AnyNativeWritingPolicy.resolve(block: try block(alignment: "left", explicit: true),
+--- a/Modules/PinkhaKit/Sources/PinkhaKit/RTL/PinkhaWritingDirectionPolicy.swift
++++ b/Modules/PinkhaKit/Sources/PinkhaKit/RTL/PinkhaWritingDirectionPolicy.swift
+@@ -56,11 +56,11 @@
+ 
+ /// App-wide writing presentation rules.
+ ///
+-/// The effective application direction owns the default visual alignment for every document.
+-/// Non-empty content may still establish its natural base writing direction, while an explicit
+-/// user alignment always wins. Historical marker-less left/right values are ambiguous, so they
+-/// are treated as old defaults and adapted for display only; center and justified values are
+-/// unambiguous formatting choices and remain unchanged. This policy never requests persistence.
++/// Recognized non-empty content owns automatic alignment and its natural base writing direction.
++/// Empty or unresolved content uses the effective application direction. Explicit user alignment
++/// always wins. Historical marker-less left/right values are ambiguous, so they are treated as
++/// old defaults and adapted for display only; center and justified values are unambiguous
++/// formatting choices and remain unchanged. This policy never requests persistence.
+ public enum PinkhaWritingDirectionPolicy {
+     public static func resolve(
+         _ input: PinkhaWritingDirectionInput
+@@ -70,8 +70,8 @@
+         } else {
+             input.detectedTextDirection ?? input.interfaceDirection
+         }
+-        let applicationDefaultAlignment: PinkhaParagraphAlignment =
+-            input.interfaceDirection == .rightToLeft ? .right : .left
++        let automaticAlignment: PinkhaParagraphAlignment =
++            contentDirection == .rightToLeft ? .right : .left
+ 
+         let alignment: PinkhaParagraphAlignment
+         if input.alignmentWasExplicit, let persistedAlignment = input.persistedAlignment {
+@@ -79,9 +79,9 @@
+         } else {
+             switch input.persistedAlignment {
+             case .center, .justified:
+-                alignment = input.persistedAlignment ?? applicationDefaultAlignment
++                alignment = input.persistedAlignment ?? automaticAlignment
+             case .left, .right, .natural, nil:
+-                alignment = applicationDefaultAlignment
++                alignment = automaticAlignment
+             }
+         }
+ 
+--- a/Modules/PinkhaKit/Tests/PinkhaKitTests/RTL/PinkhaWritingDirectionPolicyTests.swift
++++ b/Modules/PinkhaKit/Tests/PinkhaKitTests/RTL/PinkhaWritingDirectionPolicyTests.swift
+@@ -20,17 +20,57 @@
+         #expect(decision.alignment == alignment)
+     }
+ 
+-    @Test("Content direction is respected without changing the application default alignment")
++    @Test("Recognized content owns automatic alignment across both interface directions")
+     func contentDirectionDoesNotOwnDefaultAlignment() {
++        // Keep the original selector while replacing its superseded policy expectation.
++        for interface in [PinkhaLayoutDirection.leftToRight, .rightToLeft] {
++            for content in [PinkhaLayoutDirection.leftToRight, .rightToLeft] {
++                for stored in [PinkhaParagraphAlignment?.none, .left, .right, .natural] {
++                    let decision = resolve(
++                        isEmpty: false,
++                        interfaceDirection: interface,
++                        detectedTextDirection: content,
++                        persistedAlignment: stored
++                    )
++
++                    #expect(decision.baseWritingDirection == content)
++                    #expect(decision.alignment == (content == .rightToLeft ? .right : .left))
++                }
++            }
++        }
++    }
++
++    @Test("Unresolved non-empty content falls back to the current interface", arguments: [
++        PinkhaLayoutDirection.leftToRight, .rightToLeft
++    ])
++    func unresolvedContentUsesInterfaceDirection(direction: PinkhaLayoutDirection) {
++        for stored in [PinkhaParagraphAlignment?.none, .left, .right, .natural] {
++            let decision = resolve(
++                isEmpty: false,
++                interfaceDirection: direction,
++                detectedTextDirection: nil,
++                persistedAlignment: stored
++            )
++
++            #expect(decision.baseWritingDirection == direction)
++            #expect(decision.alignment == (direction == .rightToLeft ? .right : .left))
++        }
++    }
++
++    @Test("Cleared content cannot retain an earlier detected direction", arguments: [
++        PinkhaLayoutDirection.leftToRight, .rightToLeft
++    ])
++    func emptyContentIgnoresEarlierDetection(direction: PinkhaLayoutDirection) {
++        let previous: PinkhaLayoutDirection = direction == .rightToLeft ? .leftToRight : .rightToLeft
+         let decision = resolve(
+-            isEmpty: false,
+-            interfaceDirection: .leftToRight,
+-            detectedTextDirection: .rightToLeft,
+-            persistedAlignment: .right
++            isEmpty: true,
++            interfaceDirection: direction,
++            detectedTextDirection: previous,
++            persistedAlignment: previous == .rightToLeft ? .right : .left
+         )
+ 
+-        #expect(decision.baseWritingDirection == .rightToLeft)
+-        #expect(decision.alignment == .left)
++        #expect(decision.baseWritingDirection == direction)
++        #expect(decision.alignment == (direction == .rightToLeft ? .right : .left))
+     }
+ 
+     @Test("Explicit user alignment survives every application direction", arguments: [
+@@ -54,7 +94,7 @@
+         #expect(decision.alignment == alignment)
+     }
+ 
+-    @Test("Ambiguous old left and right values follow the current app language", arguments: [
++    @Test("Ambiguous old left and right values follow recognized content for display", arguments: [
+         (PinkhaParagraphAlignment.left, PinkhaLayoutDirection.rightToLeft, PinkhaParagraphAlignment.right),
+         (PinkhaParagraphAlignment.right, PinkhaLayoutDirection.leftToRight, PinkhaParagraphAlignment.left)
+     ])
+--- a/PinkhaStage1Acceptance/Tests/PinkhaStage1AcceptanceUITests.swift
++++ b/PinkhaStage1Acceptance/Tests/PinkhaStage1AcceptanceUITests.swift
+@@ -1,4 +1,5 @@
+ import CryptoKit
++import NaturalLanguage
+ import XCTest
+ 
+ @MainActor
+@@ -1060,7 +1061,7 @@
+         XCTAssertTrue(written.waitForExistence(timeout: 30))
+         let blockIdentifier = written.identifier
+         XCTAssertTrue(blockIdentifier.hasPrefix("pinkha.stage1.body."))
+-        assertRuntimeDirection(on: written, document: .pinkha)
++        assertRuntimeDirection(on: written, document: .pinkha, content: marker)
+         let objectID = try XCTUnwrap(fixtureObjectIDs[.pinkha])
+         let editorIdentifier = "pinkha-ui27-editor:\(fixtureSpaceID):\(objectID)"
+         let editor = app.otherElements[editorIdentifier]
+@@ -1098,7 +1099,7 @@
+         let retained = editorBody(containing: marker)
+         XCTAssertTrue(retained.waitForExistence(timeout: 30))
+         XCTAssertEqual(retained.identifier, blockIdentifier)
+-        assertRuntimeDirection(on: retained, document: .pinkha)
++        assertRuntimeDirection(on: retained, document: .pinkha, content: marker)
+         attachScreenshot(named: "unified-heart-after-switch")
+ 
+         launch(document: .pinkha)
+@@ -1108,7 +1109,7 @@
+         XCTAssertEqual(reopened.identifier, blockIdentifier)
+         XCTAssertTrue(app.otherElements[editorIdentifier].isHittable)
+         XCTAssertEqual(app.buttons["pinkha.engine.selector"].value as? String, "Heart")
+-        assertRuntimeDirection(on: reopened, document: .pinkha)
++        assertRuntimeDirection(on: reopened, document: .pinkha, content: marker)
+         attachScreenshot(named: "unified-heart-cold-reopen")
+     }
+ 
+@@ -1128,7 +1129,7 @@
+             let typedRow = editorBody(containing: line)
+             XCTAssertTrue(typedRow.waitForExistence(timeout: 20), "Entered line missing: \(line)")
+             XCTAssertTrue(typedBlockIDs.insert(typedRow.identifier).inserted, "Enter reused a previously typed block")
+-            assertRuntimeDirection(on: typedRow, document: kind)
++            assertRuntimeDirection(on: typedRow, document: kind, content: line)
+             if index > 0 {
+                 let direction = expectsRTL ? "rtl" : "ltr"
+                 expectation(for: NSPredicate(format: "label CONTAINS %@", "accepted-first-insertion-\(direction)"), evaluatedWith: typedRow)
+@@ -1161,7 +1162,7 @@
+             let row = editorBody(containing: line)
+             XCTAssertTrue(row.waitForExistence(timeout: 60), "Line did not survive relaunch: \(line)")
+             XCTAssertTrue(reopenedIDs.insert(row.identifier).inserted)
+-            assertRuntimeDirection(on: row, document: kind)
++            assertRuntimeDirection(on: row, document: kind, content: line)
+         }
+         XCTAssertEqual(reopenedIDs, typedBlockIDs, "Enter-created block identities changed after relaunch")
+         attachScreenshot(named: "\(directionName)-\(kind.rawValue)-multiblock-reopened")
+@@ -1189,7 +1190,7 @@
+         body = editorBody(containing: enteredText)
+         XCTAssertTrue(body.waitForExistence(timeout: 20))
+ 
+-        assertRuntimeDirection(on: body, document: kind)
++        assertRuntimeDirection(on: body, document: kind, content: enteredText)
+         attachScreenshot(named: "\(directionName)-\(kind.rawValue)-entry")
+ 
+         let window = app.windows.firstMatch
+@@ -1207,7 +1208,7 @@
+         openDocumentIfNeeded(kind)
+         let bodyAfterFullScreenPop = editorBody(containing: enteredText)
+         XCTAssertTrue(bodyAfterFullScreenPop.waitForExistence(timeout: 60))
+-        assertRuntimeDirection(on: bodyAfterFullScreenPop, document: kind)
++        assertRuntimeDirection(on: bodyAfterFullScreenPop, document: kind, content: enteredText)
+ 
+         performInteractiveBack(
+             in: app.windows.firstMatch,
+@@ -1222,7 +1223,7 @@
+         openDocumentIfNeeded(kind)
+         let reopenedBody = editorBody(containing: enteredText)
+         XCTAssertTrue(reopenedBody.waitForExistence(timeout: 60), "\(kind.rawValue) did not reopen")
+-        assertRuntimeDirection(on: reopenedBody, document: kind)
++        assertRuntimeDirection(on: reopenedBody, document: kind, content: enteredText)
+         XCTAssertTrue(
+             String(describing: reopenedBody.value).contains(enteredText),
+             "Entered text did not survive close and reopen for \(kind.rawValue)"
+@@ -1295,10 +1296,24 @@
+ 
+     private func assertRuntimeDirection(
+         on body: XCUIElement,
+-        document kind: DocumentKind
++        document kind: DocumentKind,
++        content: String? = nil
+     ) {
+         let direction = expectsRTL ? "rtl" : "ltr"
+-        let alignment = expectsRTL ? "right" : "left"
++        let interfaceAlignment = expectsRTL ? "right" : "left"
++        let alignment: String
++        // Derive the expectation from the original fixture text, never from the
++        // App's reported alignment. Mixed-language fixtures keep their exact bytes.
++        if let content, !content.isEmpty,
++           let language = NLLanguageRecognizer.dominantLanguage(for: content)?.rawValue {
++            switch NSLocale.characterDirection(forLanguage: language) {
++            case .rightToLeft: alignment = "right"
++            case .leftToRight: alignment = "left"
++            default: alignment = interfaceAlignment
++            }
++        } else {
++            alignment = interfaceAlignment
++        }
+         let requiredFragments = [
+             "document-\(kind.rawValue)",
+             "app-language-\(appLanguage)",

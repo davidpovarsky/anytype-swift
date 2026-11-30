@@ -1,0 +1,193 @@
+{
+  "pairs": [
+    {
+      "after": {
+        "bytes": 83768,
+        "gitBlob": "ff2a763cb5380af894a8e3543e4a09522388c17e",
+        "sha256": "9c18eeb54afc0c24023c803ac2f4269560685dedc7798d66f0c212e7ec3d28fc"
+      },
+      "basisPath": "Tools/PinkhaHostedAcceptance/current_inputs.py",
+      "before": {
+        "bytes": 81389,
+        "gitBlob": "1cbb77ab87205d02aec4886d48cd1722c520e444",
+        "sha256": "db63f0e3aa0baab5ed0f2c0fc58aad1b0824e31814861bfcf98eec47c868634d"
+      },
+      "forwardAndInverseWholeBytes": true,
+      "mode": "100644",
+      "operations": [
+        {
+          "after": "HISTORICAL_SWIFT = 'swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\\nTarget: arm64-apple-macosx27.0.0\\n'\nAPPLICATION_SWIFT = 'swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\\nTarget: arm64-apple-macosx27.0.0\\n'\nSWIFT_LABELS = (",
+          "before": "SWIFT_LABELS = (",
+          "label": "separate-explicit-historical-and-consumer-swift-identities",
+          "offset": 2058
+        },
+        {
+          "after": "def admit_generated_swift(path, owner_path, origin, owner_origin, manifest_raw, runtime, snapshot, current_swift, *, current_toolchain):",
+          "before": "def admit_generated_swift(path, owner_path, origin, owner_origin, manifest_raw, runtime, snapshot, current_swift):",
+          "label": "application-only-toolchain-observation-argument",
+          "offset": 67723
+        },
+        {
+          "after": "    # This is a source-provenance transfer, not reuse of a 27.0 binary module\n    # or a claim that the old 692-file typecheck accepted the new compiler.\n    require(receipt[\"toolchain\"][\"xcode\"].strip() == \"Xcode 27.0\\nBuild version 27A266a\"\n            and receipt[\"toolchain\"][\"swift\"] == HISTORICAL_SWIFT\n            and receipt[\"hostedToolchainRelocation\"][\"compilerIdentityExact\"] is True\n            and receipt[\"hostedToolchainRelocation\"][\"moduleIdentityRewritten\"] is False,\n            \"Whole historical 27.0 generation/typecheck compiler identity required\")\n    consumer_path = Path(current_toolchain[\"path\"])\n    require(consumer_path == EVIDENCE / \"application-toolchain.json\",\n            \"This Application run's literal toolchain observation path required\")\n    consumer_raw = API[\"read_regular\"](consumer_path, 65536)\n    body_matches(consumer_raw, current_toolchain)\n    consumer = decoded(consumer_raw)\n    require(consumer[\"schema\"] == \"pinkha-actual-application-toolchain-v1\"\n            and consumer[\"status\"] == \"PASS_ACTUAL_SELECTED_TOOLCHAIN_NOT_COMPILATION\"\n            and consumer[\"sourceCommit\"] == snapshot[\"commit\"]\n            and consumer[\"developerDir\"] == \"/Applications/Xcode_27.2.app/Contents/Developer\"\n            and consumer[\"xcode\"] == \"Xcode 27.2\\nBuild version 27B52\"\n            and consumer[\"swift\"] == consumer[\"swiftc\"] == current_swift == APPLICATION_SWIFT\n            and consumer[\"physicalToolsInSelectedDeveloper\"] is True\n            and consumer[\"sdk\"][\"selector\"] == \"iphonesimulator\"\n            and consumer[\"sdk\"][\"physicalPathInSelectedDeveloper\"] is True\n            and consumer[\"compilerInvocations\"] == 0\n            and consumer[\"generationInvocations\"] == 0,\n            \"Independent exact 27.2 Application compiler identity required\")\n",
+          "before": "    require(receipt[\"toolchain\"][\"xcode\"].strip() == \"Xcode 27.0\\nBuild version 27A266a\"\n            and receipt[\"toolchain\"][\"swift\"] == current_swift\n            and receipt[\"hostedToolchainRelocation\"][\"compilerIdentityExact\"] is True\n            and receipt[\"hostedToolchainRelocation\"][\"moduleIdentityRewritten\"] is False,\n            \"Actual App toolchain must match the genuine generation compiler\")\n",
+          "label": "explicit-source-transfer-original-toolchain-preserved",
+          "offset": 74864
+        },
+        {
+          "after": "        \"compilerScope\": {\n            \"historicalGenerationAndTypecheck\": {\n                \"status\": \"SOURCE_PROVENANCE_REUSED\",\n                \"toolchain\": receipt[\"toolchain\"], \"typecheckRunId\": origin[\"runId\"],\n                \"acceptanceOnConsumerCompilerClaimed\": False,\n            },\n            \"currentApplicationCompiler\": {\n                \"status\": \"IDENTITY_OBSERVED_FULL_APP_COMPILATION_PENDING\",\n                \"observation\": current_toolchain,\n                \"generatedSourceBytesAndDependenciesChanged\": False,\n                \"historicalTypecheckRecredited\": False,\n                \"generatorInvocations\": 0,\n            },\n        },\n        \"allOriginalGeneratorRowsRetained\": True, \"sourceModifiedByThisReader\": False,\n",
+          "before": "        \"allOriginalGeneratorRowsRetained\": True, \"sourceModifiedByThisReader\": False,\n",
+          "label": "source-provenance-not-new-compiler-acceptance",
+          "offset": 82581
+        }
+      ],
+      "publication": "add-derived-file-retain-basis",
+      "targetPath": "Tools/PinkhaHostedAcceptance/application_current_inputs.py"
+    },
+    {
+      "after": {
+        "bytes": 87363,
+        "gitBlob": "6dfcc96ff0ceeb2650a96f664fd60695f04e81c9",
+        "sha256": "e11d86e69b302acbe798190ae9437e9cdf3aeaaa4721681ed1898673c0d9d6b8"
+      },
+      "basisPath": "Tools/PinkhaHostedAcceptance/build_application.py",
+      "before": {
+        "bytes": 80232,
+        "gitBlob": "15b0f09c7b9560ee363934d567b88719aac53f49",
+        "sha256": "a36a39bc0eb80e485129ffe6063f1da4ff8d44deae76ea16037e27586e4dd4d8"
+      },
+      "forwardAndInverseWholeBytes": true,
+      "mode": "100644",
+      "operations": [
+        {
+          "after": "CURRENT_INPUT_HELPER_SHA = \"9c18eeb54afc0c24023c803ac2f4269560685dedc7798d66f0c212e7ec3d28fc\"",
+          "before": "CURRENT_INPUT_HELPER_SHA = \"db63f0e3aa0baab5ed0f2c0fc58aad1b0824e31814861bfcf98eec47c868634d\"",
+          "label": "separate-Application-current-input-reader-hash",
+          "offset": 1279
+        },
+        {
+          "after": "APPLICATION_TOOLCHAIN = {'developerDir': '/Applications/Xcode_27.2.app/Contents/Developer', 'xcodeVersion': 'Xcode 27.2\\nBuild version 27B52', 'swiftVersion': 'swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\\nTarget: arm64-apple-macosx27.0.0\\n', 'swiftCompilerVersion': 'swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\\nTarget: arm64-apple-macosx27.0.0\\n', 'sdkSelector': 'iphonesimulator'}\nSDK_IMPORTER_SHA = ",
+          "before": "SDK_IMPORTER_SHA = ",
+          "label": "explicit-selected-toolchain-data",
+          "offset": 1553
+        },
+        {
+          "after": "        \"Tools/PinkhaHostedAcceptance/current_inputs.py\": \"db63f0e3aa0baab5ed0f2c0fc58aad1b0824e31814861bfcf98eec47c868634d\",\n        \"Tools/PinkhaHostedAcceptance/application_current_inputs.py\": CURRENT_INPUT_HELPER_SHA,",
+          "before": "        \"Tools/PinkhaHostedAcceptance/current_inputs.py\": CURRENT_INPUT_HELPER_SHA,",
+          "label": "retain-legacy-reader-and-pin-Application-reader",
+          "offset": 15291
+        },
+        {
+          "after": "    helper = SOURCE / \"Tools/PinkhaHostedAcceptance/application_current_inputs.py\"",
+          "before": "    helper = SOURCE / \"Tools/PinkhaHostedAcceptance/current_inputs.py\"",
+          "label": "load-separate-Application-reader",
+          "offset": 22325
+        },
+        {
+          "after": "\ndef observe_application_toolchain(expected):\n    \"\"\"Observe one selected installed Xcode; no aliases or global selection writes.\"\"\"\n    require(expected == APPLICATION_TOOLCHAIN,\n            \"Explicit reviewed Application 27.2 toolchain request required\")\n    developer = Path(expected[\"developerDir\"])\n    require(os.environ.get(\"DEVELOPER_DIR\") == str(developer)\n            and ENV[\"DEVELOPER_DIR\"] == str(developer)\n            and developer.is_dir(), \"Parent and child must select the installed 27.2 developer directory\")\n    developer_physical = developer.resolve(strict=True)\n    require(developer_physical.is_dir(), \"Selected physical developer directory absent\")\n    version = text_command(\"xcode-version\", [\"xcodebuild\", \"-version\"]).strip()\n    require(version == expected[\"xcodeVersion\"], \"Exact actual Xcode27.2/27B52 required\")\n    sdks = text_command(\"xcode-sdks\", [\"xcodebuild\", \"-showsdks\"])\n    swift = text_command(\"swift-version\", [\"swift\", \"--version\"])\n    swiftc = text_command(\"swiftc-version\", [\"xcrun\", \"swiftc\", \"--version\"])\n    require(swift == expected[\"swiftVersion\"] and swiftc == expected[\"swiftCompilerVersion\"]\n            and swift == swiftc, \"Exact independently observed Swift6.4.2 identities required\")\n    tool_suffixes = {\n        \"xcodebuild\": \"usr/bin/xcodebuild\",\n        \"swift\": \"Toolchains/XcodeDefault.xctoolchain/usr/bin/swift\",\n        \"swiftc\": \"Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\",\n    }\n    tools = {}\n    for name, suffix in tool_suffixes.items():\n        output = text_command(\"selected-tool-\" + name, [\"xcrun\", \"--find\", name]).strip()\n        require(output and \"\\n\" not in output and len(output) <= 4096,\n                \"One bounded selected tool path required\")\n        actual = Path(output)\n        expected_path = developer / suffix\n        physical_path = actual.resolve(strict=True)\n        require(actual.is_absolute() and physical_path == expected_path.resolve(strict=True)\n                and physical_path.is_relative_to(developer_physical)\n                and physical_path.is_file() and os.access(physical_path, os.X_OK),\n                \"Selected tool belongs to a different physical Xcode: \" + name)\n        metadata = physical_path.stat()\n        tools[name] = {\n            \"xcrunPath\": output, \"selectedPath\": str(expected_path), \"physicalPath\": str(physical_path),\n            \"metadata\": {key: str(getattr(metadata, key)) for key in (\n                \"st_dev\", \"st_ino\", \"st_size\", \"st_mode\", \"st_uid\", \"st_gid\", \"st_nlink\",\n                \"st_mtime_ns\", \"st_ctime_ns\")},\n        }\n    sdk_path_text = text_command(\"selected-simulator-sdk-path\", [\n        \"xcrun\", \"--sdk\", \"iphonesimulator\", \"--show-sdk-path\"]).strip()\n    sdk_version = text_command(\"selected-simulator-sdk-version\", [\n        \"xcrun\", \"--sdk\", \"iphonesimulator\", \"--show-sdk-version\"]).strip()\n    sdk_build = text_command(\"selected-simulator-sdk-build\", [\n        \"xcrun\", \"--sdk\", \"iphonesimulator\", \"--show-sdk-build-version\"]).strip()\n    require(re.fullmatch(r\"27(?:\\.[0-9]+){1,2}\", sdk_version) is not None\n            and re.fullmatch(r\"[A-Za-z0-9.]{1,128}\", sdk_build) is not None\n            and sdk_path_text and \"\\n\" not in sdk_path_text and len(sdk_path_text) <= 4096,\n            \"Actual selected simulator SDK identity required\")\n    sdk_path = Path(sdk_path_text)\n    sdk_physical = sdk_path.resolve(strict=True)\n    sdk_parent = (developer / \"Platforms/iPhoneSimulator.platform/Developer/SDKs\").resolve(strict=True)\n    require(sdk_path.is_absolute() and sdk_physical.is_dir()\n            and sdk_parent.is_relative_to(developer_physical)\n            and sdk_physical.parent == sdk_parent\n            and sdk_physical.name in (\"iPhoneSimulator.sdk\", \"iPhoneSimulator\" + sdk_version + \".sdk\")\n            and re.search(r\"(?m)\\s-sdk\\s+iphonesimulator\" + re.escape(sdk_version) + r\"\\s*$\", sdks),\n            \"Actual SDK path/version must belong to the selected Xcode and its original SDK listing\")\n    for row in tools.values():\n        actual = Path(row[\"xcrunPath\"])\n        physical_path = actual.resolve(strict=True)\n        require(str(physical_path) == row[\"physicalPath\"] and all(\n            str(getattr(physical_path.stat(), key)) == value for key, value in row[\"metadata\"].items()),\n            \"Selected physical tool changed during identity observation\")\n    require(developer.resolve(strict=True) == developer_physical\n            and sdk_path.resolve(strict=True) == sdk_physical,\n            \"Selected developer or SDK physical identity changed during observation\")\n    labels = (\"xcode-version\", \"xcode-sdks\", \"swift-version\", \"swiftc-version\",\n              \"selected-tool-xcodebuild\", \"selected-tool-swift\", \"selected-tool-swiftc\",\n              \"selected-simulator-sdk-path\", \"selected-simulator-sdk-version\", \"selected-simulator-sdk-build\")\n    commands = {label: {name: file_ref(EVIDENCE / \"commands\" / label / filename)\n                       for name, filename in ((\"command\", \"command.json\"), (\"result\", \"result.json\"),\n                                              (\"processExit\", \"process-exit.json\"), (\"log\", \"original.log\"))}\n                for label in labels}\n    observed = {\n        \"schema\": \"pinkha-actual-application-toolchain-v1\",\n        \"status\": \"PASS_ACTUAL_SELECTED_TOOLCHAIN_NOT_COMPILATION\",\n        \"sourceCommit\": EXPECTED, \"workflowRun\": os.environ[\"GITHUB_RUN_ID\"],\n        \"workflowAttempt\": os.environ[\"GITHUB_RUN_ATTEMPT\"],\n        \"developerDir\": str(developer), \"physicalDeveloperDir\": str(developer_physical),\n        \"parentDeveloperDir\": os.environ[\"DEVELOPER_DIR\"], \"childDeveloperDir\": ENV[\"DEVELOPER_DIR\"],\n        \"xcode\": version, \"swift\": swift, \"swiftc\": swiftc, \"tools\": tools,\n        \"physicalToolsInSelectedDeveloper\": True,\n        \"sdk\": {\"selector\": \"iphonesimulator\", \"path\": sdk_path_text, \"physicalPath\": str(sdk_physical),\n                \"version\": sdk_version, \"buildVersion\": sdk_build, \"physicalPathInSelectedDeveloper\": True},\n        \"commands\": commands, \"compilerInvocations\": 0, \"generationInvocations\": 0,\n        \"sourceModified\": False, \"xcodeAliasesCreated\": False, \"globalSelectionChanged\": False,\n        \"historical27_0AcceptanceRecredited\": False,\n    }\n    return observed, write(EVIDENCE / \"application-toolchain.json\", observed)\n\n\ndef main():\n",
+          "before": "\ndef main():\n",
+          "label": "bounded-actual-selected-toolchain-observation",
+          "offset": 59427
+        },
+        {
+          "after": "                             \"sourceMode\", \"appBuildAccepted\", \"releaseAccepted\", \"toolchain\"}",
+          "before": "                             \"sourceMode\", \"appBuildAccepted\", \"releaseAccepted\"}",
+          "label": "closed-request-explicit-toolchain-field",
+          "offset": 67770
+        },
+        {
+          "after": "    require(request[\"toolchain\"] == APPLICATION_TOOLCHAIN\n            and os.environ.get(\"DEVELOPER_DIR\") == APPLICATION_TOOLCHAIN[\"developerDir\"],\n            \"Explicit request and parent environment must select reviewed Xcode27.2\")\n    ENV = dict(os.environ, DEVELOPER_DIR=APPLICATION_TOOLCHAIN[\"developerDir\"],",
+          "before": "    ENV = dict(os.environ, DEVELOPER_DIR=\"/Applications/Xcode_27.app/Contents/Developer\",",
+          "label": "parent-and-child-explicit-27.2-selection",
+          "offset": 69950
+        },
+        {
+          "after": "    observed_toolchain, toolchain_ref = observe_application_toolchain(request[\"toolchain\"])\n    version, actual_swift_version = observed_toolchain[\"xcode\"], observed_toolchain[\"swift\"]\n",
+          "before": "    version = text_command(\"xcode-version\", [\"xcodebuild\", \"-version\"]).strip()\n    require(version == \"Xcode 27.0\\nBuild version 27A266a\", \"Exact Xcode27A266a required\")\n    text_command(\"xcode-sdks\", [\"xcodebuild\", \"-showsdks\"])\n    actual_swift_version = text_command(\"swift-version\", [\"swift\", \"--version\"])\n",
+          "label": "original-identity-queries-plus-physical-SDK-joins",
+          "offset": 72378
+        },
+        {
+          "after": "        read_regular(SOURCE / CURRENT_MANIFEST_PATH), runtime, before, actual_swift_version,\n        current_toolchain=toolchain_ref)",
+          "before": "        read_regular(SOURCE / CURRENT_MANIFEST_PATH), runtime, before, actual_swift_version)",
+          "label": "bind-literal-current-toolchain-observation-to-source-transfer",
+          "offset": 74311
+        },
+        {
+          "after": "        \"toolchain\": {\"xcode\": version, \"swift\": actual_swift_version},\n        \"currentToolchain\": toolchain_ref,",
+          "before": "        \"toolchain\": {\"xcode\": version, \"swift\": actual_swift_version},",
+          "label": "retain-current-toolchain-proof-on-success",
+          "offset": 85353
+        }
+      ],
+      "publication": "modify-existing-file",
+      "targetPath": "Tools/PinkhaHostedAcceptance/build_application.py"
+    },
+    {
+      "after": {
+        "bytes": 2278,
+        "gitBlob": "37507fbade48b4fba3ec7a7a9fbc2f615a0e0d9d",
+        "sha256": "1073373038cdff0fe98837e2fe92fb4a8be05a21732ab254c20c4b2058208a95"
+      },
+      "basisPath": ".github/workflows/pinkha-application-build.yml",
+      "before": {
+        "bytes": 2276,
+        "gitBlob": "0e041eb4bd731309557cf0cc314378972318309b",
+        "sha256": "790cf4408d80c27243114f8a59c6c7b72eaa259c74e0b71ebc56d212e542ef51"
+      },
+      "forwardAndInverseWholeBytes": true,
+      "mode": "100644",
+      "operations": [
+        {
+          "after": "          DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer",
+          "before": "          DEVELOPER_DIR: /Applications/Xcode_27.app/Contents/Developer",
+          "label": "same-workflow-explicit-parent-27.2",
+          "offset": 757
+        }
+      ],
+      "publication": "modify-existing-file",
+      "targetPath": ".github/workflows/pinkha-application-build.yml"
+    },
+    {
+      "after": {
+        "bytes": 6729,
+        "gitBlob": "8f334e3eaa2282ca6aa0851d09e80c29f39de121",
+        "sha256": "deb174829fb424c7c391a2f8ca80421e844c2b713e8a6be27c69b73edac821c1"
+      },
+      "basisPath": "Tools/PinkhaHostedAcceptance/application-request.json",
+      "before": {
+        "bytes": 6227,
+        "gitBlob": "2de00adc93593bb98b9755ebd6dccdd3296ff89e",
+        "sha256": "df1a4dd525ff02c2924501dcc9961a78b10ea5e81aae5490067fcf019296f906"
+      },
+      "forwardAndInverseWholeBytes": true,
+      "mode": "100644",
+      "publication": "modify-existing-file",
+      "targetPath": "Tools/PinkhaHostedAcceptance/application-request.json",
+      "typedOperations": [
+        {
+          "after": false,
+          "before": true,
+          "path": [
+            "readyForBuild"
+          ]
+        },
+        {
+          "after": {
+            "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+            "sdkSelector": "iphonesimulator",
+            "swiftCompilerVersion": "swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+            "swiftVersion": "swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+            "xcodeVersion": "Xcode 27.2\nBuild version 27B52"
+          },
+          "beforeAbsent": true,
+          "path": [
+            "toolchain"
+          ]
+        }
+      ],
+      "wholeAfterUTF8": "{\n  \"schema\": \"pinkha-hosted-original-application-build-request-v1\",\n  \"readyForBuild\": false,\n  \"rootWindow\": \"w3-original-full-application-a2ui-approved-20261130-sdk9e355\",\n  \"nativeManifestSHA256\": \"49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35\",\n  \"frameworkExpandedBytes\": 724047113,\n  \"artifacts\": {\n    \"nativeEvidence\": {\n      \"url\": \"https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15331504467/zip\",\n      \"bytes\": 29417359,\n      \"sha256\": \"0623b622e4eab5f29a6635b248e770c03806aa3a4de40e78b2b43f7143ea8645\"\n    },\n    \"nativeProducts\": {\n      \"url\": \"https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15332655389/zip\",\n      \"bytes\": 202712561,\n      \"sha256\": \"5916761400eacf5a4fa31a0b72b1922222fdd9bad11d62bd9a0113843f04e1e5\"\n    },\n    \"swiftEvidence\": {\n      \"url\": \"https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15335634645/zip\",\n      \"bytes\": 12200346,\n      \"sha256\": \"1cb4e948700facb95c83d1ff14bf64353d9340244befd861cfb77276805a4019\"\n    },\n    \"swiftOwner\": {\n      \"url\": \"https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15336263097/zip\",\n      \"bytes\": 1798097,\n      \"sha256\": \"73bdb4c8ea3bf792777c5e2971754838f5a8704793fba17c1d3a5c94637ca814\"\n    }\n  },\n  \"nativeOrigin\": {\n    \"repository\": \"davidpovarsky/anytype-swift\",\n    \"runId\": \"46315551122\",\n    \"runAttempt\": \"1\",\n    \"workflowSourceCommit\": \"6f857df53f1c3541a813ddce0b2d615740d8c62a\",\n    \"job\": \"current-native\",\n    \"memberPrefix\": \"pinkha-current-native-49d16088d173-46315551122-1/\",\n    \"originalRunRoot\": \"/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1\",\n    \"artifactId\": 15331504467,\n    \"artifactName\": \"pinkha-current-heart-native-evidence-46315551122-1\",\n    \"artifactBytes\": 29417359,\n    \"artifactSHA256\": \"0623b622e4eab5f29a6635b248e770c03806aa3a4de40e78b2b43f7143ea8645\"\n  },\n  \"swiftOrigin\": {\n    \"repository\": \"davidpovarsky/anytype-swift\",\n    \"runId\": \"46325261019\",\n    \"runAttempt\": \"1\",\n    \"workflowSourceCommit\": \"93ecff675de88b28cc06636feb55746252d7804e\",\n    \"job\": \"current-swift\",\n    \"artifactId\": 15335634645,\n    \"artifactName\": \"pinkha-current-original-swift-46325261019-1\",\n    \"artifactBytes\": 12200346,\n    \"artifactSHA256\": \"1cb4e948700facb95c83d1ff14bf64353d9340244befd861cfb77276805a4019\",\n    \"memberPrefix\": \"pinkha-current-native-49d16088d173-46325261019-1/\",\n    \"originalRunRoot\": \"/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46325261019-1\"\n  },\n  \"swiftOwnerOrigin\": {\n    \"repository\": \"davidpovarsky/anytype-swift\",\n    \"runId\": \"46325261019\",\n    \"runAttempt\": \"1\",\n    \"workflowSourceCommit\": \"93ecff675de88b28cc06636feb55746252d7804e\",\n    \"job\": \"current-swift\",\n    \"artifactId\": 15336263097,\n    \"artifactName\": \"pinkha-current-original-swift-owner-46325261019-1\",\n    \"artifactBytes\": 1798097,\n    \"artifactSHA256\": \"73bdb4c8ea3bf792777c5e2971754838f5a8704793fba17c1d3a5c94637ca814\",\n    \"memberPrefix\": \"pinkha-current-native-49d16088d173-46325261019-1/\",\n    \"originalRunRoot\": \"/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46325261019-1\"\n  },\n  \"moduleTrees\": {\n    \"Modules/AnytypeCore\": \"eaec0569367cada62e370d9365c1e18402028ce7\",\n    \"Modules/AppTarget\": \"d5aaab9b2e9f4cf07bb5c0003b733ff91ecd0691\",\n    \"Modules/Assets\": \"accc85da3789603414800cbb245fcc2c2fb3d2a6\",\n    \"Modules/AsyncTools\": \"0a494bb3e3b8f55b06f0a4839ac3d39a27735e17\",\n    \"Modules/DeepLinks\": \"2adbab31ee6d1f070b30c92f3325661d82638045\",\n    \"Modules/DesignKit\": \"904fd687ea517912f47fda535c7de25414a5f09d\",\n    \"Modules/LayoutKit\": \"95415f847cc6f4381e91b22730611fee018ee968\",\n    \"Modules/Loc\": \"e9adc2f46434a2510295125f5d034dc7cec3edd8\",\n    \"Modules/Logger\": \"81ab180c157a948cc4972fe5c0b31b2cd4b1dcb1\",\n    \"Modules/NotificationsCore\": \"ac0029fe20559cf289045213fe0d37bcc776bd4c\",\n    \"Modules/PinkhaAnyEngine\": \"7d957187c2164e751f6a7340db7f0caaa9999093\",\n    \"Modules/PinkhaAnyHanlin\": \"20cdc0c76d6781280d63d5ba3536d73ba870ef81\",\n    \"Modules/PinkhaAnyHost\": \"66036b3664eb5585b04efc871bdcac9e473511f9\",\n    \"Modules/PinkhaAnyIntegration\": \"dc5ad218fa53d4857ee9d6ea6680b8ae283ad0c0\",\n    \"Modules/PinkhaAnyNative\": \"22fbd84fed05087cc2a32a4edcb74a9cddcc2790\",\n    \"Modules/PinkhaAnyRuntime\": \"e3677c026b2ecd0f6b962fec7261d116af76c010\",\n    \"Modules/PinkhaAnyUI\": \"4dff81aef5bfbf780627da65967ee8797fc11119\",\n    \"Modules/PinkhaEngineHost\": \"8b9261bad98656e635b2f5e87e30321bde596742\",\n    \"Modules/PinkhaHeart\": \"59c0e8876344fbb1de5279825eac4e3f299b38d9\",\n    \"Modules/PinkhaHeartEngine\": \"31bb6d1cbc55d85f1f0e6ee01a6ee7e0f4faab22\",\n    \"Modules/PinkhaHeartNative\": \"896795558a4d2b67d5238117521a688247638e51\",\n    \"Modules/PinkhaKit\": \"9f21a55bf089e0898848dcde2bdc9cdcbaa09eee\",\n    \"Modules/PinkhaSharing\": \"35eb0575d7a9657f56458e7aee17dbca88afb6b5\",\n    \"Modules/PinkhaTorahPresentation\": \"87aafaf3c98c6a6d3c571c8f0457870f9d2a922b\",\n    \"Modules/ProtobufMessages\": \"18537310722a3e7335ff82e4be4c0a44ad1cdf3d\",\n    \"Modules/SecureService\": \"435acce4a3773f747e9e3f856dc67974229d8484\",\n    \"Modules/Services\": \"a83266a989497cee2fad5121fefa2c0a000693f2\",\n    \"Modules/SharedContentManager\": \"fc1cc31d6f714e0e5fd838ef6bdfc199c8186226\",\n    \"Modules/StoredHashMacro\": \"0b53de52de3772fc70276cd451ab11414dcd72f1\"\n  },\n  \"sdkRevision\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\",\n  \"appBuildAccepted\": false,\n  \"releaseAccepted\": false,\n  \"frameworkArchiveBytes\": 202350173,\n  \"nativeProductsOrigin\": {\n    \"repository\": \"davidpovarsky/anytype-swift\",\n    \"runId\": \"46315551122\",\n    \"runAttempt\": \"1\",\n    \"workflowSourceCommit\": \"6f857df53f1c3541a813ddce0b2d615740d8c62a\",\n    \"job\": \"current-native\",\n    \"memberPrefix\": \"pinkha-current-native-49d16088d173-46315551122-1/\",\n    \"originalRunRoot\": \"/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1\",\n    \"artifactId\": 15332655389,\n    \"artifactName\": \"pinkha-current-heart-native-products-46315551122-1\",\n    \"artifactBytes\": 202712561,\n    \"artifactSHA256\": \"5916761400eacf5a4fa31a0b72b1922222fdd9bad11d62bd9a0113843f04e1e5\"\n  },\n  \"applicationInputsSHA256\": \"cee4bff76ca1bae8bfb9a23341f7c6071397d2560150b3afce63eb99b20857f5\",\n  \"sourceMode\": \"application-v1\",\n  \"toolchain\": {\n    \"developerDir\": \"/Applications/Xcode_27.2.app/Contents/Developer\",\n    \"xcodeVersion\": \"Xcode 27.2\\nBuild version 27B52\",\n    \"swiftVersion\": \"swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\\nTarget: arm64-apple-macosx27.0.0\\n\",\n    \"swiftCompilerVersion\": \"swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\\nTarget: arm64-apple-macosx27.0.0\\n\",\n    \"sdkSelector\": \"iphonesimulator\"\n  }\n}\n",
+      "wholeOriginalUTF8": "{\n  \"schema\": \"pinkha-hosted-original-application-build-request-v1\",\n  \"readyForBuild\": true,\n  \"rootWindow\": \"w3-original-full-application-a2ui-approved-20261130-sdk9e355\",\n  \"nativeManifestSHA256\": \"49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35\",\n  \"frameworkExpandedBytes\": 724047113,\n  \"artifacts\": {\n    \"nativeEvidence\": {\n      \"url\": \"https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15331504467/zip\",\n      \"bytes\": 29417359,\n      \"sha256\": \"0623b622e4eab5f29a6635b248e770c03806aa3a4de40e78b2b43f7143ea8645\"\n    },\n    \"nativeProducts\": {\n      \"url\": \"https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15332655389/zip\",\n      \"bytes\": 202712561,\n      \"sha256\": \"5916761400eacf5a4fa31a0b72b1922222fdd9bad11d62bd9a0113843f04e1e5\"\n    },\n    \"swiftEvidence\": {\n      \"url\": \"https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15335634645/zip\",\n      \"bytes\": 12200346,\n      \"sha256\": \"1cb4e948700facb95c83d1ff14bf64353d9340244befd861cfb77276805a4019\"\n    },\n    \"swiftOwner\": {\n      \"url\": \"https://api.github.com/repos/davidpovarsky/anytype-swift/actions/artifacts/15336263097/zip\",\n      \"bytes\": 1798097,\n      \"sha256\": \"73bdb4c8ea3bf792777c5e2971754838f5a8704793fba17c1d3a5c94637ca814\"\n    }\n  },\n  \"nativeOrigin\": {\n    \"repository\": \"davidpovarsky/anytype-swift\",\n    \"runId\": \"46315551122\",\n    \"runAttempt\": \"1\",\n    \"workflowSourceCommit\": \"6f857df53f1c3541a813ddce0b2d615740d8c62a\",\n    \"job\": \"current-native\",\n    \"memberPrefix\": \"pinkha-current-native-49d16088d173-46315551122-1/\",\n    \"originalRunRoot\": \"/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1\",\n    \"artifactId\": 15331504467,\n    \"artifactName\": \"pinkha-current-heart-native-evidence-46315551122-1\",\n    \"artifactBytes\": 29417359,\n    \"artifactSHA256\": \"0623b622e4eab5f29a6635b248e770c03806aa3a4de40e78b2b43f7143ea8645\"\n  },\n  \"swiftOrigin\": {\n    \"repository\": \"davidpovarsky/anytype-swift\",\n    \"runId\": \"46325261019\",\n    \"runAttempt\": \"1\",\n    \"workflowSourceCommit\": \"93ecff675de88b28cc06636feb55746252d7804e\",\n    \"job\": \"current-swift\",\n    \"artifactId\": 15335634645,\n    \"artifactName\": \"pinkha-current-original-swift-46325261019-1\",\n    \"artifactBytes\": 12200346,\n    \"artifactSHA256\": \"1cb4e948700facb95c83d1ff14bf64353d9340244befd861cfb77276805a4019\",\n    \"memberPrefix\": \"pinkha-current-native-49d16088d173-46325261019-1/\",\n    \"originalRunRoot\": \"/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46325261019-1\"\n  },\n  \"swiftOwnerOrigin\": {\n    \"repository\": \"davidpovarsky/anytype-swift\",\n    \"runId\": \"46325261019\",\n    \"runAttempt\": \"1\",\n    \"workflowSourceCommit\": \"93ecff675de88b28cc06636feb55746252d7804e\",\n    \"job\": \"current-swift\",\n    \"artifactId\": 15336263097,\n    \"artifactName\": \"pinkha-current-original-swift-owner-46325261019-1\",\n    \"artifactBytes\": 1798097,\n    \"artifactSHA256\": \"73bdb4c8ea3bf792777c5e2971754838f5a8704793fba17c1d3a5c94637ca814\",\n    \"memberPrefix\": \"pinkha-current-native-49d16088d173-46325261019-1/\",\n    \"originalRunRoot\": \"/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46325261019-1\"\n  },\n  \"moduleTrees\": {\n    \"Modules/AnytypeCore\": \"eaec0569367cada62e370d9365c1e18402028ce7\",\n    \"Modules/AppTarget\": \"d5aaab9b2e9f4cf07bb5c0003b733ff91ecd0691\",\n    \"Modules/Assets\": \"accc85da3789603414800cbb245fcc2c2fb3d2a6\",\n    \"Modules/AsyncTools\": \"0a494bb3e3b8f55b06f0a4839ac3d39a27735e17\",\n    \"Modules/DeepLinks\": \"2adbab31ee6d1f070b30c92f3325661d82638045\",\n    \"Modules/DesignKit\": \"904fd687ea517912f47fda535c7de25414a5f09d\",\n    \"Modules/LayoutKit\": \"95415f847cc6f4381e91b22730611fee018ee968\",\n    \"Modules/Loc\": \"e9adc2f46434a2510295125f5d034dc7cec3edd8\",\n    \"Modules/Logger\": \"81ab180c157a948cc4972fe5c0b31b2cd4b1dcb1\",\n    \"Modules/NotificationsCore\": \"ac0029fe20559cf289045213fe0d37bcc776bd4c\",\n    \"Modules/PinkhaAnyEngine\": \"7d957187c2164e751f6a7340db7f0caaa9999093\",\n    \"Modules/PinkhaAnyHanlin\": \"20cdc0c76d6781280d63d5ba3536d73ba870ef81\",\n    \"Modules/PinkhaAnyHost\": \"66036b3664eb5585b04efc871bdcac9e473511f9\",\n    \"Modules/PinkhaAnyIntegration\": \"dc5ad218fa53d4857ee9d6ea6680b8ae283ad0c0\",\n    \"Modules/PinkhaAnyNative\": \"22fbd84fed05087cc2a32a4edcb74a9cddcc2790\",\n    \"Modules/PinkhaAnyRuntime\": \"e3677c026b2ecd0f6b962fec7261d116af76c010\",\n    \"Modules/PinkhaAnyUI\": \"4dff81aef5bfbf780627da65967ee8797fc11119\",\n    \"Modules/PinkhaEngineHost\": \"8b9261bad98656e635b2f5e87e30321bde596742\",\n    \"Modules/PinkhaHeart\": \"59c0e8876344fbb1de5279825eac4e3f299b38d9\",\n    \"Modules/PinkhaHeartEngine\": \"31bb6d1cbc55d85f1f0e6ee01a6ee7e0f4faab22\",\n    \"Modules/PinkhaHeartNative\": \"896795558a4d2b67d5238117521a688247638e51\",\n    \"Modules/PinkhaKit\": \"9f21a55bf089e0898848dcde2bdc9cdcbaa09eee\",\n    \"Modules/PinkhaSharing\": \"35eb0575d7a9657f56458e7aee17dbca88afb6b5\",\n    \"Modules/PinkhaTorahPresentation\": \"87aafaf3c98c6a6d3c571c8f0457870f9d2a922b\",\n    \"Modules/ProtobufMessages\": \"18537310722a3e7335ff82e4be4c0a44ad1cdf3d\",\n    \"Modules/SecureService\": \"435acce4a3773f747e9e3f856dc67974229d8484\",\n    \"Modules/Services\": \"a83266a989497cee2fad5121fefa2c0a000693f2\",\n    \"Modules/SharedContentManager\": \"fc1cc31d6f714e0e5fd838ef6bdfc199c8186226\",\n    \"Modules/StoredHashMacro\": \"0b53de52de3772fc70276cd451ab11414dcd72f1\"\n  },\n  \"sdkRevision\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\",\n  \"appBuildAccepted\": false,\n  \"releaseAccepted\": false,\n  \"frameworkArchiveBytes\": 202350173,\n  \"nativeProductsOrigin\": {\n    \"repository\": \"davidpovarsky/anytype-swift\",\n    \"runId\": \"46315551122\",\n    \"runAttempt\": \"1\",\n    \"workflowSourceCommit\": \"6f857df53f1c3541a813ddce0b2d615740d8c62a\",\n    \"job\": \"current-native\",\n    \"memberPrefix\": \"pinkha-current-native-49d16088d173-46315551122-1/\",\n    \"originalRunRoot\": \"/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46315551122-1\",\n    \"artifactId\": 15332655389,\n    \"artifactName\": \"pinkha-current-heart-native-products-46315551122-1\",\n    \"artifactBytes\": 202712561,\n    \"artifactSHA256\": \"5916761400eacf5a4fa31a0b72b1922222fdd9bad11d62bd9a0113843f04e1e5\"\n  },\n  \"applicationInputsSHA256\": \"cee4bff76ca1bae8bfb9a23341f7c6071397d2560150b3afce63eb99b20857f5\",\n  \"sourceMode\": \"application-v1\"\n}\n"
+    }
+  ],
+  "schema": "pinkha-whole-source-inverse-v1"
+}

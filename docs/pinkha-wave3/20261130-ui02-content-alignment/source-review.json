@@ -1,0 +1,64 @@
+{
+  "schema": "pinkha-ui02-source-review-v1",
+  "status": "READY_FOR_ROOT_SOURCE_REVIEW_NOT_EXECUTED",
+  "baseCommit": "8eec48246e91fd717b35014e73c00de25d735888",
+  "request": {
+    "canonicalMaster": "1221014094580415",
+    "policy": "Recognized nonempty block content owns automatic alignment; empty/unresolved content uses interface direction; explicit left/right/center/justified unchanged."
+  },
+  "findings": [
+    {
+      "scope": "Shared policy",
+      "change": "Default automatic left/right now derives from the already-computed contentDirection, which already handles empty/nil fallback to UI.",
+      "preserved": "All public types/input fields, explicit persisted-alignment branch, unmarked center/justified handling, base direction and pure return-only behavior remain."
+    },
+    {
+      "scope": "AnyNative",
+      "change": "Pass actual detectedTextDirection into the shared alignment decision rather than an explicit native base direction. Keep the exact final explicitDirection ?? decision.baseWritingDirection return.",
+      "reason": "The former explicit-direction substitution would otherwise defeat recognized-content alignment and unresolved/UI fallback.",
+      "preserved": "Every native direction/alignment field, JSON/object, explicit alignment marker and mutation owner is unchanged."
+    },
+    {
+      "scope": "Heart",
+      "change": "Only two explanatory comment lines change in the UIKit adapter.",
+      "preserved": "Actual detector, context eligibility, UITextView rendering, focus/selection/marked-text guards, empty typing restoration, diagnostics and all persistence calls/code remain whole."
+    },
+    {
+      "scope": "Current tests",
+      "change": "Five existing method bodies receive necessary expectation/fixture updates and four new focused methods cover fallback, cleared text and native base-direction separation; every original selector remains.",
+      "preserved": "Original explicit formatting, empty/native focus, IME, serialized text/marks, selection, undo and callback tests remain with their real helpers."
+    },
+    {
+      "scope": "Stage1 UI",
+      "change": "Eight existing nonempty-row assertion calls pass the exact original fixture text. One existing helper derives automatic alignment from that fixture's recognized language, never from the App's reported alignment; the original empty-row call retains UI fallback.",
+      "preserved": "All four selected test names, all original fixture strings, app/device mismatched language, navigation/UI direction labels, five-block identity/first insertion/empty caret, gestures, engine/account screen switch and cold reopens remain."
+    }
+  ],
+  "static": {
+    "pairs": 7,
+    "splices": 33,
+    "wholeForwardsAndInverses": true,
+    "unchangedFunctionDeclarations": 120,
+    "changedFunctionDeclarations": 12,
+    "addedFunctionDeclarations": 4,
+    "removedFunctionDeclarations": 0,
+    "sourceLexicalOnly": true
+  },
+  "excludedEdits": [
+    "List markers or numbered layout",
+    "Property layouts",
+    "Quote glyph/line views",
+    "Generated Swift/catalogs",
+    "IME handling or selection/focus mutation",
+    "Explicit format/data migration/persistence",
+    "Account/engine/native SDK APIs",
+    "Runtime/controller resource guards"
+  ],
+  "limitations": [
+    "No Swift AST/typecheck or Swift/UI tests run.",
+    "Natural-language recognition remains the original system detector, including its treatment of mixed/ambiguous strings. This proposal changes alignment ownership, not recognition heuristics.",
+    "Existing historical selector names are retained where their former wording described the superseded default; display titles and expectations describe the new policy.",
+    "The newly imported system NaturalLanguage module is used only by the existing Stage1 test helper to derive expected alignment from its exact input fixture. It does not alter App output or choose an account/fixture.",
+    "Actual two-engine rendered geometry, keyboard/IME behavior and iPhone/iPad locale/appearance acceptance remain pending the genuine new-source products."
+  ]
+}
