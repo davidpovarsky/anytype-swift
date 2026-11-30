@@ -1,0 +1,16 @@
+{
+  "firstSourceReadExit": 0,
+  "originalProviderTruncation": {
+    "response_truncated": true,
+    "original_bytes": 223116,
+    "delivered_bytes": 123602,
+    "continuation_available": false,
+    "execution_status": "completed"
+  },
+  "parseFailure": "JSON parse failed at the provider-inserted truncation marker; original target files unchanged.",
+  "sourceChange": {
+    "before": "print(json.dumps({'schema':'pinkha-exact-existing-apple-controller-source-read-v1','status':'PASS','startedAt':start,'finishedAt':time.time(),'freeBefore':free,'freeAfter':after,'files':rows,'children':0,'targetWrites':0,'traversal':False}),flush=True)",
+    "after": "import zlib,base64\nraw=json.dumps({'schema':'pinkha-exact-existing-apple-controller-source-read-v1','status':'PASS','startedAt':start,'finishedAt':time.time(),'freeBefore':free,'freeAfter':after,'files':rows,'children':0,'targetWrites':0,'traversal':False}).encode()\nprint(json.dumps({'encoding':'base64-zlib','bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'payload':base64.b64encode(zlib.compress(raw,9)).decode()}),flush=True)"
+  },
+  "scope": "Read same15 pinned controller inputs, compress return envelope only. No Apple GET or command replay."
+}

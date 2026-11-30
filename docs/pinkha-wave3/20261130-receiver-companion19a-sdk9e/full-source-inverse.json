@@ -1,0 +1,1213 @@
+{
+  "schema": "pinkha-full-source-byte-inverse-v1",
+  "repository": "davidpovarsky/anytype-swift",
+  "beforeimageCommit": "98a978523f89b780f3f87c9b74835083fe9da215",
+  "beforeimageTree": "41c4f2a28af20675329cbd65b13ce86f37ce83c6",
+  "pairs": [
+    {
+      "repositoryPath": "Tools/PinkhaHostedMiniApps/application_product_admission.py",
+      "modeBefore": "100644",
+      "modeAfter": "100644",
+      "before": {
+        "bytes": 39921,
+        "sha256": "cb033e2805f77db49dd979fd99b8028f335b8697989a2c0144a76bc8fd8a2762",
+        "gitBlob": "3328637a628cc93d35c57357c7e683cd5f6c558d",
+        "packetPath": "before/Tools/PinkhaHostedMiniApps/application_product_admission.py"
+      },
+      "after": {
+        "bytes": 51493,
+        "sha256": "54e4969540bdc9178856a811979a1e10678a810c920181ddcc2ea5c5336efdd2",
+        "gitBlob": "cec4eee10ecbbe5a7e2b65bbcf1430edf8c4eb6f",
+        "packetPath": "after/Tools/PinkhaHostedMiniApps/application_product_admission.py"
+      },
+      "operations": [
+        {
+          "beforeOffset": 28713,
+          "afterOffset": 28713,
+          "before": "    \"\"\"Admit only the original SDK or its exact one-path installer successor.\"\"\"\n",
+          "after": "    \"\"\"Admit only the original SDK and the two explicitly reviewed one-path successors.\"\"\"\n"
+        },
+        {
+          "beforeOffset": 28955,
+          "afterOffset": 28965,
+          "before": "",
+          "after": "    native_reference = contract.get(\"sourceCompatibilityNativePreparationFollower\")\n"
+        },
+        {
+          "beforeOffset": 28984,
+          "afterOffset": 29078,
+          "before": "        require(reference is None, \"An unused source follower cannot change the original SDK scope\")\n        return {\"originalSDK\": original, \"selectedSDK\": selected, \"installerOnlyFollower\": None}\n    require(selected == \"31e2b2e15ed7498cf9555235290abed8d5cb616f\" and isinstance(reference, dict),\n",
+          "after": "        require(reference is None and native_reference is None,\n                \"An unused source follower cannot change the original SDK scope\")\n        return {\"originalSDK\": original, \"selectedSDK\": selected, \"installerOnlyFollower\": None,\n                \"nativePreparationFollower\": None}\n    installer_selected = \"31e2b2e15ed7498cf9555235290abed8d5cb616f\"\n    require(selected in (installer_selected, \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\")\n            and isinstance(reference, dict),\n"
+        },
+        {
+          "beforeOffset": 29912,
+          "afterOffset": 30204,
+          "before": "                \"commit\": selected, \"tree\": \"8676e2e6629a29be658ae6a2667eb297e41f8ffc\", \"parents\": [original]}\n",
+          "after": "                \"commit\": installer_selected, \"tree\": \"8676e2e6629a29be658ae6a2667eb297e41f8ffc\", \"parents\": [original]}\n"
+        },
+        {
+          "beforeOffset": 31648,
+          "afterOffset": 31950,
+          "before": "",
+          "after": "    native_lineage = None\n    if selected == installer_selected:\n        require(native_reference is None, \"An unused native-preparation follower is not admitted\")\n    else:\n        require(isinstance(native_reference, dict)\n                and isinstance(contract.get(\"sourceCompatibilityCompanionFollower\"), dict),\n                \"The exact native-preparation and companion diagnostic followers must both be retained\")\n        native = json.loads(whole(custody.read(native_reference, MIB),\n            (5031, \"4a2abd80a70230b8089bca7243ae8bb79d6b2b8e585fcdabdc9d3bae1aa10da3\",\n             \"f1d9d64a5e88d1ca553f03bf5b3b576881913157\")))\n        require(native[\"schema\"] == \"hanlin-cross-app-native-source-batch-follower-v1\"\n                and native[\"status\"] == \"PASS_SOURCE_SCOPED_NATIVE_INSTALLER_FOLLOWER\"\n                and native[\"applicationSDK\"] == {\"originalCommit\": installer_selected,\n                    \"originalTree\": \"8676e2e6629a29be658ae6a2667eb297e41f8ffc\",\n                    \"commit\": selected, \"tree\": \"72a88a9a39b3d17939a0c264fcfc7cf44fb032bb\",\n                    \"parents\": [installer_selected]}\n                and native[\"originalCompatibility\"] == follower[\"originalCompatibility\"]\n                and native[\"declaredMembership\"][\"gitBlob\"] == \"d99d8b0ca43a77e68db1cff338bfc774883c1fbd\"\n                and native[\"exactPredecessorFollowers\"] == {\n                    \"SDKInstaller\": \"77e9e45e7e0b09559f9ba3ff3a02806325086e8e\",\n                    \"companionDiagnostic\": \"899449bff40ea54336d6f1251d7524c5c7af52b5\"}\n                and native[\"companion\"] == {**contract[\"companion\"][\"source\"],\n                    \"productSourceCommit\": proof[\"sourceBases\"][\"companionProductSource\"]}\n                and native[\"allowedScopes\"] == proof[\"allowedScopes\"]\n                and native[\"disallowedClaims\"] == proof[\"disallowedClaims\"],\n                \"The exact one-parent native-source follower has another source or scope\")\n        changes = native[\"changes\"]\n        require(len(changes) == 1 and changes[0][\"path\"] == \"Scripts/SDK/native_artifacts.py\"\n                and changes[0][\"mode\"] == \"100755\"\n                and changes[0][\"before\"] == {\"gitBlob\": \"22f7dd65008f82310aff83d623d51065906cb7f5\",\n                    \"bytes\": 51056, \"sha256\": \"7077bb4a58244fd9655af78a91b10faf889521a4a30c1584734a7d8c1c809065\"}\n                and changes[0][\"after\"] == {\"gitBlob\": \"a76e16ea0f318955da8ba92416b93384dfa19be3\",\n                    \"bytes\": 53764, \"sha256\": \"a6b7fde371e7268b2ce38d88a926c6715ca63ff8560099489eaeaf09c7f23164\"}\n                and changes[0][\"classification\"] == \"EXACT_NATIVE_SOURCE_OBJECT_TRANSPORT_ONLY\"\n                and native[\"preserved\"][\"receiverJoinRows\"] == 18\n                and native[\"preserved\"][\"pairedPhysicalRows\"] == 16\n                and native[\"preserved\"][\"companionPrimaryOnlyRows\"] == 2\n                and all(native[\"preserved\"][key] == 0 for key in\n                    (\"changedCompiledOrRuntimeRows\", \"changedPublicProtocolRows\", \"changedManifestRows\", \"changedSDKTestRows\"))\n                and native[\"runtime\"][\"sourceOnly\"] is True\n                and all(value is None for key, value in native[\"runtime\"].items() if key != \"sourceOnly\"),\n                \"The native-source follower cannot replace source rows, product evidence or runtime acceptance\")\n        native_lineage = {\"reference\": native_reference, \"source\": native[\"applicationSDK\"],\n            \"repositoryPath\": changes[0][\"path\"], \"mode\": changes[0][\"mode\"],\n            \"selectedSource\": changes[0][\"after\"], \"originalSource\": changes[0][\"before\"],\n            \"actualInstalledGraphProductRuntimeConferred\": False}\n"
+        },
+        {
+          "beforeOffset": 31746,
+          "afterOffset": 35716,
+          "before": "",
+          "after": "            \"installerFollowerSDK\": installer_selected, \"nativePreparationFollower\": native_lineage,\n"
+        },
+        {
+          "beforeOffset": 31827,
+          "afterOffset": 35898,
+          "before": "",
+          "after": "\n\ndef compatibility_companion_source(custody, contract, proof):\n    \"\"\"Keep the failed39a source and exact19a diagnostic sibling distinct.\"\"\"\n    original = proof[\"companionControlCandidate\"]\n    selected = contract[\"companion\"][\"source\"]\n    reference = contract.get(\"sourceCompatibilityCompanionFollower\")\n    if selected == {\"commit\": original[\"sourceCommit\"], \"tree\": original[\"sourceTree\"]}:\n        require(reference is None, \"An unused companion source follower is not admitted\")\n        return original, None\n    require(selected == {\"commit\": \"19a2914573ae281f2cb41510abd78e4543d63734\",\n                \"tree\": \"3b9d810aa94619e679911d0cf54eee212a8d1ec5\"} and isinstance(reference, dict),\n            \"A different companion requires its own exact reviewed compatibility proof\")\n    follower = json.loads(whole(custody.read(reference, MIB),\n        (9878, \"237d06883df462071aa12d6566145a16f8a311632ed994fe39bd0fc96bc479dc\",\n         \"899449bff40ea54336d6f1251d7524c5c7af52b5\")))\n    source = follower[\"companion\"]\n    require(follower[\"schema\"] == \"hanlin-cross-app-companion-diagnostic-source-follower-v1\"\n            and follower[\"status\"] == \"PASS_SOURCE_SCOPED_DIAGNOSTIC_ONLY_FOLLOWER\"\n            and source == {\"previousCommit\": original[\"sourceCommit\"], \"previousTree\": original[\"sourceTree\"],\n                **selected, \"parents\": [original[\"soleParent\"]],\n                \"productSourceCommit\": proof[\"sourceBases\"][\"companionProductSource\"],\n                \"relationship\": \"EXACT_SIBLINGS_OF_4F_NOT_ANCESTRY_WAIVER\"}\n            and follower[\"originalCompatibility\"][\"gitBlob\"] == \"664373089cd693ddd1cdb871544235b565c55d57\"\n            and follower[\"installerFollower\"][\"gitBlob\"] == \"77e9e45e7e0b09559f9ba3ff3a02806325086e8e\"\n            and follower[\"declaredMembership\"][\"gitBlob\"] == \"d99d8b0ca43a77e68db1cff338bfc774883c1fbd\"\n            and follower[\"allowedScopes\"] == proof[\"allowedScopes\"]\n            and follower[\"disallowedClaims\"] == proof[\"disallowedClaims\"]\n            and follower[\"preserved\"][\"receiverJoinRows\"] == 18\n            and follower[\"preserved\"][\"pairedPhysicalRows\"] == 16\n            and follower[\"preserved\"][\"companionPrimaryOnlyWitnesses\"] == 2\n            and all(follower[\"preserved\"][key] == 0 for key in\n                (\"changedCompiledOrRuntimeRows\", \"changedPublicProtocolRows\", \"changedManifestRows\", \"changedSDKTestRows\"))\n            and follower[\"runtime\"][\"product\"] is follower[\"runtime\"][\"crossAppAcceptance\"] is None\n            and follower[\"runtime\"][\"actualNewDiagnosticResult\"] is None\n            and follower[\"runtime\"][\"original39aOverall\"] == \"FAIL\"\n            and follower[\"runtime\"][\"original39aPairedWitnessedClosure\"] is False,\n            \"Diagnostic source classification cannot become product, closure or runtime acceptance\")\n    replacements = {\n        \"Scripts/ProductSplit/sdk_mini_composition.py\": (153911,\n            \"a6abe65d6e2a65c61deb998aa090a0e8558ae064d891d3180a7e836e118c0183\",\n            \"eadeaec40d2cb23f772896ed3cae910ddda4cb34\"),\n        \"Scripts/ProductSplit/sdk_mini_composition_inputs.json\": (1509228,\n            \"afa230da11b2d66ac1ca27a720ff7eba01146a2c7e8225ef3c9e479213c5997e\",\n            \"9d8e1c56f712136cb626d5de8293782f52eb106f\"),\n        \"Scripts/Runtime/current_preparation_reuse.py\": (76042,\n            \"60c43d0165228b71a93809f0a9d0904a31d5f8951f61ee4336c53c3fbe5902c9\",\n            \"80614bbe5ec2f03caef946360f2ce96468f5b8dc\"),\n    }\n    diagnostic = follower[\"processDiagnosticDifference\"]\n    require(diagnostic == follower[\"processDiagnosticCorrection\"][\"runner\"]\n            and diagnostic[\"path\"] == \"Scripts/ProductSplit/run_paired_acceptance.py\"\n            and diagnostic[\"mode\"] == \"100644\"\n            and diagnostic[\"before\"] == {\"bytes\": 123158,\n                \"sha256\": \"d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95\",\n                \"gitBlob\": \"cc704a7cee2302a15ef3b0b00824dddceec9fdf2\"}\n            and diagnostic[\"after\"] == {\"bytes\": 128139,\n                \"sha256\": \"e8f80814d5894a9075b4830d0727cdc133fdee9b84cc38e52e3ff8364f72c0c7\",\n                \"gitBlob\": \"cf55338be9916c667c51536e63f0079bff65f730\"},\n            \"Only the exact diagnostic-only paired runner source is admitted\")\n    original_rows = {row[\"path\"]: row for row in original[\"sourcePaths\"]}\n    changes = {row[\"path\"]: row for row in follower[\"selectedChanges\"]}\n    require(len(original_rows) == 7 and len(changes) == len(follower[\"selectedChanges\"]) == 4\n            and set(changes) == set(replacements) | {diagnostic[\"path\"]}\n            and diagnostic[\"path\"] not in original_rows,\n            \"The exact three control replacements and separate diagnostic row are required\")\n    rows = []\n    for row in original[\"sourcePaths\"]:\n        name = row[\"path\"]\n        if name in replacements:\n            size, sha256, git = replacements[name]\n            change = changes[name]\n            require(change[\"mode\"] == row[\"mode\"] == \"100644\"\n                    and change[\"beforeGitBlob\"] == row[\"identity\"][\"gitBlob\"]\n                    and change[\"afterGitBlob\"] == git\n                    and change[\"classification\"] == \"EXACT_CONTROL_SOURCE_AND_RECEIPT_BINDING\",\n                    \"A companion control change lacks its exact before/after source identity\")\n            rows.append({**row, \"identity\": {\"bytes\": size, \"sha256\": sha256, \"gitBlob\": git}})\n        else:\n            rows.append(row)\n    change = changes[diagnostic[\"path\"]]\n    require(change[\"mode\"] == diagnostic[\"mode\"]\n            and change[\"beforeGitBlob\"] == diagnostic[\"before\"][\"gitBlob\"]\n            and change[\"afterGitBlob\"] == diagnostic[\"after\"][\"gitBlob\"]\n            and change[\"classification\"] == \"DIAGNOSTIC_ONLY_PROCESS_OBSERVATION\",\n            \"The paired diagnostic source cannot become a general control-path exception\")\n    rows.append({\"path\": diagnostic[\"path\"], \"mode\": diagnostic[\"mode\"], \"change\": \"M\",\n                 \"identity\": diagnostic[\"after\"]})\n    active = follower[\"activeSpecification\"]\n    require(active[\"gitBlob\"] == replacements[\"Scripts/ProductSplit/sdk_mini_composition_inputs.json\"][2]\n            and active[\"approvedInactiveGitBlob\"] == \"5476de6318efcba9ac05be82e2819e3165809373\"\n            and active[\"onlyActivationDifference\"] == {\"path\": \"/ready\", \"before\": False, \"after\": True},\n            \"The new companion specification must retain its original one-Boolean activation\")\n    candidate = {\"sourceCommit\": selected[\"commit\"], \"sourceTree\": selected[\"tree\"],\n        \"soleParent\": original[\"soleParent\"], \"sourcePaths\": rows,\n        \"changedProductionPaths\": [], \"changedTestMethods\": [], \"runtimeResult\": None}\n    lineage = {\"reference\": reference, \"source\": source, \"selectedControlPaths\": len(rows),\n        \"processDiagnosticDifference\": diagnostic,\n        \"originalFailure\": follower[\"processDiagnosticCorrection\"][\"originalFailure\"],\n        \"genericDescendantAcceptance\": False, \"oldFailurePromoted\": False,\n        \"productOrRuntimeAcceptanceConferred\": False}\n    return candidate, lineage\n"
+        },
+        {
+          "beforeOffset": 32773,
+          "afterOffset": 43902,
+          "before": "    candidate = proof[\"companionControlCandidate\"]\n",
+          "after": "    candidate, companion_source = compatibility_companion_source(custody, contract, proof)\n"
+        },
+        {
+          "beforeOffset": 32955,
+          "afterOffset": 44124,
+          "before": "",
+          "after": "    native_follower = application_source[\"nativePreparationFollower\"]\n    if native_follower is not None:\n        require(state[\"sourceContract\"][\"bootstrap\"][native_follower[\"repositoryPath\"]]\n                == native_follower[\"selectedSource\"],\n                \"The actual Application source contract did not select the exact native-preparation follower\")\n"
+        },
+        {
+          "beforeOffset": 39321,
+          "afterOffset": 50849,
+          "before": "        \"applicationSourceLineage\": application_source,\n",
+          "after": "        \"applicationSourceLineage\": application_source, \"companionSourceLineage\": companion_source,\n"
+        }
+      ],
+      "wholeForward": "PASS",
+      "wholeInverse": "PASS"
+    },
+    {
+      "repositoryPath": "Tools/PinkhaHostedMiniApps/companion_reuse_admission.py",
+      "modeBefore": "100644",
+      "modeAfter": "100644",
+      "before": {
+        "bytes": 19368,
+        "sha256": "7879e54efae04dd6c362ebcd907bab82af80334c839ca73241e670ad438ad035",
+        "gitBlob": "4f5c3112640c32cd0cbb0406436b249a71872d9d",
+        "packetPath": "before/Tools/PinkhaHostedMiniApps/companion_reuse_admission.py"
+      },
+      "after": {
+        "bytes": 22841,
+        "sha256": "60d887b2d2052ff7e66d1697895a4a82d30f1e3aa0784fc630f042290a23d201",
+        "gitBlob": "24e6cb3d4b7f414825122e72c338312d0ea96b57",
+        "packetPath": "after/Tools/PinkhaHostedMiniApps/companion_reuse_admission.py"
+      },
+      "operations": [
+        {
+          "beforeOffset": 574,
+          "afterOffset": 574,
+          "before": "CONTROLLER = (153793, \"5dc7384dc945ef8cb3d2d775c9acf349abe5fb566ba0a55bf82aba2151c76ab9\", \"d815e555ed2dab84581fae80c7b5a2c500663f1b\")\n",
+          "after": "CONTROLLER = (153911, \"a6abe65d6e2a65c61deb998aa090a0e8558ae064d891d3180a7e836e118c0183\", \"eadeaec40d2cb23f772896ed3cae910ddda4cb34\")\n"
+        },
+        {
+          "beforeOffset": 1609,
+          "afterOffset": 1609,
+          "before": "    require(len(approved_raw) == 1506899\n            and digest(approved_raw) == \"3657312492b99b116dcda3c596bd3d0f41a328da6b563781eaeec9f54aaf4c78\"\n            and git_blob(approved_raw) == \"031b435cd6c09070aab8a2d86bc8768795bc4733\",\n",
+          "after": "    require(len(approved_raw) == 1509229\n            and digest(approved_raw) == \"d06d589145eb82ce6365ed04a0fb4d654f99dec83aca8df339722d0c6689f267\"\n            and git_blob(approved_raw) == \"5476de6318efcba9ac05be82e2819e3165809373\",\n"
+        },
+        {
+          "beforeOffset": 1963,
+          "afterOffset": 1963,
+          "before": "",
+          "after": "    require(cfg[\"source\"] == {\"commit\": \"19a2914573ae281f2cb41510abd78e4543d63734\",\n                \"tree\": \"3b9d810aa94619e679911d0cf54eee212a8d1ec5\"}\n            and binding[\"source\"][\"commit\"] == cfg[\"source\"][\"commit\"]\n            and binding[\"source\"][\"tree\"] == cfg[\"source\"][\"tree\"]\n            and binding[\"source\"][\"parent\"] == \"4f1be30b4ee52e1d7836eea87464cf082382a4bf\",\n            \"The diagnostic continuation is the exact reviewed direct4f sibling, not a descendant waiver\")\n"
+        },
+        {
+          "beforeOffset": 2150,
+          "afterOffset": 2638,
+          "before": "    require(len(executed_raw) == 1506898\n            and digest(executed_raw) == \"544578560477934b38c1fa51a24d315486026609c56d615a9b3cab26b214dce1\"\n            and git_blob(executed_raw) == \"bd26fdc9c3988201287f84cfe6629c3b7e626e49\"\n",
+          "after": "    require(len(executed_raw) == 1509228\n            and digest(executed_raw) == \"afa230da11b2d66ac1ca27a720ff7eba01146a2c7e8225ef3c9e479213c5997e\"\n            and git_blob(executed_raw) == \"9d8e1c56f712136cb626d5de8293782f52eb106f\"\n"
+        },
+        {
+          "beforeOffset": 2940,
+          "afterOffset": 3428,
+          "before": "    require(len(helper_raw) == 75092\n            and digest(helper_raw) == \"3b406035769274323ef994a91672ce965a52467520150fc2bfe4bfe080167758\"\n            and git_blob(helper_raw) == \"73a5c66576aa0e9b51a69e708b8c00c830464522\",\n",
+          "after": "    require(len(helper_raw) == 76042\n            and digest(helper_raw) == \"60c43d0165228b71a93809f0a9d0904a31d5f8951f61ee4336c53c3fbe5902c9\"\n            and git_blob(helper_raw) == \"80614bbe5ec2f03caef946360f2ce96468f5b8dc\",\n"
+        },
+        {
+          "beforeOffset": 8737,
+          "afterOffset": 9225,
+          "before": "",
+          "after": "    diagnostic = approved[\"preparationEvidenceReuse\"][\"pairedProcessDiagnosticCorrection\"]\n    prior = diagnostic[\"originalFailure\"]\n    require(diagnostic[\"status\"] == \"EXACT_DIAGNOSTIC_SOURCE_BOUND_RUNTIME_PENDING\"\n            and prior[\"sourceCommit\"] == \"39a9301028d07a2fcc5f9d9d496d482501e985c3\"\n            and prior[\"sourceTree\"] == \"afceb1e338de5d6d79254fe3641c034d5a6a36d5\"\n            and prior[\"runID\"] == \"46410584428\" and prior[\"overall\"] == \"FAIL\"\n            and prior[\"pairedWitnessedClosure\"] is False and prior[\"product\"] is None\n            and diagnostic[\"globalProcessListingClaimed\"] is False\n            and diagnostic[\"unknownPIDSignalOrOwnershipAllowed\"] is False,\n            \"The earlier diagnostic failure and unclosed observation cannot become product or closure credit\")\n    history[\"processDiagnosticPredecessor\"] = {\"originalFailure\": prior,\n        \"selectedDiagnosticSource\": diagnostic[\"runner\"],\n        \"historicalFailurePromoted\": False, \"priorClosureClaimed\": False,\n        \"newProductOrRuntimeAcceptanceConferred\": False}\n"
+        },
+        {
+          "beforeOffset": 17428,
+          "afterOffset": 18979,
+          "before": "",
+          "after": "    adoption_ref = path_ref(custody, paired_root + \"/composition-preparation-reuse-admission.json\")\n    adoption = custody.json(adoption_ref, 16 * MIB)\n    diagnostic = approved[\"preparationEvidenceReuse\"][\"pairedProcessDiagnosticCorrection\"][\"runner\"]\n    census = adoption[\"sourceCensus\"]\n    require({key: prepared[\"currentPreparationAdmission\"][key] for key in (\"path\", \"bytes\", \"sha256\")} == adoption_ref\n            and adoption[\"schemaVersion\"] == 1 and adoption[\"status\"] == \"REUSED_VERIFIED_CURRENT_PREPARATION\"\n            and adoption[\"currentSource\"] == binding[\"source\"]\n            and str(adoption[\"currentRunID\"]) == str(binding[\"runID\"])\n            and str(adoption[\"currentRunAttempt\"]) == str(binding[\"runAttempt\"])\n            and adoption[\"currentContext\"] == prepared[\"currentAdoptionContext\"]\n            and adoption[\"automaticTestFallback\"] is False\n            and adoption[\"completedAcceptanceReplayed\"] is False\n            and census[\"processDiagnosticDifference\"] == diagnostic\n            and census[\"reviewedControlPaths\"] == sorted(approved[\"preparationEvidenceReuse\"][\"continuationSourcePaths\"])\n            and len(census[\"reviewedControlPaths\"]) == 10\n            and diagnostic[\"path\"] not in census[\"reviewedControlPaths\"]\n            and census[\"testFixtureDifference\"][\"path\"] != diagnostic[\"path\"],\n            \"Actual preparation census must retain the separate exact diagnostic and fixture differences\")\n    for observed in (before, after):\n        require({key: observed[\"rows\"][diagnostic[\"path\"]][key] for key in KEYS}\n                == {**diagnostic[\"after\"], \"mode\": diagnostic[\"mode\"]},\n                \"The paired compiler did not use the exactly selected diagnostic runner source\")\n"
+        },
+        {
+          "beforeOffset": 19178,
+          "afterOffset": 22464,
+          "before": "",
+          "after": "        \"preparationSourceAdmission\": adoption_ref, \"processDiagnosticDifference\": diagnostic,\n        \"globalProcessListingClaimed\": False, \"historicalDiagnosticFailurePromoted\": False,\n"
+        }
+      ],
+      "wholeForward": "PASS",
+      "wholeInverse": "PASS"
+    },
+    {
+      "repositoryPath": "Tools/PinkhaHostedMiniApps/current_file_isolation_admission.py",
+      "modeBefore": "100644",
+      "modeAfter": "100644",
+      "before": {
+        "bytes": 75321,
+        "sha256": "2eca6d61e743264678ca02117fcfbd6c33a34743376507daad439792efaa312c",
+        "gitBlob": "a6474280f8b7bfd22743686145823f3cae9d8fb0",
+        "packetPath": "before/Tools/PinkhaHostedMiniApps/current_file_isolation_admission.py"
+      },
+      "after": {
+        "bytes": 75321,
+        "sha256": "090b0e0005198b38c55e16ea5f6aa9b3abf58b9a53eb5af7f8eec5c4bb4e2fca",
+        "gitBlob": "ecaf53f119c0cdff4c1d8293ac821a2d4db75ab4",
+        "packetPath": "after/Tools/PinkhaHostedMiniApps/current_file_isolation_admission.py"
+      },
+      "operations": [
+        {
+          "beforeOffset": 2132,
+          "afterOffset": 2132,
+          "before": "APPLICATION_ADMISSION_SHA = \"cb033e2805f77db49dd979fd99b8028f335b8697989a2c0144a76bc8fd8a2762\"\nCOMPANION_REUSE_SHA = \"7879e54efae04dd6c362ebcd907bab82af80334c839ca73241e670ad438ad035\"\n",
+          "after": "APPLICATION_ADMISSION_SHA = \"54e4969540bdc9178856a811979a1e10678a810c920181ddcc2ea5c5336efdd2\"\nCOMPANION_REUSE_SHA = \"60d887b2d2052ff7e66d1697895a4a82d30f1e3aa0784fc630f042290a23d201\"\n"
+        }
+      ],
+      "wholeForward": "PASS",
+      "wholeInverse": "PASS"
+    },
+    {
+      "repositoryPath": "Tools/PinkhaHostedMiniApps/current_mounted_admission.py",
+      "modeBefore": "100644",
+      "modeAfter": "100644",
+      "before": {
+        "bytes": 74627,
+        "sha256": "89f146fb5d054b5c019897420df98513ad63464a6b1bd082aeb14c52efb0cef8",
+        "gitBlob": "fdf1afe644d1f08adcaaa64675131a339cbaf25e",
+        "packetPath": "before/Tools/PinkhaHostedMiniApps/current_mounted_admission.py"
+      },
+      "after": {
+        "bytes": 74627,
+        "sha256": "e4187269d7a1d68387fb5a63aa25166ba30ca15cbd545465181911801d56b9c5",
+        "gitBlob": "b7e479bd7aa9e741feef1573c1e5c62457da2477",
+        "packetPath": "after/Tools/PinkhaHostedMiniApps/current_mounted_admission.py"
+      },
+      "operations": [
+        {
+          "beforeOffset": 2124,
+          "afterOffset": 2124,
+          "before": "APPLICATION_ADMISSION_SHA = \"cb033e2805f77db49dd979fd99b8028f335b8697989a2c0144a76bc8fd8a2762\"\nCOMPANION_REUSE_SHA = \"7879e54efae04dd6c362ebcd907bab82af80334c839ca73241e670ad438ad035\"\n",
+          "after": "APPLICATION_ADMISSION_SHA = \"54e4969540bdc9178856a811979a1e10678a810c920181ddcc2ea5c5336efdd2\"\nCOMPANION_REUSE_SHA = \"60d887b2d2052ff7e66d1697895a4a82d30f1e3aa0784fc630f042290a23d201\"\n"
+        }
+      ],
+      "wholeForward": "PASS",
+      "wholeInverse": "PASS"
+    },
+    {
+      "repositoryPath": "Tools/PinkhaHostedMiniApps/profiles/any-files-and-account-isolation.application-v1.file-capability.ready-false.json",
+      "modeBefore": "100644",
+      "modeAfter": "100644",
+      "before": {
+        "bytes": 41524,
+        "sha256": "541f52d8ea3f0279eda68b2f3f50cdf170ea09f4a50b1d5594cba83a0d4502b2",
+        "gitBlob": "4e19c9f7dcb8ea90edba1c24fd2b2b89ef7bd7e1",
+        "packetPath": "before/Tools/PinkhaHostedMiniApps/profiles/any-files-and-account-isolation.application-v1.file-capability.ready-false.json"
+      },
+      "after": {
+        "bytes": 45568,
+        "sha256": "301d1317d6677af4bbb8290586f559b1da2373f34ae1fb9c64ec71de597497b8",
+        "gitBlob": "5e62c8ff1bf05516ec1169d5a559fa733f6e75aa",
+        "packetPath": "after/Tools/PinkhaHostedMiniApps/profiles/any-files-and-account-isolation.application-v1.file-capability.ready-false.json"
+      },
+      "operations": [
+        {
+          "beforeOffset": 3146,
+          "afterOffset": 3146,
+          "before": "      \"sha256\": \"2eca6d61e743264678ca02117fcfbd6c33a34743376507daad439792efaa312c\",\n      \"gitBlob\": \"a6474280f8b7bfd22743686145823f3cae9d8fb0\"\n",
+          "after": "      \"sha256\": \"090b0e0005198b38c55e16ea5f6aa9b3abf58b9a53eb5af7f8eec5c4bb4e2fca\",\n      \"gitBlob\": \"ecaf53f119c0cdff4c1d8293ac821a2d4db75ab4\"\n"
+        },
+        {
+          "beforeOffset": 3871,
+          "afterOffset": 3871,
+          "before": "      \"sha256\": \"89f146fb5d054b5c019897420df98513ad63464a6b1bd082aeb14c52efb0cef8\",\n      \"gitBlob\": \"fdf1afe644d1f08adcaaa64675131a339cbaf25e\"\n",
+          "after": "      \"sha256\": \"e4187269d7a1d68387fb5a63aa25166ba30ca15cbd545465181911801d56b9c5\",\n      \"gitBlob\": \"b7e479bd7aa9e741feef1573c1e5c62457da2477\"\n"
+        },
+        {
+          "beforeOffset": 8198,
+          "afterOffset": 8198,
+          "before": "      \"bytes\": 39921,\n      \"sha256\": \"cb033e2805f77db49dd979fd99b8028f335b8697989a2c0144a76bc8fd8a2762\",\n      \"gitBlob\": \"3328637a628cc93d35c57357c7e683cd5f6c558d\"\n",
+          "after": "      \"bytes\": 51493,\n      \"sha256\": \"54e4969540bdc9178856a811979a1e10678a810c920181ddcc2ea5c5336efdd2\",\n      \"gitBlob\": \"cec4eee10ecbbe5a7e2b65bbcf1430edf8c4eb6f\"\n"
+        },
+        {
+          "beforeOffset": 8673,
+          "afterOffset": 8673,
+          "before": "      \"bytes\": 19368,\n      \"sha256\": \"7879e54efae04dd6c362ebcd907bab82af80334c839ca73241e670ad438ad035\",\n      \"gitBlob\": \"4f5c3112640c32cd0cbb0406436b249a71872d9d\"\n",
+          "after": "      \"bytes\": 22841,\n      \"sha256\": \"60d887b2d2052ff7e66d1697895a4a82d30f1e3aa0784fc630f042290a23d201\",\n      \"gitBlob\": \"24e6cb3d4b7f414825122e72c338312d0ea96b57\"\n"
+        },
+        {
+          "beforeOffset": 11966,
+          "afterOffset": 11966,
+          "before": "        \"sha256\": \"2eca6d61e743264678ca02117fcfbd6c33a34743376507daad439792efaa312c\",\n        \"gitBlob\": \"a6474280f8b7bfd22743686145823f3cae9d8fb0\"\n",
+          "after": "        \"sha256\": \"090b0e0005198b38c55e16ea5f6aa9b3abf58b9a53eb5af7f8eec5c4bb4e2fca\",\n        \"gitBlob\": \"ecaf53f119c0cdff4c1d8293ac821a2d4db75ab4\"\n"
+        },
+        {
+          "beforeOffset": 16893,
+          "afterOffset": 16893,
+          "before": "          \"bytes\": 39921,\n          \"sha256\": \"cb033e2805f77db49dd979fd99b8028f335b8697989a2c0144a76bc8fd8a2762\",\n          \"gitBlob\": \"3328637a628cc93d35c57357c7e683cd5f6c558d\"\n",
+          "after": "          \"bytes\": 51493,\n          \"sha256\": \"54e4969540bdc9178856a811979a1e10678a810c920181ddcc2ea5c5336efdd2\",\n          \"gitBlob\": \"cec4eee10ecbbe5a7e2b65bbcf1430edf8c4eb6f\"\n"
+        },
+        {
+          "beforeOffset": 17663,
+          "afterOffset": 17663,
+          "before": "          \"bytes\": 19368,\n          \"sha256\": \"7879e54efae04dd6c362ebcd907bab82af80334c839ca73241e670ad438ad035\",\n          \"gitBlob\": \"4f5c3112640c32cd0cbb0406436b249a71872d9d\"\n",
+          "after": "          \"bytes\": 22841,\n          \"sha256\": \"60d887b2d2052ff7e66d1697895a4a82d30f1e3aa0784fc630f042290a23d201\",\n          \"gitBlob\": \"24e6cb3d4b7f414825122e72c338312d0ea96b57\"\n"
+        },
+        {
+          "beforeOffset": 26066,
+          "afterOffset": 26066,
+          "before": "      \"applicationRevision\": \"31e2b2e15ed7498cf9555235290abed8d5cb616f\",\n",
+          "after": "      \"applicationRevision\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\",\n"
+        },
+        {
+          "beforeOffset": 26301,
+          "afterOffset": 26301,
+          "before": "        \"commit\": \"39a9301028d07a2fcc5f9d9d496d482501e985c3\",\n        \"tree\": \"afceb1e338de5d6d79254fe3641c034d5a6a36d5\"\n",
+          "after": "        \"commit\": \"19a2914573ae281f2cb41510abd78e4543d63734\",\n        \"tree\": \"3b9d810aa94619e679911d0cf54eee212a8d1ec5\"\n"
+        },
+        {
+          "beforeOffset": 26916,
+          "afterOffset": 26916,
+          "before": "        \"bytes\": 1506899,\n        \"sha256\": \"3657312492b99b116dcda3c596bd3d0f41a328da6b563781eaeec9f54aaf4c78\",\n        \"gitBlob\": \"031b435cd6c09070aab8a2d86bc8768795bc4733\"\n",
+          "after": "        \"bytes\": 1509229,\n        \"sha256\": \"d06d589145eb82ce6365ed04a0fb4d654f99dec83aca8df339722d0c6689f267\",\n        \"gitBlob\": \"5476de6318efcba9ac05be82e2819e3165809373\"\n"
+        },
+        {
+          "beforeOffset": 27481,
+          "afterOffset": 27481,
+          "before": "        \"bytes\": 1506898,\n        \"sha256\": \"544578560477934b38c1fa51a24d315486026609c56d615a9b3cab26b214dce1\",\n        \"gitBlob\": \"bd26fdc9c3988201287f84cfe6629c3b7e626e49\",\n        \"sourceCommit\": \"39a9301028d07a2fcc5f9d9d496d482501e985c3\"\n",
+          "after": "        \"bytes\": 1509228,\n        \"sha256\": \"afa230da11b2d66ac1ca27a720ff7eba01146a2c7e8225ef3c9e479213c5997e\",\n        \"gitBlob\": \"9d8e1c56f712136cb626d5de8293782f52eb106f\",\n        \"sourceCommit\": \"19a2914573ae281f2cb41510abd78e4543d63734\"\n"
+        },
+        {
+          "beforeOffset": 27912,
+          "afterOffset": 27912,
+          "before": "        \"bytes\": 75092,\n        \"sha256\": \"3b406035769274323ef994a91672ce965a52467520150fc2bfe4bfe080167758\",\n        \"gitBlob\": \"73a5c66576aa0e9b51a69e708b8c00c830464522\"\n",
+          "after": "        \"bytes\": 76042,\n        \"sha256\": \"60c43d0165228b71a93809f0a9d0904a31d5f8951f61ee4336c53c3fbe5902c9\",\n        \"gitBlob\": \"80614bbe5ec2f03caef946360f2ce96468f5b8dc\"\n"
+        },
+        {
+          "beforeOffset": 28124,
+          "afterOffset": 28124,
+          "before": "        \"currentSourceOutcome\": \"Published original companion continuation source39a only; no companion product bound.\",\n",
+          "after": "        \"currentSourceOutcome\": \"Published exact diagnostic-only companion sibling19a; no actual companion product is bound.\",\n"
+        },
+        {
+          "beforeOffset": 29205,
+          "afterOffset": 29211,
+          "before": "        \"futureSuccessorRule\": \"Different producer controls, SDK source or fixture require a separately reviewed exact source/receipt follower.\"\n",
+          "after": "        \"futureSuccessorRule\": \"Different producer controls, SDK source or fixture require a separately reviewed exact source/receipt follower.\",\n        \"originalDiagnosticFailure\": {\n          \"repository\": \"davidpovarsky/hanlin-ai\",\n          \"runID\": \"46410584428\",\n          \"runAttempt\": \"1\",\n          \"jobID\": 141820160082,\n          \"sourceCommit\": \"39a9301028d07a2fcc5f9d9d496d482501e985c3\",\n          \"sourceTree\": \"afceb1e338de5d6d79254fe3641c034d5a6a36d5\",\n          \"overall\": \"FAIL\",\n          \"pairedWitnessedClosure\": false,\n          \"product\": null,\n          \"qualification\": {\n            \"bytes\": 9172,\n            \"sha256\": \"c0cb12d69604dd2c8441f14795f1e17eaa6dfa7e6892cee752cef06fbbf117d8\",\n            \"gitBlob\": \"0427d1c1df4632ea447b909a63457864865fc161\"\n          }\n        },\n        \"processDiagnosticDifference\": {\n          \"path\": \"Scripts/ProductSplit/run_paired_acceptance.py\",\n          \"mode\": \"100644\",\n          \"before\": {\n            \"bytes\": 123158,\n            \"sha256\": \"d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95\",\n            \"gitBlob\": \"cc704a7cee2302a15ef3b0b00824dddceec9fdf2\"\n          },\n          \"after\": {\n            \"bytes\": 128139,\n            \"sha256\": \"e8f80814d5894a9075b4830d0727cdc133fdee9b84cc38e52e3ff8364f72c0c7\",\n            \"gitBlob\": \"cf55338be9916c667c51536e63f0079bff65f730\"\n          }\n        },\n        \"actualPreparationCensusMustMatchDiagnosticDifference\": true,\n        \"diagnosticChangeAllowedInsideOriginalTenControls\": false\n"
+        },
+        {
+          "beforeOffset": 29968,
+          "afterOffset": 31354,
+          "before": "        \"bytes\": 153793,\n        \"sha256\": \"5dc7384dc945ef8cb3d2d775c9acf349abe5fb566ba0a55bf82aba2151c76ab9\",\n        \"gitBlob\": \"d815e555ed2dab84581fae80c7b5a2c500663f1b\"\n",
+          "after": "        \"bytes\": 153911,\n        \"sha256\": \"a6abe65d6e2a65c61deb998aa090a0e8558ae064d891d3180a7e836e118c0183\",\n        \"gitBlob\": \"eadeaec40d2cb23f772896ed3cae910ddda4cb34\"\n"
+        },
+        {
+          "beforeOffset": 30893,
+          "afterOffset": 32279,
+          "before": "      \"Bind the genuinely built paired39a companion and its original build/log/commands/signatures. Admit the separately executed unmodified five from run46390710577 only through its whole57 originals,384-source, six-pin and actual toolchain/compiler joins. Zero focused tests/resolvers execute in the companion continuation; one genuine full Xcode resolve still precedes its build. Preserve all historical failures and later paired UI failure.\",\n      \"Bind exact source compatibility664373, exact31e2 installer-only follower77e9, and the two primary-source-only companion witnesses. All18 Application rows require actual selected13 sourcePaths and physical trackedSourceJoin/inventory at five stages; 16 companion rows require actual paired before/after snapshots. Never infer missing custody or full SDK/ABI equality.\",\n",
+          "after": "      \"Bind the genuinely built paired19a companion and its original build/log/commands/signatures. Admit the separately executed unmodified five from run46390710577 only through its whole57 originals,384-source, six-pin and actual toolchain/compiler joins. Zero focused tests/resolvers execute in the companion continuation; one genuine full Xcode resolve still precedes its build. Preserve all historical failures and later paired UI failure. The separate failed39a diagnostic observation remains FAIL with witnessed closure false and no product; the new preparation census must bind the exact diagnostic runner difference outside the original ten control paths.\",\n      \"Bind exact source compatibility664373, d07-to-31e installer-only follower77e9, 31e-to-9e native-source followerf1d9, and exact39a/19a diagnostic-sibling follower899449. Retain both primary-source-only companion witnesses. All18 Application rows require actual selected13 sourcePaths and physical trackedSourceJoin/inventory at five stages; 16 companion rows require actual paired before/after snapshots. Never infer missing custody, generic descendant compatibility, full SDK/ABI equality or either product from a source proof.\",\n"
+        },
+        {
+          "beforeOffset": 37659,
+          "afterOffset": 39426,
+          "before": "",
+          "after": "      },\n      \"exactNativePreparationFollower\": {\n        \"bytes\": 5031,\n        \"sha256\": \"4a2abd80a70230b8089bca7243ae8bb79d6b2b8e585fcdabdc9d3bae1aa10da3\",\n        \"gitBlob\": \"f1d9d64a5e88d1ca553f03bf5b3b576881913157\",\n        \"applicationSDK\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\",\n        \"sourceTree\": \"72a88a9a39b3d17939a0c264fcfc7cf44fb032bb\",\n        \"soleParent\": \"31e2b2e15ed7498cf9555235290abed8d5cb616f\",\n        \"changedPath\": \"Scripts/SDK/native_artifacts.py\",\n        \"mode\": \"100755\",\n        \"changedCompiledRows\": 0,\n        \"actualInstalledGraphProductRuntimeClaimed\": false\n      },\n      \"exactCompanionDiagnosticFollower\": {\n        \"bytes\": 9878,\n        \"sha256\": \"237d06883df462071aa12d6566145a16f8a311632ed994fe39bd0fc96bc479dc\",\n        \"gitBlob\": \"899449bff40ea54336d6f1251d7524c5c7af52b5\",\n        \"companionSource\": \"19a2914573ae281f2cb41510abd78e4543d63734\",\n        \"sourceTree\": \"3b9d810aa94619e679911d0cf54eee212a8d1ec5\",\n        \"soleParent\": \"4f1be30b4ee52e1d7836eea87464cf082382a4bf\",\n        \"previousSibling\": \"39a9301028d07a2fcc5f9d9d496d482501e985c3\",\n        \"relationship\": \"EXACT_SIBLINGS_OF_4F_NOT_ANCESTRY_WAIVER\",\n        \"relativeControlChanges\": 4,\n        \"changedCompiledRows\": 0,\n        \"actualProductOrRuntimeClaimed\": false\n"
+        },
+        {
+          "beforeOffset": 37853,
+          "afterOffset": 40907,
+          "before": "    }\n",
+          "after": "    },\n    \"sourceCompatibilityNativePreparationFollower\": null,\n    \"sourceCompatibilityCompanionFollower\": null\n"
+        },
+        {
+          "beforeOffset": 38966,
+          "afterOffset": 42128,
+          "before": "    \"Bind the genuinely built paired39a companion and its original build/log/commands/signatures. Admit the separately executed unmodified five from run46390710577 only through its whole57 originals,384-source, six-pin and actual toolchain/compiler joins. Zero focused tests/resolvers execute in the companion continuation; one genuine full Xcode resolve still precedes its build. Preserve all historical failures and later paired UI failure.\",\n    \"Bind exact source compatibility664373, exact31e2 installer-only follower77e9, and the two primary-source-only companion witnesses. All18 Application rows require actual selected13 sourcePaths and physical trackedSourceJoin/inventory at five stages; 16 companion rows require actual paired before/after snapshots. Never infer missing custody or full SDK/ABI equality.\",\n",
+          "after": "    \"Bind the genuinely built paired19a companion and its original build/log/commands/signatures. Admit the separately executed unmodified five from run46390710577 only through its whole57 originals,384-source, six-pin and actual toolchain/compiler joins. Zero focused tests/resolvers execute in the companion continuation; one genuine full Xcode resolve still precedes its build. Preserve all historical failures and later paired UI failure. The separate failed39a diagnostic observation remains FAIL with witnessed closure false and no product; the new preparation census must bind the exact diagnostic runner difference outside the original ten control paths.\",\n    \"Bind exact source compatibility664373, d07-to-31e installer-only follower77e9, 31e-to-9e native-source followerf1d9, and exact39a/19a diagnostic-sibling follower899449. Retain both primary-source-only companion witnesses. All18 Application rows require actual selected13 sourcePaths and physical trackedSourceJoin/inventory at five stages; 16 companion rows require actual paired before/after snapshots. Never infer missing custody, generic descendant compatibility, full SDK/ABI equality or either product from a source proof.\",\n"
+        },
+        {
+          "beforeOffset": 41212,
+          "afterOffset": 44755,
+          "before": "    \"consumerCommit\": \"d717abdddce3f5e05b04d305d57a1934d99eb2a4\",\n    \"applicationSDK\": \"31e2b2e15ed7498cf9555235290abed8d5cb616f\",\n",
+          "after": "    \"consumerCommit\": \"9ef53cdef655003cdbf59888d911e64dc93c6992\",\n    \"applicationSDK\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\",\n"
+        },
+        {
+          "beforeOffset": 41463,
+          "afterOffset": 45006,
+          "before": "    \"actualProductAndGraphInputsMustBeRootBound\": true\n",
+          "after": "    \"actualProductAndGraphInputsMustBeRootBound\": true,\n    \"receiverBeforeimageCommit\": \"98a978523f89b780f3f87c9b74835083fe9da215\",\n    \"currentSourceContractProposal\": {\n      \"bytes\": 4691,\n      \"sha256\": \"8dfe821cb245c7c088f7e3e61031a2fb200f0275085506e4d9947aa2250a907f\",\n      \"gitBlob\": \"b36916fe01c82557ecc58aa928cd587d4164c93c\",\n      \"repositoryPath\": \"Tools/Hanlin/application-source.json\",\n      \"revision\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\",\n      \"observedSourceOnly\": true,\n      \"actualFullAppGraphOrProductConferred\": false\n    }\n"
+        }
+      ],
+      "wholeForward": "PASS",
+      "wholeInverse": "PASS"
+    },
+    {
+      "repositoryPath": "Tools/PinkhaHostedMiniApps/profiles/any-files-and-account-isolation.application-v1.ready-false.json",
+      "modeBefore": "100644",
+      "modeAfter": "100644",
+      "before": {
+        "bytes": 40543,
+        "sha256": "2105abe5804f72d7bf7c9d33e33444d050a4bc6dd2e9a541ee4527fe42f8a9f0",
+        "gitBlob": "42b413d36c173a22226c3234dfba5bba1d727abc",
+        "packetPath": "before/Tools/PinkhaHostedMiniApps/profiles/any-files-and-account-isolation.application-v1.ready-false.json"
+      },
+      "after": {
+        "bytes": 44587,
+        "sha256": "4cd03859fc9c9602ef38d6af834fd0786dfe6bead70057d22b8f8c10a86ce6c2",
+        "gitBlob": "c279b09a435b77eb77d98f637f9eaef13a3984b1",
+        "packetPath": "after/Tools/PinkhaHostedMiniApps/profiles/any-files-and-account-isolation.application-v1.ready-false.json"
+      },
+      "operations": [
+        {
+          "beforeOffset": 2165,
+          "afterOffset": 2165,
+          "before": "      \"sha256\": \"2eca6d61e743264678ca02117fcfbd6c33a34743376507daad439792efaa312c\",\n      \"gitBlob\": \"a6474280f8b7bfd22743686145823f3cae9d8fb0\"\n",
+          "after": "      \"sha256\": \"090b0e0005198b38c55e16ea5f6aa9b3abf58b9a53eb5af7f8eec5c4bb4e2fca\",\n      \"gitBlob\": \"ecaf53f119c0cdff4c1d8293ac821a2d4db75ab4\"\n"
+        },
+        {
+          "beforeOffset": 2890,
+          "afterOffset": 2890,
+          "before": "      \"sha256\": \"89f146fb5d054b5c019897420df98513ad63464a6b1bd082aeb14c52efb0cef8\",\n      \"gitBlob\": \"fdf1afe644d1f08adcaaa64675131a339cbaf25e\"\n",
+          "after": "      \"sha256\": \"e4187269d7a1d68387fb5a63aa25166ba30ca15cbd545465181911801d56b9c5\",\n      \"gitBlob\": \"b7e479bd7aa9e741feef1573c1e5c62457da2477\"\n"
+        },
+        {
+          "beforeOffset": 7217,
+          "afterOffset": 7217,
+          "before": "      \"bytes\": 39921,\n      \"sha256\": \"cb033e2805f77db49dd979fd99b8028f335b8697989a2c0144a76bc8fd8a2762\",\n      \"gitBlob\": \"3328637a628cc93d35c57357c7e683cd5f6c558d\"\n",
+          "after": "      \"bytes\": 51493,\n      \"sha256\": \"54e4969540bdc9178856a811979a1e10678a810c920181ddcc2ea5c5336efdd2\",\n      \"gitBlob\": \"cec4eee10ecbbe5a7e2b65bbcf1430edf8c4eb6f\"\n"
+        },
+        {
+          "beforeOffset": 7692,
+          "afterOffset": 7692,
+          "before": "      \"bytes\": 19368,\n      \"sha256\": \"7879e54efae04dd6c362ebcd907bab82af80334c839ca73241e670ad438ad035\",\n      \"gitBlob\": \"4f5c3112640c32cd0cbb0406436b249a71872d9d\"\n",
+          "after": "      \"bytes\": 22841,\n      \"sha256\": \"60d887b2d2052ff7e66d1697895a4a82d30f1e3aa0784fc630f042290a23d201\",\n      \"gitBlob\": \"24e6cb3d4b7f414825122e72c338312d0ea96b57\"\n"
+        },
+        {
+          "beforeOffset": 10985,
+          "afterOffset": 10985,
+          "before": "        \"sha256\": \"2eca6d61e743264678ca02117fcfbd6c33a34743376507daad439792efaa312c\",\n        \"gitBlob\": \"a6474280f8b7bfd22743686145823f3cae9d8fb0\"\n",
+          "after": "        \"sha256\": \"090b0e0005198b38c55e16ea5f6aa9b3abf58b9a53eb5af7f8eec5c4bb4e2fca\",\n        \"gitBlob\": \"ecaf53f119c0cdff4c1d8293ac821a2d4db75ab4\"\n"
+        },
+        {
+          "beforeOffset": 15912,
+          "afterOffset": 15912,
+          "before": "          \"bytes\": 39921,\n          \"sha256\": \"cb033e2805f77db49dd979fd99b8028f335b8697989a2c0144a76bc8fd8a2762\",\n          \"gitBlob\": \"3328637a628cc93d35c57357c7e683cd5f6c558d\"\n",
+          "after": "          \"bytes\": 51493,\n          \"sha256\": \"54e4969540bdc9178856a811979a1e10678a810c920181ddcc2ea5c5336efdd2\",\n          \"gitBlob\": \"cec4eee10ecbbe5a7e2b65bbcf1430edf8c4eb6f\"\n"
+        },
+        {
+          "beforeOffset": 16682,
+          "afterOffset": 16682,
+          "before": "          \"bytes\": 19368,\n          \"sha256\": \"7879e54efae04dd6c362ebcd907bab82af80334c839ca73241e670ad438ad035\",\n          \"gitBlob\": \"4f5c3112640c32cd0cbb0406436b249a71872d9d\"\n",
+          "after": "          \"bytes\": 22841,\n          \"sha256\": \"60d887b2d2052ff7e66d1697895a4a82d30f1e3aa0784fc630f042290a23d201\",\n          \"gitBlob\": \"24e6cb3d4b7f414825122e72c338312d0ea96b57\"\n"
+        },
+        {
+          "beforeOffset": 25085,
+          "afterOffset": 25085,
+          "before": "      \"applicationRevision\": \"31e2b2e15ed7498cf9555235290abed8d5cb616f\",\n",
+          "after": "      \"applicationRevision\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\",\n"
+        },
+        {
+          "beforeOffset": 25320,
+          "afterOffset": 25320,
+          "before": "        \"commit\": \"39a9301028d07a2fcc5f9d9d496d482501e985c3\",\n        \"tree\": \"afceb1e338de5d6d79254fe3641c034d5a6a36d5\"\n",
+          "after": "        \"commit\": \"19a2914573ae281f2cb41510abd78e4543d63734\",\n        \"tree\": \"3b9d810aa94619e679911d0cf54eee212a8d1ec5\"\n"
+        },
+        {
+          "beforeOffset": 25935,
+          "afterOffset": 25935,
+          "before": "        \"bytes\": 1506899,\n        \"sha256\": \"3657312492b99b116dcda3c596bd3d0f41a328da6b563781eaeec9f54aaf4c78\",\n        \"gitBlob\": \"031b435cd6c09070aab8a2d86bc8768795bc4733\"\n",
+          "after": "        \"bytes\": 1509229,\n        \"sha256\": \"d06d589145eb82ce6365ed04a0fb4d654f99dec83aca8df339722d0c6689f267\",\n        \"gitBlob\": \"5476de6318efcba9ac05be82e2819e3165809373\"\n"
+        },
+        {
+          "beforeOffset": 26500,
+          "afterOffset": 26500,
+          "before": "        \"bytes\": 1506898,\n        \"sha256\": \"544578560477934b38c1fa51a24d315486026609c56d615a9b3cab26b214dce1\",\n        \"gitBlob\": \"bd26fdc9c3988201287f84cfe6629c3b7e626e49\",\n        \"sourceCommit\": \"39a9301028d07a2fcc5f9d9d496d482501e985c3\"\n",
+          "after": "        \"bytes\": 1509228,\n        \"sha256\": \"afa230da11b2d66ac1ca27a720ff7eba01146a2c7e8225ef3c9e479213c5997e\",\n        \"gitBlob\": \"9d8e1c56f712136cb626d5de8293782f52eb106f\",\n        \"sourceCommit\": \"19a2914573ae281f2cb41510abd78e4543d63734\"\n"
+        },
+        {
+          "beforeOffset": 26931,
+          "afterOffset": 26931,
+          "before": "        \"bytes\": 75092,\n        \"sha256\": \"3b406035769274323ef994a91672ce965a52467520150fc2bfe4bfe080167758\",\n        \"gitBlob\": \"73a5c66576aa0e9b51a69e708b8c00c830464522\"\n",
+          "after": "        \"bytes\": 76042,\n        \"sha256\": \"60c43d0165228b71a93809f0a9d0904a31d5f8951f61ee4336c53c3fbe5902c9\",\n        \"gitBlob\": \"80614bbe5ec2f03caef946360f2ce96468f5b8dc\"\n"
+        },
+        {
+          "beforeOffset": 27143,
+          "afterOffset": 27143,
+          "before": "        \"currentSourceOutcome\": \"Published original companion continuation source39a only; no companion product bound.\",\n",
+          "after": "        \"currentSourceOutcome\": \"Published exact diagnostic-only companion sibling19a; no actual companion product is bound.\",\n"
+        },
+        {
+          "beforeOffset": 28224,
+          "afterOffset": 28230,
+          "before": "        \"futureSuccessorRule\": \"Different producer controls, SDK source or fixture require a separately reviewed exact source/receipt follower.\"\n",
+          "after": "        \"futureSuccessorRule\": \"Different producer controls, SDK source or fixture require a separately reviewed exact source/receipt follower.\",\n        \"originalDiagnosticFailure\": {\n          \"repository\": \"davidpovarsky/hanlin-ai\",\n          \"runID\": \"46410584428\",\n          \"runAttempt\": \"1\",\n          \"jobID\": 141820160082,\n          \"sourceCommit\": \"39a9301028d07a2fcc5f9d9d496d482501e985c3\",\n          \"sourceTree\": \"afceb1e338de5d6d79254fe3641c034d5a6a36d5\",\n          \"overall\": \"FAIL\",\n          \"pairedWitnessedClosure\": false,\n          \"product\": null,\n          \"qualification\": {\n            \"bytes\": 9172,\n            \"sha256\": \"c0cb12d69604dd2c8441f14795f1e17eaa6dfa7e6892cee752cef06fbbf117d8\",\n            \"gitBlob\": \"0427d1c1df4632ea447b909a63457864865fc161\"\n          }\n        },\n        \"processDiagnosticDifference\": {\n          \"path\": \"Scripts/ProductSplit/run_paired_acceptance.py\",\n          \"mode\": \"100644\",\n          \"before\": {\n            \"bytes\": 123158,\n            \"sha256\": \"d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95\",\n            \"gitBlob\": \"cc704a7cee2302a15ef3b0b00824dddceec9fdf2\"\n          },\n          \"after\": {\n            \"bytes\": 128139,\n            \"sha256\": \"e8f80814d5894a9075b4830d0727cdc133fdee9b84cc38e52e3ff8364f72c0c7\",\n            \"gitBlob\": \"cf55338be9916c667c51536e63f0079bff65f730\"\n          }\n        },\n        \"actualPreparationCensusMustMatchDiagnosticDifference\": true,\n        \"diagnosticChangeAllowedInsideOriginalTenControls\": false\n"
+        },
+        {
+          "beforeOffset": 28987,
+          "afterOffset": 30373,
+          "before": "        \"bytes\": 153793,\n        \"sha256\": \"5dc7384dc945ef8cb3d2d775c9acf349abe5fb566ba0a55bf82aba2151c76ab9\",\n        \"gitBlob\": \"d815e555ed2dab84581fae80c7b5a2c500663f1b\"\n",
+          "after": "        \"bytes\": 153911,\n        \"sha256\": \"a6abe65d6e2a65c61deb998aa090a0e8558ae064d891d3180a7e836e118c0183\",\n        \"gitBlob\": \"eadeaec40d2cb23f772896ed3cae910ddda4cb34\"\n"
+        },
+        {
+          "beforeOffset": 29912,
+          "afterOffset": 31298,
+          "before": "      \"Bind the genuinely built paired39a companion and its original build/log/commands/signatures. Admit the separately executed unmodified five from run46390710577 only through its whole57 originals,384-source, six-pin and actual toolchain/compiler joins. Zero focused tests/resolvers execute in the companion continuation; one genuine full Xcode resolve still precedes its build. Preserve all historical failures and later paired UI failure.\",\n      \"Bind exact source compatibility664373, exact31e2 installer-only follower77e9, and the two primary-source-only companion witnesses. All18 Application rows require actual selected13 sourcePaths and physical trackedSourceJoin/inventory at five stages; 16 companion rows require actual paired before/after snapshots. Never infer missing custody or full SDK/ABI equality.\",\n",
+          "after": "      \"Bind the genuinely built paired19a companion and its original build/log/commands/signatures. Admit the separately executed unmodified five from run46390710577 only through its whole57 originals,384-source, six-pin and actual toolchain/compiler joins. Zero focused tests/resolvers execute in the companion continuation; one genuine full Xcode resolve still precedes its build. Preserve all historical failures and later paired UI failure. The separate failed39a diagnostic observation remains FAIL with witnessed closure false and no product; the new preparation census must bind the exact diagnostic runner difference outside the original ten control paths.\",\n      \"Bind exact source compatibility664373, d07-to-31e installer-only follower77e9, 31e-to-9e native-source followerf1d9, and exact39a/19a diagnostic-sibling follower899449. Retain both primary-source-only companion witnesses. All18 Application rows require actual selected13 sourcePaths and physical trackedSourceJoin/inventory at five stages; 16 companion rows require actual paired before/after snapshots. Never infer missing custody, generic descendant compatibility, full SDK/ABI equality or either product from a source proof.\",\n"
+        },
+        {
+          "beforeOffset": 36678,
+          "afterOffset": 38445,
+          "before": "",
+          "after": "      },\n      \"exactNativePreparationFollower\": {\n        \"bytes\": 5031,\n        \"sha256\": \"4a2abd80a70230b8089bca7243ae8bb79d6b2b8e585fcdabdc9d3bae1aa10da3\",\n        \"gitBlob\": \"f1d9d64a5e88d1ca553f03bf5b3b576881913157\",\n        \"applicationSDK\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\",\n        \"sourceTree\": \"72a88a9a39b3d17939a0c264fcfc7cf44fb032bb\",\n        \"soleParent\": \"31e2b2e15ed7498cf9555235290abed8d5cb616f\",\n        \"changedPath\": \"Scripts/SDK/native_artifacts.py\",\n        \"mode\": \"100755\",\n        \"changedCompiledRows\": 0,\n        \"actualInstalledGraphProductRuntimeClaimed\": false\n      },\n      \"exactCompanionDiagnosticFollower\": {\n        \"bytes\": 9878,\n        \"sha256\": \"237d06883df462071aa12d6566145a16f8a311632ed994fe39bd0fc96bc479dc\",\n        \"gitBlob\": \"899449bff40ea54336d6f1251d7524c5c7af52b5\",\n        \"companionSource\": \"19a2914573ae281f2cb41510abd78e4543d63734\",\n        \"sourceTree\": \"3b9d810aa94619e679911d0cf54eee212a8d1ec5\",\n        \"soleParent\": \"4f1be30b4ee52e1d7836eea87464cf082382a4bf\",\n        \"previousSibling\": \"39a9301028d07a2fcc5f9d9d496d482501e985c3\",\n        \"relationship\": \"EXACT_SIBLINGS_OF_4F_NOT_ANCESTRY_WAIVER\",\n        \"relativeControlChanges\": 4,\n        \"changedCompiledRows\": 0,\n        \"actualProductOrRuntimeClaimed\": false\n"
+        },
+        {
+          "beforeOffset": 36872,
+          "afterOffset": 39926,
+          "before": "    }\n",
+          "after": "    },\n    \"sourceCompatibilityNativePreparationFollower\": null,\n    \"sourceCompatibilityCompanionFollower\": null\n"
+        },
+        {
+          "beforeOffset": 37985,
+          "afterOffset": 41147,
+          "before": "    \"Bind the genuinely built paired39a companion and its original build/log/commands/signatures. Admit the separately executed unmodified five from run46390710577 only through its whole57 originals,384-source, six-pin and actual toolchain/compiler joins. Zero focused tests/resolvers execute in the companion continuation; one genuine full Xcode resolve still precedes its build. Preserve all historical failures and later paired UI failure.\",\n    \"Bind exact source compatibility664373, exact31e2 installer-only follower77e9, and the two primary-source-only companion witnesses. All18 Application rows require actual selected13 sourcePaths and physical trackedSourceJoin/inventory at five stages; 16 companion rows require actual paired before/after snapshots. Never infer missing custody or full SDK/ABI equality.\",\n",
+          "after": "    \"Bind the genuinely built paired19a companion and its original build/log/commands/signatures. Admit the separately executed unmodified five from run46390710577 only through its whole57 originals,384-source, six-pin and actual toolchain/compiler joins. Zero focused tests/resolvers execute in the companion continuation; one genuine full Xcode resolve still precedes its build. Preserve all historical failures and later paired UI failure. The separate failed39a diagnostic observation remains FAIL with witnessed closure false and no product; the new preparation census must bind the exact diagnostic runner difference outside the original ten control paths.\",\n    \"Bind exact source compatibility664373, d07-to-31e installer-only follower77e9, 31e-to-9e native-source followerf1d9, and exact39a/19a diagnostic-sibling follower899449. Retain both primary-source-only companion witnesses. All18 Application rows require actual selected13 sourcePaths and physical trackedSourceJoin/inventory at five stages; 16 companion rows require actual paired before/after snapshots. Never infer missing custody, generic descendant compatibility, full SDK/ABI equality or either product from a source proof.\",\n"
+        },
+        {
+          "beforeOffset": 40231,
+          "afterOffset": 43774,
+          "before": "    \"consumerCommit\": \"d717abdddce3f5e05b04d305d57a1934d99eb2a4\",\n    \"applicationSDK\": \"31e2b2e15ed7498cf9555235290abed8d5cb616f\",\n",
+          "after": "    \"consumerCommit\": \"9ef53cdef655003cdbf59888d911e64dc93c6992\",\n    \"applicationSDK\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\",\n"
+        },
+        {
+          "beforeOffset": 40482,
+          "afterOffset": 44025,
+          "before": "    \"actualProductAndGraphInputsMustBeRootBound\": true\n",
+          "after": "    \"actualProductAndGraphInputsMustBeRootBound\": true,\n    \"receiverBeforeimageCommit\": \"98a978523f89b780f3f87c9b74835083fe9da215\",\n    \"currentSourceContractProposal\": {\n      \"bytes\": 4691,\n      \"sha256\": \"8dfe821cb245c7c088f7e3e61031a2fb200f0275085506e4d9947aa2250a907f\",\n      \"gitBlob\": \"b36916fe01c82557ecc58aa928cd587d4164c93c\",\n      \"repositoryPath\": \"Tools/Hanlin/application-source.json\",\n      \"revision\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\",\n      \"observedSourceOnly\": true,\n      \"actualFullAppGraphOrProductConferred\": false\n    }\n"
+        }
+      ],
+      "wholeForward": "PASS",
+      "wholeInverse": "PASS"
+    },
+    {
+      "repositoryPath": "Tools/PinkhaHostedMiniApps/profiles/any-files-and-account-isolation.ready-false.json",
+      "modeBefore": "100644",
+      "modeAfter": "100644",
+      "before": {
+        "bytes": 33560,
+        "sha256": "52dc0f5b969a5d87d203afd62bd082e399f51dcd00207dfb060227bd5d483c54",
+        "gitBlob": "9fdfaa4d7426ebc1d6ce7371fdb952b8a74b98fe",
+        "packetPath": "before/Tools/PinkhaHostedMiniApps/profiles/any-files-and-account-isolation.ready-false.json"
+      },
+      "after": {
+        "bytes": 33560,
+        "sha256": "b892529299fdfe5802fb9f77ec86989ea87d6bddb078fb286aff1e33756e843f",
+        "gitBlob": "44b8ed62124d8e29957cbebd5322668558a8ab3c",
+        "packetPath": "after/Tools/PinkhaHostedMiniApps/profiles/any-files-and-account-isolation.ready-false.json"
+      },
+      "operations": [
+        {
+          "beforeOffset": 2250,
+          "afterOffset": 2250,
+          "before": "      \"sha256\": \"2eca6d61e743264678ca02117fcfbd6c33a34743376507daad439792efaa312c\",\n      \"gitBlob\": \"a6474280f8b7bfd22743686145823f3cae9d8fb0\"\n",
+          "after": "      \"sha256\": \"090b0e0005198b38c55e16ea5f6aa9b3abf58b9a53eb5af7f8eec5c4bb4e2fca\",\n      \"gitBlob\": \"ecaf53f119c0cdff4c1d8293ac821a2d4db75ab4\"\n"
+        },
+        {
+          "beforeOffset": 2975,
+          "afterOffset": 2975,
+          "before": "      \"sha256\": \"89f146fb5d054b5c019897420df98513ad63464a6b1bd082aeb14c52efb0cef8\",\n      \"gitBlob\": \"fdf1afe644d1f08adcaaa64675131a339cbaf25e\"\n",
+          "after": "      \"sha256\": \"e4187269d7a1d68387fb5a63aa25166ba30ca15cbd545465181911801d56b9c5\",\n      \"gitBlob\": \"b7e479bd7aa9e741feef1573c1e5c62457da2477\"\n"
+        },
+        {
+          "beforeOffset": 10348,
+          "afterOffset": 10348,
+          "before": "        \"sha256\": \"2eca6d61e743264678ca02117fcfbd6c33a34743376507daad439792efaa312c\",\n        \"gitBlob\": \"a6474280f8b7bfd22743686145823f3cae9d8fb0\"\n",
+          "after": "        \"sha256\": \"090b0e0005198b38c55e16ea5f6aa9b3abf58b9a53eb5af7f8eec5c4bb4e2fca\",\n        \"gitBlob\": \"ecaf53f119c0cdff4c1d8293ac821a2d4db75ab4\"\n"
+        }
+      ],
+      "wholeForward": "PASS",
+      "wholeInverse": "PASS"
+    },
+    {
+      "repositoryPath": "Tools/PinkhaHostedMiniApps/profiles/heart-files-and-isolation.application-v1.file-capability.ready-false.json",
+      "modeBefore": "100644",
+      "modeAfter": "100644",
+      "before": {
+        "bytes": 42059,
+        "sha256": "b7f364d57f9710417087f2d6d79a7475a7c0c1091f553d277620f3d910b4a830",
+        "gitBlob": "9cd4cda959f8714cd9e7172cb6e75b8ba363aceb",
+        "packetPath": "before/Tools/PinkhaHostedMiniApps/profiles/heart-files-and-isolation.application-v1.file-capability.ready-false.json"
+      },
+      "after": {
+        "bytes": 46103,
+        "sha256": "63886f694071b7881cf66847cfc7532fabebca63229ed729a5daaaf751b7bda7",
+        "gitBlob": "22ae39005937fbc3f87c9088fe9afc856a3ecf0e",
+        "packetPath": "after/Tools/PinkhaHostedMiniApps/profiles/heart-files-and-isolation.application-v1.file-capability.ready-false.json"
+      },
+      "operations": [
+        {
+          "beforeOffset": 3140,
+          "afterOffset": 3140,
+          "before": "      \"sha256\": \"2eca6d61e743264678ca02117fcfbd6c33a34743376507daad439792efaa312c\",\n      \"gitBlob\": \"a6474280f8b7bfd22743686145823f3cae9d8fb0\"\n",
+          "after": "      \"sha256\": \"090b0e0005198b38c55e16ea5f6aa9b3abf58b9a53eb5af7f8eec5c4bb4e2fca\",\n      \"gitBlob\": \"ecaf53f119c0cdff4c1d8293ac821a2d4db75ab4\"\n"
+        },
+        {
+          "beforeOffset": 3865,
+          "afterOffset": 3865,
+          "before": "      \"sha256\": \"89f146fb5d054b5c019897420df98513ad63464a6b1bd082aeb14c52efb0cef8\",\n      \"gitBlob\": \"fdf1afe644d1f08adcaaa64675131a339cbaf25e\"\n",
+          "after": "      \"sha256\": \"e4187269d7a1d68387fb5a63aa25166ba30ca15cbd545465181911801d56b9c5\",\n      \"gitBlob\": \"b7e479bd7aa9e741feef1573c1e5c62457da2477\"\n"
+        },
+        {
+          "beforeOffset": 8192,
+          "afterOffset": 8192,
+          "before": "      \"bytes\": 39921,\n      \"sha256\": \"cb033e2805f77db49dd979fd99b8028f335b8697989a2c0144a76bc8fd8a2762\",\n      \"gitBlob\": \"3328637a628cc93d35c57357c7e683cd5f6c558d\"\n",
+          "after": "      \"bytes\": 51493,\n      \"sha256\": \"54e4969540bdc9178856a811979a1e10678a810c920181ddcc2ea5c5336efdd2\",\n      \"gitBlob\": \"cec4eee10ecbbe5a7e2b65bbcf1430edf8c4eb6f\"\n"
+        },
+        {
+          "beforeOffset": 8667,
+          "afterOffset": 8667,
+          "before": "      \"bytes\": 19368,\n      \"sha256\": \"7879e54efae04dd6c362ebcd907bab82af80334c839ca73241e670ad438ad035\",\n      \"gitBlob\": \"4f5c3112640c32cd0cbb0406436b249a71872d9d\"\n",
+          "after": "      \"bytes\": 22841,\n      \"sha256\": \"60d887b2d2052ff7e66d1697895a4a82d30f1e3aa0784fc630f042290a23d201\",\n      \"gitBlob\": \"24e6cb3d4b7f414825122e72c338312d0ea96b57\"\n"
+        },
+        {
+          "beforeOffset": 12507,
+          "afterOffset": 12507,
+          "before": "        \"sha256\": \"2eca6d61e743264678ca02117fcfbd6c33a34743376507daad439792efaa312c\",\n        \"gitBlob\": \"a6474280f8b7bfd22743686145823f3cae9d8fb0\"\n",
+          "after": "        \"sha256\": \"090b0e0005198b38c55e16ea5f6aa9b3abf58b9a53eb5af7f8eec5c4bb4e2fca\",\n        \"gitBlob\": \"ecaf53f119c0cdff4c1d8293ac821a2d4db75ab4\"\n"
+        },
+        {
+          "beforeOffset": 17434,
+          "afterOffset": 17434,
+          "before": "          \"bytes\": 39921,\n          \"sha256\": \"cb033e2805f77db49dd979fd99b8028f335b8697989a2c0144a76bc8fd8a2762\",\n          \"gitBlob\": \"3328637a628cc93d35c57357c7e683cd5f6c558d\"\n",
+          "after": "          \"bytes\": 51493,\n          \"sha256\": \"54e4969540bdc9178856a811979a1e10678a810c920181ddcc2ea5c5336efdd2\",\n          \"gitBlob\": \"cec4eee10ecbbe5a7e2b65bbcf1430edf8c4eb6f\"\n"
+        },
+        {
+          "beforeOffset": 18204,
+          "afterOffset": 18204,
+          "before": "          \"bytes\": 19368,\n          \"sha256\": \"7879e54efae04dd6c362ebcd907bab82af80334c839ca73241e670ad438ad035\",\n          \"gitBlob\": \"4f5c3112640c32cd0cbb0406436b249a71872d9d\"\n",
+          "after": "          \"bytes\": 22841,\n          \"sha256\": \"60d887b2d2052ff7e66d1697895a4a82d30f1e3aa0784fc630f042290a23d201\",\n          \"gitBlob\": \"24e6cb3d4b7f414825122e72c338312d0ea96b57\"\n"
+        },
+        {
+          "beforeOffset": 26607,
+          "afterOffset": 26607,
+          "before": "      \"applicationRevision\": \"31e2b2e15ed7498cf9555235290abed8d5cb616f\",\n",
+          "after": "      \"applicationRevision\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\",\n"
+        },
+        {
+          "beforeOffset": 26842,
+          "afterOffset": 26842,
+          "before": "        \"commit\": \"39a9301028d07a2fcc5f9d9d496d482501e985c3\",\n        \"tree\": \"afceb1e338de5d6d79254fe3641c034d5a6a36d5\"\n",
+          "after": "        \"commit\": \"19a2914573ae281f2cb41510abd78e4543d63734\",\n        \"tree\": \"3b9d810aa94619e679911d0cf54eee212a8d1ec5\"\n"
+        },
+        {
+          "beforeOffset": 27457,
+          "afterOffset": 27457,
+          "before": "        \"bytes\": 1506899,\n        \"sha256\": \"3657312492b99b116dcda3c596bd3d0f41a328da6b563781eaeec9f54aaf4c78\",\n        \"gitBlob\": \"031b435cd6c09070aab8a2d86bc8768795bc4733\"\n",
+          "after": "        \"bytes\": 1509229,\n        \"sha256\": \"d06d589145eb82ce6365ed04a0fb4d654f99dec83aca8df339722d0c6689f267\",\n        \"gitBlob\": \"5476de6318efcba9ac05be82e2819e3165809373\"\n"
+        },
+        {
+          "beforeOffset": 28022,
+          "afterOffset": 28022,
+          "before": "        \"bytes\": 1506898,\n        \"sha256\": \"544578560477934b38c1fa51a24d315486026609c56d615a9b3cab26b214dce1\",\n        \"gitBlob\": \"bd26fdc9c3988201287f84cfe6629c3b7e626e49\",\n        \"sourceCommit\": \"39a9301028d07a2fcc5f9d9d496d482501e985c3\"\n",
+          "after": "        \"bytes\": 1509228,\n        \"sha256\": \"afa230da11b2d66ac1ca27a720ff7eba01146a2c7e8225ef3c9e479213c5997e\",\n        \"gitBlob\": \"9d8e1c56f712136cb626d5de8293782f52eb106f\",\n        \"sourceCommit\": \"19a2914573ae281f2cb41510abd78e4543d63734\"\n"
+        },
+        {
+          "beforeOffset": 28453,
+          "afterOffset": 28453,
+          "before": "        \"bytes\": 75092,\n        \"sha256\": \"3b406035769274323ef994a91672ce965a52467520150fc2bfe4bfe080167758\",\n        \"gitBlob\": \"73a5c66576aa0e9b51a69e708b8c00c830464522\"\n",
+          "after": "        \"bytes\": 76042,\n        \"sha256\": \"60c43d0165228b71a93809f0a9d0904a31d5f8951f61ee4336c53c3fbe5902c9\",\n        \"gitBlob\": \"80614bbe5ec2f03caef946360f2ce96468f5b8dc\"\n"
+        },
+        {
+          "beforeOffset": 28665,
+          "afterOffset": 28665,
+          "before": "        \"currentSourceOutcome\": \"Published original companion continuation source39a only; no companion product bound.\",\n",
+          "after": "        \"currentSourceOutcome\": \"Published exact diagnostic-only companion sibling19a; no actual companion product is bound.\",\n"
+        },
+        {
+          "beforeOffset": 29746,
+          "afterOffset": 29752,
+          "before": "        \"futureSuccessorRule\": \"Different producer controls, SDK source or fixture require a separately reviewed exact source/receipt follower.\"\n",
+          "after": "        \"futureSuccessorRule\": \"Different producer controls, SDK source or fixture require a separately reviewed exact source/receipt follower.\",\n        \"originalDiagnosticFailure\": {\n          \"repository\": \"davidpovarsky/hanlin-ai\",\n          \"runID\": \"46410584428\",\n          \"runAttempt\": \"1\",\n          \"jobID\": 141820160082,\n          \"sourceCommit\": \"39a9301028d07a2fcc5f9d9d496d482501e985c3\",\n          \"sourceTree\": \"afceb1e338de5d6d79254fe3641c034d5a6a36d5\",\n          \"overall\": \"FAIL\",\n          \"pairedWitnessedClosure\": false,\n          \"product\": null,\n          \"qualification\": {\n            \"bytes\": 9172,\n            \"sha256\": \"c0cb12d69604dd2c8441f14795f1e17eaa6dfa7e6892cee752cef06fbbf117d8\",\n            \"gitBlob\": \"0427d1c1df4632ea447b909a63457864865fc161\"\n          }\n        },\n        \"processDiagnosticDifference\": {\n          \"path\": \"Scripts/ProductSplit/run_paired_acceptance.py\",\n          \"mode\": \"100644\",\n          \"before\": {\n            \"bytes\": 123158,\n            \"sha256\": \"d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95\",\n            \"gitBlob\": \"cc704a7cee2302a15ef3b0b00824dddceec9fdf2\"\n          },\n          \"after\": {\n            \"bytes\": 128139,\n            \"sha256\": \"e8f80814d5894a9075b4830d0727cdc133fdee9b84cc38e52e3ff8364f72c0c7\",\n            \"gitBlob\": \"cf55338be9916c667c51536e63f0079bff65f730\"\n          }\n        },\n        \"actualPreparationCensusMustMatchDiagnosticDifference\": true,\n        \"diagnosticChangeAllowedInsideOriginalTenControls\": false\n"
+        },
+        {
+          "beforeOffset": 30509,
+          "afterOffset": 31895,
+          "before": "        \"bytes\": 153793,\n        \"sha256\": \"5dc7384dc945ef8cb3d2d775c9acf349abe5fb566ba0a55bf82aba2151c76ab9\",\n        \"gitBlob\": \"d815e555ed2dab84581fae80c7b5a2c500663f1b\"\n",
+          "after": "        \"bytes\": 153911,\n        \"sha256\": \"a6abe65d6e2a65c61deb998aa090a0e8558ae064d891d3180a7e836e118c0183\",\n        \"gitBlob\": \"eadeaec40d2cb23f772896ed3cae910ddda4cb34\"\n"
+        },
+        {
+          "beforeOffset": 31434,
+          "afterOffset": 32820,
+          "before": "      \"Bind the genuinely built paired39a companion and its original build/log/commands/signatures. Admit the separately executed unmodified five from run46390710577 only through its whole57 originals,384-source, six-pin and actual toolchain/compiler joins. Zero focused tests/resolvers execute in the companion continuation; one genuine full Xcode resolve still precedes its build. Preserve all historical failures and later paired UI failure.\",\n      \"Bind exact source compatibility664373, exact31e2 installer-only follower77e9, and the two primary-source-only companion witnesses. All18 Application rows require actual selected13 sourcePaths and physical trackedSourceJoin/inventory at five stages; 16 companion rows require actual paired before/after snapshots. Never infer missing custody or full SDK/ABI equality.\",\n",
+          "after": "      \"Bind the genuinely built paired19a companion and its original build/log/commands/signatures. Admit the separately executed unmodified five from run46390710577 only through its whole57 originals,384-source, six-pin and actual toolchain/compiler joins. Zero focused tests/resolvers execute in the companion continuation; one genuine full Xcode resolve still precedes its build. Preserve all historical failures and later paired UI failure. The separate failed39a diagnostic observation remains FAIL with witnessed closure false and no product; the new preparation census must bind the exact diagnostic runner difference outside the original ten control paths.\",\n      \"Bind exact source compatibility664373, d07-to-31e installer-only follower77e9, 31e-to-9e native-source followerf1d9, and exact39a/19a diagnostic-sibling follower899449. Retain both primary-source-only companion witnesses. All18 Application rows require actual selected13 sourcePaths and physical trackedSourceJoin/inventory at five stages; 16 companion rows require actual paired before/after snapshots. Never infer missing custody, generic descendant compatibility, full SDK/ABI equality or either product from a source proof.\",\n"
+        },
+        {
+          "beforeOffset": 38194,
+          "afterOffset": 39961,
+          "before": "",
+          "after": "      },\n      \"exactNativePreparationFollower\": {\n        \"bytes\": 5031,\n        \"sha256\": \"4a2abd80a70230b8089bca7243ae8bb79d6b2b8e585fcdabdc9d3bae1aa10da3\",\n        \"gitBlob\": \"f1d9d64a5e88d1ca553f03bf5b3b576881913157\",\n        \"applicationSDK\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\",\n        \"sourceTree\": \"72a88a9a39b3d17939a0c264fcfc7cf44fb032bb\",\n        \"soleParent\": \"31e2b2e15ed7498cf9555235290abed8d5cb616f\",\n        \"changedPath\": \"Scripts/SDK/native_artifacts.py\",\n        \"mode\": \"100755\",\n        \"changedCompiledRows\": 0,\n        \"actualInstalledGraphProductRuntimeClaimed\": false\n      },\n      \"exactCompanionDiagnosticFollower\": {\n        \"bytes\": 9878,\n        \"sha256\": \"237d06883df462071aa12d6566145a16f8a311632ed994fe39bd0fc96bc479dc\",\n        \"gitBlob\": \"899449bff40ea54336d6f1251d7524c5c7af52b5\",\n        \"companionSource\": \"19a2914573ae281f2cb41510abd78e4543d63734\",\n        \"sourceTree\": \"3b9d810aa94619e679911d0cf54eee212a8d1ec5\",\n        \"soleParent\": \"4f1be30b4ee52e1d7836eea87464cf082382a4bf\",\n        \"previousSibling\": \"39a9301028d07a2fcc5f9d9d496d482501e985c3\",\n        \"relationship\": \"EXACT_SIBLINGS_OF_4F_NOT_ANCESTRY_WAIVER\",\n        \"relativeControlChanges\": 4,\n        \"changedCompiledRows\": 0,\n        \"actualProductOrRuntimeClaimed\": false\n"
+        },
+        {
+          "beforeOffset": 38388,
+          "afterOffset": 41442,
+          "before": "    }\n",
+          "after": "    },\n    \"sourceCompatibilityNativePreparationFollower\": null,\n    \"sourceCompatibilityCompanionFollower\": null\n"
+        },
+        {
+          "beforeOffset": 39501,
+          "afterOffset": 42663,
+          "before": "    \"Bind the genuinely built paired39a companion and its original build/log/commands/signatures. Admit the separately executed unmodified five from run46390710577 only through its whole57 originals,384-source, six-pin and actual toolchain/compiler joins. Zero focused tests/resolvers execute in the companion continuation; one genuine full Xcode resolve still precedes its build. Preserve all historical failures and later paired UI failure.\",\n    \"Bind exact source compatibility664373, exact31e2 installer-only follower77e9, and the two primary-source-only companion witnesses. All18 Application rows require actual selected13 sourcePaths and physical trackedSourceJoin/inventory at five stages; 16 companion rows require actual paired before/after snapshots. Never infer missing custody or full SDK/ABI equality.\",\n",
+          "after": "    \"Bind the genuinely built paired19a companion and its original build/log/commands/signatures. Admit the separately executed unmodified five from run46390710577 only through its whole57 originals,384-source, six-pin and actual toolchain/compiler joins. Zero focused tests/resolvers execute in the companion continuation; one genuine full Xcode resolve still precedes its build. Preserve all historical failures and later paired UI failure. The separate failed39a diagnostic observation remains FAIL with witnessed closure false and no product; the new preparation census must bind the exact diagnostic runner difference outside the original ten control paths.\",\n    \"Bind exact source compatibility664373, d07-to-31e installer-only follower77e9, 31e-to-9e native-source followerf1d9, and exact39a/19a diagnostic-sibling follower899449. Retain both primary-source-only companion witnesses. All18 Application rows require actual selected13 sourcePaths and physical trackedSourceJoin/inventory at five stages; 16 companion rows require actual paired before/after snapshots. Never infer missing custody, generic descendant compatibility, full SDK/ABI equality or either product from a source proof.\",\n"
+        },
+        {
+          "beforeOffset": 41747,
+          "afterOffset": 45290,
+          "before": "    \"consumerCommit\": \"d717abdddce3f5e05b04d305d57a1934d99eb2a4\",\n    \"applicationSDK\": \"31e2b2e15ed7498cf9555235290abed8d5cb616f\",\n",
+          "after": "    \"consumerCommit\": \"9ef53cdef655003cdbf59888d911e64dc93c6992\",\n    \"applicationSDK\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\",\n"
+        },
+        {
+          "beforeOffset": 41998,
+          "afterOffset": 45541,
+          "before": "    \"actualProductAndGraphInputsMustBeRootBound\": true\n",
+          "after": "    \"actualProductAndGraphInputsMustBeRootBound\": true,\n    \"receiverBeforeimageCommit\": \"98a978523f89b780f3f87c9b74835083fe9da215\",\n    \"currentSourceContractProposal\": {\n      \"bytes\": 4691,\n      \"sha256\": \"8dfe821cb245c7c088f7e3e61031a2fb200f0275085506e4d9947aa2250a907f\",\n      \"gitBlob\": \"b36916fe01c82557ecc58aa928cd587d4164c93c\",\n      \"repositoryPath\": \"Tools/Hanlin/application-source.json\",\n      \"revision\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\",\n      \"observedSourceOnly\": true,\n      \"actualFullAppGraphOrProductConferred\": false\n    }\n"
+        }
+      ],
+      "wholeForward": "PASS",
+      "wholeInverse": "PASS"
+    },
+    {
+      "repositoryPath": "Tools/PinkhaHostedMiniApps/profiles/heart-files-and-isolation.application-v1.ready-false.json",
+      "modeBefore": "100644",
+      "modeAfter": "100644",
+      "before": {
+        "bytes": 41078,
+        "sha256": "8b700807761c968be308d250135724251ddf1b5ce2c3fcd52afe47d0d2602535",
+        "gitBlob": "55806d958e1d76d34ee16a1445f1907f8965140f",
+        "packetPath": "before/Tools/PinkhaHostedMiniApps/profiles/heart-files-and-isolation.application-v1.ready-false.json"
+      },
+      "after": {
+        "bytes": 45122,
+        "sha256": "91f0b19d268c77e3f356d0acf177641c72c05c9c901102dc3144c4b25239bc67",
+        "gitBlob": "e25927a6ffbf064fd1ce88364423c7d9033ebbe5",
+        "packetPath": "after/Tools/PinkhaHostedMiniApps/profiles/heart-files-and-isolation.application-v1.ready-false.json"
+      },
+      "operations": [
+        {
+          "beforeOffset": 2159,
+          "afterOffset": 2159,
+          "before": "      \"sha256\": \"2eca6d61e743264678ca02117fcfbd6c33a34743376507daad439792efaa312c\",\n      \"gitBlob\": \"a6474280f8b7bfd22743686145823f3cae9d8fb0\"\n",
+          "after": "      \"sha256\": \"090b0e0005198b38c55e16ea5f6aa9b3abf58b9a53eb5af7f8eec5c4bb4e2fca\",\n      \"gitBlob\": \"ecaf53f119c0cdff4c1d8293ac821a2d4db75ab4\"\n"
+        },
+        {
+          "beforeOffset": 2884,
+          "afterOffset": 2884,
+          "before": "      \"sha256\": \"89f146fb5d054b5c019897420df98513ad63464a6b1bd082aeb14c52efb0cef8\",\n      \"gitBlob\": \"fdf1afe644d1f08adcaaa64675131a339cbaf25e\"\n",
+          "after": "      \"sha256\": \"e4187269d7a1d68387fb5a63aa25166ba30ca15cbd545465181911801d56b9c5\",\n      \"gitBlob\": \"b7e479bd7aa9e741feef1573c1e5c62457da2477\"\n"
+        },
+        {
+          "beforeOffset": 7211,
+          "afterOffset": 7211,
+          "before": "      \"bytes\": 39921,\n      \"sha256\": \"cb033e2805f77db49dd979fd99b8028f335b8697989a2c0144a76bc8fd8a2762\",\n      \"gitBlob\": \"3328637a628cc93d35c57357c7e683cd5f6c558d\"\n",
+          "after": "      \"bytes\": 51493,\n      \"sha256\": \"54e4969540bdc9178856a811979a1e10678a810c920181ddcc2ea5c5336efdd2\",\n      \"gitBlob\": \"cec4eee10ecbbe5a7e2b65bbcf1430edf8c4eb6f\"\n"
+        },
+        {
+          "beforeOffset": 7686,
+          "afterOffset": 7686,
+          "before": "      \"bytes\": 19368,\n      \"sha256\": \"7879e54efae04dd6c362ebcd907bab82af80334c839ca73241e670ad438ad035\",\n      \"gitBlob\": \"4f5c3112640c32cd0cbb0406436b249a71872d9d\"\n",
+          "after": "      \"bytes\": 22841,\n      \"sha256\": \"60d887b2d2052ff7e66d1697895a4a82d30f1e3aa0784fc630f042290a23d201\",\n      \"gitBlob\": \"24e6cb3d4b7f414825122e72c338312d0ea96b57\"\n"
+        },
+        {
+          "beforeOffset": 11526,
+          "afterOffset": 11526,
+          "before": "        \"sha256\": \"2eca6d61e743264678ca02117fcfbd6c33a34743376507daad439792efaa312c\",\n        \"gitBlob\": \"a6474280f8b7bfd22743686145823f3cae9d8fb0\"\n",
+          "after": "        \"sha256\": \"090b0e0005198b38c55e16ea5f6aa9b3abf58b9a53eb5af7f8eec5c4bb4e2fca\",\n        \"gitBlob\": \"ecaf53f119c0cdff4c1d8293ac821a2d4db75ab4\"\n"
+        },
+        {
+          "beforeOffset": 16453,
+          "afterOffset": 16453,
+          "before": "          \"bytes\": 39921,\n          \"sha256\": \"cb033e2805f77db49dd979fd99b8028f335b8697989a2c0144a76bc8fd8a2762\",\n          \"gitBlob\": \"3328637a628cc93d35c57357c7e683cd5f6c558d\"\n",
+          "after": "          \"bytes\": 51493,\n          \"sha256\": \"54e4969540bdc9178856a811979a1e10678a810c920181ddcc2ea5c5336efdd2\",\n          \"gitBlob\": \"cec4eee10ecbbe5a7e2b65bbcf1430edf8c4eb6f\"\n"
+        },
+        {
+          "beforeOffset": 17223,
+          "afterOffset": 17223,
+          "before": "          \"bytes\": 19368,\n          \"sha256\": \"7879e54efae04dd6c362ebcd907bab82af80334c839ca73241e670ad438ad035\",\n          \"gitBlob\": \"4f5c3112640c32cd0cbb0406436b249a71872d9d\"\n",
+          "after": "          \"bytes\": 22841,\n          \"sha256\": \"60d887b2d2052ff7e66d1697895a4a82d30f1e3aa0784fc630f042290a23d201\",\n          \"gitBlob\": \"24e6cb3d4b7f414825122e72c338312d0ea96b57\"\n"
+        },
+        {
+          "beforeOffset": 25626,
+          "afterOffset": 25626,
+          "before": "      \"applicationRevision\": \"31e2b2e15ed7498cf9555235290abed8d5cb616f\",\n",
+          "after": "      \"applicationRevision\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\",\n"
+        },
+        {
+          "beforeOffset": 25861,
+          "afterOffset": 25861,
+          "before": "        \"commit\": \"39a9301028d07a2fcc5f9d9d496d482501e985c3\",\n        \"tree\": \"afceb1e338de5d6d79254fe3641c034d5a6a36d5\"\n",
+          "after": "        \"commit\": \"19a2914573ae281f2cb41510abd78e4543d63734\",\n        \"tree\": \"3b9d810aa94619e679911d0cf54eee212a8d1ec5\"\n"
+        },
+        {
+          "beforeOffset": 26476,
+          "afterOffset": 26476,
+          "before": "        \"bytes\": 1506899,\n        \"sha256\": \"3657312492b99b116dcda3c596bd3d0f41a328da6b563781eaeec9f54aaf4c78\",\n        \"gitBlob\": \"031b435cd6c09070aab8a2d86bc8768795bc4733\"\n",
+          "after": "        \"bytes\": 1509229,\n        \"sha256\": \"d06d589145eb82ce6365ed04a0fb4d654f99dec83aca8df339722d0c6689f267\",\n        \"gitBlob\": \"5476de6318efcba9ac05be82e2819e3165809373\"\n"
+        },
+        {
+          "beforeOffset": 27041,
+          "afterOffset": 27041,
+          "before": "        \"bytes\": 1506898,\n        \"sha256\": \"544578560477934b38c1fa51a24d315486026609c56d615a9b3cab26b214dce1\",\n        \"gitBlob\": \"bd26fdc9c3988201287f84cfe6629c3b7e626e49\",\n        \"sourceCommit\": \"39a9301028d07a2fcc5f9d9d496d482501e985c3\"\n",
+          "after": "        \"bytes\": 1509228,\n        \"sha256\": \"afa230da11b2d66ac1ca27a720ff7eba01146a2c7e8225ef3c9e479213c5997e\",\n        \"gitBlob\": \"9d8e1c56f712136cb626d5de8293782f52eb106f\",\n        \"sourceCommit\": \"19a2914573ae281f2cb41510abd78e4543d63734\"\n"
+        },
+        {
+          "beforeOffset": 27472,
+          "afterOffset": 27472,
+          "before": "        \"bytes\": 75092,\n        \"sha256\": \"3b406035769274323ef994a91672ce965a52467520150fc2bfe4bfe080167758\",\n        \"gitBlob\": \"73a5c66576aa0e9b51a69e708b8c00c830464522\"\n",
+          "after": "        \"bytes\": 76042,\n        \"sha256\": \"60c43d0165228b71a93809f0a9d0904a31d5f8951f61ee4336c53c3fbe5902c9\",\n        \"gitBlob\": \"80614bbe5ec2f03caef946360f2ce96468f5b8dc\"\n"
+        },
+        {
+          "beforeOffset": 27684,
+          "afterOffset": 27684,
+          "before": "        \"currentSourceOutcome\": \"Published original companion continuation source39a only; no companion product bound.\",\n",
+          "after": "        \"currentSourceOutcome\": \"Published exact diagnostic-only companion sibling19a; no actual companion product is bound.\",\n"
+        },
+        {
+          "beforeOffset": 28765,
+          "afterOffset": 28771,
+          "before": "        \"futureSuccessorRule\": \"Different producer controls, SDK source or fixture require a separately reviewed exact source/receipt follower.\"\n",
+          "after": "        \"futureSuccessorRule\": \"Different producer controls, SDK source or fixture require a separately reviewed exact source/receipt follower.\",\n        \"originalDiagnosticFailure\": {\n          \"repository\": \"davidpovarsky/hanlin-ai\",\n          \"runID\": \"46410584428\",\n          \"runAttempt\": \"1\",\n          \"jobID\": 141820160082,\n          \"sourceCommit\": \"39a9301028d07a2fcc5f9d9d496d482501e985c3\",\n          \"sourceTree\": \"afceb1e338de5d6d79254fe3641c034d5a6a36d5\",\n          \"overall\": \"FAIL\",\n          \"pairedWitnessedClosure\": false,\n          \"product\": null,\n          \"qualification\": {\n            \"bytes\": 9172,\n            \"sha256\": \"c0cb12d69604dd2c8441f14795f1e17eaa6dfa7e6892cee752cef06fbbf117d8\",\n            \"gitBlob\": \"0427d1c1df4632ea447b909a63457864865fc161\"\n          }\n        },\n        \"processDiagnosticDifference\": {\n          \"path\": \"Scripts/ProductSplit/run_paired_acceptance.py\",\n          \"mode\": \"100644\",\n          \"before\": {\n            \"bytes\": 123158,\n            \"sha256\": \"d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95\",\n            \"gitBlob\": \"cc704a7cee2302a15ef3b0b00824dddceec9fdf2\"\n          },\n          \"after\": {\n            \"bytes\": 128139,\n            \"sha256\": \"e8f80814d5894a9075b4830d0727cdc133fdee9b84cc38e52e3ff8364f72c0c7\",\n            \"gitBlob\": \"cf55338be9916c667c51536e63f0079bff65f730\"\n          }\n        },\n        \"actualPreparationCensusMustMatchDiagnosticDifference\": true,\n        \"diagnosticChangeAllowedInsideOriginalTenControls\": false\n"
+        },
+        {
+          "beforeOffset": 29528,
+          "afterOffset": 30914,
+          "before": "        \"bytes\": 153793,\n        \"sha256\": \"5dc7384dc945ef8cb3d2d775c9acf349abe5fb566ba0a55bf82aba2151c76ab9\",\n        \"gitBlob\": \"d815e555ed2dab84581fae80c7b5a2c500663f1b\"\n",
+          "after": "        \"bytes\": 153911,\n        \"sha256\": \"a6abe65d6e2a65c61deb998aa090a0e8558ae064d891d3180a7e836e118c0183\",\n        \"gitBlob\": \"eadeaec40d2cb23f772896ed3cae910ddda4cb34\"\n"
+        },
+        {
+          "beforeOffset": 30453,
+          "afterOffset": 31839,
+          "before": "      \"Bind the genuinely built paired39a companion and its original build/log/commands/signatures. Admit the separately executed unmodified five from run46390710577 only through its whole57 originals,384-source, six-pin and actual toolchain/compiler joins. Zero focused tests/resolvers execute in the companion continuation; one genuine full Xcode resolve still precedes its build. Preserve all historical failures and later paired UI failure.\",\n      \"Bind exact source compatibility664373, exact31e2 installer-only follower77e9, and the two primary-source-only companion witnesses. All18 Application rows require actual selected13 sourcePaths and physical trackedSourceJoin/inventory at five stages; 16 companion rows require actual paired before/after snapshots. Never infer missing custody or full SDK/ABI equality.\",\n",
+          "after": "      \"Bind the genuinely built paired19a companion and its original build/log/commands/signatures. Admit the separately executed unmodified five from run46390710577 only through its whole57 originals,384-source, six-pin and actual toolchain/compiler joins. Zero focused tests/resolvers execute in the companion continuation; one genuine full Xcode resolve still precedes its build. Preserve all historical failures and later paired UI failure. The separate failed39a diagnostic observation remains FAIL with witnessed closure false and no product; the new preparation census must bind the exact diagnostic runner difference outside the original ten control paths.\",\n      \"Bind exact source compatibility664373, d07-to-31e installer-only follower77e9, 31e-to-9e native-source followerf1d9, and exact39a/19a diagnostic-sibling follower899449. Retain both primary-source-only companion witnesses. All18 Application rows require actual selected13 sourcePaths and physical trackedSourceJoin/inventory at five stages; 16 companion rows require actual paired before/after snapshots. Never infer missing custody, generic descendant compatibility, full SDK/ABI equality or either product from a source proof.\",\n"
+        },
+        {
+          "beforeOffset": 37213,
+          "afterOffset": 38980,
+          "before": "",
+          "after": "      },\n      \"exactNativePreparationFollower\": {\n        \"bytes\": 5031,\n        \"sha256\": \"4a2abd80a70230b8089bca7243ae8bb79d6b2b8e585fcdabdc9d3bae1aa10da3\",\n        \"gitBlob\": \"f1d9d64a5e88d1ca553f03bf5b3b576881913157\",\n        \"applicationSDK\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\",\n        \"sourceTree\": \"72a88a9a39b3d17939a0c264fcfc7cf44fb032bb\",\n        \"soleParent\": \"31e2b2e15ed7498cf9555235290abed8d5cb616f\",\n        \"changedPath\": \"Scripts/SDK/native_artifacts.py\",\n        \"mode\": \"100755\",\n        \"changedCompiledRows\": 0,\n        \"actualInstalledGraphProductRuntimeClaimed\": false\n      },\n      \"exactCompanionDiagnosticFollower\": {\n        \"bytes\": 9878,\n        \"sha256\": \"237d06883df462071aa12d6566145a16f8a311632ed994fe39bd0fc96bc479dc\",\n        \"gitBlob\": \"899449bff40ea54336d6f1251d7524c5c7af52b5\",\n        \"companionSource\": \"19a2914573ae281f2cb41510abd78e4543d63734\",\n        \"sourceTree\": \"3b9d810aa94619e679911d0cf54eee212a8d1ec5\",\n        \"soleParent\": \"4f1be30b4ee52e1d7836eea87464cf082382a4bf\",\n        \"previousSibling\": \"39a9301028d07a2fcc5f9d9d496d482501e985c3\",\n        \"relationship\": \"EXACT_SIBLINGS_OF_4F_NOT_ANCESTRY_WAIVER\",\n        \"relativeControlChanges\": 4,\n        \"changedCompiledRows\": 0,\n        \"actualProductOrRuntimeClaimed\": false\n"
+        },
+        {
+          "beforeOffset": 37407,
+          "afterOffset": 40461,
+          "before": "    }\n",
+          "after": "    },\n    \"sourceCompatibilityNativePreparationFollower\": null,\n    \"sourceCompatibilityCompanionFollower\": null\n"
+        },
+        {
+          "beforeOffset": 38520,
+          "afterOffset": 41682,
+          "before": "    \"Bind the genuinely built paired39a companion and its original build/log/commands/signatures. Admit the separately executed unmodified five from run46390710577 only through its whole57 originals,384-source, six-pin and actual toolchain/compiler joins. Zero focused tests/resolvers execute in the companion continuation; one genuine full Xcode resolve still precedes its build. Preserve all historical failures and later paired UI failure.\",\n    \"Bind exact source compatibility664373, exact31e2 installer-only follower77e9, and the two primary-source-only companion witnesses. All18 Application rows require actual selected13 sourcePaths and physical trackedSourceJoin/inventory at five stages; 16 companion rows require actual paired before/after snapshots. Never infer missing custody or full SDK/ABI equality.\",\n",
+          "after": "    \"Bind the genuinely built paired19a companion and its original build/log/commands/signatures. Admit the separately executed unmodified five from run46390710577 only through its whole57 originals,384-source, six-pin and actual toolchain/compiler joins. Zero focused tests/resolvers execute in the companion continuation; one genuine full Xcode resolve still precedes its build. Preserve all historical failures and later paired UI failure. The separate failed39a diagnostic observation remains FAIL with witnessed closure false and no product; the new preparation census must bind the exact diagnostic runner difference outside the original ten control paths.\",\n    \"Bind exact source compatibility664373, d07-to-31e installer-only follower77e9, 31e-to-9e native-source followerf1d9, and exact39a/19a diagnostic-sibling follower899449. Retain both primary-source-only companion witnesses. All18 Application rows require actual selected13 sourcePaths and physical trackedSourceJoin/inventory at five stages; 16 companion rows require actual paired before/after snapshots. Never infer missing custody, generic descendant compatibility, full SDK/ABI equality or either product from a source proof.\",\n"
+        },
+        {
+          "beforeOffset": 40766,
+          "afterOffset": 44309,
+          "before": "    \"consumerCommit\": \"d717abdddce3f5e05b04d305d57a1934d99eb2a4\",\n    \"applicationSDK\": \"31e2b2e15ed7498cf9555235290abed8d5cb616f\",\n",
+          "after": "    \"consumerCommit\": \"9ef53cdef655003cdbf59888d911e64dc93c6992\",\n    \"applicationSDK\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\",\n"
+        },
+        {
+          "beforeOffset": 41017,
+          "afterOffset": 44560,
+          "before": "    \"actualProductAndGraphInputsMustBeRootBound\": true\n",
+          "after": "    \"actualProductAndGraphInputsMustBeRootBound\": true,\n    \"receiverBeforeimageCommit\": \"98a978523f89b780f3f87c9b74835083fe9da215\",\n    \"currentSourceContractProposal\": {\n      \"bytes\": 4691,\n      \"sha256\": \"8dfe821cb245c7c088f7e3e61031a2fb200f0275085506e4d9947aa2250a907f\",\n      \"gitBlob\": \"b36916fe01c82557ecc58aa928cd587d4164c93c\",\n      \"repositoryPath\": \"Tools/Hanlin/application-source.json\",\n      \"revision\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\",\n      \"observedSourceOnly\": true,\n      \"actualFullAppGraphOrProductConferred\": false\n    }\n"
+        }
+      ],
+      "wholeForward": "PASS",
+      "wholeInverse": "PASS"
+    },
+    {
+      "repositoryPath": "Tools/PinkhaHostedMiniApps/profiles/heart-files-and-isolation.ready-false.json",
+      "modeBefore": "100644",
+      "modeAfter": "100644",
+      "before": {
+        "bytes": 34095,
+        "sha256": "358c6a1e4ee6c58ac8a7c471024cbc1a10d74227140521fc40551d8d75e705ef",
+        "gitBlob": "cf6b4906306f59e5a4ed2d5caf928dc0d1f06a98",
+        "packetPath": "before/Tools/PinkhaHostedMiniApps/profiles/heart-files-and-isolation.ready-false.json"
+      },
+      "after": {
+        "bytes": 34095,
+        "sha256": "5d5ccb2df00b7ec9b69b3d7304ae3021a0afe454864b7019493a121abd46ab59",
+        "gitBlob": "d349555cad1decd91a6be99e99d984ed75eabb67",
+        "packetPath": "after/Tools/PinkhaHostedMiniApps/profiles/heart-files-and-isolation.ready-false.json"
+      },
+      "operations": [
+        {
+          "beforeOffset": 2244,
+          "afterOffset": 2244,
+          "before": "      \"sha256\": \"2eca6d61e743264678ca02117fcfbd6c33a34743376507daad439792efaa312c\",\n      \"gitBlob\": \"a6474280f8b7bfd22743686145823f3cae9d8fb0\"\n",
+          "after": "      \"sha256\": \"090b0e0005198b38c55e16ea5f6aa9b3abf58b9a53eb5af7f8eec5c4bb4e2fca\",\n      \"gitBlob\": \"ecaf53f119c0cdff4c1d8293ac821a2d4db75ab4\"\n"
+        },
+        {
+          "beforeOffset": 2969,
+          "afterOffset": 2969,
+          "before": "      \"sha256\": \"89f146fb5d054b5c019897420df98513ad63464a6b1bd082aeb14c52efb0cef8\",\n      \"gitBlob\": \"fdf1afe644d1f08adcaaa64675131a339cbaf25e\"\n",
+          "after": "      \"sha256\": \"e4187269d7a1d68387fb5a63aa25166ba30ca15cbd545465181911801d56b9c5\",\n      \"gitBlob\": \"b7e479bd7aa9e741feef1573c1e5c62457da2477\"\n"
+        },
+        {
+          "beforeOffset": 10889,
+          "afterOffset": 10889,
+          "before": "        \"sha256\": \"2eca6d61e743264678ca02117fcfbd6c33a34743376507daad439792efaa312c\",\n        \"gitBlob\": \"a6474280f8b7bfd22743686145823f3cae9d8fb0\"\n",
+          "after": "        \"sha256\": \"090b0e0005198b38c55e16ea5f6aa9b3abf58b9a53eb5af7f8eec5c4bb4e2fca\",\n        \"gitBlob\": \"ecaf53f119c0cdff4c1d8293ac821a2d4db75ab4\"\n"
+        }
+      ],
+      "wholeForward": "PASS",
+      "wholeInverse": "PASS"
+    },
+    {
+      "repositoryPath": "Tools/PinkhaHostedMiniApps/profiles/mounted-eight.application-v1.file-capability.ready-false.json",
+      "modeBefore": "100644",
+      "modeAfter": "100644",
+      "before": {
+        "bytes": 41129,
+        "sha256": "fa708a319ae038cf4be06e246e803e13a50442243966a1cf023fb3f9093691f9",
+        "gitBlob": "0111bba383588a93ebb20d3fb3506d5df0b76464",
+        "packetPath": "before/Tools/PinkhaHostedMiniApps/profiles/mounted-eight.application-v1.file-capability.ready-false.json"
+      },
+      "after": {
+        "bytes": 45173,
+        "sha256": "87dfce83ec554171635eb9ab630cea4b43ba47716e48b594f77fb723111d2cd6",
+        "gitBlob": "8febdd902ff6ef7b90b407b4d360396a97f7c3c8",
+        "packetPath": "after/Tools/PinkhaHostedMiniApps/profiles/mounted-eight.application-v1.file-capability.ready-false.json"
+      },
+      "operations": [
+        {
+          "beforeOffset": 3128,
+          "afterOffset": 3128,
+          "before": "      \"sha256\": \"2eca6d61e743264678ca02117fcfbd6c33a34743376507daad439792efaa312c\",\n      \"gitBlob\": \"a6474280f8b7bfd22743686145823f3cae9d8fb0\"\n",
+          "after": "      \"sha256\": \"090b0e0005198b38c55e16ea5f6aa9b3abf58b9a53eb5af7f8eec5c4bb4e2fca\",\n      \"gitBlob\": \"ecaf53f119c0cdff4c1d8293ac821a2d4db75ab4\"\n"
+        },
+        {
+          "beforeOffset": 3853,
+          "afterOffset": 3853,
+          "before": "      \"sha256\": \"89f146fb5d054b5c019897420df98513ad63464a6b1bd082aeb14c52efb0cef8\",\n      \"gitBlob\": \"fdf1afe644d1f08adcaaa64675131a339cbaf25e\"\n",
+          "after": "      \"sha256\": \"e4187269d7a1d68387fb5a63aa25166ba30ca15cbd545465181911801d56b9c5\",\n      \"gitBlob\": \"b7e479bd7aa9e741feef1573c1e5c62457da2477\"\n"
+        },
+        {
+          "beforeOffset": 8180,
+          "afterOffset": 8180,
+          "before": "      \"bytes\": 39921,\n      \"sha256\": \"cb033e2805f77db49dd979fd99b8028f335b8697989a2c0144a76bc8fd8a2762\",\n      \"gitBlob\": \"3328637a628cc93d35c57357c7e683cd5f6c558d\"\n",
+          "after": "      \"bytes\": 51493,\n      \"sha256\": \"54e4969540bdc9178856a811979a1e10678a810c920181ddcc2ea5c5336efdd2\",\n      \"gitBlob\": \"cec4eee10ecbbe5a7e2b65bbcf1430edf8c4eb6f\"\n"
+        },
+        {
+          "beforeOffset": 8655,
+          "afterOffset": 8655,
+          "before": "      \"bytes\": 19368,\n      \"sha256\": \"7879e54efae04dd6c362ebcd907bab82af80334c839ca73241e670ad438ad035\",\n      \"gitBlob\": \"4f5c3112640c32cd0cbb0406436b249a71872d9d\"\n",
+          "after": "      \"bytes\": 22841,\n      \"sha256\": \"60d887b2d2052ff7e66d1697895a4a82d30f1e3aa0784fc630f042290a23d201\",\n      \"gitBlob\": \"24e6cb3d4b7f414825122e72c338312d0ea96b57\"\n"
+        },
+        {
+          "beforeOffset": 12867,
+          "afterOffset": 12867,
+          "before": "        \"sha256\": \"89f146fb5d054b5c019897420df98513ad63464a6b1bd082aeb14c52efb0cef8\",\n        \"gitBlob\": \"fdf1afe644d1f08adcaaa64675131a339cbaf25e\"\n",
+          "after": "        \"sha256\": \"e4187269d7a1d68387fb5a63aa25166ba30ca15cbd545465181911801d56b9c5\",\n        \"gitBlob\": \"b7e479bd7aa9e741feef1573c1e5c62457da2477\"\n"
+        },
+        {
+          "beforeOffset": 16984,
+          "afterOffset": 16984,
+          "before": "          \"bytes\": 39921,\n          \"sha256\": \"cb033e2805f77db49dd979fd99b8028f335b8697989a2c0144a76bc8fd8a2762\",\n          \"gitBlob\": \"3328637a628cc93d35c57357c7e683cd5f6c558d\"\n",
+          "after": "          \"bytes\": 51493,\n          \"sha256\": \"54e4969540bdc9178856a811979a1e10678a810c920181ddcc2ea5c5336efdd2\",\n          \"gitBlob\": \"cec4eee10ecbbe5a7e2b65bbcf1430edf8c4eb6f\"\n"
+        },
+        {
+          "beforeOffset": 17754,
+          "afterOffset": 17754,
+          "before": "          \"bytes\": 19368,\n          \"sha256\": \"7879e54efae04dd6c362ebcd907bab82af80334c839ca73241e670ad438ad035\",\n          \"gitBlob\": \"4f5c3112640c32cd0cbb0406436b249a71872d9d\"\n",
+          "after": "          \"bytes\": 22841,\n          \"sha256\": \"60d887b2d2052ff7e66d1697895a4a82d30f1e3aa0784fc630f042290a23d201\",\n          \"gitBlob\": \"24e6cb3d4b7f414825122e72c338312d0ea96b57\"\n"
+        },
+        {
+          "beforeOffset": 26157,
+          "afterOffset": 26157,
+          "before": "      \"applicationRevision\": \"31e2b2e15ed7498cf9555235290abed8d5cb616f\",\n",
+          "after": "      \"applicationRevision\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\",\n"
+        },
+        {
+          "beforeOffset": 26392,
+          "afterOffset": 26392,
+          "before": "        \"commit\": \"39a9301028d07a2fcc5f9d9d496d482501e985c3\",\n        \"tree\": \"afceb1e338de5d6d79254fe3641c034d5a6a36d5\"\n",
+          "after": "        \"commit\": \"19a2914573ae281f2cb41510abd78e4543d63734\",\n        \"tree\": \"3b9d810aa94619e679911d0cf54eee212a8d1ec5\"\n"
+        },
+        {
+          "beforeOffset": 27007,
+          "afterOffset": 27007,
+          "before": "        \"bytes\": 1506899,\n        \"sha256\": \"3657312492b99b116dcda3c596bd3d0f41a328da6b563781eaeec9f54aaf4c78\",\n        \"gitBlob\": \"031b435cd6c09070aab8a2d86bc8768795bc4733\"\n",
+          "after": "        \"bytes\": 1509229,\n        \"sha256\": \"d06d589145eb82ce6365ed04a0fb4d654f99dec83aca8df339722d0c6689f267\",\n        \"gitBlob\": \"5476de6318efcba9ac05be82e2819e3165809373\"\n"
+        },
+        {
+          "beforeOffset": 27572,
+          "afterOffset": 27572,
+          "before": "        \"bytes\": 1506898,\n        \"sha256\": \"544578560477934b38c1fa51a24d315486026609c56d615a9b3cab26b214dce1\",\n        \"gitBlob\": \"bd26fdc9c3988201287f84cfe6629c3b7e626e49\",\n        \"sourceCommit\": \"39a9301028d07a2fcc5f9d9d496d482501e985c3\"\n",
+          "after": "        \"bytes\": 1509228,\n        \"sha256\": \"afa230da11b2d66ac1ca27a720ff7eba01146a2c7e8225ef3c9e479213c5997e\",\n        \"gitBlob\": \"9d8e1c56f712136cb626d5de8293782f52eb106f\",\n        \"sourceCommit\": \"19a2914573ae281f2cb41510abd78e4543d63734\"\n"
+        },
+        {
+          "beforeOffset": 28003,
+          "afterOffset": 28003,
+          "before": "        \"bytes\": 75092,\n        \"sha256\": \"3b406035769274323ef994a91672ce965a52467520150fc2bfe4bfe080167758\",\n        \"gitBlob\": \"73a5c66576aa0e9b51a69e708b8c00c830464522\"\n",
+          "after": "        \"bytes\": 76042,\n        \"sha256\": \"60c43d0165228b71a93809f0a9d0904a31d5f8951f61ee4336c53c3fbe5902c9\",\n        \"gitBlob\": \"80614bbe5ec2f03caef946360f2ce96468f5b8dc\"\n"
+        },
+        {
+          "beforeOffset": 28215,
+          "afterOffset": 28215,
+          "before": "        \"currentSourceOutcome\": \"Published original companion continuation source39a only; no companion product bound.\",\n",
+          "after": "        \"currentSourceOutcome\": \"Published exact diagnostic-only companion sibling19a; no actual companion product is bound.\",\n"
+        },
+        {
+          "beforeOffset": 29296,
+          "afterOffset": 29302,
+          "before": "        \"futureSuccessorRule\": \"Different producer controls, SDK source or fixture require a separately reviewed exact source/receipt follower.\"\n",
+          "after": "        \"futureSuccessorRule\": \"Different producer controls, SDK source or fixture require a separately reviewed exact source/receipt follower.\",\n        \"originalDiagnosticFailure\": {\n          \"repository\": \"davidpovarsky/hanlin-ai\",\n          \"runID\": \"46410584428\",\n          \"runAttempt\": \"1\",\n          \"jobID\": 141820160082,\n          \"sourceCommit\": \"39a9301028d07a2fcc5f9d9d496d482501e985c3\",\n          \"sourceTree\": \"afceb1e338de5d6d79254fe3641c034d5a6a36d5\",\n          \"overall\": \"FAIL\",\n          \"pairedWitnessedClosure\": false,\n          \"product\": null,\n          \"qualification\": {\n            \"bytes\": 9172,\n            \"sha256\": \"c0cb12d69604dd2c8441f14795f1e17eaa6dfa7e6892cee752cef06fbbf117d8\",\n            \"gitBlob\": \"0427d1c1df4632ea447b909a63457864865fc161\"\n          }\n        },\n        \"processDiagnosticDifference\": {\n          \"path\": \"Scripts/ProductSplit/run_paired_acceptance.py\",\n          \"mode\": \"100644\",\n          \"before\": {\n            \"bytes\": 123158,\n            \"sha256\": \"d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95\",\n            \"gitBlob\": \"cc704a7cee2302a15ef3b0b00824dddceec9fdf2\"\n          },\n          \"after\": {\n            \"bytes\": 128139,\n            \"sha256\": \"e8f80814d5894a9075b4830d0727cdc133fdee9b84cc38e52e3ff8364f72c0c7\",\n            \"gitBlob\": \"cf55338be9916c667c51536e63f0079bff65f730\"\n          }\n        },\n        \"actualPreparationCensusMustMatchDiagnosticDifference\": true,\n        \"diagnosticChangeAllowedInsideOriginalTenControls\": false\n"
+        },
+        {
+          "beforeOffset": 30059,
+          "afterOffset": 31445,
+          "before": "        \"bytes\": 153793,\n        \"sha256\": \"5dc7384dc945ef8cb3d2d775c9acf349abe5fb566ba0a55bf82aba2151c76ab9\",\n        \"gitBlob\": \"d815e555ed2dab84581fae80c7b5a2c500663f1b\"\n",
+          "after": "        \"bytes\": 153911,\n        \"sha256\": \"a6abe65d6e2a65c61deb998aa090a0e8558ae064d891d3180a7e836e118c0183\",\n        \"gitBlob\": \"eadeaec40d2cb23f772896ed3cae910ddda4cb34\"\n"
+        },
+        {
+          "beforeOffset": 30984,
+          "afterOffset": 32370,
+          "before": "      \"Bind the genuinely built paired39a companion and its original build/log/commands/signatures. Admit the separately executed unmodified five from run46390710577 only through its whole57 originals,384-source, six-pin and actual toolchain/compiler joins. Zero focused tests/resolvers execute in the companion continuation; one genuine full Xcode resolve still precedes its build. Preserve all historical failures and later paired UI failure.\",\n      \"Bind exact source compatibility664373, exact31e2 installer-only follower77e9, and the two primary-source-only companion witnesses. All18 Application rows require actual selected13 sourcePaths and physical trackedSourceJoin/inventory at five stages; 16 companion rows require actual paired before/after snapshots. Never infer missing custody or full SDK/ABI equality.\",\n",
+          "after": "      \"Bind the genuinely built paired19a companion and its original build/log/commands/signatures. Admit the separately executed unmodified five from run46390710577 only through its whole57 originals,384-source, six-pin and actual toolchain/compiler joins. Zero focused tests/resolvers execute in the companion continuation; one genuine full Xcode resolve still precedes its build. Preserve all historical failures and later paired UI failure. The separate failed39a diagnostic observation remains FAIL with witnessed closure false and no product; the new preparation census must bind the exact diagnostic runner difference outside the original ten control paths.\",\n      \"Bind exact source compatibility664373, d07-to-31e installer-only follower77e9, 31e-to-9e native-source followerf1d9, and exact39a/19a diagnostic-sibling follower899449. Retain both primary-source-only companion witnesses. All18 Application rows require actual selected13 sourcePaths and physical trackedSourceJoin/inventory at five stages; 16 companion rows require actual paired before/after snapshots. Never infer missing custody, generic descendant compatibility, full SDK/ABI equality or either product from a source proof.\",\n"
+        },
+        {
+          "beforeOffset": 37264,
+          "afterOffset": 39031,
+          "before": "",
+          "after": "      },\n      \"exactNativePreparationFollower\": {\n        \"bytes\": 5031,\n        \"sha256\": \"4a2abd80a70230b8089bca7243ae8bb79d6b2b8e585fcdabdc9d3bae1aa10da3\",\n        \"gitBlob\": \"f1d9d64a5e88d1ca553f03bf5b3b576881913157\",\n        \"applicationSDK\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\",\n        \"sourceTree\": \"72a88a9a39b3d17939a0c264fcfc7cf44fb032bb\",\n        \"soleParent\": \"31e2b2e15ed7498cf9555235290abed8d5cb616f\",\n        \"changedPath\": \"Scripts/SDK/native_artifacts.py\",\n        \"mode\": \"100755\",\n        \"changedCompiledRows\": 0,\n        \"actualInstalledGraphProductRuntimeClaimed\": false\n      },\n      \"exactCompanionDiagnosticFollower\": {\n        \"bytes\": 9878,\n        \"sha256\": \"237d06883df462071aa12d6566145a16f8a311632ed994fe39bd0fc96bc479dc\",\n        \"gitBlob\": \"899449bff40ea54336d6f1251d7524c5c7af52b5\",\n        \"companionSource\": \"19a2914573ae281f2cb41510abd78e4543d63734\",\n        \"sourceTree\": \"3b9d810aa94619e679911d0cf54eee212a8d1ec5\",\n        \"soleParent\": \"4f1be30b4ee52e1d7836eea87464cf082382a4bf\",\n        \"previousSibling\": \"39a9301028d07a2fcc5f9d9d496d482501e985c3\",\n        \"relationship\": \"EXACT_SIBLINGS_OF_4F_NOT_ANCESTRY_WAIVER\",\n        \"relativeControlChanges\": 4,\n        \"changedCompiledRows\": 0,\n        \"actualProductOrRuntimeClaimed\": false\n"
+        },
+        {
+          "beforeOffset": 37458,
+          "afterOffset": 40512,
+          "before": "    }\n",
+          "after": "    },\n    \"sourceCompatibilityNativePreparationFollower\": null,\n    \"sourceCompatibilityCompanionFollower\": null\n"
+        },
+        {
+          "beforeOffset": 38571,
+          "afterOffset": 41733,
+          "before": "    \"Bind the genuinely built paired39a companion and its original build/log/commands/signatures. Admit the separately executed unmodified five from run46390710577 only through its whole57 originals,384-source, six-pin and actual toolchain/compiler joins. Zero focused tests/resolvers execute in the companion continuation; one genuine full Xcode resolve still precedes its build. Preserve all historical failures and later paired UI failure.\",\n    \"Bind exact source compatibility664373, exact31e2 installer-only follower77e9, and the two primary-source-only companion witnesses. All18 Application rows require actual selected13 sourcePaths and physical trackedSourceJoin/inventory at five stages; 16 companion rows require actual paired before/after snapshots. Never infer missing custody or full SDK/ABI equality.\",\n",
+          "after": "    \"Bind the genuinely built paired19a companion and its original build/log/commands/signatures. Admit the separately executed unmodified five from run46390710577 only through its whole57 originals,384-source, six-pin and actual toolchain/compiler joins. Zero focused tests/resolvers execute in the companion continuation; one genuine full Xcode resolve still precedes its build. Preserve all historical failures and later paired UI failure. The separate failed39a diagnostic observation remains FAIL with witnessed closure false and no product; the new preparation census must bind the exact diagnostic runner difference outside the original ten control paths.\",\n    \"Bind exact source compatibility664373, d07-to-31e installer-only follower77e9, 31e-to-9e native-source followerf1d9, and exact39a/19a diagnostic-sibling follower899449. Retain both primary-source-only companion witnesses. All18 Application rows require actual selected13 sourcePaths and physical trackedSourceJoin/inventory at five stages; 16 companion rows require actual paired before/after snapshots. Never infer missing custody, generic descendant compatibility, full SDK/ABI equality or either product from a source proof.\",\n"
+        },
+        {
+          "beforeOffset": 40817,
+          "afterOffset": 44360,
+          "before": "    \"consumerCommit\": \"d717abdddce3f5e05b04d305d57a1934d99eb2a4\",\n    \"applicationSDK\": \"31e2b2e15ed7498cf9555235290abed8d5cb616f\",\n",
+          "after": "    \"consumerCommit\": \"9ef53cdef655003cdbf59888d911e64dc93c6992\",\n    \"applicationSDK\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\",\n"
+        },
+        {
+          "beforeOffset": 41068,
+          "afterOffset": 44611,
+          "before": "    \"actualProductAndGraphInputsMustBeRootBound\": true\n",
+          "after": "    \"actualProductAndGraphInputsMustBeRootBound\": true,\n    \"receiverBeforeimageCommit\": \"98a978523f89b780f3f87c9b74835083fe9da215\",\n    \"currentSourceContractProposal\": {\n      \"bytes\": 4691,\n      \"sha256\": \"8dfe821cb245c7c088f7e3e61031a2fb200f0275085506e4d9947aa2250a907f\",\n      \"gitBlob\": \"b36916fe01c82557ecc58aa928cd587d4164c93c\",\n      \"repositoryPath\": \"Tools/Hanlin/application-source.json\",\n      \"revision\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\",\n      \"observedSourceOnly\": true,\n      \"actualFullAppGraphOrProductConferred\": false\n    }\n"
+        }
+      ],
+      "wholeForward": "PASS",
+      "wholeInverse": "PASS"
+    },
+    {
+      "repositoryPath": "Tools/PinkhaHostedMiniApps/profiles/mounted-eight.application-v1.ready-false.json",
+      "modeBefore": "100644",
+      "modeAfter": "100644",
+      "before": {
+        "bytes": 40148,
+        "sha256": "35b94ffb68a939648f61de9dfab13ff084933cf7ecbbea8cbe6a389470ed9b43",
+        "gitBlob": "266f22851e5052954a630d959a6172e71eb0cd4d",
+        "packetPath": "before/Tools/PinkhaHostedMiniApps/profiles/mounted-eight.application-v1.ready-false.json"
+      },
+      "after": {
+        "bytes": 44192,
+        "sha256": "449449c567ed2395cae86dee29dda448deabe6cc0d0e824747c6d03566870be2",
+        "gitBlob": "a467ea60aa63a41d211821d0064ac8b37da55e05",
+        "packetPath": "after/Tools/PinkhaHostedMiniApps/profiles/mounted-eight.application-v1.ready-false.json"
+      },
+      "operations": [
+        {
+          "beforeOffset": 2147,
+          "afterOffset": 2147,
+          "before": "      \"sha256\": \"2eca6d61e743264678ca02117fcfbd6c33a34743376507daad439792efaa312c\",\n      \"gitBlob\": \"a6474280f8b7bfd22743686145823f3cae9d8fb0\"\n",
+          "after": "      \"sha256\": \"090b0e0005198b38c55e16ea5f6aa9b3abf58b9a53eb5af7f8eec5c4bb4e2fca\",\n      \"gitBlob\": \"ecaf53f119c0cdff4c1d8293ac821a2d4db75ab4\"\n"
+        },
+        {
+          "beforeOffset": 2872,
+          "afterOffset": 2872,
+          "before": "      \"sha256\": \"89f146fb5d054b5c019897420df98513ad63464a6b1bd082aeb14c52efb0cef8\",\n      \"gitBlob\": \"fdf1afe644d1f08adcaaa64675131a339cbaf25e\"\n",
+          "after": "      \"sha256\": \"e4187269d7a1d68387fb5a63aa25166ba30ca15cbd545465181911801d56b9c5\",\n      \"gitBlob\": \"b7e479bd7aa9e741feef1573c1e5c62457da2477\"\n"
+        },
+        {
+          "beforeOffset": 7199,
+          "afterOffset": 7199,
+          "before": "      \"bytes\": 39921,\n      \"sha256\": \"cb033e2805f77db49dd979fd99b8028f335b8697989a2c0144a76bc8fd8a2762\",\n      \"gitBlob\": \"3328637a628cc93d35c57357c7e683cd5f6c558d\"\n",
+          "after": "      \"bytes\": 51493,\n      \"sha256\": \"54e4969540bdc9178856a811979a1e10678a810c920181ddcc2ea5c5336efdd2\",\n      \"gitBlob\": \"cec4eee10ecbbe5a7e2b65bbcf1430edf8c4eb6f\"\n"
+        },
+        {
+          "beforeOffset": 7674,
+          "afterOffset": 7674,
+          "before": "      \"bytes\": 19368,\n      \"sha256\": \"7879e54efae04dd6c362ebcd907bab82af80334c839ca73241e670ad438ad035\",\n      \"gitBlob\": \"4f5c3112640c32cd0cbb0406436b249a71872d9d\"\n",
+          "after": "      \"bytes\": 22841,\n      \"sha256\": \"60d887b2d2052ff7e66d1697895a4a82d30f1e3aa0784fc630f042290a23d201\",\n      \"gitBlob\": \"24e6cb3d4b7f414825122e72c338312d0ea96b57\"\n"
+        },
+        {
+          "beforeOffset": 11886,
+          "afterOffset": 11886,
+          "before": "        \"sha256\": \"89f146fb5d054b5c019897420df98513ad63464a6b1bd082aeb14c52efb0cef8\",\n        \"gitBlob\": \"fdf1afe644d1f08adcaaa64675131a339cbaf25e\"\n",
+          "after": "        \"sha256\": \"e4187269d7a1d68387fb5a63aa25166ba30ca15cbd545465181911801d56b9c5\",\n        \"gitBlob\": \"b7e479bd7aa9e741feef1573c1e5c62457da2477\"\n"
+        },
+        {
+          "beforeOffset": 16003,
+          "afterOffset": 16003,
+          "before": "          \"bytes\": 39921,\n          \"sha256\": \"cb033e2805f77db49dd979fd99b8028f335b8697989a2c0144a76bc8fd8a2762\",\n          \"gitBlob\": \"3328637a628cc93d35c57357c7e683cd5f6c558d\"\n",
+          "after": "          \"bytes\": 51493,\n          \"sha256\": \"54e4969540bdc9178856a811979a1e10678a810c920181ddcc2ea5c5336efdd2\",\n          \"gitBlob\": \"cec4eee10ecbbe5a7e2b65bbcf1430edf8c4eb6f\"\n"
+        },
+        {
+          "beforeOffset": 16773,
+          "afterOffset": 16773,
+          "before": "          \"bytes\": 19368,\n          \"sha256\": \"7879e54efae04dd6c362ebcd907bab82af80334c839ca73241e670ad438ad035\",\n          \"gitBlob\": \"4f5c3112640c32cd0cbb0406436b249a71872d9d\"\n",
+          "after": "          \"bytes\": 22841,\n          \"sha256\": \"60d887b2d2052ff7e66d1697895a4a82d30f1e3aa0784fc630f042290a23d201\",\n          \"gitBlob\": \"24e6cb3d4b7f414825122e72c338312d0ea96b57\"\n"
+        },
+        {
+          "beforeOffset": 25176,
+          "afterOffset": 25176,
+          "before": "      \"applicationRevision\": \"31e2b2e15ed7498cf9555235290abed8d5cb616f\",\n",
+          "after": "      \"applicationRevision\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\",\n"
+        },
+        {
+          "beforeOffset": 25411,
+          "afterOffset": 25411,
+          "before": "        \"commit\": \"39a9301028d07a2fcc5f9d9d496d482501e985c3\",\n        \"tree\": \"afceb1e338de5d6d79254fe3641c034d5a6a36d5\"\n",
+          "after": "        \"commit\": \"19a2914573ae281f2cb41510abd78e4543d63734\",\n        \"tree\": \"3b9d810aa94619e679911d0cf54eee212a8d1ec5\"\n"
+        },
+        {
+          "beforeOffset": 26026,
+          "afterOffset": 26026,
+          "before": "        \"bytes\": 1506899,\n        \"sha256\": \"3657312492b99b116dcda3c596bd3d0f41a328da6b563781eaeec9f54aaf4c78\",\n        \"gitBlob\": \"031b435cd6c09070aab8a2d86bc8768795bc4733\"\n",
+          "after": "        \"bytes\": 1509229,\n        \"sha256\": \"d06d589145eb82ce6365ed04a0fb4d654f99dec83aca8df339722d0c6689f267\",\n        \"gitBlob\": \"5476de6318efcba9ac05be82e2819e3165809373\"\n"
+        },
+        {
+          "beforeOffset": 26591,
+          "afterOffset": 26591,
+          "before": "        \"bytes\": 1506898,\n        \"sha256\": \"544578560477934b38c1fa51a24d315486026609c56d615a9b3cab26b214dce1\",\n        \"gitBlob\": \"bd26fdc9c3988201287f84cfe6629c3b7e626e49\",\n        \"sourceCommit\": \"39a9301028d07a2fcc5f9d9d496d482501e985c3\"\n",
+          "after": "        \"bytes\": 1509228,\n        \"sha256\": \"afa230da11b2d66ac1ca27a720ff7eba01146a2c7e8225ef3c9e479213c5997e\",\n        \"gitBlob\": \"9d8e1c56f712136cb626d5de8293782f52eb106f\",\n        \"sourceCommit\": \"19a2914573ae281f2cb41510abd78e4543d63734\"\n"
+        },
+        {
+          "beforeOffset": 27022,
+          "afterOffset": 27022,
+          "before": "        \"bytes\": 75092,\n        \"sha256\": \"3b406035769274323ef994a91672ce965a52467520150fc2bfe4bfe080167758\",\n        \"gitBlob\": \"73a5c66576aa0e9b51a69e708b8c00c830464522\"\n",
+          "after": "        \"bytes\": 76042,\n        \"sha256\": \"60c43d0165228b71a93809f0a9d0904a31d5f8951f61ee4336c53c3fbe5902c9\",\n        \"gitBlob\": \"80614bbe5ec2f03caef946360f2ce96468f5b8dc\"\n"
+        },
+        {
+          "beforeOffset": 27234,
+          "afterOffset": 27234,
+          "before": "        \"currentSourceOutcome\": \"Published original companion continuation source39a only; no companion product bound.\",\n",
+          "after": "        \"currentSourceOutcome\": \"Published exact diagnostic-only companion sibling19a; no actual companion product is bound.\",\n"
+        },
+        {
+          "beforeOffset": 28315,
+          "afterOffset": 28321,
+          "before": "        \"futureSuccessorRule\": \"Different producer controls, SDK source or fixture require a separately reviewed exact source/receipt follower.\"\n",
+          "after": "        \"futureSuccessorRule\": \"Different producer controls, SDK source or fixture require a separately reviewed exact source/receipt follower.\",\n        \"originalDiagnosticFailure\": {\n          \"repository\": \"davidpovarsky/hanlin-ai\",\n          \"runID\": \"46410584428\",\n          \"runAttempt\": \"1\",\n          \"jobID\": 141820160082,\n          \"sourceCommit\": \"39a9301028d07a2fcc5f9d9d496d482501e985c3\",\n          \"sourceTree\": \"afceb1e338de5d6d79254fe3641c034d5a6a36d5\",\n          \"overall\": \"FAIL\",\n          \"pairedWitnessedClosure\": false,\n          \"product\": null,\n          \"qualification\": {\n            \"bytes\": 9172,\n            \"sha256\": \"c0cb12d69604dd2c8441f14795f1e17eaa6dfa7e6892cee752cef06fbbf117d8\",\n            \"gitBlob\": \"0427d1c1df4632ea447b909a63457864865fc161\"\n          }\n        },\n        \"processDiagnosticDifference\": {\n          \"path\": \"Scripts/ProductSplit/run_paired_acceptance.py\",\n          \"mode\": \"100644\",\n          \"before\": {\n            \"bytes\": 123158,\n            \"sha256\": \"d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95\",\n            \"gitBlob\": \"cc704a7cee2302a15ef3b0b00824dddceec9fdf2\"\n          },\n          \"after\": {\n            \"bytes\": 128139,\n            \"sha256\": \"e8f80814d5894a9075b4830d0727cdc133fdee9b84cc38e52e3ff8364f72c0c7\",\n            \"gitBlob\": \"cf55338be9916c667c51536e63f0079bff65f730\"\n          }\n        },\n        \"actualPreparationCensusMustMatchDiagnosticDifference\": true,\n        \"diagnosticChangeAllowedInsideOriginalTenControls\": false\n"
+        },
+        {
+          "beforeOffset": 29078,
+          "afterOffset": 30464,
+          "before": "        \"bytes\": 153793,\n        \"sha256\": \"5dc7384dc945ef8cb3d2d775c9acf349abe5fb566ba0a55bf82aba2151c76ab9\",\n        \"gitBlob\": \"d815e555ed2dab84581fae80c7b5a2c500663f1b\"\n",
+          "after": "        \"bytes\": 153911,\n        \"sha256\": \"a6abe65d6e2a65c61deb998aa090a0e8558ae064d891d3180a7e836e118c0183\",\n        \"gitBlob\": \"eadeaec40d2cb23f772896ed3cae910ddda4cb34\"\n"
+        },
+        {
+          "beforeOffset": 30003,
+          "afterOffset": 31389,
+          "before": "      \"Bind the genuinely built paired39a companion and its original build/log/commands/signatures. Admit the separately executed unmodified five from run46390710577 only through its whole57 originals,384-source, six-pin and actual toolchain/compiler joins. Zero focused tests/resolvers execute in the companion continuation; one genuine full Xcode resolve still precedes its build. Preserve all historical failures and later paired UI failure.\",\n      \"Bind exact source compatibility664373, exact31e2 installer-only follower77e9, and the two primary-source-only companion witnesses. All18 Application rows require actual selected13 sourcePaths and physical trackedSourceJoin/inventory at five stages; 16 companion rows require actual paired before/after snapshots. Never infer missing custody or full SDK/ABI equality.\",\n",
+          "after": "      \"Bind the genuinely built paired19a companion and its original build/log/commands/signatures. Admit the separately executed unmodified five from run46390710577 only through its whole57 originals,384-source, six-pin and actual toolchain/compiler joins. Zero focused tests/resolvers execute in the companion continuation; one genuine full Xcode resolve still precedes its build. Preserve all historical failures and later paired UI failure. The separate failed39a diagnostic observation remains FAIL with witnessed closure false and no product; the new preparation census must bind the exact diagnostic runner difference outside the original ten control paths.\",\n      \"Bind exact source compatibility664373, d07-to-31e installer-only follower77e9, 31e-to-9e native-source followerf1d9, and exact39a/19a diagnostic-sibling follower899449. Retain both primary-source-only companion witnesses. All18 Application rows require actual selected13 sourcePaths and physical trackedSourceJoin/inventory at five stages; 16 companion rows require actual paired before/after snapshots. Never infer missing custody, generic descendant compatibility, full SDK/ABI equality or either product from a source proof.\",\n"
+        },
+        {
+          "beforeOffset": 36283,
+          "afterOffset": 38050,
+          "before": "",
+          "after": "      },\n      \"exactNativePreparationFollower\": {\n        \"bytes\": 5031,\n        \"sha256\": \"4a2abd80a70230b8089bca7243ae8bb79d6b2b8e585fcdabdc9d3bae1aa10da3\",\n        \"gitBlob\": \"f1d9d64a5e88d1ca553f03bf5b3b576881913157\",\n        \"applicationSDK\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\",\n        \"sourceTree\": \"72a88a9a39b3d17939a0c264fcfc7cf44fb032bb\",\n        \"soleParent\": \"31e2b2e15ed7498cf9555235290abed8d5cb616f\",\n        \"changedPath\": \"Scripts/SDK/native_artifacts.py\",\n        \"mode\": \"100755\",\n        \"changedCompiledRows\": 0,\n        \"actualInstalledGraphProductRuntimeClaimed\": false\n      },\n      \"exactCompanionDiagnosticFollower\": {\n        \"bytes\": 9878,\n        \"sha256\": \"237d06883df462071aa12d6566145a16f8a311632ed994fe39bd0fc96bc479dc\",\n        \"gitBlob\": \"899449bff40ea54336d6f1251d7524c5c7af52b5\",\n        \"companionSource\": \"19a2914573ae281f2cb41510abd78e4543d63734\",\n        \"sourceTree\": \"3b9d810aa94619e679911d0cf54eee212a8d1ec5\",\n        \"soleParent\": \"4f1be30b4ee52e1d7836eea87464cf082382a4bf\",\n        \"previousSibling\": \"39a9301028d07a2fcc5f9d9d496d482501e985c3\",\n        \"relationship\": \"EXACT_SIBLINGS_OF_4F_NOT_ANCESTRY_WAIVER\",\n        \"relativeControlChanges\": 4,\n        \"changedCompiledRows\": 0,\n        \"actualProductOrRuntimeClaimed\": false\n"
+        },
+        {
+          "beforeOffset": 36477,
+          "afterOffset": 39531,
+          "before": "    }\n",
+          "after": "    },\n    \"sourceCompatibilityNativePreparationFollower\": null,\n    \"sourceCompatibilityCompanionFollower\": null\n"
+        },
+        {
+          "beforeOffset": 37590,
+          "afterOffset": 40752,
+          "before": "    \"Bind the genuinely built paired39a companion and its original build/log/commands/signatures. Admit the separately executed unmodified five from run46390710577 only through its whole57 originals,384-source, six-pin and actual toolchain/compiler joins. Zero focused tests/resolvers execute in the companion continuation; one genuine full Xcode resolve still precedes its build. Preserve all historical failures and later paired UI failure.\",\n    \"Bind exact source compatibility664373, exact31e2 installer-only follower77e9, and the two primary-source-only companion witnesses. All18 Application rows require actual selected13 sourcePaths and physical trackedSourceJoin/inventory at five stages; 16 companion rows require actual paired before/after snapshots. Never infer missing custody or full SDK/ABI equality.\",\n",
+          "after": "    \"Bind the genuinely built paired19a companion and its original build/log/commands/signatures. Admit the separately executed unmodified five from run46390710577 only through its whole57 originals,384-source, six-pin and actual toolchain/compiler joins. Zero focused tests/resolvers execute in the companion continuation; one genuine full Xcode resolve still precedes its build. Preserve all historical failures and later paired UI failure. The separate failed39a diagnostic observation remains FAIL with witnessed closure false and no product; the new preparation census must bind the exact diagnostic runner difference outside the original ten control paths.\",\n    \"Bind exact source compatibility664373, d07-to-31e installer-only follower77e9, 31e-to-9e native-source followerf1d9, and exact39a/19a diagnostic-sibling follower899449. Retain both primary-source-only companion witnesses. All18 Application rows require actual selected13 sourcePaths and physical trackedSourceJoin/inventory at five stages; 16 companion rows require actual paired before/after snapshots. Never infer missing custody, generic descendant compatibility, full SDK/ABI equality or either product from a source proof.\",\n"
+        },
+        {
+          "beforeOffset": 39836,
+          "afterOffset": 43379,
+          "before": "    \"consumerCommit\": \"d717abdddce3f5e05b04d305d57a1934d99eb2a4\",\n    \"applicationSDK\": \"31e2b2e15ed7498cf9555235290abed8d5cb616f\",\n",
+          "after": "    \"consumerCommit\": \"9ef53cdef655003cdbf59888d911e64dc93c6992\",\n    \"applicationSDK\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\",\n"
+        },
+        {
+          "beforeOffset": 40087,
+          "afterOffset": 43630,
+          "before": "    \"actualProductAndGraphInputsMustBeRootBound\": true\n",
+          "after": "    \"actualProductAndGraphInputsMustBeRootBound\": true,\n    \"receiverBeforeimageCommit\": \"98a978523f89b780f3f87c9b74835083fe9da215\",\n    \"currentSourceContractProposal\": {\n      \"bytes\": 4691,\n      \"sha256\": \"8dfe821cb245c7c088f7e3e61031a2fb200f0275085506e4d9947aa2250a907f\",\n      \"gitBlob\": \"b36916fe01c82557ecc58aa928cd587d4164c93c\",\n      \"repositoryPath\": \"Tools/Hanlin/application-source.json\",\n      \"revision\": \"9e35545895e5da16fc7f8e961ee6d42cc75e2140\",\n      \"observedSourceOnly\": true,\n      \"actualFullAppGraphOrProductConferred\": false\n    }\n"
+        }
+      ],
+      "wholeForward": "PASS",
+      "wholeInverse": "PASS"
+    },
+    {
+      "repositoryPath": "Tools/PinkhaHostedMiniApps/profiles/mounted-eight.ready-false.json",
+      "modeBefore": "100644",
+      "modeAfter": "100644",
+      "before": {
+        "bytes": 33165,
+        "sha256": "d8b64ebf0ef9b276cba94f77ea1efa50c8c2ee701f037f8604b25cd70296e888",
+        "gitBlob": "e89bbe7ff08084ba8b9e3db83e8f31bbacc1fab1",
+        "packetPath": "before/Tools/PinkhaHostedMiniApps/profiles/mounted-eight.ready-false.json"
+      },
+      "after": {
+        "bytes": 33165,
+        "sha256": "665a316cd93cd75498852808ee4a86027116e2249cb2615584af61acefea14e3",
+        "gitBlob": "bc7b94d1fcb3564d4660b103b3a29452ac5e3041",
+        "packetPath": "after/Tools/PinkhaHostedMiniApps/profiles/mounted-eight.ready-false.json"
+      },
+      "operations": [
+        {
+          "beforeOffset": 2232,
+          "afterOffset": 2232,
+          "before": "      \"sha256\": \"2eca6d61e743264678ca02117fcfbd6c33a34743376507daad439792efaa312c\",\n      \"gitBlob\": \"a6474280f8b7bfd22743686145823f3cae9d8fb0\"\n",
+          "after": "      \"sha256\": \"090b0e0005198b38c55e16ea5f6aa9b3abf58b9a53eb5af7f8eec5c4bb4e2fca\",\n      \"gitBlob\": \"ecaf53f119c0cdff4c1d8293ac821a2d4db75ab4\"\n"
+        },
+        {
+          "beforeOffset": 2957,
+          "afterOffset": 2957,
+          "before": "      \"sha256\": \"89f146fb5d054b5c019897420df98513ad63464a6b1bd082aeb14c52efb0cef8\",\n      \"gitBlob\": \"fdf1afe644d1f08adcaaa64675131a339cbaf25e\"\n",
+          "after": "      \"sha256\": \"e4187269d7a1d68387fb5a63aa25166ba30ca15cbd545465181911801d56b9c5\",\n      \"gitBlob\": \"b7e479bd7aa9e741feef1573c1e5c62457da2477\"\n"
+        },
+        {
+          "beforeOffset": 11249,
+          "afterOffset": 11249,
+          "before": "        \"sha256\": \"89f146fb5d054b5c019897420df98513ad63464a6b1bd082aeb14c52efb0cef8\",\n        \"gitBlob\": \"fdf1afe644d1f08adcaaa64675131a339cbaf25e\"\n",
+          "after": "        \"sha256\": \"e4187269d7a1d68387fb5a63aa25166ba30ca15cbd545465181911801d56b9c5\",\n        \"gitBlob\": \"b7e479bd7aa9e741feef1573c1e5c62457da2477\"\n"
+        }
+      ],
+      "wholeForward": "PASS",
+      "wholeInverse": "PASS"
+    }
+  ],
+  "operations": 155,
+  "fullForwardAndReverse": "PASS"
+}

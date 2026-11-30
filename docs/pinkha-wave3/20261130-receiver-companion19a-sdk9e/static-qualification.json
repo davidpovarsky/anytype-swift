@@ -1,0 +1,85 @@
+{
+  "schema": "pinkha-exact-receiver-source-followers-qualification-v1",
+  "status": "PASS_SOURCE_AND_FULL_INVERSE_RUNTIME_NOT_RUN",
+  "sourceBeforeimage": {
+    "commit": "98a978523f89b780f3f87c9b74835083fe9da215",
+    "tree": "41c4f2a28af20675329cbd65b13ce86f37ce83c6"
+  },
+  "currentNonoverlapCommit": "9ef53cdef655003cdbf59888d911e64dc93c6992",
+  "sourceFilesModified": 4,
+  "inactiveProfilesModified": 9,
+  "wholePairs": 13,
+  "sourceByteSplices": 20,
+  "allByteSplices": 155,
+  "wholeUnchangedDefinitions": 55,
+  "wholeChangedDefinitions": 4,
+  "addedDefinitions": 1,
+  "actualASTParses": 8,
+  "ASTScope": "Before and after of exactly four source files; no candidate module imports",
+  "testsExecutedHere": 0,
+  "runtimeExecution": false,
+  "workflowOrRefMutation": false,
+  "inactiveReadyProfiles": 0,
+  "wholeInverse": {
+    "bytes": 133041,
+    "sha256": "0cbe2fb0e54c238e2a2bce98688a90901960c0a5187acecbee0089d8ded50ef8",
+    "gitBlob": "0d96364745635fc1ca8f68f9961f15b1a79f1e93"
+  },
+  "declarations": {
+    "bytes": 16073,
+    "sha256": "fd432e4821debccab7a6be5cc123d5dd8d27325fa15b3c2736d99d361074d781",
+    "gitBlob": "9e22c285f67ead73b24c83434b8fee7563bda2e0"
+  },
+  "jsonDataInverse": {
+    "bytes": 114145,
+    "sha256": "42e6dfc5e772065f2ee4dce8bd9ada18512cf7ea146df1735b8e8ed72ca37408",
+    "gitBlob": "8a7fbdc49fd0048456c9b23e3a22d6aca021b86f"
+  },
+  "selectedTreeElements": {
+    "bytes": 7157,
+    "sha256": "6bdafea2b7c25a314dd7bdaba53049273a6176c6b1cc0138b10e702312a4db59",
+    "gitBlob": "ef16d368f75f010cd16802407243434399c70de2"
+  },
+  "preservedActualSix": {
+    "handoff": "ec6783dac70919b3b1d055dc945dfb82c57e5b8b",
+    "sourceIndex": "0d764d9e8d3449f0ade3f066961580f1bac5a5b3",
+    "qualification": "eb5ff6dd12c0ad53f894062e08ff6f64f9033847",
+    "completeThreeInputsUnchanged": [
+      {
+        "name": "hosted_inputs.py",
+        "localOriginal": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/receiver-scoped-transport-prepared1/after/Tools/PinkhaHostedMiniApps/hosted_inputs.py",
+        "bytes": 51517,
+        "sha256": "c86e45c353e35ade0d6b028b24c416df64e7497a15ec327b2e07e7ae1789dc0d",
+        "gitBlob": "69c2ced09128b1dac2af5d34e787adcf529e71cc"
+      },
+      {
+        "name": "hosted_context.py",
+        "localOriginal": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/receiver-application-prepared1/after/Tools/PinkhaHostedMiniApps/hosted_context.py",
+        "bytes": 16632,
+        "sha256": "93068fb2e2fac5cc4556908c5e96e8210278c5c1113c85c814b791d74dfcaa98",
+        "gitBlob": "8ab7123ccfa98f54357dfbe012b9bc427d8ac2bc"
+      },
+      {
+        "name": "test_scoped_artifact_capability.py",
+        "localOriginal": "/workspace/scratch/ae335eba85e3/miniapps_otzaria/receiver-scoped-transport-prepared1/after/Tools/PinkhaHostedMiniApps/tests/test_scoped_artifact_capability.py",
+        "bytes": 8563,
+        "sha256": "dffad351228b162c25f5aab1f08f159b2aaac6ed70ca571e7ef419261922b78d",
+        "gitBlob": "5d39131c6c2e660d7afec205f9f8310a9cd67e98"
+      }
+    ],
+    "replayed": false,
+    "newSourceBranchesClaimedTestedByEarlierSix": false
+  },
+  "preservedEarlierSourceProofs": {
+    "completeReceiver": "3e55725207ce7db9d36d54a3f305960f97ad90c8",
+    "scopedTransport": "f52929756829c5dd104a28463b4282757e47d648",
+    "rootReceiverReview": "de80d0b7fe7cd4af6d5641af80ec479c0af34659",
+    "rootTransportReview": "e5c968a9dddf576d89aebca9de5011342938baeb"
+  },
+  "derivationRefusal": {
+    "path": "diagnostics/profile-derivation-first-refusal.txt",
+    "cause": "New source-only derivation incorrectly required the preserved three legacy source pins to be null; corrected only that derivation assertion to require original values unchanged.",
+    "candidateRuntimeOccurred": false,
+    "originalProfilesChangedByRefusal": false
+  }
+}

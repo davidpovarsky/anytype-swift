@@ -1,0 +1,182 @@
+{
+  "schema": "pinkha-root-apple-readiness-originals-review-v1",
+  "status": "ACCEPT_READ_ONLY_ORIGINALS_RELEASE_BLOCKED",
+  "reviewedAtUTC": "2026-11-30 12:55:37 UTC",
+  "parent": "9ef53cdef655003cdbf59888d911e64dc93c6992",
+  "parentTree": "143f164ce1e6e28882bfc58f4d93f57a3d443de5",
+  "sourceHandoff": "e6b10fa6627a84b884e8d4662253213f887c8239",
+  "sourceIndex": "d9fcd9ae74fdadbbba7a0cee7bc0bdfb8e390897",
+  "wholePrimaryPayloads": 64,
+  "wholePayloadBytes": 993393,
+  "uniqueBlobs": 58,
+  "independentSourceInverse": [
+    {
+      "path": "main/collect_apple_observations.py",
+      "ops": 3,
+      "occurrences": 4,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "path": "main/apple-get.root-window.json",
+      "ops": 2,
+      "occurrences": 2,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "path": "main/apple-get.authorized.json",
+      "ops": 4,
+      "occurrences": 5,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "path": "extensions/collect_apple_observations.py",
+      "ops": 2,
+      "occurrences": 3,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "path": "extensions/apple-get.root-window.json",
+      "ops": 2,
+      "occurrences": 2,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "path": "extensions/apple-get.authorized.json",
+      "ops": 4,
+      "occurrences": 5,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "path": "identities/collect_apple_observations.py",
+      "ops": 3,
+      "occurrences": 4,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "path": "identities/identities.root-window.json",
+      "ops": 2,
+      "occurrences": 2,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "path": "identities/identities.authorized.json",
+      "ops": 4,
+      "occurrences": 5,
+      "forward": true,
+      "reverse": true
+    }
+  ],
+  "sourceBinding": {
+    "commit": "9ef53cdef655003cdbf59888d911e64dc93c6992",
+    "tree": "143f164ce1e6e28882bfc58f4d93f57a3d443de5",
+    "allSixCurrentSigningExportBodiesExact": true,
+    "sourceReleaseMulticastRequired": true,
+    "defaultExportTeamStillPlaceholder": true
+  },
+  "actualOriginals": [
+    {
+      "role": "main",
+      "status": "PASS_READ_ONLY_APPLE_RESOURCE_OBSERVATION",
+      "startedAt": 1796039424.019316,
+      "finishedAt": 1796039428.294197,
+      "commandStatus": "PASS_COMMAND",
+      "exitCode": 0,
+      "pgid": 6517,
+      "closure": "ABSENT_ESRCH",
+      "presentAfter": false,
+      "cleanupErrors": [],
+      "signals": [],
+      "allKnownGroupsClosed": true,
+      "logBytes": 7761,
+      "logSHA256": "91661dc9d33a216936025ca3fa8fabfb4d5f257b7060076b084a96ce84797dda",
+      "appleMutations": 0,
+      "keychainMutations": 0,
+      "devicePairBootInstall": 0,
+      "releaseAcceptance": false
+    },
+    {
+      "role": "extensions",
+      "status": "PASS_READ_ONLY_APPLE_RESOURCE_OBSERVATION",
+      "startedAt": 1796039435.7203069,
+      "finishedAt": 1796039443.4247522,
+      "commandStatus": "PASS_COMMAND",
+      "exitCode": 0,
+      "pgid": 6792,
+      "closure": "ABSENT_ESRCH",
+      "presentAfter": false,
+      "cleanupErrors": [],
+      "signals": [],
+      "allKnownGroupsClosed": true,
+      "logBytes": 17896,
+      "logSHA256": "6756c2a8f661306ca88e2746b6180a1155a43a6ae86e9b363f21b08898313c54",
+      "appleMutations": 0,
+      "keychainMutations": 0,
+      "devicePairBootInstall": 0,
+      "releaseAcceptance": false
+    },
+    {
+      "role": "identities",
+      "status": "PASS_READ_ONLY_IDENTITY_INVENTORY",
+      "startedAt": 1796039451.111321,
+      "finishedAt": 1796039452.2228322,
+      "commandStatus": "PASS_COMMAND",
+      "exitCode": 0,
+      "pgid": 6918,
+      "closure": "ABSENT_ESRCH",
+      "presentAfter": false,
+      "cleanupErrors": [],
+      "signals": [],
+      "allKnownGroupsClosed": true,
+      "logBytes": 126,
+      "logSHA256": "2646395d4de25af2e5dbfc51f2b16a70fba925cc6fdef4fe8f4ba0c820d262c2",
+      "appleMutations": 0,
+      "keychainMutations": 0,
+      "devicePairBootInstall": 0,
+      "releaseAcceptance": false
+    }
+  ],
+  "findings": {
+    "team": "NA6HPWARQ2",
+    "appID": "6839398256",
+    "appName": "Pinkha Notes",
+    "candidateBundle": "io.anytype.app.NA6HPWARQ2",
+    "candidateMatchesExistingApp": true,
+    "ownerFinalChoice": "NOT_DETERMINED_BY_RESOURCE_API; no new owner choice in captured task observations",
+    "completeAppStoreConnectBuildCount": 0,
+    "mainProfile": "9RF3H8H69R",
+    "mainProfileState": "ACTIVE_IOS_APP_STORE",
+    "mainRequiredMulticastGranted": false,
+    "extensionProfiles": [
+      "229UX55GR2",
+      "38SUL7R597",
+      "NVG9HUHDN6"
+    ],
+    "extensionLiteralRequirementCoverage": true,
+    "distributionIdentity": "644940FCF25D1730DBD1BF7596AEBA7229E2B8FD",
+    "portalMulticastRequest": "XQ2TUWC284",
+    "portalRequestStatus": "UNKNOWN_SIGN_IN_REQUIRED_NOT_DENIED_OR_APPROVED",
+    "noCapabilitiesRemoved": true
+  },
+  "limitations": {
+    "noReleaseArchive": true,
+    "noIPA": true,
+    "noUpload": true,
+    "noTestFlight": true,
+    "sourceDefaultExportTeam": "MyTeam placeholder retained; not an accepted owner export configuration",
+    "lastPacketFreeBytes": {
+      "atUTC": "2026-11-30T11:52:07Z",
+      "bytes": 3244384256,
+      "futureAdmission": false
+    },
+    "physicalDevice": "This packet contains only the dated prior inventory; fresh12:50 inventory is a separate original packet and will supersede the observation without rewriting this original."
+  },
+  "retention": "All original read-only receipts, logs, closure records, source beforeimages, source controls and diagnostics retained exactly; no credential or capability URL published."
+}

@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/bin/zsh",
+    "-f",
+    "-c",
+    "unsetopt XTRACE VERBOSE\nsource /Users/m1/.config/apple-signing/env.sh >/dev/null 2>&1\napple_env_code=$?\nif (( apple_env_code != 0 )); then\n  print -u2 -- APPLE_EXISTING_ENV_LOAD_FAILED\n  exit \"$apple_env_code\"\nfi\nexec /usr/bin/security find-identity -v -p codesigning \"$APPLE_SIGNING_KEYCHAIN\"\n"
+  ],
+  "cleanupErrors": [],
+  "commandStatus": "PASS_COMMAND",
+  "cwd": "/Users/m1/builds/pinkha-apple-identities-readonly-20261130-2",
+  "exitCode": 0,
+  "finishedAt": 1796039452.218677,
+  "freeBytesBefore": 3322232832,
+  "logBytes": 126,
+  "logSHA256": "2646395d4de25af2e5dbfc51f2b16a70fba925cc6fdef4fe8f4ba0c820d262c2",
+  "minimumFreeBytes": 3322216448,
+  "pgid": 6918,
+  "pid": 6918,
+  "startedAt": 1796039451.112027,
+  "status": "EXIT_RECORDED_PENDING_GROUP_OBSERVATION",
+  "termination": [],
+  "timeoutSeconds": 30
+}

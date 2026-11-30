@@ -1,0 +1,178 @@
+{
+  "allKnownGroupsClosed": true,
+  "appleMutations": 0,
+  "commands": [
+    {
+      "label": "1-original-observation",
+      "mergedOutput": {
+        "bytes": 7761,
+        "path": "/Users/m1/builds/pinkha-apple-main-readonly-20261130-2/commands/1-original-observation/original.log",
+        "sha256": "91661dc9d33a216936025ca3fa8fabfb4d5f257b7060076b084a96ce84797dda"
+      },
+      "result": {
+        "argv": [
+          "/bin/zsh",
+          "-f",
+          "-c",
+          "unsetopt XTRACE VERBOSE\nsource /Users/m1/.config/apple-signing/env.sh >/dev/null 2>&1\napple_env_code=$?\nif (( apple_env_code != 0 )); then\n  print -u2 -- APPLE_EXISTING_ENV_LOAD_FAILED\n  exit \"$apple_env_code\"\nfi\nexec /opt/homebrew/bin/python3.12 -B /Users/m1/builds/pinkha-apple-release-readonly-controls-20261130-2/main/apple-readonly-controller79770.py\n"
+        ],
+        "cleanupErrors": [],
+        "commandStatus": "PASS_COMMAND",
+        "cwd": "/Users/m1/builds/pinkha-apple-main-readonly-20261130-2",
+        "exitCode": 0,
+        "finishedAt": 1796039428.291463,
+        "freeBytesBefore": 3738259456,
+        "logBytes": 7761,
+        "logSHA256": "91661dc9d33a216936025ca3fa8fabfb4d5f257b7060076b084a96ce84797dda",
+        "minimumFreeBytes": 3675820032,
+        "ownedGroupObservationStatus": "ABSENT_ESRCH",
+        "ownedGroupObservations": [
+          {
+            "at": 1796039428.292657,
+            "status": "ABSENT_ESRCH"
+          }
+        ],
+        "ownedGroupPresentAfterExit": false,
+        "pgid": 6517,
+        "pid": 6517,
+        "processExitReceipt": {
+          "bytes": 942,
+          "path": "/Users/m1/builds/pinkha-apple-main-readonly-20261130-2/commands/1-original-observation/process-exit.json",
+          "sha256": "501e466f880a8ee622fea433ae879a4b0f5a1096a4607cd1cf1e113c8c5c3195"
+        },
+        "startedAt": 1796039424.020857,
+        "status": "PASS_COMMAND",
+        "termination": [],
+        "timeoutSeconds": 300
+      }
+    }
+  ],
+  "controller": {
+    "bytes": 18817,
+    "path": "/Users/m1/builds/pinkha-apple-release-readonly-controls-20261130-2/main/collect_apple_observations.py",
+    "sha256": "94cb57811504b68345ac0e7893c255d98724972bb0ca60615f5c9b145f8fa421"
+  },
+  "devicePairBootInstall": 0,
+  "finishedAt": 1796039428.294197,
+  "firstFailure": null,
+  "fullProcessCensus": 0,
+  "helperMainImported": false,
+  "keychainMutations": 0,
+  "latchedAbsentGroups": [
+    6517
+  ],
+  "originalInputs": {
+    "environmentContentsReadByCaller": false,
+    "environmentHelperPath": "/Users/m1/.config/apple-signing/env.sh",
+    "helper": {
+      "bytes": 18219,
+      "path": "/Users/m1/builds/_preflight/miniapps-owner-signing-20261125T222254Z/verified-source/audit_release_resources.py",
+      "sha256": "7e32c559616e9525ab630ce2fde5924037323a679ec3e2c893f0274b3e2480da"
+    },
+    "map": {
+      "bytes": 4676,
+      "path": "/Users/m1/builds/_preflight/miniapps-owner-signing-20261125T222254Z/verified-release-signing-map.json",
+      "sha256": "e3bb406527d152e18b5870fa7f412561eb0f5e716d537ed6af9cce4328a7e3f9"
+    },
+    "wrapper": {
+      "bytes": 13863,
+      "path": "/Users/m1/builds/pinkha-apple-release-readonly-controls-20261130-2/main/apple-readonly-controller79770.py",
+      "sha256": "79770ca8f986ac8be3961f36c8a2c2612fd7811cf28c727e7c6713db562d053b"
+    }
+  },
+  "originalPinnedLifecycleImported": true,
+  "outputRoot": "/Users/m1/builds/pinkha-apple-main-readonly-20261130-2",
+  "ownedGroups": [
+    6517
+  ],
+  "ownerFinalBundleChoice": false,
+  "plan": {
+    "bytes": 892,
+    "path": "/Users/m1/builds/pinkha-apple-release-readonly-controls-20261130-2/main/apple-get.authorized.json",
+    "sha256": "15aad39d2e884c193b45f3f14bb2aea434d204aaf4d7e22e328cfc15810f7890"
+  },
+  "readyForBuild": false,
+  "readyForStaging": false,
+  "releaseAcceptance": false,
+  "resourceObservation": {
+    "allCurrentActiveMainProfilesWithinDecodeBound": true,
+    "allOriginalGETsSucceeded": true,
+    "app": {
+      "attributes": {
+        "bundleId": "io.anytype.app.NA6HPWARQ2",
+        "name": "Pinkha Notes",
+        "primaryLocale": "en-US",
+        "sku": "pinkha-ios"
+      },
+      "id": "6839398256",
+      "type": "apps"
+    },
+    "bundle": {
+      "attributes": {
+        "identifier": "io.anytype.app.NA6HPWARQ2",
+        "name": "Anytype",
+        "platform": "UNIVERSAL",
+        "seedId": "NA6HPWARQ2"
+      },
+      "id": "KTRM7V4TCD",
+      "type": "bundleIds"
+    },
+    "candidateMatchesApp": true,
+    "candidateRecordIdentityMatches": true,
+    "collectionCompleteness": {
+      "builds": true,
+      "capabilities": true,
+      "profileList": true
+    },
+    "errors": [],
+    "originalStatus": "READ_ONLY_RESOURCE_OBSERVATION_COMPLETE_NOT_RELEASE_ACCEPTANCE",
+    "ownerFinalBundleChoice": "NOT_DETERMINED_BY_RESOURCE_API",
+    "portalMulticastRequest": {
+      "currentStatus": "UNKNOWN",
+      "id": "XQ2TUWC284",
+      "portalObserved": false
+    },
+    "profiles": [
+      {
+        "attributes": {
+          "expirationDate": "2027-09-07T07:25:00.000+00:00",
+          "name": "iTorah Integration App Store Pinkha Main 20261126 4ce34f33",
+          "profileState": "ACTIVE",
+          "profileType": "IOS_APP_STORE",
+          "uuid": "0a466cdf-7a7e-4153-a179-f4ee2f61385d"
+        },
+        "candidateApplicationIdentifierMatches": true,
+        "id": "9RF3H8H69R",
+        "isDistribution": true,
+        "requiredMulticastGranted": false
+      }
+    ],
+    "requestsObserved": 6
+  },
+  "resourcesAfter": {
+    "admissionAllowanceBytes": 75497472,
+    "aggregateGrowthContinuousEnforcementClaimed": false,
+    "boundaryLogBytes": 67108864,
+    "capacityGuardDuringCommand": "unchanged original73bb 2 GiB",
+    "freeBytes": 3548176384,
+    "liveFloorBytes": 2147483648
+  },
+  "resourcesBefore": {
+    "admissionAllowanceBytes": 75497472,
+    "aggregateGrowthContinuousEnforcementClaimed": false,
+    "boundaryLogBytes": 67108864,
+    "capacityGuardDuringCommand": "unchanged original73bb 2 GiB",
+    "freeBytes": 3738279936,
+    "liveFloorBytes": 2147483648
+  },
+  "role": "apple-get",
+  "rootWindow": {
+    "bytes": 738,
+    "path": "/Users/m1/builds/pinkha-apple-release-readonly-controls-20261130-2/main/apple-get.root-window.json",
+    "sha256": "da5e9eb64aff6f2060dc0e19a43c132f320aeb711c086c1480eb3a2024a4271c"
+  },
+  "schema": "pinkha-apple-owned-observation-v1",
+  "secondaryErrors": [],
+  "startedAt": 1796039424.019316,
+  "status": "PASS_READ_ONLY_APPLE_RESOURCE_OBSERVATION"
+}

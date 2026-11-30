@@ -1,0 +1,105 @@
+{
+  "allKnownGroupsClosed": true,
+  "appleMutations": 0,
+  "commands": [
+    {
+      "label": "1-original-observation",
+      "mergedOutput": {
+        "bytes": 126,
+        "path": "/Users/m1/builds/pinkha-apple-identities-readonly-20261130-2/commands/1-original-observation/original.log",
+        "sha256": "2646395d4de25af2e5dbfc51f2b16a70fba925cc6fdef4fe8f4ba0c820d262c2"
+      },
+      "result": {
+        "argv": [
+          "/bin/zsh",
+          "-f",
+          "-c",
+          "unsetopt XTRACE VERBOSE\nsource /Users/m1/.config/apple-signing/env.sh >/dev/null 2>&1\napple_env_code=$?\nif (( apple_env_code != 0 )); then\n  print -u2 -- APPLE_EXISTING_ENV_LOAD_FAILED\n  exit \"$apple_env_code\"\nfi\nexec /usr/bin/security find-identity -v -p codesigning \"$APPLE_SIGNING_KEYCHAIN\"\n"
+        ],
+        "cleanupErrors": [],
+        "commandStatus": "PASS_COMMAND",
+        "cwd": "/Users/m1/builds/pinkha-apple-identities-readonly-20261130-2",
+        "exitCode": 0,
+        "finishedAt": 1796039452.218677,
+        "freeBytesBefore": 3322232832,
+        "logBytes": 126,
+        "logSHA256": "2646395d4de25af2e5dbfc51f2b16a70fba925cc6fdef4fe8f4ba0c820d262c2",
+        "minimumFreeBytes": 3322216448,
+        "ownedGroupObservationStatus": "ABSENT_ESRCH",
+        "ownedGroupObservations": [
+          {
+            "at": 1796039452.220223,
+            "status": "ABSENT_ESRCH"
+          }
+        ],
+        "ownedGroupPresentAfterExit": false,
+        "pgid": 6918,
+        "pid": 6918,
+        "processExitReceipt": {
+          "bytes": 886,
+          "path": "/Users/m1/builds/pinkha-apple-identities-readonly-20261130-2/commands/1-original-observation/process-exit.json",
+          "sha256": "3e2d71fa6a3e3ba977b3db32a6ea0ec30ef760692b29f7594f06e7e1de96bdb5"
+        },
+        "startedAt": 1796039451.112027,
+        "status": "PASS_COMMAND",
+        "termination": [],
+        "timeoutSeconds": 30
+      }
+    }
+  ],
+  "controller": {
+    "bytes": 19173,
+    "path": "/Users/m1/builds/pinkha-apple-release-readonly-controls-20261130-2/identities/collect_apple_observations.py",
+    "sha256": "c989803a3e1c8e6d23f4347e8f9553b9592d97306f1c687f76167eac1761ea53"
+  },
+  "devicePairBootInstall": 0,
+  "finishedAt": 1796039452.2228322,
+  "firstFailure": null,
+  "fullProcessCensus": 0,
+  "helperMainImported": false,
+  "identityCommandScope": "configured existing signing keychain identity list only; no unlock, signing or mutation",
+  "keychainMutations": 0,
+  "latchedAbsentGroups": [
+    6918
+  ],
+  "originalPinnedLifecycleImported": true,
+  "outputRoot": "/Users/m1/builds/pinkha-apple-identities-readonly-20261130-2",
+  "ownedGroups": [
+    6918
+  ],
+  "ownerFinalBundleChoice": false,
+  "plan": {
+    "bytes": 910,
+    "path": "/Users/m1/builds/pinkha-apple-release-readonly-controls-20261130-2/identities/identities.authorized.json",
+    "sha256": "e1013626c5bd5759b503308fcf4b1c1cd7b25999a77236f20d575ad5905be488"
+  },
+  "readyForBuild": false,
+  "readyForStaging": false,
+  "releaseAcceptance": false,
+  "resourcesAfter": {
+    "admissionAllowanceBytes": 8388608,
+    "aggregateGrowthContinuousEnforcementClaimed": false,
+    "boundaryLogBytes": 4194304,
+    "capacityGuardDuringCommand": "unchanged original73bb 2 GiB",
+    "freeBytes": 3313414144,
+    "liveFloorBytes": 2147483648
+  },
+  "resourcesBefore": {
+    "admissionAllowanceBytes": 8388608,
+    "aggregateGrowthContinuousEnforcementClaimed": false,
+    "boundaryLogBytes": 4194304,
+    "capacityGuardDuringCommand": "unchanged original73bb 2 GiB",
+    "freeBytes": 3322257408,
+    "liveFloorBytes": 2147483648
+  },
+  "role": "identities",
+  "rootWindow": {
+    "bytes": 742,
+    "path": "/Users/m1/builds/pinkha-apple-release-readonly-controls-20261130-2/identities/identities.root-window.json",
+    "sha256": "d8509c7842a03721d2161632c0c6507110a86fc37fc4f1fa2f30af0e5ac96835"
+  },
+  "schema": "pinkha-apple-owned-observation-v1",
+  "secondaryErrors": [],
+  "startedAt": 1796039451.111321,
+  "status": "PASS_READ_ONLY_IDENTITY_INVENTORY"
+}

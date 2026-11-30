@@ -1,0 +1,629 @@
+{
+  "allKnownGroupsClosed": true,
+  "appleMutations": 0,
+  "commands": [
+    {
+      "label": "1-original-observation",
+      "mergedOutput": {
+        "bytes": 17896,
+        "path": "/Users/m1/builds/pinkha-apple-extensions-readonly-20261130-2/commands/1-original-observation/original.log",
+        "sha256": "6756c2a8f661306ca88e2746b6180a1155a43a6ae86e9b363f21b08898313c54"
+      },
+      "result": {
+        "argv": [
+          "/bin/zsh",
+          "-f",
+          "-c",
+          "unsetopt XTRACE VERBOSE\nsource /Users/m1/.config/apple-signing/env.sh >/dev/null 2>&1\napple_env_code=$?\nif (( apple_env_code != 0 )); then\n  print -u2 -- APPLE_EXISTING_ENV_LOAD_FAILED\n  exit \"$apple_env_code\"\nfi\nexec /opt/homebrew/bin/python3.12 -B /Users/m1/builds/pinkha-apple-release-readonly-controls-20261130-2/extensions/apple-mapped-extension-profiles.py\n"
+        ],
+        "cleanupErrors": [],
+        "commandStatus": "PASS_COMMAND",
+        "cwd": "/Users/m1/builds/pinkha-apple-extensions-readonly-20261130-2",
+        "exitCode": 0,
+        "finishedAt": 1796039443.420608,
+        "freeBytesBefore": 3440197632,
+        "logBytes": 17896,
+        "logSHA256": "6756c2a8f661306ca88e2746b6180a1155a43a6ae86e9b363f21b08898313c54",
+        "minimumFreeBytes": 3374223360,
+        "ownedGroupObservationStatus": "ABSENT_ESRCH",
+        "ownedGroupObservations": [
+          {
+            "at": 1796039443.422147,
+            "status": "ABSENT_ESRCH"
+          }
+        ],
+        "ownedGroupPresentAfterExit": false,
+        "pgid": 6792,
+        "pid": 6792,
+        "processExitReceipt": {
+          "bytes": 957,
+          "path": "/Users/m1/builds/pinkha-apple-extensions-readonly-20261130-2/commands/1-original-observation/process-exit.json",
+          "sha256": "19b6ce6f43ac9f18ee07a072bb5e2cfd3a129c013182e9a94b4bac369336331b"
+        },
+        "startedAt": 1796039435.7220979,
+        "status": "PASS_COMMAND",
+        "termination": [],
+        "timeoutSeconds": 300
+      }
+    }
+  ],
+  "controller": {
+    "bytes": 23180,
+    "path": "/Users/m1/builds/pinkha-apple-release-readonly-controls-20261130-2/extensions/collect_apple_observations.py",
+    "sha256": "2c546c225bbde9e06443b4bdb3447c244525f1f4a543fad181e2dd8aeb812fcf"
+  },
+  "devicePairBootInstall": 0,
+  "finishedAt": 1796039443.4247522,
+  "firstFailure": null,
+  "fullProcessCensus": 0,
+  "helperMainImported": false,
+  "keychainMutations": 0,
+  "latchedAbsentGroups": [
+    6792
+  ],
+  "originalInputs": {
+    "environmentContentsReadByCaller": false,
+    "environmentHelperPath": "/Users/m1/.config/apple-signing/env.sh",
+    "helper": {
+      "bytes": 18219,
+      "path": "/Users/m1/builds/_preflight/miniapps-owner-signing-20261125T222254Z/verified-source/audit_release_resources.py",
+      "sha256": "7e32c559616e9525ab630ce2fde5924037323a679ec3e2c893f0274b3e2480da"
+    },
+    "map": {
+      "bytes": 4676,
+      "path": "/Users/m1/builds/_preflight/miniapps-owner-signing-20261125T222254Z/verified-release-signing-map.json",
+      "sha256": "e3bb406527d152e18b5870fa7f412561eb0f5e716d537ed6af9cce4328a7e3f9"
+    },
+    "wrapper": {
+      "bytes": 19675,
+      "path": "/Users/m1/builds/pinkha-apple-release-readonly-controls-20261130-2/extensions/apple-mapped-extension-profiles.py",
+      "sha256": "94510198fbddaf89477540396ae9e7145ff041966d68bbed485c3655616060cd"
+    }
+  },
+  "originalPinnedLifecycleImported": true,
+  "outputRoot": "/Users/m1/builds/pinkha-apple-extensions-readonly-20261130-2",
+  "ownedGroups": [
+    6792
+  ],
+  "ownerFinalBundleChoice": false,
+  "plan": {
+    "bytes": 910,
+    "path": "/Users/m1/builds/pinkha-apple-release-readonly-controls-20261130-2/extensions/apple-get.authorized.json",
+    "sha256": "c462e3ce20e4bb27a8c745f3de61f13c3e8e8493c941a0dd9f250c5a2627ec32"
+  },
+  "readyForBuild": false,
+  "readyForStaging": false,
+  "releaseAcceptance": false,
+  "resourceObservation": {
+    "allOriginalGETsSucceeded": true,
+    "allThreeCurrentLiteralRequirementsCovered": true,
+    "currentSourceCommit": "110974b4ac1a29b9a3076af7f71df2220520c4b5",
+    "effectiveArchiveEntitlementsObserved": false,
+    "errors": [],
+    "localInstalledProfilesQualified": false,
+    "maximumCMSDecodes": 3,
+    "maximumGETCalls": 12,
+    "originalStatus": "READ_ONLY_RESOURCE_OBSERVATION_COMPLETE_NOT_RELEASE_ACCEPTANCE",
+    "ownerFinalBundleChoice": "NOT_DETERMINED_BY_RESOURCE_API",
+    "portalMulticastRequest": {
+      "currentStatus": "UNKNOWN",
+      "id": "XQ2TUWC284",
+      "portalObserved": false
+    },
+    "profiles": [
+      {
+        "attributes": {
+          "expirationDate": "2027-09-07T07:25:00.000+00:00",
+          "name": "iTorah Integration App Store Pinkha Share 20261126 4ce34f33",
+          "profileState": "ACTIVE",
+          "profileType": "IOS_APP_STORE",
+          "uuid": "87260b2c-e4a1-4282-b22f-05a21bed7b07"
+        },
+        "bundleIdentifier": "io.anytype.app.NA6HPWARQ2.AnytypeShareExtension",
+        "certificateSHA1": [
+          "644940FCF25D1730DBD1BF7596AEBA7229E2B8FD"
+        ],
+        "certificateSHA256": [
+          "5aefaf80b344410af7da85678fcb19de9a4be6885a846644df974b1ee38eba4b"
+        ],
+        "cmsBytes": 12573,
+        "cmsDecodeExit": 0,
+        "cmsSHA256": "61e5be554263a7440d1bf7e4d2ed11b3eb8ba4858c312f103ad6662eef976e22",
+        "decoded": {
+          "Entitlements": {
+            "application-identifier": "NA6HPWARQ2.io.anytype.app.NA6HPWARQ2.AnytypeShareExtension",
+            "beta-reports-active": true,
+            "com.apple.developer.team-identifier": "NA6HPWARQ2",
+            "com.apple.security.application-groups": [
+              "group.io.anytype.app.NA6HPWARQ2"
+            ],
+            "get-task-allow": false,
+            "keychain-access-groups": [
+              "NA6HPWARQ2.*",
+              "com.apple.token"
+            ]
+          },
+          "ExpirationDate": "2027-09-07 07:25:00",
+          "Name": "iTorah Integration App Store Pinkha Share 20261126 4ce34f33",
+          "TeamIdentifier": [
+            "NA6HPWARQ2"
+          ],
+          "UUID": "87260b2c-e4a1-4282-b22f-05a21bed7b07"
+        },
+        "grantedAppGroups": [
+          "group.io.anytype.app.NA6HPWARQ2"
+        ],
+        "id": "229UX55GR2",
+        "isDistribution": true,
+        "mapCertificateMatches": true,
+        "mappedApplicationIdentifierMatches": true,
+        "mappedNameMatches": true,
+        "mappedTeamMatches": true,
+        "mappedUUIDMatches": true,
+        "notExpiredAtObservation": true,
+        "profileMatchesCurrentLiteralRequirements": true,
+        "requestedEntitlementChecks": {
+          "com.apple.security.application-groups": true
+        },
+        "requiredAppGroups": [
+          "group.io.anytype.app.NA6HPWARQ2"
+        ],
+        "requiredEntitlementsCovered": true,
+        "target": "AnytypeShareExtension",
+        "type": "profiles"
+      },
+      {
+        "attributes": {
+          "expirationDate": "2027-09-07T07:25:00.000+00:00",
+          "name": "iTorah Integration App Store Pinkha Notification 20261126 4ce34f33",
+          "profileState": "ACTIVE",
+          "profileType": "IOS_APP_STORE",
+          "uuid": "e4eed30f-dd96-4cdd-be87-c7a0f5444403"
+        },
+        "bundleIdentifier": "io.anytype.app.NA6HPWARQ2.AnytypeNotificationExtension",
+        "certificateSHA1": [
+          "644940FCF25D1730DBD1BF7596AEBA7229E2B8FD"
+        ],
+        "certificateSHA256": [
+          "5aefaf80b344410af7da85678fcb19de9a4be6885a846644df974b1ee38eba4b"
+        ],
+        "cmsBytes": 12637,
+        "cmsDecodeExit": 0,
+        "cmsSHA256": "ffdf2d7165059e8c4e1110bb1eb87a913174dcd9c7d29e9fb77d1178c13a0c9f",
+        "decoded": {
+          "Entitlements": {
+            "application-identifier": "NA6HPWARQ2.io.anytype.app.NA6HPWARQ2.AnytypeNotificationExtension",
+            "beta-reports-active": true,
+            "com.apple.developer.team-identifier": "NA6HPWARQ2",
+            "com.apple.security.application-groups": [
+              "group.io.anytype.app.NA6HPWARQ2"
+            ],
+            "get-task-allow": false,
+            "keychain-access-groups": [
+              "NA6HPWARQ2.*",
+              "com.apple.token"
+            ]
+          },
+          "ExpirationDate": "2027-09-07 07:25:00",
+          "Name": "iTorah Integration App Store Pinkha Notification 20261126 4ce34f33",
+          "TeamIdentifier": [
+            "NA6HPWARQ2"
+          ],
+          "UUID": "e4eed30f-dd96-4cdd-be87-c7a0f5444403"
+        },
+        "grantedAppGroups": [
+          "group.io.anytype.app.NA6HPWARQ2"
+        ],
+        "id": "38SUL7R597",
+        "isDistribution": true,
+        "mapCertificateMatches": true,
+        "mappedApplicationIdentifierMatches": true,
+        "mappedNameMatches": true,
+        "mappedTeamMatches": true,
+        "mappedUUIDMatches": true,
+        "notExpiredAtObservation": true,
+        "profileMatchesCurrentLiteralRequirements": true,
+        "requestedEntitlementChecks": {
+          "com.apple.security.application-groups": true
+        },
+        "requiredAppGroups": [
+          "group.io.anytype.app.NA6HPWARQ2"
+        ],
+        "requiredEntitlementsCovered": true,
+        "target": "AnytypeNotificationServiceExtension",
+        "type": "profiles"
+      },
+      {
+        "attributes": {
+          "expirationDate": "2027-09-07T07:25:00.000+00:00",
+          "name": "MiniApps owner readback anytype_widget 45297066926",
+          "profileState": "ACTIVE",
+          "profileType": "IOS_APP_STORE",
+          "uuid": "96311b3b-ceb3-461d-9f28-b343ca780c75"
+        },
+        "bundleIdentifier": "io.anytype.app.NA6HPWARQ2.homewidget",
+        "certificateSHA1": [
+          "644940FCF25D1730DBD1BF7596AEBA7229E2B8FD"
+        ],
+        "certificateSHA256": [
+          "5aefaf80b344410af7da85678fcb19de9a4be6885a846644df974b1ee38eba4b"
+        ],
+        "cmsBytes": 12405,
+        "cmsDecodeExit": 0,
+        "cmsSHA256": "57feb03c52900e7d312b748d1798456e3929308a6bac8aac608e4822b92a5694",
+        "decoded": {
+          "Entitlements": {
+            "application-identifier": "NA6HPWARQ2.io.anytype.app.NA6HPWARQ2.homewidget",
+            "beta-reports-active": true,
+            "com.apple.developer.team-identifier": "NA6HPWARQ2",
+            "com.apple.security.application-groups": [],
+            "get-task-allow": false,
+            "keychain-access-groups": [
+              "NA6HPWARQ2.*",
+              "com.apple.token"
+            ]
+          },
+          "ExpirationDate": "2027-09-07 07:25:00",
+          "Name": "MiniApps owner readback anytype_widget 45297066926",
+          "TeamIdentifier": [
+            "NA6HPWARQ2"
+          ],
+          "UUID": "96311b3b-ceb3-461d-9f28-b343ca780c75"
+        },
+        "grantedAppGroups": [],
+        "id": "NVG9HUHDN6",
+        "isDistribution": true,
+        "mapCertificateMatches": true,
+        "mappedApplicationIdentifierMatches": true,
+        "mappedNameMatches": true,
+        "mappedTeamMatches": true,
+        "mappedUUIDMatches": true,
+        "notExpiredAtObservation": true,
+        "profileMatchesCurrentLiteralRequirements": true,
+        "requestedEntitlementChecks": {},
+        "requiredAppGroups": [],
+        "requiredEntitlementsCovered": true,
+        "target": "AnytypeWidgetExtension",
+        "type": "profiles"
+      }
+    ],
+    "releaseAcceptance": false,
+    "requestsObserved": 12,
+    "sourceBindingSHA256": "3dbf17491cd26e4401bb03701c4eba694c73b0a1d072d11d24487f962c27943d",
+    "targets": [
+      {
+        "bundle": {
+          "attributes": {
+            "identifier": "io.anytype.app.NA6HPWARQ2.AnytypeShareExtension",
+            "name": "Anytype AnytypeShareExtension",
+            "platform": "UNIVERSAL",
+            "seedId": "NA6HPWARQ2"
+          },
+          "id": "SQCVS5F3BA",
+          "type": "bundleIds"
+        },
+        "bundleIdentifier": "io.anytype.app.NA6HPWARQ2.AnytypeShareExtension",
+        "bundleIdentityMatches": true,
+        "bundleRecordID": "SQCVS5F3BA",
+        "capabilities": {
+          "complete": true,
+          "items": [
+            {
+              "attributes": {
+                "capabilityType": "IN_APP_PURCHASE",
+                "settings": null
+              },
+              "id": "SQCVS5F3BA_IN_APP_PURCHASE",
+              "type": "bundleIdCapabilities"
+            },
+            {
+              "attributes": {
+                "capabilityType": "APP_GROUPS",
+                "settings": null
+              },
+              "id": "SQCVS5F3BA_APP_GROUPS",
+              "type": "bundleIdCapabilities"
+            }
+          ],
+          "pagingTotal": 2
+        },
+        "mappedProfileName": "iTorah Integration App Store Pinkha Share 20261126 4ce34f33",
+        "mappedProfileUUID": "87260B2C-E4A1-4282-B22F-05A21BED7B07",
+        "mappedUUIDMatches": 1,
+        "profileList": {
+          "complete": true,
+          "items": [
+            {
+              "attributes": {
+                "expirationDate": "2027-09-07T07:25:00.000+00:00",
+                "name": "MiniApps owner readback anytype_share 45295665951",
+                "profileState": "INVALID",
+                "profileType": "IOS_APP_STORE",
+                "uuid": "da80063b-288a-47c0-8b47-d447ce44b38a"
+              },
+              "id": "RFK7WRV3RQ",
+              "type": "profiles"
+            },
+            {
+              "attributes": {
+                "expirationDate": "2027-09-07T07:25:00.000+00:00",
+                "name": "MiniApps owner readback anytype_share 45297066926",
+                "profileState": "INVALID",
+                "profileType": "IOS_APP_STORE",
+                "uuid": "9dd6fd1b-fdd5-4ee4-8b11-4f432cf695e1"
+              },
+              "id": "X6AUXGPMRF",
+              "type": "profiles"
+            },
+            {
+              "attributes": {
+                "expirationDate": "2027-09-07T07:25:00.000+00:00",
+                "name": "MiniApps owner readback anytype_share 45303145908",
+                "profileState": "INVALID",
+                "profileType": "IOS_APP_STORE",
+                "uuid": "6c9a47ee-ea18-492d-8a13-a1570683e662"
+              },
+              "id": "VX63Z2GFAD",
+              "type": "profiles"
+            },
+            {
+              "attributes": {
+                "expirationDate": "2027-09-07T07:25:00.000+00:00",
+                "name": "iTorah Integration App Store Pinkha Share 20261126 4ce34f33",
+                "profileState": "ACTIVE",
+                "profileType": "IOS_APP_STORE",
+                "uuid": "87260b2c-e4a1-4282-b22f-05a21bed7b07"
+              },
+              "id": "229UX55GR2",
+              "type": "profiles"
+            },
+            {
+              "attributes": {
+                "expirationDate": "2027-09-07T07:25:00.000+00:00",
+                "name": "MiniApps owner anytype_share 45283174782",
+                "profileState": "INVALID",
+                "profileType": "IOS_APP_STORE",
+                "uuid": "29df1233-3f30-4245-a540-9806afd24d3c"
+              },
+              "id": "DS6938ZGBU",
+              "type": "profiles"
+            }
+          ],
+          "pagingTotal": 5
+        },
+        "profileObservation": "EXACT_MAPPED_PROFILE_CMS_DECODED",
+        "requestedEntitlementsQualified": true,
+        "requiredEntitlements": {
+          "com.apple.security.application-groups": [
+            "group.io.anytype.app.NA6HPWARQ2"
+          ]
+        },
+        "role": "share",
+        "selectedProfileID": "229UX55GR2",
+        "target": "AnytypeShareExtension"
+      },
+      {
+        "bundle": {
+          "attributes": {
+            "identifier": "io.anytype.app.NA6HPWARQ2.AnytypeNotificationExtension",
+            "name": "Anytype AnytypeNotificationServiceExtension",
+            "platform": "UNIVERSAL",
+            "seedId": "NA6HPWARQ2"
+          },
+          "id": "F234VTD7KH",
+          "type": "bundleIds"
+        },
+        "bundleIdentifier": "io.anytype.app.NA6HPWARQ2.AnytypeNotificationExtension",
+        "bundleIdentityMatches": true,
+        "bundleRecordID": "F234VTD7KH",
+        "capabilities": {
+          "complete": true,
+          "items": [
+            {
+              "attributes": {
+                "capabilityType": "IN_APP_PURCHASE",
+                "settings": null
+              },
+              "id": "F234VTD7KH_IN_APP_PURCHASE",
+              "type": "bundleIdCapabilities"
+            },
+            {
+              "attributes": {
+                "capabilityType": "APP_GROUPS",
+                "settings": null
+              },
+              "id": "F234VTD7KH_APP_GROUPS",
+              "type": "bundleIdCapabilities"
+            }
+          ],
+          "pagingTotal": 2
+        },
+        "mappedProfileName": "iTorah Integration App Store Pinkha Notification 20261126 4ce34f33",
+        "mappedProfileUUID": "E4EED30F-DD96-4CDD-BE87-C7A0F5444403",
+        "mappedUUIDMatches": 1,
+        "profileList": {
+          "complete": true,
+          "items": [
+            {
+              "attributes": {
+                "expirationDate": "2027-09-07T07:25:00.000+00:00",
+                "name": "MiniApps owner readback anytype_notification 45303145908",
+                "profileState": "INVALID",
+                "profileType": "IOS_APP_STORE",
+                "uuid": "e32428e4-585e-4c44-bf53-39648b3fd3ac"
+              },
+              "id": "8Q62S7C8BW",
+              "type": "profiles"
+            },
+            {
+              "attributes": {
+                "expirationDate": "2027-09-07T07:25:00.000+00:00",
+                "name": "MiniApps owner anytype_notification 45283174782",
+                "profileState": "INVALID",
+                "profileType": "IOS_APP_STORE",
+                "uuid": "381d3603-3b6e-4109-8132-dd28223be19c"
+              },
+              "id": "QRHZ937FNP",
+              "type": "profiles"
+            },
+            {
+              "attributes": {
+                "expirationDate": "2027-09-07T07:25:00.000+00:00",
+                "name": "MiniApps owner readback anytype_notification 45295665951",
+                "profileState": "INVALID",
+                "profileType": "IOS_APP_STORE",
+                "uuid": "6df45c08-9e6b-4fb3-a96a-b2d8c21132da"
+              },
+              "id": "H85SGAR3F6",
+              "type": "profiles"
+            },
+            {
+              "attributes": {
+                "expirationDate": "2027-09-07T07:25:00.000+00:00",
+                "name": "MiniApps owner readback anytype_notification 45297066926",
+                "profileState": "INVALID",
+                "profileType": "IOS_APP_STORE",
+                "uuid": "31248f29-2add-4b42-8b7d-d3137b4079b5"
+              },
+              "id": "7GN4XJ98G8",
+              "type": "profiles"
+            },
+            {
+              "attributes": {
+                "expirationDate": "2027-09-07T07:25:00.000+00:00",
+                "name": "iTorah Integration App Store Pinkha Notification 20261126 4ce34f33",
+                "profileState": "ACTIVE",
+                "profileType": "IOS_APP_STORE",
+                "uuid": "e4eed30f-dd96-4cdd-be87-c7a0f5444403"
+              },
+              "id": "38SUL7R597",
+              "type": "profiles"
+            }
+          ],
+          "pagingTotal": 5
+        },
+        "profileObservation": "EXACT_MAPPED_PROFILE_CMS_DECODED",
+        "requestedEntitlementsQualified": true,
+        "requiredEntitlements": {
+          "com.apple.security.application-groups": [
+            "group.io.anytype.app.NA6HPWARQ2"
+          ]
+        },
+        "role": "notification",
+        "selectedProfileID": "38SUL7R597",
+        "target": "AnytypeNotificationServiceExtension"
+      },
+      {
+        "bundle": {
+          "attributes": {
+            "identifier": "io.anytype.app.NA6HPWARQ2.homewidget",
+            "name": "Anytype AnytypeWidget",
+            "platform": "UNIVERSAL",
+            "seedId": "NA6HPWARQ2"
+          },
+          "id": "4Y4ZRZD6LF",
+          "type": "bundleIds"
+        },
+        "bundleIdentifier": "io.anytype.app.NA6HPWARQ2.homewidget",
+        "bundleIdentityMatches": true,
+        "bundleRecordID": "4Y4ZRZD6LF",
+        "capabilities": {
+          "complete": true,
+          "items": [
+            {
+              "attributes": {
+                "capabilityType": "IN_APP_PURCHASE",
+                "settings": null
+              },
+              "id": "4Y4ZRZD6LF_IN_APP_PURCHASE",
+              "type": "bundleIdCapabilities"
+            },
+            {
+              "attributes": {
+                "capabilityType": "APP_GROUPS",
+                "settings": null
+              },
+              "id": "4Y4ZRZD6LF_APP_GROUPS",
+              "type": "bundleIdCapabilities"
+            }
+          ],
+          "pagingTotal": 2
+        },
+        "mappedProfileName": "MiniApps owner readback anytype_widget 45297066926",
+        "mappedProfileUUID": "96311b3b-ceb3-461d-9f28-b343ca780c75",
+        "mappedUUIDMatches": 1,
+        "profileList": {
+          "complete": true,
+          "items": [
+            {
+              "attributes": {
+                "expirationDate": "2027-09-07T07:25:00.000+00:00",
+                "name": "MiniApps owner readback anytype_widget 45295665951",
+                "profileState": "ACTIVE",
+                "profileType": "IOS_APP_STORE",
+                "uuid": "db8b8459-7ea4-45e6-a089-e367660735c3"
+              },
+              "id": "538N8YPQN8",
+              "type": "profiles"
+            },
+            {
+              "attributes": {
+                "expirationDate": "2027-09-07T07:25:00.000+00:00",
+                "name": "MiniApps owner anytype_widget 45283174782",
+                "profileState": "ACTIVE",
+                "profileType": "IOS_APP_STORE",
+                "uuid": "31a5780d-3797-40db-9961-037ece2390e4"
+              },
+              "id": "QVQG6FXQ49",
+              "type": "profiles"
+            },
+            {
+              "attributes": {
+                "expirationDate": "2027-09-07T07:25:00.000+00:00",
+                "name": "MiniApps owner readback anytype_widget 45297066926",
+                "profileState": "ACTIVE",
+                "profileType": "IOS_APP_STORE",
+                "uuid": "96311b3b-ceb3-461d-9f28-b343ca780c75"
+              },
+              "id": "NVG9HUHDN6",
+              "type": "profiles"
+            }
+          ],
+          "pagingTotal": 3
+        },
+        "profileObservation": "EXACT_MAPPED_PROFILE_CMS_DECODED",
+        "requestedEntitlementsQualified": true,
+        "requiredEntitlements": {},
+        "role": "widget",
+        "selectedProfileID": "NVG9HUHDN6",
+        "target": "AnytypeWidgetExtension"
+      }
+    ]
+  },
+  "resourcesAfter": {
+    "admissionAllowanceBytes": 75497472,
+    "aggregateGrowthContinuousEnforcementClaimed": false,
+    "boundaryLogBytes": 67108864,
+    "capacityGuardDuringCommand": "unchanged original73bb 2 GiB",
+    "freeBytes": 3373961216,
+    "liveFloorBytes": 2147483648
+  },
+  "resourcesBefore": {
+    "admissionAllowanceBytes": 75497472,
+    "aggregateGrowthContinuousEnforcementClaimed": false,
+    "boundaryLogBytes": 67108864,
+    "capacityGuardDuringCommand": "unchanged original73bb 2 GiB",
+    "freeBytes": 3440222208,
+    "liveFloorBytes": 2147483648
+  },
+  "role": "apple-get",
+  "rootWindow": {
+    "bytes": 744,
+    "path": "/Users/m1/builds/pinkha-apple-release-readonly-controls-20261130-2/extensions/apple-get.root-window.json",
+    "sha256": "af1da6794427602ed981d53c85ef70730c1769fe01028bae3895c5c3a2ef71a9"
+  },
+  "schema": "pinkha-apple-owned-observation-v1",
+  "secondaryErrors": [],
+  "startedAt": 1796039435.7203069,
+  "status": "PASS_READ_ONLY_APPLE_RESOURCE_OBSERVATION"
+}

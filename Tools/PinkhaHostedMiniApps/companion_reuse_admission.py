@@ -14,7 +14,7 @@ import types
 MIB = 1024 ** 2
 STATUS = "REUSED_VERIFIED_UNMODIFIED_FIVE_PASS"
 READER = (22859, "ee9bf340684fff239faee4802160a9d2363c699b40b5534c519d5ce9ab71ee4d", "361b0f5caf289226248332a438096500d02d33c8")
-CONTROLLER = (153793, "5dc7384dc945ef8cb3d2d775c9acf349abe5fb566ba0a55bf82aba2151c76ab9", "d815e555ed2dab84581fae80c7b5a2c500663f1b")
+CONTROLLER = (153911, "a6abe65d6e2a65c61deb998aa090a0e8558ae064d891d3180a7e836e118c0183", "eadeaec40d2cb23f772896ed3cae910ddda4cb34")
 KEYS = ("bytes", "sha256", "gitBlob", "mode")
 
 
@@ -44,18 +44,24 @@ def repository_selection(custody, cfg, binding):
     """Reuse the exact producer's pure source join; do not run its preparation."""
     import types
     approved_raw = custody.read(cfg["approvedCompositionSpecification"], 2 * MIB)
-    require(len(approved_raw) == 1506899
-            and digest(approved_raw) == "3657312492b99b116dcda3c596bd3d0f41a328da6b563781eaeec9f54aaf4c78"
-            and git_blob(approved_raw) == "031b435cd6c09070aab8a2d86bc8768795bc4733",
+    require(len(approved_raw) == 1509229
+            and digest(approved_raw) == "d06d589145eb82ce6365ed04a0fb4d654f99dec83aca8df339722d0c6689f267"
+            and git_blob(approved_raw) == "5476de6318efcba9ac05be82e2819e3165809373",
             "Exact reviewed fixture-source and six-pin specification required")
     approved = json.loads(approved_raw)
+    require(cfg["source"] == {"commit": "19a2914573ae281f2cb41510abd78e4543d63734",
+                "tree": "3b9d810aa94619e679911d0cf54eee212a8d1ec5"}
+            and binding["source"]["commit"] == cfg["source"]["commit"]
+            and binding["source"]["tree"] == cfg["source"]["tree"]
+            and binding["source"]["parent"] == "4f1be30b4ee52e1d7836eea87464cf082382a4bf",
+            "The diagnostic continuation is the exact reviewed direct4f sibling, not a descendant waiver")
     executed_ref = cfg["executedCompositionSpecification"]
     executed_raw = custody.read(executed_ref, 2 * MIB)
     inactive = b'  "ready": false,\n'
     active = b'  "ready": true,\n'
-    require(len(executed_raw) == 1506898
-            and digest(executed_raw) == "544578560477934b38c1fa51a24d315486026609c56d615a9b3cab26b214dce1"
-            and git_blob(executed_raw) == "bd26fdc9c3988201287f84cfe6629c3b7e626e49"
+    require(len(executed_raw) == 1509228
+            and digest(executed_raw) == "afa230da11b2d66ac1ca27a720ff7eba01146a2c7e8225ef3c9e479213c5997e"
+            and git_blob(executed_raw) == "9d8e1c56f712136cb626d5de8293782f52eb106f"
             and approved_raw.count(inactive) == 1
             and executed_raw == approved_raw.replace(inactive, active, 1)
             and executed_ref["sourceCommit"] == binding["source"]["commit"] == cfg["source"]["commit"],
@@ -64,9 +70,9 @@ def repository_selection(custody, cfg, binding):
         "gitBlob": git_blob(executed_raw), "mode": "100644"}
     reference = cfg["preparationSourceHelper"]
     helper_raw = custody.read(reference, MIB)
-    require(len(helper_raw) == 75092
-            and digest(helper_raw) == "3b406035769274323ef994a91672ce965a52467520150fc2bfe4bfe080167758"
-            and git_blob(helper_raw) == "73a5c66576aa0e9b51a69e708b8c00c830464522",
+    require(len(helper_raw) == 76042
+            and digest(helper_raw) == "60c43d0165228b71a93809f0a9d0904a31d5f8951f61ee4336c53c3fbe5902c9"
+            and git_blob(helper_raw) == "80614bbe5ec2f03caef946360f2ce96468f5b8dc",
             "The whole original producer source-join helper differs")
     module = types.ModuleType("qualified_hanlin_family_source_join")
     module.__file__ = str(custody.local(reference))
@@ -144,6 +150,20 @@ def repository_selection(custody, cfg, binding):
     history["companionPredecessor"] = {"source": continuation["source"],
         "originalOutcome": continuation["original4fResult"],
         "currentAcceptanceDerivedFromHistoricalFailure": False}
+    diagnostic = approved["preparationEvidenceReuse"]["pairedProcessDiagnosticCorrection"]
+    prior = diagnostic["originalFailure"]
+    require(diagnostic["status"] == "EXACT_DIAGNOSTIC_SOURCE_BOUND_RUNTIME_PENDING"
+            and prior["sourceCommit"] == "39a9301028d07a2fcc5f9d9d496d482501e985c3"
+            and prior["sourceTree"] == "afceb1e338de5d6d79254fe3641c034d5a6a36d5"
+            and prior["runID"] == "46410584428" and prior["overall"] == "FAIL"
+            and prior["pairedWitnessedClosure"] is False and prior["product"] is None
+            and diagnostic["globalProcessListingClaimed"] is False
+            and diagnostic["unknownPIDSignalOrOwnershipAllowed"] is False,
+            "The earlier diagnostic failure and unclosed observation cannot become product or closure credit")
+    history["processDiagnosticPredecessor"] = {"originalFailure": prior,
+        "selectedDiagnosticSource": diagnostic["runner"],
+        "historicalFailurePromoted": False, "priorClosureClaimed": False,
+        "newProductOrRuntimeAcceptanceConferred": False}
     return approved, repository_join, fixture, history, executed_spec
 
 
@@ -265,6 +285,28 @@ def focused_acceptance(custody, cfg, binding, sdk, approved, before, after, focu
         custody.json(prepared["systemCompilerObservation"]))
     require(runtime_join == value["runtimeJoin"], "Actual current runtime and original unmodified-five runtime differ")
     paired_root = str(PurePosixPath(cfg["originalPairedEvidence"]).parent)
+    adoption_ref = path_ref(custody, paired_root + "/composition-preparation-reuse-admission.json")
+    adoption = custody.json(adoption_ref, 16 * MIB)
+    diagnostic = approved["preparationEvidenceReuse"]["pairedProcessDiagnosticCorrection"]["runner"]
+    census = adoption["sourceCensus"]
+    require({key: prepared["currentPreparationAdmission"][key] for key in ("path", "bytes", "sha256")} == adoption_ref
+            and adoption["schemaVersion"] == 1 and adoption["status"] == "REUSED_VERIFIED_CURRENT_PREPARATION"
+            and adoption["currentSource"] == binding["source"]
+            and str(adoption["currentRunID"]) == str(binding["runID"])
+            and str(adoption["currentRunAttempt"]) == str(binding["runAttempt"])
+            and adoption["currentContext"] == prepared["currentAdoptionContext"]
+            and adoption["automaticTestFallback"] is False
+            and adoption["completedAcceptanceReplayed"] is False
+            and census["processDiagnosticDifference"] == diagnostic
+            and census["reviewedControlPaths"] == sorted(approved["preparationEvidenceReuse"]["continuationSourcePaths"])
+            and len(census["reviewedControlPaths"]) == 10
+            and diagnostic["path"] not in census["reviewedControlPaths"]
+            and census["testFixtureDifference"]["path"] != diagnostic["path"],
+            "Actual preparation census must retain the separate exact diagnostic and fixture differences")
+    for observed in (before, after):
+        require({key: observed["rows"][diagnostic["path"]][key] for key in KEYS}
+                == {**diagnostic["after"], "mode": diagnostic["mode"]},
+                "The paired compiler did not use the exactly selected diagnostic runner source")
     phase_ref = path_ref(custody, paired_root + "/composition-paired.receipt.json")
     phase = custody.json(phase_ref, 16 * MIB)
     require(phase["status"] in ("PASS_ORIGINAL_CURRENT_CROSS_PRODUCT_RUNNER", "FAIL")
@@ -287,6 +329,8 @@ def focused_acceptance(custody, cfg, binding, sdk, approved, before, after, focu
         "genuineCompanionGraphJoin": full_graph, "focusedTestsExecutedHere": 0,
         "focusedResolverExecutedHere": False, "genuineFullXcodeResolverInvocations": 1,
         "pairedPhaseReceipt": phase_ref, "pairedPhaseStatus": phase["status"],
+        "preparationSourceAdmission": adoption_ref, "processDiagnosticDifference": diagnostic,
+        "globalProcessListingClaimed": False, "historicalDiagnosticFailurePromoted": False,
         "pairedFailureReclassified": False, "originalFocusedResolvedLock": sdk["originalFocusedResolvedLock"],
         "sourceCompatibilityOrProductAcceptanceConferredByFiveTests": False}
 

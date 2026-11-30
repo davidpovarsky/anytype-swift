@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/bin/zsh",
+    "-f",
+    "-c",
+    "unsetopt XTRACE VERBOSE\nsource /Users/m1/.config/apple-signing/env.sh >/dev/null 2>&1\napple_env_code=$?\nif (( apple_env_code != 0 )); then\n  print -u2 -- APPLE_EXISTING_ENV_LOAD_FAILED\n  exit \"$apple_env_code\"\nfi\nexec /opt/homebrew/bin/python3.12 -B /Users/m1/builds/pinkha-apple-release-readonly-controls-20261130-2/main/apple-readonly-controller79770.py\n"
+  ],
+  "cleanupErrors": [],
+  "commandStatus": "PASS_COMMAND",
+  "cwd": "/Users/m1/builds/pinkha-apple-main-readonly-20261130-2",
+  "exitCode": 0,
+  "finishedAt": 1796039428.291463,
+  "freeBytesBefore": 3738259456,
+  "logBytes": 7761,
+  "logSHA256": "91661dc9d33a216936025ca3fa8fabfb4d5f257b7060076b084a96ce84797dda",
+  "minimumFreeBytes": 3675820032,
+  "pgid": 6517,
+  "pid": 6517,
+  "startedAt": 1796039424.020857,
+  "status": "EXIT_RECORDED_PENDING_GROUP_OBSERVATION",
+  "termination": [],
+  "timeoutSeconds": 300
+}
