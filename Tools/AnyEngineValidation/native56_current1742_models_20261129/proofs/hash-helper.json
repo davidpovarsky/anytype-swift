@@ -1,0 +1,83 @@
+{
+  "schema": "pinkha-received-byte-js-hash-helper-v1",
+  "status": "PURE_V8_VECTOR_CHECKS_AND_GIT_WHOLE_READBACK",
+  "source": {
+    "bytes": 5786,
+    "sha256": "ff43c3b60cb513328185e687ddee3d0bf01098d48fdd39aaebf3bbc2dd40f8b2",
+    "gitBlob": "59e0c8cba0718dabbe64da63856139d2d3b23370"
+  },
+  "tests": [
+    {
+      "name": "sha256-empty",
+      "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "sha256-abc",
+      "actual": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "expected": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "passed": true
+    },
+    {
+      "name": "sha256-multiblock",
+      "actual": "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1",
+      "expected": "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1",
+      "passed": true
+    },
+    {
+      "name": "sha1-empty",
+      "actual": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+      "expected": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+      "passed": true
+    },
+    {
+      "name": "sha1-abc",
+      "actual": "a9993e364706816aba3e25717850c26c9cd0d89d",
+      "expected": "a9993e364706816aba3e25717850c26c9cd0d89d",
+      "passed": true
+    },
+    {
+      "name": "git-empty",
+      "actual": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "passed": true
+    },
+    {
+      "name": "git-helloLF",
+      "actual": "ce013625030ba8dba906f756967f9e9ca394464a",
+      "expected": "ce013625030ba8dba906f756967f9e9ca394464a",
+      "passed": true
+    },
+    {
+      "name": "sha256-256bytes",
+      "actual": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+      "expected": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+      "passed": true
+    },
+    {
+      "name": "base64-foobar",
+      "actual": "Zm9vYmFy",
+      "expected": "Zm9vYmFy",
+      "passed": true
+    },
+    {
+      "name": "unicode-roundtrip",
+      "actual": "אב😀\n",
+      "expected": "אב😀\n",
+      "passed": true
+    },
+    {
+      "name": "typed-array-equals-array",
+      "actual": "0ff830e8c68aca18063bce54c3191d5c116a2dfe33249538b252746cb777ef10",
+      "expected": "0ff830e8c68aca18063bce54c3191d5c116a2dfe33249538b252746cb777ef10",
+      "passed": true
+    }
+  ],
+  "api": {
+    "factory": "eval('('+source+')')()",
+    "hashes": "sha1(value), sha256(value), gitBlobSHA(value) accept UTF8 string, ordinary byte array, or Uint8Array; explicit bytes conversion prevents comma-string coercion",
+    "encoding": "utf8(text), utf8decode(bytes) strict, b64encode(value), b64bytes(text) canonical byte array, b64decode(text) strict UTF8 string"
+  },
+  "scope": "Only received in-memory bytes; no host filesystem, process, network, runtime or compiler claim."
+}

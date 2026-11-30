@@ -1,0 +1,223 @@
+{
+  "schema": "pinkha-native56-current1742-finalizer-complete-inverse-v1",
+  "source": {
+    "gitBlob": "c0f2d2ef33ba59ed6082c41edf018469cdc806ef",
+    "bytes": 13445,
+    "sha256": "ec94bfae2032738729d67c0c09f8aae37ccc05205190d33b8239955c09411f97"
+  },
+  "predecessor": {
+    "gitBlob": "4af82f2e940b08034e9c58680b476076d401925c",
+    "bytes": 10264,
+    "sha256": "e1b5bddcb765b561f1d2dbbd71004ba27907c729037b1e860f5a2603e02f2f4d"
+  },
+  "base": {
+    "gitBlob": "50fd4b45f9efc4d1c79cf6ee8c94b583aac43fac",
+    "bytes": 30799,
+    "sha256": "4be72efb7a4be6dc91d6801dfd83fdf6cc59f223d43368a70d8f8e56432c15ea"
+  },
+  "SDKCompatibility": {
+    "gitBlob": "94622ca7e2ab9890180b110ab942e35cfda16f37",
+    "bytes": 24154,
+    "sha256": "74dddefee70dd1765c90d9683ec869153971906402824beed1f7ca661b1f4de4"
+  },
+  "ruleCount": 21,
+  "rules": [
+    {
+      "label": "explicit current constructor interface",
+      "before": "(function finalizeNative56Models(inputs,H,builderSource) {",
+      "after": "(function finalizeCurrentNative56Models(inputs,H,builderSource,sdkCompatibilitySource) {",
+      "occurrences": 1,
+      "beforeSHA256": "e1b5bddcb765b561f1d2dbbd71004ba27907c729037b1e860f5a2603e02f2f4d",
+      "afterSHA256": "4ef9e59c2b5e6353c8311d2552b26e9efe30fe1e625a1fd6f0ce96acf1dab975"
+    },
+    {
+      "label": "exact current base constructor pin",
+      "before": "const BUILDER_PIN={\"gitBlob\":\"9b5fc54ce38197860870b371528af275d13417da\",\"bytes\":22847,\"sha256\":\"e6f4b8b13bce8ed56b9c3b896c5648d2ae2b421ba5d6423ab5760ba5b4c15fa0\"};",
+      "after": "const BUILDER_PIN=null;\nconst SDK_COMPATIBILITY_PIN={\"gitBlob\":\"94622ca7e2ab9890180b110ab942e35cfda16f37\",\"bytes\":24154,\"sha256\":\"74dddefee70dd1765c90d9683ec869153971906402824beed1f7ca661b1f4de4\"};",
+      "occurrences": 1,
+      "beforeSHA256": "4ef9e59c2b5e6353c8311d2552b26e9efe30fe1e625a1fd6f0ce96acf1dab975",
+      "afterSHA256": "3db99c970f6c80e57be72065c5d093bab21638248c3a6b920d64c6376aa73289"
+    },
+    {
+      "label": "four current Cgo provenance inputs",
+      "before": "const EXTRA_PINS={\"rootQualification\":{\"gitBlob\":\"d2dd2848d5fdbb835bac7bfca182eb35f7fdcd7d\",\"bytes\":340750,\"sha256\":\"f33cb4a65f69a7c69dde615df5c11c75c092cd3c25d146c29df4b62a2c5da81b\"},\"sourceAudit\":{\"gitBlob\":\"c1e871276b28fa9e915e9eedba1a5bb27e85e190\",\"bytes\":1596592,\"sha256\":\"d2140d21dfd4621d688264912888dd7c955f6422868c22b0adde272c21c75b22\"},\"journalGNUPacket\":{\"gitBlob\":\"3ae427536cdb2de7d72bde27047cfb2973c958e3\",\"bytes\":152926,\"sha256\":\"263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1\"}};",
+      "after": "const EXTRA_PINS={\"journalGNUPacket\":{\"gitBlob\":\"3ae427536cdb2de7d72bde27047cfb2973c958e3\",\"bytes\":152926,\"sha256\":\"263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1\"},\"osuserQualification\":{\"gitBlob\":\"907f3efadbe88ae7e38bcc081642d959ad4bfa1f\",\"bytes\":3757,\"sha256\":\"f6454f047ea0abe7c8b6e7bc507f62187947dd2dd21b0bd97228319b07ffd852\"},\"osuserLookup\":{\"gitBlob\":\"4f78dcad23dbd9ff547a1e759a34c771e8a1b59b\",\"bytes\":3526,\"sha256\":\"9ed2800b5271dcaa260b4d335dc0b65c45c3ac7a3dc359ce69126f660a19035f\"},\"osuserGroup\":{\"gitBlob\":\"9b033b89815e31f9226a6715b6a75efbcd7c175f\",\"bytes\":601,\"sha256\":\"c3270991ecea12944ee46ce9633f7df85b7181dcd1e0bf1a7f2213c877e8f674\"}};",
+      "occurrences": 1,
+      "beforeSHA256": "3db99c970f6c80e57be72065c5d093bab21638248c3a6b920d64c6376aa73289",
+      "afterSHA256": "93973e8c05a4319a9e3885c65f74c82f0573d3a1177331b0d86c3e7c7dde4b2c"
+    },
+    {
+      "label": "precise source audit JSON helper",
+      "before": "function need(v,m){if(!v)throw new Error(\"native56 final model: \"+m);}",
+      "after": "function need(v,m){if(!v)throw new Error(\"native56 current1742 final model: \"+m);}\nfunction preciseJSON(raw){let out=\"\",i=0;while(i<raw.length){if(raw[i]==='\"'){let j=i+1;while(j<raw.length){if(raw[j]===\"\\\\\"){j+=2;continue;}if(raw[j++]==='\"')break;}out+=raw.slice(i,j);i=j;}else if(raw[i]===\"-\"||/[0-9]/.test(raw[i])){const m=/^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?/.exec(raw.slice(i));if(!m)throw Error(\"numeric token\");const t=m[0];out+=/^-?\\d+$/.test(t)&&!Number.isSafeInteger(Number(t))?JSON.stringify(t):t;i+=t.length;}else out+=raw[i++];}return JSON.parse(out);}",
+      "occurrences": 1,
+      "beforeSHA256": "93973e8c05a4319a9e3885c65f74c82f0573d3a1177331b0d86c3e7c7dde4b2c",
+      "afterSHA256": "2390b5ee9b7f11818bb7c1e690ada3400d2ddf1bc4f47e7989c16eac4079ff5e"
+    },
+    {
+      "label": "unbound draft fails before source execution",
+      "before": "joined(builderSource,BUILDER_PIN,\"exact pure base constructor\");",
+      "after": "need(BUILDER_PIN!==null,\"current base constructor must be frozen\");\njoined(builderSource,BUILDER_PIN,\"exact current pure base constructor\");\njoined(sdkCompatibilitySource,SDK_COMPATIBILITY_PIN,\"exact current SDK838/retained-CRDT composition\");",
+      "occurrences": 1,
+      "beforeSHA256": "2390b5ee9b7f11818bb7c1e690ada3400d2ddf1bc4f47e7989c16eac4079ff5e",
+      "afterSHA256": "29c896b149704ab11b0c9eae8618726eb41777d4bff6b0a6ff31af4434c283ef"
+    },
+    {
+      "label": "call current constructor with exact SDK compatibility module",
+      "before": "const built=eval(builderSource)(baseInputs,H);",
+      "after": "const built=eval(builderSource)(baseInputs,H,sdkCompatibilitySource);",
+      "occurrences": 1,
+      "beforeSHA256": "29c896b149704ab11b0c9eae8618726eb41777d4bff6b0a6ff31af4434c283ef",
+      "afterSHA256": "90ff45cbce4fee77fa995d033ca94ae480b8932a057de954c7ea05a0d5fb2031"
+    },
+    {
+      "label": "separate actual source audit rows per original module context",
+      "before": "const q=JSON.parse(inputs.rootQualification),s=JSON.parse(inputs.sourceAudit),g=JSON.parse(inputs.journalGNUPacket),primary=JSON.parse(inputs.primary);\nneed(q.status===\"PASS_GO_DEPENDENCY_METADATA_ONLY\"&&q.job.id===\"job_b28f61b6bc97\"&&q.job.exitCode===0&&q.job.truncated===false,\"original metadata qualification\");\nneed(q.metadata.freshPackageRecords===943&&q.checks.length===30&&q.qualificationBoundary.testMethodsExecuted===0&&q.qualificationBoundary.compilerOrGNUClosureAccepted===false&&q.qualificationBoundary.externalDependencyPayloadAccepted===false,\"qualification scope unchanged\");\nconst sourcePin=q.artifactManifest.filter(x=>x.path===\"source-inputs-before.json\");\nneed(sourcePin.length===1&&samePin(sourcePin[0],EXTRA_PINS.sourceAudit),\"whole source-audit custody bound\");\nneed(primary.sourceInputBefore.bytes===EXTRA_PINS.sourceAudit.bytes&&primary.sourceInputBefore.sha256===EXTRA_PINS.sourceAudit.sha256,\"original primary source-audit pin\");\nneed(s.identityFieldCount===10&&s.SDKSourceCopied===false&&s.compilationOrTestAcceptance===false&&s.allOtherTestsUnselected===true,\"original source receipt remains ten-field metadata-only\");\nneed(s.reusedSDK827.length===827&&s.stagedOuterANY.length===897&&s.originals.length===1718,\"complete original source receipt membership\");\nconst sourceRows=new Map();\nfor(const [group,rows] of [[\"reusedSDK827\",s.reusedSDK827],[\"stagedOuterANY\",s.stagedOuterANY]]){\n for(let index=0;index<rows.length;index++){\n  const row=rows[index];\n  need(typeof row.path===\"string\"&&!sourceRows.has(row.path)&&Number.isSafeInteger(row.bytes)&&row.bytes>=0&&/^[0-9a-f]{64}$/.test(row.sha256),\"unique source receipt row\");\n  need(Array.isArray(row.identity)&&row.identity.length===10&&row.identity[2]===33152&&row.identity[6]===row.bytes,\"private staged mode and size\");\n  sourceRows.set(row.path,{group,index,bytes:row.bytes,sha256:row.sha256});\n }\n}\n",
+      "after": "const g=JSON.parse(inputs.journalGNUPacket),osq=preciseJSON(inputs.osuserQualification);\nconst sourceAudits={SDK:preciseJSON(inputs.currentSourceAudit),ANY:preciseJSON(inputs.anySourceAudit)};\nconst sourceAuditPins={SDK:{gitBlob:H.gitBlobSHA(inputs.currentSourceAudit),bytes:H.utf8(inputs.currentSourceAudit).length,sha256:H.sha256(inputs.currentSourceAudit)},ANY:{gitBlob:H.gitBlobSHA(inputs.anySourceAudit),bytes:H.utf8(inputs.anySourceAudit).length,sha256:H.sha256(inputs.anySourceAudit)}};\nconst sourceRows={SDK:new Map(),ANY:new Map()};\nconst groupSpecs={SDK:[[\"staged\",838]],ANY:[[\"reusedSDK838\",838],[\"stagedOuterANY\",904]]};\nfor(const context of [\"SDK\",\"ANY\"]){\n const audit=sourceAudits[context],model=built.models[context];\n need(audit.compilationOrTestAcceptance===false,\"source receipt is metadata-only \"+context);\n need(samePin(audit.currentSDK838Map,model.sourceMaps.SDK),\"current SDK source map \"+context);\n if(context===\"ANY\")need(samePin(audit.finalCombined1742Map,model.sourceMaps.combined),\"current combined map\");\n for(const[group,count]of groupSpecs[context]){\n  const rows=audit[group];need(Array.isArray(rows)&&rows.length===count,\"complete actual \"+context+\"/\"+group);\n  for(let index=0;index<rows.length;index++){\n   const row=rows[index],identity=row.identity||row.identity10;\n   need(typeof row.path===\"string\"&&!sourceRows[context].has(row.path)&&Number.isSafeInteger(row.bytes)&&row.bytes>=0&&/^[0-9a-f]{64}$/.test(row.sha256),\"unique source receipt row\");\n   need(Array.isArray(identity)&&identity.length===10&&identity[2]===33152&&identity[6]===row.bytes,\"actual private staged mode and size\");\n   sourceRows[context].set(row.path,{group,index,bytes:row.bytes,sha256:row.sha256});\n  }\n }\n}\nneed(osq.status===\"QUALIFIED_SOURCE_READ_NOT_GNU_OR_NATIVE_ACCEPTANCE\"&&osq.originalExitCode===0&&osq.allOwnedDescriptorsClosed===true&&osq.payloadBytesRead===4127&&osq.rows.length===2,\"retained actual os/user source read\");\nconst osuserPins=new Map();\nfor(const[name,leaf]of[[\"osuserLookup\",\"cgo_lookup_cgo.go\"],[\"osuserGroup\",\"getgrouplist_unix.go\"]]){\n const path=\"/mnt/development/toolchains/go1.27.4/go/src/os/user/\"+leaf,row=osq.rows.find(r=>r.path===path);\n need(row&&samePin(row,EXTRA_PINS[name])&&row.beforeOpenAfterFinalEqual===true&&row.fullMetadata11.length===11,\"retained whole os/user pin\");\n osuserPins.set(path,{path,metadataField:\"CgoFiles\",...EXTRA_PINS[name],bodyWitness:{qualification:EXTRA_PINS.osuserQualification,originalPath:path,originalFullMetadata11:row.fullMetadata11},authority:\"RETAINED_ORIGINAL_OSUSER_SOURCE_READ_NOT_CURRENT_NATIVE56_BYTE_ADMISSION\"});\n}\n",
+      "occurrences": 1,
+      "beforeSHA256": "90ff45cbce4fee77fa995d033ca94ae480b8932a057de954c7ea05a0d5fb2031",
+      "afterSHA256": "35c4e6cf1cb353671eb45ec7467d9b0397458e0796f52df8e4f0a9ab449bcbea"
+    },
+    {
+      "label": "separate current historical source-audit count",
+      "before": "need(samePin(s.currentSDK827Map,model.sourceMaps.SDK)&&samePin(s.finalCombined1724Map,model.sourceMaps.combined),\"source maps exactly bound \"+context);",
+      "after": "need(sourceRows[context].size===(context===\"SDK\"?838:1742),\"complete current per-context source audits\");",
+      "occurrences": 1,
+      "beforeSHA256": "35c4e6cf1cb353671eb45ec7467d9b0397458e0796f52df8e4f0a9ab449bcbea",
+      "afterSHA256": "57b98d3b202f4d45f20a085a2be0a59091de079f6def89d2ef8f7d2760be09ca"
+    },
+    {
+      "label": "project rows use their own original context",
+      "before": "const row=sourceRows.get(file.path);",
+      "after": "const row=sourceRows[context].get(file.path);",
+      "occurrences": 1,
+      "beforeSHA256": "57b98d3b202f4d45f20a085a2be0a59091de079f6def89d2ef8f7d2760be09ca",
+      "afterSHA256": "5bf96c46e28666ff6f812a24875c7506ef5786af0ed5e902ae8cd365d59c0f8a"
+    },
+    {
+      "label": "witness preserves exact corresponding original audit",
+      "before": "auditGitBlob:EXTRA_PINS.sourceAudit.gitBlob",
+      "after": "auditGitBlob:sourceAuditPins[context].gitBlob",
+      "occurrences": 1,
+      "beforeSHA256": "5bf96c46e28666ff6f812a24875c7506ef5786af0ed5e902ae8cd365d59c0f8a",
+      "afterSHA256": "95a9ff4da398b891fabea83283a25b19c8447942194efb18ec12fc4a0bb971ef"
+    },
+    {
+      "label": "os/user whole source pins are historical only",
+      "before": "if(sharedPins.has(file.path))file.retainedKnownSourcePin=sharedPins.get(file.path);",
+      "after": "if(sharedPins.has(file.path))file.retainedKnownSourcePin=sharedPins.get(file.path);\n  if(osuserPins.has(file.path))file.retainedKnownSourcePin=osuserPins.get(file.path);",
+      "occurrences": 1,
+      "beforeSHA256": "95a9ff4da398b891fabea83283a25b19c8447942194efb18ec12fc4a0bb971ef",
+      "afterSHA256": "443d151cdb8f9fba27c85a0d17d1871f339e78efe016a7d5b387c73d2a25e5e1"
+    },
+    {
+      "label": "all25 known original Cgo source pins",
+      "before": "retainedSourcePin:sharedPins.get(path)||null",
+      "after": "retainedSourcePin:sharedPins.get(path)||osuserPins.get(path)||null",
+      "occurrences": 1,
+      "beforeSHA256": "443d151cdb8f9fba27c85a0d17d1871f339e78efe016a7d5b387c73d2a25e5e1",
+      "afterSHA256": "dfd4e8295dabf18ced61f532a289bcc67a45f2a08b39d8f17c7430dd400771c1"
+    },
+    {
+      "label": "exact os/user delta retained, no missing original byte pin",
+      "before": "need(eq(missing.map(x=>x.path).sort(),allowedMissing)&&missing.every(x=>x.package===\"os/user\"&&x.field===\"CgoFiles\"),\"only two precise os/user GNU-source additions\");",
+      "after": "const additional=allGNUFiles.filter(x=>osuserPins.has(x.path));\n  need(missing.length===0&&eq(additional.map(x=>x.path).sort(),allowedMissing)&&additional.every(x=>x.package===\"os/user\"&&x.field===\"CgoFiles\"),\"exact two os/user additional source pins, current byte admission still pending\");",
+      "occurrences": 1,
+      "beforeSHA256": "dfd4e8295dabf18ced61f532a289bcc67a45f2a08b39d8f17c7430dd400771c1",
+      "afterSHA256": "f6e3d997fa2fd57ecd4fed2d1420504deb2f1ea2b74e33c95ba5572d98273c5e"
+    },
+    {
+      "label": "count exact23 shared plus2 additional",
+      "before": "allGNUFiles.length===25&&allGNUFiles.filter(x=>x.retainedSourcePin).length===23",
+      "after": "allGNUFiles.length===25&&allGNUFiles.filter(x=>sharedPins.has(x.path)).length===23&&additional.length===2",
+      "occurrences": 1,
+      "beforeSHA256": "f6e3d997fa2fd57ecd4fed2d1420504deb2f1ea2b74e33c95ba5572d98273c5e",
+      "afterSHA256": "fc2a039cc143ea222aa00b6a4e549965c00572863ed6fc1017b46d1d46b6be8f"
+    },
+    {
+      "label": "new Cgo result names distinguish original source from current closure",
+      "before": "missingSourceCount:missing.length,missingCurrentBytePins:missing,",
+      "after": "missingOriginalSourcePinCount:missing.length,additionalOsUserSourceCount:additional.length,additionalOsUserSources:additional,currentByteRevalidationRequired:true,",
+      "occurrences": 1,
+      "beforeSHA256": "fc2a039cc143ea222aa00b6a4e549965c00572863ed6fc1017b46d1d46b6be8f",
+      "afterSHA256": "978b48a2a4ffa3c4c44a63faa0476b364a27c8eb8849ddf3acedceff98d8673e"
+    },
+    {
+      "label": "do not promise an obsolete fixed shared-action sequence",
+      "before": "reuseRule:\"After the exact shared GNU observation succeeds and its original job, whole artifact and current input identities are qualified, reuse its shared tool/input closure. Do not repeat the unchanged shared 48-action sequence. The two os/user source/preamble/header/generated-input obligations remain a separate delta; no metadata replay is needed.\",",
+      "after": "reuseRule:\"After the current shared GNU observation succeeds and its original job, whole artifacts and current input identities are qualified by the explicit current portable consumer, reuse its shared tool/input closure. Do not replay already-retained shared observations. The two os/user source/current-byte/preamble/header/generated-input obligations remain a separate delta; no metadata replay is needed.\",",
+      "occurrences": 1,
+      "beforeSHA256": "978b48a2a4ffa3c4c44a63faa0476b364a27c8eb8849ddf3acedceff98d8673e",
+      "afterSHA256": "b05d506d282147353a6d6c7e776986670231189728d4ff6de304f61e471b6256"
+    },
+    {
+      "label": "current final model schema",
+      "before": "model.schema=\"pinkha-native56-separated-compiler-input-model-v2\";",
+      "after": "model.schema=\"pinkha-native56-current1742-separated-compiler-input-model-v3\";",
+      "occurrences": 1,
+      "beforeSHA256": "b05d506d282147353a6d6c7e776986670231189728d4ff6de304f61e471b6256",
+      "afterSHA256": "72c8ab6fc477b2c96e6af82e54178a092e3a6a134a9163c3c93501116cbe2fc0"
+    },
+    {
+      "label": "per-context original source and metadata qualifications",
+      "before": "model.derivation={baseConstructor:BUILDER_PIN,metadataQualification:EXTRA_PINS.rootQualification,sourceAudit:EXTRA_PINS.sourceAudit,projectDirectFilesJoinedToHistoricalSourceAudit:projectCount,identityPrecision:\"Original ten-field full identity is referenced as raw artifact data; nanosecond fields are not read into or reserialized in this model.\"};",
+      "after": "model.derivation={baseConstructor:BUILDER_PIN,SDKCompatibilitySource:SDK_COMPATIBILITY_PIN,metadataQualification:null,originalRootQualification:built.metadataAuthority.originalRootQualifications[context],sourceAudit:sourceAuditPins[context],projectDirectFilesJoinedToHistoricalSourceAudit:projectCount,identityPrecision:\"The original ten-field identity is referenced as raw artifact data; nanoseconds are never reserialized as approximate numbers. Source full11 and current consumed bytes remain separately unadmitted.\"};",
+      "occurrences": 1,
+      "beforeSHA256": "72c8ab6fc477b2c96e6af82e54178a092e3a6a134a9163c3c93501116cbe2fc0",
+      "afterSHA256": "e6c7df2ef44c5cb2b1e1e69a65d0e3a38b52f54e29502dcbd51ad66e443d7473"
+    },
+    {
+      "label": "pending current os/user checks are precise",
+      "before": "model.pending.push(\"Two os/user Cgo source bytes and exact preamble/header/generated-input delta beyond the shared journal GNU subset\");",
+      "after": "model.pending.push(\"Current os/user source-byte revalidation and exact preamble/header/generated-input delta beyond the shared journal GNU subset; original two source bodies are retained by pin\");",
+      "occurrences": 1,
+      "beforeSHA256": "e6c7df2ef44c5cb2b1e1e69a65d0e3a38b52f54e29502dcbd51ad66e443d7473",
+      "afterSHA256": "7018f616064d27b834bafc72c14776786b024fa47e13123e06deb4ad0dd2106a"
+    },
+    {
+      "label": "acyclic two-context common authority and final current summary",
+      "before": "built.summary.schema=\"pinkha-native56-separated-model-derivation-v2\";\nbuilt.summary.metadataQualification={pin:EXTRA_PINS.rootQualification,sourceAudit:EXTRA_PINS.sourceAudit,metadataOnly:true,originalJob:\"job_b28f61b6bc97\",freshRecords:943,sourceAuditOriginalFields:10,sourceAuditRewritten:false};\nbuilt.summary.cgoBoundary={journalPacket:EXTRA_PINS.journalGNUPacket,sharedPackages:[\"net\",\"runtime/cgo\"],additionalPackages:[\"os/user\"],allThreeWholeDescriptionsEqualBetweenSDKAndANY:true,sharedSourceCount:23,sharedSourceBytes:44029,extraCgoSourcePaths:allowedMissing,knownExtraBytePins:null,contexts:Object.fromEntries([\"SDK\",\"ANY\"].map(c=>[c,{perCommand:contexts[c].perCommand,allGNUInputs:25,missingBytePins:2,plainGoAssemblerInputs:contexts[c].packages.flatMap(x=>x.goAssemblerInputs).map(x=>x.path)}])),reusePolicy:contexts.SDK.reuseRule,compilerOrGNUAdmission:false};",
+      "after": "built.metadataAuthority.construction={baseConstructor:BUILDER_PIN,SDKCompatibilitySource:SDK_COMPATIBILITY_PIN};\nbuilt.metadataAuthority.sourceAuditIdentityFields=10;\nbuilt.metadataAuthority.originalOsUserSourceQualification=EXTRA_PINS.osuserQualification;\nconst authorityRaw=JSON.stringify(built.metadataAuthority,null,2)+\"\\n\";\nconst authorityPin={gitBlob:H.gitBlobSHA(authorityRaw),bytes:H.utf8(authorityRaw).length,sha256:H.sha256(authorityRaw)};\nfor(const context of [\"SDK\",\"ANY\"])built.models[context].derivation.metadataQualification=authorityPin;\nbuilt.metadataAuthorityArtifact={raw:authorityRaw,pin:authorityPin};\nbuilt.summary.schema=\"pinkha-native56-current1742-separated-model-derivation-v3\";\nbuilt.summary.metadataQualification={composition:authorityPin,originalRootQualifications:built.metadataAuthority.originalRootQualifications,sourceAudits:sourceAuditPins,metadataOnly:true,originalJobs:built.metadataAuthority.originalJobs,freshRecords:1528,retainedCRDTVariants:2,sourceAuditOriginalFields:10,sourceAuditsRewritten:false};\nbuilt.summary.cgoBoundary={journalPacket:EXTRA_PINS.journalGNUPacket,sharedPackages:[\"net\",\"runtime/cgo\"],additionalPackages:[\"os/user\"],allThreeWholeDescriptionsEqualBetweenSDKAndANY:true,sharedSourceCount:23,sharedSourceBytes:44029,extraCgoSourcePaths:allowedMissing,knownExtraBytePins:[...osuserPins.values()],contexts:Object.fromEntries([\"SDK\",\"ANY\"].map(c=>[c,{perCommand:contexts[c].perCommand,allGNUInputs:25,missingOriginalBytePins:0,plainGoAssemblerInputs:contexts[c].packages.flatMap(x=>x.goAssemblerInputs).map(x=>x.path)}])),reusePolicy:contexts.SDK.reuseRule,compilerOrGNUAdmission:false};\n",
+      "occurrences": 1,
+      "beforeSHA256": "7018f616064d27b834bafc72c14776786b024fa47e13123e06deb4ad0dd2106a",
+      "afterSHA256": "003440e6f426fe81a095ba46ad8b4d89b4525f598b87d656d543e1f45a0892fa"
+    },
+    {
+      "label": "bind exact complete current base constructor",
+      "before": "const BUILDER_PIN=null;",
+      "after": "const BUILDER_PIN={\"gitBlob\":\"50fd4b45f9efc4d1c79cf6ee8c94b583aac43fac\",\"bytes\":30799,\"sha256\":\"4be72efb7a4be6dc91d6801dfd83fdf6cc59f223d43368a70d8f8e56432c15ea\"};",
+      "occurrences": 1,
+      "beforeSHA256": "003440e6f426fe81a095ba46ad8b4d89b4525f598b87d656d543e1f45a0892fa",
+      "afterSHA256": "ec94bfae2032738729d67c0c09f8aae37ccc05205190d33b8239955c09411f97"
+    }
+  ],
+  "completeForwardAndReverse": true,
+  "extraInputs": {
+    "journalGNUPacket": {
+      "gitBlob": "3ae427536cdb2de7d72bde27047cfb2973c958e3",
+      "bytes": 152926,
+      "sha256": "263075f5f9cadeda041751ed0e7253f87f3d818f12149feeb81e7195566d88b1"
+    },
+    "osuserQualification": {
+      "gitBlob": "907f3efadbe88ae7e38bcc081642d959ad4bfa1f",
+      "bytes": 3757,
+      "sha256": "f6454f047ea0abe7c8b6e7bc507f62187947dd2dd21b0bd97228319b07ffd852"
+    },
+    "osuserLookup": {
+      "gitBlob": "4f78dcad23dbd9ff547a1e759a34c771e8a1b59b",
+      "bytes": 3526,
+      "sha256": "9ed2800b5271dcaa260b4d335dc0b65c45c3ac7a3dc359ce69126f660a19035f"
+    },
+    "osuserGroup": {
+      "gitBlob": "9b033b89815e31f9226a6715b6a75efbcd7c175f",
+      "bytes": 601,
+      "sha256": "c3270991ecea12944ee46ce9633f7df85b7181dcd1e0bf1a7f2213c877e8f674"
+    }
+  },
+  "API": "finalizeCurrentNative56Models(rawInputs,H,exactBaseSource,exactSDKCompatibilitySource)",
+  "acyclicAuthority": "Produces a source/data metadata-composition document referencing both genuine current Root qualifications and the retained CRDT proof before binding either final model. The composition is not an original runtime receipt.",
+  "originalSourceIdentityFields": 10,
+  "sourceAuditAssociation": "SDK model -> current SDK838 original staged audit; ANY model -> current ANY904 reused SDK838 + staged outer904 audit.",
+  "CgoScope": "Same actual net/runtime-cgo23 sources; original os/user2 whole source read907f joined. Current GNU/current inputs/generated C/runtime remain unadmitted.",
+  "hostOrTestExecution": 0
+}
