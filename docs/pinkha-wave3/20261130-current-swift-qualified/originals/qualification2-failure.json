@@ -1,0 +1,97 @@
+{
+  "InvocationNativeLink": false,
+  "applicationAcceptanceClaimed": false,
+  "artifactMetadataAfter": [
+    {
+      "metadata": {
+        "st_ctime_ns": 1795998028204298463,
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 89580042,
+        "st_mode": 33152,
+        "st_mtime_ns": 1795998028204298463,
+        "st_nlink": 1,
+        "st_size": 1798097,
+        "st_uid": 501
+      },
+      "reference": {
+        "bytes": 1798097,
+        "mode": 384,
+        "path": "/Users/m1/builds/pinkha-current-swift-run-46325261019-20261130-1/owner.evidence.original.zip",
+        "role": "owner",
+        "sha256": "73bdb4c8ea3bf792777c5e2971754838f5a8704793fba17c1d3a5c94637ca814"
+      }
+    },
+    {
+      "metadata": {
+        "st_ctime_ns": 1795998028501841692,
+        "st_dev": 16777232,
+        "st_gid": 20,
+        "st_ino": 89580054,
+        "st_mode": 33152,
+        "st_mtime_ns": 1795998028501841692,
+        "st_nlink": 1,
+        "st_size": 12200346,
+        "st_uid": 501
+      },
+      "reference": {
+        "bytes": 12200346,
+        "mode": 384,
+        "path": "/Users/m1/builds/pinkha-current-swift-run-46325261019-20261130-1/swift.evidence.original.zip",
+        "role": "swift",
+        "sha256": "1cb4e948700facb95c83d1ff14bf64353d9340244befd861cfb77276805a4019"
+      }
+    }
+  ],
+  "childrenStarted": 0,
+  "compilerInvocations": 0,
+  "currentRunID": "46325261019",
+  "downloads": 0,
+  "elapsedSeconds": 0.319164916,
+  "failure": {
+    "message": "Named original artifact member absent: source/heart/pb/protos/changes.proto",
+    "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_ecffad0633b34b54a741764ae7a48e82/qualify_actual_swift_sources2.py\", line 1406, in qualify_actual_swift_sources\n    result[\"qualified\"] = admit_generated_swift(\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_ecffad0633b34b54a741764ae7a48e82/qualify_actual_swift_sources2.py\", line 1179, in admit_generated_swift\n    predecessor = verify_swift_predecessor(archive, plan, receipt, mapping, inputs_raw, before)\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_ecffad0633b34b54a741764ae7a48e82/qualify_actual_swift_sources2.py\", line 962, in verify_swift_predecessor\n    require(old.original(row[\"reference\"]) == archive.original(fresh[\"reference\"])\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_ecffad0633b34b54a741764ae7a48e82/qualify_actual_swift_sources2.py\", line 326, in original\n    return body_matches(self.read(self.original_name(ref), maximum), ref)\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_ecffad0633b34b54a741764ae7a48e82/qualify_actual_swift_sources2.py\", line 256, in read\n    item = self.member(name)\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_ecffad0633b34b54a741764ae7a48e82/qualify_actual_swift_sources2.py\", line 251, in member\n    require(key in self.members and not self.members[key].is_dir(),\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_ecffad0633b34b54a741764ae7a48e82/qualify_actual_swift_sources2.py\", line 105, in require\n    raise ValueError(reason)\nValueError: Named original artifact member absent: source/heart/pb/protos/changes.proto\n",
+    "type": "ValueError"
+  },
+  "freeBytesAfter": 6301081600,
+  "generatorInvocations": 0,
+  "input": {
+    "bytes": 6712,
+    "path": "/Users/m1/builds/pinkha-current-swift-run-46325261019-20261130-1/qualification2/input.original.json",
+    "sha256": "08bd274902e6a0e6b8018de2dd05ac413528dff684a4fa51b2ce7d0e45533d63"
+  },
+  "minimumFreeBytes": 6301057024,
+  "numericAdmission": {
+    "freeBytes": 6301241344,
+    "memoryAvailableBytes": 4733239296,
+    "memoryOriginal": {
+      "availableBytes": 4733239296,
+      "counterCount": 15,
+      "flavor": 2,
+      "freeBytes": 136839168,
+      "inactiveBytes": 4596400128,
+      "method": "Mach HOST_VM_INFO free_count plus inactive_count; no purgeable double count",
+      "pageBytes": 16384
+    },
+    "requiredFreeBytes": 2396363115,
+    "requiredMemoryBytes": 536870912,
+    "unix": 1795998731.908535
+  },
+  "peakOwnedAllocatedBytes": 0,
+  "peakResidentBytes": 117030912,
+  "priorFailureRelabelled": false,
+  "reader": {
+    "bytes": 102751,
+    "path": "/Users/m1/builds/pinkha-current-swift-run-46325261019-20261130-1/qualification2/current-input-originals/qualification-reader.original.py",
+    "sha256": "a1c76dda2f47ca509766e1259a505cc2d35001f32d0af3c010d061fb6104dc64"
+  },
+  "sameRunGenerationClaimed": false,
+  "schema": "pinkha-current-swift-actual-original-source-qualification-execution-v1",
+  "sourceInverse": {
+    "bytes": 7296,
+    "path": "/Users/m1/builds/pinkha-current-swift-run-46325261019-20261130-1/qualification2/source-full-inverse.json",
+    "sha256": "2cae639137c88f12b5b4dadf2466446e7f72ec9d2bd276caa3ae900a4a228315"
+  },
+  "sourceModified": false,
+  "status": "FAIL"
+}

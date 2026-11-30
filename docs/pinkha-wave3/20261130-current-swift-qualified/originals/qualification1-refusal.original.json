@@ -1,0 +1,36 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"job\":{\"id\":\"job_a61d45a4becc\",\"type\":\"job_result\",\"source\":\"script_run@host_4b47bdb65d00e49d\",\"severity\":\"warning\",\"tool\":\"script_run\",\"host\":\"host_4b47bdb65d00e49d\",\"status\":\"failed\",\"exit_code\":1,\"created_at\":1795998585.0143178,\"started_at\":\"2026-11-30T00:29:45.079114+00:00\",\"finished_at\":\"2026-11-30T00:29:45.161975+00:00\",\"duration_s\":0.08,\"error\":null,\"output_truncated\":false,\"timeout_s\":300,\"read\":false,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"{\\\"numericAdmission\\\": {\\\"freeBytes\\\": 5222993920, \\\"memoryAvailableBytes\\\": 5098651648, \\\"memoryOriginal\\\": {\\\"availableBytes\\\": 5098651648, \\\"counterCount\\\": 15, \\\"flavor\\\": 2, \\\"freeBytes\\\": 420823040, \\\"inactiveBytes\\\": 4677828608, \\\"method\\\": \\\"Mach HOST_VM_INFO free_count plus inactive_count; no purgeable double count\\\", \\\"pageBytes\\\": 16384}, \\\"requiredFreeBytes\\\": 2396363115, \\\"requiredMemoryBytes\\\": 536870912, \\\"unix\\\": 1795998585.1561449}}\\nTraceback (most recent call last):\\n  File \\\"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_5f72e9b2b78d4333997b96997a5cab17/qualify_actual_swift_sources.py\\\", line 1444, in <module>\\n    qualify_actual_swift_sources()\\n  File \\\"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_5f72e9b2b78d4333997b96997a5cab17/qualify_actual_swift_sources.py\\\", line 1379, in qualify_actual_swift_sources\\n    require(qual_metadata(Path(row[\\\"reference\\\"][\\\"path\\\"]).lstat()) == row[\\\"metadata\\\"],\\n  File \\\"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_5f72e9b2b78d4333997b96997a5cab17/qualify_actual_swift_sources.py\\\", line 105, in require\\n    raise ValueError(reason)\\nValueError: Exact prior qualified artifact inode and metadata required\"}}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "job": {
+      "id": "job_a61d45a4becc",
+      "type": "job_result",
+      "source": "script_run@host_4b47bdb65d00e49d",
+      "severity": "warning",
+      "tool": "script_run",
+      "host": "host_4b47bdb65d00e49d",
+      "status": "failed",
+      "exit_code": 1,
+      "created_at": 1795998585.0143178,
+      "started_at": "2026-11-30T00:29:45.079114+00:00",
+      "finished_at": "2026-11-30T00:29:45.161975+00:00",
+      "duration_s": 0.08,
+      "error": null,
+      "output_truncated": false,
+      "timeout_s": 300,
+      "read": false,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": "{\"numericAdmission\": {\"freeBytes\": 5222993920, \"memoryAvailableBytes\": 5098651648, \"memoryOriginal\": {\"availableBytes\": 5098651648, \"counterCount\": 15, \"flavor\": 2, \"freeBytes\": 420823040, \"inactiveBytes\": 4677828608, \"method\": \"Mach HOST_VM_INFO free_count plus inactive_count; no purgeable double count\", \"pageBytes\": 16384}, \"requiredFreeBytes\": 2396363115, \"requiredMemoryBytes\": 536870912, \"unix\": 1795998585.1561449}}\nTraceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_5f72e9b2b78d4333997b96997a5cab17/qualify_actual_swift_sources.py\", line 1444, in <module>\n    qualify_actual_swift_sources()\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_5f72e9b2b78d4333997b96997a5cab17/qualify_actual_swift_sources.py\", line 1379, in qualify_actual_swift_sources\n    require(qual_metadata(Path(row[\"reference\"][\"path\"]).lstat()) == row[\"metadata\"],\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_5f72e9b2b78d4333997b96997a5cab17/qualify_actual_swift_sources.py\", line 105, in require\n    raise ValueError(reason)\nValueError: Exact prior qualified artifact inode and metadata required"
+    }
+  },
+  "isError": false
+}

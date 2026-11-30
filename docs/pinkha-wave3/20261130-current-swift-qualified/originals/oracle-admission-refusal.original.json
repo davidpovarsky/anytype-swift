@@ -1,0 +1,36 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"job\":{\"id\":\"job_f03eeb4705ff\",\"type\":\"job_result\",\"source\":\"script_run@host_299cf75f6b338ecd\",\"severity\":\"warning\",\"tool\":\"script_run\",\"host\":\"host_299cf75f6b338ecd\",\"status\":\"failed\",\"exit_code\":1,\"created_at\":1795997722.8799026,\"started_at\":\"2026-11-30T00:15:22.967479+00:00\",\"finished_at\":\"2026-11-30T00:15:23.220797+00:00\",\"duration_s\":0.25,\"error\":null,\"output_truncated\":false,\"timeout_s\":300,\"read\":false,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"{\\\"admission\\\": {\\\"archiveBytes\\\": 13998443, \\\"at\\\": 1795997723.023464, \\\"concurrentReserveBytes\\\": 134217728, \\\"controlsIndexesReceiptsBudgetBytes\\\": 33554432, \\\"freeBytes\\\": 760274944, \\\"liveFloorBytes\\\": 2147483648, \\\"memoryAvailableBytes\\\": 3544145920, \\\"memoryFloorBytes\\\": 536870912, \\\"originalCopiesPerArchive\\\": 1, \\\"ownedAllowanceBytes\\\": 114661739, \\\"priorRefusal\\\": null, \\\"requiredFreeBytes\\\": 2396363115, \\\"selectedOriginalsBudgetBytes\\\": 67108864, \\\"status\\\": \\\"OBSERVED_BEFORE_ANY_TARGET_WRITE\\\"}}\\nTraceback (most recent call last):\\n  File \\\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_7163776c19094204b757225487356c01/intake_swift_originals.py\\\", line 44, in <module>\\n    require(admission[\\\"freeBytes\\\"]>=FLOOR+RESERVE+OWNED and admission[\\\"memoryAvailableBytes\\\"]>=admission[\\\"memoryFloorBytes\\\"],\\\"single-copy exact archive and custody intake fresh admission\\\")\\n  File \\\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_7163776c19094204b757225487356c01/intake_swift_originals.py\\\", line 9, in require\\n    if not ok: raise ValueError(why)\\n               ^^^^^^^^^^^^^^^^^^^^^\\nValueError: single-copy exact archive and custody intake fresh admission\"}}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "job": {
+      "id": "job_f03eeb4705ff",
+      "type": "job_result",
+      "source": "script_run@host_299cf75f6b338ecd",
+      "severity": "warning",
+      "tool": "script_run",
+      "host": "host_299cf75f6b338ecd",
+      "status": "failed",
+      "exit_code": 1,
+      "created_at": 1795997722.8799026,
+      "started_at": "2026-11-30T00:15:22.967479+00:00",
+      "finished_at": "2026-11-30T00:15:23.220797+00:00",
+      "duration_s": 0.25,
+      "error": null,
+      "output_truncated": false,
+      "timeout_s": 300,
+      "read": false,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": "{\"admission\": {\"archiveBytes\": 13998443, \"at\": 1795997723.023464, \"concurrentReserveBytes\": 134217728, \"controlsIndexesReceiptsBudgetBytes\": 33554432, \"freeBytes\": 760274944, \"liveFloorBytes\": 2147483648, \"memoryAvailableBytes\": 3544145920, \"memoryFloorBytes\": 536870912, \"originalCopiesPerArchive\": 1, \"ownedAllowanceBytes\": 114661739, \"priorRefusal\": null, \"requiredFreeBytes\": 2396363115, \"selectedOriginalsBudgetBytes\": 67108864, \"status\": \"OBSERVED_BEFORE_ANY_TARGET_WRITE\"}}\nTraceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_7163776c19094204b757225487356c01/intake_swift_originals.py\", line 44, in <module>\n    require(admission[\"freeBytes\"]>=FLOOR+RESERVE+OWNED and admission[\"memoryAvailableBytes\"]>=admission[\"memoryFloorBytes\"],\"single-copy exact archive and custody intake fresh admission\")\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_7163776c19094204b757225487356c01/intake_swift_originals.py\", line 9, in require\n    if not ok: raise ValueError(why)\n               ^^^^^^^^^^^^^^^^^^^^^\nValueError: single-copy exact archive and custody intake fresh admission"
+    }
+  },
+  "isError": false
+}

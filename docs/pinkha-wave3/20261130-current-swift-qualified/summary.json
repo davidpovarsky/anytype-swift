@@ -1,0 +1,164 @@
+{
+  "schema": "pinkha-actual-Swift-source-qualification-summary-v1",
+  "status": "PASS_COMPLETE_ORIGINAL_GENERATION_REUSE_AND_CURRENT_PROTOCOL_TYPECHECK",
+  "typecheckRun": {
+    "runID": "46325261019",
+    "attempt": 1,
+    "workflowSourceCommit": "93ecff675de88b28cc06636feb55746252d7804e",
+    "jobID": "141542458351",
+    "job": "current-swift"
+  },
+  "generationOrigin": {
+    "jobID": "141511502809",
+    "priorFailureRelabelled": false,
+    "priorPhaseStatus": "FAIL",
+    "runAttempt": "1",
+    "runID": "46315551150",
+    "sameRunGenerationClaimed": false,
+    "workflowSourceCommit": "6f857df53f1c3541a813ddce0b2d615740d8c62a"
+  },
+  "sourceManifestSHA256": "49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35",
+  "heartTree": "dad635461d6f3b178e34ce89ebae585b2fc45167",
+  "originalConsumerCommit": "cb9430da8b84e4e0c3c54ab3d3aa63de57cfed5d",
+  "actualTypecheck": {
+    "argv": [
+      "xcrun",
+      "swiftc",
+      "-typecheck",
+      "-module-name",
+      "OtzariaGeneratedProtocolMessages",
+      "-I",
+      "/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46325261019-1/phases/swift-generation/swiftprotobuf-module",
+      "@/Users/runner/work/_temp/pinkha-current-native-49d16088d173-46325261019-1/phases/swift-generation/candidate-swift-generated-inputs.rsp"
+    ],
+    "exitCode": 0,
+    "group": 3283,
+    "closure": "ABSENT_ESRCH",
+    "elapsedSeconds": 535.1228029727936,
+    "logBytes": 0,
+    "originalResultGitBlob": "4baa6f7636da0f8a2c33dba1fb3b1f9d5166366c"
+  },
+  "completeSource": {
+    "before": 712,
+    "generated": 700,
+    "selected": 716,
+    "protected": 19,
+    "protocol": 692,
+    "modules": {
+      "Modules/ProtobufMessages": 711,
+      "Modules/Services": 5
+    },
+    "additions": 4,
+    "modifications": 4,
+    "deletions": 0
+  },
+  "qualification": {
+    "job": "job_3fa14722b6de",
+    "elapsedSeconds": 0.82,
+    "children": 0,
+    "downloads": 0,
+    "compilerInvocations": 0,
+    "proofGitBlob": "cb298aa4207ce8870184bc8b5ca7a7330c9c5abc",
+    "terminal": {
+      "bytes": 22763,
+      "path": "/Users/m1/builds/pinkha-current-swift-run-46325261019-20261130-1/qualification3/execution.original.json",
+      "sha256": "dcc295ac09137a7a33b2ebde5fc8684ac9bec148dc8412d9fb54bb5795a41362"
+    }
+  },
+  "archiveCustody": [
+    {
+      "role": "owner",
+      "archive": {
+        "bytes": 1798097,
+        "mode": 384,
+        "path": "/Users/m1/builds/pinkha-current-swift-run-46325261019-20261130-1/owner.evidence.original.zip",
+        "sha256": "73bdb4c8ea3bf792777c5e2971754838f5a8704793fba17c1d3a5c94637ca814"
+      },
+      "memberCount": 72,
+      "expandedBytes": 2640088,
+      "memberIndex": {
+        "bytes": 20009,
+        "mode": 384,
+        "path": "/Users/m1/builds/pinkha-current-swift-run-46325261019-20261130-1/owner.zip-members.original.json",
+        "sha256": "7067ead6292d81a2dd1ea4e1fe2bfb3cdc714ff7d97faff93521a3920507f5d7"
+      }
+    },
+    {
+      "role": "swift",
+      "archive": {
+        "bytes": 12200346,
+        "mode": 384,
+        "path": "/Users/m1/builds/pinkha-current-swift-run-46325261019-20261130-1/swift.evidence.original.zip",
+        "sha256": "1cb4e948700facb95c83d1ff14bf64353d9340244befd861cfb77276805a4019"
+      },
+      "memberCount": 1627,
+      "expandedBytes": 48323882,
+      "memberIndex": {
+        "bytes": 571146,
+        "mode": 384,
+        "path": "/Users/m1/builds/pinkha-current-swift-run-46325261019-20261130-1/swift.zip-members.original.json",
+        "sha256": "76bc21a3e05c861c00130911534ac561a121caf7be3e1eebea0d0bc40595c8d1"
+      }
+    }
+  ],
+  "sourceFix": {
+    "helperGitBlob": "1cbb77ab87205d02aec4886d48cd1722c520e444",
+    "callerGitBlob": "3ddb46a8a64a7e639bc8a725bfa66c6cc95131bd",
+    "inverseGitBlob": "3c33be9b07518a5296064841dcaea4feefa7d51d",
+    "actual15InputCopyProofGitBlob": "6191b4083da4dd8ec7f488bfc602cebfd61b3976",
+    "scope": "Two splices confined to verify_swift_predecessor; original exact Heart refs and complete source maps retained; only exact candidate-heart copies admitted; caller only hash follower."
+  },
+  "historicalFiveTests": {
+    "sourceGitBlob": "10cc27ada912bda91ae259835660fd0ec4a52f6a",
+    "actualHandoffGitBlob": "c37cbc1bc378beaad86ff558efa744750a9b085b",
+    "actualLogGitBlob": "a1161a5b77c1a5be6c139882f34ed35b40b8a248",
+    "exercisedDefinitionsWholeUnchanged": true,
+    "verifySwiftPredecessorExercised": false,
+    "newHeartCopyBranchEvidence": "actual original two current artifacts and two preserved predecessor artifacts, all 15 exact copy rows",
+    "testsReplayed": 0
+  },
+  "preservedRefusals": [
+    {
+      "role": "original Oracle numeric intake refusal",
+      "job": "job_f03eeb4705ff",
+      "gitBlob": "b694671b8d0e4ea7e03739845a79468f8a203158"
+    },
+    {
+      "role": "qualifier nanosecond transport precision refusal before mkdir",
+      "job": "job_a61d45a4becc",
+      "gitBlob": "4ebc761765b676b4266702e98f198c37fb5e3cd5"
+    },
+    {
+      "role": "qualifier missing uploaded source-role assumption",
+      "job": "job_33bb0146d739",
+      "gitBlob": "62be5b42dd88d5749651a33e50464d6ddcf7afcf"
+    }
+  ],
+  "resource": {
+    "freeBytes": 6341394432,
+    "memoryAvailableBytes": 4302651392,
+    "memoryOriginal": {
+      "availableBytes": 4302651392,
+      "counterCount": 15,
+      "flavor": 2,
+      "freeBytes": 65077248,
+      "inactiveBytes": 4237574144,
+      "method": "Mach HOST_VM_INFO free_count plus inactive_count; no purgeable double count",
+      "pageBytes": 16384
+    },
+    "requiredFreeBytes": 2396363115,
+    "requiredMemoryBytes": 536870912,
+    "unix": 1795999098.193886
+  },
+  "ownedEvidenceAllocatedPeakBytes": 23674880,
+  "peakResidentBytes": 144687104,
+  "priorFailureRelabelled": false,
+  "sameRunGenerationClaimed": false,
+  "sourcePromoted": false,
+  "AppAccepted": false,
+  "nativeCompilerInvoked": false,
+  "InvocationNativeLink": false,
+  "x86_64Acceptance": false,
+  "signingDecisionMade": false,
+  "RootOwnedNextStep": "Adopt exact8 original afterimages plus separately reviewed current profile/helper followers; satisfy original source-retention mapping and then one full App build."
+}
