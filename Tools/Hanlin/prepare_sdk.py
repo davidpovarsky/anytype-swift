@@ -101,7 +101,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--mode", choices=("packages-v1", "application-v1"), default="packages-v1")
+    parser.add_argument("--application-contract", type=Path,
+                        default=Path(__file__).with_name("application-source.json"))
+    parser.add_argument("--application-cache", type=Path)
     options = parser.parse_args()
+    if options.mode == "application-v1":
+        from application_source import materialize_application
+        record = materialize_application(ROOT, options.source, options.application_contract,
+                                         options.application_cache, check=options.check)
+        print("Verified original HanlinApplication " + record["revision"] + " at " + str(DESTINATION))
+        return
     if options.check:
         verify(DESTINATION)
     elif options.source:
@@ -113,3 +123,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

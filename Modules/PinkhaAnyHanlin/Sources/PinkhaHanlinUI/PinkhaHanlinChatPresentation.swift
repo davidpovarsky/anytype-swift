@@ -1,5 +1,6 @@
 #if canImport(UIKit)
 import PinkhaHanlinCore
+import AI_Hanlin
 import Foundation
 import Observation
 import UIKit
@@ -34,6 +35,12 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
     @ObservationIgnored private weak var scene: UIWindowScene?
     @ObservationIgnored private var agent: HanlinAgentSession?
     @ObservationIgnored private var modelReference: HanlinModelReference?
+    public private(set) var applicationCatalog: HanlinApplicationContext?
+    public private(set) var selectedCatalogModel: HanlinApplicationModel?
+    public private(set) var isPreparingModel = false
+    @ObservationIgnored private var catalogSelectionGeneration = UUID()
+    @ObservationIgnored private var catalogSelectionTask: Task<Void, Never>?
+    @ObservationIgnored private var preparingRunModel = false
     @ObservationIgnored private var running: Task<Void, Never>?
     @ObservationIgnored private var stopping: Task<Void, Never>?
     @ObservationIgnored private var currentRunID: UUID?
@@ -53,7 +60,7 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
     @ObservationIgnored public private(set) var returnReceipt: PinkhaHanlinNavigationHandoff?
 
     private var canStartRun: Bool {
-        isConfigured && !closed && !isStreaming && !isStopping && receiptState.permitsNewRun
+        isConfigured && !closed && !isStreaming && !isStopping && !isPreparingModel && receiptState.permitsNewRun
             && currentRunID == nil
     }
     public var canSend: Bool {
@@ -104,10 +111,76 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
               !controller.isBeingDismissed else { throw HanlinHostError.staleContext }
     }
 
+    public var canSelectCatalogModel: Bool {
+        !closed && !isStreaming && !isStopping && !isPreparingModel
+            && currentRunID == nil && receiptState.permitsNewRun
+    }
+
+    /// Catalog ownership is application-scoped. The actual native session remains
+    /// account/engine/Space-scoped and is checked before opening a settings surface.
+    public func prepareModelCatalog() {
+        guard canSelectCatalogModel else { return }
+        #if DEBUG && targetEnvironment(simulator)
+        guard saveAcceptanceDriver == nil, !saveAcceptancePreparationPending else { return }
+        #endif
+        do {
+            try validateInstallation(for: session)
+            applicationCatalog = try PinkhaHanlinApplicationCatalog.shared.context()
+            errorMessage = nil
+        } catch {
+            errorMessage = PinkhaHanlinStrings.configurationFailed
+        }
+    }
+
+    public func selectCatalogModel(_ selected: HanlinApplicationModel) {
+        guard canSelectCatalogModel, let catalog = applicationCatalog else { return }
+        #if DEBUG && targetEnvironment(simulator)
+        guard saveAcceptanceDriver == nil, !saveAcceptancePreparationPending else { return }
+        #endif
+        do { try validateInstallation(for: session) }
+        catch { errorMessage = PinkhaHanlinStrings.configurationFailed; return }
+        let generation = UUID()
+        catalogSelectionGeneration = generation
+        isPreparingModel = true
+        catalogSelectionTask = Task { @MainActor [weak self] in
+            guard let self else { return }
+            defer {
+                if self.catalogSelectionGeneration == generation {
+                    self.isPreparingModel = false
+                    self.catalogSelectionTask = nil
+                }
+            }
+            do {
+                let prepared = try await catalog.prepareModelForHost(selected.id) { [weak self] in
+                    guard let self, self.catalogSelectionGeneration == generation,
+                          !self.closed, !self.isStopping else { throw HanlinHostError.staleContext }
+                    try self.validateInstallation(for: self.session)
+                }
+                try Task.checkCancellation()
+                guard !self.closed, self.catalogSelectionGeneration == generation,
+                      !self.isStreaming, !self.isStopping, self.currentRunID == nil else {
+                    throw HanlinHostError.staleContext
+                }
+                if let agent = self.agent {
+                    try agent.selectModelEngineForNextRun(prepared.engine)
+                    self.modelReference = prepared.reference
+                } else {
+                    try self.install(engine: prepared.engine, modelReference: prepared.reference)
+                }
+                self.selectedCatalogModel = prepared.model
+                self.errorMessage = nil
+            } catch {
+                if !self.closed, self.catalogSelectionGeneration == generation {
+                    self.errorMessage = PinkhaHanlinStrings.configurationFailed
+                }
+            }
+        }
+    }
+
     /// Credentials are supplied explicitly by the user and live only inside this presentation's
     /// canonical engine. No Keychain/AppGroup discovery, request logging or cross-app credential read.
     public func configure(endpoint: String, model: String, credential: String) {
-        guard !closed, !isConfigured, !isStreaming else { return }
+        guard !closed, !isConfigured, !isStreaming, !isPreparingModel else { return }
         #if DEBUG && targetEnvironment(simulator)
         guard saveAcceptanceDriver == nil, !saveAcceptancePreparationPending else { return }
         #endif
@@ -123,6 +196,12 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
     }
 
     private func install(configuration: HanlinChatModelConfiguration, engine: HanlinAISDKAgentEngine) throws {
+        try install(engine: engine,
+                    modelReference: .init(provider: HanlinAISDKProviderFactory.descriptor(for: configuration).kind.rawValue,
+                                          modelID: configuration.baseModelID))
+    }
+
+    private func install(engine: HanlinAISDKAgentEngine, modelReference: HanlinModelReference) throws {
         guard !closed, !isConfigured, !isStreaming, !isStopping, agent == nil else { throw HanlinHostError.staleContext }
         try validateInstallation(for: session)
         let agent = HanlinAgentSession(identity: session, host: host.integration, engine: engine,
@@ -130,8 +209,7 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
         agent.onHostResult = { [weak self] event in self?.receive(event) }
         agent.onSessionInvalidated = { [weak self] _ in self?.invalidate() }
         self.agent = agent
-        modelReference = .init(provider: HanlinAISDKProviderFactory.descriptor(for: configuration).kind.rawValue,
-                               modelID: configuration.baseModelID)
+        self.modelReference = modelReference
         isConfigured = true
         errorMessage = nil
     }
@@ -429,7 +507,29 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
             }
             do {
                 try self.validateInstallation(for: self.session)
-                let stream = try await agent.stream(messages: history, modelReference: modelReference,
+                var currentModelReference = modelReference
+                var currentSystemPrompt: String?
+                if let catalog = self.applicationCatalog, let selected = self.selectedCatalogModel {
+                    self.preparingRunModel = true
+                    defer { self.preparingRunModel = false }
+                    let generation = self.catalogSelectionGeneration
+                    let prepared = try await catalog.prepareModelForHost(selected.id) { [weak self] in
+                        guard let self, !self.closed, !self.isStopping,
+                              self.catalogSelectionGeneration == generation,
+                              self.currentRunID == runID else { throw HanlinHostError.staleContext }
+                        try self.validateInstallation(for: self.session)
+                    }
+                    try Task.checkCancellation()
+                    guard !self.closed, !self.isStopping, self.currentRunID == runID,
+                          self.catalogSelectionGeneration == generation else { throw HanlinHostError.staleContext }
+                    try agent.selectModelEngineForNextRun(prepared.engine)
+                    self.selectedCatalogModel = prepared.model
+                    self.modelReference = prepared.reference
+                    currentModelReference = prepared.reference
+                    currentSystemPrompt = prepared.systemPrompt
+                }
+                let stream = try await agent.stream(messages: history, systemPrompt: currentSystemPrompt,
+                    modelReference: currentModelReference,
                     maxSteps: 8, presentationReference: "anytype.hanlin@1")
                 for try await event in stream {
                     try Task.checkCancellation()
@@ -483,7 +583,7 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
         // executePresentationTool may still be awaiting original context before
         // reserving an SDK run. Cancel THAT caller too, then join it below; the
         // canonical dispatcher still owns every already-dispatched native write.
-        if currentSaveMessageID != nil { consumer?.cancel() }
+        if currentSaveMessageID != nil || preparingRunModel { consumer?.cancel() }
         stopping = Task { @MainActor [weak self] in
             guard let self else { return }
             do {
@@ -599,6 +699,14 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
         guard !closed else { return }
         hooks.invalidated(session.id, "explicitCloseOrOwner")
         closed = true
+        catalogSelectionGeneration = UUID()
+        let modelPreparation = catalogSelectionTask
+        modelPreparation?.cancel()
+        catalogSelectionTask = nil
+        isPreparingModel = false
+        selectedCatalogModel = nil
+        applicationCatalog = nil
+        preparingRunModel = false
         #if DEBUG && targetEnvironment(simulator)
         let saveAcceptance = saveAcceptanceDriver
         let savePreparation = saveAcceptancePreparationTask
@@ -639,6 +747,7 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
             // boundary before the account owner may release this presentation.
             await stop?.value
             await consumer?.value
+            await modelPreparation?.value
             #if DEBUG && targetEnvironment(simulator)
             await savePreparation?.value
             await saveAcceptance?.drain()
@@ -669,3 +778,4 @@ public enum PinkhaHanlinModelConfiguration {
 }
 
 #endif
+

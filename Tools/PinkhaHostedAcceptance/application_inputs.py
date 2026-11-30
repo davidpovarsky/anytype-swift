@@ -293,7 +293,8 @@ class ApplicationInputs:
         # The reviewed consumer manifests/PBX have one canonical package root.
         require(set(self.spec["consumerManifests"]) == {
             "Anytype.xcodeproj/project.pbxproj", "Modules/PinkhaAnyNative/Package.swift",
-            "Modules/PinkhaAnyHanlin/Package.swift", "Modules/PinkhaAnyUI/Package.swift"},
+            "Modules/PinkhaAnyHanlin/Package.swift", "Modules/PinkhaAnyUI/Package.swift",
+            "Modules/Logger/Package.swift"},
             "Complete original Application consumer package identity must be explicit")
         generation = self.spec["normalGeneration"]
         raw = full_pin(self.h["read_regular"](self.source / relative(generation["originalReceipt"]["repositoryPath"]), RECORD_LIMIT),

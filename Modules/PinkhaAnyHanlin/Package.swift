@@ -15,56 +15,55 @@ let package = Package(
         .executable(name: "PinkhaAnyHanlinProbe", targets: ["PinkhaAnyHanlinProbe"])
     ],
     dependencies: [
-        .package(path: "../../Dependencies/Hanlin/Packages/HanlinAgentSDK"),
-        .package(path: "../../Dependencies/Hanlin/Packages/HanlinPlatform"),
-        .package(path: "../../Dependencies/Hanlin/Packages/HanlinPresentationSDK"),
-        .package(path: "../../Dependencies/Hanlin/Packages/HanlinMiniAppsBridge"),
+        .package(name: "HanlinSDK", path: "../../Dependencies/Hanlin"),
         .package(path: "../PinkhaAnyHost"),
         .package(path: "../PinkhaAnyEngine"),
         .package(path: "../PinkhaAnyIntegration"),
         .package(url: "https://github.com/apple/swift-crypto.git", exact: "3.12.3"),
         .package(url: "https://github.com/swiftlang/swift-markdown.git",
-                 revision: "25cb61d3482054b09ae76ca4f281b1bfe7fe5a43"),
+                 exact: "0.7.3"),
         .package(url: "https://github.com/davidpovarsky/hanlin-streaming-markdown",
-                 revision: "33b9b65bd58200cc64eee382efb30cd0ae68eb83")
+                 revision: "3233b4965317b73f68567b08e8509e4b7205da67")
     ],
     targets: [
         .target(name: "PinkhaHanlinCore", dependencies: [
-            .product(name: "HanlinHostContracts", package: "HanlinAgentSDK"),
-            .product(name: "HanlinPlatformContracts", package: "HanlinPlatform"),
+            .product(name: "HanlinHostContracts", package: "HanlinSDK"),
+            .product(name: "HanlinPlatformContracts", package: "HanlinSDK"),
             .product(name: "Crypto", package: "swift-crypto")
         ], swiftSettings: combinedRuntime ? [.define("PINKHA_DUAL_ENGINE_RUNTIME")] : []),
         .target(name: "PinkhaAnyHanlin", dependencies: [
             "PinkhaHanlinCore", "PinkhaAnyHost", "PinkhaAnyEngine", "PinkhaAnyIntegration",
-            .product(name: "HanlinHostContracts", package: "HanlinAgentSDK"),
-            .product(name: "HanlinPlatformContracts", package: "HanlinPlatform"),
+            .product(name: "HanlinHostContracts", package: "HanlinSDK"),
+            .product(name: "HanlinPlatformContracts", package: "HanlinSDK"),
             .product(name: "Markdown", package: "swift-markdown")
         ]),
         .target(name: "PinkhaHanlinUI", dependencies: [
+            .product(name: "HanlinApplication", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
             "PinkhaHanlinCore", "PinkhaAnyHanlin", "PinkhaAnyHost", "PinkhaAnyEngine", "PinkhaAnyIntegration",
-            .product(name: "HanlinHostContracts", package: "HanlinAgentSDK"),
-            .product(name: "HanlinAgentCore", package: "HanlinAgentSDK", condition: .when(platforms: [.iOS])),
-            .product(name: "HanlinPersistenceAdapters", package: "HanlinAgentSDK", condition: .when(platforms: [.iOS])),
-            .product(name: "HanlinChatCore", package: "HanlinPlatform", condition: .when(platforms: [.iOS])),
-            .product(name: "HanlinScriptUI", package: "HanlinPlatform", condition: .when(platforms: [.iOS])),
-            .product(name: "HanlinChatUI", package: "HanlinPresentationSDK", condition: .when(platforms: [.iOS])),
-            .product(name: "HanlinAgentActivityCore", package: "HanlinPresentationSDK", condition: .when(platforms: [.iOS])),
-            .product(name: "HanlinAgentActivityUI", package: "HanlinPresentationSDK", condition: .when(platforms: [.iOS])),
-            .product(name: "HanlinPresentationKit", package: "HanlinPresentationSDK", condition: .when(platforms: [.iOS])),
+            .product(name: "HanlinHostContracts", package: "HanlinSDK"),
+            .product(name: "HanlinAgentCore", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
+            .product(name: "HanlinPersistenceAdapters", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
+            .product(name: "HanlinChatCore", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
+            .product(name: "HanlinScriptUI", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
+            .product(name: "HanlinChatUI", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
+            .product(name: "HanlinAgentActivityCore", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
+            .product(name: "HanlinAgentActivityUI", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
+            .product(name: "HanlinPresentationKit", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
             .product(name: "SwiftStreamingMarkdown", package: "hanlin-streaming-markdown", condition: .when(platforms: [.iOS])),
-            .product(name: "HanlinMiniAppsBridge", package: "HanlinMiniAppsBridge", condition: .when(platforms: [.iOS])),
-            .product(name: "HanlinMiniAppsPicker", package: "HanlinMiniAppsBridge", condition: .when(platforms: [.iOS]))
+            .product(name: "HanlinMiniAppsBridge", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
+            .product(name: "HanlinMiniAppsPicker", package: "HanlinSDK", condition: .when(platforms: [.iOS]))
         ], resources: [.process("Resources")]),
         .executableTarget(name: "PinkhaAnyHanlinProbe", dependencies: [
             "PinkhaAnyHanlin", "PinkhaHanlinCore", "PinkhaAnyHost", "PinkhaAnyEngine", "PinkhaAnyIntegration",
-            .product(name: "HanlinHostContracts", package: "HanlinAgentSDK"),
-            .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")
+            .product(name: "HanlinHostContracts", package: "HanlinSDK"),
+            .product(name: "HanlinPlatformContracts", package: "HanlinSDK")
         ]),
         .testTarget(name: "PinkhaAnyHanlinTests", dependencies: [
             "PinkhaAnyHanlin", "PinkhaHanlinCore", "PinkhaAnyHost", "PinkhaAnyEngine", "PinkhaAnyIntegration",
-            .product(name: "HanlinHostContracts", package: "HanlinAgentSDK"),
-            .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")
+            .product(name: "HanlinHostContracts", package: "HanlinSDK"),
+            .product(name: "HanlinPlatformContracts", package: "HanlinSDK")
         ])
     ],
     swiftLanguageModes: [.v6]
 )
+

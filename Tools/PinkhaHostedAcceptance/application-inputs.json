@@ -39,14 +39,19 @@
       "sha256": "19f851b1168dd50f73782ea0bd0bf7884f759de7b1baa087c76f0c5bc588551e"
     },
     "Modules/PinkhaAnyHanlin/Package.swift": {
-      "gitBlob": "e64e9d080505771cbc8d737f4b0eb289dd0e00dc",
-      "bytes": 4360,
-      "sha256": "a91403919d9a797ede3c4d05e951250fcb4e09966ef761a9e03fe0ef1727330c"
+      "gitBlob": "1f907b31f24f1293586be97f3175399909291a06",
+      "bytes": 4322,
+      "sha256": "14a0ad16c475d0d5428d6c628dbabe5609b1a93ceb0b689bd396af48c786fd25"
     },
     "Modules/PinkhaAnyUI/Package.swift": {
       "gitBlob": "3f96ed1f18b809293052de13700687ebf5b7cffd",
       "bytes": 2420,
       "sha256": "646934eb2b728de0f6797ad0d41b05d0c5274e1429f94e90b5de5c6015dab984"
+    },
+    "Modules/Logger/Package.swift": {
+      "gitBlob": "d2a04fe9b27dd239d1e587195746ebdf2db20949",
+      "bytes": 1403,
+      "sha256": "9698e55cd9c0aa0c69119471eed50b48119b4f27e2fa295ad5fa24245af9ed62"
     }
   },
   "owner": {
@@ -71,7 +76,11 @@
     "historicalSourceContractGit": "ccf5397c1bf7e634329a72588e4e91be53b89200",
     "actualRun": null
   },
-  "nativeCatalog": null,
+  "nativeCatalog": {
+    "gitBlob": "4e35a7eed958b03bbd817208263dbc9f1161eb2d",
+    "bytes": 29918,
+    "sha256": "add212d25fd778de3fa12d9293baa1ea2e0505cd61167bb8e7d9755ade9625d7"
+  },
   "expectedApplicationSourceCount": 533,
   "originalSeed": {
     "repositoryPath": "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
@@ -79,11 +88,1216 @@
     "bytes": 15183,
     "sha256": "01be58812e6f2c0bd6c8da464f8242a2d986d39db51cf85f8febe721ef83a11f"
   },
-  "authoredInputSeed": null,
-  "seedOperations": null,
-  "seedPinChanges": null,
-  "approvedPins": null,
-  "expectedRemoteIdentities": null,
+  "authoredInputSeed": {
+    "gitBlob": "8b3d8481536f0267760ed8b3dfe609f0775aefa8",
+    "bytes": 20820,
+    "sha256": "2d6cc976c6a26fe2cb491a95ec5231c82823c4b89dac8fc39eacfb8c2b0d293b"
+  },
+  "seedOperations": [
+    {
+      "offset": 98,
+      "before": "[\n    {\n      \"identity\" : \"a2ui\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/a2ui-project/a2ui\",\n      \"state\" : {\n        \"revision\" : \"3ed9601862ecc78027e20ac80ad8b1b98a5d9079\"\n      }\n    },\n    {\n      \"identity\" : \"abseil-cpp-binary\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/google/abseil-cpp-binary.git\",\n      \"state\" : {\n        \"revision\" : \"194a6706acbd25e4ef639bcaddea16e8758a3e27\",\n        \"version\" : \"1.2024011602.0\"\n      }\n    },\n    {\n      \"identity\" : \"amplitude-swift\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/amplitude/Amplitude-Swift\",\n      \"state\" : {\n        \"revision\" : \"227c2bbc578e9e03bc7b2033da02937c06e476c6\",\n        \"version\" : \"1.13.7\"\n      }\n    },\n    {\n      \"identity\" : \"amplitudecore-swift\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/amplitude/AmplitudeCore-Swift.git\",\n      \"state\" : {\n        \"revision\" : \"13fd0eb0aa080816ffa409669758b2e8787322b2\",\n        \"version\" : \"1.1.0\"\n      }\n    },\n    {\n      \"identity\" : \"analytics-connector-ios\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/amplitude/analytics-connector-ios.git\",\n      \"state\" : {\n        \"revision\" : \"4adbfe85486e6dcdcdca5fa9362097ffe5ec712b\",\n        \"version\" : \"1.3.1\"\n      }\n    },\n    {\n      \"identity\" : \"any-crypto-swift\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/anyproto/any-crypto-swift\",\n      \"state\" : {\n        \"revision\" : \"0d7429888f8ec60d1730341ff1122d5ddf0ff1ab\",\n        \"version\" : \"1.0.1\"\n      }\n    },\n    {\n      \"identity\" : \"app-check\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/google/app-check.git\",\n      \"state\" : {\n        \"revision\" : \"61b85103a1aeed8218f17c794687781505fbbef5\",\n        \"version\" : \"11.2.0\"\n      }\n    },\n    {\n      \"identity\" : \"bigint\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/attaswift/BigInt.git\",\n      \"state\" : {\n        \"revision\" : \"d013a2b66ee468aade6da1f26c6d55cb6cd2e9ad\",\n        \"version\" : \"5.5.2\"\n      }\n    },\n    {\n      \"identity\" : \"cache\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/hyperoslo/Cache.git\",\n      \"state\" : {\n        \"revision\" : \"24e47109e31b2031cb26e25cc1b81b607496066c\",\n        \"version\" : \"7.4.0\"\n      }\n    },\n    {\n      \"identity\" : \"confettiswiftui\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/simibac/ConfettiSwiftUI.git\",\n      \"state\" : {\n        \"revision\" : \"f45961f97bbae6fff6e2e64546fea0189425ad92\",\n        \"version\" : \"1.1.0\"\n      }\n    },\n    {\n      \"identity\" : \"devicekit\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/devicekit/DeviceKit\",\n      \"state\" : {\n        \"revision\" : \"fe41d18eccd92a115cffaa35dfff03018c67e635\",\n        \"version\" : \"5.2.2\"\n      }\n    },\n    {\n      \"identity\" : \"equatable\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/ordo-one/equatable\",\n      \"state\" : {\n        \"revision\" : \"597c2bb34af0c51331eb3b5e705f942d8ee20daa\",\n        \"version\" : \"1.4.1\"\n      }\n    },\n    {\n      \"identity\" : \"factory\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/hmlongco/Factory\",\n      \"state\" : {\n        \"branch\" : \"2.3.1\",\n        \"revision\" : \"8ca11a7bd1ede031e8e6d7a912bb116e2e43961b\"\n      }\n    },\n    {\n      \"identity\" : \"firebase-ios-sdk\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/firebase/firebase-ios-sdk\",\n      \"state\" : {\n        \"revision\" : \"6318278e8e64d21f0fdcc69004395e4d34048aaf\",\n        \"version\" : \"11.8.1\"\n      }\n    },\n    {\n      \"identity\" : \"floatingpanel\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/scenee/FloatingPanel\",\n      \"state\" : {\n        \"revision\" : \"22d46c526084724a718b8c39ab77f12452712cc7\",\n        \"version\" : \"2.8.3\"\n      }\n    },\n    {\n      \"identity\" : \"googleappmeasurement\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/google/GoogleAppMeasurement.git\",\n      \"state\" : {\n        \"revision\" : \"be0881ff728eca210ccb628092af400c086abda3\",\n        \"version\" : \"11.7.0\"\n      }\n    },\n    {\n      \"identity\" : \"googledatatransport\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/google/GoogleDataTransport.git\",\n      \"state\" : {\n        \"revision\" : \"617af071af9aa1d6a091d59a202910ac482128f9\",\n        \"version\" : \"10.1.0\"\n      }\n    },\n    {\n      \"identity\" : \"googleutilities\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/google/GoogleUtilities.git\",\n      \"state\" : {\n        \"revision\" : \"53156c7ec267db846e6b64c9f4c4e31ba4cf75eb\",\n        \"version\" : \"8.0.2\"\n      }\n    },\n    {\n      \"identity\" : \"grpc-binary\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/google/grpc-binary.git\",\n      \"state\" : {\n        \"revision\" : \"f56d8fc3162de9a498377c7b6cea43431f4f5083\",\n        \"version\" : \"1.65.1\"\n      }\n    },\n    {\n      \"identity\" : \"gtm-session-fetcher\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/google/gtm-session-fetcher.git\",\n      \"state\" : {\n        \"revision\" : \"3cdb78efb79b4a5383c3911488d8025bfc545b5e\",\n        \"version\" : \"4.3.0\"\n      }\n    },\n    {\n      \"identity\" : \"hanlin-streaming-markdown\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/davidpovarsky/hanlin-streaming-markdown\",\n      \"state\" : {\n        \"revision\" : \"33b9b65bd58200cc64eee382efb30cd0ae68eb83\"\n      }\n    },\n    {\n      \"identity\" : \"highlightr\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/raspu/Highlightr\",\n      \"state\" : {\n        \"revision\" : \"fa483d37c692961ecc2391eac568ba3d3935e663\",\n        \"version\" : \"2.2.0\"\n      }\n    },\n    {\n      \"identity\" : \"highlightswift\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/appstefan/highlightswift\",\n      \"state\" : {\n        \"revision\" : \"99c431b38a1444a5fd6a4978307fbbefe3a7af53\"\n      }\n    },\n    {\n      \"identity\" : \"interop-ios-for-google-sdks\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/google/interop-ios-for-google-sdks.git\",\n      \"state\" : {\n        \"revision\" : \"2d12673670417654f08f5f90fdd62926dc3a2648\",\n        \"version\" : \"100.0.0\"\n      }\n    },\n    {\n      \"identity\" : \"iosmath\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/junyan72/iosMath\",\n      \"state\" : {\n        \"revision\" : \"ba9ab7729b151329c54fd895a7c1859981d9484c\"\n      }\n    },\n    {\n      \"identity\" : \"kingfisher\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/onevcat/Kingfisher\",\n      \"state\" : {\n        \"revision\" : \"3db26ab625d194c38e68c1a40e43d1bc12743fe0\",\n        \"version\" : \"8.2.0\"\n      }\n    },\n    {\n      \"identity\" : \"leveldb\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/firebase/leveldb.git\",\n      \"state\" : {\n        \"revision\" : \"a0bc79961d7be727d258d33d5a6b2f1023270ba1\",\n        \"version\" : \"1.22.5\"\n      }\n    },\n    {\n      \"identity\" : \"nanopb\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/firebase/nanopb.git\",\n      \"state\" : {\n        \"revision\" : \"b7e1104502eca3a213b46303391ca4d3bc8ddec1\",\n        \"version\" : \"2.30910.0\"\n      }\n    },\n    {\n      \"identity\" : \"opentelemetry-swift-core\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/open-telemetry/opentelemetry-swift-core.git\",\n      \"state\" : {\n        \"revision\" : \"c6fcee77cfc21ba400366f12475217c7b6e1d605\",\n        \"version\" : \"2.6.0\"\n      }\n    },\n    {\n      \"identity\" : \"promises\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/google/promises.git\",\n      \"state\" : {\n        \"revision\" : \"540318ecedd63d883069ae7f1ed811a2df00b6ac\",\n        \"version\" : \"2.4.0\"\n      }\n    },\n    {\n      \"identity\" : \"pulse\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/kean/Pulse\",\n      \"state\" : {\n        \"branch\" : \"5.1.2\",\n        \"revision\" : \"c102aaa266ac69a26d08ee6861da710283988e3b\"\n      }\n    },\n    {\n      \"identity\" : \"qrcode\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/dagronf/QRCode\",\n      \"state\" : {\n        \"revision\" : \"ea4047a7777bae470adc140cd94bfa5396a96202\",\n        \"version\" : \"27.11.0\"\n      }\n    },\n    {\n      \"identity\" : \"sentry-cocoa\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/getsentry/sentry-cocoa\",\n      \"state\" : {\n        \"revision\" : \"cf44aa8cb4147f39e698c1f28be0b6b2c89f79d2\",\n        \"version\" : \"8.58.2\"\n      }\n    },\n    {\n      \"identity\" : \"shimmerswift\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/BeauNouvelle/ShimmerSwift\",\n      \"state\" : {\n        \"revision\" : \"f1a4366f74329c313e9528bcbe5286eacc750c05\",\n        \"version\" : \"2.2.0\"\n      }\n    },\n    {\n      \"identity\" : \"swift-ai-sdk\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/davidpovarsky/swift-ai-sdk.git\",\n      \"state\" : {\n        \"revision\" : \"abf0921c6e89e6521cc2b510ff11016b45a0ef08\"\n      }\n    },\n    {\n      \"identity\" : \"swift-argument-parser\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/apple/swift-argument-parser\",\n      \"state\" : {\n        \"revision\" : \"6a52f3251125d74daf04fcbd5e6f08a75d074382\",\n        \"version\" : \"1.8.2\"\n      }\n    },\n    {\n      \"identity\" : \"swift-asn1\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/apple/swift-asn1.git\",\n      \"state\" : {\n        \"revision\" : \"a54383ada6cecde007d374f58f864e29370ba5c3\",\n        \"version\" : \"1.3.2\"\n      }\n    },\n    {\n      \"identity\" : \"swift-async-algorithms\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/apple/swift-async-algorithms\",\n      \"state\" : {\n        \"branch\" : \"1.0.3\",\n        \"revision\" : \"4c3ea81f81f0a25d0470188459c6d4bf20cf2f97\"\n      }\n    },\n    {\n      \"identity\" : \"swift-atomics\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/apple/swift-atomics.git\",\n      \"state\" : {\n        \"revision\" : \"0442cb5a3f98ab802acb777929fdb446bda11a34\",\n        \"version\" : \"1.3.1\"\n      }\n    },\n    {\n      \"identity\" : \"swift-cmark\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/swiftlang/swift-cmark.git\",\n      \"state\" : {\n        \"revision\" : \"08ddb528923cc1a6527e02b7a1aee9e516ca749a\",\n        \"version\" : \"0.9.0\"\n      }\n    },\n    {\n      \"identity\" : \"swift-collections\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/apple/swift-collections.git\",\n      \"state\" : {\n        \"revision\" : \"7b847a3b7008b2dc2f47ca3110d8c782fb2e5c7e\",\n        \"version\" : \"1.3.0\"\n      }\n    },\n    {\n      \"identity\" : \"swift-crypto\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/apple/swift-crypto.git\",\n      \"state\" : {\n        \"revision\" : \"e8d6eba1fef23ae5b359c46b03f7d94be2f41fed\",\n        \"version\" : \"3.12.3\"\n      }\n    },\n    {\n      \"identity\" : \"swift-json-schema\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/ajevans99/swift-json-schema\",\n      \"state\" : {\n        \"revision\" : \"c0a9375ea9cd3fd47d875c98ed7f027ea61c03cb\",\n        \"version\" : \"0.13.2\"\n      }\n    },\n    {\n      \"identity\" : \"swift-log\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/apple/swift-log\",\n      \"state\" : {\n        \"branch\" : \"1.4.2\",\n        \"revision\" : \"5d66f7ba25daf4f94100e7022febf3c75e37a6c7\"\n      }\n    },\n    {\n      \"identity\" : \"swift-markdown\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/swiftlang/swift-markdown.git\",\n      \"state\" : {\n        \"revision\" : \"25cb61d3482054b09ae76ca4f281b1bfe7fe5a43\"\n      }\n    },\n    {\n      \"identity\" : \"swift-protobuf\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/apple/swift-protobuf\",\n      \"state\" : {\n        \"branch\" : \"1.32.0\",\n        \"revision\" : \"c6fe6442e6a64250495669325044052e113e990c\"\n      }\n    },\n    {\n      \"identity\" : \"swift-qrcode-generator\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/dagronf/swift-qrcode-generator\",\n      \"state\" : {\n        \"revision\" : \"2b1980b825f08a81ccc762b0c4d17fcde9d5e953\",\n        \"version\" : \"2.0.2\"\n      }\n    },\n    {\n      \"identity\" : \"swift-syntax\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/swiftlang/swift-syntax.git\",\n      \"state\" : {\n        \"revision\" : \"0687f71944021d616d34d922343dcef086855920\",\n        \"version\" : \"600.0.1\"\n      }\n    },\n    {\n      \"identity\" : \"swiftentrykit\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/huri000/SwiftEntryKit\",\n      \"state\" : {\n        \"revision\" : \"5ad36cccf0c4b9fea32f4e9b17a8e38f07563ef0\",\n        \"version\" : \"2.0.0\"\n      }\n    },\n    {\n      \"identity\" : \"swiftimagereadwrite\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/dagronf/SwiftImageReadWrite\",\n      \"state\" : {\n        \"revision\" : \"42ace2412279f18bc264bc306e96b51c36e12a33\",\n        \"version\" : \"1.9.2\"\n      }\n    },\n    {\n      \"identity\" : \"swiftsoup\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/scinfu/SwiftSoup\",\n      \"state\" : {\n        \"revision\" : \"bba848db50462894e7fc0891d018dfecad4ef11e\"\n      }\n    },\n    {\n      \"identity\" : \"swiftui-shimmer\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/markiv/SwiftUI-Shimmer\",\n      \"state\" : {\n        \"revision\" : \"0226e21f9bf355d40e07e5f5e1c33679d50e167f\",\n        \"version\" : \"1.5.1\"\n      }\n    },\n    {\n      \"identity\" : \"swiftyjson\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/SwiftyJSON/SwiftyJSON.git\",\n      \"state\" : {\n        \"revision\" : \"b3dcd7dbd0d488e1a7077cb33b00f2083e382f07\",\n        \"version\" : \"5.0.1\"\n      }\n    },\n    {\n      \"identity\" : \"torahinspectorkit\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/davidpovarsky/TorahInspectorKit.git\",\n      \"state\" : {\n        \"revision\" : \"414e0d3e95d53509381d233a23fcdd28ef24167a\"\n      }\n    },\n    {\n      \"identity\" : \"wrappinghstack\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/ksemianov/WrappingHStack\",\n      \"state\" : {\n        \"revision\" : \"3300f68b6bf5f8a75ee7ca8a40f136a558053d10\",\n        \"version\" : \"0.2.0\"\n      }\n    },\n    {\n      \"identity\" : \"zipfoundation\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/weichsel/ZIPFoundation\",\n      \"state\" : {\n        \"revision\" : \"02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0\",\n        \"version\" : \"0.9.19\"\n      }\n    }\n  ]",
+      "after": "[\n    {\n      \"identity\" : \"a2ui\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/a2ui-project/a2ui\",\n      \"state\" : {\n        \"revision\" : \"3ed9601862ecc78027e20ac80ad8b1b98a5d9079\"\n      }\n    },\n    {\n      \"identity\" : \"abseil-cpp-binary\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/google/abseil-cpp-binary.git\",\n      \"state\" : {\n        \"revision\" : \"194a6706acbd25e4ef639bcaddea16e8758a3e27\",\n        \"version\" : \"1.2024011602.0\"\n      }\n    },\n    {\n      \"identity\" : \"amplitude-swift\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/amplitude/Amplitude-Swift\",\n      \"state\" : {\n        \"revision\" : \"227c2bbc578e9e03bc7b2033da02937c06e476c6\",\n        \"version\" : \"1.13.7\"\n      }\n    },\n    {\n      \"identity\" : \"amplitudecore-swift\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/amplitude/AmplitudeCore-Swift.git\",\n      \"state\" : {\n        \"revision\" : \"13fd0eb0aa080816ffa409669758b2e8787322b2\",\n        \"version\" : \"1.1.0\"\n      }\n    },\n    {\n      \"identity\" : \"analytics-connector-ios\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/amplitude/analytics-connector-ios.git\",\n      \"state\" : {\n        \"revision\" : \"4adbfe85486e6dcdcdca5fa9362097ffe5ec712b\",\n        \"version\" : \"1.3.1\"\n      }\n    },\n    {\n      \"identity\" : \"any-crypto-swift\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/anyproto/any-crypto-swift\",\n      \"state\" : {\n        \"revision\" : \"0d7429888f8ec60d1730341ff1122d5ddf0ff1ab\",\n        \"version\" : \"1.0.1\"\n      }\n    },\n    {\n      \"identity\" : \"app-check\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/google/app-check.git\",\n      \"state\" : {\n        \"revision\" : \"61b85103a1aeed8218f17c794687781505fbbef5\",\n        \"version\" : \"11.2.0\"\n      }\n    },\n    {\n      \"identity\" : \"bigint\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/attaswift/BigInt.git\",\n      \"state\" : {\n        \"revision\" : \"d013a2b66ee468aade6da1f26c6d55cb6cd2e9ad\",\n        \"version\" : \"5.5.2\"\n      }\n    },\n    {\n      \"identity\" : \"bitbytedata\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/tsolomko/BitByteData\",\n      \"state\" : {\n        \"revision\" : \"e1a5443be67daf0833cbb5f4fa3a06a265ca3105\",\n        \"version\" : \"2.1.0\"\n      }\n    },\n    {\n      \"identity\" : \"cache\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/hyperoslo/Cache.git\",\n      \"state\" : {\n        \"revision\" : \"24e47109e31b2031cb26e25cc1b81b607496066c\",\n        \"version\" : \"7.4.0\"\n      }\n    },\n    {\n      \"identity\" : \"confettiswiftui\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/simibac/ConfettiSwiftUI.git\",\n      \"state\" : {\n        \"revision\" : \"f45961f97bbae6fff6e2e64546fea0189425ad92\",\n        \"version\" : \"1.1.0\"\n      }\n    },\n    {\n      \"identity\" : \"corexlsx\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/CoreOffice/CoreXLSX\",\n      \"state\" : {\n        \"revision\" : \"1391f3832ea2eeee5186ea8abb81ea49ed0609cc\"\n      }\n    },\n    {\n      \"identity\" : \"devicekit\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/devicekit/DeviceKit\",\n      \"state\" : {\n        \"revision\" : \"fe41d18eccd92a115cffaa35dfff03018c67e635\",\n        \"version\" : \"5.2.2\"\n      }\n    },\n    {\n      \"identity\" : \"equatable\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/ordo-one/equatable\",\n      \"state\" : {\n        \"revision\" : \"597c2bb34af0c51331eb3b5e705f942d8ee20daa\",\n        \"version\" : \"1.4.1\"\n      }\n    },\n    {\n      \"identity\" : \"eventsource\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/mattt/eventsource.git\",\n      \"state\" : {\n        \"revision\" : \"e83f076811f32757305b8bf69ac92d05626ffdd7\",\n        \"version\" : \"1.1.0\"\n      }\n    },\n    {\n      \"identity\" : \"factory\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/hmlongco/Factory\",\n      \"state\" : {\n        \"branch\" : \"2.3.1\",\n        \"revision\" : \"8ca11a7bd1ede031e8e6d7a912bb116e2e43961b\"\n      }\n    },\n    {\n      \"identity\" : \"firebase-ios-sdk\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/firebase/firebase-ios-sdk\",\n      \"state\" : {\n        \"revision\" : \"6318278e8e64d21f0fdcc69004395e4d34048aaf\",\n        \"version\" : \"11.8.1\"\n      }\n    },\n    {\n      \"identity\" : \"floatingpanel\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/scenee/FloatingPanel\",\n      \"state\" : {\n        \"revision\" : \"22d46c526084724a718b8c39ab77f12452712cc7\",\n        \"version\" : \"2.8.3\"\n      }\n    },\n    {\n      \"identity\" : \"googleappmeasurement\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/google/GoogleAppMeasurement.git\",\n      \"state\" : {\n        \"revision\" : \"be0881ff728eca210ccb628092af400c086abda3\",\n        \"version\" : \"11.7.0\"\n      }\n    },\n    {\n      \"identity\" : \"googledatatransport\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/google/GoogleDataTransport.git\",\n      \"state\" : {\n        \"revision\" : \"617af071af9aa1d6a091d59a202910ac482128f9\",\n        \"version\" : \"10.1.0\"\n      }\n    },\n    {\n      \"identity\" : \"googleutilities\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/google/GoogleUtilities.git\",\n      \"state\" : {\n        \"revision\" : \"53156c7ec267db846e6b64c9f4c4e31ba4cf75eb\",\n        \"version\" : \"8.0.2\"\n      }\n    },\n    {\n      \"identity\" : \"grpc-binary\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/google/grpc-binary.git\",\n      \"state\" : {\n        \"revision\" : \"f56d8fc3162de9a498377c7b6cea43431f4f5083\",\n        \"version\" : \"1.65.1\"\n      }\n    },\n    {\n      \"identity\" : \"gtm-session-fetcher\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/google/gtm-session-fetcher.git\",\n      \"state\" : {\n        \"revision\" : \"3cdb78efb79b4a5383c3911488d8025bfc545b5e\",\n        \"version\" : \"4.3.0\"\n      }\n    },\n    {\n      \"identity\" : \"hanlin-streaming-markdown\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/davidpovarsky/hanlin-streaming-markdown\",\n      \"state\" : {\n        \"revision\" : \"3233b4965317b73f68567b08e8509e4b7205da67\"\n      }\n    },\n    {\n      \"identity\" : \"highlightr\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/raspu/Highlightr\",\n      \"state\" : {\n        \"revision\" : \"fa483d37c692961ecc2391eac568ba3d3935e663\",\n        \"version\" : \"2.2.0\"\n      }\n    },\n    {\n      \"identity\" : \"highlightswift\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/appstefan/highlightswift\",\n      \"state\" : {\n        \"revision\" : \"99c431b38a1444a5fd6a4978307fbbefe3a7af53\"\n      }\n    },\n    {\n      \"identity\" : \"interop-ios-for-google-sdks\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/google/interop-ios-for-google-sdks.git\",\n      \"state\" : {\n        \"revision\" : \"2d12673670417654f08f5f90fdd62926dc3a2648\",\n        \"version\" : \"100.0.0\"\n      }\n    },\n    {\n      \"identity\" : \"ios-spm\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/NativeScript/ios-spm.git\",\n      \"state\" : {\n        \"revision\" : \"33605a91197dc86bd9f15fecaad6e897223caa8a\",\n        \"version\" : \"9.1.1\"\n      }\n    },\n    {\n      \"identity\" : \"iosmath\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/junyan72/iosMath\",\n      \"state\" : {\n        \"revision\" : \"ba9ab7729b151329c54fd895a7c1859981d9484c\"\n      }\n    },\n    {\n      \"identity\" : \"kingfisher\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/onevcat/Kingfisher\",\n      \"state\" : {\n        \"revision\" : \"3db26ab625d194c38e68c1a40e43d1bc12743fe0\",\n        \"version\" : \"8.2.0\"\n      }\n    },\n    {\n      \"identity\" : \"latexswiftui\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/colinc86/LaTeXSwiftUI\",\n      \"state\" : {\n        \"revision\" : \"c45e0fd45f64923c49c5904a9f9626bc8939f05f\"\n      }\n    },\n    {\n      \"identity\" : \"leveldb\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/firebase/leveldb.git\",\n      \"state\" : {\n        \"revision\" : \"a0bc79961d7be727d258d33d5a6b2f1023270ba1\",\n        \"version\" : \"1.22.5\"\n      }\n    },\n    {\n      \"identity\" : \"llm.swift\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/eastriverlee/LLM.swift/\",\n      \"state\" : {\n        \"revision\" : \"4b2517839f24498bea0695bae8967b359b9a35c4\"\n      }\n    },\n    {\n      \"identity\" : \"lrucache\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/nicklockwood/LRUCache.git\",\n      \"state\" : {\n        \"revision\" : \"f0570e943ea4445d258113ba73f50cb2b7e564ac\",\n        \"version\" : \"1.3.0\"\n      }\n    },\n    {\n      \"identity\" : \"markdownui\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/gonzalezreal/MarkdownUI.git\",\n      \"state\" : {\n        \"revision\" : \"5f613358148239d0292c0cef674a3c2314737f9e\"\n      }\n    },\n    {\n      \"identity\" : \"mathjaxswift\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/colinc86/MathJaxSwift\",\n      \"state\" : {\n        \"revision\" : \"e23d6eab941da699ac4a60fb0e60f3ba5c937459\",\n        \"version\" : \"3.4.0\"\n      }\n    },\n    {\n      \"identity\" : \"nanopb\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/firebase/nanopb.git\",\n      \"state\" : {\n        \"revision\" : \"b7e1104502eca3a213b46303391ca4d3bc8ddec1\",\n        \"version\" : \"2.30910.0\"\n      }\n    },\n    {\n      \"identity\" : \"networkimage\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/gonzalezreal/NetworkImage\",\n      \"state\" : {\n        \"revision\" : \"2849f5323265386e200484b0d0f896e73c3411b9\",\n        \"version\" : \"6.0.1\"\n      }\n    },\n    {\n      \"identity\" : \"opentelemetry-swift-core\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/open-telemetry/opentelemetry-swift-core.git\",\n      \"state\" : {\n        \"revision\" : \"c6fcee77cfc21ba400366f12475217c7b6e1d605\",\n        \"version\" : \"2.6.0\"\n      }\n    },\n    {\n      \"identity\" : \"promises\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/google/promises.git\",\n      \"state\" : {\n        \"revision\" : \"540318ecedd63d883069ae7f1ed811a2df00b6ac\",\n        \"version\" : \"2.4.0\"\n      }\n    },\n    {\n      \"identity\" : \"pulse\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/kean/Pulse\",\n      \"state\" : {\n        \"branch\" : \"5.1.2\",\n        \"revision\" : \"c102aaa266ac69a26d08ee6861da710283988e3b\"\n      }\n    },\n    {\n      \"identity\" : \"qrcode\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/dagronf/QRCode\",\n      \"state\" : {\n        \"revision\" : \"ea4047a7777bae470adc140cd94bfa5396a96202\",\n        \"version\" : \"27.11.0\"\n      }\n    },\n    {\n      \"identity\" : \"richtextkit\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/danielsaidi/RichTextKit.git\",\n      \"state\" : {\n        \"revision\" : \"8aa44cfa645404ad84e52e3ab7723ecf4b82f92b\"\n      }\n    },\n    {\n      \"identity\" : \"sentry-cocoa\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/getsentry/sentry-cocoa\",\n      \"state\" : {\n        \"revision\" : \"cf44aa8cb4147f39e698c1f28be0b6b2c89f79d2\",\n        \"version\" : \"8.58.2\"\n      }\n    },\n    {\n      \"identity\" : \"shimmerswift\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/BeauNouvelle/ShimmerSwift\",\n      \"state\" : {\n        \"revision\" : \"f1a4366f74329c313e9528bcbe5286eacc750c05\",\n        \"version\" : \"2.2.0\"\n      }\n    },\n    {\n      \"identity\" : \"swcompression\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/tsolomko/SWCompression.git\",\n      \"state\" : {\n        \"revision\" : \"c729f0baa49e91bafef3921fea663db2b75acc46\"\n      }\n    },\n    {\n      \"identity\" : \"swift-ai-sdk\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/davidpovarsky/swift-ai-sdk.git\",\n      \"state\" : {\n        \"revision\" : \"abf0921c6e89e6521cc2b510ff11016b45a0ef08\"\n      }\n    },\n    {\n      \"identity\" : \"swift-argument-parser\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/apple/swift-argument-parser\",\n      \"state\" : {\n        \"revision\" : \"6a52f3251125d74daf04fcbd5e6f08a75d074382\",\n        \"version\" : \"1.8.2\"\n      }\n    },\n    {\n      \"identity\" : \"swift-asn1\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/apple/swift-asn1.git\",\n      \"state\" : {\n        \"revision\" : \"917b472dbe53ba699cbb0495f9a95a084bc6364d\",\n        \"version\" : \"1.7.4\"\n      }\n    },\n    {\n      \"identity\" : \"swift-async-algorithms\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/apple/swift-async-algorithms\",\n      \"state\" : {\n        \"branch\" : \"1.0.3\",\n        \"revision\" : \"4c3ea81f81f0a25d0470188459c6d4bf20cf2f97\"\n      }\n    },\n    {\n      \"identity\" : \"swift-atomics\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/apple/swift-atomics.git\",\n      \"state\" : {\n        \"revision\" : \"0442cb5a3f98ab802acb777929fdb446bda11a34\",\n        \"version\" : \"1.3.1\"\n      }\n    },\n    {\n      \"identity\" : \"swift-cmark\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/swiftlang/swift-cmark.git\",\n      \"state\" : {\n        \"revision\" : \"08ddb528923cc1a6527e02b7a1aee9e516ca749a\",\n        \"version\" : \"0.9.0\"\n      }\n    },\n    {\n      \"identity\" : \"swift-collections\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/apple/swift-collections.git\",\n      \"state\" : {\n        \"revision\" : \"7b847a3b7008b2dc2f47ca3110d8c782fb2e5c7e\",\n        \"version\" : \"1.3.0\"\n      }\n    },\n    {\n      \"identity\" : \"swift-crypto\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/apple/swift-crypto.git\",\n      \"state\" : {\n        \"revision\" : \"e8d6eba1fef23ae5b359c46b03f7d94be2f41fed\",\n        \"version\" : \"3.12.3\"\n      }\n    },\n    {\n      \"identity\" : \"swift-html-entities\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/Kitura/swift-html-entities\",\n      \"state\" : {\n        \"revision\" : \"d8ca73197f59ce260c71bd6d7f6eb8bbdccf508b\",\n        \"version\" : \"4.0.1\"\n      }\n    },\n    {\n      \"identity\" : \"swift-json-schema\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/ajevans99/swift-json-schema\",\n      \"state\" : {\n        \"revision\" : \"c0a9375ea9cd3fd47d875c98ed7f027ea61c03cb\",\n        \"version\" : \"0.13.2\"\n      }\n    },\n    {\n      \"identity\" : \"swift-log\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/apple/swift-log\",\n      \"state\" : {\n        \"revision\" : \"96a2f8a0fa41e9e09af4585e2724c4e825410b91\"\n      }\n    },\n    {\n      \"identity\" : \"swift-markdown\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/swiftlang/swift-markdown.git\",\n      \"state\" : {\n        \"revision\" : \"7d9a5ce307528578dfa777d505496bd5f544ad94\",\n        \"version\" : \"0.7.3\"\n      }\n    },\n    {\n      \"identity\" : \"swift-nio\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/apple/swift-nio.git\",\n      \"state\" : {\n        \"revision\" : \"5e72fc102906ebe75a3487595a653e6f43725552\",\n        \"version\" : \"2.94.0\"\n      }\n    },\n    {\n      \"identity\" : \"swift-protobuf\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/apple/swift-protobuf\",\n      \"state\" : {\n        \"branch\" : \"1.32.0\",\n        \"revision\" : \"c6fe6442e6a64250495669325044052e113e990c\"\n      }\n    },\n    {\n      \"identity\" : \"swift-qrcode-generator\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/dagronf/swift-qrcode-generator\",\n      \"state\" : {\n        \"revision\" : \"2b1980b825f08a81ccc762b0c4d17fcde9d5e953\",\n        \"version\" : \"2.0.2\"\n      }\n    },\n    {\n      \"identity\" : \"swift-sdk\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/modelcontextprotocol/swift-sdk.git\",\n      \"state\" : {\n        \"revision\" : \"a0ae212ebf6eab5f754c3129608bc5557637e605\"\n      }\n    },\n    {\n      \"identity\" : \"swift-syntax\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/swiftlang/swift-syntax.git\",\n      \"state\" : {\n        \"revision\" : \"0687f71944021d616d34d922343dcef086855920\",\n        \"version\" : \"600.0.1\"\n      }\n    },\n    {\n      \"identity\" : \"swift-system\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/apple/swift-system.git\",\n      \"state\" : {\n        \"revision\" : \"c8a44d836fe7913603e246acab7c528c2e780168\",\n        \"version\" : \"1.4.0\"\n      }\n    },\n    {\n      \"identity\" : \"swift-tree-sitter\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/tree-sitter/swift-tree-sitter\",\n      \"state\" : {\n        \"revision\" : \"08ef81eb8620617b55b08868126707ad72bf754f\"\n      }\n    },\n    {\n      \"identity\" : \"swiftdraw\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/swhitty/SwiftDraw\",\n      \"state\" : {\n        \"revision\" : \"2a36e6ce369cbecdd031ee95f5b5b3faa69ef50f\",\n        \"version\" : \"0.21.0\"\n      }\n    },\n    {\n      \"identity\" : \"swiftentrykit\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/huri000/SwiftEntryKit\",\n      \"state\" : {\n        \"revision\" : \"5ad36cccf0c4b9fea32f4e9b17a8e38f07563ef0\",\n        \"version\" : \"2.0.0\"\n      }\n    },\n    {\n      \"identity\" : \"swiftimagereadwrite\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/dagronf/SwiftImageReadWrite\",\n      \"state\" : {\n        \"revision\" : \"42ace2412279f18bc264bc306e96b51c36e12a33\",\n        \"version\" : \"1.9.2\"\n      }\n    },\n    {\n      \"identity\" : \"swiftsoup\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/scinfu/SwiftSoup\",\n      \"state\" : {\n        \"revision\" : \"bba848db50462894e7fc0891d018dfecad4ef11e\"\n      }\n    },\n    {\n      \"identity\" : \"swiftui-shimmer\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/markiv/SwiftUI-Shimmer\",\n      \"state\" : {\n        \"revision\" : \"0226e21f9bf355d40e07e5f5e1c33679d50e167f\",\n        \"version\" : \"1.5.1\"\n      }\n    },\n    {\n      \"identity\" : \"swiftyjson\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/SwiftyJSON/SwiftyJSON.git\",\n      \"state\" : {\n        \"revision\" : \"b3dcd7dbd0d488e1a7077cb33b00f2083e382f07\",\n        \"version\" : \"5.0.1\"\n      }\n    },\n    {\n      \"identity\" : \"torahinspectorkit\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/davidpovarsky/TorahInspectorKit.git\",\n      \"state\" : {\n        \"revision\" : \"6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de\"\n      }\n    },\n    {\n      \"identity\" : \"tree-sitter\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/tree-sitter/tree-sitter\",\n      \"state\" : {\n        \"revision\" : \"da6fe9beb4f7f67beb75914ca8e0d48ae48d6406\"\n      }\n    },\n    {\n      \"identity\" : \"tree-sitter-bash\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/tree-sitter/tree-sitter-bash\",\n      \"state\" : {\n        \"revision\" : \"a06c2e4415e9bc0346c6b86d401879ffb44058f7\"\n      }\n    },\n    {\n      \"identity\" : \"wrappinghstack\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/ksemianov/WrappingHStack\",\n      \"state\" : {\n        \"revision\" : \"3300f68b6bf5f8a75ee7ca8a40f136a558053d10\",\n        \"version\" : \"0.2.0\"\n      }\n    },\n    {\n      \"identity\" : \"xmlcoder\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/maxdesiatov/XMLCoder.git\",\n      \"state\" : {\n        \"revision\" : \"ca932442d7481700f5434a7b138c47dd42d9902b\",\n        \"version\" : \"0.14.0\"\n      }\n    },\n    {\n      \"identity\" : \"yams\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/jpsim/Yams.git\",\n      \"state\" : {\n        \"revision\" : \"a27b21e0c81c5bf42049b897a62aaf387e80f279\",\n        \"version\" : \"6.2.2\"\n      }\n    },\n    {\n      \"identity\" : \"zipfoundation\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/weichsel/ZIPFoundation\",\n      \"state\" : {\n        \"revision\" : \"02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0\",\n        \"version\" : \"0.9.19\"\n      }\n    }\n  ]"
+    }
+  ],
+  "seedPinChanges": [
+    {
+      "identity": "bitbytedata",
+      "before": null,
+      "after": {
+        "identity": "bitbytedata",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/tsolomko/BitByteData",
+        "state": {
+          "revision": "e1a5443be67daf0833cbb5f4fa3a06a265ca3105",
+          "version": "2.1.0"
+        }
+      }
+    },
+    {
+      "identity": "corexlsx",
+      "before": null,
+      "after": {
+        "identity": "corexlsx",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/CoreOffice/CoreXLSX",
+        "state": {
+          "revision": "1391f3832ea2eeee5186ea8abb81ea49ed0609cc"
+        }
+      }
+    },
+    {
+      "identity": "eventsource",
+      "before": null,
+      "after": {
+        "identity": "eventsource",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/mattt/eventsource.git",
+        "state": {
+          "revision": "e83f076811f32757305b8bf69ac92d05626ffdd7",
+          "version": "1.1.0"
+        }
+      }
+    },
+    {
+      "identity": "hanlin-streaming-markdown",
+      "before": {
+        "identity": "hanlin-streaming-markdown",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/davidpovarsky/hanlin-streaming-markdown",
+        "state": {
+          "revision": "33b9b65bd58200cc64eee382efb30cd0ae68eb83"
+        }
+      },
+      "after": {
+        "identity": "hanlin-streaming-markdown",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/davidpovarsky/hanlin-streaming-markdown",
+        "state": {
+          "revision": "3233b4965317b73f68567b08e8509e4b7205da67"
+        }
+      }
+    },
+    {
+      "identity": "ios-spm",
+      "before": null,
+      "after": {
+        "identity": "ios-spm",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/NativeScript/ios-spm.git",
+        "state": {
+          "revision": "33605a91197dc86bd9f15fecaad6e897223caa8a",
+          "version": "9.1.1"
+        }
+      }
+    },
+    {
+      "identity": "latexswiftui",
+      "before": null,
+      "after": {
+        "identity": "latexswiftui",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/colinc86/LaTeXSwiftUI",
+        "state": {
+          "revision": "c45e0fd45f64923c49c5904a9f9626bc8939f05f"
+        }
+      }
+    },
+    {
+      "identity": "llm.swift",
+      "before": null,
+      "after": {
+        "identity": "llm.swift",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/eastriverlee/LLM.swift/",
+        "state": {
+          "revision": "4b2517839f24498bea0695bae8967b359b9a35c4"
+        }
+      }
+    },
+    {
+      "identity": "lrucache",
+      "before": null,
+      "after": {
+        "identity": "lrucache",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/nicklockwood/LRUCache.git",
+        "state": {
+          "revision": "f0570e943ea4445d258113ba73f50cb2b7e564ac",
+          "version": "1.3.0"
+        }
+      }
+    },
+    {
+      "identity": "markdownui",
+      "before": null,
+      "after": {
+        "identity": "markdownui",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/gonzalezreal/MarkdownUI.git",
+        "state": {
+          "revision": "5f613358148239d0292c0cef674a3c2314737f9e"
+        }
+      }
+    },
+    {
+      "identity": "mathjaxswift",
+      "before": null,
+      "after": {
+        "identity": "mathjaxswift",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/colinc86/MathJaxSwift",
+        "state": {
+          "revision": "e23d6eab941da699ac4a60fb0e60f3ba5c937459",
+          "version": "3.4.0"
+        }
+      }
+    },
+    {
+      "identity": "networkimage",
+      "before": null,
+      "after": {
+        "identity": "networkimage",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/gonzalezreal/NetworkImage",
+        "state": {
+          "revision": "2849f5323265386e200484b0d0f896e73c3411b9",
+          "version": "6.0.1"
+        }
+      }
+    },
+    {
+      "identity": "richtextkit",
+      "before": null,
+      "after": {
+        "identity": "richtextkit",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/danielsaidi/RichTextKit.git",
+        "state": {
+          "revision": "8aa44cfa645404ad84e52e3ab7723ecf4b82f92b"
+        }
+      }
+    },
+    {
+      "identity": "swcompression",
+      "before": null,
+      "after": {
+        "identity": "swcompression",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/tsolomko/SWCompression.git",
+        "state": {
+          "revision": "c729f0baa49e91bafef3921fea663db2b75acc46"
+        }
+      }
+    },
+    {
+      "identity": "swift-asn1",
+      "before": {
+        "identity": "swift-asn1",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/apple/swift-asn1.git",
+        "state": {
+          "revision": "a54383ada6cecde007d374f58f864e29370ba5c3",
+          "version": "1.3.2"
+        }
+      },
+      "after": {
+        "identity": "swift-asn1",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/apple/swift-asn1.git",
+        "state": {
+          "revision": "917b472dbe53ba699cbb0495f9a95a084bc6364d",
+          "version": "1.7.4"
+        }
+      }
+    },
+    {
+      "identity": "swift-html-entities",
+      "before": null,
+      "after": {
+        "identity": "swift-html-entities",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/Kitura/swift-html-entities",
+        "state": {
+          "revision": "d8ca73197f59ce260c71bd6d7f6eb8bbdccf508b",
+          "version": "4.0.1"
+        }
+      }
+    },
+    {
+      "identity": "swift-log",
+      "before": {
+        "identity": "swift-log",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/apple/swift-log",
+        "state": {
+          "branch": "1.4.2",
+          "revision": "5d66f7ba25daf4f94100e7022febf3c75e37a6c7"
+        }
+      },
+      "after": {
+        "identity": "swift-log",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/apple/swift-log",
+        "state": {
+          "revision": "96a2f8a0fa41e9e09af4585e2724c4e825410b91"
+        }
+      }
+    },
+    {
+      "identity": "swift-markdown",
+      "before": {
+        "identity": "swift-markdown",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/swiftlang/swift-markdown.git",
+        "state": {
+          "revision": "25cb61d3482054b09ae76ca4f281b1bfe7fe5a43"
+        }
+      },
+      "after": {
+        "identity": "swift-markdown",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/swiftlang/swift-markdown.git",
+        "state": {
+          "revision": "7d9a5ce307528578dfa777d505496bd5f544ad94",
+          "version": "0.7.3"
+        }
+      }
+    },
+    {
+      "identity": "swift-nio",
+      "before": null,
+      "after": {
+        "identity": "swift-nio",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/apple/swift-nio.git",
+        "state": {
+          "revision": "5e72fc102906ebe75a3487595a653e6f43725552",
+          "version": "2.94.0"
+        }
+      }
+    },
+    {
+      "identity": "swift-sdk",
+      "before": null,
+      "after": {
+        "identity": "swift-sdk",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/modelcontextprotocol/swift-sdk.git",
+        "state": {
+          "revision": "a0ae212ebf6eab5f754c3129608bc5557637e605"
+        }
+      }
+    },
+    {
+      "identity": "swift-system",
+      "before": null,
+      "after": {
+        "identity": "swift-system",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/apple/swift-system.git",
+        "state": {
+          "revision": "c8a44d836fe7913603e246acab7c528c2e780168",
+          "version": "1.4.0"
+        }
+      }
+    },
+    {
+      "identity": "swift-tree-sitter",
+      "before": null,
+      "after": {
+        "identity": "swift-tree-sitter",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/tree-sitter/swift-tree-sitter",
+        "state": {
+          "revision": "08ef81eb8620617b55b08868126707ad72bf754f"
+        }
+      }
+    },
+    {
+      "identity": "swiftdraw",
+      "before": null,
+      "after": {
+        "identity": "swiftdraw",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/swhitty/SwiftDraw",
+        "state": {
+          "revision": "2a36e6ce369cbecdd031ee95f5b5b3faa69ef50f",
+          "version": "0.21.0"
+        }
+      }
+    },
+    {
+      "identity": "torahinspectorkit",
+      "before": {
+        "identity": "torahinspectorkit",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/davidpovarsky/TorahInspectorKit.git",
+        "state": {
+          "revision": "414e0d3e95d53509381d233a23fcdd28ef24167a"
+        }
+      },
+      "after": {
+        "identity": "torahinspectorkit",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/davidpovarsky/TorahInspectorKit.git",
+        "state": {
+          "revision": "6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de"
+        }
+      }
+    },
+    {
+      "identity": "tree-sitter",
+      "before": null,
+      "after": {
+        "identity": "tree-sitter",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/tree-sitter/tree-sitter",
+        "state": {
+          "revision": "da6fe9beb4f7f67beb75914ca8e0d48ae48d6406"
+        }
+      }
+    },
+    {
+      "identity": "tree-sitter-bash",
+      "before": null,
+      "after": {
+        "identity": "tree-sitter-bash",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/tree-sitter/tree-sitter-bash",
+        "state": {
+          "revision": "a06c2e4415e9bc0346c6b86d401879ffb44058f7"
+        }
+      }
+    },
+    {
+      "identity": "xmlcoder",
+      "before": null,
+      "after": {
+        "identity": "xmlcoder",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/maxdesiatov/XMLCoder.git",
+        "state": {
+          "revision": "ca932442d7481700f5434a7b138c47dd42d9902b",
+          "version": "0.14.0"
+        }
+      }
+    },
+    {
+      "identity": "yams",
+      "before": null,
+      "after": {
+        "identity": "yams",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/jpsim/Yams.git",
+        "state": {
+          "revision": "a27b21e0c81c5bf42049b897a62aaf387e80f279",
+          "version": "6.2.2"
+        }
+      }
+    }
+  ],
+  "approvedPins": {
+    "a2ui": {
+      "state": {
+        "revision": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079"
+      },
+      "locations": [
+        "https://github.com/a2ui-project/a2ui",
+        "https://github.com/a2ui-project/a2ui.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "abseil-cpp-binary": {
+      "state": {
+        "revision": "194a6706acbd25e4ef639bcaddea16e8758a3e27",
+        "version": "1.2024011602.0"
+      },
+      "locations": [
+        "https://github.com/google/abseil-cpp-binary",
+        "https://github.com/google/abseil-cpp-binary.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "amplitude-swift": {
+      "state": {
+        "revision": "227c2bbc578e9e03bc7b2033da02937c06e476c6",
+        "version": "1.13.7"
+      },
+      "locations": [
+        "https://github.com/amplitude/Amplitude-Swift",
+        "https://github.com/amplitude/Amplitude-Swift.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "amplitudecore-swift": {
+      "state": {
+        "revision": "13fd0eb0aa080816ffa409669758b2e8787322b2",
+        "version": "1.1.0"
+      },
+      "locations": [
+        "https://github.com/amplitude/AmplitudeCore-Swift",
+        "https://github.com/amplitude/AmplitudeCore-Swift.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "analytics-connector-ios": {
+      "state": {
+        "revision": "4adbfe85486e6dcdcdca5fa9362097ffe5ec712b",
+        "version": "1.3.1"
+      },
+      "locations": [
+        "https://github.com/amplitude/analytics-connector-ios",
+        "https://github.com/amplitude/analytics-connector-ios.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "any-crypto-swift": {
+      "state": {
+        "revision": "0d7429888f8ec60d1730341ff1122d5ddf0ff1ab",
+        "version": "1.0.1"
+      },
+      "locations": [
+        "https://github.com/anyproto/any-crypto-swift",
+        "https://github.com/anyproto/any-crypto-swift.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "app-check": {
+      "state": {
+        "revision": "61b85103a1aeed8218f17c794687781505fbbef5",
+        "version": "11.2.0"
+      },
+      "locations": [
+        "https://github.com/google/app-check",
+        "https://github.com/google/app-check.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "bigint": {
+      "state": {
+        "revision": "d013a2b66ee468aade6da1f26c6d55cb6cd2e9ad",
+        "version": "5.5.2"
+      },
+      "locations": [
+        "https://github.com/attaswift/BigInt",
+        "https://github.com/attaswift/BigInt.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "bitbytedata": {
+      "state": {
+        "revision": "e1a5443be67daf0833cbb5f4fa3a06a265ca3105",
+        "version": "2.1.0"
+      },
+      "locations": [
+        "https://github.com/tsolomko/BitByteData"
+      ],
+      "source": "Original Hanlin41 pin; added candidate required by the full Application graph"
+    },
+    "cache": {
+      "state": {
+        "revision": "24e47109e31b2031cb26e25cc1b81b607496066c",
+        "version": "7.4.0"
+      },
+      "locations": [
+        "https://github.com/hyperoslo/Cache",
+        "https://github.com/hyperoslo/Cache.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "confettiswiftui": {
+      "state": {
+        "revision": "f45961f97bbae6fff6e2e64546fea0189425ad92",
+        "version": "1.1.0"
+      },
+      "locations": [
+        "https://github.com/simibac/ConfettiSwiftUI",
+        "https://github.com/simibac/ConfettiSwiftUI.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "corexlsx": {
+      "state": {
+        "revision": "1391f3832ea2eeee5186ea8abb81ea49ed0609cc"
+      },
+      "locations": [
+        "https://github.com/CoreOffice/CoreXLSX"
+      ],
+      "source": "Original Hanlin41 pin; added candidate required by the full Application graph"
+    },
+    "devicekit": {
+      "state": {
+        "revision": "fe41d18eccd92a115cffaa35dfff03018c67e635",
+        "version": "5.2.2"
+      },
+      "locations": [
+        "https://github.com/devicekit/DeviceKit",
+        "https://github.com/devicekit/DeviceKit.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "equatable": {
+      "state": {
+        "revision": "597c2bb34af0c51331eb3b5e705f942d8ee20daa",
+        "version": "1.4.1"
+      },
+      "locations": [
+        "https://github.com/ordo-one/equatable",
+        "https://github.com/ordo-one/equatable.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "eventsource": {
+      "state": {
+        "revision": "e83f076811f32757305b8bf69ac92d05626ffdd7",
+        "version": "1.1.0"
+      },
+      "locations": [
+        "https://github.com/mattt/eventsource.git"
+      ],
+      "source": "Original Hanlin41 pin; added candidate required by the full Application graph"
+    },
+    "factory": {
+      "state": {
+        "branch": "2.3.1",
+        "revision": "8ca11a7bd1ede031e8e6d7a912bb116e2e43961b"
+      },
+      "locations": [
+        "https://github.com/hmlongco/Factory",
+        "https://github.com/hmlongco/Factory.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "firebase-ios-sdk": {
+      "state": {
+        "revision": "6318278e8e64d21f0fdcc69004395e4d34048aaf",
+        "version": "11.8.1"
+      },
+      "locations": [
+        "https://github.com/firebase/firebase-ios-sdk",
+        "https://github.com/firebase/firebase-ios-sdk.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "floatingpanel": {
+      "state": {
+        "revision": "22d46c526084724a718b8c39ab77f12452712cc7",
+        "version": "2.8.3"
+      },
+      "locations": [
+        "https://github.com/scenee/FloatingPanel",
+        "https://github.com/scenee/FloatingPanel.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "googleappmeasurement": {
+      "state": {
+        "revision": "be0881ff728eca210ccb628092af400c086abda3",
+        "version": "11.7.0"
+      },
+      "locations": [
+        "https://github.com/google/GoogleAppMeasurement",
+        "https://github.com/google/GoogleAppMeasurement.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "googledatatransport": {
+      "state": {
+        "revision": "617af071af9aa1d6a091d59a202910ac482128f9",
+        "version": "10.1.0"
+      },
+      "locations": [
+        "https://github.com/google/GoogleDataTransport",
+        "https://github.com/google/GoogleDataTransport.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "googleutilities": {
+      "state": {
+        "revision": "53156c7ec267db846e6b64c9f4c4e31ba4cf75eb",
+        "version": "8.0.2"
+      },
+      "locations": [
+        "https://github.com/google/GoogleUtilities",
+        "https://github.com/google/GoogleUtilities.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "grpc-binary": {
+      "state": {
+        "revision": "f56d8fc3162de9a498377c7b6cea43431f4f5083",
+        "version": "1.65.1"
+      },
+      "locations": [
+        "https://github.com/google/grpc-binary",
+        "https://github.com/google/grpc-binary.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "gtm-session-fetcher": {
+      "state": {
+        "revision": "3cdb78efb79b4a5383c3911488d8025bfc545b5e",
+        "version": "4.3.0"
+      },
+      "locations": [
+        "https://github.com/google/gtm-session-fetcher",
+        "https://github.com/google/gtm-session-fetcher.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "hanlin-streaming-markdown": {
+      "state": {
+        "revision": "3233b4965317b73f68567b08e8509e4b7205da67"
+      },
+      "locations": [
+        "https://github.com/davidpovarsky/hanlin-streaming-markdown",
+        "https://github.com/davidpovarsky/hanlin-streaming-markdown.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "highlightr": {
+      "state": {
+        "revision": "fa483d37c692961ecc2391eac568ba3d3935e663",
+        "version": "2.2.0"
+      },
+      "locations": [
+        "https://github.com/raspu/Highlightr",
+        "https://github.com/raspu/Highlightr.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "highlightswift": {
+      "state": {
+        "revision": "99c431b38a1444a5fd6a4978307fbbefe3a7af53"
+      },
+      "locations": [
+        "https://github.com/appstefan/highlightswift",
+        "https://github.com/appstefan/highlightswift.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "interop-ios-for-google-sdks": {
+      "state": {
+        "revision": "2d12673670417654f08f5f90fdd62926dc3a2648",
+        "version": "100.0.0"
+      },
+      "locations": [
+        "https://github.com/google/interop-ios-for-google-sdks",
+        "https://github.com/google/interop-ios-for-google-sdks.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "ios-spm": {
+      "state": {
+        "revision": "33605a91197dc86bd9f15fecaad6e897223caa8a",
+        "version": "9.1.1"
+      },
+      "locations": [
+        "https://github.com/NativeScript/ios-spm.git"
+      ],
+      "source": "Original Hanlin41 pin; added candidate required by the full Application graph"
+    },
+    "iosmath": {
+      "state": {
+        "revision": "ba9ab7729b151329c54fd895a7c1859981d9484c"
+      },
+      "locations": [
+        "https://github.com/junyan72/iosMath",
+        "https://github.com/junyan72/iosMath.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "kingfisher": {
+      "state": {
+        "revision": "3db26ab625d194c38e68c1a40e43d1bc12743fe0",
+        "version": "8.2.0"
+      },
+      "locations": [
+        "https://github.com/onevcat/Kingfisher",
+        "https://github.com/onevcat/Kingfisher.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "latexswiftui": {
+      "state": {
+        "revision": "c45e0fd45f64923c49c5904a9f9626bc8939f05f"
+      },
+      "locations": [
+        "https://github.com/colinc86/LaTeXSwiftUI"
+      ],
+      "source": "Original Hanlin41 pin; added candidate required by the full Application graph"
+    },
+    "leveldb": {
+      "state": {
+        "revision": "a0bc79961d7be727d258d33d5a6b2f1023270ba1",
+        "version": "1.22.5"
+      },
+      "locations": [
+        "https://github.com/firebase/leveldb",
+        "https://github.com/firebase/leveldb.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "llm.swift": {
+      "state": {
+        "revision": "4b2517839f24498bea0695bae8967b359b9a35c4"
+      },
+      "locations": [
+        "https://github.com/eastriverlee/LLM.swift/"
+      ],
+      "source": "Original Hanlin41 pin; added candidate required by the full Application graph"
+    },
+    "lrucache": {
+      "state": {
+        "revision": "f0570e943ea4445d258113ba73f50cb2b7e564ac",
+        "version": "1.3.0"
+      },
+      "locations": [
+        "https://github.com/nicklockwood/LRUCache.git"
+      ],
+      "source": "Original Hanlin41 pin; added candidate required by the full Application graph"
+    },
+    "markdownui": {
+      "state": {
+        "revision": "5f613358148239d0292c0cef674a3c2314737f9e"
+      },
+      "locations": [
+        "https://github.com/gonzalezreal/MarkdownUI.git"
+      ],
+      "source": "Original Hanlin41 pin; added candidate required by the full Application graph"
+    },
+    "mathjaxswift": {
+      "state": {
+        "revision": "e23d6eab941da699ac4a60fb0e60f3ba5c937459",
+        "version": "3.4.0"
+      },
+      "locations": [
+        "https://github.com/colinc86/MathJaxSwift"
+      ],
+      "source": "Original Hanlin41 pin; added candidate required by the full Application graph"
+    },
+    "nanopb": {
+      "state": {
+        "revision": "b7e1104502eca3a213b46303391ca4d3bc8ddec1",
+        "version": "2.30910.0"
+      },
+      "locations": [
+        "https://github.com/firebase/nanopb",
+        "https://github.com/firebase/nanopb.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "networkimage": {
+      "state": {
+        "revision": "2849f5323265386e200484b0d0f896e73c3411b9",
+        "version": "6.0.1"
+      },
+      "locations": [
+        "https://github.com/gonzalezreal/NetworkImage"
+      ],
+      "source": "Original Hanlin41 pin; added candidate required by the full Application graph"
+    },
+    "opentelemetry-swift-core": {
+      "state": {
+        "revision": "c6fcee77cfc21ba400366f12475217c7b6e1d605",
+        "version": "2.6.0"
+      },
+      "locations": [
+        "https://github.com/open-telemetry/opentelemetry-swift-core",
+        "https://github.com/open-telemetry/opentelemetry-swift-core.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "promises": {
+      "state": {
+        "revision": "540318ecedd63d883069ae7f1ed811a2df00b6ac",
+        "version": "2.4.0"
+      },
+      "locations": [
+        "https://github.com/google/promises",
+        "https://github.com/google/promises.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "pulse": {
+      "state": {
+        "branch": "5.1.2",
+        "revision": "c102aaa266ac69a26d08ee6861da710283988e3b"
+      },
+      "locations": [
+        "https://github.com/kean/Pulse",
+        "https://github.com/kean/Pulse.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "qrcode": {
+      "state": {
+        "revision": "ea4047a7777bae470adc140cd94bfa5396a96202",
+        "version": "27.11.0"
+      },
+      "locations": [
+        "https://github.com/dagronf/QRCode",
+        "https://github.com/dagronf/QRCode.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "richtextkit": {
+      "state": {
+        "revision": "8aa44cfa645404ad84e52e3ab7723ecf4b82f92b"
+      },
+      "locations": [
+        "https://github.com/danielsaidi/RichTextKit.git"
+      ],
+      "source": "Original Hanlin41 pin; added candidate required by the full Application graph"
+    },
+    "sentry-cocoa": {
+      "state": {
+        "revision": "cf44aa8cb4147f39e698c1f28be0b6b2c89f79d2",
+        "version": "8.58.2"
+      },
+      "locations": [
+        "https://github.com/getsentry/sentry-cocoa",
+        "https://github.com/getsentry/sentry-cocoa.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "shimmerswift": {
+      "state": {
+        "revision": "f1a4366f74329c313e9528bcbe5286eacc750c05",
+        "version": "2.2.0"
+      },
+      "locations": [
+        "https://github.com/BeauNouvelle/ShimmerSwift",
+        "https://github.com/BeauNouvelle/ShimmerSwift.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "swcompression": {
+      "state": {
+        "revision": "c729f0baa49e91bafef3921fea663db2b75acc46"
+      },
+      "locations": [
+        "https://github.com/tsolomko/SWCompression.git"
+      ],
+      "source": "Original Hanlin41 pin; added candidate required by the full Application graph"
+    },
+    "swift-ai-sdk": {
+      "state": {
+        "revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08"
+      },
+      "locations": [
+        "https://github.com/davidpovarsky/swift-ai-sdk",
+        "https://github.com/davidpovarsky/swift-ai-sdk.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "swift-argument-parser": {
+      "state": {
+        "revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+        "version": "1.8.2"
+      },
+      "locations": [
+        "https://github.com/apple/swift-argument-parser",
+        "https://github.com/apple/swift-argument-parser.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "swift-asn1": {
+      "state": {
+        "revision": "917b472dbe53ba699cbb0495f9a95a084bc6364d",
+        "version": "1.7.4"
+      },
+      "locations": [
+        "https://github.com/apple/swift-asn1",
+        "https://github.com/apple/swift-asn1.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "swift-async-algorithms": {
+      "state": {
+        "branch": "1.0.3",
+        "revision": "4c3ea81f81f0a25d0470188459c6d4bf20cf2f97"
+      },
+      "locations": [
+        "https://github.com/apple/swift-async-algorithms",
+        "https://github.com/apple/swift-async-algorithms.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "swift-atomics": {
+      "state": {
+        "revision": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+        "version": "1.3.1"
+      },
+      "locations": [
+        "https://github.com/apple/swift-atomics",
+        "https://github.com/apple/swift-atomics.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "swift-cmark": {
+      "state": {
+        "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+        "version": "0.9.0"
+      },
+      "locations": [
+        "https://github.com/swiftlang/swift-cmark",
+        "https://github.com/swiftlang/swift-cmark.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "swift-collections": {
+      "state": {
+        "revision": "7b847a3b7008b2dc2f47ca3110d8c782fb2e5c7e",
+        "version": "1.3.0"
+      },
+      "locations": [
+        "https://github.com/apple/swift-collections",
+        "https://github.com/apple/swift-collections.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "swift-crypto": {
+      "state": {
+        "revision": "e8d6eba1fef23ae5b359c46b03f7d94be2f41fed",
+        "version": "3.12.3"
+      },
+      "locations": [
+        "https://github.com/apple/swift-crypto",
+        "https://github.com/apple/swift-crypto.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "swift-html-entities": {
+      "state": {
+        "revision": "d8ca73197f59ce260c71bd6d7f6eb8bbdccf508b",
+        "version": "4.0.1"
+      },
+      "locations": [
+        "https://github.com/Kitura/swift-html-entities"
+      ],
+      "source": "Original Hanlin41 pin; added candidate required by the full Application graph"
+    },
+    "swift-json-schema": {
+      "state": {
+        "revision": "c0a9375ea9cd3fd47d875c98ed7f027ea61c03cb",
+        "version": "0.13.2"
+      },
+      "locations": [
+        "https://github.com/ajevans99/swift-json-schema",
+        "https://github.com/ajevans99/swift-json-schema.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "swift-log": {
+      "state": {
+        "revision": "96a2f8a0fa41e9e09af4585e2724c4e825410b91"
+      },
+      "locations": [
+        "https://github.com/apple/swift-log",
+        "https://github.com/apple/swift-log.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "swift-markdown": {
+      "state": {
+        "revision": "7d9a5ce307528578dfa777d505496bd5f544ad94",
+        "version": "0.7.3"
+      },
+      "locations": [
+        "https://github.com/swiftlang/swift-markdown",
+        "https://github.com/swiftlang/swift-markdown.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "swift-nio": {
+      "state": {
+        "revision": "5e72fc102906ebe75a3487595a653e6f43725552",
+        "version": "2.94.0"
+      },
+      "locations": [
+        "https://github.com/apple/swift-nio.git"
+      ],
+      "source": "Original Hanlin41 pin; added candidate required by the full Application graph"
+    },
+    "swift-protobuf": {
+      "state": {
+        "branch": "1.32.0",
+        "revision": "c6fe6442e6a64250495669325044052e113e990c"
+      },
+      "locations": [
+        "https://github.com/apple/swift-protobuf",
+        "https://github.com/apple/swift-protobuf.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "swift-qrcode-generator": {
+      "state": {
+        "revision": "2b1980b825f08a81ccc762b0c4d17fcde9d5e953",
+        "version": "2.0.2"
+      },
+      "locations": [
+        "https://github.com/dagronf/swift-qrcode-generator",
+        "https://github.com/dagronf/swift-qrcode-generator.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "swift-sdk": {
+      "state": {
+        "revision": "a0ae212ebf6eab5f754c3129608bc5557637e605"
+      },
+      "locations": [
+        "https://github.com/modelcontextprotocol/swift-sdk.git"
+      ],
+      "source": "Original Hanlin41 pin; added candidate required by the full Application graph"
+    },
+    "swift-syntax": {
+      "state": {
+        "revision": "0687f71944021d616d34d922343dcef086855920",
+        "version": "600.0.1"
+      },
+      "locations": [
+        "https://github.com/swiftlang/swift-syntax",
+        "https://github.com/swiftlang/swift-syntax.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "swift-system": {
+      "state": {
+        "revision": "c8a44d836fe7913603e246acab7c528c2e780168",
+        "version": "1.4.0"
+      },
+      "locations": [
+        "https://github.com/apple/swift-system.git"
+      ],
+      "source": "Original Hanlin41 pin; added candidate required by the full Application graph"
+    },
+    "swift-tree-sitter": {
+      "state": {
+        "revision": "08ef81eb8620617b55b08868126707ad72bf754f"
+      },
+      "locations": [
+        "https://github.com/tree-sitter/swift-tree-sitter"
+      ],
+      "source": "Original Hanlin41 pin; added candidate required by the full Application graph"
+    },
+    "swiftdraw": {
+      "state": {
+        "revision": "2a36e6ce369cbecdd031ee95f5b5b3faa69ef50f",
+        "version": "0.21.0"
+      },
+      "locations": [
+        "https://github.com/swhitty/SwiftDraw"
+      ],
+      "source": "Original Hanlin41 pin; added candidate required by the full Application graph"
+    },
+    "swiftentrykit": {
+      "state": {
+        "revision": "5ad36cccf0c4b9fea32f4e9b17a8e38f07563ef0",
+        "version": "2.0.0"
+      },
+      "locations": [
+        "https://github.com/huri000/SwiftEntryKit",
+        "https://github.com/huri000/SwiftEntryKit.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "swiftimagereadwrite": {
+      "state": {
+        "revision": "42ace2412279f18bc264bc306e96b51c36e12a33",
+        "version": "1.9.2"
+      },
+      "locations": [
+        "https://github.com/dagronf/SwiftImageReadWrite",
+        "https://github.com/dagronf/SwiftImageReadWrite.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "swiftsoup": {
+      "state": {
+        "revision": "bba848db50462894e7fc0891d018dfecad4ef11e"
+      },
+      "locations": [
+        "https://github.com/scinfu/SwiftSoup",
+        "https://github.com/scinfu/SwiftSoup.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "swiftui-shimmer": {
+      "state": {
+        "revision": "0226e21f9bf355d40e07e5f5e1c33679d50e167f",
+        "version": "1.5.1"
+      },
+      "locations": [
+        "https://github.com/markiv/SwiftUI-Shimmer",
+        "https://github.com/markiv/SwiftUI-Shimmer.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "swiftyjson": {
+      "state": {
+        "revision": "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07",
+        "version": "5.0.1"
+      },
+      "locations": [
+        "https://github.com/SwiftyJSON/SwiftyJSON",
+        "https://github.com/SwiftyJSON/SwiftyJSON.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "torahinspectorkit": {
+      "state": {
+        "revision": "6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de"
+      },
+      "locations": [
+        "https://github.com/davidpovarsky/TorahInspectorKit",
+        "https://github.com/davidpovarsky/TorahInspectorKit.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "tree-sitter": {
+      "state": {
+        "revision": "da6fe9beb4f7f67beb75914ca8e0d48ae48d6406"
+      },
+      "locations": [
+        "https://github.com/tree-sitter/tree-sitter"
+      ],
+      "source": "Original Hanlin41 pin; added candidate required by the full Application graph"
+    },
+    "tree-sitter-bash": {
+      "state": {
+        "revision": "a06c2e4415e9bc0346c6b86d401879ffb44058f7"
+      },
+      "locations": [
+        "https://github.com/tree-sitter/tree-sitter-bash"
+      ],
+      "source": "Original Hanlin41 pin; added candidate required by the full Application graph"
+    },
+    "wrappinghstack": {
+      "state": {
+        "revision": "3300f68b6bf5f8a75ee7ca8a40f136a558053d10",
+        "version": "0.2.0"
+      },
+      "locations": [
+        "https://github.com/ksemianov/WrappingHStack",
+        "https://github.com/ksemianov/WrappingHStack.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    },
+    "xmlcoder": {
+      "state": {
+        "revision": "ca932442d7481700f5434a7b138c47dd42d9902b",
+        "version": "0.14.0"
+      },
+      "locations": [
+        "https://github.com/maxdesiatov/XMLCoder.git"
+      ],
+      "source": "Original Hanlin41 pin; added candidate required by the full Application graph"
+    },
+    "yams": {
+      "state": {
+        "revision": "a27b21e0c81c5bf42049b897a62aaf387e80f279",
+        "version": "6.2.2"
+      },
+      "locations": [
+        "https://github.com/jpsim/Yams.git"
+      ],
+      "source": "Original Hanlin41 pin; added candidate required by the full Application graph"
+    },
+    "zipfoundation": {
+      "state": {
+        "revision": "02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0",
+        "version": "0.9.19"
+      },
+      "locations": [
+        "https://github.com/weichsel/ZIPFoundation",
+        "https://github.com/weichsel/ZIPFoundation.git"
+      ],
+      "source": "Original Anytype56 state plus explicit reviewed Application conflict disposition"
+    }
+  },
+  "expectedRemoteIdentities": 78,
   "expectedLocalPackages": null,
   "resolverInvocations": 1,
   "installationBudgetSeconds": 1800,

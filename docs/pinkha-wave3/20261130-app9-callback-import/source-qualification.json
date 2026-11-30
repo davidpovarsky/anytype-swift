@@ -1,0 +1,105 @@
+{
+  "schema": "pinkha-app9-callback-import-source-qualification-v1",
+  "status": "SOURCE_REPAIR_ONLY_NOT_COMPILED",
+  "sourceRun": 46387767870,
+  "sourceCommit": "7dd842aaf12b0c2adf3de3013edca3ba7600113b",
+  "sourceTree": "b2b42894a02207dda0ceff19635ace80d00f4293",
+  "currentFinalRead": "622c8ef9d3c16f95a7647e9405bf31e55bbc0eb5",
+  "currentFinalWholeTestEqualsApp9": true,
+  "path": "AnyTypeTests/Pinkha/PinkhaEngineCallbackSelectionTests.swift",
+  "before": {
+    "bytes": 11700,
+    "sha256": "4d3547b2526a35a30ac7b69fa973ae6d07281cdb6abcce51d8521eb233c688cf",
+    "gitBlob": "bd6c2783954c5c83767c8b8b7347495f30fbe344"
+  },
+  "after": {
+    "bytes": 11722,
+    "sha256": "8849e8e95acd3491dd3f30e4b4d71e4d9b60098b32811b5534dbbab3c7d1f1d3",
+    "gitBlob": "7e6c33aab010aaa8594c91f47f9f26c058ad2cd6"
+  },
+  "change": "Add the one explicit import of the existing public type's owning module, PinkhaHanlinUI.",
+  "typeOwner": {
+    "repositoryPath": "Modules/PinkhaAnyHanlin/Sources/PinkhaHanlinUI/PinkhaMiniAppsPresentation.swift",
+    "bytes": 4960,
+    "sha256": "800e47ba8f8f263398dc74f89330892e6770924527464b856daf62f3a2afeaf1",
+    "gitBlob": "181b6222b662da2e0124db6a9fbe8628091d9a06",
+    "declaration": "public enum PinkhaMiniAppsEngineScope: String, Sendable",
+    "existingCases": [
+      "heart",
+      "any"
+    ],
+    "availableWhen": "canImport(UIKit)",
+    "noSourceChange": true
+  },
+  "existingProductionConsumer": {
+    "repositoryPath": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyNativeMiniApps.swift",
+    "bytes": 18565,
+    "sha256": "9f7033655764f1a3251aeb911895026fa25ad08fcae848a34f5907d799fa46ce",
+    "gitBlob": "a68acdf48c61a71f8bef855b686c2c3073b95dee",
+    "importsBothCoreAndUI": true,
+    "noSourceChange": true
+  },
+  "membership": {
+    "repositoryPath": "Tools/PinkhaHostedAcceptance/current-source-membership.json",
+    "bytes": 7028,
+    "sha256": "ffd88b515e649ae6b35a9749bf33ec182cd9898fed4324934a1b322fe1581d0f",
+    "gitBlob": "6afd7c53b4e00d3f177085b3cea1b5ee0177598b",
+    "currentNativeCount": 64,
+    "uiCount": 10,
+    "exactPathAlreadyPresent": true,
+    "membershipEdited": false
+  },
+  "wholeInverse": {
+    "schema": "pinkha-app9-one-import-whole-byte-inverse-v1",
+    "repository": "davidpovarsky/anytype-swift",
+    "path": "AnyTypeTests/Pinkha/PinkhaEngineCallbackSelectionTests.swift",
+    "mode": "100644",
+    "before": {
+      "bytes": 11700,
+      "sha256": "4d3547b2526a35a30ac7b69fa973ae6d07281cdb6abcce51d8521eb233c688cf",
+      "gitBlob": "bd6c2783954c5c83767c8b8b7347495f30fbe344"
+    },
+    "after": {
+      "bytes": 11722,
+      "sha256": "8849e8e95acd3491dd3f30e4b4d71e4d9b60098b32811b5534dbbab3c7d1f1d3",
+      "gitBlob": "7e6c33aab010aaa8594c91f47f9f26c058ad2cd6"
+    },
+    "operations": [
+      {
+        "beforeOffset": 114,
+        "afterOffset": 114,
+        "before": "",
+        "after": "import PinkhaHanlinUI\n"
+      }
+    ],
+    "forwardWholeExact": true,
+    "reverseWholeExact": true
+  },
+  "unchangedMethods": [
+    "oppositeEngineCallbackWaitsForDrain",
+    "sameEngineCallbackDoesNotRepeatTransition",
+    "callbackDuringCallbackTransitionResumesAfterCompletion",
+    "failedTransitionRequiresANewExplicitAction",
+    "cancelledTransitionDoesNotResumePendingSelection",
+    "accountChangeDoesNotTurnEngineSelectionIntoAccountSelection",
+    "coldAndReleasedSceneKeepTheirNavigationBoundary",
+    "manualSelectionSupersedesTheQueuedEngineHint"
+  ],
+  "unchangedAssertionLines": 39,
+  "allTestBodiesAndOrderExact": true,
+  "queueCASACKAccountLeaseBehaviorChanged": false,
+  "app9TypedContinuationsRestoredOrChanged": false,
+  "productionSourceChanged": false,
+  "packageOrModuleTreesChanged": false,
+  "testsInvoked": 0,
+  "compilerInvoked": false,
+  "workflowOrRefChanged": false,
+  "actualApp9ResultRemains": "FAIL_EXIT_65",
+  "actualApp9CompilerCause": {
+    "path": "commands/app/original.log",
+    "bytes": 14081515,
+    "sha256": "3d2cc72b1c329065283ef7d08dbe57fe1d68bdaa73cb5977684a3021b9c93d31",
+    "line": 67978,
+    "diagnostic": "PinkhaEngineCallbackSelectionTests.swift:113:24: error: cannot find 'PinkhaMiniAppsEngineScope' in scope"
+  }
+}

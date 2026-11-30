@@ -19,7 +19,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/kean/Pulse", revision: "5.1.2"),
-        .package(url: "https://github.com/apple/swift-log", revision: "1.4.2")
+        .package(url: "https://github.com/apple/swift-log", revision: "96a2f8a0fa41e9e09af4585e2724c4e825410b91")
     ],
     targets: [
         .target(

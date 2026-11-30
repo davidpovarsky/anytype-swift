@@ -1,6 +1,7 @@
 #if DEBUG && PINKHA_DUAL_ENGINE_RUNTIME && targetEnvironment(simulator)
 import Foundation
 import PinkhaHanlinCore
+import PinkhaHanlinUI
 import Testing
 @testable import Anytype
 
