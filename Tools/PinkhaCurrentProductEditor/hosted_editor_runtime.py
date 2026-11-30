@@ -8,7 +8,7 @@ import plistlib
 import re
 import time
 from types import SimpleNamespace
-from hosted_editor_context import require, physical, stable, write, mac_memory, MIB, FLOOR, RESERVE, PROTECTED, DEVELOPER
+from hosted_editor_context import require, physical, stable, write, mac_memory, MIB, FLOOR, RESERVE, PROTECTED, DEVELOPER, APPLICATION_TOOLCHAIN
 
 class DescriptorShared:
     """Use the exact current relocated descriptor binder in an isolated namespace."""
@@ -87,7 +87,11 @@ class HostedCommands:
         self.root, self.cwd = original.root, original.cwd
         self.groups, self.absent_groups = original.groups, original.absent_groups
         self.environment = original.environment
-        self.environment["DEVELOPER_DIR"] = DEVELOPER
+        mode = context.get("sourceMode", "packages-v1")
+        require(mode in ("packages-v1", "application-v1"), "Explicit original product source mode required")
+        developer = APPLICATION_TOOLCHAIN["developerDir"] if mode == "application-v1" else DEVELOPER
+        require(context["developerDir"] == developer, "Owned command compiler selection differs from admission")
+        self.environment["DEVELOPER_DIR"] = developer
         for name in list(self.environment):
             if (name in ("GH_TOKEN", "GITHUB_TOKEN", "ACTIONS_RUNTIME_TOKEN", "ACTIONS_ID_TOKEN_REQUEST_TOKEN")
                     or name.endswith(("_TOKEN", "_PASSWORD", "_SECRET"))):
@@ -268,7 +272,29 @@ def qualify_fixture(source, current, commands, budget):
 
 def actual_toolchain(current, commands, originals, expected_runtime):
     receipt, custody = current["receipt"], current["custody"]
+    source_mode = current["contract"]["app"].get("sourceMode", "packages-v1")
+    require(source_mode in ("packages-v1", "application-v1")
+            and commands.original.context["sourceMode"] == source_mode,
+            "The observed consumer compiler must match the admitted product mode")
+    application_toolchain = None
+    if source_mode == "application-v1":
+        # The shared reader has already joined all ten original compiler queries.
+        # This consumer compares its new queries to those retained exact originals.
+        application_toolchain = custody.json(receipt["currentToolchain"], 65536)
+        require(application_toolchain["sourceCommit"] == receipt["sourceCommit"]
+                and application_toolchain["workflowRun"] == receipt["workflowRun"]
+                and application_toolchain["workflowAttempt"] == receipt["workflowAttempt"]
+                and application_toolchain["developerDir"] == commands.original.context["developerDir"]
+                    == APPLICATION_TOOLCHAIN["developerDir"]
+                and application_toolchain["xcode"] == receipt["toolchain"]["xcode"]
+                    == APPLICATION_TOOLCHAIN["xcodeVersion"]
+                and application_toolchain["swift"] == receipt["toolchain"]["swift"]
+                    == APPLICATION_TOOLCHAIN["swiftVersion"],
+                "Current Application compiler observation differs from the admitted original")
     observed = []
+    if application_toolchain is not None:
+        observed.append({"role": "producer-application-toolchain", "origin": receipt["currentToolchain"],
+                         "sdk": application_toolchain["sdk"], "historicalTypecheckRecredited": False})
     original_rows = receipt["commands"]
     probes = [
         (["xcodebuild", "-version"], "xcode"),
@@ -279,17 +305,31 @@ def actual_toolchain(current, commands, originals, expected_runtime):
         log, command = commands.run(argv, "hosted-current-" + role, 60)
         data = Path(log).read_bytes()
         if role == "xcode":
-            require(data.decode().strip() == receipt["toolchain"]["xcode"].strip()
-                    == "Xcode 27.0\nBuild version 27A266a", "Actual current Xcode identity differs")
+            if source_mode == "application-v1":
+                require(data.decode().strip() == application_toolchain["xcode"]
+                        == APPLICATION_TOOLCHAIN["xcodeVersion"], "Actual Application Xcode identity differs")
+            else:
+                require(data.decode().strip() == receipt["toolchain"]["xcode"].strip()
+                        == "Xcode 27.0\nBuild version 27A266a", "Actual current Xcode identity differs")
         elif role == "swift":
             require(data.decode() == receipt["toolchain"]["swift"], "Actual current Swift compiler identity differs")
         else:
             info = plistlib.loads((current["app"] / "Info.plist").read_bytes())
-            require(isinstance(info.get("DTSDKBuild"), str) and info["DTSDKBuild"]
-                    and info.get("DTSDKName") == "iphonesimulator27.0"
-                    and info.get("DTXcodeBuild") == "27A266a"
-                    and data.decode().strip() == info["DTSDKBuild"],
-                    "Actual SDK must match the original compiled App Info.plist")
+            if source_mode == "application-v1":
+                sdk = application_toolchain["sdk"]
+                require(sdk["selector"] == "iphonesimulator" and sdk["physicalPathInSelectedDeveloper"] is True
+                        and re.fullmatch(r"27(?:\.[0-9]+){1,2}", sdk["version"])
+                        and isinstance(sdk["buildVersion"], str) and sdk["buildVersion"]
+                        and info.get("DTSDKName") == "iphonesimulator" + sdk["version"]
+                        and info.get("DTXcodeBuild") == "27B52"
+                        and data.decode().strip() == info.get("DTSDKBuild") == sdk["buildVersion"],
+                        "Live SDK must match the whole actual Application SDK and App Info.plist")
+            else:
+                require(isinstance(info.get("DTSDKBuild"), str) and info["DTSDKBuild"]
+                        and info.get("DTSDKName") == "iphonesimulator27.0"
+                        and info.get("DTXcodeBuild") == "27A266a"
+                        and data.decode().strip() == info["DTSDKBuild"],
+                        "Actual SDK must match the original compiled App Info.plist")
             observed.append({"role": "producer-sdk-identity", "origin": reference(current["app"] / "Info.plist"),
                              "DTSDKBuild": info["DTSDKBuild"], "DTSDKName": info["DTSDKName"],
                              "DTXcodeBuild": info["DTXcodeBuild"]})

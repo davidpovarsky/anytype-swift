@@ -1,0 +1,558 @@
+{
+  "schema": "pinkha-hosted-current-product-editor-request-v1",
+  "ready": false,
+  "rootWindow": null,
+  "status": "INACTIVE_EXACT_FULL_APPLICATION_APP_UI_PRODUCT_BINDING_REQUIRED",
+  "prospectiveSourceOnly": {
+    "commit": "947f95730a7e45a1a3fc39cba369004fcfcd45d7",
+    "rootReportedRunID": "46353993787",
+    "observation": "Root owned in-progress App5; no query, product, or acceptance from this source packet"
+  },
+  "family": "iphone",
+  "languages": [
+    "en",
+    "he"
+  ],
+  "appearances": [
+    "light",
+    "dark"
+  ],
+  "builds": 0,
+  "packageResolution": 0,
+  "nativeGeneration": 0,
+  "continuationRequired": true,
+  "appSource": {
+    "commit": null,
+    "tree": null
+  },
+  "nativeManifestSHA256": "49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35",
+  "runtime": {
+    "identifier": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+    "version": "27.0",
+    "build": null,
+    "buildBinding": "ACTUAL_PRECREATION_ORIGINAL_INVENTORY",
+    "architecture": "arm64",
+    "family": null,
+    "deviceType": null
+  },
+  "selection": {
+    "preparationSelector": "AnytypeTests/PinkhaStage1AcceptancePreparationTests/prepareRealApplicationState()",
+    "selectors": [
+      "PinkhaStage1AcceptanceUITests/PinkhaStage1AcceptanceUITests/testAppWideDirectionPersistenceAndInteractiveBack",
+      "PinkhaStage1AcceptanceUITests/PinkhaStage1AcceptanceUITests/testMultiBlockEnterCreationAndTypingLifecycle",
+      "PinkhaStage1AcceptanceUITests/PinkhaStage1AcceptanceUITests/testDocumentSourcesEntryOpensExistingSearch",
+      "PinkhaStage1AcceptanceUITests/PinkhaStage1AcceptanceUITests/testUnifiedEngineSwitchRetainsHeartDocumentAndColdReopen"
+    ],
+    "fixture": "pinkha-stage1-acceptance-state.json",
+    "sources": [
+      {
+        "path": "AnyTypeTests/Pinkha/PinkhaStage1AcceptancePreparationTests.swift",
+        "bytes": 27599,
+        "gitBlob": "84717e6220135a30aa7bbce65e10b3e2ec94b9d5",
+        "sha256": "ad708e3d7b3609e7e5a88b60457d0c890a6e9127388c61169c31a42c1be8a696"
+      },
+      {
+        "path": "PinkhaStage1Acceptance/Tests/PinkhaStage1AcceptanceUITests.swift",
+        "bytes": 104568,
+        "gitBlob": "8f1c652879662a21f8f2f275830a499afb133c09",
+        "sha256": "4a88371fc0f14ac24b55cbf7270a227434385468abca6d8b235cdd17cc38dd1f"
+      },
+      {
+        "path": "PinkhaStage1Acceptance/Tests/AnytypeComprehensiveAcceptanceUITests.swift",
+        "bytes": 78853,
+        "gitBlob": "a11cbeb6e19d1ba3ab02478575e4f3881665b1c5",
+        "sha256": "d7e512cb695695ea88e14bf8527d0051aeb9b315e40a7a52289a8f0b0323d6f3"
+      },
+      {
+        "path": "PinkhaStage1Acceptance/Tests/PinkhaTorahQuoteAcceptanceUITests.swift",
+        "bytes": 18333,
+        "gitBlob": "1d4abf8ff2ae2afbb9369f2f9b72173fe19c9a70",
+        "sha256": "66c18c084ed66baf9b58d45b094e985127e77f8b627fc924f67be7201125f219"
+      }
+    ],
+    "uiTimeBudget": {
+      "default_seconds": 300,
+      "maximum_seconds": 300,
+      "total_method_seconds": 1200
+    }
+  },
+  "resources": {
+    "liveFloorBytes": 2147483648,
+    "concurrentReserveBytes": 134217728,
+    "phaseSeconds": 14400,
+    "cleanupSeconds": 600,
+    "maximumDirectCommands": 256,
+    "maximumCommandsPerJob": 128,
+    "maximumWindowActiveAndCleanupSeconds": 30000,
+    "memoryAdmissionBytes": 536870912,
+    "memoryLiveBytes": 268435456,
+    "maximumOwnedBytes": null,
+    "inputSeconds": 1800,
+    "minimumCellSeconds": 5940,
+    "allocationFactsAreActualProductsAndExplicitRuntimeCaps": true,
+    "allocationBasis": {
+      "originalPackedArtifacts": null,
+      "originalExpandedEvidence": null,
+      "originalInnerProductsArchive": null,
+      "completeProductsAndTwoClones": null,
+      "twoOwnedSimulatorCaps": 8589934592,
+      "twoXCResultAndAttachmentCaps": 4294967296,
+      "twoPrivateWitnessCaps": 6710886400,
+      "sourceAndControlCap": 1073741824,
+      "receiptAndTransportCap": 67108864
+    },
+    "allocationStatus": "Actual artifact and product fields UNBOUND; simulator/result/source/private-witness fields are explicit caps, not measurements"
+  },
+  "controlFiles": {
+    "run_hosted_current_editor.py": {
+      "bytes": 25359,
+      "sha256": "4c954d4a7e2459290c674a1a9313ae99e2613ed898340b1a80e773d181757cd9",
+      "gitBlob": "491dc3d8da02cfaba0406ba3927d4788feba014c"
+    },
+    "hosted_editor_context.py": {
+      "bytes": 15623,
+      "sha256": "1c591e7aaa25e1d9bdf288312d9244c55328d87f2a9c9854d92ab678edcb54f1",
+      "gitBlob": "3ad07ec378a8dffa3a1cddb2dfa6bca06ee01042"
+    },
+    "hosted_editor_inputs.py": {
+      "bytes": 28541,
+      "sha256": "b4f01ea50b515e58f2e243990698f629061a649cc9fa3d4efa14a07eec67b2d5",
+      "gitBlob": "308fefe28e252aa80f571f12550d987c4f5b977f"
+    },
+    "hosted_editor_runtime.py": {
+      "bytes": 22775,
+      "sha256": "ba121642fb27689eef0aa548155f62b94c71935632cc72e06d01e3eeb148384e",
+      "gitBlob": "38ad32a650b92bdc5a2ca938337a56c4206437da"
+    },
+    "hosted_editor_originals.py": {
+      "bytes": 19910,
+      "sha256": "ebdde262d3d49648cbfab8e9f09b1e4bc43f083160d3730c0036799f7a72693f",
+      "gitBlob": "4b03e6fbd5ac56bff5bff0e578475370a63892cf"
+    },
+    "hosted_editor_profile.py": {
+      "bytes": 7684,
+      "sha256": "97a0e3836fb4d228b85cd007077f7cb3b0488c195a4d8268ed4b0656ce63b59a",
+      "gitBlob": "fddee03b119dfc086c44388a6d8dff57b5916fc7"
+    },
+    "hosted_editor_startup.py": {
+      "bytes": 25862,
+      "sha256": "e45c8403a4d6e473aea674f2c35d6037bec8f7f34707ee04640f136bbee86601",
+      "gitBlob": "c6bedca3469db1d53041f8101a32ade8e8d4fe09"
+    },
+    "current_editor_admission.py": {
+      "bytes": 68455,
+      "sha256": "add994418d90f4937ddc901ea449ba7bfc5bc4e7e5c4db9b1305b88cf3cc81fa",
+      "gitBlob": "a3a73e059737b2bb6e5dd6fde9b8fead4bcce5b6"
+    },
+    "original_sources.json": {
+      "bytes": 5777,
+      "sha256": "fccdd0205c1f9047241754fe739994f7baa92def857fa8495faf3fec83abb10c",
+      "gitBlob": "1a18bd86a504f02e3d525c1ad3e14f6bb50aac23"
+    },
+    "external_sources.json": {
+      "bytes": 1145,
+      "sha256": "9cae7b76907af6c90667476988b9791413534d3ca95a0282b1ac00cbaae60728",
+      "gitBlob": "4a17211b1ff120983bd249d5b56bf2541a0c8cad"
+    },
+    "basis/mounted_runner.original.py": {
+      "bytes": 56539,
+      "sha256": "adb1b9d88a42bb20ce2651300bc890f69d0a96707b5797f2425e22797692cdf6",
+      "gitBlob": "ce0971472c24c526eb2bc3a0920c5045c09827b9"
+    },
+    "basis/warm_run.original.py": {
+      "bytes": 32804,
+      "sha256": "427944e260920c95df5f4341fbda99a9d7013b7d79835d8f36b630386e6cd36b",
+      "gitBlob": "747ace60e24e65b8d5de6510d572814158c82b7e"
+    },
+    "basis/owned73bb.original.py": {
+      "bytes": 63344,
+      "sha256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a",
+      "gitBlob": "84d83377bf23fa25e7b4cd598bcf3a6fd9159187"
+    },
+    "basis/preflight.original.py": {
+      "bytes": 4319,
+      "sha256": "0e1c6491e8bb30d9e97cf65cf3b820a8860d0a32237676f2c3a7613668ddee66",
+      "gitBlob": "2628b345d5743bbe1ddc0d1afaeef9fb410f3daf"
+    },
+    "basis/runtime_identity.original.py": {
+      "bytes": 10849,
+      "sha256": "780bf72cf3c3671351261e25f8f7325f1853aea60e4d1e714e86bf925579aa48",
+      "gitBlob": "240088b3db41016fde1b305168afcec3abd068da"
+    },
+    "data/sdk-physical-map.original.json": {
+      "bytes": 181326,
+      "sha256": "8bfa9f1bb98b3611a7f3ea74568e216c9e6a6c6c22c7fb53e54d6fdbdb82f42b",
+      "gitBlob": "39a3f7a0cd314a45e3e85d617052da751cee4d3d"
+    }
+  },
+  "inputs": {
+    "artifacts": {
+      "appEvidence": {
+        "role": "appEvidence",
+        "name": null,
+        "origin": null,
+        "download": {
+          "url": null,
+          "bytes": null,
+          "sha256": null
+        },
+        "runBody": null,
+        "runReference": null,
+        "metadataBody": null,
+        "metadataReference": null,
+        "members": []
+      },
+      "appProducts": {
+        "role": "appProducts",
+        "name": null,
+        "origin": null,
+        "download": {
+          "url": null,
+          "bytes": null,
+          "sha256": null
+        },
+        "runBody": null,
+        "runReference": null,
+        "metadataBody": null,
+        "metadataReference": null,
+        "members": []
+      }
+    },
+    "custody": [],
+    "productTar": {
+      "members": [],
+      "rootModes": {
+        "app-derived": null,
+        "ui-derived": null
+      }
+    }
+  },
+  "productContract": {
+    "schema": "pinkha-current-editor-matrix-product-input-v1",
+    "ready": false,
+    "status": "INACTIVE_GENUINE_FULL_APPLICATION_PRODUCT_REQUIRED",
+    "methods": [
+      [
+        "editor-preparation",
+        "AnytypeTests",
+        "PinkhaStage1AcceptancePreparationTests/prepareRealApplicationState()",
+        300
+      ],
+      [
+        "editor-direction",
+        "PinkhaStage1AcceptanceUITests",
+        "PinkhaStage1AcceptanceUITests/testAppWideDirectionPersistenceAndInteractiveBack",
+        300
+      ],
+      [
+        "editor-enter",
+        "PinkhaStage1AcceptanceUITests",
+        "PinkhaStage1AcceptanceUITests/testMultiBlockEnterCreationAndTypingLifecycle",
+        300
+      ],
+      [
+        "editor-sources",
+        "PinkhaStage1AcceptanceUITests",
+        "PinkhaStage1AcceptanceUITests/testDocumentSourcesEntryOpensExistingSearch",
+        300
+      ],
+      [
+        "editor-engine-switch",
+        "PinkhaStage1AcceptanceUITests",
+        "PinkhaStage1AcceptanceUITests/testUnifiedEngineSwitchRetainsHeartDocumentAndColdReopen",
+        300
+      ]
+    ],
+    "execution": {
+      "builds": 0,
+      "sourceMutation": false,
+      "callbackDrivenAccountSelection": false,
+      "artifactDownloads": 0,
+      "packageResolution": 0,
+      "nativeGeneration": 0,
+      "acceptedPackage22Replay": false,
+      "otherOwnerW1W2CohortsReplay": false,
+      "companionInvocations": 0
+    },
+    "controls": {
+      "runner": {
+        "path": null,
+        "repository": "davidpovarsky/anytype-swift",
+        "repositoryPath": "Tools/PinkhaCurrentProductEditor/run_hosted_current_editor.py",
+        "bytes": 25175,
+        "sha256": "802dec2839a7fe95eef3c2533e23e25586c763af730402c2de34fc72af6d3a43",
+        "gitBlob": "921ea90b8e9cb2c21a39f364b868a9cbd727b479"
+      },
+      "admission": {
+        "path": null,
+        "repository": "davidpovarsky/anytype-swift",
+        "repositoryPath": "Tools/PinkhaCurrentProductEditor/current_editor_admission.py",
+        "bytes": 65026,
+        "sha256": "0758c7316441fde657dd2431af4c97a7fb7f0bcdcc45f5c295cfe7a9f165bfc5",
+        "gitBlob": "d71e30ac1538f7d675a5425d753859b3406484b0"
+      },
+      "owner": {
+        "path": null,
+        "repository": "davidpovarsky/anytype-swift",
+        "repositoryPath": "Tools/PinkhaCurrentProductEditor/basis/owned73bb.original.py",
+        "gitBlob": "84d83377bf23fa25e7b4cd598bcf3a6fd9159187",
+        "bytes": 63344,
+        "sha256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a"
+      },
+      "runtime": {
+        "path": null,
+        "repository": "davidpovarsky/anytype-swift",
+        "repositoryPath": "Tools/PinkhaCurrentProductEditor/basis/runtime_identity.original.py",
+        "gitBlob": "240088b3db41016fde1b305168afcec3abd068da",
+        "bytes": 10849,
+        "sha256": "780bf72cf3c3671351261e25f8f7325f1853aea60e4d1e714e86bf925579aa48"
+      },
+      "sourceAdmissions": {
+        "application": {
+          "path": null,
+          "repository": "davidpovarsky/anytype-swift",
+          "repositoryPath": "Tools/PinkhaHostedMiniApps/application_product_admission.py",
+          "bytes": 61434,
+          "sha256": "3cadd42d641da7aff1d4fd714a69f9f9da93d7d9a997bc50e1b5018124e1f4aa",
+          "gitBlob": "9612e8076847075914d1ba6332e3f8afff5680b0"
+        },
+        "applicationStageCustody": {
+          "path": null,
+          "repository": "davidpovarsky/anytype-swift",
+          "repositoryPath": "Tools/PinkhaHostedMiniApps/application_stage_custody.py",
+          "bytes": 7366,
+          "sha256": "ccbe7947e1361590693f242a3d2b9fed5ba0e77b589f153bdb3502389591b7aa",
+          "gitBlob": "db690e00c67ff5a4275223c3de84f25710710cfd"
+        }
+      }
+    },
+    "runtime": {
+      "identifier": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+      "version": "27.0",
+      "build": null,
+      "buildBinding": "ACTUAL_PRECREATION_ORIGINAL_INVENTORY",
+      "architecture": "arm64",
+      "family": null,
+      "deviceType": null
+    },
+    "fixtureCheckout": {
+      "root": null,
+      "requiredCommit": null,
+      "mustBeSeparateCleanCheckout": true,
+      "sourceWrites": false
+    },
+    "custody": {
+      "entries": {},
+      "schema": "EXPLICIT_ORIGINAL_ABSOLUTE_PATH_TO_RETAINED_LOCAL_WHOLE_BYTES",
+      "maximumEntries": 20000,
+      "bindingStatus": "NOT_AUTHORED_UNTIL_ACTUAL_ARTIFACT_CUSTODY",
+      "originalJSONRewritingPermitted": false,
+      "basenameInferencePermitted": false
+    },
+    "app": {
+      "source": {
+        "commit": null,
+        "tree": null
+      },
+      "sourceObservation": "No successful current App output is selected by this inactive source. Root alone binds actual successful original artifacts after terminal qualification.",
+      "artifactOrigin": null,
+      "receipt": null,
+      "builderSource": {
+        "path": null,
+        "repository": "davidpovarsky/anytype-swift",
+        "repositoryPath": "Tools/PinkhaHostedAcceptance/build_application.py",
+        "bytes": 87363,
+        "sha256": "e11d86e69b302acbe798190ae9437e9cdf3aeaaa4721681ed1898673c0d9d6b8",
+        "gitBlob": "6dfcc96ff0ceeb2650a96f664fd60695f04e81c9",
+        "mode": "100644"
+      },
+      "inputReaderSource": {
+        "path": null,
+        "repository": "davidpovarsky/anytype-swift",
+        "repositoryPath": "Tools/PinkhaHostedAcceptance/application_current_inputs.py",
+        "gitBlob": "ff2a763cb5380af894a8e3543e4a09522388c17e",
+        "bytes": 83768,
+        "sha256": "9c18eeb54afc0c24023c803ac2f4269560685dedc7798d66f0c212e7ec3d28fc"
+      },
+      "workflow": null,
+      "moduleTrees": null,
+      "originalEvidenceRoot": null,
+      "originalRunRoot": null,
+      "originalSourceRoot": null,
+      "products": {
+        "app-derived": {
+          "root": null,
+          "descriptor": null
+        },
+        "ui-derived": {
+          "root": null,
+          "descriptor": null
+        }
+      },
+      "productsArchive": null,
+      "appRelativePath": null,
+      "committedBridge": {
+        "path": null,
+        "repository": "davidpovarsky/anytype-swift",
+        "repositoryPath": "Modules/ProtobufMessages/Sources/PinkhaAnyEmbeddedBridge.swift",
+        "gitBlob": "dac076c6daa331e196cbdedd0c911f7bbb1d5b72",
+        "bytes": 2843,
+        "sha256": "a10c42ed1ad21521b47ef45a4d1773fb1f62e0e1863918b2b92a616eae94d90e"
+      },
+      "productsInventoryReference": null,
+      "sourceMode": "application-v1",
+      "applicationInputsSource": {
+        "path": null,
+        "repository": "davidpovarsky/anytype-swift",
+        "repositoryPath": "Tools/PinkhaHostedAcceptance/application_inputs.py",
+        "bytes": 51709,
+        "sha256": "f005662be106c377b2c28df25854b45469fb52226b04b4ea9339d905c315cf74",
+        "gitBlob": "d82f216013eabf51c275fa38e5ecde51e914f0c3",
+        "mode": "100644"
+      },
+      "application": {
+        "inputSpecification": null,
+        "sourceContract": null,
+        "sourceWitnesses": null,
+        "bindingStatus": "UNBOUND_UNTIL_GENUINE_FULL_APPLICATION_PRODUCT",
+        "requiredRemoteGraph": "Complete Root-qualified actual approvedPins, never the unqualified authored78 comparison",
+        "requiredLocalGraph": "Complete actual expectedLocalPackages; no nested Hanlin package identities",
+        "requiredStageCopies": [
+          "after-resolve.workspace-state.original.json",
+          "after-resolve.resolved-lock.original.json",
+          "after-app.workspace-state.original.json",
+          "after-app.resolved-lock.original.json",
+          "after-ui.workspace-state.original.json",
+          "after-ui.resolved-lock.original.json"
+        ],
+        "liveWorkspacePathsAreMetadataOnly": true,
+        "duplicatePhysicalCustodyAllowed": false,
+        "requiredSourceWitnesses": [
+          "Every actual sourceControls and consumerManifests entry from the bound specification",
+          "The exact original owner and descendant monitor",
+          "Tools/Hanlin/application-source.json",
+          "Tools/PinkhaHostedAcceptance/application-inputs.json"
+        ]
+      }
+    },
+    "native": {
+      "sourceManifest": {
+        "path": null,
+        "repository": "davidpovarsky/anytype-swift",
+        "repositoryPath": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/inputs/current-manifest.json",
+        "gitBlob": "40bbd57bb9587c70c25914544069db426e2b517c",
+        "bytes": 890148,
+        "sha256": "49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35"
+      },
+      "frameworkArchiveSHA256": "3651d9300744dd5a005f9a0b22576cf4e90628eb7f2d71245f29f0bc840113d1",
+      "frameworkInventorySHA256": "c3886dc9839d2af27d802daa3d978cd45987f87676d3a1bee368b5346a39520c",
+      "sameRun": null,
+      "qualifiedRunID": "46315551122",
+      "qualifiedSourceCommit": "6f857df53f1c3541a813ddce0b2d615740d8c62a",
+      "scope": "TWO_ARM_ORIGINAL_BUILD_AND_ABI_ONLY",
+      "x86_64": false,
+      "InvocationLinked": false,
+      "currentNativeHTTPAcceptance": false
+    },
+    "swift": {
+      "actualTypecheckRunID": "46325261019",
+      "qualificationGit": "cb298aa4207ce8870184bc8b5ca7a7330c9c5abc",
+      "artifactBindingsGit": "2752a30ed74a8933d7dbc8d86dda5ca576036603",
+      "generationOriginRunID": "46315551150",
+      "generationOriginAggregateStatus": "FAIL",
+      "currentGeneratorInvocations": 0,
+      "selectedSourceCount": 716,
+      "protectedCurrentCount": 19,
+      "originalBeforeimageCount": 712,
+      "protocolTypecheckFileCount": 692,
+      "appCommittedSelectionJoin": null
+    },
+    "sdk": {
+      "applicationRevision": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
+      "applicationPhysicalInventoryRequired": true,
+      "scope": "GENUINE_FULL_APPLICATION_EDITOR_INPUTS_ONLY",
+      "legacy1025ScopeClaimed": false,
+      "companionComparisonPerformed": false,
+      "applicationSourceEqualityWithHistorical1025Claimed": false
+    },
+    "companion": null,
+    "activationRequirements": [
+      "Bind a genuinely successful original full Application 7106/d82f build with both complete Application evidence/products artifacts, immutable run/source identities, full member lists, tar headers and two genuine App/Stage1 descriptors. Resolution-only results do not qualify products.",
+      "Bind the actual ready input specification/source contract and the complete approved remote/local graph. Require the original unmodified owner/descendant command evidence, actual installed source inventory and all six distinct copied workspace/lock bodies; live origin paths remain metadata only.",
+      "Retain the original 29-module, 64-native/10-UI compiler FileLists, actual invocation logs, native49d two-ARM/ABI and split Swift identities. Keep the four original editor source witnesses byte exact.",
+      "Choose one family and Root window; the same immutable source and product contract covers sequential EN and HE two-cell jobs. A separate explicit Root activation selects the other family.",
+      "Supply exact original source commit/tree, descriptor paths and complete root modes. No fixture source change or generated descriptor replacement.",
+      "Derive packed/expanded/product allocations from the actual retained original artifacts, preserve explicit simulator/XCResult/private-witness caps, then use fresh numeric hosted admission. No historical free-space value is an admission.",
+      "Root alone registers the distinct workflow and publishes a ready request after source review and any bounded new-controller checks. No compiler is invoked by this consumer."
+    ],
+    "scopeExclusions": [
+      "Full C\u2013F/T2\u2013T6/SDK06 acceptance",
+      "Any-engine CRUD/CAS/ACK and MiniApps returns",
+      "W1 native117/GNU and owned SDK launch",
+      "Physical devices, arbitrary rotation/windows and performance/leak/energy benchmarks",
+      "Unselected native64/UI10 selectors",
+      "5000-record migration/CloudKit acceptance"
+    ],
+    "profile": "original-editor-four-eight-cells"
+  },
+  "applicationControlFiles": {
+    "Tools/PinkhaHostedMiniApps/application_product_admission.py": {
+      "bytes": 61434,
+      "sha256": "3cadd42d641da7aff1d4fd714a69f9f9da93d7d9a997bc50e1b5018124e1f4aa",
+      "gitBlob": "9612e8076847075914d1ba6332e3f8afff5680b0"
+    },
+    "Tools/PinkhaHostedMiniApps/application_stage_custody.py": {
+      "bytes": 7366,
+      "sha256": "ccbe7947e1361590693f242a3d2b9fed5ba0e77b589f153bdb3502389591b7aa",
+      "gitBlob": "db690e00c67ff5a4275223c3de84f25710710cfd"
+    }
+  },
+  "sourceMode": "application-v1",
+  "sourceProposalBasis": {
+    "consumerCommit": "cd38808c6f84468d92eca606d10fde25ef4d922d",
+    "laterCentralSourceObservation": "5b1a8ee2cbb45afcf35412b438de9981f7f2b157",
+    "editorBeforeimagesUnchanged": true,
+    "applicationSDK": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
+    "currentSourceContractProposal": {
+      "bytes": 4691,
+      "sha256": "8dfe821cb245c7c088f7e3e61031a2fb200f0275085506e4d9947aa2250a907f",
+      "gitBlob": "b36916fe01c82557ecc58aa928cd587d4164c93c",
+      "repositoryPath": "Tools/Hanlin/application-source.json",
+      "revision": "9e35545895e5da16fc7f8e961ee6d42cc75e2140",
+      "observedSourceOnly": true,
+      "actualFullAppGraphOrProductConferred": false
+    },
+    "actualGraphOrFullProductClaimed": false,
+    "selected13ResolutionAloneIsNotProductAdmission": true
+  },
+  "consumerToolchain": {
+    "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "xcodeVersion": "Xcode 27.2\nBuild version 27B52",
+    "swiftVersion": "swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "swiftCompilerVersion": "swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "sdkSelector": "iphonesimulator"
+  },
+  "toolchain272SourceProposal": {
+    "editorBeforeimageCommit": "202d977d536f23aa90cf691c530ec26b510570cd",
+    "sharedApplicationReader": {
+      "bytes": 61434,
+      "sha256": "3cadd42d641da7aff1d4fd714a69f9f9da93d7d9a997bc50e1b5018124e1f4aa",
+      "gitBlob": "9612e8076847075914d1ba6332e3f8afff5680b0"
+    },
+    "stageCustodyReader": {
+      "bytes": 7366,
+      "sha256": "ccbe7947e1361590693f242a3d2b9fed5ba0e77b589f153bdb3502389591b7aa",
+      "gitBlob": "db690e00c67ff5a4275223c3de84f25710710cfd"
+    },
+    "nativeAndGeneratedSource": {
+      "bytes": 3328,
+      "sha256": "b88b288d8255257e5d58162ba6a93a663167bdafbcfa9f8759fadacc58c8338b",
+      "gitBlob": "55d3502b8123edc468e6fa32d05e131295dd6416"
+    },
+    "historicalGenerationAndTypecheck": "SOURCE_PROVENANCE_REUSED",
+    "actualCurrentToolchainRequired": "Whole same-run receipt.currentToolchain and ten original closed queries",
+    "runtimeSelection": "Original explicit iOS 27.0; actual availability remains mandatory and is not inferred from the SDK",
+    "ui02OriginalInverseGitBlob": "64b299fd2377e9051277e9e2e3c1ad9f7a89fc4c",
+    "actualProductOrRuntimeClaimed": false
+  }
+}

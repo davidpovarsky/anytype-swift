@@ -111,7 +111,7 @@ class Originals:
             self.proof["files"][relative] = dict(pin)
 
         external_raw = (self.controls / "external_sources.json").read_bytes()
-        require(sha(external_raw) == "e9ac649711c3abb8961038d52a7a45e069bfaa712aee6131c7ae3dd99eb9e81f", "Exact hosted external control manifest required")
+        require(sha(external_raw) == "9cae7b76907af6c90667476988b9791413534d3ca95a0282b1ac00cbaae60728", "Exact hosted external control manifest required")
         external = json.loads(external_raw)
         require(external["schema"] == "pinkha-hosted-editor-explicit-original-control-locations-v1",
                 "Explicit hosted control source schema required")

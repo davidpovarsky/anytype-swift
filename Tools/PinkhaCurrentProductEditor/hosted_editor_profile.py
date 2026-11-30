@@ -47,6 +47,12 @@ class RuntimeBindings:
         self.source_bytes = {}
         self.command_gate()
         originals.install_runtime(commands, products)
+        source_mode = current["contract"]["app"].get("sourceMode", "packages-v1")
+        require(source_mode in ("packages-v1", "application-v1")
+                and hosted_context["sourceMode"] == source_mode,
+                "Startup source mode must match the already admitted product")
+        if source_mode == "application-v1":
+            originals.startup_profile.bind_application_source(current["receipt"]["sourceCommit"])
         self.host = originals.host
         for pin in selection["sources"]:
             self._source(pin)
@@ -73,7 +79,7 @@ class RuntimeBindings:
                                         for role in ("native", "ui")},
             "editorPreparationMethods": 1, "editorUIMethods": 4,
             "originalMacStartupProfileSHA256": "6960a4f74aa6b582e783addf358cc1806728dffd520483336c877e473b63aeb9",
-            "hostedStartupProfileSHA256": "65d0f8d37dbbb9f173dbb84f9718704125c18985001f242da2d9f3eb65c32fbe",
+            "hostedStartupProfileSHA256": "e45c8403a4d6e473aea674f2c35d6037bec8f7f34707ee04640f136bbee86601",
             "startupConsumerSHA256": "1cd58739742768bb8863c49797c1035292796c1cf7ab6de0e928a90be5bf95a6",
             "UIBudget": budget, "visualReview": "PENDING",
             "historicalWarmReceiptAdapted": False, "historicalFixtureReused": False,

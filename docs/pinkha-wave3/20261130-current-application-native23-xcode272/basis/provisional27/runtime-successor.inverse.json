@@ -1,0 +1,65 @@
+{
+  "after": {
+    "bytes": 63619,
+    "gitBlob": "91cc0f6a50d36cfff34b1f811ffff6de125ee56c",
+    "sha256": "802b2df0f57bf8fe3dd6828b7ebf66dd24cf2c872364aa9c035ddee9d6283478"
+  },
+  "before": {
+    "bytes": 65073,
+    "gitBlob": "7d6aa6c8e4c1161b8c748444e503841ffcd1f4b2",
+    "sha256": "55259767750bba973e0b5355d79f2f758201be27562719f746170a1ceb054d07"
+  },
+  "operations": [
+    {
+      "after": "    # Actual Application and NativeUI originals are admitted independently.\n    require(CURRENT_APPLICATION_BRIDGE is not None, \"Exact current Application Native23 bridge required\")\n    return CURRENT_APPLICATION_BRIDGE\n",
+      "before": "    # Separately admitted same-job bridge. The historical Mac profile is never opened.\n    require(SAME_JOB_BRIDGE is not None, \"Exact same-job Native23 bridge required\")\n    return SAME_JOB_BRIDGE\n",
+      "label": "explicit-application-origin-bridge"
+    },
+    {
+      "after": "        current8ac = native8ac_module()\n        main_record, ui_record = current8ac.original_records(args.main_evidence, args.ui_build)\n",
+      "before": "        main_record = json.loads((args.main_evidence / \"receipt.json\").read_bytes())\n        ui_record = json.loads((args.ui_build / \"evidence/receipt.json\").read_bytes())\n        current8ac = native8ac_module()\n",
+      "label": "read-only-original-custody-references"
+    },
+    {
+      "after": "        before, source_head, app_original, original_app_inventory, ui_products, ui_inventory =             current8ac.original_source_and_products(source, main_record, ui_record)\n        require(original_app_inventory and inventory(app_original) == original_app_inventory,\n                \"built_main_application_changed\")\n        templates = list(ui_products.glob(\"*.xctestrun\"))\n        require(len(templates) == 1, \"one_original_native_ui_descriptor_required\")\n        require(ui_inventory and inventory(ui_products) == ui_inventory,\n                \"original_native_ui_products_changed\")\n",
+      "before": "        before = json.loads((args.main_evidence / \"source-before.json\").read_bytes())\n        require(before == json.loads((args.main_evidence / \"source-after.json\").read_bytes()),\n                \"unchanged_built_source_required\")\n        source_head = subprocess.run([\"git\", \"-C\", str(source), \"rev-parse\", \"HEAD\"],\n                                     capture_output=True, text=True, check=True).stdout.strip()\n        require(source_head == before[\"commit\"], \"frozen_checkout_required\")\n        for name, row in before[\"files\"].items():\n            require(digest(source / name) == row[\"sha256\"], \"source_changed:\" + name)\n        all_products = args.main_evidence / \"products-all.json\"\n        require(digest(all_products) == main_record[\"completeProductsInventory\"][\"sha256\"],\n                \"original_product_inventory_changed\")\n        original_products = json.loads(all_products.read_bytes())[\"app-derived\"]\n        app_original = (args.frozen_inputs / \"Anytype.app\" if args.frozen_inputs is not None else\n                        Path(original_products[\"base\"]) / \"Debug-Anytype-iphonesimulator/Anytype.app\")\n        prefix = \"Debug-Anytype-iphonesimulator/Anytype.app/\"\n        original_app_inventory = []\n        for row in original_products[\"entries\"]:\n            if row[\"path\"].startswith(prefix):\n                original_app_inventory.append(dict(row, path=row[\"path\"][len(prefix):]))\n        require(original_app_inventory and inventory(app_original) == original_app_inventory,\n                \"built_main_application_changed\")\n        ui_products = args.ui_build / \"derived/Build/Products\"\n        templates = list(ui_products.glob(\"*.xctestrun\"))\n        require(len(templates) == 1, \"one_original_native_ui_descriptor_required\")\n        product_record = args.ui_build / \"evidence/products-with-modes.json\"\n        ui_inventory = current8ac.native23_product_entries(product_record, ui_record)\n        require(ui_inventory and inventory(ui_products) == ui_inventory,\n                \"original_native_ui_products_changed\")\n",
+      "label": "literal-current-source-and-three-product-intake"
+    },
+    {
+      "after": "mainReceiptSHA256=current8ac.application_receipt_ref[\"sha256\"],",
+      "before": "mainReceiptSHA256=digest(args.main_evidence / \"receipt.json\"),",
+      "label": "literal-app-receipt-hash"
+    },
+    {
+      "after": "runnerReceiptSHA256=current8ac.native_receipt_ref[\"sha256\"],",
+      "before": "runnerReceiptSHA256=digest(args.ui_build / \"evidence/receipt.json\"),",
+      "label": "literal-native-ui-receipt-hash"
+    },
+    {
+      "after": "runnerSourceCommit=ui_record[\"compilerSource\"][\"commit\"],",
+      "before": "runnerSourceCommit=ui_record[\"sourceCommit\"],",
+      "label": "current-compiler-source-field"
+    },
+    {
+      "after": "        receipt[\"currentApplicationNative23Fixture\"] = current8ac.admit(source, main_record, args.ui_build, ui_record)\n",
+      "before": "        receipt[\"sameJobNative23Fixture\"] = current8ac.admit(source, main_record, args.ui_build, ui_record)\n",
+      "label": "current-admission-field"
+    },
+    {
+      "after": "            if receipt.get(\"currentApplicationNative23Fixture\") is not None:\n",
+      "before": "            if receipt.get(\"sameJobNative23Fixture\") is not None:\n",
+      "label": "current-admission-field"
+    },
+    {
+      "after": "        receipt[\"currentApplicationRuntimeIdentity\"] = runtime_binding\n",
+      "before": "        receipt[\"sameJobRuntimeIdentity\"] = runtime_binding\n",
+      "label": "current-runtime-field"
+    },
+    {
+      "after": "                                     receipt[\"currentApplicationRuntimeIdentity\"], cleanup_errors)\n",
+      "before": "                                     receipt[\"sameJobRuntimeIdentity\"], cleanup_errors)\n",
+      "label": "current-runtime-field"
+    }
+  ],
+  "wholeInverseRestoresOriginal": true
+}

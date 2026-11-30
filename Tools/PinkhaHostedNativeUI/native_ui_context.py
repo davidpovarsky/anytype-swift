@@ -24,7 +24,8 @@ REPOSITORY = "davidpovarsky/anytype-swift"
 PREFIX = "Tools/PinkhaHostedNativeUI"
 COMMON = "Tools/PinkhaDualEngineRuntime/hosted_application_components"
 WORKFLOW = ".github/workflows/pinkha-current-native-ui-build.yml"
-DEVELOPER = "/Applications/Xcode_27.app/Contents/Developer"
+DEVELOPER = "/Applications/Xcode_27.2.app/Contents/Developer"
+APPLICATION_TOOLCHAIN = {'developerDir': '/Applications/Xcode_27.2.app/Contents/Developer', 'xcodeVersion': 'Xcode 27.2\nBuild version 27B52', 'swiftVersion': 'swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n', 'swiftCompilerVersion': 'swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n', 'sdkSelector': 'iphonesimulator'}
 GIB, MIB = 1024**3, 1024**2
 OWN_CONTROLS = {PREFIX + "/" + name for name in
                 ("run.py", "native_ui_context.py", "native_ui_build.py", "native_ui_build_contract.json")}
@@ -134,6 +135,7 @@ def request_input(path, controls, observed):
             and value["controlRef"] == observed["workflowRef"], "One exact Root execution window/ref required")
     require(all(re.fullmatch(r"[0-9a-f]{40}", value["appSource"][key] or "") for key in ("commit", "tree")),
             "Genuine successful Application source is unbound")
+    require(value.get("toolchain") == APPLICATION_TOOLCHAIN, "Explicit current 27.2 NativeUI compiler toolchain required")
     require(value["testsExecuted"] == 0 and value["applicationBuilds"] == 0 and value["nativeLibraryBuilds"] == 0
             and value["compilerInvocations"] == 1 and value["runtimeAdmission"] is False,
             "The only build is the original two-source UI runner")

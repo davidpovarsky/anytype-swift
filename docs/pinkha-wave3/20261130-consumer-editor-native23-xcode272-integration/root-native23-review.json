@@ -1,0 +1,370 @@
+{
+  "schema": "pinkha-root-native23-current272-review-v1",
+  "status": "PASS_ROOT_SOURCE_REVIEW_INACTIVE_NOT_RUNTIME_ACCEPTANCE",
+  "baseCommit": "f39622b6e32894501f1b46fd100ff29443b79e9c",
+  "payloads": 39,
+  "payloadBytes": 1150233,
+  "pairs": [
+    {
+      "path": "derived/run_current_application_native23.py",
+      "before": {
+        "bytes": 63619,
+        "gitBlob": "91cc0f6a50d36cfff34b1f811ffff6de125ee56c",
+        "sha256": "802b2df0f57bf8fe3dd6828b7ebf66dd24cf2c872364aa9c035ddee9d6283478"
+      },
+      "after": {
+        "bytes": 63624,
+        "gitBlob": "4e963a83c35b1521245982fc1490f42d2064e968",
+        "sha256": "608170538f91b906787d036271c47feb2760b21155e17bdafc925469b4d930f6"
+      },
+      "spans": 1,
+      "wholeForwardAndInverse": true
+    },
+    {
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_native23/styled_runtime.current.py",
+      "before": {
+        "bytes": 40172,
+        "gitBlob": "4ffccb62887c343def3941bbc0f906b64e2ef2dc",
+        "sha256": "c249ab9d04b4f8014475cf1eb8b81cf0371cab40a3f98a77b2938a2a0f2b6714"
+      },
+      "after": {
+        "bytes": 40172,
+        "gitBlob": "f992af63864408febc9360dfdf443c0c004674cd",
+        "sha256": "c581d11d2f4157cfda7c5a385a7257ee0b849805bf0672362a931a8d401a816b"
+      },
+      "spans": 1,
+      "wholeForwardAndInverse": true
+    },
+    {
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_native23/control.py",
+      "before": {
+        "bytes": 21773,
+        "gitBlob": "358a34705d9be9f96cc2adb55b6ce55670b5d715",
+        "sha256": "e177d5f6060cc837a9a6bd6d12f4f592e80dde254e255b83344c9aeb728b6436"
+      },
+      "after": {
+        "bytes": 22902,
+        "gitBlob": "514d9dfdb5e7d5f3db67f24cb460359eb3fb4dd1",
+        "sha256": "dc5d8ae01d3279315fa36dbf99b436862ba26f0a6e9ccb33aa2ce789fb5f90ff"
+      },
+      "spans": 10,
+      "wholeForwardAndInverse": true
+    },
+    {
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_native23/native23_context.py",
+      "before": {
+        "bytes": 13525,
+        "gitBlob": "53bd6d8da07909e8cd255938dece20aa65689955",
+        "sha256": "a48bf0573ebc2f4d67b1eb034e14ac43931455a5bfe11da1c61e08b737832fc1"
+      },
+      "after": {
+        "bytes": 16041,
+        "gitBlob": "483f74cb245650af4d55d126301a528449e74d8b",
+        "sha256": "7cb8d9ec55d156b98ce0412fadfd0fc31c90dc670862e610c5a0f5a5a07ee1f5"
+      },
+      "spans": 16,
+      "wholeForwardAndInverse": true
+    },
+    {
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_native23/application_bridge.py",
+      "before": {
+        "bytes": 17268,
+        "gitBlob": "d16062fabd8692a49f1139d01e2b4dc5411ba9c3",
+        "sha256": "9e93cd4b226c50aa1ee4bc86b4df61fd8c1404bc0f33fb9b26a22c2bfbd845cf"
+      },
+      "after": {
+        "bytes": 18654,
+        "gitBlob": "3b22c594ccc339dd73a37d5125e5ece639c6440c",
+        "sha256": "42c7a967b75f9bd545f336af0e990f9811e2a6f003f315d02b01605784b322d3"
+      },
+      "spans": 8,
+      "wholeForwardAndInverse": true
+    },
+    {
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_native23/run.py",
+      "before": {
+        "bytes": 18710,
+        "gitBlob": "e7195a7efed201b1ed03180a0d1d94fff38dc1a7",
+        "sha256": "9f0d362f693016066e3db77fa59c2a51b02c60849f154035753d35da2fe293ed"
+      },
+      "after": {
+        "bytes": 20301,
+        "gitBlob": "b4d97ae6972315882ff2a27bb581663af9b1dd33",
+        "sha256": "39b04857580ac33ddb39eb55b1aa79294da57d8ca9eb07254fb4cbd9da54180f"
+      },
+      "spans": 7,
+      "wholeForwardAndInverse": true
+    }
+  ],
+  "AST": {
+    "derived/run_current_application_native23.py": {
+      "wholeOriginalDefinitions": [
+        "require",
+        "digest",
+        "write",
+        "inventory",
+        "original_module",
+        "bind",
+        "admit_miniapps_runner",
+        "admit_current_runner",
+        "admit_current_menu_runner",
+        "native8ac_module",
+        "native11619_module",
+        "bin_confirmation_module",
+        "admit_410b_runner",
+        "companion86_module",
+        "admit_real_companion",
+        "qualify_miniapps_report",
+        "main"
+      ],
+      "changedOriginalDefinitions": [
+        "run"
+      ],
+      "removedOriginalDefinitions": [],
+      "newDefinitions": []
+    },
+    "Tools/PinkhaDualEngineRuntime/hosted_application_native23/styled_runtime.current.py": {
+      "wholeOriginalDefinitions": [
+        "original_execution_binding",
+        "OwnedExecutionBoundary",
+        "OwnedCommands",
+        "runner_reader",
+        "encoded",
+        "exclusive",
+        "regular",
+        "private_directory",
+        "pin",
+        "command_pins",
+        "context",
+        "bind",
+        "native_identity",
+        "LiveSession"
+      ],
+      "changedOriginalDefinitions": [],
+      "removedOriginalDefinitions": [],
+      "newDefinitions": []
+    },
+    "Tools/PinkhaDualEngineRuntime/hosted_application_native23/control.py": {
+      "wholeOriginalDefinitions": [
+        "require",
+        "sha",
+        "regular",
+        "load_json",
+        "exclusive",
+        "retain_native23_failure",
+        "retain_native23_receipt",
+        "final_input_boundary",
+        "load_module",
+        "selected_profile"
+      ],
+      "changedOriginalDefinitions": [
+        "materialize",
+        "compatible_profile_source"
+      ],
+      "removedOriginalDefinitions": [],
+      "newDefinitions": []
+    },
+    "Tools/PinkhaDualEngineRuntime/hosted_application_native23/native23_context.py": {
+      "wholeOriginalDefinitions": [
+        "require",
+        "identity",
+        "physical",
+        "read",
+        "load",
+        "dependencies",
+        "allocation_envelope"
+      ],
+      "changedOriginalDefinitions": [
+        "environment",
+        "request_input",
+        "QueryFacade",
+        "current_toolchain"
+      ],
+      "removedOriginalDefinitions": [],
+      "newDefinitions": [
+        "validate_cells"
+      ]
+    },
+    "Tools/PinkhaDualEngineRuntime/hosted_application_native23/application_bridge.py": {
+      "wholeOriginalDefinitions": [
+        "original_shared",
+        "product_entries",
+        "actual_runtime"
+      ],
+      "changedOriginalDefinitions": [
+        "budgeted_commands",
+        "CurrentApplicationBridge",
+        "load_profile_dependencies"
+      ],
+      "removedOriginalDefinitions": [],
+      "newDefinitions": [
+        "RuntimeDiskGuard"
+      ]
+    },
+    "Tools/PinkhaDualEngineRuntime/hosted_application_native23/run.py": {
+      "wholeOriginalDefinitions": [
+        "interrupted",
+        "PhaseBudget",
+        "retain_sources",
+        "inspect",
+        "main"
+      ],
+      "changedOriginalDefinitions": [
+        "source_state",
+        "run"
+      ],
+      "removedOriginalDefinitions": [],
+      "newDefinitions": [
+        "retain_fixture_originals"
+      ]
+    }
+  },
+  "candidateImports": 0,
+  "testsExecuted": 0,
+  "compilerInvocations": 0,
+  "runtimeInvocations": 0,
+  "requestActivated": false,
+  "refsChanged": false,
+  "completeRuntimeInverse": {
+    "operations": 20,
+    "original": {
+      "bytes": 72356,
+      "gitBlob": "17a3b501e028485256d2db4b46235ea23fe9dadf",
+      "sha256": "e4515cc6cd36424c607ee1e986ea9f0cfdcb0db516bf6e91276eef685ba29a22"
+    },
+    "current": {
+      "bytes": 63624,
+      "gitBlob": "4e963a83c35b1521245982fc1490f42d2064e968",
+      "sha256": "608170538f91b906787d036271c47feb2760b21155e17bdafc925469b4d930f6"
+    },
+    "wholeForwardAndReverse": true
+  },
+  "originalRunSingleLiteral": {
+    "wholeInverse": true,
+    "wholeLineSpansIncludingTerminalLF": {
+      "before": {
+        "bytes": 4249,
+        "gitBlob": "e1168096e77e36389ca18df31f0d0c5e460f7c04",
+        "sha256": "3d70998b579e0a016640051ea980ae10feb6dc2371a1ecec70e8cca1109245d8"
+      },
+      "after": {
+        "bytes": 4254,
+        "gitBlob": "846290c20944257421acee11412b84337a2fd479",
+        "sha256": "22df2b49e3ead56018a55e4a2fd74f541201da5ee69551267e1bac1155936596"
+      }
+    },
+    "before": {
+      "bytes": 4248,
+      "gitBlob": "7268d51dc201653d0f01a61b7b7ef58725452809",
+      "sha256": "5ea092b2a4d7159e8dec45b264224811e24e64265493a1e4958e4937b5fecaad"
+    },
+    "after": {
+      "bytes": 4253,
+      "gitBlob": "bc0c0c6604bdd01ac03830f1151c069a409bbba8",
+      "sha256": "65e87337ea0cc4ae6605c2f41c6c7ca0d3d6639588872fbf2104e51852d33091"
+    },
+    "canonicalHashExtraction": "ast.get_source_segment; final line terminator excluded, matching original c249 binding"
+  },
+  "c249AllDefinitionsWhole": [
+    "original_execution_binding",
+    "OwnedExecutionBoundary",
+    "OwnedCommands",
+    "runner_reader",
+    "encoded",
+    "exclusive",
+    "regular",
+    "private_directory",
+    "pin",
+    "command_pins",
+    "context",
+    "bind",
+    "native_identity",
+    "LiveSession"
+  ],
+  "initialPlans": 10,
+  "crossPacketControls": "All explicit Application/Common/NativeUI control rows match Root-reviewed successors or exact current primary tree leaves.",
+  "newOperationalPaths": [
+    {
+      "bytes": 18654,
+      "gitBlob": "3b22c594ccc339dd73a37d5125e5ece639c6440c",
+      "mode": "100644",
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_native23/application_bridge.py",
+      "sha256": "42c7a967b75f9bd545f336af0e990f9811e2a6f003f315d02b01605784b322d3"
+    },
+    {
+      "bytes": 22902,
+      "gitBlob": "514d9dfdb5e7d5f3db67f24cb460359eb3fb4dd1",
+      "mode": "100644",
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_native23/control.py",
+      "sha256": "dc5d8ae01d3279315fa36dbf99b436862ba26f0a6e9ccb33aa2ce789fb5f90ff"
+    },
+    {
+      "bytes": 16041,
+      "gitBlob": "483f74cb245650af4d55d126301a528449e74d8b",
+      "mode": "100644",
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_native23/native23_context.py",
+      "sha256": "7cb8d9ec55d156b98ce0412fadfd0fc31c90dc670862e610c5a0f5a5a07ee1f5"
+    },
+    {
+      "bytes": 24134,
+      "gitBlob": "784e8c0ac7295483ba8539e2334082da41718e82",
+      "mode": "100644",
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_native23/requests/current-native23.json",
+      "sha256": "2226931fac49116f182b31e9a22ee29d24f34fb723c38ceabe5c76d8e28889d0"
+    },
+    {
+      "bytes": 20301,
+      "gitBlob": "b4d97ae6972315882ff2a27bb581663af9b1dd33",
+      "mode": "100644",
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_native23/run.py",
+      "sha256": "39b04857580ac33ddb39eb55b1aa79294da57d8ca9eb07254fb4cbd9da54180f"
+    },
+    {
+      "bytes": 23213,
+      "gitBlob": "75d6d3d58c980aa1696e487a391972b03b9c7453",
+      "mode": "100644",
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_native23/runtime_inverse.json",
+      "sha256": "efb0e2afc05c3ae24b53040cb979ebaaa27ea090d92dfca03057c16fc8e7f314"
+    },
+    {
+      "bytes": 41243,
+      "gitBlob": "fcc1aeb16544294a49486a107161cb5421bce471",
+      "mode": "100644",
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_native23/source-contract.json",
+      "sha256": "a30744e3b8d8ea69530145b4c170a37bae3cc63a68ed43da13f98979912579fe"
+    },
+    {
+      "bytes": 3542,
+      "gitBlob": "15b2ca82e7520e3434d2b229ef734672a9887eee",
+      "mode": "100644",
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_native23/source_witnesses.json",
+      "sha256": "b8da59fa1e6d08219789cf81aa7ec95a6641685706cc61cde7a532ffbcec38bb"
+    },
+    {
+      "bytes": 40172,
+      "gitBlob": "f992af63864408febc9360dfdf443c0c004674cd",
+      "mode": "100644",
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_native23/styled_runtime.current.py",
+      "sha256": "c581d11d2f4157cfda7c5a385a7257ee0b849805bf0672362a931a8d401a816b"
+    },
+    {
+      "bytes": 4121,
+      "gitBlob": "5b5edbb2fdd9eb9976f00bbaf38f1c7014f11ea9",
+      "mode": "100644",
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_native23/workflow.proposal.yml",
+      "sha256": "5e88243f51929102aef6f86c535d93efd0eb1d4ee87757aa92183b6f412d82df"
+    }
+  ],
+  "legacyPathsChanged": [],
+  "fixtureOriginalRows": 57,
+  "semanticReview": {
+    "toolchain": "Only explicit selected27.2 developer literal changes original run; c249 follower changes one constant, all definitions whole. Original73bb, process capture/cleanup and test collectors remain unchanged.",
+    "products": "Requires genuine current Application and separately built NativeUI, exact same source, compiler/SDK/native dependency joins and complete cloned products; zero new builds inside runtime consumer.",
+    "queries": "QueryFacade exposes the real original73bb Commands object for physical toolchain observer and separate positive closure; no invented query command rows.",
+    "deviceOwnership": "Every create must produce a newly owned UUID absent from cumulative inventory and protected set. Register disk ownership and deliver fresh UUID before a following admission can fail, allowing original finally shutdown.",
+    "resources": "The original two run disk probes additionally check the unchanged hosted live-resource envelope through a per-thread cleanup context. Original c249 execution remains the sole process implementation.",
+    "receipt": "Missing terminal lane receipts or unresolved original native/query groups mark aggregate FAIL before original final receipt creation; first failure is preserved.",
+    "source": "All57 original fixture/control/data rows retained and rechecked. All original test assertions and collectors remain literal; only exact source-pin followers are admitted.",
+    "scope": "Ten inactive initial plans/nine unique original methods. Native25/26 need distinct selection. Combined-App bookmark remains unaccepted. Actual products/allocations/source and capacity-admitted subset must be bound separately by Root."
+  }
+}

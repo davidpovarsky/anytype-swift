@@ -22,9 +22,10 @@ BRANCH = "refs/heads/codex/chatgpt-wave15-final-20261125"
 WORKFLOW = ".github/workflows/pinkha-current-product-editor.yml"
 PREFIX = "Tools/PinkhaCurrentProductEditor"
 DEVELOPER = "/Applications/Xcode_27.app/Contents/Developer"
+APPLICATION_TOOLCHAIN = {'developerDir': '/Applications/Xcode_27.2.app/Contents/Developer', 'xcodeVersion': 'Xcode 27.2\nBuild version 27B52', 'swiftVersion': 'swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n', 'swiftCompilerVersion': 'swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n', 'sdkSelector': 'iphonesimulator'}
 STAT = ("st_dev", "st_ino", "st_mode", "st_uid", "st_gid", "st_nlink", "st_size", "st_mtime_ns", "st_ctime_ns")
 PROTECTED = "2F225B23-3149-4384-906F-8865483CBE41"
-APPLICATION_CONTROLS = {'Tools/PinkhaHostedMiniApps/application_product_admission.py': {'bytes': 51493, 'sha256': '65ef57a32d07444c341679ff64cd0b0c99c843206d9a9b2b4bf9f46875caa023', 'gitBlob': 'a95894cc29bf412bdf550217cfc7e29d2d0e8534'}, 'Tools/PinkhaHostedMiniApps/application_stage_custody.py': {'bytes': 7366, 'sha256': '0172b78e14ddddfa28935656426e6ed4fbe9d3791c05866881a34165399abc97', 'gitBlob': '5a19ca213aec7787f2d187027bfbd5257d2df87d'}}
+APPLICATION_CONTROLS = {'Tools/PinkhaHostedMiniApps/application_product_admission.py': {'bytes': 61434, 'sha256': '3cadd42d641da7aff1d4fd714a69f9f9da93d7d9a997bc50e1b5018124e1f4aa', 'gitBlob': '9612e8076847075914d1ba6332e3f8afff5680b0'}, 'Tools/PinkhaHostedMiniApps/application_stage_custody.py': {'bytes': 7366, 'sha256': 'ccbe7947e1361590693f242a3d2b9fed5ba0e77b589f153bdb3502389591b7aa', 'gitBlob': 'db690e00c67ff5a4275223c3de84f25710710cfd'}}
 
 def require(value, message):
     if not value:
@@ -131,7 +132,8 @@ def mac_memory():
             "pageBytes": page.value, "flavor": 2, "counterCount": count.value,
             "method": "Mach HOST_VM_INFO free_count plus inactive_count; no purgeable double count"}
 
-def environment():
+def environment(*, defer_developer=False):
+    require(type(defer_developer) is bool, "Explicit compiler-selection phase required")
     require(platform.system() == "Darwin" and platform.machine() == "arm64"
             and sys.version_info[:2] == (3, 12), "Actual hosted Darwin arm64 Python3.12 required")
     require(os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("RUNNER_OS") == "macOS"
@@ -153,7 +155,7 @@ def environment():
     workspace = physical(Path(os.environ["GITHUB_WORKSPACE"]), True)
     temporary = physical(Path(os.environ["RUNNER_TEMP"]), True)
     require(workspace.stat().st_uid == temporary.stat().st_uid == uid, "Current hosted roots have another owner")
-    developer = physical(Path(DEVELOPER), True)
+    developer = None if defer_developer else physical(Path(DEVELOPER), True)
     return {"schema": "pinkha-current-product-editor-hosted-context-v1",
             "executionEnvironment": "GitHub-Actions-owned-current-product",
             "repository": REPOSITORY, "workflowPath": WORKFLOW,
@@ -161,9 +163,26 @@ def environment():
             "runID": os.environ["GITHUB_RUN_ID"], "runAttempt": os.environ["GITHUB_RUN_ATTEMPT"],
             "job": job, "runnerName": os.environ.get("RUNNER_NAME"),
             "runnerUID": uid, "runnerGID": gid, "home": str(home), "workspace": str(workspace),
-            "runnerTemp": str(temporary), "developerDir": str(developer),
+            "runnerTemp": str(temporary), "developerDir": None if developer is None else str(developer),
             "architecture": platform.machine(), "platform": platform.system(),
             "pythonExecutable": str(Path(sys.executable).resolve()), "pythonVersion": sys.version}
+
+def bind_product_environment(context, request):
+    """Choose only the authenticated product mode before any owned child starts."""
+    require(context["developerDir"] is None, "Compiler selection may be bound only once")
+    mode = request["productContract"]["app"].get("sourceMode", "packages-v1")
+    require(mode in ("packages-v1", "application-v1")
+            and request.get("sourceMode", "packages-v1") == mode,
+            "Top-level and product compiler source modes differ")
+    if mode == "application-v1":
+        require(request.get("consumerToolchain") == APPLICATION_TOOLCHAIN,
+                "The exact reviewed Application 27.2 compiler input is required")
+        developer = physical(Path(APPLICATION_TOOLCHAIN["developerDir"]), True)
+    else:
+        require("consumerToolchain" not in request,
+                "The original packages-v1 compiler selection cannot be replaced")
+        developer = physical(Path(DEVELOPER), True)
+    return {**context, "developerDir": str(developer), "sourceMode": mode}
 
 def application_control_rows(request):
     mode = request["productContract"]["app"].get("sourceMode", "packages-v1")

@@ -1,0 +1,78 @@
+name: Current Application Original Native23
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pinkha-current-application-native23-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  native23:
+    runs-on: xcode-27
+    timeout-minutes: 260
+    permissions:
+      contents: read
+      actions: read
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      PYTHONDONTWRITEBYTECODE: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    steps:
+      - name: Check out exact reviewed compiler controls
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          path: controls-source
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Select original Python family
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12.10'
+      - name: Inspect Root-bound current product request
+        id: request
+        run: >-
+          python3 controls-source/Tools/PinkhaDualEngineRuntime/hosted_application_native23/run.py
+          --request controls-source/Tools/PinkhaDualEngineRuntime/hosted_application_native23/requests/current-native23.json
+          --inspect-request
+      - name: Check out exact original Application compiler source
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ steps.request.outputs.app-source }}
+          path: app-source
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Execute the selected original prebuilt Native23 plans
+        id: runtime
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python3 controls-source/Tools/PinkhaDualEngineRuntime/hosted_application_native23/run.py
+          --request controls-source/Tools/PinkhaDualEngineRuntime/hosted_application_native23/requests/current-native23.json
+      - name: Preserve original Native23 evidence on every outcome
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: pinkha-current-application-native23-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 14
+          if-no-files-found: error
+          include-hidden-files: true
+          compression-level: 0
+          path: |
+            ${{ runner.temp }}/pinkha-current-application-native23-${{ github.run_id }}-${{ github.run_attempt }}/evidence/
+            !${{ runner.temp }}/pinkha-current-application-native23-${{ github.run_id }}-${{ github.run_attempt }}/evidence/input-artifacts/
+            ${{ runner.temp }}/pinkha-current-application-native23-${{ github.run_id }}-${{ github.run_attempt }}/inputs/appEvidence/
+            ${{ runner.temp }}/pinkha-current-application-native23-${{ github.run_id }}-${{ github.run_attempt }}/inputs/primary/
+            ${{ runner.temp }}/pinkha-current-application-native23-${{ github.run_id }}-${{ github.run_attempt }}/inputs/product-contract.bound.json
+            ${{ runner.temp }}/pinkha-current-application-native23-${{ github.run_id }}-${{ github.run_attempt }}/current-native-ui/evidence/
+            !${{ runner.temp }}/pinkha-current-application-native23-${{ github.run_id }}-${{ github.run_attempt }}/current-native-ui/evidence/input-artifacts/
+            ${{ runner.temp }}/pinkha-current-application-native23-${{ github.run_id }}-${{ github.run_attempt }}/current-native-ui/inputs/nativeUIEvidence/
+            ${{ runner.temp }}/pinkha-current-application-native23-${{ github.run_id }}-${{ github.run_attempt }}/current-native-ui/inputs/primary/
+            ${{ runner.temp }}/pinkha-current-application-native23-${{ github.run_id }}-${{ github.run_attempt }}/current-native-ui/inputs/current-native-ui.bound.json
+            ${{ runner.temp }}/pinkha-current-application-native23-${{ github.run_id }}-${{ github.run_attempt }}/lanes/
+            !${{ runner.temp }}/pinkha-current-application-native23-${{ github.run_id }}-${{ github.run_attempt }}/lanes/*/execution/ui-products/**
+            !${{ runner.temp }}/pinkha-current-application-native23-${{ github.run_id }}-${{ github.run_attempt }}/lanes/*/execution/Anytype.app/**

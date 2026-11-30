@@ -1,0 +1,133 @@
+{
+  "schema": "pinkha-native23-current-application-two-seam-peer-v1",
+  "status": "PASS_SOURCE_ONLY_SCOPED_NO_CONCRETE_BLOCKER",
+  "dateUTC": "2026-11-30",
+  "reviewer": "root/miniapps_otzaria",
+  "sourceRoot": "/workspace/scratch/ae335eba85e3/apple_release/current-application-native23-272-prepared1",
+  "sourceAuthority": "Exact frozen local bodies named by their computed Git blob and SHA256. No claim that these unsealed candidate blobs were fetched from primary Git.",
+  "scope": [
+    "Whole native23_context.py and application_bridge.py",
+    "run.py materialize/admit/query/bridge call sites and finalization",
+    "Exact original c249 OwnedCommands and original run declaration",
+    "Original selected profile ownership/check_source and common/NativeUI API declarations"
+  ],
+  "sourceFacts": {
+    "rows": {
+      "after/Tools/PinkhaDualEngineRuntime/hosted_application_native23/native23_context.py": {
+        "bytes": 16041,
+        "sha256": "7cb8d9ec55d156b98ce0412fadfd0fc31c90dc670862e610c5a0f5a5a07ee1f5",
+        "gitBlob": "483f74cb245650af4d55d126301a528449e74d8b"
+      },
+      "after/Tools/PinkhaDualEngineRuntime/hosted_application_native23/application_bridge.py": {
+        "bytes": 18654,
+        "sha256": "42c7a967b75f9bd545f336af0e990f9811e2a6f003f315d02b01605784b322d3",
+        "gitBlob": "3b22c594ccc339dd73a37d5125e5ece639c6440c"
+      },
+      "after/Tools/PinkhaDualEngineRuntime/hosted_application_native23/run.py": {
+        "bytes": 20301,
+        "sha256": "39b04857580ac33ddb39eb55b1aa79294da57d8ca9eb07254fb4cbd9da54180f",
+        "gitBlob": "b4d97ae6972315882ff2a27bb581663af9b1dd33"
+      },
+      "after/Tools/PinkhaDualEngineRuntime/hosted_application_native23/control.py": {
+        "bytes": 22902,
+        "sha256": "dc5d8ae01d3279315fa36dbf99b436862ba26f0a6e9ccb33aa2ce789fb5f90ff",
+        "gitBlob": "514d9dfdb5e7d5f3db67f24cb460359eb3fb4dd1"
+      },
+      "after/Tools/PinkhaDualEngineRuntime/hosted_application_native23/styled_runtime.current.py": {
+        "bytes": 40172,
+        "sha256": "c581d11d2f4157cfda7c5a385a7257ee0b849805bf0672362a931a8d401a816b",
+        "gitBlob": "f992af63864408febc9360dfdf443c0c004674cd"
+      },
+      "derived/run_current_application_native23.py": {
+        "bytes": 63624,
+        "sha256": "608170538f91b906787d036271c47feb2760b21155e17bdafc925469b4d930f6",
+        "gitBlob": "4e963a83c35b1521245982fc1490f42d2064e968"
+      },
+      "basis/historical/native_styled_runtime.original.py": {
+        "bytes": 40172,
+        "sha256": "c249ab9d04b4f8014475cf1eb8b81cf0371cab40a3f98a77b2938a2a0f2b6714",
+        "gitBlob": "4ffccb62887c343def3941bbc0f906b64e2ef2dc"
+      },
+      "basis/historical/run_prebuilt_native_ui16.original.py": {
+        "bytes": 72356,
+        "sha256": "e4515cc6cd36424c607ee1e986ea9f0cfdcb0db516bf6e91276eef685ba29a22",
+        "gitBlob": "17a3b501e028485256d2db4b46235ea23fe9dadf"
+      },
+      "source-derivation.json": {
+        "bytes": 32508,
+        "sha256": "b9d05d0a5bd8f8a98eea228dad00e6b1428b8e69b87f5ec10ed18121e7818229",
+        "gitBlob": "80758862548dc7269429041dfbdd49f4627bd0b5"
+      }
+    },
+    "physicalTextComparison": {
+      "definitionNamesEqual": true,
+      "definitionCount": 14,
+      "allDefinitionSpansExact": true,
+      "changedDefinitions": [],
+      "originalRunOnlyDeveloperLiteral": true,
+      "originalRunBeforeSHA256": "e08ce5087a256644ede3f001e14655f1c040b643b4157a473a82d5c48eb8d86c",
+      "originalRunAfterSHA256": "5152e74125b6d754aa1a8abcdf19e44ec9f6b1b6e484bd067105ecd3a8854798"
+    }
+  },
+  "relatedWholePrimaryPeer": {
+    "gitBlob": "1297419bec78fd2f8230a55dde2124cbaff6296f",
+    "scope": "Common/NativeUI current toolchain observation shape versus shared Application receipt"
+  },
+  "findings": [
+    {
+      "id": "common_owner_and_materialization",
+      "status": "PASS_SOURCE_ONLY",
+      "detail": "The caller loads the literal owner73bb module from the bound contract, passes that module to both common materialize and separate current_native_ui_materialize, and keeps the materialization input deadline and pulse explicit. This satisfies the inventory method interface; it does not pass a host dictionary as owner. Application product-only purpose has zero methods/cases, and the separate actual NativeUI artifact/reader proof is mandatory before any selected runtime lane."
+    },
+    {
+      "id": "actual_application_receipt",
+      "status": "PASS_SOURCE_ONLY",
+      "detail": "The common admit call preserves application-v1, actual full-product workflow origin/commands, source and graph, six stage copies, 29 module trees, genuine generated/native provenance and both complete Application product families. Literal receipt JSON is retained; neither build16 nor 9b is synthesized. Application and NativeUI before/after proofs are rechecked against their original byte custody."
+    },
+    {
+      "id": "queries_facade",
+      "status": "PASS_SOURCE_ONLY",
+      "detail": "QueryFacade constructs the existing NativeUI Queries(owner, root, cwd, pulse, observed); its original property is the real73bb Commands instance. It adds global command admission and cleanup-aware pulse while preserving original run/closed/rows. Current toolchain extraction uses only the exact pinned original actual_toolchain declaration. Its globals and original.environment shape match the reviewed 11fae5 observer; no compiler entry point is invoked by that extraction."
+    },
+    {
+      "id": "c249_execution_retained",
+      "status": "PASS_SOURCE_ONLY",
+      "detail": "The explicit subclass calls super().run with the original argv/directory/label/options. All 14 original top-level c249 declaration spans are physically text-identical; only its original run SHA constant follows the independently retained original run's one developer-directory literal. No subprocess, group closure, retained-error or cleanup implementation is replaced."
+    },
+    {
+      "id": "new_device_ownership",
+      "status": "PASS_SOURCE_ONLY",
+      "detail": "Before delegation, simctl operations and xcodebuild destinations must name a UUID in this bridge's owned set; the protected UUID is refused anywhere in argv. Only an actual PASS create result with valid UUID, absent from the initial/all-prior-created set, distinct from the protected UUID and physical current-UID device directory is added to ownership. A rejected/unproven create UUID never becomes a later cleanup target. The original runner receives the admitted UUID only after this registration, preserving its original finally behavior."
+    },
+    {
+      "id": "full_source_and_product_checks",
+      "status": "PASS_SOURCE_ONLY",
+      "detail": "Bridge configure checks all selected original source witnesses and requires actual NativeUI compiler source equal current App source, with27 launch plus1 history declarations. Whole source/product postflight rechecks the common admission, native reader, every current before file and complete App/NativeUI clone inventories including modes. The file/link projection used by the original clone function does not discard mode validation; that remains a separate mandatory full-inventory check."
+    },
+    {
+      "id": "toolchain_and_runtime_distinct",
+      "status": "PASS_SOURCE_ONLY",
+      "detail": "The selected physical Xcode27.2 path, Swift6.4.2 and SDK identity are checked against the genuine Application currentToolchain and actual original query results. The separate original available iOS27.0 runtime and selected device-family constraints remain explicit. No Xcode-to-runtime inference or Xcode alias creation is introduced."
+    },
+    {
+      "id": "scope_stays_ten",
+      "status": "PASS_SOURCE_ONLY",
+      "detail": "The request permits only unique selections from the original ten Native23 plans, with exact cell shape where applicable. Native25 Unicode, Native26 properties and the appended bookmark method are not given runtime credit. No companion, compiler, resolver or alternate fixture path is opened."
+    }
+  ],
+  "limits": {
+    "mechanicalComparison": "Physical text-declaration comparisons include separator whitespace; these are not AST results. This peer did not repeat the entire runtime inverse or inspect every unrelated original assertion.",
+    "runtimeStatus": "NOT_RUN",
+    "actualProducts": null,
+    "actualCapacity": null,
+    "visualReview": "PENDING",
+    "sourceMutation": false,
+    "imports": 0,
+    "ASTParses": 0,
+    "tests": 0,
+    "builds": 0,
+    "simulatorActions": 0,
+    "hostOrArtifactObservation": 0,
+    "refMutation": 0
+  }
+}

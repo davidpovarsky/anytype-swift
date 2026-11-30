@@ -1,0 +1,191 @@
+[
+  {
+    "path": "Tools/PinkhaCurrentProductEditor/hosted_editor_context.py",
+    "label": "add exact separate Application compiler selection",
+    "occurrences": 1,
+    "before": "DEVELOPER = \"/Applications/Xcode_27.app/Contents/Developer\"\n",
+    "after": "DEVELOPER = \"/Applications/Xcode_27.app/Contents/Developer\"\nAPPLICATION_TOOLCHAIN = {'developerDir': '/Applications/Xcode_27.2.app/Contents/Developer', 'xcodeVersion': 'Xcode 27.2\\nBuild version 27B52', 'swiftVersion': 'swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\\nTarget: arm64-apple-macosx27.0.0\\n', 'swiftCompilerVersion': 'swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\\nTarget: arm64-apple-macosx27.0.0\\n', 'sdkSelector': 'iphonesimulator'}\n"
+  },
+  {
+    "path": "Tools/PinkhaCurrentProductEditor/hosted_editor_context.py",
+    "label": "two shared Application control pins",
+    "occurrences": 1,
+    "before": "APPLICATION_CONTROLS = {'Tools/PinkhaHostedMiniApps/application_product_admission.py': {'bytes': 51493, 'sha256': '65ef57a32d07444c341679ff64cd0b0c99c843206d9a9b2b4bf9f46875caa023', 'gitBlob': 'a95894cc29bf412bdf550217cfc7e29d2d0e8534'}, 'Tools/PinkhaHostedMiniApps/application_stage_custody.py': {'bytes': 7366, 'sha256': '0172b78e14ddddfa28935656426e6ed4fbe9d3791c05866881a34165399abc97', 'gitBlob': '5a19ca213aec7787f2d187027bfbd5257d2df87d'}}",
+    "after": "APPLICATION_CONTROLS = {'Tools/PinkhaHostedMiniApps/application_product_admission.py': {'bytes': 61434, 'sha256': '3cadd42d641da7aff1d4fd714a69f9f9da93d7d9a997bc50e1b5018124e1f4aa', 'gitBlob': '9612e8076847075914d1ba6332e3f8afff5680b0'}, 'Tools/PinkhaHostedMiniApps/application_stage_custody.py': {'bytes': 7366, 'sha256': 'ccbe7947e1361590693f242a3d2b9fed5ba0e77b589f153bdb3502389591b7aa', 'gitBlob': 'db690e00c67ff5a4275223c3de84f25710710cfd'}}"
+  },
+  {
+    "path": "Tools/PinkhaCurrentProductEditor/hosted_editor_context.py",
+    "label": "host admission before authenticated compiler selection",
+    "occurrences": 1,
+    "before": "def environment():\n",
+    "after": "def environment(*, defer_developer=False):\n    require(type(defer_developer) is bool, \"Explicit compiler-selection phase required\")\n"
+  },
+  {
+    "path": "Tools/PinkhaCurrentProductEditor/hosted_editor_context.py",
+    "label": "defer only developer directory observation",
+    "occurrences": 1,
+    "before": "    developer = physical(Path(DEVELOPER), True)\n",
+    "after": "    developer = None if defer_developer else physical(Path(DEVELOPER), True)\n"
+  },
+  {
+    "path": "Tools/PinkhaCurrentProductEditor/hosted_editor_context.py",
+    "label": "unbound developer cannot appear as a selected path",
+    "occurrences": 1,
+    "before": "\"runnerTemp\": str(temporary), \"developerDir\": str(developer),",
+    "after": "\"runnerTemp\": str(temporary), \"developerDir\": None if developer is None else str(developer),"
+  },
+  {
+    "path": "Tools/PinkhaCurrentProductEditor/hosted_editor_context.py",
+    "label": "explicit source-mode-bound environment admission",
+    "occurrences": 1,
+    "before": "def application_control_rows(request):\n",
+    "after": "def bind_product_environment(context, request):\n    \"\"\"Choose only the authenticated product mode before any owned child starts.\"\"\"\n    require(context[\"developerDir\"] is None, \"Compiler selection may be bound only once\")\n    mode = request[\"productContract\"][\"app\"].get(\"sourceMode\", \"packages-v1\")\n    require(mode in (\"packages-v1\", \"application-v1\")\n            and request.get(\"sourceMode\", \"packages-v1\") == mode,\n            \"Top-level and product compiler source modes differ\")\n    if mode == \"application-v1\":\n        require(request.get(\"consumerToolchain\") == APPLICATION_TOOLCHAIN,\n                \"The exact reviewed Application 27.2 compiler input is required\")\n        developer = physical(Path(APPLICATION_TOOLCHAIN[\"developerDir\"]), True)\n    else:\n        require(\"consumerToolchain\" not in request,\n                \"The original packages-v1 compiler selection cannot be replaced\")\n        developer = physical(Path(DEVELOPER), True)\n    return {**context, \"developerDir\": str(developer), \"sourceMode\": mode}\n\ndef application_control_rows(request):\n"
+  },
+  {
+    "path": "Tools/PinkhaCurrentProductEditor/run_hosted_current_editor.py",
+    "label": "import explicit compiler binding",
+    "occurrences": 1,
+    "before": "safe_environment, mac_memory, PREFIX, FLOOR, RESERVE, MIB, GIB, PROTECTED, application_control_rows)",
+    "after": "safe_environment, mac_memory, PREFIX, FLOOR, RESERVE, MIB, GIB, PROTECTED, application_control_rows,\n    bind_product_environment)"
+  },
+  {
+    "path": "Tools/PinkhaCurrentProductEditor/run_hosted_current_editor.py",
+    "label": "preserve hosted admission before the request-specific compiler selection",
+    "occurrences": 2,
+    "before": "    context = environment()\n",
+    "after": "    context = environment(defer_developer=True)\n"
+  },
+  {
+    "path": "Tools/PinkhaCurrentProductEditor/run_hosted_current_editor.py",
+    "label": "inspect request binds its authenticated compiler",
+    "occurrences": 1,
+    "before": "    request, raw, _ = request_input(args.request, controls_source)\n",
+    "after": "    request, raw, _ = request_input(args.request, controls_source)\n    context = bind_product_environment(context, request)\n"
+  },
+  {
+    "path": "Tools/PinkhaCurrentProductEditor/run_hosted_current_editor.py",
+    "label": "runtime request binds compiler before capacity, files, or children",
+    "occurrences": 1,
+    "before": "    request, request_raw, _ = request_input(args.request, controls_source)\n",
+    "after": "    request, request_raw, _ = request_input(args.request, controls_source)\n    context = bind_product_environment(context, request)\n"
+  },
+  {
+    "path": "Tools/PinkhaCurrentProductEditor/hosted_editor_runtime.py",
+    "label": "import exact Application toolchain",
+    "occurrences": 1,
+    "before": "MIB, FLOOR, RESERVE, PROTECTED, DEVELOPER\n",
+    "after": "MIB, FLOOR, RESERVE, PROTECTED, DEVELOPER, APPLICATION_TOOLCHAIN\n"
+  },
+  {
+    "path": "Tools/PinkhaCurrentProductEditor/hosted_editor_runtime.py",
+    "label": "owned commands use only the authenticated mode-specific compiler",
+    "occurrences": 1,
+    "before": "        self.environment[\"DEVELOPER_DIR\"] = DEVELOPER\n",
+    "after": "        mode = context.get(\"sourceMode\", \"packages-v1\")\n        require(mode in (\"packages-v1\", \"application-v1\"), \"Explicit original product source mode required\")\n        developer = APPLICATION_TOOLCHAIN[\"developerDir\"] if mode == \"application-v1\" else DEVELOPER\n        require(context[\"developerDir\"] == developer, \"Owned command compiler selection differs from admission\")\n        self.environment[\"DEVELOPER_DIR\"] = developer\n"
+  },
+  {
+    "path": "Tools/PinkhaCurrentProductEditor/hosted_editor_runtime.py",
+    "label": "retain actual Application compiler source/run/original reference",
+    "occurrences": 1,
+    "before": "    receipt, custody = current[\"receipt\"], current[\"custody\"]\n",
+    "after": "    receipt, custody = current[\"receipt\"], current[\"custody\"]\n    source_mode = current[\"contract\"][\"app\"].get(\"sourceMode\", \"packages-v1\")\n    require(source_mode in (\"packages-v1\", \"application-v1\")\n            and commands.original.context[\"sourceMode\"] == source_mode,\n            \"The observed consumer compiler must match the admitted product mode\")\n    application_toolchain = None\n    if source_mode == \"application-v1\":\n        # The shared reader has already joined all ten original compiler queries.\n        # This consumer compares its new queries to those retained exact originals.\n        application_toolchain = custody.json(receipt[\"currentToolchain\"], 65536)\n        require(application_toolchain[\"sourceCommit\"] == receipt[\"sourceCommit\"]\n                and application_toolchain[\"workflowRun\"] == receipt[\"workflowRun\"]\n                and application_toolchain[\"workflowAttempt\"] == receipt[\"workflowAttempt\"]\n                and application_toolchain[\"developerDir\"] == commands.original.context[\"developerDir\"]\n                    == APPLICATION_TOOLCHAIN[\"developerDir\"]\n                and application_toolchain[\"xcode\"] == receipt[\"toolchain\"][\"xcode\"]\n                    == APPLICATION_TOOLCHAIN[\"xcodeVersion\"]\n                and application_toolchain[\"swift\"] == receipt[\"toolchain\"][\"swift\"]\n                    == APPLICATION_TOOLCHAIN[\"swiftVersion\"],\n                \"Current Application compiler observation differs from the admitted original\")\n"
+  },
+  {
+    "path": "Tools/PinkhaCurrentProductEditor/hosted_editor_runtime.py",
+    "label": "separate current Application Xcode equality; original package equality remains",
+    "occurrences": 1,
+    "before": "            require(data.decode().strip() == receipt[\"toolchain\"][\"xcode\"].strip()\n                    == \"Xcode 27.0\\nBuild version 27A266a\", \"Actual current Xcode identity differs\")\n",
+    "after": "            if source_mode == \"application-v1\":\n                require(data.decode().strip() == application_toolchain[\"xcode\"]\n                        == APPLICATION_TOOLCHAIN[\"xcodeVersion\"], \"Actual Application Xcode identity differs\")\n            else:\n                require(data.decode().strip() == receipt[\"toolchain\"][\"xcode\"].strip()\n                        == \"Xcode 27.0\\nBuild version 27A266a\", \"Actual current Xcode identity differs\")\n"
+  },
+  {
+    "path": "Tools/PinkhaCurrentProductEditor/hosted_editor_runtime.py",
+    "label": "actual Application SDK origin/live build/plist join without runtime inference",
+    "occurrences": 1,
+    "before": "            require(isinstance(info.get(\"DTSDKBuild\"), str) and info[\"DTSDKBuild\"]\n                    and info.get(\"DTSDKName\") == \"iphonesimulator27.0\"\n                    and info.get(\"DTXcodeBuild\") == \"27A266a\"\n                    and data.decode().strip() == info[\"DTSDKBuild\"],\n                    \"Actual SDK must match the original compiled App Info.plist\")\n",
+    "after": "            if source_mode == \"application-v1\":\n                sdk = application_toolchain[\"sdk\"]\n                require(sdk[\"selector\"] == \"iphonesimulator\" and sdk[\"physicalPathInSelectedDeveloper\"] is True\n                        and re.fullmatch(r\"27(?:\\.[0-9]+){1,2}\", sdk[\"version\"])\n                        and isinstance(sdk[\"buildVersion\"], str) and sdk[\"buildVersion\"]\n                        and info.get(\"DTSDKName\") == \"iphonesimulator\" + sdk[\"version\"]\n                        and info.get(\"DTXcodeBuild\") == \"27B52\"\n                        and data.decode().strip() == info.get(\"DTSDKBuild\") == sdk[\"buildVersion\"],\n                        \"Live SDK must match the whole actual Application SDK and App Info.plist\")\n            else:\n                require(isinstance(info.get(\"DTSDKBuild\"), str) and info[\"DTSDKBuild\"]\n                        and info.get(\"DTSDKName\") == \"iphonesimulator27.0\"\n                        and info.get(\"DTXcodeBuild\") == \"27A266a\"\n                        and data.decode().strip() == info[\"DTSDKBuild\"],\n                        \"Actual SDK must match the original compiled App Info.plist\")\n"
+  },
+  {
+    "path": "Tools/PinkhaCurrentProductEditor/hosted_editor_runtime.py",
+    "label": "retain distinct producer toolchain observation",
+    "occurrences": 1,
+    "before": "    observed = []\n    original_rows = receipt[\"commands\"]\n",
+    "after": "    observed = []\n    if application_toolchain is not None:\n        observed.append({\"role\": \"producer-application-toolchain\", \"origin\": receipt[\"currentToolchain\"],\n                         \"sdk\": application_toolchain[\"sdk\"], \"historicalTypecheckRecredited\": False})\n    original_rows = receipt[\"commands\"]\n"
+  },
+  {
+    "path": "Tools/PinkhaCurrentProductEditor/hosted_editor_startup.py",
+    "label": "exact UI02 whole-source inverse and initially unbound Application origin",
+    "occurrences": 1,
+    "before": "LANES = {\n",
+    "after": "APPLICATION_SOURCE_COMMIT = None\nAPPLICATION_STAGE1_PATH = 'PinkhaStage1Acceptance/Tests/PinkhaStage1AcceptanceUITests.swift'\nAPPLICATION_STAGE1_INVERSE = (\n    (17, b'import NaturalLanguage\\n', b''),\n    (55349, b'        assertRuntimeDirection(on: written, document: .pinkha, content: marker)\\n', b'        assertRuntimeDirection(on: written, document: .pinkha)\\n'),\n    (57569, b'        assertRuntimeDirection(on: retained, document: .pinkha, content: marker)\\n', b'        assertRuntimeDirection(on: retained, document: .pinkha)\\n'),\n    (58120, b'        assertRuntimeDirection(on: reopened, document: .pinkha, content: marker)\\n', b'        assertRuntimeDirection(on: reopened, document: .pinkha)\\n'),\n    (59168, b'            assertRuntimeDirection(on: typedRow, document: kind, content: line)\\n', b'            assertRuntimeDirection(on: typedRow, document: kind)\\n'),\n    (60946, b'            assertRuntimeDirection(on: row, document: kind, content: line)\\n', b'            assertRuntimeDirection(on: row, document: kind)\\n'),\n    (62127, b'        assertRuntimeDirection(on: body, document: kind, content: enteredText)\\n', b'        assertRuntimeDirection(on: body, document: kind)\\n'),\n    (62877, b'        assertRuntimeDirection(on: bodyAfterFullScreenPop, document: kind, content: enteredText)\\n', b'        assertRuntimeDirection(on: bodyAfterFullScreenPop, document: kind)\\n'),\n    (63553, b'        assertRuntimeDirection(on: reopenedBody, document: kind, content: enteredText)\\n', b'        assertRuntimeDirection(on: reopenedBody, document: kind)\\n'),\n    (66844, b'        document kind: DocumentKind,\\n        content: String? = nil\\n', b'        document kind: DocumentKind\\n'),\n    (66971, b'        let interfaceAlignment = expectsRTL ? \"right\" : \"left\"\\n        let alignment: String\\n        // Derive the expectation from the original fixture text, never from the\\n        // App\\'s reported alignment. Mixed-language fixtures keep their exact bytes.\\n        if let content, !content.isEmpty,\\n           let language = NLLanguageRecognizer.dominantLanguage(for: content)?.rawValue {\\n            switch NSLocale.characterDirection(forLanguage: language) {\\n            case .rightToLeft: alignment = \"right\"\\n            case .leftToRight: alignment = \"left\"\\n            default: alignment = interfaceAlignment\\n            }\\n        } else {\\n            alignment = interfaceAlignment\\n        }\\n', b'        let alignment = expectsRTL ? \"right\" : \"left\"\\n'),\n)\nLANES = {\n"
+  },
+  {
+    "path": "Tools/PinkhaCurrentProductEditor/hosted_editor_startup.py",
+    "label": "explicit admitted Application-only UI02 inverse",
+    "occurrences": 1,
+    "before": "def reviewed_original_ui_inverse(app):\n",
+    "after": "def bind_application_source(source_commit):\n    \"\"\"One actual admitted Application origin in this isolated startup namespace.\"\"\"\n    global APPLICATION_SOURCE_COMMIT\n    require(APPLICATION_SOURCE_COMMIT is None\n            and re.fullmatch(r\"[0-9a-f]{40}\", source_commit or \"\") is not None,\n            \"Application startup source may be bound only once to its actual commit\")\n    APPLICATION_SOURCE_COMMIT = source_commit\n\n\ndef application_stage1_inverse(raw):\n    \"\"\"Reconstruct only the exact UI02 predecessor in memory for old preservation checks.\"\"\"\n    require(APPLICATION_SOURCE_COMMIT is not None and len(raw) == 104568\n            and sha(raw) == \"4a88371fc0f14ac24b55cbf7270a227434385468abca6d8b235cdd17cc38dd1f\",\n            \"Whole current UI02 Stage1 source is required\")\n    restored = raw\n    for offset, selected, original in reversed(APPLICATION_STAGE1_INVERSE):\n        require(restored[offset:offset + len(selected)] == selected, \"Literal UI02 inverse span differs\")\n        restored = restored[:offset] + original + restored[offset + len(selected):]\n    require(len(restored) == 103720\n            and sha(restored) == \"c1e37371ce061cfec1ec6d30fc2f55a0df0e477f9727ffd96d635f46e91e0906\",\n            \"Whole original Stage1 source was not restored\")\n    return restored, {\"sourceCommit\": APPLICATION_SOURCE_COMMIT, \"path\": APPLICATION_STAGE1_PATH,\n        \"selectedBytes\": len(raw), \"selectedSHA256\": sha(raw), \"originalBytes\": len(restored),\n        \"originalSHA256\": sha(restored), \"exactInverseSpans\": 11,\n        \"originalWholeInverseGitBlob\": \"64b299fd2377e9051277e9e2e3c1ad9f7a89fc4c\",\n        \"reconstructedOnlyInMemory\": True, \"sourceModified\": False, \"testsExecuted\": 0}\n\n\ndef reviewed_original_ui_inverse(app):\n"
+  },
+  {
+    "path": "Tools/PinkhaCurrentProductEditor/hosted_editor_startup.py",
+    "label": "preserve old whole prefix/suffix predicates after the exact current inverse",
+    "occurrences": 1,
+    "before": "    stage1 = (app / \"PinkhaStage1Acceptance/Tests/PinkhaStage1AcceptanceUITests.swift\").read_bytes()\n",
+    "after": "    stage1 = (app / \"PinkhaStage1Acceptance/Tests/PinkhaStage1AcceptanceUITests.swift\").read_bytes()\n    application_inverse = None\n    if APPLICATION_SOURCE_COMMIT is not None:\n        stage1, application_inverse = application_stage1_inverse(stage1)\n"
+  },
+  {
+    "path": "Tools/PinkhaCurrentProductEditor/hosted_editor_startup.py",
+    "label": "retained current lineage is distinct from the original preservation proof",
+    "occurrences": 1,
+    "before": "            \"sourceOnly\": True, \"testsExecuted\": 0}\n\n\ndef reviewed_ui_sources",
+    "after": "            \"sourceOnly\": True, \"testsExecuted\": 0,\n            **({\"currentApplicationStage1\": application_inverse} if application_inverse is not None else {})}\n\n\ndef reviewed_ui_sources"
+  },
+  {
+    "path": "Tools/PinkhaCurrentProductEditor/hosted_editor_startup.py",
+    "label": "exact current Application Stage1 witness; legacy hash map remains whole",
+    "occurrences": 1,
+    "before": "    for relative, expected in UI_SOURCE_HASHES.items():\n",
+    "after": "    source_hashes = UI_SOURCE_HASHES\n    if APPLICATION_SOURCE_COMMIT is not None:\n        require(APPLICATION_SOURCE_COMMIT == source_commit, \"Startup and admitted Application sources differ\")\n        source_hashes = {**UI_SOURCE_HASHES, APPLICATION_STAGE1_PATH:\n            \"4a88371fc0f14ac24b55cbf7270a227434385468abca6d8b235cdd17cc38dd1f\"}\n    for relative, expected in source_hashes.items():\n"
+  },
+  {
+    "path": "Tools/PinkhaCurrentProductEditor/hosted_editor_startup.py",
+    "label": "return literal current source witnesses",
+    "occurrences": 1,
+    "before": "return {\"source_commit\": source_commit, \"source_hashes\": UI_SOURCE_HASHES, \"tests_executed\": 0,",
+    "after": "return {\"source_commit\": source_commit, \"source_hashes\": source_hashes, \"tests_executed\": 0,"
+  },
+  {
+    "path": "Tools/PinkhaCurrentProductEditor/hosted_editor_profile.py",
+    "label": "bind UI02 startup only from the actual admitted Application",
+    "occurrences": 1,
+    "before": "        originals.install_runtime(commands, products)\n",
+    "after": "        originals.install_runtime(commands, products)\n        source_mode = current[\"contract\"][\"app\"].get(\"sourceMode\", \"packages-v1\")\n        require(source_mode in (\"packages-v1\", \"application-v1\")\n                and hosted_context[\"sourceMode\"] == source_mode,\n                \"Startup source mode must match the already admitted product\")\n        if source_mode == \"application-v1\":\n            originals.startup_profile.bind_application_source(current[\"receipt\"][\"sourceCommit\"])\n"
+  },
+  {
+    "path": "Tools/PinkhaCurrentProductEditor/hosted_editor_profile.py",
+    "label": "whole startup source identity follower",
+    "occurrences": 1,
+    "before": "\"hostedStartupProfileSHA256\": \"65d0f8d37dbbb9f173dbb84f9718704125c18985001f242da2d9f3eb65c32fbe\",",
+    "after": "\"hostedStartupProfileSHA256\": \"e45c8403a4d6e473aea674f2c35d6037bec8f7f34707ee04640f136bbee86601\","
+  },
+  {
+    "path": "Tools/PinkhaCurrentProductEditor/hosted_editor_originals.py",
+    "label": "exact one-row external startup manifest follower",
+    "occurrences": 1,
+    "before": "e9ac649711c3abb8961038d52a7a45e069bfaa712aee6131c7ae3dd99eb9e81f",
+    "after": "9cae7b76907af6c90667476988b9791413534d3ca95a0282b1ac00cbaae60728"
+  },
+  {
+    "path": "Tools/PinkhaCurrentProductEditor/current_editor_admission.py",
+    "label": "exact shared Application 27.2 reader and distinct historical generator identity",
+    "occurrences": 1,
+    "before": "APPLICATION_ADMISSION_SHA = \"65ef57a32d07444c341679ff64cd0b0c99c843206d9a9b2b4bf9f46875caa023\"",
+    "after": "APPLICATION_ADMISSION_SHA = \"3cadd42d641da7aff1d4fd714a69f9f9da93d7d9a997bc50e1b5018124e1f4aa\"\nAPPLICATION_TOOLCHAIN = {'developerDir': '/Applications/Xcode_27.2.app/Contents/Developer', 'xcodeVersion': 'Xcode 27.2\\nBuild version 27B52', 'swiftVersion': 'swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\\nTarget: arm64-apple-macosx27.0.0\\n', 'swiftCompilerVersion': 'swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\\nTarget: arm64-apple-macosx27.0.0\\n', 'sdkSelector': 'iphonesimulator'}\nHISTORICAL_SWIFT = 'swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\\nTarget: arm64-apple-macosx27.0.0\\n'"
+  },
+  {
+    "path": "Tools/PinkhaCurrentProductEditor/current_editor_admission.py",
+    "label": "verbatim Apple-reviewed Application native/generator provenance branch",
+    "occurrences": 1,
+    "before": "    require(gen[\"generationOrigin\"] == phase[\"generationOrigin\"] == admission[\"generationOrigin\"]\n            and gen[\"completedGeneration\"] == phase[\"completedGeneration\"]\n            and gen[\"sourceManifestSHA256\"] == phase[\"sourceManifestSHA256\"] == job[\"sourceManifestSHA256\"] == NATIVE_SHA\n            and gen[\"toolchain\"][\"xcode\"].strip() == receipt[\"toolchain\"][\"xcode\"].strip()\n            and gen[\"toolchain\"][\"swift\"] == receipt[\"toolchain\"][\"swift\"],\n            \"Genuine generation/typecheck/App compiler identity differs\")\n",
+    "after": "    if contract[\"app\"].get(\"sourceMode\") == \"application-v1\":\n        # The old typecheck is retained source provenance. Only the independently\n        # authenticated current Application receipt can establish its new compile.\n        require(gen[\"generationOrigin\"] == phase[\"generationOrigin\"] == admission[\"generationOrigin\"]\n                and gen[\"completedGeneration\"] == phase[\"completedGeneration\"]\n                and gen[\"sourceManifestSHA256\"] == phase[\"sourceManifestSHA256\"] == job[\"sourceManifestSHA256\"] == NATIVE_SHA\n                and gen[\"toolchain\"][\"xcode\"].strip() == \"Xcode 27.0\\nBuild version 27A266a\"\n                and gen[\"toolchain\"][\"swift\"] == HISTORICAL_SWIFT,\n                \"Literal historical 27.0 generation/typecheck source provenance differs\")\n        reference = receipt[\"currentToolchain\"]\n        require(reference[\"path\"] == contract[\"app\"][\"originalEvidenceRoot\"] + \"/application-toolchain.json\",\n                \"This Application run's original toolchain record is required\")\n        observed = custody.json(reference, 65536)\n        require(observed[\"schema\"] == \"pinkha-actual-application-toolchain-v1\"\n                and observed[\"status\"] == \"PASS_ACTUAL_SELECTED_TOOLCHAIN_NOT_COMPILATION\"\n                and observed[\"sourceCommit\"] == receipt[\"sourceCommit\"]\n                and observed[\"workflowRun\"] == receipt[\"workflowRun\"]\n                and observed[\"workflowAttempt\"] == receipt[\"workflowAttempt\"]\n                and observed[\"developerDir\"] == APPLICATION_TOOLCHAIN[\"developerDir\"]\n                and observed[\"xcode\"] == receipt[\"toolchain\"][\"xcode\"] == APPLICATION_TOOLCHAIN[\"xcodeVersion\"]\n                and observed[\"swift\"] == observed[\"swiftc\"] == receipt[\"toolchain\"][\"swift\"] == APPLICATION_TOOLCHAIN[\"swiftVersion\"]\n                and observed[\"physicalToolsInSelectedDeveloper\"] is True\n                and observed[\"sdk\"][\"physicalPathInSelectedDeveloper\"] is True,\n                \"Independent current 27.2 Application compiler provenance differs\")\n        require(admission[\"compilerScope\"] == {\n            \"historicalGenerationAndTypecheck\": {\n                \"status\": \"SOURCE_PROVENANCE_REUSED\", \"toolchain\": gen[\"toolchain\"],\n                \"typecheckRunId\": str(contract[\"swift\"][\"actualTypecheckRunID\"]),\n                \"acceptanceOnConsumerCompilerClaimed\": False},\n            \"currentApplicationCompiler\": {\n                \"status\": \"IDENTITY_OBSERVED_FULL_APP_COMPILATION_PENDING\", \"observation\": reference,\n                \"generatedSourceBytesAndDependenciesChanged\": False, \"historicalTypecheckRecredited\": False,\n                \"generatorInvocations\": 0}},\n            \"Original generation-admission scope cannot become new-compiler typecheck acceptance\")\n    else:\n        require(gen[\"generationOrigin\"] == phase[\"generationOrigin\"] == admission[\"generationOrigin\"]\n                and gen[\"completedGeneration\"] == phase[\"completedGeneration\"]\n                and gen[\"sourceManifestSHA256\"] == phase[\"sourceManifestSHA256\"] == job[\"sourceManifestSHA256\"] == NATIVE_SHA\n                and gen[\"toolchain\"][\"xcode\"].strip() == receipt[\"toolchain\"][\"xcode\"].strip()\n                and gen[\"toolchain\"][\"swift\"] == receipt[\"toolchain\"][\"swift\"],\n                \"Genuine generation/typecheck/App compiler identity differs\")\n"
+  }
+]

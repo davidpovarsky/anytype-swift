@@ -3,7 +3,7 @@ from __future__ import annotations
 import copy, hashlib, json, os, plistlib, re, shutil, time
 from pathlib import Path
 from types import SimpleNamespace
-from context import require, physical, stable, write, MIB, GIB, FLOOR, RESERVE, PROTECTED, DEVELOPER, mac_memory
+from context import require, physical, stable, write, MIB, GIB, FLOOR, RESERVE, PROTECTED, DEVELOPER, APPLICATION_TOOLCHAIN, mac_memory
 class DescriptorShared:
     """Use the exact current relocated descriptor binder in an isolated namespace."""
     def __init__(self, original, binder, products):
@@ -118,7 +118,11 @@ class HostedCommands:
             return
         if argv in (["xcodebuild", "-version"], ["swift", "--version"], ["xcodebuild", "-help"]):
             return
-        if argv == ["xcrun", "--sdk", "iphonesimulator", "--show-sdk-build-version"]:
+        if argv in (["xcrun", "swiftc", "--version"],
+                     ["xcrun", "--find", "xcodebuild"], ["xcrun", "--find", "swift"], ["xcrun", "--find", "swiftc"],
+                     ["xcrun", "--sdk", "iphonesimulator", "--show-sdk-path"],
+                     ["xcrun", "--sdk", "iphonesimulator", "--show-sdk-version"],
+                     ["xcrun", "--sdk", "iphonesimulator", "--show-sdk-build-version"]):
             return
         if argv[:2] == ["xcodebuild", "test-without-building"]:
             require(self.selection is not None and "-xctestrun" in argv and "-destination" in argv
@@ -268,32 +272,82 @@ def qualify_fixture(source, current, commands, budget):
 
 def actual_toolchain(current, commands, originals, expected_runtime):
     receipt, custody = current["receipt"], current["custody"]
-    observed = []
-    original_rows = receipt["commands"]
+    producer = current["applicationState"]["toolchain"]["observation"]
+    require(current["applicationState"]["toolchain"]["reference"] == receipt["currentToolchain"]
+            and producer["developerDir"] == APPLICATION_TOOLCHAIN["developerDir"] == DEVELOPER,
+            "Whole admitted Application compiler identity required before current observation")
+    observed, output = [], {}
     probes = [
-        (["xcodebuild", "-version"], "xcode"),
-        (["swift", "--version"], "swift"),
+        (["xcodebuild", "-version"], "xcode"), (["swift", "--version"], "swift"),
         (["xcrun", "--sdk", "iphonesimulator", "--show-sdk-build-version"], "simulator-sdk-build"),
+        (["xcrun", "swiftc", "--version"], "swiftc"),
+        *[(["xcrun", "--find", name], "tool-" + name) for name in ("xcodebuild", "swift", "swiftc")],
+        (["xcrun", "--sdk", "iphonesimulator", "--show-sdk-path"], "sdk-path"),
+        (["xcrun", "--sdk", "iphonesimulator", "--show-sdk-version"], "sdk-version"),
     ]
-    for index, (argv, role) in enumerate(probes):
+    for argv, role in probes:
         log, command = commands.run(argv, "hosted-current-" + role, 60)
-        data = Path(log).read_bytes()
-        if role == "xcode":
-            require(data.decode().strip() == receipt["toolchain"]["xcode"].strip()
-                    == "Xcode 27.0\nBuild version 27A266a", "Actual current Xcode identity differs")
-        elif role == "swift":
-            require(data.decode() == receipt["toolchain"]["swift"], "Actual current Swift compiler identity differs")
-        else:
-            info = plistlib.loads((current["app"] / "Info.plist").read_bytes())
-            require(isinstance(info.get("DTSDKBuild"), str) and info["DTSDKBuild"]
-                    and info.get("DTSDKName") == "iphonesimulator27.0"
-                    and info.get("DTXcodeBuild") == "27A266a"
-                    and data.decode().strip() == info["DTSDKBuild"],
-                    "Actual SDK must match the original compiled App Info.plist")
-            observed.append({"role": "producer-sdk-identity", "origin": reference(current["app"] / "Info.plist"),
-                             "DTSDKBuild": info["DTSDKBuild"], "DTSDKName": info["DTSDKName"],
-                             "DTXcodeBuild": info["DTXcodeBuild"]})
+        output["sdk" if role == "simulator-sdk-build" else role] = Path(log).read_bytes().decode("utf-8")
         observed.append({"role": role, "originalLog": reference(log), "command": command})
+    require(output["xcode"].strip() == receipt["toolchain"]["xcode"] == producer["xcode"] == APPLICATION_TOOLCHAIN["xcodeVersion"]
+            and output["swift"] == output["swiftc"] == receipt["toolchain"]["swift"]
+                == producer["swift"] == producer["swiftc"] == APPLICATION_TOOLCHAIN["swiftVersion"],
+            "Actual current Xcode27.2/Swift6.4.2 must equal the separately compiled Application")
+    selected = Path(DEVELOPER)
+    physical = selected.resolve(strict=True)
+    require(str(physical) == producer["physicalDeveloperDir"]
+            and os.environ.get("DEVELOPER_DIR") == DEVELOPER
+            and commands.environment.get("DEVELOPER_DIR") == DEVELOPER,
+            "Parent, child and actual physical Xcode must agree with the admitted Application")
+    suffixes = {"xcodebuild": "usr/bin/xcodebuild",
+                "swift": "Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+                "swiftc": "Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"}
+    tools = {}
+    fields = ("st_dev", "st_ino", "st_size", "st_mode", "st_uid", "st_gid", "st_nlink", "st_mtime_ns", "st_ctime_ns")
+    for name, suffix in suffixes.items():
+        text = output["tool-" + name].strip()
+        require(text and "\n" not in text and len(text) <= 4096, "One literal current selected tool path required")
+        actual, expected = Path(text), selected / suffix
+        resolved = actual.resolve(strict=True)
+        require(actual.is_absolute() and resolved == expected.resolve(strict=True)
+                and str(resolved) == producer["tools"][name]["physicalPath"]
+                and resolved.is_relative_to(physical) and resolved.is_file() and os.access(resolved, os.X_OK),
+                "Current tool is not the same selected physical Xcode as the App: " + name)
+        metadata = resolved.stat()
+        tools[name] = {"xcrunPath": text, "selectedPath": str(expected), "physicalPath": str(resolved),
+                       "metadata": {key: str(getattr(metadata, key)) for key in fields}}
+    sdk = producer["sdk"]
+    path_text, version, build = output["sdk-path"].strip(), output["sdk-version"].strip(), output["sdk"].strip()
+    require(path_text and "\n" not in path_text and len(path_text) <= 4096
+            and version == sdk["version"] and build == sdk["buildVersion"]
+            and re.fullmatch(r"27(?:\.[0-9]+){1,2}", version),
+            "Current actual SDK version/build differs from the App compiler")
+    sdk_path = Path(path_text)
+    sdk_physical = sdk_path.resolve(strict=True)
+    sdk_parent = (selected / "Platforms/iPhoneSimulator.platform/Developer/SDKs").resolve(strict=True)
+    require(sdk_path.is_absolute() and sdk_physical.is_dir() and sdk_physical.parent == sdk_parent
+            and sdk_parent.is_relative_to(physical) and str(sdk_physical) == sdk["physicalPath"]
+            and sdk_physical.name in ("iPhoneSimulator.sdk", "iPhoneSimulator" + version + ".sdk"),
+            "Current actual SDK physical path differs from the App compiler")
+    for row in tools.values():
+        actual = Path(row["xcrunPath"]).resolve(strict=True)
+        require(str(actual) == row["physicalPath"] and all(str(getattr(actual.stat(), key)) == value
+                for key, value in row["metadata"].items()), "A current selected tool changed during observation")
+    require(selected.resolve(strict=True) == physical and sdk_path.resolve(strict=True) == sdk_physical,
+            "Current selected developer/SDK changed during observation")
+    selected_proof = {"schema": "pinkha-current-product-toolchain-identity-v1",
+        "applicationOriginal": current["applicationState"]["toolchain"]["reference"],
+        "developerDir": DEVELOPER, "physicalDeveloperDir": str(physical),
+        "parentDeveloperDir": os.environ["DEVELOPER_DIR"], "childDeveloperDir": commands.environment["DEVELOPER_DIR"],
+        "tools": tools, "sdk": {"selector": "iphonesimulator", "path": path_text,
+            "physicalPath": str(sdk_physical), "version": version, "buildVersion": build},
+        "xcodeAliasesCreated": False, "historicalTypecheckRecredited": False}
+    info = plistlib.loads((current["app"] / "Info.plist").read_bytes())
+    require(info.get("DTXcodeBuild") == "27B52" and info.get("DTSDKName") == "iphonesimulator" + version
+            and info.get("DTSDKBuild") == build, "Actual SDK must match the original compiled App Info.plist")
+    observed.append({"role": "producer-sdk-identity", "origin": reference(current["app"] / "Info.plist"),
+                     **{key: info[key] for key in ("DTSDKBuild", "DTSDKName", "DTXcodeBuild")}})
+    observed.append({"role": "selected-physical-toolchain", **selected_proof})
     log, _ = commands.run(["xcrun", "simctl", "list", "--json"], "hosted-current-runtime-inventory", 120)
     inventory = originals.shared.decode(originals.shared.raw(log))
     runtime_rows = [row for row in inventory["runtimes"] if row.get("identifier") == expected_runtime["identifier"]

@@ -1,0 +1,41 @@
+    if contract["app"].get("sourceMode") == "application-v1":
+        # The old typecheck is retained source provenance. Only the independently
+        # authenticated current Application receipt can establish its new compile.
+        require(gen["generationOrigin"] == phase["generationOrigin"] == admission["generationOrigin"]
+                and gen["completedGeneration"] == phase["completedGeneration"]
+                and gen["sourceManifestSHA256"] == phase["sourceManifestSHA256"] == job["sourceManifestSHA256"] == NATIVE_SHA
+                and gen["toolchain"]["xcode"].strip() == "Xcode 27.0\nBuild version 27A266a"
+                and gen["toolchain"]["swift"] == HISTORICAL_SWIFT,
+                "Literal historical 27.0 generation/typecheck source provenance differs")
+        reference = receipt["currentToolchain"]
+        require(reference["path"] == contract["app"]["originalEvidenceRoot"] + "/application-toolchain.json",
+                "This Application run's original toolchain record is required")
+        observed = custody.json(reference, 65536)
+        require(observed["schema"] == "pinkha-actual-application-toolchain-v1"
+                and observed["status"] == "PASS_ACTUAL_SELECTED_TOOLCHAIN_NOT_COMPILATION"
+                and observed["sourceCommit"] == receipt["sourceCommit"]
+                and observed["workflowRun"] == receipt["workflowRun"]
+                and observed["workflowAttempt"] == receipt["workflowAttempt"]
+                and observed["developerDir"] == APPLICATION_TOOLCHAIN["developerDir"]
+                and observed["xcode"] == receipt["toolchain"]["xcode"] == APPLICATION_TOOLCHAIN["xcodeVersion"]
+                and observed["swift"] == observed["swiftc"] == receipt["toolchain"]["swift"] == APPLICATION_TOOLCHAIN["swiftVersion"]
+                and observed["physicalToolsInSelectedDeveloper"] is True
+                and observed["sdk"]["physicalPathInSelectedDeveloper"] is True,
+                "Independent current 27.2 Application compiler provenance differs")
+        require(admission["compilerScope"] == {
+            "historicalGenerationAndTypecheck": {
+                "status": "SOURCE_PROVENANCE_REUSED", "toolchain": gen["toolchain"],
+                "typecheckRunId": str(contract["swift"]["actualTypecheckRunID"]),
+                "acceptanceOnConsumerCompilerClaimed": False},
+            "currentApplicationCompiler": {
+                "status": "IDENTITY_OBSERVED_FULL_APP_COMPILATION_PENDING", "observation": reference,
+                "generatedSourceBytesAndDependenciesChanged": False, "historicalTypecheckRecredited": False,
+                "generatorInvocations": 0}},
+            "Original generation-admission scope cannot become new-compiler typecheck acceptance")
+    else:
+        require(gen["generationOrigin"] == phase["generationOrigin"] == admission["generationOrigin"]
+                and gen["completedGeneration"] == phase["completedGeneration"]
+                and gen["sourceManifestSHA256"] == phase["sourceManifestSHA256"] == job["sourceManifestSHA256"] == NATIVE_SHA
+                and gen["toolchain"]["xcode"].strip() == receipt["toolchain"]["xcode"].strip()
+                and gen["toolchain"]["swift"] == receipt["toolchain"]["swift"],
+                "Genuine generation/typecheck/App compiler identity differs")

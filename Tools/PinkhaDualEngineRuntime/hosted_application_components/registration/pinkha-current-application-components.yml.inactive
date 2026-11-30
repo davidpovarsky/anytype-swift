@@ -19,6 +19,8 @@ jobs:
       actions: read
     runs-on: xcode-27
     timeout-minutes: 360
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     steps:
       - name: Checkout exact reviewed controls
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1

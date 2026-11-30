@@ -22,7 +22,8 @@ import uuid
 from types import SimpleNamespace
 from hosted_editor_context import (
     require, decode, sha, physical, stable, write, put, environment, request_input,
-    safe_environment, mac_memory, PREFIX, FLOOR, RESERVE, MIB, GIB, PROTECTED, application_control_rows)
+    safe_environment, mac_memory, PREFIX, FLOOR, RESERVE, MIB, GIB, PROTECTED, application_control_rows,
+    bind_product_environment)
 import hosted_editor_inputs as inputs
 from hosted_editor_originals import Originals
 from hosted_editor_profile import RuntimeBindings
@@ -92,11 +93,12 @@ def make_commands(owner, budget_module, budget, lifecycle, root, context, name, 
     return lifecycle.CommandAdmission(adapter, fault)
 
 def inspect(args):
-    context = environment()
+    context = environment(defer_developer=True)
     controls_source = physical(Path(context["workspace"]) / "controls-source", True)
     require(Path(__file__).resolve() == controls_source / PREFIX / "run_hosted_current_editor.py",
             "Exact executing isolated controls path required")
     request, raw, _ = request_input(args.request, controls_source)
+    context = bind_product_environment(context, request)
     require(context["job"] == "editor_en", "Only first job may prepare the workflow source output")
     value = request["appSource"]["commit"]
     out = Path(os.environ["GITHUB_OUTPUT"])
@@ -111,12 +113,13 @@ def inspect(args):
     return 0
 
 def run(args):
-    context = environment()
+    context = environment(defer_developer=True)
     controls_source = physical(Path(context["workspace"]) / "controls-source", True)
     controls = physical(controls_source / PREFIX, True)
     require(Path(__file__).resolve() == controls / "run_hosted_current_editor.py",
             "Exact executing isolated controls path required")
     request, request_raw, _ = request_input(args.request, controls_source)
+    context = bind_product_environment(context, request)
     language = "en" if context["job"] == "editor_en" else "he"
     require(args.language == language, "Exact job/language role required")
     fixture = physical(Path(context["workspace"]) / "app-source", True)

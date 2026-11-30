@@ -1,0 +1,79 @@
+{
+  "schema": "pinkha-application272-consumer-toolchain-source-peer-v1",
+  "status": "PASS_SOURCE_ONLY_SCOPED_NO_CONCRETE_BLOCKER",
+  "repository": "davidpovarsky/anytype-swift",
+  "authoringPacket": {
+    "handoff": "1c180bf73e5463ba5372f84213197ee29305d936",
+    "index": "67949ecb7dda021b6efe8669377a8fef9706d0ed"
+  },
+  "scope": [
+    "Common execution.actual_toolchain versus the whole shared Application toolchain observation",
+    "NativeUI run.actual_toolchain versus the same original App receipt.currentToolchain",
+    "Finite supporting command-adapter attribute and query allowlist joins"
+  ],
+  "primaryBodies": [
+    {
+      "path": "Tools/PinkhaDualEngineRuntime/hosted_application_components/execution.py",
+      "gitBlob": "33d08e89b6bcd23d3e4399cd2522592c06b512dc",
+      "wholePrimaryEqual": true
+    },
+    {
+      "path": "Tools/PinkhaHostedNativeUI/run.py",
+      "gitBlob": "11fae5eaa25f68eb9a4ae72eec227e219f7e14c4",
+      "wholePrimaryEqual": true
+    },
+    {
+      "path": "Tools/PinkhaHostedMiniApps/application_product_admission.py",
+      "gitBlob": "9612e8076847075914d1ba6332e3f8afff5680b0",
+      "wholePrimaryEqual": true
+    }
+  ],
+  "findings": [
+    {
+      "topic": "Receipt and state shape",
+      "result": "Both consumers use applicationState.toolchain.reference/observation; shared begin() returns exactly that object after actual_application_toolchain() verifies all ten original query command/result/process-exit/log bodies. The returned reference is compared to receipt.currentToolchain."
+    },
+    {
+      "topic": "Compiler identity",
+      "result": "Current consumers require Xcode27.2/27B52 and Swift6.4.2 exactly equal to the admitted App. Producer historical27.0 generated-source/typecheck provenance is not reused as new-compiler acceptance."
+    },
+    {
+      "topic": "Physical compiler and environment",
+      "result": "Both consumers compare actual selected tool paths to the original producer physical paths, observe current local metadata, recheck those same local records, and require selected parent/child DEVELOPER_DIR. Cross-host inode or timestamps are not required equal."
+    },
+    {
+      "topic": "SDK shape",
+      "result": "Both use sdk.version, buildVersion and physicalPath exactly as emitted/verified by shared actual_application_toolchain; they join fresh SDK queries and actual App DTSDKName/DTSDKBuild/DTXcodeBuild. SDK version is not used to invent simulator runtime version."
+    },
+    {
+      "topic": "Runtime selection",
+      "result": "The existing exact available iOS27.0 gate stays separate and literal. A missing compatible runtime remains a real admission failure; no simulator install/alias or runtime credit is introduced."
+    },
+    {
+      "topic": "Command ownership interfaces",
+      "result": "Original CommandAdmission747ace forwards environment from its original adapter, so Common commands.environment is valid. NativeUI Queries retains original.environment. Both new query sets are represented by their source allowlists; original child-owner lifecycle remains the authority."
+    },
+    {
+      "topic": "Current versus original queries",
+      "result": "Each consumer performs nine fresh compiler/SDK identity queries plus the existing runtime inventory; the producer's ten original query set also includes xcodebuild -showsdks. These are distinct scopes, not a count mismatch or recredited original execution."
+    }
+  ],
+  "supportingOriginals": {
+    "commandAdmission": "747ace60e24e65b8d5de6510d572814158c82b7e",
+    "commonCurrentRunPath": "Tools/PinkhaDualEngineRuntime/hosted_application_components/run.py",
+    "nativeContextPath": "Tools/PinkhaHostedNativeUI/native_ui_context.py"
+  },
+  "limits": {
+    "mechanicalWholePacketInverse": "Owned by author and Root; not repeated in this peer",
+    "allOtherFunctionsReviewed": false,
+    "capacityOrElapsedTimeQualified": false,
+    "candidateImports": 0,
+    "ASTParses": 0,
+    "tests": 0,
+    "hostQueries": 0,
+    "productArtifactReads": 0,
+    "compilerInvocations": 0,
+    "sourceEdits": 0,
+    "refs": 0
+  }
+}

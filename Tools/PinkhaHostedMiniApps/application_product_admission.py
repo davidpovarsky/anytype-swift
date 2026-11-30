@@ -12,16 +12,20 @@ import hashlib
 import json
 from pathlib import PurePosixPath
 import re
+import stat
 import types
 
 MIB = 1024 ** 2
 GIB = 1024 ** 3
 STATUS = "PASS_HOSTED_ORIGINAL_APPLICATION_AND_COMPLETE_UI_BUILD_NOT_ACCEPTANCE"
-CALLER = (80232, "a36a39bc0eb80e485129ffe6063f1da4ff8d44deae76ea16037e27586e4dd4d8",
-          "15b0f09c7b9560ee363934d567b88719aac53f49")
+CALLER = (87363, "e11d86e69b302acbe798190ae9437e9cdf3aeaaa4721681ed1898673c0d9d6b8",
+          "6dfcc96ff0ceeb2650a96f664fd60695f04e81c9")
+GENERATED_INPUT_READER = (83768, "9c18eeb54afc0c24023c803ac2f4269560685dedc7798d66f0c212e7ec3d28fc",
+                          "ff2a763cb5380af894a8e3543e4a09522388c17e")
+APPLICATION_TOOLCHAIN = {'developerDir': '/Applications/Xcode_27.2.app/Contents/Developer', 'xcodeVersion': 'Xcode 27.2\nBuild version 27B52', 'swiftVersion': 'swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n', 'swiftCompilerVersion': 'swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n', 'sdkSelector': 'iphonesimulator'}
 HELPER = (51709, "f005662be106c377b2c28df25854b45469fb52226b04b4ea9339d905c315cf74",
           "d82f216013eabf51c275fa38e5ecde51e914f0c3")
-STAGE_CUSTODY_SHA = "0172b78e14ddddfa28935656426e6ed4fbe9d3791c05866881a34165399abc97"
+STAGE_CUSTODY_SHA = "ccbe7947e1361590693f242a3d2b9fed5ba0e77b589f153bdb3502389591b7aa"
 OWNER = (65775, "f09004eb5e06fa6ea3672df73abf743d0fbfd406efffefc2bfef35161a27e8a1",
          "9304b4047b93cbe1333b0ca68d6d5f29ff4d3d04")
 MONITOR = (31012, "e8a62df954b35390ae2aa7923280e9d9c8d8667c4e48f7649cb5d89147bcc7e2",
@@ -54,6 +58,126 @@ def source_module(custody, reference, expected, name):
     return module
 
 
+def actual_application_toolchain(custody, contract, receipt, base):
+    """Join literal 27.2 identity originals; do not recredit the old typecheck."""
+    app = contract["app"]
+    root, source = app["originalEvidenceRoot"], app["originalSourceRoot"]
+    reference = receipt["currentToolchain"]
+    require(set(reference) == {"path", "bytes", "sha256"}
+            and reference["path"] == root + "/application-toolchain.json"
+            and type(reference["bytes"]) is int and 0 < reference["bytes"] <= 65536,
+            "Literal current Application toolchain original required")
+    observed = custody.json(reference, 65536)
+    require(set(observed) == {"schema", "status", "sourceCommit", "workflowRun", "workflowAttempt",
+                "developerDir", "physicalDeveloperDir", "parentDeveloperDir", "childDeveloperDir",
+                "xcode", "swift", "swiftc", "tools", "physicalToolsInSelectedDeveloper", "sdk", "commands",
+                "compilerInvocations", "generationInvocations", "sourceModified", "xcodeAliasesCreated",
+                "globalSelectionChanged", "historical27_0AcceptanceRecredited"}
+            and observed["schema"] == "pinkha-actual-application-toolchain-v1"
+            and observed["status"] == "PASS_ACTUAL_SELECTED_TOOLCHAIN_NOT_COMPILATION"
+            and observed["sourceCommit"] == receipt["sourceCommit"]
+            and observed["workflowRun"] == receipt["workflowRun"]
+            and observed["workflowAttempt"] == receipt["workflowAttempt"]
+            and observed["developerDir"] == observed["parentDeveloperDir"] == observed["childDeveloperDir"]
+                == APPLICATION_TOOLCHAIN["developerDir"]
+            and observed["xcode"] == receipt["toolchain"]["xcode"] == APPLICATION_TOOLCHAIN["xcodeVersion"]
+            and observed["swift"] == observed["swiftc"] == receipt["toolchain"]["swift"]
+                == APPLICATION_TOOLCHAIN["swiftVersion"] == APPLICATION_TOOLCHAIN["swiftCompilerVersion"]
+            and observed["physicalToolsInSelectedDeveloper"] is True
+            and type(observed["compilerInvocations"]) is int and observed["compilerInvocations"] == 0
+            and type(observed["generationInvocations"]) is int and observed["generationInvocations"] == 0
+            and all(observed[key] is False for key in ("sourceModified", "xcodeAliasesCreated",
+                "globalSelectionChanged", "historical27_0AcceptanceRecredited")),
+            "Exact independently observed Application 27.2 compiler provenance differs")
+    selected = PurePosixPath(base["original_path"](observed["developerDir"]))
+    physical = PurePosixPath(base["original_path"](observed["physicalDeveloperDir"]))
+    tool_suffixes = {"xcodebuild": "usr/bin/xcodebuild",
+                    "swift": "Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+                    "swiftc": "Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"}
+    query_argv = {
+        "xcode-version": ["xcodebuild", "-version"],
+        "xcode-sdks": ["xcodebuild", "-showsdks"],
+        "swift-version": ["swift", "--version"],
+        "swiftc-version": ["xcrun", "swiftc", "--version"],
+        **{"selected-tool-" + name: ["xcrun", "--find", name] for name in tool_suffixes},
+        "selected-simulator-sdk-path": ["xcrun", "--sdk", "iphonesimulator", "--show-sdk-path"],
+        "selected-simulator-sdk-version": ["xcrun", "--sdk", "iphonesimulator", "--show-sdk-version"],
+        "selected-simulator-sdk-build": ["xcrun", "--sdk", "iphonesimulator", "--show-sdk-build-version"],
+    }
+    require(set(observed["commands"]) == set(query_argv), "All ten original identity queries are required")
+    initial_fields = ("name", "argv", "cwd", "sourceCommit", "pid", "pgid", "startedAt", "timeoutSeconds",
+                      "overallRemainingSecondsAtAdmission", "admissionFreeBytes", "phaseAllowanceBytes", "environment")
+    output = {}
+    for name, argv in query_argv.items():
+        originals = observed["commands"][name]
+        require(set(originals) == {"command", "result", "processExit", "log"},
+                "Every identity query must retain its four whole original files")
+        directory = root + "/commands/" + name
+        for role, filename in (("command", "command.json"), ("result", "result.json"),
+                               ("processExit", "process-exit.json"), ("log", "original.log")):
+            pin = originals[role]
+            require(set(pin) == {"path", "bytes", "sha256"} and pin["path"] == directory + "/" + filename
+                    and type(pin["bytes"]) is int and 0 <= pin["bytes"] <= 65536,
+                    "Original identity file path or bounded body differs")
+        row = base["command"](custody, receipt, name, root, exact=argv)
+        require(row == custody.json(originals["result"], 65536)
+                and row["sourceCommit"] == receipt["sourceCommit"] and row["cwd"] == source
+                and row["timeoutSeconds"] == 60 and row["phaseAllowanceBytes"] == 64 * MIB
+                and row["termination"] == []
+                and row["environment"] == {"DEVELOPER_DIR": str(selected),
+                    "PINKHA_ANY_NATIVE_ARTIFACT": "verified-unified-v1", "PINKHA_NATIVE_T2_AUTHORIZED_READ_V1": "1"},
+                "Original identity command scope, source, environment or closure differs")
+        require(custody.json(originals["command"], 65536) == {key: row[key] for key in initial_fields}
+                and custody.json(originals["processExit"], 65536) == {
+                    key: value for key, value in row.items()
+                    if key not in ("logBytes", "logSHA256", "processExitReceiptSHA256")},
+                "The complete original command or terminal record was rewritten")
+        raw = custody.read(originals["log"], 65536)
+        require(len(raw) == row["logBytes"] and base["digest"](raw) == row["logSHA256"]
+                and originals["processExit"]["sha256"] == row["processExitReceiptSHA256"],
+                "Whole original identity logs or terminal receipt differ")
+        output[name] = raw.decode("utf-8")
+    require(output["xcode-version"].strip() == observed["xcode"]
+            and output["swift-version"] == observed["swift"]
+            and output["swiftc-version"] == observed["swiftc"],
+            "Reported compiler versions differ from the literal original query outputs")
+    metadata_fields = {"st_dev", "st_ino", "st_size", "st_mode", "st_uid", "st_gid", "st_nlink",
+                       "st_mtime_ns", "st_ctime_ns"}
+    require(set(observed["tools"]) == set(tool_suffixes), "All three selected physical tools are required")
+    for name, suffix in tool_suffixes.items():
+        tool = observed["tools"][name]
+        require(set(tool) == {"xcrunPath", "selectedPath", "physicalPath", "metadata"}
+                and tool["xcrunPath"] == output["selected-tool-" + name].strip()
+                and tool["selectedPath"] == str(selected / suffix),
+                "Reported selected tool differs from its original xcrun result")
+        base["original_path"](tool["xcrunPath"])
+        actual = PurePosixPath(base["original_path"](tool["physicalPath"]))
+        metadata = tool["metadata"]
+        require(actual.is_relative_to(physical) and actual != physical
+                and set(metadata) == metadata_fields
+                and all(isinstance(value, str) and re.fullmatch(r"[0-9]+", value) for value in metadata.values())
+                and stat.S_ISREG(int(metadata["st_mode"])) and int(metadata["st_mode"]) & 0o111
+                and int(metadata["st_ino"]) > 0 and int(metadata["st_size"]) > 0 and int(metadata["st_nlink"]) > 0,
+                "Original observed physical tool metadata is incomplete or outside selected Xcode")
+    sdk = observed["sdk"]
+    require(set(sdk) == {"selector", "path", "physicalPath", "version", "buildVersion", "physicalPathInSelectedDeveloper"}
+            and sdk["selector"] == APPLICATION_TOOLCHAIN["sdkSelector"]
+            and sdk["physicalPathInSelectedDeveloper"] is True
+            and sdk["path"] == output["selected-simulator-sdk-path"].strip()
+            and sdk["version"] == output["selected-simulator-sdk-version"].strip()
+            and sdk["buildVersion"] == output["selected-simulator-sdk-build"].strip()
+            and re.fullmatch(r"27(?:\.[0-9]+){1,2}", sdk["version"])
+            and re.fullmatch(r"[A-Za-z0-9.]{1,128}", sdk["buildVersion"]),
+            "Actual original simulator SDK version/build/path evidence differs")
+    base["original_path"](sdk["path"])
+    sdk_physical = PurePosixPath(base["original_path"](sdk["physicalPath"]))
+    require(sdk_physical.is_relative_to(physical) and sdk_physical != physical
+            and sdk_physical.name in ("iPhoneSimulator.sdk", "iPhoneSimulator" + sdk["version"] + ".sdk")
+            and re.search(r"(?m)\s-sdk\s+iphonesimulator" + re.escape(sdk["version"]) + r"\s*$", output["xcode-sdks"]),
+            "Original physical SDK is outside selected Xcode or absent from its actual SDK listing")
+    return {"reference": reference, "observation": observed}
+
+
 def begin(custody, contract, receipt, pulse, base):
     app = contract["app"]
     binding = app["application"]
@@ -68,15 +192,16 @@ def begin(custody, contract, receipt, pulse, base):
             and receipt.get("effectiveCompilerInputsUnchanged") is True,
             "A complete original Application build is required without legacy or runtime credit")
     whole(custody.read(app["builderSource"], 2 * MIB), CALLER)
+    whole(custody.read(app["inputReaderSource"], 2 * MIB), GENERATED_INPUT_READER)
     require(app["builderSource"]["repositoryPath"] == "Tools/PinkhaHostedAcceptance/build_application.py"
             and app["builderSource"]["sha256"] == CALLER[1]
             and app["applicationInputsSource"]["repositoryPath"] == "Tools/PinkhaHostedAcceptance/application_inputs.py"
             and app["applicationInputsSource"]["sha256"] == HELPER[1]
-            and app["inputReaderSource"]["sha256"] == base["APP_READER_SHA"]
-            and base["digest"](custody.read(app["inputReaderSource"])) == base["APP_READER_SHA"]
+            and app["inputReaderSource"]["repositoryPath"] == "Tools/PinkhaHostedAcceptance/application_current_inputs.py"
+            and app["inputReaderSource"]["sha256"] == GENERATED_INPUT_READER[1]
             and receipt["workflowFile"]["path"] == app["originalSourceRoot"] + "/.github/workflows/pinkha-application-build.yml"
             and receipt["workflowJob"] == "current-app",
-            "Exact Application producer, unchanged current-input reader and workflow required")
+            "Exact Application producer, separate generation-provenance reader and workflow required")
     helper = source_module(custody, app["applicationInputsSource"], HELPER,
                            "qualified_original_application_inputs")
     specification_raw = custody.read(binding["inputSpecification"], 4 * MIB)
@@ -153,8 +278,9 @@ def begin(custody, contract, receipt, pulse, base):
                     {key: specification["nativeCatalog"][key] for key in ("bytes", "sha256")},
                 "Actual installed Application source count or native catalog differs at " + stage)
     generation(custody, receipt, app, specification, materialization, base)
+    toolchain = actual_application_toolchain(custody, contract, receipt, base)
     return {"helper": helper, "specification": specification, "sourceContract": source_contract,
-            "materialization": materialization, "inputJoin": joined, "stageCopies": copies}
+            "materialization": materialization, "inputJoin": joined, "stageCopies": copies, "toolchain": toolchain}
 
 
 def generation(custody, receipt, app, specification, materialization, base):

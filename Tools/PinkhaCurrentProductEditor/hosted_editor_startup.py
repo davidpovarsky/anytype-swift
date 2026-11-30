@@ -24,6 +24,21 @@ UI_SOURCE_HASHES = {
     "PinkhaStage1Acceptance/Tests/PinkhaStage1AcceptanceUITests.swift":
         "c1e37371ce061cfec1ec6d30fc2f55a0df0e477f9727ffd96d635f46e91e0906",
 }
+APPLICATION_SOURCE_COMMIT = None
+APPLICATION_STAGE1_PATH = 'PinkhaStage1Acceptance/Tests/PinkhaStage1AcceptanceUITests.swift'
+APPLICATION_STAGE1_INVERSE = (
+    (17, b'import NaturalLanguage\n', b''),
+    (55349, b'        assertRuntimeDirection(on: written, document: .pinkha, content: marker)\n', b'        assertRuntimeDirection(on: written, document: .pinkha)\n'),
+    (57569, b'        assertRuntimeDirection(on: retained, document: .pinkha, content: marker)\n', b'        assertRuntimeDirection(on: retained, document: .pinkha)\n'),
+    (58120, b'        assertRuntimeDirection(on: reopened, document: .pinkha, content: marker)\n', b'        assertRuntimeDirection(on: reopened, document: .pinkha)\n'),
+    (59168, b'            assertRuntimeDirection(on: typedRow, document: kind, content: line)\n', b'            assertRuntimeDirection(on: typedRow, document: kind)\n'),
+    (60946, b'            assertRuntimeDirection(on: row, document: kind, content: line)\n', b'            assertRuntimeDirection(on: row, document: kind)\n'),
+    (62127, b'        assertRuntimeDirection(on: body, document: kind, content: enteredText)\n', b'        assertRuntimeDirection(on: body, document: kind)\n'),
+    (62877, b'        assertRuntimeDirection(on: bodyAfterFullScreenPop, document: kind, content: enteredText)\n', b'        assertRuntimeDirection(on: bodyAfterFullScreenPop, document: kind)\n'),
+    (63553, b'        assertRuntimeDirection(on: reopenedBody, document: kind, content: enteredText)\n', b'        assertRuntimeDirection(on: reopenedBody, document: kind)\n'),
+    (66844, b'        document kind: DocumentKind,\n        content: String? = nil\n', b'        document kind: DocumentKind\n'),
+    (66971, b'        let interfaceAlignment = expectsRTL ? "right" : "left"\n        let alignment: String\n        // Derive the expectation from the original fixture text, never from the\n        // App\'s reported alignment. Mixed-language fixtures keep their exact bytes.\n        if let content, !content.isEmpty,\n           let language = NLLanguageRecognizer.dominantLanguage(for: content)?.rawValue {\n            switch NSLocale.characterDirection(forLanguage: language) {\n            case .rightToLeft: alignment = "right"\n            case .leftToRight: alignment = "left"\n            default: alignment = interfaceAlignment\n            }\n        } else {\n            alignment = interfaceAlignment\n        }\n', b'        let alignment = expectsRTL ? "right" : "left"\n'),
+)
 LANES = {
     "inspector": {
         "suite": "AnytypeComprehensiveAcceptanceUITests",
@@ -115,6 +130,34 @@ def inspect_original_lanes(original):
             "properties_set_postflight_count": 1, "tests_executed": 0}
 
 
+def bind_application_source(source_commit):
+    """One actual admitted Application origin in this isolated startup namespace."""
+    global APPLICATION_SOURCE_COMMIT
+    require(APPLICATION_SOURCE_COMMIT is None
+            and re.fullmatch(r"[0-9a-f]{40}", source_commit or "") is not None,
+            "Application startup source may be bound only once to its actual commit")
+    APPLICATION_SOURCE_COMMIT = source_commit
+
+
+def application_stage1_inverse(raw):
+    """Reconstruct only the exact UI02 predecessor in memory for old preservation checks."""
+    require(APPLICATION_SOURCE_COMMIT is not None and len(raw) == 104568
+            and sha(raw) == "4a88371fc0f14ac24b55cbf7270a227434385468abca6d8b235cdd17cc38dd1f",
+            "Whole current UI02 Stage1 source is required")
+    restored = raw
+    for offset, selected, original in reversed(APPLICATION_STAGE1_INVERSE):
+        require(restored[offset:offset + len(selected)] == selected, "Literal UI02 inverse span differs")
+        restored = restored[:offset] + original + restored[offset + len(selected):]
+    require(len(restored) == 103720
+            and sha(restored) == "c1e37371ce061cfec1ec6d30fc2f55a0df0e477f9727ffd96d635f46e91e0906",
+            "Whole original Stage1 source was not restored")
+    return restored, {"sourceCommit": APPLICATION_SOURCE_COMMIT, "path": APPLICATION_STAGE1_PATH,
+        "selectedBytes": len(raw), "selectedSHA256": sha(raw), "originalBytes": len(restored),
+        "originalSHA256": sha(restored), "exactInverseSpans": 11,
+        "originalWholeInverseGitBlob": "64b299fd2377e9051277e9e2e3c1ad9f7a89fc4c",
+        "reconstructedOnlyInMemory": True, "sourceModified": False, "testsExecuted": 0}
+
+
 def reviewed_original_ui_inverse(app):
     """Exact published appends only; no arbitrary future suffix acceptance."""
     relative = "PinkhaStage1Acceptance/Tests/AnytypeComprehensiveAcceptanceUITests.swift"
@@ -127,6 +170,9 @@ def reviewed_original_ui_inverse(app):
             and sha(raw[43356:]) == "fe889e034c5ffe1a3b30e06b4915cbbc7381a8517fa4471d1dd8a3e7570c09e9",
             "Exact original Inspector/G03/G02 complete append inverse required")
     stage1 = (app / "PinkhaStage1Acceptance/Tests/PinkhaStage1AcceptanceUITests.swift").read_bytes()
+    application_inverse = None
+    if APPLICATION_SOURCE_COMMIT is not None:
+        stage1, application_inverse = application_stage1_inverse(stage1)
     require(len(stage1) == 103720
             and sha(stage1) == "c1e37371ce061cfec1ec6d30fc2f55a0df0e477f9727ffd96d635f46e91e0906"
             and sha(stage1[:86201]) == "d4ffc25ee659e03bd4dd76b7847faf4fecf343630edf094c0bc02fe060f00850"
@@ -136,7 +182,8 @@ def reviewed_original_ui_inverse(app):
             "G03SuffixSHA256": sha(raw[28068:43356]), "G02SuffixSHA256": sha(raw[43356:]),
             "originalStage1SHA256": sha(stage1[:86201]), "editorSuffixSHA256": sha(stage1[86201:]),
             "originalThirteenUISelectorsUnchanged": True,
-            "sourceOnly": True, "testsExecuted": 0}
+            "sourceOnly": True, "testsExecuted": 0,
+            **({"currentApplicationStage1": application_inverse} if application_inverse is not None else {})}
 
 
 def reviewed_ui_sources(app, *, source_commit):
@@ -146,7 +193,12 @@ def reviewed_ui_sources(app, *, source_commit):
     require(subprocess.check_output(["git", "-C", str(app), "rev-parse", "HEAD"]).decode().strip() == source_commit,
             "UI source checkout differs from admitted producer")
     tracked = subprocess.check_output(["git", "-C", str(app), "ls-files", "-z"]).decode().split("\0")
-    for relative, expected in UI_SOURCE_HASHES.items():
+    source_hashes = UI_SOURCE_HASHES
+    if APPLICATION_SOURCE_COMMIT is not None:
+        require(APPLICATION_SOURCE_COMMIT == source_commit, "Startup and admitted Application sources differ")
+        source_hashes = {**UI_SOURCE_HASHES, APPLICATION_STAGE1_PATH:
+            "4a88371fc0f14ac24b55cbf7270a227434385468abca6d8b235cdd17cc38dd1f"}
+    for relative, expected in source_hashes.items():
         candidates = [name for name in tracked if name.casefold() == relative.casefold()]
         selected = app / relative
         require(len(candidates) == 1 and selected.is_file() and not selected.is_symlink()
@@ -154,7 +206,7 @@ def reviewed_ui_sources(app, *, source_commit):
                 "Exact synchronized UI source is absent or aliased: " + relative)
         require(sha(selected.read_bytes()) == expected, "Reviewed startup/UI source changed: " + relative)
     inverse = reviewed_original_ui_inverse(app)
-    return {"source_commit": source_commit, "source_hashes": UI_SOURCE_HASHES, "tests_executed": 0,
+    return {"source_commit": source_commit, "source_hashes": source_hashes, "tests_executed": 0,
             "preservedOriginalUI": inverse,
             "compiler_admission_owner": "shared exact Wave3 producer qualifier"}
 
