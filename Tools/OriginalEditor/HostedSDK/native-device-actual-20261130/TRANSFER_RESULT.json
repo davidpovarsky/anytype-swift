@@ -1,0 +1,29 @@
+{
+  "archive": "C:\\Users\\DAVID\\Code\\otzaria-sdk-ownership-recovery-20261130-wave1\\build\\device-fixture-validation-20261130\\DEVICE_FIXTURE_METADATA.zip",
+  "archive_bytes": 255527,
+  "archive_sha256": "2e9f4195130602bbb7a7f566be12af8464063bc060471d8ae00fb7dbab3dfe7a",
+  "command": [
+    "ssh",
+    "-T",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=15",
+    "scaleway-mac",
+    "cat '/Users/m1/builds/otzaria-device-export-4318-fixture-20261130-wave1/text-handoff/DEVICE_FIXTURE_METADATA.zip'"
+  ],
+  "destination": "C:\\Users\\DAVID\\Code\\otzaria-sdk-ownership-recovery-20261130-wave1\\build\\device-fixture-validation-20261130\\actual-evidence",
+  "exit_code": 0,
+  "expected_bytes": 255527,
+  "expected_sha256": "2e9f4195130602bbb7a7f566be12af8464063bc060471d8ae00fb7dbab3dfe7a",
+  "finished_at": "2026-11-30T02:09:45.883419+00:00",
+  "pid": 34476,
+  "raw_native_payload": false,
+  "source_mac_path": "/Users/m1/builds/otzaria-device-export-4318-fixture-20261130-wave1/text-handoff/DEVICE_FIXTURE_METADATA.zip",
+  "started_at": "2026-11-30T02:09:44.536893+00:00",
+  "status": "PASS_EXACT_TEXT_ONLY_DEVICE_FIXTURE_TRANSFER",
+  "text_files": 71,
+  "verified_host": "109bcd84-6a7a-475f-9c53-0cf427912d04"
+}

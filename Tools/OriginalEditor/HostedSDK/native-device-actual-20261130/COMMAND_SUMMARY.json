@@ -1,0 +1,34 @@
+{
+  "schema": "otzaria.actual-device-command-summary/1",
+  "command_count": 15,
+  "success_count": 11,
+  "expected_original_unsigned_failures": 4,
+  "unexpected_failures": 0,
+  "all_timed_out": false,
+  "all_owned_groups_drained": true,
+  "all_unexpected_children_after_parent_exit": false,
+  "actual_signature_check_frameworks": [
+    {
+      "path": "/Users/m1/builds/otzaria-device-export-4318-fixture-20261130-wave1/build/two-device-evidence/positive-libssh2/native-device-libssh2-export.json",
+      "sha256": "57a4c0f630e187015e317678f5872da92d063e76fe7b1f27eb553cad5776fc87",
+      "status": "PASS_CONSTRAINED_ORIGINAL_NATIVE_DEVICE_EXPORT",
+      "native_post_signature": "PASS",
+      "original_producer_unchanged": true
+    },
+    {
+      "path": "/Users/m1/builds/otzaria-device-export-4318-fixture-20261130-wave1/build/two-device-evidence/positive-openssl/native-device-openssl-export.json",
+      "sha256": "e956620e5e4cf73fe68015f9941eae2aed1733d07f480120f5b9b4e87ac677e5",
+      "status": "PASS_CONSTRAINED_ORIGINAL_NATIVE_DEVICE_EXPORT",
+      "native_post_signature": "PASS",
+      "original_producer_unchanged": true
+    },
+    {
+      "path": "/Users/m1/builds/otzaria-device-export-4318-fixture-20261130-wave1/build/python-device-evidence/native-device-Python-export.json",
+      "sha256": "b5b396d7589b475a42ad51dacc2d4c8edd65034a40e822455649bd1dfcdecb26",
+      "status": "PASS_EXACT_PYTHON_DEVICE_CONTAINER_AND_ORIGINAL_SEAL",
+      "native_post_signature": "PASS",
+      "original_producer_unchanged": true
+    }
+  ],
+  "sdk_qualified": false
+}

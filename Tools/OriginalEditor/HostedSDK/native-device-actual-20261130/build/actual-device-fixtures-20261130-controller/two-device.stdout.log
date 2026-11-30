@@ -1,0 +1,234 @@
+{
+  "actual_source_binding": {
+    "prepared_package": {
+      "bytes": 2350,
+      "git_blob": "892476c3903394cc69a26d7c2e088cd5757a8125",
+      "sha256": "06c6721c4b59328ba4f78997c9a8b23330357db12d3a619207dc1bac8cb76bab"
+    },
+    "prepared_source_marker": {
+      "bytes": 843237,
+      "sha256": "4fcb921d8a3e359ea1cc2ba4e5bb704b3e6b6bcc5daccd50c00d40fd5513329f"
+    },
+    "revision": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+    "source_files": {
+      "Tools/Hanlin/assistant_native_artifacts.json": {
+        "bytes": 6932,
+        "sha256": "8f360d298fb1a8351f573e746a7731a38ed1fff1169161ab18103e9f216d0da7"
+      },
+      "Tools/Hanlin/prepare_sdk.py": {
+        "bytes": 10666,
+        "sha256": "d6dd8c937cfe1be04d2ca52ac6373f79df0e9d71a2617c8623516b5e9285e5a2"
+      },
+      "Tools/Hanlin/source.json": {
+        "bytes": 1411,
+        "sha256": "7f4cfcdf39f5eb165ec4bcd82eb75c90b0b658c4724fa5dc52f653f040eb4a5e"
+      }
+    },
+    "source_kind": "PINNED_GIT_PREPARED_HANLIN_NATIVE_ARTIFACTS"
+  },
+  "capacity_after": {
+    "admissible": true,
+    "combined_owned_bytes": 57529905,
+    "free_bytes": 25410236416,
+    "required_free_bytes": 2224171471
+  },
+  "capacity_before": {
+    "admissible": true,
+    "combined_owned_bytes": 9805293,
+    "free_bytes": 25710067712,
+    "projected_owned_bytes": 74972010,
+    "required_free_bytes": 2271896083,
+    "reserved_next_write_bytes": 65166717
+  },
+  "compiler_executed": false,
+  "consumer_executed": false,
+  "counted_owned_paths": [
+    "/Users/m1/builds/otzaria-device-export-4318-fixture-20261130-wave1/build/two-device-work",
+    "/Users/m1/builds/otzaria-device-export-4318-fixture-20261130-wave1/build/two-device-evidence",
+    "/Users/m1/builds/otzaria-device-export-4318-fixture-20261130-wave1"
+  ],
+  "current_actual_bitcode_proof": {
+    "performed_inside_actual_device_export": true,
+    "sha256": "a3469e3ef6209905e64ef70b1571c88a57af2ef926212f9928bf20117ed0e7b4",
+    "source_receipt": "/Users/m1/builds/otzaria-device-export-4318-fixture-20261130-wave1/build/two-device-evidence/ACTUAL_CURRENT_BITCODE_PRESERVATION.json"
+  },
+  "evidence_dir": "/Users/m1/builds/otzaria-device-export-4318-fixture-20261130-wave1/build/two-device-evidence",
+  "finished_at": "2026-11-30T02:06:34.429546+00:00",
+  "helper_hashes": {
+    "HostedRelease/release_process.py": "26cd7d8d713d5c84c21a5b35afca3d5c7bd00dab796cc13a5a9510457162d503",
+    "HostedRelease/release_signing.py": "8225c25377750d9b8f369fe005efb2c4da94323e0378d4c911cf194ecfe59cd1",
+    "HostedSDK/native-device-exports.json": "79dc18267c91baf59dca76eeec87f2542d96ecb573486dc96e180bf1c911683b",
+    "hosted_libssh2_bitcode.py": "27048f09af1cb590d808d5afbb8b00219a3f5cf3cab0429f7d2e1233e219fcd0",
+    "hosted_native_device_export.py": "92528e00a439bffaafd1cf0cb3b363100ff849a7cc1401f09750299836e43935",
+    "hosted_native_simulator_signing.py": "64df0a4624ecf0a04fb1a6fe2d025eedad596d13cf7e1454022bf1f5487cbec2"
+  },
+  "negative_control_count": 15,
+  "negative_controls": [
+    {
+      "case": "runtime-code-mutation",
+      "error": "Runtime code/data or retained header/segment padding changed",
+      "error_type": "ValueError",
+      "native_invocations": 0,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "case": "vacated-command-padding",
+      "error": "Vacated command padding contains new data",
+      "error_type": "ValueError",
+      "native_invocations": 0,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "case": "wrong-fixup-segment-count",
+      "error": "Fixups do not match actual segment membership",
+      "error_type": "ValueError",
+      "native_invocations": 0,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "case": "changed-import-string",
+      "error": "Chained runtime starts, targets, imports, or strings changed",
+      "error_type": "ValueError",
+      "native_invocations": 0,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "case": "wrong-relocated-table-offset",
+      "error": "Changed load command outside exact LINKEDIT offsets",
+      "error_type": "ValueError",
+      "native_invocations": 0,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "case": "paired-invalid-bind-ordinal",
+      "error": "Invalid chained bind reserved bits/import index",
+      "error_type": "ValueError",
+      "native_invocations": 0,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "case": "paired-rebase-into-removed-llvm",
+      "error": "Rebase refers to removed LLVM, moved LINKEDIT, or an unknown image region",
+      "error_type": "ValueError",
+      "native_invocations": 0,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "case": "unreviewed-device-name",
+      "error": "Unreviewed original native device framework",
+      "error_type": "ValueError",
+      "native_invocations": 0,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "case": "unreviewed-profile-bytes",
+      "error": "Device export profile differs",
+      "error_type": "ValueError",
+      "native_invocations": 0,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "case": "unreviewed-original-fat-alignment",
+      "error": "Original device FAT architecture, bounds or padding differ",
+      "error_type": "ValueError",
+      "native_invocations": 0,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "case": "modified-original-device-slice",
+      "error": "Original device slice bytes or header differ",
+      "error_type": "ValueError",
+      "native_invocations": 0,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "case": "modified-resource",
+      "error": "Pinned native framework bytes or permissions differ: Headers/libssh2.h",
+      "error_type": "ValueError",
+      "native_invocations": 0,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "case": "hard-linked-export",
+      "error": "Device export differs from or hard-links its original producer",
+      "error_type": "ValueError",
+      "native_invocations": 0,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "case": "dangling-export-receipt",
+      "error": "Device export evidence already exists",
+      "error_type": "ValueError",
+      "native_invocations": 0,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "case": "dangling-strip-output",
+      "error": "Device bitcode output is not fresh",
+      "error_type": "ValueError",
+      "explicit_tool_lookup_double": [
+        {
+          "arguments": [
+            "xcrun",
+            "--find",
+            "bitcode_strip"
+          ],
+          "kind": "EXPLICIT_TOOL_PATH_RESPONSE_DOUBLE"
+        }
+      ],
+      "native_invocations": 0,
+      "status": "PASS_EXPECTED_REFUSAL"
+    }
+  ],
+  "original_archives_unchanged": true,
+  "original_producers_unchanged": true,
+  "positives": [
+    {
+      "framework": "libssh2.framework",
+      "original_producer_unchanged": true,
+      "original_release_sealer_unchanged": true,
+      "receipt_path": "/Users/m1/builds/otzaria-device-export-4318-fixture-20261130-wave1/build/two-device-evidence/positive-libssh2/native-device-libssh2-export.json",
+      "receipt_sha256": "57a4c0f630e187015e317678f5872da92d063e76fe7b1f27eb553cad5776fc87",
+      "status": "PASS_CONSTRAINED_ORIGINAL_NATIVE_DEVICE_EXPORT"
+    },
+    {
+      "framework": "openssl.framework",
+      "original_producer_unchanged": true,
+      "original_release_sealer_unchanged": true,
+      "receipt_path": "/Users/m1/builds/otzaria-device-export-4318-fixture-20261130-wave1/build/two-device-evidence/positive-openssl/native-device-openssl-export.json",
+      "receipt_sha256": "e956620e5e4cf73fe68015f9941eae2aed1733d07f480120f5b9b4e87ac677e5",
+      "status": "PASS_CONSTRAINED_ORIGINAL_NATIVE_DEVICE_EXPORT"
+    }
+  ],
+  "pre_output_allocation": {
+    "complete_fixture_reservation_bytes": 65166717,
+    "framework_copy_bound_bytes": 52583805,
+    "negative_libssh2_copy_count": 7,
+    "original_framework_bytes": {
+      "libssh2.framework": 2100579,
+      "openssl.framework": 4212713
+    },
+    "positive_copy_or_retention_count_per_framework": 6,
+    "strip_signature_and_evidence_allowance_bytes": 12582912
+  },
+  "prior_actual_pure_proof": {
+    "reused_without_execution": true,
+    "same_verifier_sha256": "27048f09af1cb590d808d5afbb8b00219a3f5cf3cab0429f7d2e1233e219fcd0",
+    "sha256": "a3469e3ef6209905e64ef70b1571c88a57af2ef926212f9928bf20117ed0e7b4",
+    "source_receipt": "/Users/m1/builds/otzaria-device-export-4318-fixture-20261130-wave1/Tools/OriginalEditor/HostedSDK/native-device-evidence/device-fixture-attempt1/ACTUAL_RETAINED_BITCODE_PRESERVATION.json",
+    "status": "EXACT_LLVM_REMOVAL_RUNTIME_AND_LINKEDIT_PRESERVED_UNSEALED"
+  },
+  "python": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+  "python_version": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "release_accepted": false,
+  "runner_sha256": "e59360fbfc7aec680c2457f832e6d669e8db624c4e21d2a4f978fad6b5c86610",
+  "scope": "TWO_SOURCE_PINNED_DEVICE_EXPORT_FIXTURES_ONLY",
+  "sdk_qualified": false,
+  "simulator_executed": false,
+  "source_inputs_unchanged": true,
+  "source_root": "/Users/m1/builds/otzaria-device-export-4318-fixture-20261130-wave1",
+  "started_at": "2026-11-30T02:05:40.959950+00:00",
+  "status": "PASS_TWO_ACTUAL_DEVICE_EXPORTS_AND_FIFTEEN_REFUSALS",
+  "testflight_uploaded": false,
+  "work_dir": "/Users/m1/builds/otzaria-device-export-4318-fixture-20261130-wave1/build/two-device-work"
+}
