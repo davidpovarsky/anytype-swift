@@ -1,0 +1,197 @@
+{
+  "schema": "pinkha-journal838-seven-caller-context-root-lifecycle-peer-v1",
+  "status": "SOURCE_LIFECYCLE_CLEAR_ONE_SEVEN_CONTEXT_ACTUAL_PENDING",
+  "reviewer": "Root",
+  "worker": {
+    "gitBlob": "e8bfd2dbe9cc608c8de051336fec621f7918d5e3",
+    "bytes": 159350,
+    "sha256": "540645186e27c520da3c7eca8a0110c1323323b3664718f8f76f82ba4283edd6"
+  },
+  "template": {
+    "gitBlob": "838a962a9a0f91f470b41038f6adf2fb795c7005",
+    "bytes": 36596,
+    "sha256": "9364cfc27913d502d09b5d4c5bb8dabcc88a3882f1ccc6f87aefd791cf89b427"
+  },
+  "configuration": {
+    "gitBlob": "0dc498aa6489f91fb7fa45cef54051e3575ca188",
+    "bytes": 5026,
+    "sha256": "b8e71abe887bc5c32166bdab5856f8b95767a547a98bc280090f59c03951c3b8"
+  },
+  "bundle": {
+    "gitBlob": "4007378da1bcaa432ebae20a1fbe23d9b992c077",
+    "bytes": 117634,
+    "sha256": "75f2ee2ee699521448277053a194d3194f6a4322299e9d0df1a65d7134250af2"
+  },
+  "sourceAssembly": {
+    "gitBlob": "684c2953c11257426016b44687730b89f8839370",
+    "bytes": 167688,
+    "sha256": "d18bc10cd219eff901d3ff749110a7bcc8723d0cd2a5002b4f70d40bb7b799d4"
+  },
+  "contract": {
+    "gitBlob": "1b9376afbfe0227f27f292c497d2118e02c17fbe",
+    "bytes": 9665,
+    "sha256": "0541ff1c540965306a538eb768fbf0498d0c7a5b83699573bb6ac6688bd394fd"
+  },
+  "independentCasePeer": {
+    "gitBlob": "757d7f7d6659f3d3de344d02950758cfcfe329bb",
+    "bytes": 31509,
+    "sha256": "3daf428774164c657a14230759151ff99cb234eb56444ad18879bb1f9dc06284"
+  },
+  "separateReviewOwnership": "N owns exact selected-function/context/fault-case reachability and assertion review. Root owns complete worker assembly, bounded received inputs, inherited lifecycle, final output/exit requirements and the single actual.",
+  "mechanicalChecks": {
+    "wholeAssemblyForwardReverse": true,
+    "literalRules": 3,
+    "whole14DonorHelpers": [
+      {
+        "name": "need",
+        "bytes": 111,
+        "wholeExact": true
+      },
+      {
+        "name": "checkpoint",
+        "bytes": 90,
+        "wholeExact": true
+      },
+      {
+        "name": "deadline_signal",
+        "bytes": 118,
+        "wholeExact": true
+      },
+      {
+        "name": "reject_constant",
+        "bytes": 110,
+        "wholeExact": true
+      },
+      {
+        "name": "canonical",
+        "bytes": 165,
+        "wholeExact": true
+      },
+      {
+        "name": "pin",
+        "bytes": 194,
+        "wholeExact": true
+      },
+      {
+        "name": "exact",
+        "bytes": 222,
+        "wholeExact": true
+      },
+      {
+        "name": "unique_object",
+        "bytes": 182,
+        "wholeExact": true
+      },
+      {
+        "name": "harness_json",
+        "bytes": 116,
+        "wholeExact": true
+      },
+      {
+        "name": "finite_min",
+        "bytes": 112,
+        "wholeExact": true
+      },
+      {
+        "name": "apply_limits",
+        "bytes": 945,
+        "wholeExact": true
+      },
+      {
+        "name": "install_deadline",
+        "bytes": 410,
+        "wholeExact": true
+      },
+      {
+        "name": "span",
+        "bytes": 415,
+        "wholeExact": true
+      },
+      {
+        "name": "checked_function",
+        "bytes": 977,
+        "wholeExact": true
+      }
+    ],
+    "completeFinalizationTailExactAfterTwoDiagnosticTokens": true,
+    "workerBytes": 159350,
+    "templateBytes": 36596
+  },
+  "receivedSourceBodies": [
+    {
+      "role": "parent",
+      "gitBlob": "2a479eae48d48d1ac881722f7777b075c9a3ed6e",
+      "bytes": 81049,
+      "sha256": "0a12eb787c4950051cdb49622f3c0b4409f1198dd4a6bfe250ed7b311f65ba90"
+    },
+    {
+      "role": "entry",
+      "gitBlob": "d5662cf8d2fa50e6b29179ebdfb32cb4634b88e9",
+      "bytes": 6849,
+      "sha256": "c036170e645e780f7a201e2426434c8fb2eda29089117469742d04021685aab6"
+    }
+  ],
+  "receivedSourceBytes": 87898,
+  "sourceCaseScope": {
+    "selectedFunctions": 11,
+    "contextFunctionsCheckedNotExecuted": 3,
+    "constantDeclarations": 4,
+    "originalPositiveGuards": 3,
+    "originalWriterFinallyStatements": 1,
+    "completeOriginalModulesExecuted": false,
+    "mainOrWriterPayloadPathExecuted": false,
+    "oldSuitesCalled": false
+  },
+  "limits": {
+    "workAndFinalSeconds": 15,
+    "outerSeconds": 25,
+    "CPUSeconds": [
+      10,
+      12
+    ],
+    "addressSpaceBytes": 268435456,
+    "openFileSoftHard": [
+      32,
+      32
+    ],
+    "fileSizeBytes": 0,
+    "coreBytes": 0,
+    "sourcePerBodyBytes": 131072,
+    "sourceAggregateBytes": 98304,
+    "encodedBundleBytes": 131072,
+    "configurationBytes": 16384,
+    "ASTNodeVisits": 100000,
+    "simulatedOperations": 4096,
+    "stdoutBytes": 16384,
+    "resourceInheritance": "Exact actual readback after non-raising minima; inherited lifetime high-water RSS is reported honestly, not reset or treated as fresh process peak.",
+    "alarm": "Refuse borrowed active timer; use original15s deadline, restore original handler, check after final stdout flush before exit0."
+  },
+  "conclusions": [
+    "The complete159350-byte worker is exactly assembled from the36596-byte template using only its three declared immutable configuration-pin/configuration/bundle literals. Complete forward and reverse equality are independently verified.",
+    "The two complete canonical base64 source records rejoin their exact full Git/length/SHA pins:parent81049 and entry6849 bytes. Aggregate87898 is below98304; bundle117634 is below131072; configuration5026 is below16384. The original14 lifecycle/hash/AST-span helper bodies match the accepted focused30 template exactly.",
+    "The complete finalization tail matches that accepted donor after only the two explicit schema/status diagnostic substitutions. Original15-second work/final deadline, post-flush checkpoint, borrowed alarm refusal/restoration, AS256MiB CPU10/12 FD32 FSIZE0 CORE0 inherited-min resource behavior and strict16KiB original output ceiling are unchanged.",
+    "perform requires exact closed two-role source/configuration schemas and the exact new7 names,11 actual definitions,3 context-only definitions,4 inert declarations,3 original positive guards and one writer-finally statement. The declaration metadata cannot select additional files/functions or another source tuple.",
+    "Whole source hashes are checked before bounded AST parsing. Each source is at most131072 bytes, cumulativeAST visits at most100000; input-dependent walks checkpoint the fixed deadline. The actual original module top level and complete writer/main bodies are not executed.",
+    "The selected function namespaces expose FakeKernel and FakeSignal only, pure path normalization, fixed inert custody records and a finite builtin list. They have no target open/import/exec route. N's independent selected-function/case peer covers each reached original function and guard; no duplicate original64/26/30/19/8 execution is requested.",
+    "Real resource/signal APIs are confined to the bounded worker's own lifecycle, with unused borrowed timer required and original handler restored. Simulated operations remain bounded4096 across exactly7 cases; fixed loops cannot request new host paths, children, network or compilers.",
+    "The result requires all seven exact ordered PASS rows before success. Restoration failure, expired deadline, oversized output or original nonzero exit remains FAIL. A clean fake FD census never substitutes for retained sticky custody or proves kernel release.",
+    "Original returned provider output and full provider response must be preserved exactly. The connector may strip the source-emitted LF; no absent truncation flag, raw-pipe byte or fresh-process RSS peak may be invented."
+  ],
+  "findings": [],
+  "actualAtFreeze": null,
+  "dispatch": {
+    "owner": "Root only",
+    "filename": "journal838_caller_custody_fault7.py",
+    "args": [],
+    "provider": "python3",
+    "timeoutSeconds": 25,
+    "cleanup": true,
+    "noCExecution": true
+  },
+  "notEstablished": [
+    "No new host/kernel descriptor semantics or current physical source, cache, fixture, namespace, GNU or native runtime acceptance.",
+    "Writer coverage is the exact original finally statement only; full write_new/main/final_retention bodies are pinned context and are not executed.",
+    "The post-acquisition absent boolean can remainTrue while sticky failure and actual positive guards must reject; it is not an admitted absence.",
+    "Current838 input capture, exact shared GNU consumer and genuine successful original current GNU result, current resource gates and all68 native Journal events remain pending."
+  ]
+}
